@@ -64,8 +64,8 @@ if __name__ == '__main__':
         def integ(L, up):
             b = np.concatenate([br[br < up], [up]]); h = (b[1:] - b[:-1])/2; m0 = (b[1:] + b[:-1])/2; t = (m0[:, None] + h[:, None]*GX[None, :]).ravel(); w = (h[:, None]*GW[None, :]).ravel(); return np.sum(w*L(t)*E(t))
         for z in (0.72, 0.76, 0.82, 0.9, 0.97, 0.995):
-            z = LD(z); x, T, nu, L1, L2, kp, (kp, km, Cp, Cm, ym, yp) = fe.quad(z, yl); rhs = -kp*(E(np.array([T]))[0] - nu*E(np.array([z]))[0] - integ(L1, T) - integ(L2, z))
-            lin = K1.lin(x, K1.tau(x), n).sum(axis=0)@co; print('   z=%.3f T-z=%.4e nu-1=%.4e   (3.4): %.12e   Lemma 2.3: %.12e   ratio-1 %.1e' % (z, T - z, nu - 1, rhs, lin, rhs/lin - 1))   # 2 m kappa x^{(3-d)/2}=2 for d=3 -> see below
+            z = LD(z); x, T, nu, L1, L2, kp, (kp, km, Cp, Cm, ym, yp) = fe.quad(z, yl); rhs = 2*-kp*(E(np.array([T]))[0] - nu*E(np.array([z]))[0] - integ(L1, T) - integ(L2, z))
+            lin = K1.lin(x, K1.tau(x), n).sum(axis=0)@co; print('   z=%.3f T-z=%.4e nu-1=%.4e   2 m kappa*(right side of (3.4)): %.12e   Lemma 2.3: %.12e   ratio-1 %.1e' % (z, T - z, nu - 1, rhs, lin, rhs/lin - 1))   # 2 m kappa x^{(3-d)/2}=2 for d=3
     else:
         de, be = prof(float(sys.argv[2])); eps = float(sys.argv[3])
         for h in [float(v) for v in sys.argv[4].split(',')]:

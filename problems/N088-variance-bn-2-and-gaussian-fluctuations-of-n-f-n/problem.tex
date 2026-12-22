@@ -83,8 +83,8 @@ see problem N096.
 \item \emph{Spherical harmonics}: only $n^\sigma\lesssim\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$. The lower bound,
 with a small unquantified $\sigma>0$, is Nazarov--Sodin 2020 \cite{NS20} (problem N096); the upper bound follows from the
 $\varepsilon^{15}$ exponential concentration of \cite{NS09} (problem N087). In this collection the bounds are improved to
-$c\,n/\log n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$ for every $\gamma>0$ (problems N087 and N096), and those for the random plane wave in the
-next item, at the nodal level, to $c\,R/\log R$ and $C_\gamma R^{10/3+\gamma}$ (problem N225). No central limit theorem is known.
+$c\,n\le\operatorname{Var}N(f_n)\le C\,n^3$ (problem N096), and those for the random plane wave in the
+next item, at the nodal level, to $c\,R$ from below and $o(R^3)$ from above (problem N225). No central limit theorem is known.
 \item \emph{Random plane wave} (planar monochromatic analogue, components in a box of size $R$): $\operatorname{Var}\le
 cR^{7/2}$ at all levels (Beliaev--McAuley--Muirhead \cite{BMM25}): ``for the nodal set of the RPW the attained bound
 $cR^{7/2}$ improves the previously best-known bound $cR^{4-1/8}$ \cite{Pri26} (and moreover is valid at all levels)''.
@@ -168,8 +168,8 @@ asymptotically a multiple of $h_n$, and therefore asymptotically normal, was kno
 \cite{CM22}, which are integrals of functions of finitely many derivatives of $f_n$ at a point. The theorem for the number of components of bounded
 size is new as far as we can tell.
 
-\medskip\noindent\emph{Bounds for all components} (verified: passed hostile audit and blind reconstruction). There is $c>0$ such that, for every $\gamma>0$ and all large
-$n$, $c\,n/\log n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$. The ideas of the proofs and the credits are on the sheet of problem N096.
+\medskip\noindent\emph{Bounds for all components} (verified: passed hostile audit and blind reconstruction). There are absolute constants $c>0$ and $C$ such that
+$c\,n\le\operatorname{Var}N(f_n)\le C\,n^3$ for all large $n$. The ideas of the proofs and the credits are on the sheet of problem N096.
 
 \medskip\noindent\emph{Conditional remark.} Let $P_n$ be the Legendre polynomial, $e\in\mathbb S^2$, and for $s>0$ let
 $D_n(s)=\E N\bigl(f_n+sP_n(\langle\cdot,e\rangle)\bigr)-\E N(f_n)$. If $|D_n(s)|\ge c\log n$ for some fixed $s,c>0$ and infinitely many $n$, then
@@ -186,7 +186,7 @@ larger than $1/n$. Also open: whether $b_\rho\ne0$, and the behaviour of $b_\rho
 
 {\raggedright\noindent Audit records: \texttt{targets/nodal-small-components-clt/AUDIT.md} (theorem);
 \texttt{targets/nodal-variance-lower/AUDIT.md} (lower bounds, conditional remark);
-\texttt{targets/nodal-concentration/AUDIT.md} (upper bound for all components).\par}
+\texttt{targets/nodal-variance-cubic/} (upper bound for all components: \texttt{audit\_hostile\_A.md}, \texttt{blind\_reconstruction\_A.md}).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NS09} F.~Nazarov, M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer.\ J.\

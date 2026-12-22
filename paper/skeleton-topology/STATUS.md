@@ -2,11 +2,19 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/skeleton-topology
 
-**Status: new version (version 3), draft, waiting for two paper audits.** 22 December 2026, 01:23 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "On the topology of the skeleton of the gradient flow of the Gaussian entire function potential", 44 pp. Problem N068 (Nazarov, Sodin and Volberg, Question 12.5).
-- `main.tex` md5 1e87f2c32cccc4dfd86e42ea29f9a6e8, `main.pdf` md5 18b55b669d3b7f746ea98f3b1d2bd04a. Four pdflatex runs; no errors, warnings, undefined references, overfull or underfull boxes; no auxiliary files here.
-- Version 2 (33 pp., `main.tex` md5 dfc8bf41a9472a4df3626cd78c689622) passed two paper audits: `git show b80cef96:paper/skeleton-topology/main.tex`; its status file is `STATUS_v2.md`. The files `AUDIT_paper_*` and
+Version 3, 22 December 2026, 02:45 PT.
+
+- Title: "On the topology of the skeleton of the gradient flow of the Gaussian entire function potential", 45 pp. Problem N068 (Nazarov, Sodin and Volberg, Question 12.5).
+- `main.tex` md5 73f2d6017759727cc1a5d3f179ec8906, `main.pdf` md5 b4d3cb415c7f3aeabba360c7dc1048e7. Four pdflatex runs; no errors, warnings, undefined references, overfull or underfull boxes; no auxiliary files here.
+- Paper audits of version 3 (audited `main.tex` md5 1e87f2c32cccc4dfd86e42ea29f9a6e8, 44 pp.): `AUDIT_paper_1_v3.md` md5 5152664e7674b48afebace6982a8b6cc, ACCEPT WITH FIXES (6 minor); `AUDIT_paper_2_v3.md` md5 3714d73e3f84f3d3efe6a456183f7bd1, ACCEPT WITH FIXES (7 minor).
+  All 13 fixes are applied; for the three places that both audits correct (Proposition 2.4, Remarks 2.3 and 5.7) the two texts are combined. List of the changes: `REVISIONS.md`, last section.
+- Remark 2.7 (metrics of nonpositive curvature) is the optional proposition of auditor 1 (`code_audit1_v3/optional_curvature.diff`), stated as a remark with its complete proof. It has two readers: auditor 1 (author of the proof) and the writer of this paper, who checked every step
+  and tested the statement by an independent quadrature for 400 densities. It answers the question that stood in Section 12(3).
+- The theorem on the sphere (simply connected domains of area at most 2π) is **not** cited: the wording of `code_audit2_v3/without_iva3.diff` is used ("Partial answers are given in [Iva3]", Section 12(4)), which is true for every version of `paper/sphere-skeletons`. When version 3 of that paper is final, the two
+  sentences may be restored (optional).
+- Version 2 (33 pp., `main.tex` md5 dfc8bf41a9472a4df3626cd78c689622) passed two paper audits: `git show b80cef96:paper/skeleton-topology/main.tex`; its status file is `STATUS_v2.md`. The files `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `AUDIT_paper_*_v2.md` and
   `code_audit*_v2/` belong to versions 1 and 2. What changed, with a table of old and new numbers: `REVISIONS.md`, last section.
 
 ## 1. Main statements and what has been checked
@@ -20,23 +28,20 @@ Curated by Paata Ivanisvili
 | Theorem 1.7 (isthmuses; degree two; infinitely many of both) | Theorem C | audit VALID, blind VALID | the constructor's two explicit functions; persistence lemmas written anew |
 | Theorem 1.13 (finite subgraphs) | Theorem D | target `skeleton-configurations`: audit VALID WITH FIXES (one definition), blind VALID | a third proof (`skeleton-topology-2/audit_hostile_A.md`, §7), read by a second reader (`check_additions_B.md`: VALID) and written out in full here |
 | Theorems 1.4, 1.8, 1.9, 1.11, Proposition 1.10, Corollary 1.12 | "Earlier results" | target `skeleton-topology`; two paper audits of version 2 | text of version 2 (see `REVISIONS.md` for the few edits) |
-| Sphere: last sentence of the discussion of Theorem 1.5 in Section 1.4, and Section 12(4) | (problem N069) | target `skeleton-sphere-pendant`: audit VALID, blind VALID | not proved here; cited as [Iva3] |
+| Section 12(4), "Partial answers are given in [Iva3]" | (problem N069) | – | `paper/sphere-skeletons`, any version |
 
-**[Iva3] is `paper/sphere-skeletons`.** Its present version 2.1 does not yet contain the theorem that is cited (simply connected domains of area at most 2π; no vertex of degree one for N ≥ 2; no isthmus for N = 3).
-The next version of that paper must appear before this one or together with it; otherwise delete these two passages. The text uses only claims that both checks cover: "without degenerate critical points and without saddle
-connections" stands there because the supplement for all N without this condition still waits for a second reader.
-
-## 2. Statements that so far only one person has checked: please check them with special care
+## 2. Statements that only one person had checked before the paper audits
+Both paper auditors read the following proofs line by line; verdict for each of them: complete and correct (with the fixes to items 3 and 4 that are now in the text). Remark 5.8 was also confirmed by two further programs of the auditors.
 1. **Remark 5.8** (a bulb with exactly one zero; computer-assisted). The data come from `skeleton-topology-2/audit_hostile_A.md`, §6.3; `AUDIT.md` there says "not yet checked; not on the sheet". The remark contains a complete proof that
    uses `code/cert_bulb.py` (new). The proof of injectivity in the paper (Kaplan's criterion, ball arithmetic) is new too. Theorem 1.6(a) is called sharp only with reference to this remark, and Section 12(1) mentions it.
 2. **Remark 2.6** (the constant ½ is best possible).
 3. **Remark 5.7** (multiply connected domains). The audit had only numerical examples with one hole.
-4. Remark 2.3: the extension to densities Σ|Φ_k′|² was confirmed by the second reader; the two classes of surfaces (hyperbolic plane, minimal disks) are elementary, but nobody else has read the formulas.
+4. Remark 2.3: the extension to densities Σ|Φ_k′|² was confirmed by the second reader; the two classes of surfaces (hyperbolic plane, minimal disks) are elementary, but before the paper audits nobody else had read the formulas.
 5. Proposition 2.5(b), (c): the same computation is in `skeleton-sphere-pendant` (caps of area larger than 3π), VALID in both checks; the wording for densities is new.
 6. Section 11 as a text: the mean value argument for q ≤ Cη² in Lemma 11.3(a), the C²-perturbation built into Proposition 11.4, the equivalence by the rotation principle, and the choice of the disks and paths in Section 11.5.
 7. Section 4.2, proof of Theorem 1.6(b), and Lemma 5.6: complete proofs in an arrangement that differs from the reports.
 
-## 3. Where a referee should look first
+## 3. Where a referee may look first
 - Proposition 2.2 with the limit N → ∞; Proposition 2.4, Steps 1 to 4 (no assumption on the boundary at the sink).
 - Theorem 1.6(b): the claim K ∩ Q = σ_* ∪ {m}, and the end of the proof.
 - Lemmas 5.1 to 5.3; Proposition 5.4 (signs of the three terms of u′, value of u″(0)); Proposition 5.5 (the bound for k and the order: r, θ, then δ).
@@ -54,7 +59,7 @@ All fixes that the audits require for these statements are in the text: the read
 
 ## 5. Literature
 Statements compared with the source for this version: [JJT91, Theorems A and B], [AGM01, Proposition 2], [Kap52, Theorems 1 and 2], [Iva1] (all numbers against its version 1.1). [Pom92]: theorem numbers as in the blind
-reconstruction, not compared with the book again. [Li26], [DJYZ26]: only the arXiv pages were read. The other references are those of version 2. The bibliographic data of all new references were checked.
+reconstruction, not compared with the book again. [Li26], [DJYZ26], [DJY26]: abstracts read here, main theorems also read by the auditors. The other references are those of version 2. The bibliographic data of all new references were checked.
 
 ## 6. Programs
 `python3 cert_bulb.py` in `code/` (python-flint; a few seconds) must end with "RESULT: CERTIFIED". The programs for Theorems 1.9(c) and 1.11 are those of version 2 with new section numbers in the comments; see `REVISIONS.md`.
@@ -62,5 +67,5 @@ Floating-point tests made while the text was written (not in the paper): Theorem
 
 ## 7. Consequences elsewhere
 - Corollary 1.12 (cited in `paper/gef-basins`) and Theorem 1.4 (cited in `paper/sphere-skeletons`) keep their numbers. `paper/sphere-skeletons` also cites "Section 2.4" (plane topology), which is now Section 3.4: to be changed in its next version.
-- Sheet N068: its list of earlier results quotes the numbers of version 2, and its line on the paper says "version 2, 33 pp."; both must be changed when this version is final (table in `REVISIONS.md`).
-- `NOTE_prepared_status_sentences.md` is obsolete, and the prepared copy in `/tmp/coord/prepared_old_papers/skeleton-topology/` must not be applied.
+- Sheet N068: its list of earlier results quotes the numbers of version 2, and its line on the paper says "version 2, 33 pp."; both are changed on 22 December 2026 (table in `REVISIONS.md`).
+- The prepared copy in `/tmp/coord/prepared_old_papers/skeleton-topology/` must not be applied.

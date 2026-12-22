@@ -1,20 +1,113 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `nodal-variance-lower`, parts A, B and C (N096, N225, N088; 21–22 December 2026, PT)
+# AUDIT — target `nodal-variance-lower`, parts A to E (N096, N225, N088; 21–22 December 2026, PT)
 
-**Subject.** Lower bounds for the variance of the number of nodal components of the random spherical harmonic f_n of degree n and of the random plane wave F.
+**Subject.** Lower bounds for the variance of the number of nodal components of the random spherical harmonic f_n of degree n, of the random plane wave F, and of other stationary Gaussian fields in the plane.
 
 | Part | Result | Status |
 |---|---|---|
-| B | Var N(f_n) ≥ c n/log n; Var N(R;F) ≥ c R/log R | VERIFIED, 22 December 2026 |
+| E | **Var N(f_n) ≥ c n; Var N(R;F) ≥ c R** | VERIFIED, 22 December 2026 |
+| D | non-isotropic plane waves F_a: Var N(R;F_a) ≥ c R³ for some a; isotropic wave: ≥ c R² under an open hypothesis; planar fields with a regular spectral density: ≥ c R² at every level | VERIFIED, 22 December 2026 |
+| B | Var N(f_n) ≥ c n/log n; Var N(R;F) ≥ c R/log R | VERIFIED, 22 December 2026; superseded by part E |
 | C | for fixed ρ > 2j: c n² ≤ Var N_ρ(f_n) ≤ C n² log n; Var N_ρ(R;F) ≥ c R² (components of diameter ≤ ρ/n, resp. ≤ ρ) | VERIFIED, 22 December 2026 |
 | A | conditional lower bound through one zonal shift | VERIFIED, 21 December 2026 |
 
-Later parts of the target, if any, are not covered by this record.
+Parts F and G (`constructor_A6.md`: stationary fields with a non-singular spectral measure in every dimension; `constructor_A7.md`: regular ensembles on the sphere) are not covered by this record yet.
+
+---
+
+# Part E — all components, the linear lower bound (N096 goal (b); N225, Question 2)
+
+## Verdict (22 December 2026, 02:41 PT): VERIFIED — partial results on N096 and N225
+N(f_n) is the number of components of {f_n = 0} on 𝕊²; N(R;F) is the number of components of {F = 0} contained in the disc of radius R, F the random plane wave with covariance J₀(|x−y|).
+1. **Theorem G.** There are c > 0 and n₀ with Var N(f_n) ≥ c n for all n ≥ n₀; the same for the number of nodal domains.
+2. **Theorem G′.** There are c > 0 and R₀ with Var N(R;F) ≥ c R for all R ≥ R₀.
+
+Before: n^σ with a small unquantified σ (Nazarov–Sodin 2020), and c n/log n (part B). So goal (b) of N096 holds for spherical harmonics with σ = 1. No values of c, n₀, R₀ are given.
+
+## Files
+| File | md5 | Remark |
+|---|---|---|
+| `constructor_A5.md` | e6388307ba8e09618153bb1ac33b9f7d (audited); 8cdffc291e66365c5fb512289183b631 (now) | since the audit only the last section, "Errata after the audit", was added |
+| `audit_hostile_E.md` | bf93e94ba85342861dbdc0429ed9d08a | hostile audit |
+| `blind_statements_E.md` | 484be72a334f3aabc6e2bd998b772dba | statements |
+| `blind_reconstruction_G.md`, Section 6, with `blind_reconstruction_F.md`, Section 3 | f6e477ee5c46f783dfee028fd8d916a5, 0edaf4e367c1d6c382db6a4e1129138b | independent proof (see below) |
+
+`code_A5/`, `code_audit_E/`: numerical tests; no proof depends on them.
+
+## Checks
+- **Hostile audit E** (22 December, 01:51–02:42 PT; verdict 02:26 PT). All lemmas, all steps and both theorems VALID; no gap. Fixes F1–F7 concern credit and wording; the auditor has checked the errata. Tests: the count along straight paths of random plane waves agrees with the sign rules of Lemma 5.1 at all 435 events of 14 paths; all inequalities of Lemma 6.2 hold for hostile point sets; an end-to-end test on the sphere for n = 30 confirms signs and factors.
+- **Independent proof** (22 December, 02:22 PT): Section 6 of `blind_reconstruction_G.md`, with Proposition 2 of `blind_reconstruction_F.md`. Its author worked on the statements of parts F and G and found the two bounds as a by-product. He states that they are not contained in the statements given to him. (The present version of `blind_statements_G.md`, saved at 02:06 PT, does contain the bound for spherical harmonics, as an example; he had read the file at 02:03 PT, and his text quotes only the case without antipodal symmetry.) In any case he had seen no proof, so the level is 1 (statements only) or better. Same powers. The structure is the same (resampling at about c n saddles with a small loop, comparison with a second law, Kac–Rice count of all other changes). Different: the second law is given by a positive operator that depends on the first field and is controlled by trace inequalities; only saddles with critical values of one sign are used.
+- **Third reading** by the recorder: `constructor_A5.md` read completely; `blind_reconstruction_F.md`, Section 3 (Proposition 2), and `blind_reconstruction_G.md`, Sections 1–4 and 6, read line by line, 02:41 PT: no gap. The constants are chosen in a correct order in both proofs.
+
+## Fixes of the audit
+| Fix | Content | Status |
+|---|---|---|
+| F1, F2 | comparison with a second law, and the count of the changes along a path by the Kac–Rice formula: Beliaev–McAuley–Muirhead 2022, §2.3 and §4, with a lemma of Chatterjee and the total variation distance | on the sheets N096, N225; errata |
+| F3 | the χ²-distance is bounded for arbitrary correlations | on the sheets N096, N225; errata |
+| F4 | variances change by ±2τ, standard deviations by ±τ | on the sheets N096, N225; errata |
+| F5 | σ = 1 only for spherical harmonics | on the sheet N096; errata |
+| F6 | source of the numerical value 0.12 n² | errata |
+| F7 | Nazarov–Sodin have additive terms at a positive proportion of their saddles, too; new are loops of bounded size | on the sheets N096, N225; errata |
+
+The sentences with the older bounds were changed on N096, N225, N088 and N094.
+
+## Known and new
+- *Known:* as in part B; the scheme of a second law and the count along a path (D. Beliaev, M. McAuley, S. Muirhead, Probab. Math. Phys. 3 (2022), 105–144; bounds for the random plane wave at levels ℓ ≠ 0).
+- *New as far as we can tell:* the order n (and R), the local construction, and the second law that depends on the first field. Searches of the audit, 22 December 2026, 01:55–02:26 PT (arXiv, works citing the two papers above, web): no explicit exponent at level 0 found. OpenAlex did not answer.
+
+## What stays open
+The order of Var N(f_n) (conjecture: n^(2+o(1)); bounds now c n and C n³, the upper one from `targets/nodal-variance-cubic/`) and of Var N(R;F) at the nodal level (bounds now c R and o(R³), the upper one from `targets/level-count-clt/`); every lower bound n^σ with σ > 1; general regular ensembles (part G).
+
+---
+
+# Part D — the spectral measure as a parameter (N225, Question 2)
+
+## Verdict (22 December 2026, 02:41 PT): VERIFIED — partial results on N225; for the isotropic plane wave conditional
+For a smooth positive function a on the unit circle with a(−ξ) = a(ξ) let F_a be the stationary Gaussian field in the plane with the spectral measure a dθ/2π, and ν(a) = lim 𝔼N(R;F_a)/(πR²). F_1 is the random plane wave.
+1. **Theorem D.** (i) inf ν(a) = 0 < ν(1) (known, see below). (ii) If ν(a₀) ≠ ν(b), then Var N(R;F_a) ≥ c R³ for large R, for a = (1−s)a₀ + sb and all s in a set of positive measure. More precisely, the bound holds for every a for which liminf_(τ→0+) τ⁻¹|ν(a+τb) − ν(a)| > 0 with some smooth b.
+2. **Theorem E.** R²|ν(1+εb) − ν(1)| ≤ CR + C exp(CRε²)(Var N(R;F_1))^(1/2) for R ≥ R₀, 0 < ε ≤ ε₀. *Conditional consequence:* if liminf_(ε→0+) ε⁻²|ν(1+εb) − ν(1)| > 0 for one b, then Var N(R;F_1) ≥ c R². **This hypothesis is open**; numerical experiments support it.
+3. **Theorem F.** Let the spectral measure of a stationary Gaussian field in the plane have a density ρ, let ξ·∇√ρ be a function, and ∫(1+|ξ|¹⁰)(ρ + (ξ·∇√ρ)²)dξ < ∞. Then for every ℓ the number of components of {F = ℓ}, and of {F ≥ ℓ}, in the disc of radius R has variance ≥ c R² for large R.
+
+By Theorem D (ii) the assumptions of Theorem 1 of Sodin's lecture notes do not imply a variance of volume order at the nodal level. Not claimed: a value of s in Theorem D, or that every non-constant a gives the order R³.
+
+## Files
+| File | md5 | Remark |
+|---|---|---|
+| `constructor_A4.md` | 829282203fb0a0a31396692008af3cd4 (audited); fec1cba40f0c972cd85db62d7dd8f383 (now) | since the audit only the last section, "Errata after the audit", was added |
+| `audit_hostile_D.md` | 8fe1d642679864b1faf9662ec47280fb | hostile audit |
+| `blind_statements_D.md`, `blind_reconstruction_D.md` | eef652b3bfe18769de4be60e0825f05a, 0924385bccceadf9cadd6f8794d7ec06 | blind reconstruction, level 1 |
+
+`code_A4/`, `code_audit_D/`, `code_blind_D/`: numerical tests; no proof depends on them.
+
+## Checks
+- **Hostile audit D** (22 December, 01:40–02:17 PT). All lemmas and Theorems D, E, F VALID; no gap. Fixes F1–F5 concern credit and wording. Additions: the criterion with the lower derivative in Theorem D (A1), excursion sets in Theorem F (A2), the upper bound C R^(7/2) for the fields F_a in squares (A3, from Beliaev–McAuley–Muirhead 2025, Theorem 4).
+- **Blind reconstruction D** (level 1, statements only; 22 December, 01:40–01:53 PT). Theorems D, E, F VALID with complete proofs of its own; no correction. The structure is the same (χ²-distance of two Gaussian laws, fields driven by the same white noise, Kac–Rice count along the segment between them). Different: a self-contained proof of part (i); the interpolation is made non-degenerate by an auxiliary noise; the smaller factor (exp(CRε²)−1)^(1/2) in Theorem E; a sufficient condition for Theorem F (for instance a Schwartz covariance function).
+- **Third reading** by the recorder, who is the author of the audit and opened the reconstruction only after the verdict: read completely, no gap. A1 follows from its Lemma 5 in the same way. The case {F ≥ ℓ} of Theorem F (A2) is also contained in Theorem H of part F, for which `blind_reconstruction_F.md` has a complete proof.
+
+## Fixes of the audit
+| Fix | Content | Status |
+|---|---|---|
+| F1 | Theorem D (i) is known: P. Kurlberg, I. Wigman, Adv. Math. 330 (2018), 516–552, Theorem 1.3 and Lemma 3.5 | on the sheet N225; errata |
+| F2 | the method of Beliaev–McAuley–Muirhead (2022) was misattributed | on the sheet N225; errata |
+| F3, F4 | two sentences in remarks | errata |
+| F5 | hypothesis of Theorem F completed in the sheet text; Theorem E marked as conditional | on the sheet N225; errata |
+
+## Known and new
+- *Known:* Theorem D (i) and the continuity of ν (Kurlberg–Wigman 2018); the strategy "change a parameter on which the mean count depends, and bound the distance of the two laws" with the level as the parameter (Beliaev–McAuley–Muirhead 2022, Theorems 2.7 and 2.15).
+- *New as far as we can tell:* Theorem D (ii), Theorem E, and Theorem F in this generality. For white-noise fields with decaying kernels the order R² was known before (items (3) and (8) of the sheet N225 and the credits there).
+
+## Worth on the sheets
+N225: items (13)–(15). N096: one conditional sentence that refers to item (14). N088: nothing.
+
+## What stays open
+The hypothesis of Theorem E; the order of the variance for the fields F_a in Theorem D (between R³ and, for squares, R^(7/2)); radial jumps of the spectral density in Theorem F (covered by part F).
 
 ---
 
 # Part B — all components (N096 goal (b); N225, Question 2)
+
+*Superseded by part E, which has the same statements without the logarithm. The record below is unchanged.*
 
 ## Verdict (22 December 2026, 01:47 PT): VERIFIED — partial results on N096 and N225
 N(f_n) is the number of components of {f_n = 0} on 𝕊²; N(R;F) is the number of components of {F = 0} contained in the disc of radius R.
@@ -51,7 +144,7 @@ Before: n^σ with a small unquantified σ (Nazarov–Sodin 2020). So goal (b) of
 - *New as far as we can tell:* the explicit exponent, the local construction of a positive proportion of additive saddles, and the treatment of the correlated values, which needs no separation of the saddles. Searches of the audit and of the reconstruction, 21–22 December 2026 (arXiv, works citing the papers above, full texts of 2025–2026, web): no explicit exponent at level 0 found. OpenAlex did not answer; the citing works come from Semantic Scholar.
 
 ## What stays open
-The order of Var N(f_n) (conjecture: n^(2+o(1)); bounds now c n/log n and C_γ n^(10/3+γ)) and of Var N(R;F) at the nodal level; every lower bound n^σ with σ ≥ 1; general regular ensembles.
+At the time of this record: the order of Var N(f_n) (conjecture: n^(2+o(1)); bounds c n/log n and C_γ n^(10/3+γ)) and of Var N(R;F) at the nodal level; every lower bound n^σ with σ ≥ 1; general regular ensembles. See part E for the present state.
 
 ---
 
@@ -110,7 +203,7 @@ Let P_n be the Legendre polynomial, Z_s = sP_n(⟨·,e⟩), D_F(w) = 𝔼F(f_n+w
 2. **Theorem 2.** Var F(f_n) ≥ n²D_F(Z_s)²/(C s⁸e^{s²} log n) for all n ≥ 2 and all s > 0, C absolute; for fixed s the denominator in Theorem 1 is (s⁸/16π²)(log n)/n² + O_s(n^{−2}).
 3. **Corollary 3 (conditional).** With D_n(s) = 𝔼N(f_n+Z_s) − 𝔼N(f_n): (i) if |D_n(s)| ≥ n^{−ε} for some s with 0 < s² ≤ ε log n, then Var N(f_n) ≥ n^{2−4ε} (n ≥ n(ε)); (ii) if |D_n(s)| ≥ c log n for a fixed s, then Var N(f_n) ≥ c′n² log n.
 
-**The hypotheses of Corollary 3 are open.** No unconditional lower bound for Var N(f_n) follows from part A. (When part A was recorded, the best one was n^σ with a small unquantified σ, Nazarov–Sodin 2020; since 22 December 2026 see part B.) Numbers for small n (D_20(4) ≈ −1.6) decide nothing for large n.
+**The hypotheses of Corollary 3 are open.** No unconditional lower bound for Var N(f_n) follows from part A. (When part A was recorded, the best one was n^σ with a small unquantified σ, Nazarov–Sodin 2020; since 22 December 2026 see part E.) Numbers for small n (D_20(4) ≈ −1.6) decide nothing for large n.
 
 ### Files
 | File | md5 | Remark |

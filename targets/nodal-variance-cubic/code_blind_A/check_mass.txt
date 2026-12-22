@@ -1,0 +1,6 @@
+n=100: max mass/(rho+M) = 3.095   max of int min(1,M^2/r) e_m^2 / (M^2(1+log+)) = 5.783
+      multiplier norm / rho: rho=10: 2.989, rho=30: 2.985, rho=90: 2.956
+n=300: max mass/(rho+M) = 3.126   max of int min(1,M^2/r) e_m^2 / (M^2(1+log+)) = 6.122
+      multiplier norm / rho: rho=10: 3.001, rho=30: 2.995, rho=90: 2.995
+n=600: max mass/(rho+M) = 3.134   max of int min(1,M^2/r) e_m^2 / (M^2(1+log+)) = 5.459
+      multiplier norm / rho: rho=10: 3.004, rho=30: 2.998, rho=90: 2.998

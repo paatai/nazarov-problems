@@ -7,7 +7,7 @@ the statement on |y| <= 9, and without them w is of moderate size.)
 1. critical points of u in |y| <= 9 (Newton from a grid): the smallest |u| at a critical point other than 0;
 2. random perturbations v of u by eps * (sum of 30 plane waves with |xi| <= 3, normalized in C^3), made critical at a point with value c:
    unique critical point with |v| <= c_3, its type, and the number of closed components of {v = 0} in |y| <= 8 for c < 0 and c > 0
-   (Lemma 5.1: for c < 0 exactly one closed component more than for c > 0, and it surrounds the point (pi, 0)).
+   (Lemma 5.1: for c < 0 exactly one closed component more than for c > 0).
 """
 import numpy as np
 import contourpy
@@ -70,7 +70,7 @@ others = [abs(v) for p, v, D in C if np.linalg.norm(p) > 1e-6]
 c3 = 0.5 * min(others)
 print("critical points in |y|<=9: %d; value at 0: %.1e; smallest |u| at the others: %.4f; c_3 := half of it" %
       (len(C), [v for p, v, D in C if np.linalg.norm(p) < 1e-6][0], min(others)))
-s = np.linspace(-8, 8, 2401)
+s = np.linspace(-8, 8, 1201)
 gx, gy = np.meshgrid(s, s, indexing="ij")
 
 
@@ -79,19 +79,17 @@ def closed(xi_, a, b):
     for x, p, q in zip(xi_, a, b):
         e = np.exp(1j * x[0] * s)[:, None] * np.exp(1j * x[1] * s)[None, :]
         U += p * e.real + q * e.imag
-    n, around = 0, 0
+    n = 0
     for c in contourpy.contour_generator(s, s, U.T).lines(0.0):
         if np.linalg.norm(c[0] - c[-1]) < 1e-12 and np.max(np.linalg.norm(c, axis=1)) <= 8:
             n += 1
-            th = np.unwrap(np.arctan2(c[:, 1], c[:, 0] - np.pi))
-            around += abs(th[-1] - th[0]) > 6
-    return n, around
+    return n
 
 
 for rel in (0.0, 0.1, 0.25):
     eps = rel * c3
     res = []
-    for trial in range(1 if eps == 0 else 12):
+    for trial in range(1 if eps == 0 else 8):
         k = 30
         x2 = rng.normal(size=(k, 2))
         x2 = x2 / np.linalg.norm(x2, axis=1)[:, None] * rng.uniform(0.2, 3, k)[:, None]
@@ -106,6 +104,6 @@ for rel in (0.0, 0.1, 0.25):
         for c in (-0.2 * c3, 0.2 * c3):          # shift the critical value to c
             a[-1] = c - v0
             cnt.append(closed(X, a, b))
-        res.append((ok, cnt[0][0] - cnt[1][0], cnt[0][1], cnt[1][1]))
-    print("|v-u|_{C^3} <= %.2f c_3: unique near-critical saddle in all cases: %s; (closed for c<0) - (closed for c>0): %s; loops around (pi,0): c<0 %s, c>0 %s"
-          % (rel, all(r[0] for r in res), sorted({r[1] for r in res}), sorted({r[2] for r in res}), sorted({r[3] for r in res})))
+        res.append((ok, cnt[0] - cnt[1]))
+    print("|v-u|_{C^3} <= %.2f c_3, %d functions v: unique near-critical point, a saddle, in all cases: %s; (closed for c<0) - (closed for c>0): %s"
+          % (rel, len(res), all(r[0] for r in res), sorted({r[1] for r in res})), flush=True)

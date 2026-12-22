@@ -652,3 +652,21 @@ Edits inside this text:
 - `cert_theta.py`, `cert_theta_W.py`, `cert_tilings.py`, `cert_triangular_theta.py`, `constants.py` and the three programs in `numerics/`: only section and theorem numbers in
   comments and docstrings are changed (`git diff b80cef96 -- paper/skeleton-topology/code`). `cert_theta.py` (which uses `cert_theta_W.py`), `cert_tilings.py`, `cert_triangular_theta.py` and `constants.py` were run
   again on 22 December 2026; the outputs agree with the stored ones up to running times. The programs in `numerics/` were not run again.
+
+# Version 3, revision 1 (22 December 2026, 02:45 PT), after the paper audits of version 3
+Audited: `main.tex` md5 1e87f2c32cccc4dfd86e42ea29f9a6e8, 44 pp. Now: `main.tex` md5 73f2d6017759727cc1a5d3f179ec8906, 45 pp. No number of a section, statement, equation or figure changed; new are Remark 2.7 and the equations (2.10)–(2.12).
+
+| Request | Place | Change |
+|---|---|---|
+| Audit 2, 1 | Section 1.8 | "smooth density" → "bounded density" |
+| Audit 1, F1; audit 2, 2 | Proposition 2.4, Step 1 | uniform continuity "on compact subsets of D̄∖{a₀}" |
+| Audit 1, F2; audit 2, 3 | Remark 2.3 | smoothness of p for infinite sums; (2.6) is linear in the density |
+| Audit 1, F3; audit 2, 4 | Remark 5.7 | D is connected; its complement in the sphere is not |
+| Audit 1, F4; audit 2, 5 | after Lemma 6.2; Section 12(1) | Lemma 6.2 is used: patches with a cut edge occur with positive probability; the cut edge of Figure 1(d) would be an isthmus |
+| Audit 1, F5 | Section 1.4, references | reference [DJY26] |
+| Audit 1, F6 | Section 2 (new Remark 2.7), Sections 1.4, 1.10, 12(3) | nonpositive curvature is sufficient; the question in Section 12(3) is replaced by the statement |
+| Audit 2, 6 | Section 11.5 | ν(∂Δ) = 0 holds without changing Δ |
+| Audit 2, 7 | Section 12(1) | "and Euler's formula" |
+| Audit 2, Section 5 (`without_iva3.diff`) | Section 1.4, last sentence; Section 12(4) | the theorem on domains of the sphere is not cited |
+
+Not adopted: the suggestions S1 and S2 of audit 1 (optional, no fix requested). An unused macro was deleted from the preamble.

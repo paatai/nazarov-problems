@@ -291,3 +291,19 @@ $\sum_n(-1)^n\hat\varphi(n)=\varphi(\frac12)=0$.
 
 Bibliography additions (checked): A.~Bonami, Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions},
 C.~R.~Math.\ Acad.\ Sci.\ Paris \textbf{346} (2008), no.~1--2, 39--44, DOI 10.1016/j.crma.2007.11.013, arXiv:0711.0676.
+
+## Errata after the audit (added by the recorder, 22 December 2026)
+
+The text above is the audited version (md5 `5a90e1890826f518d6e17c2c7e096356`). No argument and no estimate changes. The numbers F1-F7 are those of `audit_hostile_A.md`, Section 8.
+
+1. (F1) Title, status line, Corollary 1, §5, §8: the source has no "in particular" part. It asks (Russian original, p. 107) only whether Δ = 1 is allowed in the inequality for all a_j ∈ C. Read "the Littlewood case a_j = 1 of the
+   question" instead of "the Littlewood part of Nazarov's question"; the sentence "In particular, is ∫|Σe(λ_jt)|dt ≥ c log N" belonged to the restatement on our sheet.
+2. (F2) §8: the remark in brackets at the end of item (0) is deleted. (F3) §8: read "this is the step where he uses Δ > 1" instead of "which forces Δ > 1".
+3. (F4) §5: "The critical length matters only for other phases" is a heuristic. What is proved: for coefficients in a common half-plane the length plays no role.
+4. (F5) §5, "Open": the open case is exactly that of real coefficients of both signs (`constructor_A2.md`, Proposition 6).
+5. (F7) Theorem 1 holds in a stronger form: for all real λ_1 < … < λ_N without separation, all L > 0 and all a_j with Re(e^{-iθ}a_j) ≥ 0, ∫_{-L/2}^{L/2}|Σa_je(λ_jt)|dt ≥ c_0 L Σ_j Re(e^{-iθ}a_j)/j with an absolute constant c_0. So
+   c(L,α) = c_0 L cos α. Two proofs: `blind_reconstruction_A.md`, §§2, 3 (Theorem R1⁺), and `audit_hostile_A.md`, Section 4 (this one is on the sheet).
+6. Proposition 4: N_0 = exp(240B/η) is admissible and does not depend on A (`blind_reconstruction_A.md`, §5).
+7. The times in the header are corrected in `constructor_A_errata.md`.
+
+For `constructor_A2.md` (md5 `3f5d3ff121896d91c6cd0200e65cef79`): (F6) in the proof of (2.7) read "at most d pairs"; the intervals Q_i are nonempty; C_R in (2.7) and C_R in Proposition 6 are different constants. In Proposition 6 the factor 1/2 can be replaced by 2/π.

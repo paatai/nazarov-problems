@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N164, plan of `SKETCH.md`: kill tests
 
-Written 22 December 2026, 00:10-02:55 PT (second version; the first version of 02:14 PT had missed Section 4).
+Written 22 December 2026, 00:10-02:45 PT (third version; the version of 02:14 PT had missed Section 4, the one of 02:38 PT had a wrong repair there).
 Literature search repeated first (arXiv, two preprint servers, web, four phrasings): since 14 December 2026 no claim of blow-up for
 `theta_t + u.grad theta + Lambda^{2 alpha} theta = 0`, `alpha > 0`, was found. The two manuscripts for the plane treat `alpha = 0`.
 
@@ -16,7 +16,7 @@ Only Lemma R (Section 7) is a theorem. Everything else is a test of exponents wi
 - (K2) *Forward evolution only.* Strip `j+1` leaves the almost periodic class when it becomes active, except in its own small box. After that only the size of its field is known, and this field excites wave numbers `0 < k < 1` of strip `j` which grow by `exp(c kappa l^2)`, `l = log(R_j/R_{j-1})`. This is far more than `a_j/a_{j+1} <= e^{2l}`.
 - (K3) *Width of the region that is compressed.* A growing wave which stretches by `e^l` compresses in a linear way only the labels `|y| <= C/l^2` (in units of the width of its own strip). The dissipation before the first stage forces `w_{j+1}/w_j >= const` on average. So strip `j+1` does not lie in the region that is compressed, once `l_j` is large.
 
-**Each of the three has a repair at the level of exponents** (Sections 2-4), and the three repairs are compatible (table in Section 1): `kappa` a fixed small constant, `q = 1 + eta alpha`; coefficients prescribed at the final time and realized by tiny initial data; the missing factor `l^{-2}` in the ratio of the widths is produced by the preceding stage, because labels are captured gradually by a growing wave.
+**Each of the three has a repair at the level of exponents** (Sections 2-4), and the three repairs are compatible (table in Section 1): `kappa` a fixed small constant, `q = 1 + eta alpha`; coefficients prescribed at the final time and realized by tiny initial data; the missing factor `l^{-2}` in the ratio of the widths is produced by the preceding stages, because labels are captured gradually by a growing wave.
 
 **The repaired plan is not a modification of N169.** Its strip problem is close to N169, but the repairs need new propositions with nonlinear flow maps, strongly diffused strips and function-valued unknowns (Section 6 and `SKELETON.md`). None of them is proved. I do not see a contradiction in any of them.
 
@@ -39,7 +39,7 @@ Base `X = R_{j-1}` (total stretching before strip `j` acts), `L = log X`, `l = l
 | late curvature of the plateau of strip `j-1` | `R_{j-2}^{2 alpha - kappa}` | `X^{-(C_1-2) alpha/q}` | `X^{-(kappa-2 alpha)/q}` |
 | damping exponent of the wave from time 0, `G_j` | `T (X^2/w_j)^{2 alpha}` | `X^{4 alpha}` | `X^{4 alpha}` |
 | growth exponent available | `mu^3 Q_j` | `X^{(q-1) C_1 alpha}` | `X^{eta kappa alpha}` |
-| diffusion of strip `j` before the first stage | `T w_j^{-2 alpha}` | `L^{2 alpha A}` | `L^{2 alpha A}`, `2 alpha A = 2 log(1/gamma)/eta` |
+| diffusion of strip `j` before the first stage (`x_j` = thickness of its fronts at time 0) | `T x_j^{-2 alpha}` | `x_j = w_j`: `L^{2 alpha A}` | `x_j ~ C_*^{-j}`: `L^{eps}`, `eps = 2 log C_*/eta` |
 
 | Test | Condition | Sketch | Repaired |
 |---|---|---|---|
@@ -51,12 +51,12 @@ Base `X = R_{j-1}` (total stretching before strip `j` acts), `L = log X`, `l = l
 | (F) smooth data | `a_j w_j^{-m} -> 0`, waves `<= exp(-Q_j^{1/2})` | yes | yes |
 | (G) flat plateau (missing in the sketch) | `(kappa - 2 alpha)/q > (1 - 1/q)(1 - q kappa)` | **no** (K1) | yes: `kappa > 2 eta alpha` |
 | (H) dissipation below the resolution of the strip problem | `<= D_j^{-4}` | no (only `Q_j^{-P}`) | yes: `kappa > 6 eta alpha` |
-| (I) widths at time 0 | `w_j/w_{j-1} = q^{-A} = gamma < 1`, `2 alpha A < 1` | `log q > 2 alpha log(1/gamma)` | `eta > 2 log(1/gamma)` |
+| (I) strips survive the time before the first stage | `T x_j^{-2 alpha} << L_j` | `2 alpha A < 1` | `eta > 2 log C_*` |
 | (I') strip `j+1` lies in the compressed region of strip `j` | ratio of the widths `<= C log l/l^2` when strip `j` acts | **no** (K3) | only with gradual capture, Section 4 |
 | (J) forward evolution after strip `j+1` is active | `c kappa l^2 << l` | **no** (K2) | **no**: needs prescribed coefficients |
 | (K) prescribed coefficients are tiny at time 0 | `G_j << mu^3 Q_j` | same as (B) | same as (B) |
 
-Order of the choices in the repaired regime: `C_0`, `c_6`, `kappa`, `gamma`, `eta`, then `alpha_0`.
+Order of the choices in the repaired regime: `C_0`, `c_6`, `kappa`, `C_*`, `eta`, then `alpha_0`.
 
 ## 2. (K1): the plateau of the older strip
 
@@ -91,18 +91,22 @@ In N169 `w_{j+1}/w_j = exp(-sqrt{l})`, far below `mu`, so this plays no role the
 With dissipation: strip `j` has to survive a time `t_1 > 0` (the time that the first strip needs) at its initial width, so `w_j >= c (t_1/L_j)^{(1-2 alpha)/(2 alpha)}`. By (A) and (C), `L_j` grows at most like `C(alpha)^j`. So `w_{j+1}/w_j` is bounded below by a constant on average, while `mu <= C/l_j^2 -> 0`.
 Without a new idea the cascade stops at `log L_j ~ C(alpha)`: from `w_{j+1} <= C w_j/l_j^2` and `l_j >= c alpha L_j` one gets `log(1/w_j) >= c_alpha (log L_j)^2`, against `log(1/w_j) <= (1/2 alpha) log L_j + C`.
 
-**Repair (gradual capture).** Two labels `y > y'` in the range `mu << y < c sqrt(r_0)` are compressed by factors whose quotient is about `exp((pi/4)(y - y')/mu)`. Put the fronts of strip `j` at `y = (4/pi) mu_{j-1} xi`, `xi = A log l`, when strip `j-1` acts, and those of strip `j+1` at `gamma y`. Then stage `j-1` reduces the ratio of the widths of the strips `j+1` and `j` from `gamma` to about `l^{-A(1-gamma)}`. With `A` slightly larger than 2 this is the ratio needed for stage `j`. The strips `j+2, j+3, ...` lose in the same way, by `l^{-A gamma (1-gamma)}` and so on.
-Price: strip `j` lies in the nonlinear region of the flow of strip `j-1`; its profile is distorted by the logarithmic label map `Y' -> 1 + log Y'/(A log l)`. The fronts at time 0 have to be thinner by a factor `exp(-C (log j)^2)`, which is harmless in (I), and the profile at time 0 has to be computed from the flow map.
+**Repair (gradual capture).** Two labels `y > y'` in the range `mu << y < c sqrt(r_0)` are compressed by factors whose quotient is about `exp((pi/4)(y - y')/mu)`. So the wave of strip `i` itself separates the strips `i+1` and `i+2`, if the fronts of strip `i+1` sit at `xi = 2 log l + O(log log l)` and those of the later strips at `xi = xi_* = O(1)`. After stage `i` the ratio of the widths of the strips `i+2` and `i+1` is about `log l/l^2`, which is what stage `i+1` needs.
+This can be done in the same way in every stage. The later strips then have to accumulate: in stage `i` all strips `j >= i+2` have their fronts near the boundary of one common core `|y| <= (4/pi) mu xi_*`, and in each stage the relative gap between the front of strip `j` and the core grows by a factor `<= C_*` (about `1 + xi_*`), until it is `O(1)` in stage `j-3` and `log l` in stage `j-1`. So at time 0 *all strips have comparable widths*; what separates them is the thickness `x_j ~ C_*^{-j}` of their fronts, which accumulate at the two lines `|z_2| = w_infinity`. The data near these lines look like `const - exp(-(|z_2| - w_infinity)_+^{-sigma})`, `sigma = log q/log C_*`.
+I iterated the label maps backwards numerically in the model (`q = 1.05`, 160 stages, `xi_* = 0.5`): the pattern closes up, with the rate `1.83` per stage.
+(A constant ratio `w_{j+1}/w_j = gamma < 1` at time 0 does not fit a pattern in which all stages are alike. It would need stages of different kinds.)
+Price: every strip lies in the nonlinear region of the flow of the preceding strips. Its profile at time 0 has to be computed from the flow map, and the plateau of strip `j` has to be flat right up to its own fronts.
 
 ## 5. No parameters work in the geometry of N169
 
 Assume: (a) all strips are present at time 0 with widths `w_j`; (b) each strip carries one growing wave with `r_0 <= C mu`; (c) strip `j` stays, during its active time `s ~ Q_j`, in the linear part of the flow of strip `j-1`, hence `Q_j <= R_{j-1}/R_{j-2}`; (d) the wave of strip `j` is present at time 0, hence `G_j ~ R_{j-1}^{4 alpha} <= C Q_j L_j^C`; (e) strip `j+1` survives the compression by strip `j`, hence `R_j^{2 alpha} <= C H_j L_j^C`; (f) strip `j+1` lies in the linear label region of strip `j`, hence `w_{j+1} <= C w_j/l_j^2`.
 From (c), (d): `l_{j-1} >= 4 alpha L_{j-1} - C log L_j`. From (c), (e): `H_j <= R_{j-1}` and `L_j <= (1/2 alpha)(L_{j-1} + C log L_j)`. So `L_j` grows exactly exponentially in `j`, and (f) contradicts the survival of the strips, as in Section 4. The cascade has boundedly many steps, `log L_j <= C(alpha)`.
-For a dissipation `m(Lambda)` in place of `Lambda^{2 alpha}` the same six conditions are compatible if `m` grows more slowly than every power, for example like a power of the logarithm. For those the obstacle is (K1) alone.
+For a dissipation `m(Lambda)` in place of `Lambda^{2 alpha}` the same six conditions are compatible if `m` grows more slowly than every power, for example like a power of the logarithm. For those the obstacle is (K1).
+*(K1) with the parameters of N169* (`L_{j+1} = L_j^{5/4}`, `w_{j+1} = exp(-sqrt{L_j})`, `a_{j+1}/a_j = Q_{j+1} (w_{j+1}/w_j) e^{-c L_j}`) is violated by *every* non-constant symbol, also a bounded one. Example: `m(Lambda) = 1 - (1 - Delta)^{-1}`. The plateau of strip `j` gets curvature at the rate `a_j`. During the action of strip `j+1` (time about `L_{j+1}^C/H_j`) the variation across the label width of strip `j+1` changes by `a_j w_{j+1}^2 L_{j+1}^C/H_j`, and `a_{j+1}` is smaller than this by the factor `e^{-c L_j + O(sqrt{L_j})}`. This change happens while strip `j+1` acts, so it cannot be compensated in the data. So the cascade of N169 uses the exact conservation of `theta` along trajectories in an essential way. The exponents of the repaired regime (`H_j >= e^{2 l_{j+1}}`, `l_{j+1} = log(R_{j+1}/R_j)`) are needed for any dissipation at all.
 
 ## 6. What is missing after the repairs
 
-- (P) *Preparation.* For every `j` the data have to be such that at the start of the active time of strip `j` the solution near the origin is `const + a_j b(Y) + (prescribed tiny waves)` up to a factor `1 + O(e^{-C l})`. Before that time strip `j` has passed the nonlinear label maps of the stages `< j`; for `j` large it is strongly diffused (exponent `L_j^{eps}`) during the first stages. The profile at time 0 is a function-valued unknown.
+- (P) *Preparation.* For every `j` the data have to be such that at the start of the active time of strip `j` the solution near the origin is `const + a_j b(Y) + (prescribed tiny waves)` up to a factor `1 + O(e^{-C l})`. Before that time strip `j` has passed the nonlinear label maps of all stages `< j`; for `j` large it is strongly diffused (exponent `L_j^{eps}`) during the first stages. The profile at time 0 is a function-valued unknown.
 - (Y) *Younger strips before the last interval.* Their field at the fronts of strip `j` has to be (slow in `X`) + `O(e^{-2 G_j})`.
 - (S) *One strip.* Proposition 2.1 of N169 with the weight `exp(-min(Gamma, h(s_e - s)))`, `Gamma = 2 G_j`, instead of `alpha L`; with `S = K log Q/h` instead of `(log Q)^2/h`; with prescribed coefficients realized at the start of the interval; the dissipation enters only as an additional given field if one writes `q_j = q_j^{tr} + Upsilon_j`, where `q_j^{tr}` is transported by the full velocity and `(partial_t + u.grad) Upsilon_j = -Lambda^{2 alpha} q_j`.
 - (C) *Comparison and fixed point*, Sections 4 and 5 of N169 with (Y), (P) and local regularity of the true solution in the boxes.

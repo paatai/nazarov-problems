@@ -2,6 +2,15 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/fiid-perfect-matchings
 
+## Version 1.1 (02:41 PT, 22 December 2026): one sentence and one reference added; the paper stays FINAL
+
+Section 1.5 now says that Kun's question has a negative answer for free groups of finite rank at least 2 with the standard generators (Z. Nie, unrefereed preprint, version 2.0 of 13 December 2026, Corollary 2.2; proof read by two readers of this project, `catalog/recheck/second_reading_N196_Nie.md`). Version line on the first page.
+No theorem, proof or number of a statement changed. **The new sentence was not read by the paper auditors.** Exact old and new text: `REVISIONS.md`.
+21 pages, 32 references. `main.tex` md5 `796cec5969692682ec45022036a84868`, `main.pdf` md5 `b64e8d2b100f5f268e76ca5cf19c059a`. No warnings, no undefined references, no overfull or underfull boxes.
+The version before: `main.tex` md5 `b2b8e44682067c04c76f6407222ac78a`, `main.pdf` md5 `4ed9d6685a19f700097ebefcd7071d26`; its record follows.
+
+## Version 1
+
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 Tuesday 22 December 2026, 01:16 PT.

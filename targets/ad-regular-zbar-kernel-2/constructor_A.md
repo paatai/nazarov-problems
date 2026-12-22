@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # N053: the kernel conj(z)/z^2 on AD-regular sets. A conservation law, and rectifiability for all asymptotically piecewise smooth sets
 
-Constructor A, second attack. Main problem of the task: N053 (N054 and N060 were not touched). Started Monday 21 December 2026, 22:24 PT; this report was written Tuesday 22 December 2026, 02:30-04:30 PT.
+Constructor A, second attack. Main problem of the task: N053 (N054 and N060 were not touched). Started Monday 21 December 2026, 22:24 PT; first complete version Tuesday 22 December 2026, 02:27 PT; revised 02:48 PT (last step of Theorem C, uniform rectifiability in Theorem A, exact form of Huovinen's set; no claim changed).
 
 **Status: PARTIAL (the question of the sheet stays open).** Proved:
 (A) there are compact AD-regular measures (concentric circles with radii in golden ratio squared) for which T_K 1 = 0 almost everywhere. So the plan "classify the AD-regular reflectionless measures as lines and 60-degree stars" of the first pass is not available.
 (B) a conservation law for reflectionless measures: a bounded density h, equal to theta^2 e^{-4 i alpha} on rectifiable parts (theta = linear density, alpha = angle of the tangent), whose means are transported from one scale to all smaller scales.
 (C) if T_K is bounded on an AD-regular mu which is not uniformly rectifiable, then some blow-up limit of mu is reflectionless, has CONSTANT h, and is not contained in a line.
-(D), (E) such a limit is never piecewise C^1. Hence no AD-regular set all of whose blow-up limits are piecewise C^1 is an example for N053. This removes the class "sets of Huovinen type", which the sheet lists as open: every construction in which, at step k, each curve is replaced by N_k -> infinity small copies of piecewise C^1 patterns.
+(D), (E) such a limit is never piecewise C^1. Hence no AD-regular set all of whose blow-up limits are piecewise C^1 is an example for N053. This removes the class "sets of Huovinen type", which the sheet lists as open: Huovinen's set itself, and every construction in which, at step k, each curve is replaced by N_k -> infinity small copies of piecewise C^1 patterns.
 Not claimed: that a non-flat reflectionless AD-regular measure with constant h does not exist. This is exactly what is missing for a negative answer to N053 (Section 7).
 
 ---
@@ -41,15 +41,15 @@ General rings: radii r_0>r_1>... with r_{i+1} <= q r_i, q<1, uniform masses m_i>
 
 **Theorem D.** nu AD-regular, unbounded support, reflectionless, constant h_0; X closed and discrete; every point of supp nu \ X has a neighbourhood in which supp nu is a C^1 arc. Then nu = D H^1|_L for a line L of direction e^{i alpha}, and h_0 = D^2 e^{-4i alpha}.
 
-**Corollary E.** mu AD-regular; every nu in W(mu) is, off a closed discrete set, locally a C^1 arc. If T_K is bounded on L^2(mu), then mu is UR. The hypothesis holds for the sets of Huovinen (N_k -> infinity).
+**Corollary E.** mu AD-regular; every nu in W(mu) is, off a closed discrete set, locally a C^1 arc. If T_K is bounded on L^2(mu), then mu is UR. The hypothesis holds for Huovinen's set [Huo01, Theorem 3.1], which is purely unrectifiable; so T_K is unbounded on it.
 
 # 2. Claim ledger
 
 | Claim | Tag | Uses |
 |---|---|---|
-| Theorem A | [proved] | David-Semmes: singular integrals are bounded on UR sets (for the boundedness only) |
+| Theorem A | [proved] | David: singular integrals are bounded on regular curves (for the boundedness only) |
 | Theorem B | [proved] | nothing |
-| Theorem C | [proved] | Hytonen-Kairema adjacent dyadic systems; Melnikov's identity; T(1) theorem; Mattila-Melnikov-Verdera |
+| Theorem C | [proved] | Hytonen-Kairema adjacent dyadic systems; Melnikov's identity; David-Semmes: the geometric lemma (Carleson condition for beta_1) implies UR |
 | Theorem D | [proved] | nothing |
 | Corollary E | [proved] | Theorem C, D |
 | identity (3.6) tested on closed curves, 1e-14; row of vertical segments, mean theta^2 = 1.00000; rings, 1e-12 | [numerical] | code_A/ |
@@ -103,8 +103,9 @@ dbar(uC^2)+(1/3)d(C^3) = (i/2)(2i pi^3D^3)(1-1/3) H^1|_R = -(2/3)pi^3D^3 H^1|_R,
 For general alpha substitute z=e^{i alpha}z': C = e^{-i alpha}C', u = e^{-3i alpha}u', dbar = e^{i alpha}dbar', d = e^{-i alpha}d'. Hence h_0 = D^2e^{-4i alpha}. QED
 
 **(c).** Sum over the periods symmetrically: sum_n c(z-n) = pi cot(pi z), sum_n K(z-n) = pi cot(pi z) - 2 pi^2 i y/sin^2(pi z) (y=Im z). So, up to constants, C_nu and u_nu are the integrals of these odd kernels over one period; they tend to -+ i pi D as y -> +-infinity, exponentially fast.
-With this normalization of u_nu the constant lambda is 0: test (1) with functions phi that depend only on y near the strip and equal 1 on it, averaged over a period; by oddness of the kernel the self-interaction of a period is 0, so pi(-lambda)D = 0.
-Now take phi=chi(y), chi=1 near [-H,H], chi=0 for |y| large, and integrate over one period (use the periodization of a partition of unity in x). Then -int_0^1 int (uC^2 (i/2)chi' - (1/3)C^3(i/2)chi') dy dx. For y>H the bracket uC^2-(1/3)C^3 has x-mean (2/3)i pi^3D^3: all the functions are 1-periodic series in e^{2 pi i z} with coefficients polynomial in y and only non-negative powers, so only the constant terms contribute. For y<-H it is -(2/3)i pi^3D^3.
+Write nu_P for nu restricted to a period strip P={0<=x<1}, K_per, c_per for these two odd kernels (dbar K_per=-d c_per, both 1-periodic), and u' = int K_per(z-w)dnu_P(w), C' = int c_per(z-w)dnu_P(w). So u = u'-lambda' for a number lambda', and we may take C = C'.
+*lambda'=0.* Let phi=psi(x)chi(y), psi in C_c^infinity(R) with sum_n psi(x+n)=1, chi in C_c^infinity(R), chi=1 near [-H,H], where supp nu lies in |y|<H. By the computation of Lemma 3.2(i) and (3.2) for the periodic kernels, (1) tested with phi reads (1/2)iint_{P x P}K_per(w-w')(Phi(w)-Phi(w'))dnu dnu = lambda' int_P Phi dnu, Phi(w)=sum_nphi(w+n)=chi(y). As Phi=1 on supp nu, the left side is 0 and lambda' D=0.
+Now test (2'): dbar(uC^2)+(1/3)d(C^3) = -(2pi^3/3)h nu with the same phi. uC^2 and C^3 are 1-periodic in x and sum_npsi'(x+n)=0, so the terms with psi' cancel, and the left side is -int_0^1 int (uC^2 (i/2)chi' - (1/3)C^3(i/2)chi') dy dx. For y>H the bracket uC^2-(1/3)C^3 has x-mean (2/3)i pi^3D^3: all the functions are 1-periodic series in e^{2 pi i z} with coefficients polynomial in y and only non-negative powers, so only the constant terms contribute. For y<-H it is -(2/3)i pi^3D^3.
 As int_{y>H}chi'=-1 and int_{y<-H}chi'=1, the result is -(2/3)pi^3D^3. By (a) it equals -(2pi^3/3)int_period h dnu. So int_period h dnu = D^3. The other statements follow from (b), since |h|=theta^2 and nu(period)=D. QED
 
 **(3.6) Remark (what is behind it).** For a finite measure theta H^1 on smooth closed curves the same computation gives int u_pv C_pv dmu = (pi^2/3) int theta^2 e^{-4i alpha} dmu (principal values). This was tested numerically to 1e-14 for non-reflectionless examples (`code_A/test_identity.py`).
@@ -120,8 +121,8 @@ For |z|=|w|=r: conj z-conj w = -r^2(z-w)/(zw), so K(z-w) = -r^2/(zw(z-w)). With 
 For r_i=x^i and m_i=2 pi x^i the condition is sum_{n>=1}x^n(1-2x^{2n}) = 1/2, that is x/(1-x)-2x^3/(1-x^3) = 1/2. For x^2=3x-1 we have x^3=8x-3. Let g=1-x; since x = (3-sqrt5)/2 = ((sqrt5-1)/2)^2 and g=(sqrt5-1)/2, x/(1-x)=g=1-x.
 Also 2x^3/(1-x^3) = (16x-6)/(4-8x) = (8x-3)/(2-4x). The equation 1/2-x = (8x-3)/(2-4x) is (1-2x)^2 = 8x-3, i.e. 4x^2-12x+4=0, which holds.
 AD-regularity: for z on the circle x^i and s <= x^i(1-x)/2 the disc B(z,s) meets only this circle, and mu_*(B(z,s)) is comparable with s; for larger s compare with mu_*(B(0,Cs)), which is comparable with s. The support contains 0, and mu_*(B(0,s)) is comparable with s, s<=1.
-supp mu_* is UR: it satisfies the bilateral weak geometric lemma, because the pairs (z,s), z on the i-th circle, for which it is not eps-close to a line in B(z,s) have s >= c(eps)x^i, and the measure of the points of B(y,S) on the i-th circles with x^i<=CS, weighted with the number of dyadic scales between c(eps)x^i and S, is at most C(eps)S.
-So T_K is bounded on L^2(mu_*) [DS1, DS2]. QED
+supp mu_* is contained in a regular curve: start at the point 1, run once around |z|=1, then along the real axis from 1 to x, once around |z|=x, along the axis from x to x^2, and so on, and end at 0. This curve has finite length, passes at most twice through every point, and by the above the length of its part in any disc of radius s is at most Cs.
+K is smooth off 0, odd and homogeneous of degree -1. So T_K is bounded on L^2(mu_*) ([D84]; also [DS1, Section 1, Theorem, (C7) => (C1)]). QED
 
 *Remarks.* (i) mu_* is not contained in a finite union of lines, so the conjecture "ML-" of the first pass (every AD-regular K-reflectionless measure is a line or an equal-weight 60-degree three-star) is false; the two-sided version (all i in Z) has unbounded support and satisfies (1).
 (ii) For r_i given, the masses are determined by the recursion from inside; so there are infinitely many free parameters.
@@ -252,8 +253,17 @@ where for each R' the last sum is mu(R')sum_j E(|h_j-h_{j-1}|^2+|U_j-U_{j-1}|^2)
 (5.11) V(R) <= C(1+max_{t',R'}V(R')^{1/2}), the maximum over cubes R' of the same generation k in all the families.
 
 (Different families use different atoms. This is harmless: the estimate is applied to each R' with its own atoms.) For fixed n and k, V is bounded on all cubes of generation k, since |v|<=C(1+n-k). So M_{n,k}=sup V(R), R in any D^t_k, satisfies M<=C(1+M^{1/2}), hence M_{n,k}<=C_3 with C_3 independent of n and k.
-By (5.2), int_R|int_{y in R,|x-y|>4As_n}dmu(y)/(x-y)|^2dmu(x) <= C mu(R) for all R in D^1_k and all n>k; for n<=k the inner integral is bounded, as only y in R count. So the truncated Cauchy transforms satisfy the testing condition of the T(1) theorem on all cubes, uniformly; the kernel is odd.
-By the T(1) theorem on spaces of homogeneous type (David, Journe, Semmes; Christ), the Cauchy transform is bounded on L^2(mu), and by Mattila, Melnikov and Verdera [MMV96] mu is UR. This proves: (H) and the boundedness of T_K imply UR, which is Theorem C. QED
+*Conclusion.* By the proof of Lemma 5.4 the sum S=S(R) of m m m c_M^2 over the unordered triples of atoms of P(R) is at most mu(R)V(R) <= C_3mu(R), for all n>k>=k_E and all cubes R of generation k. Steps (5) and (6) of the proof of Lemma 5.5 use of a pair (x,l) only that dist(x,E\R)>=4s_l and k<=l<=n-n_1 (not the flatness), so
+(5.12) sum_x m_x sum_l beta(x,l)^2 <= C mu(R), the inner sum over l in [k,n-n_1] with dist(x,E\R)>=4s_l.
+For y in E, t>0 put beta_mu(y,t)^2 = inf_L t^{-3} int_{B(y,t)} dist(z,L)^2dmu(z). Let y in P, x=z_P, dist(y,E\R)>=5s_l, l in [k,n-n_1]. If n_1 is large enough (depending on A), then dist(x,E\R)>=4s_l and every P' that meets B(y,s_l/2) has z_{P'} in B(x,s_l), so beta_mu(y,s_l/2)^2 <= C beta(x,l)^2+C(s_n/s_l)^2.
+Integrate over y in R, sum over l, use (5.12) and let n->infinity: int_R sum_{l>=k, 5s_l<=dist(y,E\R)} beta_mu(y,s_l/2)^2dmu(y) <= C mu(R).
+Now let x_0 in E, 0<r<=diam E, r<infinity. By 5.1(iii), applied to B(x_0,10r), there is a cube R with E∩B(x_0,10r)⊂R whose generation k satisfies C^{-1}r<=s_k<=Cr (take k=k_E if R=E). If y in E∩B(x_0,r), then dist(y,E\R)>=9r>=5s_l for all l>=k with s_l<=r. As beta_mu(y,t)<=C beta_mu(y,s_l/2) for s_{l+1}<=2t<=s_l, and beta_mu<=C always (used for t>=cr),
+
+(5.13) int_{B(x_0,r)} int_0^r beta_mu(y,t)^2 dt/t dmu(y) <= C r.
+
+mu is comparable with H^1 on E, and by the Cauchy-Schwarz inequality the numbers beta_1 of [DS1] are at most C beta_mu. So (5.13) is condition (C3) of the theorem in [DS1, Section 1] (beta_1(y,t)^2dy dt/t is a Carleson measure), which is equivalent to the other conditions (C1)-(C7) there, and mu is UR.
+(In [DS1] regular sets are unbounded. If E is bounded, add to E a line at distance diam E; as beta_1(y,t)<=C(diam E/t)^{3/2} for t>=diam E, the Carleson condition stays true.)
+This proves: (H) and the boundedness of T_K imply UR, which is Theorem C. QED
 
 # 6. Theorem D and Corollary E
 
@@ -268,11 +278,12 @@ Hence q=2 and E is a straight segment near p. So E is a disjoint union of full l
 Finally nu=D H^1|_L, and h_0=D^2e^{-4i alpha} by Theorem B(b). QED
 
 **Proof of Corollary E.** By Theorem D every reflectionless nu in W(mu) with constant h is supported by a line. So (H) holds, and Theorem C applies. A purely unrectifiable AD-regular measure is not UR.
-*Huovinen's sets.* Let E_k be the union of the segments of step k, of length l_k=l_{k-1}/N_k, and let mu be the natural measure on the limit set E, which is AD-regular. E lies within distance C l_{k+1} of E_k, and the part of mu near a segment I of E_k has mass l_k and is, up to an error of order l_{k+1} in the weak sense, uniformly distributed along I. Let x_i in E, s_i->0, l_k<=s_i<l_{k-1}, k=k(i), and mu_{x_i,s_i}->nu.
-Since N_k->infinity, at least one of s_i/l_k and l_{k-1}/s_i is unbounded, and after passing to a subsequence there are two cases. (1) l_{k-1}/s_i -> infinity and s_i/l_k has a finite limit: nu is carried by segments of equal length, perpendicular to a line and equally spaced along this line or along a half-line of it. (2) s_i/l_k -> infinity: near x_i, at scale s_i, E is close to E_{k-1}, which consists there of segments of length l_{k-1}, equally spaced along a segment of E_{k-2} of length l_{k-2}, l_{k-2}/s_i->infinity.
-If l_{k-1}/s_i has a finite limit, nu is as in (1); otherwise nu is carried by a line or a half-line. In all cases the support is locally a segment, except at the end points of the segments, which form a closed discrete set. (The same argument works for every construction in which each curve of step k is replaced by N_k->infinity small copies of patterns from a compact family of piecewise C^1 curves.) QED
+*Huovinen's set.* The construction in [Huo01, proof of Theorem 3.1] is: I_0={[0,1]}; for odd n every segment J of I_{n-1} is replaced by the two segments J and J+i|J|/m_n; for even n every segment J=[x,x+|J|] of I_{n-1} is replaced by the m_n segments x+|J|[(2l-1)/(2m_n), 2l/(2m_n)], l=1,...,m_n; (m_n) grows very fast. E is the limit of the unions E_n of the segments of I_n, and mu the natural measure; mu is AD-regular and E is purely unrectifiable.
+Let lambda_n be the common length of the segments of I_n and d_n the minimal distance between two of them: d_n=lambda_n for even n, d_n=lambda_n/m_n for odd n. The numbers lambda_0=lambda_1, d_1, lambda_2=lambda_3, d_3, lambda_4,... decrease, and the quotients of consecutive ones tend to infinity. E lies within distance 2d_{n+1} of E_n, and near a segment J of I_n the measure mu is, up to a weak error of order d_{n+1}, a multiple (between 1/2 and 1) of the length on J.
+Let x_i in E, s_i->0 and mu_{x_i,s_i}->nu. After passing to a subsequence, either s_i is comparable with some lambda_n, n even, and nu is uniformly distributed on a row of equal segments with equal gaps on a line or on a half-line; or s_i is comparable with some d_n, n odd, and nu is uniformly distributed on two parallel lines or half-lines; or s_i/lambda_n and s_i/d_n tend to 0 or infinity for all of them, uniformly, and nu is uniformly distributed on a line or a half-line. In all cases supp nu is locally a segment off a closed discrete set. So T_K is unbounded on L^2(mu).
+*General form.* The same argument works for every construction in which each curve of step k is replaced by N_k->infinity small copies of patterns from a compact family of piecewise C^1 curves, for instance if each segment is replaced by a row of N_k segments perpendicular to it: the blow-up limits show at most one transition. QED
 
-*Remark.* For Huovinen's sets the row in case (1) is not reflectionless for K (tips), so for them the unboundedness of T_K also follows from the first half of the argument (the increments of U alone). The new point is that constructions with reflectionless transition measures, for instance rows of closed curves or of rings, are excluded as well.
+*Remark.* For Huovinen's set itself there is a shorter proof: two parallel lines with the same density are not reflectionless for K (u_pv takes two values), so every doubling step changes the averages of T_K1 by a fixed amount (the increments of U alone). The new point is that constructions with reflectionless transition measures, for instance rows of closed curves or of rings, are excluded as well.
 
 # 7. Bearing on the question of the sheet; what stays open
 
@@ -283,7 +294,7 @@ Theorem A shows, on the other hand, that balanced AD-regular pieces are abundant
 **(Q)** *Let nu be AD-regular with unbounded support, T_K bounded, nu reflectionless with constant h. Is the support of nu a line?*
 By Theorem C, "yes" implies that T_K bounded on an AD-regular mu forces UR, for all mu. Conversely, a purely unrectifiable nu as in (Q) would itself be an example for N053. By Theorem D a counterexample to (Q) is not piecewise C^1. If at nu-almost every point some tangent measure is flat, all these tangents have density |h_0|^{1/2} and directions alpha_0 or alpha_0+pi/2 mod pi.
 *Evidence.* For: constancy of h is a strong condition. For a Cantor type measure it says that for every cell w (centre 0, mass and size normalized to 1), with outer field a z+b conj z+..., the number a-2b(a<z^2>+b<|z|^2>) is the same for all cells [heuristic, leading order]; per cell this gives more real equations than there are parameters. The self-similar and Moran sets with bounded patterns are excluded by the earlier passes.
-Against: discs of large triangular lattices of atoms show that the defect of h can be made small if the regularity constant is large (this is the mechanism of Jaye and Nazarov); so no compactness argument that ignores the exact identities can answer (Q).
+Against: without the lower bound in the AD-regularity (Q) is false. For the area measure of a disc about 0 one has u=0 and C=pi conj z on the disc, and u, C are continuous across the circle; so this finite measure satisfies (1) and (2) with h_0=0. It is the building block of Jaye and Nazarov. So a proof of (Q) must use the lower bound, and no argument that uses only small errors can answer (Q).
 
 **Remark 7.1 (mirror lemma) [proved].** *If T_K is bounded on L^2(mu), mu AD-regular, then for every open half-plane H the Cauchy transform is bounded from L^2(mu|_H) to L^2(mu|_{H^c}), with a norm that does not depend on H.*
 Proof: let e^{i beta} be the direction of L = boundary of H. For z in H^c, w in H, e^{2i beta}K(z-w) = 1/(z-w) - 2i e^{i beta}Im(e^{-i beta}(z-w))/(z-w)^2, and |Im(e^{-i beta}(z-w))| = dist(z,L)+dist(w,L), both at most |z-w|. As int_{|z-w|>=dist(z,L)} dist(z,L)|z-w|^{-2}|f(w)|dmu(w) <= C Mf(z), M the maximal function of mu, the bilinear form of the error is at most C int |g|Mf dmu + C int |f|Mg dmu. QED
@@ -293,13 +304,14 @@ Proof: let e^{i beta} be the direction of L = boundary of H. For z in H^c, w in 
 
 # 8. Literature and credit
 
-*Read:* Jaye-Nazarov, arXiv:1307.3678 (source); Chunaev-Mateu-Tolsa, arXiv:1607.07663 and 1803.02854 (statements); Hytonen-Kairema, arXiv:1012.1985 (Theorem 2.2, 4.1); Huovinen, PAMS 129 (2001) (abstract, introduction, Theorem 3.1); Jaye-Nazarov, arXiv:1307.1156 (Proposition 8.5, the Cauchy case). Searched: web and arXiv, "conj z/z^2", "AD-regular", "purely unrectifiable", "reflectionless", 2023-2026; also the openness check of 21 December 2026 in `catalog/recheck/sweep2_B.md`. No AD-regular example, no rectifiability theorem for this kernel, and no form of the identity (2) was found.
+*Read:* Jaye-Nazarov, arXiv:1307.3678 (source); Chunaev-Mateu-Tolsa, arXiv:1607.07663 and 1803.02854 (statements); Hytonen-Kairema, arXiv:1012.1985 (Theorem 2.2, 4.1); Huovinen [Huo01] (introduction and the construction in the proof of Theorem 3.1, in the text shown by a search index; the publisher's page was not accessible); David-Semmes [DS1] (Section 1, from the numdam scan); Jaye-Nazarov, arXiv:1307.1156 (Proposition 8.5, the Cauchy case). Searched: web and arXiv, "conj z/z^2", "AD-regular", "purely unrectifiable", "reflectionless", 2023-2026; also the openness check of 21 December 2026 in `catalog/recheck/sweep2_B.md`. No AD-regular example, no rectifiability theorem for this kernel, and no form of the identity (2) was found.
 *Verdict:* Theorems A-D and Corollary E: NEW AS FAR AS WE CAN TELL.
 *Credit.* The passage from bounded operators to reflectionless measures by compactness is due to Jaye and Nazarov. The use of permutations is due to Melnikov and Verdera; the formula p = -c_M^2(1+8 cos cos cos) is from the first pass of this project. For the Cauchy transform the analogous quadratic conservation law dbar(C^2) = 2 pi C nu is classical; (1) and (2) are its analogues for K, of degree two and three.
 The cubic identity int u_pv C_pv = (pi^2/3) int theta^2e^{-4i alpha} is of the type of the Tolsa-Verdera formula for ||C mu||^2.
 
-*References.* [HK12] T. Hytonen, A. Kairema, Systems of dyadic cubes in a doubling metric space, Colloq. Math. 126 (2012), 1-33, doi 10.4064/cm126-1-1. [MMV96] P. Mattila, M. S. Melnikov, J. Verdera, The Cauchy integral, analytic capacity, and uniform rectifiability, Ann. of Math. 144 (1996), 127-136.
-[DS1] G. David, S. Semmes, Singular integrals and rectifiable sets in R^n: Au-dela des graphes lipschitziens, Asterisque 193 (1991). [DS2] G. David, S. Semmes, Analysis of and on uniformly rectifiable sets, AMS Math. Surveys Monogr. 38 (1993). [Ch90] M. Christ, A T(b) theorem with remarks on analytic capacity and the Cauchy integral, Colloq. Math. 60/61 (1990), 601-628.
+*References.* [HK12] T. Hytonen, A. Kairema, Systems of dyadic cubes in a doubling metric space, Colloq. Math. 126 (2012), 1-33, doi 10.4064/cm126-1-1. [Huo01] P. Huovinen, A nicely behaved singular integral on a purely unrectifiable set, Proc. Amer. Math. Soc. 129 (2001), 3345-3351, doi 10.1090/S0002-9939-01-05955-X.
+[DS1] G. David, S. Semmes, Singular integrals and rectifiable sets in R^n: Au-dela des graphes lipschitziens, Asterisque 193 (1991). [D84] G. David, Operateurs integraux singuliers sur certaines courbes du plan complexe, Ann. Sci. Ecole Norm. Sup. (4) 17 (1984), 157-189.
+The step "Menger curvature controls beta_2, so the set is UR" (Section 5.5) is known from P. Mattila, M. S. Melnikov, J. Verdera, The Cauchy integral, analytic capacity, and uniform rectifiability, Ann. of Math. 144 (1996), 127-136; the short proof is included because the estimates are needed in Lemma 5.5 anyway.
 
 # 9. What an auditor should attack
 
@@ -317,5 +329,5 @@ The cubic identity int u_pv C_pv = (pi^2/3) int theta^2e^{-4i alpha} is of the t
 If $T_K$ is bounded on $L^2(\mu)$, $\mu$ AD-regular, and $\mu$ is not uniformly rectifiable, then some blow-up limit of $\mu$ is reflectionless, has constant $h$, and does not lie on a line; such a limit is never piecewise $C^1$. Hence no AD-regular set all of whose blow-up limits are piecewise $C^1$ answers the question; this includes all constructions in which each curve is replaced by $N_k\to\infty$ small copies of piecewise $C^1$ patterns (sets of Huovinen type).
 \item[(8)] \emph{Compact balanced sets} (fourth pass). The circles $|z|=x^i$, $i\ge0$, $x=\frac{3-\sqrt5}2$, with arclength form a compact AD-regular measure whose principal value for $K$ vanishes almost everywhere. So reflectionless AD-regular measures are not only lines and $60^\circ$ stars.
 \end{itemize}
-\emph{Proof in brief.} $\sum K(x-y)\frac1{x-z}+K(x-z)\frac1{x-y}=0$ over the vertices of a triangle. Hence the covariance of $T_K1$ and $T_C1$ on a cube is bounded, although $T_C1$ may be large, and it is a martingale up to an error controlled by $\|T_C1\|_2$. Fat triangles occur only near non-flat scales, so $\|T_C1\|_2^2$ is controlled by the number of non-flat scales; by compactness a non-flat scale costs a fixed amount of the variation of $h$ unless a limit with constant $h$ exists. So $V\le C(1+V^{1/2})$ for $V=\|T_C1\|_2^2$ (normalized), and the theorem of Mattila, Melnikov and Verdera applies.
+\emph{Proof in brief.} $\sum K(x-y)\frac1{x-z}+K(x-z)\frac1{x-y}=0$ over the vertices of a triangle. Hence the covariance of $T_K1$ and $T_C1$ on a cube is bounded, although $T_C1$ may be large, and it is a martingale up to an error controlled by $\|T_C1\|_2$. Fat triangles occur only near non-flat scales, so $\|T_C1\|_2^2$ is controlled by the number of non-flat scales; by compactness a non-flat scale costs a fixed amount of the variation of $h$ unless a limit with constant $h$ exists. So $V\le C(1+V^{1/2})$ for $V=\|T_C1\|_2^2$ (normalized), Menger's curvature controls the numbers $\beta_2$, and $\mu$ is uniformly rectifiable by the theorem of David and Semmes.
 \emph{Still open:} whether a reflectionless AD-regular measure with constant $h$ that is not supported by a line exists. If not, the answer to the question is no.

@@ -2,8 +2,9 @@ Curated by Paata Ivanisvili
 
 # Deep check of N227 and N084(a): Z. Wang, arXiv:2609.11444v2, Theorem 1.6 --- independent complete reading A
 
-Written on 22 December 2026 (Pacific time). The paper was read twice, 02:04--02:35 and again while this report was checked; first version saved at 02:35.
-Written before opening `targets/positivity-volume-analytic`. The report of the second reader and the sweep files were not opened.
+Written on 22 December 2026 (Pacific time). The proof was read completely twice (02:04--02:15 and 02:26--02:35), Appendix A once; first version saved at 02:35.
+Sections 1--9 were on file before `targets/positivity-volume-analytic` was opened (02:38); later changes there concern wording and the constants of the repair in Section 5.
+The report of the second reader and the sweep files were not opened.
 
 ## 0. Verdict
 
@@ -68,7 +69,7 @@ Theorem 1.4 (verbatim): "Let B=B(p,1) \subset R^n be a unit ball and n >= 3. The
 
 Read completely (Sections 2--5 of the preprint; all of this is also used for Theorem 1.6 except the last summation): VALID. It is Conjecture 1.3 of [LPS]. That conjecture is not a numbered problem of our collection; it is mentioned on the sheet of N084 only.
 
-I compared it with the statements of N081--N084, N086, N089, N091--N100, N133, N225:
+I compared it with the printed statements of N081--N084, N086, N089, N091--N100, N133, N225:
 
 * N086 (Yau's upper bound; [NPS, (7.1)]: mean doubling exponent versus nodal length on surfaces). Theorem 1.4 is a Euclidean n-dimensional analogue of the left half of (7.1) read as "doubling <= C (nodal volume) + C". It gives lower bounds for nodal volumes, not upper bounds, and nothing for eigenfunctions on smooth manifolds: no printed question of N086 is answered.
 * N081--N083 (surfaces, sign asymmetry), N099, N100 (boundary doubling and boundary uniqueness in Lipschitz domains), N089, N091--N096, N225 (counting nodal components), N097, N098 (Landis), N133 (quantitative Zygmund theorem): no consequence.
@@ -171,11 +172,11 @@ With this appendix Theorem 1.4 is also independent of Logunov's theorem.
 
 **Why it is harmless.** The second difference is irrelevant: in Lemma 6.4 the number T_0 may depend on delta, hence on eps. The first is repaired inside the proof of Lemma 6.4 as follows. (I also read Section 5 of [DF88] itself, Prop. 5.1 to Prop. 5.11, and found the proof correct, with the harmless remark that the inductive Prop. 5.9 has to be read with polydiscs.)
 
-*Repair.* Let R_n = c_n+[-rho_n,rho_n]^n be a cube for which [DF88, Prop. 5.11] holds; it depends only on n, and every sub-cube of it is again suitable, because the proof uses only R \subset W(U). Fix s = s(n) so small that s sqrt(n) <= 1/10 and (3^k+2 sqrt(n))s is less than the radius of the complex neighbourhood in [LPS, Claim C.4]. Put b = s rho_n/8. The chain argument of Step 1 works for all q in the closure of B_{17/10} and gives sup_{B(q,b)}|f| >= e^{-C_1T}. For patch centres p_alpha in the closure of B_{8/5} put q_alpha = p_alpha - s c_n (so |q_alpha| <= 17/10) and choose a_alpha in the closure of B(q_alpha,b) with |f(a_alpha)| >= e^{-C_1T}. Then
+*Repair.* Let R_n = c_n+[-rho_n,rho_n]^n be a cube for which [DF88, Prop. 5.11] holds; it depends only on n, |c_n| <= sqrt(n), and every sub-cube of it is again suitable, because the proof uses only that R lies in a compact part of W(U). The threshold for d and the bound B_6 do not depend on the position of the sub-cube: the estimate is transported from one estimate for G o W on Q, and the cubes R_mu that lie in no W(Q_nu) have total measure at most C B_5/B_2 for every such R. Fix s = s(n) so small that s sqrt(n) <= 1/10 and 3^k s is less than the radius (a constant depending on n) of the complex balls about real points of B_2 to which f extends by [LPS, Claim C.4]. Put b = s rho_n/8. The chain argument of Step 1 works for all q in the closure of B_{17/10} and gives sup_{B(q,b)}|f| >= e^{-C_1T}. For a patch centre p_alpha in the closure of B_{8/5} put q_alpha = p_alpha - s c_n (so |q_alpha| <= 17/10) and choose a_alpha in the closure of B(q_alpha,b) with |f(a_alpha)| >= e^{-C_1T}. Since a_alpha + s c_n is within b of p_alpha,
 
 a_alpha + s R_n \supset p_alpha + [-7 s rho_n/8, 7 s rho_n/8]^n.
 
-Now use K_alpha = p_alpha+[-s rho_n/4,s rho_n/4]^n (finitely many of these cover B_{8/5}), R_{alpha,0} = p_alpha+[-s rho_n/2,s rho_n/2]^n, mesh h = s rho_n/ceil(AT), and R_{alpha,1} = R_{alpha,0}+(h/2)(1,...,1). For large T both cubes lie in a_alpha+sR_n, so in the rescaled variables both are sub-cubes of the suitable cube R_n and the printed Prop. 5.11 applies to G_alpha(z) = f^C(a_alpha+sz)^2 with d = AT. The other steps of the proof (bad cubes, comparison of neighbours, chains) are unchanged; A is chosen with A > 2 sqrt(n) s rho_n, so that sqrt(n) h < r/2.
+Now use K_alpha = p_alpha+[-s rho_n/4,s rho_n/4]^n (finitely many of these cover B_{8/5}), R_{alpha,0} = p_alpha+[-s rho_n/2,s rho_n/2]^n, m = ceil(AT), mesh h = s rho_n/m, and R_{alpha,1} = R_{alpha,0}+(h/2)(1,...,1). For large T both cubes lie in a_alpha+sR_n. So in the variable z = (x-a_alpha)/s both are sub-cubes of the suitable cube R_n, divided into cubes of side rho_n/m, and the printed Prop. 5.11 applies to G_alpha(z) = f^C(a_alpha+sz)^2 with d = m and B_5 = rho_n. The other steps of the proof (bad cubes, comparison of neighbours, chains) are unchanged: K_alpha has the margin s rho_n/4 inside R_{alpha,0}, and A is chosen with A > 2 sqrt(n) s rho_n, so that sqrt(n) h < r/2.
 
 So Lemma 6.4 holds as stated. In 6.5 it is proved without any small-cube estimate.
 
@@ -230,11 +231,11 @@ Choose theta(n), then K large and eta small so that the exceptional measure is a
 4. **The order of constants and the number of layers in Theorem 6.1.** T_1 depends on S_n, Q on T_1, v_* on Q; the number of layers is bounded by C log(1+N) only because beta_f(19/10) <= C(N+1) with a loss of radius from B_4 to B_{19/10}. Both are in order. The exponent 1-n comes from Hoelder's inequality with n and the number of layers and is attained when all layers have the same width.
 5. **The contour deformation for n = 3** (weight (1-s^2)^{-1/2}). The vertex singularities are integrable, and the bound was also tested numerically.
 
-Attempts to refute. (i) u = Re(x_1+ix_2)^m: positivity set of proportion 1/2. (ii) The planar examples of [NPS] extended by constants: volume about 1/log N, larger than (log N)^{1-n}: no contradiction. (iii) The examples u_R themselves: beta(rho) is about 2R rho exp(R+2R rho), the layers have width about 1/R, their number is about R, and each contributes about R^{-n}: total R^{1-n}, equality in every step of the proof. (iv) N close to its minimum: Case 1. (v) For n = 2 the same argument gives 1/log N, the theorem of [NPS]. (vi) The proof nowhere uses n >= 3 in an essential way except in the weights (n-4)/2 of the examples.
+Attempts to refute. (i) u = Re(x_1+ix_2)^m: positivity set of proportion 1/2. (ii) The planar examples of [NPS] extended by constants: volume about 1/log N, larger than (log N)^{1-n}: no contradiction. (iii) The examples u_R themselves: beta(rho) is about 2R rho exp(R+2R rho), the layers have width about 1/R, their number is about R, and each contributes about R^{-n}: total R^{1-n}, equality up to constants in every step of the proof. (iv) N close to its minimum: Case 1. (v) For n = 2 the same argument gives 1/log N, the theorem of [NPS]. (vi) The proof nowhere uses n >= 3 in an essential way except in the weights (n-4)/2 of the examples.
 
 ## 8. Provenance and reception
 
-Single-author preprint, unrefereed. Automated assistance is disclosed by the author, who states that he wrote and verified all statements and proofs and takes full responsibility. J. Greilhuber, A. Logunov and M. Sodin are thanked for the remark that the method for the nodal volume also gives the positivity set and another proof of Nadirashvili's conjecture (v2, acknowledgements). No withdrawal, erratum or objection was found (arXiv listing, arXiv API, web search on 22 December 2026). No citing paper was found (the search in OpenAlex was not possible today because of a rate limit). No published human check was found.
+Single-author preprint, unrefereed. Automated assistance is disclosed by the author, who states that he wrote and verified all statements and proofs and takes full responsibility. J. Greilhuber, A. Logunov and M. Sodin are thanked for the remark that the method for the nodal volume also gives the positivity set and another proof of Nadirashvili's conjecture (v2, acknowledgements). No withdrawal, erratum or objection was found (arXiv listing, arXiv API, web search on 22 December 2026). No citing paper was found by web search and in arXiv; the citation indexes could not be queried today (rate limits). No published human check was found.
 
 ## 9. What was not checked
 
@@ -244,11 +245,28 @@ Single-author preprint, unrefereed. Automated assistance is disclosed by the aut
 
 ## 10. Proposed text for the sheets
 
-**N227.** "*Solved (preprint).* Z. Wang [Wang, Theorem 1.6] (arXiv:2609.11444, v2 of 22 September 2026, unrefereed; automated assistance disclosed by the author) proves that every non-zero harmonic function u in a unit ball B of R^n, n >= 3, that vanishes at the centre satisfies |{u>0} \cap (1/2)B| >= c_n (log(1+N))^{1-n}, N = log_2(sup_B|u|/sup_{B/2}|u|). If P > 0 on B(0,1/2) there is nothing to prove; otherwise P has a zero p with |p| < 1/2, and the theorem for u(y) = P(p+y/2), for which N <= 2 deg P by Chebyshev's inequality on lines, gives |{P>0} \cap B| >= c (log(1+2N))^{-2} >= c_d N^{-d} for every d > 0. So the answer is yes. The question is not mentioned in [Wang]; the reduction is a remark of this project. The complete proof was checked independently twice by this project."
+N227 (bullet for "Previous results"; the status line would be "SOLVED (preprint)"):
 
-**N084.** "*Part (a): solved (preprint).* [Wang, Theorem 1.6 and Prop. 6.6] (same data): Phi_n(beta) has the exact order (log beta)^{1-n} for every n >= 3; the examples are averages over S^{n-2} of the entire function of [NPS, 6.1]. The complete proof was checked independently twice by this project. *Part (b)* (eigenfunctions, n >= 3) is not addressed in [Wang]."
+```latex
+\item \emph{Solved (preprint).} Z.~Wang \cite[Thm.~1.6]{Wang} (arXiv:2609.11444, version~2 of 22~September 2026, 43~pages, unrefereed;
+automated assistance disclosed by the author): if $n\ge3$ and $u\not\equiv0$ is harmonic in a unit ball $B'\subset\R^n$ and vanishes at its
+centre, then $|\{u>0\}\cap\frac12B'|\ge c_n(\log(1+\mathcal N))^{1-n}$, $\mathcal N=\log_2(\sup_{B'}|u|/\sup_{\frac12B'}|u|)$. If $P>0$ on
+$B(0,\frac12)$ there is nothing to prove. Otherwise $P$ has a zero $p$ with $|p|<\frac12$; for $u(y)=P(p+\frac y2)$ Chebyshev's inequality on
+lines gives $\mathcal N\le2N$, so $|\{P>0\}\cap B|\ge c(\log(1+2N))^{-2}\ge c_dN^{-d}$ for every $d>0$. The answer is yes. The question is not
+mentioned in \cite{Wang}; the reduction is a remark of this project. The complete proof was checked independently twice by this project.
+```
 
-(The words "checked independently twice" may be used only if the second reader also finds no gap.)
+N084 (part (a); part (b) keeps its own text):
+
+```latex
+\item \emph{Part~(a): solved (preprint).} \cite[Thm.~1.6, Prop.~6.6]{Wang} (arXiv:2609.11444, version~2 of 22~September 2026, unrefereed;
+automated assistance disclosed by the author): $\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$ for every $n\ge3$. For the lower bound note that
+$\beta(\mathbb B,u)=\mathcal N\log2$. The examples are averages over $\mathbb S^{n-2}$ of the entire function of \cite[\S6.1]{NPS}; they are stated
+for $\frac12\mathbb B$, and the same proof works for $\mathbb B$. The complete proof was checked independently twice by this project. Part~(b)
+is not addressed in \cite{Wang}.
+```
+
+(The words "checked independently twice" require that the second reader also finds no gap. The coordinator has meanwhile changed both sheets (seen at 02:39 PT). I compared the new text with this report: the theorem, the reduction, the constants pi/6, 1.9 and 1/8, the form of the sharpness statement and the description of the discrepancy are correct.)
 
 Bibliography:
 
@@ -257,3 +275,19 @@ Bibliography:
 * [LPS] A. Logunov, L. Priya, A. Sartori, *Almost sharp lower bound for the nodal volume of harmonic functions*, Comm. Pure Appl. Math. 77 (2024), no. 12, 4328--4389; arXiv:2303.07165.
 * [L] A. Logunov, *Nodal sets of Laplace eigenfunctions: proof of Nadirashvili's conjecture and of the lower bound in Yau's conjecture*, Ann. of Math. (2) 187 (2018), no. 1, 241--262; arXiv:1605.02589.
 * [DF88] H. Donnelly, C. Fefferman, *Nodal sets of eigenfunctions on Riemannian manifolds*, Invent. Math. 93 (1988), no. 1, 161--183.
+
+## 11. Comparison with the project's own proof (opened after the verdict was on file)
+
+`targets/positivity-volume-analytic/constructor_A.md` was opened at 02:38 PT, for comparison only; it is not audited here. Both proofs give the same theorem (log(3+beta) there, log(1+N) here; the two differ by constant factors because N >= c(n)) and the same examples, and the reduction for N227 is the same as in 3.1. Both have the same scheme: frequency layers, compactness with the zeros reflected to one half plane, bounded doubling off a small set, a zero near most points, Hoelder's inequality. They differ in the following steps.
+
+| step | preprint | own proof |
+|---|---|---|
+| layers | factor 10; kept if v_j w_j^2 >= Q | factor 2; kept if 2^j delta_j >= C(1+log(1/delta_j)) |
+| place in the layer | stable ball D, radial lines from its centre, many good directions by a Remez inequality on the sphere | maximum point of the middle sphere, lines parallel to its radius |
+| compactness lemma | L^q norm, q < 1, of f'/(Tf); lower bound for \|f\| at one point, so a pointwise upper limit is needed | measure of {\|F'\| >= cK\|F\|}; only averages over intervals, no pointwise limit |
+| many points with large logarithmic derivative | moments 1/2 and 3/4; the second uses Logunov's theorem and the upper bound for the nodal volume | directly from the lemma, no nodal volumes |
+| bounded doubling at scale 1/T | small-cube estimate of [DF88] on two overlapping grids | on lines, then in all directions by the Remez inequality of Brudnyi and Ganzburg |
+| positivity near a zero | L^2 doubling and the mean value property (Lemma 6.2) | Harnack's inequality for max w - w |
+| scope | Euclidean, n >= 3; also the nodal volume (Theorem 1.4) | also real-analytic metrics close to the Euclidean one, hence N084(b) for real-analytic manifolds; also polynomials for the sharpness in N227 |
+
+Consequences. (i) The two places where the preprint quotes hard theorems (Logunov's theorem, the small-cube estimate) are exactly the places where the own proof uses something else. So an error in one of these quotations would not affect the result. (ii) The substitutes in 6.4 and 6.5 were written down before the file was opened, but not without any knowledge of it: the sheets of N227 and N084, which I had to read for the printed questions, contain a sketch of the own proof, with the words "first on lines, and then in all directions at once by a Remez inequality". So the idea of 6.5 is that of Lemmas 4 and 5 there; the details are my own (Kolmogorov's inequality instead of the square root of the Cauchy sum, great circles instead of convex bodies, lines through all points where |f| is not too small). (iii) I found no contradiction between the two texts. (iv) The preprint has priority for part (a) and for the examples; the sheets say so.

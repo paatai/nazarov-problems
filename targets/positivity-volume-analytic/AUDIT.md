@@ -17,3 +17,7 @@ The positivity set of an eigenfunction on a compact real-analytic manifold of di
 
 ## Coordinator's verdict (16:12 PT)
 **VERIFIED.** N084 is recorded as partial (part (a) solved; part (b) solved for real-analytic metrics; open for other smooth metrics). N227 is recorded as solved. The credit to the preprint of Wang is on both sheets.
+
+## Status of N227 and N084 since 22 December 2026 (02:39 PT)
+The preprint of Z. Wang, arXiv:2609.11444v2, Theorem 1.6 and Proposition 6.6, was read completely by two readers, independently (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`): no gap except one quoted estimate (Donnelly–Fefferman, Proposition 5.11) that is used for more general cubes than printed; both reports repair this completely.
+So **N227 is recorded as solved in the literature (preprint)**, and N084 as partially solved in the literature: part (a) by Wang, part (b) not treated there. The verdicts above are unchanged. The proof of this target stays on both sheets as our own proof by the same scheme. Not in the preprint: the application to harmonic polynomials with its exact order, and the theorem on eigenfunctions (N084 stays partial because of it).

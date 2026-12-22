@@ -3,7 +3,6 @@
    T_+ - T_- = -2(1-z) delta(z) + O(a^2),   log(k_+/k_-) = 4 nu R[(1-z) abar'(z)+delta(z)] + O(a^2)."""
 import numpy as np, sys
 from numpy.polynomial import polynomial as Po
-from scipy.optimize import brentq, minimize_scalar
 from bodies import Body, poly_a
 
 

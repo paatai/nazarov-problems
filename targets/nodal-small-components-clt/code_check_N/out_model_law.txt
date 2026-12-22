@@ -1,0 +1,16 @@
+D=1e-1 K=5 modes=7: <X>=-75.7(0.4)  Ve=4.93 Vo=4.23  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-78.0  <X>/K^2=-3.03  [checks: <Q>/V=1.001, <P^2+R^2-V>=0.01]
+   partially frozen modes (0.01<M_k<0.97): M_3=0.07 M_4=0.07 M_5=0.81 M_6=0.96;  sum of M_k over them = 1.91;  M_k of the free ones up to 1.00
+D=1e-2 K=6 modes=8: <X>=-144.2(0.4)  Ve=6.61 Vo=5.40  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-148.0  <X>/K^2=-4.00  [checks: <Q>/V=1.001, <P^2+R^2-V>=0.01]
+   partially frozen modes (0.01<M_k<0.97): M_5=0.30 M_6=0.19;  sum of M_k over them = 0.50;  M_k of the free ones up to 1.00
+D=1e-4 K=9 modes=10: <X>=-277.4(0.7)  Ve=8.95 Vo=6.76  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-279.4  <X>/K^2=-3.42  [checks: <Q>/V=1.000, <P^2+R^2-V>=0.00]
+   partially frozen modes (0.01<M_k<0.97): M_7=0.61 M_8=0.03;  sum of M_k over them = 0.64;  M_k of the free ones up to 1.00
+D=1e-8 K=13 modes=13: <X>=-607.3(1.0)  Ve=13.00 Vo=9.66  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-608.7  <X>/K^2=-3.59  [checks: <Q>/V=1.000, <P^2+R^2-V>=-0.01]
+   partially frozen modes (0.01<M_k<0.97): M_9=0.18;  sum of M_k over them = 0.19;  M_k of the free ones up to 1.00
+D=1e-12 K=17 modes=16: <X>=-1037.5(2.0)  Ve=16.93 Vo=11.85  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-1037.0  <X>/K^2=-3.59  [checks: <Q>/V=1.001, <P^2+R^2-V>=0.04]
+   partially frozen modes (0.01<M_k<0.97): M_11=0.08 M_16=0.04;  sum of M_k over them = 0.11;  M_k of the free ones up to 1.01
+D=1e-20 K=23 modes=21: <X>=-1926.5(3.5)  Ve=22.96 Vo=15.83  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-1930.1  <X>/K^2=-3.64  [checks: <Q>/V=0.999, <P^2+R^2-V>=-0.02]
+   partially frozen modes (0.01<M_k<0.97): M_15=0.09;  sum of M_k over them = 0.09;  M_k of the free ones up to 1.02
+D=1e-40 K=38 modes=32: <X>=-5009.7(14.9)  Ve=37.00 Vo=23.98  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-5015.5  <X>/K^2=-3.47  [checks: <Q>/V=0.999, <P^2+R^2-V>=-0.04]
+   partially frozen modes (0.01<M_k<0.97):;  sum of M_k over them = 0.01;  M_k of the free ones up to 1.02
+D=1e-80 K=62 modes=51: <X>=-14329.0(174.2)  Ve=62.58 Vo=38.04  exact frozen value -2(Ve^2+2VeVo-Vo^2-Ve-Vo)=-14259.5  <X>/K^2=-3.73  [checks: <Q>/V=1.001, <P^2+R^2-V>=0.28]
+   partially frozen modes (0.01<M_k<0.97): M_62=0.22;  sum of M_k over them = 0.22;  M_k of the free ones up to 0.99

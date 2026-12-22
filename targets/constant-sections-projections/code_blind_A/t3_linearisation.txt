@@ -1,0 +1,6 @@
+d=3 t0=0.8366 step 1e-04: relative difference for psi=exp(-C/(t-t0)) T_j, j=0..5: 4.3e-09 1.0e-08 8.8e-09 8.3e-09 1.3e-08 2.3e-08
+d=3 t0=0.8366 step 3e-05: relative difference for psi=exp(-C/(t-t0)) T_j, j=0..5: 1.1e-08 2.5e-08 1.8e-08 1.4e-08 1.9e-08 1.8e-08
+d=5 t0=0.9219 step 1e-04: relative difference for psi=exp(-C/(t-t0)) T_j, j=0..5: 1.3e-05 5.2e-05 1.9e-05 2.4e-05 2.3e-05 3.6e-05
+d=5 t0=0.9219 step 3e-05: relative difference for psi=exp(-C/(t-t0)) T_j, j=0..5: 4.8e-05 1.4e-04 6.8e-05 6.0e-05 7.1e-05 9.2e-05
+d=6 t0=0.9220 step 1e-04: relative difference for psi=exp(-C/(t-t0)) T_j, j=0..5: 1.2e-05 5.7e-05 1.3e-05 2.2e-05 1.6e-05 2.5e-05
+d=6 t0=0.9220 step 3e-05: relative difference for psi=exp(-C/(t-t0)) T_j, j=0..5: 3.4e-05 1.4e-04 5.1e-05 1.2e-04 4.5e-05 1.6e-04

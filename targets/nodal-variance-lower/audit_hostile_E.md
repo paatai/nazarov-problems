@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Hostile audit E: the linear lower bound $\operatorname{Var}N(f_n)\ge c\,n$ (Theorems G and G′)
 
-**Object:** `constructor_A5.md`, md5 `e6388307ba8e09618153bb1ac33b9f7d`. Statements: `blind_statements_E.md`, md5 `484be72a334f3aabc6e2bd998b772dba`. The statements of the two files agree.
-**Time:** 22 December 2026, 01:51–FINALTIME PT. **Code:** `code_audit_E/` (own code; nothing was taken from `code_A5/`).
+**Object:** `constructor_A5.md`, md5 `e6388307ba8e09618153bb1ac33b9f7d` (errata were appended later; at 02:40 PT a comparison showed that the text above them is the audited one; the errata 1–7 are F1–F7 of Section 4 and correct). Statements: `blind_statements_E.md`, md5 `484be72a334f3aabc6e2bd998b772dba`. The statements of the two files agree.
+**Time:** 22 December 2026, 01:51–02:42 PT. **Code:** `code_audit_E/` (own code; nothing was taken from `code_A5/`).
 **Not read:** `blind_reconstruction_*`, `AUDIT.md`, the other `audit_*` files, the other `blind_statements_*` files.
 
 ---
@@ -41,7 +41,7 @@ All inequalities, exponents and quantifiers were recomputed. I list what was che
 
 **Lemma 6.2.** (a) $\|(\Gamma_P^{-1})^{1/2}\|\le\sqrt2$, $\|P\,\mathrm{ev}\|\le\sqrt{3/2}$, so $\|G\|_{op}\le\sqrt3$ and $\|G\|_{HS}^2\le3\|PDP\|_{HS}^2\le3k$. This holds for every $\Gamma$, also for a singular one. (b) $\mathrm{ev}\,G=\Gamma\Gamma_P^{-1}PDP\,\mathrm{ev}=PDP\,\mathrm{ev}$; $\|G^*k_x\|^2\le\frac32\cdot4|K_x|^2$. (c) $D-PDP=D(1-P)+(1-P)DP$, and the three diagonal sums are at most $\sqrt{k\mathcal E}$, $\operatorname{tr}(1-P)\le\min(k,4\mathcal E)\le2\sqrt{k\mathcal E}$ and $(\operatorname{tr}(1-P))^{1/2}k^{1/2}\le2\sqrt{k\mathcal E}$. (The last one is $\min(k,2\sqrt{k\mathcal E})$.) So the constant $5$ is right.
 
-**Lemma 7.1.** The distance $\ge9$ follows from the uniqueness in Lemma 4.1, on the sphere also for $-q$. The upper bounds use the Kac–Rice formula for critical points with $|f_1|\le2\delta$ and Lemma 3.1(c); the factor for a pair is $\delta^2$. For the lower bound the conditional law of $f_1\circ\exp_x$ given $f_1(x)=s$, $\nabla f_1(x)=0$ is that of $sm_n+g_n$, it converges to that of $g_\infty$ as $n\to\infty$ uniformly in $|s|\le2\delta$, and $\mathsf u$ is in the support of $g_\infty$, because the regression map is continuous and fixes $\mathsf u$ ($\mathsf u(0)=0$, $\nabla\mathsf u(0)=0$). On the event the Hessian determinant is bounded from below. The length of the $s$-interval is $\delta/\alpha$. So $\mathbb Ek\ge2c_4\delta n^2$ with $c_4$ independent of $c_1$. The constants in the upper bounds do not depend on $c_1$ either.
+**Lemma 7.1.** The distance $\ge9$ follows from the uniqueness in Lemma 4.1, on the sphere also for $-q$. The upper bounds use the Kac–Rice formula for critical points with $|f_1|\le2\delta$ and Lemma 3.1(c); the factor for a pair is $\delta^2$. For the lower bound the conditional law of $f_1\circ\exp_x$ given $f_1(x)=s$, $\nabla f_1(x)=0$ is that of $sm_n+g_n$, it converges to that of $g_\infty$ as $n\to\infty$ uniformly in $|s|\le2\delta$, and $\mathsf u$ is in the support of $g_\infty$, because the regression map is continuous and fixes $\mathsf u$ ($\mathsf u(0)=0$, $\nabla\mathsf u(0)=0$). The formula with marks is stated for marks that are continuous in the topology of uniform convergence; here one takes as the mark the vector of all derivatives of $f_1\circ\exp_x$ up to order $3$, so that $\chi$ is continuous. If $\chi>0$, the Hessian determinant is bounded from below. The length of the $s$-interval is $\delta/\alpha$. So $\mathbb Ek\ge2c_4\delta n^2$ with $c_4$ independent of $c_1$. The constants in the upper bounds do not depend on $c_1$ either.
 
 **Step 1.** $I$, $\varsigma_p$, $\theta_p$, $d_p$, $\Gamma$, $P$, $G$ and $\mathcal A$ are functions of $f_1$ alone; $f_2$ is independent of $f_1$. So Lemma 6.1 can be applied for fixed $f_1$. $X=N$ is bounded by $Cn^2$ (Courant; in the plane Faber–Krahn, one nodal domain for each component), so it is square integrable. $K_0$ is chosen from the constants of Lemma 7.1 only.
 
@@ -81,9 +81,9 @@ All inequalities, exponents and quantifiers were recomputed. I list what was che
 - **F2 (Section 14, missing credit).** The count of all other changes of the topology is the method of Beliaev, McAuley and Muirhead, Section 4: the number of components of $\{F-\alpha p=0\}$, $\alpha\in[0,1]$, changes by at most one at a "quasi-critical point", i.e. a zero of $(x,\alpha)\mapsto(F-\alpha p,\nabla(F-\alpha p))(x)$, and the number of these points is estimated by the Kac–Rice formula, where the Jacobian is $|p|\,|\det\nabla^2(F-\alpha p)|$ (Theorem 4.2, Proposition 4.3, proof of Lemmas 3.9 and 3.11; also for random $p$). Section 12 mentions this in general words; the sheet text does not mention it. It has to be added there. New compared with that paper: the exact identity with signs in Lemma 5.1, the sign rule at a loop, and a perturbation that depends on $f_1$.
 - **F3 (Section 14, wrong reason).** "Since the values $f_2(p)$ are almost uncorrelated on average, the new law is at bounded $\chi^2$-distance from the old one" gives the wrong reason. The bounded distance follows from $\|G\|_{HS}^2\le3k$ for *arbitrary* correlations. The small correlations are needed for two other things: that the variances really change as prescribed ($\sum|e_p|\le5\sqrt{k\mathcal E}$), and that $f_2$ changes little away from the marked saddles (Lemma 6.2(b), Step 5).
 - **F4 (Sections 2 and 14, factor 2).** By Lemma 6.2(c) the *variances* change by the relative amount $\pm2\tau$ to first order; the *standard deviations* change by $\pm\tau$. The text says "the variances … by the relative amount $\pm\tau$".
-- **F5 (Section 14, and the present text on the sheets; precision of the credit).** "New …: the local construction, which gives a positive proportion of such saddles". Nazarov and Sodin also obtain an additive term at a positive proportion of their near-critical saddles (Lemma 21, Sections 12.4–12.8: $N_G\ge d(p_0)|V|$), by a combinatorial argument on the graph of the nodal lines, for independent signs. New is that the loops are *local*: they have bounded size, and the additive effect does not depend on what happens at the other saddles. The wording in Section 7 says this.
-- **F6 (status line and Section 11).** "The lower bound $n^\sigma$ of Nazarov and Sodin holds with $\sigma=1$": add "for the spherical harmonics". Their theorem is for all regular ensembles, which are not treated in `constructor_A5.md`.
-- **F7 (Section 10, item 4).** The value $\operatorname{Var}N(f_n)\approx0.12\,n^2$ needs a source: it is the Monte Carlo result of `targets/nodal-variance/constructor_A.md` (tag [numerical]).
+- **F5 (status line and Section 11).** "The lower bound $n^\sigma$ of Nazarov and Sodin holds with $\sigma=1$": add "for the spherical harmonics". Their theorem is for all regular ensembles, which are not treated in `constructor_A5.md`.
+- **F6 (Section 10, item 4).** The value $\operatorname{Var}N(f_n)\approx0.12\,n^2$ needs a source: it is the Monte Carlo result of `targets/nodal-variance/constructor_A.md` (tag [numerical]).
+- **F7 (Section 14, and the text on the sheets; precision of the credit; added after the first version of this report).** "New …: the local construction, which gives a positive proportion of such saddles". Nazarov and Sodin also obtain an additive term at a positive proportion of their near-critical saddles (Lemma 21, Sections 12.4–12.8: $N_G\ge d(p_0)|V|$), by a combinatorial argument on the graph of the nodal lines, for independent signs. New is that the loops are *local*: they have bounded size, and the additive effect does not depend on what happens at the other saddles. The wording in Section 7 says this.
 
 ---
 
@@ -103,7 +103,7 @@ The tests are for the points where a sign or a constant could be wrong. They pro
 | $30$, $1.5$, $0.596$, $3$, $250$ (first $f_1$) | $0.807$ | $0.792\pm0.076$ | $0.812\pm0.137$ | $73$ of $73$ | $54$ of $54$ ($20$ with $\sum J_p\ne0$) |
 | $30$, $1.5$, $0.596$, $3$, $250$ (second $f_1$) | $0.805$ | $0.736\pm0.072$ | $0.600\pm0.149$ | $43$ of $43$ | $21$ of $21$ ($5$ with $\sum J_p\ne0$) |
 
-In the first line $\tau=(\delta n^2)^{-1/2}$; in the other two $\tau$ is four times larger, so that more loops change. The signs $d_p$, $\beta_p$, $\varsigma_p$ and the factor $m_0=2$ are confirmed. In an earlier run without the condition "no second near-critical point on the loop" ($n=24$, $c_1=2$, `mechanism_relaxed.out`) one of $54$ resolved samples violated the inequality: a second saddle with $\alpha f_1/\delta=-0.77$ lay on the loop and changed its side. The uniqueness statement in Lemma 4.1 excludes exactly this case; so this part of the lemma is really needed.
+In the first line $\tau=(\delta n^2)^{-1/2}$; in the other two $\tau$ is four times larger, so that more loops change. The signs $d_p$, $\beta_p$, $\varsigma_p$ and the factor $m_0=2$ are confirmed. In an earlier run without the condition "no second near-critical point on the loop" ($n=24$, $c_1=2$, `mechanism_relaxed.out`) one of $54$ resolved samples violated the inequality: a second saddle, with $\alpha f_1/\delta=-0.77$, lay on the loop of the marked saddle ($\alpha f_1/\delta=-0.98$); under $U_0$ it was on the other side of the loop level, and the loop was a different one. The uniqueness statement in Lemma 4.1 excludes exactly this case; so this part of the lemma is really needed.
 
 6. **Orders in $n$ and $c_1$** (`mechanism.py` with the option `all`, `scaling.out`). For this test all saddles with $\frac\delta2\le\alpha|f_1|\le\delta$ were taken, with random signs $\varsigma_p$, because Steps 4 and 5 do not use which near-critical saddles belong to $I$. The table gives conditional means given $f_1$ of the gain $2\sum(\pi_p(1)-\pi_p(0))$ and of the number of the other events (at near-critical points outside $I\cup(-I)$), averaged over a few samples of $f_1$.
 
@@ -143,7 +143,9 @@ Both numbers are of the order $\sqrt n$; the second one grows about like $c_1$; 
 
 ## 7. Accepted wording for the sheets
 
-The text below contains the fixes F1–F6. It may be used if the blind reconstruction is positive. Sentences about a second proof must be adapted to what the blind reconstruction really contains.
+The recording began with the first version of this report (02:20 PT). At 02:40 PT the text on the sheets N096 and N225 agreed with the wording below, F7 included. Nothing in the report requires a further change of these passages.
+
+The paragraphs on a second proof come from the blind reconstruction; they are not checked here. The upper bounds on the sheets are not part of this audit.
 
 **N096, Theorem 1.**
 
@@ -186,7 +188,7 @@ combinatorial argument for independent signs); and the second law, which depends
 no.~4, 2140--2171.
 ```
 
-*Other places on N096:* the head ("$c\,n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$"); "What remains open": "we only have the bounds $c\,n$ and $C_\gamma n^{10/3+\gamma}$; already a lower bound $n^\sigma$ with some $\sigma>1$ is open"; the audit records (Theorem 1: `constructor_A5.md`).
+*Other places on N096:* the head (lower bound $c\,n$); "What remains open": "already a lower bound $n^\sigma$ with some $\sigma>1$ is open"; the audit records (Theorem 1: `constructor_A5.md`).
 
 **N225, item (11) and its proof in brief.**
 
@@ -206,9 +208,9 @@ set to the circle $|x|=R$ included, are counted with the Kac--Rice formula; thei
 For small $c_1$ the gain is larger, and the Chapman--Robbins inequality gives a conditional variance of order $\delta R^2=c_1R$.
 ```
 
-*Other places on N225:* the head ("$c\,R\le\operatorname{Var}N(R;F)\le C_\gamma R^{10/3+\gamma}$"); the sentence "With (2), the variance of $N(R)$ lies between …"; the item in "What remains"; the paragraph "There is a second, independent proof …" (it describes the proof of the older bound $c\,R/\log R$ and has to be rewritten); the credit has to be changed as on N096 (reference to \cite[\S2.3 and \S4]{BMM22}; the local loops; the exponent $1$).
+*Other places on N225:* the head, the sentence after (12) and the item in "What remains" (lower bound $c\,R$); the credit as on N096.
 
-**N088:** two places, "$c\,n\le\operatorname{Var}N(f_n)\le C_\gamma n^{10/3+\gamma}$" (literature list and "Our progress"), and "$c\,R$ and $C_\gamma R^{10/3+\gamma}$" for the plane wave. **N094:** "for spherical harmonics improved in this collection to $c\,n$, problem N096". **Not sheets, for the coordinator:** `catalog/openness/C2_nodal.md` (two entries), `catalog/openness/ATT_attributed.md` (N225), the rows N088, N096, N225 and the dated list in `README.md`.
+**N088 and N094:** lower bounds $c\,n$ and $c\,R$ in place of $c\,n/\log n$ and $c\,R/\log R$ (done on both sheets by 02:40 PT). **For the coordinator:** `catalog/openness/C2_nodal.md`, `catalog/openness/ATT_attributed.md` (N225), and in `README.md` the rows N088, N096, N225 and the dated list.
 
 *What must not be written:* that the conjecture is reached or nearly reached; that regular ensembles are covered; that the exponent $1$ is optimal; numerical values of $c$ (the constant of this proof is extremely small, because the pattern of Lemma 4.1 is very rare).
 
@@ -217,13 +219,12 @@ For small $c_1$ the gain is larger, and the Chapman--Robbins inequality gives a 
 ## 8. Where this audit is least independent
 
 - The audit follows the proof of the constructor. It is not an independent proof; this is the task of the blind reconstruction.
-- Theorems 6.3 and 6.4 of Azaïs–Wschebor were not checked in the book. The formulas used are the standard ones, and their hypotheses hold here: smooth Gaussian fields, bounded densities, marks that are continuous functionals of the same field (indicator functions of intervals by monotone convergence).
+- Theorems 6.3 and 6.4 of Azaïs–Wschebor were not checked in the book. The formulas used are the standard ones, and their hypotheses hold here: smooth Gaussian fields, bounded densities, marks that are continuous functionals of the field and its derivatives (indicator functions of intervals by monotone convergence).
 - The numerical tests of Section 8 use $n\le96$ and a weaker definition of the marked saddles, since the pattern of Lemma 4.1 with its small tolerance does not occur in samples of this size. They test the signs, the second law, the count and the orders in $n$ and $c_1$, not the lower bound for the density of the marked saddles (Lemma 7.1), which was checked by reading only.
-- For the bounds $C_\gamma n^{10/3+\gamma}$ and $C_\gamma R^{10/3+\gamma}$, which appear in the wording of Section 7, I rely on the sheets.
 
 ## 9. Protocol
 
 - Files written: this report and `code_audit_E/`. No other file of the repository was changed; no git command that writes was run.
-- Read in the target: `constructor_A5.md`, `blind_statements_E.md`, `constructor_A2.md` (Sections 1–4, 9–15 and errata), `code_A5/lemma62.py` and its output; after the verdict was fixed, the first 34 lines of `constructor_A6.md` (only to see whether regular ensembles are treated there; they are not). Sheets N088, N094, N096, N225 (passages with the old bounds).
+- Read in the target: `constructor_A5.md`, `blind_statements_E.md`, `constructor_A2.md` (Sections 1–4, 9–15 and errata), `code_A5/lemma62.py` and its output; after the verdict was fixed, the first 34 lines of `constructor_A6.md` (only to see whether regular ensembles are treated there; they are not). Sheets N088, N094, N096, N225 (passages on the lower bound; the paragraphs on the second proof on N096 and N225 were seen there at 02:39 PT, after the verdict).
 - Computations: one core, `nice -n 10`.
 - Papers were stored outside the repository only. No page with an older copy of this repository was opened.

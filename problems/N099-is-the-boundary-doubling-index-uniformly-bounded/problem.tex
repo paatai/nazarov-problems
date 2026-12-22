@@ -43,7 +43,9 @@ the graph, whose doubling index tends to infinity at a boundary point. There $h$
 fails for $C^1$ domains. What stays true: the answer is yes for $d=2$, and in all dimensions for $C^{1,\mathrm{Dini}}$ and for convex domains (known).
 Complement: if the normal of a $C^1$ domain has the modulus of continuity $\omega$, then at each boundary point the index is either bounded or larger than
 $c/\omega(128r)-C$ at all small scales $r$; and it is uniformly bounded for some moduli that are not Dini, for example for $\omega(r)=\varepsilon/\log(1/r)$ with a small
-$\varepsilon$. New as far as we can tell: the counterexample, the rate, and the boundedness beyond the Dini condition. Older results, kept below: the index is bounded for Lipschitz graph cones with Dini-flat sides, for stratified Dini-conical
+$\varepsilon$. Second complement: in a $C^1$ domain the set of the boundary points near which $h$ changes sign has upper Minkowski dimension at most $d-2$. This is sharp, and it answers a question of
+Gallegos for harmonic functions and $C^1$ domains. All points with unbounded index belong to this set. New as far as we can tell: the counterexample, the rate, the boundedness beyond the Dini condition, and the
+bound $d-2$. Older results, kept below: the index is bounded for Lipschitz graph cones with Dini-flat sides, for stratified Dini-conical
 domains, and at log-spiral vertices with moderate twist (paper, version~3, final) --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -103,12 +105,18 @@ vanish to infinite order there. We know of no example with an infinite limit tha
 $C^{1,\alpha}$ domains the doubling index is uniformly bounded, by a preprint of Li \cite{Li26} of December 2026.)
 \item \emph{The question in terms of infinite order}: Gallegos \cite[``Further questions'']{Gal23} asks, for solutions that vanish on an open part $\Sigma$ of the boundary of a Lipschitz
 domain: ``Can there exist points with vanishing order $\infty$ in $\Sigma$ in the Lipschitz case?''
+\item \emph{The set where $h$ changes sign}: let $h$ vanish on an open part $\Sigma$ of $\partial\Omega$. Gallegos \cite{Gal23} studies the set of the points of $\Sigma$ in every neighbourhood of which $h$ has zeros inside $\Omega$, also for
+equations $\operatorname{div}(A\nabla h)=0$ with Lipschitz coefficients. If the Lipschitz constant of the domain is small, the part of this set in a compact subset of $\Sigma$ has upper Minkowski dimension at most
+$d-1-\epsilon_1$ with a small $\epsilon_1(d)>0$, and it is finite for $d=2$ \cite[Theorem~1.1]{Gal23}. Cai \cite{Cai25} proves a bound of this form in quasiconvex Lipschitz domains. Gallegos asks whether the dimension is at most
+$d-2$, and adds: ``What about the (slightly) easier case where $\Omega$ is a $C^1$ domain?'' \cite[``Further questions'']{Gal23}. In $C^{1,\mathrm{Dini}}$ domains and for harmonic $h$ the set consists of the points of $\Sigma$ with $\nabla h=0$
+\cite[Proposition~1.9]{Gal23}, and its $(d-2)$-dimensional Hausdorff measure is locally finite (Kenig--Zhao \cite{KZ22b}). For $C^1$ domains we found no answer in the literature (searches of 22~December 2026); see
+Theorem~\ref{thm:dim}.
 \item \emph{Sets of positive measure}: let $\Omega$ be a $C^1$ domain, or a Lipschitz domain with small constant, and let $h$ be harmonic in $\Omega$ and zero on a relatively open part $U$ of $\partial\Omega$. If
 the normal derivative of $h$ vanishes on a subset of $U$ of positive surface measure, then $h\equiv0$ (Tolsa \cite[Theorem~1.1]{Tol23}). He remarks that his proof ``does not ensure that the
 frequency function is locally uniformly bounded (or even pointwise bounded!)''. In the same setting the order of vanishing of $h\not\equiv0$ is close to $1$, in particular finite, outside a subset
 of $U$ of Hausdorff dimension less than $d-1$ (Gallegos \cite[Corollary~1.8]{Gal23}).
 \item \emph{Related examples}: for every modulus that is not Dini, Kenig and Zhao \cite{KZ22} construct a $C^1$ domain and a non-negative harmonic function whose singular set at the boundary has infinite
-$\mathcal H^{d-2}$ measure. This concerns the size of singular sets; the doubling index of non-negative functions is bounded.
+$\mathcal H^{d-2}$ measure. This concerns the size of singular sets; the doubling index of non-negative functions is bounded, and they do not change sign.
 \item \emph{Interior analogues}: for $d\ge3$ there are elliptic operators with H\"older continuous coefficients and solutions $u\not\equiv0$ that vanish on an open set (Pli\'s \cite{Pl63}; Miller
 \cite{Mi74} in divergence form). In the interior, strong unique continuation holds for Lipschitz coefficients and slightly beyond: by Koch and Tataru \cite[Theorem~1]{KT01} it holds at the point $0$ if
 $|x||\nabla g(x)|\le\varepsilon/\log(1/|x|)$ for the coefficient matrix $g$, with a small $\varepsilon$.
@@ -141,7 +149,7 @@ $\{y_1=y_2=0\}$ of $\R^{d-1}$ (for $d=3$: outside the origin), and a function $h
 \item \emph{Which questions are answered.} For $d\ge3$ the answer is no in both readings of ``Lipschitz'' (arbitrary constant, small constant), for $C^1$ domains, and hence also for quasiconvex
 Lipschitz domains. There are also examples in bounded domains whose whole boundary is of class $C^1$: round off the edge of $\Omega_f$ at $|y|=1$.
 \item \emph{Strong unique continuation at the boundary fails for $C^1$ domains}: a harmonic function $h\not\equiv0$ that vanishes on an open part of the boundary of a $C^1$ domain can vanish to
-infinite order at a point of this part. This answers the question of Gallegos quoted in Section~\ref{sec:prev}: yes, for every $d\ge3$, even in $C^1$ domains. The value $+\infty$ in the theorem of
+infinite order at a point of this part. This answers the question of Gallegos on infinite order (Section~\ref{sec:prev}): yes, for every $d\ge3$, even in $C^1$ domains. The value $+\infty$ in the theorem of
 Kriventsov and Li does occur, with a half-space as tangent cone.
 \item \emph{What stays true.} The index is bounded in every Lipschitz domain of the plane (item (2) below), and in all dimensions for $C^{1,\mathrm{Dini}}$ domains, for convex domains, for polytopes, and for the
 domains of Theorem~\ref{thm:mod}(b) and of items (1) and (5) below. The growth bound $O(r^{-a})$ of the source, which is all that its theorem on nodal sets needs, is not affected.
@@ -228,6 +236,56 @@ weights have to avoid the spectrum, and perturbations of size $c/\kappa$ are har
 coefficients, Jiang and Wang \cite[Theorem~3.8]{JW26} prove almost monotonicity of the index under a condition that is exponential in an a priori bound for the index. New as far as we can tell: the rate in (a), which is linear in the index and
 needs no a priori bound, and (b) at the boundary of $C^1$ domains.
 
+\subsection*{Second complement: the size of the set where $h$ changes sign, or where the index is unbounded}
+For a bounded set $A\subset\R^d$ let $\mathcal N(A,r)$ be the least number of balls of radius $r$ that cover $A$, and let $\overline{\dim}_MA=\limsup_{r\to0}\log\mathcal N(A,r)/\log\frac1r$ be its upper Minkowski dimension. It is
+at least the Hausdorff dimension.
+\begin{theorem}\label{thm:dim}
+Let $d\ge2$, let $\Omega\subset\R^d$ be a domain with $\Omega\cap B(0,1)=\{y\in B(0,1):y_d>f(y')\}$, where $f:\{|y'|<1\}\to\R$ is Lipschitz and $f(0)=0$, and let $h\in C(\overline\Omega)$, $h\not\equiv0$, be harmonic in $\Omega$
+with $h=0$ on $\partial\Omega\cap B(0,1)$. Let $\mathcal Z(h)$ be the set of all $p\in\partial\Omega\cap B(0,\frac14)$ such that $h$ has a zero in $\Omega\cap B(p,r)$ for every $r>0$, i.e.\ the set of the points near which $h$ changes sign.
+\begin{itemize}
+\item[(a)] If $f\in C^1$, then $\overline{\dim}_M\mathcal Z(h)\le d-2$.
+\item[(b)] For every $\varepsilon>0$ there is $\tau_*=\tau_*(d,\varepsilon)>0$ such that $\overline{\dim}_M\mathcal Z(h)\le d-2+\varepsilon$ if the Lipschitz constant of $f$ is at most $\tau_*$.
+\item[(c)] If $p\in\partial\Omega\cap B(0,\frac14)$ and $\limsup_{r\to0}N_h(p,r)=\infty$, then $p\in\mathcal Z(h)$. So if $f\in C^1$, the set of these points $p$ has upper Minkowski dimension at most $d-2$.
+\end{itemize}
+\end{theorem}
+\noindent The bound (a) is sharp: take $h=y_1y_d$ in the half-space. It answers, for harmonic functions and $C^1$ domains, the question of Gallegos on the dimension (Section~\ref{sec:prev}). In the examples of
+Theorem~\ref{thm:neg} the points with unbounded index form a set of dimension $d-3$, one point if $d=3$.
+
+\emph{Idea of the proof.} \emph{Step 1: points with the same index.} Let $c\in(0,1]$. After a change of scale let $\partial\Omega$ be, in a ball of radius $64R$ centred on it, the graph of a function with Lipschitz constant $\tau$, and let $E$
+be a set of boundary points in the concentric ball of radius $1$. Suppose that for some number $N\ge(d+3)\log2$ we have $N_h(w,1)\ge(1-\eta)N$ and $N_h(w,R)\le(1+\eta)N$ for all $w\in E$. The main claim is: if $R$ is large and $\eta$, $\tau$ are
+small, depending on $c$ and $d$ but \emph{not on} $N$, then the projection $E'\subset\R^{d-1}$ of $E$ lies within distance $c$ of the boundary of its closed convex hull. Then $E'$ is covered by $C(d)c^{-(d-2)}$ balls of radius $2c$, because the
+nearest point projection onto a convex set is a contraction.
+
+For bounded $N$ the claim follows by compactness. In the limit $\partial\Omega$ is flat, and $h$ is about every point of $E$ a homogeneous harmonic polynomial of the same degree $m$; its index is $(2m+d)\log2$, so $m\ge2$. Such an $h$ is
+invariant under translations by the differences of points of $E$. If they spanned $\R^{d-1}$, then $h$ would depend on $y_d$ only and $m$ would be $1$.
+
+For large $N$ let $n=N/(2\log2)$. By the log-convexity of Kukavica and Nystr\"om \cite{KN98} all points of $E$ see the same growth: after normalization $|h(x)|\le|x-w|^ne^{o(n)}$ for $w\in E$ and $3\le|x-w|\le R-1$, and
+$\int_{B(w,r)\cap\Omega}h^2=r^{2n}e^{o(n)}$ for $3\le r\le R$. Here $o(n)$ is at most $\delta n$, with $\delta$ as small as we like if $R$ and $n$ are large and $\eta$, $\tau$ are small. Suppose that $0\in E$ and that the distance of $0$ from the
+boundary of the convex hull of $E'$ is larger than $c$. Then for every unit vector $\xi\in\R^{d-1}$ there is $w\in E$ with $\xi\cdot w'>c$. Let $\rho$ be a large multiple of $1/c$. Comparing $|x-w|$ with $|x|$ one finds $\kappa=\kappa(c)>0$ with $|h(x)|\le\rho^ne^{-\kappa n}$ for all $x\in\Omega$ with $|x|\le\rho$ for which $|x|\le\rho/2$ or $|x'|\ge|x|/4$. This region
+contains all boundary points with $|x|\le\rho$. Cut $h$ off there, so that the rough boundary plays no role any more. Up to errors that are exponentially smaller than $\rho^n$ the result is a harmonic function $v=\sum_kP_k$ in the full ball $B(0,\rho)$ ($P_k$
+homogeneous of degree $k$), and $v$ is exponentially smaller than $\rho^n$ in the lower half of this ball. Let $b_k=\int_{|\theta|=1}P_k^2$ and $\Gamma(z)=\sum_kb_k(-z)^k$. Since $P_k(-\theta)=(-1)^kP_k(\theta)$,
+\[
+\Gamma(t^2)=\int_{|\theta|=1}v(t\theta)\,v(-t\theta)\,d\theta,\qquad\Gamma(-t^2)=\int_{|\theta|=1}v(t\theta)^2\,d\theta,\qquad|\Gamma(z)|\le\Gamma(-|z|).
+\]
+For $t<\rho$ close to $\rho$ the first integral is exponentially smaller than $t^{2n}$, because one of the points $\pm t\theta$ lies in the lower half of the ball. By the two constants theorem in an annulus slit along the positive real axis the second
+integral is exponentially smaller than $t^{2n}$, too. This contradicts the growth of $h$ at $0$.
+
+\emph{Step 2: counting.} If $p\in\mathcal Z(h)$ and $\tau$ is small, then $N_h(p,r)\ge(d+3)\log2$ at all small scales $r$; otherwise $h$ would be close to a linear function at some smaller scale, and would have one sign near $p$. From one dyadic
+scale to the next smaller one the index grows at most by a factor $1+C\tau$ \cite[Lemma~4]{LMNN21}. Hence it can drop by a fixed factor only at a small proportion of the scales; at all other scales $r$ it is nearly constant between $r$ and $Rr$.
+If this is so at two points of distance at most $r$, then the two values of the index nearly agree, because the balls of radius $Rr$ around the two points nearly agree. So by Step~1 the points of $\mathcal Z(h)$ in a ball of radius $r$ for which $r$ is
+not exceptional are covered by $C(d)c^{-(d-2)}$ balls of radius $cr$. At exceptional scales one needs $C(d)c^{-(d-1)}$ balls. Counting over all scales gives the bound $d-2+\delta+C(d)/\log\frac1c$, where $\delta$ is the proportion of the
+exceptional scales. For fixed $c$ it tends to $0$ with $\tau$; so (b) follows if one chooses first $c$ and then $\tau$. In a $C^1$ domain $\tau$ may be replaced by numbers that tend to $0$ with the scale; so there $\delta$ is as small as we like for
+every $c$, and $c\to0$ gives (a).
+
+\emph{Step 3.} If $h$ has one sign in $\Omega\cap B(p,r)$ for some $r>0$, then $N_h(p,\cdot)$ is bounded near $0$ by the Carleson estimate and Harnack's inequality. This is (c). $\square$
+
+There are two complete proofs, found independently (see the audit records). The other one uses a Carleman inequality in the interior of $\Omega$ in the place of the function $\Gamma$.
+
+\emph{Credit.} The set $\mathcal Z(h)$, the question and the bound $d-1-\epsilon_1$ are due to Gallegos \cite{Gal23}. If the doubling index of $h$ is uniformly bounded near the boundary, then (a) also follows, with a short additional argument, from
+known results: across a $C^1$ boundary $h$ extends as a solution of an equation with continuous coefficients (Kenig--Zhao \cite[Section~4]{KZ25}), and for such equations Jiang and Wang \cite[Theorem~4.8]{JW26} prove volume estimates for quantitative
+singular strata under a doubling condition. By Theorem~\ref{thm:neg} the index need not be bounded; the new point is that Step~1 is uniform in $N$. The interior analogue of Step~1, for nearly equal frequencies at the vertices of a nondegenerate simplex,
+is due to Teng, Wang and Zhu \cite[Lemma~2]{TWZ26}; see also Foster and Gallegos \cite{FG25}. New as far as we can tell: Theorem~\ref{thm:dim}.
+
 \subsection*{Older results: domains with a bounded index}
 The answer to the Question is yes for Lipschitz graph cones with Dini-flat sides and for stratified uniformly Dini-conical domains, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane; the doubling index is almost monotone at the vertex of every small bi-Lipschitz perturbation of a Lipschitz graph cone, hence bounded at Dini-conical points; and it is bounded at log-spiral vertices with moderate twist. Every item below is verified (passed hostile audit and blind reconstruction).
 
@@ -263,6 +321,10 @@ The Question itself is settled in all dimensions. Open refinements:
 \item \emph{The sharp modulus of continuity}, $d\ge3$. Is the index bounded for $\omega(r)=\frac C{\log(1/r)}$ with large $C$, or for any other explicit modulus that is not covered by Theorem~\ref{thm:mod}(b)? The proof of
 Theorem~\ref{thm:neg} gives no explicit modulus. For every $C^1$ domain and every $h$ with unbounded index at $p$ one has $N_h(p,r)>\frac c{\omega(128r)}-C$ and
 $\int_r^1\omega(t)\frac{dt}t\ge\frac1{C_*}\log\log\frac1r-C'$ for small $r$.
+\item \emph{The set $\mathcal Z(h)$ and the set of the points with unbounded index}, $d\ge3$. Is $\overline{\dim}_M\mathcal Z(h)\le d-2$ also for Lipschitz domains with a fixed small constant, as Gallegos asks? Is the $(d-2)$-dimensional Hausdorff
+measure of $\mathcal Z(h)$ finite in $C^1$ domains? What is the largest possible dimension of the set of the points with unbounded index in a $C^1$ domain? It lies between $d-3$ (Theorem~\ref{thm:neg}) and $d-2$ (Theorem~\ref{thm:dim}). Nothing is
+claimed for equations with variable coefficients, nor for the set of the boundary points where the normal derivative of $h$ vanishes; that set can have infinite $(d-2)$-dimensional measure for positive $h$ \cite{KZ22}, when
+$\mathcal Z(h)=\varnothing$.
 \item \emph{A quantitative bound in the plane}: is $S(h)\le\Phi_L\bigl(\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap\frac14B,\ R/64\le r<R/16\}\bigr)$ for $d=2$? For $d\ge3$ there is no such bound, for any $L>0$: for the function of Theorem~\ref{thm:neg} the right-hand
 side is finite.
 \item \emph{Special vertices}: is the index bounded at log-spiral vertices with large twist? By (6)(a) this is equivalent to strong unique continuation at the vertex; the missing step is that no solution of $(\partial_t-\beta J)^2w=Bw$ on a half-cylinder decays faster than every exponential when no gauge has opening below $\pi/4$. The same is open for log-periodic vertices.
@@ -271,7 +333,8 @@ side is finite.
 {\raggedright
 The proofs in this section were generated using Grok Bot using Grok Build.\\
 Audit records: \texttt{targets/lipschitz-cone-nodal-count/AUDIT.md} (Theorem~\ref{thm:neg}; the two complete proofs are the files \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md} there),
-\texttt{targets/boundary-doubling-modulus/AUDIT.md} (Theorem~\ref{thm:mod}; two complete proofs in the files of the same names), \texttt{targets/boundary-doubling-lipschitz/AUDIT.md} (items (1)--(6)).\\
+\texttt{targets/boundary-doubling-modulus/AUDIT.md} (Theorem~\ref{thm:mod}; two complete proofs in the files of the same names), \texttt{targets/boundary-singular-set-dimension/AUDIT.md} (Theorem~\ref{thm:dim}; likewise),
+\texttt{targets/boundary-doubling-lipschitz/AUDIT.md} (items (1)--(6)).\\
 Paper on items (1)--(6): Curated by Paata Ivanisvili, \emph{The boundary doubling index at conical points of Lipschitz domains}
 (\texttt{paper/boundary-doubling-cones/main.pdf}, version~3.1, 36~pp.; paper final, passed two independent paper audits for each of versions~1, 2 and~3). It was written before Theorem~\ref{thm:neg}; version~3.1 adds a note on it.\par}
 
@@ -312,5 +375,13 @@ Rational Mech.\ Anal.\ \textbf{54} (1974), no.~2, 105--117.
 \bibitem{KT01} H.~Koch, D.~Tataru, \emph{Carleman estimates and unique continuation for second-order elliptic equations with nonsmooth coefficients}, Comm.\ Pure
 Appl.\ Math.\ \textbf{54} (2001), no.~3, 339--360.
 \bibitem{JW26} W.~Jiang, J.~Wang, \emph{Geometric sets of elliptic equations with Dini coefficients}, arXiv:2609.17224 (2026).
+\bibitem{Cai25} Y.~Cai, \emph{Unique continuation at the boundary for divergence form elliptic equations on quasiconvex domains}, J.\ Math.\ Phys.\ \textbf{66} (2025), no.~2, 021502;
+arXiv:2405.05044.
+\bibitem{KZ22b} C.~Kenig, Z.~Zhao, \emph{Boundary unique continuation on $C^1$-Dini domains and the size of the singular set}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{245} (2022), no.~1, 1--88;
+arXiv:2102.07281.
+\bibitem{KZ25} C.~Kenig, Z.~Zhao, \emph{A note on the critical set of harmonic functions near the boundary}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{378} (2025), no.~5, 3721--3754;
+arXiv:2402.08881.
+\bibitem{TWZ26} L.~Teng, Z.~Wang, J.~Zhu, \emph{Propagation of smallness for gradients from sets of dimension greater than $n-2$}, arXiv:2612.35272 (21~December 2026).
+\bibitem{FG25} B.~Foster, J.~M.~Gallegos, \emph{Propagation of smallness near codimension two for gradients of harmonic functions}, arXiv:2508.21214 (2025).
 \end{thebibliography}
 \end{document}

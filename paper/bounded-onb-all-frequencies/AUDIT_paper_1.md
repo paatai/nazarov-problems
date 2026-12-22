@@ -156,3 +156,57 @@ F1–F9 are correct. F1 is a true gap in one sentence, which I had overlooked: t
 ### Recommendation for the structure
 
 Theorem U answers the question of the source in its strongest form, with a proof of three pages that uses neither Theorem 2 nor Theorem 3. I suggest two papers. (1) Exponential sums: Theorem U as main theorem, its corollaries (Theorems 1 and 4 and Corollary 5 with the inner product of $L^2(3I)$), and Theorem 2 as a separate result on groups of frequencies. (2) Flat orthonormal bases: Theorem 3, Remarks 2.7 (with C) and 2.8, and B. The second paper has other readers, and the conjecture of Shiffman should be visible in its title or abstract. If everything stays in one paper, Theorem U must come first, and B becomes the last section, with one sentence in the abstract.
+
+## Audit of revision 2 (Theorem U as main theorem), 02:33–02:55 PT
+
+- Audited file: `main.tex`, md5 e8ea304fa45f861cb6cee5b5e5b67633, 20 pages. It compiles in three runs without warnings; no missing label or citation, no uncited item.
+- Read line by line: abstract, Sections 1.1–1.6, all of Section 2, the proof of Corollary 4, Remark 5.5, Section 5.5, the new items of the bibliography. The parts that STATUS.md calls unchanged were compared with revision 1.
+
+**Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 6.** Theorem 1 and Corollary 2 are correct, their proof is complete, and they answer the question of the source in the strongest form that it mentions (an orthonormal basis of the Hilbert space itself).
+
+### Statement by statement
+
+| Statement | Result |
+|---|---|
+| Theorem 1, Corollary 2 | **proof complete and correct** |
+| Lemma 2.3 (Carleson–Hunt for integrals) | correct |
+| Lemma 2.4 (identity) | correct |
+| Lemma 2.5 (at most two eigenvalues pass a level) | correct |
+| Lemmas 2.6, 2.7 | correct; new combination, see below |
+| Remark 2.8 | correct, (a) and (b) |
+| Proposition 2.9 | **proof complete and correct** |
+| Proposition 2.10 | **proof complete and correct** |
+| Corollary 4 | **proof complete and correct** |
+| Remark 5.5, second paragraph, also for complex scalars | correct |
+| Propositions 5.7, 5.8 | correct; one hypothesis on the coordinates has to be written down (R6) |
+
+### Derivations
+
+- *Lemma 2.3.* For $m/M\le x\le(m+1)/M$ the integral of $f_M$ is $\sum_{k<m}c_ke^{ik\theta}\int_0^{1/M}e^{-i\lambda t}dt$ plus a rest of modulus at most $\sup|f|/M$, $\theta=-\lambda/M$. $g$ has only the frequencies $M,\dots,2M-1$, so $S_{M+m-1}g=e^{iM\theta}P_m$. $d\lambda=M\,d\theta$. Both sides scale with the length of $S$. Fatou's lemma is applied to $\mathbf 1_{|\lambda|\le\pi M}\sup_x|\int_0^xf_M|^2$, which converges for every $\lambda$.
+- *Lemma 2.4.* Exchange of the indices, $[e_j\bar e_k]_a^b$, $|K(x,p)|^2$; integration by parts with $x-c$; $\frac\ell2\pm(x-c)$. Correct.
+- *Section 2.4.* $D^*=D+i(Q_b-Q_a)$; (2.4); $\lambda_j'=m_j$. *Lemma 2.5:* $n=n_0-n_1$ because $\lambda_j(0)\le\lambda_j(1)$; $\lambda_i(A_1)\le\lambda_{i+2}(A_0)$ for a non-negative perturbation of rank at most $2$.
+- *Lemma 2.6 (point 3 of the list).* If $\ell_{i+1}<x-a\le\ell_i$, then $x\in S_i=[a+\ell_{i+1},b]$. The integral $\alpha_\lambda(x)$ ends at $b$, the right end point of every $S_i$, so the last sentence of Lemma 2.3 applies with $\tau=b$. The supremum over $i$ is bounded by the sum. $t\in S_i$ means $\ell_i\le2(t-a)$, and these $\ell_i$ have the sum at most $4(t-a)$. With Lemma 2.4 the two halves give $4C_0N$ together. Correct.
+- *Lemma 2.7 (point 4).* From $-iv'+pk_a+qk_b=\lambda v$: $(e^{-i\lambda x}v)'=-ie^{-i\lambda x}(pk_a+qk_b)$, $\alpha_\lambda'=-e^{-i\lambda x}k_a$, $\beta_\lambda'=e^{-i\lambda x}k_b$, so $c'=0$. $|p|^2,|q|^2\le\frac54|v|^2$ at the end points. Mean over the middle half: $\frac6\ell+\frac{15}\ell mF$. End: $3(3+\frac{15}2+\frac54)$, that is $9+26.25\,mF\le9+27\,mF$. The function $F$ depends only on $k_a$, $k_b$, not on $s$ and $j$; this is what Lemma 2.5 needs. Correct.
+- *Section 2.6 (end of the proof).* $9N+27\cdot2\cdot4C_0N=(9+216C_0)N$; absorption for $d^{1/2}f$ on $J$; for $2M_0$ Chebyshev's inequality. Correct.
+- *Remark 2.8.* (a) $|u|^2=2\kappa e^{-2\kappa(b-x)}/(1-e^{-2\kappa\ell})$. (b) $K(a,a)=N^2/\ell$.
+- *Proposition 2.9.* $w'=-2\kappa\operatorname{sgn}(x)w$, no boundary terms, $D^*=D+2i\kappa T$, $v'=i\lambda v+\kappa Tv$; $2\kappa^2\cdot\kappa^{-1}\int_L|Tv|^2$; $w(x)\le e^2w(t)$. The constant $2e$ is right.
+- *Proposition 2.10.* Nested intervals: the period is $2\pi/\xi_k$, the good part $\pi/(2\xi_k)$, so $4\pi/\xi_k$ is enough. $(\mathrm{Id}+P)^{-1}=\mathrm{Id}-\frac12P=\frac34\mathrm{Id}-\frac14S$. $(N-1)/(8N^{1/2})\ge N^{1/2}/16$ for $N\ge2$. Correct.
+- *Corollary 4.* $d\ge\frac12$ on $I$ for $J_1=(-\frac12,\frac32)$; $\sum_j|c_j|^2=\sum_i\|v_i\|^2_{L^2(J_1)}$; (1.3) with $J=I$ and with $J=J_1$, $I^{1/4}\subset J_1$, $J_1^{1/4}\subset3I$; $\sum_i\operatorname{diam}\Xi_i\le40N$. Correct.
+- *Numerical test* (`check_theorem1.py`, evidence only): one point of multiplicity up to 128, two clusters, random clusters. $D-D^*=-i(Q_b-Q_a)$ holds to rounding errors. For $s=0,\frac12,1$ the mean of $\sup_Jd|v_j|^2$ is at most $0.49$ and the maximum over $j$ at most $0.72$. So the question at the end of Section 1.6 is reasonable; no counterexample was found.
+
+### Proposition 5.8 and the conjecture of Shiffman
+
+- *Source.* Published version (Contemp. Math. 644 (2015), 227–240), Section 1, and arXiv version, same words: "we conjecture that there exists a uniformly bounded sequence of orthonormal bases for the spaces $H^0(M,L^k)$, $k\in\mathbb Z^+$". Setting there: $(L,h)\to(M,\omega)$ a Hermitian holomorphic line bundle over a compact Kähler manifold with positive curvature $\Theta_h$, $\omega=\frac i2\Theta_h$; inner product from $h^k$ and $\frac1{m!}\omega^m$; sup norm with respect to $h^k$.
+- *Match.* Proposition 5.8 with $dV=\frac1{m!}\omega^m$ is this statement. It is more general: any smooth positive $dV$ and $h$, no Kähler condition, positivity replaced by $\dim H^0(M,L^k)\ge c_Lk^m$. For positive $L$ this follows from the source's (1.1) for large $k$; small $k$ are harmless.
+- *Priority.* The four preprints of October to December 2026 treat spheres only; none mentions other manifolds. Papers that cite Shiffman (14) or Marzo and Ortega-Cerdà (12): no proof. arXiv listing until 21 December 2026 and web searches: nothing. The hedge "as far as we know" is right.
+
+### MINOR issues (all in `code_audit1/fixes_rev2.diff`, made against revision 2, tested: 20 pages, no warnings)
+
+- **R1** (after Lemma 2.4). "if $Z$ is a point with multiplicity $N$, then $\|k_a\|^2=N^2/\ell$" is true for *real* points only. Insert "real".
+- **R2** (Section 1.5). "For one frequency with multiplicity $N$ one can take the normalized Legendre polynomials": the frequency must be real, and the polynomials must be multiplied by $e^{i\xi x}$.
+- **R3** (Sections 1.5, 1.6). Theorems 7.1 and 7.2 of [Er] are the numbers of the arXiv version; in the author's file of the published version they are Theorems 2.6.1 and 2.6.2. Write "of the arXiv version" (two places).
+- **R4** (after Proposition 2.9). "is not bounded by a multiple": the space is finite-dimensional; write "by an absolute multiple".
+- **R5** (Section 1.2). The inner product in Proposition 2.10 lies between $\frac12\|\cdot\|^2_{L^2(I)}$ and $\|\cdot\|^2_{L^2(3I)}$; add "up to a factor $2$".
+- **R6** (proof of Proposition 5.8, my own text). The first inequality in (5.10) uses that the density of $dV$ in the coordinates $z_p$ is bounded from below; this has to be in the list of properties of the coordinates.
+
+Credits of Section 1.5: [AGKLS], Section 2, (2.1), is indeed called the Krein–Sobolev identity there; [SSZ], Theorem 1.2, gives the loss $c(\log n/\log\log n)^{1/2}$; [AK] contains the theorem on translation invariant spaces. The older paper (version 3.2) cites Corollary 2 and Theorem 5 correctly. House style is respected. No theorem number changes by the fixes.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N227 and N084(a): independent complete reading of arXiv:2609.11444v2, Theorem 1.6 (reading B)
 
-Started Tuesday 22 December 2026, 02:04 PT. First version saved 02:24 PT. Verdict and all sections up to Section 11 final at 02:32 PT; Section 12 was added at 02:37 PT.
+Started Tuesday 22 December 2026, 02:04 PT. First version saved 02:24 PT. Verdict and all sections up to Section 11 final at 02:32 PT; Section 12 was added at 02:37 PT and last changed at 02:41 PT.
 
 ## 0. Answers
 
@@ -188,8 +188,8 @@ I opened `deep_check_N227_A.md` (md5 7080e3557340f596b4eb01437fdaa6a5, saved 02:
 - *Large gradient without nodal volumes.* Here R6 (lines in coordinate directions), there 6.4 (radii). Both are correct; the version of A is shorter.
 - *Remez inequality.* A proves in 6.2 a version with the exponent 3m√s, which is enough for Lemma 4.4. I checked it: the even part about a maximum point is an algebraic polynomial in cos θ, (2+s)/(2−s) ≤ 1+4s/3 and arccosh(1+δ) ≤ √(2δ). So the last import disappears: **with R4–R7 and 6.2 of A, Theorem 1.6 rests on textbook facts only.**
 - *Volume in the whole ball (N084).* A shows that u_R itself is negative in 𝔹 outside the tube, because for t < 0 all points t+iy·ω lie outside Π₊. This is simpler than my dilation and gives the same order.
-- *Theorem 1.4 (nodal volume; Conjecture 1.3 of [LPS]).* It was not part of my task, but I read Section 5 of the paper completely, because the layers are defined there. I agree with A that the proof is correct: the terms 10^j w_jⁿ and Hölder's inequality with Σ10^{−j/(n−1)} avoid a loss from the number of layers. It depends on Logunov's theorem.
-- *Remark on A, without influence on the result:* the bound for H_n has the number (6.26) in v2, not (6.13) (corrected by A in the meantime). A wrong time in the head of the first version of A was corrected by A at 02:37 PT; the verdicts did not change (md5 of that version 208684e6163ab29c9b8a3ead27a8cc09).
+- *Theorem 1.4 (nodal volume; Conjecture 1.3 of [LPS]).* It was not part of my task, but I read Section 5 of the paper completely, because the layers are defined there. I agree with A that the proof is correct: the terms 10^j w_jⁿ and Hölder's inequality with Σ10^{−j/(n−1)} avoid a loss from the number of layers. Section 5 uses Logunov's theorem (Theorem 3.1). Appendix A of the paper gives another proof of that theorem; reader A has read it, I have not.
+- *Remark on A, without influence on the result:* the bound for H_n has the number (6.26) in v2, not (6.13) (corrected by A in the meantime). A wrong time in the head of the first version of A was corrected by A at 02:37 PT; the verdicts did not change, also not in its last version that I saw (md5 9e89380592883ace5c7a0e96c39e755e, with a comparison with the project's own proof).
 - *Earlier remark.* The audit of the project's own proof (`targets/positivity-volume-analytic/audit_hostile_A.md`, Section 5, 21 December) had already noticed the words "a suitable cube" and suggested a change of base points, without pursuing it. The own proof does not use the preprint and gives the same bounds.
 
 **Conclusion: two independent complete readings, both positive. N227: SOLVED (preprint). N084: part (a) SOLVED (preprint), part (b) not treated.**

@@ -1,0 +1,26 @@
+weights (2,1,1), t=0.03, psi=0.350: M=2 degG=(3,2,1) degK=(4,2), saddles 3, index count ok, edges of G: 0-1 0-2 0-2; edges of K: 4-4 0-4 0-4
+   four simple points, t=0.03, e=0.30: M=2 degG=(4,2,1,1) degK=(6,2), saddles 4, index count ok, edges of G: 0-2 0-3 0-3 0-1; edges of K: 3-3 0-3 0-3 3-3
+   four simple points, t=0.03, e=0.10: M=2 degG=(4,2,1,1) degK=(6,2), saddles 4, index count ok, edges of G: 0-2 0-3 0-3 0-1; edges of K: 3-3 0-3 0-3 3-3
+weights (2,1,1), t=0.01, psi=0.350: M=2 degG=(3,2,1) degK=(4,2), saddles 3, index count ok, edges of G: 0-1 0-2 0-2; edges of K: 3-3 0-3 0-3
+   four simple points, t=0.01, e=0.30: M=1 degG=(3,1,1,1) degK=(6), saddles 3, index count ok, edges of G: 0-2 0-3 0-1; edges of K: 2-2 2-2 2-2
+   four simple points, t=0.01, e=0.10: M=2 degG=(4,2,1,1) degK=(6,2), saddles 4, index count ok, edges of G: 0-2 0-3 0-3 0-1; edges of K: 3-3 0-3 0-3 3-3
+weights (2,1,1), t=0.00, psi=0.350: M=2 degG=(3,2,1) degK=(4,0), saddles 3, index count FAILS, edges of G: 0-1 0-2 0-2; edges of K: 3-3 -1-3 -1-3
+   four simple points, t=0.00, e=0.30: M=1 degG=(3,1,1,1) degK=(6), saddles 3, index count ok, edges of G: 0-3 0-2 0-1; edges of K: 2-2 2-2 2-2
+   four simple points, t=0.00, e=0.10: M=2 degG=(4,2,1,1) degK=(6,0), saddles 4, index count FAILS, edges of G: 0-2 0-3 0-3 0-1; edges of K: 3-3 -1-3 -1-3 3-3
+weights (2,1,2), t=0.03, psi=0.400: M=2 degG=(3,2,1) degK=(4,2), saddles 3, index count ok, edges of G: 0-1 0-2 0-2; edges of K: 3-3 0-3 0-3
+weights (2,1,2), t=0.01, psi=0.400: M=2 degG=(3,2,1) degK=(4,2), saddles 3, index count ok, edges of G: 0-1 0-2 0-2; edges of K: 3-3 0-3 0-3
+weights (2,1,2), t=0.00, psi=0.400: M=2 degG=(3,2,1) degK=(4,0), saddles 3, index count FAILS, edges of G: 0-1 0-2 0-2; edges of K: 3-3 -1-3 -1-3
+weights (2,1,4), t=0.03, psi=0.250: M=1 degG=(2,1,1) degK=(4), saddles 2, index count ok, edges of G: 0-1 0-2; edges of K: 1-1 1-1
+weights (2,1,4), t=0.01, psi=0.250: M=1 degG=(2,1,1) degK=(4), saddles 2, index count ok, edges of G: 0-2 0-1; edges of K: 2-2 2-2
+weights (2,1,4), t=0.00, psi=0.250: M=2 degG=(3,2,1) degK=(4,0), saddles 3, index count FAILS, edges of G: 0-1 0-2 0-2; edges of K: 3-3 -1-3 -1-3
+random uniform configurations of 4 points: 20000, discarded (index count or undecided): 881
+     13214  M=1 degG=(2,2,1,1) degK=(6) multi=0 loops=0   e.g. (-5.6687,2.1258) (-0.5076,0.1801) (-0.7689,0.8060) (-0.6546,0.3980)
+      4134  M=1 degG=(3,1,1,1) degK=(6) multi=0 loops=0   e.g. (0.2304,-0.5563) (-0.2365,-0.2454) (0.2986,0.2333) (-1.7719,0.3148)
+      1445  M=2 degG=(2,2,2,2) degK=(4,4) multi=0 loops=0   e.g. (2.4140,-0.9220) (-1.0054,0.5993) (-0.0293,-0.4485) (-0.0711,0.4443)
+       307  M=2 degG=(3,2,2,1) degK=(5,3) multi=0 loops=0   e.g. (0.1207,0.0895) (-0.7035,-1.1961) (0.8227,1.6013) (-1.5708,-0.0834)
+        12  M=3 degG=(3,3,2,2) degK=(4,3,3) multi=0 loops=0   e.g. (1.4083,0.4546) (-2.2384,0.6330) (0.1292,0.5357) (-0.1874,-0.6712)
+         7  M=4 degG=(3,3,3,3) degK=(3,3,3,3) multi=0 loops=0   e.g. (0.0940,-1.5148) (0.3740,0.0234) (0.0499,1.9055) (-0.4954,0.0353)
+
+real	1m40.555s
+user	0m21.190s
+sys	0m0.008s

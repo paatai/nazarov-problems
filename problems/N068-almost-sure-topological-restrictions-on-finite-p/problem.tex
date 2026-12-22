@@ -297,24 +297,24 @@ the separatrices follow the edges of a smooth drawing of $\Gamma$ closely.
 explicit bulbs with exactly two and with exactly four zeros; the inequalities were verified in exact arithmetic and, independently, in interval arithmetic.
 
 \subsection*{Earlier results}
-The following results of this project (paper \cite{Iva3}; the numbers refer to version~2) remain valid; (iii) and (iv) are completed by Theorems~B and~C.
+The following results of this project (paper \cite{Iva3}; the numbers refer to version~3) are older than Theorems~A--D; (iii) and (iv) are completed by Theorems~B and~C.
 \begin{itemize}
 \item[(i)] \emph{Structure} (Theorem~1.4). Almost surely $\mathcal S$ is a closed, connected, locally finite plane multigraph whose
 faces are exactly the basins; every basin is bounded and homeomorphic to a disc, and its boundary is connected and is a finite union of closed
 edges, so every patch is admissible. For every saddle $s$ the two sides of $e_s$ lie in the same basin if and only if $s$ is a loop saddle, and
 if and only if $e_s$ is an isthmus. A vertex that carries a loop of $\mathcal S$ has degree at least $4$ or is incident to an isthmus.
-\item[(ii)] \emph{Soft realisation} (Theorem~1.5). Let $g$ be an entire function and $F$ a finite set of zeros of $g$ such that the zeros in $F$
+\item[(ii)] \emph{Soft realisation} (Theorem~1.8). Let $g$ be an entire function and $F$ a finite set of zeros of $g$ such that the zeros in $F$
 are simple, their basins for the gradient flow of $\log|g|-\frac12|z|^2$ are bounded, all critical points in the closures of these basins are nondegenerate,
 and no saddle--saddle connection lies on their boundaries. Then the configuration of these basins is admissible and occurs in $f$ with positive
 probability.
-\item[(iii)] \emph{Examples} (Theorem~1.6). With positive probability there occur: for every $N\ge4$ the wheel with $N$ bounded faces, whose
+\item[(iii)] \emph{Examples} (Theorem~1.9). With positive probability there occur: for every $N\ge4$ the wheel with $N$ bounded faces, whose
 hub is a vertex of degree $N$ of $\mathcal S$ (from $z^N-1$); the monogon, a single vertex with a loop around one basin (from $ze^z$); and every
 finite patch of the tilings of the plane by squares, by regular hexagons and by equilateral triangles (from Jacobi theta and Weierstrass sigma
 functions; the triangular case is computer-assisted, in ball arithmetic). Hence vertices of every degree $d\ge3$, and faces bounded by $1$,
 $3$, $4$ and $6$ edges, occur with positive probability.
-\item[(iv)] \emph{Vertices of degree one} (Theorem~1.8). Their absence had been reduced to the statement of Theorem~A for Jordan domains with a corner at the sink;
+\item[(iv)] \emph{Vertices of degree one} (only in version~2; replaced by Theorem~B). Their absence had been reduced to the statement of Theorem~A for Jordan domains with a corner at the sink;
 that statement was proved there for convex domains only.
-\item[(v)] \emph{Loop counts} (Proposition~1.9). For a local maximum $m$ let $M(m)$ be the number of basins whose closure contains $m$, and $\ell(m)$
+\item[(v)] \emph{Loop counts} (Proposition~1.10). For a local maximum $m$ let $M(m)$ be the number of basins whose closure contains $m$, and $\ell(m)$
 the number of loops of $\mathcal S$ at $m$; almost surely $\deg(m)-M(m)\ge\ell(m)$. Almost surely, if a vertex $v$ of degree $3$ lies on the
 boundary of two faces each bounded by exactly two edges, then the three edges at $v$ join it to one vertex $m$, and $\deg(m)-M(m)>\ell(m)$. Let
 $\Theta$ be the admissible configuration formed by a triangle with vertices $m,u,w$ and three further edges from $m$ to a vertex $v$ inside it,
@@ -324,8 +324,8 @@ coefficients satisfies the hypotheses of (ii) at three of its zeros, and the con
 (interval Newton enclosures of the critical points and zeros, chains of flow tubes along the separatrices) and was certified a second time with independent code. Hence
 with positive probability $\mathcal S$ has a local maximum $m$ with $\deg(m)-M(m)>\ell(m)$; this answers Question~12.4 of \cite{Iva1} negatively.
 \end{itemize}
-Conjecture~1.10 of \cite{Iva3} says that every admissible configuration without cut edges occurs with positive probability, and that almost surely $\mathcal S$
-has no isthmus. The second half is false by Theorem~C; the first half is open.
+Version~2 of \cite{Iva3} contained the conjecture that every admissible configuration without cut edges occurs with positive probability, and that almost surely $\mathcal S$
+has no isthmus. The second half is false by Theorem~C; the first half is open (Section~12(1) of version~3).
 
 \subsection*{Credit and novelty}
 The partition into basins is \cite[Theorem~1.2]{NSV07}. That no trajectory joins two saddles is \cite[Theorem~3.1]{Iva1}; it is stated without proof in
@@ -348,7 +348,8 @@ we know neither a restriction nor a proof that there is none. The corresponding 
 The proofs in this section were generated using Grok Bot using Grok Build.\\
 Audit records: \texttt{targets/skeleton-topology-2/AUDIT.md} (Theorems~A--C), \texttt{targets/skeleton-configurations/AUDIT.md} (Theorem~D),
 \texttt{targets/skeleton-topology/AUDIT.md} (earlier results).\\
-Paper on the earlier results: \cite{Iva3} (version~2, 33~pp.; written before Theorems~A--D).\par}
+Paper: \cite{Iva3} (version~3, 45~pp.; paper final, passed two independent paper audits). Theorems~A, B, C and~D are Theorems~1.5, 1.6, 1.7 and~1.13 there. It also contains
+the earlier results, a bulb with exactly one zero (Remark~5.8) and the extension of Theorem~A to metrics of nonpositive curvature (Remark~2.7).\par}
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\

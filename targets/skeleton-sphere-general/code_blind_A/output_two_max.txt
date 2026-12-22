@@ -1,0 +1,94 @@
+k  rho     theta_in(followed)  Area/2      sum with 1/rho - 2 pi
+3  0.3     0.016128            0.016128    -1.7e-09
+3  0.7     1.006612            1.006620    -9.1e-08
+3  1.0     3.141593            3.141589    -2.1e-07
+3  1.6     5.651207            5.651198    -6.8e-08
+4  0.3     0.093738            0.093741    -9.5e-09
+4  0.7     1.460408            1.460411    -1.3e-07
+4  1.0     3.141593            3.141588    -2.1e-07
+4  1.6     5.208712            5.208702    -1.0e-07
+7  0.3     0.264369            0.264372    -2.9e-08
+7  0.7     1.804162            1.804159    -1.6e-07
+7  1.0     3.141593            3.141585    -2.1e-07
+7  1.6     4.828783            4.828770    -1.3e-07
+k=3 L=2 R=0: rho=1.41421, required inner angle 5.23599, angle between the two corners at infinity 5.23599; expected degrees (15,3)
+k=3 L=1 R=1: rho=1.00000, required inner angle 3.14159, angle between the two corners at infinity 3.14159; expected degrees (9,9)
+k=3 L=0 R=2: rho=0.70711, required inner angle 1.04720, angle between the two corners at infinity 1.04720; expected degrees (3,15)
+k=4 L=2 R=0: rho=1.61461, required inner angle 5.23599, angle between the two corners at infinity 5.23599; expected degrees (20,4)
+k=4 L=1 R=1: rho=1.00000, required inner angle 3.14159, angle between the two corners at infinity 3.14159; expected degrees (12,12)
+k=4 L=0 R=2: rho=0.61935, required inner angle 1.04720, angle between the two corners at infinity 1.04720; expected degrees (4,20)
+k=5 L=2 R=0: rho=1.73546, required inner angle 5.23599, angle between the two corners at infinity 5.23599; expected degrees (25,5)
+k=5 L=1 R=1: rho=1.00000, required inner angle 3.14159, angle between the two corners at infinity 3.14159; expected degrees (15,15)
+k=5 L=0 R=2: rho=0.57622, required inner angle 1.04720, angle between the two corners at infinity 1.04720; expected degrees (5,25)
+points 9 (total weight 9), M=2 degG=(4,4,4,1,1,1,1,1,1) degK=(15,3), saddles 9, index count ok, loops of G: 0, double edges: 0
+   saddle z=(1.414215,0.001417) eigenvalues 1690417.808 -1690422.308: edge of G 0-2, edge of K 1-1
+   saddle z=(1.414215,-0.001417) eigenvalues 1690417.808 -1690422.308: edge of G 1-2, edge of K 1-1
+   saddle z=(1.414208,2.449480) eigenvalues 2.250 -6.750: edge of G 2-5, edge of K 1-4
+   saddle z=(-0.708334,1.224038) eigenvalues 1690417.808 -1690422.308: edge of G 3-5, edge of K 1-1
+   saddle z=(-0.705881,1.225454) eigenvalues 1690417.808 -1690422.308: edge of G 4-5, edge of K 1-1
+   saddle z=(1.414208,-2.449480) eigenvalues 2.250 -6.750: edge of G 2-8, edge of K 1-4
+   saddle z=(-2.828416,0.000000) eigenvalues 2.250 -6.750: edge of G 5-8, edge of K 1-4
+   saddle z=(-0.705881,-1.225454) eigenvalues 1690417.808 -1690422.308: edge of G 6-8, edge of K 1-1
+   saddle z=(-0.708334,-1.224038) eigenvalues 1690417.808 -1690422.308: edge of G 7-8, edge of K 1-1
+points 9 (total weight 9), M=2 degG=(4,4,4,1,1,1,1,1,1) degK=(9,9), saddles 9, index count ok, loops of G: 0, double edges: 0
+   saddle z=(0.499999,-0.866023) eigenvalues 2.250 -6.750: edge of G 2-8, edge of K 4-5
+   saddle z=(1.001000,0.000000) eigenvalues 3004498.503 -3004503.003: edge of G 0-2, edge of K 5-5
+   saddle z=(0.499999,0.866023) eigenvalues 2.250 -6.750: edge of G 2-5, edge of K 4-5
+   saddle z=(0.999000,0.000000) eigenvalues 2995498.497 -2995502.997: edge of G 1-2, edge of K 4-4
+   saddle z=(-0.500500,0.866891) eigenvalues 3004498.503 -3004503.003: edge of G 3-5, edge of K 5-5
+   saddle z=(-0.999997,0.000000) eigenvalues 2.250 -6.750: edge of G 5-8, edge of K 4-5
+   saddle z=(-0.499500,0.865159) eigenvalues 2995498.497 -2995502.997: edge of G 4-5, edge of K 4-4
+   saddle z=(-0.500500,-0.866891) eigenvalues 3004498.503 -3004503.003: edge of G 6-8, edge of K 5-5
+   saddle z=(-0.499500,-0.865159) eigenvalues 2995498.497 -2995502.997: edge of G 7-8, edge of K 4-4
+points 9 (total weight 9), M=2 degG=(4,4,4,1,1,1,1,1,1) degK=(15,3), saddles 9, index count ok, loops of G: 0, double edges: 0
+   saddle z=(0.707107,-0.000707) eigenvalues 1687497.746 -1687502.246: edge of G 0-2, edge of K 1-1
+   saddle z=(0.707107,0.000707) eigenvalues 1687497.746 -1687502.246: edge of G 1-2, edge of K 1-1
+   saddle z=(0.176778,0.306189) eigenvalues 2.250 -6.750: edge of G 2-5, edge of K 1-3
+   saddle z=(-0.352941,0.612726) eigenvalues 1687497.746 -1687502.246: edge of G 3-5, edge of K 1-1
+   saddle z=(-0.354166,0.612019) eigenvalues 1687497.746 -1687502.246: edge of G 4-5, edge of K 1-1
+   saddle z=(0.176778,-0.306189) eigenvalues 2.250 -6.750: edge of G 2-8, edge of K 1-3
+   saddle z=(-0.353557,0.000000) eigenvalues 2.250 -6.750: edge of G 5-8, edge of K 1-3
+   saddle z=(-0.354166,-0.612019) eigenvalues 1687497.746 -1687502.246: edge of G 6-8, edge of K 1-1
+   saddle z=(-0.352941,-0.612726) eigenvalues 1687497.746 -1687502.246: edge of G 7-8, edge of K 1-1
+points 12 (total weight 12), M=2 degG=(4,4,4,4,1,1,1,1,1,1,1,1) degK=(20,4), saddles 12, index count ok, loops of G: 0, double edges: 0
+   saddle z=(1.614608,0.001618) eigenvalues 1875949.130 -1875955.130: edge of G 0-2, edge of K 1-1
+   saddle z=(1.614608,-0.001618) eigenvalues 1875949.130 -1875955.130: edge of G 1-2, edge of K 1-1
+   saddle z=(1.843385,1.843385) eigenvalues 6.000 -12.000: edge of G 2-5, edge of K 1-4
+   saddle z=(-0.001618,1.614608) eigenvalues 1875949.130 -1875955.130: edge of G 3-5, edge of K 1-1
+   saddle z=(0.001618,1.614608) eigenvalues 1875949.130 -1875955.130: edge of G 4-5, edge of K 1-1
+   saddle z=(1.843385,-1.843385) eigenvalues 6.000 -12.000: edge of G 2-11, edge of K 1-4
+   saddle z=(-1.843385,1.843385) eigenvalues 6.000 -12.000: edge of G 5-8, edge of K 1-4
+   saddle z=(-1.843385,-1.843385) eigenvalues 6.000 -12.000: edge of G 8-11, edge of K 1-4
+   saddle z=(-1.614608,-0.001618) eigenvalues 1875949.130 -1875955.130: edge of G 6-8, edge of K 1-1
+   saddle z=(-1.614608,0.001618) eigenvalues 1875949.130 -1875955.130: edge of G 7-8, edge of K 1-1
+   saddle z=(0.001618,-1.614608) eigenvalues 1875949.130 -1875955.130: edge of G 9-11, edge of K 1-1
+   saddle z=(-0.001618,-1.614608) eigenvalues 1875949.130 -1875955.130: edge of G 10-11, edge of K 1-1
+points 12 (total weight 12), M=2 degG=(4,4,4,4,1,1,1,1,1,1,1,1) degK=(12,12), saddles 12, index count ok, loops of G: 0, double edges: 0
+   saddle z=(0.707105,-0.707105) eigenvalues 6.000 -12.000: edge of G 2-11, edge of K 7-9
+   saddle z=(1.001000,0.000000) eigenvalues 3004497.005 -3004503.005: edge of G 0-2, edge of K 7-7
+   saddle z=(0.707105,0.707105) eigenvalues 6.000 -12.000: edge of G 2-5, edge of K 7-9
+   saddle z=(0.999000,-0.000000) eigenvalues 2995496.995 -2995502.995: edge of G 1-2, edge of K 9-9
+   saddle z=(-0.000000,1.001000) eigenvalues 3004497.005 -3004503.005: edge of G 3-5, edge of K 7-7
+   saddle z=(-0.707105,0.707105) eigenvalues 6.000 -12.000: edge of G 5-8, edge of K 7-9
+   saddle z=(0.000000,0.999000) eigenvalues 2995496.995 -2995502.995: edge of G 4-5, edge of K 9-9
+   saddle z=(-0.707105,-0.707105) eigenvalues 6.000 -12.000: edge of G 8-11, edge of K 7-9
+   saddle z=(0.000000,-1.001000) eigenvalues 3004497.005 -3004503.005: edge of G 9-11, edge of K 7-7
+   saddle z=(-1.001000,-0.000000) eigenvalues 3004497.005 -3004503.005: edge of G 6-8, edge of K 7-7
+   saddle z=(-0.000000,-0.999000) eigenvalues 2995496.995 -2995502.995: edge of G 10-11, edge of K 9-9
+   saddle z=(-0.999000,0.000000) eigenvalues 2995496.995 -2995502.995: edge of G 7-8, edge of K 9-9
+points 12 (total weight 12), M=2 degG=(4,4,4,4,1,1,1,1,1,1,1,1) degK=(20,4), saddles 12, index count ok, loops of G: 0, double edges: 0
+   saddle z=(0.619346,-0.000620) eigenvalues 1872714.276 -1872720.276: edge of G 0-2, edge of K 1-1
+   saddle z=(0.619346,0.000620) eigenvalues 1872714.276 -1872720.276: edge of G 1-2, edge of K 1-1
+   saddle z=(0.271241,0.271241) eigenvalues 6.000 -12.000: edge of G 2-5, edge of K 1-3
+   saddle z=(0.000620,0.619346) eigenvalues 1872714.276 -1872720.276: edge of G 3-5, edge of K 1-1
+   saddle z=(-0.000620,0.619346) eigenvalues 1872714.276 -1872720.276: edge of G 4-5, edge of K 1-1
+   saddle z=(0.271241,-0.271241) eigenvalues 6.000 -12.000: edge of G 2-11, edge of K 1-3
+   saddle z=(-0.271241,-0.271241) eigenvalues 6.000 -12.000: edge of G 8-11, edge of K 1-3
+   saddle z=(-0.271241,0.271241) eigenvalues 6.000 -12.000: edge of G 5-8, edge of K 1-3
+   saddle z=(-0.619346,0.000620) eigenvalues 1872714.276 -1872720.276: edge of G 6-8, edge of K 1-1
+   saddle z=(-0.619346,-0.000620) eigenvalues 1872714.276 -1872720.276: edge of G 7-8, edge of K 1-1
+   saddle z=(-0.000620,-0.619346) eigenvalues 1872714.276 -1872720.276: edge of G 9-11, edge of K 1-1
+   saddle z=(0.000620,-0.619346) eigenvalues 1872714.276 -1872720.276: edge of G 10-11, edge of K 1-1
+points 15 (total weight 15), M=2 degG=(4,4,4,4,4,1,1,1,1,1,1,1,1,1,1) degK=(25,5), saddles 15, index count ok, loops of G: 0, double edges: 0
+points 15 (total weight 15), M=2 degG=(4,4,4,4,4,1,1,1,1,1,1,1,1,1,1) degK=(15,15), saddles 15, index count ok, loops of G: 0, double edges: 0
+points 15 (total weight 15), M=2 degG=(4,4,4,4,4,1,1,1,1,1,1,1,1,1,1) degK=(25,5), saddles 15, index count ok, loops of G: 0, double edges: 0

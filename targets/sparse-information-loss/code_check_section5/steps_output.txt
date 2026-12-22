@@ -1,0 +1,19 @@
+(1) psi
+    max over (0,1) of |3 int_{1/3}^{2/3} log|y-x| dx| = 2.7918 (claimed <= 3)
+    max error of the formula for H psi at 8 points: 6.0e-12
+    largest quotient int_I Mf/(int_I|Hf|+int_I f): 0.555 over 140 functions
+(2) Lemma S2, (4a);  eta = 1/(32 sqrt N)
+    N=2: max |sum h_Q|/(8^k(1+eta(N-k))) = 0.335,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0029
+    N=3: max |sum h_Q|/(8^k(1+eta(N-k))) = 0.523,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0030
+    N=4: max |sum h_Q|/(8^k(1+eta(N-k))) = 0.663,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0032
+    N=5: max |sum h_Q|/(8^k(1+eta(N-k))) = 0.777,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0032
+    N=6: max |sum h_Q|/(8^k(1+eta(N-k))) = 0.876,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0031
+    N=7: max |sum h_Q|/(8^k(1+eta(N-k))) = 0.963,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0031
+    N=8: max |sum h_Q|/(8^k(1+eta(N-k))) = 1.042,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0031
+    N=9: max |sum h_Q|/(8^k(1+eta(N-k))) = 1.115,  max |h_Q-(7/8)(N-j)g_Q|/8^j = 0.0031
+(3) geometric series: sum_s 2^s 128^(-s/2) = 1.2147, sum_s 16^(-s) = 1.0667
+    sum_{k<N} ((N-k)^{-1} + eta^2 (N-k)) / N for N = 1, 10, 100, 1000: ['1.0010', '0.2934', '0.0524', '0.0080']
+
+real	0m9.484s
+user	0m2.125s
+sys	0m0.063s

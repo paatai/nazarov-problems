@@ -15,7 +15,7 @@ def quantities(P, delta, xis=(1.0, 2.0, 4.0)):
     far = r > delta
     with np.errstate(divide='ignore', invalid='ignore'):
         base = np.where(far, D/r**2, 0)                                       # complex form of the vector X/|X|^2
-        R = w*base.sum(1); Rx = [w*(base*np.exp(1j*xi*np.log(r))).sum(1) for xi in xis]
+        R = w*base.sum(1); lr = np.log(np.where(far & np.isfinite(r), r, 1.0)); Rx = [w*(base*np.exp(1j*xi*lr)).sum(1) for xi in xis]
     # vector Riesz: |R nu|^2 is |complex sum|^2 since D/r^2 represents the vector X/|X|^2 in R^2 = C
     ts = np.exp(np.arange(np.log(delta/4), np.log(4*np.max(r[np.isfinite(r)]))+.01, np.log(2)/6)); dt = np.log(2)/6
     S2 = np.zeros(n)

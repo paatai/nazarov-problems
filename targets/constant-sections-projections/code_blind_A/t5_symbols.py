@@ -4,7 +4,7 @@
 import sympy as sp, numpy as np
 from numpy.polynomial import polynomial as Po
 from bodies import Body, poly_a
-from t4_adapted import symbol
+from t4_kernel import symbol
 n = sp.symbols('n', positive=True)
 r = [None] + [sp.prod([(n + 2 * j) / sp.Integer(2 * j + 1) for j in range(k)]) - 1 for k in range(1, 5)]      # 1/c_k - 1, c_k=(1/2)_k/(n/2)_k, n=d-1
 S1 = 1 / r[1] - 4 / r[2] + 3 / r[3]; S2 = 2 / r[2] - 6 / r[3] + 4 / r[4]

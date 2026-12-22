@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Object:** `constructor_A.md`, final version, md5 8da2001cc291b891cc2573ad4fc3e2e9 (01:32 PT). I started with the version of 01:18 PT (md5 26fd757adc9717f3f3f0d9590afe06c9) and compared the two line by line: only wording, details in (T1)–(T3), the interval J in Section 3, a more explicit Step 4 in Section 4, numerics, literature and the sheet text were changed. The mathematics is the same.
 **Started:** 22 December 2026, 01:23 PT. Not opened: every `blind_*` file, `audit_hostile_B.md`, `code_audit_B/`, `code_blind_A/`. **Code:** `code_audit_A/` (own code).
 
-STATUS: FIRST COMPLETE VERSION (02:35 PT). One numerical convergence study is still running; the final reading is still to come.
+STATUS: FINISHED, 22 December 2026, 02:45 PT.
 
 ## 0. Verdicts
 
@@ -51,7 +51,7 @@ I re-derived the linearization in my own order. For y > 0: G_η = −y∫_{y₀}
 
 *Flat contact at y₀.* For x ≤ x₀ all objects are those of ζ = 0, and they are smooth functions of x on [1/8,1]; so T_ζ and T₀ have the same Taylor series at y₀, in particular T_ζ(y₀) = y₀ and T_ζ'(y₀) = 1 **for every ζ**, and ν_ζ(y₀) = ν₀(y₀). This is what makes the class 𝔓_δ of Proposition 4.1 stable under the nonlinear iteration. Correct.
 
-*Numerics* (`functional_eq.py check`): T, ν, L₁, L₂ computed from (3.1)–(3.2) for a body with ε = 0.02: at z = 1, ν − 1 = −2·10⁻¹⁸ and max|L₁+L₂| = 10⁻¹⁴ (max|L₁| = 9.2). For a random flat direction the right side of (3.4), times 2mκ = 2, agrees with Lemma 2.3 at six values of z with relative errors below 10⁻¹⁰. So signs, constants and Volterra kernels in (3.3) are right.
+*Numerics* (`functional_eq.py check`): T, ν, L₁, L₂ computed from (3.1)–(3.2) for a body with ε = 0.02: at z = 1, ν − 1 = −2·10⁻¹⁸ and max|L₁+L₂| = 10⁻¹⁴ (max|L₁| = 9.2). For a random flat direction the right side of (3.4), times 2mκ = 2, agrees with Lemma 2.3 at six values of z with relative errors at most 4·10⁻¹¹. So signs, constants and Volterra kernels in (3.3) are right.
 
 ## 4. Proposition 4.1 (point 4)
 
@@ -67,7 +67,7 @@ Checked line by line.
 * **(5.1).** S(x,z) = z(1−x)(τ₁ − A(z)) (recomputed; the terms xa cancel because z² = x), τ₁ = Ā(√x) from the mixed derivative of A, so y± = z ± ε(1−z²)(Ā−A) and T = z − 2ε(1−z²)(A−Ā).
 * **(5.2).** At y₊ the bracket xyp + (1−x)(X−τ) is z(1 + ε(a − zA)) (recomputed). The coefficient of a − zA in log k₊ is 2(m−1) + 1 − (d−3) = 0, the coefficient of (1−z²)A' is (m−1) + 1 = m. So ν = 1 − 2ε(1−z²)(mA' + (A−Ā)/z).
 * **Signs.** With A = −β, β − β̄ = δ_*: T − z = 2ε(1−z²)δ_* ≥ 0 and ν(y₀) − 1 = 2ε(1−y₀²)·m·β'(at y₀) > 0 iff σ_d > 0. If σ_d were negative, neither the choice a nor −a would work (−a exchanges T with T^{-1} and ν with 1/ν), so the sign is essential.
-* **(5.3) exactly** (`exact_and_zero_divisor.py`, rational arithmetic): δ_* = w⁴ − (14/5)w³ + (13/5)w² − (4/5)w, σ₃ = 184/25575 > 0. For d = 3 the profile w(w−1)²(w−θ) has σ > 0 iff θ > 0.6021…, so θ = 4/5 is allowed and θ = 0 is not (−112/5115). The formula for d ≥ 5 is exact for d = 5,…,59; positivity for all D = d−1 ≥ 4 is visible from the factors. For d = 4 σ = 0 for every profile tried, as the text says.
+* **(5.3) exactly** (`exact_and_zero_divisor.py`, rational arithmetic): δ_* = w⁴ − (14/5)w³ + (13/5)w² − (4/5)w, σ₃ = 184/25575 > 0. For d = 3 the profile w(w−1)²(w−θ) has σ > 0 iff θ > 0.6021…, so θ = 4/5 is allowed and θ = 0 is not (−112/5115). The formula for d ≥ 5 is exact for d = 5,…,59; since both sides are rational functions of D of degree below 20, this proves it for all d. Positivity for D = d−1 ≥ 4 is visible from the factors. For d = 4, c_j = 1/(2j+1), so β̄_*' = δ_*/(2w) and σ = 0 for every profile, as the text says.
 * **(A4), order of the choices.** c_*, σ_d, C₁, C₂ depend only on d and the profile (C₂ uniformly in s ∈ [½,1], since ℓ is smooth in all parameters at ε = 0). Then ρ₀, then h = 1−y₀, then ε. In (5.7) the term ¼X̂ wins near z = 1, where n, and the right side, tend to 0; n wins near y₀, where X̂ vanishes to second order. I checked (5.6), (5.7) and the passage from (5.7) to Q < 1; the factor 2C₁(1−z) ≤ ¼ is used correctly.
  *Numerically* (`functional_eq.py Q`, profile of the text, ε = 10⁻⁶, L₁+L₂ from the definitions) (1−Q(z))/ε is positive at ten points of I for each h = 0.3, 0.1, 0.03, 0.01, 0.001; its minimum is 1.0·10⁻², 3.0·10⁻³, 8.8·10⁻⁴, 1.5·10⁻⁴, 1.6·10⁻⁶. So (A4) holds with room, and not only for absurdly small h.
 * **Exact double zero.** The Jacobian of (X(y₀), X'(y₀)) in (μ,λ) at ε = 0 is triangular with entries ∂_λX = 2(1−y₀²)(1−c₁)y₀² and ∂_μX' = −4(1−y₀²)δ_*''(1)/y₀, both non-zero (δ_*''(1) = 2/5 for d = 3, 2 for d ≥ 5). So the double zero is exact for every small ε. I solved the same two equations numerically at ε = 0.02: T(y₀) − y₀ = 8·10⁻¹⁸, T'(y₀) − 1 = 5·10⁻¹⁴.
@@ -77,7 +77,7 @@ Checked line by line.
 I compared the citations with the text of Hamilton's paper: II.1.3.6 (C^∞ of a compact manifold is tame), II.1.3.8 (functions on a manifold with boundary that vanish on the boundary with all derivatives form a tame space; this is the space 𝓔), II.2.2.1–2.2.2 (interpolation), II.2.2.6, II.2.3.3, II.2.3.5 (composition, inversion), II.3.1.1 (continuous and tame families of inverses are smooth tame), III.1.1.1 (inverse function theorem: DP(f)h = k has a unique solution for **all** f in U and all k, and the family of inverses is smooth tame). Numbers and hypotheses are quoted correctly.
 
 * 𝓔 is a tame direct summand of C^∞(torus) by the projection described in the text (subtract the Seeley extension of the left part). 𝓕 is the same type of space with one more linear condition f(1) = 0, split off by a flat function with value 1 at x = 1.
-* Φ(ζ) = (𝓜(ζ), (I^{m+1}ζ)(1)) maps U ⊂ 𝓔 into 𝓕 × ℝ, both open/tame as required; DΦ(ζ) is bijective for every ζ ∈ U by Lemma 3.2 and Proposition 4.1 because 𝔭_ζ ∈ 𝔓_δ. The inverse loses a fixed number of derivatives and is tame; continuity by compactness and uniqueness is correct.
+* Φ(ζ) = (𝓜(ζ), (I^{m+1}ζ)(1)) maps the open set U ⊂ 𝓔 into 𝓕 × ℝ, and both spaces are tame; DΦ(ζ) is bijective for every ζ ∈ U by Lemma 3.2 and Proposition 4.1 because 𝔭_ζ ∈ 𝔓_δ. The inverse loses a fixed number of derivatives and is tame; continuity by compactness and uniqueness is correct.
 * So Φ^{-1}(0,c) = ζ_c exists for small c, and ζ_c ≠ 0 for c ≠ 0.
 * *Non-congruence.* K₂ is not a ball since H₂ = H₁ on [−y₀,y₀]. The two axes must coincide, otherwise K₂ would be invariant under a group that is transitive on spheres about the centroid. Then H₂(y) = H₁(±y) + by; on [−y₀,y₀] the sign + gives b = 0 and ζ_c = 0, the sign − gives a' constant on [0,y₀]. Both are impossible. Reflections and point reflections are included, so the pair is not of the trivial type (K,−K).
 
@@ -90,7 +90,16 @@ No conflict with earlier results of this collection: uniqueness was proved for s
 
 Unlike the constructor's experiment, mine uses the situation of the theorem: an *exact double zero* of T(z) − z and a ζ that is *flat* at y₀. y₀ = 0.7, H₁ = 1 + 0.02a with a of degree 11 (profile found by linear programming, so that the flat factor is exp(−0.081/(y−y₀)) and not exp(−0.006/(y−y₀)); min q = 0.80). ζ = D^{3/2}(E₀P), E₀ the leading exponential, P a polynomial in a logarithmic variable. M_{K₁}, M_{K₂} are computed directly from the geometry (planar area, new maximal plane for each body, no use of Lemma 1.5 or of the functional equation) in 113-bit arithmetic (`quad.cpp`); the linearization is only used to find the Newton steps (`pair.py`, `pair_quad.py`).
 
-RESULTS_PLACEHOLDER
+* *The kernel exists and is one-dimensional.* For the linearised operator (rows weighted relatively to E₀) the smallest singular value decreases with the number of unknowns, 3·10⁻², 1·10⁻³, 5·10⁻⁵, 2·10⁻⁶, 2·10⁻⁷, 3·10⁻⁸ for 12, 18, 24, 30, 36, 42 unknowns, while the ratio of the second smallest to the smallest grows from 8 to 1500.
+* *Newton's method* for a solution with max|ζ| = 10⁻⁸ (E(1) = 1.6·10⁻¹⁰). Largest |M_{K₂} − M_{K₁}| at the collocation directions:
+
+| basis functions | kernel element alone | Newton step 1 | 2 | 3 |
+|---|---|---|---|---|
+| 42 | 5.96·10⁻¹⁸ | 2.8·10⁻²¹ | | |
+| 56 | 5.96·10⁻¹⁸ | 1.9·10⁻²¹ | 1.1·10⁻²¹ | 8.5·10⁻²² |
+
+* *At 14 other directions* with x between x₀ and 1 (56 functions) |M_{K₂} − M_{K₁}| ≤ 7.3·10⁻²², and exactly 0 at x = 1. For comparison: the cap y > 0 alone changes M by up to 3.5·10⁻¹⁰, and the same ζ multiplied by ½ (not a solution) gives up to 1.5·10⁻¹⁸. So the two caps compensate to a relative accuracy of 2·10⁻¹², and the defect is 7000 times smaller than the quadratic term. The remaining defect is a discretisation error: it depends on the number and the scaling of the basis functions (with 44 functions and another weighting 6.9·10⁻²¹).
+* *Meaning.* The equation is solvable at second and higher order in the amplitude, with the maximal planes of K₂ and all nonlinear terms included. If the identity were only approximately true, or if there were an obstruction at second order, the defect could not be pushed below 6·10⁻¹⁸. With larger amplitudes (max|ζ| = 10⁻⁵ at this ε) Newton's method does not converge from the kernel element, because the second-order correction is then larger than the kernel element; this is consistent with the theorem, which gives solutions only for small c.
 
 ## 9. Literature and novelty (point 9 and the coordinator's note)
 

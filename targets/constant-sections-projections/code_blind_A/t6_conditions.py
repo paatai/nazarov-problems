@@ -6,7 +6,7 @@ import numpy as np
 from numpy.polynomial import polynomial as Po
 from bodies import Body, poly_a
 from t2_double_zero import tune, gap
-from t4_adapted import symbol
+from t4_kernel import symbol
 
 
 def choose(d, A):

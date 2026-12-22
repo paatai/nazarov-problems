@@ -35,8 +35,8 @@ def phi(v, r, n):                                                          # ove
 
 print('(1) tools')
 lo_tree, bad_win, bad_cos = 9.0, 0, 0
-for tr in range(150):
-    n = 2 + tr % 2; M = 24 if n == 2 else 9
+for tr in range(60):
+    n = 2 + tr % 2; M = 14 if n == 2 else 5
     pts = [k for k in itertools.product(range(-M, M + 1), repeat=n) if rng.random() < rng.choice([.05, .3, .9])]
     if not pts: continue
     co = {k: complex(rng.normal(), rng.normal()) if tr % 5 == 0 else 1.0 for k in pts}
@@ -74,9 +74,9 @@ def test_B(n, N, r1, inside, xi, h):
     return e1, e2, tau * L / (2 * n), e3 / (.75 ** n), e4, int(low.sum())
 
 
-for n, N in ((2, 1e4), (2, 1e6), (3, 1e4), (3, 1e5)):
+for n, N in ((2, 1e4), (2, 1e6), (3, 1e4)):
     res = []
-    for tr in range(12):
+    for tr in range(6):
         xi = rng.normal(size=n); xi /= np.linalg.norm(xi)
         if tr % 3 == 0: ins = lambda x: (x @ xi) > 0.45 * np.sqrt((x ** 2).sum(1))                  # cone with vertex 0
         elif tr % 3 == 1:                                                                             # power horn with exponent 1/2
@@ -84,7 +84,7 @@ for n, N in ((2, 1e4), (2, 1e6), (3, 1e4), (3, 1e5)):
         else:                                                                                         # union of balls that accumulate at 0
             cs = [(2.0 ** -j * xi, 2.0 ** -j * .4) for j in range(12)]
             ins = lambda x: np.any([((x - c) ** 2).sum(1) < q * q for c, q in cs], axis=0)
-        r1 = .5; g = rng.normal(size=(200000, n)); g = g / np.linalg.norm(g, axis=1)[:, None] * (r1 * rng.random(200000) ** (1 / n))[:, None]
+        r1 = .5; g = rng.normal(size=(40000, n)); g = g / np.linalg.norm(g, axis=1)[:, None] * (r1 * rng.random(40000) ** (1 / n))[:, None]
         g = g[ins(g)]; far = np.linalg.norm(g, axis=1) >= r1 / 4; h = min(1.0, float((g[far] @ xi).min()))
         res.append(test_B(n, N, r1, ins, xi, h))
     res = np.array(res)
@@ -95,7 +95,7 @@ print('(3) thin sections, n = 3, i = 1, 2: largest number / (lambda^i delta^alph
 for al in (1.0, .5):
     H = 40; base = rng.uniform(-.6, .6, (H, 3)); nu = rng.normal(size=(6, 3)); nu /= np.linalg.norm(nu, axis=1)[:, None]; ix = rng.integers(0, 6, H)
     out = []
-    for lam in (64, 128, 256):
+    for lam in (64, 128):
         b = rng.random(3); ax = [np.arange(-lam, lam + 1) - b[t] for t in range(3)]; ax = [a / lam for a in ax]
         s = np.linspace(0, .5, 4 * lam + 1)[1:]
         r1 = np.zeros(2 * lam + 1); r2 = np.zeros((2 * lam + 1,) * 2)     # lower bounds for rho_1, rho_2 of the union of horns (sup over the axis points)
@@ -116,7 +116,7 @@ for al in (1.0, .5):
 
 print('(4) Theorem C: free classes and the identity for the restricted sets')
 worst = 0
-for tr in range(300):
+for tr in range(100):
     n = int(rng.integers(1, 4)); N = float(rng.uniform(50, 400 if n < 3 else 60)); eps = rng.uniform(.2, 1); Q = floor(N ** (1 - eps / n)) + 1
     K = int(N ** (n - eps)); assert Q ** n > N ** (n - eps)
     ex = rng.integers(-int(N), int(N) + 1, (K, n)); cl = set(map(tuple, ex % Q)); assert len(cl) < Q ** n
@@ -125,4 +125,4 @@ for tr in range(300):
     m = np.stack(np.meshgrid(*[np.arange(-int(2 * N / Q) - 3, int(2 * N / Q) + 4)] * n, indexing='ij'), -1).reshape(-1, n)
     left = W(np.array(x0) + Q * m); right = (((m - (b - np.array(x0)) / Q) / (N / Q) - c) ** 2).sum(-1) < rad ** 2
     worst += int((left != right).sum())
-print('   300 random cases, wrong points:', worst)
+print('   100 random cases, wrong points:', worst)

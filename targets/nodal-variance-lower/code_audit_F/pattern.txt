@@ -1,0 +1,6 @@
+points z: 12, residual of the linear system: 1.4e-14
+sup |w| on |y|<=10: 19.87, eta = 0.0075
+critical points in |y|<=9: 25; value at 0: -1.2e-16; smallest |u| at the others: 0.0074; c_3 := half of it
+|v-u|_{C^3} <= 0.00 c_3, 1 functions v: unique near-critical point, a saddle, in all cases: True; (closed for c<0) - (closed for c>0): [1]
+|v-u|_{C^3} <= 0.10 c_3, 8 functions v: unique near-critical point, a saddle, in all cases: True; (closed for c<0) - (closed for c>0): [1]
+|v-u|_{C^3} <= 0.25 c_3, 8 functions v: unique near-critical point, a saddle, in all cases: True; (closed for c<0) - (closed for c>0): [1]

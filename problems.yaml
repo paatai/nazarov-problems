@@ -2660,17 +2660,20 @@ problems:
   source: Nazarov–Polterovich–Sodin, Sign and area in nodal geometry of Laplace eigenfunctions, American Journal Math. 127 (2005), 879-910, arXiv:math/0402412
   source_short: Nazarov–Polterovich–Sodin
   year: 2004
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: part (a) is answered, and part (b) for real-analytic metrics. (a) For a harmonic function u in a ball of R^n, n ≥ 3, with u(0) = 0 and doubling exponent β the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. (b) On a compact real-analytic Riemannian manifold of dimension n ≥ 3, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least the fraction a(log λ)^(1−n) of D; the order is sharp on the round sphere. The best earlier bound for (b) was λ^(−(n−1)/2) (Mangoubi, smooth metrics). The bound for harmonic functions and its sharpness were claimed first in the unrefereed 2026 preprint of Z. Wang, which has priority; our proof follows the same scheme and does not use it. The theorem on eigenfunctions is new as far as we can tell. Open: smooth metrics that are not real-analytic'
+  literature_status: PARTIALLY SOLVED
+  solution_citation: 'Part (a), harmonic functions, only: Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444v2, 22 September 2026, 43 pp. (preprint, unrefereed; automated assistance disclosed by the author), Theorem 1.6 and Proposition 6.6: for every n ≥ 3 the optimal lower bound for the volume of {u > 0} in terms of the doubling exponent β has the exact order (log β)^(1−n). The complete proof was read independently by two readers of this project, line by line (2026-12-22; catalog/recheck/deep_check_N227_A.md and catalog/recheck/deep_check_N227_B.md); one quoted estimate is used for more general cubes than its source states, and both reports repair this completely; no other gap. Part (b), eigenfunctions on manifolds, is not treated in the preprint.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: part (b) is answered for real-analytic metrics. On a compact real-analytic Riemannian manifold of dimension n ≥ 3, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least the fraction a(log λ)^(1−n) of D; the order is sharp on the round sphere. The best earlier bound was λ^(−(n−1)/2) (Mangoubi, smooth metrics). This theorem is new as far as we can tell. Part (a), on harmonic functions, is solved in the literature (Z. Wang, preprint of 22 September 2026, Theorem 1.6 and Proposition 6.6; proof checked independently twice by this project): if u is harmonic in a ball of ℝⁿ, n ≥ 3, with u(0) = 0 and doubling exponent β, the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. We also have a verified proof of our own for part (a), by the same scheme, which uses no statement of the preprint. Open: smooth metrics that are not real-analytic'
   openness_file: catalog/openness/C2_nodal.md
+  solution_refs:
+  - label: 'Z. Wang, Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions (22 September 2026; preprint, version 2, unrefereed; automated assistance disclosed by the author; proof checked independently twice by this project); solves part (a), harmonic functions: Φ_n(β) ≍ (log β)^{1−n}'
+    url: https://arxiv.org/abs/2609.11444v2
+    locator: Theorem 1.6 and Proposition 6.6
   status_refs:
-  - label: Z. Wang, unrefereed 2026 preprint (automated assistance disclosed by the author); claims Φ_n(β) ≍ (log β)^{1−n}
-    url: https://arxiv.org/abs/2609.11444
-    locator: Thm 1.6
   - label: 'D. Mangoubi, Comm. Partial Differential Equations 33 (2008); eigenfunctions: ratio ≳ λ^{−(n−1)/2}'
     url: https://doi.org/10.1080/03605300802038577
     locator: Thm 1.2
+  papers:
+  - positivity-volume-analytic
   target: positivity-volume-analytic
   progress: partial
   result: partial
@@ -2683,8 +2686,7 @@ problems:
   - local asymmetry
   - real-analytic metrics
   - frequency function
-  recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '731647a8'
+  recorded: '2026-12-22 02:47 PT'
 - id: N085
   slug: sharp-exponent-k-in-the-local-courant-donnelly-f
   title: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
@@ -7357,21 +7359,22 @@ problems:
   source: F. Nazarov, Unsolved problems (web page, archived 2006–2010)
   source_short: Nazarov (web page)
   year: 2008
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: the positivity set is not polynomially small. For a harmonic polynomial P of degree N in R³ with P(0) > 0 the set {P > 0} fills at least the fraction c/(log N)² of the unit ball, and this order is exact. The lower bound also follows from a theorem claimed in the unrefereed 2026 preprint of Z. Wang, which has priority; our proof follows the same scheme and does not use it'
+  literature_status: SOLVED
+  solution_citation: 'Yes, for every d > 0. Zhehui Wang, "Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions", arXiv:2609.11444v2, 22 September 2026, 43 pp. (preprint, unrefereed; automated assistance disclosed by the author), Theorem 1.6: for n ≥ 3 every non-zero harmonic function u in a unit ball B of ℝⁿ that vanishes at the centre satisfies |{u > 0} ∩ ½B| ≥ c_n (log(1+𝒩))^(1−n), 𝒩 = log₂(sup_B |u| / sup_{½B} |u|); the order is optimal (Proposition 6.6). Reduction (a remark of this project, not in the preprint): if P > 0 on the ball of radius ½, there is nothing to prove; otherwise P has a zero p with |p| < ½, and Chebyshev''s inequality on the lines through p gives 𝒩 < 1.9 N for u(y) = P(p + y/2), so |{P > 0} ∩ B| ≥ c/(log(1+1.9N))² ≥ c_d N^(−d). The complete proof of Theorem 1.6 and of its sharpness was read independently by two readers of this project, line by line (2026-12-22; catalog/recheck/deep_check_N227_A.md and catalog/recheck/deep_check_N227_B.md). One quoted estimate (Donnelly–Fefferman 1988, Proposition 5.11) is used for more general cubes than its source states; both reports repair this completely and also contain proofs that avoid the quoted theorems. No other gap. No objection found. The curator is not an author.'
+  our_status: 'found already solved in the literature (preprint; proof checked independently twice by this project): Z. Wang, version 2 of 22 September 2026, Theorem 1.6, with a short reduction. The answer is yes for every d > 0: for a harmonic polynomial P of degree N in ℝ³ with P(0) > 0 the set {P > 0} has measure at least c/(log(1+N))² in the unit ball. The credit for the answer belongs to Z. Wang. We also have a proof of our own by the same scheme, verified (passed hostile audit and blind reconstruction), which uses no statement of the preprint. It includes the exact order: for N ≥ 2 the least measure is comparable to (log N)^(−2), and to (log N)^(1−n) for harmonic polynomials in ℝⁿ, n ≥ 3. The preprint does not mention polynomials. Nothing of the question remains open'
   openness_file: catalog/openness/W001_unsolved_page.md
+  solution_refs:
+  - label: Z. Wang, Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions (22 September 2026; preprint, version 2, unrefereed; automated assistance disclosed by the author; proof checked independently twice by this project)
+    url: https://arxiv.org/abs/2609.11444v2
+    locator: 'Theorem 1.6 (sharpness: Proposition 6.6)'
   status_refs:
-  - label: Z. Wang, arXiv:2609.11444 (unrefereed 2026 preprint); claims a sharp positivity-set bound that would settle the problem
-    url: https://arxiv.org/abs/2609.11444
-    locator: Thm 1.6
-  - label: F. Nazarov, L. Polterovich, M. Sodin, Amer. J. Math. 127 (2005); bound c/β^{n−1}, which gives c N^{−2} (exponent d = 2)
+  - label: F. Nazarov, L. Polterovich, M. Sodin, Amer. J. Math. 127 (2005); the general question for harmonic functions, the planar case, and the bound c/β^{n−1}, which gives c N^{−2} (exponent d = 2)
     url: https://doi.org/10.1353/ajm.2005.0030
     locator: §7.4
+  papers:
+  - positivity-volume-analytic
   target: positivity-volume-analytic
-  progress: full
-  result: solved
-  short_title: 'The positivity set of a harmonic polynomial of degree N in R³ - exact order (log N)^(−2)'
+  short_title: 'The positivity set of a harmonic polynomial of degree N in ℝ³ with P(0) > 0 is not polynomially small: its least measure in the unit ball has the exact order (log N)^(−2)'
   keywords:
   - harmonic polynomials
   - positivity set

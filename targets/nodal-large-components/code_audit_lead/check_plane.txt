@@ -1,0 +1,17 @@
+K=  1  sup tau D/K=1.43  sup kappa^2 D/K^2=2.68  sup_{D>=16K} max|J|^2 D=0.641
+K=  2  sup tau D/K=1.16  sup kappa^2 D/K^2=1.43  sup_{D>=16K} max|J|^2 D=0.641
+K=  5  sup tau D/K=1.03  sup kappa^2 D/K^2=0.92  sup_{D>=16K} max|J|^2 D=0.641
+K= 10  sup tau D/K=0.99  sup kappa^2 D/K^2=0.77  sup_{D>=16K} max|J|^2 D=0.641
+K= 20  sup tau D/K=0.97  sup kappa^2 D/K^2=0.70  sup_{D>=16K} max|J|^2 D=0.641
+K=  2 R=   30  largest V/(R K^3 (1/2)sum sigma^2) = 1.2231
+K=  2 R=  300  largest V/(R K^3 (1/2)sum sigma^2) = 1.2229
+K=  2 R= 3000  largest V/(R K^3 (1/2)sum sigma^2) = 1.2213
+K=  5 R=   30  largest V/(R K^3 (1/2)sum sigma^2) = 0.7811
+K=  5 R=  300  largest V/(R K^3 (1/2)sum sigma^2) = 0.7724
+K=  5 R= 3000  largest V/(R K^3 (1/2)sum sigma^2) = 0.7722
+K= 10 R=   30  largest V/(R K^3 (1/2)sum sigma^2) = 0.6877
+K= 10 R=  300  largest V/(R K^3 (1/2)sum sigma^2) = 0.6646
+K= 10 R= 3000  largest V/(R K^3 (1/2)sum sigma^2) = 0.6642
+K= 20 R=   30  largest V/(R K^3 (1/2)sum sigma^2) = 0.6800
+K= 20 R=  300  largest V/(R K^3 (1/2)sum sigma^2) = 0.6175
+K= 20 R= 3000  largest V/(R K^3 (1/2)sum sigma^2) = 0.6161

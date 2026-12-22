@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -38,10 +39,14 @@ arXiv:1112.3976; \S1, p.~2 of the arXiv version \cite{NRZ13}. (2) M.~A.~Alfonsec
 Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI
 10.1515/9783110775389-011; \S7, Problem~2, p.~22, and \S6, p.~19 of the authors' preprint,
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf} \cite{ANRY23}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- uniqueness at second order
-and locally near the ball for support functions of bounded degree (up to reflection), and for partners of bodies of revolution; the question
-itself remains open; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): no answer for odd dimensions was found in the literature. For even $d\ge4$ the
+answer is a theorem of Nazarov, Ryabogin and Zvavitch \cite{NRZ13}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: in every odd dimension $d\ge3$, in particular in
+$\R^3$, a convex body is \emph{not} determined up to isometries by its maximal section function and its projection function. So the answer to
+the question of the source, whether there are two non-congruent bodies with the same two functions, is \emph{yes}. There are such pairs among the
+bodies of revolution with $C^\infty$ boundary of positive curvature, and as close to the unit ball in $C^\infty$ as we like. Not settled: whether the
+central section functions can be equal as well when $d$ is odd. Older results for $\R^3$, kept below: uniqueness near the ball in classes of support
+functions of bounded degree, and a description of the partners of a body of revolution --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -99,45 +104,124 @@ Gardner--Ryabogin--Yaskin--Zvavitch \cite{GRYZ12} (one origin-symmetric and one 
 same $M$), the second by \cite[Theorem~1]{NRZ13} for $d=4$ and by Nazarov--Ryabogin--Zvavitch \cite{NRZ14} in all
 dimensions $d\ge3$. These results concern $M_K$ alone.
 \item \textbf{Gardner's update} \cite{Gar26} (September 2026), report on Problem 8.9 of \cite{Gar06}: \cite{NRZ13} gives
-``a strong negative answer to part (i) of this problem when $n\ge4$ is even''; no odd-dimensional result is reported.
-\item \textbf{Why odd dimensions resist} (catalogue remark): the construction of \cite{NRZ13} needs an even number of free
-moment parameters for the Borsuk--Ulam argument, and this parity fails in odd dimensions.
-\item \textbf{Best known now:} negative answers in $d=2$ and in every even $d\ge4$; nothing is known in odd $d\ge3$, not
-even near the ball. According to the openness check, searches of 2023--2026 literature found no further results.
+``a strong negative answer to part (i) of this problem when $n\ge4$ is even''; no odd-dimensional result is reported. The list of solved
+problems in the same text contains part (i), which is the present question, but this refers to the even dimensions. We understand in the same way the report of a
+workshop of 2026 \cite{BIRS26}, which mentions ``the Klee and Bonnesen problems'' among the problems resolved with the help of harmonic analysis. It gives no
+reference; three of the five organizers are authors of \cite{GRYZ12}, \cite{NRZ13} or \cite{NRZ14}, and we found no solution in odd dimensions.
+\item \textbf{Other pairs of functions.} Makai and Martini \cite{MM96} and Makai, Martini and \'Odor \cite{MMO00} study $A_K$ together with $M_K$. For the pair
+$(M_K,P_K)$ \cite[Theorem~4]{MM96} shows only that, for $d\ge3$ and all $K$ in a dense open set of convex bodies, the body with the radial function $M_K$ lies in the
+interior of the projection body of $K$. Neither paper treats the present question.
+\item \textbf{Why odd dimensions resisted} (catalogue remark): the construction of \cite{NRZ13} needs an even number of free
+moment parameters for the Borsuk--Ulam argument, and this parity fails in odd dimensions. The construction in the section \emph{Our progress} is of a different
+kind.
+\item \textbf{Best known in the literature:} negative answers in $d=2$ and in every even $d\ge4$; nothing in odd $d\ge3$, not
+even near the ball. Searches of the literature of 2023--2026 found no further results.
 \item \textbf{Most recent confirmation of openness:} the survey \cite{ANRY23} (2023): ``The case of odd dimensions still
 remains open as far as we know'' (\S6) and ``We do not know the answer to any of these questions even in a small
 neighborhood of the unit ball'' (\S7).
 \end{itemize}
 
 \section{Our progress}
-Notation ($d=3$): $h_K=1+f$, $H_k$ the spherical harmonics of degree $k$, $V_\varphi(u)=\int_{C_u}(\partial_u\varphi-m_u)^2$ for $C_u=S^2\cap u^\perp$
-($m_u$ the mean of $\partial_u\varphi$ on $C_u$), and $B$ the associated symmetric bilinear form, $V_\varphi=B(\varphi,\varphi)$. Near the ball
-$P_K-M_K=\frac12V_f+O(\varepsilon^3)$ (problem N110), $P_K$ determines the even part of $f$, and at second order $M_K$ then determines $V_\varphi$ for the
-odd part $\varphi$; note $M_{-K}=M_K$, $P_{-K}=P_K$.
+verified (passed hostile audit and blind reconstruction) --- disproved: uniqueness fails in every odd dimension.
+
+\begin{quote}
+\textbf{Answer.} No, a convex body in $\R^3$ need not be determined by the areas of its maximal sections and of its projections. In the words of Problem~2 of
+\cite{ANRY23}: yes, there are two convex bodies $K_1,K_2\subset\R^3$ such that $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$, but $K_1$ cannot be obtained from
+$K_2$ by a rigid motion, and not by a reflection either; and there are such pairs in every $C^\infty$ neighbourhood of the unit ball. The same holds in every odd dimension.
+\end{quote}
+
+\noindent\emph{Notation.} $h_K$ is the support function of $K$. A body of revolution has an axis $\R e$, $|e|=1$, and $h_K(v)$ depends only on $\langle v,e\rangle$. A \emph{$C^\infty$ neighbourhood of the unit
+ball} consists of the bodies $K$ for which $h_K$ lies in a given neighbourhood of the constant $1$ in $C^\infty(S^{d-1})$. An isometry is a map $x\mapsto Rx+z$ with $R\in O(d)$.
+
+\begin{theorem*}[uniqueness fails]
+Let $d\ge3$, $d\neq4$. In every $C^\infty$ neighbourhood of the unit ball of $\R^d$ there are two convex bodies of revolution $K_1,K_2$ with $C^\infty$ boundaries of positive
+curvature such that
+\[
+M_{K_1}\equiv M_{K_2}\quad\text{and}\quad P_{K_1}\equiv P_{K_2}\qquad\text{on }S^{d-1},
+\]
+but $K_2$ is not the image of $K_1$ under an isometry of $\R^d$. One can take $h_{K_1}(v)=1+q(\langle v,e\rangle)$ with an odd polynomial $q$ of degree $9$. For this $K_1$
+there is a family of bodies $K_2(c)$, $0<|c|<c_0$, with these properties, no two of them congruent, and $h_{K_2(c)}\to h_{K_1}$ in $C^\infty$ as $c\to0$.
+\end{theorem*}
+\noindent The new cases are the odd dimensions. For even $d\ge4$, $d=4$ included, the theorem of Nazarov, Ryabogin and Zvavitch \cite{NRZ13} gives more, namely
+$A_{K_1}\equiv A_{K_2}$ in addition.
+
+\smallskip\noindent\emph{How it was checked.} The proof was checked line by line by a hostile audit. A blind reconstruction, that is, an independent proof found from the statement
+alone, confirmed the theorem; it uses the same reduction, but another argument for the linear equation in step (4) and its own version of the iteration in step (5). No computer calculation enters
+the proofs. As a test, a pair of bodies in $\R^3$ was computed numerically, with the areas of the maximal sections evaluated directly from the geometry: in all directions tested
+the two areas differ by less than $10^{-21}$, while the change of the body near one of the two poles alone would change them by up to $3\cdot10^{-10}$.
+
+\smallskip\noindent\emph{Main ideas of the proof.} For a body of revolution write $h_K(v)=H(y)$, where $y=\langle v,e\rangle\in[-1,1]$ is the latitude of the normal $v$, and $p=H-yH'$.
+
+(1) \emph{Projections.} The surface area measure of $K$ has the density $\Theta-\frac{(1-y^2)\Theta'}{(d-1)y}$ with $\Theta=p^{\,d-1}$. By Cauchy's formula $P_K$ depends only on the even part of this
+density, so $P_{K_1}\equiv P_{K_2}$ as soon as $\Theta_1-\Theta_2$ is odd. Given $K_1$ and $y_0\in(0,1)$, let $\zeta$ be a small smooth function on $[y_0,1]$ that vanishes at
+$y_0$ together with all its derivatives, and let $K_\zeta$ be the body with $\Theta(\pm y)=\Theta_1(\pm y)\pm\zeta(y)$ for $y_0\le y\le1$ and $\Theta=\Theta_1$ on $[-y_0,y_0]$. Then $P_{K_\zeta}\equiv P_{K_1}$
+for \emph{every} $\zeta$. It remains to solve one equation for one function, $M_{K_\zeta}\equiv M_{K_1}$.
+
+(2) \emph{Maximal sections.} Let $\langle u,e\rangle^2=1-x$. Along the boundary of the maximal section of $K_1$ orthogonal to $u$ the latitudes of the normals fill an interval $[-y_-(x),y_+(x)]$. Let
+$T(y_-(x))=y_+(x)$, and suppose that $T(y_0)=y_0$. If $y_\pm(x)\le y_0$, then $K_\zeta$ has the same maximal section as $K_1$. For the other directions the derivative of $M_{K_\zeta}(u)$ with respect to $\zeta$ in the direction $\eta$ is, up to a factor, the
+difference of two weighted fractional integrals of $\eta$ of order $\frac d2$, one up to $y_-(x)$ and one up to $y_+(x)$. In terms of the fractional integral $E$ of $\eta$ of order $\frac d2$ the linearized equation is
+\[
+E(T(z))=\nu(z)E(z)+\int_{y_0}^{T(z)}L_1(z,t)E(t)\,dt+\int_{y_0}^{z}L_2(z,t)E(t)\,dt+f(z),\qquad y_0\le z\le1,
+\]
+with smooth $T$, $\nu>0$, $L_1$, $L_2$. If $u\perp e$, then the maximal section is equal to the projection, which does not change; hence $\nu(1)=1$ and $L_1(1,t)+L_2(1,t)=0$.
+
+(3) \emph{The choice of $K_1$.} Let $H_1=1+\varepsilon a$, $A=a'$, and let $\bar A(z)$ be the mean of $A(zs)$ over $|s|\le1$ with respect to the weight $(1-s^2)^{(d-4)/2}$. To first order in $\varepsilon$,
+\[
+T(z)-z=-2\varepsilon(1-z^2)\,(A-\bar A)(z),\qquad \nu(z)-1=-2\varepsilon(1-z^2)\Big(\frac{d-2}2A'(z)+\frac{(A-\bar A)(z)}z\Big).
+\]
+We take an even polynomial $A$ of degree $8$ such that $A-\bar A$ has a double zero at $y_0$ and is negative on $(y_0,1]$, and such that $A'(y_0)<0$. The existence of such a polynomial comes down to the
+sign of one rational number, which is $\frac{184}{25575}>0$ for our choice in $\R^3$; for $d=4$ the corresponding number is always $0$, and the method fails. A small change of two parameters of $A$ makes $T(z)-z$ vanish exactly to second
+order at $y_0$. Then $T(y_0)=y_0$, $T'(y_0)=1$ and $\nu(y_0)>1$, while $T(z)>z$ for $y_0<z<1$, $T(1)=1$ and $T'(1)<1$.
+
+(4) \emph{The linear equation.} The iterates of $T$ lead from every $z>y_0$ to the pole $z=1$. If $y_0$ is close to $1$ and $\varepsilon$ is small, then for given $f$ (vanishing to infinite order at $y_0$, and at $1$) and given $c$ there is
+exactly one solution with $E(1)=c$, by a contraction argument in the norm $\sup|E(z)-c|(1-z)^{-1/2}$. The $k$-th derivative satisfies $E^{(k)}=\nu^{-1}(T')^k\,E^{(k)}\circ T+\cdots$, where the factor is less
+than $1$ at $y_0$ and, for $k\ge1$, at $1$; so $E$ is smooth. Since $\nu(y_0)\ne1=T'(y_0)^k$, all derivatives of $E$ vanish at $y_0$. So the homogeneous equation has a one-dimensional space of solutions, and the
+inverse loses only a fixed number of derivatives. All this holds uniformly for the linearization at every small $\zeta$, because the Taylor series of $T$ at $y_0$ and the number $\nu(y_0)$ do not depend on $\zeta$.
+
+(5) \emph{The nonlinear equation.} The Nash--Moser theorem in the form of Hamilton \cite{Ham82} gives, for every small $c$, a function $\zeta_c$ with $M_{K_{\zeta_c}}\equiv M_{K_1}$ whose fractional integral of order $\frac d2$ has the value $c$ at $1$. We put $K_2(c)=K_{\zeta_c}$.
+
+(6) \emph{The bodies are not congruent.} The bodies are not balls, so an isometry that maps $K_1$ to $K_2=K_2(c)$ maps the axis to the axis, and $H_2(y)=H_1(\pm y)+by$. The two functions $H_1$, $H_2$ agree on $[-y_0,y_0]$. With the sign $+$ this gives $b=0$ and $\zeta_c=0$; with the
+sign $-$ it says that $a$ is linear on $[-y_0,y_0]$. Both are false for $c\ne0$. In the same way one sees that no two of the bodies $K_2(c)$ are congruent. \hfill$\square$
+
+\medskip\noindent\textbf{Second order near the ball in $\R^3$.} Let $C_u=S^2\cap u^\perp$, let $H_k$ be the space of spherical harmonics of degree $k$, and for odd functions $a,b$ on $S^2$ put
+\[
+B(a,b)(u)=\int_{C_u}\partial_ua\,\partial_ub-\frac1{2\pi}\int_{C_u}\partial_ua\int_{C_u}\partial_ub,\qquad V_\varphi=B(\varphi,\varphi).
+\]
+If $h_K=1+f$ with small $f$, then $P_K-M_K=\frac12V_f$ up to terms of third order (problem N110), and $P_K$ determines the even part of $f$ to first order. So, up to terms of third order, $M_K$ and $P_K$ determine $V_\varphi$ for the odd part
+$\varphi$ of $f$, and the question at second order is whether $V_\varphi$ determines $\varphi$ up to the sign and up to linear functions. (Note that $M_{-K}=M_K$ and $P_{-K}=P_K$, and that translations of $K$ add linear functions.)
+\begin{theorem*}[zero divisors]
+There are an odd polynomial $a$ of degree $9$ in $\langle\theta,e\rangle$ and an odd function $b\in C^\infty(S^2)$ of $\langle\theta,e\rangle$, not identically zero and equal to $0$ near the equator $\langle\theta,e\rangle=0$, such that $B(a,b)\equiv0$. Neither of
+them is linear.
+\end{theorem*}
+\noindent So $\varphi=\frac12(b+a)$ and $\psi=\frac12(b-a)$ satisfy $V_\varphi\equiv V_\psi$, although $\psi\ne\pm\varphi$ modulo $H_1$. For a given polynomial $a$ the condition $B(a,b)\equiv0$ is a singular Volterra equation for $b$. If, in the notation of step (3) with $A=a'$, the function $A-\bar A$ has a double zero at $y_0$ and has on $(y_0,1]$ the same sign as
+$A'(y_0)\ne0$, then there is a solution that is zero up to $y_0$ and starts there like $\exp(-\mathrm{const}/(y-y_0))$. This is the linear equation of step (2), divided by $\varepsilon$, in the limit $\varepsilon\to0$.
+
+\medskip\noindent\textbf{Earlier results} (verified; $d=3$ unless stated otherwise). They are not affected by the theorem and show where counterexamples cannot be found.
 \begin{itemize}
-\item[(i)] \emph{Second-order uniqueness.} If $\varphi,\psi$ are odd spherical polynomials with $V_\varphi\equiv V_\psi$, then $\psi=\pm\varphi$ modulo
-$H_1$. Equivalently, since $V_\varphi-V_\psi=B(\varphi-\psi,\varphi+\psi)$, the form $B$ has no zero divisors on odd polynomials modulo $H_1$; the
-proof identifies the top-degree part of $B$ with multiplication of binary forms (all the relevant coefficients
-$\beta_{k,l}=2\pi kl[P_{k+l-2}(0)-P_{k-1}(0)P_{l-1}(0)]$ are nonzero for odd $k,l\ge3$) and uses unique factorization.
+\item[(i)] \emph{Second order, polynomials.} If $\varphi,\psi$ are odd spherical \emph{polynomials} with $V_\varphi\equiv V_\psi$, then $\psi=\pm\varphi$ modulo
+$H_1$. Equivalently, $B$ has no zero divisors on odd polynomials modulo $H_1$; the
+proof identifies the top-degree part of $B$ with multiplication of binary forms and uses unique factorization. By the theorem above this is false for smooth functions, even if one of the two factors is a polynomial.
 \item[(ii)] \emph{Local uniqueness in finite dimension.} For every $L$ there is $\varepsilon_L>0$: if $h_{K_i}-1\in\bigoplus_{k\le L}H_k$,
-$\|h_{K_i}-1\|_{L^2}<\varepsilon_L$ and $M_{K_1}=M_{K_2}$, $P_{K_1}=P_{K_2}$, then $K_2=\pm K_1+x$. Real-analytic families keep one sign.
+$\|h_{K_i}-1\|_{L^2}<\varepsilon_L$ and $M_{K_1}=M_{K_2}$, $P_{K_1}=P_{K_2}$, then $K_2=\pm K_1+x$. Real-analytic families in this class keep one sign. This does not contradict the first theorem: there $h_{K_2}$ is not a
+polynomial, since it is equal to $h_{K_1}$ near the equator but not everywhere.
 \item[(iii)] \emph{Partners of bodies of revolution.} If $K_1$ is a body of revolution about an axis and $M_{K_2}=M_{K_1}$, $P_{K_2}=P_{K_1}$, then for
 $d\ge4$ a translate of $K_2$ is a body of revolution about the same axis; for $d=3$, after a translation, $h_{K_2}$ is a rotation-invariant function plus
-an odd horizontal term, the top and bottom faces of $K_2$ are planar sets of constant width, and $K_2$ is a body of revolution iff that term is
-linear (in particular if $K_2$ is strictly convex). So in odd dimensions the question for partners of bodies of revolution reduces to coaxial
-bodies of revolution (in even dimensions $d\ge4$ such non-congruent pairs exist, Nazarov--Ryabogin--Zvavitch). If $K_1$ has a mirror hyperplane
-with normal $u_0$, then $M_{K_2}(u_0)=P_{K_2}(u_0)$.
+an odd horizontal term, the top and bottom faces of $K_2$ are planar sets of constant width, and $K_2$ is a body of revolution if and only if that term is
+linear (in particular if $K_2$ is strictly convex). If $K_1$ has a mirror hyperplane with normal $u_0$, then $M_{K_2}(u_0)=P_{K_2}(u_0)$.
 \end{itemize}
-\noindent\emph{Still open:} the uniqueness question itself (also near the ball for general smooth bodies). The smallest missing step: $B$ has no zero
-divisors on smooth odd functions modulo $H_1$ (numerically, near zero divisors exist up to degree 17, so this cannot follow from compactness).
 
-\noindent\emph{Credits.} The binary-form model of spherical harmonics is classical; the statements (i)--(iii) are new as far as we can tell.
+\noindent\emph{What remains open.} (a) The stronger version of the problem for odd $d$: are there non-congruent bodies with $A_{K_1}\equiv A_{K_2}$, $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$? (b) Pairs with real-analytic boundaries: the boundary of $K_1$ above is
+real-analytic, that of $K_2$ is not. (c) The question of Bonnesen on bodies for which $M_K$ and $P_K$ are both constant (problem N110); no body of revolution other than the ball has this property.
+
+\noindent\emph{Credits.} Bodies of revolution were used for such counterexamples, with integral equations, in \cite{GRYZ12,NRZ13,NRZ14}. Cauchy's projection formula, Brunn's theorem and the Nash--Moser theorem are classical. The two
+theorems (the first one for odd $d$) and the statements (i)--(iii) are new as far as we can tell (searches in December 2026); the binary-form model of spherical harmonics is classical.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/bonnesen-klee-uniqueness/AUDIT.md}.\\
-Paper: Curated by Paata Ivanisvili, \emph{On Bonnesen's uniqueness question for maximal sections and projections}
-(\texttt{paper/bonnesen-klee-uniqueness/main.pdf}, 15~pp.; paper final, passed two independent paper audits).
+{\raggedright
+Audit records: \texttt{targets/constant-sections-projections/AUDIT.md} (the two theorems), \texttt{targets/bonnesen-klee-uniqueness/AUDIT.md} (earlier results).\\
+Paper on the earlier results: Curated by Paata Ivanisvili, \emph{On Bonnesen's uniqueness question for maximal sections and projections}
+(\texttt{paper/bonnesen-klee-uniqueness/main.pdf}, 15~pp.; passed two independent paper audits). It was written before the theorems above and calls the question, and (i) for smooth functions, open.\par}
 
 \begin{thebibliography}{GRYZ12}
 \bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry near the unit
@@ -145,14 +229,23 @@ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Co
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[BF87]{BF87} T.~Bonnesen, W.~Fenchel, \emph{Theory of Convex Bodies}, BCS Associates, Moscow, Idaho, 1987
 (translation of \emph{Theorie der konvexen K\"orper}, Springer, Berlin, 1934).
+\bibitem[BIRS26]{BIRS26} A.~Koldobsky, D.~Ryabogin, K.~Tatarko, V.~Yaskin, A.~Zvavitch, \emph{Applications of Harmonic Analysis to Convex Geometry}, report of the
+workshop 26w5574, Banff International Research Station, April 26 -- May 1, 2026,
+\url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
 (September 14, 2026).
 \bibitem[GRYZ12]{GRYZ12} R.~J.~Gardner, D.~Ryabogin, V.~Yaskin, A.~Zvavitch, \emph{A problem of Klee on inner section
 functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), 261--279, DOI 10.4310/jdg/1344430824.
+\bibitem[Ham82]{Ham82} R.~S.~Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982),
+no.~1, 65--222, DOI 10.1090/S0273-0979-1982-15004-2.
 \bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly
 \textbf{76} (1969), 539--542.
+\bibitem[MM96]{MM96} E.~Makai,~Jr., H.~Martini, \emph{On bodies associated with a given convex body}, Canad. Math. Bull. \textbf{39}
+(1996), 448--459, DOI 10.4153/CMB-1996-053-7.
+\bibitem[MMO00]{MMO00} E.~Makai,~Jr., H.~Martini, T.~\'Odor, \emph{Maximal sections and centrally symmetric bodies}, Mathematika
+\textbf{47} (2000), 19--30, DOI 10.1112/S0025579300015680.
 \bibitem[NRZ13]{NRZ13} F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Non-uniqueness of convex bodies with prescribed volumes
 of sections and projections}, Mathematika \textbf{59} (2013), no.~1, 213--221, DOI 10.1112/S0025579312001027;
 arXiv:1112.3976.

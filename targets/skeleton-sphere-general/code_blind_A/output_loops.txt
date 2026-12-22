@@ -1,0 +1,8 @@
+N=13: S'(1)/S(1)-2N = 1.2646, min |Re z| = 0.2012, min distance of finite points 0.4023, right/left 6/6
+N=15: S'(1)/S(1)-2N = 4.7838, min |Re z| = 0.1747, min distance of finite points 0.3494, right/left 7/7
+N=17: S'(1)/S(1)-2N = 9.1053, min |Re z| = 0.1553, min distance of finite points 0.3107, right/left 8/8
+N=21: S'(1)/S(1)-2N = 19.9756, min |Re z| = 0.1287, min distance of finite points 0.2575, right/left 10/10
+N=14: S'(1)/S(1)-2N = 3.5276, min |Re z| = 0.1820, min distance of finite points 0.3639, right/left 6/6
+N=14: S'(1)/S(1)-2N = 3.5276, min |Re z| = 0.1820, min distance of finite points 0.3639, right/left 6/6
+N=16: S'(1)/S(1)-2N = 7.2549, min |Re z| = 0.1604, min distance of finite points 0.3208, right/left 7/7
+N=11: S'(1)/S(1)-2N = -1.0004, min |Re z| = 0.2315, min distance of finite points 0.4631, right/left 5/5

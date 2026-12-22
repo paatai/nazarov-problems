@@ -1,0 +1,3 @@
+largest errors of (1), (2), (3): 9.5e-14 1.3e-13 1.3e-14
+H(side) - H(vertex): near-pencils, max |.| = 4.4e-16 (64); other configurations, min = 0.000853 (336)
+(4) h_{Pi K}(u): from the formula 47.97157, area of the shadow 47.97160

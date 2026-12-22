@@ -1,0 +1,8 @@
+ellipsoid (1.10,0.95) z=0.05: M=2.853474323129, brute force - exact: M +1.8e-15  P +0.0e+00
+ellipsoid (1.10,0.95) z=0.30: M=2.949968843624, brute force - exact: M +0.0e+00  P +4.4e-16
+ellipsoid (1.10,0.95) z=0.80: M=3.176517494114, brute force - exact: M +4.4e-16  P +0.0e+00
+ellipsoid (1.10,0.95) z=0.97: M=3.266313280154, brute force - exact: M +0.0e+00  P +4.4e-16
+ellipsoid (0.90,1.05) z=0.05: M=3.432754394027, brute force - exact: M +4.4e-16  P +4.4e-16
+ellipsoid (0.90,1.05) z=0.30: M=3.289980117574, brute force - exact: M -4.4e-16  P +0.0e+00
+ellipsoid (0.90,1.05) z=0.80: M=3.050849125879, brute force - exact: M +0.0e+00  P +4.4e-16
+ellipsoid (0.90,1.05) z=0.97: M=2.980690687193, brute force - exact: M +0.0e+00  P +0.0e+00

@@ -1,0 +1,5 @@
+n 4 min log det/n^2: {'random': np.float64(-0.458), 'pairs': np.float64(-0.496), 'quads': np.float64(-1.072), 'swap': np.float64(-0.644)}
+n 6 min log det/n^2: {'random': np.float64(-0.485), 'pairs': np.float64(-0.53), 'quads': np.float64(-1.09), 'swap': np.float64(-0.681)}
+n 8 min log det/n^2: {'random': np.float64(-0.452), 'pairs': np.float64(-0.548), 'quads': np.float64(-1.1), 'swap': np.float64(-0.906)}
+n 10 min log det/n^2: {'random': np.float64(-0.504), 'pairs': np.float64(-0.56), 'quads': np.float64(-1.107), 'swap': np.float64(-0.9)}
+n 12 min log det/n^2: {'random': np.float64(-0.481), 'pairs': np.float64(-0.568), 'quads': np.float64(-1.112), 'swap': np.float64(-0.778)}

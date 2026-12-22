@@ -1,21 +1,32 @@
 d=3  H_1 = 1+eps a, deg a = 21, eps = 0.20, y0 = 0.65, x0 = 0.4225000000, contact defects 9e-15 1e-11
 K_1: p in [0.932,1.068], q in [0.800,1.200]
 T(z)-z > 0 at all collocation points: True, max 0.0265;  nu(y0) = 1.009078
-setup 19 s
-  c=1.0e-07 iteration 0: max|M_zeta-M_1| = 1.33e-15, last change of zeta 8.1e-06, max|zeta| = 0.00001  (24 s)
-  c=1.0e-07 iteration 1: max|M_zeta-M_1| = 4.51e-12, last change of zeta 1.1e-06, max|zeta| = 0.00001  (28 s)
-  c=1.0e-07 iteration 2: max|M_zeta-M_1| = 3.57e-13, last change of zeta 9.2e-06, max|zeta| = 0.00001  (34 s)
-  c=1.0e-07 iteration 3: max|M_zeta-M_1| = 3.18e-12, last change of zeta 6.1e-05, max|zeta| = 0.00005  (38 s)
-  c=1.0e-07 iteration 4: max|M_zeta-M_1| = 4.36e-11, last change of zeta 4.0e-03, max|zeta| = 0.00394  (42 s)
-  c=1.0e-07 iteration 5: max|M_zeta-M_1| = 1.67e-07, last change of zeta 1.1e-02, max|zeta| = 0.00955  (46 s)
-  Y.append(sg*y); W.append(w*((xe+1)/2)**(e+1)*R**e*self.jac(x1)); Z.append((p, q, X))
-Traceback (most recent call last):
-  File "/agent/repos/nazarov-problems/targets/constant-sections-projections/code_audit_B/t4_pair.py", line 23, in <module>
-    lam = 1e-6; dc = dp+Q@np.linalg.lstsq(np.vstack([W[:, None]*(R@Q), lam*Q]), np.concatenate([-W*(r+R@dp), -lam*dp]), rcond=None)[0]; c = c+dc
-                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 2556, in lstsq
-    x, resids, rank, s = _umath_linalg.lstsq(a, b, rcond,
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/ubuntu/.local/lib/python3.12/site-packages/numpy/linalg/_linalg.py", line 156, in _raise_linalgerror_lstsq
-    raise LinAlgError("SVD did not converge in Linear Least Squares")
-numpy.linalg.LinAlgError: SVD did not converge in Linear Least Squares
+setup 14 s
+  c=1.0e-07 iteration 0: max|M_zeta-M_1| = 2.22e-15 (weighted 6.0e-14), last change of zeta 8.1e-06, max|zeta| = 0.00001  (18 s)
+  c=1.0e-07 iteration 1: max|M_zeta-M_1| = 4.51e-12 (weighted 3.4e-11), last change of zeta 9.9e-07, max|zeta| = 0.00001  (23 s)
+  c=1.0e-07 iteration 2: max|M_zeta-M_1| = 3.51e-14 (weighted 1.5e-12), last change of zeta 6.3e-08, max|zeta| = 0.00001  (28 s)
+  c=1.0e-07 iteration 3: max|M_zeta-M_1| = 1.07e-14 (weighted 1.5e-12), last change of zeta 4.8e-08, max|zeta| = 0.00001  (32 s)
+  c=1.0e-07 iteration 4: max|M_zeta-M_1| = 6.66e-15 (weighted 1.7e-13), last change of zeta 1.6e-08, max|zeta| = 0.00001  (36 s)
+  c=1.0e-07 iteration 5: max|M_zeta-M_1| = 6.66e-15 (weighted 3.3e-13), last change of zeta 1.5e-08, max|zeta| = 0.00001  (39 s)
+  c=1.0e-07 iteration 6: max|M_zeta-M_1| = 5.77e-15 (weighted 1.8e-13), last change of zeta 1.5e-08, max|zeta| = 0.00001  (44 s)
+  c=1.0e-07 iteration 7: max|M_zeta-M_1| = 4.88e-15 (weighted 1.5e-12), last change of zeta 2.6e-08, max|zeta| = 0.00001  (48 s)
+  c=2.0e-07 iteration 0: max|M_zeta-M_1| = 1.15e-14 (weighted 1.8e-13), last change of zeta 7.4e-06, max|zeta| = 0.00002  (52 s)
+  c=2.0e-07 iteration 1: max|M_zeta-M_1| = 4.08e-12 (weighted 3.3e-11), last change of zeta 1.0e-06, max|zeta| = 0.00001  (57 s)
+  c=2.0e-07 iteration 2: max|M_zeta-M_1| = 2.13e-14 (weighted 7.3e-13), last change of zeta 9.0e-08, max|zeta| = 0.00001  (61 s)
+  c=2.0e-07 iteration 3: max|M_zeta-M_1| = 1.47e-14 (weighted 1.5e-12), last change of zeta 6.8e-08, max|zeta| = 0.00001  (66 s)
+  c=2.0e-07 iteration 4: max|M_zeta-M_1| = 7.55e-15 (weighted 1.5e-12), last change of zeta 3.9e-08, max|zeta| = 0.00001  (70 s)
+  c=2.0e-07 iteration 5: max|M_zeta-M_1| = 1.38e-14 (weighted 3.3e-13), last change of zeta 6.9e-08, max|zeta| = 0.00001  (75 s)
+  c=2.0e-07 iteration 6: max|M_zeta-M_1| = 1.20e-14 (weighted 3.0e-12), last change of zeta 7.3e-08, max|zeta| = 0.00001  (80 s)
+  c=2.0e-07 iteration 7: max|M_zeta-M_1| = 1.69e-14 (weighted 4.5e-12), last change of zeta 8.4e-08, max|zeta| = 0.00001  (84 s)
+  c=4.0e-07 iteration 0: max|M_zeta-M_1| = 2.44e-14 (weighted 1.5e-12), last change of zeta 1.4e-05, max|zeta| = 0.00003  (88 s)
+  c=4.0e-07 iteration 1: max|M_zeta-M_1| = 1.51e-11 (weighted 1.6e-10), last change of zeta 4.9e-06, max|zeta| = 0.00003  (92 s)
+  c=4.0e-07 iteration 2: max|M_zeta-M_1| = 2.84e-13 (weighted 1.0e-11), last change of zeta 3.1e-07, max|zeta| = 0.00003  (97 s)
+  c=4.0e-07 iteration 3: max|M_zeta-M_1| = 1.42e-14 (weighted 5.0e-13), last change of zeta 1.0e-07, max|zeta| = 0.00003  (101 s)
+  c=4.0e-07 iteration 4: max|M_zeta-M_1| = 1.33e-14 (weighted 6.6e-13), last change of zeta 8.8e-08, max|zeta| = 0.00003  (106 s)
+  c=4.0e-07 iteration 5: max|M_zeta-M_1| = 1.15e-14 (weighted 1.8e-13), last change of zeta 6.4e-08, max|zeta| = 0.00003  (111 s)
+  c=4.0e-07 iteration 6: max|M_zeta-M_1| = 7.55e-15 (weighted 1.7e-13), last change of zeta 6.4e-08, max|zeta| = 0.00003  (115 s)
+  c=4.0e-07 iteration 7: max|M_zeta-M_1| = 6.66e-15 (weighted 1.7e-13), last change of zeta 4.1e-08, max|zeta| = 0.00003  (118 s)
+y         0.6500   0.6505   0.6521   0.6553   0.6619   0.6730   0.6922   0.7239   0.7762   0.8413   0.9131   0.9729   1.0000
+zeta     0.0e+00  6.5e-13  9.4e-06  2.4e-05  2.3e-05  8.9e-06  2.7e-06  1.0e-06  5.3e-07  3.2e-07  2.0e-07  1.6e-07  1.4e-07
+H_2-H_1 at + y -2.5e-23 -9.2e-18 -3.3e-09 -4.7e-08 -1.8e-07 -3.1e-07 -3.9e-07 -4.4e-07 -5.0e-07 -5.6e-07 -6.2e-07 -6.6e-07 -6.9e-07   K_2: p in [0.998,1.067], q in [0.800,1.067]
+H_2-H_1 at - y  2.5e-23  9.1e-18  3.3e-09  4.6e-08  1.8e-07  3.1e-07  3.9e-07  4.4e-07  5.0e-07  5.6e-07  6.2e-07  6.7e-07  6.9e-07   K_2: p in [0.933,1.002], q in [0.933,1.200]

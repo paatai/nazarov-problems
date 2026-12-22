@@ -88,7 +88,7 @@ I found no error in a proof. The required fixes concern wording, scope and credi
 - **F2 (end point).** On the sheet write "finite for s ≥ −2/π", and P(±4/A_±) < ∞ for every h.
 - **F3 (interpretation).** "The excess κ−κ_c is carried by one well near a maximum point" is not proved: Theorem 3 is a formula for the rate, there is no statement on the field conditioned on the event. Call it an interpretation.
 - **F4 (small s).** Section 12, item 1: Theorem 1 of the companion paper is about X_r for a given h. It gives the asymptotics of J_± directly. For p(s) = (πζ(3)/8+o(1))s² one more step is needed: with q(s) = p(s)/s², c = πζ(3)/8, functions g that are close to a step function with the values 1 and −M on sets of areas proportional to M and 1 give q(λ)+Mq(−Mλ) = c(1+M)+o(1). For M = 1, 2 this yields q(λ)−c = 2(q(2λ)−c)+o(1), and as q is bounded, q → c.
-- **F5 (credit).** Mention the background on additive functionals of stationary Gaussian processes: M. D. Donsker, S. R. S. Varadhan, Comm. Math. Phys. 97 (1985), 187–210; W. Bryc, A. Dembo, J. Theoret. Probab. 10 (1997), 307–332; B. Bercu, F. Gamboa, A. Rouault, Stochastic Process. Appl. 71 (1997), 75–90. For quadratic functionals a rate function with a linear part, caused by a limit that is not steep, is known there. This does not touch the novelty.
+- **F5 (credit).** Mention the background on additive functionals of stationary Gaussian processes: M. D. Donsker, S. R. S. Varadhan, Comm. Math. Phys. 97 (1985), 187–210; W. Bryc, A. Dembo, J. Theoret. Probab. 10 (1997), 307–332; B. Bercu, F. Gamboa, A. Rouault, Stochastic Process. Appl. 71 (1997), 75–90. For quadratic functionals the principle with the Legendre transform is known there also when the limit is not steep, so that the rate function has a linear part. This does not touch the novelty.
 
 ### Optional
 - **O1.** One formula for both signs: n̄(r,h) satisfies the large deviation principle on ℝ with speed r² and rate function J(κ) = sup_θ(θκ−P(θ)), θ ∈ [−4/A_−, 4/A_+] (the remark at the end of Section 10 of A).
@@ -179,15 +179,28 @@ $e^{(p(s)+o(1))|Q|}$, for $s<0$ by (1) and for $s>0$ by the comparison in (4).
 *Credit and open points:*
 ```latex
 \emph{Credit.} The order $r^2$, the slope $4/A_\pm$ and the threshold are from the first pass; the asymptotics as $\kappa\to0$ are from problem N077. Large deviations of
-additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV85}; for quadratic functionals a linear part of the rate function
-is known \cite{BGR97,BD97}. The theorems above are new as far as we can tell. \emph{Still open:} a closed formula for $p$; differentiability of $p$; the
+additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV85}; for quadratic functionals linear parts of the rate function,
+in cases where the limit of the exponential moments is not steep, are known \cite{BD97,BGR97}. The theorems above are new as far as we can tell. \emph{Still open:} a closed formula for $p$; differentiability of $p$; the
 behaviour of the zeros conditioned on the deviation; and, if $\pm h\le0$, the case $t/r^3\to\frac1\pi\|h\|_{L^1}$, where the event approaches a hole event.
 ```
 Do not write "explicit rate function", and do not write that one well "carries" the excess without the word interpretation.
 
 ## 8. Novelty
 
-LITERATURE_PLACEHOLDER
+**New as far as I can tell:** the existence of the limit at t = κr, its value, the domain of p, the bound for p', the variational form, and the dichotomy κ_c < ∞ or κ_c = ∞.
+
+*Searched, 22 December 2026.* arXiv: 22 queries (Gaussian entire function, 24 items, all titles; Gaussian analytic functions with large deviations; linear statistics of zeros with large or moderate deviations; hole probability; overcrowding; Bargmann–Fock; functionals of stationary Gaussian processes; one-component plasma). Works citing the source and its neighbours, by title: Nazarov–Sodin 2010 (48), Nazarov–Sodin on normality (70), Nazarov–Sodin–Volberg 2008 (42), Krishnapur 2006 (50), Tsirelson 2008 (10) and 2019 (1), the survey of Ghosh and Nishry (31), Nishry–Wennman (16). Three web searches. One large citation index was not available (request limit).
+
+*Read or consulted.* Nazarov–Sodin 2010, Section 1.4.4. Tsirelson 2008, introduction: he notes that the field log|F| "has some, but not all exponential moments" and that his condition "leaves a small gap" to large deviations (c²/r = const); no result there. Tsirelson 2019, introduction. arXiv:2602.24193 (hole event for power-exponential weights), 2610.23697 (sum rules, cumulants), 2605.17296, 2605.20587 (entropic repulsion of Gaussian fields; other class), 2412.06086: none treats unconditioned smooth statistics at speed r². The results of Zeitouni–Zelditch, Butez, Ghosh–Nishry, Nishry–Wennman, Dinh–Ghosh–Wu are at speed r⁴.
+
+*Background to be credited (F5).* Bryc and Dembo (1997, Theorem 2.1) prove the large deviation principle for ∫X_t²dt, X a stationary Gaussian process, with the Legendre transform as the rate function also when the limit is not steep; Bercu, Gamboa and Rouault (1997) treat Toeplitz quadratic forms and explain the linear part by extreme eigenvalues. Unbounded functionals of order o(x²) are treated there, too, but not the logarithm, and no weights that vary in space.
+
+Bibliography for the sheet:
+```latex
+\bibitem{DV85} M.~D.~Donsker, S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm.\ Math.\ Phys.\ \textbf{97} (1985), 187--210, DOI 10.1007/BF01206186.
+\bibitem{BD97} W.~Bryc, A.~Dembo, \emph{Large deviations for quadratic functionals of Gaussian processes}, J.\ Theoret.\ Probab.\ \textbf{10} (1997), 307--332, DOI 10.1023/A:1022656331883.
+\bibitem{BGR97} B.~Bercu, F.~Gamboa, A.~Rouault, \emph{Large deviations for quadratic forms of stationary Gaussian processes}, Stochastic Process.\ Appl.\ \textbf{71} (1997), 75--90, DOI 10.1016/S0304-4149(97)00071-9.
+```
 
 ## 9. Not checked
 - The earlier regimes (t ≪ r, r ≪ t ≪ r³, t = cr³, t ≫ r³): taken from the sheet, where they are recorded as verified.

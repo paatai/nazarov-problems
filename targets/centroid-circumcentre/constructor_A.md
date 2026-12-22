@@ -236,3 +236,15 @@ from the centroid to the flat spanned by contact points of the circumscribed bal
 most $c_dR$, and $|g-o|\le c_dR$ if $K$ has a half-turn symmetry; the constant is sharp in every dimension (thin bodies for $d\ge3$, not the
 hull of a cap and two antipodal points). For all bodies $|g-o|<\sqrt{(d-1)/(d+1)}\,R$. \emph{Open for $d\ge3$:} is $|g-o|\le c_dR$ for all $K$?
 ```
+
+## Errata after the audit (22 December 2026, 02:45 PT; added when the result was recorded)
+
+The text above is unchanged. F1–F7 are the numbers of `audit_hostile_A.md`, Section 4.
+
+* **F1.** Proposition 6 proves the failure of Lead 6 for **d = 3 only**. In the header ("is **false** for d ≥ 3"), in Section 12 ("thin bodies are better than conv({±p} ∪ cap) for d ≥ 3") and in the sheet text of Section 15 ("not the hull of a cap and two antipodal points") read "d = 3". The report of the auditor has an argument for every d ≥ 3 (Section 5 there); nobody has confirmed it independently, so it is not claimed here and not on the sheet.
+* **F2.** The *half-turn* about a line ℓ in R^d is the isometry that fixes ℓ pointwise and is −1 on ℓ^⊥ (for d = 2 the reflection in ℓ). An incentre need not be unique.
+* **F3.** For d = 2 Theorem 3 (a), (b) are contained in the theorem of Dutkevich (1976) and Scott (1989); the sheet text has to say so.
+* **F4.** The inequality of Minkowski and Radon alone (Lemma B) gives |g−o| < (d/(d+1))R and |⟨g−i,v⟩| < (d/(d+1))w_K(v). So Theorem 4 is a gain of second order in 1/d only.
+* **F5, with a correction of the credits in Section 13.** In Theorem 2 the bound |i−o| < R is elementary, and the bound by the diameter is **known in substance**: B. V. Dekster, *An extension of Jung's theorem*, Israel J. Math. 50 (1985), 169–180, Lemma 1.3, proved r² ≥ R² − ((d−1)/(2d))(diam K)² (as quoted, for R = 1, in arXiv:2606.30241, remark at the end of Section 3; the original was not seen). With |i−o| ≤ R−r this gives |i−o| < √((d−1)/(2d))·diam K in every dimension. The case k = d+1 in Section 5 above proves the same inequality for r again. This was found only when the result was recorded; the constructor, the auditor and the blind reader had missed it. New as far as we can tell remains the sharpness of both constants for d ≥ 3.
+* **F6.** Further literature: `audit_hostile_A.md`, Section 8, and the sheet N121.
+* **F7.** Ledger, line S: Lemma C proves c_2 > 11/30 by hand. The bound c_2 > 0.37 comes from interval arithmetic and is not used.

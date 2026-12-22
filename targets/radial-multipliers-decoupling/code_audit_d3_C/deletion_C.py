@@ -17,11 +17,11 @@ chi = lambda rho: bump((rho - 1) / .4)                   # rho-support (0.6, 1.4
 Nth = int(round(2*np.pi*A)); dth = 2*np.pi/Nth
 eta0 = lambda x: bump(x / 1.6); nrm = lambda x: sum(eta0(x + k)**2 for k in range(-3, 4))
 lam = lambda ph, k: np.where(np.abs(ph - k*dth) < 1.6*dth, eta0((ph - k*dth)/dth) / np.sqrt(np.maximum(nrm((ph - k*dth)/dth), 1e-300)), 0.)
-hang = lambda ph: bump(ph / .45)                         # amplitude h(omega), ph = angle to the contact direction -e_1
-# local grids: rho in [0,2), w in [-4,4); u-spacing 1/2 and 1/8, local window 64 x 64
-M1, M2 = 128, 512; rho = np.arange(M1)*2/M1; w = (np.arange(M2) - M2//2)*8/M2
+hang = lambda ph: bump(ph / 1.7)                         # amplitude h(omega), ph = angle to the contact direction -e_1
+# local grids: rho in [0,2), w in [-4,4); u-spacing 1/2 and 1/8, local window 64 x 32
+M1, M2 = 128, 256; rho = np.arange(M1)*2/M1; w = (np.arange(M2) - M2//2)*8/M2
 R, WW = np.meshgrid(rho, w, indexing="ij"); ok = (R > .5) & (np.abs(WW) < 3.5)
-G1, G2 = 2*2400, 8*128                         # global u-grid
+G1, G2 = 2*1300, 8*96                         # global u-grid
 def packets(k):
     """(V g_P)_theta on the global grid for all P, theta = angle k*dth from -e_1; returns list of (block, i0, j0, window) and centres u"""
     a = k*dth; th = -np.array([np.cos(a), np.sin(a)]); tp = -np.array([-np.sin(a), np.cos(a)])
@@ -34,7 +34,7 @@ def packets(k):
         q = R*(y[p] @ th)*(c - 1)
         i0, j0 = int(np.floor(2*u[0])), int(np.floor(8*u[1])); fr = u - np.array([i0/2, j0/8])
         v = v0*np.exp(-2j*np.pi*(q + R*fr[0] + WW*fr[1]))
-        # inverse transform at u = (i/2, j/8), i in [-64,64), j in [-256,256)
+        # inverse transform at u = (i/2, j/8), i in [-64,64), j in [-128,128)
         f = np.fft.ifft2(np.fft.ifftshift(v, axes=1))*(2*8)      # int v e(<z,u>) dz with dz = (2/M1)(8/M2)
         out.append((blk[p], i0, j0, np.fft.fftshift(f)/np.sqrt(A)))
     return out, np.array(U), (R, WW, ph, J, v0, c)
@@ -42,19 +42,19 @@ def fejer(width, m=6):                                    # nonnegative kernel, 
     x1 = np.arange(-G1//2, G1//2)/2.; x2 = np.arange(-G2//2, G2//2)/8.; a = 2/(m*width)
     k1, k2 = np.sinc(a*x1)**m, np.sinc(a*x2)**m
     return np.fft.fft(np.fft.ifftshift(k1/k1.sum())), np.fft.fft(np.fft.ifftshift(k2/k2.sum()))
-K, tile = 0.5, 8.                                         # smoothing scale and tile side (K^2 in the text; any tile >> K will do)
+K, tile = 0.5, 4.                                         # smoothing scale and tile side (K^2 in the text; any tile >> K will do)
 F1, F2 = fejer(K)
 tot = dl = blocks = 0.; lost = np.zeros(P); caps = 0; errs = []; allsq = 0.
-ks = [k for k in range(-60, 61) if abs(k)*dth < .45 + 2*dth]
+ks = [k for k in range(-60, 61) if abs(k)*dth < 1.7 + 2*dth]
 for k in ks:
     pk, U, geo = packets(k)
     S = {}
     for b, i0, j0, f in pk:
-        arr = S.setdefault(b, np.zeros((G1, G2), complex)); ii = i0 - 64 + G1//2; jj = j0 - 256 + G2//2
-        arr[ii:ii+128, jj:jj+512] += f
+        arr = S.setdefault(b, np.zeros((G1, G2), complex)); ii = i0 - 64 + G1//2; jj = j0 - 128 + G2//2
+        arr[ii:ii+128, jj:jj+256] += f
     full = sum(S.values()); cell = 1/16.
     tot += (np.abs(full)**2).sum()*cell; blocks += sum((np.abs(a)**2).sum() for a in S.values())*cell
-    # contested tiles: enlarged tile (factor 5) contains points of two blocks; delete the 3-fold tile
+    # contested tiles: the 5-fold tile contains points of two blocks; delete the 3-fold tile
     t1, t2 = np.floor(U/tile).T.astype(int); Om = np.zeros((G1, G2)); seen = {}
     for p in range(P):
         for d1 in range(-2, 3):
@@ -66,13 +66,13 @@ for k in ks:
     dl += ((cth*np.abs(full))**2).sum()*cell
     iu = (2*U[:, 0] + G1//2).astype(int); ju = (8*U[:, 1] + G2//2).astype(int); cu = cth[iu, ju]
     amp = hang(k*dth) > 1e-3; caps += amp; lost += amp*(1 - cu)
-    if k in (-10, -6, 0, 6, 10):                          # Lemma 5.1(i) for one packet: |c(u_P+.) f - c(u_P) f| in L^1 bounds the error of h~
+    if k in (-40, -20, 0, 20, 40):                          # Lemma 5.1(i) for one packet: |c(u_P+.) f - c(u_P) f| in L^1 bounds the error of h~
         for p in (P//3, 2*P//3):
-            b, i0, j0, f = pk[p]; ii = i0 - 64 + G1//2; jj = j0 - 256 + G2//2
-            errs.append((k, float(cu[p]), float((np.abs(cth[ii:ii+128, jj:jj+512] - cu[p])*np.abs(f)).sum()*cell*np.sqrt(A))))
+            b, i0, j0, f = pk[p]; ii = i0 - 64 + G1//2; jj = j0 - 128 + G2//2
+            errs.append((k, float(cu[p]), float((np.abs(cth[ii:ii+128, jj:jj+256] - cu[p])*np.abs(f)).sum()*cell*np.sqrt(A))))
 # exact squared norm of sum g_P (d = 2, amplitude chi(rho) h(omega)): quadrature in rho and angle
 def exact(idx):
-    rh = np.linspace(.6, 1.4, 1001)[1:-1]; an = np.linspace(-.45, .45, 2001)[1:-1]; tot = 0.
+    rh = np.linspace(.6, 1.4, 1001)[1:-1]; an = np.linspace(-1.7, 1.7, 8001)[1:-1]; tot = 0.
     e1 = -np.cos(an); e2 = -np.sin(an); X = r[idx][:, None] + y[idx, 0][:, None]*e1 + y[idx, 1][:, None]*e2
     for rr in rh: tot += (np.abs(np.exp(-2j*np.pi*rr*X).sum(0))**2*hang(an)**2).sum()*chi(rr)**2
     return tot*(rh[1]-rh[0])*(an[1]-an[0])

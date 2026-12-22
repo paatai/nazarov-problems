@@ -12,3 +12,11 @@ smallest singular values of the homogeneous equation: 3.6e-01 3.0e-01 1.9e-15
     (A4) violated, L1+L2 = -2(1-z) sin 3t: max Q = 1.15, smallest singular values 3.0e-01 2.5e-01 1.2e-15
     (A4) violated, L1+L2 = -6(1-z) sin 3t: max Q = 1.89, smallest singular values 3.0e-01 1.2e-01 5.4e-14
     (A4) violated, L1+L2 = -12(1-z) sin 3t: max Q = 2.99, smallest singular values 3.0e-01 4.5e-02 1.4e-12
+(3) no loss of derivatives in f: ratio ||E||_k/||f||_k for f = exp(-.3/z)(1-z) sin(Nz), c=0 (example (1))
+    N= 4 residual 3e-14  k=0..3: 2.61 3.92 5.48 5.76
+    N= 8 residual 5e-14  k=0..3: 1.80 2.35 4.51 5.26
+    N=16 residual 1e-14  k=0..3: 1.44 1.51 2.47 5.32
+    N=32 residual 4e-12  k=0..3: 0.93 0.95 1.08 1.61
+(4) without (A4) uniqueness can fail: second smallest singular value for L1+L2 = amp (1-z) g(t)
+    g=sin 3t: second smallest singular value has minimum 3.1e-04 at amp=-61.0000 (0 there means a two-dimensional kernel)
+    g=1: second smallest singular value has minimum 3.7e-09 at amp=-58.3170 (0 there means a two-dimensional kernel)

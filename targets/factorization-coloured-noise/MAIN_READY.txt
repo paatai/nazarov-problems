@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Target factorization-coloured-noise (problem N215). Main proof complete, read twice as a hostile referee: 02:43 PT, 22 December 2026.
+constructor_A.md md5 8544290422190f2e8ba70050a2686d4d
+
+Claims (d >= 3, |beta| small, xi stationary in space-time; class F: finite range in time, exponential moment of xi(0,0), decorrelation in space faster than |x|^{-2}; class G: Gaussian, covariance <= C e^{-c|t|}(1+|x|)^{-q}, q > 2):
+(A) Local limit theorem for the annealed kernel <Z^{y,t}_{x,s}>: Gaussian with drift m and renormalized diffusion matrix Sigma for |y-x-m(t-s)| = o((t-s)^{2/3}), sharp large-deviation form for all |y-x-m(t-s)| <= c(t-s); m = 0 under reflection or time-reversal symmetry.
+(B) The normalized point-to-line functions converge in L^2, also with an exponential tilt.
+(C) Z^{y,t}_{x,s} = <Z^{y,t}_{x,s}> (product of the two tilted limits + error), error <= C(t-s)^{-c} in L^1, for all velocities close to m.
+(D) The formula of the source: Z^{y,t}_{x,s} = <Z^{y,t}_{x,s}>(Z^inf_{x,s} Z^{y,t}_{-inf} + delta), <|delta|> <= C(t-s)^{-c(sigma)} for |y-x-m(t-s)| <= (t-s)^sigma, every sigma < 1.
+Extra: the annealed kernel is in general not Gaussian for |y-x| >> (t-s)^{3/4} (Section 7.1); sufficient conditions for the decorrelation hypothesis (Lemma 1).
+Literature (02:10-02:30 PT): no factorization formula for noise correlated in time found.
+Blind files: blind_statements_A.md (level 1), blind_hints_A.md (level 2).

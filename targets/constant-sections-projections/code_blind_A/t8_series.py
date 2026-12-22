@@ -2,10 +2,13 @@
 """d=3: formal power series psi_c = c psi_1 + c^2 psi_2 + c^3 psi_3 (normalised by int psi_c tau^-2 = c) for max_p J_{K_2} = max_p J_{K_1}.
    psi_1 = kernel of the linearisation; psi_2, psi_3 solve the linearised equation with the second and third order defects as right sides.
    If the nonlinear problem is solvable, the defect of the partial sums is O(c^2), O(c^3), O(c^4).
-   The defect is also measured by the brute force program of t7_pair.py, which uses the support function only."""
+   The defect is also measured by the brute force program of t7_bruteforce.py, which uses the support function only."""
 import numpy as np
 from numpy.polynomial import chebyshev as Ch
-from t7_pair import setup, symbol, linear_matrix, Body, max_section, area_projection
+from bodies import Body
+from t3_linearisation import setup, linear_matrix
+from t4_kernel import symbol
+from t7_bruteforce import max_section, area_projection
 
 d, z0, P, Q, amp = 3, .7, 1, -1.05, 1.0
 K1, a, zs, t0, Ct = setup(d, z0, P, Q, amp); L = 1 - t0

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+   lp profile delta_j = [-10.643402, 37.002238, -46.896301, 25.359496, -4.822031]  sigma=0.1152
+z=1: T-1=0.0e+00 nu-1=-1.6e-18  max|L1+L2|=1.2e-14  (max|L1|=9.20)
+z=y0: T-y0=8.1e-18  nu-1=3.364687e-03 (design 3.364687e-03)
+   z=0.720 T-z=4.0214e-05 nu-1=5.5969e-03   2 m kappa*(right side of (3.4)): -8.298440504844e-06   Lemma 2.3: -8.298440504501e-06   ratio-1 4.1e-11
+   z=0.760 T-z=7.6525e-04 nu-1=2.4395e-02   2 m kappa*(right side of (3.4)): -1.376300479526e-03   Lemma 2.3: -1.376300479526e-03   ratio-1 -1.7e-13
+   z=0.820 T-z=4.8178e-03 nu-1=8.1709e-02   2 m kappa*(right side of (3.4)): -6.106178420865e-03   Lemma 2.3: -6.106178420864e-03   ratio-1 1.7e-13
+   z=0.900 T-z=1.1743e-02 nu-1=1.1478e-01   2 m kappa*(right side of (3.4)): -4.902078854189e-02   Lemma 2.3: -4.902078854189e-02   ratio-1 -3.9e-14
+   z=0.970 T-z=6.1108e-03 nu-1=2.7570e-02   2 m kappa*(right side of (3.4)): 8.299088924736e-02   Lemma 2.3: 8.299088924862e-02   ratio-1 -1.5e-11
+   z=0.995 T-z=1.0650e-03 nu-1=1.8521e-03   2 m kappa*(right side of (3.4)): 2.194889095292e-02   Lemma 2.3: 2.194889095217e-02   ratio-1 3.4e-11

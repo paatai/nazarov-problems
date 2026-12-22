@@ -8,6 +8,7 @@
   - STILL OPEN 8 (Q2, Q4, Q5, Q6, Q7, Q9, Q10, Q11);
   - UNCLEAR 2 (Q1, Q3).
   - Q1 is claimed solved in an unrefereed, AI-assisted 2026 preprint. Q3 is refuted as literally stated by an elementary construction given here (not in the literature); its natural bounded version is open.
+  - 2026-12-22: Q1 is now SOLVED (preprint); see the last line of its block. The counts above are those of the check of 6 December.
 - Tools:
   - OpenAlex API (full-text search, relevance search, citing works);
   - arXiv API and arXiv web search;
@@ -58,6 +59,7 @@
   - Also the P034-Q4 block of `openness/C2_nodal.md` (55 citing works of P034 scanned there).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (not to be attacked: claimed solved, UNCLEAR by policy); key difficulty=no argument-principle tools in dimension 3;
   suggested angle=none (policy).
+- 2026-12-22, 02:39 PT: **SOLVED (preprint)**; the status line above is that of 2026-12-06. Z. Wang, arXiv:2609.11444v2 (22 September 2026, unrefereed; automated assistance disclosed by the author), Theorem 1.6 with $n=3$, and the reduction above (a zero $p$ with $|p|<\frac12$; $\mathcal N<1.9N$) give $|\{P>0\}\cap B|\ge c(\log(1+1.9N))^{-2}$, so the answer is yes for every $d>0$. The complete proof was read line by line by two readers of this project, independently (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`); one quoted estimate is used in a more general form than printed, and both reports repair this completely; no other gap. This project has its own proof by the same scheme and the exact order $(\log N)^{-2}$ (sheet N227; `targets/positivity-volume-analytic/AUDIT.md`). Nothing of the question remains open.
 
 ### W001-Q2: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
 - Statement: Determine the set $S$ of $n$ for which a closed equilateral triangle is the union of $n$ pairwise congruent pieces with disjoint interiors, each piece a finite union of polygons (not necessarily connected).

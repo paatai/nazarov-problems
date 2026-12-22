@@ -1,10 +1,11 @@
 Curated by Paata Ivanisvili
-N053, slug ad-regular-zbar-kernel-2. Main proofs complete and re-read as a referee: 02:27 PT, 22 December 2026.
-constructor_A.md md5 29e21d12b73678a072a67aa19a655b36
+N053, slug ad-regular-zbar-kernel-2. Main proofs complete and re-read as a referee: 02:27 PT; revised after a second reading: 02:48 PT, 22 December 2026.
+constructor_A.md md5 2c344b9200e69bedc8f4c5529153802a
 
 Claims (kernel K(z)=conj(z)/z^2, one-dimensional AD-regular measures in the plane):
-A. The circles |z|=((3-sqrt5)/2)^i, i>=0, with arclength form a compact AD-regular measure with p.v. K*mu=0 almost everywhere (reflectionless AD-regular measures are not only lines and 60-degree stars).
+A. The circles |z|=((3-sqrt5)/2)^i, i>=0, with arclength form a compact AD-regular measure with T_K bounded and p.v. K*mu=0 almost everywhere (reflectionless AD-regular measures are not only lines and 60-degree stars).
 B. Conservation law: for AD-regular reflectionless nu, dbar(uC^2)+(1/3)d(C^3) = -(2pi^3/3) h nu with h bounded; h=theta^2 e^{-4i alpha} on C^1 arcs; mean of h = D^2 for periodic rows of density D.
 C. If T_K is bounded on L^2(mu), mu AD-regular, not uniformly rectifiable, then some blow-up limit is reflectionless with constant h and not contained in a line.
-D/E. Such a limit is never piecewise C^1; so sets whose blow-up limits are piecewise C^1 (Huovinen type, N_k -> infinity) are not examples for N053.
+D/E. Such a limit is never piecewise C^1; so sets whose blow-up limits are piecewise C^1 are not examples for N053. This includes Huovinen's set and all sets of its type (N_k -> infinity).
 Status: PARTIAL. N053 stays open; it would follow (answer no) from: every reflectionless AD-regular measure with constant h lies on a line.
+Changes against the version of 02:27 PT (md5 29e21d12b73678a072a67aa19a655b36), no claim changed: end of the proof of Theorem C (geometric lemma of David-Semmes instead of a T(1) theorem), uniform rectifiability in Theorem A (explicit regular curve), more detail in Theorem B(c), exact form of Huovinen's set in Corollary E (also in blind_statements_A.md).

@@ -1,0 +1,12 @@
+real, random, length 1             N= 12 cond= 8.7e+01 |D*-D-i(Qb-Qa)|=5.3e-15 identity/N=1.00000000 max crossings=2 |lambda'-m|=1.8e-09 max sup/(9+27mF)=0.0547 mean sup d|v|^2: s=0 0.432, max over s 0.481; largest sup d|v|^2 0.848
+real, lacunary                     N=  7 cond= 3.9e+00 |D*-D-i(Qb-Qa)|=4.2e-16 identity/N=1.00000000 max crossings=1 |lambda'-m|=3.1e-08 max sup/(9+27mF)=0.0335 mean sup d|v|^2: s=0 0.452, max over s 0.478; largest sup d|v|^2 0.639
+real, one point mult. 10           N= 10 cond= 1.3e+03 |D*-D-i(Qb-Qa)|=5.5e-14 identity/N=1.00000000 max crossings=2 |lambda'-m|=3.5e-10 max sup/(9+27mF)=0.0538 mean sup d|v|^2: s=0 0.365, max over s 0.365; largest sup d|v|^2 0.622
+two points mult. 6                 N= 12 cond= 5.8e+01 |D*-D-i(Qb-Qa)|=4.0e-15 identity/N=1.00000000 max crossings=2 |lambda'-m|=3.8e-10 max sup/(9+27mF)=0.0493 mean sup d|v|^2: s=0 0.403, max over s 0.411; largest sup d|v|^2 0.606
+clusters 1,2,3,4 at 0,30,70,120    N= 10 cond= 8.7e+00 |D*-D-i(Qb-Qa)|=4.7e-16 identity/N=1.00000000 max crossings=2 |lambda'-m|=1.7e-09 max sup/(9+27mF)=0.0579 mean sup d|v|^2: s=0 0.375, max over s 0.399; largest sup d|v|^2 0.822
+complex, random                    N= 10 cond= 3.4e+01 |D*-D-i(Qb-Qa)|=1.1e-15 identity/N=1.00000000 max crossings=2 |lambda'-m|=9.8e-10 max sup/(9+27mF)=0.0583 mean sup d|v|^2: s=0 0.509, max over s 0.570; largest sup d|v|^2 0.928
+complex with multiplicities        N=  9 cond= 3.6e+01 |D*-D-i(Qb-Qa)|=1.7e-15 identity/N=1.00000000 max crossings=2 |lambda'-m|=3.0e-10 max sup/(9+27mF)=0.0434 mean sup d|v|^2: s=0 0.496, max over s 0.532; largest sup d|v|^2 0.749
+one complex point -20i             N=  1 cond= 1.0e+00 |D*-D-i(Qb-Qa)|=2.5e-15 identity/N=1.00000000 max crossings=1 |lambda'-m|=6.5e-12 max sup/(9+27mF)=0.0222 mean sup d|v|^2: s=0 0.368, max over s 0.368; largest sup d|v|^2 0.368
+integers on (-1, 2)                N= 16 cond= 1.0e+00 |D*-D-i(Qb-Qa)|=7.1e-16 identity/N=1.00000000 max crossings=1 |lambda'-m|=1.9e-08 max sup/(9+27mF)=0.0348 mean sup d|v|^2: s=0 0.500, max over s 0.521; largest sup d|v|^2 0.716
+lattice on a long interval         N= 20 cond= 1.4e+00 |D*-D-i(Qb-Qa)|=3.4e-16 identity/N=1.00000000 max crossings=1 |lambda'-m|=1.0e-08 max sup/(9+27mF)=0.0304 mean sup d|v|^2: s=0 0.633, max over s 0.638; largest sup d|v|^2 0.728
+weight, integers, kappa = 1        N= 14 |D*-D-2i kappa T|=1.2e-15 max |v| e^(-kappa|x|) / (2e kappa^(1/2)) = 0.1335
+weight, random, kappa = 0.5        N= 14 |D*-D-2i kappa T|=2.2e-14 max |v| e^(-kappa|x|) / (2e kappa^(1/2)) = 0.1688

@@ -1,0 +1,716 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Martingale transforms by signs and by multipliers in [-1,1]: the weighted weak-type constants coincide},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\bB}{\mathbf{B}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\av}[1]{\langle #1\rangle}
+\newcommand{\Osek}{Os{\fontencoding{T1}\selectfont\k{e}}kowski}
+\DeclareMathOperator*{\essinf}{ess\,inf}
+
+\begin{document}
+
+\title[Signs and multipliers in weighted weak-type estimates]{Martingale transforms by signs and by multipliers in $[-1,1]$:\\ the weighted weak-type constants coincide}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20, 60G42; Secondary 26B25, 60G46}
+\keywords{martingale transform, Haar multiplier, weak-type inequality, $A_1$ weight, Bellman function, differential subordination, separately concave function, maximum principle}
+
+\begin{abstract}
+For $Q\ge1$ we consider the best constant in the weighted weak-type $(1,1)$ inequality for dyadic martingale transforms, taken over all dyadic $A_1$ weights with characteristic at most $Q$. We show that this constant is the same for transforms by signs $\varepsilon_J=\pm1$ and for transforms by arbitrary multipliers $|\varepsilon_J|\le1$. This answers a question of Nazarov, Reznikov, Vasyunin and Volberg. The result holds for the inequality that they consider, with the level sets $\{T_\varepsilon\varphi>\lambda\}$, and also for the quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. In both cases the Bellman functions of the two classes coincide. We prove more: a step function together with a step weight and multipliers in $[-1,1]$ can be replaced, with an arbitrarily small loss, by a step function with signs and with a rearranged weight that has the same distributions on dyadic intervals as the given one. An example shows that in general the weight has to be rearranged. No formula for the Bellman functions is used. For one-sided level sets the proof is based on homogeneity. For two-sided level sets we show that the value functions for signs satisfy a maximum principle with respect to affine functions, and that this excludes any gain from multipliers in $(-1,1)$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+Let $\cD$ be the set of the dyadic intervals $[k2^{-n},(k+1)2^{-n})$, $k,n\in\Z$, and for $I\in\cD$ let $\cD(I)=\{J\in\cD:J\subset I\}$. We write $J_-$ and $J_+$ for the left and the right half of $J$, $|E|$ for the Lebesgue measure of $E$, $\av g_J=|J|^{-1}\int_Jg$ for the mean of $g$ over $J$, $(\cdot,\cdot)$ for the scalar product of $L^2(\R)$, and
+\[
+h_J=|J|^{-1/2}(\one_{J_+}-\one_{J_-})
+\]
+for the Haar functions. For $\varphi\in L^1(I)$ and numbers $\eps_J\in[-1,1]$ let
+\[
+T^I_\eps\varphi=\sum_{J\in\cD(I)}\eps_J(\varphi,h_J)h_J ;
+\]
+the partial sums over the intervals $J$ with $|J|>2^{-n}|I|$ converge almost everywhere as $n\to\infty$ \cite[Theorem~1]{Bu66}. A weight on $I$ is an integrable function $w>0$ on $I$. We put $w(E)=\int_Ew$ and
+\[
+[w]_{A_1(I)}=\sup_{J\in\cD(I)}\frac{\av w_J}{\essinf_Jw}.
+\]
+
+Let $Q\ge1$, and let $\cE=\{-1,1\}$ or $\cE=[-1,1]$. Let $C_\cE(Q)$ be the smallest constant $C$ such that
+\begin{equation}\label{eq:weak}
+w\{t\in I:\ T^I_\eps\varphi(t)>\lambda\}\le\frac C\lambda\int_I|\varphi|\,w
+\end{equation}
+for all $I\in\cD$, all weights $w$ on $I$ with $[w]_{A_1(I)}\le Q$, all $\varphi\in L^1(I,w)$, all $\eps_J\in\cE$ and all $\lambda>0$. (If $[w]_{A_1(I)}\le Q$, then $w\ge\av w_I/Q$ almost everywhere on $I$; so $L^1(I,w)\subset L^1(I)$.) Let $C^*_\cE(Q)$ be the smallest constant $C$ such that
+\begin{equation}\label{eq:weak2}
+w\{t\in I:\ |T^I_\eps\varphi(t)|>\lambda\}\le\frac C\lambda\int_I|\varphi|\,w
+\end{equation}
+for the same data. In other words, $C^*_\cE(Q)$ is the supremum of the norms of the operators $T^I_\eps$ from $L^1(I,w)$ to $L^{1,\infty}(I,w)$, where $\|g\|_{L^{1,\infty}(w)}=\sup_{\lambda>0}\lambda\,w\{|g|>\lambda\}$. We write $C_\pm$, $C^*_\pm$ if $\cE=\{-1,1\}$, and $C_{[-1,1]}$, $C^*_{[-1,1]}$ if $\cE=[-1,1]$. The constants do not change if $>\lambda$ is replaced by $\ge\lambda$. Clearly $C_\pm\le C_{[-1,1]}$ and $C^*_\pm\le C^*_{[-1,1]}$. Moreover $C_\cE\le C^*_\cE\le2C_\cE$, because $-T^I_\eps=T^I_{-\eps}$.
+
+Nazarov, Reznikov, Vasyunin and Volberg \cite{NRVV15,NRVV18} studied the growth of the constant in \eqref{eq:weak} as $Q\to\infty$ by means of Bellman functions. In \cite[Section~3.4]{NRVV15} they improve a lower bound by admitting all multipliers with $|\eps_J|\le1$, and they write:
+\begin{quote}
+Suppose that we are allowed to transform the martingale not just by $\varepsilon_J=\pm1$ but by any $|\varepsilon_j|\le1$ (it is not clear whether this is the same for weak norm estimate, probably yes).
+\end{quote}
+Their estimate is \eqref{eq:weak}, with one-sided level sets; see \cite[(3.2)]{NRVV15} and \cite[(1.1)]{NRVV18}. The words ``weak norm'' may also be read as the quasi-norm of $L^{1,\infty}(w)$, that is, as \eqref{eq:weak2}. We show that the answer is yes in both cases. (Numbers of statements in \cite{NRVV18} are those of the arXiv version. The published version is organized differently and does not compare the two classes.)
+
+\subsection{Results}
+A \emph{step function} on $I$ is a function that is constant on the dyadic subintervals of $I$ of length $2^{-n}|I|$, for some $n\ge0$. Let $\varphi$ and $\psi$ be step functions on $I$. We say that $\psi$ is a \emph{transform of $\varphi$ with multipliers in $\cE$} if for every $J\in\cD(I)$ there is $\eps_J\in\cE$ with $(\psi,h_J)=\eps_J(\varphi,h_J)$. This means that $\psi=\av\psi_I+T^I_\eps\varphi$ with $\eps_J\in\cE$; the mean of $\psi$ is arbitrary.
+
+\begin{theorem}\label{thm:main}
+Let $G=[1,\infty)$ or $G=\R\setminus(-1,1)$. Let $w>0$, $\varphi$ and $\psi$ be step functions on $I\in\cD$ such that $\psi$ is a transform of $\varphi$ with multipliers in $[-1,1]$, and let $\delta>0$. Then there are step functions $\tilde w>0$, $\tilde\varphi$ and $\tilde\psi$ on $I$ such that $\tilde\psi$ is a transform of $\tilde\varphi$ with multipliers in $\{-1,1\}$ and the following holds.
+\begin{enumerate}
+\item[(a)] For every $J\in\cD(I)$ there is $J'\in\cD(I)$ such that $\tilde w|_J$ and $w|_{J'}$ have the same distribution with respect to the normalized Lebesgue measures of $J$ and $J'$; conversely, for every $J'\in\cD(I)$ there is such a $J\in\cD(I)$. For $J=I$ one can take $J'=I$.
+\item[(b)] $\av{\tilde\varphi}_I=\av\varphi_I$, $\av{\tilde\psi}_I=\av\psi_I$, and $\int_I|\tilde\varphi|\,\tilde w\le\int_I|\varphi|\,w+\delta$.
+\item[(c)] $\tilde w\{\tilde\psi\in G\}\ge w\{\psi\in G\}-\delta$.
+\end{enumerate}
+\end{theorem}
+
+By (a), the weights $w$ and $\tilde w$ have the same distribution, the set of the pairs $(\av w_J,\min_Jw)$, $J\in\cD(I)$, is the same for both, and $[\tilde w]_{A_1(I)}=[w]_{A_1(I)}$. An affine change of variables shows that the theorem holds for the complement $G$ of any open interval or open half-line. In general one cannot take $\tilde w=w$: Proposition~\ref{prop:example} contains an example for $G=\R\setminus(-1,1)$.
+
+On the line, let $w>0$ be locally integrable with $[w]_{A_1}=\sup_{J\in\cD}\av w_J/\essinf_Jw<\infty$. For $\varphi\in L^1(\R,w)$ the series $T_\eps\varphi=\sum_{J\in\cD}\eps_J(\varphi,h_J)h_J$ converges almost everywhere (see Section~\ref{s:constants}). Let $C^\R_\cE(Q)$ and $C^{*,\R}_\cE(Q)$ be the best constants in the estimates \eqref{eq:weak} and \eqref{eq:weak2} with $\R$ in place of $I$, $T_\eps$ in place of $T^I_\eps$, and $[w]_{A_1}\le Q$.
+
+\begin{theorem}\label{thm:const}
+For every $Q\ge1$
+\[
+C_{[-1,1]}(Q)=C_\pm(Q)=C^\R_{[-1,1]}(Q)=C^\R_\pm(Q)\qquad\text{and}\qquad C^*_{[-1,1]}(Q)=C^*_\pm(Q)=C^{*,\R}_{[-1,1]}(Q)=C^{*,\R}_\pm(Q).
+\]
+\end{theorem}
+
+The last theorem concerns the Bellman functions of the two problems. Let $G_0=[0,\infty)$ or $G_0=\R\setminus(-1,1)$. For $x=(x_1,\dots,x_5)$ with
+\begin{equation}\label{eq:domain}
+x_3>|x_1|x_5,\qquad 0<x_5\le x_4\le Qx_5,
+\end{equation}
+let $\bB_\cE(x)$ be the supremum of $|I|^{-1}w\{\psi\in G_0\}$ over all triples $(\varphi,\psi,w)$ such that $\varphi$ and $\psi$ are step functions on $I$, $\psi$ is a transform of $\varphi$ with multipliers in $\cE$, $w$ is a weight on $I$ with $[w]_{A_1(I)}\le Q$, and
+\begin{equation}\label{eq:data}
+\av\varphi_I=x_1,\qquad\av\psi_I=x_2,\qquad\av{|\varphi|w}_I=x_3,\qquad\av w_I=x_4,\qquad\essinf_Iw=x_5 .
+\end{equation}
+This does not depend on $I$. For $G_0=[0,\infty)$ and $\cE=[-1,1]$ it is the Bellman function \cite[(3.1)]{NRVV18}.
+
+\begin{theorem}\label{thm:bellman}
+We have $\bB_{[-1,1]}(x)=\bB_{\{-1,1\}}(x)$ for all $x$ with \eqref{eq:domain}, for $G_0=[0,\infty)$ and for $G_0=\R\setminus(-1,1)$.
+\end{theorem}
+
+\subsection{What was known}
+\emph{Comparison of the two classes.} Every $\eps\in[-1,1]$ is a sum $\sum_{k\ge1}2^{-k}\eps_k$ with $\eps_k\in\{-1,1\}$. So every transform with multipliers in $[-1,1]$ is an average of transforms by signs, and in an estimate with a norm on the left side both classes have the same constant. But $L^{1,\infty}(w)$ carries only a quasi-norm. A lemma of Stein and Weiss \cite{SW} on sums in $L^{1,\infty}$ gives $C^*_{[-1,1]}(Q)\le4(1+\log2)\,C^*_\pm(Q)$; see \cite[Section~2.6]{NRVV18}, where this is written for the Lebesgue measure. The lemma holds for every measure, and it can also be applied to the positive parts of the functions $T^I_{\eps_k}\varphi$. This gives $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$. Here $4(1+\log2)<6.8$.
+
+\emph{No weight.} For $Q=1$ the weight is constant, and equality is known. All four constants are equal to $2$: the upper bound is contained in a theorem of Burkholder \cite[Theorem~1.3]{Bu84} on transforms by predictable sequences with values in $[-1,1]$, and the constant $2$ is best possible for signs, also for dyadic martingales and for one-sided level sets (\cite[Section~10]{Bu84}, \cite[Section~2]{NRVV18}). The Bellman functions of the two classes for one-sided level sets coincide by \cite[Section~2 and Corollary~2.7]{NRVV18}; see also Reznikov and Volberg \cite{RV}. These proofs use the explicit formula for the Bellman function, and the authors of \cite{NRVV18} stress that ``the fact of this coincidence is absolutely not evident''. For two-sided level sets and signs the exact function was found by \Osek{} \cite{Os14}. For $Q>1$ no formula is known to us.
+
+\emph{Size of the constants.} Lerner, Ombrosi and P\'erez \cite{LOP} proved an upper bound of the order $Q\log Q$ (see \cite[Theorem~1.2]{NRVV18}). \Osek{} \cite[Theorem~5.3]{Os17} proved such a bound for all multipliers in $[-1,1]$ with explicit Bellman functions. Lower bounds of the form $cQ(\log Q)^s$ were obtained with $s<1/5$ for signs and with $s=2/7$ for multipliers in $[-1,1]$ in \cite[Theorem~3.8 and Section~3.4]{NRVV15}, with $s=1/3$ for multipliers in $[-1,1]$ in \cite[Theorem~1.1]{NRVV18}, with $s=1$ for the multipliers $-1$ and $0$ in the unrefereed preprint \cite[Theorem~3.2]{IV}, and with $s=1$ for signs by \Osek{} \cite{Os21}. By Theorem~\ref{thm:const} every lower bound that is proved for multipliers in $[-1,1]$ holds for signs with the same constant.
+
+As far as we know, Theorems~\ref{thm:main}, \ref{thm:const} and~\ref{thm:bellman} are new for $Q>1$, and for $Q=1$ the coincidence of the Bellman functions had not been proved without a formula.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $x$ and $y$ be the values of the martingales generated by $\varphi$ and $\psi$. We use the coordinates
+\[
+p=\tfrac12(1-y-x),\qquad q=\tfrac12(1-y+x).
+\]
+A step with $\eps=\pm1$ changes only one of them; in this form these are the zigzag martingales of Burkholder \cite[Section~3]{Bu84}. A step with $|\eps|\le1$ is a step for which the increments of $p$ and $q$ do not have the same sign. We fix the finite tree of the averages of $w$, and we allow strategies with signs to make additional steps during which the average of the weight does not change. This leads to the rearranged weight $\tilde w$. Then we compare the smallest values of $\int|\varphi|w$ that are needed to bring a prescribed part of the weight into the level set.
+
+For $G=[1,\infty)$ the smallest cost is a homogeneous function of $(p,q)$ that is convex in $p$ and in $q$. It follows that it is subadditive in the half-planes $\{p>0\}$ and $\{q>0\}$. The midpoint of the end points $P_\pm$ of a step with $|\eps|\le1$ is a combination of the midpoints of two segments that are parallel to the axes and connect multiples of $P_+$ and $P_-$. So a step with $|\eps|<1$ can be replaced by steps with $\eps=\pm1$ that lead to rescaled copies of $P_\pm$, and the scaling factors have mean one.
+
+For $G=\R\setminus(-1,1)$ there is no homogeneity. Let $V$ be the negative of the smallest cost, roughly speaking. This function is concave in $p$ and in $q$. We show that no strictly concave quadratic polynomial touches $V$ from above, except at the two points with $\varphi=0$, $\psi=\pm1$. For smooth functions this means that the Hessian is not negative definite. The property passes from the two halves of an interval to the interval, and it is equivalent to a maximum principle with respect to affine functions. It implies that, for affine $\ell$, the maximum of $V-\ell$ over $p$ in an interval is a convex function of $q$, as long as the maximum is not attained at the ends of the interval. Suppose now that a step with $|\eps|<1$ is better than all steps with signs. We take the best such step and, if there are several, the one with the largest value of $q$ at $P_+$. Then we raise $P_+$, lower $P_-$ by the same amount, and choose the coordinates $p$ of both points in the best way. The gain is a convex function of the displacement with a maximum at $0$. So it is constant, and this contradicts the choice of the step.
+
+\subsection{What stays open}
+For a single weight $w$ on $I$ one can ask whether the best constants in \eqref{eq:weak} for this $w$ and for the two classes of multipliers are equal; the same question arises for \eqref{eq:weak2}. We do not know the answer. Proposition~\ref{prop:example} shows only that the replacement in Theorem~\ref{thm:main} is not always possible with $\tilde w=w$. The exact values of $C_\pm(Q)$ and $C^*_\pm(Q)$ for $Q>1$ are not known to us either.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\section{Positions, rearrangements and costs}\label{s:prep}
+
+In Sections~\ref{s:prep}--\ref{s:two} we prove Theorem~\ref{thm:main}. We treat both sets $G$ in parallel as long as possible.
+
+\subsection{Positions}
+We describe a pair $(x,y)\in\R^2$ by the point $P=(p,q)$ with
+\begin{equation}\label{eq:pq}
+p=\tfrac12(1-y-x),\quad q=\tfrac12(1-y+x);\qquad x=q-p,\quad y=1-p-q ,
+\end{equation}
+and we put $\xi(P)=q-p$. If the pair $(\av\varphi_J,\av\psi_J)$ corresponds to $P$, we say that $(\varphi,\psi)$ has the \emph{position} $P$ on $J$.
+
+Let $\varphi$ and $\psi$ be step functions on $I$, $J\in\cD(I)$, and let $P$, $P_+$, $P_-$ be their positions on $J$, $J_+$, $J_-$. Then $P=\frac12(P_++P_-)$. Let $\Delta x$, $\Delta y$, $\Delta p$, $\Delta q$ be the differences of the coordinates of $P_+$ and $P_-$. Since $(g,h_J)=\frac12|J|^{1/2}(\av g_{J_+}-\av g_{J_-})$, the relation $(\psi,h_J)=\eps(\varphi,h_J)$ means that $\Delta y=\eps\,\Delta x$. By \eqref{eq:pq}
+\[
+4\,\Delta p\,\Delta q=(\Delta y)^2-(\Delta x)^2 .
+\]
+So there is such an $\eps\in[-1,1]$ if and only if $\Delta p\,\Delta q\le0$, and there is such an $\eps\in\{-1,1\}$ if and only if $\Delta p\,\Delta q=0$. We call a pair $(P_+,P_-)$ of points of $\R^2$ \emph{admissible} if $\Delta p\,\Delta q\le0$, and \emph{axis-parallel} if $\Delta p\,\Delta q=0$. For admissible pairs
+\begin{equation}\label{eq:length}
+|\Delta p|+|\Delta q|=|\Delta q-\Delta p|=|\xi(P_+)-\xi(P_-)|\le|\xi(P_+)|+|\xi(P_-)| .
+\end{equation}
+
+\subsection{The regions}
+Since $\min(p,q)=\frac12(1-y-|x|)$ and $\max(p,q)=\frac12(1-y+|x|)$, we have
+\[
+\{|x|+y<1\}=(0,\infty)^2,\qquad\{|x|+|y|<1\}=(0,1)^2 .
+\]
+We put $S=(0,\infty)^2$ if $G=[1,\infty)$, $S=(0,1)^2$ if $G=\R\setminus(-1,1)$, and $R=\R^2\setminus S$. If $y\in G$, then $P\in R$.
+
+\subsection{Rearrangements of the weight}
+Let $w>0$ be a step function on $I$ that is constant on the intervals $J\in\cD(I)$ of length $2^{-N}|I|$. We call these intervals \emph{leaves}, and the intervals $J\in\cD(I)$ with $|J|\ge2^{-N}|I|$ \emph{nodes}. For a node $J$ let
+\[
+w_J=\av w_J,\qquad m_J=\min_Jw .
+\]
+If $J$ is not a leaf, then $m_J=\min(m_{J_+},m_{J_-})$.
+
+For functions $a,b$ on $[0,1)$ let $a*b$ be the function on $[0,1)$ with $(a*b)(t)=a(2t)$ for $t<\frac12$ and $(a*b)(t)=b(2t-1)$ for $t\ge\frac12$. We define sets $\cC_J$ of step functions on $[0,1)$ whose values are leaves contained in $J$. They are the smallest sets with the following properties.
+\begin{enumerate}
+\item[(L)] If $J$ is a leaf, then $\cC_J$ contains the constant function with the value $J$.
+\item[(S)] If $J$ is not a leaf, $\nu_1\in\cC_{J_-}$ and $\nu_2\in\cC_{J_+}$, then $\nu_1*\nu_2\in\cC_J$.
+\item[(W)] If $\nu_1,\nu_2\in\cC_J$, then $\nu_1*\nu_2\in\cC_J$.
+\end{enumerate}
+Every $\nu\in\cC_J$ defines a weight $w_\nu$ on $[0,1)$ by $w_\nu(t)=w_{\nu(t)}$. Rule (S) splits $J$ into its halves; rule (W) is a step in which the weight waits. By induction $\cC_J\ne\emptyset$. For $\nu\in\cC_J$ and $L\in\cD([0,1))$ let $\nu^L\colon[0,1)\to\{\text{leaves}\}$ be the restriction $\nu|_L$ transported to $[0,1)$ by the increasing affine map of $[0,1)$ onto $L$.
+
+\begin{lemma}\label{lem:copies}
+Let $J$ be a node and $\nu\in\cC_J$.
+\begin{enumerate}
+\item[(i)] $|\{\nu=n\}|=|n|/|J|$ for every leaf $n\subset J$.
+\item[(ii)] For every $L\in\cD([0,1))$ there is a node $J'\subset J$ with $\nu^L\in\cC_{J'}$; for $L=[0,1)$ we have $J'=J$.
+\item[(iii)] For every node $J'\subset J$ there is $L\in\cD([0,1))$ with $\nu^L\in\cC_{J'}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use induction on the number of steps in the construction of $\nu$. If $\nu$ is constant and $J$ is a leaf, everything is clear. Let $\nu=\nu_1*\nu_2$ by (S) or (W). Then $|\{\nu=n\}|=\frac12|\{\nu_1=n\}|+\frac12|\{\nu_2=n\}|$. In the case (S) the leaf $n$ is contained in one of the halves of $J$, and this is $\frac12|n|/|J_\pm|=|n|/|J|$. In the case (W) it is clear. If $L\ne[0,1)$, then $\nu^L=\nu_i^{L'}$ for some $i\in\{1,2\}$ and $L'\in\cD([0,1))$, and (ii) follows. For $J'=J$ take $L=[0,1)$ in (iii). If $J'\ne J$, then $J$ is not a leaf. In the case (S) the node $J'$ is contained in one of the halves of $J$, and we apply the induction hypothesis to the corresponding $\nu_i$. In the case (W) we apply it to $\nu_1$.
+\end{proof}
+
+By (i), $w_\nu$ has the same distribution on $[0,1)$ as $w$ has on $J$, with respect to normalized Lebesgue measure. In particular, for $\nu\in\cC_J$,
+\begin{equation}\label{eq:wnu}
+\int_0^1w_\nu=w_J,\qquad\min w_\nu=m_J .
+\end{equation}
+Let $\nu\in\cC_I$, and let $\tilde w$ be the weight $w_\nu$ transported from $[0,1)$ to $I$ by an affine map. By (i)--(iii), $\tilde w$ satisfies (a) of Theorem~\ref{thm:main}; note that $w$ is constant on the intervals $J'\in\cD(I)$ that are not nodes.
+
+\subsection{Strategies and costs}
+In the rest of this section and in Sections~\ref{s:one} and~\ref{s:two} we fix, besides $w$, a set $T$ of leaves. A \emph{strategy} at the node $J$ with the start $P$ is a triple $(\nu,\tilde\varphi,\tilde\psi)$, where $\nu\in\cC_J$ and $\tilde\varphi$, $\tilde\psi$ are step functions on $[0,1)$ with the position $P$ on $[0,1)$ such that $\tilde\psi$ is a transform of $\tilde\varphi$ with multipliers in $\{-1,1\}$. Its \emph{cost} is $\int_0^1|\tilde\varphi|w_\nu$. Its \emph{defect} is the measure of the set
+\[
+\{t\in[0,1):\ \nu(t)\in T,\ \tilde\psi(t)\notin G\} .
+\]
+For $0<\eta\le1$ let $g^\eta_J(P)$ be the infimum of the costs of all strategies at $J$ with the start $P$ and defect at most $\eta$, and let
+\[
+g_J(P)=\lim_{\eta\to0}g^\eta_J(P)=\sup_{0<\eta\le1}g^\eta_J(P)\in[0,\infty].
+\]
+
+Let $(P_+,P_-)$ be an axis-parallel pair with the midpoint $P$. Let $(\nu_-,\varphi_-,\psi_-)$ and $(\nu_+,\varphi_+,\psi_+)$ be strategies with the starts $P_-$ and $P_+$, either at the nodes $J_-$ and $J_+$, where $J$ is not a leaf, or both at $J$. By (S), (W) and the description of steps in terms of positions,
+\begin{equation}\label{eq:concat}
+(\nu_-*\nu_+,\ \varphi_-*\varphi_+,\ \psi_-*\psi_+)\ \text{ is a strategy at $J$ with the start $P$,}
+\end{equation}
+and its cost and its defect are the arithmetic means of those of the two strategies.
+
+\begin{lemma}\label{lem:cost}
+Let $J$ be a node and $P\in\R^2$.
+\begin{enumerate}
+\item[(a)] $g^1_J(P)=m_J|\xi(P)|\le g_J(P)$, and $g_J(P)=m_J|\xi(P)|$ if $P\in R$ or if no leaf in $J$ belongs to $T$.
+\item[(b)] If $J$ is not a leaf and $(P_+,P_-)$ is an axis-parallel pair with the midpoint $P$, then $g_J(P)\le\frac12\bigl(g_{J_+}(P_+)+g_{J_-}(P_-)\bigr)$.
+\item[(c)] If $(P_+,P_-)$ is an axis-parallel pair with the midpoint $P$, then $g_J(P)\le\frac12\bigl(g_J(P_+)+g_J(P_-)\bigr)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $P$ correspond to $(x,y)$, so $\xi(P)=x$. The cost of a strategy at $J$ with the start $P$ is at least $m_J\int|\tilde\varphi|\ge m_J|x|$. Hence $g_J(P)\ge g_J^1(P)\ge m_J|x|$. Let $0<\eta\le1$. Choose a leaf $n\subset J$ with $w_n=m_J$, a function $\nu\in\cC_J$, and an interval $L\in\cD([0,1))$ with $|L|\le\eta$ on which $\nu=n$. For $\sigma\in\{-1,1\}$ let
+\[
+\tilde\varphi=x|L|^{-1}\one_L,\qquad\tilde\psi=y+\sigma(\tilde\varphi-x).
+\]
+This is a strategy at $J$ with the start $P$ and the cost $m_J|x|$. So $g^1_J(P)=m_J|x|$. If no leaf in $J$ belongs to $T$, the defect is $0$ and $g_J(P)=m_J|x|$. On $[0,1)\setminus L$ we have $\tilde\psi=y-\sigma x$, and by the choice of $\sigma$ this can be made equal to $y+|x|$ or to $y-|x|$. If $P\in R$, then $y+|x|\ge1$ or, in the case $G=\R\setminus(-1,1)$, $y-|x|\le-1$. So for a suitable $\sigma$ the defect is at most $|L|\le\eta$, and $g_J^\eta(P)\le m_J|x|$. This proves (a). Parts (b) and (c) follow from \eqref{eq:concat}.
+\end{proof}
+
+\subsection{Reduction to inequalities for steps}
+
+\begin{proposition}\label{prop:reduction}
+Let $w$, $\varphi$, $\psi$ be as in Theorem~\ref{thm:main}. Let $N$ be so large that $w$, $\varphi$ and $\psi$ are constant on the leaves, and let $T$ be the set of all leaves on which $\psi\in G$. Suppose that there are functions $f_J\colon\R^2\to\R$, $J$ a node, with the following properties.
+\begin{enumerate}
+\item[(i)] $g_J\le f_J$, and $f_J(P)=m_J|\xi(P)|$ if $P\in R$ or if no leaf in $J$ belongs to $T$.
+\item[(ii)] If $J$ is not a leaf and $(P_+,P_-)$ is an admissible pair with the midpoint $P$, then $f_J(P)\le\frac12\bigl(f_{J_+}(P_+)+f_{J_-}(P_-)\bigr)$.
+\end{enumerate}
+Then the conclusion of Theorem~\ref{thm:main} holds for $w$, $\varphi$, $\psi$ and every $\delta>0$.
+\end{proposition}
+
+\begin{proof}
+Let $P_J$ be the position of $(\varphi,\psi)$ on the node $J$. If $J$ is not a leaf, then $(P_{J_+},P_{J_-})$ is an admissible pair with the midpoint $P_J$. By (ii) and induction
+\[
+f_I(P_I)\le2^{-N}\sum_nf_n(P_n),
+\]
+where $n$ runs through the leaves. If $n\in T$, then $\psi\in G$ on $n$, so $P_n\in R$. If $n\notin T$, then no leaf in $n$ belongs to $T$. In both cases $f_n(P_n)=w_n|\xi(P_n)|$ by (i), and $\xi(P_n)$ is the value of $\varphi$ on $n$. Hence
+\[
+g_I(P_I)\le f_I(P_I)\le\av{|\varphi|w}_I .
+\]
+Let $\eta>0$. By the definition of $g_I$ there is a strategy $(\nu,\tilde\varphi,\tilde\psi)$ at $I$ with the start $P_I$, with cost at most $\av{|\varphi|w}_I+\eta$ and defect at most $\eta$. We transport $w_\nu$, $\tilde\varphi$ and $\tilde\psi$ to $I$ by an affine map and keep the notation $\tilde\varphi$, $\tilde\psi$; let $\tilde w$ be the weight obtained from $w_\nu$. Then (a) holds, the means of $\tilde\varphi$, $\tilde\psi$ are those of $\varphi$, $\psi$, and $\int_I|\tilde\varphi|\tilde w\le\int_I|\varphi|w+\eta|I|$. By Lemma~\ref{lem:copies}(i) the set where $\nu\in T$ has the $\tilde w$-measure $\sum_{n\in T}w_n|n|=w\{\psi\in G\}$. The part of it where $\tilde\psi\notin G$ has $\tilde w$-measure at most $\eta|I|\max w$. If $\eta|I|(1+\max w)\le\delta$, we obtain (b) and (c).
+\end{proof}
+
+\subsection{Midpoint convex functions}
+We shall use the theorem of Bernstein and Doetsch \cite{BD}: if $f\colon\R\to\R$ is locally bounded and $f(\frac{s+t}2)\le\frac12(f(s)+f(t))$ for all $s,t$, then $f$ is convex. We apply it on lines parallel to the axes; there the hypothesis is provided by Lemma~\ref{lem:cost}(c).
+
+\section{One-sided level sets}\label{s:one}
+
+In this section $G=[1,\infty)$ and $S=(0,\infty)^2$. The set $R$ consists of the points that have a coordinate $\le0$.
+
+\begin{lemma}\label{lem:onesided}
+Let $J$ be a node.
+\begin{enumerate}
+\item[(a)] $g_J(tP)=t\,g_J(P)$ for $t>0$.
+\item[(b)] $g_J(P)\le m_J(p+q)$ for $P=(p,q)$ with $p,q\ge0$. In particular $g_J$ is locally bounded.
+\item[(c)] $g_J(P+P')\le g_J(P)+g_J(P')$ if $P$ and $P'$ both lie in $\{q>0\}$ or both in $\{p>0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) If $(\nu,\tilde\varphi,\tilde\psi)$ is a strategy with the start $P$, then $(\nu,t\tilde\varphi,1-t(1-\tilde\psi))$ is a strategy with the start $tP$. The cost is multiplied by $t$, and the defect does not change, because $\tilde\psi\ge1$ if and only if $1-t(1-\tilde\psi)\ge1$.
+
+(b) If $pq=0$, this is Lemma~\ref{lem:cost}(a). Let $p,q>0$ and $k\ge1$. For $i=0,\dots,k-1$ the points $(0,q)$ and $(2^{i+1}p,q)$ form an axis-parallel pair with the midpoint $(2^ip,q)$. We apply \eqref{eq:concat} $k$ times and obtain a strategy at $J$ with the start $P$ that is composed of strategies with the start $(0,q)$, of total weight $1-2^{-k}$, and of one strategy with the start $(2^kp,q)$, of weight $2^{-k}$. By Lemma~\ref{lem:cost}(a), for every $\eta>0$ there are strategies with the start $(0,q)\in R$, cost at most $m_Jq+\eta$ and defect at most $\eta$, and there is one with the start $(2^kp,q)$ and cost at most $m_J|q-2^kp|+\eta$, whose defect is at most $1$. The composed strategy has a defect of at most $\eta+2^{-k}$, and its cost is at most
+\[
+m_Jq+2^{-k}m_J|q-2^kp|+\eta\le m_J(p+q)+2^{-k}m_Jq+\eta .
+\]
+Let $k\to\infty$ and $\eta\to0$. By Lemma~\ref{lem:cost}(a) and this bound, $g_J$ is locally bounded.
+
+(c) By Lemma~\ref{lem:cost}(c) and the theorem of Bernstein and Doetsch the function $k(r)=g_J(r,1)$ is convex on $\R$. By (a), $g_J(p,q)=q\,k(p/q)$ for $q>0$. So for $q,q'>0$
+\[
+g_J(P+P')=(q+q')\,k\Bigl(\frac{q}{q+q'}\cdot\frac pq+\frac{q'}{q+q'}\cdot\frac{p'}{q'}\Bigr)\le q\,k\Bigl(\frac pq\Bigr)+q'\,k\Bigl(\frac{p'}{q'}\Bigr)=g_J(P)+g_J(P').
+\]
+The case $p,p'>0$ is the same, with the function $r\mapsto g_J(1,r)$.
+\end{proof}
+
+\begin{lemma}\label{lem:key}
+Let $J$ be a node that is not a leaf, and let $(P_+,P_-)$ be an admissible pair with the midpoint $P$. Then
+\[
+g_J(P)\le\tfrac12\bigl(g_{J_+}(P_+)+g_{J_-}(P_-)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $P=(p,q)$ and $P_\pm=(p_\pm,q_\pm)$. The roles of $J_+$ and $J_-$ in the assertion can be exchanged. So we may assume that $p_+\le p_-$ and $q_+\ge q_-$. By Lemma~\ref{lem:cost}(a) and since $m_J\le m_{J_\pm}$,
+\begin{equation}\label{eq:outside}
+g_J(P_\pm)=m_J|\xi(P_\pm)|\le g_{J_\pm}(P_\pm)\qquad\text{if }P_\pm\in R .
+\end{equation}
+
+\emph{Case 1: $P_+,P_-\in S$.} All four coordinates are positive. If $P_+=P_-$, the assertion is Lemma~\ref{lem:cost}(b). Let $P_+\ne P_-$. We put
+\[
+A=\frac12\Bigl(\frac{P_+}{q_+}+\frac{P_-}{q_-}\Bigr),\qquad B=\frac12\Bigl(\frac{P_+}{p_+}+\frac{P_-}{p_-}\Bigr),\qquad D=\frac1{q_-p_+}-\frac1{q_+p_-},
+\]
+\[
+\alpha=\frac1D\Bigl(\frac1{p_+}-\frac1{p_-}\Bigr)\ge0,\qquad\beta=\frac1D\Bigl(\frac1{q_-}-\frac1{q_+}\Bigr)\ge0 .
+\]
+Here $D>0$, since $1/q_-\ge1/q_+$, $1/p_+\ge1/p_-$ and at least one of these inequalities is strict. A direct computation gives
+\begin{equation}\label{eq:alphabeta}
+\frac\alpha{q_+}+\frac\beta{p_+}=1,\qquad\frac\alpha{q_-}+\frac\beta{p_-}=1,\qquad\text{hence}\qquad\alpha A+\beta B=\tfrac12(P_++P_-)=P .
+\end{equation}
+The points $P_\pm/q_\pm$ have the second coordinate $1$, and the points $P_\pm/p_\pm$ have the first coordinate $1$. So $A$ and $B$ are midpoints of axis-parallel pairs. By Lemma~\ref{lem:onesided}(c), (a), Lemma~\ref{lem:cost}(b) and \eqref{eq:alphabeta},
+\begin{align*}
+g_J(P)&\le\alpha\,g_J(A)+\beta\,g_J(B)\\
+&\le\frac12\Bigl(\frac\alpha{q_+}+\frac\beta{p_+}\Bigr)g_{J_+}(P_+)+\frac12\Bigl(\frac\alpha{q_-}+\frac\beta{p_-}\Bigr)g_{J_-}(P_-)=\frac12\bigl(g_{J_+}(P_+)+g_{J_-}(P_-)\bigr).
+\end{align*}
+
+\emph{Case 2: exactly one of $P_+$, $P_-$ lies in $R$.} Let first $P_+\in R$ and $P_-\in S$. Then $q_+\ge q_->0$, so $p_+\le0$. With $A$ as in Case~1 we have
+\[
+P=q_-A+\frac12\Bigl(1-\frac{q_-}{q_+}\Bigr)P_+,\qquad 1-\frac{q_-}{q_+}\ge0,
+\]
+and $A$, $P_+$ lie in $\{q>0\}$. By Lemma~\ref{lem:onesided}(c), (a), Lemma~\ref{lem:cost}(b) and \eqref{eq:outside},
+\[
+g_J(P)\le\frac{q_-}2\Bigl(\frac{g_{J_+}(P_+)}{q_+}+\frac{g_{J_-}(P_-)}{q_-}\Bigr)+\frac12\Bigl(1-\frac{q_-}{q_+}\Bigr)g_{J_+}(P_+)=\frac12\bigl(g_{J_+}(P_+)+g_{J_-}(P_-)\bigr).
+\]
+If $P_-\in R$ and $P_+\in S$, then $p_-\ge p_+>0$, so $q_-\le0$, and the same argument applies to $P=p_+B+\frac12(1-p_+/p_-)P_-$ in $\{p>0\}$.
+
+\emph{Case 3: $P_+,P_-\in R$.} By \eqref{eq:outside} it is enough to show that $g_J(P)\le\frac12m_J(|\xi(P_+)|+|\xi(P_-)|)$. If $P\in R$, this follows from $g_J(P)=m_J|\xi(P)|$. Let $P\in S$. Then $p,q>0$ gives $p_->0$ and $q_+>0$. Since $P_+,P_-\in R$, we get $p_+\le0$ and $q_-\le0$. By Lemma~\ref{lem:onesided}(b)
+\[
+g_J(P)\le m_J(p+q)\le\tfrac12m_J(p_-+q_+)\le\tfrac12m_J\bigl((p_--q_-)+(q_+-p_+)\bigr)=\tfrac12m_J\bigl(|\xi(P_-)|+|\xi(P_+)|\bigr).\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $G=[1,\infty)$]
+The functions $f_J=g_J$ are finite by Lemma~\ref{lem:onesided}(b) and Lemma~\ref{lem:cost}(a). They satisfy (i) of Proposition~\ref{prop:reduction} by Lemma~\ref{lem:cost}(a), and (ii) by Lemma~\ref{lem:key}.
+\end{proof}
+
+\section{Two-sided level sets}\label{s:two}
+
+In this section $G=\R\setminus(-1,1)$, $S=(0,1)^2$ and $R=\R^2\setminus S$. We put
+\[
+O=(0,0),\qquad O'=(1,1).
+\]
+These points correspond to $(x,y)=(0,1)$ and $(0,-1)$. All sets and functions below are defined symmetrically with respect to the exchange of $p$ and $q$.
+
+\subsection{The functions \texorpdfstring{$V_J$}{V\_J}}
+A function on $\R^2$ is called \emph{biconcave} if it is concave in $p$ for every fixed $q$ and concave in $q$ for every fixed $p$. A function that is concave on every line parallel to an axis in a neighbourhood of each point of the line is biconcave. A locally bounded biconcave function is continuous, because its difference quotients in $p$ and in $q$ are bounded on bounded sets.
+
+A node is called \emph{active} if it contains a leaf that belongs to $T$. We define continuous functions $V_J\colon\R^2\to\R$ by induction from the leaves to $I$. If $J$ is not active, let
+\[
+V_J=-m_J|\xi| .
+\]
+If $J$ is active, let $\cG_J$ be the set of all biconcave functions $f\colon\R^2\to\R$ such that $f\ge-m_J|\xi|$ on $R$ and, if $J$ is not a leaf,
+\begin{equation}\label{eq:split}
+f(P)\ge\tfrac12\bigl(V_{J_+}(P_+)+V_{J_-}(P_-)\bigr)\quad\text{for all axis-parallel pairs $(P_+,P_-)$ with the midpoint $P$, $P\in\R^2$,}
+\end{equation}
+and let $V_J(P)=\inf\{f(P):f\in\cG_J\}$. If $J$ is not a leaf, let $W_J(P)$ be the supremum of the right side of \eqref{eq:split} over all axis-parallel pairs with the midpoint $P$.
+
+\begin{lemma}\label{lem:VJ}
+For every node $J$ the following holds.
+\begin{enumerate}
+\item[(i)] $V_J$ is biconcave and continuous. We have $V_J\le-m_J|\xi|$ on $\R^2$, $V_J=-m_J|\xi|$ on $R$ and $V_J\ge-m_J$ on $S$. If $J$ is active, then $V_J\in\cG_J$.
+\item[(ii)] If $J$ is not a leaf, then for every $P$ the supremum $W_J(P)$ is attained, $W_J$ is continuous, and $W_J\le V_J$.
+\item[(iii)] $g_J\le-V_J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use induction from the leaves. Suppose that $J$ is a leaf, or that the lemma holds for $J_+$ and $J_-$.
+
+If $J$ is not a leaf, then for every pair $(P_+,P_-)$ with the midpoint $P$, by (i) for $J_\pm$ and $m_J\le m_{J_\pm}$,
+\begin{equation}\label{eq:Vsum}
+\tfrac12\bigl(V_{J_+}(P_+)+V_{J_-}(P_-)\bigr)\le-\tfrac12m_J\bigl(|\xi(P_+)|+|\xi(P_-)|\bigr)\le-m_J|\xi(P)| .
+\end{equation}
+For axis-parallel pairs the middle term is at most $-\frac12m_J|P_+-P_-|$ by \eqref{eq:length}. On the other hand $W_J(P)\ge\frac12(V_{J_+}(P)+V_{J_-}(P))$. So for $P$ in a bounded set only the pairs with $|P_+-P_-|\le\varrho$ matter, for some $\varrho$. It follows that the supremum is attained and that $W_J$ is continuous.
+
+Let $J$ be not active. Then (i) is clear, since $|\xi|<1$ on $S$; $W_J\le V_J$ holds by \eqref{eq:Vsum}, and $g_J=m_J|\xi|$ by Lemma~\ref{lem:cost}(a).
+
+Let $J$ be active. The function $-m_J|\xi|$ is biconcave, and by \eqref{eq:Vsum} it belongs to $\cG_J$. If $f\in\cG_J$ and $(p,q)\in S$, then $(0,q),(1,q)\in R$ and
+\[
+f(p,q)\ge(1-p)f(0,q)+pf(1,q)\ge-m_J\bigl((1-p)q+p(1-q)\bigr)\ge-m_J .
+\]
+So $V_J$ is finite and locally bounded, $-m_J\le V_J$ on $S$, and $-m_J|\xi|\le V_J\le-m_J|\xi|$ on $R$. An infimum of biconcave functions is biconcave if it is finite. Hence $V_J\in\cG_J$, $V_J$ is continuous, and $W_J\le V_J$ if $J$ is not a leaf. This proves (i) and (ii).
+
+For (iii) we show that $-g_J\in\cG_J$. By Lemma~\ref{lem:cost}(a), $-g_J=-m_J|\xi|$ on $R$. Let $P=(p,q)\in S$ and $d=\max(p,1-p)$. The points $(p\pm d,q)$ lie in $R$, so by Lemma~\ref{lem:cost}(c), (a)
+\[
+0\le g_J(P)\le\tfrac12m_J\bigl(|q-p-d|+|q-p+d|\bigr)=m_J\max(|q-p|,d)\le m_J .
+\]
+Thus $g_J$ is finite and locally bounded, and $-g_J$ is biconcave by Lemma~\ref{lem:cost}(c) and the theorem of Bernstein and Doetsch. If $J$ is not a leaf and $(P_+,P_-)$ is an axis-parallel pair with the midpoint $P$, then $-g_J(P)\ge-\frac12(g_{J_+}(P_+)+g_{J_-}(P_-))\ge\frac12(V_{J_+}(P_+)+V_{J_-}(P_-))$ by Lemma~\ref{lem:cost}(b) and (iii) for $J_\pm$. So $-g_J\in\cG_J$, and $V_J\le-g_J$.
+\end{proof}
+
+\subsection{A maximum principle}
+
+\begin{definition}
+Let $f\colon\R^2\to\R$ be continuous and $Z\in\R^2$. We say that $f$ is \emph{strictly touched from above} at $Z$ if there are an affine function $\ell$ and numbers $\epsilon,r>0$ such that
+\begin{equation}\label{eq:touch}
+f(Z)=\ell(Z)\qquad\text{and}\qquad f(P)\le\ell(P)-\epsilon|P-Z|^2\quad\text{for }|P-Z|\le r .
+\end{equation}
+If this is not the case, we say that $f$ has \emph{property} (M) at $Z$.
+\end{definition}
+
+Property (M) does not change if an affine function is added to $f$. If $f$ is affine on a segment and $Z$ is an interior point of the segment, then $f$ has property (M) at $Z$: otherwise $f-\ell$ would be an affine function on the segment that vanishes at $Z$ and is negative at all other points close to $Z$. Continuous functions with property (M) at all points are called subaffine by Harvey and Lawson \cite{HL}; the next lemma is their maximum principle.
+
+\begin{lemma}\label{lem:maxpr}
+Let $K\subset\R^2$ be compact, and let $f$ have property (M) at all interior points of $K$. If $\ell_0$ is affine and $f\le\ell_0$ on $\partial K$, then $f\le\ell_0$ on $K$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\mu=\max_K(f-\ell_0)>0$. Choose $\epsilon>0$ with $\epsilon\max_{P\in K}|P|^2<\mu$. The function $F(P)=f(P)-\ell_0(P)+\epsilon|P|^2$ satisfies $\max_KF\ge\mu$ and $F<\mu$ on $\partial K$. So it attains its maximum over $K$ at an interior point $Z$ of $K$. Since $|P|^2-|Z|^2=|P-Z|^2+2Z\cdot(P-Z)$, the inequality $F(P)\le F(Z)$ means that $f(P)\le\ell(P)-\epsilon|P-Z|^2$ with the affine function $\ell(P)=f(Z)+\ell_0(P)-\ell_0(Z)-2\epsilon Z\cdot(P-Z)$. So $f$ is strictly touched from above at $Z$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:convex}
+Let $a<b$, $\kappa>0$, and let $f$ have property (M) at all points of $[a,b]\times[q_0-\kappa,q_0+\kappa]$. Suppose that $f(a,q_0)$ and $f(b,q_0)$ are smaller than $\max_{a\le p\le b}f(p,q_0)$. Then there is $\sigma\in(0,\kappa]$ such that
+\[
+k(q)=\max_{a\le p\le b}f(p,q)
+\]
+is a convex function on $[q_0-\sigma,q_0+\sigma]$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu=k(q_0)$. The function $k$ is continuous. So there are $\theta>0$ and $\sigma\in(0,\kappa]$ such that $f(a,q),f(b,q)<\mu-2\theta$ and $k(q)>\mu-\theta$ for $|q-q_0|\le\sigma$. Let $q_1<q_2$ be two points of $[q_0-\sigma,q_0+\sigma]$, and let $\ell_0$ be the affine function of $q$ with $\ell_0(q_i)=k(q_i)$ for $i=1,2$. Then $\ell_0>\mu-\theta$ on $[q_1,q_2]$. So $f\le\ell_0$ on the boundary of $K=[a,b]\times[q_1,q_2]$, and by Lemma~\ref{lem:maxpr} $f\le\ell_0$ on $K$. Hence $k\le\ell_0$ on $[q_1,q_2]$.
+\end{proof}
+
+\begin{proposition}\label{prop:M}
+For every node $J$ the function $V_J$ has property (M) at every point of $\R^2\setminus\{O,O'\}$.
+\end{proposition}
+
+\begin{proof}
+We use induction from the leaves. If $J$ is not active, then $V_J=-m_J|\xi|$ is constant on the lines parallel to the vector $(1,1)$, and (M) holds at all points.
+
+Let $J$ be active, and let first $Z\in R\setminus\{O,O'\}$. If $\xi(Z)=0$, then $Z=(z,z)$ with $z<0$ or $z>1$, and $V_J=0$ on a segment of the diagonal around $Z$. If $\xi(Z)\ne0$, then one of the two lines through $Z$ that are parallel to the axes is contained in $R$, because one of the coordinates of $Z$ is not in $(0,1)$. Near $Z$ the function $V_J=-m_J|\xi|$ is affine on this line. So $V_J$ has property (M) at $Z$ in both cases.
+
+Let now $Z\in S$. Suppose that \eqref{eq:touch} holds for $f=V_J$, with $r$ so small that the ball $\{|P-Z|\le r\}$ is contained in $S$.
+
+\emph{Case 1: $J$ is a leaf, or $V_J(Z)>W_J(Z)$.} If $J$ is not a leaf, we make $r$ smaller such that $V_J-W_J\ge\eta_0>0$ on the ball. Let $0<\eta<\epsilon r^2/4$, and $\eta\le\eta_0$ if $J$ is not a leaf. Put
+\[
+f(P)=\min\bigl(V_J(P),\ell(P)-\eta\bigr)\ \text{ if }|P-Z|\le r,\qquad f(P)=V_J(P)\ \text{ otherwise}.
+\]
+For $r/2\le|P-Z|\le r$ we have $V_J(P)\le\ell(P)-\epsilon r^2/4<\ell(P)-\eta$, so $f=V_J$ there. Hence near every point $f$ is equal to $V_J$ or to the minimum of $V_J$ and an affine function, and $f$ is biconcave. On $R$ we have $f=V_J$. If $J$ is not a leaf, then $\ell-\eta\ge V_J-\eta\ge W_J$ on the ball, so $f\ge W_J$. Thus $f\in\cG_J$ and $f\ge V_J$. But $f(Z)=\ell(Z)-\eta<V_J(Z)$, a contradiction.
+
+\emph{Case 2: $J$ is not a leaf and $V_J(Z)=W_J(Z)$.} The supremum $W_J(Z)$ is attained at an axis-parallel pair. Exchanging $p$ and $q$ if necessary, we may assume that this pair is $(a_+,q_0)$, $(a_-,q_0)$, where $Z=(p_0,q_0)$ and $p_0=\frac12(a_++a_-)$. Put $u=V_J-\ell$ and $u_\pm=V_{J_\pm}-\ell$. For all real $p_+$, $p_-$, $q$ and $P=(\frac12(p_++p_-),q)$ we have $V_J(P)\ge\frac12(V_{J_+}(p_+,q)+V_{J_-}(p_-,q))$. As $\ell$ is affine, \eqref{eq:touch} gives
+\begin{equation}\label{eq:usum}
+\tfrac12\bigl(u_+(p_+,q)+u_-(p_-,q)\bigr)\le u(P)\le-\epsilon|P-Z|^2\qquad\text{if }|P-Z|\le r ,
+\end{equation}
+and all terms are $0$ if $q=q_0$ and $p_\pm=a_\pm$.
+
+The function $E(p_+,p_-)=u_+(p_+,q_0)+u_-(p_-,q_0)$ is concave on $\R^2$. By \eqref{eq:usum} it has a local maximum at $(a_+,a_-)$, so this is a global maximum. Hence $u_+(\cdot,q_0)$ and $u_-(\cdot,q_0)$ attain their maxima $\mu_+$ and $\mu_-$ over $\R$ at $a_+$ and $a_-$, and $\mu_++\mu_-=0$. The maximum points are unique: if $u_+(p,q_0)=\mu_+$ for some $p\ne a_+$, then $u_+(\cdot,q_0)=\mu_+$ on the segment between $a_+$ and $p$, so that $E(p_+,a_-)=0$ for some $p_+\ne a_+$ arbitrarily close to $a_+$; this contradicts \eqref{eq:usum}. The same holds for $u_-$.
+
+Since $0<q_0<1$, we can choose $\kappa\in(0,r/2]$ with $0<q_0-\kappa<q_0+\kappa<1$. The rectangles $[a_\pm-\kappa,a_\pm+\kappa]\times[q_0-\kappa,q_0+\kappa]$ do not contain $O$ and $O'$. By the induction hypothesis $u_+$ and $u_-$ have property (M) at all points of these rectangles. By Lemma~\ref{lem:convex} there is $\sigma\in(0,\kappa]$ such that the functions
+\[
+k_\pm(q)=\max\{u_\pm(p,q):|p-a_\pm|\le\kappa\}
+\]
+are convex on $[q_0-\sigma,q_0+\sigma]$. We have $k_+(q_0)+k_-(q_0)=\mu_++\mu_-=0$. Let $0<|q-q_0|\le\sigma$, and let $p_\pm$ be maximum points in the definition of $k_\pm(q)$. The point $P=(\frac12(p_++p_-),q)$ satisfies $|P-Z|\le\sqrt2\,\kappa<r$, so \eqref{eq:usum} gives $k_+(q)+k_-(q)\le-2\epsilon(q-q_0)^2<0$. Thus the convex function $k_++k_-$ has a strict local maximum at $q_0$, a contradiction.
+\end{proof}
+
+\subsection{Steps with multipliers in \texorpdfstring{$[-1,1]$}{[-1,1]}}
+
+\begin{proposition}\label{prop:cone}
+Let $J$ be a node that is not a leaf, and let $(P_+,P_-)$ be an admissible pair with the midpoint $P$. Then
+\[
+V_J(P)\ge\tfrac12\bigl(V_{J_+}(P_+)+V_{J_-}(P_-)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\cK\subset\R^2\times\R^2$ be the closed set of all admissible pairs $(P_+,P_-)$, $P_\pm=(p_\pm,q_\pm)$, and let
+\[
+F(P_+,P_-)=\tfrac12\bigl(V_{J_+}(P_+)+V_{J_-}(P_-)\bigr)-V_J\bigl(\tfrac12(P_++P_-)\bigr).
+\]
+Suppose that $F>0$ at some point of $\cK$.
+
+\emph{The best pairs.} If $J$ is not active or $P=\frac12(P_++P_-)\in R$, then $V_J(P)=-m_J|\xi(P)|$ and $F(P_+,P_-)\le0$ by \eqref{eq:Vsum}. So $J$ is active. If the pair is axis-parallel, then $F\le0$, because $W_J\le V_J$. If $(P_+,P_-)\in\cK$ and $P\in S$, then $V_J(P)\ge-m_J$, and by \eqref{eq:Vsum} and \eqref{eq:length}
+\[
+F(P_+,P_-)\le m_J-\tfrac12m_J\bigl(|p_+-p_-|+|q_+-q_-|\bigr).
+\]
+Therefore $D=\sup_\cK F>0$ is attained, and the set $\cN=\{(P_+,P_-)\in\cK:F(P_+,P_-)=D\}$ is compact. For $(P_+,P_-)\in\cN$ we have
+\begin{equation}\label{eq:N}
+P\in S,\qquad(p_+-p_-)(q_+-q_-)<0,\qquad P_+,P_-\notin\{O,O'\}.
+\end{equation}
+Only the last assertion has to be proved. Let $P=(p,q)\in S$. If $P_+=O$, then $P_+-P_-=-2P$, and $(p_+-p_-)(q_+-q_-)=4pq>0$. If $P_+=O'$, then $P_+-P_-=2(O'-P)$, and $(p_+-p_-)(q_+-q_-)=4(1-p)(1-q)>0$. Both are impossible, and the same holds for $P_-$.
+
+\emph{The choice of the pair.} Let $(P_+^*,P_-^*)\in\cN$ be a pair for which $q_+$ has the largest value that occurs in $\cN$. We write $P_\pm^*=(a_\pm,b_\pm)$ and $P^*=(p^*,q^*)$ for the midpoint. The function $V_J(\cdot,q^*)$ is concave; let $\lambda$ be the slope of a supporting line at $p^*$, that is, $V_J(p,q^*)\le V_J(P^*)+\lambda(p-p^*)$ for all $p$. Put
+\[
+u_\pm(p,q)=V_{J_\pm}(p,q)-\lambda p,\qquad\gamma_\pm=u_\pm(P_\pm^*),\qquad\gamma=\gamma_++\gamma_- .
+\]
+For $(P_+,P_-)\in\cK$ with $q_++q_-=2q^*$ we obtain
+\[
+2F(P_+,P_-)\ge u_+(P_+)+u_-(P_-)+2\lambda p^*-2V_J(P^*),
+\]
+with equality for $(P_+^*,P_-^*)$, where the left side is $2D$. Hence
+\begin{equation}\label{eq:gamma}
+u_+(P_+)+u_-(P_-)\le\gamma\quad\text{for $(P_+,P_-)\in\cK$ with $q_++q_-=2q^*$, and equality implies $(P_+,P_-)\in\cN$.}
+\end{equation}
+
+\emph{The lines $q=b_\pm$.} Let $\Lambda_\pm=\{p\in\R:u_\pm(p,b_\pm)\ge\gamma_\pm\}$. These are closed intervals, since $u_\pm$ is concave in $p$, and $a_\pm\in\Lambda_\pm$. Let $M$ be the set of all $(p_+,p_-)\in\Lambda_+\times\Lambda_-$ for which the pair with $P_+=(p_+,b_+)$, $P_-=(p_-,b_-)$ belongs to $\cN$. The set $M$ is closed in $\Lambda_+\times\Lambda_-$ and contains $(a_+,a_-)$. It is also open in $\Lambda_+\times\Lambda_-$: if $(p_+,p_-)\in M$, then $(p_+-p_-)(b_+-b_-)<0$ by \eqref{eq:N}. This remains true for all nearby points of $\Lambda_+\times\Lambda_-$; the corresponding pairs are in $\cK$ and satisfy $q_++q_-=2q^*$ and $u_++u_-\ge\gamma_++\gamma_-=\gamma$, so they are in $\cN$ by \eqref{eq:gamma}. Since $\Lambda_+\times\Lambda_-$ is connected, $M=\Lambda_+\times\Lambda_-$. As $\cN$ is bounded, $\Lambda_\pm=[\alpha_\pm,\beta_\pm]$ are compact intervals. By \eqref{eq:gamma}, $u_\pm(\cdot,b_\pm)=\gamma_\pm$ on $\Lambda_\pm$, and $u_\pm(\cdot,b_\pm)<\gamma_\pm$ outside $\Lambda_\pm$.
+
+\emph{Nearby lines.} The pairs $((p_+,b_+),(p_-,b_-))$ with $p_\pm\in\Lambda_\pm$ form a compact subset of $\cN$. By \eqref{eq:N} there is $\kappa>0$ such that the rectangles
+\[
+K_\pm=[\alpha_\pm-\kappa,\beta_\pm+\kappa]\times[b_\pm-\kappa,b_\pm+\kappa]
+\]
+do not contain $O$ and $O'$ and all pairs $(P_+,P_-)\in K_+\times K_-$ are admissible. By Proposition~\ref{prop:M} the functions $u_\pm$ have property (M) at all points of $K_\pm$. At the end points $\alpha_\pm-\kappa$ and $\beta_\pm+\kappa$ the values of $u_\pm(\cdot,b_\pm)$ are smaller than $\gamma_\pm$. By Lemma~\ref{lem:convex} there is $\sigma\in(0,\kappa]$ such that the functions
+\[
+k_\pm(q)=\max\{u_\pm(p,q):\alpha_\pm-\kappa\le p\le\beta_\pm+\kappa\}
+\]
+are convex on $[b_\pm-\sigma,b_\pm+\sigma]$.
+
+\emph{Contradiction.} The function $k(\tau)=k_+(b_++\tau)+k_-(b_--\tau)$ is convex on $[-\sigma,\sigma]$, and $k(0)=\gamma$. Since $(b_++\tau)+(b_--\tau)=2q^*$, \eqref{eq:gamma} gives $k\le\gamma$. A convex function that attains its maximum at an interior point of an interval is constant. So $k(\sigma)=\gamma$, that is, there are $p_+$, $p_-$ with
+\[
+u_+(p_+,b_++\sigma)+u_-(p_-,b_--\sigma)=\gamma .
+\]
+By \eqref{eq:gamma} the pair $((p_+,b_++\sigma),(p_-,b_--\sigma))$ belongs to $\cN$. Its value of $q_+$ is $b_++\sigma>b_+$. This contradicts the choice of $(P_+^*,P_-^*)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $G=\R\setminus(-1,1)$]
+We put $f_J=-V_J$. Condition (i) of Proposition~\ref{prop:reduction} follows from parts (iii) and (i) of Lemma~\ref{lem:VJ} and from the definition of $V_J$ for nodes that are not active. Condition (ii) is Proposition~\ref{prop:cone}.
+\end{proof}
+
+\begin{remark}\label{rem:onefromtwo}
+The case $G=[1,\infty)$ of Theorem~\ref{thm:main} also follows from the case of two-sided level sets. Let $w$, $\varphi$, $\psi$ be given, let $A>\max|\psi|+1$, and apply the theorem for $\R\setminus(-1,1)$ to $w$ and to the functions $\frac{2}{A+1}\varphi$ and $\frac1{A+1}(2\psi+A-1)$, with $\frac{2\delta}{A+1}$ in place of $\delta$. After the inverse change of variables this is the theorem for the set $(-\infty,-A]\cup[1,\infty)$: we obtain $\tilde w$, $\tilde\varphi$, $\tilde\psi$ with (a), (b) and
+\[
+\tilde w\{\tilde\psi\ge1\}+\tilde w\{\tilde\psi\le-A\}\ge w\{\psi\ge1\}-\delta .
+\]
+Here $\int_I|\tilde\varphi|\le(\int_I|\varphi|w+\delta)/\min w$, and by the weak-type inequality of Burkholder \cite[Theorem~1.3]{Bu84} for the Lebesgue measure the set $\{\tilde\psi\le-A\}$ has measure at most $2(A-|\av\psi_I|)^{-1}\int_I|\tilde\varphi|$. Since $\tilde w\le\max w$, the second term is smaller than $\delta$ if $A$ is large.
+\end{remark}
+
+\section{The constants: proof of Theorem \ref{thm:const}}\label{s:constants}
+
+We give the proof for the constants $C_\cE$. For $C^*_\cE$ one replaces $T^I_\eps\varphi$ and $T_\eps\varphi$ by their absolute values and the set $[1,\infty)$ by $\R\setminus(-1,1)$; nothing else changes.
+
+\subsection*{Step functions}
+Let $C=C_\pm(Q)$; we may assume that $C<\infty$. Let $w>0$ and $\varphi$ be step functions on $I$, $[w]_{A_1(I)}\le Q$, $\eps_J\in[-1,1]$ and $\lambda>0$. We show that
+\begin{equation}\label{eq:step}
+w\{T^I_\eps\varphi\ge\lambda\}\le\frac C\lambda\int_I|\varphi|\,w .
+\end{equation}
+We may replace $\varphi$ by $\varphi/\lambda$; so let $\lambda=1$. We apply Theorem~\ref{thm:main} with $G=[1,\infty)$ to $w$, $\varphi$ and $\psi=T^I_\eps\varphi$. We have $\av{\tilde\psi}_I=0$, that is, $\tilde\psi=T^I_{\tilde\eps}\tilde\varphi$ with $\tilde\eps_J\in\{-1,1\}$, and $[\tilde w]_{A_1(I)}\le Q$. Hence
+\[
+w\{\psi\ge1\}\le\tilde w\{\tilde\psi\ge1\}+\delta\le C\int_I|\tilde\varphi|\,\tilde w+\delta\le C\Bigl(\int_I|\varphi|\,w+\delta\Bigr)+\delta .
+\]
+Now let $\delta\to0$.
+
+\subsection*{General functions and weights on an interval}
+Let $w$ be a weight on $I$ with $[w]_{A_1(I)}\le Q$ and $\varphi\in L^1(I,w)$. Let $E_ng$ be the function that is equal to $\av g_J$ on every $J\in\cD(I)$ with $|J|=2^{-n}|I|$. Put $w_n=E_nw$ and $\varphi_n=E_n\varphi$. If $|J|\ge2^{-n}|I|$, then $\av{w_n}_J=\av w_J$ and $\min_Jw_n\ge\essinf_Jw$. On smaller dyadic intervals $w_n$ is constant. So $[w_n]_{A_1(I)}\le Q$. Moreover $w_n\le Qw$ and $w_n\to w$ almost everywhere, and
+\[
+\int_I|\varphi_n|\,w_n\le\int_I(E_n|\varphi|)\,w_n=\int_I|\varphi|\,w_n\longrightarrow\int_I|\varphi|\,w
+\]
+by dominated convergence. The function $T^I_\eps\varphi_n$ is the partial sum of $T^I_\eps\varphi$ over the intervals $J$ with $|J|>2^{-n}|I|$. It is constant on the intervals of length $2^{-n}|I|$, and it converges to $T^I_\eps\varphi$ almost everywhere. If $T^I_\eps\varphi(t)>\lambda$, then $T^I_\eps\varphi_n(t)>\lambda$ for all large $n$, for almost every $t$. By Fatou's lemma and \eqref{eq:step}
+\[
+w\{T^I_\eps\varphi>\lambda\}\le\liminf_{n\to\infty}w\{T^I_\eps\varphi_n>\lambda\}=\liminf_{n\to\infty}w_n\{T^I_\eps\varphi_n>\lambda\}\le\frac C\lambda\int_I|\varphi|\,w .
+\]
+So $C_{[-1,1]}(Q)\le C_\pm(Q)$, and the opposite inequality is trivial.
+
+\subsection*{From the interval to the line}
+Let $\cE$ be one of the two sets, and let $w$, $\varphi$, $\eps$, $\lambda$ be data for \eqref{eq:weak} on $I$ with $\eps_J\in\cE$. We extend $w$ to a function on $\R$ with the period $|I|$, and $\varphi$ by $0$. If $J\in\cD$ and $|J|\le|I|$, then $J$ is a translate of an interval of $\cD(I)$ by a multiple of $|I|$. If $|J|>|I|$, then $J$ is a union of such translates of $I$. So $[w]_{A_1}=[w]_{A_1(I)}\le Q$. Let $I^k$ be the $k$-th dyadic ancestor of $I$, $|I^k|=2^k|I|$. On $I$ we have $(\varphi,h_{I^k})h_{I^k}=|I^k|^{-1}\int_I\varphi=2^{-k}\av\varphi_I$. We put $\eps_{I^1}=1$ and $\eps_{I^k}=-1$ for $k\ge2$, and we choose the remaining $\eps_J\in\cE$ arbitrarily. Since $\frac12-\sum_{k\ge2}2^{-k}=0$, we have $T_\eps\varphi=T^I_\eps\varphi$ on $I$. Hence $C_\cE(Q)\le C^\R_\cE(Q)$.
+
+\subsection*{From the line to the interval}
+Let $w>0$ be locally integrable on $\R$ with $[w]_{A_1}\le Q$, let $\varphi\in L^1(\R,w)$ and $\eps_J\in\cE$. Let $J\in\cD$, let $\hat J$ be its parent and $J'=\hat J\setminus J$. Then $w(J')\ge|J|\essinf_{\hat J}w\ge|J|\av w_{\hat J}/Q=w(\hat J)/(2Q)$, so
+\begin{equation}\label{eq:growth}
+w(J)\le\Bigl(1-\frac1{2Q}\Bigr)w(\hat J).
+\end{equation}
+Moreover
+\[
+|(\varphi,h_J)h_J|\le\av{|\varphi|}_J\le\frac{\int_J|\varphi|w}{|J|\essinf_Jw}\le\frac{Q}{w(J)}\int_\R|\varphi|\,w .
+\]
+By \eqref{eq:growth} the numbers $1/w(J)$ decrease geometrically along the ancestors of a given interval. So for $I\in\cD$ the sum of $\eps_J(\varphi,h_J)h_J$ over all $J\in\cD$ that contain $I$ properly converges absolutely to a constant $r_I$ on $I$. In particular $T_\eps\varphi=T^I_\eps\varphi+r_I$ converges almost everywhere on $I$. Let now $I$ run through $[0,2^n)$, $n=1,2,\dots$. Then $w(I)\to\infty$ and $r_I\to0$ by \eqref{eq:growth}. If $|r_I|<\lambda$, then
+\[
+w\{t\in I:T_\eps\varphi(t)>\lambda\}\le w\{t\in I:T^I_\eps\varphi(t)>\lambda-|r_I|\}\le\frac{C_\cE(Q)}{\lambda-|r_I|}\int_I|\varphi|\,w .
+\]
+Let $n\to\infty$. The same argument applies to the intervals $[-2^n,0)$. Adding the two estimates we obtain $C^\R_\cE(Q)\le C_\cE(Q)$. This completes the proof of Theorem~\ref{thm:const}.\qed
+
+\section{The Bellman functions: proof of Theorem \ref{thm:bellman}}\label{s:bellman}
+
+Let $b(x)$ be the supremum in the definition of $\bB_{\{-1,1\}}(x)$ taken only over step functions $w$. Then $b\le\bB_{\{-1,1\}}\le\bB_{[-1,1]}$, and we have to show that $\bB_{[-1,1]}\le b$.
+
+\subsection*{Properties of \texorpdfstring{$b$}{b}}
+We fix $x_1$, $x_2$ and $x_4$ and consider $b$ for $x_3$, $x_5$ with \eqref{eq:domain}.
+
+(1) The supremum is not taken over the empty set. Let $w=x_5$ on $I_-$ and $w=2x_4-x_5\ge x_5$ on $I_+$. Let $\varphi=0$ on $I_+$, and let $\varphi$ on $I_-$ be a step function with $\av\varphi_{I_-}=2x_1$ and $\av{|\varphi|}_{I_-}=2x_3/x_5$; this is possible because $2x_3/x_5\ge2|x_1|$. Then $\av{|\varphi|w}_I=x_3$ and $[w]_{A_1(I)}=x_4/x_5\le Q$. Clearly $0\le b\le x_4$.
+
+(2) \emph{As a function of $x_3\in(|x_1|x_5,\infty)$, $b$ is continuous.} If we put data for $x_3'$ and $x_3''$, with the same $x_1,x_2,x_4,x_5$, on the two halves of $I$, we obtain data for $\frac12(x_3'+x_3'')$: the Haar coefficients of the new functions for the interval $I$ are $0$, and $\av w_I/\min_Iw=x_4/x_5\le Q$. So $b$ is midpoint concave in $x_3$. It is bounded, hence it is concave and continuous.
+
+(3) \emph{$b$ does not increase if $x_5$ increases.} Let $x_5<x_5'$, and let \eqref{eq:domain} hold for both. If we put data for $x_5$ and data for $x_5'$, with the same $x_1,\dots,x_4$, on the two halves of $I$, we obtain data for $x_5$. Hence $b(\dots,x_5)\ge\frac12(b(\dots,x_5)+b(\dots,x_5'))$.
+
+\subsection*{The inequality}
+Let $(\varphi,\psi,w)$ be a triple in the definition of $\bB_{[-1,1]}(x)$. For large $n$ let $w_n=E_nw$ as in Section~\ref{s:constants}. If $\varphi$ and $\psi$ are constant on the intervals of length $2^{-n}|I|$, then $\av{w_n}_I=x_4$, $\av{|\varphi|w_n}_I=x_3$ and $w_n\{\psi\in G_0\}=w\{\psi\in G_0\}$. We have seen that $[w_n]_{A_1(I)}\le Q$. The numbers $x_5^{(n)}=\min_Iw_n\ge x_5$ converge to $x_5$, since $w_n\to w$ almost everywhere. Choose $n$ such that also $x_3>|x_1|x_5^{(n)}$. Note that $x_5^{(n)}\le x_4\le Qx_5\le Qx_5^{(n)}$.
+
+Let $0<\delta<1$. We apply Theorem~\ref{thm:main}, with $\delta|I|$ in place of $\delta$, to $w_n$, $\varphi$ and $\psi$ if $G_0=\R\setminus(-1,1)$, and to $w_n$, $\varphi$ and $\psi+1$ with $G=[1,\infty)$ if $G_0=[0,\infty)$; in the second case we subtract $1$ from the function that we obtain. We get $\tilde w$, $\tilde\varphi$ and $\tilde\psi$ with multipliers in $\{-1,1\}$ and with the data $x_1$, $x_2$, $x_4$, $x_5^{(n)}$, with $[\tilde w]_{A_1(I)}\le Q$, $\av{|\tilde\varphi|\tilde w}_I\le x_3+\delta$ and
+\[
+|I|^{-1}\tilde w\{\tilde\psi\in G_0\}\ge|I|^{-1}w\{\psi\in G_0\}-\delta .
+\]
+Now we make the third datum equal to $x_3+\delta$. Let $L\in\cD(I)$ be an interval with $|L|\le\delta|I|$ on which $\tilde w$, $\tilde\varphi$ and $\tilde\psi$ are constant. For $s\ge0$ we add the function $s(\one_{L_+}-\one_{L_-})$ to $\tilde\varphi$ and to $\tilde\psi$. The new pair has the same means, and the multipliers are still in $\{-1,1\}$. The mean of $|\tilde\varphi|\tilde w$ is a continuous function of $s$ that tends to $\infty$ as $s\to\infty$. So it is equal to $x_3+\delta$ for some $s\ge0$. The measure of the level set changes by at most $\tilde w(L)\le\delta|I|\max w_n$. Therefore
+\[
+b\bigl(x_1,x_2,x_3+\delta,x_4,x_5^{(n)}\bigr)\ge|I|^{-1}w\{\psi\in G_0\}-\delta(1+\max w_n).
+\]
+Let $\delta\to0$. By (2) and (3)
+\[
+b(x)\ge b\bigl(x_1,x_2,x_3,x_4,x_5^{(n)}\bigr)\ge|I|^{-1}w\{\psi\in G_0\}.
+\]
+Taking the supremum over all triples we get $b(x)\ge\bB_{[-1,1]}(x)$. This proves Theorem~\ref{thm:bellman}.\qed
+
+\section{The weight has to be rearranged}\label{s:example}
+
+In this section $G=\R\setminus(-1,1)$. We show that Theorem~\ref{thm:main} becomes false if one requires $\tilde w=w$.
+
+\begin{proposition}\label{prop:example}
+Let $w=1$ on $I_-$ and $w=2$ on $I_+$. For step functions $\varphi$, $\psi$ on $I$ put
+\[
+\Pi(\varphi,\psi)=\frac1{|I|}\Bigl(w\{|\psi|\ge1\}-4\int_I|\varphi|\,w\Bigr).
+\]
+\begin{enumerate}
+\item[(i)] If $\av\varphi_I=\av\psi_I=\frac7{24}$ and $\psi$ is a transform of $\varphi$ with multipliers in $\{-1,1\}$, then $\Pi(\varphi,\psi)\le-\frac23$.
+\item[(ii)] For every $\eta>0$ there are step functions $\varphi$, $\psi$ with $\av\varphi_I=\av\psi_I=\frac7{24}$ such that $\psi$ is a transform of $\varphi$ with multipliers in $[-1,1]$ and $\Pi(\varphi,\psi)>-\frac{29}{44}-\eta=-\frac23+\frac1{132}-\eta$.
+\end{enumerate}
+\end{proposition}
+
+If $\tilde\varphi$, $\tilde\psi$ satisfied (b) and (c) of Theorem~\ref{thm:main} with $\tilde w=w$, then $\Pi(\tilde\varphi,\tilde\psi)\ge\Pi(\varphi,\psi)-5\delta/|I|$. For the functions in (ii) with a small $\eta$ and for small $\delta$ this contradicts (i).
+
+\begin{proof}
+We use the coordinates $u=x+y$ and $v=x-y$. By \eqref{eq:pq} $u=1-2p$ and $v=2q-1$. So a pair of points is axis-parallel if and only if their coordinates $u$ or their coordinates $v$ agree, $S=\{|u|<1,|v|<1\}$, and biconcave functions of $(p,q)$ are biconcave functions of $(u,v)$.
+
+\emph{A constant weight.} Let $U(u,v)$ be the supremum of
+\[
+|\{|\tilde\psi|\ge1\}|-4\int_0^1|\tilde\varphi|
+\]
+over all step functions $\tilde\varphi$, $\tilde\psi$ on $[0,1)$ with the means $x$, $y$ such that $\tilde\psi$ is a transform of $\tilde\varphi$ with multipliers in $\{-1,1\}$. We need three facts.
+
+(U1) \emph{$U$ is biconcave, $U\ge-4|x|$, and $U=1-4|x|$ outside $S$.} The second assertion follows from constant functions. Putting functions on the two halves of $[0,1)$ as in \eqref{eq:concat}, we see that $U$ is midpoint concave on lines parallel to the axes; it is locally bounded, hence biconcave. The upper bound $U\le1-4|x|$ is clear, and outside $S$ it is attained in the limit by Lemma~\ref{lem:cost}(a) for a constant weight.
+
+(U2) \emph{If $f$ is biconcave and $f\ge H$, where $H=1-4|x|$ for $|y|\ge1$ and $H=-4|x|$ for $|y|<1$, then $U\le f$.} This follows by induction on the number $n$ for which $\tilde\varphi$, $\tilde\psi$ are constant on the dyadic intervals of length $2^{-n}$.
+
+(U3) \emph{Let $f=1-2|u+v|$ outside $S$, and in $S$, with $a=\max(|u|,|v|)$ and $b=\min(|u|,|v|)$, let
+\[
+f=\begin{cases}-a-b-ab&\text{if }uv\ge0,\\[2pt](a-b)\Bigl(\dfrac1{1-b}-2\Bigr)&\text{if }uv<0,\ b\le\frac12,\\[6pt](2a-1)(2b-1)&\text{if }uv<0,\ b\ge\frac12.\end{cases}
+\]
+Then $f$ satisfies the hypotheses of} (U2). First, $f\ge H$, where $4|x|=2|u+v|$. This is clear outside $S$. In $S$ we have $|y|<1$ and $H=-2|u+v|$. If $uv\ge0$, then $a+b+ab\le2(a+b)=2|u+v|$. If $uv<0$, then $|u+v|=a-b$, and $f\ge-2(a-b)$ if $b\le\frac12$, while $f\ge0$ if $b\ge\frac12$. Next, $f$ is biconcave. It is symmetric with respect to $(u,v)\mapsto(v,u)$ and $(u,v)\mapsto(-u,-v)$, and for $|v|\ge1$ it is concave in $u$. So it is enough to show that $f$ is concave in $u$ if $v=-c$ with $0\le c<1$. The function is continuous in $u$, and its derivative is
+\begin{align*}
+&2&&\text{for }u<-1,\\
+&1+c&&\text{for }-1<u<0,\\
+&2-\frac{1-c}{(1-u)^2}&&\text{for }0<u<\min(c,\tfrac12),\\
+&\frac1{1-c}-2\ \text{ if }c\le\tfrac12,\qquad 2(2c-1)\ \text{ if }c>\tfrac12&&\text{for }\min(c,\tfrac12)<u<1,\\
+&-2&&\text{for }u>1 .
+\end{align*}
+Here we used $(c-u)/(1-u)=1-(1-c)/(1-u)$. The derivative in the third line decreases from $1+c$ to $2-\frac1{1-c}\ge0\ge\frac1{1-c}-2$ if $c\le\frac12$, and from $1+c$ to $2-4(1-c)=2(2c-1)$ if $c>\frac12$. In the fourth line it is at least $-1$. So the derivative is nonincreasing, and $f$ is concave in $u$. By (U2), $U\le f$.
+
+\emph{Proof of} (i). The starting point $x=y=\frac7{24}$ is $(u,v)=(\frac7{12},0)$. The restrictions of $\varphi$ and $\psi$ to $I_-$ and $I_+$ have means that correspond to an axis-parallel pair of points with this midpoint. On $I_-$ the weight is $1$, on $I_+$ it is $2$. Hence $\Pi(\varphi,\psi)$ is at most the supremum over $s\in\R$ of the two functions
+\[
+A(s)=\tfrac12f\bigl(\tfrac7{12}+s,0\bigr)+f\bigl(\tfrac7{12}-s,0\bigr),\qquad B(s)=\tfrac12f\bigl(\tfrac7{12},s\bigr)+f\bigl(\tfrac7{12},-s\bigr).
+\]
+Both functions are concave. We have $f(u,0)=-|u|$ for $|u|\le1$ and $f(u,0)=1-2|u|$ for $|u|\ge1$. So for $\frac5{12}\le s\le\frac7{12}$
+\[
+A(s)=\tfrac12\bigl(1-\tfrac76-2s\bigr)-\tfrac7{12}+s=-\tfrac23 .
+\]
+A concave function that is constant on an interval attains its maximum there. So $A\le-\frac23$. For $0\le s\le\frac12$ we obtain, with $t=1-s$,
+\begin{align*}
+B(s)&=\tfrac12\bigl(-\tfrac7{12}-\tfrac{19}{12}s\bigr)+\bigl(\tfrac7{12}-s\bigr)\Bigl(\frac1{1-s}-2\Bigr)=\frac34-\frac{1}{24}\Bigl(29t+\frac{10}t\Bigr)\\
+&\le\frac34-\frac{\sqrt{290}}{12}<\frac34-\frac{17}{12}=-\frac23 .
+\end{align*}
+The maximum of the last expression over $t>0$ is attained at $t=\sqrt{10/29}\in(\frac12,1)$. This gives a critical point of the concave function $B$ in $(0,\frac12)$. So $B<-\frac23$ on $\R$.
+
+\emph{Proof of} (ii). The points $(x,y)=(\frac{13}{24},\frac{11}{24})$ and $(\frac1{24},\frac18)$ have the midpoint $(\frac7{24},\frac7{24})$, and their difference is $(\frac12,\frac13)$. So we can use the multiplier $\frac23$ for the interval $I$, start on $I_-$ from the first point and on $I_+$ from the second point, and continue on both halves with multipliers in $\{-1,1\}$. In the coordinates $(u,v)$ the two points are $(1,\frac1{12})$ and $(\frac16,-\frac1{12})$. By the definition of $U$ the values of $\Pi$ that we obtain are arbitrarily close to
+\[
+\tfrac12U\bigl(1,\tfrac1{12}\bigr)+U\bigl(\tfrac16,-\tfrac1{12}\bigr).
+\]
+By (U1), $U(1,\frac1{12})=1-\frac{13}6=-\frac76$, $U(\frac1{12},-\frac1{12})\ge0$ and $U(1,-\frac1{12})=1-\frac{11}6=-\frac56$. Since $\frac16=\frac{10}{11}\cdot\frac1{12}+\frac1{11}\cdot1$ and $U$ is concave in $u$, we have $U(\frac16,-\frac1{12})\ge-\frac1{11}\cdot\frac56=-\frac5{66}$. The sum is at least $-\frac7{12}-\frac5{66}=-\frac{29}{44}$.
+\end{proof}
+
+\begin{remark}
+The proof of Theorem~\ref{thm:main} works for two weights. Let $v>0$ be a second step function on $I$, and measure the cost by $\int_I|\varphi|v$ and the level sets by $w$. In Sections~\ref{s:prep}--\ref{s:two} the weight $w$ was used for the cost, except in the last step of the proof of Proposition~\ref{prop:reduction}, where only $\tilde w\{\nu\in T\}=w\{\psi\in G\}$ and $\tilde w\le\max w$ were needed. So one obtains a rearranged pair $(\tilde v,\tilde w)=(v_\nu,w_\nu)$ whose joint distributions on dyadic intervals are those of $(v,w)$, with $\int_I|\tilde\varphi|\tilde v\le\int_I|\varphi|v+\delta$ and (c).
+\end{remark}
+
+\begin{thebibliography}{NRVV18}
+
+\bibitem[BD]{BD}
+F.~Bernstein and G.~Doetsch, \emph{Zur Theorie der konvexen Funktionen}, Math. Ann. \textbf{76} (1915), no.~4, 514--526.
+
+\bibitem[Bu66]{Bu66}
+D.~L.~Burkholder, \emph{Martingale transforms}, Ann. Math. Statist. \textbf{37} (1966), no.~6, 1494--1504.
+
+\bibitem[Bu84]{Bu84}
+D.~L.~Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann. Probab. \textbf{12} (1984), no.~3, 647--702.
+
+\bibitem[HL]{HL}
+F.~R.~Harvey and H.~B.~Lawson, Jr., \emph{Dirichlet duality and the nonlinear Dirichlet problem}, Comm. Pure Appl. Math. \textbf{62} (2009), no.~3, 396--443; arXiv:0710.3991.
+
+\bibitem[IV]{IV}
+P.~Ivanisvili and A.~Volberg, \emph{Martingale transform and square function: some weak and restricted weak sharp weighted estimates}, preprint (2017), arXiv:1711.10578.
+
+\bibitem[LOP]{LOP}
+A.~K.~Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math. Res. Lett. \textbf{16} (2009), no.~1, 149--156.
+
+\bibitem[NRVV15]{NRVV15}
+F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
+
+\bibitem[NRVV18]{NRVV18}
+F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal. PDE \textbf{11} (2018), no.~8, 2089--2109; arXiv:1612.03958.
+
+\bibitem[Os14]{Os14}
+A.~\Osek{}, \emph{Some sharp estimates for the Haar system and other bases in $L^1(0,1)$}, Math. Scand. \textbf{115} (2014), no.~1, 123--142.
+
+\bibitem[Os17]{Os17}
+A.~\Osek{}, \emph{Weighted inequalities for martingale transforms and stochastic integrals}, Mathematika \textbf{63} (2017), no.~2, 433--450.
+
+\bibitem[Os21]{Os21}
+A.~\Osek{}, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math. Z. \textbf{298} (2021), 1727--1734.
+
+\bibitem[RV]{RV}
+A.~Reznikov and A.~Volberg, \emph{The weak type estimates of two different martingale transforms coincide}, in: Analysis of Operators on Function Spaces, Trends in Mathematics, Birkh\"auser, Cham, 2019, 259--274.
+
+\bibitem[SW]{SW}
+E.~M.~Stein and N.~J.~Weiss, \emph{On the convergence of Poisson integrals}, Trans. Amer. Math. Soc. \textbf{140} (1969), 35--54.
+
+\end{thebibliography}
+
+\end{document}

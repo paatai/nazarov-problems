@@ -87,8 +87,7 @@ D,u),3)$ for harmonic $u$ on the unit disc with $u(0)=0$, and harmonic polynomia
 with $P_N(0)=0$ and $\operatorname{Area}(\{\operatorname{Re}P_N>0\}\cap\mathbb D)\le c/\log N$ show that the order
 $1/\log\beta$ is sharp. The proof uses one-dimensional complex analysis, which is not available for $n\ge3$.
 \item \emph{Refereed bound for $n\ge3$}: $\Phi_n(\beta)\ge c\,\beta^{-(n-1)}$ (Carleman-type argument, \cite[\S7.4]{NPS}).
-\item \emph{Solution of part~(a).} Zhehui Wang \cite{Wang}, arXiv:2609.11444 v2 (22 Sep 2026; version~1 of 10 Sep 2026 treats only the nodal volume), proves
-\cite[Thm.~1.6]{Wang}: for $n\ge3$ and the unit ball $B=B(p,1)\subset\R^n$, every nonzero harmonic $u$ on $B$ with $u(p)=0$ satisfies
+\item \emph{Solution of part~(a).} Z.~Wang \cite[Thm.~1.6]{Wang} (version~2; version~1 treats only the nodal volume) proves: for $n\ge3$ and the unit ball $B=B(p,1)\subset\R^n$, every nonzero harmonic $u$ on $B$ with $u(p)=0$ satisfies
 \[
 \mathcal H^n\bigl(\{u>0\}\cap\tfrac12B\bigr)\ \ge\ c_n\,(\log(1+\mathcal N))^{1-n},\qquad
 \mathcal N=\log_2\frac{\sup_B|u|}{\sup_{B/2}|u|},
@@ -97,11 +96,11 @@ and this order is attained \cite[Prop.~6.6]{Wang}: there are harmonic functions 
 $C_nR^{1-n}$, while $\log(1+\mathcal N)=3R+O(1)$. The proof gives the same bound for $\operatorname{Vol}(\{u_R>0\}\cap\mathbb B)$. Since
 $\beta(\mathbb B,u)=\mathcal N\log2$, it follows that $\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$. So $\Phi_n(\beta)\ge\beta^{-o(1)}$ is true, the belief of \cite{NPS} that $\beta^{-(n-1)}$ is
 far from sharp is confirmed, and $\Phi_n(\beta)\gtrsim1/\log\beta$ is false for every $n\ge3$.
-\item \emph{Why part~(a) counts as solved.} The preprint is unrefereed; automated assistance is disclosed by the author, who states that he verified all proofs. The
-proof of Theorem~1.6 and of its sharpness was read completely, line by line, by two readers of this project, independently of each other (December 2026). Both found
+\item \emph{Why part~(a) counts as solved.} The preprint is unrefereed; the author states that he verified all proofs. The
+proof of Theorem~1.6 and of its sharpness was read completely, line by line, by two readers of this project, independently of each other (December 2026; the reports are named on the sheet of problem N227). Both found
 the same small discrepancy and no other gap: the estimate \cite[Prop.~5.11]{DF88} is stated in its source for ``a suitable cube'', but it is used for other cubes. A change
 of the base points repairs this. The two reports also contain proofs that avoid this estimate and the other quoted theorems, so that Theorem~1.6 rests on textbook facts
-only. Moreover, Section~\ref{sec:our} describes a verified proof that does not use \cite{Wang}. Greilhuber, Logunov and Sodin are thanked in \cite{Wang} for pointing out the positivity-set extension. The main result of \cite{Wang} on nodal sets
+only. Moreover, Section~\ref{sec:our} describes a verified proof that does not use \cite{Wang}. The main result of \cite{Wang} on nodal sets
 \cite[Thm.~1.4]{Wang}, $\mathcal H^{n-1}(\{u=0\}\cap2B)\ge c\,\mathcal N$ for $u$ harmonic on $4B$ with $u(p)=0$, is Conjecture~1.3 of
 Logunov--Priya--Sartori \cite{LPS}; it is not needed here.
 \item \emph{Eigenfunctions, $n\ge3$} (part (b)): not addressed by \cite{Wang} (``No result for general variable-coefficient equations is asserted
@@ -115,8 +114,8 @@ exponent on the sheet of problem N086). We have not seen this work, and we do no
 \item \emph{Related question} (problem N227): problem~1 of Nazarov's archived ``Unsolved problems'' web
 page (University of Wisconsin, archived copy of Aug.~2008) asks: ``Let $P$ be a harmonic polynomial of degree $N>0$
 in $\R^3$ such that $P(0)>0$. Is it true that, for every $d>0$, there exists $c_d>0$ such that the measure of the set of
-points $x$ in the unit ball satisfying $P(x)>0$ is at least $c_dN^{-d}$?'' The answer is yes; it follows from
-\cite[Thm.~1.6]{Wang} by a short reduction, see problem N227.
+points $x$ in the unit ball satisfying $P(x)>0$ is at least $c_dN^{-d}$?'' The answer is yes, by
+\cite[Thm.~1.6]{Wang} and a short reduction; see problem N227.
 \item \emph{Openness.} For part~(a), before Wang's preprint, only \cite[\S7.4]{NPS} (``we believe that this
 estimate is very far from being sharp''). Part (b) is open by default for smooth metrics (nothing found; for real-analytic metrics see Section~\ref{sec:our}).
 \end{itemize}
@@ -147,8 +146,7 @@ $\overline{\mathbb B}$ with $u(0)=0$, and let $\beta=\beta(\mathbb B,u)$. Then
 \]
 Conversely, for every $N\ge2$ there is a harmonic polynomial $P\not\equiv0$ of degree at most $N$ with $P(0)=0$ and
 $\operatorname{Vol}(\{P>0\}\cap\mathbb B)\le C_n(\log N)^{1-n}$; by Chebyshev's inequality $\beta(\mathbb B,P)\le N\log(2+\sqrt3)$. Hence
-$\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$ for $\beta\ge2$. So the answer to the last question in~(a) is that $\Phi_n(\beta)\ge\beta^{-o(1)}$ is
-true, while $\Phi_n(\beta)\gtrsim1/\log\beta$ is false for every $n\ge3$.
+$\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$ for $\beta\ge2$, as in \cite{Wang}.
 
 \emph{Proof in brief.} Constants depend only on $n$; those with an index $g$ depend on $(M,g)$.
 
@@ -185,9 +183,8 @@ change of the path of integration gives $|U(x)|\le C_n(1+|x|)^n$ for $|x'|\ge2$.
 ball $|x|<R$ only in the tube $|x'|<2$, which fills a fraction at most $C_nR^{1-n}$ of the ball. The same holds for its Taylor polynomial of degree $N$ if
 $R=\frac1{10}\log N$. These polynomials are transplanted to a small neighbourhood of a pole of $\mathbb S^n$ as in \cite[\S6.2]{NPS}.
 
-\emph{Credit.} Theorem~2 and its sharpness are due to Wang \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2, 22 September 2026; version~1
-treats only the volume of the nodal set); the observation that the method applies to positivity sets is credited there to Greilhuber, Logunov
-and Sodin. The priority for part~(a) is Wang's. The proof above was written with the outline of \cite{Wang} at hand and has the same scheme:
+\emph{Credit.} Theorem~2 and its sharpness are due to Wang \cite[Thm.~1.6, Prop.~6.6]{Wang}; the observation that the method applies to positivity sets is credited there to Greilhuber, Logunov
+and Sodin. The proof above was written with the outline of \cite{Wang} at hand and has the same scheme:
 frequency layers as in \cite{LPS} (for $n=2$ already in \cite[\S2]{NPS}), a compactness lemma with reflected zeros, bounded doubling at the scale of the inverse frequency as in
 \cite[\S5]{DF88}, and rotational averages of the function of \cite{NPS}. All steps are proved in full, and no statement of \cite{Wang} is
 used; unlike \cite{Wang}, the argument needs no estimate of the volume of the nodal set. Wang makes no claim for variable coefficients or
@@ -208,8 +205,7 @@ necessary on each manifold, and on balls of radius comparable to $\lambda^{-1/2}
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}. Checks of the proof in \cite{Wang}:
-\texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_\allowbreak N227\_A.md}, \texttt{deep\_check\_\allowbreak N227\_B.md}.
+\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},
