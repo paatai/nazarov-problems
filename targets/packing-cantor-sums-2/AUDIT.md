@@ -48,3 +48,5 @@ Theorem 3 (see above). Remarks A1 (the bad dilations form a meager set) and A3 (
 Positivity for any explicitly given pair with s < 1 and irrational ratio (for example a = 1/8, b = 8^(−golden ratio)); whether a pair with irrational ratio and s < 1 has zero packing measure.
 
 Recorded on the sheet N191 (partial) at 01:47 PT, 22 December 2026. This file was updated at 02:09 PT (final version of the blind report); the sheet did not change.
+
+Addition, 03:06 PT, 22 December 2026: remarks A1 and A3 of the hostile audit were confirmed by a second reader (`catalog/recheck/second_readings_small_A.md`, Section 2) and are now on the sheet N191 (A1 at the end of item (9); A3, as a corollary of Eroğlu's Theorem 2.1, in "Previous results"). The same reader also confirmed Theorem 3 (zero–one law); it is not on the sheet.

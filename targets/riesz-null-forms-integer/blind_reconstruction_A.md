@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): positive quadratic forms for the s-Riesz transform
 
 Started 22 December 2026, 01:17 PT. First full version 22 December 2026, before 04:00 PT. Read for this task: the common rules and the statements file of this target only.
-STATUS OF THIS VERSION: Theorems 1 and 3 written with proofs; the computer part of Theorem 1(b) is complete except for the certificates marked "pending" in Section 7; Theorem 2 deduced from positivity and the black boxes; for (v) one black box is still to be compared with its source (Section 9).
+STATUS OF THIS VERSION: Theorems 1 and 3 written with proofs; the computer part of Theorem 1(b) is complete except for the certificates marked "pending" in Section 7; Theorem 2 is deduced from positivity and the black boxes (Section 9).
 
 ## 0. Verdicts (first version)
 
@@ -17,7 +17,7 @@ STATUS OF THIS VERSION: Theorems 1 and 3 written with proofs; the computer part 
 | Theorem 1 (b), d <= 50 | VALID as soon as the pending certificates of Section 7 are in | Sections 7, 8 |
 | Theorem 2 (i), (ii), (iii) | VALID (black boxes: Jaye–Nazarov–Tolsa Thm 3.1; Mattila Thm 6.9) | 9.1–9.7 |
 | Theorem 2 (iv) | VALID (black box: bilateral weak geometric lemma = uniform rectifiability) | 9.8 |
-| Theorem 2 (v) | reduced to the black boxes (Jaye–Nazarov–Tolsa Thm 3.2, Mattila Thm 6.2, Edelen–Naber–Valtorta); the statement of the last one is still to be checked in the source | 9.9 |
+| Theorem 2 (v) | VALID (black boxes: Jaye–Nazarov–Tolsa Thm 3.2, Mattila Thm 6.2, main theorem of Edelen–Naber–Valtorta) | 9.9 |
 
 ## 1. Homogeneous B and their multipliers
 
@@ -310,8 +310,20 @@ be_2(x,r)^2 = inf_L r^{-n}int_{B(x,r)}(dist(y,L)/r)^2dmu(y) and Th(x,r) = mu(B(x
 
     int_0^infinity be_2(x,r)^2 1[Th(x,r) >= th] dr/r <= th^{-1} int_0^infinity be_2^2 Th dr/r < infinity.      (9.4)
 
-By Mattila, Theorem 6.2, 2^{-n} <= limsup_{r->0} (2r)^{-n}H^n(E cap B(x,r)) <= 1 for H^n-a.e. x in E. The step from (9.4) and these density bounds to the rectifiability of mu is a rectifiability theorem for measures with a density cut-off in the beta numbers (Edelen–Naber–Valtorta; without the cut-off, i.e. when int_0^1 be_2^2dr/r < infinity a.e., it is Theorem 1.1 of Azzam–Tolsa). (Exact statement: to be checked in the source; see the next version.)
+*Black box (Edelen–Naber–Valtorta, main theorem).* Let k = n be the dimension, eb >= 0 and be_{nu,eb}(z,r)^2 = be_2(z,r)^2 (for the measure nu) if nu(B(z,r)) > eb r^n, and 0 otherwise. There are constants c(d), c(n) > 0 such that: if nu is a Borel regular measure supported in B(0,1), M > 0, Gam >= 0, eb <= c(n)M and nu{z in B(0,1): int_0^2 be_{nu,eb}(z,r)^2dr/r > M} <= Gam,
+then there is a closed n-rectifiable set C' with H^n(C') <= c(d) and nu(B(0,1)\C') <= c(d)M+Gam. (This is the case eps = 0, covering pair (supp nu, r_x = 0) of the theorem.)
+Mattila, Theorem 6.2: if H^n(A) < infinity, then 2^{-n} <= limsup_{r->0}(2r)^{-n}H^n(A cap B(x,r)) <= 1 for H^n-a.e. x in A, and, if A is measurable, this upper density is 0 for H^n-a.e. x not in A.
+
+Suppose that E is not n-rectifiable. Then there is a Borel set F in E, H^n(F) > 0, with H^n(F cap G) = 0 for every n-rectifiable set G. Let mu_F = H^n restricted to F. Since mu_F <= mu, the numbers be_{mu_F,eb} are at most be_{mu,eb}, so by (9.4) int_0^1 be_{mu_F,eb}(x,r)^2dr/r < infinity for mu_F-a.e. x, for every eb > 0.
+Fix M > 0 and eb = c(n)M. There are q > 0 and a Borel set F_0 in F, H^n(F_0) > 0, with int_0^q be_{mu_F,eb}(x,r)^2dr/r <= M on F_0. By Mattila's theorem there is x_0 in F_0 at which the upper density of F is >= 2^{-n} and that of F\F_0 is 0. So there is r_0 <= q/2 with H^n(F cap B(x_0,r_0)) >= r_0^n/2 and H^n((F\F_0) cap B(x_0,r_0)) <= M r_0^n.
+Let nu be the image of r_0^{-n}(mu_F restricted to B(x_0,r_0)) under y -> (y-x_0)/r_0. Then nu(B(0,1)) >= 1/2 and int_0^2 be_{nu,eb}(z,r)^2dr/r <= M except on a set of nu-measure <= M (restriction to a ball does not increase the truncated numbers). The black box gives a rectifiable C' with nu(C') >= 1/2-(c(d)+1)M > 0 for small M. This contradicts the choice of F. []
+
+*Remark.* Azzam–Tolsa, Theorem 1.1, needs int_0^1 be_2^2dr/r < infinity a.e., without the factor Th; since the lower density of mu may vanish, (9.3) does not give this directly. The same paper states (last section, with a sketch of proof) the version with int_0^1 be_2^2 Th^p dr/r < infinity, p >= 0; with p = 1 it gives (v) from (9.3) at once.
+
+**9.10 Sources of the black boxes.** Jaye–Nazarov–Tolsa: source of the preprint version, Section "The basic scheme", the two theorems there; the growth condition, the class of phi and the definitions of S^A_mu, D_mu, I_mu, be_mu(Q) were compared. Edelen–Naber–Valtorta: source of the preprint version, main theorem of Section 2; I could not compare the number (2.11) in the journal version.
+Azzam–Tolsa: source of the preprint version, Theorem 1.1. The two theorems from Mattila's book and the theorem from the book of David and Semmes are quoted from memory and from the statements file; I had no access to the books.
 
 ## 10. Log
 
-- 02:36 PT: one title query on a preprint server for the paper of Jaye, Nazarov and Tolsa that the statements file lists as a black box, and download of its source; I read its statement of results and the remarks on the choice of the bump function. This was before my proofs of Theorems 1–3 were written down, so it is earlier than the rules allow for literature work. It has no bearing on Theorems 1 and 3. No other search was made before this version.
+- 02:36 PT: one title query on a preprint server for the paper of Jaye, Nazarov and Tolsa that the statements file lists as a black box, and download of its source; I read its statement of results and the remarks on the choice of the bump function. This was before my proofs of Theorems 1–3 were written down, so it is earlier than the rules allow for literature work. It has no bearing on Theorems 1 and 3. 
+- 03:09 PT, after the proofs of Sections 1–9 were on file (except the last step of 9.9): two title queries for the papers of Edelen–Naber–Valtorta and of Azzam–Tolsa, download of the sources, comparison of the statements.
