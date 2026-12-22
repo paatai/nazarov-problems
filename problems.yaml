@@ -4315,9 +4315,21 @@ problems:
   year: 2014
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES, in the sense of a supermartingale argument: the upper bound (1.10) for the conditional gauge is proved, for all 0 < α ≤ 2 and under the hypotheses of Frazier, Nazarov and Verbitsky, by an explicit supermartingale of the conditioned process, in the manner of Khas''minskii''s lemma with a scale. The method needs no symmetry and only an upper bound for the potential kernel; it also gives the bound up to the exit from an arbitrary open set. A symmetric Markov chain shows that the quasi-metric hypothesis cannot simply be dropped. A second probabilistic proof (Hölder''s inequality and shells) comes from the blind reconstruction. New as far as we can tell; the inequality itself is a theorem of the source. A construction path by path is not given'
   openness_file: catalog/openness/F_operators_pde.md
-  target: conditional-gauge-proof
+  target: reverse-jensen
+  progress: full
+  result: solved
+  short_title: 'Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale'
+  keywords:
+  - conditional gauge
+  - Feynman–Kac
+  - 'Khas''minskii lemma'
+  - supermartingale
+  - quasi-metric
+  - Green function
+  - Doob transform
+  recorded: '2026-12-21 16:40 PT'
 - id: N175
   slug: haagerup-tensor-triple-operator-integrals-s-p-s
   title: Haagerup-tensor triple operator integrals, $\mathbf S_p\times\mathbf S_q\to\mathbf S_r$ when $\frac1p+\frac1q>\frac12$

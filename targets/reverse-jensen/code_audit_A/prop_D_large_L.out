@@ -1,0 +1,16 @@
+rho=0.2 L=  36: b=0.036016  E A=0.019255  E e^A=1.04195  lower bound of (3): 0.0526218
+rho=0.2 L= 100: b=0.034570  E A=0.017717  E e^A=1.18759  lower bound of (3): 0.0567378
+rho=0.2 L= 300: b=0.034345  E A=0.017315  E e^A=90.281  lower bound of (3): 0.583779
+rho=0.2 L=1000: b=0.034317  E A=0.017202  E e^A=2.85124e+12  lower bound of (3): 28769.6
+rho=0.5 L=  36: b=0.090040  E A=0.048138  E e^A=1.61144  lower bound of (3): 0.142961
+rho=0.5 L= 100: b=0.086426  E A=0.044292  E e^A=127.318  lower bound of (3): 0.778328
+rho=0.5 L= 300: b=0.085862  E A=0.043289  E e^A=2.31168e+10  lower bound of (3): 1359.78
+rho=0.5 L=1000: b=0.085793  E A=0.043004  E e^A=3.20364e+40  lower bound of (3): 4.44617e+15
+rho=0.9 L=  36: b=0.162071  E A=0.086648  E e^A=109.101  lower bound of (3): 0.541939
+rho=0.9 L= 100: b=0.155567  E A=0.079726  E e^A=9.07223e+7  lower bound of (3): 25.5594
+rho=0.9 L= 300: b=0.154551  E A=0.077919  E e^A=8.37434e+27  lower bound of (3): 4.19855e+7
+rho=0.9 L=1000: b=0.154428  E A=0.077407  E e^A=1.7952e+99  lower bound of (3): 3.68742e+30
+
+real	0m9.740s
+user	0m9.730s
+sys	0m0.008s

@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N174 (fixed target S2): a supermartingale proof of the upper bound for the conditional gauge ("reverse Jensen inequality")
 
 Constructor A, seventeenth pass, Monday 21 December 2026, started 15:43 PT, completed 16:12 PT.
-**Status: PROVED** (complete proofs below; not yet audited, not yet reconstructed blindly).
+**Status: PROVED and VERIFIED** (hostile audit A and blind reconstruction A passed; fixes F1–F5 of the audit are applied in this version, F6 is the text of the sheet).
 Source: M. Frazier, F. Nazarov, I. Verbitsky, *Global estimates for kernels of Neumann series and Green's functions*, J. London Math. Soc.
 (2) 90 (2014), 903–918, arXiv:1403.3945v1 (**FNV** below; TeX source read completely).
 
@@ -13,7 +13,7 @@ see if it has a probabilistic proof." We prove (1.10), with $C=C(\kappa,\|T\|)$ 
 about the conditioned process and its additive functional $A_t=\int_0^tq(X_s)ds$: if $E_{x,y}[A_\zeta]<\infty$, we write down a function $\Phi\ge1$ such that
 $$M_t=e^{A_t}\,\Phi(X_t)\ (t<\zeta),\quad M_\zeta=e^{A_\zeta},\qquad\text{is a supermartingale under }P_{x,y},\qquad M_0=\Phi(x)\le e^{C\,E_{x,y}[A_\zeta]} .$$
 This is Khas'minskii's lemma "with a scale" (Theorem A). The scale is the logarithm of the ratio of the distances to $x$ and to $y$; $\Phi$ is, essentially, a local gauge (one scale)
-times the exponential of the mean that is still to be collected at later scales. The iterated kernels are not estimated pointwise and there is no combinatorics of chains. The
+times the exponential of the mean that is still to be collected at later scales. No bound for an iterated kernel is proved or used, and there is no combinatorics of chains; the series $\sum_k\gamma^kU^kf$ enters only as a whole, as the discounted gauge $\psi$, and only its average is estimated, by the $L^2$ hypothesis. The
 method gives a more general inequality (Theorem B: no symmetry, only an upper bound for the potential kernel). Proposition D shows that symmetry and $\|T\|<1$ alone are
 not enough, so some geometric hypothesis such as "quasi-metric" is necessary.
 
@@ -22,8 +22,8 @@ not enough, so some geometric hypothesis such as "quasi-metric" is necessary.
 ## CLAIMS (exact statements)
 
 **Standing setting (S).** $E$ is a Lusin space (homeomorphic to a Borel subset of a compact metric space); "measurable" means universally measurable.
-$Z=(Z_t,\mathcal F_t,\theta_t,P_w)_{w\in E}$ is a right-continuous strong Markov process on $E$ with lifetime $\zeta\in(0,\infty]$ (usual completed right-continuous
-filtration). $A$ is either
+$Z=(Z_t,\mathcal F_t,\theta_t,P_w)_{w\in E}$ is a right process on $E$ (right-continuous paths, strong Markov property, $P_w(Z_0=w)=1$ for all $w$, and a semigroup that maps
+universally measurable functions to universally measurable functions) with lifetime $\zeta\in(0,\infty]$ and the usual completed right-continuous filtration. $A$ is either
 
 (a) $A_t=\int_0^{t\wedge\zeta}q(Z_s)ds$ with $q:E\to[0,\infty]$ measurable (then only the simple Markov property is used), or
 
@@ -52,11 +52,11 @@ Potential operator: $Ug(w):=E_w\int_0^\zeta g(Z_t)\,dA_t$ for measurable $g\ge0$
 > $$E_x\big[e^{A_\zeta}\big]\le\exp\Big(C\int_E\frac{\mu(dz)}{d(x,z)}\Big),\qquad C=K^2\big(1-\gamma^{-1/\log_2K}\big)^{-2\log_2K}\,\Sigma_\gamma .$$
 > In particular, if equality holds in the kernel bound for the starting point, $U(x,dz)=\mu(dz)/d(x,z)$, then $E_x[e^{A_\zeta}]\le\exp(C\,E_x[A_\zeta])$.
 
-> **Theorem C (conditioned Markov processes; contains FNV (1.10)).** Let $X$ be a right-continuous strong Markov process on a Lusin space $E$ with a symmetric Green function: a $\sigma$-finite
+> **Theorem C (conditioned Markov processes; contains FNV (1.10)).** Let $X$ be a Borel right process on a Lusin space $E$ (right-continuous, strong Markov, no branch points, Borel measurable resolvent) with a symmetric Green function: a $\sigma$-finite
 > measure $\mathfrak m$ and a Borel function $G:E\times E\to(0,\infty]$, $G(u,w)=G(w,u)$, with $E_w\int_0^\zeta g(X_t)dt=\int G(w,z)g(z)\,\mathfrak m(dz)$ ($w\in E$, $g\ge0$) and $G(\cdot,y)$ excessive for each $y$.
 > Assume that $G$ is quasi-metrically modifiable with constant $\kappa\ge1$: there is a function $m:E\to(0,\infty)$ (its measurability is not needed) such that $\varrho(u,w):=m(u)m(w)/G(u,w)$ satisfies
 > $\varrho(u,w)\le\kappa(\varrho(u,v)+\varrho(v,w))$ for all $u,v,w\in E$ ($\kappa\ge1$ is no restriction, since $\kappa$ may be increased). Let $q:E\to[0,\infty)$ be Borel, $A_t=\int_0^{t\wedge\zeta}q(X_s)ds$, $\omega=q\,\mathfrak m$, $Tg=\int G(\cdot,z)g(z)\,\omega(dz)$ and $\|T\|:=\|T\|_{L^2(\omega)\to L^2(\omega)}<1$.
-> For $x,y\in E$ with $G(x,y)<\infty$ let $P_{x,y}$ be the law of $X$ started at $x$ and conditioned to hit $y$ (Doob transform with $h=G(\cdot,y)$). Then
+> For $x,y\in E$ with $G(x,y)<\infty$ let $P_{x,y}$ be the law of the Doob transform of $X$ with $h=G(\cdot,y)$, started at $x$. If $\{y\}$ is polar, as for Brownian motion and for stable processes in $\mathbb R^n$, $n\ge2$, this is $X$ conditioned to hit $y$, and $\zeta$ is the hitting time of $y$; if $\{y\}$ is not polar, as in Proposition D, $\zeta$ is the time of the last visit to $y$. Then
 > $$E_{x,y}\big[e^{A_\zeta}\big]\le\exp\big(C\,E_{x,y}[A_\zeta]\big),\qquad C=C(\kappa,\|T\|)<\infty ,$$
 > and if $E_{x,y}[A_\zeta]<\infty$, the function $\Phi\ge1$ given by Theorem A with the $\xi,\psi,\pi$ of Section 4 satisfies $\Phi(x)\le\exp(C\,E_{x,y}[A_\zeta])$, and $e^{A_t}\Phi(X_t)$ ($t<\zeta$), continued by $e^{A_\zeta}$ ($t\ge\zeta$), is a supermartingale under $P_{x,y}$.
 > The same holds, with the same $C$, for the Doob transform $P^h_x$ with any excessive $h:E\to(0,\infty]$ that is a pointwise limit of functions $c_jG(\cdot,y_j)$, $c_j>0$, $y_j\in E$, and any $x$ with $h(x)<\infty$
@@ -85,7 +85,7 @@ isotropic $\alpha$-stable process, $0<\alpha<2$, killed on leaving $\Omega$, it 
 >
 > (E5, *conditional form along the path*) In Theorem C let $R_t=\int_t^\zeta q(X_s)ds$. For every $t\ge0$, $P_{x,y}$-a.s. on $\{t<\zeta\}$: $E_{x,y}[e^{R_t}|\mathcal F_t]\le\exp\big(C\,E_{x,y}[R_t|\mathcal F_t]\big)$, where $E_{x,y}[R_t|\mathcal F_t]=G_2(X_t,y)/G(X_t,y)$, $G_2(w,y)=\int G(w,z)G(z,y)\omega(dz)$.
 
-**Not claimed.** (i) Nothing about optimal constants. (ii) (1.10) as an inequality is FNV's theorem; new, as far as we can tell, are the proof, Theorem A, the one-sided and non-symmetric form B (with E1, E2) and Proposition D. (iii) For
+**Not claimed.** (i) Nothing about optimal constants. (ii) (1.10) as an inequality is FNV's theorem; new, as far as we can tell, are the proof, Theorem A for a scale that is not monotone along the path and with a variable local gauge, the one-sided and non-symmetric form B (with E1, E2; FNV's argument can be adapted to give it too) and Proposition D. For a monotone scale and a constant local gauge, results of the type of Theorem A are due to Bogdan–Hansen–Jakubowski (Potential Anal. 39 (2013), 13–28, Theorem 3.2) and Bogdan–Jakubowski–Sydor (J. Evol. Equ. 12 (2012), 973–984); level sets of $h$ along the $h$-process were used by Cranston–McConnell (1983). (iii) For
 $2<\alpha<n$ there is no Markov process; the kernel form of the argument (Remark 6.2) still gives FNV's bound there, but this is not a probabilistic statement. (iv) Two inputs are not about paths; they are the hypotheses themselves:
 the quasi-metric property (used through the triangle inequality for an equivalent metric) and the $L^2(\omega)$ bound (used once, through the Cauchy–Schwarz inequality).
 
@@ -185,7 +185,7 @@ Without any $L^2$ hypothesis the proof gives $E_x[e^{A_\zeta}]\le\exp\big(c\int\
 
 ## 5. Proof of Theorem C
 
-**Step 1 (the conditioned process).** Let $h=G(\cdot,y)$, or let $h>0$ be as in the last sentence of the theorem, and $E_h=\{0<h<\infty\}\ni x$, a Borel set, hence a Lusin space. $P^h$ is the law of the right-continuous Markov process on $E_h$ with transition function $h(w)^{-1}P_t(w,dz)h(z)$ (Doob's $h$-transform; its existence as a right process on $E_h$ is standard, see Chen 2002, Section 3.1, or Chen–Song 2002, Section 2):
+**Step 1 (the conditioned process).** Let $h=G(\cdot,y)$, or let $h>0$ be as in the last sentence of the theorem, and $E_h=\{0<h<\infty\}\ni x$, a Borel set, hence a Lusin space. $P^h$ is the law of the right-continuous Markov process on $E_h$ with transition function $h(w)^{-1}P_t(w,dz)h(z)$ (Doob's $h$-transform; for a Borel right process and a Borel excessive function $h$ this is a Borel right process on $E_h$, see Getoor–Glover, Trans. Amer. Math. Soc. 285 (1984), 107–132, Section 5):
 $E^h_w[F;t<\zeta]=h(w)^{-1}E_w[F\,h(X_t);t<\zeta]$ for $\mathcal F_t$-measurable $F\ge0$; $P_{x,y}=P^h_x$ for $h=G(\cdot,y)$. For $w\in E_h$ and each $t$, $E_w[h(X_t);t<\zeta]\le h(w)<\infty$, so $P_w(h(X_t)=\infty,t<\zeta)=0$ and $\int G(w,z)1_{\{h=\infty\}}(z)\mathfrak m(dz)=0$; since $G>0$, $\mathfrak m\{h=\infty\}=0$ and $\omega(E\setminus E_h)=0$. By Fubini's theorem the potential
 operator of $A$ under $P^h$ is
 $$U^hg(w)=E^h_w\int_0^\zeta g(X_t)q(X_t)dt=\frac1{h(w)}\int_{E_h}G(w,z)h(z)g(z)\,\omega(dz)=\int_{E_h}\frac{g(z)\,\mu(dz)}{d_h(w,z)},\qquad d_h(w,z):=\frac{h(w)h(z)}{G(w,z)},\quad\mu:=h^2\omega .$$
@@ -248,7 +248,7 @@ The diagonal entry $i=j=0$ gives $\|T\|\ge bG^0(v_0,v_0)\ge b/2$. Since $\|T\|$ 
 (2) $E_x[A_\zeta]=\sum_j(G^0(x,v_j)+\Lambda^{-1})b2^j\le\frac{1}{L+1}\sum_{j=0}^Lb+\frac bL\le2b\le4\rho$. (3) Let $T_y$ be the hitting time of $y$. By the strong Markov property at the first jump and Jensen's inequality,
 $$E_x[e^{A_\zeta}]\ge\tfrac1{L+1}E_{v_0}[e^{A_{T_y}}]\ge\tfrac1{L+1}\exp\Big(\sum_{j=0}^LG^0(v_0,v_j)b2^j\Big)\ge\frac{e^{b(L+1)/2}}{L+1}\ge\frac{e^{\rho(L+1)/14}}{L+1}\ \longrightarrow\ \infty\quad(L\to\infty).\qquad\square$$
 
-(What fails: the mass on the scales $v_0,v_1,\dots$ is met from $x$ only with probability $1/(L+1)$, but from $v_0$ with probability one, so forgetting, (H1), fails for the natural scale $\xi(v_i)=i$ with any constant independent of $L$. The mean is small because the event is rare, not because the mass is small. By Theorem C the smallest $\kappa$ for which these Green functions are quasi-metrically modifiable tends to infinity with $L$.)
+(What fails: the mass on the scales $v_0,v_1,\dots$ is met from $x$ only with probability $1/(L+1)$, but from $v_0$ with probability one, so forgetting, (H1), fails for the natural scale $\xi(v_i)=i$ with any constant independent of $L$. The mean is small because the event is rare, not because the mass is small. By Theorem C the smallest $\kappa$ for which these Green functions are quasi-metrically modifiable tends to infinity with $L$. The example also works if the chain is stopped when it first hits $y$: then $b/2\le\|T\|<5.9b$, the mean is at most $b$, and (3) is unchanged.)
 
 ## 8. In which sense this answers the question
 
@@ -278,7 +278,8 @@ Opened and read for this report (sources or full texts, kept outside the reposit
 
 Not opened, quoted through FNV or from memory: Khas'minskii (1959); Frink's lemma; Heinonen, *Lectures on Analysis on Metric Spaces*, Proposition 14.5 (a complete proof is given in Lemma 3).
 
-Searches (21 December 2026): web searches for "probabilistic proof" with conditional gauge and FNV, for generalizations of Khas'minskii's lemma with unbounded mean, and for 2024–2026 papers on the question; OpenAlex lists 25 works citing FNV (same number as at the project's screening of titles and abstracts on 9 December). Verdicts: (1.10): KNOWN (FNV). A probabilistic proof of it, Theorem A, Theorem B in the one-sided/non-symmetric form, E1, E2, Proposition D: NEW AS FAR AS WE CAN TELL.
+Searches (21 December 2026): web searches for "probabilistic proof" with conditional gauge and FNV, for generalizations of Khas'minskii's lemma with unbounded mean, and for 2024–2026 papers on the question; OpenAlex lists 25 works citing FNV (same number as at the project's screening of titles and abstracts on 9 December). Verdicts: (1.10): KNOWN (FNV). A probabilistic proof of it, Theorem B in the one-sided/non-symmetric form, E1, E2, Proposition D: NEW AS FAR AS WE CAN TELL. Theorem A: PARTLY KNOWN (K. Bogdan, W. Hansen, T. Jakubowski, *Localization and Schrödinger perturbations of kernels*, Potential Anal. 39 (2013), 13–28, Theorem 3.2; K. Bogdan, T. Jakubowski, S. Sydor, *Estimates of perturbation series for kernels*, J. Evol. Equ. 12 (2012), 973–984; compare M. Cranston, T. R. McConnell, *The lifetime of conditioned Brownian motion*, Z. Wahrsch. Verw. Gebiete 65 (1983), 1–11).
+Three citing works of 2026 (arXiv:2605.07283, 2610.32821, 2611.22870) use or quote FNV's estimates; none contains a probabilistic proof.
 Lemma 1: KNOWN in substance (this is how Khas'minskii's lemma is proved). Lemma 2: elementary. Lemma 3: KNOWN. E3, E5: immediate from FNV's theorem as well. E4: immediate from Theorem A.
 
 ## 10. What an auditor should attack hardest

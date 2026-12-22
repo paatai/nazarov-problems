@@ -31,3 +31,4 @@ and an obstruction, unaudited). No further audit is commissioned for this target
 files are kept as a record of the attempt (all of constructor B is unaudited). Smallest missing lemma: MLB (a probabilistic Harnack inequality for
 g^{−2}∇·(g²∇)) or ML1.
 
+**Superseded (21 December 2026).** N174 is answered in `targets/reverse-jensen/` (hostile audit and blind reconstruction passed): an explicit supermartingale of the conditioned process.

@@ -26,7 +26,9 @@
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} M.~Frazier, F.~Nazarov, I.~Verbitsky, \emph{Global estimates for kernels of Neumann series and Green's functions}, J.\ London Math.\ Soc.\ (2) \textbf{90} (2014), no.~3, 903--918; arXiv:1403.3945, DOI 10.1112/jlms/jdu057 \cite{FNV}. Location: \S1, after Theorem~1.2, around (1.9)--(1.10), pp.~5--6 of arXiv v1.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer YES, in the sense of a supermartingale argument: (1.10) is proved, for all $0<\alpha\le2$ and under the
+hypotheses of \cite{FNV}, by an explicit supermartingale of the conditioned process, in the manner of Khas'minskii's lemma. An example shows that the quasi-metric hypothesis cannot simply be dropped.
+The source does not say what ``probabilistic'' should mean; the section \emph{Our progress} states what is achieved and what is not.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,7 +56,9 @@ and, if $\|T\|_{L^2(\omega)\to L^2(\omega)}<1$ for $Tf(x)=\int_\Omega G(x,y)f(y)
 \]
 For $\alpha=2$, (1.9) holds and $E_{x,y}[\int_0^\zeta q(X_t)\,dt]=G_2(x,y)/G(x,y)$, so (1.8) is the ``reverse Jensen'' inequality (1.10) for Brownian motion conditioned to hit $y$ before leaving $\Omega$ (for $0<\alpha<2$, the analogous conditional gauge of the $\alpha$-stable process).
 \begin{problem*}
-Give a probabilistic proof of (1.10), i.e.\ of the upper bound $E_{x,y}[e^{\int_0^\zeta q(X_t)dt}]\le\exp(C\,E_{x,y}[\int_0^\zeta q(X_t)dt])$ under $\|T\|<1$, with $C$ depending only on $\Omega$, $\alpha$ and $\|T\|$.
+Give a probabilistic proof of (1.10), i.e.\ of the upper bound
+\[E_{x,y}\bigl[e^{\int_0^\zeta q(X_t)dt}\bigr]\le\exp\Bigl(C\,E_{x,y}\Bigl[\int_0^\zeta q(X_t)dt\Bigr]\Bigr)\]
+under $\|T\|<1$, with $C$ depending only on $\Omega$, $\alpha$ and $\|T\|$.
 \end{problem*}
 This is a question about a method of proof; the inequality itself is a theorem.
 
@@ -64,11 +68,95 @@ This is a question about a method of proof; the inequality itself is a theorem.
 \item \emph{Conditional gauge theory} proves finiteness and two-sided boundedness of the conditional gauge (Chung--Zhao \cite{CZ}; Chen \cite{Ch}; Chen--Song \cite{CS}), not the exponential-of-the-mean bound (1.10).
 \item \emph{Later work by the authors' school} uses only the analytic method: Grigor'yan--Verbitsky \cite{GV}; Frazier--Verbitsky \cite{FV17}; Frazier--Verbitsky \cite{FV20} (uniform domains), which notes that ``the so-called Conditional Gauge Theorem fails in this setup''.
 \item \emph{Difficulty.} $E_{x,y}\int_0^\zeta q(X_t)\,dt$ may be unbounded in $(x,y)$, so Khasminskii-type arguments, which need $\sup E\int q<1$, do not apply directly.
-\item \emph{Most recent confirmation of openness.} Only \cite{FNV} itself; no probabilistic proof was found among the 24 citing works, by full-text search, or on the web (openness check of 2026-12-06).
+\item \emph{Khas'minskii-type bounds with a scale.} Let $A_1\subset\dots\subset A_k$ be absorbing sets of a kernel, so that it moves only from a slice $A_j\setminus A_{j-1}$ to slices with a smaller or equal index. If the kernel is small on each slice and bounded from
+slice to slice, then its Neumann series is at most (local constant)$\,\times\,$(exponential of the number of slices): Bogdan--Hansen--Jakubowski \cite[Theorem~3.2]{BHJ}. For kernels on space-time with $KqK\le(\eta+Q)K$, $\eta<1$ and $Q$ superadditive in time, see
+Bogdan--Jakubowski--Sydor \cite{BJS}. Both need a scale, such as time, along which the motion is monotone. For Brownian motion conditioned by a harmonic function $h$, the scales $\{h\approx2^m\}$ were used by Cranston and McConnell \cite{CM} to bound the mean lifetime.
+\item \emph{Most recent confirmation of openness.} Only \cite{FNV} itself. No probabilistic proof was found in the works that cite \cite{FNV} (three of them from 2026) or on the web (checks of 6 and 21 December 2026).
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+The answer is yes, if a proof by a supermartingale is accepted as probabilistic. The inequality (1.10) itself is a theorem of \cite{FNV}. New, as far as we can tell, are the proof, the one-sided form for processes that need not be symmetric, and the example at the end.
+
+\smallskip\noindent\textbf{Setting.} Let $0<\alpha\le2$, and let $\Omega$, $G$, $q$, $\omega$, $T$ be as in the restatement above; $\Omega$ is connected, $G$ is quasi-metrically modifiable with a constant $\kappa\ge1$, and $\|T\|<1$. Let $X$ be the process with
+generator $-(-\Delta)^{\alpha/2}$, that is, Brownian motion with generator $\Delta$ if $\alpha=2$ and an isotropic $\alpha$-stable process if $\alpha<2$, killed on leaving $\Omega$. For $x\ne y$ in $\Omega$ let $P_{x,y}$ be the law of $X$ started at $x$ and conditioned to hit $y$, that is, the Doob transform with
+$h=G(\cdot,y)$; let $\zeta$ be its lifetime and $A_t=\int_0^{t\wedge\zeta}q(X_s)\,ds$.
+
+\smallskip\noindent\textbf{Theorem.} \emph{There is a constant $C=C(\kappa,\|T\|)$ with the following property. If $E_{x,y}[A_\zeta]<\infty$, then the function $\Phi:\Omega\setminus\{y\}\to[1,\infty]$ defined below satisfies
+$\Phi(x)\le\exp\bigl(C\,E_{x,y}[A_\zeta]\bigr)$, and}
+\[
+M_t=e^{A_t}\,\Phi(X_t)\quad(t<\zeta),\qquad M_t=e^{A_\zeta}\quad(t\ge\zeta),
+\]
+\emph{is a supermartingale under $P_{x,y}$. Hence $E_{x,y}[e^{A_\zeta}]\le M_0=\Phi(x)\le\exp\bigl(C\,E_{x,y}[A_\zeta]\bigr)$, which is} (1.10).
+
+\smallskip\noindent\emph{Proof.} \emph{Step 1 (the conditioned process).} Under $P_{\cdot,y}$ the functional $A$ has the potential operator
+\[
+E_{w,y}\int_0^\zeta g(X_t)\,dA_t=Ug(w):=\int\frac{g(z)\,\mu(dz)}{d(w,z)},\qquad d(w,z)=\frac{h(w)h(z)}{G(w,z)},\quad \mu=h^2\omega .
+\]
+By Ptolemy's inequality for quasi-metrics \cite[Lemma~2.2]{FNV}, $d(u,w)\le K\max\{d(u,v),d(v,w)\}$ with $K=4\kappa^2$. The metrization lemma (\cite[Lemma~2.4]{FNV}, whose proof uses the inequality in this form) gives, with $\beta=2\log_2K$, a function $D\ge0$ such that
+$D(u,w)\le D(u,v)+D(v,w)$ and $D^\beta\le d\le K^2D^\beta$; it is universally measurable in each variable.
+The map $g\mapsto hg$ is an isometry of $L^2(\mu)$ onto $L^2(\omega)$ that carries $U$ into $T$, so $U$ has the norm $\|T\|$ on $L^2(\mu)$.
+
+\emph{Step 2 (scale and local gauge).} Fix $\gamma>1$ with $\gamma\|T\|<1$ and put $\delta=2\log\gamma$, $c=(1-\gamma^{-2/\beta})^{-\beta}$. Off the point $x$, which has $\mu$-measure $0$, let
+\[
+\xi(z)=\beta\log D(x,z),\qquad f=e^{-\xi/2}=D(x,\cdot)^{-\beta/2},\qquad \psi=\frac1f\sum_{k\ge0}\gamma^kU^kf\ge1,\qquad \nu=c\,f^2\psi\,\mu .
+\]
+The scale $\xi$ measures the progress of the path from $x$ to $y$; in $\R^n$ with $\alpha=2$, $n\ge3$, one can take $\xi(z)=(n-2)\log\frac{|z-x|}{|z-y|}$ up to an additive constant. The function $\psi$ is a gauge in which progress is discounted:
+$\psi(w)=1+\gamma\,E_{w,y}\int_0^\zeta e^{\gamma A_t-\frac12(\xi(X_t)-\xi(w))}dA_t$. Two facts are used.
+
+(a) First-step analysis: $\psi=1+\gamma\,e^{\xi/2}\,U(e^{-\xi/2}\psi)$.
+
+(b) Forgetting: if $\xi(z)>\xi(w)+\delta$, then $D(w,z)\ge D(x,z)-D(x,w)\ge(1-\gamma^{-2/\beta})D(x,z)$, hence $1/d(w,z)\le c\,f(z)^2$. So in any set beyond the level $\xi(w)+\delta$ the path from $w$ collects in the mean at most $cK^2$ times as much as the path from $x$.
+
+\emph{Step 3 (the supermartingale).} Put $\Psi(x)=\infty$ and, for $w\ne x$,
+\[
+\Psi(w)=\psi(w)\inf_{s\ge\xi(w)}\exp\bigl(\tfrac12(s-\xi(w))+\nu\{\xi>s\}\bigr),\qquad \Phi=1+U\Psi .
+\]
+So $\Psi$ is the gauge at the present scale times the exponential of what is still to be collected; the infimum allows to skip scales that carry too much mass. Claim: $\Phi\le\Psi$. Let $w\ne x$, $\psi(w)<\infty$, $s\ge\xi(w)$ and $\nu\{\xi>s\}<\infty$. In the integral
+$U\Psi(w)$ estimate $\Psi(z)$ by the value $s+\delta$ in its infimum if $\xi(z)\le s+\delta$, and by the value $\xi(z)$ if $\xi(z)>s+\delta$. By (a) and (b) the two parts are at most (in the second one, expand the exponential under the integral)
+\[
+e^{\frac12(s-\xi(w))+\nu\{\xi>s+\delta\}}\bigl(\psi(w)-1\bigr)\qquad\text{and}\qquad\int_{\{\xi>s+\delta\}}e^{\nu\{\xi>\xi(z)\}}\,\nu(dz)\le e^{\nu\{\xi>s+\delta\}}-1 .
+\]
+Together with the term $1$ this is at most $\psi(w)\exp(\frac12(s-\xi(w))+\nu\{\xi>s\})$, and the claim follows. If $\Phi(x)<\infty$, then, with $\Phi(X_t):=1$ for $t\ge\zeta$, the process $\Phi(X_t)+\int_0^{t\wedge\zeta}\Psi(X_s)\,dA_s$ is a martingale under $P_{x,y}$, so the drift of $M_t=e^{A_t}\Phi(X_t)$ is $e^{A_t}(\Phi-\Psi)(X_t)\,dA_t\le0$.
+(To make this precise, stop when $A$ reaches $n$, and let $n\to\infty$ with Fatou's lemma.)
+
+\emph{Step 4 (the initial value).} Since $1/d(x,z)\le f(z)^2$, the same estimate gives $\Phi(x)\le1+\int e^{\nu\{\xi>\xi(z)\}}\,\nu(dz)\le e^{\nu(\Omega)}$. By the Cauchy--Schwarz inequality and $f^2\le K^2/d(x,\cdot)$,
+\[
+\nu(\Omega)=c\,\Bigl\langle f,\sum_{k\ge0}\gamma^kU^kf\Bigr\rangle_{L^2(\mu)}\le\frac{c}{1-\gamma\|T\|}\int f^2\,d\mu\le\frac{cK^2}{1-\gamma\|T\|}\,E_{x,y}[A_\zeta].\qquad\square
+\]
+
+\smallskip\noindent\textbf{In which sense this answers the question.} The proof works with the random variable $A_\zeta$ under $P_{x,y}$: first-step analysis, a comparison of the mean occupation from different starting points, and a supermartingale. No bound for the iterated kernels $G_j$
+is proved or used. The two hypotheses enter through two analytic steps: the quasi-metric property through the triangle inequality in (b), and $\|T\|<1$ through the Cauchy--Schwarz inequality in Step~4. The function $f$, the scale (there $D(x,\cdot)/D(y,\cdot)$) and the
+splitting into small and big steps are taken from the proof in \cite{FNV}; the supermartingale replaces the combinatorics of chains of points. The process is not indispensable: iteration of $1+U\Psi\le\Psi$ gives $\sum_kU^k1(x)\le\Phi(x)$, which is a short analytic proof
+of the upper bound in \cite[Corollary~3.3]{FNV}, also for the Riesz kernels with $2<\alpha<n$. These are not Green functions of Markov processes (they violate the maximum principle), so there (1.10) has no meaning.
+
+\smallskip\noindent\textbf{More general forms.} (i) The theorem holds for every Borel right process that has a symmetric Borel Green function $G>0$ with respect to a $\sigma$-finite measure, with excessive $G(\cdot,y)$, if $G$ is quasi-metrically modifiable; and also for conditioning by an excessive limit $h>0$ of functions
+$c_jG(\cdot,y_j)$, such as a Martin kernel.
+
+(ii) Symmetry and lower bounds are not needed. \emph{Let $A$ be a continuous additive functional of a Borel right process on $E$, $\mu$ a $\sigma$-finite measure, and $d\ge0$ a Borel function on $E\times E$ with $d(u,w)\le K\max\{d(u,v),d(v,w)\}$. Suppose that
+$E_w\int_0^\zeta1_B(X_t)\,dA_t\le\int_B\mu(dz)/d(w,z)$ for all $w$ and $B$, and that this potential operator has norm at most $\rho<1$ on $L^2(\mu)$. Then $E_x[e^{A_\zeta}]\le\exp\bigl(C(K,\rho)\int\mu(dz)/d(x,z)\bigr)$ for every $x\in E$.} (The argument of \cite{FNV} can be adapted
+to give this inequality as well.)
+
+(iii) For example, let $V\subset\Omega$ be open with exit time $\tau_V$, let $T_Vg(w)=E_w\int_0^{\tau_V}(gq)(X_t)\,dt$ have norm less than $1$ on $L^2(V,\omega)$, and let $\|T\|$ be arbitrary. Then for $x\in V$
+\[
+E_{x,y}\bigl[e^{A_{\tau_V\wedge\zeta}}\bigr]\le\exp\Bigl(C(\kappa,\|T_V\|)\,E_{x,y}\Bigl[\int_0^\zeta(q1_V)(X_t)\,dt\Bigr]\Bigr);
+\]
+on the right stands the mean of all that is collected in $V$, also after the first exit.
+
+\smallskip\noindent\textbf{A geometric hypothesis is needed.} \emph{For all $\rho\in(0,1)$ and $R<\infty$ there are a symmetric Markov chain with killing on a finite set, a function $q\ge0$ and states $x,y$ with $\|T\|=\rho$, $E_{x,y}[A_\zeta]\le4\rho$ and $E_{x,y}[e^{A_\zeta}]\ge R$.}
+So symmetry and $\|T\|<1$ alone do not give (1.10) with a constant $C(\|T\|)$. Example: the states are $x,v_0,\dots,v_L,y$; the jump rates in both directions are $1$ between $x$ and $v_0$, $2^{i+1}$ between $v_i$ and $v_{i+1}$, $2^L$ between $v_L$ and $y$, and $L$ between $x$ and $y$;
+the chain is killed at $y$ with rate $2^{L+1}L$; $q(v_i)=b2^i$ and $q=0$ elsewhere, with $b\in[\rho/7,2\rho]$ chosen so that $\|T\|=\rho$. Since the chain is killed only at $y$, the function $G(\cdot,y)$ is constant, and $P_{x,y}$ is the law of the chain itself, started at $x$. With probability $L/(L+1)$ it jumps from $x$ directly to $y$; otherwise it goes to $v_0$, and from there it collects a mean of at least $b/2$ at each of the $L+1$ states $v_i$.
+So $E_{x,y}[A_\zeta]\le2b$, while $E_{x,y}[e^{A_\zeta}]\ge e^{b(L+1)/2}/(L+1)\to\infty$ as $L\to\infty$, by Jensen's inequality. Here (b) fails.
+
+\smallskip\noindent\textbf{What remains.} The proof does not construct anything path by path. A pathwise argument, for example a decomposition at the last exits from the sets $\{\xi\le k\}$ into pieces that are nearly independent, is not known to us.
+
+\smallskip\noindent\textbf{A second proof.} The blind reconstruction of these results contains a different probabilistic proof. The sets $\{K^{k-1}<d(x,\cdot)\le K^k\}$ are the shells of the path from $x$ to $y$. By H\"older's inequality one may delete every $N$-th shell
+at the price of replacing $A$ by $\gamma A$. After that, a path at a smaller scale sees the next block of shells at most $K$ times better than $x$ does, so each block multiplies $E_{x,y}[e^{\gamma A_\zeta}]$ by at most $1+C\mu(B)/r$, where $B=\{d(x,\cdot)\le r\}$ and $r$ is the outer radius of the block.
+The product over the blocks is (1.10). Here the supermartingale is a geometric mean of martingales, times a decreasing factor.
+
+\smallskip\noindent Full proofs: \texttt{constructor\_A.md} (first proof) and \texttt{blind\_reconstruction\_A.md} (second proof)\\in the folder \texttt{targets/reverse-jensen/}. The audit record is \texttt{AUDIT.md} there.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -79,5 +167,8 @@ No progress yet.
 \bibitem{GV} A.~Grigor'yan, I.~Verbitsky, \emph{Pointwise estimates of solutions to semilinear elliptic equations and inequalities}, J.\ Anal.\ Math.\ \textbf{137} (2019), 559--601; arXiv:1511.03188.
 \bibitem{FV17} M.~Frazier, I.~Verbitsky, \emph{Positive solutions to Schr\"odinger's equation and the exponential integrability of the balayage}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{67} (2017), 1393--1425; arXiv:1509.09005.
 \bibitem{FV20} M.~W.~Frazier, I.~E.~Verbitsky, \emph{Positive solutions and harmonic measure for Schr\"odinger operators in uniform domains}, arXiv:2011.04083.
+\bibitem{BHJ} K.~Bogdan, W.~Hansen, T.~Jakubowski, \emph{Localization and Schr\"odinger perturbations of kernels}, Potential Anal.\ \textbf{39} (2013), 13--28; doi:10.1007/s11118-012-9320-y.
+\bibitem{BJS} K.~Bogdan, T.~Jakubowski, S.~Sydor, \emph{Estimates of perturbation series for kernels}, J.\ Evol.\ Equ.\ \textbf{12} (2012), 973--984; arXiv:1201.4538.
+\bibitem{CM} M.~Cranston, T.~R.~McConnell, \emph{The lifetime of conditioned Brownian motion}, Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{65} (1983), 1--11.
 \end{thebibliography}
 \end{document}
