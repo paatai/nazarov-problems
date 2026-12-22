@@ -1,0 +1,4 @@
+stress test, 300 families on up to 40 scales: (6.7) 1.89 (must be <= 3), (6.8) 3.72, (6.9) 2.52
+Lemma 6.1, 400 random trees: largest violation of (6.1), of the complementarity and of the mass bound: 4.2e-12
+spikes    eta=1.0 heavy= 116 |c| in [2^-10,2^-6] s_J=2.02e-03 r_c/|c|<=5.5 | w/(eta|c|)<=2.30(4) | tree: slack -2.4e-12 compl 5.5e-12 mass/w 0.544(1) | Om1-1-<Om> on heavy >= 3.76e-03, light max<Om>/(eta 2^-n)=0.91(1) | reg part of (hOm1)' in [-4.92,0.90]eta | (6.9) sum<=3.27 | (6.7) 1.56(3) | (6.8) 3.39
+onespike  eta=1.0 heavy=  65 |c| in [2^-10,2^-4] s_J=7.94e-03 r_c/|c|<=9.7 | w/(eta|c|)<=1.97(4) | tree: slack -2.1e-11 compl 2.1e-11 mass/w 0.561(1) | Om1-1-<Om> on heavy >= 2.10e-02, light max<Om>/(eta 2^-n)=0.96(1) | reg part of (hOm1)' in [-4.47,-0.01]eta | (6.9) sum<=3.30 | (6.7) 1.73(3) | (6.8) 3.27
