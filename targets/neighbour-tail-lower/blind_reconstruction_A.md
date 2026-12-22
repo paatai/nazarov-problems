@@ -55,7 +55,7 @@ Let λ = 0. M is real on ℝ, M(x) = e^x(1+2e^{3x}cos rx).
 
 *(a) Zeros on the axis.* If −π/2 ≤ rx ≤ π/2, then M(x) ≥ e^x > 0. If rx < −π/2, then 2e^{3x} ≤ 2e^{−3π/2} < 1, so M > 0. On π/2 < rx < π the function 1+2e^{3x}cos rx has the derivative 2e^{3x}(3cos rx−r sin rx) < 0; it decreases from 1 to 1−2e^{3π/r} < 0. So the first zero x_b is simple and π/2 < rx_b < π.
 
-*(b) Critical points on the axis.* M'(x) = e^xφ(x), φ(x) = 1+2e^{3x}(4cos rx−r sin rx). For rx < −π/2, |2e^{3x}(4cos rx−r sin rx)| ≤ 2√17e^{−3π/2} < 1, so φ > 0. For −π/2 ≤ rx ≤ arctan(4/r) we have 4cos rx−r sin rx ≥ 0, so φ ≥ 1. For arctan(4/r) < rx ≤ π/2, 4cos rx−r sin rx is negative and decreasing, so φ is strictly decreasing, from 1 to 1−2re^{3π/(2r)} < 0. For π/2 < rx < rx_b, φ(x) = [1+2e^{3x}cos rx]+2e^{3x}(3cos rx−r sin rx); at x_b the first bracket is 0, and φ' < 0 as long as 3(4cos−r sin)−4r sin−r²cos < 0, which is true on (π/2,π) as 12−r² > 0; so φ < 0 there. Hence there is exactly one critical point x_s < x_b, arctan(4/r) < rx_s < π/2, V_x = M'/M > 0 on (−∞,x_s) and < 0 on (x_s,x_b).
+*(b) Critical points on the axis.* M'(x) = e^xφ(x), φ(x) = 1+2e^{3x}(4cos rx−r sin rx). For rx < −π/2, |2e^{3x}(4cos rx−r sin rx)| ≤ 2√17e^{−3π/2} < 1, so φ > 0. For −π/2 ≤ rx ≤ arctan(4/r) we have 4cos rx−r sin rx ≥ 0, so φ ≥ 1. For arctan(4/r) < rx ≤ π/2, 4cos rx−r sin rx is negative and decreasing, so φ is strictly decreasing, from 1 to 1−2re^{3π/(2r)} < 0. On π/2 ≤ rx < π we have φ'(x) = 2e^{3x}((12−r²)cos rx−7r sin rx) < 0, so φ < 0 there as well. Hence there is exactly one critical point x_s < x_b, arctan(4/r) < rx_s < π/2, V_x = M'/M > 0 on (−∞,x_s) and < 0 on (x_s,x_b).
 
 *(c) Type.* φ(x_s) = 0 means 2re^{3x_s}sin rx_s = 1+8E, E = e^{3x_s}cos rx_s > 0. Since M'' = e^x+2e^{4x}((16−r²)cos rx−8r sin rx), this gives M''(x_s) = −e^{x_s}(7+(32+2r²)E), and M(x_s) = e^{x_s}(1+2E). V is harmonic, so V_yy = −V_xx = −M''/M = (7+(32+2r²)E)/(1+2E) at x_s, a number between 7 and 16+r² ≤ 17. V_xy = 0 by symmetry. So x_s is a nondegenerate saddle.
 
@@ -73,7 +73,7 @@ On the line x = x_s the second formula vanishes at y = 0. Using cosh 2ry−1 = 2
 
 (3.2) e^{−2x_s}|M|²V_x(x_s,y) ≥ (16e^{6x_s}−98e^{3x_s})sinh²ry > 0 for y > 0.
 
-So for ω' = ∇V the set {x ≥ x_s, y ≥ 0} is invariant (on y = 0 the field is tangent). By (3.2) V_xyy(x_s) > 0; the unstable curve of x_s for ω' = ∇V is x = x_s+γy²+…, where invariance gives γ(2V_yy−V_xx) = ½V_xyy, so γ > 0: the curve that leaves x_s into the upper half-plane enters Q = {x > x_s, y > 0} and stays there. By (3.1) y increases. On {x ≥ x_s, y ≥ y_0}, y_0 > 0, V_y ≥ (2re^{3x}−14)sinh(2ry)e^{5x}/(e^x+2e^{4x}cosh ry)² ≥ c tanh(ry_0) and |∇V| = |M'/M| is bounded (|M| ≥ 2e^{4x}sinh ry_0−e^x for large x, and M ≠ 0, periodic-type behaviour for bounded x). So the curve exists for all times and y → ∞.
+So for ω' = ∇V the set {x ≥ x_s, y ≥ 0} is invariant (on y = 0 the field is tangent). By (3.2) V_xyy(x_s) > 0; the unstable curve of x_s for ω' = ∇V is x = x_s+γy²+…, where invariance gives γ(2V_yy−V_xx) = ½V_xyy, so γ > 0: the curve that leaves x_s into the upper half-plane enters Q = {x > x_s, y > 0} and stays there. By (3.1) y increases. On {x ≥ x_s, y ≥ y_0}, y_0 > 0, V_y ≥ (2re^{3x}−14)sinh(2ry)e^{5x}/(e^x+2e^{4x}cosh ry)² ≥ c tanh(ry_0) and |∇V| = |M'/M| is bounded: |M'| ≤ 11e^{4x+ry} and |M| ≥ 2e^{4x}sinh ry−e^x ≥ c(y_0)e^{4x+ry} outside a bounded part of this set, and on the bounded part M ≠ 0 by (3.1). So the curve exists for all times and y → ∞.
 
 *(e) The parameter λ.* The saddle continues by the implicit function theorem. At λ = 0 the left branch is (−∞,x_s). For small |λ| it reaches a half-plane Re ω ≤ −X_0 near the axis, in which |M_λe^{−ω}−1| ≤ Ce^{3Re ω}; there V_x ≥ ½, |V_y| ≤ Ce^{3Re ω}, so it goes to −∞ and Im ω converges. arg M_λ is constant along it and is asymptotic to Im ω (at λ = 0, 1+2e^{3x}cos rx > 0 on (−∞,x_s], so no multiple of 2π appears). Hence y(λ) = arg M_λ(s(λ)), y(0) = 0. As M'_λ(s(λ)) = 0,
 
@@ -99,13 +99,13 @@ Our F is a finite sum ΣT_j. If f = T_j(1+𝖤) near I_j, then
 (4.1) −∇U_f = z−w_j−\overline{𝖤'/(1+𝖤)}.
 
 ### 4.2 Crossings
-At a *crossing* x two or three cells meet: x is the end of I_j for the *incoming* cells and the beginning of I_{j'} for the one *outgoing* cell, and the values U_j(x) are equal for the cells at x. The velocities v_j = x−w_j are τ_je_j, respectively σ_{j'}e_{j'}. Let κ be the scale at x and ϕ_j = θ_j+Im(xw̄_j). By (1.1) the sum of the cells at x is e^{u_0}k_x(x+ζ)e^{iϕ_{j'}}G_0(κζ) with a function G_0 = Σe^{i(ϕ_j−ϕ_{j'})−v̄_jζ}. There are three types; e is the direction of the outgoing cell and |v_{j'}| = κ:
+At a *crossing* x two or three cells meet: x is the end of I_j for the *incoming* cells and the beginning of I_{j'} for the one *outgoing* cell, and the values U_j(x) are equal for the cells at x. The velocities v_j = x−w_j are τ_je_j, respectively σ_{j'}e_{j'}. Let κ be the scale at x and ϕ_j = θ_j+Im(xw̄_j). By (1.1) the sum of the cells at x is e^{u_0}k_x(x+ζ)e^{iϕ_{j'}}G_0(κζ) with G_0(ω) = Σe^{i(ϕ_j−ϕ_{j'})−v̄_jω/κ}, u_0 = U_j(x). There are three types; e is the direction of the outgoing cell and |v_{j'}| = κ:
 
 - **hop**: one incoming cell, v = λκe_1, 2 ≤ λ ≤ 2.1, |arg(e_1/e)| ≤ φ_0; G_0(ω) = e^{−it}e^{−λē_1ω}+e^{−ēω}, t = ϕ_{j'}−ϕ_j;
 - **vertex**: two incoming cells, v_1 = κ(4+i)e with the relative phase β, v_2 = κ(4−i)e with the relative phase α; G_0(ω) = M_{α,β}(−ēω), M_{α,β}(ω) = e^ω+e^{iβ+(4−i)ω}+e^{iα+(4+i)ω}. For α = β = 0 this is M of Proposition 3 with r = 1;
 - **terminal crossing**: one incoming cell, v = 2κe, relative phase π: G_0(ω) = −e^{−2ēω}+e^{−ēω}.
 
-For a cell j at x put P_j(ω) = −Im(v̄_jω/κ), the phase of its term up to the constant. *Coordinates.* In an incoming cell we use the section Σ_j^- = {Re((z−w_j)ē_j) = τ_j−R/κ} with the coordinate p = τ_j²a; in an outgoing cell Σ_j^+ = {Re((z−w_j)ē_j) = σ_j+R/κ} with p = σ_j²a. There P_j = p(1+O(R/κ²)). R is a large constant, chosen below.
+For a cell j at x put P_j(ω) = −Im(v̄_jω/κ), the phase of its term up to the constant. *Coordinates.* (κ is always the scale of the crossing.) In an incoming cell we use the section Σ_j^- = {Re((z−w_j)ē_j) = τ_j−R/κ} with the coordinate p = τ_j²a; in an outgoing cell Σ_j^+ = {Re((z−w_j)ē_j) = σ_j+R/κ} with p = σ_j²a. There P_j = p(1+O(R/κ²)). R is a large constant, chosen below.
 
 **Lemma 2 (models).** There are absolute φ_0, η_1, R_0, C > 0 such that for all R ≥ R_0 the following is true for the flow of −∇log|G_0| (κ = ∞, P in place of p); δ_R = Ce^{−R/5}.
 
@@ -130,9 +130,9 @@ Let G be holomorphic in |ω| ≤ 2R with |G−G_0| ≤ κ^{−2} there, and cons
 ### 4.4 Transit through a cell
 Let j be a cell with κ/q ≤ σ_j ≤ κ, 2κ ≤ τ_j ≤ √17κ, q = 2^{1/10}, and 𝒯_j = {z: σ_j+R/κ ≤ Re((z−w_j)ē_j) ≤ τ_j−R/κ, |a(z)| ≤ κ^{−2}}. For z ∈ 𝒯_j let d(z) be the distance of Re((z−w_j)ē_j) from {σ_j,τ_j}.
 
-**Lemma 4.** Let f = T_j(1+𝖤) in 𝒯_j with |𝖤^{(l)}| ≤ C_2κ^l(e^{−c_2κd(z)}+η), l = 0, 1, 2, and ηκ² ≤ 1. For every δ > 0 there are R(δ), K(δ,R) such that for R ≥ R(δ), κ ≥ K(δ,R), η ≤ κ^{−3}: the curves of −∇U_f that start on Σ_j^+ at p with |p| ≤ 1/100 (|p| ≤ 1/22 if τ_j ≤ 2.1κ) reach Σ_j^- at (τ_j/σ_j)²p+r(p), |r|+|r'| ≤ δ. If f, f̃ are two such functions and |(f−f̃)/T_j| ≤ η̃ in the κ^{−1}-neighbourhood of 𝒯_j, the values r differ by at most Cκ²η̃.
+**Lemma 4.** Let f = T_j(1+𝖤) in 𝒯_j with |𝖤^{(l)}| ≤ C_2κ^l(e^{−c_2κd(z)}+η), l = 0, 1, 2, and ηκ² ≤ 1. For every δ > 0 there are R(δ), K(δ,R) such that for R ≥ R(δ), κ ≥ K(δ,R), η ≤ κ^{−3}: the curves of −∇U_f that start on Σ_j^+ at p with |p| ≤ 1/100 (|p| ≤ 1/25 if τ_j ≤ 2.1κ) reach Σ_j^- at (τ_j/σ_j)²p+r(p), |r|+|r'| ≤ δ; so |p| ≤ 1/5 there (17/100, respectively (2q)²/25 < 0.19). If f, f̃ are two such functions and |(f−f̃)/T_j| ≤ η̃ in the κ^{−1}-neighbourhood of 𝒯_j, the values r differ by at most Cκ²η̃.
 
-*Proof.* With z = w_j+s(1−ia)e_j, (4.1) gives ṡ = s+O(|𝖤'|), ȧ = O(|𝖤'|/s) (|a| ≤ 1), so |da/ds| ≤ C|𝖤'|/κ², and |∂_a(da/ds)| ≤ C(κ|𝖤''|+κ|𝖤'|²+|𝖤'|)/κ². Hence κ²|Δa| ≤ C∫|𝖤'|ds ≤ C(e^{−c_2R}+κ²η), and the integral of the derivative is ≤ C(e^{−c_2R}+κ²η). Since a is conserved up to this error, p changes from σ_j²a to τ_j²a+r. The last statement follows in the same way with Cauchy's estimates. ∎
+*Proof.* With z = w_j+s(1−ia)e_j and 𝖾 = −ē_j\overline{𝖤'/(1+𝖤)}, (4.1) gives ṡ = s+Re 𝖾, ȧ = −(a Re 𝖾+Im 𝖾)/s, so |da/ds| ≤ C|𝖤'|/κ², and |∂_a(da/ds)| ≤ C(κ|𝖤''|+κ|𝖤'|²+|𝖤'|)/κ². Hence κ²|Δa| ≤ C∫|𝖤'|ds ≤ C(e^{−c_2R}+κ²η), and the integral of the derivative is ≤ C(e^{−c_2R}+κ²η). Since a is conserved up to this error, p changes from σ_j²a to τ_j²a+r. The last statement follows in the same way with Cauchy's estimates. ∎
 
 ---
 
@@ -194,9 +194,9 @@ For z ∈ I_j and a cell i let gap_i(z) = U_j(z)−U_i(z).
 
 *Step 2: cells on one path.* Let c_0,…,c_m, m ≥ 1, be consecutive cells on the way downstream, with directions in a sector of opening ≤ π/2. Then
 
-(5.4) (w_{c_m}−w_{c_0})·e_{c_m} ≥ 0.8κ and (w_{c_m}−w_{c_0})·e_{c_0} ≥ 0.8κ.
+(5.4) (w_{c_m}−w_{c_0})·e_{c_m} ≥ 0.8κ and (w_{c_m}−w_{c_0})·e_{c_0} ≥ 0.8κ (κ the larger one of the scales of c_0, c_m).
 
-Indeed w_{c_{k+1}}−w_{c_k} = τ_ke_k−σ_{k+1}e_{k+1}, so the first product is τ_0(e_0·e_m)−σ_m+Σ_{k=1}^{m−1}(τ_k−σ_k)(e_k·e_m). All scalar products are ≥ 0. For m = 1 it is ≥ 2κcos φ_*−κ (hop), 4κ−κ (vertex) or κ (terminal). For m ≥ 2 the term k = m−1 is ≥ κcos φ_* (hop) or 3κ (vertex), and the term k = m−2 (for m = 2: τ_0(e_0·e_m)) is ≥ 0.85κ; so the sum is ≥ 0.8κ. The second product is τ_0−σ_m(e_m·e_0)+Σ(τ_k−σ_k)(e_k·e_0) ≥ τ_0−σ_m ≥ 2κ'−qκ' with the smaller scale κ'.
+Indeed w_{c_{k+1}}−w_{c_k} = τ_ke_k−σ_{k+1}e_{k+1}, so the first product is τ_0(e_0·e_m)−σ_m+Σ_{k=1}^{m−1}(τ_k−σ_k)(e_k·e_m). All scalar products are ≥ 0. For m = 1 it is ≥ 2κcos φ_*−κ (hop), 4κ−κ (vertex) or κ (terminal). For m ≥ 2 the term k = m−1 is ≥ κcos φ_* (hop) or 3κ (vertex), and the term k = m−2 (for m = 2: τ_0(e_0·e_m)) is ≥ 0.85κ; so the sum is ≥ 0.8κ. The second product is τ_0−σ_m(e_m·e_0)+Σ(τ_k−σ_k)(e_k·e_0) ≥ τ_0−σ_m ≥ 2κ'−qκ' ≥ 0.92κ' ≥ 0.85κ with the smaller scale κ' ≥ κ/q.
  Let i be upstream of j on such a path, and move from the end x of I_i downstream to z. On the cell c the derivative of U_c−U_i in the direction e_c is (w_c−w_i)·e_c ≥ 0.8κ/q, and U_c−U_i = 0 at x. So gap_i(z) ≥ 0.7κ·(length of the path from x to z). In the same way for i downstream of j, with (w_i−w_c)·e_c ≥ 0.8κ/q. If i and j do not meet, the path contains a whole cell, of length ≥ κ/q. By Step 1 and the last remark this covers all pairs on one edge or on consecutive edges with D < 300 max: the directions between z and I_i lie in a sector of opening ≤ π/2 (one straight part, one turning part, a vertex, and the straight part behind it).
 
 *Step 3: siblings.* z ∈ ε(v) (left), i ∈ ε(v'), D < 300κ. Let i^* be the mirror cell of i, and let X(z) be the distance from the axis of p. Since |z−w_i|²−|z−w_{i^*}|² = 4X(z)X(w_{i^*}),
@@ -205,7 +205,7 @@ The horizontal component of all directions on ε(v) is ≥ sin θ_* = 1/√17. S
 
 **Corollary 6.** For K ≥ K(R,m_*,Γ): (a) In 𝒯_j (j not a source cell and not the last cell) Σ_{i≠j}(1+|w_i−w_j|/κ)²|T_i/T_j| ≤ C_2e^{−c_2κd(z)}, C_2, c_2 absolute. (b) At a crossing x, F(x+ζ) = e^{u_0}k_x(x+ζ)e^{iϕ}G(κζ) with |G−G_0| ≤ e^{−κ} for |κζ| ≤ 2R, u_0 = −h(x).
 
-*Proof.* |T_i/T_j| = e^{U_i−U_j}. A point of 𝒯_j has a distance ≤ 5/κ from the axis, which changes U_i−U_j by ≤ 5|w_i−w_j|/κ, that is ≤ 25 for adjacent cells and ≤ gap_i/2 for the others if K is large. The number of cells with dist(z,I_i) ≤ r is ≤ Cr² (r ≥ 1), by the lay-out; so the cells of Lemma 5(b) contribute ≤ e^{−0.1κ²}, and d(z) ≤ 1.6κ. (b) in the same way: at x the cells that do not meet x have gap ≥ 0.3κ². ∎
+*Proof.* |T_i/T_j| = e^{U_i−U_j}. A point of 𝒯_j has a distance ≤ 5/κ from the axis, which changes U_i−U_j by ≤ 5|w_i−w_j|/κ, that is ≤ 30 for adjacent cells and ≤ gap_i/2 for the others if K is large (|w_i−w_j| ≤ Cκ if dist(z,I_i) < 300 max(κ,κ(i)), otherwise |w_i−w_j| ≤ 1.1dist(z,I_i)). *Counting:* every crossing is the end of at most two cells, and two crossings have a distance ≥ cK (on one edge or on consecutive edges the distance is at least the length of the way divided by 8.3; on sibling edges it is ≥ 1.5κ by the horizontal distances from the axis; otherwise it is ≥ g_{i'+1}/4). So at most C cells have dist(z,I_i) < 300 max(κ,κ(i)), and at most Cr² of the others have dist(z,I_i) ≤ r. Hence the cells of Lemma 5(b) contribute ≤ e^{−0.1κ²}, and d(z) ≤ 1.6κ. (b) in the same way: at x the cells that do not meet x have gap ≥ 0.3κ². ∎
 
 ---
 
@@ -232,7 +232,7 @@ By the theorem of Poincaré–Miranda (after scaling of the cube) there is t ∈
 
 ## 7. Proof of (iii)
 
-*Lipschitz constants.* On ε(v), as long as all coordinates are at most 1/22 in modulus (1/100 at the beginning of the last cell), the difference of the coordinates of two curves of the same function grows by a factor ≤ 5 in a cell with τ ≤ 2.1κ, ≤ 18 in the last cell, and ≤ 1+2δ at a hop; altogether by ≤ 18·6^{H} from the beginning of ε(v) to the entry section at p, where H = H_{i+1} is the number of hops of ε(v), level(v) = i+1.
+*Lipschitz constants.* On ε(v), as long as all coordinates are at most 1/25 in modulus (1/100 at the beginning of the last cell), the difference of the coordinates of two curves of the same function grows by a factor ≤ 5 in a cell with τ ≤ 2.1κ, ≤ 18 in the last cell, and ≤ 1+2δ at a hop; altogether by ≤ 18·6^{H} from the beginning of ε(v) to the entry section at p, where H = H_{i+1} is the number of hops of ε(v), level(v) = i+1.
 
 *The offsets.* Let C_3 be a large absolute constant (depending on R). Put d_i = e^{−D_i},
 
@@ -255,7 +255,7 @@ Let f satisfy |f−F|e^{−|z|²/2} ≤ ε_i on S_i for −1 ≤ i ≤ n−2. On
 *Step 2: one edge.* Let v have level i+1. By (6.1) and (D), and by the Lipschitz constants, γ̃_v passes all sections behind the hops of ε(v) at coordinates of modulus ≤ C_Rκ_i²η_i6^{H+1}, and arrives at p at p̃_1 with |(p̃_1−p̃_1^*)−d_{i+1}| ≤ 20C_Rκ_i²η_i6^{H+2} ≤ d_{i+1}/2 (C_3 large). So its offset from the ascending separatrix of s̃_p is in [½d_{i+1}, (3/2)d_{i+1}], on the correct side; for right children in the same way.
 
 *Step 3: all edges.* Claim: *for every ancestor p of v, of level i, let u be the child of p on the way from v; then γ̃_v arrives at p in the cell of ε(u) with an offset in [¼d_{i+1}, 2d_{i+1}] on the correct side.* For p the parent of v this is Step 2. Let it be true for p of level i ≥ 1. By (P) γ̃_v leaves p in the outgoing cell at a distance ≤ C_R(2d_{i+1})^{1−C_R/κ_i²} from γ̃_p (in the coordinate of the section), and until the entry section at the parent of p this distance grows by at most 18·6^{H_i}; by (7.1) it is then ≤ d_i/4. (During the way the coordinates of γ̃_p itself are ≤ C_Rκ²η6^{H}, or |p_u| ≤ η_0 at the beginning, so all lemmas apply.) As the offset of γ̃_p is in [½d_i,(3/2)d_i], that of γ̃_v is in [¼d_i,2d_i].
- For p = v_0: γ̃_v leaves v_0 at a distance ≤ η_0 from γ̃_{v_0}, so all these curves, and γ̃_{v_0} itself, start in the cell after the root with |p| ≤ 2η_0+…≤ 1/100 and enter the terminal crossing with |p| ≤ 1/22. By (T) they end at the zero ã near x_a = 0, and 0 ∈ B(ã).
+ For p = v_0: γ̃_v leaves v_0 at a distance ≤ η_0 from γ̃_{v_0}, so all these curves, and γ̃_{v_0} itself, start in the cell after the root with |p| ≤ 3η_0 ≤ 1/100 and enter the terminal crossing with |p| ≤ 1/5. By (T) they end at the zero ã near x_a = 0, and 0 ∈ B(ã).
 
 So the N saddles s̃_v have one descending separatrix that ends at ã and the other one at b̃_v. This is (iii). For n = 1 there is only the root, which is a leaf, and Step 3 is its last paragraph. ∎
 

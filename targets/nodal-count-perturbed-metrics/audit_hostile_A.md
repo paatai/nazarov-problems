@@ -65,7 +65,7 @@ I read every line and derived every step again. I found no gap; no argument has 
 - **Lemma 8.1.** With $a_1>a_2$ the function alternates on the lines $p=\pi l$ and is monotone in $p$ near its zeros, so the zero set is a union of graphs over $w$. The bounds $\rho+3$ and $R_1=(2\rho+\pi)/\mathsf s$ are right. The condition is stable in $C^1$. No small-ball estimate is needed.
 - **Proposition 8.2, Lemma 8.3.** Two first order equations with errors $O(h)$ bound $e^{-iS/h}w_{j,n}$ in $H^1$; Rellich gives strong $L^2$ limits of the amplitudes, so the local form holds for all $x$ outside a set of small measure, in $C^1$ by elliptic regularity at scale $h$. The densities are those of $\mu_T$, so $|A_j|^2=d_j$.
 - **Proposition 8.4 (bad region).** Localization with $\sum\chi_a^2=1$ gives for each nodal domain a disc of radius $2\mathsf rh$ in which it has area $\ge h^2/C$. This is a Faber–Krahn bound with the right local version, and it is what limits the number of nodal domains that are counted at a bad disc. The final count is $C(3\mathsf r+3)/(\mathsf rh)^2+C(\sigma(\mathbb S\setminus\mathcal K)+\epsilon)/h^2$. Correct, with an absolute constant $C_0$.
-- **(H3) is decisive.** For quadratic $f$ (ellipsoids to first order) the two values of $|\partial_\tau\bar f|$ agree at every $x$ by symmetry, for functions of $x_3$ too; there the theorem says nothing, as it must, because separable metrics have about $c\lambda$ nodal domains for most eigenfunctions. For $\cos2\phi$ the two values differ by $4\sin^2(2\phi_0)|x_1x_3|/|x_2|$ (checked numerically); so (H3) holds off $\{x_1x_2x_3=0\}$, and for $b_p$ on compact subsets, $p$ large.
+- **(H3) is decisive.** For quadratic $f$ (ellipsoids to first order) the two values of $|\partial_\tau\bar f|$ agree at every $x$ by symmetry, for functions of $x_3$ too; there the theorem says nothing, as it must, because for separable metrics the eigenfunctions in product form typically have a number of nodal domains of order $\lambda$. For $\cos2\phi$ the two values differ by $4\sin^2(2\phi_0)|x_1x_3|/|x_2|$ (checked numerically); so (H3) holds off $\{x_1x_2x_3=0\}$, and for $b_p$ on compact subsets, $p$ large.
 
 ## 6. Openness, Baire's theorem, and the examples (point 4)
 
@@ -78,7 +78,7 @@ I read every line and derived every step again. I found no gap; no argument has 
 ## 7. Attempts to break the claims, and numerical tests
 
 1. *Metrics of revolution* ($f=f(x_3)$). (H1), (H2) can hold, (H3) never. Theorem 5 is then the elementary statement about $e^{\pm im\varphi}g(\theta)$, consistent.
-2. *Exceptional parameters.* Can "most" be replaced by "all" in Theorem 5? No: see test 4 below, where two pairs of tori mix.
+2. *Exceptional eigenfunctions.* The text claims Theorem 5 for most eigenfunctions, not for all. This restriction is needed as far as the numerics show: in test 4 below a few eigenfunctions mix two pairs of tori.
 3. *Other symmetric tori.* If $f$ has symmetries, $T$ and $-T$ are still the only tori on their level (H1), so no further multiplicity appears in the count "exactly two".
 4. *Numerics without symmetry* (`asym_test.py`): $F=\varepsilon f+\varepsilon_1f_1$, $f=\frac83(x_3^4-x_1^4)$ ($\bar f=b_2$), $f_1$ a random combination of all harmonics of degree 1 to 5 with maximum 1, all eigenfunctions in a window, no parity classes.
 
@@ -141,4 +141,4 @@ The complete text (head, restatement, previous results, progress, open points, r
 
 Not acceptable: "for all metrics in an open set"; "for generic metrics close to the round one the count is $o(\lambda)$" without the restriction to $\mathcal W$; "the counting argument is new"; "explicit".
 
-*Final version, 22 December 2026, 04:51 PT.*
+*Final version, 22 December 2026, 04:53 PT.*

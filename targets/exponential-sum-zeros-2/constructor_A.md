@@ -161,7 +161,16 @@ For random centred frequencies in the unit disc and random centred points z_j in
 
 # 7. Literature
 
-@@LIT@@
+**Read for this report.**
+- The two sources, as quoted verbatim on the sheet N125.
+- A. Khovanskii, S. Yakovenko, *Generalized Rolle theorem in ℝⁿ and ℂ*, J. Dynam. Control Systems 2 (1996), 103–123 (full text on the page of the second author). Theorem 2: excess ≤ π^{−1}𝓛(Λ) diam U for convex U, hence O(√n). §3.4, item 1: for a spectrum that fills a domain "It is not clear for the moment whether the Chebyshev excess indeed increases to infinity as #Λ → ∞." Corollary 4(a) answers this: for bounded U and bounded Λ the excess stays bounded. Item 2 there asks for the size of discs with excess 0; this is hypothesis (H) of Section 5 and stays open.
+- A. J. van der Poorten, *On the number of zeros of functions*, Enseign. Math. 23 (1977), pp. 27–29 (text at e-periodica). Bounds quoted there for a sum of order σ with frequencies of modulus ≤ Ω in a disc of radius R: 3(σ−1)+4ΩR (Tijdeman 1971), 2(σ−1)+5ΩR (Waldschmidt), 2(σ−1)+(4/π)ΩR (Voorhoeve 1976, by a different argument), and σ−1 if R < 1/(8Ω) and σ > 4 (Voorhoeve, with an idea of Hayman). The bound of Voorhoeve with 2(σ−1) is not on the sheet.
+- O. Friedland, arXiv:2606.24823 (June 2026), a new proof of the Turán–Nazarov inequality. Lemma B.1: at most C(m+σr) zeros. No bound with the coefficient 1.
+- Tijdeman 1971, Hayman 1973, Claeys–Wielonsky 2013, Novak 2022: as on the sheet.
+
+**Searched on 22 December 2026.** arXiv (8 queries: exponential polynomials, exponential sums, quasipolynomials with zeros, disc, number of zeros, Chebyshev excess, local valency), zbMATH Open (6), Crossref (3), web (3). No bound (n−1)+O(Δr), and no later text on Problem 1 or on the question of Khovanskii and Yakovenko. Not seen: M. Voorhoeve, *Zeros of exponential polynomials*, thesis, Leiden 1977, 72 pp.; its results are described in the survey of van der Poorten.
+
+**Verdict.** Theorem 1 and Corollaries 2–4: NEW AS FAR AS WE CAN TELL. The tools (Newton interpolation, the Hermite–Genocchi formula, reduction of a functional modulo the characteristic polynomial) are classical; the choice of two radii, one for the frequencies and one for the zeros, seems to be new.
 
 ---
 

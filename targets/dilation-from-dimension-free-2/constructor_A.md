@@ -9,7 +9,7 @@ Problem: N104 (Bobkov--Nazarov 2007, §1, pp. 54--55: "Although it is not clear 
 1. If about a set $D\subset A$ (in the role of $A_\delta$) one knows only that $\nu(A)\ge\nu(D)^\delta$ for *every* log-concave probability measure $\nu$ on $K$, then the best lower bound for the volume of $A$ is $|A|\ge|D|^\delta|K|^{1-\delta}$, that is (1.1) itself, in *every* dimension $n$. In particular (1.3) does not follow. For every convex body $K$ there are such sets with $|D|>0$ and $|A|/|K|$ as small as we wish, while (1.3) would give $|A|\ge(1-\delta)^n|K|$.
 2. There is an operation $A\mapsto A^\sharp$, with $A_\delta\subset A^\sharp\subset A$, that has the formal properties of $A\mapsto A_\delta$ (affine invariance, monotonicity, restriction to convex subsets, liftings to arbitrary dimension) and satisfies (LC) for all log-concave measures in all dimensions, but for which again nothing better than (1.1) holds in any dimension.
 
-So no argument that applies (1.1) or (LC), to $A$ or to other sets, in any dimension, to any log-concave measures, and combines the resulting inequalities in any way, can give (1.3), as long as it uses about $A_\delta$ only the properties in 2. *Not claimed:* anything about arguments that go back to the definition of $A_\delta$. In §7 we show which property is missing (the condition at $x$ does not see $K$ beyond $x$); together with (1.1) for intervals this property gives back the definition of $A_\delta$.
+So no argument can give (1.3) if it uses about $A_\delta$ only the properties in 2. This covers arguments that apply (1.1) or (LC) to $A$ or to other sets, in any dimension and for any log-concave measures, and that combine the resulting inequalities in any way. *Not claimed:* anything about arguments that go back to the definition of $A_\delta$. In §7 we show which property is missing (the condition at $x$ does not see $K$ beyond $x$); together with (1.1) for intervals this property gives back the definition of $A_\delta$.
 
 ## 1. Claims (self-contained)
 
@@ -106,7 +106,7 @@ for all $y,z\in K$ with $x\in[y,z]$ and all log-concave probability measures $\n
 
 **Items 2, 3, 4** are clear from the definition. **Item 5:** let $x\in\tilde K$, $Px\in A^\sharp$, $x\in[y,z]\subset\tilde K$, $\nu$ on $[y,z]$. If $P$ is constant on $[y,z]$, then $[y,z]\subset P^{-1}(A)$ and (6.1) is trivial. Otherwise $P$ maps $[y,z]$ affinely and injectively onto $[Py,Pz]\subset K$, and (6.1) at $x$ is (6.1) at $Px$ for the image of $\nu$.
 
-**Item 1.** Let $x\in A_\delta$, $x\in[y,z]$, $\nu$ on $[y,z]$ with a density. Let $I$ be the open interval $(y,z)$ and $A'=I\cap\bigl((A\cap[y,x))\cup[x,z]\bigr)$. Every $x'\in[x,z]\cap I$ belongs to $A'_\delta$, computed in $I$: if $x'\in[c,d]\subset I$ and $c<x$, then $\operatorname{mes}([c,d]\setminus A')=\operatorname{mes}(B\cap[c,x))\le\delta|x-c|\le\delta|d-c|$, because $x\in A_\delta$; if $c\ge x$, then $[c,d]\subset A'$. So (LC) on $I$ gives $\nu(A')\ge\nu([x,z])^\delta$, which is (6.1).
+**Item 1.** Let $x\in A_\delta$, $x\in[y,z]$, $\nu$ on $[y,z]$ with a density. Let $I$ be the open interval $(y,z)$ and $A'=I\cap\bigl((A\cap[y,x))\cup[x,z]\bigr)$. Every $x'\in[x,z]\cap I$ belongs to $A'_\delta$, computed in $I$: if $x'\in[c,d]\subset I$ and $c<x$, then $\operatorname{mes}([c,d]\setminus A')=\operatorname{mes}(B\cap[c,x))\le\delta|x-c|\le\delta|d-c|$, because $x\in A_\delta$; if $c\ge x$, then $[c,d]\subset A'$. So (LC) on $I$ gives $\nu(A')\ge\nu([x,z])^\delta$, which is (6.1). (If $\nu$ is carried by a smaller open interval $I_0\subset I$, one applies (LC) on $I_0$, because $A'_\delta\cap I_0$ is contained in $(A'\cap I_0)_\delta$, computed in $I_0$.)
 
 **Item 6, $n=1$.** Let $K=(\alpha,\beta)$ and let $\mu$ be a log-concave probability measure on $K$ with a density (for a point mass the claim is clear). Let $D_*$ be the set of all $x\in K$, not necessarily in $A$, for which (6.1) holds for all $y,z,\nu$; so $A^\sharp=A\cap D_*$.
 
@@ -198,3 +198,5 @@ accumulate at $u$. The case of $\R^n$ follows by projection to a line. For $A^\s
 ```
 Bibliography entry: M. Fradelizi, O. Guédon, *The extreme points of subsets of s-concave probabilities and a geometric localization theorem*, Discrete Comput. Geom. **31** (2004), no. 2, 327--335.
 Open paragraph: delete "derivations outside these classes ... which is what the Brunn--Minkowski argument uses"; keep the conjecture for $\kappa<0$.
+
+Report complete: 22 December 2026, 04:53 PT.

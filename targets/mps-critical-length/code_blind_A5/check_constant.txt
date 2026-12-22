@@ -1,0 +1,4 @@
+integers                                                                    N=16: 0.564  N=32: 0.520  N=64: 0.487  N=128: 0.462
+integers, then half-integers from N/4 (R11, one run)                        N=16: 0.535  N=32: 0.504  N=64: 0.468  N=128: 0.451
+integers, then half-integers from sqrt N (R11, one run)                     N=16: 0.533  N=32: 0.513  N=64: 0.491  N=128: 0.462
+3k and 3k+3/2 (R10, K=1, eta=1)                                             N=16: 0.408  N=32: 0.370  N=64: 0.343  N=128: 0.322

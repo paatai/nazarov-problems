@@ -1,0 +1,752 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From a square function to singular integrals: a direct proof for measures of dimension at most one},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Kf}{\mathsf K}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Ch}{\mathsf h}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\Sym}{Sym}
+
+\begin{document}
+
+\title[From a square function to singular integrals]{From a square function to singular integrals:\\ a direct proof for measures of dimension at most one}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B20; Secondary 42B25, 28A75, 30E20}
+\keywords{Square function, singular integral, Riesz transform, Cauchy transform, Menger curvature, symmetrization, non-doubling measure, Wolff energy}
+
+\begin{abstract}
+Let $0<s<d$ and let $\mu$ be a locally finite measure without atoms on $\mathbb R^d$. Jaye, Nazarov and Tolsa proved that the following conditions are equivalent: (i) all singular integrals with smooth odd $s$-dimensional kernels are bounded on $L^2(\mu)$; (ii) those with the kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded; (iii) the square function formed with smooth truncations of the $s$-dimensional Riesz kernel is bounded on $L^2(\mu)$. Their proof passes from (iii) to (i) through a geometric condition on $\mu$, a bound for its Wolff energy or its Jones energy, and they remark that proofs of (iii)$\Rightarrow$(ii) or (ii)$\Rightarrow$(i) that avoid this condition appear to be non-trivial. We give such proofs for $0<s\le1$ in every dimension $d\ge2$. The tools are Plancherel's theorem in the variable $\log|x-y|$ and symmetrization over the three points of a triple. The measure is not approximated by lines or curves, and no corona decomposition or compactness argument is used. For $s<1$ the proof takes one page; there the symmetrized kernels are compared through the density of the Wolff energy. For $s=1$ we use a quadratic form that is positive in every dimension and whose symmetrization is the square of the Menger curvature, and an elementary identity for functions on the line. In this case we also show that the boundedness of the one-dimensional Riesz transform implies the boundedness of all singular integrals with odd one-dimensional kernels; for $d=2$ this is a theorem of Tolsa on the Cauchy transform.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Let $d\ge2$ and $0<s<d$. In this paper a \emph{measure} is a non-negative Borel measure on $\R^d$ that is finite on bounded sets, and $B(x,r)$ is the open ball with centre $x$ and radius $r$. We fix a bounded Borel function $\ph\colon[0,\infty)\to[0,\infty)$ with bounded support and $\ph\ge1$ on $[0,1)$. For a finite signed measure $\nu$ let
+\[
+R_t\nu(x)=\int\frac{x-y}{t^{s+1}}\,\ph\Bigl(\frac{|x-y|}t\Bigr)d\nu(y)\quad(t>0),\qquad S_\nu(x)=\Bigl(\int_0^\infty|R_t\nu(x)|^2\,\frac{dt}t\Bigr)^{1/2} .
+\]
+For a measure $\mu$ and $f\in L^2(\mu)$ with bounded support let $\cS_\mu f=S_{f\mu}$. The \emph{square function operator} $\cS_\mu$ is bounded on $L^2(\mu)$ with norm $N$ if $N$ is the smallest number with $\|\cS_\mu f\|_{L^2(\mu)}\le N\|f\|_{L^2(\mu)}$ for all these $f$.
+
+For $K\colon\R^d\setminus\{0\}\to\R$ (or with values in $\R^d$) and $\delta>0$ let
+\[
+T_{K,\delta}\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y) .
+\]
+The \emph{singular integral with the kernel $K$} is bounded on $L^2(\mu)$ with norm $N$ if $N$ is the smallest number with $\|T_{K,\delta}(f\mu)\|_{L^2(\mu)}\le N\|f\|_{L^2(\mu)}$ for all $\delta>0$ and all $f\in L^2(\mu)$ with bounded support. The most important kernel is the $s$-dimensional Riesz kernel $\Kf(u)=u|u|^{-s-1}$.
+
+Jaye, Nazarov and Tolsa \cite[Theorem~1.3]{JNT18} proved that the following conditions are equivalent if $\mu$ has no atoms. (In their paper $\ph$ is smooth and non-increasing, $\ph=1$ on $[0,1)$ and $\ph=0$ on $[2,\infty)$.)
+\begin{itemize}
+\item[(i)] All singular integrals with odd kernels $K\in C^\infty(\R^d\setminus\{0\})$ that satisfy $|\partial^\alpha K(x)|\le C_\alpha|x|^{-s-|\alpha|}$ for all multi-indices $\alpha$ are bounded on $L^2(\mu)$.
+\item[(ii)] All singular integrals with kernels $\psi(|x|)\,x|x|^{-s-1}$ are bounded on $L^2(\mu)$, where $\psi\in C^\infty((0,\infty))$ and $|\psi^{(k)}(t)|\le C_kt^{-k}$ for all $k\ge0$.
+\item[(iii)] The square function operator $\cS_\mu$ is bounded on $L^2(\mu)$.
+\item[(iv)] If $s\notin\Z$: there is a constant $C$ such that for every cube $Q\subset\R^d$
+\begin{equation}\label{eq:wolff}
+\int_Q\int_0^\infty\Bigl(\frac{\mu(Q\cap B(x,r))}{r^s}\Bigr)^2\,\frac{dr}r\,d\mu(x)\le C\mu(Q) .
+\end{equation}
+If $s\in\Z$: there is a constant $C$ such that $\mu(B(x,r))\le Cr^s$ for all balls, and \eqref{eq:wolff} holds if the integrand is multiplied by the minimum over all $s$-planes $L$ of the mean value of $\bigl(\frac{\operatorname{dist}(\cdot,L)}r\bigr)^2$ over $B(x,r)$ with respect to $\mu|_Q$.
+\end{itemize}
+The left side of \eqref{eq:wolff} is the \emph{Wolff energy} of $\mu|_Q$; with the additional factor it is the \emph{Jones energy}. Clearly (i) implies (ii), and (ii) implies (iii) by a direct argument with random signs \cite[Section~3]{DS91}, \cite{MP95}, \cite[Section~1.4]{JNT18}. (In \cite{JNT18} condition (ii) is stated for $\psi\in C^\infty([0,\infty))$, but this argument uses functions $\psi$ that vary at arbitrarily small scales; so we take the open half-line.) That (iii) implies (iv) is proved in \cite[Theorems~1.1 and~1.2]{JNT18} by compactness. That (iv) implies (i) is due to Mateu, Prat and Verdera \cite{MPV05} for $s\notin\Z$ (see \cite[Appendix~A]{JN19}) and to Girela-Sarri\'on \cite{GS19} for $s\in\Z$. After their theorem the authors of \cite{JNT18} write (p.~6): ``Proving that (iii) implies (ii) or (ii) implies (i) without going through (iv) appears to be non-trivial. (At least we do not know how to do that.)''
+
+We give such proofs for $0<s\le1$.
+
+\subsection{Results}\label{ss:results}
+A measure $\nu$ has \emph{growth} $\Lambda$ if $\nu(B(x,r))\le\Lambda r^s$ for all $x\in\R^d$ and $r>0$. For an integer $M\ge0$ let $\cK(s,M)$ be the class of all odd functions $K\in C^M(\R^d\setminus\{0\})$ with $|\partial^\alpha K(x)|\le|x|^{-s-|\alpha|}$ for $|\alpha|\le M$. The letter $C$ denotes positive constants that depend only on $d$, $s$ and $\ph$ and may change from line to line; other dependences are indicated.
+
+\begin{theorem}\label{thm:main}
+Let $0<s\le1$, and let $\mu$ be a measure without atoms such that $\cS_\mu$ is bounded on $L^2(\mu)$ with norm $N$. There is an integer $M\ge1$, which depends only on $d$ and is equal to $1$ if $s<1$, such that the following holds.
+\begin{enumerate}
+\item[(a)] $\mu$ has growth $CN$.
+\item[(b)] $\int_Q|T_{K,\delta}(\one_Q\mu)|^2\,d\mu\le CN^2\mu(Q)$ for all $K\in\cK(s,M)$, all cubes $Q$ and all $\delta>0$.
+\item[(c)] For every $K\in\cK(s,M)$ the singular integral with the kernel $K$ is bounded on $L^2(\mu)$ with norm at most $CN$.
+\end{enumerate}
+\end{theorem}
+
+Every kernel in (i) is a multiple of an element of $\cK(s,M)$. So Theorem~\ref{thm:main}(c) is the implication (iii)$\Rightarrow$(i), which contains (iii)$\Rightarrow$(ii). Together with (ii)$\Rightarrow$(iii) it also gives (ii)$\Rightarrow$(i). For $s=1$ one kernel in (ii) is enough.
+
+\begin{theorem}\label{thm:riesz}
+Let $s=1$, and let $\mu$ be a measure without atoms such that the singular integral with the kernel $x/|x|^2$ is bounded on $L^2(\mu)$. Then the singular integrals with all kernels in $\cK(1,M)$ are bounded on $L^2(\mu)$, where $M$ is the number in Theorem~\ref{thm:main}.
+\end{theorem}
+
+For $d=2$ the kernel $x/|x|^2$ is the complex conjugate of the Cauchy kernel $1/x$, and Theorem~\ref{thm:riesz} is due to Tolsa \cite{Tol04}. Both theorems follow from inequalities for finite measures.
+
+\begin{theorem}\label{thm:ineq}
+Let $0<s\le1$, let $M$ be as in Theorem~\ref{thm:main}, and let $\nu$ be a finite measure with growth $\Lambda$. For all $K\in\cK(s,M)$ and $\delta>0$
+\begin{equation}\label{eq:main}
+\int|T_{K,\delta}\nu|^2\,d\nu\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\,\nu(\R^d)\Bigr),
+\end{equation}
+and, if $s=1$,
+\begin{equation}\label{eq:mainR}
+\int|T_{K,\delta}\nu|^2\,d\nu\le C\Bigl(\int|T_{\Kf,\delta}\nu|^2\,d\nu+\Lambda^2\,\nu(\R^d)\Bigr).
+\end{equation}
+\end{theorem}
+
+For $s<1$ the inequality \eqref{eq:mainR} is also true, with $M=1$, but it is known; see the end of Section~\ref{s:small}. We have not tried to find a small number $M$ for $s=1$.
+
+\subsection{In which sense the proofs are direct}\label{ss:direct}
+The proofs use Plancherel's theorem in the variable $\log|x-y|$ and symmetrization over triples of points. No plane, curve or graph that approximates the measure occurs, and there is no stopping time, no corona decomposition and no compactness argument. Only for part (c) we use a theorem from outside, the $T1$ theorem for non-doubling measures.
+
+For $s=1$ the only intermediate quantity is $\int|T_{\Kf,\delta}\nu|^2\,d\nu$. We use it in its symmetrized form, as the triple integral of the square of the Menger curvature. For $d=2$ and up to multiples of $\nu(\R^d)$ this integral is comparable with the Jones energy by a theorem of Azzam and Tolsa \cite[Theorem~1.4]{AT15}, but this is not used.
+
+For $s<1$ one reservation is necessary. In the proof the symmetrizations of two forms are compared with each other, triangle by triangle, but the number that stands between them is $L^{-2s}$, where $L$ is the longest side of the triangle. Let $p=|x-y|$ and $q=|x-z|$. As $\max(p,q)\le L\le2\max(p,q)$ and
+\begin{equation}\label{eq:energy}
+\iiint\max(p,q)^{-2s}\,d\nu(x)d\nu(y)d\nu(z)=2s\int\int_0^\infty\Bigl(\frac{\nu(B(x,r))}{r^s}\Bigr)^2\,\frac{dr}r\,d\nu(x),
+\end{equation}
+this number is, up to constants, the density of the Wolff energy. So for $s<1$ our proof is at the same time a short proof of (iii)$\Rightarrow$(iv)$\Rightarrow$(i).
+
+\subsection{What was known}\label{ss:known}
+\emph{One kernel.} For $0<s<1$ it was known that (i) follows if the singular integral with the Riesz kernel is bounded: Mateu, Prat and Verdera \cite{MPV05} deduce \eqref{eq:wolff} from it by symmetrization and an inequality of Prat \cite{Pra04} (Lemma~\ref{lem:prat} below). For $s=1$ and $d=2$ this is the theorem of Tolsa \cite{Tol04} mentioned above. His proof does not use the energies in (iv), but a corona decomposition, by which the measure is approximated by the arc length on Ahlfors--David regular curves. For kernels that are homogeneous of degree $-1$ he mentions a simple argument of J.~Verdera; for these kernels the symmetrization vanishes on collinear triples. For $d\ge3$ we have found no reference for Theorem~\ref{thm:riesz}.
+
+\emph{Tools.} The symmetrization over triples was introduced by Melnikov \cite{Mel95} and Melnikov and Verdera \cite{MeV95}. It has been used for other kernels than the Cauchy kernel, for instance in \cite{CMPT12,CMT20}. That the symmetrization of every kernel in $\cK(s,1)$ is at most $CL^{-2s}$ if $s\le1$ (Lemma~\ref{lem:upper}) is the argument of \cite{MPV05}; see \cite[Appendix~A]{JN19}. Theorem~\ref{thm:main}(a) is \cite[Lemma~2.4]{JNT18} and goes back to David \cite[Chapter~3, Proposition~1.4]{Dav91}; we include a short proof.
+
+\emph{Other square functions.} For $s\notin\Z$ the Wolff energy is comparable with a square function of differences of densities \cite{CPT16}. For $s=1$, $d=2$ and measures with linear growth Tolsa \cite[Theorem~1.3]{Tol17} proved, again by a corona decomposition, that the Cauchy transform is bounded if and only if a square function of the differences $\frac{\mu(B(x,r))}r-\frac{\mu(B(x,2r))}{2r}$ satisfies a testing condition; so in this case it was known that the Cauchy transform controls averages of the kind that occurs in Lemma~\ref{lem:averages} below. Mayboroda and Volberg \cite{MV09a,MV09b} showed that the square function of the Riesz transforms truncated to $t<|x-y|<2t$ is finite almost everywhere only if $s$ is an integer and the measure is rectifiable, provided that the upper $s$-density is positive and finite.
+
+As far as we know, the following is new: the direct proof of (iii)$\Rightarrow$(i) for $0<s\le1$; the proof of Theorem~\ref{thm:riesz} without a corona decomposition, and its statement for $d\ge3$; and the positive form \eqref{eq:B} with its expansion in all dimensions.
+
+\subsection{Idea of the proofs}\label{ss:idea}
+Let $p=|x-y|$ and $q=|x-z|$. The integral $\int|T_{K,\delta}\nu|^2\,d\nu$ is the integral of $K(x-y)K(x-z)$ over the triples with $p,q>\delta$. Up to an error of the size $\Lambda^2\nu(\R^d)$ one may replace the integrand by its symmetrization over the three points.
+
+\emph{$s<1$.} The square function controls the part of the Riesz form with low frequencies in $\log\frac pq$: if $h$ is a positive definite function with $h(0)=1$ whose Fourier transform is supported near $0$, then the form $\Kf(x-y)\cdot\Kf(x-z)\,h(\log\frac pq)$ is non-negative, and its integral is bounded by the square function (Lemma~\ref{lem:low}). If the support is small enough, then this form has a positive symmetrization, as the Riesz form itself, and it dominates the symmetrization of every odd kernel.
+
+\emph{$s=1$.} Now the symmetrization of the Riesz form is half of the square of the Menger curvature, and it vanishes on collinear triples. But for a general kernel the symmetrization does not vanish there: for the points $0,1,2$ on a line and $K(u)=u|u|^{-2}\psi(|u|)$ it is equal to $\psi(1)(\psi(2)-\psi(1))$. So triples cannot be compared one by one, and the contributions of different scales have to cancel. We proceed in three steps.
+
+(1) The form
+\begin{equation}\label{eq:B}
+\cB(x;y,z)=\frac1{p^2}\log\frac qr+\frac1{q^2}\log\frac pr+\Kf(y-x)\cdot\Kf(y-z)+\Kf(z-x)\cdot\Kf(z-y),\qquad r=|y-z|,
+\end{equation}
+has the square of the Menger curvature as its symmetrization, because the logarithms cancel. On the other hand it is a positive definite function of $y$ and $z$ in every dimension, with an explicit expansion. This bounds the square functions of all averages of $\nu$ over dyadic shells that have mean value zero (as functions of $|x-y|$) or have degree one in the direction of $y-x$ (Section~\ref{s:averages}).
+
+(2) The interaction of the parts of $K$ at the scales $2^{-j}$ and $2^{-j-m}$ is $O(2^{-m/2})$. For this we use that $K$ is odd, in the variable of the finer scale. Terms that vanish on collinear triples are bounded by the curvature. One term remains that is only linear in the averages with mean value zero. On a line it is rewritten by means of the identity
+\begin{equation}\label{eq:trick}
+\eta(u-v)\varrho(u)=\partial_u\bigl[\varrho(u)H(u-v)\bigr]-\varrho'(u)H(u-v),\qquad H'=\eta ;
+\end{equation}
+both terms on the right are quadratic in averages with cancellation, the first one with respect to another point of the triple (Section~\ref{s:scales}).
+
+(3) Summation over the scales gives \eqref{eq:mainR}. For \eqref{eq:main} we split the Riesz form by means of $1=h+(1-h)$. The square function controls the first part, and by step (2) the second one is small compared with the integral of the curvature, so that it can be absorbed (Section~\ref{s:end}).
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Notation and symmetrization}\label{ss:notation}
+For distinct points $x,y,z\in\R^d$ we write throughout
+\[
+p=|x-y|,\quad q=|x-z|,\quad r=|y-z|,\quad\omega_y=\frac{y-x}{|y-x|},\quad\omega_z=\frac{z-x}{|z-x|},\quad\cos\theta=\omega_y\cdot\omega_z ,
+\]
+so $\theta\in[0,\pi]$ is the angle at $x$. A \emph{form} is a function $F(x;y,z)$ that is symmetric in $y$ and $z$, and
+\[
+\Sym F(x,y,z)=F(x;y,z)+F(y;z,x)+F(z;x,y).
+\]
+Let $\nu^3=\nu\otimes\nu\otimes\nu$ and $U_\delta=\{(x,y,z):p>\delta,\ q>\delta,\ r>\delta\}$. We write $O(X)$ for a quantity whose modulus is at most $CX$.
+
+If $\nu$ has growth $\Lambda$, then closed balls of radius $\rho$ have measure at most $\Lambda\rho^s$, $\nu$ has no atoms, and for $a>0$, $\rho>0$ a decomposition into dyadic shells gives
+\begin{equation}\label{eq:growth}
+\int_{p\le\rho}p^{-s+a}\,d\nu(y)\le C(a)\Lambda\rho^a,\qquad\int_{p>\rho}p^{-s-a}\,d\nu(y)\le C(a)\Lambda\rho^{-a} .
+\end{equation}
+
+\begin{lemma}\label{lem:sym}
+Let $\nu$ be a finite measure with growth $\Lambda$, and let $F$ be a form with $|F|\le(pq)^{-s}$. Then for every $\delta>0$
+\[
+\iiint_{p,q>\delta}F\,d\nu^3=\frac13\iiint_{U_\delta}\Sym F\,d\nu^3+O\bigl(\Lambda^2\nu(\R^d)\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+As $F$ is bounded on $\{p,q>\delta\}$ and $\nu$ is finite, all integrals converge absolutely. The set $U_\delta$ is invariant under permutations of $x,y,z$. It remains to consider the triples with $p,q>\delta\ge r$. For them $p\le q+r\le2q$, so $(pq)^{-s}\le2^sp^{-2s}$. The integral of this over $z$ with $r\le\delta$ is at most $Cp^{-2s}\Lambda\delta^s$, and by \eqref{eq:growth} the integral over $y$ with $p>\delta$ gives at most $C\Lambda^2$.
+\end{proof}
+
+In particular, for $K\in\cK(s,0)$ and for $K=\Kf$ (with the scalar product)
+\begin{equation}\label{eq:TK}
+\int|T_{K,\delta}\nu|^2\,d\nu=\iiint_{p,q>\delta}K(x-y)K(x-z)\,d\nu^3=\frac13\iiint_{U_\delta}\Sym[K(x-y)K(x-z)]\,d\nu^3+O\bigl(\Lambda^2\nu(\R^d)\bigr).
+\end{equation}
+
+\subsection{Growth}
+\begin{lemma}\label{lem:growth}
+Let $0<s<d$, and let $\mu$ be a measure without atoms. If $\cS_\mu$ is bounded on $L^2(\mu)$ with norm $N$, or if the singular integral with the kernel $\Kf$ is bounded on $L^2(\mu)$ with norm $N$, then $\mu$ has growth $CN$.
+\end{lemma}
+
+\begin{proof}
+Let $A\ge12$ be a constant with $(A/4)^s\ge4$, let $B=B(x_0,\rho)$ be a ball with $\mu(B)>0$, and let $D=\mu(B)\rho^{-s}$. We cover $B$ by at most $C$ balls of radius $\rho/A$ with centres in $B$. For one of them, $B(y_0,\rho/A)$, the set $F=B\cap B(y_0,\rho/A)$ satisfies $\mu(F)\ge C^{-1}\mu(B)$. Let $G=B\setminus B(y_0,4\rho/A)$. For $x\in G$ and $y\in F$ we have $|y-y_0|\le\frac14|x-y_0|$, hence $(x-y)\cdot(x-y_0)\ge\frac34|x-y_0|^2$. If $2\rho<t<4\rho$, then $|x-y|<t$ and $\ph(\frac{|x-y|}t)\ge1$, so
+\[
+|R_t(\one_F\mu)(x)|\ge\tfrac34\,t^{-s-1}|x-y_0|\,\mu(F)\ge C^{-1}\rho^{-s}\mu(F)\qquad(x\in G).
+\]
+Therefore $N^2\mu(F)\ge\int_G|\cS_\mu\one_F|^2\,d\mu\ge C^{-1}\rho^{-2s}\mu(F)^2\mu(G)$, that is,
+\begin{equation}\label{eq:conc}
+\mu(G)\le CN^2\,\frac{\rho^{2s}}{\mu(F)}\le C_1\Bigl(\frac ND\Bigr)^2\mu(B).
+\end{equation}
+In the second case we get the same from $|T_{\Kf,\delta}(\one_F\mu)(x)|\ge\frac34(2\rho)^{-s-1}|x-y_0|\,\mu(F)$ for $x\in G$ and small $\delta$.
+
+Suppose that $D>(2C_1)^{1/2}N$. By \eqref{eq:conc} the ball $B_1=B(y_0,4\rho/A)$ satisfies $\mu(B_1)\ge\frac12\mu(B)$, and with $\rho_1=4\rho/A$ we have $D_1=\mu(B_1)\rho_1^{-s}\ge\frac12(\frac A4)^sD\ge2D$. So we can repeat the argument with $B_1$ in place of $B$, and so on. We obtain balls $B_k$ with radii $\rho_k=(4/A)^k\rho$ and densities $D_k\ge2^kD$, such that the centre of $B_{k+1}$ lies in $B_k$ and $\mu(B_{k+1})\ge(1-C_1N^2D_k^{-2})\mu(B_k)\ge(1-\frac12 4^{-k})\mu(B_k)$. Since $4/A\le\frac13$, the centres converge to a point $a$ and $B_k\subset B(a,3\rho_k)$. So $\mu(\{a\})\ge\prod_k(1-\frac124^{-k})\,\mu(B)>0$, a contradiction. Hence $D\le(2C_1)^{1/2}N$.
+\end{proof}
+
+\subsection{Theorems \ref{thm:main} and \ref{thm:riesz} follow from Theorem \ref{thm:ineq}}\label{ss:reduction}
+Let $\mu$ be as in Theorem~\ref{thm:main}. Part (a) is Lemma~\ref{lem:growth}. For a cube $Q$ the measure $\nu=\one_Q\mu$ is finite and has growth $CN$, and $\int S_\nu^2\,d\nu=\int_Q|\cS_\mu\one_Q|^2\,d\mu\le N^2\mu(Q)$. So \eqref{eq:main} gives (b).
+
+(c) We use the $T1$ theorem of Nazarov, Treil and Volberg \cite{NTV97,NTV03} for measures with growth, without a doubling condition. In the form that is needed here (growth, an antisymmetric kernel with the standard estimates, and the testing condition (b)) it is stated in \cite[Theorem~4]{Tol05}. We show that the hypotheses of \cite[Theorem~1.3]{Tol01}, which holds for every real growth exponent in $(0,d]$, are also satisfied. If $N=0$, then $\mu=0$ by (a). Otherwise we divide $\mu$ by $N$; this divides the norms of $\cS_\mu$ and of all singular integrals by $N$, so we may assume $N=1$. As $K$ is odd, $\int_QT_{K,\delta}(\one_Q\mu)\,d\mu=0$ for every cube $Q$; this is the weak boundedness. The second hypothesis is that $T_{K,\delta}1$ belongs to $\mathrm{BMO}$ uniformly in $\delta$, that is, for every cube $Q$ there is a number $a_Q$ with $\int_Q|T_{K,\delta}1-a_Q|\,d\mu\le C\mu(2Q)$. By (b) for the cube $2Q$ we have $\int_Q|T_{K,\delta}(\one_{2Q}\mu)|^2\,d\mu\le C\mu(2Q)$. If $x,x'\in Q$, then $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x)$ and $T_{K,\delta}(\one_{\R^d\setminus2Q}\mu)(x')$ differ by at most $C$. If $\delta\le\frac12\ell(Q)$, where $\ell(Q)$ is the side length, then this follows from $|\nabla K(u)|\le C|u|^{-s-1}$ and \eqref{eq:growth}. If $\delta>\frac12\ell(Q)$, then in addition the points $y$ for which only one of the numbers $|x-y|$, $|x'-y|$ is larger than $\delta$ contribute at most $\delta^{-s}\mu(B(x,C\delta))\le C$. This proves (c).
+
+If $\mu$ is as in Theorem~\ref{thm:riesz}, then $\mu$ has growth by Lemma~\ref{lem:growth}, \eqref{eq:mainR} for $\nu=\one_Q\mu$ gives (b), and the $T1$ theorem applies as before. It remains to prove Theorem~\ref{thm:ineq}.
+
+\subsection{What the square function controls}
+We fix an even function $g\in C_c^\infty((-1,1))$ with $g\ge0$ and $\int g=1$, and put $h(a)=\int g(\tau)\cos(\tau a)\,d\tau$. Then
+\begin{equation}\label{eq:h}
+h(0)=1,\qquad|h^{(k)}|\le1\ \ (k\ge0),\qquad|1-h(a)|\le\tfrac12a^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:low}
+There is $\eps_0\in(0,1]$, which depends only on $s$ and $\ph$, with the following property. Let $0<\eps\le\eps_0$, let $\nu$ be a finite measure with growth $\Lambda$, let $\rho>0$, $b\ge1$, and let $\phi\colon(0,\infty)\to[0,1]$ be a Borel function with $\phi=0$ on $(0,\rho]$ and $\phi=1$ on $[b\rho,\infty)$. Then for every $x\in\R^d$
+\[
+0\le\iint\phi(p)\phi(q)\,\Kf(y-x)\cdot\Kf(z-x)\,h\Bigl(\eps\log\frac pq\Bigr)d\nu(y)d\nu(z)\le C(\eps,b)\bigl(S_\nu(x)^2+\Lambda^2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\sigma$ be the image of the $\R^d$-valued measure $\phi(p)\Kf(y-x)\,d\nu(y)$ under the map $y\mapsto\log p$, and $\hat\sigma(\tau)=\int e^{i\tau a}\,d\sigma(a)$. Since $h(\eps a)=\int\eps^{-1}g(\tau/\eps)e^{i\tau a}\,d\tau$, the double integral is equal to $\int\eps^{-1}g(\tau/\eps)|\hat\sigma(\tau)|^2\,d\tau\ge0$. For $w\in\R$ and $t=e^w$ let
+\[
+J(w)=\int\phi(p)\,\frac{y-x}{t^{s+1}}\,\ph\Bigl(\frac pt\Bigr)d\nu(y)=\int\Phi(e^{a-w})\,d\sigma(a),\qquad\Phi(v)=v^{s+1}\ph(v).
+\]
+Then $\int J(w)e^{i\tau w}\,dw=\hat\sigma(\tau)\,m(\tau)$ with $m(\tau)=\int_0^\infty v^{s-i\tau}\ph(v)\,dv$. The function $m$ is continuous and $m(0)>0$. We choose $\eps_0$ such that $|m|\ge\frac12m(0)$ on $[-\eps_0,\eps_0]$. By Plancherel's theorem
+\[
+\int\eps^{-1}g(\tau/\eps)|\hat\sigma(\tau)|^2\,d\tau\le C(\eps)\int|m\hat\sigma|^2\,d\tau=2\pi\,C(\eps)\int|J(w)|^2\,dw .
+\]
+Let $\supp\ph\subset[0,c_\ph]$ with $c_\ph\ge1$. If $c_\ph t\le\rho$, then $J(w)=0$. If $\rho/c_\ph\le t\le\rho$, then $|J(w)|\le C\Lambda$. If $t>\rho$, then
+\[
+J(w)=-R_t\nu(x)-\int(1-\phi(p))\,\frac{y-x}{t^{s+1}}\,\ph\Bigl(\frac pt\Bigr)d\nu(y),
+\]
+and the last integral is at most $Ct^{-s-1}\,b\rho\,\Lambda(b\rho)^s=C(b)\Lambda(\rho/t)^{s+1}$. So $\int|J|^2\,dw\le2S_\nu(x)^2+C(b)\Lambda^2$.
+\end{proof}
+
+\section{The case \texorpdfstring{$0<s<1$}{0<s<1}}\label{s:small}
+
+In this section $0<s<1$, and $L$ denotes the longest side of the triangle $xyz$, which may be degenerate. The first lemma is due to Prat \cite{Pra04}; we give a proof for completeness.
+
+\begin{lemma}[Prat]\label{lem:prat}
+$\Sym\bigl[\Kf(y-x)\cdot\Kf(z-x)\bigr]\ge\frac12(2-2^s)L^{-2s}$.
+\end{lemma}
+
+\begin{proof}
+Let $a\ge b\ge c$ be the sides and $\alpha,\beta,\gamma$ the opposite angles. The left side is $(abc)^{-s}(a^s\cos\alpha+b^s\cos\beta+c^s\cos\gamma)$, and $\gamma\le\frac\pi3$, $\cos\beta\ge0$. As $c^s(abc)^{-s}\ge a^{-2s}$, it suffices to show that the numerator is at least $\frac12(2-2^s)c^s$. This is clear if $\cos\alpha\ge0$. Let $\lambda=-\cos\alpha>0$. Then $\beta,\gamma\le\pi-\alpha<\frac\pi2$, so $\cos\beta,\cos\gamma\ge\lambda$. Since $a\le b+c$ and the function $b\mapsto b^s+c^s-(b+c)^s$ is increasing, $b^s+c^s-a^s\ge(2-2^s)c^s$. So the numerator is at least
+\[
+\lambda(b^s+c^s-a^s)+c^s(\cos\gamma-\lambda)\ge c^s\bigl(\cos\gamma-(2^s-1)\lambda\bigr)\ge(2-2^s)\,c^s\cos\gamma\ge\tfrac12(2-2^s)c^s .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:lower}
+Let $F_\eps(x;y,z)=\Kf(y-x)\cdot\Kf(z-x)\,h\bigl(\eps\log\frac pq\bigr)$. There is $\eps\in(0,\eps_0]$, which depends only on $d$, $s$ and $\ph$, such that $\Sym F_\eps\ge C^{-1}L^{-2s}$ for all triangles.
+\end{lemma}
+
+\begin{proof}
+Let $a\le b\le L$ be the sides, let $u,v$ be the end points of the shortest side and $w$ the third point. With $G(X)=\Kf(X)\,h\bigl(\eps\log\frac a{|X|}\bigr)$ we have
+\[
+F_\eps(u;v,w)+F_\eps(v;u,w)=\Kf(v-u)\cdot\bigl[G(w-u)-G(w-v)\bigr].
+\]
+Suppose that $a\le L/4$. Then $b\ge\frac34L$, the segment from $w-u$ to $w-v$ has length $a$ and distance at least $\frac12L$ from $0$, and $|\nabla G(X)|\le C|X|^{-s-1}$ by \eqref{eq:h}. So the sum is at most $a^{-s}\cdot Ca\,L^{-s-1}=C(a/L)^{1-s}L^{-2s}$ in modulus. The angle at $w$ has the cosine $\frac{b^2+L^2-a^2}{2bL}\ge1-\frac{a^2}{2bL}\ge\frac34$, and $1-h(\eps\log\frac bL)\le\frac12\log^2\frac43\le\frac1{20}$; hence $F_\eps(w;u,v)\ge\frac12L^{-2s}$. So there is $\lambda\in(0,\frac14]$, which depends only on $d$ and $s$, such that $\Sym F_\eps\ge\frac14L^{-2s}$ if $a\le\lambda L$. If $a>\lambda L$, then $|\Sym F_\eps-\Sym F_0|\le3(\lambda L)^{-2s}\cdot\frac12\eps^2\log^2\frac1\lambda$ by \eqref{eq:h}. By Lemma~\ref{lem:prat}, applied to $F_0$, the assertion holds if $\eps$ is small enough.
+\end{proof}
+
+\begin{lemma}\label{lem:upper}
+Let $0<s\le1$ and $K\in\cK(s,1)$. Then $\bigl|\Sym[K(x-y)K(x-z)]\bigr|\le CL^{-2s}$.
+\end{lemma}
+
+\begin{proof}
+Let $a,u,v,w$ be as in the last proof. Since $K$ is odd, the sum is equal to $K(u-v)\bigl[K(u-w)-K(v-w)\bigr]+K(w-u)K(w-v)$. If $a\le L/4$, it is at most $a^{-s}\cdot Ca\,L^{-s-1}+CL^{-2s}\le CL^{-2s}$, because $s\le1$. If $a>L/4$, then all three terms are at most $CL^{-2s}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ineq} for $0<s<1$]
+Let $K\in\cK(s,1)$ and let $\eps$ be as in Lemma~\ref{lem:lower}. By \eqref{eq:TK}, Lemma~\ref{lem:upper}, Lemma~\ref{lem:lower}, Lemma~\ref{lem:sym} for the form $F_\eps$, and Lemma~\ref{lem:low} with $\phi=\one_{(\delta,\infty)}$, $\rho=\delta$ and $b=2$,
+\begin{align*}
+\int|T_{K,\delta}\nu|^2\,d\nu&\le C\iiint_{U_\delta}L^{-2s}\,d\nu^3+C\Lambda^2\nu(\R^d)\le C\iiint_{U_\delta}\Sym F_\eps\,d\nu^3+C\Lambda^2\nu(\R^d)\\
+&\le C\iiint_{p,q>\delta}F_\eps\,d\nu^3+C\Lambda^2\nu(\R^d)\le C\int S_\nu^2\,d\nu+C\Lambda^2\nu(\R^d).\qedhere
+\end{align*}
+\end{proof}
+
+With $F_0$ in place of $F_\eps$ and Lemma~\ref{lem:prat} in place of Lemma~\ref{lem:lower} the same estimates give \eqref{eq:mainR} for $0<s<1$. This is the known argument of \cite{MPV05}.
+
+\section{The case \texorpdfstring{$s=1$}{s=1}: a positive form}\label{s:form}
+
+From here to the end of Section~\ref{s:end} we have $s=1$, $\Kf(u)=u/|u|^2$, and $\nu$ is a finite measure with growth $\Lambda$. The \emph{Menger curvature} $\kappa(x,y,z)$ of three distinct points is the inverse of the radius of the circle through them, and $\kappa(x,y,z)=0$ if they lie on a line. By elementary trigonometry
+\begin{equation}\label{eq:menger}
+\kappa(x,y,z)=\frac{2\sin\theta}r,\qquad\Sym\bigl[\Kf(y-x)\cdot\Kf(z-x)\bigr]=\tfrac12\kappa(x,y,z)^2 .
+\end{equation}
+For $\delta>0$ let
+\[
+\cC_\delta=\iiint_{U_\delta}\kappa^2\,d\nu^3,\qquad E_\delta=\cC_\delta+\Lambda^2\nu(\R^d).
+\]
+Both numbers are finite, since $\kappa\le2/\delta$ on $U_\delta$. By \eqref{eq:TK} and \eqref{eq:menger}
+\begin{equation}\label{eq:MV}
+\int|T_{\Kf,\delta}\nu|^2\,d\nu=\tfrac16\cC_\delta+O\bigl(\Lambda^2\nu(\R^d)\bigr).
+\end{equation}
+
+We consider the form $\cB$ in \eqref{eq:B}. It satisfies
+\begin{equation}\label{eq:SymB}
+\Sym\cB=\kappa^2 .
+\end{equation}
+Indeed, the logarithmic terms with the base points $y$ and $z$ are $\frac1{p^2}\log\frac rq+\frac1{r^2}\log\frac pq$ and $\frac1{q^2}\log\frac rp+\frac1{r^2}\log\frac qp$, so the sum of all logarithmic terms is $0$. Every scalar product occurs twice in the sum, and \eqref{eq:menger} gives \eqref{eq:SymB}.
+
+\begin{lemma}\label{lem:expansion}
+Let $t=\log\frac pq$ and $\Ch=\cosh t$. Then $\cB(x;y,z)=\frac1{pq}\,\beta(t,\cos\theta)$, where
+\[
+\beta(t,\gamma)=t\sinh t+\Ch-\Ch\log\bigl(2(\Ch-\gamma)\bigr)-\frac{\sinh^2t}{\Ch-\gamma}=\sum_{n\ge0}\gamma^n\beta_n(t)\qquad(|\gamma|<\Ch),
+\]
+$\beta_0(t)=t\sinh t-\Ch\log(2\Ch)+\frac1\Ch$ and $\beta_n(t)=\Ch^{-n-1}-\frac{n-1}n\,\Ch^{1-n}$ for $n\ge1$. With $\hat\beta_n(\tau)=\int\beta_n(t)e^{-i\tau t}\,dt$ and $\Theta_n(\tau)=\int\cosh^{-n}t\;e^{-i\tau t}\,dt$ we have
+\begin{equation}\label{eq:betahat}
+\hat\beta_0(\tau)=\frac{\tau^2}{1+\tau^2}\,\Theta_1(\tau),\qquad\hat\beta_1(\tau)=\Theta_2(\tau),\qquad\hat\beta_n(\tau)=\frac{\tau^2}{n(n-1)}\,\Theta_{n-1}(\tau)\quad(n\ge2),
+\end{equation}
+and
+\begin{equation}\label{eq:Gamma}
+\Theta_n(\tau)\ge C^{-1}n^{-1/2}\exp\Bigl(-\frac{3\tau^2}{2n}\Bigr)>0\qquad(n\ge1).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Both sides of the first formula are homogeneous of degree $-2$ in the distances. So let $pq=1$, $p=e^{t/2}$, $q=e^{-t/2}$; then $r^2=2(\Ch-\gamma)$ with $\gamma=\cos\theta$. The logarithmic terms of $\cB$ are $e^{-t}(-\frac t2-\log r)+e^t(\frac t2-\log r)=t\sinh t-\Ch\log r^2$. Since $\Kf(y-x)\cdot\Kf(y-z)=\frac{p^2+r^2-q^2}{2p^2r^2}$, and similarly for the other product, the two scalar products add up to
+\[
+\frac1{r^2}+\frac12\Bigl(\frac1{p^2}+\frac1{q^2}\Bigr)-\frac{p^4+q^4}{2r^2}=\Ch+\frac{1-\cosh2t}{r^2}=\Ch-\frac{\sinh^2t}{\Ch-\gamma}.
+\]
+The series follows from the expansions of $\log(1-\gamma/\Ch)$ and $(1-\gamma/\Ch)^{-1}$ and from $\sinh^2t=\Ch^2-1$.
+
+For $n\ge2$ the formula $(\Ch^{-k})''=k^2\Ch^{-k}-k(k+1)\Ch^{-k-2}$ with $k=n-1$ gives $\beta_n=-\frac1{n(n-1)}(\Ch^{1-n})''$. Moreover $\beta_1=\Ch^{-2}$. Finally let $G=\Ch\log(2\Ch)-t\sinh t$. Then $G(t)=O((1+|t|)e^{-|t|})$ and $G''=G-\frac1\Ch=-\beta_0$, so $(1+\tau^2)\hat G=\Theta_1$ and $\hat\beta_0=\tau^2\hat G$. This proves \eqref{eq:betahat}. It is well known that $\Theta_n(\tau)=2^{n-1}|\Gamma_{\!E}(\frac{n+i\tau}2)|^2/\Gamma_{\!E}(n)$, where $\Gamma_{\!E}$ is Euler's gamma function, and so
+\[
+\Theta_n(\tau)=\Theta_n(0)\prod_{k\ge0}\Bigl(1+\frac{\tau^2}{(n+2k)^2}\Bigr)^{-1}\ge\Theta_n(0)\exp\Bigl(-\tau^2\sum_{k\ge0}\frac1{(n+2k)^2}\Bigr).
+\]
+The last sum is at most $\frac1{n^2}+\frac1{2n}\le\frac3{2n}$, and $\Theta_n(0)\ge\int e^{-nt^2/2}\,dt=(2\pi/n)^{1/2}$ because $\cosh t\le e^{t^2/2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:Bbound}
+If $e^{-1}\le\frac pq\le e$, then $|\cB(x;y,z)|\le\frac C{p^2}\bigl(1+\log^+\frac pr\bigr)$. Otherwise $|\cB(x;y,z)|\le\frac C{pq}(1+|t|)e^{-|t|}$, $t=\log\frac pq$. The function $\frac1{pq}\beta(t,\lambda\cos\theta)$ satisfies the same bounds, uniformly in $0\le\lambda\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $\gamma=\lambda\cos\theta$. For $|t|\le1$ we use the closed formula. We have $\frac{\sinh^2t}{\Ch-\gamma}\le\frac{\sinh^2t}{\Ch-1}=\Ch+1$. Since $\Ch-\gamma\ge\min(1,\Ch-\cos\theta)$ and $\Ch-\cos\theta=\frac{r^2}{2pq}$, the logarithm is at most $C(1+\log^+\frac pr)$ in modulus. For $|t|\ge1$ we use the series: $|\beta_0(t)|\le C(1+|t|)e^{-|t|}$, $\beta_1=\Ch^{-2}$ and $\sum_{n\ge2}|\beta_n|\le\sum_{n\ge2}\Ch^{1-n}\le Ce^{-|t|}$.
+\end{proof}
+
+\begin{proposition}\label{prop:positive}
+For $x\in\R^d$, $\delta>0$ and $n\ge0$ let
+\[
+A_n(\tau)=\int_{p>\delta}p^{-1-i\tau}\,\omega_y^{\otimes n}\,d\nu(y)\qquad(\tau\in\R).
+\]
+Then, with $w_0(\tau)=\min(1,\tau^2)(1+|\tau|)^{-d-2}$ and $w_1(\tau)=(1+|\tau|)^{-d-2}$,
+\begin{equation}\label{eq:squares}
+\iint_{p,q>\delta}\cB(x;y,z)\,d\nu(y)d\nu(z)=\sum_{n\ge0}\frac1{2\pi}\int\hat\beta_n|A_n|^2\,d\tau\ge C^{-1}\int\bigl(w_0|A_0|^2+w_1|A_1|^2\bigr)d\tau ,
+\end{equation}
+and
+\begin{equation}\label{eq:intB}
+\int\iint_{p,q>\delta}\cB(x;y,z)\,d\nu(y)d\nu(z)\,d\nu(x)=\tfrac13\cC_\delta+O\bigl(\Lambda^2\nu(\R^d)\bigr).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{The identity in \eqref{eq:squares}.} Let $0<\lambda<1$. As $\hat\beta_n\in L^1$ and $\cos^n\theta=\langle\omega_y^{\otimes n},\omega_z^{\otimes n}\rangle$, Fourier inversion gives
+\[
+\iint_{p,q>\delta}\frac1{pq}\,\beta\Bigl(\log\frac pq,\lambda\cos\theta\Bigr)d\nu(y)d\nu(z)=\sum_{n\ge0}\frac{\lambda^n}{2\pi}\int\hat\beta_n|A_n|^2\,d\tau ;
+\]
+the series $\sum\lambda^n\cos^n\theta\,\beta_n(t)$ converges uniformly. Let $\lambda\to1$. The right side converges by monotone convergence. On the left the integrand converges for $y\ne z$, and $\{y=z\}$ is a null set, because $\nu$ has no atoms. By Lemma~\ref{lem:Bbound} and \eqref{eq:growth} there is an integrable majorant.
+
+\emph{The lower bound.} Let $\sigma$ be the normalized surface measure on the unit sphere $S^{d-1}$. For even $n$ let $c_n=\int(\xi\cdot e)^n\,d\sigma(\xi)$, $|e|=1$, and $T=\int\xi^{\otimes n}\,d\sigma(\xi)$. Then $\langle\omega^{\otimes n},T\rangle=c_n$ for all $\omega\in S^{d-1}$, and $|T|^2=c_n$. Hence $|A_n|^2\ge|\langle A_n,T\rangle|^2/|T|^2=c_n|A_0|^2$. For odd $n$ let $T_i=\int\xi^{\otimes n}\xi_i\,d\sigma(\xi)$, $1\le i\le d$. By symmetry $\langle\omega^{\otimes n},T_i\rangle=c_{n+1}\omega_i$ and $\langle T_i,T_j\rangle=\frac1dc_{n+1}\delta_{ij}$, so $|A_n|^2\ge d\,c_{n+1}|A_1|^2$. Moreover $c_n\ge C^{-1}n^{-(d-1)/2}$ for even $n\ge2$.
+
+If $|\tau|\le1$, we use the terms with $n=2$ and $n=1$: by \eqref{eq:betahat} and \eqref{eq:Gamma} we have $\hat\beta_2(\tau)\ge C^{-1}\tau^2$ and $\hat\beta_1(\tau)\ge C^{-1}$. If $|\tau|\ge1$, we use one even and one odd $n$ in the interval $[\tau^2+1,\tau^2+3]$. For these $n$ we have $\hat\beta_n(\tau)\ge C^{-1}\tau^2\,n^{-2}\,n^{-1/2}\ge C^{-1}|\tau|^{-3}$, and $c_n$ (or $c_{n+1}$) is at least $C^{-1}|\tau|^{-(d-1)}$. This gives the weights $w_0$ and $w_1$.
+
+\emph{Proof of \eqref{eq:intB}.} On $U_\delta$ all terms of $\cB$ are bounded, since $|\log\frac qr|\le\frac{|q-r|}{\min(q,r)}\le\frac p\delta$. So \eqref{eq:SymB} and the invariance of $U_\delta$ give $\iiint_{U_\delta}\cB\,d\nu^3=\frac13\cC_\delta$. If $p,q>\delta\ge r$, then $\frac12\le\frac pq\le2$. By Lemma~\ref{lem:Bbound} and growth the integral of $|\cB|$ over the $z$ with $r\le\delta$ is at most $Cp^{-2}\Lambda\delta(1+\log\frac p\delta)$, and the integral of this over $p>\delta$ is at most $C\Lambda^2$.
+\end{proof}
+
+\section{Averages over dyadic shells}\label{s:averages}
+
+\subsection{Averages with cancellation}
+Let $t_i=2^{-i}$ for $i\in\Z$. For an integer $N_0$, which will depend only on $d$, let $\cH$ be the set of all $\eta\in C_c^{N_0}((\frac1{16},16))$ with $\|\eta\|_{C^{N_0}}\le1$, and $\cH^0=\{\eta\in\cH:\int_0^\infty\eta=0\}$. Let
+\[
+U_i^*(x)=\sup_{\eta\in\cH^0}\Bigl|\int\frac1{t_i}\,\eta\Bigl(\frac p{t_i}\Bigr)d\nu(y)\Bigr|,\qquad V_i^*(x)=\sup_{\eta\in\cH}\Bigl|\int\frac1{t_i}\,\eta\Bigl(\frac p{t_i}\Bigr)\omega_y\,d\nu(y)\Bigr| .
+\]
+It suffices to take the suprema over countable sets that are dense in the sup norm, so these functions are measurable. By growth $U_i^*,V_i^*\le C\Lambda$. For $\eta\in C_c((\frac1{16},16))$ we write
+\[
+U_i^\eta(x)=\int\frac1{t_i}\,\eta\Bigl(\frac p{t_i}\Bigr)d\nu(y).
+\]
+If $\eta\in C_c^\infty((\frac18,8))$ is a fixed function, then
+\begin{equation}\label{eq:shift}
+|U_{i+1}^\eta-U_i^\eta|\le C(\eta)\,U_i^*\qquad(i\in\Z),
+\end{equation}
+because $U_{i+1}^\eta-U_i^\eta=U_i^{\bar\eta}$ with $\bar\eta(v)=2\eta(2v)-\eta(v)$, and $\int_0^\infty\bar\eta=0$.
+
+We shall use Fourier series in the following form. Let $I\subset J$ be a compact and a bounded open interval, $\psi\in C_c^\infty(J)$ with $\psi=1$ on $I$, and $e_a(u)=e^{2\pi iau/|J|}$ for $a\in\Z$. A function $\Gamma\in C^N(\R^2)$ with support in $I\times I$ has the expansion
+\begin{equation}\label{eq:fourier}
+\Gamma(u,v)=\sum_{a,b\in\Z}\gamma_{ab}\,(\psi e_a)(u)\,(\psi e_b)(v),\qquad|\gamma_{ab}|\le C\|\Gamma\|_{C^N}(1+|a|+|b|)^{-N},\quad\|\psi e_a\|_{C^k}\le C(1+|a|)^k,
+\end{equation}
+with constants that depend on $N,k,I,J,\psi$. The same holds in one variable. We also fix $\psi_1\in C_c^\infty(J)$ with $\int\psi_1=1$ and put $\Pi f=f-(\int f)\psi_1$. If the integrals of $\Gamma$ in each of its variables vanish, then \eqref{eq:fourier} holds with $\Pi(\psi e_a)$ and $\Pi(\psi e_b)$ in place of $\psi e_a$ and $\psi e_b$.
+
+\begin{lemma}\label{lem:averages}
+If $N_0=N_0(d)$ is large enough, then for all $\delta>0$
+\[
+\int\sum_{i:\,t_i\ge16\delta}\bigl(|U_i^*|^2+|V_i^*|^2\bigr)d\nu\le CE_\delta .
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $x$, and let $\sigma$ be the image of the measure $\one_{p>\delta}\,p^{-1}\,d\nu(y)$ under the map $y\mapsto\log p$. For a function $f$ with compact support let $\sigma_f(a)=\int f(b-a)\,d\sigma(b)$. Its Fourier transform is $A_0(\tau)\hat f(-\tau)$. Let $N_1\ge\frac d2+2$ be an integer and let $f\in C_c^{N_1}((-4,4))$ with $\int f=0$. Then $|\hat f(\tau)|\le C\|f\|_{C^{N_1}}\min(1,|\tau|)(1+|\tau|)^{-N_1}$. The points $\log t_i$ have distances $\log2>\frac23$. So Sobolev's inequality $|F(a)|^2\le C\int_{|b-a|<1/3}(|F|^2+|F'|^2)\,db$ and Plancherel's theorem give
+\begin{equation}\label{eq:sobolev}
+\sum_{i\in\Z}|\sigma_f(\log t_i)|^2\le C\int(1+\tau^2)|\hat f(-\tau)|^2|A_0(\tau)|^2\,d\tau\le C\|f\|_{C^{N_1}}^2\int w_0|A_0|^2\,d\tau .
+\end{equation}
+
+Let $\eta\in\cH^0$ and $f(b)=e^b\eta(e^b)$. Then $\supp f\subset[-3,3]$ and $\int f=\int_0^\infty\eta=0$. If $t_i\ge16\delta$, then $p>\delta$ whenever $\eta(p/t_i)\ne0$, and so $U_i^\eta(x)=\sigma_f(\log t_i)$. By \eqref{eq:fourier} in one variable, with $I=[-3,3]$ and $J=(-4,4)$, $f=\sum_a\gamma_af_a$ with $f_a=\Pi(\psi e_a)$, $|\gamma_a|\le C(1+|a|)^{-N_0}$ and $\|f_a\|_{C^{N_1}}\le C(1+|a|)^{N_1}$. The functions $f_a$ do not depend on $\eta$. Hence $U_i^*(x)\le C\sum_a(1+|a|)^{-N_0}|\sigma_{f_a}(\log t_i)|$, and by the Cauchy--Schwarz inequality and \eqref{eq:sobolev}
+\[
+\sum_{i:\,t_i\ge16\delta}|U_i^*(x)|^2\le C\sum_{a\in\Z}(1+|a|)^{2-2N_0+2N_1}\int w_0|A_0|^2\,d\tau\le C\int w_0|A_0|^2\,d\tau
+\]
+if $N_0=N_1+2$. For $V_i^*$ we argue in the same way with $A_1$ and $w_1$; then the condition $\int f=0$ and the projection $\Pi$ are not needed. We integrate over $x$ and use \eqref{eq:squares} and \eqref{eq:intB}.
+\end{proof}
+
+\subsection{Separation of variables}
+\begin{lemma}\label{lem:separate}
+Let $N_2=2N_0+3$, let $\Gamma\in C^{N_2}(\R^2)$ have support in $[\frac18,8]^2$, and $\|\Gamma\|_{C^{N_2}}\le1$. For all $j,k\in\Z$ and $x\in\R^d$:
+\begin{enumerate}
+\item[(a)] $\displaystyle\Bigl|\iint\frac1{t_jt_k}\,\Gamma\Bigl(\frac p{t_j},\frac q{t_k}\Bigr)\cos\theta\,d\nu(y)d\nu(z)\Bigr|\le C\,V_j^*(x)V_k^*(x)$;
+\item[(b)] if $\int\Gamma(u,v)\,du=0$ for all $v$ and $\int\Gamma(u,v)\,dv=0$ for all $u$, then\\ $\displaystyle\Bigl|\iint\frac1{t_jt_k}\,\Gamma\Bigl(\frac p{t_j},\frac q{t_k}\Bigr)d\nu(y)d\nu(z)\Bigr|\le C\,U_j^*(x)U_k^*(x)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use \eqref{eq:fourier} with $I=[\frac18,8]$, $J=(\frac1{16},16)$, and in (b) the version with $\Pi$; the real and the imaginary parts of the factors are multiples of functions in $\cH$, and of functions in $\cH^0$ in (b). In (a) recall that $\cos\theta=\omega_y\cdot\omega_z$. The sum converges, because $\sum_{a,b}(1+|a|+|b|)^{-N_2}(1+|a|)^{N_0}(1+|b|)^{N_0}<\infty$.
+\end{proof}
+
+We fix functions $\varrho,\chi_0\in C_c^\infty((\frac12,2))$ with $\varrho,\chi_0\ge0$, $\int\varrho=1$ and $\sum_{i\in\Z}\chi_0(2^iv)=1$ for all $v>0$. In the next lemma the second variable is not bounded away from $0$.
+
+\begin{lemma}\label{lem:spread}
+Let $\Gamma\in C^{N_2}((0,\infty)\times[0,\infty))$ have support in $[\frac12,2]\times[0,10]$, and $\|\Gamma\|_{C^{N_2}}\le1$. For all $j\in\Z$ and $x\in\R^d$:
+\begin{enumerate}
+\item[(a)] $\displaystyle\Bigl|\iint\frac1{t_j^2}\,\Gamma\Bigl(\frac p{t_j},\frac q{t_j}\Bigr)\cos\theta\,d\nu(y)d\nu(z)\Bigr|\le C\sum_{i\ge-4}2^{-i}\,V_j^*(x)V_{j+i}^*(x)$;
+\item[(b)] if $\int_0^\infty\Gamma(u,v)\,du=0$ for all $v$ and $\int_0^\infty\Gamma(u,v)\,dv=0$ for all $u$, then\\ $\displaystyle\Bigl|\iint\frac1{t_j^2}\,\Gamma\Bigl(\frac p{t_j},\frac q{t_j}\Bigr)d\nu(y)d\nu(z)\Bigr|\le C\sum_{i\ge-4}2^{-i}\,U_j^*(x)U_{j+i}^*(x)$.
+\end{enumerate}
+Moreover, for every $\delta>0$
+\begin{equation}\label{eq:spreadsum}
+\sum_{j:\,t_j\ge64\delta}\ \sum_{i\ge-4}2^{-i}\int\bigl(U_j^*U_{j+i}^*+V_j^*V_{j+i}^*\bigr)d\nu\le CE_\delta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+If $v\le10$ and $\chi_0(2^iv)\ne0$, then $i\ge-4$. In case (a) we write $\Gamma(u,v)=\sum_{i\ge-4}\Gamma_i(u,2^iv)$ with $\Gamma_i(u,v)=\chi_0(v)\Gamma(u,2^{-i}v)$. In case (b) we have to preserve the vanishing integrals. Let $\alpha_i(u)=2^i\int_0^\infty\chi_0(2^iv)\Gamma(u,v)\,dv$ and $\alpha_i^+=\sum_{l\ge i}2^{i-l}\alpha_l$. These functions and their derivatives up to the order $N_2$ are bounded by $C$, $\alpha_i^+-\frac12\alpha_{i+1}^+=\alpha_i$, and $\alpha_{-4}^+=2^{-4}\int_0^\infty\Gamma(\cdot,v)\,dv=0$. Put
+\[
+\Gamma_i(u,v)=\chi_0(v)\Gamma(u,2^{-i}v)-\alpha_i(u)\varrho(v)+\alpha_i^+(u)\bigl[\varrho(v)-\tfrac12\varrho(\tfrac v2)\bigr].
+\]
+Then $\sum_{i\ge-4}\Gamma_i(u,2^iv)=\Gamma(u,v)$ for $v>0$, since the coefficient of $\varrho(2^iv)$ in the sum is $-\alpha_i(u)+\alpha_i^+(u)-\frac12\alpha_{i+1}^+(u)=0$. Moreover $\int\Gamma_i(u,v)\,dv=0$ for all $u$ by the definition of $\alpha_i$, and $\int\Gamma_i(u,v)\,du=0$ for all $v$, because $\int\alpha_l(u)\,du=0$ for all $l$.
+
+In both cases $\Gamma_i$ has support in $[\frac12,2]\times[\frac12,4]$ and $\|\Gamma_i\|_{C^{N_2}}\le C$, and $\frac1{t_j^2}\Gamma_i(\frac p{t_j},\frac{2^iq}{t_j})=2^{-i}\frac1{t_jt_{j+i}}\Gamma_i(\frac p{t_j},\frac q{t_{j+i}})$. So (a) and (b) follow from Lemma~\ref{lem:separate}. The sums converge absolutely by growth, and $\{q=0\}$ is a null set.
+
+In \eqref{eq:spreadsum} the terms with $t_{j+i}\ge16\delta$ are estimated by the Cauchy--Schwarz inequality and Lemma~\ref{lem:averages}. If $t_{j+i}<16\delta$, we use $U_j^*U_{j+i}^*+V_j^*V_{j+i}^*\le C\Lambda^2$ and $\sum_{i:\,t_{j+i}<16\delta}2^{-i}\le C\delta/t_j$, which has a bounded sum over the $j$ with $t_j\ge64\delta$.
+\end{proof}
+
+\subsection{Directions}
+Fix $\zeta\in C_c^\infty((\frac18,8))$ with $0\le\zeta\le1$ and $\zeta=1$ on $[\frac14,4]$, and let
+\[
+\cX_{jk}(x)=\iint\frac1{t_jt_k}\,\zeta\Bigl(\frac p{t_j}\Bigr)\zeta\Bigl(\frac q{t_k}\Bigr)\sin^2\theta\,d\nu(y)d\nu(z).
+\]
+
+\begin{lemma}\label{lem:chain}
+For $j<k$ and all $x$: $\ \displaystyle\cX_{jk}(x)\le C(k-j)\sum_{i=j}^{k-1}\bigl(\cX_{i,i+1}(x)+|U_i^*(x)|^2\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $m_i=U_i^\zeta(x)$. We may assume $m_j>0$, since $\cX_{jk}\le m_jm_k$.
+
+\emph{Case 1: $|m_i-m_j|\le\frac12m_j$ for $j\le i\le k$.} The sine of the angle between two lines through $x$ is a metric on the set of these lines, because it is the norm of the difference of the orthogonal projections onto the lines. So for all $y_j,\dots,y_k\ne x$
+\[
+\sin^2\angle(y_j-x,y_k-x)\le(k-j)\sum_{i=j}^{k-1}\sin^2\angle(y_i-x,y_{i+1}-x).
+\]
+We integrate this inequality with respect to the product of the measures $\frac1{t_i}\zeta(\frac{|x-y_i|}{t_i})\,d\nu(y_i)$, $j\le i\le k$, divided by $m_{j+1}\cdots m_{k-1}$. The left side becomes $\cX_{jk}$, and the term with the index $i$ becomes $\frac{m_jm_k}{m_im_{i+1}}\cX_{i,i+1}\le6\,\cX_{i,i+1}$.
+
+\emph{Case 2: $|m_i-m_j|>\frac12m_j$ for some $i\in(j,k]$.} Then $m_j\le2\sum_{l=j}^{k-1}|m_{l+1}-m_l|$, so $m_j^2\le C(k-j)\sum_{l=j}^{k-1}|U_l^*|^2$ by \eqref{eq:shift}, and $\cX_{jk}\le m_jm_k\le2m_j^2+|m_k-m_j|^2$ is bounded in the same way.
+\end{proof}
+
+\begin{lemma}\label{lem:directions}
+For all $m\ge0$ and $\delta>0$: $\ \displaystyle\sum_{j:\,t_{j+m}\ge16\delta}\int\cX_{j,j+m}\,d\nu\le C(1+m)^2E_\delta$.
+\end{lemma}
+
+\begin{proof}
+First let $m\in\{0,1\}$ and $t_j\ge16\delta$. On the support of the integrand of $\cX_{j,j+m}$ we have $p,q\in(\frac{t_j}{16},8t_j)$, so $p,q>\delta$, and $\sin^2\theta=\frac14r^2\kappa^2\le Ct_j^2\kappa^2$. So the part with $r>\delta$ is at most $C\iint\kappa^2\,d\nu(y)d\nu(z)$ over $\{p,q\in(\frac{t_j}{16},8t_j),\ r>\delta\}$, and every triple occurs for a bounded number of $j$. The part with $r\le\delta$ is at most $Ct_j^{-2}\cdot\Lambda t_j\cdot\Lambda\delta$, and $\sum_{t_j\ge16\delta}\delta/t_j\le C$. For $m\ge2$ use Lemma~\ref{lem:chain}, the case $m=1$ and Lemma~\ref{lem:averages}.
+\end{proof}
+
+\section{Two scales}\label{s:scales}
+
+We use the following elementary fact: if $f\in C^2([-1,1])$ and $\ell$ is the affine function with $\ell(\pm1)=f(\pm1)$, then
+\begin{equation}\label{eq:interpol}
+|f(\gamma)-\ell(\gamma)|\le\tfrac12\,(1-\gamma^2)\,\sup|f''|\qquad(|\gamma|\le1).
+\end{equation}
+It will be applied to functions of a triangle in which two sides are fixed and $\gamma$ is the cosine of the angle between them. Then $\gamma=\pm1$ are the collinear triples, and $1-\gamma^2$ is the square of the sine.
+
+\subsection{A sum that is linear in the averages with cancellation}
+Recall that $\varrho\ge0$ is the function with $\int\varrho=1$ that was fixed before Lemma~\ref{lem:spread}.
+
+\begin{proposition}\label{prop:linear}
+For all $\delta>0$ and all $\eta_j\in C_c^{N_2}((\frac18,8))$ with $\|\eta_j\|_{C^{N_2}}\le1$ and $\int_0^\infty\eta_j=0$
+\[
+\sum_{j:\,t_j\ge64\delta}\Bigl|\int U_j^{\eta_j}\,U_j^\varrho\,d\nu\Bigr|\le CE_\delta .
+\]
+\end{proposition}
+
+The factor $U_j^\varrho$ has no cancellation and need not be small. So this is not a consequence of Lemma~\ref{lem:averages}.
+
+\begin{proof}
+\emph{The line.} Let $\eta=\eta_j$. We extend $\eta$ and $\varrho$ to even functions on $\R$ and put $H(u)=\int_{-\infty}^u\eta$. Since $\int_\R\eta=0$, $H$ is odd, has its support in $[-8,8]$ and vanishes on $[-\frac18,\frac18]$. Let $\cN(u,v)=\partial_u\bigl[\varrho(u)H(u-v)\bigr]$. By the product rule
+\begin{equation}\label{eq:line}
+\eta(u-v)\varrho(u)+\varrho'(u)H(u-v)=\cN(u,v)\qquad(u,v\in\R).
+\end{equation}
+We have $\int\cN(u,v)\,du=0$ for all $v$, $\int\cN(u,v)\,dv=\partial_u\bigl[\varrho(u)\int_\R H\bigr]=0$ for all $u$, and $\cN(-u,-v)=\cN(u,v)$.
+
+\emph{Triangles.} For $x,y,z\in\R^d$ let $\gamma$ be the cosine of the angle at $z$. The sides at $z$ are $q=|x-z|$ and $r=|y-z|$, so $p=(q^2+r^2-2qr\gamma)^{1/2}$ and $\cos\theta=\frac{q-r\gamma}p$. For fixed $q,r>0$ consider the function
+\[
+D(\gamma)=\eta(p)\varrho(q)+\varrho'(q)H(p)\,\frac{q-r\gamma}p=\eta(p)\varrho(q)+\varrho'(q)H(p)\cos\theta .
+\]
+As $\eta(p)=H(p)=0$ for $p\le\frac18$, we have $D\in C^2([-1,1])$ with $|D''|\le C$, and $D=0$ unless $q\in[\frac12,2]$, $p\le8$ and $r\le10$. For $\gamma=1$ we have $p=|q-r|$ and $\frac{q-r}p=\sgn(q-r)$, for $\gamma=-1$ we have $p=q+r$. Therefore \eqref{eq:line} says that $D(1)=\cN(q,r)$ and $D(-1)=\cN(q,-r)$. Let
+\[
+\cN_e(q,r)=\tfrac12\bigl[\cN(q,r)+\cN(q,-r)\bigr],\qquad\cN_o(q,r)=\tfrac12\bigl[\cN(q,r)-\cN(q,-r)\bigr].
+\]
+By \eqref{eq:interpol}
+\begin{equation}\label{eq:D}
+\bigl|D(\gamma)-\cN_e(q,r)-\cN_o(q,r)\gamma\bigr|\le C(1-\gamma^2)\,\one_{\{q\le2,\ r\le10\}} .
+\end{equation}
+Moreover $\int_0^\infty\cN_e(q,r)\,dr=\frac12\int_\R\cN(q,v)\,dv=0$ for all $q>0$, and $\int_0^\infty\cN_e(q,r)\,dq=\frac12\int_\R\cN(u,r)\,du=0$ for all $r\ge0$, since $\cN(q,-r)=\cN(-q,r)$.
+
+\emph{The integral.} Let $t=t_j$. We apply this to the points $\frac xt,\frac yt,\frac zt$ and obtain
+\[
+\int U_j^\eta\,U_j^\varrho\,d\nu=\iiint\frac1{t^2}\,\eta\Bigl(\frac pt\Bigr)\varrho\Bigl(\frac qt\Bigr)d\nu^3=I_1+I_2+I_3 .
+\]
+Here $I_1=-\iiint\frac1{t^2}\varrho'(\frac qt)H(\frac pt)\cos\theta\,d\nu^3$ is an integral of a product of two averages of degree one with the base point $x$, so $|I_1|\le C\int|V_j^*|^2\,d\nu$. In $I_2=\iiint\frac1{t^2}\bigl[\cN_e(\frac qt,\frac rt)+\cN_o(\frac qt,\frac rt)\gamma\bigr]d\nu^3$ the point $z$ is the base point; Lemma~\ref{lem:spread} gives $|I_2|\le C\sum_{i\ge-4}2^{-i}\int(U_j^*U_{j+i}^*+V_j^*V_{j+i}^*)\,d\nu$. By \eqref{eq:D}
+\[
+|I_3|\le C\iiint_{p,q,r\le12t}\frac{1-\gamma^2}{t^2}\,d\nu^3 .
+\]
+By Lemma~\ref{lem:averages} and \eqref{eq:spreadsum} the sums of $|I_1|$ and $|I_2|$ over $j$ are at most $CE_\delta$. In $|I_3|$ we have $1-\gamma^2=\frac14p^2\kappa^2$. If $L$ is the longest side of a triple in $U_\delta$, then $\sum_{j:\,12t_j\ge L}t_j^{-2}p^2\kappa^2\le CL^{-2}p^2\kappa^2\le C\kappa^2$. So the triples in $U_\delta$ contribute at most $C\cC_\delta$ to the sum over $j$. The triples with a side of length at most $\delta$ contribute at most $Ct_j^{-2}\cdot\Lambda\delta\cdot\Lambda t_j\cdot\nu(\R^d)$ for every $j$, and $\sum_{t_j\ge64\delta}\delta/t_j\le C$.
+\end{proof}
+
+\subsection{The interaction of two scales}
+For odd $n\ge1$ let $(Y_l)_{1\le l\le D_n}$ be an orthonormal basis in $L^2(S^{d-1},\sigma)$ of the real spherical harmonics of degree $n$, where $\sigma$ is the normalized surface measure. By the addition theorem \cite[Chapter~IV, Section~2]{SW71}
+\begin{equation}\label{eq:addition}
+\sum_{l=1}^{D_n}Y_l(\omega)Y_l(\omega')=D_nP_n(\omega\cdot\omega')\qquad(\omega,\omega'\in S^{d-1})
+\end{equation}
+with an odd polynomial $P_n$ of degree $n$ such that $P_n(\pm1)=\pm1$ and $|P_n|\le1$ on $[-1,1]$. By Markov's inequality $|P_n^{(k)}|\le n^{2k}$ on $[-1,1]$. Moreover $D_n\le Cn^{d-2}$, and $P_1(\gamma)=\gamma$. For $\chi,\chi'\in C_c((\frac12,2))$ let
+\[
+W^{(n)}_{jk}[\chi,\chi']=\iiint\frac1{t_jt_k}\,\chi\Bigl(\frac p{t_j}\Bigr)\chi'\Bigl(\frac q{t_k}\Bigr)P_n(\cos\theta)\,d\nu^3 .
+\]
+Clearly $W^{(n)}_{jk}[\chi,\chi']=W^{(n)}_{kj}[\chi',\chi]$.
+
+\begin{proposition}\label{prop:scales}
+Let $N_3=N_2+2$. For all odd $n$, all $m\ge0$, $\delta>0$ and all $\chi_j,\chi_j'\in C_c^{N_3}((\frac12,2))$ with $C^{N_3}$-norms at most $1$
+\[
+\sum_{j:\,t_{j+m}\ge64\delta}\bigl|W^{(n)}_{j,j+m}[\chi_j,\chi_j']\bigr|\le C\,n^6\,2^{-m/2}\,E_\delta .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $k=j+m$ and omit the index $j$ of $\chi$ and $\chi'$. Let $\gamma=\cos\theta$.
+
+\emph{The case $m\le3$.} The affine function that agrees with $P_n$ at $\pm1$ is $\gamma$, so $|P_n(\gamma)-\gamma|\le\frac12n^4\sin^2\theta$ by \eqref{eq:interpol}. Hence $|W^{(n)}_{jk}|\le C\int V_j^*V_k^*\,d\nu+Cn^4\int\cX_{jk}\,d\nu$, and Lemmas~\ref{lem:averages} and~\ref{lem:directions} give the assertion.
+
+Let $m\ge4$.
+
+\emph{Step 1: antisymmetry.} We write $P_n(\cos\theta)$ by means of \eqref{eq:addition}. As $n$ is odd, the function $\frac1{t_k}\chi'(\frac q{t_k})Y_l(\omega_z)$ changes its sign if $x$ and $z$ are exchanged. So we may replace the other factor by half of its difference, and after summation over $l$ we get
+\[
+W^{(n)}_{jk}=\iiint\Psi\,\frac1{t_k}\chi'\Bigl(\frac q{t_k}\Bigr)d\nu^3,\qquad\Psi=\frac1{2t_j}\Bigl[\chi\Bigl(\frac p{t_j}\Bigr)P_n(\gamma)-\chi\Bigl(\frac r{t_j}\Bigr)P_n\Bigl(\frac{p\gamma-q}r\Bigr)\Bigr],
+\]
+because $\frac{(y-z)\cdot(z-x)}{rq}=\frac{p\gamma-q}r$. On the support of the integrand $q<2t_k\le\frac18t_j$; therefore $\frac14t_j<p<4t_j$ and $\varsigma:=\frac qp\le8\cdot2^{-m}\le\frac12$.
+
+\emph{Step 2: reduction to collinear triples.} We fix $p$ and $q$ and consider $\Psi$ as a function of $\gamma\in[-1,1]$. Since $r=p(1-2\varsigma\gamma+\varsigma^2)^{1/2}$, we have $\Psi(\gamma)=\frac1{2t_j}[Z(\gamma,0)-Z(\gamma,\varsigma)]$ with
+\[
+Z(\gamma,\varsigma)=\chi\Bigl(\frac p{t_j}(1-2\varsigma\gamma+\varsigma^2)^{1/2}\Bigr)P_n\Bigl(\frac{\gamma-\varsigma}{(1-2\varsigma\gamma+\varsigma^2)^{1/2}}\Bigr).
+\]
+For $0\le\varsigma\le\frac12$ the root is at least $\frac12$, so $|\partial_\gamma^2\partial_\varsigma Z|\le Cn^6$ and $|\Psi''|\le Cn^6\varsigma/t_j$. By \eqref{eq:interpol}
+\[
+|\Psi(\gamma)-e-o\,\gamma|\le\frac{Cn^6\,2^{-m}}{t_j}\,\sin^2\theta,\qquad e=\tfrac12[\Psi(1)+\Psi(-1)],\quad o=\tfrac12[\Psi(1)-\Psi(-1)].
+\]
+As $P_n(\pm1)=\pm1$, the numbers $e$ and $o$ do not depend on $n$:
+\[
+e=\frac1{4t_j}\Bigl[\chi\Bigl(\frac{p+q}{t_j}\Bigr)-\chi\Bigl(\frac{p-q}{t_j}\Bigr)\Bigr],\qquad o=\frac1{4t_j}\Bigl[2\chi\Bigl(\frac p{t_j}\Bigr)-\chi\Bigl(\frac{p-q}{t_j}\Bigr)-\chi\Bigl(\frac{p+q}{t_j}\Bigr)\Bigr].
+\]
+The error contributes at most $Cn^62^{-m}\int\cX_{jk}\,d\nu$ to $W^{(n)}_{jk}$.
+
+\emph{Step 3: the odd part.} We have $o\,\frac1{t_k}\chi'(\frac q{t_k})=2^{-2m}\frac1{t_jt_k}\Gamma(\frac p{t_j},\frac q{t_k})$ with
+\[
+\Gamma(u,v)=\tfrac14\,2^{2m}\bigl[2\chi(u)-\chi(u-2^{-m}v)-\chi(u+2^{-m}v)\bigr]\chi'(v),
+\]
+and $\|\Gamma\|_{C^{N_2}}\le C$. By Lemma~\ref{lem:separate}(a) the contribution of this part is at most $C2^{-2m}\int V_j^*V_k^*\,d\nu$.
+
+\emph{Step 4: the even part.} Now $e\,\frac1{t_k}\chi'(\frac q{t_k})=2^{-m}\frac1{t_jt_k}\Gamma(\frac p{t_j},\frac q{t_k})$ with
+\[
+\Gamma(u,v)=\tfrac14\,2^m\bigl[\chi(u+2^{-m}v)-\chi(u-2^{-m}v)\bigr]\chi'(v),
+\]
+$\supp\Gamma\subset[\frac14,4]\times[\frac12,2]$, $\|\Gamma\|_{C^{N_2}}\le C$, and $\int\Gamma(u,v)\,du=0$ for all $v$. Let $\eta(u)=\int\Gamma(u,v)\,dv$. Then $\int\eta=0$. The function $\Gamma(u,v)-\eta(u)\varrho(v)$ has vanishing integrals in both variables, so by Lemma~\ref{lem:separate}(b) it contributes at most $C2^{-m}\int U_j^*U_k^*\,d\nu$. The remaining term is $2^{-m}\int U_j^\eta\,U_k^\varrho\,d\nu$. By \eqref{eq:shift}
+\[
+\Bigl|\int U_j^\eta\,U_k^\varrho\,d\nu\Bigr|\le\Bigl|\int U_j^\eta\,U_j^\varrho\,d\nu\Bigr|+C\int U_j^*\sum_{i=j}^{k-1}U_i^*\,d\nu .
+\]
+
+\emph{Step 5: summation.} For the $j$ in question we have $t_i\ge64\delta$ for all $i\le j+m$. By Lemma~\ref{lem:directions} the errors of Step~2 have a sum of at most $Cn^62^{-m}(1+m)^2E_\delta$. By Lemma~\ref{lem:averages} the products of the averages in Steps~3 and~4 have a sum of at most $C2^{-m}(1+m)E_\delta$, and by Proposition~\ref{prop:linear}, applied to $\eta/C$, so do the terms $2^{-m}\int U_j^\eta\,U_j^\varrho\,d\nu$. Finally $2^{-m}(1+m)^2\le C2^{-m/2}$.
+\end{proof}
+
+\section{End of the proof for \texorpdfstring{$s=1$}{s=1}}\label{s:end}
+
+Let
+\[
+\phi(v)=\sum_{j:\,t_j\ge64\delta}\chi_0\Bigl(\frac v{t_j}\Bigr)\qquad(v>0).
+\]
+Then $0\le\phi\le1$, $\phi=0$ on $(0,32\delta]$ and $\phi=1$ on $[128\delta,\infty)$. If $|K(u)|\le|u|^{-1}$, then by growth
+\begin{equation}\label{eq:smooth}
+\Bigl|\int_{p>\delta}K(y-x)\,d\nu(y)-\int\phi(p)K(y-x)\,d\nu(y)\Bigr|\le\int_{\delta<p<128\delta}\frac{d\nu(y)}p\le C\Lambda .
+\end{equation}
+
+\subsection{The square function controls the curvature}
+\begin{proposition}\label{prop:curvature}
+For all $\delta>0$ we have $\displaystyle\cC_\delta\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr)$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:MV} and \eqref{eq:smooth} with $K=\Kf$
+\begin{equation}\label{eq:absorb}
+\cC_\delta\le12\,(I_1+I_2)+C\Lambda^2\nu(\R^d),
+\end{equation}
+where for $0<\eps\le\eps_0$
+\[
+I_1=\iiint\phi(p)\phi(q)\,\frac{\cos\theta}{pq}\,h\Bigl(\eps\log\frac pq\Bigr)d\nu^3,\qquad I_2=\iiint\phi(p)\phi(q)\,\frac{\cos\theta}{pq}\Bigl[1-h\Bigl(\eps\log\frac pq\Bigr)\Bigr]d\nu^3 .
+\]
+By Lemma~\ref{lem:low} with $\rho=32\delta$ and $b=4$ we have $I_1\le C(\eps)\bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\bigr)$. We insert the definition of $\phi$ into $I_2$ and get
+\[
+I_2=\sum_{t_j,t_k\ge64\delta}\iiint\frac1{t_jt_k}\,\Gamma_{k-j}\Bigl(\frac p{t_j},\frac q{t_k}\Bigr)\cos\theta\,d\nu^3,\qquad\Gamma_m(u,v)=\frac{\chi_0(u)\chi_0(v)}{uv}\Bigl[1-h\Bigl(\eps\bigl(m\log2+\log\tfrac uv\bigr)\Bigr)\Bigr].
+\]
+By \eqref{eq:h} and $h'(0)=0$ we have $|1-h(a)|\le a^2$, $|h'(a)|\le|a|$ and $|h^{(k)}|\le1$. Therefore all $C^k$-norms of $\Gamma_m$ are at most $C(k)\,\eps^2(1+|m|)^2$. We use \eqref{eq:fourier} for $\Gamma_m$ with a compact interval $I\supset\supp\chi_0$ and an open interval $J\supset I$ whose closure lies in $(\frac12,2)$, and write $\Gamma_m(u,v)=\sum_{a,b}\gamma_{ab}(\psi e_a)(u)(\psi e_b)(v)$ with $\sum_{a,b}|\gamma_{ab}|(1+|a|)^{N_3}(1+|b|)^{N_3}\le C\eps^2(1+|m|)^2$. Proposition~\ref{prop:scales} with $n=1$, applied to the real and the imaginary parts of $\psi e_a$, $\psi e_b$, gives
+\[
+|I_2|\le\sum_{m\in\Z}C\eps^2(1+|m|)^2\,2^{-|m|/2}E_\delta\le C_2\,\eps^2E_\delta ,
+\]
+where $C_2$ depends only on $d$. We choose $\eps\in(0,\eps_0]$ such that $12\,C_2\,\eps^2\le\frac12$. As $\cC_\delta<\infty$, the term $\frac12\cC_\delta$ on the right side of \eqref{eq:absorb} can be absorbed.
+\end{proof}
+
+\subsection{The curvature controls all odd kernels}
+\begin{proposition}\label{prop:allkernels}
+There is $M=M(d)$ such that $\displaystyle\int|T_{K,\delta}\nu|^2\,d\nu\le CE_\delta$ for all $K\in\cK(1,M)$ and $\delta>0$.
+\end{proposition}
+
+\begin{proof}
+Let $K\in\cK(1,M)$. As $K$ is odd, by \eqref{eq:smooth} it suffices to estimate the function $\widetilde T(x)=\int\phi(p)K(y-x)\,d\nu(y)$ in $L^2(\nu)$. Let $\sigma$ be the normalized surface measure on $S^{d-1}$. For odd $n$ let $(Y_{nl})_{1\le l\le D_n}$ be the basis in \eqref{eq:addition}, and let
+\[
+\psi_{nl}(\rho)=\int\rho K(\rho\omega)\,Y_{nl}(\omega)\,d\sigma(\omega)\qquad(\rho>0).
+\]
+Since $K$ is odd, $\rho K(\rho\omega)=\sum_{n\text{ odd}}\sum_l\psi_{nl}(\rho)Y_{nl}(\omega)$. The functions $Y_{nl}$ are eigenfunctions of the Laplace operator of the sphere with the eigenvalue $-n(n+d-2)$. We integrate by parts $2A$ times and get
+\[
+\bigl|(\rho\partial_\rho)^k\psi_{nl}(\rho)\bigr|\le Cn^{-2A}\qquad(0\le k\le N_3),\quad\text{if }M=N_3+2A .
+\]
+The integer $A$ will be chosen below; it depends only on $d$. Let
+\[
+T_{nl}(x)=\int\phi(p)\,\frac{\psi_{nl}(p)}p\,Y_{nl}(\omega_y)\,d\nu(y),\qquad\chi_j(v)=\frac{\chi_0(v)}v\,\psi_{nl}(t_jv).
+\]
+The functions $\chi_j$ have $C^{N_3}$-norms of at most $Cn^{-2A}$. We add to $\int|T_{nl}|^2\,d\nu$ the corresponding integrals for the other harmonics of degree $n$ with the same radial factor $\psi_{nl}$, and use \eqref{eq:addition} and Proposition~\ref{prop:scales}:
+\[
+\int|T_{nl}|^2\,d\nu\le D_n\iiint\phi(p)\phi(q)\,\frac{\psi_{nl}(p)\psi_{nl}(q)}{pq}\,P_n(\cos\theta)\,d\nu^3=D_n\sum_{t_j,t_k\ge64\delta}W^{(n)}_{jk}[\chi_j,\chi_k]\le CD_n\,n^{6-4A}E_\delta .
+\]
+Here we used that $\sum_{m\in\Z}2^{-|m|/2}<\infty$ and that $W^{(n)}_{jk}[\chi,\chi']=W^{(n)}_{kj}[\chi',\chi]$. By \eqref{eq:addition} $|Y_{nl}|\le D_n^{1/2}$, and $D_n\le Cn^{d-2}$. So for $A=d+1$ the expansion of $K$ converges absolutely and uniformly, $\widetilde T=\sum_{n,l}T_{nl}$, and
+\[
+\sum_{n,l}\|T_{nl}\|_{L^2(\nu)}\le C\sum_nD_n^{3/2}\,n^{3-2A}\,E_\delta^{1/2}\le CE_\delta^{1/2}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ineq} for $s=1$]
+By \eqref{eq:MV} we have $E_\delta\le6\int|T_{\Kf,\delta}\nu|^2\,d\nu+C\Lambda^2\nu(\R^d)$, and by Proposition~\ref{prop:curvature} $E_\delta\le C\bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\bigr)$. So Proposition~\ref{prop:allkernels} implies \eqref{eq:mainR} and \eqref{eq:main}.
+\end{proof}
+
+\section{What remains open}\label{s:open}
+
+As of 22 December 2026 we know of no proof of (iii)$\Rightarrow$(ii) or of (ii)$\Rightarrow$(i) for any $s\in(1,d)$ that does not go through (iv). The proofs above start from the positivity of the symmetrized Riesz kernel, and this fails for $s>1$ \cite{Far99,MPV05}.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AT15}
+J.~Azzam and X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part II}, Geom. Funct. Anal. \textbf{25} (2015), no.~5, 1371--1412; arXiv:1501.01572.
+
+\bibitem{CMPT12}
+V.~Chousionis, J.~Mateu, L.~Prat and X.~Tolsa, \emph{Calder\'on--Zygmund kernels and rectifiability in the plane}, Adv. Math. \textbf{231} (2012), no.~1, 535--568.
+
+\bibitem{CPT16}
+V.~Chousionis, L.~Prat and X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int. Math. Res. Not. IMRN \textbf{2016}, no.~8, 2295--2319; arXiv:1410.5272.
+
+\bibitem{CMT20}
+P.~Chunaev, J.~Mateu and X.~Tolsa, \emph{A family of singular integral operators which control the Cauchy transform}, Math. Z. \textbf{294} (2020), no.~3--4, 1283--1340; arXiv:1803.02854.
+
+\bibitem{Dav91}
+G.~David, \emph{Wavelets and Singular Integrals on Curves and Surfaces}, Lecture Notes in Mathematics \textbf{1465}, Springer, Berlin, 1991.
+
+\bibitem{DS91}
+G.~David and S.~Semmes, \emph{Singular integrals and rectifiable sets in $\mathbf R^n$: Au-del\`a des graphes lipschitziens}, Ast\'erisque \textbf{193} (1991).
+
+\bibitem{Far99}
+H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ. Mat. \textbf{43} (1999), no.~1, 251--260.
+
+\bibitem{GS19}
+D.~Girela-Sarri\'on, \emph{Geometric conditions for the $L^2$-boundedness of singular integral operators with odd kernels with respect to measures with polynomial growth in $\mathbb R^d$}, J. Anal. Math. \textbf{137} (2019), no.~1, 339--372; arXiv:1505.07264.
+
+\bibitem{JN19}
+B.~Jaye and F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators II: Wolff potentials and rectifiability}, J. Eur. Math. Soc. \textbf{21} (2019), no.~2, 549--583; arXiv:1507.08329.
+
+\bibitem{JNT18}
+B.~Jaye, F.~Nazarov and X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv. Math. \textbf{339} (2018), 60--112; arXiv:1612.04754. (Sections, theorems and pages are quoted from the arXiv version.)
+
+\bibitem{MPV05}
+J.~Mateu, L.~Prat and J.~Verdera, \emph{The capacity associated to signed Riesz kernels, and Wolff potentials}, J. Reine Angew. Math. \textbf{578} (2005), 201--223; arXiv:math/0411441.
+
+\bibitem{MP95}
+P.~Mattila and D.~Preiss, \emph{Rectifiable measures in $\mathbf R^n$ and existence of principal values for singular integrals}, J. London Math. Soc. (2) \textbf{52} (1995), no.~3, 482--496.
+
+\bibitem{MV09a}
+S.~Mayboroda and A.~Volberg, \emph{Boundedness of the square function and rectifiability}, C. R. Math. Acad. Sci. Paris \textbf{347} (2009), no.~17--18, 1051--1056; arXiv:0906.2664.
+
+\bibitem{MV09b}
+S.~Mayboroda and A.~Volberg, \emph{Finite square function implies integer dimension}, C. R. Math. Acad. Sci. Paris \textbf{347} (2009), no.~21--22, 1271--1276; arXiv:0906.2666.
+
+\bibitem{Mel95}
+M.~S.~Melnikov, \emph{Analytic capacity: a discrete approach and the curvature of measure}, Mat. Sb. \textbf{186} (1995), no.~6, 57--76; English transl. in Sb. Math. \textbf{186} (1995), no.~6, 827--846.
+
+\bibitem{MeV95}
+M.~S.~Melnikov and J.~Verdera, \emph{A geometric proof of the $L^2$ boundedness of the Cauchy integral on Lipschitz graphs}, Internat. Math. Res. Notices \textbf{1995}, no.~7, 325--331.
+
+\bibitem{NTV97}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{Cauchy integral and Calder\'on--Zygmund operators on nonhomogeneous spaces}, Internat. Math. Res. Notices \textbf{1997}, no.~15, 703--726.
+
+\bibitem{NTV03}
+F.~Nazarov, S.~Treil and A.~Volberg, \emph{The $Tb$-theorem on non-homogeneous spaces}, Acta Math. \textbf{190} (2003), no.~2, 151--239.
+
+\bibitem{Pra04}
+L.~Prat, \emph{Potential theory of signed Riesz kernels: capacity and Hausdorff measure}, Int. Math. Res. Not. \textbf{2004}, no.~19, 937--981.
+
+\bibitem{SW71}
+E.~M.~Stein and G.~Weiss, \emph{Introduction to Fourier Analysis on Euclidean Spaces}, Princeton Mathematical Series \textbf{32}, Princeton University Press, Princeton, NJ, 1971.
+
+\bibitem{Tol01}
+X.~Tolsa, \emph{Littlewood--Paley theory and the $T(1)$ theorem with non-doubling measures}, Adv. Math. \textbf{164} (2001), no.~1, 57--116; arXiv:math/0006039.
+
+\bibitem{Tol04}
+X.~Tolsa, \emph{$L^2$ boundedness of the Cauchy transform implies $L^2$ boundedness of all Calder\'on--Zygmund operators associated to odd kernels}, Publ. Mat. \textbf{48} (2004), no.~2, 445--479.
+
+\bibitem{Tol05}
+X.~Tolsa, \emph{Painlev\'e's problem, analytic capacity and curvature of measures}, European Congress of Mathematics (Stockholm, 2004), Eur. Math. Soc., Z\"urich, 2005, 459--476.
+
+\bibitem{Tol17}
+X.~Tolsa, \emph{Rectifiable measures, square functions involving densities, and the Cauchy transform}, Mem. Amer. Math. Soc. \textbf{245} (2017), no.~1158; arXiv:1408.6979.
+
+\end{thebibliography}
+
+\end{document}
