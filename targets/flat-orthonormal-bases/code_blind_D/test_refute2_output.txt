@@ -7,3 +7,16 @@ random, |Re|<300, |Im|<300, T=1                N= 60  S: min 0.907 mean 0.910 ma
 random, |Re|<1000, |Im|<1000, T=1              N= 60  S: min 0.908 mean 0.914 max 0.918   largest single 1.58   chain basis 1.84 
 random, |Re|<3000, |Im|<3000, T=1              N= 60  S: min 0.877 mean 0.880 max 0.883   largest single 1.46   chain basis 1.82 
 lacunary i*2^j, j=0..19, T=1                   N= 20  S: min 0.544 mean 0.567 max 0.593   largest single 0.67   chain basis 0.40 
+lacunary +-i*2^j, j=0..15, T=1                 N= 32  S: min 0.330 mean 0.482 max 0.573   largest single 0.64   chain basis 0.43 
+20 frequencies +-1000i, multiplicity 10 each   N= 20  S: min 0.713 mean 0.713 max 0.714   largest single 1.07   chain basis 1.05 
+one of each: 0 (x20), 300i (x10), -300i (x10)  N= 40  S: min 0.402 mean 0.550 max 0.643   largest single 0.67   chain basis 0.55 
+growth in N, zeta = i/2 with multiplicity N, T=6N:
+                                               N= 40  S: min 0.927 mean 0.929 max 0.932   largest single 1.14   chain basis 1.67 
+                                               N= 80  S: min 1.006 mean 1.007 max 1.008   largest single 1.24   chain basis 2.12 
+                                               N=160  S: min 1.063 mean 1.063 max 1.063   largest single 1.26   chain basis 2.67 
+adversarial search: maximum over Z of the mean of S over eta, T=1
+   N=1: largest value found 0.500 at Z = [(-0.76+0j)]
+   N=2: largest value found 0.639 at Z = [(1.75+0j), (-7.23+0j)]
+   N=3: largest value found 0.710 at Z = [(10.78-0.21j), (1.07-0.27j), (-8.61-0.22j)]
+   N=4: largest value found 0.763 at Z = [(-26.02-4.49j), (5.76-4.03j), (20.63-2.26j), (-9.75-5.21j)]
+   N=6: largest value found 0.534 at Z = [(5.21+20.63j), (24.87-74.35j), (-0.84+7.41j), (-0.5+17.54j), (-5.94+21.93j), (4.54+1.92j)]

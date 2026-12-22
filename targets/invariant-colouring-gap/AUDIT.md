@@ -42,3 +42,7 @@ A further observation of the auditor (F_2 itself works for 3 ≤ k ≤ K, `code_
 
 ## Coordinator's verdict (16:22 PT)
 **VERIFIED** (hostile audit B and blind reconstruction B). Both statements are in the final version of `paper/invariant-colouring-gap` (Proposition 6.1 and Corollary 9.3); the sheet of N194 mentions them and credits Simon and Tomkowicz.
+
+## Status of N194 since 22 December 2026 (02:12 PT)
+N194 is recorded as **solved in the literature** (preprint): A. Ferudun, version 1.0 of 12 October 2026, Theorem 1. A second reader has read the complete proof line by line, independently of hostile audit A: no gap, and the example answers the printed question completely (`catalog/recheck/deep_check_N194_B.md`).
+The verdicts above are unchanged. The theorems of this target stay on the sheet as a stronger result of this project (new as far as we can tell); they no longer count as the solution of N194. The paper needs no change: it already gives the first negative answer to Ferudun.

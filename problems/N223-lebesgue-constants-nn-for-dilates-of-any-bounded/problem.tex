@@ -39,7 +39,8 @@ conjecture, descent in the dimension, the planar case for every set with a fat e
 (including the four-cusp square), a multiscale perturbation theorem and stability under protrusions on few hyperplanes; a third round answers the paper's missing
 lemma ML-B negatively and proves the lattice statement uniformly for unions of boundedly many convex sets and for rectilinear sets; the
 lattice statement for quasi-periodic sets $\{k\in\mathbb Z^2:\{k\cdot\theta\}<F(k/N)\}$ with a Lipschitz profile $F$ and a Diophantine
-vector $\theta$ (December 2026, with proof on this sheet); the conjecture itself remains open; paper version~3 final, with the third round (passed two independent paper audits) --- see the section \emph{Our progress} below.
+vector $\theta$ (December 2026, with proof on this sheet); in every dimension $n$, for every H\"older continuous $F\ge0$ with compact support,
+the bound $c\ln^nN$ for almost every superlevel set $\{F>u\}$ (December 2026, with proof on this sheet); the conjecture itself remains open; paper version~3 final, with the third round (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -103,9 +104,10 @@ harmless; and any counterexample to the planar lattice statement must have protr
 at almost all pairs of scales.
 \item[(v)] \emph{Third round.} (a) The missing lemma ML-B of the paper (one matched witness per pair of scales, in the standard frame, with bounded overlap) has a negative answer: for the diamond, and more generally for every set whose rows and columns are intervals with Lipschitz endpoints (e.g.\ dilates of convex polygons without horizontal or vertical edges), only $O(\log N)$ pairs of scales carry a witness; random halos with a smooth profile have norm $\asymp N$ but no witness away from the origin. ML-B restricted to sets of norm $\lesssim\ln^2N$ with frames depending on the set is not refuted and would still suffice. (b) The planar lattice statement holds, uniformly in the pieces, for $R=\Z^2\cap(K_1\cup\dots\cup K_m)\supset Q_N$ with convex $K_i\subset[-CN,CN]^2$: $\|R\|\ge C_0^2\ln^2N/(1728\cdot9^m)$ for $N\ge(1344\,m\sqrt C)^{4\cdot3^{m+1}}$. (c) For rectilinear $R\supset Q_N$ with at most $m$ cuts per axis, $\|R\|\ge0.00218\,(\log_2N-3-(m-1)(2\log_2m+35.3))_+^2$, with no upper containment. For fixed configurations (b) and (c) are classical (Travaglini, Podkorytov); the novelty is the uniformity.
 \item[(vi)] \emph{Quasi-periodic halos with a Lipschitz profile} (December 2026; not in the paper). If $F\colon\R^2\to[0,1]$ is Lipschitz with compact support and $F=1$ on a disc, and if $\theta\in\R^2$ is Diophantine, then $\|\{k\in\Z^2:\{k\cdot\theta\}<F(k/N)\}\|\ge c\ln^2N$ for large $N$, where $\{x\}$ is the fractional part. So the planar lattice statement in (i) holds for these sets, without the concavity assumed in (iv). The exact statement and the proof are given below.
+\item[(vii)] \emph{Almost every superlevel set, in every dimension} (December 2026; not in the paper). If $F\colon\R^n\to[0,\infty)$ is H\"older continuous with compact support, then for almost every $u\in(0,\max F)$ the set $W_u=\{F>u\}$ satisfies the conjecture with the full order: $\|\Z^n\cap(NW_u+y)\|\ge c\ln^nN$ for all large real $N$ and all $y\in\R^n$, where $c>0$ depends only on $n$ and the H\"older exponent. For example, for every bounded set $E\ne\emptyset$ this holds for almost every neighbourhood $\{x:\operatorname{dist}(x,E)<t\}$, $t>0$. The exact statement and the proof are given below.
 \end{itemize}
 
-\noindent\emph{Still open:} the planar lattice statement in (i), for protrusions of positive density near every corner at almost all scales that
+\noindent\emph{Still open:} the conjecture for a given set $W$ in general, also for bounded open sets and also for $n=2$; the planar lattice statement in (i), for protrusions of positive density near every corner at almost all scales that
 are not of the quasi-periodic forms in (iv) and (vi). (An earlier version of this sheet named the four-cusp square as the smallest open case; that was wrong, see above.)
 
 \noindent\emph{Credits.} The proofs use the McGehee--Pigno--Smith inequality \cite{MPS81} and Hanson's fibre inequality \cite{Han21}, with Yudin's
@@ -159,11 +161,46 @@ A bad line contains at least $AN/|w|$ points $k$ with $|k|\le2AN$, since it cont
 
 \smallskip\noindent\emph{Credits.} The theorem is new as far as we can tell, and it was proved twice, independently. Step~1 is Hanson's fibre inequality \cite[Theorem~1.2]{Han21}, followed by \eqref{eq:M} on each line; decompositions into lines were used for Lebesgue constants by Yudin \cite{Yud79}. The other proof averages $1_{R_N}(k)e(-mk\cdot\theta)$ over boxes of side $N^{1/2}$, which gives $(1-e(-mF(k/N)))/(2\pi im)$ up to a small error, and sums the norms of these averages over $m\le N^{c}$. The norms of $1-e(mF)$ on a line are bounded from below, in the mean over $m$, by the method of Ohrysko's proof of Kahane's conjecture on the Beurling--Helson theorem \cite{Ohr26}. That method rests on the extension of \eqref{eq:M} to real frequencies, which is due to Nazarov \cite{Naz96} and, with explicit constants, to Jaming, Kellay and Saba \cite{JKS24}.
 
+\subsection*{Almost every superlevel set: statement and proof of (vii)}
+\begin{theorem*}
+Let $n\ge1$, and let $F\colon\R^n\to[0,\infty)$ have compact support, $F\not\equiv0$, and $|F(x)-F(x')|\le\Lambda|x-x'|^a$ for all $x,x'$, with some $a\in(0,1]$. Let $W_u=\{x:F(x)>u\}$. For almost every $u\in(0,\max F)$ there is $N_0=N_0(F,u)$ with
+\[
+\|\Z^n\cap(NW_u+y)\|\ \ge\ c(n,a)\ln^nN\qquad\text{for all real }N\ge N_0\text{ and all }y\in\R^n ,
+\]
+where $c(n,a)>0$ depends only on $n$ and $a$. More precisely, for all $u\in(0,\max F)$ outside a set of Hausdorff dimension $0$ this holds with a constant $c>0$ in place of $c(n,a)$ that may also depend on $F$ and $u$.
+\end{theorem*}
+
+\noindent\emph{Proof.} \emph{Step 1: a tree.} Let $S\subset\Z^n$ be finite and nonempty. A \emph{node} of level $i$, $0\le i\le n$, is a vector $\kappa\in\Z^i$ that consists of the first $i$ coordinates of a point of $S$; the empty vector (the \emph{root}) is the only node of level $0$. The \emph{children} of a node $\kappa$ of level $i<n$ are the integers $m$ for which $(\kappa,m)$ is a node. For $j\le i$ let $r_j(\kappa)$ be the position of $\kappa_j$ in the increasing list of the children of $(\kappa_1,\dots,\kappa_{j-1})$, and let $w(\kappa)=\prod_{j\le i}\frac1{r_j(\kappa)+1}$. Then
+\begin{equation}\tag{T}\label{eq:T}
+\|S\|\ \ge\ c_1^n\sum_{k\in S}w(k).
+\end{equation}
+Indeed, for a node $\kappa$ of level $i$ let $f_\kappa$ be the exponential sum of $\{k'\in\Z^{n-i}:(\kappa,k')\in S\}$ ($f_\kappa=1$ for $i=n$), and let $m_1<\dots<m_R$ be the children of $\kappa$. Then $f_\kappa(t,t')=\sum_jf_{(\kappa,m_j)}(t')e(m_jt)$. We apply \eqref{eq:M} in the variable $t$ and integrate over $t'$: $\|f_\kappa\|_1\ge c_1\sum_j\frac1{j+1}\|f_{(\kappa,m_j)}\|_1$. This is Hanson's inequality; we iterate it, starting with the root.
+
+\emph{Step 2: a few poor nodes are harmless.} Let $0<b\le a$ and $\sigma_i=(b/8)^{n-i}$, $1\le i\le n$. We call a node of level $i<n$ \emph{poor} if it has fewer than $N^{1-\sigma_{i+1}/2}$ children. \emph{Claim:} if the root is not poor, and if for $1\le i<n$ at most $CN^{i-b\sigma_{i+1}/2}$ nodes of level $i$ are poor, then $\|S\|\ge c_1^n\prod_i\frac{\sigma_i}8\,\ln^nN$ for $N\ge N_0(n,b,C)$. Let $M_i$ be the sum of $w(\kappa)$ over all nodes $\kappa$ of level $i$ with $r_j(\kappa)\ge N^{1-\sigma_j}$ for all $j\le i$; so $M_0=1$. We show $M_i\ge\prod_{j\le i}\frac{\sigma_j}8\ln^iN$ by induction. A node $\kappa$ that is counted in $M_i$ and is not poor contributes to $M_{i+1}$ at least
+\[
+w(\kappa)\sum_{N^{1-\sigma_{i+1}}\le r\le N^{1-\sigma_{i+1}/2}}\frac1{r+1}\ \ge\ w(\kappa)\,\frac{\sigma_{i+1}}4\ln N ,
+\]
+for large $N$. A node counted in $M_i$ has $w(\kappa)\le N^{-i+\sigma_1+\dots+\sigma_i}$, and $\sigma_1+\dots+\sigma_i\le\sigma_{i+1}\sum_{j\ge1}(b/8)^j\le\frac b7\sigma_{i+1}$. So the poor nodes counted in $M_i$, $i\ge1$, have together at most the weight $CN^{-b\sigma_{i+1}/2+b\sigma_{i+1}/7}\le\frac12M_i$ for large $N$, wherever they stand in the order. Hence $M_{i+1}\ge\frac{\sigma_{i+1}}8\ln N\cdot M_i$. Since $\|S\|\ge c_1^nM_n$ by \eqref{eq:T}, the claim follows.
+
+\emph{Step 3: poor nodes lie near the level.} For $0\le i\le n$ and $x\in\R^i$ let $G_i(x)=\max_{z\in\R^{n-i}}F(x,z)$; so $G_0=\max F$. The functions $G_i$ satisfy the same H\"older condition as $F$, and $G_i(x)=\max_{s\in\R}G_{i+1}(x,s)$. Let $S=\Z^n\cap(NW_u+y)=\{k:F((k-y)/N)>u\}$, and for $\kappa\in\Z^i$ let $p_\kappa=(\kappa-(y_1,\dots,y_i))/N$. Put $\delta_i=2\Lambda N^{-a\sigma_{i+1}/2}$ for $0\le i<n$. If $\kappa$ is a node, then $G_i(p_\kappa)>u$. If $G_i(p_\kappa)>u+\delta_i$, then $\kappa$ is a node and is not poor: there is $s$ with $G_{i+1}(p_\kappa,s)=G_i(p_\kappa)$, so $G_{i+1}(p_\kappa,s')>u+\frac12\delta_i$ if $|s'-s|\le N^{-\sigma_{i+1}/2}$; at least $2N^{1-\sigma_{i+1}/2}-1$ integers $m$ satisfy this with $s'=(m-y_{i+1})/N$; and for these $m$ the H\"older condition gives a point of $S$ that begins with $(\kappa,m)$, because $\Lambda(\sqrt n/N)^a\le\frac12\delta_i$ for $N\ge n$. So every poor node satisfies $u<G_i(p_\kappa)\le u+\delta_i$. The root is not poor for large $N$, since $\max F>u$.
+
+Now let $1\le i<n$. On the cube $p_\kappa+[0,1/N)^i$ the function $G_i$ varies by at most $\frac12\delta_i$. These cubes are disjoint. Hence the number of poor nodes of level $i$ is at most
+\[
+N^i\mu_i([u-2\delta_i,u+2\delta_i]),\qquad\mu_i(I)=|\{x\in\R^i:G_i(x)\in I\}|\quad\text{for }I\subset(0,\infty),
+\]
+for all large $N$ and all $y$ at the same time.
+
+\emph{Step 4: almost every level.} The function $v\mapsto\mu_i((v,\infty))$ is finite and monotone on $(0,\infty)$, so it is differentiable almost everywhere. If it is differentiable at $u$ for $1\le i<n$, then $\mu_i([u-t,u+t])\le C_ut$ for small $t$. So at most $CN^{i-a\sigma_{i+1}/2}$ nodes of level $i$ are poor, and Step~2 with $b=a$ gives the first claim. For the second claim let $0<h\le1$ and let $E_h$ be the set of all $u>0$ with $\limsup_{t\to0}t^{-h}\mu_i([u-t,u+t])=\infty$ for some $i$. By Vitali's covering lemma $E_h$ has $h$-dimensional Hausdorff measure $0$. If $u\notin E_h$, then at most $CN^{i-ah\sigma_{i+1}/2}$ nodes are poor, and Step~2 applies with $b=ah$. The set $\bigcap_{h>0}E_h$ has Hausdorff dimension $0$.\hfill$\square$
+
+\smallskip\noindent\emph{Remarks.} (1) $N_0$ depends on $u$, so nothing follows for a set $W$ that is an increasing union of good sets $W_{u_j}$. Every bounded open set $W$ is itself a superlevel set of a Lipschitz function: $W=\{F>u\}$ with $u>0$ and $F(x)=\max(u-\operatorname{dist}(x,W),0)+\operatorname{dist}(x,\R^n\setminus W)$. So the statement for \emph{every} level would be the conjecture for all bounded open sets. (2) For $n=2$ and Lipschitz $F$ the first claim also follows from (ii), since for almost every $u$ the function $\max_{x_1}F(x_1,\cdot)$ has a nonzero derivative where it takes the value $u$. For $F$ of class $C^n$, $n\ge2$, much more is known: by Sard's theorem $\partial W_u$ is smooth for almost every $u$, and at a point farthest from the origin its curvatures do not vanish, so the growth is at least of the order $N^{(n-1)/2}$ \cite{LRZ96}, \cite[Theorem~1.3]{Lif06}.
+
+\smallskip\noindent\emph{Credits.} The theorem is new as far as we can tell, and it was proved twice, independently. Its main tool is Hanson's inequality \cite[Theorem~1.2]{Han21}; his Theorem~1.3 is the case in which all nodes have many children. The new point is that a small proportion of poor nodes is harmless, and that for almost every level only such a proportion is poor.
+
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit records: \texttt{targets/lattice-lebesgue/AUDIT.md} (items (i)--(v)),\\
-\texttt{targets/quasiperiodic-halos/AUDIT.md} (item (vi)).\\
+\texttt{targets/quasiperiodic-halos/AUDIT.md} (items (vi), (vii)).\\
 Paper: Curated by Paata Ivanisvili, \emph{Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation,
 fat extremes, and localization in the plane} (\texttt{paper/lattice-lebesgue/main.pdf}, version~3.1 with item (v), 39~pp.; paper final, passed two independent paper audits).\par}
 

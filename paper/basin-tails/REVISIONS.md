@@ -125,3 +125,39 @@ two audit reports.
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (02:15 PT, 22 December 2026): the upper bound for the probability has been improved; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:09 PT (Section 4 of `catalog/recheck/paper_credit_updates_E.md`); `targets/basin-counts-chains/AUDIT.md`; sheet N066.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Abstract, last sentence.
+   - Old: `The order of decay remains open, and we discuss which estimates would narrow the gap.
+\end{abstract}`
+   - New: `The order of decay remains open, and we discuss which estimates would narrow the gap. The upper bound for the probability has been improved since, to $Ce^{-cN}$ (see the note in Section~\ref{sec:gap}).
+\end{abstract}`
+3. Section 1.2, after the display with the two orders.
+   - Old: `Determining it remains open; see Section~\ref{sec:gap}.`
+   - New: `Determining it remains open; see Section~\ref{sec:gap}. (Note added in version~1.1, December 2026: Theorem~2 has been improved since, to $\P(N_0\ge N)\le Ce^{-cN}$; see the note in Section~\ref{sec:gap}.)`
+4. Section 7, dated note after the first paragraph.
+   - Old: `Nothing in this section is used elsewhere, and the statements labelled heuristic are not proved.`
+   - New: `Nothing in this section is used elsewhere, and the statements labelled heuristic are not proved.
+
+\emph{Note added in version~1.1 (December 2026).} Theorem~2 has been improved since: there are absolute constants $C,c>0$ such that $\P(N_0\ge N)\le Ce^{-cN}$ for all $N\ge1$ \cite{N066}. So $cN-\log C\le\gamma(N)\le\frac12N^2\log N+4N^2$ for $N\ge100$. The order of $\gamma(N)$, and even the power of $N$ in it, is still unknown. The proof uses neither (M1) nor (M2) below. It shows that, except with probability at most $Ce^{-cm}$, the following holds: every compact connected set that meets $[0,1]^2$ and has a point to which each of its points is joined by at most two gradient curves meets fewer than $m$ of the unit squares whose vertices have integer coordinates. This gives (M2) with $\alpha=1$, because almost surely every point of $\overline{B(a_0)}$ is joined to $a_0$ by at most two gradient curves. The rest of this section is the text of version~1, up to one reference to this note.`
+5. Section 7.3, first sentence.
+   - Old: `This dichotomy suggests two estimates, neither of which we can prove.`
+   - New: `This dichotomy suggests two estimates, neither of which is proved in this paper; for (M2) see the note at the beginning of this section.`
+6. Bibliography, new entry.
+   - Old: `\bibitem[NS10]{NS10}`
+   - New: `\bibitem[N066]{N066}
+Curated by Paata Ivanisvili, \emph{Tails of the number $N_z$ of neighbouring basins}, problem sheet N066 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NS10]{NS10}`
+7. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 389fc87dbae404533fbd8555546e485d, `main.pdf` 99988a1a3b128f3223f35b314ddeda28. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

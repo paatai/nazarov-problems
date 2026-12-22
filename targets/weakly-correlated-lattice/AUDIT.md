@@ -15,3 +15,9 @@ The zeros of the Gaussian entire function as a weakly correlated perturbation of
 - `constructor_A.md` (md5 now c78b898eaefadae11a1eb1de34b78774): new Section 15 with F1–F6.
 - Known: the estimate of Theorem 4; the invariant matching with tail exp(−cR⁴) was claimed in an unrefereed manuscript of 15 December 2026 that was removed from its repository.
 Recorded on the sheets N073 (solved) and N063 (partial: parts (i), (ii)) at 17:10 PT.
+
+## Credit (22 December 2026, 02:12 PT): the tail alone was obtained first elsewhere
+Z. He, *Signed flux and invariant matchings at the scale of holes*, unrefereed manuscript, version 1.0, 15 December 2026, DOI 10.5281/zenodo.25225186, Theorem 1.1: a translation-invariant matching of the lattice with the zeros, tails C exp(-cR^4), without a statement on correlations. Two readers of this project checked its proof independently (`catalog/recheck/sweep3_A.md`, Section 1.1; `catalog/recheck/deep_check_N063_B.md`), in a copy that lacks about one page of standard estimates, which they supplied. The repository removed the record on 18 December 2026 and names no mathematical reason.
+- N063 is therefore recorded as solved in the literature. N073 stays solved here: the quasi-local dependence on independent labels and the decay of correlations (Theorems 1(c) and 2) are not in the manuscript.
+- The construction of this target was found later (21 December) and is different: the flow is integer-valued, and Hall's theorem is not used. The word "claimed" above describes the state of 21 December.
+- Paper `paper/gef-zeros-weakly-correlated-lattice`: credits changed (revision 1, see its `STATUS.md`).

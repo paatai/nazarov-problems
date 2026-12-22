@@ -120,9 +120,9 @@ Also used:
 - Statement:
   - P037-Q1: is there a transportation $T$ of $\frac1\pi m_2$ to $\mathcal Z$ with $\sup_z\mathbb P(|T(z)-z|>R)\le Ce^{-cR^4}$?
   - P067-Q9 asks the same for lattice→$\mathcal Z$ matchings, and also for $\mathcal S$ (i.i.d. Gaussian perturbations of $\sqrt\pi\mathbb Z^2$) and for the infinite Ginibre process $\mathcal G$.
-- Status: PARTIALLY SOLVED (as a combined entry: the $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open)
-  - P037-Q1: STILL OPEN.
-  - P067-Q9: PARTIALLY SOLVED. The $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open.
+- Status: SOLVED (unrefereed manuscript), since 2026-12-22; see the last line of this block. Earlier (2026-12-06): PARTIALLY SOLVED (as a combined entry: the $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open)
+  - P037-Q1: earlier STILL OPEN.
+  - P067-Q9: earlier PARTIALLY SOLVED. The $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open.
 - Evidence:
   - Elboim–Spinka–Yakir, "Optimal matchings of randomly perturbed lattices", IMRN 2026, no. 5, DOI 10.1093/imrn/rnag034, arXiv:2506.16873, Zbl 1585.60074. §1 (arXiv v1), displayed statement: "For $\Pi$ given by (1.1) [i.i.d. Gaussian perturbations of $\mathbb Z^2$], there exists a translation invariant bijection ${\sf T}:\Pi\to\mathbb Z^2$ so that $\mathbb P(\|{\sf T}^{-1}(0)\|\ge r)\le\exp(-cr^4)$, for some constant $c>0$ and all sufficiently large $r$."
   - Their Thm 1.1 covers perturbed lattices $\{v+\xi_v\}$ under mild regularity of the perturbation tails, including Gaussian perturbations. It gives a perfect **invariant** matching with $\mathbb P(\|M(0)\|\ge r)\le h(r)^c$, where $h$ is the hole probability. For Gaussian perturbations in $d=2$ this is $e^{-cr^4}$, which answers the $\mathcal S$-question.
@@ -149,6 +149,7 @@ Also used:
   - Web: "optimal matching perturbed lattice GEF zeros e^{-cR^4} solved" → 5 (ESY, ST II, ICM).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=ESY's compactness/Hall-type scheme needs near-independence of the perturbations (supplied for free in $\mathcal S$); for $\mathcal Z$ one needs large-deviation bounds for zero counts in all domains simultaneously, sharp to constants;
   suggested angle=feed GEF zero-count deviation bounds into ESY's multiscale scheme: Ghosh–Nishry's $Z_p$ asymptotics, and Nishry–Wennman for general domains. Find where the $\log R$ is lost; Sodin–Tsirelson's loss comes from a union bound over $\sim R^2$ squares.
+- **Update 2026-12-22 (02:12 PT): SOLVED (unrefereed manuscript).** Z. He, *Signed flux and invariant matchings at the scale of holes*, version 1.0 (15 December 2026), DOI 10.5281/zenodo.25225186, Theorem 1.1: translation-invariant perfect matchings of the lattice with $\mathcal Z$ and with $\mathcal G$, tails $Ce^{-cr^4}$; the transportation of $\frac1\pi m_2$ follows at once. The repository removed the record on 18 December 2026 and names no mathematical reason. Two readers of this project checked the proof independently (`catalog/recheck/sweep3_A.md`, Section 1.1; `catalog/recheck/deep_check_N063_B.md`), in a copy that lacks about one page of standard estimates, which they supplied. $\mathcal S$: Elboim–Spinka–Yakir, Theorem 1.1. Own results, found later (21 December 2026) by a different construction with integer-valued flows, stay on the sheet N063 (`targets/weakly-correlated-lattice/AUDIT.md`, `targets/ginibre-lattice-matching/AUDIT.md`). Open: a matching with these tails that is a translation-equivariant function of the point set alone.
 
 ### P037-Q2: Tail of the length of the gradient curve to the sink
 - Statement: determine the order of decay of $\mathbb P(\ell_z>R)$, where $\ell_z$ is the arclength of the gradient curve of $U$ from $z$ to its sink $a_z$.
@@ -205,6 +206,7 @@ Also used:
   suggested angle=
   - Use positive-probability local approximation of any entire $g$ by the GEF, plus structural stability of saddle-to-sink connections. Then a single explicit entire $g$ whose $\log|g|-|z|^2/2$ has a lens "zero–saddle–zero–saddle" around a maximum disproves $8/3$.
   - Otherwise prove that $D$ is a.s. simple, perhaps via the flux identity $\operatorname{Area}(M(p))=\frac12\sum(\text{angles at zero corners})$.
+- **Update 2026-12-22 (02:12 PT):** status unchanged. This project proved $\mathbb EN_z<8/3$ (recorded on 5 December 2026; sheet N065, `targets/gef-basins/AUDIT.md`). The same answer was given later in an unrefereed manuscript: Z. He, *Distinct neighbours of Gaussian entire function basins have mean strictly below eight thirds*, version 1.0 (9 December 2026), DOI 10.5281/zenodo.25026503. Only its abstract was seen (DOI registry, 22 December 2026); the repository removed the record on 18 December 2026. Open: the value of $\mathbb EN_z$.
 
 ### P037-Q4: Tails of the number $N_z$ of neighbouring basins
 - Statement: find the order of decay of $\mathbb P(N_z>N)$ as $N\to\infty$.
@@ -442,6 +444,7 @@ Also used:
   - Web: "zeros of Gaussian entire function as weakly correlated perturbations of the lattice factor matching decorrelated perturbation Sodin Tsirelson" → 5 (ST II, Sodin survey math/0410343, ICM text); an earlier phrasing → 5.
 - Attack assessment: precision=semi ("weakly correlated" is unquantified); tractability in a 2-day intense effort=low; key difficulty=locality of the matching is exactly what Hall-type arguments lose;
   suggested angle=start from a factor allocation (NSV basins, or Sodin–Tsirelson's local construction) and quantify the covariance decay of the displacement field. Even polynomial decay with $e^{-cR^{8/5}}$ tails would be new.
+- **Update 2026-12-22 (02:12 PT):** literature status unchanged (nothing on correlations found). **Solved by this project** on 21 December 2026, for two explicit notions of weak correlation (sheet N073, `targets/weakly-correlated-lattice/AUDIT.md`): a field with tails $Ce^{-cR^4}$ that is a quasi-local function of independent labels; covariances and, for finite sets, total variation decay exponentially. Credit for the tail alone: an invariant matching with the tail $Ce^{-cR^4}$, without a statement on correlations, was constructed before by Z. He, unrefereed manuscript of 15 December 2026, DOI 10.5281/zenodo.25225186, Theorem 1.1 (see the block P037-Q1 / P067-Q9).
 
 ### P090-Q1: Range of Gaussian Taylor series in the critical regime (Question 1.4)
 - Statement: If $a_k$ "decays regularly" with $\sum|a_k|^2<\infty$ and $\sum|a_k|/\sqrt k=\infty$, is $F(\mathbb D)=\mathbb C$ a.s. for $F=\sum\xi_ka_kz^k$ with i.i.d. standard complex Gaussian $\xi_k$?

@@ -28,6 +28,7 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907. Location: \S6 ``Some remarks'', item (i), p.~22 (arXiv PDF).\\
@@ -60,7 +61,8 @@ which gives $\alpha=3/2$; one may ask for the ``sum'' form $[W,V]^{1/2}_{\mathbf
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Upper bound $3/2$.} Bickel and Wick \cite{BW}, Theorem~1.4 (arXiv numbering); Isralowitz, Kwon and Pott \cite{IKP}; \cite{NPTV}, Lemma~5.6.
+\item \emph{Upper bound $3/2$.} Bickel and Wick \cite{BW}, Theorem~1.4 (arXiv numbering); Isralowitz, Kwon and Pott \cite{IKP}; \cite{NPTV}, Lemma~5.6. With an absolute constant, which does not
+depend on $d$, and also for operator-valued weights: Limani and Pott \cite{LP22}, Theorem~2.1; for $L^p(W)$, $1<p<\infty$, with the exponent $1+\frac1{p-1}-\frac1p$ and a constant that depends only on $p$: \cite{LP26}, Theorem~1.2 (both are preprints).
 \item \emph{Lower bound $1$.} Scalar weights with one power singularity already give linear growth for a simple sparse operator (\cite{NPTV}, \S6(ii)). So $[W]_{\mathbf A_2}\lesssim\sup_{\mathcal S}\|L_{\mathcal S}\otimes I_d\|_{L^2(W)}\lesssim[W]_{\mathbf A_2}^{3/2}$.
 \item \emph{Simple sparse families.} If each cube of $\mathcal S$ has at most one $\mathcal S$-child, the sum form and the linear bound hold (\cite{NPTV}, \S5.3, Lemma~5.7). Petermichl's survey \cite{Pe}: simple sparse operators ``enjoy linear matrix weighted bounds''.
 \item \emph{The $3/2$ examples do not concern $L_{\mathcal S}\otimes I_d$.} Domelevo, Petermichl, Treil and Volberg \cite{DPTV} prove $\|T\|_{L^2(W)}\gtrsim[W]_{\mathbf A_2}^{3/2}$ for $2\times2$ weights for the Hilbert transform, a Haar shift and a sparse paraproduct built on a sparse collection that ``just fails to be simple'' \cite{Pe}; the paraproduct is cancellative, not positive. Treil and Volberg \cite{TV}, Theorem~2.4, prove a $cQ^{3/2}$ lower bound for the weighted sparse-type operator $\widetilde L_{E,W}f=\sum_I\langle W^{-1}\rangle_I\langle Wf\rangle_I\mathbf 1_{E_I}$, not for $L_{\mathcal S}\otimes I_d$; Cruz-Uribe's survey \cite{CU} calls $3/2$ ``also the best possible for sparse operators: see Treil and Volberg'', which refers to $\widetilde L_{E,W}$.
@@ -107,6 +109,8 @@ audits; there $c=0.043$ for $Q\ge1564$).
 \bibitem{NPTV} F.~Nazarov, S.~Petermichl, S.~Treil and A.~Volberg, \emph{Convex body domination and weighted estimates with matrix weights}, Adv.\ Math.\ \textbf{318} (2017), 279--306; DOI 10.1016/j.aim.2017.08.001; arXiv:1701.01907.
 \bibitem{BW} K.~Bickel and B.~D. Wick, \emph{A study of the matrix Carleson embedding theorem with applications to sparse operators}, J. Math.\ Anal.\ Appl.\ \textbf{435} (2016), no.~1, 229--243; DOI 10.1016/j.jmaa.2015.10.023; arXiv:1503.06493.
 \bibitem{IKP} J.~Isralowitz, H.-K. Kwon and S.~Pott, \emph{Matrix weighted norm inequalities for commutators and paraproducts with matrix symbols}, J. Lond.\ Math.\ Soc.\ \textbf{96} (2017), no.~1, 243--270; DOI 10.1112/jlms.12053.
+\bibitem{LP22} A.~Limani and S.~Pott, \emph{Sparse Lerner operators in infinite dimensions}, preprint, arXiv:2103.17005 (version~4, 4~May 2022).
+\bibitem{LP26} A.~Limani and S.~Pott, \emph{The Bergman projection via averages of dyadic sparse operators}, preprint, arXiv:2612.24981 (version~2, 21~December 2026).
 \bibitem{Pe} S.~Petermichl, \emph{The matrix $\mathbf A_2$ conjecture}, in: Proceedings of the 9th European Congress of Mathematics, EMS Press, 2026; DOI 10.4171/9ecm/29.
 \bibitem{DPTV} K.~Domelevo, S.~Petermichl, S.~Treil and A.~Volberg, \emph{The matrix $A_2$ conjecture fails, i.e.\ $3/2>1$}, Invent.\ Math.\ (2026), DOI 10.1007/s00222-026-01466-w; arXiv:2402.06961.
 \bibitem{TV} S.~Treil and A.~Volberg, \emph{Matrix weights and a maximal function with exponent $3/2$}, Adv.\ Nonlinear Stud.\ \textbf{25} (2025), no.~2, 285--297; DOI 10.1515/ans-2023-0170.

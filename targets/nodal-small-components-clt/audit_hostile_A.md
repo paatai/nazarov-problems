@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: small nodal components of random spherical harmonics, variance and central limit theorem (N088, local part)
 
-Audit of 22 December 2026, 01:00 PT – (final time in Section 9). **First version, 03:00 PT; not final.**
+Audit of 22 December 2026, 01:00–02:20 PT.
 Audited text: `targets/nodal-small-components-clt/constructor_A.md`, md5 `eaa2fe8ebb028fcdac57694df817c58f`. No `blind_*` or `code_blind_*` file was opened. Code: `code_audit_A/` (no verdict depends on it).
 
 ## 1. Verdicts
@@ -47,7 +47,7 @@ So for $\rho\in(2j,2j+\delta)$ Theorem 1 holds without the condition $b_\rho\ne0
 
 **3.7 Section 7.** Contractions of order 1 and 3 by Schur's lemma, order 2 by $\operatorname{tr}\mathcal M^4\le\|\mathcal M\|^2\operatorname{tr}\mathcal M^2$; correct. The citation (Nourdin–Peccati, Theorem 5.2.6 and (5.2.6); bounds for the Wasserstein distance are included there) is right.
 
-**3.8 Comparison with the independent sketch** `targets/nodal-variance-lower/audit_hostile_C.md`, Section 3 (Proposition M). The constant there is $b_4(\rho)=64\,[T^4]\nu_\rho$, so $b_4=24b_\rho$ and $b_4^2=576b_\rho^2$: the two results agree. The target gives more (error $O(n^2)$, the approximation by $h_n$, the CLT), and its proof is shorter. The telescoping over dyadic numbers of modes replaces the truncation at $\log n$ modes.
+**3.8 Comparison with the independent sketch** `targets/nodal-variance-lower/audit_hostile_C.md`, Section 3 (Proposition M). The constant there is $b_4(\rho)=64\,[T^4]\nu_\rho$, so $b_4=24b_\rho$ and $b_4^2=576b_\rho^2$: the two results agree. Proposition M was meanwhile confirmed by a second reader (`second_reading_proposition_M.md`), so the leading term of the variance has two independent proofs. The target gives more (error $O(n^2)$, the approximation by $h_n$, the CLT), and its proof is shorter. The telescoping over dyadic numbers of modes replaces the truncation at $\log n$ modes.
 
 ## 4. Supplement: $b_\rho<0$ for all $\rho$ slightly above $2j$ (mine; needs a second reader)
 
@@ -60,15 +60,15 @@ So for $\rho\in(2j,2j+\delta)$ Theorem 1 holds without the condition $b_\rho\ne0
 
 ### 4.1 Notation and Kac–Rice formula
 
-$C,c$ are absolute constants, $D$ is small. $J_1(j)>0$. For $k\ge2$ let $\kappa_k=J_k(j)/J_1(j)$, $\delta_k=J_k'(j)/J_k(j)$. Then $\kappa_k>0$ is decreasing, $\kappa_k\asymp(j/2)^k/k!$, so $\log\frac1{\kappa_k}=k\log k-c_*k+O(\log k)$ with $c_*=1+\log\frac j2$; and $0<\delta_k\le k/j$, because $\delta_k=\frac kj-\frac{J_{k+1}(j)}{J_k(j)}$. Let $K=K_D=\min\{k:\kappa_k\le D\}$; so $\log\frac1D=K\log K+O(K)$.
+$C,c$ are absolute constants, $D$ is small. $J_1(j)>0$. For $k\ge2$ let $\kappa_k=J_k(j)/J_1(j)$, $\delta_k=J_k'(j)/J_k(j)$. Then $\kappa_k>0$ is decreasing, $\kappa_k\asymp(j/2)^k/k!$, so $\log\frac1{\kappa_k}=k\log k-c_*k+O(\log k)$ with $c_*=1+\log\frac j2$; and $0<\delta_k\le k/j$, because $\delta_k=\frac kj-\frac{J_{k+1}(j)}{J_k(j)}$ and the last quotient is less than $\frac12$ for $k\ge2$. Let $K=K_D=\min\{k:\kappa_k\le D\}$; so $\log\frac1D=K\log K+O(K)$.
 
 At the origin, $g=a_0J_0(r)+\sum_{k\ge1}2\operatorname{Re}(a_ke^{ik\theta})J_k(r)$ with independent $a_0\sim N(0,1)$ (real) and complex $a_k$ of density $\pi^{-1}e^{-|a|^2}$. The wave $\cos(y_1+\varphi)$ has the coefficients $w_k=\operatorname{Re}(e^{i\varphi}i^k)$.
 
-Let $F$ be a real solution of $\Delta F=-F$ in the plane with coefficients $b=(b_0,b_1,b_2,\dots)$, $b_1=0$, that is, $\nabla F(0)=0$. Put $W(b)=\frac14\big|b_0^2-|b_2|^2\big|=|\det\nabla^2F(0)|$. Put $\Phi(b)=1/m$ if there is a closed nodal curve $\gamma$ of $F$ with $\operatorname{diam}\gamma\le\rho$, $0\in\Omega:=\operatorname{int}\gamma$, $|F(0)|=\max_\Omega|F|$, and the maximum is attained at exactly $m<\infty$ points; $\Phi(b)=0$ otherwise. If $\rho<2\sqrt2j$, then $F\ne0$ in $\Omega$: otherwise $\Omega$ contains two disjoint nodal domains, each of area $\ge\pi j^2$, but $|\Omega|\le\pi\rho^2/4<2\pi j^2$. So $\gamma$ is unique.
+Let $F$ be a real solution of $\Delta F=-F$ in the plane with coefficients $b=(b_0,b_1,b_2,\dots)$, $b_1=0$, that is, $\nabla F(0)=0$. Put $W(b)=\frac14\big|b_0^2-|b_2|^2\big|=|\det\nabla^2F(0)|$. Put $\Phi(b)=1/m$ if there is a closed nodal curve $\gamma$ of $F$ with $\operatorname{diam}\gamma\le\rho$, $0\in\Omega:=\operatorname{int}\gamma$, $|F(0)|=\max_\Omega|F|$, and the maximum is attained at exactly $m<\infty$ points; $\Phi(b)=0$ otherwise. If $\rho<2\sqrt2j$, then $F\ne0$ in $\Omega$: at a zero in $\Omega$ the function $F$ would change its sign, so $\Omega$ would contain two disjoint nodal domains, each of area $\ge\pi j^2$ by Faber–Krahn, but $|\Omega|\le\pi\rho^2/4<2\pi j^2$. So $\Omega$ is the nodal domain of $0$, and $\gamma$ is unique.
 
 For $|T|\le1$, with $b_k=a_k+Tw_k$ $(k\ne1)$, $b_1=0$:
 $$\nu_\rho(T)=\frac1\pi\,\mathbb E_\varphi\big\{e^{-T^2w_1^2}\,\mathbb E\,[W\Phi(b)]\big\}. \tag{N1}$$
-*Proof.* Let $G=g+T\cos(y_1+\varphi)$. Almost surely all critical points are nondegenerate, so inside every closed nodal curve $\gamma$ of diameter $\le\rho$ the maximum of $|G|$ is attained at finitely many points, all critical, and the numbers $\Phi$ at these points add up to 1. So $\nu_\rho(T)$ is the mean of $\sum_{p:\nabla G(p)=0}\Phi(G(p+\cdot))$ per unit area (curves near the boundary of a disc of radius $R$ are $O(R)$ in number by Faber–Krahn). The Kac–Rice formula with the bounded Borel mark $\Phi$ gives $\mathbb E[|\det\nabla^2G(0)|\Phi\,|\,\nabla G(0)=0]$ times the density of $\nabla G(0)$ at $0$, averaged over $\varphi$. Here $\nabla G(0)=(\operatorname{Re}b_1,-\operatorname{Im}b_1)$, $b_1=a_1+Tw_1$, has the density $\pi^{-1}e^{-T^2w_1^2}$ at $0$, and $b_1$ is independent of the other $b_k$. $\square$
+*Proof.* Let $G=g+T\cos(y_1+\varphi)$. Almost surely all critical points are nondegenerate, so inside every closed nodal curve $\gamma$ of diameter $\le\rho$ the maximum of $|G|$ is attained at finitely many points, all critical, and the numbers $\Phi$ at these points add up to 1. So $\nu_\rho(T)$ is the mean of $\sum_{p:\nabla G(p)=0}\Phi(G(p+\cdot))$ per unit area (curves near the boundary of a disc of radius $R$ are $O(R)$ in number by Faber–Krahn). The Kac–Rice formula with the bounded Borel mark $\Phi$ (Azaïs–Wschebor, *Level Sets and Extrema of Random Processes and Fields*, Theorem 6.4, and a monotone class argument) gives $\mathbb E[|\det\nabla^2G(0)|\Phi\,|\,\nabla G(0)=0]$ times the density of $\nabla G(0)$ at $0$, averaged over $\varphi$. Here $\nabla G(0)=(\operatorname{Re}b_1,-\operatorname{Im}b_1)$, $b_1=a_1+Tw_1$, has the density $\pi^{-1}e^{-T^2w_1^2}$ at $0$, and $b_1$ is independent of the other $b_k$. $\square$
 
 For a finite set $I\subset\{2,3,\dots\}$ with even part $\mathcal E$ and odd part $\mathcal O$ let $V_e=1+2|\mathcal E|$, $V_o=2+2|\mathcal O|$,
 $$P_I=a_0+2\sum_{k\in\mathcal E}(-1)^{k/2}\operatorname{Re}a_k,\qquad R_I=-2\sum_{k\in\mathcal O}(-1)^{(k-1)/2}\operatorname{Re}a_k ,$$
@@ -81,7 +81,7 @@ The proof is in 4.4.
 
 ### 4.2 Geometry
 
-**Lemma N2.** Let $\Phi(b)>0$, $u_k=b_k/b_0$, and replace $F$ by $F/b_0$, so $F(0)=1=\max_\Omega F$. Let $H$ be the support function of $\operatorname{conv}\Omega$ with respect to $0$ and $\hat H_k$ its Fourier coefficients. Then
+**Lemma N2.** Let $\rho=2j+D$, $D$ small, $\Phi(b)>0$, $u_k=b_k/b_0$, and replace $F$ by $F/b_0$, so $F(0)=1=\max_\Omega F$. Let $H$ be the support function of $\operatorname{conv}\Omega$ with respect to $0$ and $\hat H_k$ its Fourier coefficients. Then
 (i) $B(0,\frac13)\subset\Omega$, hence $|u_k|J_k(\frac13)\le1$ for $k\ge2$;
 (ii) $|\hat H_k|\le CD$ for even $k\ne0$, $|\hat H_k|\le C\sqrt D$ for odd $|k|\ge3$, and $\operatorname{conv}\Omega\subset B(\alpha,j+C\sqrt D)$ for some $\alpha\in\mathbb R^2$;
 (iii) $|u_k|J_k(\frac14)\le CD^{1/4}$ for $k\ge2$.
@@ -144,7 +144,7 @@ For $s>0$ let $Z(s)=\mathbb E\big[a_0^2\mathbf 1\{\mathfrak D(a_I/a_0)\le s\}\bi
 *Proof.* Given $(a_0,a_I)$, the other modes $k\le M$ are independent Gaussians, and $\mathbb E(z+\xi)^4-6V(z+\xi)^2+3V^2=z^4-6(V-\tau)z^2+3(V-\tau)^2$ for $\xi\sim N(0,\tau)$. So $\mathbb E[X_M|a_0,a_I]=X_I$, and it is enough to compare $W\Phi$ with $\frac14a_0^2\mathbf 1\{\mathfrak D(a_I/a_0)\le D\}$ after multiplication by $Y=1$ or $Y=X_M$.
 *Good set* $\mathcal G\cap\{|a_0|\ge K^{-40}\}$: here $|Y|\le CK^{24}$ and $|u_k|\le K^{43}$ for $k\le K^4$, so the modes outside $I$ satisfy $\sum_{k\notin I\text{ even}}\kappa_k|u_k|\le CK^{-37}D$, $\sum_{k\notin I\text{ odd}}k\kappa_k|u_k|\le CK^{-36}\sqrt D$. If $\Phi(a)>0$, then (N2) and Lemma N3 give $\mathfrak D(a_I/a_0)\le(1+\eta)D$ with $\eta=K^{-33}$. If $\mathfrak D(a_I/a_0)\le(1-\eta)D$, then (N4) and the bounds for the other modes give (N2), and Lemma N3(b) gives $\Phi(a)=1$. Also $W=\frac14a_0^2(1+O(K^{C}D^2))$ in both cases. So the difference on the good set is at most $CK^{24}\big(Z((1+\eta)D)-Z((1-\eta)D)+K^CD^2Z((1+\eta)D)\big)$. Substituting $a_k\mapsto\lambda a_k$ on $\mathcal E$ and $a_k\mapsto\sqrt\lambda a_k$ on $\mathcal O$ we see
 $$\frac{d\log Z(s)}{d\log s}=2|\mathcal E|+|\mathcal O|-\Big(2\sum_{\mathcal E}+\sum_{\mathcal O}\Big)\mathbb E_s|a_k|^2\le2K, \tag{N7}$$
-so the difference is at most $CK^{24}\cdot K\eta Z(D)\le K^{-7}Z(D)$.
+where $\mathbb E_s$ is the mean for the density above with $s$ in place of $D$. So the difference is at most $CK^{24}\cdot K\eta Z(D)\le K^{-7}Z(D)$.
 *Complement:* $a\notin\mathcal G$ contributes $\le e^{-K^3/3}$; $|a_0|<D^8$ contributes $\le e^{-31K^2\log K}$ to the first quantity by (B); $D^8\le|a_0|\le K^{-40}$ contributes $\le K^{-8K}\mathbb E[W\Phi]$ by (C). For the model, $|a_0|\le K^{-40}$ is treated as in (C), with (N4) in place of (N2). And $Z(D)$ has the lower bound (A). $\square$
 
 *Exact law.* In the coordinates $u_k=a_k/a_0$ the density is $|a_0|^{2+2|I|}\exp(-\frac{a_0^2}2(1+2\sum_I|u_k|^2))\mathbf 1\{\mathfrak D(u)\le D\}$. So $\mathcal Q:=a_0^2+2S$, $S:=\sum_I|a_k|^2$, is independent of $u$ and has the $\chi^2$ law with $V=3+2|I|=V_e+V_o$ degrees of freedom:
@@ -167,20 +167,20 @@ $$|U|=\int A[1-q_z]\,dz\le A[1]\int(1-\overline{q_z})_+^{n_e}\,dz . \tag{N10}$$
 
 *Step 3: lower bound.* Let $\mathcal T_e,\mathcal T_o$ be the even and odd part of $\mathcal T$, $\mathcal E'=\mathcal E\setminus\mathcal T_e$, and $A'$ the functional $A$ for $\mathcal E'$. Write $q_z=\overline{q_z}+q'+q''$, where $q'$ has the frequencies in $\pm\mathcal E'$ and $q''$ the other nonzero (even) frequencies: those in $\pm\mathcal T_e$ and those beyond $k_e$. If $|x_k|\le K^{-82}$ for $k\in\mathcal T_e$, then the part of $x$ in $\mathcal T_e$ is at most $CK^{-82}$. So for $|z_k|\le K^{-82}$ $(k\in\mathcal T_o)$ the section of $U^\circ$ at $z$ has a volume at least $cK^{-164|\mathcal T_e|}A'[1-\overline{q_z}-\|q''\|_\infty-CK^{-82}]$ (the polynomial $q'$ is removed by a translation). Let $\mathcal Z$ be the set of $z$ with $|z_k|\le K^{-82}$ on $\mathcal T_o$, $\overline{q_z}\le\frac12$, $\|q''\|_\infty\le C_0/\log K$. As $A'[1]\ge cA[1]$ (integrate over $x_k$, $k\in\mathcal T_e$; $|x_k|\le1$ if $2x\le1$, and $A'[\beta]\le A'[\overline\beta]$), we get $|U^\circ|\ge cK^{-C}(1-\frac C{\log K})^{n_e}A[1]\int_{\mathcal Z}(1-\overline{q_z})^{n_e}dz$. By (N10), $|U^\circ|/|U|\ge e^{-CK/\log K}\,\mathbb P^\sharp(\mathcal Z)$, where $\mathbb P^\sharp$ has the density proportional to $(1-\overline{q_z})_+^{n_e}$.
 
-*Step 4: $\mathbb P^\sharp(\mathcal Z)$.* Let $\zeta_k=z_k(2\frac{1+k^2}j+4\delta_k)^{1/2}$, so $\overline{q_z}=|\zeta|^2$ and $k|z_k|\le C|\zeta_k|$, $\delta_k|z_k|\le C|\zeta_k|$. Under $\mathbb P^\sharp$, $\zeta=\sqrt\beta\,G/|G|$ with a standard complex Gaussian vector $G\in\mathbb C^{\mathcal O}$ and an independent $\beta$ with the law Beta$(|\mathcal O|,n_e+1)$, whose mean is less than $\frac13$ by (N5); so $\mathbb P(\beta\le\frac12)\ge\frac13$. Let $\mathcal O^>=\{k\in\mathcal O:k>k_e-k_o\}$. By (N5), $|\mathcal O^>|\le CK/\log K$. With probability at least $cK^{-C}(c/\log^2K)^{|\mathcal O^>|}\ge e^{-CK\log\log K/\log K}$ we have $|G_k|\le K^{-82}$ on $\mathcal T_o$ and $|G_k|\le\frac1{\log K}$ on $\mathcal O^>$. Condition on this. With probability at least $\frac34$, $|G|^2\ge\frac14|\mathcal O|$ and $\sum|G_k|^4\le C|\mathcal O|$. The phases of the $G_k$ are independent and uniform. The frequencies of $q''$:
-– *$m\in\mathcal T_e$.* As $m>k_o$, the coefficient is $\sum_{k+l=m}c_{kl}z_kz_l$ with $k,l\in\mathcal O$ positive, $|c_{kl}|\le Ckl$. Its mean square over the phases is at most $C\sum_{k+l=m}|\zeta_k|^2|\zeta_l|^2\le C\sum|\zeta_k|^4\le C/K$. So all these coefficients are at most $K^{-1/3}$ with probability $1-o(1)$.
-– *$m>k_e$.* Only $k,l\in\mathcal O^>$ contribute. So this part of $q$ is the projection to the frequencies $|m|>k_e$ of $\frac1jy_>^2+2y_>y_{1>}+\frac1jy_>'^2$, where $y_>$ etc. contain only the frequencies in $\pm\mathcal O^>$. Their coefficients are at most $C|\zeta_k|\le\frac C{\sqrt K\log K}$, so the sum of the squares is at most $C(\log K)^{-3}$. By the Salem–Zygmund inequality $y_>,y_{1>},y'_>$ are at most $C\sqrt{\log K}(\log K)^{-3/2}=\frac C{\log K}$ in the sup norm with probability $1-o(1)$. The projection costs a factor $C\log K$ (Dirichlet kernel). Altogether this part is at most $\frac C{\log K}$.
+*Step 4: $\mathbb P^\sharp(\mathcal Z)$.* Let $\zeta_k=z_k(2\frac{1+k^2}j+4\delta_k)^{1/2}$, so $\overline{q_z}=|\zeta|^2$ and $k|z_k|\le C|\zeta_k|$, $\delta_k|z_k|\le C|\zeta_k|$. Under $\mathbb P^\sharp$, $\zeta=\sqrt\tau\,G/|G|$ with a standard complex Gaussian vector $G\in\mathbb C^{\mathcal O}$ and an independent $\tau$ with the law Beta$(|\mathcal O|,n_e+1)$, whose mean is less than $\frac13$ by (N5); so $\mathbb P(\tau\le\frac12)\ge\frac13$ by Markov's inequality. Let $\mathcal O^>=\{k\in\mathcal O:k>k_e-k_o\}$. By (N5), $|\mathcal O^>|\le CK/\log K$. With probability at least $cK^{-C}(c/\log^2K)^{|\mathcal O^>|}\ge e^{-CK\log\log K/\log K}$ we have $|G_k|\le K^{-82}$ on $\mathcal T_o$ and $|G_k|\le\frac1{\log K}$ on $\mathcal O^>$. Condition on this. The other $G_k$ are still independent standard Gaussians, so with probability at least $\frac34$, $|G|^2\ge\frac14|\mathcal O|$ and $\sum|G_k|^4\le C|\mathcal O|$; then $|z_k|\le|\zeta_k|\le2|\mathcal O|^{-1/2}|G_k|$. Given the moduli, the phases of the $G_k$ are independent and uniform. The frequencies of $q''$:
+– *$m\in\mathcal T_e$.* As $m>k_o$, a difference $k-l$ of elements of $\mathcal O$ cannot be equal to $m$; so the coefficient is $\sum_{k+l=m}c_{kl}z_kz_l$ with $k,l\in\mathcal O$, $|c_{kl}|\le Ckl$. Its mean square over the phases is at most $C\sum_{k+l=m}|\zeta_k|^2|\zeta_l|^2\le C\sum|\zeta_k|^4\le C/K$. So all these coefficients are at most $K^{-1/3}$ with probability $1-o(1)$.
+– *$m>k_e$.* Here $k+l=m$ and $k,l\le k_o$ force $k,l>k_e-k_o$, so only $k,l\in\mathcal O^>$ contribute. So this part of $q$ is the projection to the frequencies $|m|>k_e$ of $\frac1jy_>^2+2y_>y_{1>}+\frac1jy_>'^2$, where $y_>$ etc. contain only the frequencies in $\pm\mathcal O^>$. Their coefficients are at most $C|\zeta_k|\le\frac C{\sqrt K\log K}$, so the sum of the squares is at most $C(\log K)^{-3}$. By the Salem–Zygmund inequality $y_>,y_{1>},y'_>$ are at most $C\sqrt{\log K}(\log K)^{-3/2}=\frac C{\log K}$ in the sup norm with probability $1-o(1)$. The projection costs a factor $C\log K$ (Dirichlet kernel). Altogether this part is at most $\frac C{\log K}$.
 So $\mathbb P^\sharp(\mathcal Z)\ge e^{-CK\log\log K/\log K}$, which proves (N9). $\square$
 
 ### 4.7 Conclusion
 
 On the support of the model law $P_I=a_0+P'$ with $P'^2+R_I^2\le C(S+K^{-10}\mathcal Q)$, because $|\mathcal T|\le C$ and the other modes are at most $CK^{-9}|a_0|$. By (N8) and Lemma N5, in $L^2$ of the model law: $\|\mathcal Q-V\|=\sqrt{2V}$, $\|S\|=o(K)$, $\|a_0P'\|^2\le C\|\mathcal Q\|\,(\|S\|+1)=o(K^2)$. Hence $\|P_I^2-V\|=o(K)$, $\|R_I^2\|=o(K)$, and
 $$\langle X_I\rangle=\big\langle(P_I^2+R_I^2)^2-(6V_e+2V_o)P_I^2-(6V_o+2V_e)R_I^2\big\rangle+3V_e^2+3V_o^2+2V_eV_o=-2\big(V_e^2+2V_eV_o-V_o^2\big)+o(K^2).$$
-By (N5), $V_e=K(1+o(1))$, $V_o=\frac K2(1+o(1))$, so $\langle X_I\rangle=-(\frac72+o(1))K^2$. By Lemmas N1 and N4, $\nu_\rho(0)=\frac{Z(D)}{4\pi}(1+o(1))\ge e^{-1.5K^2\log K}$ and $b_\rho=\frac{Z(D)}{96\pi}\big(\langle X_I\rangle+o(1)\big)+O(e^{-10K^2\log K})=-(\frac7{48}+o(1))K^2\nu_\rho(0)$. $\square$
+(As a check: $\langle P_I^2+R_I^2\rangle=\langle\mathcal Q\rangle=V$ exactly, because the model law is invariant under rotations $a_k\mapsto e^{ik\alpha}a_k$. So the same computation for the coefficient of $T^2$ gives $0$, as it must.) By (N5), $V_e=K(1+o(1))$, $V_o=\frac K2(1+o(1))$, so $\langle X_I\rangle=-(\frac72+o(1))K^2$. By Lemmas N1 and N4, $\nu_\rho(0)=\frac{Z(D)}{4\pi}(1+o(1))\ge e^{-1.5K^2\log K}$ and $b_\rho=\frac{Z(D)}{96\pi}\big(\langle X_I\rangle+o(1)\big)+O(e^{-10K^2\log K})=-(\frac7{48}+o(1))K^2\nu_\rho(0)$. $\square$
 
-**Remark (a softer variant of 4.6, which still gives some $\rho$).** If only one $\rho$ is wanted, Lemma N5 can be replaced by an average over $D$. Fix $I$ for a window $D\in[D_1,D_1e^L]$, $L=\log^3K$, with the thresholds taken at $D_1$; Lemma N4 holds for all $D$ in the window. By (N7), $\int(2\sum_{\mathcal E}+\sum_{\mathcal O})\mathbb E_s|a_k|^2\,d\log s=(2|\mathcal E|+|\mathcal O|)L-\log\frac{Z(D_1e^L)}{Z(D_1)}$. The lower bound (A) and the upper bound from (N4) for $Z$ agree up to factors $K^{O(K)}$, and only $O(\log^2K)$ modes change their status in the window, so the right side is $O(K\log K)$. Hence for most $D$ in the window (on the logarithmic scale) $\sum_I\mathbb E_D|a_k|^2\le K/\log K$. For such a $D$ go over to the set $I$ that belongs to $D$; by Lemma N4 with $Y=|a_k|^2$ the second moments change by $O(K^{-5})$ only. So $\langle S\rangle\le2K/\log K$, and $S\le\mathcal Q/2$ with (N8) gives $\langle S^2\rangle\le V\langle S\rangle+e^{-cK}=o(K^2)$. Then 4.7 applies. This uses nothing about $q_u$ except the homogeneity and (N4), and it shows $b_\rho<0$ for some $\rho$ in every interval $(2j,2j+\delta)$.
+**Remark (a softer variant of 4.6, which still gives some $\rho$).** If only one $\rho$ is wanted, Lemma N5 can be replaced by an average over $D$. Fix $I$ for a window $D\in[D_1,D_1e^L]$, $L=\log^3K$, with the thresholds taken at $D_1$; Lemma N4 holds for all $D$ in the window. By (N7), $\int(2\sum_{\mathcal E}+\sum_{\mathcal O})\mathbb E_s|a_k|^2\,d\log s=(2|\mathcal E|+|\mathcal O|)L-\log\frac{Z(D_1e^L)}{Z(D_1)}$. The lower bound (A) and the upper bound from (N4) for $Z$ agree up to factors $K^{O(K)}$, and only $O(\log^2K)$ modes change their status in the window, so the right side is $O(K\log K)$. Hence for most $D$ in the window (on the logarithmic scale) $\sum_I\mathbb E_D|a_k|^2\le K/\log K$. For such a $D$ go over to the set $I$ that belongs to $D$; the proof of Lemma N4 also works for $Y=|a_k|^2$, so the second moments change by $O(K^{-5})$ only. So $\langle S\rangle\le2K/\log K$, and $S\le\mathcal Q/2$ with (N8) gives $\langle S^2\rangle\le V\langle S\rangle+e^{-cK}=o(K^2)$. Then 4.7 applies. This uses nothing about $q_u$ except the homogeneity and (N4), and it shows $b_\rho<0$ for some $\rho$ in every interval $(2j,2j+\delta)$.
 
-## 5. Numerics (`code_audit_A/`)
+## 5. Numerics (`code_audit_A/`, results in `outputs.txt`)
 
 | File | Test | Result |
 |---|---|---|
@@ -188,7 +188,7 @@ By (N5), $V_e=K(1+o(1))$, $V_o=\frac K2(1+o(1))$, so $\langle X_I\rangle=-(\frac
 | `palm_b_rho.py` | $\nu_\rho(0)$ and $b_\rho$ in the plane by (N1), $b_\rho=\frac1{24\pi}\mathbb E[W\Phi X_m]$, $2.4\cdot10^7$ samples, $m\le10$ | table below |
 | `near_threshold.py` | expansion of the width in Lemma N3(b); simulation of the model law for small $D$ | error of the expansion $8\cdot10^{-4}$, $7\cdot10^{-6}$, $2\cdot10^{-8}$ for $D\approx10^{-2},10^{-3},10^{-4}$; $\langle X\rangle$ in the second table |
 
-Values of $b_\rho$ (statistical error of the last digits in brackets; $m=7$; the values for $m=5,\dots,10$ agree within the errors):
+Values of $b_\rho$ (statistical error of the last digits in brackets; $m=7$; the values for $m=7,\dots,10$ agree within the errors):
 
 | $\rho$ | 5.0 | 5.2 | 5.5 | 6 | 6.5 | 7 |
 |---|---|---|---|---|---|---|
@@ -196,7 +196,9 @@ Values of $b_\rho$ (statistical error of the last digits in brackets; $m=7$; the
 | $10^4b_\rho$ | $-0.37(4)$ | $-3.54(12)$ | $-13.3(2)$ | $-29.3(4)$ | $-37.9(4)$ | $-41.3(5)$ |
 | $24b_\rho/\nu_\rho(0)$ | $-71$ | $-49$ | $-39$ | $-34$ | $-32$ | $-32$ |
 
-So numerically $b_\rho\ne0$ for these $\rho$ beyond any doubt. The values agree with $b_4/24=-26(6)$, $-41(7)$ $(\times10^{-4})$ for $\rho=6,8$, obtained by a different method in `audit_hostile_C.md`. The regression coefficients of the target at $n=20,40$ are about three times smaller. There is no contradiction: $\mathbb E[N_\rho h_n]$ and $\mathbb Eh_n^2$ are both of the form $n^2(\text{const}\cdot\log n+\text{const})$, and the *increment* of the target's data for $\mathbb E[N_\rho h_n]/n^2$ from $n=20$ to $n=40$ gives $b_\rho=-29(13)$, $-48(20)$, $-51(20)$ $(\times10^{-4})$ for $\rho=6,7,10$, in agreement with the table. This is also a test of the constant in Theorem 1(b).
+*Test of (N1):* the coefficient of $T^2$ must vanish, that is, $\mathbb E[W\Phi(P^2+R^2-V_e-V_o)]=0$ in the limit $m\to\infty$. The simulation gives $-0.11(10)$, $-0.06(6)$, $-0.04(5)$, $0.00(5)$ for $\rho=5.5,6,6.5,7$ (relative to $\mathbb E[W\Phi]$, $m=7$); without the share of the mode $k=1$ in $V_o$ it would be $2$.
+
+So numerically $b_\rho\ne0$ for these $\rho$ beyond any doubt. The values agree with $b_4/24=-26(6)$, $-41(7)$ $(\times10^{-4})$ for $\rho=6,8$, obtained by a different method in `audit_hostile_C.md`. The regression coefficients of the target at $n=20,40$ are about three times smaller. There is no contradiction: $\mathbb E[N_\rho h_n]$ and $\mathbb Eh_n^2$ are both of the form $n^2(\text{const}\cdot\log n+\text{const})$, and the quotient of their *increments* from $n=20$ to $n=40$ (each divided by $n(n+1)$, with the target's data) gives $b_\rho=-29(13)$, $-48(20)$, $-51(20)$ $(\times10^{-4})$ for $\rho=6,7,10$, in agreement with the table. This is also a test of the constant in Theorem 1(b).
 
 Model law of 4.5 for small $D$ (statistical errors about 1 per cent). $V_e$, $V_o$ are here the effective numbers $1+2\sum(1-\langle|a_k|^2\rangle)$ over even $k$ and $2+2\sum(1-\langle|a_k|^2\rangle)$ over odd $k\ge3$:
 
@@ -206,19 +208,25 @@ Model law of 4.5 for small $D$ (statistical errors about 1 per cent). $V_e$, $V_
 | $\langle X\rangle=24b_\rho/\nu_\rho(0)$ | $-77$ | $-144$ | $-190$ | $-279$ | $-431$ | $-609$ | $-1042$ |
 | $-2(V_e^2+2V_eV_o-V_o^2)$ | $-97$ | $-172$ | $-221$ | $-312$ | $-465$ | $-652$ | $-1095$ |
 
-At every $D$ at most two or three modes are neither frozen nor free, and $\langle|a_k|^2\rangle\le1.01$ for all $k$. This supports Proposition N. (The ratio $V_o/V_e$ tends to $\frac12$ only logarithmically.)
+At every $D$ at most two or three modes are neither frozen nor free, and $\langle|a_k|^2\rangle\le1.01$ for all $k$. For $\rho=5.0$, $5.2$ the model gives $-64$, $-41$ (its error is of relative order $D$), the direct computation $-71(8)$, $-49(2)$. This supports Proposition N. (The ratio $V_o/V_e$ tends to $\frac12$ only logarithmically.)
 
 ## 6. Literature and novelty
 
-*Checked in the sources:* Marinucci–Wigman, arXiv:1209.1841 (Theorem 1.1, Lemmas 3.2, 3.3, Proposition 3.4: variance $\sim576\,n^{-2}\log n$ of $\int H_4(f_n)$, CLT with rate $O(1/\log n)$ in total variation); Marinucci–Rossi–Wigman 2020 and Cammarota–Marinucci 2022 (abstracts: $L^2$-equivalence of the nodal length, resp. full asymptotic correlation of the number of critical points, with $\int H_4(f_n)$, and the CLT); Gass, arXiv:2501.07356v3 (local functionals of finitely many derivatives at a point; no components); Gass–Marinucci–Peccati–Pistolato–Stecconi, arXiv:2512.17076 (the second chaos vanishes for invariant 0-homogeneous functionals, including component counts and Betti numbers; no variance asymptotics for them; this covers the argument for $J_2N=0$ and is cited in the target); Gass–Peccati–Stecconi, arXiv:2606.07842v3 (observables dominated by the second chaos; nodal domains only in a remark on pictures); Grotto, arXiv:2606.06489; Maini, arXiv:2610.37113; Stecconi–Todino, arXiv:2607.09946v3 (nodal volume). Nourdin–Peccati–Rossi 2019 and Todino 2020 treat the length and the phase singularities, the latter in shrinking domains; Cammarota–Marinucci–Wigman 2016 and Cammarota–Marinucci 2018 the Euler characteristic of excursion sets at levels $\ne0$; Beliaev–McAuley–Muirhead (Ann. Probab. 52 (2024), no. 3, 882–922) need integrable correlations; Nazarov–Sodin 2020 has $\operatorname{Var}N(f_n)\ge cn^\sigma$ for all components. Eighteen arXiv queries (nodal components, nodal domains, variance, central limit theorem, chaos, trispectrum, random waves, local functionals, long-range dependence), 22 December 2026: no variance asymptotics and no limit theorem for a number of nodal components of random waves or random spherical harmonics, local or global.
+*Checked in the sources:* Marinucci–Wigman, arXiv:1209.1841 (Theorem 1.1, Lemmas 3.2, 3.3, Proposition 3.4: variance $\sim576\,n^{-2}\log n$ of $\int H_4(f_n)$, CLT with rate $O(1/\log n)$ in total variation); Marinucci–Rossi–Wigman 2020 and Cammarota–Marinucci 2022 (abstracts: $L^2$-equivalence of the nodal length, resp. full asymptotic correlation of the number of critical points, with $\int H_4(f_n)$, and the CLT); Gass, arXiv:2501.07356v3 (local functionals of finitely many derivatives at a point; no components); Gass–Marinucci–Peccati–Pistolato–Stecconi, arXiv:2512.17076 (the second chaos vanishes for invariant 0-homogeneous functionals, including component counts and Betti numbers; no variance asymptotics for them; this covers the argument for $J_2N=0$ and is cited in the target); Gass–Peccati–Stecconi, arXiv:2606.07842v3 (observables dominated by the second chaos; nodal domains only in a remark on pictures); Grotto, arXiv:2606.06489; Maini, arXiv:2610.37113; Stecconi–Todino, arXiv:2607.09946v3 (nodal volume). Nourdin–Peccati–Rossi 2019 treat the nodal length and the phase singularities of the plane wave, Todino 2020 the nodal length of random spherical harmonics in shrinking domains; Cammarota–Marinucci–Wigman 2016 and Cammarota–Marinucci 2018 the Euler characteristic of excursion sets, which is dominated by the second chaos at generic levels; Beliaev–McAuley–Muirhead (Ann. Probab. 52 (2024), no. 3, 882–922) need integrable correlations; Nazarov–Sodin 2020 has $\operatorname{Var}N(f_n)\ge cn^\sigma$ for all components. Eighteen arXiv queries (nodal components, nodal domains, variance, central limit theorem, chaos, trispectrum, random waves, local functionals, long-range dependence), 22 December 2026: no variance asymptotics and no limit theorem for a number of nodal components of random waves or random spherical harmonics, local or global.
 
 *Verdict.* Theorem 1 is new as far as I can tell. The scheme (the second chaos vanishes, the fourth one is asymptotically a multiple of $\int H_4(f_n)$) is that of the results on nodal length and critical points; what is new is that it works for a functional that is not a function of finitely many derivatives at a point, with the sharp error $O(n^2)$. The tools for this, the recurrences for the correlations of the modes and the telescoping over the number of modes, are simple and seem to be new as well. Proposition N is new.
 
 ## 7. Which part of N088 is answered
 
-N088 asks for the number $N(f_n)$ of *all* components: (a) $\operatorname{Var}N(f_n)\sim bn^2$, (b) asymptotic normality. **Neither is answered.** The theorem settles the local version, components of diameter $\le\rho/n$ with $\rho$ fixed: the analogue of (b) is true and the analogue of (a) is false whenever $b_\rho\ne0$, because the variance is then of the order $n^2\log n$. The constants depend on $\rho$, and the number of the other components (at most $Cn^2/\rho$, with fluctuations that are not controlled) is not small compared with $n\sqrt{\log n}$. So one cannot let $\rho\to\infty$. The status of N088 stays "open", with a partial result. The theorem also replaces the bound $Cn^2(\log n)^5$ of Theorem C (`targets/nodal-variance-lower`) by $Cn^2\log n$, which is sharp for $b_\rho\ne0$; if this bound is on the sheets N096 or N225, add a reference to N088 there. Nothing is claimed for the plane (N225).
+N088 asks for the number $N(f_n)$ of *all* components: (a) $\operatorname{Var}N(f_n)\sim bn^2$, (b) asymptotic normality. **Neither is answered.** The theorem settles the local version, components of diameter $\le\rho/n$ with $\rho$ fixed: the analogue of (b) is true and the analogue of (a) is false whenever $b_\rho\ne0$, because the variance is then of the order $n^2\log n$. The constants depend on $\rho$, and the number of the other components (at most $Cn^2/\rho$, with fluctuations that are not controlled) is not small compared with $n\sqrt{\log n}$. So one cannot let $\rho\to\infty$. The status of N088 stays "open", with a partial result.
 
-## 8. Wording that I accept for the sheet N088
+*Relation to what is on the sheets now* (state of 01:46 PT): N088 and N096 have $c_\rho n^2\le\operatorname{Var}N_\rho(f_n)\le C_\rho n^2\log n$ (Theorem C of `targets/nodal-variance-lower`), and N096 says "We do not decide here whether the logarithm is needed". Together with Theorem 1: the exact order is $n^2\log n$ if $b_\rho\ne0$ and $n^2$ if $b_\rho=0$. With Proposition N the logarithm is needed for $\rho$ slightly above $2j$. Nothing is claimed for the plane (N225).
+
+## 8. Wording that I accept
+
+(The LaTeX text was compiled in a scratch copy of the sheet: no overfull line, no undefined reference.)
+
+**N088.** In the paragraph "Bounds for the variance" replace the text from "Let $\rho>2j$, where …" to "… is true up to at most a factor $\log n$." by "For the components of diameter $O(1/n)$ see the theorem below." and add after this paragraph:
 
 ```latex
 \medskip\noindent\textbf{Theorem (components of bounded size).} Let $j=2.404\ldots$ be the first positive zero of $J_0$, let $\rho>2j$ be fixed,
@@ -234,6 +242,7 @@ If $b_\rho\ne0$, then $N_\rho(f_n)$ is asymptotically normal as $n\to\infty$; th
 normal law is $O_\rho((\log n)^{-1/2})$ for $n\ge n_1(\rho)$.
 
 \noindent So, if $b_\rho\ne0$, the analogue of (b) holds for the components of size $O(1/n)$, while the analogue of (a) fails by a factor $\log n$.
+In all cases $\operatorname{Var}N_\rho(f_n)\ge c_\rho n^2$ for large $n$ (problem N096).
 %%% VERSION 1 (as long as Proposition N has no second reader):
 That $b_\rho\ne0$ is not proved; in simulations of the random plane wave $b_\rho<0$ for all $\rho$ that were tested, for instance
 $b_{5.5}\approx-1.3\cdot10^{-3}$, $b_6\approx-2.9\cdot10^{-3}$, $b_7\approx-4.1\cdot10^{-3}$.
@@ -245,14 +254,14 @@ $b_{5.5}\approx-1.3\cdot10^{-3}$, $b_6\approx-2.9\cdot10^{-3}$, $b_7\approx-4.1\
 Nothing follows for the number $N(f_n)$ of all components: the constants depend on $\rho$, and the large components are not controlled.
 
 \noindent\emph{Proof in brief.} $N_\rho(f_n)$ is the integral of a bounded local functional. Expand $f_n$ at a point in Fourier--Bessel type
-modes $a_k$. Given the modes with $|k|\le K$, the chaos component of order $q$ of the functional has correlations at most $(CK/\sqrt D)^q$ at
-distance $D/n$, and the dependence on the higher modes is exponentially small in $K$. Summation over $K=1,2,4,\dots$ shows that the orders $q\ge6$
-contribute $O(n^2)$ to the variance. The order $2$ and the odd orders vanish by invariance. At distance $D/n$ the correlation of $a_k$ and $a_l$
-depends, up to $O(D^{-3/2})$, only on $k-l$ modulo $4$; so the component of order $4$ is $b_\rho h_n+O(n)$, and $h_n$ satisfies a central limit
-theorem \cite{MW14}.
+modes $a_k$. The conditional mean of the functional given the modes with $|k|\le K$ has chaos components of order $q$ with correlations at most
+$(CK/\sqrt D)^q$ at distance $D/n$, and the dependence on the higher modes is exponentially small in $K$. Summation over $K=1,2,4,\dots$ shows
+that the orders $q\ge6$ contribute $O(n^2)$ to the variance. The order $2$ and the odd orders vanish by invariance. At distance $D/n$ the
+correlation of $a_k$ and $a_l$ depends, up to $O(D^{-3/2})$, only on $k-l$ modulo $4$; so the component of order $4$ is $b_\rho h_n+O(n)$ in
+$L^2$, and $h_n$ satisfies a central limit theorem \cite{MW14}.
 %%% only with VERSION 2:
-For $\rho$ close to $2j$ a small component is almost a circle (Faber--Krahn), so about $K_\rho$ modes at its centre are forced to be small, where
-$K_\rho\to\infty$ as $\rho\to2j$; this gives $b_\rho\sim-\frac7{48}K_\rho^2\nu_\rho(0)<0$.
+For $\rho$ close to $2j$ a component of diameter at most $\rho$ is almost a circle (Faber--Krahn), so about $K_\rho$ modes at its centre are
+forced to be small, where $K_\rho\to\infty$ as $\rho\to2j$; this gives $b_\rho\sim-\frac7{48}K_\rho^2\,\nu_\rho(0)<0$.
 %%% END
 
 \noindent\emph{Credit.} The variance and the central limit theorem for $h_n$ are due to Marinucci and Wigman \cite{MW14}. That a geometric
@@ -260,10 +269,12 @@ functional of $f_n$ is asymptotically a multiple of $h_n$ was known for the noda
 \cite{CM22}; the vanishing of the second chaos for invariant functionals is in \cite{GMPPS25}. The theorem is new as far as we can tell.
 ```
 
+**N096**, idea of the proof of Theorem 2, upper bound: replace "We do not decide here whether the logarithm is needed." by "More precisely, $\operatorname{Var}N_\rho(f_n)=576\,b_\rho^2\,n^2\log n+O_\rho(n^2)$ with an explicit constant $b_\rho$ (problem N088)." With Proposition N add: "$b_\rho\ne0$ if $\rho$ is slightly larger than $2j$."
+
 References to add: `MW14` D. Marinucci, I. Wigman, *On nonlinear functionals of random spherical eigenfunctions*, Comm. Math. Phys. 327 (2014), no. 3, 849–872, arXiv:1209.1841. `MRW20` D. Marinucci, M. Rossi, I. Wigman, *The asymptotic equivalence of the sample trispectrum and the nodal length for random spherical harmonics*, Ann. Inst. Henri Poincaré Probab. Stat. 56 (2020), no. 1, 374–390, arXiv:1705.05747. `CM22` V. Cammarota, D. Marinucci, *On the correlation of critical points and angular trispectrum for random spherical harmonics*, J. Theoret. Probab. 35 (2022), no. 4, 2269–2303, arXiv:1907.05810. `GMPPS25` L. Gass, D. Marinucci, G. Peccati, F. Pistolato, M. Stecconi, *Universal cancellations in uniform random waves*, arXiv:2512.17076 (2025). In `BMM24` add "52, no. 3, 882–922".
 
-The first sentence of "Our progress" on the sheet ("No unconditional progress; a conditional remark follows") has to be changed to "A partial result for the components of bounded size; a conditional remark for all components".
+The first sentence of "Our progress" ("No progress on (a) and (b) themselves.") stays correct.
 
 ## 9. Times
 
-Start 01:00 PT; first version 02:20 PT; final version: see the message to the coordinator. No git command that writes was used.
+Start 01:00 PT; final version 02:20 PT. No git command that writes was used.

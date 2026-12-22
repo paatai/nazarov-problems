@@ -38,7 +38,8 @@ the abstract attributes the question to E.~Lutwak \cite{FNRZ11}. (The attributed
 question uses the same source.)\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer yes (every periodic or twisted fixed point is an
-ellipsoid), from a known inequality and \cite{MSY25}; new dynamics results --- see the section \emph{Our progress} below.
+ellipsoid), from a known inequality and \cite{MSY25}; for scalar $T$ the same was proved in \cite{LT26}, eight days later; new are the twisted case and
+results on the dynamics --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -89,26 +90,31 @@ $\mathbb S_d$ for some $m\ge1$ and $L$ is close to $B_d$, then $L$ is an ellipso
 on spherical harmonics of degree $2l$ the transform $\mathcal R$ acts by multipliers $\pm v_{d,2l}$ with
 $(d-1)v_{d,2}=1$ and $(d-1)v_{d,2l}\le 3/(d+1)\le3/4$ for $l>1$; the degree-$2$ component is removed by a linear change
 of variables.
-\item \textbf{Global results for scalar $T$} (E.~Milman, S.~Shabelman, A.~Yehudayoff \cite{MSY25}): for $n\ge3$ and a star
+\item \textbf{Periods $1$ and $2$ for scalar $T$} (E.~Milman, S.~Shabelman, A.~Yehudayoff \cite{MSY25}): for $n\ge3$ and a star
 body $K\subset\R^n$, $\mathcal I^2K=cK$ for some $c>0$ if and only if $K$ is a centered ellipsoid (Theorem~1.1), and
 $\mathcal IK=cK$ if and only if $K$ is a centered Euclidean ball (Corollary~1.2); both hold for star-shaped bounded Borel
 sets up to null sets (Remark~1.4). This answers Lutwak \cite[Open Problem~12.8]{Lut93}, Gardner (Open Problems 8.6 and
 8.7, case $i=n-1$) and the fixed-point part of the FNRZ Question. In their words: ``The authors of [23] also asked what
 the periodic points of I are, and Theorem 1.1 provides a partial answer in this direction'' ([23] $=$ \cite{FNRZ11}).
 For $n=2$ both statements fail: $\mathcal I^2K=4K$ for every origin-symmetric star body $K\subset\R^2$ \cite[Remark~1.3]{MSY25}.
-\item \textbf{Related operators.} C.~Lin and G.~Xiong \cite{LX25}: for the lower-order intersection body operators
-$\mathcal I_i$, $1\le i\le n-2$, $\mathcal I_i^2K=cK$ if and only if $K$ is an origin-symmetric ball. Y.~Lin \cite{Lin26}
-classifies fixed and periodic points of the bi-dual intersection operators $\mathbb I_m$, $1\le m\le n-2$ (different
-operators). S.~Spektor \cite{Spe26} proves quantitative stability of $\mathcal I^2$ near the ball, with spectral gap
-$(n-2)(n+4)/(n+1)^2$. Gardner's update \cite{Gar26} reports Problems 8.6/8.7 as solved in the dilatate version, citing
-\cite{MSY25}.
-\item \textbf{What remains open.} (a) Periodic points of period $m\ge3$ globally: $\mathcal I^mK=cK$. (b) The twisted
-equations with $T$ not a scalar. The following is a remark of the project's openness check, not yet verified in detail:
-if $\mathcal IK=TK$, then $\mathcal I^2K=|\det T|\,T^{-t}T\,K$. If $T$ is symmetric or skew ($T^{-t}T=\pm\mathrm{Id}$),
-this is the scalar case settled in \cite{MSY25}. If, for example, $T=\lambda U$ with $U$ orthogonal and
-$U^2\ne\pm\mathrm{Id}$, one gets $\mathcal I^2K=cU^2K$; the proof in \cite{MSY25} starts from $\mathcal I^2K=cK$ (their
-equation (8.2)) and does not literally cover this case. It is not clear whether the extension is routine.
-\item \textbf{Most recent confirmation of openness:} Spektor \cite[\S1.3]{Spe26} (July 2026): ``We make no claim on the
+\item \textbf{All periods for scalar $T$} (Y.~Lin and Z.~Tang \cite{LT26}, preprint of 15~December 2026, not refereed). Let $n\ge3$, $r\ge1$ and $c>0$.
+If $\mathcal I^{2r}K=cK$ for a star body $K\subset\R^n$, then $K$ is a centred ellipsoid. This is the case $m=n-1$, $q=n$ of Theorem~1.1 there, which
+classifies the periodic points of a family of operators $\mathbb I_{m,q}$: by formula (7.31) there, $\mathbb I_{n-1,n}$ is a constant multiple of
+$\mathcal I^2$. It covers every period, since $\mathcal I^rK=cK$ implies $\mathcal I^{2r}K=c'K$. The proof (Section~8 there; checked by us) shows that a
+functional, for these parameters a constant multiple of $\beta(K)^{1/n}$ with $\beta(K)=|\mathcal IK|/|K|^{n-1}$, does not decrease along the orbits of
+$\mathcal I^2$ and keeps its value only if $\mathcal I^2K=c''K$; then \cite[Theorem~1.1]{MSY25} applies. The monotonicity was already in the first
+version, by Y.~Lin \cite{Lin26} (18~November 2026, Theorem~1.2), whose classification of periodic points did not include $\mathcal I$. Neither version
+considers $\mathcal I^mK=TK$ for other matrices $T$.
+\item \textbf{A preprint that we could not read.} Ch.~Zhong and Y.~Mao \cite{ZM26} (13~December 2026): the title, \emph{Finite returns of the intersection
+body operator}, suggests that it treats the periodic points of $\mathcal I$; the text was not available to us.
+\item \textbf{Related results.} C.~Lin and G.~Xiong \cite{LX25}: for the lower-order intersection body operators
+$\mathcal I_i$, $1\le i\le n-2$, $\mathcal I_i^2K=cK$ if and only if $K$ is an origin-symmetric ball. S.~Spektor \cite{Spe26} proves quantitative
+stability of $\mathcal I^2$ near the ball, with spectral gap $(n-2)(n+4)/(n+1)^2$. Gardner's update \cite{Gar26} reports Problems 8.6/8.7 as solved in
+the dilatate version, citing \cite{MSY25}.
+\item \textbf{What the literature leaves open.} The equations $\mathcal I^mL=TL$ in which $T$ is not a multiple of the identity, as far as we know. They
+do not reduce to the scalar case: $\mathcal IK=TK$ gives $\mathcal I^2K=|\det T|\,T^{-t}TK$, and $T^{-t}T=\pm\mathrm{Id}$ only if $T$ is symmetric or
+skew. They are answered in the section \emph{Our progress}.
+\item \textbf{Earlier statement of openness:} Spektor \cite[\S1.3]{Spe26} (July 2026): ``We make no claim on the
 global periodic problem $I^mK=cK$ for $m\ge3$, which remains open and appears to require non-perturbative, geometric
 methods in the spirit of [8]'' ([8] $=$ \cite{MSY25}).
 \end{itemize}
@@ -125,9 +131,10 @@ $\tilde V_1(K,\mathcal IL)=\tilde V_1(L,\mathcal IK)$ with $L=\mathcal IK$ and H
 equality only if $\mathcal I^2K=cK$; so $\beta$ does not decrease along $\mathcal I$-orbits. Along a periodic orbit modulo $GL(d)$ it is therefore
 constant, which forces $\mathcal I^2L=cL$, and then $L$ is a centred ellipsoid by the theorem of Milman--Shabelman--Yehudayoff \cite{MSY25}.
 
-\emph{Credit.} The inequality is known in substance (Wei--Wang--Lu, Ann.\ Polon.\ Math.\ 113 (2015), Theorem~4.2 with $i=0$; and inequality (7.3)
-of \cite{Lin26}), and the scalar periodic case $\mathcal I^mL=cL$ follows at once from \cite{Lin26} and \cite{MSY25}. We found no statement of the full
-answer in the literature, where the periodic case was still described as open \cite{Spe26}.
+\emph{Credit and dates.} The inequality is known in substance (Wei--Wang--Lu, Ann.\ Polon.\ Math.\ 113 (2015), Theorem~4.2 with $i=0$; and inequality (7.3)
+of \cite{Lin26}, 18~November 2026). The scalar periodic case $\mathcal I^mL=cL$ follows at once from \cite{Lin26} and \cite{MSY25}; it is stated and proved
+in \cite{LT26} (15~December 2026). Our answer is of 7~December 2026. New in it, as far as we can tell, is the twisted case, in which $T$ is not a multiple
+of the identity: it follows from the same inequality, because $\beta$ is invariant under $GL(d)$.
 
 \textbf{Dynamics (new as far as we can tell).} For every origin-symmetric convex body $K\subset\R^d$, $d\ge3$, the iterates $\mathcal I^jK$ converge to
 the Euclidean ball modulo $GL(d)$ (in the Banach--Mazur distance), and $\beta(\mathcal I^jK)$ increases to $\beta(B_d)$. For every origin-symmetric star
@@ -138,9 +145,11 @@ every $d\ge2$, without \cite{MSY25}.
 steps but converge).
 \end{quote}
 
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/intersection-twisted/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Periodic and twisted fixed points of the intersection body operator, and its dynamics on
-convex bodies} (\texttt{paper/intersection-twisted/main.pdf}, 17~pp.; paper final, passed two independent paper audits).
+convex bodies} (\texttt{paper/intersection-twisted/main.pdf}, version~1.1, 17~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{FNRZ10}
 \bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the
@@ -152,8 +161,10 @@ intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, 
 (September 14, 2026).
 \bibitem[GZ99]{GZ99} E.~Grinberg, G.~Zhang, \emph{Convolutions, transforms, and convex bodies}, Proc. London Math. Soc.
 (3) \textbf{78} (1999), 77--115.
-\bibitem[Lin26]{Lin26} Y.~Lin, \emph{Fixed and periodic points of bi-dual intersection operators}, arXiv:2611.23812
-(2026).
+\bibitem[Lin26]{Lin26} Y.~Lin, \emph{Fixed and periodic points of bi-dual intersection operators}, arXiv:2611.23812v1
+(18~November 2026).
+\bibitem[LT26]{LT26} Y.~Lin, Z.~Tang, \emph{Fixed and periodic shapes of bi-dual intersection operators with integer indices}, arXiv:2611.23812v2
+(15~December 2026); second version of \cite{Lin26}.
 \bibitem[LX25]{LX25} C.~Lin, G.~Xiong, \emph{Fixed and periodic points of the intersection body operators of lower
 orders}, arXiv:2510.26381 (2025).
 \bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry
@@ -162,5 +173,7 @@ orders}, arXiv:2510.26381 (2025).
 operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s00222-025-01342-z; arXiv:2408.08171.
 \bibitem[Spe26]{Spe26} S.~Spektor, \emph{Quantitative stability of the intersection body operator near the ball, and the
 dynamical origin of the two-dimensional degeneracy}, arXiv:2607.09412 (2026).
+\bibitem[ZM26]{ZM26} Ch.~Zhong, Y.~Mao, \emph{Finite returns of the intersection body operator}, preprint, DOI 10.13140/RG.2.2.27801.25443 (registered on
+13~December 2026).
 \end{thebibliography}
 \end{document}

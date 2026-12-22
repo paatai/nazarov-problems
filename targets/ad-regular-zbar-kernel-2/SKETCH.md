@@ -50,3 +50,11 @@ PLAN: prove
 (T1) compact AD-regular reflectionless measures (rings), family;
 (T2) the conservation law and h in L^infty; h = theta^2 e^{-4 i alpha} on rectifiable parts; mean value h = D^2 for rows;
 (T3) if T_K is bounded and mu is not uniformly rectifiable, then some blow-up limit of mu is reflectionless, not a line, and has constant h; consequently no set of Huovinen type is an example.
+
+## 02:05 PT: proof scheme for (T3) (all steps thought through; to be written in constructor_A.md)
+Atoms m_P at the centres of David cubes of generation n inside a cube R; u, c = K- and Cauchy sums; martingale averages U_Q, C_Q; G = u c - (diagonal term); h_Q = <G>_Q - U_Q C_Q.
+1. sum over the vertices of a triangle of K(x-y)c(x-z)+K(x-z)c(x-y) = 0. So h_Q is bounded, although C_Q may be unbounded.
+2. h_Q is a martingale up to the drift -E[dU dC]; so sum E|dh|^2 <= C(1 + sigma V^{1/2}), sigma^2 = E|u|^2 <= C, V = E|c|^2.
+3. p_K >= (3/2) c^2 on triangles with an angle >= 135 degrees, p_K >= -c^2 always; fat triangles live at non-flat places or need a total rotation; so V <= C(1 + N), N = number of non-flat scales (in the mean).
+4. Compactness: if every reflectionless blow-up limit with constant h lies on a line, then N <= C(1 + sum E|dh|^2 + sigma^2).
+5. So V <= C(1 + V^{1/2}), V <= C, the Cauchy transform is bounded, and mu is uniformly rectifiable (Mattila, Melnikov, Verdera).

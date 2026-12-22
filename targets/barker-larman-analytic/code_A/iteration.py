@@ -5,9 +5,11 @@ Part 1.  The operator of Lemma L for the loops of varphi_0 (tau, sigma = +-, fre
          G_k^sigma(g) = e^{2 pi k h_sigma} int V_1(y_sigma(x)) e^{-2 pi i k x} dx  must be  -2 pi i (1 + O + S) g.
          Printed: the l^1 norms of the two blocks "own loop" (minus identity) and "other loop" (+ -> -, - -> +),
          the norm of O + S, and the prediction exp(-2 pi m_1), exp(-2 pi m_2) with m_i from (4.2).
-Part 2.  The Newton iteration: varphi^{j+1} = varphi^j + V_1', V_1 with poles on the two arcs, one function for both signs.
+Part 2.  The Newton iteration: varphi^{j+1} = varphi^j + V_1', V_1 with poles on the two arcs, one function for both signs;
+         only the frequencies k <= 4 are corrected; the arcs (on the loops of varphi_0) are lowered in each step.
          Printed: max |splitting of the connection sigma| for sigma = + and -, before and after each step.
          Finally the body: R from (3.1), chords from the geometry (root finding), for K and its rotation by varpi.
+         (R is computed from the curves of orbits that tend to y = 0; the splitting measures the jump of R at u = varpi and u = 0.)
 """
 import numpy as np
 from scipy.optimize import brentq
@@ -105,10 +107,11 @@ def part1(N, p, delta, tau, J=3):
           f"  - -> +: {o2:.3f} (pred. {np.exp(-2 * np.pi * m2):.3f});  cond = {np.linalg.cond(np.block([[Z + np.eye(2 * J), D], [D.conj(), Z.conj() + np.eye(2 * J)]])):.1f}")
 
 
-def part2(N, p, delta, tau, J=3, M=16, steps=4):
-    P = Sys(N, p, delta); line = []
+def part2(N, p, delta, tau, J=4, M=16, steps=4):
+    P = Sys(N, p, delta); P0 = Sys(N, p, delta); line = []; mids = lambda Z: {
+        sg: brentq(lambda x: Z.stable(sg, np.array([x]), 0)[0][0][0] - Z.per / 2, -2, 2, xtol=1e-14) for sg in (1, -1)}
     for it in range(steps + 1):
-        B, h, mid, b0 = basis(P, tau, J); x = np.arange(M) / M
+        B, h, _, b0 = basis(P0, tau * (1 - 0.15 * it), J); mid = mids(P); x = np.arange(M) / M     # lower arcs in each step, as in the proof
         E = {sg: P.match(sg, mid[sg] + x)[1] for sg in (1, -1)}; mx = [abs(E[sg]).max() for sg in (1, -1)]
         line.append(f"({mx[0]:.1e}, {mx[1]:.1e})")
         if it == steps or max(mx) < 3e-15: break
@@ -121,7 +124,7 @@ def part2(N, p, delta, tau, J=3, M=16, steps=4):
         P.om = np.concatenate([P.om, sum(g[i] * B[i][2] for i in range(J)), sum(g[i] * B[i][2] for i in range(J, 2 * J))])
         P.c = np.concatenate([P.c, B[0][3], B[J][3]])                      # the poles of one arc are the same for all j
     print(f"N={N:2d} p={p} delta={delta} tau={tau}: splittings (+,-): " + " -> ".join(line))
-    mid = {sg: brentq(lambda x: P.stable(sg, np.array([x]), 0)[0][0][0] - P.per / 2, -2, 2, xtol=1e-14) for sg in (1, -1)}
+    mid = mids(P)
 
     def R(u):                                                              # (3.1)
         u = u % (2 * P.per); sg, w = (-1, u) if u < P.per else (1, u - P.per)
@@ -146,4 +149,4 @@ if __name__ == "__main__":
     print(__doc__)
     # heights h = tau/delta: the k-th moment has the size e^{-2 pi k h}, which must stay above the rounding errors
     for a in ((4, 1, .1, .12), (4, 1, .05, .06), (6, 1, .1, .12), (8, 3, .1, .12), (12, 3, .1, .12)): part1(*a)
-    for a in ((4, 1, .3, .25), (4, 1, .25, .2), (6, 1, .3, .25), (8, 1, .3, .25), (8, 3, .2, .16), (10, 3, .25, .2), (12, 3, .3, .25)): part2(*a)
+    for a in ((4, 1, .3, .2), (4, 1, .25, .16), (6, 1, .3, .2), (8, 1, .3, .2), (8, 3, .2, .13), (10, 3, .25, .16), (12, 3, .3, .2)): part2(*a)

@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # Audit A (d=3), own code: nonlinear pair K1, K2 with P_{K1}=P_{K2} (exactly, by construction) and M_{K1}=M_{K2} (solved numerically),
 # in the situation of the theorem: exact double zero of T(z)-z at y0, zeta flat at y0, one-dimensional kernel.
-# usage: pair.py y0 profile amp n zeta_size [vmap]
+# usage: pair.py y0 profile amp n zeta_size [vmap floor cuts|lin]   ('lin': only store the linearised operator for pair_quad.py)
 import sys, time, pickle
 from rev3 import *
 from design import design, track, prof
@@ -14,11 +14,12 @@ de, be0 = prof(pr if pr.startswith('lp') else float(pr), float(y0)**-2)
 wt = Weight(ld(mpf(y0)), de, be0); gr = Grid(wt, vmap); K1 = Body(r['H1'], gr); yy = np.linspace(-1, 1, 801).astype(LD); p, q, X = K1.pqX(yy)
 print('K1: y0=%s amp=%s  min p %.3f  min q %.3f  x0=%.8f  nu0-1=%.4e t2=%.4e flat exponent %.5f (first order %.5f)  [%.0fs]' % (y0, amp, p.min(), q.min(), r['x0'], r['n0'] - 1, r['t2'], r['c'], wt.c0, time.time() - t0), flush=True)
 nx = int(2.2*n); v = np.array([ld(mp.cos(mp.pi*(2*i + 1)/(2*nx))) for i in range(nx)])[::-1]; zc = gr.y0 + gr.uofv(v); xc = np.minimum(zc**2, LD(1) - LD('1e-6'))
-keep = np.array([float(wt.E0(np.array([z - gr.y0]))[0]) > 1e-11 for z in zc]); zc, xc = zc[keep], xc[keep]; nx = len(xc)
+keep = np.array([float(wt.E0(np.array([z - gr.y0]))[0]) > 1e-32 for z in zc]); zc, xc = zc[keep], xc[keep]; nx = len(xc)
 key = '/tmp/work/n109_lin_%s_%s_%s_%d_%g.pkl' % (y0, pr.replace(':', '_'), amp, n, vmap)
 try: M1, J = pickle.load(open(key, 'rb'))
 except Exception:
     M1 = [K1.M(x) for x in xc]; J = np.array([K1.lin(x, m[1], n).sum(axis=0) for x, m in zip(xc, M1)]); pickle.dump((M1, J), open(key, 'wb'))
+if len(sys.argv) > 8 and sys.argv[8] == 'lin': print('linear part stored [%.0fs]' % (time.time() - t0)); sys.exit()
 eps = float(amp); E0c = np.array([float(wt.E0(np.array([z - gr.y0]))[0]) for z in zc]); mask = E0c > flo
 # rows are divided by eps(1-x)E0: relative accuracy also in the flat region; where E0<flo the (quadratically small) residual is below rounding and is set to 0
 scale = 1/(eps*np.asarray(1 - xc, float)*E0c); L = np.asarray(J*scale[:, None], float); U, S, V = np.linalg.svd(L, full_matrices=False)

@@ -42,7 +42,7 @@ for R in (8, 16, 32):
     # T_R: multiplication by phi(y/R) in physical space (centre of the torus = origin)
     sh = np.exp(-1j*(XX+YY)*(n//2)*dx); T = lambda f: np.fft.fft2(np.fft.ifft2(f*np.conj(sh))*phi)*sh
     for L in (3, 10, 30):
-        EL = (g > 1/L) & (abs(gh) <= L) & (r2 <= L*L); aL = np.where(EL, -gh/g, 0.); rL = nrm(np.where(EL, 0, gh)); m = 0
+        EL = (g > 1/L) & (abs(gh) <= L) & (r2 <= L*L); aL = -np.divide(gh, g, out=np.zeros_like(g), where=EL); rL = nrm(np.where(EL, 0, gh)); m = 0
         for x0 in ((0., 0.), (R*1., 0.), (R*.6, R*.8)):
             ph = np.exp(-1j*(XX*x0[0]+YY*x0[1])); m = max(m, nrm((gl-g)*ph-2/R*T(aL*g*ph)))
         hs2 = 4*(2*pi)**-2*(phi**2).sum()*dx*dx/R**2*nrm(aL)**2

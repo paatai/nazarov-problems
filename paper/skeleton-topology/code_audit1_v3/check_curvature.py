@@ -10,7 +10,7 @@ rng = np.random.default_rng(5)
 n = 400; x, wx = np.polynomial.legendre.leggauss(n); r = (x+1)/2; wr = wx/2
 M = 2048; th = 2*np.pi*(np.arange(M)+.5)/M; W = r[:, None]*np.exp(1j*th); dA = r[:, None]*wr[:, None]*2*np.pi/M
 ker = 2-(1/W+np.conj(W)).real; gr = np.log(1/abs(W))*(1-abs(W)**2)/abs(1-W)**2
-worst = 9e9; err = 0; rows = []
+worst = 9e9; err = [0, 0]
 for trial in range(60):
     k = int(rng.integers(0, 5)); c = np.sqrt(rng.random(k))*np.exp(2j*np.pi*rng.random(k)); a = rng.uniform(.05, 1.5, k)
     b = rng.choice([0, 1, 4])*rng.random(); f = (rng.standard_normal(4)+1j*rng.standard_normal(4))*rng.choice([.3, 1, 2])/np.arange(1, 5)
@@ -19,12 +19,10 @@ for trial in range(60):
     p = np.exp(2*u); dm = dm-2/(1-W)                      # dm = 2 d_w log(|1-w|^2 e^u)
     lapM = abs(1-W)**4*p*(2*4*b+4*abs(dm)**2)             # Lap e^{2m} = e^{2m}(2 Lap m + 4|grad m|^2)
     tot = np.sum(p*dA); slope = np.sum(ker*p*dA)/np.pi; rhs = p0/2+np.sum(gr*lapM*dA)/4/np.pi
-    err = max(err, abs(slope-rhs)/slope); worst = min(worst, slope/(p0/2))
+    err[k > 0] = max(err[k > 0], abs(slope-rhs)/slope); worst = min(worst, slope/(p0/2))
     assert slope > p0/2
-print("60 random densities of nonpositive curvature: min slope/(p(0)/2) = %.3f (>= 1), max relative error of the identity %.1e" % (worst, err))
-# densities close to the extremal one p = |1-w|^(-4): the bound p(0)/2 is approached
-for e in (.1, .03, .01):
-    p = abs(1-W)**(-2.0*(2-4*e)); print("p = |1-w|^(-4+8e), e = %.2f (still integrable only for e > 1/4 on the disk; truncated by the grid): slope %.4f" % (e, np.sum(ker*p*dA)/np.pi)) if False else None
+print("60 random densities of nonpositive curvature: min slope/(p(0)/2) = %.3f (>= 1)" % worst)
+print("max relative error of the identity: %.1e without cone points, %.1e with cone points (integrable singularities, plain quadrature)" % tuple(err))
 for k in (.5, 1, 3, 10, 30):
     p = (1+k*abs(W)**2)**-2.0
     # evaluate at the point zeta0 = -t0 by the automorphism T(w) = (w - t0)/(1 - t0 w), which fixes the sink 1

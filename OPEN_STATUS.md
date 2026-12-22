@@ -5,7 +5,7 @@ OpenAlex full-text search, arXiv search, web search, MathOverflow, surveys) up t
 SOLVED (with citation), PARTIALLY SOLVED (what remains), STILL OPEN (searches done + most recent confirmation), UNCLEAR.
 Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 
-Counts: STILL OPEN: 110, PARTIALLY SOLVED: 48, UNCLEAR: 25, SOLVED: 73 (total 256).
+Counts: STILL OPEN: 110, PARTIALLY SOLVED: 47, UNCLEAR: 24, SOLVED: 75 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
 recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
@@ -102,7 +102,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P127-Q1 | Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$) | STILL OPEN | N096: partial |
 | P130-Q1 | / P137-Q8: the fifth Busemann–Petty problem | STILL OPEN | N112: partial |
 | P130-Q2 | the eighth Busemann–Petty problem | STILL OPEN | N113: partial |
-| P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN | N099: partial |
+| P132-Q1 | Is the boundary doubling index uniformly bounded in Lipschitz domains? | STILL OPEN | N099: answered (disproved) |
 | P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN | N180: answered |
 | P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN | N181: answered (disproved) |
 | P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN | N182: answered (disproved) |
@@ -134,7 +134,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P004-Q1 | / P005-Q2: Zeros of exponential sums with bounded complex frequencies in discs of radius δl | PARTIALLY SOLVED | N125: partial |
 | P004-Q4 | Havin's question: log-integrability for Zygmund-lacunary spectra | PARTIALLY SOLVED | N128: answered (disproved) |
 | P011-Q1 | two-weight L^p (p ≠ 2) bounds for the Haar multiplier family: is the copied list equivalent? | PARTIALLY SOLVED | N004: answered |
-| P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | PARTIALLY SOLVED | N063: answered |
 | P037-Q3 | / P067-Q11 (first part): $\mathbb EN_z=8/3$ | PARTIALLY SOLVED | N065: answered (disproved); N067: partial |
 | P037-Q5 | / P067-Q11 (second part): Number $M$ of basins meeting at a local maximum: mean $8$ and tails | PARTIALLY SOLVED | N067: partial; N065: answered (disproved) |
 | P039-Q2 | Sharpness of the KNV double-exponential gradient bound for critical SQG | PARTIALLY SOLVED | N165: partial |
@@ -191,7 +190,6 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P051-Q1 | deriving the sharp dimensional dilation inequality from the dimension-free one | UNCLEAR | N104: partial |
 | P052-Q1 | Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\) | UNCLEAR | — |
 | P052-Q3 | Beating the \(n^{-1/4}\) barrier for the upper bound | UNCLEAR | — |
-| P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | UNCLEAR | N194: answered (disproved) |
 | P067-Q19 | Nodal components of high-energy eigenfunctions on a perturbed sphere | UNCLEAR | N092: partial |
 | P103-Q1 | what information is lost when Calderón–Zygmund operators are replaced by sparse operators? | UNCLEAR | — |
 | P110-Q3 | Direct proof of the implications between square-function and SIO boundedness | UNCLEAR | — |
@@ -226,6 +224,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P032-Q2 | how to use Burkholder's function without subordination | SOLVED | — |
 | P034-Q5 | Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound | SOLVED | — |
 | P034-Q6 | / P067-Q13 / P132-Q3: Yau's conjecture, upper bound (surfaces: via mean doubling; all dimensions) | SOLVED | — |
+| P037-Q1 | / P067-Q9: Matching or transport to GEF zeros (and to $\mathcal S$, $\mathcal G$) with tails $e^{-cR^4}$ | SOLVED | N063: answered |
 | P044-Q3 | Is the adjoint $C_\varphi^*$ strongly asymptotically Toeplitz for every non-rotation $\varphi$? | SOLVED | — |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | SOLVED | — |
 | P048-Q2 | Error term below n^{1/2} in /L/ ≤ 2n + O(n^{7/8}) | SOLVED | — |
@@ -233,6 +232,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P055-Q1 | symmetric Mahler conjecture | SOLVED | — |
 | P058-Q5 | Furstenberg's projection question for the one-dimensional Sierpiński gasket | SOLVED | — |
 | P060-Q1 | / P088-Q1: Is the Lipschitz double operator integral bounded from $\mathbf S_1$ to $\mathbf S_{1,\infty}$? (the Nazarov–Peller conjecture) | SOLVED | — |
+| P061-Q2 | Invariant random χ-colourings of Cayley graphs (Lyons–Schramm) | SOLVED | N194: answered (disproved) |
 | P061-Q3 | Borel/measurable König theorem for 3-regular bipartite graphs | SOLVED | — |
 | P061-Q5 | Limiting independence ratio of random regular graphs | SOLVED | — |
 | P061-Q6 | Szegedy's conjecture: independent-set densities in G_{n,d} = FIID densities on T_d | SOLVED | — |
@@ -375,6 +375,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - D's searches: arXiv 21 + 1 + 6; MSY full text; Gardner's update V3.0; MathOverflow.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low for $m\ge3$, medium for the twisted case $I^2K=cRK$, $R\in SO(n)$; key difficulty=no functional is known to be monotone along $I$-iterations, and MSY's variational identity uses $I^2K=cK$;
   suggested angle=rerun MSY's continuous Steiner symmetrization argument for $I^2K=cRK$.
+- 2026-12-22: **scalar case settled in a preprint; status unchanged.** Y. Lin, Z. Tang, "Fixed and periodic shapes of bi-dual intersection operators with integer indices", arXiv:2611.23812v2 (15 December 2026, unrefereed), Theorem 1.1 with m = n − 1, q = n and formula (7.31): for n ≥ 3, r ≥ 1, I^{2r}K = cK only for centred ellipsoids; so I^mK = cK is settled for every m. The part of the proof that is needed here (Section 8, together with MSY, Theorem 1.1) was read line by line, no gap. Version 1 (Y. Lin, 18 November 2026) had the monotone functional, but not this statement. The equations I^mL = TL with T not a multiple of the identity are answered on sheet N107 (7 December 2026). Ch. Zhong, Y. Mao, "Finite returns of the intersection body operator", DOI 10.13140/RG.2.2.27801.25443 (13 December 2026): text not available to us.
 - Our progress (verified, from `problems.yaml`): N107 — answered; see [sheet](problems/N107-fixed-and-periodic-points-of-the-intersection-bo/problem.pdf), `targets/intersection-twisted/AUDIT.md`.
 
 ### ATT-gmn-gelfand-jet-extremal-bound / P124-Q1: Sharp $L^\infty$ bound for the extremal solution of the Gelfand turbulent-jet problem
@@ -1786,9 +1787,9 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Statement:
   - P037-Q1: is there a transportation $T$ of $\frac1\pi m_2$ to $\mathcal Z$ with $\sup_z\mathbb P(|T(z)-z|>R)\le Ce^{-cR^4}$?
   - P067-Q9 asks the same for lattice→$\mathcal Z$ matchings, and also for $\mathcal S$ (i.i.d. Gaussian perturbations of $\sqrt\pi\mathbb Z^2$) and for the infinite Ginibre process $\mathcal G$.
-- Status: PARTIALLY SOLVED (as a combined entry: the $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open)
-  - P037-Q1: STILL OPEN.
-  - P067-Q9: PARTIALLY SOLVED. The $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open.
+- Status: SOLVED (unrefereed manuscript), since 2026-12-22; see the last line of this block. Earlier (2026-12-06): PARTIALLY SOLVED (as a combined entry: the $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open)
+  - P037-Q1: earlier STILL OPEN.
+  - P067-Q9: earlier PARTIALLY SOLVED. The $\mathcal S$-part is solved; the $\mathcal Z$- and $\mathcal G$-parts are open.
 - Evidence:
   - Elboim–Spinka–Yakir, "Optimal matchings of randomly perturbed lattices", IMRN 2026, no. 5, DOI 10.1093/imrn/rnag034, arXiv:2506.16873, Zbl 1585.60074. §1 (arXiv v1), displayed statement: "For $\Pi$ given by (1.1) [i.i.d. Gaussian perturbations of $\mathbb Z^2$], there exists a translation invariant bijection ${\sf T}:\Pi\to\mathbb Z^2$ so that $\mathbb P(\|{\sf T}^{-1}(0)\|\ge r)\le\exp(-cr^4)$, for some constant $c>0$ and all sufficiently large $r$."
   - Their Thm 1.1 covers perturbed lattices $\{v+\xi_v\}$ under mild regularity of the perturbation tails, including Gaussian perturbations. It gives a perfect **invariant** matching with $\mathbb P(\|M(0)\|\ge r)\le h(r)^c$, where $h$ is the hole probability. For Gaussian perturbations in $d=2$ this is $e^{-cr^4}$, which answers the $\mathcal S$-question.
@@ -1815,6 +1816,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - Web: "optimal matching perturbed lattice GEF zeros e^{-cR^4} solved" → 5 (ESY, ST II, ICM).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=ESY's compactness/Hall-type scheme needs near-independence of the perturbations (supplied for free in $\mathcal S$); for $\mathcal Z$ one needs large-deviation bounds for zero counts in all domains simultaneously, sharp to constants;
   suggested angle=feed GEF zero-count deviation bounds into ESY's multiscale scheme: Ghosh–Nishry's $Z_p$ asymptotics, and Nishry–Wennman for general domains. Find where the $\log R$ is lost; Sodin–Tsirelson's loss comes from a union bound over $\sim R^2$ squares.
+- **Update 2026-12-22 (02:12 PT): SOLVED (unrefereed manuscript).** Z. He, *Signed flux and invariant matchings at the scale of holes*, version 1.0 (15 December 2026), DOI 10.5281/zenodo.25225186, Theorem 1.1: translation-invariant perfect matchings of the lattice with $\mathcal Z$ and with $\mathcal G$, tails $Ce^{-cr^4}$; the transportation of $\frac1\pi m_2$ follows at once. The repository removed the record on 18 December 2026 and names no mathematical reason. Two readers of this project checked the proof independently (`catalog/recheck/sweep3_A.md`, Section 1.1; `catalog/recheck/deep_check_N063_B.md`), in a copy that lacks about one page of standard estimates, which they supplied. $\mathcal S$: Elboim–Spinka–Yakir, Theorem 1.1. Own results, found later (21 December 2026) by a different construction with integer-valued flows, stay on the sheet N063 (`targets/weakly-correlated-lattice/AUDIT.md`, `targets/ginibre-lattice-matching/AUDIT.md`). Open: a matching with these tails that is a translation-equivariant function of the point set alone.
 - Our progress (verified, from `problems.yaml`): N063 — answered; see [sheet](problems/N063-matching-or-transport-to-gef-zeros-and-to-s-g-wi/problem.pdf), `targets/weakly-correlated-lattice/AUDIT.md`.
 
 ### P037-Q2: Tail of the length of the gradient curve to the sink
@@ -1873,6 +1875,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   suggested angle=
   - Use positive-probability local approximation of any entire $g$ by the GEF, plus structural stability of saddle-to-sink connections. Then a single explicit entire $g$ whose $\log|g|-|z|^2/2$ has a lens "zero–saddle–zero–saddle" around a maximum disproves $8/3$.
   - Otherwise prove that $D$ is a.s. simple, perhaps via the flux identity $\operatorname{Area}(M(p))=\frac12\sum(\text{angles at zero corners})$.
+- **Update 2026-12-22 (02:12 PT):** status unchanged. This project proved $\mathbb EN_z<8/3$ (recorded on 5 December 2026; sheet N065, `targets/gef-basins/AUDIT.md`). The same answer was given later in an unrefereed manuscript: Z. He, *Distinct neighbours of Gaussian entire function basins have mean strictly below eight thirds*, version 1.0 (9 December 2026), DOI 10.5281/zenodo.25026503. Only its abstract was seen (DOI registry, 22 December 2026); the repository removed the record on 18 December 2026. Open: the value of $\mathbb EN_z$.
 - Our progress (verified, from `problems.yaml`): N065 — answered (disproved); see [sheet](problems/N065-en-z-8-3/problem.pdf), `targets/gef-basins/AUDIT.md`.
 - Our progress (verified, from `problems.yaml`): N067 — partial; see [sheet](problems/N067-number-m-of-basins-meeting-at-a-local-maximum-me/problem.pdf), `targets/basin-counts-chains/AUDIT.md`.
 
@@ -2726,7 +2729,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 
 ### P061-Q2: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
 - Statement: If G is a Cayley graph of a finitely generated group Γ with chromatic number χ < ∞, is there a Γ-invariant probability measure on the proper χ-colourings of G?
-- Status: UNCLEAR (claimed solved, with a negative answer, by an unrefereed AI-assisted preprint of Oct 2026). I checked the whole argument, which is short and elementary, and found no gap.
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved, with a negative answer, by an unrefereed AI-assisted preprint of Oct 2026). I checked the whole argument, which is short and elementary, and found no gap.
 - Evidence:
   - A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", preprint (12 Oct 2026), DOI 10.5281/zenodo.23309993. The example:
     - Γ = (C_5 ∗ (C_2 × C_2)) × C_2 = (⟨a⟩ ∗ ⟨b, c⟩) × ⟨t⟩ and S = {a^{±1}, a^{±1}t, bt, ct, bct}.
@@ -2746,6 +2749,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - Index of AI-assisted papers: one matching verification report.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (claimed solved; not a target under the status policy); key difficulty=refereeing only;
   suggested angle=none. An independent human write-up of the one-page argument would settle the status. Natural follow-ups are torsion-free or one-ended counterexamples.
+- 2026-12-22 (02:12 PT): **SOLVED (preprint).** A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", version 1.0 (12 October 2026; the only version; unrefereed; automated assistance disclosed by the author), DOI 10.5281/zenodo.23309994, Theorem 1. The answer is no. Complete proof read line by line, independently, by two readers of this project, no gap (`targets/invariant-colouring-gap/audit_hostile_A.md`, Section 5; `catalog/recheck/deep_check_N194_B.md`). The example answers the printed question completely (all Cayley graphs, torsion not excluded, chromatic number of the graph, invariance under Γ). An answer on MathOverflow (question 483588, 19 November 2026) refers to it; no objection found. The stronger result of this project (21 December 2026; `targets/invariant-colouring-gap/AUDIT.md`: on F₂ the pairs (χ, χ_inv) are exactly (2,2) and all (k,K) with 3 ≤ k ≤ K) stays on the sheet N194.
 - Our progress (verified, from `problems.yaml`): N194 — answered (disproved); see [sheet](problems/N194-invariant-random-colourings-of-cayley-graphs-lyo/problem.pdf), `targets/invariant-colouring-gap/AUDIT.md`.
 
 ### P061-Q3: Borel/measurable König theorem for 3-regular bipartite graphs
@@ -3073,6 +3077,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - Web: "zeros of Gaussian entire function as weakly correlated perturbations of the lattice factor matching decorrelated perturbation Sodin Tsirelson" → 5 (ST II, Sodin survey math/0410343, ICM text); an earlier phrasing → 5.
 - Attack assessment: precision=semi ("weakly correlated" is unquantified); tractability in a 2-day intense effort=low; key difficulty=locality of the matching is exactly what Hall-type arguments lose;
   suggested angle=start from a factor allocation (NSV basins, or Sodin–Tsirelson's local construction) and quantify the covariance decay of the displacement field. Even polynomial decay with $e^{-cR^{8/5}}$ tails would be new.
+- **Update 2026-12-22 (02:12 PT):** literature status unchanged (nothing on correlations found). **Solved by this project** on 21 December 2026, for two explicit notions of weak correlation (sheet N073, `targets/weakly-correlated-lattice/AUDIT.md`): a field with tails $Ce^{-cR^4}$ that is a quasi-local function of independent labels; covariances and, for finite sets, total variation decay exponentially. Credit for the tail alone: an invariant matching with the tail $Ce^{-cR^4}$, without a statement on correlations, was constructed before by Z. He, unrefereed manuscript of 15 December 2026, DOI 10.5281/zenodo.25225186, Theorem 1.1 (see the block P037-Q1 / P067-Q9).
 - Our progress (verified, from `problems.yaml`): N073 — answered; see [sheet](problems/N073-zeros-as-weakly-correlated-perturbations-of-the/problem.pdf), `targets/weakly-correlated-lattice/AUDIT.md`.
 
 ### P067-Q14: Sharp asymptotic upper bound for the number of nodal components of spherical harmonics
@@ -3247,6 +3252,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - MathOverflow "intersection body operator fixed point" (0), "intersection body" (85, none relevant by title); MSE (1, irrelevant).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low for m ≥ 3, medium for the twisted case; key difficulty=no functional is known to be monotone along I-iterations; MSY's variational identity uses I²K = cK;
   suggested angle=for I²K = cRK with R ∈ SO(n), redo MSY's continuous-Steiner-symmetrization argument; the first variation of |IK| then pairs ρ_K∘R^{−1} with δ(ρ_K^{n−1}).
+- 2026-12-22: **scalar case settled in a preprint; status unchanged.** Y. Lin, Z. Tang, "Fixed and periodic shapes of bi-dual intersection operators with integer indices", arXiv:2611.23812v2 (15 December 2026, unrefereed), Theorem 1.1 with m = n − 1, q = n and formula (7.31): for n ≥ 3, r ≥ 1, I^{2r}K = cK only for centred ellipsoids; so I^mK = cK is settled for every m. The part of the proof that is needed here (Section 8, together with MSY, Theorem 1.1) was read line by line, no gap. Version 1 (Y. Lin, 18 November 2026) had the monotone functional, but not this statement. The equations I^mL = TL with T not a multiple of the identity are answered on sheet N107 (7 December 2026). Ch. Zhong, Y. Mao, "Finite returns of the intersection body operator", DOI 10.13140/RG.2.2.27801.25443 (13 December 2026): text not available to us.
 - Our progress (verified, from `problems.yaml`): N107 — answered; see [sheet](problems/N107-fixed-and-periodic-points-of-the-intersection-bo/problem.pdf), `targets/intersection-twisted/AUDIT.md`.
 
 ### P068-Q2 / P076-Q2: fixed points of the projection body operator
@@ -4141,6 +4147,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - All on 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=positivity of \(L_{\mathcal S}\) does not reduce the matrix problem to a scalar one, and both known \(Q^{3/2}\) examples use either cancellation (DPTV) or weighted averaging (Treil–Volberg);
   suggested angle=numerically evaluate \(\|L_{\mathcal S}\otimes I_2\|_{L^2(W)}\) on the DPTV and Treil–Volberg \(2\times2\) weights, with their sparse families, as \(Q\) grows. If the growth is \(Q^{3/2}\), extract a proof; if it is about \(Q\), look for a stopping-time argument beyond simple families.
+- **Update 2026-12-22 (02:12 PT):** status unchanged. Added to the upper bound \(3/2\): A. Limani, S. Pott, *Sparse Lerner operators in infinite dimensions*, arXiv:2103.17005 (version 4, 2022; preprint), Theorem 2.1: an absolute constant, independent of the matrix size, also for operator-valued weights; the same authors, *The Bergman projection via averages of dyadic sparse operators*, arXiv:2612.24981 (version 2, 21 December 2026; preprint), Theorem 1.2: \(L^p(W)\), \(1<p<\infty\), exponent \(1+\frac1{p-1}-\frac1p\), constant depending only on \(p\) and the sparseness. Statements read in the texts, proofs not checked. Own result (sheet N031, `targets/sparse-matrix-weights/AUDIT.md`): the exponent \(3/2\) is sharp for \(L_{\mathcal S}\otimes I_d\), \(d\ge3\), in the dyadic setting.
 - Our progress (verified, from `problems.yaml`): N031 — answered; see [sheet](problems/N031-better-matrix-weighted-estimates-for-positive-sp/problem.pdf), `targets/sparse-matrix-weights/AUDIT.md`.
 
 ### P114-Q3: does scalar sparse domination imply convex body domination?
@@ -4580,7 +4587,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 - Searches done: arXiv `ti:"boundary unique continuation" OR ti:"unique continuation at the boundary"` 9, `au:Zhao_Zihui` 28, `all:"boundary uniqueness" OR all:"Lin conjecture" OR all:"conjecture of Lin"` 64 (newest 15 scanned); zbMATH "doubling index boundary" 29 and "boundary unique continuation Lipschitz" 97; OpenAlex full-text "doubling index at the boundary" 1 (irrelevant) and "boundary unique continuation" 66; P132 citing works (36); WebSearch "doubling index at the boundary Lipschitz domain bounded harmonic function open problem" (5); TeX sources of 2303.02046 and 2212.01541 read. Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium-low; key difficulty=without Dini control of the normal there is no monotonicity formula for the boundary frequency;
   suggested angle=look for a counterexample in $d=3$ in a $C^1$ non-Dini "slowly twisting cone" domain. With a non-summable twisting rate, the coupling between angular modes could pump the frequency upward; Dini summability is exactly what makes the Kukavica–Nyström argument work.
-- Our progress (verified, from `problems.yaml`): N099 — partial; see [sheet](problems/N099-is-the-boundary-doubling-index-uniformly-bounded/problem.pdf), `targets/boundary-doubling-lipschitz/AUDIT.md`.
+- 2026-12-22 (this project, verified by hostile audit and blind reconstruction; literature status unchanged): **negative answer for every $d\ge3$**, in both readings (arbitrary and small Lipschitz constant) and already for $C^1$ domains: there is a harmonic $h\not\equiv0$, zero on a $C^1$ graph with arbitrarily small gradient, with $N_h(0,r)\to\infty$ as $r\to0$, so $h$ vanishes to infinite order at a boundary point (`targets/lipschitz-cone-nodal-count/AUDIT.md`). For $d=2$ the answer is yes. Complement: at each point of a $C^1$ boundary the index is bounded or larger than $c/\omega(128r)-C$ at all small scales, and it is bounded for some non-Dini moduli such as $\varepsilon/\log(1/r)$ (`targets/boundary-doubling-modulus/AUDIT.md`). The sentences "still open for ... $C^1$ domains" above are superseded. No answer in the literature (searches of 21–22 December 2026); J. M. Gallegos, Calc. Var. PDE 62 (2023), 113, "Further questions", asks for points of infinite order; Cai–Zhu–Zhuge, arXiv:2512.07297 (December 2025): "still unknown".
+- Our progress (verified, from `problems.yaml`): N099 — answered (disproved); see [sheet](problems/N099-is-the-boundary-doubling-index-uniformly-bounded/problem.pdf), `targets/lipschitz-cone-nodal-count/AUDIT.md`.
 
 ### P132-Q2: Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains
 - Statement: If $\Omega$ is Lipschitz (any constant), $h$ is bounded and harmonic in $\Omega$, $h=0$ on a relatively open $U\subset\partial\Omega$, and $\nabla h=0$ (non-tangentially) on a subset of $U$ of positive surface measure, must $h\equiv0$?

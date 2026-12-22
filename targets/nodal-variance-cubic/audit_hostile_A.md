@@ -11,7 +11,7 @@ Audited file: md5 462c9e57a3b615ca1e9f723850774ad1 (223 lines), the same at the 
 | **A**: $\operatorname{Var}N(f_n)\le Cn^3$ | **VALID** |
 | **B**: $\operatorname{Var}N(R)\le CR^3$ and $=o(R^3)$ for the random plane wave | **VALID** |
 | **C** (reduction to $m_n(L)$), including $a=0$ with $(\log n)^3$ | **VALID** |
-| Lemmas 3.1, 3.2, 3.4, 4.1-4.5, 5.1, 7.1-7.3, Corollaries 3.3, 4.5 | **VALID** |
+| Lemmas 3.1, 3.2, 3.4, 4.1-4.4, 5.1, 7.1-7.3, Corollaries 3.3, 4.5 | **VALID** |
 | Section 7, final remark ($o(n^3)$ for $f_n$ if the plane wave has no unbounded nodal component) | plausible, only sketched; **superseded** by Section 3 below |
 | Section 1 (comments), Section 8 (literature), Section 10 (sheet text) | **VALID WITH FIXES** F1-F4 (credit and wording; no change in the theorems) |
 
@@ -69,7 +69,7 @@ size class (L/2,L] in the disc of radius 400, mean number times L^2 / area: L=8:
 ```
 
 - *Variance.* $\operatorname{Var}N(R)/R^3$ falls by a factor of 13 between $R=10$ and $R=400$. $\operatorname{Var}N(R)/R^2$ still grows slowly: between $R=80$ and $R=400$ the effective exponent of the variance is $2.19\pm0.05$, that of the mean is $2.06$ (boundary effect), and the ratio variance/mean goes from $0.91$ to $1.11$. So the data are far below $R^3$ and compatible with $R^{2+o(1)}$; they cannot distinguish $R^2$ from $R^2\log R$. They also agree with the Monte Carlo value $\operatorname{Var}N(f_n)/n^2\approx0.12$-$0.13$ on the sheet of N096: since $f_n(-x)=\pm f_n(x)$, the count on the sphere is about twice the count in a hemisphere, which gives $4\cdot2\pi n^2\cdot\frac v\pi=8vn^2$ with $v=\operatorname{Var}N(R)/R^2$, that is $0.116\,n^2$ for $R=160$ and $0.129\,n^2$ for $R=400$.
-- *The quantity of Theorem C.* $m(L)$ grows from $5.9$ at $L=8$ to $18$-$19$ at $L=48$, because the small components are single ovals and the scale-invariant regime starts only at $L\approx50$. For $L=64,96,128$ it is $20.3$, $21.9$, $22.5$ (standard errors about $0.2$), so it levels off. The number of components in a size class, times $L^2$ and per unit area, is $0.48$, $0.64$, $0.66$ for $L=32,64,128$ (the last value, for $L=256$, is reduced by the boundary of the disc). This supports the hypothesis of Theorem C with $a=0$, but the range is too short to exclude a slow growth. The two grid steps give values at $L=32$ and $L=48$ that differ by $1.5$ and $2.3$ standard errors.
+- *The quantity of Theorem C.* $m(L)$ grows from $5.9$ at $L=8$ to $18$-$19$ at $L=48$, presumably because the small components are single ovals and the scale-invariant regime starts only at $L\approx50$. For $L=64,96,128$ it is $20.3$, $21.9$, $22.5$ (standard errors about $0.2$), so it levels off. The number of components in a size class, times $L^2$ and per unit area, is $0.48$, $0.64$, $0.66$ for $L=32,64,128$ (the value $0.51$ for $L=256$ is reduced by the boundary of the disc). This supports the hypothesis of Theorem C with $a=0$, but the range is too short to exclude a slow growth. The two grid steps give values at $L=32$ and $L=48$ that differ by $1.5$ and $2.3$ standard errors.
 
 ## 3. Addition: a power saving below 3
 

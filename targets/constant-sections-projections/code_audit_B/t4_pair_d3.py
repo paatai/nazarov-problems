@@ -12,7 +12,7 @@ print('d=%d, H_1 = 1+eps a, deg a=%d, eps=%.2f, y0=%.2f, contact defects %.1e %.
 yy = np.linspace(-1, 1, 4001); p, q, X = pqX(ChebH(H), yy); print('K_1: p in [%.3f,%.3f], q in [%.3f,%.3f]' % (p.min(), p.max(), q.min(), q.max()))
 pr = Pair(H, d, y0, fk*kap0, J=J)
 nx = int(1.7*J); s = (1-np.cos(np.pi*(np.arange(nx)+.5)/nx))/2; zz = y0+(1-y0)*(.02+.98*s)
-xs = np.array([pr.L.x_of(z) for z in zz]); sc = pr.rowscale(zz)+1e-4
+xs = np.array([pr.L.x_of(z) for z in zz]); sc = (pr.rowscale(zz)+1e-4)*(1-xs)
 yp = np.array([pr.L.at_x(x)[1] for x in xs]); print('T(z)-z on (y0,1): min %.1e (z=%.3f), max %.2e;  nu(y0)=%.5f' % ((yp-zz).min(), zz[np.argmin(yp-zz)], (yp-zz).max(), pr.L.T_nu(y0)[1]))
 tau0 = np.array([pr.tau(x) for x in xs]); M0 = np.array([pr.M(x, t) for x, t in zip(xs, tau0)])
 print('setup %.0f s; %d collocation points, %d unknowns' % (time.time()-t0, nx, J), flush=True)

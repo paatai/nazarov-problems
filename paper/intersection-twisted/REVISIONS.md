@@ -26,3 +26,25 @@ the script). Build: three pdflatex passes, 0 warnings, no over/underfull boxes; 
 |---|---|---|
 | Audit 1 and audit 2 re-reviews (identical, required) | §1.3 | "applied to $I^{2m}K=c'K$" → "applied to $I^{2r}K=c'K$" (m is also Lin's index n − 1; r is the period of the previous paragraph) |
 
+## Version 1.1 (2026-12-22 02:13 PT): credit to the second version of a cited preprint
+
+Reason: Y. Lin, arXiv:2611.23812 (version 1, 18 November 2026, 04:16 UTC) has a second version, Y. Lin and Z. Tang, *Fixed and periodic shapes of
+bi-dual intersection operators with integer indices* (15 December 2026, 11:36 UTC; public since 16 December). Its Theorem 1.1 with m = n − 1, q = n and
+(7.31) contains the case T = c·Id of Theorem A for every period. The paper said that this consequence "is not stated in [Lin26]", which is true for
+version 1 only. No theorem, proof, number or label of the paper changed.
+
+| Location | Old | New |
+|---|---|---|
+| §1.3, first paragraph | "… the operator of [Lin26] is a multiple of I²." | "… the operator of [Lin26] is a multiple of I²; in the second version [LT26] of that preprint these are Lemma 8.1 and formula (7.31)." |
+| §1.3, second paragraph | "This consequence is not stated in [Lin26], and the general case of Theorem A follows in the same way once one uses the GL(n)-invariance of β. As far as we can tell, Theorem A has not been stated before." | "This consequence is not stated in [Lin26], the first version of that preprint (18 November 2026), which classifies the periodic points of I_m only for m ≤ n − 2. It is stated and proved in the second version, by Lin and Tang (15 December 2026): [LT26, Theorem 1.1] with m = n − 1 and q = n, together with [LT26, (7.31)], says that I^{2r}K = cK for some r ≥ 1 and c > 0 only if K is a centred ellipsoid. The present paper was completed between the two versions, on 7 December 2026. Neither version considers I^mK = TK for other matrices T. The general case of Theorem A follows in the same way once one uses the GL(n)-invariance of β (see also [LT26, (7.13)]); as far as we can tell, it has not been stated before." |
+| §1.3, last sentence | "… are studied in [LX25] and [Lin26]; …" | "… are studied in [LX25], [Lin26] and [LT26]; …" |
+| Bibliography | [Lin26]: arXiv:2611.23812, 2026 | [Lin26]: arXiv:2611.23812v1, 18 November 2026; new entry [LT26]: arXiv:2611.23812v2, 15 December 2026 |
+| Acknowledgments | earlier sentence | the standard sentence of the project |
+
+Checked at the source (version 2): (1.4), Theorem 1.1, Theorem 1.2, Section 2.1–2.2 (measures, adjointness, mapping properties), Proposition 7.3 with
+(7.13)–(7.14) (for m = n − 1 also directly from I(TK) = |det T| T^{−t} IK), (7.31), Section 8 (Lemma 8.1, proofs of Theorems 1.2 and 1.1) line by
+line; no error found. For m = n − 1, q = n the proof needs only
+these and [MSY25, Theorem 1.1]. The classification of fixed shapes for the other parameters (Sections 3–7) was not checked. At m = n − 1, q = n the
+functional (8.1) is a constant multiple of β^{1/n}.
+
+Build: three pdflatex passes, 0 warnings, no over- or underfull boxes; 17 pp. (unchanged). `main.tex` md5 cac2251558806bc37739ba106adf9ba0, `main.pdf` md5 94e48963bca1c252e3a840bc3dfcb2c9.

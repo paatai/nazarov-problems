@@ -3137,28 +3137,46 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane (conformal method, folklore-level); moreover conical almost monotonicity holds: for small bi-Lipschitz perturbations of arbitrary (possibly nonconvex) Lipschitz graph cones the doubling index at the vertex is almost monotone with constants depending only on the Lipschitz constant, hence it stays bounded at points that are Dini-conical at all scales, and it is uniformly bounded for stratified uniformly Dini-conical domains, e.g. C^{1,Dini} perturbations of polyhedral cones in any dimension, cones twisting at a Dini rate, and cones in R^3 over curvilinear polygons (new as far as we can tell, modest). Recovered with explicit constants: vertex monotonicity for exact cones (classical), polytopes (known: Cai and Zhuge 2024) and C^{1,Dini} domains (known). Third pass: at the vertex of a log-spiral cone the doubling index is bounded unless the harmonic function vanishes to infinite order (a Mellin–Floquet expansion along the spiral group), and infinite-order vanishing is impossible when the twist is moderate, |β| m_X < 1, so the doubling index is bounded at moderately twisted log-spiral vertices for every Lipschitz constant; a gauge change extends the range (for one profile, every |β| ≤ 1.15, computer-assisted), and exact modes show that the doubling index at a spiral vertex need not be eventually monotone (statements new as far as we can tell; methods of Agmon–Nirenberg and Kondratev type). Open: general Lipschitz, even C^1, domains in dimension d at least 3, and log-spiral vertices with large twist'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: for every d ≥ 3 the boundary doubling index need not be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in C¹ domains. For every d ≥ 3 and ε > 0 there are a function f ∈ C¹(ℝ^(d−1)) with f(0) = 0, ∇f(0) = 0 and |∇f| ≤ ε (for d = 3 smooth outside the origin) and a harmonic function h ≢ 0 in {|y| < 1, y_d > f(y′)}, continuous up to the boundary and zero on the graph of f, with doubling index N_h(0,r) → ∞ as r → 0. This h vanishes to infinite order at the boundary point 0, so strong unique continuation at boundary points fails for C¹ domains; this also answers a question of Gallegos (2023). What stays true: for d = 2 the index is bounded for every Lipschitz constant (conformal method, folklore-level), and in all dimensions it is bounded for C^{1,Dini} and for convex domains (known). No conflict with Tolsa''s theorem (2023) on sets of positive measure: in the examples the points of infinite order form a single point (d = 3) or a set of dimension d − 3. Complement, for C¹ domains whose normal has the modulus of continuity ω: at each boundary point the index is either bounded or larger than c/ω(128r) − C at all small scales r (the qualitative dichotomy is due to Kriventsov and Li; the rate is new as far as we can tell), and it is uniformly bounded if ∫_r^1 ω(t) dt/t − (1/C_*) log log(1/r) is not bounded below as r → 0, for example for ω(r) = ε/log(1/r) with small ε, so the Dini condition is not necessary (new as far as we can tell at the boundary; the interior analogue with the same borderline is due to Koch and Tataru, 2001). The counterexample is new as far as we can tell; its scheme is a boundary version of the examples of Pliś and Miller for operators with Hölder continuous coefficients. Older results of this project: the index is bounded for Lipschitz graph cones with Dini-flat sides and for stratified uniformly Dini-conical domains, for every Lipschitz constant, and at log-spiral vertices with moderate twist (paper final). Open: the sharp modulus of continuity for d ≥ 3, for example ω(r) = C/log(1/r) with large C; a quantitative bound in the plane; log-spiral vertices with large twist and log-periodic vertices'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
-  - label: D. Kriventsov, Z. Li, Rev. Mat. Iberoam. 41 (2025) — at conical boundary points the doubling index has a limit, possibly infinite
+  - label: D. Kriventsov, Z. Li, Rev. Mat. Iberoam. 41 (2025) — at conical boundary points the doubling index has a limit, possibly infinite; whether the value +∞ occurs was left open
     url: https://doi.org/10.4171/RMI/1513
     locator: Thm 1.3
+  - label: J. M. Gallegos, Calc. Var. Partial Differential Equations 62 (2023), 113 — asks whether points of infinite vanishing order can occur at a Lipschitz boundary on which the solution is zero
+    url: https://doi.org/10.1007/s00526-022-02426-x
+    locator: Section 1, “Further questions”
+  - label: X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — for C¹ domains and small Lipschitz constant the normal derivative of h ≢ 0 vanishes at most on a null set of the part of the boundary where h = 0; no bound for the frequency
+    url: https://doi.org/10.1002/cpa.22025
+    locator: Thm 1.1
   - label: J. Zhu, J. Zhuge, Adv. Math. 502 (2026) — almost monotonicity of the doubling index in quasiconvex Lipschitz domains; “no obvious evidence” for more general domains
     url: https://doi.org/10.1016/j.aim.2026.111150
-  target: boundary-doubling-lipschitz
-  progress: partial
-  result: partial
-  short_title: Boundary doubling index at conical points - Dini-flat cones and stratified Dini-conical domains
+  - label: Y. Cai, J. Zhu, J. Zhuge, arXiv preprint (December 2025) — “For less regular domains, such as Lipschitz domains, the boundedness of doubling index is still unknown”
+    url: https://arxiv.org/abs/2512.07297
+    locator: Introduction
+  - label: 'H. Koch, D. Tataru, Comm. Pure Appl. Math. 54 (2001) — interior analogue of the complement: strong unique continuation for coefficients g with |x||∇g(x)| ≤ ε/log(1/|x|), ε small'
+    url: https://doi.org/10.1002/1097-0312(200103)54:3%3C339::AID-CPA3%3E3.0.CO;2-D
+    locator: Thm 1
+  - label: K. Miller, Arch. Rational Mech. Anal. 54 (1974), after A. Pliś (1963) — failure of unique continuation in the interior for elliptic operators with Hölder continuous coefficients; the model for the construction
+    url: https://doi.org/10.1007/BF00247634
+  target: lipschitz-cone-nodal-count
+  progress: full
+  result: disproved
+  short_title: 'A nonzero harmonic function that is zero on a C¹ boundary can vanish to infinite order at a boundary point (d ≥ 3): its doubling index is unbounded, strong unique continuation fails'
   keywords:
   - doubling index
   - boundary unique continuation
+  - strong unique continuation
+  - infinite order of vanishing
+  - C¹ domains
   - Lipschitz domains
   - harmonic functions
-  - conical points
   - frequency function
+  - conical points
   - Dini condition
-  recorded: '2026-12-08 12:10 PT'
-  recorded_commit: '731647a8'
+  - modulus of continuity
+  - counterexample
+  recorded: '2026-12-22 02:15 PT'
   paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic

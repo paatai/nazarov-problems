@@ -23,6 +23,8 @@ From the literature we use only the general theory of reflectionless measures in
 A nice measure μ is *reflectionless* for the s-Riesz transform if <R(fμ),1>_μ=0 for every f in Lip_0 with ∫f dμ=0, where <R(fμ),φ>_μ=∬K_s(x-y)(1/2)[f(y)φ(x)-φ(y)f(x)]dμ(x)dμ(y) for φ in Lip_0, and
 <R(fμ),1>_μ=<R(fμ),ψ>_μ+∫[∫K_s(x-y)f(y)dμ(y)](1-ψ(x))dμ(x) with any ψ in Lip_0 equal to 1 near supp f (this is the definition of [JN19, Section 2.3] and [JN18, Section 4]).
 
+Some letters have different, local meanings in different sections (for example Ψ is the digamma function in 3.3–3.4 and R^{s'}ν_ε in 4.2; N, λ, η, C_1 are redefined where they are used).
+
 **Theorem 1 (N052(a) for 1<s<4/3).** Let d>=3 and 1<s<4/3. Every nice measure on R^d that is reflectionless for the s-Riesz transform is the zero measure.
 
 **Theorem 2 (growth and dimension, N055).** Let d>=3 and let s in (1,d-1) be not an integer, k=⌈s⌉. Suppose that (P): s<=3, or s>=d-3, or d<=11 (so there is no restriction on s if d<=11). Let μ be a non-zero nice reflectionless measure for the s-Riesz transform (so s>=4/3 by Theorem 1).
@@ -87,7 +89,7 @@ The function (w(y)-w(x))|y-x|^{-s-1} is antisymmetric in (x,y), so its integral 
 
 since 1-s'+σ=1-κ/2. So y.∇w(y)-(1-κ/2)(w(y)-w(0))=e^{(1-κ/2)τ}f_τ, and |y|^{-s-1}dρ(y)=e^{(-1+κ/2)τ}H dτdω. Hence Q_0(ρ)=∬f_τ H dτdω.
 *Bounds.* For t>=1: |α|+|α_t|<=Ce^{-(1-κ/2)t}. For t<=-1: A-1=O(e^t), so |α|+|α_t|<=Ce^{κt/2}. For |t|<=1: |α|<=C(1+|y-z|^{1-s'}), |α_t|<=C(1+|y-z|^{-s'}), integrable on [-1,1]×S since s'<d.
-So f and f_τ=α_t*H are in L^2(R×S) and the form is bounded on L^2. Expand H=Σh_{lm}(τ)Y_{lm}(ω), use the Funk–Hecke formula ∫α(t,ω.ω')Y_{lm}(ω')dω'=α_l(t)Y_{lm}(ω) and Plancherel in τ, with g^(ξ)=∫g(τ)e^{-iξτ}dτ:
+So f and f_τ=α_t*H are in L^2(R×S) and the form is bounded on L^2 (the pointwise derivative α_t is also the distributional one, because the boundary term on a sphere of radius ϱ about the singular point is O(ϱ^{d-s'})). Expand H=Σh_{lm}(τ)Y_{lm}(ω), use the Funk–Hecke formula ∫α(t,ω.ω')Y_{lm}(ω')dω'=α_l(t)Y_{lm}(ω) and Plancherel in τ, with g^(ξ)=∫g(τ)e^{-iξτ}dτ:
 
     Q_0(ρ) = Σ_{l,m} (1/2π)∫ Re(iξ α^_l(ξ)) |h^_{lm}(ξ)|^2 dξ,     h^_{lm}(ξ)=∫|y|^{-σ-iξ}Y_{lm}(y/|y|)dρ(y).
 
@@ -153,14 +155,14 @@ Proof. The factor c(d,s,κ) is bounded below. Let b(κ,ξ)=ξIm k_l(ξ)=ξ|k_l(�
 - l=0: a_0=-1/2+κ/4 lies in [-1/2,-(2-κ_1)/4], a compact subset of (-1,0), so A_η(a_0)=A_η(a_0+1)-T(a_0)->-π and θ_0->π uniformly in κ. In particular θ_0>=1 for small η.
 So sin θ_l>=cη for small η in all cases. This proves (3.6). QED
 
-*Remark.* (P) is used only through the following property: for every κ in [0,κ_1], M<=2, or N<=2, or Ψ(p)+Ψ(q)>Ψ(σ_1)+Ψ(σ_2). So Theorem 2 holds, with the same proof, for all (s,d) with this property for κ_1<2(⌈s⌉-s). For 3<s<3.288 this seems to be the case for all d<=36 [numerical].
+*Remark.* (P) is used only through the following property: for every κ in [0,κ_1], M<=2, or N<=2, or Ψ(p)+Ψ(q)>Ψ(σ_1)+Ψ(σ_2). So Theorem 2 holds, with the same proof, for all (s,d) with this property for κ_1<2(⌈s⌉-s). For 3<s<3.288 this seems to be the case for all d<=35 [numerical].
 
 **3.5. Square functions.** For φ in C_c^∞(0,∞), a spherical harmonic Y of degree l, ψ(u)=φ(|u|)Y(u/|u|), and a measure ν let V^ψ_rν(x)=r^{-s}∫ψ((y-x)/r)dν(y).
 *Under the hypotheses of 3.4, if ∫_0^∞φ(t)t^{σ-1}dt=0, then for every x and every bounded ρ with compact support*
 
     (3.7)   ∫_0^∞ |V^ψ_rρ(x)|^2 r^{-κ} dr/r <= C(ψ) Q_x(ρ),
 
-where C(ψ) depends only on d,s,κ_1,l, the support of φ and sup|φ^{(j)}|, j<=d+2.
+where C(ψ) depends only on d,s,κ_1,l, the support of φ, sup|φ^{(j)}|, j<=d+2, and the normalization of Y.
 Proof. Let x=0. r^{-κ/2}V^ψ_rρ(0)=r^{-σ}∫φ(|y|/r)Y dρ(y) is, as a function of v=log r, the convolution of q(v)=e^{-σv}φ(e^{-v}) with the image N of |y|^{-σ}Y(y/|y|)dρ(y) under y->log|y|. q^(ξ)=∫_0^∞φ(t)t^{σ+iξ}dt/t=:φ~(ξ) satisfies φ~(0)=0 and |φ~(ξ)|^2<=C(ψ)min(ξ^2,|ξ|^{-d}).
 By Plancherel the left side is (1/2π)∫|φ~(ξ)|^2|∫|y|^{-σ-iξ}Y dρ|^2dξ, and (3.7) follows from (3.6) and (b). QED
 
@@ -175,7 +177,7 @@ With Theorem 4(a), for ρ>=0: ∬_0^∞|V^ψ_rρ(x)|^2r^{-κ}(dr/r)dρ(x) <= C(�
     ω_κ(t)=t for 0<t<=1,    ω_κ(t)=t^{-a_κ} for t>=1.
 
 C denotes constants that depend only on d,s,κ_1 (and on the fixed cut-offs χ, φ below); they do not depend on κ in (0,κ_1].
-Since K_s and the reflectionless property are linear in μ, we may assume in all proofs that μ is 1-nice.
+Since the reflectionless property is invariant under μ->cμ, c>0, we may assume in all proofs that μ is 1-nice.
 Fix χ in C_c^∞(B(0,2)), 0<=χ<=1, χ=1 on B(0,1), χ_R=χ(./R), and a radial φ>=0 in C_c^∞(B(0,1)), ∫φ=1, φ_ε=ε^{-d}φ(./ε). For a measure μ and R>0 let
 
     ν=χ_Rμ,   m=ν(R^d)<=μ(B(0,2R)),   ν_ε=ν*φ_ε,   Φ(r)=∫θ_ν(x,r)^2dν(x),   H_κ(ε)=∫_ε^∞Φ(r)r^{-κ}dr/r.
@@ -190,7 +192,7 @@ If μ is 1-nice, then θ_ν<=min(1,m r^{-s}), Φ<=m, H_κ(ε)<∞, m<=(2R)^s. J_
 
     |J^0| <= C_κ{ H_κ(ε)·[η^2h_κ(4R)+C_1^3η^{-2s}R^{3g-2s-κ}] }^{1/2},    h_κ(R'):=∫∫_0^∞θ_{ν'}(x,r)^2r^{-κ}(dr/r)dν'(x), ν'=χ_{R'}μ,
 
-where C_κ depends on d,s,κ_1 and also on κ.
+where C_κ depends on d,s,κ_1 and also on κ and g.
 
 For η=1, (b) says |J^0| <= C{(H_κ(ε)mR^{-κ})^{1/2}+mR^{-κ}}, because mR^{-s}<=2^s. Theorem 1 uses only this case; the parameter η and (c) are needed for the exponents of Theorem 2.
 
@@ -269,12 +271,12 @@ For T>=1 and |z|<=3T, (F2) gives |S_T(z)-S_T(0)|<=C|z|∫max(|y|,T)^{-s-1}dμ(y)
 For such T let ψ in Lip_0 with 1_{B(0,T)}<=ψ<=1_{B(0,2T)}, ||ψ||_{Lip}<=1/T. By (F3), (F2) and the oddness of the kernels ∫S_Tψdμ=lim_{δ->0}(1/2)∬[K_T-K_δ](x-y)(ψ(x)-ψ(y))dμ(x)dμ(y). As |K_T-K_δ|<=2|.|^{-s} and K_T-K_δ=0 outside B(0,T),
 |∫S_Tψdμ|<=T^{-1}∫_{B(0,3T)}∫_{|x-y|<T}|x-y|^{1-s}dμ(y)dμ(x)<=CT^{-1}∫_{B(0,3T)}∫_0^{2T}θ_μ(x,t)dtdμ(x). Let 0<η<1. For t<=ηT use θ_μ<=1, for ηT<=t<=2T use θ_μ(x,t)<=(ηT)^{-s}μ(B(0,5T))<=CC_1η^{-s}T^{g-s}. So |∫S_Tψdμ|<=C(η+C_1η^{-s}T^{g-s})μ(B(0,3T)), and with the first estimate |S_T(0)|<=C(η+C_1η^{-s}T^{g-s}) for these T. Letting T->∞ along a sequence T_j of such radii and then η->0 we get S_{T_j}(0)->0, hence S_{T_j}(z)->0 for every z.
 For all z and ϱ<T, |S_ϱ(z)-S_T(z)|<=2∫min(|z-y|^{-s},ϱ^{-s})dμ(y)=2s∫_ϱ^∞θ_μ(z,t)dt/t by (F2); this is finite and tends to 0 as ϱ->∞ since g<s. With T=T_j->∞ both statements follow.
-(ii) For x in B(0,2R) and t>=R the ball B(x,t) is contained in B(0,3t), so θ_μ(x,t)<=CC_1t^{g-s} and ∫_R^∞θ_μ(x,t)dt/t<=CC_1R^{g-s}. By (4.5) and (i), |V_δ(x)-V_δ(z)|<=C(ϱ/R)[N_0(x,ϱ)+N_0(z,ϱ)] with N_0(x,ϱ)=∫_ϱ^∞θ_μ(x,t)dt/t+ϱ^{-1}∫_0^{6ϱ}θ_μ(x,t)dt.
+(ii) For x in B(0,2R) and t>=R the ball B(x,t) is contained in B(0,3t), so θ_μ(x,t)<=CC_1t^{g-s} and ∫_R^∞θ_μ(x,t)dt/t<=CC_1R^{g-s} (here and below C may depend on g). By (4.5) and (i), |V_δ(x)-V_δ(z)|<=C(ϱ/R)[N_0(x,ϱ)+N_0(z,ϱ)] with N_0(x,ϱ)=∫_ϱ^∞θ_μ(x,t)dt/t+ϱ^{-1}∫_0^{6ϱ}θ_μ(x,t)dt.
 Let N_1(x,r)=∫_{r/4}^∞θ_μ(x,t)dt/t+r^{-1}∫_0^{6r}θ_μ(x,t)dt. Then N_0(x,ϱ)<=4N_1(x,r) for r/4<=ϱ<=r, and (ϱ/ε)N_0(x,ϱ)<=CN_1(x,r) for ϱ<=ε<=r<=2ε (note ϱ∫_ϱ^εθ_μdt/t<=∫_0^εθ_μdt). Summing over dyadic shells in (4.4), and using the symmetry between x and z,
 
     |J^0| <= (C/R)∫dν(x)∫_ε^{16R}θ_ν(x,r)r^{1-κ}N_1(x,r)dr/r <= (C/R)H_κ(ε)^{1/2}( ∫dν(x)∫_0^{16R}r^{2-κ}N_1(x,r)^2dr/r )^{1/2}.
 
-By Hardy's inequalities (with constants depending on κ>0 and on 2-κ>=2-κ_1) and the bound for the tail, ∫_0^{16R}r^{2-κ}N_1(x,r)^2dr/r<=C_κ{∫_0^{100R}θ_μ(x,t)^2t^{2-κ}dt/t+C_1^2R^{2-κ+2(g-s)}}.
+By Hardy's inequalities (with the weights r^{2-κ} for the first part and r^{-κ} for the second part of N_1, and constants depending on κ>0 and on 2-κ>=2-κ_1) and the bound for the tail, ∫_0^{16R}r^{2-κ}N_1(x,r)^2dr/r<=C_κ{∫_0^{100R}θ_μ(x,t)^2t^{2-κ}dt/t+C_1^2R^{2-κ+2(g-s)}}.
 Divide by R^2. For t<=ηR we have R^{-2}t^{2-κ}<=η^2t^{-κ}, and θ_μ(x,t)=θ_{ν'}(x,t), ν'=χ_{4R}μ>=ν, because x in B(0,2R), t<=R; this part gives at most η^2h_κ(4R) after integration against ν. For ηR<=t<=100R we have θ_μ(x,t)<=(ηR)^{-s}μ(B(0,102R))<=CC_1η^{-s}R^{g-s}. Since m<=μ(B(0,2R))<=CC_1R^g, the remaining terms give at most CC_1^3η^{-2s}R^{g-κ+2(g-s)}. QED (c)
 
 ---
@@ -341,7 +343,7 @@ Finally the pairs with ε<=r<=Nε contribute at most ε^{-κ}∫_ε^{Nε}Φ(r)dr
 
 # 6. The main estimate: removal of the small scales by induction on κ
 
-In this section 1<s<d, 0<κ_1<2, s+κ_1<d, and (P) and (NI) hold; μ is a 1-nice reflectionless measure, R>0, ν=χ_Rμ, m=ν(R^d), and 0<κ<=κ_1. H_κ(0+)=∫_0^∞Φ(r)r^{-κ}dr/r=∫∫_0^∞θ_ν(x,r)^2r^{-κ}(dr/r)dν(x)=h_κ(R).
+In this section 1<s<d, 0<κ_1<2, s+κ_1<d, and (P) and (NI) hold; μ is a 1-nice reflectionless measure, R>0, ν=χ_Rμ, m=ν(R^d), and 0<κ<=κ_1. We may assume m>0. H_κ(0+)=∫_0^∞Φ(r)r^{-κ}dr/r=∫∫_0^∞θ_ν(x,r)^2r^{-κ}(dr/r)dν(x)=h_κ(R).
 
 **Lemma 6.1.** *Let 𝔅>0 and A_1>=1 be such that |J^0(κ,ε,R)|<=A_1{(H_κ(ε)𝔅)^{1/2}+𝔅} for all 0<ε<=R. Then, with a constant C_0>=1 depending only on d,s,κ_1,A_1,*
 
@@ -369,7 +371,7 @@ So the right side is at most 2C_0(2+1/(2λ))[X+ε_2^γH_κ(ε_2)]. As γ^{-1}>=4
 
     ∫∫_0^∞θ_ν(x,r)^2r^{-κ}(dr/r)dν(x) <= CmR^{-κ}a_*^p(1+log(1/a_*))^2 <= C'mR^{-κ},     m<=μ(B(0,2R)).
 
-(b) *Suppose that 0<g<s, C_1>=1 and μ(B(0,t))<=C_1t^g for all t>=1. Then for all R>=1 and η in (0,1], with C_κ' depending on d,s,κ_1,κ,*
+(b) *Suppose that 0<g<s, C_1>=1 and μ(B(0,t))<=C_1t^g for all t>=1. Then for all R>=1 and η in (0,1], with C_κ' depending on d,s,κ_1,κ,g,*
 
     h_κ(R) <= C_κ'{ η^2h_κ(4R)+C_1^3η^{-2s}R^{3g-2s-κ} }.
 
@@ -390,7 +392,7 @@ Let μ be a non-zero nice reflectionless measure; after multiplication by a cons
 *(a)* Let s>=4/3. Then 2(k-s)<=s (for k=2 because s>=4/3, for k>=3 because 2(k-s)<2<s). Put g(κ)=(κ+2s)/(s+3-κ). It is increasing in κ, g(κ)<g(2(k-s))=2k/(3s+3-2k), and g(κ)<s for κ<s. Let g<2k/(3s+3-2k) and choose κ<2(k-s) with g<g(κ).
 Suppose that μ(B(0,2R_j))<=C_2R_j^g for a sequence R_j->∞. The function m->ma_*^p(1+log(1/a_*))^2, a_*=min(1,mR^{-s}), is increasing up to a constant factor. So by (7.1) and Proposition 6.3(a), 0<c<=CR_j^{-κ}·R_j^g·R_j^{(g-s)p}(1+log R_j)^2 with p=(2-κ)/(s+1) and C independent of j.
 The exponent g(1+p)-κ-sp is negative, because (κ+sp)/(1+p)=(κ+2s)/(s+3-κ)=g(κ)>g. This is a contradiction. So liminf_{R->∞}R^{-g}μ(B(0,R))=∞.
-*(b)* Let s>=4/3 and 0<g<2k/3. Then g<s (for k=2 because s>=4/3, for k>=3 because 2k/3<=k-1<s). Suppose that R^{-g}μ(B(0,R)) is bounded for R>=1, say by C_1. Choose κ<2(k-s) with 3g<2s+κ, and η in (0,1] with C_κ'η^2<=4^{-s-1}. Iterating Proposition 6.3(b), with e=3g-2s-κ<0,
+*(b)* Let s>=4/3 and 0<g<2k/3. Then g<s (for k=2 because s>=4/3, for k>=3 because 2k/3<=k-1<s). Suppose that R^{-g}μ(B(0,R)) is bounded for R>=1, say by C_1>=1. Choose κ<2(k-s) with 3g<2s+κ, and η in (0,1] with C_κ'η^2<=4^{-s-1}. Iterating Proposition 6.3(b), with e=3g-2s-κ<0,
 
     h_κ(R) <= 4^{-(s+1)J}h_κ(4^JR)+C_κ'C_1^3η^{-2s}Σ_{0<=j<J}4^{-(s+1)j}(4^jR)^e     for all J>=1, R>=1.
 
@@ -420,7 +422,8 @@ In B.0–B.2 constants C depend only on d (and on the fixed family of test funct
 (e1) δ_ν<=CN_ν and N_ν(x,r)<=CΣ_{j>=0}2^{-6j}D_ν(x,2^jr). In particular W_τ(ν)<=C∫∫_0^∞D_ν^2r^{2τ}(dr/r)dν.
 (e2) δ_ν(x,λr)<=Cδ_ν(x,r) for 1/2<=λ<=2, because (H_L)^{0,λ}=H_L.
 (e3) If (c_i,L_i) is nearly optimal for (x,2^ir), then ||c_iH_{L_i}-c_{i+1}H_{L_{i+1}}||_*<=C[δ_ν(x,2^ir)+δ_ν(x,2^{i+1}r)], by (e2). So ||ν^{x,2^ir}-c_{i'}H_{L_{i'}}||_*<=CΣ_lδ_ν(x,2^lr), the sum over l between i and i'.
-(e4) C^{-1}c<=||cH_L||_*<=Cc. So N_ν(x,r)<=C(c+||ν^{x,r}-cH_L||_*) for all c,L, and c<=CN_ν(x,r) if (c,L) is nearly optimal. If c_1,c_2>=c_0>0, then the angle between L_1 and L_2 is at most C(c_0)||c_1H_{L_1}-c_2H_{L_2}||_* (test with y'_jy''_i times a cut-off).
+(e4) C^{-1}c<=||cH_L||_*<=Cc. So N_ν(x,r)<=C(c+||ν^{x,r}-cH_L||_*) for all c,L, and c<=CN_ν(x,r) if (c,L) is nearly optimal. If c_1,c_2>=c_0>0, then the angle between L_1 and L_2 is at most C(c_0)||c_1H_{L_1}-c_2H_{L_2}||_*: if the norm is small, testing with |y''|^2 times a cut-off (coordinates with respect to L_1) excludes large angles, and y'_jy''_i times a cut-off gives the linear bound.
+(e5) The infimum in the definition of δ_ν(x,r) is attained, because only c<=CN_ν(x,r) matters and the set of all L is compact. δ_ν is continuous in (x,r). If 1-nice measures λ_j converge weakly to λ, then δ_{λ_j}->δ_λ locally uniformly in (x,r). (𝓕 is equicontinuous, and for a 1-nice ν, ∫_{|y|>T}(1+|y|)^{-8}dν^{x,r}<=Cr^{s-2}T^{s-8}.)
 
 **B.1. Lemma A.** *Let ν be a finite measure with compact support and ∫∫_0^∞D_ν^2r^{2τ}(dr/r)dν<∞. Then ∫∫_0^∞D_ν(x,r)^2r^{2τ}(dr/r)dν(x)<=(C/τ)W_τ(ν).*
 Proof. Let χ_t(v)=(4πt)^{-1}e^{-|v|^2/(4t)}, v in R^d; on a 2-plane this is the heat kernel, so ∫_Lχ_tdH^2=1 and ∫_Lχ_t(y)χ_t(z-y)dH^2(y)=χ_{2t}(z) for z in L. Let X_t(x)=∫χ_t(x-y)dν(y), P(t)=∫X_t^2dν. Then
@@ -453,7 +456,7 @@ Integrate in r and x, using (5.2) with M'=1 and 2τ<=1/4: the pairs that are not
 Integrating (B.2) over the good pairs, and using (5.2) again, we get Lemma B.
 
 *Step 2: a sequence of counterexamples.* If the claim is false, then for each k there are a measure and a good pair for which (B.2) fails with N=k, η_0=k^{-4}. By translation, dilation (ν->ν^{x,r}) and multiplication by a constant we get measures ν_k such that (0,1) is good and N_{ν_k}(0,1)=1. Let δ_k=δ_{ν_k}(0,1)>0 and let (c_k,L_k) be nearly optimal for (0,1).
-For given φ and given degree the sum of |U|^2 over an orthonormal basis of spherical harmonics is invariant under rotations; so we may rotate and assume that L_k=L does not depend on k. By (g1), (e3), (e4), for T=2^j>=1
+For given φ and given degree the sum of |U|^2 over an orthonormal basis of spherical harmonics is invariant under rotations; so we may rotate and assume that L_k=L does not depend on k. (A rotated U_i is an orthogonal combination of the U_{i'} with the same φ and the same degree; their indices are at most k if k>=k(i). Only this is used below: for each fixed i, for k>=k(i).) By (g1), (e3), (e4), for T=2^j>=1
 
     (B.3)   ||(ν_k)^{0,T}-c_kH_L||_*<=CT^{1/4}δ_k,    N_{ν_k}(0,T)<=CT^{1/4},    ν_k(B(0,T))<=CT^{9/4}.
 
@@ -477,8 +480,8 @@ For w in L^⊥ let Ψ_i(w)=∫_Lψ_i(v-w)dH^2(v). By the moment condition Ψ_i(0
 
 The functions w_{i,k} and their y-derivatives converge locally uniformly on R^d×(0,∞); let w_i be the limit.
 (a) *ν_k{y in B(0,R'): |y''|>=η}=o(δ_k^2) for all η>0.* If w != 0, then Ψ_i(w/t) != 0 for some i,t; otherwise H_{L-w} would satisfy (5.1) for y=0 and would be invariant under dilations. By compactness there is I with Σ_{i<=I}∫_{1/I}^I|Ψ_i(w/t)|^2dt/t>=c(η)>0 for η<=|w|<=R'. By (B.7), Σ_{i<=I}∫_{1/I}^I|U_i(y,t)|^2dt/t>=c' for y in B(0,R'), |y''|>=η and large k. Use (B.4).
-(b) *There is a smooth h: L->L^⊥ with ∫_{B(0,R')}|y''/δ_k-h(y')|^2dν_k->0 for all R'.* For a unit vector e in L^⊥ take ψ_i=φ(|u|)u.e/|u|, φ=φ_i^{κ_c}, with ∫_0^∞φdt != 0. Then ∂''ψ_i(v)=φ(|v|)|v|^{-1}e on L and m_i=2π(∫φdt)e. By (B.7) U_i/δ_k=w_{i,k}-c_km_i.y''/(tδ_k)+O(|y''|^2/δ_k) for 1<=t<=2.
-The error has L^2(ν_k)-norm at most Cη on {|y''|<η}, by (B.6), and the set {|y''|>=η} is negligible by (a), since |y''|/δ_k is bounded by R'/δ_k there. By (B.4), and since w_{i,k}(y,t)-w_{i,k}((y',0),t)=O(|y''|), we get ∫_{B(0,R')}∫_1^2|w_i(y',t)-c_∞m_i.y''/(tδ_k)|^2(dt/t)dν_k->0. So h.e:=tw_i(y',t)/(2πc_∞∫φdt), which is smooth in y' and does not depend on t.
+(b) *There is a smooth h: L->L^⊥ with ∫_{B(0,R')}|y''/δ_k-h(y')|^2dν_k->0 for all R'.* (Here and in (d) we also use finite linear combinations of functions ψ_i with the same φ_i^{κ_c} and the same degree; (B.4) and (B.7) hold for them.) For a unit vector e in L^⊥ take ψ_i=φ(|u|)u.e/|u|, φ=φ_i^{κ_c}, with ∫_0^∞φdt != 0; such an i exists, since otherwise, by density, ∫φdt=0 whenever ∫φt dt=0. Then ∂''ψ_i(v)=φ(|v|)|v|^{-1}e on L and m_i=2π(∫φdt)e. By (B.7) U_i/δ_k=w_{i,k}-c_km_i.y''/(tδ_k)+O(|y''|^2/δ_k) for 1<=t<=2.
+The error has L^2(ν_k)-norm at most Cη on {|y''|<η}, by (B.6), and the set {|y''|>=η} is negligible by (a), since |y''|/δ_k is bounded by R'/δ_k there. By (B.4), and since w_{i,k}(y,t)-w_{i,k}((y',0),t)=O(|y''|), we get ∫_{B(0,R')}∫_1^2|w_i(y',t)-c_∞m_i.y''/(tδ_k)|^2(dt/t)dν_k->0. So for almost all t,t' in [1,2] the L^2(ν_k)-norm of tw_i(y',t)-t'w_i(y',t') on B(0,R') tends to 0, and as ν_k->c_∞H_L the continuous function tw_i(y',t) does not depend on t. Put h.e:=tw_i(y',t)/(2πc_∞∫φdt), which is smooth in y'.
 (c) *Structure of τ_∞.* Let ζ_0 be a cut-off in y'', ζ_0=1 near 0, and <ϱ,g>=<τ_∞,g(y')ζ_0(y'')> for g in C_c^∞(L). For f in C_c^∞(R^d) the function f-f(y',0)ζ_0-∂''f(y',0).y''ζ_0 vanishes on L and is O(|y''|^2), so by (B.6) its pairing with τ_k is O(δ_k). With (b),
 
     (B.8)   <τ_∞,f>=<ϱ,f|_L>+c_∞∫_L∂''f.h dH^2.
@@ -497,7 +500,7 @@ This gives δ_k^2=o(δ_k^2), a contradiction, which proves the claim and Lemma B
 (a) *Tails.* Let T=2^j>=R'. On {T<=|y|<=2T} a function of 𝓕 is, in the variable y/T, at most CT^{-6} in C^2; so by (B.3) sup_{f in 𝓕}|<ν_k-c_kH_L,(1-ζ(./R'))f>|<=CΣ_{T>=R'}T^2·T^{-6}·T^{1/4}δ_k<=CR'^{-3}δ_k, where ζ is a cut-off, ζ=1 on B(0,1).
 If T^{1/4}δ_k is smaller than a small constant and (c_T,L_T) is nearly optimal for (0,T), then c_T>=c, N_{ν_k}(0,T)>=c and the angle between L_T and L is at most CT^{1/4}δ_k, by (B.3), (e4). So ∫_{|y|<=2T}dist(y,L_T)^2dν_k<=CT^4δ_{ν_k}(0,T)^2<=CT^{9/2}δ_k^2, and ∫_{T<=|y|<=2T}|y''|^2dν_k<=C(T^{9/2}+T^{1/2+2+9/4})δ_k^2.
 The larger T contribute at most C∫_{|y|>=cδ_k^{-4}}(1+|y|)^{-6}dν_k<=Cδ_k^{15} to ∫|y''|^2(1+|y|)^{-8}dν_k. So limsup_kδ_k^{-2}∫_{|y|>R'}|y''|^2(1+|y|)^{-8}dν_k<=CR'^{-3}. With Step 4 (b),(d) this proves the second part of (B.9), since dist(y,L_k')<=|y''-δ_kSy'|.
-(b) *First part of (B.9).* By Taylor's formula and (B.8), ||c_k'H_{L_k'}-c_kH_L-δ_kτ_∞||_*=o(δ_k), where <τ_∞,f>=ϱ_0∫_Lf dH^2+c_∞∫_L∂''f.Sy'dH^2. So we have to show sup_{f in 𝓕}|<τ_k-τ_∞,f>|->0. By (a) it is enough to consider ζ(./R')f with a fixed R'. Let t=2^{-n} and let f^t be the convolution of ζ(./R')f with an even mollifier at scale t.
+(b) *First part of (B.9).* By Taylor's formula and (B.8), ||c_k'H_{L_k'}-c_kH_L-δ_kτ_∞||_*=o(δ_k), where for f in 𝓕 (and for the C^2-functions g below) <τ_∞,f> is defined by the formula <τ_∞,f>=ϱ_0∫_Lf dH^2+c_∞∫_L∂''f.Sy'dH^2, which agrees with the limit of <τ_k,f> for f in C_c^∞. So we have to show sup_{f in 𝓕}|<τ_k-τ_∞,f>|->0. By (a) it is enough to consider ζ(./R')f with a fixed R'. Let t=2^{-n} and let f^t be the convolution of ζ(./R')f with an even mollifier at scale t.
 For fixed t the functions f^t, f in 𝓕, are bounded in C^3, so <τ_k-τ_∞,f^t>->0 uniformly. g=ζ(./R')f-f^t satisfies |∂^αg|<=C_{R'}t^{2-|α|} for |α|<=2; so |<τ_∞,g>|<=C_{R'}t. It remains to show
 
     (B.10)   limsup_k sup_{f in 𝓕}|<τ_k,g>| <= C_{R'}t.
@@ -509,13 +512,10 @@ For fixed t the functions f^t, f in 𝓕, are bounded in C^3, so <τ_k-τ_∞,f^
 Indeed, let (c,L^y) be nearly optimal for (y,1). By (e3) ||(ν_k)^{y,ρ}-cH_{L^y}||_* is at most C times the sum; ||cH_{L^y}-c_kH_L||_*<=2δ_{ν_k}(y,1)+||(ν_k-c_kH_L)^{y,1}||_*+c_k||H_{L-y''}-H_L||_*<=2δ_{ν_k}(y,1)+C_{R'}δ_k+C|y''|; and (H_L)^{y,ρ}=H_{L-y''/ρ}, ||H_{L-y''/ρ}-H_L||_*<=C|y''|/ρ.
 Let g=Σ_pχ_pg with a partition of unity, χ_p supported in B(p,t), p in a lattice of mesh ct, |∂^αχ_p|<=Ct^{-|α|}; let g_p=χ_pg, so |∂^αg_p|<=C_{R'}t^{2-|α|}, and let p' be the projection of p to L.
 - If |p-p'|>=2t, then |y''|>=t on supp g_p and g_p=0 on L. By Step 4 (a) all these p together contribute at most C_{R'}t^2ν_k{y in B(0,5R'):|y''|>=t}=o(δ_k^2) to <ν_k-c_kH_L,g>.
-- Let |p-p'|<2t, so supp g_p is contained in B(p',3t). Let η_1>0 be small, depending only on c_∞. Call p *heavy* if ν_k(B(p',8t))>=η_1t^2, and *light* otherwise. For y in B(p',8t), |<ν_k-c_kH_L,g_p>|<=C_{R'}t^4||(ν_k-c_kH_L)^{y,t}||_*.
-  For heavy p take the mean over y in B(p',8t) with respect to ν_k and use (B.11). The sum over all heavy p is at most C_{R'}η_1^{-1}t^2∫_{B(0,5R')}{Σ_{i<=n}δ_{ν_k}(y,2^{-i})+δ_k+|y''|/t}dν_k<=C_{R'}η_1^{-1}t^2(Σ_{i<=n}2^{i/4}+1+t^{-1})δ_k<=C_{R'}η_1^{-1}tδ_k, by (B.5) and (B.6).
-  For light p, |<ν_k-c_kH_L,g_p>|<=C_{R'}t^4. So it is enough that *the number of light p is at most C(t,R')δ_k^2.* Let p be light and let ρ_p be the smallest number in {16t,32t,...} with ν_k(B(p',ρ_p))>=η_1(ρ_p/8)^2. For large k we have ρ_p<=1, because ν_k(B(p',1))->πc_∞ uniformly in p'. By minimality ν_k(B(p',ρ_p/2))<η_1(ρ_p/16)^2.
-  Testing ν_k-c_kH_L with a bump function of the ball B(p',ρ_p/2) we get ||(ν_k-c_kH_L)^{y,ρ_p}||_*>=c for every y in B(p',ρ_p), if η_1 is small. So by (B.11) 1<=C_{R'}Ξ(y) for y in supp ν_k∩B(p',ρ_p), where Ξ(y)=(n+1)Σ_{i<=n}δ_{ν_k}(y,2^{-i})^2+δ_k^2+t^{-2}|y''|^2, and η_1(ρ_p/8)^2<=ν_k(B(p',ρ_p))<=C_{R'}∫_{B(p',ρ_p)}Ξdν_k.
-  By Vitali's lemma there are disjoint balls B(p_j',ρ_{p_j}) such that the balls B(p_j',5ρ_{p_j}) cover all p'. So the number of light p is at most CΣ_j(ρ_{p_j}/t)^2<=C(t,R')∫_{B(0,5R')}Ξdν_k<=C(t,R')δ_k^2, by (B.5) and (B.6).
+- Let |p-p'|<2t, so supp g_p is contained in B(p',3t). For y in B(p',8t), |<ν_k-c_kH_L,g_p>|<=C_{R'}t^4||(ν_k-c_kH_L)^{y,t}||_*. There are only finitely many such p with supp g_p != ∅ (t and R' are fixed), and ν_k(B(p',8t))->64πc_∞t^2; so for large k we have ν_k(B(p',8t))>=c_∞t^2 for all of them.
+  Take the mean over y in B(p',8t) with respect to ν_k and use (B.11). The sum over all these p is at most C_{R'}c_∞^{-1}t^2∫_{B(0,5R')}{Σ_{i<=n}δ_{ν_k}(y,2^{-i})+δ_k+|y''|/t}dν_k<=C_{R'}t^2(Σ_{i<=n}2^{i/4}+1+t^{-1})δ_k<=C_{R'}tδ_k, by (B.5) and (B.6).
 
-So limsup_ksup_f|<τ_k,g>|<=C_{R'}t with a constant depending on η_1. This is (B.10), and Lemma B is proved. QED
+So limsup_ksup_f|<τ_k,g>|<=C_{R'}t. This is (B.10), and Lemma B is proved. QED
 
 **B.3. Lemma C.** *Let 1<s<2. There are τ_0 in (0,1/8] and C, depending only on d and s, such that for every 1-nice reflectionless measure μ, every R>0 and 0<τ<=τ_0: W_τ(χ_Rμ)<=CR^{-κ_c+2τ}μ(B(0,2R)).*
 Proof. Let ν=χ_Rμ, m=ν(R^d). For κ=κ_c-2τ condition (NI) holds on [0,κ], since s+κ/2=2-τ; (P) holds, and s+κ_c=4-s<3<=d. So H_κ(0+)<∞ by Lemma 6.2; by (B.1) this is the hypothesis of Lemmas A and B.
@@ -523,7 +523,7 @@ The functions φ_i^κ-φ_i^{κ_c} are multiples of φ_0 with coefficients O(τ) 
 
     W_τ(ν)<=C𝒬+Cτ^2∫∫_0^∞D_ν^2r^{2τ}(dr/r)dν<=C𝒬+C'τW_τ(ν),    𝒬=Σ_{i<=N}∫∫_0^∞|V^{ψ_i^κ}_rν(x)|^2r^{-κ}(dr/r)dν(x).
 
-Let C'τ_0<=1/2; then W_τ(ν)<=2C𝒬 for τ<=τ_0, since W_τ(ν)<∞. We bound 𝒬 with constants that do not depend on τ, applying Sections 3 and 4 with κ_1=κ_c (there (NI) is not used). By (3.8) and 4.1(a),
+Let C'τ_0<=1/2 and τ_0<=κ_c/4; then W_τ(ν)<=2C𝒬 for τ<=τ_0, since W_τ(ν)<∞. We bound 𝒬 with constants that do not depend on τ, applying Sections 3 and 4 with κ_1=κ_c (there (NI) is not used; so λ, a_κ, ω_κ are those for κ_1=κ_c. Lemma 6.2 was used with κ_1=κ, and below Proposition 6.3(a) is used with κ_1=κ'. The number J^0(κ,ε,R) does not depend on the choice of κ_1). By (3.8) and 4.1(a),
 Σ_{i<=N}∫∫_0^∞|V^{ψ_i^κ}_rν_ε|^2r^{-κ}(dr/r)ν_εdx<=C{|J^0(κ,ε,R)|+ε^{-κ}∫_0^∞Φ(r)ω_κ(r/ε)dr/r}. As in the proof of Lemma 6.1, H_κ(0+)<∞ implies that the last term tends to 0 along a sequence ε_j->0. By Fatou's lemma (V^ψ_rν_ε->V^ψ_rν locally uniformly, ν_ε->ν weakly) 𝒬<=C liminf_j|J^0(κ,ε_j,R)|.
 Fix κ' in (0,κ_c) with κ'>2κ_c-2 (possible since κ_c<2). By the first display in 4.4, the Cauchy–Schwarz inequality and Proposition 6.3(a) with the exponent κ', for all κ<κ_c
 
@@ -535,7 +535,7 @@ Let τ->0. By Fatou's lemma, for every 1<s<2, every 1-nice reflectionless μ and
 
     (B.12)   ∫∫_0^∞δ_ν(x,r)^2(dr/r)dν(x) <= C(d,s)R^{-2(2-s)}μ(B(0,2R)),    ν=χ_Rμ.
 
-In particular δ_μ(x,r)->0 as r->0 for μ-almost every x (use (e2)): at small scales μ is close to multiples of H^2 on 2-planes, in the normalization r^{-2}. This is Theorem 5(b).
+In particular δ_μ(x,r)->0 as r->0 for μ-almost every x: for ν=χ_Rμ this follows from (B.12) and (e2), and for |x|<R the difference of μ^{x,r} and ν^{x,r} is at most C(R-|x|)^{s-8}r^6 in the norm ||.||_* and N_ν(x,r)<=Cr^{s-2}. So at small scales μ is close to multiples of H^2 on 2-planes, in the normalization r^{-2}. This is Theorem 5(b).
 
 **B.4. The case s=4/3.** Let μ be a 1-nice reflectionless measure for s=4/3. Now 2(2-s)=4/3=s, so the right side of (B.12) is at most C. For fixed (x,r), δ_{χ_Rμ}(x,r)->δ_μ(x,r) as R->∞. So ∫∫_0^∞δ_μ(x,r)^2(dr/r)dμ(x)<=C<∞.
 *R^{-4/3}μ(B(0,2R))->0 as R->∞.* Otherwise there are c_0>0 and R_j->∞ such that λ_j(F)=R_j^{-4/3}μ(R_jF) satisfies λ_j(B(0,2))>=c_0. The measures λ_j are 1-nice, and a subsequence converges weakly to a nice measure λ != 0. We have δ_{λ_j}(x,r)=R_j^{2/3}δ_μ(R_jx,R_jr), and therefore, for every R'>1,
@@ -544,7 +544,7 @@ So the right side of (B.12) tends to 0 as R->∞, and by Fatou's lemma ∫∫_0^
 
 **B.5. The set of admissible s is open.** *Let 𝒮_d be the set of all s in (0,d) such that every nice reflectionless measure for the s-Riesz transform in R^d is zero. Then 𝒮_d is open.*
 Proof. Let s_n->s in (0,d) and suppose that s_n is not in 𝒮_d. After multiplication by a constant, translation and dilation there are measures ν_n, reflectionless for the s_n-Riesz transform, with ν_n(B(x,r))<=r^{s_n} for all balls and ν_n(B(0,1))>=1/2. Let ν be a weak limit of a subsequence. Then ν(B(x,r))<=r^s and ν(closed B(0,1))>=1/2.
-The proofs of [JN18, Lemmas 8.2 and 8.4] show that ν is reflectionless for the s-Riesz transform; only the following uniform facts are used: K_{s_n,δ}->K_{s,δ} locally uniformly for each δ>0; ∬_{|x-y|<δ, x in B(0,T)}|x-y|^{1-s_n}dν_ndν_n<=C_Tδ; and ∫_{|x|>T}|x|^{-s_n-1}dν_n<=C/T. So s is not in 𝒮_d. QED
+The proofs of [JN18, Lemmas 8.2 and 8.4], with K_{s_n} in place of K, show that ν is reflectionless for the s-Riesz transform. The following uniform facts are used: K_{s_n,δ}->K_{s,δ} locally uniformly for each δ>0; ∬_{|x-y|<δ, x in B(0,T)}|x-y|^{1-s_n}dν_ndν_n<=C_Tδ; ∫_{|x|>T}|x|^{-s_n-1}dν_n<=C/T; |K_{s_n}(x-y)-K_{s_n}(x)|<=C|y||x|^{-s_n-1} for |x|>=2|y|; and sup_nν_n(B(0,T))<∞. The first two give the convergence of the truncated and the untruncated forms (Lemma 8.2), the others the control at infinity (Lemma 8.4). So s is not in 𝒮_d. QED
 
 **B.6. Proof of Theorem 5(a).** (1,4/3) is contained in 𝒮_d by Theorem 1, 4/3 is in 𝒮_d by B.4, and 𝒮_d is open by B.5. So (1,4/3+η_d) is contained in 𝒮_d for some η_d in (0,2/3). The proof of Theorem 3 in Section 8 uses Theorem 1 only for the given s, and s<2<=d-1; so it applies to these s. QED
 
@@ -661,7 +661,7 @@ Lemmas A, B and C of Section 7B give an estimate of this kind for κ<κ_c, unifo
 6. **3.3**: positivity of θ_l for l=0, κ near 0 (a_0 near -1/2).
 7. **7.1**: κ_1 must satisfy both s<κ_1 and κ_1<2(2-s); (NI) must hold on [0,κ_1].
 8. For Theorem 2(b) only: **4.5 (i)** (S_T->0 as T->∞ under slow growth), the use of Hardy's inequalities in 4.5 (ii), and the iteration in 7.2(b).
-9. For Theorem 5 only: **Lemma A** (the choice of the centre x in the triple integral and the signs of the two linear terms), and **Lemma B**, Step 5 (c): the uniform convergence of τ_k on 𝓕, where the light balls are counted. Lemma C needs constants that do not depend on τ.
+9. For Theorem 5 only: **Lemma A** (the choice of the centre x in the triple integral and the signs of the two linear terms), and **Lemma B**, Step 5 (c): the uniform convergence of τ_k on 𝓕, where the averages (B.5) over small scales are used. Lemma C needs constants that do not depend on τ.
 
 ---
 

@@ -1,3 +1,11 @@
+## Version 5.1 (02:15 PT, 22 December 2026): bodies of revolution are settled in every dimension; the paper stays FINAL
+
+Section 10 and three other places called the problem open, or not decided, for bodies of revolution in ℝ³ and in odd dimensions n ≥ 5. It has been settled since for all bodies of revolution, n ≥ 3, with a positive answer (`paper/busemann-petty-revolution`, Theorem 2; sheet N112, item (viii)). Changed: a sentence in the abstract, Remark 2.11, the end of Section 5.2, four paragraphs of Section 10; a dated note at the end of Section 10; reference [Iv26] added. For bodies without symmetry the problem is still open, and the paper says so.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 5.1".
+Acknowledgments: standard acknowledgment sentence.
+45 pages. `main.tex` md5 `fbe0ab7f55044d07a8d84ed1604d1569`, `main.pdf` md5 `10bebb7a375ed2d352cc36c9a687d4d6`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `2b7a62ef2be6506523cec196be4fc349`, `main.pdf` md5 `5e6820a74f7eb5ae6940fd307481d693`; its record follows.
+
 ## Version 5: FINAL (2026-12-10 16:34 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 2 confirmation (`AUDIT_paper_2_v5.md`): PASS — R1–R4 word for word; the other auditor's credit changes correct; the seven replacements reproduce `main.tex` byte

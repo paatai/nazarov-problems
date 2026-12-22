@@ -331,10 +331,14 @@ Claims 1–9 have been read again line by line by the constructor. Nobody else h
 * Only the oddness of $p$ is used, not that $p$ is coprime to $N$; we do not state this as a theorem.
 
 ## 9. Numerical evidence (not used in the proofs)
-Scripts and outputs: `paper/barker-larman-counterexample/code_audit2/`.
-* `bodies_newton.py`: for nine choices of $(N,p,\delta)$ a direct Newton iteration for the Fourier coefficients of $R$ (independent of this construction) converges; the coefficients decay geometrically; the chords, computed by intersecting $L_v$ with the curve, satisfy $\max|\ell_K(v+\varpi)-\ell_K(v)|\approx10^{-13}$–$10^{-12}$, while $\mathrm{Rot}K\ne K$ and $\ell_K$ is not constant.
+In this folder, `code_A/iteration.py` with `output_iteration.txt` (double precision; $V_1$ with poles on the two arcs, exact nonlinear maps):
+* *The operator of Lemma L*, frequencies $j,k\le3$, $\delta=0.1$ and $0.05$, pairs $(4,1),(6,1),(8,3),(12,3)$: the blocks "own loop" are the identity up to $0.016$ (quadrature on the arcs); the cross blocks have $\ell^1$ norms between $0.88$ and $1.01$ (limits for $\delta\to0$ according to (4.2): $0.73$ to $0.96$, all $<1$); condition numbers $3.6$ to $4.3$.
+* *The iteration of Section 6* (only the frequencies $k\le4$ are corrected). The splittings of the two connections are closed together by one function $\varphi$; for example $(N,p)=(4,1)$, $\delta=0.25$: $(2\cdot10^{-6},2\cdot10^{-8})\to(2\cdot10^{-9},2\cdot10^{-9})\to(3\cdot10^{-12},2\cdot10^{-12})\to(2\cdot10^{-14},4\cdot10^{-15})$. The remaining error for larger $\delta$ is the uncorrected frequency $k=5$.
+
+In `paper/barker-larman-counterexample/code_audit2/`:
+* `bodies_newton.py`: for nine choices of $(N,p,\delta)$ a direct Newton iteration for the Fourier coefficients of $R$ (independent of this construction) converges; the coefficients decay geometrically; the chords, computed by intersecting $L_v$ with the curve, satisfy $\max|\ell_K(v+\varpi)-\ell_K(v)|\approx10^{-13}$ to $10^{-12}$, while $\mathrm{Rot}K\ne K$ and $\ell_K$ is not constant.
 * `time_shift.py`: formula (4.2) for real and complex $x$, pairs $(4,1),(6,1),(8,3),(12,3)$; the error divided by $\delta$ tends to $0$.
-* `pole_functionals.py`: the formula in Step 2 of Lemma L for $k=1,2$, both signs, both arcs, relative errors $10^{-20}$–$10^{-28}$; the shifts in (5.1) divided by $b_0\tau_*$ are about $-1.01$ to $-1.03$ and $0.267$ to $0.274$ (needed: $\le-0.6$ and $\le0.4$).
+* `pole_functionals.py`: the formula in Step 2 of Lemma L for $k=1,2$, both signs, both arcs, relative errors $10^{-20}$ to $10^{-28}$; the shifts in (5.1) divided by $b_0\tau_*$ are about $-1.01$ to $-1.03$ and $0.267$ to $0.274$ (needed: $\le-0.6$ and $\le0.4$).
 
 ## 10. Credit
 The question is Problem 5 in Section 7 of Alfonseca, Nazarov, Ryabogin and Yaskin (2023), after Barker and Larman (2001, Conjecture 2); the case of $C^\infty$ boundaries is [P, Theorem 1 and Corollary 1]. The interpolating Hamiltonian (Q2) is standard (Benettin and Giorgilli 1994). Two separatrix connections were closed simultaneously by a $C^\infty$ perturbation by Berger and Turaev (2019, Section 5), in a situation in which each connection can be corrected without touching the other one. A search on 22 December 2026 found no planar counterexample besides [P]; the statement on real-analytic boundaries is new as far as we can tell.

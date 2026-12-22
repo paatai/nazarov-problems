@@ -213,7 +213,7 @@
 
 ### P061-Q2: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
 - Statement: If G is a Cayley graph of a finitely generated group Γ with chromatic number χ < ∞, is there a Γ-invariant probability measure on the proper χ-colourings of G?
-- Status: UNCLEAR (claimed solved, with a negative answer, by an unrefereed AI-assisted preprint of Oct 2026). I checked the whole argument, which is short and elementary, and found no gap.
+- Status: SOLVED (preprint), since 2026-12-22; see the last line of this block. Earlier: UNCLEAR (claimed solved, with a negative answer, by an unrefereed AI-assisted preprint of Oct 2026). I checked the whole argument, which is short and elementary, and found no gap.
 - Evidence:
   - A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", preprint (12 Oct 2026), DOI 10.5281/zenodo.23309993. The example:
     - Γ = (C_5 ∗ (C_2 × C_2)) × C_2 = (⟨a⟩ ∗ ⟨b, c⟩) × ⟨t⟩ and S = {a^{±1}, a^{±1}t, bt, ct, bct}.
@@ -233,6 +233,7 @@
   - Index of AI-assisted papers: one matching verification report.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (claimed solved; not a target under the status policy); key difficulty=refereeing only;
   suggested angle=none. An independent human write-up of the one-page argument would settle the status. Natural follow-ups are torsion-free or one-ended counterexamples.
+- 2026-12-22 (02:12 PT): **SOLVED (preprint).** A. Ferudun, "A Cayley graph with chromatic number three and no invariant random three-coloring", version 1.0 (12 October 2026; the only version; unrefereed; automated assistance disclosed by the author), DOI 10.5281/zenodo.23309994, Theorem 1. The answer is no. Complete proof read line by line, independently, by two readers of this project, no gap (`targets/invariant-colouring-gap/audit_hostile_A.md`, Section 5; `catalog/recheck/deep_check_N194_B.md`). The example answers the printed question completely (all Cayley graphs, torsion not excluded, chromatic number of the graph, invariance under Γ). An answer on MathOverflow (question 483588, 19 November 2026) refers to it; no objection found. The stronger result of this project (21 December 2026; `targets/invariant-colouring-gap/AUDIT.md`: on F₂ the pairs (χ, χ_inv) are exactly (2,2) and all (k,K) with 3 ≤ k ≤ K) stays on the sheet N194.
 
 ### P061-Q3: Borel/measurable König theorem for 3-regular bipartite graphs
 - Statement: Must every 3-regular bipartite Borel graph (vertex classes [0,1] and [2,3]) have a Borel perfect matching, or a perfect matching that is measurable modulo null sets for an invariant measure?

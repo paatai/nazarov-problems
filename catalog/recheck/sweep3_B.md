@@ -4,12 +4,13 @@ Curated by Paata Ivanisvili
 
 Problems: N080 N081 N083 N107 N120 N123 N124 N128 N135 N136 N137 N140 N143 N144 N145 N146 N147 N148 N150 N151 N152 N155 N157 N163 N166 N167. All are counted as solved here. Question for each: was somebody earlier, or is there a stronger result?
 
-FIRST VERSION, 22 December 2026, 02:00 PT. The second pass over Zenodo (Section 5) is still running for N146–N148, N150–N152, N155, N157, N163, N166, N167.
+FINAL VERSION, 22 December 2026, @@TIME@@ PT.
 
-**Result so far.**
+**Result.**
 - No earlier proof and no stronger result for 25 of the 26 problems.
-- **N107**: two things change. (a) The scalar periodic case I^mK = cK is now stated and proved in version 2 of a preprint that we cite in version 1 (Section 1.1). (b) A manuscript whose title could mean the full answer is not accessible from this machine (Section 1.2). Both are later than our result of 7 December.
+- **N107**: two things change. (a) The scalar periodic case I^mK = cK is now stated and proved in version 2 of a preprint that we cite in version 1 (Section 1.1). (b) A manuscript whose title could mean the full answer is not accessible from this machine (Section 1.2). Both are later than our result of 7 December. The sheet and the paper are corrected after this report (log of N107).
 - **N166**: one optional line of related work (Section 1.3).
+- Outside this list: eight public notes of 16–18 December on the fifth Busemann–Petty problem (**N112**) deserve a line on that sheet (Section 4).
 
 ## 1. Hits that change something
 
@@ -25,7 +26,7 @@ FIRST VERSION, 22 December 2026, 02:00 PT. The second pass over Zenodo (Section 
 
 **What is not in it.** The twisted equation I^m K = TK with T ∈ GL(n) is not stated. It follows in one line: by (7.13) the functional is GL(n)-invariant for q = n, so it is constant along the orbit; then Theorem 1.2 and Theorem 7.10 apply. This is our proof with other references. Our results on the dynamics (Theorems B, C, D of `paper/intersection-twisted`) are not in it.
 
-**Completeness.** Complete human-readable text. I read the introduction, Section 7.3, (7.31), Section 8 and the proof of Theorem 1.1, not the other 50 pages. For N107 only Theorem 1.2 is needed together with the refereed-literature input that we use already.
+**Completeness.** Complete human-readable text. For this report I read the introduction, Section 7.2 with Proposition 7.3, (7.31), Section 8 and the proof of Theorem 1.1. For N107 only Theorem 1.2 matters, together with the theorem of Milman, Shabelman and Yehudayoff (Invent. Math. 241 (2025), 509–558) that we also use.
 
 **Our dates.** Answer recorded on 7 December, 12:28 PT; paper final on 7 December, 14:06 PT. So ours is eight days earlier than version 2, and version 1 is already credited.
 
@@ -40,11 +41,11 @@ FIRST VERSION, 22 December 2026, 02:00 PT. The second pass over Zenodo (Section 
 
 **Reference.** Chuang Zhong, Yaping Mao, *Finite returns of the intersection body operator*, DOI 10.13140/RG.2.2.27801.25443, registered 13 December 2026, 15:05 UTC. Preprint, not refereed.
 
-**What is known.** Only the title and the names; the registration has no abstract. The site that hosts it refuses requests from this network. No copy on arXiv, HAL, in the DOI registries or in the web search.
+**What is known.** Only the title and the names; the registration has no abstract. The site that hosts it refuses requests from this network. No copy on arXiv, HAL, in the DOI registries or in the web search; the search engine has only the title, too.
 
 **Assessment.** By its title it may treat I^mK = cK or the full question. It was registered six days after our result, so our priority is not touched, but "new as far as we can tell" should be checked against it.
 
-**Recommended action.** Somebody with access should read it. If it contains the twisted case, one more credit line.
+**Recommended action.** One sentence on the sheet: the title suggests the periodic case; the text was not available to us.
 
 ### 1.3 N166 (and N167): Cesàro means for inner symbols
 
@@ -69,14 +70,68 @@ FIRST VERSION, 22 December 2026, 02:00 PT. The second pass over Zenodo (Section 
 - **N135–N137.** Kolomoitsev–Liflyand, arXiv:2004.12236; Liflyand–Podkorytov 2026 (hyperbolic crosses): other sets.
 - **N140.** Krachun–Balitskiy on the affine plank conjecture (server hexagonmath.org, 2612.01526v2); U. Erol, Zenodo 25323539 (17 December 2026) on multiple plank coverings: other problems.
 - **N143–N145.** Rainer, arXiv:2606.08183 and arXiv:2610.21725 (known); Belotto da Silva–Kiro, arXiv:2610.40265 (known); Bhowmik–Pradhan, arXiv:2606.04524 and arXiv:2606.04530 (new): no estimates of the degree.
-- **N146–N148.** A. Uyar, Zenodo 25418342 (19 December 2026): a problem of Eremenko. Koehler–Wu, arXiv:2512.04371 (new): quantitative Denjoy–Carleman theorem and polynomial approximation; a possible reference for N148.
-- **N150, N151.** L. Wei, arXiv:2611.35593; Poltoratski, arXiv:2608.28801; Bergman, arXiv:2512.07271 and arXiv:2509.21229; Lissy, arXiv:2502.04859 (known). Zhao–Wei–Duan, arXiv:2608.15126 (new): not the question.
+- **N146–N148.** A. Uyar, Zenodo 25418342 (19 December 2026): a problem of Eremenko. Koehler–Wu, arXiv:2512.04371 (new): quantitative Denjoy–Carleman theorem and density of polynomials under Carleman's condition; another statement, a possible reference for N148.
+- **N150, N151.** L. Wei, arXiv:2611.35593; Poltoratski, arXiv:2608.28801; Bergman, arXiv:2512.07271 and arXiv:2509.21229; Lissy, arXiv:2502.04859 (known). New: Zhao–Wei–Duan, arXiv:2608.15126, and *Universal completeness of exponentials*, arXiv:2609.20805 (17 September 2026): not the question.
 - **N152.** None.
-- **N155.** Colbrook–Drysdale, arXiv:2610.31546; Gorbachev, arXiv:2607.02669; Ortega-Cerdà–Radchenko–Seip, arXiv:2612.21879 (known). New: H. Wu, Zenodo 24280406, and two public code repositories with certified digits of the Bernstein constant (August and December 2026): numerical values only, no conformal map.
-- **N157.** The two preprints of Lai (known); D. Goel, Zenodo 25344862 (known). New: Z. Xu, Zenodo 23437592 (endpoint, special symbols); D. Goel, Zenodo 25444070 (20 December 2026: reverse square function estimates for cones); 10.83295/ty8r-9mmj (local smoothing, d = 3) and 10.83295/gxu2-2ny8 (Bochner–Riesz, d = 3), both 6 October 2026; F. Temur, 10.13140/RG.2.2.16577.31844 (8 October 2026). None has the characterization for all radial multipliers.
-- **N163.** Cassese–Ramos, arXiv:2503.15733; Lysen, arXiv:2509.17600; Bondarenko–Seip, arXiv:2608.13468 (known). New: S. Vaseghi, Zenodo 24399573; Szehr, arXiv:2509.14953; Kayaalp–Szehr, arXiv:2603.16242; a survey, 10.4171/9ecm/40 (14 October 2026).
+- **N155.** Colbrook–Drysdale, arXiv:2610.31546; Gorbachev, arXiv:2607.02669; Ortega-Cerdà–Radchenko–Seip, arXiv:2612.21879 (known). New: H. Wu, Zenodo 24280406; H. Yang, Zenodo 22106774 (26 August 2026: ten certified digits of the Bernstein constant): numerical values only, no conformal map.
+- **N157.** The two preprints of Lai (known); D. Goel, Zenodo 25344862 (known). New: Z. Xu, Zenodo 23437592 (endpoint, special symbols); D. Goel, Zenodo 25444070 (20 December 2026: reverse square function estimates for cones); X. Chen, Zenodo 23965051 (4 November 2026: critical local smoothing for convex homogeneous phases); J. Chen, Zenodo 25443721, 25443676, 25443652 (20 December 2026: Bochner–Riesz means and half-waves); 10.83295/ty8r-9mmj (local smoothing, d = 3) and 10.83295/gxu2-2ny8 (Bochner–Riesz, d = 3), both dated 6 October 2026, DOI registered 31 October; F. Temur, 10.13140/RG.2.2.16577.31844 (8 October 2026). None has the characterization for all radial multipliers.
+- **N163.** Cassese–Ramos, arXiv:2503.15733; Lysen, arXiv:2509.17600; Bondarenko–Seip, arXiv:2608.13468 (known). New: S. Vaseghi, Zenodo 24399573; Szehr, arXiv:2509.14953; Kayaalp–Szehr, arXiv:2603.16242; a discrete Hardy uncertainty principle, arXiv:2605.03679; J. Martin, Zenodo 23238745 (8 October 2026: spaces of crystalline measures); D. Radchenko, *Fourier uniqueness pairs and interpolation formulas*, European Congress of Mathematics 2026, 975–990 (survey; mentions the theorem of Kulikov–Nazarov–Sodin, nothing on convergence in the Schwartz space).
 - **N166, N167.** Abi-Khuzam, arXiv:1909.06634 (known). New: Rada, 10.1007/s12215-026-01523-6; Manhas–Zhao, 10.1007/s40840-025-02026-w; Lin–Lu–Zu, arXiv:2607.04102; Bellavita–Stylogiannis, arXiv:2409.10014; Lorenzo, arXiv:2611.27387; Charpentier–Zarouf, arXiv:2611.17392: other operators, other spaces, or no statement about the diagonals.
 
 ## 3. Table
 
-To be completed in the final version.
+Columns: number of queries on Zenodo (Z), on all DataCite repositories (D), HAL (H), arXiv (A), Crossref posted content (C), web search (W); number of Zenodo records of 2025–2026 that match the key words of the problem and were looked through (R); number of papers citing the source or the closest later papers (Cit). Problems that share a row share the queries.
+
+| Problem | Z / D / H / A / C / W | R | Cit | Result |
+|---|---|---|---|---|
+| N080 | 5 / 7 / 3 / 5 / 2 / 1 | 105 | 32 | no hit |
+| N081 | 6 / 8 / 3 / 5 / 2 / 1 | 68 | 63 | no hit |
+| N083 | as N081 | 68 | 63 | no hit |
+| N107 | 5 / 7 / 2 / 4 / 2 / 3 | 95 | 17 | Sections 1.1 and 1.2 |
+| N120 | 5 / 7 / 2 / 4 / 2 / 1 | 47 | 6 | no hit |
+| N123 | 6 / 9 / 3 / 6 / 3 / 1 | 128 | 27 | no hit |
+| N124 | as N123, one more web search | 128 | 27 | no hit |
+| N128 | 6 / 8 / 2 / 5 / 2 / 1 | 220 | 1 | no hit |
+| N135 | 6 / 8 / 3 / 7 / 3 / 2 | 182 | – | no hit |
+| N136 | as N135 | 182 | – | no hit |
+| N137 | as N135 | 182 | – | no hit |
+| N140 | 5 / 7 / 2 / 5 / 2 / 1 | 483 | – | no hit |
+| N143 | 5 / 9 / 3 / 6 / 2 / 1 | 38 | 40 | no hit |
+| N144 | as N143 | 38 | 40 | no hit |
+| N145 | as N143 | 38 | 40 | no hit |
+| N146 | 7 / 10 / 3 / 7 / 3 / 1 | 887 | 7 | no hit |
+| N147 | as N146 | 887 | 7 | no hit |
+| N148 | as N146, another web search | 887 | 7 | no hit |
+| N150 | 6 / 8 / 2 / 6 / 2 / 1 | 208 | 42 | no hit |
+| N151 | as N150 | 208 | 42 | no hit |
+| N152 | 4 / 7 / 2 / 5 / 2 / 1 | 389 | 6 | no hit |
+| N155 | 5 / 7 / 3 / 5 / 2 / 1 | 69 | 10 | no hit |
+| N157 | 5 / 7 / 2 / 4 / 2 / 1 | 404 | 71 | no hit |
+| N163 | 6 / 8 / 3 / 5 / 2 / 2 | 129 | 29 | no hit |
+| N166 | 7 / 9 / 2 / 6 / 3 / 2 | 488 | 34 | Section 1.3 (optional) |
+| N167 | as N166 | 488 | 34 | no hit |
+
+**For every problem also:** one to four patterns on titles and abstracts of these complete lists: the server hexagonmath.org (6,064 texts, September–December 2026); DOI prefix 10.83295 (734 texts); arXiv postings of 1 November – 21 December 2026 in math.CA, CV, FA, MG, SP (2,662); the 10,342 Zenodo records of one author, most of them removed later; @@AUTHORS@@ Shared by all problems: 20 queries on Crossref posted content, 16 on OSF, 18 on figshare, 18 on public code repositories, 52 title words in the DOI prefix 10.13140 (373 titles).
+
+**Not in any earlier sweep:** N107, N120, N124, N135, N136, N137, N152, N163, N166, N167. For these the older literature was covered by the citing papers and the web search as well.
+
+## 4. Seen on the way, for other problems
+
+- **N112 (fifth Busemann–Petty problem).** The public code repository `Destopirow/open-math-notes` (section "Convex geometry and intersection bodies") has eight notes of 16–18 December 2026. Unrefereed, automated assistance disclosed, with written proofs. I read the first one in full and found no error; of the others only the statements.
+  - `busemann-petty-fifth-four-dimensional-rotational` (16 December, 14:52 UTC): in ℝ⁴ a strictly convex C² body of revolution that solves the equation is an ellipsoid. We have this without smoothness since 10 December, 15:34 UTC. So it is an independent proof of a special case, six days later.
+  - `busemann-petty-fifth-polar-regularity`, `…-dimension-three-regularity` (16 December, 20:01 and 21:27 UTC): a solution with C^{1,1} radial function is smooth with positive curvatures, for every n ≥ 3. Not on our sheet.
+  - `…-brunn-local-patch`, `…-single-exceptional-equator`, `…-contact-orders` (16 December): local curvature conditions that imply C^{1,1}; a relation between the orders of contact at pole and equator.
+  - `…-split-gauge` (17 December): if K = {g_A(x)^p + g_B(y)^p ≤ 1} with arbitrary origin-symmetric convex bodies A, B in orthogonal subspaces, then p = 2 and A, B are ellipsoids. Not contained in our result on O(p)×O(q)-invariant bodies.
+  - `bp5-complex-polarity-rigidity` (18 December): a solution whose section function is a finite sum of spherical harmonics is a ball.
+  - *Action:* one paragraph on sheet N112 after a check of the proofs.
+- **N109, N110.** Z. He, *What maximal section perimeters fail to determine*, Zenodo 24913750 (7 December 2026, record removed): bodies in ℝ³ other than balls whose maximal section perimeters are constant. The sheets ask for maximal section areas.
+- **N112.** F. de Melo, Zenodo 24842078 (5 December 2026): L² stability near the ball.
+- **N118.** L. Eriksson, Zenodo 25249203 (15 December 2026): inclusions between classes of k-intersection bodies; not the volume inequality.
+- **N188–N190**: 10.83295/svyc-4bc5, 10.83295/raq8-webh. **N108**: 10.83295/4kne-g5h3, 10.83295/gjst-u3bk. **N193**: 10.83295/zq3p-fmpe, 10.83295/uj5s-f2rq. **N159, N219**: 10.83295/ty8r-9mmj, 10.83295/gxu2-2ny8. Abstracts only.
+
+## 5. Limits
+
+- **Zenodo.** The first pass (22 December, 01:11–01:31) used the site itself. All its queries were repeated through DataCite, which also lists removed records; the lists in column R are complete for January 2025 – 22 December 2026 and contain nothing that changes the first result. For N163 a broader query (1,765 records, 800 read) gave nothing more.
+- **Citing papers** come from one citation index. It did not answer for the sources of N135–N137 and N140.
+- **The site behind the prefix 10.13140** refuses this network; only its registered titles were searched.
+- Searches read titles and abstracts. A text was opened only where Sections 1, 2 or 4 say so. A result under an unusual name could be missed.

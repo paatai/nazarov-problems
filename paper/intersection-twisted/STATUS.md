@@ -1,5 +1,16 @@
 # Status — paper/intersection-twisted
 
+## Version 1.1 (2026-12-22 02:13 PT; credit to the second version of a cited preprint)
+
+**Version 1.1 (credit and dates in §1.3, two bibliography entries, standard acknowledgment sentence).** The scalar case T = c·Id of Theorem A is stated and
+proved in the second version of arXiv:2611.23812 (Lin and Tang, 15 December 2026, unrefereed), Theorem 1.1 with (7.31); the paper now says so. New in the
+paper, as far as we can tell: the twisted case, Propositions 4.1 and 4.3 with Corollary 4.4, Theorems B, C, D and Lemma 6.5. Dates: version 1 of the
+preprint 18 November 2026 (credited before), this paper 7 December 2026, version 2 of the preprint 15 December 2026. No theorem, proof or number changed.
+Exact old and new text: `REVISIONS.md`, section "Version 1.1". `main.tex` md5 `cac2251558806bc37739ba106adf9ba0`, `main.pdf` md5 `94e48963bca1c252e3a840bc3dfcb2c9`, 17 pages; clean log.
+The paper stays FINAL.
+
+## Record of version 1
+
 - Target: intersection-twisted (P068-Q1 / P076-Q1; problem N107). The question is whether the intersection body operator I has
   fixed or periodic points other than the class of the Euclidean ball in the space 𝕊_d of origin-symmetric star bodies modulo
   GL(d), d ≥ 3. It is from Fish, Nazarov, Ryabogin and Zvavitch, *The unit ball is an attractor of the intersection body
@@ -15,7 +26,8 @@
   - Theorem A is a short consequence of known results:
     - The monotonicity of β(K) = |IK|/|K|^{n−1} (Lemma 3.1) is known in substance: Wei–Wang–Lu 2015, Thm 4.2 at i = 0 once its
       indices are corrected, and Lin 2026, inequality (7.3).
-    - The scalar case T = c·Id follows at once from Lin 2026 Thm 1.2 together with MSY.
+    - The scalar case T = c·Id follows at once from Lin 2026 Thm 1.2 together with MSY. It is stated and proved in version 2 of that
+      preprint (Lin and Tang, 15 December 2026), Theorem 1.1 with (7.31).
     - We found no statement of Theorem A itself; Spektor (2026) calls the scalar case m ≥ 3 open.
   - New as far as we can tell: Propositions 4.1 and 4.3 and Corollary 4.4 (twists), Theorems B, C and D (dynamics), and
     Lemma 6.5 (smoothing).
@@ -117,7 +129,7 @@ Numbering is as in the compiled paper. "Verified" refers to `AUDIT.md`: the host
    P = diag(a, a, c). The admissible set is convex in P and invariant under the rotations about the x_3-axis.
 
 ## References
-Nineteen items.
+Twenty items (nineteen in version 1; [LT26] is new in version 1.1).
 - Checked against sources kept outside the repository (arXiv text in /tmp), or against `data/` in the repository:
   - [FNRZ11] (`data/pdf/P076.txt`, published text):
     - the quote and the abstract;
@@ -131,7 +143,8 @@ Nineteen items.
     - §1: Busemann's theorem cited as [Gardner, Thm 8.1.10], and Busemann's intersection inequality cited as
       [Gardner, Cor. 9.4.5], with its equality case for star bodies (Petty);
     - the bibliography entries for [Bus49], [Bus53], [Gar06], [Gro96] and [Lut88].
-  - [Lin26] (arXiv:2611.23812): (1.6) (I_{n−1} is a multiple of I²), (1.12) (the functional E_m), Theorem 1.2, Lemma 7.1 and
+  - [LT26] (arXiv:2611.23812v2): Theorems 1.1 and 1.2, (7.13), (7.31), Lemma 8.1 (checked for version 1.1).
+  - [Lin26] (arXiv:2611.23812v1): (1.6) (I_{n−1} is a multiple of I²), (1.12) (the functional E_m), Theorem 1.2, Lemma 7.1 and
     inequality (7.3) in its proof. At m = n − 1, E_{n−1} is a constant multiple of β^{1/n}.
   - [Spe26] (arXiv:2607.09412): the two quotations, from §1.3 and §6.2.
   - [WWL15] (text of the published article): Theorem 4.2 with (4.3)–(4.5), the definition (2.8), the dual Minkowski inequality

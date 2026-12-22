@@ -123,7 +123,9 @@ The question: "to show that for α ≤ 2 and for δ > 0 there exists the limit �
 | real zeros of stationary Gaussian processes | exponential concentration, no principle | Basu–Dembo–Feldheim–Zeitouni 2020 |
 Results at speed "area squared" (Zeitouni–Zelditch; Butez; Ghosh–Nishry; Dinh–Ghosh–Wu) concern α = 2 and do not touch this scale.
 
-*Closed formula for the pressure:* none found. For the winding of a smooth Gaussian process Le Doussal, Etzioni and Horovitz remark that the exponential moments with non-integer argument "are not simple functions"; only their numerics exist. The zeros of F are not determinantal, so the product formula behind the Ginibre and Hardy–Szegő cases is not available.
+*Closed formula for the pressure:* none found. For the winding angle φ_t of a smooth Gaussian process Le Doussal, Etzioni and Horovitz write that the averages ⟨e^{in(φ_t−φ_{t′})}⟩ with non-integer n "are not simple functions, but rather unknown and more complicated functionals" of the covariance; they study them numerically. The zeros of F are not determinantal, so the product formula behind the Ginibre and Hardy–Szegő cases is not available.
+
+*Predicted before:* the formula of Theorem 2 with both asymptotics is stated as a heuristic in the project's paper `jlm-constants` (Section "The case α = 1").
 
 **Verdict: Theorems 1–3 (and S1) are new as far as I can tell; the splitting device and the iteration over scales are Tsirelson's.**
 
@@ -197,7 +199,7 @@ New reference: `\bibitem{Tsi08} B. Tsirelson, Moderate deviations for random fie
 ## 11. Sentences that become outdated (not changed)
 
 - `problems/N076-…/problem.tex`: head ("except α = 1", "Open: α = 1"), the item "α = 1" of Section 2 ("no explicit value … has been conjectured" stays true), the row α = 1 of the table, the paragraph "Still open".
-- `paper/jlm-constants/main.tex`: line 117 ("The cases α = 1 and α > 1 remain open") and line 569 (α = 1 remains open), see also `targets/jlm-constants-2/AUDIT.md`.
+- `paper/jlm-constants/main.tex` (version 1.1, md5 7131acadc779e19bd5352fe584b6601a), Section "The case α = 1": line 569 ("remains open") and, after the display, "Heuristically, if the increments along disjoint long arcs were independent, one would get … we do not know whether Φ exists". The heuristic formula there is exactly Theorem 2 (Φ(θ) = p_1(2πθ)), and both asymptotics are predicted; now it is a theorem. Line 584 ("for every α ∈ [½,2] except α = 1"). Line 117 (reference to that section) stays correct.
 - `targets/jlm-constants-2/AUDIT.md`, sections "Status word" and "Open".
 
 ## 12. Files

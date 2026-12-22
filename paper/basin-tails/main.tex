@@ -39,6 +39,7 @@
 
 \title[Tails of the number of neighbouring basins]{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60F10}
 \keywords{Gaussian entire function, gradient flow, basins, neighbours, overcrowding, large deviations}
@@ -48,7 +49,7 @@ Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, S
 \[
 c\sqrt N(\log N)^{3/2}-\log C\ \le\ -\log\P\{N_z\ge N\}\ \le\ \tfrac12N^2\log N+4N^2\qquad(N\ge100).
 \]
-The lower bound for the probability comes from a robust flower: if $f$ is close enough to a multiple of $z(z^N-2^{-N})$, then $N$ saddles join the zero near the origin to $N$ zeros near the circle of radius $\frac12$, and forcing $f$ into such a neighbourhood costs about as much as placing $N+1$ zeros in a disc of radius $\frac12$. The upper bound for the probability combines the area of the basins with the long gradient curve theorem of Nazarov, Sodin and Volberg. The order of decay remains open, and we discuss which estimates would narrow the gap.
+The lower bound for the probability comes from a robust flower: if $f$ is close enough to a multiple of $z(z^N-2^{-N})$, then $N$ saddles join the zero near the origin to $N$ zeros near the circle of radius $\frac12$, and forcing $f$ into such a neighbourhood costs about as much as placing $N+1$ zeros in a disc of radius $\frac12$. The upper bound for the probability combines the area of the basins with the long gradient curve theorem of Nazarov, Sodin and Volberg. The order of decay remains open, and we discuss which estimates would narrow the gap. The upper bound for the probability has been improved since, to $Ce^{-cN}$ (see the note in Section~\ref{sec:gap}).
 \end{abstract}
 
 \maketitle
@@ -110,7 +111,7 @@ The order of decay asked for in Question~12.4 therefore lies between
 \[
 \exp\bigl(-\tfrac12N^2\log N\,(1+o(1))\bigr)\qquad\text{and}\qquad\exp\bigl(-c\sqrt N(\log N)^{3/2}\bigr).
 \]
-Determining it remains open; see Section~\ref{sec:gap}.
+Determining it remains open; see Section~\ref{sec:gap}. (Note added in version~1.1, December 2026: Theorem~2 has been improved since, to $\P(N_0\ge N)\le Ce^{-cN}$; see the note in Section~\ref{sec:gap}.)
 
 The constant $63009$ in (b) is what (a) at $N=100$ gives through the monotonicity of $N\mapsto\P(N_0\ge N)$; it is not optimised. By \cite[Proposition~6.3]{Iva}, $N_0$ has the law of the number of neighbours of the basin of a typical zero (the Palm law of the zero process), so Theorems~1 and~2 can be read either way.
 
@@ -512,6 +513,8 @@ saddles joining $o$ to $b_k$ & $30/30$ & $60/60$ & $100/100$ & $100/100$ & $100/
 
 By \eqref{eq:gap}, $\gamma(N)$ lies between $c\sqrt N(\log N)^{3/2}-\log C$ and $\frac12N^2\log N+4N^2$. Its order, which is what Question~12.4 asks for, remains open. We record what we can say. Nothing in this section is used elsewhere, and the statements labelled heuristic are not proved.
 
+\emph{Note added in version~1.1 (December 2026).} Theorem~2 has been improved since: there are absolute constants $C,c>0$ such that $\P(N_0\ge N)\le Ce^{-cN}$ for all $N\ge1$ \cite{N066}. So $cN-\log C\le\gamma(N)\le\frac12N^2\log N+4N^2$ for $N\ge100$. The order of $\gamma(N)$, and even the power of $N$ in it, is still unknown. The proof uses neither (M1) nor (M2) below. It shows that, except with probability at most $Ce^{-cm}$, the following holds: every compact connected set that meets $[0,1]^2$ and has a point to which each of its points is joined by at most two gradient curves meets fewer than $m$ of the unit squares whose vertices have integer coordinates. This gives (M2) with $\alpha=1$, because almost surely every point of $\overline{B(a_0)}$ is joined to $a_0$ by at most two gradient curves. The rest of this section is the text of version~1, up to one reference to this note.
+
 \subsection{The limits of the area argument}
 Lemma~\ref{lem:area} uses only that the $N_0+1$ basins are disjoint, have area $\pi$ and touch $B(a_0)$. A set of area $\pi$ and diameter $\rho$ can come within distance $1$ of about $\rho^2$ unit cells, for instance as a thin tentacle that winds through a disc of radius $\rho$. So area and diameter alone cannot exclude $N$ neighbours of a basin of diameter about $\sqrt N$, and Theorem~2 is the best that this argument gives. Moreover, by Remark~\ref{rem:upper}(ii), long basins also occur in the flower, whose probability is $\exp(-\frac12N^2\log N(1+o(1)))$ (Remark~\ref{rem:kri}). So in the only mechanism we know, it is not the diameter of the basins that makes a large $N_0$ expensive.
 
@@ -519,7 +522,7 @@ Lemma~\ref{lem:area} uses only that the $N_0+1$ basins are disjoint, have area $
 Let $f\in\cP_0$ be such that $0$ lies in a basin and $N_0\ge N$. By Lemma~\ref{lem:NS} there are $N$ distinct saddles $s_1,\dots,s_N$, each with one descending separatrix terminating at $a_0$ and the other at the sink of a neighbour; a saddle serves at most one neighbour, since it has only two descending separatrices. Without its starting point, a separatrix that terminates at $a_0$ lies in $B(a_0)$. If the $s_k$ have pairwise distances at least $1$, then the union of these $N$ separatrices and $a_0$ is a connected subset of $\overline{B(a_0)}$ of length at least $\frac12(N-1)$, because the discs $D(s_k,\frac12)$ are disjoint and at most one of them contains $a_0$. So either many of the saddles $s_k$ crowd into a few unit discs, or $B(a_0)$, a set of area $\pi$, contains a connected union of gradient curves of length of order $N$.
 
 \subsection{Two estimates that would help}
-This dichotomy suggests two estimates, neither of which we can prove.
+This dichotomy suggests two estimates, neither of which is proved in this paper; for (M2) see the note at the beginning of this section.
 \begin{itemize}
 \item[(M1)] \emph{Saddle overcrowding:} the probability that $U$ has at least $m$ saddles in a disc $D(w,1)$ is at most $C\exp(-cm^\kappa)$, for some $\kappa>0$. Saddles are zeros of the non-holomorphic function $f'-\bar zf$, so Krishnapur's method \cite{Kri06}, which uses analyticity, does not apply directly. By analogy with the zeros one expects $\kappa=2$, up to logarithms. Haimi, Odelius and Romero \cite{HOR25} showed that the second factorial moment of the number of saddles in a disc of radius $\rho\in(0,1)$ is of order $\rho^7$, a strong local repulsion consistent with this analogy; this concerns pair correlations in small discs, not large deviations, and does not give (M1).
 \item[(M2)] \emph{A length version of the long gradient curve theorem:} the probability that $\overline{B(a_0)}$ contains $m$ points with pairwise distances at least $1$ is at most $C\exp(-cm^\alpha)$, for some $\alpha>\frac12$. The exponent $\alpha=\frac12$, up to logarithms, follows from \cite[Theorem~1.3]{NSV07}, since such a set of points has diameter of order at least $\sqrt m$. We have not checked whether the method of \cite[\S6]{NSV07}, or the deterministic length and area estimate of \cite[\S8.1]{NSV07}, gives $\alpha>\frac12$.
@@ -530,7 +533,7 @@ This dichotomy suggests two estimates, neither of which we can prove.
 To determine the order of $\gamma(N)$ one needs, besides an improvement of Theorem~2 along these lines, to decide whether configurations in which the sinks of the neighbours spread over a large region, such as a long basin decorated with many small neighbours, can be cheaper than the flower. By Remark~\ref{rem:kri}, only such configurations can beat the exponent $\frac12N^2\log N$, if the statement there holds. We looked at two candidates (heuristically). The long basins behind the lower bound of \cite[Theorem~1.3]{NSV07} (Section~9 there) have tentacles stacked side by side, each adjacent to only about two others. A thin valley of $B(a_0)$ running past a chain of $N$ zeros is constrained by $\Delta U=-2$: along a straight valley floor, where $U$ is convex in the transverse direction, $U$ is concave with second derivative at most $-2$ along the floor, so it drops at least quadratically with the length of the floor. We could not decide whether such configurations cost $\exp(-O(N\,\mathrm{polylog}\,N))$ or necessarily $\exp(-cN^2)$. We do not have a conjecture: both $\gamma(N)\asymp N^2\log N$, which would make the flower optimal, and $\gamma(N)=N^{1+o(1)}$ are consistent with everything proved here, and the Monte Carlo data of Section~\ref{sec:numerics} only weakly favour quadratic growth for small $N$.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{HKPV09}
 
@@ -545,6 +548,9 @@ Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of t
 
 \bibitem[Kri06]{Kri06}
 M. Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423, arXiv:math/0510588.
+
+\bibitem[N066]{N066}
+Curated by Paata Ivanisvili, \emph{Tails of the number $N_z$ of neighbouring basins}, problem sheet N066 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[NS10]{NS10}
 F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484.

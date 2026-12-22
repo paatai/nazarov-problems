@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sweep 3, letter C: repositories that the earlier searches did not cover (22 December 2026)
 
-FIRST VERSION, 02:05 PT. The repetition of the Zenodo queries through DataCite is still running; the final version follows.
+FIRST VERSION, 02:15 PT. One local list (Zenodo, September to November) is still being completed.
 
 Problems: N170 N171 N174 N178 N179 N180 N181 N182 N185 N187 N188 N194 N196 N204 N205 N209 N211 N216 N217 N218 N227 N228 N229 N231 N237. All of them are counted as solved by this project. The question of this sweep: was somebody earlier, or is there a stronger result?
 
@@ -59,7 +59,8 @@ All times are UTC unless marked PT (Pacific time).
 - **N216.** Z. He, *Critical power tails of the continuum directed polymer in weak disorder*, DOI 10.5281/zenodo.25031968 (10 December 2026, removed): the upper tail of the partition function in the continuum model, that is, the tail which for the lattice is known from Junk and Lacoin (2025). Nothing on P(Φ > u). Not on file. S. Junk, H. Lacoin, arXiv:2612.34815 (21 December 2026): behaviour near the critical temperature; on file for N214.
 - **N217, N218.** C. Gan, arXiv:2609.03856 (3 September 2026): worst initial profiles. The paper states that it does not address the comparison for a common initial profile, which is N217. On file. J. Zuo, arXiv:2605.08783, and Z. He, DOI 10.5281/zenodo.25038539: averaging over edges with random initial data; on file. N. Gupta, arXiv:2609.21215: mixing time of repeated averages, another question.
 - **N228.** C. Rada, *On the geometry of inner projections and their Toeplitzness*, Rend. Circ. Mat. Palermo (2) 76 (22 October 2026), DOI 10.1007/s12215-026-01523-6. The project had noted that the text was not accessible. The abstract on the journal page settles the matter: it treats Beurling projections and words in isometries of the Cuntz algebra, not composition operators. No recent text on the coefficients of powers of a self-map of the disc.
-- **N229, N231.** Nothing close.
+- **N229.** T. Correia, *A counterexample to Parseval's integral identity for Laplace transforms on the open right half-plane*, DOI 10.5281/zenodo.24794723 (registered 4 December 2026, two days before our record). The title is close, the question is not: for two explicit functions f, φ with Laplace transforms F, Φ the integrals ∫fΦ and ∫φF converge absolutely and differ by 1. This is a failure of Fubini's theorem. It says nothing about integrable functions with disjoint spectra. Not on file; no action.
+- **N231.** Nothing close.
 - **N237.** Y. Chen, Z. Ji, X. Wang, arXiv:2612.23352, and Z. Sun, Hexagon 2612.02087v1 (both 14 December 2026), not on file: Stein's rough maximal operator is not of weak type (1,1) in dimension n ≥ 2. There a single function is averaged with a rough angular kernel; N237 has different functions f_k on the line with different dilations, and was settled here on 6 December. A parallel that may deserve a remark: there the weak-type constant is comparable to 1 plus the entropy of the weights (Sun), here the best constant for K functions is of the order log K.
 
 ## 3. Queries and results, problem by problem
@@ -86,22 +87,23 @@ Number of different queries per source. DC = DataCite (Zenodo, figshare and othe
 | N209 | 5 | 4 | 0 | 0 | 1 | 2 | 0 | no hit |
 | N211 | 7 | 5 | 1 | 2 | 2 | 3 | 1 | no hit |
 | N216 | 6 | 5 | 2 | 2 | 2 | 3 | 1 | no hit |
-| N217 | 4 | 6 | 1 | 1 | 2 | 6 | 2 | no hit; Gan (arXiv:2609.03856) says that the question is not addressed there |
-| N218 | 4 | 3 | 0 | 0 | 1 | 0 | 1 | no hit beyond Gan–Peres–Zuo, which is on the sheet |
-| N227 | 4 | 6 | 2 | 2 | 2 | 4 | 1 | no hit beyond Z. Wang, which is on the sheet (priority already given) |
-| N228 | 4 | 5 | 2 | 2 | 2 | 5 | 1 | no hit |
-| N229 | 3 | 4 | 1 | 1 | 2 | 2 | 0 | no hit |
-| N231 | 3 | 5 | 2 | 1 | 1 | 1 | 0 | no hit |
-| N237 | 4 | 5 | 1 | 1 | 2 | 3 | 0 | no hit |
-| **total** | 147 | 120 | 30 | 27 | 45 | 79 | 26 | |
+| N217 | 8 | 6 | 1 | 1 | 2 | 6 | 2 | no hit; Gan (arXiv:2609.03856) says that the question is not addressed there |
+| N218 | 6 | 3 | 0 | 0 | 1 | 0 | 1 | no hit beyond Gan–Peres–Zuo, which is on the sheet |
+| N227 | 7 | 6 | 2 | 2 | 2 | 4 | 1 | no hit beyond Z. Wang, which is on the sheet (priority already given) |
+| N228 | 8 | 5 | 2 | 2 | 2 | 5 | 1 | no hit |
+| N229 | 5 | 4 | 1 | 1 | 2 | 2 | 0 | no hit |
+| N231 | 5 | 5 | 2 | 1 | 1 | 1 | 0 | no hit |
+| N237 | 6 | 5 | 1 | 1 | 2 | 3 | 0 | no hit |
+| **total** | 166 | 120 | 30 | 27 | 45 | 79 | 26 | |
 
-In addition four complete lists were searched locally with the key words of every problem (Section 4).
+In addition five complete lists were searched locally with the key words of every problem (Section 4).
 
 ## 4. How the search was done, and its limits
 
-- **Zenodo.** Every query was run through the DOI registry DataCite, restricted to Zenodo and without a date limit. The registry also keeps the metadata of removed records. This repetition is still running.
+- **Zenodo.** Every query was run through the DOI registry DataCite, restricted to Zenodo and without a date limit. The registry also keeps the metadata of removed records. All 72 queries were answered; 25 of them gave no record at all. The only relevant records which Zenodo's own search (used at first, until 01:34 PT) had not shown are removed ones of Z. He.
 - **The removed deposit of Z. He.** All 10,326 titles and abstracts were searched with the key words of all 25 problems. The texts themselves are not available. Relevant to this list: the records named in Sections 1.1 and 2.
-- **Complete lists searched locally:** arXiv, 14 categories of mathematics and mathematical physics, 1 September to 21 December 2026 (29,682 papers); Hexagon, from its first day, 1 September, to 22 December 2026 (7,813 papers); aiXiv, corpus file of 22 December 2026 (17,819 entries); Proofs and People, project index.
+- **Complete lists searched locally:** Zenodo through DataCite (running); arXiv, 14 categories of mathematics and mathematical physics, 1 September to 21 December 2026 (29,682 papers); Hexagon, from its first day, 1 September, to 22 December 2026 (7,813 papers); aiXiv, corpus file of 22 December 2026 (17,819 entries); Proofs and People, project index.
 - **Citing works** were taken from Semantic Scholar, because the daily limit of OpenAlex was used up. Its lists lag behind for papers of the last weeks: for example, the list for the source of N217 and N218 lacks Gan's paper.
-- **Not covered:** the full texts of repositories (only titles and abstracts were searched); texts without a DOI on personal pages, except as far as web and GitHub searches show them.
+- **Web search** (N170, N181, N185, N194, N205, N211, N228): nothing beyond the works named above.
+- **Not covered:** the full texts of repositories (only titles and abstracts were searched); texts without a DOI on personal pages, except as far as web searches and the search for GitHub repositories show them. The search inside GitHub files was not available (rate limit).
 - Test of the tools: the known record 10.5281/zenodo.25449018 is found.

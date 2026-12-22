@@ -3,12 +3,14 @@
 # All interior events (u_t=0, grad u_t=0) and boundary events (u_t=0, d_s u_t=0) with 0<t<1 are found by Newton's method.
 # N(u_t) (closed components in the open disc) is measured on a triangulated grid between consecutive events.
 # Every jump is compared with the rule of the lemma: extremum +-1; saddle with a loop inside the disc: +1 if (sign of the
-# sector bounded by the loop)*(critical value) goes from + to -, else -1; saddle without a loop: 0; boundary events: |j|<=1.
+# sector bounded by the loop)*(critical value) goes from + to -, else -1; saddle without a loop: 0; boundary event: 0 if the
+# touching arc lies outside or its component leaves the disc, otherwise +1 (ends joined) or -1 (closed component cut).
+# So every j is predicted, and N(u_1)-N(u_0)=sum of the predicted j is tested for every path.
 import sys, time
 import numpy as np
 from scipy.ndimage import label
 seed0, npaths = int(sys.argv[1]), int(sys.argv[2])
-R, h, NW = 10.0, 0.05, 40
+R, h, NW = 14.0, 0.05, 40
 g1 = np.arange(-R - h, R + 1.5 * h, h); X, Y = np.meshgrid(g1, g1); G = np.c_[X.ravel(), Y.ravel()]
 rad = np.hypot(X, Y); disc = rad < R; rim = disc & (rad >= R - 1.5 * h)
 S6 = np.array([[1, 1, 0], [1, 1, 1], [0, 1, 1]])
@@ -81,44 +83,53 @@ def loop_sign(ut, p, H):
             return int(np.sign(q))
     return 0
 
-tot = dict(ext=0, saddle_loop=0, saddle_free=0, bdry=0, bdry_nonzero=0, grouped=0, wrong=0, paths=0, sumcheck=0); t0 = time.time()
+def boundary_rule(ut, p, dc):
+    n = p / np.hypot(*p); T0 = np.array([-n[1], n[0]]); e = 1e-3
+    def circ(a): return R * np.array([[n[0] * np.cos(a) - n[1] * np.sin(a), n[1] * np.cos(a) + n[0] * np.sin(a)]])
+    sb = np.sign(ut(circ(e))[0][0] + ut(circ(-e))[0][0] - 2 * ut(circ(0.0))[0][0]); gam = (ut(p[None])[1] @ n)[0]
+    if sb * gam < 0: return 0
+    y = p[None].copy(); st = .025; f, g = ut(y); sg = np.sign(np.array([-g[0, 1], g[0, 0]]) @ T0)
+    for k in range(8000):
+        f, g = ut(y); T = sg * np.c_[-g[:, 1], g[:, 0]] / np.hypot(*g.T)[:, None]
+        f, g = ut(y + st / 2 * T); T = sg * np.c_[-g[:, 1], g[:, 0]] / np.hypot(*g.T)[:, None]
+        y = y + st * T; f, g = ut(y); y = y - (f / (g**2).sum(1))[:, None] * g
+        if k > 12 and np.hypot(*(y[0] - p)) < 1.2 * st: return int(np.sign(dc * sb))
+        if np.hypot(*y[0]) > R + 1e-4: return 0
+    return 0
+
+tot = dict(ext=0, saddle_loop=0, saddle_free=0, bdry_zero=0, bdry_nonzero=0, single=0, grouped=0, wrong=0, paths=0, sumcheck=0); t0 = time.time()
 for sd in range(seed0, seed0 + npaths):
     rng = np.random.default_rng(1000 + sd); u0, u1 = F(rng), F(rng)
     A = u0.ev(G, 0).reshape(X.shape); B = u1.ev(G, 0).reshape(X.shape)
     E = [(e[0], 'i', e[1:]) for e in interior_events(u0, u1)] + [(e[0], 'b', e[1:]) for e in boundary_events(u0, u1)]; E.sort(key=lambda e: e[0])
     # groups of events that the grid cannot separate in time (critical value change below eps between them)
-    eps = 0.004; times = [0.0]; groups = []
+    eps = 0.0025; times = [0.0]; groups = []
     def rate(e): return abs(u1.ev(e[2][None], 0)[0] - u0.ev(e[2][None], 0)[0])
     cur = []; last = 0.0
     for e in E:
-        w = eps / max(rate(e), 1e-9)
+        # a boundary event is visible on the grid only when the arc is further than the rim width from the circle
+        gr_ = (1 - e[0]) * u0.ev(e[2][None], 1)[1] + e[0] * u1.ev(e[2][None], 1)[1]
+        w = (eps if e[1] == 'i' else eps + 2.2 * h * np.hypot(*gr_[0])) / max(rate(e), 1e-9)
         if cur and e[0] - w > last: times.append((last + e[0] - w) / 2); groups.append(cur); cur = []
         elif not cur and e[0] - w <= 0: pass
         cur.append(e); last = max(last, e[0] + w)
     if cur: groups.append(cur)
-    times.append(1.0); Ns = [closed((1 - t) * A + t * B) for t in times]; pred_sum = 0; simple = True
+    times.append(1.0); Ns = [closed((1 - t) * A + t * B) for t in times]; total = 0
     for k, gr in enumerate(groups):
-        j = Ns[k + 1] - Ns[k]
-        if len(gr) > 1:
-            tot['grouped'] += len(gr); simple = False
-            if abs(j) > len(gr): tot['wrong'] += 1; print('  group jump too large', sd, j, len(gr))
-            continue
-        t, kind, p = gr[0]
-        if kind == 'b':
-            tot['bdry'] += 1; tot['bdry_nonzero'] += j != 0; pred_sum += j
-            if abs(j) > 1: tot['wrong'] += 1; print('  boundary jump', sd, j)
-            continue
-        a, b = u0.ev(p[None]), u1.ev(p[None]); H = ((1 - t) * a[2] + t * b[2])[0]; det = H[0] * H[2] - H[1]**2; dc = b[0][0] - a[0][0]
-        if det > 0:
-            pr = int(np.sign(-dc * (H[0] + H[2]))); tot['ext'] += 1            # minimum going down / maximum going up creates a curve
-        else:
+        j = Ns[k + 1] - Ns[k]; prs = []
+        for t, kind, p in gr:
+            a, b = u0.ev(p[None]), u1.ev(p[None]); H = ((1 - t) * a[2] + t * b[2])[0]; det = H[0] * H[2] - H[1]**2; dc = b[0][0] - a[0][0]
             ut = lambda y, t=t: tuple((1 - t) * q + t * r for q, r in zip(u0.ev(y, 1), u1.ev(y, 1)))
-            s = loop_sign(ut, p, H)
-            if s == 'opposite': print('  opposite branches', sd); tot['wrong'] += 1; continue
-            pr = 0 if s == 0 else int(-np.sign(s * dc)); tot['saddle_loop' if s else 'saddle_free'] += 1
-        pred_sum += pr
-        if pr != j: tot['wrong'] += 1; print(f'  mismatch seed {sd} t={t:.4f} p={p.round(3)} det={det:.3f} dc={dc:.3f} predicted {pr} measured {j}')
-    if simple: tot['sumcheck'] += (Ns[-1] - Ns[0] == pred_sum)
-    tot['paths'] += 1; tot['simple'] = tot.get('simple', 0) + simple
-    print(f'seed {sd}: {len(E)} events, N {Ns[0]} -> {Ns[-1]}; {time.time()-t0:.0f} s', flush=True)
+            if kind == 'b': pr = boundary_rule(ut, p, dc); key = 'bdry_nonzero' if pr else 'bdry_zero'
+            elif det > 0: pr = int(np.sign(-dc * (H[0] + H[2]))); key = 'ext'
+            else:
+                q = loop_sign(ut, p, H)
+                if q == 'opposite': print('  opposite branches', sd); tot['wrong'] += 1; q = 0
+                pr = 0 if q == 0 else int(-np.sign(q * dc)); key = 'saddle_loop' if q else 'saddle_free'
+            tot[key] = tot.get(key, 0) + 1; prs.append(pr)
+        total += sum(prs)
+        tot['single' if len(gr) == 1 else 'grouped'] = tot.get('single' if len(gr) == 1 else 'grouped', 0) + len(gr)
+        if sum(prs) != j: tot['wrong'] += 1; print(f'  mismatch seed {sd} near t={gr[0][0]:.4f} p={gr[0][2].round(3)} predicted {prs} measured {j}')
+    tot['paths'] += 1; tot['sumcheck'] += (Ns[-1] - Ns[0] == total); tot['absjump'] = tot.get('absjump', 0) + abs(Ns[-1] - Ns[0])
+    print(f'seed {sd}: {len(E)} events, N {Ns[0]} -> {Ns[-1]}, sum of predicted j {total}; {time.time()-t0:.0f} s', flush=True)
 print(tot)

@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # N194: second deep reading of the negative answer (preprint of 12 October 2026)
 
-Second reader. Reading: 22 December 2026, 02:04–02:12 PT. Sections 1–6 were written before the first report (`targets/invariant-colouring-gap/audit_hostile_A.md`) or any other file of that target was opened; I knew the sheet N194, which describes the example in a few lines.
+Second reader, 22 December 2026: started 02:04 PT, Sections 1–6 saved 02:08 PT, Sections 7–9 added 02:12 PT. Sections 1–6 were written before the first report (`targets/invariant-colouring-gap/audit_hostile_A.md`) or any other file of that target was opened; I knew the sheet N194, which describes the example in a few lines.
 
 **Verdict: VALID, no gap, no repair. The example answers the printed question of N194 completely (the answer is no). By the rules of this project N194 is SOLVED (preprint).**
 
 ## 1. Source
 
 A. Ferudun, *A Cayley graph with chromatic number three and no invariant random three-coloring*, preprint, version 1.0, 12 October 2026, 4 pages, DOI 10.5281/zenodo.23309994 (all versions: 10.5281/zenodo.23309993).
-Copy read: a file fetched on 21 December from the repository (md5 f53bf46781fddac603769ea3129ab3da, 74 318 bytes, PDF made on 12 October 2026, 05:09 UTC). The repository server was not contacted today. The PDF on the author's own page (`https://eulersolve.org/papers/amr-011-0031/`) was fetched today and is the same file byte by byte. I read all four pages, also as page images.
+Copy read: a file fetched on 21 December from the repository (md5 f53bf46781fddac603769ea3129ab3da, 74 318 bytes, PDF made on 12 October 2026, 05:09 UTC). The repository server was not contacted today. The PDF on the author's own page was fetched today and is the same file byte by byte. I read all four pages, also as page images.
 
 ## 2. The statement, verbatim
 
@@ -63,9 +63,34 @@ The question asks for all Cayley graphs; one counterexample answers it. The same
 
 - One version (1.0). Deposited and DOI registered on 12 October 2026, 05:30 UTC (11 October, 22:30 PT). DataCite lists no other version on 22 December 2026. The author's page has the same PDF, the LaTeX source and the program.
 - Single human author. The preprint says that it "was developed with AI assistance and self-audited", that it is unrefereed, and that no independent review or absolute priority is claimed: *automated assistance disclosed by the author*.
-- An answer on MathOverflow (question 483588; I. Agol, 19 November 2026) gives the preprint as the negative answer to the question. I found no objection, erratum or withdrawal, and no refereed version.
+- An answer on MathOverflow (question 483588 of 4 December 2024; I. Agol, 19 November 2026, accepted) gives the preprint as the negative answer to the question. I found no objection, erratum or withdrawal, and no refereed version.
 - No earlier or other negative answer was found (arXiv, a second preprint server, web, 22 December 2026). The preprint is ten weeks older than this project's own result on N194 (21 December 2026), which is stronger.
 
 ## 7. Comparison with the first report
 
-(to be added after opening it)
+Opened after Sections 1–6 were saved (02:08 PT): `targets/invariant-colouring-gap/audit_hostile_A.md` (another reader, 21 December 2026, 13:38–14:08 PT), Section 5, paragraph "The preprint [Fer]" and the credit table; and `AUDIT.md` of that target.
+
+- **No difference in the verdict or in the mathematics.** Both reports find the proof correct line by line, with the same two counts (at least 4 of 5, at most 1 of 4), the same check of rules (3) and (4) by whole cosets, and the same 4-colouring.
+- *Only in this report:* the checks of the generators, of connectedness and of regularity; the remark on edges that cancel a syllable; the comparison with the printed question; the comparison of the file with the author's copy; a program written for this reading; the search for objections.
+- *Only in the first report:* the preprint also answers Question 10.5 of Aldous and Lyons (Electron. J. Probab. 12 (2007)) in the negative for c = χ = 3. I agree: by Remark 6, or since a law that is invariant under Aut(X) is invariant under Γ. The planar case with c = 4, which they single out, is not touched.
+- A third reader (`blind_reconstruction_B.md` of the same target, 21 December) also checked χ = 3 < χ_inv for this example, with a count of colour classes instead of Lemma 2.
+
+## 8. Proposed text for the sheet
+
+> *Literature status:* SOLVED (preprint): the answer is no; Ferudun [Fer, Theorem 1], 12 October 2026, unrefereed, automated assistance disclosed by the author.
+>
+> *Theorem (Ferudun).* Let Γ = (⟨a | a⁵⟩ ∗ V) × ⟨t | t²⟩ with V = ⟨b,c | b², c², bc = cb⟩ and S = {a^{±1}, a^{±1}t, bt, ct, bct}. The 7-regular graph Cay(Γ,S) has chromatic number 3 but no Γ-invariant random proper 3-colouring; it has one with 4 colours.
+>
+> *Idea.* In a proper 3-colouring at least 4 of the 5 pairs {g, gt} in a left coset of ⟨a,t⟩ are monochromatic, and at most 1 of the 4 pairs in a left coset of ⟨b,c,t⟩. Invariance makes q = P(f(g) = f(gt)) independent of g, so 5q ≥ 4 and 4q ≤ 1, a contradiction.
+>
+> *Why this counts as solved.* Short elementary proof, read line by line by two readers of this project without finding a gap; no objection found (22 December 2026).
+
+[Fer] A. Ferudun, *A Cayley graph with chromatic number three and no invariant random three-coloring*, preprint, version 1.0 (12 October 2026), 4 pp., DOI 10.5281/zenodo.23309994 (all versions: 10.5281/zenodo.23309993).
+
+The sheet contains the complete proof (about 25 lines), because it is short.
+
+## 9. Record (prepared 22 December 2026)
+
+Changed: the sheet N194 (head, Section 2, credits in Section 3, bibliography; PDF rebuilt); one dated line in `catalog/openness/G_prob_comb.md`. For the index, the log and the progress file the entries were given to the coordinator. The project's own result (21 December; on the free group F₂ the pairs (χ, χ_inv) are exactly (2,2) and all (k,K), 3 ≤ k ≤ K) stays on the sheet as a stronger result; it no longer counts as the solution of N194.
+
+Papers of the project: `paper/invariant-colouring-gap/main.tex` (abstract, Sections 1.1 and 1.4) already gives the first negative answer to Ferudun and says that the proof was checked and is correct. Nothing there is outdated.
