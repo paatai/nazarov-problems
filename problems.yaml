@@ -2504,7 +2504,7 @@ problems:
   - specific relative entropy
   - overcrowding
   recorded: '2026-12-22 02:36 PT'
-  recorded_commit: 'fdaa124f'
+  recorded_commit: '1ed2f29a'
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
@@ -4456,7 +4456,7 @@ problems:
   - Jensen inequality in a sector
   - decreasing rearrangement
   recorded: '2026-12-09 19:30 PT'
-  recorded_commit: '9d973297'
+  recorded_commit: '1ed2f29a'
   paper: one-sided-morgan-distribution
 - id: N131
   slug: sharp-exponent-in-the-amrein-berthier-nazarov-in

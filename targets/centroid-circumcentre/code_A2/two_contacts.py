@@ -24,8 +24,8 @@ def C(m, a):
     """int_0^a cos^m t dt, |a| <= pi/2 (odd in a); a = PI2 means the exact end point."""
     if a is PI2:
         return W(m) / 2
-    x = a.sin()
-    return x * (x * x).hypgeom_2f1(arb(1) / 2, arb(1 - m) / 2, arb(3) / 2)
+    x, y = a.sin(), a.cos()                                               # all terms of the series are positive
+    return x * y ** (m + 1) * (x * x).hypgeom_2f1(arb(1), arb(m + 2) / 2, arb(3) / 2)
 
 
 def Xi(d, h):
@@ -36,7 +36,7 @@ def Xi(d, h):
 
 
 def enclose_h(d):
-    lo, hi = arb(d) / (d + 1) * arb("0.6"), arb(1) - arb(10) ** (-9)
+    lo, hi = 1 - arb("0.9") / d, arb(1) - arb(10) ** (-9)
     lo, hi = arb(lo.mid()), arb(hi.mid())
     assert Xi(d, lo) > 0 and Xi(d, hi) < 0
     for _ in range(110):
