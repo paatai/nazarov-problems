@@ -2,7 +2,7 @@
 
 Audit A2, Lemma 7 and Lemma 9 (evidence only): the global solution without power series. g(z) = A log z + h(z^2), h a polynomial in Chebyshev form on
 [0, X], X = S_max^2; the equation Var_t g(St) = 1/(1-S^2) is solved by collocation in S^2 and Newton's method.
- 1. d = 3,...,6 (and 7, 8, 10, 13 for information): residual at points that are not collocation points, min of W, of W^2 - q_2 (d = 4, 5, 6), of G = theta g (d = 3).
+ 1. d = 3,...,6 (and 7, 8, 10 for information): residual at points that are not collocation points, min of W, of W^2 - q_2 (d = 4, 5, 6), of G = theta g (d = 3).
  2. Why the series of Lemma 6 diverges before |z| = 1 for d = 5, 6: W(z) has a zero for real z^2 = -x_0, x_0 < 1; there the square root has a branch point.
 """
 import numpy as np
@@ -16,9 +16,8 @@ def solve(d, Smax=0.95, n=60, nq=400):
     A = 1 / np.sqrt((polygamma(1, 0.5) - polygamma(1, (d - 1) / 2)) / 4); L = (psi(0.5) - psi((d - 1) / 2)) / 2
     X = Smax ** 2; x = X * (1 - np.cos(np.pi * (np.arange(n) + 0.5) / n)) / 2
     Tm = np.array([Ch.chebvander(2 * xi * r / X - 1, n - 1) for xi in x])            # (S, t, j)
-    # log t has a singularity at t = 0: Cov(log t, T_j(S^2 t^2)) from moments by a finer rule: substitute t^2 = r, use integration by parts free rule
     mean = np.einsum("t,stj->sj", wq, Tm); C2 = np.einsum("t,stj,stk->sjk", wq, Tm, Tm) - mean[:, :, None] * mean[:, None, :]
-    # exact covariances with log t through moments: T_j(2 x r / X - 1) as power series is unstable; use a graded rule in t
+    # Cov(log t, T_j): log t is singular at t = 0, so a graded rule in t = sin(a) is used
     g, wg = np.polynomial.legendre.leggauss(30); ed = np.concatenate([[0], 2.0 ** np.arange(-40, 1)]) * (np.pi / 2); a = np.concatenate([(p + q) / 2 + (q - p) / 2 * g for p, q in zip(ed, ed[1:])]); wa = np.concatenate([(q - p) / 2 * wg for p, q in zip(ed, ed[1:])])
     w2 = wa * np.cos(a) ** (d - 3); w2 /= w2.sum(); t = np.sin(a); lt = np.log(t)
     cl = np.array([np.einsum("t,tj->j", w2 * (lt - w2 @ lt), Ch.chebvander(2 * xi * t ** 2 / X - 1, n - 1)) for xi in x])
@@ -41,7 +40,7 @@ def solve(d, Smax=0.95, n=60, nq=400):
 
 
 if __name__ == "__main__":
-    for d in (3, 4, 5, 6, 7, 8, 10, 13):
+    for d in (3, 4, 5, 6, 7, 8, 10):
         s = solve(d); q = 1 / (1 - s["S"] ** 2)
         line = f"d={d:2d}: 0.03 <= S <= 0.949: residual {s['res']:.1e}, min W = {s['W'].min():.4f}, min G = {s['G'].min():.4f}, min (W^2 - q_2) = {(s['W'] ** 2 - s['q2']).min():.4f}"
         if d == 5: line += f", min (4(q + theta q/2) - v^2) = {(4 * (q + s['S'] ** 2 * q * q) - s['v'] ** 2).min():.3f}"

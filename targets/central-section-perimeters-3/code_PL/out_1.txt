@@ -16,3 +16,6 @@ rho0 [1.11300,1.11400] L -1.6863 -1.6922 : smallest slack 0.0009 at R=1.1523 r*=
 rho0 [1.11400,1.11500] L -1.6922 -1.6982 : smallest slack 0.0012 at R=1.1529 r*=63.67 lam=1.17  evals 1234 ok
 rho0 [1.11500,1.11600] L -1.6982 -1.7042 : smallest slack 0.0026 at R=1.1535 r*=64.10 lam=3.24  evals 1234 ok
 rho0 [1.11600,1.11700] L -1.7042 -1.7101 : smallest slack 0.0020 at R=1.1541 r*=64.10 lam=0.92  evals 1230 ok
+rho0 [1.11700,1.11800] L -1.7101 -1.7161 : smallest slack 0.0052 at R=1.1359 r*=60.66 lam=3.37  evals 1230 ok
+rho0 [1.11800,1.11900] L -1.7161 -1.7220 : smallest slack 0.0038 at R=1.1367 r*=60.66 lam=3.24  evals 1230 ok
+rho0 [1.11900,1.12000] L -1.7220 -1.7280 : smallest slack 0.0004 at R=1.1375 r*=59.80 lam=3.24  evals 1236 ok
