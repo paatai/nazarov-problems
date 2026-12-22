@@ -5047,6 +5047,7 @@ problems:
   - real interpolation
   - Bellman function
   recorded: '2026-12-21 16:19 PT'
+  recorded_commit: '5eb5841b'
 - id: N206
   slug: sharp-l-poincar-constant-2-on-the-hamming-cube
   title: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
@@ -5103,6 +5104,7 @@ problems:
   - sum of squares
   - square functions
   recorded: '2026-12-21 16:19 PT'
+  recorded_commit: '5eb5841b'
 - id: N208
   slug: discrete-surface-measure-constant-p-is-1-1
   title: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
@@ -5280,6 +5282,7 @@ problems:
   - one force one solution
   - global solutions
   recorded: '2026-12-21 16:20 PT'
+  recorded_commit: '5eb5841b'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
