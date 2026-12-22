@@ -2197,6 +2197,7 @@ problems:
     locator: Thm 1; Remark 6
   papers:
   - basin-tails
+  - allocation-tails
   target: neighbour-tail-lower
   progress: partial
   result: partial
@@ -2235,6 +2236,7 @@ problems:
     locator: §3.1.2
   papers:
   - gef-basins
+  - allocation-tails
   target: maxima-tail-exponential
   progress: full
   result: solved

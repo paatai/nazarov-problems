@@ -1,0 +1,5 @@
+formula      largest error 6.7e-12
+diagonal     largest error 1.4e-13
+PhiAlpha     largest error 6.2e-13
+transpose    largest error 1.6e-14
+commutator   largest error 8.9e-15

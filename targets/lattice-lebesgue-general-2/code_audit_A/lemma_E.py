@@ -20,6 +20,8 @@ for _ in range(12):
     kap=rng.uniform(5/6,6/5); eta=rng.uniform(.5,1)*rng.choice([-1,1]); xi=-kap*eta+rng.uniform(-.2,.2); c=rng.uniform(-1,1)
     m=max(m,abs(theta_direct(xi,eta,kap,c)-theta_q(xi,eta,kap,c)))
 print("(3.3): max |direct - formula| in 12 random cases (also c' of size 1): %.1e"%m)
+kap,eta,xi,c=1.1,.7,-.8,.3
+print("(3.3): error for step h=.04,.02,.01 and cut-off X=1200:",["%.1e"%abs(theta_direct(xi,eta,kap,c,1200,h)-theta_q(xi,eta,kap,c)) for h in (.04,.02,.01)],"; |Theta| = %.3f"%abs(theta_q(xi,eta,kap,c)))
 # (3.1)
 w=0
 for L2 in (16,64,256,1024):

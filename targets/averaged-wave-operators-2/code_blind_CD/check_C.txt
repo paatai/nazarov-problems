@@ -1,0 +1,11 @@
+M=  7.0  max |(1/M) sum h(n/M) sin(nt) - Psi(Mt)| = 3.6e-09 ;  (1/M) sum h(n/M) = 0.040646,  c = 0.040746
+M= 31.3  max |(1/M) sum h(n/M) sin(nt) - Psi(Mt)| = 3.6e-09 ;  (1/M) sum h(n/M) = 0.040741,  c = 0.040746
+lambda=0.20 n=2: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 1.000 ;  with mu(B(x,Kr))>mu(B(x,r)), K=2.000, at r in (l_n, g_n/K): 0.000
+lambda=0.20 n=4: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 1.000 ;  with mu(B(x,Kr))>mu(B(x,r)), K=2.000, at r in (l_n, g_n/K): 0.000
+lambda=0.20 n=6: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 1.000 ;  with mu(B(x,Kr))>mu(B(x,r)), K=2.000, at r in (l_n, g_n/K): 0.000
+lambda=0.30 n=2: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 1.000 ;  with mu(B(x,Kr))>mu(B(x,r)), K=1.167, at r in (l_n, g_n/K): 0.000
+lambda=0.30 n=4: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 1.000 ;  with mu(B(x,Kr))>mu(B(x,r)), K=1.167, at r in (l_n, g_n/K): 0.000
+lambda=0.30 n=6: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 1.000 ;  with mu(B(x,Kr))>mu(B(x,r)), K=1.167, at r in (l_n, g_n/K): 0.000
+lambda=0.33 n=2: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 0.750 ;  with mu(B(x,Kr))>mu(B(x,r)), K=1.015, at r in (l_n, g_n/K): 0.000
+lambda=0.33 n=4: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 0.750 ;  with mu(B(x,Kr))>mu(B(x,r)), K=1.015, at r in (l_n, g_n/K): 0.000
+lambda=0.33 n=6: share of x with mu(B(x,2r))>1.25 mu(B(x,r)) at r=g_n: 0.750 ;  with mu(B(x,Kr))>mu(B(x,r)), K=1.015, at r in (l_n, g_n/K): 0.000

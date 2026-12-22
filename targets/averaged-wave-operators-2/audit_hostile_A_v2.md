@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of the final version: averaged wave operators (N013)
 
-Audited: `constructor_A_v2.md`, md5 6923084c56540f50c7b9ebb6c7a4045c, and, as a separate item, `supplement_C.md`, md5 0441c7c6ac48d8b44fe140616ff4dd23. 22 December 2026, 07:07–07:22 PT. This report continues `audit_hostile_A.md` (md5 19737a73…), which stays valid for the unchanged parts. It also covers `supplement_A3.md` (md5 1e78f4b8…), whose text is Section 6 of the final version; there is no separate report on it. No `blind_*` file was opened except the statements files. Code: `code_audit_A/check_A3.py`. Section 10 (added 07:30 PT) is the audit of `supplement_D.md`, md5 f12e81962403884347aa277c76257f33; code: `code_audit_A/check_D.py`.
+Audited: `constructor_A_v2.md`, md5 6923084c56540f50c7b9ebb6c7a4045c, and, as a separate item, `supplement_C.md`, md5 0441c7c6ac48d8b44fe140616ff4dd23. 22 December 2026, 07:07–07:22 PT. This report continues `audit_hostile_A.md` (md5 19737a73…), which stays valid for the unchanged parts. It also covers `supplement_A3.md` (md5 1e78f4b8…), whose text is Section 6 of the final version; there is no separate report on it. No `blind_*` file was opened except the statements files. Code: `code_audit_A/check_A3.py`. Section 10 (added 07:30 PT) is the audit of `supplement_D.md`, md5 f12e81962403884347aa277c76257f33; code: `code_audit_A/check_D.py`. Section 11 (added 07:36 PT) is the audit of `supplement_E.md`, md5 1841d9b0cd685dd1c0104cc0d241f9fb; code: `code_audit_A/check_E.py`.
 
 ## 1. Verdicts
 
@@ -14,6 +14,7 @@ Audited: `constructor_A_v2.md`, md5 6923084c56540f50c7b9ebb6c7a4045c, and, as a 
 | Assembly of the final version | **correct**; all labels resolve |
 | **Supplement C**: Theorem C and Corollary C′ (separate item) | **VALID** |
 | **Supplement D**: Theorem D, Corollaries D1, D2, Proposition D3 (separate item, Section 10) | **VALID** |
+| **Supplement E**: Theorem E, the classical Cantor measure (separate item, Section 11) | **VALID** |
 
 No proof needs a change. Required are the two text corrections F1 and F2 of my first report, which are still in the file (Section 6). Three is optimal in both theorems by Bessonov's theorem.
 
@@ -186,4 +187,43 @@ are exactly the bounded finite sums of products of a function of $U$ and a funct
 counterexample to Kapustin's conjecture at least one of them is unbounded. For truncated Toeplitz operators on finite-dimensional model
 spaces such a decomposition is due to Cima, Ross and Wogen.
 ```
+
+## 11. Supplement E: the classical Cantor measure
+
+**Verdict: Theorem E is VALID.** No step needs a change. New as far as I can tell.
+
+**Reduction to $X^{\mathsf t}=-X$.** $U^nX^{\mathsf t}U^{-n}=(U^{-n}XU^n)^{\mathsf t}$, so $D_N(X^{\mathsf t})=-D_N(X)^{\mathsf t}$, and $Y^{\mathsf t}=Y$ because $Y$ is a multiplication operator. The antisymmetric part has the same limit $Y$. Correct.
+
+**Step 1.** $Q_\ell$ is a direct sum of blocks, so $\|Q_\ell\|\le\|X\|$. (E2) holds for $n\ge\ell>j$, because $\varphi$ is constant on the cells of level $\ell-1$ and commutes with $Q_\ell$.
+
+**Step 2, the attack points.**
+- *The function $q$.* For $t=1+\sum d_m3^{-m}$ the integer next to $3^it$ is congruent to $d_i$ modulo 3 (for $i=0$ it is 1). The $3^i+1$ jumps lie in $3^{-i}(\mathbb Z+\frac12)\subset3^{-n}(\mathbb Z+\frac12)$, because $3^{n-i}$ is odd.
+- *Count of the exceptional pairs.* An interval that meets the $\varepsilon$-neighbourhood of a jump $t_0$ has its centre at $t_0\pm\frac12\cdot3^{-n}$ or $t_0\pm\frac32\cdot3^{-n}$. The balanced ternary representation is unique. Next to $t_0$ the digits $d_{i+1},\dots,d_n$ are $(1,\dots,1)$, $(1,\dots,1,0)$, $(-1,\dots,-1)$ or $(-1,\dots,-1,0)$, so at most one of them is $0$. With at most $i$ zeros among $d_1,\dots,d_i$ this gives at most $4(3^i+1)2^{i+1}$ pairs for each $v$, uniformly in $n$ and $\ell$.
+- *$3^{n/4}$ against $2^{-n}$.* Each pair contributes at most $2^{-\ell-n}\|R_\ell\|\sup|\varphi|$, and there are $2^{\ell-1}$ words $v$; so the sum is at most $C_i2^{-n}\|R_\ell\|\sup|\varphi|$. Since $\|\Theta'\|_2^2\le C_i\varepsilon^{-1}$, $\|\hat\Theta\|_{L^1}\le C_i3^{n/4}$, and $3^{1/4}<2$. (In fact $\|\hat\Theta\|_{L^1}$ grows only like $n$.) The order of the limits is right: $\ell\to\infty$ for fixed $n$, where Lemma C applies to a fixed $\Theta$, then $n\to\infty$.
+- *(C2) for a constant.* If $\Theta(\frac\cdot r)$ is equal to $d_i$ on all differences between two cells, then $P_w\Theta_r[Q_\ell]P_{w'}=d_iP_wQ_\ell P_{w'}$: clear for Hilbert–Schmidt operators, in general by weak density as in (C2).
+
+**Step 3.** $D=1,-1,0$ on the unit intervals around $3k+1$, $3k+2$, $3k+3$. The product is $\Gamma(\frac16)\Gamma(\frac56)/\Gamma(\frac12)^2=2$, so $S_m\to\log2$.
+
+**Step 4.** For fixed $m$ and $n\to\infty$ (E3) is used for the finitely many $i<m$ only, and $B_n\to0$; so $T_m(n)\to\frac{\mathbf i}{2\pi}S_m\int y\varphi\,d\mu$. Bessel's inequality is used for fixed $k$, with the orthonormal functions $2\tilde\omega_{k+m}$ and $\|H_k\|\le2\|X\|$; the bound $\|X\|^2\sup|\varphi|^2$ does not depend on $k$ and $L$. For fixed $L$ the sum is finite, so $k\to\infty$ may be taken first; then $L\to\infty$ gives a contradiction unless $\int y\varphi\,d\mu=0$. Correct.
+
+**Numerical check** (`check_E.py`): $S_{13}=0.693148$. Exact enumeration of all digit strings for $i\le3$, $n\le9$: no wrong value of $D$ outside the exceptional strings; the number of exceptional pairs (for open neighbourhoods) is $2\cdot4^i$ for every $n$. $2^{-n}\|\hat\Theta\|_{L^1}$ decreases. The identities of Steps 1 and 4 hold for a random antisymmetric matrix on $2^9$ points up to $10^{-17}$.
+
+**A consequence that the supplement does not state (mine, not checked by anybody else).** *The necessary condition of Theorem C is not sufficient.* It holds for the classical Cantor measure with $E=\mathbb T$, although by Theorem E the two limits never differ. Proof: let $1<K\le3$ (this is enough) and $t=3^\ell r\in[\frac12,\frac32)$. The interval $(t,Kt)$ contains an interval of length $c(K)$ that lies in $[\frac12,\frac32]$ or in $[\frac32,\frac92]$. These are the sets of the scaled distances $3^\ell|x-y|$ of the pairs whose first difference is at the place $\ell$ or $\ell-1$, and every point of them occurs. So there are $n=n(K)$ and, in every cell $C_v$ of level $\ell-1$ or $\ell-2$, two cells $C_w$, $C_{w'}$ of measure at least $2^{-n}\mu(C_v)$ with $r<|x-y|<Kr$ for all $x\in C_w$, $y\in C_{w'}$. Since $\mu(B(x,r))\le C\mu(C_v)$, all $x\in C_w$ satisfy $\mu(B(x,Kr))>(1+c'(K))\mu(B(x,r))$. If $\mu(A)>0$, then for small $r$ most of $A$ lies in cells $C_v$ that are almost filled by $A$, so $A$ contains a fixed part of these points. ∎ This answers the question in Section C4 of `supplement_C.md` in the negative.
+
+**Accepted wording for the sheet** (it replaces the text C6 of `supplement_C.md`):
+
+```latex
+\textbf{When can the two averaged wave operators differ?} Suppose that $W_N^-$ and $W_N^+$ converge weakly to different limits for some
+bounded $X$ on $L^2(\mu)$. Then $\mu$ has neighbours at all scales: for every $K>1$ there is $\varepsilon>0$ with
+\[
+\liminf_{r\to0}\,\mu\{x\in\operatorname{supp}\mu:\ \mu(B(x,Kr))>(1+\varepsilon)\mu(B(x,r))\}>0 .
+\]
+Let $0<\lambda\le\frac13$ and let $\mu$ be the law of $\sum_{i\ge1}\omega_i\lambda^i$ with independent $\omega_i\in\{0,1\}$,
+$P(\omega_i=1)=\frac12$; for $\lambda=\frac13$ this is the classical Cantor measure. Then Kapustin's conjecture fails on $L^2(\mu)$ for commutators
+of rank three, but whenever both averaged wave operators exist for a bounded $X$ on $L^2(\mu)$, they coincide. For $\lambda<\frac13$ the
+displayed condition fails. For the classical Cantor measure there is another obstruction: if the limits were different, $X$ would
+move the sum of the digits by a fixed mean amount on every scale, which is impossible for a bounded operator.
+```
+
+If this is recorded, the last item of the list "Open" reads: "For which $\mu$ is there a bounded $X$ for which both averaged wave operators exist and differ, for example for the homogeneous Cantor measures with $\frac13<\lambda<\frac12$?" My recommendation "partial" does not change.
 

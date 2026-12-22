@@ -26,13 +26,14 @@ def g(c):      # half of the perimeter of {|s|<=mu0, |x-c s|<=1} cap M0 B for c>
     s1=(-c+iv.sqrt(c**2+(1+c**2)*(M0**2-1)))/(1+c**2)
     return iv.sqrt(1+c**2)*s1+M0*(asin(mu0/M0)-asin(s1/M0))+(ell+1-c*mu0)+mu0*iv.sqrt(1+c**2)
 def check1():
-    a=mpf(lo(cs)); end=mpf('1.79'); n=0; worst=mpf(0)
+    a=mpf(lo(cs)); end=mpf('3'); n=0; worst=mpf(0)
     h=mpf('0.0005')
     while a<end:
         b=a+h; v=g(J(a,b)); n+=1
         assert hi(v)<lo(pi),(a,b,v); worst=max(worst,mpf(hi(v))); a=b
     return n,worst
-n,w=check1(); print("(V1) ok: half perimeter <=",max(w,mpf(hi(half0))),"< pi;",n,"intervals")
+n,w=check1(); w3=1/iv.sqrt(I(10)); strip=2*(iv.sqrt(M0**2-w3**2)+M0*asin(w3/M0)); assert hi(strip)<lo(pi)      # c>=3: strip of half-width <= 1/sqrt(10) cut by the disc
+print("(V1) ok: half perimeter <=",max(w,mpf(hi(half0))),"< pi for c<=3 (",n,"intervals ), <=",hi(strip),"for c>=3")
 
 # ---------- the function Phi(z,tau) = 1/2 int_0^z sqrt(2 - tau e^s) ds ----------
 def Phi(z,tau):

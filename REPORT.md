@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 95 (76 answered positively or constructively, 19 disproved).
 - **Partially solved in this repository:** 66 (the question itself remains open).
 - **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 165 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 166 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -72,8 +72,8 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N062 | solved | Bergman functions with f(0) = 0: every sector with vertex 0 carries a fixed part of ∫\|f\|dA, without univalence; the Ortel–Smith conjecture on extremal dilatations | solved: yes, for every sector. For every ε in (0, π) there is δ(ε) > 0 such that ∫_{f⁻¹(Σ_ε)} \|f\| dA ≥ δ(ε) ∫_𝔻 \|f\| dA for every holomorphic f in the unit disc 𝔻 with f(0) = 0, where Σ_ε = {\|arg w\| < ε}; univalence is not needed. More generally, for p > 0 and … | [The Marshall–Smith inequality for Bergman functions without univalence](paper/bergman-angular-mass-sectors/main.pdf); [The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors](paper/bergman-angular-mass/main.pdf) |
 | N064 | solved | Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−Θ(R^(3/2) (log R)^(1/4))) | solved: the order of decay is exp(−Θ(R^(3/2) (log R)^(1/4))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. With φ(R) = R^(3/2) (log(R+1))^(1/4) there are absolute constants C, c > 0 such that c exp(−Cφ(R)) ≤ … | [The length of the gradient curve to the sink for the Gaussian entire function: exact order of the tail](paper/gradient-curve-tail/main.pdf) |
 | N065 | disproved | Mean number of neighbouring basins (is it 8/3?) | answer: NO, the mean number of basins that are neighbours of a given basin is less than 8/3; the value 8/3 is the exact mean number of gradient curves from saddle points to the zero in the basin, counted with multiplicity. Open: the exact mean number of … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
-| N066 | partial | Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN) | partial: exp(−C N^(7/5)) ≤ P(N_z ≥ N) ≤ C exp(−cN) for all N ≥ 1, with absolute constants C, c > 0 that are not explicit. Both bounds are new (December 2026), each with two independent proofs. Lower bound (before: exp(−½N² log N − 4N²) for N ≥ 100, which is … | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) |
-| N067 | solved | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exponential | solved: both parts of the question are answered. (a) The expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) |
+| N066 | partial | Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN) | partial: exp(−C N^(7/5)) ≤ P(N_z ≥ N) ≤ C exp(−cN) for all N ≥ 1, with absolute constants C, c > 0 that are not explicit. Both bounds are new (December 2026), each with two independent proofs. Lower bound (before: exp(−½N² log N − 4N²) for N ≥ 100, which is … | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf); [Tail estimates for the basins of the gradient flow of a Gaussian entire function](paper/allocation-tails/main.pdf) |
+| N067 | solved | Number of basins meeting at a local maximum of the potential of the Gaussian entire function: the mean is less than 8, the tail is exponential | solved: both parts of the question are answered. (a) The expected mean 8 fails: the mean number of boundary curves that end at a typical local maximum of the potential is exactly 8, but the mean number of different basins that meet there is smaller, E⁰M < 8 … | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf); [Tail estimates for the basins of the gradient flow of a Gaussian entire function](paper/allocation-tails/main.pdf) |
 | N068 | solved | Skeleton of the gradient flow of the Gaussian entire function: almost sure topological restrictions on finite parts (finite sets of basins: yes, no vertex of degree one; finite subgraphs: none; induced subgraphs: open) | solved: the answer to Question 12.5 is yes, when a finite part of the skeleton is a finite set of basins together with the graph formed by their boundaries. Almost surely every vertex of the skeleton, that is, every local maximum of U = log\|f\| − \|z\|²/2, has … | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) |
 | N069 | partial | Skeletons of gravitational allocation for N random points on the sphere: complete answer for N = 3 and for one local maximum (all plane trees); isthmuses and arbitrary subgraphs for large N | partial: complete answer for N = 3, and for every N the complete list of the skeletons with one vertex. N = 3: exactly two skeletons are realized with positive probability, the figure-eight (one vertex with two loops), when the potential has one local … | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) |
 | N070 | solved | Asymptotic normality of linear statistics of GEF zeros for C¹ test functions | answer YES: for every real Lipschitz function h with compact support that is not identically zero, in particular for h in C¹, the sum of h(a/R) over the zeros a of the Gaussian entire function is asymptotically normal as R → ∞ (proof by bounds for the … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
@@ -216,6 +216,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
+- `targets/busemann-k-intersection-52/`
 - `targets/cauchy-pv-zero-density/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/congruent-pieces-small-n/`
@@ -272,16 +273,17 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-165 final papers (each passed two independent paper audits), 3425 pages in total.
+166 final papers (each passed two independent paper audits), 3454 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
 | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) | N131 | 7 | final |
 | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) | N053 | 33 | final |
-| [Tail estimates for the basins of the gradient flow of a Gaussian entire function](paper/allocation-tails/main.pdf) | — | 29 | in preparation |
+| [Tail estimates for the basins of the gradient flow of a Gaussian entire function](paper/allocation-tails/main.pdf) | N066, N067 | 29 | final |
 | [Lower bounds for almost centered maximal operators that do not decay with the dimension](paper/almost-centered-lower-bounds/main.pdf) | N029 | 18 | final |
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
+| [A criterion for Kapustin's conjecture on averaged wave operators](paper/averaged-wave-operators/main.pdf) | — | 28 | in preparation |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
 | [On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable](paper/bang-degree/main.pdf) | N143, N144, N145 | 18 | final |
 | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 28 | final |
@@ -362,6 +364,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 22 | final |
 | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) | N107 | 17 | final |
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
+| [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf) | — | 22 | in preparation |
 | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 25 | final |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | N141, N142 | 13 | final |
 | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 15 | final |

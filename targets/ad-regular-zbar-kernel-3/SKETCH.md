@@ -90,3 +90,20 @@ Deep points: choose z_i -> E with Re(e^{i phi}C(z_i)) -> +infinity and blow up a
 * two types a != b not of line type ("Bessel type", for example poles at +-(k-1/4)q): positivity only gives pairs p_a, p_b with C(p_a)-C(p_b) = i h and equal weights. NOT excluded so far. (This is the remaining gap in the uniformly non-flat case.)
 Further exact relations: int_Gamma X_t dX_s = 0 for |t+s| small, all cycles Gamma (bilinear period relations).
 General fact for uniformly non-flat E: 1/C' and S_c extend continuously to E up to discrete poles; 1/C'(z) = affine + sum_p 1/(C''(p)(z-p)), and it vanishes on E.
+
+## NEW MAIN IDEA (07:50 PT): moment conditions + Wermer's theorem on curves bounding holomorphic chains
+
+Set-up: P_Gamma(t) = int_Gamma e^{tC}dz; Phi_t(z;zeta) = X_t(z) + zeta e^{tC(z)}, X_t' = t e^{tC}(g'+gamma(t)); Phi_t(z) = Phi_t(z; conj z) is the W^{1,p} function (|t| small).
+CORRECTION: X_t alone does NOT have small oscillation on small cells (g' ~ |z|/d). Small oscillation O(s e^{Re tV}) holds for Phi_t(.;conj x) near x, and for the residues at poles: H_n = int e^{t_n C}dz. So (J') and the relation int X_t dX_s = 0 are wrong in general; (J), (J_n) are right.
+Multilinear formula (small t, then all t by meromorphic continuation, Gamma fixed):
+   int_Gamma Phi_t^a dPhi_s = sum over b < a of kappa * int Phi_t(w)^b (zeta - conj w)^{a-b} dP^{(a-b)t+s}(w),
+   kappa(s; t,...,t) involves gamma(s), gamma(t), gamma(T), each term with a pole in ONE variable only.
+Consequences:
+(W1) line type: int_Gamma H_1^a F^n dz = 0 for all a >= 0, n >= 1, all cycles Gamma in Omega (F = e^C, H_1' = F).
+     So the closed curve z -> (F(z),H_1(z)), z in Gamma, satisfies all polynomial moment conditions in C^2, hence bounds a holomorphic 1-chain V (Wermer; Harvey-Lawson).
+     By unique continuation (F,H_1)(Omega inside Gamma) stays in V, so |F| <= max_Gamma |F| inside Gamma: Re C is bounded above there, e^{C} in L^infty, N1 => contradiction.
+     (Exception: (F,H_1) not generically injective <=> nu invariant under a translation; treat separately.)
+     => line type: no cycle around mass, for EVERY AD-regular nu. => all components of E unbounded => horizontal half-lines/lines => line.
+(W2) gamma = 0: kappa = 0, all multilinear periods of {X_t} vanish; same argument => C bounded except near finitely many points => contradiction.
+(W3) gamma with two poles: need all int H_1^a H_2^b dH_2 = 0; then the same argument.
+OPEN: uniformly non-flat, gamma not 0 and with at most one pole.

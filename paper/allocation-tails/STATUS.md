@@ -1,14 +1,35 @@
 Curated by Paata Ivanisvili
 
-# allocation-tails (problems N066 and N067): paper status
+# STATUS — paper/allocation-tails
 
-**Status: draft 1, before the paper audits** (22 December 2026, 06:31 PT).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-**Title.** Tail estimates for the basins of the gradient flow of a Gaussian entire function (29 pages, amsart, two figures drawn in the source).
-**Author line.** Curated by Paata Ivanisvili. Acknowledgments: the standard sentence, once.
-**md5.** `main.tex` 0cfba75866969c84a1928b02ec931fb8, `main.pdf` aa1b946ea45d8f0f37fe1330934a0580.
-**Build.** pdfTeX, three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no errors, warnings, undefined references, overfull or underfull boxes. Only `main.tex`, `main.pdf` and this file are in the folder. No git command that writes was run.
-**Folder name.** `paper/basin-tails` exists already (an older paper), so a different name was chosen.
+22 December 2026, 07:36 PT.
+
+- Title: *Tail estimates for the basins of the gradient flow of a Gaussian entire function*. 29 pages, `amsart`, 17 references, two figures drawn in the source.
+- Problems: N066 (stays partial: the order of decay of P{N_z > N} is open) and N067 (b) (the tail of M). The paper claims nothing beyond these two sheets.
+- The folder `paper/basin-tails` is an older paper with weaker bounds for N_z; it stays as it is.
+
+| File | md5 |
+|---|---|
+| `main.tex` (1343 lines) | d6c2fb2007d3f2cf66b78ee34a041718 |
+| `main.pdf` (29 pages) | 795df1e25fd24c07bf646cd768eb9ece |
+| `AUDIT_paper_1.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 2; its Section 7: ACCEPT for this final version) | 21801d3f3dd9cd2ab627a2d4ce618a55 |
+| `AUDIT_paper_2.md` (ACCEPT WITH FIXES; fatal 0, major 0, minor 9) | 30ea33fa6efd41f9d5a879226647f5d1 |
+| `REVISIONS.md` (all changes) | 587bc834d7e7e38f5afb42f42af513fd |
+
+Both audits read draft 1 (`main.tex` 0cfba75866969c84a1928b02ec931fb8, 29 pages) completely; all theorems, lemmas and propositions were found correct. Both found, independently of each other, the same small gap in the printed proof of the lower bound in Theorem 2: Lemma 5.3(b) was stated for entrance heights up to λ₀/4, but it is used up to 5λ₀. The same proof gives it up to 6λ₀. No theorem changed. After the merge, auditor 1 compared the final version line by line with draft 1: all changes are correct.
+
+Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The whole text was read once more during the merge, the changed passages in the compiled version; all pages were looked at. No git command that writes was run.
+
+## Deviations from the audits
+
+No fix of the audits was left out. Where both audits treat the same point, the texts were combined:
+
+1. Section 5.7, modified paths: the reason "since |ỹ| ≤ 5λ₀" of audit 1 is used, but with Lemma 5.9 as in draft 1, because the range in Lemma 5.9 is now extended as well (audit 2). Therefore the additional sentence of audit 2 at the end of the proof of Lemma 5.3 is not needed.
+2. Section 2.5: wording of audit 2, with the reference to Haimi, Odelius and Romero of audit 1 (opened and compared during the merge).
+
+Not changed (a remark in audit 2, no fix): the switch `\iffar` in line 11 of `main.tex`. With `\farfalse` the paper is compiled without Theorems 3 and 4 and Section 6 (25 pages, no warnings). It is no longer needed, because `basin-far-area` is verified.
 
 ## Results and the proofs that are printed
 
@@ -16,17 +37,20 @@ Curated by Paata Ivanisvili
 |---|---|---|---|
 | Theorem 1 | e^{−Cm} ≤ P⁰{M ≥ m} ≤ Ce^{−cm}, and the same for the area \|A(p)\| | `basins-at-maximum-order`, `maxima-tail-exponential`, `basin-counts-chains` | upper bound: Section 3, constructor of `basin-counts-chains`; lower bound: Section 4, blind reader of `basins-at-maximum-order` |
 | Theorem 2 | exp(−CN^{7/5}) ≤ P{N_z ≥ N} ≤ Ce^{−cN} | `neighbour-tail-lower`, `basin-counts-chains` | lower bound: Section 5, constructor of `neighbour-tail-lower`; upper bound: Section 3 |
-| Theorem 3 | \|B_z∖D(a_z,R)\| ≥ e^{−T} has probability exp(−Θ(R⁴T^{−3/2})), 1 ≤ T ≤ R²/log R | `basin-far-area` | Section 6.1–6.3, blind reader |
+| Theorem 3 | \|B_z∖D(a_z,R)\| ≥ e^{−T} has probability exp(−Θ(R⁴T^{−3/2})), 1 ≤ T ≤ R²/log R | `basin-far-area` | Sections 6.1–6.3, blind reader |
 | Theorem 4 | P{X_z ≥ N} = exp(−Θ(N^{7/5})) for sample points | `basin-far-area` | Section 6.4 and Theorem 5.1(iii); both reports |
 | Remark 6.3 | all T ≥ 1; the second line of (1.2) follows from Theorem 3 | `basin-far-area`, both checkers | one line each |
 
-All five targets have an `AUDIT.md` with positive verdicts (hostile audit and blind reconstruction). The paper claims nothing beyond the sheets N066 and N067.
+All five targets have an `AUDIT.md` with positive verdicts (hostile audit and blind reconstruction).
 
-## Part (3) can be removed
+**Statements that the checks of the targets do not cover.** Both paper audits checked them line by line; for each of them the proof is complete and correct:
+1. Lemma 2.1 (closeness to a given function, discs of radius ϱ_j with ϱ_j² ≥ log(1/ε_j)) and the sum in Section 4.8, which uses it.
+2. Lemma 2.3 (second moment of the number of local maxima in a square, by the Rice formula).
+3. Small simplifications: the cell of 0 in Section 3; (4.14) without a factor 2; the ratio r = 2^{−1/10} fixed from the start in Section 5; covariances from [NSV07, Lemma 3.1] in the proof of Lemma 6.1.
 
-Line 11 of `main.tex`: replace `\fartrue` by `\farfalse`. This removes Theorems 3 and 4, Section 6, item (iii) of Theorem 5.1, Step 5 in the proof of Proposition 5.14, the sentences in the abstract and the introduction, and the references that only Section 6 uses. Tested: 24 pages, no warnings. (`basin-far-area` was recorded as verified on 22 December 2026, 06:05 PT, so there is no reason to do this now.)
+**Erratum for the target `neighbour-tail-lower`** (not entered there): in `constructor_A.md`, Lemma 4.1(b), the conclusion of its proof, and Lemma 6.2 read |y| ≤ 6λ₀ in place of |y| ≤ λ₀/4 (then the height at x = −2 is at most 7λ₀ ≤ λ₂). The result is not affected.
 
-## Sources (md5 at 06:30 PT)
+## Sources (md5; the same at 06:30 and at 07:36 PT)
 
 | Target | `AUDIT.md` | `constructor_A.md` | `audit_hostile_A.md` | `blind_reconstruction_A.md` |
 |---|---|---|---|---|
@@ -36,26 +60,12 @@ Line 11 of `main.tex`: replace `\fartrue` by `\farfalse`. This removes Theorems 
 | `neighbour-tail-lower` | f773db7e31afba915f9d75205779a7ad | 70989434fde921c331ade4e5b2ed5fa3 | 3aa6259a2e26ad295f50c826e0e9524c | e118fcf8d19db3fda14ad4312a5a290d |
 | `basin-far-area` | df841bb2c3cfbf6a04bc1ad44fee1b7b | 5b7966012c06cd648f2e79a2575d89cb | 1cbde41477360e766fe606e5f7f928ad | 41dfc32084278793b9a98097097f5b33 |
 
-Sheets: N063 7985db2d6a5c6aa3d148eca6daa92f82, N066 9adaa63d21c406c019f2190161d9220e, N067 828f6631854079d4bad1eab784f77f33.
-Companion papers: `gef-basins/main.tex` 7690eac9d0654f6b1f5bc9f6790182ca (used: Lemmas 7.3, 7.4, Theorem A), `basin-tails/main.tex` 389fc87dbae404533fbd8555546e485d and `gradient-curve-tail/main.tex` 22f335914e7c6b6e69308d297a14248d (only quoted in the introduction, not used in proofs).
+Companion papers: `gef-basins/main.tex` 7690eac9d0654f6b1f5bc9f6790182ca (used: Lemmas 7.3 and 7.4, Theorem A), `basin-tails/main.tex` 389fc87dbae404533fbd8555546e485d and `gradient-curve-tail/main.tex` 22f335914e7c6b6e69308d297a14248d (only quoted in the introduction, not used in proofs).
 
-## Not covered by the checks of the targets (please read line by line)
+## Credit and literature
 
-1. **Lemma 2.3** (finite second moment of the number of local maxima in a unit square): the reports quote the general theorem of Gass and Stecconi; the paper gives a short proof by the Rice formula and mentions that theorem.
-2. **Lemma 2.1** in one version for all sections (discs of radius ϱ_j with ϱ_j² ≥ log(1/ε_j)). It is Lemma 10.1 of the constructor of `neighbour-tail-lower` together with the shift of the measure. Section 4 uses it in place of Lemmas 2.1 and 2.2 of its source (unit discs), so the sum in Section 4.8 was written again.
-3. Small changes in proofs. *Section 3:* the set of cells contains the cell of 0, which removes a union over positions; the remark at the end is on the sheet N066. *Section 4:* (4.14) without the factor 2 of the source, because |1+e^{±ζ}| ≥ max(1, e^{±Re ζ}) for |Im ζ| ≤ 1. *Section 5:* the ratio r = 2^{−1/10} is fixed from the start (the source allows 0.9 ≤ r ≤ 1); "sign ±" for the right and left children, "outer" and "inner" for the upper and lower separatrices. *Section 6:* the covariances in the proof of Lemma 6.1 are estimated by Lemma 3.1 of the source paper [NSV07] in place of the blind reader's Lemma 2.1.
-4. The curves in Figure 2(b) were computed numerically for the three main terms of Lemma 5.4; no proof uses the figure.
+- [NSV07]: the quotation, Theorems 1.2–1.6 and 4.3, Lemmas 2.4–2.6, 3.1, 7.2, Claim 5.3 and Sections 6, 8.2, 9.2 were compared with arXiv v3 by both auditors. Ideas taken from there are named in Sections 1.3 and 1.4. The fixes K1 and K2 of the audit of `basin-far-area` (Theorem 4.3, Sections 8.2 and 9.2 there; Theorem 1.2 of Chatterjee, Peled, Peres and Romik) are in Section 1.3.
+- Opened by the auditors or the merger: Abreu, Chatterjee–Peled–Peres–Romik (both), Douglas–Shiffman–Zelditch (Corollary 5), Gass–Stecconi (Theorems 1.1, 1.2, 1.13), Haimi–Odelius–Romero (Theorem 1.1), Šidák (Theorem 1). Not opened: Azaïs–Wschebor, Koosis, Kulpa, Nadler, Palis–de Melo, Ransford; the theorem numbers for Azaïs–Wschebor, Nadler and Ransford and the chapters of Koosis and Palis–de Melo were confirmed through other papers or tables of contents (`AUDIT_paper_2.md`, Section 5).
+- New as far as we know: Theorems 1 and 2, Theorem 3 in the uniform form, Theorem 4. Five web searches in the two audits found no other work on the tails of N_z or M.
 
 Left out: the second and third proofs of the bounds (for example the binary tree with the ∂̄-equation, and "cheap branching" as a theorem of its own), the weaker earlier bounds except for one paragraph, all numerics of the reports, and conjectures beyond the two open questions.
-
-## Credit
-
-Required fixes K1 and K2 of the audit of `basin-far-area` are in Section 1.3 (Theorem 4.3, Sections 8.2 and 9.2 of [NSV07]; Theorem 1.2 of Chatterjee, Peled, Peres and Romik). The two ideas taken from [NSV07] for Theorems 1 and 2 (small gradient along long curves; single crests) and the balance of Section 9.2 there are named in Sections 1.3 and 1.4. The quotation from Section 12.3 of [NSV07] was compared with arXiv v3. The bibliographic data were compared with the companion papers, the sheets and, for the four new entries [GS24], [Kul97], [Nad92], [Sid67], with library data; the chapter of [Koo88] with its table of contents. The books [Koo88], [Nad92], [Ran95], [PdM82] were not opened; the theorem numbers for [Ran95] are those of the blind reader of `basin-far-area`, and the number for [Nad92] is confirmed by several papers that quote it.
-
-## What a referee should check first
-
-1. Section 5: Lemma 5.3 (λ_0 and C_1 do not depend on X_1, Y_1; order of the constants in Section 5.3), Lemma 5.7(a), items (2) and (4) (growth of the brackets away from the crest), Proposition 5.12 (modified paths, theorem of Poincaré and Miranda, no modification at λ*), Proposition 5.13 (recursion for β_v, uses Σ g_j^{−2} < ∞), Proposition 5.14, Step 3 (labels).
-2. Section 4.7, Steps 4–7 (the crosses; Case II on the side ridge, where the drift κ′ must beat κ²n), and the estimate (4.9) of the remote terms.
-3. Section 3.3, Step 3 (union bound, order of the choice of R), and Lemma 3.5.
-4. Lemma 2.3 (new proof).
-5. Section 6: Lemma 6.1 for D of order log R; the logarithms at both ends of the range of T in Section 6.2; the constants in (6.3).

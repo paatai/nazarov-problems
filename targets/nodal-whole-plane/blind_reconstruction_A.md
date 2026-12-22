@@ -108,7 +108,41 @@ area(D_+∩B(0,R))/(πR²) → P(0∈D_+) > 0 almost surely; the same for D_−.
 ergodic theorem. ∎
 ## 6. Theorem E
 
-(in progress)
+Without loss of generality φ is small (S_φ' ⊂ S_φ for φ'>φ, so the statement for φ implies the one for φ'); φ<π/8. Write "crosses in the sense of (x,θ,L,±)" for the event
+
+ 𝒳^±_{θ}(L) ∋ x :  a component of {y : t ≤ |y−x| ≤ L, y−x not in the open sector of half-angle φ about the direction θ, ±F(y)>0} meets both circles |y−x|=t and |y−x|=L.
+
+**6.0. The imported fact.** From the lemmas of `nodal-large-components`, exactly as they are described in the statements file (the target itself was not opened), I use this consequence:
+ (V) For every η>0 there is C_η such that for all ℓ ≥ 1, all events 𝒜 that are given by crossings of F in subsets of B(0,ℓ), and every disc D of radius β ≥ C_ηℓ: P( | |D|^{-1}∫_D 1{F(·+x)∈𝒜}dx − P(𝒜) | ≥ η ) ≤ η.
+(Truncation to C'(η)ℓ angular modes changes 1_𝒜 with probability ≤ η²/8 or less; for the truncated observable the variance of the average is ≤ C ℓ/β; Chebyshev.)
+
+**6.1. Many points with arms of prescribed sign and prescribed forbidden direction.** Let P ⊂ R² be a finite set and Θ a finite set of directions, both fixed later depending only on φ and k. Suppose that (i) fails for some t≥1 and K. By F→−F, stationarity and rotation invariance the probability q(L) = P(x∈𝒳^±_θ(L)) does not depend on x, θ and the sign, it is non-increasing in L, and q(Kt) ≥ ε/2.
+Let η, δ_1>0 be so small that 2|P||Θ|(η+8δ_1/ε) ≤ ε and η ≤ ε/4, let C_*=C_η, and let M (depending on P,Θ,φ) and Λ (depending on everything so far and on κ) be large. Put J=⌈1/δ_1⌉, K=Λ^{J+2}. There is j∈{1,…,J} with q(Λ^jt)−q(Λ^{j+1}t) ≤ δ_1. Put L_1=Λ^jt, L_2=ΛL_1, β=C_*L_1.
+Let D be a disc of radius β. By (V), with probability ≥1−η the set 𝒳^±_θ(L_1) fills at least the part ε/2−η ≥ ε/4 of D. The expected part of D filled by 𝒳^±_θ(L_1)∖𝒳^±_θ(L_2) is ≤ δ_1, so with probability ≥1−8δ_1/ε it is less than ε/8. So with probability ≥1−η−8δ_1/ε the disc D contains a point of 𝒳^±_θ(L_2).
+For p∈P let D_p be the disc of radius 2β about Mβp. With probability ≥1−ε the following event 𝒢 occurs: *for all p∈P, θ∈Θ and both signs there is a point x=x^±_{p,θ}, |x−Mβp| ≤ β, with a simple path Γ^±_{p,θ} in {±F>0} that starts at distance t from x, hence in D_p, ends at distance L_2 from x, and does not meet the sector of half-angle φ about the direction θ at x.*
+Put t_1=4Mβ(1+max|p|), t_2=L_2/2. If Λ is large, t ≤ t_1, t_2≥κt_1, t_2 ≤ Kt; all D_p lie in B(0,t_1/2), and all paths Γ^±_{p,θ} leave B(0,t_2). We cut them at their first exit from B:=B(0,t_2); they still cross A(0;t_1,t_2). For p∈P put
+ N_θ(p) = {p'∈P∖{p} : the direction from p to p' differs from θ by at most φ/2}.
+If M is large, the convex hull Σ_{p,θ} of ∪{D_{p'} : p'∈N_θ(p)} is disjoint from D_p and is contained in the sectors at x^+_{p,θ} and x^-_{p,θ}. So
+
+ Σ_{p,θ} is connected and disjoint from D_p∪Γ^+_{p,θ}∪Γ^-_{p,θ}.                                                        (6.1)
+
+It is enough to show: *on 𝒢 (for generic F) at least k disjoint arcs of Z cross A(0;t_1,t_2)*; then (ii) holds.
+
+**6.2. The case k ≤ 4.** Suppose that 𝒢 occurs and fewer than 4 arcs of Z cross A=A(0;t_1,t_2). The numbers of the crossing components of {F>0}∩A and of {F<0}∩A are equal if both are positive, and their sum is the number of crossing components of Z∩A. Both signs cross (the paths Γ^±). So there is exactly one crossing component U of {F>0}∩A and one, V, of {F<0}∩A. Every Γ^+_{p,θ} meets U,
+so T_+ = U∪⋃Γ^+_{p,θ} is connected, and T_− = V∪⋃Γ^-_{p,θ} is connected; F>0 on T_+, F<0 on T_−. Both reach ∂B. Let P_+ be the component of {F>0}∩B that contains T_+, and W the component of B∖(closure of P_+) that contains T_−. The common boundary of W and P_+ in B is a component C of Z∩B; it is an arc with ends c_0, c_1 on ∂B, and T_+, T_− lie on different sides of C.
+*Order along C.* Fix (p,θ). A segment in D_p joins Γ^+_{p,θ} to Γ^-_{p,θ}; let σ be a part of it with one end on each path and no other point on them. Then G_{p,θ}, consisting of σ and of the parts of Γ^±_{p,θ} from the ends of σ to ∂B, is a simple arc in B with ends on ∂B. It meets C only in σ⊂D_p, and its ends are on different sides of C, so c_0 and c_1 are on different sides of G_{p,θ}, and C
+meets D_p. Parametrize C from c_0 to c_1 and let T_p, T*_p be the first and the last time at which C is in D_p. Before T_p C is on the side of c_0, after T*_p on the side of c_1. By (6.1) Σ_{p,θ} is on one side of G_{p,θ}. If it is the side of c_1, C meets no D_{p'}, p'∈N_θ(p), before the time T_p; if it is the side of c_0, C meets none of them after T*_p. So
+
+ for every (p,θ): either T_p<T_{p'} for all p'∈N_θ(p), or T*_{p'}<T*_p for all p'∈N_θ(p).                                     (6.2)
+
+Let Θ contain all directions between points of P. Let p≠p' and T_p<T_{p'}. By (6.2) for p' and the direction from p' to p, T*_p<T*_{p'}. So the orders given by T and by T* coincide; we write p≺p'. By (6.2), for every (p,θ) either all points of N_θ(p) come after p, or all come before p.
+*The configuration.* Let P consist of three points z_1,z_2,z_3 close to 0 and of points r_1,…,r_A on the circle |x|=1, so dense that seen from each z_i the directions of consecutive points r_j, r_{j+1} differ by less than φ/4, and let Θ contain also the directions of all r_j seen from the z_i. Let z be the middle one of the z_i in the order ≺, z'≺z≺z''. Consecutive points r_j, r_{j+1} lie in a common N_θ(z), so all points
+r_j come after z, or all come before z. In the first case choose r_j whose direction seen from z differs from the direction of z' by less than φ/4: z' and r_j are in N_θ(z), θ the direction from z to z', but z'≺z≺r_j, a contradiction. In the second case use z'' in the same way. This proves Theorem E for k≤4. ∎
+
+**6.3. The last statement of Theorem E.** It needs only k=4. Let a_4(R,κR) ≤ 1−2ε_0 for R ≥ R_0; we may assume κ≥2, because a_4(R,κR) is non-increasing in κ. Let 0<ε<ε_0 and let K be the number of the theorem for φ, k=4, κ, ε. If t≥R_0, then (ii) is impossible, since it gives a_4(t_1,κt_1) ≥ a_4(t_1,t_2) ≥ 1−ε. So (i) holds for K, and for all larger numbers. If 1≤t<R_0, a crossing of S_φ(t,K't)
+contains a crossing of S_φ(R_0,K't), so the probability is ≤ε if K't ≥ KR_0. So the probability in (i) is ≤ε for all t≥1 if K' ≥ KR_0. ∎
+
+**6.4. The case k > 4.** (in progress)
 
 ## 7. Proposition F
 

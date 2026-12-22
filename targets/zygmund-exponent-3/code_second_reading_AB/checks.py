@@ -2,7 +2,7 @@
 
 Numerical checks for second_reading_AB.md (nothing here is part of a proof).
  1. Counting step (2) in the proof of Proposition A, exact integers: smallest proportion of good steps l in [N/2,N], over random and
-    extreme points x in holes, for parameters that satisfy the hypotheses with c0 = 2^-13, and for relaxed ones.
+    extreme points x in holes; the output says which hypotheses hold with c0 = 2^-13.
  2. log C(E,Lambda) for periodic sets with many levels: smallest eigenvalue of (hat 1_E(l-l')), L up to 60 levels. First for Sidon sets of
     low frequencies (they do not resolve the fine levels), then for unions of dilated Sidon sets, frequencies comparable with 1/d_j, j = 1..J.
  3. Section 2.1 of the reading: tail of the Gram eigenvalues against (n+1)^2 kappa^2 s for random families.
@@ -19,15 +19,18 @@ from mpmath import mp, mpf, matrix, eigsy, expjpi, log
 def part1():
     rng = random.Random(1)
     c1 = 1 / 64
-    for n, Q, b, note in ((8, 2 ** 16, 1, "hypotheses hold"), (8, 2 ** 16, 2, "hypotheses hold"), (12, 98317, 2, "Q prime, hypotheses hold"),
-                          (8, 2 ** 16, 3, "hypotheses hold"), (32, 2 ** 18, 2, "hypotheses hold"), (64, 2 ** 14, 2, "Q too small: relaxed"),
-                          (64, 2 ** 12, 2, "Q much too small: relaxed")):
+    c0 = 2 ** -13
+    for n, Q, b in ((8, 2 ** 18, 1), (8, 2 ** 18, 2), (8, 2 ** 18, 3), (12, 98317, 2), (32, 2 ** 21, 2), (8, 2 ** 16, 2), (32, 2 ** 18, 2),
+                    (64, 2 ** 14, 2), (64, 2 ** 12, 2)):
         N = int(c1 * Q ** b // n)
         if N < 4:
             print(f"   n={n} Q={Q} b={b}: N = {N} too small"); continue
-        rmax = max(1, int(Q * 2 ** -13 / n))
+        rmax = max(1, int(Q * c0 / n))
         r = [rng.randint(1, rmax) for _ in range(b)]                  # level p+1 is index 0 (coarsest), unit lambda
         place = [rng.randrange(0, Q - r[j]) for j in range(b)]
+        small = max(r) / Q <= c0 / n
+        divisors = n * sum(Q % g == 0 for g in range(1, n + 1)) <= c0 * Q
+        note = f"rho_j <= c0/n: {'yes' if small else 'NO'}, divisor condition: {'yes' if divisors else 'NO'}"
         def inhole(pos):
             """pos: integer array in units of lambda; True if in a hole of one of the b levels"""
             out = np.zeros(pos.shape, bool)

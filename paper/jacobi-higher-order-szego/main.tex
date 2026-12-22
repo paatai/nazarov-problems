@@ -1,0 +1,1099 @@
+% Curated by Paata Ivanisvili
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Jacobi counterpart of Simon's higher-order Szego conjecture},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\cJ}{\mathcal{J}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cO}{\mathcal{O}}
+\newcommand{\cV}{\mathcal{V}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fh}{\mathfrak{h}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\ddj}{dj}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\av}[1]{\langle#1\rangle}
+\newcommand{\nc}{\mathrm{nc}}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\arcosh}{arcosh}
+
+\begin{document}
+
+\title[A Jacobi counterpart of Simon's conjecture]{A Jacobi counterpart of Simon's\\ higher-order Szeg\H{o} conjecture}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 47B36, 42C05; Secondary 39A70, 81Q10}
+\keywords{Jacobi matrix, sum rule, higher-order Szeg\H{o} theorem, Killip--Simon theorem, Verblunsky coefficients, critical point, normal form}
+
+\begin{abstract}
+For a polynomial $A\ge0$, Nazarov, Peherstorfer, Volberg and Yuditskii proved a sum rule for Jacobi matrices $J$ whose spectral side $\Lambda_A(J)$ is the Killip--Simon functional with the additional weight $A$. They expected that $\Lambda_A(J)<\infty$ has a characterization in the spirit of Simon's higher-order Szeg\H{o} conjecture for the unit circle, in which a quadratic condition on the perturbation $\ddj$ of the free matrix plays an important role. We prove the following. If all zeros of $A$ in $[-2,2]$ are double, then $\Lambda_A(J)<\infty$ if and only if the quadratic condition holds and $\ddj\in\ell^4$. If $A$ has a zero of multiplicity at least $4$ in $(-2,2)$, then, apart from one exceptional configuration of the zeros, no condition of the form ``quadratic condition and $\ddj\in\ell^r$'' is a characterization. If $0$ is the only zero and has multiplicity $4$, we find the exact condition; the quadratic condition is needed with a quadratic correction. For coefficients of bounded variation modulo a period we give an exact condition for every $A$. For matrices with spectrum $[-2,2]$ and zeros of multiplicity at most $6$ in $(-2,2)$ and at most $2$ at $\pm2$ it becomes a decomposition of the Verblunsky coefficients into pieces that oscillate at the zeros of $A$, together with one explicit cubic term. Without the cubic term this is Lukic's modification of Simon's conjecture. That the modified conjecture is false in one direction is due to Yan; we show that it fails in both directions, also for real coefficients.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+A half-line Jacobi matrix acts on $\ell^2(\Z_+)$ by
+\[
+Je_0=q_0e_0+p_1e_1,\qquad Je_n=p_ne_{n-1}+q_ne_n+p_{n+1}e_{n+1}\quad(n\ge1),
+\]
+with bounded real coefficients and $p_n>0$. Let $\sigma$ be the spectral measure of $e_0$, and let $J_0$ be the free matrix, $p_n=1$, $q_n=0$; its spectrum is $[-2,2]$. Let $\cJ$ be the class of all $J$ with spectrum $[-2,2]\cup X$, where $X\subset\R\setminus[-2,2]$ is discrete and accumulates at most at $\pm2$. For a polynomial $A\not\equiv0$ with $A\ge0$ on $\R$, Nazarov, Peherstorfer, Volberg and Yuditskii \cite{NPVY} study the functional
+\begin{equation}\label{eq:Lambda}
+\Lambda_A(J)=\sum_{y\in X}F_A(y)+\frac1{2\pi}\int_{-2}^2\log\Bigl(\frac{\sqrt{4-y^2}}{2\pi\sigma_{ac}'(y)}\Bigr)A(y)\sqrt{4-y^2}\,dy\in(-\infty,\infty],
+\end{equation}
+where $F_A(y)=\bigl|\int_{\pm2}^yA(t)\sqrt{t^2-4}\,dt\bigr|$ for $\pm y>2$. They prove that $\Lambda_A(J)$ is the sum of a series $H_A(J)$ of local terms in the coefficients of $J$, and that $\Lambda_A(J)<\infty$ if and only if this series converges \cite[Theorem~1.4]{NPVY}. For $A=1$ this contains the theorem of Killip and Simon \cite{KS}: $\Lambda_1(J)<\infty$ if and only if $J-J_0$ is a Hilbert--Schmidt operator. In general the convergence of the series is not an explicit condition on the coefficients. Let
+\[
+\ddj_{2n}=2(p_n-1)\ (n\ge1),\qquad\ddj_{2n+1}=q_n\ (n\ge0),\qquad\ddj_j=0\ (j\le0).
+\]
+The Taylor expansion of $H_A$ at $J_0$ begins with $\frac12\langle A(J_0)\ddj,\ddj\rangle$, where $A(J_0)$ acts on sequences on $\Z$ \cite[Lemma~6.8]{NPVY}, and the authors write \cite[Section~6.3]{NPVY}:
+\begin{quote}
+We believe that related to this quadratic form condition $\langle A(J_0)\,\ddj,\ddj\rangle<\infty$, should play an important role in a counterpart of Simon's conjecture formulated for the unit circle in several talks [\dots].
+\end{quote}
+Simon's conjecture \cite[Section~2.8]{Si1} says that for the density $w$ and the Verblunsky coefficients $\alpha=(\alpha_n)_{n\ge0}$ of a probability measure on the unit circle, for distinct $\theta_1,\dots,\theta_K$ and for integers $m_k\ge1$
+\begin{equation}\label{eq:simon}
+\int\prod_{k=1}^K\bigl(1-\cos(\theta-\theta_k)\bigr)^{m_k}\log w(\theta)\,d\theta>-\infty\iff\prod_{k=1}^K(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^2\ \text{ and }\ \alpha\in\ell^{2\max m_k+2}.
+\end{equation}
+Here and below $(Sx)_j=x_{j+1}$. The zeros of $A$ in $[-2,2]$ play the role of the \emph{critical points} $\theta_k$. So the question is to characterize $\Lambda_A(J)<\infty$ by explicit conditions on $\ddj$. For $A=U_l^2$, $U_l(2\cos\varphi)=\sin l\varphi/\sin\varphi$, the answer is in \cite[Theorem~6.4]{NPVY}: the quadratic condition and $\ddj\in\ell^4$. We treat other weights.
+
+\subsection{Results for the coefficients \texorpdfstring{$p_n$, $q_n$}{p, q}}
+Let $\mu(t)$ be the multiplicity of $t\in\R$ as a zero of $A$; it is $0$ if $A(t)\ne0$, and it is always even. Put
+\[
+b(z)=\prod_{t\in[-2,2],\,A(t)=0}(z^2-tz+1)^{\mu(t)/2} .
+\]
+Then $A(2\cos\varphi)=|b(e^{i\varphi})|^2A_1(2\cos\varphi)$ with a polynomial $A_1>0$ on $[-2,2]$. The condition $\langle A(J_0)\ddj,\ddj\rangle<\infty$ is understood as
+\begin{equation}\label{eq:r2}
+b(S)\,\ddj\in\ell^2(\Z).
+\end{equation}
+
+\begin{theorem}\label{thm:double}
+\textup{(a)} If $\ddj\in\ell^4$, then $\Lambda_A(J)<\infty$ if and only if \eqref{eq:r2} holds. This is true for every polynomial $A\ge0$, $A\not\equiv0$.
+
+\textup{(b)} Suppose that every zero of $A$ in $[-2,2]$ has multiplicity $2$; the zeros may be at arbitrary points, also at $2$ and $-2$. Then for all $J\in\cJ$
+\[
+\Lambda_A(J)<\infty\iff\text{\eqref{eq:r2} holds and }\ddj\in\ell^4 .
+\]
+Moreover, there are $\delta,c,C>0$ such that for all finitely supported real sequences $x$ on $\Z$ with $\|x\|_\infty\le\delta$ the functional $H_A(x)$ of the two-sided matrix with the coefficients $p_n=1+x_{2n}/2$, $q_n=x_{2n+1}$, $n\in\Z$, satisfies
+\[
+c\bigl(\|b(S)x\|_2^2+\|x\|_4^4\bigr)\le H_A(x)\le C\bigl(\|b(S)x\|_2^2+\|x\|_4^4\bigr).
+\]
+\end{theorem}
+
+A zero $2\cos\theta$ of $A$ of multiplicity $2m$ corresponds to two critical points with $m_k=m$. So for double zeros in $(-2,2)$ Theorem~\ref{thm:double} is the counterpart of \eqref{eq:simon} with all $m_k=1$. For zeros of higher multiplicity the counterpart is false, even for one zero.
+
+\begin{theorem}\label{thm:higher}
+Let $x_0=2\cos\theta\in(-2,2)$ be a zero of $A$ of multiplicity at least $4$, and let at least one of the numbers $A(2)$, $A(-2)$, $A(x_0^2-2)$, $A(2-x_0^2)$ be different from $0$; this holds if $x_0$ is the only zero of $A$ in $[-2,2]$. Let $\ddj_j=(j+1)^{-1/4}\cos(\theta j+\tau)$ for $j\ge1$, where $\tau=0$ if $x_0\ne0$ and $\tau=\frac\pi4$ if $x_0=0$.
+\begin{enumerate}
+\item[(a)] The quadratic condition \eqref{eq:r2} holds and $\ddj\in\ell^r$ for every $r>4$, but $\Lambda_A(J)=\infty$.
+\item[(b)] There is a Jacobi matrix $J'$ with $\ddj'_j-\ddj_j=O(j^{-1/2})$ and $\Lambda_A(J')<\infty$ for which \eqref{eq:r2} fails and $\ddj'\notin\ell^4$.
+\end{enumerate}
+Hence for no $r\in[1,\infty)$ is ``\eqref{eq:r2} and $\ddj\in\ell^r$'' equivalent to $\Lambda_A(J)<\infty$ for all $J\in\cJ$.
+\end{theorem}
+
+The reason is a quadratic resonance: the products $\ddj_i\ddj_j$ contain the energies $\pm2$ and $\pm(x_0^2-2)$. So one has to correct $\ddj$ in \eqref{eq:r2} by a quadratic term. For one class of weights this gives the exact condition.
+
+\begin{theorem}\label{thm:x4}
+Let $0$ be the only zero of $A$ in $[-2,2]$, with multiplicity $4$, for example $A=x^4$, and let $J\in\cJ$. Then $\Lambda_A(J)<\infty$ if and only if
+\begin{equation}\label{eq:x4}
+p_n-1\in\ell^6,\qquad q_n\in\ell^6,\qquad q_{n-1}+2q_n+q_{n+1}\in\ell^2,\qquad p_n+2p_{n+1}+p_{n+2}-4+\tfrac12q_n^2\in\ell^2 .
+\end{equation}
+\end{theorem}
+
+For these weights \eqref{eq:r2} says that the last two sequences are in $\ell^2$ without the term $\frac12q_n^2$. So for $q=0$ the condition \eqref{eq:x4} is ``\eqref{eq:r2} and $\ddj\in\ell^6$'', for discrete Schr\"odinger operators ($p=1$) it is ``\eqref{eq:r2} and $\ddj\in\ell^4$'', and in general it is neither. The factor $\frac12$ cannot be changed: if $q_n=(-1)^n(n+1)^{-1/5}$ and $p_n=1-\frac c4q_n^2$, $0\le c\le1$, then $\Lambda_A(J)<\infty$ if and only if $c=\frac12$.
+
+For coefficients of bounded variation modulo a period there is an exact condition for zeros of every multiplicity.
+
+\begin{theorem}\label{thm:gaps}
+Let $N\ge1$, $p_n\to1$, $q_n\to0$ and $\sum_n(|p_{n+N}-p_n|+|q_{n+N}-q_n|)<\infty$. Let $J_k$ be the two-sided $N$-periodic matrix with the coefficients $p_j,q_j$, $kN<j\le(k+1)N$. For large $k$ its spectrum is an interval $[E_-(k),E_+(k)]$ without $N-1$ \textup{(}possibly empty\textup{)} gaps $(a_l(k),b_l(k))$ near $x_l=2\cos\frac{\pi l}N$, $1\le l\le N-1$. Put $g_l=b_l-a_l$ and $d_l=\dist(x_l,[a_l,b_l])$. Then for every polynomial $A\ge0$, $A\not\equiv0$, $\Lambda_A(J)<\infty$ if and only if the sum over all large $k$ of
+\begin{equation}\label{eq:gaps}
+|E_+(k)-2|^{\mu(2)+2}+|E_-(k)+2|^{\mu(-2)+2}+\sum_{l=1}^{N-1}g_l(k)^2\bigl(g_l(k)+d_l(k)\bigr)^{\mu(x_l)}
+\end{equation}
+is finite. \textup{(}Here $0^0=1$.\textup{)}
+\end{theorem}
+
+For $N=1$ we have $E_\pm=q\pm2p$, and the condition is $\sum_n\bigl(|2(p_n-1)+q_n|^{\mu(2)+2}+|2(p_n-1)-q_n|^{\mu(-2)+2}\bigr)<\infty$. In general a zero of $A$ at $x_l$ helps only if the gap at $x_l$ of the local periodic matrix is short and close to $x_l$. The wave $\ddj_j=\lambda\cos\frac{\pi lj}N$ with small $\lambda$ opens a gap of length about $2\lambda$ at $x_l$; the edges and the other gaps change by $O(\lambda^2)$, and there $A$ need not vanish. This is the mechanism of Theorem~\ref{thm:higher}.
+
+\subsection{Matrices with spectrum \texorpdfstring{$[-2,2]$}{[-2,2]} and the unit circle}\label{ss:circle}
+Let $\alpha=(\alpha_n)_{n\ge0}$ be a real sequence with $|\alpha_n|<1$ and $\alpha_n\to0$, and put $\alpha_{-1}=-1$. Let $J(\alpha)$ be the Jacobi matrix of the image under $e^{i\theta}\mapsto2\cos\theta$ of the probability measure on the unit circle with the Verblunsky coefficients $\alpha$. By the Geronimus relations \cite[Theorem~13.1.7]{Si2} its coefficients are
+\begin{equation}\label{eq:ger}
+p_m^2=(1-\alpha_{2m-3})(1-\alpha_{2m-2}^2)(1+\alpha_{2m-1}),\qquad q_m=(1-\alpha_{2m-1})\alpha_{2m}-(1+\alpha_{2m-1})\alpha_{2m-2}
+\end{equation}
+($m\ge1$ and $m\ge0$, respectively; the last term of $q_0$ is $0$). The spectrum of $J(\alpha)$ is $[-2,2]$. A change of variables in \eqref{eq:Lambda} shows that $\Lambda_A(J(\alpha))<\infty$ if and only if $\int W_A\log w\,d\theta>-\infty$, where
+\[
+W_A(\theta)=A(2\cos\theta)\sin^2\theta
+\]
+and $w$ is the density of the measure on the circle. Conversely, if $J$ has the spectrum $[-2,2]$ and $\Lambda_A(J)<\infty$, then $J=J(\alpha)$ for such an $\alpha$, by Rakhmanov's theorem. Let $\theta_k$ be the zeros of $W_A$ in $\R/2\pi\Z$ and let $2m_k$ be their orders. So $m_k=\frac12\mu(2\cos\theta_k)$ if $\theta_k\ne0,\pi$, while $0$ and $\pi$ are always critical, with $m_k=\mu(2)+1$ and $m_k=\mu(-2)+1$.
+
+Lukic \cite{Lu13} showed that \eqref{eq:simon} is false for the critical points $0,\pi$ with multiplicities $2,1$, and he proposed a modified conjecture \cite[Conjecture~1.2]{Lu13}. For the weight $W_A$ and real coefficients it says that
+\begin{equation}\label{eq:lj}
+\Lambda_A(J(\alpha))<\infty\iff\alpha=\sum_k\beta^{(k)}\ \text{ with }\ (S-e^{-i\theta_k})^{m_k}\beta^{(k)}\in\ell^2\ \text{ and }\ \beta^{(k)}\in\ell^{2m_k+2}\ \text{ for all }k .
+\end{equation}
+We show that one more term is needed. Put $w_k=e^{-i\theta_k}$. For sequences $\beta=(\beta^{(k)})$ with $\beta^{(k')}=\overline{\beta^{(k)}}$ whenever $\theta_{k'}=-\theta_k$ let
+\begin{equation}\label{eq:N3}
+\cN_3(\beta)_n=\sum\frac{w_{k_1}w_{k_2}}{(1-w_{k_1}w_{k_2})(1-w_{k_2}w_{k_3})}\,\beta^{(k_1)}_n\beta^{(k_2)}_n\beta^{(k_3)}_n ,
+\end{equation}
+where the sum is over the ordered triples of critical points for which $\theta_{k_1}+\theta_{k_2}+\theta_{k_3}$ is not critical. The denominators are not $0$: if, for instance, $w_{k_1}w_{k_2}=1$, then the sum of the three angles is $\theta_{k_3}$.
+
+\begin{theorem}\label{thm:cubic}
+Let the zeros of $A$ in $(-2,2)$ have multiplicity at most $6$, and let $\mu(\pm2)\le2$. Let $\alpha$ be as above, with $\sum_n|\alpha_{n+P}-\alpha_n|<\infty$ for some $P\ge1$. Then $\Lambda_A(J(\alpha))<\infty$ if and only if
+\begin{equation}\label{eq:C}
+\alpha=\sum_k\beta^{(k)}+\cN_3(\beta)+\rho\qquad\text{with $\beta^{(k)}$ as in \eqref{eq:lj} and }\rho\in\ell^2 .
+\end{equation}
+If, in addition, $\sum_{i=1}^3\frac1{m_{k_i}+1}\ge1$ for all triples in \eqref{eq:N3}, then $\cN_3(\beta)\in\ell^2$, and \eqref{eq:lj} is true for these $\alpha$. This is so if all zeros in $(-2,2)$ have multiplicity at most $4$ and $A(\pm2)\ne0$, and also if the only zero of $A$ in $[-2,2]$ is $0$, $1$ or $-1$.
+\end{theorem}
+
+In general the cubic term cannot be omitted, and \eqref{eq:lj} fails in both directions.
+
+\begin{theorem}\label{thm:fail}
+Let $\theta_0\in(0,\pi)\cap\pi\Q$ and $x_0=2\cos\theta_0$. The zeros of $A$ that are not mentioned below are arbitrary. In both cases let $c_0>0$ be small.
+\begin{enumerate}
+\item[(a)] Let $\mu(x_0)\ge6$, $x_0\ne\pm1$ and $A(2\cos3\theta_0)\ne0$. Let $\frac18<s\le\frac16$, $r_n=(n+1)^{-s}$ and
+\[
+\alpha_n=2c_0r_n\cos(\theta_0n),\qquad\alpha'_n=\alpha_n-\frac{c_0^3r_n^3}{2\sin^2\theta_0}\cos(3\theta_0n).
+\]
+\item[(b)] Let $\mu(2)\ge2$, $\mu(x_0)\ge4$, $x_0\ne0$ and $A(2\cos2\theta_0)\ne0$. Let $s_0>\frac18$, $s_1>\frac16$, $2s_0+4s_1\le1$, $r_n=(n+1)^{-s_0}$, $\tilde r_n=(n+1)^{-s_1}$ and
+\[
+\alpha_n=c_0r_n+2c_0\tilde r_n\cos(\theta_0n),\qquad\alpha'_n=\alpha_n-\frac{c_0^3r_n\tilde r_n^2}{\sin^2(\theta_0/2)}\cos(2\theta_0n).
+\]
+\end{enumerate}
+Then $\alpha$ has a decomposition as in \eqref{eq:lj}, but $\Lambda_A(J(\alpha))=\infty$. On the other hand $\Lambda_A(J(\alpha'))<\infty$, but $\alpha'$ has no such decomposition, and even $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha'\notin\ell^2$.
+\end{theorem}
+
+For $A=(x-\sqrt2)^6$ one can take $\theta_0=\frac\pi4$ in (a); the critical points are $\pm\frac\pi4,0,\pi$ with the multiplicities $3,3,1,1$. For $A=(2-x)^2(x-1)^4$ one can take $\theta_0=\frac\pi3$ in (b); the critical points are $0,\pm\frac\pi3,\pi$ with the multiplicities $3,2,2,1$. The correction $\alpha'-\alpha$ is the term \eqref{eq:N3}. Since $W_A$ is the product in \eqref{eq:simon} times a positive trigonometric polynomial, Theorem~\ref{thm:fail} is also a statement about the unit circle: Lukic's modified conjecture is false in both directions, for real coefficients.
+
+\subsection{Earlier work}
+\emph{Jacobi matrices.} Without a priori assumptions on the coefficients the following cases were known: $A=1$ (Killip and Simon \cite{KS}), $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), $A=U_l^2$ \cite[Theorem~6.4]{NPVY}, and $A=(4-x^2)^2$ for compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). In all of them the condition is \eqref{eq:r2} and $\ddj\in\ell^4$ (for $A=1$ simply $\ddj\in\ell^2$). If all zeros of $A$ in $[-2,2]$ are double and of the form $2\cos\pi r$, $r\in\Q\cap(0,1)$, then $U_l^2\le CA$ near $[-2,2]$ for some $l$, and the implication $\Lambda_A(J)<\infty\Rightarrow\ddj\in\ell^4$ follows from the case $U_l^2$. Safronov \cite[Theorem~0.1]{Saf} proved the equivalence in Theorem~\ref{thm:double}(a) for $\ddj\in\ell^3$ and $A(\pm2)\ne0$, and he suggested to use $J_0+Q$ and $J_0-Q$ together in order to reach $\ell^4$. For $A=(4-x^2)^{2k}$ Kupin \cite{Ku05} gave sufficient conditions. Gamboa, Nagel and Rouault \cite{GNR} derived sum rules with polynomial weights from large deviations. For general $A$ the criterion of \cite{NPVY} was not known in terms of explicit conditions on the coefficients.
+
+\emph{The unit circle.} Simon proved \eqref{eq:simon} for $\sum m_k=1$ \cite{Si1}, and Simon and Zlato\v{s} for $\sum m_k=2$ \cite{SZ}. Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ} proved for all multiplicities that, if $\alpha\in\ell^4$, the integral in \eqref{eq:simon} is finite if and only if the first condition on the right holds; Theorem~\ref{thm:double}(a) is the analogue for Jacobi matrices. Denisov and Kupin \cite{DK} transferred the criterion of \cite{NPVY} to the circle. Lukic disproved \eqref{eq:simon} in general and stated the modified conjecture; he wrote that he was not confident that it is true, because for slowly decaying coefficients combinations of three critical points can be new exceptional points of the measure \cite{Lu11,Lu13}. The modified conjecture is known for one critical point under an additional assumption \cite{Lu16}; one implication is known for one critical point \cite{Yan18} and, for real coefficients, for the critical points $0,\pi$ with multiplicities $2,1$ \cite[Theorem~9.1]{BSZ}. That it is false is due to Yan \cite{Yan26} (unrefereed preprint): for the critical points $0,\frac\pi2$ with multiplicities $3,3$ he gives a sequence that has the decomposition although the integral is $-\infty$. After a rotation and multiplication by a constant of modulus $1$ his sequence is the sequence $\alpha$ in Theorem~\ref{thm:fail}(a) for $\theta_0=\frac\pi4$ and $s=\frac3{20}$.
+
+As far as we know, the following is new: Theorem~\ref{thm:double} for general $A$, Theorems~\ref{thm:higher}, \ref{thm:x4}, \ref{thm:gaps}, \ref{thm:cubic}, and in Theorem~\ref{thm:fail} the failure of necessity, the statements for Jacobi matrices and part (b).
+
+\subsection{Idea of the proofs}
+Two facts are used throughout. First, for a two-sided $N$-periodic matrix the sum of the local terms of $H_A$ over a period has an exact spectral expression (Lemma~\ref{lem:energy}): only the gaps inside $[-2,2]$ and the part of the spectrum outside $[-2,2]$ contribute, and all contributions are positive. Near $J_0$ this gives the size of the energy in terms of edges and gaps, and Theorem~\ref{thm:gaps}. Second, a periodic sequence $\alpha$ and its negative $-\alpha$ lead by \eqref{eq:ger} to matrices with the same spectrum. So $H_A$ is an even functional of $\alpha$, although the map from $\alpha$ to the coefficients $p_n,q_n$ is not odd. Comparing terms of order three one gets the cubic part of $H_A$ in closed form (Lemma~\ref{lem:cubic}); every term in it contains a factor $A$ at one of the three frequencies. This implies Theorem~\ref{thm:double}(a), and it shows which quadratic correction of $\ddj$ is needed at a zero of higher multiplicity (Theorem~\ref{thm:higher}).
+
+For double zeros a small perturbation $x$ is split into slowly varying amplitudes of the waves at the critical frequencies and a remainder. The functional controls first differences of the amplitudes at zeros in $(-2,2)$ and second differences at $\pm2$. What remains is a quartic form in the amplitudes. Its values are energies of periodic matrices to leading order, so it is bounded from below by the contributions of the critical gaps. At $\pm2$ one also needs the coercivity of the second KdV energy.
+
+For $A=x^4$ the functional is a cubic trace polynomial of the matrix $J^2-2$, and its cubic terms have a sign after an interpolation inequality. For Theorems~\ref{thm:cubic} and \ref{thm:fail} we compute the gaps of $J(\alpha)$ for periodic $\alpha$ to third order. Three waves at critical frequencies open a gap at an energy at which $A$ need not vanish; the term $\cN_3$ closes this gap up to terms of order five. For multiplicities up to $6$ in $(-2,2)$ and up to $2$ at $\pm2$ the products of five pieces are in $\ell^2$.
+
+\subsection{What is open}\label{ss:open}
+The main open problem is to characterize $\Lambda_A(J)<\infty$ for all $J\in\cJ$ when $A$ has a zero of multiplicity at least $4$ in $[-2,2]$ and is not one of the weights of Theorem~\ref{thm:x4}. This is open even for one zero of multiplicity $4$ at a point $x_0\ne0$. More comments are in Section~\ref{s:open}.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Conventions}
+$C$ and $c$ are positive constants that depend only on $A$ and on the quantities that are indicated; $X\asymp Y$ means $cY\le X\le CY$. Sequences $x$ on $\Z$ are real. If $x_{2n}>-2$ for all $n$, then $J_x$ is the two-sided matrix with $p_n=1+x_{2n}/2$, $q_n=x_{2n+1}$; $J_0$ also denotes the two-sided free matrix. We call $x$ \emph{admissible} if it is finitely supported and $\|x\|_\infty\le1$. $\T$ is the unit circle. Let
+\[
+a(z)=A(z+z^{-1}),\qquad\text{so that}\quad a(z)=z^{-\deg b}\,b(z)^2A_1(z+z^{-1}),\quad b(1/z)=z^{-\deg b}\,b(z).
+\]
+In particular $a=|b|^2A_1(2\re z)$ on $\T$. If $\zeta\in\T$ is a zero of $b$ of order $n$, then it is a zero of $a$ of order $2n$; for $\zeta=\pm1$ we have $n=\mu(\pm2)\ge2$. For a Laurent polynomial $f(z)=\sum_kf_kz^k$ let $(f(S)x)_j=\sum_kf_kx_{j+k}$. The operator $a(S)$ is symmetric. We write
+\[
+\kappa(z)=\frac{z+1}{z-1},\qquad\kappa(-z)=\frac1{\kappa(z)},\qquad\kappa(e^{i\varphi})=-i\cot\tfrac\varphi2,\qquad\kappa(-e^{i\varphi})=i\tan\tfrac\varphi2 .
+\]
+
+A \emph{local form} of degree $r$ is a functional $T(x)=\sum_{j\in\Z}T_j(x)$, $T_j(x)=\sum_{k\in F}(u_k+(-1)^ju'_k)x_{j+k_1}\cdots x_{j+k_r}$, with a finite set $F\subset\Z^r$ and real coefficients. By H\"older's inequality $|T(x)|\le C\|x\|_r^r$. A \emph{wave} is a sequence $\zeta^j$, $\zeta\in\T$. For a finite sum $f$ of waves let $\av f$ be its mean value $\lim_n\frac1n\sum_{j=1}^nf_j$. If $x$ is a finite sum of waves, let $\av{T(x)}=\lim_n\frac1n\sum_{j=1}^nT_j(x)$. This number depends only on the functional $T$: evaluate $T$ at $x\one_{[1,n]}$ and divide by $n$.
+
+\subsection{The sum rule}
+Let $\Phi$ be the polynomial with $\Phi(0)=0$ and
+\[
+\Phi'(z)=zA(z)-\frac1\pi\int_{-2}^2\frac{A(t)-A(z)}{t-z}\sqrt{4-t^2}\,dt,\qquad c_A=\frac1\pi\int_{-2}^2A(t)\sqrt{4-t^2}\,dt,\qquad L=\deg\Phi=\deg A+2 .
+\]
+For a two-sided matrix $J$ let
+\begin{equation}\label{eq:hn}
+\fh_n(J)=\bigl\langle(\Phi(J)-\Phi(J_0))e_n,e_n\bigr\rangle-\tfrac{c_A}2\log(p_np_{n+1}).
+\end{equation}
+This is a real-analytic function of the coefficients $p_j,q_j$ with $|j-n|\le L$, the same function for all $n$, and it is linear in $A$. For finitely supported $x$ let $H_A(x)=\sum_n\fh_n(J_x)$. For a half-line matrix $J$ and $k\ge0$ let $t_k(J)=\langle(\Phi(J)-\Phi(J_0))e_k,e_k\rangle-c_A\log p_{k+1}$, where now $J_0$ is the half-line free matrix, and let $J(n)$ be the matrix with the coefficients $p_k,q_k$ of $J$ for $k<n$ and $1,0$ for $k\ge n$. We use the following results of \cite{NPVY} (Theorem~1.4, formula (10) and Corollary~2.3 there). For $J\in\cJ$:
+\begin{equation}\label{eq:NPVY}
+\Lambda_A(J)<\infty\iff\sum_kt_k(J)\text{ converges};\qquad\Lambda_A(J(n))=\sum_kt_k(J(n));\qquad\Lambda_A(J)\le\liminf_{n\to\infty}\Lambda_A(J(n)).
+\end{equation}
+
+\begin{lemma}\label{lem:trunc}
+Let $J$ be a half-line matrix with $p_n\to1$, $q_n\to0$, and let $|\ddj_j|\le1$ for $j\ge2n_0$. For $n>n_0$ let $x^{(n)}_j=\ddj_j$ if $2n_0\le j<2n$, and $x^{(n)}_j=0$ otherwise. Then $\Lambda_A(J)<\infty$ if and only if $\sup_nH_A(x^{(n)})<\infty$.
+\end{lemma}
+
+\begin{proof}
+$J-J_0$ is compact, so $J\in\cJ$. We have $H_A(x^{(n)})=\sum_{k\in\Z}\bigl(\langle(\Phi(J_{x^{(n)}})-\Phi(J_0))e_k,e_k\rangle-c_A\log(1+x^{(n)}_{2k+2}/2)\bigr)$. For $k\ge n_0+L$ the $k$-th term is $t_k(J(n))$, because $\langle\Phi(J)e_k,e_k\rangle$ depends only on the coefficients at distance at most $L$ from $k$. The other non-zero terms of the two sums are finitely many, their number does not depend on $n$, and they are bounded uniformly in $n$. So $\sum_kt_k(J(n))-H_A(x^{(n)})$ is bounded in $n$. If $\Lambda_A(J)<\infty$, then the partial sums of $\sum t_k(J)$ are bounded. The sum $\sum_kt_k(J(n))$ differs from the $n$-th partial sum by at most $2L+2$ bounded terms, so it is bounded too. Conversely, if $\sup_nH_A(x^{(n)})<\infty$, then $\Lambda_A(J(n))$ is bounded and the last part of \eqref{eq:NPVY} gives $\Lambda_A(J)<\infty$.
+\end{proof}
+
+We also need the following facts for $J\in\cJ$.
+\begin{equation}\label{eq:denisov}
+\text{If }\Lambda_A(J)<\infty,\text{ then }p_n\to1\text{ and }q_n\to0 .
+\end{equation}
+Indeed, since $\log^+s\le s$, the negative part of the logarithm in \eqref{eq:Lambda} is integrable. So $\Lambda_A(J)<\infty$ implies that $\sigma'_{ac}>0$ almost everywhere on $[-2,2]$, the essential spectrum is $[-2,2]$, and Denisov's theorem \cite{De} applies.
+\begin{equation}\label{eq:compare}
+\text{Whether }\Lambda_A(J)<\infty\text{ depends only on the zeros of $A$ in $[-2,2]$ and their multiplicities.}
+\end{equation}
+Indeed, by the same remark $\Lambda_A(J)<\infty$ if and only if $\sum_XF_A$ and $\int_{-2}^2\log^+(\,\cdot\,)A(y)\sqrt{4-y^2}\,dy$ are finite. If $A$ and $B$ have the same zeros in $[-2,2]$ with the same multiplicities, then $A\asymp B$ on $[-2,2]$ and $F_A\asymp F_B$ near $\pm2$, and only finitely many points of $X$ lie outside a neighbourhood of $[-2,2]$.
+
+\subsection{Periodic matrices}
+Let $J$ be two-sided and $N$-periodic. Let $\Delta$ be its discriminant, the trace of the transfer matrix over a period; it is a polynomial of degree $N$ with leading coefficient $(p_1\cdots p_N)^{-1}$, and the spectrum of $J$ is $\{|\Delta|\le2\}\subset\R$. Let $\varrho$ be the density of states, $\int f\,d\varrho=\frac1N\sum_{n=1}^N\langle f(J)e_n,e_n\rangle$, and let $\gamma\ge0$ be the Lyapunov exponent. The following facts are standard, see \cite{Te}. On the spectrum $\gamma=0$, and
+\begin{equation}\label{eq:floquet}
+\cosh(N\gamma)=\tfrac12|\Delta|\ \text{ on }\R\setminus\{|\Delta|\le2\},\qquad d\varrho(y)=\frac{|\Delta'(y)|\,dy}{\pi N\sqrt{4-\Delta(y)^2}}\ \text{ on }\{|\Delta|\le2\},
+\end{equation}
+\begin{equation}\label{eq:thouless}
+\int\log|y-t|\,d\varrho(t)=\gamma(y)+\frac1N\sum_{n=1}^N\log p_n\qquad(y\in\R).
+\end{equation}
+Let $E_A(J)=\frac1N\sum_{n=1}^N\fh_n(J)$ be the \emph{energy} per site.
+
+\begin{lemma}\label{lem:energy}
+With $F_A=0$ on $[-2,2]$ we have
+\begin{equation}\label{eq:energy}
+E_A(J)=\frac1\pi\int_{-2}^2\gamma(y)A(y)\sqrt{4-y^2}\,dy+\int F_A\,d\varrho\ \ge0 .
+\end{equation}
+In particular $E_A(J)$ depends only on $\Delta$. Moreover $H_A(x)\ge0$ for every finitely supported $x$ with $x_{2n}>-2$.
+\end{lemma}
+
+\begin{proof}
+From $\frac1\pi\int_{-2}^2\frac{\sqrt{4-t^2}}{t-z}dt=\sqrt{z^2-4}-z$ and the definition of $\Phi$ we get, for $z\notin[-2,2]$,
+\[
+\Phi'(z)=A(z)\sqrt{z^2-4}+\frac1\pi\int_{-2}^2\frac{A(t)\sqrt{4-t^2}}{z-t}\,dt ,
+\]
+where $\sqrt{z^2-4}\sim z$ at infinity. Let $U(y)=\frac1\pi\int_{-2}^2A(t)\sqrt{4-t^2}\log|y-t|\,dt$. We integrate this formula in the upper half-plane and take real parts on the real line. There $\sqrt{z^2-4}$ is positive for $z>2$, negative for $z<-2$ and imaginary on $(-2,2)$. Hence $U=\Phi-F_A+\mathrm{const}$ on $\R$. We integrate this against $d\varrho-d\varrho_0$, where $\varrho_0$ is the density of states of $J_0$, which is carried by $[-2,2]$. By \eqref{eq:thouless} and Fubini's theorem $\int U\,d\varrho=\frac1\pi\int_{-2}^2A\sqrt{4-t^2}\,\gamma\,dt+\frac{c_A}N\sum\log p_n$ and $\int U\,d\varrho_0=0$. As $\int\Phi\,d\varrho-\int\Phi\,d\varrho_0-\frac{c_A}N\sum\log p_n=E_A(J)$, this is \eqref{eq:energy}. For the last statement apply it to the periodic continuation of $x$ with a large period.
+\end{proof}
+
+\begin{lemma}\label{lem:size}
+Let $x_l=2\cos\frac{\pi l}N$. For $N$-periodic $J$ in a neighbourhood of $J_0$ the spectrum is $[E_-,E_+]$ without $N-1$ \textup{(}possibly empty\textup{)} intervals $(a_l,b_l)$, $a_l\le b_l$, near $x_l$, $1\le l\le N-1$; the numbers $E_\pm,a_l,b_l$ depend continuously on $J$ and are $\pm2,x_l,x_l$ for $J=J_0$. With $g_l=b_l-a_l$ and $d_l=\dist(x_l,[a_l,b_l])$
+\begin{equation}\label{eq:size}
+E_A(J)\asymp|E_+-2|^{\mu(2)+2}+|E_-+2|^{\mu(-2)+2}+\sum_{l=1}^{N-1}g_l^2(g_l+d_l)^{\mu(x_l)},
+\end{equation}
+with constants that depend on $A$ and $N$. Moreover, as $J\to J_0$, the contribution of $(a_l,b_l)$ to \eqref{eq:energy} is
+\begin{equation}\label{eq:gapterm}
+(1+o(1))\,\frac1\pi\int_{a_l}^{b_l}\bigl((y-a_l)(b_l-y)\bigr)^{1/2}A(y)\,dy ,
+\end{equation}
+and if $\mu(\pm2)=2$, the contribution of a neighbourhood of $\pm2$ is $(1+o(1))\frac5{128}A''(\pm2)(E_\pm\mp2)^4$.
+\end{lemma}
+
+\begin{proof}
+For $J_0$ we have $\Delta(2\cos\theta)=2\cos N\theta$. So $(-1)^l\Delta$ has at $x_l$ a maximum with the value $2$ and the second derivative $-2N^2/(4-x_l^2)$; $\Delta'(2)=N^2$, $|\Delta'(-2)|=N^2$; $|\Delta|<2$ at the other points of $[-2,2]$ and $|\Delta|>2$ outside. The coefficients of $\Delta$ depend continuously on $J$, and at the $N-1$ critical points of $\Delta$ always $|\Delta|\ge2$. So for $J$ near $J_0$ the function $f=(-1)^l\Delta$ is concave near $x_l$ with a maximum $\ge2$. Hence $\{f>2\}=(a_l,b_l)$ there, and $f(y)-2=(1+o(1))\frac{N^2}{4-x_l^2}(y-a_l)(b_l-y)$. By \eqref{eq:floquet}
+\[
+\gamma(y)=(1+o(1))\Bigl(\frac{(y-a_l)(b_l-y)}{4-x_l^2}\Bigr)^{1/2}\qquad\text{on }(a_l,b_l),
+\]
+and \eqref{eq:gapterm} follows. Near $x_l$ we have $A(y)\asymp|y-x_l|^\mu$ with $\mu=\mu(x_l)$. As $|y-x_l|\le g_l+d_l$ on the gap, the integral in \eqref{eq:gapterm} is at most $Cg_l^2(g_l+d_l)^\mu$. It is at least $cg_l^2(g_l+d_l)^\mu$, because $|y-x_l|\ge\frac18(g_l+d_l)$ on one of the intervals $[a_l+\frac18g_l,a_l+\frac38g_l]$ and $[b_l-\frac38g_l,b_l-\frac18g_l]$.
+
+Near $2$ there is exactly one solution $E_+$ of $\Delta=2$, and $\Delta(y)-2=(1+o(1))N^2(y-E_+)$. Let $u=E_+-2$. If $u<0$, the interval $(E_+,2)$ contributes $\frac1\pi\int_{E_+}^2\gamma A\sqrt{4-y^2}\,dy$ with $\gamma(y)=(1+o(1))(y-E_+)^{1/2}$. If $u>0$, then $(2,E_+)$ contributes $\int_2^{E_+}F_A\,d\varrho$ with $d\varrho=(1+o(1))(2\pi)^{-1}(E_+-y)^{-1/2}dy$. As $A(y)\asymp|y-2|^{\mu(2)}$ and $F_A(y)\asymp(y-2)^{\mu(2)+3/2}$ for $y>2$, both are $\asymp|u|^{\mu(2)+2}$. If $\mu(2)=2$, then $A(y)=(\frac12A''(2)+o(1))(y-2)^2$ and $F_A(y)=(\frac27A''(2)+o(1))(y-2)^{7/2}$, and the constants follow from $\int_0^1s^{1/2}(1-s)^{5/2}ds=\frac{5\pi}{128}$ and $\int_0^1s^{7/2}(1-s)^{-1/2}ds=\frac{35\pi}{128}$. The edge at $-2$ is treated in the same way. In the rest of $[-2,2]$ we have $|\Delta|<2$ and $\gamma=0$, and in the rest of $\R\setminus[-2,2]$ there is no spectrum.
+\end{proof}
+
+\subsection{The Geronimus relations for periodic sequences}
+Let $N\ge1$, $P=2N$, and let $v=(v_n)_{n\in\Z}$ be a real $P$-periodic sequence with $|v_n|<1$. Let $J(v)$ be the two-sided $N$-periodic matrix whose coefficients are given by \eqref{eq:ger} with $v$ in place of $\alpha$, for all $m\in\Z$. For $z=e^{i\theta}$ let
+\begin{equation}\label{eq:Mv}
+M_v(\theta)=z^{-N}\prod_{n=P-1}^{0}(1-v_n^2)^{-1/2}\begin{pmatrix}z&-v_n\\-v_nz&1\end{pmatrix}=\begin{pmatrix}\fa&\fb\\\overline{\fb}&\overline{\fa}\end{pmatrix},\qquad|\fa|^2-|\fb|^2=1,
+\end{equation}
+where the factor with $n=0$ is on the right. (Each factor, multiplied by $z^{-1/2}$, is in $SU(1,1)$.)
+
+\begin{lemma}\label{lem:disc}
+The discriminant of $J(v)$ satisfies $\Delta(2\cos\theta)=\tr M_v(\theta)=2\re\fa(\theta)$. The matrices $J(v)$ and $J(-v)$ have the same discriminant, so $E_A(J(-v))=E_A(J(v))$.
+\end{lemma}
+
+\begin{proof}
+Let $(\Phi_n,\Phi_n^*)$ be a solution of $\Phi_{n+1}=z\Phi_n-v_n\Phi_n^*$, $\Phi^*_{n+1}=\Phi_n^*-v_nz\Phi_n$, $n\in\Z$, and let $\sigma_m=z^{-m}(\Phi_{2m}+\Phi_{2m}^*)$. We claim that
+\begin{equation}\label{eq:three}
+(z+z^{-1})\sigma_m=\frac{1-v_{2m-1}}{1-v_{2m+1}}\,\sigma_{m+1}+q_m\sigma_m+(1-v_{2m-1}^2)(1-v_{2m-2}^2)\,\sigma_{m-1}
+\end{equation}
+with $q_m$ as in \eqref{eq:ger}. Write $\Phi=\Phi_{2m}$, $\Phi^*=\Phi^*_{2m}$, $e=v_{2m-1}$. Two steps forward and two steps backward give
+\begin{align*}
+z^{m+1}\sigma_{m+1}&=(1-v_{2m+1})\bigl[z^2\Phi+\Phi^*-v_{2m}z(\Phi+\Phi^*)\bigr],\\
+(1-e^2)(1-v_{2m-2}^2)z^{m-1}\sigma_{m-1}&=z^{-2}(\Phi+e\Phi^*)+\Phi^*+e\Phi+v_{2m-2}z^{-1}(1+e)(\Phi+\Phi^*),
+\end{align*}
+and \eqref{eq:three} follows by inserting this. The product of the coefficient of $\sigma_{m+1}$ in the equation for $m$ and of the coefficient of $\sigma_m$ in the equation for $m+1$ is $p_{m+1}^2$. Therefore $y_m=\lambda_m\sigma_m$ with suitable $\lambda_m>0$ solves $p_{m+1}y_{m+1}+q_my_m+p_my_{m-1}=(z+z^{-1})y_m$, where
+\[
+\frac{\lambda_{m+1}}{\lambda_m}=\frac{1-v_{2m-1}}{(1-v_{2m+1})\,p_{m+1}},\qquad\frac{\lambda_{m+N}}{\lambda_m}=\prod_{m=1}^N\frac1{p_m}=\prod_{n=0}^{P-1}(1-v_n^2)^{-1/2} .
+\]
+If $(\Phi_{n+P},\Phi^*_{n+P})=\nu z^N\prod_n(1-v_n^2)^{1/2}(\Phi_n,\Phi^*_n)$, that is, if $\nu$ is an eigenvalue of $M_v$, then $\sigma_{m+N}=\nu\prod_n(1-v_n^2)^{1/2}\sigma_m$ and $y_{m+N}=\nu y_m$. If $z^2\ne1$, the linear map $(\Phi_{2m},\Phi_{2m}^*)\mapsto(y_m,y_{m+1})$ is injective: if $\sigma_m=\sigma_{m+1}=0$, then $\Phi^*=-\Phi$ and $(z^2-1)\Phi=0$. So $M_v$ and the transfer matrix of $J(v)$ over a period, both of determinant $1$, are similar for $z^2\ne1$, and by continuity their traces agree for all $\theta$. Finally $M_{-v}=\diag(1,-1)M_v\diag(1,-1)$, and $E_A$ depends only on the discriminant by Lemma~\ref{lem:energy}.
+\end{proof}
+
+By the last formula in the proof $\fa$ is an even and $\fb$ an odd function of $v$. For $v=0$ we have $\fa=e^{iN\theta}$, $\fb=0$. Let $\theta_h=\frac{\pi h}N$, $h\in\Z/P\Z$, and
+\[
+\hat v_h=\frac1P\sum_{n=0}^{P-1}v_ne^{i\theta_hn},\qquad w_h=e^{-i\theta_h},\qquad\text{so that}\quad v_n=\sum_h\hat v_hw_h^n,\quad\hat v_{-h}=\overline{\hat v_h}.
+\]
+Let $|v|=\max|v_n|\asymp\max|\hat v_h|$. For small $|v|$ the function $\im\fa$ has exactly one zero $\theta_h^*=\theta_h+s_h$ near $\theta_h$, because this is true and the zero is simple for $v=0$. Put $q_h=|\fb(\theta_h^*)|$, and let $2m_h$ be the order of the zero of $W_A$ at $\theta_h$ ($m_h=0$ if $W_A(\theta_h)\ne0$).
+
+\begin{lemma}\label{lem:gapsJv}
+For small $|v|$, with constants that depend on $A$ and $P$,
+\begin{equation}\label{eq:qh}
+\bigl|q_h-P|\hat v_h|\bigr|\le C|v|^3,\qquad|s_h|\le C|v|^2,\qquad E_A(J(v))\asymp\sum_{h\in\Z/P\Z}q_h^2(|s_h|+q_h)^{2m_h}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+$\fa$ and $\fb$ are real-analytic in $(\theta,v)$. Since $\fa$ is even in $v$, $s_h=O(|v|^2)$. The part of $\fb$ that is linear in $v$ is $-z^N\sum_nv_nz^{-n-1}$, and $\fb$ is odd in $v$; so $q_h=P|\hat v_{-h}|+O(|v|^3)$.
+
+By Lemma~\ref{lem:disc} the point $2\cos\theta$ is in a gap of $J(v)$ or outside its spectrum if and only if $(\re\fa)^2>1$, that is $|\fb|>|\im\fa|$. For $v=0$ the derivative of $\im\fa=\sin N\theta$ at $\theta_h$ is $\pm N$. So for small $|v|$ and $\theta=\theta_h^*+t$, $|t|\le c$, we have $\frac N2|t|\le|\im\fa|\le2N|t|$ and $\bigl||\fb|-q_h\bigr|\le C|v||t|$. Hence near $\theta_h$ the set $\{|\fb|>|\im\fa|\}$ is empty if $q_h=0$, and otherwise it is an interval around $\theta_h^*$ of length $\asymp q_h$. Let $1\le h\le N-1$. Since $\theta\mapsto2\cos\theta$ is a diffeomorphism near $\theta_h$, the gap of $J(v)$ at $x_h$ has $g_h\asymp q_h$, $d_h\le C|s_h|$ and $|s_h|\le C(d_h+g_h)$. So $g_h^2(g_h+d_h)^{\mu(x_h)}\asymp q_h^2(|s_h|+q_h)^{2m_h}$. For real $v$ we have $M_v(-\theta)=\overline{M_v(\theta)}$; so $q_{-h}=q_h$, $s_{-h}=-s_h$, and $s_0=s_N=0$. The interval at $\theta=0$ is $(-\omega,\omega)$ with $\omega\asymp q_0$ (or empty), and $E_+=2\cos\omega$. So $|E_+-2|^{\mu(2)+2}\asymp q_0^{2\mu(2)+4}=q_0^{2+2m_0}$. The same holds at $\pi$. Now \eqref{eq:qh} follows from \eqref{eq:size}.
+\end{proof}
+
+\subsection{Taylor expansion}
+For admissible $x$ we expand the terms \eqref{eq:hn} at $J_0$. By \cite[Lemma~6.8]{NPVY} there is no linear part, and the quadratic part is $\frac12\langle A(J_0)x,x\rangle$. So
+\begin{equation}\label{eq:taylor}
+H_A(x)=T_2(x)+T_3(x)+T_4(x)+O(\|x\|_5^5),\qquad T_2(x)=\tfrac12\sum_jx_j(a(S)x)_j,
+\end{equation}
+where $T_r$ is a local form of degree $r$ whose coefficients are linear in $A$. If $x$ is $2N$-periodic with small $\|x\|_\infty$, then $E_A(J_x)=2\av{T_2(x)+T_3(x)+T_4(x)}+O(\|x\|_\infty^5)$; the factor $2$ appears because a site $n$ corresponds to two indices $j$.
+
+Let $\Sigma_\pm=\{z\in(\C\setminus0)^3:z_1z_2z_3=\pm1\}$ and let $R_\pm$ be the ring of the restrictions of Laurent polynomials to $\Sigma_\pm$. For $u=\sum_ku_kz_1^{k_1}z_2^{k_2}z_3^{k_3}$ the functional $\mathcal C_\pm[u](x)=\sum_j(\pm1)^j\sum_ku_kx_{j+k_1}x_{j+k_2}x_{j+k_3}$ depends only on the restriction of $u$ to $\Sigma_\pm$, since multiplication by $z_1z_2z_3$ is the shift $j\mapsto j+1$. So every local form $T$ of degree $3$ is $\frac16(\mathcal C_+[s^+]+\mathcal C_-[s^-])$ with symmetric $s^\pm\in R_\pm$. We call $(s^+,s^-)$ the \emph{symbol} of $T$. If $x_j=\sum_\zeta c_\zeta\zeta^j$ is a finite sum of waves, then
+\begin{equation}\label{eq:symbol}
+\av{T(x)}=\frac16\sum s^\pm(\zeta_1,\zeta_2,\zeta_3)\,c_{\zeta_1}c_{\zeta_2}c_{\zeta_3},
+\end{equation}
+where the sum is over the ordered triples of frequencies with $\zeta_1\zeta_2\zeta_3=\pm1$, and the sign in $s^\pm$ is that of the product. The map $x_j\mapsto(-1)^jx_j$ turns $J_x$ into a matrix that is unitarily equivalent to $-J_x$. So it exchanges the statements for $s^+$ and for $s^-$ if $A(y)$ is replaced by $A(-y)$ and $z$ by $-z$.
+
+Let $y_j=\sum_\zeta\xi_\zeta\zeta^j$ be a real finite sum of waves with $\zeta\ne\pm1$. Put
+\begin{equation}\label{eq:K}
+\alpha^y_j=\sum_\zeta\frac{\xi_\zeta\,\zeta^{j+2}}{\zeta-\zeta^{-1}},\qquad K(y)_j=\frac18\sum_{\zeta,\zeta'}\bigl[\kappa(\zeta)\kappa(\zeta')+(-1)^j\kappa(-\zeta)\kappa(-\zeta')\bigr]\xi_\zeta\xi_{\zeta'}(\zeta\zeta')^j .
+\end{equation}
+Then for $\lambda\to0$ the coefficient sequence $x$ of the two-sided matrix $J(\lambda\alpha^y)$ is
+\begin{equation}\label{eq:gerexp}
+x_j=\lambda y_j-\lambda^2K(y)_j+O(\lambda^3).
+\end{equation}
+Indeed, let $\alpha=\lambda\alpha^y$. By \eqref{eq:ger} and $2(p-1)=\log p^2+\frac14(\log p^2)^2+O(|\log p^2|^3)$, up to terms of order three $x_j$ is $\alpha_{j-1}-\alpha_{j-3}$ minus
+\[
+\alpha_{j-2}(\alpha_{j-1}+\alpha_{j-3})\ \text{ for odd }j,\qquad\alpha_{j-2}^2+\tfrac14(\alpha_{j-1}+\alpha_{j-3})^2\ \text{ for even }j .
+\]
+Here $\alpha_{j-1}-\alpha_{j-3}=\lambda y_j$. If $C=\frac12(\zeta+\zeta^{-1})$ and $D=\zeta-\zeta^{-1}$, then $\kappa(\zeta)=2(C+1)/D$ and $\kappa(-\zeta)=2(C-1)/D$, and the two quadratic expressions are equal to $\lambda^2K(y)_j$.
+
+\begin{lemma}\label{lem:cubic}
+The symbol of $T_3$ is
+\begin{equation}\label{eq:cubic}
+s^\pm(z)=\frac14\sum_{i=1}^3a(z_i)\,\kappa(\pm z_j)\,\kappa(\pm z_k),\qquad\{i,j,k\}=\{1,2,3\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $y$ be real and $2N$-periodic without the frequencies $\pm1$. By Lemma~\ref{lem:disc} the energy $E_A(J(\lambda\alpha^y))$ is an even function of $\lambda$. By \eqref{eq:taylor} and \eqref{eq:gerexp} its coefficient of $\lambda^3$ is $2\av{T_3(y)}-2\av{K(y)\cdot a(S)y}$. So
+\[
+\av{T_3(y)}=\av{K(y)\cdot a(S)y}.
+\]
+Both sides are polynomials in the amplitudes $\xi_\zeta$ of $y$, and the identity holds on the real subspace $\{\xi_{\bar\zeta}=\overline{\xi_\zeta}\}$; so it holds for all complex $\xi_\zeta$. Comparing the coefficients of $\xi_{z_1}\xi_{z_2}\xi_{z_3}$ we get \eqref{eq:cubic} for distinct $2N$-th roots of unity $z_i\ne\pm1$ with $z_1z_2z_3=\pm1$. As $N$ varies, these points are dense in $\Sigma_\pm\cap\T^3$, hence Zariski dense in $\Sigma_\pm$.
+\end{proof}
+
+On $\Sigma_+$ we have $\kappa(z_1)\kappa(z_2)+\kappa(z_2)\kappa(z_3)+\kappa(z_3)\kappa(z_1)=-1$, the addition formula of the cotangent. Therefore
+\begin{equation}\label{eq:cubic2}
+4s^+(z)=a(z_1)\kappa(z_2)\kappa(z_3)-a(z_2)\bigl(1+\kappa(z_2)\kappa(z_3)\bigr)+\kappa(z_2)\,\kappa(z_1)\bigl(a(z_3)-a(z_2)\bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:values}
+Let $\zeta,\zeta'\in\T$ be zeros of $a$ and let $\omega\zeta\zeta'=\pm1$. Then $s^\pm(\omega,\zeta,\zeta')=\frac14a(\omega)\kappa(\pm\zeta)\kappa(\pm\zeta')$ if $\zeta,\zeta'\ne\pm1$, and $s^\pm(\omega,\zeta,\zeta')=0$ if one of $\zeta,\zeta'$ is $1$ or $-1$.
+\end{lemma}
+
+\begin{proof}
+By symmetry we consider $s^+$. If none of $\omega,\zeta,\zeta'$ is $1$, then \eqref{eq:cubic} gives $s^+=\frac14a(\omega)\kappa(\zeta)\kappa(\zeta')$, and $\kappa(-1)=0$. Suppose that exactly one of the three numbers is $1$, and call the others $\xi,\bar\xi$. Then $a(\xi)=a(\bar\xi)=0$: this is clear if $\omega=1$, and otherwise $\xi$ or $\bar\xi$ is one of $\zeta,\zeta'$. We use \eqref{eq:cubic2} near $(1,\xi,\bar\xi)$. The function $a(z_3)-a(z_2)$ vanishes for $z_1=1$, and it vanishes to second order at our point, because the zeros of $a$ on $\T$ are at least double. So its product with $\kappa(z_1)$, which has a simple pole, tends to $0$, and $s^+=\frac14a(1)\kappa(\xi)\kappa(\bar\xi)$. This is the assertion if $\omega=1$, and it is $0$ if $\zeta$ or $\zeta'$ is $1$. If all three numbers are $1$, let $z_i=e^{s_i}$, $s_1+s_2+s_3=0$. As $a$ has a zero of order at least $4$ at $1$ and $\kappa(e^s)=2/s+O(s)$, the function $s_1s_2s_3\,s^+$ vanishes to order at least $5$ at $0$, and $s^+(1,1,1)=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:quartic}
+Let $y=\sum_{\zeta\in\Omega}\xi_\zeta\zeta^j$ be real, with a finite set $\Omega\subset\T$ of zeros of $a$. Define $K(y)$ by \eqref{eq:K} with the sum over $\zeta,\zeta'\in\Omega\setminus\{1,-1\}$, and let
+\[
+Q_A(y)=\av{T_4(y)}-\tfrac12\av{K(y)\cdot a(S)K(y)} .
+\]
+Let $V$ be a real finite sum of waves, and let $x^\lambda$ be real sums of waves with frequencies in a fixed finite set and $x^\lambda=\lambda y+\lambda^2V+O(\lambda^3)$ as $\lambda\to0$. Then
+\[
+\av{T_2(x^\lambda)+T_3(x^\lambda)+T_4(x^\lambda)}=\lambda^4\Bigl(\tfrac12\bigl\langle(V+K(y))\cdot a(S)(V+K(y))\bigr\rangle+Q_A(y)\Bigr)+O(\lambda^5).
+\]
+\end{lemma}
+
+\begin{proof}
+As $a(S)y=0$, $\av{T_2(x^\lambda)}=\frac12\lambda^4\av{V\cdot a(S)V}+O(\lambda^5)$. By Lemma~\ref{lem:values} and \eqref{eq:symbol} $\av{T_3(y)}=0$, and the part of $\av{T_3}$ that is linear in $V=\sum_\omega c_\omega\omega^j$ and quadratic in $y$ is
+\[
+\frac12\sum_{\omega\zeta\zeta'=\pm1}s^\pm(\omega,\zeta,\zeta')\,c_\omega\xi_\zeta\xi_{\zeta'}=\av{K(y)\cdot a(S)V} .
+\]
+So $\av{T_3(x^\lambda)}=\lambda^4\av{K(y)\cdot a(S)V}+O(\lambda^5)$. Finally $\av{T_4(x^\lambda)}=\lambda^4\av{T_4(y)}+O(\lambda^5)$.
+\end{proof}
+
+\section{A priori \texorpdfstring{$\ell^4$}{l4}: proof of Theorem~\ref{thm:double}\textup{(a)}}\label{s:apriori}
+
+\begin{proposition}\label{prop:ideal}
+There is a quadratic map $B(x)_j=\sum_{k,l}(u_{kl}+(-1)^ju'_{kl})x_{j+k}x_{j+l}$ \textup{(}a finite sum\textup{)} such that $T_3(x)=\sum_j(b(S)x)_jB(x)_j$ for all finitely supported $x$. Hence $|T_3(x)|\le C\|b(S)x\|_2\|x\|_4^2$.
+\end{proposition}
+
+\begin{proof}
+If $s^+=\sum_ib(z_i)D_i$ with $D_i\in R_+$, then $\mathcal C_+[b(z_1)D_1](x)=\sum_j\sum_kD_{1,k}(b(S)x)_{j+k_1}x_{j+k_2}x_{j+k_3}$, and similarly for $i=2,3$. So we have to show that $s^\pm$ is in the ideal $I_\pm$ of $R_\pm$ generated by $b(z_1),b(z_2),b(z_3)$. By symmetry it suffices to consider $s^+$. The ring $R_+\cong\C[z_1^{\pm1},z_2^{\pm1}]$ is Noetherian. So it is enough to show for every common zero $p=(\zeta_1,\zeta_2,\zeta_3)\in\Sigma_+$ of the generators that $s^+$ is in the ideal generated by them in the ring $\cO_p$ of convergent power series at $p$. The $\zeta_i$ are zeros of $b$ and lie on $\T$.
+
+\emph{Case 1: $\zeta_i\ne1$ for all $i$.} Then the $\kappa(z_i)$ are in $\cO_p$, $b$ divides $a$, and \eqref{eq:cubic} gives the claim.
+
+\emph{Case 2: exactly one $\zeta_i$ is $1$,} say $\zeta_1=1$, and $\zeta_2=\zeta$, $\zeta_3=\zeta^{-1}$. The first two terms in \eqref{eq:cubic2} are in the ideal. For the third one let $w=z_1z_2=z_3^{-1}$. Then $a(z_3)=a(w)$, $\kappa(z_1)=(z_1+1)z_2/(w-z_2)$, and
+\[
+\kappa(z_1)\bigl(a(z_3)-a(z_2)\bigr)=(z_1+1)\,z_2\,\frac{a(w)-a(z_2)}{w-z_2}.
+\]
+Let $n$ be the order of the zero $\zeta$ of $b$. Then $a(w)=(w-\zeta)^{2n}f(w)$ with $f$ analytic near $\zeta$, and
+\[
+\frac{a(w)-a(z_2)}{w-z_2}=(w-\zeta)^{2n}\,\frac{f(w)-f(z_2)}{w-z_2}+f(z_2)\sum_{i=0}^{2n-1}(w-\zeta)^i(z_2-\zeta)^{2n-1-i}.
+\]
+Every term is divisible by $(w-\zeta)^n$ or by $(z_2-\zeta)^n$. Up to units of $\cO_p$ these are $b(w)=b(1/z_3)$, hence $b(z_3)$, and $b(z_2)$.
+
+\emph{Case 3: two of the $\zeta_i$ are $1$.} Then $p=(1,1,1)$. Let $n=\mu(2)\ge2$ be the order of the zero $1$ of $b$, and $z_i=e^{s_i}$, $s_1+s_2+s_3=0$. By \eqref{eq:cubic} $s_1s_2s_3\,s^+$ vanishes at $p$ to order at least $2n+1$, so $s^+$ vanishes to order at least $2n-2$. The ideal is generated by $s_1^n,s_2^n,(s_1+s_2)^n$. It contains every monomial $s_1^is_2^j$ with $i+j\ge2n-2$: this is clear unless $i=j=n-1$, and $s_1^{n-2}(s_1+s_2)^n-n\,s_1^{n-1}s_2^{n-1}$ is in the ideal generated by $s_1^n$ and $s_2^n$.
+\end{proof}
+
+For admissible $x$ we have $\|x\|_5^5\le\|x\|_4^4$ and $T_2(x)\asymp\|b(S)x\|_2^2$, since $a=|b|^2A_1(2\re z)$ on $\T$. So \eqref{eq:taylor} and Proposition~\ref{prop:ideal} give
+\begin{equation}\label{eq:two}
+c\,\|b(S)x\|_2^2-C\|x\|_4^4\le H_A(x)\le C\bigl(\|b(S)x\|_2^2+\|x\|_4^4\bigr).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:double}\textup{(a)}]
+Let $\ddj\in\ell^4$. Then $p_n\to1$ and $q_n\to0$. Let $x^{(n)}$ be as in Lemma~\ref{lem:trunc}. By \eqref{eq:two} $\sup_nH_A(x^{(n)})<\infty$ if and only if $\sup_n\|b(S)x^{(n)}\|_2<\infty$. The sequences $b(S)x^{(n)}$ and $b(S)\,\ddj$ agree at the indices $j$ with $2n_0\le j<2n-\deg b$, and $b(S)x^{(n)}$ has at most $2\deg b$ other non-zero entries, which are bounded. So the last condition is \eqref{eq:r2}, and Lemma~\ref{lem:trunc} gives the claim.
+\end{proof}
+
+\begin{remark}
+The upper bound in \eqref{eq:two} has a one-line proof: $H_A(x)\le H_A(x)+H_A(-x)=2T_2(x)+O(\|x\|_4^4)$, because $H_A(-x)\ge0$. This is the suggestion of Safronov \cite{Saf}. The lower bound needs the cubic term.
+\end{remark}
+
+\section{Double zeros: proof of Theorem~\ref{thm:double}\textup{(b)}}\label{s:double}
+
+In this section all zeros of $A$ in $[-2,2]$ have multiplicity $2$. We shall prove the following.
+
+\begin{proposition}\label{prop:coercive}
+There are $\delta,c>0$ such that $H_A(x)\ge c\|x\|_4^4$ for all finitely supported $x$ with $\|x\|_\infty\le\delta$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\ref{thm:double}\textup{(b)} from Proposition~\ref{prop:coercive}]
+The two-sided inequality follows from \eqref{eq:two}. The implication ``$\Leftarrow$'' is part (a). Let $J\in\cJ$ and $\Lambda_A(J)<\infty$. By \eqref{eq:denisov} $\ddj_j\to0$. We choose $n_0$ with $|\ddj_j|\le\min(\delta,1)$ for $j\ge2n_0$. By Lemma~\ref{lem:trunc} and Proposition~\ref{prop:coercive} $c\|x^{(n)}\|_4^4\le H_A(x^{(n)})\le C$ for all $n$. So $\ddj\in\ell^4$, and \eqref{eq:r2} follows from part (a).
+\end{proof}
+
+If $A$ has no zeros in $[-2,2]$, then $T_2(x)\ge c\|x\|_2^2$, the other terms in \eqref{eq:taylor} are at most $C\|x\|_\infty\|x\|_2^2$, and Proposition~\ref{prop:coercive} is clear. So let the set $Z\subset\T$ of the zeros of $b$ be non-empty. We have $Z=\overline Z$. Let $Z_0=Z\setminus\{1,-1\}$ and let $n_\zeta$ be the order of the zero $\zeta$ of $b$; so $n_\zeta=1$ for $\zeta\in Z_0$ and $n_\zeta=2$ for $\zeta=\pm1$. For $\zeta=e^{i\theta}\in Z_0$ let
+\[
+A_\zeta=\tfrac12A''(2\cos\theta)>0,\qquad D_\zeta=4A_\zeta\sin^2\theta,\qquad\text{so}\quad a(e^{i(\theta+\varphi)})=D_\zeta\varphi^2+O(\varphi^3).
+\]
+If $\pm1\in Z$, let $A_{\pm1}=\frac12A''(\pm2)>0$, so $a(\pm e^{i\varphi})=A_{\pm1}\varphi^4+O(\varphi^6)$. Let $\cV$ be the space of all $V=(V_\zeta)_{\zeta\in Z}$ with $V_{\bar\zeta}=\overline{V_\zeta}$, and for $V\in\cV$ let $y^V_j=\sum_{\zeta\in Z}V_\zeta\zeta^j$. We put $V_{\pm1}=A_{\pm1}=0$ if $\pm1\notin Z$. For $\zeta=e^{i\theta}$, $0<\theta<\pi$, let
+\[
+g_\zeta(V)=V_1\cot\tfrac\theta2-V_{-1}\tan\tfrac\theta2 .
+\]
+Sums over $\zeta\in Z_0^+$ are sums over the $\zeta\in Z_0$ with $\im\zeta>0$.
+
+\subsection{The quartic form}
+
+\begin{lemma}\label{lem:lower}
+For $V\in\cV$ and $Q_A$ as in Lemma~\ref{lem:quartic}
+\begin{equation}\label{eq:lower}
+Q_A(y^V)\ge\tfrac58\bigl(A_1V_1^4+A_{-1}V_{-1}^4\bigr)+\sum_{\zeta\in Z_0^+}\Bigl(A_\zeta|V_\zeta|^4+\tfrac14D_\zeta\,g_\zeta(V)^2|V_\zeta|^2\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: all $\zeta\in Z$ are roots of unity.} Let $\zeta^{2N}=1$ for all $\zeta\in Z$, and let $x^\lambda=\lambda y^V-\lambda^2K(y^V)$. By Lemma~\ref{lem:quartic} $E_A(J_{x^\lambda})=2\lambda^4Q_A(y^V)+O(\lambda^5)$. We compute edges and gaps of $J_{x^\lambda}$ to first order in $\lambda$. If $x_j=\zeta^j$ and $u_n=\eta^n$ with $\zeta,\eta\in\T$, then
+\begin{equation}\label{eq:first}
+\bigl((J_x-J_0)u\bigr)_n=\zeta\bigl(1+\re(\zeta\eta)\bigr)(\zeta^2\eta)^n .
+\end{equation}
+Let $1\le l\le N-1$ and $\eta=e^{i\pi l/N}$. On the sequences with $u_{n+N}=(-1)^lu_n$ the operator $J_0$ has the double eigenvalue $x_l$ with the eigenvectors $\eta^n,\bar\eta^n$. By \eqref{eq:first} the wave $\zeta^j$ in $y^V$ contributes to the diagonal entries of the first order perturbation on this eigenspace only if $\zeta^2=1$, and to the entry from $\eta^n$ to $\bar\eta^n$ only if $\zeta=\pm\bar\eta$; for $\zeta=-\bar\eta$ the contribution is $0$, and for $\zeta=\bar\eta$ it is $2\bar\eta V_{\bar\eta}$. So
+\[
+a_l,b_l=x_l+\lambda\bigl(c_l\mp2|V_\eta|\bigr)+O(\lambda^2),\qquad c_l=\bigl(1+\cos\tfrac{\pi l}N\bigr)V_1-\bigl(1-\cos\tfrac{\pi l}N\bigr)V_{-1}=\sin\tfrac{\pi l}N\,g_\eta(V),
+\]
+with $V_\eta=0$ if $\eta\notin Z$. In the same way $E_+=2+2\lambda V_1+O(\lambda^2)$ and $E_-=-2-2\lambda V_{-1}+O(\lambda^2)$. By Lemma~\ref{lem:size} the contributions of $\pm2$ to $E_A(J_{x^\lambda})$ are $\frac{5}{128}\cdot2A_{\pm1}(2\lambda V_{\pm1})^4+o(\lambda^4)$, and the contribution of the gap at $x_l$, $\eta\in Z_0$, is
+\[
+\frac{A_\eta}\pi\int_{a_l}^{b_l}\bigl((y-a_l)(b_l-y)\bigr)^{1/2}(y-x_l)^2dy+o(\lambda^4)=\lambda^4\bigl(2A_\eta|V_\eta|^4+2A_\eta c_l^2|V_\eta|^2\bigr)+o(\lambda^4),
+\]
+since $\int_{-1}^1(1-s^2)^{1/2}(c+rs)^2ds=\frac\pi2c^2+\frac\pi8r^2$, with $r=2|V_\eta|$. All other contributions are non-negative. We divide by $2\lambda^4$ and let $\lambda\to0$. As $A_\eta\sin^2\frac{\pi l}N=\frac14D_\eta$, this is \eqref{eq:lower}.
+
+\emph{Step 2: the general case.} Let $e^{\pm i\theta_1},\dots,e^{\pm i\theta_M}$ be the elements of $Z_0$, $0<\theta_k<\pi$. We consider all relations $\sum_k\epsilon_k\theta_k=\pi m$ with integers $\epsilon_k,m$, $\sum|\epsilon_k|\le4$, that are true for our angles. They define an affine subspace of $\R^M$ that is defined over $\Q$ in the coordinates $\theta_k/\pi$ and is not empty. So there are $\theta^{(i)}\in(\pi\Q)^M$ in this subspace with $\theta^{(i)}\to(\theta_1,\dots,\theta_M)$. For large $i$ the angles $\theta^{(i)}_k$ satisfy no other relations of this kind. Let $A^{(i)}$ be the polynomial $A$ with the factors $(y-2\cos\theta_k)^2$ replaced by $(y-2\cos\theta_k^{(i)})^2$. By Step 1, \eqref{eq:lower} holds for $A^{(i)}$. The coefficients of $T_4$ are linear in $A$, and in $\av{T_4(y^V)}$ and $\av{K(y^V)\cdot a(S)K(y^V)}$ only products of four waves with $\zeta_1\zeta_2\zeta_3\zeta_4=\pm1$ contribute. These are the same products for $\theta$ and for $\theta^{(i)}$. So both sides of \eqref{eq:lower} converge for fixed $V$.
+\end{proof}
+
+\subsection{The energy at the edges}
+
+\begin{lemma}\label{lem:kdv}
+There is $c>0$ such that $\int_\R\bigl(\frac12u''^2+\frac54u^2u''+\frac58u^4\bigr)dt\ge c\int_\R(u''^2+u^4)\,dt$ for all real $u\in H^2(\R)$.
+\end{lemma}
+
+(The left side is, up to scaling, the third integral $\int(V''^2+10VV'^2+5V^4)\,dt$ of the KdV equation.)
+
+\begin{proof}
+As $\int u^2u''=-2\int uu'^2$, twice the left side is $\cK(u)=\int(u''^2-5uu'^2+\frac54u^4)\,dt$. Let
+\[
+S(\tau)=\tfrac1{10}(-11+18\tau+19\tau^2-5\tau^3),\qquad G(\tau)=(1-\tau^2)S(\tau)\qquad(-1\le\tau\le1).
+\]
+For $(u,p)\ne0$ with $p\ge0$ there are unique $s>0$ and $\tau\in[-1,1]$ with $(u,p)=(s^2\tau,s^3(1-\tau^2))$. Define $\gamma(u,p)=s^7G(\tau)$, $\gamma(u,-p)=-\gamma(u,p)$, $\gamma(0,0)=0$. Since $G(\pm1)=0$, $\gamma$ is in $C^1(\R^2)$. Moreover $\gamma(s^2u,s^3p)=s^7\gamma(u,p)$ for $s>0$, so $|\gamma_u|\le C\varrho^5$ and $|\gamma_p|\le C\varrho^4$ with $\varrho=|u|^{1/2}+|p|^{1/3}$. For $u\in H^2(\R)$ the function $\gamma(u,u')$ is absolutely continuous and tends to $0$ at $\pm\infty$. Its derivative $\gamma_uu'+\gamma_pu''$ is integrable, because $\varrho(u,u')^8\le C(u^4+|u'|^{8/3})$ is integrable. So its integral is $0$, and for $0\le c<1$
+\[
+\cK(u)=\int\bigl(u''^2+\gamma_pu''+\gamma_uu'-5uu'^2+\tfrac54u^4\bigr)dt\ge\int\bigl(c\,u''^2+f_c(u,u')\bigr)dt,\quad f_c(u,p)=\tfrac54u^4-5up^2+\gamma_up-\frac{\gamma_p^2}{4(1-c)} .
+\]
+As $f_c(s^2u,s^3p)=s^8f_c(u,p)$ and $f_c$ is even in $p$, it is enough to show that $f_0>0$ at the points $(\tau,1-\tau^2)$, $-1\le\tau\le1$; by compactness then $f_c(u,p)\ge c\varrho^8\ge cu^4$ for some small $c>0$. We differentiate $\gamma(\tau,1-\tau^2)=G(\tau)$ and use Euler's identity $2u\gamma_u+3p\gamma_p=7\gamma$. At the point $(\tau,1-\tau^2)$ this gives
+\[
+(3+\tau^2)\gamma_p=7G-2\tau G',\qquad\gamma_u=G'+2\tau\gamma_p .
+\]
+So $400(3+\tau^2)^2f_0(\tau,1-\tau^2)$ is a polynomial, namely
+\begin{multline}\label{eq:R}
+R(\tau)=-25\tau^{10}+90\tau^9+1449\tau^8-1866\tau^7+4711\tau^6-4150\tau^5\\-2774\tau^4+3618\tau^3+360\tau^2-1020\tau+551 .
+\end{multline}
+It is positive on $[-1,1]$: on $[-1,0]$ and on $[0,1]$ all coefficients of $R$ in the Bernstein basis of degree $10$ are positive. (The smallest one is larger than $298$. The exact computation is in the file \texttt{code/kdv\_certificate.py}.)
+\end{proof}
+
+For a sequence $u$ let $\nabla u_j=u_{j+1}-u_j$ and $u^*_j=\max_{|i|\le L_0}|u_{j+i}|$, where $L_0$ is a sufficiently large integer that depends only on $A$. Summation by parts gives $\sum(\nabla u)^4\le3\|u\|_\infty\sum|\nabla^2u|((\nabla u)^*)^2$, so
+\begin{equation}\label{eq:GN}
+\|\nabla u\|_4^2\le C\|u\|_\infty\|\nabla^2u\|_2 .
+\end{equation}
+
+\begin{corollary}\label{cor:kdv}
+For all real $u\in\ell^1(\Z)$ with $\|u\|_\infty\le1$
+\[
+\sum_j\bigl(\tfrac12(\nabla^2u_j)^2+\tfrac54u_j^2\nabla^2u_j+\tfrac58u_j^4\bigr)\ge c\|u\|_4^4-C\|u\|_\infty^{1/2}\bigl(\|\nabla^2u\|_2^2+\|u\|_4^4\bigr).
+\]
+\end{corollary}
+
+\begin{proof}
+Let $U(t)=\sum_ju_jB(t-j)$ with the centered cubic B-spline $B$. Then $U''(t)=\sum_j(\nabla^2u)_{j-1}\Lambda(t-j)$ with the hat function $\Lambda$, so $\int U''^2\le\|\nabla^2u\|_2^2$ by Jensen's inequality, and $|U(t)-u_j|\le C(\nabla u)^*_j$ for $|t-j|\le1$. Hence the left side differs from $\int(\frac12U''^2+\frac54U^2U''+\frac58U^4)dt$ from below by at most $C\sum u^*(\nabla u)^*|\nabla^2u|^*+C\sum(u^*)^3(\nabla u)^*$, and $\int U^4\ge\|u\|_4^4-C\sum(u^*)^3(\nabla u)^*$. By \eqref{eq:GN} $\|u^*(\nabla u)^*\|_2\le C\|u\|_4\|\nabla u\|_4\le C\|u\|_\infty^{1/2}(\|\nabla^2u\|_2+\|u\|_4^2)$, and the claim follows from Lemma~\ref{lem:kdv}.
+\end{proof}
+
+\subsection{Amplitudes and the cubic part}
+For admissible $x$ let $\Gamma(x)=\|b(S)x\|_2^2+\|x\|_4^4$ and $\beta_j=(b(S)x)^*_j$. We write $X\approx Y$ if $|X-Y|\le\epsilon(\|x\|_\infty)\Gamma(x)$ with a function $\epsilon(\delta)$ that tends to $0$ as $\delta\to0$ and does not depend on $x$. By partial fractions of $1/b$ there are polynomials $P_\zeta$, $\zeta\in Z$, with
+\[
+\sum_{\zeta\in Z}P_\zeta=1,\qquad\frac{b(z)}{(z-\zeta)^{n_\zeta}}\ \text{ divides }P_\zeta(z),\qquad P_{\bar\zeta}(z)=\overline{P_\zeta(\bar z)} .
+\]
+Let $V_\zeta(j)=\zeta^{-j}(P_\zeta(S)x)_j$. Then $V(j)=(V_\zeta(j))_{\zeta\in Z}\in\cV$, $x_j=\sum_\zeta V_\zeta(j)\zeta^j$, and $|\nabla^{n_\zeta}V_\zeta(j)|\le C\beta_j$, since $\nabla V_\zeta(j)=\zeta^{-j-1}((S-\zeta)P_\zeta(S)x)_j$. By \eqref{eq:GN}
+\begin{equation}\label{eq:small1}
+\|x^*(\nabla V_{\pm1})^*\|_2\le C\|x\|_4\|\nabla V_{\pm1}\|_4\le C(\|x\|_\infty\Gamma(x))^{1/2}.
+\end{equation}
+As $\|x\|_6^3\le\|x\|_\infty\|x\|_4^2$, it follows that
+\begin{equation}\label{eq:small2}
+\sum\beta(x^*)^3,\quad\sum\beta\,x^*(\nabla V_{\pm1})^*,\quad\sum(x^*)^3(\nabla V_{\pm1})^*,\quad\sum\beta^2x^*,\quad\sum(x^*)^5\qquad\text{are}\approx0 .
+\end{equation}
+Every local form $T$ of degree $4$ satisfies
+\begin{equation}\label{eq:average}
+T(x)\approx\sum_{j}\av{T(y^{V(j)})} .
+\end{equation}
+Indeed, insert $x_{j+k}=\sum_\zeta V_\zeta(j+k)\zeta^{j+k}$ in $T_j(x)$ and replace $V_\zeta(j+k)$ by $V_\zeta(j)$. By \eqref{eq:small2} the error is $\approx0$. What remains is a finite sum of terms $\sum_j\omega^jf_j$, where $\omega\in\T$ and $f$ is a product of four amplitudes. The terms with $\omega=1$ give the right side. For $\omega\ne1$ summation by parts gives $|\sum_j\omega^jf_j|\le|1-\omega|^{-1}\sum_j|\nabla f_j|\approx0$.
+
+Let $k^\pm$ be symmetric Laurent polynomials in two variables with real coefficients such that for $(\zeta,\zeta')\in Z^2$
+\[
+k^\pm(\zeta,\zeta')=\tfrac18\kappa(\pm\zeta)\kappa(\pm\zeta')\ \text{ if }\zeta,\zeta'\in Z_0\text{ and }\pm\zeta\zeta'\notin Z,\qquad k^\pm(\zeta,\zeta')=0\ \text{ otherwise.}
+\]
+They exist by interpolation, because the prescribed values are compatible with complex conjugation. Let $k^\pm_{il}$ be their coefficients and $K_\sharp(x)_j=\sum_{i,l}(k^+_{il}+(-1)^jk^-_{il})x_{j+i}x_{j+l}$. For $V\in\cV$ all frequencies of $K_\sharp(y^V)$ are outside $Z$, and $K_\sharp(y^V)$ and $K(y^V)$ have the same components at all frequencies outside $Z$.
+
+\begin{lemma}\label{lem:res}
+We have $T_3(x)\approx\sum_jK_\sharp(x)_j(a(S)x)_j+T_{\mathrm{res}}(V)$ with
+\[
+T_{\mathrm{res}}(V)=\frac54\sum_j\bigl(A_1V_1^2\nabla^2V_1+A_{-1}V_{-1}^2\nabla^2V_{-1}\bigr)(j)-\sum_{\zeta\in Z_0^+}D_\zeta\sum_j\bigl(g_\zeta(V)\im(\overline{V_\zeta}\,\nabla V_\zeta)\bigr)(j) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $b_\flat(z)=\prod_{\zeta\in Z}(z-\zeta)$, and let $\cS_\pm$ be the ideal of $R_\pm$ generated by all $b(z_i)b_\flat(z_j)$, $i\ne j$. Since $|b_\flat(S)x|\le C(\beta+\sum_\pm(\nabla V_{\pm1})^*)$, local forms of degree $3$ with symbols in $\cS_\pm$ are $\approx0$ by \eqref{eq:small2}. So we have to compare the symbols of both sides modulo $\cS_\pm$. The symbol of the first sum on the right is $2\sum_ia(z_i)k^\pm(z_j,z_k)$. By the symmetry $x_j\mapsto(-1)^jx_j$ it suffices to consider $\cS_+$. The common zeros of the generators are the points $p\in\Sigma_+$ with at least two coordinates in $Z$. We use local coordinates $s_i$, $z_i=\zeta_ie^{s_i}$, $s_1+s_2+s_3=0$; let $\fm$ be the maximal ideal of $\cO_p$. The ideal generated by $\cS_+$ in $\cO_p$ is
+\begin{itemize}
+\item[(i)] $\fm$, if exactly two coordinates of $p$ are in $Z$;
+\item[(ii)] $\fm^2$, if all coordinates are in $Z$ and at most one of them is $1$ or $-1$;
+\item[(iii)] $\fm^3$, if all coordinates are $1$ or $-1$ and belong to $Z$.
+\end{itemize}
+(If two coordinates are $\pm1$, so is the third.) In case (i) the generators contain $b_\flat(z_i)$ times a unit for the two coordinates in $Z$. In case (ii) they contain, up to units, $s_1s_2,s_1s_3,s_2s_3$, and in case (iii) all $s_i^2s_j$ with $i\ne j$; use $s_1+s_2+s_3=0$.
+
+Let $r^+=s^+-2\sum_ia(z_i)k^+(z_j,z_k)$. At a point $(\omega,\zeta,\zeta')$ as in (i), $\omega\notin Z$, we have $r^+=s^+(\omega,\zeta,\zeta')-2a(\omega)k^+(\zeta,\zeta')=0$ by Lemma~\ref{lem:values}, since $\zeta\zeta'=\bar\omega\notin Z$. In cases (ii) and (iii) the terms $a(z_i)k^+$ are in $\fm^2$ and $\fm^4$, respectively. So we can consider $s^+$ instead of $r^+$.
+
+\emph{Case (ii).} If no coordinate is $1$, then the $\kappa(z_i)$ are analytic at $p$ and $s^+\in\fm^2$ by \eqref{eq:cubic}. Let $p=(1,\zeta,\bar\zeta)$, $\zeta=e^{i\theta}\in Z_0^+$. The first two terms in \eqref{eq:cubic2} are in $\fm^2$. As $a(\zeta e^s)$ and $a(\bar\zeta e^s)$ are $-D_\zeta s^2+O(s^3)$, and $a(z_3)-a(z_2)$ is divisible by $s_1$, we have $a(z_3)-a(z_2)=D_\zeta s_1(s_3-s_2)+s_1O(|s|^2)$, and with $\kappa(z_1)=2/s_1+O(s_1)$
+\[
+s^+\equiv\tfrac12\kappa(\zeta)D_\zeta(s_3-s_2)=\tfrac i2D_\zeta\cot\tfrac\theta2\,(s_2-s_3)\pmod{\fm^2}.
+\]
+This is the symbol at $p$ of $\frac i2D_\zeta\cot\frac\theta2\sum_jV_1(\overline{V_\zeta}\nabla V_\zeta-V_\zeta\nabla\overline{V_\zeta})=-D_\zeta\cot\frac\theta2\sum_jV_1\im(\overline{V_\zeta}\nabla V_\zeta)$ modulo $\fm^2$, because $P_\zeta=1+O((z-\zeta)^{n_\zeta})$ near $\zeta$. The term of $T_{\mathrm{res}}$ with $V_{-1}$ belongs to $\Sigma_-$; there $\kappa(-\zeta)=i\tan\frac\theta2$ replaces $\kappa(\zeta)$, which gives the other sign.
+
+\emph{Case (iii).} At $(1,1,1)$ we have $a(e^s)=A_1s^4+O(s^6)$ and $\kappa(e^s)=2/s+O(s)$. By \eqref{eq:cubic} and $\sum s_i^5=\frac52s_1s_2s_3\sum s_i^2$
+\[
+s^+=\frac{A_1\sum_is_i^5}{s_1s_2s_3}+O(|s|^4)=\tfrac52A_1(s_1^2+s_2^2+s_3^2)+O(|s|^4),
+\]
+and this is, modulo $\fm^3$, the symbol of $\frac54A_1\sum_jV_1^2\nabla^2V_1$. At $(1,-1,-1)$ we have $\kappa(-e^s)=O(s)$, and \eqref{eq:cubic} gives $s^+=O(|s|^4)$.
+
+Finally, let $V_{\zeta_1}V_{\zeta_2}\nabla^iV_{\zeta_3}$ be a term of $T_{\mathrm{res}}$, and let $p$ be one of the points in (i)--(iii) that is not a permutation of $(\zeta_1,\zeta_2,\zeta_3)$. The symbol of the term is a sum of multiples of $P_{\zeta_1}(z_{\pi1})P_{\zeta_2}(z_{\pi2})P_{\zeta_3}(z_{\pi3})$ over the permutations $\pi$. Since the product of the coordinates is fixed, at least two coordinates of $p$ differ from the corresponding $\zeta_i$. At such a coordinate, if it is in $Z$, the factor $P_{\zeta_i}$ vanishes to the order $1$ or, at $\pm1$, to the order $2$. So the symbol is in $\fm$, $\fm^2$, $\fm^4$ in the cases (i), (ii), (iii).
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:coercive}}
+Let $x$ be admissible, $X=x+K_\sharp(x)$ and $W(x)=T_4(x)-\frac12\sum_jK_\sharp(x)_j(a(S)K_\sharp(x))_j$. Completing the square in \eqref{eq:taylor} and using Lemma~\ref{lem:res} and \eqref{eq:average} we get
+\begin{equation}\label{eq:H1}
+H_A(x)\approx\tfrac12\sum_jX_j(a(S)X)_j+T_{\mathrm{res}}(V)+\sum_jQ_A(y^{V(j)}),
+\end{equation}
+since $\av{W(y^V)}=Q_A(y^V)$ for $V\in\cV$. We now localize $X$ sharply near the frequencies in $Z$. Let $\epsilon>0$ be small. For $\zeta\in Z$ let $\chi_\zeta\in C^\infty(\T)$, $0\le\chi_\zeta\le1$, be $1$ near $\zeta$ and $0$ outside the $\epsilon$-neighbourhood of $\zeta$, with $\chi_{\bar\zeta}(z)=\chi_\zeta(\bar z)$. The operator $\chi_\zeta(S)$ is a convolution with a rapidly decreasing kernel. Let $X_\zeta(j)=\zeta^{-j}(\chi_\zeta(S)X)_j$; then $(X_\zeta(j))_\zeta\in\cV$. In the rest of the proof $C$ does not depend on $\epsilon$, $C_\epsilon$ may depend on $\epsilon$, and the function $\epsilon(\delta)$ in the definition of $\approx$ may depend on $\epsilon$.
+
+Since $a(e^{i\varphi})\ge(1-C\epsilon)D_\zeta|e^{i\varphi}-\zeta|^2$ on the support of $\chi_\zeta$ for $\zeta\in Z_0$, and $a(e^{i\varphi})\ge(1-C\epsilon)A_{\pm1}|e^{i\varphi}\mp1|^4$ on the support of $\chi_{\pm1}$, Parseval's formula gives
+\begin{equation}\label{eq:H2}
+\tfrac12\sum_jX_j(a(S)X)_j\ge(1-C\epsilon)\Bigl[\tfrac12\sum_{\pm}A_{\pm1}\|\nabla^2X_{\pm1}\|_2^2+\sum_{\zeta\in Z_0^+}D_\zeta\|\nabla X_\zeta\|_2^2\Bigr].
+\end{equation}
+
+\emph{Replacing $V_\zeta$ by $X_\zeta$.} Let $B_\zeta=X_\zeta-V_\zeta$. We claim that $\|B_\zeta\|_2\le C_\epsilon\Gamma(x)^{1/2}$ and $\|B_\zeta\|_\infty\le C_\epsilon\|x\|_\infty$. The second bound is clear. We have $\zeta^jB_\zeta(j)=((\chi_\zeta-P_\zeta)(S)x)_j+(\chi_\zeta(S)K_\sharp(x))_j$. The function $\chi_\zeta-P_\zeta$ vanishes at every $\zeta'\in Z$ to the order $n_{\zeta'}$; for $\zeta'=\zeta$ this follows from $1-P_\zeta=\sum_{\zeta'\ne\zeta}P_{\zeta'}$. So $(\chi_\zeta-P_\zeta)/b$ is smooth on $\T$, and the first term is at most $C_\epsilon\|b(S)x\|_2$ in $\ell^2$. In $K_\sharp(x)$ we insert $x_{j+i}=\sum_{\zeta'}V_{\zeta'}(j+i)\zeta'^{j+i}$ and replace $V_{\zeta'}(j+i)$ by $V_{\zeta'}(j)$. By \eqref{eq:small1} the error is at most $C(\|x\|_\infty\Gamma(x))^{1/2}$ in $\ell^2$, and there remains a finite sum of terms $\omega^jf_j$ with $\omega\notin Z$ and products $f$ of two amplitudes, $\|\nabla f\|_2\le C(\|x\|_\infty\Gamma(x))^{1/2}$. If $\epsilon$ is small, $\chi_\zeta=0$ near these $\omega$, so $\chi_\zeta(z)/(z-\omega)$ is smooth and $\|\chi_\zeta(S)(\omega^jf_j)\|_2\le C_\epsilon\|\nabla f\|_2$. This proves the claim.
+
+We also have
+\begin{equation}\label{eq:H3}
+\|\nabla^2X_{\pm1}\|_2+\|\nabla X_\zeta\|_2\le C\Bigl(\sum_jX_j(a(S)X)_j\Bigr)^{1/2}\le C\Gamma(x)^{1/2}\quad(\zeta\in Z_0),\qquad\|X_\zeta\|_4\le C_\epsilon\Gamma(x)^{1/4}\quad(\zeta\in Z),
+\end{equation}
+and $\|\nabla X_{\pm1}\|_4^2\le C_\epsilon\|x\|_\infty\Gamma(x)^{1/2}$ by \eqref{eq:GN}. We insert $V=(X_\zeta-B_\zeta)_\zeta$ in $T_{\mathrm{res}}(V)$ and in $\sum_jQ_A(y^{V(j)})$ and expand. Every term with a factor $B_\zeta$ is $\approx0$: we move the differences away from $B_\zeta$ by summation by parts; then the term is at most $\|B_\zeta\|_2$ times the $\ell^2$-norm of a product of the type $X_\zeta\nabla^2X_{\pm1}$, $(\nabla X_{\pm1})^2$, $X_\zeta\nabla X_{\zeta'}$, $X_{\zeta}X_{\zeta'}X_{\zeta''}$, or of such a product with further factors $B$ in place of $X$, and by \eqref{eq:H3} and \eqref{eq:GN} these norms are at most $C_\epsilon\|x\|_\infty^{1/2}\Gamma(x)^{1/2}$. So in \eqref{eq:H1} we may replace $V(j)$ by $X(j)=(X_\zeta(j))_\zeta$.
+
+\emph{Lower bound.} By \eqref{eq:H1}, \eqref{eq:H2} and Lemma~\ref{lem:lower}, up to terms $\approx0$,
+\begin{multline*}
+H_A(x)\ge\sum_{\zeta\in Z_0^+}\sum_j\Bigl(D_\zeta\bigl[(1-C\epsilon)|\nabla X_\zeta|^2-g_\zeta(X)\im(\overline{X_\zeta}\nabla X_\zeta)+\tfrac14g_\zeta(X)^2|X_\zeta|^2\bigr]+A_\zeta|X_\zeta|^4\Bigr)\\
++\sum_\pm A_{\pm1}\sum_j\Bigl(\tfrac12(1-C\epsilon)(\nabla^2X_{\pm1})^2+\tfrac54X_{\pm1}^2\nabla^2X_{\pm1}+\tfrac58X_{\pm1}^4\Bigr).
+\end{multline*}
+The bracket is at least $-C\epsilon\,g_\zeta(X)^2|X_\zeta|^2\ge-C\epsilon|X|^4$. For the last sum we use Corollary~\ref{cor:kdv}. With \eqref{eq:H3} we get
+\[
+H_A(x)\ge(c-C\epsilon)\sum_j|X(j)|^4-C\epsilon\,\Gamma(x)-\epsilon'\,\Gamma(x),\qquad\epsilon'\to0\ \text{ as }\|x\|_\infty\to0\text{ for fixed }\epsilon .
+\]
+From $x_j=\sum_\zeta(X_\zeta(j)-B_\zeta(j))\zeta^j$ and $\|B_\zeta\|_4^4\le\|B_\zeta\|_\infty^2\|B_\zeta\|_2^2\approx0$ we get $\sum_j|X(j)|^4\ge c\|x\|_4^4-\epsilon'\Gamma(x)$, and $\Gamma(x)\le C(H_A(x)+\|x\|_4^4)$ by \eqref{eq:two}. So
+\[
+H_A(x)\ge c\|x\|_4^4-C(\epsilon+\epsilon')\bigl(H_A(x)+\|x\|_4^4\bigr)
+\]
+for small $\epsilon$. We choose first $\epsilon$ and then $\delta$ sufficiently small, and Proposition~\ref{prop:coercive} is proved.\qed
+
+\section{Zeros of higher multiplicity: proof of Theorem~\ref{thm:higher}}\label{s:higher}
+
+Let $x_0=2\cos\theta$ be as in Theorem~\ref{thm:higher}, $\zeta=e^{i\theta}$ and $\eta_j=\cos(\theta j+\tau)$, with any real $\tau$ for the moment. By \eqref{eq:K}
+\begin{equation}\label{eq:Keta}
+K(\eta)_j=\tfrac1{16}\bigl(\cot^2\tfrac\theta2+(-1)^j\tan^2\tfrac\theta2\bigr)\bigl(1-\cos(2\theta j+2\tau)\bigr).
+\end{equation}
+So $K(\eta)$ has at most the frequencies $\pm1,\pm\zeta^2,\pm\zeta^{-2}$. We put $\kappa_0=\av{K(\eta)\cdot a(S)K(\eta)}=\sum_\omega a(\omega)|K_\omega|^2$, where $K_\omega$ are the amplitudes of $K(\eta)$.
+
+\begin{lemma}\label{lem:zero}
+\textup{(a)} $Q_A(\eta)=0$. \textup{(b)} If $\tau$ is as in Theorem~\ref{thm:higher}, then $\kappa_0>0$.
+\end{lemma}
+
+\begin{proof}
+(a) First let $\theta\in\pi\Q$, and let $\eta$ be $P$-periodic, $P=2N$. Let $\alpha^\eta$ be as in \eqref{eq:K}. By \eqref{eq:gerexp} and Lemma~\ref{lem:quartic} with $V=-K(\eta)$ we have $E_A(J(\lambda\alpha^\eta))=2\lambda^4Q_A(\eta)+O(\lambda^5)$. On the other hand, by \eqref{eq:qh} $|s_h|\le C\lambda^2$ and $q_h\le C\lambda^3$ for $\theta_h\ne\pm\theta$, while $q_h\le C\lambda$ for $\theta_h=\pm\theta$, where $2m_h=\mu(x_0)\ge4$. So $E_A(J(\lambda\alpha^\eta))\le C(\lambda^6+\lambda^{2+2m_h})\le C\lambda^6$, and $Q_A(\eta)=0$. If $\theta\notin\pi\Q$, let $\theta^{(i)}\in\pi\Q$, $\theta^{(i)}\to\theta$, and replace the factor $(y-x_0)^{\mu(x_0)}$ of $A$ by $(y-2\cos\theta^{(i)})^{\mu(x_0)}$. For large $i$ no number $k\theta^{(i)}$ with $1\le k\le4$ is in $\pi\Z$. So, as in the proof of Lemma~\ref{lem:lower}, the values of $Q_A(\eta)$ converge.
+
+(b) Let $x_0\ne0$. Then $\cot^2\frac\theta2\ne\tan^2\frac\theta2$, and by \eqref{eq:Keta} the amplitudes of $K(\eta)$ at $1$, $-1$, $\pm\zeta^2$, $\pm\zeta^{-2}$ are not $0$; if $\zeta^2=-\zeta^{-2}$, two terms of different modulus add up. The values of $a$ at these points are $A(2)$, $A(-2)$, $A(x_0^2-2)$ and $A(2-x_0^2)$. Let $x_0=0$, $\theta=\frac\pi2$, $\tau=\frac\pi4$. Then $K(\eta)_j=\frac1{16}(1+(-1)^j)$, and at least one of $a(1)=A(2)$, $a(-1)=A(-2)$ is not $0$.
+\end{proof}
+
+Let $\rho_j=(j+1)^{-1/4}$. If $f$ is a finite sum of waves and $r>0$, then summation by parts gives
+\begin{equation}\label{eq:sums}
+\sum_{j=1}^n\rho_j^rf_j=\av f\sum_{j=1}^n\rho_j^r+O(1),\qquad\rho_{j+k}^r-\rho_j^r=O(j^{-1-r/4}).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher}\textup{(b)}]
+Let $\alpha_j=\rho_j\alpha^\eta_j$ for $j\ge j_0$, where $j_0$ is so large that $|\alpha_j|<1$, $\alpha_j=0$ for $0\le j<j_0$, and $J'=J(\alpha)$. The spectrum of $J'$ is $[-2,2]$. Let $x=\ddj'$. As in the proof of \eqref{eq:gerexp}
+\begin{equation}\label{eq:xprime}
+x_j=\rho_j\eta_j-\rho_j^2K(\eta)_j+O(\rho_j^3).
+\end{equation}
+So $\ddj'_j-\ddj_j=O(j^{-1/2})$. Since $b(\zeta^{\pm1})=0$, we have $(b(S)(\rho\eta))_j=O(j^{-5/4})$ and
+\begin{equation}\label{eq:bx}
+(b(S)x)_j=-\rho_j^2(b(S)K(\eta))_j+O(\rho_j^3).
+\end{equation}
+We compute $H_A(x^{(n)})$ for the truncations in Lemma~\ref{lem:trunc} by \eqref{eq:taylor}. All $O(1)$ are uniform in $n$, and $\sum\rho_j^5<\infty$. Let $\ell_n=\sum_{j\le2n}\rho_j^4=\log n+O(1)$. As in the proof of Lemma~\ref{lem:quartic}, but with \eqref{eq:sums},
+\[
+T_2(x^{(n)})=\tfrac12\kappa_0\ell_n+O(1),\qquad T_3(x^{(n)})=\av{T_3(\eta)}\sum_{j\le2n}\rho_j^3-\kappa_0\ell_n+O(1),\qquad T_4(x^{(n)})=\av{T_4(\eta)}\ell_n+O(1),
+\]
+and $\av{T_3(\eta)}=0$. So $H_A(x^{(n)})=Q_A(\eta)\ell_n+O(1)=O(1)$, and $\Lambda_A(J')<\infty$ by Lemma~\ref{lem:trunc}. By \eqref{eq:xprime} $\sum_{j\le n}|x_j|^4=\av{\eta^4}\log n+O(1)$, so $\ddj'\notin\ell^4$. By \eqref{eq:bx}
+\[
+\sum_{j\le n}|(b(S)x)_j|^2=\Bigl(\sum_\omega|b(\omega)|^2|K_\omega|^2\Bigr)\log n+O(1),
+\]
+and the coefficient of $\log n$ is positive, because $a(\omega)=|b(\omega)|^2A_1(2\re\omega)$ and $\kappa_0>0$. So \eqref{eq:r2} fails for $J'$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:higher}\textup{(a)}]
+Now $x=\ddj$, $x_j=\rho_j\eta_j$ for $j\ge1$; note that $|x_j|\le1$ and $p_n\ge\frac12$. We have $b(S)\,\ddj=O(j^{-5/4})\in\ell^2$ and $\ddj\in\ell^r$ for $r>4$. As before $T_2(x^{(n)})=O(1)$, $T_3(x^{(n)})=O(1)$ and
+\[
+H_A(x^{(n)})=\av{T_4(\eta)}\ell_n+O(1)=\bigl(Q_A(\eta)+\tfrac12\kappa_0\bigr)\ell_n+O(1)=\tfrac12\kappa_0\ell_n+O(1)\to\infty .
+\]
+By Lemma~\ref{lem:trunc} $\Lambda_A(J)=\infty$. The last statement of the theorem follows: for $r>4$ the matrix $J$ is a counterexample, and for $r\le4$ the matrix $J'$ is one, since $\ell^r\subset\ell^4$.
+\end{proof}
+
+\section{A zero of multiplicity four at \texorpdfstring{$0$}{0}: proof of Theorem~\ref{thm:x4}}\label{s:x4}
+
+By \eqref{eq:compare} we may assume that $A=x^4$. Then $c_A=4$ and $\Phi(y)=\frac16y^6-\frac12y^4-y^2$. In this section $k,l,m$ denote real sequences, and we use
+\begin{equation}\label{eq:lp}
+\ell^6\cdot\ell^3\subset\ell^2,\qquad\ell^3\cdot\ell^3\subset\ell^2,\qquad\ell^r\subset\ell^s\ (r\le s).
+\end{equation}
+
+\subsection{A trace polynomial}
+For finitely supported real $k=(k_n)$, $m=(m_n)$ and $l=(l_n)$, $n\in\Z$, $l_n>-1$, put
+\[
+X_n=k_n-l_n-l_{n-2},\qquad Y_n=l_n-l_{n-2},\qquad Z_n=m_{n+1}-m_n,\qquad M=\sum_n(X_n^2+Y_n^2+Z_n^2),
+\]
+and $g(t)=2\bigl(t-\frac{t^2}2+\frac{t^3}3-\log(1+t)\bigr)$. Let
+\[
+\mathcal Q=M-\sum_n\Bigl\{\tfrac13k_n^3+k_n\bigl(l_n^2+l_{n-2}^2+m_n^2+m_{n-1}^2\bigr)+\tfrac43l_n^3+2l_nm_nm_{n+1}\Bigr\}+2\sum_ng(l_n).
+\]
+
+\begin{lemma}\label{lem:trace}
+Let $\mathsf K$ be the self-adjoint matrix with $\mathsf K_{n,n}=k_n$, $\mathsf K_{n,n+1}=-m_n$, $\mathsf K_{n,n+2}=1+l_n$ and $\mathsf K_{n,n+j}=0$ for $j>2$. Then
+\[
+\mathcal Q=\sum_n\bigl\{\bigl(-\tfrac13\mathsf K^3+\mathsf K^2+2\mathsf K\bigr)_{n,n}-2\bigr\}-4\sum_n\log(1+l_n).
+\]
+\end{lemma}
+
+\begin{proof}
+We count closed walks. All sums are understood after subtraction of the terms for $k=l=m=0$. We have $\sum(\mathsf K^2)_{n,n}=\sum\{k_n^2+2m_n^2+2(1+l_n)^2\}$ and
+\[
+\sum_n(\mathsf K^3)_{n,n}=\sum_n\bigl\{k_n^3+3k_n\bigl[m_n^2+m_{n-1}^2+(1+l_n)^2+(1+l_{n-2})^2\bigr]+6m_nm_{n+1}(1+l_n)\bigr\};
+\]
+the last term comes from the six orders of three different indices, which must be $n,n+1,n+2$. Moreover $2(1+t)^2-2-4\log(1+t)=4t^2-\frac43t^3+2g(t)$. So the right side of the lemma is
+\begin{multline*}
+\sum_n\bigl\{k_n^2-2k_n(l_n+l_{n-2})+4l_n^2+2m_n^2-2m_nm_{n+1}\bigr\}\\
+-\sum_n\bigl\{\tfrac13k_n^3+k_n(l_n^2+l_{n-2}^2+m_n^2+m_{n-1}^2)+\tfrac43l_n^3+2l_nm_nm_{n+1}-2g(l_n)\bigr\}.
+\end{multline*}
+As $\sum4l_n^2=\sum\{(l_n+l_{n-2})^2+(l_n-l_{n-2})^2\}$ and $\sum(2m_n^2-2m_nm_{n+1})=\sum Z_n^2$, the first sum is $M$.
+\end{proof}
+
+\begin{lemma}\label{lem:cub}
+If $|k_n|,|l_n|,|m_n|\le\eta\le\frac12$ for all $n$, then
+\[
+\Bigl|\mathcal Q-M+\sum_n\bigl(8l_n^3+6l_nm_n^2\bigr)\Bigr|\le C\eta^{1/2}\bigl(M+\|l\|_3^3+\|m\|_3^3\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+We insert $l_{n-2}=l_n-Y_n$, $k_n=2l_n+X_n-Y_n$, $m_{n+1}=m_n+Z_n$, $m_{n-1}=m_n-Z_{n-1}$ in the cubic terms of $\mathcal Q$. The monomials without $X,Y,Z$ add up to $-8l_n^3-6l_nm_n^2$. The others are bounded by $Cv_n(l_n^2+m_n^2+v_n^2)$ with $v_n=|X_n|+|Y_n|+|Z_n|+|Z_{n-1}|\le C\eta$. Here $\sum v_nl_n^2\le\|v\|_2\|l\|_4^2\le\|v\|_2\eta^{1/2}\|l\|_3^{3/2}\le\eta^{1/2}(\|v\|_2^2+\|l\|_3^3)$, the same holds for $m$, and $\sum v_n^3\le C\eta\|v\|_2^2$. Finally $0\le g(t)\le t^4$ for $|t|\le\frac12$ up to the sign of $t^5$, that is, $|g(t)|\le t^4$.
+\end{proof}
+
+\begin{lemma}\label{lem:interp}
+Let $u$ be a finitely supported real sequence, let $\pi$ be a real sequence with $|\pi_n|\le2$ that is constant outside a finite set, and $\mu_n=\pi_n(u_{n+1}-u_n)$. Then $\sum|\mu_n|^3\le C\sum\bigl(|u_n|^6+|\pi_{n+1}-\pi_n|^6+|\mu_{n+1}-\mu_n|^2\bigr)$. In particular, if $u\in\ell^6$ and $(S\mp1)^2u\in\ell^2$ for a sequence $u=(u_n)_{n\ge n_0}$, then $(S\mp1)u\in\ell^3$.
+\end{lemma}
+
+\begin{proof}
+Let $\phi(t)=|t|t$, so $|\phi(t)-\phi(s)|\le2(|t|+|s|)|t-s|$. Summation by parts gives
+\[
+\sum|\mu_n|^3=\sum\phi(\mu_n)\pi_n(u_{n+1}-u_n)=\sum u_n\bigl[\phi(\mu_{n-1})\pi_{n-1}-\phi(\mu_n)\pi_n\bigr],
+\]
+and the bracket is at most $4(|\mu_{n-1}|+|\mu_n|)|\mu_{n-1}-\mu_n|+|\pi_{n-1}-\pi_n|\mu_n^2$. Let $t=\|\mu\|_3$. By H\"older's inequality ($\frac16+\frac13+\frac12=1$ and $\frac16+\frac16+\frac23=1$) $t^3\le8\|u\|_6\|\nabla\mu\|_2\,t+\|u\|_6\|\nabla\pi\|_6\,t^2$. So $t^3\le C(\|u\|_6\|\nabla\mu\|_2)^{3/2}$ or $t^3\le C(\|u\|_6\|\nabla\pi\|_6)^3$, and Young's inequality gives the first claim. For the second one with the upper sign take $\pi=1$ and $\chi u$ instead of $u$, where $\chi=0$ for $n\le n_0$, $\chi=1$ on $[n_0+1,R]$, $\chi=0$ for $n\ge2R$, and $\chi$ is linear on $[R,2R]$. Since $u$ is bounded, $\|\nabla^2(\chi u)\|_2\le\|\nabla^2u\|_2+C$ uniformly in $R$. Let $R\to\infty$. For the lower sign apply this to $(-1)^nu_n$.
+\end{proof}
+
+\subsection{The two-sided inequality}
+For finitely supported $p_n-1$ and $q_n$, $n\in\Z$, let $J$ be the two-sided matrix, $x$ its coefficient sequence, $P_n=p_n-1$, and
+\begin{equation}\label{eq:klm}
+l_n=p_{n+1}p_{n+2}-1,\quad k_n=2-p_n^2-p_{n+1}^2-q_n^2,\quad m_n=(-1)^np_{n+1}(q_n+q_{n+1}),\quad4\delta_n=(p_n-p_{n+1})^2+q_n^2 .
+\end{equation}
+
+\begin{lemma}\label{lem:HQ}
+$H_A(x)=\frac12\mathcal Q$ for $A=x^4$. Moreover
+\begin{equation}\label{eq:mean}
+\tfrac12(l_{n-1}+l_n)=-\delta_n+\tfrac14(Y_n-X_n).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The entries of $J^2-2$ are $(J^2-2)_{n,n}=-k_n$, $(J^2-2)_{n,n+1}=(-1)^nm_n$ and $(J^2-2)_{n,n+2}=1+l_n$. Let $\epsilon_n$ be the $4$-periodic sequence $+,+,-,-$ starting at $n=0$; then $\epsilon_n\epsilon_{n+1}=(-1)^n$ and $\epsilon_n\epsilon_{n+2}=-1$. So $-\diag(\epsilon)(J^2-2)\diag(\epsilon)$ is the matrix $\mathsf K$ of Lemma~\ref{lem:trace}. Since $\Phi(y)=\frac16t^3+\frac12t^2-t-\frac83$ for $t=y^2-2$, $\Phi(J)_{n,n}=\frac12(-\frac13\mathsf K^3+\mathsf K^2+2\mathsf K)_{n,n}-\frac83$. As $4\sum\log p_n=2\sum\log(1+l_n)$, the first claim follows from Lemma~\ref{lem:trace}. For the second one note that $k_n=-4\delta_n-2l_{n-1}$. So $X_n=-4\delta_n-(l_{n-2}+2l_{n-1}+l_n)$, and $Y_n-X_n=4\delta_n+2l_{n-1}+2l_n$.
+\end{proof}
+
+\begin{proposition}\label{prop:x4}
+There are $\eta_0>0$ and $C$ such that for $\|P\|_\infty,\|q\|_\infty\le\eta_0$, with $G=\sum\delta_n^3$,
+\[
+\tfrac1C(M+G)\le H_A(x)\le C(M+G),\qquad\|l\|_3^3+\|m\|_3^3\le C(M+G).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $\eta=\max(\|k\|_\infty,\|l\|_\infty,\|m\|_\infty)\le C\eta_0$. We have $|q_n|\le2\delta_n^{1/2}$ and $|p_{n+1}-p_n|\le2\delta_n^{1/2}$.
+
+\emph{Step 1: the bounds for $l$ and $m$.} With $u_n=(-1)^nq_n$ we have $m_n=-p_{n+1}(u_{n+1}-u_n)$, and Lemma~\ref{lem:interp} gives $\|m\|_3^3\le C(G+M)$. Let $a_n=\frac12(l_n+l_{n+1})$ and $b_n=\frac12(l_n-l_{n+1})=\frac12p_{n+2}(p_{n+1}-p_{n+3})$. With $u_n=(-1)^n(p_{n+1}-p_{n+2})$ we have $(-1)^nb_n=-\frac12p_{n+2}(u_{n+1}-u_n)$, and the first differences of $(-1)^nb_n$ have modulus $|b_n+b_{n+1}|=\frac12|Y_{n+2}|$. So $\|b\|_3^3\le C(G+M)$ by Lemma~\ref{lem:interp}. By \eqref{eq:mean} $\|a\|_3^3\le C(G+M)$. As $l_n=a_n+b_n$, the bounds follow.
+
+\emph{Step 2: the sign of the cubic terms.} We take the mean over $n$ and $n+1$ and use $l_n=a_n+b_n$, $l_{n+1}=a_n-b_n$, $m_{n+1}=m_n+Z_n$:
+\begin{align*}
+\sum(8l_n^3+6l_nm_n^2)&=\sum\bigl\{4(l_n^3+l_{n+1}^3)+3(l_nm_n^2+l_{n+1}m_{n+1}^2)\bigr\}\\
+&=\sum\bigl\{a_n(8a_n^2+24b_n^2+6m_n^2)+3l_{n+1}Z_n(2m_n+Z_n)\bigr\}.
+\end{align*}
+By \eqref{eq:mean} $a_n=-\delta_{n+1}+h_n$ with $|h_n|\le|X_{n+1}|+|Y_{n+1}|$. As in the proof of Lemma~\ref{lem:cub}, with Step 1,
+\[
+-\sum(8l_n^3+6l_nm_n^2)=\sum\delta_{n+1}(8a_n^2+24b_n^2+6m_n^2)+O\bigl(\eta^{1/2}(M+G)\bigr).
+\]
+The sum on the right is at most $C(M+G)$ by H\"older's inequality. Since $a_n^2\ge\frac12\delta_{n+1}^2-h_n^2$, it is at least $4G-8\sum\delta_{n+1}h_n^2\ge4G-C\eta_0^2M$.
+
+\emph{Step 3.} By Lemmas~\ref{lem:HQ} and \ref{lem:cub} and Steps 1 and 2, $2H_A(x)=\mathcal Q\ge M+4G-C\eta_0^{1/2}(M+G)$ and $\mathcal Q\le C(M+G)$. This proves the claim for small $\eta_0$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:x4}}
+Let $J\in\cJ$. For $n\ge2$ let $l_n,k_n,m_n,\delta_n,X_n,Y_n,Z_n$ be formed with the coefficients of $J$.
+
+\emph{Step 1. $\Lambda_A(J)<\infty$ if and only if}
+\begin{equation}\label{eq:XYZ}
+X,Y,Z\in\ell^2\quad\text{and}\quad\delta\in\ell^3;\qquad\text{and in this case}\quad l,m\in\ell^3 .
+\end{equation}
+If $\Lambda_A(J)<\infty$, then $p_n\to1$ and $q_n\to0$ by \eqref{eq:denisov}. Conversely, \eqref{eq:XYZ} implies $q_n\to0$ and $p_n-p_{n+1}\to0$; by \eqref{eq:mean} $l_{n-1}+l_n\to0$, and $l_n-l_{n+1}=p_{n+2}(p_{n+1}-p_{n+3})\to0$; so $l_n\to0$ and $p_n\to1$. In both cases we choose $n_0$ with $|P_n|,|q_n|\le\min(\eta_0,\frac12)$ for $n\ge n_0$. Let $M_n,G_n,\dots$ be the quantities above for the truncations $x^{(n)}$ in Lemma~\ref{lem:trunc}. They differ from the partial sums of the series for $J$ by boundedly many bounded terms. By Lemma~\ref{lem:trunc} and Proposition~\ref{prop:x4} $\Lambda_A(J)<\infty$ if and only if $M_n+G_n$ is bounded in $n$, and then $\|l\|_3$ and $\|m\|_3$ are bounded too.
+
+\emph{Step 2. \eqref{eq:XYZ} implies \eqref{eq:x4}.} As $q_n^2\le4\delta_n$, $q\in\ell^6$. From $p_n^2-1=l_{n-1}+p_n(p_n-p_{n+1})$ we get $P\in\ell^6$. Next
+\begin{equation}\label{eq:first3}
+q_n+q_{n+1}=\pm m_n/p_{n+1}\in\ell^3,\qquad P_n+P_{n+1}=l_{n-1}-P_nP_{n+1}\in\ell^3 .
+\end{equation}
+By the definition of $m_n$
+\begin{equation}\label{eq:Z}
+\pm Z_n=(q_n+2q_{n+1}+q_{n+2})+P_{n+1}(q_n+q_{n+1})+P_{n+2}(q_{n+1}+q_{n+2}),
+\end{equation}
+and the last two products are in $\ell^2$ by \eqref{eq:lp}. This is the third condition in \eqref{eq:x4}. Let $U_n=P_{n-1}+2P_n+P_{n+1}$. Then
+\begin{equation}\label{eq:lsum}
+l_{n-2}+l_{n-1}=p_n(p_{n-1}+p_{n+1})-2=U_n-2P_n^2+P_nU_n,\qquad4\delta_n=q_n^2+\bigl(2P_n-(P_n+P_{n+1})\bigr)^2 ,
+\end{equation}
+and $X_n+Y_n=k_n-2l_{n-2}=-4\delta_n-2(l_{n-2}+l_{n-1})$. Therefore
+\begin{equation}\label{eq:XY}
+-(X_n+Y_n)=2U_n+q_n^2+R_n,\qquad R_n=2P_nU_n-4P_n(P_n+P_{n+1})+(P_n+P_{n+1})^2 .
+\end{equation}
+By \eqref{eq:first3} $U\in\ell^3$, so $R\in\ell^2$, and $U_n+\frac12q_n^2\in\ell^2$. Since $q_n^2-q_{n-1}^2=(q_n+q_{n-1})(q_n-q_{n-1})\in\ell^2$, also $U_n+\frac12q_{n-1}^2\in\ell^2$, which is the last condition in \eqref{eq:x4}.
+
+\emph{Step 3. \eqref{eq:x4} implies \eqref{eq:XYZ}.} Clearly $\delta\in\ell^3$. By Lemma~\ref{lem:interp} $q_n+q_{n+1}\in\ell^3$, so $q_n^2-q_{n-1}^2\in\ell^2$. Let $\hat P_n=P_n+\frac18q_n^2\in\ell^6$. Then
+\[
+\hat P_{n-1}+2\hat P_n+\hat P_{n+1}=\bigl(U_n+\tfrac12q_{n-1}^2\bigr)+\tfrac18\bigl[2(q_n^2-q_{n-1}^2)+(q_{n+1}^2-q_{n-1}^2)\bigr]\in\ell^2 .
+\]
+So $\hat P_n+\hat P_{n+1}\in\ell^3$ by Lemma~\ref{lem:interp}, and $P_n+P_{n+1}\in\ell^3$ because $q^2\in\ell^3$. By \eqref{eq:Z} $Z\in\ell^2$. By \eqref{eq:lsum}
+\[
+Y_n=(l_{n-1}+l_n)-(l_{n-2}+l_{n-1})=(U_{n+1}-U_n)-2(P_{n+1}-P_n)(P_{n+1}+P_n)+P_{n+1}U_{n+1}-P_nU_n .
+\]
+Here $U_{n+1}-U_n\in\ell^2$ by the last condition in \eqref{eq:x4} and $q_n^2-q_{n-1}^2\in\ell^2$. So $Y\in\ell^2$ by \eqref{eq:lp}. Finally $X\in\ell^2$ by \eqref{eq:XY}, since $2U_n+q_n^2\in\ell^2$. This proves Theorem~\ref{thm:x4}.\qed
+
+\section{Bounded variation modulo a period: proof of Theorem~\ref{thm:gaps}}\label{s:gaps}
+
+\begin{lemma}\label{lem:blocks}
+Let $J$ and $J_k$ be as in Theorem~\ref{thm:gaps}. Then $\Lambda_A(J)<\infty$ if and only if $\sum_kE_A(J_k)<\infty$.
+\end{lemma}
+
+\begin{proof}
+If the coefficients of two two-sided matrices $J,J'$ are in a fixed compact set, then $|\fh_n(J)-\fh_n(J')|\le C\sum_{|j-n|\le L}(|p_j-p_j'|+|q_j-q'_j|)$. Let $n=RN+1$, and let $x^{(n)}$ be as in Lemma~\ref{lem:trunc}. For a block $\{kN+1,\dots,(k+1)N\}$ whose distance from $n_0$ and $n$ is larger than $L$ we compare the terms $\fh_i(J_{x^{(n)}})$ and $\fh_i(J_k)$ with $i$ in the block. The coefficients at a site $j$ with $|j-i|\le L$ differ by at most the sum of $|p_{r+N}-p_r|+|q_{r+N}-q_r|$ over the boundedly many $r\equiv j\pmod N$ between $j$ and the block. So
+\[
+\Bigl|\sum_{i=kN+1}^{(k+1)N}\fh_i(J_{x^{(n)}})-N\,E_A(J_k)\Bigr|\le C\sum_{|r-kN|\le C}\bigl(|p_{r+N}-p_r|+|q_{r+N}-q_r|\bigr),
+\]
+and the sum over $k$ of the right sides is finite. The other blocks contribute $0$ or belong to a bounded number of blocks with bounded contributions. Hence $H_A(x^{(n)})=N\sum_{k_0\le k<R}E_A(J_k)+O(1)$, uniformly in $R$, and for other $n$ the value of $H_A(x^{(n)})$ changes by $O(1)$. As $E_A\ge0$ by Lemma~\ref{lem:energy}, Lemma~\ref{lem:trunc} gives the claim.
+\end{proof}
+
+Theorem~\ref{thm:gaps} follows from Lemma~\ref{lem:blocks} and \eqref{eq:size}, since $J_k\to J_0$ as $k\to\infty$.\qed
+
+\section{The cubic term: proof of Theorem~\ref{thm:cubic}}\label{s:cubic}
+
+\subsection{Gaps to third order}
+We use the notation of Lemma~\ref{lem:gapsJv}. Let $\cK=\{h\in\Z/P\Z:m_h\ge1\}$ be the set of the critical indices; $\cK=-\cK$. For a $P$-periodic sequence $v$ let $\hat v^\nc=(\hat v_h)_{h\notin\cK}$ be the noncritical part of $\hat v$, and $|\hat v|=\max|\hat v_h|$. For $|w_i|=1$ put
+\[
+c(w_1,w_2,w_3)=\frac{w_1w_2}{(1-w_1w_2)(1-w_2w_3)} .
+\]
+For $h\notin\cK$ let
+\begin{equation}\label{eq:Nh}
+\cN_h(\hat v)=\sum c(w_{j_1},w_{j_2},w_{j_3})\,\hat v_{j_1}\hat v_{j_2}\hat v_{j_3},\qquad j_1,j_2,j_3\in\cK,\quad j_1+j_2+j_3=h\ \text{ in }\Z/P\Z .
+\end{equation}
+The coefficients are finite: $w_{j_1}w_{j_2}=1$ would give $h=j_3\in\cK$, and $w_{j_2}w_{j_3}=1$ would give $h=j_1$.
+
+\begin{lemma}\label{lem:third}
+Let $h\notin\cK$ and $\Pi=\prod_{n=0}^{P-1}(1-v_n^2)^{-1/2}$. For small $|v|$
+\begin{equation}\label{eq:third}
+\bigl|q_h/\Pi-P\,|\hat v_h-\cN_h(\hat v)|\bigr|\le C\bigl(|\hat v^\nc||\hat v|^2+|\hat v|^5\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $(\Phi_n,\Phi_n^*)$ be as in the proof of Lemma~\ref{lem:disc} and $\Phi_n=z^nu_n$. Then
+\[
+\begin{pmatrix}u_{n+1}\\\Phi^*_{n+1}\end{pmatrix}=\begin{pmatrix}1&-v_nz^{-n-1}\\-v_nz^{n+1}&1\end{pmatrix}\begin{pmatrix}u_n\\\Phi^*_n\end{pmatrix}.
+\]
+Multiplying out the product in \eqref{eq:Mv} we get $\fa=e^{iN\theta}\Pi\,(1+Q(\theta)+O(|v|^4))$, $\fb=e^{iN\theta}\Pi\,\tilde\fb$ with
+\[
+Q=\sum_{n_1>n_2}v_{n_1}v_{n_2}z^{-(n_1-n_2)},\qquad\tilde\fb=-\sum_nv_nz^{-n-1}-\sum_{n_1>n_2>n_3}v_{n_1}v_{n_2}v_{n_3}z^{-(n_1-n_2+n_3)-1}+O(|v|^5),
+\]
+where all indices are in $\{0,\dots,P-1\}$; the same is true after differentiation in $\theta$. The equation $\im\fa(\theta_h+s_h)=0$ gives $Ns_h+\im Q(\theta_h)=O(|v|^4)$. We insert $\theta=\theta_h+s_h$ in $\tilde\fb$. With $z_h=e^{i\theta_h}=1/w_h$
+\begin{gather}
+-z_h\tilde\fb(\theta_h^*)=S_1-is_hS_2+S_3+O(|v|^5),\label{eq:S123}\\
+S_1=\sum_nv_nw_h^n=P\hat v_{-h},\qquad S_2=\sum_n(n+1)v_nw_h^n,\qquad S_3=\sum_{n_1>n_2>n_3}v_{n_1}v_{n_2}v_{n_3}w_h^{n_1-n_2+n_3}.\notag
+\end{gather}
+Up to $O(|v|^5)$ the terms $is_hS_2$ and $S_3$ are cubic forms in $\hat v$. If $\hat v$ is replaced by its critical part, they change by $O(|\hat v^\nc||\hat v|^2)$. So in these two terms we may assume that $\hat v_j=0$ for $j\notin\cK$. As $h\notin\cK=-\cK$, the $P$-th roots of unity $x_j=w_jw_h$ and $w_j/w_h=\overline{x_{-j}}$, $j\in\cK$, are different from $1$. For a $P$-th root of unity $x\ne1$ we have $\sum_{n=0}^{P-1}x^n=0$ and $\sum_{n=0}^{P-1}nx^n=P/(x-1)$. Hence
+\[
+S_2=P\sum_j\frac{\hat v_j}{x_j-1},\qquad Q(\theta_h)=P\sum_j\frac{|\hat v_j|^2}{\overline{x_j}-1}=P\,\overline Y,\qquad Y=\sum_j\frac{|\hat v_j|^2}{x_j-1} .
+\]
+For the second formula note that $Q(\theta_h)=\sum_{i,j}\hat v_j\hat v_i\sum_{n_1>n_2}x_j^{n_1}(w_i/w_h)^{n_2}$, and the inner sum is $P/(w_i/w_h-1)$ if $w_iw_j=1$, that is $i=-j$, and $0$ otherwise. So $s_h=2\im Y+O(|v|^4)$. Next
+\[
+S_3=\sum\hat v_{j_1}\hat v_{j_2}\hat v_{j_3}\,E(x_{j_1},w_{j_2}/w_h,x_{j_3}),\qquad E(x,y,u)=\sum_{n_1>n_2>n_3}x^{n_1}y^{n_2}u^{n_3}.
+\]
+Summing over $n_3$, then over $n_2$, then over $n_1$ we find for $P$-th roots of unity $x,y,u\ne1$, with $[\,\cdot\,]=1$ if the statement in the bracket is true and $0$ otherwise,
+\[
+E=\frac P{(u-1)(yu-1)}\ \text{ if }xyu=1,\qquad E=\frac P{u-1}\Bigl(\frac{[yu=1]}{x-1}-\frac{[xy=1]}{y-1}\Bigr)\ \text{ if }xyu\ne1 .
+\]
+The terms with $yu=1$ are those with $j_3=-j_2$; they add up to $S_2Y$. The terms with $xy=1$ are those with $j_2=-j_1$; they add up to $-S_2\overline Y$. Together they give $2i\im Y\,S_2=is_hS_2+O(|v|^5)$ and cancel the second term in \eqref{eq:S123}. In the terms with $xyu=1$ we have $j_1+j_2+j_3=-h$, $u=1/(w_{j_1}w_{j_2})$ and $yu=w_{j_2}w_{j_3}$, so $E=-P\,c(w_{j_1},w_{j_2},w_{j_3})$, and these terms add up to $-P\cN_{-h}(\hat v)$. Altogether
+\[
+-z_h\tilde\fb(\theta_h^*)=P\bigl(\hat v_{-h}-\cN_{-h}(\hat v)\bigr)+O\bigl(|\hat v^\nc||\hat v|^2+|\hat v|^5\bigr).
+\]
+Since $q_h=\Pi|\tilde\fb(\theta_h^*)|$, $\hat v_{-h}=\overline{\hat v_h}$ and $\cN_{-h}(\hat v)=\overline{\cN_h(\hat v)}$, this is \eqref{eq:third}.
+\end{proof}
+
+So the triples that only shift the gap do not contribute to its length, and the other triples give exactly the coefficients in \eqref{eq:N3}.
+
+\subsection{The condition for the local Fourier coefficients}
+Let $\alpha$ be as in Theorem~\ref{thm:cubic}. If we replace $P$ by $2P$, the assumption remains true. So let $P=2N$. For $k\ge0$ let $v(k)$ be the $P$-periodic sequence with $v_n(k)=\alpha_n$ for $Pk\le n<P(k+1)$, and
+\[
+\hat\alpha_h(k)=\widehat{v(k)}_h=\frac1P\sum_{n=Pk}^{Pk+P-1}\alpha_ne^{i\theta_hn},\qquad\hat\alpha(k)=(\hat\alpha_h(k))_h\to0 .
+\]
+
+\begin{lemma}\label{lem:reduce}
+$\Lambda_A(J(\alpha))<\infty$ if and only if $\sum_kE_A(J(v(k)))<\infty$. This is true for all $A$. Moreover, in the last sum $v(k)$ may be replaced by any $P$-periodic $v'(k)$ with $\sup_{k,n}|v'_n(k)|<1$ and $\sum_k|v(k)-v'(k)|<\infty$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:ger} the matrix $J=J(\alpha)$ satisfies the assumptions of Theorem~\ref{thm:gaps}, and the coefficients of $J_k$ depend on the $\alpha_n$ with $Pk-1\le n\le Pk+P$. For these $n$ the difference $\alpha_n-v_n(k)$ is at most $e_k=\sum_{|n-Pk|\le2P}|\alpha_{n+P}-\alpha_n|$, and $\sum e_k<\infty$. The energy of an $N$-periodic matrix is a Lipschitz function of its coefficients on compact sets. So $|E_A(J_k)-E_A(J(v(k)))|\le Ce_k$, and Lemma~\ref{lem:blocks} gives the first claim. The second one follows in the same way.
+\end{proof}
+
+\begin{proposition}\label{prop:fourier}
+Let $A$ and $\alpha$ be as in Theorem~\ref{thm:cubic}. Then $\Lambda_A(J(\alpha))<\infty$ if and only if
+\begin{equation}\label{eq:fourier}
+\sum_k|\hat\alpha_h(k)|^{2m_h+2}<\infty\quad(h\in\cK),\qquad\sum_k\bigl|\hat\alpha_h(k)-\cN_h(\hat\alpha(k))\bigr|^2<\infty\quad(h\notin\cK).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+We have $m_h\le3$ for all $h$. All $\ell^r$-norms are over $k$. Let $q_h(k),s_h(k)$ be the numbers in Lemma~\ref{lem:gapsJv} for $v(k)$, $k$ large. By Lemmas~\ref{lem:reduce} and \ref{lem:gapsJv} $\Lambda_A(J(\alpha))<\infty$ if and only if
+\begin{equation}\label{eq:qs}
+\sum_kq_h(k)^2\bigl(|s_h(k)|+q_h(k)\bigr)^{2m_h}<\infty\qquad\text{for all }h .
+\end{equation}
+
+\emph{\eqref{eq:qs} implies \eqref{eq:fourier}.} We have $q_h\in\ell^{2m_h+2}\subset\ell^8$ for all $h$. By \eqref{eq:qh} $P|\hat\alpha|\le\max_hq_h+C|\hat\alpha|^3$, so $|\hat\alpha|\le C\max_hq_h$ for large $k$, $|\hat\alpha|\in\ell^8$ and $|\hat\alpha|^3\in\ell^{8/3}$. For $h\in\cK$, $P|\hat\alpha_h|\le q_h+C|\hat\alpha|^3$ is in $\ell^{2m_h+2}$, since $2m_h+2\ge4$. For $h\notin\cK$ we have $q_h\in\ell^2$, so $\hat\alpha_h\in\ell^{8/3}$. Hence $|\hat\alpha^\nc||\hat\alpha|^2$ and $|\hat\alpha|^5$ are in $\ell^{8/5}\subset\ell^2$, and \eqref{eq:third} gives the second condition in \eqref{eq:fourier}.
+
+\emph{\eqref{eq:fourier} implies \eqref{eq:qs}.} Now $\hat\alpha_h\in\ell^8$ for $h\in\cK$, so $\cN_h(\hat\alpha)\in\ell^{8/3}$ and $\hat\alpha_h\in\ell^{8/3}$ for $h\notin\cK$, and $|\hat\alpha|\in\ell^8$. As before \eqref{eq:third} gives $q_h\in\ell^2$ for $h\notin\cK$. For $h\in\cK$, $q_h\le P|\hat\alpha_h|+C|\hat\alpha|^3$ is in $\ell^{2m_h+2}$. It remains to see that $q_h^2|s_h|^{2m_h}\le Cq_h^2|\hat\alpha|^{4m_h}$ is summable. If $m_h\ge2$, this follows from $|\hat\alpha|^8\in\ell^1$; if $m_h=1$, then $q_h^2\in\ell^2$ and $|\hat\alpha|^4\in\ell^2$.
+\end{proof}
+
+\subsection{Decompositions}
+
+\begin{lemma}\label{lem:GN3}
+Let $\psi=(\psi_n)_{n\ge0}\in\ell^8$ and $\nabla^3\psi\in\ell^2$. Then $\nabla\psi\in\ell^4$.
+\end{lemma}
+
+\begin{proof}
+Let $u:\Z\to\C$ have finite support. Summation by parts and H\"older's inequality give
+\[
+\sum|\nabla u|^4\le C\sum|u_n|\,|\nabla^2u_{n-1}|\,(|\nabla u_n|^2+|\nabla u_{n-1}|^2)\le C\|u\|_8\|\nabla^2u\|_{8/3}\|\nabla u\|_4^2 ,
+\]
+\[
+\sum|\nabla^2u|^{8/3}\le C\sum|\nabla u_n|\,|\nabla^3u_{n-1}|\,(|\nabla^2u_n|^{2/3}+|\nabla^2u_{n-1}|^{2/3})\le C\|\nabla u\|_4\|\nabla^3u\|_2\|\nabla^2u\|_{8/3}^{2/3} .
+\]
+So $\|\nabla u\|_4^2\le C\|u\|_8\|\nabla^2u\|_{8/3}$, $\|\nabla^2u\|_{8/3}^2\le C\|\nabla u\|_4\|\nabla^3u\|_2$, and $\|\nabla u\|_4^3\le C\|u\|_8^2\|\nabla^3u\|_2$. We apply this to $u_n=\chi(n/R)\psi_n$, $n\ge0$, $u_n=0$ for $n<0$, with a smooth $\chi$ that is $1$ on $[0,1]$ and $0$ on $[2,\infty)$. As $\psi$ is bounded, $\|\nabla^3u\|_2$ is bounded in $R$. Let $R\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cubic}]
+We show that \eqref{eq:fourier} is equivalent to \eqref{eq:C}. Let $w_k=e^{-i\theta_k}$ for the critical points $\theta_k$. We say that $\theta_k$ is of the first kind if $w_k^P=1$; these critical points are the $\theta_h$ with $h\in\cK$. The others are of the second kind.
+
+\emph{\eqref{eq:fourier} implies \eqref{eq:C}.} For $h\in\cK$ let $\beta^{(h)}_n=\hat\alpha_h(k)w_h^n$ if $Pk\le n<P(k+1)$, and let $\beta=0$ at the critical points of the second kind. Then $\beta^{(h)}\in\ell^{2m_h+2}$. The sequence $(S-w_h)\beta^{(h)}$ is non-zero only at the ends of the blocks, where its modulus is $|\hat\alpha_h(k+1)-\hat\alpha_h(k)|\le\frac1P\sum_{n=Pk}^{Pk+P-1}|\alpha_{n+P}-\alpha_n|$. So it is in $\ell^1$, and $(S-w_h)^{m_h}\beta^{(h)}\in\ell^2$. On the $k$-th block $\alpha_n=\sum_h\hat\alpha_h(k)w_h^n$ and $\cN_3(\beta)_n=\sum_{h\notin\cK}\cN_h(\hat\alpha(k))w_h^n$. Hence $\rho=\alpha-\sum\beta^{(h)}-\cN_3(\beta)$ is $\sum_{h\notin\cK}(\hat\alpha_h(k)-\cN_h(\hat\alpha(k)))w_h^n$ there, and $\rho\in\ell^2$.
+
+\emph{\eqref{eq:C} implies \eqref{eq:fourier}.} Let $\psi^{(k)}_n=w_k^{-n}\beta^{(k)}_n$. Then $|((S-w_k)^m\beta^{(k)})_n|=|\nabla^m\psi^{(k)}_n|$. As $m_k\le3$, $\psi^{(k)}\in\ell^{2m_k+2}\subset\ell^8$, $\nabla^3\psi^{(k)}\in\ell^2$, and $\nabla\psi^{(k)}\in\ell^4$ by Lemma~\ref{lem:GN3}. For products of three of these sequences
+\begin{equation}\label{eq:triple}
+\psi^{(i)}\psi^{(j)}\psi^{(k)}\in\ell^{8/3},\qquad\nabla\bigl(\psi^{(i)}\psi^{(j)}\psi^{(k)}\bigr)\in\ell^2\qquad\bigl(\tfrac14+\tfrac18+\tfrac18=\tfrac12\bigr).
+\end{equation}
+We write $f\equiv g$ if $f-g\in\ell^2$. Polynomials of $S$ are bounded on every $\ell^r$.
+
+\emph{Step 1: $\beta^{(k)}\in\ell^2$ if $\theta_k$ is of the second kind.} Let $R_k(x)=(x^P-1)^3\prod(x-w_i)^3$ with the product over the critical points $i\ne k$ of the second kind. Then $R_k(S)\alpha\in\ell^2$, since $(S^P-1)\alpha\in\ell^1$. For $i\ne k$ the polynomial $R_k$ is divisible by $(x-w_i)^3$, so $R_k(S)\beta^{(i)}\in\ell^2$. By \eqref{eq:C} $R_k(S)\beta^{(k)}\equiv-R_k(S)\cN_3(\beta)$, which is in $\ell^{8/3}$ by \eqref{eq:triple}. As $R_k(w_k)\ne0$, there are polynomials $U_1,U_2$ with $U_1R_k+U_2(x-w_k)^{m_k}=1$. So
+\[
+\beta^{(k)}=U_1(S)R_k(S)\beta^{(k)}+U_2(S)(S-w_k)^{m_k}\beta^{(k)}\in\ell^{8/3}.
+\]
+This holds for all $k$ of the second kind. Therefore all products in $\cN_3(\beta)$ with a factor of the second kind are in $\ell^{8/5}\subset\ell^2$. The other terms of $\cN_3(\beta)$ have the form $w^n\psi_n$ with $w^P=1$ and $\psi$ as in \eqref{eq:triple}, so $(S^P-1)(w^n\psi_n)\in\ell^2$. Hence $R_k(S)\cN_3(\beta)\in\ell^2$, $R_k(S)\beta^{(k)}\in\ell^2$, and the same identity gives $\beta^{(k)}\in\ell^2$.
+
+\emph{Step 2.} So $\alpha\equiv\sum_{h\in\cK}\beta^{(h)}+N'$ with $N'_n=\sum_{h\notin\cK}w_h^n\cN_h(\psi_n)$, $\psi_n=(\psi^{(j)}_n)_{j\in\cK}$. Let $\pi_h(x)=\frac1P\sum_{j=0}^{P-1}w_h^{-j}x^j$; so $\pi_h(w_i)=1$ if $i=h$ and $\pi_h(w_i)=0$ for the other $i\in\Z/P\Z$. By the Chinese remainder theorem there is a polynomial $\Lambda_h$ with $\Lambda_h\equiv\pi_h(w_i)$ modulo $(x-w_i)^3$ for all $i\in\Z/P\Z$. Then $\Lambda_h-\pi_h$ is divisible by $x^P-1$, and $(S^P-1)\alpha$, $(S^P-1)N'$ are in $\ell^2$. So $\pi_h(S)\alpha\equiv\Lambda_h(S)\alpha$ and $\pi_h(S)N'\equiv\Lambda_h(S)N'$. Moreover $\Lambda_h(S)\beta^{(i)}\equiv\pi_h(w_i)\beta^{(i)}$ for $i\in\cK$. Hence, with \eqref{eq:triple},
+\[
+\pi_h(S)\alpha\equiv\begin{cases}\beta^{(h)},&h\in\cK,\\w_h^n\cN_h(\psi_n),&h\notin\cK .\end{cases}
+\]
+At $n=Pk$ the left side is $\hat\alpha_h(k)$. So there are $e_h\in\ell^2$ with $\hat\alpha_h(k)=\psi^{(h)}_{Pk}+e_h(k)$ for $h\in\cK$ and $\hat\alpha_h(k)=\cN_h(\psi_{Pk})+e_h(k)$ for $h\notin\cK$. The first formula gives $\hat\alpha_h\in\ell^{2m_h+2}$. As $\cN_h$ is a polynomial and all sequences are bounded, $|\cN_h(\hat\alpha(k))-\cN_h(\psi_{Pk})|\le C\sum_{j\in\cK}|e_j(k)|$, and the second formula gives the second condition in \eqref{eq:fourier}.
+
+\emph{The last statements of the theorem.} If $\beta^{(k)}\in\ell^{2m_k+2}$ and $\sum\frac1{m_{k_i}+1}\ge1$ for all triples in \eqref{eq:N3}, then $\cN_3(\beta)\in\ell^2$ by H\"older's inequality. If $\alpha$ has a decomposition as in \eqref{eq:lj}, we may replace $\beta^{(k)}$ by $\frac12(\beta^{(k)}+\overline{\beta^{(k')}})$, $\theta_{k'}=-\theta_k$, because $\alpha$ is real; then \eqref{eq:C} holds with $\rho=-\cN_3(\beta)$. Conversely, if \eqref{eq:C} holds, we add $\cN_3(\beta)+\rho\in\ell^2$ to one of the $\beta^{(k)}$. If all $m_k\le2$, the condition on the triples is satisfied. This is the case if all zeros in $(-2,2)$ have multiplicity at most $4$ and $A(\pm2)\ne0$. Let $0$ be the only zero of $A$ in $[-2,2]$. Then the critical points are $0,\pi,\pm\frac\pi2$, and all sums of three critical points are critical. If $1$ is the only zero, they are $0,\pi$ with $m_k=1$ and $\pm\frac\pi3$ with $m_k\le3$; a noncritical sum of three of them is $\pm\frac{2\pi}3$, and one of the three is $0$ or $\pi$. So $\sum\frac1{m_{k_i}+1}\ge\frac12+\frac14+\frac14=1$. The zero $-1$ is similar, with $\pm\frac{2\pi}3$ in place of $\pm\frac\pi3$.
+\end{proof}
+
+\section{The decomposition is neither sufficient nor necessary: proof of Theorem~\ref{thm:fail}}\label{s:fail}
+
+In this section $A$ is arbitrary, and there is no bound for the multiplicities. For small $P$-periodic $v$, $P=2N$, Lemmas~\ref{lem:gapsJv} and \ref{lem:third} give
+\begin{gather}
+E_A(J(v))\ge c\,|\hat v_h-\cN_h(\hat v)|^2-C\bigl(|\hat v^\nc|^2|\hat v|^4+|\hat v|^{10}\bigr)\qquad(h\notin\cK),\label{eq:below}\\
+E_A(J(v))\le C\Bigl(\sum_{h\notin\cK}|\hat v_h-\cN_h(\hat v)|^2+\sum_{h\in\cK}|\hat v_h|^{2m_h+2}+|\hat v^\nc|^2|\hat v|^4+|\hat v|^8\Bigr).\label{eq:above}
+\end{gather}
+For the second estimate let $h\in\cK$. Then $q_h\le C(|\hat v_h|+|\hat v|^3)$ and $|s_h|\le C|\hat v|^2$, so
+\[
+q_h^2(|s_h|+q_h)^{2m_h}\le C\bigl(q_h^{2m_h+2}+q_h^2|\hat v|^{4m_h}\bigr)\le C\bigl(|\hat v_h|^{2m_h+2}+|\hat v_h|^2|\hat v|^{4m_h}+|\hat v|^8\bigr),
+\]
+and $|\hat v_h|^2|\hat v|^{4m_h}\le|\hat v|^8$ if $m_h\ge2$, while it is at most $|\hat v_h|^4+|\hat v|^8$ if $m_h=1$.
+
+We also need two values of the coefficients. For $w=e^{-i\theta_0}$, $w^2\ne1$,
+\begin{equation}\label{eq:cvalues}
+c(w,w,w)=\frac{w^2}{(1-w^2)^2}=\frac{-1}{4\sin^2\theta_0},\qquad c(1,w,w)+c(w,1,w)+c(w,w,1)=\frac{2w}{(1-w)^2}=\frac{-1}{2\sin^2(\theta_0/2)} .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fail}]
+Let $\theta_0=\frac{\pi l}N$ and $P=2N$; so $\theta_0=\theta_l$. All sequences in the theorem are finite sums $\sum_ix^{(i)}_ny^{(i)}_n$ with monotone $x^{(i)}\to0$ and $P$-periodic $y^{(i)}$. So they satisfy $\sum|\alpha_{n+P}-\alpha_n|<\infty$, and by Lemma~\ref{lem:reduce} we may replace $x^{(i)}_n$ by $x^{(i)}_{Pk}$ on the $k$-th block. Let $v(k)$ be the $P$-periodic sequences obtained in this way. For small $c_0$ all $|\alpha_n|,|\alpha'_n|$ are small.
+
+(a) Since $\mu(x_0)\ge6$, $\pm l\in\cK$ with $m_l\ge3$. The assumptions $x_0\ne\pm1$, $A(2\cos3\theta_0)\ne0$ say that $\pm3l\notin\cK$; in particular $3l\ne-3l$ in $\Z/P\Z$. Let $t=c_0r_{Pk}$. For $\alpha$ we have $\hat v_{\pm l}=t$ and $\hat v_h=0$ for the other $h$. The sums of three numbers $\pm l$ are $\pm l$ and $\pm3l$. So $\cN_{\pm3l}(\hat v)=-t^3/(4\sin^2\theta_0)$ by \eqref{eq:cvalues}, and $\cN_h(\hat v)=0$ for the other $h\notin\cK$. By \eqref{eq:below} $E_A(J(v(k)))\ge ct^6-Ct^{10}$. As $6s\le1$, $\sum_kr_{Pk}^6=\infty$, and $\Lambda_A(J(\alpha))=\infty$ by Lemma~\ref{lem:reduce}. For $\alpha'$ the critical Fourier coefficients are the same, and $\hat v_{\pm3l}=-t^3/(4\sin^2\theta_0)=\cN_{\pm3l}(\hat v)$. So \eqref{eq:above} gives $E_A(J(v(k)))\le C(t^{2m_l+2}+t^{10}+t^8)\le Ct^8$. As $8s>1$, $\Lambda_A(J(\alpha'))<\infty$.
+
+The sequence $\alpha$ has a decomposition as in \eqref{eq:lj}: let $\beta_n=c_0r_ne^{\mp i\theta_0n}$ at the critical points $\pm\theta_0$ and $\beta=0$ at the others. Then $(S-e^{\mp i\theta_0})\beta\in\ell^1$, and $\beta\in\ell^{2m_l+2}$ since $(2m_l+2)s\ge8s>1$.
+
+(b) Now $0,\pm l\in\cK$ with $m_0=\mu(2)+1\ge3$ and $m_l\ge2$, and $\pm2l\notin\cK$, because $x_0\ne0$ and $A(2\cos2\theta_0)\ne0$. Let $t=c_0r_{Pk}$ and $\tilde t=c_0\tilde r_{Pk}$. For $\alpha$ we have $\hat v_0=t$, $\hat v_{\pm l}=\tilde t$ and $\hat v_h=0$ for the other $h$. The triples of elements of $\{0,\pm l\}$ with the sum $2l$ are the permutations of $(0,l,l)$ and, if $5l=0$ in $\Z/P\Z$, also $(-l,-l,-l)$. So by \eqref{eq:cvalues} $\cN_{\pm2l}(\hat v)=-t\,\tilde t^2/(2\sin^2(\theta_0/2))+O(\tilde t^3)$, and $\cN_h(\hat v)=O(\tilde t^3)$ for the other $h\notin\cK$. By \eqref{eq:below}
+\[
+E_A(J(v(k)))\ge c\,t^2\tilde t^4-C(\tilde t^6+t^{10}+\tilde t^{10}).
+\]
+The sum of the first terms over $k$ is infinite, since $2s_0+4s_1\le1$, and the others are summable, since $6s_1>1$ and $8s_0>1$. So $\Lambda_A(J(\alpha))=\infty$. For $\alpha'$ we have in addition $\hat v_{\pm2l}=-t\,\tilde t^2/(2\sin^2(\theta_0/2))$. So $\hat v_h-\cN_h(\hat v)=O(\tilde t^3)$ for all $h\notin\cK$, and by \eqref{eq:above}
+\[
+E_A(J(v(k)))\le C\bigl(\tilde t^6+t^{2m_0+2}+\tilde t^{2m_l+2}+t^2\tilde t^4(t+\tilde t)^4+(t+\tilde t)^8\bigr)\le C(t^8+\tilde t^6).
+\]
+This is summable, and $\Lambda_A(J(\alpha'))<\infty$. A decomposition of $\alpha$ is $\beta_n=c_0r_n$ at $0$, $\beta_n=c_0\tilde r_ne^{\mp i\theta_0n}$ at $\pm\theta_0$, and $\beta=0$ at the other critical points; note that $(2m_0+2)s_0\ge8s_0>1$ and $(2m_l+2)s_1\ge6s_1>1$.
+
+\emph{The last statement.} Let $P_A(z)=\prod_k(z-e^{-i\theta_k})^{m_k}$; it has real coefficients. By \eqref{eq:lj} $P_A(S)\alpha\in\ell^2$, and every sequence with a decomposition as in \eqref{eq:lj} has this property. Now $\alpha'-\alpha=x_n\cos(\omega n)$ with $\omega=3\theta_0$ and $x_n=-Cr_n^3$ in case (a), and $\omega=2\theta_0$ and $x_n=-Cr_n\tilde r_n^2$ in case (b). In both cases $|x_n|$ is decreasing, $\sum x_n^2=\infty$, $\omega$ is not critical, and $2\omega\notin2\pi\Z$. So
+\[
+P_A(S)(x_n\cos\omega n)=x_n\re\bigl(P_A(e^{i\omega})e^{i\omega n}\bigr)+O(|x_n-x_{n+C}|),\qquad P_A(e^{i\omega})\ne0 .
+\]
+The periodic factor is not identically $0$, and the last term is summable. So this sequence is not in $\ell^2$, and $P_A(S)\alpha'\notin\ell^2$.
+\end{proof}
+
+\section{Comments and open questions}\label{s:open}
+
+1. \emph{General coefficients.} The problem in Section~\ref{ss:open} remains open: to characterize $\Lambda_A(J)<\infty$ for all $J\in\cJ$ if $A$ has a zero of multiplicity at least $4$ in $[-2,2]$ and is not as in Theorem~\ref{thm:x4}. For such a zero in $(-2,2)$ the condition cannot consist of \eqref{eq:r2} and an $\ell^r$ condition, apart from the exceptional case in item 3. For coefficients of bounded variation modulo a period the condition is given by Theorem~\ref{thm:gaps}.
+
+2. \emph{Spectrum $[-2,2]$.} It is natural to ask whether \eqref{eq:C} characterizes $\Lambda_A(J(\alpha))<\infty$ for all real $\alpha\to0$ and all $A$ as in Theorem~\ref{thm:cubic}. This is not known even if $A$ has only one zero $x_0\ne0$ and $x_0$ has multiplicity $4$; then \eqref{eq:C} and \eqref{eq:lj} are the same condition. We also do not know a formulation in terms of $p_n$ and $q_n$, or a version for matrices with eigenvalues outside $[-2,2]$. For zeros of higher multiplicity the condition \eqref{eq:C} is not the right one in general, since shifts of the gaps at critical energies have to be taken into account; compare the factor $(|s_h|+q_h)^{2m_h}$ in \eqref{eq:qh}.
+
+3. \emph{The exceptional case in Theorem~\ref{thm:higher}.} Let $A(2)=A(-2)=A(x_0^2-2)=A(2-x_0^2)=0$. If $x_0=2\cos\frac{\pi l}N$ and $A$ vanishes at all points $2\cos\frac{\pi j}N$, $0\le j\le N$, with the same multiplicity $\mu$, then \eqref{eq:gaps} is comparable to the sum of the powers $\mu+2$ of the edge displacements and the gap lengths. So it is possible that in this case $\ddj\in\ell^{\mu+2}$ is the right condition in addition to \eqref{eq:r2}. We did not study this.
+
+4. \emph{Zeros at $\pm2$.} For zeros of multiplicity at least $4$ at $\pm2$ and at most double zeros in $(-2,2)$ we have only Theorems~\ref{thm:double}(a), \ref{thm:gaps} and \ref{thm:cubic}. One expects a condition with the exponents $\mu(\pm2)+2$ for $2(p_n-1)\pm q_n$, as in the case $N=1$ of Theorem~\ref{thm:gaps}.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BSZ}
+J.~Breuer, B.~Simon and O.~Zeitouni, \emph{Large deviations and the Lukic conjecture}, Duke Math. J. \textbf{167} (2018), no.~15, 2857--2902; arXiv:1703.00653.
+
+\bibitem{De}
+S.~A.~Denisov, \emph{On Rakhmanov's theorem for Jacobi matrices}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~3, 847--852.
+
+\bibitem{DK}
+S.~A.~Denisov and S.~Kupin, \emph{Asymptotics of the orthogonal polynomials for the Szeg\H{o} class with a polynomial weight}, J. Approx. Theory \textbf{139} (2006), no.~1--2, 8--28.
+
+\bibitem{GNR}
+F.~Gamboa, J.~Nagel and A.~Rouault, \emph{Sum rules via large deviations: extension to polynomial potentials and the multi-cut regime}, J. Funct. Anal. \textbf{282} (2022), no.~3, 109307; arXiv:2004.13566.
+
+\bibitem{GZ}
+L.~Golinskii and A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{26} (2007), no.~3, 361--382; arXiv:math/0509192.
+
+\bibitem{KS}
+R.~Killip and B.~Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann. of Math. (2) \textbf{158} (2003), no.~1, 253--321.
+
+\bibitem{Ku04}
+S.~Kupin, \emph{On a spectral property of Jacobi matrices}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~5, 1377--1383.
+
+\bibitem{Ku05}
+S.~Kupin, \emph{Spectral properties of Jacobi matrices and sum rules of special form}, J. Funct. Anal. \textbf{227} (2005), no.~1, 1--29.
+
+\bibitem{LNS}
+A.~Laptev, S.~Naboko and O.~Safronov, \emph{On new relations between spectral properties of Jacobi matrices and their coefficients}, Comm. Math. Phys. \textbf{241} (2003), no.~1, 91--110.
+
+\bibitem{Lu11}
+M.~Lukic, \emph{Orthogonal polynomials with recursion coefficients of generalized bounded variation}, Comm. Math. Phys. \textbf{306} (2011), no.~2, 485--509; arXiv:1008.3844.
+
+\bibitem{Lu13}
+M.~Lukic, \emph{On a conjecture for higher-order Szeg\H{o} theorems}, Constr. Approx. \textbf{38} (2013), no.~1, 161--169; arXiv:1210.6953.
+
+\bibitem{Lu16}
+M.~Lukic, \emph{On higher-order Szeg\H{o} theorems with a single critical point of arbitrary order}, Constr. Approx. \textbf{44} (2016), no.~2, 283--296; arXiv:1310.6712.
+
+\bibitem{NPVY}
+F.~Nazarov, F.~Peherstorfer, A.~Volberg and P.~Yuditskii, \emph{On generalized sum rules for Jacobi matrices}, Int. Math. Res. Not. \textbf{2005}, no.~3, 155--186; arXiv:math/0311469 (numbering as in version~3 on arXiv).
+
+\bibitem{Saf}
+O.~Safronov, \emph{The spectral measure of a Jacobi matrix in terms of the Fourier transform of the perturbation}, Ark. Mat. \textbf{42} (2004), no.~2, 363--377.
+
+\bibitem{Si1}
+B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part~1: Classical Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{54}, Part~1, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{Si2}
+B.~Simon, \emph{Orthogonal Polynomials on the Unit Circle, Part~2: Spectral Theory}, Amer. Math. Soc. Colloq. Publ. \textbf{54}, Part~2, Amer. Math. Soc., Providence, RI, 2005.
+
+\bibitem{SZ}
+B.~Simon and A.~Zlato\v{s}, \emph{Higher-order Szeg\H{o} theorems with two singular points}, J. Approx. Theory \textbf{134} (2005), no.~1, 114--129; arXiv:math-ph/0409065.
+
+\bibitem{Te}
+G.~Teschl, \emph{Jacobi Operators and Completely Integrable Nonlinear Lattices}, Math. Surveys Monogr. \textbf{72}, Amer. Math. Soc., Providence, RI, 2000.
+
+\bibitem{Yan18}
+J.~Yan, \emph{An algebra model for the higher-order sum rules}, Constr. Approx. \textbf{48} (2018), no.~3, 453--471; arXiv:1706.07925.
+
+\bibitem{Yan26}
+J.~Yan, \emph{A mixed-resonance counterexample to the Lukic conjecture}, unrefereed preprint, 2026, arXiv:2607.26419.
+
+\end{thebibliography}
+
+\end{document}

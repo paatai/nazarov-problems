@@ -23,3 +23,10 @@ Curated by Paata Ivanisvili
 (2) n=6 <e,u>=0.20: left 0.0093521846 right 0.0093521846
 (2) n=6 <e,u>=0.55: left 0.0799995098 right 0.0799995098
 (2) n=6 <e,u>=0.90: left 0.3421872125 right 0.3421872125
+(4) n=2 p=1: difference of the integrals = 0
+(4) n=2 p=2: difference of the integrals = 0
+(4) n=3 p=2: difference of the integrals = 0
+(4) n=4 p=3: difference of the integrals = 0
+(4) n=5 p=3: difference of the integrals = 0
+(4) n=6 p=4: difference of the integrals = 0
+(4) n=7 p=5: difference of the integrals = 0

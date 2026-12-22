@@ -2,10 +2,10 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: `paper/allocation-tails` (problems N066 and N067)
 
-**Verdict: ACCEPT WITH FIXES.** 0 FATAL, 0 MAJOR, 2 MINOR. Both fixes are in `code_audit1/fixes.diff`; neither changes a theorem or an estimate.
+**Verdict: ACCEPT WITH FIXES for draft 1; ACCEPT for the merged version, which contains both fixes.** 0 FATAL, 0 MAJOR, 2 MINOR. Neither fix changes a theorem or an estimate.
 
-- Audited version: `main.tex` md5 0cfba75866969c84a1928b02ec931fb8 (draft 1, 29 pages), unchanged during the audit.
-- Work: 06:58–07:45 PT, 22 December 2026. All proofs were read line by line and every estimate was derived again. The second auditor's files were not opened.
+- Audited versions: draft 1, `main.tex` md5 0cfba75866969c84a1928b02ec931fb8 (29 pages), and the merged version of 07:34 PT, md5 d6c2fb2007d3f2cf66b78ee34a041718, which appeared during this audit (Section 7). `code_audit1/fixes.diff` refers to draft 1.
+- Work: 06:58–07:42 PT, 22 December 2026. All proofs were read line by line and every estimate was derived again. The second auditor's files were not opened.
 - Numbers of statements and formulas are those of the PDF.
 
 ## 1. The points named in the task
@@ -64,3 +64,11 @@ Three runs of pdflatex: no errors or warnings, 29 pages; with `\farfalse` 24 pag
 > We need its second moment. It is finite by a general theorem of Gass and Stecconi [GS24, Theorem 1.1], and this also follows from the two-point estimates of Haimi, Odelius and Romero [HOR25, Theorem 1.1]. We give a short proof.
 
 `code_audit1/fixes.diff` contains both, with the new bibliography entry. Tested: `patch -p1` applies; the result compiles without warnings with 29 pages, and with 24 pages without part (3).
+
+## 7. The merged version (md5 d6c2fb2007d3f2cf66b78ee34a041718)
+Compared line by line with draft 1. All changes are correct, and no further change is needed:
+- MINOR 1 is applied; in addition Lemma 5.9 is now stated for heights up to 6λ_0, which its proof allows, so the remark on the exit point of the separatrix is right as it stands. Step 1 of the proof of Lemma 5.3 now asks for |η̂| ≤ λ_2 near [x_s, x_b] as well, which the outer separatrix needs.
+- MINOR 2 is applied, with the reference to Haimi, Odelius and Romero.
+- [5] in the quotation is identified as [DSZ04]; this agrees with the bibliography of the source, and the bibliographic data are right.
+- "contained in [NSV07, Theorem 4.3]" for (log R)² ≤ D ≤ R² and L of order R: correct. The new sentences on Question 12.4 and after Theorem 4 are correct.
+- Two unused macros were removed. Three runs of pdflatex: no warnings, 29 pages; 25 pages without part (3), also without warnings.

@@ -39,7 +39,7 @@ class Sys:
             A=sum(Y(l,X@g) for g in G)/len(G); P=np.linalg.lstsq(Yx,A,rcond=None)[0]; w,V=np.linalg.eigh((P+P.T)/2)
             for k in np.where(w>0.5)[0]: s.bas.append((l,V[:,k])); s.deg.append(l)
         s.deg=np.array(s.deg); s.d=len(s.bas)
-        nt=(3*N)//2+2; t,wt=np.polynomial.legendre.leggauss(nt); keep=t>0; t=t[keep]; wt=2*wt[keep]; nph=3*N+2; ph=2*np.pi*np.arange(nph)/nph
+        nt=2*((3*N)//4+2); t,wt=np.polynomial.legendre.leggauss(nt); keep=t>0; t=t[keep]; wt=2*wt[keep]; nph=3*N+2; ph=2*np.pi*np.arange(nph)/nph
         W=np.array([[np.sqrt(1-a*a)*np.cos(p),np.sqrt(1-a*a)*np.sin(p),a] for a in t for p in ph]); s.wq=np.repeat(wt,nph)*2*np.pi/nph; s.W=W
         s.F=s.ev(W); s.Q=(s.F*s.wq[:,None]).T
         M=N+4; an=np.pi*np.arange(M)/M; e1=np.cross(W,np.where(np.abs(W[:,2:3])<0.9,[[0,0,1.]],[[1.,0,0]])); e1/=np.linalg.norm(e1,axis=1)[:,None]; e2=np.cross(W,e1)
