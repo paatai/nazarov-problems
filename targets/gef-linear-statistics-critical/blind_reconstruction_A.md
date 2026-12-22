@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): linear statistics of zeros of the GEF at the critical scale (problem N078), statements A, B, C, D
 
-Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:39 PT. Theorem 10 and Corollary 11 (statements D) added: 04:09 PT.
+Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:39 PT. Theorem 10 and Corollary 11 (statements D) added: 04:14 PT.
 Files read: `blind_statements_A.md` (md5 e32d750f...), `blind_statements_B.md` (dde23dbc...), `blind_statements_C.md` (94c5cbe4...), `blind_statements_D.md` (d49d31b4..., read at 03:44 PT). No other file of the folder was opened and the folder was not listed. The level-2 hints were not opened.
 
 ## Verdicts

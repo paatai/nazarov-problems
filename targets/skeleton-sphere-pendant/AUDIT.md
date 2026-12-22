@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 
 **Claims.**
 1. (Theorem 1) For every nonconstant meromorphic ψ in the disc 𝔻 with ρ = |ψ′|²/(1+|ψ|²)² and ∫_𝔻ρ dA ≤ π/2 (spherical area of the image, with multiplicity, at most half of the sphere): |∫_𝔻(1/η+η̄)ρ dA| < 2∫_𝔻ρ dA.
-2. (Theorems 2, 2′) On a simply connected domain of the sphere of area at most 2π the solution of Δ_SV = −k with zero normal derivative and one point sink at a prime end has no critical point. For caps of area larger than 3π this is false.
+2. (Theorems 2, 2′) On a simply connected domain of the sphere of area at most 2π the solution of Δ_SV = −k with zero normal derivative and one point sink at a prime end has no critical point. For caps of area larger than 3π this is false. (The constant 2π is best possible: see "The sharp constant" below.)
 3. (Theorem 3) For N ≥ 2 and every Morse–Smale configuration every vertex of the skeleton has degree at least two, and each of the two domains bounded by the descending separatrices of a loop saddle contains a point of the configuration.
 4. (Corollary 4) N = 3: every skeleton of a Morse–Smale configuration is the figure-eight, the theta graph or the digon with a loop; it has no isthmus.
 
@@ -49,7 +49,17 @@ All applied: in `constructor_A.md`, §13, and on the sheet. F1 (for N ≥ 4 it i
 | S2. For every N ≥ 4 a vertex of degree exactly two occurs with positive probability | explicit family, N = 4,…,12; independently the blind reader found an example with N = 6 |
 | S3. For every N ≥ 13 isthmuses occur with positive probability | explicit configurations, N = 13,…,40 |
 
-The extension "loop saddles for N = 12" (`second_check_S.md`, Section 5) has one author and no second reader; it is not on the sheet. Morse–Smale configurations with a vertex of degree two (every N ≥ 4) and with an isthmus (all large N): `targets/skeleton-sphere-general/AUDIT.md`.
+The extension "loop saddles for N = 12" (`second_check_S.md`, Section 5) has one author and, since 22 December, 04:11 PT, one second reader (`paper/sphere-skeletons/SECOND_CHECK_optional.md`, part B: VALID, every step and the exact certificate repeated); it is neither on the sheet nor in the paper. Morse–Smale configurations with a vertex of degree two (every N ≥ 4) and with an isthmus (all large N): `targets/skeleton-sphere-general/AUDIT.md`.
+
+## The sharp constant (22 December 2026; on the sheet and in the paper)
+**The constant 2π in claim 2 is best possible:** for every ε > 0 there are a simply connected domain D ⊂ S² with 2π < Area(D) < 2π+ε and a boundary point for which the solution has a critical point in D. Hence π/2 in claim 1 is best possible as well, also for injective ψ. For spherical caps the conclusion of claim 2 holds exactly up to the area 3π.
+| Check | File | Result |
+|---|---|---|
+| First proof (a sector of angle slightly larger than π with a shifted vertex) | `paper/sphere-skeletons/AUDIT_paper_1_v3.md`, Section 4 (paper auditor 1) | complete proof; also the statement on caps |
+| Second check, with an independent second proof written before the first one was opened (a deformed hemisphere with a corner) | `paper/sphere-skeletons/SECOND_CHECK_sharp_area.md` | **VALID**, every step; one reason added to the text |
+| Third reading | the writer of the paper | correct; own quadrature for two sectors |
+
+Printed: `paper/sphere-skeletons`, version 3 (final), Theorem 1.12(c),(d). This settles the last item under "Open".
 
 ## Known and new
 Known: the partition into basins of equal area and the order N/log N of the expected number of vertices (Holden–Peres–Zhai 2021); structure theorem, six candidate maps for N = 3, exclusion of the dumbbell, almost sure Morse–Smale for N = 3 (this project, `paper/sphere-skeletons`); the planar version of claims 2 and 3 (this project, problem N068), which has no condition on the area; asymptotics of the Neumann function with a boundary pole on the sphere with a small cap removed (Singer–Schuss–Holcman 2006); no interior critical points for first Neumann eigenfunctions on simply connected domains in a hemisphere under a condition on the eigenvalue (Deng, Jiang, Yang, Zou, arXiv:2611.38451, preprint of November 2026, automated assistance disclosed by the authors), a different problem.
@@ -60,11 +70,12 @@ New as far as we can tell (searches of 21–22 December 2026 by the auditor and 
 **Partial** (literature status unchanged, STILL OPEN). The question asks for all skeletons, for every N. For N = 3 one map is left open here; for N ≥ 4 there is a necessary condition only.
 
 ## Open
-- N = 3: does the digon with a loop occur? A separate target, `skeleton-sphere-three`, claims that it does not; it was under review when this record was written.
+- ~~N = 3: does the digon with a loop occur?~~ Settled: no (`targets/skeleton-sphere-three/AUDIT.md`).
 - N ≥ 4: is almost every configuration Morse–Smale (or: do saddle connections not persist on open sets)? Which maps occur?
-- The exact bound for the area in claims 1 and 2 (between 2π and 2.97π for simply connected domains, by numerical evidence for the upper value; for caps 3π). Not needed.
+- ~~The exact bound for the area in claims 1 and 2.~~ Settled: 2π for simply connected domains, 3π for caps; see "The sharp constant".
 
 Recorded on the sheet N069 on 22 December 2026, 01:21 PT.
 
 ## Outdated sentences in earlier papers (not changed)
+*Since 22 December 2026, 04:11 PT, version 3 of the paper is final (44 pp., `main.tex` md5 4bad7168942ba66543cf07d4c0db91fb); it contains claims 1–4, S1–S3 and the sharp constant. The following list concerns version 2.1.*
 `paper/sphere-skeletons/main.tex` (md5 1b3e96fe8ac357b976d45b2a1213bb2e; version 2.1, final): table with line numbers in `audit_hostile_A.md`, Section 9. In short: only map (3) of the six maps remains to be excluded (lines 213, 234, 236, 240, 252, 1030, 1072, 1165); the case x_1 = x_2 of Lemma "T0" never occurs, so on the wall Π_60 the type is theta (lines 1013, 1022–1026, 1101, 1113, 1118, 1121); Theorem 1.4(e) speaks about vertices that do not exist (lines 118–122, 127, 493). The remarks there on lines 1148 and 1173–1177 concern S2 and S3 and wait for the second reading.

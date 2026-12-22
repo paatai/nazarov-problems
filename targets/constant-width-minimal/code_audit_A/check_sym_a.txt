@@ -5,3 +5,5 @@
 (2) n=4 blocks [2, 2]: log Phi(M_n) = -0.00000; log Phi(K)-log Phi(M_n): ball+ 0.0000, abs+ 0.0000, abs- 0.0000, cube+ 0.0000, cube- 0.0000, mix+ 0.0000, mix- 0.0000
 (2) n=5 blocks [5]: log Phi(M_n) = -4.93007; log Phi(K)-log Phi(M_n): ball+ 0.3947, abs+ 0.2101, abs- 0.2101, cube+ 0.1703, cube- 0.1703, mix+ 0.3947, mix- 0.3947
 (2) n=5 blocks [2, 3]: log Phi(M_n) = -1.46181; log Phi(K)-log Phi(M_n): ball+ 0.1605, abs+ 0.0789, abs- 0.0789, cube+ 0.0934, cube- 0.0934, mix+ 0.1605, mix- 0.1605
+(2) n=6 blocks [6]: log Phi(M_n) = -7.52875; log Phi(K)-log Phi(M_n): ball+ 0.5051, abs+ 0.2609, abs- 0.2609, cube+ 0.2326, cube- 0.2326, mix+ 0.5051, mix- 0.5051
+(2) n=6 blocks [2, 4]: log Phi(M_n) = -3.47352; log Phi(K)-log Phi(M_n): ball+ 0.3057, abs+ 0.1655, abs- 0.1655, cube+ 0.1728, cube- 0.1728, mix+ 0.3057, mix- 0.3057

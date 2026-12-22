@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # The upper tail of the number of nodal components at the speed of the volume, in every dimension (N095)
 
-Constructor A, target `nodal-upper-tail-high-dimension`. Tuesday 22 December 2026, started 02:54 PT.
+Constructor A, target `nodal-upper-tail-high-dimension`. Tuesday 22 December 2026, started 02:54 PT, this version 04:30 PT.
 
 **STATUS: PROVED (claimed; audit and blind reconstruction pending).**
 
@@ -24,7 +24,7 @@ $N(u;U)$ is the number of connected components of $\{u=0\}$ contained in $U$, an
 
 > **Theorem 3 (stationary band-limited fields).** Let $F$ be a centred stationary Gaussian field on $\mathbb R^m$, $m\ge2$, whose spectral density is bounded, compactly supported and bounded below by a positive constant on some ball, and let $\nu$ be its Nazarov–Sodin constant. For every $\varepsilon>0$ there are $c,C>0$ with $\mathbb P\{N(F;[0,R]^m)>(\nu+\varepsilon)R^m\}\le Ce^{-cR^m}$, $R\ge1$.
 
-> **Corollary 4 (two-sided concentration at the natural speed).** (a) For $F$, $\ell$, $S$ as in Theorem 1: $\mathbb P\{|N(F-\ell;RS)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^m}$ for $R\ge R_0$; for the upper tail the order $R^m$ is exact, and for the Bargmann–Fock field also for the lower tail. (b) For the ensembles of Theorem 2: $\mathbb P\{|N(f-\ell)-\mathbb EN(f-\ell)|>\varepsilon L^m\}\le Ce^{-cL^m}$. In particular, for Kostlan's ensemble, with $\nu_{BF}(\ell)$ the constant $\nu(\ell)$ of the Bargmann–Fock field, $\mathbb P\{|n^{-m/2}N(f_n-\ell)-\nu_{BF}(\ell)\operatorname{vol}(\mathbb S^m)|>\varepsilon\}\le Ce^{-cn^{m/2}}$, and for random trigonometric polynomials with flat coefficients on a cube, ball or annulus of size $T$, $\mathbb P\{|T^{-m}N(f_T)-\nu(2\pi)^m|>\varepsilon\}\le Ce^{-cT^m}$.
+> **Corollary 4 (two-sided concentration at the natural speed).** (a) For $F$, $\ell$, $S$ as in Theorem 1: $\mathbb P\{|N(F-\ell;RS)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^m}$ for $R\ge R_0$; for the upper tail the order $R^m$ is exact, and for the Bargmann–Fock field also for the lower tail. (b) For the ensembles of Theorem 2: $\mathbb P\{|N(f-\ell)-\mathbb EN(f-\ell)|>\varepsilon L^m\}\le Ce^{-cL^m}$. In particular, for Kostlan's ensemble, with $\nu_{BF}(\ell)$ the constant $\nu(\ell)$ of the Bargmann–Fock field, $\mathbb P\{|n^{-m/2}N(f_n-\ell)-\nu_{BF}(\ell)\operatorname{vol}(\mathbb S^m)|>\varepsilon\}\le Ce^{-cn^{m/2}}$, and for random trigonometric polynomials with flat coefficients on a cube, ball or annulus of size $T$, $\mathbb P\{|T^{-m}N(f_T)-\nu(2\pi)^m|>\varepsilon\}\le Ce^{-cT^m}$ (for all $T\ge1$ for which the set of frequencies is not empty). (c) For the fields of Theorem 3: $\mathbb P\{|N(F;[0,R]^m)-\nu R^m|>\varepsilon R^m\}\le Ce^{-cR^m}$, $R\ge1$.
 
 > **Theorem 5 (the cost of $\kappa$ components in a ball of radius 1).** Let $F$ be the Bargmann–Fock field on $\mathbb R^m$, $m\ge2$, and $B=B(0,1)$. There are $C,c,p>0$ such that for all integers $\kappa\ge2$
 > $$\exp(-C\kappa^{1+1/m}\log\kappa)\ \le\ \mathbb P\{N(F;B)\ge\kappa\}\ \le\ C\exp\Big(-c\,\frac{\kappa^{1+1/m}}{(\log\kappa)^p}\Big).$$
@@ -324,7 +324,7 @@ $$\mathbb P^*\Big\{\sum_{a\in\mathcal C:\kappa_a\ge C_0}\kappa_a\ge\eta V\Big\}\
 
 **Proof of Theorem 2.** The proof of Theorem 1.1 in [E], Section 7.4, uses its Proposition 6.2 — the estimate (7.1) with $Ce^{-cL^2}$ on the right — exactly once, in the last step, to bound $\sum_j(\mathsf n_j-M)_+$. All other exceptional events there have probability at most $e^{-\epsilon_1^2V/8}$ (Gaussian isoperimetry). With (7.1) in the place of that proposition the total probability is $Ce^{-cV}$, and $V=\operatorname{vol}(X)L^m$. The constants $C_0$, $M$, $\beta$, $\mu$, $\epsilon_1$ are chosen in the same order. $\square$
 
-**Corollary 4(b)** follows from Theorem 2, the lower tail at the speed $L^m$ ([E] Theorem 1.2), and the convergence of the means ([E] Corollary 1.3 and its proof). For Kostlan's ensemble the order $n^{m/2}$ is exact for both tails: [E] Proposition 1.5 ($\mathbb P\{N(f_n-\ell)\ge\Lambda n^{m/2}\}\ge e^{-Cn^{m/2}}$ for every $\Lambda$), and for the lower tail item (8) of the N095 sheet.
+**Corollary 4(b)** follows from Theorem 2, the lower tail at the speed $L^m$ ([E] Theorem 1.2), and the convergence of the means ([E] Corollary 1.3 and its proof). For Kostlan's ensemble the order $n^{m/2}$ is exact: for the upper tail at every level by [E] Proposition 1.5 ($\mathbb P\{N(f_n-\ell)\ge\Lambda n^{m/2}\}\ge e^{-Cn^{m/2}}$ for every $\Lambda$ and large $n$), and for the lower tail at the level $\ell=0$ by item (8) of the N095 sheet. (For the lower tail at the levels $\ell\ne0$ no lower bound is recorded there, and none is claimed here.)
 
 ---
 
@@ -356,7 +356,7 @@ outside an event of outer probability $\exp(-c|\mathcal C_0|^{2/m})$, for finite
 
 With this the last line of [BF] §11.5 reads: the exceptional probability is at most $e^{-c'R^m}+Ce^{-c'R^m}$. $\square$
 
-**Corollary 4(a).** The lower tail at the speed $R^m$ at every level is item (16) of the N095 sheet; its hypotheses are checked in [BF] (Corollary 8 and (M6), (M7)) for every $m\ge2$. The upper tail is at least $\frac14e^{-CR^m}$ by item (26) of the sheet ([BF] Theorem 6), and for the Bargmann–Fock field the lower tail is at least $e^{-CR^m}$ by item (11). So for this field the order $R^m$ is exact on both sides; for the upper tail it is exact for all $\varrho$ as in Theorem 1. $\square$
+**Corollary 4(a).** The lower tail at the speed $R^m$ at every level is item (16) of the N095 sheet, with $\kappa=\nu(\ell)-\varepsilon$. Its hypotheses hold for every $m\ge2$: all moments of $\varrho$ are finite, $\varrho>0$ almost everywhere, the Cameron–Martin condition is [BF] Lemma 11.2 with §12 (M6), and $\nu(\ell)$ is the supremum over $t$ by §12 (M7). ([BF] Corollary 8 states the result for $m=2$ only, because of the upper tail.) The upper tail is at least $\frac14e^{-CR^m}$ by item (26) of the sheet ([BF] Theorem 6), and for the Bargmann–Fock field the lower tail is at least $e^{-CR^m}$ by item (11). So for this field the order $R^m$ is exact on both sides; for the upper tail it is exact for all $\varrho$ as in Theorem 1. $\square$ (Part (b) was proved in Section 7; for part (c) see the end of 8.2.)
 
 ### 8.2 Stationary band-limited fields ($q=1$)
 
@@ -365,6 +365,8 @@ $$\mathcal W_{c,r}[Q](x)=e^{i\xi_0\cdot(x-c)}\prod_{j=1}^m\operatorname{sinc}\Bi
 Its properties (a)–(d) there are: $\mathcal W_{c,r}[Q]\in H_{\mathbb C}$ with $\|\cdot\|\le C\|\cdot\|_{L^2}$ for $\deg Q\le3r$; $|w|\ge e^{-Cr}$ on $B_{\mathbb C}(12r)$; and for $Q=1$, $|w(x-c)|\le\min(1,Cr/|x-c|)^{2N}$ on $\mathbb R^m$ and $|w(c'+s-c)|\le e^{C|s|}(Cr/D)^{2N}$ for $|s|\le D/8$, $D=|c-c'|$. With $|Q(z)|\le|Q|_r\max(1,|z|/r)^{3r}$ and $2N-3r\ge r+2m$ the bounds of (P3) follow as in [E] Section 3.2.
 
 So Proposition 5.2 holds with $h_{\max}=\infty$. In [BL] §8.7, case (R), the input is its Theorem 4(i), $\mathbb P^*\{\sum_a(\kappa_a-M_0)_+\ge\eta V\}\le Ce^{-cV^{2/m}}$, $V=R^m$; it is used once, and all other exceptional events have probability at most $e^{-\epsilon_1^2V/8}$. Proposition 5.2, with $\mathcal C$ the set of the points $x_l$ there, gives this estimate with $Ce^{-cV}$. So [BL] (8.7) holds with $e^{-c'V}$, and with the convergence of the means ([BL] §11, proof of Corollary 1) this is Theorem 3. $\square$
+
+**Corollary 4(c).** The lower tail is item (16) of the sheet for the convex set $S=(-\frac12,\frac12)^m$ and $\kappa=\nu-\varepsilon$: the spectral density is bounded with compact support, which implies the Cameron–Martin condition there, the moments are finite, and the spectral measure is not supported on a hyperplane. By stationarity $N(F;[0,R]^m)\ge N(F;(0,R)^m)$, which has the law of $N(F;RS)$. For $R\le R_0$ enlarge $C$. $\square$
 
 ---
 
@@ -398,7 +400,7 @@ for example $q=(1+|x|^2)^{-\gamma}$, $\gamma>\frac m2$, and $q=\prod_j\operatorn
 
 The proof is that of Sections 3–5 and 8 with trigonometric in the place of algebraic polynomials. We list the changes. Constants depend on $m,q,\ell$. For $h\ge1$ let $\rho_h=A_4\sqrt h$ with a constant $A_4\ge1$ fixed below; $\rho_h$ plays the role of $\rho=3r_h$, and $h_{\max}=\infty$.
 
-**(C1) Energies.** $F$ extends to $\{|\operatorname{Im}z|<\tau_*/2\}$ ([TU] (F2)). Let $\mathfrak e_c(g)=C\int_{|\operatorname{Im}z|<\tau_*/2}|g(z)|^2(1+|\operatorname{Re}z-c|)^{-m-1}dz$. Then (a) $|g(c+s)|\le(1+|s|)^m\mathfrak e_c(g)^{1/2}$ for $|\operatorname{Im}s|\le\tau_*/4$ (mean value inequality), (b) $\sum_a\mathfrak e_a(g)\le C_1k_0\|g\|^2$, because for $g=q*\phi$, $\|g\|=\|\phi\|_{L^2}$, Young's inequality gives $\int|g(x+iy)|^2dx\le\|q(\cdot+iy)\|_{L^1}^2\|\phi\|^2_{L^2}$, and (c) $\mathbb E\,\mathfrak e_c(F)\le C_1$, because $\mathbb E|F(z)|^2=\int|q(z-y)|^2dy$. Lemma 4.1(i) holds. In the place of Lemma 4.1(ii): the number of the peaks of height at most $2h$ in $\bar B(c,\rho)$, $\rho\ge1$, is at most $C\rho^m(h+\log^+\mathfrak e_c(F)+\log\rho)^m$ (cover the ball by $C\rho^m$ balls of a fixed radius $\le\tau_*/32$ and use Taylor polynomials in each of them as in 4.1). For $\rho=\rho_h$ this is a power of $h$ as long as $\mathfrak e_c(F)\le e^{Ch}$, and it is at most $\mathfrak e_c(F)^{1/2}$ if $\mathfrak e_c(F)>e^{2\kappa_0h}$, $h\ge h_0$. That is all that was used. (P0) is [TU] Lemma 2.1.
+**(C1) Energies.** $F$ extends to $\{|\operatorname{Im}z|<\tau_*/2\}$ ([TU] (F2)). Let $\mathfrak e_c(g)=C\int_{|\operatorname{Im}z|<\tau_*/2}|g(z)|^2(1+|\operatorname{Re}z-c|)^{-m-1}dz$. Then (a) $|g(c+s)|\le(1+|s|)^m\mathfrak e_c(g)^{1/2}$ for $|\operatorname{Im}s|\le\tau_*/4$ (mean value inequality), (b) $\sum_a\mathfrak e_a(g)\le C_1k_0\|g\|^2$, because for $g=q*\phi$, $\|g\|=\|\phi\|_{L^2}$, Young's inequality gives $\int|g(x+iy)|^2dx\le\|q(\cdot+iy)\|_{L^1}^2\|\phi\|^2_{L^2}$, and (c) $\mathbb E\,\mathfrak e_c(F)\le C_1$, because $\mathbb E|F(z)|^2=\int|q(z-y)|^2dy$. Lemma 4.1(i) holds. In the place of Lemma 4.1(ii): the number of the peaks of height at most $2h$ in $\bar B(c,\rho)$, $\rho\ge1$, is at most $C\rho^m(h+\log^+\mathfrak e_c(F)+\log\rho)^m$ (cover the ball by $C\rho^m$ balls of a fixed radius $\le\tau_*/32$ and use Taylor polynomials in each of them as in 4.1). For $\rho=\rho_h$ this is a power of $h$ as long as $\mathfrak e_c(F)\le e^{Ch}$, and it is at most $\mathfrak e_c(F)^{1/2}$ if $\mathfrak e_c(F)>e^{2\kappa_0h}$, $h\ge h_0$. That is all that was used (with $C_g\ge\frac32m+1$ in Proposition 3.4, since the bound is now $h^{3m/2}$ up to a constant). (P0) is [TU] Lemma 2.1.
 
 **(C2) Polynomials.** Lemma 2.4 and Lemma 2.5 and their proofs hold verbatim for $X\subset\mathbb T^m$, $\mathcal L_T$, $\mathcal L_t$ in the place of $\mathcal P_T$, $\mathcal P_t$. Corollary 2.3 holds with $4(3+2\log T)^m$ in the place of $2^{m+2}(3+2\log T)^m$ and $A_0=2^{-l}A+\frac m2\log(T+1)+1$, by Lemma 2.1 and the same recursion.
 
@@ -425,12 +427,13 @@ With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound fo
 2. *All peaks near a line.* This was the worst case for the old bound: $k$ points on a line have a covariance determinant $e^{-ck^2\log k}$, so only $k\asymp\kappa^{1/m}$ points could be used. If all $\kappa$ peaks lie near a line, then $F$ oscillates $\kappa$ times on it, so the heights are at least $c\kappa\log\kappa$, not only $\kappa^{1/m}\log\kappa$. In Section 5 these peaks belong to the class $h\asymp\kappa\log\kappa$ and are treated in a ball of radius $\asymp\sqrt h$ with polynomials of degree $\asymp h$, and all of them can be used up to a factor $(\log h)^p$. The sorting by heights takes care of all intermediate geometries.
 3. *Functions with few conditions.* $F=x_1b_1+x_2b_2$ in dimension $4$ has $(D-1)^2$ critical points with the value $0$ on the plane $x_1=x_2=0$, and vanishing on this plane is only $\asymp D^2/2$ conditions on polynomials of degree $D$. So critical points with the value $0$ need not impose independent conditions; but the ratio is bounded, as Lemma 2.2 and Corollary 2.3 say. An exponent $\mathsf a<1$ for the cost would need an unbounded ratio of the order $\kappa^{1/m}$.
 4. *The exponent $1+\frac1m$ is exact* up to logarithms (Theorem 5), so the reason for the natural speed is not an accident of the proof: the natural speed of the upper tail needs exactly that one cell has an at least exponential tail, and this holds with room to spare.
-5. *Numerical checks* (`code_A/lemmaD.py`, `code_A/lemmaP.py`; evidence only). Lemma 2.1 ($M=2$; grids, random sets, points within $10^{-4}$ of a line or $10^{-6}$ of a parabola, clusters) and Lemma 2.2 ($M=1,2,3$): both inequalities hold for all thresholds tried. The largest quotients $N(\frac32t,\cdot)/N(t,\eta)$ were $2.6$ for Lemma 2.1 (at the thresholds of the lemma), and $3.8$ for Lemma 2.2 (with the threshold $\eta^2$, that is, without the polynomial factor), close to the exact algebraic value $(\frac32)^M$ to $2^M$ and far below the bounds. The norm of $g\mapsto g/\sin\theta$ is below $\sqrt2t$.
+5. *Numerical checks* (`code_A/lemmaD.py`, `code_A/lemmaP.py`, `code_A/lagrange.py`, outputs in the `.txt` files there; evidence only). Lemma 2.1 ($M=2$; grids, random sets, points within $10^{-4}$ of a line or $10^{-6}$ of a parabola, clusters) and Lemma 2.2 ($M=1,2,3$): both inequalities hold for all thresholds tried. The largest quotients $N(\frac32t,\cdot)/N(t,\eta)$ were $2.6$ for Lemma 2.1 (at the thresholds of the lemma), and $3.8$ for Lemma 2.2 (with the threshold $\eta^2$, that is, without the polynomial factor), close to the exact algebraic value $(\frac32)^M$ to $2^M$ and far below the bounds. The norm of $g\mapsto g/\sin\theta$ is below $\sqrt2t$. Lemma 3.3 ($m=2$, $\rho=3$, $u$ a random sum of $40$ plane waves, which is not a polynomial): for the $18$ solutions of $\nabla\varphi=\xi$ that were found, $|L_x(x')-\delta_{xx'}|\le4\cdot10^{-12}$.
 6. *Consistency with item (29).* For fields of finite smoothness the one-cell tail is only exponential. This is no contradiction: there the field is not analytic, and small components of size $r$ cost a fixed factor for each scale.
 
 ## 12. What stays open
 
 - *Constants and the rate function.* Nothing is said about the dependence of $c$ on $\varepsilon$.
+- *The last part of item (25)*, where $|\hat q|^{-2}$ is replaced by $|Q|^2|\hat q|^{-2}$ with a polynomial $Q$ (derivatives of the fields of Theorem 7). It is not claimed here.
 - *Fields in item (12) of the sheet without the condition (L)*: kernels that are only holomorphic in a tube, with no lower bound for $\hat q$. There the upper tail remains at the speed $R$.
 - *Finite-range fields with a $C^\infty$ kernel* and Gevrey kernels.
 - *Random real sections of $L^d$ over real projective manifolds* (item (22), speed $\sqrt d$). The method should apply (properties (P1)–(P3) with approximate windows from peak sections), but this has not been checked.
@@ -463,16 +466,16 @@ With the lower tail (item (11) of the sheet, speed $R^m$) and the lower bound fo
 
 ```latex
 \item[(30)] \emph{The upper tail at the natural speed in every dimension.} Let $m\ge2$ and $\ell\in\R$.
-(a) Let $F$ be a field as in (26) (spectral density between two Gaussians, for instance the Bargmann--Fock field) or as in (25), and let
+(a) Let $F$ be a field as in (26) (spectral density between two Gaussians, for instance the Bargmann--Fock field) or a field $q*W$ that satisfies the two conditions displayed or stated at the beginning of (25), and let
 $S\ni0$ be a bounded open convex set. For every $\varepsilon>0$ there are $c,C>0$ and $R_0<\infty$ with
 \[
 \P\{N_S(R;F-\ell)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^m}\qquad(R\ge R_0).
 \]
 With the lower tail of (11) and (16) this gives $\P\{|N_S(R;F-\ell)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^m}$, the bound asked for
-in part (a) of the Problem; for the Bargmann--Fock field the order $R^m$ is exact in both directions. The same bound for the upper tail holds, at the level $0$ and for cubes, for the
-stationary band-limited fields of (28).
+in part (a) of the Problem; for the Bargmann--Fock field the order $R^m$ is exact in both directions. The same upper tail, and with (16) the same two-sided bound, holds at the level $0$ and for cubes for the
+stationary fields of (28) with a bounded, compactly supported spectral density that is bounded below on some ball.
 (b) For Kostlan's ensemble, with $V_n=\operatorname{vol}(\mathbb S^m)n^{m/2}$, $\P\{|N(f_n-\ell)-\nu_{BF}(\ell)V_n|>\varepsilon V_n\}\le Ce^{-cn^{m/2}}$ for all $n\ge1$; the
-order $n^{m/2}$ is exact in both directions. For all ensembles of (28) on $\mathbb T^m$ and $\mathbb S^m$, $\P\{|N(f_T-\ell)-\E N(f_T-\ell)|>\varepsilon T^m\}\le Ce^{-cT^m}$ for all $T\ge1$; for random trigonometric polynomials
+order $n^{m/2}$ is exact for the upper tail by (27), and for the lower tail at the level $0$ by (8). For all ensembles of (28) on $\mathbb T^m$ and $\mathbb S^m$, $\P\{|N(f_T-\ell)-\E N(f_T-\ell)|>\varepsilon T^m\}\le Ce^{-cT^m}$ for all $T\ge1$; for random trigonometric polynomials
 with flat coefficients on a cube, a ball or an annulus, and for the band-limited ensembles of (19) with $V=0$ on $\mathbb S^m$, the mean is $(\nu\operatorname{vol}(M)+o(1))T^m$ at the level $0$. So part (b) of the
 Problem holds for these ensembles in every dimension.
 (c) \emph{The cost of many components in one ball.} For the Bargmann--Fock field on $\R^m$ and $B=\{|x|<1\}$ there are $c,C,p>0$ with
@@ -497,5 +500,16 @@ bound the joint density of the values and gradients of $F$ at these points by $e
 So outside an event of probability $e^{-cR^m}$ the peaks of height at least $h_0$ are at most $\varepsilon R^m$, and the peaks of smaller height are bounded in number in every unit cell. On compact manifolds the heights
 above $cn$ (or $cT$) are treated with exact algebra, since there the functions are polynomials. The rest of the proof is that of (26)--(28).
 ```
+
+*Novelty and credit:*
+
+```latex
+(30) is new as far as we can tell. The speed $R^2$ of (25)--(28) was the best known in dimension $m\ge3$; in the literature there are, for fields that are not eigenfunctions, only super-polynomial
+two-sided bounds \cite{McA26}. The reduction to the count of peaks and the treatment of the bulk by Gaussian isoperimetry are those of (25)--(28) and go back to \cite{NS09}. The Jacobian formula for the
+Lagrange functions is classical (Jacobi, Kronecker). New are the comparison of the singular values of an evaluation map at two degrees, without any separation of the nodes, the passage from peaks to
+well-conditioned points, and the sorting by heights.
+```
+
+No new entry of the bibliography is needed.
 
 *Changes elsewhere on the sheet.* Head and "Answer": the upper tail holds at the natural speeds $R^m$, $n^{m/2}$, $L^m$, $T^m$ in every dimension for these classes; delete "for these fields and ensembles the natural speed of the upper tail remains open when $m\ge3$". "Open": the fields of (12) without the condition of (25); in the plane and in higher dimensions, finite-range fields with a $C^\infty$ kernel; the random real sections of $L^d$ (speed $\sqrt d$).

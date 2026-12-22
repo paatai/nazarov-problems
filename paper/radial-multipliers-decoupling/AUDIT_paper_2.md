@@ -4,9 +4,9 @@ Curated by Paata Ivanisvili
 
 "Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher", draft 1, 23 pages.
 `main.tex` md5 a697081fd1c329b58531625483691d0a at the start (03:38 PT) and at the end (04:12 PT), 22 December 2026. FINAL VERSION.
-`AUDIT_paper_1.md` and the files `blind_reconstruction_d3_*.md` were not opened.
+The files `blind_reconstruction_d3_*.md` were not opened. `AUDIT_paper_1.md` was opened only after this verdict and all of Sections 1–8 had been saved (04:12 PT); the comparison is in Section 9.
 
-## Verdict: ACCEPT WITH FIXES — FATAL 0, MAJOR 0, MINOR 9
+## Verdict: ACCEPT WITH FIXES — FATAL 0, MAJOR 0, MINOR 9; after the comparison I join one MAJOR point of audit 1 (credit to X. Lai, not mathematics)
 
 All proofs are complete and correct, also for d = 3. The fixes concern one constant that does not follow from the formula it is deduced from, and the wording of sentences on hypotheses, sources and history. They are in `code_audit2/fixes.diff` (md5 9bd2193eae4e4e955a55e9f50e628d1a; `patch -p1` inside the paper folder). With them the paper compiles in three runs without warnings, undefined references or overfull lines (24 pages; only five references are on the last page).
 
@@ -68,9 +68,9 @@ The abstract and the introduction claim nothing beyond these statements, except 
 | Cladek, Theorems 1.2, 1.4 | 13/12 (restricted strong type), 36/29, product structure: correct. Conjecture 1.1 there: fix 6 |
 | Lee–Rogers–Seeger, Theorem 1.4 | correct; they also ask the question for d = 2, 3: fix 6 |
 | Kim (two papers); Lee–Seeger 2013 | range of the paper of 2011: correct (the last one by its description in the survey arXiv:1812.11616; the text itself was not accessible) |
-| Lai, Hexagon 2612.04146v2 and 2612.04130v2 | still the newest versions; theorems and all section numbers correct; his credit in Section 1.5 is fair and exact |
+| Lai, Hexagon 2612.04146v2 and 2612.04130v2 | still the newest versions; theorems and all section numbers correct; for the credit in Section 1.5 see Section 9 |
 | Goel, Hexagon 2612.02023v1; Beltran–Garrigós–Seeger, 20 December 2026 | correct |
-| journal data of all 12 articles | agree with Crossref |
+| journal data of all 12 articles | agree with Crossref (for Sogge 1991 Crossref has issue 1; "no. 2" is the usual reference, no change) |
 
 ## 5. Novelty
 
@@ -99,4 +99,16 @@ Author line, running head and `pdfauthor`: correct. The disclosure sentence occu
 
 ## 8. For the release
 
-The case d = 3 needs no change of the mathematics. As STATUS.md says, it is to be released only when the second reconstruction of this part is final; this audit gives no reason against it.
+The case d = 3 needs no change of the mathematics, except for the constant in fix 5. As STATUS.md says, it is to be released only when the second reconstruction of this part is final; this audit gives no reason against it.
+
+## 9. Comparison with audit 1 (after my verdict was saved)
+
+Both audits, made independently, find all proofs complete and correct, with the same table of inputs. Four fixes coincide (hypotheses in the theorems, d = 2, the quotation, the ranges in "New, as far as we know"). The other points of audit 1, checked by me:
+
+- **F9 (MAJOR, credit): I agree.** I had taken the credit in Section 1.5 as sufficient, because the sections are named. I have now read Sections 4 and 5 of his first preprint and Sections 4, 5 (statement and beginning of the proof) and 9 of the second one next to the paper: Proposition 3.1 for p_♯ = p_c is Lemmas 4.2 and 9.1 of Lai's second preprint. Proposition 4.1 with its proof is Proposition 5.1 of his first preprint, with other exponents, and his second preprint has the same statement for d ≥ 3 (also Proposition 5.1; other scales). Proposition 5.2 and the summation follow its Section 9. "Follows the scheme" says too little; the text of F9 is right. I add only the second reference for Proposition 4.1.
+- **F3, F4 (MINOR): correct.** For bounded Λ the region in Lemma 2.2(a) contains α = 0, and its contribution is trivially O(1). In Proposition 3.1(b) the support of ϖ̂ has to be small so that τ stays positive for small L. I had passed over both; neither affects a statement.
+- **F5 (MINOR): correct.** The proof gives the failure of (1.5) for all p with 2d/(d+1) ≤ p < ∞, as Section 1.6 says.
+- **F6 (MINOR): correct;** Theorem 1.3 of arXiv:2502.05973v2 compared. Its Remark 1.4 also says that the endpoint is open for d = 2, 3.
+- **F1 is better than my fix 1**, because each theorem then shows its hypotheses.
+
+**For the merge:** `code_audit2/merged_audits_1_2.diff` (md5 ff321429f5694128459614556cb49d2b) contains all fixes of both audits with the overlaps resolved (F1–F9 with the addition above; my fixes 1 (last part), 2, 3, 5, 6, 8, 9). It applies to draft 1 with `patch -p1`, and the result compiles in three runs without warnings, undefined references or overfull lines (24 pages). It can be used in place of the two single diffs.
