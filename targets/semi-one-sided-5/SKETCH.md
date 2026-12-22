@@ -38,4 +38,19 @@ On (9): U_K ≤ C(1+n/M) would give cost ≤ e^{C(M+n log(2+M))}. This is not ne
 C^n(1+log 1/ρ)^n in place of the cost. A bound U ≤ C(1+(n/M)^{1−ε}) would solve the problem.
 Product inequality UP, (U−1)·min_{k∈K}log R_k ≤ C: a hill climb over measure, mass and head (n ≤ 7, positions ≤ 40) stopped at the dense head and
 one atom, value 2.743 (M ≈ 0.71). The coordinator found 3.48 for K = {1,2,3,5,6,7,8} and two groups of atoms. Both (S) and UP stand; (S) is stronger
-(it gives the sharp bound for each K) and has the extremal case built in.
+(it gives the sharp bound for each K) and has the extremal case built in. (Later: (S) is false, UP still stands.)
+
+## 5. Second report (09:50–10:27 PT; constructor_A2.md, ERRATA_A.md)
+- (S) is false: K = {6}, three atoms, M = 11.9 (ERRATA_A.md). The hill climbs before 09:28 used M ≤ 8 and missed this region.
+- *Survives:* (Z′), ∫|v|²dμ̄ ≤ Λ(M,n)², Λ(M,n) = L_n(−2M); it implies Conjecture X (constructor_A2.md, Proposition 6).
+- A linear flow in the mass for numbers α_i with cost² = Σ|α_i|² (Proposition 5); for one atom, Conjecture X follows from |q_i(a)| ≤ 1 for Laguerre polynomials
+  with gaps on a half-line (Corollary 5.1).
+- False: ∫|e_i|²dμ̄ ≤ 1 for all measures, max|v| ≤ Λ, the one-term lemma of Section 3.
+
+## 6. Weaker bounds: removing one frequency, paths of measures (10:38–12:25 PT; NOTE.md)
+- *Removal lemma (R)*, some k ∈ K with cost(K)² ≤ C(1+M/n)^p cost(K∖k)²: implies N134 [proved], open; numerically the constant (p = 2) stays below 4, extremal for one
+  atom and {1,…,n}. It does not follow from |δ| ≤ e^M (example with a zero of δ in the disc). The Euler multiplier gives a proved bound that is far too large.
+- *The ray:* numerically ∫|v|²dμ̄/‖v‖² ≤ 1.36(1+(n/M)^{1/2}) for all measures; this would give N134. For μ = lχ_Edm it is a statement that v does not concentrate on E.
+- *Other orders of filling E* end with the same non-concentration problem. *Constant mass P_r∗μ:* exact identity log cost = ∫_0^1(mean frequency of v_r)dr/r; the
+  trivial bound of the mean frequency by max K gives max K in place of |K|.
+- Decision: no theorem in this step. Recommended next: (R) for one atom (Laguerre form in NOTE.md).

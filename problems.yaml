@@ -1559,7 +1559,7 @@ problems:
   - nonhomogeneous harmonic analysis
   - round spheres
   recorded: '2026-12-21 02:29 PT'
-  recorded_commit: '576bd9be'
+  recorded_commit: '077faaa4'
 - id: N048
   slug: power-type-instead-of-logarithmic-dependence-on
   title: Power-type instead of logarithmic dependence on the number of large-density scales
@@ -1756,7 +1756,7 @@ problems:
   - rotation-invariant measures
   - Lipschitz graphs
   recorded: '2026-12-22 03:59 PT'
-  recorded_commit: 'd8d0555a'
+  recorded_commit: '077faaa4'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -1892,7 +1892,7 @@ problems:
   - isolated clusters
   - Calderón–Zygmund operators
   recorded: '2026-12-08 05:19 PT'
-  recorded_commit: 'e0c761d2'
+  recorded_commit: '077faaa4'
 - id: N056
   slug: does-boundedness-of-all-homogeneous-odd-czos-imp
   title: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?

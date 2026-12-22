@@ -59,12 +59,14 @@ int main(int argc, char**argv) { double mult = 0; { int g[11][3] = {{0,0,0},{1,0
     if (gram_sup(b.c, b.h) < 0) { disc++; vol += ldexp(1., -b.dep); continue; }
     const Poly&T = b.T; double s = T.n[0]; for (int i = 1; i < NP; i++) { double u = T.n[i], w = ev[i] ? 0. : T.h[i]; s += u > w ? u : w; }
     if (s < 0) { good++; vol += ldexp(1., -b.dep); if (s > worst) worst = s; continue; }
+    double am[11]; bool adj = false;
     // third test: Phi - lam*g > 0 on the box with a constant lam >= 0; since g >= 0 on the domain, Phi > 0 there
     { double gn[11], gh[11]; gram_taylor(b.c, b.h, gn, gh); double num = 0, den = 1e-300; for (int j = 1; j < 4; j++) { double p = .5*(T.h[GI[j]]-T.n[GI[j]]), g = .5*(gh[j]-gn[j]); num += p*g; den += g*g; }
-      double base = s; bool ok = false; double lam = num/den; if (lam > 0) { double z = s; for (int j = 0; j < 11; j++) { int i = GI[j]; double w0 = i == 0 ? T.n[0] : (ev[i] ? (T.n[i] > 0 ? T.n[i] : 0) : (T.n[i] > T.h[i] ? T.n[i] : T.h[i]));
-          double nn = T.n[i]+lam*gh[j], hh = T.h[i]+lam*gn[j]; double w1 = i == 0 ? nn : (ev[i] ? (nn > 0 ? nn : 0) : (nn > hh ? nn : hh)); z += w1+(-w0); } z += 1e-12; if (z < 0) ok = true; base = z; }
+      double base = s; bool ok = false; double lam = num/den; adj = false; if (lam > 0) { double z = s; for (int j = 0; j < 11; j++) { int i = GI[j]; double w0 = i == 0 ? T.n[0] : (ev[i] ? (T.n[i] > 0 ? T.n[i] : 0) : (T.n[i] > T.h[i] ? T.n[i] : T.h[i]));
+          double nn = T.n[i]+lam*gh[j], hh = T.h[i]+lam*gn[j]; am[j] = nn > hh ? nn : hh; double w1 = i == 0 ? nn : (ev[i] ? (nn > 0 ? nn : 0) : (nn > hh ? nn : hh)); z += w1+(-w0); } z += 1e-12; if (z < 0) ok = true; base = z; adj = z < s; }
       if (ok) { mult++; vol += ldexp(1., -b.dep); if (base > worst) worst = base; continue; } }
     double ct[4] = {0, 0, 0, 0}; for (int i = 1; i < NP; i++) { double m = T.n[i] > T.h[i] ? T.n[i] : T.h[i]; for (int v = 0; v < 4; v++) ct[v] += ex[i][v] ? m : 0.; }
+    if (adj) for (int j = 1; j < 11; j++) { int i = GI[j]; double m = am[j]-(T.n[i] > T.h[i] ? T.n[i] : T.h[i]); for (int v = 0; v < 4; v++) if (ex[i][v]) ct[v] += m; }   // heuristic: split where Phi-lam*g varies most
     int v = 0; for (int k = 1; k < 4; k++) if (ct[k] > ct[v]) v = k; B&l = st[top], &r = st[top+1]; top += 2; memcpy(l.c, b.c, 64); memcpy(r.c, b.c, 64); l.dep = r.dep = b.dep+1; l.h[v] = r.h[v] = b.h[v]/2; l.c[v] = b.c[v]-l.h[v]; r.c[v] = b.c[v]+l.h[v];
     if (v == 0) half<N1*N2*N3, N0>(T, l.T, r.T); else if (v == 1) half<N2*N3, N1>(T, l.T, r.T); else if (v == 2) half<N3, N2>(T, l.T, r.T); else half<1, N3>(T, l.T, r.T); }
   printf("%s d=%d VERIFIED: Phi > 0. Boxes %.0f (positive %.0f, positive with multiplier %.0f, outside of the Gram domain %.0f), depth %d, smallest certified lower bound %.1e, self-tests %.0f\n", argc > 1 ? strrchr(argv[1], '/')+1 : "", d, cnt, good, mult, disc, maxd, -worst, tests); return 0; }
