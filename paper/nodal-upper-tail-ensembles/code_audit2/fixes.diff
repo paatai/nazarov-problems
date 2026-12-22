@@ -1,0 +1,129 @@
+--- a/main.tex
++++ b/main.tex
+@@ -67,7 +67,7 @@
+ \keywords{Nodal components, Kostlan polynomials, random trigonometric polynomials, band-limited functions, large deviations, Kergin interpolation}
+ 
+ \begin{abstract}
+-Nazarov and Sodin proved that the number of nodal components of a random spherical harmonic on the two-dimensional sphere concentrates exponentially around its mean. For Gaussian ensembles that do not consist of Laplace eigenfunctions, where small components occur, they left the question open. We prove exponential concentration at the natural speed, at every level, for Kostlan's ensemble of degree $n$ on $\Sph^2$ (speed $n$), for random trigonometric polynomials of degree $T$ on $\T^2$ and for band-limited functions of degree at most $T$ on $\Sph^2$ (speed $T^2$). In dimension $m\ge2$ we prove the lower tail at the natural speeds $n^{m/2}$ and $T^m$, and the upper tail at the speeds $n$ and $T^2$, which are not the natural ones for $m\ge3$. The numbers of components in small discs have joint tails $C^k\exp(-c(\kappa_1+\dots+\kappa_k)^{2/m})$. One proof covers all the ensembles. If a ball contains too many components, then the function is very small at most of the critical points in it; a combinatorial averaging argument selects a few of these points at which the small values outweigh the degeneracy of the joint density of the function and its gradient. The density bound comes from Kergin interpolation and is uniform over families of balls of different sizes. Everything else is controlled by Gaussian isoperimetry.
++Nazarov and Sodin proved that the number of nodal components of a random spherical harmonic on the two-dimensional sphere concentrates exponentially around its mean. For Gaussian ensembles that do not consist of Laplace eigenfunctions, where small components occur, they left the question open. We prove exponential concentration at the natural speed, at every level, for Kostlan's ensemble of degree $n$ on $\Sph^2$ (speed $n$), for random trigonometric polynomials of degree $T$ on $\T^2$ and for band-limited functions of degree at most $T$ on $\Sph^2$ (speed $T^2$). In dimension $m\ge2$ we prove the lower tail at the natural speeds $n^{m/2}$ and $T^m$, and the upper tail at the speeds $n$ and $T^2$, which are not the natural ones for $m\ge3$. The numbers of components in small discs have joint tails $C^k\exp(-c(\kappa_1+\dots+\kappa_k)^{2/m})$. One proof covers all the ensembles. If a ball contains too many components, then the function is very close to the level at many of the critical points in it; a combinatorial averaging argument selects a few of these points at which the closeness outweighs the degeneracy of the joint density of the function and its gradient. The density bound comes from Kergin interpolation and is uniform over families of balls of different sizes. Everything else is controlled by Gaussian isoperimetry.
+ \end{abstract}
+ 
+ \maketitle
+@@ -149,15 +149,15 @@
+ For $m=2$ these are joint exponential tails $\prod_aCe^{-cn_a}$. No separation is assumed: the sets may be disjoint, or balls of radius $R/L$ whose centres have mutual distances at least $1/L$.
+ 
+ \begin{proposition}[Optimality for Kostlan's ensemble]\label{prop:opt}
+-Let $m\ge2$ and $\Lambda<\infty$. There are $C<\infty$ and $n_0$ with $\Prob\{N(f_n)\ge\Lambda n^{m/2}\}\ge e^{-Cn^{m/2}}$ for all $n\ge n_0$.
++Let $m\ge2$, $\ell\in\R$ and $\Lambda<\infty$. There are $C<\infty$ and $n_0$ with $\Prob\{N(f_n-\ell)\ge\Lambda n^{m/2}\}\ge e^{-Cn^{m/2}}$ for all $n\ge n_0$.
+ \end{proposition}
+ 
+ So for $m=2$ the speed $n$ of the upper tail in Theorem~\ref{thm:upper} is optimal for Kostlan's ensemble, for every $\eps>0$.
+ 
+ \subsection{Known results and credit}\label{sec:known}
+-For $m\ge2$, exponential concentration of nodal counts was known for ensembles of Laplace eigenfunctions only: random spherical harmonics \cite{NS09}, arithmetic random waves \cite[Theorem~1.3]{Roz17}, and the planar monochromatic wave and its analogues on growing balls (Lakshmi Priya \cite[Theorems~1.6 and~1.9]{LP26}). For general stationary fields on $\R^m$ there are lower-tail bounds of Rivera and Vanneuville \cite[Theorem~1.4]{RV19} and of Beliaev, Muirhead and Rivera \cite[Corollary~1.6]{BMR20}, and two-sided bounds $O(R^{-N})$ for all $N$, for covariances that decay faster than every power, by McAuley \cite[Corollary~2.5]{McA26}. For Kostlan's ensemble, \cite{RV19} remarks that concentration ``is not known (neither from below nor from above)''; \cite[Corollary~2.18]{BMR20} gives the lower tail at the speed $n^{m/(m+2)}$; and Diatta and Lerario \cite[Theorem~8]{DL22} prove $\Prob\{b(Z(f_n))\ge\alpha n^m\}\le\gamma_1e^{-\gamma_2n}$ for the total Betti number $b$. This concerns counts of the maximal order $n^m$, as do the results of \cite{GW11} and \cite{Anc24}. Muirhead and Wigman \cite[Theorems~1.2 and~1.5]{MW26} prove upper deviation bounds for the \emph{area} of the giant excursion component of (K) and (S) on $\Sph^2$. In dimension one see \cite{BDFZ20}. Lower tails at the natural speeds for (K) at every level, for flat trigonometric ensembles, and for flat band-limited ensembles on every closed Riemannian manifold, and upper tails at the slower speeds $\sqrt n$ and $T$, are recorded in the project's problem sheet \cite{N095}. As far as we can tell, Theorem~\ref{thm:upper}, its consequences for $m=2$, and Theorem~\ref{thm:joint} are new. Stationary fields on the plane are the subject of the companion paper \cite{Plane}. (Theorems, sections and formulas are cited with the numbering of the arXiv versions.)
+-
+-The proof has three sources. (1) The bulk of the count, and the whole lower tail, are treated by Gaussian isoperimetry and the stability of nodal components, as in \cite{NS09}. (2) That a function close to a polynomial of low degree has few components is the mechanism of \cite{GW11,DL22,Anc24}. (3) Joint densities of Gaussian fields at clustering points are the core of the work on moments of zeros and critical points of Gass and Stecconi \cite{GS24}, Ancona and Letendre \cite{AL25}, and Ancona, Gass, Letendre and Stecconi \cite{AGLS25}, who use Kergin's interpolation \cite{Ker80,MM80,Mic80} for a fixed number of points. New, as far as we can tell, are the averaging argument that selects few peaks whose small values outweigh the degeneracy of the density (Lemmas~\ref{lem:avg} and~\ref{lem:choice}), and density bounds that are explicit in the number of points and uniform over families of balls of arbitrary sizes at a relative distance bounded below by a constant (Lemma~\ref{lem:many}).
++For $m\ge2$, exponential concentration of nodal counts was known for ensembles of Laplace eigenfunctions only: random spherical harmonics \cite{NS09}, arithmetic random waves \cite[Theorem~1.3]{Roz17}, and the planar monochromatic wave and its analogues on growing balls (Lakshmi Priya \cite[Theorems~1.6 and~1.9]{LP26}). For other stationary fields there are lower-tail bounds of Rivera and Vanneuville on $\R^2$ \cite[Theorem~1.4]{RV19} and of Beliaev, Muirhead and Rivera on $\R^m$ \cite[Corollary~1.6]{BMR20}, and two-sided bounds $O(R^{-N})$ for all $N$, for covariances that decay faster than every power, by McAuley \cite[Corollary~2.5]{McA26} (for $m\ge3$ under an additional hypothesis on the decay of connection probabilities). For Kostlan's ensemble, \cite{RV19} remarks that concentration ``is not known (neither from below nor from above)''; \cite[Corollary~2.18]{BMR20} gives the lower tail at the speed $n^{m/(m+2)}$; and Diatta and Lerario \cite[Theorem~8]{DL22} prove $\Prob\{b(Z(f_n))\ge\alpha n^m\}\le\gamma_1e^{-\gamma_2n}$ for the total Betti number $b$. This concerns counts of the maximal order $n^m$, as do the results of \cite{GW11} and \cite{Anc24}. Muirhead and Wigman \cite[Theorems~1.2 and~1.5]{MW26} prove upper deviation bounds for the \emph{area} of the giant excursion component of (K) and (S) on $\Sph^2$. In dimension one see \cite{BDFZ20} for stationary processes, \cite{NZ24} for random trigonometric polynomials, and \cite[Theorem~2.9]{ANW25} for Kostlan's ensemble (the last up to logarithmic factors in the exponent). Lower tails at the natural speeds for (K) at every level, for flat trigonometric ensembles, and for flat band-limited ensembles on every closed Riemannian manifold, and upper tails at the slower speeds $\sqrt n$ and $T$, are recorded in the problem sheet \cite{N095}. As far as we can tell, Theorem~\ref{thm:upper}, its consequences for $m=2$, and Theorem~\ref{thm:joint} are new. Stationary fields on the plane are the subject of the companion paper \cite{Plane}. (Theorems, sections and formulas are cited with the numbering of the arXiv versions.)
++
++The proof has three sources. (1) The bulk of the count, and the whole lower tail, are treated by Gaussian isoperimetry and the stability of nodal components, as in \cite{NS09}. (2) That a function close to a polynomial of low degree has few components is the mechanism of the rarefaction results \cite{DL22,Anc24}; the first rarefaction result, for curves, is in \cite{GW11}, by a different method (large deviations and laminar currents). (3) Joint densities of Gaussian fields at clustering points are the core of the work on moments of zeros and critical points of Gass and Stecconi \cite{GS24}, Ancona and Letendre \cite{AL25}, and Ancona, Gass, Letendre and Stecconi \cite{AGLS25}, who use Kergin's interpolation \cite{Ker80,MM80,Mic80} for a fixed number of points. For $m=1$ and values only, test functions of the form window times $\prod_i(x-x_i)$, as in the proof of Lemma~\ref{lem:one}, are used in \cite[Theorem~4.1]{KS26}. New, as far as we can tell, are the averaging argument that selects few peaks whose small values outweigh the degeneracy of the density (Lemmas~\ref{lem:avg} and~\ref{lem:choice}), and density bounds that are explicit in the number of points and uniform over families of balls of arbitrary sizes at a relative distance bounded below by a constant (Lemma~\ref{lem:many}).
+ 
+ \subsection{Idea and organization of the proof}\label{sec:idea}
+ In units of length $1/L$, the only obstacle to concentration at the speed of the volume is that a few unit balls may contain many small components. Consider a ball of radius $r\ge1$ that contains $\cK\ge C_0r^{qm}$ peaks, $C_0$ large. In complex directions $f$ grows like $e^{A|\Im s|^q}$, so on a ball of radius $\rho$ that contains $n$ of the peaks $f$ is within $\exp(-cn^{1/m}\log(n^{1/m}/C\rho^q))$ of a polynomial of degree $D\approx cn^{1/m}$. Such a polynomial separates at most $2(D+1)^m\le n/2$ peaks, so at least half of the $n$ peaks have values this small, and the bound improves if the peaks form clusters. An averaging argument over all scales $\rho$, which uses $m\ge2$, shows that the mean of $\log(1/|f-\ell|)$ over the peaks is at least $c\cK^{1/m}\log C_0$, and at least $c\cK^{1/m}$ times the mean of $\log(2r/|x-y|)$ over pairs of peaks. A random choice then yields $k=\lceil r^q\rceil$ peaks at which $\sum\log(1/|f-\ell|)$ exceeds $c\,r^q\cK^{1/m}\log C_0$ plus a large multiple of $\sum\log(2r/|x-y|)$ over the chosen pairs. The second sum pays for the joint density of $(f,\nabla f)$ at the chosen points. So the ball is crowded with probability at most $\exp(-cr^q\cK^{1/m}\log C_0)$, where $r^q\cK^{1/m}\ge cC_0^{-1/m}\cK^{2/m}$ for a maximal crowded ball, and for separated balls these bounds multiply. A Vitali covering and a union bound finish the argument for $m=2$, where the exponent is linear in $\cK$. For $m\ge3$ it is sublinear, which leads to the speed $L^2$.
+@@ -167,7 +167,7 @@
+ \section{Five properties of the ensembles}\label{sec:frame}
+ 
+ \subsection{Notation}\label{sec:notation}
+-A constant is \emph{absolute} if it depends only on $m$, $\ell$ and the constants of the ensemble ($\Lambda_0,g_\pm,\delta_0$ or $g_\pm,\alpha_1,\alpha_2$). The letters $c,C$ denote positive absolute constants whose value may change from line to line; numbered constants are fixed. ``For large $L$'' means for $L\ge L_0$, where $L_0$ depends on absolute constants and on the parameters that are displayed. For $L\le L_0$ the bounds in Theorems~\ref{thm:upper} and~\ref{thm:lower} exceed $1$ if $C$ is large, and Theorem~\ref{thm:joint} is trivial because the number of nodal domains is then bounded by a constant (property (P4) below). $B(\rho)$ and $\BC(\rho)$ are the open balls of radius $\rho$ about $0$ in $\R^m$ and $\C^m$, $\bar B(x,\rho)$ is a closed ball, and $dA$ is Lebesgue measure on $\C^m$. We write $z\cdot w=\sum z_iw_i$, without conjugation, and $|z|$ for the Hermitian norm.
++A constant is \emph{absolute} if it depends only on $m$, $\ell$ and the constants of the ensemble ($\Lambda_0,g_\pm,\delta_0$ or $g_\pm,\alpha_1,\alpha_2$). The letters $c,C$ denote positive absolute constants whose value may change from line to line; numbered constants are fixed. ``For large $L$'' means for $L\ge L_0$, where $L_0$ depends on absolute constants and on the parameters that are displayed. For $L\le L_0$ the bounds in Theorems~\ref{thm:upper} and~\ref{thm:lower} exceed $1$ if $C$ is large, and Theorem~\ref{thm:joint} is trivial because the numbers of nodal domains and of components of $\{f=\ell\}$ are then bounded by a constant (property (P4) below, and \cite{Mil64} for the components). $B(\rho)$ and $\BC(\rho)$ are the open balls of radius $\rho$ about $0$ in $\R^m$ and $\C^m$, $\bar B(x,\rho)$ is a closed ball, and $dA$ is Lebesgue measure on $\C^m$. We write $z\cdot w=\sum z_iw_i$, without conjugation, and $|z|$ for the Hermitian norm.
+ 
+ \emph{Natural units.} In the cases (T) and (S) let $d(x,y)$ be $L$ times the geodesic distance on $X$. In the case (K) let $d(x,y)$ be $\sqrt n$ times the minimum of the geodesic distances of $y$ from $x$ and from $-x$; recall that $f(-x)=(-1)^nf(x)$. Let $v=L^m\vol$, $V=v(X)=L^m\vol(X)$, and $\Ball(x,r)=\{y\in X:d(x,y)\le r\}$. In the case (K) this is a union of two antipodal caps. We have
+ \begin{equation}\label{eq:vol}
+@@ -179,7 +179,7 @@
+ 
+ \emph{The Hilbert space.} $H$ is the reproducing kernel (Cameron--Martin) space of $f$. It is finite-dimensional, and $f=\sum_i\xi_ie_i$ with an orthonormal basis $(e_i)$ of $H$ and independent $\xi_i\sim N(0,1)$. Let $H_\C=H\oplus iH$ with the Hermitian extension of the scalar product. If $u_a$ are real linear functionals on $H$ and $z\in X_\C$, then
+ \begin{equation}\label{eq:cov}
+-\E u_a(f)u_b(f)=\langle u_a,u_b\rangle,\qquad \E|f(z)|^2=\sum_i|e_i(z)|^2=\sup\{|h(z)|^2:h\in H_\C,\,\|h\|\le1\}.
++\E u_a(f)u_b(f)=\langle u_a,u_b\rangle,\qquad \E|f(z)|^2=\sum_i|e_i(z)|^2.
+ \end{equation}
+ Explicitly: for (K), $H$ consists of the homogeneous polynomials of degree $n$, and the reproducing kernel of $H_\C$ is $(z\cdot\bar w)^n$. For (T), $\|\sum\hat h_ke^{ik\cdot x}\|^2=\sum|\hat h_k|^2/\sigma_k^2$, with $\hat h_k=0$ where $\sigma_k=0$. For (S), $\|\sum_jh_j\|^2=\sum_j\|h_j\|^2_{L^2(\vol)}/\sigma_j^2$, where $h_j\in\mathcal H_j\oplus i\mathcal H_j$ and $h_j=0$ where $\sigma_j=0$. Hence for (T) and (S), by Parseval's identity,
+ \begin{equation}\label{eq:L2}
+@@ -637,7 +637,7 @@
+ Let $k\ge2$, let $K\subset\R^k$ be compact and convex, and $u$ a $C^2$ function on an open set $O\supset K$ with $\nabla u\ne0$ on $Z(u)$. Then $\cnt(u;K)$ equals the number of components of $O\setminus Z(u)$ with closure in $K$.
+ \end{lemma}
+ \begin{proof}
+-Let $\Gamma_1,\dots,\Gamma_N$ be the components of $Z(u)$ contained in $K$. There are finitely many, because near each of its points $Z(u)$ is a single hypersurface patch. They are disjoint compact connected hypersurfaces, so by Alexander duality $\R^k\setminus\bigcup\Gamma_i$ has exactly $N+1$ components. One of them is unbounded and contains the connected set $\R^k\setminus K$. Let $W$ be one of the $N$ others; then $\bar W\subset K$ and $\partial W\subset\bigcup\Gamma_i$. If $W$ contained a zero of $u$, the component of $Z(u)$ through it would lie in $W\subset K$ and would be one of the $\Gamma_i$, which is impossible. So $W$ is a component of $O\setminus Z(u)$. Conversely, let $U$ be a component of $O\setminus Z(u)$ with $\bar U\subset K$, let $x\in\partial U$, and let $\Gamma$ be the component of $Z(u)$ through $x$. The set $\Gamma\cap\partial U$ is open and closed in $\Gamma$, because $u$ changes sign across $Z(u)$. So $\Gamma\subset\partial U\subset K$. Hence $\partial U\subset\bigcup\Gamma_i$, and $U$ is one of the $N$ bounded components $W$.
++Let $\Gamma_1,\dots,\Gamma_N$ be the components of $Z(u)$ contained in $K$. There are finitely many, because near each of its points $Z(u)$ is a single hypersurface patch. They are disjoint compact connected hypersurfaces, so by Alexander duality $\R^k\setminus\bigcup\Gamma_i$ has exactly $N+1$ components. One of them is unbounded and contains the connected set $\R^k\setminus K$. Let $W$ be one of the $N$ others; then $\bar W\subset K$ and $\partial W\subset\bigcup\Gamma_i$. If $W$ contained a zero of $u$, the component of $Z(u)$ through it would lie in $W\subset K$ and would be one of the $\Gamma_i$, which is impossible. So $W$ is a component of $O\setminus Z(u)$. Conversely, let $U$ be a component of $O\setminus Z(u)$ with $\bar U\subset K$, let $x\in\partial U$, and let $\Gamma$ be the component of $Z(u)$ through $x$. The set $\Gamma\cap\partial U$ is open and closed in $\Gamma$, because near each of its points $Z(u)$ has exactly two sides, and $U$ contains at least one of them. So $\Gamma\subset\partial U\subset K$. Hence $\partial U\subset\bigcup\Gamma_i$, and $U$ is one of the $N$ bounded components $W$.
+ \end{proof}
+ 
+ \begin{lemma}[Stability]\label{lem:stab}
+@@ -707,9 +707,9 @@
+ \[
+ \Omega\le N(a-\ell)+\sum_j\mathsf B_j(a)+2\beta|J|M+\sum_j(\cnt_j-M)_+\le\E N(f-\ell)+4\eta V+\sum_j(\cnt_j-M)_+ .
+ \]
+-Finally $\cnt_j$ is at most the sum of the at most $C(s)$ numbers $\kappa_a$ for which $\Ball(a,1)$ meets $\psi_j(\U_j)$. So $(\cnt_j-M)_+$ is at most the sum of those among them with $\kappa_a\ge C_0$, and
+-\[
+-\sum_j(\cnt_j-M)_+\le C_{11}\sum_{a\in\cN:\ \kappa_a\ge C_0}\kappa_a<\eta V
++Finally $\cnt_j$ is at most the sum of the at most $C(s)$ numbers $\kappa_b$, $b\in\cN$, for which $\Ball(b,1)$ meets $\psi_j(\U_j)$. So $(\cnt_j-M)_+$ is at most the sum of those among them with $\kappa_b\ge C_0$, and
++\[
++\sum_j(\cnt_j-M)_+\le C_{11}\sum_{b\in\cN:\ \kappa_b\ge C_0}\kappa_b<\eta V
+ \]
+ outside an event of outer probability at most $Ce^{-cL^2}$, by Proposition~\ref{prop:core}. By \eqref{eq:NOmega}, $N(f-\ell)\le\Omega+m-1\le\E N(f-\ell)+6\eta V$ for large $L$. The exceptional events have total probability at most $Ce^{-cL^2}$, as $V\ge cL^2$. Since $V=\vol(X)L^m$ and $\eta$ is arbitrary, this proves the theorem.\qed
+ 
+@@ -767,13 +767,13 @@
+ \end{equation}
+ Let $(c_i)_{i\in I}$ be a maximal set in $\Sph^m$ with $d(c_i,c_{i'})\ge\rho_b:=(C_{14}\,b\log(b+1))^{1/2}$ for $i\ne i'$. If $C_{14}$ is large, then $\sum_{i'\ne i}|h_{c_{i'}}\circ\chi_{c_i}|\le\frac18$ on $\bar B(0,1)$ for every $i$, by \eqref{eq:plant} and packing. By maximality $c\rho_b^{-m}V\le|I|\le CV$. Let $h=a_0\sum_{i\in I}h_{c_i}$, $a_0\ge1$. For $g\in H$, \eqref{eq:Knorm} (in its polarized form) and Cauchy's estimates give $|\langle g,h_c\rangle|\le C(b)\sup_{\BC(1)}|g\circ\chi_c|$. Hence $\|h\|^2\le a_0^2\sum_{i,i'}|\langle h_{c_i},h_{c_{i'}}\rangle|\le C(b)a_0^2|I|\le C(b)a_0^2V$.
+ 
+-\emph{Counting.} By (P2) there is an absolute $a_0$ such that $\Prob\{\sup_{\bar B(0,1)}|f\circ\chi_c|>a_0/8\}\le\frac18$ for every $c$. So with probability at least $\frac34$ we have $|f\circ\chi_{c_i}|\le a_0/8$ on $\bar B(0,1)$ for at least half of the $i\in I$. For such $i$, $a_0^{-1}(f+h)\circ\chi_{c_i}$ differs from $\lambda P$ by at most $\frac14$ on $\bar B(0,1)$. Since $\lambda\ge e^{-1/2}>0.6$ there, $f+h$ is positive on the boundary of each of the $b^m$ boxes and negative at an interior point, so each open box contains a component of $Z(f+h)$. For different $i$ these components are different. So with probability at least $\frac34$
+-\[
+-N(f+h)\ge\tfrac12|I|b^m\ge c\,(b/\rho_b)^mV\ge c\Bigl(\frac b{C\log(b+1)}\Bigr)^{m/2}n^{m/2}\ge\Lambda n^{m/2},
++\emph{Counting.} By (P2) there is an absolute $a_0\ge1$ such that $\Prob\{\sup_{\bar B(0,1)}|f\circ\chi_c-\ell|>a_0/8\}\le\frac18$ for every $c$. So with probability at least $\frac34$ we have $|f\circ\chi_{c_i}-\ell|\le a_0/8$ on $\bar B(0,1)$ for at least half of the $i\in I$. For such $i$, $a_0^{-1}(f+h-\ell)\circ\chi_{c_i}$ differs from $\lambda P$ by at most $\frac14$ on $\bar B(0,1)$. Since $\lambda\ge e^{-1/2}>0.6$ there, $f+h-\ell$ is positive on the boundary of each of the $b^m$ boxes and negative at an interior point, so each open box contains a component of $\{f+h=\ell\}$. For different $i$ these components are different. So with probability at least $\frac34$
++\[
++N(f+h-\ell)\ge\tfrac12|I|b^m\ge c\,(b/\rho_b)^mV\ge c\Bigl(\frac b{C\log(b+1)}\Bigr)^{m/2}n^{m/2}\ge\Lambda n^{m/2},
+ \]
+ if $b=b(m,\Lambda)$ is large. By the Cameron--Martin formula
+ \begin{align*}
+-\Prob\{N(f)\ge\Lambda n^{m/2}\}&=\E\bigl[\mathbf 1\{N(f+h)\ge\Lambda n^{m/2}\}e^{-\langle h,f\rangle-\|h\|^2/2}\bigr]\\
++\Prob\{N(f-\ell)\ge\Lambda n^{m/2}\}&=\E\bigl[\mathbf 1\{N(f+h-\ell)\ge\Lambda n^{m/2}\}e^{-\langle h,f\rangle-\|h\|^2/2}\bigr]\\
+ &\ge e^{-2\|h\|-\|h\|^2/2}\bigl(\tfrac34-\Prob\{\langle h,f\rangle>2\|h\|\}\bigr),
+ \end{align*}
+ where $\langle h,f\rangle$ is a centred Gaussian variable of variance $\|h\|^2$. The last factor is at least $\frac12$, and $\|h\|^2\le Cn^{m/2}$.\qed
+@@ -800,6 +800,9 @@
+ \bibitem[Anc24]{Anc24}
+ M.~Ancona, \emph{Exponential rarefaction of maximal real algebraic hypersurfaces}, J. Eur. Math. Soc. (JEMS) \textbf{26} (2024), no.~4, 1423--1444; arXiv:2009.11951.
+ 
++\bibitem[ANW25]{ANW25}
++A.~Aguirre, H.~H. Nguyen, and J.~Wang, \emph{Concentration of the number of real roots of random polynomials}, Electron. J. Probab. \textbf{30} (2025), 1--43; arXiv:2402.08773.
++
+ \bibitem[BDFZ20]{BDFZ20}
+ R.~Basu, A.~Dembo, N.~Feldheim, and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796; arXiv:1709.06760.
+ 
+@@ -824,6 +827,9 @@
+ \bibitem[Ker80]{Ker80}
+ P.~Kergin, \emph{A natural interpolation of $C^K$ functions}, J. Approx. Theory \textbf{29} (1980), no.~4, 278--293.
+ 
++\bibitem[KS26]{KS26}
++T.~Karvonen and Y.~Suzuki, \emph{Approximation in Hilbert spaces of the Gaussian and related analytic kernels}, IMA J. Numer. Anal. \textbf{46} (2026), no.~4, 2344--2376; arXiv:2209.12473.
++
+ \bibitem[LP26]{LP26}
+ M.~E. Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
+ 
+@@ -833,6 +839,9 @@
+ \bibitem[Mic80]{Mic80}
+ C.~A. Micchelli, \emph{A constructive approach to Kergin interpolation in $\R^k$: multivariate $B$-splines and Lagrange interpolation}, Rocky Mountain J. Math. \textbf{10} (1980), no.~3, 485--497.
+ 
++\bibitem[Mil64]{Mil64}
++J.~Milnor, \emph{On the Betti numbers of real varieties}, Proc. Amer. Math. Soc. \textbf{15} (1964), no.~2, 275--280.
++
+ \bibitem[MM80]{MM80}
+ C.~A. Micchelli and P.~Milman, \emph{A formula for Kergin interpolation in $\R^k$}, J. Approx. Theory \textbf{29} (1980), no.~4, 294--296.
+ 
+@@ -848,6 +857,9 @@
+ \bibitem[NS16]{NS16}
+ F.~Nazarov and M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J. Math. Phys. Anal. Geom. \textbf{12} (2016), no.~3, 205--278; arXiv:1507.02017.
+ 
++\bibitem[NZ24]{NZ24}
++H.~H. Nguyen and O.~Zeitouni, \emph{Exponential concentration for the number of roots of random trigonometric polynomials}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{60} (2024), no.~2, 1077--1089; arXiv:1912.12051.
++
+ \bibitem[Pla]{Plane}
+ Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal components of planar Gaussian fields}, companion paper, 2026.
+ 
