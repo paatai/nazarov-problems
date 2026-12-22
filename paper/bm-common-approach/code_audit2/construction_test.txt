@@ -13,3 +13,8 @@ Lemma 2.2: xi=1.70  2 pi xi k^+b^ = 3.1415505  (pi = 3.1415927)
     log|O| by the formula (6.2) minus log|canonical product|: constant -484.619, max deviation from it 6.8e-03;  range of log|O|: -129.8 ... 0.7
     (6.5): max of log|O| + P_1*u - sum log|x-lambda| = 1.72, while u ranges over 0.0 ... 128.6
     spectrum: relative L2 norm of the part of f^ outside [-0.03, sigma+0.03]: 1.6e-04;  part in [sigma-0.1, sigma]: 1.1e-02
+(C) sigma' = (sup g - pi)/pi = 1.2144, sigma = 1.30; 218 points of Lambda, 1603 jumps of [N] in [-X,X]
+    log|O| by the formula (6.2) minus log|canonical product|: constant -90.329, max deviation from it 6.4e-02;  range of log|O|: -371.0 ... -60.0
+    (6.5): max of log|O| + P_1*u - sum log|x-lambda| = 2.66, while u ranges over 60.2 ... 371.5
+    max of log|O| + Omega = -60.02, max Omega = 14.0
+    spectrum: relative L2 norm of the part of f^ outside [-0.03, sigma+0.03]: 3.6e-04;  part in [sigma-0.1, sigma]: 7.6e-06

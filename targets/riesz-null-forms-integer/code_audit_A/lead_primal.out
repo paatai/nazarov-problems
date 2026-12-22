@@ -1,0 +1,48 @@
+Output of lead_primal.py (floating point, evidence only). margin = largest t; 'test set' = values at other points.
+--- s=13, half-integer exponents, K=0, and integer exponents, K=1 (test set: 12342 points with n<=3e5, tau<=4e5)
+s=13 K=0 h=1/2: 3186 points, test set 12342
+   elements 56, null space 27
+   rank 27 of 27; LP status 0, margin +0.37536, max|z| 42246.265134439134
+   round 0: margin on the grid +0.3754; test set: min -0.1121 at (n,tau)=(132,197.662); leading form min 13.8; largest coefficient 2.93e+05
+   rank 27 of 27; LP status 0, margin +0.37527, max|z| 42944.381830380626
+   round 1: margin on the grid +0.3753; test set: min +0.3581 at (n,tau)=(12,13.500); leading form min 13.8; largest coefficient 2.93e+05
+s=13 K=1 h=1: 3186 points, test set 12342
+   elements 36, null space 22
+   rank 13 of 22; LP status 0, margin +0.21336, max|z| 91841.78273152777
+   round 0: margin on the grid +0.2134; test set: min +0.1893 at (n,tau)=(20,19.000); leading form min 0.000418; largest coefficient 1.02e+02
+--- s=15, half-integer exponents, K=1 (points with n and tau up to 10^12; three rounds)
+s=15 K=1 h=1/2: 3744 points, test set 9829
+   elements 162, null space 106
+   rank 65 of 106; LP status 0, margin -0.00832, max|z| 49316.60065354149
+   round 0: margin on the grid -0.0083; test set: min -1.0180 at (n,tau)=(288,168.965); leading form min 0.00589; largest coefficient 7.52e+07
+   rank 65 of 106; LP status 0, margin -0.00899, max|z| 50880.48325193527
+   round 1: margin on the grid -0.0090; test set: min -0.1974 at (n,tau)=(1,1.895); leading form min 0.02; largest coefficient 3.68e+07
+   rank 65 of 106; LP status 0, margin -0.00947, max|z| 51130.42684764766
+   round 2: margin on the grid -0.0095; test set: min -0.0128 at (n,tau)=(17,21.000); leading form min 0.02; largest coefficient 4.00e+07
+(stopped after three rounds)
+--- s=17, half-integer exponents, K=1 (3186 points)
+   rank 80 of 135; LP status 0, margin -0.11904
+--- s=15, half-integer exponents, K=2 (3186 points with n<=5e3, tau<=8e3; not confirmed: the solution violates the inequality at larger n and tau, for example at n=288648, tau=408000)
+   rank 98 of 194; LP status 0, margin +0.09452
+--- coarse grid only (n<=1e4), no test set
+s=13 K=0 h=1 rows 1892
+   elements 16, null space 7
+   rank 7 of 7; LP status 0, margin -0.81195, max|z| 5527.944987638372
+s=13 K=1 h=1 rows 1892
+   elements 36, null space 22
+   rank 13 of 22; LP status 0, margin +0.21138, max|z| 60279.22205782912
+s=13 K=0 h=1/2 rows 1892
+   elements 56, null space 27
+   rank 27 of 27; LP status 0, margin +0.41106, max|z| 53082.29468535908
+s=13 K=1 h=1/2 rows 1892
+   elements 128, null space 81
+   rank 52 of 81; LP status 0, margin +1.37285, max|z| 10000000.0
+s=15 K=0 h=1/2 rows 1892
+   elements 72, null space 36
+   rank 36 of 36; LP status 0, margin -0.04043, max|z| 41224.04628861302
+s=15 K=1 h=1/2 rows 1892
+   elements 162, null space 106
+   rank 65 of 106; LP status 0, margin +0.03517, max|z| 10000000.0
+s=17 K=1 h=1/2 rows 1892
+   elements 200, null space 135
+   rank 80 of 135; LP status 0, margin -0.09559, max|z| 679689.7317860188

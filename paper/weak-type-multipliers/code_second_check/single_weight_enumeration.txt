@@ -18,3 +18,19 @@ sides=2 D=3 N=2 box=[-1,2]^2 weights=40 seed=13, values of <psi>: 1240
   signs on the lattice 1/24: worse than multipliers on the lattice 1/2 in 0 cases, largest ratio-1 = 0.0000
   signs on at least one of these lattices are as good as multipliers in 1240 of 1240 cases
   positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 10 of 40 weights
+sides=1 D=3 N=2 box=[-1,2]^2 weights=40 seed=14, values of <psi>: 1240
+  signs on the lattice 1/2: worse than multipliers on the lattice 1/2 in 186 cases, largest ratio-1 = 0.5714
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/2 in 9 cases, largest ratio-1 = 0.1333
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/2 in 1 cases, largest ratio-1 = 0.0044
+  signs on at least one of these lattices are as good as multipliers in 1239 of 1240 cases
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 39 of 40 weights
+sides=2 D=3 N=4 box=[-1,2]^2 weights=12 seed=15, values of <psi>: 756
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 52 cases, largest ratio-1 = 0.2857
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 756 of 756 cases
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 12 of 12 weights
+sides=1 D=3 N=4 box=[-1,2]^2 weights=12 seed=16, values of <psi>: 756
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 182 cases, largest ratio-1 = 0.4000
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 37 cases, largest ratio-1 = 0.0614
+  signs on at least one of these lattices are as good as multipliers in 719 of 756 cases
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 12 of 12 weights

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): N130, folder distributional-uncertainty-2
 
-Statements: `blind_statements_A.md`, md5 7d7ff0116990907ebdd95c32e608fcf7. First version 22 December 2026, 04:15 Pacific time.
+Statements: `blind_statements_A.md`, md5 7d7ff0116990907ebdd95c32e608fcf7. Final version, 22 December 2026 (first version saved 04:08, final 04:20 Pacific time).
 
 ## 0. Verdicts
 
@@ -111,4 +111,24 @@ and Theorem 1 gives f = 0. ∎ (The bound |Σ_k| ≤ b_k and K ≥ 1 are not use
 
 Let C < 4π². By S2 there is f ≠ 0 with liminf_{a,b→∞}e^{Cab}(τ_f(a)+σ_f(b)) = 0. As α_f+β_f ≤ τ_f+σ_f, liminf_{a,b→∞}e^{Cab}(α_f(a)+β_f(b)) = 0. So C does not have the property. ∎ (For C ≤ 0 this is trivial, since α_f(a),β_f(b) → 0.)
 
-S4 says nothing about C ≥ 4π²; whether some C has the property is not decided by S1–S4. S1 decides it only if one of the two exceptional sets is the interval next to 0.
+S4 says nothing about C ≥ 4π²; whether some C has the property is not decided by S1–S4. S1 and S3 treat only the case that one of the two exceptional sets is the interval next to 0, or lies in an interval (−Kb_k,0) with fixed K.
+
+## 6. Special cases and numerical checks
+
+**Gaussian f(x) = e^{−πx²}.** Here \hat f = f and |f|² is increasing on R_−, so the infimum in α_f(a) is attained at E = (−a,0) and α_f = τ_f = β_f = σ_f =: T with T(a) = ∫_a^∞e^{−2πx²}dx, log(1/T(a)) = 2πa² + O(log a). So F(a,b) = 2π min(a,b)/max(a,b) + o(1), and the limsup is 2π (attained along a = b), in agreement with S1. Numerically (`code_blind_A/check_harmonic_measure.py`) sup_{a,b≥A}F = 6.485, 6.344, 6.301, 6.288 for A = 4, 8, 16, 32; 2π = 6.283.
+
+**Functions supported in (−R,∞).** Let f ≠ 0 be such a function. Then α_f(a) = 0 for a ≥ R, and \hat f(ξ) = e^{2πiRξ}∫_0^∞f(u−R)e^{−2πiuξ}du is, up to a unimodular factor, the boundary function of a function in H² of the lower half-plane; by (1.1) (for the complex conjugate) ∫|log|\hat f(ξ)||(1+ξ²)^{−1}dξ < ∞. Suppose σ_f(b) ≤ e^{−cb} with c > 0, b ≥ 1. By Jensen, b^{−1}∫_{−2b}^{−b}log|\hat f|²dξ ≤ log(σ_f(b)/b) ≤ −cb, hence ∫_{−2b}^{−b}|log|\hat f||ξ^{−2}dξ ≥ (4b²)^{−1}·cb²/2 = c/8. The left side tends to 0 for b → ∞. So log(1/σ_f(b)) = o(b), and F(a,b) → 0 as a,b → ∞. So S1 is consistent with log-integrability, and far from sharp for such f: a function whose limsup is 4π² is not supported in any half-line (−R,∞).
+
+**Numerics.** `check_mellin.py`: formula (1.2) for h(x) = x^μe^{−2πcx}, six parameter sets, agreement to 15 digits. `check_harmonic_measure.py`: Lemma 2 for 10⁵ random unions of intervals. `check_density.py`: the construction of Theorem 2 for f_0 = 2^{1/4}e^{−πx²}, a = b ≤ 12; for δ = 0.2 the distance ‖f−f_0‖² falls from 6·10^{−2} (a = 3) to 5·10^{−11} (a = 12), while (1/(ab))log(1/σ_f(b)) stays above 4π²(1−δ).
+
+## 7. Remarks
+
+(a) *Prescribed sequences.* Theorem 2 gives approximants for all a,b ≥ B. So for any given a_k,b_k → ∞ the set {f ≠ 0} ∩ ⋂_{j,m}⋃_{k≥m}{f: τ_f(a_k)+σ_f(b_k) < e^{−(4π²−1/j)a_kb_k}} is a dense G_δ, and generic f satisfies limsup_k (1/(a_kb_k))log(1/(τ_f(a_k)+σ_f(b_k))) = 4π²; for instance along a = b.
+
+(b) *S3.* As stated, S3 is a corollary of S1 and does not use |Σ_k| ≤ b_k. In the proof of Theorem 1 the set Σ_k enters only through the growth e^{2πKb_ky} of f_k in the upper half-plane, i.e. through the length of the interval that contains Σ_k and not through |Σ_k|. This is why the constant depends on K, and why the argument does not reach α_f(a)+β_f(b), where Σ_k is an arbitrary set of measure ≤ b_k. I have no proof and no counterexample for that case.
+
+(c) *Corrections to the statements:* none are needed.
+
+## 8. Literature (searched after the proofs were written, from 04:14 Pacific time)
+
+Searches of the arXiv listing for the uncertainty principle combined with "half-line", "one-sided", "finite measure", "annihilating pairs", "Amrein–Berthier", "Benedicks", "logarithmic integral", "Baire", "generic function". I found no paper with S1–S4 or with the constant 4π². Related and read: Nazarov–Olevskii, *A function with support of finite measure and "small" spectrum* (arXiv:1701.09114), which concerns two-sided sets (support of finite measure, spectrum of density zero) and recalls that support and spectrum of f ≠ 0 cannot both have finite measure (Benedicks; Amrein–Berthier). The tools used here (two-constants theorem in the half-plane, diagonalisation of the half-line projections by the Mellin transform) are classical. The two-sided quantitative theorem of Nazarov (1993) for sets of finite measure is the natural model for the source question; I quote it from memory and did not check it, and it is not used. No text from an older copy of this repository was met.

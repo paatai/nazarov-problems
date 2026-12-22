@@ -8,7 +8,8 @@ import sys, math
 sys.path.insert(0, '.')
 import numpy as np
 from cost import psi_minus_nu, delta_series, cost, threshold_intervals
-from flint import acb, arb, acb_series
+from flint import acb, arb, acb_series, ctx
+ctx.prec = 1600                                     # long series lose several hundred bits by cancellation
 
 def prefix2(delta):
     out = []; s = arb(0)
@@ -75,7 +76,10 @@ for name, L0 in fam:
             b2 = n0 * Pn ** r
             cnt += 1
             e = 1 + 1e-9
-            ok = ex <= nv * e and nv <= b1 * e and b1 <= b2 * e and res < 1e-60 and n0 <= e * 2.0 ** L0 * math.exp(2 * beta * l)
+            tests = (ex <= nv * e, nv <= b1 * e, b1 <= b2 * e, res < 1e-60, n0 <= e * 2.0 ** L0 * math.exp(2 * beta * l))
+            ok = all(tests)
+            if not ok:
+                print("  violation:", name, L0, trial, l, tests, "%.3e" % res, flush=True)
             bad += not ok
             if trial == 0:
                 print("%-8s L=%d r=%d n=%d |F^c|=%.2f l=%g: log cost %.3f <= log||v|| %.3f <= log prod %.3f <= log(||v0|| P^r) %.3f; residual %.0e" % (

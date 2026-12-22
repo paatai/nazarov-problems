@@ -1,0 +1,24 @@
+Curated by Paata Ivanisvili
+simulate_rule (random regular multigraph, 3000000 vertices, seed 5) and then formulas.py, for the same thresholds
+
+=== d=4 q=3 J=3 thresholds 4200 3300 2500
+--- simulation
+density of I 0.22986
+frequencies of the classes (per directed edge):
+  round 1: a 0.14916 b 0.05608 c 0.04012 d 0.11282
+  round 2: a 0.05504 b 0.02638 c 0.05950 d 0.02180
+  round 3: a 0.00463 b 0.00180 c 0.00901 d 0.00251
+  left over: 0.00142
+vertices without admissible colour: 0 of 3000000; largest chain 21
+uncoloured at time t (fraction of all vertices):  0.00:0.77014  0.01:0.71385  0.03:0.57559  0.06:0.38566  0.10:0.24498  0.20:0.12553  0.40:0.06126
+--- formulas
+density of I 0.22983
+frequencies of the classes (per directed edge):
+  round 1: c 0.04000 d 0.11296
+  round 2: c 0.05964 d 0.02174
+  round 3: c 0.00898 d 0.00249
+  left over: 0.00141
+uncoloured at time t (fraction of all vertices):  0.00:0.77017  0.01:0.71392  0.03:0.57603  0.06:0.38624  0.10:0.24542  0.20:0.12580  0.40:0.06157
+
+=== d=6 q=4 J=4 thresholds 6300 5200 4100 3500
+--- simulation
