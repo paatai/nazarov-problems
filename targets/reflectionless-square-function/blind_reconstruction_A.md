@@ -195,7 +195,26 @@ By antisymmetry the last integral is ∬_{|z−x_0|<t/2≤|y−x_0|<t}K_s(z−y)
 
 ## 10. Theorem 5
 
-See the final section of this report (to be completed).
+**10.1. The square function at σ = 2.** *Let 1 < s < 2, μ Λ-nice and reflectionless, L ∈ ℕ. With J_r^{(2)} the increments for σ = 2 (l ≤ L), for all R > 0*
+∫_0^∞∫J_r^{(2)}(x;ν_R)²dν_R(x)dr/r ≤ C(d,s,Λ,L)R^{−2(2−s)}μ(B(0,2R)).  (10.1)
+*Proof.* Both sides scale in the same way (for μ_R = R^{−s}μ(R·)), so let R = 1. Let σ_0 ≤ σ < 2, σ_0 ∈ (s,2) fixed. By (7.2) (with k = 2) and 8.1, without estimating M_R = ν_R(ℝ^d) by CΛR^s,
+∫_0^∞∫J_r^{(σ)}(x;ν_1)²dν_1dr/r ≤ C M_1, with C independent of σ ∈ [σ_0,2):
+the constants in Lemma 1 (κ ≤ 4−2s < 2), Lemma 2 (θ = 1−κ/2 ≥ s−1), (6.2) (b ≥ s−1; s' ≤ 4−s < 3 ≤ d) and (2.3) are uniform on [σ_0,2]; Lemmas 3 and 4 are used only for the qualitative statement (7.2). As σ → 2, J_r^{(σ)}(x;ν_1) → J_r^{(2)}(x;ν_1) for all x and r > 0 (the kernels have compact support in ℝ^d∖{0}). Use Fatou's lemma. ∎
+(This is Theorem 5 (b) with J_r^{(2)} in place of δ_ν.)
+
+**10.2. Theorem 1 at s = 4/3.** Let s = 4/3, μ ≠ 0 Λ-nice and reflectionless; σ = 2, κ = 4/3. By (10.1), for R ≥ 1
+X_2(R) := ∫∫J_r^{(2)}(x;ν_R)²dν_Rdr/r ≤ CR^{−4/3}M(2R) ≤ C.  (10.2)
+For |x| ≤ R/2, r ≤ cR we have J_r^{(2)}(x;ν_R) = J_r^{(2)}(x;μ); so Y := ∫_0^∞∫J_r^{(2)}(x;μ)²dμdr/r ≤ C < ∞.
+*Claim: R^{−4/3}M(R) → 0 as R → ∞.* With σ = 2, D_{4R}(x) ≥ (4R)^{−2}M(R) for |x| ≤ R. (2.2) holds for μ, because Ψ_r(x) ≤ CD_{Cr}(x) ≤ CΛr^{−2/3} → 0 as r → ∞; so for 0 < a < 1/3 and A ≥ 1,
+cR^{−4}M(R)³ ≤ ∫_{B(0,R)}D_{4R}²dμ ≤ C∫_{B(0,R)}∫_0^∞min((r/R)²,(r/R)^{2a})J_r(x;μ)²dr/rdμ ≤ CA^{−2}Y+CA^{2a}∫_{R/A}^∞∫J_r(x;μ)²dμdr/r+C(Λ)M(R)R^{−4/3}A^{2a−4/3}.
+(For r ≥ AR use J_r(x)² ≤ C D_{Cr}(x)² ≤ C r^{−4/3}.) As R → ∞ the middle term tends to 0; then let A → ∞. So R^{−4}M(R)³ → 0. ∎
+By the claim and (10.2), X_2(R) → 0. On the other hand X_2(R) ≥ c_0 > 0 for R ≥ R_0, as in 8.1 (with σ = 2: if J_r^{(2)}(x;μ) = 0 for μ-a.e. x and all r, then Ψ_r(x) is constant in r and → 0 as r → ∞). This is a contradiction, so Theorem 1 also holds for s = 4/3. ∎
+
+**10.3. Theorem 5 (a).** *Compactness in s.* Suppose there are s_n → 4/3, s_n > 4/3 (s_n < 3/2), and measures μ_n ≠ 0 that are nice and reflectionless for the s_n-Riesz transform. Let Λ_n = sup_{x,r}r^{−s_n}μ_n(B(x,r)) ∈ (0,∞) and choose (x_n,r_n) with r_n^{−s_n}μ_n(B(x_n,r_n)) ≥ Λ_n/2. The measures \tildeμ_n = Λ_n^{−1}r_n^{−s_n}μ_n(x_n+r_n·) are 1-nice (exponent s_n), reflectionless for R^{s_n}, and \tildeμ_n(B(0,1)) ≥ ½. A subsequence converges weakly to μ; μ(B(x,r)) ≤ liminf\tildeμ_n(B(x,r)) ≤ r^{4/3} and μ(\bar B(0,1)) ≥ ½.
+*μ is reflectionless for s = 4/3.* Let f ∈ Lip_0(B(0,ρ)), ∫f dμ = 0, η_0 ∈ Lip_0 with ∫η_0dμ ≠ 0, and f_n = f−(∫f d\tildeμ_n/∫η_0d\tildeμ_n)η_0; then ∫f_nd\tildeμ_n = 0 and f_n → f in Lip_0(B(0,ρ')). With ψ = 1 on B(0,2ρ'), <R^{s_n}(f_n\tildeμ_n),1> = <R^{s_n}(f_n\tildeμ_n),ψ>+∫[∫K_{s_n}(x−y)f_n(y)d\tildeμ_n(y)](1−ψ(x))d\tildeμ_n(x) = 0. In the first term the integrand K_{s_n}(x−y)·½[f_n(y)ψ(x)−ψ(y)f_n(x)] is ≤ C|x−y|^{1−s_n} near the diagonal (whose integral over |x−y| < τ is ≤ Cτ uniformly, since s_n > 1) and converges uniformly off the diagonal; so it converges to <R^{4/3}(fμ),ψ>_μ. In the second one, |∫K_{s_n}(x−y)f_n d\tildeμ_n(y)| ≤ C|x|^{−s_n−1} for |x| ≥ 2ρ' (∫f_nd\tildeμ_n = 0), and ∫_{|x|>T}|x|^{−s_n−1}d\tildeμ_n ≤ CT^{−1}; so it converges too. Hence <R^{4/3}(fμ),1>_μ = 0. By 10.2, μ = 0, a contradiction.
+Therefore there is η_d > 0 (we may take 4/3+η_d < d−1) such that for 1 < s < 4/3+η_d every nice reflectionless measure for R^s is zero, and by Section 9 Theorem 3 holds for these s. ∎
+
+**10.4. Theorem 5 (b).** NOT FULLY RECONSTRUCTED. (10.1) gives the right-hand side of (b) for the increments J^{(2)}. What remains is a rigidity estimate: ∫∫_0^∞δ_ν(x,r)²dr/rdν ≤ C∫∫_0^∞J_r^{(2)}(x;ν)²dr/rdν (plus terms already estimated). A pointwise inequality is false (a measure can be 2-homogeneous about one point without being flat), so one has to use homogeneity about ν-most points.
 
 ## 11. Checks
 

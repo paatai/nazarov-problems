@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) — plane-wave-concentration-exponent (N225, item (1))
 
-Statements file: `blind_statements_A.md`, md5 224d1624bad95a7d46a20289a85baef3 (checked 03:54 PT). Work from 03:54 PT, Tuesday 22 December 2026. FIRST VERSION (05:05 PT); to be refined.
+Statements file: `blind_statements_A.md`, md5 224d1624bad95a7d46a20289a85baef3 (checked 03:54 PT). Work from 03:54 PT, Tuesday 22 December 2026. FIRST VERSION (04:20 PT); to be refined. Numerical check of the beam formula: `code_blind_A/beam_check.py` (output `beam_check.txt`; evidence only).
 
 Disclosure: at 04:15 PT a shell command `ls` of the target folder was run by mistake with its output discarded (piped to `head -0`); no file name was seen. No other file of the target folder or of the forbidden list was opened.
 

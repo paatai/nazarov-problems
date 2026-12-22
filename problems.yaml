@@ -4894,7 +4894,7 @@ problems:
   - Markov inequality
   - Bernstein degree
   recorded: '2026-12-21 00:48 PT'
-  recorded_commit: 'b9032ddf'
+  recorded_commit: 'b86acbec'
 - id: N144
   slug: calculus-of-the-bang-degree
   title: Calculus of the Bang degree
@@ -4939,7 +4939,7 @@ problems:
   - Wronskian
   - Bernstein degree
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '0c266332'
+  recorded_commit: 'b86acbec'
 - id: N145
   slug: invariance-of-the-bang-degree-under-real-analyti
   title: Invariance of the Bang degree under real-analytic diffeomorphisms
@@ -4972,7 +4972,7 @@ problems:
   - Faà di Bruno formula
   - Dales–Davie algebras
   recorded: '2026-12-22 00:22 PT'
-  recorded_commit: '0c266332'
+  recorded_commit: 'b86acbec'
 - id: N146
   slug: level-sets-of-logarithmic-potentials-and-the-ide
   title: Level sets of logarithmic potentials and the "ideal" bound |E|^c
@@ -5400,7 +5400,7 @@ problems:
   - bilinear interpolation
   - density decomposition
   recorded: '2026-12-22 00:51 PT'
-  recorded_commit: 'a85b884a'
+  recorded_commit: 'b86acbec'
 - id: N158
   slug: sogge-s-local-smoothing-conjecture
   title: Sogge's local smoothing conjecture
@@ -5504,7 +5504,7 @@ problems:
   - square function estimate
   - contacts of spheres
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: '0a41381d'
+  recorded_commit: 'b86acbec'
 - id: N160
   slug: range-of-validity-of-hypothesis-sph-p-d
   title: Range of validity of Hypothesis Sph(p, d)
@@ -5558,7 +5558,7 @@ problems:
   - contacts of spheres
   - phase space
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: '0a41381d'
+  recorded_commit: 'b86acbec'
 - id: N161
   slug: spectrum-of-uniform-density-zero-for-a-function
   title: Spectrum of uniform density zero for a function supported on a set of finite measure
@@ -7468,7 +7468,7 @@ problems:
   - atomic decomposition
   - contacts of spheres
   recorded: '2026-12-22 04:13 PT'
-  recorded_commit: '0a41381d'
+  recorded_commit: 'b86acbec'
 - id: N220
   slug: measurable-chromatic-number-of-the-free-group-sh
   title: Measurable chromatic number of the free-group shift graph

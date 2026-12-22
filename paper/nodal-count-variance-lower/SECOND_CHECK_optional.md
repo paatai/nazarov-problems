@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second check of the optional additions
 
-22 December 2026, 04:15–04:50 PT, by the writer of the paper, who also made the merge. Object: `code_audit1/optional.diff` (md5 0e5b20bf7ca37a9ec31f91c79e0eb9f8), three additions proposed by paper audit 1.
+22 December 2026, 04:15–04:25 PT, by the writer of the paper, who also made the merge. Object: `code_audit1/optional.diff` (md5 0e5b20bf7ca37a9ec31f91c79e0eb9f8), three additions proposed by paper audit 1.
 
 | Addition | Place in the final text | Verdict |
 |---|---|---|

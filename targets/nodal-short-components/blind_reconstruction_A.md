@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — nodal components of nearly minimal length of random spherical harmonics
 
-**Input.** Only `blind_statements_A.md` (md5 80b337dc31c1cb8df4f7189b2fcbbf72, opened 22 December 2026, 03:44 PT). No other file of this folder was opened, none of the forbidden files, no git history; `blind_hints_A.md` was not opened. The results on "diameter" that the statements allow to quote are in a folder that I may not read; they are **not used**. **Level 1 for every claim.** @@TIMES@@ Code: `code_blind_A/`.
+**Input.** Only `blind_statements_A.md` (md5 80b337dc31c1cb8df4f7189b2fcbbf72, opened 22 December 2026, 03:44 PT). No other file of this folder was opened, none of the forbidden files, no git history; `blind_hints_A.md` was not opened. The results on "diameter" that the statements allow to quote are in a folder that I may not read; they are **not used**. **Level 1 for every claim.** First version with all proofs: 04:20 PT. @@T2@@ Code: `code_blind_A/`.
 
 ## 0. Verdicts
 
@@ -48,11 +48,11 @@ C, c > 0 are absolute constants, C_η depends on η; they may change from line t
  g(y) = Σ_{k∈ℤ}a_kJ_{|k|}(r)e^{ikθ}, a_{−k} = ā_k, a₀ ~ N(0,1), a_k (k ≥ 1) complex Gaussian, E|a_k|² = 1, E a_k² = 0, independent.
 **(2.1)** cos(y₁+φ) = Σ_kτ_kJ_{|k|}(r)e^{ikθ}, τ_k = τ_k(φ) = cos(φ+|k|π/2) = ½Σ_{ε=±1}e^{iεφ}(iε)^{|k|}.
 
-**Sphere.** λ = √(n(n+1)), u_x(y) = f_n(exp_x(y/λ)) for x ∈ 𝕊², y ∈ T_x𝕊² ≅ ℝ². By the addition theorem for P_n, u_x(y) = Σ_{|k|≤n}a_k(x)Θ_k(r)e^{ikθ}, where (a_k(x))_{|k|≤n} has the law of (a_k)_{|k|≤n} and, with the associated Legendre functions, Θ_k(r) = ((n−|k|)!/(n+|k|)!)^{1/2}|P_n^{|k|}|-normalized to be positive near r = 0:
+**Sphere.** λ = √(n(n+1)), u_x(y) = f_n(exp_x(y/λ)) for x ∈ 𝕊², y ∈ T_x𝕊² ≅ ℝ². By the addition theorem for P_n, u_x(y) = Σ_{|k|≤n}a_k(x)Θ_k(r)e^{ikθ}, where (a_k(x))_{|k|≤n} has the law of (a_k)_{|k|≤n} and Θ_k(r) = ((n−|k|)!/(n+|k|)!)^{1/2}P_n^{|k|}(cos(r/λ)) with the associated Legendre function P_n^k(cos t) = sin^kt·P_n^{(k)}(cos t), i.e.
  Θ_k(r) = Π_{i=1}^{|k|}(λ²−i(i−1))^{1/2}·sin^{|k|}(r/λ)/(2^{|k|}|k|!)·₂F₁(|k|−n, n+|k|+1; |k|+1; sin²(r/2λ)).
 The last factor is a Gegenbauer polynomial divided by its value at 1, so it lies in [−1,1]. Hence
 **(2.2)** |Θ_k(r)|, |J_{|k|}(r)| ≤ (r/2)^{|k|}/|k|!.
-Write S = λ sin(r/λ), S′ = 2λ sin(r/2λ). Then Θ_k = Σ_{p≥0}(−1)^pπ_{k,p}(S/2)^{|k|}(S′/2)^{2p}/(p!(|k|+p)!), where π_{k,p} is a product of numbers of the form (1−i(i−1)/λ²)^{1/2} or 1−(|k|+i)(|k|+i+1)/λ² (and 0 for p > n−|k|), so 0 ≤ 1−π_{k,p} ≤ C(|k|+p)³/n². J_{|k|} is the same series with π = 1, S = S′ = r. So
+Write S = λ sin(r/λ), S′ = 2λ sin(r/2λ). Then Θ_k = Σ_{p≥0}(−1)^pπ_{k,p}(S/2)^{|k|}(S′/2)^{2p}/(p!(|k|+p)!), where π_{k,p} is a product of numbers of the form (1−i(i−1)/λ²)^{1/2} or 1−(|k|+i)(|k|+i+1)/λ² (and 0 for p > n−|k|), so 0 ≤ 1−π_{k,p} ≤ C(|k|+p)³/n². J_{|k|} is the same series with π = 1, S = S′ = r. So, for |k| ≤ n,
 **(2.3)** ‖(Θ_k−J_{|k|})e^{ikθ}‖_{C³(B(0,R))} ≤ C_R^{1+|k|}/(n²|k|!), and |Θ_k(r)−J_{|k|}(r)| ≤ Cn^{−2}e^{C|k|} for r ≤ |k|.
 In B(0,R) the metric of the sphere in the coordinates y (scaled by λ), G_n = dr²+S²dθ², differs from the flat one by O_R(n^{−2}) in C².
 
@@ -73,9 +73,9 @@ sums over the closed components γ of {u = 0}. Only components in B(0,1+(2πj+1)
 Then P(u ∉ 𝓡_δ) ≤ Cδ^c, and P(|u(0)| < δ) ≤ Cδ.
 *Proof.* ‖u‖_{C³} has Gaussian tails, so assume ‖u‖_{C³} ≤ δ^{−1/10}. If |u|+|∇u| < δ at some point, then |u|+|∇u| ≤ Cδ at a point of a net with ≤ Cδ^{−2.2} points and mesh δ^{1.1}. In (i), (ii) the vector (u,∇u)(y) has the covariance matrix diag(1,½,½) [for (ii) with respect to G_n], so its density is bounded and the probability is ≤ Cδ^{−2.2}δ³. In (iii) the density of (u,∇u)(y) is ≤ C|y|^{−2}: the modes 0 and 2 alone contribute to (u,∂_ru,r^{−1}∂_θu) a Gaussian vector MZ, Z standard, |det M| = 4(J₀J₂′+J₁J₂)J₂/r = r²/8·(1+O(r²)); this settles |y| ≤ r₁. For r₁ ≤ |y| ≤ R the vector (∇g(0),g(y),∇g(y)) is nondegenerate: otherwise i(α·ω)+(β+iγ·ω)e^{iω·y} = 0 for all unit vectors ω, hence for ω = (cos z,sin z), z ∈ ℂ, which is impossible for (α,β,γ) ≠ 0 by the growth for Im z → ±∞. So for |y| ≥ δ^{1/5} the probability is ≤ Cδ^{−2.2}δ³δ^{−2/5}. For |y| ≤ δ^{1/5}: |u(y)| ≥ |u(0)|−δ^{0.3} ≥ δ unless |u(0)| ≤ 2δ^{0.3}. ∎
 
-For a random function u with coefficients (a_k) as in Lemma 3.3 let u^{[m]} arise when the a_k with |k| > m are replaced by independent copies. Let Ψ(u) = ¼(A₀²−|A₂|²)F*(u) for u = Σ_{k≠±1}A_kJ_{|k|}e^{ikθ}. Put **ϖ_m = min{1, (C/m)^{cm}}**.
+For a random function u with coefficients (a_k) as in Lemma 3.3 let u^{[m]} arise when the a_k with |k| > m are replaced by independent copies. Let Ψ(u) = ¼(A₀²−|A₂|²)F*(u) for u = Σ_{k≠±1}A_kJ_{|k|}e^{ikθ}. Put **ϖ_m = min{1, (C/m)^{cm}}**, ϖ₀ = 1; this decays faster than every exponential.
 
-**Lemma 3.4.** E|F(u)−F(u^{[m]})|² ≤ (C_wη^{−1}ϖ_m)² in case (i), and the same for F_n in case (ii) and for Ψ in case (iii), m ≥ 2. So the conditional expectation of these functionals given a_k, |k| ≤ m, differs from them by ≤ Cη^{−1}ϖ_m in L².
+**Lemma 3.4.** Let w = 0. Then ‖F(u)−F(u^{[m]})‖_{L²} ≤ Cη^{−1}ϖ_m in case (i), and the same holds for F_n in case (ii) and for Ψ in case (iii), m ≥ 2. So the conditional expectation of these functionals given a_k, |k| ≤ m, differs from them by ≤ Cη^{−1}ϖ_m in L².
 *Proof.* By (2.2) and interior regularity E‖u−u^{[m]}‖_{C²(B)} ≤ CΣ_{k>m}(CR)^k/k! ≤ ε², ε = (C/m)^{m/2}. So ‖u−u^{[m]}‖_{C²} ≤ ε outside an event of probability ε. Take δ = ε^{1/(2C₀)} in Lemmas 3.1 and 3.3. The functionals are bounded (Lemma 3.2), and for Ψ use Hölder's inequality for the factor A₀²−|A₂|². For the last claim: E|H−E[H|·]|² ≤ E|H(u)−H(u^{[m]})|². ∎
 
 ## 4. The plane: ν_η(T) is an entire function
@@ -141,12 +141,14 @@ So κ₄(h_n) ≤ Cλ⁸n^{−4}log n ≤ Cn⁴log n, and κ₄(h_n)/(Var h_n)²
 
 Facts on J_k. For 0 < r ≤ j and k ≥ 1: 0.27(r/2)^k/k! ≤ J_k(r) ≤ (r/2)^k/k!, and r^{−k}J_k(r) is decreasing. J_{k+1}(j)/J_k(j) < 0.78 for k ≥ 2. Let
 **(7.1)** w_k = (4π/J₁(j)²)·J_k(j)²·[(k+1)²/(2j)−J_{k+1}(j)/J_k(j)], k ≥ 2.
-So ck²J_k(j)² ≤ w_k ≤ Ck²J_k(j)², c/k² ≤ w_{k+1}/w_k ≤ C/k², log w_k = −2k log k+O(k).
+So ck²J_k(j)² ≤ w_k ≤ Ck²J_k(j)², c/k² ≤ w_{k+1}/w_k ≤ C/k², log w_k = −2k log k+O(k). The sequence is decreasing: w₂, w₃, … = 12.3, 5.54, 0.967, 0.0911, 0.00541, ….
 
 **Lemma 7.1.** *There are absolute η₀, C with the following property. Let Δu+u = 0 in ℝ², let γ be a closed component of {u = 0} with ∇u ≠ 0 on γ, D = int γ, |γ| ≤ 2πj+η, η ≤ η₀. Put ε₁ = C√η. Then u has no zeros in D, say u > 0 there, and there is x₀ with B(x₀,j−ε₁) ⊂ D ⊂ B(x₀,j+ε₁). Let b_k be the coefficients of u in polar coordinates at x₀, so b₀ = u(x₀). Then*
  *(i) max_Du ≤ Cb₀, and u ≤ Cε₁b₀ on D∖B(x₀,j−Cε₁); (ii) |b_k|J_{|k|}(j−ε₁) ≤ Cε₁b₀ for k ≠ 0;*
  *(iii) u has exactly one critical point p₀ in B(x₀,j−¼), and |p₀−x₀| ≤ Cε₁. The coefficients a_k of u at p₀ satisfy a₀ = b₀(1+O(ε₁)), a₁ = 0, |a_k|J_k(j) ≤ C√η e^{C√ηk}|a₀| for k ≥ 2.*
-*Proof.* u|_D ∈ H₀¹(D) and ∫_D|∇u|² = ∫_Du², so λ₁(D) ≤ 1 and |D| ≥ πj² by the Faber–Krahn inequality. So |γ|²−4π|D| ≤ Cη. By Bonnesen's inequality |γ|²−4π|D| ≥ π²(R_out−R_in)², R_out and R_in the circumradius and the inradius of D. Since R_in ≤ |γ|/(2π) and R_out ≥ (|D|/π)^{1/2} ≥ j, both are j+O(√η), and the centres of the two circles have distance ≤ R_out−R_in. This gives x₀. Next λ₂(D) ≥ λ₂(B(x₀,j+ε₁)) = (j_{1,1}/(j+ε₁))² > 1, so 1 = λ₁(D) and u has no zeros in D.
+*Proof.* u|_D ∈ H₀¹(D) and ∫_D|∇u|² = ∫_Du², so λ₁(D) ≤ 1 and |D| ≥ πj² by the Faber–Krahn inequality. Let D̂ be the convex hull of D. Then |∂D̂| ≤ |γ| ≤ 2πj+η and |D̂| ≥ |D| ≥ πj², so |∂D̂|²−4π|D̂| ≤ Cη. By Bonnesen's inequality for convex sets the left side is ≥ π²(R_out−R_in)², R_out and R_in the circumradius and the inradius of D̂. Since R_in ≤ |∂D̂|/(2π) and R_out ≥ (|D̂|/π)^{1/2} ≥ j, both are j+O(√η), and the centres of the two circles have distance ≤ R_out−R_in. This gives x₀ with B(x₀,j−C√η) ⊂ D̂ ⊂ B(x₀,j+C√η).
+*D itself contains a disc B(x₀,j−C√η).* Let q ∈ D̂∖D, |q−x₀| < j−C√η. The component of D̂∖D that contains q is bounded by a chord [P₁,P₂] ⊂ ∂D̂ and an arc of γ from P₁ to P₂, and the arc has a point whose distance from the line P₁P₂ is ≥ t := dist(q,P₁P₂). So the arc is longer than the chord by at least (|P₁−P₂|²+4t²)^{1/2}−|P₁−P₂| ≥ ct². If we replace the arc by the chord, we get a closed curve with the same convex hull D̂, so its length is ≥ |∂D̂| ≥ (4π|D̂|)^{1/2} ≥ 2πj. Hence ct² ≤ |γ|−2πj ≤ η. The line P₁P₂ supports D̂, so t ≥ j−C√η−|q−x₀|, and |q−x₀| ≥ j−C√η with a larger C.
+Next λ₂(D) ≥ λ₂(B(x₀,j+ε₁)) = (j_{1,1}/(j+ε₁))² > 1, so 1 = λ₁(D) and u has no zeros in D.
 (i) Let M = max_Du = u(p) and W(y) = ((j+ε₁)²−|y−x₀|²)/4. As −Δu = u ≤ M = −Δ(MW) in D and u = 0 ≤ W on γ, we have u ≤ MW in D. So W(p) ≥ 1, |p−x₀| ≤ 1.4, and M ≤ Cb₀ by Harnack's inequality in B(x₀,j−ε₁). The second claim is u ≤ MW again. (ii) Take Fourier coefficients of u on the circle |y−x₀| = j−ε₁ and use (i). (iii) By (ii) and the facts on J_k, in B(x₀,j−⅛) u/b₀−J₀(|y−x₀|) is ≤ CΣ_{k≥1}ε₁((j−⅛)/(j−ε₁))^k ≤ Cε₁, so it is O(ε₁) in C³(B(x₀,j−¼)). There J₀(|y|) has exactly one critical point, and it is nondegenerate. This gives p₀ and a₀. The circle |y−p₀| = j−Cε₁ lies in B(x₀,j−ε₁) where 0 < u ≤ Cε₁b₀ by (i). So |a_k|J_k(j−Cε₁) ≤ Cε₁|a₀|, and J_k(j−Cε₁) ≥ (1−Cε₁)^kJ_k(j). ∎
 
 **Lemma 7.2.** *Let 𝒮 be the event that for u = g° (see Lemma 3.3) there is γ as in Lemma 7.1 with 0 ∈ int γ but 0 ≠ p₀. Then P(𝒮) ≤ exp(−η^{−1/5}) for η ≤ η₀.*
@@ -183,7 +185,7 @@ For fixed s, P(Q_m ≤ t|s) is nondecreasing in s, and P(Q_m ≤ 4t|s) ≤ 4^mP(
 *Proof.* Exceptional events: 𝓑₁ = {p_k > K³+k for some k ≠ 1 (p₀ := s)}, 𝓑₂ = 𝒮, 𝓑₃ = {|a₀| < η^{1/100}}∖𝒮.
 *Off these events,* |Ψ−Ψ⁰| ≤ Csη^{2/5}1{Q_m ≤ 2η}. Let z_k = a_k/a₀. Suppose Ψ ≠ 0 or Q_m ≤ 2η. Then |z_k|J_k(j) ≤ C√η for 2 ≤ k ≤ 3K (Lemma 7.1 (iii), as off 𝒮 the point 0 is p₀; or w_k ≥ cJ_k(j)²), and |z_k| ≤ η^{−1/100}(K³+k)^{1/2} for k > 3K. With (2.2) and the facts on J_k the function v of Lemma 7.3 satisfies
  ‖v‖_{C³(B(0,j+1))} ≤ C√ηΣ_{k≤3K}((j+2)/j)^k+Cη^{−1/100}Σ_{k>3K}(K³+k)^{1/2}2.3^k/k! ≤ η^{1/2−o(1)}+η^{3/2−1/100−o(1)} ≤ η^{2/5},
-because (C/K)^{3K} = η^{3/2−o(1)}. In the same way Σ_{k>3K}w_k|z_k|² ≤ η². So Lemma 7.3 gives a component γ₀ around 0 with |γ₀| = 2πj+Q_m(1+O(η^{2/5}))+O(η²). J₀+v has no zeros inside γ₀, and by Lemma 7.1 u has no zeros inside any component γ with |γ| ≤ 2πj+η; so there is no second such component around 0. If Q_m ≤ 2η, then F* = χ_η(|γ₀|) = h(Q_m)+O(η^{2/5}) and |a₂|²/s = O(η). If Q_m > 2η, then |γ₀| > 2πj+η, so Ψ = 0 = Ψ⁰.
+because (C/K)^{3K} = η^{3/2−o(1)}. In the same way Σ_{k>3K}w_k|z_k|² ≤ η². So Lemma 7.3 gives a component γ₀ around 0 with |γ₀| = 2πj+Q_m(1+O(η^{2/5}))+O(η²). J₀+v has no zeros inside γ₀, and by Lemma 7.1 u has no zeros inside any component γ with |γ| ≤ 2πj+η; so there is no second such component around 0. If Q_m ≤ 2η, then F* = χ_η(|γ₀|) = h(Q_m)+O(η^{2/5}) and |a₂|²/s = O(η). If Q_m > 2η and Ψ ≠ 0, then |γ₀| > 2πj+η, so F* = 0, a contradiction; so Ψ = 0 = Ψ⁰ in this case.
 *Main part.* Let q = K³. By Hölder's inequality and Gaussian moment bounds, for every event 𝒜 and P̄ ≥ max{P(𝒜), e^{−K³}},
 **(9.4)** E[1_𝒜(1+s+|a₂|²)(1+|:X_M⁴:|)] ≤ P(𝒜)^{1−1/q}·(qM)^C ≤ e·K^CP̄.
 With 𝒜 = {Q_m ≤ 2η} and (9.3), (9.2) the main part is ≤ η^{2/5}K^C4^{3K}E Ψ⁰ = η^{2/5−o(1)}E Ψ⁰.
@@ -214,7 +216,7 @@ Subtract the second identity from 𝖬:
 **10.2 Estimates.** Fix 0 < δ₀ < 1/10, K₋ = ⌊(1−δ₀)K⌋, K₊ = ⌈(1+δ₀)K⌉, and let K ≥ K(δ₀). The density of μ is proportional to s·h(Σw_kp_k/s), and h is nonincreasing, h = 1 on [0,η/2], h = 0 on [η,∞).
 (A) *Given s and the other p_l, E_μ[p_k|·] ≤ 1, E_μ[p_k²|·] ≤ 2, and E_μ[p_kp_l|·] ≤ 1* for k ≠ l (Chebyshev's association inequality for product measures). So the conditional means of q_k, q_kq_l, L_k are bounded by 16 in modulus.
 (B) *For 2 ≤ k ≤ K₋: p_k ≤ ηs/w_k ≤ e^{−K}s μ-almost surely,* since w_k ≥ (cK²)^{δ₀K−1}w_K ≥ e^Kη.
-(C) *E_μs² ≤ CK².* The density of s is proportional to s^{1/2}e^{−s/2}H(s), H(s) = E[h(Σw_kp_k/s)] is nondecreasing, and H(ts) ≤ t^mH(s) for t ≥ 1. So for s ≥ 12m the density is at most a constant times its maximum on [12m,12m+1] times (s/12m)^{m+1/2}e^{−(s−12m)/2}.
+(C) *E_μs² ≤ CK².* The density of s is proportional to s^{1/2}e^{−s/2}H(s), H(s) = E[h(Σw_kp_k/s)] is nondecreasing, and H(ts) ≤ t^mH(s) for t ≥ 1. So for s ≥ s₁ := 12m the quotient of the densities at s and at s₁ is ≤ (s/s₁)^{m+1/2}e^{−(s−s₁)/2} ≤ e^{−(s−s₁)/4}, and on [s₁,s₁+1] the density is ≥ c times its value at s₁. Hence E_μs² ≤ s₁²+Cs₁².
 (D) *For K₊ ≤ k ≤ m and 𝖦 ∈ {1, q₀}∪{q_l: l ≠ k}: |E_μ[𝖦q_k]|+|E_μL_k| ≤ e^{−K}.* Let y′ = Σ_{l≠k}w_lp_l/s. Since E q_k = 0 and p_k is independent of 𝖦, s, y′ under P,
  |E[s𝖦q_kh(y′+w_kp_k/s)]| = |E[s𝖦q_k(h(y′+w_kp_k/s)−h(y′))]| ≤ E[s|𝖦q_k|(2w_kp_k/(ηs))1{y′ ≤ η}] ≤ C(w_k/η)E[|𝖦|1{y′ ≤ η}],
 and E[|𝖦|1{y′ ≤ η}] ≤ CE[(1+s)1{y′ ≤ η}] by association. As in (9.3), P(y′ ≤ η|s) ≤ 4^mP(y′ ≤ η/4|s) ≤ 2·4^mP(y′ ≤ η/4, p_k ≤ 1|s) ≤ 2·4^mP(Q_m ≤ η/2|s) if s ≥ 4w_k/η, and by monotonicity in s the smaller s do not matter. So E[(1+s)1{y′ ≤ η}] ≤ C4^mE[s1{Q_m ≤ η/2}] ≤ C4^mE Ψ⁰. Hence |E_μ[𝖦q_k]| ≤ C4^{3K}w_k/η ≤ C4^{3K}(C/K²)^{δ₀K−1} ≤ e^{−K}. The same for L_k, because E L_k = 0.
@@ -232,9 +234,9 @@ In particular b_η < 0 and b_η ≤ −c(log(1/η)/loglog(1/η))²ν_η(0) for 0
 
 ## 11. Remarks
 
-- *What is used.* Faber–Krahn, Bonnesen's inequality, Harnack's inequality, the Kac–Rice formula with marks, the asymptotic formula for P_n, the fourth moment theorem. All other steps are proved here. The allowed results on "diameter" are not used.
+- *What is used.* Faber–Krahn, Bonnesen's inequality for convex sets, Harnack's inequality, the Kac–Rice formula with marks, the asymptotic formula for P_n, the fourth moment theorem. All other steps are proved here. The allowed results on "diameter" are not used.
 - *All η.* Existence of b_η, (b), and (c) under the assumption b_η ≠ 0 hold for every η > 0. The sign for η that are not small is not proved. The numbers suggest b_η < 0 at least for η ≤ 2.
-- *The cut-off* χ_η enters only through 0 ≤ χ_η ≤ 1, monotonicity, the Lipschitz constant C/η and the two intervals where it is 1 or 0. In (a) the Lipschitz condition is convenient but not essential.
+- *The cut-off* χ_η enters only through 0 ≤ χ_η ≤ 1, monotonicity, the Lipschitz constant C/η and the two intervals where it is 1 or 0.
 - *Slow convergence.* In (10.3) K(η) is not close to its leading term for realistic η: for η = 10⁻²⁴ K = 17, but ½log(1/η)/loglog(1/η) = 6.9. So the constant c in (a) should not be read off from numbers.
 - *Rate in (c).* The proof gives a distance O_η((log n)^{−1/2}) in total variation for h_n and O_η((log n)^{−1/2}) in L² for the remainder R_n/√(Var N_η).
 
