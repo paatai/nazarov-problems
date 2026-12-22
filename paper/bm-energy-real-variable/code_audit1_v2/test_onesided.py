@@ -6,11 +6,12 @@ So hu has jumps pi m_j, and (hu)' >= -eta with eta = sum m_j/b_j.
 f is computed from the formula (3.1); hs by exact integration of the piecewise linear
 interpolant of s between the jumps.  Checked: the Fourier transform of f vanishes
 outside [0, sigma]; the ratio |f| (1+|x|)^M exp(P_e*u) stays bounded; the ratio
-|f| exp(v) (bounded in [MNH]) is large near the jumps.
+|f| exp(v) can be large near a jump: for m = 2.7 the function f has a double
+zero at a, while exp(-u) vanishes there of order 2.7.
 """
 import numpy as np
 SIG = 1.0; M = 1; K = M + 6
-def run(ms, bs, As, T=4000.0, X=60.0, dx=0.1, sub=12):
+def run(ms, bs, As, T=4000.0, X=60.0, dx=0.1, fine=400):
     ms, bs, As = map(np.array, (ms, bs, As)); eta = (ms/bs).sum(); R = max(1.0, K/(np.pi*SIG - eta)*1.0001)
     assert eta < np.pi*SIG
     smooth = lambda x: np.pi*SIG*x - (ms[:, None]*np.arctan((x[None] - As[:, None])/bs[:, None])).sum(0) - K*np.arctan(x/R)
@@ -32,9 +33,13 @@ def run(ms, bs, As, T=4000.0, X=60.0, dx=0.1, sub=12):
             mid = g(np.array([(y0 + y1)/2]))[0]; n = np.floor(mid/np.pi)
             pieces.append((y0, y1, n, cum[p]))
     y0 = np.array([q[0] for q in pieces]); y1 = np.array([q[1] for q in pieces]); n = np.array([q[2] for q in pieces]); cu = np.array([q[3] for q in pieces])
-    th = np.linspace(0, 1, sub + 1); nod = y0[:, None] + (y1 - y0)[:, None]*th[None]
-    s = smooth(nod.ravel()).reshape(nod.shape) + cu[:, None] - np.pi*n[:, None] - np.pi/2
-    a, b, sa, sb = nod[:, :-1].ravel(), nod[:, 1:].ravel(), s[:, :-1].ravel(), s[:, 1:].ravel()
+    parts = []
+    near = np.abs((y0 + y1)/2) < 40                 # A is curved near the origin: finer mesh there
+    for sel, q in ((near, fine), (~near, 12)):
+        th = np.linspace(0, 1, q + 1); nod = y0[sel][:, None] + (y1 - y0)[sel][:, None]*th[None]
+        s = smooth(nod.ravel()).reshape(nod.shape) + cu[sel][:, None] - np.pi*n[sel][:, None] - np.pi/2
+        parts.append((nod[:, :-1].ravel(), nod[:, 1:].ravel(), s[:, :-1].ravel(), s[:, 1:].ravel()))
+    a, b, sa, sb = (np.concatenate(z) for z in zip(*parts))
     x = np.arange(-X, X, dx) + 0.0371
     hs = np.empty(len(x)); be = (sb - sa)/(b - a)
     for i, xx in enumerate(x):
@@ -46,14 +51,14 @@ def run(ms, bs, As, T=4000.0, X=60.0, dx=0.1, sub=12):
     Fq = np.arange(-4.5, 5.5, .05); H = np.array([(f*np.exp(-2j*np.pi*q*x)).sum()*dx for q in Fq])
     ins = (Fq > -.026) & (Fq < SIG + .026); leak = np.abs(H[~ins]).max()/np.abs(H).max()
     neg = -hs.min()
-    line = f"m={list(ms)} b={list(bs)} eta={eta:.2f} jumps of hu={[round(np.pi*q,1) for q in ms]} | leak outside [0,1]: {leak:.1e}"
+    line = f"m={[float(q) for q in ms]} b={[float(q) for q in bs]} eta={eta:.2f} jumps of hu={[round(float(np.pi*q),1) for q in ms]} mesh={fine} | leak outside [0,1]: {leak:.1e}"
     for e in (1.0, .25, .05): line += f" | e={e}: max |f|(1+|x|)^M e^(P_e*u) = {np.max(np.abs(f)*(1 + np.abs(x))**M*np.exp(L(e))):.2e}"
-    line += f" | max |f|e^v = {np.exp(neg):.2e}, inside |x|<=20 without the log term"
+    line += f" | grid maximum of |f|e^v = {np.exp(neg):.2e}"
     # (b) for p = 1.5, theta = .6 (p theta = .9)
     p, t = 1.5, .6; line += f" | (b) p=1.5, theta=.6: {np.sum(np.abs(f)**p*np.exp(p*t*L(0))*(1 + np.abs(x))**M)*dx:.2e}"
     print(line, flush=True)
 if __name__ == '__main__':
-    run([0.0], [1.0], [0.3])
+    for fine in (12, 50, 400): run([0.0], [1.0], [0.3], fine=fine)      # the leak is the interpolation error of s
     run([2.7], [6.0], [0.31])
     run([5.5], [6.0], [2.2])
     run([1.5, 4.2, 0.7], [8.0, 7.0, 3.0], [-7.7, 1.13, 9.4])

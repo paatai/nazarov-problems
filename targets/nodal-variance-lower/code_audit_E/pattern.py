@@ -85,7 +85,7 @@ for eta, c3 in ((0.1, 0.05), (0.3 / supw, 0.15 / supw), (0.1 / supw, 0.05 / supw
     u = add(w0, w, eta)
     P, f, det = crit(u, 9.0)
     small = np.abs(f) <= c3
-    cor = [i for i in range(len(P)) if 1e-3 < np.min(np.hypot(*(L - P[i]).T)) < 0.5]
+    cor = [i for i in range(len(P)) if np.min(np.hypot(*(L - P[i]).T)) < 0.5]
     fu, gu = u.ev(GG, 1); r = np.hypot(*GG.T); m = (np.abs(fu) + np.hypot(*gu.T))[(r >= .3) & (r <= 9)].min()
     st, pts, ming = trace(u, np.zeros(2), 0.0, 0.06 * np.array([1, 1.0]) / np.sqrt(2))
     back = pts[-1] / np.hypot(*pts[-1])

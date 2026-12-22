@@ -13,3 +13,7 @@ d=3 amp=1 c=2e-06: z0=0.699885 t0=0.836591; max|psi|=5.33e-05, max|psi'|=1.47e-0
                0.30  3.116923587917  +0.0e+00  +0.0e+00  +0.0e+00  +0.0e+00      +0.0e+00
                0.72  3.127432153411  +2.5e-12  -5.6e-11  -1.1e-10  -1.5e-10      +0.0e+00
                0.80  3.128281424130  +1.2e-12  -2.4e-11  -4.6e-11  -1.5e-09      +0.0e+00
+               0.90  3.129102414428  +5.1e-13  -7.7e-12  -1.5e-11  -4.6e-10      +0.0e+00
+d=5 amp=1 c=1e-06: z0=0.849926 t0=0.921914; max|psi|=1.38e-04, max|psi'|=7.92e-02, max|psi-first order|=1.3e-04; smallest radius of curvature K1 0.514 K2 0.514
+   residual max|J2-J1|/(1-z) along the Newton iteration: 8.6e-12 1.7e-11 7.7e-12 8.6e-12
+   other grid, max|J-J1|: K2 5.5e-14, first order 2.2e-14, -psi 6.7e-14, other flat function 2.3e-11

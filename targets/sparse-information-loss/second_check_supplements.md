@@ -2,21 +2,21 @@ Curated by Paata Ivanisvili
 
 # Second check of Supplements A and B of `audit_hostile_A.md` (N028, `sparse-information-loss`)
 
-* Checked file: `audit_hostile_A.md`, md5 `88b5f78341da7899306b22d02a92228d`, Sections 4 and 5. The references in Section 4 to Steps 1–4, (5.1), (5.4), (5.6) and Lemmas 2–4, 6 are to `constructor_A.md`, md5 of the version read: MD5CONSTR.
-* Tuesday, December 22, 2026, 02:12–FINALTIME PT. I read these two files only after my blind reconstruction was final.
+* Checked file: `audit_hostile_A.md`, md5 `88b5f78341da7899306b22d02a92228d`, Sections 4 and 5. The references in Section 4 to Steps 1–4, (5.1), (5.4), (5.6) and Lemmas 2–4, 6 are to `constructor_A.md`, md5 of the version read: `ea8ec15795b608a01266e93ad3c1cf7a`.
+* Tuesday, December 22, 2026, 02:12–02:33 PT. I read these two files only after my blind reconstruction was final.
 * Notation: H f(x) = p.v.∫f(y)(x−y)^{-1}dy (no factor 1/π); σ = w^{-1} in one-weight statements; [σ]_{A_∞} = sup_Iσ(I)^{-1}∫_IM(σ1_I)dx (Fujii–Wilson constant).
 
 ## 1. Result
 
 | Statement | Verdict | Weak points found |
 |---|---|---|
-| Supplement A (claim, construction, both bounds) | **VALID** | none; the constant C in "mω(C2^{-r}) ≤ 1" must be at least 8 (it is C = C(n) in the claim, so this is only a remark) |
+| Supplement A (claim, construction, both bounds) | **VALID** | none (C in "mω(C2^{-r}) ≤ 1" is a fixed number; the proof needs C ≥ 4) |
 | Consequence: loss ≥ c2^{δr} for the modulus δt^δ, upper bound C/ω(2^{-C(Λ)r}) | **VALID** | none |
 | Supplement B (all five estimates) | **VALID** | one trivial omission in (B3), see 3.4 |
 | Consequence: ‖𝒜_𝒮‖ ≥ c[w]_{A₂}^{1/6}‖H‖; Theorem 5 fails for H alone; the square in Nieraeth's Theorem A cannot be replaced by a power below 4/3 | **VALID**, but **not sharp** | Section 5 gives the exact exponent |
 
 **Addition of mine (Section 5; needs a check by somebody else).** The question of Supplement B has an exact answer: for every w ∈ A₂(ℝ) and every Λ-Carleson family 𝒮
-‖𝒜_𝒮‖_{L²(w)} ≤ CΛ‖H‖^{3/2}_{L²(w)} ≤ …, and ‖𝒜_𝒮‖_{L²(w)} ≤ CΛ[w]_{A₂}^{1/4}‖H‖_{L²(w)},
+‖𝒜_𝒮‖_{L²(w)} ≤ CΛ‖H‖^{3/2}_{L²(w)} and ‖𝒜_𝒮‖_{L²(w)} ≤ CΛ[w]_{A₂}^{1/4}‖H‖_{L²(w)},
 and both exponents, 3/2 and 1/4, are attained by the construction of Supplement B with N, N² in place of N², N³. So the "1/4" that the auditor saw in the numbers is correct and cannot be improved.
 
 ## 2. Supplement A, step by step
@@ -31,7 +31,7 @@ and both exponents, 3/2 and 1/4, are attained by the construction of Supplement 
 
 **Upper bound, ancestors.** (\*) follows from (a) for G′, the triangle inequality and (b) for G. *Near cells:* ℓ_{G′} ≤ 4ℓ_G+2^{2−r}|x−y| with some y ∈ G′, |x−y| < ℓ_{G′}, gives ℓ_{G′} ≤ (16/3)ℓ_G; with G and G′ exchanged, ℓ_G ≤ 4ℓ_{G′}+¼ℓ_{G′}. So there are at most C_n near cells of comparable size, and |x−y| ≥ ℓ_G/4. *Other cells:* |y−c_{G′}| ≤ ½|x−y|, so the smoothness condition may be used, with ω(ℓ_{G′}/(2|x−y|)) ≤ ω(min(½,4ℓ_G/|x−y|))+ω(4·2^{-r}), the second term only for |x−y| ≥ 2^rℓ_G. The first term gives C_ninf_GMF_R by the Dini condition. In the second one the range is 2^rℓ_G ≤ |x−y| ≤ ℓ_R, and 2^rℓ_G ≥ 2^{1−m}ℓ_R; so there are at most m+1 dyadic shells, each contributes at most C_nω(4·2^{-r})inf_GMF_R, and mω(C2^{-r}) ≤ 1 is used for the second time. *Core of R and h = F̃_R1_{R∖G}:* both vanish on G, Lemma 3 applies. So (5.4) holds with the stated δ_G, and Σδ_G²|G| ≤ C_na^i∫_R|f|²dσ, since ‖F_R‖²_2 ≤ Σ(σ(G)/|G|)∫_G|f|²dσ and σ = a^i on the core. (5.6) needs only Σ_{P∈𝒫_j,P⊂G}|P| ≤ a^{i−j}|G|, which is true because every step multiplies the measure by at most 1/a. The factor |E_P|/|P| ≤ 1/K compensates the sum over i < K. Correct.
 
-**A second derivation.** With the method of my report (comparison with averages generation by generation, not along the ancestors) one gets the same result. One needs in addition that θ(x,y) = ω(C2^{-r}ℓ(y)/|x−y|)|x−y|^{-n}1_{|x−y|≥ℓ(y)}, y ∈ ⋃𝒫_j, with ℓ(y) the side of the cube of 𝒫_j that contains y, is the kernel of a bounded operator on L²(dx). This follows from Schur's test: the integral in x is at most C_n; for the integral in y the part of level i < j has the density a^{-(j−i)} and at most m+1 critical shells, so it is at most C_na^{-(j−i)}(1+mω(C2^{-r})). So the claim does not depend on details of `constructor_A.md`.
+**A second derivation.** With the method of my report (comparison with averages generation by generation, not along the ancestors) one gets the same result; the own cells and the constant part are treated as above. One needs in addition that θ(x,y) = ω(C2^{-r}ℓ(y)/|x−y|)|x−y|^{-n}1_{|x−y|≥ℓ(y)}, y ∈ ⋃𝒫_j, with ℓ(y) the side of the cube of 𝒫_j that contains y, is the kernel of a bounded operator on L²(dx). This follows from Schur's test: the integral in x is at most C_n; for the integral in y the part of level i < j has the density a^{-(j−i)} and at most m+1 shells with |x−y| ≥ 2^rℓ_G, so it is at most C_na^{-(j−i)}(1+mω(C2^{-r})). So the claim does not depend on details of `constructor_A.md`.
 
 **Consequences.** ω(t) = δt^δ is subadditive with Dini integral 1, and mω(C2^{-r}) = mδC^δ2^{-δr} ≤ 1 for m = c(n,δ)2^{δr}. *Upper bound:* the operators of Lemma 6 have the modulus C min(1,2^{q+2}t) with q ≤ C(Λ)r. By subadditivity ω(t) ≥ (t/2t_0)ω(t_0) for t ≤ t_0; with t_0 = 2^{-q-2} these operators belong to (C/ω(t_0))𝒦(ω). *Dini normalization:* ω(2^{-r})r log 2 ≤ ∫_{2^{-r}}^1ω dt/t ≤ 1, so m ≈ r is always possible, in agreement with Theorem 4. The two exponents δr and C(Λ)δr differ by a constant factor; the exact exponential rate is open.
 
@@ -59,9 +59,9 @@ Correct.
 
 For the weight of Supplement B, Q := [w]_{A₂} ≈ N³:
 * **Sharp A₂ bound.** ‖H‖ ≈ N^{3/2} ≈ Q^{1/2}, ‖M‖, ‖𝒜_𝒮‖ ≈ N² ≈ Q^{2/3}; all ≤ CQ. Q^{1/2} is the smallest possible order for ‖H‖, because [w]_{A₂} ≤ 4‖H‖² (see 5.2).
-* **Mixed bound.** [σ]_{A_∞} ≈ N, because ∫M(σ1_{[0,1)}) ≥ Σ_k8^k·2^k·(7/8)16^{-k}. So (Q[σ]_{A_∞})^{1/2} ≈ N²: the upper bound of Hytönen and Pérez for M and 𝒜_𝒮 is attained.
+* **Mixed bound.** ‖M‖² ≤ CQ[σ]_{A_∞} (Hytönen–Pérez) and ‖M‖² ≥ cN⁴ require [σ]_{A_∞} ≥ cN. This is true: ∫_0^1M(σ1_{[0,1)}) ≥ Σ_{k<N}8^k·2^k·(7/8)16^{-k} = (7/8)N, while σ([0,1)) ≤ 2.
 * **Nieraeth, Theorem A.** ‖𝒜_𝒮‖ ≤ C‖H‖² reads N² ≤ CN³.
-* **Theorem 5 and the maximal function.** Theorem 5(a) bounds 𝒜_𝒮 by the supremum over *all* T ∈ 𝒦₀ (or all martingale transforms). So this supremum is at least cN²/log N, and by the theorem on the maximal function at least c‖M‖ ≥ cN². It is much larger than ‖H‖ ≈ N^{3/2}. There is no contradiction: H is one element of the class, and the weight is adapted to its zeros. In the numerical test the same is visible: on such weights Haar multipliers with good signs are large and H is not.
+* **Theorem 5 and the maximal function.** Theorem 5(a) bounds 𝒜_𝒮 by the supremum over *all* T ∈ 𝒦₀ (or all martingale transforms). So this supremum is at least cN²/log N, and by the theorem on the maximal function at least c‖M‖ ≥ cN². It is much larger than ‖H‖ ≈ N^{3/2}. There is no contradiction: H is one element of the class, and the weight is adapted to the zeros of one function Hγ.
 
 ## 5. The exact exponent (my addition, not audited)
 
@@ -129,11 +129,11 @@ These functions have ρ-mean 0 and are orthogonal in L²(ρ), so ΣδQ² ≤ ‖
 * **Theorem S (a)** is close to known facts. N. Fujii (Math. Japon. 22 (1978), 529–534; not opened) characterized A_∞ by sup_Qw(Q)^{-1}∫_{2Q}|R_j(w1_Q)| < ∞, with comparable constants, as quoted in Y. Tsutsui, Proc. Japan Acad. 90 (2014), Remark 2.3 (seen in the text returned by the search). The step from 2I to I in Lemma S1, the inequality [σ]_{A_∞} ≤ C‖H‖_{L²(w)}, and (b), (c) I did not find.
 * **Origin of the construction.** M. Lacey, E. Sawyer, I. Uriarte-Tuero (arXiv:1001.4043, Section 10; there ratio 3, point masses at the zeros of Hω, two measures) and M. C. Reguera, J. Scurry (arXiv:1109.2027, Section 6). What is new in Supplement B is the passage to one A₂ weight with control of the constants. This credit should be given in the text of Supplement B itself, not only at the end of Section 4 of the audit.
 * X. Cen (arXiv:2611.22097): weights for which H is *larger* than one-supremum characteristics by a power of a logarithm; the opposite direction, no overlap.
-* Searches (02:25–02:35 PT): norm of the Hilbert transform against the maximal operator on L²(w); lower bounds by A_∞ constants; quantitative converse of the A₂ theorem for one operator. No earlier source for Supplement B or for the exponents 3/2 and 1/4. "New as far as I can tell."
+* Searches (from 02:26 PT on): norm of the Hilbert transform against the maximal operator on L²(w); lower bounds by A_∞ constants; quantitative converse of the A₂ theorem for one operator. No earlier source for Supplement B or for the exponents 3/2 and 1/4. "New as far as I can tell."
 
 ## 7. Numerical checks (`code_second_check/`, evidence only)
 
-* `supplement_B.py` (own Galerkin code, graded partition, neighbourhood of [0,1) included, N = 2,…,7). Parameters of Supplement B: ‖H‖/N^{3/2} = 11.3, 10.0, 9.5, 9.1, 8.8, 8.5; ‖𝒜_𝒮‖/N² ≈ 1.65–1.83; [w]_{A₂}/N³ ≈ 15.2–15.9; ‖H‖_{γ→λ} = 5.71–5.73. Parameters of Theorem S: ‖H‖/N = 14.1, 13.4, 12.9, 12.4, 11.9, 11.4; ‖𝒜_𝒮‖/N^{3/2} ≈ 1.81–2.00; [w]_{A₂}/N² ≈ 19–23; ‖H‖_{ρ→λ}/N^{1/2} = 14.9, …, 10.4 (Lemma S2); the ratio sparse/H grows from 0.20 to 0.42. Galerkin values are lower bounds for the norms.
+* `supplement_B.py` (own Galerkin code, graded partition, neighbourhood of [0,1) included, N = 2,…,7). Parameters of Supplement B: ‖H‖/N^{3/2} = 11.3, 10.0, 9.5, 9.1, 8.8, 8.5; ‖𝒜_𝒮‖/N² ≈ 1.65–1.83; [w]_{A₂}/N³ ≈ 15.2–15.9; ‖H‖_{γ→λ} = 5.71–5.73. Parameters of Theorem S: ‖H‖/N = 14.1, 13.4, 12.9, 12.4, 11.9, 11.4; ‖𝒜_𝒮‖/N^{3/2} ≈ 1.81–2.00; [w]_{A₂}/N² ≈ 19–23; ‖H‖_{ρ→λ}/N^{1/2} = 14.9, …, 10.4 (Lemma S2); the ratio sparse/H grows from 0.20 to 0.42. Galerkin values are lower bounds for the norms; with 12 instead of 3–6 subintervals per piece they grow by at most 10 % (`convergence.py`: ‖H‖/N = 13.9 for N = 3, 13.0 for N = 5).
 * `supplement_A_and_star.py`: for Supplement A, n = 1, one level: max|H(σ−1_P)| on the target is 0.25·m/2^r for r = 4,…,7 and m/2^r = ½,…,4, while the sparse sum is m. So for the Lipschitz kernel of H the bound mω(C2^{-r}) ≤ 1 is exactly the right condition. For Lemma S1: the largest quotient ∫_IMf/(∫_I|Hf|+∫_If) found by a random search is 0.72.
 
 ## 8. Recommendations

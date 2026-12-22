@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Audit 1 of `paper/barker-larman-counterexample` (draft 2)
 
-Audited file: `main.tex`, md5 cb33d1031f1ee5b1569c01d0ace60dc4 (914 lines, 20 pages); the same at the start and at the end of the audit. December 22, 2026, 00:30–02:31 PT. `fixes.diff`: md5 07be8514c04bbc7c73463fc4e7319f35; `minor_only.diff`: md5 1a21be223f95a2b694c21f0c2a25dc9d.
+Audited file: `main.tex`, draft 2, md5 cb33d1031f1ee5b1569c01d0ace60dc4 (914 lines, 20 pages). During the audit it was replaced by the merged version, md5 c9571e2afa4d85a2b49484b9a7139d30 (912 lines, 20 pages); I checked that version too, see Section 6. December 22, 2026, 00:30–02:33 PT. `fixes.diff` (against draft 2): md5 07be8514c04bbc7c73463fc4e7319f35; `minor_only.diff`: md5 1a21be223f95a2b694c21f0c2a25dc9d.
 
-**Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 5.** All proofs are complete and correct with the general parameters `β = πp/N`, `N ≥ 4` even, `p` coprime to `N`. **Remark 11.1 can be promoted to the main theorem.** The exact statement is in Section 1, the tested change in `code_audit1/fixes.diff`.
+**Verdict for draft 2: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 5. Verdict for the merged version: ACCEPT, no open issue.** All proofs are complete and correct with the general parameters `β = πp/N`, `N ≥ 4` even, `p` coprime to `N`. **Remark 11.1 can be promoted to the main theorem.** The exact statement is in Section 1, the tested change in `code_audit1/fixes.diff`.
 
 | Part (general `N, p`) | Result |
 |---|---|
@@ -50,7 +50,7 @@ I re-derived every formula with general `N, p`. Points that deserve a word:
 10. **Section 10.** (10.2) and (10.3) are right for both signs. The curve near `(ϖ,0)` belongs to the corrections of the side `−σ`, and for `v ≥ 3δ^6` it is the unperturbed curve; so the first window at `(0,0)` is not influenced. Gluing: at `u = 0` both sides are the analytic function `w^0_+(−u)` plus flat terms; at `u = ϖ` both sides are `(w^0_++φ_0)(u−ϖ)` plus flat terms. The second argument (stable and unstable manifold) is also correct.
 11. **Theorem 1 and Remark 11.1.** `R(ϖ/2) > tan β > R(3ϖ/2)` gives `Rot K ≠ K`. `Rot²K = K`; `K = −K` if `4 | N`; `Rot K = −K` if `N ≡ 2 (mod 4)`. `∂K ∩ ∂Rot K` consists of the `N` points with `u ∈ ϖℤ`.
 
-## 3. Issues (all MINOR; exact replacements in the diffs)
+## 3. Issues in draft 2 (all MINOR; exact replacements in the diffs; all applied in the merged version)
 
 | | Place | Issue | Fix |
 |---|---|---|---|
@@ -93,3 +93,18 @@ The first column of numbers in each case is the gap of the unperturbed separatri
 * The statements about [Iv1] agree with the companion paper, and the promoted theorem agrees with its Theorem A (even denominators only) and Theorem B(b) (many common boundary points near discs with odd denominator).
 * Search for the planar problem (web, arXiv, October–December 2026): no other solution found. "As far as we know, Theorem 1 is new" is justified.
 * Author line, pdfauthor, Acknowledgments sentence: exact. No other tools, companies, e-mail addresses. Abstract and introduction claim nothing beyond the theorems. The text compiles without warnings.
+
+## 6. The merged version (md5 c9571e2afa4d85a2b49484b9a7139d30)
+
+It is the result of `fixes.diff` (md5 90134a063d6c14aa8f20758771fa1ce4) with eight further changes; nothing else is different. I checked each of them:
+
+1. Abstract: "with the closed unit disc in its interior". True for all bodies, `ρ_K = (1+R²)^{1/2} > 1`.
+2. Section 1.2: one line of layout.
+3. Section 1.3: "claims" for the unrefereed manuscript on `n ≥ 4`. Fine.
+4. Section 1.5: "This paper does not decide whether …". Fine.
+5. Conventions: absolute constants depend at most on `N` and `p`. This is what the proofs give.
+6. Lemma 9.2: `ε_1 ≤ min{c_0, c_1/8}`. Correct, and useful: `m_σ(v)` in part (a) is then defined for `0 < v ≤ ε_1`.
+7. Section 10.2, why the curve is a graph between `X_∘` and `X_0`: `x_{n+1} = x_n∘x_1` holds for `x ∈ [X_∘, x_1(X_∘)]`, because the initial curve is invariant and `x_1(x) ∈ I`; `x_n` is increasing, `x_n(x_1(X_∘)) = x_{n+1}(X_∘)`. So the intervals `[x_n(X_∘), x_{n+1}(X_∘)]` follow each other and every position occurs once. Correct.
+8. Remark 11.3: `r` is now explained by a reference to Corollary 1. Correct.
+
+Theorem 1, Corollary 1 and Theorem 2 are printed there exactly in the form of Section 1 and of `fixes.diff`. It compiles in three runs without warnings (20 pages); author line, pdfauthor and Acknowledgments are exact.
