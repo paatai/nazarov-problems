@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): a Turán-type inequality across a gap in the middle of an interval
 
-Tuesday 22 December 2026. First version with complete proofs of all statements: 01:02 PT. Sections 1-6 and 7.1-7.3 in the present, shorter form: 01:25 PT. Level 1: only `blind_statements_A.md` and the rules file were read; no other file of this folder was opened or listed, no history, no search in the repository. The literature search (Section 9) began at 01:08 PT, after the first complete version; the reworking of Section 2 and the example of Section 5 came after it, but use nothing from it.
+Tuesday 22 December 2026. First version with complete proofs of all statements: 01:02 PT. Sections 1-7 in the present, shorter form: 01:25 PT. Level 1: only `blind_statements_A.md` and the rules file were read; no other file of this folder was opened or listed, no history, no search in the repository. The literature search (Section 9) began at 01:08 PT, after the first complete version; the reworking of Section 2 and the example of Section 5 came after it, but use nothing from it.
 
 ## 0. Verdicts
 
@@ -14,7 +14,7 @@ Tuesday 22 December 2026. First version with complete proofs of all statements: 
 | Corollary 3 | **VALID**, even with √(n/η) in place of n/√η | §4 |
 | Proposition 4 | **VALID after a correction of the wording**: f ≢ 0 must be required (f = 0 satisfies the printed statement), and 0 < ε < 1. Stronger form with an explicit f: ε = 0 and the lower bound ½exp(π(n−1)a/(1+a)) | §5 |
 
-Route in one line: a polynomial P = Σp_kT_k that vanishes at the points cosh(λ_j/K) and has p_j = 0 for j ∈ J is P = κD, where κ ≥ 0 is the diagonal of the reproducing kernel of the polynomials vanishing at these points, and D is the κ-orthogonal projection of 1 off span{T_j : j ∈ J}; the size of D is controlled by the measurable Turán lemma for |J| frequencies.
+Route in one line: a polynomial P = Σp_kT_k that vanishes at the points cosh(λ_j/K) and has p_j = 0 for j ∈ J is P = κD, where κ ≥ 0 is the diagonal of the reproducing kernel of the polynomials vanishing at these points, and D is the κ-orthogonal projection of 1 off span{T_j : j ∈ J}; the size of D is controlled by the measurable Turán lemma for 2|J|+1 integer frequencies.
 
 ## 1. Notation, reduction, imported theorem
 
@@ -94,7 +94,7 @@ f is a linear combination of the n functions e^{ilcx}, |l| ≤ m, max_{E_a}|f| =
 
 *Proof.* The first claim is clear. We have c = 2π−α, so for a ≤ |x| ≤ 1 the number c|x| runs through [α,2π−α], cos cx runs through [−1,cos α], and the argument of T_m runs through [−1,1]. So max_{E_a}|f| = 1. At x = 0 the argument is (3−cos α)/(1+cos α) = 1+2t² with t = tan(α/2) = tan(πa/(1+a)).
 
-As sin πs ≥ 2s on [0,½], sin(α/2) = sin(πa/(1+a)) ≥ 2a/(1+a) ≥ a. So t² = sin²(α/2)/(1−sin²(α/2)) ≥ a²/(1−a²), and 1+2t² ≥ 1+2a²/(1−a²) = (1+a²)/(1−a²). T_m is increasing on [1,∞), so f(0) ≥ T_m((1+a²)/(1−a²)). Let (1+a²)/(1−a²) = cosh u, u ≥ 0. Then sinh u = 2a/(1−a²), e^u = (1+a)/(1−a), u = 2artanh(a) ≥ 2a, and T_m(cosh u) = cosh mu ≥ ½e^{2ma} = ½e^{(n−1)a}.
+As sin πs ≥ 2s on [0,½], sin(α/2) = sin(πa/(1+a)) ≥ 2a/(1+a) ≥ a. So t² = sin²(α/2)/(1−sin²(α/2)) ≥ a²/(1−a²), and 1+2t² ≥ 1+2a²/(1−a²) = (1+a²)/(1−a²). T_m is nondecreasing on [1,∞), so f(0) ≥ T_m((1+a²)/(1−a²)). Let (1+a²)/(1−a²) = cosh u, u ≥ 0. Then sinh u = 2a/(1−a²), e^u = (1+a)/(1−a), u = 2artanh(a) ≥ 2a, and T_m(cosh u) = cosh mu ≥ ½e^{2ma} = ½e^{(n−1)a}.
 
 Let t = sinh v, v ≥ 0. Then 1+2t² = cosh 2v and f(0) = cosh 2mv. On [0,π/2) we have (cosh x cos x)′ = cosh x cos x(tanh x−tan x) ≤ 0, so cosh x ≤ sec x ≤ sec² x and sinh x ≤ tan x. Hence v ≥ α/2 and f(0) ≥ ½e^{mα}. ∎
 
@@ -120,7 +120,7 @@ because the density is even and increasing on [0,1], and for φ = arccos(1−1/1
 
 ## 7. Independent checks and complements
 
-**7.1. J = ∅ by a rank argument.** With g_k = g(kδ), δ > 0, and w_j = cosh(λ_jδ) we have Σ_jb_jT_k(w_j)T_l(w_j) = ½(g_{k+l}+g_{|k−l|}). For k, l ∈ {1,…,n+1} this is a singular matrix (rank ≤ n), equal to ½g_0·I+𝓔 with |𝓔_{kl}| ≤ ε := max_{1≤k≤2n+2}|g_k| for k ≠ l and |𝓔_{kk}| ≤ ε/2. So ½|g_0| ≤ ‖𝓔‖ ≤ (n+½)ε, i.e. |f(0)| ≤ (2n+1)·max_{1≤k≤2n+2}max(|f(kδ)|,|f(−kδ)|) for every δ > 0. This is Theorem 2 for J = ∅, and Theorem 1 for a ≤ 1/(2n+2), by a different argument.
+**7.1. J = ∅ by a rank argument.** With g_k = g(kδ), δ > 0, and w_j = cosh(λ_jδ) we have Σ_jb_jT_k(w_j)T_l(w_j) = ½(g_{k+l}+g_{|k−l|}). For k, l ∈ {1,…,n+1} this is a singular matrix (rank ≤ n), equal to ½g_0·I+𝓔 with |𝓔_{kl}| ≤ ε := max_{1≤k≤2n+2}|g_k| for k ≠ l and |𝓔_{kk}| ≤ ε/2. So ½|g_0| ≤ ‖𝓔‖ ≤ (n+½)ε, i.e. |f(0)| ≤ (2n+1)·max_{1≤k≤2n+2}max(|f(kδ)|,|f(−kδ)|) for every δ > 0. As 2n+2 ≤ 8n, this gives Theorem 2 for J = ∅, and it gives Theorem 1 for a ≤ 1/(2n+2), by a different argument.
 
 **7.2. n = 1.** f(x)f(−x) = f(0)², so |f(0)| ≤ max(|f(x)|,|f(−x)|) for every x: no loss.
 
@@ -150,7 +150,7 @@ because the terms are ≤ 4/y, their number is ≤ Ky/3+1, and if there is one, 
 4. Nazarov 1993, Proposition 4.4 (p. 60, without proof): for arbitrary complex exponents |f(0)| ≤ (A/(1−a))^{n−1}max_{E_a}|f|; the exponent is n, not na.
 5. One-sided estimates with the exponent n√δ: Halász's Theorem 1, and R. Zhang, arXiv:2607.10501 (2026), for real frequencies and the L² norm. Nothing there on a two-sided gap.
 
-*Verdict.* I found no paper that contains Theorem 1, Theorem 2 or Corollary 3 for non-periodic sums with imaginary or complex exponents, and no later paper that takes up the remark of Halász. I read the titles of the papers listed in a public citation index as citing Halász 1983 (10), Nazarov 2000 (17), item 2 (18) and Erdélyi 2017 (9). *Not seen:* pp. 261-269 of Halász 1983, and the two-interval theorem "without any condition on λ_j" that he announces in a footnote for the English edition of Turán's book (Wiley, 1984).
+*Verdict.* I found no paper that contains Theorem 1, Theorem 2 or Corollary 3 for non-periodic sums with imaginary or complex exponents, and no later paper that takes up the remark of Halász. I read the titles of the papers listed in a public citation index as citing Halász 1983 (10), Nazarov 2000 (17), item 2 (18) and Erdélyi 2017 (9). *Not seen:* pp. 261-269 of Halász 1983, and the two-interval theorem "without any condition on λ_j" that he announces in a footnote for the English edition of Turán's book (On a new method of analysis and its applications, 1984).
 
 *Disclosure.* No text from a copy of this repository appeared in the searches, and no such page was opened. One result was a page of a problem wiki that restates item 1; I did not open it.
 

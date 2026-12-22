@@ -2,9 +2,9 @@
 # Lemma 2(c) for a planar open set with two holes: U = (0,1)^2 minus two small closed squares, F = B(0,10R) \ U replaced by a finite net Z_k.
 # g_k(y) = int_U 1{y in b_k(c)} / |b_k(c)| dc is computed by integration over c (grid), not over directions: an independent check of
 #   1 - (2/(k d(y)))^2 <= g_k(y) <= 1.
-# It also records where the balls sit: the fraction of the mass of U whose ball b_k(c) has a centre far from the medial axis
-# (centre a with at least two nearly nearest points of U^c in clearly different directions). For general U the limit measure of Theorem 1
-# is not carried by the medial axis (example: the slab), although for finite U^c all balls are centred on it.
+# It also prints the distribution of the radii of the balls b_k(c) (c uniform in U). They do not approach the radii of the balls centred on the
+# medial axis of U: for finite U^c all balls are centred on the medial axis of U, but this is lost in the limit. The slab shows that it must be
+# lost: if every c were sent to the ball centred on the medial axis, the coverage would not be constant (last lines of the output).
 import numpy as np
 from scipy.spatial import cKDTree
 holes = [((.30, .50), .02), ((.62, .55), .015)]
@@ -33,8 +33,6 @@ for h in (1 / 16, 1 / 32, 1 / 64):
     T = lo; A = z + T[:, None] * w; dc = 1 / N ** 2
     Y = rng.uniform(.02, .98, (60, 2)); Y = Y[inU(Y)]; dy = dist(Y); Y = Y[dy > 2.5 * h]; dy = dy[dy > 2.5 * h]
     G = np.array([(dc / (np.pi * T ** 2))[np.linalg.norm(A - y, axis=1) < T].sum() for y in Y]); k = 1 / (h / np.sqrt(2))
-    far = np.mean(T < .5 * dist(np.clip(A, 1e-6, 1 - 1e-6)).max())
-    # medial axis test for the centre a: second nearest boundary direction
     print("h = 1/%d, |Z| = %d: g_k at %d points: min %.4f max %.4f ; min of g_k - lower bound of Lemma 2(c): %.4f ; mean radius of the balls %.3f, quantiles 10%%: %.3f 50%%: %.3f 90%%: %.3f"
           % (round(1 / h), len(Z), len(Y), G.min(), G.max(), (G - (1 - (2 / (k * dy)) ** 2)).min(), T.mean(), *np.quantile(T, [.1, .5, .9])), flush=True)
 # the slab {0 < x_1 < 1} x R: if every c were sent to the ball centred on the medial axis {x_1 = 1/2}, the coverage would be

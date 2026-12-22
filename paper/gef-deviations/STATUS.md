@@ -1,5 +1,12 @@
 Curated by Paata Ivanisvili
 
+## Version 2.2 (01:30 PT, 22 December 2026): one sentence on the deviations of n(r); the paper stays FINAL
+
+The paragraph "Indicator statistics" of Section 1.2 now says that the constants are known for deviations of n(r) of size δr^α, for every α ∈ [1/2, 2], α ≠ 1 (sheet N076). Reference [N076] added. The passages on macroscopic deviations (Problem 7.3, sheet N078) were already corrected in version 2.1.
+No theorem, proof or number of a statement changed. The author line and the acknowledgment are unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+25 pages. `main.tex` md5 `272c6f7c1198aa168e2c30c5cec1c8f0`, `main.pdf` md5 `b59f471204f60b901f1220540aebea73`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `f7da614e565ae626093e489143507dbe`, `main.pdf` md5 `ba15e55293b2520f77bb423bb499bdb9`; its record follows.
+
 ## Version 2.1 (00:21 PT, 22 December 2026): status sentences; the paper stays FINAL
 
 Problem 7.3 (macroscopic deviations, t = cr³) is answered on the problem sheet N078 (third pass, `targets/gef-linear-statistics-2/AUDIT.md`): the limits exist and are given by a variational problem. Changed: the last sentence of Section 1.2, the first paragraph of Section 7, half a sentence in Problem 7.3; a dated note after Problem 7.3 states the result. Reference [N078] added.

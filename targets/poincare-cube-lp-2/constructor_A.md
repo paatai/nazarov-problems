@@ -259,3 +259,14 @@ $(q-4)(p-1)=4-3p$ for $q=p/(p-1)$.
 ```
 
 References for the sheet (both already in its bibliography): B.-X. Han, Y.-H. Wang, *Fourier positivity and sharp Poincaré inequalities on graphs*, arXiv:2611.09620 (6 November 2026); T. S. Tomar, *The L¹ Poincaré constant of the Hamming cube*, preprint, DOI 10.5281/zenodo.23524863.
+
+---
+
+## Errata after the audit (22 December 2026; no statement and no proof changes)
+
+The text above is the audited version (md5 95976eac8cf6c833acd508580ac44843). The corrections F1–F3 of `audit_hostile_A.md`:
+
+- **F1 (Sections 7 and 8, status of the sheet).** On 21 December 2026 the bound of Theorem 3 was already on the sheet N207 (its former item (6), a corollary resting on two preprints) and in Remark 7.2 of `paper/cube-poincare-duality`. In Section 7, "It improves the bound (2/π)^{4−3p} on the sheet by a square root", and in Section 8, "with the constant (π/2)^{4−3p} is item (5) of the sheet; the better constant comes from Theorem 1", read: "Theorem 3 was on the sheet as a corollary; here it gets a proof that does not rest on the two preprints."
+- **F2 (Section 8, credit for Theorem 1).** (a) The first public proof is Tomar's (21 October 2026); the proof of Han and Wang (6 November 2026) is independent. (b) Step 3 of Section 2 is Tomar's proof (Lemmas 3.3–3.5 and Theorem 3.6 of version 4, DOI 10.5281/zenodo.24644680): the same function on the disc, the same bound 4, the same limit R → 1. The words "Step 3 uses the mean value property instead of Hurwitz' identity" describe only the difference from Han–Wang. The bound for T itself is in his Appendix A; in Han–Wang it follows from Proposition 3.2, Example 3.3 and Theorem 5.2.
+  (c) The representation of ∇P_t by biased signs is Lemma 2.1 of Ivanisvili–van Handel–Volberg, Ann. of Math. 192 (2020), 665–678; the dual approach is in Ivanisvili–Li–van Handel–Volberg, arXiv:1811.05584.
+- **F3 (Section 10).** The sheet text there is replaced by the text in Section 5 of `audit_hostile_A.md`; it takes the place of the former items (5) and (6).

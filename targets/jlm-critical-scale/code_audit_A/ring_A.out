@@ -1,0 +1,2 @@
+mode 0 r 10 theta 0.5 : mean w/(2 pi r) = 0.028718 +- 0.000476   var/(2 pi r) = 0.05903 +- 0.00059   acc 0.974  last w 1.0000  M 150 G 1200
+mode 0 r 10 theta 1 : mean w/(2 pi r) = 0.057906 +- 0.000503   var/(2 pi r) = 0.05637 +- 0.00065   acc 0.949  last w 3.0000  M 150 G 1200

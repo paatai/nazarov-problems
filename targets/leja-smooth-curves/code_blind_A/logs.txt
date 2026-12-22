@@ -1,0 +1,64 @@
+Output of the scripts in this folder (runs of 22 December 2026).
+
+== reference_lemma_check.py
+lambda = 0.176537
+circle    max E/log(2D/Delta) = 0.352   worst non-switching term = 2.60e-16 (must be <= 0)   switches/bound = 0.427   loss/(N y_q) = 8.39
+interval  max E/log(2D/Delta) = 0.396   worst non-switching term = 2.45e-16 (must be <= 0)   switches/bound = 0.417   loss/(N y_q) = 5.64
+
+== energy_check.py
+== circle  max |mean K(z,.)| over 50 nodes = 9.57e-11
+r=0.20 tau=1.0 bad= 0  min E=8.49e-06 identity err=7.0e-13  min[S_r^2u_t(x_t)-M_t]=-3.45   t:E/M  59:5.6/2.8 80:5.0/2.1 100:7.3/2.8 150:7.7/3.5 200:7.5/2.8 400:5.0/2.8 699:5.6/4.2
+r=0.20 tau=0.3 bad= 0  min E=2.78e+00 identity err=6.6e-13  min[S_r^2u_t(x_t)-M_t]=-4.51   t:E/M  59:10.2/3.8 80:7.9/3.4 100:8.5/3.4 150:7.6/3.6 200:8.2/4.4 400:6.5/4.0 699:8.2/3.9
+r=0.20 tau=1.0 bad=60  min E=2.78e+00 identity err=1.2e-11  min[S_r^2u_t(x_t)-M_t]=-5.35   t:E/M  59:4232.4/33.6 80:3177.5/22.2 100:2479.0/18.1 150:1327.8/11.2 200:647.8/8.5 400:7.1/3.8 695:4.9/3.6
+r=0.05 tau=1.0 bad= 0  min E=3.58e-03 identity err=7.3e-13  min[S_r^2u_t(x_t)-M_t]=-2.07   t:E/M  59:20.0/2.8 80:30.4/2.1 100:30.9/2.8 150:30.7/3.5 200:26.8/2.8 400:26.2/2.8 699:20.0/4.2
+r=0.05 tau=0.3 bad= 0  min E=4.17e+00 identity err=6.1e-13  min[S_r^2u_t(x_t)-M_t]=-3.50   t:E/M  59:31.0/2.9 80:40.3/3.3 100:32.7/3.1 150:30.6/3.4 200:33.6/4.5 400:30.3/3.7 699:25.6/4.5
+r=0.05 tau=1.0 bad=60  min E=4.17e+00 identity err=1.6e-11  min[S_r^2u_t(x_t)-M_t]=-3.06   t:E/M  59:5095.4/37.2 80:3941.1/24.3 100:3172.8/18.5 150:1892.6/12.7 200:1096.3/9.1 400:96.5/3.4 697:22.2/3.4
+== curve  max |mean K(z,.)| over 50 nodes = 1.64e-10
+r=0.20 tau=1.0 bad= 0  min E=2.77e+00 identity err=1.2e-13  min[S_r^2u_t(x_t)-M_t]=-3.10   t:E/M  59:3.8/2.3 80:5.0/2.6 100:4.1/2.4 150:3.8/2.2 200:3.8/2.9 400:3.9/3.5 699:5.3/3.3
+r=0.20 tau=0.3 bad= 0  min E=3.15e+00 identity err=1.5e-13  min[S_r^2u_t(x_t)-M_t]=-3.98   t:E/M  59:4.0/2.1 80:5.8/2.5 100:7.1/3.1 150:9.5/4.0 200:6.6/3.8 400:6.9/4.1 699:9.1/4.7
+r=0.20 tau=1.0 bad=60  min E=2.84e+00 identity err=2.5e-12  min[S_r^2u_t(x_t)-M_t]=-5.28   t:E/M  59:5856.8/52.8 80:4227.2/32.5 100:3194.8/24.5 150:1612.0/13.8 200:753.4/9.3 400:6.2/3.1 698:6.0/3.5
+r=0.05 tau=1.0 bad= 0  min E=4.54e+00 identity err=8.9e-14  min[S_r^2u_t(x_t)-M_t]=-2.06   t:E/M  59:19.9/2.3 80:22.2/2.6 100:18.5/2.4 150:18.5/2.2 200:18.8/2.9 400:19.5/3.5 699:18.8/3.3
+r=0.05 tau=0.3 bad= 0  min E=4.54e+00 identity err=9.9e-14  min[S_r^2u_t(x_t)-M_t]=-3.28   t:E/M  59:41.1/3.8 80:36.7/3.2 100:35.7/3.3 150:29.9/3.4 200:35.2/3.1 400:30.1/3.5 699:26.0/4.7
+r=0.05 tau=1.0 bad=60  min E=3.94e+00 identity err=2.7e-12  min[S_r^2u_t(x_t)-M_t]=-2.85   t:E/M  59:5877.7/50.4 80:4317.5/31.5 100:3316.2/23.2 150:1775.9/13.3 200:924.9/8.6 400:56.9/4.3 697:18.6/3.9
+
+== leja_num.py, exact Leja sequences
+columns: n, M_n = log(max|w_n|/cap^n), m_n = min_k log(|w_n'(x_k)|/cap^(n-1)), log Lambda_n;  log n for comparison
+circle    tau=1.00 leja    n=15: M=2.77 m=2.08 L=2.71 (log n 2.7)  n=31: M=3.47 m=2.77 L=3.43 (log n 3.4)  n=63: M=4.16 m=3.47 L=4.14 (log n 4.1)  n=127: M=4.85 m=4.16 L=4.84 (log n 4.8)  n=255: M=5.55 m=4.85 L=5.54 (log n 5.5)  n=511: M=6.24 m=5.55 L=6.24 (log n 6.2)  n=1023: M=6.93 m=6.24 L=6.93 (log n 6.9)
+curve     tau=1.00 leja    n=15: M=1.84 m=1.66 L=1.99 (log n 2.7)  n=31: M=1.92 m=2.13 L=2.32 (log n 3.4)  n=63: M=2.55 m=2.22 L=2.84 (log n 4.1)  n=127: M=3.05 m=2.42 L=3.63 (log n 4.8)  n=255: M=3.71 m=3.63 L=4.11 (log n 5.5)  n=511: M=3.84 m=3.50 L=4.56 (log n 6.2)  n=1023: M=4.35 m=3.52 L=5.10 (log n 6.9)
+ellipse   tau=1.00 leja    n=15: M=2.18 m=2.31 L=2.21 (log n 2.7)  n=31: M=1.87 m=2.63 L=2.32 (log n 3.4)  n=63: M=2.87 m=2.14 L=3.16 (log n 4.1)  n=127: M=2.97 m=3.27 L=3.37 (log n 4.8)  n=255: M=3.05 m=3.56 L=3.63 (log n 5.5)  n=511: M=3.87 m=3.89 L=4.45 (log n 6.2)  n=1023: M=4.29 m=3.93 L=4.93 (log n 6.9)
+interval  tau=1.00 leja    n=15: M=2.01 m=2.06 L=1.53 (log n 2.7)  n=31: M=2.32 m=2.41 L=2.17 (log n 3.4)  n=63: M=2.81 m=3.57 L=2.65 (log n 4.1)  n=127: M=3.39 m=3.05 L=3.25 (log n 4.8)  n=255: M=3.32 m=2.96 L=3.34 (log n 5.5)  n=511: M=4.61 m=4.16 L=4.54 (log n 6.2)  n=1023: M=4.30 m=4.77 L=4.68 (log n 6.9)
+two       tau=1.00 leja    n=15: M=2.67 m=2.04 L=1.73 (log n 2.7)  n=31: M=3.36 m=2.12 L=2.80 (log n 3.4)  n=63: M=3.34 m=3.43 L=2.80 (log n 4.1)  n=127: M=3.90 m=2.63 L=3.54 (log n 4.8)  n=255: M=3.93 m=3.29 L=3.75 (log n 5.5)  n=511: M=4.42 m=3.79 L=4.19 (log n 6.2)  n=1023: M=4.66 m=4.06 L=4.48 (log n 6.9)
+three     tau=1.00 leja    n=15: M=2.11 m=2.11 L=1.48 (log n 2.7)  n=31: M=3.22 m=2.71 L=2.28 (log n 3.4)  n=63: M=2.53 m=2.52 L=2.39 (log n 4.1)  n=127: M=2.95 m=3.26 L=3.00 (log n 4.8)  n=255: M=3.03 m=3.53 L=3.22 (log n 5.5)  n=511: M=3.97 m=4.07 L=3.81 (log n 6.2)  n=1023: M=4.42 m=4.17 L=4.67 (log n 6.9)
+
+== leja_num.py, adversarial choices, tau = 0.5 and 0.1
+columns: n, M_n = log(max|w_n|/cap^n), m_n = min_k log(|w_n'(x_k)|/cap^(n-1)), log Lambda_n;  log n for comparison
+circle    tau=0.50 close   n=15: M=2.14 m=1.09 L=2.79 (log n 2.7)  n=31: M=2.53 m=1.58 L=3.21 (log n 3.4)  n=63: M=3.00 m=2.01 L=3.69 (log n 4.1)  n=127: M=3.47 m=2.47 L=4.30 (log n 4.8)  n=255: M=3.74 m=2.93 L=4.49 (log n 5.5)  n=511: M=4.13 m=2.68 L=5.10 (log n 6.2)  n=1023: M=4.22 m=3.24 L=5.26 (log n 6.9)
+circle    tau=0.50 left    n=15: M=2.15 m=1.32 L=2.73 (log n 2.7)  n=31: M=2.18 m=1.79 L=2.79 (log n 3.4)  n=63: M=2.72 m=2.04 L=3.39 (log n 4.1)  n=127: M=3.57 m=2.17 L=4.21 (log n 4.8)  n=255: M=3.19 m=2.25 L=4.07 (log n 5.5)  n=511: M=4.49 m=2.92 L=5.30 (log n 6.2)  n=1023: M=4.77 m=2.93 L=5.82 (log n 6.9)
+circle    tau=0.50 random  n=15: M=2.38 m=1.64 L=2.52 (log n 2.7)  n=31: M=2.25 m=2.00 L=2.86 (log n 3.4)  n=63: M=2.74 m=2.16 L=3.46 (log n 4.1)  n=127: M=3.41 m=2.50 L=4.01 (log n 4.8)  n=255: M=3.69 m=2.52 L=4.58 (log n 5.5)  n=511: M=4.05 m=2.43 L=4.88 (log n 6.2)  n=1023: M=3.95 m=3.28 L=4.79 (log n 6.9)
+interval  tau=0.50 close   n=15: M=3.28 m=1.14 L=3.04 (log n 2.7)  n=31: M=2.67 m=2.80 L=2.72 (log n 3.4)  n=63: M=3.07 m=2.02 L=3.33 (log n 4.1)  n=127: M=3.36 m=3.62 L=3.62 (log n 4.8)  n=255: M=4.04 m=3.45 L=4.55 (log n 5.5)  n=511: M=4.32 m=3.85 L=4.88 (log n 6.2)  n=1023: M=4.15 m=3.80 L=4.90 (log n 6.9)
+interval  tau=0.50 left    n=15: M=3.33 m=1.38 L=3.14 (log n 2.7)  n=31: M=3.08 m=2.21 L=2.92 (log n 3.4)  n=63: M=2.77 m=2.65 L=3.16 (log n 4.1)  n=127: M=4.18 m=1.96 L=4.40 (log n 4.8)  n=255: M=4.18 m=2.53 L=4.55 (log n 5.5)  n=511: M=5.75 m=3.59 L=5.77 (log n 6.2)  n=1023: M=4.92 m=3.55 L=5.46 (log n 6.9)
+interval  tau=0.50 random  n=15: M=1.65 m=1.40 L=1.82 (log n 2.7)  n=31: M=2.31 m=2.60 L=2.27 (log n 3.4)  n=63: M=3.22 m=2.37 L=3.72 (log n 4.1)  n=127: M=3.04 m=3.07 L=3.60 (log n 4.8)  n=255: M=3.96 m=2.99 L=4.23 (log n 5.5)  n=511: M=4.40 m=3.32 L=4.54 (log n 6.2)  n=1023: M=4.55 m=4.32 L=5.11 (log n 6.9)
+circle    tau=0.10 close   n=15: M=4.16 m=1.18 L=4.94 (log n 2.7)  n=31: M=3.21 m=0.85 L=4.92 (log n 3.4)  n=63: M=4.05 m=0.66 L=5.78 (log n 4.1)  n=127: M=4.00 m=1.45 L=5.95 (log n 4.8)  n=255: M=5.37 m=1.87 L=7.03 (log n 5.5)  n=511: M=5.38 m=2.24 L=6.95 (log n 6.2)  n=1023: M=5.98 m=2.46 L=7.71 (log n 6.9)
+circle    tau=0.10 left    n=15: M=3.64 m=0.32 L=4.82 (log n 2.7)  n=31: M=4.21 m=-1.12 L=6.01 (log n 3.4)  n=63: M=4.79 m=0.50 L=6.15 (log n 4.1)  n=127: M=3.54 m=1.76 L=5.33 (log n 4.8)  n=255: M=5.85 m=1.70 L=6.86 (log n 5.5)  n=511: M=6.44 m=2.25 L=7.77 (log n 6.2)  n=1023: M=6.07 m=2.33 L=7.43 (log n 6.9)
+circle    tau=0.10 random  n=15: M=2.73 m=0.66 L=3.27 (log n 2.7)  n=31: M=2.99 m=0.88 L=3.81 (log n 3.4)  n=63: M=3.72 m=1.60 L=4.79 (log n 4.1)  n=127: M=5.81 m=0.97 L=6.90 (log n 4.8)  n=255: M=5.13 m=2.32 L=6.08 (log n 5.5)  n=511: M=4.66 m=1.25 L=6.26 (log n 6.2)  n=1023: M=5.80 m=2.15 L=7.10 (log n 6.9)
+interval  tau=0.10 close   n=15: M=3.48 m=0.70 L=4.55 (log n 2.7)  n=31: M=3.77 m=0.07 L=5.64 (log n 3.4)  n=63: M=5.23 m=1.91 L=6.04 (log n 4.1)  n=127: M=5.77 m=1.75 L=6.55 (log n 4.8)  n=255: M=4.80 m=2.48 L=5.84 (log n 5.5)  n=511: M=5.08 m=2.81 L=6.60 (log n 6.2)  n=1023: M=6.07 m=3.56 L=7.65 (log n 6.9)
+interval  tau=0.10 left    n=15: M=3.88 m=0.02 L=4.63 (log n 2.7)  n=31: M=4.89 m=-1.18 L=5.93 (log n 3.4)  n=63: M=4.37 m=-0.09 L=5.84 (log n 4.1)  n=127: M=4.73 m=0.85 L=6.44 (log n 4.8)  n=255: M=5.69 m=0.02 L=7.45 (log n 5.5)  n=511: M=8.00 m=1.90 L=8.46 (log n 6.2)  n=1023: M=5.53 m=1.92 L=6.53 (log n 6.9)
+interval  tau=0.10 random  n=15: M=2.72 m=0.38 L=3.36 (log n 2.7)  n=31: M=3.36 m=0.68 L=4.01 (log n 3.4)  n=63: M=2.89 m=0.76 L=4.29 (log n 4.1)  n=127: M=5.05 m=1.79 L=6.00 (log n 4.8)  n=255: M=4.02 m=1.57 L=5.33 (log n 5.5)  n=511: M=5.36 m=1.44 L=6.82 (log n 6.2)  n=1023: M=5.62 m=2.33 L=6.79 (log n 6.9)
+
+== leja_num.py, rule 'bad' (the admissible point that makes the next maximum largest)
+columns: n, M_n = log(max|w_n|/cap^n), m_n = min_k log(|w_n'(x_k)|/cap^(n-1)), log Lambda_n;  log n for comparison
+circle    tau=0.50 bad     n=15: M=2.66 m=1.55 L=2.82 (log n 2.7)  n=31: M=2.08 m=1.76 L=2.69 (log n 3.4)  n=63: M=3.24 m=2.27 L=3.82 (log n 4.1)  n=127: M=3.14 m=2.48 L=3.94 (log n 4.8)  n=255: M=3.63 m=2.52 L=4.44 (log n 5.5)  n=511: M=4.24 m=2.49 L=5.21 (log n 6.2)
+interval  tau=0.50 bad     n=15: M=2.53 m=1.86 L=2.33 (log n 2.7)  n=31: M=3.46 m=1.91 L=3.10 (log n 3.4)  n=63: M=2.90 m=3.05 L=3.13 (log n 4.1)  n=127: M=4.06 m=3.11 L=4.03 (log n 4.8)  n=255: M=3.36 m=2.47 L=4.02 (log n 5.5)  n=511: M=4.69 m=2.80 L=4.97 (log n 6.2)
+circle    tau=0.10 bad     n=15: M=3.89 m=1.08 L=4.56 (log n 2.7)  n=31: M=3.58 m=0.72 L=4.88 (log n 3.4)  n=63: M=5.31 m=0.93 L=6.13 (log n 4.1)  n=127: M=4.63 m=2.16 L=5.54 (log n 4.8)  n=255: M=5.49 m=2.55 L=6.36 (log n 5.5)  n=511: M=5.73 m=2.31 L=6.58 (log n 6.2)
+interval  tau=0.10 bad     n=15: M=2.91 m=2.05 L=3.71 (log n 2.7)  n=31: M=4.70 m=2.25 L=4.91 (log n 3.4)  n=63: M=5.92 m=1.20 L=6.10 (log n 4.1)  n=127: M=5.45 m=1.65 L=5.78 (log n 4.8)  n=255: M=5.70 m=3.03 L=6.41 (log n 5.5)  n=511: M=6.57 m=2.46 L=7.09 (log n 6.2)
+
+== lebesgue_at_leja.py
+circle    tau=1.0 leja    max_(n<=N) lambda_n(x_n) =    511.00  (at n = 511), mean   66.49;  n=31: Lambda=   31.00 rec.bound=    281.9  n=63: Lambda=   63.00 rec.bound=    951.8  n=127: Lambda=  127.00 rec.bound=   3160.8  n=255: Lambda=  255.00 rec.bound=  10393.8  n=511: Lambda=  511.00 rec.bound=  33976.1
+ellipse   tau=1.0 leja    max_(n<=N) lambda_n(x_n) =    119.43  (at n = 380), mean   44.92;  n=31: Lambda=   10.22 rec.bound=    252.7  n=63: Lambda=   23.61 rec.bound=    799.3  n=127: Lambda=   29.20 rec.bound=   2482.9  n=255: Lambda=   36.66 rec.bound=   7632.7  n=511: Lambda=   72.94 rec.bound=  23389.8
+curve     tau=1.0 leja    max_(n<=N) lambda_n(x_n) =    114.84  (at n = 441), mean   43.99;  n=31: Lambda=   11.15 rec.bound=    237.1  n=63: Lambda=   23.76 rec.bound=    749.8  n=127: Lambda=   26.09 rec.bound=   2371.4  n=255: Lambda=   60.05 rec.bound=   7312.7  n=511: Lambda=   98.79 rec.bound=  22889.8
+interval  tau=1.0 leja    max_(n<=N) lambda_n(x_n) =    119.47  (at n = 425), mean   38.85;  n=31: Lambda=    8.73 rec.bound=    208.5  n=63: Lambda=   14.19 rec.bound=    668.2  n=127: Lambda=   25.80 rec.bound=   2075.8  n=255: Lambda=   28.16 rec.bound=   6559.3  n=511: Lambda=   93.86 rec.bound=  20271.1
+two       tau=1.0 leja    max_(n<=N) lambda_n(x_n) =    108.49  (at n = 353), mean   35.99;  n=31: Lambda=   16.46 rec.bound=    185.2  n=63: Lambda=   16.51 rec.bound=    609.2  n=127: Lambda=   33.83 rec.bound=   1905.7  n=255: Lambda=   55.08 rec.bound=   5948.0  n=511: Lambda=   85.15 rec.bound=  18818.7
+circle    tau=0.5 close   max_(n<=N) lambda_n(x_n) =    150.84  (at n = 441), mean   50.63;  n=31: Lambda=   24.67 rec.bound=    589.7  n=63: Lambda=   39.90 rec.bound=   1787.2  n=127: Lambda=   74.03 rec.bound=   5621.4  n=255: Lambda=   89.47 rec.bound=  17660.0  n=511: Lambda=  164.24 rec.bound=  52593.3
+circle    tau=0.1 left    max_(n<=N) lambda_n(x_n) =    943.10  (at n = 488), mean  128.10;  n=31: Lambda=  409.30 rec.bound=   6845.0  n=63: Lambda=  469.95 rec.bound=  22120.3  n=127: Lambda=  206.97 rec.bound=  72644.3  n=255: Lambda=  952.31 rec.bound= 229588.5  n=511: Lambda= 2374.81 rec.bound= 655999.2
+interval  tau=0.1 left    max_(n<=N) lambda_n(x_n) =    787.16  (at n = 482), mean  157.16;  n=31: Lambda=  375.72 rec.bound=   6005.6  n=63: Lambda=  343.33 rec.bound=  31891.5  n=127: Lambda=  626.51 rec.bound=  87107.6  n=255: Lambda= 1716.30 rec.bound= 294616.3  n=511: Lambda= 4725.75 rec.bound= 802846.3
+interval  tau=0.1 random  max_(n<=N) lambda_n(x_n) =   1416.17  (at n = 507), mean  124.51;  n=31: Lambda=   54.90 rec.bound=   5989.9  n=63: Lambda=   73.28 rec.bound=  19806.4  n=127: Lambda=  402.38 rec.bound=  65051.4  n=255: Lambda=  205.56 rec.bound= 187819.4  n=511: Lambda=  920.17 rec.bound= 639537.6

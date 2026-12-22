@@ -99,40 +99,43 @@ def test1():
 
 
 def family(z, p, m, H, tail_min):
-    """free slopes on m blocks of log-length H, then a free tail slope"""
+    """free slopes in (0,4) on m blocks of log-length H, then a free tail slope > tail_min"""
     k = int(round(H / 0.05))
-    b = np.concatenate([np.repeat(4 / (1 + np.exp(-z[:m])), k), [tail_min + np.exp(np.clip(z[m], -12, 3))] * 20])
+    b = np.concatenate([np.repeat(4 / (1 + np.exp(-np.clip(z[:m], -30, 30))), k), [tail_min + np.exp(np.clip(z[m], -9, 3))] * 20])
     return Radial(0.0, 0.05, b)
 
 
-def test_min(p, lams, H, m, power, rng, starts=4):
-    n = 3
+def test_min(p, lams, H, m, power, rng, extra=2):
+    """H: function of lam; structured starting points (indicator-like, power-like) and random ones"""
     tail_min = 3.0 / p + 1e-4
-    warm = None
+    lgt = lambda b: np.log(b / (4 - b))
     for lam in lams:
-        best = (1e9, None)
-        inits = [warm] if warm is not None else []
-        for _ in range(starts):
+        h = H(lam)
+        inits = [np.concatenate([np.full(m, -12.0), [3.0]]),                                   # indicator of a ball
+                 np.concatenate([np.full(m, lgt(3.0 / p + .02)), [-4.0]]),                     # power, slightly above 3/p
+                 np.concatenate([np.full(m, lgt(max(3.0 / p - .5 * lam, .3))), [2.5]]),        # power below 3/p, then steep
+                 np.concatenate([np.full(m, lgt(3.0 / p * .9)), [2.5]])]
+        for _ in range(extra):
             inits.append(np.concatenate([rng.normal(-1.3, .5, m), [rng.normal(-1, 1)]]))
+        best = (1e9, None)
         for z0 in inits:
-            fun = lambda z: ratio(family(z, p, m, H, tail_min), lam, p, m * H + 6, dt=0.1)[0]
-            o = minimize(fun, z0, method='Nelder-Mead', options=dict(maxiter=500, maxfev=500, xatol=1e-3, fatol=1e-7))
+            fun = lambda z: ratio(family(z, p, m, h, tail_min), lam, p, m * h + 6, dt=0.1)[0]
+            o = minimize(fun, z0, method='Nelder-Mead', options=dict(maxiter=260, maxfev=260, xatol=1e-3, fatol=1e-8))
             if o.fun < best[0]:
                 best = (o.fun, o.x)
-        warm = best[1]
         z = best[1]
-        sl = 4 / (1 + np.exp(-z[:m]))
-        fine = ratio(family(z, p, m, H, tail_min), lam, p, m * H + 6, dt=0.025)[0]
-        print('  p=%g lam %.4f: smallest (||Mf||^p/||f||^p-1) found %.5f = %s   slopes %s tail %.3f'
-              % (p, lam, fine, '  '.join('%.3f lam^%d' % (fine / lam ** q, q) for q in power), np.round(sl, 2), tail_min + np.exp(np.clip(z[m], -12, 3))), flush=True)
+        fine = ratio(family(z, p, m, h, tail_min), lam, p, m * h + 6, dt=0.025)[0]
+        print('  p=%g lam %.5f: smallest (||Mf||^p/||f||^p-1) found %.6f = %s   slopes %s (blocks of length %.1f), tail %.3f'
+              % (p, lam, fine, ',  '.join('%.3f lam^%d' % (fine / lam ** q, q) for q in power),
+                 np.round(4 / (1 + np.exp(-np.clip(z[:m], -30, 30))), 3), h, tail_min + np.exp(np.clip(z[m], -9, 3))), flush=True)
 
 
 if __name__ == '__main__':
     rng = np.random.default_rng(3)
     test1()
     print('Test 2: smallest ratio over radial profiles, p=4 > n/(n-2)=3')
-    test_min(4.0, (0.2, 0.1, 0.05, 0.025), 1.5, 5, (2,), rng)
+    test_min(4.0, (0.2, 0.05, 0.0125, 0.00625), lambda l: 1.5, 4, (2,), rng)
     print('Test 3: endpoint p=3')
-    test_min(3.0, (0.2, 0.1, 0.05, 0.025), 3.0, 6, (1, 2), rng)
+    test_min(3.0, (0.2, 0.1, 0.05, 0.025, 0.0125), lambda l: max(1.5, 0.15 / l), 4, (1, 2), rng)
     print('Test 4: p=2 < 3')
-    test_min(2.0, (0.2, 0.05, 0.0125), 1.0, 5, (1,), rng, starts=3)
+    test_min(2.0, (0.2, 0.05, 0.0125), lambda l: 1.0, 4, (1,), rng, extra=1)

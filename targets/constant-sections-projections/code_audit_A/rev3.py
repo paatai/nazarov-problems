@@ -1,0 +1,162 @@
+# Curated by Paata Ivanisvili
+# Audit A, own code (d = 3), 80-bit arithmetic.  Bodies of revolution given by h(v)=H(<v,e>).
+#   p=H-yH', q=p+(1-y^2)H'', axial coordinate X=yH+(1-y^2)H', radius of the parallel sqrt(1-y^2) p.
+# Section area in direction u, <u,e>^2=1-x, plane <z,u>=s*tau:  A(x,tau)=(2/x) int sqrt(N_+) q dy, N=x(1-y^2)p^2-(1-x)(tau-X)^2.
+# A pair: K1 with polynomial H1; K2 with p2(+-y)^2=p1(+-y)^2 +- zeta(y) for y>=y0, zeta flat at y0.
+import numpy as np
+from mpmath import mp, mpf
+LD = np.longdouble
+mp.dps = 40
+def ld(v): return LD(mp.nstr(mpf(v), 30))
+def gauss(n):
+    from mpmath.calculus.quadrature import GaussLegendre
+    # nodes by Newton in mp
+    xs, ws = [], []
+    for i in range(n):
+        x = mp.cos(mp.pi*(i + mpf(3)/4)/(n + mpf(1)/2))
+        for _ in range(60):
+            p0, p1 = mpf(1), x
+            for k in range(2, n + 1): p0, p1 = p1, ((2*k - 1)*x*p1 - (k - 1)*p0)/k
+            dp = n*(x*p1 - p0)/(x*x - 1); dx = p1/dp; x -= dx
+            if abs(dx) < mpf(10)**-36: break
+        xs.append(x); ws.append(2/((1 - x*x)*dp*dp))
+    return np.array([ld(v) for v in xs][::-1]), np.array([ld(v) for v in ws][::-1])
+GX, GW = gauss(24)
+def pval(c, y):
+    r = np.zeros_like(y)
+    for a in c[::-1]: r = r*y + a
+    return r
+def pder(c): return np.array([k*c[k] for k in range(1, len(c))], LD)
+
+# --- piecewise Chebyshev interpolation with exact antiderivative (degree ND on each panel)
+ND = 22
+_th = np.array([ld(mp.cos(mp.pi*(2*k + 1)/(2*(ND + 1)))) for k in range(ND + 1)])
+_C = np.array([[ld((2 if j else 1)*mp.cos(mp.pi*j*(2*k + 1)/(2*(ND + 1)))/(ND + 1)) for k in range(ND + 1)] for j in range(ND + 1)])
+def cheb_int(c):          # antiderivative coefficients (axis 0), vanishing at -1
+    n = c.shape[0]; d = np.zeros((n + 1,) + c.shape[1:], LD); cc = np.concatenate([c, np.zeros((2,) + c.shape[1:], LD)])
+    d[1] = cc[0] - cc[2]/2
+    for j in range(2, n + 1): d[j] = (cc[j - 1] - cc[j + 1])/(2*j)
+    s = np.array([LD((-1)**j) for j in range(1, n + 1)]).reshape((n,) + (1,)*(c.ndim - 1))
+    d[0] = -(d[1:]*s).sum(axis=0); return d
+def clen(c, t):           # c: (deg+1, npts) coefficients gathered per point
+    b1 = np.zeros_like(t); b2 = np.zeros_like(t)
+    for a in c[:0:-1]: b1, b2 = 2*t*b1 - b2 + a, b1
+    return t*b1 - b2 + c[0]
+
+class Body:
+    """K2 = K1 + corrections by zeta(y)=W(y) P(v(y)), y0<=y<=1; zeta=None: K1 itself"""
+    def __init__(S, H1, y0=None, c=0, kap=0, coef=None, vmap=None):
+        S.H1 = np.asarray(H1, LD); S.D1 = pder(S.H1); S.D2 = pder(S.D1); S.y0 = y0; S.coef = coef
+        if y0 is None: return
+        S.u1 = 1 - y0; S.c = LD(c); S.kap = LD(kap); S.b = LD(vmap if vmap else 0.3)
+        umin = S.c/(S.c/S.u1 + 75) if S.c > 0 else S.u1*LD('1e-6')
+        ub = [LD(0), umin]
+        while ub[-1]*LD(1.45) < S.u1*LD(0.93): ub.append(ub[-1]*LD(1.45))
+        # refine the last panels
+        last = ub[-1]; k = 3
+        ub = ub + [last + (S.u1 - last)*LD(i)/k for i in range(1, k + 1)]
+        S.br = y0 + np.array(ub, LD); S.br[-1] = LD(1)
+        S.mid = (S.br[1:] + S.br[:-1])/2; S.hl = (S.br[1:] - S.br[:-1])/2
+        T = S.mid[None, :] + S.hl[None, :]*_th[:, None]                      # nodes (ND+1, panels)
+        S.J = {}
+        for sg in (1, -1):
+            f = S.dp(T.ravel(), sg).reshape(T.shape)/T**2
+            co = cheb_int(np.einsum('jk,kp->jp', _C, f))*S.hl[None, :]
+            tot = co.sum(axis=0); off = np.concatenate([[LD(0)], np.cumsum(tot)[:-1]]); co[0] += off; S.J[sg] = co
+    def vv(S, u): return 2*np.log1p(u/(S.b*S.u1))/np.log1p(1/S.b) - 1       # map [0,u1] -> [-1,1], finer near y0
+    def basis(S, y, n, der=False):
+        """W(y) T_j(v(y)), j<n; and derivatives"""
+        u = y - S.y0; pos = u > 0; uu = np.where(pos, u, S.u1)
+        W = np.where(pos, np.exp(-S.c*(1/uu - 1/S.u1))*(uu/S.u1)**S.kap, 0); v = np.clip(S.vv(uu), -1, 1)
+        T = np.zeros((n, len(y)), LD); T[0] = 1
+        if n > 1: T[1] = v
+        for j in range(2, n): T[j] = 2*v*T[j - 1] - T[j - 2]
+        if not der: return W*T
+        U = np.zeros((n, len(y)), LD); dT = np.zeros((n, len(y)), LD); U[0] = 1
+        if n > 1: U[1] = 2*v; dT[1] = 1
+        for j in range(2, n): U[j] = 2*v*U[j - 1] - U[j - 2]; dT[j] = j*U[j - 1]
+        dv = 2/np.log1p(1/S.b)/(S.b*S.u1 + uu)
+        return W*T, W*(dT*dv + T*(S.c/uu**2 + S.kap/uu))
+    def zeta(S, y, der=False):
+        n = len(S.coef)
+        if der:
+            B, dB = S.basis(y, n, True); return S.coef@B, S.coef@dB
+        return S.coef@S.basis(y, n)
+    def base(S, y):
+        H = pval(S.H1, y); h1 = pval(S.D1, y); h2 = pval(S.D2, y); return H, H - y*h1, h2
+    def dp(S, y, sg):
+        """p2(sg*y)-p1(sg*y) for y>=y0"""
+        p1 = S.base(sg*y)[1]; z = S.zeta(y); return sg*z/(np.sqrt(p1*p1 + sg*z) + p1)
+    def pqX(S, y):
+        H, p, h2 = S.base(y); q = p + (1 - y*y)*h2; X = y*H + (1 - y*y)*pval(S.D1, y)
+        if S.coef is None: return p, q, X
+        for sg in (1, -1):
+            i = sg*y > S.y0
+            if not i.any(): continue
+            a = np.minimum(sg*y[i], LD(1)); p1 = p[i]; z, dz = S.zeta(a, True); d = sg*z/(np.sqrt(p1*p1 + sg*z) + p1); p2 = p1 + d
+            k = np.clip(np.searchsorted(S.br, a, side='right') - 1, 0, len(S.hl) - 1); J = clen(S.J[sg][:, k], (a - S.mid[k])/S.hl[k])
+            H2 = H[i] - a*J                                       # H2(+-y)=H1(+-y)-y int dp(+-t)/t^2
+            dp1 = -y[i]*h2[i]; dp2 = (2*p1*dp1 + dz)/(2*p2)         # d/dy p2 at sg*a:  p2^2=p1^2+sg*zeta(sg*y)
+            p[i] = p2; q[i] = p2 - (1 - a*a)*dp2/y[i]; X[i] = (H2 - (1 - a*a)*p2)/y[i]
+        return p, q, X
+    def N(S, x, tau, y):
+        p, q, X = S.pqX(y); return x*(1 - y*y)*p*p - (1 - x)*(tau - X)**2
+    def ends(S, x, tau):
+        r = []
+        for sg in (1, -1):
+            lo, hi = LD(0.3)*np.sqrt(x), LD(1)
+            f = lambda t: S.N(x, tau, np.array([sg*t], LD))[0]
+            if f(hi) >= 0: r.append(LD(1)); continue
+            a, b, fa, fb = lo, hi, f(lo), f(hi)
+            for _ in range(200):                                   # bisection + secant (Illinois)
+                m = b - fb*(b - a)/(fb - fa)
+                if not (min(a, b) < m < max(a, b)): m = (a + b)/2
+                fm = f(m)
+                if fm == 0 or abs(b - a) < LD('1e-19'): break
+                if (fm > 0) == (fb > 0): b, fb = m, fm; fa = fa/2
+                else: a, fa = b, fb; b, fb = m, fm
+                if abs(fm) < LD('2e-20'): break
+            r.append(m)
+        return r[1], r[0]
+    def nodes(S, x, tau):
+        ym, yp = S.ends(x, tau); c = (yp - ym)/2; h = (yp + ym)/2
+        pts = [-h + c, h + c]
+        if S.y0 is not None:
+            g = [t for t in S.br if t < yp]; g2 = [-t for t in S.br if t < ym]; pts += g + g2
+        pts = np.unique(np.array(pts, LD)); ph = np.arcsin(np.clip((pts - c)/h, -1, 1)); ph[0] = -np.arcsin(LD(1)); ph[-1] = np.arcsin(LD(1))
+        # split long panels
+        q = [ph[0]]
+        for a, b in zip(ph[:-1], ph[1:]):
+            k = max(1, int(np.ceil(float((b - a)/0.45)))); q += [a + (b - a)*LD(i)/k for i in range(1, k + 1)]
+        ph = np.array(q, LD); hl = (ph[1:] - ph[:-1])/2; md = (ph[1:] + ph[:-1])/2
+        t = (md[:, None] + hl[:, None]*GX[None, :]).ravel(); w = (hl[:, None]*GW[None, :]).ravel()
+        y = c + h*np.sin(t); cs = h*np.cos(t); return y, w, cs
+    def AD(S, x, tau):
+        """A(x,tau) and D(x,tau)=int N^{-1/2}(tau-X) q dy"""
+        y, w, cs = S.nodes(x, tau); p, q, X = S.pqX(y); R = np.sqrt((x*(1 - y*y)*p*p - (1 - x)*(tau - X)**2)/cs**2)
+        return 2/x*np.sum(w*R*cs*cs*q), np.sum(w*(tau - X)*q/R)
+    def tau(S, x, t0=None):
+        a = LD(0) if t0 is None else t0; b = a + LD('1e-3'); fa, fb = S.AD(x, a)[1], S.AD(x, b)[1]
+        for _ in range(30):
+            c = b - fb*(b - a)/(fb - fa); a, fa = b, fb; b = c; fb = S.AD(x, b)[1]
+            if abs(b - a) < LD('1e-12'): break
+        return b
+    def M(S, x, t0=None):
+        if x == 1: return S.AD(x, LD(0))[0], LD(0)
+        t = S.tau(x, t0); return S.AD(x, t)[0], t
+    def lin(S, x, tau, n):
+        """derivative of M at this body in the directions zeta -> W T_j (Lemma 1.5): 2 int N^{-1/2} p q G_j dy, separately for y>0 and y<0"""
+        y, w, cs = S.nodes(x, tau); p, q, X = S.pqX(y); R = np.sqrt((x*(1 - y*y)*p*p - (1 - x)*(tau - X)**2)/cs**2); g = 2*w*p*q/R
+        out = np.zeros((2, n), LD); T = S.mid[None, :] + S.hl[None, :]*_th[:, None]
+        for i, sg in enumerate((1, -1)):
+            if (sg, n) not in S.__dict__.setdefault('_G', {}):
+                tt = T.ravel(); B = S.basis(tt, n); pp = S.pqX(sg*tt)[0]; f = (B/(2*pp*tt**2)).reshape((n,) + T.shape)
+                co = cheb_int(np.einsum('jk,nkp->jnp', _C, f))*S.hl[None, None, :]; tot = co.sum(axis=0)
+                co[0] += np.concatenate([np.zeros((n, 1), LD), np.cumsum(tot, axis=1)[:, :-1]], axis=1); S._G[(sg, n)] = co
+            co = S._G[(sg, n)]; j = sg*y > S.y0
+            if not j.any(): continue
+            a = np.minimum(sg*y[j], LD(1)); k = np.clip(np.searchsorted(S.br, a, side='right') - 1, 0, len(S.hl) - 1); t = (a - S.mid[k])/S.hl[k]
+            b1 = np.zeros((n, len(a)), LD); b2 = np.zeros((n, len(a)), LD)
+            for m in range(co.shape[0] - 1, 0, -1): b1, b2 = 2*t*b1 - b2 + co[m][:, k], b1
+            I = t*b1 - b2 + co[0][:, k]; out[i] = -sg*(I*a)@g[j]
+        return out

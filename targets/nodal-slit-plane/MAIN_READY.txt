@@ -1,11 +1,10 @@
 Curated by Paata Ivanisvili
-Target nodal-slit-plane (problem N093, part (a), m = 2, random plane wave included). Constructor A.
-F isotropic centred stationary Gaussian on R^2, 6 spectral moments, no spectral mass at 0. No sign or decay condition. Covers the random plane wave.
-1. A.s. every path to infinity contained in {F != 0} or in {F = 0} winds around every point infinitely often in both directions (limsup of the argument = +infinity, liminf = -infinity).
-2. A.s., simultaneously for all rays r, all components of {x not in r: F(x) != 0} and all level lines in R^2 minus r are bounded. In particular this holds simultaneously for all half-planes.
+Target nodal-slit-plane (problem N093, part (a), m = 2, random plane wave included). Constructor A. General version; replaces the versions before this time.
+F centred stationary Gaussian on R^2, 6 spectral moments, no spectral atoms, law invariant under SOME rotation by an angle that is not a multiple of pi (isotropic fields, random plane wave, fields with the symmetries of the square). No sign or decay condition, no uniqueness assumption.
+1. A.s. no path to infinity contained in {F != 0} or in {F = 0} has bounded argument. With a reflection symmetry each such path winds around every point infinitely often in both directions.
+2. A.s., simultaneously for all rays r, all components of {x not in r: F(x) != 0} and all level lines in R^2 minus r are bounded. In particular this holds simultaneously for all half-planes and all sectors of angle < 2 pi.
 3. Random spherical harmonics on the sphere cut along a great-circle arc: the nodal domain next to the tip of the cut has diameter O(1/n) in probability.
-4. The conclusions 1 and 2 also hold for fields with only the symmetries of the square (rotation by pi/2 or 2pi/3 and a reflection) if a.s. at most one component of {F > 0} is unbounded, e.g. if the spectral density is bounded below near 0 (Severo).
-Stronger than Theorem 1 of nodal-half-plane for fields invariant under all rotations; different proof, self-contained.
+KNOWN before (Muirhead-Rivera-Vanneuville 2023, Section 4.2): slabs, and components that meet the boundary of a half-plane or quarter-plane, for fields with the symmetries of the square and covariance tending to 0.
 Not claimed: boundedness in the whole plane.
-Time: 01:23 PT, 22 December 2026
-md5 of constructor_A.md: 6b0a0b489ea9f2f7373f6e1c6aab6cdf
+Time: 01:28 PT, 22 December 2026
+md5 of constructor_A.md: 485c925492604885b29550541ce39068

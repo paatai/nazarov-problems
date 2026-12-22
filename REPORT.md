@@ -8,8 +8,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 65 (citations in the README).
-- **Solved in this repository:** 79 (65 answered positively or constructively, 14 disproved).
-- **Partially solved in this repository:** 82 (the question itself remains open).
+- **Solved in this repository:** 80 (65 answered positively or constructively, 15 disproved).
+- **Partially solved in this repository:** 81 (the question itself remains open).
 - **Open, with no verified result of this project:** 11 (4 still open in the literature, 3 partially solved by others, 4 of unclear status).
 - **Papers:** 121 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 65 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 79 | answered by this project (65 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 82 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 80 | answered by this project (65 solved, 15 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 81 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 3 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -108,7 +108,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N113 | partial | The eighth Busemann-Petty problem - bodies of revolution in every dimension n ≥ 3 are ellipsoids | partial: in every dimension n ≥ 3 an origin-symmetric convex body of revolution that solves the eighth Busemann–Petty problem is an ellipsoid, with no smoothness assumption and no closeness to the ball. More generally this holds for all bodies invariant under … | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) |
 | N114 | partial | Constant perimeters of central sections - rigidity in C^2 near the ball, bodies of revolution, non-convex examples | partial: an origin-symmetric body whose radial function is C^2-close to a constant (\|∇ρ\|, \|∇²ρ\| ≤ 0.1 min ρ) and whose central sections all have the same perimeter is a ball, via an integration by parts along great circles and a half-derivative smoothing … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
 | N115 | partial | Uniqueness from perimeters of central sections - local uniqueness in C^2 near the ball | partial (modest): the local version is settled in C^2: two origin-symmetric bodies whose radial functions satisfy \|∇ρ\|, \|∇²ρ\| ≤ 0.1 min ρ and whose central sections have equal perimeters coincide, with a stability estimate (new as far as we can tell; shared … | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) |
-| N116 | partial | Planar Barker-Larman problem - rigidity near odd discs, rigorous near-counterexamples near the disc of radius sqrt 2 | partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N (so at least four) components; near a disc of radius sec(pi p/q) with q odd, two distinct such … | [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) |
+| N116 | disproved | Two different convex bodies in the plane, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture disproved) | disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ … | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) (in preparation); [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) |
 | N118 | partial | Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k | partial: the conjecture \|I_k K\| ≤ \|I_k B_K\| holds for all origin-symmetric star bodies K for which I_k K exists, when k < n/2 divides n, with equality only for centred ellipsoids (examples: k = 2 and every even n ≥ 6; k = 3 and n = 9, 12, 15, …); if n − k … | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) |
 | N120 | solved | Sharp constant in the Nazarov–Ryabogin–Yaskin auxiliary inequality | answer: the best constant in the auxiliary inequality of the source, an upper bound for the distance, in one direction, from the centroid of a normalized planar convex set to the centroid of its boundary, is κ = 0.0902865829…, the positive root of an explicit … | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) |
 | N121 | partial | Sharp distances between centres of convex bodies (Steiner point, centroids, mean width) | partial: for the Steiner point s and the centroid c, sup ⟨s(K) − c(K), u⟩/w_K(u) = (d−1)/d in every dimension d ≥ 2, not attained, with thin wedges extremal (new as far as we can tell); for the Steiner point and the boundary centroid the sharp constant is 1/2 … | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) |
@@ -209,7 +209,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 - `targets/ad-regular-zbar-kernel-2/`
 - `targets/almost-centered-lambda/`
-- `targets/barker-larman-planar-2/`
 - `targets/boundary-doubling-modulus/`
 - `targets/boundary-singular-set-dimension/`
 - `targets/burkholder-heat-flow/`
@@ -229,7 +228,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/jlm-critical-scale/`
 - `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra
 - `targets/landis-split-potentials/`
-- `targets/leja-complex-3/` — N162: Polynomial Lebesgue constants for τ-Leja sequences of the disc and of uniformly perfect subsets of circles; exp(C√n log n) for uniformly perfect plane sets; a separated Key Lemma fails in the plane
 - `targets/leja-smooth-curves/`
 - `targets/level-count-clt/`
 - `targets/lipschitz-cone-nodal-count/`
@@ -243,7 +241,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-variance-cubic/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/packing-cantor-sums-2/`
-- `targets/poincare-cube-lp-2/`
 - `targets/reflectionless-higher-codimension/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-null-forms-integer/`
@@ -260,7 +257,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-121 final papers (each passed two independent paper audits), 2548 pages in total.
+121 final papers (each passed two independent paper audits), 2551 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -269,13 +266,13 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
-| [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | — | 20 | in preparation |
-| [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) | N116 | 14 | final |
+| [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 20 | in preparation |
+| [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) | N116 | 15 | final |
 | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) | N066 | 13 | final |
 | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) | N204 | 13 | final |
 | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) | N022 | 13 | final |
 | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) | N012 | 17 | final |
-| [The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors](paper/bergman-angular-mass/main.pdf) | N062 | 11 | final |
+| [The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors](paper/bergman-angular-mass/main.pdf) | N062 | 12 | final |
 | [The Marshall–Smith inequality for Bergman functions without univalence](paper/bergman-angular-mass-sectors/main.pdf) | N062 | 8 | final |
 | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) | N185 | 14 | final |
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
@@ -339,7 +336,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) | N217 | 14 | final |
 | [Exponentially many maximal paths in directed last-passage percolation with countable or unbounded weights](paper/lpp-weights/main.pdf) | N211 | 29 | final |
 | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) | N024 | 12 | final |
-| [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) | N018, N023, N146, N231 | 9 | final |
+| [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) | N018, N023, N146, N231 | 10 | final |
 | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) | N138 | 25 | final |
 | [Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov](paper/nazarov-q11/main.pdf) | N229 | 14 | final |
 | [The fancy maximal function is not of weak type (1,1): an answer to a question of F. Nazarov](paper/nazarov-q9/main.pdf) | N237 | 19 | final |

@@ -1,3 +1,10 @@
+## Version 1.1 (01:31 PT, 22 December 2026): the one-sided (separated) bump conjecture is proved; the paper stays FINAL
+
+The introduction called the one-sided (separated) bump conjecture open in the refereed literature and Zhou's proof unchecked. Changed: the last sentences of Section 1.1, with the wording and the references of the sheets N020 and N021 (Y. Zhou; M. Pavlov; the independent proof on the sheet N020); entry [Zho] updated, entries [N020] and [Pav] added. The theorems of the paper concern the Bellman function (27); they do not depend on the status of the conjecture.
+No theorem, proof or number of a statement changed. The author line and the acknowledgment are unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+13 pages. `main.tex` md5 `10faf478a3f6e4cd0f28fee89a8e3e57`, `main.pdf` md5 `8516e383c09c62cbd3a12e6b3be1b5f7`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `44bb4d99dbfbfed8c1022edb41cc20a2`, `main.pdf` md5 `0acd347e63447ee3c46cab827e9f5d75`; its record follows.
+
 # Status — paper/bellman-bump
 
 - Target: bellman-bump (P087-Q3; problem N022). The question of F. Nazarov, A. Reznikov and A. Volberg in *Bellman approach to

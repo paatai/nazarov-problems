@@ -1,0 +1,15 @@
+control: nu at pi/2 minus (m+2j+1): ['-1.6e-10', '-3.2e-09', '-1.8e-07', '-2.4e-09']  values of the companion (54.50, 53.03; 51.38, 49.80): [54.5  53.03 51.38 49.8 ]
+(a) degree N=  7: no reversal for delta<=0.60
+(a) degree N= 13: delta_crit=0.22657, slope*degree=2.9968 (limit pi/2=1.5708), tan(delta)*mu_N=4.794
+(a) degree N= 25: delta_crit=0.09503, slope*degree=2.3830 (limit pi/2=1.5708), tan(delta)*mu_N=3.568
+(a) degree N= 51: delta_crit=0.04051, slope*degree=2.0669 (limit pi/2=1.5708), tan(delta)*mu_N=2.978
+(a) degree N=101: delta_crit=0.01878, slope*degree=1.8967 (limit pi/2=1.5708), tan(delta)*mu_N=2.682
+(a) degree N=201: delta_crit=0.00891, slope*degree=1.7903 (limit pi/2=1.5708), tan(delta)*mu_N=2.507
+(a) degree N=401: delta_crit=0.00429, slope*degree=1.7210 (limit pi/2=1.5708), tan(delta)*mu_N=2.398
+(b) degree N=  8: delta_crit=0.35502, slope*degree=2.9658 (limit pi/2=1.5708), tan(delta)*mu_N=5.139
+(b) degree N= 14: delta_crit=0.17800, slope*degree=2.5187 (limit pi/2=1.5708), tan(delta)*mu_N=3.990
+(b) degree N= 26: delta_crit=0.08524, slope*degree=2.2217 (limit pi/2=1.5708), tan(delta)*mu_N=3.317
+(b) degree N= 52: delta_crit=0.03861, slope*degree=2.0086 (limit pi/2=1.5708), tan(delta)*mu_N=2.892
+(b) degree N=102: delta_crit=0.01836, slope*degree=1.8727 (limit pi/2=1.5708), tan(delta)*mu_N=2.647
+(b) degree N=202: delta_crit=0.00881, slope*degree=1.7799 (limit pi/2=1.5708), tan(delta)*mu_N=2.492
+(b) degree N=402: delta_crit=0.00427, slope*degree=1.7163 (limit pi/2=1.5708), tan(delta)*mu_N=2.391

@@ -160,7 +160,7 @@ For n = 5, (3.2) is a finite identity between two quartic forms in 32 variables 
 - The statement for the L⁴ norm is not a consequence of interpolation between L² (norm 1) and L^∞ (norm κ), which gives only the constant κ^{1/2} > 1 at L⁴. So Theorem 2 needs its own proof.
 - Theorem 3 at p = 4/3 and f = x_1: equality. Theorem 3 at p = 1: the constant is attained asymptotically by f = h(n^{−1/2}Σx_j).
 
-## 5. Literature (searched 01:24–01:27 PT, after Sections 1–4 were on file)
+## 5. Literature (searched 01:24–01:25 PT, after Sections 1–4 were on file)
 
 - **Theorem 1 and c_1 = T_1 = √(2/π): known, in two preprints (not refereed, as far as we can see).** B.-X. Han, Y.-H. Wang, arXiv:2611.09620 (Theorem 1.1, Corollary 6.1), and T. S. Tomar, *The L¹ Poincaré constant of the Hamming cube*, preprint of 12 November 2026, doi:10.5281/zenodo.23715900 (abstract; its result is also stated to be formalized). By their own descriptions both use the mechanism of Section 1: an exact formula for coefficients of one sign, and a comparison of signs through the distributions sin²A/(πk−A)². Section 1 was found independently, but it should not be called new. The question was asked by Ivanisvili, Li, van Handel and Volberg, arXiv:1811.05584.
 - **Theorem 2 and Theorem 3 for 1 < p ≤ 4/3, in particular c_{4/3} = T_{4/3} = 1: not found.** Ivanisvili, Nazarov and Volberg, arXiv:1706.01930, Section 3.5, define c_p for real-valued f. Their Theorem 1.1 gives c_p ≥ s^p, s the smallest positive zero of ₁F₁(−p′/2; 1/2; x²/2), p′ = p/(p−1); for p = 4/3 this is (3−√6)^{2/3} ≈ 0.672 < 1. Durcik, Ivanisvili and Roos, arXiv:2407.12674, Section 1.5, write that the best L^p constant (for the norms, complex-valued f) is unknown except for p = 2; they obtain the constant 1 for Boolean-valued f. Recent work on ∇Δ^{−1/p} in L^p (arXiv:2609.03993, 2609.09040) and on the Riesz transforms for p ≥ 2 (arXiv:2606.20289) has no sharp constants. This was a short search, not a complete one.
@@ -169,4 +169,4 @@ For n = 5, (3.2) is a finite identity between two quartic forms in 32 variables 
 
 Files read in the repository: `blind_statements_A.md` only (and the rules file outside the repository). The names of the files in the target folder were displayed twice by a directory listing; none of these files was opened. Sections 1–4 were on file before any literature search. In the first search (01:24 PT) the result list contained one entry from a personal page connected with this project, on the sharp L¹ inequality, with about two lines of text (the statement of the L¹ inequality). It was not opened, and nothing was changed because of it.
 
-Finished 22 December 2026, about 01:30 PT.
+Finished 22 December 2026, 01:27 PT.

@@ -14,5 +14,6 @@ Test 1: n=3, p=4, f=(1+|x|^2)^(-beta/2)
   beta 0.950 lam 0.050: (||Mf||^p/||f||^p-1)/lam^2 =   26.130   max(Mf/f-1)/lam^2 =   16.280
   beta 0.950 lam 0.020: (||Mf||^p/||f||^p-1)/lam^2 =   39.783   max(Mf/f-1)/lam^2 =   30.928
   beta 0.950 lam 0.010: (||Mf||^p/||f||^p-1)/lam^2 =   47.758   max(Mf/f-1)/lam^2 =   40.344
-/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_blind_A/radial_tests.py:104: RuntimeWarning: overflow encountered in exp
-  b = np.concatenate([np.repeat(4 / (1 + np.exp(-z[:m])), k), [tail_min + np.exp(np.clip(z[m], -12, 3))] * 20])
+Test 2: smallest ratio over radial profiles, p=4 > n/(n-2)=3
+  p=4 lam 0.20000: smallest (||Mf||^p/||f||^p-1) found 0.053102 = 1.328 lam^2   slopes [0. 0. 0. 0.] (blocks of length 1.5), tail 20.836
+  p=4 lam 0.05000: smallest (||Mf||^p/||f||^p-1) found 0.018176 = 7.270 lam^2   slopes [0. 0. 0. 0.] (blocks of length 1.5), tail 20.836

@@ -384,3 +384,24 @@ Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck
 No theorem, proof or number changed.
 
 md5: `main.tex` 20c5612a575655a631b4902b1f6a4963, `main.pdf` 171196f54647aaf1c095bf7fba371f9c. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.2 (01:31 PT, 22 December 2026): the planar question is answered in a companion paper; status sentences only; the paper stays FINAL
+
+Reason: the planar conjecture of Barker and Larman is disproved (sheet N116, `targets/barker-larman-planar-2/AUDIT.md`; paper `paper/barker-larman-counterexample`). The sentences of this paper that call the question open are outdated. The general statement (every disc rB, r ≥ 1) was checked in both audits of the companion paper.
+
+1. Version line. Old: "\date{Version 1.1, 22 December 2026}" New: "\date{Version 1.2, 22 December 2026}"
+2. Abstract, second sentence. Old: "The question is open, even for bodies close to a disc. We study it through" New: "When this paper was written the question was open, even for bodies close to a disc; a companion paper now answers it in the negative, near every disc. We study it through"
+3. Abstract, last two sentences. Old: "We explain what is missing for an exact counterexample. The question itself remains open." New: "We explain what is missing for an exact counterexample near these bodies."
+4. Section 1.1, after the sentence on dimension 4. Old: "gives a negative answer in dimension~$4$ (see the last item of Section~\ref{subsec:previous})." New: "gives a negative answer in dimension~$4$ (see the last item of Section~\ref{subsec:previous}). The planar question is answered in the negative in the companion paper \cite{Iv2}: every $C^k$-neighbourhood of every disc $rB$, $r\ge1$, contains two different bodies with equal tangent chords. The results below are not affected."
+5. Section 1.4, after Theorem B. Old: "The bound in (b) says nothing about uniqueness in a full neighbourhood of the disc, which remains open (Section~\ref{sec:open})." New: "The bound in (b) says nothing about uniqueness in a full neighbourhood of the disc. There uniqueness fails \cite{Iv2}."
+6. Section 7, first paragraph. Old: "but we do not know whether an exact solution exists near them." New: "but we do not know whether an exact solution exists near them; those of \cite{Iv2} are close to discs."
+7. Section 8, item (1). Old: "\item The question of Barker and Larman, quoted in Section~\ref{subsec:question}, remains open, also in a small neighbourhood of the disc." New: "\item The question of Barker and Larman, quoted in Section~\ref{subsec:question}, has a negative answer near every disc \cite{Iv2}. Are there two different bodies with real-analytic boundaries and equal tangent chords? Describe all pairs."
+8. Section 8, item (3). Old: "but discs with even denominators come arbitrarily close (Remark~\ref{rem:evenclose})." New: "but discs with even denominators come arbitrarily close (Remark~\ref{rem:evenclose}). \emph{Answer:} no, for every $k$ \cite{Iv2}."
+9. Section 8, item (4). Old: "but it has no bounded inverse in general." New: "but it has no bounded inverse in general. \emph{Answer:} no, for every $k$ \cite{Iv2}."
+10. Section 8, item (5). Old: "Certify such bodies, and decide whether exact solutions exist." New: "Certify such bodies, and decide whether exact solutions exist near them; close to this disc they exist \cite{Iv2}."
+11. Bibliography, new entry. Old: "\bibitem[Joh17]{Joh17}" New: "\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{Planar convex bodies are not determined by the lengths of their chords tangent to a disc}, companion preprint, 2026.
+\bibitem[Joh17]{Joh17}"
+
+No theorem, proof or number changed. Items (2) and (6) of Section 8, Problems L*₁ and L*₂ and the remarks of Section 7 are unchanged: they concern analytic bodies near those of Theorem D, about which the companion paper says nothing. The new sentences were not read by the paper auditors.
+
+md5: `main.tex` bc20bfc69ac3612ada62d9b01348b3b8, `main.pdf` 3c45ddccb26b85d28b0509c8dda08d10. 15 pages (three references moved to a new page). Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

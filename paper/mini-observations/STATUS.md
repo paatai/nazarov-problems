@@ -1,3 +1,10 @@
+## Version 2.2 (01:31 PT, 22 December 2026): the one-sided (separated) bump conjecture is proved; the paper stays FINAL
+
+The paragraph on the separated bump conjecture in Section 1, "Scope and novelty", called the conjecture open in the refereed literature and Zhou's proof unchecked. It has now the wording and the references of the sheets N020 and N021 (Y. Zhou; M. Pavlov; the independent proof on the sheet N020); entry [Zho] updated, entries [N020] and [Pav] added. Proposition 1.1 concerns a different question and is not affected. The bibliography runs over to a tenth page.
+No theorem, proof or number of a statement changed. The author line and the acknowledgment are unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.2".
+10 pages. `main.tex` md5 `05acc92e18ced697129cf410f2b85cc8`, `main.pdf` md5 `6b117fcea10ce1cc7b5d9d2045cdd038`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `21ab4cc26732d44e9188c428023762fd`, `main.pdf` md5 `c3bc723abec9f0606d902069fc2898a8`; its record follows.
+
 # Status — paper/mini-observations
 
 - Results: O1, O2′, O4, O5 of targets/mini-observations (verified: hostile audit + blind reconstruction; AUDIT.md).

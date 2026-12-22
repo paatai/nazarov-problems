@@ -41,8 +41,7 @@ for trial in range(24):
         P = np.array([[i, j] for i in range(3) for j in range(3)][:n + 2], float) - 1 + .05 * rng.normal(size=(n + 2, 2)); m = np.ones(len(P))
     else: a = np.arange(n + 1) * 2 * np.pi / (n + 1); P = np.stack([np.cos(a), np.sin(a)], 1); m = np.ones(n + 1)
     X, da = grid(6.0, 260); v = np.sort(Mmu(X, P, m))[::-1]; area = np.arange(1, len(v) + 1) * da
-    sel = (area > 0.4) & (v > 1.3 * v[X[:, 0].argsort()[0]])  # levels whose set is resolved and inside the window
-    edge = np.abs(X).max(1) > 5.95; tmin = Mmu(X[edge], P, m).max() * 1.05
+    edge = np.abs(X).max(1) > 5.95; tmin = Mmu(X[edge], P, m).max() * 1.05      # only levels whose set is resolved and inside the window
     sel = (area > 0.4) & (v > tmin)
     r = (v * area)[sel].min() / m.sum(); worst = min(worst, r)
 print("(A) smallest value of t|{M mu > t}| / mu(R^2) over 24 measures and all resolved levels: %.3f (Theorem 2: >= 1)" % worst, flush=True)

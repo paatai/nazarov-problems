@@ -76,3 +76,9 @@ for EVERY set of real frequencies: the diagonal-dominance condition, the only pl
 positive definiteness. If the MPS error terms of Nazarov's proof do not use the dominance, this gives the inequality at Δ = 1 with rank
 weights for all nonnegative coefficients, in particular L_N(1) >= c log N. Checking the error terms (one-sidedness and local L^2
 bounds for the analytic completions) against the published proof in JKS / the survey JS.
+Check of Idea 8 against the survey's proof (JS, arXiv:2311.17714, §4.2, Lemmas 4.4–4.13), 02:05 PT: the analytic completions h_j are
+taken on the circle of length |I| from |f_j| restricted to I, so all L^2 bounds are local; Δ > 1 enters only in Lemma 4.4 (diagonal
+dominance) and through the δ-dependent decay of the smoothed cosine window. With a fixed φ = ψ*ψ~, targets u_j = 1 and a_j >= 0 the
+dominance is replaced by φ^ >= 0, and every other step goes through at Δ = 1 with absolute constants. **Candidate theorem:**
+Nazarov's inequality holds at the critical length for all nonnegative coefficients; in particular L_N(1) >= c log N.
+Next: write the proof in full, re-read it as a hostile referee, check the literature (JKS, JKSW, survey) for this statement.

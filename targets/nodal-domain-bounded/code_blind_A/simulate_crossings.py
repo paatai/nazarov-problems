@@ -17,7 +17,7 @@ for it in range(M):
                 for i in range(0,N-s+1,2*s):
                     for j in range(0,N-r*s+1,(r+1)*s):
                         c=cnt[s,r]; c[0]+=crossed(A[i:i+s,j:j+r*s]); c[1]+=1
-        c0=N//2; L,_=label(A==A[c0,c0],S if A[c0,c0] else S); ii,jj=np.nonzero(L==L[c0,c0])
-        diam.append(h*max(np.ptp(ii),np.ptp(jj)))
+        c0=N//2; L,_=label(A==A[c0,c0],S); ii,jj=np.nonzero(L==L[c0,c0])
+        diam.append(h*max(np.ptp(ii),np.ptp(jj)))        # larger side of the bounding box
 for r in (1,2,3): print("ratio %d:"%r,"  ".join("s=%.1f: %.3f+-%.3f"%(s*h,cnt[s,r][0]/cnt[s,r][1],(.25/cnt[s,r][1])**.5) for s in sizes))
 d=np.array(diam); print("P(diam G_0 > R):","  ".join("%g: %.3f"%(R,(d>R).mean()) for R in (3,6,12,24,48,96)))

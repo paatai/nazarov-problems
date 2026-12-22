@@ -1,33 +1,36 @@
 Curated by Paata Ivanisvili
 
-# N093. In the plane cut along a ray all nodal domains of the random plane wave are bounded
+# N093. In the plane cut along a ray all nodal domains are bounded: planar Gaussian fields with a rotation symmetry, the random plane wave included
 
-Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3), part (a), $m=2$. Target `nodal-slit-plane`. Constructor A. Started 01:10 PT, 22 December 2026.
+Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3), part (a), $m=2$. Target `nodal-slit-plane`. Constructor A. Started 01:10 PT, 22 December 2026; general version 01:40 PT.
 
-**Status: PROVED (partial answer to part (a); it covers the random plane wave).** Let $F$ be a smooth isotropic stationary Gaussian field on $\mathbb R^2$ whose spectral measure has no mass at $0$. Almost surely every path to infinity on which $F$ does not change sign winds around every point infinitely often in both directions. Hence, almost surely and simultaneously for all rays $r$, all components of $\{x\notin r:F(x)\ne0\}$ are bounded.
-Nothing is assumed about the sign or the decay of the covariance. For fields invariant under all rotations this is stronger than the known results on half-planes and quarter-planes (Muirhead–Rivera–Vanneuville 2023, Section 4.2: components that meet the boundary) and than the theorem in `nodal-half-plane`; the proof is different and shorter.
+**Status: PROVED (partial answer to part (a); it covers the random plane wave).** Let $F$ be a smooth stationary Gaussian field on $\mathbb R^2$ whose spectral measure has no atoms and whose law is invariant under *some* rotation by an angle that is not a multiple of $\pi$ (isotropic fields, fields with the symmetries of the square). Then almost surely no path to infinity on which $F$ does not change sign has a bounded argument.
+Hence, almost surely and simultaneously for all rays $r$, all components of $\{x\notin r:F(x)\ne0\}$ are bounded. If the law is also invariant under a reflection, every path to infinity in a nodal domain winds around every point infinitely often in both directions. Nothing is assumed about the sign or the decay of the covariance.
 
+**Known before.** Muirhead, Rivera and Vanneuville (Ann. Probab. 51 (2023), Section 4.2), for fields with the symmetries of the square and covariance tending to $0$, the random plane wave included: slabs contain no unbounded nodal line; no unbounded component of $\{F\ge0\}$ or $\{F\le0\}$ in a half-plane, and no unbounded nodal line in a quarter-plane, *meets the boundary*. All this is contained in Theorem 2.
 **Not claimed:** that the nodal domains in the whole plane are bounded. The soft properties used here do not exclude an analogue of the uniform spanning tree, which is infinite and whose branches wind without bound (Section 8).
 
 ---
 
 ## 1. Claims
 
-**(I)** $F$ is a real centred stationary Gaussian field on $\mathbb R^2$ whose law is invariant under rotations; its spectral measure $\rho$ ($\mathbb EF(x)F(y)=\int e^{i\langle x-y,\omega\rangle}d\rho(\omega)$, $\rho\ne0$) satisfies $\rho(\{0\})=0$ and $\int|\omega|^6d\rho<\infty$. Example: the random plane wave, $\rho$ uniform on the unit circle.
+$F$ is a real centred stationary Gaussian field on $\mathbb R^2$ with spectral measure $\rho$ (finite, nonzero, symmetric): $\mathbb EF(x)F(y)=\int e^{i\langle x-y,\omega\rangle}d\rho(\omega)$.
+
+**(R)** $\int|\omega|^6d\rho<\infty$; $\rho$ has no atoms; there is $\alpha\in\mathbb R\setminus\pi\mathbb Z$ such that the law of $F$ (equivalently, $\rho$) is invariant under the rotation by $\alpha$ about $0$.
+
+Examples: every isotropic $F$ with $\rho(\{0\})=0$ and $\int|\omega|^6d\rho<\infty$, in particular the random plane wave ($\rho$ uniform on the unit circle); fields with the symmetries of the square or of the regular triangle.
 
 $Z(F)=\{F=0\}$. A *path to infinity* is a continuous $\gamma:[0,\infty)\to\mathbb R^2$ with $|\gamma(t)|\to\infty$. For $x\in\mathbb R^2$ let $\vartheta_x(t)$ be a continuous branch of $\arg(\gamma(t)-x)$, defined for large $t$. A *ray* is a closed half-line $\{x+se:s\ge0\}$, $|e|=1$.
 
-> **Theorem 1.** Assume (I). Almost surely, for every path to infinity $\gamma$ contained in $\mathbb R^2\setminus Z(F)$ or in $Z(F)$ and for every $x\in\mathbb R^2$,
+> **Theorem 1.** Assume (R). Almost surely, for every path to infinity $\gamma$ contained in $\mathbb R^2\setminus Z(F)$ or in $Z(F)$ and for every $x\in\mathbb R^2$: $\limsup_{t\to\infty}\vartheta_x(t)$ and $\liminf_{t\to\infty}\vartheta_x(t)$ are infinite (each is $+\infty$ or $-\infty$). In particular $\vartheta_x$ is unbounded.
+> If the law of $F$ is also invariant under the reflection in some line (for instance, if $F$ is isotropic or has the symmetries of the square), then almost surely for all such $\gamma$ and $x$
 > $$\limsup_{t\to\infty}\vartheta_x(t)=+\infty,\qquad\liminf_{t\to\infty}\vartheta_x(t)=-\infty.$$
 
-> **Theorem 2.** Assume (I). Almost surely, simultaneously for all rays $r$: all components of $\mathbb R^2\setminus(Z(F)\cup r)$ are bounded, and for all $a\in\mathbb R$ all components of $\{F=a\}\setminus r$ are bounded.
-> In particular, simultaneously for all closed half-planes $H$, all components of $\{x\in H:F(x)\ne0\}$ are bounded.
-> More generally, simultaneously for all injective paths to infinity $\zeta$ whose argument about some point is bounded above or bounded below (rays, spirals), every path to infinity in $\mathbb R^2\setminus Z(F)$ or in $Z(F)$ meets $\zeta$.
+> **Theorem 2.** Assume (R). Almost surely, simultaneously for all rays $r$: all components of $\mathbb R^2\setminus(Z(F)\cup r)$ are bounded, and for all $a\in\mathbb R$ all components of $\{F=a\}\setminus r$ are bounded.
+> In particular, simultaneously for all closed half-planes $D$ and all closed sectors $D$ of angle $<2\pi$ (quarter-planes, three-quarter planes), all components of $\{x\in D:F(x)\ne0\}$ are bounded.
+> If the law of $F$ is also invariant under a reflection, then almost surely, simultaneously for all injective paths to infinity $\zeta$ whose argument about some point is bounded above or bounded below (rays, spirals), every path to infinity in $\mathbb R^2\setminus Z(F)$ or in $Z(F)$ meets $\zeta$.
 
 > **Corollary 3.** Let $f_n$ be the random spherical harmonic of degree $n$ (covariance $P_n(\cos d(x,y))$), $\sigma\subset\mathbb S^2$ a great-circle arc of length $l\in(0,\pi)$ with endpoint $p$, $q_n\notin\sigma$ the point at distance $\frac1n$ from $p$ on the great circle that contains $\sigma$, and $D_n$ the diameter of the component of $\{x\in\mathbb S^2\setminus\sigma:f_n(x)\ne0\}$ that contains $q_n$. Then $\lim_{R\to\infty}\limsup_{n\to\infty}\mathbb P\{D_n\ge R/n\}=0$.
-
-> **Theorem 4 (finite symmetry, uniqueness).** Let $F$ be a real centred stationary Gaussian field on $\mathbb R^2$ with $\int|\omega|^6d\rho<\infty$ whose spectral measure $\rho$ has no atoms. Assume that the law of $F$ is invariant under the rotation by $\pi/2$ or by $2\pi/3$ and under the reflection in some line, and that almost surely at most one component of $\{F>0\}$ is unbounded. Then the conclusions of Theorems 1 and 2 hold.
-> The last assumption is satisfied if $\int|\omega|^8d\rho<\infty$ and $\rho\ge c\,d\omega$ near $0$, $c>0$ (Severo). So the conclusions hold for all such fields with the symmetries of the square.
 
 Without the cut $\sigma$ the statement of Corollary 3 is equivalent to a positive answer to part (a) for the random plane wave, which is open.
 
@@ -37,15 +40,16 @@ Without the cut $\sigma$ the statement of Corollary 3 is equivalent to a positiv
 |---|---|
 | Theorem 1 | [proved], Sections 3–6; self-contained |
 | Theorem 2, Corollary 3 | [proved], Section 7 |
-| Theorem 4 | [proved], 6.6; the example uses Severo's uniqueness theorem (IMRN 2024, Theorem 1.1) |
 | boundedness in the whole plane for the random plane wave | open, not claimed |
 
 ## 3. Preliminaries
 
-**3.1 Regularity.** $F\in C^2$ a.s. As $\rho$ is rotation-invariant and not concentrated at $0$, $\mathbb E(\partial_eF)^2=\int\langle\omega,e\rangle^2d\rho>0$, and $F(0)$ is independent of $\nabla F(0)$; so $(F(0),\nabla F(0))$ is non-degenerate. By Bulinskaya's lemma and Rice's formula, almost surely $\nabla F\ne0$ on $Z(F)$, and $F$ has only simple zeros on each curve of a fixed countable family of lines and circles; the mean number of zeros on a curve of the family is at most $C$ times its length.
-So $Z(F)$ is a locally finite disjoint union of *loops* (Jordan curves) and *proper lines* (closed sets homeomorphic to $\mathbb R$). Let $\mathcal L$ be the set of proper lines in $Z(F)$. Every $L\in\mathcal L$ cuts the plane into two domains, both unbounded.
+Assume (R).
 
-**3.2 Ergodicity and symmetry.** $\rho$ has no atoms. So the translations of $\mathbb R^2$ act ergodically (Maruyama): *a translation-invariant event has probability $0$ or $1$.* The covariance is a function of $|x-y|$. So the law of $F$ is invariant under all rotations and reflections of the plane, and under $F\mapsto-F$.
+**3.1 Regularity.** $F\in C^2$ a.s. $\rho$ is not carried by a line through $0$: by the rotation symmetry it would then be carried by the intersection of two different lines through $0$, i.e. by $\{0\}$, but it has no atoms. So $\mathbb E(\partial_eF)^2=\int\langle\omega,e\rangle^2d\rho>0$ for all $e$; as $F(0)$ is independent of $\nabla F(0)$, the vector $(F(0),\nabla F(0))$ is non-degenerate. By Bulinskaya's lemma and Rice's formula, almost surely $\nabla F\ne0$ on $Z(F)$, and $F$ has only simple zeros on each curve of a fixed countable
+family of lines and circles; the mean number of zeros on a curve of the family is at most $C$ times its length. So $Z(F)$ is a locally finite disjoint union of *loops* (Jordan curves) and *proper lines* (closed sets homeomorphic to $\mathbb R$). Let $\mathcal L$ be the set of proper lines in $Z(F)$. Every $L\in\mathcal L$ cuts the plane into two domains, both unbounded.
+
+**3.2 Ergodicity.** $\rho$ has no atoms. So the translations of $\mathbb R^2$ act ergodically (Maruyama): *a translation-invariant event has probability $0$ or $1$, and a translation-invariant random variable is almost surely constant.* The law of $F$ is invariant under $F\mapsto-F$.
 
 **Lemma 3.1 (separation).** If $x,y\in\mathbb R^2\setminus Z(F)$ lie in different components of $\mathbb R^2\setminus Z(F)$, then some component $\Gamma$ of $Z(F)$ separates $x$ from $y$.
 *Proof.* Let $V$ be the component of $\mathbb R^2\setminus Z(F)$ that contains $x$, and $B$ the component of $\mathbb R^2\setminus\bar V$ that contains $y$. The boundary $\partial B$ is non-empty and contained in $Z(F)\cap\bar V$. Let $\Gamma$ be a component of $Z(F)$ that meets $\partial B$ at $p$. Near $p$ one side of $\Gamma$ belongs to $V$ and the other to $B$. As $F\ne0$ near $\Gamma$ off $\Gamma$, the same is true along all of $\Gamma$, and $\Gamma\subset\bar V$, so
@@ -108,27 +112,29 @@ it meets $\partial\mathcal H$ only in $(R,\vartheta_0)$, and it does not meet $\
 
 **6.1 Base points.** Let $\gamma$ be a path to infinity. For $x,y\in\mathbb R^2$ the angle between $\gamma(t)-x$ and $\gamma(t)-y$ tends to $0$. So $\vartheta_x(t)-\vartheta_y(t)$ converges to a multiple of $2\pi$. Hence it does not depend on $x$ whether $S^+(\gamma)=\limsup\vartheta_x$ is $+\infty$, $-\infty$ or finite, and in the last case the class of $S^+(\gamma)$ in $\mathbb R/2\pi\mathbb Z$ does not depend on $x$. This class is invariant under translations of $\gamma$, and if $\gamma$ is rotated by $\alpha$, then $\alpha$ is added to it. The same holds for $S^-$.
 
-**6.2 The ends of the nodal lines.** Let $j_0\in J$. Fix a branch of the argument along $E^1_{j_0}$. For large $R$ this is a lift $\tilde E^1_{j_0}$ of the tail to $\mathcal H$. For the other ends we choose the lifts of the tails (that is, the branches of the argument) so that, in accordance with (4.1), for $p\le j_0\le q$ the starting points on $\partial\mathcal H$ are ordered as
+**6.2 The ends of the nodal lines.** Suppose $\mathcal L\ne\varnothing$. Let $j_0\in J$. Fix a branch of the argument along $E^1_{j_0}$. For large $R$ this is a lift $\tilde E^1_{j_0}$ of the tail to $\mathcal H$. For the other ends we choose the lifts of the tails (that is, the branches of the argument) so that, in accordance with (4.1), for $p\le j_0\le q$ the starting points on $\partial\mathcal H$ are ordered as
 $$\tilde E^1_p<\dots<\tilde E^1_q<\tilde E^2_q<\dots<\tilde E^2_p<\tilde E^1_p+2\pi .\tag{6.1}$$
 Here $+2\pi$ means the shift of $\vartheta$ by $2\pi$. All these lifts and their shifts are pairwise disjoint. Put $x_j=S^+(\tilde E^1_j)$, $y_j=S^+(\tilde E^2_j)$ (these numbers do not depend on $R$). By Lemma 5.1 and (6.1)
 $$x_j\le x_k\ (j\le k),\qquad y_j\ge y_k\ (j\le k),\qquad x_j\le y_k\le x_j+2\pi\ (\text{all }j,k\in J).\tag{6.2}$$
-So either all $x_j,y_j$ are finite, or all are $+\infty$, or all are $-\infty$. In the first case $(x_j)_{j\in J}$ and $(y_j)_{j\in J}$ are bounded monotone sequences. Let
-$$\mathcal S=\{S^+(E)\bmod2\pi:E\text{ an end of some }L\in\mathcal L,\ S^+(E)\in\mathbb R\}\subset\mathbb R/2\pi\mathbb Z .$$
-*The closure of $\mathcal S$ is countable*, since the closure of the set of values of a bounded monotone sequence indexed by an interval of $\mathbb Z$ is countable. In particular $\mathcal S$ is not dense.
+So either all $x_j,y_j$ are finite, or all are $+\infty$, or all are $-\infty$.
 
-**6.3 No finite upper limit.** By 6.1, for every open arc $I\subset\mathbb R/2\pi\mathbb Z$ the event $\{\mathcal S\cap I\ne\varnothing\}$ is translation-invariant. So its probability is $0$ or $1$. If it were $1$ for all arcs with rational endpoints, $\mathcal S$ would be dense almost surely. So it is $0$ for some arc $I$. By 6.1 and the invariance of the law of $F$ under rotations it is $0$ for all arcs of the same length, and finitely many of them cover the circle. So $\mathcal S=\varnothing$ almost surely. The same argument applies to $S^-$.
+*The limiting directions.* Suppose that all are finite, and let
+$$A_-=\inf_{j\in J}x_j,\quad A_+=\sup_{j\in J}x_j,\quad B_+=\inf_{j\in J}y_j,\quad B_-=\sup_{j\in J}y_j;\qquad A_-\le A_+\le B_+\le B_-\le A_-+2\pi\tag{6.3}$$
+by (6.2). Let $c_+=\{A_+,B_+\}$ and $c_-=\{A_-,B_-\}$, regarded as sets of one or two points of the circle $\mathbb R/2\pi\mathbb Z$, and $\Xi=\{c_+,c_-\}$ (an unordered pair; $c_+=c_-$ is allowed). $\Xi$ does not depend on our choices: another choice of branches adds the same multiple of $2\pi$ to all numbers; if the numbering of $\mathcal L$ is reversed, then $(x_j,y_j)$ is replaced by $(y_j,x_j+2\pi)$, and $c_+$ and $c_-$ are exchanged. By 6.1 $\Xi$ is invariant under
+translations of $F$, and if $F$ is rotated by $\beta$, then $\Xi$ is rotated by $\beta$.
 
-**6.4 No spirals.** So almost surely, if $\mathcal L\ne\varnothing$, then $S^+(E)=+\infty$ for all ends or $S^+(E)=-\infty$ for all ends, and similarly for $S^-$. Let $C_-$ be the event that $\mathcal L\ne\varnothing$ and $S^+(E)=-\infty$ for all ends, i.e. $\vartheta\to-\infty$ along all ends, and $C_+$ the event that $\mathcal L\ne\varnothing$ and $\vartheta\to+\infty$ along all ends. $C_+$ and $C_-$ are translation-invariant and disjoint. A reflection of the plane exchanges them, so they have the same probability. So both have probability $0$. Hence almost surely
-$$S^+(E)=+\infty,\qquad S^-(E)=-\infty\qquad\text{for every end }E\text{ of every }L\in\mathcal L.\tag{6.3}$$
+**6.3 No finite limits.** *Almost surely, if $\mathcal L\ne\varnothing$, then $S^+(E)\in\{+\infty,-\infty\}$ for all ends $E$, with the same value for all ends; the same for $S^-$.*
+Suppose that with positive probability $\mathcal L\ne\varnothing$ and $S^+$ is finite for the ends. This event is translation-invariant, so it has probability $1$. $\Xi$ is a translation-invariant random variable with values in a compact metric space. So it is almost surely equal to a constant $\{c_+,c_-\}$. Let $O$ be the rotation by $\alpha$. As the law of $F$ is invariant under $O$, this constant satisfies $\{Oc_+,Oc_-\}=\{c_+,c_-\}$. So $O^2$, the rotation by $2\alpha\notin2\pi\mathbb Z$, maps $c_+$ onto itself and $c_-$ onto itself.
+A single point is not invariant under $O^2$. If $\{a,b\}$, $a\ne b$, is invariant under $O^2$, then $O^2$ exchanges $a$ and $b$, so $4\alpha\in2\pi\mathbb Z$, $2\alpha\equiv\pi$ and $b=a+\pi$ modulo $2\pi$. Hence $\alpha\equiv\pm\frac\pi2$, and $c_+$ and $c_-$ are pairs of antipodal points. Then $Oc_+\ne c_+$, so $Oc_+=c_-$ and $c_-\ne c_+$. On the other hand $B_+-A_+$ and $B_--A_-$ are numbers in $[0,2\pi]$ congruent to $\pi$; so both are equal to $\pi$. By (6.3) $A_-\le A_+$ and
+$A_++\pi=B_+\le B_-=A_-+\pi$. So $A_+=A_-$, $B_+=B_-$ and $c_+=c_-$, a contradiction. For $S^-$ the inequalities (6.2) hold in the same way by Lemma 5.1, and the argument is the same. $\square$
 
-**6.5 Arbitrary paths.** Let $\gamma$ be a path to infinity. If $\gamma\subset Z(F)$, then $\gamma$ is contained in some $L\in\mathcal L$. Let $\lambda:\mathbb R\to L$ be a homeomorphism, $\gamma(t)=\lambda(s(t))$. Then $|s(t)|\to\infty$, so $s(t)\to+\infty$ or $s(t)\to-\infty$, and $s(\cdot)$ takes all values near this limit. So the upper and lower limits of the argument along $\gamma$ are at least and at most those along an end of $L$, and (6.3) gives the claim.
+**6.4 Arbitrary paths.** *Almost surely, for every path to infinity $\gamma$ in $Z(F)$ or in $\mathbb R^2\setminus Z(F)$ we have $\mathcal L\ne\varnothing$, and $S^\pm(\gamma)$ is equal to the common value ($+\infty$ or $-\infty$) of $S^\pm(E)$, $E$ an end.*
+If $\gamma\subset Z(F)$, then $\gamma$ is contained in some $L\in\mathcal L$. Let $\lambda:\mathbb R\to L$ be a homeomorphism, $\gamma(t)=\lambda(s(t))$. Then $|s(t)|\to\infty$, so $s(t)\to+\infty$ or $s(t)\to-\infty$, and $s(\cdot)$ takes all values near this limit. So the upper and the lower limit of the argument along $\gamma$ are those along an end of $L$.
 
-Let $\gamma\subset\mathbb R^2\setminus Z(F)$. Then $\mathbb R^2\setminus Z(F)$ has an unbounded component, and by Lemma 3.2 there is $L\in\mathcal L$. Let $E$ be an end of $L$. Choose $R$ so that $L$ and $\gamma$ meet $\{|x|<R\}$; replace $E$ by its tail at $R$, and $\gamma$ by its part after its last point on $S_R$. Let $\tilde\gamma$ be a lift of $\gamma$ to $\mathcal H$; it starts at some $(R,\vartheta_1)$ and does not meet the lifts of $E$. Choose lifts $\tilde E$, $\tilde E'$ of $E$ that start to the left and to the right of $(R,\vartheta_1)$.
-By Lemma 5.1 $S^+(\tilde\gamma)\ge S^+(\tilde E)=+\infty$ and $S^-(\tilde\gamma)\le S^-(\tilde E')=-\infty$. With 6.1 this proves Theorem 1. $\square$
+Let $\gamma\subset\mathbb R^2\setminus Z(F)$. Then $\mathbb R^2\setminus Z(F)$ has an unbounded component, and by Lemma 3.2 there is $L\in\mathcal L$. Let $E$ be an end of $L$. Choose $R$ so that $L$ and $\gamma$ meet $\{|x|<R\}$; replace $E$ by its tail at $R$, and $\gamma$ by its part after its last point on $S_R$. Let $\tilde\gamma$ be a lift of $\gamma$ to $\mathcal H$; it starts at some $(R,\vartheta_1)$ and does not meet the lifts of $E$. Choose lifts $\tilde E$ and $\tilde E'$ of $E$ that start to the left and to the right of $(R,\vartheta_1)$; $\tilde E'$ is a shift of $\tilde E$ by a multiple of $2\pi$.
+By Lemma 5.1 $S^\pm(\tilde E)\le S^\pm(\tilde\gamma)\le S^\pm(\tilde E')$. With 6.3 this proves the claim, and with 6.1 the first part of Theorem 1.
 
-**6.6 Proof of Theorem 4.** $\rho$ is not carried by a line through $0$: if it were, by the rotation symmetry it would be carried by the intersection of two different lines through $0$, i.e. by $\{0\}$, but it has no atoms. So $(F(0),\nabla F(0))$ is non-degenerate, and 3.1, Lemma 3.1 and Lemma 3.2 hold; the translations are ergodic. As $-F\sim F$, also $\{F<0\}$ has at most one unbounded component. Each $L\in\mathcal L$ has an unbounded component of $\{F>0\}$ on one side and an unbounded component of $\{F<0\}$ on the other. If $L,L'\in\mathcal L$ were different, there
-would be three components of $\mathbb R^2\setminus(L\cup L')$; each of them contains an unbounded component of $\mathbb R^2\setminus Z(F)$, so there would be at least three of these. So $\#\mathcal L\le1$, and there are at most two ends. (Lemma 4.1 is not needed.) By (6.2) for one line, $S^+$ is finite for both ends, or $+\infty$ for both, or $-\infty$ for both. $\mathcal S$ is a translation-invariant random set with at most two elements. By ergodicity it is almost surely equal to a deterministic set. This set is invariant under a rotation of order
-$3$ or $4$, so if it is not empty, it has at least three elements. Hence $\mathcal S=\varnothing$ almost surely, and the same for $S^-$. Now 6.4 (with the given reflection) and 6.5 prove (6.3) and the conclusion of Theorem 1. The proof of Theorem 2 in Section 7 applies without change. $\square$
+**6.5 Reflections.** Let the law of $F$ be invariant under the reflection in a line. By 6.3 almost surely, if $\mathcal L\ne\varnothing$, one of the following holds: $S^+=+\infty$ and $S^-=-\infty$ for all ends; or $S^-=+\infty$ for all ends (event $C_+$: the arguments tend to $+\infty$ along all ends); or $S^+=-\infty$ for all ends (event $C_-$). $C_+$ and $C_-$ are translation-invariant and disjoint. The reflection exchanges them, so they have the same probability, and it is $0$ or $1$. So both have probability $0$. With 6.4 this proves the second part of Theorem 1. $\square$
 
 ## 7. Proofs of Theorem 2 and Corollary 3
 
@@ -137,68 +143,70 @@ components of $V\setminus\{|x|\le R\}$, $R\to\infty$, and so a path to infinity 
 
 *Level lines.* For $a\ne0$ every component of $\{F=a\}\setminus r$ is contained in a component of $\mathbb R^2\setminus(Z(F)\cup r)$. An unbounded component of $Z(F)\setminus r$ is an unbounded connected subset of some $L\in\mathcal L$, so it contains a path to infinity, which again contradicts Theorem 1.
 
-*Half-planes.* If $H$ is a closed half-plane, choose a ray $r$ in its complement.
+*Half-planes and sectors.* If $D$ is a closed half-plane or a closed sector of angle $<2\pi$, choose a ray $r$ in its complement.
 
-*Curves $\zeta$.* Let $\zeta$ be an injective path to infinity with $S^+(\zeta)<\infty$ (the case $S^-(\zeta)>-\infty$ is the same), and suppose that $\gamma\subset\mathbb R^2\setminus Z(F)$ or $\gamma\subset Z(F)$ is a path to infinity that does not meet $\zeta$. Choose $R$ so that both meet $\{|x|<R\}$, take the parts after the last points on $S_R$, a lift $\tilde\gamma$ and a lift $\tilde\zeta$ that starts to the right of $\tilde\gamma(0)$. By Lemma 5.1 $S^+(\tilde\gamma)\le S^+(\tilde\zeta)<\infty$, against Theorem 1. $\square$
+*Curves $\zeta$.* Let the law of $F$ be invariant under a reflection, let $\zeta$ be an injective path to infinity with $S^+(\zeta)<\infty$ (the case $S^-(\zeta)>-\infty$ is the same), and suppose that $\gamma\subset\mathbb R^2\setminus Z(F)$ or $\gamma\subset Z(F)$ is a path to infinity that does not meet $\zeta$. Choose $R$ so that both meet $\{|x|<R\}$, take the parts after the last points on $S_R$, a lift $\tilde\gamma$ and a lift $\tilde\zeta$ that starts to the right of $\tilde\gamma(0)$. By Lemma 5.1 $S^+(\tilde\gamma)\le S^+(\tilde\zeta)<\infty$, against the second part of Theorem 1. $\square$
 
 *Corollary 3.* Let $E(x)=\exp_p(x/n)$ and $g_n=f_n\circ E$, $\sigma=\{\exp_p(sv):0\le s\le l\}$ with $|v|=1$, $r=\{sv:s\ge0\}$; then $q_n=E(-v)$. For fixed $R>1$, $g_n$ converges in law in $C^2(\{|x|\le R+1\})$ to the random plane wave $F$. Let $\mathcal D_R(G)$ be the event that the component of $\{|x|\le R,x\notin r:G(x)\ne0\}$ that contains $-v$ meets $S_R$. Almost surely $Z(F)$ is transversal to $r$ and to $S_R$, $\nabla F\ne0$ on $Z(F)$, and $F\ne0$ at $0$, $Rv$, $-v$; so $\mathcal D_R$ is stable under small $C^1$ perturbations of $F$ and
 $\mathbb P(\mathcal D_R(g_n))\to\mathbb P(\mathcal D_R(F))$. For large $n$, $D_n\ge4R/n$ implies $\mathcal D_R(g_n)$. So $\limsup_n\mathbb P\{D_n\ge4R/n\}\le\mathbb P(\mathcal D_R(F))$. The events $\mathcal D_R(F)$ decrease in $R$, and on their intersection the component of $\mathbb R^2\setminus(Z(F)\cup r)$ that contains $-v$ is unbounded. By Theorem 2 $\mathbb P(\mathcal D_R(F))\to0$. $\square$
 
-*Remark.* The proofs use only: stationarity, ergodicity under translations, invariance of the law under rotations, reflections and $F\mapsto-F$, and the regularity in 3.1. So they apply to other isotropic smooth random fields and to other isotropic random planar colourings with locally finite smooth interfaces.
+*Remark.* The proofs use only: stationarity, ergodicity under translations, invariance of the law under one rotation by an angle $\alpha\notin\pi\mathbb Z$ and under $F\mapsto-F$ (for the last statements also under a reflection), and the regularity in 3.1. So they apply to other smooth random fields and to random planar colourings with locally finite smooth interfaces. For $\alpha\in\pi\mathbb Z$ there is no information: a field with nodal strips of a fixed direction is invariant under $x\mapsto-x$.
 
 ## 8. Bearing on the question, and what stays open
 
-*Part (a) for the random plane wave.* The only way in which a nodal domain of the random plane wave can be unbounded is that every path to infinity in it winds around every point infinitely often in both directions. If the plane is cut along a single ray, all nodal domains are bounded. The earlier results for the plane wave are those of Muirhead, Rivera and Vanneuville (2023, Section 4.2): no unbounded component of $\{F\ge0\}$ or $\{F\le0\}$ in a half-plane or a quarter-plane meets the boundary, and there is none in a slab. All of this is contained in Theorem 2 for isotropic fields (closed half-planes, quarter-planes and slabs lie in the complement of a ray).
+*Part (a) for the random plane wave.* The only way in which a nodal domain of the random plane wave can be unbounded is that every path to infinity in it winds around every point infinitely often in both directions. If the plane is cut along a single ray, all nodal domains are bounded.
+
+*Relation to Muirhead–Rivera–Vanneuville 2023.* They prove the statements quoted at the beginning, write that they "believe that $\{f=0\}\cap Q$ does not contain any unbounded components at all" ($Q$ a quarter-plane), and point out in their list of open problems that an extension of their method to arbitrary scales (with the box-crossing technique of Köhler-Schindler and Tassion) would require control of nodal lines in the three-quarter plane, "where the geometry of nodal lines is more complicated". Theorem 2 proves the first statement and provides the qualitative control in the three-quarter plane.
 
 *Why the method stops here.* It uses only soft properties of the field, and these do not exclude coexistence of unbounded nodal domains: the uniform spanning tree of $\mathbb Z^2$ and its dual are stationary, mixing, symmetric, both infinite; the winding number of a branch up to distance $R$ has variance of order $\log R$ (Kenyon 2000; from memory), so it is not confined on either side. See also Häggström–Mester 2009 for coexistence with finite energy.
 
-*What would suffice.* One equivariant quantity attached to an end that distinguishes a direction; or a bound for the probability of an arm that does not tend to $1$: $\lim_{R\to\infty}\mathbb P\{\text{some component of }\{F>0\}\text{ joins }\{|x|\le r\}\text{ to }S_R\}\le1-\varepsilon$ for arbitrarily large $r$ and one $\varepsilon>0$. For fields whose spectral measure is comparable to that of a nonnegative covariance the whole plane is settled in `nodal-domain-bounded`.
+*What would suffice.* A bound for the probability of an arm that does not tend to $1$: $\lim_{R\to\infty}\mathbb P\{\text{some component of }\{F>0\}\text{ joins }\{|x|\le r\}\text{ to }S_R\}\le1-\varepsilon$ for arbitrarily large $r$ and one $\varepsilon>0$. For fields whose spectral measure is comparable to that of a nonnegative covariance the whole plane is settled in `nodal-domain-bounded`.
 
 ## 9. Literature and verdict
 
-Closest earlier result for Gaussian fields: S. Muirhead, A. Rivera, H. Vanneuville (with an appendix by L. Köhler-Schindler), *The phase transition for planar Gaussian percolation models without FKG*, Ann. Probab. 51 (2023), no. 5, 1785–1829, arXiv:2010.11770, Section 4.2 (read): slabs, and components that meet the boundary of a half-plane or a quarter-plane, for fields with the symmetries of the square and covariance tending to $0$. Slit planes, sectors of angle $>\pi$ and winding are not considered. K. S. Alexander, Ann. Probab. 24 (1996), 1653–1674, was not accessible to us today; as quoted in the sheet it contains the alternative
-"bounded or treelike" and no statement on winding.
+Closest earlier result: S. Muirhead, A. Rivera, H. Vanneuville (with an appendix by L. Köhler-Schindler), *The phase transition for planar Gaussian percolation models without FKG*, Ann. Probab. 51 (2023), no. 5, 1785–1829, arXiv:2010.11770, Section 1.5 and Section 4.2 (read). Their proof for half-planes (Harris' argument with reflections and translations of nodal lines) is different. K. S. Alexander, Ann. Probab. 24 (1996), 1653–1674, was not accessible to us today; as quoted in the sheet it contains the alternative "bounded or treelike" and no statement on winding.
 
-The question for half-planes in percolation on $\mathbb Z^2$ was raised and answered for percolation on $\mathbb Z^2$ with finitely many infinite clusters by F. R. Klausen and N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026), and extended to unimodular planar maps by Á. Timár, arXiv:2603.13642 (2026). They need the finiteness of the number of infinite clusters, or insertion and deletion tolerance; neither is known for the random plane wave (F. Severo, IMRN 2024, no. 11, 9002–9009, states that uniqueness for the monochromatic wave is open). Slit planes and winding are not considered there. O. Häggström, P. Mester,
-Electron. Commun. Probab. 14 (2009), arXiv:1011.2872. At most two ends: R. M. Burton, M. Keane, Israel J. Math. 76 (1991), 299–316 (from memory); R. Lyons, Y. Peres, *Probability on Trees and Networks*, Exercise 7.24 (quoted by Klausen and Kravitz). Winding angles of arms in critical percolation: C.-L. Yao, arXiv:1310.1244 (abstract).
+Half-planes for percolation on $\mathbb Z^2$ with finitely many infinite clusters, without FKG: F. R. Klausen, N. Kravitz, arXiv:2602.12261 (2026); extension to unimodular planar maps: Á. Timár, arXiv:2603.13642 (2026). They need the finiteness of the number of infinite clusters, or insertion and deletion tolerance; neither is known for the random plane wave (F. Severo, IMRN 2024, no. 11, 9002–9009, states that uniqueness for the monochromatic wave is open). O. Häggström, P. Mester, Electron. Commun. Probab. 14 (2009), arXiv:1011.2872. At most two ends:
+R. M. Burton, M. Keane, Israel J. Math. 76 (1991), 299–316 (from memory); R. Lyons, Y. Peres, *Probability on Trees and Networks*, Exercise 7.24 (quoted by Klausen and Kravitz). Winding angles of arms in critical percolation: C.-L. Yao, arXiv:1310.1244 (abstract).
 
 Searched on arXiv (22 December 2026): "slit plane" and percolation (1, first-passage percolation), winding and "infinite cluster(s)" (2 and 1, critical percolation), "spiral" and "infinite clusters" (0), winding and "nodal lines" (33, solid state physics), "half-plane" and nodal and Gaussian (0), "random plane wave" and unbounded (0), "without FKG" (4). Nothing similar.
 
-- Theorems 1, 2 and 4: **NEW AS FAR AS WE CAN TELL.** The principle that an ergodic isotropic model has no distinguished direction is standard; its application to upper limits of arguments of ends, the comparison lemma, and the treatment of infinitely many ends by the order seem to be new.
+- Theorems 1 and 2: **NEW AS FAR AS WE CAN TELL** (beyond slabs, and beyond components that meet the boundary of a half-plane or quarter-plane, which are due to Muirhead, Rivera and Vanneuville). The principle that an ergodic model with a rotation symmetry has no distinguished direction is standard; its application to limits of arguments of ends, the comparison lemma, and the treatment of infinitely many ends by the order seem to be new.
 
 ## 10. Steps an auditor should attack hardest
 
-1. 6.2: that the lifts can be chosen as in (6.1) for all $j\in J$ at once and that $x_j,y_j$ do not depend on $R$; monotonicity by Lemma 5.1; the closure of $\mathcal S$ is countable. (Without the order, $\mathcal S$ could be dense, and 6.3 would give nothing.)
-2. Lemma 4.1, Step 2 ($K_{3,3}$) and Step 3 ($T\cap C_i$ is infinite).
-3. Lemma 5.1, upper limits: the curve $\zeta$, and that $r$ is bounded on its right side.
-4. 6.3 and 6.4: finite, $+\infty$ and $-\infty$ are treated separately; reflection symmetry is used only for the last case.
+1. 6.2: that the lifts can be chosen as in (6.1) for all $j\in J$ at once and that $x_j,y_j$ do not depend on $R$; monotonicity by Lemma 5.1; that $\Xi$ is canonical (reversal of the numbering).
+2. 6.3: the case $\alpha=\frac\pi2$; the constant $\Xi$ must be invariant under $O$, not the individual ends.
+3. Lemma 4.1, Step 2 ($K_{3,3}$) and Step 3 ($T\cap C_i$ is infinite). (Lemma 4.1 is needed only if $\mathcal L$ may be infinite.)
+4. Lemma 5.1, upper limits: the curve $\zeta$, and that $r$ is bounded on its right side.
 5. 4.3: the correspondence between sides of $L_j$ and regions of $A_R$ near $\infty$.
 6. Section 7: existence of a path to infinity in an unbounded component of $\mathbb R^2\setminus(Z(F)\cup r)$, simultaneously for all rays.
-7. A test: a stationary isotropic field with parallel nodal lines of random direction, $\cos(\langle x,e\rangle+\phi)$, has $\mathcal S\ne\varnothing$. It is not ergodic under translations. Where exactly does the proof fail? (In 6.3.)
+7. A test: the field $\cos(\langle x,e\rangle+\phi)$ with random $e$ and $\phi$ is stationary and isotropic and has parallel nodal lines. It is not ergodic under translations. Where exactly does the proof fail? (In 6.3.)
 
 ## 11. Proposed text for the sheet
 
-(If this is accepted, item (5) of `nodal-half-plane` can be reduced to the fields that are not covered here: no reflection symmetry or no rotation symmetry, or symmetries of the square without uniqueness.)
+(If this is accepted, items (5) and (6) of `nodal-half-plane` are only needed for fields without symmetry and for the rates.)
 
 ```latex
 \begin{quote}
 \textbf{Partial result: in the plane cut along a ray the answer to (a) is positive for the random plane wave.}
 
-Let $F$ be an isotropic centred stationary Gaussian field on $\R^2$ whose spectral measure $\rho$ satisfies $\rho(\{0\})=0$ and $\int|\lambda|^6d\rho<\infty$, for instance the random plane wave. No assumption is made on the sign or on the decay of the covariance.
+Let $F$ be a centred stationary Gaussian field on $\R^2$ whose spectral measure $\rho$ has no atoms and satisfies $\int|\lambda|^6d\rho<\infty$. Assume that the law of $F$ is invariant under some rotation by an angle that is not a multiple of $\pi$. This holds for isotropic fields, in particular for the random plane wave, and for fields with the symmetries of the square. No assumption is made on the sign or on the decay of the covariance.
 \begin{itemize}
-\item[(7)] Almost surely every path to infinity on which $F$ does not vanish winds around every point infinitely often in both directions: the upper and the lower limit of its argument are $+\infty$ and $-\infty$. The same holds for unbounded nodal lines.
-\item[(8)] Almost surely, for all rays $r\subset\R^2$ simultaneously, all connected components of $\{x\notin r:F(x)\ne0\}$ and all level lines of $F$ in $\R^2\setminus r$ are bounded.
+\item[(7)] Almost surely, for all rays $r\subset\R^2$ simultaneously, all connected components of $\{x\notin r:F(x)\ne0\}$ and all level lines of $F$ in $\R^2\setminus r$ are bounded. In particular all nodal domains of $F$ in a half-plane, and in every sector of angle less than $2\pi$, are bounded.
+\item[(8)] If the law of $F$ is also invariant under a reflection, then almost surely every path to infinity on which $F$ does not vanish winds around every point infinitely often in both directions: the upper and the lower limit of its argument are $+\infty$ and $-\infty$. The same holds for unbounded nodal lines.
 \end{itemize}
-For fields that have only the symmetries of the square, (7) and (8) hold if $\rho$ has eight moments, no atoms, and a density bounded below by a positive constant near $0$.
 \end{quote}
 
 \noindent\emph{Proof in brief.}
 \begin{itemize}
 \item \emph{Order.} By an amenability argument an unbounded nodal domain has at most two ends. So the unbounded nodal lines are ordered like an interval of $\Z$, and near infinity their ends are ordered like two monotone sequences.
 \item \emph{Comparison.} If two disjoint curves go to infinity, one can choose the branches of the arguments so that the upper limits $S^+$ satisfy $S^+(E)\le S^+(E')\le S^+(E)+2\pi$; the same for the lower limits.
-\item \emph{No direction.} If $S^+(E)$ is finite for one end, then it is finite for all ends, and by the first two steps the set $\mathcal S$ of all values $S^+(E)$ modulo $2\pi$ has a countable closure. $\mathcal S$ is invariant under translations of the field and rotates with the field. Translations are ergodic. So for every arc $I$ the probability of $\mathcal S\cap I\ne\varnothing$ is $0$ or $1$, and by isotropy it depends only on the length of $I$. Hence $\mathcal S$ is empty or dense, and the latter is impossible.
-\item \emph{No spiral.} If all arguments tended to $+\infty$, or all to $-\infty$, one of two events that are exchanged by reflections would have probability $1$. So $S^+=+\infty$ and $S^-=-\infty$ for all ends of nodal lines, and by comparison for all paths in nodal domains. A path that avoids a ray has bounded argument; so there is none.
+\item \emph{No direction.} If $S^+$ is finite for one end, then it is finite for all ends, and along the two monotone sequences the values $S^+$ converge. This gives a configuration $\Xi$ of at most two pairs of points on the circle of directions. $\Xi$ is invariant under translations of $F$ and rotates with $F$. Translations are ergodic, so $\Xi$ is deterministic; hence it is invariant under the given rotation. By the order of the ends this is impossible. So $S^+$ and $S^-$ are infinite for all ends, and by comparison for all paths in nodal domains.
+\item \emph{Conclusion.} A path that avoids a ray has bounded argument. This proves (7). If all arguments tended to $+\infty$, or all to $-\infty$, one of two events that are exchanged by reflections would have probability $1$. This proves (8).
 \end{itemize}
 
-\noindent\emph{Novelty and credit.} Muirhead, Rivera and Vanneuville \cite{MRV23} excluded, for the random plane wave and other fields with the symmetries of the square, unbounded components that meet the boundary of a half-plane or of a quarter-plane. For percolation on $\Z^2$ with finitely many infinite clusters, Klausen and Kravitz \cite{KK26} excluded coexistence in half-planes without the FKG inequality. (8) is stronger than these statements for isotropic fields, and the method is different. The whole plane remains open; the uniform spanning tree shows that these soft arguments cannot settle it.
+\noindent\emph{Novelty and credit.} Muirhead, Rivera and Vanneuville \cite{MRV23} excluded, for the random plane wave and other fields with the symmetries of the square, unbounded nodal lines in slabs and unbounded components that meet the boundary of a half-plane or of a quarter-plane. For percolation on $\Z^2$ with finitely many infinite clusters, Klausen and Kravitz \cite{KK26} excluded coexistence in half-planes without the FKG inequality. (7) is stronger, and the method is different. The whole plane remains open; the uniform spanning tree shows that these soft arguments cannot settle it.
 ```
+
+Bibliography entry to add: `KK26`: F. R. Klausen, N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026).

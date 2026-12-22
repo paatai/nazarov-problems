@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Subject.** F. L. Nazarov (The Bang solution of the coefficient problem, 1997, Part 3 "How about U(𝕋)?" and Part 5) asks whether U(𝕋), the space of functions with uniformly convergent Fourier series, is large with respect to every real system with (B) ‖Σc_jψ_j‖_2 ≤ (Σc_j²)^{1/2} and (N_β) ∫|ψ_j| ≥ β > 0.
 
-## Verdict (22 December 2026, 01:24 PT): VERIFIED — N139 is SOLVED (affirmative)
+## Verdict (22 December 2026, 01:25 PT): VERIFIED — N139 is SOLVED (affirmative)
 1. **Theorem 1.** For every finite or countable real system with (B) and (N_β) and all a_j ≥ 0 with Σa_j² ≤ 1 there is a real F ∈ U(𝕋) with |(F,ψ_j)| ≥ a_j for all j and ‖F‖_U ≤ C_0β^{−3}log(2/β), C_0 absolute. **Corollary.** Under (B), U(𝕋) is large if and only if inf_j∫|ψ_j| > 0. The same for complex-valued systems.
 2. **Theorem 2.** Let X ⊂ L²(μ) be a Banach space, ‖f‖_2 ≤ ‖f‖_X, μ a probability measure, such that every f with ‖f‖_∞ ≤ 1 can be approximated in L² with any error δ ≤ 1/2 by some g ∈ X with ‖g‖_X ≤ Aδ^{−θ}. Then X is large with respect to all systems with (B) and (N_β). Claimed and checked twice for θ < 1; true for every θ > 0, and for the cost A·exp(bδ^{−α}), α < 2/3 (addition of the second proof, see below).
 
@@ -31,7 +31,7 @@ Optional remarks of the audit: S1 (spaces with Kislyakov's properties A1, A2) is
 
 ## Known and new
 - *Known.* L^p, 2 ≤ p ≤ ∞, and C(T) (Nazarov 1997); U(𝕋) with a loss of a power of |log a_j| (Nazarov 1997); U(𝕋) for orthonormal systems bounded in L^s, s > 2 (Kislyakov 1988; for bounded systems by the method of de Leeuw, Kahane and Katznelson); the correction theorem (Kislyakov 1995). Bang's method in the form of Nazarov is the first step of both proofs. Quadratic penalties at earlier maximum points: Ekeland 1974, Borwein–Preiss 1987.
-- *New as far as we can tell:* Theorems 1 and 2, the Corollary, the consequences for N141 and N142 for spaces that approximate the bounded functions, and the additions. The searches are listed in Section 6 of the audit and Section 12 of the reconstruction. Not seen: S. V. Kislyakov, Banach spaces and classical harmonic analysis, Handbook of the Geometry of Banach Spaces, Vol. 1 (2001), 871–898; it should be looked at before a publication.
+- *New as far as we can tell:* Theorems 1 and 2, the Corollary, the consequences for N141 and N142 for spaces that approximate the bounded functions, and the additions. The searches are listed in Section 6 of the audit and Section 12 of the reconstruction. After the audit the recorder also searched Zenodo (12 queries, and 10 through DataCite), HAL, OSF, figshare, the preprints in Crossref, GitHub and one further preprint server (9 queries): no earlier answer. Not seen: S. V. Kislyakov, Banach spaces and classical harmonic analysis, Handbook of the Geometry of Banach Spaces, Vol. 1 (2001), 871–898; it should be looked at before a publication.
 
 ## Consequences
 For X = U(𝕋), and for every X as in Theorem 2 with ‖f‖_X ≥ c_0‖f‖_p for some p > 2, and every system with (B): largeness, Nazarov's dual condition (N141), uniform solvability of the finite subsystems (N142) and inf_j∫|ψ_j| > 0 are equivalent. The general questions N141 and N142 stay open.

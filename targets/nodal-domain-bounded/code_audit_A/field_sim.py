@@ -29,7 +29,8 @@ def circuit(M, n):
 
 
 ns = int(sys.argv[1]) if len(sys.argv) > 1 else 60
-for b in [2.05, 2.5, 4.0, None]:
+B = [None if v == 'BF' else float(v) for v in sys.argv[2:]] or [2.05, 2.5, 4.0, None]   # None: Bargmann-Fock
+for b in B:
     S = np.exp(-W2 / 2) if b is None else (b - 2 + W2) * np.exp(-W2 / 2)
     S = np.sqrt(S / S.sum())
     k = np.real(np.fft.ifft2(S**2)) * N * N

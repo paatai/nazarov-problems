@@ -30,6 +30,7 @@
 (\ref{it:disc})~Polynomial growth of $\Lambda_n$ for all $\tau$-Leja sequences of every compact set between a circle and the closed disc bounded by it, for every
 $\tau\in(0,1]$ and every starting point, with an exponent that depends only on $\tau$;
 (\ref{it:rate})~$\Lambda_n\le\exp(C\sqrt n\log n)$ for every compact set with a H\"older continuous Green function, in particular for every uniformly perfect $K\subset\C$;
+(\ref{it:most})~for these sets, polynomial bounds for most of the fundamental Lagrange polynomials, which give no new bound for $\Lambda_n$;
 (\ref{it:circ})~the bound of \cite{AN}, with twice the exponent, on every regular compact subset of a circle, hence polynomial growth on the uniformly perfect ones;
 (\ref{it:key})~the natural planar substitute for the Key Lemma, a Key Lemma for mutually separated points, is false on the closed disc.
 All new as far as we can tell. Open: polynomial growth for general uniformly perfect $K\subset\C$. See the section \emph{Our progress} below.
@@ -82,7 +83,14 @@ $\operatorname{dist}(z,K)\le1$, for some $A\ge1$ and $b\in(0,1]$; every uniforml
 \[
 c^m\le\|w_m\|_K\le c^m\exp(C\log^2m),\qquad\Lambda_n\le\exp(C\sqrt n\,\log n),
 \]
-\emph{where $C$ depends only on $A$, $b$, $\tau$, $c$ and $\operatorname{diam}K$.} The bound for $\Lambda_n$ is weaker than the polynomial growth asked for.
+\emph{where $C$ depends only on $A$, $b$, $\tau$ and $c$.} The bound for $\Lambda_n$ is weaker than the polynomial growth asked for.
+\item\label{it:most} \textbf{Most fundamental polynomials.} \emph{For $K$ as in (\ref{it:rate}) let $L_{k,n}(z)=\prod_{j<n,\,j\ne k}(z-x_j)/(x_k-x_j)$. There is $C$, depending only on the
+quantities named in (\ref{it:rate}), such that for all $n\ge2$}
+\[
+n^{-C}\,\frac{\|w_n\|_K}{c^n}\le\Bigl(\prod_{k<n}\|L_{k,n}\|_K\Bigr)^{1/n}\le n^{C}\,\frac{\|w_n\|_K}{c^n}\le\exp(C\log^2n),
+\]
+\emph{and such that, for all $N\ge2$ and $\varepsilon\in(0,1)$, all but at most $\varepsilon N^2$ of the pairs $(k,n)$ with $k<n\le N$ satisfy $\|L_{k,n}\|_K\le N^{C/\varepsilon}$.} This does
+not bound the largest of the norms $\|L_{k,n}\|_K$, and it gives no new bound for $\Lambda_n$.
 \item\label{it:circ} \textbf{Subsets of circles.} \emph{If $K$ is regular and contained in a circle, then}
 \[
 \Lambda_n\le C_\tau\,n\Bigl[\frac{\operatorname{diam}K}{\tau\delta}\,e^{nG(\delta)}\Bigr]^{2\kappa}\quad(n\ge2,\ \delta>0),\qquad\kappa=\frac98+\frac2\lambda\log\frac1\tau,
@@ -129,11 +137,11 @@ $ce^{Ar^b}$. So for distinct $y_1,\dots,y_k\in K$ the measure $\frac1k\sum_i\sig
 \end{equation}
 \emph{Norms.} Let $\beta_m=\log(\|w_m\|_K/c^m)$; $\beta_m\ge0$ is classical, and $\beta_0=0$. Fix $N\ge2$. Since $\log\|w_i\|_K\le\log|w_i(x_i)|+\log\frac1\tau$ and
 $w_i(x_i)=w_a(x_i)\prod_{a\le j<i}(x_i-x_j)$, summation over $a\le i<m$ and \eqref{eq:block} with $r=N^{-1/b}$ give
-\[
+\begin{equation}\label{eq:avg}
 \frac1{m-a}\sum_{i=a}^{m-1}\beta_i\ \le\ \beta_a+C_1\log N\qquad(0\le a<m\le N).
-\]
-Suppose that $\beta_i\ge\beta_m-s(m-i)-e$ for all $0\le i\le m\le N$; with $e=0$ and $s=s_0=\log(\operatorname{diam}K/c)$ this is trivial. If we insert it on the left side, we obtain
-$\beta_a\ge\beta_m-\frac s2(m-a)-(e+\frac s2+C_1\log N)$: the slope is halved. After $\lceil\log_2N\rceil$ such steps the choice $a=0$, $m=N$ gives $0=\beta_0\ge\beta_N-C\log^2N$.
+\end{equation}
+Let $n=N-1$ and let $B_t$ be the average of $\beta_{n-t},\dots,\beta_n$, $0\le t\le n$. By \eqref{eq:avg}, $B_t\le\beta_{n-t}+C_1\log N$. Since $(t+1)B_t=tB_{t-1}+\beta_{n-t}$, this gives
+$B_{t-1}\le B_t+\frac{C_1}t\log N$ for $1\le t\le n$. Summation over $t$ yields $\beta_n=B_0\le B_n+C\log^2N$, and $B_n\le C_1\log N$ because $\beta_0=0$.
 
 \emph{Lebesgue constants.} By \cite[Lemma~1]{AN}, whose proof holds in $\C$, $|x_i-x_j|\ge2r$ for $i<j<n$ with $r=\frac\tau4e^{-A}n^{-1/b}$. Let $\nu=\frac1n\sum_{j<n}\sigma_{x_j}$. From
 $|w_m(x_m)|\ge\tau c^m$ we get $I(\nu)\le V+C\frac{\log n}n$ and then $I(\nu-\mu)\le C\frac{\log n}n$, while $I(\sigma_a-\mu)\le C\log n$ for $a\in K$. The energy form is positive on measures of
@@ -141,10 +149,26 @@ total mass zero; so, by the Cauchy--Schwarz inequality, $\sum_{j<n}\iint\log\fra
 $\log\frac1{|a-x_j|}$. If $a=x_k$, they are equal to it for $j\ne k$, and the term with $j=k$ is $\log\frac1r$. Hence $\|w_n\|_K\le c^n\exp(C\sqrt n\log n)$ and
 $|w_n'(x_k)|\ge c^n\exp(-C\sqrt n\log n)$. Finally $\|w_n/(z-x_k)\|_K\le Cn^{1/b}\|w_n\|_K$ by the Bernstein--Walsh inequality, and $\Lambda_n\le n\max_k\|L_{k,n}\|_K$.
 
-\textbf{Credit for (\ref{it:disc}) and (\ref{it:rate}).} New as far as we can tell. The two-sided switching of reference points and Elementary Inequality~1 are from \cite{AN}, the energy argument for $\Lambda_n$ is that of \cite{Pr}, and the
-averaged inequality for $a=0$ is Steinerberger's \cite{St}. New are the use of reference points that are not nodes, which exist near every interior node by the Poisson--Jensen formula, and the
-use of all windows in the averaged inequality. If $\Lambda_n$ grows polynomially, so does $\|w_n\|_K/c^n$, because $\|w_n\|_K\le(1+\Lambda_n)\|T_n\|_K$ for the monic Chebyshev
-polynomial $T_n$ and $\|T_n\|_K\le n^Cc^n$ for these $K$; so the bound for $w_m$ is of interest where polynomial growth of $\Lambda_n$ is not known.
+\textbf{Credit for (\ref{it:disc}) and (\ref{it:rate}).} New as far as we can tell. The two-sided switching of reference points and Elementary Inequality~1 are from \cite{AN}, the energy argument for $\Lambda_n$ is that of \cite{Pr}, and
+\eqref{eq:avg} for $a=0$ is Steinerberger's averaging argument \cite{St}. New are the use of reference points that are not nodes, which exist near every interior node by the Poisson--Jensen formula, and the
+use of \eqref{eq:avg} for all windows. Small discrete energy of $x_0,\dots,x_{n-1}$ alone cannot give a better bound for $\|w_n\|_K/c^n$
+than $\exp(C\sqrt{n\log n})$, by an example on the disc \cite[Example~2.8]{Pr}. By (\ref{it:most}), polynomial growth of $\Lambda_n$ implies that of $\|w_n\|_K/c^n$; so the bound for $w_m$ is of interest where polynomial growth of
+$\Lambda_n$ is not known.
+
+\textbf{Proof of (\ref{it:most}).} Let $G_n$ be the geometric mean of $\|L_{k,n}\|_K$ over $k<n$. By the last step of the proof of (\ref{it:rate}),
+$\|L_{k,n}\|_K\le Cn^{1/b}\|w_n\|_K/|w_n'(x_k)|$, and $|L_{k,n}(x_n)|=|w_n(x_n)|/(|x_n-x_k|\,|w_n'(x_k)|)$. Since $\prod_{k<n}|w_n'(x_k)|=\prod_{1\le j<n}|w_j(x_j)|^2$ and
+$\prod_{k<n}|x_n-x_k|=|w_n(x_n)|$, we obtain
+\[
+\Bigl(|w_n(x_n)|^{n-1}\prod_{1\le j<n}|w_j(x_j)|^{-2}\Bigr)^{1/n}\le G_n\le Cn^{1/b}\,\|w_n\|_K\Bigl(\prod_{1\le j<n}|w_j(x_j)|\Bigr)^{-2/n}.
+\]
+By the $\tau$-Leja property $\log|w_j(x_j)|=j\log c+\beta_j+O(1)$. So $\log G_n=\beta_n-\frac2n\sum_{j<n}\beta_j+O(\log n)$, and by \eqref{eq:avg} with $a=0$ this is $\beta_n+O(\log n)$, the first
+claim. Again by \eqref{eq:avg}, $\sum_{n\le N}n\log G_n\le CN^2\log N$. Since $\|L_{k,n}\|_K\ge|L_{k,n}(x_k)|=1$, all terms are non-negative, and at most $\varepsilon N^2$ pairs have
+$\log\|L_{k,n}\|_K>\frac C\varepsilon\log N$. New as far as we can tell, but a short consequence of (\ref{it:rate}). The formula for the product of the values $|L_{k,n}(x_n)|$ is in \cite[(12)]{Po},
+where it serves for a lower bound of $\Lambda_n$; for Leja sequences of the disc started on the circle all $\|L_{k,n}\|_K$ are bounded \cite{Ir}.
+
+\textbf{Leja polynomials off $K$.} For $K$ as in (\ref{it:rate}) the function $n(g+\log c)+\beta_n-\log|w_n|$ is harmonic and non-negative in the unbounded component $\Omega$ of $\C\setminus K$, and its
+value at $\infty$ is $\beta_n$. So Harnack's inequality (Siciak \cite[(2.12)]{Si}) gives $\log|w_n|=n(g+\log c)+O(\log^2n)$ uniformly on compact subsets of $\Omega$, and hence
+$\sum_{j<n}x_j^m=n\int t^m\,d\mu(t)+O(\log^2n)$ for every fixed $m\ge1$. With the error $O(\sqrt n\,\log n)$ this is due to Pritsker \cite[Theorem~2.2, Corollaries~2.3 and~2.5]{Pr}.
 
 \textbf{Proof of (\ref{it:circ}): M\"obius transfer.} The ratio $I_\tau(y_0,\dots,y_q)$ of \cite{AN} changes under a M\"obius map $\varphi$ by the factor
 $\prod_{i\ge1}(|\varphi'(y_0)|/|\varphi'(y_i)|)^{e_i/2}$ with integers $e_i\ge0$, $\sum e_i=q-1$. For points on a circle, putting the pole at the antipode
@@ -189,7 +213,8 @@ polynomial in $D/\Delta$. The ingredients are classical: the bit-reversal Leja s
 (\cite{CP}; \cite[Theorem~2.2]{Ch}), and the quotient $I_\tau$ of \cite{AN}. A second proof, with golden-ratio rotations on the circles in place of
 binary blocks, works under the Sudler-product hypothesis used above.
 
-\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$. A Key Lemma for mutually separated points is
+\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$. For $K$ as in (\ref{it:rate}) it is equivalent to
+$|w_n'(x_k)|\ge n^{-C}\|w_n\|_K$ for all $n\ge2$ and $k<n$, and it implies $\|w_n\|_K\le c^nn^C$ for $n\ge2$. For general $K$ neither is known, nor is a bound $\Lambda_n\le\exp(C\log^Cn)$. A Key Lemma for mutually separated points is
 proved here on lines and circles and is false on the disc; it is open on two circles and on analytic curves. Restricted to the configurations generated by
 $\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants depending on $K$; (\ref{it:disc}) does not decide it, because the reference points in its proof are not nodes.
 \end{quote}
@@ -197,9 +222,10 @@ $\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: \texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:rate}));\\
+\texttt{targets/leja-complex-3/AUDIT.md} (result (\ref{it:most}));\\
 \texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key})).\\
 Paper: Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
-(\texttt{paper/leja-complex/main.pdf}, 20~pp.; passed four independent paper audits). It was written before (\ref{it:disc}) and (\ref{it:rate}); Problem~10.4 and the second question
+(\texttt{paper/leja-complex/main.pdf}, 20~pp.; passed four independent paper audits). It was written before (\ref{it:disc}), (\ref{it:rate}) and (\ref{it:most}); Problem~10.4 and the second question
 of Problem~10.5 there are answered (positively) by (\ref{it:disc}) and its proof.
 
 \small
@@ -207,6 +233,7 @@ of Problem~10.5 there are answered (positively) by (\ref{it:disc}) and its proof
 \bibitem{AN} V.~Andrievskii, F.~Nazarov, \emph{A simple upper bound for Lebesgue constants associated with Leja points on the real line}, J.\ Approx.\ Theory \textbf{275} (2022), 105699; arXiv:2111.04607.
 \bibitem{TT} R.~Taylor, V.~Totik, \emph{Lebesgue constants for Leja points}, IMA J.\ Numer.\ Anal.\ \textbf{30} (2010), 462--486.
 \bibitem{BCC} L.~Bia{\l}as-Cie{\.z}, J.-P.~Calvi, \emph{Pseudo Leja sequences}, Ann.\ Mat.\ Pura Appl.\ (4) \textbf{191} (2012), 53--75.
+\bibitem{Si} J.~Siciak, \emph{Degree of convergence of some sequences in the conformal mapping theory}, Colloq.\ Math.\ \textbf{16} (1967), 49--59.
 \bibitem{Pr} I.~E.~Pritsker, \emph{Equidistribution of points via energy}, Ark.\ Mat.\ \textbf{49} (2011), 149--173; arXiv:1307.6076.
 \bibitem{St} S.~Steinerberger, \emph{Polynomials with zeros on the unit circle: regularity of Leja sequences}, Mathematika \textbf{67} (2021), 553--568; arXiv:2006.10708.
 \bibitem{CT} L.~Carleson, V.~Totik, \emph{H\"older continuity of Green's functions}, Acta Sci.\ Math.\ (Szeged) \textbf{70} (2004), 557--608.

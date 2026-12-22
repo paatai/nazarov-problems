@@ -36,7 +36,7 @@ def critical_points(al, tol=1e-7):
     pol = np.polysub(np.polymul([1, 0], den), num)
     out = []
     for w in np.roots(pol):
-        for _ in range(4):                # Newton for F(w) = conj(w) B(w) - A(w)
+        for _ in range(60):               # Newton for F(w) = conj(w) B(w) - A(w)
             a, b = np.polyval(A, w), np.polyval(B, w)
             F = np.conj(w) * b - a
             Fw = np.conj(w) * np.polyval(np.polyder(B), w) - np.polyval(np.polyder(A), w)
@@ -48,11 +48,13 @@ def critical_points(al, tol=1e-7):
             if abs(dw) > 0.1 * (1 + abs(w)):
                 break
             w = w + dw
+            if abs(dw) < 1e-15 * (1 + abs(w)):
+                break
         a, b = np.polyval(A, w), np.polyval(B, w)
         scale = (1 + abs(w) ** 2) * (np.abs(A).sum() + np.abs(B).sum()) * (1 + abs(w))
         if abs(np.conj(w) * b - a) < tol * scale:
             Rp = (np.polyval(np.polyder(A), w) * b - a * np.polyval(np.polyder(B), w)) / b ** 2
-            if all(chord(w, v) > 1e-9 for v, _ in out):
+            if all(chord(w, v) > 1e-8 for v, _ in out):
                 out.append((w, abs(Rp)))
     return out
 
@@ -97,7 +99,8 @@ def separatrix(w_roots, g, d, sign, xi0=None, rtol=1e-10, tmax=400.0):
         return min(chord(w, r) for r in w_roots) - 1e-3 * dmin
     hit.terminal = True
     sol = solve_ivp(rhs, (0, tmax), [w0.real, w0.imag], method="DOP853", rtol=rtol,
-                    atol=rtol * 1e-3 * min(1.0, dmin), events=hit)
+                    atol=1e-2 * rtol * min(abs(w_roots[i] - w_roots[j]) for i in range(3) for j in range(i)),
+                    events=hit)
     w = sol.y[0] + 1j * sol.y[1]
     if len(sol.t_events[0]) == 0:
         return None, w

@@ -1,0 +1,42 @@
+(1) mu(U)/|U| for point masses in the plane, t=1 (claim: <= 1)
+  1 masses, 25 random configurations: largest ratio 0.2518
+  2 masses, 25 random configurations: largest ratio 0.3141
+  3 masses, 25 random configurations: largest ratio 0.3441
+  5 masses, 25 random configurations: largest ratio 0.3763
+  8 masses, 25 random configurations: largest ratio 0.4200
+  15 masses, 25 random configurations: largest ratio 0.5048
+  7 unit masses, triangular lattice, cells of area 1: ratio 0.4456
+  19 unit masses, triangular lattice, cells of area 1: ratio 0.5668
+  37 unit masses, triangular lattice, cells of area 1: ratio 0.6437
+  91 unit masses, triangular lattice, cells of area 1: ratio 0.7368
+  241 unit masses, triangular lattice, cells of area 1: ratio 0.8209
+  no violation
+(2) n=1, iterated sets
+  theta=0.5 N=1, 200 intervals: |{M1_E>=theta^k}| theta^k/|E|, k=1..N: 1.0000
+    p=1.5: ||M1_E||^p/|E| = 4.5608, limit of fine periods 4.5624, then N->oo 3.5061, p/(p-1) = 3.0000
+    p=2.0: ||M1_E||^p/|E| = 2.6658, limit of fine periods 2.6667, then N->oo 2.3333, p/(p-1) = 2.0000
+    p=4.0: ||M1_E||^p/|E| = 1.5516, limit of fine periods 1.5525, then N->oo 1.5362, p/(p-1) = 1.3333
+  theta=0.5 N=2, 5120 intervals: |{M1_E>=theta^k}| theta^k/|E|, k=1..N: 1.0098 1.0001
+    p=1.5: ||M1_E||^p/|E| = 4.2559, limit of fine periods 4.2530, then N->oo 3.5061, p/(p-1) = 3.0000
+    p=2.0: ||M1_E||^p/|E| = 2.5033, limit of fine periods 2.5000, then N->oo 2.3333, p/(p-1) = 2.0000
+    p=4.0: ||M1_E||^p/|E| = 1.5400, limit of fine periods 1.5382, then N->oo 1.5362, p/(p-1) = 1.3333
+  theta=0.5 N=3, 57062 intervals: |{M1_E>=theta^k}| theta^k/|E|, k=1..N: 1.0165 1.0167 1.0004
+    p=1.5: ||M1_E||^p/|E| = 4.0458, limit of fine periods 4.0343, then N->oo 3.5061, p/(p-1) = 3.0000
+    p=2.0: ||M1_E||^p/|E| = 2.4266, limit of fine periods 2.4167, then N->oo 2.3333, p/(p-1) = 2.0000
+    p=4.0: ||M1_E||^p/|E| = 1.5402, limit of fine periods 1.5364, then N->oo 1.5362, p/(p-1) = 1.3333
+  theta=0.7 N=3, 111852 intervals: |{M1_E>=theta^k}| theta^k/|E|, k=1..N: 1.0071 1.0071 1.0002
+    p=1.5: ||M1_E||^p/|E| = 4.2841, limit of fine periods 4.2814, then N->oo 3.2656, p/(p-1) = 3.0000
+    p=2.0: ||M1_E||^p/|E| = 2.4626, limit of fine periods 2.4589, then N->oo 2.1765, p/(p-1) = 2.0000
+    p=4.0: ||M1_E||^p/|E| = 1.4597, limit of fine periods 1.4568, then N->oo 1.4480, p/(p-1) = 1.3333
+  theta=0.8 N=3, 146059 intervals: |{M1_E>=theta^k}| theta^k/|E|, k=1..N: 1.0041 1.0041 1.0001
+    p=1.5: ||M1_E||^p/|E| = 4.4791, limit of fine periods 4.4786, then N->oo 3.1669, p/(p-1) = 3.0000
+    p=2.0: ||M1_E||^p/|E| = 2.5678, limit of fine periods 2.5662, then N->oo 2.1111, p/(p-1) = 2.0000
+    p=4.0: ||M1_E||^p/|E| = 1.4433, limit of fine periods 1.4415, then N->oo 1.4067, p/(p-1) = 1.3333
+  theta=0.8 N=4, 462707 intervals: |{M1_E>=theta^k}| theta^k/|E|, k=1..N: 1.0083 1.0090 1.0084 1.0003
+    p=1.5: ||M1_E||^p/|E| = 4.3436, limit of fine periods 4.3401, then N->oo 3.1669, p/(p-1) = 3.0000
+    p=2.0: ||M1_E||^p/|E| = 2.4799, limit of fine periods 2.4752, then N->oo 2.1111, p/(p-1) = 2.0000
+    p=4.0: ||M1_E||^p/|E| = 1.4290, limit of fine periods 1.4245, then N->oo 1.4067, p/(p-1) = 1.3333
+  theta=0.9 N=4, 658849 intervals: |{M1_E>=theta^k}| theta^k/|E|, k=1..N: 1.0038 1.0040 1.0037 1.0001
+    p=1.5: ||M1_E||^p/|E| = 4.6350, limit of fine periods 4.6350, then N->oo 3.0790, p/(p-1) = 3.0000
+    p=2.0: ||M1_E||^p/|E| = 2.6754, limit of fine periods 2.6742, then N->oo 2.0526, p/(p-1) = 2.0000
+    p=4.0: ||M1_E||^p/|E| = 1.4543, limit of fine periods 1.4526, then N->oo 1.3683, p/(p-1) = 1.3333

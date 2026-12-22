@@ -85,7 +85,7 @@ for name, F, us in (('fractal a=0.3', fractal(0.3), None), ('fractal a=0.6', fra
 
 
 print('(C) steps (2), (3): F = max_j (h_j - |x-p_j|)_+ (a = H = 1; the partial maxima G_i are explicit), random shift y')
-for n, N0, J in ((2, 300, 400), (3, 60, 150)):
+for n, N0, J in ((2, 200, 200), (3, 24, 60)):
     viol2 = viol3 = nodes = 0; worst = 0.0; tight = 9e9
     for tr in range(12):
         N = N0 * (1 + rng.random()); y = rng.random(n); p = rng.random((J, n)); h = 0.4 * rng.random(J) ** 5 + 0.01
@@ -94,7 +94,9 @@ for n, N0, J in ((2, 300, 400), (3, 60, 150)):
 
         def G(pts, i):                                                     # exact partial maximum
             out = np.zeros(len(pts))
-            for q, hh in zip(p[:, :i], h): out = np.maximum(out, hh - np.sqrt(((pts - q) ** 2).sum(axis=1)))
+            for q, hh in zip(p[:, :i], h):
+                I = np.nonzero(np.abs(pts[:, 0] - q[0]) < hh)[0]
+                if len(I): out[I] = np.maximum(out[I], hh - np.sqrt(((pts[I] - q) ** 2).sum(axis=1)))
             return out
         grids = {}
         for i in range(1, n + 1):

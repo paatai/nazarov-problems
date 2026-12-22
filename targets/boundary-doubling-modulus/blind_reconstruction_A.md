@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): boundedness of the boundary doubling index beyond the Dini condition
 
-Work started at 01:02 PT, Tuesday 22 December 2026. From this repository only `blind_statements_A.md` was read. All proofs below were written down before any search of the literature (times in Section 9).
+Work started at 01:02 PT, Tuesday 22 December 2026. From this repository only `blind_statements_A.md` was read. The first version, with all proofs of Sections 3–7, was saved at 01:15 PT; the search of the literature started at 01:20 PT.
 
 ## 1. Verdicts
 
@@ -101,7 +101,7 @@ $c_1$ will be small, depending on $\varepsilon$ and $d$. We have $\tau K\le c_1/
 *Step 1 (all radii between $\frac12$ and $2$).* By hypothesis $N\le K\ell$, and $L(-\ell)<L(0)-K\ell$. So Lemma C (b), (c) give
 $$H(\varrho)\le e^{2\delta K}A\,\varrho^K\quad(\tfrac12\le\varrho\le2),\qquad H\bigl(\tfrac1{1+\tau}\bigr)\ge e^{-3\delta K}A .\tag{10}$$
 
-*Step 2 (flattening).* Let $\psi(y)=(y',y_d-g(y'))$. It has Jacobian $1$ and $|\psi(y)-y|\le\tau|y'|$; so $|y|/(1+\tau)\le|z|$ and $|z|\le(1+\tau)|y|$ for $z=\psi(y)$. Let $\tilde u=u\circ\psi^{-1}$. It is defined in $B^+_{2/(1+\tau)}$ and satisfies $\operatorname{div}(\mathcal A\nabla\tilde u)=0$ there, with $\mathcal A=D\psi(D\psi)^T$, $|\mathcal A-I|\le2\tau+\tau^2\le3\tau$. (Caccioppoli's inequality for the truncations $(u-\varepsilon')_\pm$, whose supports in smaller balls are compact subsets of $D$, shows that $u$ is in $W^{1,2}$ of $D\cap B_{r'}$, $r'<2$, with zero trace on the graph; so $\tilde u\in W^{1,2}(B_{r'}^+)$ for $r'<\frac2{1+\tau}$, with zero trace on $\{z_d=0\}$.) Let $\tilde H(\varrho)=\int_{B_\varrho^+}\tilde u^2$. Then $H(\frac\varrho{1+\tau})\le\tilde H(\varrho)\le H((1+\tau)\varrho)$, and by (10), as $\tau\le\delta$,
+*Step 2 (flattening).* Let $\psi(y)=(y',y_d-g(y'))$. It has Jacobian $1$ and $|\psi(y)-y|\le\tau|y'|$; so $|y|/(1+\tau)\le|z|$ and $|z|\le(1+\tau)|y|$ for $z=\psi(y)$. Let $\tilde u=u\circ\psi^{-1}$. It is defined in $B^+_{2/(1+\tau)}$ and satisfies $\operatorname{div}(\mathcal A\nabla\tilde u)=0$ there, with $\mathcal A=D\psi(D\psi)^T$, $|\mathcal A-I|\le2\tau+\tau^2\le3\tau$. (Caccioppoli's inequality for the truncations $(\pm u-\varepsilon')_+$, whose supports in smaller balls are compact subsets of $D$, shows that $u$ is in $W^{1,2}$ of $D\cap B_{r'}$, $r'<2$, with zero trace on the graph; so $\tilde u\in W^{1,2}(B_{r'}^+)$ for $r'<\frac2{1+\tau}$, with zero trace on $\{z_d=0\}$.) Let $\tilde H(\varrho)=\int_{B_\varrho^+}\tilde u^2$. Then $H(\frac\varrho{1+\tau})\le\tilde H(\varrho)\le H((1+\tau)\varrho)$, and by (10), as $\tau\le\delta$,
 $$\tilde H(\varrho)\le e^{3\delta K}A\,\varrho^K\quad(\tfrac12\le\varrho\le\tfrac2{1+\tau}),\qquad\tilde H(1)\ge e^{-3\delta K}A,\qquad\tilde H(\rho)\le H(2)\le2^KA .\tag{11}$$
 In the last inequality $(1+\tau)\rho\le2$ was used. We take $c_1$ so small that $e^{3\delta K}\le2$.
 
@@ -143,7 +143,7 @@ Let $\frac r2\le r'\le r$. By Lemma C (a), $N_h(p,r')\le(1+600\,\omega_r)N\le N+
 ## 7. Theorem 2 and Corollary 3
 
 **Growth bound with an absolute exponent.** Let $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$. By Lemma A with $R=4r$ the setting $(2\omega(4r),r)$ holds, and Lemma C (a) gives $N_h(p,\frac r2)\le(1+600\,\omega(4r))N_h(p,r)$. For $0<r<\rho_0$ choose $i\ge0$ with $r'=2^ir\in[\frac{\rho_0}2,\rho_0)$. With $M=M(h)$, $N_h(p,r)\le M\exp\bigl(600\sum_{j=0}^{i-1}\omega(2^{2-j}r')\bigr)$, and $\omega(2^{2-j}r')\le\frac1\ell\int_{2^{2-j}r'}^{2^{3-j}r'}\omega(t)\frac{dt}t$ because $\omega$ is nondecreasing. So
-$$N_h(p,r)\le M\exp\Bigl(C_*\int_{8r}^{1}\omega(t)\frac{dt}t\Bigr)\quad\text{for }0<r<\rho_0\ \ (\text{the integral is }0\text{ if }8r\ge1),\qquad C_*:=\frac{600}\ell .\tag{13}$$
+$$N_h(p,r)\le M\exp\Bigl(C_*\int_{8r}^{1}\omega(t)\frac{dt}t\Bigr)\quad\text{for }0<r<\rho_0,\qquad C_*:=\frac{600}\ell .\tag{13}$$
 
 **$M(h)<\infty$.** $(x_0,r)\mapsto H_h(x_0,r)$ is continuous and positive on the compact set $(\partial\Omega\cap\overline{B_{1/4}})\times[\frac{\rho_0}2,\frac18]$.
 
@@ -157,14 +157,34 @@ which depends only on $d$ and $\omega$. $\square$
 *The classes contain domains whose normal is not Dini continuous:* if $\omega$ is one of these functions, made concave and nondecreasing on $(0,2]$ by a change away from $0$, let $f'(x)=\omega(|x|)$ for $d=2$ (and $f(y')=\int_0^{y_1}\omega(|x|)dx$ for $d\ge3$). By concavity $|f'(x)-f'(y)|\le\omega(|x-y|)$, and $|f'(x)-f'(0)|=\omega(|x|)$. So the boundedness of $S(h)$ for all domains with a given $\omega$ does not require the Dini condition.
 *Finite order of vanishing.* If $S=S(h)<\infty$ and $x_0\in\partial\Omega\cap B_{1/4}$, then $H_h(x_0,2^{-i-1}r_1)\ge e^{-S}H_h(x_0,2^{-i}r_1)$ for a fixed $r_1<\frac1{16}$. So $H_h(x_0,r)\ge c_h\,r^{S/\ell}$ with $c_h>0$ for small $r$, and $h$ cannot vanish to infinite order at $x_0$. $\square$
 
-## 8. Special cases and tests
+## 8. Special cases, sharpness of Lemma 4, tests
 
-*To be completed in the final version (planar domains, wedges, numerical tests).*
+* **Domains that are star-shaped with respect to $p$** (cones, convex domains): $N_h(p,\cdot)$ is nondecreasing and Theorem 1 is trivial.
+* **Dini moduli:** then the exponential in (2) is bounded and (2) holds, so Theorem 2 contains the known theorem.
+* **A condition of the type $\tau\mu_k\le c$ in Lemma 4 is necessary.** Let $d=2$, $\tau=\tan\alpha$ and $D=\{y_2>\tau\min(|y_1|,1)\}$. The conformal map $\Phi$ of the upper half-plane onto $D$ with $\Phi'(z)=z^{-2\alpha/\pi}(z^2-a^2)^{\alpha/\pi}$ (suitable $a>0$, $\Phi(0)=0$) satisfies $\Phi(z)\sim z$ at $\infty$ and $\Phi(z)\sim c\,z^{1/\beta}$ at $0$, with $\beta=\frac\pi{\pi-2\alpha}$. The function $u=\operatorname{Im}(\Phi^{-1})^k$ is harmonic in $D$ and vanishes on $\partial D$. So $N_u(0,r)\to(2k+2)\ell=\mu_k-\ell$ as $r\to\infty$ and $N_u(0,r)\to(2\beta k+2)\ell$ as $r\to0$, which is larger than $\mu_k$ as soon as $(\beta-1)k>\frac12$, that is, if $\alpha k>\frac\pi4-O(\alpha)$. With functions of two variables the same example works for all $d\ge2$. For $k=10$, $\tau(1+\mu_k)=1.70$ the computed values are $\mu_k-0.68$ at a large and $\mu_k+0.25$ at a small scale.
+* **Numerical test of Proposition F for all $u$ at once** (`code_blind_A/test_onestep.py`; floating point). Let $e$ be the minimum of $[2^{K}H(\frac12)+2^{-K}H(2)]/H(1)$ over all $u$. It is $\frac52$ for a half-space, and $e>2$ implies the claim of Proposition F. For 48 planar domains (conformal images of the half-plane with Lipschitz constant $\tau$ and oscillation at different scales) and $k\in\{1,4,12,30\}$, and for the inside and the outside of balls in $\mathbb R^3$, $k\in\{1,4,10\}$, $\frac52-e$ is proportional to $\tau K$ for small $\tau K$, as in the proof, and at most $0.53\,\tau K$ in all cases. In the plane the largest ratio $(\frac52-e)/(\tau K)$ found is $0.37,0.43,0.49,0.52,0.53$ for $k=1,4,12,30,60$ (`test_large_k.py`), so it levels off.
+* **Lemma E** was tested by convolution on a grid for $d=2,3,5$ (`check_kernel.py`): the residual of (8) is of the size of the discretisation error, and (7) holds with room. The algebra was checked symbolically (`check_identities.py`).
 
-## 9. Literature
+## 9. Literature (searched from 01:20 PT on; no result came from a copy of this repository)
 
-*Not searched yet.*
+* **The imported theorem.** In arXiv:2104.09012 (A. Logunov, E. Malinnikova, N. Nadirashvili, F. Nazarov) it is Lemma 3, with the hypotheses given in the statements file (there it is called Lemma 2). The page of the publisher of the original paper (I. Kukavica, K. Nyström, Proc. Amer. Math. Soc. 126 (1998), 441–446) did not give access to the text. So I prove the case that is needed in the Appendix, and nothing depends on the quotation.
+* **Growth bound.** Lemma 4 of the same paper is $N_h(x_0,r)\le(1+\varepsilon)N_h(x_0,2r)$ for small Lipschitz constant; its proof gives $1+O(\tau)$ with an absolute constant, like Lemma C (a). The authors write that for Lipschitz domains they do not know whether the doubling index stays bounded.
+* **Lemma 4, qualitative form.** D. Kriventsov, Z. Li, Rev. Mat. Iberoam. 41 (2025), no. 3, 837–866, arXiv:2307.10517, proof of Theorem 1.3, Step 1: for every $\mu$ different from the admissible degrees there is $r_0(d,\mu,\Omega)$ such that $N\le$ level $\mu$ at scale $r<r_0$ implies the same at scale $r/2$. This is proved by compactness, so $r_0$ depends on $\mu$ in an unspecified way. Theorem 1.3 itself is quoted correctly in the statements file. What Lemma 4 adds is the explicit and uniform condition $\tau(1+\mu_k)\le c_1(d)$; Theorems 1 and 2 need exactly this.
+* **Finite order of vanishing.** Kriventsov and Li (Remark 1.7) mention only $C^{1,\mathrm{Dini}}$ and convex domains as cases in which it is known, and Y. Cai, J. Zhu, J. Zhuge (arXiv:2512.07297, December 2025) write that boundedness of the doubling index is unknown for less regular domains such as Lipschitz domains. X. Tolsa (Comm. Pure Appl. Math. 76 (2023), 305–336) proves for $C^1$ domains that the normal derivative does not vanish on a set of positive measure, and notes that his proof gives no bound for the frequency, not even pointwise. Known extensions of the boundedness beyond $C^{1,\mathrm{Dini}}$ use one-sided conditions: convex domains (V. Adolfsson, L. Escauriaza, C. Kenig, Rev. Mat. Iberoam. 11 (1995), 513–525), and domains that are almost convex with a Dini modulus (J. Zhu, J. Zhuge, arXiv:2303.02046, Remark 3.6). In the plane one can use conformal maps (S. Vita, arXiv:2405.04388, for domains with Dini mean oscillation of the normal).
+* **Sharpness of the Dini condition in a different problem.** C. Kenig, Z. Zhao (arXiv:2212.01541): for every non-Dini modulus there is a domain and a *nonnegative* $u$ whose singular set has infinite $(d-2)$-dimensional measure. For nonnegative $u$ the doubling index is bounded. So this does not contradict Theorem 2.
+* **Verdict.** I found no earlier version of Theorem 1 (rate), Theorem 2 or Corollary 3: new as far as I can tell. The mechanism of Lemma 4 is in Kriventsov–Li; the growth bound is known.
 
 ## 10. Imported facts
 
-Standard: Dirichlet problem in domains with the exterior cone condition, maximum principle, Caccioppoli's inequality, spherical harmonics, reflection, unique continuation for harmonic functions. Allowed by the statements file: the three-ball theorem of Kukavica and Nyström for $C^3$ boundaries, used only in Lemma B, where all its hypotheses are checked.
+Standard: Dirichlet problem in domains with the exterior cone condition, maximum principle, Schauder regularity up to a $C^3$ boundary, Caccioppoli's inequality, spherical harmonics, reflection, unique continuation for harmonic functions. The three-ball theorem of Kukavica and Nyström is used only in Lemma B, for domains with $C^\infty$ boundary, and is proved in the Appendix.
+
+## Appendix. The three-ball theorem for smooth boundaries
+
+*Let $U$ be a domain, $B$ a ball centred on $\partial U$, $\partial U\cap B$ of class $C^3$, $u\in C(\overline U)$, $u\not\equiv0$, harmonic in $U$, $u=0$ on $\partial U\cap B$, $B(0,R)\subset B$, $0\in U$, and $U\cap B(0,R)$ star-shaped with respect to $0$. Then $t\mapsto\log H_u(0,e^t)$ is convex on $(-\infty,\log R)$.*
+
+*Proof.* $u\in C^2(\overline U\cap B)$. Let $n$ be the outer normal. Then $y\cdot n(y)\ge0$ on $\partial U\cap B(0,R)$: otherwise $(1-\varepsilon)y\notin\overline U$ for small $\varepsilon>0$, and the same would hold for points of $U$ near $y$. Extend $u$ by $0$ and put $B_r=B(0,r)$,
+$$i(r)=\int_{S^{d-1}}u(r\theta)^2d\theta,\qquad D(r)=\int_{B_r\cap U}|\nabla u|^2 .$$
+The field $u\nabla u$, extended by $0$, is Lipschitz with divergence $|\nabla u|^21_U$. So $D(r)=\int_{\partial B_r\cap U}uu_\nu$ and $r\,i'(r)=2r^{2-d}D(r)$. If $D(r)=0$, then $u$ is constant in an open set, hence in $U$, and so $u\equiv0$ by the boundary condition; hence $D>0$, and then $i>0$, because $i(r)=0$ gives $D(r)=\int_{\partial B_r\cap U}uu_\nu=0$.
+For $X=y|\nabla u|^2-2(y\cdot\nabla u)\nabla u$ we have $\operatorname{div}X=(d-2)|\nabla u|^2$. On $\partial B_r$, $X\cdot\nu=r|\nabla u|^2-2ru_\nu^2$; on $\partial U\cap B$, where $\nabla u=u_nn$, $X\cdot n=-(y\cdot n)u_n^2\le0$. Integrating $\operatorname{div}X$ over $U$ against a Lipschitz approximation of $1_{B_r}$ we get, for almost every $r<R$,
+$$rD'(r)=\int_{\partial B_r\cap U}r|\nabla u|^2=(d-2)D(r)+2r\int_{\partial B_r\cap U}u_\nu^2+\int_{\partial U\cap B_r}(y\cdot n)u_n^2\ \ge\ (d-2)D(r)+\frac{2r\,D(r)^2}{r^{d-1}i(r)} ,$$
+by the Cauchy–Schwarz inequality for $D=\int uu_\nu$. With $\mathcal N(r)=r^{2-d}D(r)/i(r)$ this says $rD'/D\ge d-2+2\mathcal N$, while $r\,i'/i=2\mathcal N$. Hence $r\mathcal N'/\mathcal N\ge0$. So $\mathcal N$ is nondecreasing, and $\log i(e^t)$ is convex, because its derivative is $2\mathcal N(e^t)$. Finally $H_u(0,r)=r^d\int_0^1\sigma^{d-1}i(r\sigma)\,d\sigma$; by Hölder's inequality an integral of log-convex functions of $t=\log r$ is log-convex, and the factor $e^{dt}$ does no harm. $\square$

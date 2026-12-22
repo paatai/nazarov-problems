@@ -146,6 +146,42 @@ def examples():
               "  sum |z|^6/16:", " ".join("%.6f" % (np.sum((4 * r[:N] ** 2 + s[:N] ** 2) ** 3) / 16) for N in Ns))
 
 
+def flat_top():
+    print("(d) long flat-top profiles, sup norm delta; predicted limits of F/N2: 1/16 = 0.0625 (pure q),"
+          " 4 (pure p);\n    of Q/N3: 8 (slowly varying alpha), 16 / 17 = 0.941 (alternating alpha: |2 eta|^4 = 16 eta^4)")
+    for delta in (0.2, 0.1, 0.05):
+        for L in (200, 2000, 20000, 200000):
+            t = np.linspace(0, 1, L)
+            w = 0.25
+            x = np.clip(np.minimum(t, 1 - t) / w, 0, 1)
+            env = delta * (x ** 3 * (10 - 15 * x + 6 * x * x))
+            sg = (-1.0) ** np.arange(L)
+            z = np.zeros(6)
+            pad = lambda a: np.concatenate([z, a, z])
+            q = pad(sg * env)
+            P = -(q ** 2 + np.roll(q, 1) ** 2) / 16
+            r1 = lam_Z(P, q) / norm2(P, q)
+            P2 = pad(sg * env)
+            r2 = lam_Z(P2, 0 * P2) / norm2(P2, 0 * P2)
+            r3 = Q_circle(pad(env), 0 * P2) / norm3(pad(env), 0 * P2)
+            r4 = Q_circle(P2, 0 * P2) / norm3(P2, 0 * P2)
+            print("   delta=%.2f L=%6d : pure q %.5f   pure p %.5f   circle slow %.5f   circle alternating %.5f"
+                  % (delta, L, r1, r2, r3, r4))
+    print("   optimisation started from flat-top pure-q profiles (support L, delta = 0.3):")
+    for L in (60, 120, 200):
+        t = np.linspace(0, 1, L)
+        x = np.clip(np.minimum(t, 1 - t) / 0.3, 0, 1)
+        env = 1.2 * (x ** 3 * (10 - 15 * x + 6 * x * x))
+        sg = (-1.0) ** np.arange(L)
+        q0 = 0.3 * np.tanh(sg * env)
+        P0 = -q0 ** 2 / 8
+        st = np.concatenate([np.arctanh(P0 / 0.3), sg * env])
+        v0 = np.exp(np.log(lam_Z(P0, q0)) - np.log(norm2(P0, q0)))
+        v, _ = optimise(lam_Z, norm2, L, 0.3, +1, st)
+        print("      L=%4d  start %.5f  -> optimised infimum %.5f" % (L, v0, v))
+        sys.stdout.flush()
+
+
 if __name__ == "__main__":
     which = sys.argv[1] if len(sys.argv) > 1 else "all"
     conf = [(8, 0.2), (16, 0.2), (40, 0.2), (40, 0.1), (80, 0.1), (120, 0.05)]
@@ -155,3 +191,5 @@ if __name__ == "__main__":
         run("(b) Q / N3  (circle, complex coefficients)", Q_circle, norm3, conf, 12)
     if which in ("all", "c"):
         examples()
+    if which in ("all", "d"):
+        flat_top()

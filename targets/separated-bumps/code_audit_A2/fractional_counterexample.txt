@@ -1,0 +1,4 @@
+N=    10: children counts admissible True, sup of the two bump conditions 2.50, T_{alpha,S}w on supp w = 3.87
+N=   100: children counts admissible True, sup of the two bump conditions 2.77, T_{alpha,S}w on supp w = 9.04
+N=  1000: children counts admissible True, sup of the two bump conditions 2.82, T_{alpha,S}w on supp w = 18.56
+N= 10000: children counts admissible True, sup of the two bump conditions 2.83, T_{alpha,S}w on supp w = 35.54

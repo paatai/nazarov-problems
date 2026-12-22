@@ -80,7 +80,7 @@ formula follows. ∎
 *Tame maps (conventions).* We use Hamilton's paper [Ham82]. Spaces $C^\infty(Q)$, $Q$ a compact interval or rectangle, are graded by the $C^k$ norms; they are tame: a linear extension operator of Seeley type [See64] makes $C^\infty(Q)$ a tame direct summand of
 $C^\infty$ of a torus, which is tame by [Ham82, II.1.3.6]. Compositions of smooth tame maps are smooth tame. We use:
 (T1) linear maps with $\|Lf\|_k\le C_k\|f\|_{k+r}$ for all $k$ are smooth tame: differentiation, restriction, extension, integration of $f(b,\theta)$ in $\theta$ against a fixed $L^1$ weight.
-(T2) $f\mapsto F(\cdot,f(\cdot))$ with $F$ smooth, and the composition $(f,\varphi)\mapsto f(b,\varphi(b,\theta))$, are smooth tame [Ham82, II.2.2.6 and II.2.3.3].
+(T2) $f\mapsto F(\cdot,f(\cdot))$ with $F$ smooth, and the composition $(f,\varphi)\mapsto f(b,\varphi(b,\theta))$, are smooth tame [Ham82, II.2.2.6 and II.2.3.3] (stated there for compact manifolds; for rectangles the same proof works, or one extends $f$ and $\varphi$).
 (T3) Let $F_0\in C^\infty(Q\times J)$ have for every $b\in Q$ exactly one zero $w_0(b)$ in the interval $J$, in its interior, with $\partial_wF_0(b,w_0(b))\neq0$. Then every $F$ in a $C^1$-neighbourhood has the same property, and $F\mapsto w_F\in C^\infty(Q)$ is smooth
 tame. (Locally $w_F$ is a component of the inverse of $(b,w)\mapsto(b,F(b,w))$, so the tame estimate is the one of [Ham82, II.2.3.5]: differentiate $F(b,w_F(b))=0$ and interpolate. The derivative is $Dw_F[G]=-(G/\partial_wF)(b,w_F(b))$, so smoothness and tameness of all
 derivatives follow by induction from (T2).)
@@ -88,7 +88,7 @@ derivatives follow by induction from (T2).)
 *Proof of Lemma 1.4.* Extend $H$ to $[-\frac32,\frac32]$ by $1+\mathbb E(H-1)$, $\mathbb E$ a linear extension operator bounded in every $C^k$; values with $|y|>1$ do not enter the definitions and are used only to apply the implicit function theorem at $x=1$. For $H\equiv1$,
 $$N_1=x-(y-(1-x)\tau)^2-x(1-x)\tau^2 .\tag{1.2}$$
 For $\tau=0$: $N_1=x-y^2\ge\frac1{16}$ if $|y|\le\frac14$, and $\partial_yN_1=-2y$. So for $\tau_*$ and $\mathcal N$ small, $N_H>\frac1{32}$ for $|y|\le\frac14$ and $\pm\partial_yN_H<-\frac14$ for $\pm y\in[\frac14,\frac32]$; moreover $N_H(x,\tau,\pm1)=-(1-x)(\tau-X_H(\pm1))^2\le0$, with
-equality only for $x=1$, since $X_H(\pm1)=\pm H(\pm1)$ is close to $\pm1$. This gives (ii). Next, $N_H=(y_+-y)Q_+$ with
+equality only for $x=1$, since $X_H(\pm1)=\pm H(\pm1)$ is close to $\pm1$. This gives (ii), and (T3) applies to $y_\pm^H$, with $w=\pm y$ in the interval $[\frac14,\frac32]$. Next, $N_H=(y_+-y)Q_+$ with
 $Q_+(x,\tau,y)=-\int_0^1\partial_yN_H(x,\tau,y+\theta(y_+-y))d\theta$, and $Q_+>0$ on $0\le y\le y_+$ (for $y\ge\frac14$ by the bound on $\partial_yN_H$, for $y\le\frac14$ since $N_H>0$). Hence for $j\in\{m-1,m\}$ and a smooth function $G$ of $(x,\tau,y)$
 $$\int_0^{y_+}N_H^{j}G\,dy=y_+^{j+1}\int_0^1(1-\theta)^{j}\,[Q_+^{j}G](x,\tau,\theta y_+)\,d\theta ,\tag{1.3}$$
 which is $C^\infty$ on $R$, and similarly for $\int_{-y_-}^0$. So $A_H,D_H\in C^\infty(R)$ and (v) follows for $y_\pm,A_H,D_H$ from (T1)–(T3). By (1.2) with $Y=y-(1-x)\tau$, $\tau-y=x\tau-Y$,
@@ -140,7 +140,7 @@ Let $\mathcal F=\{f\in C^\infty[x_0,1]:f\text{ flat at }x_0,\ f(1)=0\}$ (a tame 
 $$\mathcal M(\zeta)(x)=A_{H_\zeta}(x,\tau_\zeta(x))-A_{H_1}(x,\tau_0(x)),\qquad x\in[x_0,1].$$
 By Lemma 1.4(iv) and Lemma 2.2, $M_{K_\zeta}\equiv M_{K_0}$ on $S^{d-1}$ if and only if $\mathcal M(\zeta)=0$ (for $\langle u,e\rangle<0$ use $M_K(-u)=M_K(u)$).
 
-**Lemma 2.3.** Assume (C). There is an open neighbourhood $U$ of $0$ in $\mathcal E$ such that $\mathcal M:U\to\mathcal F$ is smooth tame and
+**Lemma 2.3.** Assume (C). There is an open neighbourhood $U$ of $0$ in $\mathcal E$ such that $H_\zeta\in\mathcal N$ and the conclusions of Lemma 2.2 hold for $\zeta\in U$, $\mathcal M:U\to\mathcal F$ is smooth tame and
 $$D\mathcal M(\zeta)\eta\,(x)=2m\kappa\,x^{\frac{3-d}2}\int_{-y_-^\zeta(x)}^{y_+^\zeta(x)}N_{H_\zeta}(x,\tau_\zeta(x),y)^{m-1}\,p_{H_\zeta}q_{H_\zeta}G_\eta\,dy .$$
 *Proof.* $\mathcal M(\zeta)$ is the restriction of a function that is smooth on $[\frac18,1]$ and vanishes on $[\frac18,x_0]$ (Lemma 2.2), so it is flat at $x_0$; it vanishes at $x=1$ by Lemma 2.1(ii). Smooth tameness: Lemmas 1.4(v), 2.1(i) and (T2). The derivative: chain rule, Lemma 1.5, and
 $\partial_\tau A_{H_\zeta}(x,\tau_\zeta(x))=0$ by (1.5). ∎
@@ -238,9 +238,9 @@ $$\nu_\varepsilon(z)=1+\varepsilon n_0(z)+O(\varepsilon^2),\quad n_0=-2(1-z^2)\B
 $\partial_\varepsilon D_{1+\varepsilon a}(x,0)=-x\int(x-y^2)_+^{m-1}a'dy$ (first for $x<1$, then by continuity for $x=1$), while $\partial_\tau D_1(x,0)=x\int(x-y^2)_+^{m-1}dy$ by (1.4). Hence $\tau_H(x)=\varepsilon\tau_1(x)$, $\tau_1(x)=\bar A(\sqrt x)$.
 *$T$.* With $z=\sqrt x$ and $\tau=\varepsilon\tau_1$: $N_H=x-y^2+2\varepsilon S(x,y)$, $S=x(1-y^2)(a-ya')+(1-x)y(\tau_1-ya-(1-y^2)a')$, which is odd in $y$, and $S(x,z)=z(1-x)(\tau_1-A(z))$. So $y_\pm(x)=z\pm\varepsilon(1-z^2)(\bar A-A)(z)$, which gives (5.1).
 *$\nu$.* By (1.6), $|\partial_yN(x,y)|=2q\,[xyp+(1-x)(X-\tau)]$ for $y>0$. At $y=y_+$ the bracket is
-$z+\varepsilon\{(1-x)(\tau_1-A)+xz(a-zA)+(1-x)(za+(1-x)A-\tau_1)\}=z(1+\varepsilon(a-zA))$ (all functions at $z$). So with (3.1), $\log k_+(x,y_+)=\mathrm{const}(x)+\varepsilon\ell(z)$ where
-$$\ell=(m-1)\big[2(a-zA)+(1-z^2)A'\big]+\big[(a-zA)+(1-z^2)A'\big]-\frac{(1-z^2)(\bar A-A)}z-(d-3)(a-zA)=(1-z^2)\Big[mA'+\frac{A-\bar A}z\Big],$$
-because $2(m-1)+1-(d-3)=0$. Replacing $a$ by $-a$ exchanges the roles of $\pm$ (reflection $y\to-y$), so $\log k_-(x,y_-)=\mathrm{const}(x)-\varepsilon\ell(z)$, and $\nu=k_-/k_+=1-2\varepsilon\ell$. ∎
+$z+\varepsilon\{(1-x)(\tau_1-A)+xz(a-zA)+(1-x)(za+(1-x)A-\tau_1)\}=z(1+\varepsilon(a-zA))$ (all functions at $z$). So with (3.1), $\log k_+(x,y_+)=\mathrm{const}(x)+\varepsilon\varsigma(z)$ where
+$$\varsigma=(m-1)\big[2(a-zA)+(1-z^2)A'\big]+\big[(a-zA)+(1-z^2)A'\big]-\frac{(1-z^2)(\bar A-A)}z-(d-3)(a-zA)=(1-z^2)\Big[mA'+\frac{A-\bar A}z\Big],$$
+because $2(m-1)+1-(d-3)=0$. Replacing $a$ by $-a$ exchanges the roles of $\pm$ (reflection $y\to-y$), so $\log k_-(x,y_-)=\mathrm{const}(x)-\varepsilon\varsigma(z)$, and $\nu=k_-/k_+=1-2\varepsilon\varsigma$ (replacing the argument $\sqrt x$ by $y_-(x)$ changes only the $O(\varepsilon^2)$ term). ∎
 
 *Profiles.* Let $\delta_*(w)=w(w-1)^2(w-\tfrac45)$ if $d=3$ and $\delta_*(w)=w^2(w-1)^2$ if $d\ge5$. Write $\delta_*=\sum_{j=1}^4\delta_jw^j$, $\beta_*=\sum\frac{\delta_j}{1-c_j}w^j$, $\bar\beta_*=\sum\frac{c_j\delta_j}{1-c_j}w^j$, so $\beta_*-\bar\beta_*=\delta_*$ and the mean of $\beta_*(y^2/s^2)$ is $\bar\beta_*(z^2/s^2)$ for every
 $s>0$. There is $c_*>0$ with $\delta_*(w)\ge c_*(w-1)^2$ for $w\ge1$. The number that matters is $\sigma_d:=\bar\beta_*'(1)$ $(=\beta_*'(1)$, as $\delta_*'(1)=0)$:
@@ -324,15 +324,19 @@ Open: (1) the stronger version with equal central sections $A_{K_1}\equiv A_{K_2
 
 ## 9. Numerical checks (not used in the proof)
 
-* `code_A/first_order.py` ($d=3,5,6,7$): finite-difference check of Lemma 1.5 (9 digits), of (5.1), (5.2) with symmetric differences in $\varepsilon$ (6–7 digits), of the formula for $f_H$ in Lemma 1.2, and exact rational values of $\sigma_d$. Output in `first_order.out`.
-* `code_A/zero_divisor.py`: a zero divisor as in Theorem 2, computed from the differential equation and checked against the definition of $B$ by an independent quadrature.
-* `code_A/pair_d3.py`: see section 9 of the final version of this report for the outcome.
+* `code_A/first_order.py` ($d=3,5,6,7$; output `first_order.out`): Lemma 1.5 against finite differences (9 digits), (5.1) and (5.2) against symmetric differences in $\varepsilon$ (6–7 digits), the formula for $f_H$ in Lemma 1.2, and $\sigma_d$ in exact rational arithmetic.
+* `code_A/zero_divisor.py` (output `zero_divisor.out`): a zero divisor as in Theorem 2, computed from the differential equation; the covariance that defines $B(a,b)$, computed by an independent quadrature, is $10^{-11}$ of the integral of the absolute value of the integrand.
+* `code_A/pair_d3.py` (output `pair_d3.out`), $d=3$: a pair of bodies, in the version with a simple zero of $T(z)-z$ at $y_0$ (then the kernel element behaves like $(z-y_0)^{\log\nu/\log T'(y_0)}$, and $K_2$ has finite smoothness). $K_1$ has $H_1=1+0.005\,a$, $a$ a polynomial of degree $11$; the geometry
+gives $y_0=0.70727$, $T'(y_0)-1=6.89\cdot10^{-4}$, $\nu(y_0)-1=2.65\cdot10^{-3}$, exponent $3.843$ (the first-order formulas of Lemma 5.1 predict $3.794$). The function $\zeta$ is expanded in $n_c$ basis functions with this behaviour at $y_0$. (i) The smallest singular value of the collocation matrix
+of $D\mathcal M(0)$ is $4.1\cdot10^{-4}$, $1.0\cdot10^{-4}$, $9.1\cdot10^{-6}$ for $n_c=12,18,26$ (largest: about $10$): the kernel is there. (ii) For $\max|\zeta|=3\cdot10^{-6}$ and $n_c=26$ the kernel element alone gives $|M_{K_2}-M_{K_1}|\le6\cdot10^{-13}$ (the quadratic error), and Newton's method reduces this to
+$2\cdot10^{-15}$, at the collocation directions and at independent directions, while the contribution of the right cap alone to $M_{K_2}-M_{K_1}$ is of size $10^{-7}$. The differences are computed from the homotopy form of Lemma 1.5, so they are not affected by cancellation.
 
 ## 10. Literature
 
 Read: [NRZ13] (arXiv:1112.3976), the parts of [ANRY23] quoted on the sheet, the N109 and N110 papers and reports of this collection, [Ham82] (definitions and the theorems quoted).
-Searched on 22 December 2026 (web search): Bonnesen's question, maximal sections and projections, odd dimensions, 2023–2026. Found: the even-dimensional theorem [NRZ13]; arXiv:2608.29505 (comparison problems for sections and projections); arXiv:2612.32525 (a counterexample to the Barker–Larman problem in dimension 4, body of revolution, functional equations with small divisors). None treats Bonnesen's
-question in odd dimension; the update of Gardner's book of September 2026 lists it as open.
+Searched on 22 December 2026 (three web searches): Bonnesen's question, maximal ("inner") section function and projection ("brightness") function, Problem 8.9 of Gardner's book, odd dimensions, 2023–2026. Found: the even-dimensional theorem [NRZ13]; arXiv:2608.29505 (comparison problems for sections and projections); arXiv:2612.32525 (a counterexample to the Barker–Larman
+problem in dimension 4: body of revolution, functional equations with small divisors). None treats Bonnesen's question in odd dimension, and the update of Gardner's book of September 2026 records a negative answer only for even $n\ge4$. One sentence needs attention: the overview of the report of the workshop "Applications of Harmonic Analysis to Convex Geometry" (Banff, April 26 – May 1, 2026)
+lists "the Klee and Bonnesen problems" among problems that harmonic analysis has helped to resolve, without a reference; we read this as a reference to [NRZ13], [NRZ14], and none of the talks described in the report is about this question.
 Verdict: Theorem 1 and Theorem 2 are NEW AS FAR AS WE CAN TELL. Known ingredients: bodies of revolution as a source of counterexamples and the use of integral equations for them ([NRZ13], [NRZ14]), Cauchy's formula and the Brunn–Minkowski theorem, fractional integrals, the Nash–Moser theorem.
 
 [ANRY23] M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, in: Harmonic Analysis and Convexity, De Gruyter, 2023, 445–468.
@@ -348,3 +352,38 @@ Verdict: Theorem 1 and Theorem 2 are NEW AS FAR AS WE CAN TELL. Known ingredient
 3. Lemma 5.1, formula (5.2), and the positivity (5.3) for $d=3$ (the margin $\sigma_3\approx0.0072$ is small but the number is exact).
 4. The use of the Nash–Moser theorem: tameness of $\mathcal M$ (Lemma 1.4(v)), uniqueness and tameness of the inverse for all $\zeta\in U$ (Proposition 4.1).
 5. Lemma 2.2 for hyperplanes nearly orthogonal to the axis.
+
+## 12. Proposed sheet text (LaTeX)
+
+```latex
+\textbf{Our progress:} claimed, audit pending --- the question is answered in the negative in every odd dimension, also near the ball.
+
+\begin{theorem*}
+Let $d\ge3$, $d\ne4$. In every $C^\infty$-neighbourhood of the unit ball of $\mathbb R^d$ there are two convex bodies of revolution
+$K_1,K_2$ with $C^\infty$ boundaries of positive curvature such that $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$ on
+$S^{d-1}$, but $K_2$ is not the image of $K_1$ under an isometry of $\mathbb R^d$.
+\end{theorem*}
+\noindent In particular ($d=3$) a convex body in $\mathbb R^3$ is in general not determined by the areas of its maximal sections and of its
+projections, which answers the question of Bonnesen; for odd $d$ this is the case left open in \cite{NRZ13,ANRY23}.
+
+\emph{Proof in brief.} Write $h_K(v)=H(y)$, $y=\langle v,e\rangle$, and $p=H-yH'$. The condition $P_{K_1}\equiv P_{K_2}$ holds as soon as
+$p_1^{d-1}$ and $p_2^{d-1}$ have the same even part, so for given $K_1$ there is one free function $\zeta$, the odd part of the difference. The
+linearization of the remaining equation $M_{K_\zeta}\equiv M_{K_1}$ is, after a fractional integration of order $d/2$, a functional equation
+$E(T(z))=\nu(z)E(z)+(\text{Volterra term})$, where $z$ and $T(z)$ are the latitudes of the normals at the two ends of the maximal section. The body
+$K_1$, with $h_{K_1}=1+\varepsilon a(\langle v,e\rangle)$ and $a$ an odd polynomial of degree $9$, is chosen such that $T(z)-z$ has a double zero at
+some $y_0\in(0,1)$ at which $\nu>1$. Then the equation is solvable with estimates in the space of smooth functions on $[y_0,1]$ that are flat at $y_0$, and
+has a one-dimensional kernel there; the Nash--Moser theorem gives a curve of exact solutions $\zeta$.
+
+\emph{Second order.} For $d=3$ the bilinear form $B$ has zero divisors: there are an odd polynomial $a$ of degree $9$ in $\langle\theta,e\rangle$ and
+an odd zonal $b\in C^\infty(S^2)$, not linear, with $B(a,b)\equiv0$. So uniqueness at second order, which holds for spherical polynomials, fails for
+smooth functions.
+
+\emph{Still open:} whether one can have $A_{K_1}\equiv A_{K_2}$ (central sections) in addition when $d$ is odd; pairs with real-analytic boundaries;
+the question for constant $M_K$ and $P_K$ (problem N110).
+
+\emph{Credits.} Counterexamples among bodies of revolution, and integral equations for them, go back to \cite{GRYZ12,NRZ13,NRZ14}, where the
+even-dimensional case is settled. The Nash--Moser theorem is used in the form of \cite{Ham82}.
+
+\bibitem[Ham82]{Ham82} R.~S.~Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982),
+no.~1, 65--222, DOI 10.1090/S0273-0979-1982-15004-2.
+```

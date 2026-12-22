@@ -50,3 +50,24 @@ Reason: Problem 7.3 is answered on the problem sheet N078; see `catalog/recheck/
 7. Version line "Version 2.1, 22 December 2026" on the first page.
 
 md5: `main.tex` f7da614e565ae626093e489143507dbe, `main.pdf` ba15e55293b2520f77bb423bb499bdb9. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.2 (01:30 PT, 22 December 2026): one sentence on the deviations of n(r); the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026 (status sentences that recent results made outdated), item 4; `targets/jlm-constants-2/AUDIT.md`, last section; sheet N076. The passages on Problem 7.3 (sheet N078) were corrected in version 2.1.
+
+1. Version line on the first page.
+   - Old: `\date{Version 2.1, 22 December 2026}`
+   - New: `\date{Version 2.2, 22 December 2026}`
+2. Section 1.2, "Indicator statistics".
+   - Old: `$\log\Prob\{n(r)\ge m\}=-(\frac12+o(1))m^2\log m$ as $m\to\infty$ \cite[Theorem~1]{Kri06}. These results concern`
+   - New: `$\log\Prob\{n(r)\ge m\}=-(\frac12+o(1))m^2\log m$ as $m\to\infty$ \cite[Theorem~1]{Kri06}. For deviations of size $\delta r^\alpha$ with fixed $\delta>0$, the limit of $r^{-\phi(\alpha)}\log\Prob\{|n(r)-r^2|>\delta r^\alpha\}$, where $\phi(\alpha)$ is the exponent in the law, is now known for every $\alpha\in[\frac12,2]\setminus\{1\}$; see \cite{N076} and the references there. These results concern`
+3. Bibliography, new entry [N076].
+   - Old: `\bibitem[N078]{N078}`
+   - New: `\bibitem[N076]{N076}
+Curated by Paata Ivanisvili, \emph{Exact constants in the Jancovici--Lebowitz--Manificat law}, problem sheet N076 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N078]{N078}`
+
+No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
+
+md5: `main.tex` 272c6f7c1198aa168e2c30c5cec1c8f0, `main.pdf` b59f471204f60b901f1220540aebea73. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

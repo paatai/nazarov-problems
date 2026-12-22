@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Nazarov problem collection -- N038
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -15,6 +8,9 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{lemma*}{Lemma}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -32,8 +28,8 @@
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; English transl.\ St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72, DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942; Abstract (p.~1) and \S1, Remarks after Theorem~1 (p.~3) \cite{NPV}.\\
-\textbf{Literature status:} UNCLEAR. Settled (preprint \cite{MUT26} and \cite{BV10}): the exponent is $p=1$, and $c\,\frac{\log n}n\le\operatorname{Fav}(\mathcal K_n)\le C\frac{(\log n)^A}n$. The exact order $\frac{\log n}n$ is only claimed \cite{PTZ26} (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): $\operatorname{Fav}(\mathcal K_n)\sim\mathcal C\,\frac{\log n}n$ with an explicit constant $\mathcal C=4.9016\ldots$; so $\phi(n)=\frac{\log n}n$ and $p=1$. Peng, Tang and Zheng \cite[Theorem~1.1]{PTZ26}, version~2 of 14~December 2026, unrefereed, automated assistance disclosed by the authors (see Section~\ref{sec:prev}). \emph{Not final (22~December 2026): the second check of one step, the proof in Section~\ref{sec:ours}, is still in progress.}\\
+\textbf{Our progress:} found already solved in the literature \cite{PTZ26}; the text of the proof was checked independently twice by this project. For one proposition the preprint relies on a machine-checked certificate; this project replaced it by a proof with a small finite computation (Section~\ref{sec:ours}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -53,24 +49,94 @@ For a planar set $E$, the Favard length is $\operatorname{Fav}(E)=\frac1\pi\int_
 \begin{problem*}
 Find an explicit function $\phi$ with $c\,\phi(n)\le\operatorname{Fav}(\mathcal K_n)\le C\phi(n)$ for all $n\ge2$ (absolute constants $0<c\le C<\infty$). In particular, determine whether $\operatorname{Fav}(\mathcal K_n)=n^{-p+o(1)}$ for some $p$, and find $p$.
 \end{problem*}
+\noindent\textbf{Answer:} $\phi(n)=\frac{\log n}n$ and $p=1$ (Section~\ref{sec:prev}).
 
 \section{Previous results}\label{sec:prev}
-\begin{itemize}
+\subsection*{Before the solution}
+\begin{itemize}\setlength{\itemsep}{1pt}
 \item \emph{Lower bounds.} $\operatorname{Fav}(\mathcal K_n)\ge c/n$ follows from Mattila \cite{Mat90} (as noted in \cite{NPV}). Bateman--Volberg \cite{BV10}: $\operatorname{Fav}(\mathcal K_n)\ge c\,\frac{\log n}{n}$; in particular the rate $n^{-1}$ of the random model is \emph{not} the rate for $\mathcal K_n$.
 \item \emph{Refereed upper bounds.} Peres--Solomyak \cite{PS}: $\operatorname{Fav}(\mathcal K_n)\le C\exp(-c\log_*n)$. Nazarov--Peres--Volberg \cite[Theorem~1]{NPV}: for every $\delta>0$ there is $C$ with $\operatorname{Fav}(\mathcal K_n)\le C\,n^{\delta-1/6}$ for all $n$. The authors remark that $1/6$ can be improved slightly by their methods but that decay faster than $O(n^{-1/4})$ ``would require new ideas'' (problem N040).
-\item \emph{The exponent is $1$ (preprint).} Marshall and Uriarte-Tuero \cite[Theorem~1.1]{MUT26}, version~1 of 20~December 2026: there are absolute constants $A,C>0$ with $\operatorname{Fav}(\mathcal K_n)\le C(\log(n+2))^A/n$ for all $n\ge1$. (Their sets are the sets $\mathcal K_n$ above, scaled by the factor $\frac13$.) With the lower bound of \cite{BV10},
-\[
-c\,\frac{\log n}{n}\le\operatorname{Fav}(\mathcal K_n)\le C\,\frac{(\log n)^A}{n}\qquad(n\ge2),
-\]
-where $c$ and $C$ are absolute constants. So $\operatorname{Fav}(\mathcal K_n)=n^{-1+o(1)}$: the second part of the problem has the answer $p=1$. The preprint is not refereed (automated assistance disclosed by the authors). Its proof was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/recheck/sweep2\_A.md} and \texttt{catalog/recheck/second\_check\_N040.md}, 21~December 2026). An outline of the proof is on the sheet of problem N040. The authors do not optimize $A$.
-\item \emph{Claimed solution (why UNCLEAR).} Y.~Peng, H.~Tang, Z.~Zheng \cite{PTZ26} (preprint on the Hexagon server, version~2 of 14~December 2026, 28~pp.)\ claim the exact asymptotics: $\operatorname{Fav}(\mathcal K_n)\sim\mathcal C\,\frac{\log n}{n}$ with $\mathcal C=\frac{18}{\pi}\sum_{j\ge0}8^{-j}(1+16^{-j}/4)^{-3/2}\approx4.90$, and $c\,\frac{\log n}{n}\le\operatorname{Fav}(\mathcal K_n)\le B\,\frac{\log n}{n}$ for all $n\ge2$ (Theorem~1.1). This would answer the first part of the problem with $\phi(n)=\log n/n$: the lower bound of Bateman and Volberg would be sharp. The preprint is unrefereed; automated assistance is disclosed by the authors. The proof uses finite certificates found by computer, and according to the authors a clean build of the accompanying formal proof is not yet verified. It has not been checked by this project, and we know of no independent check. By the rules of this collection such a claim is not counted as a solution. So the status is UNCLEAR, although the exponent is settled. The authors of \cite{MUT26} state that their work is independent of \cite{PTZ26}.
-\item \emph{What stays open} (apart from this claim). The exact order of $\operatorname{Fav}(\mathcal K_n)$, between $\frac{\log n}n$ and $\frac{(\log n)^A}n$, that is, the power of the logarithm.
-\item \emph{Earlier upper bounds, now superseded} (unrefereed). Marshall \cite{Mar25}: $C_u\,n^{-1/5+u}$ for every $u>0$ (an earlier version claimed the exponent $1/4$, a claim since withdrawn). Lin \cite{Lin26}: a machine-checked proof of $C\,n^{-156307/625000}=C\,n^{-0.2500912}$ (September 2026), without a refereed human-readable counterpart.
-\item \emph{Most recent confirmation of openness} (before the two preprints of December 2026): Dabrowski's survey \cite{Dab26} (October 2026) asks ``What is the rate of decay of $\operatorname{Fav}(K_n)$? \dots'', reports that the upper bound was ``improved in a very recent preprint of Marshall to $\operatorname{Fav}(K_n)\lesssim_\varepsilon n^{-(1/5-\varepsilon)}$'', and says of $\log n/n$ that ``currently this is the best lower bound for $\operatorname{Fav}(K_n)$''. \L{}aba--McDonald--Taylor \cite{LMT26} (July 2026) also treat the rate as open.
+\item \emph{Unrefereed upper bounds, now superseded.} Marshall \cite{Mar25}: $C_u\,n^{-1/5+u}$ for every $u>0$ (an earlier version claimed the exponent $1/4$, a claim since withdrawn). Lin \cite{Lin26}: a machine-checked proof of $C\,n^{-156307/625000}=C\,n^{-0.2500912}$ (September 2026).
+\item \emph{The exponent by another method} (preprint). Marshall and Uriarte-Tuero \cite[Theorem~1.1]{MUT26}, version~1 of 20~December 2026: $\operatorname{Fav}(\mathcal K_n)\le C(\log(n+2))^A/n$ for all $n\ge1$, with absolute constants $A$ and $C$. With \cite{BV10} this gives $\operatorname{Fav}(\mathcal K_n)=n^{-1+o(1)}$, so $p=1$. The authors state that their work is independent of \cite{PTZ26} (automated assistance disclosed by the authors). This proof was also checked independently twice by this project; an outline is on the sheet of problem N040.
+\item \emph{Openness until December 2026.} Dabrowski's survey \cite{Dab26} (October 2026) asks ``What is the rate of decay of $\operatorname{Fav}(K_n)$? \dots'' and says of $\log n/n$ that ``currently this is the best lower bound for $\operatorname{Fav}(K_n)$''. \L{}aba--McDonald--Taylor \cite{LMT26} (July 2026) also treat the rate as open.
 \end{itemize}
 
-\section{Our progress}
-No progress yet. (The results above belong to the authors named there.)
+\subsection*{The solution}
+Let $L_n(t)=|\mathcal C_n+t\,\mathcal C_n|$ be the length of the image of $\mathcal K_n$ under $(x,y)\mapsto x+ty$.
+\begin{theorem*}[Peng, Tang and Zheng {\cite[Theorem~1.1 and Corollary~1.2]{PTZ26}}]
+\[
+\lim_{n\to\infty}\frac{n\operatorname{Fav}(\mathcal K_n)}{\log n}=\mathcal C=\frac{18}{\pi}\sum_{j=0}^{\infty}\frac{8^{-j}}{(1+16^{-j}/4)^{3/2}}=4.901667476774\ldots
+\]
+In particular there are absolute constants $0<c<B$ such that $c\,\frac{\log n}n\le\operatorname{Fav}(\mathcal K_n)\le B\,\frac{\log n}n$ for all $n\ge2$. Moreover, the measures $\frac n{\log n}L_n(t)\,dt$ on $[0,1]$ converge weakly to $\frac92\sum_{j\ge0}8^{-j}\delta_{s_j}$ with $s_j=4^{-j}/2$.
+\end{theorem*}
+\noindent\emph{Range.} The sets and the normalization are those of the problem, so both parts of it are answered completely, and the lower bound of \cite{BV10} is sharp. The mass comes from the slopes $t$ near $s_j$. There the projections do not become short: $L_n(s_j)=\frac32\,2^{-j}$ for all $n\ge j$. For $t=\frac12+h$ with $\frac1n\ll h\ll1$ the quantity $n\,h\,L_n(t)$ is close to $\frac94$ in the mean; so each factor of two in $h$ contributes the same amount, and this gives the logarithm. All other slopes together contribute $o(\frac{\log n}n)$. The convergence is slow: numerically, $n\operatorname{Fav}(\mathcal K_n)/\log n$ is about $2.43$ for $n=10$.
+
+\smallskip
+\noindent\emph{Not covered} (and not part of the problem): explicit constants $c$, $B$, a rate of convergence, other self-similar sets.
+
+\medskip
+\noindent\emph{Outline of the proof} (in our words).
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item[(1)] \emph{Reduction to one interval of slopes.} One has $\operatorname{Fav}(\mathcal K_n)=\frac4\pi\int_0^1L_n(t)(1+t^2)^{-3/2}\,dt$, and $L_{n+1}(t)=\frac12L_n(4t)=2t\,L_n(\frac1{4t})$ for $0<t\le\frac12$. So it is enough to understand $L_n$ on $[\frac12,1]$. Let $p=\frac{t-1/2}{1+t}$, let $P_n=\frac{L_n}{1+t}$ be the fraction of the convex hull that is covered, and $I_a=[\frac12+a,\frac12+2a]$. Three facts are needed: (i)~$n\int_{I_a}L_n\,dt\le H(1+a\log n)$ for all small $a$; (ii)~for $n^{-1+\gamma}\le a\le n^{-\gamma}$ the mean of $|n\,p\,P_n-1|$ over $I_a$ tends to $0$; (iii)~$\frac n{\log n}\int_c^1L_n\,dt\to0$ for every $c>\frac12$.
+\item[(2)] \emph{Second moments.} Scale the convex hull of the projection to $[0,1]$. Let $Z_i$ be the number of projected squares of generation $i$ over a point, $E_i=\int_0^1Z_i^2$ and $D_i=\frac12(E_{i+1}-E_i)\ge0$. Then $D_i$ converges to a function $D$ in $L^1(dt)$, with an exponential rate. This has a localized version, which holds simultaneously for all weights with a given Lipschitz constant.
+\item[(3)] \emph{Stopping.} Stop where the density of the projected measure exceeds a threshold. With~(2) this gives $nP_n\le C(1+E_{r+1}/D)$ with $r\sim C_\kappa\log n$, outside a set of slopes of measure $O(n^{-\kappa})$. Near $t=\frac12$ one has $D\approx p$, and (i) follows.
+\item[(4)] \emph{Near $t=\frac12$.} The differences $Z_{i+1}-Z_i$ are almost orthogonal after averaging over $I_a$; the mean of $\int(Z_{i+1}-Z_i)^2$ is close to $2p$, and that of $\int|Z_{i+1}-Z_i|^3$ is $O(a+ia^3)$. Therefore $\int(1-e^{-\lambda Z_m})$ develops with $m$ as for a critical branching process: for $\lambda=\frac A{mp}$ it is $\frac1{mp}\bigl(\frac A{1+A}+o(1)\bigr)$. The points where $Z_m>0$ is small are controlled because the sets $\{Z_j>0\}$ are evenly distributed. Letting $A\to\infty$ one gets~(ii).
+\item[(5)] \emph{Away from $t=\frac12$.} On sets of slopes of almost full measure $\int Z_i^3\le C(1+i)^2$. Hence, with a probability bounded from below, a random square of generation $m$ is projected into a group of about $m$ overlapping intervals. Repeating this on $\sqrt{\log n}$ blocks of generations gives $\frac{nP_n}{\log n}\to0$ in measure on $[c,1]$. For (iii) one also needs that these functions are uniformly integrable. By~(3) this follows from an integrable bound for $E_j/D_k$ on $[c,1]$, the proposition in Section~\ref{sec:ours}.
+\end{itemize}
+
+\medskip
+\noindent\emph{The step that rests on a certificate.} The proof of this proposition \cite[Proposition~4.2]{PTZ26} is not in the text of the preprint. The text gives the analytic criteria, and an outline for the most difficult slopes; the inequalities to which the criteria are applied are quoted from an accompanying machine-checked formal proof with a very large finite certificate, and the authors write that they have not verified a clean build of it. By the rules of this collection this is not accepted as a proof. Section~\ref{sec:ours} contains a replacement, so that the solution no longer depends on the formal proof. The proposition is used only for~(iii), and the value of $\mathcal C$ does not depend on it.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} The preprint has three named authors and is not refereed; automated assistance is disclosed by the authors. Apart from the proposition just mentioned it contains a complete human-readable proof. Two readers of this project read it independently, line by line, re-derived the statements and found no gap (December 2026; \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N038\_A.md}, \texttt{deep\_check\_N038\_B.md}). The replacement for the proposition was found by the second reader; its check by the first reader is in progress (22~December 2026), and until then the status is not final. No objection to the preprint was found, but also no published independent check. The status should be revisited if a critique appears.
+
+\section{Our progress}\label{sec:ours}
+No result of our own on the question. The problem was found solved in the literature \cite{PTZ26}; the contribution of this project is the two readings of the proof, and the following proof of the one proposition for which the preprint relies on a certificate.
+
+\smallskip
+\noindent\emph{The proposition.} For $\frac12\le t\le1$ let $u=\frac{3t}{1+t}\in[1,\frac32]$, $\varphi(x)=\max(1-|x|,0)$, and for weights $\nu\ge0$ on the nine pairs $(i,j)$, $i,j\in\{-1,0,1\}$, let
+\[
+(L_\nu f)(x)=4\sum_{i,j}\nu(i,j)\,f\bigl(4x+iu+j(3-u)\bigr),\qquad f:\R\to[0,\infty).
+\]
+With $\nu_1(i,j)=\frac1{16}(2-|i|)(2-|j|)$ the numbers of step~(2) are $D_n(t)=\frac14(L_{\nu_1}^n\varphi)(3-2u)$ and $E_n=1+2\sum_{i<n}D_i$. So $D_n$ is, up to the factor $4^{n-1}$, an average over strings of $n$ independent random pairs $(i_l,j_l)$ with the law~$\nu_1$; these pairs are called digits below.
+\begin{proposition*}[{\cite[Proposition~4.2]{PTZ26}}]
+For every $c\in(\frac12,1)$ there are $B_c<\infty$ and $W_c\in L^1([c,1])$ such that, for almost every $t\in[c,1]$ and all integers $0\le j\le k$, one has $D_k(t)>0$ and $E_j(t)\le B_c\,\bigl(1+j+W_c(t)\bigr)D_k(t)$.
+\end{proposition*}
+\noindent By telescoping, it is enough that $\sum_{i\ge1}\int_JE_i\bigl(\frac1{D_i}-\frac1{D_{i-1}}\bigr)_+dt<\infty$ for finitely many intervals $J$ that cover $[c,1]$. The increments $D_{n+1}-D_n$ are small in mean square, relative to an earlier $D_m$: $\int_J|D_{n+1}-D_n|^2D_m^{-2}\,dt\le C(\frac9{16})^{n-m}$ for $m\le n\le2m$. What has to be excluded is that $D_n$ is much smaller than some earlier $D_j$ on a set of slopes that is not small.
+
+\smallskip
+\noindent\emph{(a) Inverse squares.} By a criterion of \cite[Section~8.2]{PTZ26} the series converges if $\int_{|x|\le1-\varepsilon}(L_{\nu_1}^b\varphi)^{-2}dx\le C_\varepsilon\,\rho^b$ for all $b$, uniformly for the slopes in $J$, with some $\rho<(\frac{16}9)^{1/4}=1.1547\ldots$ This holds for all slopes outside two short intervals, one around $t=\frac34$ and one at $t=1$. At $t=\frac34$ and at $t=1$ many different squares have the same projection, and the integrals grow too fast.
+
+\smallskip
+\noindent\emph{(b) The two exceptional intervals.} Here the law of the digits is changed on one block. Let $\nu_0$ have the mass $\frac1{12}$ at $(0,0)$, $(1,-1)$, $(-1,1)$ and the mass $\frac18$ at the other six pairs. For $t=1$ the shifts are $\frac32(i+j)$, and under $\nu_0$ the four residue classes of $i+j$ modulo~$4$ have equal mass. Therefore $L_{\nu_0}^b\varphi$ stays comparable to $\varphi$, while $L_{\nu_1}^b\varphi$ becomes small at many points. Near $t=\frac34$ the same is true, with the roles of $(1,-1)$ and $(1,1)$ exchanged, for the pairs $(i_l,j_{l+1})$ formed by consecutive digits. Auxiliary digit laws of this kind near both slopes, and the shift by one place near $t=\frac34$, are ideas of the preprint \cite[Section~8.4]{PTZ26}, which passes from the auxiliary law to $\nu_1$ through a chain of 192 laws. Here one law and one block are enough.
+\begin{lemma*}
+Let $\nu_2=\nu_0^2/\nu_1$, $\tau_0=4\sum_{i,j}\nu_0(i,j)^2=\frac{11}{24}$ and $Q\ge1$, let $J\subset(\frac12,1]$ be a compact interval, and let $\rho,\sigma,\theta_+\ge1\ge\theta>0$. Suppose that for all slopes in $J$ and all $b\ge0$, with constants that do not depend on them,
+\[
+\begin{gathered}
+\int_{|x|\le1-\varepsilon}(L_{\nu_1}^b\varphi)^{-Q}dx\le C_\varepsilon\,\rho^b\quad(0<\varepsilon<1),\qquad \int_{-1}^1(L_{\nu_2}^b1_{[-1,1]})^{Q}dx\le C\sigma^b,\\
+L_{\nu_0}^b\varphi\ge\tfrac1C\,\theta^b\varphi\quad\text{and}\quad L_{\nu_0}^b1_{[-1,1]}\le C\,\theta_+^b\quad\text{on }[-1,1].
+\end{gathered}
+\]
+If $\log\frac1{\tau_0}>2\log\frac{\theta_+}\theta$ and
+\[
+M=\frac1Q\Bigl(1+\frac{\log\rho+\log\sigma+2Q\log(1/\theta)}{\log(1/\tau_0)-2\log(\theta_+/\theta)}\Bigr)<1,
+\]
+then the series above converges, and $\int_J\bigl(\max(1,D_0,\dots,D_n)/D_n\bigr)^s\,dt\le C_s(1+n)^{C_s}$ for every $s<\frac1M$.
+\end{lemma*}
+\noindent(Near $t=\frac34$ the last three conditions are formulated for the recursion of the shifted pairs.) \emph{Idea of the proof.} Fix $w\ge1$, a time $j$, and a block of $k_0\approx w/(\log\frac1{\tau_0}-2\log\frac{\theta_+}\theta)$ digits after~$j$, with $j\ge k_0$. On this block replace the law $\nu_1^{k_0}$ by $\nu_0^{k_0}$, restricted to the strings on which $\nu_0^{k_0}/\nu_1^{k_0}\le\Lambda$. The numbers $\tilde D_n$ formed in this way satisfy $D_n\ge\Lambda^{-1}\tilde D_n$ for all $n\ge j+k_0$. By the condition on $\nu_2$ the restriction removes at most half of the mass, except on a small set of slopes. After the block, the increments of $\tilde D_n$ have mean square at most $\tau_0^{k_0}$, relative to $D_j^2$ and up to powers of $n$ and of $(\theta_+/\theta)^{k_0}$. By Chebyshev's inequality $\tilde D_n$ then never falls below half of its value at the end of the block, outside a set of slopes of measure at most $(1+n)^Ce^{-w}$. So no later $D_n$ is much smaller than $\Lambda^{-1}D_j$. One sums over the possible sizes of $\Lambda$ and uses the first condition for the times before $k_0$. The result is $\bigl|\{t\in J:\max(1,D_0,\dots,D_n)>C\,e^{Mw}D_n\}\bigr|\le(1+n)^Ce^{-w}$ for all $w\ge1$, and this gives the lemma because $M<1$.
+
+\smallskip
+\noindent\emph{(c) The finite computation.} Each of the growth conditions in (a) and (b) follows from one inequality between explicit piecewise linear functions and step functions on a finite grid. It was checked in interval arithmetic, for whole intervals of slopes at a time:
+\begin{center}\small
+\begin{tabular}{@{}llrl@{}}
+range of $u=\frac{3t}{1+t}$ & slopes $t$ (rounded) & intervals & result\\\hline
+\rule{0pt}{2.5ex}$[1,\,1.283203125]$ & $0.5000$ to $0.7474$ & 265 & (a) with $\rho=1.1540$\\
+$[1.283203125,\,1.2880859375]$ & $0.7474$ to $0.7524$ & 20 & (b) with $Q=3$, $M\le0.866$\\
+$[1.2880859375,\,1.49609375]$ & $0.7524$ to $0.9948$ & 690 & (a) with $\rho=1.1540$\\
+$[1.49609375,\,1.5]$ & $0.9948$ to $1.0000$ & 35 & (b) with $Q=4$, $M\le0.985$
+\end{tabular}
+\end{center}
+Two programs that were written separately, one with directed rounding and one with explicit error margins, confirm all 1010 intervals; this takes a few minutes. For part~(a) there is in addition an independent certificate of the first reader, in exact integer arithmetic. The complete proof is in \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N038\_B.md}, Section~4, and the programs with their output are in \texttt{catalog/\allowbreak recheck/\allowbreak code\_N038\_B/}. The proofs in this section were generated using Grok Bot using Grok Build.
 
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -78,8 +144,8 @@ No progress yet. (The results above belong to the authors named there.)
 \bibitem{PS} Y.~Peres, B.~Solomyak, \emph{How likely is Buffon's needle to fall near a planar Cantor set?}, Pacific J.\ Math.\ \textbf{204} (2002), no.~2, 473--496. DOI~10.2140/pjm.2002.204.473.
 \bibitem{Mat90} P.~Mattila, \emph{Orthogonal projections, Riesz capacities and Minkowski content}, Indiana Univ.\ Math.\ J.\ \textbf{39} (1990), 185--198.
 \bibitem{BV10} M.~Bateman, A.~Volberg, \emph{An estimate from below for the Buffon needle probability of the four-corner Cantor set}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~5, 959--967. DOI~10.4310/MRL.2010.v17.n5.a12.
+\bibitem{PTZ26} Y.~Peng, H.~Tang, Z.~Zheng, \emph{The exact asymptotic for the Favard length of the four-corner Cantor set}, Hexagon preprint 2612.01998v2 (14~December 2026, 28~pp.), \url{https://hexagonmath.org/2612.01998v2}; unrefereed; automated assistance disclosed by the authors.
 \bibitem{MUT26} C.~Marshall, I.~Uriarte-Tuero, \emph{The Favard length of the four-corner Cantor set}, preprint, arXiv:2612.32861 (version~1, 20~December 2026; not refereed; automated assistance disclosed by the authors).
-\bibitem{PTZ26} Y.~Peng, H.~Tang, Z.~Zheng, \emph{The exact asymptotic for the Favard length of the four-corner Cantor set}, Hexagon preprint 2612.01998v2 (14~December 2026), \url{https://hexagonmath.org/2612.01998v2}; unrefereed; automated assistance disclosed by the authors.
 \bibitem{Mar25} C.~Marshall, \emph{Improved power laws for the Favard length problem in all dimensions}, arXiv:2509.02882 (v1 September 2025, v2 August 2026), unrefereed.
 \bibitem{Lin26} Y.~Lin, machine-checked formal proof of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$, public code repository, September 2026, unrefereed.
 \bibitem{Dab26} D.~Dabrowski, \emph{Survey on Favard length and rectifiability}, arXiv:2610.35502 (October 2026).

@@ -220,7 +220,7 @@ problems:
   source_short: Nazarov–Treil–Volberg
   year: 1997
   literature_status: SOLVED
-  solution_citation: D. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says "We answer this question in the negativ
+  solution_citation: E. Rydhe, "Vectorial Hankel operators, Carleson embeddings, and notions of BMOA", Geom. Funct. Anal. 27 (2017) 427–451, DOI 10.1007/s00039-017-0400-4, arXiv:1604.05505. His characterization of fractional-derivative Hankel boundedness by an antianalytic embedding condition yields that the analytic and antianalytic embeddings are not equivalent; the paper says "We answer this question in the negativ
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
   solution_refs:
@@ -3613,7 +3613,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): two distinct bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N (so at least four) components; near a disc of radius sec(pi p/q) with q odd, two distinct such bodies must have many boundary intersections, so uniqueness holds there in finite-dimensional classes; the first-variation kernel is trivial for irrational or odd-denominator rotation numbers (new as far as we can tell). Rigorous (computer-assisted) near-counterexamples near the disc of radius sqrt 2: an explicit centrally symmetric strictly convex body K (129 cosine coefficients) with 1.3379B in K in 1.498B, at radial distance at least 0.1599 from its quarter rotation, whose tangent-chord function agrees with that of its quarter rotation up to 2.44e-90 (independently re-certified: 2.73e-91), and similar bodies for five further parameters; an exact counterexample is not proved (the remaining step needs a tame right inverse of Nash-Moser type). Open: the question itself'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: two convex bodies in the plane that contain the unit disc in their interiors and have equal chords on every tangent line of the unit circle need not coincide. So the answer to the question as worded in the source (do two such bodies with K₁ ≠ K₂ exist?) is yes, and Conjecture 2 of Barker and Larman (2001) is false in the plane, already when the inner body is a disc. Exact statement: for every even N ≥ 4, every p < N/2 coprime to N, every k and ε > 0 there is a convex body K with C^∞ boundary of positive curvature, ε-close in C^k to the disc of radius sec(πp/N) and invariant under the rotation by 4π/N, that differs from its rotation by 2π/N but has the same tangent chords; for N = 4 these are centrally symmetric bodies near the disc of radius √2 and their quarter turns. These radii are dense, so every C^k neighbourhood of every disc of radius r ≥ 1 contains two different centrally symmetric bodies with equal tangent chords, also near the unit disc itself, the case mentioned in the last sentence of the source. Two proofs. The first one (N = 4; a page on the sheet) writes the boundary as a map of the line that is close to the identity; two families of orbits driven by one kick function have to land smoothly at a point, and the defect of the second family is removed mode by mode while the step length is halved infinitely often. The second one (all N, p; paper) closes the upper and the lower separatrix of an area-preserving twist map by one smooth function, with corrections that accumulate at the hyperbolic fixed point. New as far as we can tell; the chord map and the remark that the conjecture concerns two invariant curves of one map are due to Barker and Larman. The counterexamples of 2026 in dimensions 3 and 4 compare a body with a ball, which is impossible in the plane. Older results stay on the sheet: two bodies with equal tangent chords have equal rotation numbers p/N with N even and at least 4, and their boundaries meet in at least N components; near the discs of radius sec(πp/q), q odd, uniqueness holds in every class with a bounded number of boundary intersections; explicit analytic near-counterexamples with a defect below 2.44·10⁻⁹⁰ (computer-assisted). Open: pairs with real-analytic boundaries; a description of all pairs'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: J. Haddad, arXiv preprint (2026, unrefereed, computer-assisted; automated assistance disclosed by the author) — in ℝ⁴ a body of revolution that is not a ball and whose sections by the tangent hyperplanes of the unit ball all have the same volume; it does not concern the planar problem
@@ -3624,21 +3624,26 @@ problems:
   - label: E. Makai Jr., H. Martini, Acta Math. Hungar. 150 (2016) — an infinitesimal version, for an outer body that shrinks to the inner one
     url: https://doi.org/10.1007/s10474-016-0640-z
     locator: Thm 1
-  target: barker-larman-planar
-  progress: partial
-  result: partial
-  short_title: Planar Barker-Larman problem - rigidity near odd discs, rigorous near-counterexamples near the disc of radius sqrt 2
+  papers:
+  - barker-larman-counterexample
+  - barker-larman-planar
+  target: barker-larman-planar-2
+  progress: full
+  result: disproved
+  short_title: Two different convex bodies in the plane, near any disc of radius r ≥ 1, can have equal chords on all tangent lines of the unit circle (planar Barker–Larman conjecture disproved)
   keywords:
-  - Barker-Larman problem
+  - Barker–Larman problem
   - convex bodies
+  - geometric tomography
   - tangent chords
+  - non-uniqueness
+  - twist maps
+  - separatrices
+  - smoothing scheme along orbits
   - Poncelet map
   - rotation number
-  - circle diffeomorphisms
-  - uniqueness
   - computer-assisted proof
-  recorded: '2026-12-08 13:36 PT'
-  recorded_commit: 'aaeca029'
+  recorded: '2026-12-22 01:32 PT'
 - id: N117
   slug: lutwak-s-question-ik-ck
   title: Lutwak's question IK = cK
@@ -5122,7 +5127,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, where C_τ depends only on τ; the points may lie inside the disc. For every compact K ⊂ ℂ with a Hölder continuous Green function, in particular every uniformly perfect K, and every τ: Λ_n ≤ exp(C√n log n), and the nodal polynomials satisfy (cap K)^m ≤ ‖w_m‖_K ≤ (cap K)^m exp(C log² m). Before, only Λ_n^(1/n) → 1 was known for such K (Totik 2023), and exp(C√m log m) for the nodal polynomials of Leja sequences (Pritsker 2011). Earlier results of this project: on every regular compact subset of a circle the bound of Andrievskii and Nazarov holds with twice the exponent, by a Möbius map that sends the circle to a line; so the growth is polynomial on arcs, finite unions of arcs and all uniformly perfect subsets of circles (Λ_n = O(n^(13/4)) for Leja sequences on arcs shorter than a semicircle); their Key Lemma fails in the plane, and so does its version for mutually separated points: on the closed disc, for every τ, no bound that is polynomial in the ratio of diameter and separation holds. All new as far as we can tell. Open: polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, where C_τ depends only on τ; the points may lie inside the disc. For every compact K ⊂ ℂ with a Hölder continuous Green function, in particular every uniformly perfect K, and every τ: Λ_n ≤ exp(C√n log n), and the nodal polynomials satisfy (cap K)^m ≤ ‖w_m‖_K ≤ (cap K)^m exp(C log² m). Moreover most fundamental Lagrange polynomials L_(k,n) are polynomially bounded on these K: for every ε ∈ (0,1) and N ≥ 2 all but εN² of the pairs k < n ≤ N satisfy ‖L_(k,n)‖_K ≤ N^(C/ε); this gives no new bound for Λ_n. Before, only Λ_n^(1/n) → 1 was known for such K (Totik 2023), and exp(C√m log m) for the nodal polynomials of Leja sequences (Pritsker 2011). Earlier results of this project: on every regular compact subset of a circle the bound of Andrievskii and Nazarov holds with twice the exponent, by a Möbius map that sends the circle to a line; so the growth is polynomial on arcs, finite unions of arcs and all uniformly perfect subsets of circles (Λ_n = O(n^(13/4)) for Leja sequences on arcs shorter than a semicircle); their Key Lemma fails in the plane, and so does its version for mutually separated points: on the closed disc, for every τ, no bound that is polynomial in the ratio of diameter and separation holds. All new as far as we can tell. Open: polynomial growth of Λ_n for general uniformly perfect K ⊂ ℂ; it is equivalent to |w_n''(x_k)| ≥ n^(−C)‖w_n‖_K for all k < n'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
   - label: V. Totik, J. Approx. Theory 287 (2023) — subexponential growth on every nonpolar compact set, all τ, no rate
@@ -5156,8 +5161,7 @@ problems:
   - uniformly perfect sets
   - Moebius transformations
   - Sudler products
-  recorded: '2026-12-22 00:15 PT'
-  recorded_commit: 'b6c67e34'
+  recorded: '2026-12-22 01:32 PT'
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs

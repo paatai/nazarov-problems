@@ -2,161 +2,259 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `leja-smooth-curves` (problem N162), level 1
 
-Version 3, 22 December 2026 (Pacific time). First version saved at 00:12 PT. §§1–6 were on disk at 00:28 PT (md5 70322a2d686cf4584dd0c143b0875265), before any literature search. §7 and the literature section were added after it: the source paper then turned out to contain the Key Lemma used in §7.
+Version 4, 22 December 2026 (Pacific time). Versions 1–3 (00:12–01:07 PT) had only weaker bounds for general Γ, and the theorem for Γ on a line or a circle. This version has a complete proof. How it was found, and what was read when, is recorded in §10.
 
 ## 0. Result
 
-| Claim (Theorem 1) | Verdict | What is proved here |
+| Claim (Theorem 1) | Verdict | Proof |
 |---|---|---|
 | The points x_j are pairwise distinct | **VALID** | §1 |
-| **Theorem 1 when Γ lies on a line or on a circle** (discs, annuli, finite unions of intervals, arcs of one circle, …) | **VALID** | §7, from the Key Lemma of the source paper and a Möbius map |
-| Item 1, ‖w_n‖_K ≤ C n^C cap(K)^n, for general sets with (S) | **NOT RECONSTRUCTED** | weaker, for all n: ‖w_n‖_K ≤ e^{C√n log n} cap(K)^n (Theorem W, §2). Polynomial for all n < N outside a set of size ≤ ηN (§3) |
-| Item 2, \|w_n′(x_k)\| ≥ C⁻¹n^{−C} cap(K)^n, general (S) | **NOT RECONSTRUCTED** | weaker, for all n and k: \|w_n′(x_k)\| ≥ e^{−C√n log n} cap(K)^n (Theorem W). Polynomial for most pairs (n,k) (§3) |
-| Item 3, Λ_n ≤ C n^C, general (S) | **NOT RECONSTRUCTED** | weaker, for all n: Λ_n ≤ e^{C√n log n} (Theorem W); equivalent to items 1 and 2 together (§4) |
+| Item 1, ‖w_n‖_K ≤ C n^C cap(K)^n | **VALID** | §5 |
+| Item 2, \|w_n′(x_k)\| ≥ C⁻¹ n^{−C} cap(K)^n | **VALID** | §6 |
+| Item 3, Λ_n ≤ C n^C | **VALID** | §6 |
 
-Nothing I found contradicts Theorem 1. The numerical experiments (§6), including adversarial choices for τ < 1, show growth like a small power of n. For general smooth curves and arcs the missing step is a decoupling between different parts of the set. In a dyadic model of the problem, where neighbouring parts do not interact, the polynomial bound has a short proof (§5). It shows precisely which lemma is missing. When Γ lies on a line or on a circle, a Möbius map replaces the decoupling, and the Key Lemma of the source paper gives the theorem (§7).
+The proof in §§1–6 is complete, for every K with (S) and every 0 < τ ≤ 1. The statement needs no correction.
 
-**Theorem W.** *Let K ⊂ ℂ be compact, and suppose that every connected component of its polynomial hull K̂ has diameter at least d_0 > 0. (Every set satisfying (S) has this property.) Let 0 < τ ≤ 1, and let (x_j) be a τ-Leja sequence of K; no condition on the position of the x_j is needed. Then there is C = C(K,τ) such that for all n ≥ 2 and 0 ≤ k ≤ n−1*
- ‖w_n‖_K ≤ e^{C√n log n} cap(K)^n, |w_n′(x_k)| ≥ e^{−C√n log n} cap(K)^n, Λ_n ≤ e^{C√n log n}.
+**Idea.** Let M_t = log(‖w_t‖_K/cap(K)^t) and M* = max_{t≤n}M_t.
+1. In the coordinate given by the equilibrium measure, log|z−ζ| on a component of Γ is the kernel of a circle or of an interval plus a smooth kernel with zero mean. Smooth linear statistics of the points are O(M*) (§2).
+2. The argument of the Key Lemma of the source paper also works on a circle, in the angular coordinate, because log|sin| is concave. The smooth part of the kernel costs only C|x−x_k|M* (§3). Hence u_t = log|w_t|−t log cap(K) is Lipschitz with constant CM*, up to an error C log n (§4).
+3. Smear the points at a small fixed scale r. Let E_t be the energy of the smeared points minus t times the equilibrium measure. When the point x_t is added, E changes by at most −2M_t + CrM* + C_r log n. So at its maximum M_t is small, and then step 2 and interpolation give max E_t ≤ C r^{1/2}M*². On the other hand M_t ≤ C(log(1/r))^{1/2}E_t^{1/2} + CrM* + C_r log n. For small r this gives M* ≤ ½M* + C log n (§5).
 
-**Imported facts.** (T1) Koebe's growth theorem: if f is univalent in 𝔻 and f(0) = 0, then |f(ζ)| ≤ |f′(0)| |ζ|/(1−|ζ|)². (T2) For compact connected E, cap(E) ≥ diam(E)/4; for a monic polynomial p of degree k, ‖p‖_K ≥ cap(K)^k (Ransford, Thms 5.3.2 and 5.5.4). (T3) If K is regular, the equilibrium measure μ satisfies U^μ = V on K̂ and U^μ = V − g on Ω, with V = log(1/cap(K)) (Frostman). (T4) If λ is a real measure with compact support, λ(ℂ) = 0 and finite energy, then I(λ) = ∬log(1/|u−v|)dλdλ ≥ 0, and ∫_ℂ|∇U^λ|²dA = 2πI(λ) (Saff–Totik, Ch. I, Lemma 1.8 and its proof). (T5) The Separation Lemma of the source paper, as quoted in the statements file.
+**Imported facts.**
+(T1) Koebe's growth theorem: if f is univalent in 𝔻 and f(0) = 0, then |f(ζ)| ≤ |f′(0)||ζ|/(1−|ζ|)².
+(T2) cap(E) ≥ diam(E)/4 for compact connected E; ‖p‖_K ≥ cap(K)^k for a monic polynomial p of degree k (Ransford, Thms 5.3.2 and 5.5.4).
+(T3) If K is regular with equilibrium measure μ, then ∫log|z−ζ|dμ(ζ) = log cap(K) + g(z), with g = 0 on K̂ (Frostman).
+(T4) If λ is a real measure with compact support, λ(ℂ) = 0 and finite energy, then I(λ) = ∬log(1/|u−v|)dλdλ ≥ 0, with equality only for λ = 0 (Saff–Totik, Lemma I.1.8).
+(T5) The Separation Lemma, as quoted in the statements file.
+(T6) A positive harmonic function that vanishes continuously on an open C^∞ arc of the boundary is C^∞ up to this arc, and its inner normal derivative there is positive (elliptic regularity, Hopf).
+(T7) Fredholm theory in the Sobolev spaces H^k(𝕋), 𝕋 = ℝ/2πℤ. An even C^∞ function of σ is a C^∞ function of σ² (Whitney).
 
-Notation: U^ν(z) = ∫log(1/|z−u|)dν(u); g is extended by 0 to K̂; μ is the equilibrium measure of K. Constants C depend only on K and τ, and may change from line to line.
+Constants C depend only on K and τ and may change from line to line. Constants C_r may also depend on the scale r of §5. No constant depends on x_0.
 
 ---
 
 ## 1. Preliminaries
 
-**Distinct points.** For j ≥ 1, |w_j(x_j)| ≥ τ‖w_j‖_K > 0, since K is infinite. So x_j ≠ x_i for all i < j. (For τ = 1, j ≥ 1: if x_j were not on Γ = ∂K̂, it would be an interior point of K̂, where |w_j| is smaller than its maximum over Γ. This confirms the remark in the statement.)
+**The hull.** K̂ is the union of the Γ_i and of the interiors of those Γ_i that are curves. Indeed Ω is contained in the unbounded component V of ℂ∖Γ; V is connected and does not meet ∂Ω = Γ, so V = Ω. Hence every component of K̂ has diameter at least d_0 := min_i diam Γ_i > 0, and x_0 lies either on Γ or inside one of the curves Γ_i.
 
-**Lemma 1 (Green function near K).** If dist(z,K) ≤ d_0/16, then g(z) ≤ (8 dist(z,K)/d_0)^{1/2}. Hence K is regular.
-*Proof.* Let z ∈ Ω and let p ∈ K̂ be a nearest point, so |z−p| = dist(z,K̂) = dist(z,K). Let E be the component of K̂ containing p. E is connected with diam E ≥ d_0. It is also polynomially convex: a bounded component W of ℂ̂∖E would lie in K̂, because ∂W ⊂ E ⊂ K̂, and then W∪E would be a connected subset of K̂ larger than E. So Ω ⊂ ℂ̂∖E, ℂ̂∖E is simply connected, and g ≤ g_E, the Green function of ℂ̂∖E. Let Ψ : {|w| > 1} → ℂ̂∖E be conformal with Ψ(w) = cap(E)w + b_0 + O(1/w). For a ∈ E the function f(ζ) = 1/(Ψ(1/ζ)−a) is univalent in 𝔻 with f(0) = 0 and f′(0) = 1/cap(E). By (T1) with ζ = 1/w,
- |Ψ(w)−a| = 1/|f(1/w)| ≥ cap(E)(|w|−1)²/|w|, so dist(Ψ(w),E) ≥ cap(E)(|w|−1)²/|w|.
-Write z = Ψ(w) and d = |z−p|, so d ≤ d_0/16 ≤ cap(E)/4. If |w| ≥ 2, then (|w|−1)²/|w| ≥ |w|/4 ≥ 1/2, which contradicts d/cap(E) ≤ 1/4. So |w| < 2 and (|w|−1)² ≤ 2d/cap(E), whence g_E(z) = log|w| ≤ |w|−1 ≤ (2d/cap(E))^{1/2} ≤ (8d/d_0)^{1/2}. Since g(z) → 0 as z approaches Γ, every point of Γ is regular. ∎
+**Distinct points.** For j ≥ 1, |w_j(x_j)| ≥ τ‖w_j‖_K > 0, since K is infinite. So x_j ≠ x_i for all i < j.
 
-**Lemma 2 (Separation).** There is c_1 = c_1(K,τ) ∈ (0,1] with |x_i−x_j| ≥ 2c_1n^{−2} for 0 ≤ i ≠ j < n, n ≥ 1.
-*Proof.* Apply (T5) with δ = n^{−2}. For n ≥ n_1 Lemma 1 gives G(n^{−2}) = max{g : dist(z,K) ≤ 2n^{−2}} ≤ C/n, so |x_i−x_j| ≥ τn^{−2}e^{−C}. For n < n_1 use the bound for n_1. ∎
+**Lemma 1.** If dist(z,K) ≤ d_0/16, then g(z) ≤ (8 dist(z,K)/d_0)^{1/2}. So K is regular. (Only diam E ≥ d_0 for every component E of K̂ is used.)
+*Proof.* Let z ∈ Ω, let p ∈ K̂ be a nearest point, d = |z−p| = dist(z,K), and let E be the component of K̂ containing p. A bounded component W of ℂ∖E would lie in K̂, because ∂W ⊂ E ⊂ K̂, and then W∪E would be a connected subset of K̂ larger than E. So ℂ̂∖E is connected; it is simply connected and contains Ω, and g ≤ g_E, the Green function of ℂ̂∖E with pole ∞. Let Ψ : {|w| > 1} → ℂ̂∖E be conformal, Ψ(w) = cap(E)w + O(1). For a ∈ E the function f(ζ) = 1/(Ψ(1/ζ)−a) is univalent in 𝔻, f(0) = 0, |f′(0)| = 1/cap(E). By (T1), |Ψ(w)−a| ≥ cap(E)(|w|−1)²/|w|. Write z = Ψ(w). By (T2) d ≤ d_0/16 ≤ cap(E)/4, so (|w|−1)²/|w| ≤ d/cap(E) ≤ 1/4. This excludes |w| ≥ 2, so (|w|−1)² ≤ 2d/cap(E), and g_E(z) = log|w| ≤ |w|−1 ≤ (2d/cap(E))^{1/2} ≤ (8d/d_0)^{1/2}. ∎
 
-From now on let n ≥ 2, ε = c_1n^{−2}, let σ_j be the normalised arc length measure on the circle |u−x_j| = ε, 0 ≤ j < n, and
- λ = Σ_{j<n}σ_j − nμ.
-So λ(ℂ) = 0, λ has compact support in D(z,R) for every z ∈ K, where R = diam K + 2, and its energy is finite.
-
-**Lemma 3 (Energy).** 0 ≤ I(λ) ≤ 2n log n + Cn.
-*Proof.* For a point x and the uniform measure σ on |u−x| = ε, ∫log(1/|u−v|)dσ(v) = log(1/max(|u−x|,ε)) ≤ log(1/|u−x|). Applying this twice, ∬log(1/|u−v|)dσ_idσ_j ≤ log(1/|x_i−x_j|) for i ≠ j, and the energy of σ_j is log(1/ε) = 2log n + C. On the circle |u−x_j| = ε we have dist(u,K) ≤ ε, so g ≤ C√ε ≤ C/n by Lemma 1 (for large n; small n are covered by the constant), and ∫U^μdσ_j ≥ V − C/n by (T3). Also I(μ) = V. Therefore
- I(λ) ≤ 2Σ_{i<j}log(1/|x_i−x_j|) + n(2log n+C) − 2n(nV − C) + n²V. (1)
-On the other hand Π_{i<j}|x_i−x_j| = Π_{k<n}|w_k(x_k)| ≥ Π_{k<n}τ‖w_k‖_K ≥ τ^ncap(K)^{n(n−1)/2} by the Leja condition and (T2). So Σ_{i<j}log(1/|x_i−x_j|) ≤ ½n(n−1)V + n log(1/τ). Inserting this in (1) gives I(λ) ≤ −nV + 2n log n + Cn ≤ 2n log n + Cn. The lower bound is (T4). ∎
+**Lemma 2.** There is c = c(K,τ) > 0 with |x_i−x_j| ≥ cn^{−2} for 0 ≤ i ≠ j < n, n ≥ 1.
+*Proof.* (T5) with δ = n^{−2}: for n ≥ n_1, Lemma 1 gives nG(n^{−2}) ≤ C, so |x_i−x_j| ≥ τn^{−2}e^{−C}. For n < n_1 use the bound for n_1. ∎
 
 ---
 
-## 2. Proof of Theorem W
+## 2. Coordinates on Γ, the kernel, smooth statistics
 
-For z ∈ K let ψ_z(u) = log(R/max(|u−z|,ε)) for |u−z| ≤ R and ψ_z(u) = 0 otherwise. ψ_z is continuous with compact support and piecewise C¹, and ∫_ℂ|∇ψ_z|²dA = ∫_ε^R t^{−2}·2πt dt = 2πlog(R/ε).
+**2.1 Coordinates.** Let m_i = μ(Γ_i) > 0. There are maps z_i : 𝕋 → Γ_i such that μ|_{Γ_i} is the image of m_i dθ/2π, and
+* if Γ_i is a curve, z_i is a C^∞ diffeomorphism;
+* if Γ_i is an arc, z_i(θ) = γ_i(cos θ) with an injective C^∞ map γ_i : [−1,1] → Γ_i, γ_i′ ≠ 0.
 
-**Lemma 4.** |∫ψ_zdλ| ≤ C√n log n for all z ∈ K.
-*Proof.* Since −ΔU^λ = 2πλ and ψ_z ∈ W^{1,2} has compact support, ∫ψ_zdλ = (1/2π)∫∇ψ_z·∇U^λdA. By Cauchy–Schwarz and (T4), |∫ψ_zdλ| ≤ (2π)^{−1}(2πlog(R/ε))^{1/2}(2πI(λ))^{1/2} = (log(R/ε)I(λ))^{1/2}. By Lemma 3 this is ≤ ((2log n+C)(2n log n+Cn))^{1/2} ≤ C√n log n. ∎
+*Proof.* On a curve dμ = (2π)^{−1}(∂g/∂n)ds with a positive C^∞ density by (T6). Take θ = 2πμ(arc from a base point)/m_i. On an arc the same holds away from the end points, with the sum of the two normal derivatives. Near an end point e let γ(s), s ≥ 0, be a regular C^∞ parametrisation, γ(0) = e. Then γ(s)−e = s q(s) with q ∈ C^∞, q(0) ≠ 0. The map ζ ↦ e+ζ² sends the regular C^∞ curve S = {σ√q(σ²) : |σ| < ε} two-to-one onto Γ_i near e, and one side of S conformally onto a neighbourhood of e minus Γ_i. On that side g(e+ζ²) is positive and harmonic, and it vanishes on S. By (T6), μ(γ([0,σ²])) = ∫_{−σ}^{σ}ϱ with a positive C^∞ density ϱ. This is an odd C^∞ function of σ, so it equals σF(σ²) with F ∈ C^∞, F(0) > 0. Put θ = πμ(γ([0,s]))/m_i. Then θ² = (π/m_i)²sF(s)² is a C^∞ function of s with positive derivative at s = 0, and so is 1−cos θ. At the other end point use π−θ. So s ↦ cos θ is a C^∞ diffeomorphism onto [−1,1], and its inverse defines γ_i. ∎
 
-*Item 1.* Let z ∈ K. By the mean value inequality for the subharmonic function log|z−·|, log|z−x_j| ≤ ∫log|z−u|dσ_j(u) ≤ ∫log max(|z−u|,ε)dσ_j(u). All u in the supports satisfy |u−z| ≤ R, so log max(|z−u|,ε) = log R − ψ_z(u) there. Hence
- Σ_{j<n}log|z−x_j| ≤ ∫log max(|z−u|,ε)d(λ+nμ)(u) = −∫ψ_zdλ + n∫log max(|z−u|,ε)dμ(u),
-using λ(ℂ) = 0. Now ∫log|z−u|dμ(u) = −U^μ(z) = log cap(K) by (T3), and
- 0 ≤ ∫[log max(|z−u|,ε)−log|z−u|]dμ(u) = ∫_0^ε μ(D(z,t))dt/t ≤ (1/2π)∫_0^{2π}g(z+εe^{iθ})dθ ≤ C√ε ≤ C/n.
-(The first equality is layer cake; the inequality is Jensen's formula for the subharmonic function g, whose Riesz measure is μ and which vanishes at z ∈ K̂.) So log‖w_n‖_K ≤ n log cap(K) + max_{z∈K}|∫ψ_zdλ| + C ≤ n log cap(K) + C√n log n by Lemma 4.
+We call θ (on a curve) or s = cos θ (on an arc) *the coordinate* on Γ_i. Distances |z−z′| on Γ_i are comparable with distances of the coordinates. C^k(Γ) refers to derivatives in the coordinate, and H^k(Γ) to the Sobolev norm in θ ∈ 𝕋 on every component, functions on an arc being regarded as even functions of θ. So ‖·‖_{H^k} ≤ C‖·‖_{C^k}, and L²(μ) is H^0 up to equivalence.
 
-*Item 2.* Let 0 ≤ k < n. For j ≠ k, |x_k−x_j| ≥ 2ε by Lemma 2, so ∫log|x_k−u|dσ_j(u) = log|x_k−x_j|, and |x_k−u| ≥ ε on the supports of all σ_j, including σ_k. Therefore
- log|w_n′(x_k)| = Σ_{j≠k}log|x_k−x_j| = Σ_{j<n}∫log max(|x_k−u|,ε)dσ_j(u) − log ε
- = −∫ψ_{x_k}dλ + n∫log max(|x_k−u|,ε)dμ(u) − log ε ≥ −C√n log n + n log cap(K),
-because log max ≥ log|·|, ∫log|x_k−u|dμ = log cap(K), and −log ε ≥ 0.
+**2.2 The kernel.** Let K(z,ζ) = log(|z−ζ|/cap(K)). By (T3) and Lemma 1
+ ∫K(z,ζ)dμ(ζ) = 0 for z ∈ Γ. (1)
+Let L(θ) = log|1−e^{iθ}| = log(2|sin(θ/2)|) = −Σ_{k≥1}k^{−1}cos kθ. Write K = 𝓛 + h, where 𝓛(z,ζ) = 0 if z, ζ lie on different components, and
+ 𝓛(z_i(θ),z_i(φ)) = L(θ−φ) on a curve, 𝓛(z_i(θ),z_i(φ)) = L(θ−φ)+L(θ+φ) = log(2|cos θ−cos φ|) on an arc.
+Then h is symmetric and C^∞ in the coordinates of z and ζ, because the quotients (z_i(θ)−z_i(φ))/(e^{iθ}−e^{iφ}) and (γ_i(s)−γ_i(s′))/(s−s′) are C^∞ without zeros. Since L has mean 0, (1) gives
+ ∫h(z,ζ)dμ(ζ) = 0 for z ∈ Γ, (2)
+and the same for the derivatives of h in z.
 
-*Item 3.* Let z ∈ K, 0 ≤ k < n, and q(ζ) = w_n(ζ)/(ζ−x_k), a polynomial. On the circle |ζ−z| = 2n^{−2} we have dist(ζ,K) ≤ 2n^{−2}, so |w_n(ζ)| ≤ ‖w_n‖_Ke^{ng(ζ)} ≤ C‖w_n‖_K by the Bernstein–Walsh inequality and Lemma 1. If |z−x_k| ≥ n^{−2}, then |q(z)| ≤ n²‖w_n‖_K. If |z−x_k| < n^{−2}, then |ζ−x_k| ≥ n^{−2} on that circle, and the maximum principle gives |q(z)| ≤ Cn²‖w_n‖_K. In both cases |L_{k,n}(z)| = |q(z)|/|w_n′(x_k)| ≤ Cn²‖w_n‖_K/|w_n′(x_k)|, so
- Λ_n ≤ Cn³ max_k ‖w_n‖_K/|w_n′(x_k)|. (2)
-Items 1 and 2 give Λ_n ≤ e^{C√n log n}. ∎
+**Lemma 3.** Let 𝒦ψ(ζ) = ∫K(z,ζ)ψ(z)dμ(z). For every k ≥ 0 and every φ ∈ H^{k+1}(Γ) with ∫φdμ = 0 there is exactly one ψ ∈ H^k(Γ) with 𝒦ψ = φ and ∫ψdμ = 0, and ‖ψ‖_{H^k} ≤ C_k‖φ‖_{H^{k+1}}.
+*Proof.* Let 𝒦_0 be the operator with kernel 𝓛. On Γ_i it multiplies the l-th Fourier coefficient by −c_im_i/(2|l|) for l ≠ 0 and by 0 for l = 0, with c_i = 1 for a curve and c_i = 2 for an arc. Let Πψ be the function that is equal to the mean of ψ on each component. Then 𝒜 := 𝒦_0+Π is an isomorphism H^k(Γ) → H^{k+1}(Γ) for every k, and 𝓡 := 𝒦−𝒜 has a C^∞ kernel. Hence 𝒦 = 𝒜(1+𝒮) with 𝒮 = 𝒜^{−1}𝓡 compact on H^k and mapping H^k into C^∞. So 1+𝒮 is Fredholm of index 0. If 𝒦ψ = 0, then ψ = −𝒮ψ ∈ C^∞. Let ν = ψμ − (∫ψdμ)μ (ψ real without loss of generality). ν is neutral, and ∫K(z,ζ)dν(z) = 𝒦ψ(ζ) − 0 = 0 for ζ ∈ Γ by (1), so I(ν) = −∬K dνdν = 0 and ν = 0 by (T4). So the kernel of 𝒦 consists of the constants, which belong to it by (1). The range of 𝒦 in H^{k+1}(Γ) is therefore closed of codimension 1. By (1) it is contained in {∫φdμ = 0}, so it is equal to this space. The estimate is the open mapping theorem. ∎
 
----
+**2.3 The points as a measure.** Fix n ≥ 1. If x_0 ∉ Γ, let ω be the harmonic measure at x_0 of the interior of the curve Γ_i that surrounds x_0; then ∫log|z−ζ|dω(ζ) = log|z−x_0| for z ∈ Γ. For t ≤ n let η_t = Σ_{j<t}δ_{x_j}, where δ_{x_0} is replaced by ω if x_0 ∉ Γ. η_t is a positive measure on Γ of mass t. For z ∈ Γ put
+ u_t(z) = log|w_t(z)| − t log cap(K) = ∫K(z,ζ)dη_t(ζ). Then u_t ≤ M_t := log(‖w_t‖_K/cap(K)^t) and ∫u_tdμ = 0. (3)
+So M_t ≥ 0. Put M_0 = 0 and M* = max_{0≤t≤n}M_t.
 
-## 3. Polynomial bounds for most n and most pairs (n,k)
-
-**Proposition 5.** Under the hypotheses of Theorem W, put M_n = log(‖w_n‖_K/cap(K)^n) ≥ 0. Then Σ_{n<N}M_n ≤ N log N + CN for all N ≥ 1. Consequently, for every A > 0, at most (1+C/log N)N/A of the n < N satisfy ‖w_n‖_K > N^Acap(K)^n.
-*Proof.* (1) and I(λ) ≥ 0 give log Π_{i<j<N}|x_i−x_j| ≤ ½N²log cap(K) + N log N + CN. The product equals Π_{n<N}|w_n(x_n)| ≥ τ^NΠ_{n<N}‖w_n‖_K. Hence Σ_{n<N}M_n ≤ N log N + CN, and M_n ≥ 0 by (T2). The second statement is Chebyshev's inequality. ∎
-
-**Proposition 6.** If M_n ≤ A log n and n ≥ 2, then for every B > 0 the number of k < n with |w_n′(x_k)| < n^{−B}cap(K)^{n−1} is at most (A+2+C/log n)n/B.
-*Proof.* Put D_k = log|w_n′(x_k)| − (n−1)log cap(K). Then Σ_{k<n}D_k = 2log Π_{i<j<n}|x_i−x_j| − n(n−1)log cap(K) ≥ −2n log(1/τ), by the lower bound for the product in Lemma 3. On the other hand, w_n′(x_k) is the value at x_k of q from the proof of item 3, so |w_n′(x_k)| ≤ Cn²‖w_n‖_K and D_k ≤ (A+2)log n + C. So Σ_kmax(0,−D_k) ≤ Σ_kmax(0,D_k) + 2n log(1/τ) ≤ n((A+2)log n + C), and Chebyshev's inequality gives the claim. ∎
-
-By Propositions 5 and 6: for every η > 0 there is B such that, for large N, items 1 and 2 hold with exponent B for all but ηN of the n < N, and for each such n item 2 holds for all but ηn of the k. Item 3 does not follow for these n, because it needs item 2 for *all* k.
+**Lemma 4.** For 1 ≤ t ≤ n and φ ∈ H²(Γ), |∫φdη_t − t∫φdμ| ≤ C‖φ‖_{H²}M_t. Consequently there is C_A = C_A(K) such that, with N := C_A(M*+1),
+ ‖∫h(·,ζ)d(η_t−η_{t′})(ζ)‖_{C²(Γ)} ≤ N for 0 ≤ t′ ≤ t ≤ n. (4)
+*Proof.* We may assume ∫φdμ = 0. Take ψ from Lemma 3 with k = 1, so ‖ψ‖_∞ ≤ C‖ψ‖_{H¹} ≤ C‖φ‖_{H²}. By Fubini ∫φdη_t = ∫ψu_tdμ. By (3) ∫|u_t|dμ = 2∫u_t⁺dμ ≤ 2M_t. This proves the first claim. For (4) apply it to φ = ∂_z^a h(z,·), a ≤ 2, which has mean 0 by (2). ∎
 
 ---
 
-## 4. Items 1 and 2 are equivalent to item 3
+## 3. The Key Lemma on curves and arcs
 
-*Items 1 and 2 ⇒ item 3:* inequality (2).
-*Item 3 ⇒ items 1 and 2,* provided the Chebyshev polynomials T_n of K satisfy ‖T_n‖_K ≤ Cn^Ccap(K)^n; for sets with (S) this is a known theorem (see §8). The polynomial T_n−w_n has degree < n, so it is reproduced by interpolation: w_n = T_n − Σ_kT_n(x_k)L_{k,n}. Hence ‖w_n‖_K ≤ (1+Λ_n)‖T_n‖_K, which is item 1. Let z ∈ K be a point where |w_n(z)| = ‖w_n‖_K. Then |w_n′(x_k)| = |w_n(z)|/(|z−x_k||L_{k,n}(z)|) ≥ cap(K)^n/(diam(K)Λ_n), which is item 2.
+This section follows the proof of the Key Lemma in the source paper (Lemma 2 there), with random reference points. New are the use on a circle and part (iii).
 
-*A recurrence.* For every n ≥ 1, L_{k,n+1} = L_{k,n} − L_{k,n}(x_n)w_n/w_n(x_n) for k < n (both sides have degree ≤ n and agree at x_0,…,x_n), and L_{n,n+1} = w_n/w_n(x_n). As |w_n| ≤ |w_n(x_n)|/τ on K, summation gives
- Λ_{n+1} ≤ Λ_n + (1+λ_n(x_n))/τ, λ_n(z) = Σ_{k<n}|L_{k,n}(z)|.
-So Theorem 1 is equivalent to a polynomial bound for the numbers λ_n(x_n), the Lebesgue function at the next Leja point. Numerically λ_n(x_n) is of the size of Λ_n, so the recurrence does not give the bound by itself.
+**3.1 Relative coordinates.** Fix a component Γ_i and p ∈ Γ_i. For z ∈ Γ_i let y(z) be the coordinate of z minus the coordinate of p, reduced to (−π,π] if Γ_i is a curve. Put ρ(v) = 2|sin(v/2)|, D = π for a curve, and ρ(v) = 2|v|, D = 2 for an arc. Then |y| ≤ D and 𝓛(z,ζ) = log ρ(y(z)−y(ζ)) on Γ_i. We use four facts.
+ (a) ρ(v)/ρ(u) ≤ (π/2)|v|/|u| if 0 < |u| ≤ D.
+ (b) ρ(v)/ρ(u) ≤ v/u if 0 < u ≤ v ≤ 2D.
+ (c) ρ(u) ≤ ρ(v) if 0 ≤ u ≤ v ≤ D.
+ (d) If 0 < A,B ≤ D, |y| ≤ D and y ∉ (−A,B), then x ↦ log ρ(x−y) is concave on [−A,B].
+(For a curve: (2/π)|u| ≤ ρ(u) for |u| ≤ π, and ρ(v) ≤ |v|; sin x/x decreases on (0,π]; in (d) x−y stays in [−2π,0] or in [0,2π], where log|sin(·/2)| is concave.)
+Let λ ∈ (0,1) be the solution of (π/2)(e^λ−1)exp(e^λ) = 1. In particular (π/2)(e^λ−1) < 1.
 
----
+**Lemma 5.** Let q ≥ 1, 0 < Δ ≤ D, y_1,…,y_{q−1} ∈ [−D,D] with |y_j| ≥ Δ, and 0 < y_q ≤ D. There are random variables R_{q−1} = y_q, R_{q−2},…,R_0 with R_{j−1} ∈ {R_j, y_j} for 1 ≤ j < q such that
+ (i) the number of j with R_{j−1} ≠ R_j is at most 3λ⁻¹log(D/Δ)+1;
+ (ii) E{log(|R_0|/y_q) + Σ_{j=1}^{q−1}log[ρ(R_j−y_j)/ρ(y_j)]} ≤ C(1+log(D/Δ)), C absolute;
+ (iii) if c_0,…,c_{q−1} are C² functions on an interval that contains 0 and all y_j, and if |(Σ_{j∈J}c_j)′| ≤ N and |(Σ_{j∈J}c_j)″| ≤ N for every interval J of indices, then |E Σ_{j=0}^{q−1}[c_j(R_j)−c_j(0)]| ≤ C N y_q, C absolute.
 
-## 5. A dyadic model in which the polynomial bound is true, and the missing lemma
+*Proof.* **Tail.** Let q′ be the largest j < q with y_j < 0, and q′ = 0 if there is none. For q′ < j < q we have y_j > 0. Put R_{j−1} = y_j if y_j < e^{−λ}R_j ("switch"), and R_{j−1} = R_j otherwise. Then 0 < R_j ≤ y_q and
+ ρ(R_j−y_j)/ρ(y_j) ≤ R_j/R_{j−1}, with an extra factor π/2 if there is a switch at j. (5)
+Indeed, if y_j ≥ R_j, the left side is ≤ 1 by (c). If e^{−λ}R_j ≤ y_j < R_j, it is ≤ (π/2)(e^λ−1) < 1 by (a). If y_j < e^{−λ}R_j, use (a).
+**Two-sided stages.** If q′ ≥ 1, let B_1 = R_{q′} > 0 and A_1 = −y_{q′} > 0. Start with the interval (−A_1,B_1) and go down from j = q′−1 to j = 1. If (−A,B) is the current interval and y_j ∈ (−e^{−λ}A, e^{−λ}B), replace −A by y_j if y_j < 0, and B by y_j if y_j > 0. Otherwise keep the interval. Let (−A_s,B_s), 1 ≤ s ≤ l, be the successive intervals, created at the indices q′ = q_1 > q_2 > … > q_l, and put q_{l+1} = 0. Stage s consists of the indices q_{s+1} ≤ j < q_s. Let R^{(l)}, R^{(l−1)},…,R^{(1)} be a martingale with R^{(s)} ∈ {−A_s,B_s} and mean 0. It exists and is unique in law: R^{(s+1)} ∈ [−A_s,B_s], and a random variable with values −A_s, B_s is determined by its conditional mean. Put R_j = R^{(s)} for j in stage s. So
+ P(R^{(s)} = −A_s) = α_s := B_s/(A_s+B_s), P(R^{(s)} = B_s) = β_s := A_s/(A_s+B_s), E R^{(s)} = 0, E(R^{(s)})² = A_sB_s. (6)
+The rule R_{j−1} ∈ {R_j,y_j} holds at j = q′, because R_{q′} = B_1 and R_{q′−1} ∈ {B_1,−A_1}. At j = q_{s+1} one end point of (−A_{s+1},B_{s+1}) is y_j and the other one is also an end point of (−A_s,B_s). If R^{(s+1)} is this common end point, then R^{(s)} = R^{(s+1)} by the martingale property. So the rule holds there, too.
 
-**Model.** Let T be the complete binary tree of height L. A configuration is a finite multiset of leaves ("points"). For a leaf ℓ let S(ℓ) be the sum of the numbers of points in all subtrees that contain ℓ and are different from T, the subtree {ℓ} being counted twice. S has mean t over the leaves if there are t points. So f(ℓ) = t − S(ℓ) has mean 0. It is the analogue of log(|w_t|/cap^t): a point at ℓ′ contributes to −f(ℓ) the number of levels where ℓ and ℓ′ are in the same subtree, minus a constant, as log(1/|x−y|) does. *Rule:* the next point is placed at a leaf ℓ with S(ℓ) ≤ min S + s (s plays the role of log(1/τ)).
+*(i)* A switch in the tail multiplies the reference by less than e^{−λ}, and the new reference is ≥ Δ. So there are at most λ⁻¹log(D/Δ) of them. There may be one switch at q′. Each change of A multiplies it by less than e^{−λ}, and A ≥ Δ; the same is true for B, which is ≥ Δ after its first change. So l−1 ≤ 2λ⁻¹log(D/Δ).
 
-**Theorem M.** *For every sequence that follows the rule, max f ≤ (1+s/2)L at all times.* In other words, ‖w_t‖ ≤ N^{C(1+s)} for a model with N = 2^L leaves, uniformly in t.
-*Proof.* For a subtree v let m(v) be the number of its points, and for a leaf ℓ in v let S^v(ℓ) be the sum of the numbers of points in the subtrees strictly inside v that contain ℓ, {ℓ} counted twice; for a leaf v = {ℓ}, S^v(ℓ) = m(v). Put Δ(v) = m(v) − min_{ℓ∈v}S^v(ℓ). Then Δ = 0 for leaves and Δ(T) = max f. If v has children v_0, v_1, then S^v(ℓ) = m(v_i) + S^{v_i}(ℓ) for ℓ ∈ v_i, so
- Δ(v) = max(Q_0,Q_1), Q_i = m(v_{1−i}) − m(v_i) + Δ(v_i).
-We show by induction on the height h of v that Δ(v) ≤ (1+s/2)h at all times. Initially Q_0 = Q_1 = 0. A point placed outside v changes nothing. Let a point be placed at a leaf ℓ ∈ v_i. The scores S^{v_i} do not decrease and m(v_i) grows by 1. So Δ(v_i) grows by at most 1 and Q_i does not grow. Q_{1−i} grows by exactly 1. For two leaves of v the terms of S coming from outside v are equal, so the rule, compared with the minimiser of S^{v_{1−i}} on v_{1−i}, gives before the placement
- 2m(v_i) − Δ(v_i) ≤ m(v_i)+S^{v_i}(ℓ) ≤ 2m(v_{1−i}) − Δ(v_{1−i}) + s.
-Hence after the placement Q_{1−i} ≤ ½(Δ(v_0)+Δ(v_1)+s) + 1, with the values before the placement, and this is ≤ (1+s/2)(h−1)+s/2+1 = (1+s/2)h by induction. So Q_0 and Q_1 never exceed (1+s/2)h. ∎
+*(ii)* Let j ≥ 1 be in stage s, and j ≠ q_{s+1}. Then y_j ∉ (−e^{−λ}A_s,e^{−λ}B_s), and
+ E log[ρ(R^{(s)}−y_j)/ρ(y_j)] ≤ 0. (7)
+If y_j ∉ (−A_s,B_s), this is (d), Jensen's inequality and E R^{(s)} = 0. Otherwise let y_j = −A_se^{−v} with 0 < v ≤ λ (the other side is symmetric). By (a) for R^{(s)} = −A_s and (b) for R^{(s)} = B_s, the left side is at most
+ α_slog[(π/2)(e^v−1)] + β_slog[1+(B_s/A_s)e^v] ≤ α_s{log[(π/2)(e^v−1)] + e^v} ≤ 0,
+because β_sB_s/A_s = α_s, and by the choice of λ.
+Now let j = q_{s+1}, 1 ≤ s < l, say y_j = −A_{s+1}, so B_{s+1} = B_s. By (a), Jensen and E|R^{(s)}| = 2A_sB_s/(A_s+B_s) ≤ 2A_s,
+ E log[ρ(R^{(s)}−y_j)/ρ(y_j)] ≤ log[(π/2)(2A_s+A_{s+1})/A_{s+1}] ≤ log(3π/2) + log[A_sB_s/(A_{s+1}B_{s+1})]. (8)
+The case y_j = B_{s+1} is symmetric. At j = q′ the logarithm is ≤ log[(π/2)(A_1+B_1)/A_1] by (a).
+Add up (5), (7), (8). If q′ = 0, the sum in (ii) is at most log(π/2) times the number of switches. If q′ ≥ 1, it is at most
+ C(1+log(D/Δ)) + log(y_q/B_1) + log[(A_1+B_1)/A_1] + log[A_1B_1/(A_lB_l)] + α_llog A_l + β_llog B_l − log y_q
+ = C(1+log(D/Δ)) + log[(A_1+B_1)/A_l] + α_llog(A_l/B_l).
+Here A_1+B_1 ≤ 2D, A_l ≥ Δ, and with x = B_l/A_l the last term is (x/(1+x))log(1/x) ≤ 1.
 
-*What is missing for Theorem 1.* The model differs from the logarithmic kernel in one respect: points outside two sibling subtrees act equally on both of them. On a curve this is false. Points just outside an arc J near one of its end points act much more strongly on the near end of J. Theorem 1 would follow from the model argument if the following could be proved:
+*(iii)* In the tail the reference is constant on blocks of consecutive indices, and its values on these blocks decrease from y_q by factors less than e^{−λ}. A block with reference b contributes at most Nb, together at most Ny_q/(1−e^{−λ}). In stage s let c be the sum of the c_j over the stage. By Taylor's formula and (6), |E c(R^{(s)})−c(0)| ≤ ½N·A_sB_s; the first-order term vanishes. As A_{s+1}B_{s+1} ≤ e^{−λ}A_sB_s, all stages together contribute at most ½N A_1B_1/(1−e^{−λ}) ≤ CNy_q, because A_1 ≤ D ≤ π and B_1 ≤ y_q. ∎
 
-**Missing Lemma (decoupling).** There is C_0 = C_0(K,τ) such that, whenever the τ-Leja rule places x_n in one of two neighbouring arcs J, J′ of equal length (in the parametrisation by equilibrium measure), and y is a near-maximum of |w_n| on the other arc, the points x_j, j < n, outside J∪J′ contribute to log|w_n(x_n)| − log|w_n(y)| at most C_0 more than the equilibrium measure would.
-
-I could neither prove nor disprove it. A second attack uses the exact formula for |w_n| on the circle: a real trigonometric polynomial with only real zeros, one local maximum per gap, and each new point splits the highest gap. It runs into the same coupling. Heuristically, deviations of the density at large scales double at each doubling of n until they reach size about log n, and only then does the rule correct them; this explains the size of M_n in §6, but it is not a proof.
-
----
-
-## 6. Numerical experiments (`code_blind_A/`)
-
-`leja_num.py` computes τ-Leja sequences on fine grids of the outer boundary, parametrised by the exterior conformal map, up to n = 1023. Let M_n = log(max|w_n|/cap^n), m_n = min_klog(|w_n′(x_k)|/cap^{n−1}), and log Λ_n.
-* Exact Leja sequences (τ = 1) on the circle, an ellipse, a non-symmetric analytic curve, the interval [−1,1], and two unions of two intervals (masses 1/2, 1/2 and 2/3, 1/3). At n = 1023: M_n between 4.3 and 6.9, log Λ_n between 4.5 and 6.9 (log n = 6.9), and m_n > 0. For the circle M_n = log(n+1) at n = 2^k−1, as known.
-* τ = 0.5 and τ = 0.1 on the circle and the interval, with rules chosen to do harm: the admissible point closest to an earlier point, the admissible point with the smallest parameter, a random admissible point. At the checkpoints n = 2^k−1 ≤ 1023: M_n ≤ 8.0, log Λ_n ≤ 8.5, m_n ≥ −1.2 (the extremes are for τ = 0.1); no sign of growth faster than C log n, with larger constants for smaller τ.
-* `lebesgue_at_leja.py`: λ_n(x_n) is of the size of Λ_n.
-* `tree_game.py`: in the model of §5 with s = 0 the counts of sibling subtrees never differ by more than 1, for every tie-breaking rule tried; with s = 3 they differ by at most 4, and the deficits grow linearly with the height.
-
-* The strongest rule tried, with τ = 0.5 and 0.1 on the circle and the interval: among 48 sampled admissible points, take the one that makes the next maximum largest. Up to n = 511: M_n ≤ 6.6, log Λ_n ≤ 7.1, m_n ≥ 0.7.
-
----
-
-## 7. Theorem 1 when Γ lies on a line or on a circle
-
-**Theorem C.** *Theorem 1 is true for every set K with (S) whose outer boundary Γ is contained in a line or in a circle.*
-
-**Key Lemma (Andrievskii–Nazarov, arXiv:2111.04607, Lemma 2).** *Let x_0,…,x_q ∈ ℝ, q ≥ 1, |x_0−x_j| ≤ D for 1 ≤ j ≤ q and |x_0−x_j| ≥ Δ for 1 ≤ j ≤ q−1, with D ≥ Δ > 0. Put*
- I_τ(x_0,…,x_q) = min τ^{−m} Π_{l=0}^{m−1}Π_{n_l≤j<n_{l+1}}|x_{n_{l+1}}−x_j| / Π_{j=1}^q|x_0−x_j|,
-*the minimum over all 0 = n_0 < n_1 < … < n_m = q. Then I_τ(x_0,…,x_q) ≤ (2/τ²)(D/Δ)^{9/8+2λ⁻¹log(1/τ)}, where λ = 0.2456… is an absolute constant.*
-
-*A line.* Then K̂ has no interior, so K = K̂ = Γ, a finite union of disjoint segments; by an affine map K ⊂ ℝ. Theorem 2 of the source paper (a consequence of the Key Lemma) says Λ_n ≤ (2/τ²)n[diam(K)e^{nG(δ)}/(τδ)]^{9/8+2λ⁻¹log(1/τ)} for every δ > 0. With δ = n^{−2} and Lemma 1, nG(δ) ≤ C, so Λ_n ≤ Cn^C. This is item 3; items 1 and 2 follow by §4.
-
-*A circle.* By an affine map the circle is 𝕋. Either Γ = 𝕋 and K̂ is the closed unit disc, or Γ ≠ 𝕋, ℂ∖Γ is connected and K = K̂ = Γ is a finite union of disjoint arcs. Let 1 ≤ k < n and x ∈ Γ∖{x_0,…,x_{n−1}}, and put x_n := x. By the choice rule at the times n_1,…,n_{m−1} and k (these are ≥ 1), as in §3 of the source paper, for all k = n_0 < … < n_m = n
- |L_{k,n}(x)| ≤ τ^{−m} (|X_k−x_k|/|x−x_k|) Π_{j=k+1}^{n−1}|X_j−x_j|/|x_k−x_j|, X_j := x_{n_{l+1}} for n_l ≤ j < n_{l+1}. (3)
-All points here are on 𝕋, since k ≥ 1. By Lemma 2 the points x_k,…,x_{n−1} have mutual distances ≥ 2c_1n^{−2}. So the arc {w ∈ 𝕋 : |w+x_k| ≤ 1/n} contains a point p with |p−x_j| ≥ cn^{−2} for k ≤ j ≤ n, because the excluded points cover an arc length ≤ Cn·cn^{−2} < 1/n for small c. Then |x_k−p|² = 4−|x_k+p|² ≥ 4−n^{−2}, so |x_k−p| ≥ 2−n^{−2}.
-Let T(w) = κ(w−x_k)/(w−p), |κ| = 1. Since (w−x_k)/(w−p) − (v−x_k)/(v−p) = (x_k−p)(w−v)/((w−p)(v−p)), T maps 𝕋 to a line through T(x_k) = 0, and for a suitable κ this line is ℝ. Put y_j = T(x_j). Then |x_j−x_k| = |y_j||x_j−p| and |X−x_j| = |Y−y_j||X−p||x_j−p|/|x_k−p| for Y = T(X), so
- |X−x_j|/|x_j−x_k| = (|Y−y_j|/|y_j|)·|X−p|/|x_k−p| ≤ (1+n^{−2})|Y−y_j|/|y_j|, (4)
-because |X−p| ≤ 2. In the same way |X_k−x_k|/|x−x_k| = (|Y_k|/|y_n|)|X_k−p|/|x−p| ≤ Cn²|Y_k|/|y_n|. Hence the right side of (3) is at most Cn²(1+n^{−2})^n times the same expression for the real numbers 0, y_{k+1},…,y_n, and minimising over n_1,…,n_{m−1}
- |L_{k,n}(x)| ≤ Cn² I_τ(0,y_{k+1},…,y_n).
-Here c_1n^{−2} ≤ |x_j−x_k|/2 ≤ |y_j| for k < j < n and |y_j| ≤ 2/|x_j−p| ≤ Cn² for k < j ≤ n. The Key Lemma gives |L_{k,n}(x)| ≤ Cn^C for 1 ≤ k < n and x ∈ Γ (for x = x_j the value is 0 or 1). For k = 0 use Σ_{k<n}L_{k,n} = 1: |L_{0,n}| ≤ 1+Σ_{1≤k<n}|L_{k,n}| ≤ Cn^C on Γ, also if x_0 is an interior point of the disc. Finally Σ_k|L_{k,n}| is subharmonic, so its maximum over K ⊂ K̂ is its maximum over Γ. This is item 3. Items 1 and 2 follow by §4; for Γ = 𝕋 the polynomials T_n(z) = z^n satisfy ‖T_n‖_K = 1 = cap(K)^n. ∎
-
-**Why this does not extend directly to other curves.** (4) is the point: on a line or a circle a suitable Möbius map makes *every* ratio |X−x_j|/|x_j−x_k| essentially at most the corresponding ratio of real numbers. On a general smooth Jordan curve Γ, with the exterior conformal map Φ, |z−ζ| = cap(K)|Φ(z)−Φ(ζ)|e^{h(z,ζ)} with h ∈ C^∞(Γ×Γ), symmetric and ∫h(z,ζ)dμ(ζ) = 0. So (3) acquires the factor exp Σ_j[h(X_j,x_j)−h(x_k,x_j)]. It is under control if the points of every index block are equidistributed up to O(log n) with respect to smooth test functions. This is again a decoupling statement between far parts of Γ, of the kind of the Missing Lemma in §5.
+**Lemma 6.** Let 1 ≤ t ≤ n, 0 ≤ k < t, x_k ∈ Γ_i and x ∈ Γ_i∖{x_j : j < t}. Then
+ log|L_{k,t}(x)| ≤ CN|x−x_k| + C log(n+1), (9)
+ D_{k,t} := log|w_t′(x_k)| − t log cap(K) ≥ u_t(x) − CN|x−x_k| − C log(n+1). (10)
+*Proof.* Let X_{t−1} = x and X_{j−1} ∈ {X_j,x_j} for k < j < t, all X_j ∈ Γ_i, and let m be the number of j with X_{j−1} ≠ X_j. If X_{j−1} = x_j, then |w_j(X_j)| ≤ τ⁻¹|w_j(x_j)| = τ⁻¹|w_j(X_{j−1})|, because j ≥ 1. So |w_{j+1}(X_j)| = |X_j−x_j||w_j(X_j)| gives, going down from t to k+1,
+ |w_t(x)| ≤ τ^{−m}|w_{k+1}(X_k)|Π_{k<j<t}|X_j−x_j|, |w_{k+1}(X_k)| ≤ τ⁻¹|X_k−x_k||w_k(x_k)|.
+(For k = 0 the last inequality is trivial, since w_0 = 1.) Divide by |x−x_k||w_t′(x_k)| = |x−x_k||w_k(x_k)|Π_{k<j<t}|x_k−x_j|:
+ |L_{k,t}(x)| ≤ τ^{−m−1}(|X_k−x_k|/|x−x_k|)Π_{k<j<t}|X_j−x_j|/|x_k−x_j|. (11)
+Let j_1 < … < j_{q−1} be the j ∈ (k,t) with x_j ∈ Γ_i. Apply Lemma 5 with p = x_k, y_a = y(x_{j_a}) for a < q and y_q = y(x), after a reflection of the coordinate if y(x) < 0. By Lemma 2 we can take Δ = cn^{−2}. Let X_j be the point with relative coordinate R_a for j_a ≤ j < j_{a+1} (with j_q := t), and with relative coordinate R_0 for k ≤ j < j_1. This is an admissible choice in (11). By definition of K,
+ log(|X_j−x_j|/|x_k−x_j|) = K(X_j,x_j)−K(x_k,x_j) = h(X_j,x_j)−h(x_k,x_j) + [log(ρ(R_a−y_a)/ρ(y_a)) if j = j_a].
+Take the logarithm of (11) and then the expectation; the left side is not random. By Lemma 5(i) the powers of τ cost C log(n+1). |X_k−x_k|/|x−x_k| ≤ C|R_0|/y_q, so by Lemma 5(ii) this factor and the terms with ρ cost C log(n+1). For the terms with h use Lemma 5(iii), where c_a is the sum of h(·,x_j) over the j > k with reference R_a. Sums of consecutive c_a have the form ∫h(·,ζ)d(η_{t″}−η_{t′})(ζ) with 1 ≤ t′ ≤ t″ ≤ n, so (4) gives the hypothesis of (iii). The cost is CNy_q ≤ CN|x−x_k|. This is (9). Since |w_t(x)| = |L_{k,t}(x)||x−x_k||w_t′(x_k)| and |x−x_k| ≤ C, (10) follows. ∎
 
 ---
 
-## 8. Literature
+## 4. u_t is Lipschitz at large scales
 
-Searched after 00:28 PT, when §§1–6 were on disk. No search result came from this repository.
+**Lemma 7.** For 1 ≤ t ≤ n and x, y ∈ Γ_i∖{x_j : j < t}
+ u_t(x) ≥ u_t(y) − CN|x−y| − C log(n+1) − 3log⁺(1/dist(x,{x_j}_{j<t})).
+*Proof.* Let P = Γ_i∩{x_j : j < t}, and on Γ_i let
+ u° = Σ_{p∈P}𝓛(·,p) + H, H = ∫h(·,ζ)dη(ζ), with η = η_t if x_0 ∈ Γ and η = η_t−η_1 if x_0 ∉ Γ.
+By (4), ‖H‖_{C²} ≤ N. We have u_t = u° if x_0 ∈ Γ, and u_t = u°+K(·,x_0) if x_0 ∉ Γ. Since K ≤ C and K(x,x_0) ≥ −C−log⁺(1/|x−x_0|), we get
+ u° ≥ u_t−C, and u_t(x) ≥ u°(x)−C−log⁺(1/|x−x_0|) (without the last term if x_0 ∈ Γ).
+So it is enough to show u°(x) ≥ u_t(y) − CN|x−y| − C log(n+1) − 2log⁺(1/dist(x,P)). If p = x_k ∈ P, then the value at p of the function u°−𝓛(·,p) is D_{k,t} + O(1) − [K(p,x_0) if x_0 ∉ Γ] ≥ D_{k,t}−C, so by (10)
+ (u°−𝓛(·,p))(p) ≥ u_t(y) − CN|p−y| − C log(n+1). (12)
+We measure distances in the coordinate, on a curve along 𝕋. Let I be the segment from x to y (the shorter one on a curve). If P = ∅, then u° = H and the claim is clear. Let P ≠ ∅.
 
-* V. Andrievskii, F. Nazarov, *A simple upper bound for Lebesgue constants associated with Leja points on the real line*, J. Approx. Theory 275 (2022), 105699, arXiv:2111.04607. Theorem 2 there: Λ_n is polynomially bounded for (quasi-)τ-Leja sequences of uniformly perfect sets K ⊂ ℝ. So item 3 for sets on a line is known. The authors say that it is unclear how to generalise the result to the complex setting, because the Key Lemma fails for complex points.
+*Case 1: Γ_i is an arc and no point of P lies beyond x, seen from y.* Say x < y in the coordinate s; so all points of P are > x. If P∩I = ∅, then |x−p| ≥ |y−p| in the coordinate for all p ∈ P, so u°(x) ≥ u°(y)−N|x−y| ≥ u_t(y)−C−N|x−y|. If P∩I ≠ ∅, let b be its smallest point and v = u°−𝓛(·,b). For p ∈ P∖{b}, |x−p| ≥ |b−p|. So v(x) ≥ v(b)−N|x−b|, and (12) with p = b gives v(x) ≥ u_t(y)−CN|x−y|−C log(n+1), as |x−b|+|b−y| = |x−y|. Finally u°(x) = v(x)+𝓛(x,b) ≥ v(x)−C−log⁺(1/|x−b|).
+
+*Case 2: otherwise.* Then, going from x in the direction opposite to y, there is a first point a ∈ P.
+(α) P∩I = ∅. Let v = u°−𝓛(·,a) on the segment [a,y], which contains x and has no point of P except a. The functions L and log|s| are concave between their singularities, so v″ ≤ N on [a,y]. By (12) v(a) ≥ u_t(y)−CN|a−y|−C log(n+1), and v(y) ≥ u°(y)−C ≥ u_t(y)−C. Let σ = |x−a|/|y−a|. Then v(x) ≥ (1−σ)v(a)+σv(y)−½Nσ(1−σ)|y−a|². As (1−σ)|y−a| = |x−y|, we get v(x) ≥ u_t(y)−CN|x−y|−C log(n+1), and u°(x) ≥ v(x)−C−log⁺(1/|x−a|).
+(β) P∩I ≠ ∅. Let b be the first point of P on the way from x to y. If b = a (this happens on a curve with |P| = 1), then u°−𝓛(·,a) = H, and H(x) ≥ H(a)−N|x−b| together with (12) and |x−b|+|b−y| = |x−y| gives the claim. If b ≠ a, let v = u°−𝓛(·,a)−𝓛(·,b) on the segment [a,b] ∋ x. Again v″ ≤ N, and since 𝓛 ≤ C, (12) bounds v(a) and v(b) from below by u_t(y)−CN|a−y|−C log(n+1) and u_t(y)−CN|b−y|−C log(n+1). Let σ = |x−a|/|b−a|, so (1−σ)|b−a| = |x−b|. Then (1−σ)|a−y|+σ|b−y| ≤ (1−σ)|a−b|+|b−y| = |x−y|, and σ(1−σ)|b−a|² ≤ C|x−y|. So v(x) ≥ u_t(y)−CN|x−y|−C log(n+1), and u°(x) ≥ v(x)−C−log⁺(1/|x−a|)−log⁺(1/|x−b|). ∎
+
+---
+
+## 5. The energy of the smeared points; proof of item 1
+
+**5.1 Smearing.** Let κ ≥ 0 be an even C^∞ function with support in [−1,1] and ∫κ = 1. Let 0 < r < 1/2 and κ_r(θ) = r⁻¹κ(θ/r). For a function F on Γ let
+ (S_rF)(z_i(θ)) = ∫F(z_i(θ−φ))κ_r(φ)dφ
+on each Γ_i. On an arc this is again an even function of θ, so S_rF is well defined. S_r preserves the integrals ∫_{Γ_i}F dμ. For x ∈ Γ let σ_x be the probability measure with ∫F dσ_x = (S_rF)(x). For 1 ≤ t ≤ n put
+ η̂_t = ∫σ_ζ dη_t(ζ), U_t(z) = ∫K(z,ζ)dη̂_t(ζ), E_t = I(η̂_t−tμ).
+By (1), ∫U_tdμ = 0 and
+ E_t = −∬K dη̂_tdη̂_t = −∫U_td(η̂_t−tμ) ≥ 0. (13)
+In the same way I(σ_x−μ) = −∬K dσ_xdσ_x ≤ C log(2/r), because S_r^{(z)}S_r^{(ζ)}𝓛 ≥ −2log(1/r)−C and |h| ≤ C. By convexity of I also I(σ_ω−μ) ≤ C log(2/r) for σ_ω = ∫σ_ζdω(ζ), so E_1 ≤ C log(2/r) in all cases.
+
+*Comparison of U_t and u_t.* Since κ_r is even, smearing 𝓛(z,ζ) in z or in ζ gives the same function. This is clear for L(θ−φ), and for L(θ−φ)+L(θ+φ) both operations replace L by L∗κ_r. So
+ U_t−S_ru_t = ∫q(·,ζ)dη_t(ζ), q(z,ζ) = (S_r^{(ζ)}−S_r^{(z)})h(z,ζ), ∫q(z,ζ)dμ(ζ) = 0 by (2).
+The H²-norms of q(z,·) and ∂_θq(z,·) are ≤ Cr, with θ the parameter of z. By Lemma 4
+ |U_t−S_ru_t| + |∂_θ(U_t−S_ru_t)| ≤ CrN. (14)
+
+**Lemma 8.** There are C = C(K,τ) and C_r = C(K,τ,r) such that, with G := C_rlog(n+1), for 1 ≤ t ≤ n
+ (a) (S_r²u_t)(x_t) ≥ M_t − CrN − G;
+ (b) ‖U_t‖_∞ + ‖∂_θU_t‖_∞ ≤ CN + G;
+ (c) E_t ≤ C(N+G)^{3/2}(M_t+rN)^{1/2}.
+*Proof.* The set of θ with dist(z_i(θ),{x_j}_{j<t}) < ε is covered by 2t intervals of length ≤ Cε^{1/2}. So for every interval J ⊂ 𝕋 of length ≤ 4r
+ ∫_J log⁺(1/dist(z_i(θ),{x_j}_{j<t}))dθ ≤ ∫_0^∞min(4r, Cne^{−v/2})dv ≤ C_rlog(n+1). (15)
+(a) x_t ∈ Γ is different from the x_j, j < t, and u_t(x_t) ≥ M_t−log(1/τ) by the choice rule. Use Lemma 7 with y = x_t and average it with the kernel κ_r∗κ_r, which is ≤ C/r and supported in [−2r,2r]. By (15) this is (a).
+(b) Let A = sup{u_t(z_i(θ)) : |θ−θ_0| ≤ r}. By Lemma 7, with y such that u_t(y) ≥ A−1, and by (15), ∫_{|θ−θ_0|≤r}(A−u_t(z_i(θ)))dθ ≤ r(CrN+C_rlog(n+1)). Since ∫κ_r′ = 0 and |κ_r′| ≤ Cr⁻², |∂_θS_ru_t| ≤ Cr⁻²∫_{|θ−θ_0|≤r}(A−u_t) ≤ CN+C_rlog(n+1) at θ_0. With (14) we get the bound for ∂_θU_t. So the oscillation of U_t on each Γ_i is bounded in the same way. Its mean is bounded as well: ∫_{Γ_i}U_tdμ = ∫_{Γ_i}u_tdμ + O(rN) and
+ ∫_{Γ_i}u_tdμ = ∫f_idη_t, f_i(ζ) = ∫_{Γ_i}K(z,ζ)dμ(z) = ∫_{Γ_i}h(z,ζ)dμ(z), (16)
+where f_i ∈ C^∞ and ∫f_idμ = 0 by (1), so |∫_{Γ_i}u_tdμ| ≤ CM_t ≤ CN by Lemma 4.
+(c) η̂_t−tμ = ψμ with ψ ∈ C^∞(Γ), ∫ψdμ = 0, and 𝒦ψ = U_t. By Lemma 3 with k = 0, ‖ψ‖_{L²} ≤ C‖U_t‖_{H¹}. So (13) gives E_t = −∫U_tψdμ ≤ C‖U_t‖_{L²}‖U_t‖_{H¹}. By (14), U_t ≤ S_ru_t+CrN ≤ M_t+CrN, and ∫U_tdμ = 0; so ∫|U_t|dμ = 2∫U_t⁺dμ ≤ 2(M_t+CrN) and ‖U_t‖²_{L²(μ)} ≤ 2‖U_t‖_∞(M_t+CrN). Insert (b). ∎
+
+**5.2 The increment.** For 1 ≤ t < n, η̂_{t+1} = η̂_t+σ_{x_t}, and therefore
+ E_{t+1} = E_t − 2(S_rU_t)(x_t) + I(σ_{x_t}−μ). (17)
+For 1 ≤ t ≤ n the Cauchy–Schwarz inequality for the form I on neutral measures gives
+ (S_rU_t)(x_t) = ∬K dη̂_tdσ_{x_t} ≤ (E_t·I(σ_{x_t}−μ))^{1/2} ≤ C(E_tlog(2/r))^{1/2}. (18)
+
+**5.3 Proof of item 1.** We may enlarge C_r so that G ≥ 1, and G ≥ C log(2/r) for the bounds of E_1 and I(σ_x−μ) above. The numbers r and C_r will depend only on K and τ.
+
+*If G > rN,* then M* ≤ CN ≤ (C C_r/r)log(n+1).
+
+*If G ≤ rN,* then N ≥ 1/r. By Lemma 8(a) and (14)
+ (S_rU_t)(x_t) ≥ M_t − CrN for 1 ≤ t ≤ n. (19)
+Let E_T be the largest of E_1,…,E_n. If T = 1, then E_T ≤ G ≤ rN ≤ r^{1/2}N². If T ≥ 2, let t = T−1. By (17), 2(S_rU_t)(x_t) ≤ I(σ_{x_t}−μ) ≤ G ≤ rN, so M_t ≤ CrN by (19), and Lemma 8(c) gives E_t ≤ C(2N)^{3/2}(CrN)^{1/2} ≤ Cr^{1/2}N². By (17) and Lemma 8(b), E_T ≤ E_t+2‖U_t‖_∞+G ≤ Cr^{1/2}N²+CN ≤ Cr^{1/2}N², since N ≤ rN². So in all cases
+ E_t ≤ Cr^{1/2}N² for 1 ≤ t ≤ n.
+By (19) and (18), M_t ≤ C(r^{1/2}log(2/r))^{1/2}N + CrN ≤ C_*r^{1/8}(M*+1) for 1 ≤ t ≤ n, where C_* depends only on K and τ. Fix r with C_*r^{1/8} ≤ 1/2. Taking the maximum over t, we get M* ≤ ½(M*+1), so M* ≤ 1.
+
+In both cases
+ M* ≤ C log(n+1), N ≤ C log(n+1), C = C(K,τ). (20)
+In particular ‖w_n‖_K = e^{M_n}cap(K)^n ≤ C n^C cap(K)^n. This is item 1. ∎
+
+---
+
+## 6. Proof of items 2 and 3
+
+*Item 2 for x_k ∈ Γ.* Let x_k ∈ Γ_i. By (16), Lemma 4 and (20), ∫_{Γ_i}u_ndμ ≥ −C log(n+1). So there is x ∈ Γ_i∖{x_j : j < n} with u_n(x) ≥ −C log(n+1). By (10) with t = n and (20), log|w_n′(x_k)|−n log cap(K) ≥ −C log(n+1).
+
+*Item 3.* Let x_k ∈ Γ_i and z ∈ Γ. If z ∈ Γ_i, then |L_{k,n}(z)| ≤ Cn^C by (9) and (20) (at the points x_j the value is 0 or 1). If z ∈ Γ∖Γ_i, then |z−x_k| ≥ c, and |L_{k,n}(z)| = |w_n(z)|/(|z−x_k||w_n′(x_k)|) ≤ Cn^C by item 1 and item 2 for x_k ∈ Γ. By the maximum principle |L_{k,n}| ≤ Cn^C on K̂ ⊃ K. If x_0 ∉ Γ, the remaining polynomial is L_{0,n} = 1−Σ_{k≥1}L_{k,n}, so |L_{0,n}| ≤ Cn^C on K. Summation gives Λ_n ≤ Cn^C.
+
+*Item 2 for x_0 ∉ Γ.* Let z ∈ Γ with |w_n(z)| = ‖w_n‖_K ≥ cap(K)^n (T2). Then |w_n′(x_0)| = |w_n(z)|/(|z−x_0||L_{0,n}(z)|) ≥ cap(K)^n/(Cn^C).
+
+This proves Theorem 1. No constant depends on x_0. ∎
+
+**Remarks.** (0) By-product of (20) and Lemma 4: |Σ_{j<n}φ(x_j) − n∫φdμ| ≤ C‖φ‖_{H²}log(n+1) for every φ ∈ H²(Γ), if x_0 ∈ Γ (for x_0 ∉ Γ sum over 1 ≤ j < n). (1) The hypothesis x_j ∈ Γ for j ≥ 1 is used in Lemmas 6–8. (2) The only place where a large constant is unavoidable in this argument is the choice of r in §5.3; I did not try to compute an exponent.
+
+---
+
+## 7. Supplement: a weaker bound for all compact sets, without smoothness
+
+This is not needed for Theorem 1. It uses no condition on Γ and no condition on the position of the points.
+
+**Theorem W.** *Let K ⊂ ℂ be compact and let every connected component of K̂ have diameter at least d_0 > 0. Let 0 < τ ≤ 1 and let (x_j) be any τ-Leja sequence of K. Then there is C = C(K,τ) such that for n ≥ 2 and 0 ≤ k < n*
+ ‖w_n‖_K ≤ e^{C√n log n}cap(K)^n, |w_n′(x_k)| ≥ e^{−C√n log n}cap(K)^n, Λ_n ≤ e^{C√n log n}.
+
+*Proof.* Lemmas 1 and 2 hold for such K, with the same proofs. Let |x_i−x_j| ≥ 2ε for i ≠ j < n with ε = c_1n^{−2}, and let σ_j be the uniform probability measure on |u−x_j| = ε, λ = Σ_{j<n}σ_j − nμ, R = diam K+2, V = −log cap(K).
+*Energy.* For x ∈ ℂ, ∫log(1/|x−v|)dσ_j(v) = log(1/max(|x−x_j|,ε)) ≤ log(1/|x−x_j|). So the mutual energy of σ_i and σ_j is ≤ log(1/|x_i−x_j|), and the energy of σ_j is log(1/ε) ≤ 2log n+C. By (T3) and Lemma 1, ∫U^μdσ_j ≥ V−C/n, where U^μ = −∫log|·−ζ|dμ(ζ). Hence I(λ) ≤ 2Σ_{i<j}log(1/|x_i−x_j|) + n(2log n+C) − 2n(nV−C) + n²V. By the choice rule and (T2), Π_{i<j<n}|x_i−x_j| = Π_{k<n}|w_k(x_k)| ≥ τ^ncap(K)^{n(n−1)/2}. So 0 ≤ I(λ) ≤ 2n log n+Cn.
+*Test functions.* For z ∈ K let f_z(u) = log(R/max(|u−z|,ε)) for |u−z| ≤ R and f_z = 0 elsewhere. Then ∫|∇f_z|²dA = 2πlog(R/ε), and ∫|∇U^λ|²dA = 2πI(λ) for the potential U^λ of λ. So |∫f_zdλ| = |(2π)^{−1}∫∇f_z·∇U^λdA| ≤ (log(R/ε)I(λ))^{1/2} ≤ C√n log n.
+*Item 1.* For z ∈ K, log|z−x_j| ≤ ∫log max(|z−u|,ε)dσ_j(u). Since λ(ℂ) = 0 and |z−u| ≤ R on the supports, log|w_n(z)| ≤ −∫f_zdλ + n∫log max(|z−u|,ε)dμ(u). By Jensen's formula for g at z the last integral exceeds ∫log|z−u|dμ(u) = −V by at most max_{|u−z|=ε}g ≤ C/n.
+*Item 2.* The supports of all σ_j lie in |x_k−u| ≥ ε, so log|w_n′(x_k)| = Σ_{j<n}∫log max(|x_k−u|,ε)dσ_j(u) − log ε ≥ −∫f_{x_k}dλ + n∫log|x_k−u|dμ(u) ≥ −C√n log n − nV.
+*Item 3.* By Bernstein–Walsh and Lemma 1, |w_n| ≤ C‖w_n‖_K at distance ≤ 2n^{−2} from K. So by the maximum principle on |ζ−z| = 2n^{−2}, |w_n(z)/(z−x_k)| ≤ Cn²‖w_n‖_K on K, and Λ_n ≤ Cn³max_k‖w_n‖_K/|w_n′(x_k)|. ∎
+
+---
+
+## 8. Numerical checks (`code_blind_A/`, output in `logs.txt`)
+
+* `reference_lemma_check.py`: Lemma 5 for 60 000 random and structured sequences on the circle and on the interval, Δ down to 10⁻⁹. The expectation in (ii) is ≤ 0.40·log(2D/Δ), the left side of (7) is never positive (up to rounding, 3·10⁻¹⁶), and the bound used in (iii), the sum of the tail references plus ½ΣA_sB_s, is ≤ 8.4·y_q.
+* `energy_check.py`: §5 on the circle and on the curve z = w+0.35/w+0.12i/w², r = 0.2 and 0.05, τ = 1 and 0.3, up to 700 points. The identity (17) holds up to 10⁻¹¹, E_t ≥ 0, and (S_r²u_t)(x_t)−M_t ≥ −5.4 always. After a bad start with 60 random points on one sixth of the curve (M_t ≈ 50, E_t ≈ 5900) the Leja rule brings M_t down to 3–4 and E_t to its usual size within 400 steps, as the proof predicts.
+* `leja_num.py`: exact and adversarial τ-Leja sequences (τ = 1, 0.5, 0.1) on a circle, an ellipse, an analytic curve, an interval and unions of two intervals, up to n = 1023. M_n ≤ 8.0, log Λ_n ≤ 8.5, log(|w_n′(x_k)|/cap(K)^{n−1}) ≥ −1.2 (log n = 6.9). `lebesgue_at_leja.py`: the Lebesgue function at x_n is of the size of Λ_n.
+
+---
+
+## 9. Literature
+
+No search result came from this repository.
+
+* V. Andrievskii, F. Nazarov, *A simple upper bound for Lebesgue constants associated with Leja points on the real line*, J. Approx. Theory 275 (2022), 105699, arXiv:2111.04607. Theorem 2 there: Λ_n is polynomially bounded for τ-Leja sequences of uniformly perfect sets K ⊂ ℝ. So item 3 for sets on a line is known. The authors write that it is unclear how to generalise this to the complex setting, because the Key Lemma fails for complex points.
 * J.-P. Calvi, Phung Van Manh, J. Approx. Theory 163 (2011), 608–622: polynomial growth for exact Leja sequences of the unit disc.
-* R. Taylor, V. Totik, IMA J. Numer. Anal. 30 (2010), 462–486; V. Andrievskii, arXiv:1612.00519; V. Totik, J. Approx. Theory 287 (2023), 105863: subexponential growth, Λ_n^{1/n} → 1, in the last paper for every non-polar compact set. So the qualitative content of Theorem W is known; I did not find its explicit rate.
-* S. Pouchol, arXiv:2607.01836 (2026): lower bounds for Λ_n in terms of the Widom factors, and explicit exponents for finite unions of intervals.
-* H. Widom, Adv. Math. 3 (1969), 127–232: ‖T_n‖_K ≤ C cap(K)^n for finite unions of smooth Jordan curves and arcs, the fact used in §4. I know it as quoted in later papers of Totik and did not check the original.
+* R. Taylor, V. Totik, IMA J. Numer. Anal. 30 (2010), 462–486; V. Andrievskii, arXiv:1612.00519; V. Totik, J. Approx. Theory 287 (2023), 105863: Λ_n^{1/n} → 1, in the last paper for every non-polar compact set. So the qualitative content of Theorem W is known; I did not find its rate.
+* S. Pouchol, arXiv:2607.01836 (2026): lower bounds for Λ_n in terms of Widom factors, and explicit exponents for finite unions of intervals.
 
-For smooth curves and arcs that do not lie on a line or a circle I found no polynomial bound in the literature.
+For smooth curves and arcs that do not lie on a line or a circle I found no polynomial bound. As far as I could see, Theorem 1 is new.
+
+---
+
+## 10. Record
+
+All times are Pacific, 22 December 2026.
+* From this repository I read only the rules file and `blind_statements_A.md` for this target.
+* 00:12: first version, from the statements file only: Theorem W, averaged polynomial bounds, a dyadic model, numerics. 00:28: these proofs were on disk (md5 70322a2d686cf4584dd0c143b0875265). The literature search started after that. In it I read the source paper, which the statements file names, including its proof of the Key Lemma.
+* 00:38: version 3, with the theorem for Γ on a line or a circle by means of the Key Lemma and a Möbius map.
+* 00:45–01:25: the complete proof, first saved at 01:28; wording changes and logs until 01:35. §3 uses the idea of the proof of the Key Lemma in the source paper; this is not independent of that paper. §§2, 4, 5, 6 use no source except the standard facts (T1)–(T7).

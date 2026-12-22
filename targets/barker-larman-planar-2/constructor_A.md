@@ -621,3 +621,18 @@ $\beta/\pi$ irrational; uniqueness near odd discs in general; a description of a
 Bibliography entries to be added to the sheet: J. Haddad, *A convex counterexample to the Barker–Larman problem in dimension 4*, arXiv:2612.32525 (2026); E. Fontich, C. Simó, *The splitting of separatrices for analytic diffeomorphisms*, Ergodic Theory Dynam. Systems 10 (1990), 295–318, DOI 10.1017/S0143385700005563.
 
 Bibliography of this report: [ANRY23] M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *Analysis and geometry near the unit ball: proofs, counterexamples, and open questions*, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. 9, De Gruyter, 2023, 445–468, DOI 10.1515/9783110775389-011. [BL01] J. A. Barker, D. G. Larman, *Determination of convex bodies by certain sets of sectional volumes*, Discrete Math. 241 (2001), 79–96, DOI 10.1016/S0012-365X(01)00111-X.
+
+---
+
+## Errata after the audit (22 December 2026)
+
+Added by the recorder. The text above is unchanged (md5 b2d8467c4b6ea5c035b554d7821a1a6d without this section). No step of the proof changes.
+
+1. Section 4, proof of (G7): "ϱe(1/z) ≥ 2/(9t)" must read "Re(1/z) ≥ 2/(9t)". (Audit A, fix 1.)
+2. Remark after Lemma 7: "the factor Δ^{−4} from four derivatives" must read "from two derivatives"; each costs Δ^{−2} in the norm (4.1), see (G2). (Audit B, E1.)
+3. Section 10, item 0: the errors are below 10⁻⁵⁰ except for the limit in (3.8), see `constructor_A2.md`. (Audit A, fix 5.)
+4. Section 11: "our f is C^∞ and flat-perturbed at four boundary points" is inaccurate. f is not analytic at the places of the cut-off functions. These places accumulate at P, and f is C^∞ and agrees with f₀ to infinite order there. (Audit A, fix 3.)
+5. Sections 11 and 14, "still open": Theorem 1 concerns bodies near the disc of radius √2 only. The items "pairs near discs of radius sec(πp/N), N ≥ 6 even, or sec β with β/π irrational", "uniqueness near odd discs in general" and pairs near the unit disc are settled by the general theorem (`AUDIT.md`, Section 3): two different bodies with equal tangent chords exist in every C^k neighbourhood of every disc rB, r ≥ 1. (Audit A, fix 4; audit B, E2.)
+6. Section 12: the paper [BL01] is accessible and was read by audit A. The question is its Conjecture 2; the necessary condition is its Lemma 2 (N(K) and N(M) are equal and even); the method is attributed there to C. A. Rogers; the authors remark that the conjecture could be rewritten in terms of more than one invariant circle of a given map. Theorem 1 disproves Conjecture 2 for n = 2, already for L a disc. (Audit A, fix 2.)
+
+Optional remarks of the audits: norms on ℝ in Lemma 7 are norms of functions extended by 0; c_E in (6.2) is a normalisation of the potential; p = 7 is enough in Lemma 7; the smoothness of R at u = 0 and u = π/2 also follows from the stable manifold theorem for F_f; K₊''(0) ≠ 0 is used only in (3.9).

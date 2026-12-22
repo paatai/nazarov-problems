@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N038: second deep reading (reader B) of a claimed solution
 
-Version of 2026-12-22, 01:15 Pacific time. First version 00:15.
+First version 2026-12-22, 00:15 Pacific time; verdict on file 01:12; additions 01:29 (listed in Section 11, no change of the verdict or of a statement).
 Sections 1 to 9 were written before I opened the report of reader A (`deep_check_N038_A.md`); Section 10 compares.
 
 ## 1. Table statement and verdict
@@ -81,6 +81,8 @@ Numerical control of (4.2): averages over 1500 slopes for b <= 6 give the factor
 
 The inverse square test fails near t = 3/4 (growth 1.197) and near t = 1 (growth 1.40), because there words overlap exactly. There I change the digit law on a block.
 
+*Credit.* Auxiliary digit laws near both slopes, with equal mass 1/4 on the four residue classes, and the shift by one place near t = 3/4 are ideas of the preprint (Section 8.4), which passes from the auxiliary law to nu_1 through a chain of 192 laws, with tables for each step. What is different here: one law on one block, a cut-off of the likelihood ratio, one tilted moment, and the plain mean square decay after the block.
+
 *Case A (window at t = 1).* nu_0(1,1) = nu_0(-1,-1) = 1/8, nu_0 = 1/8 if exactly one entry is zero, nu_0(1,-1) = nu_0(-1,1) = nu_0(0,0) = 1/12, for the digits d_l = (i_l,j_l).
 *Case B (window at t = 3/4).* The same with the roles of (1,1) and (1,-1) exchanged, for the lagged pairs e_l = (i_l, j_{l+1}). With U = 3/(1+4t), V = 3-U, Lambda = 1+U and y_l = Lambda x_l + U j_{l+1} one has y_l = 4y_{l-1} + V i_l + U j_{l+1} and Lambda x_l = 4y_{l-1} + V i_l (this is the reindexing of the paper, checked: Lambda u = V, Lambda(3-u) = 4U). Averaging over i_l gives E phi(x_l) ~ E phi(y_{l-1}).
 
@@ -92,6 +94,7 @@ Fix Q > 0, q > 0, r = Q/q >= 1 and nu_h = nu_0^{1+q} nu_1^{-q} (not normalised).
 (a) int_{-1+e}^{1-e} f_{b,z}^{-Q} dx <= C_e rho^b,
 (b) L_{nu_0}^b phi >= c theta^b phi and L_{nu_0}^b 1 <= C theta_+^b on [-1,1] (theta <= 1 <= theta_+),
 (c) int_{-1}^1 (L_{nu_h}^b 1)^r dx <= C sigma^b, sigma >= 1, and 4 nu_h(1,1) <= 1.
+(Here 1 is the function that equals 1 on [-1,1] and 0 outside.)
 In case B, (b) and (c) refer to the recursion for y. Put k = 1/(log(1/tau_0) - 2 log(theta_+/theta)) > 0 and
 M = [1 + k (log rho + log sigma + (Q+r) log(1/theta))]/Q.
 If M < 1, then int_J T_n^q' dt <= C(n+1)^C for every q' < 1/M, and (4.1) holds on J.
@@ -124,7 +127,7 @@ Let eta_n = c_4 (1+n-j-k_0)^{-2} with small c_4, and let M' = max(j,[(n+1)/2]) b
 - 2j < n < 2(j+k_0) (M' inside the block): the weight of the suffix is nu_0(pi'')1{r(pi'') <= Lam/r(pi')}; r takes only poly many values. The active prefixes have mass <= C poly theta_+^{k_0} D_j 4^{-M'} by (b). So the same integral is <= poly theta_+^{2k_0} tau_0^{j+k_0-M'} (9/16)^{n-j-k_0} <= poly theta_+^{2k_0} tau_0^{k_0}, because (9/16)^2 < tau_0 and j >= k_0.
 - n >= 2(j+k_0): with Y = D~_{M'} + theta_+^{k_0} D_j (this is comparable on bins and bounds the active mass, by the last visit to [-3/4,3/4]), int_J |D~_{n+1}-D~_n|^2/Y^2 dt <= poly (9/16)^{n/2} and (9/16)^{n/2} <= (9/16)^{2k_0} < tau_0^{k_0}.
 
-By Chebyshev, |D~_{n+1}-D~_n| <= eta_n theta^{k_0} D_j (first two ranges), <= eta_n (theta/theta_+)^{k_0} Y (third range) for all n, outside a set of measure poly (theta_+/theta)^{2k_0} tau_0^{k_0} <= poly e^{-w} by the choice of k. In the third range the bound is <= eta_n(D~_{M'} + theta^{k_0}D_j). Since sum eta_n is small, induction gives (4.4). Together: D_n >= c e^{-a} D_j for all n >= j outside a set which has measure <= poly e^{-Qa}(sigma theta^{-(Q+r)})^{k_0} |I| in each bin I of depth j, plus a set of total measure poly e^{-w}.
+By Chebyshev, |D~_{n+1}-D~_n| <= eta_n theta^{k_0} D_j (first two ranges), <= eta_n (theta/theta_+)^{k_0} Y (third range) for all n, outside a set of measure poly (theta_+/theta)^{2k_0} tau_0^{k_0} <= poly e^{-w} by the choice of k. In the third range the bound is <= eta_n(D~_{M'} + theta^{k_0}D_j). Since sum eta_n is small, induction gives (4.4). (Details, because D~_{M'} may be much larger than theta^{k_0} D_j: suppose that D~_i >= (c_3/2) theta^{k_0} D_j and D~_m <= 2 D~_i for all j+k_0 <= m <= i <= n. Then every increment up to n is at most C eta_i D~_i with C = 2+4/c_3, so D~_{n+1} >= D~_m prod_i (1 - C eta_i) >= D~_m/2 for every m with j+k_0 <= m <= n, if c_4 is small enough; with m = j+k_0 this is again the first hypothesis.) Together: D_n >= c e^{-a} D_j for all n >= j outside a set which has measure <= poly e^{-Qa}(sigma theta^{-(Q+r)})^{k_0} |I| in each bin I of depth j, plus a set of total measure poly e^{-w}.
 
 *Step 3 (maxima).* By (a) and the bin argument, int_J T_{k_0}^Q dt <= poly rho^{k_0} (halving, as for inverse squares). For n >= k_0 =: j,
 T_n = max(T_j D_j/D_n, max_{j<i<=n} D_i/D_n). Split T_j into layers e^l <= T_j < e^{l+1}; a layer is a union of bins and has measure <= poly e^{-Ql} rho^{k_0}. If T_n > C e^{Mw}, then either some layer l has a loss a = Mw - l - O(1) after j, or a loss Mw - O(1) occurs after some base i > j. Hence
@@ -148,7 +151,7 @@ by the definition of M. For n < k_0 use only the Q-th moment. Integration over w
 
 (Largest values in the last window: log rho 0.987, log sigma 1.239, |log theta| 0.0047, log theta_+ 0.0045; here log(1/tau_0) = 0.7802.) The second program gives 1.1536, 0.8653, 1.1540, 0.9844. The four ranges cover 1 <= u <= 3/2 without gap. This proves the proposition.
 
-Files (own code and output): `catalog/recheck/code_N038_B/`: `cert.h`, `gh.h`, `inverse_square.cpp`, `window.cpp` (first program), `verify2.py` (second program), `inverse_square_intervals.txt`, `window_intervals.txt`, `constant.py`. Compile with `g++ -O2 -march=native -frounding-math`; run `./inverse_square 1 1.283203125 8 1.154 3 18 1 2`, `./inverse_square 1.2880859375 1.49609375 9 1.154 3 18 1 2`, `./window 2 1.283203125 1.2880859375 12 15 3 1`, `./window 1 1.49609375 1.5 13 17 1 1`.
+Files (own code and output): `catalog/recheck/code_N038_B/`: `cert.h`, `gh.h`, `inverse_square.cpp`, `window.cpp` (first program), `verify2.py` (second program), `inverse_square_intervals.txt`, `window_intervals.txt` (output of the first program), `verify2_inverse_square.txt`, `verify2_window_1.txt`, `verify2_window_2.txt` (output of the second program), `constant.py`, `constant.txt`; `run_all.sh` reproduces all of them. Compile with `g++ -O2 -march=native -frounding-math`; run `./inverse_square 1 1.283203125 8 1.154 3 18 1 2`, `./inverse_square 1.2880859375 1.49609375 9 1.154 3 18 1 2`, `./window 2 1.283203125 1.2880859375 12 15 3 1`, `./window 1 1.49609375 1.5 13 17 1 1`.
 
 *Plausibility check by floating point* (all active difference words, 4000 slopes per range): the mean of T_n over [0.9948,1] is 1.778, 1.798, 1.805, 1.808 for n = 8, 10, 12, 14; over [0.747,0.753] it is 3.690, 3.706, 3.711, 3.711; the mean of E_n/D_n grows like 2n + const, as the proposition says.
 
@@ -173,7 +176,7 @@ The slope of n Fav(K_n) against log n is 2.3, 2.5, 2.7, 2.9, 3.0, 3.2 between co
 
 | n | 10 | 30 | 100 | 300 | 1000 |
 |---|---|---|---|---|---|
-| I(n) | 3.893 (exact) | 6.50(3) | 9.68(6) | 12.58(8) | 15.4(3) |
+| I(n) | 3.893 (quadrature) | 6.50(3) | 9.68(6) | 12.58(8) | 15.4(3) |
 
 The slope between n = 300 and n = 1000 is 2.3 +- 0.2. On shells the quantity n p P_n follows np/(1+np) closely (n = 1000: 0.33, 0.47, 0.62, 0.77 at np = 0.49, 0.91, 1.70, 3.15; about 0.9 to 0.95 at np = 5 to 40). This supports n p P_n -> 1 and the coefficient 9/4.
 
@@ -204,4 +207,13 @@ Bibliography:
 
 ## 10. Comparison with reader A
 
-At 01:11 PT, after Sections 1 to 9 were on file, I opened `deep_check_N038_A.md`. It was still the first version (23:56 PT, no verdict). Where reader A had results (Sections 2, 3, 4 of the paper) we agree: every formula correct, and no certificate is used there. Reader A also sees the proposition on compact slope intervals as the only place that depends on the certificates, and notes that for the order of magnitude one needs int_c^1 E_r/D dt <= C r and cannot avoid it. This is exactly what Section 4 above proves. No difference so far. To be updated if the final version of reader A differs.
+At 01:11 PT, after Sections 1 to 9 were on file, I opened `deep_check_N038_A.md`; it was still the first version (23:56 PT, no verdict). At 01:24 PT I read its version 2, which its author wrote before opening this report.
+
+- *Agreement.* Sections 2 to 7, 8.1 to 8.3 and 9 of the preprint: VALID in both reports, every formula re-derived, no repair needed. Both reports find that the proposition on compact slope intervals (Proposition 4.2) is not proved by the text, and that it is the only such place.
+- *Difference in wording only.* Reader A calls this a gap of the text, to be closed by an own argument; I closed it (Section 4) and therefore write "valid with fixes".
+- *Independent confirmation of a part of Section 4.4.* Reader A has a certificate of his own, in exact integer arithmetic, for the inverse square test with rate 2309/2000: it holds for u in [1.0104, 1.2855] and in [1.2859, 1.4990] (777 parameter cells), and for u <= 1.0104 the growth test is trivial. This contains my two ranges of ordinary slopes (above 1.0104), and it shows that the two windows could be made smaller.
+- *Still to come:* his check of Lemma W and of the two windows. So far these have been checked by nobody but me.
+
+## 11. Changes after the verdict was on file (01:12 PT)
+
+01:29 PT: credit to Section 8.4 of the preprint in 4.3; meaning of the function 1 in (c); details of the induction for (4.4); list of files in 4.4; in Section 6 the value for n = 10 is from a quadrature and was wrongly labelled "exact"; Section 10 updated. No statement, constant or verdict was changed.

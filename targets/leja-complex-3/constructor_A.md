@@ -176,3 +176,18 @@ in addition to the about 60 arXiv queries, zbMATH, Crossref, HAL and MathOverflo
 
 \noindent\emph{Remark.} Polynomial growth of $\Lambda_n$ implies $\|w_n\|_K\le(\operatorname{cap}K)^nn^{C}$; so the question for uniformly perfect sets contains the question whether the norms of the Leja polynomials are polynomial. Open: a polynomial bound for $\max_k\|L_{k,n}\|_K$ on general uniformly perfect $K\subset\mathbb C$.
 ```
+
+## 12. Errata after the audit (22 December 2026; credit and wording; no statement and no proof is changed)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found Theorems D, E and Proposition F correct as stated. The following texts complete the places named in them.
+
+**F1 (Section 4, Step 1; Section 9).** C. Pouchol, arXiv:2607.01836, proof of Theorem 1.1, formula (12), is the product formula in the form prod_{k<n} |L_{k,n}(x_n)| = d_n^{n-1} / prod_{1<=k<n} d_k^2, d_k = |w_k(x_k)|/c^k. With d_k >= tau and d_n <= e^{M_n} it gives Theorem D.1 for the values |L_{k,n}(x_n)| in place of the norms, and
+||L_{k,n}||_K <= C n^{1/b} |L_{k,n}(x_n)| by Lemma 1 and the tau-Leja property. Pouchol uses the formula for a lower bound of Lambda_n.
+
+**F2 (Section 5, Theorem E.1, E.2).** Shorter proof of E.1: the function h = n g_K + log||w_n||_K - log|w_n| is harmonic and >= 0 on Omega u {infinity} by (P1), and h(infinity) = M_n; so 0 <= h <= H(z) M_n by Harnack's inequality. This is [Si, (2.12)] for Q_n = w_n; with (LC-C) it is E.1. Lemma 2 and part 3 are not needed for parts 1 and 2.
+For Leja points the power sums were known with the error O((n log n)^{1/2}): [P, Corollary 2.5].
+
+**F3 (Sections 8, 11).** Theorem D does not bound max_k ||L_{k,n}||_K and gives no new bound for Lambda_n, for any K or n. It is a short consequence of Theorem C of [LC2]. The proposed text of Section 11 is replaced by the text on the sheet N162.
+
+**Additions (from the audit and the blind reconstruction).** (i) |a_n - M_n| <= C log n for n >= 2: the bound a_n <= M_n + C log n is (4.2), and from below a_n >= (1/n) log prod_{k<n} |L_{k,n}(x_n)| = (1-1/n) log|w_n(x_n)| - (2/n) sum_{1<=j<n} log|w_j(x_j)| >= M_n - C log n, by the formula in F1, the tau-Leja property, (LC-3) and (LC-C).
+So a_n = O(log n) for all n if and only if M_n = O(log n). (ii) The constant in Theorem D does not depend on diam K: (4.2) does not contain it, and Theorem C of [LC2] has a proof without it (`blind_reconstruction_A.md`, Lemma 3).

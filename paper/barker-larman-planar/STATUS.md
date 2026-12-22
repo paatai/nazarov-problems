@@ -1,3 +1,10 @@
+## Version 1.2 (01:31 PT, 22 December 2026): the planar question is answered in a companion paper; the paper stays FINAL
+
+The planar conjecture of Barker and Larman is disproved in `paper/barker-larman-counterexample` (sheet N116, `targets/barker-larman-planar-2/AUDIT.md`): two different bodies with equal tangent chords exist near every disc rB, r ≥ 1. The abstract, Section 1.1, the remark after Theorem B, the first paragraph of Section 7 and items (1), (3), (4), (5) of Section 8 say so now. One reference added ([Iv2]).
+No theorem, proof or number changed. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+15 pages. `main.tex` md5 `bc20bfc69ac3612ada62d9b01348b3b8`, `main.pdf` md5 `3c45ddccb26b85d28b0509c8dda08d10`. Build as for version 1.1: no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+Version 1.1, the text before: `main.tex` md5 `20c5612a575655a631b4902b1f6a4963`, `main.pdf` md5 `171196f54647aaf1c095bf7fba371f9c`; its record follows. The paper stays FINAL.
+
 ## Version 1.1 (01:03 PT, 22 December 2026): the exact counterexample in dimension 4 is cited; the paper stays FINAL
 
 J. Haddad, *A convex counterexample to the Barker-Larman problem in dimension 4*, arXiv:2612.32525v1 (19 December 2026, unrefereed, computer-assisted), Theorem 1.1, gives an exact counterexample in R^4 in which one body is a ball. Section 1.1 and the last item of Section 1.2 say so; the sentence "The problem is open" in Section 1.1 now refers to the date of the first version. One reference added.

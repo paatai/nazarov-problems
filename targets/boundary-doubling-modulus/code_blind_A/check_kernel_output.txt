@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Lemma E: relative residual of (8): 1.6e-04;  max |V(t)| / bound (7): 0.223 (must be <= 1)
+Example in d=2: doubling index minus mu_k at a large and at a small scale
+  alpha=0.02 k=10 tau*(1+mu_k)=0.34:  N(large)-mu_k=-0.691   N(small)-mu_k=-0.514   predicted -0.693, -0.514
+  alpha=0.10 k=10 tau*(1+mu_k)=1.70:  N(large)-mu_k=-0.681   N(small)-mu_k=0.249   predicted -0.693, 0.249
+  alpha=0.20 k=10 tau*(1+mu_k)=3.43:  N(large)-mu_k=-0.668   N(small)-mu_k=1.329   predicted -0.693, 1.329

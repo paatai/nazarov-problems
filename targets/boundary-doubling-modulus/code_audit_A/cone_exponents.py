@@ -1,42 +1,22 @@
 # Curated by Paata Ivanisvili
 # Consistency with targets/lipschitz-cone-nodal-count: smallest change delta of the half-angle of a circular cone (from pi/2) that reverses the order of the two exponents used in a stage,
-# (a) nu(Z_j)>nu(S_j) in the cone pi/2-delta (degrees N=2j+1 -> N+1), (b) nu(S_j)>nu(Z_{j+1}) in the cone pi/2+delta (N=2j+2 -> N+1).  Theorem 1 requires slope*degree >= const.
-from mpmath import mp, mpf, hyp2f1, pi, sin, findroot, tan
-mp.dps=60
-def f(m,nu,g): return hyp2f1(m-nu,m+nu+1,m+1,sin(g/2)**2)
-def nu(m,j,g,guess):
-    lo,hi=guess-mpf('0.35'),guess+mpf('0.35')
-    if f(m,lo,g)*f(m,hi,g)>0: raise ValueError((m,j,float(guess)))
-    for _ in range(60):
-        c=(lo+hi)/2
-        if f(m,lo,g)*f(m,c,g)<=0: hi=c
-        else: lo=c
-    return (lo+hi)/2
-def track(m,j,d,sgn,steps=6):                                     # continuation in delta from the half-space value m+2j+1
-    v=mpf(m+2*j+1); p=v; h=d/steps
-    for i in range(1,steps+1):
-        x=nu(m,j,pi/2-sgn*h*i,v+(v-p)); p,v=v,x
-    return v
-def crit(j,which):
-    N=2*j+1 if which=='a' else 2*j+2; sgn=1 if which=='a' else -1
-    A,B=((0,j),(2*j+1,0)) if which=='a' else ((2*j+1,0),(0,j+1))
-    n=12+N//3
-    g=lambda d: track(*A,d,sgn,n)-track(*B,d,sgn,n)
-    lo=mpf(1)/N; hi=None
-    if g(lo)>=0: raise ValueError('reversal below 1/N')
-    x=lo
-    while x<mpf('0.5'):                                           # first sign change; for small degrees there is none
-        y=x+mpf('0.25')/N
-        if g(y)>0: lo,hi=x,y; break
-        x=y
-    if hi is None: return N,None
-    for _ in range(22):
-        c=(lo+hi)/2
-        if g(c)<0: lo=c
-        else: hi=c
-    return N,lo
-for which in 'ab':
-    for j in (3,6,12,24,40,60):
-        N,d=crit(j,which)
-        if d is None: print('(%s) j=%2d degree N=%2d: no reversal for delta<=0.5'%(which,j,N)); continue
-        print('(%s) j=%2d degree N=%2d: delta_crit=%.5f, slope*degree=%.4f (pi/2=1.5708), tan(delta)*mu_N=%.3f'%(which,j,N,float(d),float(tan(d)*N),float(tan(d)*(2*N+4)*mp.log(2))))
+# (a) nu(Z_j)>nu(S_j) in the cone pi/2-delta (degree N=2j+1 -> N+1), (b) nu(S_j)>nu(Z_{j+1}) in the cone pi/2+delta (N=2j+2 -> N+1).  Theorem 1 requires slope*degree >= const.
+# Exponents from a finite-volume discretization of the Sturm-Liouville problem on (0,gamma) with Richardson extrapolation (floating point, illustration).
+import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.optimize import brentq
+def lam(m,j,g,n):
+    h=g/n; th=(np.arange(n)+.5)*h; s=np.sin(th); f=np.sin(np.arange(n+1)*h)
+    a=(f[1:]+f[:-1])/h**2/s+m*m/s**2; a[-1]+=f[-1]/h**2/s[-1]
+    return eigh_tridiagonal(a,-f[1:-1]/h**2/np.sqrt(s[1:]*s[:-1]),select='i',select_range=(j,j),eigvals_only=True)[0]
+def nu(m,j,g,n=3000):
+    l=(4*lam(m,j,g,2*n)-lam(m,j,g,n))/3; return -.5+np.sqrt(.25+l)
+print('control: nu at pi/2 minus (m+2j+1):',['%.1e'%(nu(m,j,np.pi/2)-(m+2*j+1)) for m,j in ((0,0),(0,20),(41,0),(5,7))],
+      ' values of the companion (54.50, 53.03; 51.38, 49.80):',np.round([nu(0,25,np.pi/2-.1),nu(51,0,np.pi/2-.1),nu(51,0,np.pi/2+.1),nu(0,26,np.pi/2+.1)],2))
+for w in 'ab':
+    for j in (3,6,12,25,50,100,200):
+        N=2*j+1 if w=='a' else 2*j+2; sg=-1 if w=='a' else 1; A,B=((0,j),(2*j+1,0)) if w=='a' else ((2*j+1,0),(0,j+1))
+        n=max(3000,40*N); g=lambda d:nu(*A,np.pi/2+sg*d,n)-nu(*B,np.pi/2+sg*d,n); ds=np.linspace(.5/N,min(.6,8/N),40); v=[g(d) for d in ds]; i=next((i for i in range(39) if v[i]<0<=v[i+1]),None)
+        if v[0]>=0: print('reversal below .5/N ??',w,j); continue
+        if i is None: print('(%s) degree N=%3d: no reversal for delta<=%.2f'%(w,N,ds[-1])); continue
+        d=brentq(g,ds[i],ds[i+1],xtol=1e-6); print('(%s) degree N=%3d: delta_crit=%.5f, slope*degree=%.4f (limit pi/2=1.5708), tan(delta)*mu_N=%.3f'%(w,N,d,np.tan(d)*N,np.tan(d)*(2*N+4)*np.log(2)))

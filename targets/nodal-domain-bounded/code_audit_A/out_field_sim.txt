@@ -1,0 +1,10 @@
+b=2.05: var 1.000, min of covariance -0.129
+   s=  4.3: f_s(1)=0.500(0.002)  f_s(2)=0.214(0.001)  P(circuit)=0.0487(0.0015)  P(two adjacent)-product=-0.0031
+   s=  8.6: f_s(1)=0.502(0.004)  f_s(2)=0.191(0.003)  P(circuit)=0.0400(0.0028)  P(two adjacent)-product=-0.0012
+   s= 17.3: f_s(1)=0.491(0.007)  f_s(2)=0.168(0.006)  P(circuit)=0.0500(0.0081)  P(two adjacent)-product=-0.0047
+   s= 34.6: f_s(1)=0.465(0.017)  f_s(2)=0.165(0.013)  P(circuit)=0.0550(0.0161)  P(two adjacent)-product=+0.0138
+   P(extent of G_0 >= R), R=[5.8, 11.5, 23.0, 46.1, 92.2]: [0.952 0.901 0.838 0.778 0.724], local exponents [0.08  0.104 0.107 0.105]
+
+real	4m50.040s
+user	0m47.882s
+sys	0m4.385s

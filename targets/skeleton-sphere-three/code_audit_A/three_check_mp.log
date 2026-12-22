@@ -3,3 +3,4 @@ uniform: triples 800, saddles 1636, M=1 764, M=2 36, no conclusion 0, integratio
 near a great circle: triples 800, saddles 1689, M=1 711, M=2 89, no conclusion 0, integration failed 0, equilibrium 9e-30, id 7e-30, (3.4) 2e-25, sign tests 21336 | violations: 0
 two points close: triples 800, saddles 1578, M=1 789, M=2 0, no conclusion 11, integration failed 0, equilibrium 1e-26, id 3e-26, (3.4) 6e-21, sign tests 18936 | violations: 0
 three points close: triples 800, saddles 1248, M=1 624, M=2 0, no conclusion 176, integration failed 0, equilibrium 1e-25, id 9e-25, (3.4) 4e-23, sign tests 14976 | violations: 0
+nearly isosceles: triples 800, saddles 1689, M=1 711, M=2 89, no conclusion 0, integration failed 0, equilibrium 2e-30, id 5e-30, (3.4) 1e-24, sign tests 21336 | violations: 0
