@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1, reader A): a critical-point theorem on the sphere and skeletons without pendant edges (N069)
 
-Input: only `blind_statements_A.md` of this folder (md5 df4d8286223862ccc42595697151f1e8). No other file of the target, no paper on skeletons was opened. Started 22 December 2026, 00:13 PT; proofs complete 00:32 PT; final version FINALTIME PT.
+Input: only `blind_statements_A.md` of this folder (md5 df4d8286223862ccc42595697151f1e8). No other file of the target, no paper on skeletons was opened. Started 22 December 2026, 00:13 PT; proofs complete 00:32 PT; final version 01:03 PT.
 
 ## 0. Verdict table
 
@@ -23,7 +23,7 @@ Write A₀(ψ) := ∫_𝔻ρ dA and J(ψ) := ∫_𝔻(1/η+η̄)ρ dA. Claim: |J
 
 ### 1.1 Normalisation by an outer function
 
-ψ = h₁/h₂ with h₁, h₂ holomorphic in 𝔻 without common zeros. For 0 < r < 1 let ψ_r(η) = ψ(rη) and h_{j,r}(η) = h_j(rη). In this subsection r is fixed and the index r is dropped; so all functions are holomorphic in a neighbourhood of 𝔻̄, 𝒩 := |h₁|²+|h₂|² > 0 on 𝔻̄, and
+ψ = h₁/h₂ with h₁, h₂ holomorphic in 𝔻 without common zeros (Weierstrass). For 0 < r < 1 let ψ_r(η) = ψ(rη) and h_{j,r}(η) = h_j(rη). In this subsection r is fixed and the index r is dropped; so all functions are holomorphic in a neighbourhood of 𝔻̄, 𝒩 := |h₁|²+|h₂|² > 0 on 𝔻̄, and
 
   ρ = |h₁′h₂−h₁h₂′|²/𝒩² = ¼Δlog𝒩.
 
@@ -69,7 +69,7 @@ By Cauchy–Schwarz |g₀| ≤ ax₁, |g_m| ≤ x_mx_{m+1}. Lemmas 1.1, 1.2 give
 and all terms on the right are ≥ 0 if T ≤ ½, i.e. A₀ ≤ π/2. This is the only place where the area hypothesis is used.
 
 *Passage r → 1 and strictness.* A₀(ψ_r) = ∫_{|w|<r}ρ dA ↑ A₀(ψ) ≤ π/2, and J(ψ_r) = ∫_{|w|<r}(r/w+w̄/r)ρ(w)dA(w) → J(ψ) by dominated convergence. So |J(ψ)| ≤ 2A₀(ψ). Suppose there is equality. Take r_k → 1 such that all coefficients converge: v_n^{(k)} → v_n for every n (|v_n^{(k)}| ≤ 1). As Σ_{n>L}|v_n^{(k)}|² ≤ T_k/L ≤ 1/(2L), no mass is lost: a² + Σ_{n≥1}|v_n|² = 1 with a = |v₀|, and σ_k → σ = 1−a² ≤ ½. The left side of (1.1) for ψ_{r_k} tends to 0; hence so does each term on the right.
-The functions Φ^{(k)} (bounded by 1) converge locally uniformly in 𝔻 to Φ = Σv_nη^n, and h_{2,r_k}Φ₁^{(k)} = h_{1,r_k}Φ₂^{(k)} gives h₂Φ₁ = h₁Φ₂ in 𝔻.
+The functions Φ^{(k)} (|Φ^{(k)}| ≤ 1, since |Φ^{(k)}|² is subharmonic and = 1 on 𝕋) converge locally uniformly in 𝔻 to Φ = Σv_nη^n, and h_{2,r_k}Φ₁^{(k)} = h_{1,r_k}Φ₂^{(k)} gives h₂Φ₁ = h₁Φ₂ in 𝔻.
 If σ = 0, Φ = v₀ ≠ 0 is constant, and ψ = h₁/h₂ is constant, a contradiction. If σ > 0, then x₁ = aσ > 0, (1−β)x_m = (1+β)x_{m+1}, so all x_m > 0, and |g₀| = ax₁, |g_m| = x_mx_{m+1} for all m ≥ 1. By the equality case of Cauchy–Schwarz every v_{m+1} is a multiple of v_m, so Φ = φv₀ with a scalar holomorphic φ, φ(0) = 1, and again ψ is constant, a contradiction. **Theorem 1 is proved.** ∎
 
 *Remark.* Injectivity is not used. Neither is the number 2 of components: the proof works for ρ = ¼Δlog(|h₁|²+…+|h_d|²).
@@ -158,7 +158,7 @@ Let m be a local maximum, C a small level curve {U = U(m)−δ} around m, which 
 
 **Lemma 5.1.** Let G ⊂ S² be open and connected, W ⊂ G, and suppose:
 (α) W̄∩A∩G = ∅; (β) if a saddle s′ has an ascending separatrix coming from m, then neither s′ nor its descending separatrices meet G. Then W = G.
-*Proof.* Let x ∈ G∩W̄, x ∉ W. By (α) x ∉ A. Let m′ be the α-limit of x (or x itself, if x is critical). If m′ is a maximum, m′ ≠ m, then x lies in the open set W(m′), disjoint from W; impossible. So m′ = s′ is a saddle and x = s′ or x ∈ δ_i(s′). W̄∖A is invariant under the backward flow and W̄ is closed, so s′ ∈ W̄. Take y_n ∈ W, y_n → s′. The points y_n are not on the unstable manifold of s′ (α-limit m ≠ s′); so, followed backwards, they leave a fixed neighbourhood of s′ near one of the two ascending separatrices of s′: after passing to a subsequence, some points of their orbits converge to a point p of an ascending separatrix γ′ of s′. Let m″ be the α-limit of γ′, a maximum by the Morse–Smale condition. W(m″) is open and contains p, so y_n ∈ W(m″), m″ = m. So s′ has an ascending separatrix coming from m, while x ∈ G, against (β). Hence W is closed in G, and open; so W = G. ∎
+*Proof.* Let x ∈ G∩W̄, x ∉ W. By (α) x ∉ A. Let m′ be the α-limit of x (or x itself, if x is critical). If m′ is a maximum, then m′ ≠ m (x ∉ W) and x lies in the open set W(m′), disjoint from W; impossible. So m′ = s′ is a saddle and x = s′ or x ∈ δ_i(s′). W̄∖A is invariant under the backward flow and W̄ is closed, so s′ ∈ W̄. Take y_n ∈ W, y_n → s′. The points y_n are not on the unstable manifold of s′ (α-limit m ≠ s′); so, followed backwards, they leave a fixed neighbourhood of s′ near one of the two ascending separatrices of s′: after passing to a subsequence, some points of their orbits converge to a point p of an ascending separatrix γ′ of s′. Let m″ be the α-limit of γ′, a maximum by the Morse–Smale condition. W(m″) is open and contains p, so y_n ∈ W(m″), m″ = m. So s′ has an ascending separatrix coming from m, while x ∈ G, against (β). Hence W is closed in G, and open; so W = G. ∎
 
 *deg(m) = 0.* All points of C lie in basins; C is connected and the basins are open, so all lie in one basin B(a). Then W∖{m} ⊂ B(a), and no point a′ ∈ A∖{a} is in W̄ (B(a′) is a neighbourhood of a′ disjoint from B(a) and m ∉ B(a′)). So Lemma 5.1 applies to G = S²∖{a} ((β) is void) and gives W = S²∖{a}. As W∩A = ∅, A = {a}, against N ≥ 2.
 
@@ -168,24 +168,26 @@ Let m be a local maximum, C a small level curve {U = U(m)−δ} around m, which 
 
 ## 6. Corollary 4
 
-Maps (5) and (6) have a vertex of degree 1 (the end of the pendant edge), so they are excluded by Theorem 3(b). Map (4) is excluded by the accepted facts. So every skeleton of three points is (1), (2) or (3). In these three maps every edge lies on a cycle (a loop, or a pair of parallel edges), so there is no isthmus; by the accepted equivalence there is also no loop saddle. ∎
+Maps (5) and (6) have a vertex of degree 1 (the end of the pendant edge), so they are excluded by Theorem 3(b). Map (4) is excluded by the accepted facts (Theorem 3(a) alone does not exclude it: both sides of its isthmus contain a loop, hence a face). So every skeleton of three points is (1), (2) or (3). In these three maps every edge lies on a cycle (a loop, or a pair of parallel edges), so there is no isthmus; by the accepted equivalence there is also no loop saddle. ∎
 
-**Completeness of the list of six maps** (an accepted fact; independent check). (α) *At most two maxima.* Use a coordinate in which ∞ is neither critical nor in A. From 5, ∂_zU = ½[Σ_i1/(z−z_i) − N z̄/(1+|z|²)]. With p = Π(z−z_i) the critical points are the solutions of
+**Completeness of the list of six maps** (an accepted fact; independent check). (α) *At most two maxima.* Use a coordinate in which ∞ is neither critical nor in A. By the formula for |x−a| in §5, ∂_zU = ½[Σ_i1/(z−z_i) − N z̄/(1+|z|²)]. With p = Π(z−z_i) the critical points are the solutions of
  z̄ = p′(z)/(N p(z) − z p′(z)).
 The right side is a rational function; numerator and denominator have no common zero (it would be a double zero of p), and for N = 3 its degree is 2 = N−1. By the theorem of Khavinson and Neumann (Proc. Amer. Math. Soc. 134 (2006), 1077–1085: z̄ = R(z), deg R = n ≥ 2, has at most 5n−5 solutions) there are at most 5 critical points. By Poincaré–Hopf #maxima − #saddles + N = 2, so #saddles = #maxima+1 and #maxima ≤ 2.
 (β) *Enumeration.* K_A is connected with 3 faces, so it has one vertex and two edges or two vertices and three edges. One vertex: two loops meeting only at the vertex; the second lies on one side of the first: (1). Two vertices u, w, with n ≥ 1 edges joining them and 3−n loops: n = 3: (2). n = 2: the loop lies on one of the two (equivalent) sides of the digon: (3). n = 1: loops at different vertices: each loop has everything else on one side: (4); both loops at u: a figure-eight at u with the edge uw in one of its three faces, i.e. in the face bounded by both loops, (5) (its two corners at u are interchanged by a symmetry of the figure-eight), or in one of the two (equivalent) faces bounded by one loop, (6). So the list is complete, and the six maps are pairwise different.
 
+---
+
 ## 7. Match with the question, tests, literature
 
-**Question 12.6 (Nazarov–Sodin–Volberg).** Theorem 3(b): for every N ≥ 2 a skeleton that is realised by a Morse–Smale configuration has no pendant edge, no isolated vertex, all degrees ≥ 2. Theorem 3(a): an isthmus must have points of A on both sides of its curve J_s. These are necessary conditions for all N. For N = 3 Corollary 4 leaves three candidates: figure-eight (1), theta graph (2), digon with a loop (3). This is not a complete answer: for N = 3 it is not decided whether (3) occurs, and N ≥ 4 is open.
-*Remark (not part of the statements).* (1) and (2) do occur, on open sets of configurations. (2): A = the cube roots of unity; the critical points are the solutions of z̄ = −z² and ∞, i.e. two maxima 0, ∞ and three saddles, whose ascending separatrices run along the three mirror meridians. (1): three points at small mutual distances, forming a mirror-symmetric triangle with apex angle > 60°: near the cluster there are two nondegenerate saddles, symmetric to each other, at equal height (so not connected), and otherwise only a maximum near the antipode. Both configurations are Morse–Smale, and this is stable under small perturbations.
+**Question 12.6 (Nazarov–Sodin–Volberg).** Theorem 3(b): for every N ≥ 2 a skeleton that is realised by a Morse–Smale configuration has no pendant edge, no isolated vertex, all degrees ≥ 2. Theorem 3(a): an isthmus must have points of A on both sides of its curve J_s. These are necessary conditions for all N. For N = 3 Corollary 4 leaves three candidates: figure-eight (1), theta graph (2), digon with a loop (3). This is not a complete answer: for N = 3 it is not decided whether (3) occurs, and N ≥ 4 is not treated.
+*Remark (not part of the statements).* (1) and (2) do occur, on open sets of configurations. (2): A = the cube roots of unity; the critical points are the solutions of z̄ = −z² and ∞, i.e. two maxima 0, ∞ and three saddles, whose ascending separatrices run along the three mirror meridians. (1): a small mirror-symmetric triangle of diameter δ → 0 with apex angle > 60°. Rescaled by δ, the critical equation near the cluster tends to p′ = 0, which has two simple zeros, symmetric to each other; so there are two nondegenerate saddles at equal height, hence not joined by a gradient curve. At distance r ≥ Cδ from a point a of the cluster ∇U differs from ∇(3 log|x−a|) by O(δ/r²), so there is only a nondegenerate maximum near the antipode. Both configurations are Morse–Smale, and this is stable under small perturbations.
 
 **The number 2 in Theorem 3(b)** is attained for N = 2 (one vertex, one loop). It cannot be replaced by 3 for large N either: computation for the six points z = ±0.35^{1/2}, 0.6e^{iπ(2k+1)/4} (k = 0,…,3) gives the maxima 0 and ∞ with degrees 2 and 10 (the saddles next to 0 are ±0.1166i), also after small random perturbations (numerical, not proved).
 
 **Tests** (floating point, not used in the proofs).
 1. Lemma 1.1: A₀ and J from the Taylor coefficients agree with direct quadrature to all printed digits for random rational ψ. Theorem 1 and the bound (1.1): no violation in 400 random trials.
-2. *The threshold 3π is not sharp for general domains.* For ψ(η) = (0.112η+0.040η²+0.025η³)/(1−0.966η−0.037η²−0.070η³), which is univalent on 𝔻̄ according to the computation (for |w| = 1 the other solutions of ψ(z) = ψ(w) have |z| ≥ 1.25), the area of D = ψ(𝔻) is 2.96378π; composed with (η+p)/(1+pη) the quotient |J|/(2A₀) is 1.00024 for p = −0.1 and 0.974 for p = 0.5. So it equals 1 for some p in between, and V has a critical point for a suitable a₀ ∈ ∂D. Hence in Theorems 1 and 2 the bound "half of the sphere" cannot be relaxed to 2.97π; between 2π and 2.96π I know nothing.
-3. Skeletons of random configurations: N = 3: 3000 triples, map (1) 2852 times, map (2) 129 times, never another map (19 not resolved); 253 further triples with two maxima: 252 times map (2), one not resolved. N = 4, 5 and samples with ≥ 2 maxima for N = 4, 6, 8 (about 3400 configurations): no vertex of degree < 3 and no isthmus.
+2. *The threshold 3π is not sharp for general domains.* For ψ(η) = (0.112η+0.040η²+0.025η³)/(1−0.966η−0.037η²−0.070η³), which is univalent on 𝔻̄ according to the computation (for |w| = 1 the other solutions of ψ(z) = ψ(w) have |z| ≥ 1.25), the area of D = ψ(𝔻) is 2.96378π; composed with (η+p)/(1+pη) the quotient |J|/(2A₀) is 1.00024 for p = −0.1 and 0.974 for p = 0.5. So it equals 1 for some p in between, and by (2.3) V has a critical point for a suitable a₀ ∈ ∂D. According to this computation (values stable to 10 digits under refinement of the quadrature) the bound 2π in Theorem 2 cannot be relaxed to 2.97π; between 2π and 2.96π I know nothing.
+3. Skeletons of random configurations: N = 3: 3000 triples, map (1) 2852 times, map (2) 129 times, never another map (19 not resolved); 253 further triples with two maxima: 252 times map (2), one not resolved. N = 4, 5 and samples with ≥ 2 maxima for N = 4, 6, 8 (about 3400 configurations): no vertex of degree < 3 and no isthmus (configurations for which the root finder missed critical points were discarded). This is consistent with Theorem 3, and it suggests that map (3) does not occur for N = 3; I have no proof of that.
 
 **Corrections to the statements:** none are needed.
 

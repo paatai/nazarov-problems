@@ -612,6 +612,7 @@ problems:
   - principal cubes
   - entropy bumps
   recorded: '2026-12-22 01:03 PT'
+  recorded_commit: '1a29f226'
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -652,6 +653,7 @@ problems:
   - sparse operators
   - Bellman functions
   recorded: '2026-12-22 01:03 PT'
+  recorded_commit: '1a29f226'
 - id: N022
   slug: does-the-bellman-function-b-with-properties-27-e
   title: does the Bellman function B with properties (27) exist?
