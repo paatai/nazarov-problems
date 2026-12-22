@@ -1,0 +1,57 @@
+== check_constants.py
+OK    3 sqrt3 pi e < 45 44.373761
+OK    sqrt2 pi <= 5 4.4428829
+OK    log(45/2pi) > 1.9 1.9687854
+OK    log(2/(1-e^-5)) <= 0.71 and 1-e^-5>0.99 
+OK    9 exp(-5/2) < 1 0.738765
+OK    nu_k >= mu_k/2 at mu=5 
+OK    (beta) 9 <= e^5 
+OK    (gamma) 5 sqrt2 + e^{-5/2} <= 9 
+OK    16e*27 <= 1175 1174.2977
+OK    2400 >= 2*1175 
+OK    6000 >= 74*81 5994
+OK    log 12 <= 0.83*3 2.4849066
+OK    16e*0.83 <= 36.2 36.098783
+OK    36.2/74 <= 1/2 
+OK    16e*27*log12 <= 2920 <= 3000 2918.0203
+OK    log(6000/148) > 3.7 3.7023
+OK    1/log(4/3) <= 3.5 3.47606
+OK    800/74/144 y^2 log y <= y^3 for y>=12 
+OK    5+6000 pi <= 19000 18854.5559
+OK    1/5+log4 < 1.6 = 6.4/4 
+OK    1+1/2+1/3+1/4 < 3 
+OK    sigma < 1.42 < pi/2 1.4132547
+OK    1/pi - eta >= 1/4 
+OK    2 log 13 >= 5 5.1299
+OK    exp(-e) <= 1/13 0.065988
+OK    1+e^-5 <= e^0.01 
+OK    log2 <= 0.7 => Lam-log2 >= s+1.3 
+OK    e^-1+e^-3 < 1 
+OK    p >= 79/14 > 5 5.64286
+OK    5 zeta(2) < 10 
+OK    1/(8e A1^2) < 1/32 at A1=16 
+OK    c_0 = prod p_i/16 > 0 0.204086
+OK    (39/40)/(2*7/5) >= 1/3 0.348214
+OK    2^{1.05} < 2.1 2.07053
+OK    log 1.05 < 10/11 
+OK    4B L1 - 2 >= 11 L1 for B>=3, L1>=5 
+ALL OK
+
+== check_theorems.py
+Lemma 2.1: max over tests of (log ratio)/(2n) - log(45/|E|) = -1.7359 (must be <= 0)
+Theorem 3(a): tests 2550 violations 0  min (log rhs - log lhs)/max(1,p) = 1.6243
+Theorem 3(b): tests 573 violations 0  min relative slack = 0.5469
+Theorem 1(c): delta=0.0769  S(inf)=3.2135 >= loglog(1/delta)=0.9419 True  lambda>=5: True
+Theorem 1(c): delta=0.05  S(inf)=3.3697 >= loglog(1/delta)=1.0972 True  lambda>=5: True
+Theorem 1(c): delta=0.01  S(inf)=3.7976 >= loglog(1/delta)=1.5272 True  lambda>=5: True
+Theorem 1(c): delta=0.0001  S(inf)=4.4906 >= loglog(1/delta)=2.2203 True  lambda>=5: True
+Theorem 1(c): delta=1e-10  S(inf)=5.4070 >= loglog(1/delta)=3.1366 True  lambda>=5: True
+Theorem 1(c): delta=1e-100  S(inf)=7.7096 >= loglog(1/delta)=5.4392 True  lambda>=5: True
+Theorem 6 on a two-frequency example: min of log(1/m')/(beta min(n'/n, m^{-1/2}) log(1/m)) = 0.614 (theorem: >= 1/4096)
+
+== check_constructions.py
+Thm 1(b): S(inf)=0.0250 <= 0.1, sigma=0.2818 < pi/2, ||g||=17.5429 >= 1/pi, max|f| on |x|>=pi/2: 3.9e-15, E_n bound ok: True
+Thm 5: S(Lam1)=0.00188 <= c(A)=0.00333, S1prime=0.0094 <= min(0.1, 9B S)=0.0506, deg f0 <= 16000, m=240, k=60
+   max|f0| outside: 4.0e-16 (e^-30=9.4e-14; rounding 1e-16), max|f0(1-q)|=3.4e-16, ||F||=1.000000
+   max over n of log(bound of E_n(f)) + lambda_n = -18.36 (must be <= 0)
+   |L_Lambda(f)| >= exp(-Lambda/Lambda_1) for 60 values of Lambda in [5,700]: True

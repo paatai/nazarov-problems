@@ -1,0 +1,720 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Rp}{\textup{(R$'$)}}
+\newcommand{\Ro}{\textup{(R)}}
+
+\begin{document}
+
+\title[Beurling's theorem for Bernstein classes]{Beurling's quasianalyticity theorem for Bernstein classes:\\ a constructive proof and quantitative forms}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 26E10, 41A17; Secondary 30D60, 41A10, 42A10}
+\keywords{Quasianalytic functions, Bernstein classes, best approximation, Beurling's theorem, Remez inequality, level sets}
+
+\begin{abstract}
+Let $E_n(f)$ be the error of best uniform approximation of a continuous function $f$ on $[-1,1]$ by polynomials of degree at most $n$, and let $1\ge e_n\downarrow0$. A theorem of Beurling says that the class of all $f\not\equiv0$ with $E_n(f)\le e_n$ for all $n$ contains no function that vanishes on a set of positive measure if and only if $\sum n^{-2}\log(1/e_n)=\infty$. Borichev, Nazarov and Sodin asked for a proof by means of constructive function theory and for a quantitative version in a sharp form. We give a proof for arbitrary sequences which uses only the inequalities of Bernstein and Remez, Taylor's formula and convolutions. Let $\|f\|=1$ and $E_n(f)\le e^{-\lambda_n}$ for $n\ge n_0$. The proof yields $|\{|f|\le e^{-\Lambda}\}|\le C\exp(-e^{cS(\Lambda)})$ with $S(\Lambda)=\sum_{n\ge n_0}n^{-2}\min(\lambda_n,\Lambda,n)$, and up to the values of the constants this is the best bound that depends on $S(\Lambda)$ only. Then we use potential theory to prove an inequality between the measures of two level sets of $f$, again for arbitrary sequences. For regular sequences it gives the bound $\exp(-c\Lambda/\Lambda_0)$ for $\Lambda\ge\Lambda_0$, where $S(\Lambda_0)$ is a large constant. This upper bound is known in substance; we complement it by a lower bound of the same form, in which $S(\Lambda_0)$ is a small constant. For very lacunary sequences we obtain a theorem of Borichev, Nazarov and Sodin with a rate. Two-sided bounds for irregular sequences and small level sets remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+For $f\in C[-1,1]$ let $E_n(f)$ be the error of best uniform approximation of $f$ by algebraic polynomials of degree at most $n$. For $1\ge e_n\downarrow0$ let
+\[
+\cF_{\{e_n\}}=\{f\in C[-1,1]:\ E_n(f)\le e_n\ (n\ge1)\}\setminus\{0\}.
+\]
+Borichev, Nazarov and Sodin \cite[Section~6.1]{BNS} call this set a Bernstein class. They write:
+\begin{quote}
+\textbf{Theorem} (Beurling). \emph{The class $\cF_{\{e_n\}}$ contains no function vanishing on a subset of positive measure if and only if
+\[
+\sum_{n\ge1}\frac{\log^-e_n}{n^2}=+\infty
+\]
+where $\log^-a=\max(\log\frac1a,0)$.}
+
+Beurling's proof uses the Laplace transform combined with the harmonic estimation in the ``if part'' and the Paley--Wiener theorem in the ``only if part''. One can extract a quantitative estimate from his proof which however is essentially weaker than Theorem~A above and Theorem~B from the part~I \cite{NSV} of this work.
+
+It seems to be interesting to obtain another proof of Beurling's theorem by means of the constructive function theory and to get its quantitative version in a sharp form.
+\end{quote}
+The two theorems named in this passage are recalled in Sections~\ref{ss:lacunary} and~\ref{ss:known}. The first of them concerns very lacunary sequences, the second one Denjoy--Carleman classes.
+
+We give a proof of Beurling's theorem by constructive function theory, for arbitrary sequences. This answers the first request. The second request does not say what a sharp form is. We prove a quantitative version of the theorem for arbitrary sequences, and in Section~\ref{ss:sharp} we state exactly in which sense it is sharp and what is missing.
+
+\subsection{Arbitrary sequences}\label{ss:arbitrary}
+We work on the circle $\T=\R/2\pi\Z$ and return to the interval at the end. Let $\|\cdot\|$ be the maximum norm on $\T$, let $|E|$ be the Lebesgue measure of $E$, so that $|\T|=2\pi$, and let $\cT_n$ be the space of trigonometric polynomials of degree at most $n$ with complex coefficients. For $f\in C(\T)$ let $E_n(f)=\min_{P\in\cT_n}\|f-P\|$. Throughout, $n_0\ge1$ is an integer and $\lambda=(\lambda_n)_{n\ge n_0}$ is a nondecreasing sequence with values in $[5,\infty]$; no other condition is imposed unless we say so. We put $e^{-\infty}=0$. A function $f\in C(\T)$ is called \emph{admissible} if
+\[
+\|f\|=1\qquad\text{and}\qquad E_n(f)\le e^{-\lambda_n}\quad\text{for all }n\ge n_0 .
+\]
+Since $E_n(f)$ does not increase with $n$, it is no restriction that $\lambda$ is nondecreasing. For $5\le s,\Lambda\le\infty$ let
+\begin{equation}\label{eq:defs}
+S(\Lambda)=\sum_{n\ge n_0}\frac{\min(\lambda_n,\Lambda,n)}{n^2},\qquad L_s(f)=\{x\in\T:|f(x)|\le e^{-s}\},\qquad N(s)=\min\{n\ge n_0:\lambda_n\ge s\},
+\end{equation}
+where $\min\emptyset=\infty$. The letters $C,c,C',c'$ denote positive absolute constants, and $C(A)$, $c(A)$ denote positive numbers that depend on $A$ only. They may be different in different statements, and we do not try to find good values.
+
+\begin{theorem}\label{thm:all}
+There is an absolute constant $C$ with the following properties. In \textup{(a)} and \textup{(b)} the number $n_0$, the sequence $\lambda$ and $\Lambda\in[5,\infty]$ are arbitrary.
+\begin{enumerate}
+\item[(a)] Let $f$ be admissible and let $|f|\le e^{-\Lambda}$ on a measurable set $E$ with $|E|>0$. Then
+\begin{equation}\label{eq:main}
+S(\Lambda)\le C+C\log\log\frac C{|E|}\qquad\text{and}\qquad\min(\lambda_n,\Lambda)\le C\,n\log\frac C{|E|}\quad(n\ge n_0).
+\end{equation}
+\item[(b)] If $S(\Lambda)\le\frac1{10}$, then there is a real even admissible function $f$ with $|f|\le e^{-\Lambda}$ on $\{\frac\pi2\le|x|\le\pi\}$.
+\item[(c)] For every $\delta\in(0,\frac1{13}]$ there are $n_0$, $\lambda$ and an admissible function $f$ such that $f=0$ on a set of measure $2\delta$ and $S(\infty)\ge\log\log\frac1\delta$.
+\end{enumerate}
+\end{theorem}
+
+The first bound in \eqref{eq:main} is equivalent, up to the values of the constants (see Remark~\ref{rem:double}), to
+\begin{equation}\label{eq:double}
+|L_\Lambda(f)|\le C'\exp\bigl(-e^{c'S(\Lambda)}\bigr).
+\end{equation}
+The second bound contains Remez's inequality for trigonometric polynomials ($\lambda_n=\infty$ for $n\ge n_0$). For $\Lambda=\infty$ the parts (a) and (b) give both directions of Beurling's theorem.
+
+\begin{corollary}[Beurling's theorem]\label{cor:beurling}
+Let $1\ge e_n\downarrow0$. The class $\cF_{\{e_n\}}$ contains no function vanishing on a set of positive measure if and only if $\sum_{n\ge1}n^{-2}\log(1/e_n)=\infty$.
+\end{corollary}
+
+The proof of Theorem~\ref{thm:all}(a) uses Bernstein's inequality, Taylor's formula and Remez's inequality. Part (b), which replaces the Paley--Wiener theorem, is proved by a convolution of indicator functions of intervals.
+
+\subsection{Two level sets}
+If $|f|$ is very small on a small set, then $|f|$ is still small on a much larger set. The next theorem makes this precise. It holds for arbitrary sequences, since only one index $N$ is involved.
+
+\begin{theorem}\label{thm:two}
+Let $f\in C(\T)$, $\|f\|=1$, $5\le s\le\Lambda<\infty$, and let $N\ge1$ be an integer with $E_N(f)\le e^{-\Lambda}$. Let $0<\eps\le1$ and
+\[
+h=\min\Bigl(1,\frac{\eps s}{4N}\Bigr),\qquad p=\frac{\Lambda-1}{(1+\eps)(s+2)} .
+\]
+\begin{enumerate}
+\item[(a)] If $|L_s(f)|\le\dfrac h4$, then $|L_\Lambda(f)|\le2h\Bigl(\dfrac{2|L_s(f)|}h\Bigr)^p$.
+\item[(b)] If $\eps=1$ and $p\ge2$, then $|L_s(f)|\ge|L_\Lambda(f)|+\min\Bigl(|L_\Lambda(f)|,\dfrac h{32}\Bigr)$.
+\end{enumerate}
+\end{theorem}
+
+As $s\to\infty$ and $\eps\to0$, the exponent $p$ is $(1+o(1))\Lambda/s$. An exponent $(1+\eta)\Lambda/s$ with a fixed $\eta>0$ is not possible: for $f(x)=\cos^{2n}(x/2)\in\cT_n$ we can take $N=n$, we have $h=1$ if $\eps s\ge4n$, and $|L_s(f)|=4\arcsin(e^{-s/(2n)})$ is $(4+o(1))e^{-s/(2n)}$ as $s/n\to\infty$.
+
+\subsection{Regular sequences}\label{ss:regular}
+We use two regularity conditions with a constant $A\ge2$:
+\begin{align*}
+&\text{\Ro}\qquad N(2s)\le A\,N(s)\ \text{ for all }s\ge5;\\
+&\text{\Rp}\qquad\lambda_{2n}\le A\lambda_n<\infty\ \text{ for all }n\ge n_0 .
+\end{align*}
+Since $N(5)=n_0$, condition \Ro\ implies $N(s)<\infty$ for all $s$. Both conditions hold with suitable $A$, for instance, for $\lambda_n=\beta n$, $\lambda_n=n/\log n$ and $\lambda_n=\beta\sqrt n$.
+
+\begin{theorem}[upper bound]\label{thm:upper}
+There are absolute constants $c,C'>0$ and for every $A\ge2$ a constant $C(A)$ with the following property. Let $\lambda$ satisfy \Ro\ and let $S(\Lambda_0)\ge C(A)$ for some $\Lambda_0\in[5,\infty)$. Then for every admissible $f$
+\begin{equation}\label{eq:upper}
+|L_\Lambda(f)|\le\exp\Bigl(-c\,\frac\Lambda{\Lambda_0}\Bigr)\qquad(\Lambda\ge\Lambda_0),
+\end{equation}
+and for every measurable set $E\subset\T$ with $|E|>0$
+\begin{equation}\label{eq:remezform}
+1=\|f\|\le\Bigl(\frac{C'}{|E|}\Bigr)^{C'\Lambda_0}\sup_E|f| .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}[lower bound]\label{thm:lower}
+For every $A\ge2$ there is $c(A)>0$ with the following property. Let $\lambda$ satisfy \Rp\ and let $S(\Lambda_1)\le c(A)$ for some $\Lambda_1\in[5,\infty)$. Then there is a real even admissible function $f$ with
+\[
+|L_\Lambda(f)|\ge\exp\Bigl(-\frac\Lambda{\Lambda_1}\Bigr)\qquad\text{for all }\Lambda\ge5 .
+\]
+\end{theorem}
+
+Condition \Ro\ cannot be omitted in Theorem~\ref{thm:upper}: in Theorem~\ref{thm:all}(c) the sum $S(\infty)$ is as large as we like, and $f$ vanishes on a set of positive measure. Theorem~\ref{thm:upper} is known in substance; see Section~\ref{ss:known}.
+
+\subsection{Two very different degrees}\label{ss:lacunary}
+Let $f\in C[-1,1]$, $f\not\equiv0$, let $m_f(t)=|\{x\in[-1,1]:|f(x)|\le t\}|$ and $E^*_n(f)=\max(E_n(f),e^{-n})$. Theorem~A of \cite{BNS} says the following. If for some $\beta>0$ and some integers $n_1<n_2<\dots$
+\begin{equation}\label{eq:lac}
+E_{n_j}(f)\le e^{-\beta n_j}\quad(j\ge1)\qquad\text{and}\qquad\lim_{j\to\infty}\frac{n_{j+1}}{n_j}=\infty,
+\end{equation}
+then
+\begin{equation}\label{eq:thmA}
+\lim_{j\to\infty}\frac{|\log m_f(E^*_{n_{j+1}}(f))|}{|\log m_f(E^*_{n_j}(f))|}=\infty .
+\end{equation}
+Theorem~\ref{thm:two} gives a quantitative form.
+
+\begin{theorem}\label{thm:degrees}
+There is an absolute constant $c>0$ with the following property. Let $f\in C(\T)$, $\|f\|=1$, $0<\beta\le1$, let $n,n'\ge1$ be integers, and let $\ell,\ell'$ be real numbers with
+\[
+5\le\ell\le2n,\qquad\beta n'\le\ell'\le2n',\qquad\ell'\ge8\ell,\qquad E_{n'}(f)\le e^{-\ell'} .
+\]
+Let $m=|L_\ell(f)|$ and $m'=|L_{\ell'}(f)|$. If $0<m\le c\beta^2$ and $m'>0$, then
+\[
+\log\frac1{m'}\ \ge\ c\,\beta\,\min\Bigl(\frac{n'}n,\,m^{-1/2}\Bigr)\,\log\frac1m .
+\]
+\end{theorem}
+
+The integer $n$ enters only through the condition $\ell\le2n$; no bound for $E_n(f)$ is needed.
+
+\begin{corollary}[{\cite[Theorem~A]{BNS}}]\label{cor:thmA}
+Let $f\in C[-1,1]$, $f\not\equiv0$, satisfy \eqref{eq:lac}, and suppose that $m_f(E^*_{n_j}(f))>0$ for all $j$. Then \eqref{eq:thmA} holds.
+\end{corollary}
+
+If $m_f(E^*_{n_j}(f))=0$ for one $j$, then this holds for all larger $j$ too, and the quotient in \eqref{eq:thmA} is not defined. So the last hypothesis is implicit in \cite{BNS}.
+
+\subsection{In which sense the bounds are sharp}\label{ss:sharp}
+\begin{itemize}
+\item \emph{Regular sequences.} Let $M(\Lambda)$ be the supremum of $|L_\Lambda(f)|$ over all admissible $f$. If \Ro\ and \Rp\ hold and $S(\Lambda_0)\ge C(A)$, $S(\Lambda_1)\le c(A)$ with the constants of Theorems~\ref{thm:upper} and~\ref{thm:lower}, then
+\begin{equation}\label{eq:twosided}
+c\,\frac\Lambda{\Lambda_0}\le\log\frac1{M(\Lambda)}\le\frac\Lambda{\Lambda_1}\qquad(\Lambda\ge\Lambda_0).
+\end{equation}
+So $M(\Lambda)$ decreases exponentially in $\Lambda$, and the rate is $1/\Lambda_*$, where $S(\Lambda_*)=\mathrm{const}$. The rate is determined only up to the value of this constant, and this value matters. A change of the constant may change $\Lambda_*$ by a large factor: for $\lambda_n=\beta n$ we have $\Lambda_*=\beta n_0e^{C/\beta}$, and for $\lambda_n=n/\log n$ it is a power of $n_0$, with different $C$, respectively different powers, in the two bounds (Section~\ref{s:interval}). If $S(5)>c(A)$, then there is no $\Lambda_1$; but in this case $n_0\le10/c(A)$, and $\cos^{2n_0}(x/2)$ gives $\log(1/M(\Lambda))\le\Lambda/(2n_0)$.
+\item \emph{Level sets of measure $\pi$.} Let $n_0$ and $\lambda$ be arbitrary. By Theorem~\ref{thm:all}, an admissible $f$ with $|f|\le e^{-\Lambda}$ on a set of measure $\pi$ exists if $S(\Lambda)\le\frac1{10}$, and it does not exist if $S(\Lambda)$ is larger than an absolute constant.
+\item \emph{All sequences at once.} By Theorem~\ref{thm:all}(c) the double logarithm in \eqref{eq:main} cannot be replaced by a function of $|E|$ of smaller order, if the bound is to hold for all sequences. In terms of $S$ this means the following. For $s\ge1$ let $M^*(s)$ be the supremum of $|L_\Lambda(f)|$ over all $n_0$, $\lambda$, $\Lambda$ with $S(\Lambda)\ge s$ and all admissible $f$. Then
+\[
+2\exp(-e^s)\le M^*(s)\le C'\exp\bigl(-e^{c's}\bigr);
+\]
+for the first inequality take $\delta=\exp(-e^s)$ in (c). In (c) the sequence depends on $\delta$. The dependence on $|E|$ in the second bound in \eqref{eq:main} is also best possible, because $\cos^{2n}(x/2)\in\cT_n$ is at most $(\delta/2)^{2n}$ for $|x-\pi|\le\delta$. For a given sequence and $|E|\to0$ the first bound in \eqref{eq:main} is in general far from the truth; compare \eqref{eq:upper}.
+\item \emph{The two theorems named in the question.} In \cite{BNS} the estimate that follows from Beurling's proof is called essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~\ref{thm:two}, together with Theorem~\ref{thm:all}(a), implies the first of these theorems, with a rate (Theorem~\ref{thm:degrees} and Corollary~\ref{cor:thmA}), and for regular sequences it gives the order of the second one (Theorem~\ref{thm:upper}). We do not claim that the rate in Theorem~\ref{thm:degrees} is sharp.
+\end{itemize}
+
+\subsection{What was known}\label{ss:known}
+\emph{Beurling's theorem.} According to \cite[Section~6.1]{BNS}, the theorem quoted above is a special case of a theorem in Beurling's lectures \cite[pp.~396--403]{Beu}, which we have not seen. Koosis' book \cite[Sections~VII.B.2--3]{Koo} contains a proof of the ``if'' part of the general theorem, in which polynomials are replaced by functions that are analytic on one side of the interval. The truncation that leads from $\lambda_n$ to $\min(\lambda_n,n)$ occurs there. This proof is qualitative. The set $E$ enters it through a harmonic measure, as a factor $\theta\le C|E|^{1/2}$ in an exponent, so that a direct quantitative version bounds $S(\Lambda)$, as far as we see, at best by a multiple of $|E|^{-1/2}$. This is much weaker than the first bound in \eqref{eq:main}. The case in which $E_n(f)\le e^{-\beta n}$ for infinitely many $n$, with some $\beta>0$, is a classical theorem of Bernstein; see \cite[Section~1]{BNS}. For sequences with a regularity property the ``if'' part is older. Bernstein \cite[Section~7]{Ber} proved by weighted polynomial approximation on the real axis that $f$ is determined on the whole segment by its value and the values of its derivatives at one point if $E_n(f)<1/\varphi(n)$ for all $n$, where $\varphi(x)=\prod_j(1+x^2/\beta_j^2)$ and $\sum_j1/\beta_j=\infty$. He considered it probable that the divergence of $\int^\infty x^{-2}\log\varphi(x)\,dx$ is the only condition that is needed \cite[p.~410]{Ber}. Mandelbrojt \cite{Man} proved the corresponding theorem for Fourier series with coefficients $O(e^{-p(n)})$, where $tp'(t)$ increases to $\infty$ and $\int^\infty t^{-2}p(t)\,dt=\infty$. He attributes earlier theorems of this kind, under stronger conditions, to de la Vall\'ee Poussin (for cosine series) and to Bernstein \cite{Ber2}. A smooth function that vanishes on a set of positive measure has a zero of infinite order, so these theorems contain the ``if'' part for such sequences. Quasianalytic functions in the sense of Bernstein on compact sets in $\C^n$ are the subject of Ple\'sniak's memoir \cite{Ple}. Brudnyi \cite{Bru} studies the classes of Bernstein and Beurling for maps with values in Banach spaces; his results on level sets concern the sets $f^{-1}(c)$, not the measure of $\{|f|\le t\}$.
+
+\emph{The upper bound for regular sequences.} Theorem~B of \cite{NSV} is the following. Let $a\colon[1,\infty)\to(0,\infty)$ be nondecreasing and $C^1$ with $\gamma=\sup_{s\ge1}sa'(s)/a(s)<\infty$, let $M_0=1$ and $M_j=M_{j-1}a(j)$, and let $g\in C^\infty[0,1]$ be real-valued with $\|g^{(j)}\|_{[0,1]}\le M_j$ for all $j\ge0$. Let the Bang degree $\mathfrak n$ be the largest integer with $\sum_{\log(1/\|g\|)<j\le\mathfrak n}M_{j-1}/M_j<e$. Then $\|g\|_I\le(4e^{4+\gamma}|I|/|E|)^{2\mathfrak n}\|g\|_E$ for every interval $I\subset[0,1]$ and every measurable set $E\subset I$ with $|E|>0$. Theorem~\ref{thm:upper} follows from this, up to the values of the constants. Indeed, let \Ro\ hold, let $f$ be admissible, and let $b=4\log A$. We may assume that $f$ is real-valued. Otherwise we replace $f$ by $\mathrm{Re}(e^{-i\alpha}f)$, where $\alpha$ is the argument of $f$ at a point with $|f|=1$; the norm remains $1$, and neither $|f|$ nor $E_n(f)$ increases. Write $f$ as a sum of differences of best approximations of degrees $N(5\cdot2^i)$, $i\ge0$. Bernstein's inequality gives $\|f^{(j)}\|\le3N(2bj)^j$ for $j\ge1$. So $f$ belongs, after a normalization, to a Denjoy--Carleman class with $\gamma\le C(A)$ in which $M_j/M_{j-1}$ is comparable to $N(j)$ for $j\ge5$, and its Bang degree is less than $\Lambda_0$ if $S(\Lambda_0)\ge C(A)$. Then \cite[Theorem~B]{NSV} yields \eqref{eq:remezform} with a constant $C(A)$ in place of $C'$ in the base; see also \cite[Corollary~5.5.1]{NSV}. Jaye and Mitkovski \cite{JM} used this route for functions in $L^2$ whose Fourier transform is small with respect to a weight with a convexity property. Two recent unrefereed preprints of Rainer \cite{Rai1,Rai2} contain effective Remez inequalities and B\'ezout bounds for Denjoy--Carleman classes. Our proof of Theorem~\ref{thm:upper} is different: it does not use derivatives and starts from an inequality that holds for all sequences. The lower bound in Theorem~\ref{thm:lower} is not contained in \cite{NSV}.
+
+\emph{Two level sets.} Theorem~\ref{thm:two}(a) is a quantitative form, on the circle, of the comparison lemma of \cite[Section~3]{BNS} (for the interval see Section~\ref{s:interval}). That lemma says that $|\{|P|\le e^{-t\delta n}\}|\ge|\{|P|\le e^{-\delta n}\}|^{t+\gamma}$ for a polynomial $P$ of degree $n$ with $\|P\|_{[-1,1]}=1$, where $\delta\ge\delta_0>0$, $0<t_0\le t<1$ and $0<\gamma<1-t$, if the last set is sufficiently small, depending on $\delta_0$, $\gamma$ and $t_0$. In Theorem~\ref{thm:two} the smallness condition is explicit, and $s/N$ may tend to $0$. This uniformity is needed for Theorem~\ref{thm:upper}. The comparison of $\log|P|$ with the potential of the equilibrium measure of a small set is the classical two-constants argument. Potential theory was suggested for the comparison of two levels in \cite[Section~6.2]{BNS}, and an argument of this kind is used in the companion preprint \cite{Iva} on the question posed there.
+
+\emph{The constructive proof.} The spreading step (Lemma~\ref{lem:spread}) is a variant of the polynomial spreading lemma of \cite[Section~2]{BNS}, whose proof goes back to Nadirashvili \cite{Nad}. There $|P|\le e^{-\delta n}$ with $\delta$ bounded from below, while here $\mu/n$ may tend to $0$. To add up the lengths of the steps is the idea of Bang's proof of the Denjoy--Carleman theorem; see \cite[Section~2]{NSV}. The construction in Theorem~\ref{thm:all}(b) is standard.
+
+\emph{Novelty.} We have not found the following in the literature: a constructive proof of Beurling's theorem for arbitrary sequences, the first bound in \eqref{eq:main} and its sharpness in the sense of Theorem~\ref{thm:all}(b),(c), Theorem~\ref{thm:two} with its explicit threshold, the lower bound in Theorem~\ref{thm:lower}, and the rate in Theorem~\ref{thm:degrees}. But we have not seen several works on Bernstein quasianalytic functions that are quoted in \cite[Section~1]{BNS}, namely Beurling's lectures \cite{Beu}, in which Section~7 has the title ``Two remarks on the Bernstein class'', Bernstein's book \cite{Ber2}, Mergelyan's memoir \cite[Chapter~VII]{Mer} and Ple\'sniak's memoir \cite{Ple}; some of these statements may be contained there. The estimate that can be extracted from Beurling's proof is not written out in \cite{BNS}; our comparison above refers to the proof in \cite{Koo}.
+
+\subsection{What stays open}
+We do not have two-sided bounds for irregular sequences and small level sets; in particular, we do not know the sharp rate in Theorem~\ref{thm:degrees}. For regular sequences the right value of the constant in $S(\Lambda_*)=\mathrm{const}$ is not known to us. The proof of Theorem~\ref{thm:two} uses potential theory (the equilibrium measure and the maximum principle), not constructive function theory; the proof of Beurling's theorem by constructive methods is the one in Sections~\ref{s:upperall} and~\ref{s:examples}. It would be interesting to have a proof of Theorem~\ref{thm:two} without potential theory, and a constructive proof of Beurling's general theorem, in which polynomials are replaced by functions that are analytic on one side of the interval.
+
+\subsection{The proofs in outline}
+\emph{Theorem~\ref{thm:all}(a).} Let $P\in\cT_n$ with $|P|\le2$, and let $|P|\le e^{-\mu}$ on an arc $I$ with $|I|\le c\mu/n$. We compare $P$ with its Taylor polynomial $Q$ of degree about $\mu/5$ at the centre of $I$. By Bernstein's inequality $|P-Q|\le2e^{-\mu}$ on the concentric arc $3I$, and by Remez's inequality $Q$ grows from $I$ to $3I$ at most by the factor $e^{\mu/2}$. So $|P|\le5e^{-\mu/2}$ on $3I$. We apply this to the levels $\mu_k=5\cdot4^k$. Let $N_k$ be the first $n$ with $\min(\lambda_n,\Lambda)\ge\mu_k$, let $P_k$ be the best approximation of $f$ of degree $N_k$, and let $q_k=\min(\mu_k/N_k,1)$. If $|f|\le9e^{-\mu_{k+1}/2}$ on an arc, then $|P_k|\le2e^{-\mu_k}$ there, because $\mu_{k+1}=4\mu_k$. Spreading gives $|f|\le9e^{-\mu_k/2}$ on an arc that is longer by $cq_k$ at both ends. The factor $2$ that is lost in the exponent is regained in the passage from $\mu_k$ to $\mu_{k+1}$. As $\|f\|=1$, the arcs never cover the circle, and so the sum of these $q_k$ is bounded. Arcs $S$ that are short compared with $q_k$ grow faster, from $|S|$ to $cq_k^{1/4}|S|^{3/4}$, and this produces the double logarithm. An arc to start with is found at every level by averaging. Finally, $S(\Lambda)\le C+C\sum_kq_k$.
+
+\emph{Theorem~\ref{thm:two}.} Let $P$ be the best approximation of degree $N$. The set $\{|P|\le e^{-s-1}\}$ consists of finitely many points and arcs. We fix one of the arcs, $H$, and compare $\log|P|$ in a disc of radius $h$ around an end point of $H$ with the potential of the equilibrium measure of $L_\Lambda(f)\cap H$.
+
+\emph{Theorem~\ref{thm:upper}.} We go through the levels $5\cdot16^k\le\Lambda_0$. If the measures of all these level sets were not very small, then by Theorem~\ref{thm:two}(b) their successive differences would add up to more than $2\pi$. So one of them is very small. From there on we use Theorem~\ref{thm:two}(a): when $\Lambda$ is multiplied by $16$, the logarithm of the measure of the level set is multiplied by almost $16$.
+
+\emph{Theorem~\ref{thm:lower}.} We multiply a function from Theorem~\ref{thm:all}(b) by a trigonometric polynomial of degree at most $C(A)\Lambda_1$ that has a zero of order comparable to $\Lambda_1$ at $\pi$ and is very close to $1$ on $\{|x|\le\frac\pi2\}$.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{The inequalities of Bernstein and Remez}
+Bernstein's inequality says that
+\begin{equation}\label{eq:bernstein}
+\|P^{(k)}\|\le n^k\|P\|\qquad(P\in\cT_n,\ k\ge0).
+\end{equation}
+Remez's inequality \cite{Re}, in the form \cite[(1.1)]{NSV}, says the following. If $Q$ is an algebraic polynomial of degree at most $m$, $J$ is a bounded interval and $Z\subset J$ is measurable with $|Z|>0$, then
+\begin{equation}\label{eq:remez}
+\sup_J|Q|\le\Bigl(\frac{4|J|}{|Z|}\Bigr)^m\sup_Z|Q| .
+\end{equation}
+For complex coefficients one applies this to $\mathrm{Re}(e^{-i\alpha}Q)$, where $\alpha$ is the argument of $Q$ at a point at which $|Q|$ is maximal on the closure of $J$. We also need a version for the circle. Inequalities of this form are known; we include a short proof.
+
+\begin{lemma}\label{lem:trigremez}
+Let $n\ge1$, $P\in\cT_n$, and let $E\subset\T$ be measurable with $|E|>0$. Then $\|P\|\le(45/|E|)^{2n}\sup_E|P|$.
+\end{lemma}
+
+\begin{proof}
+We regard $E$ as a subset of $[0,2\pi)$. The function $\phi(x)=|E\cap[0,x]|$ is continuous, nondecreasing and maps $[0,2\pi]$ onto $[0,|E|]$. For $i=0,\dots,2n$ there is a point $\theta_i$ in the closure of $E$ with $\phi(\theta_i)=i|E|/(2n+1)$: take the smallest solution if $i\ge1$ and the largest one if $i=0$. For $i<j$ both arcs of $\T$ between $\theta_i$ and $\theta_j$ are long. One of them contains a part of $E$ of measure $(j-i)|E|/(2n+1)$, and the other one a part of measure $(2n+1-(j-i))|E|/(2n+1)$. As $|\sin(t/2)|\ge|t|/\pi$ for $|t|\le\pi$, we get
+\[
+\Bigl|\sin\frac{\theta_i-\theta_j}2\Bigr|\ge\frac{|E|}{\pi(2n+1)}\,\min\bigl(|i-j|,\,2n+1-|i-j|\bigr)\qquad(i\ne j).
+\]
+For fixed $i$ the minimum takes each of the values $1,\dots,n$ exactly twice. The interpolation formula
+\[
+P(\theta)=\sum_{i=0}^{2n}P(\theta_i)\prod_{j\ne i}\frac{\sin((\theta-\theta_j)/2)}{\sin((\theta_i-\theta_j)/2)}
+\]
+holds because both sides are in $\cT_n$ and agree at $2n+1$ points. Since $|P(\theta_i)|\le\sup_E|P|$, $n!\ge(n/e)^n$, $(2n+1)/n\le3$ and $2n+1\le3^n$,
+\[
+\|P\|\le(2n+1)\Bigl(\frac{\pi(2n+1)}{|E|}\Bigr)^{2n}\frac1{(n!)^2}\,\sup_E|P|\le(2n+1)\Bigl(\frac{3\pi e}{|E|}\Bigr)^{2n}\sup_E|P|\le\Bigl(\frac{3\sqrt3\,\pi e}{|E|}\Bigr)^{2n}\sup_E|P| ,
+\]
+and $3\sqrt3\,\pi e<45$.
+\end{proof}
+
+\subsection{From the circle to the interval}
+\begin{lemma}\label{lem:transfer}
+For $f\in C[-1,1]$ let $F(\theta)=f(\cos\theta)$.
+\begin{enumerate}
+\item[(i)] We have $E_n(F)=E_n(f)$ for all $n\ge0$, where $F$ is approximated by elements of $\cT_n$ and $f$ by algebraic polynomials of degree at most $n$. The functions $F$ are exactly the even functions in $C(\T)$.
+\item[(ii)] Let $B\subset[-1,1]$ be measurable and $\widetilde B=\{\theta\in\T:\cos\theta\in B\}$. Then $2|B|\le|\widetilde B|\le5|B|^{1/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $p$ is an algebraic polynomial of degree at most $n$, then $p(\cos\theta)$ is in $\cT_n$. Conversely, let $P\in\cT_n$. Since $F$ is even, $\frac12(P(\theta)+P(-\theta))$ approximates $F$ at least as well as $P$, and it is a polynomial of degree at most $n$ in $\cos\theta$. The last assertion is clear.
+
+(ii) Let $u=|\widetilde B|/2=|\widetilde B\cap[0,\pi]|$. Then $|B|=\int_{\widetilde B\cap[0,\pi]}\sin\theta\,d\theta\le u$. Among the subsets of $[0,\pi]$ of measure $u$ the integral of $\sin\theta$ is smallest for $[0,\frac u2]\cup[\pi-\frac u2,\pi]$. So $|B|\ge2(1-\cos\frac u2)=4\sin^2\frac u4\ge2u^2/\pi^2$, because $\sin x\ge2\sqrt2\,x/\pi$ for $0\le x\le\frac\pi4$. Hence $|\widetilde B|=2u\le\sqrt2\,\pi|B|^{1/2}\le5|B|^{1/2}$.
+\end{proof}
+
+\section{Arbitrary sequences: proof of Theorem~\ref{thm:all}(a)}\label{s:upperall}
+
+For an arc $I$ and $R>0$ let $RI$ be the concentric arc of length $R|I|$. If $R|I|\ge2\pi$, then $RI$ is to be read as an interval of $\R$, on which a function on $\T$ is a periodic function.
+
+\subsection{Spreading}
+\begin{lemma}\label{lem:spread}
+Let $n\ge1$, $P\in\cT_n$, $\|P\|\le2$, $\mu>0$, $0<\kappa\le1$ and $R\ge3$. Let $I$ be an arc and let $Z\subset I$ be a measurable set with $|Z|\ge\kappa|I|>0$ and $|P|\le e^{-\mu}$ on $Z$. If
+\begin{equation}\label{eq:short}
+|I|\le\frac\mu n\cdot\frac{\kappa^2}{16e\,R^3\log(4R/\kappa)},
+\end{equation}
+then $|P|\le5e^{-\mu/2}$ on $RI$.
+\end{lemma}
+
+\begin{proof}
+We regard $P$ as a function on $\R$. Let $a=\log(4R/\kappa)>0$ and $m=\lfloor\mu/(2a)\rfloor\ge0$, let $Q$ be the Taylor polynomial of $P$ of degree $m$ at the centre of $I$, and let $r=\sup_{RI}|P-Q|$. By \eqref{eq:bernstein}, the integral form of the remainder and $(m+1)!\ge((m+1)/e)^{m+1}$,
+\[
+r\le\frac{2n^{m+1}}{(m+1)!}\Bigl(\frac{R|I|}2\Bigr)^{m+1}\le2\Bigl(\frac{enR|I|}{2(m+1)}\Bigr)^{m+1} .
+\]
+Since $m+1>\mu/(2a)$, the last bracket is less than $enR|I|a/\mu\le\kappa^2/(16R^2)=e^{-2a}$, by \eqref{eq:short}. So $r\le2e^{-2a(m+1)}\le2e^{-\mu}$, and $|Q|\le3e^{-\mu}$ on $Z$. By \eqref{eq:remez} on $RI$,
+\[
+\sup_{RI}|Q|\le\Bigl(\frac{4R}\kappa\Bigr)^m3e^{-\mu}=3e^{am-\mu}\le3e^{-\mu/2} .
+\]
+Hence $|P|\le3e^{-\mu/2}+2e^{-\mu}\le5e^{-\mu/2}$ on $RI$.
+\end{proof}
+
+\subsection{The second bound}
+Let $f$, $\Lambda$ and $E$ be as in Theorem~\ref{thm:all}(a). Let $n\ge n_0$, let $M=\min(\lambda_n,\Lambda)$, and let $P\in\cT_n$ with $\|f-P\|\le e^{-\lambda_n}$. Then $|P|\le e^{-\Lambda}+e^{-\lambda_n}\le2e^{-M}$ on $E$, and $\|P\|\ge1-e^{-5}>0.99$. By Lemma~\ref{lem:trigremez}, $0.99\le2(45/|E|)^{2n}e^{-M}$. So $M\le2n\log(45/|E|)+0.71\le3n\log(45/|E|)$, because $\log(45/|E|)\ge\log(45/2\pi)>1.9$. This is the second bound in \eqref{eq:main}. In particular, $\min(\lambda_n,\Lambda)<\infty$ for all $n\ge n_0$.
+
+\subsection{Levels and good arcs}\label{ss:levels}
+Let $\kappa=|E|/2\pi\in(0,1]$ and
+\[
+m_n=\min(\lambda_n,\Lambda)\in[5,\infty)\quad(n\ge n_0),\qquad\mu_k=5\cdot4^k\quad(k=0,1,2,\dots).
+\]
+Let $K\in\{0,1,\dots\}\cup\{\infty\}$ be the supremum of all $k$ such that $m_n\ge\mu_k$ for some $n$. In the following $k$ always denotes an integer. For $0\le k\le K$ let
+\[
+N_k=\min\{n\ge n_0:m_n\ge\mu_k\},\qquad q_k=\min\Bigl(\frac{\mu_k}{N_k},1\Bigr),\qquad\nu_k=\mu_k-\log2 .
+\]
+Then $n_0=N_0\le N_1\le\cdots$, and $\nu_k\ge\mu_k/2$, so that $\nu_k/N_k\ge q_k/2$. We choose $P_k\in\cT_{N_k}$ with $\|f-P_k\|\le e^{-\lambda_{N_k}}\le e^{-\mu_k}$. Then $\|P_k\|\le2$.
+
+A closed arc $S$ (the case $S=\T$ is allowed) is called \emph{$k$-good} if $|f|\le9e^{-\mu_k/2}$ on $S$. Since $9e^{-5/2}<1=\|f\|$, the circle $\T$ is not $k$-good. Let $G_k$ be the largest length of a $k$-good arc, and $G_k=0$ if there is none. The maximum is attained by compactness, and $G_k<2\pi$ by the continuity of $f$. We note three facts.
+\begin{enumerate}
+\item[($\alpha$)] $|P_k|\le e^{-\nu_k}$ on $E$, because $|f|\le e^{-\Lambda}\le e^{-\mu_k}$ there and $2e^{-\mu_k}=e^{-\nu_k}$.
+\item[($\beta$)] If $k<K$, then $|P_k|\le e^{-\nu_k}$ on every $(k+1)$-good arc, because $9e^{-\mu_{k+1}/2}=9e^{-2\mu_k}\le e^{-\mu_k}$.
+\item[($\gamma$)] If $|P_k|\le5e^{-\nu_k/2}$ on an arc, then this arc is $k$-good, because $|f|\le5\sqrt2\,e^{-\mu_k/2}+e^{-\mu_k}\le9e^{-\mu_k/2}$ on it.
+\end{enumerate}
+
+\begin{lemma}\label{lem:growth}
+Let $c_1=\frac1{6000}$ and $c_2=\kappa^2/(800\log(12/\kappa))$.
+\begin{enumerate}
+\item[(i)] $G_k\ge c_2q_k$ for all $k\le K$.
+\item[(ii)] If $k<K$ and $G_{k+1}\le c_1q_k$, then $G_k\ge(q_k/74)^{1/4}\,G_{k+1}^{3/4}\ge3G_{k+1}$.
+\item[(iii)] If $k<K$ and $G_{k+1}>c_1q_k$, then $G_k\ge G_{k+1}+2c_1q_k$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:spread} with $n=N_k$, $P=P_k$ and $\mu=\nu_k$. By ($\gamma$) its conclusion says that $RI$ is $k$-good. As $\T$ is not $k$-good, it follows that $R|I|<2\pi$.
+
+(i) Let $l=\kappa^2q_k/(2400\log(12/\kappa))$. The mean value of $|E\cap I|$ over all arcs $I$ of length $l$ is $\kappa l$, so there is an arc $I$ with $|I|=l$ and $|E\cap I|\ge\kappa l$. We take $Z=E\cap I$ and $R=3$. By ($\alpha$), $|P_k|\le e^{-\nu_k}$ on $Z$. As $16e\cdot27\le1175$ and $\nu_k/N_k\ge q_k/2$, \eqref{eq:short} holds. So $3I$ is $k$-good, and $3l=c_2q_k$.
+
+(ii) Let $S$ be a $(k+1)$-good arc of length $G_{k+1}$; this number is positive by (i). By ($\beta$) we may take $Z=I=S$ and $\kappa=1$ in Lemma~\ref{lem:spread}. Let $R=(q_k/(74\,G_{k+1}))^{1/4}$. Then $R\ge3$, because $6000\ge74\cdot81$. Since $\log(4R)\le0.83R$ for $R\ge3$,
+\[
+16e\,R^3\log(4R)\,|S|\le36.2\,R^4G_{k+1}=\frac{36.2}{74}\,q_k\le\frac{q_k}2\le\frac{\nu_k}{N_k} .
+\]
+So \eqref{eq:short} holds and $RS$ is $k$-good. Its length is $RG_{k+1}=(q_k/74)^{1/4}G_{k+1}^{3/4}$.
+
+(iii) Let $S$ be as in (ii). For every arc $I\subset S$ of length $c_1q_k$ we may take $Z=I$, $\kappa=1$ and $R=3$, because $16e\cdot27\log12\le2920$ and $c_1q_k\le\frac{q_k}{2\cdot2920}$. So $3I$ is $k$-good. The union of these arcs $3I$ is the $c_1q_k$-neighbourhood of $S$. It is a $k$-good arc, it is not $\T$, and so its length is $G_{k+1}+2c_1q_k$.
+\end{proof}
+
+In particular, $G_k\ge G_{k+1}$ for $k<K$.
+
+\subsection{Counting}
+\begin{lemma}\label{lem:count}
+$\displaystyle\sum_{k\le K}q_k\le19000+7\log\log\frac{12}\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $K'\le K$ be finite. We bound the sum over $k\le K'$. The term with $k=K'$ is at most $1$. We say that $k<K'$ is of type (a) if $G_{k+1}\le c_1q_k$, and of type (b) otherwise.
+
+\emph{Type (b).} By Lemma~\ref{lem:growth}, $\sum2c_1q_k\le\sum(G_k-G_{k+1})\le2\pi$, where the sums are over the $k$ of type (b). So these terms contribute at most $6000\pi$.
+
+\emph{Type (a).} For $i=0,1,2,\dots$ let $A_i=\{k\le K':2^{-i-1}<q_k\le2^{-i}\}$. Fix $i$ with $A_i\ne\emptyset$ and let $k_1=\max A_i$. If $k<k_1$, then $G_{k+1}\ge G_{k_1}\ge c_2q_{k_1}>c_22^{-i-1}$ by Lemma~\ref{lem:growth}. For $G>0$ let
+\[
+D(G)=\log\frac{2^{-i-1}}{74\,G} .
+\]
+Let $k\in A_i$ be of type (a), $k<k_1$. Then $G_k\ge(2^{-i-1}/74)^{1/4}G_{k+1}^{3/4}$ by Lemma~\ref{lem:growth}(ii), and therefore
+\[
+D(G_k)\le\tfrac34D(G_{k+1}),\qquad D(G_{k+1})\ge\log\frac{2^{-i-1}}{74\,c_12^{-i}}=\log\frac{6000}{148}>3.7 .
+\]
+Let $k^{(1)}>k^{(2)}>\dots>k^{(s)}$ be all such $k$, and suppose that $s\ge1$. As $k^{(j+1)}+1\le k^{(j)}$ and $G_k$ does not decrease when $k$ decreases, $D(G_{k^{(j+1)}+1})\le D(G_{k^{(j)}})\le\frac34D(G_{k^{(j)}+1})$. Levels that do not belong to $A_i$ or are of type (b) may lie in between; they do no harm. So
+\[
+3.7<D(G_{k^{(s)}+1})\le\Bigl(\frac34\Bigr)^{s-1}D(G_{k^{(1)}+1})\le\Bigl(\frac34\Bigr)^{s-1}\log\frac1{74\,c_2}\le\Bigl(\frac34\Bigr)^{s-1}3\log\frac{12}\kappa ,
+\]
+because $1/(74c_2)=\frac{800}{74}\,\kappa^{-2}\log(12/\kappa)\le(12/\kappa)^3$. Hence $s\le1+3.5\log\log(12/\kappa)$. This also holds for $s=0$. So the $k$ of type (a) in $A_i$, including possibly $k_1$, contribute at most $2^{-i}(2+3.5\log\log(12/\kappa))$. Summing over $i$ we get at most $4+7\log\log(12/\kappa)$. Altogether, the sum over $k\le K'$ is at most $1+6000\pi+4+7\log\log(12/\kappa)$. This does not depend on $K'$.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+$\displaystyle S(\Lambda)\le3+15\sum_{k\le K}q_k$.
+\end{lemma}
+
+\begin{proof}
+For $n\ge n_0$ let $k(n)$ be the largest $k$ with $\mu_k\le m_n$. Then $k(n)\le K$, $N_{k(n)}\le n$ and $m_n<4\mu_{k(n)}$. We use that $\sum_{n\ge T}n^{-2}\le2/T$ for $T\ge1$.
+
+\emph{The $n$ with $n\ge4\mu_{k(n)}$.} The term of $S(\Lambda)$ is at most $4\mu_{k(n)}/n^2$. So the $n$ with a given $k=k(n)$ contribute at most $8\mu_k/\max(N_k,4\mu_k)\le8q_k$.
+
+\emph{The $n$ with $5\le n<4\mu_{k(n)}$.} The term is at most $1/n$. Let $j$ be the integer with $\mu_j\le n<4\mu_j$. Then $j\le k(n)$, so $N_j\le N_{k(n)}\le n<4\mu_j$ and $q_j>\frac14$. The $n$ with a given $j$ contribute at most $\sum_{\mu_j\le n<4\mu_j}1/n\le\frac15+\log4<1.6<6.4\,q_j$.
+
+\emph{The $n\le4$.} These terms are at most $1/n$, and their sum is less than $3$.
+\end{proof}
+
+By Lemmas~\ref{lem:count} and~\ref{lem:compare}, $S(\Lambda)\le3+15\bigl(19000+7\log\log(24\pi/|E|)\bigr)$. This is the first bound in \eqref{eq:main}, and the proof of Theorem~\ref{thm:all}(a) is complete.\qed
+
+\begin{remark}\label{rem:double}
+We show that \eqref{eq:main} implies \eqref{eq:double}. Let $|L_\Lambda(f)|>0$ and apply \eqref{eq:main} to $E=L_\Lambda(f)$. If $S(\Lambda)\ge2C$, then $\log\log(C/|E|)\ge S(\Lambda)/C-1\ge S(\Lambda)/(2C)$, that is, $|E|\le C\exp(-e^{S(\Lambda)/(2C)})$. If $S(\Lambda)<2C$, then $|E|\le2\pi\le2\pi e^e\exp(-e^{S(\Lambda)/(2C)})$. The converse is obtained by taking logarithms twice.
+\end{remark}
+
+\section{Constructions, and proof of Beurling's theorem}\label{s:examples}
+
+\subsection{Proof of Theorem~\ref{thm:all}(b)}
+Let $m_n=\min(\lambda_n,\Lambda)\ge5$ and $S(\Lambda)\le\frac1{10}$.
+
+\emph{Preliminary remarks.} We have $\sum_{n\ge k}n^{-2}\ge1/k$. If $n_0\le5$, then $S(\Lambda)\ge\sum_{n\ge5}5n^{-2}\ge1$, which is false. So $n_0>5$ and $S(\Lambda)\ge5/n_0$, that is, $n_0\ge50$. Moreover, $m_n<n$ for all $n\ge n_0$: if $m_n\ge n$, then $S(\Lambda)\ge\sum_{k=n}^{2n}n/k^2\ge n(n+1)/(4n^2)>\frac14$. So all $m_n$ are finite, and $S(\Lambda)=\sum_{n\ge n_0}m_n/n^2$.
+
+\emph{The lengths.} For $n\ge n_0$ let $M(n)=\lceil2m_n+3\log n\rceil$, and let $M(n_0-1)=0$. The function $M$ is nondecreasing and unbounded. For $j=1,2,\dots$ let $\xi_j=\min\{n\ge n_0:M(n)\ge j\}$ and $a_j=e/\xi_j$. For $k\ge n_0$ we have $a_jk\ge e$ if and only if $\xi_j\le k$, that is, if and only if $j\le M(k)$. So exactly $M(k)$ of the numbers $a_j$ satisfy $a_jk\ge e$. As $\sum M(n)/n^2<\infty$ and $M$ is nondecreasing, $M(n)/n\to0$, and partial summation gives
+\begin{align*}
+\sigma:=\sum_{j\ge1}a_j&=e\sum_{n\ge n_0}\frac{M(n)-M(n-1)}n=e\sum_{n\ge n_0}\frac{M(n)}{n(n+1)}\\
+&\le e\Bigl(2S(\Lambda)+\sum_{n\ge n_0}\frac{3\log n+1}{n^2}\Bigr)\le e\Bigl(\frac15+\frac{3\log(n_0-1)+4}{n_0-1}\Bigr)<1.42<\frac\pi2 .
+\end{align*}
+Here we used $\int_y^\infty(3\log x+1)x^{-2}dx=(3\log y+4)/y$; this decreases in $y\ge1$, and $n_0-1\ge49$.
+
+\emph{The convolution.} Let $X_1,X_2,\dots$ be independent random variables, $X_j$ uniformly distributed on $[-a_j,a_j]$. The distribution $g$ of $\sum_jX_j$ is a symmetric probability measure supported in $[-\sigma,\sigma]\subset(-\frac\pi2,\frac\pi2)$. We regard it as a measure on $\T$. Its Fourier coefficients are
+\[
+\widehat g(k)=\frac1{2\pi}\int e^{-ikx}\,dg(x)=\frac1{2\pi}\prod_{j\ge1}\frac{\sin(a_jk)}{a_jk}\qquad(k\ne0).
+\]
+Each factor is at most $1$ in absolute value, and it is at most $1/e$ if $a_j|k|\ge e$. So for $|k|\ge n_0$
+\[
+|\widehat g(k)|\le\frac1{2\pi}\,e^{-M(|k|)}\le\frac1{2\pi}\,e^{-2m_{|k|}}\,|k|^{-3} .
+\]
+Hence $g$ has a continuous density, which we also denote by $g$, and for every $n\ge n_0-1$
+\begin{equation}\label{eq:tail}
+\sum_{|k|>n}|\widehat g(k)|\le\frac1\pi\,e^{-2m_{n+1}}\sum_{k>n}k^{-3}\le\frac{e^{-2m_{n+1}}}{2\pi n^2} .
+\end{equation}
+The function $g$ is real and even, $g=0$ for $\frac\pi2\le|x|\le\pi$, and $\|g\|\ge\frac1\pi$, because $\int g=1$ and $g$ lives on an interval of length less than $\pi$.
+
+\emph{First case: $\lambda_n\le\Lambda$ for all $n\ge n_0$.} Then $m_n=\lambda_n$. Let $f=g/\|g\|$. By \eqref{eq:tail}, $E_n(f)\le\pi e^{-2\lambda_n}/(2\pi n^2)\le e^{-\lambda_n}$ for $n\ge n_0$, and $f=0$ for $\frac\pi2\le|x|\le\pi$.
+
+\emph{Second case.} Otherwise let $N=\min\{n\ge n_0:\lambda_n>\Lambda\}$. Then $\Lambda<\infty$, $m_n=\lambda_n$ for $n_0\le n<N$, and $m_n=\Lambda$ for $n\ge N$. Let $g_1\in\cT_{N-1}$ be the Fourier partial sum of $g$ of degree $N-1$. By \eqref{eq:tail} with $n=N-1$ we have $\|g-g_1\|\le\eta:=e^{-2\Lambda}/(2\pi(N-1)^2)$. So $\|g_1\|\ge\frac1\pi-\eta\ge\frac14$, and $|g_1|\le\eta$ for $\frac\pi2\le|x|\le\pi$. Let $f=g_1/\|g_1\|$. For $n\ge N$ we have $E_n(f)=0$. For $n_0\le n<N$, \eqref{eq:tail} gives $E_n(f)\le4e^{-2\lambda_n}/(2\pi n^2)\le e^{-\lambda_n}$. For $\frac\pi2\le|x|\le\pi$ we have $|f|\le4\eta\le e^{-\Lambda}$. In both cases $f$ is real and even.\qed
+
+\subsection{Proof of Theorem~\ref{thm:all}(c)}
+Let $0<\delta\le\frac1{13}$, let $v(x)=\cos^2(x/2)=\frac12(1+\cos x)\in\cT_1$, and
+\[
+f=\frac{\max(v-\delta^2/4,\,0)}{1-\delta^2/4} .
+\]
+Then $\|f\|=f(0)=1$. For $|x-\pi|\le\delta$ we have $v(x)=\sin^2\frac{x-\pi}2\le\delta^2/4$, so $f=0$ on a set of measure $2\delta$. As $0\le v-\max(v-\delta^2/4,0)\le\delta^2/4$, $E_n(f)\le(\delta^2/4)/(1-\delta^2/4)\le\delta^2$ for all $n\ge1$. So $f$ is admissible for $n_0=1$ and the constant sequence $\lambda_n=2\log\frac1\delta\ge5$, and
+\[
+S(\infty)\ge\sum_{1\le n\le2\log(1/\delta)}\frac1n\ge\log\Bigl(2\log\frac1\delta\Bigr)\ge\log\log\frac1\delta .
+\]
+This proves (c).\qed
+
+\subsection{Proof of Corollary~\ref{cor:beurling}}
+Let $\ell_n=\log(1/e_n)\in[0,\infty]$, a nondecreasing sequence.
+
+\emph{Suppose that $\sum\ell_n/n^2=\infty$} and that some $f\in\cF_{\{e_n\}}$ vanishes on $B\subset[-1,1]$ with $|B|>0$. Let $F(\theta)=f(\cos\theta)/\|f\|_{[-1,1]}$ and $\omega=\log(1/\|f\|_{[-1,1]})\in\R$. By Lemma~\ref{lem:transfer}, $E_n(F)\le e^{-(\ell_n-\omega)}$, and $F=0$ on $\widetilde B$, where $|\widetilde B|\ge2|B|>0$. As $\ell_n\to\infty$, there is $n_0$ with $\ell_n\ge\max(2\omega,10)$ for $n\ge n_0$. Let $\lambda_n=\ell_n-\omega$ for $n\ge n_0$. Then $\lambda_n\ge\ell_n/2\ge5$. The function $F$ is admissible, and Theorem~\ref{thm:all}(a) with $\Lambda=\infty$ gives
+\begin{equation}\label{eq:finite}
+\sum_{n\ge n_0}\frac{\min(\lambda_n,n)}{n^2}<\infty .
+\end{equation}
+If $\lambda_n\le n$ for all large $n$, then this contradicts $\sum\ell_n/n^2=\infty$, because $\lambda_n\ge\ell_n/2$. Otherwise $\lambda_n>n$ for infinitely many $n$, and for each of them $\sum_{k=n}^{2n}\min(\lambda_k,k)/k^2\ge\sum_{k=n}^{2n}n/k^2>\frac14$. This also contradicts \eqref{eq:finite}.
+
+\emph{Suppose that $\sum\ell_n/n^2<\infty$.} Then all $\ell_n$ are finite. Let $\lambda_n=\max(\ell_n,5)$ and choose $n_0$ with $\sum_{n\ge n_0}\lambda_n/n^2\le\frac1{10}$. Let $f$ be the function of Theorem~\ref{thm:all}(b) with $\Lambda=\infty$. It is even and vanishes for $\frac\pi2\le|x|\le\pi$. By Lemma~\ref{lem:transfer} the function $g(t)=e_{n_0}f(\arccos t)$ on $[-1,1]$ satisfies $E_n(g)=e_{n_0}E_n(f)$. So $E_n(g)\le e_{n_0}\le e_n$ for $1\le n\le n_0$, and $E_n(g)\le e_{n_0}e^{-\lambda_n}\le e_n$ for $n\ge n_0$. Hence $g\in\cF_{\{e_n\}}$, and $g=0$ on $[-1,0]$.\qed
+
+\section{Two level sets: proof of Theorem~\ref{thm:two}}\label{s:two}
+
+We use two facts.
+
+(1) \emph{If $P\in\cT_N$, then $|P(x+it)|\le e^{N|t|}\|P\|$ for $x,t\in\R$.} Put $w=e^{iz}$. Then $w^NP(z)$ is an algebraic polynomial in $w$ that is bounded by $\|P\|$ for $|w|=1$, hence for $|w|\le1$. This gives the claim for $t\ge0$. For $t<0$ we consider $P(-z)$.
+
+(2) \emph{Let $K\subset\R$ be compact with $|K|=a>0$. There is a probability measure $\nu$ on $K$ whose potential
+\[
+U(z)=\int\log\frac1{|z-w|}\,d\nu(w)
+\]
+satisfies $U\le\log(4/a)$ in $\C$; it is harmonic in $\C\setminus K$.} Indeed, the logarithmic capacity of $K$ is at least $a/4$ \cite[Theorem~5.3.2(c)]{Ran}, and by Frostman's theorem \cite[Theorem~3.3.4]{Ran} the potential of the equilibrium measure is at most $\log(1/\operatorname{cap}K)$ everywhere.
+
+\begin{lemma}\label{lem:disc}
+Let $N\ge1$, $P\in\cT_N$, $\|P\|\le e^{0.01}$, $s\ge5$, $\Lambda\ge s+2$, $0<\eps\le1$, $0<h\le1$ and $Nh\le\eps s/4$. Let $y\in\R$ with $|P(y)|=e^{-s-1}$, let $0<b\le h/4$, and let $K\subset[y-b,y+b]$ be a compact set with $|K|=a>0$ and $|P|\le2e^{-\Lambda}$ on $K$. Then
+\[
+a\le2h\Bigl(\frac{2b}h\Bigr)^p,\qquad p=\frac{\Lambda-1}{(1+\eps)(s+2)} .
+\]
+\end{lemma}
+
+\begin{proof}
+Since $a\le2b\le h/2$, we have $\log(2h/a)>0$. Let $U$ be as in (2), let $D=\{z:|z-y|<h\}$, and put
+\[
+\tau=\frac{\Lambda-\log2+Nh}{\log(2h/a)}>0,\qquad v=\log|P|+\tau\Bigl(U-\log\frac2h\Bigr).
+\]
+The function $v$ is subharmonic in $D\setminus K$ and bounded from above there. We estimate its boundary values. On $\partial D$ we have $|z-w|\ge h-b\ge h/2$ for $w\in K$, so $U\le\log(2/h)$, and $v\le0.01+Nh$ by (1). If $z\notin K$ tends to a point $\zeta\in K$, then
+\[
+\limsup v(z)\le\log|P(\zeta)|+\tau\Bigl(\log\frac4a-\log\frac2h\Bigr)\le\log2-\Lambda+\tau\log\frac{2h}a=Nh .
+\]
+By the maximum principle, $v\le0.01+Nh$ in $D\setminus K$.
+
+The point $y$ is not in $K$, because $2e^{-\Lambda}\le2e^{-s-2}<e^{-s-1}$. As $|y-w|\le b$ for $w\in K$, we have $U(y)\ge\log(1/b)$. So $-s-1+\tau\log\frac h{2b}\le v(y)\le0.01+Nh$, that is,
+\[
+\log\frac{2h}a\ge\frac{\Lambda-\log2+Nh}{s+1.01+Nh}\,\log\frac h{2b} .
+\]
+Since $\Lambda-\log2\ge s+1.3$, the function $x\mapsto(\Lambda-\log2+x)/(s+1.01+x)$ is nonincreasing for $x\ge0$. At $x=\eps s/4\ge Nh$ it is at least $(\Lambda-1)/((1+\eps)(s+2))=p$. As $\log(h/2b)\ge\log2>0$, we get $\log(2h/a)\ge p\log(h/2b)$. This is the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+Let $P\in\cT_N$ with $\|f-P\|\le e^{-\Lambda}$. Then $1-e^{-5}\le\|P\|\le1+e^{-5}\le e^{0.01}$. By the choice of $h$, $Nh\le\eps s/4$ and $h\le1$. We write $L_s=L_s(f)$ and $L_\Lambda=L_\Lambda(f)$.
+
+\emph{The case $p\le1$ of} (a). Let $x=2|L_s|/h\le\frac12$. Then $|L_\Lambda|\le|L_s|=\frac h2x\le2hx^p$. From now on $p>1$. Then $\Lambda-1>s+2$, that is, $\Lambda>s+3$.
+
+\emph{The arcs.} Let $F=\{x\in\T:|P(x)|\le e^{-s-1}\}$. Then $L_\Lambda\subset F\subset L_s$. Indeed, $|P|\le2e^{-\Lambda}<e^{-s-1}$ on $L_\Lambda$, and $|f|\le e^{-s-1}+e^{-s-3}<e^{-s}$ on $F$. The set $F$ is closed, and $F\ne\T$ because $\|P\|>e^{-s-1}$. The trigonometric polynomial $|P|^2-e^{-2s-2}$ does not vanish identically, so it has finitely many zeros. Hence $F$ has finitely many components. Each of them is a point or a closed arc $H\ne\T$, and $|P|=e^{-s-1}$ at the end points of $H$.
+
+(a) Let $H$ be a component with $|L_\Lambda\cap H|>0$. Then $|H|\le|F|\le|L_s|\le h/4$. We lift $H$ to an interval of $\R$ and apply Lemma~\ref{lem:disc} with $K=L_\Lambda\cap H$, $b=|H|$ and an end point $y$ of $H$. This gives $|L_\Lambda\cap H|\le2h(2|H|/h)^p$. We sum over $H$. Since $p\ge1$, $\sum|H|^p\le(\sum|H|)^p\le|L_s|^p$, and (a) follows.
+
+(b) Let $\eps=1$ and $p\ge2$. First suppose that $|H|\le h/16$ for all components $H$. As above, Lemma~\ref{lem:disc} gives $|L_\Lambda\cap H|\le2h(2|H|/h)^p\le8|H|^2/h\le|H|/2$. Summing over $H$ we get $|L_s|\ge|F|\ge2|L_\Lambda|$. Now suppose that $|H|>h/16$ for some $H$. Let $y$ be an end point of $H$ and let $J\subset H$ be the arc of length $h/16$ that has $y$ as an end point. By Lemma~\ref{lem:disc} with $K=L_\Lambda\cap J$ and $b=h/16$, $|L_\Lambda\cap J|\le2h\cdot8^{-p}\le h/32$. This is trivial if $|L_\Lambda\cap J|=0$. So $|F\setminus L_\Lambda|\ge|J|-h/32=h/32$ and $|L_s|\ge|F|\ge|L_\Lambda|+h/32$.
+\end{proof}
+
+\section{Regular sequences: proof of Theorem~\ref{thm:upper}}\label{s:upper}
+
+\subsection{Counting levels}
+For $k\ge0$ let
+\[
+s_k=5\cdot16^k,\qquad h_k=\min\Bigl(1,\frac{s_k}{4N(s_{k+1})}\Bigr),
+\]
+and $h_k=0$ if $N(s_{k+1})=\infty$. If $N(s_{k+1})<\infty$, then $h_k$ is the number $h$ of Theorem~\ref{thm:two} for $s=s_k$, $\Lambda=s_{k+1}$, $N=N(s_{k+1})$ and $\eps=1$. For every admissible $f$ we have $E_N(f)\le e^{-\Lambda}$ in this situation. The number $p$ of Theorem~\ref{thm:two} is $(16s_k-1)/(2(s_k+2))\ge\frac{79}{14}>5$.
+
+\begin{lemma}\label{lem:levels}
+There is an absolute constant $C_0\ge1$ such that $S(\Lambda)\le C_0+C_0\sum_{k\ge0,\,s_{k+1}\le\Lambda}h_k$ for all $n_0$, $\lambda$ and $\Lambda\in[5,\infty]$.
+\end{lemma}
+
+\begin{proof}
+Let $\varrho_n=\min(\lambda_n,n)$ and $N'(s)=\min\{n\ge n_0:\varrho_n\ge s\}$. Then $\varrho$ is nondecreasing and $N'(s)\ge\max(N(s),s)$. The terms of $S(\Lambda)$ with $\varrho_n<5$ add up to at most $5\sum n^{-2}<10$. Every other $n$ satisfies $N'(s_k)\le n<N'(s_{k+1})$ for exactly one $k\ge0$, because $5\le\varrho_n\le n<\infty$. For such $n$ we have $\min(\varrho_n,\Lambda)\le\min(s_{k+1},\Lambda)$. Consider the $k$ with $s_k\le\Lambda$ and $N'(s_k)<\infty$. If $k$ is the largest index with $s_k\le\Lambda$, then we replace the block of $k$ by all $n\ge N'(s_k)$, and still $\min(\varrho_n,\Lambda)\le\Lambda<s_{k+1}$. So the block of $k$ contributes at most
+\[
+s_{k+1}\sum_{n\ge N'(s_k)}\frac1{n^2}\le\frac{2s_{k+1}}{N'(s_k)}=\frac{32s_k}{N'(s_k)}\le32\min\Bigl(1,\frac{s_k}{N(s_k)}\Bigr).
+\]
+For $k=0$ this is at most $32$. For $k\ge1$ we have $s_k/N(s_k)=64\,s_{k-1}/(4N(s_k))$, so the bound is at most $32\cdot64\,h_{k-1}$, and $s_{(k-1)+1}=s_k\le\Lambda$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:upper}}
+By \Ro, $N(16s)\le A_1N(s)$ for $s\ge5$ with $A_1=A^4\ge16$. Let
+\[
+\Delta=\log(4A_1),\qquad c_1=\frac1{8eA_1^2}<\frac1{32},\qquad C(A)=C_0+\frac{8\pi C_0}{c_1} .
+\]
+Let $S(\Lambda_0)\ge C(A)$ and let $f$ be admissible. We write $L_s$ for $L_s(f)$.
+
+\emph{Step 1. There is $k\ge0$ with $s_{k+1}\le\Lambda_0$ and $|L_{s_{k+1}}|\le c_1h_k$.} Otherwise Theorem~\ref{thm:two}(b) gives $|L_{s_k}|-|L_{s_{k+1}}|\ge\min(|L_{s_{k+1}}|,h_k/32)\ge c_1h_k$ for all $k$ with $s_{k+1}\le\Lambda_0$. We sum over these $k$ and use Lemma~\ref{lem:levels}:
+\[
+2\pi\ge c_1\sum_{s_{k+1}\le\Lambda_0}h_k\ge c_1\,\frac{S(\Lambda_0)-C_0}{C_0}\ge8\pi .
+\]
+This is a contradiction.
+
+\emph{Step 2. Recursion.} We fix this $k$. For $j\ge0$ let
+\[
+t_j=16^js_{k+1},\qquad\eps_j=2^{-j},\qquad g_j=\min\Bigl(1,\frac{\eps_jt_j}{4N(t_{j+1})}\Bigr),\qquad\theta_j=\frac{2|L_{t_j}|}{g_j} .
+\]
+Then $t_0=16s_k\le\Lambda_0$. Since $N(t_1)\le A_1N(s_{k+1})$, we have $g_0\ge h_k/A_1$ and
+\[
+\theta_0\le2A_1c_1=\frac1{4eA_1}=e^{-\Delta-1} .
+\]
+Since $N(t_{j+2})\le A_1N(t_{j+1})$ and $\eps_{j+1}t_{j+1}=8\eps_jt_j$, we have $g_{j+1}\ge g_j/A_1$.
+
+Suppose that $\theta_j\le\frac12$, that is, $|L_{t_j}|\le g_j/4$. Theorem~\ref{thm:two}(a) with $s=t_j$, $\Lambda=t_{j+1}$, $N=N(t_{j+1})$ and $\eps=\eps_j$ gives
+\[
+|L_{t_{j+1}}|\le2g_j\theta_j^{p_j},\quad p_j=\frac{t_{j+1}-1}{(1+\eps_j)(t_j+2)},\qquad\text{hence}\qquad\theta_{j+1}\le\frac{4g_j}{g_{j+1}}\,\theta_j^{p_j}\le4A_1\theta_j^{p_j} .
+\]
+With $x_j=\log(1/\theta_j)\in(0,\infty]$ this reads
+\begin{equation}\label{eq:rec}
+x_{j+1}\ge p_jx_j-\Delta .
+\end{equation}
+Here $p_j\ge\frac{79}{14}>5$, because $t_j\ge5$ and $\eps_j\le1$. Let $Q_j=\prod_{i<j}p_i\ge5^j$. If \eqref{eq:rec} holds for all indices smaller than $j$, then division by $Q_{i+1}$ and summation over $i<j$ give
+\[
+\frac{x_j}{Q_j}\ge x_0-\Delta\sum_{i\ge1}5^{-i}\ge\Delta+1-\frac\Delta4\ge1 ,
+\]
+so $x_j\ge Q_j\ge1>\log2$ and $\theta_j<\frac12$. By induction, \eqref{eq:rec} and $x_j\ge Q_j$ hold for all $j$. Moreover,
+\[
+\frac{p_i}{16}=\frac{1-1/t_{i+1}}{(1+2^{-i})(1+2/t_i)},\qquad t_i\ge16^i .
+\]
+The product of these numbers over all $i\ge0$ is at least an absolute constant $c_0>0$. So $x_j\ge c_016^j$ and
+\[
+|L_{t_j}|=\tfrac12\theta_jg_j\le\exp(-c_016^j)\qquad(j\ge0).
+\]
+
+\emph{Step 3. Conclusion.} Let $\Lambda\ge\Lambda_0$ and let $j\ge0$ be such that $t_j\le\Lambda<t_{j+1}$. Then $\Lambda<16^{j+1}t_0\le16\cdot16^j\Lambda_0$, and $|L_\Lambda|\le|L_{t_j}|\le\exp(-c_0\Lambda/(16\Lambda_0))$. This proves \eqref{eq:upper} with $c=c_0/16$.
+
+\emph{Step 4. The bound \eqref{eq:remezform}.} Let $\omega=\sup_E|f|$. If $\omega=0$, then $E\subset L_\Lambda$ for all $\Lambda$, and $|E|=0$ by \eqref{eq:upper}, which is excluded. Let $\Lambda=\log(1/\omega)\ge0$ and $C'=\max(2\pi e,1/c)$. If $\Lambda\ge\Lambda_0$, then $|E|\le|L_\Lambda|\le\exp(-c\Lambda/\Lambda_0)$, so $\Lambda\le c^{-1}\Lambda_0\log(1/|E|)$. If $\Lambda<\Lambda_0$, then $\Lambda\le\Lambda_0\log(C'/|E|)$, because $C'/|E|\ge e$. In both cases $\Lambda\le C'\Lambda_0\log(C'/|E|)$, and this is \eqref{eq:remezform}.\qed
+
+\section{Two very different degrees}\label{s:degrees}
+
+\begin{proof}[Proof of Theorem~\ref{thm:degrees}]
+Let $c=64^{-2}$. Then $m^{1/2}\le\beta/64$. We use Theorem~\ref{thm:two}(a) with $\Lambda=\ell'$, $N=n'$, $\eps=1$ and
+\[
+s=\max(\ell,\,8n'm^{1/2}) .
+\]
+We have $8n'm^{1/2}\le\beta n'/8\le\ell'/8$ and $\ell\le\ell'/8$. So $5\le s\le\Lambda/8\le n'/4$. Hence $h=\min(1,s/(4n'))=s/(4n')\le\frac1{16}$, and $h\ge2m^{1/2}$. Moreover, $|L_s(f)|\le|L_\ell(f)|=m\le\frac14m^{1/2}<\frac h4$ and $2|L_s(f)|/h\le m^{1/2}$. Theorem~\ref{thm:two}(a) gives
+\[
+m'\le2h\,(m^{1/2})^p\le m^{p/2},\qquad p=\frac{\Lambda-1}{2(s+2)}\ge\frac\Lambda{3s} .
+\]
+The last inequality holds because $\Lambda\ge40$ and $s\ge5$, so that $\Lambda-1\ge\frac{39}{40}\Lambda$ and $s+2\le\frac75s$. Finally
+\[
+\frac\Lambda s=\min\Bigl(\frac{\ell'}\ell,\frac{\ell'}{8n'm^{1/2}}\Bigr)\ge\min\Bigl(\frac{\beta n'}{2n},\frac\beta{8m^{1/2}}\Bigr)\ge\frac\beta8\min\Bigl(\frac{n'}n,m^{-1/2}\Bigr).
+\]
+So $\log(1/m')\ge\frac p2\log(1/m)\ge\frac\beta{48}\min(n'/n,m^{-1/2})\log(1/m)$, and $\frac1{48}\ge c$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:thmA}]
+We may assume that $\beta\le1$. Let $\rho=\|f\|_{[-1,1]}$, $F(\theta)=f(\cos\theta)/\rho$ and $\ell_j=\log(\rho/E^*_{n_j}(f))$. By Lemma~\ref{lem:transfer}(i), $E_{n_j}(F)=E_{n_j}(f)/\rho\le e^{-\ell_j}$. By \eqref{eq:lac},
+\[
+\ell_j-\log\rho=\min\Bigl(\log\frac1{E_{n_j}(f)},\,n_j\Bigr)\in[\beta n_j,n_j].
+\]
+So $\ell_j\in[\frac\beta2n_j,2n_j]$, $\ell_j\ge5$ and $\ell_{j+1}\ge8\ell_j$ for large $j$. Let
+\[
+B_j=\{x\in[-1,1]:|f(x)|\le E^*_{n_j}(f)\},\qquad m_j=|B_j|=m_f(E^*_{n_j}(f)),\qquad\widetilde m_j=|\widetilde B_j| .
+\]
+Then $\widetilde B_j=L_{\ell_j}(F)$.
+
+\emph{We have $\widetilde m_j\to0$.} The sequence $\ell_j$ is nondecreasing and tends to $\infty$. So the sets $L_{\ell_j}(F)$ decrease to $\{F=0\}$, and it suffices to show that this set has measure zero. Let $j_0$ be large, $n_0=n_{j_0}$, and $\lambda_n=\ell_j$ for $n_j\le n<n_{j+1}$, $j\ge j_0$. Then $F$ is admissible. For large $j$ the indices $n$ with $n_j\le n\le2n_j$ contribute at least $\frac\beta2n_j\sum_{n=n_j}^{2n_j}n^{-2}\ge\beta/8$ to $S(\infty)$. So $S(\infty)=\infty$, and Theorem~\ref{thm:all}(a) with $\Lambda=\infty$ shows that $|\{F=0\}|=0$.
+
+\emph{Conclusion.} We have $\widetilde m_j\ge2m_j>0$. For large $j$ we apply Theorem~\ref{thm:degrees} to $F$ with $\beta/2$ in place of $\beta$ and with $n=n_j$, $n'=n_{j+1}$, $\ell=\ell_j$, $\ell'=\ell_{j+1}$. This gives
+\[
+\frac{\log(1/\widetilde m_{j+1})}{\log(1/\widetilde m_j)}\ge\frac{c\beta}2\min\Bigl(\frac{n_{j+1}}{n_j},\widetilde m_j^{\,-1/2}\Bigr)\longrightarrow\infty .
+\]
+By Lemma~\ref{lem:transfer}(ii), $\log(1/m_{j+1})\ge\log(1/\widetilde m_{j+1})$ and $\log(1/m_j)\le2\log(5/\widetilde m_j)$. So the same holds with $m_j$ in place of $\widetilde m_j$, and this is \eqref{eq:thmA}.
+\end{proof}
+
+\section{The lower bound: proof of Theorem~\ref{thm:lower}}\label{s:lower}
+
+Let $B=A+1\ge3$ and $c(A)=1/(100B)$. Let $\lambda$ satisfy \Rp\ and let $S(\Lambda_1)\le c(A)$, $5\le\Lambda_1<\infty$.
+
+\emph{Step 1. The first factor.} Let $n_0'=\lceil n_0/2\rceil$ and $\lambda'_n=B\lambda_{\max(n,n_0)}$ for $n\ge n_0'$. This is a nondecreasing sequence with values in $[5,\infty)$. We claim that
+\[
+S':=\sum_{n\ge n_0'}\frac{\min(\lambda'_n,B\Lambda_1,n)}{n^2}\le9B\,S(\Lambda_1)\le\frac1{10} .
+\]
+The terms with $n\ge n_0$ add up to at most $B\,S(\Lambda_1)$. Let $\varrho=\min(\lambda_{n_0},\Lambda_1,n_0)$. There are at most $n_0/2$ integers $n$ with $n_0/2\le n<n_0$, and each of the corresponding terms is at most $B\varrho\cdot4/n_0^2$. So these terms add up to at most $2B\varrho/n_0$. On the other hand, $S(\Lambda_1)\ge\sum_{n_0\le n<2n_0}\varrho/(4n_0^2)=\varrho/(4n_0)$. This proves the claim.
+
+By Theorem~\ref{thm:all}(b) for $n_0'$, $\lambda'$ and the level $B\Lambda_1$ there is a real even function $f_0$ with $\|f_0\|=1$, $E_n(f_0)\le e^{-\lambda'_n}$ for $n\ge n_0'$, and $|f_0|\le e^{-B\Lambda_1}$ for $\frac\pi2\le|x|\le\pi$.
+
+\emph{Step 2. The second factor.} Let $m=\lceil8B\Lambda_1\rceil$, $k=\lfloor m/4\rfloor$, $y=\cos^2(x/2)=\frac12(1+\cos x)$ and
+\[
+q(x)=\sum_{j=k}^m\binom mjy^j(1-y)^{m-j} .
+\]
+This is the probability that a binomial random variable $X$ with $m$ trials and success probability $y$ is at least $k$. So $q$ is a real even element of $\cT_m$ and $0\le q\le1$. If $|x|\le\frac\pi2$, then $y\ge\frac12$, and by monotonicity in $y$ and Hoeffding's inequality \cite{Hoe}
+\[
+1-q(x)\le\PP\bigl(X\le\tfrac m4\bigr)\Big|_{y=1/2}\le\exp\Bigl(-\frac2m\Bigl(\frac m4\Bigr)^2\Bigr)=e^{-m/8}\le e^{-B\Lambda_1} .
+\]
+So
+\begin{equation}\label{eq:f0q}
+\|f_0(1-q)\|\le e^{-B\Lambda_1},
+\end{equation}
+because one of the two factors is at most $e^{-B\Lambda_1}$ at every point and the other one is at most $1$. Let $F=f_0q$ and $f=F/\|F\|$. At a point where $|f_0|=1$ we have $|F|\ge1-e^{-B\Lambda_1}$ by \eqref{eq:f0q}. So $\frac12\le\|F\|\le1$, and $E_n(f)\le2E_n(F)$ for all $n$.
+
+\emph{Step 3. $f$ is admissible.} Let $n\ge n_0$.
+
+If $\lambda_n<\Lambda_1$, then $E_n(F)\le E_n(f_0)+\|f_0(1-q)\|\le e^{-B\lambda_n}+e^{-B\Lambda_1}\le2e^{-B\lambda_n}$. As $B\ge3$ and $\lambda_n\ge5$, $E_n(f)\le4e^{-2\lambda_n}e^{-\lambda_n}\le e^{-\lambda_n}$.
+
+If $\lambda_n\ge\Lambda_1$, then $N_1:=N(\Lambda_1)<\infty$ and $n\ge N_1$. We have
+\[
+c(A)\ge S(\Lambda_1)\ge\sum_{N_1\le j<2N_1}\frac{\min(\Lambda_1,N_1)}{4N_1^2}=\frac14\min\Bigl(\frac{\Lambda_1}{N_1},1\Bigr).
+\]
+So $\Lambda_1/N_1\le4c(A)$, that is, $N_1\ge25B\Lambda_1$. Since $m\le8B\Lambda_1+1\le9B\Lambda_1$, we get $2m\le N_1\le n$. Hence $n-m\ge n/2\ge n_0/2$, and $n-m\ge n_0'$. Let $T\in\cT_{n-m}$ be a best approximation of $f_0$. Then $Tq\in\cT_n$ and $|F-Tq|\le|f_0-T|$. With $l=\max(n-m,n_0)$ we obtain $E_n(F)\le E_{n-m}(f_0)\le e^{-B\lambda_l}$. Since $n\le2l$, \Rp\ gives $\lambda_n\le\lambda_{2l}\le A\lambda_l$. So $E_n(f)\le2e^{-B\lambda_l}=2e^{-\lambda_l}e^{-A\lambda_l}\le2e^{-5}e^{-\lambda_n}\le e^{-\lambda_n}$.
+
+\emph{Step 4. The level sets of $f$.} First let $5\le\Lambda\le\Lambda_1$. For $\frac\pi2\le|x|\le\pi$ we have $|f(x)|\le2e^{-B\Lambda_1}\le e^{-\Lambda}$. So $|L_\Lambda(f)|\ge\pi\ge e^{-\Lambda/\Lambda_1}$.
+
+Now let $\Lambda>\Lambda_1$, and let $t=|x-\pi|\le\frac\pi2$. Then $y=\sin^2(t/2)\le t^2/4$ and $q(x)\le2^my^k$, so that
+\[
+|f(x)|\le2e^{-B\Lambda_1}q(x)\le q(x)\le2^m\Bigl(\frac t2\Bigr)^{2k}\le(2.1\,t)^{2k} .
+\]
+In the last step we used that $m\ge120$, $k\ge30$ and $m\le4k+3\le4.1k$, and $2^{2.05}/2<2.1$. So $|f(x)|\le e^{-\Lambda}$ if $t\le e^{-\Lambda/(2k)}/2.1$. Since $2k\ge\frac12(m-3)\ge4B\Lambda_1-2\ge11\Lambda_1$, we get
+\[
+|L_\Lambda(f)|\ge\frac2{2.1}\,e^{-\Lambda/(2k)}\ge\frac2{2.1}\,e^{-\Lambda/(11\Lambda_1)}\ge e^{-\Lambda/\Lambda_1},
+\]
+because $\frac{10}{11}\cdot\frac\Lambda{\Lambda_1}\ge\frac{10}{11}>\log1.05$. The function $f$ is real and even.\qed
+
+\section{The interval, and two examples}\label{s:interval}
+
+\subsection{The interval}
+Let $f\in C[-1,1]$, let $\|f\|_{[-1,1]}=1$, and let $E_n(f)\le e^{-\lambda_n}$ for all $n\ge n_0$, where $E_n(f)$ is the error of best approximation by algebraic polynomials. By Lemma~\ref{lem:transfer}(i) the function $F(\theta)=f(\cos\theta)$ is admissible, and all even admissible functions arise in this way. With Lemma~\ref{lem:transfer}(ii) we obtain the following versions for Lebesgue measure on $[-1,1]$. The numbers $S(\Lambda)$, $\Lambda_0$ and $\Lambda_1$ are the same as before.
+\begin{itemize}
+\item Theorem~\ref{thm:all}(a) holds without any change, because $|\widetilde E|\ge2|E|$ and the bounds in \eqref{eq:main} decrease in $|E|$. In (b) the set is $[-1,0]$. In (c) the function of the proof is even, and it vanishes on $[-1,-\cos\delta]$, a set of measure $d=1-\cos\delta$ with $\delta^2/3\le d\le\delta^2/2$; so $S(\infty)\ge\log\log\frac1\delta\ge\log\log\frac1d-\log3$.
+\item Theorem~\ref{thm:upper} holds without any change. In Theorem~\ref{thm:lower} the lower bound becomes $\frac1{25}\exp(-2\Lambda/\Lambda_1)$.
+\item Theorems~\ref{thm:two} and~\ref{thm:degrees} hold for the measure $2(1-x^2)^{-1/2}dx$, because $|\widetilde B|=2\int_B(1-x^2)^{-1/2}dx$. For Lebesgue measure one loses by Lemma~\ref{lem:transfer}(ii), because of the end points $\pm1$.
+\end{itemize}
+
+\subsection{Two examples}
+(1) Let $\lambda_n=\beta n$ with $0<\beta\le1$ and $n_0\ge5/\beta$. Then \Ro\ and \Rp\ hold with $A=2$, and
+\[
+S(\Lambda)=\beta\log\frac\Lambda{\beta n_0}+O(\beta)\qquad(\Lambda\ge\beta n_0),
+\]
+because the $n\le\Lambda/\beta$ contribute $\sum\beta/n$ and the other $n$ contribute $\sum\Lambda/n^2=O(\beta)$. So Theorem~\ref{thm:upper} holds with $\Lambda_0=\beta n_0e^{C/\beta}$, and for small $\beta$ Theorem~\ref{thm:lower} holds with $\Lambda_1=\beta n_0e^{c/\beta}$. In particular, the exponential dependence on $1/\beta$ cannot be avoided.
+
+(2) Let $\lambda_n=n/\log n$, where $n_0$ is large. Then \Ro\ and \Rp\ hold with $A=4$, because $\lambda_{4n}\ge2\lambda_n$ and $\lambda_{2n}\le2\lambda_n$. We have
+\[
+S(\Lambda)=\log\frac{\log N(\Lambda)}{\log n_0}+O\Bigl(\frac1{\log n_0}\Bigr)\qquad(\Lambda\ge\lambda_{n_0}),
+\]
+because the $n<N(\Lambda)$ contribute $\sum1/(n\log n)$ and the other $n$ contribute at most $2\Lambda/N(\Lambda)\le2/\log N(\Lambda)$. Since $\Lambda\le N(\Lambda)\le3\Lambda\log\Lambda$ for large $\Lambda$, Theorem~\ref{thm:upper} holds with $\Lambda_0=n_0^C$, and Theorem~\ref{thm:lower} holds with $\Lambda_1=n_0^{1+c}$.
+
+In both examples the two bounds in \eqref{eq:twosided} have the same form. They differ in the constants $C$ and $c$ in the exponents.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ber}
+S.~Bernstein, \emph{Le probl\`eme de l'approximation des fonctions continues sur tout l'axe r\'eel et l'une de ses applications}, Bull. Soc. Math. France \textbf{52} (1924), 399--410.
+
+\bibitem{Ber2}
+S.~Bernstein, \emph{Le\c{c}ons sur les propri\'et\'es extr\'emales et la meilleure approximation des fonctions analytiques d'une variable r\'eelle}, Gauthier-Villars, Paris, 1926.
+
+\bibitem{Beu}
+A.~Beurling, \emph{Quasi-analyticity}, Chapter~III of the Mittag-Leffler Lectures on Complex Analysis (1977--1978), in: The Collected Works of Arne Beurling, Vol.~1: Complex Analysis, Birkh\"auser, Boston, 1989, pp.~396--431.
+
+\bibitem{BNS}
+A.~Borichev, F.~Nazarov and M.~Sodin, \emph{Lower bounds for quasianalytic functions,~II. The Bernstein quasianalytic functions}, Math. Scand. \textbf{95} (2004), no.~1, 44--58; arXiv:math/0301217 (numbering as in the arXiv version).
+
+\bibitem{Bru}
+A.~Brudnyi, \emph{On Bernstein classes of well approximable maps}, J. Approx. Theory \textbf{200} (2015), 259--293; arXiv:1505.03322.
+
+\bibitem{Hoe}
+W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+
+\bibitem{Iva}
+Curated by Paata Ivanisvili, \emph{Sublevel sets of logarithmic potentials on an interval: the sharp order}, companion preprint, 2026.
+
+\bibitem{JM}
+B.~Jaye and M.~Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~16, 12148--12179; arXiv:1808.02149.
+
+\bibitem{Koo}
+P.~Koosis, \emph{The Logarithmic Integral.~I}, Cambridge Studies in Advanced Mathematics \textbf{12}, Cambridge University Press, Cambridge, 1988.
+
+\bibitem{Man}
+S.~Mandelbrojt, \emph{Quasi-analycit\'e des s\'eries de Fourier}, Ann. Scuola Norm. Sup. Pisa Cl. Sci. (2) \textbf{4} (1935), no.~3, 225--229.
+
+\bibitem{Mer}
+S.~N.~Mergelyan, \emph{Certain questions of the constructive theory of functions}, Trudy Mat. Inst. Steklov. \textbf{37} (1951), 3--91 (Russian).
+
+\bibitem{Nad}
+N.~Nadirashvili, \emph{On a generalization of Hadamard's three-circle theorem}, Vestnik Moskov. Univ. Ser. I Mat. Mekh. \textbf{31} (1976), no.~3, 39--42 (Russian); English transl.: Moscow Univ. Math. Bull. \textbf{31} (1976), no.~3--4, 30--32.
+
+\bibitem{NSV}
+F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Lower bounds for quasianalytic functions,~I. How to control smooth functions?}, Math. Scand. \textbf{95} (2004), no.~1, 59--79; arXiv:math/0208233 (numbering as in the arXiv version).
+
+\bibitem{Ple}
+W.~Ple\'sniak, \emph{Quasianalytic functions in the sense of Bernstein}, Dissertationes Math. (Rozprawy Mat.) \textbf{147} (1977), 66~pp.
+
+\bibitem{Rai1}
+A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, unrefereed preprint, arXiv:2606.08183 (2026).
+
+\bibitem{Rai2}
+A.~Rainer, \emph{B\'ezout bounds and rational points on quasianalytic graphs}, unrefereed preprint, arXiv:2610.21725 (2026).
+
+\bibitem{Ran}
+T.~Ransford, \emph{Potential Theory in the Complex Plane}, London Mathematical Society Student Texts \textbf{28}, Cambridge University Press, Cambridge, 1995.
+
+\bibitem{Re}
+E.~J.~Remez, \emph{Sur une propri\'et\'e des polyn\^omes de Tchebycheff}, Comm. Inst. Sci. Kharkov \textbf{13} (1936), 93--95.
+
+\end{thebibliography}
+
+\end{document}

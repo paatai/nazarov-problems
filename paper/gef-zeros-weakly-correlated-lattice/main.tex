@@ -1,0 +1,750 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\fA}{\mathfrak{A}}
+\newcommand{\fB}{\mathfrak{B}}
+\newcommand{\fP}{\mathfrak{P}}
+\newcommand{\fj}{\mathfrak{j}}
+\newcommand{\GG}{\mathbb{G}}
+\newcommand{\sS}{\mathsf{S}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ov}{\overline}
+\newcommand{\bad}{\mathrm{Bad}}
+\newcommand{\TV}{\mathrm{TV}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\cov}{cov}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\spa}{span}
+\DeclareMathOperator{\Arg}{Arg}
+
+\begin{document}
+
+\title[Zeros as a weakly correlated perturbation of the lattice]{Zeros of the Gaussian entire function\\ as a weakly correlated perturbation of the lattice}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G55; Secondary 30B20, 60G15}
+\keywords{Gaussian entire function, random zeros, perturbed lattice, invariant matching, transportation, decay of correlations, Weierstrass sigma function}
+
+\begin{abstract}
+Let $\cZ$ be the zero set of the Gaussian entire function $\sum_n\zeta_nz^n/\sqrt{n!}$. We construct a random field $(\xi_\lambda)$, indexed by the lattice $\Lambda=\sqrt\pi\,\Z^2$ and invariant in law under the shifts of $\Lambda$, such that $\lambda\mapsto\lambda+\xi_\lambda$ is almost surely a bijection of $\Lambda$ onto the zero set of a Gaussian entire function, and $\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$. The order $R^4$ is optimal. The field is a function of independent labels attached to the lattice points; up to an error $e^{-cr^2}$ and outside an event of probability $Ce^{-cr}$, the value $\xi_\lambda$ depends only on the labels within distance $r$ from $\lambda$. It follows that the covariances of bounded Lipschitz functions of the restrictions of $\xi$ to two sets, one of them finite, decay exponentially in the distance between the sets. For finite sets the same holds for the total variation distance between the joint law and the product of the marginal laws. This answers a question of Nazarov and Sodin, who asked for perturbations of the lattice that are weakly correlated at large distances and left open what this should mean. We also obtain an invariant matching between $\Lambda$ and $\cZ$ and a transportation of the area measure to $\cZ$ with tails $Ce^{-cR^4}$; this answers a question of Nazarov, Sodin and Volberg. The main tool is an integer-valued local flow on the lattice, which is read off from the argument of the quotient of the Gaussian entire function and the Weierstrass sigma function.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The questions}
+Let $\zeta_0,\zeta_1,\dots$ be independent standard complex Gaussian random variables ($\E|\zeta_n|^2=1$). The zero set $\cZ$ of the \emph{Gaussian entire function}
+\[
+F(z)=\sum_{n\ge0}\zeta_n\frac{z^n}{\sqrt{n!}}
+\]
+is a point process in the plane whose law is invariant under all isometries, with intensity $1/\pi$. Sodin and Tsirelson \cite{ST06} proved that $\cZ$ is a perturbation of a lattice. Nazarov and Sodin \cite[Section~2.1]{NS10} state the result as follows.
+\begin{quote}
+\textbf{Theorem 2.1 (Existence of well-localized bijection).} \emph{There exists a translation invariant random function $\xi\colon\Z^2\to\C$ such that (a) the random set $\{\gamma+\xi(\gamma)\colon\gamma\in\sqrt\pi\,\Z^2\}$ is equidistributed with the random complex zeroes $\cZ$; (b) $\mathcal P\{|\xi(0)|>R\}\le\exp(-cR^4/\log R)$ for some $c>0$ and every $R\ge2$.}
+\end{quote}
+After the theorem they write:
+\begin{quote}
+It would be interesting to find a version of Theorem~2.1 with weakly correlated perturbations $\xi_{k,l}$ at large distances. This could shed some light to the reasons hidden behind the Jancovici-Lebowitz-Manificat Law.
+\end{quote}
+Earlier in the same paper \cite[Section~1.4.2]{NS10} one reads: ``Unfortunately, we do not know how to represent random complex zeroes as independent, or weakly correlated, Gaussian perturbations of the lattice points, so we cannot use the heuristics given above.'' Sodin and Tsirelson write about their construction \cite{ST06}: ``Our construction of the matching between the flat CAZP and the lattice points $\sqrt\pi\Z^2$ is not explicit. For this reason, the main theorem gives no information about correlations between $\xi_{k,l}$. [\dots] Probably, $\xi_{k,l}$ can be chosen as to be nearly independent on large distances.'' Here the flat CAZP is the process $\cZ$. None of these papers says what ``weakly correlated'' should mean.
+
+The second question concerns the tails. Let $m$ be the area measure. Nazarov, Sodin and Volberg \cite[Section~12.1]{NSV07} asked:
+\begin{quote}
+\textbf{Question 12.1} \emph{Does there exists a transportation $T$ of the Lebesgue measure $\frac1\pi m_2$ to the random zero set $\cZ_f$ such that the tails $\displaystyle\sup_{z\in\C}\P\{|T(z)-z|>R\}$ decay as $e^{-cR^4}$ as $R\to\infty$?}
+\end{quote}
+Here a transportation is a measurable map $T\colon\C\to\cZ$ with $m(T^{-1}\{a\})=\pi$ for every $a\in\cZ$. In 2010 the corresponding question for matchings was stated in \cite[Section~2.1]{NS10}: ``It seems that the question about the existence of a matching between the lattice and $\cZ$ with tails decaying as $\exp(-c\lambda^4)$ remains open as well as the same question for the Gaussian perturbations $\mathcal S$ of the lattice points and for the limiting Ginibre process $\mathcal G$.''
+
+\subsection{Results}
+Let $\Lambda=\sqrt\pi\,(\Z+i\Z)\subset\C$. By \emph{labels} we mean a family $X=(X_\lambda)_{\lambda\in\Lambda}$ of independent identically distributed random elements of a Polish space. For a field $\xi=(\xi_\lambda)_{\lambda\in\Lambda}$ of complex random variables and $A\subset\Lambda$ we write $\xi_A=(\xi_\lambda)_{\lambda\in A}$, and $|A|$ is the number of elements of $A$. The distance of two sets is the Euclidean one. The letters $C,c$ denote positive absolute constants, which may change from line to line.
+
+\begin{theorem}\label{thm:main}
+There are labels $X$ and a measurable function $\Psi$ such that the field
+\[
+\xi_\lambda=\Psi\bigl((X_{\lambda+\mu})_{\mu\in\Lambda}\bigr),\qquad\lambda\in\Lambda,
+\]
+which is invariant in law under the shifts of $\Lambda$, has the following properties.
+\begin{enumerate}
+\item[(a)] Almost surely $\lambda\mapsto\lambda+\xi_\lambda$ is a bijection of $\Lambda$ onto the zero set of a Gaussian entire function.
+\item[(b)] $\P\{|\xi_\lambda|>R\}\le Ce^{-cR^4}$ for all $R\ge0$.
+\item[(c)] For every $r\ge1$ there is a measurable function $\xi_\lambda^{(r)}$ of the labels $X_\mu$ with $|\mu-\lambda|\le r$, the same for all $\lambda$ up to the shift, such that
+\[
+\P\bigl\{|\xi_\lambda-\xi_\lambda^{(r)}|>e^{-cr^2}\bigr\}\le Ce^{-cr}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{thm:decay}
+Let $\xi$ be the field of Theorem~\ref{thm:main}, and let $A,B\subset\Lambda$ be non-empty sets with distance $d\ge1$, where $A$ is finite.
+\begin{enumerate}
+\item[(i)] Let $\varphi\colon\C^A\to[-1,1]$ and $\psi\colon\C^B\to[-1,1]$ be measurable, and $1$-Lipschitz for the sup norms. Then
+\[
+|\cov(\varphi(\xi_A),\psi(\xi_B))|\le C|A|\,e^{-cd}.
+\]
+Here $B$ may be infinite; the hypothesis on $\psi$ means that $|\psi(x)-\psi(y)|\le\sup_{\mu\in B}|x_\mu-y_\mu|$. Moreover, for $\lambda\ne\mu$ in $\Lambda$,
+\[
+\bigl|\E\xi_\lambda\ov{\xi_\mu}-\E\xi_\lambda\,\E\ov{\xi_\mu}\bigr|+\bigl|\E\xi_\lambda\xi_\mu-\E\xi_\lambda\,\E\xi_\mu\bigr|\le Ce^{-c|\lambda-\mu|}.
+\]
+\item[(ii)] If $B$ is finite too, then the total variation distance between the law of $(\xi_A,\xi_B)$ and the product of the laws of $\xi_A$ and $\xi_B$ is at most $C(|A|+|B|)\,e^{-cd}$. Consequently $|\cov(\varphi(\xi_A),\psi(\xi_B))|\le C(|A|+|B|)e^{-cd}$ for all Borel functions $\varphi,\psi$ with values in $[-1,1]$.
+\end{enumerate}
+\end{theorem}
+
+So two explicit notions of weak correlation at large distances are used: exponential decay of the covariances of bounded Lipschitz functions, and, for finite sets, exponential decay of the mixing coefficients in total variation. Both come from the quasi-local dependence on independent labels in Theorem~\ref{thm:main}(c); part (ii) needs an additional argument. Theorem~\ref{thm:main} is a version of Theorem~2.1 of \cite{NS10} with a better tail. In this sense the question of \cite[Section~2.1]{NS10} has an affirmative answer.
+
+\begin{corollary}\label{cor:transport}
+\begin{enumerate}
+\item[(i)] There is a transportation $T$ of $\frac1\pi m$ to the zero set $\cZ$ of a Gaussian entire function such that $\sup_{z\in\C}\P\{|T(z)-z|>R\}\le Ce^{-cR^4}$ for all $R\ge1$.
+\item[(ii)] There is a matching between $\Lambda$ and $\cZ$ whose law is invariant under the shifts of $\Lambda$ and in which the distance between $\lambda$ and its partner exceeds $R$ with probability at most $Ce^{-cR^4}$, for all $R\ge0$ and $\lambda\in\Lambda$.
+\item[(iii)] In \textup{(i)}, \textup{(ii)} and in Theorem~\ref{thm:main}\textup{(b)} the order $R^4$ is optimal: for every transportation, for every matching between $\Lambda$ and $\cZ$, and for $R\ge1$, the probabilities in question are at least $e^{-C'R^4}$ with an absolute constant $C'$.
+\end{enumerate}
+\end{corollary}
+
+This answers Question~12.1 of \cite{NSV07} and the question of \cite{NS10} about $\cZ$ affirmatively. For the tail alone see also the credits in Section~\ref{ss:known}.
+
+\subsection{What was known}\label{ss:known}
+\emph{Matchings and transportations.} Sodin and Tsirelson \cite[Main Theorem]{ST06} constructed a shift-invariant $\xi$ with (a) and $\E\exp(\eps|\xi_\lambda|^2)<\infty$ for some $\eps>0$. The proof is an existence argument, based on the locally finite marriage lemma. A modification gives the tail $\exp(-cR^4/\log R)$, for matchings \cite[Theorem~2.1]{NS10} and for transportations \cite[Section~12.1]{NSV07}. The gradient flow of $\log|F(z)|-\frac12|z|^2$ gives a transportation that is an equivariant function of $F$; its tail is between $ce^{-CR^{8/5}}$ and $Ce^{-cR^{8/5}}$ \cite[Theorem~1.5 in arXiv version~3]{NSV07}, and modified basins have diameters with tail $Ce^{-cR^4(\log R)^{-3/2}}$ \cite[Theorem~1.7 in arXiv version~3]{NSV07}. A lower bound for the tails of all matchings and transportations is given by the \emph{hole probability}: Sodin and Tsirelson \cite{ST05} proved that $e^{-Cr^4}\le\P\{\cZ\cap D(0,r)=\emptyset\}\le e^{-cr^4}$ for $r\ge1$, and Nishry \cite{Ni10} found the asymptotics $\log\P\{\cZ\cap D(0,r)=\emptyset\}=-\frac{e^2}4r^4+O(r^{18/5})$. For lattices with independent perturbations that satisfy mild regularity conditions, including all Gaussian ones, Elboim, Spinka and Yakir \cite[Theorem~1.1]{ESY26} constructed invariant matchings whose tails are a power of the hole probability. For $\cZ$ they write \cite[Section~4.2]{ESY26}: ``We do not know whether the logarithmic correction can be removed for the GEF zeros, and it would be interesting to find out.'' Translation-invariant matchings of the lattice with $\cZ$ and with the Ginibre process, both with the tail $e^{-cR^4}$, were also claimed in an unrefereed manuscript of December 2026 \cite{He26}, which was removed from its repository. There, too, the flux out of each cell of an adaptive partition is at most half the number of its lattice points; but the fluxes are real-valued, the matching comes from Hall's theorem, and there is no statement on correlations. Our proof is independent of it. An almost sharp discrepancy condition for a translation-invariant point process to have a factor perfect matching with $\Z^d$ with a given tail was announced in a talk of G.~Pete on joint work with \'A.~Tim\'ar \cite{PT26}. The abstract does not name $\cZ$, and we found no text; so we do not know whether the condition covers $\cZ$.
+
+\emph{Correlations.} We found no construction of $\xi$ with a statement on its correlations in the literature. A soft version, without a rate, should follow from known results. Bowen, Kun and Sabok \cite[Theorem~1.1]{BKS} proved that a hyperfinite one-ended bipartite graphing with an everywhere positive measurable perfect fractional matching has a measurable perfect matching. With this theorem Tim\'ar \cite[Theorems~1 and~4]{Ti23} constructed matchings that are equivariant functions of the configuration, for Poisson processes in dimension at least $3$ and for more general stationary processes that have locally finite equivariant allocations with bounded cells. Applied to the areas in which the squares $\lambda+Q$ of \eqref{eq:Q} below meet the basins of \cite{NSV07}, this should give a field $\xi$ with (a) that is an equivariant function of $\cZ$ and has the tails of the diameters of the basins. Since $\cZ$ is mixing, the correlations of such a field tend to zero at large distances, but the argument gives no rate.
+
+\emph{The Jancovici--Lebowitz--Manificat law.} This law describes the probabilities $\P\{|n(r)-r^2|>r^\alpha\}$ for the number $n(r)$ of points of $\cZ$ in the disc of radius $r$, for $\alpha>\frac12$. It was proved by Nazarov, Sodin and Volberg \cite{NSV08}, without a representation as a perturbed lattice.
+
+\emph{Ingredients.} The function $\sigma$ appears as the deterministic counterpart of $F$ in \cite[Section~2]{So05}. The independence of $F$ on distant discs up to small errors and the estimates by Cauchy's inequalities and Jensen's formula in Section~\ref{s:small} are taken from the work of Sodin, Tsirelson, Nazarov and Volberg \cite{ST05,ST06,NSV07,NSV08}. Lipschitz continuous random scales, defined by a supremum as in \eqref{eq:R}, are used in \cite{ST06,ESY26}; in \cite{ESY26} there is also an adaptive partition into cubes, each of which is crossed by at most as many displacements as it has lattice points. The increments of $\arg F$ along curves are the main tool of \cite{NSV08}; by \cite[Lemma~10 in arXiv version~2]{NSV08} the increment along an arc of length at most $r$, $r\ge1$, deviates from its mean by more than $Cr^2$ with probability at most $2e^{-cr^4}$. The fluctuations of these increments are studied in \cite{BS17}. Changes of Gaussian measure under non-linear shifts go back to Ramer \cite{Ra74}. New, as far as we can tell, are the integer flow \eqref{eq:g}, the quasi-local dependence on independent labels in Theorem~\ref{thm:main}(c), and the decay of correlations in Theorem~\ref{thm:decay}.
+
+\subsection{Idea of the proof}
+Let $\sigma$ be the Weierstrass sigma function of $\Lambda$ and $M=F/\sigma$. One can write $F$ as an integral over complex white noise in such a way that a shift of the noise by $\omega\in\Lambda$ turns $M(z)$ into $M(z+\omega)$. The zeros of $M$ are the points of $\cZ$ and its poles are the points of $\Lambda$. Let $Q_\lambda$ be the square of area $\pi$ centred at $\lambda$. For neighbours $\lambda,\mu$ let $g(\lambda\to\mu)$ be $\frac1{2\pi}$ times the increment of $\arg M$ along the common side of $Q_\lambda$ and $Q_\mu$, corrected by the values of $\frac1{2\pi}\arg M\in[0,1)$ at the two ends. This is an \emph{integer}, it is determined by $M$ on this side, and by the argument principle $\sum_\mu g(\lambda\to\mu)=\#(\cZ\cap Q_\lambda)-1$. So no non-local rounding of a real flow to an integer one is needed.
+
+For every $\kappa>0$ the sum of $|g|$ over the edges in a disc of radius $L$ exceeds $\kappa L^3$ with probability at most $C_\kappa e^{-c_\kappa L^4}$. Here averages over the scale $L$ are used instead of values on the unit scale, and this avoids the logarithm. We get a slowly varying random scale $\cR(\lambda)$ with $\P\{\cR(\lambda)>t\}\le Ce^{-ct^4}$ and, by a greedy rule with independent uniform labels, a partition of $\Lambda$ into blocks of size about $\cR$ such that the total flow through the boundary of a block is at most half the number of its points. Hence each block can pass its surplus of zeros to the neighbouring blocks, as prescribed by $g$. After this exchange every block has as many zeros as lattice points, and they are matched inside the block. This proves (a) and (b).
+
+The blocks are determined by the integers $g$ and by the order of the labels near $\lambda$, unless a chain of lattice points with decreasing labels, each of which competes with the next one in the greedy rule, reaches the distance $r$; this has probability at most $Ce^{-cr}$. The integers do not change if $F$ is changed by a small amount. This gives (c). For Theorem~\ref{thm:decay}(ii) we shift the white noise by a small function that depends on the noise, so that the zeros used by $\xi_A$ and $\xi_B$ move exactly to the zeros of two independent functions $F_A$ and $F_B$.
+
+\subsection{Open questions and remarks}
+(1) The best rate of decorrelation is not known; the covariance of $F$ would allow $e^{-cd^2}$. (2) Theorem~\ref{thm:decay}(ii) says nothing about infinite sets. (3) The field $\xi$ is a function of independent labels and not of $\cZ$ alone. We do not know whether there is a matching or a transportation that is a function of $\cZ$ alone and has the tails of Theorem~\ref{thm:main}(b) (compare the announcement \cite{PT26}), or a matching that is a function of $\cZ$ alone and whose correlations decay with a rate. (4) The words quoted from \cite[Section~1.4.2]{NS10} speak of \emph{Gaussian} perturbations; the $\xi_\lambda$ constructed here are not Gaussian. Independent Gaussian perturbations are impossible, because the variance of smooth linear statistics behaves differently \cite[Section~1.2]{NS10}. (5) Theorem~\ref{thm:decay} alone does not explain the Jancovici--Lebowitz--Manificat law: for $\alpha>1$ its error terms $e^{-cd}$, with $d\le2r$, are larger than the probabilities in this law. (6) The question about matchings with the tail $e^{-cR^4}$ was also asked for Gaussian perturbations of the lattice and for the Ginibre process. For the first it is answered in \cite{ESY26}. For the infinite Ginibre process the answer is positive, too: there is a translation-invariant matching with the tail $Ce^{-cR^4}$, as claimed in \cite{He26}. Our proof is in a separate report (problem N063 of this collection); it uses the electric field of the points in place of $F/\sigma$, sub-Gaussian bounds for smooth linear statistics in place of Section~\ref{s:small}, and the blocks of Sections~\ref{s:blocks} and~\ref{s:match}.
+
+\section{The equivariant quotient}\label{s:prelim}
+
+\subsection{Notation}
+$D(z,r)$ is the closed disc. Let
+\begin{equation}\label{eq:Q}
+Q=[-\tfrac{\sqrt\pi}2,\tfrac{\sqrt\pi}2)^2,\qquad Q_\lambda=\lambda+Q\quad(\lambda\in\Lambda).
+\end{equation}
+The squares $Q_\lambda$ have area $\pi$ and tile the plane, and $|u|\le\sqrt{\pi/2}<1.26$ for $u\in\ov Q$. Let $\GG=\bigcup_\lambda\partial Q_\lambda$ be the grid and $\Lambda^*$ the set of its vertices. We write $\mu\sim\nu$ if $\mu,\nu\in\Lambda$ are nearest neighbours, $|\mu-\nu|=\sqrt\pi$. For an entire function $P$ and $w\in\C$ put
+\[
+|P|_*(z)=|P(z)|e^{-|z|^2/2},\qquad(T_wP)(z)=P(z+w)\,e^{-z\ov w-|w|^2/2}.
+\]
+A direct computation gives
+\begin{equation}\label{eq:T}
+|T_wP|_*(z)=|P|_*(z+w),\qquad T_wT_{w'}P=(\text{unimodular constant})\cdot T_{w+w'}P.
+\end{equation}
+Let $U=\log|F|_*$. For fixed $w$ the function $T_wF$ is a Gaussian entire function, because its covariance is $e^{z\ov{z'}}$. So the law of $U$ is invariant under all translations. For fixed $z$ the variable $|F|_*(z)^2$ is exponential with mean $1$, and $(T_zF)(0)$ and $(T_zF)'(0)$ are independent standard complex Gaussian variables.
+
+Let $p\ge1$ be an integer. Since $|T_zP|^{2p}$ is subharmonic, its value at $0$ is at most its mean over $D(0,p^{-1/2})$, and we get
+\begin{equation}\label{eq:sub}
+|P|_*(z)^{2p}\le\frac{ep}\pi\int_{D(z,1)}|P|_*^{2p}\,dm .
+\end{equation}
+As $\E|F|_*(z)^{2p}=p!$, it follows for bounded Borel sets $K$ with $1$-neighbourhood $K_1$ that
+\begin{equation}\label{eq:mom}
+\E\sup_K|F|_*^{2p}\le\frac{ep}\pi\,m(K_1)\,p!,\qquad\P\Bigl\{\sup_{D(z,1)}|F|_*>t\Bigr\}\le Ce^{-t^2/2}\quad(t\ge1);
+\end{equation}
+the second bound follows from the first one with $p=\lfloor t^2\rfloor$ and Stirling's formula.
+
+\subsection{The sigma function}
+Let $\sigma$ be the Weierstrass sigma function of $\Lambda$. It is entire, with simple zeros exactly at the points of $\Lambda$, and
+\begin{equation}\label{eq:sigma}
+\sigma(z+\omega)=\epsilon(\omega)\,\sigma(z)\,e^{\ov\omega z+|\omega|^2/2}\quad(\omega\in\Lambda),\qquad\epsilon(\omega)\in\{1,-1\}.
+\end{equation}
+Indeed, it is classical that $\sigma(z+\omega)=\epsilon(\omega)\sigma(z)e^{\eta(\omega)(z+\omega/2)}$ with an additive function $\eta\colon\Lambda\to\C$ such that $\zeta_W(z+\omega)=\zeta_W(z)+\eta(\omega)$, $\zeta_W=\sigma'/\sigma$. As $i\Lambda=\Lambda$, we have $\zeta_W(iz)=-i\zeta_W(z)$ and $\eta(i\omega)=-i\eta(\omega)$. Legendre's relation $\eta(\omega_1)\omega_2-\eta(\omega_2)\omega_1=2\pi i$ for $\omega_1=\sqrt\pi$, $\omega_2=i\sqrt\pi$ gives $\eta(\sqrt\pi)=\sqrt\pi$ and $\eta(i\sqrt\pi)=-i\sqrt\pi$, so $\eta(\omega)=\ov\omega$. By \eqref{eq:sigma} the function $|\sigma|_*$ is $\Lambda$-periodic.
+
+\subsection{The white noise}
+Let $V$ be complex white noise on $\C$: the map $\phi\mapsto\int\phi\,dV$ is complex linear and centred Gaussian on $L^2(\C)$, with $\E|\int\phi\,dV|^2=\int|\phi|^2dm$ and $\E(\int\phi\,dV)^2=0$. Put $s=\sigma/|\sigma|$ (and $s=1$ on $\Lambda$) and
+\begin{equation}\label{eq:K}
+K(z,w)=\pi^{-1/2}\,s(w)\,e^{z\ov w-|w|^2/2}.
+\end{equation}
+For a Borel set $Y\subset\C$ let
+\[
+F_Y(z)=\sum_{n\ge0}\zeta_n^Y\frac{z^n}{\sqrt{n!}},\qquad\zeta_n^Y=\int_Y\frac{s(w)\,\ov w^{\,n}}{\sqrt{\pi\,n!}}\,e^{-|w|^2/2}\,dV(w).
+\]
+Since $\E|\zeta_n^Y|^2\le1$, almost surely $F_Y$ is entire, and $F_Y(z)=\int_YK(z,w)\,dV(w)$ almost surely for each $z$. For $Y=\C$ the integrands are orthonormal in $L^2(\C)$, so $F:=F_\C$ is a Gaussian entire function. From now on $F$ is this function and $\cZ$ is its zero set. We have $F=F_Y+F_{\C\setminus Y}$ with independent summands, and
+\begin{equation}\label{eq:FY}
+\E|F_Y|_*(z)^2=\frac1\pi\int_Ye^{-|z-w|^2}\,dm(w).
+\end{equation}
+Put $M=F/\sigma$ and $M_Y=F_Y/\sigma$. For $\omega\in\Lambda$ let $V^\omega$ be the shifted noise, $\int\phi\,dV^\omega=\int\phi(w-\omega)\,dV(w)$.
+
+\begin{lemma}\label{lem:equi}
+For $\omega\in\Lambda$ we have $M[V^\omega](z)=M[V](z+\omega)$ and $M_Y[V^\omega](z)=M_{Y+\omega}[V](z+\omega)$.
+\end{lemma}
+
+\begin{proof}
+It suffices to show that $K(z+\omega,w+\omega)/\sigma(z+\omega)=K(z,w)/\sigma(z)$. By \eqref{eq:sigma}, $s(w+\omega)=\epsilon(\omega)s(w)e^{i\im(\ov\omega w)}$. So the left side is $\pi^{-1/2}s(w)/\sigma(z)$ times the exponential of
+\begin{align*}
+&(z+\omega)(\ov w+\ov\omega)-\tfrac12|w+\omega|^2+i\im(\ov\omega w)-\ov\omega z-\tfrac12|\omega|^2\\
+&\qquad=z\ov w-\tfrac12|w|^2+\bigl(\omega\ov w-\re(\ov\omega w)+i\im(\ov\omega w)\bigr)=z\ov w-\tfrac12|w|^2 .\qedhere
+\end{align*}
+\end{proof}
+
+\subsection{The labels}\label{ss:labels}
+Let $(e_j)_{j\ge1}$ be an orthonormal basis of $L^2(Q)$. Let $\tau_\lambda$ be uniform on $[0,1]$ and $\beta_\lambda$ uniform on $[0,2\pi)$, all independent of each other and of $V$. The labels are
+\[
+X_\lambda=\Bigl(\Bigl(\int_{Q_\lambda}e_j(w-\lambda)\,dV(w)\Bigr)_{j\ge1},\ \tau_\lambda,\ \beta_\lambda\Bigr),\qquad\lambda\in\Lambda.
+\]
+They are independent and identically distributed, $(V,\tau,\beta)$ is a function of $X$, and the shifted family $(X_{\lambda+\omega})_\lambda$ corresponds to $(V^\omega,\tau_{\cdot+\omega},\beta_{\cdot+\omega})$. By Lemma~\ref{lem:equi} every field $(q_\lambda)_{\lambda\in\Lambda}$ that is defined through $(M,\tau,\beta)$ by a measurable rule commuting with the shifts of $\Lambda$ is of the form $q_\lambda=\Psi((X_{\lambda+\mu})_{\mu\in\Lambda})$. All probabilities concerning $(M,\tau,\beta)$ are invariant under the shifts of $\Lambda$. Note that $|F|_*=|M|\,|\sigma|_*$.
+
+\emph{Convention.} We identify $V$ with the sequence of its coordinates in $X$. For $Y=\C$ and for finite unions $Y$ of squares $Q_\lambda$ and their complements, the coefficients $\zeta_n^Y$ are linear series in these coordinates that converge almost surely. The set of all $V$ for which all these series converge and $\sup_n|\zeta^Y_n|/(n+1)<\infty$ for all these countably many $Y$ is a linear space of full measure that contains $L^2(\C)$. On this space we define $F_Y$ by these series. So
+\begin{equation}\label{eq:lin}
+F_Y[V+\phi]=F_Y[V]+F_Y[\phi]\qquad\text{for all these }V\text{ and all }\phi\in L^2(\C)\text{ at the same time}.
+\end{equation}
+
+Almost surely $\cZ$ does not meet $\GG\cup\Lambda$, because this set has area zero, and all zeros of $F$ are simple (see the proof of Lemma~\ref{lem:stab}). We work on this event. Further null sets will be discarded without comment.
+
+\section{The integer flow}\label{s:flow}
+
+For $\lambda\sim\mu$ let $S=[v_1,v_2]$ be the common side of $Q_\lambda$ and $Q_\mu$, where $v_1,v_2\in\Lambda^*$ are ordered so that $S$ is positively oriented as a part of $\partial Q_\lambda$. Let $f(\lambda\to\mu)$ be $\frac1{2\pi}$ times the increment of a continuous branch of $\arg M$ along $S$ from $v_1$ to $v_2$. For $v\in\Lambda^*$ let $h(v)\in[0,1)$ be the number with $M(v)=|M(v)|e^{2\pi ih(v)}$. Put
+\begin{equation}\label{eq:g}
+g(\lambda\to\mu)=f(\lambda\to\mu)-h(v_2)+h(v_1),\qquad n(\lambda)=\#(\cZ\cap Q_\lambda).
+\end{equation}
+
+\begin{lemma}\label{lem:flow}
+$g(\lambda\to\mu)$ is an integer, $g(\mu\to\lambda)=-g(\lambda\to\mu)$, $|g-f|<1$, and
+\begin{equation}\label{eq:div}
+\sum_{\mu\sim\lambda}g(\lambda\to\mu)=n(\lambda)-1\qquad(\lambda\in\Lambda).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The increment of $\frac1{2\pi}\arg M$ along $S$ is congruent to $h(v_2)-h(v_1)$ modulo $1$, and $|h(v_2)-h(v_1)|<1$. Reversing the orientation gives the antisymmetry. In the sum over the four sides of $Q_\lambda$ the differences of $h$ cancel, and the numbers $f$ add up to the winding number of $M$ along $\partial Q_\lambda$. This is the number of zeros minus the number of poles of $M$ in $Q_\lambda$, that is, $n(\lambda)-1$.
+\end{proof}
+
+The number $g(\lambda\to\mu)$ depends only on the restriction of $M$ to one side of $Q_\lambda$. Put
+\[
+|g|(\mu)=\sum_{\nu\sim\mu}|g(\mu\to\nu)|\qquad(\mu\in\Lambda).
+\]
+
+\section{The flow is small on large scales}\label{s:small}
+
+\begin{lemma}\label{lem:local}
+For all $\mu\in\Lambda$ we have $|g|(\mu)\le C\bigl(1+\#(\cZ\cap D(\mu,10))+\int_{D(\mu,10)}|\nabla U|\,dm\bigr)$.
+\end{lemma}
+
+\begin{proof}
+Let $H=T_\mu F$. By \eqref{eq:sigma}, $M(\mu+\zeta)=\pm H(\zeta)/\sigma(\zeta)$. So $2\pi f(\mu\to\nu)$ is the increment of $\arg H$ along a side $S'$ of $Q$ minus that of $\arg\sigma$, and the latter is one of four numbers. Let $a_1,\dots,a_N$ be the zeros of $H$ in $\{|\zeta|<10\}$ and write $H=e^G\prod_j(\zeta-a_j)$ with $G$ holomorphic there. The increment of $\arg(\zeta-a_j)$ along a segment that does not contain $a_j$ is at most $\pi$ in absolute value. The increment of $\im G$ along $S'$ is at most $\sqrt\pi\max_{S'}|G'|$, and $|G'(\zeta)|\le(9\pi)^{-1}\int_{D(0,5)}|G'|\,dm$ for $|\zeta|\le2$ by the mean value property. Moreover $|G'|=|\nabla\re G|\le|\nabla\log|H||+\sum_j|\zeta-a_j|^{-1}$, $\int_{D(0,5)}|\zeta-a|^{-1}dm(\zeta)\le10\pi$ for every $a$, and $\nabla\log|H|(\zeta)=(\nabla U)(\mu+\zeta)+\zeta$. Hence $|f(\mu\to\nu)|\le C(1+N+\int_{D(\mu,5)}|\nabla U|\,dm)$, and $|g|\le|f|+1$.
+\end{proof}
+
+\begin{lemma}\label{lem:small}
+For every $\kappa\in(0,1]$ there are $C_\kappa,c_\kappa>0$ such that for all $\lambda\in\Lambda$ and $L\ge1$
+\[
+\P\Bigl\{\sum_{\mu\in\Lambda,\,|\mu-\lambda|\le L}|g|(\mu)>\kappa L^3\Bigr\}\le C_\kappa e^{-c_\kappa L^4}.
+\]
+\end{lemma}
+
+\begin{proof}
+By stationarity we may take $\lambda=0$. Let $\eta\in(0,\frac1{10}]$; it will be chosen depending on $\kappa$. Choose $x_1=0,x_2,\dots,x_J\in D(0,3L)$ with $J\le C\eta^{-2}$ such that the discs $D(x_j,\eta L)$ cover $D(0,3L)$. Let
+\[
+E_1=\{U\le\eta L^2\text{ on }D(0,12L)\},\qquad E_2=\{\text{for every }j\text{ there is }w_j\in D(x_j,\eta L)\text{ with }U(w_j)\ge-\eta L^2\}.
+\]
+
+\emph{Probabilities.} By \eqref{eq:mom} and Markov's inequality with $p=\lceil L^2\rceil\le2L^2$,
+\[
+\P(E_1^c)\le ep(12L+1)^2\,p!\,e^{-2p\eta L^2}\le CL^4\exp\bigl(2L^2\log(2L^2)-2\eta L^4\bigr)\le C_\eta e^{-\eta L^4}.
+\]
+By stationarity $\P(E_2^c)\le J\,\P\{U<-\eta L^2\text{ on }D(0,\eta L)\}$. On the last event $|F(z)|\le e^{-\eta L^2+\eta^2L^2/2}\le e^{-\eta L^2/2}$ for $|z|\le\eta L$, and Cauchy's inequalities give $|\zeta_n|\le\sqrt{n!}\,(\eta L)^{-n}e^{-\eta L^2/2}\le e^{-\eta L^2/2}$ for all integers $0\le n\le(\eta L)^2$, because $n!\le n^n\le(\eta L)^{2n}$. There are at least $(\eta L)^2$ such $n$, and $\P\{|\zeta_n|\le t\}\le t^2$. So the probability is at most $e^{-\eta^3L^4}$.
+
+From now on we assume that $E_1\cap E_2$ occurs; the rest of the proof is deterministic.
+
+(1) \emph{Number of zeros.} Apply Jensen's formula to $H=T_{w_1}F$ in $|\zeta|\le4eL$; here $|w_1|\le L/10$, and $D(w_1,4eL)\subset D(0,12L)$. Every zero in $D(0,4L)$ contributes at least $1$ to $\sum\log(4eL/|a|)$, and $\log|H(\zeta)|=U(w_1+\zeta)+\frac12|\zeta|^2$. So
+\[
+\#(\cZ\cap D(0,3L))\le\#(\cZ\cap D(w_1,4L))\le\eta L^2+\tfrac12(4eL)^2+\eta L^2\le60L^2 .
+\]
+
+(2) \emph{The $L^1$ norm of $U$.} Fix $j$ and let $\varrho=2\eta L$, so that $D(w_j,\varrho)\supset D(x_j,\eta L)$. As $\log|T_{w_j}F|$ is subharmonic, $\pi\varrho^2U(w_j)\le\int_{D(w_j,\varrho)}U\,dm+\frac\pi4\varrho^4$. So $-\int_{D(w_j,\varrho)}U\,dm\le4\pi\eta^3L^4+4\pi\eta^4L^4\le8\pi\eta^3L^4$. Since $U\le\eta L^2$ on $D(w_j,\varrho)$, we get $\int_{D(w_j,\varrho)}|U|\,dm=2\int U^+dm-\int U\,dm\le16\pi\eta^3L^4$. Summing over $j\le C\eta^{-2}$ we obtain $\int_{D(0,3L)}|U|\,dm\le C\eta L^4$.
+
+(3) \emph{The $L^1$ norm of $\nabla U$.} Let $\varrho=\sqrt\eta\,L\le L$, let $\rho$ be a smooth radial probability density supported in $D(0,\varrho)$ with $|\nabla\rho|\le C\varrho^{-3}$, and let $k=N_0-N_0*\rho$ with $N_0(z)=\frac1{2\pi}\log|z|$. By Newton's theorem $k=0$ outside $D(0,\varrho)$, and $\int|\nabla k|\,dm\le2\sup_a\int_{D(0,\varrho)}\frac{dm(z)}{2\pi|z-a|}\le2\varrho$. The distributional Laplacian of $U$ is $\nu=2\pi\sum_{a\in\cZ}\delta_a-2m$. In the interior of $D(0,2L)$ we have $U-U*\rho=k*\nu$, hence $\nabla U=U*\nabla\rho+(\nabla k)*\nu$ there. By (1), $|\nu|(D(0,3L))\le CL^2$, and with (2)
+\[
+\int_{D(0,2L)}|\nabla U|\,dm\le C\varrho^{-1}\int_{D(0,3L)}|U|\,dm+2\varrho\,|\nu|(D(0,3L))\le C\varrho^{-1}\eta L^4+C\varrho L^2\le C\sqrt\eta\,L^3 .
+\]
+
+(4) \emph{Conclusion.} If $L\ge10$, the discs $D(\mu,10)$, $|\mu|\le L$, lie in $D(0,2L)$ and have bounded multiplicity. By Lemma~\ref{lem:local}, $\sum_{|\mu|\le L}|g|(\mu)\le C_1(L^2+\sqrt\eta\,L^3)$ with an absolute constant $C_1$. Choose $\eta$ with $C_1\sqrt\eta\le\kappa/2$. For $L\ge L(\kappa):=\max(10,2C_1/\kappa)$ the sum is at most $\kappa L^3$. For $L<L(\kappa)$ the lemma is trivial if $C_\kappa$ is large.
+\end{proof}
+
+If the discs $D(x_j,\eta L)$ in the definition of $E_2$ were replaced by discs of radius $1$, Cauchy's inequalities would give only the bound $e^{-cL^4/\log L}$ for $\P(E_2^c)$. This is why we use averages over the scale $L$.
+
+\section{The scale function}\label{s:scale}
+
+Let $\kappa_0\in(0,1]$ be the absolute constant that will be fixed in the proof of \eqref{eq:half}, and let $\cL=\{2^j:j\ge5\}$. For $\mu\in\Lambda$ and $L\in\cL$ let $\bad(\mu,L)$ be the event that $\sum_{|\mu'-\mu|\le L}|g|(\mu')>\kappa_0L^3$. For $z\in\C$ let
+\begin{equation}\label{eq:R}
+\cR(z)=\sup\Bigl(\{32\}\cup\bigl\{2L-\tfrac1{100}|z-\mu|:\mu\in\Lambda,\ L\in\cL,\ \bad(\mu,L)\text{ occurs}\bigr\}\Bigr).
+\end{equation}
+Then $\cR\ge32$, and
+\begin{equation}\label{eq:Lip}
+|\cR(z)-\cR(z')|\le\tfrac1{100}|z-z'|;\qquad\text{if }\lambda\in\Lambda,\ L\in\cL,\ L>\tfrac12\cR(\lambda),\text{ then }\bad(\lambda,L)\text{ does not occur},
+\end{equation}
+because otherwise $\cR(\lambda)\ge2L$. Moreover
+\begin{equation}\label{eq:Rtail}
+\P\{\cR(\lambda)\ge t\}\le Ce^{-ct^4}\qquad(t\ge0,\ \lambda\in\Lambda).
+\end{equation}
+Indeed, for $t\le32$ this is trivial if $C$ is large. Let $t>32$. If $\cR(\lambda)\ge t$, then $\bad(\mu,L)$ occurs for some $\mu,L$ with $2L-\frac1{100}|\lambda-\mu|>t/2$, so $L>t/4$ and $|\lambda-\mu|<200L$. By Lemma~\ref{lem:small} the probability is at most $\sum_{L\in\cL,\,L>t/4}C(200L+2)^2e^{-cL^4}\le Ce^{-c't^4}$. In particular $\cR<\infty$ almost surely. By the Borel--Cantelli lemma, almost surely only finitely many pairs $(\mu,L)$ for which $\bad(\mu,L)$ occurs satisfy $|z-\mu|<200L$. So the supremum in \eqref{eq:R} is attained: if $\cR(z)>32$, there is a pair $(\mu_z,L_z)$ such that
+\begin{equation}\label{eq:attained}
+\bad(\mu_z,L_z)\text{ occurs},\qquad\cR(z)=2L_z-\tfrac1{100}|z-\mu_z|\le2L_z,\qquad|z-\mu_z|<200L_z .
+\end{equation}
+
+The next lemma says that bad discs that are far apart are as rare as if they were independent.
+
+\begin{lemma}\label{lem:joint}
+There are absolute constants $L_*\ge32$ and $C,c$ such that, if $\mu_i\in\Lambda$, $L_i\in\cL$, $L_i\ge L_*$ for $1\le i\le N$ and the discs $D(\mu_i,10^3L_i)$ are pairwise disjoint, then $\P(\bigcap_{i=1}^N\bad(\mu_i,L_i))\le\prod_{i=1}^NCe^{-cL_i^4}$.
+\end{lemma}
+
+\begin{proof}
+Let $\eta$ be the number chosen in the proof of Lemma~\ref{lem:small} for $\kappa=\kappa_0$, and let $x_{i1},\dots,x_{iJ}$ be the points used there for $L=L_i$. For an entire function $G$ let $\fP(G,i,\eta')$ be the property that $\log|G|_*\le\eta'L_i^2$ on $D(\mu_i,12L_i)$ and $\max_{D(\mu_i+x_{ij},\eta L_i)}\log|G|_*\ge-\eta'L_i^2$ for every $j$. By the deterministic part of that proof, if $L_i\ge L(\kappa_0)$ and $\fP(F,i,\eta)$ holds, then $\bad(\mu_i,L_i)$ does not occur. Let $Y_i=D(\mu_i,500L_i)$; these discs are pairwise disjoint. Put $F_i=F_{Y_i}$ and
+\[
+\Delta_i=\sup_{D(\mu_i,12L_i)}|F-F_i|_*,\qquad\fB_i=\{\Delta_i>e^{-\eta L_i^2}\},\qquad\fA_i=\{\fP(F_i,i,\tfrac\eta2)\text{ fails}\}.
+\]
+If $L_*$ is large, then $\fP(F_i,i,\frac\eta2)$ and $\Delta_i\le e^{-\eta L_i^2}$ imply $\fP(F,i,\eta)$. So $\bad(\mu_i,L_i)\subset\fA_i\cup\fB_i$.
+
+(1) \emph{We have $\P(\bigcap_{i\in I}\fB_i)\le\prod_{i\in I}Ce^{-L_i^4}$ for $I\subset\{1,\dots,N\}$.} Let $p_i=L_i^2$, an integer. By Markov's inequality and \eqref{eq:sub} the probability is at most
+\[
+\prod_{i\in I}\Bigl(e^{2\eta L_i^4}\,\frac{eL_i^2}\pi\Bigr)\int\!\!\cdots\!\!\int\E\prod_{i\in I}|\chi_i|^{2p_i}\prod_{i\in I}dm(z_i),\qquad \chi_i=F_{\C\setminus Y_i}(z_i)e^{-|z_i|^2/2},
+\]
+where $z_i$ runs over $D(\mu_i,13L_i)$. The variables $\chi_i$ are jointly circular complex Gaussian. By Wick's formula $\E\prod|\chi_i|^{2p_i}$ is the permanent of the matrix with entries $\E \chi_i\ov{\chi_j}$, in which the row and the column with index $i$ are repeated $p_i$ times. A permanent is at most the product of the absolute row sums, so $\E\prod_{i\in I}|\chi_i|^{2p_i}\le\prod_{i\in I}\bigl(\sum_{j\in I}p_j|\E \chi_i\ov{\chi_j}|\bigr)^{p_i}$. By \eqref{eq:K},
+\[
+|\E \chi_i\ov{\chi_j}|\le\frac1\pi\int_{\C\setminus(Y_i\cup Y_j)}e^{-|z_i-w|^2/2-|z_j-w|^2/2}\,dm(w).
+\]
+For these $w$ we have $|z_i-w|\ge487L_i$ and $|z_j-w|\ge487L_j$, and $\frac14|z_i-w|^2+\frac14|z_j-w|^2=\frac12|w-\frac12(z_i+z_j)|^2+\frac18|z_i-z_j|^2$. As $487^2/4>59000$, we get $|\E \chi_i\ov{\chi_j}|\le2e^{-59000(L_i^2+L_j^2)-|z_i-z_j|^2/8}$. The points $z_j$ have mutual distances at least $1$, hence $\sum_jp_j|\E \chi_i\ov{\chi_j}|\le Ce^{-59000L_i^2}$. So the probability is at most $\prod_{i\in I}e^{2\eta L_i^4}\,CL_i^4\,C^{L_i^2}e^{-59000L_i^4}\le\prod_{i\in I}Ce^{-L_i^4}$.
+
+(2) \emph{We have $\P(\fA_i)\le Ce^{-cL_i^4}$.} If $L_*$ is large, $\fP(F,i,\frac\eta4)$ and $\Delta_i\le e^{-\eta L_i^2}$ imply $\fP(F_i,i,\frac\eta2)$. The estimates of $\P(E_1^c)$ and $\P(E_2^c)$ in the proof of Lemma~\ref{lem:small}, with the thresholds $\pm\frac\eta4L^2$ in place of $\pm\eta L^2$ and with the same radii $\eta L$, show that $\fP(F,i,\frac\eta4)$ fails with probability at most $Ce^{-cL_i^4}$; here one uses $\frac12\eta^2\le\frac1{20}\eta$. And $\P(\fB_i)\le Ce^{-L_i^4}$ by (1).
+
+(3) The events $\fA_i$ are independent, because they depend on $V$ on disjoint sets. By the Cauchy--Schwarz inequality
+\[
+\P\Bigl(\bigcap_i\bad(\mu_i,L_i)\Bigr)\le\sum_{I}\P\Bigl(\bigcap_{i\notin I}\fA_i\Bigr)^{1/2}\P\Bigl(\bigcap_{i\in I}\fB_i\Bigr)^{1/2}\le2^N\prod_{i=1}^N\bigl(Ce^{-cL_i^4}\bigr)^{1/2}.\qedhere
+\]
+\end{proof}
+
+\section{A random partition into blocks}\label{s:blocks}
+
+\subsection{The centres}
+For $\lambda\ne\mu$ in $\Lambda$ write $\lambda\approx\mu$ if $|\lambda-\mu|\le\frac12\max(\cR(\lambda),\cR(\mu))$. By \eqref{eq:Lip}, $\max(\cR(\lambda),\cR(\mu))\le\cR(\lambda)+\frac1{100}|\lambda-\mu|$, so
+\begin{equation}\label{eq:approx}
+\lambda\approx\mu\quad\text{implies}\quad|\lambda-\mu|\le\min(\cR(\lambda),\cR(\mu)).
+\end{equation}
+Define $\cN\subset\Lambda$ by the greedy rule: \emph{$\lambda\in\cN$ if and only if no $\mu\approx\lambda$ with $\tau_\mu<\tau_\lambda$ belongs to $\cN$.} By Lemma~\ref{lem:chain} below, almost surely there is no infinite chain $\lambda_0\approx\lambda_1\approx\cdots$ with $\tau_{\lambda_0}>\tau_{\lambda_1}>\cdots$. Every point has finitely many neighbours in the relation $\approx$, by \eqref{eq:approx}. So, by K\"onig's lemma, only finitely many points can be reached from a given point by chains with decreasing labels. Hence the rule determines $\cN$ by recursion, as a measurable function of $\cR$ and $\tau$, and $\cN$ is a maximal set without two points in the relation $\approx$. (Lemma~\ref{lem:chain} concerns only $\cR$ and $\tau$, so there is no circularity.) Hence
+\begin{align}
+&\text{the discs }D(p,\tfrac14\cR(p)),\ p\in\cN,\text{ are pairwise disjoint};\label{eq:disj}\\
+&\text{for every }\lambda\in\Lambda\text{ there is }p\in\cN\text{ with }|\lambda-p|\le\cR(p).\label{eq:cover}
+\end{align}
+The first statement holds because $|p-p'|>\frac12\max(\cR(p),\cR(p'))\ge\frac14(\cR(p)+\cR(p'))$ for $p\ne p'$ in $\cN$. For the second one take $p=\lambda$, or $p\approx\lambda$ and use \eqref{eq:approx}.
+
+\subsection{Good radii}
+For finite $A\subset\Lambda$ let $W(A)=\sum|g(\mu\to\nu)|$, where the sum is over all $\mu\in A$, $\nu\in\Lambda\setminus A$ with $\mu\sim\nu$. Let $p\in\cN$, $R=\cR(p)$ and $A_t=\Lambda\cap D(p,t)$. For an edge $\{\mu,\nu\}$ the set of all $t$ for which exactly one end point is in $A_t$ is an interval of length at most $|\mu-\nu|=\sqrt\pi$. Hence $\int_0^{2R}W(A_t)\,dt\le\sqrt\pi\sum_{|\mu-p|\le2R}|g|(\mu)$. Let $L$ be the smallest element of $\cL$ with $L\ge2R$. As $2R\ge64$, we have $L<4R$. Since $L>\frac12\cR(p)$, the event $\bad(p,L)$ does not occur, and the last sum is at most $\kappa_0L^3\le64\kappa_0R^3$. Consequently $\int_0^{2R}W(A_t)\,dt\le114\kappa_0R^3$, and there are $t\in[R,2R]$ with $W(A_t)\le114\kappa_0R^2$ and $t'\in[\frac18R,\frac14R]$ with $W(A_{t'})\le912\kappa_0R^2$. The family of sets $A_t$, $t\in[R,2R]$, is finite. Let $A(p)$ be the smallest set in this family for which $W$ is minimal, and let $a(p)$ be the corresponding set for the interval $[\frac18R,\frac14R]$. Then $a(p)\subset A(p)$ and
+\begin{equation}\label{eq:W}
+W(A(p)),\,W(a(p))\le912\,\kappa_0\,\cR(p)^2 .
+\end{equation}
+The sets $a(p)$, $p\in\cN$, are pairwise disjoint by \eqref{eq:disj}, and the sets $A(p)$ cover $\Lambda$ by \eqref{eq:cover}.
+
+\subsection{The blocks}
+The \emph{owner} of $\lambda\in\Lambda$ is the unique $p\in\cN$ with $\lambda\in a(p)$, if there is one. Otherwise it is the $p\in\cN$ with $\lambda\in A(p)$ for which $\tau_p$ is smallest. There are only finitely many $p\in\cN$ with $\lambda\in A(p)$, because then $|\lambda-p|\le2\cR(p)\le2\cR(\lambda)+\frac1{50}|\lambda-p|$, so
+\begin{equation}\label{eq:21}
+|\lambda-p|\le2.1\,\cR(\lambda)\qquad\text{if }\lambda\in A(p).
+\end{equation}
+Let the \emph{block} $B(p)$ be the set of the points with owner $p$. The blocks form a partition of $\Lambda$, and
+\[
+\Lambda\cap D(p,\tfrac18\cR(p))\subset a(p)\subset B(p)\subset A(p)\subset D(p,2\cR(p)).
+\]
+Call $p,p'\in\cN$ \emph{near} if $|p-p'|\le2\cR(p)+2\cR(p')+2$. Then
+\begin{equation}\label{eq:near}
+\cR(p')\le2\cR(p),\quad\cR(p)\le2\cR(p'),\quad\text{and for given }p\text{ at most }3136\text{ points }p'\text{ are near }p .
+\end{equation}
+Indeed, $\cR(p')\le\cR(p)+\frac1{100}|p-p'|$ gives $0.98\,\cR(p')\le1.02\,\cR(p)+0.02$. The discs $D(p',\frac18\cR(p))\subset D(p',\frac14\cR(p'))$ are disjoint and lie in $D(p,7\cR(p))$, so their number is at most $56^2=3136$. We claim that, for a suitable choice of $\kappa_0$,
+\begin{equation}\label{eq:half}
+W(B(p))\le\tfrac12|B(p)|\qquad(p\in\cN).
+\end{equation}
+Let $\mu\in B(p)$, $\nu\notin B(p)$, $\mu\sim\nu$. The owner of a point is determined by the family of those sets $A(p')$, $a(p')$ that contain it, and by $\tau$. So some $A(p')$ or $a(p')$ contains exactly one of $\mu,\nu$. Then one of them is in $D(p',2\cR(p'))$, and $|\mu-p|\le2\cR(p)$, $|\mu-\nu|<2$, so $p'$ is near $p$. By \eqref{eq:W} and \eqref{eq:near},
+\[
+W(B(p))\le\sum_{p'\text{ near }p}\bigl(W(A(p'))+W(a(p'))\bigr)\le3136\cdot2\cdot912\,\kappa_0\,(2\cR(p))^2=:C_2\kappa_0\cR(p)^2 .
+\]
+On the other hand, for $\varrho=\frac18\cR(p)\ge4$ the squares $Q_\lambda$ with $\lambda\in\Lambda\cap D(p,\varrho)$ cover $D(p,\varrho-\sqrt{\pi/2})$, so $|B(p)|\ge(\varrho-\sqrt{\pi/2})^2\ge\frac14\varrho^2=\frac1{256}\cR(p)^2$. We fix $\kappa_0=\min(1,1/(512C_2))$. This is possible because $C_2$ does not depend on $\kappa_0$. This proves \eqref{eq:half}.
+
+\section{The matching: proof of Theorem~\ref{thm:main}(a), (b)}\label{s:match}
+
+For $p\ne p'$ in $\cN$ let $G(p\to p')=\sum g(\mu\to\nu)$, where the sum is over all $\mu\in B(p)$, $\nu\in B(p')$ with $\mu\sim\nu$. These are integers with $G(p'\to p)=-G(p\to p')$. Let $n(B)=\sum_{\mu\in B}n(\mu)$. By \eqref{eq:div} and \eqref{eq:half}, as the edges inside $B(p)$ cancel,
+\begin{equation}\label{eq:G}
+\sum_{p'}G(p\to p')=n(B(p))-|B(p)|,\qquad\sum_{p'}|G(p\to p')|\le W(B(p))\le\tfrac12|B(p)| .
+\end{equation}
+So the \emph{export} $E(p)=\sum_{p'}G(p\to p')^+$ satisfies $E(p)\le\frac12|B(p)|\le|B(p)|+\sum_{p'}G(p\to p')=n(B(p))$.
+
+\emph{Order of the zeros.} Order the zeros $a$ in $Q_\mu$ by the values of $\re(e^{-i\beta_\mu}a)$, which are almost surely distinct. The place of a zero in this order is its \emph{rank} in $Q_\mu$. Order the zeros in $\bigcup_{\mu\in B(p)}Q_\mu$ first by the lexicographic order of $\mu$ and then, inside $Q_\mu$, by their rank.
+
+\emph{Exchange.} Let $p'_1,p'_2,\dots$ be the points $p'$ with $G(p\to p')>0$, in the order of increasing $\tau_{p'}$. The first $G(p\to p'_1)$ zeros of the block $B(p)$ are sent to $p'_1$, the next $G(p\to p'_2)$ zeros to $p'_2$, and so on. This is possible because $E(p)\le n(B(p))$. The other zeros stay. After all exchanges $p$ holds
+\[
+n(B(p))-\sum_{p'}G(p\to p')^++\sum_{p'}G(p'\to p)^+=n(B(p))-\sum_{p'}G(p\to p')=|B(p)|
+\]
+zeros.
+
+\emph{Matching.} Order the zeros held by $p$ by the number $\tau$ of the centre of the block from which they come, and then by their order in that block. Match the $i$-th of them with the $i$-th point of $B(p)$ in the lexicographic order. This defines $b\colon\Lambda\to\cZ$. Every zero is held by exactly one $p$ and the blocks form a partition of $\Lambda$, so $b$ is a bijection. Put $\xi_\lambda=b(\lambda)-\lambda$. Then
+\begin{equation}\label{eq:14}
+|\xi_\lambda|\le14\,\cR(\lambda).
+\end{equation}
+Indeed, let $\lambda\in B(p)$ and $b(\lambda)\in Q_\mu$, $\mu\in B(p')$. If $p'\ne p$, then $G(p'\to p)>0$, so $B(p')$ and $B(p)$ contain neighbouring points, $|p-p'|\le2\cR(p)+2\cR(p')+\sqrt\pi$, and $p,p'$ are near. In both cases $\cR(p')\le2\cR(p)$ and
+\[
+|\xi_\lambda|\le|\lambda-p|+|p-p'|+|p'-\mu|+\sqrt{\pi/2}\le4\cR(p)+4\cR(p')+4\le13\,\cR(p).
+\]
+Finally $\cR(p)\le\cR(\lambda)+\frac2{100}\cR(p)$, so $13\,\cR(p)\le14\,\cR(\lambda)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a), (b)]
+All steps are defined through $(M,\tau,\beta)$ by measurable rules that commute with the shifts of $\Lambda$. So $\xi_\lambda=\Psi((X_{\lambda+\mu})_\mu)$ with a measurable function $\Psi$, by Section~\ref{ss:labels}. Statement (a) holds because $b$ is a bijection onto the zero set of $F$. By \eqref{eq:14} and \eqref{eq:Rtail}, $\P\{|\xi_\lambda|>R\}\le\P\{\cR(\lambda)>R/14\}\le Ce^{-cR^4}$.
+\end{proof}
+
+\section{The matching is computed locally}\label{s:locality}
+
+For $\lambda\in\Lambda$ and $r\ge32000$ let $\cC_r(\lambda)$ be the event that there is a chain $\lambda_0\approx\lambda_1\approx\dots\approx\lambda_N$ in $\Lambda$ with $\tau_{\lambda_0}>\tau_{\lambda_1}>\dots>\tau_{\lambda_N}$, $|\lambda_0-\lambda|\le r/10$ and $|\lambda_N-\lambda|>r/5$. Let
+\[
+\cK_r(\lambda)=\{\cR\le r/1000\text{ on }\Lambda\cap D(\lambda,r/2)\}\setminus\cC_r(\lambda).
+\]
+
+\begin{lemma}\label{lem:chain}
+$\P(\cK_r(\lambda)^c)\le Ce^{-cr}$ for all $\lambda\in\Lambda$ and $r\ge32000$. Almost surely there is no infinite chain $\lambda_0\approx\lambda_1\approx\cdots$ with $\tau_{\lambda_0}>\tau_{\lambda_1}>\cdots$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Rtail}, $\cR>r/1000$ somewhere on $\Lambda\cap D(\lambda,r/2)$ with probability at most $Cr^2e^{-cr^4}$. Let $T\in\cL$ be a large absolute constant, $T\ge2L_*$, and let $r$ be large, depending on $T$; for the other $r$ we enlarge $C$. Let $\cC_r(\lambda)$ occur, and let $\lambda_N$ be the first point of the chain outside $D(\lambda,r/5)$. By \eqref{eq:approx}, $|\lambda_{i+1}-\lambda_i|\le\cR(\lambda_i)$.
+
+\emph{Case A: $N\ge n_1:=\lceil r/(100T)\rceil$.} Then there are distinct points $\lambda_0,\dots,\lambda_{n_1}$ with $|\lambda_0-\lambda|\le r/10$, with decreasing labels $\tau$ and with $|\lambda_{i+1}-\lambda_i|\le\cR(\lambda_i)$ for $i<n_1$. The labels $\tau$ are independent of $M$, and they decrease along a fixed sequence of distinct points with probability $1/(n_1+1)!$. The probability of an intersection of $n_1$ events is at most the geometric mean of their probabilities. So \eqref{eq:Rtail} gives, for fixed points,
+\[
+\P\bigl\{|\lambda_{i+1}-\lambda_i|\le\cR(\lambda_i)\text{ for }i<n_1\bigr\}\le C\prod_{i<n_1}\exp\bigl(-\tfrac c{n_1}|\lambda_{i+1}-\lambda_i|^4\bigr).
+\]
+Since $\sum_{v\in\Lambda}\exp(-c|v|^4/n_1)\le C\sqrt{n_1}$, the probability of Case~A is at most
+\[
+Cr^2\,\frac{(C\sqrt{n_1})^{n_1}}{(n_1+1)!}\le Cr^2\Bigl(\frac{C}{\sqrt{n_1}}\Bigr)^{n_1}\le Ce^{-cr}.
+\]
+
+\emph{Case B: $N<r/(100T)$.} Call $i<N$ \emph{big} if $\cR(\lambda_i)>T$. For big $i$ let $(\mu_i,L_i)$ be the pair in \eqref{eq:attained} for $z=\lambda_i$. So $\bad(\mu_i,L_i)$ occurs, $L_i>T/2$, $|\lambda_i-\mu_i|<200L_i$ and $|\lambda_{i+1}-\lambda_i|\le2L_i$. Choose greedily, the largest $L$ first, a set $\cE$ of these pairs with pairwise disjoint discs $D(\mu,10^3L)$, $(\mu,L)\in\cE$, such that for every big $i$ there is a pair $(\mu,L)=:\mathrm{rep}(i)\in\cE$ with $L\ge L_i$ and $D(\mu_i,10^3L_i)\cap D(\mu,10^3L)\ne\emptyset$. Then $\lambda_i,\lambda_{i+1}\in D(\mu,2202L)$.
+
+We follow the chain, starting at $i=0$, until $i=N$. If $i$ is not big, we make the \emph{small move} from $\lambda_i$ to $\lambda_{i+1}$, of length at most $T$. If $i$ is big and $\mathrm{rep}(i)=(\mu,L)$, let $i^*\ge i+1$ be the last index $\le N$ with $\lambda_{i^*}\in D(\mu,2202L)$, and make the \emph{big move} from $\lambda_i$ to $\lambda_{i^*}$, of length at most $4404L$. The pair $(\mu,L)$ is not used again: if $j\ge i^*$ is big and $\mathrm{rep}(j)=(\mu,L)$, then $\lambda_{j+1}\in D(\mu,2202L)$, which contradicts the choice of $i^*$. So we get a path from $\lambda_0$ to $\lambda_N$ with fewer than $r/(100T)$ small moves and with big moves that belong to different pairs in $\cE$. As $|\lambda_N-\lambda_0|\ge r/10$ and the small moves have total length at most $r/100$, the big moves satisfy $\sum L\ge c_2r$ with $c_2=0.09/4404$.
+
+We sum over all such paths. There are at most $(r+2)^2$ choices for $\lambda_0$ and at most $2^{n+k}$ choices for the sequence of types of $n$ small and $k$ big moves. There are at most $(T+2)^2$ choices for the end of a small move. For a big move from $y$ with parameter $L\in\cL$, $L>T/2$, there are at most $CL^4$ choices of $\mu$ and of the end point $y'$, since $|y-\mu|,|y'-\mu|\le2202L$. For given data the probability that $\bad(\mu,L)$ occurs for all pairs is at most $\prod Ce^{-cL^4}$ by Lemma~\ref{lem:joint}. Here $\prod e^{-cL^4/2}\le e^{-(c/16)T^3\sum L}\le e^{-(cc_2/16)T^3r}$. So the probability of Case~B is at most
+\begin{multline*}
+(r+2)^2e^{-(cc_2/16)T^3r}\sum_{n<r/(100T)}\bigl(2(T+2)^2\bigr)^n\sum_{k\ge0}\Bigl(2\sum_{L\in\cL,\,L>T/2}CL^4e^{-cL^4/2}\Bigr)^k\\
+\le4(r+2)^2\exp\Bigl(-\frac{cc_2}{16}T^3r+\frac r{100T}\log\bigl(2(T+2)^2\bigr)\Bigr)\le4(r+2)^2e^{-r},
+\end{multline*}
+if $T$ is a sufficiently large absolute constant; note that $c$, $c_2$ and $C$ do not depend on $T$.
+
+An infinite chain with decreasing labels consists of distinct points, so $\cC_r(\lambda_0)$ occurs for all large $r$. For each $\lambda_0$ this has probability zero.
+\end{proof}
+
+\emph{Local data.} Let $P$ be an entire function without zeros on $\GG\cap D(\lambda,r+2)$. For $\mu\in\Lambda\cap D(\lambda,r)$ and $\nu\sim\mu$ let $n_P(\mu)$ be the number of zeros of $P$ in $Q_\mu$, and let $g_P(\mu\to\nu)$ be the number defined as in \eqref{eq:g} with $P/\sigma$ in place of $M=F/\sigma$. Lemma~\ref{lem:flow} holds for these numbers; the winding number of $P/\sigma$ along $\partial Q_\mu$ is $n_P(\mu)-1$ also if $P(\mu)=0$. Let $\cD_{\lambda,r}(P)$ be the family of all these integers together with the order relation of the numbers $\tau_\mu$, $\mu\in\Lambda\cap D(\lambda,r)$, where $\mu$ is replaced by $\mu-\lambda$ as an index. So $\cD_{\lambda,r}(P)$ is an element of a countable set.
+
+\begin{lemma}\label{lem:data}
+Let $r\ge32000$. There is a map $\Gamma_r$ from this countable set to $(\Lambda\cap D(0,r))\times\N$ such that for every $\lambda\in\Lambda$ the following holds on the event $\cK_r(\lambda)$: if $\Gamma_r(\cD_{\lambda,r}(F))=(\kappa,i)$, then $b(\lambda)$ is the zero of $F$ of rank $i$ in $Q_{\lambda+\kappa}$.
+\end{lemma}
+
+\begin{proof}
+Since all rules commute with the shifts of $\Lambda$, it suffices to show the following for $\lambda=0$. If two configurations $(V,\tau,\beta)$ and $(V',\tau',\beta')$ in $\cK_r(0)$ have the same data $\cD_{0,r}$, then the zeros matched with the point $0$ lie in the same square $Q_\kappa$ and have the same rank; here $|\kappa|\le r$ by \eqref{eq:14}. For values of the data that do not occur on $\cK_r(0)$ we define $\Gamma_r$ arbitrarily. Let $\cR',\cN',\dots$ be the objects belonging to the second configuration, and let $\rho=r/1000\ge32$.
+
+\emph{Step 1: $\cR=\cR'$ on $\Lambda\cap D(0,r/4)$.} Let $|\mu|\le r/4$, and let $\bad(\mu',L)$ occur for the first configuration, with $2L-\frac1{100}|\mu-\mu'|>32$. We claim that $|\mu'|\le r/2$. Otherwise let $y$ be the point of the segment $[\mu,\mu']$ with $|y|=r/2-2$ and let $\mu''\in\Lambda$ be a lattice point nearest to $y$. Then $|\mu''-y|<2$, so $|\mu''|\le r/2$ and $\cR(\mu'')\le\rho$. As $|y-\mu|\ge r/4-2$, we get
+\[
+32<2L-\frac{|\mu'-y|}{100}-\frac{|y-\mu|}{100}\le2L-\frac{|\mu'-\mu''|}{100}+0.04-\frac r{400}\le\cR(\mu'')+0.04-2.5\rho<0,
+\]
+a contradiction. Hence $|\mu'|\le r/2$, $2L\le\cR(\mu')\le\rho$ and $D(\mu',L)\subset D(0,r)$. So the event $\bad(\mu',L)$ is determined by the data, and it occurs also for the second configuration. By symmetry the suprema that define $\cR(\mu)$ and $\cR'(\mu)$ are equal.
+
+\emph{Step 2: $\cN=\cN'$ in $D(0,r/10)$.} Let $\mu\in\Lambda\cap D(0,r/10)$. Whether $\mu\in\cN$ is decided by recursion over the points that can be reached from $\mu$ by chains with decreasing labels. As $\cC_r(0)$ does not occur, these points lie in $D(0,r/5)$. By \eqref{eq:approx} their neighbours in the relation $\approx$ are at distance at most $\rho$ from them, hence in $D(0,r/4)$. There $\cR=\cR'$ by Step~1, and the order of the labels is the same. So both recursions are the same.
+
+\emph{Step 3: the blocks.} Let $\lambda'\in\Lambda\cap D(0,30\rho)$. If $\lambda'\in A(p)$, then $|\lambda'-p|\le2.1\rho$ by \eqref{eq:21}. So the possible owners of $\lambda'$ lie in $D(0,33\rho)\subset D(0,r/10)$. They are the same for both configurations, and their sets $A(p)$, $a(p)$ are determined by $\cR(p)$ and by the same integers $g$. So the owners agree on $\Lambda\cap D(0,30\rho)$. The block $B(p)$ of the point $0$ lies in $D(0,4.2\rho)$, the blocks adjacent to it lie in $D(0,8.4\rho+2)$, and the blocks adjacent to those lie in $D(0,12.6\rho+4)\subset D(0,30\rho)$. The square and the rank of $b(0)$ are determined by these blocks, by the integers $g$ on their edges, by the integers $n$ in $B(p)$ and in the blocks adjacent to $B(p)$, and by the order of the labels $\tau$. So they are the same for both configurations.
+\end{proof}
+
+For an entire function $P$ without zeros on $\GG\cap D(\lambda,r+2)$ let $\Phi_{\lambda,r}(P)=a-\lambda$, where $a$ is the zero of $P$ of rank $i$ in $Q_{\lambda+\kappa}$ and $(\kappa,i)=\Gamma_r(\cD_{\lambda,r}(P))$. If there is no such zero, or if $P$ has zeros on $\GG\cap D(\lambda,r+2)$, let $\Phi_{\lambda,r}(P)=0$. (If two zeros in $Q_\mu$ have the same value of $\re(e^{-i\beta_\mu}a)$, we order them lexicographically; multiple zeros are repeated. The notation does not show that $\cD_{\lambda,r}(P)$ and $\Phi_{\lambda,r}(P)$ also depend on the labels $\tau_\mu$, and $\Phi_{\lambda,r}(P)$ on the labels $\beta_\mu$, with $|\mu-\lambda|\le r$.) By Lemmas~\ref{lem:chain} and~\ref{lem:data},
+\begin{equation}\label{eq:Phi}
+\xi_\lambda=\Phi_{\lambda,r}(F)\ \text{ on }\cK_r(\lambda),\qquad\P\{\xi_\lambda\ne\Phi_{\lambda,r}(F)\}\le Ce^{-cr}.
+\end{equation}
+
+\section{Stability under small perturbations}\label{s:stab}
+
+\begin{lemma}\label{lem:stab}
+For $\lambda\in\Lambda$ and large $r$ there is an event $\cG_r(\lambda)$, depending on $F$ and $\beta$, with $\P(\cG_r(\lambda)^c)\le Ce^{-r/4}$, on which the following holds.
+\begin{enumerate}
+\item[($\alpha$)] We have $|F|_*\le r$ on $D(\lambda,r+6)$. The zeros of $F$ in $D(\lambda,r+2)$ are simple, their mutual distances are at least $e^{-r}$, and $|(T_aF)'(0)|\ge e^{-r/2}$ at each such zero $a$.
+\item[($\beta$)] Let $P$ be entire with $|P|_*\le e^{-r^2/8}$ on $D(\lambda,r+3)$. Then $F+P$ has no zeros on $\GG\cap D(\lambda,r+2)$, and $\cD_{\lambda,r}(F+P)=\cD_{\lambda,r}(F)$. If $a$ is a zero of $F$ in $Q_\mu$, $|\mu-\lambda|\le r$, then $F+P$ has exactly one zero $\tilde a$ in $D(a,e^{-r^2/10})$. We have $\tilde a\in Q_\mu$, all zeros of $F+P$ in $Q_\mu$ are of this form, and $\tilde a$ has the same rank as $a$.
+\item[($\gamma$)] In \textup{($\beta$)}, $|(T_{\tilde a}(F+P))'(0)|\ge\frac12e^{-r/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We may take $\lambda=0$. The event $\cG_r(0)$ is defined by the following conditions (G0)--(G4).
+
+(G0) $|F|_*\le r$ on $D(0,r+6)$. By \eqref{eq:mom} this fails with probability at most $Cr^2e^{-r^2/2}$. It implies that for $|z|\le r+4$ the function $H=T_zF$ satisfies $|H|\le e^2r$ on $D(0,2)$, so $|H'|,|H''|\le Cr$ on $D(0,1)$, and $\bigl||F|_*(z+w)-|F|_*(z)\bigr|\le Cr|w|$ for $|w|\le1$.
+
+(G1) $|F|_*\ge\frac12e^{-r}$ on $\GG\cap D(0,r+3)$. Take a net of at most $Cr^2e^{3r/2}$ points on this part of $\GG$ with spacing $e^{-3r/2}$. At each of them $\P\{|F|_*(z)\le e^{-r}\}\le e^{-2r}$. So with probability at least $1-Cr^2e^{-r/2}$ we have $|F|_*>e^{-r}$ on the net, and with (G0) $|F|_*\ge e^{-r}-Cre^{-3r/2}$ on $\GG\cap D(0,r+3)$.
+
+(G2) $h(v)\in[e^{-r},1-e^{-r}]$ for $v\in\Lambda^*\cap D(0,r+3)$. As $h(v)$ is uniformly distributed on $[0,1)$, this fails with probability at most $Cr^2e^{-r}$.
+
+(G3) $|(T_aF)'(0)|\ge e^{-r/2}$ for each zero $a\in D(0,r+3)$ of $F$. Suppose that (G0) holds and that this fails for $a$. Let $z$ be a point nearest to $a$ in a net of spacing $e^{-2r}$ in $D(0,r+4)$, with at most $Cr^2e^{4r}$ points. Let $H=T_aF$ and $w=z-a$, so $|w|\le e^{-2r}$. Then $|T_zF(0)|=|F|_*(z)\le Cr|w|$. By \eqref{eq:T}, $T_zF$ is a unimodular multiple of $T_wH$, so
+\[
+|(T_zF)'(0)|=|H'(w)-\ov wH(w)|\,e^{-|w|^2/2}\le e^{-r/2}+Cr|w|\le2e^{-r/2}.
+\]
+Since $T_zF(0)$ and $(T_zF)'(0)$ are independent standard complex Gaussian variables, for fixed $z$ this has probability at most $(Cre^{-2r})^2(2e^{-r/2})^2$. Summing over the net we get at most $Cr^4e^{-r}$. (The same argument for a fixed disc, with nets of spacing tending to $0$ and with $(T_aF)'(0)=0$, shows that almost surely all zeros of $F$ are simple.)
+
+(G4) $|\re(e^{-i\beta_\mu}(a-a'))|\ge3e^{-r^2/10}$ for any two zeros $a\ne a'$ of $F$ in the same square $Q_\mu$, $|\mu|\le r$. By (G0) and (G3), $H=T_aF$ satisfies $|H(w)|\ge e^{-r/2}|w|-Cr|w|^2>0$ for $0<|w|\le e^{-r}$. So the zeros in $D(0,r+3)$ have mutual distances at least $e^{-r}$, and there are at most $Cr^2e^{2r}$ of them. Since $\beta_\mu$ is uniform and independent of $F$, (G4) fails with probability at most $Cr^4e^{4r}\cdot Ce^{-r^2/10}/e^{-r}$, if (G0) and (G3) hold.
+
+The sum of all these probabilities is at most $Ce^{-r/4}$, and ($\alpha$) holds.
+
+($\beta$) Let $\tilde F=F+P$. On $\GG\cap D(0,r+3)$ we have $|P/F|\le\vartheta:=2e^{r-r^2/8}<\frac1{10}$. So $\tilde F\ne0$ there, and $\chi=\Arg(\tilde F/F)\in(-2\vartheta,2\vartheta)$ is continuous. For a side $[v_1,v_2]$ of $Q_\mu$, $|\mu|\le r$, the number $f$ changes by $(\chi(v_2)-\chi(v_1))/2\pi$ if $F$ is replaced by $\tilde F$. By (G2) and since $2\vartheta<2\pi e^{-r}$, the number $h(v)$ changes by $\chi(v)/2\pi$ at the vertices. Hence $g_{\tilde F}=g_F$, and $n_{\tilde F}(\mu)=n_F(\mu)$ by \eqref{eq:div}. So the data are the same.
+
+Let $a\in Q_\mu$ be a zero of $F$. By (G0) and (G1) its distance to $\GG$ is at least $ce^{-r}/r$. On the circle $|w|=\delta:=e^{-r^2/10}$ we have $|T_aF(w)|\ge e^{-r/2}\delta-Cr\delta^2\ge\frac12e^{-r/2}\delta>2e^{-r^2/8}\ge|T_aP(w)|$. By Rouch\'e's theorem $\tilde F$ has exactly one zero in $D(a,\delta)$. These discs are disjoint and contained in $Q_\mu$. As $n_{\tilde F}(\mu)=n_F(\mu)$, there are no other zeros of $\tilde F$ in $Q_\mu$. By (G4) the ranks are preserved.
+
+($\gamma$) As in (G3), $|(T_{\tilde a}F)'(0)|\ge|(T_aF)'(0)|-Cr\delta$, and $|(T_{\tilde a}P)'(0)|\le Ce^{-r^2/8}$ by Cauchy's inequality.
+\end{proof}
+
+\begin{lemma}\label{lem:trunc}
+Let $\lambda\in\Lambda$, let $r$ be large, and let $Y$ contain all squares $Q_\mu$ with $|\mu-\lambda|\le2r$. Then $\P\{\sup_{D(\lambda,r+3)}|F-F_Y|_*>e^{-r^2/4}\}\le Ce^{-r^2/4}$.
+\end{lemma}
+
+\begin{proof}
+For $|z-\lambda|\le r+4$ the distance of $z$ to $\C\setminus Y$ is at least $r-6$. So $\E|F_{\C\setminus Y}|_*(z)^2\le e^{-(r-6)^2}$ by \eqref{eq:FY}, and \eqref{eq:sub} with $p=1$ gives $\E\sup_{D(\lambda,r+3)}|F_{\C\setminus Y}|_*^2\le Cr^2e^{-(r-6)^2}$. Use Chebyshev's inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(c)]
+Let $r$ be large, let $Y$ be the union of the squares $Q_\mu$ with $|\mu-\lambda|\le2r$, and let $\hat\xi_\lambda=\Phi_{\lambda,r}(F_Y)$. This is a function of the labels $X_\mu$ with $|\mu-\lambda|\le2r$, and by Lemma~\ref{lem:equi} it is the same function for all $\lambda$, up to the shift. Suppose that $\cK_r(\lambda)$ and $\cG_r(\lambda)$ occur and that $|F-F_Y|_*\le e^{-r^2/4}$ on $D(\lambda,r+3)$. By \eqref{eq:14}, $|\xi_\lambda|\le14r/1000$, so $b(\lambda)\in Q_\mu$ with $|\mu-\lambda|\le r$. By Lemma~\ref{lem:stab}($\beta$) with $P=F_Y-F$, $\cD_{\lambda,r}(F_Y)=\cD_{\lambda,r}(F)$. So $\lambda+\xi_\lambda=\lambda+\Phi_{\lambda,r}(F)$ and $\lambda+\hat\xi_\lambda$ are the zeros of the same rank of $F$ and of $F_Y$ in the same square, and $|\xi_\lambda-\hat\xi_\lambda|\le e^{-r^2/10}$. By Lemmas~\ref{lem:chain}, \ref{lem:stab} and~\ref{lem:trunc} the exceptional probability is at most $Ce^{-cr}$. This is (c) with $2r$ in place of $r$. For small $r$ let $\xi^{(r)}_\lambda=0$ and take $C$ large.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:decay}(i)]
+We use only (b) and (c) of Theorem~\ref{thm:main}. We may assume that $d\ge3$. For $\lambda\in A$ let $\hat\xi_\lambda=\xi_\lambda^{(d/3)}$. For $\mu\in B$ let $d_\mu=\dist(\mu,A)\ge d$ and $\hat\xi_\mu=\xi_\mu^{(d_\mu/2)}$. The first variables depend on the labels in the discs $D(\lambda,d/3)$, $\lambda\in A$, and the second ones on the labels in the discs $D(\mu,d_\mu/2)$, $\mu\in B$. As $|\mu-\lambda|\ge d_\mu>\frac12d_\mu+\frac13d$, these discs are disjoint. So $\hat\xi_A$ and $\hat\xi_B$ are independent, and $\cov(\varphi(\hat\xi_A),\psi(\hat\xi_B))=0$. Let $\cH$ be the event that $|\xi_\lambda-\hat\xi_\lambda|>e^{-cd^2/9}$ for some $\lambda\in A$ or $|\xi_\mu-\hat\xi_\mu|>e^{-cd_\mu^2/4}$ for some $\mu\in B$. By (c),
+\[
+\P(\cH)\le C|A|e^{-cd/3}+\sum_{\mu\in B}Ce^{-cd_\mu/2}\le C|A|e^{-cd/3}+C\sum_{\lambda\in A}\ \sum_{\mu\in\Lambda,\,|\mu-\lambda|\ge d}e^{-c|\mu-\lambda|/2}\le C|A|e^{-c'd}.
+\]
+Outside $\cH$ the arguments of $\varphi$ and $\psi$ change by at most $e^{-cd^2/9}$ in the sup norms if $\xi$ is replaced by $\hat\xi$. As $|\varphi|,|\psi|\le1$,
+\[
+|\cov(\varphi(\xi_A),\psi(\xi_B))|\le2\E|\varphi(\xi_A)-\varphi(\hat\xi_A)|+2\E|\psi(\xi_B)-\psi(\hat\xi_B)|\le4e^{-cd^2/9}+8\P(\cH)\le C|A|e^{-c''d}.
+\]
+
+For the second claim let $r=\frac15|\lambda-\mu|$; we may assume that $r\ge2$. The variables $\hat\xi_\lambda=\xi_\lambda^{(2r)}$ and $\hat\xi_\mu=\xi_\mu^{(2r)}$ are independent, since $4r<|\lambda-\mu|$. Let $\xi^\circ_\lambda=\hat\xi_\lambda$ if $|\hat\xi_\lambda|\le r$ and $\xi^\circ_\lambda=0$ otherwise, and define $\xi_\mu^\circ$ in the same way. If $|\xi_\lambda-\hat\xi_\lambda|\le e^{-cr^2}$ and $|\xi_\lambda|\le r-1$, then $|\xi_\lambda-\xi_\lambda^\circ|\le e^{-cr^2}$. In all cases $|\xi_\lambda-\xi_\lambda^\circ|^2\le2|\xi_\lambda|^2+2r^2$. By (b), (c) and the Cauchy--Schwarz inequality $\E|\xi_\lambda-\xi_\lambda^\circ|^2\le Ce^{-c'r}$. As $\xi_\lambda^\circ$ and $\xi_\mu^\circ$ are independent and all second moments are at most $Cr^2$, the claim follows from the Cauchy--Schwarz inequality.
+\end{proof}
+
+\section{Total variation: proof of Theorem~\ref{thm:decay}(ii)}\label{s:tv}
+
+Let $r=d/5$, $A\cup B=\{\lambda_1,\dots,\lambda_k\}$ and $k=|A|+|B|$. If $r$ is smaller than a given absolute constant or if $k>e^{r/10}=e^{d/50}$, the bound is trivial for large $C$ and $c\le\frac1{50}$. So let $r$ be large and $k\le e^{r/10}$. Let $Y_A$ be the union of all squares $Q_\mu$ with $|\mu-\lambda|\le2r$ for some $\lambda\in A$, and define $Y_B$ in the same way. These sets are disjoint. Put $F_j=F_{Y_A}$ if $\lambda_j\in A$ and $F_j=F_{Y_B}$ if $\lambda_j\in B$, and let
+\[
+\xi''_j=\Phi_{\lambda_j,r}(F),\qquad\xi'_j=\Phi_{\lambda_j,r}(F_j)\qquad(1\le j\le k).
+\]
+The families $(\xi'_j)_{\lambda_j\in A}$ and $(\xi'_j)_{\lambda_j\in B}$ are functions of the labels in disjoint sets of squares, so they are independent. By \eqref{eq:Phi}, $\xi''_j=\xi_{\lambda_j}$ for all $j$ outside an event of probability at most $Cke^{-cr}$. We shall prove that the laws of $\xi''=(\xi''_j)_j$ and $\xi'=(\xi'_j)_j$ satisfy
+\begin{equation}\label{eq:tv}
+\|P_{\xi''}-P_{\xi'}\|_\TV\le Cke^{-cr}.
+\end{equation}
+Then the law of $(\xi_A,\xi_B)$ and the law of $\xi'$ differ in total variation by at most $Cke^{-cr}$, and the same holds for the marginals. Since $P_{\xi'}$ is a product, Theorem~\ref{thm:decay}(ii) follows.
+
+\emph{Plan.} We move $V$ by a small function in $L^2(\C)$ that depends on $V$, so that the zeros of the new function $F$ that are used by $\xi''$ become exactly the zeros of the functions $F_j$ that are used by $\xi'$. To compute the density of the image we freeze the directions of the shift, by rounding finitely many linear functionals of $F$.
+
+\subsection{The good event}
+Let $\cQ=\{\mu\in\Lambda:|\mu-\lambda_j|\le2r\text{ for some }j\}$, so that $Y:=Y_A\cup Y_B=\bigcup_{\mu\in\cQ}Q_\mu$ and $\#\cQ\le Ckr^2$. For an entire function $P$ let $c_n(P;\mu)$ be the numbers with $T_\mu P(\zeta)=\sum_nc_n(P;\mu)\zeta^n/\sqrt{n!}$. Let $I=\{(\mu,n):\mu\in\cQ,\ 0\le n\le r^2\}$; then $\#I\le Ckr^4$. Put
+\[
+\delta=e^{-r^2/10},\qquad\eps=e^{-r^2/90},\qquad\varpi=e^{-r^2/100},
+\]
+so $\delta\ll\eps\ll\varpi$. Let $\theta=(\theta_\iota)_{\iota\in I}$ be independent and uniform on $[0,1)^2$, independent of $(V,\tau,\beta)$. For $\iota\in I$ let $R_\iota\colon\C\to\eps(\Z^2+\theta_\iota)\subset\C$ be the rounding of the real and of the imaginary part to the nearest point of the shifted grid. Let $\hat x=(\hat x_\iota)_{\iota\in I}$ with $\hat x_{\mu,n}=R_{\mu,n}(c_n(F;\mu))$. Let $\cG$ be the event that the following holds for all $j\le k$ and all $\iota=(\mu,n)\in I$:
+\begin{enumerate}
+\item[(g1)] $\cG_r(\lambda_j)$ and $\cK_r(\lambda_j)$ occur;
+\item[(g2)] $|F-F_j|_*\le e^{-r^2/4}$ on $D(\lambda_j,r+3)$;
+\item[(g3)] $|F|_*(z)\le r(1+|z-\lambda_j|)$ for all $z\in\C$;
+\item[(g4)] the real and the imaginary part of $c_n(F;\mu)$ have distance more than $e^{-r^2/5}$ from the discontinuities of the rounding $R_\iota$.
+\end{enumerate}
+Then $\P(\cG^c)\le Cke^{-cr}$. For (g1) and (g2) this follows from Lemmas~\ref{lem:stab}, \ref{lem:chain} and~\ref{lem:trunc}. For (g3) use \eqref{eq:mom} with $t=\frac12r(1+|x-\lambda_j|)$ on the discs $D(x,1)$, $x\in\Z^2$, and sum over $x$ and $j$. For (g4), given $F$, the probability of failure is at most $\#I\cdot4e^{-r^2/5}/\eps$, as $\theta$ is independent of $F$.
+
+Let $\cG$ occur. By \eqref{eq:Phi} and \eqref{eq:14}, the points $b_j:=\lambda_j+\xi''_j=b(\lambda_j)$ are $k$ \emph{distinct} zeros of $F$, and $|b_j-\lambda_j|\le14r/1000\le r/2-2$. By Lemma~\ref{lem:stab}($\beta$) with $P=F_j-F$, the point $a_j:=\lambda_j+\xi'_j$ is the zero of $F_j$ in the same square and of the same rank as $b_j$, and $|a_j-b_j|\le\delta$. By Lemma~\ref{lem:stab}($\alpha$), $|b_i-b_j|\ge e^{-r}$ for $i\ne j$.
+
+\subsection{The frozen function and interpolation}
+For $\mu\in\cQ$ let $\hat H_\mu$ be the entire function with $T_\mu\hat H_\mu(\zeta)=\sum_{0\le n\le r^2}\hat x_{\mu,n}\zeta^n/\sqrt{n!}$, and put
+\[
+G(z)=\frac1\pi\sum_{\mu\in\cQ}\int_{Q_\mu}e^{z\ov w}\,\hat H_\mu(w)\,e^{-|w|^2}\,dm(w).
+\]
+The function $G$ is entire and is determined by $\theta$ and $\hat x$. On $\cG$ we have
+\begin{equation}\label{eq:Gapp}
+|G-F|_*\le C\eps\ \text{ on }\bigcup_jD(\lambda_j,r+6),\qquad|G|_*(z)\le Cr^2e^{-\dist(z,Y)^2/4}\ \text{ for all }z\in\C .
+\end{equation}
+\emph{Proof.} Let $\mu\in\cQ$. By (g3), $|F|_*\le3r^2$ on $D(\mu,3)$, so $|c_n(F;\mu)|/\sqrt{n!}\le Cr^23^{-n}$ by Cauchy's inequality. For $w=\mu+\zeta\in Q_\mu$ we have $|\zeta|<1.3$ and
+\[
+|\hat H_\mu-F|_*(w)\le\sum_{n\le r^2}\eps\frac{|\zeta|^n}{\sqrt{n!}}+\sum_{n>r^2}Cr^2\Bigl(\frac{1.3}3\Bigr)^n\le C\eps .
+\]
+In particular $|\hat H_\mu|_*\le4r^2$ on $Q_\mu$. As $|e^{z\ov w}|e^{-|z|^2/2-|w|^2/2}=e^{-|z-w|^2/2}$, we get
+\[
+|G|_*(z)\le\frac1\pi\int_Y4r^2e^{-|z-w|^2/2}\,dm(w)\le16r^2e^{-\dist(z,Y)^2/4}.
+\]
+The mean value property of $T_zF$ gives $F(z)=\frac1\pi\int_\C e^{z\ov w}F(w)e^{-|w|^2}dm(w)$, and the integral converges absolutely by (g3). For $z\in D(\lambda_j,r+6)$ the distance to $\C\setminus Y$ is at least $r-8$. So
+\[
+|G-F|_*(z)\le\frac1\pi\int_YC\eps\,e^{-|z-w|^2/2}dm(w)+\frac1\pi\int_{|w-z|\ge r-8}r(1+|w-\lambda_j|)\,e^{-|z-w|^2/2}dm(w)\le C\eps .\qed
+\]
+
+By Lemma~\ref{lem:stab}($\alpha$), $|T_{b_j}F(w)|\ge\frac12e^{-r/2}|w|$ for $|w|\le4\varpi$. Since $\eps/\varpi=e^{-r^2/900}$, Rouch\'e's theorem and \eqref{eq:Gapp} show that for every radius in $[\varpi,4\varpi]$ the function $G$ has exactly one zero in the disc of this radius about $b_j$. Let $\omega_j$ be the zero of $G$ in $D(b_j,\varpi)$ and $m_j=1/(T_{\omega_j}G)'(0)$. As $|(T_{\omega_j}(G-F))'(0)|\le C\eps$ and $|(T_{\omega_j}F)'(0)|\ge e^{-r/2}-Cr\varpi$, we have $|m_j|\le2e^{r/2}$. Moreover
+\begin{equation}\label{eq:omega}
+\begin{gathered}
+|a_j-\omega_j|\le2\varpi,\quad\omega_j\text{ is the only zero of }G\text{ in }D(a_j,2\varpi),\quad|\omega_i-\omega_j|\ge\tfrac12e^{-r}\ (i\ne j),\\
+\bigl||G|_*(z)-|G|_*(z')\bigr|\le Cr|z-z'|\quad\text{for }z\in D(\lambda_j,r+3),\ |z-z'|\le1 .
+\end{gathered}
+\end{equation}
+Let $\ell_j(z)=m_jG(z)/(z-\omega_j)$. This is an entire function with $\ell_j(\omega_i)=0$ for $i\ne j$ and $T_{\omega_j}\ell_j(0)=m_jG'(\omega_j)e^{-|\omega_j|^2/2}=1$. Let $\cF$ be the Fock space of all entire functions $q$ with $\|q\|^2=\frac1\pi\int|q|_*^2\,dm<\infty$. Then
+\begin{equation}\label{eq:ell}
+|\ell_j|_*(z)\le Cr^2e^{r/2}\exp\bigl(-\tfrac14(\dist(z,Y)-2)_+^2\bigr)\ (z\in\C),\quad\|\ell_j\|\le e^r,\quad\frac1\pi\int|F|_*|\ell_j|_*\,dm\le e^r .
+\end{equation}
+Indeed, if $|z-\omega_j|\ge1$, then $|\ell_j|_*(z)\le|m_j||G|_*(z)$ and \eqref{eq:Gapp} applies. If $|z-\omega_j|<1$, apply the maximum principle to $T_z\ell_j$ on $|w|=2$, where $|z+w-\omega_j|\ge1$; this gives $|\ell_j|_*(z)\le e^2\max_{|w|=2}|\ell_j|_*(z+w)$. For the integrals note that $\int(1+\dist(z,Y))\exp(-\frac14(\dist(z,Y)-2)_+^2)\,dm(z)\le C\#\cQ\le Ckr^2\le Cr^2e^{r/10}$ and that $|F|_*(z)\le r(4r+\dist(z,Y))$ by (g3). So $\|\ell_j\|^2\le Cr^4e^r\cdot r^2e^{r/10}\le e^{2r}$, and the last integral is at most $Cr^6e^{r/2+r/10}\le e^r$.
+
+We also need the following: if $|a-\omega_i|\le2\varpi$ and $u=e^{-a\ov{\omega_i}+|\omega_i|^2/2}$, then
+\begin{equation}\label{eq:almostid}
+|\ell_j(a)u-\one_{\{i=j\}}|\le e^{-r^2/110}\qquad(1\le i,j\le k).
+\end{equation}
+Indeed, $\ell_i(a)u=T_{\omega_i}\ell_i(a-\omega_i)$ is $1$ for $a=\omega_i$, and $|(T_{\omega_i}\ell_i)'|\le Cr^2e^{r/2}$ on $D(0,1)$ by \eqref{eq:ell} and Cauchy's inequality; this gives the case $i=j$. Let $i\ne j$. As $|u|e^{|a|^2/2}=e^{|a-\omega_i|^2/2}\le2$ and $|a-\omega_j|\ge\frac14e^{-r}$, we get from \eqref{eq:omega} that $|\ell_j(a)u|\le2|m_j||G|_*(a)/|a-\omega_j|\le2\cdot2e^{r/2}\cdot Cr\cdot2\varpi\cdot4e^r\le e^{-r^2/110}$.
+
+\subsection{The shift}
+For $q\in\cF$ let $\fj q(w)=\pi^{-1/2}\,\ov{s(w)}\,q(w)\,e^{-|w|^2/2}$. The map $\fj$ is a linear isometry of $\cF$ into $L^2(\C)$, and $\int K(z,w)\,\fj q(w)\,dm(w)=q(z)$. Hence, by \eqref{eq:lin}, \eqref{eq:FY} and the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:shift}
+\begin{gathered}
+F[V+\fj q]=F[V]+q,\qquad F_{Y'}[V+\fj q]=F_{Y'}[V]+q_{Y'},\\
+|q|_*,\,|q_{Y'}|_*\le\|q\|,\qquad|q-q_{Y'}|_*(z)\le\|q\|\,e^{-\dist(z,\C\setminus Y')^2/2}\qquad(Y'=Y_A,Y_B),
+\end{gathered}
+\end{equation}
+where $q_{Y'}(z)=\int_{Y'}K(z,w)\,\fj q(w)\,dm(w)$.
+
+On $\cG$ let $q=q[V]=\sum_jy_j\ell_j$ be the solution of
+\begin{equation}\label{eq:system}
+q(a_i)=-F(a_i),\qquad i=1,\dots,k .
+\end{equation}
+It exists, it is unique, and $\|q\|\le e^{-r^2/5}$. Indeed, with $u_i=e^{-a_i\ov{\omega_i}+|\omega_i|^2/2}$ the system is $\sum_jA_{ij}y_j=-F(a_i)u_i$ with $A_{ij}=\ell_j(a_i)u_i$. By \eqref{eq:omega} and \eqref{eq:almostid}, $\sum_j|A_{ij}-\one_{\{i=j\}}|\le ke^{-r^2/110}\le\frac12$. As $F_i(a_i)=0$, we have $|F(a_i)u_i|\le2|F|_*(a_i)=2|F-F_i|_*(a_i)\le2e^{-r^2/4}$. So
+\begin{equation}\label{eq:y}
+\max_j|y_j|\le4e^{-r^2/4},\qquad\|q\|\le4ke^{-r^2/4}e^r\le e^{-r^2/5}.
+\end{equation}
+Define $\sS(V)=V+\fj q[V]$ on $\cG$. The variables $\tau,\beta,\theta$ are not changed.
+
+\emph{Claim 1.} On $\cG$ we have \textup{(a)} $\xi''_j(\sS(V))=\xi'_j(V)$ for $j=1,\dots,k$; \textup{(b)} the vector $\hat x$, and hence $G$, is the same for $V$ and for $\sS(V)$.
+
+\emph{Proof.} (a) We have $F[\sS(V)]=F+q$ and $|q|_*\le e^{-r^2/5}$. By Lemma~\ref{lem:stab}($\beta$) with $P=q$, the point $\lambda_j+\xi''_j(\sS(V))$ is the zero of $F+q$ in the same square and of the same rank as $b_j$, and it is the only zero of $F+q$ in $D(b_j,\delta)$. But $a_j$ is in this disc and $(F+q)(a_j)=0$. So $\lambda_j+\xi''_j(\sS(V))=a_j$.
+(b) Since $T_\mu$ is an isometry of $\cF$, $|c_n(q;\mu)|\le\|T_\mu q\|=\|q\|\le e^{-r^2/5}$. Use (g4). \qed
+
+\emph{Claim 2.} For every measurable set $\cE$ of configurations $(V,\tau,\beta,\theta)$,
+\[
+\P\bigl(\cG\cap\{(\sS(V),\tau,\beta,\theta)\in\cE\}\bigr)\le(1+e^{-r^2/8})\,\P\{(V,\tau,\beta,\theta)\in\cE\}.
+\]
+
+Claims 1 and 2 imply \eqref{eq:tv}: for every Borel set $\Theta\subset\C^k$
+\[
+\P\{\xi'\in\Theta\}\le\P(\cG^c)+\P\bigl(\cG\cap\{\xi''(\sS(V))\in\Theta\}\bigr)\le\P(\cG^c)+e^{-r^2/8}+\P\{\xi''\in\Theta\},
+\]
+and $\|P-P'\|_\TV=\sup_\Theta(P(\Theta)-P'(\Theta))$ for probability measures.
+
+\subsection{Proof of Claim 2}
+We fix $\theta$. The \emph{frozen data} $\alpha(V)=(\hat x,\omega_1,\dots,\omega_k)$, defined on $\cG$, take values in a countable set $\cA$, because $\hat x$ is in a product of grids and the $\omega_j$ are zeros of the function $G\not\equiv0$ determined by $\hat x$. They determine $G$, $m_j$, $\ell_j$ and the space $\spa(\ell_1,\dots,\ell_k)$, which has dimension $k$. Fix $\alpha\in\cA$ such that $\cG_\alpha=\cG\cap\{\alpha(V)=\alpha\}$ is not empty. Let $e_1,\dots,e_k$ be an orthonormal basis of $\spa(\ell_1,\dots,\ell_k)$ in $\cF$ and $x_l=\int\ov{\fj e_l}\,dV$. Then $x=(x_1,\dots,x_k)$ is a standard complex Gaussian vector, with density $\gamma(x)=\pi^{-k}e^{-|x|^2}$ on $\C^k$, and it is independent of $V^\perp:=V-\sum_lx_l\,\fj e_l$. For fixed $(V^\perp,\tau,\beta)$ let $O\subset\C^k$ be the set of all $x$ with $(V^\perp+\sum_lx_l\,\fj e_l,\tau,\beta)\in\cG_\alpha$. For $x\in O$ we have
+\[
+\sS(V)=V^\perp+\sum_l(x_l+T_l(x))\,\fj e_l,\qquad T_l(x)=\langle q,e_l\rangle,\qquad|T(x)|=\|q\|\le e^{-r^2/5}.
+\]
+
+(A) \emph{Holomorphic extension.} Let $x^0\in O$ and $\mathbb B=\{|x-x^0|<\eps\}$. We write $F^x$, $F_j^x$ for the functions belonging to $V^\perp+\sum_lx_l\,\fj e_l$. By \eqref{eq:shift}, $|F_j^x-F_j^{x^0}|_*\le|x-x^0|$. Let $a_j^0$ be the zero $a_j$ at $x^0$ and $H=T_{a_j^0}F_j^{x^0}$. By Lemma~\ref{lem:stab}($\gamma$), ($\alpha$) and (g2), $|H'(0)|\ge\frac12e^{-r/2}$ and $|H''|\le Cr$ on $D(0,1)$, so $|H(w)|\ge\frac14e^{-r/2}|w|$ for $|w|\le\varpi$, and this is larger than $2\eps$ on $|w|=\varpi/2$. By Rouch\'e's theorem $F_j^x$ has, for $x\in\mathbb B$, exactly one zero $a_j(x)$ in $D(a_j^0,\varpi/2)$. It is simple and depends holomorphically on $x$. Since $|a_j^0-\omega_j|\le\delta+\varpi$, we have $|a_j(x)-\omega_j|\le2\varpi$. So \eqref{eq:almostid} applies, and the linear system \eqref{eq:system} with $a_i(x)$, $F^x$ in place of $a_i$, $F$ and with the same $\ell_j$, $\omega_j$ has a unique solution $y(x)$. As $\dist(a_i(x),\C\setminus Y')\ge r$ for $Y'=Y_A$ or $Y_B$, its right side (after multiplication by $u_i$) is at most $2|F^x-F_i^x|_*(a_i(x))\le2(e^{-r^2/4}+\eps e^{-r^2/2})$ by (g2) and \eqref{eq:shift}. All coefficients are holomorphic in $x$. So $\tilde T_l(x)=\bigl\langle\sum_jy_j(x)\ell_j,e_l\bigr\rangle$, $1\le l\le k$, defines a holomorphic map $\tilde T$ on $\mathbb B$ with $\tilde T(x^0)=T(x^0)$, and $|\tilde T|\le e^{-r^2/5}$ as in \eqref{eq:y}.
+
+\emph{We have $\tilde T=T$ on $\mathbb B\cap O$.} For $x\in\mathbb B\cap O$ the zero $a_j$ used in the definition of $T(x)$ satisfies $|a_j-\omega_j|\le2\varpi$ by \eqref{eq:omega}, so $|a_j-a_j(x)|\le4\varpi$. Both points are zeros of $F_j^x$ in squares $Q_\mu$ with $|\mu-\lambda_j|\le r$. By Lemma~\ref{lem:stab}($\alpha$), ($\beta$), applied to a configuration in $\cG$, two different zeros of $F_j^x$ in these squares have distance at least $e^{-r}-2\delta$. So $a_j=a_j(x)$.
+
+(B) By Cauchy's inequalities $\|D\tilde T\|\le2e^{-r^2/5}/\eps\le e^{-r^2/6}$ on $\{|x-x^0|<\eps/2\}$.
+
+(C) \emph{The map $x\mapsto x+T(x)$ is injective on $O$.} If $x+T(x)=x'+T(x')$, then $|x-x'|\le2e^{-r^2/5}<\eps/2$, and (A), (B) with $x^0=x$ give $|T(x)-T(x')|\le e^{-r^2/6}|x-x'|$. So $x=x'$.
+
+(D) The real Jacobian determinant of $x\mapsto x+\tilde T(x)$ is $|\det_\C(I+D\tilde T)|^2\ge(1-e^{-r^2/6})^{2k}\ge1-2ke^{-r^2/6}$.
+
+(E) \emph{The ratio of the densities.} We have $\gamma(x)/\gamma(x+T(x))=\exp\bigl(2\re\sum_lx_l\ov{T_l(x)}+|T(x)|^2\bigr)$ and $\sum_lx_l\ov{T_l(x)}=\int\ov{\fj q}\,dV=\sum_j\ov{y_j}\int\ov{\fj\ell_j}\,dV$. For fixed $\alpha$, almost surely
+\[
+\int\ov{\fj\ell_j}\,dV=\frac1\pi\int F(z)\,\ov{\ell_j(z)}\,e^{-|z|^2}\,dm(z).
+\]
+To see this, insert $F(z)=\int K(z,w)\,dV(w)$, use Fubini's theorem on $D(0,R)$ and let $R\to\infty$. The kernels $\frac1\pi\int_{D(0,R)}K(z,w)\ov{\ell_j(z)}e^{-|z|^2}dm(z)$ tend in $L^2(dm(w))$ to $\pi^{-1/2}s(w)e^{-|w|^2/2}\ov{\ell_j(w)}=\ov{\fj\ell_j(w)}$, because the orthogonal projection of $L^2(\pi^{-1}e^{-|z|^2}dm)$ onto $\cF$ is continuous. By \eqref{eq:ell} the right side is at most $e^r$ in modulus on $\cG$. With \eqref{eq:y} we get $|\sum_lx_l\ov{T_l(x)}|\le4ke^{-r^2/4}e^r\le e^{-r^2/5}$, and the ratio is at most $\exp(3e^{-r^2/5})$.
+
+(F) By (A)--(E) and the change of variables formula, for Borel sets $\cE'\subset\C^k$
+\[
+\int_O\one_{\cE'}(x+T(x))\,\gamma(x)\,dx\le(1+e^{-r^2/8})\int_{\{x+T(x):x\in O\}}\one_{\cE'}\,\gamma\,dx .
+\]
+Integrating over $(V^\perp,\tau,\beta)$ we obtain, for fixed $\theta$,
+\[
+\P\bigl(\cG_\alpha\cap\{(\sS(V),\tau,\beta)\in\cE\}\bigr)\le(1+e^{-r^2/8})\,\P\bigl\{(V,\tau,\beta)\in\cE\cap\sS(\cG_\alpha)\bigr\},
+\]
+where $\sS(\cG_\alpha)$ is the set of all $(\sS(V),\tau,\beta)$ with $(V,\tau,\beta)\in\cG_\alpha$.
+
+(G) \emph{The sets $\sS(\cG_\alpha)$, $\alpha\in\cA$, are pairwise disjoint.} Let $(\sS(V),\tau,\beta)=(\sS(V'),\tau,\beta)$ with two configurations in $\cG$, for the same $\theta$. By Claim~1(b), $V$ and $V'$ have the same $\hat x$ and the same $G$. By Claim~1(a), $a_j(V)=\lambda_j+\xi''_j(\sS(V))=a_j(V')$ for all $j$. By \eqref{eq:omega}, $\omega_j$ is the only zero of $G$ in $D(a_j,2\varpi)$. So $\alpha(V)=\alpha(V')$. The sets $\sS(\cG_\alpha)$ are measurable, because they are injective images of measurable sets in Polish spaces.
+
+Summing over $\alpha\in\cA$ and integrating over $\theta$ we get Claim~2. This completes the proof of Theorem~\ref{thm:decay}.\qed
+
+\section{Transportation and optimality: proof of Corollary~\ref{cor:transport}}\label{s:cor}
+
+(ii) is Theorem~\ref{thm:main}(a), (b). For (i) let $T(z)=\lambda+\xi_\lambda$ for $z\in Q_\lambda$. By Theorem~\ref{thm:main}(a), for every $a\in\cZ$ the set $T^{-1}\{a\}$ is one of the squares $Q_\lambda$, which has area $\pi$. As $|T(z)-z|\le|\xi_\lambda|+\sqrt{\pi/2}$ for $z\in Q_\lambda$, the bound follows from Theorem~\ref{thm:main}(b). (If $u$ is uniform on $Q$ and independent of $X$, then $z\mapsto T(z-u)+u$ is a transportation to the zero set $\cZ+u$ of a Gaussian entire function, with the same bound, and the law of its displacement does not depend on $z$; compare \cite[Section~1]{NSV07}.)
+
+(iii) On the event $\{\cZ\cap D(z,R)=\emptyset\}$ every point of $\cZ$ has distance more than $R$ from $z$. So $|T(z)-z|>R$ for every transportation $T$, and for $z=\lambda\in\Lambda$ every matching moves $\lambda$ by more than $R$. By stationarity it suffices to know that $\P\{\cZ\cap D(0,R)=\emptyset\}\ge e^{-C'R^4}$ for $R\ge1$. This is due to Sodin and Tsirelson \cite{ST05}; we recall a short proof. Let $N=\lceil16eR^2\rceil$, and suppose that $|\zeta_0|\ge1$, $|\zeta_n|\le e^{-2R^2}$ for $1\le n\le N$ and $|\zeta_n|\le2^n$ for $n>N$. By the Cauchy--Schwarz inequality
+\[
+\sum_{n\ge1}\frac{R^n}{\sqrt{n!}}\le\Bigl(\sum_{n\ge1}2^{-n}\Bigr)^{1/2}\Bigl(\sum_{n\ge0}\frac{(2R^2)^n}{n!}\Bigr)^{1/2}\le e^{R^2},
+\]
+so for $|z|\le R$ the terms with $1\le n\le N$ contribute at most $e^{-R^2}\le e^{-1}$ to $F(z)$. For $n>N$ we have $\sqrt{n!}\ge(n/e)^{n/2}$ and $2^nR^n/\sqrt{n!}\le(2R\sqrt{e/N})^n\le2^{-n}$, so these terms contribute at most $2^{-N}$. Hence $|F(z)|\ge1-e^{-1}-2^{-N}>0$ for $|z|\le R$. The three conditions are independent. The first one has probability $e^{-1}$, the third one at least $1-\sum_{n\ge1}e^{-4^n}>\frac12$, and the second one at least $(\frac12e^{-4R^2})^N\ge e^{-C'R^4}$, because $\P\{|\zeta_n|\le t\}=1-e^{-t^2}\ge\frac12t^2$ for $t\le1$.\qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{BKS}
+M.~Bowen, G.~Kun and M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, preprint, arXiv:2106.01988 (numbering as in version~2).
+
+\bibitem{BS17}
+J.~Buckley and M.~Sodin, \emph{Fluctuations of the increment of the argument for the Gaussian entire function}, J. Stat. Phys. \textbf{168} (2017), no.~2, 300--330; arXiv:1608.05590.
+
+\bibitem{ESY26}
+D.~Elboim, Y.~Spinka and O.~Yakir, \emph{Optimal matchings of randomly perturbed lattices}, Int. Math. Res. Not. IMRN \textbf{2026}, no.~5, rnag034; arXiv:2506.16873.
+
+\bibitem{He26}
+Z.~He, \emph{Signed flux and invariant matchings at the scale of holes}, unrefereed manuscript, 15 December 2026, DOI 10.5281/zenodo.25225186 (record removed).
+
+\bibitem{NS10}
+F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237 (numbering as in the arXiv version).
+
+\bibitem{NSV07}
+F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+
+\bibitem{NSV08}
+F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random complex zeroes}, Comm. Math. Phys. \textbf{284} (2008), no.~3, 833--865; arXiv:0707.3863.
+
+\bibitem{Ni10}
+A.~Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int. Math. Res. Not. IMRN \textbf{2010}, no.~15, 2925--2946; arXiv:0903.4970.
+
+\bibitem{PT26}
+G.~Pete, \emph{Optimal factor matchings between point processes and $\Z^d$}, abstract of a talk on joint work with \'A.~Tim\'ar, Probability Seminar, University of Washington, 26~October 2026, \url{https://math.washington.edu/events/2026-10-26/optimal-factor-matchings-between-point-processes-and-z-d}.
+
+\bibitem{Ra74}
+R.~Ramer, \emph{On nonlinear transformations of Gaussian measures}, J. Funct. Anal. \textbf{15} (1974), no.~2, 166--187.
+
+\bibitem{So05}
+M.~Sodin, \emph{Zeroes of Gaussian analytic functions}, European Congress of Mathematics (Stockholm, 2004), Eur. Math. Soc., Z\"urich, 2005, 445--458; arXiv:math/0410343.
+
+\bibitem{ST05}
+M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes, III. Decay of the hole probability}, Israel J. Math. \textbf{147} (2005), 371--379; arXiv:math/0312258.
+
+\bibitem{ST06}
+M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes, II. Perturbed lattice}, Israel J. Math. \textbf{152} (2006), 105--124; arXiv:math/0309449.
+
+\bibitem{Ti23}
+\'A.~Tim\'ar, \emph{A factor matching of optimal tail between Poisson processes}, Combinatorica \textbf{43} (2023), no.~2, 421--427; arXiv:2106.04524 (numbering as in the published version).
+
+\end{thebibliography}
+
+\end{document}

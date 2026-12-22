@@ -1,0 +1,64 @@
+--- a/main.tex
++++ b/main.tex
+@@ -73,7 +73,7 @@
+ where $\min\emptyset=\infty$. The letters $C,c,C',c'$ denote positive absolute constants, and $C(A)$, $c(A)$ denote positive numbers that depend on $A$ only. They may be different in different statements, and we do not try to find good values.
+ 
+ \begin{theorem}\label{thm:all}
+-There is an absolute constant $C$ such that the following holds for all $n_0$, $\lambda$ and $\Lambda\in[5,\infty]$.
++There is an absolute constant $C$ with the following properties. In \textup{(a)} and \textup{(b)} the number $n_0$, the sequence $\lambda$ and $\Lambda\in[5,\infty]$ are arbitrary.
+ \begin{enumerate}
+ \item[(a)] Let $f$ be admissible and let $|f|\le e^{-\Lambda}$ on a measurable set $E$ with $|E|>0$. Then
+ \begin{equation}\label{eq:main}
+@@ -84,7 +84,7 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-The first bound in \eqref{eq:main} is equivalent, up to the values of the constants, to
++The first bound in \eqref{eq:main} is equivalent, up to the values of the constants (see Remark~\ref{rem:double}), to
+ \begin{equation}\label{eq:double}
+ |L_\Lambda(f)|\le C'\exp\bigl(-e^{c'S(\Lambda)}\bigr).
+ \end{equation}
+@@ -183,13 +183,13 @@
+ 2\exp(-e^s)\le M^*(s)\le C'\exp\bigl(-e^{c's}\bigr);
+ \]
+ for the first inequality take $\delta=\exp(-e^s)$ in (c). In (c) the sequence depends on $\delta$. The dependence on $|E|$ in the second bound in \eqref{eq:main} is also best possible, because $\cos^{2n}(x/2)\in\cT_n$ is at most $(\delta/2)^{2n}$ for $|x-\pi|\le\delta$. For a given sequence and $|E|\to0$ the first bound in \eqref{eq:main} is in general far from the truth; compare \eqref{eq:upper}.
+-\item \emph{The two theorems named in the question.} In \cite{BNS} the estimate that follows from Beurling's proof is called essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~\ref{thm:two} implies the first of these theorems, with a rate (Theorem~\ref{thm:degrees}), and for regular sequences it gives the order of the second one (Theorem~\ref{thm:upper}). We do not claim that the rate in Theorem~\ref{thm:degrees} is sharp.
++\item \emph{The two theorems named in the question.} In \cite{BNS} the estimate that follows from Beurling's proof is called essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~\ref{thm:two}, together with Theorem~\ref{thm:all}(a), implies the first of these theorems, with a rate (Theorem~\ref{thm:degrees} and Corollary~\ref{cor:thmA}), and for regular sequences it gives the order of the second one (Theorem~\ref{thm:upper}). We do not claim that the rate in Theorem~\ref{thm:degrees} is sharp.
+ \end{itemize}
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{Beurling's theorem.} The theorem quoted above is a special case of a theorem of Beurling \cite[pp.~396--403]{Beu}, in which polynomials are replaced by functions that are analytic on one side of the interval; a proof is in Koosis' book \cite[Sections~VII.B.2--3]{Koo}. The truncated sequence $\min(\lambda_n,n)$ occurs there. The case in which $E_n(f)\le e^{-\beta n}$ for infinitely many $n$, with some $\beta>0$, is a classical theorem of Bernstein; see \cite[Section~1]{BNS}. For sequences with a regularity property the ``if'' part is older. Bernstein \cite[Section~7]{Ber} proved by weighted polynomial approximation on the real axis that $f$ is determined on the whole segment by its value and the values of its derivatives at one point if $E_n(f)<1/\varphi(n)$ for all $n$, where $\varphi(x)=\prod_j(1+x^2/\beta_j^2)$ and $\sum_j1/\beta_j=\infty$. He considered it probable that the divergence of $\int^\infty x^{-2}\log\varphi(x)\,dx$ is the only condition that is needed \cite[p.~410]{Ber}. Mandelbrojt \cite{Man} proved the corresponding theorem for Fourier series with coefficients $O(e^{-p(n)})$, where $tp'(t)$ increases to $\infty$ and $\int^\infty t^{-2}p(t)\,dt=\infty$. A smooth function that vanishes on a set of positive measure has a zero of infinite order, so these theorems contain the ``if'' part for such sequences.
+-
+-\emph{The upper bound for regular sequences.} Theorem~B of \cite{NSV} is the following. Let $a\colon[1,\infty)\to(0,\infty)$ be nondecreasing and $C^1$ with $\gamma=\sup_{s\ge1}sa'(s)/a(s)<\infty$, let $M_0=1$ and $M_j=M_{j-1}a(j)$, and let $g\in C^\infty[0,1]$ be real-valued with $\|g^{(j)}\|_{[0,1]}\le M_j$ for all $j\ge0$. Let the Bang degree $\mathfrak n$ be the largest integer with $\sum_{\log(1/\|g\|)<j\le\mathfrak n}M_{j-1}/M_j<e$. Then $\|g\|_I\le(4e^{4+\gamma}|I|/|E|)^{2\mathfrak n}\|g\|_E$ for every interval $I\subset[0,1]$ and every measurable set $E\subset I$ with $|E|>0$. Theorem~\ref{thm:upper} follows from this, up to the values of the constants. Indeed, let \Ro\ hold, let $f$ be admissible, and let $b=4\log A$. Write $f$ as a sum of differences of best approximations of degrees $N(5\cdot2^i)$, $i\ge0$. Bernstein's inequality gives $\|f^{(j)}\|\le3N(2bj)^j$ for $j\ge1$. So $f$ belongs, after a normalization, to a Denjoy--Carleman class with $\gamma\le C(A)$ in which $M_j/M_{j-1}$ is comparable to $N(j)$ for $j\ge5$, and its Bang degree is less than $\Lambda_0$ if $S(\Lambda_0)\ge C(A)$. Then \cite[Theorem~B]{NSV} yields \eqref{eq:remezform} with a constant $C(A)$ in place of $C'$ in the base; see also \cite[Corollary~5.5.1]{NSV}. Jaye and Mitkovski \cite{JM} used this route for functions in $L^2$ whose Fourier transform is small with respect to a weight with a convexity property. Two recent unrefereed preprints of Rainer \cite{Rai1,Rai2} contain effective Remez inequalities and B\'ezout bounds for Denjoy--Carleman classes. What is new in Theorem~\ref{thm:upper} is the proof, which does not use derivatives and starts from an inequality that holds for all sequences. The lower bound in Theorem~\ref{thm:lower} is not contained in \cite{NSV}.
++\emph{Beurling's theorem.} The theorem quoted above is a special case of a theorem of Beurling \cite[pp.~396--403]{Beu}, in which polynomials are replaced by functions that are analytic on one side of the interval; a proof is in Koosis' book \cite[Sections~VII.B.2--3]{Koo}. The truncated sequence $\min(\lambda_n,n)$ occurs there. We have not seen the lectures \cite{Beu}, which we cite after \cite{BNS}. The proof in \cite{Koo} is qualitative. The harmonic measure of the set $E$ enters its estimates as a factor in the exponent, so that a direct quantitative version gives, as far as we see, at best a bound of $S(\Lambda)$ by a power of $1/|E|$. This is much weaker than \eqref{eq:main}. The case in which $E_n(f)\le e^{-\beta n}$ for infinitely many $n$, with some $\beta>0$, is a classical theorem of Bernstein; see \cite[Section~1]{BNS}. For sequences with a regularity property the ``if'' part is older. Bernstein \cite[Section~7]{Ber} proved by weighted polynomial approximation on the real axis that $f$ is determined on the whole segment by its value and the values of its derivatives at one point if $E_n(f)<1/\varphi(n)$ for all $n$, where $\varphi(x)=\prod_j(1+x^2/\beta_j^2)$ and $\sum_j1/\beta_j=\infty$. He considered it probable that the divergence of $\int^\infty x^{-2}\log\varphi(x)\,dx$ is the only condition that is needed \cite[p.~410]{Ber}. Mandelbrojt \cite{Man} proved the corresponding theorem for Fourier series with coefficients $O(e^{-p(n)})$, where $tp'(t)$ increases to $\infty$ and $\int^\infty t^{-2}p(t)\,dt=\infty$; for cosine series and under stronger conditions on $p$ this is due to de la Vall\'ee Poussin, see \cite{Man}. A smooth function that vanishes on a set of positive measure has a zero of infinite order, so these theorems contain the ``if'' part for such sequences. Quasianalytic functions in the sense of Bernstein on compact sets in $\C^n$ are the subject of Ple\'sniak's memoir \cite{Ple}. Brudnyi \cite{Bru} studies the classes of Bernstein and Beurling for maps with values in Banach spaces; his results on level sets concern the Hausdorff measure of $f^{-1}(c)$ for almost every $c$.
++
++\emph{The upper bound for regular sequences.} Theorem~B of \cite{NSV} is the following. Let $a\colon[1,\infty)\to(0,\infty)$ be nondecreasing and $C^1$ with $\gamma=\sup_{s\ge1}sa'(s)/a(s)<\infty$, let $M_0=1$ and $M_j=M_{j-1}a(j)$, and let $g\in C^\infty[0,1]$ be real-valued with $\|g^{(j)}\|_{[0,1]}\le M_j$ for all $j\ge0$. Let the Bang degree $\mathfrak n$ be the largest integer with $\sum_{\log(1/\|g\|)<j\le\mathfrak n}M_{j-1}/M_j<e$. Then $\|g\|_I\le(4e^{4+\gamma}|I|/|E|)^{2\mathfrak n}\|g\|_E$ for every interval $I\subset[0,1]$ and every measurable set $E\subset I$ with $|E|>0$. Theorem~\ref{thm:upper} follows from this, up to the values of the constants. Indeed, let \Ro\ hold, let $f$ be admissible, and let $b=4\log A$. We may assume that $f$ is real-valued; otherwise we replace $f$ by $\mathrm{Re}(e^{-i\alpha}f)$, where $\alpha$ is the argument of $f$ at a point with $|f|=1$. This does not increase $|f|$ and $E_n(f)$. Write $f$ as a sum of differences of best approximations of degrees $N(5\cdot2^i)$, $i\ge0$. Bernstein's inequality gives $\|f^{(j)}\|\le3N(2bj)^j$ for $j\ge1$. So $f$ belongs, after a normalization, to a Denjoy--Carleman class with $\gamma\le C(A)$ in which $M_j/M_{j-1}$ is comparable to $N(j)$ for $j\ge5$, and its Bang degree is less than $\Lambda_0$ if $S(\Lambda_0)\ge C(A)$. Then \cite[Theorem~B]{NSV} yields \eqref{eq:remezform} with a constant $C(A)$ in place of $C'$ in the base; see also \cite[Corollary~5.5.1]{NSV}. Jaye and Mitkovski \cite{JM} used this route for functions in $L^2$ whose Fourier transform is small with respect to a weight with a convexity property. Two recent unrefereed preprints of Rainer \cite{Rai1,Rai2} contain effective Remez inequalities and B\'ezout bounds for Denjoy--Carleman classes. What is new in Theorem~\ref{thm:upper} is the proof, which does not use derivatives and starts from an inequality that holds for all sequences. The lower bound in Theorem~\ref{thm:lower} is not contained in \cite{NSV}.
+ 
+ \emph{Two level sets.} Theorem~\ref{thm:two}(a) is a quantitative form of the comparison lemma of \cite[Section~3]{BNS}. That lemma says that $|\{|P|\le e^{-t\delta n}\}|\ge|\{|P|\le e^{-\delta n}\}|^{t+\gamma}$ for a polynomial $P$ of degree $n$ with $\|P\|_{[-1,1]}=1$, where $\delta\ge\delta_0>0$, $0<t_0\le t<1$ and $0<\gamma<1-t$, if the last set is sufficiently small, depending on $\delta_0$, $\gamma$ and $t_0$. In Theorem~\ref{thm:two} the smallness condition is explicit, and $s/N$ may tend to $0$. This uniformity is needed for Theorem~\ref{thm:upper}. The comparison of $\log|P|$ with the potential of the equilibrium measure of a small set is the classical two-constants argument. Potential theory was suggested for the comparison of two levels in \cite[Section~6.2]{BNS}, and an argument of this kind is used in the companion preprint \cite{Iva} on the question posed there.
+ 
+@@ -665,11 +665,14 @@
+ S.~Bernstein, \emph{Le probl\`eme de l'approximation des fonctions continues sur tout l'axe r\'eel et l'une de ses applications}, Bull. Soc. Math. France \textbf{52} (1924), 399--410.
+ 
+ \bibitem{Beu}
+-A.~Beurling, \emph{Quasianalyticity}, Mittag-Leffler Lectures on Complex Analysis (1977--1978), in: Collected Works, Vol.~I, Birkh\"auser, Boston, 1989.
++A.~Beurling, \emph{Quasi-analyticity}, Chapter~III of the Mittag-Leffler Lectures on Complex Analysis (1977--1978), in: The Collected Works of Arne Beurling, Vol.~1: Complex Analysis, Birkh\"auser, Boston, 1989, pp.~396--431.
+ 
+ \bibitem{BNS}
+ A.~Borichev, F.~Nazarov and M.~Sodin, \emph{Lower bounds for quasianalytic functions,~II. The Bernstein quasianalytic functions}, Math. Scand. \textbf{95} (2004), no.~1, 44--58; arXiv:math/0301217 (numbering as in the arXiv version).
+ 
++\bibitem{Bru}
++A.~Brudnyi, \emph{On Bernstein classes of well approximable maps}, J. Approx. Theory \textbf{200} (2015), 259--293; arXiv:1505.03322.
++
+ \bibitem{Hoe}
+ W.~Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+ 
+@@ -691,6 +694,9 @@
+ \bibitem{NSV}
+ F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Lower bounds for quasianalytic functions,~I. How to control smooth functions?}, Math. Scand. \textbf{95} (2004), no.~1, 59--79; arXiv:math/0208233 (numbering as in the arXiv version).
+ 
++\bibitem{Ple}
++W.~Ple\'sniak, \emph{Quasianalytic functions in the sense of Bernstein}, Dissertationes Math. (Rozprawy Mat.) \textbf{147} (1977), 66~pp.
++
+ \bibitem{Rai1}
+ A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, unrefereed preprint, arXiv:2606.08183 (2026).
+ 
