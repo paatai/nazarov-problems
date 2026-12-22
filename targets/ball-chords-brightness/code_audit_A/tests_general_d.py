@@ -35,12 +35,12 @@ def Phi(a, x, eta, n, p):
     m = n/p; b = 2-a; k = a/b; q = 1-eta; t = 1+k*k*x; A = 2-b*t**(-p/2); W = 1+(1+p)/n*k*x-q*a/2*(1+(n+1)/n*x); return np.where((A < 1) & (W > 0), q**(-n)*np.abs(A)**m+b**(n+m)*t**((n+2)/2)/(2*np.abs(W))**n, np.inf)
 for n in (2, 3, 4, 7, 12, 30, 100):
     a0 = 4*(n+1)/(n+2)**2; N = 400000; a = a0+(1-a0)*rng.random(N)**rng.choice([1, 3], N); x = 10**rng.uniform(-7, 2, N); Q = 1+((n+2)**2/(n+1)-1)*rng.random(N)**rng.choice([1, 4], N); eta = 1-Q**(-1/n); kn = 2*(n+1)/(n*n+2*n+2)
-    f = Phi(a, x, eta, n, n); r = (f-2)/(n*eta**2); print('(B) n=%d: min (Phi-2)/(n eta^2) = %.4f, proved %.4f, needed > 1' % (n, r[eta > 1e-3].min(), (n+1)*kn))
+    f = Phi(a, x, eta, n, n); r = (f-2)/(n*np.maximum(eta, 1e-9)**2); print('(B) n=%d: min (Phi-2)/(n eta^2) = %.4f, proved %.4f, needed > 1' % (n, r[eta > 1e-3].min(), (n+1)*kn))
 # (C) near the ball, n/2 < p < n
 for n in (3, 4, 5, 8, 11):
     for p in range(n//2+1, n):
         eps = 1e-3; N = 300000; a = 1-eps*rng.random(N)*n; x = 4*eps*rng.random(N)**3; eta = 10**rng.uniform(-3.2, np.log10(1-3**(-1/n)), N); r = ((Phi(a, x, eta, n, p)-2)/eta**2).min(); print('(C) n=%d p=%d: min (Phi-2)/eta^2 = %.3f;  n(1+p) = %d > n(1+n-p) = %d' % (n, p, r, n*(1+p), n*(1+n-p)))
-# (D) Proposition 3: the identity  int_{C_u} (d_u phi)^2 = 1/2 int |<u,.>| D  for an odd polynomial, d = 3,4,5
+# (D) Proposition 3 (rough Monte Carlo test without symmetry; the exact test is prop3_exact.py): the identity  int_{C_u} (d_u phi)^2 = 1/2 int |<u,.>| D  for an odd polynomial, d = 3,4,5
 from math import gamma, pi
 for d in (3, 4, 5):
     n = d-1; A = [rng.normal(size=d) for _ in range(3)]; c = rng.normal(size=3); A = [z/np.linalg.norm(z) for z in A]; pw = (1, 3, 3)

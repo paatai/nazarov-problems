@@ -3278,7 +3278,7 @@ problems:
   - Kac–Rice formula
   - Stein's method
   recorded: '2026-12-22 06:06 PT'
-  recorded_commit: '59f446f7'
+  recorded_commit: '9e22dff9'
 - id: N095
   slug: exponential-concentration-of-the-number-of-nodal
   title: Exponential concentration of the number of nodal components
