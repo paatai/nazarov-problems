@@ -18,3 +18,8 @@ Written Tuesday 22 December 2026, before 08:15 PT. "Solution" = finite complex m
 
 ## First decision (before 08:15 PT)
 Go for 2 as main theorem, 3 and 4 as second theorem (they settle the line), 1 as third theorem (short, asked for in the task). No computation is needed.
+
+## Outcome (08:05 PT)
+Ideas 2, 3, 4 and 1 are written out as Theorems 1, 3 and 4 in constructor_A.md (ready 07:37 PT). Idea 5 was too pessimistic: positive solutions in the plane are limits of positive elementary ones, if a small Lipschitz motion of the plane is allowed (supplement_A.md, Theorem 5).
+6. *How the positive case works.* Duality (idea 2) fails, because it only gives one-sided bounds. Instead: cut the curves into short cells; put into each good cell an arc of almost full length, into each bad cell a tiny arc, and let the lengths change slowly in between; prescribe the masses nu(cell). The solution with these masses is unique (linear algebra). A compactness argument reduces its size to an infinite periodic chain of segments, where a Liouville theorem holds. So near every arc the solution looks like the periodic one, which is positive; since the masses are real, the trajectory that starts at one end point hits the other one. SURVIVES, complete proof, and it gives the approximations in Theorem 1 explicitly (Theorem 6).
+Still open: which rectifiable sets carry positive solutions.

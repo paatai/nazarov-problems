@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# SKETCH, target union-two-spectra-2 (N132); 22 December 2026, started 06:40 PT, first version 07:50 PT
+# SKETCH, target union-two-spectra-2 (N132); 22 December 2026, started 06:40 PT, first version 07:45 PT, final version 08:05 PT
 
 Problem: is C(E,Λ_1∪Λ_2) bounded by a function of μ(E) and of R(Λ_1), R(Λ_2), for μ(E) ≤ 1/2? Known: yes for μ(E) > 1/2, for translates, anchored
 unions, two lacunary sequences, sets of few arcs; weak and strong forms are equivalent (paper `zygmund-union`, target `zygmund-union-2`). The missing
@@ -24,7 +24,8 @@ n: decoupling (2^d copies, Cauchy–Schwarz), then conditioning block by block, 
 ones, and a one-variable estimate of characteristic functions (van der Corput + compactness). Then x ∈ 𝕋 ↦ (N_jx) is replaced by independent phases with an exact
 coupling; the error is ~1/Q in L² for ratio Q. For each fixed m this needs Q ≥ Q(m); for sequences with log(N_{j+1}/N_j)/j^d → ∞ the low digits
 are treated by Turán's lemma and all m are covered (Theorem 4). So the graph pairs of Idea 1, embedded in 2^{4^j}, satisfy the uniform estimate
-although no clustering exists (Corollary 5). In the cube model: a counterexample needs frequencies with unboundedly many nonzero digits.
+although no clustering exists (Corollary 5). If log(N_{j+1}/N_j) ≥ κ_0j^{d+κ}, the small-ball bound is Cexp(−ct^{κ/(d+κ)}) at height e^{−t}
+(Proposition 7): a quantitative estimate, almost polynomial in 1/μ(E), for sets that are Λ(p) for all p but have R = ∞ (relevant for N127, direction (i)). In the cube model: a counterexample needs frequencies with unboundedly many nonzero digits.
 
 ## Idea 3 (compactness and a structure theorem for almost-failures) — stops
 Take f_n with spectra in unions with R ≤ R, ‖f_n‖ = 1, |f_n| ≤ 1/n on sets of measure ≥ m. Pass to an ultralimit of the joint laws of the characters

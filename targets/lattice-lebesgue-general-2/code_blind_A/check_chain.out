@@ -8,3 +8,7 @@ a=11 d= 6  F=0.1941 G=0.1941 delta=1.52e-04  L1^2/(N L2)=6.10e-05  |F-G|<=sqrt(d
 a=12 d= 6  F=0.1941 G=0.1941 delta=1.22e-03  L1^2/(N L2)=2.44e-04  |F-G|<=sqrt(delta): True (9s)
 a= 9 d= 8  F=0.1941 G=0.1941 delta=9.01e-13  L1^2/(N L2)=9.54e-07  |F-G|<=sqrt(delta): True (5s)
 a=11 d= 8  F=0.1941 G=0.1941 delta=7.80e-05  L1^2/(N L2)=1.53e-05  |F-G|<=sqrt(delta): True (10s)
+a=12 d= 7  F=0.1941 G=0.1941 delta=1.01e-03  L1^2/(N L2)=1.22e-04  |F-G|<=sqrt(delta): True (8s)
+unmatched slopes (a,d)=(9,7):
+  slope*L1/L2=0.250  F=0.0000 G=0.0000
+  slope*L1/L2=0.500  F=0.0154 G=0.0154

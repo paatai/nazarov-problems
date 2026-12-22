@@ -87,7 +87,9 @@ def solve(s, k, L, V=8., dv=0.4, D2max=3., xmax=30., step=1):
     Rp, bp = H.mult_plane(); ev = ls[::step]; gs = g(ev, 0.)*1.0; gs = np.maximum(gs, 1e-3*(1.+ev*ev)**(ex-1)); Aeq = np.c_[Rp[ev]/gs[:, None], np.zeros(len(ev))]; beq = -bp[ev]/gs
     # psi(-V) = psi_can (exact leading local structure)
     Aeq = np.vstack([Aeq, np.r_[1., np.zeros(n)]]); beq = np.append(beq, psic)
-    r = linprog(np.r_[np.zeros(n), -1.], A_ub=A, b_ub=b, A_eq=Aeq, b_eq=beq, bounds=[(None, None)]*n+[(None, 100)], method='highs-ds')
+    for meth in ('highs-ds', 'highs-ipm'):
+        r = linprog(np.r_[np.zeros(n), -1.], A_ub=A, b_ub=b, A_eq=Aeq, b_eq=beq, bounds=[(None, None)]*n+[(None, 100)], method=meth)
+        if r.status == 0: break
     return H, r, (r.x if r.status == 0 else None), psic, tau
 
 if __name__ == '__main__':

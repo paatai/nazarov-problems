@@ -28,3 +28,7 @@ H7 (for S4). Replace only the digits with index ≥ J. The function is then, for
 a Hilbert-valued exponential sum with at most (2DJ)^d terms, to which Nazarov's form of Turán's lemma applies. Choose J before ε.
 
 H8 (for S5). Incidence graphs of projective planes; S1 and S4 with d = 2, D = 1.
+
+H9 (for S4, S7). For every J ≥ 2, δ ∈ (0,1], ε > 0 and every f with finite spectrum in Σ_{d,D}(N) and ‖f‖ = 1:
+μ{|f| ≤ ε} ≤ C_1δ^{1/(4M_J)} + C(2ε/δ^{1/2})^c + (2πdDρ_J)²ε^{−2}, where M_J = (2DJ)^d, ρ_J = max_{j≥J−1}Σ_{i>j}N_j/N_i, C_1 is absolute and C, c are the
+constants of S2.
