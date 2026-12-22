@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `nodal-variance-cubic/constructor_A.md` (N096, N225 Q2, N088)
 
-Audited file: md5 462c9e57a3b615ca1e9f723850774ad1 (223 lines), the same at the end (01:48 PT, 22 December 2026). No `blind_*` file was opened.
+Audited file: md5 462c9e57a3b615ca1e9f723850774ad1 (223 lines), the same at the end (02:10 PT, 22 December 2026). No `blind_*` file was opened.
 
 ## 0. Verdicts
 
@@ -43,7 +43,7 @@ unconditionally. Proof in Section 3. I recommend this as the main statement for 
 
 ## 2. Numerical test of the statement (`code_audit_A/`)
 
-Random plane wave, exact covariance, grid step $0.25$, 500 samples (`simulate_plane_wave.py`, `.txt`):
+Random plane wave with exact covariance. `simulate_plane_wave.py`: radius 160, grid step $0.25$, 500 samples. `simulate_large_scales.py`: radius 400, grid step $0.5$, 400 samples. Here $m(L)$ is the $L^2$ norm of the number of nodal components of size in $(\frac L2,2L)$ contained in a disc of radius $3L$ (the size is the longer side of the bounding box).
 
 ```
 samples 500  seed 7
@@ -56,7 +56,20 @@ m(L): L=8: 5.89  L=16: 7.32  L=32: 15.56  L=48: 19.03
 number of components of size in (L/2,L] in the disc of radius 160, mean and variance: L=4: 0.00, 0.00  L=8: 246.32, 359.47  L=16: 58.94, 56.59  L=32: 35.94, 34.15  L=64: 10.93, 10.29  L=128: 2.37, 2.24
 ```
 
-So the data are compatible with order $R^2$ (up to logarithms), and with a bounded $m(L)$. They cannot distinguish $R^2$ from $R^2\log R$.
+```
+samples 400  seed 3  radius 400.0  step 0.5
+R= 200  mean N/R^2=0.01412  Var N/R^2=0.0149  Var N/R^3=0.000075
+R= 400  mean N/R^2=0.01447  Var N/R^2=0.0161  Var N/R^3=0.000040
+L=  32  m(L)=15.30 (standard error 0.06)  mean 14.84  variance 13.60  (discs per sample 9)
+L=  48  m(L)=18.41 (standard error 0.20)  mean 17.98  variance 15.31  (discs per sample 1)
+L=  64  m(L)=20.30 (standard error 0.20)  mean 19.89  variance 16.58  (discs per sample 1)
+L=  96  m(L)=21.92 (standard error 0.22)  mean 21.50  variance 18.48  (discs per sample 1)
+L= 128  m(L)=22.52 (standard error 0.24)  mean 22.05  variance 21.01  (discs per sample 1)
+size class (L/2,L] in the disc of radius 400, mean number times L^2 / area: L=8: 0.200  L=16: 0.200  L=32: 0.481  L=64: 0.639  L=128: 0.658  L=256: 0.512
+```
+
+- *Variance.* $\operatorname{Var}N(R)/R^3$ falls by a factor of 13 between $R=10$ and $R=400$. $\operatorname{Var}N(R)/R^2$ still grows slowly: between $R=80$ and $R=400$ the effective exponent of the variance is $2.19\pm0.05$, that of the mean is $2.06$ (boundary effect), and the ratio variance/mean goes from $0.91$ to $1.11$. So the data are far below $R^3$ and compatible with $R^{2+o(1)}$; they cannot distinguish $R^2$ from $R^2\log R$. They also agree with the Monte Carlo value $\operatorname{Var}N(f_n)/n^2\approx0.12$-$0.13$ on the sheet of N096: since $f_n(-x)=\pm f_n(x)$, the count on the sphere is about twice the count in a hemisphere, which gives $4\cdot2\pi n^2\cdot\frac v\pi=8vn^2$ with $v=\operatorname{Var}N(R)/R^2$, that is $0.116\,n^2$ for $R=160$ and $0.129\,n^2$ for $R=400$.
+- *The quantity of Theorem C.* $m(L)$ grows from $5.9$ at $L=8$ to $18$-$19$ at $L=48$, because the small components are single ovals and the scale-invariant regime starts only at $L\approx50$. For $L=64,96,128$ it is $20.3$, $21.9$, $22.5$ (standard errors about $0.2$), so it levels off. The number of components in a size class, times $L^2$ and per unit area, is $0.48$, $0.64$, $0.66$ for $L=32,64,128$ (the last value, for $L=256$, is reduced by the boundary of the disc). This supports the hypothesis of Theorem C with $a=0$, but the range is too short to exclude a slow growth. The two grid steps give values at $L=32$ and $L=48$ that differ by $1.5$ and $2.3$ standard errors.
 
 ## 3. Addition: a power saving below 3
 
@@ -83,7 +96,7 @@ If $r=\varrho$, this is $CL^{1-c_0}$. If $r=n^{\delta_0}$, then $r^{-c_0}=n^{-c_
 - **Lower bound at other levels.** BMM, PMP 3 (2022), Theorem 2.15 and Corollary 2.17: $\operatorname{Var}\ge cR^3$ in rectangles for *level sets* at $|\ell|\ge1$ (for excursion sets at $\ell\in(-\infty,0)\cup(0,0.87)\cup[1,\infty)$), and at every $\ell\ne0$ where the mean density has a non-zero one-sided Dini derivative of the right sign. "For most levels" is an expectation there, not a theorem (F1).
 - **What BMM 2022 asks.** Question 2.26: the order of the variance at level 0, and whether it is $R^2$ (quoted correctly). Conjecture 2.22 says that there is a finite, possibly empty set $\mathcal L$ of anomalous levels; Question 2.23(1) asks whether $\mathcal L$ is non-empty. So Conjecture 2.22 does not "imply" that level 0 is anomalous. On the other hand Theorem B *answers Question 2.23(1) positively for level sets of the plane wave* (for discs instead of rectangles, see F2).
 - **Vanishing of the second chaos.** arXiv:2512.17076, Theorem A and Corollaries 2.18-2.20: as quoted; Corollary 2.18 has exactly the hypotheses used here.
-- **Missing credit.** M. McAuley, S. Muirhead, arXiv:2501.14707 (2025, version 2 of October 2026; read): chaos expansion of the number of sign and level-set clusters of the Gaussian free field on $\mathbb Z^d$, $d\ge3$, and a cancellation for the sign clusters. By their own words the first use of chaos expansions for a non-local functional of a strongly correlated field. The method (percolation input away from criticality) is different, but the idea "expand the cluster count, the second order cancels at the symmetric level" has to be credited (F3).
+- **Missing credit.** M. McAuley, S. Muirhead, arXiv:2501.14707 (2025, version 2 of October 2026; read): chaos expansion of the number of sign and level-set clusters of the Gaussian free field on $\mathbb Z^d$, $d\ge3$. At generic levels the first-order term dominates; at level $0$ it vanishes by symmetry ($\mu'(0)=0$), so the count of sign clusters has suppressed fluctuations ("Berry cancellation"). By their own words this is, to their knowledge, the first use of chaos expansions for a non-local functional of a strongly correlated Gaussian field. The method (percolation input away from the critical levels) is different, and for the plane wave it is the second-order term that has to vanish. But the idea "expand the component count in chaoses; the leading term cancels at the symmetric level" has to be credited (F3).
 - **2024-2026.** McAuley arXiv:2601.04002, Gass arXiv:2501.07356, Stecconi-Todino arXiv:2607.09946 (nodal volume), and web and arXiv searches of 22 December 2026: no upper bound better than $R^{7/2}$, resp. $n^{4-2/15}$, for these counts.
 
 **Novelty verdict.** Theorems A, B, C (and D) are new as far as I can tell.

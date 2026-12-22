@@ -44,10 +44,10 @@ Reason: the inviscid blow-up problem N169 is solved in the literature; see `cata
 
 md5: `main.tex` c298a207fe5145f01176eb02fbdff34a, `main.pdf` 2edb35d5b32502779cff7c0ab7ba9a42. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
 
-## Version 2 (02:06 PT, 22 December 2026): new main theorem, new text; draft, before the paper audits
+## Version 2 (02:10 PT, 22 December 2026): new main theorem, new text; draft, before the paper audits
 
 Reason: the lower bound c(M/log M)^{1/2} for G on the torus and on the plane, verified in `targets/sqg-gradient-growth-2` (see `AUDIT.md` there). The paper is written anew; title and question are unchanged.
-New md5: `main.tex` 9ca76a92bc0a7fef49f1805d487f8345, `main.pdf` fa3261f73559cc1c24cdaec0110e6596, 11 pages.
+New md5: `main.tex` c0fbe144fc208141b42b19e5fcb8d285, `main.pdf` 6d443a9141cb91d5ea0676576370fc8c, 11 pages.
 Version 1.1 stays citable as commit 0c266332, `main.tex` md5 c298a207fe5145f01176eb02fbdff34a, `main.pdf` md5 2edb35d5b32502779cff7c0ab7ba9a42 (15 pages).
 
 ### What became of the results of version 1.1

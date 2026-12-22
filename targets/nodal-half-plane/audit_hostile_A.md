@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `nodal-half-plane/constructor_A.md` (N093, part (a), $m=2$)
 
-Audited file: the reduced version, md5 d61fce5eb3e6cece34faaae83a71a647 (156 lines, dated 01:28 PT, 22 December 2026), the same at the end (01:48 PT, 22 December 2026). Before it appeared I had read and checked in full the longer version with md5 e7a4c2b8a7ce1f02bb1d2c173ba230da (243 lines), which also treats fields with a rotation symmetry; see Section 4. The version named in the task (md5 5737b800...) was no longer on disk. No `blind_*` file was opened.
+Audited file: the reduced version, md5 d61fce5eb3e6cece34faaae83a71a647 (156 lines, dated 01:28 PT, 22 December 2026), the same at the end (02:10 PT, 22 December 2026). Before it appeared I had read and checked in full the longer version with md5 e7a4c2b8a7ce1f02bb1d2c173ba230da (243 lines), which also treats fields with a rotation symmetry; see Section 4. The version named in the task (md5 5737b800...) was no longer on disk. No `blind_*` file was opened.
 
 ## 0. Verdicts
 

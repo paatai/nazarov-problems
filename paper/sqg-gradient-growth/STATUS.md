@@ -2,10 +2,10 @@ Curated by Paata Ivanisvili
 
 # Status — paper/sqg-gradient-growth, version 2
 
-**Status: draft 1 of version 2, before the paper audits** (02:06 PT, Tuesday 22 December 2026).
+**Status: draft 1 of version 2, before the paper audits** (02:10 PT, Tuesday 22 December 2026).
 
 - Title: Lower bounds for gradient growth in the critical surface quasi-geostrophic equation (as before). 11 pages.
-- `main.tex` md5 `9ca76a92bc0a7fef49f1805d487f8345`, `main.pdf` md5 `fa3261f73559cc1c24cdaec0110e6596`.
+- `main.tex` md5 `c0fbe144fc208141b42b19e5fcb8d285`, `main.pdf` md5 `6d443a9141cb91d5ea0676576370fc8c`.
 - Problem N165 (P039-Q2), which stays partial. Targets: `targets/sqg-gradient-growth-2` (Theorems 1 and 2), `targets/sqg-gradient-growth` (the statements behind Theorem 3).
 - Replaces version 1.1 (commit 0c266332, `main.tex` md5 c298a207fe5145f01176eb02fbdff34a, 15 pages). What became of its results, and which of its sentences were wrong: `REVISIONS.md`, section "Version 2".
 - **The files `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `code/`, `code_audit1/`, `code_audit2/` belong to versions 1 and 1.1. They are no evidence for version 2**, which contains no computation. Free names for the new audits: `AUDIT_paper_3.md`, `AUDIT_paper_4.md`, `code_audit3/`, `code_audit4/`.
