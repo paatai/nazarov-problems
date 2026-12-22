@@ -9,6 +9,8 @@
 (4) The integer inequalities behind the consequences of Theorem 2.
 (5) Consistency: for every pair (d,k), d <= 60, forbidden by Theorem 2, the hypothesis
     x g'(x) < g(x) on (0,1] fails at an explicit rational point.
+(6) For information only: for d <= 15 the smallest k for which the hypothesis holds, decided with
+    Sturm chains in rational arithmetic.
 """
 from fractions import Fraction as Fr
 from math import comb
@@ -104,9 +106,39 @@ if __name__=="__main__":
                 c=crit(g_rec(d,k)); w=[j for j in range(1,60) if pev(c,Fr(j,60))<0]
                 assert w, (d,k); n+=1
     print("(5) all",n,"pairs (d,k), 3<=k<=d<=60, forbidden by Theorem 2 violate the criterion at a point j/60")
+    # k=3: fails at x=1/3 for all d>=5 (closed formula in the report)
+    for d in range(5,61):
+        m=d-1; val=-Fr(5,9)**(m-1)*Fr(2*m-5,3)+2*Fr(m-1)/Fr(3)**m
+        assert val<0 and pev(crit(g_rec(d,3)),Fr(1,3))==val
+    print("    k=3: the closed formula at x=1/3 is negative and correct for 5<=d<=60")
+
+    # largest mean number of forced children for (4,3): x g'/g < 93/100, i.e. (g-xg') - (7/100) g > 0
+    g=g_rec(4,3); q=pscal(Fr(900),padd(crit(g),pscal(Fr(-7,100),g))); assert ptrim(q)==[93,-42,-1284,2070]
+    a=Fr(43,100)  # x^3 >= (3a/2)x^2 - a^3/2 for x>=0
+    A=2070*Fr(3,2)*a-1284; B=Fr(-42); C=93-2070*a**3/2
+    assert A>0 and B*B-4*A*C<0
+    print("    (4,3): x g'(x)/g(x) < 0.93 on [0,1]")
+
+    def rem(a,b):
+        a=ptrim(a); b=ptrim(b)
+        while len(a)>=len(b) and any(a):
+            f=a[-1]/b[-1]; s=len(a)-len(b)
+            a=[a[i]-(f*b[i-s] if i>=s else 0) for i in range(len(a))]; a.pop(); a=ptrim(a) if a else [Fr(0)]
+        return a
+    def changes(ch,x):
+        v=[pev(c,x) for c in ch]; v=[c for c in v if c!=0]
+        return sum(1 for i in range(len(v)-1) if v[i]*v[i+1]<0)
+    def positive_on_01(c):
+        """True iff c>0 on [0,1] (Sturm)"""
+        if pev(c,Fr(0))<=0 or pev(c,Fr(1))<=0: return False
+        ch=[c,ptrim(pder(c))]
+        while len(ch[-1])>1:
+            r=ptrim(rem(ch[-2],ch[-1]))
+            if not any(r): break
+            ch.append(pscal(Fr(-1),r))
+        return changes(ch,Fr(0))==changes(ch,Fr(1))
     lst=[]
     for d in range(3,16):
-        for k in range(3,d+1):
-            c=crit(g_rec(d,k))
-            if all(pev(c,Fr(j,400))>0 for j in range(1,401)): lst.append((d,k)); break
-    print("    smallest k for which the criterion holds on the grid j/400 (information only):",lst)
+        for k in range(3,d+2):
+            if positive_on_01(crit(g_rec(d,k))): lst.append((d,k)); break
+    print("(6) smallest k for which the criterion holds (Sturm chains, exact):",lst)

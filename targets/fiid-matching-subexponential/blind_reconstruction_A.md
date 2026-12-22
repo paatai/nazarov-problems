@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — perfect matchings in graphings of subexponential growth (N196)
 
-Level 1. Of the repository only the rules file and `blind_statements_A.md` were read. Final version of 21 December 2026, 22:27 PT.
+Level 1. Of the repository only the rules file and `blind_statements_A.md` were read. Final version of 21 December 2026, 22:30 PT.
 
 ## 0. Verdicts
 
@@ -14,7 +14,7 @@ Level 1. Of the repository only the rules file and `blind_statements_A.md` were 
 
 No correction of the statements is needed. Black boxes 3 and 4 are not used; the parts of them that matter are proved below (Lemmas 1 and 2). Two bibliographic remarks: the published title of the paper in item 3 is *Invariant random perfect matchings in Cayley graphs*; in item 5 the source says "finitely generated group", and "infinite" is implicit.
 
-**Idea.** Look at the Gallai–Edmonds decomposition (D, A, C) of a finite region F of G. Since finite sets have at least d boundary edges, and non-trivial ones at least d+1, a vertex a ∈ A deep inside F forces the number of vertices of A in B_r(a) to grow *exponentially* in r: every odd cycle near a vertex of A costs some extra boundary, so there must be extra vertices of A to absorb it. This is impossible when G has subexponential growth. So A lives only near the boundary of F. Consequently, along any finite connected set Y, a matching can be changed within bounded distance of Y so that at most one vertex of Y remains uncovered. One-endedness gives superlinear growth, so there are connected sets Y of arbitrarily small density which pass near every vertex of a large tile. Repairing along such sets has summable cost, and the matchings converge.
+**Idea.** Look at the Gallai–Edmonds decomposition (D, A, C) of a finite region F of G. Since finite nonempty sets have at least d boundary edges, and non-trivial ones at least d+1, a vertex a ∈ A deep inside F forces the number of vertices of A in B_r(a) to grow *exponentially* in r: every odd cycle near a vertex of A costs some extra boundary, so there must be extra vertices of A to absorb it. This is impossible when G has subexponential growth. So A lives only near the boundary of F. Consequently, along any finite connected set Y, a matching can be changed within bounded distance of Y so that at most one vertex of Y remains uncovered. One-endedness gives superlinear growth, so there are connected sets Y of arbitrarily small density which pass near every vertex of a large tile. Repairing along such sets has summable cost, and the matchings converge.
 
 ## 1. Conventions and imported facts
 
@@ -22,13 +22,13 @@ Throughout Sections 1–9, G is a graph as in Theorem 1. It is regular of some d
 
 For K ⊂ V(G), ∂K is the set of edges with exactly one end in K, and G[K] is the induced graph; K is *connected* if G[K] is. N(x) is the set of neighbours of x. B_n(x) and S_n(x) are the ball and the sphere of radius n; by transitivity |B_n| and |S_n| do not depend on the centre. For a matching M of a graph (a set of pairwise disjoint edges), U(M) is the set of uncovered vertices, and M(x) is the partner of x, with M(x) = x if x ∈ U(M).
 
-**(GE)** (Gallai–Edmonds; Lovász–Plummer, Theorem 3.2.1.) Let H be a finite graph, D = D(H) the set of vertices missed by at least one maximum matching of H, and A = A(H) the set of vertices outside D with a neighbour in D. Then
+**(GE)** (Gallai–Edmonds; Lovász–Plummer, Theorem 3.2.1, parts (d) and (c), pp. 94–95; wording checked in the text of the book.) Let H be a finite graph, D = D(H) the set of vertices missed by at least one maximum matching of H, and A = A(H) the set of vertices outside D with a neighbour in D. Then
 - (GE1) every maximum matching M of H contains a near-perfect matching of every component of H[D]. So every component of H[D] contains at most one vertex of U(M); and U(M) ⊂ D by the definition of D.
 - (GE2) every nonempty A' ⊂ A has neighbours in at least |A'|+1 components of H[D] ("positive surplus").
 
 **(Berge)** If a matching of a finite graph is not maximum, it has an augmenting path; switching along the path covers two more vertices and uncovers none. So every matching M_0 of H can be replaced by a maximum matching M_1 of H with U(M_1) ⊂ U(M_0).
 
-**(KST)** A Borel graph with bounded degrees has a Borel proper colouring with finitely many colours.
+**(KST)** A Borel graph with bounded degrees has a Borel proper colouring with finitely many colours. (Black box 2 gives Δ+1 colours. I checked its wording only through the verbatim quotation of Proposition 4.6 in Bernshteyn–Conley, *Equitable colourings of Borel graphs*, Theorem 1.2. Only finiteness is used.)
 
 **Measure.** Let E be the equivalence relation "same component" of 𝒢. By the definition of a p.m.p. graphing, the finite measures C ↦ ∫#{y : (x,y) ∈ C} dμ(x) and C ↦ ∫#{x : (x,y) ∈ C} dμ(y) on the Borel subsets C of 𝒢 agree on the sets 𝒢 ∩ (A×B). These form a π-system which generates the Borel sets and contains 𝒢, so the two measures are equal. Hence every injective Borel map with graph inside 𝒢 preserves μ, and so does every injective Borel map with graph inside E (it is piecewise a composition of such maps). The usual consequences are:
 - (M1) the E-saturation of a null set is null;
@@ -73,7 +73,7 @@ For finite X, Y ⊂ V(G), counting the contribution of every edge gives
 
 **Lemma 3.** There is an integer s = s(G) ≥ 2 with the following property. Let a ∈ V(G), let K ⊂ V(G)∖{a} be connected (finite or infinite) with |K| ≥ 2, and suppose that K contains some but not all neighbours of a. Then at least d+1 edges of ∂K have both ends in B_s(a).
 
-*Proof.* If the property holds for some s, it holds for all larger s. Suppose it fails for every s. By transitivity we may fix a, and we get for every s a set K_s as in the lemma with at most d edges of ∂K_s inside B_s(a). Pass to a subsequence such that K_s ∩ B_r(a) is eventually constant for every r; let K_∞ be the limit. Then a ∉ K_∞, K_∞ contains some b ∈ N(a), N(a) ⊄ K_∞, and |∂K_∞| ≤ d. Let K' be the component of G[K_∞] that contains b.
+*Proof.* If the property holds for some s, it holds for all larger s. Suppose it fails for every s. By transitivity we may fix a, and we get for every s a set K_s as in the lemma with at most d edges of ∂K_s inside B_s(a). Pass to a subsequence such that K_s ∩ B_r(a) is eventually constant for every r; let K_∞ be the limit. Then a ∉ K_∞, K_∞ contains some b ∈ N(a), and N(a) ⊄ K_∞. Also |∂K_∞| ≤ d: for every r, the edges of ∂K_∞ inside B_r(a) are, for all large s in the subsequence, the edges of ∂K_s inside B_r(a), and there are at most d of them. Let K' be the component of G[K_∞] that contains b.
 
 *K' is finite.* Choose r such that B_r(a) contains K' and all neighbours of K'. For large s in the subsequence s ≥ r and K_s ∩ B_r(a) = K_∞ ∩ B_r(a), so K' is a component of G[K_s]. As K_s is connected, K_s = K'. So K_s is finite with |K_s| ≥ 2, and by (3.3) ∂K_s has at least d+1 edges, all of them inside B_r(a) ⊂ B_s(a). Contradiction.
 
@@ -115,7 +115,7 @@ Insert this into (5.3): |A_{r+s'}| = |A_{t+s}| ≥ |A_t| + |A_r|/(d(d+1)|B_{R_0}
 
 *Proof.* Since |B_n|^{1/n} → 1, there is k ≥ 1 with |B_{ks'}| < (1+c)^k. Put ρ = ks'. If a ∈ A(G[F]) and B_ρ(a) ⊂ F, apply Lemma 4 with r = 0, s', 2s', …, (k−1)s' and |A ∩ B_0(a)| = 1. We get |B_{ks'}| ≥ |A ∩ B_{ks'}(a)| ≥ (1+c)^k, a contradiction. ∎
 
-This is the only place where non-bipartiteness is used, and the main place where subexponential growth is used (it is used once more, for hyperfiniteness, in Lemma 7).
+Non-bipartiteness is used only in Lemma 4, through R_0. Subexponential growth is used in Lemma 5 and once more, for hyperfiniteness, in Lemma 7.
 
 ## 6. Repairing a matching along a connected set
 
@@ -128,7 +128,7 @@ This is the only place where non-bipartiteness is used, and the main place where
 
 Suppose u ≠ u' are in U(M') ∩ Y. Then u, u' ∈ U(M_1) ⊂ D(G[F]), and by (GE1) they lie in different components of G[D(G[F])]. A path from u to u' inside Y ⊂ F has to leave the component containing u; the first vertex a of the path outside this component is in F, is adjacent to a vertex of D(G[F]), and is not in D(G[F]); so a ∈ A(G[F]) ∩ Y. But B_ρ(a) ⊂ B_ρ(Y) ⊂ F, which contradicts Lemma 5. ∎
 
-Boundary effects are contained in this lemma: the vertices of Z whose partner is outside Z are never touched, the region F still contains B_ρ(Y), and vertices uncovered near the boundary of F stay uncovered but are not created, by (ii).
+Boundary effects are contained in this lemma: the vertices of Z whose partner is outside Z are never touched, the region F still contains B_ρ(Y), and although some vertices near the boundary of F may stay uncovered, no new uncovered vertex is created, by (ii).
 
 ## 7. Finite tiles
 
@@ -219,7 +219,7 @@ It is a perfect matching of Cay(Γ,S), it depends measurably on ω, and it is eq
 ## 11. Attempts to refute, and the role of the hypotheses
 
 - **Parity.** Take Γ = ℤ×ℤ/3, S = {(±1,0),(0,±1)}: non-bipartite, linear growth, *two* ends. If M is a measurable perfect matching for a free action, let c(x) be the number of M-edges between {x, ax, a²x} and t·{x, ax, a²x}, with a = (0,1), t = (1,0). Then 3 = c(x) + c(t^{−1}x) + 2·(edges inside), so the set {c even} is mapped by t to its complement. This is impossible if t² acts ergodically (Bernoulli shift). So one-endedness cannot be dropped. In the proof it enters in Lemma 1 and Lemma 3: in a one-ended graph no finite edge set separates two infinite parts, so there is no conserved parity.
-- **Partitions into odd cliques.** If every vertex lies in a d-clique with one outside edge per vertex, all d-cliques are tight sets, |∂K| = d, and for odd d they are factor-critical. Here (3.3) fails and with it Lemma 4. But then the outside edges form a canonical perfect matching. By Lemma 2(b) these are the only graphs with tight non-trivial sets, so nothing is lost.
+- **Partitions into odd cliques.** If every vertex lies in a d-clique with one outside edge per vertex, all d-cliques are tight sets, |∂K| = d, and for odd d they are factor-critical. Here (3.3) fails, and with it the proof of Lemma 4. But then the outside edges form a canonical perfect matching. By Lemma 2(b) these are the only graphs with tight non-trivial sets, so nothing is lost.
 - **Bipartite graphs.** Lemma 5 is false for them: for the ball B_n in the square lattice, A and D are the two colour classes and A reaches the centre. The proof says nothing about bipartite G, in agreement with the statement.
 - **Irregular growth.** Only |B_n|^{1/n} → 1 (Lemmas 5 and 7) and |B_n|/n → ∞ (Section 9) are used. No doubling, no polynomial bound and no comparison between different scales is needed. The scales r_k and the targets η_k are chosen before the construction, in this order, so there is no circularity.
 - **Convergence.** For matchings that only have no short augmenting paths one could fear changes of size (length of paths) × (density of uncovered points) ~ constant on infinitely many scales; this is what happens in two-ended graphs. In Lemma 8 the cost is controlled by the density of the net and by r_k η_k, and is summable by the choice of r_k and η_k.
@@ -229,7 +229,7 @@ It is a perfect matching of Cay(Γ,S), it depends measurably on ω, and it is eq
 
 ## 12. Numerical checks (not part of the proof)
 
-Code and outputs are in `code_blind_A/`: `ge_common.h`, `ge_depth.cpp`, `local_augment.cpp`, `local_cut.py`, `output_*.txt`. All graphs are finite tori large enough for the regions considered.
+Code and outputs are in `code_blind_A/`: `ge_common.h`, `ge_depth.cpp`, `local_augment.cpp`, `local_cut.py`, `output_*.txt`. All graphs are finite tori large enough for the regions considered. Compile with `g++ -O2 -std=c++17`; the outputs are from `ge_depth SEED 140 1200` (seeds 1–3), `local_augment SEED 14` (seeds 1, 2) and `python3 local_cut.py`.
 
 1. *Depth of A* (`ge_depth`; Lemma 5). For balls of radius n = 4, 7, 10, 13 with random holes, and for regions found by hill climbing, the largest distance from a vertex of A(G[F]) to the complement of F was, over all n and three seeds:
 
@@ -241,8 +241,8 @@ Code and outputs are in `code_blind_A/`: `ge_common.h`, `ge_depth.cpp`, `local_a
 | kagome 3.6.3.6; ℤ²×C_5 | 3; 4 |
 | 3.12.12 (exceptional) | 6 |
 
-   In each random case the program also checked the exact edge count behind (5.3) and the bounds |∂K| ≥ d, |∂K| ≥ d+1. There was no violation, except for the failures of |∂K| ≥ d+1 in the exceptional graph 3.12.12, as Lemma 2(b) predicts.
-2. *Repair* (`local_augment`; Lemma 6). Starting from a random maximal matching on a torus, the matching was made maximum inside B_R(u) for all uncovered u, R = 1,…,14 (7 for the Heisenberg group with generators x, y, z). For all non-bipartite graphs and all R ≥ 3, two uncovered vertices always had distance at least R+1, and their density was between 0.04/|B_{⌊R/2⌋}| and 0.25/|B_{⌊R/2⌋}|. For the two bipartite controls the smallest distance stayed 2. The total density of changed vertices converged quickly (0.15–0.37).
+   In each random case the program also checked the exact edge count for the whole of F, Σ_K(|∂K|−d) + 2e(A) + e(A, V∖(A∪D)) + d·(number of uncovered vertices) = e(D, V∖F), which is the global form of (5.3), and the bounds |∂K| ≥ d and |∂K| ≥ d+1 (for |K| ≥ 2) for the components K of G[D]. There was no violation, except for the failures of |∂K| ≥ d+1 in the exceptional graph 3.12.12, as Lemma 2(b) predicts.
+2. *Repair* (`local_augment`; Lemma 6). Starting from a random maximal matching on a torus, the matching was made maximum inside B_R(u) for all uncovered u, R = 1,…,14 (7 for the Heisenberg group with generators x, y, z). For all non-bipartite graphs and all R ≥ 3, two uncovered vertices always had distance at least R+1, and their density was between 0.04 and 0.23 times 1/|B_{⌊R/2⌋}|. For the two bipartite controls the smallest distance stayed 2. The total density of changed vertices converged quickly (0.15–0.37).
 3. *Local cuts* (`local_cut`; Lemma 3). By min-cut computations Lemma 3 holds with s = 2 for the triangular lattice and the king graph, s = 3 for the square lattice, kagome, the two graphs with (2,2), (3,3) and the Heisenberg group, and s = 4 for 3³.4². For 3.12.12 the bound d+1 is not reached for s ≤ 6, as expected.
 
 ## 13. Literature
@@ -250,8 +250,9 @@ Code and outputs are in `code_blind_A/`: `ge_common.h`, `ge_depth.cpp`, `local_a
 - Non-amenable groups: every Cayley graph has an FIID perfect matching (Lyons–Nazarov in the bipartite case, Csóka–Lippner in general).
 - Bipartite Cayley graphs: completely settled by Bowen–Kun–Sabok (arXiv:2106.01988). For the non-bipartite amenable case they write that they expect a positive answer for one-ended Cayley graphs and ask (Question 1.5): *does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?* The general question goes back to Lyons–Nazarov and is Problem 14.5 in the Kechris–Marks survey (preliminary version of 2020).
 - Abelian groups of rank ≥ 2 with arbitrary S: Weilacher (arXiv:2104.14646, Theorem 2) gives even Borel edge colourings with |S| colours, hence Borel perfect matchings. This is the special case Γ abelian of Corollary 2.
-- Tools: the edge-cut facts of Lemma 2 are Lemmas 2.3 and 2.5 of Csóka–Lippner; Lemma 1 also follows from Imrich–Seifter. The scheme "bounded augmentations plus Borel–Cantelli" is standard (Elek–Lippner, Lyons–Nazarov).
-- I searched the web (arXiv up to December 2026) for a published proof of Theorem 1, or of Corollary 2 in the non-bipartite non-abelian case, and found none. So the result appears to be new; it answers Question 1.5 for groups of subexponential growth. A search of this kind cannot exclude an overlooked source.
+- Tools: the edge-cut facts of Lemma 2 are Lemmas 2.3 and 2.5 of Csóka–Lippner (arXiv:1211.2374; the second one needs d ≥ 3, which holds here); the superlinear growth used in Section 9 also follows from Imrich–Seifter. The scheme "bounded augmentations plus Borel–Cantelli" is standard (Elek–Lippner, Lyons–Nazarov).
+- Baire category analogue for non-amenable vertex-transitive graphs, bipartite or not: arXiv:2310.20047. It does not concern the measurable amenable case.
+- On 21 December 2026 I searched the web and the arXiv listings for a proof of Theorem 1, or of Corollary 2 in the non-bipartite non-abelian case, and found none. So the result appears to be new; it answers Question 1.5 for groups of subexponential growth. A search of this kind cannot exclude an overlooked source.
 
 ## 14. What is not proved here
 

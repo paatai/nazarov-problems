@@ -1,0 +1,738 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Bounded solutions of a degenerate evolution equation outside the H1 stable manifold},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\VV}{\mathbb{V}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\Ran}{Ran}
+\DeclareMathOperator{\diag}{diag}
+
+\begin{document}
+
+\title[Bounded solutions outside the $H^1$ stable manifold]{Bounded solutions of a degenerate evolution equation\\ outside the $H^1$ stable manifold}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 34G20; Secondary 35Q20, 37D10, 46E35, 47J35}
+\keywords{Degenerate evolution equation, stable manifold, bounded solutions, fractional Sobolev spaces, fractional Hardy inequality, steady Boltzmann equation}
+
+\begin{abstract}
+We consider the equation $\frac{d}{dt}(Ax)=-x+\cG(x)$ in a Hilbert space, where $A$ is bounded and self-adjoint but need not have a bounded inverse. The steady Boltzmann equation has this form with $\cG(x)=B(x,x)$, where $B$ is bounded and bilinear. Pogan and Zumbrun constructed the stable manifold of all solutions that are small in $H^1(0,\infty)$. Nazarov and Zumbrun asked for bounded decaying solutions that are not small in $H^1$, that is, for backward extensions of this manifold. We show that such solutions exist if the positive spectrum of $A$ accumulates at $0$: there are arbitrarily small, continuous, exponentially decaying solutions on $[0,\infty)$ with $\int_0^1|x'|^2dt=\infty$. If the positive spectrum of $A$ does not accumulate at $0$, then all bounded solutions belong to $H^1(0,\infty)$ under the hypotheses of Nazarov and Zumbrun, and for $\cG(x)=B(x,x)$ all solutions with $\sup|x|<1/(2\|B\|)$ do; this bound is optimal. For $\frac12<s<1$ the solutions that are small in $H^s(0,\infty)$ form a $C^1$ manifold modelled on the range of a power of the positive part of $A$. Finally we show that boundedness of $B$ does not suffice for a stable manifold over all small data. If the spectrum of $A$ accumulates at $0$ from both sides, there are a bounded bilinear map $B$ and arbitrarily small data for which no bounded solution exists on any interval $(0,T)$. In all other cases there is a bounded solution on $(0,\infty)$ for all small data.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+Let $\HH$ be a separable real Hilbert space with norm $|\cdot|$, let $A$ be a bounded self-adjoint operator on $\HH$, and let $\cG\colon\HH\to\HH$ be a map with $\cG(0)=0$. We study the equation
+\begin{equation}\label{eq:main}
+\frac{d}{dt}(Ax)=-x+\cG(x).
+\end{equation}
+A \emph{weak solution} of \eqref{eq:main} on an open interval $J$ is a function $x\in L^2_\loc(J;\HH)$ with $Ax\in H^1_\loc(J;\HH)$ that satisfies \eqref{eq:main} almost everywhere in $J$. If no interval is mentioned, then $J=(0,\infty)$. If $\cG$ is defined only in a neighbourhood of $0$, the values of $x$ have to lie in this neighbourhood. The operator $A$ need not have a bounded inverse, and then \eqref{eq:main} is not an ordinary differential equation for $x$.
+
+Nazarov and Zumbrun \cite{NZ} assume that
+\begin{equation}\label{eq:NZ}
+\cG\in C^\infty(\HH;\HH),\qquad\cG(0)=0,\qquad\sup\|D\cG\|\le\tfrac14,\qquad\sup\|D^k\cG\|<\infty\quad(k\ge2),
+\end{equation}
+and prove that every weak solution $x\in L^\infty((0,\infty);\HH)$ is $C^\infty$ on $(0,\infty)$ and decays exponentially together with all its derivatives \cite[Theorem~1.3]{NZ}. The motivating model is
+\begin{equation}\label{eq:bil}
+\cG(x)=B(x,x),\qquad B\colon\HH\times\HH\to\HH\ \text{ bounded and bilinear.}
+\end{equation}
+The steady Boltzmann equation with hard spheres can be written in this form \cite{MZ,PZ1}. The map \eqref{eq:bil} satisfies the bound on $D\cG$ in \eqref{eq:NZ} only near $0$, and the results of \cite{NZ} apply to those solutions for which $\sup|x|$ is small \cite[Remark~1.1]{NZ}. For the model \eqref{eq:bil} Pogan and Zumbrun \cite{PZ1} had constructed a stable manifold that consists of all solutions that are small in $H^1((0,\infty);\HH)$. The two results together show that a solution that is eventually small in $L^\infty$ belongs eventually to this manifold. In Section~5 of \cite{NZ} the authors write:
+\begin{quote}
+An interesting remaining open problem is to construct $L^\infty$ decaying solutions of \eqref{eq:main} that are not small in $H^1$, i.e., backward extensions of the manifold of $H^1$ solutions constructed in \cite{PZ1}. (Here, we showed that solutions that are eventually small in $L^\infty$ in fact decay to this manifold, but did not produce any such.)
+\end{quote}
+In this paper we construct such solutions and determine for which operators $A$ they exist. We also describe all solutions that are small in $H^s$ for a given $s>\frac12$.
+
+\subsection{Existence and the converse}\label{ss:results}
+We write $H^s(0,\infty)$ for the Sobolev space $H^s((0,\infty);\HH)$, $\sigma(A)$ for the spectrum of $A$, and $\|B\|$ for the smallest number $b$ such that $|B(u,v)|\le b|u||v|$ for all $u,v$.
+
+\begin{theorem}\label{thm:exist}
+Let $\cG$ be of class $C^2$ in a neighbourhood of $0$ with $\cG(0)=0$ and $\|D\cG(0)\|<1$, and let $0<c<(1-\|D\cG(0)\|)/\|A\|$. Suppose that $\sigma(A)\cap(0,\eps)\ne\emptyset$ for every $\eps>0$. Then for every $\delta>0$ there is a weak solution $x\in C([0,\infty);\HH)$ of \eqref{eq:main} such that
+\[
+|x(t)|\le\delta e^{-ct}\quad(t\ge0),\qquad\int_0^1|x'(t)|^2\,dt=\infty,\qquad\int_{t_0}^\infty|x'(t)|^2\,dt<\infty\quad\text{for every }t_0>0 .
+\]
+For every $s\in(\frac12,1)$ one can choose $x$ such that, in addition, $\|x\|_{H^s(0,\infty)}\le\delta$.
+\end{theorem}
+
+The hypotheses on $\cG$ hold under \eqref{eq:NZ} and for every map of the form \eqref{eq:bil}. The solution $x$ of Theorem~\ref{thm:exist} is not in $H^1(0,\infty)$, while $x(t_0+\cdot)\in H^1(0,\infty)$ for every $t_0>0$. The norm of $x(t_0+\cdot)$ in $H^1(0,\infty)$ tends to $0$ as $t_0\to\infty$ and to $\infty$ as $t_0\to0$. So in the case of \eqref{eq:bil} the function $x$ is a backward extension of a trajectory on the manifold of \cite{PZ1}; it remains small and continuous up to $t=0$, and it leaves $H^1$ exactly at $t=0$. It cannot be continued to an interval $(-\tau,\infty)$, $\tau>0$, as a small bounded solution, because small bounded solutions on $(-\tau,\infty)$ belong to $H^1(0,\infty)$ (Lemma~\ref{lem:energy}). In the case of \eqref{eq:bil}, $x$ is $C^\infty$ on $(0,\infty)$ if $\delta$ is small. This follows from \cite[Theorem~1.3]{NZ}, applied to the nonlinearity $\chi(|x|^2/\rho^2)B(x,x)$ with a smooth cut-off function $\chi$ and a small number $\rho$.
+
+The hypothesis on $A$ is a condition on its \emph{positive part} $A_+$. This is the restriction of $A$ to the spectral subspace $\HH_+=\one_{(0,\infty)}(A)\HH$. It is injective, and its range is closed if and only if $\sigma(A)\cap(0,\eps)=\emptyset$ for some $\eps>0$. If $\Ran A$ is closed, then so is $\Ran A_+$, but the converse is false: for $A=\diag(1;-2^{-n})_{n\ge1}$ the range of $A_+$ is closed and the range of $A$ is not.
+
+\begin{theorem}\label{thm:conv}
+Suppose that $\sigma(A)\cap(0,\eps)=\emptyset$ for some $\eps>0$. Let $\cG(0)=0$, let $x\in L^\infty((0,\infty);\HH)$ be a weak solution of \eqref{eq:main}, and suppose that $\cG$ is Lipschitz with a constant $\gamma<1$ on a set that contains $0$ and $x(t)$ for almost every $t>0$. Then $x\in H^1(0,\infty)$ and
+\[
+\int_0^\infty|x|^2\,dt\le\frac{\|A\|}{2(1-\gamma)}\,\|x\|_{L^\infty}^2,\qquad\int_0^\infty|x'|^2\,dt\le\frac{(1+\gamma)^2}{2(1-\gamma)\eps}\,\|x\|_{L^\infty}^2 .
+\]
+\end{theorem}
+
+Under \eqref{eq:NZ} the hypothesis on $\cG$ holds for every bounded weak solution, with $\gamma=\frac14$. For \eqref{eq:bil} we have $|B(u,u)-B(v,v)|\le\|B\|(|u|+|v|)|u-v|$, so the hypothesis holds if $\|x\|_{L^\infty}<1/(2\|B\|)$. Together with Theorem~\ref{thm:exist} we obtain the following answer.
+
+\begin{corollary}\label{cor:iff}
+\textup{(a)} Let $\cG$ satisfy \eqref{eq:NZ}. Every bounded weak solution of \eqref{eq:main} belongs to $H^1(0,\infty)$ if and only if $\Ran A_+$ is closed.
+
+\textup{(b)} Let $\cG(x)=B(x,x)$ with $B$ bounded and bilinear. If $\Ran A_+$ is closed, then every weak solution with $\|x\|_{L^\infty}<1/(2\|B\|)$ belongs to $H^1(0,\infty)$. If $\Ran A_+$ is not closed, then for every $\delta>0$ there is a weak solution with $\|x\|_{L^\infty}\le\delta$ that does not belong to $H^1(0,\infty)$.
+\end{corollary}
+
+In (b) one cannot omit the condition that $x$ is small in $L^\infty$, and the bound $1/(2\|B\|)$ is optimal.
+
+\begin{proposition}\label{prop:large}
+For every $\theta>1$ there are an injective bounded self-adjoint operator $A$ with $\sigma(A)\cap(0,1)=\emptyset$, a bounded bilinear map $B\ne0$, and a weak solution $x\in C([0,\infty);\HH)$ of \eqref{eq:main} with $\cG(x)=B(x,x)$ such that $\|x\|_{L^\infty}\le\theta/(2\|B\|)$, $\sup_te^t|x(t)|<\infty$ and $\int_0^1|x'|^2\,dt=\infty$.
+\end{proposition}
+
+So for solutions of the bilinear model that are large in $L^\infty$, for instance for parts of heteroclinic orbits, closedness of $\Ran A_+$ is not the right criterion. Except for Proposition~\ref{prop:large} we have no results on such solutions.
+
+\subsection{The manifold}\label{ss:mfd}
+For $\frac12<s\le1$ let $\cK_s=\Ran(A_+^{s-1/2})\subset\HH_+$, with the graph norm. These are Hilbert spaces, and $\cK_1=\Ran(A_+^{1/2})\subset\cK_s\subset\HH_+$. We write $v_+$ for the orthogonal projection of $v\in\HH$ to $\HH_+$.
+
+\begin{theorem}\label{thm:mfd}
+Let $\cG$ be of class $C^2$ in a neighbourhood of $0$ with $\cG(0)=0$ and $\|D\cG(0)\|<1$, and let $\frac12<s<1$. For all sufficiently small $\eta>0$ the set
+\[
+\cM_{s,\eta}=\{x:\ x\text{ is a weak solution of \eqref{eq:main} and }\|x\|_{H^s(0,\infty)}<\eta\}
+\]
+is a $C^1$ submanifold of $H^s(0,\infty)$ that is $C^1$ diffeomorphic to an open neighbourhood of $0$ in $\cK_s$. Moreover, there is $s_0\in[\frac12,1)$, depending only on $\|D\cG(0)\|$, such that for $s_0<s<1$ and all sufficiently small $\eta>0$ the following holds.
+\begin{enumerate}
+\item[(a)] The map $\kappa(x)=(x(0)-\cG(x(0)))_+$ is a $C^1$ diffeomorphism of $\cM_{s,\eta}$ onto an open neighbourhood of $0$ in $\cK_s$.
+\item[(b)] A solution $x\in\cM_{s,\eta}$ belongs to $H^1(0,\infty)$ if and only if $\kappa(x)\in\Ran(A_+^{1/2})$.
+\item[(c)] If $\Ran A_+$ is not closed, then the solutions $x\in\cM_{s,\eta}$ with $x\notin H^1(0,\infty)$ are dense in $\cM_{s,\eta}$.
+\end{enumerate}
+If $D\cG(0)=0$ or $A\ge0$, one can take $s_0=\frac12$.
+\end{theorem}
+
+In particular, for the bilinear model \eqref{eq:bil} the statements (a)--(c) hold for all $s\in(\frac12,1)$. For $s=1$ and \eqref{eq:bil} the manifold is that of \cite{PZ1}; there the parameter $\kappa(x)$ runs through a neighbourhood of $0$ in $\Ran(A_+^{1/2})$. If $\Ran A_+$ is not closed, there are elements of $\cK_1$ that are small in $\cK_s$ and large in $\cK_1$. They give solutions in $H^1(0,\infty)$ that are arbitrarily small in $L^\infty$ and arbitrarily large in $H^1(0,\infty)$; see \eqref{eq:twosided}.
+
+\subsection{Data without bounded solutions}\label{ss:data}
+Let $x\in L^\infty((0,T);\HH)$, $0<T\le\infty$, be a weak solution of \eqref{eq:main} with \eqref{eq:bil} on $(0,T)$; we call it a \emph{bounded solution on $(0,T)$}. Then $x_+(t)$ converges weakly in $\HH_+$ as $t\to0$ (Section~\ref{ss:traces}). We call the limit $x_+(0)$ the \emph{trace} of $x$. For $\cG=0$ the bounded solutions on $(0,\infty)$ are the functions $e^{-tA_+^{-1}}h$ with $h\in\HH_+$, and $h$ is the trace. Is every small $h\in\HH_+$ the trace of a bounded solution if $\cG$ is given by \eqref{eq:bil}? This is the question of \cite{PZ3} ``whether there exists a `full' stable manifold, tangent to the entire linear stable subspace''. Since Theorem~\ref{thm:mfd} needs data in $\cK_s$ with $s>\frac12$, it does not answer this question. A bounded solution on $(0,\infty)$ with $\|x\|_{L^\infty}<1/(2\|B\|)$ is determined by its trace (Section~\ref{ss:L2}).
+
+\begin{theorem}\label{thm:data}
+\textup{(a)} Suppose that there is $\eps>0$ such that $\sigma(A)\cap(0,\eps)=\emptyset$ or $\sigma(A)\cap(-\eps,0)=\emptyset$. Then for every bounded bilinear map $B$ there are $\rho>0$ and $C<\infty$ such that every $h\in\HH_+$ with $|h|\le\rho$ is the trace of a bounded solution $x$ on $(0,\infty)$ of \eqref{eq:main} with $\cG(x)=B(x,x)$, and $\|x\|_{L^\infty}\le C|h|$.
+
+\textup{(b)} Suppose that $\sigma(A)\cap(0,\eps)\ne\emptyset$ and $\sigma(A)\cap(-\eps,0)\ne\emptyset$ for every $\eps>0$. Then there are a bounded symmetric bilinear map $B$ and a vector $h_1\in\HH_+$ such that for every real number $\delta\ne0$ and every $T>0$ the equation \eqref{eq:main} with $\cG(x)=B(x,x)$ has no bounded solution on $(0,T)$ with trace $\delta h_1$.
+\end{theorem}
+
+An example for (b) is the operator $A=\diag(1;2^{-k};-2^{-n})_{k,n\ge1}$ on $\ell^2$, with coordinates $(x_0;p_k;q_n)$, and
+\[
+B(x,x)=\Bigl(0;\,0;\ x_0\sum_{k\ge1,\,k\ne n}\frac{p_k}{n-k}\Bigr),\qquad h_1=\Bigl(1;\frac1{\sqrt k\,\log(k+1)}\Bigr).
+\]
+This $B$ is bounded by Hilbert's inequality. The components $x_0$ and $p_k$ of a solution with trace $\delta h_1$ are explicit exponential functions, and boundedness would imply that $q_n(t)$ tends, as $t\to0$, to a limit that is at least $c\,\delta^2n^{-1/2}$ for large $n$, with some $c>0$. These limits are not square summable.
+
+For the steady Boltzmann equation $\sigma(A)=[-1,1]$. So by Theorem~\ref{thm:data}(b) the boundedness of the collision operator alone does not give a full stable manifold for this equation. The map $B$ in (b) is not the collision operator, and we claim nothing about the existence of a full stable manifold for the Boltzmann equation itself.
+
+\subsection{The steady Boltzmann equation}\label{ss:boltz}
+Pogan and Zumbrun consider the equation
+\begin{equation}\label{eq:Q}
+\frac d{dt}(Au)=Q(u)
+\end{equation}
+near an equilibrium $u_*$ under hypotheses (H1)--(H5), which we recall in Section~\ref{s:boltz}.
+
+\begin{corollary}\label{cor:boltz}
+Let $A$, $Q$ and the equilibrium $u_*$ satisfy \textup{(H1)--(H5)}, and suppose that $\sigma(A)\cap(0,\eps)\ne\emptyset$ for every $\eps>0$. There is $c>0$ such that for every $\delta>0$ the equation \eqref{eq:Q} has a weak solution $u\in C([0,\infty);\HH)$ with
+\[
+|u(t)-u_*|\le\delta e^{-ct}\quad(t\ge0),\qquad\int_0^1|u'|^2\,dt=\infty,\qquad\int_{t_0}^\infty|u'|^2\,dt<\infty\quad\text{for every }t_0>0 .
+\]
+\end{corollary}
+
+According to \cite[Sections~1.1 and~1.3]{PZ1}, this applies to the steady Boltzmann equation $\xi_1\partial_zf=Q(f,f)$ with hard spheres after the substitution $f\to\langle\xi\rangle^{1/2}f$, $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$. Here $t=z$, $A$ is the multiplication by $\xi_1/\langle\xi\rangle$, so that $\sigma(A)=[-1,1]$, and $u_*$ is an equilibrium with nonzero characteristic speeds; the last condition is (H5). We do not discuss the sign of the density $f$.
+
+\subsection{What was known}\label{ss:known}
+\emph{Linear equation.} For $\cG=0$ the bounded solutions are $x(t)=e^{-tA_+^{-1}}\kappa$, and $x\in H^1(0,\infty)$ if and only if $\kappa\in\Ran(A_+^{1/2})$. So the question is trivial for $\cG=0$, and the point of Theorem~\ref{thm:exist} is that it holds for every $\cG$. The boundedness of $(A\frac d{dt}+1)^{-1}$ in $L^2(\R;\HH)$ for an operator $A$ whose spectrum lies on both sides of $0$ is a case of maximal regularity on the line; see Mielke \cite{Mi}, and Arendt and Duelli \cite{AD}. For $A\ge0$, fractional Sobolev regularity in time for data in interpolation spaces such as $\cK_s$ is classical; see Di Blasio \cite{DB}.
+
+\emph{The fixed-point argument.} Pogan and Zumbrun \cite{PZ1} observe that $(A\frac d{dt}+1)^{-1}$ is in general unbounded on $L^\infty(\R;\HH)$ \cite[Example~4.7]{PZ1}, so that the usual construction of a stable manifold fails, and they replace $L^\infty$ by $H^1$. They add: ``Our arguments can be modified to construct successively smaller stable manifolds in $H^s(\R_+)$, any $s\ge1$, but for constructing profiles one would like to intersect unstable/stable manifolds that are as large as possible, thus in the weakest possible space'' \cite[Section~1.4.2]{PZ1}. Our starting point is that the argument also works for $\frac12<s<1$, and that the resulting larger manifold is not contained in $H^1(0,\infty)$ if $\Ran A_+$ is not closed.
+
+\emph{Special nonlinearities.} In \cite{PZ3} the same authors use the space of all functions for which the suprema in time of the components in a spectral representation of $A$ are square integrable. If this space is invariant under $x\mapsto B(x,x)$, for instance if the kernel of $B$ in this representation is absolutely bounded, they obtain a full stable manifold, a graph over a neighbourhood of $0$ in $\HH_+$ \cite[Theorem~1.5]{PZ3}. On this manifold $\kappa(x)$ takes all values in a neighbourhood of $0$ in $\HH_+$. So the manifold contains solutions outside $H^1$ if $\Ran A_+$ is not closed; this is not stated in \cite{PZ3}. They also show that the space is not invariant for all bounded $B$ \cite[Section~3.2]{PZ3}, and they do not know whether it is invariant for the Boltzmann equation. Theorem~\ref{thm:data}(b) shows that for some bounded $B$ no choice of a space can give a full stable manifold.
+
+\emph{Definite operators.} If $A\ge0$ is injective, then $y=Ax$ satisfies $y'=-(1-\cG)(A^{-1}y)$, a fully nonlinear parabolic equation. In this case bounded decaying solutions for all small data $x(0)\in\HH$ follow from the theory of such equations; see Da Prato and Lunardi \cite{DPL} and Lunardi \cite[Section~9.1]{Lu}. The same reduction applies if $A$ is injective and $\sigma(A)\cap(-\eps,0)=\emptyset$ for some $\eps>0$. For such $A$ Theorem~\ref{thm:data}(a) is not new in substance; it is a statement on the stable manifold of a saddle point. See also Petzeltov\'a and Staffans \cite{PS} for fully nonlinear equations in a Hilbert space. We give a short proof. If the spectrum of $A$ accumulates at $0$ from both sides, as for the Boltzmann equation, then \eqref{eq:main} is ill-posed in both directions of time. The stable manifold theorems for ill-posed equations that we know, for instance those of ElBialy \cite{El} and of Cheng and de la Llave \cite{CL}, assume that the nonlinearity is of lower order than the linear part. In $x'=-A^{-1}x+A^{-1}\cG(x)$ both parts have the same order. An unrefereed preprint of Shatah and Zeng \cite{SZ} admits nonlinearities of the same order, but takes data in the domain of a power of the generator.
+
+\emph{The Boltzmann equation.} For hard spheres, solutions of the half-space problem for incoming data that are small in a weighted supremum norm in the velocity and satisfy finitely many solvability conditions were constructed by Ukai, Yang and Yu \cite{UYY}, Golse \cite{Go}, and Bernhoff and Golse \cite{BG}. They are bounded and decay exponentially. H.~Chen \cite{Ch} proves for some of them that $\partial_zf\in L^p$ for $p<2$, and that $\partial_zf\in L^2$ away from the boundary. So bounded solutions outside $H^1$ are to be expected in this setting, although we did not find a statement. Liu and Yu \cite{LY} study invariant manifolds for hard spheres in a weighted supremum norm in position and velocity; compare the remarks in \cite[Section 1.4.1]{PZ1} and \cite[Section 4]{PZ3}. For the stationary equation in bounded convex domains, $f$ has $s$ derivatives in $L^2$ with respect to the space variable for all $s<1$, also in the weakly nonlinear case and for sufficiently regular boundary data, by an unrefereed preprint of Kawagoe \cite{Ka}; for the linearized equation $H^1$ regularity can fail if the boundary has a flat part, by I-K.~Chen, Hsia, Kawagoe and Su \cite{CHKS}. These proofs use the structure of the collision operator.
+
+\emph{Large $H^1$ norm.} If ``not small in $H^1$'' is understood as ``of finite but arbitrarily large $H^1$ norm'', then under \eqref{eq:NZ} examples follow already from a contraction in $L^2(0,\infty)$ and the smoothing estimates of \cite{NZ}; see Remark~\ref{rem:easy}.
+
+\emph{What is new.} As far as we know, the following is new: Theorems~\ref{thm:exist} and~\ref{thm:mfd} for operators $A$ whose spectrum accumulates at $0$ from both sides, Theorem~\ref{thm:conv}, Proposition~\ref{prop:large} and Theorem~\ref{thm:data}(b). The proof of Theorem~\ref{thm:conv} is the energy method of \cite{NZ}. A different question on \eqref{eq:main}, the regularity of bounded solutions at positive times for nonlinearities that are only Lipschitz, is treated in the companion preprint \cite{Iv}.
+
+\subsection{The idea of the proof}\label{ss:idea}
+We describe the proof of Theorem~\ref{thm:exist} for $\cG(x)=B(x,x)$. In a spectral representation of $A$ the operator $\cT=(A\frac d{dt}+1)^{-1}$ on the line is, for every spectral parameter $a$, the convolution with the probability density $|a|^{-1}e^{-|t/a|}\one_{\{t/a>0\}}$. By Minkowski's inequality $\cT$ is a contraction on $L^2(\R;\HH)$ and on $H^s(\R;\HH)$ for all $s$. For $s>\frac12$ the space $H^s$ is contained in $L^\infty$, and $B(x,x)\in H^s$ for $x\in H^s$. For $\kappa\in\HH_+$ let $U\kappa(t)=e^{-tA_+^{-1}}\kappa$. By scaling, for $\frac12<s\le1$,
+\[
+U\kappa\in H^s(0,\infty)\quad\Longleftrightarrow\quad\kappa\in\Ran(A_+^{s-1/2}) .
+\]
+Let $\frac12<s<1$. If $\Ran A_+$ is not closed, there is $\kappa\in\Ran(A_+^{s-1/2})$ that is not in $\Ran(A_+^{1/2})$ and is small in the graph norm of $\Ran(A_+^{s-1/2})$. We solve
+\[
+x=U\kappa+\bigl(\cT\cE B(x,x)\bigr)\big|_{(0,\infty)}
+\]
+by iteration in a small ball of $H^s(0,\infty)$, where $\cE$ is the even reflection. If $x$ were in $H^1(0,\infty)$, then $B(x,x)$, $\cT\cE B(x,x)$ and hence $U\kappa$ would be in $H^1(0,\infty)$, which is impossible. Exponential decay and $x\in H^1(t_0,\infty)$ follow from the energy $\ip{Ax}{x}$ as in \cite{NZ}.
+
+If $D\cG(0)\ne0$, the linear part of $\cG$ is not small in this iteration, and we need a solution operator on $H^s(0,\infty)$ whose norm is close to $1$. We obtain it for $s$ close to $1$ from the fractional Hardy inequality on the half-line, whose constant tends to $0$ as $s\to1$ (Lemma~\ref{lem:hardy}). The operator $\cS$ of Section~\ref{ss:S}, which replaces $\cT\cE$, also has the correct trace at $t=0$, and this gives the explicit parameter $\kappa(x)$ in Theorem~\ref{thm:mfd}.
+
+\section{Sobolev spaces on the half-line}\label{s:spaces}
+
+For an open interval $J$ and a measurable function $f\colon J\to\HH$ let
+\[
+\|f\|_J^2=\int_J|f(t)|^2\,dt,\qquad[f]_{s,J}^2=\int_J\int_J\frac{|f(t)-f(\tau)|^2}{|t-\tau|^{1+2s}}\,dt\,d\tau\qquad(0<s<1).
+\]
+If $J=(0,\infty)$, we write $\|f\|$ and $[f]_s$. For $0<s<1$ let $X_s=H^s((0,\infty);\HH)$ be the space of all $f$ with $\|f\|_s^2:=\|f\|^2+[f]_s^2<\infty$, and let $X_1=H^1((0,\infty);\HH)$ with $\|f\|_1^2:=\|f\|^2+\|f'\|^2$. The formula $[f]_s^2=2\int_0^\infty h^{-1-2s}\|f(\cdot+h)-f\|^2\,dh$ shows that $X_{s'}\subset X_s$ for $s<s'\le1$, with a continuous inclusion.
+
+Let $\frac12<s\le1$ and $f\in X_s$. For $s<1$ the even reflection $f^e(t)=f(|t|)$ satisfies $[f^e]_{s,\R}\le2[f]_s$, because $|t-\tau|\le t+\tau$ for $t,\tau>0$. By Plancherel's theorem $\int(1+|\lambda|^{2s})|\widehat{f^e}(\lambda)|^2d\lambda<\infty$, also for $s=1$. As $2s>1$, this implies $\widehat{f^e}\in L^1$. So $f$ agrees almost everywhere with a continuous function on $[0,\infty)$ that tends to $0$ at infinity. We always use this representative.
+
+\begin{lemma}[fractional Hardy inequality]\label{lem:hardy}
+Let $\frac12<s<1$ and $f\in X_s$. Then
+\[
+\int_0^\infty\frac{|f(t)-f(0)|^2}{t^{2s}}\,dt\le H_s\,[f]_s^2,\qquad H_s=\frac{1-s}{(s-\frac12)^2}.
+\]
+\end{lemma}
+
+This inequality is well known, also with the sharp constant \cite[Theorem~1.1]{FS}. We need that $H_s\to0$ as $s\to1$, and we include a short proof.
+
+\begin{proof}
+Let $g=f-f(0)$, $p=s-\frac12$, and $\|u\|_*^2=\int_0^\infty|u(t)|^2t^{-2s}\,dt\in[0,\infty]$ for measurable $u$. The substitution $\tau=\theta t$ in the region $\tau<t$ gives
+\[
+[f]_s^2=2\int_0^\infty\int_0^t\frac{|g(t)-g(\tau)|^2}{(t-\tau)^{1+2s}}\,d\tau\,dt=2\int_0^1\frac{\|d_\theta\|_*^2}{(1-\theta)^{1+2s}}\,d\theta,\qquad d_\theta(t)=g(t)-g(\theta t).
+\]
+Fix $\theta\in(0,1)$. Since $g$ is continuous and $g(0)=0$, we have $g(t)=\sum_{j\ge0}d_\theta(\theta^jt)$ for every $t>0$. As $\|u(\theta^j\cdot)\|_*=\theta^{jp}\|u\|_*$, Minkowski's inequality yields $\|g\|_*\le\sum_j\theta^{jp}\|d_\theta\|_*=(1-\theta^p)^{-1}\|d_\theta\|_*$. By concavity $1-\theta^p\ge p(1-\theta)$. Therefore
+\[
+[f]_s^2\ge2\|g\|_*^2\int_0^1\frac{(1-\theta^p)^2}{(1-\theta)^{1+2s}}\,d\theta\ge2p^2\|g\|_*^2\int_0^1(1-\theta)^{1-2s}\,d\theta=\frac{p^2}{1-s}\,\|g\|_*^2 .\qedhere
+\]
+\end{proof}
+
+For $\frac12<s<1$ and $f\in X_s$ let $f^\circ\colon\R\to\HH$ be the function that is equal to $f-f(0)$ on $(0,\infty)$ and to $0$ on $(-\infty,0]$, and let $|f|_s=[f^\circ]_{s,\R}$. Since $\int_{-\infty}^0(t-\tau)^{-1-2s}d\tau=t^{-2s}/(2s)$ for $t>0$,
+\[
+|f|_s^2=[f]_s^2+\frac1s\int_0^\infty\frac{|f(t)-f(0)|^2}{t^{2s}}\,dt .
+\]
+By Lemma~\ref{lem:hardy},
+\begin{equation}\label{eq:cs}
+[f]_s\le|f|_s\le c_s[f]_s,\qquad c_s=(1+H_s/s)^{1/2}.
+\end{equation}
+The number $c_s$ decreases in $s$, and $c_s\to1$ as $s\to1$. So $|f|_s+\|f\|$ is an equivalent norm on $X_s$. For every $\ell>0$, by averaging $|f(0)|\le|f(t)|+|f(t)-f(0)|$ over $(0,\ell)$ and by the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:f0}
+|f(0)|\le\ell^{-1/2}\|f\|+\ell^{s-1/2}|f|_s .
+\end{equation}
+We apply this with $\ell=1$ to $f(t_0+\cdot)$, $t_0\ge0$, and use \eqref{eq:cs}. This gives
+\begin{equation}\label{eq:sup}
+\sup_{t\ge0}|f(t)|\le\|f\|+c_s[f]_s\le2c_s\|f\|_s .
+\end{equation}
+
+\section{The linear equation}\label{s:linear}
+
+\subsection{Spectral representation}
+Let $\alpha=\|A\|$. We assume $A\ne0$; for $A=0$ all statements of this paper are trivial, because then \eqref{eq:main} reads $x=\cG(x)$. By the spectral theorem we may assume that $\HH=L^2(\Omega,\nu)$ is the space of real square integrable functions on a finite measure space and that $A$ is the multiplication by a measurable function $a\colon\Omega\to[-\alpha,\alpha]$. We write functions of time as $f(t,\omega)$. The space $\HH_+$ consists of all $\kappa\in\HH$ with $\kappa=0$ almost everywhere on $\{a\le0\}$. By Fubini's theorem, $\|f\|_J^2$ and $[f]_{s,J}^2$ are the integrals over $\Omega$ of the same quantities for the scalar functions $f(\cdot,\omega)$. If $f\in X_s$ with $s>\frac12$, then for almost every $\omega$ the function $f(\cdot,\omega)$ is in the scalar space $H^s(0,\infty)$, and its value at $0$ is $f(0)(\omega)$. So we can argue for fixed $\omega$ and integrate over $\Omega$.
+
+For $a\ne0$ let $k_a(t)=|a|^{-1}e^{-|t/a|}$ if $t/a>0$ and $k_a(t)=0$ otherwise, and let $k_0$ be the unit mass at $0$. These are probability measures on $\R$, and
+\begin{equation}\label{eq:ka}
+a\,k_a'=-k_a+k_0
+\end{equation}
+in the sense of distributions. For $F\in L^2(\R;\HH)$ let $(\cT F)(\cdot,\omega)=k_{a(\omega)}*F(\cdot,\omega)$. Then
+\begin{equation}\label{eq:T}
+(A\,\cT F)'=-\cT F+F,\qquad\|\cT F\|_\R\le\|F\|_\R,\qquad[\cT F]_{s,\R}\le[F]_{s,\R}\quad(0<s<1).
+\end{equation}
+The two inequalities follow from Minkowski's inequality, because $\|\cdot\|_\R$ and $[\cdot]_{s,\R}$ are translation invariant.
+
+\subsection{Free solutions}
+For $\kappa\in\HH_+$ let $U\kappa(t)=e^{-tA_+^{-1}}\kappa$, that is, $U\kappa(t,\omega)=e^{-t/a(\omega)}\kappa(\omega)$ if $a(\omega)>0$ and $U\kappa(t,\omega)=0$ otherwise. For $\frac12<s\le1$ the space $\cK_s=\Ran(A_+^{s-1/2})$ consists of all $\kappa\in\HH_+$ with
+\[
+|\kappa|_{\cK_s}^2:=\int_{\{a>0\}}a^{1-2s}|\kappa|^2\,d\nu<\infty .
+\]
+Since $a\le\alpha$, this norm is equivalent to the graph norm.
+
+\begin{lemma}\label{lem:free}
+\begin{enumerate}
+\item[(i)] Let $\kappa\in\HH_+$. Then $U\kappa\in C([0,\infty);\HH)$, $(AU\kappa)'=-U\kappa$ and $\|U\kappa\|^2\le\frac\alpha2|\kappa|^2$.
+\item[(ii)] Let $\frac12<s\le1$ and $\kappa\in\HH_+$. Then $U\kappa\in X_s$ if and only if $\kappa\in\cK_s$, and $U$ is an isomorphism of $\cK_s$ onto a closed subspace of $X_s$. Moreover, $\|(U\kappa)'\|^2=\frac12|\kappa|_{\cK_1}^2$ for $\kappa\in\cK_1$.
+\item[(iii)] Let $0<T\le\infty$ and let $w\in L^2_\loc((0,T);\HH)$ satisfy $(Aw)'=-w$ in the sense of distributions. Then $w=0$ on $\{a=0\}$, and $w(t,\omega)=k(\omega)e^{-t/a(\omega)}$ on $\{a\ne0\}$ with a measurable function $k$. If $T=\infty$ and $w\in L^2((0,\infty);\HH)$, then $w=0$ on $\{a<0\}$. If $w_+(t)$ converges weakly to $\kappa\in\HH_+$ as $t\to0$ outside a null set, then $w_+=U\kappa$.
+\item[(iv)] If $\Ran A_+$ is not closed, then there is $\kappa\in\bigcap_{1/2<s<1}\cK_s$ with $\kappa\notin\cK_1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Continuity follows from dominated convergence, and the other statements from $a(e^{-t/a})'=-e^{-t/a}$ and $\int_0^\infty e^{-2t/a}dt=\frac a2$.
+
+(ii) Let $\theta_s=[e^{-t}]_s^2\in(0,\infty)$ for $s<1$. By the substitution $t\mapsto at$ we have $[e^{-t/a}]_s^2=a^{1-2s}\theta_s$, so $[U\kappa]_s^2=\theta_s|\kappa|_{\cK_s}^2$. For $s=1$ we have $\int_0^\infty|(e^{-t/a})'|^2dt=\frac1{2a}$. Finally $\|U\kappa\|^2\le C|\kappa|_{\cK_s}^2$ by (i).
+
+(iii) For every test function $\varphi\in C_c^\infty(0,T)$ we have $\int(a\,w\varphi'-w\varphi)\,dt=0$ for almost every $\omega$. We use this for a countable set of test functions that is dense in $C_c^\infty(0,T)$, and see that for almost every $\omega$ the scalar function $w(\cdot,\omega)$ solves $a\,w'=-w$. This gives the first statement. If $a<0$ and $k\ne0$, then $ke^{-t/a}$ is not in $L^2(0,\infty)$. For the last statement let $v\in\HH_+$ be a bounded function that vanishes where $a<1/j$ or $|k|>j$, for some $j\ge1$. Then $\ip{w(t)}v=\int ke^{-t/a}v\,d\nu\to\int kv\,d\nu$ as $t\to0$, so $\int kv\,d\nu=\ip\kappa v$. Since $v$ and $j$ are arbitrary, $k=\kappa$ on $\{a>0\}$.
+
+(iv) Choose $a_n\in\sigma(A)\cap(0,1)$ with $a_{n+1}<a_n/4$. The intervals $I_n=(\frac12a_n,2a_n)$ are disjoint, and $\one_{I_n}(A)\ne0$. Let $e_n\in\one_{I_n}(A)\HH$ be unit vectors and $\kappa=\sum_na_n^{1/2}e_n$. For $s<1$ we have $|\kappa|_{\cK_s}^2\le2\sum_na_n\,a_n^{1-2s}=2\sum_na_n^{2-2s}<\infty$, while $|\kappa|_{\cK_1}^2\ge\sum_na_n(2a_n)^{-1}=\infty$.
+\end{proof}
+
+\subsection{The solution operator}\label{ss:S}
+Let $\frac12<s\le1$ and $f\in X_s$. We define $\cS f$ on $(0,\infty)$ by
+\begin{equation}\label{eq:S}
+\cS f(t,\omega)=
+\begin{cases}
+f(0,\omega)+\int_0^tk_a(t-\tau)\bigl(f(\tau,\omega)-f(0,\omega)\bigr)d\tau&\text{if }a=a(\omega)>0,\\[.6ex]
+f(t,\omega)&\text{if }a(\omega)=0,\\[.6ex]
+\int_0^\infty k_a(-\tau)f(t+\tau,\omega)\,d\tau&\text{if }a=a(\omega)<0 .
+\end{cases}
+\end{equation}
+
+\begin{lemma}\label{lem:S}
+Let $\frac12<s<1$ and $f\in X_s$. Then $\cS f\in X_s$, $(A\,\cS f)'=-\cS f+f$ on $(0,\infty)$, $(\cS f)_+(0)=f_+(0)$, and
+\begin{equation}\label{eq:Sbound}
+|\cS f|_s\le c_s|f|_s,\qquad\|\cS f\|\le\|f\|+(\alpha/2)^{1/2}|f(0)| .
+\end{equation}
+If $A\ge0$, then $|\cS f|_s\le|f|_s$. If $f\in X_1$, then $\cS f\in X_1$ and $\|(\cS f)'\|\le\|f'\|$.
+\end{lemma}
+
+\begin{proof}
+We fix $\omega$ and omit it. Let $a>0$. Then $\cS f$ is continuous on $[0,\infty)$ with $\cS f(0)=f(0)$, and $(\cS f)^\circ=k_a*f^\circ$ on $\R$. So $|\cS f|_s\le|f|_s$ by Minkowski's inequality, and $a(\cS f)'=-(\cS f-f(0))+(f-f(0))=-\cS f+f$ on $(0,\infty)$ by \eqref{eq:ka}. As $1-\int_0^tk_a=e^{-t/a}$, we also have $\cS f=e^{-t/a}f(0)+k_a*(\one_{(0,\infty)}f)$ on $(0,\infty)$, and hence $\|\cS f\|\le(a/2)^{1/2}|f(0)|+\|f\|$. If $f\in H^1(0,\infty)$, then $(f^\circ)'=\one_{(0,\infty)}f'$, so $(\cS f)'=k_a*(\one_{(0,\infty)}f')$ and $\|(\cS f)'\|\le\|f'\|$. For $a=0$ there is nothing to prove.
+
+Let $a<0$. Then $\cS f$ is the average of the functions $f(\cdot+\tau)$, $\tau>0$, with respect to the probability density $k_a(-\tau)$. So $\|\cS f\|\le\|f\|$ and $[\cS f]_s\le[f]_s$, and $\|(\cS f)'\|\le\|f'\|$ if $f\in H^1(0,\infty)$. By \eqref{eq:cs}, $|\cS f|_s\le c_s[\cS f]_s\le c_s[f]_s\le c_s|f|_s$. The equation follows from \eqref{eq:ka}, because $\cS f$ is the restriction of $k_a*(\one_{(0,\infty)}f)$ to $(0,\infty)$.
+
+It remains to integrate over $\Omega$. For the second bound in \eqref{eq:Sbound} we use the triangle inequality in $L^2(\Omega,\nu)$.
+\end{proof}
+
+\begin{lemma}\label{lem:equiv}
+Let $\frac12<s<1$ and $x,f\in X_s$. Then $(Ax)'=-x+f$ holds on $(0,\infty)$ if and only if $x=U\kappa+\cS f$ for some $\kappa\in\cK_s$. In this case $\kappa=x_+(0)-f_+(0)$.
+\end{lemma}
+
+\begin{proof}
+If $x=U\kappa+\cS f$, the equation follows from Lemmas~\ref{lem:free}(i) and~\ref{lem:S}, and $x_+(0)=\kappa+f_+(0)$. Conversely, if the equation holds, then $w=x-\cS f\in X_s$ satisfies $(Aw)'=-w$. As $w$ is square integrable and continuous on $[0,\infty)$, Lemma~\ref{lem:free}(iii) gives $w=U\kappa$ with $\kappa=w_+(0)$, and $\kappa\in\cK_s$ by Lemma~\ref{lem:free}(ii).
+\end{proof}
+
+\section{Energy estimates}\label{s:energy}
+
+This section follows \cite[Section~2]{NZ}. We use the identity of \cite[Lemma~2.3]{NZ}: if $z\in L^2_\loc(J;\HH)$ and $Az\in H^1_\loc(J;\HH)$ on an open interval $J$, then $\ip{Az}z$ agrees almost everywhere with a locally absolutely continuous function, and
+\begin{equation}\label{eq:energy}
+\frac d{dt}\ip{Az}z=2\ip{(Az)'}z\quad\text{almost everywhere in }J.
+\end{equation}
+For smooth $z$ this holds because $A$ is self-adjoint. In general one mollifies $z$; both sides converge in $L^1_\loc(J)$. We always use the continuous representative of $\ip{Az}z$.
+
+\begin{lemma}\label{lem:energy}
+Let $0\le\gamma<1$ and $c=(1-\gamma)/\alpha$. Let $x\in L^\infty((0,\infty);\HH)$ and $Ax\in H^1_\loc((0,\infty);\HH)$ satisfy $(Ax)'=-x+g$ almost everywhere, where $|g(t)|\le\gamma|x(t)|$ and $|g(t)-g(t')|\le\gamma|x(t)-x(t')|$ for almost all $t$, $t'$. Let $N=\|x\|_{L^\infty}$. There is a constant $C$, depending only on $\alpha$ and $\gamma$, such that the following holds.
+\begin{enumerate}
+\item[(i)] $\int_t^\infty|x|^2\le\frac\alpha{2(1-\gamma)}N^2e^{-2ct}$ for $t\ge0$. In particular, $x\in L^2((0,\infty);\HH)$.
+\item[(ii)] $x\in H^1((t,\infty);\HH)$ for every $t>0$, and $\int_t^\infty|x'|^2\le\bigl(\frac{1+\gamma}{2(1-\gamma)}\bigr)^2\frac{N^2}t$.
+\item[(iii)] $|x(t)|\le CNe^{-ct}$ for $t>0$.
+\item[(iv)] If $\sigma(A)\cap(0,\eps)=\emptyset$, then $x\in H^1((0,\infty);\HH)$ and $\int_0^\infty|x'|^2\le\frac{(1+\gamma)^2}{2(1-\gamma)\eps}N^2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $\varphi=\ip{Ax}x$. By \eqref{eq:energy}, $\varphi'=2\ip{-x+g}x\le-2(1-\gamma)|x|^2$. Since $|\varphi|\le\alpha N^2$, this implies $x\in L^2((0,\infty);\HH)$. So $\varphi$ is nonincreasing and integrable, hence $\varphi\ge0$ and $\varphi(t)\to0$ as $t\to\infty$. Moreover $\varphi\le\alpha|x|^2$ gives $\varphi'\le-2c\varphi$, so $\varphi(t)\le e^{-2c(t-t')}\alpha N^2$ for $0<t'<t$. Let $t'\to0$ and use $2(1-\gamma)\int_t^\infty|x|^2\le\varphi(t)$.
+
+(ii) Let $\tau>0$ and $z(t)=\tau^{-1}(x(t+\tau)-x(t))$. Then $z\in L^2((0,\infty);\HH)$ and $(Az)'=-z+k$ with $|k|\le\gamma|z|$ almost everywhere. As in (i), the function $\psi=\ip{Az}z$ satisfies $\psi'\le-2(1-\gamma)|z|^2$, $\psi\ge0$, $\psi'\le-2c\psi$ and
+\begin{equation}\label{eq:psi}
+2(1-\gamma)\int_t^\infty|z|^2\le\psi(t)\qquad(t>0).
+\end{equation}
+Since $Az(t)=\tau^{-1}\int_t^{t+\tau}(-x+g)$, we have $|Az|\le(1+\gamma)N$. Let $I(t)=\int_t^\infty|z|^2$ and $q=2(1-\gamma)/((1+\gamma)N)$; we may assume $N>0$. By \eqref{eq:psi}, $qI\le|z|$ almost everywhere, so $-I'=|z|^2\ge q^2I^2$. If $I(t)>0$, then $(1/I)'\ge q^2$ on $(0,t)$, and therefore $1/I(t)\ge q^2t$. So
+\begin{equation}\label{eq:I}
+\int_t^\infty|z|^2\le\frac1{q^2t}\qquad(t>0).
+\end{equation}
+The right side does not depend on $\tau$. As $\tau\to0$, $z\to x'$ in the sense of distributions, and (ii) follows.
+
+(iii) For $t\ge1$ we have $\psi(t)\le e^{-2c(t-1)}\psi(1)$, and $\psi(1)\le2\int_{1/2}^1\psi\le2\alpha\int_{1/2}^1|z|^2\le CN^2$ by \eqref{eq:I}. With \eqref{eq:psi} and $\tau\to0$ we obtain $\int_t^\infty|x'|^2\le CN^2e^{-2ct}$ for $t\ge1$. Hence, for $t\ge1$,
+\[
+|x(t)|^2=-2\int_t^\infty\ip x{x'}\le2\Bigl(\int_t^\infty|x|^2\Bigr)^{1/2}\Bigl(\int_t^\infty|x'|^2\Bigr)^{1/2}\le CN^2e^{-2ct}.
+\]
+For $0<t<1$ the bound is trivial.
+
+(iv) If $\sigma(A)\cap(0,\eps)=\emptyset$, then for almost every $t>0$
+\[
+\psi(t)\le\ip{A_+z_+(t)}{z_+(t)}=\bigl|A_+^{-1/2}(Az)_+(t)\bigr|^2\le\eps^{-1}|Az(t)|^2\le\eps^{-1}(1+\gamma)^2N^2 .
+\]
+We insert this in \eqref{eq:psi} and let first $t\to0$ and then $\tau\to0$.
+\end{proof}
+
+\section{The superposition operator}\label{s:super}
+
+Let $\cG$ be as in Theorems~\ref{thm:exist} and~\ref{thm:mfd}, $L=D\cG(0)$ and $m=\|L\|<1$. For every $\gamma\in(m,1)$ there are $r>0$ and $M<\infty$ such that
+\begin{equation}\label{eq:r}
+\|D\cG(u)\|\le\gamma,\qquad\|D^2\cG(u)\|\le M\qquad(|u|<r).
+\end{equation}
+For $\frac12<s<1$ let $\cU_s=\{x\in X_s:\sup|x|<r\}$. By \eqref{eq:sup} this is an open set in $X_s$.
+
+\begin{lemma}\label{lem:super}
+Let $\frac12<s<1$. The map $x\mapsto\cG\circ x$ from $\cU_s$ to $X_s$ is of class $C^1$, and its derivative at $x$ is $y\mapsto D\cG(x)y$. If $x\in\cU_s\cap X_1$, then $\cG\circ x\in X_1$ and $|(\cG\circ x)'|\le\gamma|x'|$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+The last statement is the chain rule. For $x\in\cU_s$ we have $|\cG(x)|\le\gamma|x|$ and $|\cG(x(t))-\cG(x(\tau))|\le\gamma|x(t)-x(\tau)|$, so $\cG\circ x\in X_s$.
+
+For a bounded continuous function $P$ on $[0,\infty)$ with values in the bounded operators on $\HH$ let $n(P)=\sup\|P\|+[P]_s$, where $[P]_s$ is defined with the operator norm. From
+\[
+|P(t)y(t)-P(\tau)y(\tau)|\le\|P(t)\||y(t)-y(\tau)|+\|P(t)-P(\tau)\||y(\tau)|
+\]
+and \eqref{eq:sup} we get
+\begin{equation}\label{eq:nP}
+\|Py\|_s\le C\,n(P)\,\|y\|_s\qquad(y\in X_s).
+\end{equation}
+For $x\in\cU_s$ let $P_x=D\cG(x(\cdot))$. By \eqref{eq:r}, $n(P_x)\le\gamma+M[x]_s$. \emph{If $x_j\to x$ in $\cU_s$, then $n(P_{x_j}-P_x)\to0$.} Indeed, $\sup\|P_{x_j}-P_x\|\le M\sup|x_j-x|\to0$. Let
+\[
+J_j(t,\tau)=\int_0^1D^2\cG\bigl(x_j(\tau)+\theta(x_j(t)-x_j(\tau))\bigr)d\theta,
+\]
+and let $J(t,\tau)$ be the same expression with $x$ in place of $x_j$. Then $\|J_j\|,\|J\|\le M$, and $J_j\to J$ pointwise, because $D^2\cG$ is continuous. The increment of $P_{x_j}-P_x$ between $\tau$ and $t$ is
+\[
+J_j(t,\tau)\bigl[(x_j-x)(t)-(x_j-x)(\tau)\bigr]+(J_j-J)(t,\tau)\bigl[x(t)-x(\tau)\bigr].
+\]
+So $[P_{x_j}-P_x]_s\le M[x_j-x]_s+\bigl(\iint\|J_j-J\|^2|x(t)-x(\tau)|^2|t-\tau|^{-1-2s}dtd\tau\bigr)^{1/2}$, and the last term tends to $0$ by dominated convergence.
+
+For small $y\in X_s$ we have $\cG(x+y)-\cG(x)-D\cG(x)y=\int_0^1(P_{x+\theta y}-P_x)y\,d\theta$. By \eqref{eq:nP} the norm of the right side in $X_s$ is at most $C\sup_{0\le\theta\le1}n(P_{x+\theta y}-P_x)\|y\|_s=o(\|y\|_s)$. By \eqref{eq:nP} again, the derivative depends continuously on $x$ in the operator norm.
+\end{proof}
+
+\section{Proofs of Theorems~\ref{thm:mfd} and~\ref{thm:exist}}\label{s:proofs}
+
+Let $\cG$, $L$, $m$, $\gamma$, $r$ be as in Section~\ref{s:super}. For $\frac12<s<1$ let
+\[
+\cF(x)=x-\cS(\cG\circ x),\qquad x\in\cU_s .
+\]
+By Lemmas~\ref{lem:S} and~\ref{lem:super} this is a $C^1$ map from $\cU_s$ to $X_s$, $\cF(0)=0$ and $D\cF(0)=1-\cS L$. By Lemma~\ref{lem:equiv} with $f=\cG\circ x$,
+\begin{equation}\label{eq:F}
+x\in\cU_s\text{ is a weak solution of \eqref{eq:main}}\iff\cF(x)=U\kappa\text{ for some }\kappa\in\cK_s ,
+\end{equation}
+and in this case $\kappa=\kappa(x)=(x(0)-\cG(x(0)))_+$.
+
+\subsection{The linear part}\label{ss:linpart}
+If $L=0$ or $A\ge0$, let $s_0=\frac12$. Otherwise choose $s_0\in[\frac12,1)$ such that $c_sm<1$ for all $s\in(s_0,1)$; by \eqref{eq:cs} this is possible, and $s_0$ depends only on $m$. Let $s_0<s<1$. \emph{There is $\mu>0$ such that $\cS L$ has norm less than $1$ on $X_s$ with respect to the equivalent norm $\|f\|_{(\mu)}=|f|_s+\mu\|f\|$.} For $L=0$ this is trivial. Otherwise let $c'=1$ if $A\ge0$ and $c'=c_s$ if not; then $c'm<1$. As $L$ acts pointwise, $|Lf|_s\le m|f|_s$, $\|Lf\|\le m\|f\|$ and $|(Lf)(0)|\le m|f(0)|$. By Lemma~\ref{lem:S} and \eqref{eq:f0}, for every $\ell>0$,
+\begin{align*}
+\|\cS Lf\|_{(\mu)}&\le c'm|f|_s+\mu m\|f\|+\mu m(\alpha/2)^{1/2}|f(0)|\\
+&\le m\bigl(c'+\mu(\alpha/2)^{1/2}\ell^{s-1/2}\bigr)|f|_s+m\bigl(1+(\alpha/2)^{1/2}\ell^{-1/2}\bigr)\,\mu\|f\| .
+\end{align*}
+We choose first $\ell$ so large that the second factor $m(1+\cdots)$ is less than $1$, and then $\mu$ so small that the first one is less than $1$. In particular, $D\cF(0)=1-\cS L$ is invertible on $X_s$ for $s_0<s<1$.
+
+\subsection{Proof of Theorem~\ref{thm:mfd} for \texorpdfstring{$s_0<s<1$}{s0<s<1}}\label{ss:pmfd}
+(a) By the inverse function theorem $\cF$ is a $C^1$ diffeomorphism of a neighbourhood of $0$ in $X_s$ onto an open set. Let $\eta$ be so small that the ball $\{\|x\|_s<\eta\}$ is contained in this neighbourhood, and let $\mathcal W$ be the image of this ball. By \eqref{eq:F}, $\cM_{s,\eta}$ is the preimage of $\mathcal W\cap U\cK_s$ in the ball. Since $U\cK_s$ is a closed subspace of the Hilbert space $X_s$, $\cM_{s,\eta}$ is a $C^1$ submanifold. The map $\kappa=U^{-1}\circ\cF$ is a $C^1$ diffeomorphism of $\cM_{s,\eta}$ onto $U^{-1}(\mathcal W\cap U\cK_s)$, which is an open neighbourhood of $0$ in $\cK_s$ by Lemma~\ref{lem:free}(ii).
+
+(b) Let $x\in\cM_{s,\eta}$ and $\kappa=\kappa(x)$. If $x\in X_1$, then $\cG\circ x\in X_1$ and $\cS(\cG\circ x)\in X_1$ by Lemmas~\ref{lem:super} and~\ref{lem:S}. So $U\kappa=x-\cS(\cG\circ x)\in X_1$, and $\kappa\in\cK_1$ by Lemma~\ref{lem:free}(ii).
+
+Conversely, let $\kappa\in\cK_1$; it need not be small in $\cK_1$. By Section~\ref{ss:linpart} there are $R>0$ and $q<1$ such that $\{\|y\|_{(\mu)}\le R\}\subset\cU_s$ and the map $y\mapsto\cS(\cG\circ y)$ has the Lipschitz constant $q$ on this ball with respect to $\|\cdot\|_{(\mu)}$. After decreasing $\eta$ we have $\|x\|_{(\mu)}\le R$ and $\|U\kappa(x)\|_{(\mu)}=\|\cF(x)\|_{(\mu)}\le(1-q)R$ for all $x\in\cM_{s,\eta}$. Let $y_0=0$ and $y_{j+1}=U\kappa+\cS(\cG\circ y_j)$. This sequence stays in the ball and converges in $X_s$ to the only fixed point in the ball, which is $x$. By induction $y_j\in X_1$, and by Lemmas~\ref{lem:S} and~\ref{lem:super}
+\[
+\|y_{j+1}'\|\le\|(U\kappa)'\|+\|(\cG\circ y_j)'\|\le\|(U\kappa)'\|+\gamma\|y_j'\| .
+\]
+So $\|y_j'\|\le(1-\gamma)^{-1}\|(U\kappa)'\|$ for all $j$, and hence $x\in X_1$ with the same bound for $\|x'\|$. In the other direction $\|(U\kappa)'\|\le\|x'\|+\|(\cG\circ x)'\|\le(1+\gamma)\|x'\|$. With Lemma~\ref{lem:free}(ii),
+\begin{equation}\label{eq:twosided}
+\frac{|\kappa(x)|_{\cK_1}}{\sqrt2\,(1+\gamma)}\le\|x'\|\le\frac{|\kappa(x)|_{\cK_1}}{\sqrt2\,(1-\gamma)}\qquad\text{for all }x\in\cM_{s,\eta}\cap H^1(0,\infty).
+\end{equation}
+
+(c) If $\Ran A_+$ is not closed, then $\cK_1$ is a proper linear subspace of $\cK_s$ by Lemma~\ref{lem:free}(iv), so $\cK_s\setminus\cK_1$ is dense in $\cK_s$. Now use (a) and (b).
+
+\subsection{The manifold for all \texorpdfstring{$s\in(\frac12,1)$}{s in (1/2,1)}}\label{ss:alls}
+Let $\frac12<s<1$. On $H^s(\R;\HH)$ we use the norm $(\|F\|_\R^2+[F]_{s,\R}^2)^{1/2}$ and the corresponding inner product. By \eqref{eq:T}, $\cT$ is a contraction on this space. Let $\mathcal Z$ be the closed subspace of all $F\in H^s(\R;\HH)$ that vanish on $(0,\infty)$. For $f\in X_s$ let $Ef$ be the extension of $f$ that is orthogonal to $\mathcal Z$. This is the extension of minimal norm; it exists because $f$ has the extension $f^e$, and $|||f|||:=\|Ef\|_{H^s(\R;\HH)}$ is an equivalent norm on $X_s$. The operators $L$ and $L^*$, acting pointwise, map $\mathcal Z$ into $\mathcal Z$. So $L$ maps the orthogonal complement of $\mathcal Z$ into itself, and $ELf=LEf$. For $f\in X_s$ let $\mathcal Nf=(\cT Ef)|_{(0,\infty)}$. Then $(A\mathcal Nf)'=-\mathcal Nf+f$ on $(0,\infty)$, and
+\[
+|||\mathcal NLf|||\le\|\cT ELf\|_{H^s(\R;\HH)}\le\|LEf\|_{H^s(\R;\HH)}\le m\,|||f||| .
+\]
+Therefore the map $x\mapsto x-\mathcal N(\cG\circ x)$, which is of class $C^1$ from $\cU_s$ to $X_s$, has an invertible derivative at $0$. A function $x\in\cU_s$ is a weak solution of \eqref{eq:main} if and only if $w=x-\mathcal N(\cG\circ x)\in X_s$ satisfies $(Aw)'=-w$. By Lemma~\ref{lem:free}(ii),(iii) this means that $w\in U\cK_s$. As in Section~\ref{ss:pmfd}(a), $\cM_{s,\eta}$ is a $C^1$ submanifold of $X_s$ for small $\eta$, diffeomorphic to an open neighbourhood of $0$ in $\cK_s$. This completes the proof of Theorem~\ref{thm:mfd}.\qed
+
+\subsection{Proof of Theorem~\ref{thm:exist}}\label{ss:pexist}
+Let $s\in(\frac12,1)$ and $0<c<(1-m)/\alpha$. We choose $\gamma\in(m,1)$ with $c\le(1-\gamma)/\alpha$, and $s_1\in(s,1)$ with $s_1>s_0$. Let $\kappa_0\in\cK_{s_1}\setminus\cK_1$ be as in Lemma~\ref{lem:free}(iv). By Theorem~\ref{thm:mfd}(a), for every small $\beta>0$ there is $x_\beta\in\cM_{s_1,\eta}$ with $\kappa(x_\beta)=\beta\kappa_0$, and $\|x_\beta\|_{s_1}\to0$ as $\beta\to0$. By Theorem~\ref{thm:mfd}(b), $x_\beta\notin H^1(0,\infty)$. The function $x_\beta$ is continuous on $[0,\infty)$, and by \eqref{eq:sup} $\sup|x_\beta|\le C\|x_\beta\|_{s_1}<r$ for small $\beta$. So $x=x_\beta$ and $g=\cG\circ x_\beta$ satisfy the hypotheses of Lemma~\ref{lem:energy}. By part (iii) of this lemma $|x_\beta(t)|\le C\sup|x_\beta|\,e^{-ct}$ for $t\ge0$, and by part (ii) $x_\beta\in H^1(t_0,\infty)$ for every $t_0>0$. If $\int_0^1|x_\beta'|^2dt$ were finite, then $x_\beta$ would be in $H^1(0,\infty)$. As $\|x_\beta\|_s\le C\|x_\beta\|_{s_1}$, we can take $x=x_\beta$ with $\beta$ small.\qed
+
+\section{Closed range, and large solutions}\label{s:conv}
+
+\subsection{Proof of Theorem~\ref{thm:conv} and Corollary~\ref{cor:iff}}
+Under the hypotheses of Theorem~\ref{thm:conv}, $g=\cG\circ x$ satisfies the hypotheses of Lemma~\ref{lem:energy}. The two inequalities are (i), with $t=0$, and (iv) of this lemma. Corollary~\ref{cor:iff} follows from Theorems~\ref{thm:exist} and~\ref{thm:conv} and from the remarks before the corollary.\qed
+
+\subsection{Proof of Proposition~\ref{prop:large}}\label{ss:large}
+Let $1<R<\theta$ and $0<\delta\le1$. Let $\HH=\R\oplus\ell^2$ with coordinates $(x_0;x_n)_{n\ge1}$, and let $A=\diag(1;-2^{-n})_{n\ge1}$. This operator is injective, and $\sigma(A)\cap(0,1)=\emptyset$. For a sequence $(\eps_n)\in\ell^2$ of positive numbers, to be chosen below, let
+\[
+B(x,y)=\bigl(0;\ \tfrac12(x_0y_n+y_0x_n)+\eps_nx_0y_0\bigr)_{n\ge1}.
+\]
+Then $\|B\|\le\frac12+(\sum\eps_n^2)^{1/2}$, and \eqref{eq:main} with $\cG(x)=B(x,x)$ reads
+\begin{equation}\label{eq:E2}
+x_0'=-x_0,\qquad x_n'=2^n\bigl[(1-x_0)x_n-\eps_nx_0^2\bigr]\quad(n\ge1).
+\end{equation}
+Let $x_0(t)=Re^{-t}$ and $\Phi(t)=\int_0^t(1-x_0)=t-R(1-e^{-t})$. The function $\Phi$ is convex, $\Phi(0)=0$, $\Phi'(0)=1-R<0$, and $\Phi(t)\to\infty$. So there is $t_1>0$ with $\Phi<0$ on $(0,t_1)$ and $\Phi(t_1)=0$, and $c_1:=\Phi'(t_1)>0$. We put $M_n=2^n\int_0^\infty e^{-2^n\Phi}x_0^2\,d\tau$, $\eps_n=\delta2^{-n/2}/M_n$ and
+\[
+x_n(t)=2^n\eps_n\int_t^\infty e^{-2^n(\Phi(\tau)-\Phi(t))}x_0(\tau)^2\,d\tau .
+\]
+These functions are positive and solve \eqref{eq:E2}, and $x_n(0)=\delta2^{-n/2}$. In this proof $C$ and $c_2$ denote positive constants that depend only on $R$. As $M_n\ge2^n\int_0^{t_1}x_0^2\,d\tau$, we have $\eps_n\le C\delta2^{-3n/2}$. In particular $B$ is bounded.
+
+\emph{$x$ is bounded, continuous and decays.} If $t\le t_1$, then $x_n(t)\le e^{2^n\Phi(t)}x_n(0)\le\delta2^{-n/2}$. If $t\ge t_1$, then $\Phi(\tau)-\Phi(t)\ge c_1(\tau-t)$ for $\tau\ge t$ by convexity, and $x_n(t)\le\eps_nx_0(t)^2/c_1\le C\delta2^{-3n/2}e^{-2t}$. So the series $\sum x_n(t)^2$ converges uniformly, $x\in C([0,\infty);\HH)$, $\sup e^t|x(t)|<\infty$, and $\|x\|_{L^\infty}^2\le R^2+C\delta^2$. The right side of \eqref{eq:main} is a continuous function with values in $\HH$, so $x$ is a weak solution. Since $2\|B\|\|x\|_{L^\infty}\le(1+C\delta)(R^2+C\delta^2)^{1/2}$ and $R<\theta$, we have $\|x\|_{L^\infty}\le\theta/(2\|B\|)$ if $\delta$ is small.
+
+\emph{$x\notin H^1$.} By convexity $\Phi(t)\ge-(R-1)t$. So for $0\le t\le2^{-n}$ we have $2^n\Phi(t)\ge-(R-1)$, and
+\[
+x_n(t)=e^{2^n\Phi(t)}\Bigl(x_n(0)-2^n\eps_n\int_0^te^{-2^n\Phi}x_0^2\,d\tau\Bigr)\ge e^{-(R-1)}\bigl(\delta2^{-n/2}-e^{R-1}R^2\eps_n\bigr)\ge\tfrac12e^{-(R-1)}\delta2^{-n/2}
+\]
+for all large $n$. Also $x_0(t)-1\ge\frac12(R-1)$ for $0\le t\le2^{-n}$ and large $n$. By \eqref{eq:E2}, $-x_n'(t)\ge2^n(x_0(t)-1)x_n(t)\ge c_2\delta2^{n/2}$ for these $t$. Therefore $\int_0^{2^{-n}}|x_n'|^2dt\ge c_2^2\delta^2$ for all large $n$, and $\int_0^1|x'|^2dt=\infty$.\qed
+
+\begin{remark}
+In this example $\Ran A_+$ is closed, and the singularity comes from the negative part of $A$. While $x_0>1$, the components $x_n$ decay at the rate $2^n(x_0-1)$; they behave like the stable components in Theorem~\ref{thm:exist}. For $x_0<1$ they are unstable, and boundedness determines them.
+
+If $A$ is not injective, there are simpler examples, even with discontinuous solutions. Let $\HH=\R^2$, $A=\diag(1,0)$, $B(x,y)=(0,x_2y_2)$ and $x(t)=(0,\one_{(0,1)}(t))$. Then $Ax=0$ and $x=B(x,x)$, so $x$ is a bounded weak solution, and $x\notin H^1(0,\infty)$.
+\end{remark}
+
+\section{Traces of bounded solutions}\label{s:traces}
+
+In this section $\cG(x)=B(x,x)$ with a bounded bilinear map $B$, and $b=\|B\|$.
+
+\subsection{Existence of the trace}\label{ss:traces}
+Let $x$ be a bounded solution on $(0,T)$. Then $(Ax)'$ is bounded, so $Ax$ extends to a Lipschitz function on $[0,T)$. For $v\in\HH_+$ we have $\ip{x(t)}{A_+v}=\ip{Ax(t)}v\to\ip{Ax(0)}v$ as $t\to0$. Since $\Ran A_+$ is dense in $\HH_+$ and $x$ is bounded, $x_+(t)$ converges weakly in $\HH_+$ as $t\to0$ outside a null set. For the limit $x_+(0)$ we have $A_+x_+(0)=(Ax)_+(0)$.
+
+\subsection{Solutions in \texorpdfstring{$L^2$}{L2}}\label{ss:L2}
+For $f\in L^2((0,\infty);\HH)$ let $\cT^+f=(\cT(\one_{(0,\infty)}f))|_{(0,\infty)}$. This is a contraction on $L^2((0,\infty);\HH)$. If $a=a(\omega)>0$, then
+\[
+|a^{1/2}\,\cT^+f(t,\omega)|^2\le a\int_0^tk_a(t-\tau)^2d\tau\int_0^t|f(\tau,\omega)|^2d\tau\le\frac12\int_0^t|f(\tau,\omega)|^2d\tau .
+\]
+We integrate over $\Omega$ and obtain
+\begin{equation}\label{eq:halftrace}
+|A_+^{1/2}(\cT^+f)_+(t)|^2\le\frac12\int_0^t|f|^2\,d\tau .
+\end{equation}
+
+\begin{lemma}\label{lem:L2}
+Let $\widetilde\cG\colon\HH\to\HH$ be Lipschitz with a constant $\gamma<1$ and $\widetilde\cG(0)=0$. For every $g\in\HH_+$ there is exactly one weak solution $x\in L^2((0,\infty);\HH)$ of $(Ax)'=-x+\widetilde\cG(x)$ with $A_+^{1/2}x_+(t)\to g$ as $t\to0$ outside a null set. It is the fixed point of the map $x\mapsto u_g+\cT^+(\widetilde\cG\circ x)$, where $u_g(t,\omega)=a^{-1/2}e^{-t/a}g(\omega)$ if $a=a(\omega)>0$ and $u_g(t,\omega)=0$ otherwise.
+\end{lemma}
+
+For linear equations such data are used in \cite[Proposition~3.10]{NZ}.
+
+\begin{proof}
+We have $\|u_g\|^2=\frac12|g|^2$, $(Au_g)'=-u_g$ and $A_+^{1/2}u_g(t)=U g(t)\to g$ as $t\to0$. The map $x\mapsto u_g+\cT^+(\widetilde\cG\circ x)$ is a contraction on $L^2((0,\infty);\HH)$ with the constant $\gamma$. By \eqref{eq:T} and \eqref{eq:halftrace} its fixed point has the asserted properties. Conversely, let $x$ be a solution as in the lemma. Then $w=x-u_g-\cT^+(\widetilde\cG\circ x)\in L^2((0,\infty);\HH)$ satisfies $(Aw)'=-w$ and $A_+^{1/2}w_+(t)\to0$ as $t\to0$. By Lemma~\ref{lem:free}(iii), $w=k(\omega)e^{-t/a}\one_{\{a>0\}}$. As $|a^{1/2}ke^{-t/a}|$ increases when $t$ decreases, $k=0$.
+\end{proof}
+
+\begin{remark}\label{rem:easy}
+Let $\cG$ satisfy \eqref{eq:NZ} and suppose that $\Ran A_+$ is not closed. Let $g\in\HH_+\setminus\Ran(A_+^{1/2})$ and let $x$ be the solution of Lemma~\ref{lem:L2} with $\widetilde\cG=\cG$. By \cite[Remark~1.5]{NZ}, $x\in H^1(t_0,\infty)$ for every $t_0>0$. If the norms $\|x(t_0+\cdot)\|_{H^1(0,\infty)}$ remained bounded as $t_0\to0$, then $x$ would be in $H^1(0,\infty)$ and $g=A_+^{1/2}x_+(0)$ would be in $\Ran(A_+^{1/2})$. So the functions $x(t_0+\cdot)$, $t_0>0$, are bounded, exponentially decaying solutions in $H^1(0,\infty)$ with arbitrarily large $H^1$ norm. Here $\sup|x(t_0+\cdot)|$ need not be small.
+\end{remark}
+
+\emph{Uniqueness.} Let $x$ and $y$ be bounded solutions on $(0,\infty)$ with the same trace $h$ and with $\|x\|_{L^\infty},\|y\|_{L^\infty}\le\rho<1/(2b)$. Then $x=y$. To see this, let $P_\rho$ be the nearest point projection of $\HH$ onto the ball $\{|u|\le\rho\}$, which has Lipschitz constant $1$, and let
+\begin{equation}\label{eq:Grho}
+\cG_\rho(u)=B(P_\rho u,P_\rho u),\qquad\text{a map with Lipschitz constant at most }2b\rho .
+\end{equation}
+By Lemma~\ref{lem:energy}(i), $x$ and $y$ are in $L^2((0,\infty);\HH)$, and they solve $(Ax)'=-x+\cG_\rho(x)$. Moreover $|A_+^{1/2}(x_+(t)-h)|^2=\ip{A_+(x_+(t)-h)}{x_+(t)-h}\to0$ as $t\to0$, because $A_+x_+(t)\to A_+h$ in norm and $x$ is bounded. So $A_+^{1/2}x_+(t)\to A_+^{1/2}h$, the same holds for $y$, and $x=y$ by Lemma~\ref{lem:L2}.
+
+\subsection{Proof of Theorem~\ref{thm:data}(a)}\label{ss:pa}
+\emph{First case: $\sigma(A)\cap(0,\eps)=\emptyset$.} Then $\cK_s=\HH_+$ with equivalent norms. We use Theorem~\ref{thm:mfd} with $s=\frac34$; this is allowed because $D\cG(0)=0$. Let $\Psi$ be the inverse of the diffeomorphism $\kappa$. It is a $C^1$ map from a neighbourhood of $0$ in $\HH_+$ to $X_s$ with $\Psi(0)=0$. For $x=\Psi(\kappa)$ we have $x_+(0)=\kappa+B(x(0),x(0))_+$. This is a $C^1$ function of $\kappa$ whose derivative at $\kappa=0$ is the identity. By the inverse function theorem every small $h\in\HH_+$ is of the form $x_+(0)$ with $x=\Psi(\kappa)$ and $|\kappa|\le2|h|$, and $\|x\|_{L^\infty}\le C\|x\|_s\le C|h|$.
+
+\emph{Second case: $\sigma(A)\cap(-\eps,0)=\emptyset$.} Let $\cG_\rho$ be as in \eqref{eq:Grho}, with $\rho>0$ so small that $\gamma:=2b\rho$ satisfies
+\begin{equation}\label{eq:small}
+(3+\alpha/\eps)\gamma\le\tfrac12 ;\qquad\text{in particular }\gamma\le\tfrac16 .
+\end{equation}
+Let $h\in\HH_+$, $|h|\le\rho/2$, and let $x\in L^2((0,\infty);\HH)$ be the solution of Lemma~\ref{lem:L2} with $\widetilde\cG=\cG_\rho$ and $g=A_+^{1/2}h$. Then $u_g=Uh$ and $x=Uh+\cT^+(\cG_\rho\circ x)$. We shall prove that
+\begin{equation}\label{eq:claim}
+|x(t)|\le2|h|\qquad\text{for almost every }t>0 .
+\end{equation}
+This suffices: by \eqref{eq:claim} we have $\cG_\rho(x)=B(x,x)$, so $x$ is a bounded solution, and its trace is $h$ because $A_+^{1/2}x_+(t)\to A_+^{1/2}h$ as $t\to0$.
+
+\emph{Approximation.} For $n\ge1$ let $a_n=0$ on $\{0<a<\frac1n\}$ and $a_n=a$ elsewhere. Let $A_n$ be the multiplication by $a_n$, let $\cT_n^+$ be the operator $\cT^+$ for $A_n$, and let $h_n=h\one_{\{a\ge1/n\}}$. Let $x_n\in L^2((0,\infty);\HH)$ be the solution of $x_n=Uh_n+\cT_n^+f_n$ with $f_n=\cG_\rho\circ x_n$; it exists because the right side is a contraction in $x_n$. Then $x_n\to x$ in $L^2((0,\infty);\HH)$. Indeed,
+\[
+x_n-x=U(h_n-h)+\cT_n^+(\cG_\rho\circ x_n-\cG_\rho\circ x)+(\cT_n^+-\cT^+)(\cG_\rho\circ x).
+\]
+The norm of the second term is at most $\gamma\|x_n-x\|$. The first term tends to $0$ in $L^2$. So does the third, because it vanishes on $\{a\notin(0,\frac1n)\}$ and its norm is at most twice the norm of the restriction of $\cG_\rho\circ x$ to $\{0<a<\frac1n\}$. So it suffices to prove that $|x_n(t)|\le2|h|$ for almost every $t>0$ and every $n$. We fix $n$.
+
+\emph{$x_n$ is bounded.} On $\{a_n\ne0\}$ we have $|a_n|\ge\min(\frac1n,\eps)$ and $x_n'=a_n^{-1}(-x_n+f_n)$. So $y_n=\one_{\{a_n\ne0\}}x_n$ belongs to $H^1((0,\infty);\HH)$ and is bounded. On $\{a_n=0\}$ we have $x_n=f_n$. Hence $|x_n-y_n|\le|f_n|\le\gamma|x_n|\le\frac12(|y_n|+|x_n-y_n|)$, and $|x_n-y_n|\le|y_n|$. Let $N=\|x_n\|_{L^\infty}<\infty$.
+
+\emph{The bound.} We have $(A_nx_n)'=-x_n+\cG_\rho(x_n)$ and $\|A_n\|\le\alpha$. As $\gamma\le\frac16$, Lemma~\ref{lem:energy}(ii) gives $\int_t^\infty|x_n'|^2\le N^2/t$ for $t>0$. So $|f_n|\le\gamma N$, and for $0<\frac t2\le\tau\le t$
+\[
+|f_n(\tau)-f_n(t)|\le\gamma|x_n(\tau)-x_n(t)|\le\gamma(t-\tau)^{1/2}\Bigl(\int_{t/2}^\infty|x_n'|^2\Bigr)^{1/2}\le\gamma N\Bigl(\frac{2(t-\tau)}t\Bigr)^{1/2}.
+\]
+On $\{a_n>0\}=\{a\ge\frac1n\}$ we write
+\[
+x_n(t)=e^{-t/a}h_n+\int_0^{t/2}k_a(t-\tau)f_n(\tau)\,d\tau+\int_{t/2}^tk_a(t-\tau)(f_n(\tau)-f_n(t))\,d\tau+(1-e^{-t/(2a)})f_n(t).
+\]
+Since $\sup_{a>0}k_a(\sigma)=1/(e\sigma)$ for $\sigma>0$, the norms in $\HH$ of the four terms are at most
+\[
+|h|,\qquad\frac{\log2}e\,\gamma N,\qquad\frac{\gamma N}e\Bigl(\frac2t\Bigr)^{1/2}\int_0^{t/2}\frac{d\sigma}{\sqrt\sigma}=\frac2e\,\gamma N,\qquad\gamma N .
+\]
+As $\log2+2<e$, the part of $x_n(t)$ on $\{a_n>0\}$ has norm at most $|h|+2\gamma N$. The part on $\{a_n=0\}$ is a part of $f_n(t)$ and has norm at most $\gamma N$. On $\{a_n<0\}$ we have $\eps\le|a|\le\alpha$ and $x_n(t)=\int_0^\infty k_a(-\sigma)f_n(t+\sigma)\,d\sigma$, so this part has norm at most $\gamma N\int_0^\infty\eps^{-1}e^{-\sigma/\alpha}d\sigma=(\alpha/\eps)\gamma N$. Altogether $N\le|h|+(3+\alpha/\eps)\gamma N$, and $N\le2|h|$ by \eqref{eq:small}. This proves \eqref{eq:claim} and Theorem~\ref{thm:data}(a).\qed
+
+\subsection{Proof of Theorem~\ref{thm:data}(b)}\label{ss:pb}
+\emph{Step 1: the map $B$ and the vector $h_1$.} We choose numbers in $\sigma(A)$
+\begin{equation}\label{eq:order}
+a_0>a_1>|b_1|>a_2>|b_2|>\cdots>0,\qquad a_k>0,\quad b_n<0,
+\end{equation}
+such that each modulus is at most $\frac1{16}$ of the preceding one. The intervals $I_k=(\frac12a_k,2a_k)$, $k\ge0$, and $J_n=(2b_n,\frac12b_n)$, $n\ge1$, are pairwise disjoint, and their spectral projections are not zero. Let $e_k\in\one_{I_k}(A)\HH$ and $f_n\in\one_{J_n}(A)\HH$ be unit vectors. The matrix with the entries $\frac1{n-k}$ for $n\ne k$ and $0$ for $n=k$, where $n,k\ge1$, has norm at most $\pi$ on $\ell^2$, because $\sum_{j\ne0}\frac1je^{ij\vartheta}=i(\pi-\vartheta)$ for $0<\vartheta<2\pi$. So
+\[
+B(x,y)=\frac12\sum_{n\ge1}\ \sum_{k\ge1,\,k\ne n}\frac{\ip x{e_0}\ip y{e_k}+\ip y{e_0}\ip x{e_k}}{n-k}\,f_n
+\]
+is a bounded symmetric bilinear map with values in the negative spectral subspace of $A$. Let
+\[
+\eta_k=\frac1{\sqrt k\,\log(k+1)},\qquad h_1=e_0+\sum_{k\ge1}\eta_ke_k\in\HH_+ .
+\]
+The sequence $(\eta_k)$ is decreasing and square summable.
+
+\emph{Step 2: the components of a solution.} Let $\delta\ne0$, and let $x$ be a bounded solution on $(0,T)$ with trace $\delta h_1$. Since $B$ has no component in $\HH_+$, we have $(A_+x_+)'=-x_+$, and $x_+(t)=\delta e^{-tA_+^{-1}}h_1$ by Lemma~\ref{lem:free}(iii). Let
+\[
+E_k(t)=\int e^{-t/a}e_k^2\,d\nu\quad(k\ge0),\qquad w_n(t)=\int|a|^{-1}e^{-t/|a|}f_n^2\,d\nu\quad(n\ge1).
+\]
+Then $\ip{x(t)}{e_0}=\delta E_0(t)$ and $\ip{x(t)}{e_k}=\delta\eta_kE_k(t)$ for $k\ge1$, because $h_1=e_0$ on $\{a\in I_0\}$ and $h_1=\eta_ke_k$ on $\{a\in I_k\}$. So
+\[
+B(x(t),x(t))=\sum_{n\ge1}g_n(t)f_n,\qquad g_n=\delta^2E_0\sum_{k\ge1,\,k\ne n}\frac{\eta_k}{n-k}\,E_k .
+\]
+The functions $g_n$ are continuous on $[0,\infty)$, and $|g_n|\le C\delta^2$ with an absolute constant $C$, by the Cauchy--Schwarz inequality. For almost every $T_1\in(0,T)$ the equation $a\,x'=-x+B(x,x)$ on $\{a<0\}$ gives, for almost every $t\in(0,T_1)$,
+\[
+x(t)=e^{-(T_1-t)/|a|}x(T_1)+\int_t^{T_1}|a|^{-1}e^{-(\tau-t)/|a|}B(x(\tau),x(\tau))\,d\tau\qquad\text{on }\{a<0\} .
+\]
+We fix such a $T_1$ and take the inner product with $f_n$. The supports of the functions $f_1,f_2,\dots$ are disjoint, and $|a|<2|b_n|$ on the support of $f_n$. So
+\[
+\ip{x(t)}{f_n}=\int_t^{T_1}w_n(\tau-t)g_n(\tau)\,d\tau+O\bigl(e^{-(T_1-t)/(2|b_n|)}\bigr),
+\]
+where the constant in $O$ does not depend on $n$ and $t$. We have $w_n\ge0$, $\int_0^\infty w_n=1$ and $\int_{T_1}^\infty w_n\le e^{-T_1/(2|b_n|)}$. As $t\to0$ outside a null set, we obtain
+\begin{equation}\label{eq:limit}
+\ip{x(t)}{f_n}\to\delta^2c_n+r_n,\qquad c_n=\sum_{k\ge1,\,k\ne n}\frac{\eta_k\,q_{nk}}{n-k},\quad q_{nk}=\int_0^\infty w_nE_0E_k\,dt,\quad|r_n|\le C'e^{-T_1/(2|b_n|)},
+\end{equation}
+where $C'$ does not depend on $n$. In particular $(r_n)\in\ell^2$.
+
+\emph{Step 3: bounds for $q_{nk}$.} We show that
+\begin{equation}\label{eq:qnk}
+q_{nk}\ge\tfrac12\quad(1\le k<n),\qquad0\le q_{nk}\le2^{-(k-n)}\quad(k>n).
+\end{equation}
+Let $k<n$. By \eqref{eq:order}, $a_0\ge a_k\ge16|b_n|$. So $E_0E_k\ge e^{-2t/a_0-2t/a_k}\ge e^{-4t/a_k}$, and
+\[
+q_{nk}\ge\int\frac{f_n^2}{1+4|a|/a_k}\,d\nu\ge\frac1{1+8|b_n|/a_k}\ge\frac23 .
+\]
+Let $k>n$. Then $a_k\le16^{-(2(k-n)-1)}|b_n|$ by \eqref{eq:order}. Since $E_0\le1$ and $E_k\le e^{-t/(2a_k)}$,
+\[
+q_{nk}\le\int\frac{f_n^2}{1+|a|/(2a_k)}\,d\nu\le\frac{4a_k}{|b_n|}\le4\cdot16^{-(2(k-n)-1)}\le2^{-(k-n)} .
+\]
+
+\emph{Step 4: $(c_n)\notin\ell^2$.} Since $(\eta_k)$ is positive and decreasing, \eqref{eq:qnk} gives
+\[
+c_n\ge\frac12\sum_{k=1}^{n-1}\frac{\eta_k}{n-k}-\sum_{k>n}\frac{\eta_k2^{-(k-n)}}{k-n}\ge\eta_n\Bigl(\frac12\sum_{j=1}^{n-1}\frac1j-\sum_{j\ge1}\frac{2^{-j}}j\Bigr)\ge\eta_n\bigl(\tfrac12\log n-\log2\bigr).
+\]
+For $n\ge16$ the last bracket is at least $\frac14\log n$, so $c_n\ge\frac{\log n}{4\sqrt n\,\log(n+1)}\ge\frac1{8\sqrt n}$ and $\sum c_n^2=\infty$.
+
+\emph{Step 5: conclusion.} The vectors $f_n$ are orthonormal. By \eqref{eq:limit}, Fatou's lemma and Bessel's inequality,
+\[
+\sum_{n\ge1}|\delta^2c_n+r_n|^2\le\liminf_{t\to0}\sum_{n\ge1}|\ip{x(t)}{f_n}|^2\le\|x\|_{L^\infty}^2<\infty .
+\]
+Since $(r_n)\in\ell^2$ and $\delta\ne0$, it follows that $(c_n)\in\ell^2$, a contradiction.\qed
+
+\begin{remark}\label{rem:example}
+(a) For $A=\diag(1;2^{-k};-2^{-n})_{k,n\ge1}$ the choice \eqref{eq:order} is not needed. We take for $e_0$, $e_k$ and $f_n$ the vectors of the standard basis. Then $E_0=e^{-t}$, $E_k=e^{-2^kt}$, $w_n=2^ne^{-2^nt}$ and $q_{nk}=2^n/(2^n+2^k+1)$, and \eqref{eq:qnk} holds. The other steps do not change. This is the example in Section~\ref{ss:data}.
+
+(b) By Step 3, $q_{nk}$ is close to $1$ if $k$ is much smaller than $n$ and close to $0$ if $k$ is much larger than $n$. So the matrix of the map $(\eta_k)\mapsto(c_n)$ is, up to a bounded operator, the part of the matrix $(\frac1{n-k})$ below the diagonal. The proof uses the well-known fact that this triangular truncation of a bounded matrix is not bounded on $\ell^2$.
+\end{remark}
+
+\section{The steady Boltzmann equation}\label{s:boltz}
+
+\subsection{The hypotheses of Pogan and Zumbrun}
+The hypotheses in \cite[Section~1.1]{PZ1} are the following.
+\begin{enumerate}
+\item[(H1)] $A$ is bounded and self-adjoint on $\HH$; there are a proper closed subspace $\VV$ of $\HH$ with $\dim\VV^\perp<\infty$ and a bounded symmetric bilinear map $B\colon\HH\times\HH\to\VV$ such that $Q(u)=B(u,u)$.
+\item[(H2)] (Kawashima condition, for a bounded operator $S$.) $S$ is self-adjoint, $\ker S=\VV^\perp$, $S|_\VV\le-\nu_0I_\VV$ for some $\nu_0>0$, and there are a skew-symmetric bounded operator $K$ and $\nu_1>0$ such that $\operatorname{Re}(KA-S)\ge\nu_1I$.
+\item[(H3)] $Q(u_*)=0$, and $S=Q'(u_*)$ satisfies (H2).
+\item[(H4)] $A$ is injective.
+\item[(H5)] The operator $A_{11}=P_{\VV^\perp}A|_{\VV^\perp}$ on the finite-dimensional space $\VV^\perp$ is invertible.
+\end{enumerate}
+We do not need (H4) and the operator $K$ in (H2).
+
+\begin{lemma}\label{lem:cong}
+Let $A$ be a bounded self-adjoint operator on $\HH$, let $Z\colon\HH'\to\HH$ be bounded with a bounded inverse, and let $A'=Z^*AZ$. If $\sigma(A)\cap(0,\eps)\ne\emptyset$ for every $\eps>0$, then $\sigma(A')\cap(0,\eps)\ne\emptyset$ for every $\eps>0$.
+\end{lemma}
+
+\begin{proof}
+Let $\lambda_n\in\sigma(A)$, $\lambda_n>0$, $\lambda_n\to0$, let $u_n$ be unit vectors in $\one_{(\lambda_n/2,2\lambda_n)}(A)\HH$, and let $w_n=Z^{-1}u_n$. Then $|A'w_n|=|Z^*Au_n|\le2\|Z\|\lambda_n$ and $\ip{A'w_n}{w_n}=\ip{Au_n}{u_n}\ge\lambda_n/2$. Suppose that $\sigma(A')\cap(0,\eps)=\emptyset$ for some $\eps>0$, and let $p_n=\one_{(0,\infty)}(A')w_n$. Then $\eps|p_n|\le|A'p_n|\le|A'w_n|$, and
+\[
+\frac{\lambda_n}2\le\ip{A'w_n}{w_n}\le\ip{A'p_n}{p_n}\le|A'p_n||p_n|\le\frac{4\|Z\|^2\lambda_n^2}\eps .
+\]
+This is false for large $n$.
+\end{proof}
+
+\subsection{Proof of Corollary~\ref{cor:boltz}}
+We use the reduction of \cite[Section~4]{PZ1}. We write $u=u_*+w$ and $w=(w_1,v)\in\VV^\perp\oplus\VV$, and $A=(A_{ij})_{i,j=1,2}$ in block form. As $Q'(u_*)$ is self-adjoint with kernel $\VV^\perp$, equation \eqref{eq:Q} is equivalent to
+\[
+(A_{11}w_1+A_{12}v)'=0,\qquad(A_{21}w_1+A_{22}v)'=S_\VV v+Q(w),
+\]
+where $S_\VV=Q'(u_*)|_\VV\le-\nu_0I_\VV$. We look for solutions with $w_1=-A_{11}^{-1}A_{12}v$. For these the first equation holds, and the second one becomes
+\begin{equation}\label{eq:reduced}
+(\widetilde Av)'=S_\VV v+D(v,v),\qquad\widetilde A=A_{22}-A_{21}A_{11}^{-1}A_{12},
+\end{equation}
+with the bounded bilinear map $D(v,y)=B(v-A_{11}^{-1}A_{12}v,\ y-A_{11}^{-1}A_{12}y)$ on $\VV$. Let $\Lambda=(-S_\VV)^{-1/2}$ and $v=\Lambda x$. We multiply \eqref{eq:reduced} by $\Lambda$ and obtain
+\[
+(A_{\mathrm r}x)'=-x+B_{\mathrm r}(x,x),\qquad A_{\mathrm r}=\Lambda\widetilde A\Lambda,\quad B_{\mathrm r}(x,y)=\Lambda D(\Lambda x,\Lambda y).
+\]
+This is equation \eqref{eq:main} in the Hilbert space $\VV$ with a nonlinearity of the form \eqref{eq:bil}. Moreover
+\[
+A=\begin{pmatrix}1&0\\A_{21}A_{11}^{-1}&1\end{pmatrix}\begin{pmatrix}A_{11}&0\\0&\widetilde A\end{pmatrix}\begin{pmatrix}1&A_{11}^{-1}A_{12}\\0&1\end{pmatrix},
+\]
+so $A_{11}\oplus A_{\mathrm r}=Z^*AZ$ with a bounded and boundedly invertible operator $Z$. By Lemma~\ref{lem:cong}, $\sigma(A_{11}\oplus A_{\mathrm r})\cap(0,\eps)\ne\emptyset$ for every $\eps>0$. Since $A_{11}$ is an invertible operator on a finite-dimensional space, also $\sigma(A_{\mathrm r})\cap(0,\eps)\ne\emptyset$ for every $\eps>0$. Let $x$ be a solution given by Theorem~\ref{thm:exist} for $A_{\mathrm r}$ and $B_{\mathrm r}$. The function $u=u_*+\Lambda x-A_{11}^{-1}A_{12}\Lambda x$ solves \eqref{eq:Q}, and $x=\Lambda^{-1}P_\VV(u-u_*)$. So $u$ has the asserted properties if $\sup_te^{ct}|x(t)|$ is small enough.\qed
+
+\section{Open questions}\label{s:open}
+
+\emph{Large solutions.} Solutions of the bilinear model \eqref{eq:bil} with $\sup|x|\ge1/(2\|B\|)$ are not covered by Theorems~\ref{thm:conv} and~\ref{thm:mfd}. By Proposition~\ref{prop:large} they can leave $H^1(0,\infty)$ even if $\Ran A_+$ is closed. We do not have a criterion for them. For the existence of heteroclinic orbits, in particular of large Boltzmann shocks, see the discussion in \cite[Section~5]{NZ}.
+
+\emph{The set of traces.} Suppose that the spectrum of $A$ accumulates at $0$ from both sides. Which $h\in\HH_+$ are traces of small bounded solutions for all bounded $B$? Theorem~\ref{thm:mfd} gives solutions for all $\kappa(x)=(x(0)-\cG(x(0)))_+$ that are small in $\cK_s$ for some $s>\frac12$, and Theorem~\ref{thm:data}(b) shows that smallness in $\HH_+$ is not enough. We do not know the exact condition, even for $A=\diag(1;2^{-k};-2^{-n})$. We also do not know whether the reduced Boltzmann equation of Section~\ref{s:boltz} has a full stable manifold in the Hilbert space of \cite{PZ1}.
+
+\emph{The parameter $\kappa(x)$.} If $D\cG(0)\ne0$ and $A$ is indefinite, we use $\kappa(x)$ as a parameter only for $s$ close to $1$. We do not know whether Theorem~\ref{thm:mfd}(a) holds for all $s\in(\frac12,1)$ in this case.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{AD}
+W.~Arendt and M.~Duelli, \emph{Maximal $L^p$-regularity for parabolic and elliptic equations on the line}, J. Evol. Equ. \textbf{6} (2006), no.~4, 773--790.
+
+\bibitem{BG}
+N.~Bernhoff and F.~Golse, \emph{On the boundary layer equations with phase transition in the kinetic theory of gases}, Arch. Ration. Mech. Anal. \textbf{240} (2021), no.~1, 51--98; arXiv:1909.00034.
+
+\bibitem{CHKS}
+I-K.~Chen, C.-H.~Hsia, D.~Kawagoe and J.-K.~Su, \emph{Geometric effects on $W^{1,p}$ regularity of the stationary linearized Boltzmann equation}, Indiana Univ. Math. J. \textbf{74} (2025), no.~6, 1749--1791; arXiv:2311.12387.
+
+\bibitem{Ch}
+H.~Chen, \emph{On regularity of a kinetic boundary layer}, Nonlinear Anal. \textbf{261} (2025), Paper No.~113891; arXiv:2406.06916.
+
+\bibitem{CL}
+H.~Cheng and R.~de~la~Llave, \emph{Stable manifolds to bounded solutions in possibly ill-posed PDEs}, J. Differential Equations \textbf{268} (2020), no.~8, 4830--4899.
+
+\bibitem{DPL}
+G.~Da~Prato and A.~Lunardi, \emph{Stability, instability and center manifold theorem for fully nonlinear autonomous parabolic equations in Banach space}, Arch. Rational Mech. Anal. \textbf{101} (1988), no.~2, 115--141.
+
+\bibitem{DB}
+G.~Di~Blasio, \emph{Linear parabolic evolution equations in $L^p$-spaces}, Ann. Mat. Pura Appl. (4) \textbf{138} (1984), 55--104.
+
+\bibitem{El}
+M.~S.~ElBialy, \emph{Stable and unstable manifolds for hyperbolic bi-semigroups}, J. Funct. Anal. \textbf{262} (2012), no.~5, 2516--2560.
+
+\bibitem{FS}
+R.~L.~Frank and R.~Seiringer, \emph{Sharp fractional Hardy inequalities in half-spaces}, in: Around the Research of Vladimir Maz'ya~I, International Mathematical Series, Springer, New York, 2010, 161--167; arXiv:0906.1561.
+
+\bibitem{Go}
+F.~Golse, \emph{Analysis of the boundary layer equation in the kinetic theory of gases}, Bull. Inst. Math. Acad. Sin. (N.S.) \textbf{3} (2008), no.~1, 211--242.
+
+\bibitem{Iv}
+Curated by Paata Ivanisvili, \emph{Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity}, companion preprint, 2026.
+
+\bibitem{Ka}
+D.~Kawagoe, \emph{$H^s_x$ regularity of solutions to the stationary Boltzmann equation with the incoming boundary condition}, preprint, arXiv:2507.18211.
+
+\bibitem{LY}
+T.-P.~Liu and S.-H.~Yu, \emph{Invariant manifolds for steady Boltzmann flows and applications}, Arch. Ration. Mech. Anal. \textbf{209} (2013), no.~3, 869--997.
+
+\bibitem{Lu}
+A.~Lunardi, \emph{Analytic Semigroups and Optimal Regularity in Parabolic Problems}, Birkh\"auser, Basel, 1995.
+
+\bibitem{MZ}
+G.~M\'etivier and K.~Zumbrun, \emph{Existence and sharp localization in velocity of small-amplitude Boltzmann shocks}, Kinet. Relat. Models \textbf{2} (2009), no.~4, 667--705.
+
+\bibitem{Mi}
+A.~Mielke, \emph{\"Uber maximale $L^p$-Regularit\"at f\"ur Differentialgleichungen in Banach- und Hilbert-R\"aumen}, Math. Ann. \textbf{277} (1987), no.~1, 121--133.
+
+\bibitem{NZ}
+F.~Nazarov and K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet. Relat. Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862.
+
+\bibitem{PS}
+H.~Petzeltov\'a and O.~J.~Staffans, \emph{Spectral decomposition and invariant manifolds for some functional partial differential equations}, J. Differential Equations \textbf{138} (1997), no.~2, 301--327.
+
+\bibitem{PZ1}
+A.~Pogan and K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet. Relat. Models \textbf{12} (2019), no.~1, 1--36; arXiv:1607.03028 (numbering as in version~2 of the preprint).
+
+\bibitem{PZ3}
+A.~Pogan and K.~Zumbrun, \emph{Reverse norms and $L^\infty$ exponential decay for a class of degenerate evolution systems arising in kinetic theory}, J. Math. Anal. Appl. \textbf{475} (2019), no.~1, 190--202; arXiv:1701.04443 (numbering as in the preprint).
+
+\bibitem{SZ}
+J.~Shatah and C.~Zeng, \emph{Invariant manifolds for capillary waves and a class of quasilinear PDEs}, preprint, arXiv:2602.17844.
+
+\bibitem{UYY}
+S.~Ukai, T.~Yang and S.-H.~Yu, \emph{Nonlinear boundary layers of the Boltzmann equation. I. Existence}, Comm. Math. Phys. \textbf{236} (2003), no.~3, 373--393.
+
+\end{thebibliography}
+
+\end{document}

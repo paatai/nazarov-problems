@@ -1,0 +1,4 @@
+n = 300 zeros inside, R = 17.3349; perturbation: every zero of P moved by eps*(complex Gaussian), times exp(eps*random polynomial of degree 6)
+eps 0e+00 seed 0: zeros 1516 saddles 1359 maxima 2 bad cells 379; saddle nearest to -R: -17.334936-0.000000i |w| 1.8914 -> zeros 928 -3; ascending separatrix from the maximum at |z| = 14.5035; ascending separatrix from the maximum at |z| = 19.1062
+eps 1e-06 seed 0: zeros 1506 saddles 1360 maxima 3 bad cells 380; saddle nearest to -R: -17.334931+0.000001i |w| 1.8914 -> zeros 62 6; ascending separatrix from the maximum at |z| = 14.5035; ascending separatrix from the maximum at |z| = 19.1062
+eps 1e-06 seed 1: zeros 1494 saddles 1371 maxima 2 bad cells 374; saddle nearest to -R: -17.334936-0.000003i |w| 1.8913 -> zeros 1 73; ascending separatrix from the maximum at |z| = 14.5035; ascending separatrix from the maximum at |z| = 19.1062

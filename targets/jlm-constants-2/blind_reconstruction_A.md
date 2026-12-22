@@ -28,7 +28,7 @@ Let R = r², b_k² = R^k/k!, and let U(t) be the mean of log|F| on |z| = t.
 2. **Key lemma.** E exp(−(2−η)mU(r)) ≤ E ∏_{j<m} |F(re^{2πij/m})|^{−(2−η)}, by convexity of exp and rotation invariance. No net of rotations is needed. The right side is explicit, because the covariance matrix of the m values is circulant with determinant at least ∏_{k∈W} m b_k² for every window W of m consecutive integers.
 3. Markov's inequality with W = {k : ψ(k/R) < ψ(N/R)} gives the upper bound exp(−R² Z_{N/R} + O(m log r)).
 4. For the lower bound, the N-th Taylor term is made dominant on |z| = r, and only the m coefficients with b_k² ≥ r^{−20} b_N² (up to powers of r) are suppressed. The cost is R² Z_{N/R} + O(m log r).
-5. If N − R = ±δr^α, then m = O(r^α) and R² Z_{N/R} ~ (2/3)δ³ r^{3α−2}. The error r^α log r is of lower order exactly when α > 1.
+5. If N − R = ±X with X = δr^α, then m = O(r^α) and R² Z_{N/R} ~ Σ_{|j|≤X} (X² − j²)/(2R) ~ (2/3)X³/R = (2/3)δ³ r^{3α−2}. The error r^α log r is of lower order exactly when α > 1.
 
 ## 0. Notation
 
@@ -173,7 +173,7 @@ log P{±(n(r) − r²) > δr^α} = −r⁴Z_{1±δr^{α−2}} + O(r^α log r).
 log P{±(n(r) − r²) > δr^α} = −(2/3)δ³r^{3α−2} ± (1/3)δ⁴r^{4α−4} + O(r^{5α−6} + r^α log r).
 
 **(ii) Point probabilities, uniform version.** Let N = N(r) ≥ 0 be integers with |N − r²| ≤ C_0r² and |N − r²|/(r√(log r)) → ∞. Then log P{n(r) = N} = −(1+o(1))r⁴Z_{N/r²}, and the same holds for P(E_N).
-*Proof.* Let X = |N − R|. For p ∈ [0, C_0+1], ψ(p)/(p−1)² is between two positive constants. So Ry ≍ X²/R = O(X), m = O(X), R²Z_p ≥ cX³/R, and |J| ≤ CR(X²/R² + R^{−1}log r)^{1/2} + 1 = O(X). Propositions 3 and 4 give −log P = R²Z_p + O(X log r), and X log r = o(X³/R). ∎
+*Proof.* Let X = |N − R|, p = N/R, y = ψ(p). For p ∈ [0, C_0+1], ψ(p)/(p−1)² lies between two positive constants, and so do ℓ(y)/y^{1/2} and G(y)/y^{3/2} for bounded y > 0. So Ry ≍ X²/R → ∞, Ry = O(X), m ≍ X, cX³/R ≤ R²Z_p = O(r⁴), and |J| ≤ CR(X²/R² + R^{−1}log r)^{1/2} + 1 = O(X). Propositions 3 (with B = 3 log r) and 4 give −log P = R²Z_p + O(X log r), and X log r = o(X³/R). ∎
 In particular P{n(r) = ⌊r² + br^α⌋} = exp(−(2|b|³/3 + o(1))r^{3α−2}) for all b ≠ 0 and 1 < α < 2.
 
 **(iii) Role of α > 1.** It is used twice: r^α log r = o(r^{3α−2}), and R^{−1}log r = o(ψ(p)). At α = 1 the main term and the error are r and r log r, so nothing follows there. This agrees with the section "Not claimed".
@@ -209,7 +209,7 @@ In particular P{n(r) = ⌊r² + br^α⌋} = exp(−(2|b|³/3 + o(1))r^{3α−2})
 
 *Details.* (a) For α = 2, Section 4.4 of the CPAM paper bounds P{n(r) ≤ pr²}, p ∈ [0,1), by exp(−Z_pr⁴ + O(r² log² r)). It says that the bounds for {n(r) ≥ pr²}, p > 1, "are obtained in a similar way" and leaves the details to the reader. With the lower bound of its Section 6 for the point probability, this is the tail version. I did not find the formula for L(2,δ) stated as an answer to the question.
 (b) For 4/3 < α < 2, both papers only announce the point asymptotics ("Our methods allow us to also consider …", "Using the results of [32], together with the approach of [40] it is possible to establish …"). The tail statement in the Constr. Approx. paper (Theorem 6.1) concerns finite β-Ginibre ensembles, not the GEF.
-(c) For 1 < α ≤ 4/3, the CPAM paper writes "It is plausible the result (8.1) holds in the whole range b ∈ (1,2)", and the Constr. Approx. paper says the same. Nazarov, Sodin and Volberg (2008) have the exponent only, with r^{±ε} losses. I went through the titles of the works citing the two Ghosh–Nishry papers (25 and 32 entries in OpenAlex, December 2026) and opened those on charge fluctuations of zeros or plasmas. None proves the sharp upper bound in this range. Nishry and Yakir (2025) still quote [Ghosh–Nishry] for α ∈ (4/3,2) only.
+(c) For 1 < α ≤ 4/3, the CPAM paper writes "It is plausible the result (8.1) holds in the whole range b ∈ (1,2)", and the Constr. Approx. paper says the same. Nazarov, Sodin and Volberg (2008) have the exponent only, with r^{±ε} losses. I went through the titles of the works citing the two Ghosh–Nishry papers (25 and 32 entries in a public citation index, December 2026) and searched the full text of eight related papers (among them Nishry–Wennman 2024, Mor Waknin 2025, Nishry–Yakir 2025, Dinh–Ghosh–Wu 2024) for this law. None proves the sharp upper bound in this range. Nishry and Yakir (2025), who treat a hierarchical plasma, quote the Constr. Approx. paper for α ∈ (4/3,2) only.
 
 **Literature verdict.** For 1 < α ≤ 4/3 Theorem 1 appears to be new: the sharp upper bound for P, hence the existence and the value of the limit. For 4/3 < α < 2 the constant is in print for point probabilities, without a written proof; the tail version follows from the same kind of argument but is not stated. For α = 2 the result is in print in substance. This rests on a search, not on a complete survey.
 

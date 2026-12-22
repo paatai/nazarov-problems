@@ -1,0 +1,646 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Non-homogeneous self-similar measures whose convolutions lose correlation dimension},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cW}{\mathcal{W}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\dimH}{\dim_{\mathrm H}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+
+\begin{document}
+
+\title[Convolutions that lose correlation dimension]{Non-homogeneous self-similar measures\\ whose convolutions lose correlation dimension}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 28A80; Secondary 28A75, 37C45, 60G50}
+\keywords{self-similar measure, convolution, correlation dimension, $L^q$ dimension, resonance, projection, random walk}
+
+\begin{abstract}
+Let $\mu$ and $\mu'$ be the natural measures of two homogeneous self-similar sets with strong separation and incommensurable contraction ratios. Nazarov, Peres and Shmerkin proved that the correlation dimension of the convolution of $\mu$ and $\mu'$ is as large as possible, for every relative scaling of the two measures. They left open whether this holds for arbitrary self-similar measures. We show that it does not if non-resonance means that some quotient $\log\lambda_i/\log\lambda'_j$ of logarithms of contraction ratios is irrational. Under this condition the corresponding statements are true for sets and for the Hausdorff dimension of measures. The answer is still negative if all these quotients are irrational. In both cases the measures can be normalized Hausdorff measures, and for suitable weights the $L^q$ dimension drops for every given $q>1$. All our examples contain an exact relation $\prod\lambda_i^{n_i}=\prod(\lambda'_j)^{m_j}$; they say nothing about systems without such relations. We also give conditions under which an exact relation forces a drop for some relative scaling. For commensurable ratios this happens at one scaling for all $q>1$ and all weights. The same mechanism shows that a planar self-similar measure whose maps contain irrational rotations can lose $L^q$ dimension under a dense set of projections, for every $q>1$. This answers a question in a survey of Shmerkin.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}\label{ss:question}
+For a finite non-zero Borel measure $\nu$ on $\R^d$ with bounded support, $q>1$ and $r>0$ let
+\[
+I_q(\nu,r)=\int\nu(B(x,r))^{q-1}\,d\nu(x),
+\]
+where $B(x,r)$ is the closed ball, and let
+\[
+D_q^-(\nu)=\liminf_{r\to0}\frac{\log I_q(\nu,r)}{(q-1)\log r},\qquad D_q^+(\nu)=\limsup_{r\to0}\frac{\log I_q(\nu,r)}{(q-1)\log r}.
+\]
+If these numbers agree, their common value is the \emph{$L^q$ dimension} $D_q(\nu)$. For $q=2$ this is the \emph{correlation dimension}, and we write $D_\pm=D_2^\pm$ and $D=D_2$.
+
+A \emph{self-similar measure} $\mu$ on $\R$ is given by finitely many maps $f_i(x)=\lambda_ix+c_i$, $0<\lambda_i<1$, and weights $p_i>0$ with $\sum_ip_i=1$. It is the unique Borel probability measure with $\mu=\sum_ip_i\,f_i\mu$, where $f_i\mu(A)=\mu(f_i^{-1}(A))$. Its support is the attractor $E$ of the maps, the unique nonempty compact set with $E=\bigcup_if_i(E)$. The system is \emph{homogeneous} if all $\lambda_i$ are equal, and \emph{strongly separated} if it has at least two maps and the sets $f_i(E)$ are pairwise disjoint. For $t\in\R$ let $S_t(x)=tx$.
+
+Nazarov, Peres and Shmerkin \cite[Theorem~1.1]{NPS} considered the measures $\mu_a$ given by the maps $ax$ and $ax+1-a$ with weights $\frac12,\frac12$, $0<a<\frac12$. They proved that if $\log b/\log a\notin\Q$, then $D(\mu_a*S_t\mu_b)=\min(D(\mu_a)+D(\mu_b),1)$ for every $t\ne0$. In Section~5 of their paper they write:
+\begin{quote}
+It is not hard to see that the proof of Theorem~1.1 extends, with minor modifications, to the restrictions of Hausdorff measure to pairs $C,C'$ of homogeneous self-similar sets satisfying the strong separation condition. In the case of sets, it is possible to reduce the general self-similar case to the homogeneous one, by observing that any self-similar set contains an homogeneous one of arbitrarily close dimension; see [9, Proposition~6]. However, for measures such reduction does not work, and we do not know if Theorem~1.1 is valid for measures on arbitrary self-similar measures.
+\end{quote}
+Here [9] is \cite{PS}. So the question is for which pairs of self-similar measures $\mu$, $\mu'$ with ratios $\lambda_i$ and $\lambda'_j$
+\begin{equation}\label{eq:identity}
+D(\mu*S_t\mu')=\min\bigl(D(\mu)+D(\mu'),1\bigr)\qquad\text{for every }t\ne0.
+\end{equation}
+We also consider the corresponding identity for the $L^q$ dimension,
+\begin{equation}\label{eq:identityq}
+D_q(\mu*S_t\mu')=\min\bigl(D_q(\mu)+D_q(\mu'),1\bigr)\qquad\text{for every }t\ne0.
+\end{equation}
+
+The passage does not say which arithmetic condition on the ratios is meant in the general case. In the terminology of \cite{PS}, which \cite{NPS} uses, two systems are \emph{algebraically resonant} if $\log\lambda_i/\log\lambda'_j$ is rational for all $i$ and $j$. So non-resonance means
+\begin{equation}\label{eq:some}
+\frac{\log\lambda_i}{\log\lambda'_j}\notin\Q\quad\text{for some }i,j.
+\end{equation}
+Under \eqref{eq:some} the identities corresponding to \eqref{eq:identity} are true for sets \cite[Theorem~2]{PS} and for the Hausdorff dimension of measures \cite[Theorem~1.4]{HS}, \cite[Theorem~1.5]{BKPW}. For homogeneous systems \eqref{eq:some} is the condition of \cite{NPS}. We show that for the correlation dimension \eqref{eq:some} is not enough, and neither is the stronger condition
+\begin{equation}\label{eq:all}
+\frac{\log\lambda_i}{\log\lambda'_j}\notin\Q\quad\text{for all }i,j.
+\end{equation}
+
+\subsection{Results}\label{ss:results}
+Let $C$ be the middle-third Cantor set. The \emph{Cantor measure} is the self-similar measure of $x/3$, $(x+2)/3$ with weights $\frac12,\frac12$; it is the normalized Hausdorff measure on $C$.
+
+\begin{theorem}[some quotient irrational]\label{thm:some}
+Let $\mu'$ be the Cantor measure.
+\begin{enumerate}
+\item[(a)] Let $\mu$ be the self-similar measure of the maps $x/3$, $(x+2)/3$, $x/4+3/8$ with weights $\frac{19}{40},\frac{19}{40},\frac1{20}$. Then $D(\mu)+D(\mu')=1.349\ldots>1$, but
+\[
+D_+(\mu*\mu')\le\frac{\log(3200/1083)}{\log3}=0.986\ldots<1 .
+\]
+\item[(b)] For $0<\eps<1$ let $\mu_\eps$ be the self-similar measure of the same maps with weights $\frac{1-\eps}2,\frac{1-\eps}2,\eps$. For every $q>1$ there is $\eps_0>0$ such that $D_q^+(\mu_\eps*\mu')<1<D_q(\mu_\eps)+D_q(\mu')$ for $0<\eps<\eps_0$.
+\item[(c)] Let $E$ be the attractor of $x/3$, $(x+2)/3$, $cx+c'$, where $0<c\le\frac1{100}$, $\log c/\log3\notin\Q$ and $[c',c'+c]\subset(\frac13,\frac23)$. Let $s=\dimH E$ and let $\mu$ be the normalized Hausdorff measure $\cH^s|_E/\cH^s(E)$. Then $D(\mu)+D(\mu')=\dimH E+\dimH C>1$, but
+\[
+D_+(\mu*\mu')\le2s-1+\frac{\log2}{\log3}<1 .
+\]
+\end{enumerate}
+\end{theorem}
+
+In (a) and (b) we have $\log4/\log3\notin\Q$. So in all cases \eqref{eq:some} holds and all systems are strongly separated, but \eqref{eq:identity} fails for $t=1$ in (a) and (c), and \eqref{eq:identityq} fails for $t=1$ and the given $q$ in (b). The next theorem concerns the condition \eqref{eq:all}.
+
+\begin{theorem}[all quotients irrational]\label{thm:all}
+Let $E$ be the attractor of the maps
+\[
+\frac x{16},\qquad\frac x{16}+\frac12,\qquad\frac x{36}+\frac14,\qquad\frac x{36}+\frac34 ,
+\]
+and let $E'$ be the attractor of $x/24$ and $x/24+\frac12$. Both systems are strongly separated, and $\log16/\log24$ and $\log36/\log24$ are irrational. Let $\mu'$ be the self-similar measure of the second system with weights $\frac12,\frac12$. It is the normalized Hausdorff measure on $E'$, and $D_q(\mu')=\log2/\log24$ for every $q>1$. Let $p,\hat p>0$, $2p+2\hat p=1$, and let $\mu$ be the self-similar measure of the first system with weights $p,p,\hat p,\hat p$.
+\begin{enumerate}
+\item[(a)] Put $\alpha=2p^2\,16^{D(\mu)}$. If $\frac13<\alpha<\frac23$, then
+\[
+D_+(\mu*\mu')\le D(\mu)+D(\mu')-\frac1{2\log24}\log\frac{9\alpha(1-\alpha)}2<D(\mu)+D(\mu')<1 .
+\]
+\item[(b)] The hypothesis of \textup{(a)} is satisfied in the following two cases.
+\begin{enumerate}
+\item[(i)] $p=\frac12\,16^{-\sigma}$, $\hat p=\frac12\,36^{-\sigma}$, where $16^{-\sigma}+36^{-\sigma}=1$. Then $D(\mu)=2\sigma$, $\alpha=\frac12$ and
+\[
+D_+(\mu*\mu')\le D(\mu)+D(\mu')-\frac{\log(9/8)}{2\log24}=0.638\ldots<D(\mu)+D(\mu')=0.656\ldots .
+\]
+\item[(ii)] $\mu$ is the normalized Hausdorff measure on $E$. Then $p=16^{-s}$, $\hat p=36^{-s}$ with $s=\dimH E=0.441\ldots$, $\alpha=2\cdot16^{-s}=0.588\ldots$ and
+\[
+D_+(\mu*\mu')\le0.6458<\dimH E+\dimH E'=0.659\ldots .
+\]
+\end{enumerate}
+\item[(c)] For every $q>1$ there are weights $p,\hat p$ with $D_q^+(\mu*\mu')<D_q(\mu)+D_q(\mu')<1$. Explicitly, let $\tau>0$ be the solution of $2\cdot4^{-1/q}(16^{-\tau/q}+36^{-\tau/q})=1$, let $p=4^{-1/q}16^{-\tau/q}$, $\hat p=4^{-1/q}36^{-\tau/q}$ and $\theta=\frac14(2+2^q)$. Then $D_q(\mu)=\tau/(q-1)$ and
+\[
+D_q^+(\mu*\mu')\le D_q(\mu)+D_q(\mu')-\frac1{2(q-1)\log24}\log\frac{\theta^2}{2\theta-1} .
+\]
+\end{enumerate}
+\end{theorem}
+
+The irrationality of the quotients is not used in the proofs of Theorems~\ref{thm:some} and~\ref{thm:all}. It only shows that \eqref{eq:some} or \eqref{eq:all} holds. Another example for \eqref{eq:all}, with more maps but a shorter proof, is given in Remark~\ref{rem:short}. The identity \eqref{eq:identity} fails not only for $t=1$.
+
+\begin{proposition}\label{prop:many}
+Let $(\mu,\mu')$ be one of the pairs in Theorem~\textup{\ref{thm:some}(a), (c)} or Theorem~\textup{\ref{thm:all}(b)}, with ratios $\lambda_i$ and $\lambda'_j$, and let $d_0$ be the upper bound for $D_+(\mu*\mu')$ given there. So $d_0<\min(D(\mu)+D(\mu'),1)$.
+\begin{enumerate}
+\item[(a)] We have $D_+(\mu*S_t\mu')\le d_0$ for all $t=\pm\lambda_{i_1}\cdots\lambda_{i_m}/(\lambda'_{j_1}\cdots\lambda'_{j_n})$, $m,n\ge0$. These $t$ are dense in $\R$.
+\item[(b)] We have $D_-(\mu*S_t\mu')\le d_0$ for all $t$ in a dense $G_\delta$ subset of $\R\setminus\{0\}$.
+\end{enumerate}
+\end{proposition}
+
+On the other hand, \eqref{eq:identity} holds for Lebesgue almost every $t$; see the remark after \cite[Theorem~1.1]{NPS} and \cite[Chapter~9]{Ma}. So for the lower correlation dimension the set of exceptional $t$ is a null set, but it is residual.
+
+\subsection{Which question is answered}\label{ss:scope}
+In Theorem~\ref{thm:some}(c) and Theorem~\ref{thm:all}(b)(ii) both measures are normalized Hausdorff measures on strongly separated self-similar sets. This is the class named first in the quotation above, without the word ``homogeneous''. So for this class the answer is negative under \eqref{eq:some}, and also under the stronger condition \eqref{eq:all}. Theorem~\ref{thm:some}(a), (b) and Theorem~\ref{thm:all}(b)(i), (c) treat self-similar measures with other weights, for every $q>1$.
+
+All these examples contain an \emph{exact relation} between the ratios of the two systems, that is, non-negative integers $n_i$, $m_j$, not all zero, with
+\begin{equation}\label{eq:relation}
+\prod_i\lambda_i^{n_i}=\prod_j(\lambda'_j)^{m_j} .
+\end{equation}
+In Theorem~\ref{thm:some} the relation is $\frac13=\frac13$, and in Theorem~\ref{thm:all} it is $\frac1{16}\cdot\frac1{36}=\frac1{24^2}$. For homogeneous systems \eqref{eq:relation} holds for some $n$ and $m$ if and only if $\log\lambda/\log\lambda'\in\Q$. Our examples say nothing about systems without exact relations. If exact relations are excluded in a quantitative form, then \eqref{eq:identityq} was proved recently by Shmerkin and Usuki \cite[Theorem~1.1]{SU} (unrefereed preprint). They assume the open set condition for both systems and the following Diophantine condition: there are $K,c_0>0$ and infinitely many $N$ such that $|\sum_in_i\log\lambda_i-\sum_jm_j\log\lambda'_j|\ge c_0N^{-K}$ for all integers $0\le n_i,m_j\le N$, not all zero. Then \eqref{eq:identityq} holds for all $q>1$ and all weights. It is not known whether the absence of exact relations suffices. If all ratios are algebraic, then under the open set condition it does, by \cite[Theorem~1.1 and Section~7.1]{SU} and Baker's theorem. For the related bound on the dimension of slices of products of self-similar sets, \cite[Remark~1.4]{SU} calls it plausible that the absence of exact relations suffices, and \cite{AHW} mentions $\operatorname{span}_\Q\{\log\lambda_i\}\cap\operatorname{span}_\Q\{\log\lambda'_j\}=\{0\}$ as the natural condition. This bound also fails for our examples (Remark~\ref{rem:slices}). So for the correlation dimension, and for slices, ``without resonance'' must exclude at least some exact relations.
+
+\subsection{Exact relations and doubled resonances}\label{ss:exact}
+In this subsection $\mu$ and $\mu'$ are self-similar measures of strongly separated systems $f_i(x)=\lambda_ix+c_i$ ($i\in I$) and $g_j(x)=\lambda'_jx+c'_j$ ($j\in J$) with weights $p_i$ and $p'_j$, and $E$, $E'$ are the attractors. For a word $u=i_1\cdots i_n$ over $I$ let $f_u=f_{i_1}\circ\cdots\circ f_{i_n}$, $\lambda_u=\lambda_{i_1}\cdots\lambda_{i_n}$ and $p_u=p_{i_1}\cdots p_{i_n}$; for the empty word $f_\emptyset$ is the identity and $\lambda_\emptyset=p_\emptyset=1$. We use the same notation for words over $J$. We say that the two systems have a \emph{doubled resonance} if there are words $u_1\ne u_2$ over $I$ and $v_1\ne v_2$ over $J$ with
+\begin{equation}\label{eq:doubled}
+\lambda_{u_1}=\lambda_{u_2}=\lambda'_{v_1}=\lambda'_{v_2}=:\rho .
+\end{equation}
+Then we put
+\begin{equation}\label{eq:tstar}
+t_*=\frac{f_{u_1}(0)-f_{u_2}(0)}{g_{v_2}(0)-g_{v_1}(0)} .
+\end{equation}
+By Lemma~\ref{lem:coincide} below, $t_*$ is well defined and $t_*\ne0$.
+
+\begin{theorem}\label{thm:natural}
+Let $s=\dimH E$, $s'=\dimH E'$, $s+s'\le1$, and let $\mu$ and $\mu'$ be the normalized Hausdorff measures on $E$ and $E'$, that is, $p_i=\lambda_i^s$ and $p'_j=(\lambda'_j)^{s'}$. Suppose that the systems have a doubled resonance, and let $\nu=\mu*S_{t_*}\mu'$. Then $D_q(\mu)+D_q(\mu')=s+s'$ for every $q>1$, but
+\begin{enumerate}
+\item[(a)] for every $q>1$,
+\[
+D_q^+(\nu)\le s+s'-\frac{\log(2+2^q)-(s+s')\log(1/\rho)}{(q-1)\log(1/\rho)} ,
+\]
+so \eqref{eq:identityq} fails for every $q$ with $2+2^q>\rho^{-(s+s')}$;
+\item[(b)] the Frostman exponent $\dim_\infty(\nu)=\liminf_{r\to0}\log\sup_x\nu(B(x,r))/\log r$ satisfies
+\[
+\dim_\infty(\nu)\le s+s'-\frac{\log2}{\log(1/\rho)},\qquad\text{whereas}\qquad\dim_\infty(\mu)=s,\quad\dim_\infty(\mu')=s' .
+\]
+\item[(c)] The bounds in \textup{(a)} and \textup{(b)} also hold for $\mu*S_t\mu'$ for all $t=t_*\lambda_w/\lambda'_v$ with words $w$ over $I$ and $v$ over $J$. If \eqref{eq:some} holds, these $t$ are dense in $t_*\,(0,\infty)$.
+\end{enumerate}
+\end{theorem}
+
+For a fixed $q$, the following theorem gives a drop for general weights. For $q>1$ we use the \emph{tilted weights}
+\[
+P_i=p_i^q\,\lambda_i^{-(q-1)D_q(\mu)},\qquad P'_j=(p'_j)^q\,(\lambda'_j)^{-(q-1)D_q(\mu')} .
+\]
+By Lemma~\ref{lem:Dq} they are probability vectors.
+
+\begin{theorem}\label{thm:pinning}
+Let $q>1$, and let $\omega$ and $\omega'$ be two independent infinite sequences of independent letters with laws $P$ and $P'$. Suppose that almost surely there are $n,m\ge1$ with $\lambda_{\omega_1\cdots\omega_n}=\lambda'_{\omega'_1\cdots\omega'_m}$. If the systems have a doubled resonance, then $D_q^+(\mu*S_{t_*}\mu')<D_q(\mu)+D_q(\mu')$. In particular, \eqref{eq:identityq} fails for this $q$ if $D_q(\mu)+D_q(\mu')\le1$.
+\end{theorem}
+
+For normalized Hausdorff measures the tilted weights are $P_i=\lambda_i^s$ and $P'_j=(\lambda'_j)^{s'}$ for every $q$. So in this case the hypothesis on the sequences does not depend on $q$. For the pairs in Theorem~\ref{thm:all}(b)(i), with $q=2$, and in Theorem~\ref{thm:all}(c) it holds because simple random walk is recurrent. If it does not hold, a drop can still occur, because the gain from coincidences can be larger than the loss from the event that the sequences do not meet again. This happens in Theorems~\ref{thm:some} and~\ref{thm:all}(b)(ii).
+
+\begin{corollary}[commensurable ratios]\label{cor:comm}
+Suppose that all numbers $\log\lambda_i$ and $\log\lambda'_j$ are rational multiples of one number. Then the systems have a doubled resonance, and there is $t_*\ne0$, depending only on the maps, such that $D_q^+(\mu*S_{t_*}\mu')<D_q(\mu)+D_q(\mu')$ for all $q>1$ and all weights. If moreover $\sum_i\lambda_i^{s_0}=\sum_j(\lambda'_j)^{s'_0}=1$ with $s_0+s'_0\le1$, then \eqref{eq:identityq} fails at this $t_*$ for all $q>1$ and all weights.
+\end{corollary}
+
+For the Hausdorff dimension of sets this is \cite[Theorem~4]{PS}. The next proposition says which exact relations give a doubled resonance, and that the method of this paper does not apply otherwise.
+
+\begin{proposition}\label{prop:doubled}
+Suppose that there is an exact relation \eqref{eq:relation}. Then the systems have no doubled resonance if and only if there is $i_0\in I$ such that $n_i=0$ for all $i\ne i_0$ in every exact relation, or there is $j_0\in J$ such that $m_j=0$ for all $j\ne j_0$ in every exact relation. If there is no doubled resonance, or no exact relation at all, then for all translations with strong separation and all $t\ne0$ the maps
+\[
+z\mapsto\lambda_uz+f_u(0)+t\,g_v(0),\qquad\lambda_u=\lambda'_v,
+\]
+that belong to different pairs $(u,v)$ of words are different.
+\end{proposition}
+
+For instance, the only exact relations between the ratios $\frac13,\frac14$ and the ratios $\frac13,\frac15$ are $(\frac13)^k=(\frac13)^k$, so there is no doubled resonance. We do not know whether \eqref{eq:identityq} holds for all strongly separated systems without a doubled resonance. This question contains the question whether the absence of exact relations suffices.
+
+\subsection{Projections of planar measures}\label{ss:planar}
+Convolutions of measures on the line are projections of product measures in the plane. For planar self-similar measures with rotations there is a similar question. Let $R_\gamma$ be the rotation of $\R^2$ by the angle $\gamma$, and for a unit vector $e$ let $\Pi_e(z)=\langle z,e\rangle$. In \cite[Section~4.1]{Sh15}, for homogeneous planar systems $z\mapsto\lambda R_\gamma z+c_i$ with $\gamma/\pi\notin\Q$, the identity $D_q(\Pi_e\mu)=\min(D_q(\mu),1)$ is stated for all unit vectors $e$ and $1<q\le2$ \cite[Theorem~4.1]{Sh15}. A planar system is said to be \emph{of irrational type} if a composition of its maps contains a rotation by an angle that is not a rational multiple of $\pi$. For self-similar measures of irrational type the corresponding identity for the Hausdorff dimension holds, and according to \cite[Section~4.1]{Sh15} ``the problem of whether Theorem~4.1 remains valid in this setting, for any values of $q$, remains open''. The following theorem shows that the answer is negative for every $q>1$, even for strong separation, equal weights and equal contraction ratios.
+
+\begin{theorem}\label{thm:planar}
+Let $0<\lambda<\frac13$, $\gamma\in\R$ with $\gamma/\pi\notin\Q$, and $b\in\R^2\setminus\{0\}$. Let $\mu$ be the planar self-similar measure of
+\[
+f_1(z)=\lambda R_\gamma z,\qquad f_2(z)=\lambda R_{-\gamma}z+b
+\]
+with weights $\frac12,\frac12$. The system is strongly separated, and $D_q(\mu)=\dimH\mu=s:=\log2/\log(1/\lambda)<1$ for every $q>1$. Let $e_0$ be a unit vector orthogonal to $(\lambda R_\gamma-1)b$. For $q>1$ let $z_q\in(0,1)$ be the solution of
+\begin{equation}\label{eq:zq}
+(1-z^2)^{1/2}=\tfrac14(2^q-2)\,z^2 .
+\end{equation}
+Then
+\[
+D_q^+(\Pi_e\mu)\le s-\frac{\log(1/z_q)}{(q-1)\log(1/\lambda)}<s=\min(D_q(\mu),1)\qquad\text{for }e=R_{k\gamma}e_0,\ k\in\Z .
+\]
+These directions are dense, and they do not depend on $q$. For every $q>1$ the same bound holds for $D_q^-(\Pi_e\mu)$ for all $e$ in a dense $G_\delta$ set of unit vectors.
+\end{theorem}
+
+For $q=2$ we have $z_2^2=2\sqrt2-2$, and the bound is $s-\frac12\log\frac{1+\sqrt2}2/\log(1/\lambda)$. For $\lambda=\frac14$ this is $0.432\ldots$, while $s=\frac12$. By \cite[Theorem~1.6]{HS}, $\dimH\Pi_e\mu=s$ for every $e$. An unrefereed preprint of Shmerkin and Usuki \cite[Theorem~1.5]{SU} proves $D_q(\Pi_e\mu)=\min(D_q(\mu),1)$ for all $q>1$ and all $e$ under the open set condition and a Diophantine condition on the rotation angles. This condition excludes the relation $\gamma+(-\gamma)=0$ of our example. So for planar measures at least some relations $\sum_in_i\gamma_i\in2\pi\Z$ between the rotation angles $\gamma_i$ of the maps, with integers $n_i\ge0$ that are not all zero, must be excluded.
+
+\subsection{Earlier work and the idea of the proofs}\label{ss:idea}
+For homogeneous systems with $\log\lambda/\log\lambda'\notin\Q$, \eqref{eq:identityq} was proved for all $q>1$ under an exponential separation condition by Shmerkin \cite[Theorem~7.2]{Sh19}. Galicer, Saglietti, Shmerkin and Yavicoli proved $L^q$ versions for $1<q\le2$ for a class of random measures \cite{GSSY}. They note that homogeneity ``is critical for our method, and it would be interesting to know whether it can be dropped''. For slices of planar self-similar sets the homogeneity assumption is called ``likely an artifact of the proof'' in \cite[remark~d) after Corollary~8.3]{Sh19}.
+
+For natural measures and large $q$ a failure of \eqref{eq:identityq} under \eqref{eq:some} follows from known results. If \eqref{eq:identityq} held for $t=-1$ and arbitrarily large $q$, then by \cite[Lemmas~1.7 and~1.8]{Sh19} every slice of $E\times C$ by a line $\{x-y=a\}$ would have upper box dimension at most $\max(\dimH E+\dimH C-1,0)$, where $E$ is as in Theorem~\ref{thm:some}(c). But $C\subset E$, and the slice $\{(x,x):x\in C\}$ has the larger dimension $\dimH C$. (By symmetry, $S_{-1}\mu'$ is a translate of the Cantor measure $\mu'$, so $t=-1$ may be replaced by $t=1$.) We have not found this stated. The point of Theorem~\ref{thm:some} is that the identity fails for $q=2$ and for every fixed $q>1$.
+
+For a single measure, a drop of the $L^q$ dimension for large $q$ was found by Usuki \cite[Theorem~1.7]{Us} for M\"obius systems in which two maps have a common fixed point and carry most of the weight, and by B\'ar\'any, Kolossv\'ary and Troscheit \cite[Section~1.2.2]{BKT} for an analytic system.
+
+The correlation dimension is sensitive to parts of a measure whose mass is exponentially small in $\log(1/r)$, while the Hausdorff dimension does not see them. Let $\nu$ be a probability measure with compact support, and suppose that $\nu\ge\sum_kq_k\,h_k\nu$ with finitely many maps $h_k(x)=\rho_kx+d_k$, $0<\rho_k<1$, and $q_k>0$. Then $D_+(\nu)\le T$, where $\sum_kq_k^2\rho_k^{-T}=1$ (Lemma~\ref{lem:sub}). If some of the maps coincide, their weights are added first, and this lowers $T$. In Theorem~\ref{thm:some} we use the two maps of ratio $\frac13$ of the first system and the two maps of the Cantor system. In Theorem~\ref{thm:all} we use the words of the first system in which the ratios $\frac1{16}$ and $\frac1{36}$ occur equally often. Since $16\cdot36=24^2$, their contraction is that of the words of the same length of the second system. These words correspond to bridges of a random walk, and each visit of the walk to $0$ multiplies the number of coincidences by at least $\frac32$. A random walk with such a reward stays near $0$ and has a positive free energy, which is $\frac12\log\frac98$ per step. In general, the tilted weights in Theorem~\ref{thm:pinning} describe the pairs of points that are typical for the $L^q$ norm. If the two sequences of contractions meet infinitely often under these weights, then the pairs of words with equal contractions alone account for the exponent $D_q(\mu)+D_q(\mu')$, and one exact coincidence suffices for a strict drop.
+
+As far as we know, the examples in Theorems~\ref{thm:some}, \ref{thm:all} and~\ref{thm:planar} are new. Section~\ref{s:prelim} contains lemmas on $L^q$ dimensions. Theorems~\ref{thm:some} and~\ref{thm:all} are proved in Sections~\ref{s:some} and~\ref{s:all}. Section~\ref{s:many} contains the proof of Proposition~\ref{prop:many} and a remark on slices. Exact relations are studied in Section~\ref{s:exact}, and Theorem~\ref{thm:planar} is proved in Section~\ref{s:planar}. Section~\ref{s:open} lists open questions. Results in papers that are also available on the arXiv are cited in the numbering of the arXiv version.
+
+\section{Lemmas on \texorpdfstring{$L^q$}{Lq} dimensions}\label{s:prelim}
+
+For Borel measures, $\kappa\ge\kappa'$ means $\kappa(A)\ge\kappa'(A)$ for all Borel sets $A$. This relation is preserved by images under maps and by convolution with a positive measure. A measure is \emph{concentrated} on $A$ if the complement of $A$ has measure zero. A word $w$ is a \emph{prefix} of a word $u$ if $u=wu'$ for some word $u'$; it may be equal to $u$. Two words are \emph{incomparable} if neither is a prefix of the other. For a non-empty word $u$, $u^-$ is $u$ without its last letter.
+
+\subsection{Lower bounds for \texorpdfstring{$I_q$}{Iq}}\label{ss:lower}
+
+\begin{lemma}\label{lem:pieces}
+Let $\nu$ be a finite Borel measure on $\R^d$ with bounded support, let $q>1$ and $r>0$, and let $\nu_e$, for $e$ in a finite set, be Borel measures with $\sum_e\nu_e\le\nu$ such that $\nu_e$ is concentrated on a Borel set $J_e$ of diameter at most $r$. Then $I_q(\nu,r)\ge\sum_e\nu_e(\R^d)^q$.
+\end{lemma}
+
+\begin{proof}
+Let $m_e=\nu_e(\R^d)$. If $x\in J_e$, then $J_e\subset B(x,r)$ and $\nu(B(x,r))\ge\nu_e(J_e)=m_e$. Hence $I_q(\nu,r)\ge\sum_e\int\nu(B(x,r))^{q-1}\,d\nu_e(x)\ge\sum_em_e^{q-1}m_e$.
+\end{proof}
+
+\begin{lemma}\label{lem:scales}
+Let $\nu$ be a finite non-zero Borel measure on $\R^d$ with bounded support, let $q>1$, $a,b>0$, $0<\kappa<1$ and $\beta\ge0$. If $I_q(\nu,a\kappa^n)\ge b\,\kappa^{(q-1)\beta n}$ for all large $n$, then $D_q^+(\nu)\le\beta$.
+\end{lemma}
+
+\begin{proof}
+The function $r\mapsto I_q(\nu,r)$ is non-decreasing. If $a\kappa^{n+1}\le r\le a\kappa^n$, then $\kappa^n\ge r/a$, and since $\beta\ge0$ we get $I_q(\nu,r)\ge I_q(\nu,a\kappa^{n+1})\ge b\,\kappa^{(q-1)\beta(n+1)}\ge b\,(\kappa r/a)^{(q-1)\beta}$ for small $r$. Take logarithms, divide by $(q-1)\log r<0$ and let $r\to0$.
+\end{proof}
+
+\begin{lemma}\label{lem:sub}
+Let $\nu$ be a finite non-zero Borel measure on $\R$ that is concentrated on a compact interval. Let $K$ be a finite non-empty set, and for $k\in K$ let $h_k(x)=\rho_kx+d_k$ with $0<\rho_k<1$, and let $q_k>0$. Suppose that
+\begin{equation}\label{eq:sub}
+\nu\ge\sum_{k\in K}q_k\,h_k\nu .
+\end{equation}
+Let $q>1$, and let $T$ be the real number with $\sum_kq_k^q\rho_k^{-T}=1$. Then $T\ge0$ and $D_q^+(\nu)\le T/(q-1)$.
+\end{lemma}
+
+The maps $h_k$ need not be different. If some of them coincide, we may add their weights and apply the lemma to the different maps. Since $(a+b)^q>a^q+b^q$ for $a,b>0$, this increases the sum $\sum_kq_k^q\rho_k^{-T}$ for every $T$, and so it lowers the bound.
+
+\begin{proof}
+The function $T\mapsto\sum_kq_k^q\rho_k^{-T}$ is continuous and strictly increasing from $0$ to $\infty$. So $T$ is well defined. The total masses in \eqref{eq:sub} give $\sum_kq_k\le1$, hence $\sum_kq_k^q\le1$ and $T\ge0$. We may assume that $\nu$ is a probability measure on an interval of length $L>0$; if $L=0$, then $\nu$ is a point mass and $D_q^+(\nu)=0$.
+
+For words $H=k_1\cdots k_m$ over $K$ let $h_H=h_{k_1}\circ\cdots\circ h_{k_m}$, $\rho_H=\rho_{k_1}\cdots\rho_{k_m}$ and $q_H=q_{k_1}\cdots q_{k_m}$. For $0<r<1$ let $\cW_r$ be the finite set of all words $H$ with $\rho_H\le r<\rho_{H^-}$. We claim that
+\begin{equation}\label{eq:stopped}
+\sum_{H\in\cW_r}q_H^q\,\rho_H^{-T}=1\qquad\text{and}\qquad\nu\ge\sum_{H\in\cW_r}q_H\,h_H\nu .
+\end{equation}
+For $n\ge0$ let $\cW_r^n$ consist of the words in $\cW_r$ of length at most $n$ and of all words $H$ of length $n$ with $\rho_H>r$. Then $\cW_r^0=\{\emptyset\}$, and $\cW_r^n=\cW_r$ for large $n$. If in $\cW_r^n$ every word $H$ with $\rho_H>r$ is replaced by the words $Hk$, $k\in K$, we obtain $\cW_r^{n+1}$. By the choice of $T$, $q_H^q\rho_H^{-T}=\sum_kq_{Hk}^q\rho_{Hk}^{-T}$, and by \eqref{eq:sub}, $q_Hh_H\nu\ge\sum_kq_{Hk}h_{Hk}\nu$. So \eqref{eq:stopped} holds for $\cW_r^n$ in place of $\cW_r$, by induction on $n$. This proves the claim.
+
+For $H\in\cW_r$ the measure $q_Hh_H\nu$ has mass $q_H$ and is concentrated on an interval of length $\rho_HL\le rL$. By Lemma~\ref{lem:pieces} and \eqref{eq:stopped},
+\[
+I_q(\nu,Lr)\ge\sum_{H\in\cW_r}q_H^q\ge\bigl(r\min_k\rho_k\bigr)^T\sum_{H\in\cW_r}q_H^q\,\rho_H^{-T}=\bigl(r\min_k\rho_k\bigr)^T,
+\]
+because $\rho_H>r\min_k\rho_k$ for $H\in\cW_r$ and $T\ge0$. Now apply Lemma~\ref{lem:scales}, for instance with $a=L$, $\kappa=\frac12$ and $\beta=T/(q-1)$.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $\kappa$ and $\kappa'$ be finite non-zero Borel measures on $\R^d$ with bounded support, let $c>0$, and let $h$ be a similarity of $\R^d$ with ratio $\varrho>0$. If $\kappa\ge c\,h\kappa'$, then for all $q>1$ and $r>0$
+\[
+I_q(\kappa,\varrho r)\ge c^qI_q(\kappa',r)\qquad\text{and}\qquad\sup_x\kappa(B(x,\varrho r))\ge c\sup_x\kappa'(B(x,r)) .
+\]
+So $D_q^-(\kappa)\le D_q^-(\kappa')$, $D_q^+(\kappa)\le D_q^+(\kappa')$ and $\dim_\infty(\kappa)\le\dim_\infty(\kappa')$.
+\end{lemma}
+
+\begin{proof}
+Since $h^{-1}(B(h(y),\varrho r))=B(y,r)$, we have $\kappa(B(h(y),\varrho r))\ge c\,\kappa'(B(y,r))$ for all $y$. This gives the second inequality, and
+\[
+I_q(\kappa,\varrho r)\ge\int\kappa(B(x,\varrho r))^{q-1}\,d(c\,h\kappa')(x)\ge c^q\int\kappa'(B(y,r))^{q-1}\,d\kappa'(y).
+\]
+Take logarithms, divide by $(q-1)\log(\varrho r)$ or by $\log(\varrho r)$ and let $r\to0$.
+\end{proof}
+
+\subsection{Strongly separated self-similar measures}\label{ss:ssc}
+
+\begin{lemma}\label{lem:Dq}
+Let $\mu$ be a self-similar measure on $\R^d$ that is given by at least two maps $f_i(x)=\lambda_iO_ix+c_i$, with $0<\lambda_i<1$, orthogonal matrices $O_i$ and weights $p_i>0$, and suppose that the sets $f_i(E)$ are pairwise disjoint. Let $q>1$.
+\begin{enumerate}
+\item[(a)] $D_q(\mu)$ exists, and $D_q(\mu)=\tau/(q-1)$, where $\tau>0$ is the solution of $\sum_ip_i^q\lambda_i^{-\tau}=1$.
+\item[(b)] If $\sum_i\lambda_i^{s_0}=1$, then $D_q(\mu)\le s_0$.
+\item[(c)] If $\sum_i\lambda_i^s=1$ and $p_i=\lambda_i^s$ for all $i$, then $D_q(\mu)=s$, and there are $C>c>0$ with $c\,r^s\le\sup_x\mu(B(x,r))\le C\,r^s$ for $0<r\le1$. In particular $\dim_\infty(\mu)=s$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The function $\tau\mapsto\sum_ip_i^q\lambda_i^{-\tau}$ is continuous and strictly increasing, it is $\sum_ip_i^q<\sum_ip_i=1$ at $\tau=0$, and it tends to $\infty$. So $\tau$ exists, is unique and positive. Let $\delta>0$ be the smallest distance between two of the sets $f_i(E)$, let $R=\diam E>0$ and $\lambda_{\min}=\min_i\lambda_i$. For a word $u$ put $E_u=f_u(E)$. If $u$ and $u'$ are incomparable and $w$ is their longest common prefix, then $E_u\subset f_w(f_i(E))$ and $E_{u'}\subset f_w(f_j(E))$ with $i\ne j$, so $\dist(E_u,E_{u'})\ge\delta\lambda_w$.
+
+For $0<\varrho<1$ let $\cW(\varrho)$ be the finite set of all words $u$ with $\lambda_u\le\varrho<\lambda_{u^-}$. Every infinite sequence of indices has exactly one prefix in $\cW(\varrho)$. So the words in $\cW(\varrho)$ are pairwise incomparable, the sets $E_u$, $u\in\cW(\varrho)$, are pairwise disjoint with union $E$, $\mu=\sum_{u\in\cW(\varrho)}p_uf_u\mu$ and $\mu(E_u)=p_u$. Moreover, $\sum_{u\in\cW(\varrho)}P_u=1$ for every probability vector $(P_i)$, where $P_u$ is the product of the $P_i$ over the letters of $u$. With $P_i=p_i^q\lambda_i^{-\tau}$ and $\varrho\lambda_{\min}<\lambda_u\le\varrho$ we get
+\begin{equation}\label{eq:sumpq}
+(\varrho\lambda_{\min})^\tau\le\sum_{u\in\cW(\varrho)}p_u^q\le\varrho^\tau .
+\end{equation}
+Let $0<r<\delta$ and $\varrho=r/\delta$. For different $u,u'\in\cW(\varrho)$ the common prefix $w$ is a prefix of $u^-$, so $\lambda_w\ge\lambda_{u^-}>\varrho$ and $\dist(E_u,E_{u'})>r$. Hence $\mu(B(x,r))\le p_u$ for $x\in E_u$, and $I_q(\mu,r)\le\sum_{u\in\cW(\varrho)}p_u^q\le(r/\delta)^\tau$. If $0<r<R$ and $\varrho=r/R$, then $\diam E_u=\lambda_uR\le r$ for $u\in\cW(\varrho)$, and Lemma~\ref{lem:pieces} with the measures $p_uf_u\mu$ gives $I_q(\mu,r)\ge\sum_{u\in\cW(\varrho)}p_u^q\ge(r\lambda_{\min}/R)^\tau$. So $\log I_q(\mu,r)/\log r\to\tau$.
+
+(b) Suppose that $\tau>(q-1)s_0$. Since $0<\lambda_i<1$, $\sum_ip_i^q\lambda_i^{-(q-1)s_0}<\sum_ip_i^q\lambda_i^{-\tau}=1$, and by H\"older's inequality
+\[
+1=\sum_ip_i=\sum_ip_i\lambda_i^{-(q-1)s_0/q}\cdot\lambda_i^{(q-1)s_0/q}\le\Bigl(\sum_ip_i^q\lambda_i^{-(q-1)s_0}\Bigr)^{1/q}\Bigl(\sum_i\lambda_i^{s_0}\Bigr)^{(q-1)/q}<1 ,
+\]
+a contradiction.
+
+(c) With $p_i=\lambda_i^s$, $\tau=(q-1)s$ solves $\sum_ip_i^q\lambda_i^{-\tau}=1$, so $D_q(\mu)=s$. Let $0<r<\delta/2$ and $\varrho=2r/\delta$. By the argument above, $B(x,r)$ meets at most one of the sets $E_u$, $u\in\cW(\varrho)$, so $\mu(B(x,r))\le\max_up_u\le\varrho^s$ for every $x\in\R^d$. If $x\in E$ and $0<r<R$, then $x\in E_u\subset B(x,r)$ for some $u\in\cW(r/R)$, and $\mu(B(x,r))\ge p_u=\lambda_u^s\ge(r\lambda_{\min}/R)^s$.
+\end{proof}
+
+\subsection{Hausdorff measures}\label{ss:hausdorff}
+For a strongly separated system with ratios $\lambda_i$ let $s$ be the solution of $\sum_i\lambda_i^s=1$. Then $\dimH E=s$ and $0<\cH^s(E)<\infty$ \cite[Section~5.3]{Hu}, \cite[Theorem~4.14]{Ma}. As $\cH^s(f_i(A))=\lambda_i^s\cH^s(A)$ and $E$ is the disjoint union of the sets $f_i(E)$, the measure $\cH^s|_E/\cH^s(E)$ satisfies the defining equation of the self-similar measure with weights $\lambda_i^s$. By uniqueness it is this measure. So for normalized Hausdorff measures $D_q(\mu)=\dimH E$ for all $q>1$, by Lemma~\ref{lem:Dq}(c). In particular, for the Cantor measure $\mu'$ and for the measure $\mu'$ in Theorem~\ref{thm:all}, $D_q(\mu')$ is $\log2/\log3$ and $\log2/\log24$, respectively.
+
+\section{Proof of Theorem~\ref{thm:some}}\label{s:some}
+
+Let $g_0(x)=x/3$ and $g_2(x)=(x+2)/3$. All systems in Theorem~\ref{thm:some} contain $g_0$ and $g_2$ with equal weights, and all their maps send $[0,1]$ into $[0,1]$. The images of $[0,1]$ are $[0,\frac13]$, $[\frac23,1]$, and $[\frac38,\frac58]$ or $[c',c'+c]\subset(\frac13,\frac23)$, respectively. They are pairwise disjoint, so the attractors are contained in $[0,1]$ and the systems are strongly separated. Since $4^m\ne3^n$ for $m,n\ge1$, $\log4/\log3\notin\Q$.
+
+\begin{lemma}\label{lem:three}
+Let $0<p\le\frac12$, and let $\mu$ be a self-similar measure with support in $[0,1]$ whose system contains the maps $g_0$ and $g_2$, each with weight $p$. Let $\mu'$ be the Cantor measure. Then for every $q>1$
+\[
+D_q^+(\mu*\mu')\le\beta_q(p):=\frac{q\log(2/p)-\log(2+2^q)}{(q-1)\log3},\qquad\beta_2(p)=\frac{\log\bigl(2/(3p^2)\bigr)}{\log3} .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\nu=\mu*\mu'$, a probability measure on $[0,2]$. We have $\mu\ge p\,(g_0\mu+g_2\mu)$ and $\mu'=\frac12(g_0\mu'+g_2\mu')$, hence $\nu\ge\frac p2\sum_{a,b\in\{0,2\}}(g_a\mu)*(g_b\mu')$. If $X$ and $Y$ are independent with laws $\mu$ and $\mu'$, then $\frac{X+a}3+\frac{Y+b}3=k_{(a+b)/2}(X+Y)$ with $k_d(x)=\frac{x+2d}3$. So $(g_a\mu)*(g_b\mu')=k_{(a+b)/2}\nu$, and the pairs $(0,2)$ and $(2,0)$ give the same map. Hence
+\[
+\nu\ge\frac p2\,k_0\nu+p\,k_1\nu+\frac p2\,k_2\nu .
+\]
+By Lemma~\ref{lem:sub}, $D_q^+(\nu)\le T/(q-1)$ with $\bigl(\frac p2\bigr)^q(2+2^q)\,3^T=1$. This is the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:some}]
+(a) Here $p=\frac{19}{40}$ and $\beta_2(p)=\log(3200/1083)/\log3=0.98616\ldots$. This is less than $1$ because $3200<3249=3\cdot1083$. By Lemma~\ref{lem:Dq}(a), $D(\mu)$ is the zero of the increasing function $G(D)-1$ with $G(D)=\frac{361}{800}\,3^D+\frac1{400}\,4^D$. From $3^7<2.16^{10}$ and $4^7<2.64^{10}$ we get $G(0.7)<0.45125\cdot2.16+0.0025\cdot2.64<1$, so $D(\mu)>0.7$. As $2^{100}>3^{63}$, $D(\mu')=\log2/\log3>0.63$. So $D(\mu)+D(\mu')>1.33$; more precisely, it is $1.34905\ldots$.
+
+(b) Let $p=\frac{1-\eps}2$. Then $\beta_q(p)\to\beta_q(\frac12)$ as $\eps\to0$. The inequality $\beta_q(\frac12)<1$ is equivalent to $4^q<3^{q-1}(2+2^q)$, that is, to $\bigl(\frac43\bigr)^q<\frac13(1^q+1^q+2^q)$. This is Jensen's inequality for the strictly convex function $x^q$ and the numbers $1,1,2$, which are not all equal. So $D_q^+(\mu_\eps*\mu')<1$ for small $\eps$. By Lemma~\ref{lem:Dq}(a), $D_q(\mu_\eps)=\tau_\eps/(q-1)$ with $2p^q3^{\tau_\eps}+\eps^q4^{\tau_\eps}=1$. Let $0<\eta<(q-1)\log2/\log3$ and $\tau=(q-1)\log2/\log3-\eta$. As $\eps\to0$, $2p^q3^\tau+\eps^q4^\tau\to2^{1-q}3^\tau=3^{-\eta}<1$, so $\tau_\eps>\tau$ for small $\eps$. Since $\eta$ is arbitrary and $D_q(\mu')=\log2/\log3$,
+\[
+\liminf_{\eps\to0}\bigl(D_q(\mu_\eps)+D_q(\mu')\bigr)\ge\frac{2\log2}{\log3}=\frac{\log4}{\log3}>1 .
+\]
+
+(c) By Section~\ref{ss:hausdorff}, $\mu$ is the self-similar measure with weights $3^{-s},3^{-s},c^s$, and $D(\mu)=s$, $D(\mu')=\log2/\log3=\dimH C$. As $2\cdot3^{-s}=1-c^s<1$, we have $s>\log2/\log3$ and $D(\mu)+D(\mu')>2\log2/\log3>1$. By Lemma~\ref{lem:three} with $p=3^{-s}$, $D_+(\mu*\mu')\le\beta_2(3^{-s})=2s-1+\log2/\log3$. This is less than $1$ if and only if $s<s_0:=1-\frac{\log2}{2\log3}$. The function $x\mapsto2\cdot3^{-x}+c^x$ is strictly decreasing and equal to $1$ at $x=s$. So $s<s_0$ if and only if $2\cdot3^{-s_0}+c^{s_0}<1$, and as $3^{-s_0}=\sqrt2/3$, this means $c^{s_0}<1-\frac{2\sqrt2}3$. Since $2^3<3^2$, we have $s_0>\frac23$, and so $c^{s_0}<c^{2/3}\le100^{-2/3}<0.047$, while $1-\frac{2\sqrt2}3>0.057$ because $8<2.829^2$.
+\end{proof}
+
+The proof of (c) shows that the same conclusion holds for every $c$ with $c^{s_0}<1-\frac{2\sqrt2}3$, that is, for $c<0.0152\ldots$. For larger $c$ the bound in (c) is at least $1$, and we do not know whether $D_+(\mu*\mu')<1$. For every $c$, however, $\beta_q(3^{-s})\to s<1$ as $q\to\infty$, so \eqref{eq:identityq} fails for all large $q$.
+
+\section{Proof of Theorem~\ref{thm:all}}\label{s:all}
+
+\subsection{A random walk with rewards}\label{ss:walk}
+Let $S_0=0,S_1,S_2,\dots$ be simple random walk on $\Z$, and let $K_j$ be the probability that the first return to $0$ takes place at time $2j$, $j\ge1$. Since $\sum_k\mathbf P(S_{2k}=0)\,t^k=\sum_k\binom{2k}k(t/4)^k=(1-t)^{-1/2}$ and $\mathbf P(S_{2k}=0)=\sum_{j=1}^kK_j\mathbf P(S_{2k-2j}=0)$ for $k\ge1$, we have
+\begin{equation}\label{eq:F}
+F(t):=\sum_{j\ge1}K_jt^j=1-(1-t)^{1/2}\qquad(0\le t\le1).
+\end{equation}
+
+\begin{lemma}\label{lem:walk}
+Let $\theta>1$. For $k\ge0$ let $L_{2k}$ be the number of $i\in\{0,1,\dots,2k-1\}$ with $S_i=0$, and let $Z_{2k}(\theta)=\mathbf E[\theta^{L_{2k}};S_{2k}=0]$. Then
+\[
+Z_{2k}(\theta)\ge\frac{2(\theta-1)}{2\theta-1}\Bigl(\frac{\theta^2}{2\theta-1}\Bigr)^k\qquad(k\ge0).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t_\theta=(2\theta-1)/\theta^2$. Since $1-t_\theta=(1-\frac1\theta)^2$, we have $0<t_\theta\le1$ and $\theta F(t_\theta)=1$. A path with $S_{2k}=0$, $k\ge1$, is a concatenation of $m=L_{2k}\ge1$ excursions between successive zeros. So $Z_{2k}(\theta)=\sum_m\theta^m\sum_{j_1+\dots+j_m=k}K_{j_1}\cdots K_{j_m}$ for $k\ge1$, $Z_0(\theta)=1$, and for $0\le t<t_\theta$
+\[
+\sum_{k\ge0}Z_{2k}(\theta)\,t^k=\sum_{m\ge0}(\theta F(t))^m=\frac1{1-\theta F(t)}=\frac{\theta-1+\theta(1-t)^{1/2}}{(2\theta-1)(1-t/t_\theta)} .
+\]
+The last equality holds because $(1-\theta+\theta y)(\theta-1+\theta y)=\theta^2y^2-(\theta-1)^2=(2\theta-1)(1-t/t_\theta)$ for $y=(1-t)^{1/2}$. Let $(1-t)^{1/2}=\sum_{j\ge0}a_jt^j$, so $a_0=1$ and $a_j=-K_j\le0$ for $j\ge1$. Comparing coefficients we get
+\[
+Z_{2k}(\theta)=\frac{t_\theta^{-k}}{2\theta-1}\Bigl(\theta-1+\theta\sum_{j=0}^ka_jt_\theta^j\Bigr) .
+\]
+Since $a_j\le0$ for $j\ge1$, the sum is at least $\sum_{j\ge0}a_jt_\theta^j=(1-t_\theta)^{1/2}=1-\frac1\theta$, and the assertion follows.
+\end{proof}
+
+\subsection{The main estimate}\label{ss:estimate}
+We write the maps of the first system as
+\[
+f_{w,e}(x)=\frac xw+b_w+\frac e2,\qquad w\in\{16,36\},\ e\in\{0,1\},\ b_{16}=0,\ b_{36}=\tfrac14 ,
+\]
+with weights $p_{16}=p$ and $p_{36}=\hat p$, and those of the second system as $g_e(x)=\frac x{24}+\frac e2$, $e\in\{0,1\}$, with weights $\frac12$. The images of $[0,1]$ are $[0,\frac1{16}]$, $[\frac12,\frac9{16}]$, $[\frac14,\frac5{18}]$, $[\frac34,\frac79]$ and $[0,\frac1{24}]$, $[\frac12,\frac{13}{24}]$. So $E,E'\subset[0,1]$, and both systems are strongly separated. If $16^m=24^n$ or $36^m=24^n$ with $m,n\ge1$, then comparing the powers of $3$ gives $n=0$, respectively $n=2m$, and in the second case the powers of $2$ give $2m=3n$. Both are impossible, so $\log16/\log24$ and $\log36/\log24$ are irrational. By Section~\ref{ss:hausdorff}, $\mu'$ is the normalized Hausdorff measure on $E'$ and $D_q(\mu')=\log2/\log24$.
+
+\begin{proposition}\label{prop:main}
+Let $q>1$, $p,\hat p>0$ and $2p+2\hat p=1$. Put $\tau=(q-1)D_q(\mu)$, $\alpha_q=2p^q16^\tau$ and $\theta=\frac14(2+2^q)$. Then $1-\alpha_q=2\hat p^q36^\tau$, and
+\begin{equation}\label{eq:main}
+D_q^+(\mu*\mu')\le D_q(\mu)+D_q(\mu')-\frac1{2(q-1)\log24}\log\frac{4\alpha_q(1-\alpha_q)\,\theta^2}{2\theta-1}
+\end{equation}
+if the right side is non-negative.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:Dq}(a), $2p^q16^\tau+2\hat p^q36^\tau=1$. Let $n=2k$ be even. For $w\in\{16,36\}^n$ and $e,e'\in\{0,1\}^n$ let $f_{w,e}=f_{w_1,e_1}\circ\cdots\circ f_{w_n,e_n}$ and $g_{e'}=g_{e'_1}\circ\cdots\circ g_{e'_n}$. For $0\le i\le n$ let $S_i(w)$ be the number of $j\le i$ with $w_j=16$ minus the number of $j\le i$ with $w_j=36$. Let $\cT_n$ be the set of all $w$ with $S_n(w)=0$, and let $L(w)$ be the number of $i\in\{0,\dots,n-1\}$ with $S_i(w)=0$. Since $16\cdot36=24^2$,
+\begin{equation}\label{eq:zero}
+S_i(w)=0\quad\Longrightarrow\quad\prod_{j\le i}w_j^{-1}=(16\cdot36)^{-i/2}=24^{-i} .
+\end{equation}
+Let $w\in\cT_n$. Then $f_{w,e}(x)+g_{e'}(y)=24^{-n}(x+y)+X+Y$ with
+\[
+X=\sum_{i=1}^n\Bigl(\prod_{j<i}w_j^{-1}\Bigr)\Bigl(b_{w_i}+\frac{e_i}2\Bigr),\qquad Y=\sum_{i=1}^n24^{-(i-1)}\,\frac{e'_i}2 .
+\]
+Let $h_{w,e,e'}(z)=24^{-n}z+X+Y$. The measure $\nu=\mu*\mu'$ is concentrated on $[0,2]$. We expand $\mu$ and $\mu'$ into the images under all compositions of length $n$ and keep only the terms with $w\in\cT_n$. This gives
+\begin{equation}\label{eq:expand}
+\nu\ge\sum_{w\in\cT_n}\sum_{e,e'}(p\hat p)^{n/2}2^{-n}\,h_{w,e,e'}\nu .
+\end{equation}
+Fix $w\in\cT_n$. For $1\le i\le n$ put $\zeta_i=e_i+e'_i$ if $S_{i-1}(w)=0$, and $\zeta_i=(e_i,e'_i)$ otherwise. If $S_{i-1}(w)=0$, then by \eqref{eq:zero} $e_i$ and $e'_i$ contribute $24^{-(i-1)}\bigl(b_{w_i}+\frac{e_i+e'_i}2\bigr)$ to $X+Y$. So $h_{w,e,e'}$ depends only on $w$ and $\zeta=(\zeta_1,\dots,\zeta_n)$. The number of pairs $(e,e')$ with a given $\zeta$ is the product of $m(\zeta_i)$ over all $i$ with $S_{i-1}(w)=0$, where $m(0)=m(2)=1$ and $m(1)=2$. For every $w$ and $\zeta$ we add the corresponding terms of \eqref{eq:expand}. The resulting measure is concentrated on an interval of length $2\cdot24^{-n}$. By Lemma~\ref{lem:pieces},
+\[
+I_q(\nu,2\cdot24^{-n})\ge\sum_{w\in\cT_n}\bigl((p\hat p)^{n/2}2^{-n}\bigr)^q(2+2^q)^{L(w)}4^{n-L(w)}=(p\hat p)^{qn/2}2^{(2-q)n}\sum_{w\in\cT_n}\theta^{L(w)},
+\]
+because $\sum_\zeta\prod_im(\zeta_i)^q$ is a product of factors $1+2^q+1$ for the positions with $S_{i-1}(w)=0$ and factors $4$ for the others. If $w$ is chosen uniformly in $\{16,36\}^n$, then $S_0(w),\dots,S_n(w)$ is a simple random walk. So $\sum_{w\in\cT_n}\theta^{L(w)}=2^nZ_n(\theta)$. Moreover, $\alpha_q(1-\alpha_q)=4(p\hat p)^q(16\cdot36)^\tau=4(p\hat p)^q24^{2\tau}$, so $(p\hat p)^{qn/2}=(\alpha_q(1-\alpha_q))^{n/2}2^{-n}24^{-n\tau}$, and with $\tau'=(q-1)D_q(\mu')$ we have $2^{-(q-1)n}=24^{-n\tau'}$. Together,
+\[
+I_q(\nu,2\cdot24^{-n})\ge(p\hat p)^{qn/2}2^{(3-q)n}Z_n(\theta)=(4\alpha_q(1-\alpha_q))^{n/2}\,24^{-n(\tau+\tau')}\,Z_n(\theta) .
+\]
+By Lemma~\ref{lem:walk} with $n=2k$,
+\[
+I_q(\nu,2\cdot24^{-2k})\ge\frac{2(\theta-1)}{2\theta-1}\Bigl(\frac{4\alpha_q(1-\alpha_q)\theta^2}{2\theta-1}\Bigr)^k24^{-2k(\tau+\tau')}\qquad(k\ge0).
+\]
+Let $\beta$ be the right side of \eqref{eq:main}. Then $24^{-2k(q-1)\beta}$ is the product of the last two factors, and Lemma~\ref{lem:scales} with $a=2$ and $\kappa=24^{-2}$ gives $D_q^+(\nu)\le\beta$.
+\end{proof}
+
+\subsection{Conclusion}
+By Lemma~\ref{lem:Dq}(b), $D_q(\mu)\le s_0$ with $2\cdot16^{-s_0}+2\cdot36^{-s_0}=1$. Since $2\cdot16^{-1/2}+2\cdot36^{-1/2}=\frac56<1$, we have $s_0<\frac12$. And $D_q(\mu')=\log2/\log24<\frac14$ because $2^4<24$. So
+\begin{equation}\label{eq:sumlt1}
+D_q(\mu)+D_q(\mu')<\tfrac34<1\qquad(q>1).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:all}]
+(a) For $q=2$ we have $\alpha_2=\alpha$, $\theta=\frac32$ and $\theta^2/(2\theta-1)=\frac98$. As $\alpha(1-\alpha)\le\frac14$, the last term in \eqref{eq:main} is at most $\log\frac98/(2\log24)<\log2/\log24=D(\mu')$. So the right side of \eqref{eq:main} is positive and \eqref{eq:main} holds; it is the first inequality in (a). It is strictly less than $D(\mu)+D(\mu')$ if $\alpha(1-\alpha)>\frac29$, that is, if $\frac13<\alpha<\frac23$. The last inequality in (a) is \eqref{eq:sumlt1}.
+
+(b) In case (i), $2p+2\hat p=1$ and $2p^2\,16^x+2\hat p^2\,36^x=\frac12(16^{x-2\sigma}+36^{x-2\sigma})$, which is $1$ if and only if $x=2\sigma$. So $D(\mu)=2\sigma$ by Lemma~\ref{lem:Dq}(a), and $\alpha=\frac12$. In case (ii), $s=\dimH E$ is the number $s_0$ above, and by Section~\ref{ss:hausdorff} $\mu$ has the weights $16^{-s}$, $36^{-s}$ and $D(\mu)=s$. So $\alpha=2\cdot16^{-2s}16^s=2\cdot16^{-s}$. As $2\cdot16^{-s}+2\cdot36^{-s}=1$, we have $\alpha>\frac12$, and $1-\alpha=2\cdot36^{-s}>2\cdot36^{-1/2}=\frac13$ since $s<\frac12$. So $\frac13<\alpha<\frac23$. The numerical values are $\sigma=0.21934\ldots$, $2\sigma+\log2/\log24=0.65679\ldots$, $\log\frac98/(2\log24)=0.01853\ldots$, $s=0.44121\ldots$, $\alpha=0.58850\ldots$, $s+\log2/\log24=0.65932\ldots$, and the bound in case (ii) is $0.64579\ldots$. The script \texttt{code/constants.py}, which accompanies this paper, certifies all decimal expansions in this paper by interval arithmetic with rational end points. The proofs that \eqref{eq:identity} and \eqref{eq:identityq} fail do not use it.
+
+(c) The function $\tau\mapsto2\cdot4^{-1/q}(16^{-\tau/q}+36^{-\tau/q})$ is $4^{1-1/q}>1$ at $\tau=0$ and decreases to $0$, so $\tau$ is well defined, and $2p+2\hat p=1$. Since $p^q16^\tau=\hat p^q36^\tau=\frac14$, Lemma~\ref{lem:Dq}(a) gives $D_q(\mu)=\tau/(q-1)$, and $\alpha_q=\frac12$. We have $\theta>1$, so $\theta^2>2\theta-1$, and $\theta^2/(2\theta-1)\le\theta\le2^{q-1}$. So the last term in \eqref{eq:main} is positive and at most $\frac12\log2/\log24<D_q(\mu')$, and \eqref{eq:main} gives the asserted bound. By \eqref{eq:sumlt1}, $D_q(\mu)+D_q(\mu')<1$.
+\end{proof}
+
+\begin{remark}\label{rem:short}
+For suitable ratios no random walk is needed. Let $f_i(x)=\frac x{20}+\frac i5$ and $g_j(x)=\frac x{21}+\frac{11}{20}+\frac j5$, $i,j\in\{0,1,2\}$. Let $\mu$ be the normalized Hausdorff measure on the attractor of these six maps, and let $\mu'$ be the normalized Hausdorff measure on the attractor of the nine maps $f_i\circ g_j$, which have ratio $\frac1{420}$. The images of $[0,1]$ under the six maps, and under the nine maps, are pairwise disjoint intervals in $[0,1]$. Comparing prime factors one sees that $\log20/\log420$ and $\log21/\log420$ are irrational. Let $3\cdot20^{-s}+3\cdot21^{-s}=1$ and $s'=\log9/\log420$. Since $f_i\circ g_j(x)=\frac x{420}+\frac{11}{400}+\frac j{100}+\frac i5$, the convolution of $(f_i\circ g_j)\mu$ and $(f_k\circ g_l)\mu'$ is the image of $\nu=\mu*\mu'$ under the map $z\mapsto\frac z{420}+\frac{11}{200}+\frac{j+l}{100}+\frac{i+k}5$, which depends only on $i+k$ and $j+l$. Each of these sums takes the values $0,\dots,4$ with multiplicities $1,2,3,2,1$. So $\nu\ge\sum_{a,b=0}^4\frac{420^{-s}}9m_am_bh_{a,b}\nu$ with different maps $h_{a,b}$ of ratio $\frac1{420}$ and $(m_0,\dots,m_4)=(1,2,3,2,1)$. As $\sum_am_a^2=19$, Lemma~\ref{lem:sub} gives
+\[
+D_+(\mu*\mu')\le2s-\frac{\log(19^2/9^2)}{\log420}=0.939\ldots<0.957\ldots=s+s'=D(\mu)+D(\mu').
+\]
+\end{remark}
+
+\section{Other scalings, and slices}\label{s:many}
+
+Let $\mu$ and $\mu'$ be self-similar measures on $\R$ with the notation of Section~\ref{ss:exact}, and let $\nu_t=\mu*S_t\mu'$ for $t\ne0$. Let $w$ be a word over $I$ and $v$ a word over $J$. Since $\mu\ge p_wf_w\mu$ and $f_w(x)=\lambda_wx+f_w(0)$, we have $\nu_t\ge p_w\,h\nu_{t/\lambda_w}$ with a similarity $h$ of ratio $\lambda_w$. Since $\mu'\ge p'_vg_v\mu'$, we have $\nu_t\ge p'_v\,h'\nu_{t\lambda'_v}$ with a translation $h'$. By Lemma~\ref{lem:compare}, $D_q^\pm(\nu_t)\le D_q^\pm(\nu_{t/\lambda_w})$ and $D_q^\pm(\nu_t)\le D_q^\pm(\nu_{t\lambda'_v})$, and therefore
+\begin{equation}\label{eq:orbit}
+D_q^\pm(\nu_t)\le D_q^\pm(\nu_{t_0})\ \text{ and }\ \dim_\infty(\nu_t)\le\dim_\infty(\nu_{t_0})\qquad\text{if }t=t_0\lambda_w/\lambda'_v .
+\end{equation}
+
+\begin{proof}[Proof of Proposition~\ref{prop:many}]
+(a) By \eqref{eq:orbit} with $t_0=1$ the bound holds for $t=\lambda_w/\lambda'_v$. In all cases $\mu'$ is the law of $\sum_{j\ge0}\kappa^j\eta_j$ with $0<\kappa<1$ and independent $\eta_j$ that are uniform on $\{0,c\}$, $c>0$. So $S_{-1}\mu'$ is a translate of $\mu'$, and $\nu_{-t}$ is a translate of $\nu_t$. This gives the bound for $t=-\lambda_w/\lambda'_v$. By \eqref{eq:some} there are $i$, $j$ such that $\alpha=\log(1/\lambda_i)$ and $\beta=\log(1/\lambda'_j)$ have an irrational quotient. The set $\{m\beta-n\alpha:m,n\ge0\}$ is dense in $\R$: given $x\in\R$ and $\eta>0$, there are arbitrarily large $n$ for which $n\alpha+x$ has distance less than $\eta$ from $\beta\Z$, and for large $n$ the nearest element of $\beta\Z$ is positive. So the numbers $\lambda_i^n/(\lambda'_j)^m$ are dense in $(0,\infty)$.
+
+(b) Let $\Lambda$ be the set of all $t$ in (a), and let $R>0$ be the diameter of $\supp\mu'$. As $D_+(\nu_{t_1})\le d_0$ for $t_1\in\Lambda$, for every $n\ge1$ there is $r(t_1,n)\in(0,\frac1n)$ with $I_2(\nu_{t_1},r(t_1,n))\ge r(t_1,n)^{d_0+1/n}$. Let $U_n$ be the union of the intervals $\{t:|t-t_1|<r(t_1,n)/R\}$ over all $t_1\in\Lambda$. It is open and dense, so by Baire's theorem $G=\bigcap_nU_n\setminus\{0\}$ is a dense $G_\delta$ subset of $\R\setminus\{0\}$. Let $t\in G$ and $n\ge1$, and let $t_1\in\Lambda$ with $|t-t_1|R<r=r(t_1,n)$. If $x,x'\in\R$ and $y,y'\in\supp\mu'$ satisfy $|x+t_1y-x'-t_1y'|\le r$, then $|x+ty-x'-ty'|\le2r$. As $I_2(\nu_t,r)$ is the probability that two independent points with law $\nu_t$ have distance at most $r$, we get $I_2(\nu_t,2r)\ge I_2(\nu_{t_1},r)\ge r^{d_0+1/n}$. Since $r(t_1,n)<\frac1n$, letting $n\to\infty$ gives $D_-(\nu_t)\le d_0$.
+\end{proof}
+
+The same proof gives the corresponding statements for $D_q^\pm$ in the setting of Theorem~\ref{thm:some}(b) and Theorem~\ref{thm:all}(c).
+
+\begin{remark}[slices]\label{rem:slices}
+Let $(\mu,\mu')$ be one of the pairs in Proposition~\ref{prop:many}, and let $A=\supp\mu$ and $B=\supp\mu'$. Then there is a line $\ell$, not parallel to the coordinate axes, with
+\begin{equation}\label{eq:slice}
+\dimH\bigl((A\times B)\cap\ell\bigr)>\max\bigl(\dimH(A\times B)-1,0\bigr).
+\end{equation}
+Under the hypotheses of \cite[Theorem~1.1]{SU} the opposite inequality holds for all such lines, even for the upper box dimension \cite[(1.3)]{SU}. For the sets at hand $\dimH(A\times B)=\dimH A+\dimH B$, since they are self-similar with strong separation, see \cite[Theorem~8.10]{Ma}. In Theorem~\ref{thm:some}(a) and (c) the set $A$ is closed and contains $g_0(A)\cup g_2(A)$. So it contains $C=B$, and for the line $\ell=\{(x,x):x\in\R\}$ the slice is $\{(x,x):x\in C\}$. Its dimension is $\log2/\log3>\dimH A+\log2/\log3-1$, since $\dimH A<1$, because the sum of the contraction ratios is less than $1$. In Theorem~\ref{thm:all}(b),
+\[
+f_{16,0}\circ f_{36,0}(x)=\tfrac x{576}+\tfrac1{64},\quad f_{36,0}\circ f_{16,0}(x)=\tfrac x{576}+\tfrac14,\quad g_0\circ g_0(x)=\tfrac x{576},\quad g_0\circ g_1(x)=\tfrac x{576}+\tfrac1{48} .
+\]
+Let $K=\{\sum_{j\ge0}576^{-j}\eta_j:\eta_j\in\{0,1\}\}$. The attractor of the first two maps is $\frac{15}{64}K+\frac9{575}\subset E$, and that of the last two maps is $\frac1{48}K\subset E'$. So for the line $\ell=\{(\frac{45}4y+\frac9{575},y):y\in\R\}$ the slice $(E\times E')\cap\ell$ contains a similar copy of $K$ and has positive dimension, while $\dimH(E\times E')<1$ by \eqref{eq:sumlt1}.
+\end{remark}
+
+\section{Exact relations}\label{s:exact}
+
+In this section we use the notation of Section~\ref{ss:exact}, and $\nu_t=\mu*S_t\mu'$.
+
+\subsection{Resonant pairs}\label{ss:resonant}
+
+\begin{lemma}\label{lem:coincide}
+Let $u_1\ne u_2$ and $v_1\ne v_2$ be words with \eqref{eq:doubled}. Then $f_{u_1}-f_{u_2}$ and $g_{v_1}-g_{v_2}$ are non-zero constants. So $t_*$ in \eqref{eq:tstar} is well defined and non-zero, and
+\begin{equation}\label{eq:coincide}
+f_{u_1}(x)+t_*\,g_{v_1}(y)=f_{u_2}(x)+t_*\,g_{v_2}(y)\qquad(x,y\in\R).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+A proper extension of a word has a smaller ratio. So $u_1$ and $u_2$ are incomparable, and the sets $f_{u_1}(E)$ and $f_{u_2}(E)$ are disjoint, see the proof of Lemma~\ref{lem:Dq}. Since both maps have the ratio $\rho$, their difference is a constant, and it is not zero. The same holds for $g_{v_1}$ and $g_{v_2}$, and \eqref{eq:coincide} follows from \eqref{eq:tstar}.
+\end{proof}
+
+Let $u$ and $v$ be words with $\lambda_u=\lambda'_v$. For $t\ne0$ put
+\begin{equation}\label{eq:huv}
+h^t_{u,v}(z)=\lambda_uz+f_u(0)+t\,g_v(0),\qquad\text{so that}\qquad f_u(x)+t\,g_v(y)=h^t_{u,v}(x+ty) .
+\end{equation}
+If $(u',v')$ is another such pair, then $h^t_{uu',vv'}=h^t_{u,v}\circ h^t_{u',v'}$. For $q>1$ let $\sigma_q=(q-1)(D_q(\mu)+D_q(\mu'))$.
+
+\begin{lemma}\label{lem:resonant}
+Let $\mathcal P$ be a finite set of pairs $(u,v)$ of non-empty words with $\lambda_u=\lambda'_v$, such that for different $(u,v),(u',v')\in\mathcal P$ the words $u,u'$ or the words $v,v'$ are incomparable. Then for $t\ne0$ and $q>1$
+\begin{equation}\label{eq:resonant}
+\nu_t\ge\sum_{(u,v)\in\mathcal P}p_up'_v\,h^t_{u,v}\nu_t\qquad\text{and}\qquad\sum_{(u,v)\in\mathcal P}(p_up'_v)^q\lambda_u^{-\sigma_q}=\sum_{(u,v)\in\mathcal P}P_uP'_v\le1 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\xi$ and $\xi'$ be independent infinite sequences of independent letters with laws $(p_i)$ and $(p'_j)$. The limits $X=\lim_nf_{\xi_1\cdots\xi_n}(0)$ and $Y=\lim_ng_{\xi'_1\cdots\xi'_n}(0)$ exist and have the laws $\mu$ and $\mu'$. For $(u,v)\in\mathcal P$ let $A_{u,v}$ be the event that $\xi$ begins with $u$ and $\xi'$ with $v$. These events are pairwise disjoint and have the probabilities $p_up'_v$. Given $A_{u,v}$, the remaining letters are distributed like $(\xi,\xi')$, so the conditional law of $X+tY$ is the law of $f_u(X)+t\,g_v(Y)=h^t_{u,v}(X+tY)$. This gives the first part of \eqref{eq:resonant}. As $\lambda_u=\lambda'_v$, $(p_up'_v)^q\lambda_u^{-\sigma_q}=P_uP'_v$. The sum of these numbers is the probability of the union of the events $A_{u,v}$ for letters with laws $P$ and $P'$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:natural}}
+By Section~\ref{ss:hausdorff}, $D_q(\mu)=s$ and $D_q(\mu')=s'$ for all $q>1$. We have $p_u=\lambda_u^s$ and $p'_v=(\lambda'_v)^{s'}$. Let $\nu=\nu_{t_*}$, and let $h_*=h^{t_*}_{u_1,v_1}=h^{t_*}_{u_2,v_2}$, see \eqref{eq:coincide}.
+
+(a) The words $u_1,u_2$ are incomparable, and so are $v_1,v_2$. So the four pairs $(u_a,v_b)$, $a,b\in\{1,2\}$, satisfy the hypotheses of Lemma~\ref{lem:resonant}. All have ratio $\rho$. Hence
+\[
+\nu\ge\rho^{s+s'}\bigl(2\,h_*\nu+h^{t_*}_{u_1,v_2}\nu+h^{t_*}_{u_2,v_1}\nu\bigr).
+\]
+In Lemma~\ref{lem:sub}, with the weights of equal maps added, the sum is at least $\rho^{q(s+s')-T}(2^q+2)$, with equality if the three maps are different. So $T\le q(s+s')-\log(2+2^q)/\log(1/\rho)$, and $D_q^+(\nu)\le T/(q-1)$ gives (a).
+
+(b) Let $n\ge1$. The $2^n$ products of $n$ factors from $\{(u_1,v_1),(u_2,v_2)\}$ satisfy the hypotheses of Lemma~\ref{lem:resonant}, because $u_1$ and $u_2$ are incomparable. They have ratio $\rho^n$, and all give the map $h_*^n$. So $\nu\ge(2\rho^{s+s'})^n\,h_*^n\nu$. If $\nu$ is concentrated on an interval of length $L$, then $h_*^n\nu$ is concentrated on an interval of length $\rho^nL$. Hence $\sup_x\nu(B(x,\rho^nL))\ge(2\rho^{s+s'})^n$, and $n\to\infty$ gives the bound for $\dim_\infty(\nu)$. By Lemma~\ref{lem:Dq}(c), $\dim_\infty(\mu)=s$ and $\dim_\infty(\mu')=s'$.
+
+(c) The bounds follow from \eqref{eq:orbit}, and the density as in the proof of Proposition~\ref{prop:many}(a).\qed
+
+\subsection{Proof of Theorem~\ref{thm:pinning}}\label{ss:pinning}
+For sequences $\omega,\omega'$ let $M(\omega,\omega')$ be the set of all $(n,m)$, $n,m\ge1$, with $\lambda_{\omega_1\cdots\omega_n}=\lambda'_{\omega'_1\cdots\omega'_m}$; we call these pairs \emph{meetings}. If $(n,m),(n',m')$ are meetings with $n<n'$, then $\lambda'_{\omega'_1\cdots\omega'_{m'}}=\lambda_{\omega_1\cdots\omega_{n'}}<\lambda_{\omega_1\cdots\omega_n}=\lambda'_{\omega'_1\cdots\omega'_m}$ and so $m<m'$; if $n=n'$, then $m=m'$. So $M(\omega,\omega')$ is linearly ordered in both coordinates, and the ratio $\lambda_{\omega_1\cdots\omega_n}$ decreases strictly along it. If $(n,m)$ is a meeting, then the meetings up to $(n,m)$ depend only on the words $\omega_1\cdots\omega_n$ and $\omega'_1\cdots\omega'_m$.
+
+By assumption there is almost surely a first meeting $(n,m)$. If $u$ and $v$ are the corresponding words, then the event that these are the words of the first meeting is the event that $\omega$ begins with $u$ and $\omega'$ with $v$. Given this event, the remaining sequences again have the laws of $\omega$ and $\omega'$, and the further meetings are their meetings, shifted by $(n,m)$. By induction there are almost surely infinitely many meetings, and along them the ratios tend to $0$.
+
+Let $u_1,u_2,v_1,v_2$ and $\rho$ be as in \eqref{eq:doubled}. Almost surely there is a first meeting $(n,m)$ with $\lambda_{\omega_1\cdots\omega_n}\le\rho$. Let $\cS$ be the set of all pairs of words $(\omega_1\cdots\omega_n,\omega'_1\cdots\omega'_m)$ that occur in this way. If $\omega$ and $\omega'$ begin with $u$ and $v$, where $(u,v)\in\cS$, then $(u,v)$ is the pair that belongs to $(\omega,\omega')$. Hence for different pairs in $\cS$ the first or the second words are incomparable, and
+\[
+\sum_{(u,v)\in\cS}P_uP'_v=1 .
+\]
+The pairs $(u_1,v_1)$ and $(u_2,v_2)$ belong to $\cS$: they are meetings with ratio $\rho$, and earlier meetings have larger ratios.
+
+Let $\nu=\nu_{t_*}$, $w_a=p_{u_a}p'_{v_a}$ and $G=\bigl((w_1+w_2)^q-w_1^q-w_2^q\bigr)\rho^{-\sigma_q}>0$. Choose a finite set $\cS'\subset\cS$ that contains both pairs, with $\sum_{(u,v)\in\cS'}P_uP'_v>1-G$. By Lemma~\ref{lem:resonant}, $\nu\ge\sum_{(u,v)\in\cS'}p_up'_v\,h^{t_*}_{u,v}\nu$, and $h^{t_*}_{u_1,v_1}=h^{t_*}_{u_2,v_2}$ by \eqref{eq:coincide}. For each map $h$ that occurs, let $q_h$ be the sum of the weights $p_up'_v$ of the pairs with $h^{t_*}_{u,v}=h$, and let $\rho_h$ be its ratio. Since $(x+y)^q\ge x^q+y^q$ for $x,y\ge0$,
+\[
+\sum_hq_h^q\rho_h^{-\sigma_q}\ge\sum_{(u,v)\in\cS'}(p_up'_v)^q\lambda_u^{-\sigma_q}+G=\sum_{(u,v)\in\cS'}P_uP'_v+G>1 .
+\]
+So the number $T$ in Lemma~\ref{lem:sub} for the maps $h$ satisfies $T<\sigma_q$, and $D_q^+(\nu)\le T/(q-1)<D_q(\mu)+D_q(\mu')$.\qed
+
+\subsection{Proof of Corollary~\ref{cor:comm}}
+There are $g\in(0,1)$ and positive integers $a_i,b_j$ with $\lambda_i=g^{a_i}$ and $\lambda'_j=g^{b_j}$. Let $\omega$ and $\omega'$ be independent sequences of independent letters whose laws give positive probability to every letter of $I$ and of $J$, respectively. A meeting is a common value $A_n=B_m$, $n,m\ge1$, of the sums $A_n=a_{\omega_1}+\dots+a_{\omega_n}$ and $B_m=b_{\omega'_1}+\dots+b_{\omega'_m}$.
+
+\emph{Almost surely there is a meeting.} We read the letters of $\omega$ and $\omega'$ one after another. Let $A$ and $B$ be the present sums; at the beginning $A=B=0$. If $A<B$, we read the next letter of $\omega$; if $A>B$, the next letter of $\omega'$; if $A=B$, the next letters of both. When $A=B$ occurs again, we have found a meeting. The differences $A-B$ form a Markov chain on a finite set of integers.
+
+Let $\Sigma$ be the set of all numbers $\sum_jm_jb_j-\sum_in_ia_i$ with integers $n_i,m_j\ge0$. It is closed under addition. Fix one of the numbers $a_i$ and one of the $b_j$, and call them $a$ and $b$. If $x\in\Sigma$ is positive, then $-x=(a-1)x+x\cdot(-a)\in\Sigma$. If $x\in\Sigma$ is negative, then $-x=(b-1)x+|x|\cdot b\in\Sigma$. So $\Sigma$ is a group, and it contains all reachable values of $A-B$.
+
+Let $x$ be a reachable value of $A-B$. As $x\in\Sigma$, there are integers $n_i,m_j\ge0$ with $x+\sum_in_ia_i=\sum_jm_jb_j$. If $x=0$, we take them such that not all $n_i$ and not all $m_j$ are zero. Suppose that the next letters of $\omega$ are $n_i$ letters $i$ for every $i$, in some fixed order, and that the next letters of $\omega'$ are $m_j$ letters $j$ for every $j$. This has positive probability. If all these letters of $\omega$ have been read, then $A$ is equal to the final value of $B$, so $A\ge B$. If moreover $A=B$, then a meeting has been found; otherwise a letter of $\omega'$ is read next. In the same way, if all these letters of $\omega'$ have been read, then $B\ge A$. So a meeting is found before a further letter is needed. Hence from every reachable value a meeting is found within a bounded number of steps, with a probability that is bounded from below. So there is almost surely a meeting.
+
+\emph{Conclusion.} This holds for the tilted weights $P$ and $P'$, for every $q>1$ and all weights $p_i$ and $p'_j$. Choose $i\ne i'$ in $I$ and $j\ne j'$ in $J$, let $k=b_j+b_{j'}$ and $l=a_i+a_{i'}$, and let $u_1=(ii')^k$, $u_2=(i'i)^k$, $v_1=(jj')^l$ and $v_2=(j'j)^l$. All four ratios are $g^{kl}$, so \eqref{eq:doubled} holds, and these words depend only on the ratios. By Theorem~\ref{thm:pinning}, $D_q^+(\mu*S_{t_*}\mu')<D_q(\mu)+D_q(\mu')$ for every $q>1$ and all weights. If $s_0+s'_0\le1$, then $D_q(\mu)+D_q(\mu')\le1$ by Lemma~\ref{lem:Dq}(b), and \eqref{eq:identityq} fails at $t_*$.\qed
+
+\subsection{Proof of Proposition~\ref{prop:doubled}}\label{ss:doubled}
+For a word $u$ over $I$ let $n(u)\in\Z^I$ be the vector of the numbers of its letters, and define $m(v)$ in the same way for words over $J$. If $\lambda_u=\lambda'_v$ with non-empty words, then $(n(u),m(v))$ is an exact relation, and if $(n,m)$ is an exact relation, then all words $u$ and $v$ with $n(u)=n$ and $m(v)=m$ satisfy $\lambda_u=\lambda'_v$. In an exact relation $n\ne0$ and $m\ne0$, because all ratios are less than $1$. The sum of two exact relations is an exact relation.
+
+If there is $i_0$ such that $n_i=0$ for $i\ne i_0$ in every exact relation, then in every pair of words with $\lambda_u=\lambda'_v$ the word $u$ is a power of the letter $i_0$. So two such words with the same ratio are equal, and there is no doubled resonance. The same holds for $j_0$. If there are no such $i_0$ and $j_0$, then a suitable sum of finitely many exact relations is an exact relation $(n,m)$ in which at least two of the $n_i$ and at least two of the $m_j$ are not zero. So there are words $u_1\ne u_2$ with $n(u_1)=n(u_2)=n$ and words $v_1\ne v_2$ with $m(v_1)=m(v_2)=m$, and \eqref{eq:doubled} holds.
+
+Suppose now that there is no doubled resonance. Let $(u,v)\ne(u',v')$ be pairs of words with $\lambda_u=\lambda'_v$ and $\lambda_{u'}=\lambda'_{v'}$ whose maps coincide for some $t\ne0$. Then all four ratios are equal; if they are $1$, all words are empty, a contradiction. So the words are non-empty, and there is an exact relation. If $u=u'$, then $v\ne v'$, and comparing the constants we get $g_v(0)=g_{v'}(0)$. Since $v$ and $v'$ have the same ratio, $g_v=g_{v'}$. But $v$ and $v'$ are incomparable, so $g_v(E')\cap g_{v'}(E')=\emptyset$, a contradiction. In the same way $v=v'$ is impossible. So $u\ne u'$ and $v\ne v'$, and there is a doubled resonance, a contradiction. The same argument shows that there are no such pairs if there is no exact relation.\qed
+
+\medskip
+Without a doubled resonance the maps $h^t_{u,v}$ in \eqref{eq:resonant} are different for all $t\ne0$. By \eqref{eq:resonant}, the number $T$ that Lemma~\ref{lem:sub} associates with them is at least $\sigma_q$. So in this case the lower bounds of Section~\ref{ss:resonant} never give an upper bound for $D_q^+(\nu_t)$ that is less than $D_q(\mu)+D_q(\mu')$.
+
+\section{Proof of Theorem~\ref{thm:planar}}\label{s:planar}
+
+\emph{Separation.} Let $R=|b|/(1-\lambda)$ and $B_\varrho=\{z\in\R^2:|z|\le\varrho\}$. Then $f_1(B_R)=B_{\lambda R}\subset B_R$, and $f_2(B_R)=b+B_{\lambda R}\subset B_R$ because $|b|+\lambda R=R$. So $E\subset B_R$, $f_1(E)\subset B_{\lambda R}$ and $f_2(E)\subset b+B_{\lambda R}$. These two discs are disjoint, since $|b|=(1-\lambda)R>2\lambda R$. So the system is strongly separated. As $2\lambda^s=1$, Lemma~\ref{lem:Dq}(c) gives $D_q(\mu)=s$ for all $q>1$ and $\mu(B(x,r))\le Cr^s$ for $x\in\R^2$ and $0<r\le1$. The latter implies $\dimH\mu\ge s$, and $\dimH\mu\le s$ because $E$ is covered by $2^n$ discs of radius $\lambda^nR$ for every $n$. Finally, $s<1$ because $\lambda<\frac12$. Since $|\lambda R_\gamma b|<|b|$, we have $(\lambda R_\gamma-1)b\ne0$.
+
+\emph{The direction $e_0$.} For a word $w$ over $\{1,2\}$ let $S(w)$ be the number of letters $1$ minus the number of letters $2$. Rotations of the plane commute, so
+\begin{equation}\label{eq:planarword}
+f_w(z)=\lambda^{|w|}R_{S(w)\gamma}z+f_w(0),
+\end{equation}
+where $|w|$ is the length of $w$. Let $\mathcal R$ be the set of all non-empty words $w$ with $S(w)=0$ and $S(w')\ne0$ for all prefixes $w'$ of $w$ with $w'\ne\emptyset$ and $w'\ne w$. The words in $\mathcal R$ are pairwise incomparable, and exactly $4^jK_j$ of them have length $2j$, where $K_j$ is as in Section~\ref{ss:walk}. If $w\in\mathcal R$, then $f_w$ contains no rotation. So for every unit vector $e$ we have $\Pi_e\circ f_w=h_w\circ\Pi_e$ with $h_w(x)=\lambda^{|w|}x+\langle f_w(0),e\rangle$. Let $e=e_0$, $\nu=\Pi_{e_0}\mu$ and $n\ge2$. As in the proof of Lemma~\ref{lem:resonant}, $\mu\ge\sum2^{-|w|}f_w\mu$, where the sum is over all $w\in\mathcal R$ with $|w|\le2n$, and therefore
+\[
+\nu\ge\sum_{w\in\mathcal R,\ |w|\le2n}2^{-|w|}\,h_w\nu .
+\]
+The words of length $2$ in $\mathcal R$ are $12$ and $21$. We have $f_{12}(0)=\lambda R_\gamma b$ and $f_{21}(0)=b$, and $f_{12}(0)-f_{21}(0)=(\lambda R_\gamma-1)b$ is orthogonal to $e_0$. So $h_{12}=h_{21}$. We add the weights of these two maps and apply Lemma~\ref{lem:sub}. This gives $D_q^+(\nu)\le T_n/(q-1)$, where
+\[
+2^{-q}\lambda^{-2T_n}+\sum_{j=2}^n4^jK_j\,2^{-2jq}\lambda^{-2jT_n}=1 .
+\]
+Let $\tau=(q-1)s$, so $\lambda^{-\tau}=2^{q-1}$. For real $T$ let $z=\lambda^{\tau-T}$. Then $T=\tau-\log(1/z)/\log(1/\lambda)$ and $2^{-q}\lambda^{-T}=\frac z2$. So $2^{-q}\lambda^{-2T}=2^{q-2}z^2$ and $4^j2^{-2jq}\lambda^{-2jT}=z^{2j}$, and the left side of the last equation, with $T$ in place of $T_n$, is
+\[
+\Psi_n(z)=2^{q-2}z^2+\sum_{j=2}^nK_jz^{2j} .
+\]
+Since $K_1=\frac12$, \eqref{eq:F} shows that for $0\le z\le1$ this increases to $\Psi(z)=1-(1-z^2)^{1/2}+\frac14(2^q-2)z^2$ as $n\to\infty$. The function $\Psi$ is strictly increasing on $[0,1]$, and $\Psi(z_q)=1$ by \eqref{eq:zq}. If $z_q<z<1$, then $\Psi(z)>1$ and so $\Psi_n(z)>1$ for large $n$. As $\Psi_n$ is increasing and $z$ is an increasing function of $T$, this means $T_n<\tau-\log(1/z)/\log(1/\lambda)$. For $z\to z_q$ we get
+\[
+D_q^+(\Pi_{e_0}\mu)\le d_q:=s-\frac{\log(1/z_q)}{(q-1)\log(1/\lambda)} .
+\]
+For $q=2$, \eqref{eq:zq} says $(1-z^2)^{1/2}=\frac12z^2$, that is, $z^4+4z^2-4=0$. So $z_2^2=2\sqrt2-2$.
+
+\emph{Other directions.} Let $k\in\Z$, and let $w$ be a word with $S(w)=k$. By \eqref{eq:planarword}, $\langle f_w(z),e\rangle=\lambda^{|w|}\langle z,R_{-k\gamma}e\rangle+\langle f_w(0),e\rangle$. As $\mu\ge2^{-|w|}f_w\mu$, Lemma~\ref{lem:compare} gives $D_q^+(\Pi_e\mu)\le D_q^+(\Pi_{R_{-k\gamma}e}\mu)$. With $e=R_{k\gamma}e_0$ we get $D_q^+(\Pi_e\mu)\le d_q$. The set $\Lambda$ of the vectors $R_{k\gamma}e_0$, $k\in\Z$, is dense in the unit circle because $\gamma/\pi\notin\Q$.
+
+The last assertion is proved in the same way as Proposition~\ref{prop:many}(b). For $e_1\in\Lambda$ and $n\ge1$ there is $r(e_1,n)\in(0,\frac1n)$ with $I_q(\Pi_{e_1}\mu,r(e_1,n))\ge r(e_1,n)^{(q-1)(d_q+1/n)}$. Let $U_n$ be the union of the sets $\{e:|e|=1,\ |e-e_1|<r(e_1,n)/(2R)\}$ over all $e_1\in\Lambda$. By Baire's theorem $\bigcap_nU_n$ is a dense $G_\delta$ subset of the unit circle. Let $e$ belong to it, let $n\ge1$, and let $e_1\in\Lambda$ with $2R|e-e_1|<r=r(e_1,n)$. For $z,z'\in E\subset B_R$ we have $|\Pi_e(z)-\Pi_e(z')|\le|\Pi_{e_1}(z)-\Pi_{e_1}(z')|+r$. So $I_q(\Pi_e\mu,2r)\ge I_q(\Pi_{e_1}\mu,r)\ge r^{(q-1)(d_q+1/n)}$, and $n\to\infty$ gives $D_q^-(\Pi_e\mu)\le d_q$.\qed
+
+\begin{remark}
+For $q=2$ a weaker bound follows from the six words $w$ of length $4$ with $S(w)=0$. For $e=e_0$ the maps $h_w$ of the words $1212$, $1221$, $2112$ and $2121$ are equal. So Lemma~\ref{lem:sub} gives $D_+(\Pi_{e_0}\mu)\le T$ with $2^{-8}(4^2+1+1)\lambda^{-4T}=1$, that is, $D_+(\Pi_{e_0}\mu)\le\log(128/9)/(4\log(1/\lambda))$. This is less than $s$ because $128/9<2^4$.
+\end{remark}
+
+\section{Open questions}\label{s:open}
+
+\begin{enumerate}
+\item Is \eqref{eq:identity} true for all pairs of strongly separated systems without exact relations \eqref{eq:relation}? By \cite[Theorem~1.1]{SU} (unrefereed preprint), it is true under the Diophantine condition in Section~\ref{ss:scope}. So the question of \cite{NPS} remains open if non-resonance means that there are no exact relations.
+\item More generally, is \eqref{eq:identityq} true for all strongly separated systems without a doubled resonance, for instance for the ratios $\frac13,\frac14$ and $\frac13,\frac15$? By Proposition~\ref{prop:doubled} there are no coincidences between the maps in \eqref{eq:resonant} in this case.
+\item Let $\mu$ and $\mu'$ be normalized Hausdorff measures on two strongly separated sets with $s+s'\le1$, and suppose that there is a doubled resonance. By Theorem~\ref{thm:natural}, \eqref{eq:identityq} fails for all large $q$. Does \eqref{eq:identity} fail?
+\item For the pairs in Theorems~\ref{thm:some} and~\ref{thm:all}, what are the values of $D_\pm(\mu*\mu')$, and what is the Hausdorff dimension of the set of all $t$ for which \eqref{eq:identity} fails?
+\end{enumerate}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{BKPW}
+
+\bibitem[AHW]{AHW} A.~Algom, M.~Hochman, and M.~Wu, \emph{New results on embeddings of self-similar sets via renormalization}, Proc. Lond. Math. Soc. (3) \textbf{133} (2026), no.~1, Paper No. e70177, arXiv:2410.19648.
+
+\bibitem[BKPW]{BKPW} B.~B\'ar\'any, A.~K\"aenm\"aki, A.~Py\"or\"al\"a, and M.~Wu, \emph{Scaling limits of self-conformal measures}, unrefereed preprint, arXiv:2308.11399, 2023.
+
+\bibitem[BKT]{BKT} B.~B\'ar\'any, I.~Kolossv\'ary, and S.~Troscheit, \emph{On exponential separation of analytic self-conformal sets on the real line}, unrefereed preprint, arXiv:2509.07888, version~3, 2026.
+
+\bibitem[GSSY]{GSSY} D.~Galicer, S.~Saglietti, P.~Shmerkin, and A.~Yavicoli, \emph{$L^q$ dimensions and projections of random measures}, Nonlinearity \textbf{29} (2016), no.~9, 2609--2640, arXiv:1504.04893.
+
+\bibitem[HS]{HS} M.~Hochman and P.~Shmerkin, \emph{Local entropy averages and projections of fractal measures}, Ann. of Math. (2) \textbf{175} (2012), no.~3, 1001--1059, arXiv:0910.1956.
+
+\bibitem[Hu]{Hu} J.~E.~Hutchinson, \emph{Fractals and self-similarity}, Indiana Univ. Math. J. \textbf{30} (1981), no.~5, 713--747.
+
+\bibitem[Ma]{Ma} P.~Mattila, \emph{Geometry of sets and measures in Euclidean spaces}, Cambridge Studies in Advanced Mathematics, vol.~44, Cambridge University Press, Cambridge, 1995.
+
+\bibitem[NPS]{NPS} F.~Nazarov, Y.~Peres, and P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J. Math. \textbf{187} (2012), 93--116, arXiv:0905.3850.
+
+\bibitem[PS]{PS} Y.~Peres and P.~Shmerkin, \emph{Resonance between Cantor sets}, Ergodic Theory Dynam. Systems \textbf{29} (2009), no.~1, 201--221, arXiv:0705.2628.
+
+\bibitem[Sh15]{Sh15} P.~Shmerkin, \emph{Projections of self-similar and related fractals: a survey of recent developments}, Fractal Geometry and Stochastics V, Progr. Probab., vol.~70, Birkh\"auser/Springer, Cham, 2015, pp.~53--74, arXiv:1501.00875.
+
+\bibitem[Sh19]{Sh19} P.~Shmerkin, \emph{On Furstenberg's intersection conjecture, self-similar measures, and the $L^q$ norms of convolutions}, Ann. of Math. (2) \textbf{189} (2019), no.~2, 319--391, arXiv:1609.07802.
+
+\bibitem[SU]{SU} P.~Shmerkin and S.~Usuki, \emph{Markov-driven self-similar measures and non-homogeneous slicing}, unrefereed preprint, arXiv:2611.00962, 2026.
+
+\bibitem[Us]{Us} S.~Usuki, \emph{On the $L^q$ dimension of stationary measures for M\"obius iterated function systems}, unrefereed preprint, arXiv:2501.13729, 2025.
+
+\end{thebibliography}
+
+\end{document}

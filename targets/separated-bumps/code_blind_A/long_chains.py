@@ -2,13 +2,16 @@
 
 Part 1.  A dynamic programme over a class of 'main chain + excursion' weights.
     State h: a cube F with <w>_F = 1 and kappa(F) = phi_h = phi(b^h), b = 4 (so h = log_b of the remaining height).
-    One step: a fraction eps = x/phi_h of the w-mass of F goes to a chain Q^1 > Q^2 > ... on which <w> stays
-    comparable with <w>_F while <sigma> grows geometrically, up to log_b x further cubes; there kappa has dropped
-    to x, so this mass may continue only from the height h'(x) = max{h' < h : phi_{h'} <= x}.
+    One step: a fraction eps = x/phi_h of the w-mass of F goes to a chain Q^0 > Q^1 > Q^2 > ... on which <w> stays
+    comparable with <w>_F while <sigma> grows by the factor b each time, for log_b x steps. The hypothesis forces
+    kappa(Q^i) <= x/b^i, and Q^i carries the fraction b^-i of the mass of Q^0. So the mass of Q^i minus Q^{i+1}
+    can continue only from the height h'(x/b^i), where h'(y) = max{h' < h : phi_{h'} <= y}.
     The gain in the testing sum is (1+log_b x)^rho / phi_h^{rho-1} (times w(F)).
     V(h) = best value of the testing sum divided by w(F).
     The theorem says: V stays bounded when sum_h phi_h^{-(rho-1)} < infinity, for EVERY nondecreasing phi.
-    The estimate without the no-return lemma would only give sum_h (log phi_h)^rho phi_h^{-(rho-1)}.
+    The estimate without the no-return lemma would only give SL = sum_h (1+log phi_h)^rho phi_h^{-(rho-1)}.
+    (If one forgets the forced loss of mass and lets all of Q^0 continue from h'(x), the programme returns SL:
+    the loss of mass is exactly what saves the logarithm.)
 
 Part 2.  Explicit weights of this kind on squares (n = 2) with exact Luxemburg norms; sigma is the exact
     optimum of the linear problem (greedy algorithm for laminar constraints).
@@ -27,22 +30,31 @@ rng = np.random.default_rng(7)
 
 
 # ------------------------------------------------------------------ Part 1
-def dp(phi, rho, marks):
+def dp(phi, rho, marks, forced_loss=True, grid=40):
+    """x runs over phi_h * b^{-r}, r real; levels x/b^i, i = 0, 1, ..., down to 1."""
     H = len(phi)
+    Gall = phi ** (rho - 1)
     V = np.zeros(H)
     out = {}
     S = SL = 0.0
+    Imax = 30
+    wt = (1 - 1 / B) * B ** (-np.arange(Imax, dtype=float))
     for h in range(H):
         f = phi[h]
         gain0 = 1.0 / f ** (rho - 1)
+        # for rho != 2 the constraint reads a = sigma w^{rho-1} <= kappa^{-(rho-1)}: sigma grows by b while
+        # kappa^{rho-1} falls by b; we work with the variable g = phi^{rho-1}
         S += gain0
-        SL += gain0 * (1 + math.log(max(f, 1.0), B)) ** rho
+        G = f ** (rho - 1)
+        SL += gain0 * (1 + math.log(max(G, 1.0), B)) ** rho
         prev = V[h - 1] if h else 0.0
-        if f > 1:
-            x = np.geomspace(1.0, f, 80)
-            hp = np.searchsorted(phi[:h], x, side="right") - 1  # largest h' < h with phi_{h'} <= x
+        if G > 1:
+            x = np.geomspace(1.0, G, grid)
+            lev = x[:, None] * B ** (-np.arange(Imax, dtype=float))[None, :] if forced_loss else x[:, None]
+            hp = np.searchsorted(Gall[:h], lev, side="right") - 1 if h else np.full(lev.shape, -1)
             Vx = np.where(hp >= 0, V[np.maximum(hp, 0)], 0.0)
-            val = gain0 * (1 + np.log(x) / math.log(B)) ** rho + (1 - x / f) * prev + x / f * Vx
+            Vx = Vx @ wt if forced_loss else Vx[:, 0]
+            val = gain0 * (1 + np.log(x) / math.log(B)) ** rho + (1 - x / G) * prev + x / G * Vx
             V[h] = max(gain0 + prev, float(val.max()))
         else:
             V[h] = gain0 + prev
@@ -61,9 +73,8 @@ def lacunary(H, M, eta):
     return np.array(out[:H])
 
 
-def part1():
-    H = 100000
-    marks = [100, 1000, 10000, 100000]
+def part1(H=100000):
+    marks = [100, 1000, 10000, H]
     h = np.arange(H, dtype=float)
     tests = [
         ("conv", "h (log h)^{1.5}", (1 + h) * (1 + np.log1p(h)) ** 1.5),

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (target nodal-variance-lower, problems N096, N088, N225 Q2)
 
-Audited file: `constructor_A.md`, md5 ec43f563a9c4ebbf84c6d77e02f50cb8 (checked, equal to `MAIN_READY.txt`). Work: 21:47–22:45 PT, 21 December 2026. Read besides it: the sheets N096, N088, N225, the blocks N088, N096, N225 and leads L2–L4 of `catalog/recheck/sweep2_C2.md`, and third-party papers (in /tmp only). No `blind_*` file and no `constructor_A2.md` was opened; the statements were taken from `constructor_A.md`.
+Audited file: `constructor_A.md`, md5 ec43f563a9c4ebbf84c6d77e02f50cb8 (checked, equal to `MAIN_READY.txt`). Work: 21:47–22:31 PT, 21 December 2026. Read besides it: the sheets N096, N088, N225, the blocks N088, N096, N225 and leads L2–L4 of `catalog/recheck/sweep2_C2.md`, and third-party papers (in /tmp only). No `blind_*` file and no `constructor_A2.md` was opened; the statements were taken from `constructor_A.md`.
 
 ## 0. Verdicts
 
@@ -13,7 +13,7 @@ Audited file: `constructor_A.md`, md5 ec43f563a9c4ebbf84c6d77e02f50cb8 (checked,
 | Theorem 2, first part, all $n\ge2$, all $s>0$ | **VALID** | the proof gives $C=1$ (even $0.074$) |
 | Theorem 2, asymptotics for fixed $s$ | **VALID** | constant $\frac1{16\pi^2}$ confirmed analytically and numerically |
 | Corollary 3 (i), (ii) | **VALID** as conditional statements | one sentence on measurability and on $N\le n^2$ is missing (G3) |
-| Proposition 5.1 (sanity check, nodal length) | **VALID** | three quoted decimals are slightly off (G4) |
+| Proposition 5.1 (sanity check, nodal length) | **VALID** | three quoted decimals are slightly off (G4); the citation needs the erratum (G6) |
 | Numbers in 5.2 | reproduced independently within $1.6$ standard errors | evidence only |
 | Novelty statement (§6) | **needs FIXES G1, G2** | |
 | Worth on the sheets | **remark only (conditional)** for N096 and N088; **nothing** for N225 Q2 | no unconditional statement on $\operatorname{Var}N$ is obtained |
@@ -48,7 +48,11 @@ Audited file: `constructor_A.md`, md5 ec43f563a9c4ebbf84c6d77e02f50cb8 (checked,
 
 **G4 (cosmetic).** In 5.1 the values for $n=200,1000,4000$ are $0.0642$, $0.1042$, $0.1410$ (two independent quadratures), not $0.065,0.105,0.142$. In §6, "which makes the bound $n^2/\log n$ times larger" is true only for both steps together, compared with one shift: averaging gives a factor of order $n$, removing the order 2 another factor of order $n/\log n$.
 
-**G5 (scope, to be said where the result is quoted).** The hypothesis of Corollary 3 is a *sufficient* condition; it is open, and no unconditional bound for $\operatorname{Var}N(f_n)$ follows. The reduction is also close to a direct one: letting $s\to0$, or by the Cauchy–Schwarz inequality alone, $\operatorname{Var}N\ge\operatorname{Cov}(N,h)^2/\operatorname{Var}h$ with $h=\int H_4(f_n)d\sigma$ and $\operatorname{Var}h\sim576\,n^{-2}\log n$ (known), so "$|\operatorname{Cov}(N,h)|\ge n^{-\varepsilon}$" would do as well. What Theorem 2 adds is that this covariance may be replaced by the change of the mean under one *deterministic* shift, which has a geometric meaning. This should be mentioned for a fair picture.
+**G5 (scope, to be said where the result is quoted).** The hypothesis of Corollary 3 is a *sufficient* condition; it is open, and no unconditional bound for $\operatorname{Var}N(f_n)$ follows. The reduction is also close to a direct one: letting $s\to0$, or by the Cauchy–Schwarz inequality alone, $\operatorname{Var}N\ge\operatorname{Cov}(N,h)^2/\operatorname{Var}h$ with $h=\int H_4(f_n)d\sigma$ and $\operatorname{Var}h\sim576\,n^{-2}\log n$ (D. Marinucci, M. Rossi, I. Wigman, Ann. Inst. H. Poincaré Probab. Stat. 56 (2020), 374–390; checked in arXiv:1705.05747), so "$|\operatorname{Cov}(N,h)|\ge n^{-\varepsilon}$" would do as well. What Theorem 2 adds is that this covariance may be replaced by the change of the mean under one *deterministic* shift, which has a geometric meaning. This should be mentioned for a fair picture.
+
+**G6 (citation, version).** In 5.1 the variance of the nodal length is quoted from I. Wigman, Comm. Math. Phys. 298 (2010), 787–831. The published Theorem 1.1 has the constant $\frac{65}{32}$, which is wrong; the value $\frac1{32}$ is in the erratum, Comm. Math. Phys. 309 (2012), 293–294 (arXiv:0907.1648v3). Cite the erratum too. (The block N088 of `sweep2_C2.md` has the same incomplete reference.)
+
+*Other cited theorems, checked against the source:* Szegő 7.3.3 and 8.21.13; arXiv:2512.17076, Corollary 2.18 (hypotheses: compact group, irreducible real orthogonal representation, $E(\gamma)$ square integrable, invariance under the group and under $\gamma\mapsto t\gamma$: all satisfied); Courant's theorem (see G3).
 
 ## 3. Worth on the sheets
 

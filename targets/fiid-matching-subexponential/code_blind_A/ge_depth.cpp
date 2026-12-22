@@ -9,7 +9,7 @@ struct Result {
   int depth, sizeA, sizeD, def, nF;
 };
 
-static Result analyse(const Adj& g, const std::vector<char>& inF, bool check, int d, long& viol) {
+static Result analyse(const Adj& g, const std::vector<char>& inF, bool check, int d, long& viol, long& tight) {
   std::vector<int> vs, idx;
   Adj h = induced(g, inF, vs, idx);
   Blossom B(h);
@@ -71,7 +71,7 @@ static Result analyse(const Adj& g, const std::vector<char>& inF, bool check, in
     for (size_t c = 0; c < bd.size(); c++) {
       lhs += bd[c] - d;
       if (bd[c] < d) viol++;                       // Lemma 2(a)
-      if (csize[c] > 1 && bd[c] < d + 1) viol++;   // Lemma 2(b), fails only for the exceptional lattice
+      if (csize[c] > 1 && bd[c] < d + 1) tight++;  // Lemma 2(b), possible only for the exceptional lattice
     }
     if (lhs != rhs) viol++;
   }
@@ -92,14 +92,14 @@ int main(int argc, char** argv) {
     std::vector<int> dc = bfs(g, {c0});
     for (int n : {4, 7, 10, 13}) {
       int best = 0, bestclimb = 0;
-      long viol = 0;
+      long viol = 0, tight = 0;
       double meanA = 0;
       for (int t = 0; t < rounds; t++) {
         double p = std::vector<double>{0.0, 0.01, 0.03, 0.06, 0.1, 0.2, 0.3}[t % 7];
         std::vector<char> in(g.size(), 0);
         for (size_t v = 0; v < g.size(); v++)
           if (dc[v] <= n && std::uniform_real_distribution<>(0, 1)(rng) >= p) in[v] = 1;
-        Result r = analyse(g, in, true, d, viol);
+        Result r = analyse(g, in, true, d, viol, tight);
         best = std::max(best, r.depth);
         meanA += r.nF ? (double)r.sizeA / r.nF : 0;
       }
@@ -107,7 +107,7 @@ int main(int argc, char** argv) {
       std::vector<char> in(g.size(), 0);
       for (size_t v = 0; v < g.size(); v++)
         if (dc[v] <= n) in[v] = 1;
-      Result cur = analyse(g, in, true, d, viol);
+      Result cur = analyse(g, in, true, d, viol, tight);
       bestclimb = cur.depth;
       std::vector<int> ball;
       for (size_t v = 0; v < g.size(); v++)
@@ -120,7 +120,7 @@ int main(int argc, char** argv) {
           int v = ball[rng() % ball.size()];
           in2[v] ^= 1;
         }
-        Result r = analyse(g, in2, false, d, viol);
+        Result r = analyse(g, in2, false, d, viol, tight);
         long s1 = 1000L * r.depth + r.sizeA, s0 = 1000L * cur.depth + cur.sizeA;
         if (s1 >= s0) {
           cur = r;
@@ -128,8 +128,8 @@ int main(int argc, char** argv) {
           bestclimb = std::max(bestclimb, r.depth);
         }
       }
-      printf("  n=%2d  random F: max depth of A = %d, mean |A|/|F| = %.3f | hill-climbed: max depth %d, |A|=%d of |F|=%d, def %d | violations %ld\n",
-             n, best, meanA / rounds, bestclimb, cur.sizeA, cur.nF, cur.def, viol);
+      printf("  n=%2d  random F: max depth of A = %d, mean |A|/|F| = %.3f | hill-climbed: max depth %d, |A|=%d of |F|=%d, def %d | violations %ld, tight non-trivial K %ld\n",
+             n, best, meanA / rounds, bestclimb, cur.sizeA, cur.nF, cur.def, viol, tight);
       fflush(stdout);
     }
   }

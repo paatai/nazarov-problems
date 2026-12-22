@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): a lower bound for the variance of invariant functionals of random spherical harmonics
 
-Work started 21 December 2026, 21:47 PT; first version saved 21:54 PT. Written from `blind_statements_A.md` alone. Code: `code_blind_A/`.
+Work started 21 December 2026, 21:47 PT; first version saved 21:54 PT; final version 21 December 2026, 22:28 PT. Written from `blind_statements_A.md` alone. Code: `code_blind_A/`.
 
 ## 0. Verdict table
 
@@ -151,10 +151,10 @@ This is a strong test of the constant s⁸/(16π²) in Theorem 2: with a smaller
 
 ## 8. Numerical checks (no part of the proofs)
 
-- `check_denominator.py`: n²∫_0^1P_n⁴ − (3/(2π²))log n = 0.3398, 0.3936, 0.4024, 0.4036 for n = 10, 10², 10³, 10⁴, so it converges; n²I_n(s) − s⁸log n/(16π²) stays bounded for s = 0.5, 1, 1.5, 2 and 2 ≤ n ≤ 20000; the largest value of I_n(s)n²/(s⁸e^{s²}log n) found for 2 ≤ n ≤ 2000, 0.05 ≤ s ≤ 26 is 0.0206 (< 1/6); max|r_n(θ)|(2n+3) sin θ ≤ 0.34 for 0 ≤ n ≤ 5000 (< 1).
+- `check_denominator.py`: n²∫_0^1P_n⁴ − (3/(2π²))log n = 0.3398, 0.3936, 0.4024, 0.4036 for n = 10, 10², 10³, 10⁴, so it converges; n²I_n(s) − s⁸log n/(16π²) stays bounded for s = 0.5, 1, 1.5, 2 and 2 ≤ n ≤ 20000; the largest value of I_n(s)n²/(s⁸e^{s²}log n) found for 48 values of n between 2 and 2000 and 140 values of s between 0.05 and 26 is 0.0206 (< 1/6); max_θ|r_n(θ)|(2n+3) sin θ ≤ 0.34 (< 1) for ten values of n between 0 and 5000.
 - `check_theorem1_low_degree.py` (deterministic quadrature): for n = 1 the identity 𝔼(Φ−1−Ψ)² = I(w) holds to 12 digits; for n = 2, F = (tr A³)²/(tr A²)³ and twelve shifts w, zonal and non-zonal, with |w| ≤ 3, D_F(w) computed from the definition and from (2.1) agree to 7 digits or better, 𝔼(Φ−1−Ψ)²/I(w) = 1 up to 3·10^{−6}, and D_F(w)²/(I(w)Var F) ≤ 0.001.
 - `check_nodal_length.py`: D_L(s) from the Kac–Rice formula for 2 ≤ n ≤ 10⁴ and 0.3 ≤ s ≤ 3: D_L(s)²/I_n(s) is always below (1/32)log n; its slope in log n increases to 0.0274 between n = 3000 and n = 10⁴ for s ≤ 1 (limit 1/32 = 0.03125, logarithmically slow).
-MC_PLACEHOLDER
+- `mc_nodal_count.py` (Monte Carlo, only an illustration): for n = 5, 10, 20, 40 (20000, 5000, 5000, 2500 samples) the estimates are Var N(f_n) ≈ 2.64, 11.7, 48.9, 190 and D_n(1) ≈ −0.0022(4), −0.0068(8), −0.0107(10), −0.0123(14), with the standard error of the last digits in brackets. The lower bound D_n(1)²/I_n(1) of Theorem 1 is then 0.2 %, 1.4 %, 2.7 %, 3.2 % of Var N(f_n). The estimate from (2.1) agrees with the direct one within the errors, for instance −0.26(6) and −0.24(6) for n = 10, s = 3. So D_n(1) seems to be small and negative. These data do not decide whether |D_n(s)| grows like log n, and they do not support or refute the hypotheses of Corollary 3 for large n.
 
 ## 9. Literature
 

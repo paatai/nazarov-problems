@@ -15,12 +15,13 @@ and differ at every t ∈ [0, t_*). The linear equation (Ae)′ = −(I − P(t)
 | `SKETCH.md` | 90c7daca633b9647962976ccc1e6ffb2 | the idea with which the work began |
 | `constructor_A.md` | 769964ca6d30b30b8730394df3e73fcc (audited, 20:21 PT); eb9b88556762b5a5fbccf246f43424e3 (now) | Theorems 1–3, Corollary 4. Since the audit only the last section, "Errata after the audit", was added |
 | `constructor_A2.md` | cbceb124242ed976702f5b1aacc2eca1 (audited; unchanged) | Theorems 5, 6, 7, 9, 10, Corollary 11, Remark 8, Proposition P |
-| `constructor_A3.md` | 3038cb15d3ec7f91775184ee426fd5d4 (state of 21:47 PT; its author may still add to it) | corrections to both files, and additions that are **not audited** (Part VII and later; not used on the sheet) |
+| `constructor_A3.md` | b1bd4d5a531e4cca6967be158b67ba78 (state of 22:14 PT) | corrections to both files, and additions that are **not audited** and not used on the sheet: Part VII (the explicit 2×2 system in every class C{M} that is not quasi-analytic) and Part VIII (the same with one scalar equation) |
 | `blind_statements_A.md` | 2e3d93bf4f6d026b0914745d504aafa2 | statements given to the blind reconstruction (Theorems 1–3) |
 | `blind_reconstruction_A.md` | 3ae285758ca29ffdb7787aa60200c34f | |
 | `audit_hostile_A.md` | 0fb6c017eef2c59bd6ba7133d90ad3d1 | |
 | `explicit_example.md` | 72b6453554ce458c13176aa16131ac15 (given to the second reader); c6a25791830564c16ebf4a8b781e8f84 (now; only the line "By hand" in Section 5 differs) | Theorem E: the explicit example of the sheet (Theorem 4 there), found while recording |
-| `audit_explicit_example.md` | in progress | second reading of `explicit_example.md` by a reader who sees only this file |
+| `audit_explicit_example.md` | 824f6c6ae1d3d4c57aa9d0570757800d | second check of `explicit_example.md`, by a reader who saw only this file |
+| `blind_statements_A2.md` | 32ca66b6ab0f7526095ad9813f0482a6 | statements for a blind reconstruction of (a), (b), (c) of the sheet (22:13 PT) |
 
 `code_A/`, `code_blind_A/`, `code_audit_A/`, `code_record/`, `code_audit_E/` are numerical evidence and are not used in any proof.
 
@@ -30,13 +31,15 @@ and differ at every t ∈ [0, t_*). The linear equation (Ae)′ = −(I − P(t)
 - **Blind reconstruction A** (level 1, from the statements only; finished 20:04 PT). Theorems 1, 2, 3 VALID with own complete proofs; no correction. The construction is different: tensor powers of a rotating solution of a 2×2 system instead of nilpotent blocks with Gaussian states. A second proof of Theorems 1 and 2 (not of Theorem 3) with 2×2 blocks follows the operator of Pliś (1961).
   It also contains, unasked, the answer to Problem 3.4 of Lions and Malgrange (its Section 10), found independently of `constructor_A.md`.
 - **Third reading** (21:45–22:10 PT) by the recorder, who is the author of the hostile audit and had not seen the blind reconstruction before: its Sections 1–10 were checked line by line (all constants in Lemmas 1–3, the windows, the equation, smoothness at t_*, the size of P, the nonlinear step, the Gevrey bounds for P and 𝒢); no gap. Remark 8.3 (one example for all s > 1) was read, not recomputed, and is not used.
+- **Second check of the explicit example** (finished 22:27 PT) by a reader who saw only `explicit_example.md`: Theorem E, its Gevrey bound, the application to Problem 3.4 (Section 3) and the passage to the question of the source (Section 4) VALID, no fix required. The remark on Gevrey order 2 at the end of Section 4 is true, and the report supplies a proof (item 13).
+  Own numerical test in `code_audit_E/` (equation with u differentiated numerically: relative residual at most 8·10^{−79}; operator equation of Section 4 tested against trigonometric polynomials). The report also proves a stronger statement, which the recorder has checked: u(t,x) ≠ 0 for all x and 0 ≤ t < t_*, so c = (u_t − (b∂ₓ)²u)/u on the whole circle.
 
 ## What was checked twice and what once
 | Statement (numbers of the sheet) | Checks |
 |---|---|
 | Theorems 1 and 2, every s > 1 | two independent proofs (a third one for the C^∞ version) |
 | Corollary 3 (Problem 3.4 of Lions and Malgrange) | two independent derivations |
-| Theorem 4 (explicit scalar parabolic equation) and the passage from it to the question; Gevrey order 2 | **one check so far**: by hand, by the recorder who found it, and by machine (`code_record/check_sheet_proof.py`: the equation holds with a relative residual below 1.1·10^{−30}); a second reading is in progress. The 2×2 version for every s > 1 (A2, Theorem 10) passed the hostile audit. A scalar form with the reflection x ↦ π − x in place of the map f ↦ f^♯ was written at about the same time by the author of `constructor_A.md` (`code_A/check_scalar_equation.py`) |
+| Theorem 4 (explicit scalar parabolic equation) and the passage from it to the question; Gevrey order 2 | two checks of the same proof: by the recorder who found it (by hand, symbolically, and numerically in `code_record/`), and by the second reader (`audit_explicit_example.md`). Related: the 2×2 version for every s > 1 (A2, Theorem 10) passed the hostile audit; the author of `constructor_A.md` wrote a scalar form with the reflection x ↦ π − x at about the same time (A3, Part VIII) |
 | (a) every class C{M} that is not quasi-analytic, M_l/l! log-convex (A2, Theorems 5 and 9) | **one check** (hostile audit) |
 | (b) which operators A (A2, Theorems 6 and 7) | **one check** (hostile audit) |
 | (c) A ≥ 0 and D𝒢 self-adjoint: uniqueness | injective A: verified earlier (target `backward-uniqueness`); A ≥ 0 with a kernel: **one check** (A2, Part III) |
@@ -60,4 +63,4 @@ on the sheets N181, N182, N183, in `catalog/openness/F_operators_pde.md` and in 
 (4) Indefinite A with self-adjoint D𝒢.
 
 ## Recorded
-Sheet N181 (disproved), 21 December 2026, 22:08 PT. The older results on this sheet, items (A)–(E) and linear 𝒢, belong to the target `smooth-backward-uniqueness` and are unchanged.
+Sheet N181 (disproved), 21 December 2026, 22:08 PT; the second check of Theorem 4 was entered at 22:29 PT. The older results on this sheet, items (A)–(E) and linear 𝒢, belong to the target `smooth-backward-uniqueness` and are unchanged.

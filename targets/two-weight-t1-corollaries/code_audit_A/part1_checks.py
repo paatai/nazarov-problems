@@ -41,7 +41,7 @@ def cascade(n, m, kind):
 def tree_quantities(n, s):
     m = len(s)-1; mm = [s[0].copy()]
     for j in range(1, m+1): mm.append(s[j]+4.0**-n*np.repeat(mm[-1], 2**n))
-    rho = [a/b for a, b in zip(s, mm)]; reg = [r >= 4.0**-n for r in rho]; nu = [a*r for a, r in zip(s, rho)]
+    rho = [a/np.where(b > 0, b, 1) for a, b in zip(s, mm)]; reg = [r >= 4.0**-n for r in rho]; nu = [a*r for a, r in zip(s, rho)]
     return mm, rho, reg, nu
 
 def check2():
@@ -57,7 +57,7 @@ def check2():
                 ch = np.where(reg[j+1], 0, H[j+1]).reshape(-1, 2**n).sum(1)
                 H[j] = np.where(reg[j], 0, nu[j])+ch        # S = nonregular: all of its class below;  S regular: the class C_S
                 A = np.where(reg[j], 0, nu[j])+A.reshape(-1, 2**n).sum(1)
-            worst = max(worst, max((H[j]/s[j]).max() for j in range(m+1))); allnr.append(A[0]/s[0][0])
+            worst = max(worst, max(np.where(s[j] > 0, H[j]/np.where(s[j] > 0, s[j], 1), 0).max() for j in range(m+1))); allnr.append(A[0]/s[0][0])
         print('2. n=%d  max over S, R of sum_{C_R, P in S} nu(P)/sigma(S) = %.4f (must be <= 3);  all non-regular cubes: up to %.3f' % (n, worst, max(allnr)))
 
 def check3():
