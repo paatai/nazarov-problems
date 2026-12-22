@@ -86,3 +86,32 @@ a phase with |v| = |g|, |w| = 2|g|, that is at most 4(1 + 2^s B) G^s by (3); an 
 
 *Check.* `code_blind_C/walk_exact.py` computes the expectation exactly for all reachable states and starting points: for pi = 2^{-nu} small it is independent of N (e.g. s = 1.5, nu = 5: 7.126e4, 7.610e4, 7.656e4 for N = 10, 20, 40;
 s = 1.9, nu = 50 and s = 1.95, nu = 100: constant for N = 120, 240, 480); for pi too large it grows with N (s = 1.95, nu = 3), and for s > 2 it grows for every pi tried.
+
+## 4. The operator T_0 (complete proof)
+
+**States.** Let Q_0 = [0,1)^d, D_n(R) the dyadic cubes of side 2^{-n} in R. Choose integers 0 = n_0 < m_1 < n_1 < m_2 < ... < m_K < n_K (gaps chosen later) with d(n_k - n_{k-1}) >= nu+1. Q_0 carries the start of the walk.
+If R in D_{n_{k-1}}(Q_0) carries a state inside a run (W != w), all cubes of D_{n_k}(R) get the state after the next step of the run and c_k(R) = this step, |c_k(R)| <= 1.
+If the state is a branching, exactly the fraction pi of the cubes of D_{n_k}(R) gets the "away" (or "exit") state, the others the "toward" state, and c_k(R) = 0. If R is stopped, so are its subcubes, and c_k(R) = 0.
+K is large enough that all cubes of D_{n_K} are stopped. For a uniformly distributed point of a cube R in D_{n_k}, the states of the cubes containing it are distributed like the walk started at the state of R.
+For R in D_{n_k}(Q_0) let (g,A) be the pair started on R at step k+1 with g = 1, A = 0, b_R^0 its final g and A_R its final A; b_R^0 is constant on the cubes of D_{n_K}, its mean over R' in D_{n_j}(R), j >= k, is the value g_j(R') of g after step j,
+and by Lemma 1 avg_R(|b_R^0|^s + |A_R|^s) <= C(s).
+
+**Kernel.** phi in C_c^infty(B(0,1)), phi >= 0 even, int phi = 1, phi_m = 2^{md} phi(2^m .). For R in D_{n_{k-1}}(Q_0) let chi_R in C_c^infty(int R), 0 <= chi_R <= 1, chi_R = 1 at distance >= 2^{1-m_k} from R^c, |grad chi_R| <= C 2^{m_k}.
+ K_0(x,y) = sum_{k=1}^K sum_R c_k(R) chi_R(x) phi_{m_k}(x-y) chi_R(y),  T_0 the operator with kernel K_0.
+K_0 is real and symmetric, K_0 in C_c^infty(int Q_0 x int Q_0). For fixed k only the cube R containing x and y contributes; the k-th term is <= C 2^{m_k d}, its gradient <= C 2^{m_k (d+1)}, and it vanishes for |x-y| > 2^{-m_k}.
+Since the m_k are different integers, sum over k with 2^{-m_k} >= |x-y| gives |K_0| <= C|x-y|^{-d}, |grad K_0| <= C|x-y|^{-d-1} with C = C(d), independent of N and of the gaps.
+
+**Test functions.** For a dyadic Q in Q_0 of side 2^{-n}, 0 <= n <= n_K, let k be minimal with n_k >= n and b_Q^0 = sum of b_R^0 over R in D_{n_k}(Q). Then avg_Q b_Q^0 = 1 and int_Q |b_Q^0|^s <= C(s)|Q|.
+On Q, T_0 b_Q^0 has the following parts.
+ (i) Steps j < k: |K_0^{(j)}| <= C 2^{m_j d} and int_Q |b_Q^0| <= C|Q|, m_j < n_{k-1} < n; together <= C 2^{(m_{k-1}-n_{k-1})d} <= 1.
+ (ii) Step k: averages of |b_Q^0| over the cubes of D_{n_k}(Q) are <= C(s), so averages over balls of radius 2^{-m_k} are <= 2C(s), and this part is O(1).
+ (iii) Steps j > k: a cube R in D_{n_{j-1}} lies in one R'' in D_{n_k}(Q). If it is in a run at step j, g is constant on R at step j, so b_Q^0 has mean g_{j-1}(R) on every cube of D_{n_j}(R). Hence on {x in R: dist(x,R^c) >= 3*2^{-m_j}}
+ the part is c_j(R) g_{j-1}(R) + O(2^{-(n_j-m_j)} M), and on the remaining collar, of relative size <= C 2^{-(m_j-n_{j-1})}, it is O(M), where M is the largest mean of |b_Q^0| over cubes of D_{n_j}, for all Q and j.
+ M depends only on the walk (on N), not on the gaps.
+The main parts add up to sum_j c_j(R) g_{j-1}(R) = A_{R''} on R'' (A grows by g dW in runs only). With gaps large enough (depending on N), T_0 b_Q^0 = A_Q + O(1) + E_Q on Q with A_Q := A_{R''} on R'' and ||E_Q||_{L^s(Q)}^s <= |Q|.
+So **||T_0 b_Q^0||_{L^s(Q)}^s <= C(s,d)|Q|**, C independent of N. For smaller cubes, n > n_K, |T_0 1_Q| <= C 2^{(m_K-n_K)d} <= 1.
+
+**Norm.** The first run has L = 2^N steps c_k(Q_0) = 1 (k = 1,...,L); step L+1 is the first branching. Let h = sum of +-1_R over R in D_{n_{L+1}}(Q_0), where in every cube of D_{n_L} both the "toward" and the "exit" subcubes are divided into halves with +1 and -1.
+Then int h = 0 on every cube of D_{n_L}, so the steps j <= L give O(L 2^{-(n_L-m_L)}); step L+1 has no kernel; for j >= L+2, h is constant on the cubes R of D_{n_{j-1}}, and step j gives c_j(R) h up to an error O(1) on a collar of relative size C 2^{-(m_j-n_{j-1})}.
+So T_0 h = h (W_end - L) + small, and ||T_0 h||_2 >= (L-1) P(W_end <= 1)^{1/2} - 1. After "toward" (probability 1-pi) and no later exit (probability >= 1 - 4pi^2, Lemma 1(2)), W_end = delta_end in [0,1].
+Hence **||T_0||_{2->2} >= L/2 - 2** (for pi <= 1/8), with ||h||_2 = 1.

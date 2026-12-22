@@ -4808,7 +4808,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is false; framework partly anticipated by Lust-Piquard (J. Funct. Anal. 1997); paper final. Second pass (also passed hostile audit and blind reconstruction): the conjecture is true for every Bessel system {ψ_j} whose closed span in X* is isomorphic to a 2-uniformly PL-convex space (complex scalars), or to a subspace of L¹ or a 2-uniformly convex space (real scalars). For such systems the dual condition, largeness and β = inf_j ‖ψ_j‖_{X*} > 0 are equivalent, and there are solutions of norm at most Cβ⁻². So the conjecture is true for all Bessel systems if X is C(T), a quotient of C(T) or L^p with 2 ≤ p ≤ ∞, and for complex scalars if X is any C*-algebra or X* is isomorphic to a complex Banach lattice of cotype 2; X need not be a dual space. The proof joins Bang''s argument to the passage of Nazarov from L^∞ to C(T). By the answer to N139 the conjecture is also true for X = U(𝕋) and all Bessel systems, and for all spaces that approximate the bounded functions in L² at a power cost. For every Banach space the dual condition implies largeness outside a set of indices of arbitrarily small mass; for homogeneous Banach spaces on the circle only the finite-dimensional core is left. New as far as we can tell in this generality, with credits to Nazarov, Ball, Lust-Piquard, Davis–Garling–Tomczak-Jaegermann and Bourgain–Davis. Open: the finite-dimensional core, N142, hence the question itself; a natural open case is that the closed span of the ψ_j in X* has cotype 2 but is not of the kind above'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every Banach space the conjecture is true up to a power of the logarithm. If the dual condition holds with constant c and γ > 2 + 4 log₂(1/c), then |(F,ψ_j)| ≥ a_j for all j is solvable in X, with a bound for the norm that depends only on c and γ, for all 0 < a_j ≤ 1 with Σ a_j² (ln(e/a_j))^γ ≤ 1; the same holds with arbitrary shifts z_j + (F,ψ_j). In dimension m this gives L(K) ≤ C (ln(em))^(γ/2) for all symmetric convex bodies K in the Euclidean unit ball with d(K) ≥ c (before: √m/d(K), from Ball''s plank theorem). For all square-summable (a_j) with Σ a_j² ≤ 1 there is a solution outside a set of indices of mass s with norm at most 9c⁻³ s^(−1/2). Proof: the sum Σ (Kα_j − |z_j + (F,ψ_j)|)₊² decreases if one adds plus or minus an element which the dual condition provides for the indices at which F fails; from stage to stage the levels go down by a constant factor and the mass of the failing indices from V to V^q, q < 2. New as far as we can tell in this generality; for X = U(𝕋) this class of sequences, with every γ > 2, is due to Nazarov (1997), and for Σ a_j < ∞ and every Banach space the problem is solved by Ball''s plank theorem (1991). Without any loss the conjecture is true for every Bessel system {ψ_j} whose closed span in X* is isomorphic to a 2-uniformly PL-convex space (complex scalars), or to a subspace of L¹ or a 2-uniformly convex space (real scalars). For such systems the dual condition, largeness and β = inf_j ‖ψ_j‖_{X*} > 0 are equivalent, and there are solutions of norm at most Cβ⁻². So the conjecture is true for all Bessel systems if X is C(T), a quotient of C(T) or L^p with 2 ≤ p ≤ ∞, and for complex scalars if X is any C*-algebra or X* is isomorphic to a complex Banach lattice of cotype 2; by the answer to N139 also for X = U(𝕋), and for all spaces that approximate the bounded functions in L² at a power cost. In general it is equivalent to a finite-dimensional core plus N142; the core holds for unconditional bodies, ellipsoids and L^p-images; for homogeneous Banach spaces on the circle only the core is left; the normed-space reading is false. Framework partly anticipated by Lust-Piquard (J. Funct. Anal. 1997). Open: all square-summable sequences for general spaces, that is, the core and N142.'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — restates the dual condition as ℓ² ⊂ E₀(X) and asks the per-space finite question; does not settle the conjecture
@@ -4826,18 +4826,21 @@ problems:
   - label: G. Pisier, Bull. Amer. Math. Soc. 49 (2012) — the little Grothendieck theorem, which is used here for subspaces of L¹
     url: https://doi.org/10.1090/S0273-0979-2011-01348-9
     locator: Thm 5.2
+  - label: K. Ball, Invent. Math. 104 (1991) — the plank theorem for symmetric bodies; it solves the coefficient problem in every Banach space for summable sequences
+    url: https://doi.org/10.1007/BF01245089
+    locator: Thm 1, Thm 2
   papers:
   - large-spaces
   - coefficient-problem-u
-  target: large-spaces-2
+  target: large-spaces-3
   progress: partial
   result: partial
-  short_title: Nazarov's duality conjecture for large spaces holds if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general
+  short_title: Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
   keywords:
   - large subspaces
-  - uniformly bounded systems
   - Bessel systems
   - duality
+  - logarithmic loss
   - finite-dimensional convex bodies
   - Banach spaces
   - complex convexity
@@ -4858,7 +4861,7 @@ problems:
   year: 1997
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); for systems of characters in homogeneous spaces on the circle the answer is yes by a known convolution argument (de Leeuw, Katznelson and Kahane; Lust-Piquard); paper final. Second pass (also passed hostile audit and blind reconstruction): yes if the closed span of the ψ_j in X* is isomorphic to a 2-uniformly PL-convex space (complex scalars), or to a subspace of L¹ or a 2-uniformly convex space (real scalars), because then inf_j ‖ψ_j‖_{X*} > 0 alone implies largeness (see N141); so yes for all Bessel systems if X is C(T) or a quotient of C(T), and for complex scalars if X is any C*-algebra. For homogeneous Banach spaces on the circle finite largeness implies largeness if it is stable under small perturbations of the system. In particular, if one constant serves for all finite Bessel systems with ∫|ψ_j| ≥ β′, the space is large for all infinite ones with ∫|ψ_j| ≥ β > β′; the same holds for the classes given by the dual condition of N141. New as far as we can tell. For C(𝕋), U(𝕋) and the disc algebra the answer is yes for all Bessel systems in L²(𝕋) (Nazarov; N139; N140). Open: general spaces'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every Banach space the answer is yes up to a power of the logarithm. If all finite subsystems are solvable with norm at most C₀ and γ > 2 + 4 log₂ C₀, then |(F,ψ_j)| ≥ a_j for all j is solvable in X for all 0 < a_j ≤ 1 with Σ a_j² (ln(e/a_j))^γ < ∞, in particular for all sequences in ℓ^p, p < 2 (a case of the theorem on N141; no compactness is used). Without any loss the answer is yes for lattice norms, L²-closed unit balls, ℓ²-sums of finite blocks, and whenever all interval sections of the closed coefficient body are uniformly large (e.g. uniformly bounded coordinate projections); if the closed span of the ψ_j in X* is isomorphic to a 2-uniformly PL-convex space (complex scalars), or to a subspace of L¹ or a 2-uniformly convex space (real scalars), because then inf_j ‖ψ_j‖_{X*} > 0 alone implies largeness (see N141), so for all Bessel systems if X is C(T) or a quotient of C(T), and for complex scalars if X is any C*-algebra; and for complex scalars if the finite largeness comes from uniformly bounded operators from duals of 2-uniformly PL-convex spaces. For homogeneous Banach spaces on the circle finite largeness implies largeness if it is stable under small perturbations of the system; for systems of characters the answer is yes by a known convolution argument (de Leeuw, Katznelson and Kahane; Lust-Piquard). For C(𝕋), U(𝕋) and the disc algebra it is yes for all Bessel systems in L²(𝕋) (Nazarov; N139; N140). Completeness and Bessel''s inequality cannot be omitted: there are functionals on ℝ ⊕ c₀ without that inequality for which all finite subsystems are solvable with norm at most 2 and the whole system is not. New as far as we can tell. Open: general spaces and square-summable sequences outside the logarithmic class'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: F. Lust-Piquard, J. Funct. Anal. 149 (1997) — the passage from bounded to continuous functions by convolution, for systems of characters
@@ -4867,17 +4870,21 @@ problems:
   - label: W. J. Davis, D. J. H. Garling, N. Tomczak-Jaegermann, J. Funct. Anal. 55 (1984) — complex convexity of L¹, of the duals of C*-algebras and of complex Banach lattices of cotype 2, which is used here
     url: https://doi.org/10.1016/0022-1236(84)90021-1
     locator: Cor. 4.2, Thm 4.3
+  - label: K. Ball, Invent. Math. 104 (1991) — the plank theorem for symmetric bodies; it solves the coefficient problem in every Banach space for summable sequences
+    url: https://doi.org/10.1007/BF01245089
+    locator: Thm 1, Thm 2
   papers:
   - large-spaces
   - coefficient-problem-u
-  target: large-spaces-2
+  target: large-spaces-3
   progress: partial
   result: partial
-  short_title: Largeness is determined by finite subsystems if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general
+  short_title: Finite subsystems decide Nazarov's coefficient problem in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
   keywords:
   - large subspaces
   - finite subsystems
   - uniform norm bounds
+  - logarithmic loss
   - coefficient body
   - coordinate projections
   - Banach spaces

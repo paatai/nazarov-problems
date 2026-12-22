@@ -41,7 +41,10 @@ void add(int j, int par, int side) {
     if (j >= 1) { add(j - 1, id, 1); add(j - 1, id, -1); }
 }
 C phi(C z) { return (1 / sqrtq(2 * M_PIq)) * ex((R)-0.5Q * (z * z)); }
+// Phi(-w) for Re w >= 3 by the continued fraction; no cancellation for large |Im w|
+C tail(C w) { int m = (int)(ceil(800.0 / (double)(w.x * w.x))) + 12; C t = w; for (int k = m; k >= 1; k--) t = w + (R)k * (mk(1, 0) / t); return phi(w) / t; }
 C bracket(const Edge &e, C z) {
+    if (z.x > e.lo + 3 && z.x < e.el - 3) return mk(1, 0) - tail(z - mk(e.lo, 0)) - tail(mk(e.el, 0) - z);
     int k0 = (int)floorq((z.x - e.lo) / e.h + 0.5Q); if (k0 < 0) k0 = 0; if (k0 > e.K) k0 = e.K;
     C eta = z - mk(e.lo + e.h * k0, 0), r[NG]; for (int i = 0; i < NG; i++) r[i] = ex((e.h * tn[i]) * eta);
     C q = ex(e.h * eta), s = mk(0, 0); int m0 = std::max(-MW, -k0), m1 = std::min(MW, e.K - k0);
@@ -81,7 +84,7 @@ R sgn = 1;                                                  // +1 ascending, -1 
 C field(C z) { C v = cj(logder(z)) - z; return sgn * v; }
 const int KM = 11;
 // one step of the extrapolated midpoint rule (Gragg-Bulirsch-Stoer); returns the error estimate
-R TOL = 1e-28Q;
+R TOL = 2e-30Q;
 R gbs(C z, C f0, R H, C &out, int &kc) {
     static C A[KM][KM]; R err = 1e30Q;
     for (int k = 0; k < KM; k++) {
@@ -149,7 +152,7 @@ int main(int argc, char **argv) {
         }
         printf("iteration %2d: Y-ytilde = %.3e %.3e %.3e\n", it, (double)(Y[0] - yt[0]), (double)(Y[1] - yt[1]), (double)(Y[2] - yt[2]));
         R mx = 0; static R pl[3], pd[3]; for (int v = 0; v < 3; v++) { R d = Y[v] - yt[v], sl = 4.2Q; if (it > 0) { R q = (d - pd[v]) / (lam[fk[v]] - pl[v]); if (fabsq(q) > 1 && fabsq(q) < 20) sl = q; } mx = fmaxq(mx, fabsq(d)); pl[v] = lam[fk[v]]; pd[v] = d; if (fabsq(d) > 1e-31Q) lam[fk[v]] -= d / sl; }
-        fflush(stdout); if (mx < 1e-25Q) break;
+        fflush(stdout); if (mx < 1e-27Q) break;
     }
     for (int v = 0; v < 3; v++) { printf("lambda_%d", v); pq(" = ", lam[fk[v]]); printf("\n"); }
     // descend from every saddle along both descending separatrices

@@ -10,7 +10,10 @@ k=np.fft.fftfreq(M,1/M); kx,ky=np.meshgrid(k,k,indexing='ij'); r=np.hypot(kx,ky)
 def bump(t):
     out=np.zeros_like(t); m=np.abs(t)<1; out[m]=np.exp(-1/(1-t[m]**2)); return out
 if lo>0: chi=bump((r-(1+lo)/2)/((1-lo)/2))           # band [lo,1]
-else: chi=bump(r)                                      # chi(0) != 0: Severo's case, for comparison
+elif lo==0: chi=bump(r)                                # chi(0) != 0: Severo's case, for comparison
+else:                                                  # lo<0: 90% of the variance on the thin ring 0.98<=|xi|<=1, 10% on the band [0.6,1]
+    b1=bump((r-0.8)/0.2); b2=((r>=0.98)&(r<=1.0)).astype(float)
+    chi=np.sqrt(0.1*b1**2/(b1**2).sum()+0.9*b2/b2.sum())
 amp=chi/np.sqrt((chi**2).sum())
 h=2*np.pi/M
 # covariances with U = (f, f_x/T, f_y/T)(0); convention f(x) = Re or Im of sum_k z_k amp_k exp(-i k.x)

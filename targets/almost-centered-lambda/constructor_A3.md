@@ -118,3 +118,45 @@ The left side is larger than $1$. So $\eta\ge c_p>0$. ∎
 
 *Theorem 1.* If $p\ge4$, then $\|M_\lambda f\|_p^p=\|f+g\|_p^p\ge\|f\|_p^p+\|g\|_p^p\ge(1+c_p\lambda^{2p})\|f\|_p^p$. If $1<p<4$ and $0\le f\in L^p$, put $h=f^{p/4}\in L^4$. By Jensen's inequality $M_\lambda h\le(M_\lambda f)^{p/4}$, so $\int(M_\lambda f)^p\ge\int(M_\lambda h)^4\ge(1+c\lambda^8)\int h^4=(1+c\lambda^8)\int f^p$. ∎
 
+## 7. Sanity checks
+
+1. *Where $\lambda>0$ is used.* Only in the first term of $J_2$. For $\lambda=0$ Proposition A must fail: for balls, $n\ge3$, $p>\frac n{n-2}$ there are $f\ne0$ with $M_0f=f$, so $g=0$ and $\mathfrak D_p(f)>0$. Proposition B is true for $\lambda=0$ and does not contradict this, because $\mathfrak D_p(f)$ is not small there.
+2. *Indicator of a cube, $K$ a cube.* For $f=\mathbf 1_{[0,1]^n}$ the relevant scale is $\sqrt\tau\approx\frac1n$; then a point of the cube has a bounded number of coordinates near the boundary, $|b|\approx1$ with positive probability, and $\mathfrak D_p(f)\approx_p\|f\|_p^p$. The gain $g$ lives in a layer of relative volume $\approx1$ outside the cube, where $f=0$ and $M_\lambda f\le\frac{1+\lambda}2$. So $\|g\|_p\approx\frac{1+\lambda}2p^{-1/p}\|f\|_p$: consistent with Theorem 2, and it shows that the constant in Theorem 1 must decay exponentially in $p$.
+3. *Slowly varying functions.* For $f=|x|^{-a}$ on $1<|x|<R$, $ap$ close to $n$, $p\gg n$, the quantity $\mathfrak D_p(f)$ is much smaller than $\|f\|_p^p$; the gain is of the order $\frac1{p}$ and comes from Step B.
+4. *Numerics* (`code_A/drift_vs_diffusion.py`): $f=\mathbf 1_{[0,1]^n}$, $K=[-\sqrt3,\sqrt3]^n$. The quotient of $\int(J_1+J_2)\frac{d\tau}\tau$ and $\lambda\epsilon\,\mathfrak D_p(f)$, computed by Monte Carlo sampling in $x$, was between $0.95$ and $1.03$ for $p=4$, $\lambda=1$, $\epsilon=0.05$ and $0.15$, $n=1,5,30,200$: no loss with the dimension, as (4.4) and the estimates of $J_1,J_2$ say. Evidence only.
+
+## 8. Match with the sheet
+
+Question (a): "What is the true order of $\varepsilon^*(n,p,\lambda)$ as $n\to\infty$ [...]: exponential decay, polynomial decay, or a positive lower bound independent of $n$?" *Answer:* a positive lower bound independent of $n$ and of $K$, for every $\lambda\in(0,1]$ and $1<p<\infty$; together with the upper bound of `uncentered-balls-sharp` the order in $n$ is $1$. This removes from "Still open" the item "dimension-free bounds for fixed $\lambda<1$ and large $p$ for cubes and other bodies whose cone measure has flat caps". It contains, with other constants, items (vii) and (viii). The missing lemma of the eighth pass, the single-band inequality $(P_n)$, is not proved here and is not needed.
+
+*Not claimed:* sharp constants; a dimension-free bound of the order $\lambda^2$ for $\|M_\lambda f\|_p^p-\|f\|_p^p$ as $\lambda\to0$ (Theorem 1 has $\lambda^{2p}$; for fixed $n$ the first file has $c(n,p)\lambda^2$).
+
+## 9. Literature and novelty
+
+*Known tools:* Stein's maximal theorem and Littlewood--Paley theory for semigroups; Borell's lemma; the Fourier estimate $|\hat\mu(\xi)|\le C\min(1,|\xi|^{-1})$ for isotropic bodies goes back to Bourgain (1986) and is elementary in the normalization used here; the reversed Doob inequality for continuous martingales is classical. Comparing averages over convex bodies with a semigroup is the standard method for *upper* dimension-free bounds (Stein, Bourgain, Carbery).
+*Searched on 22 December 2026:* web search for dimension-free lower bounds of maximal operators; the earlier searches for this problem (works that cite the source; "almost centered"). Nothing found on lower bounds with constants independent of the dimension for $\lambda<1$.
+*Verdict:* Theorems 1 and 2 are NEW AS FAR AS WE CAN TELL; so is the method (Propositions A and B). It uses neither covering arguments nor level sets.
+
+## 10. The steps an auditor should attack hardest
+
+1. §4, $J_1$: the symmetrization and the use of (3.2) for $u$ and for $b$; this is where a dependence on $n$ could hide.
+2. §4, third term of $J_2$: (T3) is used with a shift of Euclidean length $\le\sqrt\tau$, and $A_s$ only as a contraction on $L^p$; no maximal theorem for $K$ is used.
+3. §4: the shift $z$ has $|z|\le\lambda s$, hence $\|z\|_K\le\lambda s$, by (3.1); it depends on $x$ and $\tau$, but (4.3) holds for every fixed $z$ and is applied pointwise.
+4. §5(ii): (5.2) and the norms of $\mathcal S_\sigma$ on $L^2$ and on $L^{2p}$; (T6) needs an exponent $2p<\infty$.
+5. §6: $\eta\ge c_p$ follows because both terms on the right tend to $0$ with $\eta$.
+
+## 11. Proposed sheet text (LaTeX)
+
+```latex
+\item[(xi)] \emph{Question (a) for every $\lambda\in(0,1]$ and every body} (eighteenth pass). For every $1<p<\infty$ there is $c_p>0$ such that for all $n\ge1$, all
+symmetric convex bodies $K\subset\R^n$, all $\lambda\in(0,1]$ and $0\le f\in L^p(\R^n)$, $\|M_\lambda f\|_p^p\ge(1+c_p\lambda^{2\max(p,4)})\|f\|_p^p$; for $p\ge4$ also
+$\|M_\lambda f-f\|_p\ge c_p\lambda^2\|f\|_p$. So for fixed $\lambda$ and $p$ the gain lies between two positive constants that depend neither on $n$ nor on $K$. Proof: let the
+covariance matrix of $K$ be the identity (then $K$ contains the Euclidean unit ball), $u(x,\tau)=e^{\tau\Delta/2}f(x)$, $g=M_\lambda f-f$ and
+$\mathfrak D=\int_0^\infty\int(\sqrt\tau|\nabla u|)^p\,dx\,\frac{d\tau}\tau$. (A) Since $M_\lambda u(\cdot,\tau)\le u(\cdot,\tau)+e^{\tau\Delta/2}g$, one may average $u(\cdot,\tau)$ over a body
+of size $\epsilon\sqrt\tau$ whose centre is shifted by $\lambda\epsilon\sqrt\tau$ in the direction of $\nabla u$; the shift gains $\lambda\epsilon\sqrt\tau|\nabla u|$ and the
+averaging costs $O(\epsilon^2)$ in the mean, independently of $n$. With the weight $(\sqrt\tau|\nabla u|)^{p-1}$ this gives $\mathfrak D\le C_p\lambda^{-2}\|g\|_p\|f\|_p^{p-1}$ for
+$p\ge4$. (B) $(\frac p{p-1})^{1/p}\|f\|_p\le\|M_0f\|_p+C_p\mathfrak D^{1/p}$: along a Brownian path $u(X_t,T-t)$ is a continuous martingale, its maximum has $L^p$ norm at least
+$(\frac p{p-1})^{1/p}\|f\|_p$, and it differs from the averages of $f$ over bodies centred at the end point by at most $C_p\mathfrak D^{1/p}$. If $\|g\|_p\le c\lambda^2\|f\|_p$ with a small $c$,
+(A) and (B) contradict each other. For $p<4$ apply the result for $p=4$ to $f^{p/4}$.
+```
+In "Still open" *delete* "dimension-free bounds for fixed $\lambda<1$ and large $p$ for cubes and other bodies whose cone measure has flat caps (for balls and cross-polytopes see (viii))".
