@@ -7,7 +7,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - **Title:** Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order. **Pages:** 14. **Date:** 04:12 PT, 22 December 2026.
 - **Problem:** N147 (Borichev, Nazarov and Sodin, Math. Scand. 95 (2004), §6.2, last paragraph, p. 58), solved in the precise form.
 - **Paper audits of version 2:** `AUDIT_paper_3.md` b7d40a574e5d4347fd102f043a61edd3 (ACCEPT WITH FIXES, 0 fatal, 0 major, 3 minor); `AUDIT_paper_4.md` baeefc6c56aa25db5dfeb16401bfbb82 (ACCEPT WITH FIXES, 0 fatal, 0 major, 5 minor). Both audits read draft 1 (12 pages, `main.tex` md5 db1e4327d24de3380870af47058557d9); their numbers of statements belong to that draft. `AUDIT_paper_1.md` and `AUDIT_paper_2.md` belong to version 1.
-- **Optional additions of the auditors:** four are in the paper, after a complete check of their proofs: `SECOND_CHECK_optional.md` 16af34623912daa5a9bde7b057141a65. The auditors have not read each other's additions.
+- **Optional additions of the auditors:** four are in the paper, after a complete check of their proofs: `SECOND_CHECK_optional.md` e1f996cc6fc5606c80b8c3bde038d33b. The auditors have not read each other's additions.
 - **Changes against the audited draft:** `REVISIONS.md`, first section.
 - **Why a new version:** versions 1 to 1.2 contained partial results only and stated the main inequality as an open problem. It is now the main theorem.
 

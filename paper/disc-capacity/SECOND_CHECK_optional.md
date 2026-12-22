@@ -16,7 +16,7 @@ No proof needed a repair. Small changes of wording are listed in Section 6.
 
 *Order of the work.* A trial merge with these additions was in `main.tex` of this folder from 03:57 PT, before this check was complete. The check was finished before the status was set to FINAL.
 
-*Independent proofs.* I had my own proofs of the first two additions at 03:17 PT, before the diffs existed (`/tmp/coord/N146_N147_followups.md`, A and B, md5 4f9d2a9b0f228fbb445131df9d3d4390; read again now, correct). For Theorem 1.4(c) the idea is the same, many small atoms near the circle, with other parameters. For Theorem 1.9 my proof uses images of dyadic squares and a stopping time in place of Vitali's lemma.
+*Independent proofs.* I had my own proofs of the first two additions at 03:17 PT, before the diffs existed (statements A and B of a note that is not in the repository, md5 4f9d2a9b0f228fbb445131df9d3d4390; read again now, correct). For Theorem 1.4(c) the idea is the same, many small atoms near the circle, with other parameters. For Theorem 1.9 my proof uses images of dyadic squares and a stopping time in place of Vitali's lemma.
 
 ## 1. Theorem 1.4(c): the order with absolute constants
 
