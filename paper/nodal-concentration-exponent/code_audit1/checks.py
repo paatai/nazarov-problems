@@ -59,7 +59,7 @@ F1 = (om[:, 0]**2 > 1/3).astype(float); F2 = (om[:, 0]**2 > .8).astype(float); s
 def meanF(S):
     Si = np.linalg.inv(S); q = np.einsum('ni,...ij,nj->...n', om, Si, om)**-1.5/np.sqrt(np.linalg.det(S))[..., None]; return q@(wo*F1), q@(wo*F2), q@wo
 for n in (50, 200):
-    x, wx = leggauss(160); th = np.arccos(x); dd = dmat(n, th, 1); mm = np.arange(-n, n+1); D = 2*n+1
+    x, wx = leggauss(n+60); th = np.arccos(x); dd = dmat(n, th, 1); mm = np.arange(-n, n+1); D = 2*n+1
     v0, vp, vm = dd[:, :, 1], dd[:, :, 2], dd[:, :, 0]      # modes 0, +1, -1 at x of the basis functions Y_m
     # real coordinates (a_0, sqrt2 Re a_1, sqrt2 Im a_1) of Y_m: complex vectors, their outer products summed over a symmetric set B are real
     c1 = v0; c2 = (vp+vm*(-1))/np.sqrt(2); c3 = (vp-vm*(-1))/(1j*np.sqrt(2)); W = np.stack([c1, c2, c3], 2)

@@ -1,0 +1,29 @@
+Curated by Paata Ivanisvili
+Output of mean_inflow.py (evidence only), 22 December 2026: twelve largest averages among 15 x 8 pairs (P,d), then feedback rules.
+P=  0.5 d=0.98  <f u0>=1.0000  mean energy far=1.0000
+P=  1.5 d=0.98  <f u0>=0.9801  mean energy far=0.9867
+P=  2.5 d=0.98  <f u0>=0.9762  mean energy far=0.9841
+P=  2.0 d=0.98  <f u0>=0.9749  mean energy far=0.9832
+P=  3.5 d=0.98  <f u0>=0.9747  mean energy far=0.9830
+P=  3.0 d=0.98  <f u0>=0.9734  mean energy far=0.9824
+P=  6.0 d=0.98  <f u0>=0.9731  mean energy far=0.9820
+P= 20.0 d=0.98  <f u0>=0.9725  mean energy far=0.9813
+P= 14.0 d=0.98  <f u0>=0.9724  mean energy far=0.9811
+P=  5.0 d=0.98  <f u0>=0.9722  mean energy far=0.9812
+P=  4.0 d=0.98  <f u0>=0.9722  mean energy far=0.9811
+P= 10.0 d=0.98  <f u0>=0.9716  mean energy far=0.9809
+f=1{u1<0.6 u0}               <f u0>=0.0000  <f>=0.000
+f=1{u1<0.8 u0}               <f u0>=0.0000  <f>=0.000
+f=1{u1<0.9 u0}               <f u0>=0.0000  <f>=0.000
+f=1{u1<1.0 u0}               <f u0>=0.0000  <f>=0.000
+f=1{u1<1.1 u0}               <f u0>=1.0000  <f>=1.000
+f=1{u1<0.80}                 <f u0>=0.5052  <f>=0.634
+f=1{u1<0.90}                 <f u0>=0.7123  <f>=0.797
+f=1{u1<1.00}                 <f u0>=0.9840  <f>=0.989
+f=1{u1<1.05}                 <f u0>=1.0000  <f>=1.000
+f=1{u1<1.10}                 <f u0>=1.0000  <f>=1.000
+f=1{u2<0.80}                 <f u0>=0.4754  <f>=0.579
+f=1{u2<0.90}                 <f u0>=0.5919  <f>=0.684
+f=1{u2<1.00}                 <f u0>=0.8617  <f>=0.902
+f=1{u2<1.05}                 <f u0>=1.0000  <f>=1.000
+f=1{u2<1.10}                 <f u0>=1.0000  <f>=1.000

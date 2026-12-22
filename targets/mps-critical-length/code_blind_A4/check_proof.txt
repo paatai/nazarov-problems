@@ -1,0 +1,13 @@
+1
+   K0=1: max partial sum 0.95, max|sigma-l| 1.00; sup|Phi|(1+|x-l|)^2 = 4.1; |Phi| on the rest of Lambda <= 5.3e-08; |phi(1/2-s)|/(s log(e/s)) <= 1.9
+   K0=2: max partial sum 1.87, max|sigma-l| 2.08; sup|Phi|(1+|x-l|)^2 = 9.0; |Phi| on the rest of Lambda <= 6.9e-08; |phi(1/2-s)|/(s log(e/s)) <= 3.7
+   K0=4: max partial sum 3.09, max|sigma-l| 4.00; sup|Phi|(1+|x-l|)^2 = 21.6; |Phi| on the rest of Lambda <= 1.1e-07; |phi(1/2-s)|/(s log(e/s)) <= 5.2
+2  spectrum at n>0: 8.4e-06, | |M|-e^-rho | <= 2.0e-15
+   s=1.30: 0.07103582 0.07104133
+   s=4.50: 0.03635468 0.03635196
+   s=20.25: 0.00811921 0.00811074
+3
+   K0=1, bumps 1, |S|=28: max relative error on S 5.0e-16, on R 0.39; ||F||_inf = 1.77 (2/eps = 8), max ||f_k||_inf 1.43; 2^k||y||_{S_k}: 0.00 0.54 0.61
+   K0=2, bumps 1, |S|=54: max relative error on S 7.4e-16, on R 0.31; ||F||_inf = 2.30 (2/eps = 8), max ||f_k||_inf 2.00; 2^k||y||_{S_k}: 1.00 1.00 0.79
+   K0=3, bumps 1, |S|=64: max relative error on S 9.0e-16, on R 0.45; ||F||_inf = 2.25 (2/eps = 8), max ||f_k||_inf 1.91; 2^k||y||_{S_k}: 0.66 0.90 0.93
+   K0=2, bumps 0, |S|=53: max relative error on S 6.7e-16, on R 0.20; ||F||_inf = 2.69 (2/eps = 8), max ||f_k||_inf 2.14; 2^k||y||_{S_k}: 0.57 1.04 0.76

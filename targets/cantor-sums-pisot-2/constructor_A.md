@@ -20,7 +20,7 @@ Start 00:20 PT; this version: see the end of the file.
 
 **Corollary 2.** Let 0 < a, b < 1/2, log b/log a ∉ ℚ. If D(λ) contains an interval for every λ in some nonempty open set U ⊂ J, then D(λ) contains an interval for every λ ≠ 0. If Leb D(λ) > 0 for every λ in some nonempty open U ⊂ J, then Leb D(λ) > 0 for every λ ≠ 0, in particular Leb(C_a+C_b) > 0.
 
-**Corollary 3 (question N190(b)).** For a pair as in Theorem 1, the answer to "is there λ ≠ 0 with Leb(C_a+λC_b) = 0?" is yes if and only if the set of such λ is a dense G_δ of ℝ∖{0}.
+**Corollary 3 (question N190(b)).** Let 0 < a, b < 1/2, log b/log a ∉ ℚ and d_a+d_b > 1, where d_a = log 2/log(1/a) = dim_H C_a. Then exactly one of the following holds: (α) Leb(C_a+λC_b) > 0 for every λ ≠ 0; (β) {λ ≠ 0 : Leb(C_a+λC_b) = 0} is a dense G_δ subset of ℝ∖{0} of Hausdorff dimension 0. So the answer to "is there λ ≠ 0 with Leb(C_a+λC_b) = 0?" is yes if and only if (β) holds. (The dimension statement in (β) is Theorem E of Shmerkin and Solomyak.)
 
 **Corollary 4 (no certificates for pairs with a null scaling).** Let 0 < a, b < 1/2, log b/log a ∉ ℚ, and suppose Leb D(λ_0) = 0 for some λ_0 ≠ 0. Then there is no set L ⊂ ℝ² with nonempty interior such that C_a ∩ (sC_b + t) ≠ ∅ for every (s,t) ∈ L. In particular there is no nonempty recurrent compact set in the sense of Moreira and Yoccoz, that is, no compact L ⊂ (0,∞)×ℝ, L ≠ ∅, such that every (s,t) ∈ L is mapped into the interior of L by some nonempty word in the maps M_0(s,t) = (s/a, t/a), M_1(s,t) = (s/a, (t−1+a)/a), M_2(s,t) = (bs, t), M_3(s,t) = (bs, t+(1−b)s). This applies to all pairs a = 1/p, b = 1/q with multiplicatively independent integers p, q ≥ 3, for example (1/3, 1/4), by Theorem B(i) of the sheet.
 
@@ -31,7 +31,8 @@ Start 00:20 PT; this version: see the end of the file.
 | Claim | Tag |
 |---|---|
 | Theorem 1 (a), (b), (c) | [proved] |
-| Corollaries 2, 3 | [proved] |
+| Corollary 2 | [proved] |
+| Corollary 3 | [proved]; the dimension 0 in (β) uses Theorem E of Shmerkin–Solomyak (arXiv:1406.0204, text of the arXiv version read) |
 | Corollary 4 | [proved]; its last sentence uses Theorem B(i) of the sheet (proved in `targets/cantor-sums-pisot`) |
 | Remark (general homogeneous self-similar sets), Section 4 | [proved] |
 | Section 5.1: for 1/a = 1+√2, 1/b = 5 no recurrent family with margin ≥ 10^{−5} in a rational model | [numerical] |
@@ -81,7 +82,7 @@ In each case, replacing λ by λ/b and by aλ gives invariance under b^{−1} an
 
 *Corollary 2.* If N_0 were nonempty, it would be dense in J and would meet U. So N_0 = ∅. The same argument with N gives the second statement (1 ∈ J). ∎
 
-*Corollary 3* is Theorem 1(a). ∎
+*Corollary 3.* The dichotomy is Theorem 1(a). C_a and C_b are self-similar sets with dim_H C_a + dim_H C_b = d_a+d_b > 1, so Theorem E of Shmerkin and Solomyak ("if A_1, A_2 are self-similar sets on ℝ with dim_H A_1 + dim_H A_2 > 1, then dim_H{u : L_1(A_1+uA_2) = 0} = 0") shows that N has Hausdorff dimension 0. ∎
 
 *Corollary 4.* If L has an interior point (s_0, t_0) with s_0 ≠ 0 (interior points with s_0 ≠ 0 exist, because the interior of L is open), choose ε > 0 with (s_0−ε, s_0+ε)×(t_0−ε, t_0+ε) ⊂ L and 0 ∉ (s_0−ε, s_0+ε). For these s the set C_a − sC_b = D(−s) contains (t_0−ε, t_0+ε). So N_0 does not meet the open set −(s_0−ε, s_0+ε); by Theorem 1(b) N_0 = ∅. But D(λ_0) is a null set and has empty interior, so λ_0 ∈ N_0, a contradiction. *Recurrent compact sets.* Let L be as in the last part of the corollary. Some point of L is mapped into int L, so L has nonempty interior; by the first part it is enough to show C_a ∩ (sC_b+t) ≠ ∅ for every (s,t) ∈ L. Choose nonempty words w_1, w_2, … such that w_1 maps (s,t) to a point (s_1,t_1) ∈ L, w_2 maps (s_1,t_1) to (s_2,t_2) ∈ L, and so on. The letters M_0, M_1 of w_1…w_k select a piece P_k of C_a (P_k is similar to C_a with ratio a^{m_k}, where m_k is the number of these letters) and the letters M_2, M_3 a piece Q_k of sC_b+t (similar to sC_b with ratio b^{n_k}); the pieces decrease with k, and the similarity that maps P_k to C_a (ratio a^{−m_k}) maps Q_k to s_kC_b+t_k. Since s_k = s a^{−m_k}b^{n_k} stays in a compact subset of (0,∞) and m_k+n_k ≥ k, both m_k and n_k tend to ∞, so the diameters of P_k and Q_k tend to 0. The convex hulls of P_k and Q_k intersect for every k: if they had distance δ > 0, then for j > k the hulls of P_j ⊂ P_k and Q_j ⊂ Q_k would have distance ≥ δ, and after the rescaling the distance between [0,1] and [t_j, t_j+s_j] would be ≥ δa^{−m_j} → ∞, which is impossible because (s_j,t_j) ∈ L and L is bounded. The intervals conv P_k ∩ conv Q_k are compact, nonempty and decreasing, so they have a common point; since diam P_k, diam Q_k → 0 and C_a, sC_b+t are closed, it lies in C_a ∩ (sC_b+t).
 
@@ -114,7 +115,9 @@ For multiplicatively independent integers p, q ≥ 3 one of them is ≥ 4, so (p
 
 ## 7. Literature and credit
 
-*Read (statements checked in the texts, 22 December 2026):* Nazarov–Peres–Shmerkin, arXiv:0905.3850, Section 4 (Theorem 4.1: a dense G_δ of λ with ν^λ singular for Pisot pairs; Lemma 4.2: the set {λ : |λa^{−n} − b^{−m}| < ε infinitely often} is a dense G_δ) — no statement about invariance or a zero–one law; Anonymous, *Zero-length projections of multiplicatively invariant sets*, 2612.02339 (dense G_δ of null t for sets with aA ⊂ A+ℤ, bB ⊂ B+ℤ and A+B ≠ ℝ mod 1) — no such statement; keyword scans of arXiv:2609.03400, 1303.3992, 1406.0204, 1710.10066. *Searched:* web (zero–one law, dichotomy, dense G_δ of scalings, sums of Cantor sets). *Not opened in this session:* J. Branch's preprint (read earlier in `targets/cantor-sums-pisot`), Moreira–Yoccoz.
+*Read (statements checked in the texts, 22 December 2026):* Shmerkin–Solomyak, arXiv:1406.0204 (Theorem E, Section 1); Nazarov–Peres–Shmerkin, arXiv:0905.3850, Section 4 (Theorem 4.1: a dense G_δ of λ with ν^λ singular for Pisot pairs; Lemma 4.2: the set {λ : |λa^{−n} − b^{−m}| < ε infinitely often} is a dense G_δ) — no statement about invariance or a zero–one law; Anonymous, *Zero-length projections of multiplicatively invariant sets*, 2612.02339 (dense G_δ of null t for sets with aA ⊂ A+ℤ, bB ⊂ B+ℤ and A+B ≠ ℝ mod 1) — no such statement; keyword scans of arXiv:2609.03400, 1303.3992, 1406.0204, 1710.10066. *Searched:* web (zero–one law, dichotomy, dense G_δ of scalings, sums of Cantor sets). *Not opened in this session:* J. Branch's preprint (read earlier in `targets/cantor-sums-pisot`), Moreira–Yoccoz.
+
+*A special case is known:* for the pair (1/3, 1/4) the sheet quotes a web article (Web125, Theorem 3.7(ii)) which gives the exact relation Leb(C_3+4^m3^{−k}C_4) = 3^{−k}#(A_k+B_m)·Leb(C_3+C_4) for k, m ≥ 0, so positivity is constant along that part of one orbit; relations (1)–(2) are the general form of this, for all pairs and all λ (without the exact measure).
 
 *Verdict.* Theorem 1 and Corollaries 2–4: NEW AS FAR AS WE CAN TELL, but the proof is short and elementary, and the statement may be folklore; it should be presented as an observation. *Credit:* the orbit {a^m b^n λ_0} and the Baire category argument are in the spirit of Lemma 4.2 of the source; recurrent compact sets are due to Moreira and Yoccoz; the certificate method for explicit pairs is that of `targets/cantor-sums-2` (after Pourbarat).
 
@@ -149,12 +152,14 @@ $\lambda\mapsto\nu^\lambda_{a,b}$ is weakly continuous. If $\lambda_0$ belongs t
 $\pm a^mb^n\lambda_0$ for all $m,n\in\Z$, and these numbers are dense because $\log b/\log a\notin\mathbb Q$. $\square$
 
 \smallskip\noindent\emph{Consequences.} (1) For (b), one $\lambda\neq0$ with $\mathrm{Leb}(C_a+\lambda C_b)=0$ gives a dense $G_\delta$ of such
-$\lambda$; and if $C_a+\lambda C_b$ contains an interval (or has positive measure) for all $\lambda$ in some nonempty open set, then
+$\lambda$, which has Hausdorff dimension $0$ if $d_a+d_b>1$ (\cite[Theorem~E]{ShSo}); and if $C_a+\lambda C_b$ contains an interval (or has positive measure) for all $\lambda$ in some nonempty open set, then
 this holds for every $\lambda\neq0$, in particular for $\lambda=1$. (2) If $\mathrm{Leb}(C_a+\lambda C_b)=0$ for some $\lambda\neq0$,
 then there is no set of pairs $(s,t)$ with nonempty interior such that $C_a\cap(sC_b+t)\neq\emptyset$ for all its elements. So for
 multiplicatively independent integers $p,q\ge3$ there is no recurrent compact set in the sense of \cite{MY} (every point is mapped into
 the interior), and this method cannot show that $C_{1/p}+\lambda C_{1/q}$ contains an interval, for any $\lambda$, in particular not for
 $C_{1/3}+C_{1/4}$. The proposition is elementary; we have not found it in the literature.
 ```
+
+No new bibliography entries are needed: \texttt{MY} and \texttt{ShSo} are already in the sheet.
 
 (The disclosure sentence at the end of the section stays: "The proofs in this section were generated using Grok Bot using Grok Build.")

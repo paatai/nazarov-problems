@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N130 (main), N131 (second): sketch of ideas
 
-Constructor, wave 2, started 02:14 PT, Tuesday 22 December 2026. This file 04:10 PT.
+Constructor, wave 2, started 02:14 PT, Tuesday 22 December 2026. This file 04:02 PT.
 **Main problem: N130**, one-sided uncertainty principle for decay in distribution. Earlier work: `targets/one-sided-distribution-uncertainty/` (Theorem M: one side pointwise, the other in distribution, sharp Morgan constant) and `targets/one-sided-distribution/NOTE.md` (obstruction report of tonight, idea list).
 
 Notation: f in L^2(R), f^(xi) = int f e^{-2 pi i x xi} dx. alpha(a) = inf over E in R_-, |E| <= a, of int_{R_- minus E} |f|^2 (the best rearranged tail on R_-); tau(a) = int_{-inf}^{-a} |f|^2; beta, sigma the same for f^. Question (a): is there C with liminf e^{Cab}(alpha(a)+beta(b)) > 0 for every f not 0?
@@ -23,4 +23,4 @@ Given any F, multiply F^ by an outer function of modulus e^{-2 pi^2 ab} on (-inf
 ## Idea 5: a superlinear gain from scattered exceptional sets?
 Polynomial multipliers (no cost in time) and Chebyshev polynomials of e^{2 pi i xi/B} (translates of F) give at most a linear gain and constants below 2 pi^2 per unit. A far piece at distance X >> A cannot help the main piece; it only doubles the frequency exceptional set. So no refutation of (a) was found this way. [heuristic, partly proved]
 
-**Target fixed at 04:00 PT:** Theorems 1 and 2 (sharp rate in question (a) when one of the two conditions is a tail condition). Both conditions in distribution: still open.
+**Target fixed at 03:50 PT:** Theorems 1 and 2 (sharp rate in question (a) when one of the two conditions is a tail condition). Both conditions in distribution: still open.

@@ -1,0 +1,92 @@
+--- a/main.tex
++++ b/main.tex
+@@ -46,7 +46,7 @@
+ \keywords{Gaussian entire function, random zeros, large deviations, moderate deviations, Jancovici--Lebowitz--Manificat law, winding number, stationary Gaussian process, relative entropy}
+ 
+ \begin{abstract}
+-Let $n(r)$ be the number of zeros of the Gaussian entire function in the disc $\{|z|<r\}$. Nazarov and Sodin asked to show that $r^{-\phi(\alpha)}\log\Prob\{|n(r)-r^2|>\delta r^\alpha\}$ has a limit as $r\to\infty$ for all $\alpha\le2$ and $\delta>0$, and to find its value; here $\phi(\alpha)=2\alpha-1$ for $\frac12\le\alpha\le1$ and $\phi(\alpha)=3\alpha-2$ for $1\le\alpha\le2$. We prove that the limit exists for all these $\alpha$. It is $-\delta^2/(2c_1)$, $c_1=\zeta(3/2)/(4\sqrt\pi)$, for $\frac12<\alpha<1$, and $-\frac23\delta^3$ for $1<\alpha<2$. At the critical exponent $\alpha=1$ it is $-J(\delta)$, where $J$ is the rate function of a large deviation principle for $(n(r)-r^2)/r$ with speed $r$. This function is the Legendre transform of the limiting cumulant generating function of the winding number of a stationary Gaussian process on the line, and we also give a variational formula for it; no closed formula is known. We show that $J(\delta)\sim\delta^2/(2c_1)$ as $\delta\to0$, that $J(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$, and that $\log\Prob\{\pm(n(r)-r^2)>t\}\sim-rJ(t/r)$ whenever $\sqrt r\ll t\ll r^2$. The value at $\alpha=2$ and the constant $\frac23$ for $\frac43<\alpha<2$ are due to Ghosh and Nishry, and $\alpha=\frac12$ is the central limit theorem.
++Let $n(r)$ be the number of zeros of the Gaussian entire function in the disc $\{|z|<r\}$. Nazarov and Sodin asked to show that $r^{-\phi(\alpha)}\log\Prob\{|n(r)-r^2|>\delta r^\alpha\}$ has a limit as $r\to\infty$ for all $\alpha\le2$ and $\delta>0$, and to find its value; here $\phi(\alpha)=2\alpha-1$ for $\frac12\le\alpha\le1$ and $\phi(\alpha)=3\alpha-2$ for $1\le\alpha\le2$. We prove that the limit exists for all these $\alpha$. It is $-\delta^2/(2c_1)$, $c_1=\zeta(3/2)/(4\sqrt\pi)$, for $\frac12<\alpha<1$, and $-\frac23\delta^3$ for $1<\alpha<2$. At the critical exponent $\alpha=1$ it is $-J(\delta)$, where $J$ is the rate function of a large deviation principle for $(n(r)-r^2)/r$ with speed $r$. Up to a scaling by $2\pi$, this function is the Legendre transform of the limiting cumulant generating function of the winding number of a stationary Gaussian process on the line, and we also give a variational formula for it; no closed formula is known. We show that $J(\delta)\sim\delta^2/(2c_1)$ as $\delta\to0$, that $J(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$, and that $\log\Prob\{\pm(n(r)-r^2)>t\}\sim-rJ(t/r)$ whenever $\sqrt r\ll t\ll r^2$. The value at $\alpha=2$ and the constant $\frac23$ for $\frac43<\alpha<2$ are due to Ghosh and Nishry, and $\alpha=\frac12$ is the central limit theorem.
+ \end{abstract}
+ 
+ \maketitle
+@@ -70,7 +70,7 @@
+ \begin{equation}\label{eq:phi}
+ \phi(\alpha)=2\alpha-1\ \ (\tfrac12\le\alpha\le1),\qquad\phi(\alpha)=3\alpha-2\ \ (1\le\alpha\le2),\qquad\phi(\alpha)=2\alpha\ \ (\alpha\ge2).
+ \end{equation}
+-For charge fluctuations in Coulomb systems a law of this form was found by Jancovici, Lebowitz and Manificat \cite{JLM93}. In their survey \cite[Section~1.4.3 ``Comments and questions'', p.~8 of the arXiv version]{NS10} Nazarov and Sodin state \eqref{eq:JLM} as Theorem~1.3 and write:
++For charge fluctuations in Coulomb systems a law of this form was found by Jancovici, Lebowitz and Manificat \cite{JLM93}. In their survey \cite[Section~1.4.3 ``Comments and questions'', p.~8 of the arXiv version]{NS10} Nazarov and Sodin state \eqref{eq:JLM}, for all $\alpha\ge\frac12$, as Theorem~1.3 and write:
+ \begin{quote}
+ ``The bounds in Theorem~1.3 are not too tight. As we've already mentioned, in some cases, much better bounds are known. It would be good to improve precision of Theorem~1.3 in other cases. For instance, to show that for $\alpha\le2$ and for $\delta>0$ there exists the limit
+ \[
+@@ -78,7 +78,7 @@
+ \]
+ and to find its value.''
+ \end{quote}
+-Here $\mathcal P$ denotes probability. On the exponent $\alpha=1$, a corner of $\phi$, they say in the same section: ``The point $\alpha=1$ corresponds to the classical large deviations principle.'' The function $\phi$ is defined for $\alpha\ge\frac12$; so the question concerns the range $\frac12\le\alpha\le2$. We answer it for all these $\alpha$.
++Here $\mathcal P$ denotes probability. On the exponent $\alpha=1$, a corner of $\phi$, they say in the same section: ``The point $\alpha=1$ corresponds to the classical large deviations principle.'' The function $\phi$ is defined for $\alpha\ge\frac12$; so the question concerns the range $\frac12\le\alpha\le2$. We prove that the limit exists for all these $\alpha$, and we determine it. For $\alpha\ne1$ the value is explicit. For $\alpha=1$ it is given by the rate function of a large deviation principle, for which we have a variational formula but no closed formula.
+ 
+ \subsection{Results}\label{ss:results}
+ Let $L(\alpha,\delta)$ denote the limit in the question. Put
+@@ -212,11 +212,11 @@
+ \]
+ (\cite[Theorem~5.2]{GN18}, \cite[formula~(8.1)]{GN19}, without proof), and they add that the lower bound holds for $1<\alpha<2$ and that the formula is plausible in this range. So the constant $\frac23$ is theirs. New, as far as we know, are the upper bound for the probability with this constant for $1<\alpha\le\frac43$, and with it the existence of the limit; the bound for the tails, with the error term in \eqref{eq:large}; and the range $r\ll t\ll r^{1+\eps}$.
+ 
+-\emph{The case $\alpha=1$.} For the zeros of $F$ only the exponent was known. For the infinite Ginibre process there is a large deviation principle at this scale, whose rate function is the Legendre transform of an explicit integral: Jancovici, Lebowitz and Manificat \cite[(2.9a), (2.9b)]{JLM93}, proved by Fenzl and Lambert \cite[Propositions~1.2 and~2.4]{FL22}, who also have the analogue of the case $\frac12<\alpha<1$. These proofs use Kostlan's theorem, by which the set of the squared moduli of the Ginibre points has the law of a set of independent Gamma variables; nothing similar is known for the zeros of $F$. A principle with an explicit rate function was also found for the zeros of the Hardy--Szeg\H{o} random function, which form a determinantal process, in long horizontal windows (Ai, Fang and Hou \cite{AFH26}, unrefereed preprint).
++\emph{The case $\alpha=1$.} For the zeros of $F$ only the exponent was known. For the infinite Ginibre process there is a large deviation principle at this scale, whose rate function is the Legendre transform of an explicit integral: Jancovici, Lebowitz and Manificat \cite[(2.9a), (2.9b)]{JLM93}, proved by Fenzl and Lambert \cite[Propositions~1.2 and~2.4]{FL22}, who also have the analogue of the case $\frac12<\alpha<1$; see also Lacroix-A-Chez-Toine et al.~\cite{LGC19} for the finite Ginibre ensemble. These proofs use Kostlan's theorem, by which the set of the squared moduli of the Ginibre points has the law of a set of independent Gamma variables; nothing similar is known for the zeros of $F$. A principle with an explicit rate function was also found for the zeros of the Hardy--Szeg\H{o} random function, which form a determinantal process, in long horizontal windows (Ai, Fang and Hou \cite{AFH26}, unrefereed preprint).
+ 
+-\emph{Increments of the argument.} By the argument principle, $2\pi n(r)$ is the increment of $\arg F$ along the circle $|z|=r$. For the increments along dilated curves Buckley and Sodin \cite[Theorem~1]{BS17} found the asymptotics of the variance and proved asymptotic normality; Sodin, Wennman and Yakir \cite{SWY23} study the same quantity, as electric flux, for rectifiable curves. The variance of the winding number of a stationary Gaussian process was found by Le~Doussal, Etzioni and Horovitz \cite{LEH09}; variance and central limit theorem are in Buckley and Feldheim \cite{BF18}. In \cite{LEH09} the averages of $e^{ia\varphi}$, where $\varphi$ is the winding angle, are computed for integers $a$; for other $a$ they ``are not simple functions, but rather unknown and more complicated functionals'' of the covariance. We know of no large deviation principle in this context. For the real zeros of stationary real Gaussian processes, Basu, Dembo, Feldheim and Zeitouni \cite{BDFZ20} proved exponential concentration.
++\emph{Increments of the argument.} By the argument principle, $2\pi n(r)$ is the increment of $\arg F$ along the circle $|z|=r$. For the increments along dilated curves Buckley and Sodin \cite[Theorem~1]{BS17} found the asymptotics of the variance and proved asymptotic normality; Sodin, Wennman and Yakir \cite{SWY23} study the same quantity, as electric flux, for rectifiable curves. The variance of the winding number of a stationary Gaussian process was found by Le~Doussal, Etzioni and Horovitz \cite{LEH09}; variance and central limit theorem are in Buckley and Feldheim \cite{BF18} and, with real variables and for more general processes, in Aza\"is, Dalmao and Le\'on \cite{ADL23}. In \cite{LEH09} the averages of $e^{ia\varphi}$, where $\varphi$ is the winding angle, are computed for integers $a$; for other $a$ they ``are not simple functions, but rather unknown and more complicated functionals'' of the covariance. We know of no large deviation principle in this context. For the real zeros of stationary real Gaussian processes, Basu, Dembo, Feldheim and Zeitouni \cite{BDFZ20} proved exponential concentration.
+ 
+-\emph{The methods.} The representation of $F$ by white noise, the splitting of $F$ into independent parts by cutting the noise along lines, and H\"older's inequality iterated over a hierarchy of scales are due to Tsirelson \cite[Sections~1, 4, 6 and~7]{Ts08}, \cite[Theorem~5.25]{Ts19}. He used them to prove Gaussian moderate deviations for smooth linear statistics of the zeros; there it is enough that the error of one cut has a small exponential moment. New here is that the error of one cut in the argument of $F$ along a curve has exponential moments of all orders, uniformly in the length of the curve (Lemma~\ref{lem:leak}), and what follows from this. For deviations $t\gg r$, Jensen's formula and a few dominant or suppressed Taylor coefficients are the tools of \cite{ST05,Kr06,Ni10,GN19}. The negative moments at equidistant points in Lemma~\ref{lem:neg} are a variant of the method of Buckley, Nishry, Peled and Sodin \cite[Section~2.1, Lemmas~10 and~15]{BNPS18}. The new point is that the number of sample points is only of order $t$, and that no factor $\log r$ is lost. The formula for $I$ in Theorem~\ref{thm:var} has the form of the contraction principle for the empirical process of the sequence $(\xi_j)$, for which $h$ is the classical rate function (Donsker and Varadhan; see \cite[Section~6.5.3]{DZ98}). It does not follow directly, since $\Phi(T)$ is neither bounded nor continuous nor additive in $T$. For large charge fluctuations in the hierarchical Coulomb gas see Nishry and Yakir \cite{NY25}.
++\emph{The methods.} The representation of $F$ by white noise is well known (see \cite[Lemma~6.2]{Ts08}). The splitting of $F$ into independent parts by cutting the noise along lines, and H\"older's inequality iterated over a hierarchy of scales, are due to Tsirelson \cite[Sections~1, 4, 6 and~7]{Ts08}, \cite[Theorem~5.25]{Ts19}. He used them to prove Gaussian moderate deviations for smooth linear statistics of the zeros; there it is enough that the error of one cut has a small exponential moment. New here is that the error of one cut in the argument of $F$ along a curve has exponential moments of all orders, uniformly in the length of the curve (Lemma~\ref{lem:leak}), and what follows from this. For deviations $t\gg r$, Jensen's formula and a few dominant or suppressed Taylor coefficients are the tools of \cite{ST05,Kr06,Ni10,GN19}. The negative moments at equidistant points in Lemma~\ref{lem:neg} are a variant of the method of Buckley, Nishry, Peled and Sodin \cite[Section~2.1, Lemmas~10 and~15]{BNPS18}. The new point is that the number of sample points is only of order $t$, and that no factor $\log r$ is lost. The formula for $I$ in Theorem~\ref{thm:var} has the form of the contraction principle for the empirical process of the sequence $(\xi_j)$, for which $h$ is the classical rate function (Donsker and Varadhan; see \cite[Section~6.5.3]{DZ98}). It does not follow directly, since $\Phi(T)$ is neither bounded nor continuous nor additive in $T$. For large charge fluctuations in the hierarchical Coulomb gas see Nishry and Yakir \cite{NY25}.
+ 
+ \subsection{Idea of the proof}\label{ss:idea}
+ Let $U(z)=\log|F(z)|-\frac12|z|^2$. By Green's formula $n(r)-r^2$ is the flux of $\frac1{2\pi}\nabla U$ through the circle $|z|=r$, and $\nu_T$ is the flux through the segment $[0,T]$. Two fluxes through the same curve $\gamma$, for two functions $f$ and $g$ in place of $F$, differ by $\frac1{2\pi}$ times the increment of $\arg(f/g)$ along $\gamma$.
+@@ -538,7 +538,11 @@
+ \section{The variance, small \texorpdfstring{$\delta$}{delta}, and moderate deviations}\label{sec:small}
+ 
+ \subsection{The variance of \texorpdfstring{$n(r)$}{n(r)}}
+-The asymptotics \eqref{eq:var-intro} are due to Forrester and Honner \cite{FH99}; for analogous results on complex manifolds see Shiffman and Zelditch \cite{SZ08}. Nazarov and Sodin \cite[Theorem~1.1]{NS11} have an exact formula for the variance of all linear statistics of the zeros. For the disc the variance takes the following form, for which we give a direct proof. We have not found the explicit formula \eqref{eq:var-exact} and the second term of the expansion in the literature. Only the leading term is used below.
++The asymptotics \eqref{eq:var-intro} are due to Forrester and Honner \cite{FH99}; for analogous results on complex manifolds see Shiffman and Zelditch \cite{SZ08}. Nazarov and Sodin \cite[Theorem~1.1]{NS11} have an exact formula for the variance of all linear statistics of the zeros. Kiro and Nishry \cite[Section~2.1]{KN21}, who refer to a book of Kahane, have one for the number of zeros of any Gaussian Taylor series in a disc; for $F$ it reads
++\[
++\Var n(r)=\frac1{2\pi}\int_{-\pi}^\pi\frac{2r^4(1-\cos\varphi)}{e^{2r^2(1-\cos\varphi)}-1}\,d\varphi .
++\]
++If one expands the integrand in a geometric series, one gets the formula \eqref{eq:var-exact} below; we give a direct proof. We have not found the second term of the expansion in the literature. Only the leading term is used below.
+ 
+ \begin{proposition}\label{prop:var}
+ Let $\mathrm I_0$ and $\mathrm I_1$ be the modified Bessel functions of the first kind. For every $r>0$
+@@ -558,7 +562,7 @@
+ \]
+ As $e^{-x}\mathrm I_1(x)=O(x^{-1/2})$, $e^{-x}(\mathrm I_0(x)-\mathrm I_1(x))=O(x^{-3/2})$ and $(u-v)^2e^{-j(u-v)^2}\le1/j$, the $j$-th term of the differentiated series is $O(j^{-3/2})$, locally uniformly in $u,v>0$; the series of the first derivatives converges in the same way. So $c$ has the continuous mixed derivative $\partial_u\partial_vc$, which on the diagonal is $\partial_u\partial_vc(r,r)=2r^2\sum_je^{-2jr^2}(\mathrm I_0-\mathrm I_1)(2jr^2)$.
+ 
+-For $u<v$ Jensen's formula gives $A_v-A_u=\int_u^v(n(x)-x^2)\frac{dx}x$. As $x\to r$, $n(x)\to n(r)$ almost surely and in $L^2$: almost surely there are no zeros on the circle $|z|=r$, and $n(x)\le n(2r)$ for $x\le2r$, where $n(2r)$ has finite moments by \eqref{eq:decomp}. So $(A_v-A_u)/(v-u)\to(n(r)-r^2)/r$ in $L^2$ as $u,v\to r$, $u<v$. On the other hand
++For $u<v$ Jensen's formula gives $A_v-A_u=\int_u^v(n(x)-x^2)\frac{dx}x$. As $x\to r$, $n(x)\to n(r)$ almost surely and in $L^2$: almost surely there are no zeros on the circle $|z|=r$, and $n(x)\le n(2r+1)$ for $x\le2r$, where $n(2r+1)$ has finite moments by \eqref{eq:decomp}. So $(A_v-A_u)/(v-u)\to(n(r)-r^2)/r$ in $L^2$ as $u,v\to r$, $u<v$. On the other hand
+ \[
+ \Var(A_v-A_u)=c(v,v)-2c(u,v)+c(u,u)=\int_u^v\int_u^v\partial_x\partial_yc(x,y)\,dx\,dy .
+ \]
+@@ -938,6 +942,9 @@
+ \bibitem[AFH26]{AFH26}
+ Q.~Ai, X.~Fang and S.~Hou, \emph{Hardy--Szeg\H{o} point processes: large deviations and strong Szeg\H{o} asymptotics}, unrefereed preprint, 2026, arXiv:2608.17509.
+ 
++\bibitem[ADL23]{ADL23}
++J.-M.~Aza\"is, F.~Dalmao and J.~R.~Le\'on, \emph{Winding number for stationary Gaussian processes using real variables}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{59} (2023), no.~3, 1183--1202; arXiv:2004.10333.
++
+ \bibitem[BDFZ20]{BDFZ20}
+ R.~Basu, A.~Dembo, N.~Feldheim and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796.
+ 
+@@ -974,9 +981,15 @@
+ \bibitem[JLM93]{JLM93}
+ B.~Jancovici, J.~L.~Lebowitz and G.~Manificat, \emph{Large charge fluctuations in classical Coulomb systems}, J. Statist. Phys. \textbf{72} (1993), no.~3--4, 773--787.
+ 
++\bibitem[KN21]{KN21}
++A.~Kiro and A.~Nishry, \emph{Fluctuations for zeros of Gaussian Taylor series}, J. Lond. Math. Soc. (2) \textbf{104} (2021), no.~3, 1172--1203; arXiv:1911.13051.
++
+ \bibitem[Kr06]{Kr06}
+ M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423; arXiv:math/0510588.
+ 
++\bibitem[LGC19]{LGC19}
++B.~Lacroix-A-Chez-Toine, J.~A.~Monroy~Garz\'on, C.~S.~Hidalgo~Calva, I.~P\'erez~Castillo, A.~Kundu, S.~N.~Majumdar and G.~Schehr, \emph{Intermediate deviation regime for the full eigenvalue statistics in the complex Ginibre ensemble}, Phys. Rev. E \textbf{100} (2019), no.~1, 012137; arXiv:1904.01813.
++
+ \bibitem[LEH09]{LEH09}
+ P.~Le Doussal, Y.~Etzioni and B.~Horovitz, \emph{Winding of planar Gaussian processes}, J. Stat. Mech. Theory Exp. \textbf{2009}, P07012; arXiv:0904.0582.
+ 

@@ -1,0 +1,15 @@
+n = 80: sum of squares of the modes, max error 2.8e-13
+E N/n^2 = 0.0623 +- 0.0004
+rho = 0.2, sin(rho) = 0.199, A^2 =  6: relative drop 0.144 +- 0.010, entropy/(rho n) = 3.32
+rho = 0.2, sin(rho) = 0.199, A^2 = 20: relative drop 0.204 +- 0.010, entropy/(rho n) = 11.92
+rho = 0.2, sin(rho) = 0.199, A^2 = 60: relative drop 0.242 +- 0.010, entropy/(rho n) = 36.79
+rho = 0.3, sin(rho) = 0.296, A^2 =  6: relative drop 0.189 +- 0.010, entropy/(rho n) = 2.83
+rho = 0.3, sin(rho) = 0.296, A^2 = 20: relative drop 0.259 +- 0.009, entropy/(rho n) = 10.41
+rho = 0.3, sin(rho) = 0.296, A^2 = 60: relative drop 0.327 +- 0.009, entropy/(rho n) = 32.45
+rho = 0.4, sin(rho) = 0.389, A^2 =  6: relative drop 0.249 +- 0.010, entropy/(rho n) = 2.67
+rho = 0.4, sin(rho) = 0.389, A^2 = 20: relative drop 0.343 +- 0.008, entropy/(rho n) = 10.08
+rho = 0.4, sin(rho) = 0.389, A^2 = 60: relative drop 0.386 +- 0.009, entropy/(rho n) = 31.71
+
+real	0m42.904s
+user	0m9.590s
+sys	0m0.083s

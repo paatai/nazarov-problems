@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sketch — sqg-gradient-growth-3 (problem N165), constructor
 
-Started 02:14 PT, 22 December 2026. Working notes, not a proof.
+Started 02:14 PT, 22 December 2026 (interrupted 02:58–03:01 PT by the merge of the paper). Working notes, not a proof. Last change 04:02 PT.
 
 ## 0. The question in the form of the source
 Kiselev–Nazarov–Volberg, after the Theorem: "At this moment we do not know how sharp the upper bound (1) is." (1) is ‖∇θ‖_∞ ≤ C‖∇θ₀‖_∞ exp exp{C‖θ₀‖_∞}. So the source asks for the sharpness of the double exponential.
@@ -13,11 +13,23 @@ Best published power: exp(CM) (Miao–Xue; Dabkowski–Kiselev–Silvestre–Vic
 Heuristic against k < 1: a cascade of filaments of constant amplitude (numerics of Scott–Dritschel) loses only O(κ) of its amplitude per generation, κ = 1/M; this would give growth e^{cM}, as for the critical Burgers equation. Any proof of k < 1 must exclude this cascade.
 
 ## 2. Direction 2 (better lower bound). What limits the present example
-The winding example stretches linearly in time: width 1/T at time T, and κT² ≲ 1. Two obstructions seen so far:
-- odd–odd corner (θ = 0 on the stable manifold): growth is at most by the factor κ^{-1/2} again, since θ ≈ const·x₁x₂ near the corner is almost steady;
-- hyperbolic point with θ NOT constant on the stable manifold: stretching is exponential, the width reaches κ·polylog, the gain is M/polylog. **Main candidate.**
+Units: κ = 1/M, background of size 1, hyperbolic point O of rate λ, R = stretching factor at O.
+- Winding stretches linearly in time: width 1/T at time T, and κT² ≲ 1.
+- Odd–odd corner (θ = 0 on the stable manifold): θ ≈ const·x₁x₂ is almost steady; the ratio is at most κ^{-1/2}.
+- Hyperbolic point with θ NOT constant on the stable manifold: exponential stretching. Main candidate.
 
-Difficulty: the thin layer has its own velocity (amplitude a times log). It is tangential to the layer, but a layer is unstable to waves along it (rate a/ℓ at wavelength ℓ), so Sobolev estimates fail for ℓ ≲ a. Remedy: analyticity along the layer (Cauchy–Kovalevskaya on shrinking domains); the total loss is a·T·log ≪ 1 for a = (log M)^{-C}.
+## 3. Why 1/2 is a barrier for soft arguments
+- Layer of amplitude b, initial width h. Its own velocity is up to b·log, tangential. At distance < b from O it exceeds λ|x|. Without information on the regularity of the layer along itself, stretching is guaranteed only from length b to length 1: R = 1/b, h ≥ b, final width h/R ≥ κ. This gives M^{1/2} again.
+- As long as the layer (length hR) stays where the background is linear: R ≤ 1/h and h/R ≥ κ. This gives M^{1/2} again. So one has to follow the layer into the nonlinear part of the background.
+- Bump-shaped (non-monotone) layer: gradient ratio g means shear rate g ≫ log M, and perturbations along the layer grow like e^{cg}. A proof needs errors below e^{-g}: only analytic data and analytic norms can do this (Cauchy–Kovalevskaya in Lagrangian variables of the background).
+- Monotone front: stable. The linearized equation conserves ∫φ²/θ₀′, and the equation for the level curves, ∂_t h = (1/2π)∬(h_x−h_x′)/√((x−x′)²+(h−h′)²) dx′dq′, is antisymmetric in L²(dx dq). Errors that are powers of 1/M are harmless. Best candidate for a proof with Sobolev norms.
 
-## 3. Beyond M
-Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate a/δ. J generations would give M^{J-}, and nested layers present at time 0 at most exp(c log² M). Needs control of unstable modes at each generation.
+## 4. A background that is flat near the saddles
+Checkerboard of small vortices ±Γ of radius r_v = (log M)^{-1/2} at (±π/2, ±π/2). Each centre is a 4-fold point, so the strain there vanishes to leading order; the second moment grows only at the rate O(r_v²), and the vortices stay confined for the time log M. θ = const near the grid lines, so a perturbation there is exactly transported (no viscosity). No stability theory for a steady state is needed. Cost: a power of log M in the gradient.
+
+## 5. Front scenario
+θ = vortices + b·sgn(sin y) smoothed at width h₀. At O = (0,0) the front along y = 0 is compressed exponentially; the plateaus ±b persist until front material returns to O, that is for R ≤ h₀^{-3+}. Viscosity: h₀/R ≥ κ·polylog. This would give the ratio R = M^{3/4-}.
+Needed: (a) regularity of the front along itself near O (energy estimate for h); (b) no return before the time T; (c) viscosity.
+
+## 6. Beyond M
+Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate b/width. J generations would give M^{J-}; nested layers present at time 0 give at most exp(c log² M). Needs control of the unstable modes at each generation.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 of `paper/bumps-for-measures` (problem N019)
 
-22 December 2026. Start 03:15 PT, first complete version 04:05 PT. The report of the second audit was not opened.
+22 December 2026. Start 03:15 PT, FINAL VERSION 04:05 PT. The report of the second audit was not opened.
 
 **Audited file:** `main.tex`, md5 `0defab31ca602c30a0960071da03ed80` (18 pages, 33 references), the same at the start and at the end of the audit. `main.pdf` (md5 `aa2fa58ca255d966ca89b72a02d7e532`) has the same text as a new build.
 
@@ -155,11 +155,11 @@ Titles, volumes, issues, pages, years and DOIs of all journal references agree w
 
 ## 7. Novelty
 
-Searches on 22 December 2026: arXiv (about 30 queries: bump conditions and measures, general or singular measures and two-weight problems, sparse domination and measures, entropy bumps, direct comparison bumps, all two-weight papers since September 2025), Crossref, zbMATH, HAL, DataCite with Zenodo, the papers that cite [NRTV] and [Le22] in a citation index, web.
+Searches on 22 December 2026: arXiv (about 25 queries: bump conditions and measures, general or singular measures and two-weight problems, sparse domination and measures, entropy bumps, direct comparison bumps, and all 38 papers in classical analysis since January 2025 with "two-weight" in the abstract), Crossref, zbMATH, HAL, DataCite with Zenodo, the papers that cite [NRTV] and [Le22] in a citation index, web.
 
 * No earlier bump condition for \(T_\mu\) and measures with a singular part, no earlier version of Theorem 1.2, and no exact condition for functions of the averages were found.
 * The closest results are those the paper quotes: [Ra] (sparse operators, \(p<q\), general measures), [Le22, Theorem 4.1] and [Le22, (6.4)]. Lerner's Theorem 4.1 does not give Proposition 7.2 even for weights, because it loses a factor for averages below 1 (example: \(\theta(t)=\log t\,(\log\log t)^{3/2}\) for large \(t\)).
-* Not relevant after a look: Cen (arXiv:2611.22097), Conde-Alonso, Monti and Rizzo (arXiv:2610.08211), Li, Shen, Sawyer and Wick (arXiv:2610.16123), two notes of He on fractional operators (Zenodo, December 2026).
+* Not relevant after a look: Cen (arXiv:2611.22097), Conde-Alonso, Monti and Rizzo (arXiv:2610.08211), Li, Shen, Sawyer and Wick (arXiv:2610.16123), Bortz, Moen and Olivo (arXiv:2603.05382, Riesz potentials), two notes of He on fractional operators (Zenodo, December 2026).
 * Not accessible: A. Volberg, *A bump theorem for weighted embeddings and maximal operator* (2017). Title and keywords point to Orlicz bumps for weights and the maximal operator.
 
 ## 8. House style
@@ -172,3 +172,16 @@ Searches on 22 December 2026: arXiv (about 30 queries: bump conditions and measu
 ## 9. Numerical checks (not part of any proof)
 
 `check_statements.py`: (1) Proposition 7.3 for \(p=1.5,2,3\): for given \(\mu\) and \(\mathcal S\) the extremal \(\nu\) is computed exactly; the quotient of the two sides stays below 0.6, 0.9 and 3.1 up to depth 15. (2) The inequality for \(\tilde\psi\) in Proposition 7.1(b): 200000 random pairs, no violation. (3) Lemmas 2.1, 2.2. (4) The point masses in Theorems 1.1(b), 1.4(d); the Cantor pair. (5) Lemma 2.5 for \(p=2\). (6) The extension in 5.1 for \(p=1.25,1.5,1.8\).
+
+## 10. md5
+
+| File | md5 |
+|---|---|
+| `main.tex` (audited, unchanged) | `0defab31ca602c30a0960071da03ed80` |
+| `main.tex` after `fixes.diff` | `23ae83fabc807a3d4945ca78ec462fea` |
+| `code_audit1/fixes.diff` | `3623e488265890ee7b463c24867d1374` |
+| `code_audit1/optional_1_all_exponents.diff` | `77d2767f3c54f02a0f476804d4fc7e06` |
+| `code_audit1/optional_2_main_result.diff` | `65873fd43c697c8aea45239c171fbe4c` |
+| `code_audit1/optional_2_without_1.diff` | `48f217bd1e81e0209d4d1fe34e9b14d3` |
+| `code_audit1/optional_3_one_condition.diff` | `0a9a3b93abe676cd3b17dfe916dac9f2` |
+| `code_audit1/check_statements.py` | `90d0e6bca2f2109c06ca100e9c034408` |

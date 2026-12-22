@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary spectra and quantitative uniqueness on the circle).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. Chapter~3, \S3.4, Corollary~3.7 and the remark after it; Chapter~4, \S4.3 (``The Mandelbrojt theorem'').\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a)~the power $2$ holds without loss, $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2/\mu(E)^2\}$ with an absolute constant $C$, and $4/p$ is admissible in place of $4/p+\varepsilon$ when the differences form a $\Lambda(p)$-set; (b)~the power $1$ of $1/\mu(E)$, up to a logarithmic factor, holds for unions of $K$ arcs (factor $\log K$), for every measurable $E$ when $\Lambda$ lies in an interval of length $N$ (factor $\log N$), and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; whether $\beta^*<2$ remains open; paper on~(b) final --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a)~the power $2$ holds without loss, $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2/\mu(E)^2\}$ with an absolute constant $C$, and $4/p$ is admissible in place of $4/p+\varepsilon$ when the differences form a $\Lambda(p)$-set; (b)~the power $1$ of $1/\mu(E)$, up to logarithmic factors, holds for unions of $K$ arcs, for every measurable $E$ when $\Lambda$ lies in an interval of length $N$, and uniformly on periodic Swiss-cheese sets, while the exceptional subspace in Nazarov's scheme cannot be made smaller; whether $\beta^*<2$ remains open; paper on~(b) final. Sharper form of the first two bounds in~(b), checked by a second reading and by an independent reconstruction: $\log C(E,\Lambda)\le C\,\frac{R(\Lambda)}{\mu(E)}\log(2K)$ for unions of at most $K$ arcs, and the same with $N$ in place of $K$ for every $E$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -126,7 +126,43 @@ Let $\delta<1$; then $\omega(\delta)=\frac{|E|}{16n}$. Let $U$ be the union of a
 
 \emph{Credit.} The scheme (a finite number of exceptional directions, linear combinations of shifts, growth of the set $E$ in small steps) is that of Nazarov's proof of \cite[Theorem~3.6]{N93}. There one step costs $\exp(O(n\log\frac n{\mu(E)}))$ with $n\asymp R/\mu(E)$, which gives the bound of \cite{Kov} with the logarithm. The new point is a step that costs only $C^n$. A different proof of the theorem follows from Proposition~4.3, Lemma~4.5 and Proposition~5.2 of the second paper quoted at the end of this section, with other parameters; the covering argument in Step~2 is taken from there. As far as we can tell, \eqref{eq:two} and \eqref{eq:lambdap} are new.
 
-\subsection*{The power $1$ for classes of sets and spectra}
+\subsection*{Unions of arcs and bounded spectra: the power $1$ with one logarithm}
+\begin{theorem*}
+Let $\Lambda\subset\Z$ with $1\le R(\Lambda)<\infty$, write $R=R(\Lambda)$, and let $E\subset\mathbb T$ be measurable with $\mu(E)>0$. There is an absolute constant $C$ such that the following holds.
+\begin{itemize}
+\item[(a)] If $E$ is a union of at most $K$ arcs, $K\ge1$, then
+\begin{equation}\label{eq:arcs}
+\log C(E,\Lambda)\le C\,\frac{R}{\mu(E)}\,\log(2K).
+\end{equation}
+\item[(b)] If $\Lambda$ lies in an interval of length $N\ge1$, then $\log C(E,\Lambda)\le C\,\frac{R}{\mu(E)}\log(2N)$, without further conditions on $E$.
+\end{itemize}
+\end{theorem*}
+For $K=1$ and $R=1$ the order $1/\mu(E)$ is right, see item (5) of the next subsection.
+
+\begin{proof}
+We keep the notation of the previous proof and use its Steps 1, 2 and 4.
+
+(a) We add the end points of the arcs to $E$ and assume $E\ne\mathbb T$. Let $\ell_0=\frac{|E|}{2K}$, and let $F_0$ be the union of the components of $E$ of length at least $\ell_0$. The other components have total length less than $K\ell_0=\frac12|E|$, so $|F_0|\ge\frac12|E|$; and $C(E,\Lambda)\le C(F_0,\Lambda)$.
+
+\emph{One step.} Let $F\ne\mathbb T$ be a finite union of disjoint closed arcs of length at least $\ell$, where $0<\ell<1$. Let $f\in L^2_\Lambda$, $f\ne0$, $I=\int_F|f|^2$ and $n=\lfloor8R/|F|\rfloor$. For $s_0,\dots,s_n\in[0,\frac\ell2]$ the set $E'=\bigcap_k(F-s_k)$ contains $[a,b-\frac\ell2]$ for every component $[a,b]$ of $F$, so $|E'|\ge\frac12|F|$. By Step~4 there is a subspace $V$ for $E'$ as in Step~2 with $\dim V\le4R/|E'|\le8R/|F|$, hence $\dim V\le n$, and as in Step~2 there is a unit vector $a\in\C^{n+1}$ with $\|\sum_ka_kv_{s_k}\|^2\le\kappa^2:=4(n+1)I/|F|$. So Step~1 can be used for $F$ with $\delta=\ell/8$. We apply it to the arcs of length $\ell/8$ whose midpoints are the end points of the components of $F$. At least half of each of these arcs lies in $F$. No point lies in three of them: otherwise three end points would lie on an arc of length $\ell/8$, and one of the two arcs between the middle one and its neighbours would contain a whole component of $F$, whose length is at least $\ell$. Since $1/|F|\le n+1$, we obtain
+\[
+\int_{F^+}|f|^2\le I+C^n(I+\kappa^2)\le C^nI,\qquad F^+=\Bigl\{x:\operatorname{dist}(x,F)\le\frac\ell{16}\Bigr\}.
+\]
+The set $F^+$ is $\mathbb T$ or a finite union of disjoint closed arcs of length at least $\frac98\ell$.
+
+\emph{Iteration.} Let $F_{i+1}=F_i^+$ and $\ell_i=(\frac98)^i\ell_0$. As long as $F_i\ne\mathbb T$, we have $|F_i|\ge\max\{\frac12|E|,\ell_i\}$. So $F_i=\mathbb T$ for some $i$, and
+\[
+\log C(E,\Lambda)\le C\sum_{i:\,F_i\ne\mathbb T}\frac R{|F_i|}\le\frac{2CR}{|E|}\sum_{i\ge0}\min\Bigl\{1,K\Bigl(\frac89\Bigr)^i\Bigr\}\le\frac{CR}{|E|}\log(2K).
+\]
+
+(b) After multiplication by an exponential we have $\Lambda\subset[0,N]$. Let $f\in L^2_\Lambda$, $f\ne0$; then $|f|^2$ is a trigonometric polynomial of degree at most $N$. If it is constant, then $\|f\|^2=|E|^{-1}\int_E|f|^2$, and $\log\frac1{|E|}\le\frac R{|E|}$. Otherwise its level sets are finite, so there is $c$ such that $F=\{|f|^2\le c\}$ has measure $|E|$. Then $F\setminus E$ and $E\setminus F$ have the same measure, $|f|^2\le c$ on the first set and $|f|^2>c$ on the second; hence $\int_F|f|^2\le\int_E|f|^2$. As $|f|^2-c$ has at most $2N$ zeros, $F$ is a union of at most $N$ arcs and finitely many points. By (a), $\|f\|^2\le C(F,\Lambda)\int_F|f|^2\le C(F,\Lambda)\int_E|f|^2$ with $\log C(F,\Lambda)\le C\frac R{|E|}\log(2N)$. (The set $F$ depends on $f$; the bound does not.)
+\end{proof}
+
+\emph{Credit.} For one arc \eqref{eq:arcs} is classical up to the dependence on $R$ (Mandelbrojt's theorem \cite{Man}). With $\log(2K)+\log\frac{2R}{\mu(E)}$ in place of $\log(2K)$, and the same for $N$, the bounds are in item (3) of the next subsection, and the sublevel set in the proof of (b) is taken from there. The proof above was read line by line by a second reader. A second proof was found independently, from the statement alone; it uses equally spaced shifts and a difference equation in place of Step~1. As far as we can tell, (a) for $K\ge2$ and (b) are new.
+
+\emph{The factor $\log(2K)$.} We do not know whether it is needed. For very large $K$ it is not of the right order: by \eqref{eq:two} and \eqref{eq:arcs}, $\log C(E,\Lambda)\le C\frac R{\mu(E)}\min\{\log(2K),\frac R{\mu(E)}\}$. On the other hand, if the bound $C\frac R{\mu(E)}$ holds for all finite unions of arcs, then it holds for all measurable sets: for a trigonometric polynomial $f$ replace $E$ by $\{|f|^2\le c\}$ as in the proof of (b), and use that these $f$ are dense in $L^2_\Lambda$. So if the factor can be dropped for all $K$, then $\beta^*=1$.
+
+\subsection*{The power $1$ for classes of sets and spectra, with explicit constants}
 \begin{quote}
 \textbf{Answer (partial).} Let $R\ge1$ be an integer with $R(\Lambda)\le R$, let $E\subset\mathbb T$ be measurable with $0<\mu=\mu(E)<1$, and put
 $n=[8R/\mu]$, $E_t=\bigcap_{k=0}^n(E-kt)$ and $\tau_E=\sup\{\tau\in(0,1]:\mu(E_t)\ge\frac\mu2\text{ for all }t\in(0,\tau)\}$ (the finest scale of $E$
@@ -136,7 +172,7 @@ seen by Nazarov's argument). The absolute constants are $A''=5.3\cdot10^6$ and $
 $0<t<\tau$, of $f\in L^2(\mathbb T)$ has a normalized linear combination of norm at most $\kappa$, and $\int_G|f|^2\le\tilde\kappa^2$ on a set
 $G$ of measure $\gamma>0$, then $\|f\|_2^2\le(A''n^2/(\tau\gamma))^{2n}(\tilde\kappa^2+\kappa^2)$.
 \item[(2)] \emph{One step.} $\log C(E,\Lambda)\le2n\log\frac{A''n^2}{\tau_E\,\mu}+\log\bigl(1+\frac{4(n+1)}{\mu}\bigr)$.
-\item[(3)] \emph{Unions of arcs and spectra of bounded span.} If $E$ is a union of at most $K$ arcs, then
+\item[(3)] \emph{Unions of arcs and spectra of bounded span} (the theorem of the previous subsection is stronger, but its constant is not explicit). If $E$ is a union of at most $K$ arcs, then
 \[
 \log C(E,\Lambda)\le\frac{16R}{\mu}\log\frac{A_1KR^3}{\mu^5}+\log\frac{A_1R}{\mu^2};
 \]
@@ -169,14 +205,14 @@ of bounded span and for the Swiss-cheese sets are new. The lower bound $\beta^*\
 sharpness remark); (5) gives it with $R=1$ and an explicit constant. That the exceptional subspace cannot be made smaller is an instance of a known
 phenomenon for concentration operators.
 
-\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; the doubling lemma and the gain lemma of (6); sets with structure at many scales and no
+\noindent\emph{Still open:} whether $\beta^*<2$, that is, whether the power $2$ in \eqref{eq:two} can be lowered for general sets; whether the factor $\log(2K)$ in \eqref{eq:arcs} is needed; the doubling lemma and the gain lemma of (6); sets with structure at many scales and no
 periodicity (``multi-scale dust''), for which a bound $\log C(E,\Lambda)=o(n^2)$ is necessary for $\beta^*<2$; and whether $\beta^*>1$.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/hadamard-log-power/audit\_hostile\_A.md} (Section~7, Proposition~B) and \texttt{targets/hadamard-log-power/second\_check\_proposition\_B.md} for the power~$2$; \texttt{targets/zygmund-exponent/AUDIT.md} for the power~$1$.\\
+Audit records: \texttt{targets/hadamard-log-power/audit\_hostile\_A.md} (Section~7, Proposition~B) and \texttt{targets/hadamard-log-power/second\_check\_proposition\_B.md} for the power~$2$; \texttt{targets/zygmund-special-classes/AUDIT.md} for unions of arcs and bounded spectra; \texttt{targets/zygmund-exponent/AUDIT.md} for the last subsection.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent/main.pdf}, version~1.3, 18~pp.; paper final, passed two independent paper audits; versions~1.2 and~1.3 add notes on the power~$2$ without loss and on \cite{Kov}).\\
 Paper used for the second proof: Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series} (\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, version~1.1, 10~pp.; paper final).\par}
 

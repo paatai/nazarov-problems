@@ -2,8 +2,8 @@
 (1) psi-hat_l(tau) of the three certificates by direct quadrature of the DEFINITION
        int_R int_{S^{d-1}} Phi(e^t, e^-t, 2cosh t - 2 w.e) P_l(w.e) e^{-i tau t} dsigma dt
     compared with the closed form (Lemma 5) times the exact polynomial h_l(tau^2) of verify_certificates.py.
-(2) the averaging of Section 3 for a non-integer dimension j: A T_s = const T_{s0}, invariance under vertex permutations,
-    and non-negativity of the coefficients c_{l'}(l,tau).
+(2) the averaging of Section 3 for a non-integer dimension j: A T_s = const T_{s0}; Gaussian test of the invariance of
+    the measure m_j under permutations of the vertices 0, a, b; non-negativity of the coefficients c_{l'}(l,tau).
 """
 import json
 import math
@@ -74,9 +74,9 @@ def part1():
 def part2():
     d0, s0, k, j = 3, 1.6, 2, 1.5
     s, d = s0 + j, d0 + k
-    r, wr = panels(np.r_[0, np.geomspace(1e-7, 1e5, 60)], 8)
+    r, wr = panels(np.r_[0, np.geomspace(1e-5, 1e5, 26)], 6)
     # angle between a and b: dm_j = r^{j-1} q^{j-1} |sin f|^{j-2} dr dq df (times 2 pi); f = pi v^2/(v^2+(1-v)^2)-type grading
-    y, wy = panels(np.r_[0, np.geomspace(1e-12, 0.5, 40)], 8)
+    y, wy = panels(np.r_[0, np.geomspace(1e-9, 0.5, 13)], 6)
     f = np.pi * np.r_[y, 1 - y]
     sinf = np.sin(np.pi * np.r_[y, y])
     wf = np.pi * np.r_[wy, wy] * sinf ** (j - 2)
@@ -89,10 +89,11 @@ def part2():
 
     T = lambda P, Q, R, s: (P + Q - R) / 2 * (P * Q) ** (-(s + 1) / 2)
     tri = [(1, 1, 1), (1, 2, 1.5), (0.5, 1.2, 2.5), (1, 0.3, 0.5)]
-    print("(2) A T_s / T_{s0}:", [round(avg(lambda P, Q, R: T(P, Q, R, s), *x) / T(*x, s0), 6) for x in tri])
-    B = lambda P, Q, R: (P * Q) ** (-s / 2) * (1 + (P + Q) / (P + Q + R)) ** 2
-    B1 = lambda P, Q, R: B(P, R, Q)
-    print("    (AB)(P,R,Q) / A(B(P,R,Q)):", [round(avg(B, x[0], x[2], x[1]) / avg(B1, *x), 6) for x in tri])
+    print("(2) A T_s / T_{s0}:", [round(float(avg(lambda P, Q, R: T(P, Q, R, s), *x) / T(*x, s0)), 6) for x in tri])
+    ab = rr ** 2 + qq ** 2 - 2 * rr * qq * cosf
+    g = lambda x, y_, z: (WW * np.exp(-x * rr ** 2 - y_ * qq ** 2 - z * ab)).sum() * (x * y_ + y_ * z + z * x) ** (j / 2)
+    print("    int exp(-x|a|^2-y|b|^2-z|a-b|^2) dm_j * (xy+yz+zx)^(j/2):",
+          [round(float(g(*x)), 7) for x in ((1, 1, 1), (1, 2, 0.5), (2, 0.5, 1), (0.5, 1, 2), (3, 0.2, 0.4), (0.2, 0.4, 3))])
     c, wc = np.polynomial.legendre.leggauss(12)
     for l, tau in ((0, 0.0), (1, 0.0), (2, 0.0), (2, 1.5), (3, 1.0)):
         lam = (d - 2) / 2

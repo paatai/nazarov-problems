@@ -27,11 +27,16 @@ def run(eta, c, n1, sweeps, rng):
     ex = np.concatenate([loop(q, ks) for q in np.array_split(s, max(1, len(s)//4000))])-2*np.pi*j
     w = np.clip((eta-ex)/(eta/2), 0, 1); w[~np.isfinite(ex)] = 0; on = w > 0
     print(f'eta={eta:g} (proposal t={c}*eta, modes 2..{n1}, {len(w)} samples, mean weight {w.mean():.3f}); exact excess/Q on the event: min {(ex[on]/Q[on]).min():.4f}, median {np.median(ex[on]/Q[on]):.4f}, max {(ex[on]/Q[on]).max():.4f}; largest Q/t on the event {(Q[on]/(c*eta)).max():.3f}')
-    phis = 2*np.pi*(np.arange(16)+.5)/16; X4 = X2 = 0; ET = {T: 0 for T in (.5, .7, 1.)}
-    for p in phis:
-        wk = np.cos(p+ks*np.pi/2); X = a*np.cos(p)+2*(z.real*wk).sum(1); Y = np.cos(p)**2/2+np.sin(p)**2+(wk**2).sum()
-        X2 = X2+(X*X-2*Y)/16; X4 = X4+(X**4-12*X*X*Y+12*Y*Y)/16
-        for T in ET: ET[T] = ET[T]+np.exp(T*X-T*T*Y)/16
+    # average over 12 phases phi and over 12 rotations of the loop about 0 (the length is invariant)
+    on = np.where(on)[0]; aa = a[on]; zz = z[on]; x2 = x4 = 0; et = {T: 0 for T in (.5, .7, 1.)}; off = rng.random(len(on))*2*np.pi/12
+    for q in range(12):
+        zr = np.real(zz*np.exp(1j*np.outer(off+2*np.pi*q/12, ks)))
+        for p in 2*np.pi*(np.arange(12)+.5)/12:
+            wk = np.cos(p+ks*np.pi/2); X = aa*np.cos(p)+2*(zr@wk); Y = np.cos(p)**2/2+np.sin(p)**2+(wk**2).sum()
+            x2 = x2+(X*X-2*Y)/144; x4 = x4+(X**4-12*X*X*Y+12*Y*Y)/144
+            for T in et: et[T] = et[T]+np.exp(T*X-T*T*Y)/144
+    def full(v): f = np.zeros(S*Ch); f[on] = v; return f
+    X2 = full(x2); X4 = full(x4); ET = {T: full(v) for T, v in et.items()}
     W = w.reshape(S, Ch)
     def ratio(f):   # ratio estimator, error from the independent chains
         A = (w*f).reshape(S, Ch).mean(0); B = W.mean(0); q = A.sum()/B.sum(); return q, np.std(A-q*B, ddof=1)/np.sqrt(Ch)/B.mean()
@@ -39,4 +44,4 @@ def run(eta, c, n1, sweeps, rng):
     print('   nu(T)/nu(0)-1: '+', '.join(f'T={T}: {ratio(v)[0]-1:+.4f}+-{ratio(v)[1]:.4f}' for T, v in ET.items()))
 if __name__ == '__main__':
     rng = np.random.default_rng(11); sw = int(sys.argv[1])
-    for eta, c, n1 in ((1.5, 3., 12), (1., 2.5, 12), (.6, 2.2, 12), (.3, 1.8, 12), (.1, 1.5, 12), (.03, 1.3, 13), (.01, 1.2, 14), (.001, 1.1, 14)): run(eta, c, n1, sw, rng)
+    for eta, c, n1 in ((1.5, 1.25, 12), (1., 1.25, 12), (.6, 1.25, 12), (.3, 1.2, 12), (.1, 1.15, 12), (.03, 1.12, 13), (.01, 1.1, 14), (.001, 1.05, 14)): run(eta, c, n1, sw, rng)

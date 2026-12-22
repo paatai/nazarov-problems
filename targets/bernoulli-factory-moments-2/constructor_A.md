@@ -2,11 +2,16 @@ Curated by Paata Ivanisvili
 
 # N186. Bernoulli factories with a finite α-th moment: a complete characterization by local approximation
 
-Constructor A, 22 December 2026, started 02:46 PT, this version 03:57 PT. Problem: Holtz–Nazarov–Peres, *New coins from old, smoothly*, Section 7, last paragraph.
+Constructor A, 22 December 2026, started 02:46 PT, this version @@TIME@@ PT. Problem: Holtz–Nazarov–Peres, *New coins from old, smoothly*, Section 7, last paragraph.
 
-**Status: PROVED (needs hostile audit and blind reconstruction).** For every $\alpha>0$ and every continuous $f:[0,1]\to(0,1)$ it is characterized when $f$ has a factory with $\sup_p\mathbf E_pN^\alpha<\infty$, and when it has one with $\mathbf E_pN^\alpha<\infty$ for every $p\in[0,1]$. The condition involves only the errors $b_n(f;p)$ of local approximation of $f$ by polynomials on the intervals $[p-\Delta_n(p),p+\Delta_n(p)]$ with the step $\Delta_n$ of the source, and the behaviour of $f$ at the two end points. It is none of the natural conditions $B^{2\alpha}_{\infty,1}$, $B^{2\alpha}_{\infty,\infty}$, $F^{2\alpha}_{\infty,1}$. The conjectured atomic condition of type $L^\infty(\ell^1)$ is necessary, but it is not sufficient, not even for the pointwise property (Theorem 2). With tails of order $2\alpha$ and an additional iterated-logarithm factor it is sufficient (Corollary E). Not claimed: values of constants, a formula for the best funnels in Theorem 1.
+**Status: PROVED (needs hostile audit and blind reconstruction).** For every $\alpha>0$ and every continuous $f:[0,1]\to(0,1)$ it is characterized when $f$ has a factory with $\sup_p\mathbf E_pN^\alpha<\infty$, and when it has one with $\mathbf E_pN^\alpha<\infty$ for every $p\in[0,1]$. The condition involves only the errors $b_n(f;p)$ of local approximation of $f$ by polynomials on the intervals $[p-\Delta_n(p),p+\Delta_n(p)]$ with the step $\Delta_n$ of the source, the behaviour of $f$ at the two end points, and, for every pair (scale $m$, point $y$), an order of the coarser scales. It is none of the natural conditions $B^{2\alpha}_{\infty,1}$, $B^{2\alpha}_{\infty,\infty}$, $F^{2\alpha}_{\infty,1}$. The conjectured atomic condition of type $L^\infty(\ell^1)$ is necessary, but it is not sufficient, not even for the pointwise property (Theorem 2). With tails of order $2\alpha$ and an additional iterated-logarithm factor it is sufficient (Corollary E). Not claimed: values of constants, a formula for the best order of the scales in Theorem 1.
 
-**Credit.** The construction of Section 6 (expansion in heights, stopping when the survival bound falls below the height, almost unbiased Bernstein estimates) and the idea to dominate the local errors by the survival function of a stopping time are taken from Section 5 of the report `catalog/recheck/deep_check_N186_B.md`, which proves such a theorem for $\alpha<1$ and, for $\alpha\ge1$, for functions that are smooth near $0$ and $1$. I checked it line by line and rewrote it. New here: the end points for all $\alpha$, the criterion without stopping times (funnels), the simplified likelihood lemma, the short proof that bounded atomic sums do not suffice. The tree of bumps in Section 8 is a variant of the example of Long's preprint (his Theorem 2.5).
+**Credit, and relation to report B.** The first complete characterization is due to the report `catalog/recheck/deep_check_N186_B.md`, Section 5 ("inert majorants" of the numbers $b_n$). The version of it that I used (read at about 02:50 PT) proved this for $\alpha<1$ and, for $\alpha\ge1$, for functions that are smooth near $0$ and $1$. Its final version (03:33 PT) proves it for every $\alpha>0$ with the end points, for (U) and (P) (his Theorems A and B); I read it only at 04:05 PT, after the proof below was complete.
+
+- Taken from report B: the idea to dominate $b_n$ by survival functions, and the construction of Section 6 (expansion in heights, stopping when the survival bound falls below the height, almost unbiased Bernstein estimates). I checked these parts line by line and rewrote them for regular rules.
+- Independent of his final version: Section 7 (the end points, all $\alpha$).
+- New here: the criteria 3 and 4 of Theorem 1, in which no stopping time and no inert majorant occurs; Corollary B for every $\alpha$; a short proof of Theorem 2.
+- Known before in substance: Theorem 2 (Long's preprint, Theorem 2.5 and Proposition 2.7; the sharp form with $\omega$, for (U), is Remark 7.10 of the project's paper `paper/factory-moments`), and Corollary E for bumps of small total height (Proposition 7.9 there). So the conjecture on atoms was already refuted by Long's theorem.
 
 ---
 
@@ -25,9 +30,12 @@ $$(\partial)\qquad \sum_{n\in\mathbb D}n^\alpha\omega_e(\tfrac1n)<\infty\ \text{
 
 *Funnels.* A *system of widths* is a family of positive numbers $s_{m,y}(n)$, defined for $(m,y)\in\mathcal Q$ and $n\in\mathbb D$ with $1/v(y)\le n\le m$, such that for every $(m,y)\in\mathcal Q$
 $$\sum_{n\in\mathbb D,\ 1/v(y)\le n\le m}e^{-s_{m,y}(n)^2}\le\tfrac14 .\tag{1.1}$$
-For $c>0$ and $(n,p)\in\mathcal Q$ put
+Fix a number $c>0$, for instance $c=1$. For $(n,p)\in\mathcal Q$ put
 $$W_n(p)=\sup\Bigl\{b_m(f;y):\ (m,y)\in\mathcal Q,\ m\ge n,\ nv(y)\ge1,\ \lvert\vartheta(y)-\vartheta(p)\rvert\le c\,s_{m,y}(n)\,n^{-1/2}\Bigr\}.\tag{1.2}$$
 (The set of all $(n,p)$ with $\lvert\vartheta(y)-\vartheta(p)\rvert\le c\,s_{m,y}(n)n^{-1/2}$ is the funnel of $(m,y)$. Taking $(m,y)=(n,p)$ one sees $W_n(p)\ge b_n(f;p)$.)
+
+*Orders of the scales.* For $(m,y)\in\mathcal Q$ let $\pi_{m,y}$ be a one-to-one map of the set $\{n\in\mathbb D:1/v(y)\le n\le m\}$ into $\{1,2,3,\dots\}$, the *rank* of the scale $n$ for $(m,y)$. Put
+$$U_n(p)=\sup\Bigl\{b_m(f;y):\ (m,y)\in\mathcal Q,\ m\ge n,\ nv(y)\ge1,\ \lvert\vartheta(y)-\vartheta(p)\rvert\le c\,\Bigl(\frac{\log(4+\pi_{m,y}(n))}n\Bigr)^{1/2}\Bigr\}.\tag{1.3}$$
 
 *Regular rules.* A rule $T$ is *regular* if $T<\infty$ $\mathbf P_p$-a.s. for every $p\in(0,1)$ and $M_n(p)=\mathbf P_p(T>n)$ satisfies, with constants $\gamma>0$, $c_1>0$, $C_A$:
 
@@ -36,17 +44,19 @@ $$W_n(p)=\sup\Bigl\{b_m(f;y):\ (m,y)\in\mathcal Q,\ m\ge n,\ nv(y)\ge1,\ \lvert\
 
 ## 1.2 Theorem 1 (characterization)
 
-Let $\alpha>0$, let $q\ge0$ be an integer with $q+1>2\alpha$, and let $f:[0,1]\to(0,1)$ be continuous. The following are equivalent.
+Let $\alpha>0$, let $q\ge0$ be an integer with $q+1>2\alpha$, let $c>0$ be fixed, and let $f:[0,1]\to(0,1)$ be continuous. The following are equivalent.
 
 1. **(U)**: $f$ has a factory with $\sup_{p\in[0,1]}\mathbf E_pN^\alpha<\infty$.
 2. $(\partial)$ holds, and there are a regular rule $T$ and $C<\infty$ with $b_n(f;p)\le C\,\mathbf P_p(T>n)$ for all $(n,p)\in\mathcal Q$ and
 $$\sup_{0<p<1}\ \sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\,\mathbf P_p(T>n)<\infty .$$
-3. $(\partial)$ holds, and there are $c>0$ and a system of widths with
+3. $(\partial)$ holds, and there is a system of widths with
 $$\sup_{0<p<1}\ \sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\,W_n(p)<\infty .$$
+4. $(\partial)$ holds, and there are orders $\pi_{m,y}$ of the scales, one for each $(m,y)\in\mathcal Q$, with
+$$\sup_{0<p<1}\ \sum_{n\in\mathbb D,\ nv(p)\ge1}n^\alpha\,U_n(p)<\infty .$$
 
-**The same is true for (P)**: replace "$\sup_{p\in[0,1]}\mathbf E_pN^\alpha<\infty$" by "$\mathbf E_pN^\alpha<\infty$ for every $p\in[0,1]$" in 1, and "$\sup_{0<p<1}\sum\dots<\infty$" by "$\sum\dots<\infty$ for every $p\in(0,1)$" in 2 and 3.
+**The same is true for (P)**: replace "$\sup_{p\in[0,1]}\mathbf E_pN^\alpha<\infty$" by "$\mathbf E_pN^\alpha<\infty$ for every $p\in[0,1]$" in 1, and "$\sup_{0<p<1}\sum\dots<\infty$" by "$\sum\dots<\infty$ for every $p\in(0,1)$" in 2, 3 and 4.
 
-(In the uniform version with $\alpha>1$ the condition $(\partial)$ follows from the rest of 3; see 7.2. The continuity of $f$ is no restriction: if $f$ has a factory, then $f=\sum_n\mathbf P_p(N=n,Y=1)$ and $1-f=\sum_n\mathbf P_p(N=n,Y=0)$ are sums of nonnegative polynomials, so both are lower semicontinuous.)
+*Comments.* The conditions 3 and 4 do not depend on $c$, because 1 and 2 do not. In words, 4 says: each pair $(m,y)$ ranks the coarser scales; at the scale of rank $k$ the error $b_m(f;y)$ is charged to all points $p$ at distance at most $c\,(\log(4+k)/n)^{1/2}$. The only freedom is the ranking. With a window of constant size $c\,n^{-1/2}$ instead, the condition is necessary and not sufficient (Corollary C, Theorem 2); with the natural ranking $\pi_{m,y}(n)=1+\log_2\frac mn$ it is sufficient and not necessary in general (Corollary B). By Whitney's theorem $b_n(f;p)$ is comparable, with constants depending only on $q$, to the largest finite difference $\lvert\Delta_h^{q+1}f(x)\rvert$ with $[x,x+(q+1)h]\subset I_n(p)$; so 3 and 4 are conditions on the finite differences of $f$. In the uniform version with $\alpha>1$ the condition $(\partial)$ follows from the rest of 3 or 4; see 7.2. The continuity of $f$ is no restriction: if $f$ has a factory, then $f=\sum_n\mathbf P_p(N=n,Y=1)$ and $1-f=\sum_n\mathbf P_p(N=n,Y=0)$ are sums of nonnegative polynomials, so both are lower semicontinuous.
 
 ## 1.3 Theorem 2 (bounded atomic sums do not suffice)
 

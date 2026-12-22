@@ -52,11 +52,11 @@ def check_b(s, kap, P=1.3, w=0.45):
     Q_mell, parts = 0, []
     for l in range(0, 40):
         pl = 2 * np.pi * np.sqrt((2 * l + 1) / (4 * np.pi)) * np.sum(wu * eval_legendre(l, u) * np.exp(-(r[:, None] ** 2 + P ** 2 - 2 * r[:, None] * P * u) / (2 * w * w)), axis=1)
-        g = pl * r ** (2 - sig)
+        g = pl * r ** (3 - sig)  # r^{-sigma} r^{d-1} dr = r^{3-sigma} dr/r for d = 3
         lr = np.log(r)
         F = np.array([simpson(g * np.exp(-1j * x * lr), x=lr) for x in xi])
         # add the piece below r[0]: p_l ~ pl[0] (r/r0)^l
-        F += pl[0] * r[0] ** (2 - sig) * np.exp(-1j * xi * lr[0]) / (l + 2 - sig - 1j * xi + 1e-300)
+        F += pl[0] * r[0] ** (3 - sig) * np.exp(-1j * xi * lr[0]) / (l + 3 - sig - 1j * xi)
         beta = const(3, s, kap) * xi * np.imag(k_l(l, xi, 3, s, kap))
         val = 2 * simpson(beta * np.abs(F) ** 2, x=xi)
         Q_mell += val
@@ -89,6 +89,8 @@ def scan():
 
 
 if __name__ == "__main__":
+    import sys
     for s, kap in ((1.2, 1.6), (1.3, 1.0), (1.1, 0.4), (1.25, 1.45)):
         check_b(s, kap)
-    scan()
+    if "scan" in sys.argv:
+        scan()

@@ -4,11 +4,11 @@ Curated by Paata Ivanisvili
 
 "The local Tb theorem without buffer: the sharp range of exponents", 26 pages. Problem N049, target `local-tb-unbuffered`.
 
-Audited file: `main.tex`, md5 a12033bbc04bead1b050fea041228a8f (1292 lines; the same md5 at the start, 03:32 PT, and at the end, 04:05 PT, 22 December 2026). The report `AUDIT_paper_2.md` and the file `blind_reconstruction_C.md` were not opened before this report was saved.
+Audited file: `main.tex`, md5 a12033bbc04bead1b050fea041228a8f (1292 lines; the same md5 at the start, 03:32 PT, and at the end, 04:01 PT, 22 December 2026). The report `AUDIT_paper_2.md` and the file `blind_reconstruction_C.md` were not opened before this report was saved.
 
 ## 1. Verdict
 
-**ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 6 (plus 2 optional sentences).**
+**ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 6 (plus 3 optional additions).**
 
 I read every proof line by line twice and re-derived every formula. I found no mistake and no gap in the mathematics. The six fixes are clarifications of one phrase or one sentence each. They are in `code_audit1/fixes.diff`.
 
@@ -30,7 +30,7 @@ Yes, completely: for every pair p, q in (1, infinity) and every dimension.
 
 *The question.* arXiv:1206.0907, version 1, Remark 2.10 (p. 3): "Whether one can remove the word 'buffered' from Theorem 2.9 for general exponents remains open." Version 2, Remark 2.11 (p. 4): "Our argument still requires the buffering for general exponents." Both sentences are quoted correctly in the paper, and Theorem 2.9 of version 1 is Theorem 2.10 of version 2, which is Theorem A of the paper.
 
-*The setting.* In both versions of the source Definition 2.3 says that an accretive system is "a family of functions b_Q, indexed by all **dyadic** cubes Q". The kernel is assumed to be bounded, but only qualitatively, and the bound for the norm depends only on the constants in the hypotheses. This is the setting of the paper. So a negative answer needs a sequence of bounded kernels with uniform constants and unbounded norms, and test functions on dyadic cubes. This is the first part of Theorem 2.
+*The setting.* In both versions of the source Definition 2.3 says that an accretive system is "a family of functions b_Q, indexed by all **dyadic** cubes Q" (emphasis added). The kernel is assumed to be bounded, but only qualitatively, and the bound for the norm depends only on the constants in the hypotheses. This is the setting of the paper. So a negative answer needs a sequence of bounded kernels with uniform constants and unbounded norms, and test functions on dyadic cubes. This is the first part of Theorem 2.
 
 *The answer.*
 
@@ -87,13 +87,17 @@ New: `was withdrawn \cite{LV}`
 Old: `The law of $z$ is that of $\cos(2\pi Y)$, where $Y$ is uniformly distributed on`
 New: `The law of $z$ is that of $\cos(2\pi\Theta)$, where $\Theta$ is uniformly distributed on`
 
-### OPTIONAL (`code_audit1/optional_1.diff`, to be applied after `fixes.diff`; also 26 pages, no warnings)
+### OPTIONAL
+
+O1 and O2: `code_audit1/optional_1.diff`. O3: `code_audit1/optional_2.diff`. Both are to be applied after `fixes.diff`, in any order; all combinations give 26 pages without warnings.
 
 **O1. The systems of Theorem 5 are buffered.** This makes Theorem 5 stronger, and it shows that the *dual* exponents in Theorem A cannot be replaced by (s,s), with or without a buffer. By Hardy's inequality (source, Remark 2.11, valid for every u in (1, infinity)) every (p,u)-system with u <= p is buffered.
 Old: `So $(s,s)$-accretive systems for $T$ and $T^*$ do not imply boundedness if $s<2$.`
 New: the same, then `A buffer does not help here: by Hardy's inequality \cite[Remark~2.11]{HN} all $(s,s)$-accretive systems are buffered.`
 
 **O2. Dimension of the dyadic theorem.** Auscher, Hofmann, Muscalu, Tao and Thiele write "we shall simplify matters and only work in one dimension". The paper could add after the citation of Theorem 6.8: `, which they write down in dimension one`.
+
+**O3. A stronger form of Theorem 2 that the proof gives at once.** In (6.1) and (8.11) one may take any finite u >= max{p',q'} instead of u = max{p',q'}. Outside X_Q the functions T f^1_Q and T^* f^2_Q are bounded by C, on X_Q by CG, and |X_Q| G^u <= C|Q|. So for every given u < infinity the counterexamples have 1_Q T b^1_Q and 1_Q T^* b^2_Q bounded in the normalized L^u(Q), with C = C(d,p,q,u). This holds for the dyadic cubes and all p, q (Section 7), and for all cubes if p, q < 2. In words: a stronger testing condition on Q does not replace the buffer. The diff adds two sentences after Theorem 2 and changes the definition of u in Sections 6.1 and 8.4. (I did not examine u = infinity.)
 
 ## 4. Theorem 1(b): the points that were checked
 
@@ -141,7 +145,7 @@ Own programs in `code_audit1/`, one process, low priority.
 - Martikainen, Mourgoglou and Tolsa: Theorems 3.1 and 4.6, the range (1.7), all truncations, antisymmetric kernels with p = q. Correct.
 - Merlo, Mourgoglou and Puliatti, version 2: Corollary 1.5 and the statement on p. 10. Correct.
 - Auscher, Hofmann, Muscalu, Tao and Thiele: Theorem 6.8 (p = q = 2), the remarks after its proof (all p, q; the dual exponents "are necessary to control such expressions as" the pairing of T b^1 and b^2). Correct; dimension one, see O2.
-- Lacey and Vähäkangas: withdrawn, see issue 5.
+- Lacey and Vähäkangas: Theorem 1.3 of version 1 is the claim for (u,u)-systems, 1 < u < infinity, as the paper says. The record says "withdrawn by Michael T. Lacey" and gives the reason: "The argument fails, due to a casual use of the classical Cotlar inequality". See issue 5. By Theorem 5 of the paper the claim itself is false for u < 2.
 - The bibliographic data of all references were compared with publisher records. Correct.
 - Not opened: Hofmann (2010), Nazarov-Treil-Volberg (2002), Christ (1990), Auscher-Yang (2009). What the paper says about them agrees with what Hytönen and Nazarov say.
 - A search on 22 December 2026 found no earlier counterexample and no earlier theorem without buffer in the range of Theorem 1.
@@ -152,4 +156,4 @@ Author line and PDF author: "Curated by Paata Ivanisvili". The disclosure senten
 
 ## 9. Files
 
-`code_audit1/fixes.diff` (md5 ba8e4a3aca4e3a68071c5069f9114fe6), `code_audit1/optional_1.diff` (md5 ca4b856fc557c8dc8992af7ffc5ea013), `walk.py`, `walk.txt`, `chains.py`, `chains.txt`, `exchange_zones.py`, `exchange_zones.txt`, `resets.py`, `resets.txt`.
+`code_audit1/fixes.diff` (md5 ba8e4a3aca4e3a68071c5069f9114fe6), `code_audit1/optional_1.diff` (md5 ca4b856fc557c8dc8992af7ffc5ea013), `code_audit1/optional_2.diff` (md5 f278c5fd55931ab54561612bc5e4f81b), `walk.py`, `walk.txt`, `chains.py`, `chains.txt`, `exchange_zones.py`, `exchange_zones.txt`, `resets.py`, `resets.txt`.

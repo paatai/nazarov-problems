@@ -1,0 +1,36 @@
+1. / 2.
+R=20: C_1 >= 0.6473
+   K= 3: max HS^2/(tr^2/R + K^6/R^3) = 0.508;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0178
+   K= 6: max HS^2/(tr^2/R + K^6/R^3) = 0.286;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0033
+   K=12: max HS^2/(tr^2/R + K^6/R^3) = 0.026;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0003
+R=60: C_1 >= 0.6408
+   K= 3: max HS^2/(tr^2/R + K^6/R^3) = 0.536;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0171
+   K= 6: max HS^2/(tr^2/R + K^6/R^3) = 0.491;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0030
+   K=12: max HS^2/(tr^2/R + K^6/R^3) = 0.127;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0003
+R=180: C_1 >= 0.6371
+   K= 3: max HS^2/(tr^2/R + K^6/R^3) = 0.540;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0179
+   K= 6: max HS^2/(tr^2/R + K^6/R^3) = 0.534;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0029
+   K=12: max HS^2/(tr^2/R + K^6/R^3) = 0.394;  trace 0: max HS^2 R^3/(K^6 max|alpha|^2) = 0.0005
+3.
+R=10000 W=3000 A=10.0 theta0=0.0300 theta0*W=90 q=0.111 packets 57, relative entropy bound C_0(2W/pi + AR/W) = 1943 = 0.648 W
+   x=(0.00R,0.00W): Var B/b0=1.000000 Var d1B/b0=0.999897 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-1.0e-33
+   x=(0.00R,0.50W): Var B/b0=1.000000 Var d1B/b0=0.999896 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=1.2e-17
+   x=(0.00R,0.60W): Var B/b0=1.000000 Var d1B/b0=0.999896 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-1.0e-17
+   x=(0.00R,0.80W): Var B/b0=0.999965 Var d1B/b0=0.999862 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=1.7e-17
+   x=(0.00R,1.00W): Var B/b0=0.374279 Var d1B/b0=0.374246 Var d2B/(b0 th0^2)=0.0609 E|d11B+B|^2/(b0 th0^4)=0.0111 Cov(B,d1B)=-1.6e-17
+   x=(0.00R,1.20W): Var B/b0=0.000006 Var d1B/b0=0.000006 Var d2B/(b0 th0^2)=0.0000 E|d11B+B|^2/(b0 th0^4)=0.0000 Cov(B,d1B)=5.5e-21
+   x=(0.00R,1.40W): Var B/b0=0.000000 Var d1B/b0=0.000000 Var d2B/(b0 th0^2)=0.0000 E|d11B+B|^2/(b0 th0^4)=0.0000 Cov(B,d1B)=-1.9e-21
+   x=(0.00R,1.80W): Var B/b0=0.000000 Var d1B/b0=0.000000 Var d2B/(b0 th0^2)=0.0000 E|d11B+B|^2/(b0 th0^4)=0.0000 Cov(B,d1B)=-2.4e-22
+   x=(0.50R,0.00W): Var B/b0=1.000000 Var d1B/b0=0.999897 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-6.7e-15
+   x=(0.50R,0.50W): Var B/b0=1.000000 Var d1B/b0=0.999896 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-4.0e-12
+   x=(0.50R,0.60W): Var B/b0=1.000000 Var d1B/b0=0.999896 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-2.5e-11
+   x=(0.50R,0.80W): Var B/b0=0.999938 Var d1B/b0=0.999835 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-4.0e-09
+   x=(0.50R,1.00W): Var B/b0=0.392019 Var d1B/b0=0.391982 Var d2B/(b0 th0^2)=0.0603 E|d11B+B|^2/(b0 th0^4)=0.0117 Cov(B,d1B)=2.1e-06
+   x=(0.50R,1.20W): Var B/b0=0.000027 Var d1B/b0=0.000027 Var d2B/(b0 th0^2)=0.0001 E|d11B+B|^2/(b0 th0^4)=0.0000 Cov(B,d1B)=3.1e-09
+   x=(0.50R,1.40W): Var B/b0=0.000000 Var d1B/b0=0.000000 Var d2B/(b0 th0^2)=0.0000 E|d11B+B|^2/(b0 th0^4)=0.0000 Cov(B,d1B)=2.3e-11
+   x=(0.50R,1.80W): Var B/b0=0.000000 Var d1B/b0=0.000000 Var d2B/(b0 th0^2)=0.0000 E|d11B+B|^2/(b0 th0^4)=0.0000 Cov(B,d1B)=3.5e-14
+   x=(0.95R,0.00W): Var B/b0=1.000000 Var d1B/b0=0.999897 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-1.5e-14
+   x=(0.95R,0.50W): Var B/b0=1.000000 Var d1B/b0=0.999896 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-1.0e-11
+   x=(0.95R,0.60W): Var B/b0=0.999999 Var d1B/b0=0.999896 Var d2B/(b0 th0^2)=0.1149 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-6.9e-11
+   x=(0.95R,0.80W): Var B/b0=0.999818 Var d1B/b0=0.999715 Var d2B/(b0 th0^2)=0.1148 E|d11B+B|^2/(b0 th0^4)=0.0298 Cov(B,d1B)=-1.5e-08
+   x=(0.95R,1.00W): Var B/b0=0.426160 Var d1B/b0=0.426116 Var d2B/(b0 th0^2)=0.0592 E|d11B+B|^2/(b0 th0^4)=0.0129 Cov(B,d1B)=2.5e-06

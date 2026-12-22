@@ -164,3 +164,11 @@ Banach--Mazur distance to the ball is at most $1+\varepsilon_0$ the iterates $\P
 $K$ is an ellipsoid. Known before under the assumption that the curvature function is close to a constant (Saroglou--Zvavitch) or that $K$ is $C^2$-close to a
 ball (Ivaki).
 ```
+
+## Errata after the audit
+Added at the record, 22 December 2026, 04:01 PT. The text above is the audited version (md5 b80a6ba7149e64e5901569279de4a7ab).
+1. *Lemma 9 and Section 3.3(a) (F1).* (3.5) is applied to AN₁ (and to N₀), where A minimises ⟨h_{AN₁}⟩ among positive definite symmetric matrices of determinant 1. Every G ∈ SL(3) is G = OP with O orthogonal and P = (G^tG)^{1/2}, and ⟨h_{GN₁}⟩ = ⟨h_{N₁}(PO^tu)⟩ = ⟨h_{PN₁}⟩. So A is a minimiser over all of SL(3), and (3.5) applies.
+2. *Theorem 6, credits (F2).* Solutions are zonoids, and for a zonoid K ⊂ ℝⁿ and every convex body N = −N van Handel proved ∫log(h_N/h_K)dV̄_K ≥ (1/n)log(|N|/|K|) (arXiv:2202.09429, Corollary 1.6). The bound of Theorem 6 is better if and only if c_N/|N| > c_K/|K|. For ellipsoids N it is not better, if Petty's conjectured inequality for n = 3 is granted (unrefereed preprint of Chen, Feng, Li, Xi and Xu). The method of Step 1 is that of D. Xi, arXiv:2307.04266, Section 4.3.
+3. *Theorem 7, credits (F3).* The scheme (linear normalisation that removes degree 2, contraction of the higher degrees) is that of Fish–Nazarov–Ryabogin–Zvavitch (2011) for intersection bodies and of Saroglou–Zvavitch (2017). New is Proposition 8. Saroglou and Zvavitch remark after their Theorem 1.3 that one might hope for |ΠK||K|^{1−d} ≥ |ΠB||B|^{1−d} under closeness in the Banach–Mazur distance, and explain why their proof does not give it; for d = 3 Theorem 7(c) does.
+4. *Section 1, "3π²|E|/(4c_K)".* See 2.
+5. The blind reconstruction has a shorter proof of Proposition 8 with the rate Cη^{1/10}; the sheet follows it.

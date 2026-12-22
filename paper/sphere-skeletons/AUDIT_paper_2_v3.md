@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 of `paper/sphere-skeletons/main.tex`, version 3 (problem N069)
 
-22 December 2026, 03:59 PT.
+22 December 2026, 04:02 PT.
 
 Object: `main.tex`, md5 10a062aca26d7f8357bb91f1690e4d29 (222996 bytes, 1650 lines, 42 pages; draft of 03:06 PT). The md5 is the same at the start (03:09 PT) and at the end of the audit.
 
@@ -73,7 +73,7 @@ As $t\to-\infty$ it converges to a critical point in $\overline{\mathcal O}$. Th
 
 ### m2. Section 8.2, end of the proof of Theorem 1.12(c), and Section 13
 
-(i) "this number is smaller than 1 if and only if $c^2>3$" is false for $c^2<1$ (the number is negative) and has no meaning for $c=1$. (ii) Section 13 says "for spherical caps the bound $3\pi$ is exact". The paper proves only one direction: a critical point exists if the area is larger than $3\pi$. The other direction needs the short computation below; Proposition 8.1 gives it only up to $2\pi$.
+(i) "this number is smaller than 1 if and only if $c^2>3$" is false for $c^2<1$ (the number is negative) and has no meaning for $c=1$. (ii) Section 13 says "for spherical caps the bound $3\pi$ is exact". The paper proves only one direction: a critical point exists if the area is larger than $3\pi$. The other direction needs the short computation below; Theorem 1.12(b) gives it only up to $2\pi$.
 
 **m2**, line 893. Old:
 
@@ -89,7 +89,7 @@ If $c^2>3$, that is, $\Area(D)>3\pi$, then this vanishes at $x=2/(c^2-1)\in(0,1)
 
 ### m3. Abstract and Section 1.1: "vertices" and "isthmuses" for flows that may have saddle connections
 
-The skeleton is defined only for Morse–Smale configurations, and after Theorem 1.13 the paper says that it is not known whether the open sets of that theorem contain such configurations. So Theorem 1.13 gives local maxima of degree two and loop saddles, but not yet a map in $\mathcal T_N$ with a vertex of degree two or with an isthmus. The abstract and the introduction should say this.
+The skeleton is defined only for Morse–Smale configurations, and after Theorem 1.13 the paper says that it is not known whether the open sets of that theorem contain such configurations. So Theorem 1.13 gives local maxima of degree two and loop saddles, but not yet a map in $\mathcal T_N$ with a vertex of degree two or with an isthmus. The abstract and the introduction should be worded accordingly.
 
 **m3a**, line 54. Old:
 
@@ -409,13 +409,15 @@ Own programs in `code_audit2_v3/`, floating point unless stated otherwise; evide
 | `small_degree.py` | Theorem 1.13(a), $N=4,5,6,7,9$: maximum of degree two, both saddles with the same pair of zeros, complete list of critical points. Theorem 1.13(b), $N=13,\dots,22$: invariant circle, second derivatives as in the paper; $N=13$ with 40 digits: for a perturbation of size $10^{-15}$ both descending separatrices end at the point close to $1$. |
 | `below_three_pi.py`, `four_points.py` | O1 and O2. |
 
-Remark on Theorem 1.13(b), no change needed. Deviations from the invariant circle are amplified along a half-circle by a factor of at least about $10^{11}$ for $N=13$ and $10^{32}$ for $N=14$. So the open set exists, but it is extremely small. With perturbations of size $10^{-6}$, or in double precision, one does not see the loop saddle.
+Remark on Theorem 1.13(b), no change needed. Deviations from the invariant circle are amplified along a half-circle by a factor of at least about $10^{11}$ for $N=13$ and $10^{32}$ for $N=14$. So the open set exists, but it is extremely small. For a perturbation of size $10^{-6}$, and in computations with double precision, the separatrices leave the circle before they reach the point $1$; this is no contradiction to the theorem.
 
 ## 8. Context: sentences that another target makes outdated (not findings)
 
 `targets/skeleton-sphere-general/AUDIT.md` (recorded 03:34 PT; I read it after my own check) states as checked twice: for every $N\ge4$ some map in $\mathcal T_N$ has a vertex of degree two and its zero graph has a double edge; for all large $N$ some map in $\mathcal T_N$ has an isthmus. The present text is not wrong, but these passages can be made stronger if the results are added with proofs or cited: the two sentences after Theorem 1.13 ("We do not know whether …", "If almost every configuration …"); the sentence "so if almost every configuration is Morse–Smale, then $G_A$ is not always simple" in Section 13; and the text after Question 13.2. `STATUS.md` still says that the second check of the supplements S1–S3 is running; according to the same file it is finished (VALID, 03:29 PT).
 
 ## 9. Files
+
+I wrote only this report and the files below, and I used no git command that writes.
 
 | File | md5 |
 |---|---|
@@ -426,10 +428,10 @@ Remark on Theorem 1.13(b), no change needed. Deviations from the invariant circl
 | `code_audit2_v3/sink_inequality.py` | 32d5120bf74f41d8dba11bfe264979c0 |
 | `code_audit2_v3/sink_inequality.txt` | bf6b3266cac2e6f1a82fcd9a02a45ce6 |
 | `code_audit2_v3/three_points.py` | 5e76efa0c690eb2affec286b2c4a0c36 |
-| `code_audit2_v3/three_points.txt` | d41d8cd98f00b204e9800998ecf8427e |
+| `code_audit2_v3/three_points.txt` | fee659d3758f88e31366e5573128e2e5 |
 | `code_audit2_v3/small_degree.py` | 5399bf0fdd50a2eda90f41b2c03d017e |
 | `code_audit2_v3/small_degree.txt` | 77c8f3ce1ce548bb04880436ea656387 |
 | `code_audit2_v3/below_three_pi.py` | 1f6ba9aa12729a1ba378e346a56a9122 |
 | `code_audit2_v3/below_three_pi.txt` | f31308717296ef1a71d27981d46d6f57 |
 | `code_audit2_v3/four_points.py` | 279f1cef829d0974c3cc41be9d959e96 |
-| `code_audit2_v3/four_points.txt` | ab1d2e47a34babc86c451ca832855521 |
+| `code_audit2_v3/four_points.txt` | 54e18918ca1ca3a218a1ce07043b67a0 |

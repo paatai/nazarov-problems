@@ -39,8 +39,8 @@ DOI 10.1016/j.aim.2010.07.018, \S1, p.~2631 \cite{FNRZ11}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: in $\R^3$ every solution of $\Pi^2K=cK$ that is not strictly convex is a linear image of a
 prism $C\times[-1,1]$ ($C=-C$ a planar convex body), and all other solutions are strictly convex and smooth. This covers all fixed points $\Pi K=TK$, since then $\Pi^2K=|\det T|\,K$. In every dimension $d\ge3$ the
-solutions of revolution are exactly the ellipsoids and the circular cylinders. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid (known for bodies of revolution and near the ball); for $d\ge4$, the
-classification beyond polytopes and bodies of revolution.
+solutions of revolution are exactly the ellipsoids and the circular cylinders. Every convex body in $\R^3$ close to an ellipsoid has iterates $\Pi^mK$ that converge to
+the ball, and is an ellipsoid if $\Pi^2K=cK$; no regularity is assumed. Open: whether every strictly convex solution in $\R^3$ is an ellipsoid; for $d\ge4$, the classification beyond polytopes and bodies of revolution.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -93,7 +93,7 @@ $c\ge\frac{3\pi^2}4|K|$, with equality exactly for ellipsoids.
  \item Saroglou--Zvavitch \cite{SZ17}: if a convex body has absolutely continuous surface area measure whose density is
  sufficiently close to a constant, then $\Pi^mK$ converges to the ball in the Banach--Mazur distance as $m\to\infty$; in
  particular the ellipsoid is a local solution of Petty's conjectured inequality, and $\Pi^2K$ homothetic to $K$ forces
- an ellipsoid in this regime.
+ an ellipsoid in this regime. The authors explain why closeness of $K$ to an ellipsoid in the Banach--Mazur distance alone is not sufficient for their proof.
  \item Ivaki \cite{Iva18}: in a $C^2(S^{n-1})$-neighbourhood of the unit ball, the only solutions of $\Pi^2K=cK$ are
  origin-centred ellipsoids. Ivaki \cite{Iva17} gives partial answers for the fixed points of the second mixed projection
  operator and for iterates of the projection and centroid operators (Open Problems 4.5, 4.6 of Gardner's book and 12.9
@@ -112,7 +112,9 @@ fixed points; the cube is a fixed point that is not a minimizer.
 curvature-function or $C^2$ sense) the only solutions of $\Pi^2K=cK$ are ellipsoids \cite{SZ17,Iva18}. Since
 non-smooth bodies (Weil's products) are solutions, the task is a classification, not a rigidity statement for
 ellipsoids.
-\item \textbf{The question elsewhere.} W.~Weil asked the same question in the AIM problem list \cite[Problem~1.44]{AIM}: ``If $K$ is an
+\item \textbf{The question elsewhere.} Already in 1988 Bourgain and Lindenstrauss \cite[\S1]{BL88} asked for which finite-dimensional normed spaces $X$ with unit ball $K$ the space with the unit ball $\Pi K$ is
+isometric to $X$; for symmetric bodies this is $\Pi K=TK$. They report that Weil's proof for polytopes counts faces and settles the case of equality by results on arrangements of points and hyperplanes, and that
+this method does not extend to general convex bodies. W.~Weil asked the same question in the AIM problem list \cite[Problem~1.44]{AIM}: ``If $K$ is an
 arbitrary convex body and $\Pi\Pi K$ is homothetic to $K$, what can we conclude about $K$?''
 \item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``It is therefore
 very interesting to classify those convex bodies $K$ in $\R^n$ ($n\ge3$) such that $\Pi^2K=cK$, (9.6) [\ldots] even
@@ -135,7 +137,7 @@ their supports are the whole sphere.
 \end{itemize}
 \end{theorem*}
 \noindent Nothing is assumed about the number of faces of $K$ or of its segment summands. All prisms are solutions. So in $\R^3$ the description of all fixed points is reduced to one question: is every strictly convex solution
-an ellipsoid? This is true for bodies of revolution, by (ix), and near the ball \cite{SZ17,Iva18}.
+an ellipsoid? This is true for bodies of revolution, by (ix), and for all bodies close to an ellipsoid (see below).
 
 \smallskip
 \noindent\emph{Proof.} We call the pairs $\pm v$ of opposite points of $S^2$ points and the great circles lines, and identify a line with its normal $\pm n$. The numbers $|x\times y|$, $|x\cdot n|$ and $|\det(x,y,z)|$ are well defined;
@@ -167,7 +169,7 @@ points $y\ne z$ outside $\ell$ and a point of $\ell$ outside $y\vee z$ would giv
 by the column $0,2$ of the table the values $0$ and $2$ do not both occur. So $M$ and $N$ are purely atomic, or $S_K$ and $S_{\Pi K}$ vanish on every great circle.
 
 (3) \emph{The purely atomic case is impossible.} Let $P$ and $\mathcal L$ be the sets of atoms of $M$ and $N$. By \eqref{eq:system}, $x\vee y\in\mathcal L$ for $x\ne y$ in $P$, and any two lines of $\mathcal L$ meet in a point of $P$. As
-$K$ is not a prism, $P$ contains four points, no three of them on a line; by joining and intersecting repeatedly one obtains a projective image of the set of all points with dyadic coordinates. So $P$ is dense, and every line of $\mathcal L$
+$K$ is not a prism, $P$ contains four points, no three of them on a line; by joining and intersecting repeatedly one obtains a projective image of the set of all points with dyadic coordinates (a M\"obius net; this is classical, see \cite{HS96}). So $P$ is dense, and every line of $\mathcal L$
 contains infinitely many points of $P$. Let $H$ be the Shannon entropy and $(X,Y,Z)=(v_1,v_2,v_3)$. The density factorises, so for given $Y\vee Z$ the point $X$ is independent of $(Y,Z)$. By the symmetry of the law,
 $H(X\,|\,X\vee Y)=H(Y\,|\,Y\vee Z)=H(Y\,|\,Y\vee Z,X)=H(X\vee Y\,|\,Y\vee Z,X)$, and therefore
 \begin{equation}\label{eq:entropy}
@@ -202,6 +204,35 @@ and with $T^t$. In the polar decomposition $T=|T|V$ the factors commute, so $W=V
 irrational multiple of $\pi$, then $V^2K'=K'$ implies that $K'$ is a body of revolution, which is excluded by (ix); otherwise the powers of $V^2$ are the rotations by the multiples of $2\pi/n$ for some $n$, and
 up to one of them $V$ is $1$ or $R_{\pi/n}$.
 
+\smallskip
+\noindent\emph{Bodies close to an ellipsoid (ninth pass).} \emph{There is $\varepsilon_0>0$ such that for every convex body $K\subset\R^3$ whose Banach--Mazur distance to the ball $B$ is at most $1+\varepsilon_0$ the
+iterates $\Pi^mK$ converge to the ball in this distance, at an exponential rate. If moreover $\Pi^2K=cK$, then $K$ is an ellipsoid.} So the ellipsoids are isolated among all solutions. Known before: the same if the surface
+area measure of a linear image of $K$ has a density that is uniformly close to a constant (Saroglou and Zvavitch \cite{SZ17}, all $d\ge3$), or if $K$ is $C^2$-close to an ellipsoid (Ivaki \cite{Iva18}). It also follows that
+$|\Pi K|\ge\frac{3\pi^2}4|K|^2$ for these bodies, with equality only for ellipsoids; for all convex bodies in $\R^3$ this is Petty's conjectured inequality, see ``Related problems'' above.
+
+\emph{Main steps.} The scheme is that of Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11} for intersection bodies and of \cite{SZ17}: a linear normalisation in each step, and a contraction on the harmonics of higher
+degree. Let $N=-N$ with $(1-\eta)B\subset N\subset(1+\eta)B$, and let $h_N=1+f$ have the mean $1$. In $\R^3$ the area of a projection is a quadratic functional of the support function, so
+\[
+\frac1\pi h_{\Pi N}=1+2\mathcal Rf+G,\qquad G(X)=\frac1{2\pi}\int_{X^\perp\cap S^2}\bigl(f^2-(\partial_\theta f)^2\bigr)\,d\theta ,
+\]
+where $\mathcal R$ is the average over great circles. A linear map removes the part of $f$ of degree $2$, and on the harmonics of even degree $k\ge4$ the operator $2\mathcal R$ is the multiplication by $2P_k(0)$, $|2P_k(0)|\le\frac34$.
+New is the estimate $\|\nabla G\|\le C\eta^{1/10}\|\nabla f\|$ in $L^2(S^2)$ for \emph{all} convex bodies $N$ as above. First, $|\nabla f|\le2\sqrt\eta$ gives $\|G\|\le3\sqrt\eta\,\|\nabla f\|$. Secondly,
+$\pi G(X)=\frac12\int|X\cdot v|\,d\mu(v)$ with $\mu=S_N-2S(N,B)+S_B$, where $S(N,B)$ is the mixed area measure, and this transform gains $\frac52$ derivatives; and $|\int\varphi\,d\mu|\le C\|\nabla f\|\,\|\varphi\|_{H^{5/4}}$ for all $\varphi$.
+For the last bound let $n(\omega)$ be the outer normal of $N$ at the boundary point in the direction $\omega$. Two formulas for the area of $\partial N$ show that the angle between $\omega$ and $n(\omega)$ has an $L^2$ norm of at most
+$5\|\nabla f\|$, and $|\varphi(x)-\varphi(y)|\le|x-y|\,\Phi(x)$ with $\|\Phi\|\le C\|\varphi\|_{H^{5/4}}$. So $\|G\|_{H^{5/4}}\le C\|\nabla f\|$, and one interpolates between $L^2$ and $H^{5/4}$. Hence in each step $\|\nabla f\|$ is multiplied by at most $\frac45$.
+If $\Pi^2K=cK$, then all $\Pi^{2m}K$ are dilates of $K$, and $K$ is an ellipsoid.
+
+\smallskip
+\noindent\emph{Comparison of two solutions (ninth pass).} \emph{If $\Pi^2K=c_KK$ and $\Pi^2N=c_NN$ in $\R^3$, then}
+\[
+\int\log\frac{h_N}{h_K}\;h_K\,dS_K\;\ge\;|K|\log\frac{c_N}{c_K},
+\]
+\emph{and if $K$ is not a prism, equality holds only if $N$ is a dilate of $K$.} Proof: let $L=\Pi K$ and $M=\Pi N$, and let $\bar V_K$ be the normalised cone-volume measure of $K$. Since $\Pi L=c_KK$, $\bar V_K$ is the average of the
+normalised cone-volume measures of the planar bodies $K|v^\perp$ with respect to $d\bar V_L(v)$. So the logarithmic Minkowski inequality in the plane \cite[Theorem~1.4]{BLYZ12}, applied to $K|v^\perp$ and $N|v^\perp$, gives
+$\int\log\frac{h_N}{h_K}d\bar V_K\ge\frac12\int\log\frac{h_M}{h_L}d\bar V_L$, and in the same way $\int\log\frac{h_M}{h_L}d\bar V_L\ge\frac12\log\frac{c_N}{c_K}+\frac12\int\log\frac{h_N}{h_K}d\bar V_K$. By van Handel's inequality for zonoids
+\cite[Corollary~1.6]{vH23} the left side is also at least $|K|\log\frac{|N|}{|K|}$ for every convex body $N=-N$. The bound above is the better one if $c_N/|N|>c_K/|K|$, for example if $N$ is a prism; for ellipsoids $N$ van Handel's bound is at least as
+good, if Petty's conjectured inequality for $d=3$ is granted. The method, to average an inequality for projections over the generating measure of a zonoid, is also used in the proofs of van Handel's inequality in \cite{vH23,Xi23}.
+
 \subsection*{Earlier results}
 \begin{itemize}
 \item[(i)] \emph{$\Pi K=TK$ implies $\Pi^2K=|\det T|\,K$.} Let $V_1(K,L)=\frac1d\int h_L\,dS_K$. By Fubini's theorem $V_1(K,\Pi L)=V_1(L,\Pi K)$. With $L=\Pi K$ and Minkowski's inequality, $|\Pi K|=V_1(K,\Pi^2K)\ge|K|^{(d-1)/d}|\Pi^2K|^{1/d}$ (this is
@@ -232,16 +263,17 @@ radius of $\Pi K$. The two applications of $\Pi$ give $c\,\delta=2\kappa_{d-2}\k
 the unit ball in $\R^m$. So $R'=2\kappa_{d-2}\delta^{d-2}Z$, which is the volume of the shadow on $e_1^\perp$ of the cylinder $\{|x'|\le\delta,|x_d|\le Z\}\subset K$; hence $K$ is this
 cylinder.
 \end{itemize}
-\noindent\emph{Still open.} In $\R^3$: whether every strictly convex solution of $\Pi^2K=cK$ is an ellipsoid. This is known for bodies of revolution and near the ball; for bodies without symmetry we only know that such a solution is smooth and that $S_K$ and
-$S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution.
+\noindent\emph{Still open.} In $\R^3$: whether every strictly convex solution of $\Pi^2K=cK$ is an ellipsoid. This is known for bodies of revolution and for bodies that are close to an ellipsoid in the Banach--Mazur distance; for other bodies without symmetry we only know that such a
+solution is smooth and that $S_K$ and $S_{\Pi K}$ have full support and vanish on great circles. For (FP) it is enough to study $\Pi K=\lambda K$ and $\Pi K=\lambda R_{\pi/n}K$ with $R_{2\pi/n}K=K$. In $\R^d$, $d\ge4$: the classification beyond polytopes \cite{Wei71} and bodies of revolution.
 
-\noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
+\noindent\emph{Credits.} For polytopes the theorem is due to Weil \cite{Wei71}. The scheme of proof for bodies close to an ellipsoid is that of \cite{FNRZ11,SZ17}; new as far as we can tell are the theorem without regularity assumptions and the
+estimate of $G$. The comparison of two solutions is new as far as we can tell; its method is known, as explained there. The inequality in (i) and its equality case are due to Schneider (1987), and the product formula in (ii) is known in substance (Weil bodies; Saroglou); the matroid proof of
 Weil's theorem is known in substance (Weil also counts facets). The theorem for general bodies, the entropy inequality, the normal form and the items (iii), (iv), (v), (ix) are new as far as we can tell; the entropy inequality and the normal form are elementary. In (v) the curvature
 tensor of a zonoid and the principal radii of bodies of revolution are known in substance (Weil 1976; Mielke-Sulz 2026).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth pass, dimension three);\\
+Audit records: \texttt{targets/projection-body-fixed-points-3d/AUDIT.md} (eighth and ninth pass, dimension three);\\
 \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix)).\\
 Papers: Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}
@@ -253,6 +285,8 @@ the equation (P2) in general as open);\\
 \begin{thebibliography}{FNRZ10}
 \bibitem[AIM]{AIM} American Institute of Mathematics, problem list \emph{Fourier analytic methods in convex geometry},
 \url{http://aimpl.org/fourierconvex/1/}.
+\bibitem[BL88]{BL88} J.~Bourgain, J.~Lindenstrauss, \emph{Projection bodies}, in: Geometric Aspects of Functional Analysis (1986/87), Lecture Notes in Math. \textbf{1317}, Springer, Berlin, 1988, 250--270.
+\bibitem[BLYZ12]{BLYZ12} K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang, G.~Zhang, \emph{The log-Brunn--Minkowski inequality}, Adv. Math. \textbf{231} (2012), no.~3--4, 1974--1997, DOI 10.1016/j.aim.2012.07.015.
 \bibitem[dBE48]{dBE48} N.~G.~de~Bruijn, P.~Erd\H{o}s, \emph{On a combinatorial problem}, Indag. Math. \textbf{10} (1948), 421--423.
 \bibitem[FNRZ10]{FNRZ10} A.~Fish, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{The behavior of iterations of the
 intersection body operator in a small neighborhood of the unit ball}, arXiv:1003.4056 (2010).
@@ -263,6 +297,7 @@ intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, 
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
 (September 14, 2026).
+\bibitem[HS96]{HS96} H.~Havlicek, K.~Svozil, \emph{Density conditions for quantum propositions}, J. Math. Phys. \textbf{37} (1996), no.~11, 5337--5341.
 \bibitem[Iva17]{Iva17} M.~N.~Ivaki, \emph{The second mixed projection problem and the projection centroid conjectures},
 J. Funct. Anal. \textbf{272} (2017), no.~12, 5144--5161, DOI 10.1016/j.jfa.2017.02.005.
 \bibitem[Iva18]{Iva18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection
@@ -282,8 +317,11 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \bibitem[SZ17]{SZ17} C.~Saroglou, A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's
 conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), 613--630, DOI 10.1016/j.jfa.2016.08.015;
 arXiv:1511.03381.
+\bibitem[vH23]{vH23} R.~van~Handel, \emph{The local logarithmic Brunn--Minkowski inequality for zonoids}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2327}, Springer, Cham, 2023, 355--379;
+arXiv:2202.09429.
 \bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel)
 \textbf{22} (1971), 664--672.
+\bibitem[Xi23]{Xi23} D.~Xi, \emph{The reverse-log-Brunn--Minkowski inequality}, preprint, arXiv:2307.04266 (2023).
 \bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, arXiv:2611.17926 (2026).
 \end{thebibliography}
 \end{document}

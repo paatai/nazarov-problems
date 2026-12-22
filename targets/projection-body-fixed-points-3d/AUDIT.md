@@ -58,7 +58,7 @@ Not to be confused: for the intersection body operator I²K = cK holds only for 
 **Partial** (literature status unchanged, STILL OPEN).
 
 ## Open
-- ℝ³: is every strictly convex solution of Π²K = cK an ellipsoid? Known for bodies of revolution and near the ball; nothing is known for bodies without symmetry except (b).
+- ℝ³: is every strictly convex solution of Π²K = cK an ellipsoid? Known for bodies of revolution and for bodies close to an ellipsoid in the Banach–Mazur distance (claim 7 below); for other bodies without symmetry only (b) is known.
 - d ≥ 4: the classification beyond polytopes and bodies of revolution. The proof of claim 1 uses that two planes in ℝ³ meet in a line, so that points and lines are dual to each other.
 
 Recorded on the sheet N108 on 22 December 2026, 02:51 PT.
@@ -66,3 +66,45 @@ Recorded on the sheet N108 on 22 December 2026, 02:51 PT.
 ## Outdated sentences in earlier papers (not changed)
 - `paper/projection-body-fixed-points/main.tex` (version 4, final; md5 9046125e33ae3f4c7325e7234eddb5d8): the conjecture for ℝ³ in the introduction (line 110) is now proved for all solutions that are not strictly convex, also for Π²K = cK; Section "Open problems": "Finitely many atoms", last sentence (line 1338); "Infinitely many atoms" (line 1340) is settled; "The converse" (line 1342): for d = 3 only strictly convex bodies are left; "The classification" (line 1344) is still right.
 - `paper/busemann-petty-revolution/main.tex` (final; md5 606da20d2cf222de473c9ebcf82819ae), line 128: "The description of all convex bodies that satisfy (PΠ) is open as well. In particular, we do not know whether every strictly convex solution of (PΠ) is an ellipsoid." Still right; for n = 3 the strictly convex case is now all that is left.
+
+# Additions (ninth pass): comparison of two solutions; bodies close to an ellipsoid
+
+**Claims.**
+6. (Theorem 6) If Π²K = c_KK and Π²N = c_NN in ℝ³, then ∫log(h_N/h_K)dV̄_K ≥ ⅓log(c_N/c_K), V̄_K the normalised cone-volume measure. If K is not a prism, equality holds only if N is a dilate of K.
+7. (Theorem 7) There is ε₀ > 0 such that for every convex body K ⊂ ℝ³ whose Banach–Mazur distance to the ball is at most 1+ε₀: (a) Π^mK converges to the ball in this distance, at an exponential rate; (b) if Π²K = cK, then K is an ellipsoid; (c) |ΠK| ≥ (3π²/4)|K|², with equality only for ellipsoids. No regularity is assumed.
+8. (Proposition 8) For N = −N with (1−η)B ⊂ N ⊂ (1+η)B and mean of h_N equal to 1: ‖∇(π^{−1}h_{ΠN}−2Rh_N)‖ ≤ ε(η)‖∇h_N‖ in L²(S²), ε(η) → 0; R is the average over great circles.
+
+## Files
+| File | md5 | Time (PT, 22 Dec) |
+|---|---|---|
+| `constructor_A2.md` (audited version) | b80a6ba7149e64e5901569279de4a7ab | 03:15 |
+| `constructor_A2.md` (with errata) | bc0bfbdb48d0136e9603986eee9572ab | 04:01 |
+| `blind_statements_A2.md` | 876f0ae15515ac9bd0b06b39f8104959 | 03:15 |
+| `blind_reconstruction_A2.md` | ead88063c31445fbd0cfc32f04d41be0 | first version with all proofs 03:22, final 03:51 |
+| `audit_hostile_A2.md` | 7505ee861d9045d001a671b54127b89a | first version 03:54, final 03:57 |
+
+`code_A2/`, `code_audit_A2/`, `code_blind_A2/`: evidence only.
+
+## Verdicts: VERIFIED
+| Claim | Hostile audit A2 | Blind reconstruction A2 (level 1) |
+|---|---|---|
+| 6 | VALID; credits F2 | VALID, the same method, with the averaging of cone-volume measures as a lemma |
+| 7 | VALID WITH FIX F1 (one sentence); credits F3 | VALID, the same scheme, another normalisation |
+| 8 | VALID | VALID, different and shorter proof, with ε(η) = Cη^{1/10} |
+| Reductions (4.1)–(4.3) of `constructor_A2.md` | VALID | not asked; not on the sheet |
+
+- **Hostile audit A2** (03:16–03:57 PT): every step recomputed. In Proposition 8 the convexity of N enters through (ν−ν')·(y−y') ≥ 0; the exponents work for n = 3 only. Own programs: the quantity of Proposition 8 for bodies of revolution with edges, faces and vertices, for bodies with maximal oscillation of the curvature and for random polytopes; it tends to 0, for a ball with two caps cut off like η^{1/4}.
+- **Blind reconstruction A2** (from the statements and two quoted facts; proofs complete before the literature search and before the numerical tests).
+- *Third reading.* The recorder is the hostile auditor. He opened the blind reconstruction after his own report was final and recomputed all of it: Lemma 3.1, Lemma 4.1 (two formulas for the area of ∂N), Lemma 5.1, Steps 1–5 of Proposition 8, Lemmas 6.1–6.3 and (a)–(c). No error found. The normal form of its Lemma 6.1 does not need the fix F1.
+
+*Disclosure of the blind reader.* In other work of the same night he had seen the abstract and Theorems 1–3 of `paper/busemann-petty-revolution`, a truncated index line with the content of one of the two quoted facts, commit titles that mention N108, and file names of this folder. None of this concerns claims 6–8.
+
+## Fixes
+F1 (minimiser among symmetric matrices), F2 and F3 (credits): applied in "Errata after the audit" at the end of `constructor_A2.md` and on the sheet.
+
+## Known and new
+- Claim 6: new as far as we can tell. Known: the planar inequality (Böröczky–Lutwak–Yang–Zhang 2012), the bound ⅓log(|N|/|K|) for zonoids K (van Handel 2023, Corollary 1.6; Xi, arXiv:2307.04266, with the cases of equality), and the method of averaging over projections.
+- Claim 7 (a), (b): new as far as we can tell. Known under stronger closeness: Saroglou–Zvavitch 2017 (curvature function close to a constant in L^∞, all d ≥ 3), Ivaki 2018 (C²). (c) is contained in the unrefereed preprint of Chen, Feng, Li, Xi and Xu (August 2026) for all convex bodies in ℝ³; our proof is independent.
+- Claim 8: not found.
+
+Recorded on the sheet N108 on 22 December 2026, 04:01 PT. Status word unchanged: **partial**.

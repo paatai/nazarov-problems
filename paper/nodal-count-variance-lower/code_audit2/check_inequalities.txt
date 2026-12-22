@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+(3.3): violations 0 of 400; smallest sum<Bv,v>/|J| under the hypothesis 0.123 (bound 0.111)
+Lemma 2.5: violations 0 of 2000
+Lemma 5.2: max deviations 0.079, 0.130 (allowed 0.2); four sign changes in 3000 of 3000
+L=50 a0=0.0: sup (1+L theta)|k| = 3.100; L|k(pi L)| = 0.980; L|P'_{L+1}(-1)|/D = 25.5
+L=50 a0=0.5: sup (1+L theta)|k| = 2.281; L|k(pi L)| = 0.658; L|P'_{L+1}(-1)|/D = 33.6
+L=200 a0=0.0: sup (1+L theta)|k| = 3.131; L|k(pi L)| = 0.995; L|P'_{L+1}(-1)|/D = 100.5
+L=200 a0=0.5: sup (1+L theta)|k| = 6.231; L|k(pi L)| = 1.980; L|P'_{L+1}(-1)|/D = 133.6
+L=800 a0=0.0: sup (1+L theta)|k| = 3.139; L|k(pi L)| = 0.999; L|P'_{L+1}(-1)|/D = 400.5
+L=800 a0=0.5: sup (1+L theta)|k| = 6.270; L|k(pi L)| = 1.995; L|P'_{L+1}(-1)|/D = 533.6
+J_0(3) = -0.2601

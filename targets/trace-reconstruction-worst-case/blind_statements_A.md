@@ -31,7 +31,7 @@ For every 0 < δ < 1/2 there is C_δ such that for all n ≥ 2 and all real A �
 
 ## Theorem 2
 
-Let 0 < δ < 1/2, 0 < p ≤ 1/1000, and let n be an integer with n ≥ p^{−1/2}.
+Let 0 < δ < 1/2, 0 < p ≤ 1/1000, n ≥ 1 and m = min(n, ⌈p^{−1/2}⌉). Then T_p(n,δ) ≥ (1 − 2δ) p^{−κ(m)/4}. Moreover, if n is an integer with n ≥ p^{−1/2}, then:
 
 (a) T_p(n,δ) ≥ (1 − 2δ) p^{−(1/8) log₂(1/p)}.
 

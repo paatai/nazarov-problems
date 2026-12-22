@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 14, SOLVED: 81 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -173,7 +173,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P132-Q2 | Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains | PARTIALLY SOLVED | N100: partial |
 | P138-Q1 | Schwartz-convergent interpolation formula for supercritical pairs | PARTIALLY SOLVED | N163: answered |
 | P139-Q3 | other size functionals and other pairs of centers (A25 in general) | PARTIALLY SOLVED | N121: partial |
-| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | PARTIALLY SOLVED | — |
+| P140-Q1 | the Blaschke–Lebesgue problem in dimensions n ≥ 3 | PARTIALLY SOLVED | N122: partial |
 | W001-Q6 | Turán's lemma with exponent B(/E/)n, B(0+)=0, when E has small measure | PARTIALLY SOLVED | N234: partial |
 | P009-Q2 | is the strong (A_{p,0}) condition sufficient for anything when dim E = ∞? | UNCLEAR | N002: answered |
 | P017 | (note; no catalogued question): open remarks in the 1995 preprint of the complete Turán lemma on 𝕋 | UNCLEAR | — |
@@ -1049,6 +1049,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the upper bound comes from a two-step Turán-type argument whose loss seems intrinsic, while the lower bound uses only arcs;
   suggested angle=look for better lower-bound examples using non-arc sets E adapted to a random Zygmund spectrum (pushing β* above 1 may be easier than lowering 2).
 - 2026-12-22: status unchanged (STILL OPEN in the literature; partial results of this project on the sheet N133). Reference added: O. Kovrizhkin, J. Math. Anal. Appl. 288 (2003), 606–633, Lemma 1, has the exponent 2 with a logarithm in place of ε. This project: log C(E,Λ) ≤ C·R(Λ)²/μ(E)² with an absolute constant, so the exponent 2 holds without loss, and 4/p in place of 4/p+ε when DΛ ∈ Λ(p) (sheet N133, "The power 2 without loss"; `targets/hadamard-log-power/second_check_proposition_B.md`). β* ∈ [1,2] is unchanged.
+- 2026-12-22: status unchanged (STILL OPEN in the literature; partial results of this project on the sheet N133). Sharper for two classes, with an absolute constant C: log C(E,Λ) ≤ C·(R(Λ)/μ(E))·log(2K) for unions of at most K arcs, and log C(E,Λ) ≤ C·(R(Λ)/μ(E))·log(2N) for every measurable E if Λ lies in an interval of length N (sheet N133, "Unions of arcs and bounded spectra"; `targets/zygmund-special-classes/AUDIT.md`). If the factor log(2K) can be dropped for all K, then β* = 1.
 - Our progress (verified, from `problems.yaml`): N133 — partial; see [sheet](problems/N133-optimal-exponent-in-the-quantitative-zygmund-the/problem.pdf), `targets/zygmund-exponent/AUDIT.md`.
 
 ### P005-Q5: Semi-one-sided uniqueness without the logarithmic factor
@@ -3309,6 +3310,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=the solution set contains non-smooth bodies (Weil's products), so the task is to classify rather than to prove rigidity of ellipsoids;
   suggested angle=restrict to C²₊ bodies (the form of Gardner's Problem 4.4) and try an MSY-type symmetrization combined with Petty's class reduction.
 - 2026-12-22 (PT): status unchanged (STILL OPEN); partial results of this project: in ℝ³ every solution of Π²K = cK that is not strictly convex is a prism A(C×[−1,1]), and all others are strictly convex and smooth; this covers ΠK = TK, which implies Π²K = |det T|K (`targets/projection-body-fixed-points-3d/AUDIT.md`); for every d ≥ 3 the solutions of revolution are the ellipsoids and the circular cylinders (`targets/busemann-petty-8-revolution/AUDIT.md`). Open: strictly convex solutions in ℝ³ without symmetry; d ≥ 4.
+- 2026-12-22 (PT): status unchanged (STILL OPEN); two further partial results of this project: every convex body in ℝ³ whose Banach–Mazur distance to the ball is small has iterates Π^mK that converge to the ball, and is an ellipsoid if Π²K = cK, without any regularity (before: Saroglou–Zvavitch 2017 and Ivaki 2018 under stronger closeness); and a comparison inequality for two solutions (`targets/projection-body-fixed-points-3d/AUDIT.md`, ninth pass).
 - Our progress (verified, from `problems.yaml`): N108 — partial; see [sheet](problems/N108-fixed-points-of-the-projection-body-operator/problem.pdf), `targets/projection-body-fixed-points-3d/AUDIT.md`.
 
 ### P069-Q1: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -4984,6 +4986,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   suggested angle=none for a short effort. The gap 0.41275 to 0.41986 is being closed by certified computation.
 - 2026-12-22: status now PARTIALLY SOLVED. n = 3 (Meissner's conjecture) is solved: M. Liu, preprint of 12 December 2026 (version 1, DOI 10.5281/zenodo.25122121), Theorem 1.1, minimum volume (π/12)(8 − 3√3·arccos(1/3))·w³ and equality exactly for the two Meissner tetrahedra; unrefereed; automated assistance disclosed by the author; complete proof read line by line by two readers of this project, no gap (`catalog/recheck/deep_check_N122_A.md`, `catalog/recheck/deep_check_N122_B.md`); no objection found. For every n ≥ 4 the problem is open.
 - 2026-12-22 (03:10 PT): credits on sheet N122, all unrefereed and not checked; status unchanged. "Local volume minimality of Meissner's bodies", note curated by A. Prymak, Hexagon 2611.01235v1 (28 November 2026): vol(K) − vol(M) ≥ c·δ(K,M)^{3/2} near each Meissner tetrahedron, exponent sharp. H. Wang, Hexagon 2610.00561 (v2, 28 October 2026): certified order of the volumes of explicit four-dimensional bodies; Hexagon 2610.00650 (v2, 1 December 2026): the simplex-symmetric body U_4 is not a local minimizer, and by a theorem of A. Prymak in the appendix neither is U_n for n ≥ 4.
+- 2026-12-22 (04:01 PT): partial result of this project for large n; status unchanged (n = 3 solved, every fixed n ≥ 4 open). Let r_n be the smallest effective radius of a body of constant width 2 in Rⁿ. The limit r_∞ = lim r_n exists, with r_{kn} ≤ (8n)^{1/n} r_n; this is the first half of Problem 2 of Schramm (Israel J. Math. 63 (1988), 178–182), still recorded as not known in August 2026 (Hall–Prymak–Sujsuntinukul, arXiv:2606.30960v2, Section 1). Moreover r_∞ ≥ 14√2/25 = 0.7919… (Schramm: √3 − 1 = 0.7320…; known upper bound 0.89071…). The limit on the sphere exists for every width; for width π/2 this is contained in D. Radchenko, Hexagon 2612.02091v1 (14 December 2026, unrefereed). Hostile audit and blind reconstruction VALID: `targets/constant-width-minimal/AUDIT.md`. Open: the value of r_∞, monotonicity of r_n, and everything for fixed n ≥ 4.
+- Our progress (verified, from `problems.yaml`): N122 — partial; see [sheet](problems/N122-the-blaschke-lebesgue-problem-in-dimensions-n-3/problem.pdf), `targets/constant-width-minimal/AUDIT.md`.
 
 ### P142-Q1: Monotonicity in p of the ε-consensus time (absolute constant)
 - Statement: Is there an absolute constant C with E[τ_{p2}(ε)] ≤ C E[τ_{p1}(ε)] for every n > 1, every connected graph G on n vertices, every initial profile f_0, every ε > 0 and every 1 < p1 < p2 < ∞? Here the dynamics is asynchronous ℓ^p-relaxation and τ_p(ε) is the first time with max f_t − min f_t ≤ ε.

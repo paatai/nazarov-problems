@@ -101,3 +101,121 @@ The gradient of $h$ on $S$ at $\omega$ is $(\Delta y)_{\perp\omega}=\Delta y-\la
 *Proof.* Let $R=|\Delta y|$. If $R\le|\Delta r|/2$ then $|h|\ge|\Delta r|/2\ge|\Delta|/3$ on $S$, and integrations by parts in $\rho$ give $O(|\Delta|^{-N'})$ for every $N'$; since $K'+\mathsf h\le2|\Delta|$, both claims follow. Let $R>|\Delta r|/2$, so $|\Delta|/3\le R\le|\Delta|$. Take a smooth partition of unity $1=\vartheta_++\vartheta_-+\vartheta_0$ on $S$ (a rotate of a fixed one), $\vartheta_\pm$ supported in $|\omega\mp\Delta y/R|\le1/2$ and equal to 1 for $|\omega\mp\Delta y/R|\le1/4$. On $\operatorname{supp}\vartheta_0$ we have $|\nabla h|\ge R/5$; each integration by parts in $\omega$ gains $CR^{-1}(1+|\Delta|^{1/2})\le CR^{-1/2}$. So this part is $O(R^{-N'})$. In the part with $\vartheta_\pm$ put $\nu=\pm\Delta y/R$ and $\omega=(1-|v|^2/2)\nu+(1-|v|^2/4)^{1/2}v$, $v\perp\nu$. Then $\langle\nu,\omega\rangle=1-|v|^2/2$, $|\omega-\nu|=|v|$, the Jacobian is smooth, and the part equals
 $$\iint b_\pm(v,\rho)\,e(\rho(\Delta r\pm R))\,e(\mp\rho R|v|^2/2)\,dv\,d\rho ,\qquad|\partial_v^\alpha\partial_\rho^lb_\pm|\le C|\Delta|^{|\alpha|/2}\le C'R^{|\alpha|/2}.$$
 Insert $1=\sum_{m\ge0}\lambda_m(v)$, $\lambda_0$ supported in $|v|\le2R^{-1/2}$, $\lambda_m$ ($m\ge1$) in $|v|\approx2^mR^{-1/2}$ with derivatives of order $l$ bounded by $C_l(2^{-m}R^{1/2})^{l}$. For $m\ge1$ the gradient in $v$ of the phase is $\approx2^mR^{1/2}$ and its second derivatives are $O(R)$; so each integration by parts in $v$ gains $C2^{-m}$. The factor $e(\rho(\Delta r\pm R))$ allows $N'$ integrations by parts in $\rho$ with gain $(1+|\Delta r\pm R|)^{-N'}$ and cost $(1+R|v|^2)^{N'}\le C2^{2mN'}$. So the term with $\lambda_m$ is at most $C(2^mR^{-1/2})^22^{-mN''}2^{2mN'}(1+|\Delta r\pm R|)^{-N'}$. With $N''=2N'+N+3$ the sum over $m$ is $\le CR^{-1}(1+|\Delta r\pm R|)^{-N'}$, and $|\Delta r\pm R|\ge\mathsf h$. This is (i). For (ii): for the sign with $\pm=-\operatorname{sgn}(\Delta r)$ we have $\nu=\omega_0$, $|\Delta r\pm R|=\mathsf h$ and $b_\pm(v,\rho)=0$ for $|v|\le K'|\Delta|^{-1/2}$. So only the $m$ with $2^{m+1}\ge K'(R/|\Delta|)^{1/2}\ge K'/2$ occur, and the sum is $\le CR^{-1}K'^{-N}(1+\mathsf h)^{-N'}$. For the other sign $|\Delta r\pm R|=|\Delta r|+R\ge|\Delta|$. $\square$
+
+**5.4 Caps.** For large $H$ let $\Theta(H)$ be a maximal $\delta$-separated subset of $S$, $\delta=\delta(H)$, and $\chi_\tau$, $\tau\in\Theta(H)$, smooth functions with $0\le\chi_\tau\le1$, $\operatorname{supp}\chi_\tau\subset\{|\omega-\omega_\tau|\le2\delta\}$ (I write $\omega_\tau$ for the point $\tau$), $\sum_\tau\chi_\tau^2=1$, $|\partial^\alpha\chi_\tau|\le C_\alpha\delta^{-|\alpha|}$. The caps have bounded overlap; for $\mathcal Z\subset S$ the number of $\tau$ with $\omega_\tau\in\mathcal Z$ is at most $C\delta^{-2}|\{\omega:\operatorname{dist}(\omega,\mathcal Z)\le\delta\}|$; $\#\Theta(H)\le C\delta^{-2}\le CH$. I shall often use Archimedes' theorem: $\langle\omega,\nu\rangle$ is uniformly distributed on $[-1,1]$.
+
+Two points $P,P'\in\mathbb R^4$ *interact at $\tau\in\Theta(H)$* if $|(\Delta y)_{\perp\omega_\tau}|\le K^3H^{1/2}$ and $|\pi_{\omega_\tau}(\Delta)|\le K^5$. Let $\mathsf k_\tau(P,P')$ be the supremum of $|\langle\chi_\tau G,\chi_\tau G'\rangle|$ over all packets $G$ at $P$, $G'$ at $P'$ of order $\le C\delta^{-1}$ (with the fixed constants).
+
+**Lemma 5.3.** Let $H$ be large, and $|\Delta|\le4H$ or $|\Delta r|\le H$.
+(i) $\mathsf k_\tau(P,P')\le C\delta^2$. If $P,P'$ do not interact at $\tau$, then $\mathsf k_\tau(P,P')\le C_NH^{-N}(1+|\Delta|/H)^{-N}$ for every $N$.
+(ii) If $|\Delta|\ge1$, then $P,P'$ interact at no more than $CK^5\delta^{-2}|\Delta|^{-1}$ of the $\tau\in\Theta(H)$; if $|\Delta r|\le H$ and $|\Delta|>4H$, at none.
+(iii) Let $X_i\le H\le L$, $P\in S_L$, $\mathcal A\subset S_L\setminus\{P\}$, and either $\mathcal A\subset\{|P'-P|\le4H\}$ or $H=L$. Then $\sum_{P'\in\mathcal A}\sum_{\tau\in\Theta(H)}\mathsf k_\tau(P,P')\le CuK^5\log H\le CK^6$.
+
+*Proof.* In (5.3) $b$ is replaced by $b_\tau=\chi_\tau^2b$, supported in a cap of area $\le C\delta^2$, $|\partial_\omega^\alpha\partial_\rho^lb_\tau|\le C\delta^{-|\alpha|}$. This gives the first bound in (i). Let $v=|(\Delta y)_{\perp\omega_\tau}|$. On the cap $|(\Delta y)_{\perp\omega}-(\Delta y)_{\perp\omega_\tau}|\le4\delta|\Delta y|$.
+
+(A) *If $v\ge16\delta|\Delta y|$*, then $v/2\le|\nabla h|\le2v$ on the cap; in a variable $\omega'$ with $\omega\approx\omega_\tau+\delta\omega'$ the phase has gradient $\ge c\delta v$, higher derivatives $O(\delta^2|\Delta y|)=O(\delta v)$, and the amplitude has bounded derivatives; so $\mathsf k_\tau\le C_N\delta^2(1+\delta v)^{-N}$. (B) *If $|h|\ge h_0$ on the cap*, integrations by parts in $\rho$ give $\mathsf k_\tau\le C_N\delta^2(1+h_0)^{-N}$.
+
+Let $|\Delta|\le4H$ and suppose that $P,P'$ do not interact at $\tau$. If $v>K^3H^{1/2}$, then $16\delta|\Delta y|\le64KH^{1/2}\le v$, and (A) with $\delta v\ge K^4$ gives $\mathsf k_\tau\le C_NK^{-4N}$. If $v\le K^3H^{1/2}$ and $|h(\omega_\tau)|>K^5$, then on the cap $|h(\omega)-h(\omega_\tau)|\le3\delta(K^3H^{1/2}+4\delta|\Delta y|)\le3K^4+48K^2\le K^5/2$, so (B) with $h_0=K^5/2$ applies. As $K=H^{\varepsilon_1}$ and $N$ is arbitrary, (i) follows for $|\Delta|\le4H$. The same computation shows: if $P,P'$ interact at $\tau$, then $|h|\le2K^5$ on the cap of $\tau$. Since $h(\omega)=\Delta r+|\Delta y|\langle\omega,\Delta y/|\Delta y|\rangle$, the set $\{|h|\le2K^5\}$ has measure $\le CK^5/|\Delta y|\le CK^5/|\Delta|$ if $|\Delta y|\ge|\Delta r|/2$; if $|\Delta y|<|\Delta r|/2$ it is empty unless $|\Delta|\le6K^5$, and then the bound is trivial. By bounded overlap (ii) follows for $|\Delta|\le4H$.
+
+Let now $|\Delta r|\le H$ and $|\Delta|>4H$. Then $|\Delta y|\ge\frac34|\Delta|>3H$. Interaction at $\tau$ would give $|\langle\Delta y,\omega_\tau\rangle|\le H+K^5$, $|\Delta y|\le H+K^5+K^3H^{1/2}<2H$, a contradiction. If $v\ge16\delta|\Delta y|$, (A) gives $\mathsf k_\tau\le C_N(\delta^2|\Delta y|)^{-N}\le C_N(K^2|\Delta|/H)^{-N}$. If $v<16\delta|\Delta y|$, then $|\langle\Delta y,\omega\rangle|\ge|\Delta y|/2$ on the cap, so $|h|\ge|\Delta y|/2-H\ge|\Delta y|/6$ there and (B) applies. Both bounds are $\le C_NH^{-N'}(|\Delta|/H)^{-N'}$ with $N'\to\infty$ as $N\to\infty$.
+
+(iii) If $H=L$ then $|\Delta r|\le L$ for $P,P'\in S_L$. By (5.1), $S_L$ has at most $Cu2^m$ points with $2^m\le|\Delta|<2^{m+1}$ if $2^m\le4H$. So by (i), (ii) the interacting pairs contribute at most $\sum_{P'}CK^5|\Delta|^{-1}\le CuK^5\log H$. The other pairs contribute at most $C_NH\cdot H^{-N}\sum_{P'}(1+|\Delta|/H)^{-N}\le C_NuH^{2-N}$, where for $H=L$ the second part of (5.1) is used. Finally $u\log H\le CK$ by (5.2). $\square$
+
+**Lemma 5.4 ($L^1$ norm of a cap piece).** Let $P=(y_0,r)$, $r\ge1$, $r^{-1/2}\le\delta\le1/100$, and let $G$ be a packet at $P$ of order $\le C\delta^{-1}$ which vanishes for $|\omega-\theta|>2\delta$, $\theta\in S$. Then $\|\mathcal VG\|_{L^1(\mathbb R^3)}\le Cr\delta^2$.
+
+*Proof.* Let $x=y_0+\sigma\nu$, $\sigma\geq0$, $\nu\in S$. By the definition of $\mathcal V$, $\mathcal VG(x)=\iint\rho\,\hat g(\omega,\rho)e(\rho(\sigma\langle\nu,\omega\rangle-r))\,d\omega\,d\rho$. For $\sigma\le r/2$ the $\rho$-derivative of the phase is $\ge r/2$, so $|\mathcal VG|\le C\delta^2r^{-4}$, and this region contributes $\le C\delta^2r^{-1}$. For $\sigma>r/2$ put $\alpha=\min(|\nu-\theta|,|\nu+\theta|)$. I claim
+
+(5.4) $|\mathcal VG(y_0+\sigma\nu)|\le C\sigma^{-1}(1+\alpha/\delta)^{-4}(1+|\sigma-r|)^{-4}$.
+
+Then $\int\!\!\int|\mathcal VG|\sigma^2d\sigma d\nu\le C\int(1+\alpha/\delta)^{-4}d\nu\int_{r/2}^\infty\sigma(1+|\sigma-r|)^{-4}d\sigma\le C\delta^2r$. Note $\sigma\delta^2\ge1/2$.
+
+*$\alpha\ge8\delta$.* For $|\omega-\theta|\le2\delta$ we have $\frac34\alpha\le\min(|\nu-\omega|,|\nu+\omega|)\le\frac54\alpha$, so $|\nu_{\perp\omega}|\ge\alpha/2$. With $\omega\approx\theta+\delta\omega'$ the phase $\rho\sigma\langle\nu,\omega\rangle$ has gradient $\ge c\mu$, $\mu=\sigma\alpha\delta\ge4$, and higher derivatives $O(\sigma\delta^2)=O(\mu)$. So integrations by parts in $\omega$ give a factor $C_N\mu^{-N}$. Further $\langle\nu,\omega\rangle=\pm(1-|\nu\mp\omega|^2/2)$, hence $|\sigma\langle\nu,\omega\rangle-r|\ge|\sigma-r|-\sigma\alpha^2$ in both cases. If $|\sigma-r|\ge2\sigma\alpha^2$, additional integrations by parts in $\rho$ give the factor $C(1+|\sigma-r|)^{-4}$. If $|\sigma-r|<2\sigma\alpha^2$, then $1+|\sigma-r|\le1+4\sigma\alpha^2\cdot\sigma\delta^2\le5\mu^2$. So $|\mathcal VG|\le C\delta^2\mu^{-4}(1+|\sigma-r|)^{-4}$ in both cases, and $\mu^{-4}=(\sigma\delta^2)^{-4}(\alpha/\delta)^{-4}\le8(\sigma\delta^2)^{-1}(\alpha/\delta)^{-4}$. This is (5.4).
+
+*$\alpha=|\nu+\theta|<8\delta$.* Then $\langle\nu,\omega\rangle\le-1/2$, the $\rho$-derivative of the phase is $\ge r+\sigma/2$ in absolute value, and $|\mathcal VG|\le C\delta^2(\sigma+r)^{-9}$.
+
+*$\alpha=|\nu-\theta|<8\delta$.* Use the coordinates $v\perp\nu$ of the proof of Lemma 5.2. The amplitude $\tilde b(v,\rho)$ is supported in $|v|\le10\delta$, $|\partial_v^\beta\partial_\rho^l\tilde b|\le C\delta^{-|\beta|}$. With $v=\delta v'$, $\lambda=\rho\sigma\delta^2\ge c$,
+$$\mathcal VG=\int e(\rho(\sigma-r))\,\delta^2\Bigl[\int\tilde b(\delta v',\rho)e(-\lambda|v'|^2/2)dv'\Bigr]d\rho,\qquad[\dots]=(i\lambda)^{-1}\int F[\tilde b(\delta\,\cdot,\rho)](\zeta)e(|\zeta|^2/(2\lambda))d\zeta .$$
+So $[\dots]$ and its $\rho$-derivatives are $O((\sigma\delta^2)^{-1})$, and four integrations by parts in $\rho$ give $|\mathcal VG|\le C\sigma^{-1}(1+|\sigma-r|)^{-4}$. $\square$
+
+**5.5 Products of cutoffs.** If $0\le\psi_l\le1$, $|\partial^\alpha\psi_l|\le C_\alpha D_l^{|\alpha|}$ ($1\le l\le m$) and $D_{l+1}\ge1.3D_l$, then $|\partial^\alpha\prod_l\psi_l|\le C'_\alpha D_m^{|\alpha|}$ with $C'_\alpha$ independent of $m$: by Leibniz' rule the left side is at most $C\sum_{l_1,\dots,l_{|\alpha|}}\prod_iD_{l_i}=C(\sum_lD_l)^{|\alpha|}$, because factors without derivatives are $\le1$ and at most $|\alpha|$ factors carry derivatives.
+
+## 6. Counting contacts at comparable scales
+
+In this section all constants are absolute. For $x=(x',x_4)$, $\tilde x\in\mathbb R^3\times\mathbb R$ let $\langle x,\tilde x\rangle_L=\langle x',\tilde x'\rangle-x_4\tilde x_4$, $Q_L(x)=\langle x,x\rangle_L$, and $n(\omega)=(\omega,-1)$. Then $Q_L(n(\omega))=0$ and $\langle x,n(\omega)\rangle_L=\pi_\omega(x)$.
+
+**Lemma 6.1 (contacts).** Let $H$ be large and let $A,B$ be finite subsets of a cube of side $C_0H$ in $\mathbb R^4$ such that $A$ is 1-separated, $\#(A\cap\mathbf B)\le H^\eta R$ for every ball $\mathbf B$ of radius $R\ge1$, and $\#B\le H^{1+\eta}$. Let $\Theta\subset S$ be $H^{-1/2}$-separated. For $P\in A$, $Y\in B$, $\tau\in\Theta$ write $P\sim_\tau Y$ if, with $\Delta=Y-P$,
+$$|\Delta|\ge H^{1-\eta},\qquad|(\Delta y)_{\perp\omega_\tau}|\le H^{1/2+\eta},\qquad|\pi_{\omega_\tau}(\Delta)|\le H^{\eta},$$
+and let $b(P)=\#\{\tau\in\Theta:P\sim_\tau Y\text{ for some }Y\in B\}$. Then $\sum_{P\in A}b(P)\le H^{1-c}(\#A+\#B)$.
+
+*Proof.* *Step 0: elementary facts.* If $P\sim_\tau Y$ let $a=\langle\Delta y,\omega_\tau\rangle$. Then $\Delta r=-a+O(H^\eta)$, so
+
+(6.1) $\Delta=a\,n(\omega_\tau)+O(H^{1/2+\eta})$, $\ \tfrac12H^{1-\eta}\le|a|\le CH$, $\quad$ (6.2) $Q_L(\Delta)=|(\Delta y)_{\perp\omega_\tau}|^2+a^2-(\Delta r)^2=O(H^{1+2\eta})$.
+
+By (6.1), $\omega_\tau$ has distance $\le CH^{-1/2+2\eta}$ from $\omega_0(P,Y)=-\operatorname{sgn}(\Delta r)\Delta y/|\Delta y|$. So for given $P,Y$ there are at most $CH^{4\eta}$ such $\tau$. Moreover $\#\Theta\le CH$, and for $\rho>0$ at most $CH(\rho+H^{-1/2})$ points of $\Theta$ lie in a band $\{\omega\in S:|\langle\omega,\nu\rangle-s|\le\rho\}$, at most $C(1+H\rho^2)$ in a ball of radius $\rho$.
+
+*Step 1: many common partners.* Call $P$ *rich* if $b(P)\ge H^{1-c}$; let $A_r$ be the set of rich points and $m=\#A_r$. Suppose $m\ge1$. For $P\in A_r$ choose for each contacted $\tau$ one $Y$ with $P\sim_\tau Y$. The set $\Gamma(P)\subset B$ of the chosen $Y$ has $\#\Gamma(P)\ge cH^{-4\eta}b(P)\ge cH^{1-c-4\eta}$, and there is an injective map $Y\mapsto\tau(P,Y)$ from $\Gamma(P)$ to $\Theta$ with $P\sim_{\tau(P,Y)}Y$. In particular
+
+(6.3) if $A_r\ne\emptyset$, then $\#B\ge H^{1-2c}$.
+
+By the Cauchy–Schwarz inequality
+$$\sum_{P,X\in A_r}\#(\Gamma(P)\cap\Gamma(X))=\sum_{Y\in B}\#\{P\in A_r:Y\in\Gamma(P)\}^2\ge\frac{(\sum_{P\in A_r}\#\Gamma(P))^2}{\#B}\ge cm^2H^{1-2c-9\eta}.$$
+So there is $P\in A_r$ with $\sum_{X\in A_r}\#(\Gamma(P)\cap\Gamma(X))\ge cmH^{1-2c-9\eta}$. As each term is $\le\#\Theta\le CH$, the set $\mathcal X$ of those $X\in A_r$ with $\#(\Gamma(P)\cap\Gamma(X))\ge H^{1-3c}$ satisfies $\#\mathcal X\ge mH^{-3c}$. Fix this $P$. For $X\in\mathcal X$ put $x=X-P$. For $Y\in\Gamma(P)\cap\Gamma(X)$ put $v=v_Y=Y-P$, $\omega_Y=\omega_{\tau(P,Y)}$; the directions $\omega_Y$ are different for different $Y$. By (6.2) for $(P,Y)$ and $(X,Y)$, $Q_L(v)$ and $Q_L(v-x)$ are $O(H^{1+2\eta})$, hence
+
+(6.4) $2\langle x,v_Y\rangle_L=Q_L(x)+O(H^{1+2\eta})$ for all $Y\in\Gamma(P)\cap\Gamma(X)$.
+
+*Step 2: no $X\in\mathcal X$ has $H^{4c}\le|x|\le H^{1-4c}$.* By (6.1) $\langle x,v_Y\rangle_L=a_Y\pi_{\omega_Y}(x)+O(|x|H^{1/2+\eta})$ with $|a_Y|\ge\frac12H^{1-\eta}$. With (6.4), $|Q_L(x)|\le|x|^2$ and $\hat x=x/|x|$ we get for $H^{4c}\le|x|\le H^{1-4c}$
+$$|\pi_{\omega_Y}(\hat x)|\le CH^{-1+\eta}\bigl(|x|+H^{1/2+\eta}+H^{1+2\eta}|x|^{-1}\bigr)\le CH^{-4c+3\eta}=:w .$$
+Here $\pi_\omega(\hat x)=\hat x_4+\langle\hat x',\omega\rangle$. If $|\hat x'|\ge1/4$, the set of $\omega$ with $|\pi_\omega(\hat x)|\le w$ is a band $\{|\langle\omega,\nu\rangle-s|\le4w\}$; otherwise it is empty. So $\#(\Gamma(P)\cap\Gamma(X))\le CH^{1-4c+3\eta}<H^{1-3c}$, a contradiction.
+
+*Step 3: the $X\in\mathcal X$ with $|x|>H^{1-4c}$.* Let $n_0=\#(\Gamma(P)\cap\Gamma(X))\ge H^{1-3c}$. Consider quadruples $(Y_1,\dots,Y_4)\in(\Gamma(P)\cap\Gamma(X))^4$, $\omega_i=\omega_{Y_i}$. Call it *good* if $|\omega_2-\omega_1|\ge H^{-2c}$, $\operatorname{dist}(\omega_3,\ell)\ge H^{-4c}$, $\operatorname{dist}(\omega_4,\Pi)\ge H^{-4c}$, where $\ell$ is the line through $\omega_1,\omega_2$ and $\Pi$ the plane through $\omega_1,\omega_2,\omega_3$. Given $Y_1$, at most $CH^{1-4c}$ of the $Y_2$ violate the first condition; given $Y_1,Y_2$, at most $CH^{1-4c}$ of the $Y_3$ violate the second one (the $H^{-4c}$-neighbourhood of $\ell$ lies in that of a plane containing $\ell$, and this cuts $S$ in a band); the same holds for $Y_4$. As $CH^{1-4c}\le n_0/8$, at least $n_0^4/2\ge\frac12H^{4-12c}$ quadruples are good. Goodness depends on $P$ and the quadruple only, not on $X$.
+
+For a good quadruple let $v_i=Y_i-P=a_in(\omega_i)+O(H^{1/2+\eta})$. The determinant of the matrix with rows $n(\omega_i)=(\omega_i,-1)$ is $\pm\det(\omega_2-\omega_1,\omega_3-\omega_1,\omega_4-\omega_1)$, of absolute value $|\omega_2-\omega_1|\operatorname{dist}(\omega_3,\ell)\operatorname{dist}(\omega_4,\Pi)\ge H^{-10c}$. Hence
+$$|\det(v_1,\dots,v_4)|\ge(\tfrac12H^{1-\eta})^4H^{-10c}-CH^{7/2+\eta}\ge H^{4-11c},$$
+because $4\eta<c$ and $11c<1/2-\eta$. By Cramer's rule the inverse of the matrix with rows $v_i$ has norm $\le CH^3/H^{4-11c}=CH^{-1+11c}$. Let $\mathsf a\in\mathbb R^4$ be the solution of $2\langle\mathsf a,v_i\rangle_L=1$, $i=1,\dots,4$. It depends only on $P$ and the quadruple, and $|\mathsf a|\le CH^{-1+11c}$. Let $X\in\mathcal X$, $|x|>H^{1-4c}$, and let the quadruple be a good one in $(\Gamma(P)\cap\Gamma(X))^4$. Put $\mathsf q=Q_L(x)$. By (6.4) $2\langle x-\mathsf q\mathsf a,v_i\rangle_L=O(H^{1+2\eta})$, so
+$$x=\mathsf q\mathsf a+z,\qquad|z|\le CH^{11c+2\eta}\le H^{12c}.$$
+Therefore $|\mathsf q||\mathsf a|\ge|x|-|z|\ge\frac12H^{1-4c}$ and $|\mathsf q|\ge c_4H^{2-15c}$. Insert $x$ in $\mathsf q=Q_L(x)=\mathsf q^2Q_L(\mathsf a)+2\mathsf q\langle\mathsf a,z\rangle_L+Q_L(z)$ and divide by $\mathsf q$:
+$$1=\mathsf qQ_L(\mathsf a)+O(H^{-1+23c})+O(H^{24c-2+15c})=\mathsf qQ_L(\mathsf a)+O(H^{-1+23c}).$$
+So $Q_L(\mathsf a)\ne0$, and, since $|\mathsf q|\le CH^2$, $\mathsf q=Q_L(\mathsf a)^{-1}+O(H^{1+23c})$, $x=Q_L(\mathsf a)^{-1}\mathsf a+O(H^{34c})$. Hence, for a given quadruple, all these $X$ lie in one ball of radius $CH^{34c}$, which contains at most $H^{35c}$ points of $A$.
+
+Count the pairs (good quadruple, $X$) in two ways. The number of quadruples is at most $(\#\Gamma(P))^4\le CH^4$. So $\#\{X\in\mathcal X:|x|>H^{1-4c}\}\cdot\frac12H^{4-12c}\le CH^{4+35c}$, that is, there are at most $CH^{47c}$ such $X$.
+
+*Step 4: conclusion.* The ball $|x|\le H^{4c}$ contains at most $H^{4c+\eta}$ points of $A$. Therefore $mH^{-3c}\le\#\mathcal X\le CH^{47c}$ and $m\le H^{51c}$. Finally
+$$\sum_{P\in A}b(P)\le H^{1-c}\#A+m\cdot CH\le H^{1-c}\#A+CH^{1+51c}\mathbf 1_{\{A_r\neq\emptyset\}}\le H^{1-c}\#A+CH^{53c}\#B$$
+by (6.3), and $53c<1-c$. $\square$
+
+*Remarks.* 1. The lemma says: on average over $P$ the contacts with $B$ at distance $\ge H^{1-\eta}$ occupy at most the proportion $H^{-c}$ of the $\approx H$ directions. Without averaging this is false: a point $P$ and $H$ points $Y$ on its light cone. The four-point argument shows that not many points $P$ can have this property. 2. Only the size of $B$ is used, not its density.
+
+## 7. Contacts with other radius scales
+
+Constants are absolute. $L,L',t$ are radius scales (powers of two), $\delta=\delta(L)=L^{\varepsilon_1-1/2}$, $K=L^{\varepsilon_1}$, $M_1=K^{20}$, $\Theta=\Theta(L)$, $\#\Theta\le C\delta^{-2}\le CL$. All sets $S_L$ belong to the same $j,u$, and $u\le L^{\varepsilon_1/10}$.
+
+For $\Delta=Y-P$ with $\Delta y\ne0\ne\Delta r$ we have by definition of $\omega_0,\mathsf h$
+
+(7.1) $\Delta=a\,n(\omega_0(P,Y))+(0,\beta)$, $\ |a|=|\Delta y|$, $|\beta|=\mathsf h(P,Y)$, $\ |Q_L(\Delta)|=\mathsf h(P,Y)(|\Delta y|+|\Delta r|)$.
+
+**Lemma 7.1 (much larger spheres).** Let $L$ be large, let $A\subset S_L$ be contained in a cube of side $C_0L$, and let $\mathcal Y$ be a finite subset of $\bigcup\{S_{L'}:L'\ge L^{1/(1-c')}\}$. For $P\in A$ let $b^*(P)$ be the number of $\tau\in\Theta$ for which there is $Y\in\mathcal Y$ with
+$$\mathsf h(P,Y)\le L^{2\varepsilon_2},\qquad|\omega_0(P,Y)-\omega_\tau|\le4\delta .$$
+Then $\sum_{P\in A}b^*(P)\le L^{1-\varepsilon_2/3}(\#A+\#\mathcal Y)$.
+
+*Proof.* A pair $(P,Y)$ serves at most $C$ caps $\tau$. So there are $\Gamma(P)\subset\mathcal Y$ and injective maps $Y\mapsto\tau(P,Y)$ on $\Gamma(P)$ with $\#\Gamma(P)\ge c_4b^*(P)$ and the above relation for $\tau=\tau(P,Y)$. Let $\mathcal E=\sum_{P\in A}\#\Gamma(P)$. By Cauchy–Schwarz $\mathcal E^2\le\#\mathcal Y\sum_{P,X\in A}\#(\Gamma(P)\cap\Gamma(X))$.
+Let $P,X\in A$, $x=X-P$, $d=|x|\ge L^{4\varepsilon_2}$, and $Y\in\Gamma(P)\cap\Gamma(X)$, $Y\in S_{L'}$, $v=Y-P$. Since $L'$ is much larger than $L$, $L'/2\le|\Delta r|\le2L'$ and $L'/3\le|\Delta y|\le3L'$ for the pairs $(P,Y)$, $(X,Y)$. By (7.1) $Q_L(v)$ and $Q_L(v-x)$ are $O(L^{2\varepsilon_2}L')$, so $2\langle x,v\rangle_L=Q_L(x)+O(L^{2\varepsilon_2}L')$; and $\langle x,v\rangle_L=a\pi_{\omega_0(P,Y)}(x)+O(L^{2\varepsilon_2}d)$, $|a|\ge L'/3$. With $\hat x=x/d$, $d\le CL$ and $L/L'\le L^{-c'}=L^{-100\varepsilon_2}$,
+$$|\pi_{\omega_0(P,Y)}(\hat x)|\le C\Bigl(\frac d{L'}+\frac{L^{2\varepsilon_2}}d+\frac{L^{2\varepsilon_2}}{L'}\Bigr)\le CL^{-2\varepsilon_2},\qquad|\pi_{\omega_{\tau(P,Y)}}(\hat x)|\le CL^{-2\varepsilon_2}.$$
+As in Step 2 of Lemma 6.1 the $\omega_\tau$ with this property lie in a band of width $CL^{-2\varepsilon_2}$, or there are none; so $\#(\Gamma(P)\cap\Gamma(X))\le CL^{1-2\varepsilon_2}$. For given $P$ there are at most $2uL^{4\varepsilon_2}$ points $X\in A$ with $|x|<L^{4\varepsilon_2}$, and for them $\#(\Gamma(P)\cap\Gamma(X))\le\#\Theta\le CL$. Hence
+$$\mathcal E^2\le C\#\mathcal Y\bigl(\#A\cdot uL^{1+4\varepsilon_2}+(\#A)^2L^{1-2\varepsilon_2}\bigr).$$
+If $\#\mathcal Y\le L^{1+\varepsilon_2}$, then $\mathcal E\le C(\#A\,\#\mathcal Y)^{1/2}(uL^{1+4\varepsilon_2})^{1/2}+C\#A\,L^{1-\varepsilon_2/2}$, which suffices. If $\#\mathcal Y>L^{1+\varepsilon_2}$, use $\#A\le CuL$: $\mathcal E\le\#A\cdot CL\le CuL^2\le CuL^{1-\varepsilon_2}\#\mathcal Y$. $\square$
+
+**Planks.** For $\tau\in\Theta(H)$ let $\Lambda_\tau(P)=((y)_{\perp\omega_\tau},\pi_{\omega_\tau}(P))\in\omega_\tau^\perp\times\mathbb R\cong\mathbb R^3$. Partition $\mathbb R^3$ into translates of a half-open box with sides $M_1H^{1/2},M_1H^{1/2},M_1$ ($M_1=K(H)^{20}$), the $\omega_\tau^\perp$-sides first. The preimages of these boxes under $\Lambda_\tau$ are called *$\tau$-planks*. For $P,P_1$ in one $\tau$-plank we have with $z_1\perp\omega_\tau$
+
+(7.2) $P_1-P=a_1n(\omega_\tau)+(z_1,\beta_1)$, $\ |z_1|\le2M_1H^{1/2}$, $\ |\beta_1|\le M_1$, $\ |a_1|\le|r_1-r|+M_1$.
+
+**Lemma 7.2.** Let $L$ be large, $\tau\in\Theta(L)$, and let $P,P_1\in S_L$ lie in one $\tau$-plank of the scale $H=L$.
+(i) *(near scales)* Let $L^{1-c'}\le t\le L/128$, $Y\in S_t$, $\mathsf h(P_1,Y)\le t^{\varepsilon_2}$, $|\omega_0(P_1,Y)-\omega_\tau|\le4t^{\varepsilon_2}L^{-1/2}$. Then $P\sim_\tau Y$ in the sense of Lemma 6.1 with $H=L$, and $|P-Y|\le CL$.
+(ii) *(far scales)* Let $L'\ge L^{1/(1-c')}$, $Y\in S_{L'}$, $\mathsf h(P_1,Y)\le L^{\varepsilon_2}$, $|\omega_0(P_1,Y)-\omega_\tau|\le3\delta$. Then $\mathsf h(P,Y)\le L^{2\varepsilon_2}$ and $|\omega_0(P,Y)-\omega_\tau|\le4\delta$.
+
+*Proof.* Write $\omega_0=\omega_0(P_1,Y)$, $Y-P_1=a\,n(\omega_0)+(0,\beta)$ by (7.1), and $P_1-P$ as in (7.2) with $H=L$, $|a_1|\le L+M_1\le2L$.
+
+(i) $|a|\le3L$, $|\beta|\le L^{\varepsilon_2}$. The component of $(Y-P_1)_y=a\omega_0$ orthogonal to $\omega_\tau$ is at most $3L\cdot4L^{\varepsilon_2-1/2}$, and $\pi_{\omega_\tau}(Y-P_1)=-a|\omega_0-\omega_\tau|^2/2+\beta=O(L^{2\varepsilon_2})$. With (7.2): $|((Y-P)_y)_{\perp\omega_\tau}|\le12L^{1/2+\varepsilon_2}+2M_1L^{1/2}\le L^{1/2+\eta}$, $|\pi_{\omega_\tau}(Y-P)|\le CL^{2\varepsilon_2}+M_1\le L^\eta$, since $20\varepsilon_1<2\varepsilon_2<\eta$. Finally $|Y-P|\ge r_P-r_Y\ge L-2t\ge L/2$.
+
+(ii) Now $L'/3\le|a|\le3L'$, $|\beta|\le L^{\varepsilon_2}$. Put $x_1=P_1-P$, $v_1=Y-P_1$. Then $|Q_L(v_1)|\le CL^{\varepsilon_2}L'$, $Q_L(x_1)=|z_1|^2+2a_1\beta_1-\beta_1^2=O(M_1^2L)$, and $\langle v_1,x_1\rangle_L=a\pi_{\omega_0}(x_1)+O(L^{\varepsilon_2}L)$ with
+$$\pi_{\omega_0}(x_1)=-\tfrac12a_1|\omega_\tau-\omega_0|^2+\langle z_1,\omega_0-\omega_\tau\rangle+\beta_1=O(L\delta^2+M_1L^{1/2}\delta+M_1)=O(M_1K).$$
+Since $M_1K=L^{21\varepsilon_1}\le L^{\varepsilon_2}$ and $M_1^2L\le L^{1+\varepsilon_2}\le L'$, we get $Q_L(Y-P)=O(L^{\varepsilon_2}L')$, and by (7.1) $\mathsf h(P,Y)=O(L^{\varepsilon_2})\le L^{2\varepsilon_2}$. The $y$-component of $Y-P$ is $a\omega_0+a_1\omega_\tau+z_1$ with $|a_1|+|z_1|\le3L\le9L^{-c'}|a|$. Its component orthogonal to $\omega_\tau$ is $\le3\delta|a|+2M_1L^{1/2}\le(3\delta+6M_1L^{-1/2-c'})|a|\le3.1\delta|a|$, its length is $\ge0.99|a|$, and its component along $\omega_\tau$ has the sign of $a$. As $r_Y>r_P$ and $r_Y>r_{P_1}$, $\omega_0(P,Y)$ is the negative of its direction, as for $P_1$. So $|\omega_0(P,Y)-\omega_\tau|\le4\delta$. $\square$

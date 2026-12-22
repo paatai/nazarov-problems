@@ -448,7 +448,7 @@ Nazarov asks whether one can conclude that $u_j(t)\le100$, "say", for all $j$ an
 the chain) as qualitative statements; those remain better as explicit numbers for moderate $k$ and $t$.
 
 Open: (a) an explicit moderate constant, in particular the literal value $100$ (simulations suggest that the supremum is about $1.45$). In our proof the condition $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, so the constant is absolute but useless in practice. (b) Whether averages over long
-windows are at most $1+o(1)$ also near the forced end (we get $2+o(1)$ there).
+windows are at most $1+o(1)$ also near the forced end. We get $2+o(1)$, because of the crude bound (F2) for the energy input; in simulations with periodic and feedback forcing the long-time average of $fu_0$ never exceeded $1$ (`code_A/mean_inflow.py`, evidence only).
 
 ## 15. Literature
 

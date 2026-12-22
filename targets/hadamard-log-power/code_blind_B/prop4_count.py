@@ -4,6 +4,7 @@
 # Adversarial search: for fixed |E| and r, alternate
 #   W := span of the r lowest eigenvectors of A_E,  E := set of measure |E| where K_W = sum_{i<=r}|g_i|^2 is smallest
 # (each half-step decreases sum_{i<=r} lambda_i(A_E)).
+# usage: prop4_count.py [J [q1,q2,...]]; runs used in the report: (13), (17 2.0), (16 1.5); output in prop4_count.txt
 import sys
 import numpy as np
 

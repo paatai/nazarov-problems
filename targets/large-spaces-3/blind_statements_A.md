@@ -26,7 +26,7 @@ More generally: for every family of numbers z_j in E (no condition on the z_j) t
 One may take gamma = 2 ln(2 + 16/c^2)/ln(3/2).
 
 **Corollary 2 (finite subsystems, N142).** If X is finitely C_0-large, then the conclusion of Theorem 1 holds with c = 1/C_0 (C_0 >= 1). In particular |F_j| >= a_j for all j is solvable in X for every
-square-summable (a_j) with sum a_j^2 (ln(e/a_j))^gamma < oo, for example for a_j = j^{-s}, s > 1/2.
+family (a_j) in (0,1] with sum a_j^2 (ln(e/a_j))^gamma < oo; and, if J = N, for every (a_j) in [0,1] with sum_j a_j^2 (ln(ej))^gamma < oo (for example a_j = j^{-s}, s > 1/2). The same holds if only (D) is assumed.
 
 **Corollary 3 (finite dimension).** For every c in (0,1] there is C'(c) such that L(K) <= C'(c) (ln(em))^{gamma(c)/2} for all m and all compact convex K = -K in B_2^m with d(K) >= c.
 

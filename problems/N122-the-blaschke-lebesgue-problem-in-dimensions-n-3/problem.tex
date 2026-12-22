@@ -16,6 +16,7 @@
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
 \newtheorem*{theorem*}{Theorem}
+\newtheorem{thm}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -141,7 +142,7 @@ Schramm's question. We found no earlier improvement of Schramm's lower bound for
 \item \textbf{The sphere.} For $0<w<\pi$ let $\sigma_n(w)$ be the infimum of $(\mu_n(K)/\mu_n(B_n(w/2)))^{1/n}$ over all spherical bodies
 $K\subset S^n$ of constant width $w$; here $\mu_n$ is the rotation invariant measure on $S^n$ and $B_n(w/2)$ is a ball of radius $w/2$.
 Hall--Prymak--Sujsuntinukul \cite[Theorem~1.1]{HPS26} prove $0<\liminf\sigma_n(w)\le\limsup\sigma_n(w)<1$ for every $w$ and remark that the
-existence of the limit is not known. For $w=\frac\pi2$ the minimum is $2^{-n-1}$ of the sphere, attained by orthants: Radchenko
+existence of the limit is not known. For $w=\frac\pi2$ the minimum of $\mu_n(K)/\mu_n(S^n)$ is $2^{-n-1}$, attained by orthants: Radchenko
 \cite{Rad26} (unrefereed; not checked by this project).
 \item \textbf{Dimension $4$.} An unrefereed, computer-assisted preprint \cite{Wan26} (December 2026; automated assistance disclosed;
 not checked by this project) states $0.206553<m_4(1)<0.221836$. The upper bound comes from a body with the symmetries of a regular
@@ -169,20 +170,20 @@ exists, and it is larger than Schramm's lower bound.
 \smallskip
 Let $\kappa_n=\mathrm{Vol}(\mathbb B^n)$; so $r_n^n\kappa_n$ is the smallest volume of a body of constant width $2$ in $\R^n$. For such
 a body $K$ let $F_K(y)=\max_{q\in K}|y-q|$, $y\in\R^n$. Then $K=\{F_K\le2\}$.
-\begin{theorem*}[1]
+\begin{thm}
 $r_{kn}\le(8n)^{1/n}r_n$ for all integers $n,k\ge1$. The limit $r_\infty=\lim_{n\to\infty}r_n$ exists, and $r_\infty\le(8n)^{1/n}r_n$
 for every $n$.
-\end{theorem*}
-\begin{theorem*}[2]
+\end{thm}
+\begin{thm}
 $r_\infty\ge\frac{14\sqrt2}{25}=0.7919\ldots$
-\end{theorem*}
-\begin{theorem*}[3]
-For every $w\in(0,\pi)$ the limit of $\sigma_n(w)$ as $n\to\infty$ exists.
-\end{theorem*}
-\begin{theorem*}[4]
+\end{thm}
+\begin{thm}
+For every $w\in(0,\pi)$ the limit of $\sigma_n(w)$ as $n\to\infty$ exists ($\sigma_n(w)$ is defined in Section~\ref{sec:prev}).
+\end{thm}
+\begin{thm}
 $\displaystyle r_\infty=\inf_{n\ge1}\,\inf_K\,\Bigl(\frac n{2\pi e}\Bigr)^{1/2}\inf_{t>0}\Bigl(\int_{\R^n}e^{t(4-F_K(y)^2)}\,dy\Bigr)^{1/n}$,
 where $K$ runs over the bodies of constant width $2$ in $\R^n$.
-\end{theorem*}
+\end{thm}
 \noindent So the minimal volume is $(r_\infty+o(1))^n\kappa_n$ with $0.7919<r_\infty<0.8908$, and Schramm's lower bound
 $\sqrt3-1=0.7320\ldots$ is not the exponential rate. By Theorem~4 every single body in any dimension gives an upper bound for $r_\infty$.
 
@@ -199,7 +200,7 @@ $\mathrm{Vol}\{F\le s\}\le e^{\theta(s-2)}\mathrm{Vol}(K)$ for all $s>R$. With $
 \emph{Products.} The set $P=k^{-1/2}(K\times\dots\times K)\subset\R^{kn}$ has diameter $2$. By a classical theorem (Meissner, Jessen) it is
 contained in a body $L$ of constant width $2$. We do not know $L$, but every $X=k^{-1/2}(y_1,\dots,y_k)\in L$ has distance at most $2$ from
 every point of $P$. The maximum of the distance splits over the factors, so $\sum_iF(y_i)^2\le4k$ and hence $\sum_iF(y_i)\le2k$. By
-\eqref{eq:mgf} and Chebyshev's inequality for exponentials
+\eqref{eq:mgf} and the exponential Chebyshev inequality
 \[
 \mathrm{Vol}(L)\le k^{-kn/2}\int_{(\R^n)^k}\prod_{i=1}^ke^{t(2-F(y_i))}\,dy\le k^{-kn/2}\bigl(8n\,r_n^n\kappa_n\bigr)^k\le(8n)^k\,r_n^{kn}\,\kappa_{kn}.
 \]
@@ -218,8 +219,9 @@ the principal radii of curvature $\rho_i(u)\in[0,2]$ at $p(u)$ and at $p(-u)$ ad
 $S(u)=\alpha u+\beta p(u)$.
 \begin{itemize}
 \item There is an absolute $\varepsilon>0$ such that $S(u)\in K$ whenever $|h(u)-1|\le\varepsilon$. One has to show $|S(u)-q|\le2$ for $q\in K$.
-This follows from $|q|^2\le2$, $|p(u)-q|\le2$ and $|u-zq|\le|u-zp(u)|+2z$, if $z\in[0,1]$ is chosen suitably in terms of $|p(u)|^2$; in the end
-one polynomial of degree four has to be positive on $[0,1]$.
+This follows from $|q|^2\le2$, $|p(u)-q|\le2$ and $|u-zq|\le|u-zp(u)|+2z$ with
+$z=\frac1s\bigl(1-(2+s)\sqrt{(s-1)/(12s-4-s^2)}\,\bigr)\in[0,1]$, where $s=\max(|p(u)|^2,1)\le2$. In the end one polynomial of degree four in
+$s$ has to be positive for $1\le s\le2$, and it is.
 \item The mean of $h$ over the sphere is $1$, and $|\nabla h|\le\sqrt2$. So by the Poincar\'e inequality $|h(u)-1|\le\varepsilon$ holds outside a
 set of measure $O(1/n)$, which is symmetric.
 \item $S(u)$ is the boundary point of $\alpha\mathbb B^n+\beta K$ with outer normal $u$. So the volume of the set of all $\lambda S(u)$,
@@ -230,8 +232,9 @@ $\mathrm{Vol}(K)\ge c\,(\alpha^2+2\alpha\beta)^{n/2}\kappa_n$ with an absolute $
 For $\beta=0$ this is Schramm's bound. The gain comes from the second summand.
 
 \smallskip
-\noindent\emph{On Theorems 3 and 4.} Theorem~4 follows from the same estimate of $\mathrm{Vol}(L)$ with $\sum_iF(y_i)^2\le4k$ in place of
-$\sum_iF(y_i)\le2k$. For Theorem~3 let $w\le\frac\pi2$ first. A closed set $K\subset S^n$ has constant width $w$ if and only if
+\noindent\emph{On Theorems 3 and 4.} In Theorem~4 the inequality $\le$ follows from the same estimate of $\mathrm{Vol}(L)$ with $\sum_iF(y_i)^2\le4k$ in
+place of $\sum_iF(y_i)\le2k$, from Stirling's formula and from Theorem~1; the inequality $\ge$ follows from $4-F^2\le4(2-F)$, \eqref{eq:mgf} and
+Theorem~1. For Theorem~3 let $w\le\frac\pi2$ first. A closed set $K\subset S^n$ has constant width $w$ if and only if
 $K=\{x\in S^n:\langle x,q\rangle\ge\cos w\text{ for all }q\in K\}$. The points $k^{-1/2}(q_1,\dots,q_k)$ with $q_i\in K$ form a set of diameter $w$ on a sphere,
 and the proof of Theorem~1 works with the concave function $\min_{q\in K}\langle y,q\rangle-|y|\cos w$ and the Gaussian measure. For $w>\frac\pi2$ one
 passes to the polar body, which has constant width $\pi-w$.
