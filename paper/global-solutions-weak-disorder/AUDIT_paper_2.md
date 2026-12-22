@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 — "One force, one solution in weak disorder: global solutions of the random Hamilton–Jacobi equation in dimensions three and higher"
 
-22 December 2026, first version 04:00 PT, this version 04:15 PT. Audited file: `main.tex`, 760 lines, 19 pages, md5 88484f9aa789c6062d1587f9d00fdb3f (the same at the start and at the end). The report of the first auditor was not opened.
+22 December 2026; first version 04:00 PT, final version 04:15 PT. Audited file: `main.tex`, 760 lines, 19 pages, md5 88484f9aa789c6062d1587f9d00fdb3f (the same at the start and at the end). The report of the first auditor was not opened.
 
 ## 1. Verdict
 
@@ -42,7 +42,7 @@ Curated by Paata Ivanisvili
 | Proposition 4.2 (main step) | correct | Step 1: both conditions with conditional probability ≤ δ/2. Step 2: overlap e^{−3C_*²}/16. Step 3: (4.4) block by block, Gaussian bound for the far points, at most 4^{n+1} pairs of sets, supermartingale, 1/200−(1−1/e)/32 ≤ −1/100. Step 4: conditional mean of G_i is 1−κo_i, second moment ≤ 1; no assumption on bad levels is needed. Step 5: moments of r̂, truncation at λ = T^{c₃/2}. The order C_*, δ, q, i₀, T₁ is consistent (c₃ depends on C_* only) |
 | Lemma 4.3 | correct | Lattice of polynomial size, C₀ chosen after its size, Borel–Cantelli over T = 2^k; dyadic chain of distances for the general case |
 | Lemmas 5.1–5.4 | correct | ∑2^{−i/4} < 7; in 5.4 the errors are O(L^{−2}·L²) = O(1) in the exponent with D₀ = C₁L⁸, and all parameters are ≤ CL⁹, so m depends on d only |
-| Theorem 1 (i)–(vii) | correct | (i), (ii) and the passage to the limit in (5.2); (iii) tightness by Lemma 5.3 with t₂ > max(t,t₁), uniqueness by the law of large numbers (5.3); (iv) every v₀ in the support equals b; (v) Gaussian exponents and the choice of ε after η; (vi) 2γ−1 > σ, γ(2−σ) > 1, T₁ = ¼t^{2(1−γ)}; (vii) h is a positive solution, law of X_s/s. Arbitrary dependence of u on the noise is allowed: all arguments are for one fixed realization |
+| Theorem 1 (i)–(vii) | correct | (i), (ii) and the passage to the limit that gives (5.1); (iii) tightness by Lemma 5.3 with t₂ > max(t,t₁), uniqueness by the law of large numbers (5.2); (iv) every v₀ in the support equals b; (v) Gaussian exponents and the choice of ε after η; (vi) 2γ−1 > σ, γ(2−σ) > 1, T₁ = ¼t^{2(1−γ)}; (vii) h is a positive solution, law of X_s/s. Arbitrary dependence of u on the noise is allowed: all arguments are for one fixed realization |
 | Convergence in probability as t → ∞ (after Theorem 1) | correct | (v) and stationarity of the noise in time; the event of (v) serves all Ψ |
 | **Lemma 6.1** (new, not seen before) | **complete and correct** | Step 1: the cross ratio (6.1), both cases (v a positive multiple of y or not). Step 2: density of the functions φ∗h in C₀ (the Fourier transform of φ is real analytic and not zero). Step 3: Cameron–Martin shift; the shifted ϱ_v(0) converges in probability to the quotient with e^{g_h}; the laws are equivalent |
 | **Lemma 6.2, Theorem 2** | **complete and correct** | Almost independent times (choose n, then L); t_k depends on Ψ in B(0,2R_{k−1}) only, R_k is chosen after t_k; exceptional probabilities 5·2^{−k}; distance to the profile of 𝒦_{v_k} at most 3/2 |
@@ -58,15 +58,15 @@ Source: Hurth, Khanin, Navarro Lameda, Nazarov, J. Stat. Phys. 190 (2023), Secti
 
 ## 5. Citations
 
-**Opened and compared (statement, numbering, hypotheses):** HKNN (quotation; role of the factorization formula); BK18 (Conjecture 1; Conjecture 2 (1)–(3); Section 2, "also can be proved" and "real meaning"; Section 3); HKN26 (Theorems 2, 3, class of data, expected extensions, "At present there are only few mathematical results supporting this conjecture"); Li26 (Theorems 3.1, 3.2, 3.5); Ch26 (Theorems 1.2, 1.7, Conjecture 1.16 in Section 1.3); JKKM26 (Theorem 4.3); BLM24 (Theorem 2.3, Remark 4); CCM20 (Theorem 1.3); CNN22 (Section 1.2, Theorem B.1); MSZ16 (Theorems 2.1, 2.2, Corollary 2.3); Dun20 (Theorem 1.1); DGRZ21; Jun25 (Corollary 1.3); JL25 (Corollary 2.8, Theorem on the tail); JunJ (Theorem 1.2, Corollary 1.5); JL26; JL26b (Proposition 1.1, Section 1.4); JN25 (Theorem 1.2); Var06 (Theorem 2.3); LZ19 (Theorem 1.1); Rei13 (Theorem 1.1); RAS26; He26 (Theorem 1; the number 1+2/d does not occur there); He26b (Theorem 1, conditional on existence at the boundary points).
+**Opened and compared (statement, numbering, hypotheses):** HKNN (quotation; role of the factorization formula); BCK (Theorem 3.1, pullback attraction); BL19 (Theorem 3.1); BK18 (Conjecture 1; Conjecture 2 (1)–(3); Section 2, "also can be proved" and "real meaning"; Section 3); HKN26 (Theorems 2, 3, class of data, expected extensions, "At present there are only few mathematical results supporting this conjecture"); Li26 (Theorems 3.1, 3.2, 3.5); Ch26 (Theorems 1.2, 1.7, Conjecture 1.16 in Section 1.3); JKKM26 (Theorem 4.3); BLM24 (Theorem 2.3, Remark 4); CCM20 (Theorem 1.3); CNN22 (Section 1.2, Theorem B.1); MSZ16 (Theorems 2.1, 2.2, Corollary 2.3); Dun20 (Theorem 1.1); DGRZ21; Jun25 (Corollary 1.3); JL25 (Theorem 2.1, Corollary 2.8); JunJ (Theorem 1.2, Corollary 1.5); JL26; JL26b (Proposition 1.1, Section 1.4); JN25 (Theorem 1.2); Var06 (Theorem 2.3); LZ19 (Theorem 1.1); Rei13 (Theorem 1.1); RAS26; He26 (Theorem 1; the number 1+2/d does not occur there); He26b (Theorem 1, conditional on existence at the boundary points).
 
 **Bibliographic data:** all 22 published items agree with Crossref; the titles and numbers of the preprints agree with the files.
 
-**Not accessible to me:** Kif (the content agrees with the description in HKN26; the number "Theorem 2.7" is not confirmed), Wid63 (attribution as in LZ19), NL20 (the link leads to the right record), Sin (as quoted in Var06), Nel, BCK, BL19 (abstracts only). No change is needed.
+**Not accessible to me:** Kif (the content agrees with the description in HKN26; the number "Theorem 2.7" is not confirmed), Wid63 (attribution as in LZ19), NL20 (the link leads to the right record), Sin (as quoted in Var06), Nel. No change is needed.
 
 ## 6. Novelty
 
-Searched on 22 December 2026: arXiv (14 queries: directed polymers and weak disorder, one force–one solution, global/stationary solutions and invariant measures of the stochastic heat equation, random Hamilton–Jacobi equation, infinite-volume and semi-infinite polymers, negative moments, Martin boundary, factorization formula, KPZ in d ≥ 3, authors), Crossref, zbMATH, HAL, DataCite with Zenodo, the full index of World Research State (12,195 titles, and a search for works that start from one of the 17 cited arXiv papers), Hexagon (6,064 works).
+Searched on 22 December 2026: arXiv (21 queries: directed polymers and weak disorder, one force–one solution, global/stationary solutions and invariant measures of the stochastic heat equation, random Hamilton–Jacobi equation, infinite-volume and semi-infinite polymers, negative moments, Martin boundary, factorization formula, KPZ in d ≥ 3, authors), Crossref, zbMATH, HAL, DataCite with Zenodo, the full index of World Research State (12,195 titles, and a search for works that start from one of the 17 cited arXiv papers), Hexagon (6,064 works).
 
 - Nothing found on uniqueness or attraction for d ≥ 3 beyond the works that the paper cites. (W3) for all β < β_c in this model: not found; for polymers on ℤ^d some negative moment is known (Junk; Bazaes–Mukherjee, arXiv:2212.06029), and all of them under a concentration property (JN25, cited).
 - Missing references: only arXiv:2605.09377 (issue 4).
@@ -74,4 +74,4 @@ Searched on 22 December 2026: arXiv (14 queries: directed polymers and weak diso
 
 ## 7. House style
 
-First line of the title block, author line and pdfauthor exactly "Curated by Paata Ivanisvili"; the disclosure sentence occurs exactly once, in the unnumbered Acknowledgments; no other product, company, model or assistant names, no e-mail addresses, no internal jargon. "As far as we know … are new" stands where novelty is claimed. No unused or missing references. Compiled from the source: no warnings, no overfull or underfull boxes.
+Author line and pdfauthor are exactly "Curated by Paata Ivanisvili"; the disclosure sentence occurs exactly once, in the unnumbered Acknowledgments; no other product, company, model or assistant names, no e-mail addresses, no internal jargon. "As far as we know … are new" stands where novelty is claimed. No unused or missing references. Compiled from the source: no warnings, no overfull or underfull boxes.

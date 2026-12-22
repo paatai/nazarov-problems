@@ -1,0 +1,7 @@
+(1) 30000 random cases: max |P+Q|^2 = 4.000000000000 (<=4), min E(Q)-E(y) = -1.03e-09 (>=0)
+(2) n=2 blocks [2]: log Phi(M_n) = 0.34657; log Phi(K)-log Phi(M_n): ball+ 0.0000, abs+ 0.0000, abs- 0.0000, cube+ 0.0000, cube- 0.0000, mix+ 0.0000, mix- 0.0000
+(2) n=3 blocks [3]: log Phi(M_n) = -0.84502; log Phi(K)-log Phi(M_n): ball+ 0.1519, abs+ 0.0718, abs- 0.0718, cube+ 0.0612, cube- 0.0612, mix+ 0.1519, mix- 0.1519
+(2) n=4 blocks [4]: log Phi(M_n) = -2.67674; log Phi(K)-log Phi(M_n): ball+ 0.2870, abs+ 0.1503, abs- 0.1503, cube+ 0.1216, cube- 0.1216, mix+ 0.2870, mix- 0.2870
+(2) n=4 blocks [2, 2]: log Phi(M_n) = -0.00000; log Phi(K)-log Phi(M_n): ball+ 0.0000, abs+ 0.0000, abs- 0.0000, cube+ 0.0000, cube- 0.0000, mix+ 0.0000, mix- 0.0000
+(2) n=5 blocks [5]: log Phi(M_n) = -4.93007; log Phi(K)-log Phi(M_n): ball+ 0.3947, abs+ 0.2101, abs- 0.2101, cube+ 0.1703, cube- 0.1703, mix+ 0.3947, mix- 0.3947
+(2) n=5 blocks [2, 3]: log Phi(M_n) = -1.46181; log Phi(K)-log Phi(M_n): ball+ 0.1605, abs+ 0.0789, abs- 0.0789, cube+ 0.0934, cube- 0.0934, mix+ 0.1605, mix- 0.1605

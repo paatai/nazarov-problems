@@ -16,12 +16,13 @@ Version 3, 22 December 2026, 04:11 PT.
 - Version 2.1 (34 pp., `main.tex` md5 1b3e96fe8ac357b976d45b2a1213bb2e): `git show 6cd191ba:paper/sphere-skeletons/main.tex`; its status file is `STATUS_v2.md`. `AUDIT_paper_1.md`, `AUDIT_paper_2.md`, `AUDIT_paper_*_v2.md`, `code_audit1/` and `code_audit*_v2/` belong to versions 1 and 2.
 
 ## 1. What has been checked, and how often
-"Checked twice" = hostile audit and independent blind reconstruction of the statement, both positive. All proofs printed here were read line by line by at least one of the two paper auditors; the proofs of Sections 8, 9 and 10 by both.
+"Checked twice" = hostile audit and independent blind reconstruction of the statement, both positive. The proofs of Sections 8, 9, 10 and of Corollary 11.15 were read line by line by both paper auditors of this version. Sections 2–7, 11 and 12 are the text of version 2.1, which passed two paper audits; they were compared with it and read again for consistency. The two additions made at the merge were read by the persons named above, not by the other paper auditor.
 
 | Paper | Checks of the statement before the paper audits | Printed proof |
 |---|---|---|
 | Theorems 1.4(a)–(e), 1.7, 1.8(a),(b), 1.9, Propositions 1.5, 1.6, Corollary 3.2, Sections 2–7 | target `sphere-skeletons`, checked twice or as listed in `STATUS_v2.md`; two paper audits of versions 1 and 2 | text of version 2.1 (edits: `REVISIONS.md`) |
-| **Theorem 1.8(c)**, **Theorem 1.10** (three points), Lemma 10.5, Remark 10.6 (first part) | target `skeleton-sphere-three`: audit VALID, blind VALID; the other parts have a second reader (see the draft of this file in `REVISIONS.md`) | the constructor's proof, written in the chart with the critical point at infinity; Section 4 of the audit report |
+| **Theorem 1.8(c)**, **Theorem 1.10(a)** (three points) | target `skeleton-sphere-three`: audit VALID, blind VALID. **Checked twice** | 1.10(a): the constructor's proof, written in the chart with the critical point at infinity; 1.8(c): Section 4 of the audit report |
+| Theorem 1.10(b) with the description of G_A; three points on a great circle (Lemma 10.5); Remark 10.6, first part | each has two readers: the hostile auditor and the blind reader of `skeleton-sphere-three` | Sections 10.3 and 10.4; Section 3 of the audit report |
 | **Theorem 1.12(a), (b)**, Proposition 8.1, Theorem 1.12(c) for area > 3π | target `skeleton-sphere-pendant`: audit VALID, blind VALID | the constructor's proof of the inequality; Neumann function as in `paper/skeleton-topology`, Section 2 |
 | Monotonicity along geodesics in 1.12(b); Lemma 8.3; Proposition 8.4 for C¹ boundary; Remark 10.6 (second part) | none | both paper auditors: complete and correct |
 | **Theorem 1.12(c) for area ≤ 3π, (d)** | – (added at the merge) | see above: author, second reader with an own proof, writer |
@@ -55,8 +56,8 @@ Diffs used: `code_audit1_v3/fixes.diff` fc515fcc248e739b7664c3465fc59ad0, `code_
 New at the merge, each checked at the source: [GMV93] Theorem 2.1 and the remark after it (text at Numdam); [JJT88] Example 3.1 (text); [Tyu15] Section 3, the quoted words (arXiv); [Mar87], [STW88] (bibliographic data at Numdam and Crossref; content as on the sheet N069). The theorem numbers of [Pom92] were confirmed by both paper auditors through texts that quote the book; the book itself was not available.
 
 ## 7. Numerical tests
-By the writer (not in the repository): three points, Sections 9.3, 9.4 and Remark 10.6, as listed in the draft of this file (`REVISIONS.md`); Remark 9.1 for three values of η and two perturbations; Theorem 1.12(d) for two shifted sectors (areas 3.183π and 3.255π). By the paper auditors: `code_audit1_v3/`, `code_audit2_v3/`. No deviation. `code/` is unchanged (exact checks for Sections 5–7).
+By the writer (not in the repository): 1500 random triples (ends of all separatrices, positions of the saddles and maxima), 57 triples on a great circle and 278 isosceles triples; Section 9.3 for N = 4, 5, 6, 9, 20 and Section 9.4 for N = 13,…,30; Remark 9.1 for three values of η and two perturbations; Theorem 1.12(d) for two shifted sectors (areas 3.183π and 3.255π). By the paper auditors: `code_audit1_v3/`, `code_audit2_v3/`. No deviation. `code/` is unchanged (exact checks for Sections 5–7).
 
 ## 8. Consequences elsewhere
 - `paper/skeleton-topology` (version 3, final) cites this paper only with the sentence "Partial answers are given in [Iva3]" (its Section 12(4)), which stays true. The sentence on simply connected domains of the sphere may be restored there, now with the remark that the area 2π is best possible (this paper, Theorem 1.12(b),(d)); it is not necessary.
-- The new credit [GMV93] is even closer to the planar theorem of `paper/skeleton-topology` (Theorem 1.5 there, for all simply connected domains of finite area). It should be added in that paper; the text is in `REVISIONS.md`, last section.
+- The new credit [GMV93] is even closer to the planar theorem of `paper/skeleton-topology` (Theorem 1.5 there, for all simply connected domains of finite area). A tested proposal for that paper: `/tmp/coord/N068_note_for_paper_skeleton-topology.diff`.

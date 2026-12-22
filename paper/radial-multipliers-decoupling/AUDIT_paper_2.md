@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Paper audit 2: `paper/radial-multipliers-decoupling`
 
 "Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher", draft 1, 23 pages.
-`main.tex` md5 a697081fd1c329b58531625483691d0a at the start (03:38 PT) and at the end (04:15 PT), 22 December 2026. FINAL VERSION.
+`main.tex` md5 a697081fd1c329b58531625483691d0a at the start (03:38 PT) and at the end (04:12 PT), 22 December 2026. FINAL VERSION.
 `AUDIT_paper_1.md` and the files `blind_reconstruction_d3_*.md` were not opened.
 
 ## Verdict: ACCEPT WITH FIXES — FATAL 0, MAJOR 0, MINOR 9
@@ -45,10 +45,10 @@ The abstract and the introduction claim nothing beyond these statements, except 
 ## 3. What I checked in the proofs
 
 - **Section 2.** Lemma 2.1(a): r|ξ| = rv₁+|v′|²/(|ξ|+v₁), number of caps. (c): main term, both error terms, the ranges σ < L/2 and σ > 4L. Lemma 2.2: |∇Φ|² = (b−u)²+bu|ω−ω_*|², the parametrization of the sphere, the orders n = 2N+2d; in (b) T ≥ 4 is needed and assumed. Lemma 2.3: the passage from a partition into sectors to arbitrary separated directions.
-- **Section 3.** The Fourier supports use only the factors with l ≥ i, so removing the masks from the coarse to the fine scales is right. The power of Z vanishes exactly at 2(d+1)/(d−1). At 2d/(d−1): the extension of (RS)_d to families, the sum of the squares of the cutoffs, and (3.6) with R = (100Z)^(4d+10); all powers of R cancel.
+- **Section 3.** The Fourier supports use only the factors with l ≥ i, so removing the masks from the coarse to the fine scales is right. The power of Z vanishes exactly at 2(d+1)/(d−1). At 2d/(d−1): the extension of (RS)_d to families, the sum of the squares of the cutoffs, and (3.5) with R = (100Z)^(4d+10); all powers of R cancel.
 - **Section 4.** Fixed point μ^(1−p_♯) of the recursion. Step 2–3: measure of the strips and Hölder's inequality give exactly ν_i. Step 4: identity (4.11) (the product has no frequencies in the support of φ̂), |a′| ≤ √d on cubes of side D², the Schur sum over cubes that are not heavy.
 - **Section 5 and the endpoint summation.** Order of the choices δ → k → B → L₀; no constant depends on μ, U or the set. x_* and 𝒫′ are chosen before the masks. In the proof of Theorem 1.5: Vitali's lemma, |𝒪| ≤ CU^(−1+δ)M_j; the exponents in n and U are negative because p > 1, p < p_♯−δ, p < (1−δ)p_♯; the sum over j costs a factor 4 only.
-- **Section 6.** Lemma 6.3: n₀ ≥ H^0.987; the error terms in Step 3; at most two balls of radius H^0.31; H^3.34 against H^3.94. Lemma 6.4: H^(−0.0084) against H^(−0.019). Lemma 6.5: 𝒱 is an isometry, (6.10)–(6.12), all five parts. Lemma 6.6: the factor 1+1/H. Section 6.5: density for j = m; the points near the boundaries of the grid; uniform bounds (6.17) in the number of steps; a sphere is in at most C(r′/T)² lists; in Step 10 only the amplitude of the smaller sphere is removed near the contact, and Lemma 2.2(b) needs no more.
+- **Section 6.** Lemma 6.3: n₀ ≥ H^0.987; the error terms in Step 3; at most two balls of radius H^0.31; H^3.34 against H^3.94. Lemma 6.4: H^(−0.0084) against H^(−0.019). Lemma 6.5: 𝒱 is an isometry, (6.6)–(6.8), all five parts. Lemma 6.6: the factor 1+1/H. Section 6.5: density for j = m; the points near the boundaries of the grid; uniform bounds (6.17) in the number of steps; a sphere is in at most C(r′/T)² lists; in Step 10 only the amplitude of the smaller sphere is removed near the contact, and Lemma 2.2(b) needs no more.
 - **Section 7 and the interpolation.** Proposition 7.1(b): (7.3) and the Riesz–Thorin theorem for L²-valued functions. Theorem 1.1: the constant 2^(−jd/p′), both ends of the sum over j. Section 7.4: the weak type (p₀,p₀) with λ(p) < λ(p₀) < λ, L², Marcinkiewicz, the beta integral with the constant 1/B(λ₀+1, λ−λ₀), dilations in τ. Theorem 1.4: the total power of R is α(q); the decomposition with maximal cubes; the gain 2^(−εℓ) makes the sum over ℓ converge.
 - **Numerical control** (`code_audit2/check_formulas.py`, `.txt`; no proof depends on it): the exact formulas of Lemma 2.2 and (3.1), all exponents for d = 3,…,11, Lemma 6.2(b) on 200,000 quadruples, the chain (6.14), (6.15), the numbers of Lemmas 6.3 and 6.4, the beta integral. No contradiction.
 
@@ -58,7 +58,7 @@ The abstract and the introduction claim nothing beyond these statements, except 
 |---|---|
 | Bourgain–Demeter (arXiv:1403.5335v3), Theorem 1.2 | exact: cone over 1 ≤ \|ξ\| ≤ 2, caps of size δ^(1/2), loss δ^(−ε) up to the exponent 2n/(n−2), n = d+1 |
 | Heo–Nazarov–Seeger, Acta (arXiv:0902.0943v2) | Theorem 1.1 and the quotation (p. 2) exact. Theorem 1.2 is stated there in the form (1.6); its Section 10 shows that (1.3) is equivalent. (7.6) is the analogue of Theorem 10.1 there: fix 9 |
-| Heo–Nazarov–Seeger, J. Geom. Anal. (arXiv:1001.2789) | Hypothesis Sph, ψ, Theorem 0.1, Corollaries 1.3 and 1.4 (d ≥ 2, 1 < p < p₁ < 2d/(d+1), p ≤ ν ≤ ∞) and the quotation (p. 3) exact. Their proofs use the dimension only through the hypothesis (Proposition 3.1 there: d ≥ 2) |
+| Heo–Nazarov–Seeger, J. Geom. Anal. (arXiv:1001.2789) | Hypothesis Sph, ψ, Theorem 0.1, Corollaries 1.3 and 1.4 (d ≥ 2, 1 < p < p₁ < 2d/(d+1), p ≤ ν ≤ ∞) and the quotation (p. 3) exact. I also read the proofs (Sections 3–6 of the arXiv version): the dimension enters only through d ≥ 2, p < 2d/(d+1) and the hypothesis, so nothing is lost for d = 3 |
 | the manuscript of 25 October 2026, Theorem 1.2 | all n ≥ 2, exponent 2n/(n−1), loss (log)^(2/p), every cutoff away from 0. The dilation by R gives (LS)_d; the sign of the phase is changed by conjugation. Correct |
 | Temur, arXiv:2611.07085, Theorem 1 | loss (log)^(5/p); arbitrary functions in the sectors, constant independent of the net, other radial bands and enlarged sectors allowed. This contains (RS)_d. It is stated under the assumption of results of the preceding manuscript: fix 3 |
 | the manuscript of 24 September 2026, Proposition 10.1; Temur, arXiv:2610.12681, Theorem 1 | both with a power loss, d = 3; correct |
@@ -74,7 +74,7 @@ The abstract and the introduction claim nothing beyond these statements, except 
 
 ## 5. Novelty
 
-Searches on 22 December 2026, 03:50–04:10 PT: arXiv (11 queries, one without answer), Crossref (journals since 2024, posted content since June 2026), zbMATH (4), HAL (4), Zenodo and other repositories through DataCite (9), Hexagon (10), World Research State (full text, 6), the collection that contains the two manuscripts (787 titles), two web searches.
+Searches on 22 December 2026, 03:50–04:10 PT (all by words, titles and abstracts unless stated): arXiv (11 queries, one without answer), Crossref (journals since 2024, posted content since June 2026), zbMATH (4), HAL (4), Zenodo and other repositories through DataCite (9), Hexagon (10), World Research State (full text, 6), the collection that contains the two manuscripts (787 titles), two web searches.
 
 **Nothing found** that contains Sph(p,3) for some p > 1, the weak type bound for cone multipliers or the endpoint of local smoothing for d = 3, or these statements for d ≥ 4 beyond the range of 2011, or a proof of (1.1) for all bounded radial m if d ≥ 3. On 20 December 2026 Beltran, Garrigós and Seeger still quote for general functions only d ≥ 4, p > 2+4/(d−3).
 Neighbours, no change needed: D. Goel, Zenodo 25444071 (20 December 2026), Theorem 1.1, is a second text with the estimate (RS)_d, for all smooth cones with definite curvature, with a power loss, based on the same manuscript; X. Chen, Zenodo 23965051 (4 November 2026), has critical local smoothing with a loss for more general phases.

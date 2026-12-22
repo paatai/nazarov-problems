@@ -127,3 +127,28 @@ Version 2.1 is in the git history: `git show 6cd191ba:paper/sphere-skeletons/mai
 ## Edits inside text that is taken over from version 2.1
 Sections 2, 5 and 7, and the statements 1.4(a)–(d), 1.5–1.7 and 1.9 are copied line by line, with these changes: "[Iva3, Section 2.4]" is now "[Iva3, Section 3.4]" (Section 2.4); Theorem 1.4(d) uses the definition of a loop saddle. Section 3: the last paragraph. Section 4: the proof of the old part (e)
 is deleted, "(f)" is "(e)". Section 6: the proof of Theorem 1.8 is divided into three subsections (N ≤ 2; the family A_t; the six maps), with new first sentences. Section 11: headings and first paragraph. Section 12: one sentence deleted, two added. Remark 1.3(b): one reference. `code/` is unchanged.
+
+## Version 3, final: merge of the two paper audits (22 December 2026)
+Before: draft of 03:06 PT, `main.tex` md5 10a062aca26d7f8357bb91f1690e4d29, 42 pp. After: md5 4bad7168942ba66543cf07d4c0db91fb, 44 pp. No number of a statement changes; new: Theorem 1.12(d) and Remark 9.1; removed: Question 13.4 (the last question), with its subsection "One sink".
+Reports: `AUDIT_paper_1_v3.md` (findings 1–3), `AUDIT_paper_2_v3.md` (m1–m11).
+
+| Finding | Location | Change |
+|---|---|---|
+| Audit 1, finding 1 = audit 2, m1 | Section 9.3, "The degree of 0" | the ascending separatrix comes from 0 because the descending separatrices of s^± lie on J; this holds after the perturbation as well (text of audit 2) |
+| Audit 1, finding 2; audit 2, m2 | Theorem 1.12(c) and its proof | new statement and proof (audit 1, optional addition): for caps the conclusions of (b) hold exactly up to the area 3π. The sentence with "if and only if c² > 3" is gone |
+| Audit 1, optional addition; `SECOND_CHECK_sharp_area.md` | abstract; Theorem 1.12(d); text after the theorem; Section 8.2; Section 13 | the constant 2π is best possible, and so is π/2 in Proposition 8.1; complete proof with the additional reason O1 of the second check. Question 13.4 and the numerical sentence on the area 2.964π are removed |
+| Audit 1, finding 3 | Section 1.7 | polynomials: Marin [Mar87]; Shub, Tischler and Williams [STW88] |
+| Audit 2, m3 | abstract, Section 1.1 | "vertices" and "isthmuses" only for flows without saddle connections |
+| Audit 2, m4 | Sections 1.8, 12 | no statement on how rare loop saddles are for N ≥ 13 |
+| Audit 2, m5 | Section 1.5, beginning of Section 10 | the direction of the crossing changes at the critical point and at one further point |
+| Audit 2, m6 | text after Theorem 1.12; list of new results in Section 1.7 | credit to [Iva3], Proposition 2.5(c) and Section 2; "Theorem 1.12(b),(d)" instead of "Theorem 1.12" |
+| Audit 2, m7 | Section 1.7 | the statement of [Tyu15, Section 3] on generic polynomials of degree N, and why it is not true for a generic polynomial |
+| Audit 2, m8 (with audit 1, finding 3) | Section 1.7 | [JJT91, Theorems 1.1, A and B]; [JJT88, Example 3.1] for cubic polynomials |
+| Audit 2, m9 | Section 1.7 | Griffin, McConnell and Verchota [GMV93], Theorem 2.1 |
+| Audit 2, m10 | Section 9.1 | the ascending separatrices do not meet J_s; with s they form a curve that crosses J_s at s |
+| Audit 2, m11 | Section 9.3 | 𝒬 instead of 𝒪 for the domain bounded by J |
+| Audit 2, optional diff 2; `SECOND_CHECK_optional.md`, part A | Remark 9.1; text after Theorem 1.13; text after Question 13.1 | for N = 4 the configuration of Section 9.3 is Morse–Smale; so 𝒯₄ contains a map with a vertex of degree two, and zero graphs are not always simple |
+| Writer | text after Theorem 1.13; after Question 13.2 | "We do not know whether …" → "our proof does not show that …"; "For 4 ≤ N ≤ 12 we do not know the answer" → "The case 4 ≤ N ≤ 12 is not treated here" (reasons: `STATUS.md`, Section 2, items 4 and 5) |
+| – | references | new: [GMV93], [JJT88], [Mar87], [STW88] |
+
+Not used: audit 2, optional diff 1 (area slightly less than 3π; contained in Theorem 1.12(d)).

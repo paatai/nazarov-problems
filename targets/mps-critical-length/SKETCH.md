@@ -139,6 +139,10 @@ block of length L has norm/√L = 1.46, 1.67, 1.86, 2.04 for L = 16, 64, 256, 10
 L^{1/4}; the leakage of the lattice dual composed with it grows in the same way (code_A/critical_growth.py). On the chains with jump 1/2 up to
 N = 2046 the dual function of Theorem 13 still has errors <= 0.073 (code_A/critical_chain_check.py), so the logarithm is not visible at
 these sizes; it is an asymptotic obstruction.
+Heuristic reason (04:12 PT): near a jump-1/2 junction the pieces p_i of all scales are concentrated at t = ±1/2 like 2^{-i/2}|t∓1/2|^{-1/2}, so
+for block l every shell |t∓1/2| ~ 2^{-k}, k <= l, contributes about ε2^{-l} to the error of the damping, and the contributions have the
+same sign (both |p_i| and the transform of p_l carry the factor (-1)^n). Any majorant of |p_i| in the damping factor has the same
+singularity, so changing the damping does not help. A new idea must create cancellation between shells or avoid damping near t = ±1/2.
 
 ## Fourth and fifth rounds (constructor_A4.md, constructor_A5.md; 03:05-04:12 PT)
 **Idea 13 (positive; combine Theorem 13 with sparse blocks and with absorption; 03:33-04:10 PT). Survives.** The matching condition of Theorem

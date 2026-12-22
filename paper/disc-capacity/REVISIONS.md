@@ -1,24 +1,34 @@
 # Revisions — paper/disc-capacity
 
-## Version 2, draft 2 (22 December 2026, 03:57 PT): paper audits 3 and 4 merged
+## Version 2, final text (22 December 2026, 04:12 PT): paper audits 3 and 4 merged
 
-Before: `main.tex` md5 db1e4327d24de3380870af47058557d9 (12 pages). After: `main.tex` md5 dd80369c093969cb4ce81c8f9ece7232, `main.pdf` md5 01762cd1c27b65cd0f155be435d0033e (14 pages). Both audits: ACCEPT WITH FIXES; FATAL 0, MAJOR 0; MINOR 3 (audit 3) and 5 (audit 4).
+Before (draft 1, the audited text): `main.tex` md5 db1e4327d24de3380870af47058557d9, 12 pages. After: `main.tex` md5 c8711b392d9f1685642ee54a446790c5, 14 pages.
+Both audits: ACCEPT WITH FIXES, fatal 0, major 0; minor 3 (audit 3) and 5 (audit 4). All eight points are applied. The optional additions stay in the final text on the basis of a complete check of their proofs, `SECOND_CHECK_optional.md`.
 
-| Request | Location | Change |
+**Fixes**
+
+| Request | Place | Change |
 |---|---|---|
 | Audit 3, MINOR 1 | §1.5 | "The first part of the proof is similar there." |
-| Audit 3, MINOR 2 = audit 4, M2 | §5, Remark 5.2 | V_𝔻(F) defined for all F ⊂ 𝔻; values in [0,∞], t/0 = ∞, t/∞ = 0 |
-| Audit 3, MINOR 3; audit 4, M5 | §1.4, proof of Corollary 1.8 | P ≢ 0; zeros counted with multiplicity |
-| Audit 4, M1 | §7 | "we have not carried this out": both paragraphs are gone, because the statements are now proved |
-| Audit 4, M3 | §6.4 (before: 6.3) | v = U_{μ−mδ_a} − M, so that v(a) is defined |
+| Audit 3, MINOR 2 = audit 4, M2 | §5, Remark 5.2 | V_𝔻(F) = log(1/cap_𝔻 F) ∈ [0,∞] for every F ⊂ 𝔻; "with values in [0,∞], where t/0 = ∞ and t/∞ = 0" |
+| Audit 3, MINOR 3; audit 4, M5 | §1.4, proof of Corollary 1.8 | "If P ≢ 0 is a polynomial"; zeros "counted with multiplicity" |
+| Audit 4, M1 | §7, two places | "we have not carried this out": both paragraphs are removed, because Theorem 1.4(c) and Theorem 1.9 now prove what they expected |
+| Audit 4, M3 | §6.4 (before: §6.3) | v = U_{μ−mδ_a} − M, so that v(a) is defined |
 | Audit 4, M4 | §1.5 | "compact with cap K > 0" |
-| Audit 4, addition 1 | abstract, Theorem 1.4(c), the text after it and after Proposition 1.6, §4 | exact order up to absolute constants, for all c |
-| Audit 4, addition 2 | abstract, Theorem 1.9, §3.3 | sharp bound for the area |
-| Audit 4, addition 3; audit 3, optional addition 1 | §1.2, §6.3 | sets in the closed disc (proof of audit 4; remark on the upper bounds after audit 3) |
-| Audit 3, optional addition 2 | §1.4, Proposition 4.2 | polynomials attain the order |
-| Writer | Corollary 1.5(ii); sentence before (1.3); §7 | constant 2C by Theorem 1.4(c); wording; question on the area for variable c and δ |
 
-Numbers that changed: Theorem 1.9 (Green capacity) is now Theorem 1.10; Section 6.3 is now Section 6.4. New: (3.7), (4.2), (4.3).
+**Optional additions of the auditors that are used**
+
+| Addition | Place | Content |
+|---|---|---|
+| Audit 4, addition 1 | Theorem 1.4(c), the paragraph after the theorem, the paragraph after Proposition 1.6, §4, abstract, §1.6, §7 | exact order up to absolute constants, for all c |
+| Audit 4, addition 2 | Theorem 1.9, §3.3, abstract, §7 | bound for the area; sharp order for fixed c and δ |
+| Audit 4, addition 3 | §1.2, §6.3 | the lower bounds for sets in the closed disc |
+| Audit 3, optional addition 2 | §1.4, Proposition 4.2 | polynomials attain the order |
+| Audit 3, optional addition 1 | last sentence of §6.3 | only the remark that the upper bounds do not change |
+
+**Wording by the merger:** the sentence on the area in the abstract; the sentence before (1.3); one linking sentence before Theorem 1.9; short reasons in the proofs of Theorems 1.4(c) and 1.9 (`SECOND_CHECK_optional.md`, Section 6).
+
+Numbers that changed: Theorem 1.9 (Green capacity) is now Theorem 1.10, Section 6.3 is now Section 6.4. New numbers: Theorem 1.9, Proposition 4.2, Section 6.3, (3.7), (4.2), (4.3). All other numbers of statements are as in the audited draft.
 Build: three pdflatex runs, no warnings, no overfull or underfull boxes, no undefined references.
 
 ## Version 2 (22 December 2026): the question is answered

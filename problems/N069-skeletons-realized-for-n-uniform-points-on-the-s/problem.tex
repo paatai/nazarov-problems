@@ -105,7 +105,8 @@ configurations of positive measure.
   graph (see also \cite{Tyu25}). He also writes that ``for
   generic holomorphic section'' of $\mathcal O(3)$ the skeleton is ``a 3-valent graph on the 2-sphere with two vertices and three edges''
   \cite[\S4, Example]{Tyu23}. For generic configurations this is true exactly when $V$ has two local maxima (see the section \emph{Our progress}): if, for example, the three zeros are close to one point, then $V$ has one
-  maximum and two saddles, and the skeleton is the figure-eight. These papers do not discuss which other graphs occur.
+  maximum and two saddles, and the skeleton is the figure-eight. For a generic polynomial of degree $N$ he expects ``essentially the same picture'' as for $z_0^N+z_1^N$ \cite[\S3]{Tyu15}; but for every $N\ge3$ skeletons with only one vertex
+  occur with positive probability (see (1) in the section \emph{Our progress}). These papers do not discuss which other graphs occur.
 \item \emph{Three points: critical points and level lines.} The stream function of three vortices of equal strength on the sphere is a multiple of $V$. By Kidambi's count of the stagnation points
   \cite[Proposition~4.3]{Kid99}, $V$ has for $N=3$ either three or five critical points if all of them are nondegenerate, that is, one maximum and two saddles or two maxima and three saddles.
   Kidambi and Newton \cite{KN00} classify the patterns of the level lines (the streamlines) for three vortices. We found no discussion of the gradient flow, its separatrices or the skeleton in this
@@ -113,11 +114,12 @@ configurations of positive measure.
 \item \emph{The same question for rational functions.} Let $f$ be a rational function whose numerator has a larger degree than its denominator. The trajectories of
   $-\nabla\log|f|$ are those of the Newton flow $\dot z=-f(z)/f'(z)$. If this flow is structurally stable, then the zeros of $f$ and the two trajectories that leave each saddle form a
   connected plane multigraph $G(f)$, and each of its bounded faces contains exactly one pole. The poles take the place of the local maxima of $V$, and the graph dual to $G(f)$ that of the
-  skeleton. Jongen, Jonker and Twilt \cite[Theorems~A and~B]{JJT91} determined the graphs $G(f)$: up to homeomorphisms of the plane, a connected plane multigraph with more than two
+  skeleton. Jongen, Jonker and Twilt \cite[Theorems~1.1, A and~B]{JJT91} determined the graphs $G(f)$: up to homeomorphisms of the plane, a connected plane multigraph with more than two
   vertices is of this form if and only if $n(C)<r(C)<n(C)+l(C)$ for every cycle $C$, where $n(C)$ and $r(C)$ are the numbers of vertices and faces inside $C$, and $l(C)$ is the number of
   vertices on $C$; in particular, $G(f)$ has no loops. The inequalities express the balance of the flux inside $C$. For $V$ the source of the flow is not a finite set of points of given
   strength but the uniform measure on the sphere, the number of the maxima is not prescribed, and the balance of the flux only determines the areas of the basins. So this theorem does not
-  answer Question~12.6.
+  answer Question~12.6. For a cubic polynomial whose zeros do not lie on a line the Newton flow is structurally stable if and only if the triangle of the zeros has exactly one longest side \cite[Example~3.1]{JJT88}; compare the result
+  on three points below.
 \item \emph{Polynomials and rational vector fields.} If $q$ is a polynomial with simple zeros and generic critical points, the zeros of $q$ and the trajectories of $-\nabla\log|q|$ that leave the critical
   points form a plane tree. That every plane tree occurs in this way was asked by Smale and proved by Marin \cite{Mar87} and by Shub, Tischler and Williams \cite{STW88}; see also A'Campo \cite{ACa22} and, for polynomials
   with multiple zeros and critical points, Zach \cite[Theorem~3.5]{Zac23}. For the
@@ -125,7 +127,9 @@ configurations of positive measure.
   sphere: for a polynomial it is the point $\infty$, and for $P/Q$ the sources and sinks are finitely many points of free strength.
 \item \emph{A related Neumann problem.} Let $D$ be a domain on the sphere that is bounded by trajectories, with exactly one of the points $a_i$ on its boundary
   and none inside. Up to a factor and a constant, $V$ is in $D$ the Neumann Green's function with pole on the boundary, which appears in the narrow escape
-  problem; for a sphere with a small cap removed its asymptotic behaviour is known \cite{SSH06}. We found no statement on its critical points. For
+  problem; for a sphere with a small cap removed its asymptotic behaviour is known \cite{SSH06}. We found no statement on its critical points. A monotonicity
+  statement of the same kind is known for Brownian motion in a simply connected planar domain of finite area that is killed at the boundary and conditioned to end at a given boundary point: its expected lifetime is strictly monotone in the starting point
+  along every hyperbolic geodesic that ends at this point \cite[Theorem~2.1]{GMV93}. For
   eigenfunctions of the first positive Neumann eigenvalue, a different problem, the absence of interior critical points was proved in 2026 on simply connected Lipschitz domains of
   the sphere whose closure lies in an open hemisphere and whose eigenvalue is larger than $2$ \cite{DJYZ26} (preprint; automated assistance disclosed by the authors).
 \item \emph{Most recent confirmation of openness:} Holden--Peres--Zhai (2021) address only the counting aspect; no
@@ -177,7 +181,7 @@ it is half of the area inside the cycle. Then use (2).
 its first angular term is a multiple of $\cos2\theta-4\cos\psi\cos\theta$ if $\delta=4\cos\psi/r_*$. So there are two saddles near $\theta=\pm\psi$ and a local maximum near $\theta=0$ between them, and for $\psi<\pi/6$ each of the two saddles is joined by its descending separatrices
 to $\infty$ and to the point of weight $2$. The digon formed in this way has area close to $4\psi$. If $\psi<\pi/N$, it is too small to contain one of the points; by (2) the two points of weight $2$ and $N-3$ can be
 replaced such that both edges stay attached to the same two vertices. There are also explicit examples: if $\eta>0$ is small, $a_1,\dots,a_4$ are the zeros of $1-(\frac N2-\eta)z^2+N\sqrt{\frac{N-2}6}\,z^3-\frac{N(N-2)}8z^4$ and $a_5,\dots,a_N$ lie
-sufficiently close to $\infty$, then $0$ is a local maximum of degree two, and its two edges separate the same two basins. (Here the property Morse--Smale was not checked.)
+sufficiently close to $\infty$, then $0$ is a local maximum of degree two, and its two edges separate the same two basins. (For $N=4$ this configuration is Morse--Smale: paper, Remark~9.1. For $N\ge5$ this was not checked.)
 
 \emph{(5).} Let the configuration be symmetric with respect to two orthogonal great circles through one of its points, $a$, and suppose that one of these circles, $C$, contains no other point of the configuration. On $C$ we have
 $V(x)=\log S(\frac12|x-a|)+\mathrm{const}$ with $S(v)=\sum_{0\le i<N/2}s_iv^{N-2i}$, and every such polynomial with $S>0$ on $(0,1]$ occurs if multiple points are allowed. If
@@ -248,7 +252,11 @@ contained in the result on three points.)
 
 \emph{Proof.} (1) \emph{One sink.} We use the following theorem. \emph{Let $D$ be a simply connected domain on the unit sphere of area at most $2\pi$ and $k>0$. The solution of $\Delta_SV=-k$
 in $D$ with zero normal derivative and one point sink on the boundary has no critical point in $D$.} (The boundary conditions are understood in the weak sense and the sink sits
-at a prime end; nothing is assumed about $\partial D$. The area must be restricted: for spherical caps of area larger than $3\pi$ the statement is false.)
+at a prime end; nothing is assumed about $\partial D$.) \emph{The bound $2\pi$ is best possible: for every $\varepsilon>0$ there are a simply connected domain $D$ of area less than $2\pi+\varepsilon$
+and a boundary point for which $V$ has a critical point in $D$.} One can take the sector $D=\{|\arg(z+\tau)|<\frac{\alpha\pi}2\}$ in the stereographic chart, with the sink at $\infty$, $\alpha>1$ close to $1$ and
+$\tau>0$ small. In the coordinate $u$ with $z=u^\alpha-\tau$, $\operatorname{Re}u>0$, the function $V$ is symmetric about the half-line $u>0$ and decreases on it for large $u$, and
+$V'(u)/u\to\frac k\pi\int\operatorname{Re}(w^{-2})\,d\mu(w)$ for $u\to0$, where $\mu$ is the area measure; by symmetry this integral vanishes for $\tau=0$, and its derivative with respect to $\tau$ at $\tau=0$ is positive. So
+$V$ has a critical point on the half-line. For spherical caps the theorem is true exactly up to the area $3\pi$. (Complete proofs: paper, Theorem~1.12(c),(d).)
 
 (2) \emph{Reduction.} Let all critical points be nondegenerate. Let both descending separatrices of a saddle $s$ end at $a$, let $J$ be the closed curve that they form, and suppose that a component $D$ of its
 complement contains no $a_i$. In $D$ we have $\Delta_SV=-N/2$. The curve $J\setminus\{a\}$ is smooth, also at $s$, and the normal derivative of $V$ vanishes on it; near $a$, $V$ is
@@ -317,11 +325,11 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \noindent Audit records: \texttt{targets/skeleton-sphere-general/AUDIT.md} (fifth pass, every $N$),\\
 \texttt{targets/skeleton-sphere-three/AUDIT.md} (fourth pass, three points),\\
 \texttt{targets/skeleton-sphere-pendant/AUDIT.md} (third pass),\\
+\texttt{paper/sphere-skeletons/SECOND\_CHECK\_sharp\_area.md} (the constant $2\pi$ in the third pass),\\
 \texttt{targets/sphere-skeletons/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{Skeletons of gravitational allocation for random points on the sphere}
-(\texttt{paper/sphere-skeletons/main.pdf}). Version~2.1 (34~pp., final; version~2 passed two independent paper audits, version~2.1 adds credits only) was written before the third pass: it still lists
-as open whether the digon with a loop and the two maps with a pendant edge occur for $N=3$, and for which $N$ the zero graph is always simple. Version~3 is a draft and has not yet been audited; it contains the results of the third and the fourth pass and, of the fifth,
-only that for every $N\ge4$ a vertex of degree two and for every $N\ge13$ a saddle as in (5) occurs on an open set of configurations.
+(\texttt{paper/sphere-skeletons/main.pdf}, version~3, 44~pp.; paper final, passed two independent paper audits). It contains the results of the first four passes and, of the fifth, the following: for every $N\ge4$ a local maximum of
+degree two and for every $N\ge13$ a saddle as in (5) occur on open sets of configurations, and for $N=4$ there is a Morse--Smale configuration with a vertex of degree two. The other results of the fifth pass are not in the paper.
 
 \begin{thebibliography}{99}
 \bibitem{ACa22} N.~A'Campo, \emph{Flow box decomposition for gradients of univariate polynomials, billiards on the Riemann sphere, tree-like configurations of vanishing cycles for $A_n$ curve
@@ -330,8 +338,11 @@ singularities and geometric cluster monodromy}, EMS Surv.\ Math.\ Sci.\ \textbf{
 two-dimensional space forms}, preprint, 2026, arXiv:2611.38451.
 \bibitem{Fie25} B.~Fiedler, \emph{Real-time blow-up and connection graphs of rational vector fields on the Riemann sphere}, Japan J.\ Indust.\ Appl.\ Math.\ \textbf{42} (2025), no.~4, 1499--1561;
 DOI 10.1007/s13160-025-00749-8; arXiv:2504.20503.
+\bibitem{GMV93} P.~S.~Griffin, T.~R.~McConnell and G.~Verchota, \emph{Conditioned Brownian motion in simply connected planar domains}, Ann.\ Inst.\ H.~Poincar\'e Probab.\ Statist.\ \textbf{29} (1993), no.~2, 229--249;
+\url{https://www.numdam.org/item/AIHPB_1993__29_2_229_0/}.
 \bibitem{HPZ21} N.~Holden, Y.~Peres and A.~Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann.\
 Probab.\ \textbf{49} (2021); DOI 10.1214/20-AOP1452; arXiv:1704.08238.
+\bibitem{JJT88} H.~Th.~Jongen, P.~Jonker and F.~Twilt, \emph{The continuous, desingularized Newton method for meromorphic functions}, Acta Appl.\ Math.\ \textbf{13} (1988), no.~1--2, 81--121; DOI 10.1007/BF00047503.
 \bibitem{JJT91} H.~Th.~Jongen, P.~Jonker and F.~Twilt, \emph{On the classification of plane graphs representing structurally stable rational Newton flows},
 J.\ Combin.\ Theory Ser.~B \textbf{51} (1991), no.~2, 256--270; DOI 10.1016/0095-8956(91)90041-H.
 \bibitem{Kid99} R.~Kidambi, \emph{Integrable point vortex motion on a sphere}, Ph.D.\ dissertation, University of Southern California, 1999.

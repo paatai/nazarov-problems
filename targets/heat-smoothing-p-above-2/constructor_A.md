@@ -200,3 +200,15 @@ So the conjecture for $p$ follows from the inequality $\mathfrak D_{2/p}(R)\le C
 The first distance equals $\operatorname{dist}(R,R^{2/p}\mathcal P_j)$. Sum over $j$ and use $\sum_{i\ge0}\operatorname{dist}(H,\mathcal P_i)^2=\mathbb E\,H\Delta H$. \emph{Proof of (b) without tree.} $\mathfrak D_s$ and $\mathbb E\,R\Delta R$ are additive for products, and for two points $\mathfrak D_s(R)\le(1-s)^2\mathbb E\,R\Delta R$; use (a) and
 $\mathbb E|f|^{p-2}f\Delta f\ge\frac{4(p-1)}{p^2}\mathbb E\,H\Delta H$.
 ```
+
+---------------------------------------------------------------------------------------------------------------------------
+
+## Errata after the audit (22 December 2026)
+
+The text above is unchanged (md5 cb1ba6763e1a3de1908dad1b553edf84). No proof is affected. E1–E4 are the fixes of `audit_hostile_A.md`; E5 lists stronger forms proved in `blind_reconstruction_A.md`.
+
+- **E1 (Section 14, part (d), last sentence).** "So the conjecture cannot be proved by exact real interpolation between L² and L^∞ on tails" does not follow. K-closedness is sufficient for interpolation on the subspaces T_d, but it is not known to be necessary for one fixed exponent. Correct: "So K-closedness, the usual sufficient condition for real interpolation on a pair of subspaces, is not available for tails."
+- **E2 (Theorems F and B, status paragraph, Section 14, part (b)).** "Linear rate" means the lower bound for E|f|^{p−2}f·Nf, and so for ‖Nf‖_p, for the given function f. The modulus of e^{−tN}f need not be a product or flat, so no decay ‖e^{−tN}f‖_p ≤ e^{−cdt}‖f‖_p for all t follows.
+- **E3 (status paragraph, §9 and Section 14, part (a): "numerically with C = 1").** What was tested: local searches over all R for n ≤ 6, and the family R² = 1−η+η∏(1+βx_i) (here n ≤ 40, in the audit n ≤ 160). The ratio stayed below 1, but in this family it increases with n; at s = ½ the maximum is 0.654 for n = 80 and 0.733 for n = 160. A constant C < 1−2/p is impossible in (ED_{2/p}), by [Cor26, Theorem 5]. So the tests do not decide whether C = 1 is correct. For n = 160 double precision gives false values; use at least 120 digits.
+- **E4 ((ML_p)).** k ≥ 1 is a real number; the proof of (ML_p) ⟹ (HS_p) uses k = max(1,𝓔). With integers only the constants change.
+- **E5 (stronger forms).** Theorem F holds with d−D in place of (1−3δ/2)d for every tree of depth D < d. One uses the space of all functions that have degree at most j on every leaf, instead of the localized functions f1_ω. Theorem B holds with θ_T(f)(d−D) in place of ((1−δ)θ_T(f)−δ/2)d. Proposition G holds with (2/π)a log a, for every a > 1.

@@ -39,7 +39,7 @@
 \keywords{Logarithmic capacity, sublevel set, logarithmic potential, Bernstein--Walsh inequality, two-constants theorem, Green capacity}
 
 \begin{abstract}
-Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on the unit disc $\D$, and let $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity. Borichev, Nazarov and Sodin asked for a lower bound for the capacity of $\{z\in\D:u(z)\le-c\delta\}$, $0<c<1$, as a version of their question on the length of sublevel sets on an interval. We prove that this capacity is at least $k\,(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$, with an absolute constant $k>0$, for all $c$, $\delta$ and $E$. Consequently it is at least $(\cpt E)^{c+\eps}$ if $\delta\ge\delta_0$ and $\cpt E$ is small in terms of $\eps$ and $\delta_0$. We find the order of the best lower bound for all values of $c$, $\delta$ and $\cpt E$, up to an absolute constant factor. In particular, the `ideal' bound $(\cpt E)^c$ is false for every fixed $\delta$, even up to a constant factor, and no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. The examples are the functions $m\log|\ph_a|$, where $\ph_a$ is a M\"obius automorphism of the disc, and sums of such functions. We also prove a sharp bound of the same kind for the area. For the Green capacity of the disc the ideal bound is true, for all subharmonic functions $u\le0$ on $\D$.
+Let $u$ be the logarithmic potential of a positive measure of total mass at most one, plus a constant, such that $u\le0$ on the unit disc $\D$, and let $u\le-\delta$ on a set $E\subset\D$ of positive logarithmic capacity. Borichev, Nazarov and Sodin asked for a lower bound for the capacity of $\{z\in\D:u(z)\le-c\delta\}$, $0<c<1$, as a version of their question on the length of sublevel sets on an interval. We prove that this capacity is at least $k\,(\cpt E)^c\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$, with an absolute constant $k>0$, for all $c$, $\delta$ and $E$. Consequently it is at least $(\cpt E)^{c+\eps}$ if $\delta\ge\delta_0$ and $\cpt E$ is small in terms of $\eps$ and $\delta_0$. We find the order of the best lower bound for all values of $c$, $\delta$ and $\cpt E$, up to an absolute constant factor. In particular, the `ideal' bound $(\cpt E)^c$ is false for every fixed $\delta$, even up to a constant factor, and no bound $\kappa(\cpt E)^\gamma$ with $\gamma<1$ holds uniformly in $\delta>0$. The examples are the functions $m\log|\ph_a|$, where $\ph_a$ is a M\"obius automorphism of the disc, and sums of such functions. For fixed $c$ and $\delta$ we also find the order of the best lower bound for the area. For the Green capacity of the disc the ideal bound is true, for all subharmonic functions $u\le0$ on $\D$.
 \end{abstract}
 
 \maketitle
@@ -139,7 +139,7 @@ Let $c\in(0,1)$, and let $C$ be the constant of Theorem~\ref{thm:order}.
 \cpt A_{c\delta}\le2C\,\eps^c\Bigl(\frac\delta{\log(1/\eps)}\Bigr)^{1-c}.
 \]
 So for no $\delta$ is there a number $\kappa>0$ such that $\cpt A_{c\delta}\ge\kappa(\cpt E)^c$ for all admissible triples with this $\delta$. The exponent $1-c$ of the last factor in \eqref{eq:main} cannot be replaced by a smaller one, even if $k$ may depend on $c$ and $\delta$.
-\item[(ii)] For every $\eps\in(0,\frac12]$ there is an admissible triple $(u,E,\eps)$ with $\cpt E=\eps$ and $\cpt A_{c\eps}\le2C\eps$. So there are no $\gamma<1$ and $\kappa>0$ such that $\cpt A_{c\delta}\ge\kappa(\cpt E)^\gamma$ for all admissible triples.
+\item[(ii)] For every $\eps\in(0,\frac12]$ there is an admissible triple $(u,E,\eps)$ with $\cpt E=\eps$ and $\cpt A_{c\eps}\le\frac{2C}c\,\eps$. So there are no $\gamma<1$ and $\kappa>0$ such that $\cpt A_{c\delta}\ge\kappa(\cpt E)^\gamma$ for all admissible triples.
 \end{enumerate}
 \end{corollary}
 
@@ -436,7 +436,7 @@ This function is nondecreasing, and $f\le1$. The quotient $f(s)/s$ is nonincreas
 \end{equation}
 This is clear if $s_i\ge s$ for some $i$. Otherwise $f(s_i)\ge\frac{s_i}sf(s)$ for all $i$.
 
-For a Borel set $F\subset\D$ let $\alpha(F)=|F|/\pi\in[0,1]$. If $\alpha(F)>0$, then $\cpt F\ge\alpha(F)^{1/2}$ \cite[Theorem~5.3.5]{Ra}. The upper bound for $r$ in Proposition~\ref{prop:spread} is a nondecreasing function of $\cpt E$. So this proposition contains the following statement: if $F\subset E$ is a Borel set with $\alpha(F)>0$, $F\subset D(z_0,r)$ and $r\le k_1f(\alpha(F))^{1/2}$, then $u\le-c\delta$ on $\D\cap D(z_0,r)$.
+For a Borel set $F\subset\D$ let $\alpha(F)=|F|/\pi\in[0,1]$. If $\alpha(F)>0$, then $\cpt F\ge\alpha(F)^{1/2}$ \cite[Theorem~5.3.5]{Ra}. The bound for $r$ in Proposition~\ref{prop:spread} is a nondecreasing function of $\cpt E$, and $\log(1/s^{1/2})\le\log(e^2/s)$ for $0<s\le1$. So this proposition contains the following statement: if $F\subset E$ is a Borel set with $\alpha(F)>0$, $F\subset D(z_0,r)$ and $r\le k_1f(\alpha(F))^{1/2}$, then $u\le-c\delta$ on $\D\cap D(z_0,r)$.
 
 Let $E'$ be the set of all points of $E$ that are density points of $E$. Then $|E\setminus E'|=0$. For $x\in E'$ let $r(x)$ be the supremum of the numbers $r>0$ with $\alpha(E\cap D(x,r))>0$ and $r\le k_1f(\alpha(E\cap D(x,r)))^{1/2}$. All small $r>0$ have this property, because $\alpha(E\cap D(x,r))\ge\frac{r^2}2$ for small $r$ and $f(\frac{r^2}2)/r^2\to\infty$ as $r\to0$. So $0<r(x)\le k_1$. By the statement above, $u\le-c\delta$ on $\D\cap D(x,r(x))$.
 
@@ -447,7 +447,8 @@ By Vitali's covering lemma there are finitely or countably many points $x_i\in E
 If $|E|\le e^{-1}$, then $\log(e^2/\alpha(E))=\log(1/|E|)+2+\log\pi\le5\log(1/|E|)$, so
 \[
 f(\alpha(E))\ge\frac1{25\pi}\,|E|^c\min\Bigl\{1,\frac\delta{\log(1/|E|)}\Bigr\}^{2(1-c)} .
-\] If $|E|>e^{-1}$, then the trivial bound $|A_{c\delta}|\ge|E|\ge e^{-1}|E|^c$ is sufficient. This proves the lower bound.
+\]
+If $|E|>e^{-1}$, then the trivial bound $|A_{c\delta}|\ge|E|\ge e^{-1}|E|^c$ is sufficient. This proves the lower bound.
 
 For the second statement we use Theorem~\ref{thm:order}(b), which is proved in the next section. In its proof the sets $E$ and $A_{c\delta}$ are discs. So $|E|=\pi\eps^2$, and if $\eps$ is small, then $|A_{c\delta}|\le\pi C^2\eps^{2c}\rho(\delta,\eps)^{2(1-c)}$ and $\rho(\delta,\eps)\le\frac{2\delta}{\log(1/\eps)}\le\frac{4\delta}{\log(1/|E|)}$ by Lemma~\ref{lem:rho}(iii). Hence we can take $C_2=16\pi C^2$.
 \end{proof}
@@ -517,7 +518,7 @@ Let $0<\eps<1$, $0<\delta\le\log(1/\eps)$, $0<c<1$ and $\rho=\rho(\delta,\eps)$.
 \end{equation}
 This is sufficient: by Lemma~\ref{lem:rho}(i) we have $\log\frac\rho\eps\le\log(1+\frac\delta\eps)=\frac\delta\rho$, so $(\rho/\eps)^c\le e^{c\delta/\rho}\le e$ and $\rho\le e\,\eps^c\rho^{1-c}$.
 
-If $60\rho>1$, then \eqref{eq:many} holds for every admissible triple with $\cpt E=\eps$. Let $\ell=60\rho\le1$ and $m=2\rho$, let $n$ be an integer with $n>\frac{2m}{c\delta}$, and let
+If $60\rho>1$, then \eqref{eq:many} holds for the triple of part~(b), because $\cpt A_{c\delta}\le1$. Let $\ell=60\rho\le1$ and $m=2\rho$, let $n$ be an integer with $n>\frac{2m}{c\delta}$, and let
 \[
 d=\frac\ell n,\qquad a_j=(1-d)e^{\mathrm i\,jd}\quad(1\le j\le n),\qquad u=\frac mn\sum_{j=1}^n\log|\ph_{a_j}|\quad\text{on }\D,
 \]
@@ -547,7 +548,7 @@ Let $y=\delta/\eps$. Then $\rho=\frac{\eps y}{\log(1+y)}$ and $\frac\delta m=\fr
 \cpt E_{s_0}\ge\frac\ell{60}\,e^{-\delta/m}=\rho\,(1+y)^{-1/2}=\frac{\eps y}{\log(1+y)}\,(1+y)^{-1/2}\ge\eps .
 \]
 
-We now choose $s\in(0,s_0]$ with $\cpt E_s=\eps$. If $\lambda$ is a probability measure on $E_s$ and $2s<1$, then one of the $n$ discs has $\lambda$-measure at least $\frac1n$, so $I(\lambda)\ge\frac1{n^2}\log\frac1{2s}-\log2$. Hence $\cpt E_s\to0$ as $s\to0$. Let $0<s'<s\le s_0$, and let $T:E_s\to E_{s'}$ be the map $a_j+w\mapsto a_j+\frac{s'}sw$, $|w|\le s$. Then $|Tz-Tz'|\ge\frac{s'}s|z-z'|$ for all $z,z'\in E_s$. This is clear if $z$ and $z'$ lie in the same disc. If $z\in\Dc(a_j,s)$ and $z'\in\Dc(a_q,s)$ with $j\ne q$, then $Tz-Tz'=\frac{s'}s(z-z')+(1-\frac{s'}s)(a_j-a_q)$, and the scalar product of the vectors $z-z'$ and $a_j-a_q$ is positive, because $2s\le de^{-n\delta/m}<de^{-2}<|a_j-a_q|$. Therefore $\frac{s'}s\cpt E_s\le\cpt E_{s'}\le\cpt E_s$. So $\cpt E_s$ is a continuous function of $s$, and it takes the value $\eps$. For this $s$ let $E=E_s$. Then $(u,E,\delta)$ is an admissible triple.
+We now choose $s\in(0,s_0]$ with $\cpt E_s=\eps$. If $\lambda$ is a probability measure on $E_s$ and $2s<1$, then one of the $n$ discs has $\lambda$-measure at least $\frac1n$, so $I(\lambda)\ge\frac1{n^2}\log\frac1{2s}-\log2$. Hence $\cpt E_s\to0$ as $s\to0$. Let $0<s'<s\le s_0$, and let $T:E_s\to E_{s'}$ be the map $a_j+w\mapsto a_j+\frac{s'}sw$, $|w|\le s$. Then $|Tz-Tz'|\ge\frac{s'}s|z-z'|$ for all $z,z'\in E_s$. This is clear if $z$ and $z'$ lie in the same disc. If $z\in\Dc(a_j,s)$ and $z'\in\Dc(a_q,s)$ with $j\ne q$, then $Tz-Tz'=\frac{s'}s(z-z')+(1-\frac{s'}s)(a_j-a_q)$, and the scalar product of the vectors $z-z'$ and $a_j-a_q$ is positive, because $2s\le de^{-n\delta/m}<de^{-2}<|a_j-a_q|$. Comparing the energies of a measure on $E_s$ and of its image under $T$ we get $\frac{s'}s\cpt E_s\le\cpt E_{s'}\le\cpt E_s$. So $\cpt E_s$ is a continuous function of $s$, and it takes the value $\eps$. For this $s$ let $E=E_s$. Then $(u,E,\delta)$ is an admissible triple.
 
 \emph{Step 3: the set $A_{c\delta}$.} Let $z\in\D$ and $|z-1|\ge4\ell$. Since $|a_j-1|\le d+jd\le2\ell$, we have $|z-a_j|\ge\frac12|z-1|$. From $|1-\bar az|^2=|z-a|^2+(1-|z|^2)(1-|a|^2)$ and $\log(1+x)\le x$ we get
 \[
@@ -559,7 +560,7 @@ So $u(z)\ge-\frac{2m}n>-c\delta$. Hence $A_{c\delta}\subset D(1,4\ell)$, and $\c
 \begin{proof}[Proof of Corollary~\ref{cor:ideal}]
 (i) By Lemma~\ref{lem:rho}(iii), $\rho(\delta,\eps)\le\min\{c\delta,\,2\delta/\log(1/\eps)\}$ and $\delta\le\log(1/\eps)$ if $\eps$ is small. So the inequality follows from the second bound in Theorem~\ref{thm:order}(b). Since $\log(1/\eps)\to\infty$ as $\eps\to0$, the two other statements follow.
 
-(ii) If $\eps\le\frac12$ and $\delta=\eps$, then $\delta\le\log2\le\log(1/\eps)$ and $\rho(\delta,\eps)=\eps/\log2\le2\eps$. So the inequality follows from Theorem~\ref{thm:order}(c). For $\gamma<1$ we have $\eps/\eps^\gamma\to0$ as $\eps\to0$.
+(ii) If $\eps\le\frac12$ and $\delta=\eps$, then $\delta\le\log2\le\log(1/\eps)$ and $\rho(\delta,\eps)=\eps/\log2\le2\eps$. So the inequality follows from the first bound in Theorem~\ref{thm:order}(b). For $\gamma<1$ we have $\eps/\eps^\gamma\to0$ as $\eps\to0$.
 \end{proof}
 
 The factor $\min\{1,\delta/\log(1/\cpt E)\}^{1-c}$ is also necessary in Corollary~\ref{cor:poly}, because the functions $u_a$ can be approximated by functions of the form $\frac1n\log|P|$.
@@ -691,8 +692,6 @@ This suggests where the last factor in \eqref{eq:main} comes from. If $v$ is nea
 \section{Open questions}\label{sec:open}
 
 \emph{Constants.} For fixed $c$ and $\delta$ let $\Phi(\eps)$ be the infimum of $\cpt A_{c\delta}$ over all admissible triples $(u,E,\delta)$ with $\cpt E=\eps$. By Theorem~\ref{thm:order}, the quotient of $\Phi(\eps)$ and $\eps^c(\delta/\log(1/\eps))^{1-c}$ lies between two positive absolute constants if $\eps$ is small in terms of $c$ and $\delta$. Does this quotient have a limit as $\eps\to0$, and what is the limit? For the functions $u_a$ of Section~\ref{sec:examples} in place of the infimum the limit is $4^{1-c}$, by \eqref{eq:capAt}.
-
-\emph{Area.} What is the order of the best bound in Theorem~\ref{thm:area} if $c$ and $\delta$ are not fixed?
 
 \emph{Other sets.} The proof of Theorem~\ref{thm:main} uses two properties of the set $\Omega=\overline\D$. First, the Green function $g_\Omega$ of $\C\setminus\Omega$ with pole at infinity satisfies $g_\Omega(z)\le\operatorname{dist}(z,\Omega)$. Second, mass near $\Omega$ can be moved into $\Omega$ at a bounded cost. For which compact sets $\Omega$ is there an inequality like \eqref{eq:main}, with $\Omega$ in place of $\D$, with a constant $k(\Omega)$ and with the exponent $\beta(1-c)$ in place of $1-c$, and what is the best number $\beta$? If $g_\Omega(z)\le C\operatorname{dist}(z,\Omega)^\alpha$, then the first part of the proof leads to $\beta=1/\alpha$. For length on an interval and fixed $\delta$, where $\alpha=\frac12$, the number $\beta=2$ is the right one \cite{Iv}. One can ask the same question for the unit ball of $\C^n$ and plurisubharmonic functions of logarithmic growth.
 

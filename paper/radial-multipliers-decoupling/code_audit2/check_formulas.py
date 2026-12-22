@@ -42,7 +42,7 @@ for d in range(3, 12):
     assert s * (F(1, 2) - 1 / q) - s + F(d) / q == 0          # proof of 3.1(a), decoupling
     assert s * (F(1, 2) - 1 / q) == 1 / q                      # proof of 3.1(b)
     assert F(d - 1) / pst - s == 2 / q and F(d - 1) / pc - s == 1 / qc
-    assert -s + 1 / qc + F(d - 1) / qc == 0 and qc == d / s     # (3.6)
+    assert -s + 1 / qc + F(d - 1) / qc == 0 and qc == d / s     # (3.5)
     for p in (F(101, 100), (1 + pst) / 2, (1 + pc) / 2):
         al = F(d) / p - F(d + 1, 2)
         assert -1 - d / p - s + F(d - 1) / p + F(d + 1) / p == al    # Lemma 7.3
@@ -86,7 +86,7 @@ print("Lemma 6.3: 14 kappa = %.4f <= 0.002; n0 >= H^%.3f; 4*0.987 = %.3f > 3*(1+
       (14 * k, n0, 4 * 0.987, 3 * (1 + k) + 0.33))
 print("Lemma 6.4: 4*0.0021 = %.4f < 0.019; N <= H^%.4f < H^0.999" % (4 * 0.0021, 0.2 + k + 0.0084))
 
-# (7.8): subordination formula for Theorem 1.3
+# Section 7.4: subordination formula for Theorem 1.3
 from math import gamma
 for _ in range(5):
     l0, l = sorted(rng.uniform(0.1, 3, 2)); l += 0.2; x = rng.uniform(0, 1)

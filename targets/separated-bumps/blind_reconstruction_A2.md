@@ -198,7 +198,7 @@ So for these Φ_1 with I_1 = ∞ there is no estimate (a) with a constant that d
 
 `code_blind_A2/check_lemma3.py`: Lemma 3 on 400 random 2^{-9}-thin trees (8344 pairs, 55542 jumps): no violation; the quotient of the two sides reaches 1 only for τ = 1 (the trivial equality case), and for τ ≤ 1/2 it is at most 0.87. The same file evaluates the testing integral for the chain of 8.2 with the exact worst v (the condition K_1 ≤ 1 is imposed on the cubes of the chain): for p = 2, Φ = t(1+log t)² (I = 1) it is 2.94, 3.29, 3.35, 3.36, 3.36, 3.36 for 4, 16, 64, 256, 1024, 4096 cubes, and for Φ = t(1+log t) (I = ∞) it is 3.77, 5.68, 7.46, 9.17, 10.85, 12.52.
 
-`code_blind_A2/stress_testing.py`: random local search for trees with 8, 16, 32, 64 cubes and for u, with the exact worst v for given u and S (nested constraints, greedy choice).
+`code_blind_A2/stress_testing.py`: random local search (default setting: 2500 steps, fixed seeds) for trees with 8, 16, 32, 64 cubes, in which the children fill at most 1/4 of the parent, and for u, with the exact worst v for given u and S (nested constraints, greedy choice).
 
 | Φ on [1,∞), p | I | 8 cubes | 16 | 32 | 64 |
 |---|---|---|---|---|---|

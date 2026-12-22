@@ -11,12 +11,12 @@ def test(name, cond):
     ok &= bool(cond)
     print(("ok   " if cond else "FAIL ") + name)
 
-# (2.4) heat kernel under a shear, scalar case
+# (2.3) heat kernel under a shear, scalar case
 x, y, a, s, t, s0 = sp.symbols('x y a s t s0', real=True)
 xh, yh = x - a*(s - s0), y - a*(t - s0)
 E1 = -(y - x)**2/(2*(t - s))
 E2 = -(yh - xh)**2/(2*(t - s)) - a*(yh - xh) - a**2*(t - s)/2
-test("(2.4) shear of the heat kernel", sp.simplify(E1 - E2) == 0)
+test("(2.3) shear of the heat kernel", sp.simplify(E1 - E2) == 0)
 
 # Step 2 of (W2): density of the bridge near its ends with respect to two free paths
 T, tau, g1, g2 = sp.symbols('T tau g1 g2', positive=True)
