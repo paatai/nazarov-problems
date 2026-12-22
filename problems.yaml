@@ -286,13 +286,25 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin''s conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and of U_2^(−n) X U_1^n are asymptotically equal in the weak operator topology. For rank ≤ 2 this is a theorem of Bessonov. We construct a singular continuous measure μ on the circle and a bounded X on L²(μ) with XU − UX of rank 3 for which the difference of the two averages has the limit −64/(15π) along a subsequence, for one pair of vectors; direct sums give every rank ≥ 3. There is also an X with XU − UX of rank 4 for which the averages for the future converge weakly to zero while those for the past do not converge; so one averaged wave operator can exist without the other. New as far as we can tell. Open: a description of the operators X with rank(XU_1 − U_2X) ≥ 2'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: 'C. Liaw, S. Treil, J. Anal. Math. 130 (2016); related: Clark model for rank-one perturbations of singular unitaries'
     url: https://doi.org/10.1007/s11854-016-0038-4
   - label: 'C. Liaw, S. Treil, AWM Ser. (Springer, 2017); related: rank-one perturbations via two-weight Cauchy transforms'
     url: https://doi.org/10.1007/978-3-319-51593-9_4
+  target: singular-almost-intertwiners
+  progress: partial
+  result: partial
+  short_title: 'Operators that almost intertwine singular unitary operators - Kapustin''s conjecture on averaged wave operators fails for every rank ≥ 3'
+  keywords:
+  - singular unitary operators
+  - finite rank commutators
+  - wave operators
+  - Cesàro means
+  - Cauchy transform
+  - almost intertwining
+  recorded: '2026-12-21 16:03 PT'
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)

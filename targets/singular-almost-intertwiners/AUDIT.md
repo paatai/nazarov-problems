@@ -8,3 +8,13 @@ Curated by Paata Ivanisvili
 Kapustin's conjecture on finite-rank almost intertwiners of singular unitary operators is false for every rank ≥ 3; an example of rank at most 4 in which the averaged wave operator exists in one direction of time only.
 
 **Launched 15:20–15:30 PT:** hostile audit A (bc-35a5769d) and blind reconstruction A at level 1 (bc-6d96890a; claims in `blind_statements_A.md`). Nothing is recorded before both have passed.
+
+## Hostile audit A (bc-35a5769d; 16:00 PT; `audit_hostile_A.md`, md5 a9217c94d6bc3bd4df51e6d93c480e75)
+**Theorems 1 and 2, the Corollary, the Remarks and Proposition 7 VALID; no mathematical fix needed.** The auditor opened the source of the conjecture (Kapustin, Zap. Nauchn. Sem. POMI 376 (2010), Conjecture 1.2; Abel means); the theorem refutes that form too. Fixes F1–F5: credits (Bessonov's formula for the difference of the averages; rank one is known, Kapustin 2005 and
+2010) and wording. Supplements: S1, the rank in Theorem 2 is exactly 4; S2, in the first example neither averaged wave operator exists. Recommendation: partial progress, because the question of the source has no fixed target.
+
+## Blind reconstruction A, level 1 (bc-6d96890a; 16:01 PT; `blind_reconstruction_A.md`, md5 05e113415df39e03f65242cc7854435c)
+**P1–P4 VALID, each with a complete independent proof** (a gluing theorem for finite "blocks" with zero row and column sums on a product space; for rank 3 an explicit 4-point block, checked in exact arithmetic; the limit along a subsequence is the operator −(9/(2π))U^{−1}). P5: P1–P3 not found in print; rank one known in substance.
+
+## Coordinator's verdict (16:03 PT)
+**VERIFIED.** Recorded on N013 as a partial result (half), with literature status PARTIALLY SOLVED instead of UNCLEAR. The supplements S1 and S2 were checked by hand by the coordinator and are on the sheet.

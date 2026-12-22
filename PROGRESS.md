@@ -2231,3 +2231,5 @@ following one (problems.yaml, README).
   minimal in L^q for some q < 2. The question for all Bessel systems stays open, already for finite systems with a bound that depends only on β. Kislyakov's results of 1988 are credited.
 - 2026-12-21 15:58 PT — **N041 and N045 verified (red → half, modest): Riesz transforms of non-integer dimension on Cantor-type sets with large branching.** Hostile audit and blind reconstruction both passed. If every cell has many well-spread children and the measure is balanced, boundedness of the s-Riesz transform implies the Wolff energy bound of the
   Mateu–Prat–Verdera conjecture, for all 0 < s < d; new for 1 < s < d − 1. N056 gets a remark only.
+- 2026-12-21 16:03 PT — **N013 verified (red → half): operators that almost intertwine two singular unitary operators.** Hostile audit and blind reconstruction both passed. The question of the source is open-ended; the precise conjecture that Kapustin later made about it is false for every rank ≥ 3 (for rank ≤ 2 it is a theorem of Bessonov). There is also an example of rank 4
+  in which the averaged wave operator of the future exists and that of the past does not.

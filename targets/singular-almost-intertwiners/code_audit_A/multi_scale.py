@@ -83,7 +83,7 @@ def fejer(o, N):
     return F
 
 
-def norm(X, it=400):
+def norm(X, it=400):                       # power iteration: a lower bound, relative error about 1e-3 here
     X = X.astype(complex); v = np.random.default_rng(1).normal(size=X.shape[1])+0j
     for _ in range(it):
         v = X.conj().T@(X@v); nv = np.linalg.norm(v); v /= nv
