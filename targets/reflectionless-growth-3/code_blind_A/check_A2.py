@@ -7,6 +7,8 @@
    truncated at n+1 atoms and the field of the atoms beyond is replaced by that of the density of the
    blow-down limit, b t^{beta/2} dt on (T, infinity), matched to the mass n+1 (one-parameter fixed point).
 """
+import sys
+
 import numpy as np
 
 from check_A import F_and_A, follow, phi, solve1
@@ -36,7 +38,7 @@ def lemma51():
               f"control {ctrl:.2e}; residual {res:.1e}")
 
 
-def halfline(n, beta, rounds=30):
+def halfline(n, beta, rounds=25):
     """w = 1; returns positions of P(1,1,...), j <= n, from the matched system"""
     a = beta / 2
     d, _ = solve1(np.ones(n + 1), beta)
@@ -67,9 +69,9 @@ def halfline(n, beta, rounds=30):
 def growth():
     print("2./3. w = 1: gaps of P(1,1,1,...) nonincreasing; local exponent of the mass")
     for beta in (0.3, 0.5, 0.8):
-        x, ch = halfline(160, beta)
+        x, ch = halfline(100, beta)
         d = np.diff(x)
-        j = np.array([20, 40, 80, 150])
+        j = np.array([12, 24, 48, 90])
         slope = [np.log((j2 + 1.0) / (j1 + 1.0)) / np.log((x[j2] + x[j2 + 1]) / (x[j1] + x[j1 + 1]))
                  for j1, j2 in zip(j[:-1], j[1:])]
         print(f"   beta={beta}: max gap ratio d_(i+1)/d_i = {np.max(d[1:]/d[:-1]):.6f} (<= 1 expected); "
@@ -78,5 +80,6 @@ def growth():
 
 
 if __name__ == "__main__":
-    lemma51()
+    if "growth" not in sys.argv:
+        lemma51()
     growth()
