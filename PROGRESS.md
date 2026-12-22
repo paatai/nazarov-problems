@@ -2295,3 +2295,5 @@ following one (problems.yaml, README).
   Both passed a hostile audit (for (2): both audits of the paper) and a blind reconstruction (level 1). Counts unchanged.
 - 2026-12-21 17:52 PT — **All twelve papers finished after the merge of #2 have been read by a third reader.** Five CONFIRMED, seven CONFIRMED WITH CORRECTIONS (wording, credits, lists of open problems, one factor 2 in a quoted definition on N054 and in its paper); no theorem or proof was changed. All corrections are applied.
   `paper/almost-intertwiners-singular` now contains the new theorem on Rajchman measures; a note in `paper/nodal-concentration-bf` says that its Lemma U has been proved.
+- 2026-12-21 17:57 PT — **Paper `paper/flotation-homothety-symmetric` is FINAL (N123; 16 pages).** Theorems: symmetric planar bodies homothetic to their body of flotation, planar bodies that are multiples of their body of buoyancy (centre at the centroid), and O(p) x O(q)-invariant bodies in R^n, each for one density. Both paper audits ACCEPT WITH FIXES, all fixes applied.
+  The earlier paper `paper/flotation-homothety` now says that three of its open questions are answered.

@@ -1,3 +1,9 @@
+## Note of 2026-12-21, 17:57 PT: three open questions of this paper have been answered
+
+`paper/flotation-homothety-symmetric` (FINAL, both paper audits) proves that every origin-symmetric planar convex body that is homothetic to its body of flotation for one density D in (0, 1/2) is an ellipse. So the questions that this paper leaves open (one density without closeness to an ellipse,
+C^2 neighbourhoods that do not shrink, non-smooth limits) have a positive answer. Ten sentences of `main.tex` say this now, with one new reference; they were written by paper audit 1 of the new paper (`paper/flotation-homothety-symmetric/code_audit1/companion_open_question.diff`). No theorem or proof was changed. `main.tex` md5 `dbc6860d8e7e8891045cbbc40e026b5e`,
+`main.pdf` md5 `3a7f8123f4ab55cc5bbaea7fd0921aff`, 46 pages.
+
 ## Version 5: FINAL (2026-12-10 13:40 UTC) — both v5 auditors confirmed revision 1 (PASS, PASS)
 
 Audit 1 confirmation (`AUDIT_paper_1_v5.md`, 'Confirmation of revision 1'): PASS — its eight replacements and the other auditor's four reproduce `main.tex`

@@ -1,0 +1,757 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem*{question}{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\bS}{\mathbb{S}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\cU}{\mathcal{U}}
+\newcommand{\cZ}{\mathcal{Z}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ang}{\vartheta}
+\newcommand{\fold}[1]{[#1]}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\OO}{\mathrm{O}}
+\DeclareMathOperator{\inter}{int}
+\DeclareMathOperator{\spann}{span}
+
+\begin{document}
+
+\title[The homothety conjecture for symmetric bodies]{The homothety conjecture for symmetric planar convex bodies\\ and symmetric bodies of revolution}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A10; Secondary 52A20, 52A38, 37C83}
+\keywords{Body of flotation, floating body, body of buoyancy, homothety conjecture, characterization of ellipsoids, quadratic form, outer billiard, invariant curve}
+
+\begin{abstract}
+The convex body of flotation $K_\delta$ of a convex body $K$ is the intersection of all half-spaces whose complements cut off from $K$ a set of volume $\delta$, and the boundary of its body of buoyancy $B_\delta(K)$ consists of the centroids of the sets that are cut off. The homothety conjecture of Sch\"utt and Werner says that $K$ is an ellipsoid if $K_\delta$ is homothetic to $K$ for one $\delta$. We prove this for all origin-symmetric convex bodies in the plane and all $\delta\in(0,\frac12|K|)$. Neither smoothness nor closeness to an ellipse is assumed. By results of Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin this was known for bodies close to the disc, and it is false in the plane without symmetry. An equivalent statement is the following: if a multiple, with a factor larger than $1$, of the boundary of a strictly convex origin-symmetric table is an invariant curve of the outer billiard about the table, then the table is an ellipse. We also prove that a planar convex body $K$ with centroid $0$ is an ellipse if $B_\delta(K)$ is a multiple of $K$ for one $\delta\in(0,|K|)$. For origin-symmetric planar bodies this answers a question of Zawalski. In dimension $n=p+q\ge3$ we prove both statements for all convex bodies that are invariant under $\OO(p)\times\OO(q)$, in particular for all origin-symmetric convex bodies of revolution.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+A \emph{convex body} is a compact convex set $K\subset\R^n$, $n\ge2$, with non-empty interior. We write $|\cdot|$ for the volume in the relevant dimension and $h_K(v)=\max_{x\in K}\ip xv$ for the support function of $K$. An \emph{ellipsoid} (an \emph{ellipse} if $n=2$) is the image of the closed unit ball under an invertible linear map; its centre is $0$. Two convex bodies $K,L\subset\R^n$ are \emph{homothetic} if $L=\lambda K+a$ with a real number $\lambda\ne0$ and $a\in\R^n$.
+
+Let $0<\delta<|K|$. For a unit vector $\theta$ let $t_\delta(\theta)$ be the number with $|\{x\in K:\ip x\theta\ge t_\delta(\theta)\}|=\delta$. If $\delta<\frac12|K|$, the set
+\[
+K_\delta=\bigcap_{|\theta|=1}\{x\in\R^n:\ip x\theta\le t_\delta(\theta)\}
+\]
+is called the \emph{convex body of flotation}, or the convex floating body, of $K$; see \cite{BL88,SW90}. (If $K\ne-K$, it can be empty for $\delta$ close to $\frac12|K|$.) It is also denoted by $K^D$, where $D=\delta/|K|$ is the density of a solid of the shape $K$ that floats in water. For $T\in\GL(n)$ we have
+\begin{equation}\label{eq:TK}
+(TK)_{|\det T|\delta}=T(K_\delta),
+\end{equation}
+and the bodies of flotation of a ball are concentric balls. So every ellipsoid is homothetic to all its convex bodies of flotation. Sch\"utt and Werner \cite{SW94} asked whether the converse is true, up to translations. We quote from \cite[p.~94]{ANRSY}, where [5] is our \cite{SW94}:
+\begin{quote}
+The homothety conjecture in $\R^2$ says that if a convex body is homothetic to one of its convex bodies of flotation, then it is an ellipse. To the best of our knowledge, the question was first raised in 1994 (see [5]). The homothety condition means that $K^D=\lambda K$ for some $D\in(0,1)$, $\lambda>0$. While the full homothety conjecture looks too strong to be true (we will show that it is actually false in $\R^2$), one can also consider various restricted versions of it, imposing additional assumptions on $K$, $D$, and/or $\lambda$.
+\end{quote}
+Alfonseca, Nazarov, Ryabogin, Stancu and Yaskin proved two theorems. Let $B$ be the closed unit disc. By \cite[Theorem~1.1]{ANRSY}, for every compact interval $I\subset(0,\frac12)$ there is $\gamma>0$ such that $K$ is an ellipse if $K=-K$, $(1-\gamma)B\subset K\subset(1+\gamma)B$ and $K^D=\lambda K$ for some $D\in I$ and $\lambda>0$. By \cite[Theorem~1.2]{ANRSY}, the equation $K^D=\lambda K$ has infinitely many affinely non-equivalent asymmetric convex solutions in the plane. This leaves the following question open; see also \cite[Section~2.1]{RMS}.
+
+\begin{question}
+Let $K\subset\R^2$ be an origin-symmetric convex body that is homothetic to $K_\delta$ for one $\delta\in(0,\frac12|K|)$. Must $K$ be an ellipse?
+\end{question}
+
+\subsection{Results}
+The answer is positive.
+
+\begin{theorem}\label{thm:plane}
+Let $K\subset\R^2$ be a convex body with $K=-K$. If $K_\delta=\lambda K$ for one $\delta\in(0,\frac12|K|)$ and some $\lambda>0$, then $K$ is an ellipse.
+\end{theorem}
+
+Nothing is assumed about the smoothness of $K$, about the size of $\delta$ or about the distance of $K$ from the ellipses. As $K_\delta=-K_\delta$, the hypothesis $K_\delta=\lambda K$ with $\lambda>0$ just says that $K_\delta$ and $K$ are homothetic.
+
+Theorem~\ref{thm:plane} has an equivalent formulation for outer billiards. Let $\Gamma\subset\R^2$ be a strictly convex body, the \emph{table}. For $z\in\R^2\setminus\Gamma$ there are two support lines of $\Gamma$ through $z$, and each of them touches $\Gamma$ in one point. Let $y(z)$ be the point of contact on that support line for which $\Gamma$ lies to the left of the ray from $z$ through $y(z)$. The map $z\mapsto 2y(z)-z$ of $\R^2\setminus\Gamma$ to itself is called the \emph{outer billiard} (or dual billiard) about $\Gamma$; see \cite{Tab95}. It is a bijection; its inverse is given by the other support line. A set $C\subset\R^2\setminus\Gamma$ is \emph{invariant} if the outer billiard maps $C$ onto $C$. If $\Gamma$ is an ellipse, then all curves $\mu\,\partial\Gamma$, $\mu>1$, are invariant.
+
+\begin{corollary}\label{cor:billiard}
+Let $\Gamma\subset\R^2$ be a strictly convex body with $\Gamma=-\Gamma$, and let $\mu>1$. The following statements are equivalent.
+\begin{enumerate}
+\item[(a)] The curve $\mu\,\partial\Gamma$ is invariant under the outer billiard about $\Gamma$.
+\item[(b)] Every chord of $\mu\Gamma$ that lies on a support line of $\Gamma$ is bisected by its point of contact with $\Gamma$.
+\item[(c)] $(\mu\Gamma)_\delta=\Gamma$ for some $\delta\in(0,\frac12|\mu\Gamma|)$.
+\item[(d)] $\Gamma$ is an ellipse.
+\end{enumerate}
+\end{corollary}
+
+So an origin-symmetric strictly convex table is an ellipse if a single multiple $\mu\,\partial\Gamma$, $\mu>1$, is invariant.
+
+Let again $K\subset\R^n$ be a convex body and $0<\delta<|K|$. The \emph{body of buoyancy} $B_\delta(K)$ is the convex body with
+\begin{equation}\label{eq:buoy}
+h_{B_\delta(K)}(\theta)=\frac1\delta\int_{\{x\in K:\,\ip x\theta\ge t_\delta(\theta)\}}\ip x\theta\,dx\qquad(|\theta|=1).
+\end{equation}
+Its boundary consists of the centroids of the sets $\{x\in K:\ip x\theta\ge t_\delta(\theta)\}$; see Section~\ref{ss:buoygen}. Zawalski \cite[Question~2]{Zaw25} asked: ``Let $K\subset\R^n$ be a convex body, and let $\delta\in(0,\mathrm{vol}_n(K))$ be such that the body of buoyancy $B_\delta(K)$ and $K$ are homothetic. Is $K$ an ellipsoid?''
+
+\begin{theorem}\label{thm:buoyplane}
+Let $K\subset\R^2$ be a convex body with centroid $0$. If $B_\delta(K)=\lambda K$ for one $\delta\in(0,|K|)$ and some real $\lambda\ne0$, then $K$ is an ellipse.
+\end{theorem}
+
+No symmetry is assumed. In two cases the centre of the homothety is necessarily the centroid of $K$.
+
+\begin{corollary}\label{cor:buoy}
+Let $K\subset\R^2$ be a convex body that is homothetic to $B_\delta(K)$ for one $\delta\in(0,|K|)$. If $K$ is centrally symmetric, or if $\delta=\frac12|K|$, then $K$ is a translate of an ellipse.
+\end{corollary}
+
+\begin{theorem}\label{thm:rev}
+Let $p,q\ge1$, $n=p+q\ge3$, and let $K\subset\R^n=\R^p\times\R^q$ be a convex body that is invariant under all maps $(y,z)\mapsto(Uy,Vz)$ with $U\in\OO(p)$ and $V\in\OO(q)$. If $K_\delta=\lambda K$ for one $\delta\in(0,\frac12|K|)$ and some $\lambda>0$, then $K$ is an ellipsoid. In particular, this holds for every origin-symmetric convex body of revolution in $\R^n$.
+\end{theorem}
+
+\begin{theorem}\label{thm:buoy}
+Let $K$ be as in the first sentence of Theorem~\ref{thm:rev}. If $B_\delta(K)=\lambda K$ for one $\delta\in(0,|K|)$ and some $\lambda>0$, then $K$ is an ellipsoid.
+\end{theorem}
+
+An origin-symmetric convex body of revolution about the first coordinate axis is invariant under $\OO(1)\times\OO(n-1)$, so it is the case $p=1$. By \eqref{eq:TK} and the analogous formula for $B_\delta(K)$ the two theorems extend to linear images. For $p=q=1$ they are contained in Theorems~\ref{thm:plane} and~\ref{thm:buoyplane}.
+
+As far as we know, these results are new, with one exception: for $\delta=\frac12|K|$ the hypotheses of Theorem~\ref{thm:buoyplane} imply $K=-K$ (see \eqref{eq:compl}), and then Theorems~\ref{thm:buoyplane} and~\ref{thm:buoy} and Corollary~\ref{cor:buoy} are statements on centroid bodies that were known, for $n\ge3$ from unrefereed preprints; see the next subsection.
+
+\subsection{What was known}\label{ss:known}
+\emph{The body of flotation.} Meyer and Reisner \cite[Lemma~3]{MR89} proved that $K$ is an ellipsoid if for every $t\in(0,1)$ the volume of $\{x\in K:\ip x\theta\ge t\,h_K(\theta)\}$ does not depend on $\theta$; this is homothety for all $\delta$ at once. Sch\"utt and Werner \cite{SW94} proved that it suffices that $K_{\delta_k}$ is homothetic to $K$, with the same centre, for a sequence $\delta_k\to0$. For one $\delta$ the known results in $\R^n$ concern small $\delta$ or special bodies. Stancu, for bodies with a boundary of class $C^4$ \cite{Sta06} and of class $C^2_+$ \cite[Corollary~3.2]{Sta09}, and Werner and Ye \cite[Theorem~2]{WY11}, for all convex bodies, proved that there is $\delta(K)>0$ such that $K$ is an ellipsoid if $K_\delta$ is homothetic to $K$ for some $\delta\le\delta(K)$; here the centre of homothety is prescribed (in \cite{WY11} it is the centroid of $K$). The unit ball of $\ell_r^n$, $1\le r\le\infty$, is homothetic to one of its convex bodies of flotation only for $r=2$ \cite[Theorem~1]{WY11}. Fish, Ryabogin, Sun and Yaskin (unrefereed preprint \cite[Theorems~5.1 and~5.2]{FRSY}) consider homothety for all $\delta$ in an open interval. Then $K$ is an ellipse if $n=2$, $0\in\inter K$ and $K_\delta=\lambda(\delta)K$, without a symmetry assumption, and $K$ is an ellipsoid if $n\ge3$, $K$ is origin-symmetric and infinitely smooth, and the interval has the form $(\delta_0,\frac12|K|)$.
+
+Zawalski (unrefereed preprint \cite[Section~3.3]{Zaw25}) identified the limiting problem for $D\to\frac12$. For origin-symmetric $K\subset\R^2$ it is the equation $h_K(\theta)\,|K\cap\theta^\perp|=\mathrm{const}$, the planar case of the fifth problem of Busemann and Petty \cite{BP56}. Its solutions are the bodies bounded by Radon curves, and not all of them are ellipses \cite{Day47,MS06}. The companion paper \cite{Iv} studies origin-symmetric planar solutions with $D\to\frac12$; its results on these solutions (their limits in $C^2$ are ellipses, and near the ellipses there are no others, uniformly in $D$) are contained in Theorem~\ref{thm:plane}.
+
+\emph{The body of buoyancy.} If $K=-K$ and $\delta=\frac12|K|$, then $B_\delta(K)$ is the centroid body of $K$ \cite[Section~2.3]{Zaw25}, and the question whether only ellipsoids are homothetic to their centroid bodies is related to the eighth problem of Busemann and Petty \cite{BP56}. For $n=2$ the answer is positive: this was announced by Petty \cite[p.~279]{Pet55}, and a proof is in \cite[Theorem~6.2]{BMS19}. (The condition there is that the unit circle of a normed plane has constant Minkowski curvature; this is the same by \cite[(5.5)]{Pet55}.) For $n\ge3$ it is positive near the ball by Reuter \cite[Theorem~1]{Reu}. Two unrefereed preprints of Chen claim a positive answer: for all bodies with an unconditional linear image \cite[Corollary~10.3]{Che}, a class that contains the bodies of Theorem~\ref{thm:buoy}; for all convex bodies if $3\le n\le25$ or $n$ is large \cite[Theorem~1.1]{Che}; and for all convex bodies in all dimensions \cite[Theorem~1.1]{Che2}. For the other values of $\delta$ we know only one result, which V.~Shaw presented in a lecture \cite{Sh} and which is stated in the workshop report \cite[Theorem~18]{BIRS}: a planar convex body $K$, symmetric or not, is an ellipse if $B_\delta(K)=\lambda K$ with $\lambda>0$ and $K$ is close enough to the disc, uniformly for $\delta$ in compact subintervals of $(0,\frac12|K|)$. Homothety conditions for smooth bodies and small $\delta$ are studied in \cite{ARSY,RMS}.
+
+\emph{Outer billiards.} It is classical that the table is the envelope of the chords of an invariant curve that cut off a constant area, and that these chords are bisected at the points of contact; see \cite{Tab95} and \cite[Section~2]{AT21}. Most of the known rigidity theorems have stronger hypotheses. If the outer billiards about two different smooth strictly convex curves commute, then the curves are concentric homothetic ellipses \cite{Tab94}. A table is an ellipse if a neighbourhood of it is foliated by invariant curves in an algebraic and non-degenerate way \cite{Tab08} (for polynomial integrals in general see \cite{GS18}), or, for tables of class $C^2$ with positive curvature, if its whole exterior is foliated by invariant curves \cite[Theorem~1.1]{Bia24}. One invariant curve is sufficient in the following situation: if a table of class $C^2$ is invariant under a linear map of order $k\ge3$ and is surrounded by an invariant curve that consists of $k$-periodic orbits, then it is an ellipse; see \cite{BT23} and the survey \cite[Theorem~8]{BM25}. In general one invariant curve is no restriction: by Theorem~\ref{thm:MR} the boundary of every planar $K=-K$ is an invariant curve of the outer billiard about each $K_\delta$, $0<\delta<\frac12|K|$ (see Section~\ref{s:billiard}). Some tables with special invariant curves are known: an origin-symmetric strictly convex table of class $C^1$ is bounded by a Radon curve if and only if it has an invariant curve of $4$-periodic orbits (\cite[Section~3.3]{BBT}; see \cite[Section~1]{BB26}), and \cite{BMS21} contains tables with a given finite number of explicit invariant curves. Jer\'onimo-Castro \cite[Section~1]{JC15} asked whether there are convex bodies other than ellipses with the property in Corollary~\ref{cor:billiard}(b), and he proved an analogous theorem on illumination bodies, for all $\delta$ at once. By \cite[Theorem~1.2]{ANRSY} there are such bodies; by Corollary~\ref{cor:billiard} none of them is origin-symmetric.
+
+\subsection{The ideas of the proofs}\label{ss:ideas}
+\emph{Theorems~\ref{thm:plane} and~\ref{thm:buoyplane}.} Let $X(\ph)$ be the point of $K$ with the outer normal $e(\ph)=(\cos\ph,\sin\ph)$, and let $Q$ be a quadratic form on $\R^2$ with the bilinear form $Q(\cdot,\cdot)$. Along $\partial K$ the derivative of $Q$ at $X(\ph)$ is $2Q(X(\ph),e'(\ph))$, where $e'(\ph)$ is the direction of the tangent. Let $K=-K$ and $K_\delta=\lambda K$. By a theorem of Meyer and Reisner \cite{MR91} the chord with the normal $e(\ph)$ that touches $\lambda K$ is bisected by the point of contact $\lambda X(\ph)$. So its ends $E_\pm$ satisfy
+\[
+Q(E_+)-Q(E_-)=Q(E_+-E_-,E_++E_-)=4\lambda\,l\,Q(X(\ph),e'(\ph)),
+\]
+where $2l$ is its length: up to a positive factor, the derivative of $Q$ along $\partial K$ at $X(\ph)$ is the difference of the values of $Q$ at the two ends of this chord. If $B_\delta(K)=\lambda K$ with $\lambda>0$, then the derivative is, up to a positive factor, an average with positive weights of the differential $dQ$ over the arc of $\partial K$ that is cut off. We show that for this reason critical points of $Q$ on $\partial K$ can neither appear nor disappear when $Q$ moves in the space of quadratic forms, as long as $Q$ is not constant on an arc of $\partial K$. This exception concerns only countably many $Q$, up to factors. The square of a linear form has exactly two maxima and two minima on $\partial K$ and no other critical points; so the same is true for all forms that are not exceptional. If $K$ is not an ellipse, this contradicts the dimension of the space of quadratic forms, which is $3$. For the body of flotation we use that the forms and the constants span a space of dimension $4$ of even functions on $\partial K$; so a form minus a constant can have the signs $+,-,+,-$ at four consecutive points of a half of $\partial K$. For the body of buoyancy we use that for every point of $\partial K$ there is a form with a degenerate critical point there.
+
+\emph{Theorems~\ref{thm:rev} and~\ref{thm:buoy}.} Here we use the maps $(y,z)\mapsto(\mu y,z)$. If the radial function is monotone in the angle from $\R^p$, then in every section $\{x\in K:\ip x\theta=s\}$, $s>0$, the part on one side contains the mirror image of the part on the other side; this gives the sign of the derivative of the support function. For a suitable $\mu$ the support function is monotone in the angle and has a critical point strictly between $\R^p$ and $\R^q$. There the section is mirror symmetric. So the radial function is constant on some interval, and then everywhere.
+
+\section{Preliminaries}
+
+\subsection{The theorem of Meyer and Reisner}
+
+\begin{theorem}[Meyer and Reisner {\cite[Theorem~3]{MR91}}]\label{thm:MR}
+Let $K\subset\R^n$ be a convex body with $K=-K$ and let $0<\delta<\frac12|K|$. There is a convex body $L\subset K$ with $L=-L$ and with the following properties.
+\begin{enumerate}
+\item[(a)] For every support hyperplane $H$ of $L$ we have $|H^+\cap K|=\delta$, where $H^+$ is the half-space bounded by $H$ that does not contain $L$.
+\item[(b)] $L$ is strictly convex.
+\item[(c)] Every point $x\in\partial L$ is the centroid of $H\cap K$ for every support hyperplane $H$ of $L$ at $x$.
+\end{enumerate}
+\end{theorem}
+
+This is \cite[Theorem~3(a), (b), (d)]{MR91}, where $L$ is denoted by $K_\delta$. No smoothness of $K$ is assumed. By (a), $h_L(\theta)=t_\delta(\theta)$ for all unit vectors $\theta$, so $L=K_\delta$. (Property (c) goes back to Dupin, see \cite[Section~1]{MR89}; by a remark in \cite{MR91}, K.~Ball proved the convexity independently.)
+
+If $K$ is strictly convex, then for every $v\ne0$ there is exactly one point $x\in K$ with $\ip xv=h_K(v)$. In this case $h_K$ is continuously differentiable on $\R^n\setminus\{0\}$, and this point is $\nabla h_K(v)$; see \cite[Section~1.7]{Sch14}.
+
+\begin{lemma}\label{lem:eq}
+Let $K\subset\R^n$ be a convex body with $K=-K$, let $0<\delta<\frac12|K|$, and let $K_\delta=\lambda K$ with $\lambda>0$. Then $0<\lambda<1$ and $K$ is strictly convex. For every unit vector $\theta$ we have $t_\delta(\theta)=\lambda h_K(\theta)$, and the point $\lambda\nabla h_K(\theta)$ is the centroid of the section $\{x\in K:\ip x\theta=\lambda h_K(\theta)\}$.
+\end{lemma}
+
+\begin{proof}
+By Theorem~\ref{thm:MR}(b) $\lambda K$ is strictly convex, hence so is $K$. By part (a) $t_\delta=h_{K_\delta}=\lambda h_K$ on the unit sphere. As $K=-K$ and $0<\delta<\frac12|K|$, we have $0<t_\delta(\theta)<h_K(\theta)$, so $0<\lambda<1$. The support hyperplane of $\lambda K$ with the outer normal $\theta$ is $\{\ip x\theta=\lambda h_K(\theta)\}$ and touches $\lambda K$ at $\lambda\nabla h_K(\theta)$. The rest is part (c).
+\end{proof}
+
+\subsection{Moving lines in the plane}
+For $\ph\in\R$ let $e(\ph)=(\cos\ph,\sin\ph)$ and $e'(\ph)=(-\sin\ph,\cos\ph)$.
+
+\begin{lemma}\label{lem:moving}
+Let $K\subset\R^2$ be a convex body, let $F$ be a continuous function on $K$, and let $J(\ph,s)$ be the integral of $F$ over $\{y\in K:\ip y{e(\ph)}\ge s\}$. On the open set of all $(\ph,s)$ for which the line $\{\ip y{e(\ph)}=s\}$ meets the interior of $K$ the function $J$ is of class $C^1$, and with $y_\tau=s\,e(\ph)+\tau e'(\ph)$
+\[
+\partial_\ph J(\ph,s)=\int_{\{\tau:\,y_\tau\in K\}}F(y_\tau)\,\tau\,d\tau,\qquad \partial_sJ(\ph,s)=-\int_{\{\tau:\,y_\tau\in K\}}F(y_\tau)\,d\tau .
+\]
+\end{lemma}
+
+\begin{proof}
+For $y=s'e(\ph)+\tau e'(\ph)$ the condition $\ip y{e(\ph+\eps)}\ge s+\eta$ means that $s'\ge(s+\eta-\tau\sin\eps)/\cos\eps=s+\eta-\eps\tau+o(|\eps|+|\eta|)$, uniformly for bounded $\tau$. Only two points $y_\tau$ of the line are boundary points of $K$; the others are interior points of $K$ or lie outside $K$. So by dominated convergence $J(\ph+\eps,s+\eta)-J(\ph,s)=\int_{\{y_\tau\in K\}}F(y_\tau)(\eps\tau-\eta)\,d\tau+o(|\eps|+|\eta|)$. The integrals in the lemma are continuous functions of $(\ph,s)$, because the chord depends continuously on $(\ph,s)$.
+\end{proof}
+
+\section{Quadratic forms on a symmetric curve}\label{s:forms}
+
+Let $\cQ$ be the three-dimensional space of quadratic forms on $\R^2$. We write $Q(x)$ for the form and $Q(x,y)$ for its symmetric bilinear form, so $Q(x)=Q(x,x)$. A form $Q\ne0$ vanishes on at most two lines through $0$.
+
+In this section $K\subset\R^2$ is a strictly convex body with $K=-K$ that has only one outer unit normal at each boundary point. Let $h(\ph)=h_K(e(\ph))$ and let $X(\ph)$ be the point of $K$ with the outer normal $e(\ph)$. Then $X$ is a homeomorphism of $\R/2\pi\Z$ onto $\partial K$ that runs through $\partial K$ counterclockwise, and $X(\ph+\pi)=-X(\ph)$. Let $\sigma$ be the measure on $\R$ for which $\sigma([\ph_1,\ph_2])$, $\ph_1<\ph_2<\ph_1+2\pi$, is the length of the arc $X([\ph_1,\ph_2])$. It has no atoms, it is positive on every interval of positive length, and $dX=e'\,d\sigma$, since $\partial K$ is a $C^1$ curve with the tangent direction $e'(\ph)$ at $X(\ph)$. For $Q\in\cQ$ let
+\[
+f_Q(\ph)=Q(X(\ph)),\qquad G_Q(\ph)=Q(X(\ph),e'(\ph)).
+\]
+These are continuous functions with the period $\pi$, and
+\begin{equation}\label{eq:fG}
+f_Q(\ph_2)-f_Q(\ph_1)=2\int_{\ph_1}^{\ph_2}G_Q\,d\sigma .
+\end{equation}
+So $f_Q$ is strictly increasing on every interval on which $G_Q>0$, and strictly decreasing where $G_Q<0$.
+
+A continuous function $f$ on $\R$ with the period $\pi$ is called \emph{unimodal} if there are $m<M<m+\pi$ such that $f$ is nondecreasing on $[m,M]$ and nonincreasing on $[M,m+\pi]$. It is \emph{strictly unimodal} if both monotonicities are strict. If $f$ is unimodal and $c\in\R$, then $\{f>c\}$ is an arc of $\bS=\R/\pi\Z$, i.e.\ a connected subset. A uniform limit $f$ of unimodal functions $f_j$ is unimodal: let $m_j\in[0,\pi]$ and $M_j\in[m_j,m_j+\pi]$ belong to $f_j$; for a subsequence $m_j\to m$ and $M_j\to M$, and $f$ is nondecreasing on $[m,M]$ and nonincreasing on $[M,m+\pi]$; if $M=m$ or $M=m+\pi$, then $f$ is monotone on a period, hence constant.
+
+\begin{lemma}\label{lem:notell}
+Let $\Sigma$ be the unit sphere of $\cQ$ for some norm, and let $\cZ$ be the set of all $Q\in\Sigma$ for which $f_Q$ is constant on some interval of positive length.
+\begin{enumerate}
+\item[(i)] If $K$ is not an ellipse and $Q\ne0$, then $f_Q$ is not constant.
+\item[(ii)] If $K$ is not an ellipse, then there is $Q\ne0$ such that $f_Q$ is not unimodal.
+\item[(iii)] $\cZ$ is countable. So $\Sigma\setminus\cZ$ is dense in $\Sigma$ and path-connected.
+\end{enumerate}
+Parts \textup{(i)} and \textup{(iii)} hold without the assumption $K=-K$, if $0\in\inter K$.
+\end{lemma}
+
+\begin{proof}
+(i) Let $f_Q=c$ be constant. If $c=0$, then $Q$ vanishes on every line through $0$, so $Q=0$. If $c\ne0$, then $Q/c=1$ on $\partial K$. As every ray from $0$ meets $\partial K$, the form $Q/c$ is positive definite and $\partial K$ is the ellipse $\{Q/c=1\}$, a contradiction.
+
+(ii) By (i) the functions $f_Q$, $Q\in\cQ$, and the constant functions span a space $V$ of dimension $4$. The evaluations at the points of $\bS$ span the dual space of $V$. So there are four points of $\bS$ at which a function in $V$ can have arbitrary values. Let $\ph_1<\ph_2<\ph_3<\ph_4<\ph_1+\pi$ represent them, and choose $Q\in\cQ$ and $c\in\R$ such that $f_Q-c$ has the values $1,-1,1,-1$ there. Then $Q\ne0$, and $\{f_Q>c\}$ is not an arc.
+
+(iii) An interval of constancy contains an interval $J$ of positive length with rational end points. Let $Q_1,Q_2\in\cZ$ have constant values $c_1,c_2$ on the same $J$. The points $X(\ph)$, $\ph\in J$, lie on infinitely many lines through $0$. So $c_1\ne0\ne c_2$, and $c_2Q_1-c_1Q_2$ vanishes on infinitely many lines, i.e.\ $c_2Q_1=c_1Q_2$ and $Q_2=\pm Q_1$. So each of the countably many intervals $J$ belongs to at most two elements of $\cZ$. Two points of the two-dimensional sphere $\Sigma$ can be joined by uncountably many arcs that have only their end points in common, and only countably many of these arcs meet the countable set $\cZ$ in other points.
+\end{proof}
+
+\begin{proposition}\label{prop:open}
+Let $\cU$ be the set of all $Q\in\cQ$ for which $f_Q$ is strictly unimodal. If $\cU$ is open, then $K$ is an ellipse.
+\end{proposition}
+
+\begin{proof}
+Suppose that $K$ is not an ellipse. Let $Q_0\in\Sigma$ be a positive multiple of $y\mapsto\ip y{e(0)}^2$. By strict convexity there is an interval of length $\pi$ on which $\ip{X(\ph)}{e(0)}$ increases strictly from $0$ to $h(0)$ and then decreases strictly to $0$. So $Q_0\in\cU$ and $Q_0\notin\cZ$. Let $Q_1\in\Sigma\setminus\cZ$, and let $Q_s$, $0\le s\le1$, be a path in $\Sigma\setminus\cZ$ from $Q_0$ to $Q_1$. The set $\{s:Q_s\in\cU\}$ is open by assumption. It is closed: if $s_j\to s$ and $Q_{s_j}\in\cU$, then $f_{Q_s}$ is a uniform limit of unimodal functions, so it is unimodal; it is constant on no interval, so it is strictly unimodal. Hence $Q_1\in\cU$. So $\Sigma\setminus\cZ\subset\cU$. As $\Sigma\setminus\cZ$ is dense in $\Sigma$, all $f_Q$ with $Q\in\Sigma$ are uniform limits of unimodal functions, hence unimodal. This contradicts Lemma~\ref{lem:notell}(ii).
+\end{proof}
+
+\section{The body of flotation in the plane}\label{s:plane}
+
+In this section we prove Theorem~\ref{thm:plane}. Let $K\subset\R^2$ be a convex body with $K=-K$ and $K_\delta=\lambda K$, where $0<\delta<\frac12|K|$ and $\lambda>0$. Let $h(\ph)=h_K(e(\ph))$. By Lemma~\ref{lem:eq}, $0<\lambda<1$, $K$ is strictly convex, and for every $\ph$ the chord $\{y\in K:\ip y{e(\ph)}=\lambda h(\ph)\}$ has the midpoint $\lambda X(\ph)$, where $X(\ph)$ is the point of $K$ with the outer normal $e(\ph)$. Let $2l(\ph)>0$ be the length of this chord and let
+\[
+E_\pm(\ph)=\lambda X(\ph)\pm l(\ph)e'(\ph)
+\]
+be its ends. $X$, $l$ and $E_\pm$ are continuous, as $K$ is strictly convex and $\lambda X(\ph)$ is an interior point of $K$.
+
+\begin{lemma}\label{lem:normal}
+$K$ has only one outer unit normal at each boundary point.
+\end{lemma}
+
+\begin{proof}
+Let $v\ne0$. The length of the chord of $K$ in the direction $v$ is a strictly concave function of the position of the chord, because $K$ is strictly convex. So at most two of these chords have the length $|v|$, and $\partial K\cap(\partial K+v)$ has at most two points. If $\lambda p$, $p\in\partial K$, is the midpoint of the chord with the ends $y$ and $2\lambda p-y$, then both ends belong to $\partial K\cap(\partial K+2\lambda p)$, because $\partial K=-\partial K$. So $\lambda p$ is the midpoint of only one chord of $K$. If $p=X(\ph_1)=X(\ph_2)$, then the chords with the normals $e(\ph_1)$ and $e(\ph_2)$ and the midpoint $\lambda p$ coincide, so $e(\ph_1)=\pm e(\ph_2)$. The sign is $+$, since $K$ has interior points.
+\end{proof}
+
+So $K$ satisfies the assumptions of Section~\ref{s:forms}. The line from $0$ through $X(\ph)$ contains $\lambda X(\ph)$ and meets $\partial K$ in $X(\ph)$ and $X(\ph+\pi)=-X(\ph)$. The vector $e'(\ph)$ points to its left side, because $\ip{X(\ph)}{e(\ph)}>0$. So $E_+(\ph)$ lies on the open arc of $\partial K$ that runs counterclockwise from $X(\ph)$ to $X(\ph+\pi)$, and $E_-(\ph)$ lies on the complementary open arc. Hence there are unique numbers $\alpha_\pm(\ph)$ with
+\[
+X(\alpha_\pm(\ph))=E_\pm(\ph),\qquad \ph-\pi<\alpha_-(\ph)<\ph<\alpha_+(\ph)<\ph+\pi .
+\]
+
+\begin{lemma}\label{lem:alpha}
+The functions $\alpha_\pm$ are continuous and strictly increasing, and $\alpha_\pm(\ph+\pi)=\alpha_\pm(\ph)+\pi$. Moreover $0<\alpha_+-\alpha_-<\pi$.
+\end{lemma}
+
+\begin{proof}
+The functions $\alpha_\pm$ are continuous, since $E_\pm$ and the inverse of the homeomorphism $X$ are continuous. The formula for $\ph+\pi$ follows from $E_\pm(\ph+\pi)=-E_\pm(\ph)$. The arc $X([\alpha_-(\ph),\alpha_+(\ph)])$ lies in the half-plane $\{\ip y{e(\ph)}\ge\lambda h(\ph)\}$, and the point $X(\alpha_-(\ph)+\pi)=-E_-(\ph)$ does not, since $\lambda h(\ph)>0$. So $\alpha_+(\ph)<\alpha_-(\ph)+\pi$. Let $p=E_-(\ph)$. The line $\{\ip y{e(\ph)}=\lambda h(\ph)\}$ is a support line of $\lambda K$ through $p$; it touches $\lambda K$ at $p+l(\ph)e'(\ph)$, and $\lambda K$ lies to the left of the ray from $p$ in the direction $e'(\ph)$. As $p\notin\lambda K$, there is only one support line of $\lambda K$ through $p$ with this property. So $p$ determines $\ph$ modulo $2\pi$. As $\alpha_-(\ph+\pi)=\alpha_-(\ph)+\pi$, the continuous function $\alpha_-$ is injective on $\R$, and it is increasing. For $\alpha_+$ we exchange left and right.
+\end{proof}
+
+From $E_+-E_-=2l\,e'$ and $E_++E_-=2\lambda X$ we get for every $Q\in\cQ$ the identity on which the proof is based:
+\begin{equation}\label{eq:main}
+f_Q(\alpha_+(\ph))-f_Q(\alpha_-(\ph))=Q(E_+-E_-,\,E_++E_-)=4\lambda\,l(\ph)\,G_Q(\ph).
+\end{equation}
+
+\begin{lemma}\label{lem:open}
+The set $\cU$ of Proposition~\ref{prop:open} is open.
+\end{lemma}
+
+\begin{proof}
+Let $Q\in\cU$, $f=f_Q$, $G=G_Q$, and let $m<M<m+\pi$ be as in the definition of strict unimodality.
+
+\emph{Step 1: $G$ has exactly two zeros modulo $\pi$, and it changes its sign at both.} If $f$ takes the same value at two different points of $\bS$, then one of them lies in $(m,M)$ and the other one in $(M,m+\pi)$ modulo $\pi$. Let $G(\ph)=0$. By \eqref{eq:main} and $0<\alpha_+-\alpha_-<\pi$ this applies to $\alpha_-(\ph)$ and $\alpha_+(\ph)$, and after adding a multiple of $\pi$ to $\ph$ we have one of the following two cases:
+\[
+\text{(I)}\quad\alpha_-(\ph)\in(m,M),\ \alpha_+(\ph)\in(M,m+\pi);\qquad
+\text{(II)}\quad\alpha_-(\ph)\in(M-\pi,m),\ \alpha_+(\ph)\in(m,M).
+\]
+As $\alpha_\pm$ are increasing, the set of all $\ph\in\R$ with (I) is an open interval, and on it $f\circ\alpha_+-f\circ\alpha_-$ is strictly decreasing. The set of all $\ph$ with (II) is an open interval on which this function is strictly increasing. So $G$ has at most one zero of each kind, and it changes its sign there. By \eqref{eq:fG} $G$ takes positive and negative values, so it has at least two zeros modulo $\pi$. Hence there are exactly two, $\ph_1$ with (I) and $\ph_2$ with (II).
+
+\emph{Step 2: $\ph_1=M$ and $\ph_2=m$ modulo $\pi$.} At $\ph_1$ the sign of $G$ changes from $+$ to $-$, and at $\ph_2$ from $-$ to $+$. So by \eqref{eq:fG} $f$ has its maximum at $\ph_1$ and its minimum at $\ph_2$. Consequently $G>0$ on $(m,M)$ and $G<0$ on $(M,m+\pi)$. In particular $G(\alpha_-(\ph_1))>0>G(\alpha_+(\ph_1))$ and $G(\alpha_-(\ph_2))<0<G(\alpha_+(\ph_2))$.
+
+\emph{Step 3: forms near $Q$.} Let $U_1,U_2$ be compact intervals, disjoint modulo $\pi$, with $\ph_1$ and $\ph_2$ in their interiors, so small that $G>0$ on $\alpha_-(U_1)\cup\alpha_+(U_2)$ and $G<0$ on $\alpha_+(U_1)\cup\alpha_-(U_2)$. The map $Q'\mapsto G_{Q'}$ is linear and continuous with values in $C(\bS)$. So if $Q'$ is close to $Q$, then $G_{Q'}$ has the sign of $G$ on these four intervals and at all points of $\bS$ that are not in the interior of $U_1$ or $U_2$. By \eqref{eq:fG} $f_{Q'}$ is strictly increasing on $\alpha_-(U_1)$ and strictly decreasing on $\alpha_+(U_1)$. So $f_{Q'}\circ\alpha_+-f_{Q'}\circ\alpha_-$ is strictly decreasing on $U_1$, and by \eqref{eq:main} $G_{Q'}$ has exactly one zero in $U_1$ and changes its sign from $+$ to $-$ there. In the same way it has exactly one zero in $U_2$, with a change from $-$ to $+$. So by \eqref{eq:fG} $f_{Q'}$ is strictly unimodal.
+\end{proof}
+
+Theorem~\ref{thm:plane} follows from Lemma~\ref{lem:open} and Proposition~\ref{prop:open}.\qed
+
+\begin{remark}\label{rem:hyp}
+The symmetry $K=-K$ is used in Theorem~\ref{thm:MR}, in Lemma~\ref{lem:normal}, and through the period $\pi$ of $f_Q$. If $K$ is not symmetric, then $f_Q$ has only the period $2\pi$, and $y\mapsto\ip y{e(0)}^2$ has two maxima and two minima on $\partial K$. A value can then be taken four times, the two ends of a chord can lie on two different arcs on which $Q$ increases, and Step~1 fails. By \cite[Theorem~1.2]{ANRSY} the conclusion of Theorem~\ref{thm:plane} is in fact false without the symmetry. The assumption $\delta<\frac12|K|$, i.e.\ $\lambda>0$, is used in Lemma~\ref{lem:normal}, in \eqref{eq:main}, and in $\alpha_+-\alpha_-<\pi$. For $\lambda=0$ the ends of each chord are opposite points of $\partial K$, both sides of \eqref{eq:main} are $0$, and the limiting equation $h_K(\theta)|K\cap\theta^\perp|=\mathrm{const}$ of Section~\ref{ss:known} has many solutions, the bodies bounded by Radon curves, for instance the affine-regular hexagon.
+\end{remark}
+
+\section{Outer billiards: proof of Corollary~\ref{cor:billiard}}\label{s:billiard}
+
+Let $\Gamma$ and $\mu$ be as in Corollary~\ref{cor:billiard}, let $K=\mu\Gamma$, and let $\mathcal T$ be the outer billiard about $\Gamma$. As $\mu>1$ and $0\in\inter\Gamma$, we have $\Gamma\subset\inter K$.
+
+\emph{(a) and (b) are equivalent.} Let $\ell$ be a support line of $\Gamma$, let $y$ be its point of contact, and let $z,z'$ be the ends of the chord $\ell\cap K$. As $y\in\inter K$, the points $z,z'$ are different, $y$ lies between them, and $\ell\cap\partial K=\{z,z'\}$. For exactly one of the two ends, say for $z$, $\Gamma$ lies to the left of the ray from $z$ through $y$. So $\mathcal T(z)=2y-z$ and $\mathcal T^{-1}(z')=2y-z'$. The point $2y-z$ lies on $\ell$ and is different from $z$. Hence $\mathcal T(z)\in\partial K$ if and only if $2y-z=z'$, i.e.\ if and only if $y$ bisects the chord; the same holds for the condition $\mathcal T^{-1}(z')\in\partial K$. If $\ell$ runs through all support lines of $\Gamma$, then $z$ runs through all points of $\partial K$, and so does $z'$. So (b) is equivalent to $\mathcal T(\partial K)\subset\partial K$, and also to $\mathcal T^{-1}(\partial K)\subset\partial K$. Hence it is equivalent to $\mathcal T(\partial K)=\partial K$, which is (a). We have used only that $\Gamma\subset\inter K$. So by Theorem~\ref{thm:MR}(c), for every planar $K=-K$ and $0<\delta<\frac12|K|$ the curve $\partial K$ is invariant under the outer billiard about $K_\delta$.
+
+\emph{(c) implies (b).} This is Theorem~\ref{thm:MR}(c) for the body $K$, as $K_\delta=\Gamma$.
+
+\emph{(b) implies (c).} This is a special case of \cite[Lemma~7]{MR89}; we give the short proof. Let $t(\ph)=h_\Gamma(e(\ph))$, let $y(\ph)$ be the point at which the line $\{\ip x{e(\ph)}=t(\ph)\}$ touches $\Gamma$, and let $V(\ph)$ be the area of $\{x\in K:\ip x{e(\ph)}\ge t(\ph)\}$. As $\Gamma$ is strictly convex, $t'(\ph)=\ip{y(\ph)}{e'(\ph)}$. By Lemma~\ref{lem:moving} with $F=1$, $V'(\ph)$ is the integral of $\tau-t'(\ph)$ over the chord of $K$ on this line, where $\tau$ is the coordinate in the direction $e'(\ph)$. By (b) the midpoint of the chord is $y(\ph)$, which has the coordinate $\tau=t'(\ph)$. So $V'(\ph)=0$ for all $\ph$, and $V$ is a constant $\delta$. As $0<h_\Gamma<h_K$ and $K=-K$, we have $0<\delta<\frac12|K|$. So $t_\delta(e(\ph))=h_\Gamma(e(\ph))$ for all $\ph$, and $K_\delta=\Gamma$.
+
+\emph{(c) implies (d).} By (c), $K_\delta=\mu^{-1}K$, so $K$ is an ellipse by Theorem~\ref{thm:plane}, and so is $\Gamma=\mu^{-1}K$.
+
+\emph{(d) implies (b).} This is clear if $\Gamma$ is a disc, and (b) is invariant under linear maps.\qed
+
+\section{The body of buoyancy in the plane}\label{s:buoyplane}
+
+\subsection{The body of buoyancy}\label{ss:buoygen}
+Let $K\subset\R^n$ be a convex body and $0<\delta<|K|$. For a unit vector $\theta$ let $W_\theta=\{x\in K:\ip x\theta\ge t_\delta(\theta)\}$. The set of all points
+\[
+\frac1\delta\int_Kf(x)\,x\,dx,\qquad 0\le f\le1,\quad\int_Kf\,dx=\delta,
+\]
+is convex and compact. For given $\theta$ the integral $\int_Kf(x)\ip x\theta\,dx$ is maximal exactly if $f$ is the indicator function of $W_\theta$ almost everywhere. So this set is the body $B_\delta(K)$ defined by \eqref{eq:buoy} (see also \cite{HSW}), and in every direction $\theta$ it has exactly one support point, the centroid of $W_\theta$. In particular $B_\delta(K)$ is strictly convex. The centroid of $K$ is an interior point of $B_\delta(K)$, because for every $\theta$ the mean value of $\ip x\theta$ over $W_\theta$ is larger than that over $K$. By substitution $B_{|\det T|\delta}(TK)=T(B_\delta(K))$ for $T\in\GL(n)$, and $B_\delta(K+z)=B_\delta(K)+z$ for $z\in\R^n$. Let the centroid of $K$ be $0$. Up to a null set, $K\setminus W_\theta$ is the set that belongs to $-\theta$ and $|K|-\delta$ in place of $\theta$ and $\delta$. So
+\begin{equation}\label{eq:compl}
+\delta\,B_\delta(K)=-(|K|-\delta)\,B_{|K|-\delta}(K).
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{cor:buoy}]
+We may assume that the centroid of $K$ is $0$. Let $B_\delta(K)=\lambda K+a$ with $\lambda\ne0$ and $a\in\R^2$. If $B_\delta(K)=-B_\delta(K)$, then $K$ is symmetric about $-a/\lambda$; the centre of symmetry of $K$ is its centroid, so $a=0$, and $K$ is an ellipse by Theorem~\ref{thm:buoyplane}. If $K$ is centrally symmetric, then $K=-K$, and so $B_\delta(K)=B_\delta(-K)=-B_\delta(K)$. If $\delta=\frac12|K|$, then $B_\delta(K)=-B_\delta(K)$ by \eqref{eq:compl}.
+\end{proof}
+
+In the rest of this section we prove Theorem~\ref{thm:buoyplane}. Let $K\subset\R^2$ be a convex body with centroid $0$, let $0<\delta<|K|$, and let $B_\delta(K)=\lambda K$ with $\lambda\ne0$. By \eqref{eq:compl}, $B_{|K|-\delta}(K)=\lambda^*K$ with $\lambda^*=-\lambda\delta/(|K|-\delta)$; so we may assume that $\lambda>0$. For $\ph\in\R$ let $t(\ph)=t_\delta(e(\ph))$, let $C(\ph)=\{y\in K:\ip y{e(\ph)}\ge t(\ph)\}$, and let $g(\ph)$ be the centroid of $C(\ph)$.
+
+\subsection{Regularity and the two identities}
+The line $\{\ip y{e(\ph)}=t(\ph)\}$ meets the interior of $K$. Let $c(\ph)$ be the midpoint and $2l(\ph)>0$ the length of its chord.
+
+\begin{lemma}\label{lem:cap}
+The function $t$ is of class $C^1$, $c$ and $l$ are continuous, and $t'(\ph)=\ip{c(\ph)}{e'(\ph)}$. If $F$ is a continuous function on $K$, then $I(\ph)=\int_{C(\ph)}F(y)\,dy$ is of class $C^1$ and
+\[
+I'(\ph)=\int_{-l(\ph)}^{l(\ph)}F(c(\ph)+u\,e'(\ph))\,u\,du .
+\]
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:moving}. For $F=1$ we have $J(\ph,t(\ph))=\delta$ and $\partial_sJ<0$. So the implicit function theorem gives $t\in C^1$; hence $c$ and $l$ are continuous, and $t'(\ph)$ is the mean value of $\tau$ over the chord, i.e.\ $\ip{c(\ph)}{e'(\ph)}$. For general $F$ we get $I'=\partial_\ph J+t'\,\partial_sJ=\int F(y_\tau)(\tau-t')\,d\tau$. This is the assertion.
+\end{proof}
+
+With $F(y)=y$ we get $\delta g'=\frac23l^3e'$. Let $h(\ph)=h_K(e(\ph))$. The value of the support function of $B_\delta(K)$ at $e(\ph)$ is $\ip{g(\ph)}{e(\ph)}=\lambda h(\ph)$, and its derivative is $\ip{g(\ph)}{e'(\ph)}=\lambda h'(\ph)$, because $\ip{g'}e=0$. As $B_\delta(K)$ is strictly convex, so is $K$, and the point of $K$ with the outer normal $e(\ph)$ is
+\begin{equation}\label{eq:Xg}
+X=h\,e+h'e'=\lambda^{-1}g,\qquad X'=r\,e',\qquad r=\frac{2\,l^3}{3\lambda\delta}>0 .
+\end{equation}
+As $r>0$, $X$ is constant on no interval. So $K$ has only one outer unit normal at each boundary point, and $X$ is a $C^1$ diffeomorphism of $\R/2\pi\Z$ onto $\partial K$. Moreover $h=\ip Xe>0$, since $0$ is an interior point of $K$. For $Q\in\cQ$ let again $f_Q(\ph)=Q(X(\ph))$ and $G_Q(\ph)=Q(X(\ph),e'(\ph))$, now on $\R/2\pi\Z$. Then $G_Q$ is of class $C^1$ and $f_Q'=2rG_Q$. For fixed $\ph$ we consider the affine functions
+\[
+w(y)=\ip y{e(\ph)}-t(\ph),\qquad v(y)=\ip{y-c(\ph)}{e'(\ph)} .
+\]
+Both vanish at $c(\ph)$. Let $A(\ph)$ be the open arc $\{y\in\partial K:w(y)>0\}$, run through counterclockwise, and let $A^*(\ph)=\{y\in\partial K:w(y)<0\}$.
+
+\begin{lemma}\label{lem:identities}
+For all $Q\in\cQ$ and all $\ph$
+\begin{equation}\label{eq:two}
+2\lambda\delta\,G_Q(\ph)=\int_{A(\ph)}w\,dQ,\qquad 2\lambda\delta\,G_Q'(\ph)=\int_{A(\ph)}v\,dQ,
+\end{equation}
+and $\int_{\partial K}L\,dQ=0$ for every affine function $L$. Here $dQ$ is the differential of $Q$ along $\partial K$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:Xg}, $2\lambda\delta G_Q(\ph)=2\delta Q(g(\ph),e'(\ph))=\int_{C(\ph)}2Q(y,e'(\ph))\,dy$, and $2Q(y,e'(\ph))$ is the derivative of $Q$ at $y$ in the direction $e'(\ph)$. We apply the divergence theorem to the field $Q\,e'(\ph)$ on $C(\ph)$. The chord does not contribute, since its normal is $-e(\ph)$. On $\partial K$, with the outer normal $\nu$ and the arc length $\varsigma$, we have $\ip\nu{e'(\ph)}\,d\varsigma=-d\ip y{e(\ph)}=-dw$. So the integral is $-\int_{A(\ph)}Q\,dw=\int_{A(\ph)}w\,dQ$, because $w=0$ at the end points of $A(\ph)$. For the second identity we differentiate $\int_{\partial K}\max(w,0)\,dQ$ with respect to $\ph$. For each $y\in\partial K$ that is not an end point of $A(\ph)$ the derivative of $\max(w(y),0)$ is $\ip y{e'(\ph)}-t'(\ph)=v(y)$ on $A(\ph)$ and $0$ on $A^*(\ph)$, and the difference quotients are bounded; so dominated convergence gives the assertion. The last claim is trivial if $L$ is constant. If $L(y)=\ip y{e(\ph)}$, then as before $\int_{\partial K}L\,dQ=\int_K2Q(y,e'(\ph))\,dy$, and this is $0$, since the centroid of $K$ is $0$.
+\end{proof}
+
+\subsection{Degenerate critical points}
+A zero $\ph$ of $G_Q$ is called \emph{degenerate} if $G_Q'(\ph)=0$, and \emph{simple} otherwise. We say that a continuous function on $\R/2\pi\Z$ has at most four sign changes if there are no six points in cyclic order at which it is alternately positive and negative. This property is preserved under uniform limits.
+
+\begin{lemma}\label{lem:nodeg}
+Suppose that $f_Q$ is not constant on any interval of positive length and that $G_Q$ has at most four sign changes on $\R/2\pi\Z$. Then all zeros of $G_Q$ are simple.
+\end{lemma}
+
+\begin{proof}
+Let $\ph$ be a degenerate zero, and write $A,A^*,c$ for $A(\ph),A^*(\ph),c(\ph)$. By Lemma~\ref{lem:identities} $\int_Aw\,dQ=\int_Av\,dQ=0$, and then also $\int_{A^*}w\,dQ=\int_{A^*}v\,dQ=0$. Every affine function $L$ is a linear combination of $w$, $v$ and $1$, and $L(c)$ is the coefficient of $1$. So
+\begin{equation}\label{eq:affine}
+\int_AL\,dQ=L(c)\int_AdQ,\qquad \int_{A^*}L\,dQ=L(c)\int_{A^*}dQ .
+\end{equation}
+The curve $\partial K$ is divided by at most four points, the \emph{nodes}, into arcs on which $Q$ is alternately strictly increasing and strictly decreasing. Their number is even and not $0$, since $f_Q$ is periodic and not constant.
+
+\emph{$A$ contains at least two nodes.} If $A$ contains no node, then $Q$ is strictly monotone on $A$ and $w>0$ on $A$, which contradicts $\int_Aw\,dQ=0$. If $A$ contains exactly one node $p$, let $L\ne0$ be an affine function that vanishes on the line through $c$ and $p$. This line meets $\partial K$ in $p$ and in a point of $A^*$, as $c$ is an interior point of $K$ with $w(c)=0$. So $L$ changes its sign on $A$ at $p$ and only there, and so does $dQ$. Hence $\int_AL\,dQ\ne0$, while $L(c)=0$. This contradicts \eqref{eq:affine}.
+
+In the same way $A^*$ contains at least two nodes. So $A$ and $A^*$ contain exactly two nodes each, and the end points of $A$ are not nodes. Let $p_1,p_2$ be the nodes in $A$ and $p_3,p_4$ those in $A^*$, in the counterclockwise order. Replacing $Q$ by $-Q$ if necessary, we may assume that $Q$ increases from $p_1$ to $p_2$. Then $Q$ decreases from $p_2$ to $p_3$, increases from $p_3$ to $p_4$ and decreases from $p_4$ to $p_1$. Let $L$ be an affine function that vanishes at $p_1$ and $p_2$ and is positive on the open arc of $\partial K$ from $p_1$ to $p_2$. By strict convexity it is negative on the rest of $\partial K$, in particular at both end points of $A$, and hence at their midpoint $c$. We have $\int_AL\,dQ>0$, because $L$ and $dQ$ have the same sign on each of the three parts of $A$. So $\int_AdQ<0$ by \eqref{eq:affine}. The same argument with $p_3$, $p_4$ and $A^*$ gives $\int_{A^*}dQ<0$. But $\int_AdQ+\int_{A^*}dQ=\int_{\partial K}dQ=0$. This is a contradiction.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:buoyplane}}
+Suppose that $K$ is not an ellipse. By Lemma~\ref{lem:notell}, $f_Q$ is not constant for $Q\ne0$, the set $\cZ$ is countable, and $\Sigma\setminus\cZ$ is path-connected.
+
+\emph{Step 1: if $Q\in\Sigma\setminus\cZ$, then all zeros of $G_Q$ are simple.} Let $Q_0\in\Sigma$ be a multiple of $y\mapsto\ip y{e(0)}^2$. Then $G_{Q_0}(\ph)$ is a multiple of $\ip{X(\ph)}{e(0)}\sin\ph$. As $0$ is an interior point of $K$, $\ip{X(\ph)}{e(0)}$ is positive at $\ph=0$ and negative at $\ph=\pi$, and its derivative is $-r\sin\ph$. So $G_{Q_0}$ has exactly four zeros on $\R/2\pi\Z$, all of them simple, and $Q_0\notin\cZ$. Let $Q_1\in\Sigma\setminus\cZ$ and let $Q_s$, $0\le s\le1$, be a path in $\Sigma\setminus\cZ$ from $Q_0$ to $Q_1$. Let $N$ be the set of all $s$ for which $G_{Q_s}$ has exactly four zeros, all of them simple. The map $Q\mapsto G_Q$ is linear and continuous with values in $C^1(\R/2\pi\Z)$. So $N$ is open. If $s_j\in N$ and $s_j\to s$, then $G_{Q_s}$ has at most four sign changes. By Lemma~\ref{lem:nodeg} its zeros are simple, so their number is finite and it is the same for $G_{Q_{s_j}}$ if $j$ is large. So $s\in N$. Hence $N=[0,1]$.
+
+\emph{Step 2: for every $\ph$ there is a form with a degenerate zero at $\ph$.} Let $a=Q(e(\ph))$, $b=Q(e(\ph),e'(\ph))$ and $d=Q(e'(\ph))$; these numbers determine $Q$. As $X=he+h'e'$, $X'=re'$ and $e''=-e$,
+\[
+G_Q=h\,b+h'd,\qquad G_Q'=r\,Q(e')-Q(X,e)=r\,d-h\,a-h'b .
+\]
+As $h>0$, the system $G_Q(\ph)=G_Q'(\ph)=0$ has exactly one solution $Q=Q^\ph$ with $d=1$, and all solutions are multiples of it. $Q^\ph$ depends continuously on $\ph$. By Step~1 $Q^\ph/\|Q^\ph\|\in\cZ$ for every $\ph$. As $\cZ$ is countable and $\R/2\pi\Z$ is connected, $Q^\ph/\|Q^\ph\|$ does not depend on $\ph$. So there is $Q\ne0$ with $G_Q=0$ everywhere, i.e.\ $f_Q$ is constant. This is a contradiction, and $K$ is an ellipse.\qed
+
+\section{Bodies with rotational symmetry: proof of Theorem~\ref{thm:rev}}\label{s:rev}
+
+\subsection{Notation}\label{ss:revnot}
+In this section and in the next one $p,q\ge1$, $n=p+q\ge3$, and $K\subset\R^n=\R^p\times\R^q$ is a convex body that is invariant under $\OO(p)\times\OO(q)$. In particular $K=-K$. We fix unit vectors $\xi\in\R^p\times\{0\}$ and $\eta\in\{0\}\times\R^q$ and put
+\[
+e(\ph)=\cos\ph\,\xi+\sin\ph\,\eta,\qquad e'(\ph)=-\sin\ph\,\xi+\cos\ph\,\eta ,
+\]
+\[
+h(\ph)=h_K(e(\ph)),\qquad\rho(\ph)=\max\{r\ge0:r\,e(\ph)\in K\}.
+\]
+By the invariance of $K$ these functions do not depend on the choice of $\xi$ and $\eta$; they are even and symmetric about $\frac\pi2$. For $\alpha\in\R$ let $\fold\alpha\in[0,\frac\pi2]$ be the distance from $\alpha$ to $\pi\Z$; so $\rho(\alpha)=\rho(\fold\alpha)$ and $h(\alpha)=h(\fold\alpha)$. For $x=(x_p,x_q)\in\R^p\times\R^q$, $x\ne0$, let $\ang(x)\in[0,\frac\pi2]$ be the angle between $x$ and $\R^p$, i.e.\ $\cos\ang(x)=|x_p|/|x|$. By invariance,
+\begin{equation}\label{eq:inK}
+x\in K\iff|x|\le\rho(\ang(x)),
+\end{equation}
+and $|x|=\rho(\ang(x))$ if $x\in\partial K$. The set $M=K\cap\spann(\xi,\eta)$ is a planar convex body that is symmetric with respect to both axes $\R\xi$ and $\R\eta$. Its radial function is $\rho$. The reflections of $\R^p$ in $\R\xi$ and of $\R^q$ in $\R\eta$ leave $K$ invariant, so the orthogonal projection of $K$ onto $\spann(\xi,\eta)$ is $M$, and $h$ is the support function of $M$.
+
+If $K$ is strictly convex, then $h$ is of class $C^1$, and the point of $K$ with the outer normal $e(\ph)$ belongs to $\spann(\xi,\eta)$ and is
+\begin{equation}\label{eq:Xrev}
+X(\ph)=h(\ph)e(\ph)+h'(\ph)e'(\ph)=x_1(\ph)\xi+x_2(\ph)\eta,\qquad
+\begin{aligned}x_1&=h\cos\ph-h'\sin\ph,\\ x_2&=h\sin\ph+h'\cos\ph.\end{aligned}
+\end{equation}
+By symmetry $h'(0)=h'(\frac\pi2)=0$, $X(0)=h(0)\xi$ and $X(\frac\pi2)=h(\frac\pi2)\eta$. From $\ip{X(\ph')-X(\ph)}{e(\ph')}\ge0\ge\ip{X(\ph')-X(\ph)}{e(\ph)}$ for $0\le\ph<\ph'\le\frac\pi2$ one gets
+\begin{equation}\label{eq:xmon}
+x_1\text{ is nonincreasing and }x_2\text{ is nondecreasing on }[0,\tfrac\pi2].
+\end{equation}
+
+For $\mu>0$ let $T_\mu(y,z)=(\mu y,z)$. The body $T_\mu K$ is also invariant under $\OO(p)\times\OO(q)$, and its function $h$ is $h_\mu(\ph)=h_K(\mu\cos\ph\,\xi+\sin\ph\,\eta)$. As $\nabla h_K$ is the support point,
+\begin{equation}\label{eq:hmu}
+h_\mu'(\ph)=x_2(\psi)\cos\ph-\mu\,x_1(\psi)\sin\ph,\qquad \tan\psi=\frac{\tan\ph}\mu\qquad(0<\ph,\psi<\tfrac\pi2).
+\end{equation}
+
+For $0<\ph<\frac\pi2$ let $\mathcal R_\ph x=x-2\ip x{e'(\ph)}e'(\ph)$ be the reflection in the hyperplane $e'(\ph)^\perp$. It maps each hyperplane $\{\ip x{e(\ph)}=s\}$ onto itself.
+
+\subsection{Monotone profiles}\label{ss:mono}
+
+\begin{lemma}\label{lem:halves}
+Let $\rho$ be nonincreasing on $[0,\frac\pi2]$, let $0<\ph<\frac\pi2$ and $s>0$, and let $S=\{x\in K:\ip x{e(\ph)}=s\}$. If $x\in S$ and $\ip x{e'(\ph)}>0$, then $\mathcal R_\ph x\in S$. Hence $\int_S\ip x{e'(\ph)}\,dx\le0$. If $S$ meets the interior of $K$ and the integral is $0$, then $\mathcal R_\ph S=S$.
+\end{lemma}
+
+\begin{proof}
+We write $x=s\,e(\ph)+\sigma e'(\ph)+w$ with $\sigma>0$ and $w=(w_p,w_q)$ orthogonal to $\xi$ and $\eta$. Then $\mathcal R_\ph x=s\,e(\ph)-\sigma e'(\ph)+w$ has the same norm as $x$. The squared norms of the $\R^p$-components of $x$ and of $\mathcal R_\ph x$ are
+\[
+(s\cos\ph-\sigma\sin\ph)^2+|w_p|^2\qquad\text{and}\qquad(s\cos\ph+\sigma\sin\ph)^2+|w_p|^2 .
+\]
+The second number is larger, the difference being $4s\sigma\sin\ph\cos\ph$. So $\ang(\mathcal R_\ph x)<\ang(x)$, and $\rho(\ang(\mathcal R_\ph x))\ge\rho(\ang(x))\ge|x|=|\mathcal R_\ph x|$. By \eqref{eq:inK} $\mathcal R_\ph x\in K$. This proves the first assertion.
+
+So $\mathcal R_\ph$ maps $S\cap\{\sigma>0\}$ into $S\cap\{\sigma<0\}$, and the integral of $\sigma=\ip x{e'(\ph)}$ over $S$ is equal to $-\int|\sigma|$ over the rest $(S\cap\{\sigma<0\})\setminus\mathcal R_\ph S$. If it is $0$, then the rest is a null set in the hyperplane of $S$. If $S$ meets $\inter K$, then $S$ is a convex body in this hyperplane, and $\mathcal R_\ph S$ is closed; so a point of the rest would have a neighbourhood that meets $S\cap\{\sigma<0\}$ in a set of positive measure outside $\mathcal R_\ph S$. Hence the rest is empty, and $\mathcal R_\ph S=S$.
+\end{proof}
+
+\begin{lemma}\label{lem:profile}
+Let $K$ be strictly convex.
+\begin{enumerate}
+\item[(a)] For almost every $\beta\in(0,\frac\pi2)$ we have
+\begin{equation}\label{eq:rhoprime}
+\frac{\rho'(\beta)}{\rho(\beta)}=\frac{h'(\ph)}{h(\ph)},
+\end{equation}
+where $\ph\in[0,\frac\pi2]$ is such that $e(\ph)$ is the normal of $M$ at $\rho(\beta)e(\beta)$. If $h'\le0$ on $[0,\frac\pi2]$, then $\rho$ is nonincreasing on $[0,\frac\pi2]$.
+\item[(b)] If $\rho=r$ on an interval $J\subset[0,\frac\pi2]$ of positive length, then $h=r$ and $h'=0$ on $J$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The function $\rho$ is Lipschitz. At almost every $\beta\in(0,\frac\pi2)$ it is differentiable, and $M$ has a unique outer unit normal $e(\ph)$ at $\rho(\beta)e(\beta)$; by the symmetry of $M$, $\ph\in[0,\frac\pi2]$. The tangent vector $\rho'(\beta)e(\beta)+\rho(\beta)e'(\beta)$ is orthogonal to $e(\ph)$, so $\rho'(\beta)/\rho(\beta)=\tan(\beta-\ph)$. By \eqref{eq:Xrev} the direction of $X(\ph)=\rho(\beta)e(\beta)$ is $\beta=\ph+\arctan(h'(\ph)/h(\ph))$. This gives \eqref{eq:rhoprime} and the last assertion.
+
+(b) Over the interior of $J$ the boundary of $M$ is an arc of the circle of radius $r$ about $0$. So $e(\beta)$ is the normal at $r\,e(\beta)$ and $h(\beta)=r$. The rest follows from the continuity of $h$ and $h'$.
+\end{proof}
+
+\subsection{Bounds at the ends, and the normalization}\label{ss:ends}
+In the rest of this section $K_\delta=\lambda K$ with $0<\delta<\frac12|K|$ and $\lambda>0$. By Lemma~\ref{lem:eq}, $0<\lambda<1$, $K$ is strictly convex, and $\lambda X(\ph)$ is the centroid of
+\[
+S_\ph=\{x\in K:\ip x{e(\ph)}=\lambda h(\ph)\}.
+\]
+Hence
+\begin{equation}\label{eq:rev}
+\lambda\,x_2(\ph)\,|S_\ph|=\int_{S_\ph}\ip x\eta\,dx,\qquad \lambda\,h'(\ph)\,|S_\ph|=\int_{S_\ph}\ip x{e'(\ph)}\,dx .
+\end{equation}
+
+\begin{lemma}\label{lem:ends}
+There is a constant $C$ with
+\[
+C^{-1}\sin\ph\le x_2(\ph)\le C\sin\ph,\qquad C^{-1}\cos\ph\le x_1(\ph)\le C\cos\ph\qquad(0<\ph<\tfrac\pi2).
+\]
+\end{lemma}
+
+\begin{proof}
+If we exchange $\R^p$ and $\R^q$, then $\ph$ is replaced by $\frac\pi2-\ph$ and $x_1$ by $x_2$. So it suffices to prove the bounds for $x_2$, and by \eqref{eq:xmon} only small $\ph$ matter. In this proof $c$ and $C$ are positive constants independent of $\ph$; their values may change.
+
+Let $\zeta=h(0)=\rho(0)$. For $|\tau|<\zeta$ let $A_\tau=\{w\in\xi^\perp:w+\tau\xi\in K\}$. As $K$ is convex and invariant under the reflections in $\xi^\perp$ and $\eta^\perp$, we have $A_{-\tau}=A_\tau$, $A_\tau$ decreases as $|\tau|$ increases, and $A_\tau$ is invariant under $w\mapsto w^*:=w-2\ip w\eta\eta$. Let $B_\xi$ be the closed unit ball of $\xi^\perp$. We need two facts.
+
+(i) \emph{If $0<\tau_0<\tau_1<\zeta$, then $A_\tau\supset A_{\tau'}+c(\tau'-\tau)B_\xi$ for $\tau_0\le\tau<\tau'\le\tau_1$.} If a point $w\in A_{\tau'}$ were in the relative boundary of $A_0=K\cap\xi^\perp$, then $w$ would be a boundary point of $K$ and the midpoint of the segment between the points $w\pm\tau'\xi$ of $K$. This contradicts the strict convexity of $K$. So $A_{\tau_0}$ is contained in the relative interior of $A_0$, and there is $d>0$ with $A_{\tau'}+dB_\xi\subset A_{\tau_0}+dB_\xi\subset A_0$ for all $\tau'\ge\tau_0$. By convexity $A_\tau\supset(1-s)A_{\tau'}+sA_0\supset A_{\tau'}+sdB_\xi$ with $s=(\tau'-\tau)/\tau'$.
+
+(ii) \emph{If $\tau_1<\zeta$, then $A_\tau\subset A_{\tau'}+C(\tau'-\tau)B_\xi$ for $0\le\tau<\tau'\le\tau_1$.} Let $w\in A_\tau$. The point with the $\xi$-coordinate $\tau'$ on the segment from $w+\tau\xi$ to $\zeta\xi$ is $(1-s)w+\tau'\xi$ with $s=(\tau'-\tau)/(\zeta-\tau)$. So $(1-s)w\in A_{\tau'}$, and $|w-(1-s)w|=s|w|\le C(\tau'-\tau)$.
+
+Let $\ph>0$ be small. For $w\in A_0$ let $\tau(w)=(\lambda h(\ph)-\ip w\eta\sin\ph)/\cos\ph$. The projection $x\mapsto x-\ip x\xi\xi$ maps $S_\ph$ bijectively onto
+\[
+\widehat S_\ph=\{w\in A_0:\ w\in A_{\tau(w)}\}.
+\]
+It multiplies the $(n-1)$-dimensional volume by a constant factor and does not change $\ip x\eta$. As $\ph\to0$, $\tau(w)\to\lambda\zeta$ uniformly on $A_0$. So for small $\ph$ all numbers $\tau(w)$ belong to a fixed compact subinterval of $(0,\zeta)$. If $\ip w\eta>0$, then
+\[
+\tau(w^*)=\tau(w)+2\ip w\eta\tan\ph>\tau(w),\qquad\text{so}\quad A_{\tau(w^*)}\subset A_{\tau(w)} .
+\]
+As $w^*\in\widehat S_\ph$ is equivalent to $w\in A_{\tau(w^*)}$, the contributions of $w$ and $w^*$ to the integral of $\ip w\eta$ over $\widehat S_\ph$ cancel if $w^*\in\widehat S_\ph$, and \eqref{eq:rev} gives
+\begin{equation}\label{eq:Eint}
+\lambda\,x_2(\ph)\,|\widehat S_\ph|=\int_{F_\ph}\ip w\eta\,dw,\qquad F_\ph=\{w:\ \ip w\eta>0,\ w\in A_{\tau(w)},\ w\notin A_{\tau(w^*)}\}.
+\end{equation}
+Moreover $|\widehat S_\ph|\to|A_{\lambda\zeta}|>0$ as $\ph\to0$.
+
+\emph{Upper bound.} Let $\tau_-$ and $\tau_+$ be the minimum and the maximum of $\tau(w)$ over $A_0$. Then $\tau_+-\tau_-\le C\ph$ and $F_\ph\subset A_{\tau_-}\setminus A_{\tau_+}$. By (ii) $A_{\tau_-}\subset A_{\tau_+}+C\ph B_\xi$. So $|F_\ph|\le C\ph$, and $x_2(\ph)\le C\ph$.
+
+\emph{Lower bound.} Let $\lambda\zeta<\tau_1<\zeta$, and choose $k>0$ such that $\{\ip w\eta>k\}$ meets the relative interior of $A_{\tau_1}$. Let $\tau_a=(\lambda h(\ph)-k\sin\ph)/\cos\ph$ and $\tau_b=(\lambda h(\ph)+k\sin\ph)/\cos\ph$. If $\ip w\eta>k$, then $\tau(w)\le\tau_a$ and $\tau(w^*)\ge\tau_b$. So $F_\ph$ contains the set $\{\ip w\eta>k\}\cap(A_{\tau_a}\setminus A_{\tau_b})$. By (i) $A_{\tau_a}\supset A_{\tau_b}+c\ph B_\xi$, and for small $\ph$ we have $\tau_b\le\tau_1$, so $A_{\tau_b}\supset A_{\tau_1}$. For all $u\in\xi^\perp\cap\eta^\perp$ in a set of positive $(n-2)$-dimensional measure the line $u+\R\eta$ contains a point $w\in A_{\tau_1}$ with $\ip w\eta>k$. When we move from this point in the direction $\eta$, we leave $A_{\tau_b}$ at some later point, and the next segment of length $c\ph$ belongs to $A_{\tau_a}\setminus A_{\tau_b}$. Hence $|F_\ph\cap\{\ip w\eta>k\}|\ge c\ph$, and $x_2(\ph)\ge c\ph$ by \eqref{eq:Eint}.
+\end{proof}
+
+\emph{Normalization.} By Lemma~\ref{lem:ends} the function $g=x_2/(x_1\tan\ph)$ is continuous, positive and bounded on $(0,\frac\pi2)$. As $\cos\ph=\sin\ph/(\mu\tan\psi)$ in \eqref{eq:hmu}, we can write \eqref{eq:hmu} in the form
+\begin{equation}\label{eq:hmu2}
+h_\mu'(\ph)=\mu^{-1}\sin\ph\;x_1(\psi)\,\bigl(g(\psi)-\mu^2\bigr),\qquad\tan\psi=\frac{\tan\ph}\mu .
+\end{equation}
+Let $\mu^2=\sup g$. We replace $K$ by $T_\mu K$. By \eqref{eq:TK} the new body satisfies the hypotheses of Theorem~\ref{thm:rev} with the same $\lambda$, so everything that we have proved holds for it. By \eqref{eq:hmu2} it has the following two properties.
+\begin{enumerate}
+\item[(N1)] $h'\le0$ on $[0,\frac\pi2]$; so $\rho$ is nonincreasing on $[0,\frac\pi2]$ by Lemma~\ref{lem:profile}(a).
+\item[(N2)] There are $\ph_j\in(0,\frac\pi2)$ with $h'(\ph_j)/(\sin\ph_j\cos\ph_j)\to0$.
+\end{enumerate}
+For (N2) we choose $\psi_j$ with $g(\psi_j)\to\mu^2$ and $\ph_j$ with $\tan\ph_j=\mu\tan\psi_j$. The numbers $x_1(\psi_j)/\cos\ph_j$ are bounded, because $x_1(\psi)\le C\cos\psi$ and $\cos\psi_j/\cos\ph_j\le\max(1,\mu)$. We shall show that the new body $K$ is a ball. Then the original body is an ellipsoid.
+
+\subsection{A critical point inside the interval}\label{ss:inside}
+
+\begin{lemma}\label{lem:inside}
+There is $\ph\in(0,\frac\pi2)$ with $h'(\ph)=0$.
+\end{lemma}
+
+\begin{proof}
+We pass to a subsequence such that $\ph_j\to\ph_*\in[0,\frac\pi2]$. If $0<\ph_*<\frac\pi2$, then $h'(\ph_*)=0$ by (N2). So let $\ph_*\in\{0,\frac\pi2\}$. Then $\eps_j:=\sin\ph_j\cos\ph_j\to0$. Let $s_j=\lambda h(\ph_j)$.
+
+\emph{Polar coordinates in the section.} The points $s_je(\ph_j)$ converge to $\lambda h(\ph_*)e(\ph_*)=\lambda X(\ph_*)$, which is an interior point of $K$. We write the unit vectors orthogonal to $e(\ph)$ in the form $\omega=\omega_1e'(\ph)+\omega_2$ with $\omega_2$ orthogonal to $\xi$ and $\eta$. The coordinates $(\omega_1,\omega_2)$ range over a unit sphere $\Omega$ of dimension $n-2$ that does not depend on $\ph$. For large $j$
+\[
+S_{\ph_j}=\{s_je(\ph_j)+\varrho\,\omega:\ \omega\in\Omega,\ 0\le\varrho\le\varrho_j(\omega)\},
+\]
+and $\varrho_j$ converges uniformly on $\Omega$ to a positive continuous function. For $\omega\in\Omega$ with $\omega_1>0$ let $\varrho^+=\varrho_j(\omega_1,\omega_2)$ and $\varrho^-=\varrho_j(-\omega_1,\omega_2)$. By (N1) and Lemma~\ref{lem:halves}, $\varrho^+\le\varrho^-$. By \eqref{eq:rev},
+\begin{equation}\label{eq:polar}
+\lambda\,|h'(\ph_j)|\,|S_{\ph_j}|=\frac1n\int_{\{\omega\in\Omega:\,\omega_1>0\}}\omega_1\bigl((\varrho^-)^n-(\varrho^+)^n\bigr)\,d\omega .
+\end{equation}
+By (N2) this is $o(\eps_j)$. The integrand is not negative. So after passing to a subsequence we have $\varrho^--\varrho^+=o(\eps_j)$ for almost every $\omega\in\Omega$ with $\omega_1>0$. We fix such an $\omega$. Let
+\[
+x^+=s_je(\ph_j)+\varrho^+(\omega_1e'(\ph_j)+\omega_2),\qquad x^-=s_je(\ph_j)+\varrho^-(-\omega_1e'(\ph_j)+\omega_2).
+\]
+These are boundary points of $K$ with $|x^\pm|^2=s_j^2+(\varrho^\pm)^2$; so $0\le|x^-|-|x^+|=o(\eps_j)$. Let $\beta^\pm=\ang(x^\pm)$.
+
+\emph{The angles.} Let $a=s_j\cos\ph_j$ and $b^\pm=\varrho^\pm\omega_1\sin\ph_j$. The squared norms of the $\R^p$-components of $x^+$ and $x^-$ are $(a-b^+)^2+(\varrho^+)^2|\omega_{2,p}|^2$ and $(a+b^-)^2+(\varrho^-)^2|\omega_{2,p}|^2$, where $\omega_{2,p}$ is the $\R^p$-component of $\omega_2$. So
+\[
+|x^-_p|^2-|x^+_p|^2=(b^-+b^+)(2a+b^--b^+)+o(\eps_j)\ge2ab^-+o(\eps_j)=2s_j\varrho^-\omega_1\eps_j+o(\eps_j)\ge c\,\eps_j
+\]
+for large $j$, with $c>0$ independent of $j$. As $|x^-|^2-|x^+|^2=o(\eps_j)$, it follows that $\cos^2\beta^--\cos^2\beta^+\ge c'\eps_j$ with some $c'>0$, and so $\beta^+-\beta^-\ge c'\eps_j$ for large $j$.
+
+The angles $\beta^+$ and $\beta^-$ converge to the same limit $\beta_*$: the limits of $x^+$ and $x^-$ are mirror images of each other in the hyperplane $e'(\ph_*)^\perp$, and $e'(0)=\eta$, $e'(\frac\pi2)=-\xi$, so this reflection belongs to $\OO(p)\times\OO(q)$. We have $0<\beta_*<\frac\pi2$, because the limit of $x^+$ has the scalar products $\lambda h(\ph_*)>0$ with $e(\ph_*)$ and $\omega_1\lim\varrho^+>0$ with $e'(\ph_*)$, and one of the vectors $e(\ph_*)$, $\pm e'(\ph_*)$ is $\xi$ and another one is $\eta$.
+
+\emph{Conclusion.} We have found $\beta^-<\beta^+$ with $\beta^\pm\to\beta_*$ and
+\begin{equation}\label{eq:slope}
+\rho(\beta^-)-\rho(\beta^+)=|x^-|-|x^+|=o(\beta^+-\beta^-).
+\end{equation}
+We claim that $h'(\beta_*)=0$. Suppose that $h'(\beta_*)\ne0$. Let $N$ be the set of all $\ph\in[0,\frac\pi2]$ such that $e(\ph)$ is a normal of $M$ at $\rho(\beta_*)e(\beta_*)$. It is compact. If $\ph\in N$, then $\rho(\beta_*)e(\beta_*)=X(\ph)$, so $\beta_*=\ph+\arctan(h'(\ph)/h(\ph))$. If $h'(\ph)=0$ for some $\ph\in N$, this gives $\ph=\beta_*$ and $h'(\beta_*)=0$, a contradiction. So $h'<0$ on $N$ by (N1), and $h'/h\le-2c$ in a neighbourhood of $N$ with some $c>0$. If $\beta$ is close to $\beta_*$, then all normal angles of $M$ at $\rho(\beta)e(\beta)$ are in this neighbourhood of $N$. By \eqref{eq:rhoprime} $\rho'\le-2c\rho$ almost everywhere near $\beta_*$. This contradicts \eqref{eq:slope}. So $h'(\beta_*)=0$.
+\end{proof}
+
+\subsection{Propagation}\label{ss:prop}
+Let $\mathcal C=\{\ph\in(0,\frac\pi2):h'(\ph)=0\}$. It is closed in $(0,\frac\pi2)$, and not empty by Lemma~\ref{lem:inside}.
+
+\begin{lemma}\label{lem:J}
+For $\ph\in\mathcal C$ there are $r_\ph>0$ and $\gamma_\ph\in(0,\frac\pi2)$, which depend continuously on $\ph\in\mathcal C$, such that $\lambda h(\ph)=r_\ph\cos\gamma_\ph$ and
+\[
+\rho=r_\ph\quad\text{on}\quad J(\ph):=\bigl[\,|\ph-\gamma_\ph|,\ \fold{\ph+\gamma_\ph}\,\bigr],
+\]
+which is an interval of positive length in $[0,\frac\pi2]$. Moreover $J(\ph)\cap(0,\frac\pi2)\subset\mathcal C$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:rev}, (N1) and Lemma~\ref{lem:halves}, $S_\ph$ is invariant under $\mathcal R_\ph$. So the chord $S_\ph\cap\spann(\xi,\eta)$ of $M$ is symmetric about the point $\lambda h(\ph)e(\ph)$. Its ends are $\lambda h(\ph)e(\ph)\pm l\,e'(\ph)$ with some $l>0$. They have the norm $r_\ph=(\lambda^2h(\ph)^2+l^2)^{1/2}$ and the directions $\ph\pm\gamma_\ph$, where $\gamma_\ph=\arctan(l/(\lambda h(\ph)))$. So $\rho=r_\ph$ at $|\ph-\gamma_\ph|=\fold{\ph-\gamma_\ph}$ and at $\fold{\ph+\gamma_\ph}$. As $0<\ph,\gamma_\ph<\frac\pi2$, the number $|\ph-\gamma_\ph|$ is smaller than $\ph+\gamma_\ph$ and smaller than $\pi-\ph-\gamma_\ph$. So $J(\ph)$ has positive length, and $\rho=r_\ph$ on $J(\ph)$ by monotonicity. The chord depends continuously on $\ph$. The last assertion is Lemma~\ref{lem:profile}(b).
+\end{proof}
+
+\begin{lemma}\label{lem:self}
+There is $\ph\in\mathcal C$ with $\ph\in J(\ph)$.
+\end{lemma}
+
+\begin{proof}
+Suppose that there is none, and let $\ph\in\mathcal C$. If $|\ph-\gamma_\ph|>\ph$, then $\gamma_\ph>2\ph$, so $\ph<\frac\pi4$. If $\fold{\ph+\gamma_\ph}<\ph$, then $\pi-\ph-\gamma_\ph<\ph$, so $\ph>\frac12(\pi-\gamma_\ph)>\frac\pi4$. So $\frac\pi4\notin\mathcal C$, and $\mathcal C$ is the union of $U=\mathcal C\cap(0,\frac\pi4)$, where $J(\ph)$ lies to the right of $\ph$, and $V=\mathcal C\cap(\frac\pi4,\frac\pi2)$, where $J(\ph)$ lies to the left of $\ph$.
+
+Let $U\ne\emptyset$. As $\mathcal C$ is closed in $(0,\frac\pi2)$ and does not contain $\frac\pi4$, $U$ has a largest element $u$. The set $J(u)\cap(0,\frac\pi2)\subset\mathcal C$ lies to the right of $u$, so it is contained in $V$. Hence $V\ne\emptyset$, $V$ has a smallest element $v$, and $\gamma_u-u=\min J(u)\ge v$.
+
+Let $V\ne\emptyset$, with the smallest element $v$. In the same way $J(v)\cap(0,\frac\pi2)$ is contained in $U$, so $U\ne\emptyset$, and with the largest element $u$ of $U$ we have $\pi-v-\gamma_v=\max J(v)\le u$.
+
+As $\mathcal C\ne\emptyset$, both statements hold. So $\pi-\gamma_v\le u+v\le\gamma_u$. This is impossible, because $\gamma_u,\gamma_v<\frac\pi2$.
+\end{proof}
+
+\begin{proof}[End of the proof of Theorem~\ref{thm:rev}]
+Let $\ph_1$ be as in Lemma~\ref{lem:self} and let $r=r_{\ph_1}$. By Lemma~\ref{lem:profile}(b) $h=r$ on $J(\ph_1)$, so $h(\ph_1)=r$ and $\cos\gamma_{\ph_1}=\lambda$. Let $\gamma_0=\arccos\lambda\in(0,\frac\pi2)$. Let $[a,b]=\{\beta\in[0,\frac\pi2]:\rho(\beta)=r\}$. This is an interval, because $\rho$ is monotone, and it contains $J(\ph_1)$; so $a<b$. By Lemma~\ref{lem:profile}(b) $h=r$ and $h'=0$ on $[a,b]$. So $I:=[a,b]\cap(0,\frac\pi2)$ is contained in $\mathcal C$, and $\ph_1\in I$.
+
+\emph{We have $r_\ph=r$ and $\gamma_\ph=\gamma_0$ for all $\ph\in I$.} The set of all $\ph\in I$ with $r_\ph=r$ contains $\ph_1$ and is closed in $I$. It is also open in $I$: if $r_\ph=r$, then $J(\ph)$ is an interval of positive length contained in $[a,b]$; for $\ph'\in I$ near $\ph$ the interval $J(\ph')$ meets the interior of $J(\ph)$, so $r_{\ph'}=r$. As $I$ is connected, $r_\ph=r$ on $I$. Hence $\cos\gamma_\ph=\lambda h(\ph)/r_\ph=\lambda$.
+
+So $J(\ph)\subset[a,b]$ for all $\ph\in I$, which means that
+\begin{equation}\label{eq:ab}
+|\ph-\gamma_0|\ge a\quad\text{and}\quad\fold{\ph+\gamma_0}\le b\qquad\text{for all }\ph\in I .
+\end{equation}
+
+\emph{$a=0$.} Suppose that $a>0$. \eqref{eq:ab} for $\ph=a$ gives $|a-\gamma_0|\ge a$, so $a<\gamma_0$. If $\gamma_0\le b$, then $\gamma_0\in I$, and \eqref{eq:ab} for $\ph=\gamma_0$ gives $0\ge a$, a contradiction. So $b<\gamma_0<\frac\pi2$ and $b\in I$. \eqref{eq:ab} for $\ph=b$ gives $\gamma_0-b\ge a$, i.e.\ $a+b\le\gamma_0$, and $\fold{b+\gamma_0}\le b$, which implies $b+\gamma_0>\frac\pi2$. If $a+\gamma_0\le\frac\pi2$, then $\ph+\gamma_0=\frac\pi2$ for some $\ph\in[a,b]$, and \eqref{eq:ab} gives $\frac\pi2\le b$, a contradiction. So $a+\gamma_0>\frac\pi2$, and \eqref{eq:ab} for $\ph=a$ gives $\pi-a-\gamma_0\le b$, i.e.\ $a+b\ge\pi-\gamma_0$. Together with $a+b\le\gamma_0$ we get $\gamma_0\ge\frac\pi2$, a contradiction.
+
+\emph{$b=\frac\pi2$.} Suppose that $b<\frac\pi2$; we know that $a=0$. As before, $\fold{b+\gamma_0}\le b$ implies $b+\gamma_0>\frac\pi2$. So $\ph=\frac\pi2-\gamma_0$ belongs to $(0,b)\subset I$, and \eqref{eq:ab} gives $\frac\pi2\le b$, a contradiction.
+
+So $\rho=r$ on $[0,\frac\pi2]$. By \eqref{eq:inK} the normalized body is a ball, and the original body is an ellipsoid.
+\end{proof}
+
+\section{Bodies with rotational symmetry: proof of Theorem~\ref{thm:buoy}}\label{s:buoy}
+
+\subsection{The equation}
+Let $K$ be invariant under $\OO(p)\times\OO(q)$ and let $B_\delta(K)=\lambda K$ with $\lambda>0$. We use Section~\ref{ss:buoygen} and the notation of Sections~\ref{ss:revnot} and~\ref{ss:mono}, which do not depend on the equation $K_\delta=\lambda K$. As $K=-K$, we have $B_\delta(K)=-B_\delta(K)$, and \eqref{eq:compl} becomes $\delta\,B_\delta(K)=(|K|-\delta)\,B_{|K|-\delta}(K)$. So we may assume that $0<\delta\le\frac12|K|$. With $t(\ph)=t_\delta(e(\ph))$ this means $0\le t(\ph)<h(\ph)$. The function $t$ is continuous. As $B_\delta(K)$ is strictly convex, so is $K$. Hence $h$ is of class $C^1$, \eqref{eq:Xrev}--\eqref{eq:hmu} hold, and $\lambda X(\ph)$ is the centroid of $W_{e(\ph)}$. So
+\begin{equation}\label{eq:buoy1}
+\lambda\delta\,x_2(\ph)=\int_{W_{e(\ph)}}\ip x\eta\,dx,\qquad
+\lambda\delta\,h'(\ph)=\int_{t(\ph)}^{h(\ph)}\biggl(\int_{\{x\in K:\,\ip x{e(\ph)}=s\}}\ip x{e'(\ph)}\,dx\biggr)ds .
+\end{equation}
+
+\subsection{Bounds at the ends, and the normalization}
+\emph{Lemma~\ref{lem:ends} holds in the present situation.} As before, it suffices to consider $x_2(\ph)$ for small $\ph$. We use the notation $\xi^\perp$, $A_0$, $w^*$ and $\zeta=h(0)$ of the proof of Lemma~\ref{lem:ends}. For $w\in A_0$ let $\{\tau:w+\tau\xi\in K\}=[-f(w),f(w)]$. The function $f$ is concave on $A_0$ and $f(w^*)=f(w)$. Let $\tau(w)=(t(\ph)-\ip w\eta\sin\ph)/\cos\ph$. The part of the segment $w+[-f(w),f(w)]\xi$ in $W_{e(\ph)}$ has the length
+\[
+\Lambda(w)=\bigl(f(w)-\max(\tau(w),-f(w))\bigr)_+ .
+\]
+For fixed $f(w)$ this is a nonincreasing function of $\tau(w)$ with the Lipschitz constant $1$. If $\ip w\eta>0$, then $\tau(w^*)=\tau(w)+2\ip w\eta\tan\ph$. So
+\[
+\lambda\delta\,x_2(\ph)=\int_{\{\ip w\eta>0\}}\ip w\eta\,(\Lambda(w)-\Lambda(w^*))\,dw,\qquad 0\le\Lambda(w)-\Lambda(w^*)\le2\ip w\eta\tan\ph .
+\]
+This gives $x_2(\ph)\le C\ph$. For the lower bound we note that $0\le t(0)<\zeta=f(0)$ and that $f$ is continuous in the relative interior of $A_0$. So there is a compact set $Y$ of positive measure in the relative interior of $A_0$ with $\ip w\eta>0$ and $f(w)>t(0)$, hence also $f(w)>0$, for all $w\in Y$. For small $\ph$ we have $-f(w)<\tau(w)<\tau(w^*)<f(w)$ on $Y$, so $\Lambda(w)-\Lambda(w^*)=2\ip w\eta\tan\ph$ on $Y$. This gives $x_2(\ph)\ge c\ph$.
+
+So we can normalize $K$ by a map $T_\mu$ as in Section~\ref{ss:ends}, and then we have (N1) and (N2).
+
+\subsection{A critical point inside the interval}
+\emph{Lemma~\ref{lem:inside} holds in the present situation.} We follow its proof. Let $\ph_j\to\ph_*\in\{0,\frac\pi2\}$ and $\eps_j=\sin\ph_j\cos\ph_j$. We choose $0<s_1<s_2$ with $t(\ph_*)<s_1$ and $s_2<h(\ph_*)$. For $s\in[s_1,s_2]$ the point $s\,e(\ph_*)$ is an interior point of $K$, as $h(\ph_*)e(\ph_*)=X(\ph_*)\in K$. For large $j$ we have $[s_1,s_2]\subset(t(\ph_j),h(\ph_j))$. We introduce polar coordinates with the centre $s\,e(\ph_j)$ in the section $\{x\in K:\ip x{e(\ph_j)}=s\}$ and define $\varrho^\pm$, which now depend also on $s$, as before. By (N1) and Lemma~\ref{lem:halves} the inner integral in \eqref{eq:buoy1} is $\le0$ for all $s\in(t(\ph_j),h(\ph_j))$. So (N2) and the formula for the inner integral that corresponds to \eqref{eq:polar} give
+\[
+\int_{s_1}^{s_2}\int_{\{\omega\in\Omega:\,\omega_1>0\}}\omega_1\bigl((\varrho^-)^n-(\varrho^+)^n\bigr)\,d\omega\,ds=o(\eps_j).
+\]
+After passing to a subsequence we have $\varrho^--\varrho^+=o(\eps_j)$ for almost every pair $(s,\omega)$. We fix one such pair. From here on the proof of Lemma~\ref{lem:inside} applies word for word, with $s_j$ replaced by the constant $s>0$ and with $s\,e(\ph_*)$ in place of $\lambda h(\ph_*)e(\ph_*)$.
+
+\subsection{Propagation}
+Let $0<\ph<\frac\pi2$ and $h'(\ph)=0$. By \eqref{eq:buoy1}, (N1) and Lemma~\ref{lem:halves} the inner integral in \eqref{eq:buoy1} is $0$ for almost all, and by continuity for all $s\in(t(\ph),h(\ph))$. By Lemma~\ref{lem:halves} these sections are invariant under $\mathcal R_\ph$. As in Lemma~\ref{lem:J}, the chord of $M$ with the normal $e(\ph)$ at the level $s$ has ends of a norm $r_s$ in the directions $\ph\pm\gamma_s$, where $s=r_s\cos\gamma_s$ and $0<\gamma_s<\frac\pi2$, and $\rho=r_s$ on the interval $J_s=[|\ph-\gamma_s|,\fold{\ph+\gamma_s}]$, which has positive length and depends continuously on $s$. If $s'$ is close to $s$, then $J_{s'}$ meets the interior of $J_s$; so $r_{s'}=r_s$. Hence $r_s$ does not depend on $s$. As $s\to h(\ph)$, the chord shrinks to the point $X(\ph)=h(\ph)e(\ph)$, because $K$ is strictly convex. So $r_s=h(\ph)$, and $\gamma_s=\arccos(s/h(\ph))$ takes all values in $(0,\gamma(\ph))$, where
+\[
+\gamma(\ph)=\arccos\frac{t(\ph)}{h(\ph)}\in(0,\tfrac\pi2].
+\]
+Every $\beta\ne\ph$ in $(\ph-\gamma(\ph),\ph+\gamma(\ph))\cap(0,\frac\pi2)$ is one of the directions $\ph\pm\gamma_s$ with $\gamma_s=|\beta-\ph|$. So $\rho=h(\ph)$ on this set, and $h'=0$ on it by Lemma~\ref{lem:profile}(b).
+
+The function $\gamma$ is continuous and positive on $[0,\frac\pi2]$, so $\gamma\ge\gamma_*$ with some $\gamma_*>0$. So the set $\{\ph\in(0,\frac\pi2):h'(\ph)=0\}$ contains with each point $\ph$ all points of $(0,\frac\pi2)$ whose distance from $\ph$ is less than $\gamma_*$, and $\rho$ is constant near $\ph$. As this set is not empty, it is equal to $(0,\frac\pi2)$, and $\rho$ is constant on $[0,\frac\pi2]$. So the normalized body is a ball, and the original body is an ellipsoid. This proves Theorem~\ref{thm:buoy}.\qed
+
+\section{Open problems}\label{s:open}
+
+\emph{Dimension $n\ge3$ without rotational symmetry.} Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body that is homothetic to $K_\delta$ for one $\delta\in(0,\frac12|K|)$, or to $B_\delta(K)$ for one $\delta\in(0,|K|)$, $\delta\ne\frac12|K|$. Must $K$ be an ellipsoid? Our proofs use that all functions depend on one angle. For $\delta\to\frac12|K|$ the first question becomes the fifth problem of Busemann and Petty \cite{BP56}; near the ball its answer is positive \cite{ANRY21}. The excluded case $\delta=\frac12|K|$ of the second question is the question on centroid bodies in Section~\ref{ss:known}, for which \cite{Che2} claims a positive answer.
+
+\emph{The body of buoyancy in the plane with another centre of homothety.} Let $K\subset\R^2$ be a convex body with centroid $0$ and let $B_\delta(K)=\lambda K+a$ with $\lambda\ne0$ and $a\in\R^2$. Must $a$ be $0$? By Theorem~\ref{thm:buoyplane} a positive answer would settle Zawalski's question in the plane. In the proof of Lemma~\ref{lem:nodeg} we need $\int_{\partial K}L\,dQ=0$ for all affine functions $L$, and for $a\ne0$ the first identity in \eqref{eq:two} changes.
+
+\emph{Bodies of flotation without symmetry.} The solutions in \cite[Theorem~1.2]{ANRSY} are small perturbations of the disc whose densities accumulate at $\frac12$. Is there $D_0>0$ such that every convex body $K\subset\R^2$ that is homothetic to $K_\delta$ for some $\delta\le D_0|K|$ is a translate of an ellipse? By \cite{WY11} this is true if $D_0$ is allowed to depend on $K$ and the centre of homothety is the centroid.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup\raggedright
+\begin{thebibliography}{KRTYZ}
+
+\bibitem[ANRSY]{ANRSY}
+M.~A. Alfonseca, F. Nazarov, D. Ryabogin, A. Stancu, and V. Yaskin, \emph{Two results on the homothety conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina \textbf{69} (2026), 93--108, \href{https://doi.org/10.33044/revuma.5089}{doi:10.33044/revuma.5089}.
+
+\bibitem[ANRY]{ANRY21}
+M.~A. Alfonseca, F. Nazarov, D. Ryabogin, and V. Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, \href{https://doi.org/10.1016/j.aim.2021.107920}{doi:10.1016/j.aim.2021.107920}.
+
+\bibitem[ARSY]{ARSY}
+M.~A. Alfonseca, D. Ryabogin, A. Stancu, and V. Yaskin, \emph{Characterizations of balls and ellipsoids by infinitesimal homothetic conditions}, Acta Math. Sci. Ser. B (Engl. Ed.) \textbf{45} (2025), 280--290, \href{https://doi.org/10.1007/s10473-025-0122-x}{doi:10.1007/s10473-025-0122-x}.
+
+\bibitem[AT]{AT21}
+M. Arnold and S. Tabachnikov, \emph{Remarks on Joachimsthal integral and Poritsky property}, Arnold Math. J. \textbf{7} (2021), 483--491, \href{https://doi.org/10.1007/s40598-021-00180-0}{doi:10.1007/s40598-021-00180-0}.
+
+\bibitem[BMS]{BMS19}
+V. Balestro, H. Martini, and E. Shonoda, \emph{Concepts of curvatures in normed planes}, Expo. Math. \textbf{37} (2019), 347--381, \href{https://doi.org/10.1016/j.exmath.2018.04.002}{doi:10.1016/j.exmath.2018.04.002}. The theorem number refers to arXiv:1702.01449v1.
+
+\bibitem[BL]{BL88}
+I. B\'ar\'any and D.~G. Larman, \emph{Convex bodies, economic cap coverings, random polytopes}, Mathematika \textbf{35} (1988), 274--291, \href{https://doi.org/10.1112/S0025579300015266}{doi:10.1112/S0025579300015266}.
+
+\bibitem[BB]{BB26}
+M. Berezovik and M. Bialy, \emph{Outer billiards of symplectically self-polar convex bodies}, Math. Ann. \textbf{394} (2026), Paper No.~5, \href{https://doi.org/10.1007/s00208-026-03400-0}{doi:10.1007/s00208-026-03400-0}.
+
+\bibitem[Bi]{Bia24}
+M. Bialy, \emph{Integrable outer billiards and rigidity}, J. Mod. Dyn. \textbf{20} (2024), 51--65, \href{https://doi.org/10.3934/jmd.2024002}{doi:10.3934/jmd.2024002}.
+
+\bibitem[BBT]{BBT}
+M. Bialy, G. Bor, and S. Tabachnikov, \emph{Self-B\"acklund curves in centroaffine geometry and Lam\'e's equation}, Comm. Amer. Math. Soc. \textbf{2} (2022), 232--282, \href{https://doi.org/10.1090/cams/9}{doi:10.1090/cams/9}.
+
+\bibitem[BM]{BM25}
+M. Bialy and A.~E. Mironov, \emph{Integrable billiards and related topics}, unrefereed preprint, arXiv:2510.03790 (2025).
+
+\bibitem[BMSh]{BMS21}
+M. Bialy, A.~E. Mironov, and L. Shalom, \emph{Outer billiards with the dynamics of a standard shift on a finite number of invariant curves}, Exp. Math. \textbf{30} (2021), 469--474, \href{https://doi.org/10.1080/10586458.2018.1563514}{doi:10.1080/10586458.2018.1563514}.
+
+\bibitem[BT]{BT23}
+M. Bialy and D. Tsodikovich, \emph{Billiard tables with rotational symmetry}, Int. Math. Res. Not. IMRN \textbf{2023}, no.~5, 3970--4003, \href{https://doi.org/10.1093/imrn/rnab366}{doi:10.1093/imrn/rnab366}.
+
+\bibitem[BP]{BP56}
+H. Busemann and C.~M. Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+
+\bibitem[Ch1]{Che}
+S. Chen, \emph{Rigidity and iteration of centroid bodies}, unrefereed preprint, 2026, \href{https://doi.org/10.5281/zenodo.23903157}{doi:10.5281/zenodo.23903157}.
+
+\bibitem[Ch2]{Che2}
+S. Chen, \emph{Classification of fixed points of the centroid body operator}, unrefereed preprint, 2026, \href{https://doi.org/10.5281/zenodo.23913896}{doi:10.5281/zenodo.23913896}.
+
+\bibitem[Da]{Day47}
+M.~M. Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337, \href{https://doi.org/10.1090/S0002-9947-1947-0022312-9}{doi:10.1090/S0002-9947-1947-0022312-9}.
+
+\bibitem[FRSY]{FRSY}
+A. Fish, D. Ryabogin, W.~R. Sun, and V. Yaskin, \emph{On determination of convex bodies by their section functions}, unrefereed preprint, arXiv:2610.10229v1 (2026).
+
+\bibitem[GS]{GS18}
+A. Glutsyuk and E. Shustin, \emph{On polynomially integrable planar outer billiards and curves with symmetry property}, Math. Ann. \textbf{372} (2018), 1481--1501, \href{https://doi.org/10.1007/s00208-018-1726-4}{doi:10.1007/s00208-018-1726-4}.
+
+\bibitem[HSW]{HSW}
+H. Huang, B.~A. Slomka, and E.~M. Werner, \emph{Ulam floating bodies}, J. Lond. Math. Soc. (2) \textbf{100} (2019), 425--446, \href{https://doi.org/10.1112/jlms.12226}{doi:10.1112/jlms.12226}.
+
+\bibitem[Iv]{Iv}
+Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in $C^3$ and $C^2$ limits as the density tends to one half}, companion preprint, 2026.
+
+\bibitem[JC]{JC15}
+J. Jer\'onimo-Castro, \emph{A characterization of the ellipse related to illumination bodies}, Elem. Math. \textbf{70} (2015), 95--102, \href{https://doi.org/10.4171/EM/282}{doi:10.4171/EM/282}.
+
+\bibitem[KRTYZ]{BIRS}
+A. Koldobsky, D. Ryabogin, K. Tatarko, V. Yaskin, and A. Zvavitch, \emph{Applications of harmonic analysis to convex geometry}, report of the workshop 26w5574, Banff International Research Station, 26 April to 1 May 2026, \url{https://www.birs.ca/workshops/2026/26w5574/report26w5574.pdf}.
+
+\bibitem[MS]{MS06}
+H. Martini and K.~J. Swanepoel, \emph{Antinorms and Radon curves}, Aequationes Math. \textbf{72} (2006), 110--138, \href{https://doi.org/10.1007/s00010-006-2825-y}{doi:10.1007/s00010-006-2825-y}.
+
+\bibitem[MR1]{MR89}
+M. Meyer and S. Reisner, \emph{Characterizations of ellipsoids by section-centroid location}, Geom. Dedicata \textbf{31} (1989), 345--355, \href{https://doi.org/10.1007/BF00147465}{doi:10.1007/BF00147465}.
+
+\bibitem[MR2]{MR91}
+M. Meyer and S. Reisner, \emph{A geometric property of the boundary of symmetric convex bodies and convexity of flotation surfaces}, Geom. Dedicata \textbf{37} (1991), 327--337, \href{https://doi.org/10.1007/BF00181409}{doi:10.1007/BF00181409}.
+
+\bibitem[Pe]{Pet55}
+C.~M. Petty, \emph{On the geometry of the Minkowski plane}, Riv. Mat. Univ. Parma \textbf{6} (1955), 269--292.
+
+\bibitem[Re]{Reu}
+C. Reuter, \emph{Local fixed point results for centroid body operators}, Trans. Amer. Math. Soc. \textbf{379} (2026), 3043--3061, \href{https://doi.org/10.1090/tran/9291}{doi:10.1090/tran/9291}.
+
+\bibitem[RMS]{RMS}
+J. Rodriguez Marcondes and A. Stancu, \emph{On certain infinitesimal homothetic conditions in affine geometry}, unrefereed manuscript, 11 February 2026, Spectrum Research Repository, Concordia University, eprint 997132.
+
+\bibitem[Sc]{Sch14}
+R. Schneider, \emph{Convex bodies: the Brunn--Minkowski theory}, 2nd expanded ed., Encyclopedia of Mathematics and its Applications, vol.~151, Cambridge University Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+
+\bibitem[SW1]{SW90}
+C. Sch\"utt and E. Werner, \emph{The convex floating body}, Math. Scand. \textbf{66} (1990), 275--290, \href{https://doi.org/10.7146/math.scand.a-12311}{doi:10.7146/math.scand.a-12311}.
+
+\bibitem[SW2]{SW94}
+C. Sch\"utt and E. Werner, \emph{Homothetic floating bodies}, Geom. Dedicata \textbf{49} (1994), 335--348, \href{https://doi.org/10.1007/BF01264033}{doi:10.1007/BF01264033}.
+
+\bibitem[Sh]{Sh}
+V. Shaw, \emph{On the homothety conjecture for the body of buoyancy in the Euclidean plane}, recorded lecture, Banff International Research Station, 30 April 2026, \href{https://doi.org/10.14288/1.0452427}{doi:10.14288/1.0452427}.
+
+\bibitem[St1]{Sta06}
+A. Stancu, \emph{The floating body problem}, Bull. London Math. Soc. \textbf{38} (2006), 839--846, \href{https://doi.org/10.1112/S0024609306018728}{doi:10.1112/S0024609306018728}.
+
+\bibitem[St2]{Sta09}
+A. Stancu, \emph{Two volume product inequalities and their applications}, Canad. Math. Bull. \textbf{52} (2009), 464--472, \href{https://doi.org/10.4153/CMB-2009-049-0}{doi:10.4153/CMB-2009-049-0}.
+
+\bibitem[Ta1]{Tab94}
+S. Tabachnikov, \emph{Commuting dual billiard maps}, Geom. Dedicata \textbf{53} (1994), 57--68, \href{https://doi.org/10.1007/BF01264044}{doi:10.1007/BF01264044}.
+
+\bibitem[Ta2]{Tab95}
+S. Tabachnikov, \emph{On the dual billiard problem}, Adv. Math. \textbf{115} (1995), 221--249, \href{https://doi.org/10.1006/aima.1995.1055}{doi:10.1006/aima.1995.1055}.
+
+\bibitem[Ta3]{Tab08}
+S. Tabachnikov, \emph{On algebraically integrable outer billiards}, Pacific J. Math. \textbf{235} (2008), 89--92, \href{https://doi.org/10.2140/pjm.2008.235.89}{doi:10.2140/pjm.2008.235.89}.
+
+\bibitem[WY]{WY11}
+E.~M. Werner and D. Ye, \emph{On the homothety conjecture}, Indiana Univ. Math. J. \textbf{60} (2011), 1--20, \href{https://doi.org/10.1512/iumj.2011.60.4299}{doi:10.1512/iumj.2011.60.4299}. Theorem numbers refer to arXiv:0911.0642.
+
+\bibitem[Za]{Zaw25}
+B. Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy on a plane}, unrefereed preprint, arXiv:2507.11850v1 (2025).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}
