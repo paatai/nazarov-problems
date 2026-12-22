@@ -2,17 +2,22 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/gef-linear-statistics
 
-**Status: draft 1, before the paper audits.** 22 December 2026 (Pacific time).
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+
+Merged 22 December 2026, 05:48–05:53 PT. FATAL 0, MAJOR 0 in both audits; MINOR 6 (audit 1) and 5 (audit 2). No theorem, no constant and no number of a statement or formula has changed. Every finding is answered in `REVISIONS.md`. The new PDF was read once completely.
 
 | | |
 |---|---|
 | Title | *Rate functions for smooth linear statistics of zeros of the Gaussian entire function* |
 | Problem | N078 (F. Nazarov, M. Sodin, ICM 2010, Section 1.4.4) |
 | Targets | `targets/gef-linear-statistics-critical/` (t = κr; one formula for all t), `targets/gef-linear-statistics-2/` (t = cr³) |
-| `main.tex` | md5 `f1056a0e3ad43167f31c78dc1c017e8a` |
-| `main.pdf` | md5 `92c60c0ef67e32b5aa6786cd7f8f8878`, 26 pages |
+| `main.tex` | md5 `2de233e2a0fe57c54ce408b78fb4d4c8` |
+| `main.pdf` | md5 `f78974a057e635c1d79e3632b48abb72`, 27 pages, 34 references |
+| `AUDIT_paper_1.md` | md5 `c1579552e5977faef944e3d15ceb2997` |
+| `AUDIT_paper_2.md` | md5 `a87fe22f3bd6a472f8901ad520ef9744` |
+| audited draft 1 | `main.tex` md5 `f1056a0e3ad43167f31c78dc1c017e8a`, `main.pdf` md5 `92c60c0ef67e32b5aa6786cd7f8f8878`, 26 pages, 28 references |
 | Build | three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes |
-| Numerical checks | `code/check_formulas.py`, output `code/check_formulas.txt` (evidence only; no proof depends on them) |
+| Numerical checks | `code/check_formulas.py`, output `code/check_formulas.txt`; own computations of the auditors in `code_audit1/` and `code_audit2/` (evidence only; no proof depends on them) |
 
 **The title differs from the working title.** The working title is, up to one word, the title of `paper/gef-deviations`. Two papers with the same title cannot be cited side by side, so I changed it. To go back, change `\title` and `pdftitle` in `main.tex` and the new bibliography entry in Section 6 below.
 
@@ -22,7 +27,7 @@ Curated by Paata Ivanisvili
 - Not known: whether p is differentiable on (0, ∞); the constant in p′(s) ~ c log(1 + πs/2) as s ↓ −2/π.
 
 ## 2. Statements, sources and checks
-H = hostile audit, B = blind reconstruction (level 1), R = line-by-line reading by a recorder. "Variant" = the proof in the paper differs from the checked proofs in the way described in Section 3; **so far only the writer has read it.**
+H = hostile audit, B = blind reconstruction (level 1), R = line-by-line reading by a recorder. "Variant" = the proof in the paper differs from the checked proofs in the way described in Section 3; these proofs were read line by line by both paper auditors.
 
 | Paper | Statement | Source | Checks of the statement | Proof in the paper |
 |---|---|---|---|---|
@@ -30,7 +35,7 @@ H = hostile audit, B = blind reconstruction (level 1), R = line-by-line reading 
 | Theorem 1(a) | p exists; finite iff s ≥ −2/π | `constructor_A` Thm 1, `constructor_A2` Thm 4 | H, B | existence: constructor; s < −2/π: reconstruction 2.1 |
 | Theorem 1(b) | p − q convex, minimum 0 at 0 | `constructor_A3` Thm 7 | H, B | **variant 1** |
 | Theorem 1(b) | bound (1.3) | reconstruction, Section 3 | B, R | reconstruction, one estimate changed (variant 5) |
-| Theorem 1(b) | p(−2/π) = (log 2π − γ)/π | reconstruction, Section 7, Prop. 3 | **B, R only** (no hostile audit) | **variant 2** |
+| Theorem 1(b) | p(−2/π) = (log 2π − γ)/π | reconstruction, Section 7, Prop. 3 | B, R; no hostile audit of the target, but both paper audits | **variant 2** |
 | Theorem 1(c) | lower bound (1.4) for p′ | `constructor_A4` Thm 10 | H, B | reconstruction (convexity and the exact value) |
 | Theorem 1(c) | p ∈ C^{1,1} locally on (−2/π, 0) | `constructor_A4` Thm 12 | H, B | reconstruction, Section 8; Lemma 4.6 is **variant 3** |
 | Theorem 2 | large deviation principle at t = κr, rate function J | `constructor_A` Thm 2 | H, B | lower bound: `constructor_A` Section 7, shortened; upper bound: `constructor_A3` 5.2 |
@@ -47,7 +52,13 @@ H = hostile audit, B = blind reconstruction (level 1), R = line-by-line reading 
 
 Theorem 5 is proved in full because no other paper contains it.
 
-## 3. Proofs that only the writer has read
+New with the merge, from audit 1, short and checked by the second auditor: the squares in Theorem 1(a) can be replaced by other sets (after Proposition 5.1); log P{r n̄ ≥ t} ≤ −4rt/A₊ + r²P(4/A₊) + o(r²) uniformly in t (after Proposition 5.2), so the upper bound in Theorem A(ii) does not need the interpolation theorem; I_h(c) ≥ 4c/A₊ for all c (Section 9).
+
+**Not used:** `code_audit1/optional.diff` (the excluded case ±h ≤ 0, t/r³ → ‖h‖₁/π, if the set {h ≠ 0} is, for example, convex; and an example for which the formula is false there). It has a proof by audit 1 and no second check. The paper still calls this case excluded.
+
+## 3. Proofs that were new in draft 1
+Both paper auditors read these proofs line by line and found them complete and correct (audit 1, Section 2.1; audit 2, Section 3).
+
 1. **Section 4.5** (p − q convex). Polar coordinates for the vector of the Taylor coefficients, applied to ψ_ε, and ε → 0 after the limit of large discs. This replaces the Gibbs argument of the constructor and the small-value estimates of the reconstruction.
 2. **Section 4.6** (value at −2/π). The trial measure and the estimates (i)–(iii) are those of the reconstruction. New: the tail F − F_N is removed by Jensen's inequality, and the error term Y is bounded by estimate (iv), Hadamard's inequality for the determinantal process, and by Step 4. In the reconstruction this was a comparison of exponential moments with Hölder's inequality.
 3. **Lemma 4.6** (density of F̂(z) at 0 under the tilted law). The monotonicity in Q and the sparse lattice are from the reconstruction. New: the bound (4.13) follows from one comparison of covariances, with the function σ(z)F(√δ z), where σ is the sigma function of the lattice Hℤ². In the reconstruction there was a construction of interpolating functions with two sigma functions. The positivity of the kernel used here was also tested numerically (`code/check_formulas.txt`, part 3).
@@ -68,11 +79,11 @@ The blind check was finished at 04:25 PT, and `AUDIT.md` records A4 as verified 
 8. The statements quoted from the two companion papers (Theorem A, (1.7), (9.2)).
 
 ## 6. Patches for the companion papers
-The sentences of `paper/gef-deviations` that were outdated in version 2.3 (Problems 7.1 and 7.3 "open") were already corrected in version 2.4 (04:17 PT), with reference to the sheet [N078]. What remains is to cite this paper instead of the sheet. Every old text below occurs exactly once. I applied all patches to copies of both papers; the copies compile without warnings (25 and 16 pages). **The papers themselves are not changed.**
+**Not applied; the coordinator decides.** The sentences of `paper/gef-deviations` that were outdated in version 2.3 (Problems 7.1 and 7.3 "open") were already corrected in version 2.4 (04:17 PT), with reference to the sheet [N078]. What remains is to cite this paper instead of the sheet. Version 2.5 of `paper/gef-deviations` (22 December 2026) only adds a missing credit (Drewitz–Liu–Marinescu; Shiffman–Zelditch–Zrebiec). I checked the patches again: every old text below occurs exactly once in version 2.5 and in `tsirelson-moderate` 1.2, and the theorem numbers quoted here did not change with the merge.
 
-### `paper/gef-deviations/main.tex`, version 2.4 (md5 `0fb14e759d0d5e647af768bb6b45c33f`)
-1. Old: `\date{Version 2.4, 22 December 2026}`
-   New: `\date{Version 2.5, 22 December 2026}`
+### `paper/gef-deviations/main.tex`, version 2.5 (md5 `503715fe6160d3c00ec99eb74f96f3cf`)
+1. Old: `\date{Version 2.5, 22 December 2026}`
+   New: `\date{Version 2.6, 22 December 2026}`
 2. Old: `they have been found since \cite{N078} (see the notes after Problems~\ref{prob:rate} and~\ref{prob:macro}).`
    New: `they have been found since \cite{Iva26b} (see the notes after Problems~\ref{prob:rate} and~\ref{prob:macro}).`
 3. Old: `Problems~\ref{prob:rate} and~\ref{prob:macro} have been answered in \cite{N078}; see the notes after them.`
@@ -105,7 +116,8 @@ If the theorem numbers of this paper change in a later draft, items 3, 4, 6, 8 (
 ## 7. Bibliography
 - The four entries added with A4 were checked in Crossref: Berndtsson, Math. Ann. 312 (1998), 785–792; Cordero-Erausquin, Math. Z. 249 (2005), 401–410; Hörmander, Acta Math. 113 (1965), 89–152; Seip–Wallstén, J. Reine Angew. Math. 429 (1992), 107–113 (Crossref gives 107–114; the page range is that of `gef-deviations`). Chafaï, arXiv:2608.19358: title and abstract read in arXiv.
 - Not opened for this draft: the papers of Hörmander, Berndtsson, Cordero-Erausquin and Seip–Wallstén. They are cited for standard facts and for credit, following `constructor_A4`, `AUDIT.md` and `gef-deviations`.
-- Theorem, corollary and problem numbers quoted from the two companion papers were compared with `gef-deviations` 2.4 and `tsirelson-moderate` 1.2.
+- Theorem, corollary and problem numbers quoted from the two companion papers were compared with `gef-deviations` 2.4 and `tsirelson-moderate` 1.2; they are the same in `gef-deviations` 2.5.
+- The six entries added with the merge: Drewitz–Liu–Marinescu (Theorem 1.2, Example 3.5) and Shiffman–Zelditch–Zrebiec (Theorem 1.5) were compared with the arXiv texts by both auditors; Jancovici–Lebowitz–Manificat, Nazarov–Sodin–Volberg and Sodin–Tsirelson I, III with Crossref and zbMATH.
 
 ## 8. Sources (md5)
 | file | md5 |
@@ -124,4 +136,4 @@ If the theorem numbers of this paper change in a later draft, items 3, 4, 6, 8 (
 | `gef-linear-statistics-2/audit_hostile_A.md` | 4f0e8a2ef777245200135dacf97cac29 |
 | `gef-linear-statistics-2/blind_reconstruction_A.md` | e56df6c1dc46476258c68c2f70b70789 |
 | `gef-linear-statistics-2/AUDIT.md` | 0e70cae4ed695a9f9dd3238cef93a828 |
-| `problems/N078-*/problem.tex` | 52225da09c0abedcc71f6100bd3a4e10 |
+| `problems/N078-*/problem.tex` | 52225da09c0abedcc71f6100bd3a4e10 (when draft 1 was written) |

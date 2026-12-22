@@ -315,20 +315,20 @@ L'\ge\sum_mp_m\Bigl\{a^2b-\tfrac{3\lambda}2b^2+3\lambda a^2-3\lambda ab-\tfrac C
 \]
 in the term $-3\lambda\sum_mp_m\tilde u_m\tilde u_{m+1}=-3\lambda\sum_mp_{m-1}ab$ we used $|p_{m-1}-p_m|\le\frac Cwp_m$ and $ab\le\frac12(a^2+b^2)$. The bracket without the error term equals
 \[
-q(a,b)-\tfrac12\lambda^3+\tfrac12\lambda^2(a-b)+\tfrac{9\lambda}4(a^2-b^2),\qquad q(a,b):=a^2b+\tfrac12\lambda^3+\tfrac{3\lambda}4(a^2+b^2)-3\lambda ab-\tfrac12\lambda^2(a-b).
+\Theta(a,b)-\tfrac12\lambda^3+\tfrac12\lambda^2(a-b)+\tfrac{9\lambda}4(a^2-b^2),\qquad \Theta(a,b):=a^2b+\tfrac12\lambda^3+\tfrac{3\lambda}4(a^2+b^2)-3\lambda ab-\tfrac12\lambda^2(a-b).
 \]
 For every $\phi\ge0$ on $[0,\infty)$, $\sum_mp_m(\phi(\tilde u_{m-1})-\phi(\tilde u_m))=\sum_m(p_{m+1}-p_m)\phi(\tilde u_m)\ge-\frac Cw\sum_mp_m\phi(\tilde u_m)$. We apply this to $\phi(x)=x$ and $\phi(x)=x^2$, use $\lambda^2b\le\frac12(\lambda b^2+\lambda^3)$ and $\sum_mp_m=1$, and obtain
 \begin{equation}\label{e:Lprime}
-L'\ge-\tfrac12\lambda^3+\sum_mp_m\Bigl\{q(a,b)-\tfrac Cw(\lambda a^2+\lambda b^2+\lambda^3)\Bigr\}.
+L'\ge-\tfrac12\lambda^3+\sum_mp_m\Bigl\{\Theta(a,b)-\tfrac Cw(\lambda a^2+\lambda b^2+\lambda^3)\Bigr\}.
 \end{equation}
 
-\emph{Claim: $q(a,b)\ge0$ and $q(a,b)\ge\frac\lambda4(a^2+b^2)-C\lambda^3$ for $a,b\ge0$.} By homogeneity let $\lambda=1$. Then $q=\frac34b^2+\beta(a)b+\gamma(a)$ with $\beta(a)=a^2-3a+\frac12$ and $\gamma(a)=\frac12+\frac34a^2-\frac12a>0$. If $\beta(a)\ge0$, then $q\ge0$. If $\beta(a)<0$, then $0<a<3$, and minimizing in $b$ gives
+\emph{Claim: $\Theta(a,b)\ge0$ and $\Theta(a,b)\ge\frac\lambda4(a^2+b^2)-C\lambda^3$ for $a,b\ge0$.} By homogeneity let $\lambda=1$. Then $\Theta=\frac34b^2+\beta(a)b+\gamma(a)$ with $\beta(a)=a^2-3a+\frac12$ and $\gamma(a)=\frac12+\frac34a^2-\frac12a>0$. If $\beta(a)\ge0$, then $\Theta\ge0$. If $\beta(a)<0$, then $0<a<3$, and minimizing in $b$ gives
 \[
-q\ge\gamma(a)-\tfrac13\beta(a)^2=-\tfrac13(a-1)^2\bigl(a^2-4a-\tfrac54\bigr)\ge0,
+\Theta\ge\gamma(a)-\tfrac13\beta(a)^2=-\tfrac13(a-1)^2\bigl(a^2-4a-\tfrac54\bigr)\ge0,
 \]
-because $a^2-4a-\frac54<0$ on $[0,4]$. For the second bound, $\beta\ge-\frac74$, so $q-\frac14(a^2+b^2)\ge\frac12b^2-\frac74b+\frac12a^2-\frac12a+\frac12\ge-C$.
+because $a^2-4a-\frac54<0$ on $[0,4]$. For the second bound, $\beta\ge-\frac74$, so $\Theta-\frac14(a^2+b^2)\ge\frac12b^2-\frac74b+\frac12a^2-\frac12a+\frac12\ge-C$.
 
-If $\frac\lambda4(a^2+b^2)\ge2C\lambda^3$ with the constant $C$ of the claim, then $q\ge\frac\lambda8(a^2+b^2)$; otherwise $a^2+b^2\le C\lambda^2$ and $q\ge0$. So for $w$ large the bracket in \eqref{e:Lprime} is at least $-\frac Cw\lambda^3$, and
+If $\frac\lambda4(a^2+b^2)\ge2C\lambda^3$ with the constant $C$ of the claim, then $\Theta\ge\frac\lambda8(a^2+b^2)$; otherwise $a^2+b^2\le C\lambda^2$ and $\Theta\ge0$. So for $w$ large the bracket in \eqref{e:Lprime} is at least $-\frac Cw\lambda^3$, and
 \begin{equation}\label{e:Llower}
 L'\ge-\tfrac12\lambda^3\bigl(1+\tfrac Cw\bigr)\qquad\text{a.e.\ on }[s,t].
 \end{equation}
@@ -347,3 +347,135 @@ Since $\tilde H_k=-\frac12Q_X$ and $\tilde H_n=-\frac12Q_y$, this says $Q_X(t)\l
 \]
 because $X-y\le4\tau$ and $d\le\tau$, and $\tau/w\le\ell^{51/50-1/10}=\ell^{23/25}$, $d=3\ell^{1/10}\log\ell$. This is \eqref{e:cone}.
 \end{proof}
+
+\section{The pointwise inequality}\label{s:pointwise}
+
+This section contains the central inequality for two neighbouring values $a,b\ge0$. It will be applied with $a=v_k$ and $b=v_{k+1}$.
+
+\subsection{Notation}
+For $v\ge0$ let
+\[
+S(v)=\begin{cases}v&(v\le2),\\2+2\log(v/2)&(v>2),\end{cases}\qquad
+q(v)=\begin{cases}\frac12v^2&(v\le2),\\4v-6&(v>2),\end{cases}\qquad
+g(v)=\begin{cases}\frac23v^3-3v^2+\frac73&(v\le2),\\-\frac{13}3&(v>2).\end{cases}
+\]
+$S$ is $C^1$ and concave with $S'(v)=\min(1,2/v)$, and $q$ and $g$ are continuous; $g$ decreases from $\frac73$ to $-\frac{13}3$ on $[0,2]$. For all $v\ge0$ we have
+\begin{equation}\label{e:Sbounds}
+S(v)\le v,\qquad S(v)\le\tfrac12(1+v^2),\qquad S'(v)v\le2,\qquad q(v)\le4v,\qquad|g(v)|\le\tfrac{13}3 .
+\end{equation}
+Let $\xi\in\{1,-9\}$, $\kappa>0$ and $\Lambda\ge1$. For $a,b\ge0$ put
+\begin{equation}\label{e:yeK}
+y=\frac{b^2-\xi}\kappa,\qquad e=e^{-y},\qquad\cK=\cK_\xi(b)=\kappa(1-e),
+\end{equation}
+\begin{multline}\label{e:F}
+F_\xi(a,b)=\Lambda\Bigl\{(2a^2b-2)(1-S(a))+\kappa\bigl[S'(a)ab-e\,S'(b)a^2\bigr]+\kappa\bigl[q(a)-\tfrac32\bigr]-\kappa e\bigl[q(b)-\tfrac32\bigr]\Bigr\}\\
++2a^2b-2-3\cK+g(a)-e\,g(b).
+\end{multline}
+
+\begin{lemma}\label{l:pointwise}
+There are absolute constants $\kappa_0,\Lambda_0\ge1$ and $C_5$ such that for $\kappa\ge\kappa_0$, $\Lambda_0\le\Lambda\le\kappa^{1/2}$, $B=\kappa^{9/20}$ and all $a,b\ge0$
+\begin{equation}\label{e:pointwise}
+F_1(a,b)\le\frac{200}\Lambda+91\,\Lambda\,\cK_1(b)\,b\,\one_{\{b\ge B\}},\qquad
+F_{-9}(a,b)\le C_5\Lambda+91\,\Lambda\,\cK_{-9}(b)\,b\,\one_{\{b\ge B\}} .
+\end{equation}
+\end{lemma}
+
+The proof occupies the rest of this section. We assume $\kappa\ge\kappa_0$, where $\kappa_0$ is large and fixed at the end.
+
+\subsection{The discrete dissipation}
+Let $\cD(a,b)=S'(a)ab-S'(b)a^2+q(a)-q(b)$. We claim
+\begin{equation}\label{e:D}
+\cD(a,b)\le-\frac{(a-b)^2}{\max(3,b)}\qquad(a,b\ge0).
+\end{equation}
+\begin{itemize}
+\item If $a,b\le2$, then $\cD=ab-a^2+\frac12a^2-\frac12b^2=-\frac12(a-b)^2$.
+\item If $a,b>2$, then $\cD=2b-\frac2ba^2+4a-4b=-\frac2b(a-b)^2$.
+\item If $b\le2<a$, then $\cD=2b-a^2+4a-6-\frac12b^2=-(a-2)^2-\frac12(2-b)^2$, and $(a-b)^2\le3(a-2)^2+\frac32(2-b)^2=-3\cD$.
+\item If $a\le2<b$, write $a=2-x$ and $b=2+z$ with $0\le x\le2$ and $z>0$. Then $\cD=ab-\frac2ba^2+\frac12a^2-4b+6$, and
+\[
+\cD+\frac{2z^2}{z+2}+xz+\frac{x^2}2=\frac{xz(x-4)}{z+2}\le0 .
+\]
+Since $b=z+2\ge2$, $\frac{2z^2}b+xz+\frac{x^2}2\ge\frac{z^2+2xz+x^2}b=\frac{(a-b)^2}b$.
+\end{itemize}
+
+\subsection{Decomposition}
+Let $E(a,b)=S'(a)ab+q(a)-\frac32$. Then $S'(b)a^2+q(b)-\frac32=E-\cD$, and \eqref{e:F} becomes
+\begin{equation}\label{e:decomp}
+F_\xi=\Lambda\,\I+\II,\qquad\I=(2a^2b-2)(1-S(a))+\cK E+\kappa e\,\cD,\qquad\II=2a^2b-2-3\cK+g(a)-e\,g(b).
+\end{equation}
+By \eqref{e:Sbounds}, $-\frac32\le E\le2b+4a$. Since $1-e^{-y}\le y$, we have $\cK\le b^2-\xi$. Since $y\ge-1/\kappa$, $e\le e^{1/\kappa}\le1.1$, so $g(a)-e\,g(b)\le7.2$. If $b^2\ge\xi$, then $\cK\ge0$; otherwise $\xi=1$, $b<1$ and $-3\cK\le3\kappa(e^{1/\kappa}-1)\le6$. Hence
+\begin{equation}\label{e:II}
+\II\le2a^2b+12,\qquad\text{and}\quad\II\le(2a^2b-2)+8\ \text{ if }b\ge1 .
+\end{equation}
+
+\subsection{Regime A: \texorpdfstring{$\xi=1$ and $a,b\le2$}{xi=1 and a,b at most 2}}
+Put $\delta=b-a$. Here $|y|\le3/\kappa$ and $0\le e^{-y}-1+y\le y^2$, so $|\cK-(b^2-1)|\le9/\kappa$; moreover $|E|\le4.5$ and $e\ge\frac12$. Since $S(a)=a$ and $\cD=-\frac12\delta^2$,
+\[
+\I\le\mathcal P(a,b)-\frac\kappa4\delta^2+\frac{41}\kappa,\qquad\mathcal P(a,b):=(2a^2b-2)(1-a)+(b^2-1)\bigl(ab+\tfrac12a^2-\tfrac32\bigr),
+\]
+and the exact expansion in $\delta$ is
+\begin{equation}\label{e:Pexp}
+\mathcal P=-\tfrac12(a-1)^4+2a(a-1)(a+2)\delta+\tfrac12(7a^2-3)\delta^2+a\delta^3 .
+\end{equation}
+For $\delta=0$ this is the identity \eqref{e:quartic}. Since $|2a(a-1)(a+2)|\le16|a-1|$ and $\frac12(7a^2-3)\delta^2+a\delta^3\le17\delta^2$, and
+\[
+16|a-1||\delta|\le\frac\kappa{16}\delta^2+\frac{1024}\kappa(a-1)^2\le\frac\kappa{16}\delta^2+\frac14(a-1)^4+\frac{1024^2}{\kappa^2},
+\]
+we get $\I\le-\frac14(a-1)^4+\frac{42}\kappa$ for $\kappa\ge1024^2$. Next, $|1-e|\le6/\kappa$ gives
+\[
+\II\le2a^2b-2-3(b^2-1)+g(a)-g(b)+\frac{53}\kappa,
+\]
+and an expansion in $\delta$ shows
+\[
+2a^2b-2-3(b^2-1)+g(a)-g(b)=(a-1)^2(2a+1)-\delta^2\bigl(\tfrac43a+\tfrac23b\bigr)\le5(a-1)^2 .
+\]
+So $F_1\le-\frac\Lambda4(a-1)^4+5(a-1)^2+\frac{42\Lambda+53}\kappa\le\frac{25}\Lambda+\frac{95\Lambda}\kappa\le\frac{120}\Lambda$, because $\Lambda^2\le\kappa$.
+
+\subsection{Regime A': \texorpdfstring{$\xi=-9$ and $a,b\le2$}{xi=-9 and a,b at most 2}}
+Here $0<\cK\le13$, $\cD\le0$, $|2a^2b-2|\le14$, $|1-a|\le1$ and $E\le12$. So $\I\le14+156$ and $\II\le28$, and $F_{-9}\le200\Lambda$.
+
+\subsection{Regime B: \texorpdfstring{$\max(a,b)\ge2$ and $b\le B$}{max(a,b) at least 2 and b at most B}}
+Both values of $\xi$ are allowed. Let $M=\max(a,b)$. Since $|y|\le(B^2+9)/\kappa\le2\kappa^{-1/10}$, we have $0.9\le e\le1.1$. We claim $F_1(a,b)\le0$ and $F_{-9}(a,b)\le C\Lambda$.
+
+\emph{(B1) $b>2a$.} Then $b=M\ge2$ and $\cK\ge0$. We have $(2a^2b-2)(1-S(a))\le2b$: for $a\le1$, $2a^2b-2\le2b$ and $0\le1-S(a)\le1$; for $a>1$ the product is $\le0$. Further, $\cK E\le(b^2+9)(2b+4a)\le(b^2+9)4b\le13b^3\le13\kappa^{9/10}b$, and by \eqref{e:D}, $-\cD\ge\frac{(b/2)^2}{\max(3,b)}\ge\frac b6$. So $\I\le b(2+13\kappa^{9/10}-0.15\kappa)\le-0.1\kappa b$. By \eqref{e:II}, $\II\le\frac12b^3+12\le b(\frac12\kappa^{9/10}+6)$. Hence $F_\xi\le-0.05\Lambda\kappa b<0$.
+
+\emph{(B2) $a>2b$.} Then $a=M\ge2$, $S(a)\ge2$ and $\frac12\le E\le2b+4a\le5a$. Put $\hat b=\max(3,b)$. We have $(2a^2b-2)(1-S(a))\le2(S(a)-1)\le2a$ and $\cK E\le(b^2+9)5a\le10a\hat b^2$; for $\cK<0$ the last product is $\le0$. By \eqref{e:D}, $\kappa e\cD\le-0.9\kappa\frac{a^2}{4\hat b}$. In units of $a^2/\hat b$ we have $2a\le\frac{a^2}{\hat b}\hat b$, and $10a\hat b^2=\frac{a^2}{\hat b}\cdot\frac{10\hat b^3}a\le\frac{a^2}{\hat b}10\max(\hat b^2,14)$, because $a>2\hat b$ if $\hat b=b$ and $27/a\le14$ if $\hat b=3$. As $\hat b\le\kappa^{9/20}$,
+\[
+\I\le\frac{a^2}{\hat b}\bigl(\kappa^{9/20}+10\kappa^{9/10}-0.225\kappa\bigr)\le-0.2\kappa\frac{a^2}{\hat b},\qquad\II\le2a^2b+12\le\frac{a^2}{\hat b}\bigl(2\kappa^{9/10}+3\kappa^{9/20}\bigr),
+\]
+and $F_\xi<0$.
+
+\emph{(B3) $a/2\le b\le2a$.} Then $a,b\ge M/2\ge1$, and $E>0$: if $a\ge2$, then $E\ge q(a)-\frac32\ge\frac12$; if $a<2$, then $b\ge2$, $a\ge1$ and $E\ge ab+\frac12-\frac32>0$. So $\cK E\le(b^2-\xi)E$ and
+\[
+\I\le\mathcal P_\xi(a,b)+\kappa e\,\cD(a,b),\qquad\mathcal P_\xi(a,b):=(2a^2b-2)(1-S(a))+(b^2-\xi)E(a,b).
+\]
+\emph{Comparison with the diagonal.} Let $\lambda=\log(M/2)\ge0$. For $b'$ between $a$ and $b$ we have $|\partial_b\mathcal P_\xi(a,b')|=|2a^2(1-S(a))+2b'E(a,b')+(b'^2-\xi)S'(a)a|\le2M^2(1+2\lambda)+12M^2+(2M^2+18)\le21M^2(1+\lambda)$. By \eqref{e:D} and $\max(3,b)\le\frac32M$, $\kappa e\cD\le-0.6\kappa(a-b)^2/M$. Completing the square,
+\[
+\I\le\mathcal P_\xi(a,a)+21M^2(1+\lambda)|a-b|-0.6\kappa\frac{(a-b)^2}M\le\mathcal P_\xi(a,a)+\frac{200\,M^5(1+\lambda)^2}\kappa\le\mathcal P_\xi(a,a)+\eps_\kappa M^3,
+\]
+where $\eps_\kappa=800\,\kappa^{-1/10}(1+\log\kappa)^2\to0$, because $M\le2B$.
+
+\emph{The diagonal.} Let $W(v)=\mathcal P_1(v,v)$. For $1\le v\le2$ we have $W(v)=-\frac12(v-1)^4$ by \eqref{e:Pexp}. For $v\ge2$ we claim $W(v)\le-v^3/16$. Here $W(v)=-(2v^3-2)(1+2\log\frac v2)+(v^2-1)(6v-\frac{15}2)$, so $W(2)=-\frac12$ and
+\[
+\frac{W'(v)}{v^2}=8-\frac{15}v-\frac6{v^2}+\frac4{v^3}-12\log\frac v2=:U(v),\qquad U(2)=-\tfrac12,\qquad v^4U'(v)=15v^2+12v-12v^3-12\le-9v^2+12v-12<0 .
+\]
+So $W'\le-\frac12v^2$ and $W(v)\le-\frac12-\frac16(v^3-8)\le-\frac{v^3}{16}$ for $v\ge2$.
+
+\emph{The case $\xi=1$.} We claim $\I\le-M^3/256$. If $a\ge2$, then $\mathcal P_1(a,a)\le-a^3/16\le-M^3/128$, and $\eps_\kappa\le1/256$. If $a<2$, then $2\le b=M<4$ and $M^3/256\le\frac14$. For $a\ge1.9$ we have $\mathcal P_1(a,a)\le-\frac12(0.9)^4\le-0.32$ and $64\eps_\kappa\le0.07$. For $a<1.9$ we have $|a-b|\ge0.1$, $\mathcal P_1(a,a)\le0$ and $21M^2(1+\lambda)|a-b|-0.6\kappa(a-b)^2/M\le C-0.0015\kappa\le-1$. By \eqref{e:II}, $\II\le2M^3+12\le4M^3$. So $F_1\le M^3(4-\Lambda/256)\le0$ for $\Lambda\ge\Lambda_0:=2048$.
+
+\emph{The case $\xi=-9$.} We have $\mathcal P_{-9}(a,a)=\mathcal P_1(a,a)+10E(a,a)\le\mathcal P_1(a,a)+60M$, so as before $\I\le-M^3/256+60M\le-M^3/512+C$, and $F_{-9}\le\Lambda(C-M^3/512)+4M^3\le C\Lambda$ for $\Lambda\ge2048$.
+
+\subsection{Regime C: \texorpdfstring{$b\ge B$}{b at least B}}
+Both values of $\xi$ are allowed. Now $y>0$ and $\cK\ge\frac12\kappa\min(y,1)\ge\frac12(\kappa^{9/10}-1)\ge100$; also $\cK\le\kappa$ and $\cK\le b^2+9$. We claim $F_\xi\le91\Lambda\cK b$.
+
+\emph{(C1) $a\le2$.} As in (B1), $(2a^2b-2)(1-S(a))\le2b$; moreover $\cK E\le\cK(2b+8)\le10\cK b$ and $\cD\le0$. So $\I\le11\cK b$ and $\II\le8b+12\le\cK b$. Hence $F_\xi\le12\Lambda\cK b$.
+
+\emph{(C2) $2<a\le22b$.} As $S(a)-1\ge1$ and $2a^2b-2>0$, we have $\I\le-(2a^2b-2)+\cK(2b+4a)\le-(2a^2b-2)+90\cK b$. By \eqref{e:II}, $\II\le(2a^2b-2)+8$. Since $\Lambda\ge1$, $F_\xi\le90\Lambda\cK b+8\le91\Lambda\cK b$.
+
+\emph{(C3) $a>22b$.} Then $E\le2b+4a\le4.1a$. If $ab\ge\kappa$, then $\cK E\le\kappa\cdot4.1a\le4.1a^2b$ and $S(a)-1=1+2\log(a/2)\ge1+2\log(11B)\ge10$. So $\I\le-10(2a^2b-2)+4.1a^2b\le-15a^2b+20$ and $F_\xi\le\Lambda(-15a^2b+20)+2a^2b+6<0$. If $ab<\kappa$, then $b^2<ab/22<\kappa/22$, so $y\le0.1$ and $e\ge0.9$; moreover $\cD=-\frac2b(a-b)^2\le-1.8\frac{a^2}b$, the first term of $\I$ is $\le0$, and
+\[
+\cK E\le(b^2+9)4.1a\le4.5ab^2=4.5\,\frac{a^2}b\cdot\frac{b^3}a\le4.5\,\frac{a^2}b\cdot\frac{b^2}{22}\le0.01\kappa\frac{a^2}b .
+\]
+So $\I\le-1.6\kappa\frac{a^2}b$, while $\II\le2a^2b+6=2b^2\frac{a^2}b+6\le\frac\kappa{11}\frac{a^2}b+6$. Hence $F_\xi<0$.
+
+The regimes A, A', B and C cover all $a,b\ge0$, and Lemma~\ref{l:pointwise} is proved. \qed

@@ -1,0 +1,235 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+% Section 7 (Theorems 5 and 6) can be removed as a whole: replace \partthreetrue by \partthreefalse.
+\newif\ifpartthree
+\partthreetrue
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{innerthm}{Theorem}
+\newenvironment{lthm}[1]{\renewcommand\theinnerthm{#1}\innerthm}{\endinnerthm}
+\newtheorem{innercor}{Corollary}
+\newenvironment{lcor}[1]{\renewcommand\theinnercor{#1}\innercor}{\endinnercor}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cH}{\mathcal{H}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Volume inequalities for $k$-intersection bodies]{Volume inequalities for $k$-intersection bodies near the middle dimension and near ellipsoids}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A40; Secondary 42B10, 44A12, 52A30, 26D15}
+\keywords{Busemann intersection inequality, $k$-intersection body, polar centroid body, isotropic constant, Fourier transform of homogeneous functions, Riesz rearrangement inequality, stability}
+
+\begin{abstract}
+The $k$-intersection body $I_kK$ of an origin-symmetric star body $K\subset\R^n$ is the origin-symmetric star body, if there is one, whose section by every $k$-dimensional subspace $H$ has the $k$-dimensional volume of the section of $K$ by $H^\perp$. Koldobsky, Paouris and Zymonopoulou asked whether $|I_kK|\le|I_kB_K|$ for $k<n/2$, where $B_K$ is the centred ball of the same volume as $K$. This is known if $k$ divides $n$; the first open case is $(n,k)=(5,2)$. We prove sharp inequalities that hold for all star bodies, with equality only for ellipsoids. If $n=2k+1$, then $(|I_kK|/|I_kB_K|)^{n-1}\le|\Gamma^\circ B_K|/|\Gamma^\circ K|$, where $\Gamma^\circ K$ is the polar centroid body of $K$, and the intersection body of $I_kK$ has volume at most that of $I_kB_K$; both are necessary conditions for the conjecture. We also show that for all $n$ and all $k<n/2$ the conjecture holds for all star bodies $K$ whose symmetric difference with some ellipsoid has small volume, with a quadratic deficit; here $K$ need not be close to an ellipsoid in the Banach--Mazur distance. As a consequence it holds for all $K$ whose isotropic constant is close to that of the ball.\ifpartthree{} Finally, with a real parameter $k$ in place of the integer, the inequality holds for all star bodies if $n/k$ is close to an even integer, and we show that the ellipsoids attract nearby bodies under the iteration $K\mapsto I_kK$.\fi
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+All bodies in this paper are origin-symmetric star bodies $K\subset\R^n$, $n\ge2$, that is, $K=\{0\}\cup\{x\ne0:|x|\le\rho_K(x/|x|)\}$ with a positive, even and continuous radial function $\rho_K$ on $\sph$; $\|x\|_K=|x|/\rho_K(x/|x|)$. The volume of a set $A$ is $|A|$, the centred unit ball is $B$, $\omega_n=|B|$, and $B_K$ is the centred ball with $|B_K|=|K|$. For an integer $1\le k\le n-1$ the \emph{$k$-intersection body} $I_kK$ is the star body $L$, if there is one, with
+\[
+|L\cap H|_k=|K\cap H^\perp|_{n-k}\qquad\text{for every $k$-dimensional subspace }H .
+\]
+It is unique, and for $k=1$ it always exists and equals $\frac12IK$, where $IK$ is the intersection body of $K$ \cite[Section~4]{Kol05}. Koldobsky, Paouris and Zymonopoulou \cite[Question~3]{KPZ11} asked whether
+\begin{equation}\label{eq:conj}
+|I_kK|\le|I_kB_K|
+\end{equation}
+for all $K$ for which $I_kK$ exists. For $k=1$ this is Busemann's intersection inequality \cite{Bus53}. For $n/2<k<n$ the answer is negative \cite[Section~1.1]{Ivk}; for $k=n/2$ there is equality for every $K$. For $k<n/2$ we call \eqref{eq:conj} \emph{the conjecture}. It is known if $k$ divides $n$ \cite[Theorem~1]{Ivk}, for some classes of bodies with symmetry, and in an asymptotic form \cite{Ivk}, and for bodies close to the ball in the Banach--Mazur distance (Yaskin \cite[Theorem~5]{Yas24}). The first open case is $n=5$, $k=2$.
+
+Write $\hat f(\xi)=\int f(x)e^{-2\pi i\langle x,\xi\rangle}dx$. For a real number $0<k<n$ the Fourier transform of $\|x\|_K^{-n+k}$ is a function on $\R^n\setminus\{0\}$, homogeneous of degree $-k$ (see Section~\ref{s:prelim}), and we put
+\begin{equation}\label{eq:Vk}
+V_k(K)=\bigl|\{\xi\ne0:\ |(\|\cdot\|_K^{-n+k})^\wedge(\xi)|>1\}\bigr| .
+\end{equation}
+If $k$ is an integer and $I_kK$ exists, then $\rho_{I_kK}^k=\frac k{n-k}(\|\cdot\|_K^{-n+k})^\wedge$ on $\sph$ \cite[Theorem~4.6]{Kol05}, \cite[Lemma~2.4]{Ivk}. So $|I_kK|=(\frac k{n-k})^{n/k}V_k(K)$, and
+\begin{equation}\label{eq:ratio}
+\frac{|I_kK|}{|I_kB_K|}=\frac{V_k(K)}{V_k(B_K)} .
+\end{equation}
+We state most results for $V_k(K)$, which is defined for every $K$ and every real $k$. No sign of the Fourier transform is assumed.
+
+\subsection{Results}
+For $\beta>0$ let
+\[
+\Gamma_\beta^\circ K=\Bigl\{y\in\R^n:\ \int_K|\langle x,y\rangle|^\beta dx\le1\Bigr\}.
+\]
+For $\beta\ge1$ this is a dilate of the polar $L_\beta$-centroid body of $K$.
+
+\begin{lthm}{1}\label{thm:1}
+Let $0<\beta<2$, $\beta<n$ and $k=(n-\beta)/2$. For every origin-symmetric star body $K\subset\R^n$
+\begin{equation}\label{eq:thm1}
+V_k(K)^{2k}\,|\Gamma_\beta^\circ K|^\beta\ \le\ V_k(B_K)^{2k}\,|\Gamma_\beta^\circ B_K|^\beta ,
+\end{equation}
+with equality if and only if $K$ is a centred ellipsoid.
+\end{lthm}
+
+The condition says that $\frac n2-1<k<\frac n2$. The only integer in this range is $k=(n-1)/2$ for odd $n$.
+
+\begin{lcor}{1}\label{cor:1}
+Let $n=2k+1$ and suppose that $I_kK$ exists. Then
+\[
+\Bigl(\frac{|I_kK|}{|I_kB_K|}\Bigr)^{n-1}\le\frac{|\Gamma_1^\circ B_K|}{|\Gamma_1^\circ K|},
+\]
+with equality if and only if $K$ is a centred ellipsoid. For $(n,k)=(5,2)$ this is $(|I_2K|/|I_2B_K|)^4\le|\Gamma_1^\circ B_K|/|\Gamma_1^\circ K|$.
+\end{lcor}
+
+By the polar form of the Busemann--Petty centroid inequality \cite{LZ97} the right side is at least $1$, with equality only for centred ellipsoids. So the conjecture implies Corollary~\ref{cor:1}, and Corollary~\ref{cor:1} gives an unconditional bound of $|I_kK|$ in terms of a classical affine invariant. In general, $|\Gamma_\beta^\circ K|^\beta|K|^{n+\beta}$ is largest for centred ellipsoids for every $\beta>0$: for $\beta\ge1$ this is due to Lutwak and Zhang \cite{LZ97}, for $0<\beta<1$ to Adamczak, Paouris, Pivovarov and Simanjuntak \cite[Theorem~2.2]{APPS24}. So for all $0<\beta<2$ the inequality $V_k(K)\le V_k(B_K)$ would imply Theorem~\ref{thm:1}.
+
+For smaller $k$ there is a bound of the same kind, with an integral over $K$ in place of the volume of $\Gamma_\beta^\circ K$. It is an easy consequence of the sharp Hardy--Littlewood--Sobolev inequality on the sphere of Lieb \cite{Lie83}, in the form given by Beckner \cite{Bec93}.
+
+\begin{lthm}{2}\label{thm:2}
+Let $0<k<n/2$. For every origin-symmetric star body $K\subset\R^n$
+\[
+\Bigl(\frac{V_k(K)}{V_k(B_K)}\Bigr)^{2k/n}\le\ \min_{A\in\SL(n)}\frac{\int_K|Ax|^{n-2k}dx}{\int_{B_K}|x|^{n-2k}dx},
+\]
+with equality if and only if $K$ is a centred ellipsoid.
+\end{lthm}
+
+Let $L_K$ be the isotropic constant of $K$, $L_K^2=|K|^{-1-2/n}\bigl(\det\int_Kxx^Tdx\bigr)^{1/n}$; it is minimal for ellipsoids, and we write $L_B$ for the minimum. If $n$ is even and $k=\frac n2-1$, then $n-2k=2$ and the right side in Theorem~\ref{thm:2} is $(L_K/L_B)^2$. A lower bound for $|I_kK|$ in terms of $L_K$ is due to Koldobsky, Paouris and Zymonopoulou \cite[Theorem~1.3]{KPZ11}.
+
+\begin{lcor}{2}\label{cor:2}
+Let $n\ge4$ be even, $k=\frac n2-1$, and suppose that $I_kK$ exists. Then
+\[
+\frac{L_B}{L_K}\le\Bigl(\frac{|I_kK|}{|I_kB_K|}\Bigr)^{1/n}\le\Bigl(\frac{L_K}{L_B}\Bigr)^{1/k},
+\]
+and there is equality on either side only if $K$ is a centred ellipsoid.
+\end{lcor}
+
+The next result says that the conjecture becomes true after one more step.
+
+\begin{lthm}{3}\label{thm:3}
+Let $1\le k<n/2$ be an integer, $m=n-2k$, and suppose that $I_kK$ exists. Then $I_m(I_kK)$ exists, and
+\[
+|I_m(I_kK)|\le|I_m(I_kB_K)|,
+\]
+with equality if and only if $K$ is a centred ellipsoid. In particular, if $n=2k+1$, then the intersection body of $I_kK$ satisfies $|I(I_kK)|\le|I(I_kB_K)|$.
+\end{lthm}
+
+For $n=2k+1$ the last statement follows from \eqref{eq:conj} and Busemann's inequality for the body $I_kK$; here it is proved without \eqref{eq:conj}.
+
+Our last result in this group concerns all $k<n/2$. Let
+\[
+d(K)=\inf_E\frac{|K\,\triangle\,E|}{|K|},
+\]
+where $E$ runs over all centred ellipsoids. This distance is much weaker than the Banach--Mazur distance. For example, if $K$ is the union of a ball and a cone of small angle around a line, then $d(K)$ is small, but $\rho_K$ is large on a small part of $\sph$.
+
+\begin{lthm}{4}\label{thm:4}
+Let $n\ge2$ and $0<k<n/2$. There are $\delta,c>0$, depending only on $n$ and $k$, such that the following holds for every origin-symmetric star body $K\subset\R^n$.
+\begin{enumerate}
+\item[(a)] If $d(K)\le\delta$, then
+\[
+\frac{V_k(K)}{V_k(B_K)}\le\exp\bigl(-c\,d(K)^2\bigr),
+\]
+with equality if and only if $K$ is a centred ellipsoid. In particular, \eqref{eq:conj} holds if $I_kK$ exists. The exponent $2$ is optimal.
+\item[(b)] $d(K)^2\le\frac{4n^2}{n+2}\bigl(L_K^2/L_B^2-1\bigr)$. In particular, there is $\eta>0$, depending only on $n$ and $k$, such that \textup{(a)} applies to every $K$ with $L_K\le(1+\eta)L_B$.
+\end{enumerate}
+\end{lthm}
+
+For $(n,k)=(5,2)$ this is the conjecture in a neighbourhood of the ellipsoids. The neighbourhood in \cite[Theorem~5]{Yas24} is one in the Banach--Mazur distance, that is, for $\rho_K$ uniformly close to $\rho_E$. We do not compute $\delta$ and $c$. Theorem~\ref{thm:4} is a consequence of a more precise inequality for functions, Theorem~\ref{thm:loc}, which also gives a term for the part where $K$ is far from $E$.
+
+\ifpartthree
+\subsection{Real \texorpdfstring{$k$}{k} near \texorpdfstring{$n/m$}{n/m}, and iteration}\label{ss:part3}
+Theorems~\ref{thm:5} and~\ref{thm:6} are proved in Section~\ref{s:part3}. They are not used in the other parts of the paper.
+
+If $n/k$ is an integer, then $V_k(K)\le V_k(B_K)$ holds for all star bodies $K$, also for real $k$, if the Fourier transform in \eqref{eq:Vk} is nonnegative or if $n/k$ is even \cite[Section~3]{Ivk}. The following theorem gives open intervals of real $k$.
+
+\begin{lthm}{5}\label{thm:5}
+Let $n\ge2$ and let $m\ge4$ be an even integer. There is $\eps>0$ such that for every real $k$ with $|k-\frac nm|\le\eps$ and every origin-symmetric star body $K\subset\R^n$
+\[
+V_k(K)\le V_k(B_K),
+\]
+with equality if and only if $K$ is a centred ellipsoid.
+\end{lthm}
+
+For $n\ge3$ these seem to be the first real $k$ with $n/k\notin\mathbb Z$ for which the inequality is known for all star bodies. For $n=2$ it holds for all $0<k<1$ by Lieb's inequality on the circle \cite{Lie83}. Since $\eps$ is not explicit, Theorem~\ref{thm:5} does not reach a pair of integers $(n,k)$ with $k\nmid n$.
+
+\begin{lthm}{6}\label{thm:6}
+Let $n\ge2$ and let $k<n/2$ be a positive integer.
+\begin{enumerate}
+\item[(a)] If $I_kK$ and $I_k(I_kK)$ exist, then
+\[
+\frac{|I_k(I_kK)|}{|I_kK|^{(n-k)/k}}\ \ge\ \frac{|I_kK|}{|K|^{(n-k)/k}},
+\]
+and in the case of equality $I_k(I_kK)$ is a dilate of $K$.
+\item[(b)] There is $\delta>0$, depending only on $n$ and $k$, such that $d(I_k^jK)\to0$ as $j\to\infty$ for every $K$ with $d(K)\le\delta$ for which all iterates $I_k^jK=I_k(\cdots I_k(I_kK))$ exist.
+\end{enumerate}
+\end{lthm}
+
+For $k=1$ all iterates exist. In this case Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11} proved the convergence for bodies close to the ball in the Banach--Mazur distance, and Milman, Shabelman and Yehudayoff \cite{MSY25} proved that $I(IK)=cK$ only for centred ellipsoids. Theorem~\ref{thm:6} is a special case of a statement for functions and all real $0<k<n/2$, see Theorem~\ref{thm:iter}. If all bodies were attracted by the ellipsoids, the conjecture would follow from Theorem~\ref{thm:6}(a).
+\fi
+
+\subsection{On the proofs}
+Theorem~\ref{thm:1} combines Plancherel's formula with rearrangement on the Fourier side. Let $u$ be the Fourier transform of $\|\cdot\|_K^{-n+k}$. All its superlevel sets are dilates of one set, and the energy $\int_\Gamma\int|u(x+y)-u(x)|^2dx\,dy$ is, up to a constant, $\int_\Gamma\int_K|\langle x,y\rangle|^\beta dx\,dy$. The Riesz rearrangement inequality gives a lower bound for this energy in terms of $V_k(K)$ and $|\Gamma|$, and we choose the best body $\Gamma$, a dilate of $\Gamma_\beta^\circ K$. This is the argument of Haddad and Ludwig \cite{HL24} for affine fractional Sobolev inequalities, applied to a function that is not integrable; the identity between the $L^2$ fractional energy and the centroid functional of $|\hat u|^2$ is known for functions in $L^2$ \cite{FLZ26,Lan26}. The kernel $|\langle x,y\rangle|^\beta$ and Plancherel's formula limit the method to $0<\beta<2$.
+
+Theorem~\ref{thm:3} is a rearrangement inequality for the convolution of $\|\cdot\|_K^{-n+k}$ with itself, and the choice of $\{\|\cdot\|_K^{-n+k}*\|\cdot\|_K^{-n+k}>1\}$ as the second set.
+
+Theorem~\ref{thm:4} follows the scheme of Bianchi and Egnell for the stability of sharp inequalities, as it was used by Christ \cite{Chr14} for the Hausdorff--Young inequality. The problem is invariant under $\GL(n)$, and the ellipsoids form one orbit. After a linear change of variables the function $\rho_K^{n-k}$ is $1+\ph$ with $\ph$ orthogonal to the spherical harmonics of degree $0$ and $2$. The operator $T_k$ that maps $\rho_K^{n-k}$ to the Fourier transform of $\|\cdot\|_K^{-n+k}$ on $\sph$ has a spectral gap on harmonics of degree at least $4$. The difficulty is that the natural norm of $\ph$ is $L^p$ with $p=\frac n{n-k}<2$, where the functional has no second-order expansion; for this we use elementary inequalities as in \cite{Chr14,FZ22}.
+
+As far as we know, Theorems~\ref{thm:1}, \ref{thm:3} and \ref{thm:4}\ifpartthree{} and Theorems~\ref{thm:5} and~\ref{thm:6}(b) (for $k\ge2$, or in the volume metric)\fi{} are new. Theorem~\ref{thm:2} and the upper bound in Corollary~\ref{cor:2} are consequences of the known inequality of Lieb and Beckner. The conjecture for $k\nmid n$ remains open.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Homogeneous functions}
+Let $\sigma$ be the normalized surface measure on $\sph$ and $\cH_l$ the space of spherical harmonics of degree $l$. Functions on $\sph$ are real and even. Norms $\|\cdot\|_p$ of functions on $\sph$ are taken with respect to $\sigma$. For $f\in L^1(\sph)$ and $0<k<n$ let
+\[
+f_{[k]}(x)=|x|^{-n+k}f(x/|x|).
+\]
+For $f\in C^\infty(\sph)$ the Fourier transform of $f_{[k]}$ is a $C^\infty$ function on $\R^n\setminus\{0\}$, homogeneous of degree $-k$ \cite[Section~3.3]{Kol05}, and we denote its restriction to $\sph$ by $T_kf$. On $\cH_{2j}$ the operator $T_k$ is multiplication by $\lambda_km_j$, where
+\begin{equation}\label{eq:mult}
+\lambda_k=T_k1=\pi^{\frac n2-k}\frac{\Gamma(k/2)}{\Gamma((n-k)/2)}>0,\qquad m_0=1,\quad m_j=m_j(k)=(-1)^j\prod_{i=0}^{j-1}\frac{2i+k}{2i+n-k}.
+\end{equation}
+Let $\Lambda=\Lambda_k=T_k/\lambda_k$. For $0<k<n/2$ we have $|m_{j+1}|<|m_j|$, $|m_1|=\frac k{n-k}$, and $T_k$ is injective on even functions. We put
+\[
+p=\frac n{n-k}\in(1,2),\qquad q=\frac nk\in(2,\infty),\qquad\frac1p+\frac1q=1 .
+\]
+
+\begin{lemma}\label{lem:Lp}
+Let $0<k<n/2$. Then $T_k$ extends to a bounded operator $L^p(\sph)\to L^q(\sph)$, $L^2(\sph)\to L^q(\sph)$ and $L^p(\sph)\to L^2(\sph)$, with $\widehat{f_{[k]}}(\xi)=|\xi|^{-k}T_kf(\xi/|\xi|)$. More precisely, $\|T_kf\|_q\le\lambda_k\|f\|_2$ for $f\in L^2(\sph)$, with equality only if $f$ is constant, and $\|T_kf\|_2\le\lambda_k\|f\|_p$ for $f\in L^p(\sph)$.
+\end{lemma}
+
+\begin{proof}
+Since $|\{|f_{[k]}|>t\}|=\omega_nt^{-p}\|f\|_p^p$, the function $f_{[k]}$ belongs to $L^{p,\infty}(\R^n)$. By real interpolation between $L^1\to L^\infty$ and $L^2\to L^2$ the Fourier transform maps $L^{p,\infty}(\R^n)$ to $L^{q,\infty}(\R^n)$, as $1<p<2$. Here $\widehat{f_{[k]}}$ is homogeneous of degree $-k=-n/q$, and its quasi-norm in $L^{q,\infty}(\R^n)$ is $\omega_n^{1/q}$ times the $L^q(\sigma)$ norm of its restriction to $\sph$. This gives the first bound and the first formula.
+
+For the second statement, let $N=n-1$, $s=k/n\in(0,\frac12)$ and $\gamma_l=\prod_{i<l}\frac{i+k-s}{i+n-k-1+s}$. By the sharp Hardy--Littlewood--Sobolev inequality on the sphere, \cite{Lie83}, in the form of \cite[Theorem~1]{Bec93},
+\begin{equation}\label{eq:beckner}
+\sum_l\gamma_l\,\|g_l\|_2^2\le\|g\|_p^2\qquad\text{for }g=\sum_lg_l\in L^p(\sph),\ g_l\in\cH_l ,
+\end{equation}
+since the exponent $\frac{2N}{2N-\mu}$ with $\mu=2k-2s$ equals $p$. We claim that $m_j^2<\gamma_{2j}$ for $j\ge1$. The factors $i=2r$ and $i=2r+1$ of $\gamma_{2j}$ give together $\frac{(x-s)(x+1-s)}{(y-1+s)(y+s)}$ with $x=2r+k$ and $y=2r+n-k$, and
+\[
+y^2(x-s)(x+1-s)-x^2(y-1+s)(y+s)=(x+y)(1-2s)\Bigl(xy-\frac{k(n-k)}n\Bigr)>0,
+\]
+because $xy\ge k(n-k)$; here we used $y-x=n-2k=n(1-2s)$. So for even $g\in L^p(\sph)$, $\|T_kg\|_2^2=\lambda_k^2\sum_jm_j^2\|g_{2j}\|_2^2\le\lambda_k^2\|g\|_p^2$, with equality only if $g$ is constant. By duality $\|T_kf\|_q\le\lambda_k\|f\|_2$. If there is equality, let $v=T_kf\ne0$ and $g=|v|^{q-2}v$. Then $\|v\|_q^q=\int vg\,d\sigma=\int f\,T_kg\,d\sigma\le\|f\|_2\|T_kg\|_2\le\lambda_k\|f\|_2\|g\|_p=\|v\|_q^q$. So $g$ is constant, hence $v$ and $f$ are constant.
+\end{proof}
+
+\subsection{Bodies and linear maps}\label{ss:linear}
+For a star body $K$ let $f_K=\rho_K^{\,n-k}$; so $(f_K)_{[k]}=\|\cdot\|_K^{-n+k}$. Since $|\{x:|h(x)|>1\}|=\omega_n\|h|_{\sph}\|_{n/a}^{n/a}$ for a homogeneous function $h$ of degree $-a<0$,
+\begin{equation}\label{eq:VR}
+V_k(K)=\omega_n\|T_kf_K\|_q^q,\qquad|K|=\omega_n\|f_K\|_p^p,\qquad\frac{V_k(K)}{V_k(B_K)}=R(f_K)^q,\qquad R(f)=\frac{\|\Lambda f\|_q}{\|f\|_p}.
+\end{equation}
+For $A\in\GL(n)$ let $f^A(\theta)=|A\theta|^{-n+k}f(A\theta/|A\theta|)$, so that $(f^A)_{[k]}=f_{[k]}\circ A$. Integration in polar coordinates and the change of variables $x\mapsto Ax$ give
+\begin{equation}\label{eq:GL}
+\|f^A\|_p^p=|\det A|^{-1}\|f\|_p^p,\qquad\widehat{(f^A)_{[k]}}=|\det A|^{-1}\widehat{f_{[k]}}\circ A^{-T},\qquad\|T_kf^A\|_q^q=|\det A|^{1-q}\|T_kf\|_q^q .
+\end{equation}
+So $R(f^A)=R(f)$. If $E=\{|Ax|\le1\}$ is an ellipsoid, then $f_E=1^A$, and $f_{MK}=(f_K)^{M^{-1}}$. Since $R(1)=1$, $V_k(E)=V_k(B_E)$ for every centred ellipsoid $E$, and $V_k(MK)/V_k(B_{MK})=V_k(K)/V_k(B_K)$ for $M\in\GL(n)$.

@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 89 (72 answered positively or constructively, 17 disproved).
 - **Partially solved in this repository:** 73 (the question itself remains open).
 - **Open, with no verified result of this project:** 2 (1 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 150 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 152 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -66,7 +66,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N054 | partial | Principal-value Cauchy transform - complex measures vanish at zero linear density, and positive solutions are rectifiable | partial: for every finite complex measure ν, the points of zero linear density at which the principal-value Cauchy transform of ν exists and equals a given holomorphic function form a ν-null set, with no curvature or maximal-function hypothesis; so every … | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) |
 | N055 | partial | Nonzero reflectionless measures for the s-Riesz transform: mass at least R^(s/2+ε) in B(0,R) for 1 < s < 1.808 and 2 < s < 2.561, and a power lower bound for every s > 1 | partial: the answer to Question 10.4 of Jaye and Nazarov is yes for 1 < s < (1 + √97)/6 ≈ 1.808, for 2 < s < (1 + √17)/2 ≈ 2.561, and, if d ≤ 11, for 3 < s < (5 + √217)/6 ≈ 3.288: every nonzero measure μ on ℝᵈ with μ(B(x, r)) ≤ Λrˢ that is reflectionless for … | [Power growth of reflectionless measures for Riesz transforms](paper/reflectionless-growth/main.pdf) |
 | N056 | partial | Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 50, and in every dimension if s ≤ 13 or d−s ≤ 3 | partial: the answer is yes in ℝ^d for all non-integer s ∈ (1, d − 1) if d ≤ 50, and in every dimension if s ≤ 13 or d − s ≤ 3 (and for some further pairs). For these pairs the boundedness of the d Riesz kernels x_j/\|x\|^(s+1) on L²(μ), μ non-atomic, already … | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) |
-| N058 | partial | If the square function of a measure is bounded on L², then so are all singular integrals with odd kernels: direct proofs, without geometric energies, for dimensions 0 < s ≤ 1 | partial: the question is answered for 0 < s ≤ 1, in every dimension d ≥ 2. Let μ be a non-atomic locally finite measure on ℝᵈ for which the square function of Jaye, Nazarov and Tolsa is bounded on L²(μ) with norm N. Then μ(B(x, r)) ≤ C N rˢ, and ∫_Q \|∫_{y∈Q, … | — |
+| N058 | partial | If the square function of a measure is bounded on L², then so are all singular integrals with odd kernels: direct proofs, without geometric energies, for dimensions 0 < s ≤ 1 | partial: the question is answered for 0 < s ≤ 1, in every dimension d ≥ 2. Let μ be a non-atomic locally finite measure on ℝᵈ for which the square function of Jaye, Nazarov and Tolsa is bounded on L²(μ) with norm N. Then μ(B(x, r)) ≤ C N rˢ, and ∫_Q \|∫_{y∈Q, … | [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) |
 | N059 | disproved | Structure of phi-symmetric measures - yes on the line, no in the plane | answer NO in every dimension d ≥ 2 and YES on the line. The expected structure (sums of flat pieces over a discrete set that is symmetric about each of its points) fails for every admissible cut-off: the vertex set of the honeycomb, and the triangular lattice … | [On the structure of φ-symmetric measures: the line, the honeycomb, and growth in the plane](paper/phi-symmetric-measures/main.pdf) |
 | N060 | partial | Reflectionless measures for Riesz transforms of codimension below one - rich product families and concentric spheres | partial: the reflectionless measures are much richer than the known examples (Lebesgue measure, one hyperplane, equally spaced hyperplanes with equal weights). For measures invariant under d−1 translations, reflectionless for R^s is equivalent to a … | [Reflectionless measures for Riesz transforms of codimension smaller than one: product measures and concentric spheres](paper/reflectionless-products/main.pdf) |
 | N061 | solved | Coarse equidistribution of the argument for entire functions of small order | answer YES: let κ*(ρ) be the supremum of all κ such that for every entire function f of order ρ there are arbitrarily large r for which, for every sector S with vertex 0 and opening α, the values of f lie in S on at least the fraction κα/(2π) of the disc \|z\| … | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) |
@@ -276,7 +276,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-150 final papers (each passed two independent paper audits), 3157 pages in total.
+152 final papers (each passed two independent paper audits), 3199 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -351,7 +351,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution](paper/flotation-homothety-symmetric/main.pdf) | N123 | 16 | final |
 | [Neighbouring basins of the gradient flow of the Gaussian entire function potential](paper/gef-basins/main.pdf) | N065, N067 | 23 | final |
 | [Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function](paper/gef-deviations/main.pdf) | N078 | 25 | final |
-| [Rate functions for smooth linear statistics of zeros of the Gaussian entire function](paper/gef-linear-statistics/main.pdf) | — | 27 | in preparation |
+| [Rate functions for smooth linear statistics of zeros of the Gaussian entire function](paper/gef-linear-statistics/main.pdf) | — | 27 | final |
 | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) | N070, N071, N072 | 18 | final |
 | [Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice](paper/gef-zeros-weakly-correlated-lattice/main.pdf) | N063, N073 | 17 | final |
 | [One force, one solution in weak disorder: global solutions of the random Hamilton–Jacobi equation in dimensions three and higher](paper/global-solutions-weak-disorder/main.pdf) | N214 | 19 | final |
@@ -431,7 +431,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 44 | final |
 | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) | N089 | 23 | final |
 | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 11 | final |
-| [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) | — | 15 | in preparation |
+| [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) | N058 | 15 | final |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |
 | [Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces](paper/triangle-dissection/main.pdf) | — | 10 | final |
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 16 | final |

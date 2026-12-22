@@ -1,0 +1,203 @@
+Curated by Paata Ivanisvili
+
+# Constructor A — zygmund-exponent-3 (N133): the exponent β* and the thin-gap obstruction
+
+Problem N133 (F. L. Nazarov, Algebra i Analiz 5 (1993), no. 4, §3.4, remark after Corollary 3.7). Started Tuesday 22 December 2026, 04:25 PT. Times and md5 of the final version: `MAIN_READY.txt`.
+
+**Status: OBSTRUCTION, with a complete reduction (PARTIAL).** β* is not determined.
+
+- **Proved.**
+  - (1) *Growth lemma* (Lemma 1). A finite union of arcs without thin gaps can be enlarged by a fixed proportion of its measure at the cost exp(C R/|G|). This is the doubling lemma (ML1) of the earlier pass (paper `zygmund-exponent`, Problem 8.2) for all such sets.
+  - (2) *Reduction* (Theorem 2). β* equals the optimal exponent in a *thin-gap lemma* (THL): fill the thin gaps of a finite union of arcs, at a cost that depends on the measure of the union. A gap is thin if it is short compared with its two neighbouring components. So all other multi-scale structure is harmless, and the factor log 2K of the known bound for unions of K arcs can only come from thin gaps. The multi-scale dust problem of the earlier pass (paper `zygmund-exponent`, Problem 8.4) is a special case of THL that was known to be necessary for β* < 2; THL is necessary *and* sufficient.
+- **Known instances of THL** (Corollary 3): exponent 2 (Nazarov's theorem without loss, sheet N133); exponent 1 with a factor log 2K for K components; exponent 1 up to a logarithm for periodic Swiss cheese with at most n levels.
+- **Not claimed:** β* < 2, β* = 1, β* > 1; THL with any exponent below 2.
+- **Evidence for β* = 1** (heuristic, Section 5): every mechanism we know for making a function with spectrum of bounded R small on a large set gives measure ≲ C(R)/t at level e^{-t}. Numerics on small B₂ sets (Section 6) are consistent with this and cannot decide β*. Our expectation is β* = 1.
+
+## 1. Claims
+
+> **Notation.** 𝕋 = ℝ/ℤ, |·| is Lebesgue measure, e(x) = e^{2πix}. For Λ ⊂ ℤ, R(Λ) = sup_{r≠0} #{(λ,λ′) ∈ Λ² : λ − λ′ = r}; we assume 1 ≤ R(Λ) ≤ R. L²_Λ = {f ∈ L²(𝕋) : f̂(m) = 0 for m ∉ Λ}. For measurable E with |E| > 0, C(E,Λ) is the best constant in ‖f‖₂² ≤ C(E,Λ)∫_E|f|² (f ∈ L²_Λ). β* is the infimum of the β > 0 such that for every R there is B(R,β) with C(E,Λ) ≤ exp(B(R,β)|E|^{-β}) for all Λ with R(Λ) ≤ R and all measurable E with |E| > 0.
+>
+> **Arc-sets.** An *arc* is a closed arc of 𝕋 of positive length less than 1. An *arc-set* is a non-empty finite union of arcs, or 𝕋. If F ≠ 𝕋 is an arc-set, its *components* are its maximal arcs c (length ℓ_c), and its *gaps* are the components of 𝕋 ∖ F (open arcs). Every gap g lies between two components, its *neighbours* c and c′ (if F has one component, c = c′).
+>
+> **Thin gaps, closure.** Let 0 < θ ≤ 1/16. A gap g of F with neighbours c, c′ is *θ-thin* if |g| ≤ θ(ℓ_c + ℓ_{c′}) (for one component: |g| ≤ 2θℓ_c). F is *θ-thick* if F ≠ 𝕋 and F has no θ-thin gap. The map M_θ adds to F the closures of all its θ-thin gaps. Every application of M_θ that changes F lowers the number of components or produces 𝕋. So the sequence F, M_θF, M_θ²F, … becomes constant after at most #components steps. Its final value is the *θ-closure* cl_θ(F): either 𝕋 or a θ-thick arc-set containing F.
+>
+> **Lemma 1 (growth of thick arc-sets).** There is an absolute constant C₁ with the following property. Let 0 < θ ≤ 1/16, R ≥ 1, let Λ ⊂ ℤ with R(Λ) ≤ R, and let G be a θ-thick arc-set. There is an arc-set G₁ ⊃ G, depending only on G and θ, with |G₁| ≥ (1 + θ/16)|G| and
+> ∫_{G₁}|f|² ≤ exp(C₁R/|G|) ∫_G|f|²  for all f ∈ L²_Λ.
+>
+> **Theorem 2 (reduction to thin gaps).** Let 0 < θ ≤ 1/16 and β ≥ 1. The following are equivalent.
+> (i) For every R ≥ 1 there is B_R < ∞ with log C(E,Λ) ≤ B_R|E|^{-β} for all Λ with R(Λ) ≤ R and all measurable E ⊂ 𝕋 with |E| > 0.
+> (ii) (THL_β) For every R ≥ 1 there is A_R < ∞ with
+>  ∫_{cl_θ(F)}|f|² ≤ exp(A_R|F|^{-β}) ∫_F|f|²
+> for all Λ with R(Λ) ≤ R, all f ∈ L²_Λ and all arc-sets F.
+> Quantitatively: (i) implies (ii) with A_R = B_R; (ii) implies (i) with B_R = (C₂/θ)(A_R + R), C₂ absolute. The same holds for the uniform forms B(R/|E|)^β and A(R/|F|)^β. Consequently, for every fixed θ ∈ (0, 1/16],
+>  β* = inf{β ≥ 1 : THL_β holds}.
+>
+> **Corollary 3 (known instances of THL).** THL_2 holds. For arc-sets F with at most K components, ∫_{cl_θ(F)}|f|² ≤ exp(C(R/|F|) log 2K)∫_F|f|². In particular β* = 1 would follow from THL_1, and β* < 2 from THL_β for one β < 2.
+
+## 2. Claim ledger
+
+| # | Claim | Tag | Where |
+|---|---|---|---|
+| 1 | Lemma 1 (growth of θ-thick arc-sets, gain θ/16, cost exp(C₁R/\|G\|)) | [proved] | §4.2 |
+| 2 | Theorem 2, (i) ⇒ (ii) | [proved] (trivial) | §4.3 |
+| 3 | Theorem 2, (ii) ⇒ (i), and β* = inf{β : THL_β} | [proved] | §4.3 |
+| 4 | Corollary 3 | [proved] from the theorems on the sheet | §4.4 |
+| 5 | The mechanisms (C1)–(C7) give measure ≲ C(R)/t at level e^{-t} | [heuristic] | §5 |
+| 6 | For Mian–Chowla prefixes, the best sets of measure 0.1 and 0.05 found from 14 to 30 random starts are arcs; for other B₂ sets, at measures above their natural scale, unions of many arcs can beat the arc | [numerical] | §6 |
+| 7 | THL with an exponent below 2 | [open] | §7 |
+| 8 | THL for an arc with thin holes at L ≫ n levels, already for periodic positions | [open] | §7 |
+
+## 3. Facts used (with their source and hypotheses)
+
+All three are from the proof printed on sheet N133 (`problems/N133-…/problem.tex`, section "Our progress", theorem "The power 2 without loss"); that proof passed a hostile audit and a second check (`targets/hadamard-log-power/audit_hostile_A.md`, Section 7; `targets/hadamard-log-power/second_check_proposition_B.md`). Write v_s = f(· + s).
+
+**(F1) Few bad directions (Step 4 there).** If E′ ⊂ 𝕋 is measurable, |E′| > 0, and R(Λ) ≤ R, there is a subspace V ⊂ L²_Λ with dim V ≤ 4R/|E′| and ∫_{E′}|g|² ≥ ½|E′|‖g‖² for all g ∈ L²_Λ orthogonal to V.
+(Proof there: the off-diagonal part of (\hat{1_{E′}}(λ − λ′)) has squared Hilbert–Schmidt norm ≤ R|E′|, so it has at most 4R/|E′| eigenvalues below −|E′|/2.)
+
+**(F2) Local estimate (Step 1 there).** Let f ∈ L²(𝕋), f ≠ 0, be defined and finite at every point, let F ⊂ 𝕋 be measurable, n ≥ 1, κ ≥ 0, 0 < δ ≤ 1. Suppose that for all s₀,…,s_n ∈ [0,4δ] there is a unit vector a ∈ ℂ^{n+1} with ‖Σ_k a_k v_{s_k}‖ ≤ κ. Let J₁,…,J_M be arcs of length at most δ with |J_i ∩ F| ≥ ½|J_i|, almost no point lying in more than two of them. Then ∫_{∪J_i}|f|² ≤ C₀ⁿ(∫_F|f|² + κ²), C₀ absolute.
+
+**(F3) Bathtub reduction (proof of (b) and the remark "The factor log(2K)" there).** If f is a trigonometric polynomial in L²_Λ, |f|² is not constant, and E is measurable with |E| = μ ∈ (0,1), then F = {|f|² ≤ s} with |F| = μ exists, ∫_F|f|² ≤ ∫_E|f|², and F is an arc-set up to finitely many points. Trigonometric polynomials are dense in L²_Λ, so C(E,Λ) is the supremum of ‖f‖²/∫_E|f|² over them.
+
+We also use the conclusion of the theorem on the sheet, log C(E,Λ) ≤ C R²/|E|², and the bound for unions of K arcs, log C(E,Λ) ≤ C(R/|E|) log 2K (only for Corollary 3).
+
+## 4. Proofs
+
+### 4.1 Two facts about arc-sets
+
+(a) *A θ-thick arc-set G satisfies |G| ≤ 1/(1+2θ).* Each component is a neighbour of exactly two gaps (counted with multiplicity), so Σ_g (ℓ_{c(g)} + ℓ_{c′(g)}) = 2|G|. As no gap is thin, 1 − |G| = Σ_g|g| > θ·2|G|.
+
+(b) *The θ-closure is well defined.* If F has a θ-thin gap g between distinct components c, c′, then F ∪ ḡ merges c and c′; filling several thin gaps at once merges along chains. If F has one component and its gap is thin, M_θF = 𝕋. If M_θF ≠ F, M_θF has fewer components than F, or equals 𝕋. So M_θ^k F is constant for k ≥ #components(F). An arc-set with all gaps thick is a fixed point. Hence cl_θ(F) is 𝕋 or θ-thick, and F ⊂ cl_θ(F).
+
+### 4.2 Proof of Lemma 1
+
+Let G be θ-thick with components c = [a_c, b_c], ℓ_c = b_c − a_c, and let I(f) = ∫_G|f|².
+
+*The median scale.* For δ > 0 put φ(δ) = Σ_{c: ℓ_c ≥ 8δ} ℓ_c. This function is non-increasing and left-continuous, it takes finitely many values, φ(δ) = |G| for small δ, and φ(δ) = 0 for δ > max ℓ_c/8. Let δ* be the largest δ with φ(δ) ≥ |G|/2 (it exists and equals ℓ_{c₀}/8 for some c₀). Then
+(4.1) Σ_{ℓ_c ≥ 8δ*} ℓ_c ≥ |G|/2 and Σ_{ℓ_c ≤ 8δ*} ℓ_c ≥ |G|/2.
+The second inequality holds because φ(δ) < |G|/2 for δ slightly larger than δ*, and then {c : ℓ_c ≥ 8δ} = {c : ℓ_c > 8δ*}. Also δ* ≤ 1/8.
+
+*Relations between shifts.* Let n = ⌊16R/|G|⌋; then n ≥ 16. Let s₀,…,s_n ∈ [0,4δ*] and E′ = ∩_k(G − s_k). If ℓ_c ≥ 8δ* and x ∈ [a_c, b_c − 4δ*], then x + s_k ∈ c for all k. So E′ contains these arcs, and by (4.1)
+|E′| ≥ Σ_{ℓ_c ≥ 8δ*}(ℓ_c − 4δ*) ≥ ½ Σ_{ℓ_c ≥ 8δ*} ℓ_c ≥ |G|/4.
+Let V be the space of (F1) for E′; dim V ≤ 4R/|E′| ≤ 16R/|G|, so dim V ≤ n. The map a ↦ (⟨Σ_k a_k v_{s_k}, w⟩)_w, w in an orthonormal basis of V, has a non-trivial kernel in ℂ^{n+1}. Take a unit vector a in it and g = Σ_k a_k v_{s_k}; g ∈ L²_Λ (translation invariance) and g ⊥ V. Since E′ + s_k ⊂ G,
+‖g‖² ≤ (2/|E′|)∫_{E′}|g|² ≤ (2/|E′|)(n+1)Σ_k∫_{E′}|f(x+s_k)|²dx ≤ 2(n+1)²I/|E′| ≤ 8(n+1)²I/|G| =: κ².
+As n + 1 > 16R/|G| ≥ 16/|G|, κ² ≤ (n+1)³I/2.
+
+*The arcs.* For each component c let h_c = (θ/2)·min(ℓ_c, δ*), J_c⁻ = [a_c − h_c, a_c + h_c], J_c⁺ = [b_c − h_c, b_c + h_c]. Then:
+- |J_c^±| = 2h_c ≤ θδ* ≤ δ*.
+- h_c ≤ ℓ_c/32, so [a_c, a_c + h_c] ⊂ c and [b_c − h_c, b_c] ⊂ c, whence |J_c^± ∩ G| ≥ ½|J_c^±|.
+- J_c⁻ ∩ J_c⁺ = ∅, because ℓ_c > 2h_c.
+- If g is the gap between c and the next component c′ (c′ = c if there is one component), then J_c⁺ and J_{c′}⁻ meet only if |g| ≤ h_c + h_{c′} ≤ (θ/2)(ℓ_c + ℓ_{c′}). This is impossible, since g is not θ-thin.
+- Arcs of non-adjacent components are separated by at least one whole gap, and h_c < |g| for the gaps next to c.
+So the 2·#components arcs J_c^± are pairwise disjoint.
+
+*Applying (F2).* First let f be a trigonometric polynomial in L²_Λ, f ≠ 0 (if I(f) = 0 then f vanishes on G, hence f = 0 by Zygmund's theorem or simply by (F2) with κ = 0, and there is nothing to prove). By (F2) with F = G, δ = δ* and this n and κ,
+∫_{∪_c(J_c⁻ ∪ J_c⁺)}|f|² ≤ C₀ⁿ(I + κ²) ≤ C₀ⁿ(1 + (n+1)³)I.
+Let G₁ = G ∪ ∪_c(J_c⁻ ∪ J_c⁺), an arc-set depending only on G and θ. Then ∫_{G₁}|f|² ≤ (1 + C₀ⁿ(1 + (n+1)³))I ≤ exp(C₁R/|G|)I, because n ≤ 16R/|G| and n ≥ 16. For general f ∈ L²_Λ approximate by trigonometric polynomials in L²_Λ; both sides are continuous in L².
+
+*The gain.* The arcs J_c^± are disjoint and each meets 𝕋 ∖ G exactly in a half-open arc of length h_c, so |G₁ ∖ G| = Σ_c 2h_c = θΣ_c min(ℓ_c, δ*). By (4.1), Σ_c min(ℓ_c,δ*) ≥ Σ_{ℓ_c ≤ 8δ*} ℓ_c/8 ≥ |G|/16. Hence |G₁| ≥ (1 + θ/16)|G|. ∎
+
+### 4.3 Proof of Theorem 2
+
+*(i) ⇒ (ii).* ∫_{cl_θ(F)}|f|² ≤ ‖f‖² ≤ C(F,Λ)∫_F|f|² ≤ exp(B_R|F|^{-β})∫_F|f|².
+
+*(ii) ⇒ (i).* Fix R, Λ and E with |E| = μ ∈ (0,1) (for |E| = 1 there is nothing to prove).
+
+*Step 1: reduction to arc-sets.* By (F3) it suffices to show ‖f‖² ≤ exp(B_Rμ^{-β})∫_F|f|² for trigonometric polynomials f ∈ L²_Λ and arc-sets F with |F| = μ; adding or removing finitely many points changes neither side. (If |f|² is constant, ‖f‖² = μ^{-1}∫_E|f|² and log(1/μ) ≤ μ^{-β} ≤ B_Rμ^{-β}, since B_R ≥ 1.)
+
+*Step 2: the scheme.* Put F₀ = F. For i = 0,1,2,…: let G_i = cl_θ(F_i). If G_i = 𝕋, stop. Otherwise G_i is θ-thick (§4.1(b)), and we let F_{i+1} = (G_i)₁ be the set of Lemma 1. Then
+|F_{i+1}| ≥ (1 + θ/16)|G_i| ≥ (1 + θ/16)|F_i|, so |F_i| ≥ q^iμ and |G_i| ≥ q^iμ with q = 1 + θ/16.
+By §4.1(a) a θ-thick set has measure at most 1/(1+2θ) < 1, so the scheme stops at some index m with q^mμ ≤ 1.
+
+*Step 3: the chain.* By (ii) and Lemma 1, for every f ∈ L²_Λ,
+‖f‖² = ∫_{G_m}|f|² ≤ e^{A_R|F_m|^{-β}}∫_{F_m}|f|² ≤ e^{A_R|F_m|^{-β} + C₁R/|G_{m−1}|}∫_{G_{m−1}}|f|² ≤ … ≤ exp(Σ_{i=0}^m A_R|F_i|^{-β} + Σ_{i=0}^{m−1}C₁R|G_i|^{-1})∫_F|f|².
+Since β ≥ 1 and |G_i| ≤ 1, R|G_i|^{-1} ≤ R|G_i|^{-β}. So the exponent is at most
+(A_R + C₁R)μ^{-β}Σ_{i≥0}q^{-iβ} ≤ (A_R + C₁R)μ^{-β}·q/(q−1) ≤ (17·16/θ)·(A_R + C₁R)μ^{-β}·(1/16)… ≤ (C₂/θ)(A_R + R)μ^{-β}.
+(Indeed q/(q − 1) = (16 + θ)/θ ≤ 17/θ.) This is (i) with B_R = (C₂/θ)(A_R + R).
+
+The uniform forms are proved in the same way: replace A_R|F|^{-β} by A(R/|F|)^β and use R/|G_i| ≤ (R/|G_i|)^β (R ≥ 1).
+
+*The formula for β*.* By definition, β* is the infimum of the β for which (i) holds. By the equivalence it is the infimum of the β for which THL_β holds. ∎
+
+### 4.4 Proof of Corollary 3
+
+By the theorem on sheet N133, log C(E,Λ) ≤ CR²|E|^{-2}, so (i) and hence (ii) hold with β = 2. For F with at most K components, ∫_{cl_θ(F)}|f|² ≤ C(F,Λ)∫_F|f|² and log C(F,Λ) ≤ C(R/|F|)log 2K by the theorem for unions of arcs on the same sheet. ∎
+
+### 4.5 Remarks on the statements
+
+1. *What is new in Lemma 1.* The proof of the bound for unions of K arcs on the sheet grows every component by the same amount ℓ_min/16 per step, which is slow when the lengths are spread over many scales; this is one source of log K. Lemma 1 works at the *median* component length and lets every component grow by an amount proportional to min(ℓ_c, δ*). This gives a fixed proportion of the measure per step, as long as no gap is thin.
+2. *Why thin gaps are the only obstruction.* In the scheme of Theorem 2, thin gaps are the only reason why a step could fail to gain a fixed proportion: without them the extensions of neighbouring components do not collide. Theorem 2 makes this precise: filling all thin gaps at once (THL) is equivalent to the bound for all measurable sets.
+3. *THL is global.* The cost in THL is measured by |F|, not by the measures of the components of cl_θ(F). Applying a one-arc version of THL to each component separately would cost exp(A|F ∩ J|^{-β}) for each component J. That is too much when there are many small components, so we do not know whether the one-arc case suffices.
+4. *Lemma 1 is (ML1) for thick sets.* With D(G) = sup_f ‖f‖²/∫_G|f|², Lemma 1 gives D(G) ≤ exp(C₁R/|G|)·D(G₁) with |G₁| ≥ (1 + θ/16)|G|, for every θ-thick arc-set G. This is the doubling lemma (ML1) of the earlier pass (paper `zygmund-exponent`, Problem 8.2), without the logarithm, restricted to thick arc-sets.
+
+## 5. Which side is more likely? (heuristic)
+
+By the bathtub principle, β* = inf β with μ{|f| < e^{-t}} ≤ B(R,β)t^{-1/β} for all f with ‖f‖₂ = 1, spec f ⊂ Λ, R(Λ) ≤ R. We tried to produce large sublevel sets and always obtained measure ≲ C(R)/t.
+
+- (C1) *One deep zero* (Mandelbrojt; Erdős–Turán blocks): k ≍ t frequencies in [0, k²], level e^{-ck} on an arc of length ≍ 1/k. Measure ≍ 1/t; this is the extremal arc.
+- (C2) *Several zeros.* A block of k frequencies allows k − 1 vanishing conditions. A zero of order ν gives level e^{-t} on a length ≍ (ν/k²)e^{-t/ν}, and ν ↦ νe^{-t/ν} is convex for ν < t/2, so splitting the order over several points loses.
+- (C3) *Several blocks at one scale.* Smallness e^{-t} on an arc of length ≍ 1/t uses ≍ t frequencies in a window of length ≍ t². Since |Λ ∩ I| ≤ 1 + √(2R|I|), one window holds only O(√R) such blocks. Blocks at different scales give arcs of different lengths, and the longest one dominates.
+- (C4) *Small corrections by two-sided blocks* (the mechanism of the negative answer to Havin's question, sheet N128). A correction that creates a deep zero at a new point must be centred at the frequencies it corrects (otherwise the Lagrange factors grow like (distance/spacing)^{order}). So all corrections at one scale compete for one window, as in (C3).
+- (C5) *Sums over super-lacunary scales* f = Σ_j f_j(M_j x). Such sums keep R bounded; products do not. The values at different scales are nearly independent, so μ{|Σ_j f_j| < ε} ≲ min_j sup_w μ{|f_j − w| < ε}. Contact of high order between terms of very different scales is impossible, because their derivatives live at different scales.
+- (C6) *Approximate periodicity* (Λ in a Bohr set of width ε). Repeating the small set along the period shrinks the arc by the factor ε. Exact periodicity is a dilation and gives nothing new.
+- (C7) *Taylor regime* (many frequencies below 1/s for a set made of K grains of size s, as in the Hadamard example). K grains need K·J conditions, J ≈ t/log(1/(Ws)), from at most √(2RW) frequencies in [0,W]. Optimizing over W and s gives measure ≲ √R/t.
+
+For exact n-term exponential sums thin gaps are cheap: for polynomials of degree n, Bernstein–Walsh with the Green function of a set whose capacity is close to that of its hull costs e^{O(nΣ_jρ_j)} for thin holes of relative sizes ρ_j. All losses in the known proofs come from approximation errors (§7). **Our expectation: β* = 1.**
+
+## 6. Numerics (evidence only)
+
+Scripts in `code_A/` (double precision, grid of 2^14 or 2^15 points, one process with `nice -n 10`). For a fixed B₂-set Λ and a measure μ, we minimize λ_min(T_E) over sets E of measure μ by alternating between the lowest eigenvector f of T_E = (\hat{1_E}(λ−λ′)) and the sublevel set of |f|² of measure μ (bathtub). Each alternation does not increase λ_min. Starts: an arc, random unions of 2–12 arcs, thick Cantor sets with random hole positions, random sets. We report μ·(−log λ_min).
+
+- *Mian–Chowla prefixes* (the greedy B₂ sequence; 20, 24 and 28 elements). At μ = 0.1 and 0.05, the arc gave 1.553 and 1.440. Every multi-component local minimum found from 14 to 30 random starts was smaller: 1.20, 1.19, 1.41, 1.32 for 20 and 28 elements; 23.25/28.80 for 24 elements at μ = 0.05. (`run_0.05.txt`, `arcs_vs_others.txt`.)
+- *Erdős–Turán blocks* S_p, p = 23, 31. Near their natural scale (μ ≈ 0.006–0.016) the arc was best. At μ = 0.05, above the natural scale of S₂₃, unions of 10–32 short arcs gave up to 0.545 against 0.170 for the arc (`structure_et.txt`). The same happened for a random greedy B₂ set (0.924 against 0.779 at μ = 0.1). This is a finite-size effect: a block of p frequencies can only make arcs of length ≍ 1/p small, so a longer arc is wasted. For the same μ the Mian–Chowla arc gives a much larger value (1.44).
+- *Thick Cantor sets* (3 or 5 levels, ρ = 0.1, 0.2) never beat the arc of the same measure for the Mian–Chowla set.
+- *Precision.* Values with μ(−log λ_min) above about 0.035/μ… more precisely with λ_min below about 10^{-15} are unreliable in double precision; we therefore do not use μ = 0.03.
+
+These computations concern spectra of span ≤ 2000, where the known bound (R/μ)log 2N already allows a factor ≈ 8 over the arc. They cannot detect a power growth in 1/μ and do not decide β*.
+
+## 7. Why THL is hard; the smallest missing lemma
+
+*What the known tools give for THL.* Let F be an arc minus thin holes at L levels, of relative sizes ρ_j (Σρ_j ≲ 1), and n ≍ R/|F|.
+- Level by level (one application of (F2) per level, with the relation taken from the set filled so far) costs e^{Cn} per level, so e^{CnL}.
+- The union bound fills a batch of levels with Σρ_j ≤ 1/(Cn) in one step, so e^{Cn·min(L, Cn)}. This is the power 2 when L ≳ n.
+- For periodic positions, lattice shifts make all finer levels invisible, so one relation from F itself serves every level. The jump lemma then costs poly(n) per level (`targets/zygmund-exponent/constructor_B.md`, Theorem B9): e^{O(n log n) + L log(n²)}. This is the power 1 up to a logarithm only for L ≲ n. For L ≫ n (for example n² levels with ρ_j = n^{-2}) it gives n² log n again. **So THL is open even for periodic positions when L ≫ n.**
+- For random positions, no shift t larger than the finest scale keeps F: the n+1 points x + kt meet independent holes. So relations at coarse scales are only available from the filled set, and the approximation constant e^{Cn} of (F2) (or of the jump lemma with step multiplication) multiplies from level to level.
+
+*The "most shifts" device of the Hadamard proof.* In `paper/rademacher-fourier-exponent-two` (Lemma "relations") one only asks x + kt ∈ E for most k. After pigeonholing over the set J of good indices, the common set E′ has measure e^{-cn}|E|. For Hadamard gaps the number of bad directions is O(log(2/|E′|)) = O(n), and this is absorbed. Here it is 4R/|E′| = e^{cn}·4R/|E|. This is sharp for arcs: a Sidon block has ≍ 1/μ eigenvalues below even e^{-c/μ}·μ on an arc (`targets/zygmund-exponent/constructor_A.md`, Proposition 4.1). So this device fails as it stands. A possible way around: for sets E′ that are random thinnings of E at fine scales, the number of bad directions might be governed by the coarse structure of E′ rather than by |E′|. This would need a random-matrix bound for (\hat{1_{E′}}(λ−λ′)) that holds uniformly over all spectra with R(Λ) ≤ R. We did not attempt it.
+
+*Smallest missing lemma.* **THL_β for some β < 2** (Theorem 2(ii)), that is: the thin gaps of a finite union of arcs F can be filled at a cost exp(A_R|F|^{-β}). Its simplest open instances:
+- (a) F = I ∖ H, I an arc, H thin holes at L ≫ n levels, relative size 1/L per level, *periodic* positions;
+- (b) the same with independent uniformly random positions (paper `zygmund-exponent`, Problem 8.4, where L ≍ n and relative size 1/(n+1)).
+
+Evidence for THL_1: Bernstein–Walsh for exact exponential sums (§5), the periodic case with L ≤ n levels, and the absence of any counterexample mechanism. Evidence against: none found; the only losses we can identify are in the error terms of the approximation by exponential sums.
+
+## 8. Literature and novelty
+
+- Sheet N133, `paper/zygmund-exponent` (version 1.4), `targets/zygmund-exponent` (constructors A and B), `targets/zygmund-special-classes`, `targets/hadamard-log-power`, `paper/rademacher-fourier-exponent-two`, sheet N128 (negative answer to Havin's question), and the literature sweeps `catalog/recheck/sweep2_E1.md` (N133: no change) and `sweep3_F.md` (N133: no hit, searches up to 22 December 2026, 02:35 PT).
+- Lemma 1 and Theorem 2: **new as far as we can tell**. They are short consequences of the audited Steps 1 and 4 on sheet N133 together with the median-scale growth. Credit: the scheme of enlarging the set step by step and the relations between shifts are Nazarov's (1993); the median choice of the scale is taken from the proof of Proposition "one step" in `paper/rademacher-fourier-exponent-two`, where it is applied to densities; here it is applied to component lengths.
+- No paper improves β* ≤ 2 or the lower bound 1 (sheets and sweeps above).
+
+## 9. What an auditor should attack
+
+1. Lemma 1: the claim that the arcs J_c^± are pairwise disjoint, in particular for a set with one or two components and around the gap between the last and the first component on the circle; and the identity |G₁ ∖ G| = Σ_c 2h_c.
+2. Lemma 1: the inequality |E′| ≥ |G|/4 for *every* tuple s₀,…,s_n ∈ [0,4δ*], and the use of (F1) with the set E′ that depends on the tuple (the hypothesis of (F2) is a statement for each tuple separately, so this is allowed).
+3. The median scale (4.1): left-continuity of φ and the second inequality.
+4. Theorem 2: termination of the scheme (§4.1(a)) and the geometric sum; the case where cl_θ(F₀) = 𝕋 at once.
+5. §4.1(b): that M_θ terminates and that cl_θ(F) is θ-thick or 𝕋.
+6. The passage from trigonometric polynomials to all f ∈ L²_Λ in Lemma 1 and in (F3).
+
+## 10. Proposed sheet text (LaTeX)
+
+```latex
+\subsection*{Reduction to thin gaps}
+Let $0<\theta\le\frac1{16}$. A gap $g$ of a finite union of arcs $F\ne\mathbb T$ (a component of $\mathbb T\setminus F$) with neighbouring components $c,c'$ is \emph{$\theta$-thin} if $|g|\le\theta(|c|+|c'|)$. Filling all $\theta$-thin gaps and repeating until none is left gives the \emph{$\theta$-closure} $\mathrm{cl}_\theta(F)$, which is $\mathbb T$ or a union of arcs without $\theta$-thin gaps.
+\begin{theorem*}
+(a) There is an absolute constant $C$ such that every finite union of arcs $G$ without $\theta$-thin gaps has a finite union of arcs $G_1\supset G$ with $|G_1|\ge(1+\frac\theta{16})|G|$ and $\int_{G_1}|f|^2\le e^{CR(\Lambda)/|G|}\int_G|f|^2$ for all $f\in L^2_\Lambda$.
+(b) For $\beta\ge1$ the bound $\log C(E,\Lambda)\le B_R\,\mu(E)^{-\beta}$ for all measurable $E$ holds if and only if
+\[
+\int_{\mathrm{cl}_\theta(F)}|f|^2\le e^{A_R|F|^{-\beta}}\int_F|f|^2\qquad(f\in L^2_\Lambda)
+\]
+for all finite unions of arcs $F$, with $A_R$, $B_R$ depending only on $R$, $\theta$ and each other. So $\beta^*$ is the optimal exponent in this thin-gap inequality.
+\end{theorem*}
+\emph{Proof in brief.} (a) Take the median component length $8\delta$ (half of $|G|$ lies in components of length $\ge8\delta$, half in components of length $\le8\delta$). All $n+1\asymp R/|G|$ shifts in $[0,4\delta]$ keep the long components up to their last $4\delta$, so they intersect in measure $\ge|G|/4$ and have a small combination; the local estimate of the proof of the power $2$ then extends every component $c$ by $\frac\theta2\min(|c|,\delta)$ on both sides, and thick gaps keep these extensions disjoint. (b) Alternate closure and (a); the measure grows geometrically, so the costs form a geometric series. The converse is trivial.
+\emph{Consequence.} The only obstruction to $\beta^*<2$ (and to dropping $\log(2K)$) is the filling of thin gaps at many scales; the multi-scale dust above is the typical case. The thin-gap inequality holds with exponent $2$, and with exponent $1$ and a factor $\log 2K$ for $K$ arcs. It is open with any exponent below $2$, already for an arc with periodic thin holes at $L\gg R/|F|$ levels.
+```

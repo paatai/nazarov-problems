@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/square-function-direct
 
-## Final version (22 December 2026, 05:55 PT): fixes of the two paper audits
+## Final version (22 December 2026, 05:53 PT): fixes of the two paper audits
 
 From draft 1, the audited text (`main.tex` md5 c1622ab8d073ffb257bb3296e0a6b90c, 752 lines, 14 pages, 24 references), to the final text (md5 9f276f10134c521d265dbf98b37691e7, 768 lines, 15 pages, 28 references).
 Audit 1: ACCEPT WITH FIXES, fatal 0, major 0, minor 10 (M1–M10). Audit 2: ACCEPT WITH FIXES, fatal 0, major 0, minor 8 (m1–m8). All 18 points are applied. No theorem, constant or number of a statement or equation changed. In the proofs three places changed, all of them small: M7 = m7, M8, M9.

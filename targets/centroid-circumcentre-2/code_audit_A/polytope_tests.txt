@@ -1,0 +1,5 @@
+D_d for d=2..6: [np.float64(0.1666667), np.float64(0.1835034), np.float64(0.1893457), np.float64(0.1923324), np.float64(0.1941484)]  1-sqrt(2/3)= 0.1835034
+d=2: n*int(h1+h2)/|P| >= 1: random min 1.001896, after local search 1.000000;  2(d-1)*b_1 >= 1: random min 1.000811, after local search 1.000000
+d=3: n*int(h1+h2)/|P| >= 1: random min 1.357363, after local search 1.121558;  2(d-1)*b_1 >= 1: random min 1.507133, after local search 1.126327
+d=4: n*int(h1+h2)/|P| >= 1: random min 2.141708, after local search 1.461502;  2(d-1)*b_1 >= 1: random min 2.227946, after local search 1.395122
+d=5: n*int(h1+h2)/|P| >= 1: random min 2.141141, after local search 1.454965;  2(d-1)*b_1 >= 1: random min 2.511062, after local search 1.658632

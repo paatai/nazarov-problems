@@ -1,0 +1,11 @@
+(1) |v|=0.0: Q^+(M,M)/(nu M) = 1.00000000
+(1) |v|=0.7: Q^+(M,M)/(nu M) = 1.00000000
+(1) |v|=1.5: Q^+(M,M)/(nu M) = 1.00000000
+(1) |v|=3.0: Q^+(M,M)/(nu M) = 1.00000000
+(2) errors 4.3e-14 2.1e-14; 8.8e-16; p.q 1.4e-15
+(3) p=1.2: sup over theta<=pi/2 1.06; sup over theta>=.2 1.46
+(3) p=2.0: sup over theta<=pi/2 1.19; sup over theta>=.2 3.14
+(3) p=2.8: sup over theta<=pi/2 1.25; sup over theta>=.2 4.36
+(3) p=6.0: sup over theta<=pi/2 1.33; sup over theta>=.2 6.76
+(4) min of probability/d = 1.029 (>=1)
+(5) T_+=2T_- at M=1.938967, sqrt((9+4 sqrt6)/5)=1.938967

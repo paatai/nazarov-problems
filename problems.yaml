@@ -1894,6 +1894,8 @@ problems:
   - label: J. Mateu, L. Prat, J. Verdera, J. Reine Angew. Math. 578 (2005); for s < 1 the s-Riesz transform alone implies the Wolff energy condition
     url: https://doi.org/10.1515/crll.2005.2005.578.201
     locator: Lemma 2.1, Section 4
+  papers:
+  - square-function-direct
   target: square-function-sio-direct
   progress: partial
   result: partial

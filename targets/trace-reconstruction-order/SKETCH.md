@@ -138,3 +138,18 @@ sigma exists with L ~ s^2 log s (elementary; replaces Borwein–Erdelyi–Kos).
    binomial pmfs (or a pmf and a binomial tail). Vanishing moments + Newton's formula + finite differences of negative
    binomial pmfs (ell^1 bound via convolution of i.i.d. unimodal pieces) give the error (C L S/sqrt(s m_0))^s.
 4. Bad event: a cluster with x-span > 4k m_0/p: probability exp(-k m_0).
+
+### 4.1 Details fixed (05:53 PT)
+- Type rule checked by script (/tmp/n203ord/check_typerule.py, 30 random instances, b <= 3).
+- The class sum needs only ell^1 norms: Newton gives |Sum sigma_c h(c)| <= |sigma|_1 C(L-2,s-1) Sum_l |Delta^s h(l)|; the
+  points z = o_I - delta' + rho + lS are distinct over (I, rho, l), so the sum over them is a full ell^1 norm of
+  Delta_S^s(u v); Leibniz + sum over the right neighbour give Sum_i C(s,i) |Delta^i nu_{m1}|_1 |Delta^{s-i} nu_{m2}|_1.
+  ell^1 bound: nu_m = nu_{m_1} * ... * nu_{m_i}, unimodal pieces: |Delta_S nu|_1 = 2S max nu <= 2S C_p / sqrt(m/(2i)).
+- Padding factor Phi(a) = P(Bin(n-1-a,p) <= c-1): Delta_1 Phi(a) = nu_c(n-1-a), so sup bounds follow.
+- Parameters: b = ceil(log2(k+1)), K ~ n^{1/(2^b-1)}/9, m_0(j) = p K S_{j-1}^2/(16k), D_0 = 4k m_0/p <= K S_{j-1}^2/4,
+  s ~ (K/k)^{1/3}/(A (log n)^{2/3}), L = ceil(16 s^2 log2(4s)). Error <= exp(C k log k + 2 log n - s).
+- Result: |E_x f - E_y f| <= exp(-n^{1/(7k)}) for 1 <= k <= log n/(50 log log n), n >= n_0(q); for k = 1 the precise
+  form is exp(-c n^{1/3} (log n)^{-2/3}).
+- Secondary: Proposition "rigid pairs" (two distinct finite 0/1 sequences cannot have all pair products with equal zeroth
+  and first moments), full proof via |F|^2 = |G|^2 and equal phase derivatives on the circle.
+Now writing blind_statements_A.md and constructor_A.md.

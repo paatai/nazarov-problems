@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 of paper/square-function-direct (draft 1)
 
-- **Audited file:** `main.tex`, md5 c1622ab8d073ffb257bb3296e0a6b90c (14 pages); the same at the end of the audit. Final version of this report: 05:51 PT, 22 December 2026.
+- **Audited file:** `main.tex`, md5 c1622ab8d073ffb257bb3296e0a6b90c (14 pages). While this report was being finished, `main.tex` was replaced by a merged version (md5 9f276f10134c521d265dbf98b37691e7); it was read too, see Section 8. Final version of this report: 05:53 PT, 22 December 2026.
 - **Verdict: ACCEPT WITH FIXES.** 0 FATAL, 0 MAJOR, 10 MINOR.
 - Every proof was derived again line by line, also the parts that neither the hostile audit nor the blind reconstruction of the target covers. No gap and no error was found. The fixes concern the title, credits, wording and one trivial hypothesis.
 - **Fixes:** `code_audit1/fixes.diff` (md5 6d47cabe84d2c476de4464674661484d, `patch -p1` in the paper folder; 13 replacements, exact old and new texts in `code_audit1/make_fixes.py`). Tested on a copy: applies, three runs of pdflatex without warnings, overfull boxes or undefined references, 14 pages.
@@ -67,3 +67,12 @@ int_Q int_0^infty |int_Q t^{-1} eta(|x-y|/t) dmu(y)|^2 dt/t dmu(x) <= C(eta) N^2
 ## 7. House style
 
 Author line, pdfauthor and the acknowledgment sentence are exact; "As far as we know" occurs once; no other names of tools or companies; every reference is cited, every reference label is defined.
+
+## 8. The merged version (`main.tex` md5 9f276f10134c521d265dbf98b37691e7, 15 pages)
+
+This version contains all 13 replacements of `fixes.diff` and further changes. It was compared with the audited file line by line, and every additional change was read:
+- 1.1: the hypotheses on phi in the theorem of the source; the remark that the growth condition in (iv) is needed and stands in Theorem 1.2 of the source, not in its Theorem 1.3. Correct.
+- 1.2: for s = 1 the kernel with psi = 1 is enough, so (ii) may be read with psi smooth on [0,infinity). Correct.
+- 1.4: the theorem of David and Semmes for regular measures; a second proof of Theorem 1.2 for d = 2 through the Jones energy; the case d-1 <= s < d; the square function of densities for regular measures. Correct; arXiv:2402.08615v2 (Corollary 1.4), arXiv:1401.3382 and arXiv:1602.02821 (main results) were opened, the data of the three new references agree with Crossref.
+- Abstract: "the proof is short". Correct.
+Sections 2-7 differ from the audited version only by M7, M8 and M9. Three runs of pdflatex: no warnings, no overfull boxes. **Verdict for this version: ACCEPT.** `optional_1.diff` applies to it as well (15 pages, no warnings).

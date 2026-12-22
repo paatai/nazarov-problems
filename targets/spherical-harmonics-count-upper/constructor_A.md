@@ -8,7 +8,7 @@ Target `spherical-harmonics-count-upper`. First version 22 December 2026 (Pacifi
 
 Let $\mathcal H_n$ be the space of real spherical harmonics of degree $n$ on $S^2$, $N(f)$ the number of connected components of $Z(f)=\{f=0\}$ and $D(f)$ the number of nodal domains (components of $S^2\setminus Z(f)$),
 $$\kappa_N=\limsup_{n\to\infty}\frac1{n^2}\max_{0\ne f\in\mathcal H_n}N(f),\qquad \kappa_D=\limsup_{n\to\infty}\frac1{n^2}\max_{0\ne f\in\mathcal H_n}D(f).$$
-$j_1<j_2<\dots$ are the positive zeros of $J_0$ ($j_1=2.40482\ldots$, $j_2=5.52007\ldots$), and $\theta_n\in(0,\frac\pi2]$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$.
+$j_1=j_{0,1}=2.40482\ldots$ is the first zero of $J_0$, and $\theta_n\in(0,\frac\pi2]$ is the smallest zero of $\theta\mapsto P_n(\cos\theta)$.
 
 Known before: $\frac14+0.00108\le\kappa_N\le4/j_1^2-\delta=0.6916\ldots-\delta$ with a tiny $\delta$. The upper bound is the bound for nodal *domains* (Pleijel; $\delta$: Bourgain, Steinerberger, Donnelly). No better upper bound for components was known.
 
@@ -216,7 +216,8 @@ $G$ has the real period $2t_0\ne0$. But $G(t)=J_0(\sqrt{d^2+t^2})\to0$ as $t\to+
 
 By Lemma 3.5 the points $q_i$, $i$ typical for $C$, are more than $\frac R{2n}$ apart on the circle $C$ of length $2\pi$. So for large $k$ and almost every $C$ their number is at most $\max(1,\frac{4\pi n}R)=\frac\pi{10}\eta n<\eta n$. This contradicts (3.3). $\square$
 
-*Remark.* Only (3.1) and (3.2) use that the $K_i$ are almost minimal. The proof shows that a fixed solution pattern can be repeated at bounded distances, at a positive proportion of places, only if its restrictions to lines are compatible with this; the hexagonal and the square pattern have components whose length exceeds the minimum by a fixed factor.
+*Remarks.* 1. Almost minimality of the $K_i$ is used only for (3.1) and (3.2).
+2. The $\varepsilon$ of the theorem is necessarily very small for small $\eta$, at least as far as local arguments go: the function $\cos x+\cos(\frac x2+\frac{\sqrt3}2y)+\cos(\frac x2-\frac{\sqrt3}2y)$ solves $\Delta u+u=0$, it has one component of $\{u=0\}$ in each cell of area $8\pi^2/\sqrt3$ (this would be $0.2756n^2$ on the sphere), and the length of these components is only $1.0004$ times the minimal length $2\pi j_1$ [numerical]. So the proof of (b) gives only a tiny improvement of $1/j_1$, and none is claimed.
 
 ---
 
@@ -244,8 +245,10 @@ For every $x$ the function $t\mapsto f(x+te)$ is a nonzero exponential sum with 
 ## 5. Bearing on the question
 
 - N089 asks for the sharp asymptotic constant $\kappa_N$ in the upper bound for the number of nodal components. The known interval shrinks from $[0.25108,\,0.6916)$ to $[0.25108,\,0.41583)$. For the first time the upper bound for components is not the one for domains, and by Corollary 2(a) the two problems have different answers.
-- The value of $\kappa_N$ stays open. Theorem 3 shows that the length argument alone cannot give it.
-- *How much room is left?* Locally, for solutions of $\Delta u+u=0$ in the plane, the same argument bounds the density of components by $\frac1{4\pi j_1}=0.0331$ per unit area; the best pattern I know is the square grid with all crossings opened with the same sign, $\frac1{4\pi^2}=0.0253$, i.e. $n^2/\pi=0.318n^2$ on the sphere. A short random search on flat tori (eigenspaces with 4 and 6 pairs of frequencies) found no better pattern [numerical, no proof]. So the bound $\frac1{j_1}$ is at most a factor $1.31$ above what local arguments could give; the remaining gap to $\frac14$ is global.
+- The value of $\kappa_N$ stays open. Theorem 3 shows that $1/j_1$ is not the value.
+- *What local arguments can give at best.* For every $R$ the function
+$$u(x,y)=\sin\tfrac x{\sqrt2}\,\sin\tfrac y{\sqrt2}+\varepsilon\cosh x\,\cos(\sqrt2\,y)$$
+solves $\Delta u+u=0$. At the crossings $(\sqrt2\,\pi k,\sqrt2\,\pi l)$ of the grid the second term is $\varepsilon\cosh x>0$; so for small $\varepsilon=\varepsilon(R)$ every negative square inside $B(0,R)$ contains its own component of $\{u=0\}$ (the argument is the one used for $n=4$ in Corollary 2), which makes $\frac{|B(0,R)|}{4\pi^2}-O(R)$ components. The corresponding number on the sphere is $n^2/\pi=0.318\,n^2$. So an argument that uses only the equation in discs of radius $O(1/n)$ cannot give a constant below $1/\pi$, and Theorem 1 is within the factor $\pi/j_1=1.31$ of this barrier. A short random search on flat tori (eigenspaces with 4 and 6 pairs of frequencies) found no pattern denser than the square grid [numerical, no proof]. To go from $1/\pi$ to $\frac14$ one has to use the sphere globally.
 
 ## 6. Literature and credit
 
@@ -259,12 +262,13 @@ For every $x$ the function $t\mapsto f(x+te)$ is a nonzero exponential sum with 
 
 ## 7. Steps to attack hardest
 
-1. Lemma 1.1 and 1.2 for singular $f$: that $U$ (an arbitrary component of $S^2\setminus K$) has perimeter at most $\mathcal H^1(K)$, and that the lengths of different components add up to at most $2\pi n$.
-2. Lemma 3.2: the estimate of the far zeros; the use of Lemma 3.1 for the sum over all zeros, near ones subtracted.
-3. (3.3), (3.4): expectations over great circles; the choice $\varepsilon=\delta^{3/2}$; constants 8 and 40.
-4. Lemma 3.5: convergence in a complex disc of radius 20 around a point of $J_i\setminus E(C)$; the periodicity argument.
-5. Lemma 3.4: used for Jordan domains with real-analytic boundary only.
-6. Corollary 2(c), $n=4$: the count 6.
+1. Lemmas 1.1 and 1.2 for singular $f$: that $U$ (an arbitrary component of $S^2\setminus K$) has perimeter at most $\mathcal H^1(K)$, and that the lengths of different components add up to at most $2\pi n$.
+2. Lemma 1.3: the graph of components and nodal domains is a tree also for singular $f$.
+3. Lemma 3.1: the harmonic function $\omega\circ G$ and its boundary values; Lemma 3.2: the far zeros, where Lemma 3.1 is applied to all zeros and the near ones are subtracted.
+4. (3.3): the expectation over great circles and the exceptional set $E(C)$.
+5. Lemma 3.5: convergence in a complex disc of radius $R$ around a point of $J_i\setminus E(C)$, for two different normalizations of the same function; the periodicity argument; $t_0\ne0$.
+6. Lemma 3.4 for simply connected sets whose boundary is only known to be a connected set of finite length.
+7. Corollary 2(b): the numerical inequalities; (c): the count 6 for $n=4$.
 
 ## 8. Proposed text for the sheet (LaTeX)
 
@@ -278,7 +282,9 @@ instead of area gives, for every $f$,
 \]
 where $\theta_n$ is the first zero of $P_n(\cos\theta)$: every great circle meets the nodal set in at most $2n$ points, so
 its length is at most $2\pi n$, and by the Faber--Krahn and the isoperimetric inequality every component has length at least
-$2\pi\sin\theta_n$. The inequality $\kappa_N<1/j_{0,1}$ is strict. In particular $\kappa_N<\frac12\le\kappa_D$, and for
+$2\pi\sin\theta_n$. The constant is not attained: for every $\eta>0$ there is
+$\varepsilon>0$ such that, for large $n$, at most $\eta n^2$ components have length $\le(1+\varepsilon)2\pi\sin\theta_n$; hence
+$\kappa_N<1/j_{0,1}$. In particular $\kappa_N<\frac12\le\kappa_D$, and for
 $n\ge2$ the maximal number of nodal domains is attained only by harmonics with singular nodal sets. The known bounds are now
 $0.2510\le\kappa_N<0.4159$; the value of $\kappa_N$ is open.
 ```

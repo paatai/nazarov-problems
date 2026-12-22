@@ -168,7 +168,7 @@ def sup61(x, B, lo, hi, delta, slopes, ends):
             xx, BB, l, h = x, B, lo, hi
         else:
             xx, BB, l, h = -x, [(-b, -a) for a, b in B], -hi, -lo
-        ys = l + (xx - l) * ends; zs = h - (h - xx) * ends
+        ys = np.unique(np.concatenate([l + (xx - l) * ends, [a for a, b in BB if a < xx]])); zs = h - (h - xx) * ends
         for y in ys:
             if y >= xx:
                 continue
@@ -220,18 +220,58 @@ def integral(lo, hi, sl, xo, co, pts, top):
     return tot
 
 
+T_FINE = np.concatenate([[0.0], np.geomspace(0.02, 600, 50), -np.geomspace(0.02, 600, 50)])
+Z_FINE = np.unique(np.concatenate([[1.0], np.geomspace(1e-4, 1, 22), 1 - np.geomspace(1e-3, 0.5, 10)]))
+
+
+def lhs(x, sa, sb, y, z, t, delta):
+    """left side of (6.1) for slopes t/(z-y) (array t), intervals of B given by sa, sb"""
+    t = np.atleast_1d(np.asarray(t, float)); s = t / (z - y); zero = np.abs(t) < 1e-9; s1 = np.where(zero, 1, s)
+    ref = np.where(t > 0, z, y)
+    G = lambda p, q: np.where(zero, q - p, np.exp(s * (p - ref)) * np.expm1(s * (q - p)) / s1)
+    a, b = np.clip(sa, y, x), np.clip(sb, y, x)
+    tot = G(y, z); m = sum(G(p, q) for p, q in zip(a, b) if q > p)
+    return m / tot + np.clip(G(x, z) / tot, 0, 1) ** delta
+
+
+def sup_fine(x, B, delta, stop=None):
+    """supremum of the left side of (6.1), K = (0,1), by grid search and local optimization.  The left end points of the intervals
+    of B are used as values of y: the maximum is usually attained there."""
+    best, arg = 0.0, None
+    for flip in (1, -1):
+        xx, BB, l, h = (x, B, 0.0, 1.0) if flip == 1 else (-x, [(-b, -a) for a, b in B], -1.0, 0.0)
+        sa, sb = np.array([q[0] for q in BB]), np.array([q[1] for q in BB])
+        left = sa[sa < xx]
+        if not len(left):
+            continue
+        ys = np.unique(np.concatenate([[l], left, np.linspace(l, xx, 12)[:-1]])); cand = []
+        for y in ys:
+            for e in Z_FINE:
+                z = xx + (h - xx) * e
+                v = lhs(xx, sa, sb, y, z, T_FINE, delta); k = int(np.argmax(v)); cand.append((float(v[k]), y, e, T_FINE[k]))
+        cand.sort(key=lambda q: -q[0])
+        if cand[0][0] > best:
+            best, arg = cand[0][0], (flip,) + cand[0][1:]
+        if stop and best > stop:
+            return best, arg
+        for v, y, e, t in cand[:3]:
+            f = lambda p: -float(lhs(xx, sa, sb, y, xx + (h - xx) * min(max(math.exp(p[0]), 1e-7), 1.0), math.sinh(min(max(p[1], -7), 7)), delta)[0])
+            r = minimize(f, [math.log(e), math.asinh(t)], method="Nelder-Mead", options=dict(maxiter=300, xatol=1e-9, fatol=1e-14))
+            if -r.fun > best:
+                best, arg = -float(r.fun), (flip, y, min(math.exp(r.x[0]), 1.0), math.sinh(r.x[1]))
+    return best, arg
+
+
 def components(B, delta):
-    """components of A^sharp: coarse search on a grid that is refined around every interval of B, end points by bisection with a
-    larger family of test measures.  Finitely many test measures give a set that is too large, so the test below is too strict."""
+    """components of A^sharp: coarse search on a grid that is refined around every interval of B, end points by bisection with
+    sup_fine"""
     S0 = np.concatenate([[0.0], np.geomspace(0.05, 60, 26), -np.geomspace(0.05, 60, 26)])
     E0 = np.concatenate([[0.0], np.linspace(0.02, 0.98, 15)])
-    S1 = np.concatenate([[0.0], np.geomspace(0.02, 600, 70), -np.geomspace(0.02, 600, 70)])
-    E1 = np.unique(np.concatenate([[0.0], np.geomspace(1e-3, 0.5, 12), 1 - np.geomspace(1e-3, 0.5, 12)]))
     e = np.array([1e-6, 0.5, 2, 5, 12])
     g = np.unique(np.concatenate([(np.arange(200) + 0.5) / 200] + [np.concatenate([[(p + q) / 2], p - (q - p) * e, q + (q - p) * e]) for p, q in B]))
     g = g[(g > 0) & (g < 1)]; n = len(g)
     free = lambda x: not any(a <= x < b for a, b in B)
-    ok = lambda x: free(x) and sup61(x, B, 0.0, 1.0, delta, S1, E1) <= 1 + 1e-9
+    ok = lambda x: free(x) and sup_fine(x, B, delta, 1 + 1e-9)[0] <= 1 + 1e-9
     c0 = [free(x) and sup61(x, B, 0.0, 1.0, delta, S0, E0) <= 1 + 1e-9 for x in g]
     out, i = [], 0
     while i < n:
@@ -249,13 +289,13 @@ def components(B, delta):
             lo, hi = 0.0, 1.0
             if p > 0:
                 a, b = g[p - 1], g[p]
-                for _ in range(18):
+                for _ in range(14):
                     m = (a + b) / 2
                     a, b = (a, m) if ok(m) else (m, b)
                 lo = float(a)
             if q < n - 1:
                 a, b = g[q], g[q + 1]
-                for _ in range(18):
+                for _ in range(14):
                     m = (a + b) / 2
                     a, b = (m, b) if ok(m) else (a, m)
                 hi = float(b)
@@ -265,8 +305,8 @@ def components(B, delta):
 
 
 def part4(sets):
-    """A first version used only a grid with 200 points for A^sharp and for mu; it gave quotients down to 0.985 for steep densities.
-    All of them were discretization errors (see the audit, Section 5): the present version uses exact integrals."""
+    """Two earlier versions gave quotients down to 0.98.  Both were errors of the test (a coarse grid; test measures whose left end
+    is never the left end of an interval of B, so that A^sharp came out too large), see the audit, Section 5."""
     worst, viol, gain = 9.9, 0, 0.0
     for _ in range(sets):
         delta = rng.uniform(0.2, 0.8)
