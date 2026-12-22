@@ -7223,6 +7223,7 @@ problems:
   - regular variation
   - Cameron–Martin shifts
   recorded: '2026-12-22 02:25 PT'
+  recorded_commit: 'b8745e57'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

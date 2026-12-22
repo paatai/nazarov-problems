@@ -6,3 +6,5 @@ Cantor gaps depth 3            cells=  7  (6.9) sum= 1.403  (6.7) ratio=0.581  (
 Cantor gaps depth 4            cells= 15  (6.9) sum= 1.499  (6.7) ratio=0.626  (6.8) integral= 3.249  l versus r_c: 0.548
 Cantor gaps depth 6            cells= 63  (6.9) sum= 1.572  (6.7) ratio=0.581  (6.8) integral= 3.249  l versus r_c: 0.548
 hill climb 0: cells=4 scales=7..7 (6.9) sum=2.215 (6.7) ratio=0.333 (6.8) integral=2.573 l versus r_c: 0.459
+hill climb 1: cells=44 scales=7..20 (6.9) sum=2.909 (6.7) ratio=0.523 (6.8) integral=3.534 l versus r_c: 0.544
+hill climb 2: cells=4 scales=7..7 (6.9) sum=2.215 (6.7) ratio=0.333 (6.8) integral=2.573 l versus r_c: 0.459

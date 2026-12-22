@@ -273,3 +273,49 @@ Since N_k->infinity, at least one of s_i/l_k and l_{k-1}/s_i is unbounded, and a
 If l_{k-1}/s_i has a finite limit, nu is as in (1); otherwise nu is carried by a line or a half-line. In all cases the support is locally a segment, except at the end points of the segments, which form a closed discrete set. (The same argument works for every construction in which each curve of step k is replaced by N_k->infinity small copies of patterns from a compact family of piecewise C^1 curves.) QED
 
 *Remark.* For Huovinen's sets the row in case (1) is not reflectionless for K (tips), so for them the unboundedness of T_K also follows from the first half of the argument (the increments of U alone). The new point is that constructions with reflectionless transition measures, for instance rows of closed curves or of rings, are excluded as well.
+
+# 7. Bearing on the question of the sheet; what stays open
+
+*Settled here.* The sheet lists as open "AD-regular sets with non-uniform separation (Huovinen-type sets, whose patterns have unbounded size) and other non-Moran constructions". Corollary E answers the first item negatively for all constructions of this type: if the blow-up limits are piecewise C^1, T_K is unbounded unless mu is UR. The reason is an accounting of density: an exactly balanced transition from a line of density D to finer curves needs the mean of theta^2e^{-4i alpha} to be D^2, so |h| = theta^2 gains in the mean at every real transition, while AD-regularity bounds it.
+Theorem A shows, on the other hand, that balanced AD-regular pieces are abundant, so the obstruction is not visible on one scale.
+
+*What is missing for a negative answer to N053 (smallest missing lemma).*
+**(Q)** *Let nu be AD-regular with unbounded support, T_K bounded, nu reflectionless with constant h. Is the support of nu a line?*
+By Theorem C, "yes" implies that T_K bounded on an AD-regular mu forces UR, for all mu. Conversely, a purely unrectifiable nu as in (Q) would itself be an example for N053. By Theorem D a counterexample to (Q) is not piecewise C^1. If at nu-almost every point some tangent measure is flat, all these tangents have density |h_0|^{1/2} and directions alpha_0 or alpha_0+pi/2 mod pi.
+*Evidence.* For: constancy of h is a strong condition. For a Cantor type measure it says that for every cell w (centre 0, mass and size normalized to 1), with outer field a z+b conj z+..., the number a-2b(a<z^2>+b<|z|^2>) is the same for all cells [heuristic, leading order]; per cell this gives more real equations than there are parameters. The self-similar and Moran sets with bounded patterns are excluded by the earlier passes.
+Against: discs of large triangular lattices of atoms show that the defect of h can be made small if the regularity constant is large (this is the mechanism of Jaye and Nazarov); so no compactness argument that ignores the exact identities can answer (Q).
+
+**Remark 7.1 (mirror lemma) [proved].** *If T_K is bounded on L^2(mu), mu AD-regular, then for every open half-plane H the Cauchy transform is bounded from L^2(mu|_H) to L^2(mu|_{H^c}), with a norm that does not depend on H.*
+Proof: let e^{i beta} be the direction of L = boundary of H. For z in H^c, w in H, e^{2i beta}K(z-w) = 1/(z-w) - 2i e^{i beta}Im(e^{-i beta}(z-w))/(z-w)^2, and |Im(e^{-i beta}(z-w))| = dist(z,L)+dist(w,L), both at most |z-w|. As int_{|z-w|>=dist(z,L)} dist(z,L)|z-w|^{-2}|f(w)|dmu(w) <= C Mf(z), M the maximal function of mu, the bilinear form of the error is at most C int |g|Mf dmu + C int |f|Mg dmu. QED
+(So T_K and the Cauchy transform differ only through the interaction of pieces that are not separated by a line. Not used above.)
+
+**Failed routes** (details in SKETCH.md): rows of ring beads with bounded densities (impossible by Theorem B(c)); hierarchical equilibria on the ternary tree (numerically solvable for 3 generations, then they break down, in accordance with the martingale property of h).
+
+# 8. Literature and credit
+
+*Read:* Jaye-Nazarov, arXiv:1307.3678 (source); Chunaev-Mateu-Tolsa, arXiv:1607.07663 and 1803.02854 (statements); Hytonen-Kairema, arXiv:1012.1985 (Theorem 2.2, 4.1); Huovinen, PAMS 129 (2001) (abstract, introduction, Theorem 3.1); Jaye-Nazarov, arXiv:1307.1156 (Proposition 8.5, the Cauchy case). Searched: web and arXiv, "conj z/z^2", "AD-regular", "purely unrectifiable", "reflectionless", 2023-2026; also the openness check of 21 December 2026 in `catalog/recheck/sweep2_B.md`. No AD-regular example, no rectifiability theorem for this kernel, and no form of the identity (2) was found.
+*Verdict:* Theorems A-D and Corollary E: NEW AS FAR AS WE CAN TELL.
+*Credit.* The passage from bounded operators to reflectionless measures by compactness is due to Jaye and Nazarov. The use of permutations is due to Melnikov and Verdera; the formula p = -c_M^2(1+8 cos cos cos) is from the first pass of this project. For the Cauchy transform the analogous quadratic conservation law dbar(C^2) = 2 pi C nu is classical; (1) and (2) are its analogues for K, of degree two and three.
+The cubic identity int u_pv C_pv = (pi^2/3) int theta^2e^{-4i alpha} is of the type of the Tolsa-Verdera formula for ||C mu||^2.
+
+*References.* [HK12] T. Hytonen, A. Kairema, Systems of dyadic cubes in a doubling metric space, Colloq. Math. 126 (2012), 1-33, doi 10.4064/cm126-1-1. [MMV96] P. Mattila, M. S. Melnikov, J. Verdera, The Cauchy integral, analytic capacity, and uniform rectifiability, Ann. of Math. 144 (1996), 127-136.
+[DS1] G. David, S. Semmes, Singular integrals and rectifiable sets in R^n: Au-dela des graphes lipschitziens, Asterisque 193 (1991). [DS2] G. David, S. Semmes, Analysis of and on uniformly rectifiable sets, AMS Math. Surveys Monogr. 38 (1993). [Ch90] M. Christ, A T(b) theorem with remarks on analytic capacity and the Cauchy integral, Colloq. Math. 60/61 (1990), 601-628.
+
+# 9. What an auditor should attack
+
+1. Lemma 5.2(a): h_Q is bounded although V_Q is not. The decomposition of G_Q-U_QV_Q, and the role of kappa.
+2. Lemma 5.3: the drift -E_{j-1}(xy), and that only sigma V^{1/2} appears.
+3. Lemma 5.5(3): the angles of a fat triple; the exponential gain omega(eps), which is needed to absorb V.
+4. Lemma 5.7: the choice i^{-6}; that Q_i contains a large disc around x_i (this is why adjacent dyadic systems are needed); (5.8); the identification of the limit (5.9), (5.10) with (1), (2).
+5. (5.11): all cubes R' have the same generation as R, so the supremum closes on itself.
+6. Theorem D: the end points, and q=4.
+
+# 10. Proposed text for the sheet (LaTeX)
+
+\begin{itemize}
+\item[(7)] \emph{A conservation law, and no example of Huovinen type} (fourth pass). Let $\nu$ be AD-regular and reflectionless for $K$, $u=K*\nu$, $C=\frac1z*\nu$. Then $\bar\partial(uC^2)+\frac13\partial(C^3)=-\frac{2\pi^3}3h\nu$ with a bounded density $h$, and $h=\theta^2e^{-4i\alpha}$ where $\nu=\theta\,\mathcal H^1$ is carried by a $C^1$ arc with tangent angle $\alpha$.
+If $T_K$ is bounded on $L^2(\mu)$, $\mu$ AD-regular, and $\mu$ is not uniformly rectifiable, then some blow-up limit of $\mu$ is reflectionless, has constant $h$, and does not lie on a line; such a limit is never piecewise $C^1$. Hence no AD-regular set all of whose blow-up limits are piecewise $C^1$ answers the question; this includes all constructions in which each curve is replaced by $N_k\to\infty$ small copies of piecewise $C^1$ patterns (sets of Huovinen type).
+\item[(8)] \emph{Compact balanced sets} (fourth pass). The circles $|z|=x^i$, $i\ge0$, $x=\frac{3-\sqrt5}2$, with arclength form a compact AD-regular measure whose principal value for $K$ vanishes almost everywhere. So reflectionless AD-regular measures are not only lines and $60^\circ$ stars.
+\end{itemize}
+\emph{Proof in brief.} $\sum K(x-y)\frac1{x-z}+K(x-z)\frac1{x-y}=0$ over the vertices of a triangle. Hence the covariance of $T_K1$ and $T_C1$ on a cube is bounded, although $T_C1$ may be large, and it is a martingale up to an error controlled by $\|T_C1\|_2^{1/2}$. Fat triangles occur only near non-flat scales, so $\|T_C1\|_2^2$ is controlled by the number of non-flat scales; by compactness a non-flat scale costs a fixed amount of the variation of $h$ unless a limit with constant $h$ exists. So $V\le C(1+V^{1/2})$ for $V=\|T_C1\|_2^2$ (normalized), and the theorem of Mattila, Melnikov and Verdera applies.
+\emph{Still open:} whether a reflectionless AD-regular measure with constant $h$ that is not supported by a line exists. If not, the answer to the question is no.
