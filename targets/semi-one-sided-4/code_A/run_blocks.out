@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 A=6 base=3 s=1 q=1 n=1: max log(cost)/n 0.694 (greedy 0.694, log P/n 0.694, set 1); max log cost/log P 1.000, max log greedy/log P 1.000
 A=6 base=3 s=1 q=2 n=2: max log(cost)/n 0.749 (greedy 0.749, log P/n 0.754, set 0); max log cost/log P 0.993, max log greedy/log P 0.993
 A=6 base=3 s=1 q=3 n=3: max log(cost)/n 0.573 (greedy 0.573, log P/n 0.787, set 1); max log cost/log P 0.728, max log greedy/log P 0.728

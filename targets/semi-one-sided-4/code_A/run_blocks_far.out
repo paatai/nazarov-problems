@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 A=10 s=2 blocks at [20]: max log cost/log P 0.021 (set 1), max log greedy/log P 0.021
 A=10 s=2 blocks at [20, 80]: max log cost/log P 0.019 (set 2), max log greedy/log P 0.019
 A=10 s=2 blocks at [20, 80, 320]: max log cost/log P 0.009 (set 2), max log greedy/log P 0.012

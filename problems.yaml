@@ -636,7 +636,7 @@ problems:
   - principal cubes
   - entropy bumps
   recorded: '2026-12-22 01:03 PT'
-  recorded_commit: '9a8dc248'
+  recorded_commit: '6d299617'
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -678,7 +678,7 @@ problems:
   - sparse operators
   - Bellman functions
   recorded: '2026-12-22 01:03 PT'
-  recorded_commit: '33850f4c'
+  recorded_commit: '6d299617'
 - id: N022
   slug: does-the-bellman-function-b-with-properties-27-e
   title: does the Bellman function B with properties (27) exist?
@@ -2945,7 +2945,7 @@ problems:
   - length of nodal components
   - local functionals of Gaussian fields
   recorded: '2026-12-22 03:03 PT'
-  recorded_commit: '86d6493b'
+  recorded_commit: '6d299617'
 - id: N089
   slug: sharp-asymptotic-upper-bound-for-the-number-of-n
   title: Sharp asymptotic upper bound for the number of nodal components of spherical harmonics

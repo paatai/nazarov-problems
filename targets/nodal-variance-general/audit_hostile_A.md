@@ -139,9 +139,9 @@ I tested the statement numerically for a field to which Severo's theorem does no
 | $D$ | direct | by the formula | trivial bound with $\lvert K\rvert$, $\lvert j\rvert\le1$ |
 |---|---|---|---|
 | 9 | $0.0586\pm0.0005$ | $0.0561\pm0.0023$ | $0.945$ |
-| 21 | [running] | [running] | |
+| 21 | $0.1376\pm0.0017$ | $0.1344\pm0.0075$ | $3.04$ |
 
-The jump weights reduce the integral by a factor of 17; so the test checks the sign and the normalisation of the formula.
+The jump weights reduce the integral by factors of 17 and 23; so the test checks the signs and the normalisation of the formula, not only its size.
 
 *9.2 Property (LU) without $\int k>0$* (`lu_test.py`, output `lu_test.out`): isotropic field in the plane with smooth spectral density supported in $0.6\le|\xi|\le1$, conditioned to have a singular zero at 0. Probability that the two positive cones at 0 lie in different components of the positive set in $B_R$ that both reach $\partial B_R$ (Lemma 10.1: $\mathbb P(G\notin\mathsf{Good}_R)$ is at most twice this).
 

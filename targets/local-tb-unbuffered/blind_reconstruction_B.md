@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B (negative part): local Tb without buffer, 1/p + 1/q > d/(d-1)
 
-Version 2, 22 December 2026 (PT). Input: `blind_statements_A.md`, `blind_statements_B.md`; `blind_hints_B.md` opened at 01:34 PT after about one hour on Claim A (level 2). Source paper read: arXiv:1206.0907 (HN below; numbers of the arXiv version). Additional questions E and F received at 01:46 PT.
+Version 3, 22 December 2026 (PT). Input: `blind_statements_A.md`, `blind_statements_B.md`; `blind_hints_B.md` opened at 01:34 PT after about one hour on Claim A (level 2). Source paper read: arXiv:1206.0907 (HN below; numbers of the arXiv version). Additional questions E and F received at 01:46 PT.
 
 ## 0. Verdicts
 
 | Claim | Verdict | Level | Where |
 |---|---|---|---|
 | A (p, q in (1,2), 1/p+1/q > d/(d-1)) | **VALID, complete proof** | 2 | Sections 1-3 |
-| B (all exponents) | NOT RECONSTRUCTED beyond Claim A (open here: p < 2 <= q and p >= 2 > q) | 2 | Section 6 |
+| B (all exponents) | **VALID for d = 3** (there it is Claim A: 1/p + 1/q > 3/2 forces p, q < 2). For d >= 4 and max(p,q) >= 2: NOT RECONSTRUCTED | 2 | Section 6 |
 | C (all cubes) | NOT RECONSTRUCTED | - | Section 6 |
 | D (truncations) | TRUE for 1/p + 1/q <= 1, with proof; for 1/p + 1/q > 1 not decided | 1 | Section 7 |
 | E (one operator, |K| <= 1, unbounded) | YES for p, q in (1,2), 1/p+1/q > d/(d-1), complete proof | 2 | Section 4 |
@@ -104,7 +104,7 @@ It is symmetric, and supported in Q_0 x Q_0 because delta_k < tau_k/2. The k-th 
 
 *The functions b_Q^0.* Let Q in Q_0 be dyadic, eta_k < l(Q) <= eta_{k-1}, 1 <= k <= n. The digits eps_1..eps_{k-1} are constant on Q; they define a node nu of F_{k-1}. The digits eps_k..eps_n are independent fair bits on Q with the normalized Lebesgue measure, since l(Q) >= 2 eta_k. Let b_Q^0 = b_nu(eps_k(x),..,eps_n(x)) on Q, 0 outside. Then avg_Q b_Q^0 = 1, avg_Q|b_Q^0|^s <= C_s, |b_Q^0| <= M. We claim
 
- T_0 b_Q^0 = T_nu b_nu + r on Q, avg_Q|r|^s <= C(d). (2.1)
+ T_0 b_Q^0 = T_nu b_nu + r on Q, avg_Q|r|^s <= C(d,s). (2.1)
 
 The j-th term of T_0 b is (1/2)[a_j (Phi_{delta_j} * b) + Phi_{delta_j} * (a_j b)].
 
@@ -235,8 +235,16 @@ which fails for K >= K_0(C,s). So for K = K_0: P_R(sum_{k>j} r_{k-1}^2 >= K) <= 
 The same holds for the adjoint, i.e. if T_0* is such a paraproduct. The role of s < 2 in the proof is the exponent 1 - s/2 < 1; it does not become critical at s = 2.
 
 ## 6. Claims B and C: what is and is not covered
-*Claim B.* Section 3 uses p, q < 2 only through Theorem 1. In general it needs an operator T_0 with (p_1,p_1)-systems for T_0 and (q_1,q_1)-systems for T_0*, p_1 >= p, q_1 >= q, whose charge beta_Q b_Q' - b_Q beta_Q' vanishes for Q = Q'. For q >= 2 a symmetric T_0 is impossible (Section 5). So a non-symmetric walk is needed; I have not constructed one.
-*Claim C.* For a cube Q that is not dyadic the chains cross the boundary of Q at links that are not prepared for Q. The Corollary in Section 2 gives all cubes for (s,s)-systems, but not for T b_Q in L^{q'}, q' > 2.
+**Claim B.** For d = 3 the condition is 1/p + 1/q > 3/2; if q >= 2, then 1/p > 1, which is impossible. So for d = 3 Claim B is Claim A, and it is proved. For d >= 4 the additional range is p < 2 <= q with 1/p + 1/q > d/(d-1), and the symmetric one.
+What is needed there: Section 3 applies word by word to any standard T_0 with kernel in C_c^infty supported in Q_0 x Q_0, not only a symmetric one, if there are functions b_Q^{0,1}, b_Q^{0,2} (Q in QQ), real, supported in Q, of mean one, constant on the cubes of side eta, with
+
+ avg_Q (|b_Q^{0,1}|^p + |T_0 b_Q^{0,1}|^p) <= C, avg_Q (|b_Q^{0,2}|^q + |T_0* b_Q^{0,2}|^q) <= C, (6.1)
+ b_Q^{0,1} · T_0* b_Q^{0,2} = b_Q^{0,2} · T_0 b_Q^{0,1} on Q, (6.2)
+
+and T_0 1_Q, T_0* 1_Q = O(1) on Q for the dyadic Q in Q_0 of side <= eta. Indeed, then the vectors X_Q^R = (b_Q^{0,1}, T_0 b_Q^{0,1})(R) for S and X'_Q^R = (b_Q^{0,2}, T_0* b_Q^{0,2})(R) for S* are parallel, so one direction e_{k_l} closes the exit of Q for both; the norms of the chains are the same as before, with q in place of q < 2, because (3.1) only uses 1/p + 1/q > d/(d-1).
+For q >= 2 such a T_0 with a large norm cannot be symmetric (Section 5 with s = q). In the model of Section 1 the tails of the test functions come from the double crossings, whose probability p0^2 and factor 1/p0 give the exponent 2 for T and T* at once. A walk for which only T has these tails (while the test functions of T* are light) is needed, as hint (4) says. I did not find one: with steps that are known in advance T is self-adjoint, and with random steps T contains a martingale paraproduct, and for a pure paraproduct Proposition 1 excludes (s,s)-systems for every s > 1. I did not find a mixture of both kinds of steps that works.
+
+**Claim C.** The test functions of Section 3 are made for dyadic cubes: a chain can leave Q only through a link whose direction is parallel to X_Q^R. If Q is not dyadic, almost every chain crosses the boundary of Q at a link prepared for another cube; the missing term of 3.4 is then of size alpha_k|X_Q^R| on a ball of radius r, and its L^{q'}-norm is large, because (3.1) forces lambda q' > 1. Prepared exits at all positions of the boundary were not found. For the (s,s)-systems of T_0 the step from dyadic to all cubes is easy (Corollary in Section 2), since there T_0 b_Q is only needed in L^s near Q, and Hardy's inequality holds for the exponent s.
 
 ## 7. Side question D
 **Proposition 2.** Let K be a standard kernel, not necessarily bounded, and let p, q in (1,infty), 1/p + 1/q <= 1. Suppose that for every delta > 0 the truncation T_delta has a (p,q')-accretive system and (T_delta)* a (q,p')-accretive system (not buffered), with constants independent of delta (the systems may depend on delta). Then ||T_delta||_{2->2} <= C with C independent of delta.
@@ -253,3 +261,9 @@ So S has a (p,q')-accretive system, and in the same way S* has a (q,p')-accretiv
 - `code_blind_B/chain_check.py`: exact evaluation of the test functions of Theorem 1 (see the remark there).
 - `code_blind_B/chain_algebra.py`: the identities (3.3) and the truncation rule for S and S*, d = 3, lambda = 0.37, four exits with random vectors X_Q: errors below 10^{-15} relative to the amplitudes; the output outside is of the size of the amplitude.
 - Earlier experiments that led to the model: `value_iteration.py` and `stopped_game.py` (homogeneous self-adjoint walks: costs grow like n^{s/4}), `automaton_search.py`, `design_ascent.py` (random and optimized perfect dyadic operators), `halfline_game.py`, `interval_game.cpp` (non-symmetric models on a walk stopped at one or two ends).
+
+## 9. Literature (searched 04:40-04:46 PT, after the proofs were written down)
+No page with text of this project was opened. Searches: "local Tb theorem without buffer condition counterexample ...", "local Tb theorem rough test functions buffer ... counterexample small exponents ...", "2026 arXiv local Tb theorem unbuffered testing conditions L^p counterexample ...".
+- HN (arXiv:1206.0907), after Theorem 2.10: whether the word "buffered" can be removed for general exponents remains open.
+- Martikainen, Mourgoglou, Tolsa (arXiv:1512.02950, Theorem 4.6: p = q, antisymmetric kernels; Corollary 3.6 for the underlying Cotlar inequality) and arXiv:2610.40135 (October 2026, Corollary 1.5: general kernels, metric spaces): no buffer is needed for p, q in (1,2] with 1/p + 1/q < 1 + 1/(d max(p,q)); the test functions are the same for all truncations. Since 1/(d max(p,q)) < 1/(d-1), this range does not meet the range of Claim A. The paper of 2026 says that it is not known whether the unbuffered theorem for fixed truncations holds for the full range of exponents.
+- I found no counterexample to the unbuffered theorem in print. Claim A (and Claim B for d = 3) answers the open question negatively for p, q < 2 and 1/p + 1/q > d/(d-1). For Question F I found no statement in the literature.

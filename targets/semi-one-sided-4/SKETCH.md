@@ -49,7 +49,7 @@ of degree < s (Proposition 6 of the report). Missing: a bound C^{Σs}·ρ^{−O(
 heuristic (F refined at s far apart places, one after the other at s scales) suggests that the one-step factors can count the same growth
 about s times, so a one-step lemma may be false and an argument over all scales at once may be needed.
 
-## After MAIN_READY (04:40–05:00 PT): why blocks resist, in terms of prediction errors
+## After MAIN_READY (04:40–04:47 PT): why blocks resist, in terms of prediction errors
 * Clean form of the exact cost: cost(K) = 1/min{‖(qδ)_{≤N}‖ : q = z^N + Σ_{k∈K}c_kz^{N−k}}, i.e. the head positions and the target
   carry a polynomial q with coefficient 1 at the target, and one needs ‖(qδ)_{≤N}‖ ≥ C^{−n}‖δ‖^{−τ}. If the growth of P is finished
   before the smallest head distance (‖δ_{>k_1}‖ ≤ e^{−An}ρ^{ν−1}/(2√(n+1))), Nazarov's Turán lemma for the sparse polynomial q on F gives

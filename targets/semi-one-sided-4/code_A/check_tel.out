@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 2.5^j+1  L=0 r=1 n=8 |F^c|=0.15 l=10: log cost 0.142 <= log||v|| 0.231 <= log prod 0.912 <= log(||v0|| P^r) 1.416; residual 0e+00
 2.5^j+1  L=0 r=1 n=8 |F^c|=0.15 l=40: log cost 0.548 <= log||v|| 0.937 <= log prod 3.331 <= log(||v0|| P^r) 5.894; residual 0e+00
 (3/2)^j  L=0 r=4 n=13 |F^c|=0.15 l=10: log cost 0.842 <= log||v|| 0.877 <= log prod 3.944 <= log(||v0|| P^r) 5.490; residual 0e+00
