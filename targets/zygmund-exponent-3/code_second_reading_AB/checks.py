@@ -3,7 +3,8 @@
 Numerical checks for second_reading_AB.md (nothing here is part of a proof).
  1. Counting step (2) in the proof of Proposition A, exact integers: smallest proportion of good steps l in [N/2,N], over random and
     extreme points x in holes, for parameters that satisfy the hypotheses with c0 = 2^-13, and for relaxed ones.
- 2. log C(E,Lambda) for periodic sets with many levels: smallest eigenvalue of (hat 1_E(l-l')) for a Sidon set, L up to 60 levels.
+ 2. log C(E,Lambda) for periodic sets with many levels: smallest eigenvalue of (hat 1_E(l-l')), L up to 60 levels. First for Sidon sets of
+    low frequencies (they do not resolve the fine levels), then for unions of dilated Sidon sets, frequencies comparable with 1/d_j, j = 1..J.
  3. Section 2.1 of the reading: tail of the Gram eigenvalues against (n+1)^2 kappa^2 s for random families.
  4. Section 1 of the reading: D_eta F for an arc F and eta close to 1; the inclusion [x,x+r/2] in D_eta F; the gain claim (exact measures).
  5. Growth step in the auditor's proof of Proposition B: max(|H-F|/|F|, |U-H|/|H|) against gamma = eta/288 for sets of cells on a circle.
@@ -57,8 +58,13 @@ def sidon(p):
 
 def part2():
     mp.dps = 60
-    for p, M, invd1, Q, r in ((7, 8, 16, 40, 1), (7, 8, 16, 80, 2), (11, 8, 128, 40, 1), (11, 8, 128, 80, 2)):
-        lam = sidon(p)
+    for p, M, invd1, Q, r, J in ((7, 8, 16, 40, 1, 0), (7, 8, 16, 80, 2, 0), (11, 8, 128, 40, 1, 0), (11, 8, 128, 80, 2, 0),
+                                 (5, 8, 32, 40, 1, 2), (5, 8, 32, 40, 2, 4), (5, 8, 32, 40, 4, 4)):
+        lam = sorted(set(sidon(p)) | {invd1 * Q ** j * a for j in range(J) for a in sidon(p)})
+        cnt = {}
+        for a in lam:
+            for b in lam:
+                if a != b: cnt[a - b] = cnt.get(a - b, 0) + 1
         diffs = sorted(set(a - b for a in lam for b in lam))
         d1 = mpf(1) / invd1
         rows = []
@@ -83,7 +89,7 @@ def part2():
                     A[i, k] = h.real; A[i + q, k + q] = h.real; A[i, k + q] = h.imag; A[i + q, k] = -h.imag
             ev = min(eigsy(A, eigvals_only=True))
             rows.append((L, float(hat[0].real), float(-log(ev))))
-        print(f"   |I|={M}/{invd1}, Q={Q}, r={r}, Sidon set of {p} elements: (L, mu, log C, log C - log(1/mu)) = " + "  ".join(f"({L},{mu:.4f},{c:.2f},{c + math.log(mu):.2f})" for L, mu, c in rows))
+        print(f"   |I|={M}/{invd1}, Q={Q}, r={r}, " + (f"Sidon set of {p} elements" if J == 0 else f"{len(lam)} frequencies on {J + 1} scales, R = {max(cnt.values())}") + ": (L, mu, log C, log C - log(1/mu)) = " + "  ".join(f"({L},{mu:.4f},{c:.2f},{c + math.log(mu):.2f})" for L, mu, c in rows))
 
 
 def part3():

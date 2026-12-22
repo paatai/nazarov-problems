@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T2A,T1]{fontenc}
@@ -29,9 +30,10 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary Fourier series, Zygmund's uniqueness theorem).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. Question~3 of V.~P.~Havin, pp.~117--118 of the Russian original, and the paragraph ``\foreignlanguage{russian}{К вопросу №~3}'' (To question no.~3), p.~121.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- the second half of Havin's question has a negative answer: there are a set $\Lambda$ with pairwise
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: one cannot take $\varphi(x)=\log(1+x)$, so the second half of Havin's question has a negative answer. There are a set $\Lambda$ with pairwise
 distinct differences and a function $f\in C^\infty(\mathbb T)$, $f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, with
-$\int_{\mathbb T}\log(1+1/|f|)\,d\mu=\infty$ --- see the section \emph{Our progress} below.
+$\int_{\mathbb T}\log(1+1/|f|)\,d\mu=\infty$. (The first half of the question, whether some $\varphi\to\infty$ works, was answered positively by Nazarov in the source.) Open: the exact range of $\varphi$, in particular the
+powers $\varphi(x)=\log^s(1+x)$ with $\frac12\le s<1$. Paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -192,7 +194,8 @@ $\frac12\le s<1$ whenever $R(\Lambda)<\infty$, $f\in L^2(\mathbb T)$, $f\not\equ
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/havin-log-integrability/AUDIT.md}.
+\noindent Audit record: \texttt{targets/havin-log-integrability/AUDIT.md}.\\
+Paper: Curated by Paata Ivanisvili, \emph{Small values of functions with lacunary spectrum: two counterexamples} (\texttt{paper/log-integrability-spectra/main.pdf}, version~1.2, 19~pp.; paper final, passed two independent paper audits; the later versions add dated notes on the bounds of related problems).
 
 \begin{thebibliography}{99}
 \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
