@@ -1,0 +1,6 @@
+m=2 side 20: samples 120, violations of T<=MAX: 0, mean T=6.42, mean MAX=9.41, max T/MAX=0.93, mean T/side^(m-1)=0.3208
+m=2 side 40: samples 120, violations of T<=MAX: 0, mean T=14.32, mean MAX=18.71, max T/MAX=0.96, mean T/side^(m-1)=0.3579
+m=2 side 80: samples 120, violations of T<=MAX: 0, mean T=29.72, mean MAX=37.03, max T/MAX=0.95, mean T/side^(m-1)=0.3715
+m=3 side 10: samples 36, violations of T<=MAX: 0, mean T=11.14, mean MAX=14.53, max T/MAX=0.92, mean T/side^(m-1)=0.1114
+m=3 side 16: samples 36, violations of T<=MAX: 0, mean T=26.17, mean MAX=34.89, max T/MAX=0.93, mean T/side^(m-1)=0.1022
+m=3 side 24: samples 36, violations of T<=MAX: 0, mean T=60.72, mean MAX=80.81, max T/MAX=0.85, mean T/side^(m-1)=0.1054

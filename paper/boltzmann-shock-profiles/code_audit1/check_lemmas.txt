@@ -1,0 +1,7 @@
+(1) violations of Lemma 2.1 (ii)-(v) in 400 random pairs: 0
+(2) Lemma 2.2, sup of left/(S^{s/2} K(tau)) for s in [2,40], tau in [1e-6,160]: 1.883
+(3) Lemma 9.2, sup of left/K_0(tau) over a grid: 1.218
+(4) (10.8) for uniform sigma, sup of mean/(right side with C = 1), 9000 samples: 0.502
+(5) Proposition 9.5, Step 1: violations in 20000 samples: 0
+(6) (10.13): value at 0 = 0.8409 < 0.85; max of f - (1 - 0.15(1-x)) = 0.0e+00
+(7) jump conditions, H_oo > 0, T_+/T_-, bounds by a: True; threshold 1.93897

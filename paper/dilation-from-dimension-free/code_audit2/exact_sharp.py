@@ -121,20 +121,6 @@ def rand_set(rng):
     if rng.random()<.5: B[0][0]=0.
     if rng.random()<.3: B[-1][1]=1.
     return [tuple(b) for b in B]
-def grid_core(B,delta,h,Sg):                 # the condition only on a grid: x,y,z in h*Z and finitely many s (what a naive test does)
-    n=round(1/h); G=np.arange(n+1)/n; ok=[]
-    cumB=lambda s,x:sum(np.exp(np.minimum(logI(c,min(d,x),s,1. if s>0 else 0.),700)) if min(d,x)>c else 0. for c,d in B)
-    T=[(s,np.array([cumB(s,x) for x in G]),np.array([0.]+[float(np.exp(logI(0.,x,s,1. if s>0 else 0.))) for x in G[1:]])) for s in Sg]
-    for k in range(1,n):
-        x=G[k]
-        if any(c<=x<=d for c,d in B): ok.append(False); continue
-        good=True
-        for s,b,F in T:
-            M=F[k+1:][None,:]-F[:k][:,None]; l=(b[k]-b[:k])[:,None]/M+((F[k+1:][None,:]-F[k])/M)**delta
-            r=(b[k+1:][None,:]-b[k])/M+((F[k]-F[:k])[:,None]/M)**delta
-            if l.max()>1+1e-12 or r.max()>1+1e-12: good=False; break
-        ok.append(good)
-    return [(G[k]-h/2,G[k]+h/2) for k in range(1,n) if ok[k-1]]
 def fmt(L): return [(round(float(a),4),round(float(b),4)) for a,b in L]
 def search(rng,m,delta,left0,right0,it=220): # minimize the quotient over sets with m components
     enc=lambda B:np.array([math.log(max(L,1e-9)) for L in np.diff([0.]+[t for b in B for t in b]+[1.])])

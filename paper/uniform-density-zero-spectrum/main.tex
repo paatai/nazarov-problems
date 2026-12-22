@@ -40,7 +40,7 @@
 \keywords{uncertainty principle, support of finite measure, spectrum, uniform density, correction theorem, indicator function}
 
 \begin{abstract}
-Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function $F$ has uniform density zero. If the given function belongs to the Schwartz class and $\omega$ is any function with $\omega(R)\to\infty$ as $R\to\infty$, then $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded if $F\ne0$ vanishes off a set of finite measure. For $\omega(R)=CR^\eps$ with $\eps>0$ the function $F$ can be chosen in the Schwartz class. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. The error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot produce indicator functions, and we prove a rigidity property of their spectra.
+Nazarov and Olevskii constructed a nonzero function on the real line that vanishes off a set of finite measure and whose spectrum $Q$ has density zero, in the sense that $|Q\cap(-R,R)|=o(R)$. They asked whether the spectrum can have uniform density zero, that is, whether $|Q\cap(x-R,x+R)|/R$ can tend to $0$ uniformly in $x$. We show that it can. More generally, every measurable function that vanishes off a set of finite measure can be changed on a set of arbitrarily small measure in such a way that the spectrum of the new function $F$ has uniform density zero. If the given function belongs to the Schwartz class and $\omega$ is any function with $\omega(R)\to\infty$ as $R\to\infty$, then $F$ can be chosen such that $|\spec F\cap(x-R,x+R)|\le\omega(R)$ for all real $x$ and all $R\ge R_0$. By a theorem of Benedicks, $\omega$ cannot be bounded if $F\ne0$ vanishes off a set of finite measure. In the Schwartz class there are nonzero functions $F$ that vanish off a set of finite measure and satisfy this estimate with $\omega(R)=C(\log R)^C$, but none with $\omega(R)=o(\log R)$. The main step is the construction of a function that is equal to $1$ off a set of small measure and has a very sparse spectrum. The error of each step is written as a sum of infinitely many pieces whose spectra lie in intervals of a fixed length, and every piece is corrected at a frequency of its own. The sizes of all pieces are fixed before the frequencies are chosen. Whether the indicator function of a set of finite positive measure can have a spectrum of uniform density zero remains open. We show that a construction of this kind cannot produce indicator functions, and we prove a rigidity property of their spectra.
 \end{abstract}
 
 \maketitle
@@ -87,17 +87,23 @@ Let $f\ne0$ have compact support and let $\delta<|\{f\ne0\}|$. Then the function
 
 Condition (iii) means that the low frequencies of $f$ are removed. In general this is possible only if $F$ is large on the exceptional set. If (iii) is dropped, then $F$ can be chosen uniformly close to $f$ in Theorem~\ref{thm:omega}, and also in Theorem~\ref{thm:main} if $f$ is continuous and has compact support (Proposition~\ref{prop:close}).
 
-The function $F$ in Theorem~\ref{thm:omega} decreases rapidly (Remark~\ref{rem:decay}), but it need not be smooth. If we ask for smoothness, we obtain a slightly larger spectrum.
+The function $F$ in Theorem~\ref{thm:omega} is continuous, but it need not be smooth. For smooth functions the spectrum must be larger: its measure in intervals of length $2R$ can be bounded by a power of $\log R$, but it cannot be $o(\log R)$.
 
-\begin{theorem}\label{thm:schwartz}
-Let $f$ be a Schwartz function on $\R$, and let $\delta>0$, $a>0$ and $\eps>0$. There are a Schwartz function $F$ that satisfies \textup{(i)} and \textup{(iii)} of Theorem~\textup{\ref{thm:main}} and a constant $C$ such that
+\begin{theorem}\label{thm:smooth}
+\textup{(a)} Let $f$ be a continuous function on $\R$ such that
+\begin{equation}\label{eq:gevrey}
+|f(t)|+|\wh f(t)|\le C_f\,e^{-c_f|t|^{1/2}}\qquad(t\in\R)
+\end{equation}
+with positive constants $C_f$ and $c_f$, and let $\delta>0$ and $a>0$. There are a Schwartz function $F$ that satisfies \textup{(i)} and \textup{(iii)} of Theorem~\textup{\ref{thm:main}} and a constant $C$ such that
 \[
-|\spec F\cap(x-R,x+R)|\le CR^\eps\qquad\text{for all }x\in\R\text{ and all }R\ge1 .
+|\spec F\cap(x-R,x+R)|\le C(\log R)^C\qquad\text{for all }x\in\R\text{ and all }R\ge2 .
 \]
 If $f$ is real-valued, then $F$ can be chosen real-valued.
+
+\textup{(b)} Let $F\in L^2(\R)$, $F\ne0$, vanish off a set of finite measure, and let $\int_\R|x|^{2s}|\wh F(x)|^2\dd x<\infty$ for some $s>0$. Then there is a number $c>0$ such that $|\spec F\cap(-R,R)|\ge c\log R$ for all sufficiently large $R$. If $F$ is a Schwartz function, then $|\spec F\cap(-R,R)|/\log R\to\infty$ as $R\to\infty$.
 \end{theorem}
 
-So a nonzero Schwartz function can vanish off a set of finite measure and have a spectrum of uniform density zero. A nonzero function with compact support has the spectrum $\R$, because its Fourier transform is analytic.
+There are nonzero functions with the property \eqref{eq:gevrey} whose supports are arbitrarily short intervals (Lemma~\ref{lem:aux}). So a nonzero Schwartz function can vanish off a set of arbitrarily small measure and have a spectrum of uniform density zero. A nonzero function with compact support has the spectrum $\R$, because its Fourier transform is analytic. By part (b), if $\omega(R)=o(\log R)$, then a function $F\ne0$ as in Theorem~\ref{thm:omega} that vanishes off a set of finite measure does not belong to any Sobolev space of positive order.
 
 \subsection{Earlier work}\label{ss:earlier}
 \emph{Constructions.} Kargaev \cite{Ka} constructed sets $S$ with $0<|S|<\infty$ such that $\wh{\one_S}$ vanishes on an interval. Kargaev and Volberg \cite{KV} constructed a nonzero function $F$ that vanishes off a set of finite measure and satisfies $|\R\setminus\spec F|=\infty$; this answered a question of Benedicks. In the construction of Nazarov and Olevskii \cite{NO} the function is the limit of
@@ -106,11 +112,13 @@ F_n=F_{n-1}+F_{n-1}(1-F_{n-1})\cos(k_nt),
 \end{equation}
 where $k_n$ grows fast. The spectrum of $F_n$ is contained in the union of $\spec F_{n-1}$ and of the translates by $\pm k_n$ of an interval that contains $\spec F_{n-1}+\spec F_{n-1}$. The lengths of these intervals tend to infinity. So the set in which the spectrum is placed has density zero, but its uniform density is one. Kislyakov \cite{Ki2} and Kislyakov and Perstneva \cite{KP} showed that a given set of finite measure can be changed on a set of small measure in such a way that the spectrum of the new indicator function is contained in $K\cup\bigcup_k(I_k\cup(-I_k))$, where $K$ is compact and $I_k$ are given disjoint intervals with $|I_k|\to\infty$. Such a set also has uniform density one.
 
-\emph{Correction theorems.} Theorem~\ref{thm:main} is a correction theorem in the sense of Men'shov: a function is changed on a set of small measure, and the new function has better Fourier analytic properties. Kislyakov \cite{Ki1} proved a correction theorem on locally compact abelian groups of finite dimension in which the new function has a uniformly convergent Fourier series or integral and its spectrum is contained in a prescribed sparse set; see also Ivanishvili and Kislyakov \cite{IK} for compact groups, \cite{Ki3} for $\R^n$, and \cite{KP}. We say nothing about the convergence of Fourier integrals. On the other hand, the sparse sets in these theorems contain translates of all compact sets, so on the line their uniform density is one. For trigonometric series on the circle much sparser sets are known. For every sequence $\eps(n)\to0$ Kozma and Olevskii \cite[Theorem~1]{KO} constructed a symmetric set of integers $\{\dots<\lambda(n)<\lambda(n+1)<\dots\}$ with $\lambda(n+1)/\lambda(n)>1+\eps(n)$ for $n\ge1$ such that every measurable function is the sum of an almost everywhere convergent trigonometric series with these frequencies. They use a principle of Men'shov \cite[\S2.3]{KO}: a function is divided into pieces, and the spectrum of each piece is moved, by a correction, to a part of the spectrum of its own. The same principle is used here. On the line the pieces have spectra of positive length, there are infinitely many of them, and they must be corrected infinitely many times.
+\emph{Correction theorems.} Theorem~\ref{thm:main} is a correction theorem: a function is changed on a set of small measure, and the new function has better Fourier analytic properties. The first theorem of this kind is due to Men'shov; see the survey of Olevskii \cite[\S1]{Ol}. In Men'shov's method the function is divided into pieces, and each piece is changed on a small set in such a way that its spectrum moves to a part of the frequency axis of its own. Our construction is based on the same principle. Arutyunyan \cite{Ar} proved that the spectrum of the corrected function can be placed in any symmetric set of integers that contains arbitrarily long intervals. Kislyakov \cite{Ki1} proved a theorem of this kind on locally compact abelian groups of finite dimension; see also Ivanishvili and Kislyakov \cite{IK} for compact groups, \cite{Ki3} for $\R^n$, and \cite{KP}. In these theorems the new function has a uniformly convergent Fourier series or integral, which we do not claim in Theorem~\ref{thm:main}. On the other hand, the sets that contain the spectrum contain translates of all compact sets, so on the line their uniform density is one.
+
+Much sparser sets are known for almost everywhere convergent series and for approximation in $L^p$ with $p<1$. For every sequence $\eps(n)\to0$ Kozma and Olevskii \cite[Theorem~1]{KO} constructed a symmetric set of integers $\{\dots<\lambda(n)<\lambda(n+1)<\dots\}$ with $\lambda(n+1)/\lambda(n)>1+\eps(n)$ for $n\ge1$ such that every measurable function on the circle is the sum of an almost everywhere convergent trigonometric series with these frequencies. Aleksandrov \cite[Theorem~5.12]{Al} proved the following for $0<p<1$. Let $\Omega\subset\R$ be an open set such that every point outside $\Omega$ has a neighbourhood $U$ with $U+ka\subset\Omega$ for some $a\ne0$ and all integers $k\ne0$. Then the functions in $L^1(\R)\cap L^p(\R)$ whose Fourier transforms have compact supports in $\Omega$ are dense in $L^p(\R)$. In his proof a function is divided into pieces with short spectra, and each piece has its own number $a$; this is close to the first step of our construction. Convergence in $L^p$ with $p<1$ gives no control of Fourier transforms, and the theorem does not produce functions in $L^2(\R)$ that vanish exactly off a set of finite measure. The new point in our proof is that the remainder is divided again and again into pieces of the same bandwidth, with absolutely summable sizes that do not depend on the frequencies.
 
 \emph{Negative results.} Several conditions are known under which a function $F\in L^2(\R)$ with $\spec F\subset Q$ that vanishes off a set $S$ of finite measure must be zero. Amit and Olevskii \cite[Theorem~1]{AO} proved this when $Q$ has density zero and $S$ has periodic gaps, that is, $S\cap(J+p\Z)=\emptyset$ for an interval $J$ and some $p>0$. So, if $F\ne0$ in Theorem~\ref{thm:main}, then the set $\{F\ne0\}$ meets $J+p\Z$ for every interval $J$ and every $p>0$. Nazarov \cite[\S3.5]{Na} proved it for every $S$ of finite measure when $Q$ is lacunary in the following sense: the numbers $|Q\cap I_k|$, $k\in\Z$, are bounded, where $I_0=[-1,1)$, $I_k=[2^{k-1},2^k)$ and $I_{-k}=[-2^k,-2^{k-1})$ for $k\ge1$. Hence $\sup_k|\spec F\cap I_k|=\infty$ for every nonzero $F$ that vanishes off a set of finite measure, no matter how slowly $\omega$ grows in \eqref{eq:omega}. In our proof of Theorem~\ref{thm:omega} the spectrum lies in a neighbourhood of fixed width of a union of finite arithmetic progressions, and the numbers of their terms are unbounded. Bourgain and Dyatlov \cite{BD} and Jaye and Mitkovski \cite{JM} studied spectra that are small at all scales, and showed that functions with such spectra cannot vanish on intervals of a fixed length whose distances are bounded.
 
-Spectra contained in $\Lambda+[-W,W]$, where $\Lambda$ satisfies a separation condition, are studied in \cite{Iv}. The question of Nazarov and Olevskii was left open there. Theorem~\ref{thm:main} answers it, but it gives no information on the particular sets $\Lambda$ considered in \cite{Iv}. As far as we know, Theorems~\ref{thm:main}, \ref{thm:omega} and~\ref{thm:schwartz} are new.
+Spectra contained in $\Lambda+[-W,W]$, where $\Lambda$ satisfies a separation condition, are studied in \cite{Iv}. The question of Nazarov and Olevskii was left open there. Theorem~\ref{thm:main} answers it, but it gives no information on the particular sets $\Lambda$ considered in \cite{Iv}. As far as we know, Theorems~\ref{thm:main}, \ref{thm:omega} and~\ref{thm:smooth}(a) are new. Theorem~\ref{thm:smooth}(b) is a direct consequence of Nazarov's quantitative form \cite{Na} of the theorem of Benedicks, Amrein and Berthier.
 
 \subsection{Indicator functions}\label{ss:indicator}
 The function of Nazarov and Olevskii is an indicator function. We come close to this: for every set $S$ of finite measure and every $\delta>0$ there is a function $F$ with values in $[-\delta,1+\delta]$ that is equal to $\one_S$ off a set of measure at most $\delta$ and satisfies $\Dstar(\spec F)=0$ (Proposition~\ref{prop:close}). But $F$ is continuous, so it is not an indicator function. The following problem remains open.
@@ -148,17 +156,33 @@ The point is the order of the choices. The sizes $|c|$ of all pieces and the pol
 
 Applied to the constant function $1$, the construction gives a function $\Psi$ that is equal to $1$ off a set of small measure and has a very sparse spectrum. If $f$ has a bounded spectrum, then $f\Psi$ is equal to $f$ off a small set, and the spectrum of $f\Psi$ is contained in $\spec f+\spec\Psi$. We write a general function $f$ as a sum of functions with bounded and sparse spectra, and multiply each of them by a function $\Psi$ of its own. The functions $\Psi$ grow at infinity like a power of $|t|$, with bounds that are known in advance, and this makes it possible to sum the products.
 
-Section~\ref{s:prep} contains the preparations, Section~\ref{s:step} one step of the construction, and Section~\ref{s:tree} the construction itself. Theorems~\ref{thm:omega} and~\ref{thm:main} are proved in Section~\ref{s:proofs}, and Theorem~\ref{thm:schwartz} in Section~\ref{s:schwartz}, where the frequencies are chosen more economically. Section~\ref{s:indicator} deals with indicator functions. Section~\ref{s:remarks} contains remarks and open problems.
+Section~\ref{s:prep} contains the preparations, Section~\ref{s:step} one step of the construction, and Section~\ref{s:tree} the construction itself. Theorems~\ref{thm:omega} and~\ref{thm:main} are proved in Section~\ref{s:proofs}, and Theorem~\ref{thm:smooth} in Section~\ref{s:smooth}, where the frequencies are chosen more economically. Section~\ref{s:indicator} deals with indicator functions. Section~\ref{s:remarks} contains remarks and open problems.
 
 \section{Preparations}\label{s:prep}
 
-We fix functions $\kappa,\zeta\in C_c^\infty(\R)$ and a Schwartz function $\psi$ with the following properties:
+\subsection{Auxiliary functions}\label{ss:aux}
+For a function $u$ we write $\check u(t)=\frac1{2\pi}\int_\R u(x)e^{ixt}\dd x$.
+
+\begin{lemma}\label{lem:aux}
+There are functions $\kappa,\zeta\in C_c^\infty(\R)$, a Schwartz function $\psi$ and a constant $c_0>0$ with the following properties:
 \begin{itemize}
 \item $\kappa=0$ off $[-1,1]$ and $\sum_{m\in\Z}\kappa(x-m)=1$ for all $x\in\R$;
 \item $\wh\psi=1$ on $[-1,1]$ and $\wh\psi=0$ off $[-3,3]$;
-\item $0\le\zeta\le1$, $\zeta=1$ on $[-1,1]$ and $\zeta=0$ off $[-2,2]$.
+\item $0\le\zeta\le1$, $\zeta=1$ on $[-1,1]$ and $\zeta=0$ off $[-2,2]$;
+\item the functions $|\psi(t)|$, $|\check\kappa(t)|$ and $|\wh\zeta(t)|$ are at most $c_0^{-1}e^{-c_0|t|^{1/2}}$ for all $t\in\R$.
 \end{itemize}
-The letter $C$ denotes positive constants that depend only on $\kappa$, $\psi$ and $\zeta$, and $C_a$, $C_{a,A}$ and so on denote constants that depend also on the indices. Their values may change from one occurrence to the next. For $\mu\in\R$ and $j\in\Z$ the Fourier transform of $e^{i\mu t}\psi(t-j)$ is
+Moreover, for every $\tau>0$ there is a function $\chi_\tau\in C_c^\infty(\R)$ with $\chi_\tau\ge0$, $\chi_\tau\ne0$ and $\chi_\tau=0$ off $[-\tau,\tau]$, such that $|\wh{\chi_\tau}(x)|\le2e^{-c_0(\tau|x|)^{1/2}}$ for all $x\in\R$.
+\end{lemma}
+
+\begin{proof}
+Let $a_k=1/(4k^2)$ for $k\ge1$; the sum of these numbers is less than $1$. Let $\chi$ be the convolution of all probability densities $(2a_k)^{-1}\one_{[-a_k,a_k]}$. It vanishes off $[-1,1]$, and $\wh\chi(x)=\prod_k\frac{\sin(a_kx)}{a_kx}$. The factors with $a_k|x|\ge2$ are at most $1/2$ in modulus, and the other factors are at most $1$. There are $\lfloor(|x|/8)^{1/2}\rfloor$ factors of the first kind. So $|\wh\chi(x)|\le2\cdot2^{-(|x|/8)^{1/2}}$. In particular $\chi$ is smooth. Let $\chi_\tau(x)=\tau^{-1}\chi(x/\tau)$, so that $\wh{\chi_\tau}(x)=\wh\chi(\tau x)$, and put
+\[
+\kappa=\one_{[-1/2,1/2)}*\chi_{1/2},\qquad\wh\psi=\one_{[-2,2]}*\chi_1,\qquad\zeta=\one_{[-3/2,3/2]}*\chi_{1/2}.
+\]
+The first three properties are clear. The Fourier transform of a convolution is the product of the Fourier transforms, and those of the indicator functions are bounded. This gives the last property with a sufficiently small $c_0$.
+\end{proof}
+
+We fix these functions. The letters $C$ and $c$ denote positive constants that depend only on them, and $C_a$, $C_{d,A}$ and so on denote constants that depend also on the indices. Their values may change from one occurrence to the next. For $\mu\in\R$ and $j\in\Z$ the Fourier transform of $e^{i\mu t}\psi(t-j)$ is
 \begin{equation}\label{eq:piece}
 e^{-ij(x-\mu)}\,\wh\psi(x-\mu),\qquad\text{and it vanishes off }[\mu-\pi,\mu+\pi].
 \end{equation}
@@ -167,59 +191,66 @@ Since $\wh\psi(0)=1$ and $\wh\psi(2\pi l)=0$ for $l\in\Z\setminus\{0\}$, the Poi
 \sum_{j\in\Z}\psi(t-j)=1\qquad(t\in\R).
 \end{equation}
 
-\begin{lemma}\label{lem:expansion}
-For a Schwartz function $u$ and $j,m\in\Z$ let
+\subsection{Expansion into pieces}\label{ss:expansion}
+For a function $u$ on $\R$ and $a\ge0$ let
 \[
-c_{j,m}(u)=\frac1{2\pi}\int_\R\wh u(x)\,\kappa(x-m)\,e^{ij(x-m)}\dd x .
+N_a(u)=\sup_{t\in\R}\,(1+|t|)^{2a}|u(t)|+\sup_{x\in\R}\,(1+|x|)^{2a}|\wh u(x)| .
 \]
+We say that $u$ is \emph{admissible} if $u$ is continuous and $N_a(u)<\infty$ for all $a$. All Schwartz functions are admissible.
+
+\begin{lemma}\label{lem:expansion}
+For an admissible function $u$ and $j,m\in\Z$ let
+\begin{equation}\label{eq:coeffdef}
+c_{j,m}(u)=\int_\R u(t)\,\check\kappa(j-t)\,e^{-imt}\dd t=\frac1{2\pi}\int_\R\wh u(x)\,\kappa(x-m)\,e^{ij(x-m)}\dd x .
+\end{equation}
 Then
 \begin{equation}\label{eq:expansion}
 u(t)=\sum_{j,m\in\Z}c_{j,m}(u)\,e^{imt}\,\psi(t-j),\qquad t\in\R,
 \end{equation}
-where the series converges absolutely in $L^1(\R)$ and in $L^\infty(\R)$. For every integer $a\ge0$
+where the series converges absolutely in $L^1(\R)$ and in $L^\infty(\R)$. For every $a\ge0$
 \begin{equation}\label{eq:coeff}
-|c_{j,m}(u)|\le C_a(1+|j|)^{-a}(1+|m|)^{-a}N_a(u),\qquad N_a(u)=\max_{0\le b,d\le a}\int_\R|t|^b|u^{(d)}(t)|\dd t .
+|c_{j,m}(u)|\le C_a\,N_a(u)\,\bigl((1+|j|)(1+|m|)\bigr)^{-a}.
 \end{equation}
 \end{lemma}
 
 \begin{proof}
-The function $x\mapsto\wh u(x)\kappa(x-m)$ is smooth and vanishes off $[m-1,m+1]$. For $|x-m|<\pi$ it is the sum of its Fourier series $\sum_jc_{j,m}(u)e^{-ij(x-m)}$. We multiply by $\wh\psi(x-m)$, which is $1$ on $[m-1,m+1]$ and $0$ for $|x-m|\ge\pi$, and obtain
-\begin{equation}\label{eq:local}
-\wh u(x)\kappa(x-m)=\sum_{j\in\Z}c_{j,m}(u)\,e^{-ij(x-m)}\,\wh\psi(x-m),\qquad x\in\R .
+The two integrals in \eqref{eq:coeffdef} are equal, since $\wh u(x)=\int u(t)e^{-ixt}\dd t$. They show that
+\begin{equation}\label{eq:twobounds}
+|c_{j,m}(u)|\le\int_\R|u(t)|\,|\check\kappa(j-t)|\dd t\qquad\text{and}\qquad|c_{j,m}(u)|\le\sup_{|x-m|\le1}|\wh u(x)| .
 \end{equation}
-Integration by parts gives $(1+|j|)^a|c_{j,m}(u)|\le C_a\max_{b\le a}\sup_{|x-m|\le1}|\wh u^{(b)}(x)|$. For $|x-m|\le1$ we have $1+|m|\le2(1+|x|)$, and
+The first number is at most $C_aN_a(u)(1+|j|)^{-2a}$ and the second one is at most $C_aN_a(u)(1+|m|)^{-2a}$. This gives \eqref{eq:coeff}. By \eqref{eq:coeff} with $a=2$ the series in \eqref{eq:expansion} converges absolutely in $L^1(\R)$ and in $L^\infty(\R)$.
+
+The function $\wh u$ is smooth, because $u$ decreases rapidly. So $x\mapsto\wh u(x)\kappa(x-m)$ is smooth, and it vanishes off $[m-1,m+1]$. For $|x-m|<\pi$ it is the sum of its Fourier series $\sum_jc_{j,m}(u)e^{-ij(x-m)}$. We multiply by $\wh\psi(x-m)$, which is $1$ on $[m-1,m+1]$ and $0$ for $|x-m|\ge\pi$, and obtain
 \[
-(1+|x|)^a|\wh u^{(b)}(x)|\le C_a\Bigl(\int_\R|t^bu(t)|\dd t+\int_\R\Bigl|\frac{d^a}{dt^a}\bigl(t^bu(t)\bigr)\Bigr|\dd t\Bigr)\le C_aN_a(u)\qquad(b\le a).
+\wh u(x)\kappa(x-m)=\sum_{j\in\Z}c_{j,m}(u)\,e^{-ij(x-m)}\,\wh\psi(x-m),\qquad x\in\R .
 \]
-This proves \eqref{eq:coeff}. By \eqref{eq:coeff} with $a=2$ the series in \eqref{eq:expansion} converges absolutely in $L^1(\R)$ and in $L^\infty(\R)$. By \eqref{eq:piece} and \eqref{eq:local} the Fourier transform of its sum is $\sum_m\wh u(x)\kappa(x-m)=\wh u(x)$.
+By \eqref{eq:piece} the Fourier transform of the sum in \eqref{eq:expansion} is $\sum_m\wh u(x)\kappa(x-m)=\wh u(x)$.
 \end{proof}
 
 \begin{lemma}\label{lem:tail}
-For $T\ge1$ let $u_T(t)=\psi(t)(1-\zeta(t/T))$. For all integers $a,A\ge0$ we have $N_a(u_T)\le C_{a,A}T^{-A}$.
+For $T\ge1$ let $u_T(t)=\psi(t)(1-\zeta(t/T))$. Then
+\[
+|c_{j,m}(u_T)|\le C\exp\bigl(-c\,(T^{1/2}+|j|^{1/2}+|m|^{1/2})\bigr)\qquad(j,m\in\Z).
+\]
 \end{lemma}
 
 \begin{proof}
-We have $|u_T^{(d)}|\le C_d\sum_{e\le d}|\psi^{(e)}|$, and $u_T(t)=0$ for $|t|<T$. Hence
+We use the two estimates in \eqref{eq:twobounds}. Since $u_T(t)=0$ for $|t|<T$ and $|j|^{1/2}\le|t|^{1/2}+|j-t|^{1/2}$,
 \[
-\int_\R|t|^b\,|u_T^{(d)}(t)|\dd t\le C_d\,T^{-A}\sum_{e\le d}\int_\R|t|^{b+A}\,|\psi^{(e)}(t)|\dd t .\qedhere
+|c_{j,m}(u_T)|\le C\int_{|t|\ge T}e^{-c_0(|t|^{1/2}+|j-t|^{1/2})}\dd t\le C\,e^{-\frac{c_0}3(T^{1/2}+|j|^{1/2})}\int_\R e^{-\frac{c_0}3|t|^{1/2}}\dd t .
 \]
+Let $|m|\ge8$ and $|x-m|\le1$. Then $\wh\psi(x)=0$. The Fourier transform of $\psi\,\zeta(\cdot/T)$ is the convolution of $\frac1{2\pi}\wh\psi$, which vanishes off $[-3,3]$, and $T\wh\zeta(T\,\cdot)$. As $|x|-3\ge|m|/2$, we get $|\wh{u_T}(x)|\le C\,T\,e^{-c_0(T|m|/2)^{1/2}}\le C\,e^{-c|m|^{1/2}}$. So the second estimate in \eqref{eq:twobounds} gives $|c_{j,m}(u_T)|\le C\,e^{-c|m|^{1/2}}$ for $|m|\ge8$, and this holds trivially for $|m|<8$. The geometric mean of the two bounds is the assertion.
 \end{proof}
 
+\subsection{A kernel}\label{ss:kernel}
 For integers $L,M\ge1$ let
 \[
 D(x)=\frac1L\sum_{l=0}^{L-1}e^{i(l-(L-1)/2)x}=\frac{\sin(Lx/2)}{L\sin(x/2)},\qquad\beta=\frac1{2\pi}\int_{-\pi}^\pi D(x)^{2M}\dd x,\qquad V_{L,M}=\frac{D^{2M}}\beta .
 \]
-The function $D^2$ is a trigonometric polynomial of degree $L-1$. So $V=V_{L,M}\ge0$ is a trigonometric polynomial of degree $(L-1)M$ with mean value $1$.
+The function $D^2$ is a trigonometric polynomial of degree $L-1$. So $V_{L,M}\ge0$ is a trigonometric polynomial of degree $(L-1)M$ with mean value $1$.
 
 \begin{lemma}\label{lem:kernel}
-For all $d\ge0$ and $x\in\R$
-\begin{equation}\label{eq:Vall}
-|V^{(d)}(x)|\le2\pi L\sqrt M\,(ML)^d .
-\end{equation}
-If $0<\eps\le1$, $L\ge2\pi/\eps$, $0\le d\le2M$ and $\eps\le|x|\le\pi$, then
-\begin{equation}\label{eq:Vfar}
-|V^{(d)}(x)|\le2\pi L\sqrt M\,(ML)^d\,2^{d-2M}.
-\end{equation}
+We have $V_{L,M}\le2\pi L\sqrt M$. If $0<\eps\le1$ and $L\ge2\pi/\eps$, then $V_{L,M}(x)\le2\pi L\sqrt M\,4^{-M}$ for $\eps\le|x|\le\pi$.
 \end{lemma}
 
 \begin{proof}
@@ -227,12 +258,67 @@ We have $|D|\le1$. For $0<|x|\le1/(L\sqrt M)$
 \[
 |D(x)|\ge\frac{|\sin(Lx/2)|}{L|x|/2}\ge1-\frac{L^2x^2}{24}\ge1-\frac1{24M},\qquad\text{so}\qquad D(x)^{2M}\ge1-\frac1{12}\ge\frac12 .
 \]
-Hence $\beta\ge\frac1{2\pi}\cdot\frac2{L\sqrt M}\cdot\frac12=1/(2\pi L\sqrt M)$. The frequencies of $D$ are at most $L/2$ in modulus, so $|D^{(e)}|\le(L/2)^e$. By the Leibniz rule $(D^{2M})^{(d)}$ is a sum of $(2M)^d$ products of $2M$ derivatives of $D$ of total order $d$. This gives \eqref{eq:Vall}. If $\eps\le|x|\le\pi$, then $|\sin(x/2)|\ge|x|/\pi\ge\eps/\pi$ and $|D(x)|\le\pi/(L\eps)\le1/2$. In each of the products at least $2M-d$ factors are equal to $D(x)$, and this gives \eqref{eq:Vfar}.
+Hence $\beta\ge\frac1{2\pi}\cdot\frac2{L\sqrt M}\cdot\frac12=1/(2\pi L\sqrt M)$. If $\eps\le|x|\le\pi$, then $|\sin(x/2)|\ge|x|/\pi\ge\eps/\pi$ and $|D(x)|\le\pi/(L\eps)\le1/2$.
 \end{proof}
 
 \section{One step}\label{s:step}
 
-For $q=(j,m,n)\in\Z^3$ let
+\begin{lemma}\label{lem:step}
+There are constants $C_0$ and $c_2>0$ with the following property. For all $\eta\in(0,1]$ and $T\ge3$ there are a trigonometric polynomial $V_{\eta,T}$ with mean value $1$, whose degree is at least $1$ and at most $C_0T^2/\eta$, and complex numbers $\gamma_q=\gamma_q(\eta,T)$, $q\in\Z^3$, with
+\begin{equation}\label{eq:gamma}
+|\gamma_{(j,m,n)}|\le C_0\,\frac{T^2}\eta\,\exp\Bigl(-c_2\Bigl(T^{1/2}+|j|^{1/2}+|m|^{1/2}+\Bigl(\frac{\eta\,|n|}{T^2}\Bigr)^{1/2}\Bigr)\Bigr),
+\end{equation}
+such that for \emph{every} $\lambda\ge1$ there is a function $b=b_{\eta,T,\lambda}\in C_c^\infty(\R)$ with
+\begin{equation}\label{eq:step}
+\psi(t)V_{\eta,T}(\lambda t)=b(t)+\sum_{(j,m,n)\in\Z^3}\gamma_{(j,m,n)}\,e^{i(m+n\lambda)t}\,\psi(t-j),\qquad t\in\R,
+\end{equation}
+\begin{equation}\label{eq:b}
+|\{t:b(t)\ne0\}|\le\eta,\qquad|b(t)|\le C_0\,\frac{T^2}\eta\,|\psi(t)|\quad(t\in\R),
+\end{equation}
+and, for all integers $A,d\ge0$,
+\begin{equation}\label{eq:bd}
+|b^{(d)}(t)|\le C_{d,A}\,\lambda^d\Bigl(\frac{T^2}\eta\Bigr)^{d+1}(1+|t|)^{-A}\qquad(t\in\R).
+\end{equation}
+\end{lemma}
+
+The polynomial $V_{\eta,T}$ and the numbers $\gamma_q(\eta,T)$ do not depend on $\lambda$. This is the main point of the lemma.
+
+\begin{proof}
+Let
+\[
+\eps=\frac\eta{8T},\qquad L=\lceil2\pi/\eps\rceil,\qquad M=\lceil T\rceil,\qquad V=V_{\eta,T}=V_{L,M},\qquad K=ML .
+\]
+Then $M\le2T$, $L\le52\,T/\eta$ and $K\le104\,T^2/\eta$. The degree of $V$ is at most $K$, and $V\le2\pi L\sqrt M\le CK$ by Lemma~\ref{lem:kernel}. Moreover $\eps\ge2\pi/L\ge1/K$.
+
+Let $\theta$ be the $2\pi$-periodic function with $\theta(x)=\zeta(x/\eps)$ for $|x|\le\pi$, and let $G=V\theta$ and $H=V(1-\theta)$. We estimate the Fourier coefficients $G_n$ and $H_n$ of these smooth functions. Let $v_n$ and $\theta_n$ be those of $V$ and $\theta$. Since $V\ge0$ has the mean value $1$, we have $|v_n|\le1$, and $v_n=0$ for $|n|>K$. Since $\theta_n=\frac\eps{2\pi}\wh\zeta(\eps n)$, we have $|\theta_n|\le C\eps e^{-c_0(\eps|n|)^{1/2}}$ and $\sum_n|\theta_n|\le C$. So $G_n=\sum_kv_k\theta_{n-k}$ is bounded by $C$ for all $n$. If $|n|\ge2K$, then $|n-k|\ge|n|/2$ for $|k|\le K$, and
+\[
+|G_n|\le(2K+1)\,C\eps\,e^{-c_0(\eps|n|/2)^{1/2}}\le CK\exp\Bigl(-c_0\Bigl(\frac{|n|}{2K}\Bigr)^{1/2}\Bigr).
+\]
+The same bound holds for $|n|<2K$, because then the exponential is at least $e^{-c_0}$. By Lemma~\ref{lem:kernel} $|H_n|\le\sup|H|\le CK4^{-M}$, and $H_n=v_n-G_n=-G_n$ for $|n|>K$. We take the geometric mean of the two bounds for $|n|>K$, and the first bound for $|n|\le K$. Altogether
+\begin{equation}\label{eq:GH}
+|G_n|\le CK\exp\Bigl(-c\Bigl(\frac{|n|}K\Bigr)^{1/2}\Bigr),\qquad|H_n|\le CK\,2^{-M}\exp\Bigl(-c\Bigl(\frac{|n|}K\Bigr)^{1/2}\Bigr)\qquad(n\in\Z).
+\end{equation}
+
+Now let $\lambda\ge1$. Since $V=G+H$ and $\psi=\psi\,\zeta(\cdot/T)+u_T$,
+\[
+\psi(t)V(\lambda t)=b(t)+u_T(t)G(\lambda t)+\psi(t)H(\lambda t),\qquad b(t)=\psi(t)\,\zeta(t/T)\,G(\lambda t).
+\]
+
+\emph{The function $b$.} We have $b\in C_c^\infty(\R)$ and $|b|\le\sup V\cdot|\psi|$, which gives the second estimate in \eqref{eq:b}. If $b(t)\ne0$, then $|t|\le2T$ and $|\lambda t-2\pi k|\le2\eps$ for some $k\in\Z$, so $|2\pi k/\lambda|\le2T+2\eps/\lambda\le3T$. There are at most $3T\lambda/\pi+1\le2T\lambda$ such integers $k$, and for each of them the points $t$ with $|\lambda t-2\pi k|\le2\eps$ form an interval of length $4\eps/\lambda$. So $b$ vanishes off a set of measure at most $8T\eps=\eta$. By Bernstein's inequality $|V^{(d)}|\le K^d\sup V\le CK^{d+1}$, and $|\theta^{(d)}|\le C_d\eps^{-d}\le C_dK^d$. Hence $|G^{(d)}|\le C_dK^{d+1}$, and \eqref{eq:bd} follows.
+
+\emph{The remainder.} We insert the expansion \eqref{eq:expansion} of $u_T$ and the absolutely convergent Fourier series of $G$ and $H$. This gives \eqref{eq:step} with
+\[
+\gamma_{(j,m,n)}=c_{j,m}(u_T)\,G_n+H_n\,\one_{\{j=m=0\}} ,
+\]
+and these numbers do not depend on $\lambda$. The estimate \eqref{eq:gamma} follows from Lemma~\ref{lem:tail} and \eqref{eq:GH}, since $K\le104\,T^2/\eta$ and $2^{-M}\le2^{-T}$.
+\end{proof}
+
+\section{The construction}\label{s:tree}
+
+\subsection{The scheme}\label{ss:scheme}
+Let $\mathcal R$ be a nonempty countable set. For every $r\in\mathcal R$ let numbers $c_r\in\C$, $j_r,m_r\in\Z$ and $\eta_r\in(0,1]$ be given, with $\sum_r\eta_r<\infty$. Let $\cP$ be the set of all finite sequences $p=(r,q_1,\dots,q_s)$ with $s\ge0$, $r\in\mathcal R$ and $q_1,\dots,q_s\in\Z^3$. The sequences with $s=0$ are called \emph{roots}, and we identify them with the elements of $\mathcal R$. For $p\in\cP$ and $q\in\Z^3$ we write $pq$ for the sequence $p$ followed by $q$, and we call $pq$ a \emph{child} of $p$.
+
+\emph{The sizes.} For $q=(j,m,n)\in\Z^3$ let
 \[
 w(q)=\frac1{25}\bigl((1+|j|)(1+|m|)(1+|n|)\bigr)^{-2}.
 \]
@@ -240,153 +326,60 @@ Since $\sum_{n\in\Z}(1+|n|)^{-2}=\pi^2/3-1<2.3$ and $2.3^3<12.5$, we have
 \begin{equation}\label{eq:wsum}
 \sum_{q\in\Z^3}w(q)\le\frac12 .
 \end{equation}
-
-\begin{lemma}\label{lem:step}
-There is a constant $C_0$ with the following property. For every $\eta\in(0,1]$ there are a trigonometric polynomial $V_\eta$ with mean value $1$ and of degree $K(\eta)\le C_0\eta^{-3/2}$, and complex numbers $\gamma_q(\eta)$, $q\in\Z^3$, such that
-\begin{equation}\label{eq:gammasum}
-\sum_{q\in\Z^3}|\gamma_q(\eta)|\,w(q)^{-5}\le\frac12
+For every $p\in\cP$ let a number $T_p\ge3$ be given. We put $\alpha_r=|c_r|$ for the roots and, recursively, for $p\in\cP$ and $q=(j,m,n)\in\Z^3$
+\begin{equation}\label{eq:sizes}
+\eta_{pq}=\eta_p\,w(q),\qquad j_{pq}=j_p+j,\qquad\alpha_{pq}=\alpha_p\,|\gamma_q(\eta_p,T_p)| .
 \end{equation}
-and such that for \emph{every} $\lambda\ge1$ there is a function $b=b_{\eta,\lambda}\in C_c^\infty(\R)$ with
-\begin{equation}\label{eq:step}
-\psi(t)V_\eta(\lambda t)=b(t)+\sum_{(j,m,n)\in\Z^3}\gamma_{(j,m,n)}(\eta)\,e^{i(m+n\lambda)t}\,\psi(t-j),\qquad t\in\R,
+We write $V_p=V_{\eta_p,T_p}$ and denote the degree of this polynomial by $K_p$. By \eqref{eq:wsum} we have $\sum_q\eta_{pq}\le\frac12\eta_p$, and therefore
+\begin{equation}\label{eq:etasum}
+\sum_{p\in\cP}\eta_p\le2\sum_{r\in\mathcal R}\eta_r .
 \end{equation}
-\begin{equation}\label{eq:b}
-|\{t:b(t)\ne0\}|\le\eta,\qquad|b(t)|\le C_0\eta^{-2}|\psi(t)|\quad(t\in\R).
+Finally, let $p_1,p_2,\dots$ be an enumeration of $\cP$ in which every element stands before its children. We put $K_i=K_{p_i}$. All these objects are fixed before a frequency is chosen.
+
+\emph{The frequencies.} Let $\lambda_1,\lambda_2,\dots\ge1$ be arbitrary numbers. For $p=p_i$ we write $\lambda_p=\lambda_i$. For the roots, $c_r$ is given, and we put $\mu_r=m_r$. For $p\in\cP$ and $q=(j,m,n)\in\Z^3$ let
+\begin{equation}\label{eq:children}
+\mu_{pq}=\mu_p+m+n\lambda_p,\qquad c_{pq}=c_p\,\gamma_q(\eta_p,T_p)\,e^{-i(m+n\lambda_p)j_p}.
 \end{equation}
-Moreover, for all integers $A,d\ge0$, all $q\in\Z^3$ and all $t\in\R$,
-\begin{equation}\label{eq:fast}
-|\gamma_q(\eta)|\le C_A\,\eta^Aw(q)^A,\qquad|b_{\eta,\lambda}^{(d)}(t)|\le C_{d,A}\,\lambda^d\eta^{-2(d+1)}(1+|t|)^{-A}.
+Then $|c_p|=\alpha_p$ for all $p\in\cP$. The number $\mu_{p_i}$ depends only on $\lambda_1,\dots,\lambda_{i-1}$, because $p_i$ is a root or a child of an element that stands before it. For $i\ge1$ let
+\begin{equation}\label{eq:X}
+X_i=\{\mu_{p_i}+k\lambda_i:\ k\in\Z,\ 0<|k|\le K_i\}.
 \end{equation}
-\end{lemma}
-
-The polynomial $V_\eta$, its degree and the numbers $\gamma_q(\eta)$ do not depend on $\lambda$. This is the main point of the lemma. The estimates \eqref{eq:fast} are needed only in Section~\ref{s:schwartz}.
-
-\begin{proof}
-Let $T_0\ge3$ be a constant that will be chosen at the end of the proof; it will depend only on $\kappa$, $\psi$ and $\zeta$. Constants denoted by $C'$, $C'_a$ and so on do not depend on $T_0$. Let
-\[
-T=T_0\eta^{-1/4},\qquad\eps=\frac\eta{8T},\qquad L=\lceil2\pi/\eps\rceil,\qquad M=\lceil T\rceil,\qquad V_\eta=V_{L,M}.
-\]
-As $1/\eta=(T/T_0)^4\le T^4$, we have $M\le2T$, $L\le52T/\eta$ and
-\begin{equation}\label{eq:ML}
-ML\le104\,T^2/\eta\le104\,T^6 .
-\end{equation}
-So the degree of $V_\eta$ is at most $ML\le104\,T_0^2\eta^{-3/2}$, and by \eqref{eq:Vall} $\|V_\eta\|_\infty\le2\pi L\sqrt M\le C'T^{3/2}/\eta\le C'T_0^{3/2}\eta^{-2}$.
-
-Let $\theta$ be the $2\pi$-periodic smooth function with $\theta(x)=\zeta(x/\eps)$ for $|x|\le\pi$, and let $G=V_\eta\theta$ and $H=V_\eta(1-\theta)$. We have $|\theta^{(d)}|\le C'_d\eps^{-d}\le C'_dL^d$, and $H(x)=0$ for $|x|\le\eps$. So \eqref{eq:Vall} and \eqref{eq:Vfar} give
-\begin{equation}\label{eq:GH}
-|G^{(d)}|\le C'_d(ML)^{d+1},\qquad|H^{(d)}|\le C'_d(ML)^{d+1}4^{-M}\qquad(d\ge0).
-\end{equation}
-For $H$ and $d>2M$ this follows from \eqref{eq:Vall} alone, because then $4^M\le2^d$. For the Fourier coefficients $G_n$ and $H_n$ of $G$ and $H$ we obtain, for every $a\ge0$,
-\begin{equation}\label{eq:GHn}
-|G_n|\le C'_a(1+|n|)^{-a}(ML)^{a+1},\qquad|H_n|\le C'_a(1+|n|)^{-a}(ML)^{a+1}4^{-M}.
-\end{equation}
-
-Now let $\lambda\ge1$. Since $V_\eta=G+H$ and $\psi=\psi\,\zeta(\cdot/T)+u_T$,
-\[
-\psi(t)V_\eta(\lambda t)=b(t)+u_T(t)G(\lambda t)+\psi(t)H(\lambda t),\qquad b(t)=\psi(t)\,\zeta(t/T)\,G(\lambda t).
-\]
-
-\emph{The function $b$.} We have $b\in C_c^\infty(\R)$ and $|b|\le\|V_\eta\|_\infty|\psi|$. If $b(t)\ne0$, then $|t|\le2T$ and $|\lambda t-2\pi k|\le2\eps$ for some $k\in\Z$, so $|2\pi k/\lambda|\le2T+2\eps/\lambda\le3T$. There are at most $3T\lambda/\pi+1\le2T\lambda$ such integers $k$, and for each of them the points $t$ with $|\lambda t-2\pi k|\le2\eps$ form an interval of length $4\eps/\lambda$. So $b$ vanishes off a set of measure at most $8T\eps=\eta$. This proves \eqref{eq:b} with a constant $C_0$ that depends on $T_0$. By \eqref{eq:GH} and \eqref{eq:ML} the derivatives satisfy
-\[
-|b^{(d)}(t)|\le C_{d,A}(1+|t|)^{-A}\lambda^d(ML)^{d+1}\le C_{d,A}(1+|t|)^{-A}\lambda^d\eta^{-3(d+1)/2},
-\]
-which is the second estimate in \eqref{eq:fast}.
-
-\emph{The remainder.} We insert the expansion \eqref{eq:expansion} of $u_T$ and the absolutely convergent Fourier series of $G$ and $H$. This gives \eqref{eq:step} with
-\[
-\gamma_{(j,m,n)}(\eta)=c_{j,m}(u_T)\,G_n+H_n\,\one_{\{j=m=0\}} ,
-\]
-and these numbers do not depend on $\lambda$. By Lemmas~\ref{lem:expansion} and~\ref{lem:tail}, for all $a,B\ge0$,
-\begin{equation}\label{eq:gamma}
-|\gamma_{(j,m,n)}(\eta)|\le C'_{a,B}\bigl((1+|j|)(1+|m|)(1+|n|)\bigr)^{-a}\,(ML)^{a+1}\bigl(T^{-B}+4^{-M}\bigr).
-\end{equation}
-By \eqref{eq:ML} the last two factors are at most $C'_{a,B}\,T^{6a+6}(T^{-B}+4^{-T})$. Since $w(q)^{-5}=25^5\,((1+|j|)(1+|m|)(1+|n|))^{10}$, the choice $a=12$, $B=79$ gives
-\[
-\sum_{q\in\Z^3}|\gamma_q(\eta)|\,w(q)^{-5}\le C'\,T^{78}\bigl(T^{-79}+4^{-T}\bigr)\le\frac{C'_1}T\le\frac{C'_1}{T_0},
-\]
-where $C'_1$ does not depend on $T_0$. We choose $T_0=\max(3,2C'_1)$ and obtain \eqref{eq:gammasum}. Finally, let $A\ge0$. The choice $a=2A$, $B=6a+6+4A$ in \eqref{eq:gamma} gives
-\[
-|\gamma_q(\eta)|\le C_A\bigl((1+|j|)(1+|m|)(1+|n|)\bigr)^{-2A}T^{-4A}\le C_A\,w(q)^A\eta^A ,
-\]
-because $T^{-4}\le\eta$. This is the first estimate in \eqref{eq:fast}.
-\end{proof}
-
-\section{The construction}\label{s:tree}
 
 The spectrum of a continuous function of polynomial growth is the support of its Fourier transform in the sense of tempered distributions. For functions in $L^2(\R)$ this agrees with the definition in Section~\ref{ss:question}.
 
 \begin{proposition}\label{prop:tree}
-Let $\mathcal R$ be a nonempty countable set. For every $r\in\mathcal R$ let $c_r\in\C$, $j_r,m_r\in\Z$ and $\eta_r\in(0,1]$ be given such that $\sum_r\eta_r<\infty$ and
-\begin{equation}\label{eq:A}
-A(t):=\sum_{r\in\mathcal R}|c_r|\,\eta_r^{-2}\,(1+|t-j_r|)^{-6}\le C_*(1+|t|)^{C_*}\qquad(t\in\R)
+Suppose that the series
+\begin{equation}\label{eq:Xi}
+\Xi(t)=\sum_{p\in\cP}\alpha_p\,\frac{T_p^2}{\eta_p}\,|\psi(t-j_p)|
 \end{equation}
-with a constant $C_*$. Let
+converges uniformly on bounded sets and that $\Xi(t)\le C_*(1+|t|)^{C_*}$ for all $t\in\R$ with a constant $C_*$. Let
 \begin{equation}\label{eq:roots}
 f(t)=\sum_{r\in\mathcal R}c_r\,e^{im_rt}\,\psi(t-j_r).
 \end{equation}
-There are positive integers $K_1,K_2,\dots$ and functions $\mu_i:[1,\infty)^{i-1}\to\R$, $i\ge1$, with the following property. For \emph{every} sequence of numbers $\lambda_1,\lambda_2,\dots\ge1$ there is a continuous function $F$ on $\R$ such that
+For \emph{every} choice of the numbers $\lambda_1,\lambda_2,\dots\ge1$ there is a continuous function $F$ on $\R$ such that
 \begin{enumerate}
 \item[(a)] $|\{F\ne f\}|\le2\sum_r\eta_r$;
-\item[(b)] $|F(t)-f(t)|\le C\,A(t)$ for all $t\in\R$;
-\item[(c)] if every bounded interval meets only finitely many of the sets
-\begin{equation}\label{eq:X}
-X_i=\{\mu_i(\lambda_1,\dots,\lambda_{i-1})+k\lambda_i:\ k\in\Z,\ 0<|k|\le K_i\}\qquad(i\ge1),
-\end{equation}
-then the spectrum of $F$ is contained in $\bigcup_{i\ge1}\bigcup_{x\in X_i}[x-\pi,x+\pi]$.
+\item[(b)] $|F(t)-f(t)|\le C_0\,\Xi(t)$ for all $t\in\R$;
+\item[(c)] if every bounded interval meets only finitely many of the sets $X_i$, then the spectrum of $F$ is contained in $\bigcup_{i\ge1}\bigcup_{x\in X_i}[x-\pi,x+\pi]$.
 \end{enumerate}
 \end{proposition}
 
-The numbers $K_i$ do not depend on the frequencies $\lambda_1,\lambda_2,\dots$, and the frequencies are arbitrary.
-
 \begin{proof}
-\emph{The sizes.} Let $\cP$ be the set of all finite sequences $p=(r,q_1,\dots,q_s)$ with $s\ge0$, $r\in\mathcal R$ and $q_1,\dots,q_s\in\Z^3$. The sequences with $s=0$ are called \emph{roots}, and we identify them with the elements of $\mathcal R$. For $p\in\cP$ and $q\in\Z^3$ we write $pq$ for the sequence $p$ followed by $q$, and we call $pq$ a \emph{child} of $p$. For the roots, $\eta_r$ is given and $\alpha_r=|c_r|$. Recursively, for $p\in\cP$ and $q\in\Z^3$, let
-\[
-\eta_{pq}=\eta_p\,w(q),\qquad\alpha_{pq}=\alpha_p\,|\gamma_{p,q}|,\qquad\text{where}\quad\gamma_{p,q}=\gamma_q(\eta_p).
-\]
-We also write $V_p=V_{\eta_p}$ and $K_p=K(\eta_p)$. Let $\cP_r$ be the set of all $p\in\cP$ whose first element is $r$. By \eqref{eq:wsum} we have $\sum_q\eta_{pq}\le\frac12\eta_p$, and by \eqref{eq:gammasum}
-\[
-\sum_{q\in\Z^3}\alpha_{pq}\,\eta_{pq}^{-5}=\alpha_p\eta_p^{-5}\sum_{q\in\Z^3}|\gamma_{p,q}|\,w(q)^{-5}\le\tfrac12\,\alpha_p\eta_p^{-5}.
-\]
-We sum over all sequences in $\cP_r$ of a given length and then over all lengths, and obtain
-\begin{equation}\label{eq:sums}
-\sum_{p\in\cP_r}\eta_p\le2\eta_r,\qquad\sum_{p\in\cP_r}\alpha_p\,\eta_p^{-5}\le2\,|c_r|\,\eta_r^{-5}\qquad(r\in\mathcal R).
-\end{equation}
-In particular $\sum_{p\in\cP}\eta_p<\infty$. So for every $u>0$ only finitely many $p\in\cP$ satisfy $\eta_p\ge u$, and we can enumerate $\cP=\{p_1,p_2,\dots\}$ in such a way that $\eta_{p_1}\ge\eta_{p_2}\ge\cdots$. Since $\eta_{pq}\le\eta_p/25$, every $p$ stands before its children. We put $K_i=K_{p_i}$.
-
-\emph{The frequencies.} Let $\lambda_1,\lambda_2,\dots\ge1$ be given. For $p=p_i$ we write $\lambda_p=\lambda_i$. For the roots, $c_r$ and $j_r$ are given, and we put $\mu_r=m_r$. For $p\in\cP$ and $q=(j,m,n)\in\Z^3$ let
-\begin{equation}\label{eq:children}
-j_{pq}=j_p+j,\qquad\mu_{pq}=\mu_p+m+n\lambda_p,\qquad c_{pq}=c_p\,\gamma_{p,q}\,e^{-i(m+n\lambda_p)j_p}.
-\end{equation}
-Then $|c_p|=\alpha_p$ for all $p\in\cP$. The number $\mu_{p_i}$ depends only on $\lambda_1,\dots,\lambda_{i-1}$, because $p_i$ is a root or a child of an element that stands before it. This defines the function $\mu_i$.
-
-\emph{The function $F$.} Let $b_p=b_{\eta_p,\lambda_p}$ and
+Let $b_p=b_{\eta_p,T_p,\lambda_p}$ and
 \[
 g_p(t)=c_p\,e^{i\mu_pt}\,\psi(t-j_p),\qquad B_p(t)=c_p\,e^{i\mu_pt}\,b_p(t-j_p)\qquad(p\in\cP).
 \]
-We write \eqref{eq:step} for $\eta=\eta_p$ and $\lambda=\lambda_p$ with $t-j_p$ in the place of $t$, and multiply by $c_pe^{i\mu_pt}$. By \eqref{eq:children} the result is
+We write \eqref{eq:step} for $\eta=\eta_p$, $T=T_p$ and $\lambda=\lambda_p$ with $t-j_p$ in the place of $t$, and multiply by $c_pe^{i\mu_pt}$. By \eqref{eq:sizes} and \eqref{eq:children} the result is
 \begin{equation}\label{eq:node}
 g_p(t)\,V_p(\lambda_p(t-j_p))=B_p(t)+\sum_{q\in\Z^3}g_{pq}(t).
 \end{equation}
-Let $r\in\mathcal R$ and $p\in\cP_r$. For $q=(j,m,n)$ we have $1+|j|\le w(q)^{-1/2}$. So we get by induction
-\begin{equation}\label{eq:jp}
-1+|j_p-j_r|\le(\eta_r/\eta_p)^{1/2},
-\end{equation}
-and, since $\psi$ is a Schwartz function,
-\[
-|\psi(t-j_p)|\le C(1+|t-j_p|)^{-6}\le C(1+|j_p-j_r|)^6(1+|t-j_r|)^{-6}\le C(\eta_r/\eta_p)^3(1+|t-j_r|)^{-6}.
-\]
-By \eqref{eq:b} and \eqref{eq:sums} it follows that
-\begin{align}
-\sum_{p\in\cP_r}\bigl(|g_p(t)|+|B_p(t)|\bigr)&\le C\sum_{p\in\cP_r}\alpha_p\,\eta_p^{-2}\,|\psi(t-j_p)|\notag\\
-&\le C\,\eta_r^3\,(1+|t-j_r|)^{-6}\sum_{p\in\cP_r}\alpha_p\,\eta_p^{-5}\le C\,|c_r|\,\eta_r^{-2}\,(1+|t-j_r|)^{-6}.\label{eq:tree}
-\end{align}
-We sum over $r$. By \eqref{eq:A} the sum $\sum_{p\in\cP}(|g_p|+|B_p|)$ is at most $C\,A(t)$, and it converges uniformly on bounded sets. In particular $f=\sum_rg_r$ is continuous, and so is
+By \eqref{eq:b} the terms with the index $p$ in \eqref{eq:Xi} dominate $|g_p|$ and $C_0^{-1}|B_p|$. So the series $\sum_pg_p$ and $\sum_pB_p$ converge absolutely, and uniformly on bounded sets. In particular $f=\sum_rg_r$ is continuous, and so is
 \begin{equation}\label{eq:F}
 F=f-\sum_{p\in\cP}B_p .
 \end{equation}
-This gives (b). By \eqref{eq:b} the function $B_p$ vanishes off a set of measure at most $\eta_p$. So $F=f$ off a set of measure at most $\sum_p\eta_p\le2\sum_r\eta_r$. This is (a).
+This gives (b). The function $B_p$ vanishes off a set of measure at most $\eta_p$. So $F=f$ off a set of measure at most $\sum_p\eta_p$, and (a) follows from \eqref{eq:etasum}.
 
-\emph{The spectrum.} Let
+To prove (c), let
 \[
 h_p(t)=g_p(t)\bigl(V_p(\lambda_p(t-j_p))-1\bigr)\qquad(p\in\cP).
 \]
@@ -398,21 +391,66 @@ For $N=0$ this is \eqref{eq:roots}. Suppose that it holds for $N-1$, where $N\ge
 \[
 \Bigl|F(t)+\sum_{i=1}^Nh_{p_i}(t)\Bigr|\le\sum_{i>N}\bigl(|B_{p_i}(t)|+|g_{p_i}(t)|\bigr)\qquad(t\in\R).
 \]
-The right side is at most $C\,A(t)$ and tends to $0$ as $N\to\infty$ for every $t$. By \eqref{eq:A} and dominated convergence $-\sum_{i\le N}h_{p_i}\to F$ in the sense of tempered distributions. The mean value of $V_p$ is $1$, so $V_p-1$ is a trigonometric polynomial of degree at most $K_p$ without constant term. Hence $h_{p_i}$ is a linear combination of the functions $e^{ixt}\psi(t-j_{p_i})$ with $x\in X_i$. By \eqref{eq:piece} the Fourier transforms of all partial sums, and therefore also that of $F$, vanish off the closure of $\bigcup_i\bigcup_{x\in X_i}[x-\pi,x+\pi]$. Under the assumption in (c) this union is closed.
+The right side is at most $(C_0+1)\,\Xi(t)$ and tends to $0$ as $N\to\infty$ for every $t$. Since $\Xi$ has polynomial growth, dominated convergence shows that $-\sum_{i\le N}h_{p_i}\to F$ in the sense of tempered distributions. The mean value of $V_p$ is $1$, so $V_p-1$ is a trigonometric polynomial of degree $K_p$ without constant term. Hence $h_{p_i}$ is a linear combination of the functions $e^{ixt}\psi(t-j_{p_i})$ with $x\in X_i$. By \eqref{eq:piece} the Fourier transforms of all partial sums, and therefore also that of $F$, vanish off the closure of $\bigcup_i\bigcup_{x\in X_i}[x-\pi,x+\pi]$. Under the assumption in (c) this union is closed.
+\end{proof}
+
+\subsection{A choice of the sizes}\label{ss:sizes}
+In the next section we use the following values of $T_p$.
+
+\begin{lemma}\label{lem:choice}
+There is a constant $C_1$ such that for all $\eta\in(0,1]$ the number $T(\eta)=C_1\eta^{-1/4}$ satisfies $T(\eta)\ge3$, $T(\eta)^2/\eta\le C\eta^{-2}$ and
+\begin{equation}\label{eq:gammasum}
+\sum_{q\in\Z^3}|\gamma_q(\eta,T(\eta))|\,w(q)^{-5}\le\frac12 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $w(q)^{-5}=25^5((1+|j|)(1+|m|)(1+|n|))^{10}$, and $\sum_{n\in\Z}(1+|n|)^{10}e^{-c_2(|n|/Y)^{1/2}}\le CY^{11}$ for $Y\ge1$. So, by \eqref{eq:gamma}, the sum in \eqref{eq:gammasum} is at most $C\,(T^2/\eta)^{12}e^{-c_2T^{1/2}}$ for every $T\ge3$. Let $T=C_1\eta^{-1/4}$ and $y=\eta^{-1/8}\ge1$. Then this bound is $C\,C_1^{24}\,y^{144}\exp(-c_2C_1^{1/2}y)$, and it is at most $1/2$ for all $y\ge1$ if $C_1$ is sufficiently large.
+\end{proof}
+
+\begin{proposition}\label{prop:sizes}
+Suppose that $\sum_r\eta_r<\infty$ and that
+\begin{equation}\label{eq:Xi0}
+\Xi_0(t):=\sum_{r\in\mathcal R}|c_r|\,\eta_r^{-2}\,(1+|t-j_r|)^{-6}\le C_*(1+|t|)^{C_*}\qquad(t\in\R)
+\end{equation}
+with a constant $C_*$. Let $T_p=T(\eta_p)$ for all $p\in\cP$, and let the elements of $\cP$ be enumerated in such a way that $\eta_{p_1}\ge\eta_{p_2}\ge\cdots$. Then the assumptions of Proposition~\textup{\ref{prop:tree}} are satisfied, and $\Xi(t)\le C\,\Xi_0(t)$ for all $t\in\R$.
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:etasum} only finitely many $p\in\cP$ satisfy $\eta_p\ge u$, for every $u>0$. So the enumeration is possible, and since $\eta_{pq}\le\eta_p/25$ every $p$ stands before its children. Let $\cP_r$ be the set of all $p\in\cP$ whose first element is $r$. By \eqref{eq:sizes} and \eqref{eq:gammasum}
+\[
+\sum_{q\in\Z^3}\alpha_{pq}\,\eta_{pq}^{-5}=\alpha_p\eta_p^{-5}\sum_{q\in\Z^3}|\gamma_q(\eta_p,T_p)|\,w(q)^{-5}\le\tfrac12\,\alpha_p\eta_p^{-5}.
+\]
+We sum over all sequences in $\cP_r$ of a given length and then over all lengths, and obtain
+\begin{equation}\label{eq:alphasum}
+\sum_{p\in\cP_r}\alpha_p\,\eta_p^{-5}\le2\,|c_r|\,\eta_r^{-5}\qquad(r\in\mathcal R).
+\end{equation}
+For $q=(j,m,n)$ we have $1+|j|\le w(q)^{-1/2}$. So we get by induction
+\begin{equation}\label{eq:jp}
+1+|j_p-j_r|\le(\eta_r/\eta_p)^{1/2}\qquad(p\in\cP_r),
+\end{equation}
+and, since $\psi$ is a Schwartz function,
+\[
+|\psi(t-j_p)|\le C(1+|t-j_p|)^{-6}\le C(1+|j_p-j_r|)^6(1+|t-j_r|)^{-6}\le C(\eta_r/\eta_p)^3(1+|t-j_r|)^{-6}.
+\]
+As $T_p^2/\eta_p\le C\eta_p^{-2}$, it follows that
+\[
+\sum_{p\in\cP_r}\alpha_p\,\frac{T_p^2}{\eta_p}\,|\psi(t-j_p)|\le C\,\eta_r^3\,(1+|t-j_r|)^{-6}\sum_{p\in\cP_r}\alpha_p\,\eta_p^{-5}\le C\,|c_r|\,\eta_r^{-2}\,(1+|t-j_r|)^{-6}.
+\]
+We sum over $r$ and get $\Xi\le C\,\Xi_0$. The convergence is uniform on bounded sets, because $(1+|t-j_r|)^{-6}\le(1+|t|)^6(1+|j_r|)^{-6}$ and $\Xi_0(0)<\infty$.
 \end{proof}
 
 \begin{corollary}\label{cor:Psi}
-Let $0<\delta\le1$. There are positive integers $K_1,K_2,\dots$ and functions $\mu_i:[1,\infty)^{i-1}\to\R$, $i\ge1$, which depend only on $\delta$, such that for every sequence of numbers $\lambda_1,\lambda_2,\dots\ge1$ there is a continuous function $\Psi$ on $\R$ with
+Let $0<\delta\le1$. One can choose the data $\mathcal R$, $c_r$, $j_r$, $m_r$, $\eta_r$, $T_p$ and the enumeration of $\cP$, depending only on $\delta$, in such a way that for all $\lambda_1,\lambda_2,\dots\ge1$ the function $F$ in Proposition~\textup{\ref{prop:tree}}, which we denote by $\Psi$, satisfies
 \begin{equation}\label{eq:Psi}
-|\{\Psi\ne1\}|\le\delta,\qquad|\Psi(t)|\le C\,\delta^{-2}(1+|t|)^4\quad(t\in\R),
+|\{\Psi\ne1\}|\le\delta,\qquad|\Psi(t)|\le C\,\delta^{-2}(1+|t|)^4\quad(t\in\R).
 \end{equation}
-for which \textup{(c)} in Proposition~\textup{\ref{prop:tree}} holds with $\Psi$ in the place of $F$.
 \end{corollary}
 
 \begin{proof}
-We apply Proposition~\ref{prop:tree} with $\mathcal R=\Z$ and with $c_r=1$, $j_r=r$, $m_r=0$ and $\eta_r=\delta\,w(r,0,0)$ for $r\in\Z$. By \eqref{eq:one} the function in \eqref{eq:roots} is the constant $1$. By \eqref{eq:wsum} we have $2\sum_r\eta_r\le\delta$. Since $1+|r|\le(1+|t|)(1+|t-r|)$,
+We use Proposition~\ref{prop:sizes} with $\mathcal R=\Z$ and with $c_r=1$, $j_r=r$, $m_r=0$ and $\eta_r=\delta\,w(r,0,0)$ for $r\in\Z$. By \eqref{eq:one} the function in \eqref{eq:roots} is the constant $1$. By \eqref{eq:wsum} we have $2\sum_r\eta_r\le\delta$. Since $1+|r|\le(1+|t|)(1+|t-r|)$,
 \[
-A(t)=625\,\delta^{-2}\sum_{r\in\Z}(1+|r|)^4(1+|t-r|)^{-6}\le625\,\delta^{-2}(1+|t|)^4\sum_{r\in\Z}(1+|t-r|)^{-2}\le C\,\delta^{-2}(1+|t|)^4 .\qedhere
+\Xi_0(t)=625\,\delta^{-2}\sum_{r\in\Z}(1+|r|)^4(1+|t-r|)^{-6}\le625\,\delta^{-2}(1+|t|)^4\sum_{r\in\Z}(1+|t-r|)^{-2}\le C\,\delta^{-2}(1+|t|)^4 .\qedhere
 \]
 \end{proof}
 
@@ -421,13 +459,13 @@ A(t)=625\,\delta^{-2}\sum_{r\in\Z}(1+|r|)^4(1+|t-r|)^{-6}\le625\,\delta^{-2}(1+|
 In both proofs we may assume that $\delta\le1$. It is sufficient to find a complex-valued function $F$ and a closed set $Q$ with $\spec F\subset Q$, such that $F$ has the properties in the theorem and $Q$ satisfies the conditions on the spectrum, with $\frac12\omega$ in the place of $\omega$ in the case of Theorem~\ref{thm:omega}. Indeed, if $f$ is real-valued, then $\Re F$ belongs to $C_0(\R)\cap L^1(\R)$ and is equal to $f$ at all points at which $F=f$. Since $\wh{\overline F}(x)=\overline{\wh F(-x)}$, the spectrum of $\Re F$ is contained in $Q\cup(-Q)$. So $\Re F$ has all the required properties.
 
 \subsection{Proof of Theorem~\ref{thm:omega}}\label{ss:omega}
-We apply Proposition~\ref{prop:tree} with $\mathcal R=\Z^2$ and, for $r=(j,m)\in\Z^2$, with
+We use Proposition~\ref{prop:sizes} with $\mathcal R=\Z^2$ and, for $r=(j,m)\in\Z^2$, with
 \begin{equation}\label{eq:data}
 c_r=c_{j,m}(f),\qquad j_r=j,\qquad m_r=m,\qquad\eta_r=\delta\,w(j,m,0),
 \end{equation}
-where $c_{j,m}(f)$ are the coefficients in Lemma~\ref{lem:expansion}. By \eqref{eq:expansion} the function in \eqref{eq:roots} is the given function $f$. By \eqref{eq:wsum} we have $2\sum_r\eta_r\le\delta$. By \eqref{eq:coeff} with $a=12$ there is a constant $C_f$ such that $|c_r|\le C_f((1+|j|)(1+|m|))^{-12}$. Since $\eta_r^{-2}=625\,\delta^{-2}((1+|j|)(1+|m|))^4$ and $1+|t|\le(1+|j|)(1+|t-j|)$, the function $A$ in \eqref{eq:A} satisfies
+where $c_{j,m}(f)$ are the coefficients in Lemma~\ref{lem:expansion}. By \eqref{eq:expansion} the function in \eqref{eq:roots} is the given function $f$. By \eqref{eq:wsum} we have $2\sum_r\eta_r\le\delta$. By \eqref{eq:coeff} $|c_r|\le CN_{12}(f)\,((1+|j|)(1+|m|))^{-12}$. Since $\eta_r^{-2}=625\,\delta^{-2}((1+|j|)(1+|m|))^4$ and $1+|t|\le(1+|j|)(1+|t-j|)$, the function $\Xi_0$ in \eqref{eq:Xi0} satisfies
 \begin{equation}\label{eq:Aomega}
-A(t)\le625\,\delta^{-2}C_f\,(1+|t|)^{-6}\sum_{j,m\in\Z}(1+|j|)^{-2}(1+|m|)^{-8}\le C'_f\,(1+|t|)^{-6}.
+\Xi_0(t)\le C\,\delta^{-2}N_{12}(f)\,(1+|t|)^{-6}\sum_{j,m\in\Z}(1+|j|)^{-2}(1+|m|)^{-8}\le C\,\delta^{-2}N_{12}(f)\,(1+|t|)^{-6}.
 \end{equation}
 So for every choice of the frequencies the function $F$ from Proposition~\ref{prop:tree} belongs to $C_0(\R)\cap L^1(\R)$ and satisfies (i).
 
@@ -443,7 +481,7 @@ We choose $\lambda_1,\lambda_2,\dots$ one after the other in such a way that for
 |x-x'|&\ge2\pi+\rho_i&&\text{for }x,x'\in X_i,\ x\ne x'.
 \end{aligned}
 \end{equation}
-This holds if $\lambda_i\ge|\mu_i(\lambda_1,\dots,\lambda_{i-1})|+a+2\pi+\rho_i+\max\{|y|:y\in X_1\cup\dots\cup X_{i-1}\}$, where the maximum is $0$ for $i=1$. By \eqref{eq:sep} the sets $X_i$ are pairwise disjoint, and different points of $X=\bigcup_iX_i$ have distances of at least $2\pi$. So the assumption in (c) is satisfied, and
+This holds if $\lambda_i\ge|\mu_{p_i}|+a+2\pi+\rho_i+\max\{|y|:y\in X_1\cup\dots\cup X_{i-1}\}$, where the maximum is $0$ for $i=1$. By \eqref{eq:sep} the sets $X_i$ are pairwise disjoint, and different points of $X=\bigcup_iX_i$ have distances of at least $2\pi$. So the assumption in (c) is satisfied, and
 \begin{equation}\label{eq:Q}
 \spec F\subset Q:=\bigcup_{x\in X}[x-\pi,x+\pi].
 \end{equation}
@@ -478,13 +516,13 @@ Moreover
 \begin{equation}\label{eq:weight}
 \sup_{t\in\R}\,(1+|t|)^6|f_{n,l}(t)|\le C\,\sup_{t\in\R}\,(1+|t|)^6|f_n(t)| .
 \end{equation}
-Indeed, let $D=D_n$ and $\check\kappa(t)=\frac1{2\pi}\int\kappa(x)e^{ixt}\dd x$. The function $S_{n,l}$ has the period $D$, and its Fourier series is
+Indeed, let $D=D_n$. The function $S_{n,l}$ has the period $D$, and its Fourier series is
 \[
 S_{n,l}(x)=\frac{2\pi}D\sum_{h\in\Z}\check\kappa\Bigl(\frac{2\pi h}D\Bigr)e^{-2\pi ih(x-l)/D},\quad\text{so}\quad f_{n,l}(t)=\frac{2\pi}D\sum_{h\in\Z}\check\kappa\Bigl(\frac{2\pi h}D\Bigr)e^{2\pi ihl/D}\,f_n\Bigl(t-\frac{2\pi h}D\Bigr).
 \]
 Now \eqref{eq:weight} follows from $(1+|t|)^6\le(1+|t-u|)^6(1+|u|)^6$ with $u=2\pi h/D$, because the sums $\frac{2\pi}D\sum_h|\check\kappa(\frac{2\pi h}D)|(1+\frac{2\pi|h|}D)^6$ are bounded for $D\ge1$.
 
-\emph{Step 2: the function $F$.} For every pair $(n,l)$ with $n\ge1$ and $0\le l<D_n$ we apply Corollary~\ref{cor:Psi} with $\delta_n$ in the place of $\delta$. Let $\Psi_{n,l}$ be the function that belongs to a sequence of frequencies $\lambda_1^{(n,l)},\lambda_2^{(n,l)},\dots$, which will be chosen below. We put
+\emph{Step 2: the function $F$.} For every pair $(n,l)$ with $n\ge1$ and $0\le l<D_n$ let $\Psi_{n,l}$ be the function in Corollary~\ref{cor:Psi} for the number $\delta_n$ in the place of $\delta$ and for a sequence of frequencies $\lambda_1^{(n,l)},\lambda_2^{(n,l)},\dots$, which will be chosen below. We put
 \[
 F=\sum_{n\ge1}\sum_{l=0}^{D_n-1}f_{n,l}\,\Psi_{n,l}.
 \]
@@ -540,68 +578,95 @@ Then $F=f$ off a set of measure at most $\delta/2$. For all $t\in\R$ we have $|f
 \]
 if $c$ is sufficiently small. The spectrum of $F$ is contained in the union of the set $Q$ from the proof of Theorem~\ref{thm:main} and of the compact set $\spec f_1$. So its uniform density is zero.
 
-(b) Let $\varphi_\sigma$ be as in the proof of Theorem~\ref{thm:main}. The function $f*\varphi_\sigma$ is a Schwartz function with compact spectrum, and $N_{12}(f-f*\varphi_\sigma)\to0$ as $\sigma\to0$. We apply the construction in Section~\ref{ss:omega} to the function $f-f*\varphi_\sigma$, with $\frac12\omega$ in the place of $\omega$, and denote the result by $F_\sigma$. By \eqref{eq:coeff} the constants in \eqref{eq:Aomega} for the function $f-f*\varphi_\sigma$ are at most $C\,\delta^{-2}N_{12}(f-f*\varphi_\sigma)$. So Proposition~\ref{prop:tree}(b) shows that $|F_\sigma-(f-f*\varphi_\sigma)|\le\delta$ on $\R$ if $\sigma$ is sufficiently small. Then $F=f*\varphi_\sigma+F_\sigma$ has all the required properties, because $\spec(f*\varphi_\sigma)$ is a bounded set and $\omega(R)\to\infty$.
+(b) Let $\varphi_\sigma$ be as in the proof of Theorem~\ref{thm:main}. The function $f*\varphi_\sigma$ is a Schwartz function with compact spectrum, and $N_{12}(f-f*\varphi_\sigma)\to0$ as $\sigma\to0$. We apply the construction in Section~\ref{ss:omega} to the function $f-f*\varphi_\sigma$, with $\frac12\omega$ in the place of $\omega$, and denote the result by $F_\sigma$. By Propositions~\ref{prop:tree}(b) and~\ref{prop:sizes} and by \eqref{eq:Aomega}, applied to $f-f*\varphi_\sigma$, we have $|F_\sigma-(f-f*\varphi_\sigma)|\le C\,\delta^{-2}N_{12}(f-f*\varphi_\sigma)\le\delta$ on $\R$ if $\sigma$ is sufficiently small. Then $F=f*\varphi_\sigma+F_\sigma$ has all the required properties, because $\spec(f*\varphi_\sigma)$ is a bounded set and $\omega(R)\to\infty$.
 
 (c) There is a continuous function $g$ with compact support and values in $[0,1]$ that is equal to $\one_S$ off a set of measure at most $\delta/2$. We apply (a) to $g$ with $\delta/2$ in the place of $\delta$.
 
 If $f$ is real-valued, we take $\Re F$ in the place of $F$, as at the beginning of this section.
 \end{proof}
 
-\section{Schwartz functions: proof of Theorem~\ref{thm:schwartz}}\label{s:schwartz}
+\section{Smooth functions: proof of Theorem~\ref{thm:smooth}}\label{s:smooth}
 
-Let $f$ be a Schwartz function. We assume again that $\delta\le1$, and we use Proposition~\ref{prop:tree} and the notation of its proof with the data \eqref{eq:data}, as in Section~\ref{ss:omega}. So $\eta_p\le1$ for all $p\in\cP$, and (i) holds for every choice of the frequencies. Now we choose the frequencies in such a way that $\lambda_p$ is bounded by a power of $1/\eta_p$. Let $s\ge1$, and let
-\[
-\rho_i=\eta_{p_i}^{-s}\qquad(i\ge1).
-\]
-This sequence is nondecreasing. In this section the constants $C$, $C_A$, $C_{d,A}$ and so on may depend also on $f$, $\delta$, $a$ and $s$, but not on $p\in\cP$.
-
-\emph{The sizes.} For all $p\in\cP$ and all integers $A\ge0$ we have
-\begin{equation}\label{eq:alpha}
-1+|j_p|\le\eta_p^{-1/2},\qquad\alpha_p\le C_A\,\eta_p^A .
+\subsection{Proof of part (a)}\label{ss:smootha}
+Let $f$, $\delta$ and $a$ be as in Theorem~\ref{thm:smooth}(a). We may assume that $\delta\le1$. In this section the constants $C$ and $c$ may depend also on $f$, $\delta$ and $a$. The function $f$ is admissible, and by \eqref{eq:twobounds}, Lemma~\ref{lem:aux} and \eqref{eq:gevrey} there is a number $c_3>0$ with $2c_3\le c_2$ such that
+\begin{equation}\label{eq:rootsize}
+|c_{j,m}(f)|\le C\exp\bigl(-2c_3(|j|^{1/2}+|m|^{1/2})\bigr)\qquad(j,m\in\Z).
 \end{equation}
-Indeed, for $r=(j,m)\in\Z^2$ we have $1+|j_r|=1+|j|\le w(j,m,0)^{-1/2}=(\delta/\eta_r)^{1/2}\le\eta_r^{-1/2}$, and the first inequality follows from \eqref{eq:jp}, since $1+|j_p|\le(1+|j_r|)(1+|j_p-j_r|)$ for $p\in\cP_r$. For the root $r=(j,m)$ the second inequality follows from \eqref{eq:coeff} with $a=2A$, because $((1+|j|)(1+|m|))^{-2A}=(25\,w(j,m,0))^A=(25\,\eta_r/\delta)^A$. By \eqref{eq:sums} we have $\alpha_p\le2|c_r|$ for $p\in\cP_r$, so the numbers $\alpha_p$ are bounded. Hence \eqref{eq:fast} gives $\alpha_{pq}=\alpha_p|\gamma_q(\eta_p)|\le C_A(\eta_pw(q))^A=C_A\eta_{pq}^A$ for all $p\in\cP$ and $q\in\Z^3$.
+In particular the expansion \eqref{eq:expansion} shows that $f$ is a Schwartz function.
 
-\emph{The frequencies.} Let $i\ge1$ and $p=p_i$, suppose that $\lambda_1,\dots,\lambda_{i-1}$ are chosen, and let $Y=X_1\cup\dots\cup X_{i-1}\cup\{0\}$. For $l\le i$ we have $\eta_{p_l}\ge\eta_p$. The sum of all $\eta_{p_l}$ is at most $2\sum_r\eta_r\le\delta\le1$, so $i\,\eta_p\le1$. Moreover $K_l\le C\eta_p^{-3/2}$ for $l\le i$, and
-\[
-\#Y\le1+2\sum_{l<i}K_l\le C\eta_p^{-5/2}.
-\]
-Let $\tau=a+2\pi+\rho_i$ and $\Lambda\ge\tau$. For $0<|k|\le K_i$ and $y\in Y$ the set of all $\lambda\in[\Lambda,2\Lambda]$ with $|\mu_p+k\lambda-y|<\tau$ has measure at most $2\tau$. The union of these sets over all $k$ and $y$ has measure at most
-\[
-2K_i\cdot\#Y\cdot2\tau\le C\,\eta_p^{-3/2-5/2-s}=C\,\eta_p^{-4-s}.
-\]
-We take $\Lambda=C'\eta_p^{-4-s}$ with a constant $C'$ so large that this bound is smaller than $\Lambda$ and that $\Lambda\ge\tau$ for all $i$. Then there is a number $\lambda_i\in[\Lambda,2\Lambda]$ outside all these sets. It satisfies \eqref{eq:sep}: for $x\in X_i$ the case $y=0$ gives $|x|\ge\tau\ge a+\pi$, the other $y\in Y$ give $|x-y|\ge\tau\ge2\pi+\rho_i$, and two different points of $X_i$ have a distance of at least $\lambda_i\ge\tau$. In this way we choose all frequencies, and
-\begin{equation}\label{eq:lambda}
-1\le\lambda_p\le C_1\,\eta_p^{-4-s},\qquad|\mu_p|\le C_2\,\eta_p^{-4-s}\qquad(p\in\cP)
+\emph{The sizes.} We use the scheme of Section~\ref{ss:scheme} with $\mathcal R=\Z^2$ and the data \eqref{eq:data}. Let $S_0\ge2$ be a number that will be chosen below. We put
+\begin{equation}\label{eq:S}
+\begin{aligned}
+S_r&=S_0+c_3(|j|^{1/2}+|m|^{1/2})&&\text{for }r=(j,m)\in\Z^2,\\
+T_p&=S_p^{12},\quad S_{pq}=S_p+c_3\Bigl(T_p^{1/2}+|j|^{1/2}+|m|^{1/2}+\Bigl(\frac{\eta_p|n|}{T_p^2}\Bigr)^{1/2}\Bigr)&&\text{for }p\in\cP,\ q=(j,m,n)\in\Z^3 .
+\end{aligned}
 \end{equation}
-with constants $C_1$ and $C_2=2+2C_1$. The bound for $\mu_p$ follows by induction. For a root $r=(j,m)$ we have $|\mu_r|=|m|\le w(j,m,0)^{-1/2}\le\eta_r^{-1/2}$. If the bound holds for $p$, and if $q=(j,m,n)$, then $|m|,|n|\le w(q)^{-1/2}$ and
-\[
-|\mu_{pq}|\le|\mu_p|+|m|+|n|\lambda_p\le\eta_{pq}^{-4-s}\bigl(C_2\,w(q)^{4+s}+(1+C_1)\,w(q)^{4+s-1/2}\bigr)\le C_2\,\eta_{pq}^{-4-s},
-\]
-because $w(q)\le1/25$.
 
-\emph{The function.} As in Section~\ref{ss:omega}, \eqref{eq:sep} implies $\spec F\subset Q$ with the closed set $Q$ in \eqref{eq:Q}, the relation $Q\cap(-a,a)=\emptyset$, and \eqref{eq:count} with $n_i=2(K_1+\dots+K_i)$. Let $d,A\ge0$ be integers. By the second estimate in \eqref{eq:fast} and by \eqref{eq:lambda}
-\[
-|B_p^{(d)}(t)|\le C_d\,\alpha_p\sum_{e=0}^d|\mu_p|^{d-e}\,|b_p^{(e)}(t-j_p)|\le C_{d,A}\,\alpha_p\,\eta_p^{-(4+s)d-2(d+1)}\,(1+|t-j_p|)^{-A}.
-\]
-As $1+|t|\le(1+|t-j_p|)(1+|j_p|)$, the first inequality in \eqref{eq:alpha} gives $(1+|t-j_p|)^{-A}\le\eta_p^{-A/2}(1+|t|)^{-A}$. By the second inequality in \eqref{eq:alpha}, with a sufficiently large exponent in the place of $A$,
-\[
-|B_p^{(d)}(t)|\le C_{d,A}\,\eta_p\,(1+|t|)^{-A}\qquad(t\in\R,\ p\in\cP).
-\]
-Since $\sum_p\eta_p<\infty$, the series $\sum_pB_p$ and all its derivatives converge uniformly, and its sum is a Schwartz function. Hence $F=f-\sum_pB_p$ is a Schwartz function.
+\begin{lemma}\label{lem:S}
+If $S_0$ is sufficiently large, then for all $p\in\cP$
+\begin{equation}\label{eq:Sbounds}
+\eta_p\ge S_p^{-43},\qquad\alpha_p\le C\,e^{S_0-S_p},\qquad1+|j_p|\le S_p^{25},
+\end{equation}
+and for every $S\ge1$ at most $S^{43}$ elements $p\in\cP$ satisfy $S_p\le S$.
+\end{lemma}
 
-\emph{Counting.} Let $R\ge1$ and $M=R^{2/(5+2s)}$, and let $i\ge0$ be the number of elements $p\in\cP$ with $\eta_p\ge1/M$. Then $i\le M$ and $K_l\le CM^{3/2}$ for $l\le i$. Hence $n_i\le CM^{5/2}$. Moreover $\eta_{p_{i+1}}<1/M$, so $\rho_{i+1}\ge M^s$. By \eqref{eq:count}
+\begin{proof}
+We prove the first two inequalities by induction on the length of $p$. Let $r=(j,m)$ be a root. Then $|j|,|m|\le(S_r/c_3)^2$, so $\eta_r=\delta\,w(j,m,0)\ge cS_r^{-8}\ge S_r^{-43}$ if $S_0$ is large. The second inequality is \eqref{eq:rootsize}. Now let the two inequalities hold for $p$, and let $q=(j,m,n)$. By \eqref{eq:S} we have $|j|,|m|\le(S_{pq}/c_3)^2$, $|n|\le(T_p^2/\eta_p)(S_{pq}/c_3)^2$ and $S_{pq}\ge c_3T_p^{1/2}=c_3S_p^6$. Hence
 \[
-|Q\cap(x-R,x+R)|\le2\pi\Bigl(CM^{5/2}+1+\frac{2R+2\pi}{M^s}\Bigr)\le C\,R^{5/(5+2s)}\qquad(x\in\R),
+\eta_{pq}=\eta_pw(q)\ge c\,\eta_p\,S_{pq}^{-12}\,(T_p^2/\eta_p)^{-2}=c\,\eta_p^3\,T_p^{-4}\,S_{pq}^{-12}\ge c\,S_p^{-177}\,S_{pq}^{-12}\ge c\,S_{pq}^{-29.5-12}\ge S_{pq}^{-43}
 \]
-because $M^{5/2}=R/M^s=R^{5/(5+2s)}$. We choose $s$ so large that $5/(5+2s)\le\eps$. If $f$ is real-valued, we take $\Re F$ in the place of $F$, as in Section~\ref{s:proofs}. This completes the proof of Theorem~\ref{thm:schwartz}.\qed
+if $S_0$ is large. By \eqref{eq:gamma} and $2c_3\le c_2$
+\[
+\alpha_{pq}=\alpha_p|\gamma_q(\eta_p,T_p)|\le\alpha_p\,C_0\frac{T_p^2}{\eta_p}\,e^{-2(S_{pq}-S_p)}\le C\,e^{S_0-S_p}\cdot C_0S_p^{67}e^{-c_3S_p^6}\cdot e^{-(S_{pq}-S_p)}\le C\,e^{S_0-S_{pq}}
+\]
+if $S_0$ is large, with the same constant $C$ as for $p$. This proves the first two inequalities. The third one follows from $|j_r|\le(S_r/c_3)^2$ and \eqref{eq:jp}, since $\eta_r\le1$ and $S_r\le S_p$ for $p\in\cP_r$. By \eqref{eq:etasum} the sum of all $\eta_p$ is at most $\delta\le1$, and the first inequality implies the last assertion.
+\end{proof}
 
-\begin{remark}\label{rem:decay}
-The function $F$ in the proof of Theorem~\ref{thm:omega} satisfies $|F(t)|\le C_A(1+|t|)^{-A}$ for every $A\ge0$, with constants that do not depend on the frequencies. Indeed, \eqref{eq:alpha} does not depend on the frequencies, and by \eqref{eq:b}
+We take $S_0$ so large that the lemma holds. A few further conditions of the form ``$S_0$ is sufficiently large'' will be added below; they involve only $f$, $\delta$ and $a$. Since $S_p<S_{pq}$, we can enumerate $\cP=\{p_1,p_2,\dots\}$ in such a way that $S_{p_1}\le S_{p_2}\le\cdots$, and then every element stands before its children. By Lemma~\ref{lem:S}
+\begin{equation}\label{eq:Ssum}
+\sum_{p\in\cP}S_p^B\,e^{-S_p/2}<\infty\qquad\text{for every }B\ge0 .
+\end{equation}
+Since $\alpha_pT_p^2/\eta_p\le Ce^{S_0}S_p^{67}e^{-S_p}$ and $|\psi(t-j_p)|\le C(1+|j_p|)^2(1+|t|)^{-2}\le CS_p^{50}(1+|t|)^{-2}$, the assumptions of Proposition~\ref{prop:tree} are satisfied, with $\Xi(t)\le Ce^{S_0}(1+|t|)^{-2}$. The degrees satisfy
+\begin{equation}\label{eq:KS}
+K_i\le C_0T_{p_i}^2/\eta_{p_i}\le C\,S_{p_i}^{67}\qquad(i\ge1).
+\end{equation}
+
+\emph{The frequencies.} For $p=p_i$ let $\rho_i=\exp(\frac12S_p^{1/2})$ and $\Lambda_i=\exp(S_p^{1/2})$. We choose $\lambda_1,\lambda_2,\dots$ one after the other in such a way that \eqref{eq:sep} holds and $\Lambda_i\le\lambda_i\le2\Lambda_i$. This is possible. Let $\lambda_1,\dots,\lambda_{i-1}$ be chosen, let $p=p_i$, $Y=X_1\cup\dots\cup X_{i-1}\cup\{0\}$ and $\tau=a+2\pi+\rho_i$. For $0<|k|\le K_i$ and $y\in Y$ the set of all $\lambda\in[\Lambda_i,2\Lambda_i]$ with $|\mu_p+k\lambda-y|<\tau$ has measure at most $2\tau$. By Lemma~\ref{lem:S} and \eqref{eq:KS} we have $i\le S_p^{43}$ and $\#Y\le CS_p^{110}$. So the union of these sets over all $k$ and $y$ has measure at most
 \[
-\sum_{p\in\cP}|B_p(t)|\le C\sum_{p\in\cP}\alpha_p\,\eta_p^{-2}\,|\psi(t-j_p)|\le C_A(1+|t|)^{-A}\sum_{p\in\cP}\alpha_p\,\eta_p^{-2-A/2}\le C_A(1+|t|)^{-A}.
+2K_i\cdot\#Y\cdot2\tau\le C\,S_p^{177}\exp(\tfrac12S_p^{1/2})<\Lambda_i,
 \]
-So $\wh F$ is smooth and all its derivatives are bounded. The modulus of continuity of $F$ depends on the frequencies.
-\end{remark}
+and $\Lambda_i\ge\tau$, if $S_0$ is large. Hence there is a number $\lambda_i\in[\Lambda_i,2\Lambda_i]$ outside all these sets. It satisfies \eqref{eq:sep}: for $x\in X_i$ the case $y=0$ gives $|x|\ge\tau\ge a+\pi$, the other $y\in Y$ give $|x-y|\ge\tau\ge2\pi+\rho_i$, and two different points of $X_i$ have a distance of at least $\lambda_i\ge\tau$. Moreover
+\begin{equation}\label{eq:muS}
+|\mu_p|\le2\exp(S_p^{1/2})\qquad(p\in\cP).
+\end{equation}
+For a root $r=(j,m)$ we have $|\mu_r|=|m|\le(S_r/c_3)^2$, and \eqref{eq:muS} holds if $S_0$ is large. If it holds for $p$, and if $q=(j,m,n)$, then $S_p\le(S_{pq}/c_3)^{1/6}$ and
+\[
+|\mu_{pq}|\le|\mu_p|+|m|+|n|\lambda_p\le2e^{S_p^{1/2}}+C\,S_{pq}^2+C\,S_p^{67}\,S_{pq}^2\,e^{S_p^{1/2}}\le C\,S_{pq}^{14}\exp\bigl(C\,S_{pq}^{1/12}\bigr)\le2\exp(S_{pq}^{1/2})
+\]
+if $S_0$ is large. Now $S_0$ is fixed.
+
+\emph{The function.} Let $F$ be the function in Proposition~\ref{prop:tree}. Since $2\sum_r\eta_r\le\delta$, it satisfies (i). As in Section~\ref{ss:omega}, \eqref{eq:sep} implies $\spec F\subset Q$ with the closed set $Q$ in \eqref{eq:Q}, the relation (iii), and \eqref{eq:count} with $n_i=2(K_1+\dots+K_i)$. Let $d,A\ge0$ be integers. By \eqref{eq:bd}, \eqref{eq:muS} and Lemma~\ref{lem:S}
+\[
+|B_p^{(d)}(t)|\le C_{d,A}\,\alpha_p\,(|\mu_p|+\lambda_p)^d\Bigl(\frac{T_p^2}{\eta_p}\Bigr)^{d+1}(1+|t-j_p|)^{-A}\le C_{d,A}\,e^{S_0-S_p}\,e^{2dS_p^{1/2}}\,S_p^{67(d+1)+25A}\,(1+|t|)^{-A}.
+\]
+By \eqref{eq:Ssum} the sum of the right sides over all $p\in\cP$ is at most $C_{d,A}(1+|t|)^{-A}$, with another constant. So $\sum_pB_p$ is a Schwartz function, and $F=f-\sum_pB_p$ is one too.
+
+\emph{Counting.} Let $R\ge2$ and $S=(2\log(2R))^2$, and let $i$ be the number of elements $p\in\cP$ with $S_p\le S$. Then $\rho_{i+1}>2R$, and $n_i\le CS^{43+67}$ by Lemma~\ref{lem:S} and \eqref{eq:KS}. By \eqref{eq:count}
+\[
+|Q\cap(x-R,x+R)|\le2\pi(n_i+2)\le C(\log R)^{220}\qquad(x\in\R).
+\]
+We have made no attempt to find a good exponent. If $f$ is real-valued, we take $\Re F$ in the place of $F$, as in Section~\ref{s:proofs}. This proves part (a).
+
+\subsection{Proof of part (b)}\label{ss:smoothb}
+Let $S=\{F\ne0\}$, and let $\Sigma_R=\spec F\cap(-R,R)$ for $R>0$. By a theorem of Nazarov \cite{Na} there is an absolute constant $C_N$ such that
+\[
+\int_\R|F|^2\dd t\le C_N\,e^{C_N|S||\Sigma|}\Bigl(\int_{\R\setminus S}|F|^2\dd t+\int_{\R\setminus\Sigma}|\wh F|^2\dd x\Bigr)
+\]
+for every set $\Sigma\subset\R$ of finite measure. We take $\Sigma=\Sigma_R$. The first integral on the right side is zero, and
+\[
+\int_{\R\setminus\Sigma_R}|\wh F|^2\dd x=\int_{|x|\ge R}|\wh F|^2\dd x\le R^{-2s}\int_\R|x|^{2s}|\wh F(x)|^2\dd x .
+\]
+Hence $e^{C_N|S||\Sigma_R|}\ge c_FR^{2s}$ with a constant $c_F>0$ that depends on $F$ and $s$, and $|\Sigma_R|\ge\frac s{C_N|S|}\log R$ for all sufficiently large $R$. If $F$ is a Schwartz function, this holds for every $s>0$, and $|\Sigma_R|/\log R\to\infty$. This completes the proof of Theorem~\ref{thm:smooth}.\qed
 
 \section{Indicator functions}\label{s:indicator}
 
@@ -696,13 +761,19 @@ There is another way to construct functions with support of finite measure and s
 \[
 P_k(t)=\frac{2\pi}{\lambda_k}\sum_{n\in\Z}u_k\Bigl(\frac{2\pi n}{\lambda_k}\Bigr)\,\varphi_\tau\Bigl(t-\frac{2\pi n}{\lambda_k}\Bigr),\qquad\wh{P_k}(x)=\wh\varphi(\tau x)\sum_{m\in\Z}\wh{u_k}(x-m\lambda_k),
 \]
-where $\varphi_\tau(t)=\tau^{-1}\varphi(t/\tau)$ is a smooth pulse of small width $\tau$; the second formula is the Poisson summation formula. The term with $m=0$ reproduces $u_k$, up to a small error, and the other terms give intervals of length $2$. If the rates $\lambda_k$ form an arithmetic progression with suitable parameters, then these intervals have a small uniform density for all $k$ together. The result is weaker than Theorems~\ref{thm:main} and~\ref{thm:omega} and the estimates are longer, so we do not give the details. The advantage of this construction is that all frequencies are given by simple formulas, and that the spectrum consists of consecutive blocks, one for each step.
+where $\varphi_\tau(t)=\tau^{-1}\varphi(t/\tau)$ is a smooth pulse of small width $\tau$; the second formula is the Poisson summation formula. The term with $m=0$ reproduces $u_k$, up to a small error, and the other terms give intervals of length $2$. If the rates $\lambda_k$ form an arithmetic progression with suitable parameters, then these intervals have a small uniform density for all $k$ together. The result is weaker than Theorem~\ref{thm:omega} and the estimates are longer, so we do not give the details. The advantage of this construction is that all frequencies are given by simple formulas, and that the spectrum consists of consecutive blocks, one for each step.
 \end{remark}
 
-The main open question is Problem~\ref{prob:ind}. By Theorem~\ref{thm:rigid} and Remark~\ref{rem:rigid}(b), a set $S$ as in this problem must have a spectrum with many approximate additive relations that cannot be made exact. We do not know how to construct such a set, and we do not know how to exclude it. The following question concerns the differences between our three theorems.
+The main open question is Problem~\ref{prob:ind}. By Theorem~\ref{thm:rigid} and Remark~\ref{rem:rigid}(b), a set $S$ as in this problem must have a spectrum with many approximate additive relations that cannot be made exact. We do not know how to construct such a set, and we do not know how to exclude it. Two further questions are the following.
 
-\begin{problem}\label{prob:schwartz}
-Let $F$ be a nonzero Schwartz function that vanishes off a set of finite measure. How slowly can $\sup_{x\in\R}|\spec F\cap(x-R,x+R)|$ grow as $R\to\infty$? Which functions $f$ can be changed on a set of small measure so that \eqref{eq:omega} holds with a given function $\omega$?
+\begin{problem}\label{prob:smooth}
+Let $F\ne0$ be a Schwartz function that vanishes off a set of finite measure. What is the smallest possible order of growth of $\sup_{x\in\R}|\spec F\cap(x-R,x+R)|$ as $R\to\infty$?
+\end{problem}
+
+By Theorem~\ref{thm:smooth} it lies between $\log R$ and a power of $\log R$.
+
+\begin{problem}\label{prob:which}
+Let $\omega(R)\to\infty$ as $R\to\infty$. Which continuous functions $f$ with compact support can be changed on a set of arbitrarily small measure so that \eqref{eq:omega} holds?
 \end{problem}
 
 For the sets $\Lambda+[-W,W]$ studied in \cite{Iv} it is not known in general whether they can contain the spectrum of a nonzero function that vanishes off a set of finite measure; see \cite[Problem~1]{Iv}.
@@ -712,11 +783,17 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{Ki1}
 
+\bibitem[Al]{Al}
+A.~B. Aleksandrov, \emph{Spectral subspaces of $L^p$ for $p<1$}, Algebra i Analiz \textbf{19} (2007), no.~3, 1--75 (Russian); English transl., St. Petersburg Math. J. \textbf{19} (2008), no.~3, 327--374. \doi{10.1090/S1061-0022-08-01001-7}
+
 \bibitem[AO]{AO}
 T. Amit and A. Olevskii, \emph{On the annihilation of thin sets}, preprint (2017), \href{https://arxiv.org/abs/1711.04131}{arXiv:1711.04131}.
 
 \bibitem[AB]{AB}
 W.~O. Amrein and A.~M. Berthier, \emph{On support properties of $L^p$-functions and their Fourier transforms}, J. Funct. Anal. \textbf{24} (1977), no.~3, 258--267. \doi{10.1016/0022-1236(77)90056-8}
+
+\bibitem[Ar]{Ar}
+F.~G. Arutyunyan, \emph{A strengthening of Men'shov's theorem ``on correction''}, Mat. Zametki \textbf{35} (1984), no.~1, 31--41 (Russian); English transl., Math. Notes \textbf{35} (1984), no.~1, 19--24. \doi{10.1007/BF01142289}
 
 \bibitem[Be]{Be}
 M. Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183. \doi{10.1016/0022-247X(85)90140-4}
@@ -759,6 +836,9 @@ F.~L. Nazarov, \emph{Local estimates for exponential polynomials and their appli
 
 \bibitem[NO]{NO}
 F. Nazarov and A. Olevskii, \emph{A function with support of finite measure and ``small'' spectrum}, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl., vol.~261, Birkh\"auser/Springer, Cham, 2018, pp.~389--393. doi:\href{https://doi.org/10.1007/978-3-319-59078-3_19}{10.1007/978-3-319-59078-3\_19}; \href{https://arxiv.org/abs/1701.09114}{arXiv:1701.09114}.
+
+\bibitem[Ol]{Ol}
+A.~M. Olevskii, \emph{Modifications of functions and Fourier series}, Uspekhi Mat. Nauk \textbf{40} (1985), no.~3, 157--193 (Russian); English transl., Russian Math. Surveys \textbf{40} (1985), no.~3, 181--224. \doi{10.1070/RM1985v040n03ABEH003592}
 
 \end{thebibliography}
 

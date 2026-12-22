@@ -1,0 +1,5 @@
+window [10,12]: largest lambda = 8.0785, lambda/d = 0.80785   (orbits 225, blocks 157, largest 4, 1 s, optimal)
+window [12,14]: largest lambda = 9.64096, lambda/d = 0.80341   (orbits 302, blocks 211, largest 4, 3 s, optimal)
+window [16,18]: largest lambda = 12.76082, lambda/d = 0.79755   (orbits 490, blocks 343, largest 4, 14 s, optimal)
+window [20,22]: largest lambda = 15.87519, lambda/d = 0.79376   (orbits 723, blocks 507, largest 4, 34 s, optimal)
+window [26,28]: largest lambda = 20.54506, lambda/d = 0.79019   (orbits 1158, blocks 813, largest 4, 88 s, optimal_inaccurate)

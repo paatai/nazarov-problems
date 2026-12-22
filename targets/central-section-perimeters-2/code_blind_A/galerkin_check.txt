@@ -1,0 +1,7 @@
+(A) latitudes at distance 0.1309, 0.0258 from the pole: critical height h* = 4.2067
+(A) latitudes at distance 0.0713, 0.0174 from the pole: critical height h* = 4.1206
+(A) latitudes at distance 0.0349, 0.0087 from the pole: critical height h* = 4.1110
+(A) latitudes at distance 0.0232, 0.0087 from the pole: critical height h* = 4.1110
+(B) n=30  signed smallest singular value at h=3.8, 4.10, 4.12, 4.4: +2.55e-03 +4.54e-05 -3.84e-05 -6.62e-04   zero (linear interpolation in [4.10,4.12]): h* = 4.1108
+(B) n=50  signed smallest singular value at h=3.8, 4.10, 4.12, 4.4: +2.55e-03 +4.53e-05 -3.83e-05 -6.60e-04   zero (linear interpolation in [4.10,4.12]): h* = 4.1108
+(B) n=70  signed smallest singular value at h=3.8, 4.10, 4.12, 4.4: +2.55e-03 +4.53e-05 -3.83e-05 -6.60e-04   zero (linear interpolation in [4.10,4.12]): h* = 4.1108

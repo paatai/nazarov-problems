@@ -4,21 +4,26 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids*. Problem N118. 12 pages, 28 references. 22 December 2026, 06:40 PT.
+- Title: *Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids*. Problem N118. 12 pages, 26 references. 22 December 2026, 06:38 PT.
 - Source target: `targets/busemann-k-intersection-2/` (parts 1–3). Companion paper: `paper/busemann-k-intersection` (final, 20 pages).
-- Paper audits: `AUDIT_paper_1.md` 5024acfa4435fb6c7abe577b8272db37 (0 fatal, 3 major, 16 minor), `AUDIT_paper_2.md` 9d8060ed9e8a299af383f93a583f1d5a (0 fatal, 1 major, 18 minor). Both read draft 1 (`main.tex` a7473b997ab2f9a40f497d79e80703d6) completely; every proof was found correct. The four major points concern the abstract, credits and one claim of priority.
-- Changes against draft 1: `REVISIONS.md` 42d17379ec23a113d7a3b5a8d24a7edd (all points; 49 replacements with old and new text).
-- Compilation: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The final PDF was read once completely. No git command that writes was run.
+- Paper audits: `AUDIT_paper_1.md` 5024acfa4435fb6c7abe577b8272db37 (0 fatal, 3 major, 17 minor), `AUDIT_paper_2.md` 9d8060ed9e8a299af383f93a583f1d5a (0 fatal, 1 major, 18 minor). Both read draft 1 (`main.tex` a7473b997ab2f9a40f497d79e80703d6) completely; every proof was found correct. The four major points concern the abstract, credits and one claim of priority.
+- Changes against draft 1: `REVISIONS.md` dc56e8346f30bf7ee71af0d0242edb29 (all points; 49 replacements with old and new text).
+- Compilation: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The text of the final PDF was read once completely, and all pages were looked at. No git command that writes was run.
 
 | File | md5 |
 |---|---|
 | `main.tex` | f13bda29499191f064e7698a262c300b |
-| `main.pdf` | f4518d6158c816911da7ae8212b99ae9 (changes with every build) |
+| `main.pdf` | 44937da7aecc98acdf2fcfb03c67f1f9 (changes with every build) |
 
 ## Deviations from the audits
 
-None in substance. Where both audits treat the same point, one text is used: audit 1 for Theorem 4(a), the example before Theorem 4, the sentence on the iterates and the letter Ψ; audit 2 for Section 1.1, the integers n/k and the text after Theorem 5. The list of new results in Section 1.4 combines both. The sentence "For n ≥ 3 these seem to be the first real k …", which audit 1 kept, is replaced as audit 2 requires.
-Optional patches of both audits for Theorem 5: not applied (not ordered); see the end of `REVISIONS.md`.
+No point of the audits was left out. Of the 63 changed sentences 4 are in both audits, 23 are the text of audit 1, 21 the text of audit 2, and 15 have a combined or new wording. In detail:
+
+1. Text of audit 1 where audit 2 has another one: Theorem 4(a); the sentence on T^j(f_K) after Theorem 6; the credits for Theorem 6(a); the sentences on Theorems 3 and 4 in Section 1.4; the letter Ψ in Step 1 of the proof of Theorem 7.3; the labels in the bibliography.
+2. Text of audit 2 where audit 1 has another one: the question for real k and its negative answer for k > n/2 (Section 1.1); the integers n/k (Section 1.3); the first new real k (after Theorem 5). Audit 1 kept the sentence "For n ≥ 3 these seem to be the first real k …", which is false for n a power of 2.
+3. Combined or new wording: three sentences of the abstract; two sentences of Section 1.1; the example before Theorem 4 (audit 1, with "centred" added); the credit to Drouot after Theorem 4 (audit 1, with a reference to Remark 7.5); the two sentences on Christ after Theorem 5 (audit 1, other words); the list of new results in Section 1.4; the sentence on the kernel in the proof of Lemma 2.1; version numbers in two references.
+4. Not in the audits: the credit to Drouot also in the abstract, and "if all iterates exist" in its last sentence (order of the coordinator; Theorem 6(b)).
+5. The optional patches of both audits for Theorem 5 are not applied (not ordered). `code_audit2/optional_theorem5_final.diff` fits the final text; statement and proof have two checks (end of `REVISIONS.md`).
 
 ## What the paper says about novelty and sources
 
@@ -51,5 +56,5 @@ Langharst and Adamczak et al. (A 3.1, 3.4), limit τ → dist(f_K) in the proof 
 
 ## Sources
 
-Opened by the author, the auditors or while merging: KPZ 2011, Yaskin 2024, Adamczak et al., Christ (arXiv:1106.0719, 1406.1210, 1506.00153, 1506.00157), Drouot 2015, Haddad–Ludwig 2024, Fan–Li–Zhang, Langharst, Lutwak–Zhang 1997, Ortega-Moreno–Schuster 2021, Fish et al., Milman–Shabelman–Yehudayoff, Spektor. Not opened: Oberlin–Stein, Beckner, Lieb, Burchard, Koldobsky's book, Bianchi–Egnell (standard results, cited as in the companion paper and in the audits). Bibliographic data agree with Crossref and arXiv.
+Opened by the author, the auditors of the target or of the paper, or while merging: KPZ 2011, Yaskin 2024, Adamczak et al., Christ (arXiv:1106.0719, 1406.1210, 1506.00153, 1506.00157), Drouot 2015, Haddad–Ludwig 2024, Fan–Li–Zhang, Langharst, Lutwak–Zhang 1997, Ortega-Moreno–Schuster 2021, Fish et al., Milman–Shabelman–Yehudayoff, Figalli–Zhang, Spektor. Not opened for this paper: Beckner, Bianchi–Egnell, Burchard, Busemann, Koldobsky's book, Lieb, Lieb–Loss, Oberlin–Stein (standard results, cited as in the companion paper and in the audits). Bibliographic data agree with Crossref and arXiv.
 Not in the paper: numerical experiments; no counterexample to the conjecture was found in the classes tested.

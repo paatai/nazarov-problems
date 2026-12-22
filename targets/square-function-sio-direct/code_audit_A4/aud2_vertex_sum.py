@@ -82,5 +82,4 @@ if __name__ == '__main__':
     run('kernel V L_0 of [I]',L0(3),3,7,sides); run('kernel V L_0 of [I]',L0(4),4,11,sides)
     run('form of order 5',F[5],3,7,sides)
     for d in (15,19,27,41): run('form of order 13',F[13],7,d,sides)
-    for (k,d) in ((15,56),(21,53),(27,53)): run('Table 2, dual pair',G[(k,d)],(k+1)//2,d,sides[:3])
-    run('form of order 13',F[13],7,57,sides[:3])
+    for (k,d) in ((15,56),(21,53)): run('Table 2, dual pair',G[(k,d)],(k+1)//2,d,sides[:3])

@@ -1,0 +1,18 @@
+(1) largest relative error of the formula for V_{2j}
+   3.2e-13
+(2) E[psi(b)|U^b|^{-e}] / (c_0 m! psi(U)): simulation (standard error), formula
+   direct m=1 n=3 e= 0.7    0.35007 +0.00026i (0.00069)    0.35000
+   direct m=1 n=3 e=-0.5   -0.25041 +0.00119i (0.00099)   -0.25000
+   direct m=2 n=5 e= 0.5   -0.04322 -0.00125i (0.00123)   -0.04167
+   tilted m=2 n=5 e= 1.5    0.12546 -0.00006i (0.00161)    0.12500
+   tilted m=3 n=7 e= 1.5   -0.02325 +0.00557i (0.00468)   -0.01562
+(2') the terms E[e_r(Y^T Y) det(S)^{-e/2}] / c_0, Y = first m rows of G_2, S = G_2^T G_2: simulation / formula C(m,r)^2/C(n-m,r) prod_{i<r}(n-m-e-i), r = 1..m
+   m=2 n=4 e=0.5   1.0001 1.0054
+   m=3 n=7 e=1.5   1.0003 1.0005 1.0034
+   m=3 n=8 e=1.5   1.0001 1.0010 1.0006
+   m=4 n=10 e=2.5   0.9998 0.9997 1.0021 0.9994
+   sum_r (-1)^r (m-r)! C(m,r)^2/C(nu,r) prod_{i<r}(nu-e-i) = m! prod_{i<m}(e-i)/(nu-i) in exact arithmetic, m <= 6, nu <= 11: True
+(3) quotient of eigenvalues, S^2 x S^2 by quadrature, and e(e-1)/((4-e)(3-e))
+   e=0.2  -0.01503759  -0.01503759
+   e=0.5  -0.02857143  -0.02857143
+   e=0.8  -0.02272727  -0.02272727

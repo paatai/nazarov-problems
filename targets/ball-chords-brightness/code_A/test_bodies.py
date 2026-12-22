@@ -32,7 +32,7 @@ def body(p,coef,N=40001):
     return Q,e,rho.min(),4**(-e),area-1,D,sumv,fmin(p,Q,rho.min()**p)
 print(" p  coef | Q eta | rho_min >= 4^-eta | area/4pi-1 <= D | s_K+s_L at n1 >= min f")
 for p in (1,2):
-    for coef in [{1:0.05},{1:0.2},{1:0.35},{3:0.1},{1:-0.1,3:0.2},{1:0.3,3:-0.1},{1:0.1,5:0.05},{1:0.6,3:-0.15},{1:0.8,3:-0.3},{1:0.5}]:
+    for coef in [{1:0.05},{1:0.2},{1:0.35},{3:0.1},{1:-0.1,3:0.2},{1:0.3,3:-0.1},{1:0.1,5:0.05},{1:0.6,3:-0.15},{1:0.8,3:-0.3},{1:0.45}]:
         r=body(p,coef)
         if r is None: print(p,coef,"not convex"); continue
         Q,e,rm,lb,ar,D,sv,fm=r

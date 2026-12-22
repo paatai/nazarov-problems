@@ -30,7 +30,7 @@ def F(a, b, xi, kap, Lam):
 n = 1_000_000
 for kap in (1e14, 1e20, 1e30):
     B = kap**0.45
-    for Lam in (2048.0, kap**0.25, kap**0.5):
+    for Lam in (2048.0, min(kap**0.25, 1e7)):
         hi = 1.2*np.log10(kap)
         sets = [(4*rng.random(n), 4*rng.random(n)),
                 (10**rng.uniform(-3, hi, n), 10**rng.uniform(-3, hi, n))]
@@ -52,3 +52,21 @@ for kap in (1e14, 1e20, 1e30):
                     else: w9 = max(w9, (f[s]/Lam).max())
                 if (~s).any(): wC = max(wC, (f[~s]/(Lam*K[~s]*b[~s])).max())
         print(f"kappa=1e{np.log10(kap):.0f} Lambda={Lam:9.3g}: sup Lambda*F_1 (b<B) = {w1:8.3f} (<= 200)   sup F_-9/Lambda (b<B) = {w9:8.2f}   sup F/(Lambda K b) (b>=B) = {wC:6.3f} (<= 91)")
+
+# near a = b = 1 with Lambda = kappa^(1/2): double precision is not enough there, so 60 digits
+from mpmath import mp, mpf, exp
+mp.dps = 60
+for kap in (mpf(10)**14, mpf(10)**20, mpf(10)**30):
+    Lam, best = mp.sqrt(kap), mpf('-inf')
+    for i in range(-1, 121):
+        for sg in (1, -1):
+            a = 1 + (0 if i < 0 else sg*mpf(10)**(-mpf(i)/6))
+            for j in range(-1, 121):
+                for sd in (1, -1):
+                    b = a + (0 if j < 0 else sd*mpf(10)**(-mpf(j)/6)*(0 if a == 1 and j < 0 else 1))
+                    if not (0 <= a <= 2 and 0 <= b <= 2): continue
+                    e = exp(-(b*b - 1)/kap); K = kap*(1 - e)
+                    I = (2*a*a*b - 2)*(1 - a) + K*(a*b + a*a/2 - mpf(3)/2) - kap*e*(a - b)**2/2
+                    gg = lambda t: 2*t**3/3 - 3*t*t + mpf(7)/3
+                    best = max(best, Lam*(Lam*I + 2*a*a*b - 2 - 3*K + gg(a) - e*gg(b)))
+    print(f"kappa=1e{int(mp.log10(kap)+mpf('0.5'))} Lambda=kappa^(1/2), a, b <= 2, 60 digits: sup Lambda*F_1 = {float(best):.3f} (<= 200)")

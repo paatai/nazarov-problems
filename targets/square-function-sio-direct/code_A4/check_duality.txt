@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 null form                  sides (1, 1, 1): values -2.35159e-08 -2.35159e-08 -2.35159e-08  sum -7.055e-08  sum/p_s -0.000000
 null form                  sides (1, 1.3, 1.7): values  1.29410e-01 -9.22119e-02 -3.71979e-02  sum  6.467e-08  sum/p_s  0.000000
 null form                  sides (1, 0.8, 0.6): values -1.77590e-01 -6.07246e-01  7.84836e-01  sum  1.031e-06  sum/p_s  0.000000

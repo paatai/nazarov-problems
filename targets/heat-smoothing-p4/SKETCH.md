@@ -2,6 +2,8 @@ Curated by Paata Ivanisvili
 
 # Sketch (target heat-smoothing-p4, problem N213, p > 2), constructor A
 
+STATUS 22 December 2026, 06:40 PT: two results ready (constructor_A.md, constructor_A2.md; both under review), leads in ADDENDUM_A2.md.
+The conjecture for p > 2 stays open on the cube and in Gauss space.
 Started 22 December 2026, 04:20 PT. Main problem of this folder: (HS_4), i.e. E f^3 Nf >= c d E f^4 for f in T_d (no terms of degree < d), all n >= d.
 Known: rate c d/log^2 d for all p >= 2 (preprint of December 2026, two logarithms from one lemma on signed measures); no rate above (2/p + o(1)) d in the
 form with constant one. Earlier target heat-smoothing-p-above-2: equivalent forms, product moduli, Theorem C.

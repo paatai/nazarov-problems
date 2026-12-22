@@ -318,6 +318,7 @@ New findings that change catalogue assessments:
 - Searches done (2026-12-06): the same as for P137-Q3.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=the same as for P137-Q3;
   suggested angle=none.
+- 2026-12-22 (06:34 PT): **answered by this project: NO.** Smooth origin-symmetric convex bodies K₁ ≠ K₂ of positive curvature in ℝ³ with equal perimeters of all central sections, K₁ of revolution and K₂ not; two different proofs; hostile audit and blind reconstruction (level 1) VALID (`targets/central-section-perimeters-2/AUDIT.md`). Searches of 22 December 2026 (arXiv 6 queries, OpenAlex: works citing the survey and the article of Ryabogin–Yaskin–Zvavitch, Zenodo, 8 web searches): no earlier answer in the literature. Open: constant perimeters (P137-Q3), convex bodies close to the ball only in the Hausdorff metric, ℝⁿ with n ≥ 4.
 
 ### P137-Q5: the planar Barker–Larman problem
 - Statement: If convex bodies K₁, K₂ ⊂ R² contain the closed unit disc in their interiors, and every line tangent to the unit circle cuts chords of equal length from K₁ and K₂, must K₁ = K₂?

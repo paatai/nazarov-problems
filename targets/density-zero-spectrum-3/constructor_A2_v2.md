@@ -147,3 +147,37 @@ By Theorem 2 a construction of an indicator function with components of bounded 
 near-coincidences λ + λ′ ≈ λ″ (or λ+λ′ ≈ λ″+λ‴) between its frequencies, with offsets
 λ+λ′−λ″ that are not bounded and that cannot be removed by any additive correction of finite energy
 (2.2). Rapidly increasing frequencies are excluded. See `NOTE_indicators.md`.
+
+## Errata after the audit (22 December 2026, PT)
+
+The text above is unchanged (its md5 was 6f2236ec843005b53e631b2275573eff). Items 1–6 are the fixes F1–F6 of
+`audit_hostile_A2.md`; item 7 comes from `blind_reconstruction_A2.md`. No theorem and no proof changes.
+
+1. (Header; Section 1, title and "What it means for the tree".) Theorem 1 says that not all F_k are indicator
+   functions; in fact at most finitely many are, since one can pass to a subsequence. It says nothing about a single
+   function F_λ: every F = 1_S with |S| < ∞ has this form, with λ_1 = 1, N = (n,0,0,…) and
+   B̂_n(x) = F̂(x+n)1_{[−1/2,1/2)}(x). So read "no scheme with these two features gives an indicator function" as
+   "no scheme with these two features gives an indicator function for all admissible frequencies". Exact form: for given
+   pieces B_N, not all 0, with Σ‖B_N‖²_{H¹} < ∞ there are a finite set 𝒩 ⊂ ℤ^{(∞)}∖{0} and K < ∞ such that F_λ is not an
+   indicator function if (b) holds and |N·λ| ≥ K for all N ∈ 𝒩.
+2. (Credits.) (2.1) says that α is a Freiman homomorphism of order 2. Step 1 of Theorem 2 is a variant of Proposition 2.7,
+   and Remark 3 is Lemma 2.1, of Ph. Jaming, M. N. Kolountzakis, *Reconstruction of functions from their triple
+   correlations*, New York J. Math. 9 (2003), 149–164: F_s and 1_S have the same triple correlation. Their Problem 2(b)
+   (is a set of finite measure determined up to translation by its triple correlation?) seems to be open; a set S with
+   a non-linear α as in (2.1) would be a counterexample. Remark 1: the known fact is Theorem B.1 of J. Bourgain,
+   H. Brezis, P. Mironescu, J. Anal. Math. 80 (2000), 37–86 (before them R. Hardt, D. Kinderlehrer, F.-H. Lin, 1988).
+   Steps 2 and 3 use the mechanism of Steps 2 and 3 in the proof of Theorem 1 of `paper/density-zero-spectrum`.
+3. (Corollary 3; also the header.) "With a weaker hypothesis" is only formally true: Corollary 3 is equivalent to Theorem 1
+   of `paper/density-zero-spectrum`. As Q = −Q, one gets λ(x)+λ(−x) = 2λ_0, hence Q ⊂ (Λ−λ_0)+[−W′,W′] with
+   W′ = W−|λ_0|, and Λ′ = Λ−λ_0 contains 0, so Λ′∪(Λ′+Λ′) = Λ′+Λ′ is 4W-separated. New is only the short proof.
+4. (Section 3.) "With offsets λ+λ′−λ″ that are not bounded" is wrong as written: in Λ+[−W,W] the offsets of the relations
+   between components are at most 4W. Correct: by Corollary 3, for every V > 0 and every Λ_0 with spec 1_S ⊂ Λ_0+[−V,V]
+   there are two distinct elements of Λ_0+Λ_0 at distance at most 4V; by Theorem 2, for every α ≠ id as in (2.1) the
+   deviation x−α(x) has infinite energy, so it is unbounded.
+5. (Remark 4.) The hypotheses are incomplete, since ∫F = 0 is possible. Complete: F ∈ L²(ℝ) has values in a finite set
+   D ∋ 0, |D| = m; α is measurable on Q_0 = {F̂ ≠ 0}∪{0}, α(0) = 0, and Σ_{i≤m}α(x_i) = Σ_{i≤m}α(x_i′) whenever
+   x_i, x_i′ ∈ Q_0 have equal sums. Proofs: `audit_hostile_A2.md`, F5, and (for ∫F ≠ 0) `blind_reconstruction_A2.md`, 2.1(6).
+6. (Small additions.) In Corollary 3, α is constant on each of the disjoint intervals λ+[−W,W], hence measurable. In
+   Theorem 1, (b) also restricts the set {N : B_N ≠ 0}; it is used only for the convergence in L², uniformly in k.
+7. (Improvements.) In Theorem 2 the conclusion holds for every x ∈ Q, and liminf_{r→0} v(r)/|r| = 0 is enough in place of
+   (2.2). In Corollary 3 "at least 4W" is enough. In Theorem 1 the set {0,1} can be replaced by any fixed finite set.

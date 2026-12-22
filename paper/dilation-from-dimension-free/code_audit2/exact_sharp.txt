@@ -1,0 +1,4 @@
+V0. thresholds x_i(s) against the definition in high precision, |s| from 1e-3 to 1e3: 2346 tests, largest error 1.7e-10
+V1. computed thresholds, high precision: (5.1) fails just below and the extremal instance holds just above: 328 tests, 0 wrong
+V2. random log-concave measures at points of the computed cores: largest left side of (5.1) minus 1 = 3.6e-10
+A. 400 random sets, 308 with nonempty core: smallest quotient mu(A)/mu(A#)^delta over all log-affine mu: 1.0000000000; delta=0.600, s=37077.281, B=[(0.157, 0.157), (0.1882, 0.1896), (0.4682, 1.0)], core=[(0.0, 0.1142)]

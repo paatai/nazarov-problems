@@ -95,3 +95,25 @@ def lemma61(a1, a2, m=np.array([0.0, 0.0, 0.0]), n=300000):
 
 
 print("(3) Lemma 6.1 for g1=g2=exp(-a|v|^2): quotient lhs/rhs for a = 0.01,0.1,1,10,100:", ["%.3f" % lemma61(a, a) for a in (0.01, 0.1, 1, 10, 100)])
+
+# (4) the measure identity in Lemma 6.1, for the kernel 1 instead of g (then Phi = hat g1(alpha) hat g2(beta) is explicit), with
+#     hat g1 = exp(-p|alpha|^2), hat g2 = exp(-r|beta|^2):
+#     int |k|^2 int |Phi(k+,k-)|^2 dsigma dk  =  (1/pi) int int_{beta perp alpha} |Phi|^2 |alpha+beta|/|alpha| dbeta dalpha
+from scipy.integrate import dblquad
+print("(4) measure identity in Lemma 6.1 (left, right):")
+for p, r in ((1.0, 0.3), (0.2, 2.0), (1.0, 1.0)):
+    L = dblquad(lambda c, k: 4 * np.pi * k ** 4 * 0.5 * np.exp(-k * k * (p * (1 + c) + r * (1 - c))), 0, 14, -1, 1)[0]
+    Rr = dblquad(lambda b, a: (1 / np.pi) * 4 * np.pi * a * np.exp(-2 * p * a * a) * 2 * np.pi * b * np.exp(-2 * r * b * b) * np.hypot(a, b), 0, 14, 0, 14)[0]
+    print(f"    p={p}, r={r}: {L:.8f}  {Rr:.8f}")
+
+# (5) Lemma 5.1: Jacobian of v* -> v' and the relations used for the change of variables, random test
+err = 0.0
+for it in range(200):
+    v, vs, s = rng.normal(size=3), rng.normal(size=3), sphere(1)[0]
+    F = lambda w: (v + w) / 2 + np.linalg.norm(v - w) / 2 * s
+    J = np.array([(F(vs + 1e-6 * e) - F(vs - 1e-6 * e)) / 2e-6 for e in np.eye(3)]).T
+    ct = s.dot(v - vs) / np.linalg.norm(v - vs)
+    sn = np.sqrt((1 - ct) / 2)
+    d = F(vs) - v
+    err = max(err, abs(np.linalg.det(J) - sn ** 2 / 4), abs(d.dot(s) / np.linalg.norm(d) - sn))
+print(f"(5) largest error in det = s^2/4 and cos(angle(v'-v,sigma)) = s: {err:.1e}")

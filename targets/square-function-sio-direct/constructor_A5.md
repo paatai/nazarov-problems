@@ -2,10 +2,11 @@ Curated by Paata Ivanisvili
 
 # Non-integer s, all dimensions: the square function controls the Wolff energy, by a short argument without compactness (target `square-function-sio-direct`, constructor A, part 5)
 
-Continues parts 1–4 (`constructor_A.md` = [A], `constructor_A2.md`, `constructor_A3.md` = [A3], `constructor_A4.md` = [A4]), but uses nothing from them. [JNT] = B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112. Times: Section 8.
+Continues parts 1–4 (`constructor_A.md` = [A], `constructor_A2.md`, `constructor_A3.md` = [A3], `constructor_A4.md` = [A4]), but uses nothing from them. [JNT] = B. Jaye, F. Nazarov, X. Tolsa, Adv. Math. 339 (2018), 60–112. Literature: Section 8. Times: Section 10.
 
 **Status.** PROVED here (new proof, not yet audited): for every non-integer $s\in(0,d)$ and every $d$, (iii)⇒(iv) with the quantitative estimate (1.1), and then (iii)⇒(i) for all odd kernels in $\mathcal K(s,1)$. (iii)⇒(iv) is Theorem 1.1 of [JNT]; there it is proved by compactness.
 **What this means for N058.** The source asks for proofs of (iii)⇒(ii) and (ii)⇒(i) that do not go through (iv). For non-integer $s$ the proof here *does* go through the Wolff energy (as the proof for $0<s<1$ in [A], Section 4, erratum F1), but it is elementary: no compactness, no planes, no stopping times, explicit constants. It covers the non-integer pairs that [A3], [A4] do not reach ($s>13$, $d-s>13$, $d\ge52$). Proofs that avoid the energies are known to us only for $\min(s,d-s)\le13$ or $d\le51$ ([A3], [A4]) and $s=1$ ([A]). For integers $14\le s\le d-14$, $d\ge54$, the question stays open.
+**Credit.** The formula (2.4) is a version of the Mattila–Preiss formula, and it is known that a measure for which all $b_t$ vanish on the support grows at infinity like an *integer* power ([JNT], Lemmas 4.2–4.4, after Mattila and Preiss). New are the version at finitely many scales (Lemma 2 and (5.1): the number of directions is a monotone integer) and the absorption of the points of fast growth (Lemma 1, Section 6). They replace the compactness argument.
 
 ## 1. Statements
 
@@ -21,7 +22,7 @@ The remaining difficulty are points $x$ where $W_t(x)$ grows faster than $t^{d-s
 
 ## 2. Averages
 
-$m$ is a large number that depends only on $d$ and $s$; it is fixed in Section 5. $C$ depends on $d,s,\varphi$, and $C_m$ also on $m$. Let
+$m$ is a large number that depends only on $d$ and $s$; it is fixed in Section 6. $C$ depends on $d,s,\varphi$, and $C_m$ also on $m$. Let
 $$w(\rho)=\rho^{-m}\int_0^\rho\varphi(\sigma)\sigma^{m-1}d\sigma=\int_1^\infty\varphi\Big(\frac\rho\lambda\Big)\lambda^{-m-1}d\lambda ,\qquad w=\tfrac1m\text{ on }[0,1].$$
 Then $\rho w'=-mw+\varphi$, and $w\ge\varphi/m$ because $\varphi$ is non-increasing; so
 $$0\le-\rho w'(\rho)\le m\,w(\rho),\qquad w'=0\text{ on }[0,1]. \tag{2.1}$$
@@ -111,6 +112,23 @@ which is at most $C\frac{t'}t\int t^{-s}\nu(B(x,3t))\,t'^{-s}\nu(B(x,2t'))\,d\nu
 
 *What to attack first:* (2.2), (2.4); the exponent in Lemma 1 (d), $q+s=d+1$; Lemma 2, in particular that far masses are harmless when $D(x,t')\le\Gamma$; (5.1), the choice of sets of positive measure instead of single scales; (5.3), that $U_j$ is monotone although neighbouring blocks are not compared; the order of the constants: $\varrho,\sigma,m$, then $\Gamma$ and $R=\Gamma^\eta$, and that $C_0$ does not depend on $m$; the use of (5.4) beyond $L$ blocks and of Lemma 1 before.
 
-## 8. Times (PT, 22 December 2026)
+## 8. Literature
 
-06:16–06:27 the argument (found while looking for a substitute for positivity in the remaining pairs); 06:28 check of the identities; 06:29–06:50 this text.
+After the proof was written down (06:33–06:37 PT): one web search and a look at [JNT] (arXiv:1612.04754), Sections 4–8. Theorem 1.1 there is the qualitative form of (iii)⇒(iv) for $s\notin\mathbb Z$ (with uniform constants, obtained by contradiction). Its proof passes to weak limits, which are $\varphi$-symmetric measures, and uses their structure (Section 4), a selection of cubes that are not dominated by others (Sections 6, 7), and the rectifiability of the support of the limit (Section 8). (iv)⇒(i) for all $s$ is due to Mateu, Prat and Verdera (see Jaye–Nazarov, arXiv:1507.08329, Appendix A); Corollary L (a) uses the same symmetrization. For non-integer $s$ Chousionis, Prat and Tolsa (IMRN 2016, no. 8, 2295–2319) showed that the Wolff energy is comparable to the square function of the differences $\frac{\mu(B(x,r))}{r^s}-\frac{\mu(B(x,2r))}{(2r)^s}$. A proof of [JNT], Theorem 1.1, without compactness was not found. Verdict: statement KNOWN; proof NEW AS FAR AS WE CAN TELL.
+
+## 9. Proposed sheet text for N058 (LaTeX; to be added at the end of the text in [A4], Section 7, before "Idea for $s>1$"; there "Open" is to be replaced)
+
+```latex
+\textbf{Non-integer $s$, all dimensions.} For every non-integer $s\in(0,d)$ there is a short proof of (iii)$\Rightarrow$(iv)$\Rightarrow$(i) without compactness,
+with the estimate
+\[\int\int_0^\infty\Bigl(\frac{\nu(B(x,t))}{t^s}\Bigr)^2\frac{dt}t\,d\nu(x)\le C\Bigl(\int S_\nu^2\,d\nu+\Lambda^2\nu(\R^d)\Bigr).\]
+It goes through the Wolff energy, so it is not of the kind that the authors ask for. \emph{Idea.} Let $W_t(x)$ be a smooth version of $\nu(B(x,t))t^{-s}$. Then
+$t\,\partial_t\log W_t=\operatorname{tr}H_t-s$ with a matrix $H_t(x)\ge0$, and where the square function is small, every direction that $\nu$ has near $x$ at a smaller scale
+is an eigenvector of $H_t$ with eigenvalue close to $1$. So the number of large eigenvalues does not decrease in $t$; it is a bounded integer, hence constant up to boundedly many scales,
+and then $\operatorname{tr}H_t$ is close to an integer. As $s$ is not an integer, $W_t$ grows or decays geometrically.
+Open, as direct implications: integers $s$ with $14\le s\le d-14$, $d\ge54$.
+```
+
+## 10. Times (PT, 22 December 2026)
+
+06:16–06:27 the argument (found while looking for a substitute for positivity in the remaining pairs); 06:28 check of the identities; 06:28–06:31 this text; 06:31–06:35 re-reading as a referee, literature, Sections 8, 9.

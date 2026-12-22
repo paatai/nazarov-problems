@@ -2,60 +2,54 @@ Curated by Paata Ivanisvili
 
 # Status — paper/cantor-sums
 
-**Status: DRAFT 1, waits for two paper audits.** (05:46 PT, Tuesday 22 December 2026)
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *Sums and convolutions of two central Cantor sets*. 15 pages.
-- Problems: N189 and N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Sections 4 and 5; Y. Peres, P. Shmerkin). Both stay partial.
-- `main.tex` md5 c015bbebf2055ccc022d49762b960eaf (696 lines), `main.pdf` md5 8f78323500303b1b0e6be4c9e0a75033.
-- Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory. No errors, no warnings, no undefined references, no over- or underfull boxes. Only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Merged 22 December 2026, 06:32–06:38 PT. FATAL 0, MAJOR 0 in both audits; MINOR 6 in each. No theorem, no proof and no number of a statement or formula has changed. Every finding is answered in `REVISIONS.md`. The new PDF was read once completely.
+
+| | |
+|---|---|
+| Title | *Sums and convolutions of two central Cantor sets* |
+| Problems | N189 and N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Sections 4 and 5; Y. Peres, P. Shmerkin). Both stay partial |
+| `main.tex` | md5 `65c7ae9fff4eb31066e93f429989d08d`, 714 lines |
+| `main.pdf` | md5 `a797a561f000c988f4b6482464a560fc`, 16 pages, 39 references |
+| `AUDIT_paper_1.md` | md5 `eef1246f229027911825ac57fb570a6a` |
+| `AUDIT_paper_2.md` | md5 `4f5ad0966778270f39c11ac511dab8f9` |
+| Audited version | draft 1, `main.tex` md5 `c015bbebf2055ccc022d49762b960eaf` |
+
+Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` outside the repository; no warnings, no undefined references, no over- or underfull boxes. The md5 of the PDF changes with every build. No git command that writes was run.
 
 ## Results and where they come from
 
-| In the paper | Source | Checks before the paper |
+| In the paper | Source | Checks |
 |---|---|---|
-| Theorem 1, Corollaries 2, 3 (zero–one law; stable intersection) | `targets/cantor-sums-pisot-2`; sheet N190, Proposition D | audit and blind reconstruction: VALID |
-| Theorem 4, Corollary 5, Remarks 3.4, 3.6 (Pisot pairs) | `targets/cantor-sums-pisot`; sheet N190, Theorem B | both VALID |
-| Theorem 6, Proposition 4.2 for Q_0 (the pair 0.2826, 0.3755) | `targets/cantor-sums-2` (first proof: `targets/cantor-sums-measure`); sheet N190, Theorem A | both VALID |
-| Theorem 7 (computable ratio outside E) | `targets/cantor-convolution-explicit-pair`; sheet N189, Theorem A | both VALID |
-| Theorem 8, Proposition 7.1 (computable scaling; condition at λ = 1) | `targets/cantor-convolution-integers`; sheet N189, Theorem B and part C | both VALID |
+| Theorem 1, Corollaries 2, 3 (zero–one law; stable intersection) | `targets/cantor-sums-pisot-2`; sheet N190, Proposition D | hostile audit, blind reconstruction, both paper audits |
+| Theorem 4, Corollary 5, Remarks 3.4, 3.6 (Pisot pairs) | `targets/cantor-sums-pisot`; sheet N190, Theorem B | the same |
+| Theorem 6, Proposition 4.2 for Q_0 (the pair 0.2826, 0.3755) | `targets/cantor-sums-2`, `targets/cantor-sums-measure`; sheet N190, Theorem A | the same; the set with property (P) was found again by the programs of both paper audits |
+| Theorem 7 (computable ratio outside E) | `targets/cantor-convolution-explicit-pair`; sheet N189, Theorem A | hostile audit, blind reconstruction, both paper audits |
+| Theorem 8, Proposition 7.1 (computable scaling; condition at λ = 1) | `targets/cantor-convolution-integers`; sheet N189, Theorem B and part C | the same |
 
-There is no folder `targets/cantor-sums`; the first work on N190 is in `targets/cantor-sums-measure`. The companion paper `paper/packing-cantor-sums` (N191) is about d_a+d_b ≤ 1 and is cited as [Iv]; no result is repeated.
+Before the paper audits these items had been checked by one reader only. **Both paper audits checked each of them line by line: proofs complete and correct.**
+- Remark 4.3 and Proposition 4.2 for Q_1 (infinitely many pairs of Pisot numbers below the thickness line without a null scaling). Source: Theorem C (ii), (iii) of `targets/cantor-sums-2/audit_hostile_A.md`, Section 6. Property (P) for the whole rectangle was confirmed by two further programs (`code_audit1/my_return_set.py`, `code_audit2/check_return_set.py`). Since the merge the statement is on the sheet N190 (part B), with reference to the paper.
+- Remark 2.5, the bound |C_a+λC_b| ≥ c·min(1,|λ|). Source: Theorem 1* of `targets/cantor-sums-pisot-2/audit_hostile_A.md`.
+- Remark 5.2 (a* transcendental) and Remark 6.2 (λ* transcendental).
 
-## Items that only one reader had checked: PLEASE CHECK LINE BY LINE
+## Deviations from the audits
 
-1. **Remark 4.3 and Proposition 4.2 for Q_1** (pairs of Pisot numbers below the thickness line, no null scaling). Source: Theorem C (ii), (iii) of `targets/cantor-sums-2/audit_hostile_A.md`, Section 6; not on the sheet. I checked the proof line by line and verified property (P) for the whole rectangle with a program of my own (`code/return_set.py`, two different tests); the auditor's two programs are different ones. The introduction mentions the result, with a reference to the remark.
-2. **Remark 2.5**, second part: if there is no null scaling, then |C_a+λC_b| ≥ c·min(1,|λ|) for all λ. Source: Theorem 1* of `targets/cantor-sums-pisot-2/audit_hostile_A.md`. Its first part, the criterion with arbitrarily small measures, is on the sheet.
-3. **Remark 5.2** (a* can be chosen transcendental). Source: Section 9 of `targets/cantor-convolution-explicit-pair/audit_hostile_A.md`, here with other constants.
-4. **Remark 6.2** (λ* can be chosen transcendental). On the sheet N189; proof by the blind reconstruction, read by the recorder.
+1. Hochman's question (audit 1, M1; audit 2, 1): one text in place of the two proposals. It has the formulation of audit 1, names Branch as audit 2 does, and adds that (Q2) for two integers is a part of the question that stays open.
+2. The scalings (2/3)·4^m·3^k (audit 1, M3; audit 2, 3): the argument is in Remark 2.5, as audit 2 proposes, not in Section 7.2.
+3. "Thickness" in Section 1.3 (audit 1, M5): the open set of λ has a name (V), so that the order of the quantifiers is clear.
+4. `code_audit1/optional.diff` (Λ*(N) = 1/(N−1) for integers N ≥ 2) is not applied, because the task did not ask for it. The second auditor has read its proof: complete and correct.
 
-## Deviations from the reports
+## Not read by anybody in this project
 
-- Theorem 1 is proved with one-sided inclusions only (Proposition 2.2 and Lemma 2.3). This is the proof of Theorem 1* of the audit; the reports use invariance under a^{±1}, b^{±1}. Proposition 2.2 is stated for arbitrary compact sets in place of [1, 1/b]. The law of pure types is proved (Lemma 2.4), not only quoted.
-- Theorem 4(i) is stated with Λ*, not with Λ (Remark (1) of the sheet), and it uses Theorem 1: one null scaling is constructed with nested intervals, and Baire's theorem is not needed at that place. Theorem 4(ii) is proved by the argument in Section 6.2 of the blind reconstruction of `cantor-sums-pisot-2`.
-- In Theorem 6 the statement for all λ follows from Corollary 2, because the return set has interior points; so the range of μ need not cover a factor 1/b.
-- Section 7.1: the argument that the method of Theorem 4(i) cannot give λ = 1 is Remark (4) in part B of the sheet N190.
-- Not used: Branch's text was not opened again; it is quoted as on the sheet. Left out: numerical experiments for (1+√2, q) and for null scalings, the sufficient condition at λ = 1, the rectangles Q_1 and Q_3 of the audit of `cantor-sums-2`.
+Pourbarat's paper of 2025 ([Po6]) is cited as in [Po3]. The numbers 6/97 and 2/3 of [Po5, Example 2] come from `targets/cantor-sums-2/audit_hostile_A.md`; both paper auditors saw only the abstract of [Po5].
 
-## Fixes demanded by the audits, all built in
+## Programs (`code/`, unchanged)
 
-- `cantor-sums-pisot-2` F1–F7: the novelty is stated as "combines two known arguments"; credits to Pourbarat (arXiv:1306.5880, 2411.14861), Peres–Schlag–Solomyak, Simon–Vágó; the criterion with small measures; pure type in (c); stable intersection in Corollary 3; restriction to sets with interior points; no number of its Section 5.1 is used.
-- `cantor-sums-2` F1, F5: credits to Mendes–Oliveira 1994, Pourbarat 2015, 2018 and 2023 (Example 2); Theorem 6 is presented as an explicit example of a known phenomenon.
-- `cantor-sums-pisot` F1–F4: credits to Salem, to the anonymous preprint, to Newhouse and Astels, Perron's criterion.
-- `cantor-convolution-explicit-pair`: "computable", not "explicit"; credits to Schnorr, Lerma, Turing, Becher–Figueira; range 3 ≤ M ≤ 722.
-- `cantor-convolution-integers`: exactly three pairs; Shmerkin–Solomyak, Theorem D; the web article; p ≥ 3 in Proposition 7.1; the corrected wording of the digit condition.
-
-## Programs (`code/`)
-
-- `return_set.py` finds and checks the sets of Proposition 4.2 in exact integer arithmetic (about 1 minute for Q_0, 2 to 3 minutes for Q_1); output in `return_set_output.txt`. For Q_0 it reproduces the numbers of the blind reconstruction of `cantor-sums-2`.
+- `return_set.py` finds and checks the sets of Proposition 4.2 in exact integer arithmetic (about 1 minute for Q_0, 2 to 3 minutes for Q_1); output in `return_set_output.txt`.
 - `check_constants.py` checks all numerical inequalities of the text with rational enclosures; output in `check_constants_output.txt`.
 
-## What a referee should check first
-
-1. Lemma 2.3 (semicontinuity and scaling of the three functions) and Proposition 2.2.
-2. The statement (P) in Proposition 4.2, and that it makes 𝓡 a return set with interior points for every (a,b) in Q.
-3. Section 5.3: the count (5.3), and that U_{k,N} is computable.
-4. Remark 4.3.
-5. The credits in Section 1.3. I opened, on 22 December 2026: Nazarov–Peres–Shmerkin, Shmerkin 2014, Shmerkin–Solomyak, Simon–Vágó, Pourbarat (arXiv:1306.5879, 1306.5880v12, 2411.14861v4), Eroğlu (arXiv version), Nguyen, the anonymous preprint and the web article. Quoted from the project's reports without opening them again: Moreira–Yoccoz, Newhouse, Astels, Mendes–Oliveira, Pourbarat 2018 and 2023, Salem, Schnorr, Rute, Lerma, Becher–Figueira(–Picchi), Peres–Schlag–Solomyak, Senge–Straus, Stewart, Tsoukalas et al., Takahashi, Gorodetski–Luna–Wood, Branch. Quoted from memory: Cassels, Chapter VIII (theorem of Pisot; not used in a proof). Bibliographic data were checked with Crossref or arXiv, except Cassels, Branch, Lerma, the anonymous preprint and the web article.
+Both paper auditors ran the programs again, with the same output.
 
 ## Source files (md5)
 
@@ -76,5 +70,3 @@ There is no folder `targets/cantor-sums`; the first work on N190 is in `targets/
 | `targets/cantor-convolution-integers/constructor_A.md` | 63e1ef05530ffdfec68c262737a222b5 |
 | `targets/cantor-convolution-integers/audit_hostile_A.md` | bcab50f5e97d4a5b378a335d995334dd |
 | `targets/cantor-convolution-integers/blind_reconstruction_A.md` | ebf83f25ec92d60a48c7a61b210cb359 |
-| sheet N189, `problem.tex` | bcd5c72403df2f4b52ca1385d7f197f8 |
-| sheet N190, `problem.tex` | 8ab4b2e12f96a7592fea139811e12a8f |

@@ -1,0 +1,3 @@
+(A1): cyclic sum of B minus p_3 = 0
+(7.1): B minus the sum of monomials = 0
+Re E = tau**2*(s - 1)*(s + 1)*(l**2 + l*s + l + tau**2 + 1)/16

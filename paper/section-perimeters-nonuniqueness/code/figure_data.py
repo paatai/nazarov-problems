@@ -32,17 +32,20 @@ def series(a0, a2, m=60):                          # power series in v^2, used f
     a = [a0, a2]
     for k in range(2, m): a.append(-sum(a[i]*b[k - i]*iota(i, k - i) for i in range(k))/iota(k, 0))
     return np.array(a)
-def solve(a0, a2, v0=0.6, tmax=64.0, N=6000):      # collocation in t = v^2 with piecewise linear a
-    se = series(a0, a2)[::-1]; h = (tmax - v0**2)/N; t = v0**2 + h*np.arange(N + 1); a = np.zeros(N + 1); a[0] = np.polyval(se, t[0])
+def solve(a0, a2, v0=0.6, h=0.01, t1=12.0, q=1.01, tmax=2500.0):
+    """Collocation in t = v^2 with piecewise linear a; step h up to t1, then a geometric grid with the ratio q."""
+    se = series(a0, a2)[::-1]; t = [v0**2]
+    while t[-1] < tmax: t.append(t[-1] + max(h, (q - 1)*t[-1]) if t[-1] > t1 else t[-1] + h)
+    t = np.array(t); a = np.zeros(len(t)); a[0] = np.polyval(se, t[0])
     gs, gw = np.polynomial.legendre.leggauss(40); u = (gs + 1)/2*v0; gw = gw/2*v0; au = np.polyval(se, u**2)
     ys, yw = np.polynomial.legendre.leggauss(16); ys = (ys + 1)/2; yw = yw/2
-    for i in range(1, N + 1):
+    for i in range(1, len(t)):
         s = t[i]; F = np.sum(gw*au*T4(u/np.sqrt(s))*(1 + s - u**2)**-1.5/np.sqrt(s - u**2))
-        k = np.arange(i); y1 = np.sqrt(h*(i - k)); y0 = np.sqrt(h*(i - k - 1)); Y = y0[:, None] + (y1 - y0)[:, None]*ys; tt = s - Y**2
-        W = (y1 - y0)[:, None]*yw*T4(np.sqrt(tt/s))*(1 + Y**2)**-1.5/np.sqrt(tt); lam = (tt - t[:i][:, None])/h
+        y1 = np.sqrt(s - t[:i]); y0 = np.sqrt(s - t[1:i+1]); Y = y0[:, None] + (y1 - y0)[:, None]*ys; tt = s - Y**2
+        W = (y1 - y0)[:, None]*yw*T4(np.sqrt(tt/s))*(1 + Y**2)**-1.5/np.sqrt(tt); lam = (tt - t[:i][:, None])/(t[1:i+1] - t[:i])[:, None]
         cL, cR = (W*(1 - lam)).sum(1), (W*lam).sum(1); a[i] = -(F + cL@a[:i] + cR[:-1]@a[1:i])/cR[-1]
-    v = np.concatenate([np.linspace(0, v0, 200)[:-1], np.sqrt(t)]); a = np.concatenate([np.polyval(se, np.linspace(0, v0, 200)[:-1]**2), a])
-    return v, a, np.trapezoid(a, v) + a[-1]*v[-1]/2  # tail ~ v^-3
+    x0 = np.linspace(0, v0, 400)[:-1]; v = np.concatenate([x0, np.sqrt(t)]); a = np.concatenate([np.polyval(se, x0**2), a])
+    return v, a, np.trapezoid(a, v) + a[-1]*v[-1]/2  # the tail behaves like v^-3
 v, A0, m0 = solve(1, 0); v, A2, m2 = solve(0, 1); As = A0 - m0/m2*A2
 i = np.argmax(As < 0); z0 = v[i-1] + As[i-1]/(As[i-1] - As[i])*(v[i] - v[i-1])
 print("integrals of the two solutions: %.4f %.4f ; zero of A_*: %.3f ; minimum %.4f at v=%.2f" % (m0, m2, z0, As.min(), v[np.argmin(As)]))

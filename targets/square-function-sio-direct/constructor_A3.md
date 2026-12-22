@@ -168,3 +168,15 @@ For two scales of an odd kernel one uses antisymmetry in the finer scale and Tay
 what remains is quadratic in averages with cancellation, or a form at one scale that vanishes on fractional $s$-planes and on their derivative.
 ```
 (The paragraph "An obstruction" of [A2], Section 11, stays.)
+
+---
+
+# Errata after the audit (22 December 2026)
+
+From `audit_hostile_A3.md`, Section 4. The audited text has md5 cf552e0b485d4b4bfc28c54c2c46a543; only this section was added. No proof changes.
+1. **(G1) Section 7, inputs.** Add [A2], Lemma 4.3 (used in Lemma 1, (α)).
+2. **(G2) Section 6, item 2.** The exceptional value $s=s_d$ is covered; $s=d-s_d$ is covered by the recorded list only for $d\le51$. (The audit, Section 5, has a proof that all good pairs are positive; one check only.)
+3. **(G3) Section 7, open.** Steps 1, 5 and 6 quote Proposition 3 and Lemma 2, which use positivity. Correct: Proposition 3 and Steps 1–6 hold for all $1<s<d$ with $\mathcal Q_\delta$ replaced by $\Lambda^2\nu(\mathbb R^d)+\sum_l(1+l)^{-A}\sum_{t_i\ge16\delta}\int\mathcal U_{l,i}^2d\nu$.
+4. **(G4) Section 5(a).** $K$ is real; for complex $K$ take real and imaginary parts.
+5. **(G5) Section 9.** There is no positive pair for $s\ge62$, $d-s\ge36$ and none for $s\ge32$, $d-s\ge60$. $M$ and $C$ depend only on $s$, $d$ and $\varphi$. Credit: for $s=d-1$ the implication from the Riesz transform to all odd kernels is Corollary 1.4 of D. Dąbrowski, X. Tolsa, Mem. Amer. Math. Soc. 321 (2026), no. 1634.
+6. **A shorter proof of Step 3** (audit, Section 2): in the variables of (4.3) the map $(X,Y,Z)\mapsto(X+2\varsigma Z+\varsigma^2Y,Y,Z+\varsigma Y)$ has determinant $1$ and preserves $XY-Z^2$. So $\Phi_0$ and $\Phi_1$ of the form (4.3) do not depend on $\varsigma$; they are $0$ at $\varsigma=0$. Differentiate in $\varsigma$.

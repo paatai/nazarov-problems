@@ -288,3 +288,33 @@ $\kappa_N<1/j_{0,1}$. In particular $\kappa_N<\frac12\le\kappa_D$, and for
 $n\ge2$ the maximal number of nodal domains is attained only by harmonics with singular nodal sets. The known bounds are now
 $0.2510\le\kappa_N<0.4159$; the value of $\kappa_N$ is open.
 ```
+
+---
+
+## Errata after the audit (22 December 2026, 06:36 PT)
+
+Sources: `audit_hostile_A.md` (md5 b06befd3e14fd7c4bfbb2b0d32f454ce) and `blind_reconstruction_A.md` (md5 53f779a22f6c22c160d7054dd3b33c9b). All statements were confirmed and no argument changes. The text above is unchanged; the following corrections apply to it.
+
+**E1 (Status, Section 5; credit).** J. Jung, *Bounding the number of nodal domains of eigenfunctions without singular points on the square*, Israel J. Math. 238 (2020), 1–11, arXiv:1712.09457, bounds the number of components of the nodal set by counting zeros on a mesh of lines: at most $(\frac2\pi+O(j^{-1/2}))\,j$ nodal domains for the $j$-th eigenfunction of the unit square if it has no singular points, and a similar bound on $\mathbb R^2/\mathbb Z^2$ if the frequencies avoid a sector. Read therefore:
+- Status: "No better upper bound for the components on the sphere was known for large $n$ (for small $n$: Harnack's bound, E3; for the square and for some tori: Jung)".
+- Section 5: "On the sphere, for large $n$, this is the first upper bound for components which is not the one for domains, as far as we can tell".
+
+**E2 (Lemma 1.3, Corollary 2(b); credit).** The formula $\sum(\operatorname{ord}-1)=D-N-1$ is Lemma 8 of J. Leydold, *On the number of nodal domains of spherical harmonics*, Topology 35 (1996), 301–321. The existence and uniqueness of the invariant component for odd $n$ is stated there in Section 2; the parity of $N$ for non-singular $f$ is in the Introduction of Eremenko–Jakobson–Nadirashvili (2007). The bound $\mathcal H^1(K_0)\ge2\pi$ and its use are not in these papers.
+
+**E3 (Status, Corollary 2(b), (c); Harnack's bound).** $Z(f)$ is a double cover of a real projective curve of degree $n$, so Harnack's theorem gives $N\le n^2-3n+4$ for even $n$ and $N\le n^2-3n+3$ for odd $n$ (used by Leydold 1996; for all $f$ by Bertini's theorem and the proof of Lemma 2.1). Theorem 1 is better for every $n\ge4$. In (c) the values for $n\le3$ follow already from Harnack's bound; that 6 components occur for $n=4$ is in Leydold's thesis (1993). The first statement of (b) follows from Harnack's bound for $2\le n\le6$, not for $n=7$.
+
+**E4 (Lemma 1.2; credit).** For nodal domains of plane domains the lower bound $2\pi j_1/\sqrt\lambda$ for the perimeter, from (FK) and the isoperimetric inequality, is in J. Brüning, D. Gromes, Math. Z. 124 (1972), 79–82, and in P. Bérard, B. Helffer, Phil. Trans. R. Soc. A 372 (2014), 20120492, arXiv:1203.3566, (3.3). The comparison of such a bound with the total length, without constants, is used in D. Jakobson, D. Mangoubi, Amer. J. Math. 131 (2009), 1109–1135, Section 10.3 (argument communicated by M. Sodin).
+
+**E5 (Lemma 2.1; credit).** This is Proposition 1 of `paper/spherical-harmonic-components` (folklore).
+
+**E6 (Theorem 4(b)).** *References* for the zeros of exponential sums: G. Pólya, Münch. Sitzungsber. 1920, 285–290; R. E. Langer, Bull. Amer. Math. Soc. 37 (1931), 213–239. *Improvement* (blind reconstruction, Section 8): a component that is not contractible in $\mathbb T$ contains a closed curve of length at least $s$; every other component lifts to a compact component in $\mathbb R^2$ and has length at least $2\pi j_1/\lambda$. So the last term can be halved,
+$$N(f)\le\frac{\lambda^2|\mathbb T|}{4\pi j_1}+\frac{\lambda|\mathbb T|}{2s}.$$
+Since every component has length at least $\min\{2\pi j_1/\lambda,s\}$, the sum can even be replaced by the maximum of its two terms (remark of the recorder).
+
+**E7 (wording).** Section 5, last sentence: read "To go below $1/\pi$ one has to use the sphere globally" ($\kappa_N>\frac14$ is known). Lemma 3.4: "bounded, connected and simply connected open sets". The random search on flat tori in Section 5 was not checked.
+
+**E8 (the source).** Nazarov and Sodin (ICM 2010, Section 5.2) write about the number of *components*: "Simple examples show that it cannot be less than $(\frac12+o(1))n^2$". The examples are separable harmonics, whose nodal sets are connected. The sentence is true for the number of nodal domains; by Theorem 1 it is false for the number of components for all large $n$.
+
+**E9 (supplement `constructor_A2.md`, Sections 1 and 4; that file is unchanged).** "Sequences with more components must have strongly varying amplitudes" is misleading for $K=\frac12$, because typical random harmonics have $\kappa(f)$ near $0.635$. Say only: a sequence with $N(f_k)/n_k^2$ above $\Theta(K)/j_1$ satisfies $\kappa(f_k)>K$ for large $k$.
+
+**E10.** The text proposed in Section 8 is replaced by the text on the sheet N089.

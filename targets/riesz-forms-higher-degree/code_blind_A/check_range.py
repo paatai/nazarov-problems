@@ -5,7 +5,8 @@
 #     E[psi(b) |U ^ b|^{-e}] = c_0 m! prod_{i<m} (e-i)/(n-m-i) psi(U),  c_0 = E |U ^ b|^{-e}.
 # (3) For n = 4, m = 2 the quotient of the eigenvalues for (2,2) and 0 is e(e-1)/((4-e)(3-e)); compared with the computation on S^2 x S^2.
 import numpy as np
-from math import factorial, prod
+from math import factorial, prod, comb
+from fractions import Fraction
 from scipy.integrate import quad
 rng = np.random.default_rng(3)
 gram = lambda M: abs(np.linalg.det(M.T @ M)) ** .5
@@ -44,10 +45,25 @@ def tilted(m, n, e, N=100000, reps=40):                         # G_2 = O T^T, O
         r.append((np.linalg.det(np.einsum('ij,ajk->aik', A, G1) + np.einsum('ij,ajk->aik', B, G2)) ** 2).mean())
     r = np.array(r) / factorial(m) / np.linalg.det(A) ** 2
     return r.mean(), r.real.std() / reps ** .5
-for name, f, cases in [('direct', direct, [(1, 3, 0.7), (1, 3, -0.5), (2, 5, 0.5)]), ('tilted', tilted, [(2, 4, 0.5), (2, 5, 0.5), (2, 5, 1.5), (3, 7, 0.5), (3, 7, 1.5), (3, 8, 1.5), (4, 10, 2.5)])]:
+for name, f, cases in [('direct', direct, [(1, 3, 0.7), (1, 3, -0.5), (2, 5, 0.5)]), ('tilted', tilted, [(2, 5, 1.5), (3, 7, 1.5)])]:
     for m, n, e in cases:
         v, s = f(m, n, e)
         print('   %s m=%d n=%d e=%4.1f   %8.5f %+8.5fi (%.5f)   %8.5f' % (name, m, n, e, v.real, v.imag, s, prod((e - i) / (n - m - i) for i in range(m))))
+print("(2') the terms E[e_r(Y^T Y) det(S)^{-e/2}] / c_0, Y = first m rows of G_2, S = G_2^T G_2: simulation / formula C(m,r)^2/C(n-m,r) prod_{i<r}(n-m-e-i), r = 1..m")
+def terms(m, n, e, N=1000000):
+    nu = n - m; H = rng.normal(size=(N, nu, m))
+    L = np.linalg.cholesky(np.einsum('aji,ajk->aik', H, H)); O = np.einsum('aij,akj->aik', H, np.linalg.inv(L))
+    T = np.tril(rng.normal(size=(N, m, m)), -1)
+    for i in range(m): T[:, i, i] = np.sqrt(rng.chisquare(nu - e - i, size=N))
+    Y = np.einsum('aij,akj->aik', O, T)[:, :m]; ev = np.linalg.eigvalsh(np.einsum('aji,ajk->aik', Y, Y))
+    E = np.zeros((N, m + 1)); E[:, 0] = 1
+    for i in range(m): E[:, 1:] = E[:, 1:] + ev[:, i:i + 1] * E[:, :-1]
+    return [E[:, r].mean() / (comb(m, r) ** 2 / comb(nu, r) * prod(nu - e - i for i in range(r))) for r in range(1, m + 1)]
+for m, n, e in [(2, 4, 0.5), (3, 7, 1.5), (3, 8, 1.5), (4, 10, 2.5)]:
+    print('   m=%d n=%d e=%.1f   ' % (m, n, e) + ' '.join('%.4f' % x for x in terms(m, n, e)))
+ok = all(sum((-1) ** r * factorial(m - r) * Fraction(comb(m, r) ** 2, comb(nu, r)) * prod([nu - e - i for i in range(r)], start=Fraction(1)) for r in range(m + 1))
+         == factorial(m) * prod([(e - i) / (nu - i) for i in range(m)], start=Fraction(1)) for m in range(1, 7) for nu in range(m, 12) for e in (Fraction(1, 3), Fraction(7, 5), Fraction(-1, 2), Fraction(9, 2)))
+print('   sum_r (-1)^r (m-r)! C(m,r)^2/C(nu,r) prod_{i<r}(nu-e-i) = m! prod_{i<m}(e-i)/(nu-i) in exact arithmetic, m <= 6, nu <= 11:', ok)
 print('(3) quotient of eigenvalues, S^2 x S^2 by quadrature, and e(e-1)/((4-e)(3-e))')
 for e in (0.2, 0.5, 0.8):
     g = lambda y: (1 + y) ** (1 - e) + (1 - y) ** (1 - e)

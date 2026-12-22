@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Status audit, group 3: N029, N067, N235, N049, N181, N188, N116, N099, N109, N092; later N161, N125, N115, N186, N095
 
-FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 was recorded at 06:09 PT and is included. N125, N115, N186, N095 are still recorded as partial; they are looked at again at the end.
+FIRST VERSION, 22 December 2026, 06:05 PT, last change 06:19 PT (work from 05:48 PT). Of the later problems N161 (recorded 06:09 PT) and N115 (recorded 06:34 PT) are included. N125, N186, N095 are still recorded as partial; they are looked at again at the end.
 
 Read for every problem: the complete sheet, the entry in `problems.yaml`, the `AUDIT.md` of the target (parts on the question, the verdicts and what is open), and the passage of the source. The proofs were not checked again (exceptions: the short proof on the sheet N161, and the proof for all cubes in N049).
 
@@ -21,10 +21,11 @@ Read for every problem: the complete sheet, the entry in `problems.yaml`, the `A
 | N109 | **A** | The printed question (Problem 2 of the survey, ℝ³, also near the ball) is answered, and so is the case of every odd dimension | none |
 | N092 | **B** | The question is vague. Disproved for individual eigenfunctions; for random combinations of eigenfunctions the expected law holds (windows of growing width; clusters on the round sphere) | `short_title` should say "individual eigenfunctions"; sheet and `our_status` are right |
 | N161 | **B** | The question asks for a function F ∈ L²(ℝ), F ≠ 0, on a set of finite measure with a spectrum of uniform density zero; the answer is yes, with arbitrarily slow growth. If one reads it for indicator functions (the source has them in its theorem as an additional property), it is open | none: sheet, `our_status` and `short_title` say so |
+| N115 | **B** | The question itself ("Does it follow that K₁ = K₂?") is answered completely: no, even for C^∞ bodies of positive curvature, and even up to congruence. The source adds that the answer is unknown also near the unit ball; the counterexamples are far from the ball. Near the ball uniqueness holds in the C² sense; for bodies that are only Hausdorff-close to the ball it is open | `short_title` should say "far from the ball"; sheet and `our_status` are right |
 
 No C. No earlier complete solution was found for any of these problems.
 
-The proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N029, N188, N092, and two versions for N049; optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
+The proposals for the index are ready as files `/tmp/coord/status_audit_3/Nxxx.yaml` (N029, N188, N092, N115, and two versions for N049; optional N116), tested on a copy of `problems.yaml`. They change only `short_title` or `our_status`; so use `KEEP_RECORDED=1` with `apply_yaml.py`.
 
 ## Details for B, with replacement texts
 
@@ -96,6 +97,15 @@ The `short_title` does not say that a case is open.
 *Other reading:* F = 1_S. Open, even whether the uniform density of spec 1_S can be less than 1. All three texts say this. No change.
 *Extra check.* `AUDIT.md` says that the arrangement of the proof on the sheet had not been read by a second person. I read it line by line (steps (1)–(6) and Remark (c)): correct. In step (1) the coefficient c_jl contains the factor e^{−ijl} of modulus 1; only |c_jl| is used later, so nothing changes.
 
+### N115
+*Source* (authors' preprint of the survey, Section 7, p. 22): "Problem 4. (Gardner [Ga, Problem 7.6]). Let K₁ and K₂ be two origin-symmetric convex bodies in ℝ³ whose central sections have equal perimeters. Does it follow that K₁ = K₂?" and, after Problem 5, "We do not know the answer to any of these questions even in a small neighborhood of the unit ball." Exact.
+*Reading used:* the question without the last sentence. Answered completely (no). The counterexample is inside the class: origin-symmetric, convex, dimension 3, all central sections; it is smooth with positive curvature, and the bodies need not be congruent.
+*The last sentence:* for bodies close to the ball the answer is yes in the C² sense (item (i) of the sheet), and open for bodies that are close only in the Hausdorff metric. The sheet ("What remains open", (2)) and `our_status` say this. In N109 and N116, where the same sentence of the survey applies, the examples are near the ball; here they are not, so the short title should not leave this open.
+*Replacement for `short_title`* (193 characters, file `N115.yaml`):
+> Origin-symmetric convex bodies in ℝ³ are not determined by the perimeters of their central sections: smooth counterexamples, far from the ball (for bodies C²-close to the ball uniqueness holds)
+
+*Literature.* Gardner's update, Version 3.0 (14 September 2026), report on Problem 7.6: "The problem as stated, in all its versions, is still open." (read by me). Web search of 06:10 PT: no later text.
+
 ## Remarks on A
 
 - **N067.** Source (arXiv:math/0510654v3, p. 52 of the PDF; ICM text, p. 14): "we expect that its average equals 8. It is also interesting to look at the decay of the tails of M." Exact. "Order of decay" is answered in the sense of the theorems of the source (different constants in the exponent of the two bounds).
@@ -106,7 +116,7 @@ The `short_title` does not say that a case is open.
 
 ## Literature (05:51–06:13 PT)
 
-No earlier complete solution was found for any of the ten problems.
+No earlier complete solution was found for any of the ten problems, nor for N161 and N115.
 
 - *Queries for each problem.* arXiv (phrase queries; the newest papers since June 2025 for 14 groups of words), Crossref, zbMATH, DataCite (two queries per problem, 2025–2026), Hexagon, one web search or more (three for N181, two for N109). OpenAlex: the works since 2025 that cite the sources; for N067 the newest twelve of 75. (Several Crossref and zbMATH queries returned errors; they were not all repeated.)
 - *World Research State.* The site has no search page, and its robots file excludes the index. I searched the copy of the index that the third sweep had saved (12,195 titles, 17,678 questions; the same size at 06:02 PT) with patterns for each problem. The only near ones are the known text on N065 and a text on maximal section perimeters (N109: other quantity), both already in `sweep3_G_he.md` and `sweep3_B.md`.
@@ -118,7 +128,7 @@ No earlier complete solution was found for any of the ten problems.
 
 ## House style
 
-All ten sheets: author line and pdfauthor right, disclosure sentence exactly once, no e-mail address, no name of a company, product, model or assistant.
+All fifteen sheets (N125, N186, N095 in their present form): author line and pdfauthor right, disclosure sentence exactly once, no e-mail address, no name of a company, product, model or assistant.
 
 ## Changes made on the sheets (rebuilt: 0 overfull, 0 undefined)
 

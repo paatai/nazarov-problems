@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `almost-centered-lambda` (N029; 22 December 2026, PT)
 
-Part 3 (question (a), fixed λ) stands first; Parts 1 and 2 (question (b), the dependence on λ) follow as recorded at 03:10 PT.
+Part 3 (question (a), fixed λ) stands first. Then Part 5 (question (b), the endpoint for balls), the place for Part 4 (question (b), other bodies), and Parts 1 and 2 (question (b), the dependence on λ) as recorded at 03:10 PT.
 
 ## Part 3 (22 December 2026, 05:02 PT), question (a) for every fixed λ: VERIFIED — N029 is recorded as solved
 
@@ -49,7 +49,57 @@ Known: a gain for each n, by a compactness argument (source, Theorem 1 and Lemma
 
 ### Open refinements
 
-Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls and p = n/(n−2), and for bodies that are not ellipsoids if n ≥ 3 and p is large; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls and p = n/(n−2) (see Part 5), and for bodies that are not ellipsoids if n ≥ 3 and p is large; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+
+## Part 5 (22 December 2026, 06:36 PT), question (b), balls, n ≥ 3, the endpoint p₀ = n/(n−2): VERIFIED — partial
+
+F = M_λf, g = F−f, b(x,r) = |𝕊^(n−1)|⁻¹∫_{r/e<|y−x|<r} f(y)|y−x|⁻² dy. All constants depend only on n.
+
+| Statement (0 ≤ f ∈ L^(p₀)) | Hostile audit | Blind reconstruction (level 1) | Sheet |
+|---|---|---|---|
+| **Theorem 1.** For 0 ≤ λ ≤ λ₀ there is β, cλ ≤ β ≤ Cλ, with b(x,er) ≤ C(r/R)^β b(x,R) + C∫_{r<\|y−x\|<R} g\|y−x\|⁻²(r/\|y−x\|)^β dy, R ≥ e²r | VALID | VALID, own proof | (xv), Step 1 |
+| **Corollary 2.** sup over balls of (r^(n−2)·mean of f)^(p₀) ≤ C(‖M₀f‖^(p₀) − ‖f‖^(p₀)) | VALID | VALID, own proof | (xv) |
+| **Theorem 3.** f radial and non-increasing: ‖M_λf‖^(p₀) ≥ (1+cλ)‖f‖^(p₀), 0 ≤ λ ≤ 1; the order λ is best possible in this class | VALID | VALID, own proof | (xv) |
+
+*What it changes.* The status of N029 and the bounds for general f do not change: at p₀ the gain lies between cλ² and Cλ. New is that no radial non-increasing function can give a smaller order than λ, and that the absence of fixed points of M₀ in L^(p₀) is quantitative.
+
+### Files
+
+| File | md5 | Role |
+|---|---|---|
+| `constructor_A5.md` | audited 517fba90e3e18bc59567064b1558daa2; now 0d275b491125ffe6ec075a8885f56e99 (errata appended) | constructor |
+| `blind_statements_A5.md` | a0a30f85a8c95f56cdc641a9ac390b88 | statements for the blind reader |
+| `audit_hostile_A5.md` | f2bb26d7cf2331c67b96b6a670d6b8cf (final 06:20 PT) | hostile audit |
+| `blind_reconstruction_A5.md` | d595e314f3527de88c3adb059b300dee (proofs complete about 06:00 PT) | blind reconstruction, level 1 |
+
+`code_audit_A5/`, `code_blind_A5/`: numerical evidence only.
+
+### Checks
+
+- **Hostile audit.** Every step derived again; no gap, no required fix. The two steps that the constructor marked as critical (the sign of 𝖫ψ near the lower end; the lower bound for F on the whole range of scales) are complete.
+- **Blind reconstruction (level 1).** Complete own proofs from the statements. *Theorem 1:* the same idea with another ball and a change of measure. *Corollary 2:* another choice of the radius. *Theorem 3:* a different proof, by the inequality ∫a^q(a″−γa′)⁻ ≤ C∫a^q(a″−γa′)⁺ for smoothed functions of log|x|, γ = n−2, q = 2/γ.
+- **Recorder.** He is the hostile auditor. He opened the blind reconstruction after his own report was final, and read it line by line; no error. The proof on the sheet is the constructor's, shortened.
+
+### Fixes
+
+None required. One cosmetic number (E1 of the errata).
+
+### Known and new
+
+Known: no non-zero fixed point of M₀ in L^(p₀) (Korry; Zbarsky for all bodies); the monotone flux of superharmonic functions; the upper bound M_λf ≤ (1+λ)ⁿM₀f. New as far as we can tell: Theorem 1, Corollary 2, the lower bound in Theorem 3.
+
+### Not on the sheet
+
+- Blind reconstruction, Remark 6.1: for every radial f, without monotonicity, ‖M_λf‖^(p₀) − ‖f‖^(p₀) ≥ cλ‖φ∗u‖^(p₀), u(t) = e^((n−2)t)·f(e^t), φ a fixed kernel. One proof, read by the recorder.
+- Audit, Section 7: two remarks for further work. (a) Theorem 1 gives the factor λ on every long range of scales with nearly constant flux; so the missing step for general f is needed only for λ = 0. (b) A balance inequality between −Δf ≥ 0 and −Δf ≤ 0 at the exponent p₀. One check only.
+
+### Open
+
+Question (b), balls, n ≥ 3, p = n/(n−2), general f: the order between λ² and λ. Missing is the additivity of the fluxes of several poles (`constructor_A5.md`, Section 5).
+
+## Part 4 (`constructor_A4.md`), question (b), bodies other than balls: PLACE KEPT, NOT RECORDED
+
+Hostile audit: VALID, with two fixes of wording (`audit_hostile_A4.md`). The blind reconstruction was not finished when Part 5 was recorded. Nothing of Part 4 is on the sheet; the next free item number there is (xvi).
 
 ## Parts 1 and 2 (22 December 2026, 03:10 PT), question (b): VERIFIED
 
@@ -102,7 +152,7 @@ Known: a constant larger than 1 for every λ > 0, by a compactness argument (sou
 The dependence of the constants on n and p; the exact order at p = n/(n−2); sharpness of λ² for bodies that are not ellipsoids. Theorem S has no consequence for the order at p = n/(n−2).
 Additions of the auditor (`audit_hostile_A.md`, Section 5: an explicit constant for λ → 0; other bodies; heuristics for the endpoint) were not checked by a second reader and are not on the sheet.
 
-## Open (N029 as of 03:10 PT; for question (a) see Part 3)
+## Open (N029 as of 03:10 PT; for question (a) see Part 3, for balls and p = n/(n−2) see Part 5)
 
 Question (b): balls, n ≥ 3, p = n/(n−2), between λ² and λ (heuristics and numerics of three readers suggest λ); bodies that are not ellipsoids, n ≥ 3, large p; the joint dependence on n and λ. Question (a): see `targets/uncentered-balls-sharp/AUDIT.md`.
 

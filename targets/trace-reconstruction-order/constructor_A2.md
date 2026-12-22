@@ -17,17 +17,21 @@ log T(n) of order (log n)(log log n):
 - **Lemma O2** [proved]. Hiding a shift of one copy of a word of length m by a pair of runs w^k, w^{k+1} whose traces overlap
   with mass omega needs runs of length at least about omega m^2 p/q. So every scale at least squares the length.
 - **Proposition O3 and Corollary O4** [proved in a model]. In a composition model with independent binomial shifts at the
-  vertices of the tree, if the singleton terms are killed (as every lower-bound construction must do), then some set of 2^b
+  vertices of the tree, if the singleton terms are killed (as the lower-bound constructions do), then some set of 2^b
   old words has a likelihood coefficient at least prod_j (c/N_j)^{2^{b-j}}; consequently the chi-square distance of the
   surrogate laws of the new pair is at least S_b^{-d-2(b+1)-o(1)} when the old pair has exponent d. So one step of depth b
   can certify at most d -> d + 2(b+1) + o(1), while the length is raised to the power >= 2^b; over the whole iteration the
   certified exponent is at most (4 + o(1)) log_2 log n, i.e. log T of order (log n)(log log n) at most.
-- QLB's own step uses shared offsets for siblings, which this model does not cover; its proven gain (b-1)/4 - 0.05 per step
-  is consistent with the cap. The variants that would give ternary forced trees (and exponent log_2 3) fail at the ends of
-  the motifs (Section 5).
+- **Proposition O3' and Corollary O4'** [proved in a model]. The same cap (d -> d + 2(b+2) + o(1) per step) holds in a model
+  with *shared offsets* for siblings (V + H_u, as in QLB), for motif patterns with at least two vanishing moments and small
+  singleton terms. The device: the two forced children carry identical subtrees, so their correlation is a square
+  E_V[(E_H B(V+H))^2] and cannot be cancelled by the shared offset.
+- QLB's step is of the type of the second model but differs in details (Section 4.3), so the cap is not a theorem about QLB;
+  its proven gain (b-1)/4 - 0.05 per step is consistent with it. The variants that would give ternary forced trees (and
+  exponent log_2 3) fail at the ends of the motifs (Section 5).
 
-Not claimed: any statement about T(n) itself; that no other method can do better; that QLB's own step obeys the cap of
-Corollary O4 (plausible, not proved here).
+Not claimed: any statement about T(n) itself; that no other method can do better; that QLB's own step obeys the cap
+(plausible, not proved here).
 
 ## 1. Claims
 
@@ -91,9 +95,10 @@ N_j <= w_j^2 (the spread of the shift does not exceed the window), S_j >= S_{j-1
 | Theorem O1 | [proved] (uses Proposition 3 of part 1) |
 | Lemma O2 | [proved] |
 | Proposition O3, Corollary O4 | [proved] in model M (independent shifts) |
-| QLB's step (shared offsets) obeys the same cap | heuristic; consistent with QLB's proven gain and with the numerics of the deep check |
+| Proposition O3', Corollary O4' | [proved] in model M' (shared offsets V + H, as in QLB) |
+| QLB's step itself obeys the same cap | heuristic; QLB fits M' up to details (Section 4.3); consistent with QLB's proven gain and with the numerics of the deep check |
 | Ternary forced trees by all-motif words, signed backgrounds, spacers, non-rigid motifs | [failed]: each reintroduces two-child terms (Section 5) |
-| log T(n) >= (log n)^{1+c} by compositions | [failed]: capped at order (log n)(log log n) in model M |
+| log T(n) >= (log n)^{1+c} by compositions | [failed]: capped at order (log n)(log log n) in models M and M' |
 
 ## 3. Proofs
 
@@ -149,9 +154,10 @@ so a hidden shift of one copy of w, i.e. of about mp trace letters, needs R of o
 Choose recursively a *standard configuration* of each level j: for j = 0 it is a single leaf; for j >= 1 it is a vertex of
 level j with exactly two occupied children, at labels h_j and h_j + D_j (D_j >= 1), each carrying the standard configuration
 of level j-1. Here (h_j, D_j) is chosen by Theorem O1 for sigma^(j), N_j: since |g_1^(j)| <= beta_{j-1} c_*/(4N_j) < c_*/N_j,
-the maximum in Theorem O1 is attained by the two-point term, so |g_2^(j)(h_j, D_j)| >= c_*/N_j; the labels lie in the window
-because max of the relevant h is at most N_j + L_j and h + D_j < N_j + 2L_j + 1 (both maximizers in the proof of Theorem O1
-are at most N/2 + sqrt N + 1, and D <= L - 1).
+the maximum in Theorem O1 is attained by the two-point term, so |g_2^(j)(h, D_j)| >= c_*/N_j for some h, where now
+g_2^(j) is computed with Y'_I ~ Bin(N_j, 1/2). The maximizers in the proof of Theorem O1 are h = floor(N/2) or
+floor(N/2) + ceil(sqrt N); the corresponding label is h_j = h - floor(N_j/2) + floor(w_j/2), because h_j - Y_I = h - Y'_I.
+So h_j and h_j + D_j lie in [floor(w_j/2), floor(w_j/2) + sqrt(N_j) + L_j + 1], inside the window.
 
 For a vertex I in standard configuration of level j and incoming type t, let F_I(t) be the product of the negativities of
 the leaves below I, and f_j(t) = E F_I(t) (expectation over the shifts of the subtree; it depends only on j by independence
@@ -163,7 +169,9 @@ chi = chi^(j), and the independence of Y_I from the two subtrees,
 
 The coefficient of t (using t^2 = 1) is
 
-    B_j = (A + B) B (g_1(h_j) + g_1(h_j + D_j)) - B^2 g_2(h_j, D_j).
+    B_j = (A + B) B (g_1(x_j) + g_1(x_j + D_j)) - B^2 g_2(x_j, D_j),     x_j = h_j + floor(N_j/2) - floor(w_j/2),
+
+with g_1 = g_1^(j), g_2 = g_2^(j) computed for Y' ~ Bin(N_j, 1/2) (because h_j - Y_I = x_j - Y'_I; x_j is the maximizer h).
 
 Here |A + B| = f_{j-1}(1) <= 1. By induction |B_{j-1}| >= beta_{j-1}, hence
 |B_j| >= B^2 c_*/N_j - 2|B| beta_{j-1} c_*/(4N_j) >= B^2 c_*/N_j - B^2 c_*/(2N_j) = B^2 c_*/(2N_j) >= beta_j.
@@ -195,16 +203,17 @@ d_0 + 2 Sum (b_i + 1) <= d_0 + 4 log_2 log n + O(1). So the method certifies at 
 In QLB the windows of the children of one vertex are moved by V + H_u with a common V and independent H_u; this is what gives
 its gain of N^{-1/4} per level (the probability that two siblings are hit together). Model M has V = 0. The trick that
 handles shared offsets is to give the two forced children *identical* subtrees: then the correlation of their odd parts is
-a square, E_V[(E_H B(V + H))^2] >= 0, and it can be bounded below by Parseval-free elementary estimates.
+a square, E_V[(E_H B(V + H))^2] >= 0, and it can be bounded below by elementary binomial estimates.
 
 ### Model M' (shared offsets)
-As model M, except for the shifts: the root R has Y_R ~ Bin(N_b, 1/2); every vertex P of level >= 2 has an offset
-V_P ~ Bin(M_{j}, 1/2), where j+1 is the level of P (M_j >= 0 an integer; Bin(0,1/2) = 0), and every child u of P (level j)
-has the shift Y_u = V_P + H_u with H_u ~ Bin(N_j, 1/2); all Y_R, V_P, H_u are independent. (M_j = 0 gives model M.)
+As model M, except for the shifts: the root R has Y_R = Y'_R - floor(N_b/2) + floor(w_b/2) with Y'_R ~ Bin(N_b, 1/2); every
+vertex P of level >= 2 has an offset V_P ~ Bin(M_j, 1/2), where j+1 is the level of P (M_j >= 0 an integer; Bin(0,1/2) = 0),
+and every child u of P (level j) has the shift Y_u = V_P + H_u - floor(M_j/2) - floor(N_j/2) + floor(w_j/2) with
+H_u ~ Bin(N_j, 1/2); all Y'_R, V_P, H_u are independent. (M_j = 0 gives model M.)
 
 ### Proposition O3' [proved]
 In model M' assume, for every level j, that sigma^(j) has vanishing moments of orders 0, ..., s_j - 1 with 2 <= s_j <= L_j - 1,
-that N_j >= N_1(L_j) (a constant depending only on L_j, from the proof), and that w_j >= 2(M_j + N_j) + 2L_j + 8. Put
+that N_j >= N_1(L_j) (a constant depending only on L_j, from the proof), and that w_j >= 8 sqrt(M_j + N_j) + 2L_j + 8. Put
 eta_j = C_{L_j,s_j} N_j^{-(s_j+1)/2} (the bound of Theorem O1 for the smoothed singleton terms),
 lambda_j = c_4 (M_j + N_j)^{-1/2} N_j^{-3/2} with an absolute c_4 > 0 (from the proof), k^_0 = 1/4 and
 k^_j = (1/4) k^_{j-1}^2 lambda_j. Suppose the singleton terms are small:
@@ -239,45 +248,51 @@ D = 0; Proposition 3 of part 1). Let Gamma(z) = chi(z) sigma(z+D) + sigma(z) chi
 |gamma(x)| >= 2|M_1| c_5/N - |R| >= c_5/(2N) = c_2/N; both for N >= N_1(L), with c_2 = c_5/2. In both cases I is an interval
 of ceil(sqrt N) + 1 integers.
 
-*Second moment over the shared offset.* Let phi_V = Bin(M, 1/2) with M = M_j, choose the label h = h_j := floor(M/2) + a,
-where a is the left end of I, and put Q = E_V[gamma(h - V)^2]. The set {v : h - v in I} contains v = floor(M/2) - i for
-0 <= i <= ceil(sqrt N). If M = 0, then V = 0 and Q = gamma(h)^2 >= (c_2/N)^2. If M >= 1, at least (1/2) min(sqrt N, sqrt M)
+*Second moment over the shared offset.* Let M = M_j and phi_V = Bin(M, 1/2). For a vertex u of level j and a label h,
+h - Y_u = x(h) - V - H with x(h) = h + floor(M/2) + floor(N/2) - floor(w_j/2). Choose the label h_j with
+x_j := x(h_j) = floor(M/2) + a, where a is the left end of I; then h_j = floor(w_j/2) + a - floor(N/2) lies in
+[floor(w_j/2) - ceil(sqrt N), floor(w_j/2) + ceil(sqrt N)], and h_j, h_j + D lie in the window because
+w_j >= 8 sqrt(M+N) + 2L + 8. Put Q = E_V[gamma(x_j - V)^2]. The set {v : x_j - v in I} contains v = floor(M/2) - i for
+0 <= i <= ceil(sqrt N). If M = 0, then V = 0 and Q = gamma(x_j)^2 >= (c_2/N)^2. If M >= 1, at least (1/2) min(sqrt N, sqrt M)
 of these v lie in [0, M] and satisfy phi_V(v) >= c_6 (4M)^{-1/2}, with an absolute c_6 > 0 (estimate (a) for M >= 900, with
 i <= 2 ceil(sqrt M); for M < 900 every v in [0, M] has phi_V(v) >= 2^{-900}, and there are at least floor(M/2) + 1 >= sqrt(M)/2
 admissible i). Hence in all cases
 
     Q >= (1/2) min(sqrt N, sqrt M) c_6 (4M)^{-1/2} (c_2/N)^2 >= c_4 (M + N)^{-1/2} N^{-3/2} = lambda_j,     c_4 = c_6 c_2^2/4,
 
-since min(sqrt(N/M), 1) >= (N/(M+N))^{1/2}. The labels h and h + D are at most M + N + 2 ceil(sqrt N) + L + 1 <= w_j, so they
-lie in the window.
+since min(sqrt(N/M), 1) >= (N/(M+N))^{1/2}.
 
 *Standard configurations and the recursion.* As in 3.3, the standard configuration of level j is a vertex with two occupied
-children, at labels h_j and h_j + D_j, carrying identical standard configurations of level j-1 (for the root, h_b and D_b are
-chosen by Theorem O1 for Y_R ~ Bin(N_b, 1/2), which is possible because eta_b < c_*/N_b). For a standard vertex u of level j
+children, at labels h_j and h_j + D_j, carrying identical standard configurations of level j-1 (for the root, D_b and
+x_b := h_b + floor(N_b/2) - floor(w_b/2) are chosen as a maximizer of |g_2^(b)| in Theorem O1 for Y'_R ~ Bin(N_b, 1/2), which
+is possible because eta_b < c_*/N_b; as in 3.3 the label h_b lies in the window). For a standard vertex u of level j
 let F_j(t; y) = A_j(y) + B_j(y) t be the expectation of the product of the negativities of its leaves, given its incoming type
 t and its own shift Y_u = y; it depends only on j and y, and |B_j(y)| <= 1/2, |A_j(y)| <= 1, since F_j(+-1; y) is in [0,1].
-For leaves, A_0 = 1/2 and B_0 = -1/2. The two children c, c' of a standard vertex of level j have shifts V + H_c, V + H_{c'}
-independent of y, exchangeable, with H_c, H_{c'} i.i.d.; put kappa^{BB}_{j-1} = E B_{j-1}(V + H_c) B_{j-1}(V + H_{c'}) and
-kappa^{AB}_{j-1} = E A_{j-1}(V + H_c) B_{j-1}(V + H_{c'}) (= E A_{j-1}(V + H_{c'}) B_{j-1}(V + H_c)). Expanding the product of
+For leaves, A_0 = 1/2 and B_0 = -1/2. The two children c, c' of a standard vertex of level j have shifts Y_c, Y_{c'}
+(of the form V + H - const with a common V and i.i.d. H's), independent of y and exchangeable; put
+kappa^{BB}_{j-1} = E B_{j-1}(Y_c) B_{j-1}(Y_{c'}) and kappa^{AB}_{j-1} = E A_{j-1}(Y_c) B_{j-1}(Y_{c'})
+(= E A_{j-1}(Y_{c'}) B_{j-1}(Y_c)). Expanding the product of
 A + B t_c and A' + B' t_{c'}, with t_c = 1 - chi(xi) + sigma(xi) t, xi = h_j - y, xi' = xi + D_j, and keeping the coefficient of t:
 
     B_j(y) = (kappa^{AB}_{j-1} + kappa^{BB}_{j-1}) (sigma(xi) + sigma(xi')) - kappa^{BB}_{j-1} Gamma_j(xi).
 
-(For j = 1, kappa^{AB}_0 + kappa^{BB}_0 = -1/4 + 1/4 = 0.) Write k_j = kappa^{BB}_j. Since H_c, H_{c'} are i.i.d. and
-independent of V, k_j = E_V[(E_H B_j(V + H))^2] >= 0, and
+(For j = 1, kappa^{AB}_0 + kappa^{BB}_0 = -1/4 + 1/4 = 0.) Write k_j = kappa^{BB}_j. For a standard vertex u of level j
+(a child of a standard vertex of level j+1), Y_u = V + H_u - const and xi = h_j - Y_u = x_j - V - H_u. Since the H's of the
+two siblings are i.i.d. and independent of V, k_j = E_V[(E_H B_j(Y_u))^2] >= 0, and
 
-    E_H B_j(v + H) = (kappa^{AB}_{j-1} + k_{j-1}) (s_j(h_j - v) + s_j(h_j + D_j - v)) - k_{j-1} gamma_j(h_j - v),
+    E_H B_j(Y_u) = (kappa^{AB}_{j-1} + k_{j-1}) (s_j(x_j - V) + s_j(x_j + D_j - V)) - k_{j-1} gamma_j(x_j - V),
 
 where s_j(x) = E sigma^(j)(x - H) satisfies |s_j| <= eta_j (Theorem O1, remark) and |kappa^{AB}_{j-1}| + k_{j-1} <= 1/2 + 1/4.
-So the error term e = (kappa^{AB}_{j-1} + k_{j-1})(s_j(h_j - v) + s_j(h_j + D_j - v)) has |e| <= (3/2) eta_j. Using
-(a - e)^2 >= a^2/2 - e^2 with a = -k_{j-1} gamma_j(h_j - v) and taking E_V:
+So the error term e = (kappa^{AB}_{j-1} + k_{j-1})(s_j(x_j - V) + s_j(x_j + D_j - V)) has |e| <= (3/2) eta_j. Using
+(a - e)^2 >= a^2/2 - e^2 with a = -k_{j-1} gamma_j(x_j - V) and taking E_V (so that E_V a^2 = k_{j-1}^2 Q_j):
 
     k_j >= (1/2) k_{j-1}^2 Q_j - (9/4) eta_j^2 >= (1/2) k_{j-1}^2 lambda_j - 4 eta_j^2.
 
 By induction (k_0 = 1/4 = k^_0) and the hypothesis 4 eta_j^2 <= (1/4) k^_{j-1}^2 lambda_j, we get
 k_j >= (1/2) k^_{j-1}^2 lambda_j - (1/4) k^_{j-1}^2 lambda_j = k^_j for j <= b-1.
-At the root, c(S) = 2 E B_b(Y_R) = 2(kappa^{AB}_{b-1} + k_{b-1})(E sigma^(b)(h_b - Y_R) + E sigma^(b)(h_b + D_b - Y_R))
-- 2 k_{b-1} g_2^(b)(h_b, D_b), hence |c(S)| >= 2 k^_{b-1} c_*/N_b - 2 * (3/4) * 2 eta_b >= k^_{b-1} c_*/N_b. []
+At the root, h_b - Y_R = x_b - Y'_R, so c(S) = 2 E B_b(Y_R) = 2(kappa^{AB}_{b-1} + k_{b-1})(E sigma^(b)(x_b - Y'_R)
++ E sigma^(b)(x_b + D_b - Y'_R)) - 2 k_{b-1} g_2^(b)(x_b, D_b), hence
+|c(S)| >= 2 k^_{b-1} c_*/N_b - 2 * (3/4) * 2 eta_b >= k^_{b-1} c_*/N_b by the hypothesis on eta_b. []
 
 ### 4.2 Proof of Corollary O4'
 
@@ -343,12 +358,16 @@ N = 400, 1600, 6400, exact sums. max|g_1| N^{(s+1)/2} is constant (6.3; 68–70;
 1.596 N^{-1/2} for even s (M_0 != 0) and like 7.7 N^{-1} for s = 3 (antisymmetric block, M_0 = 0 for all D), as Theorem O1
 and its proof predict. `code_A/bnd.py`: for odd s all zeroth moments of the two-point arrays vanish and D = 1 is never a shift
 with vanishing first moment. `code_A/check_typerule.py`: type rule of part 1 (now 30 random instances, b <= 3, rerun).
+`code_A/check_O3prime.py`: the recursion of Section 4.1 (shared offsets, depth 2, random patterns in {-1,0,1}^{3 or 4},
+random shift sizes and labels) agrees exactly with a brute-force evaluation of c(S) over all shifts, in 40 random cases.
 
 ## 7. Steps an auditor should attack
 
 1. Theorem O1, the case distinction M_0 != 0 / M_0 = 0, and the estimate |nabla phi(y_1)| >= c_1/N.
 2. Proposition O3: the recursion for B_j (independence of Y_I from the subtrees; identity of the two subtrees), and that the
-   labels lie in the window.
+   labels lie in the window. Proposition O3': the exchangeability of the siblings' shifts, the square
+   k_j = E_V[(E_H B_j)^2], the lower bound Q_j >= lambda_j (the interval I on which |gamma| >= c_2/N, and the overlap with the
+   bulk of V), and the treatment of the singleton terms through (a - e)^2 >= a^2/2 - e^2.
 3. Corollary O4: the telescoping bound Sum_j 2^{b-j} log N_j <= (b+1) log S_b, and the hypotheses N_j <= w_j^2,
    w_j <= S_j/S_{j-1}, S_j >= S_{j-1}^2 (are they the right abstraction of "the shift stays in the window" and of Lemma O2?).
 4. Whether model M captures enough of QLB to call this an obstruction to the method (Section 4).

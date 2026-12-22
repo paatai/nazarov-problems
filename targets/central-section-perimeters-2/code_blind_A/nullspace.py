@@ -33,7 +33,7 @@ def nullspace(bd, h, m, n=150, ng=8):
     return th, Z, G
 
 
-def detA(bd, h, m, n=150, ng=8, fr=(.86, .97), eq=(.12, .3)):
+def detA(bd, h, m, n=150, ng=8, fr=(.96, .99), eq=(.12, .3)):
     """basis-independent: det of singular parts at the pole / det of the Taylor parts at the equator; ball gives +1 (normalized by detball)"""
     M = m // 2; odd = m % 2; th, Z, G = nullspace(bd, h, m, n, ng); s2 = 1 - Z ** 2; D = s2[:, None] ** m * G
     ip = np.linspace(fr[0] * n, fr[1] * n, M).astype(int) if M > 1 else np.array([int(fr[1] * n)]); ie = np.linspace(eq[0] * n, eq[1] * n, M).astype(int)

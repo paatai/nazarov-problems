@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `trace-reconstruction-order` (N203, statistics of bounded size)
 
-22 December 2026. Started 06:10 PT; first version @@V1@@ PT; final version @@V2@@ PT.
+22 December 2026. Started 06:10 PT; first version 06:39 PT; final version 06:40 PT.
 
 **Audited version:** `constructor_A.md`, md5 **53b751402e1bcd5a3c87364a9fe8fcd6** (frozen 06:12 PT, the md5 in `MAIN_READY.txt`), and `blind_statements_A.md`, md5 ba3a149f19596c614660fb56e1914933. The task named md5 91a15708…; the author edited the file after that. I read the version of 06:10 PT (md5 c76f456e…) completely and compared it with the frozen one: only Corollary 2(c), its three-line proof and parts of Sections 7 and 9 were added. The proofs of Theorem 1, Corollary 2(a),(b) and Proposition 3 are the same in both.
 **Not opened:** `blind_hints_A.md` and any blind reconstruction. (`SKETCH.md` was read after the proof check.)
@@ -49,7 +49,7 @@ Notation as in the target: q ∈ (0,1) fixed, p = 1−q, Y(x) the padded trace. 
 
 | Point | Result |
 |---|---|
-| Uniformity in k | n_0(q) does not depend on k: k enters through pK/k ≥ p(log n)^{24}/18 and the loss exp(Ck log(2k+2)) ≤ exp(O(log n)). n_0(q) is astronomically large (for k near the maximum and q = 1/2 about log n > 3·10⁵); for fixed k the precise form is useful much earlier |
+| Uniformity in k | n_0(q) does not depend on k: k enters through pK/k ≥ p(log n)^{24}/18 and the loss exp(Ck log(2k+2)) ≤ exp(O(log n)). n_0(q) is astronomically large (with the constants of the proof, for q = 1/2 and k near the maximum, about log n > 3·10⁵); for fixed k the precise form is useful much earlier |
 | Places arbitrary, not consecutive | yes: clusters are defined by s_{i+1}−s_i < m_0 only; every pattern of distances is treated |
 | Blank symbol | the only new factor is the binomial tail Φ_h; if it lies in the cluster, the weight is ≤ exp(−pn/10). Zero padding is a special case |
 | Existence argument | pigeonhole for sums of powers; no complex analysis. The words are explicit up to the sign sequence |
@@ -123,7 +123,7 @@ traces.
 \item[(b)] An algorithm that learns about $x$ only through approximate values of $\E f(Y(x))$, for functions $f$ of at most $k$ coordinates
 (\emph{statistical queries of size $k$}), must use an accuracy below $\exp(-n^{1/(7k)})$; for $k=2$ below $\exp(-n^{1/14})$. Chen, De, Lee
 and Servedio \cite[Section~1.3]{CDLS} had posed as a goal to show that for $k=2$ the accuracy must be $n^{-\omega(1)}$.
-\item[(c)] Suppose that for some $A\ge1$ and for every pair $x\ne y$ there is a function $f$ as in (2), which may depend on the pair, with
+\item[(c)] Let $n\ge n_0(q)$, and suppose that for some $A\ge1$ and for every pair $x\ne y$ in $\{0,1\}^n$ there is a function $f$ as in (2), which may depend on the pair, with
 $|\E f(Y(x))-\E f(Y(y))|\ge\exp(-(\log n)^A)$. Then $k\ge\min\bigl\{\frac{\log n}{8A\log\log n},\frac{\log n}{50\log\log n}\bigr\}$. The upper
 bound of \cite{UB1} rests on such functions with $k=O((\log n)^3)$ for fixed $q$.
 \end{itemize}
@@ -145,7 +145,7 @@ subword $V$ enters in this way, and it enters through a single factor $\sigma_c$
 \item \emph{Cancellation.} Let $S$ be the length of $V$. Take the places in $V$ together with all places that are connected with them by
 steps with $s_{i+1}-s_i<m_0$, where $m_0$ is about $pKS^2/(16k)$, and move this group by multiples of $S$. Outside an event of probability
 $e^{-km_0/2}$ this changes only $c$. As a function of the position of the group, the weight is a product of two laws $\nu_m$ with
-$m\ge m_0$ (or of one such law and a binomial tail). Its differences of order $s$ with step $S$ are smaller by a factor
+$m\ge m_0$ (at the end of the walk: of one such law and, possibly, a binomial tail). Its differences of order $s$ with step $S$ are smaller by a factor
 $(CS\sqrt{s/m_0})^s$. So the sum over $c$ is at most $n(CLS/\sqrt{sm_0})^s\le n\,e^{-s}$. This gives (1). For (2) one expands $f$ in products
 of at most $k$ indicator functions; the coefficients are at most $2^k$.
 \end{itemize}
@@ -164,17 +164,46 @@ Bullet "Restricted models" in Section "Previous results": "Chen–De–Lee–Ser
 
 Do not write "progress on T(n)", "all estimators", or "lower bound for trace reconstruction" without the restriction.
 
-## 8. Improvement (mine; not checked by anybody else)
+## 8. Improvement (mine; not checked by anybody else): the length and k letters of each trace
 
-**Reading few letters of each trace.** Let n, k be as in Theorem 1 and 0 < δ < 1/2. Suppose that an algorithm reads at most k letters of each of T traces. Its choice of the places may depend on everything read so far, in any order and in any trace, and on its own random bits. If it outputs x with probability at least 1−δ for every x ∈ {0,1}^n, then T ≥ (1−2δ)·exp(n^{1/(8k)}).
+**Proposition A.** Let q be fixed, n ≥ n_1(q), 1 ≤ k ≤ log n/(50 log log n), and let x, y be the words of Theorem 1. Let f be a function of the trace with values in [−1,1] that can be evaluated by reading first the length M of the trace and then at most k of its letters. The places may be counted from the beginning or from the end, and each may depend on what was read before. Then |E f(trace of x) − E f(trace of y)| ≤ exp(−n^{1/(7k)}).
 
-*Proof.* Let x, y be the words of Theorem 1. Replace the traces of x by traces of y one after another. Fix the random bits and all traces except the t-th one. Then the algorithm reads the t-th trace by a decision tree of depth at most k. The indicator of an output is 1 on a set of leaves; so it is a sum of products of at most k indicators 1[Y_s = w], that is, a function of degree at most k with values in {0,1}. By Theorem 1' its expectations for x and y differ by at most ε = exp(−n^{1/(8k)}). So the probabilities of the output "x" for T traces of x and for T traces of y differ by at most Tε. Hence 1−2δ ≤ Tε. ∎
+**Corollary B.** Suppose that an estimator uses the lengths of all T traces and reads at most k letters of each trace, chosen adaptively and in any order. If it recovers every x ∈ {0,1}^n with probability at least 1−δ, then T ≥ (1−2δ)·exp(n^{1/(7k)}).
 
-So an estimator with exp((log n)^A) traces must read at least about log n/(8A log log n) letters of some trace. This is the most direct link to the number of traces, and it could replace consequence (a) after a second check.
+*Proof of B from A.* Replace the traces of x by traces of y one after another. Fix the random bits of the estimator and all traces except the t-th one. Then the indicator of the output "x" is, as a function of the t-th trace, of the kind considered in A. So each replacement changes the probability of this output by at most ε = exp(−n^{1/(7k)}), and 1−2δ ≤ Tε. ∎
+
+*Proof of A.* (1) *Reduction.* On {M = m} the function f is given by a decision tree of depth ≤ k in the letters at the places 1,…,m. It has at most 2^k leaves, and each leaf is a product of at most k factors Y_s or 1−Y_s. So f = Σ_U c_U Π_{s∈U} Y_s on {M = m}, with |U| ≤ k and Σ|c_U| ≤ 4^k. The term U = ∅ cancels, because M has the same law for x and y. It remains to bound, for U = {s_1 < … < s_h} ⊂ {1,…,m}, 1 ≤ h ≤ k, the difference D_m(U) of E[1{M = m}Y_{s_1}⋯Y_{s_h}] for x and y.
+
+(2) *Weights.* With β_N the law of Bin(N,p), P(r_{s_i} = a_i for i ≤ h, M = m) = Π_i ν_{s_i−s_{i−1}}(a_i−a_{i−1}) · β_{n−1−a_h}(m−s_h). So D_m(U) is as in Section 4.5 with T = {1,…,h}, but with the factor β in place of Φ_h.
+
+(3) *Changes in Section 4.6.* The clusters are formed in {0,…,h}; there is no virtual end. Lemmas 4.8, 4.10 and the first part of 4.9 stay the same. In Lemma 4.11, case (R1), β ≤ 1 belongs to W_3. If the cluster contains h, then R(w) = β_{n−1−w}(r) with r = m−s_h, and one needs
+
+> (★) |Δ_S^i R(w)| ≤ (4C_pS√(i/n))^i for 1 ≤ i ≤ s, whenever w, w+S, …, w+iS lie in [0,S_b).
+
+This is enough, because in the lemma all places of a_h that occur lie in the block I. For (★) put N = n−1−w. Since β_{N−tS} = β_{N−iS} * β_S^{*(i−t)}, the difference Δ_S^i R(w) is the value at r of β_{N−iS} * (δ_0−β_S)^{*i}. Here N−iS ≥ n−1−S_b ≥ n/2; split it into i integers N_l ≥ n/(4i). As β_{N_l} is unimodal, ‖β_{N_l} * (δ_0−β_S)‖_1 ≤ Σ_r β_S(r)·2r·max β_{N_l} = 2pS·max β_{N_l}. From |q+pe^{iθ}|² = 1−4pq sin²(θ/2) ≤ exp(−4pqθ²/π²) we get max β_N ≤ ½(π/(2pqN))^{1/2}. So each of the i factors is at most S(2πpi/(qn))^{1/2}. This is at most 4C_pS√(i/n), because 16C_p² = 2π(p²+4q)/q and p²+4q−p = q(4−p) ≥ 0. Hence the words, the parameters and the bound of Lemma 4.11 do not change.
+
+(4) *End.* As in Section 4.7, |D_m(U)| ≤ 4·12^{kb} n e^{−s}. With the factor 4^k and the sum over the at most n+1 values of m the loss is exp(Ck log(2k+2) + 3 log n + C) instead of exp(Ck log(2k+2) + 2 log n + 1). The last lines of Section 4.7 still give exp(−n^{1/(7k)}), since (log n)^7 is larger than this exponent. ∎
+
+So an estimator with T = exp((log n)^A) traces must read more than about log n/(7A log log n) letters of some trace, even if the lengths are given. After a second check this should replace consequence (a) on the sheet:
+
+```latex
+\item[(a)] An estimator that uses the lengths of all $T$ traces and reads at most $k$ letters of each trace (at places that may be chosen
+adaptively, and counted from either end) needs $T\ge(1-2\delta)\exp(n^{1/(7k)})$ traces. So with $T\le\exp((\log n)^A)$ traces, $A\ge1$, at least
+$\min\bigl\{\frac{\log n}{7A\log\log n},\frac{\log n}{50\log\log n}\bigr\}$ letters of some trace must be read, up to a factor $1+o(1)$.
+```
+
+and this sentence should be added at the end of the item "Cancellation":
+
+```latex
+For~(a), let the length $m$ of the trace be given. Then the last factor of the weight is the probability that exactly $m-s_k$ of the letters
+of $x$ after the place $a_k$ are kept. It is as smooth in $a_k$ as the laws $\nu_{m'}$ with $m'\ge m_0$, so the bound stays true. A function that
+is computed by reading at most $k$ letters one after another is a combination of products of at most $k$ letters, with coefficients whose moduli
+have the sum at most $4^k$. Finally one replaces the $T$ traces of $x$ by traces of $y$, one at a time.
+```
 
 ## 9. Numerics (evidence only)
 
-- `check_core.cpp`: two-scale words, k = 3, all configurations. 62 million configurations with positive weight, 3.6·10⁸ odd terms, 1.5·10⁸ shifts. No violation of Lemmas 4.6, 4.7, 4.9 (with E1), 4.10, 4.11. The identity (4.2) holds up to 10^{−16}. The class sums are at most 0.8 % of the bound in Lemma 4.11.
+- `check_core.cpp`: two-scale words, k = 3, all configurations, for the weights of Theorem 1 and for those of Proposition A. 1.0·10⁸ configurations with positive weight, 4.9·10⁸ odd terms, 2.4·10⁸ shifts. No violation of Lemmas 4.6, 4.7, 4.9 (with E1), 4.10, 4.11. The identity (4.2) holds up to 2·10^{−16}. The class sums are at most 1.2 % of the bound in Lemma 4.11; in (★) the largest ratio is 0.21.
 - `check_estimates.py`: Lemmas 4.2, 4.3, 4.5 for many p, m, S, i (largest ratios 0.63, 0.44, 0.36, 0.16, 0.5); the counting in Lemma 4.4 for s ≤ 3000; the parameters of Section 4.7 for log n up to 10^{12}.
-- `check_threshold.py`: @@THR@@
+- `check_threshold.py`: largest differences of statistics of 1, 2, 3 and 4 letters over a grid of places, p = 1/2. For one-scale words 2 letters already see a difference of order n^{−1/2}. For two-scale words with two vanishing moments and K = 8, 16, 32, 64 (n up to 2.2 million), the ratio to 4 letters falls from 8.3 to 2.6 for 2 letters and from 1.3 to 0.14 for 3 letters. This fits the threshold 2^b. With four vanishing moments the asymptotic range K ≫ L² is out of reach, and the rows allow no conclusion.
 - `check_prop3.py`: Proposition 3 by exhaustion for all sequences of length ≤ 12; decision trees of depth k have degree ≤ k.

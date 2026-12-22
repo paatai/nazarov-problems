@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: "Ahlfors–David regular reflectionless measures in codimension at least two"
 
-Audited: `main.tex`, md5 3b7e3393ba3e3d3abb1ca33a76d35c85 (draft 1 of 05:34 PT, 22 pages), the same at the start (05:41 PT) and at the end (06:30 PT), 22 December 2026. The report of audit 1 and its folder were not opened.
+Audited: `main.tex`, md5 3b7e3393ba3e3d3abb1ca33a76d35c85 (draft 1 of 05:34 PT, 22 pages), the same at the start (05:41 PT) and at the end (06:23 PT), 22 December 2026. The report of audit 1 and its folder were not opened.
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -80,4 +80,10 @@ Author line and PDF author "Curated by Paata Ivanisvili"; the disclosure sentenc
 
 ## 8. Files in `code_audit2/`
 
-`fixes.diff`, `optional_density.diff`; `good_pairs.py` with output `good_pairs.txt` (scratch check of (1.6), (1.3) and (3.1)).
+`fixes.diff`, `optional_density.diff`; `good_pairs.py` with output `good_pairs.txt` (scratch check of (1.6), (1.3) and (3.1)). Added in the merge: `optional_theorem1.md`, `optional_theorem1.diff`, `optional_theorem1_check.py` with output.
+
+## 9. Note added in the merge (22 December 2026)
+
+- *Correction of this report.* Audit 1, item 8, is right, and I had overlooked it. Lemma 3.2 of draft 1 said only that σ is carried by Σ∩∂B, but the proof of Theorem 2(iii) needs that σ is carried by Ā∩∂B. The proof of the lemma gives this. So the sentence "No proof needs a change" above is wrong for this one clause; the theorems are not affected. I have checked the new statement and proof.
+- *Correction.* The end time in the heading of this report was wrong (06:30 PT); the last comparison of the md5 was at 06:23 PT.
+- *Section 6.* The optional theorem is now in a file of its own, `code_audit2/optional_theorem1.md`, with all details and with a second part (one-sided pinching), so that it contains Theorem 1 completely. The patch `optional_theorem1.diff` fits the final `main.tex` and supersedes `optional_density.diff`. It is not in the paper; it waits for a second reader.

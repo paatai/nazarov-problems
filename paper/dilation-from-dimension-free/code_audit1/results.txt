@@ -18,3 +18,56 @@ seed 12: 2500 sets, 5769 tight measures: smallest quotient - 1 = -3.6e-17, numbe
    outer component, nontrivial core, no other core points: 601 cases, quotient - 1 between -3.6e-17 and 1.9e-13 (must be 0); 37s
 
 == run_equality.py
+(1) sets 40  smallest quotient - 1: 3.04e-12 ; equality |Q-1|<1e-9: 30
+   delta 0.10 u 0.20 M 20: Q-1 = +1.4e-11, end of core - u = -2.8e-11, components of the core: 1
+   delta 0.10 u 0.50 M 40: Q-1 = +1.6e-11, end of core - u = -8.1e-11, components of the core: 1
+   delta 0.25 u 0.20 M  8: Q-1 = +3.5e-11, end of core - u = -2.8e-11, components of the core: 1
+   delta 0.25 u 0.50 M 16: Q-1 = +4.0e-11, end of core - u = -8.1e-11, components of the core: 1
+   delta 0.50 u 0.20 M  4: Q-1 = +7.0e-11, end of core - u = -2.8e-11, components of the core: 1
+   delta 0.50 u 0.50 M  8: Q-1 = +8.1e-11, end of core - u = -8.1e-11, components of the core: 1
+   delta 0.75 u 0.20 M  4: Q-1 = +1.1e-10, end of core - u = -2.8e-11, components of the core: 1
+   delta 0.75 u 0.50 M  8: Q-1 = +1.2e-10, end of core - u = -8.1e-11, components of the core: 1
+   not equality, examples: [(0.1, 0.05, 20, 1.0), (0.1, 0.05, 40, 1.0), (0.25, 0.05, 8, 1.0), (0.25, 0.05, 16, 1.0), (0.5, 0.05, 4, 1.0), (0.5, 0.05, 8, 1.0)]
+(2) two-sided sets: 90  smallest quotient - 1: 4.98e-03 ; equality: 0 ; example core [(0.0, 0.629889504), (0.868646014, 1.0)]
+(4) delta 0.50 u 0.50, condition tested only for s in {-4,4}       : apparent core (0,0.506400], apparent quotient 0.993661
+(4) delta 0.50 u 0.50, condition tested only for s in {-1,1}       : apparent core (0,0.502235], apparent quotient 0.997773
+(4) delta 0.50 u 0.50, condition tested only for s in {-0.1,0.1}   : apparent core (0,0.500025], apparent quotient 0.999975
+(4) delta 0.50 u 0.50, condition tested only for s in {-0.1,0,0.1} : apparent core (0,0.500000], apparent quotient 1.000000
+(3) minimizing search: 52 runs, smallest quotients - 1: ['4.4e-16', '6.7e-16', '8.9e-16', '6.7e-13', '5.7e-11', '1.2e-10']
+   delta 0.25, 3 intervals, s_mu 32.918, B [(0.0, 0.0001), (0.0007, 0.0071), (0.9996, 1.0)]
+   delta 0.25, 3 intervals, s_mu 28.241, B [(0.9995, 0.9995), (0.9995, 1.0), (1.0, 1.0)]
+   delta 0.25, 2 intervals, s_mu 30.579, B [(0.9995, 1.0), (1.0, 1.0)]
+
+== check_section4.py
+(1) E Y - u^delta = 3.4e-15  (delta 0.3, u 0.2)
+(1) E Y - u^delta = -1.1e-16  (delta 0.5, u 0.5)
+(1) E Y - u^delta = 1.9e-12  (delta 0.8, u 0.1)
+(1) smallest relative second difference of x/F(x) for 3000 random log-concave f: -6.1e-16 (>= 0 up to rounding)
+(1) Proposition 3.3 for 400 random log-concave f: smallest quotient of the two sides 1.000000003 (delta 0.962, u 0.904)
+(2) delta 0.50 delta' 0.45 u 0.3 M  10: |A|-u^delta = +0.0468,  end of the sharp-core - u = +0.00000
+(2) delta 0.50 delta' 0.45 u 0.3 M  30: |A|-u^delta = +0.0383,  end of the sharp-core - u = +0.00000
+(2) delta 0.50 delta' 0.45 u 0.3 M 100: |A|-u^delta = +0.0363,  end of the sharp-core - u = +0.01266
+(2) delta 0.50 delta' 0.45 u 0.3 M 300: |A|-u^delta = +0.0926,  end of the sharp-core - u = +0.10933
+(2) delta 0.50 delta' 0.40 u 0.3 M  10: |A|-u^delta = +0.0838,  end of the sharp-core - u = +0.00000
+(2) delta 0.50 delta' 0.40 u 0.3 M  30: |A|-u^delta = +0.0748,  end of the sharp-core - u = +0.00000
+(2) delta 0.50 delta' 0.40 u 0.3 M 100: |A|-u^delta = +0.0723,  end of the sharp-core - u = +0.01267
+(2) delta 0.50 delta' 0.40 u 0.3 M 300: |A|-u^delta = +0.1199,  end of the sharp-core - u = +0.14522
+(2) delta 0.30 delta' 0.25 u 0.5 M  10: |A|-u^delta = +0.0397,  end of the sharp-core - u = +0.00000
+(2) delta 0.30 delta' 0.25 u 0.5 M  30: |A|-u^delta = +0.0327,  end of the sharp-core - u = +0.00000
+(2) delta 0.30 delta' 0.25 u 0.5 M 100: |A|-u^delta = +0.0301,  end of the sharp-core - u = +0.00906
+(2) delta 0.30 delta' 0.25 u 0.5 M 300: |A|-u^delta = +0.0429,  end of the sharp-core - u = +0.09320
+(2) delta 0.80 delta' 0.70 u 0.1 M  10: |A|-u^delta = +0.0462,  end of the sharp-core - u = +0.00000
+(2) delta 0.80 delta' 0.70 u 0.1 M  30: |A|-u^delta = +0.0427,  end of the sharp-core - u = +0.00000
+(2) delta 0.80 delta' 0.70 u 0.1 M 100: |A|-u^delta = +0.0478,  end of the sharp-core - u = +0.01622
+(2) delta 0.80 delta' 0.70 u 0.1 M 300: |A|-u^delta = +0.2150,  end of the sharp-core - u = +0.18867
+(2) delta 0.20 delta' 0.15 u 0.2 M  10: |A|-u^delta = +0.0747,  end of the sharp-core - u = +0.00000
+(2) delta 0.20 delta' 0.15 u 0.2 M  30: |A|-u^delta = +0.0660,  end of the sharp-core - u = +0.00000
+(2) delta 0.20 delta' 0.15 u 0.2 M 100: |A|-u^delta = +0.0627,  end of the sharp-core - u = +0.01449
+(2) delta 0.20 delta' 0.15 u 0.2 M 300: |A|-u^delta = +0.0818,  end of the sharp-core - u = +0.13984
+
+== check_cone.py
+largest (proportion outside A) - delta over random segments with an end point at height <= u: 0.0e+00 (must be <= 0)
+n =  1, delta = u = 1/2: |K\A|/|K| = 0.250000, delta (1-u^n) = 0.250000
+n =  2, delta = u = 1/2: |K\A|/|K| = 0.437500, delta (1-u^n) = 0.375000
+n =  3, delta = u = 1/2: |K\A|/|K| = 0.578125, delta (1-u^n) = 0.437500
+n = 10, delta = u = 1/2: |K\A|/|K| = 0.943686, delta (1-u^n) = 0.499512

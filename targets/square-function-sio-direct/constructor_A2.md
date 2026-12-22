@@ -292,3 +292,18 @@ Two scales of a homogeneous odd kernel are reduced to one scale by antisymmetry 
 \textbf{An obstruction.} For every $s\in(1,d)$ no form that the square function controls at every vertex has a symmetrization bounded below by $c\,L^{-2s}$,
 $L$ the longest side. So the Wolff energy cannot be reached by comparing symmetrized forms triangle by triangle, although for non-integer $s$ the square function does control it \cite{JNT18}.
 ```
+
+---
+
+# Errata after the audit (22 December 2026)
+
+From `audit_hostile_A2.md`, Section 4. The audited text has md5 266623ee0c39c1dd0711210fda02c67c; only this section was added. No proof changes. Sections 8.5–8.8 and Lemma D are superseded by `constructor_A3.md`.
+1. **(F1) 8.3.** The remainder $R_{\mu,t}$ is supported where $|x-y|$ and $|y-z|$ are in $(\frac t4,\frac{9t}4)$, not $|x-y|\in(\frac t2,2t)$. The class $\mathcal S(\frac t4,4t)$ at $y$ is right.
+2. **(F2) 4.1.** The window $(\frac1{16},16)$ does not contain $p/t_i$, $q/t_i$ for every support of $G$. Cut $a(u)$ into finitely many pieces, so that each derivative has integral $0$, and shift $i$ by a number that is bounded in terms of the support.
+3. **(F3) Exceptional values.** "Not exceptional" means $s\ne s_d$ and $s\ne d-s_d$ ($d\ge12$).
+4. **(F4) Theorem B** is about forms that are homogeneous of degree $-2s$ in the distances. 5.3(e) is only a sketch. A proof for forms that are not homogeneous, with a homogeneous bound for $|F|$, is in the audit, Section 5 (one check only).
+5. **(F5) Theorem A′, converse.** $\Phi_0$ and $\Phi_1$ vanish on $((E+s)^2-L_v^2)G_v$, $G_v\in\mathcal G_v$: at $v$ the form is $(\ell_1\ell_2)^{-s}\partial_u\partial_{u'}g_v$; integrate by parts in $u$ and $u'$.
+6. **(F6) Corollary H.** "All homogeneous odd kernels" means kernels $\Omega(u/|u|)|u|^{-s}$ with $\Omega\in C^M(S^{d-1})$.
+7. **(F7)** The symmetry of the forms in $y,z$ is not used in Sections 3, 4 and 7.
+8. **(F8) Lemma D.** It is enough that $\nu$ is finite, has growth, and vanishes near $x$.
+9. **(F9) Corollary H(ii).** The $T1$ theorem is applied to the real and imaginary parts of the kernels.

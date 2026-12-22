@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction of `square-function-sio-direct`, part 4 (duality s ↔ d−s for positive pairs)
 
-- Level 1. Statements: `blind_statements_A4.md`, md5 `70a56e4a031aa2e41f7602a94f088ff7`. This is the only file of the target folder that I opened. It does not refer to `targets/riesz-null-forms-integer/blind_statements_A.md`, so I did not open that file either. No hints file was used.
-- Time: Tuesday 22 December 2026, from 06:18 PT.
+- Level 1. Statements: `blind_statements_A4.md`, md5 `70a56e4a031aa2e41f7602a94f088ff7`. This is the only file of the target folder that I opened. It does not refer to `targets/riesz-null-forms-integer/blind_statements_A.md`, so I did not open that file either. No hints file was used. *Disclosure:* a status listing at the start of my work showed the names of some other files of the folder; I opened none of them. Earlier I had audited the target `riesz-square-function`; nothing from it is used here.
+- Time: Tuesday 22 December 2026. Start 06:18 PT; the proofs of Sections 1-6 were written down at 06:27 PT; literature search from 06:33 PT.
 
 ## Verdict
 
@@ -12,17 +12,20 @@ Curated by Paata Ivanisvili
 | Theorem 1 (existence of the kernel of order $s$, (A1), (A2), (A3)$_d$, formula for the multipliers) | **VALID**, complete proof in Sections 1-5 |
 | Corollary 2 | **VALID**, given the black boxes (N1) and (N2); (N3) is not needed (Section 6) |
 
+No correction of the statements is necessary. Section 7 contains a special case that can be checked by hand: an explicit positive kernel of order $3$ for every $d\ge5$, made of monomials.
+
 **The kernel.** Put $x=0$ and $F(y,z)=B(|y|^2,|z|^2,|y-z|^2)$, a function on $\mathbb R^{2d}$. The new kernel is the Fourier transform of $F$ in both variables:
 $$B^*(|\eta|^2,|\zeta|^2,|\eta-\zeta|^2)=\widehat F(\eta,-\zeta)=\iint F(y,z)\,e^{-2\pi i(y\cdot\eta-z\cdot\zeta)}\,dy\,dz .$$
-The constant factor in the formula for the multipliers is $\pi^{d-2s}$ with this normalization.
+This is a Fourier transform of a tempered distribution; Lemma 3 shows that it is a continuous function away from $\eta=0$, $\zeta=0$, $\eta=\zeta$. The constant factor in the formula for the multipliers is $\pi^{d-2s}$ with this normalization.
 
 ## 0. Conventions and textbook facts
 
 $\widehat f(\xi)=\int f(y)e^{-2\pi iy\cdot\xi}dy$, extended to tempered distributions. $1<\kappa<d-1$, $s=d-\kappa$; so $1<s<d-1$ and $d\ge3$. $B$ is the given kernel of order $\kappa$. $C$ denotes constants that may change from line to line.
 
-(T1) *Homogeneous distributions* (Stein, Singular Integrals, Chapter III, Theorem 5; Stein-Weiss, Chapter IV, Theorem 4.1). Let $Y$ be a spherical harmonic of degree $l\ge0$, $\alpha\in\mathbb C$, $0<\operatorname{Re}\alpha<d$. The Fourier transform of the locally integrable function $|y|^{-(d-\alpha)}Y(y/|y|)$ is the locally integrable function
+(T1) *Homogeneous distributions* (Stein, Singular Integrals and Differentiability Properties of Functions, Chapter III). Let $Y$ be a spherical harmonic of degree $l\ge0$, $\alpha\in\mathbb C$, $0<\operatorname{Re}\alpha<d$. The Fourier transform of the locally integrable function $|y|^{-(d-\alpha)}Y(y/|y|)$ is the locally integrable function
 $$ i^{-l}\,\pi^{d/2-\alpha}\,\frac{\Gamma(\frac{l+\alpha}2)}{\Gamma(\frac{l+d-\alpha}2)}\;|\xi|^{-\alpha}\,Y(\xi/|\xi|).$$
-(The sources state this for real $\alpha$. Paired with a Schwartz function both sides are analytic in $\alpha$ for $0<\operatorname{Re}\alpha<d$, so it holds for complex $\alpha$.)
+*Proof.* Let $Y(y)$ also denote the solid harmonic $|y|^lY(y/|y|)$. By Hecke's identity $(Y(y)e^{-\pi t|y|^2})^\wedge=i^{-l}t^{-l-d/2}Y(\xi)e^{-\pi|\xi|^2/t}$ for $t>0$. Multiply by $t^{(l+d-\alpha)/2-1}$ and integrate over $t>0$ (after pairing with a Schwartz function everything converges absolutely, because $0<\operatorname{Re}\alpha<d$). The left side becomes the transform of $\Gamma(\frac{l+d-\alpha}2)\pi^{-(l+d-\alpha)/2}|y|^{-(l+d-\alpha)}Y(y)$ and the right side $i^{-l}\Gamma(\frac{l+\alpha}2)\pi^{-(l+\alpha)/2}|\xi|^{-(l+\alpha)}Y(\xi)$. $\square$
+
 With $\alpha=s-i\tau$, so that $d-\alpha=\kappa+i\tau$:
 $$\bigl(|y|^{-\kappa-i\tau}Y_{lm}\bigr)^\wedge=\gamma_l(\tau)\,|\xi|^{-s+i\tau}Y_{lm},\qquad \gamma_l(\tau)=i^{-l}\pi^{d/2-s+i\tau}\,\frac{\Gamma(\frac{l+s-i\tau}2)}{\Gamma(\frac{l+\kappa+i\tau}2)} .\tag{0.1}$$
 Since $|\Gamma(\bar w)|=|\Gamma(w)|$,
@@ -30,7 +33,7 @@ $$|\gamma_l(\tau)|^2=\pi^{d-2s}\,\Bigl|\Gamma\bigl(\tfrac{l+s+i\tau}2\bigr)\Bigr
 which is even in $\tau$. The case $l=1$, $\tau=0$, applied to the components of $K_\kappa(u)=|u|^{-\kappa}\,u/|u|$, gives
 $$\widehat{K_\kappa}=-i\,c\,K_s,\qquad c=\pi^{d/2-s}\,\Gamma\bigl(\tfrac{1+s}2\bigr)/\Gamma\bigl(\tfrac{1+\kappa}2\bigr)>0 .\tag{0.3}$$
 
-(T2) *Funk-Hecke.* If $\int_{S^{d-1}}|k(\omega\cdot e)|d\omega<\infty$, then $\int_{S^{d-1}}k(\omega\cdot\omega')Y(\omega)d\omega=\lambda_lY(\omega')$ for every spherical harmonic $Y$ of degree $l$, where $\lambda_l$ depends only on $k$ and $l$, is real for real $k$, and $|\lambda_l|\le\int_{S^{d-1}}|k(\omega\cdot e)|d\omega$.
+(T2) *Funk-Hecke.* If $\int_{S^{d-1}}|k(\omega\cdot e)|d\omega<\infty$, then $\int_{S^{d-1}}k(\omega\cdot\omega')Y(\omega)d\omega=\lambda_lY(\omega')$ for every spherical harmonic $Y$ of degree $l$, where $\lambda_l$ depends only on $k$ and $l$, is real for real $k$, and $|\lambda_l|\le\int_{S^{d-1}}|k(\omega\cdot e)|d\omega$. (Averaging $Y$ over the rotations that fix $\omega'$ replaces $Y(\omega)$ by $Y(\omega')Z_l(\omega\cdot\omega')$ with the zonal harmonic normalized by $Z_l(1)=1$; so $\lambda_l=\int k(\omega\cdot e)Z_l(\omega\cdot e)d\omega$, and $|Z_l|\le1$.)
 
 (T3) *Stirling.* For fixed real $\sigma$: $|\Gamma(\sigma+iT)|=\sqrt{2\pi}\,|T|^{\sigma-1/2}e^{-\pi|T|/2}(1+o(1))$ as $|T|\to\infty$.
 
@@ -50,7 +53,7 @@ $$F(y,z)=\sum_jA_j|y|^{2a_j}|z|^{2b_j}|y-z|^{2c_j}.$$
 
 (i) For $|y|<|z|$ the function $|y-z|^{2c_j}$ is $C^\infty$ in $(y,z)$, also at $y=0$. Let $k_j\ge0$ be the smallest integer with $2a_j+k_j\ge1-\kappa$. By Taylor's formula with integral remainder in $y$ at $y=0$ (applied on the segment from $0$ to $y$, which stays in $|y|<|z|$),
 $$|y-z|^{2c_j}=\sum_{k<k_j}T_{jk}(y,z)+\sum_{|\gamma|=k_j}y^\gamma g_{j\gamma}(y,z),\tag{1.1}$$
-where $T_{jk}$ is a homogeneous polynomial of degree $k$ in $y$ with coefficients that are smooth functions of $z\ne0$, and $g_{j\gamma}$ is $C^\infty$ on $\{|y|<|z|\}$ and homogeneous of degree $2c_j-k_j$ in $(y,z)$.
+where $T_{jk}$ is a homogeneous polynomial of degree $k$ in $y$ with coefficients that are smooth functions of $z\ne0$ (the first sum is empty if $k_j=0$), and $g_{j\gamma}$ is $C^\infty$ on $\{|y|<|z|\}$ and homogeneous of degree $2c_j-k_j$ in $(y,z)$.
 
 *The Taylor polynomials cancel.* Put $H_\delta(y,z)=\sum A_j|y|^{2a_j}|z|^{2b_j}T_{jk}(y,z)$, where the sum is over all pairs $(j,k)$ with $k<k_j$ and $2a_j+k=\delta$. There are finitely many $\delta$, all of them are $<1-\kappa$, and $H_\delta$ is homogeneous of degree $\delta$ in $y$. Fix $z$ with $|z|=1$ and a unit vector $\omega$. For $0<t\le\frac12$ and $y=t\omega$ we have $m(y,z)=t$ and $M(y,z)\ge1$, so (A2) gives $|F(t\omega,z)|\le Ct^{1-\kappa}$. The remainder terms of (1.1) contribute $O(t^{2a_j+k_j})=O(t^{1-\kappa})$. Hence $\sum_\delta t^\delta H_\delta(\omega,z)=O(t^{1-\kappa})$ as $t\to0$. This is a finite sum of different powers with exponents $<1-\kappa$, so all $H_\delta(\omega,z)$ vanish. By homogeneity in $y$ and in $(y,z)$, $H_\delta\equiv0$.
 
@@ -84,7 +87,7 @@ So $\sum|\widehat{f_{jk}}|\le CW$. On $\{|\zeta|\ge\epsilon\}$ the terms are at 
 **Lemma 3.** $F$ is locally integrable and tempered. $\widehat F$ is a locally integrable function which is continuous where $\eta\ne0$, $\zeta\ne0$, $\eta+\zeta\ne0$. There
 $$|\widehat F(\eta,\zeta)|\le C\,M^{-s-1}m^{1-s},\qquad M,m=\text{the largest and the smallest of }|\eta|,|\zeta|,|\eta+\zeta| .\tag{2.1}$$
 
-*Proof.* Let $\theta\in C_c^\infty([0,\frac14))$ with $\theta=1$ on $[0,\frac18]$. Put $\chi_1(y,z)=\theta(|y|/|z|)$ ($=0$ for $z=0$, $y\neq0$), $\chi_2(y,z)=\chi_1(z,y)$, $\chi_3(y,z)=\theta(|y-z|/|z|)$ ($=0$ for $z=0$, $y\neq0$). These functions are $C^\infty$ on $\mathbb R^{2d}\setminus\{0\}$ and homogeneous of degree $0$. Their supports are disjoint, because $|y-z|\le|z|/4$ implies $\frac34|z|\le|y|\le\frac54|z|$. Let $\chi_0=1-\chi_1-\chi_2-\chi_3$. It vanishes near the diagonals. Let $F_i=\chi_iF$.
+*Proof.* Let $\theta\in C^\infty([0,\infty))$ with $0\le\theta\le1$, $\theta=1$ on $[0,\frac18]$ and $\theta=0$ on $[\frac14,\infty)$. Put $\chi_1(y,z)=\theta(|y|/|z|)$ ($=0$ for $z=0$, $y\neq0$), $\chi_2(y,z)=\chi_1(z,y)$, $\chi_3(y,z)=\theta(|y-z|/|z|)$ ($=0$ for $z=0$, $y\neq0$). These functions are $C^\infty$ on $\mathbb R^{2d}\setminus\{0\}$ and homogeneous of degree $0$. Their supports are disjoint, because $|y-z|\le|z|/4$ implies $\frac34|z|\le|y|\le\frac54|z|$. Let $\chi_0=1-\chi_1-\chi_2-\chi_3$. It vanishes near the diagonals. Let $F_i=\chi_iF$.
 
 *$F_0$* is $C^\infty$ on $\mathbb R^{2d}\setminus\{0\}$ and homogeneous of degree $-2\kappa$, where $0<2\kappa<2d$. With $\phi(v)=\psi(|v|)F_0(v)\in C_c^\infty(\mathbb R^{2d}\setminus\{0\})$ we have $F_0=\sum_k2^{-2\kappa k}\phi(2^{-k}\cdot)$ and $\widehat{F_0}(\xi)=\sum_k2^{2sk}\widehat\phi(2^k\xi)$. As before the series converges locally uniformly on $\xi\ne0$ and in $\mathcal S'$, and $|\widehat{F_0}(\xi)|\le C|\xi|^{-2s}$, which is locally integrable on $\mathbb R^{2d}$. Moreover $|(\eta,\zeta)|\ge M/2$ and $M^{-2s}=M^{-s-1}M^{1-s}\le M^{-s-1}m^{1-s}$, because $s>1$.
 
@@ -106,7 +109,7 @@ For $\eta,\zeta\in\mathbb R^d$ with $\eta\ne0$, $\zeta\ne0$, $\eta\ne\zeta$ let 
 - *$B^*$ is homogeneous of degree $-s$*, because $F$ is homogeneous of degree $-2\kappa$ on $\mathbb R^{2d}$, so $\widehat F$ is homogeneous of degree $-2d+2\kappa=-2s$.
 - *(A2) for the order $s$* is (2.1) with $-\zeta$ in place of $\zeta$.
 
-So $B^*$ is a kernel of order $s$ with (A2). It is in general not a combination of monomials; nothing of this kind is used.
+So $B^*$ is a kernel of order $s$ with (A2). Nothing is claimed or used about $B^*$ being a combination of monomials.
 
 ## 4. (A1) for $B^*$
 
@@ -172,10 +175,64 @@ $$d'=d+14,\qquad s'=d'-13=d+1,\qquad j=s'-s=1+(d-s).$$
 
 (N3) is not needed: the argument covers $0<d-s\le3$ too. The same proof shows: if there is a kernel of order $\kappa$ as in (N1) for all large $d$, then $(s,d)$ is positive for all real $s>1$ and integers $d$ with $0<d-s\le\kappa$.
 
-## 7. Checks
+## 7. A special case that can be checked by hand: $\kappa=3$, every $d\ge5$
 
-Numerical checks: see `code_blind_A4/` (in progress).
+This section is not needed for the claims. It shows that the hypothesis of Theorem 1 can be satisfied, and it tests the theorem against (N3).
 
-## 8. Literature
+Let $S=2PQ+2PR+2QR-P^2-Q^2-R^2=4PQ-(P+Q-R)^2$ ($16$ times the square of the area, so $S\ge0$ on $\mathcal T$) and
+$$B_3(P,Q,R)=\frac{(P+Q)\,S}{4P^2Q^2R^2}-\frac1{PQR}.$$
 
-To be done after the first version.
+**Claim.** For every integer $d\ge5$ the pair $(3,d)$ is positive with the kernel $B_3$. With $s=d-3$ its multipliers are
+$$b_l(\tau)=\frac{(s^2-1)\,\pi^{d/2-1}\,\Gamma(\frac d2-2)}{64}\;\Bigl|\frac{\Gamma(\frac{l-1+i\tau}2)}{\Gamma(\frac{l+d+1+i\tau}2)}\Bigr|^2\;\tau^2\bigl(\tau^2+l^2+(d-2)l+1\bigr).\tag{7.2}$$
+
+*Proof.* (A1): $\frac{2(P+Q+R)S}{4P^2Q^2R^2}-\frac3{PQR}=\frac{(P+Q+R)S-6PQR}{2P^2Q^2R^2}$, and the numerator is $(P+Q-R)R^2+(P+R-Q)Q^2+(Q+R-P)P^2$. So the cyclic sum is $p_3$.
+
+(A2): $S\le4PQ$, and by symmetry $S\le4\min(PQ,PR,QR)=4PQR/\max(P,Q,R)$. Since $P+Q\le2\max(P,Q,R)$, the first term of $B_3$ lies in $[0,\frac2{PQR}]$, so $|B_3|\le\frac1{PQR}$. The middle side of a triangle is at least $M/2$, so $\frac1{PQR}\le4M^{-4}\mathfrak m^{-2}$.
+
+*Multipliers.* Expanding,
+$$4B_3=\Bigl(\frac1P+\frac1Q-\frac P{Q^2}-\frac Q{P^2}\Bigr)\frac1{R^2}+2\Bigl(\frac1{P^2}+\frac1{Q^2}\Bigr)\frac1R-\Bigl(\frac1{PQ^2}+\frac1{P^2Q}\Bigr).\tag{7.1}$$
+By the proof of Lemma 4, for a kernel $A$ of order $\sigma$ with (A2) and a spherical harmonic $Y$ of degree $l$,
+$$2\pi a_l(\tau)\,Y(e)=\int_{\mathbb R^d}A(|v|^2,1,|v-e|^2)\,|v|^{\sigma-d-w}\,Y(v/|v|)\,dv,\qquad w=i\tau,$$
+and the integral converges absolutely and is analytic for $|\operatorname{Re}w|<1$. For a single monomial $P^aQ^bR^c$, $a+b+c=-\sigma$, $-\frac d2<c<0$, the integral converges for $2a+2c+\sigma<\operatorname{Re}w<2a+\sigma$ and equals $L_{a,b,c}(w)Y(e)$ with
+$$L_{a,b,c}(w)=\pi^{d/2}\,\frac{\Gamma(c+\frac d2)}{\Gamma(-c)}\cdot\frac{\Gamma(\frac{l+\sigma+2a-w}2)\,\Gamma(\frac{l+\sigma+2b+w}2)}{\Gamma(\frac{l+d-\sigma-2a+w}2)\,\Gamma(\frac{l+d-\sigma-2b-w}2)}\tag{7.3}$$
+(write $|v-e|^{2c}$ and $|v|^{2a+\sigma-d-w}Y(v/|v|)$ as superpositions of Gaussians $e^{-\pi t'|v-e|^2}$ and $Y(v)e^{-\pi t|v|^2}$; the integral over $v$ is explicit, and the integrals over $t,t'$ are a Beta and a Gamma integral).
+
+*Summation.* Split the integral of each monomial into the parts over $|v|<1$ and $|v|>1$. The first converges for $\operatorname{Re}w<2a+\sigma$ and has a meromorphic continuation to $\mathbb C$ (expand $|v-e|^{2c}$ in homogeneous polynomials at $v=0$); the second converges for $\operatorname{Re}w>2a+2c+\sigma$ and has one too (use $v\mapsto v/|v|^2$). The sum of the two continuations is $L_{a,b,c}$ for $c<0$, and it is $0$ for $c=0$ (for $l=0$ it is $|S^{d-1}|(\frac1\mu-\frac1\mu)$ with $\mu=2a+\sigma-w$; for $l\ge1$ both parts vanish). For a finite sum of monomials with (A2) the continuations of the inner parts add up to the inner part of the sum for $\operatorname{Re}w<1$, by uniqueness of the continuation, and those of the outer parts to the outer part for $\operatorname{Re}w>-1$. So for $|\operatorname{Re}w|<1$ the integral for the sum is the sum of the functions $L_{a,b,c}$ over the monomials with $c<0$.
+
+Apply this to (7.1) with $\sigma=3$, $s=d-3$, $w=i\tau$, $A=\frac{l+i\tau}2$. Since $\Gamma(\frac d2-1)=\frac{s-1}2\Gamma(\frac d2-2)$ and interchanging $a,b$ gives the complex conjugate,
+$$b_l(\tau)=\frac{\pi^{d/2-1}\Gamma(\frac d2-2)}4\Bigl|\frac{\Gamma(A-\frac12)}{\Gamma(A+\frac s2+2)}\Bigr|^2\operatorname{Re}E,$$
+$$E=(A-\tfrac12)(\bar A-\tfrac12)(\bar A+\tfrac12)(\bar A+\tfrac s2+1)(A+\tfrac s2)(A+\tfrac s2+1)-(A+\tfrac32)(A+\tfrac12)(A-\tfrac12)(\bar A+\tfrac s2-1)(\bar A+\tfrac s2)(\bar A+\tfrac s2+1)$$
+$$\qquad+(s-1)(\bar A+\tfrac12)(\bar A-\tfrac12)(A+\tfrac s2)(A+\tfrac s2+1).$$
+Expanding, $\operatorname{Re}E=\frac{s^2-1}{16}\,\tau^2(\tau^2+l^2+(s+1)l+1)$ (`example_order3.py`, exact). This is (7.2).
+
+(A3)$_d$: $s=d-3\ge2$, so the constant in (7.2) is positive. For $l\ne1$ the factor $|\Gamma(\frac{l-1+i\tau}2)|^2$ is finite and positive for all real $\tau$. For $l=1$, $\tau^2|\Gamma(\frac{i\tau}2)|^2=\frac{2\pi\tau}{\sinh(\pi\tau/2)}$, which is positive also at $\tau=0$. By (T3) the squared quotient is comparable to $|\tau|^{-d-2}$ for large $|\tau|$. So $b_l(\tau)\ge c_l\tau^2(1+|\tau|)^{-N}$ and $b_1(\tau)\ge c_1(1+|\tau|)^{-N}$. $\square$
+
+*Consequence and test.* By Theorem 1 with $\kappa=3$, $(d-3,d)$ is positive for every integer $d\ge5$. As in Section 6, with $d'=d+4$, $s'=d+1$ and $j=1+(d-s)$, (N2) then gives that $(s,d)$ is positive for all real $s>1$ and integers $d$ with $0<d-s\le3$. This is (N3), so Theorem 1 is consistent with this black box, and (N3) follows from Theorem 1 and (N2).
+
+## 8. Numerical checks (`code_blind_A4/`)
+
+$B^*$ was computed in two independent ways: from the multipliers (5.3), as a sum over $l$ and an integral over $\tau$; and, if all exponents lie in $(-\frac d2,0)$, from the convolution formula: the double Fourier transform of $P^aQ^bR^c$ is a constant times $\int|k|^{-2c-d}|k-\eta|^{-2a-d}|k-\zeta|^{-2b-d}dk$.
+
+- *Null forms* (cyclic sum $0$) at the triangle $(P,Q,R)=(0.3,1,2.1)$, for $(\kappa,d)=(5,7)$, $(3.6,6)$, $(4.2,6)$: both ways agree to about 12 digits. The cyclic sum of $B^*$, computed from the multipliers, is $0$ up to $2\cdot10^{-14}$. This tests (A1) and (5.3) together.
+- *The kernel $B_3$*, $d=5,6,8$: (7.2) agrees with the sum of the functions (7.3) to $10^{-12}$; the cyclic sum of $B_3^*$ agrees with $c^2p_{d-3}$, with $c$ from (0.3), to 9 digits.
+- *(A2)* for $B_3^*$, $d=5$, $s=2$: $B_3^*M^{s+1}\mathfrak m^{s-1}$ stays between $-2.8$ and $3.8$ when the shortest side goes from $10^{-1}$ to $10^{-4}$, for five directions and both kinds of diagonals.
+
+## 9. Special cases and remarks
+
+1. *Self-dual case $s=\kappa=d/2$.* The factor in (5.3) is $1$, so $B^*$ and $B$ have the same quadratic form by (5.2), and $B^*=B$. This agrees with the star-triangle relation, which maps $P^aQ^bR^c$ to $P^bQ^aR^c$ in this case.
+2. *Involution.* $\widehat{F^*}(y,-z)=F(-y,-z)=F(y,z)$, so $(B^*)^*=B$; the factors in (5.3) for $\kappa\to s$ and $s\to\kappa$ are inverse to each other.
+3. *Where the hypotheses enter.* $\kappa<d-1$ gives $s>1$; this is used for the first estimate in Lemma 2 and for $M^{-2s}\le M^{-s-1}m^{1-s}$. The condition $\kappa>1$ is part of the definition of a positive pair. The two halves of (A2) are exchanged: the decay $M^{-\kappa-1}$ of $B$ becomes the singularity $\mathfrak m^{1-s}$ of $B^*$, and the singularity $\mathfrak m^{1-\kappa}$ becomes the decay $M^{-s-1}$.
+4. *Monomials.* They are used only in Lemma 1. Theorem 1 and its proof hold for every kernel $B$ of order $\kappa$ with (A1), (A2), (A3)$_d$ for which $F$ is smooth on $\Omega$ and has the bounds of Lemma 1. For a kernel that is only continuous, I do not claim that $B^*$ has pointwise values.
+5. *Dependence on $d$.* $B^*$ depends on $d$, and (A3) is proved for this $d$ only. Corollary 2 uses only the positivity of the pair $(s',d')$, so this does no harm.
+
+## 10. Literature (searched after the proofs were written)
+
+- *Known ingredients.* The Fourier transform of $|y|^{-\kappa-i\tau}Y_{lm}$, and the fact that the Fourier transform of a translation invariant three-point kernel is again a three-point kernel (star integrals, star-triangle relation; standard in the theory of Feynman integrals). Positivity of quadratic forms with Riesz transforms by the Mellin transform and spherical harmonics occurs in Cordoba-Cordoba-Fontelos (J. Math. Pures Appl. 2006) and Balodis-Cordoba (Adv. Math. 2007).
+- *Background.* For $s>1$ the symmetrization $p_s$ changes sign, and there is no nonnegative pointwise analogue of the Menger curvature (Farag, Publ. Mat. 43 (1999)); for $0<s<1$ it is positive (Prat, Int. Math. Res. Not. 2004).
+- *Verdict.* I found no earlier statement of the duality $s\leftrightarrow d-s$ for kernels with (A1), (A2), (A3)$_d$, and none of Corollary 2. This was a short search on the web (three queries), not a complete one. No result showed text from a copy of this repository.
+
+## 11. Files
+
+- `code_blind_A4/dual_lib.py`: multipliers, $B^*$ from the multipliers, star integrals.
+- `code_blind_A4/check_dual.py`, `check_dual.txt`: Section 8.
+- `code_blind_A4/example_order3.py`, `example_order3.txt`: (A1), (7.1) and $\operatorname{Re}E$ of Section 7, exact.

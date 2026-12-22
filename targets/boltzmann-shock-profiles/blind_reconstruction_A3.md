@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A3 (level 1): shock profiles for cut-off hard potentials and Maxwell molecules (N183)
 
-Input: `blind_statements_A3.md` (md5 af3d55f7cade1cd5eb06f9bafbdfeb57), opened 05:38 PT, 22 December 2026, and the common rules. No other file of the folder was opened, in particular not `blind_statements_A.md` and `blind_statements_A2.md`, to which the statements refer; so nothing from the hard-sphere case and nothing from the general theory of finite systems is used below. First complete version: 06:20 PT.
+Input: `blind_statements_A3.md` (md5 af3d55f7cade1cd5eb06f9bafbdfeb57), opened 05:38 PT, 22 December 2026, and the common rules. No other file of the folder was opened before the proofs were complete, in particular not `blind_statements_A.md` and `blind_statements_A2.md`, to which the statements refer; so nothing from the hard-sphere case and nothing from the general theory of finite systems is used in Sections 1–11. `blind_statements_A2.md` was opened at 06:26 PT with permission; the comparison is Section 12. `blind_statements_A.md` was not opened. First complete version: 06:20 PT; final version with Sections 12, 13: 06:35 PT.
 
 ## 0. Verdicts
 
@@ -13,7 +13,8 @@ Input: `blind_statements_A3.md` (md5 af3d55f7cade1cd5eb06f9bafbdfeb57), opened 0
 | Lemma 5.1 | **VALID** | $C_4$ independent of $q$, as stated | Section 4 |
 | Proposition 5.2 | **VALID** | | Section 5 |
 | Lemma 6.0 | **VALID** | $b$ even is not needed | Section 6 |
-| Compactness | **VALID in the form of Theorem 12**; not compared with the wording of the hard-sphere theorem | that wording is in a file that I have not opened | Section 10 |
+| Compactness | **VALID** | in the form of Theorem 12; the compactness statement S2 of `blind_statements_A2.md` also holds for these kernels | Sections 10, 12.1 |
+| Theorem 5 of `blind_statements_A2.md` (hard spheres), S1, S2 | **VALID** | independent proof: the case $\gamma=1$, $b\equiv1$, with Lemma 13 for the total energy | Section 12.2 |
 
 No correction is needed. It is understood that $M_+\ne M_-$ (the trivial pair $M_+=M_-$ also satisfies the jump conditions).
 
@@ -246,3 +247,21 @@ In particular $\rho\to\rho_\pm$ in measure; so $x(\pm\infty)=\pm\infty$, for lar
 *(a)* and the bounds in *(b)*: $f(s)\in\mathcal A_\infty$ for a.e. $s$. An interval $\lambda\le|v|<4\lambda$ meets two shells $Z_l$; replace $C_0$ by $2C_0$. $\frac1\rho\int|v|^2f\le C_0(P/j)^2$ for a.e. $s$, since $\rho_n(s)\to\rho(s)$ in measure and by weak convergence. For $p>2$, $\int|v|^pf\le\sum_l4^{(l+1)(p-2)}P\min\big(C_0,C_q(\frac P{j4^l})^q\big)<\infty$ with $q>p-2$, uniformly in $x$. The total entropy production is $\le C_H$. *(c)* is the choice of $F$ (a function $\psi\in C_c(\{\xi\ne0\})$ is $\xi\varphi$) and (11.1).
 
 *Positivity.* If $\xi>0$ and $f(s_0,v)=0$, then $f(s,v)=0$ for all $s<s_0$ by the mild equation (the gain is $\ge0$, $\int\alpha<\infty$). If this happened on a set $N\subset\{\xi>0\}$ of positive measure, then $\int_Nf(s)dv=0$ for $s<s_0$, which contradicts $\int_Nf(s')dv\to\int_NM_->0$ along a sequence $s'\to-\infty$ by (11.1). For $\xi<0$ use $s\to+\infty$ and $M_+$. So $f(s,\cdot)>0$ a.e. for every $s$. ∎
+
+## 12. Comparison with the hard-sphere statements (added after the reconstruction; `blind_statements_A2.md`, md5 c364fdaca58e62d7a8b304ddf9fa529f, was opened at 06:26 PT with permission)
+
+**12.1. The compactness statement.** That file has no result with the name "compactness theorem"; its compactness statement is S2: *if probability densities $g_k$ converge narrowly to $\mu$ and $\iiint|w|(g_k'g_{k*}'-g_kg_{k*})\log\frac{g_k'g'_{k*}}{g_kg_{k*}}$ is bounded, then $\mu$ is a Dirac mass or absolutely continuous.* S2 holds for all kernels $|w|^\gamma b$ of the statement A3, also without axial symmetry, and Lemma 10 is its proof: if $\mu$ is not a Dirac mass, then $\sup_v\mu(\bar B(v,\delta))<1$ for a small $\delta$, so by the narrow convergence step (i) of Lemma 10 holds for large $k$ with $\rho=1$; steps (ii), (iii) do not use the symmetry or the fluxes, and give $\int_{g_k>\Lambda_0}g_k\log g_k\le C$. So $(g_k)$ is equi-integrable. Theorem 12 contains more than S2: the passage to the limit in the equation, the lower semicontinuity of the entropy production, the limits at $\pm\infty$ and the bound $D\ge c\log\rho$ of Lemma 8, which excludes the Dirac mass at $v=0$ outside a set of small $s$-measure. It uses only (9.1), i.e. the bounds of Proposition 5.2.
+
+**12.2. Hard spheres.** Yes: $\gamma=1$, $b\equiv1$ is admissible in Sections 1–11, nothing there uses the hard-sphere case as an input, and so Theorem 7 gives an independent proof of Theorem 5 of that file, with one exception: in (b) Theorem 5 states $\int|v|^2f\,dv\le C_0P$ for the *whole* energy, while Theorem 7(b) gives this bound for each dyadic shell only. For $\gamma=1$ the following replaces Section 3 and closes the gap. (The other parts of Theorem 5: (a) and (c) are the same; $j^2/P\le\rho<\infty$ a.e. is (1.1) and Section 11; $\rho\in L^1_{loc}(dx)$, because $\int_{x_1}^{x_2}\rho\,dx=s(x_2)-s(x_1)$; $Q^+(f,f)(\cdot,v)$ and $\nu(f)f(\cdot,v)$ are in $L^1_{loc}(\mathbb R)$ for a.e. $v$ by Section 11; $C_0(1,1)$ is an absolute constant.)
+
+**Lemma 13.** *Let $\gamma=1$. For large $n$ every regular orbit satisfies $\sup_s\int|v|^2f\,dv\le C_0P$ with $C_0=C_0(b)$; hence also the limit $f$ of Section 11.*
+*Proof.* Let $\mathcal M=\sup_s\int|v|^2f<\infty$, $\theta\le\frac18$, $\theta\le1/(6C_1)$, $S=\{v\in V_n:|\xi|\le\theta|v|\}$. Outside $S$ the energy is $\le\theta^{-2}P$. On $S$, $|v|\ge\frac1{\theta n}$ and $\alpha\ge c_1|v|$ by (3.1). By (1.2), (1.3) the energy in $S$ is at most
+$$\sum_\pm\int_0^\infty\Big[2\iint_{|v_*|\le|v|}f\hat f_*|w|\int b\,\mathbf 1_S(v')\frac{|v'|^2}{|\xi'|}e^{-c_1|v'|t/|\xi'|}d\bar\sigma\Big]_{s\pm t}dt+P .$$
+Split according to $\frac12R_k<|v'|\le R_k:=2^{-k}\sqrt2|v|$, $k\ge0$, and use (1.4), (1.5) with $h=\theta R_k$, $\lambda=\frac12c_1R_k$: the inner integral is at most $\sum_kR_k^2b_\infty r^{-1/2}(c_1R_kt)^{-1/2}e^{-c_1t/(2\theta)}\le C|v|^{3/2}r^{-1/2}t^{-1/2}e^{-ct/\theta}$. As $|w|r^{-1/2}=2r^{1/2}\le2|v|^{1/2}$, the energy in $S$ is $\le C\theta^{1/2}\mathcal M+P$. Choose $\theta$ small. ∎
+
+The same proof with $n=\infty$ (no cut-off, no $\kappa_n$; $\alpha\ge c|v|$ for $|v_\perp|\ge\frac12|v|$ because half of the angles are good) proves the intermediate statement S1 of that file. For $\gamma<1$ the lengths $|\xi|/\alpha\sim|v|^{1-\gamma}$ depend on the shell, and the sum over the shells cannot be taken in this way; this is why Theorem 7(b) is a statement about shells.
+
+## 13. Order of the constants; tests
+
+*Constants.* $C_1,\tau$ (Lemma 1), $c_1$ in (3.1), $\theta$ and $C_0$ (Section 3), $C_5,q_0,C_{q_0},C_4$, then $c_q,C_q$ (Section 4) and the final $C_0$ (Section 5) depend only on $\gamma,b$ (and $q$). $n_0$ depends on $j,P,E$ (and on $q$, $p$, $K$ where indicated). In Sections 7–11 the constants depend on $j,P,E,\gamma,b$, but not on $n$, except $c_n,C_n,c_n',c_n''$ in Sections 7, 8, which are used for fixed $n$ only.
+*Tests by computer* (`code_blind_A3/`, results in `output.txt`; evidence only), for three functions $b$ (constant, concentrated near $\cos=\pm1$, supported in a band): the bounds of Lemma 1(i), of $P_b(|v'|\le R)$ and of the mean in 4.3(a); the eigenvalues $\lambda_k$ of Lemma 6.0; the ratio in Claim 1 of Lemma 2 near the cut-off (at most $1.2$, uniformly as $x\to0$, for $\gamma=0,1$); the numbers of truncated Maxwellians in Lemma 5 for $n=8,14$ (two for $z=1.2,\,1.45$, none for $z=1.6$, all signs of $\beta$ scanned); the change of variables in Lemma 9.

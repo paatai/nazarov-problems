@@ -182,3 +182,14 @@ For random centred frequencies in the unit disc and random centred points z_j in
 4. Step 1(b): the sum over N = n+q points, not over n.
 5. Step 2: N ≥ 2n is used for m > N/2; N > 64e⁴r for the decay.
 6. The normalization (3.1): the N selected zeros are centred at their own mean, so the disc of radius r becomes one of radius 2r.
+
+---
+
+# Errata after the audit
+
+Audited version: md5 1371f2cb0c2ed142c3adeb8998c2c3e2. No step of a proof and no constant changes. Sources: `audit_hostile_A.md`, Section 7 (R1–R3), and `blind_reconstruction_A.md`, Section 4.
+
+- **E1 (Corollary 3).** Theorem 1 is stated for r > 0. If |z−z_j| = 0, then j ≤ n−1, because the order of a zero is at most n−1, and the inequality is trivial.
+- **E2 (Section 4).** The frequencies ω^k, ω = e^{2πi/n}, k = 0, …, n−1, show that C ≥ 1: for nonzero coefficients the disc |z| ≤ r contains (n/π)·sin(π/n)·r + O(1) zeros as r → ∞ with n fixed, and (n/π)·sin(π/n) → 1 as n → ∞. So δ ≤ 1 is necessary in Problem 1.
+- **E3 (Section 7, last paragraph).** The thesis of M. Voorhoeve (Leiden 1977) was not seen, and the survey of van der Poorten, submitted in October 1976, does not mention it. The words "its results are described in the survey of van der Poorten" are withdrawn. Khovanskii and Yakovenko (1996) report from his work only the bound 2(n−1) + (4/π)Δr for discs of arbitrary radius.
+- **E4 (Corollary 2).** ℕ means {1, 2, …}. For l = 0 the statement is false if a disc of radius 0 is a point: (e^{iz/(n−1)} − 1)^{n−1}, n ≥ 2, is a sum of n exponentials with frequencies in [0,1] and has n−1 = l+n−1 zeros at 0.

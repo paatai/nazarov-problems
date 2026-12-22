@@ -1,0 +1,51 @@
+Curated by Paata Ivanisvili
+
+1. E = interval of length a, I = interval of length 1 (b = 1); delta vs. upper bound shape (ab)^(1/2) e^(-pi ab) and Fuchs: 4 sqrt(pi) c^(1/2) e^(-2c), c = pi ab/2
+   a=1  delta=0.216631  delta/((1+a)^(1/2)e^(-pi a))=3.5447  delta/(4 sqrt(pi) c^(1/2) e^(-2c))=0.5642
+   a=2  delta=0.0189537  delta/((1+a)^(1/2)e^(-pi a))=5.8599  delta/(4 sqrt(pi) c^(1/2) e^(-2c))=0.8077
+   a=3  delta=0.00110773  delta/((1+a)^(1/2)e^(-pi a))=6.8633  delta/(4 sqrt(pi) c^(1/2) e^(-2c))=0.8919
+   a=4  delta=5.72466e-5  delta/((1+a)^(1/2)e^(-pi a))=7.3413  delta/(4 sqrt(pi) c^(1/2) e^(-2c))=0.9237
+   a=5  delta=2.81608e-6  delta/((1+a)^(1/2)e^(-pi a))=7.6287  delta/(4 sqrt(pi) c^(1/2) e^(-2c))=0.9405
+   a=6  delta=1.34812e-7  delta/((1+a)^(1/2)e^(-pi a))=7.8241  delta/(4 sqrt(pi) c^(1/2) e^(-2c))=0.9511
+2. E = union of intervals of total length a (b = 1): delta(E) / delta(interval of length a)  (>= 1 means the interval concentrates best)
+   a=2 pieces=3 gaps=[0.018, 0.045]  delta=0.039234  ratio to interval=2.0700  delta/exp(-pi a)=21.01
+   a=2 pieces=2 gaps=[0.012]  delta=0.024787  ratio to interval=1.3078  delta/exp(-pi a)=13.27
+   a=2 pieces=3 gaps=[0.029, 0.149]  delta=0.13596  ratio to interval=7.1732  delta/exp(-pi a)=72.80
+   a=2 pieces=2 gaps=[0.419]  delta=0.047891  ratio to interval=2.5267  delta/exp(-pi a)=25.64
+   a=2 pieces=2 gaps=[0.031]  delta=0.044807  ratio to interval=2.3640  delta/exp(-pi a)=23.99
+   a=2 pieces=2 gaps=[0.028]  delta=0.041428  ratio to interval=2.1858  delta/exp(-pi a)=22.18
+   a=2 smallest ratio 1.3078
+   a=3 pieces=2 gaps=[0.466]  delta=0.026684  ratio to interval=24.0886  delta/exp(-pi a)=330.66
+   a=3 pieces=3 gaps=[0.025, 0.525]  delta=0.029216  ratio to interval=26.3743  delta/exp(-pi a)=362.03
+   a=3 pieces=3 gaps=[0.026, 0.227]  delta=0.034349  ratio to interval=31.0080  delta/exp(-pi a)=425.64
+   a=3 pieces=2 gaps=[0.038]  delta=0.012484  ratio to interval=11.2696  delta/exp(-pi a)=154.69
+   a=3 pieces=3 gaps=[0.206, 0.047]  delta=0.048636  ratio to interval=43.9058  delta/exp(-pi a)=602.68
+   a=3 pieces=3 gaps=[0.647, 0.854]  delta=0.092201  ratio to interval=83.2341  delta/exp(-pi a)=1142.53
+   a=3 smallest ratio 11.2696
+   a=4 pieces=3 gaps=[0.168, 0.025]  delta=0.016621  ratio to interval=290.3396  delta/exp(-pi a)=4766.08
+   a=4 pieces=2 gaps=[0.119]  delta=0.00049761  ratio to interval=8.6923  delta/exp(-pi a)=142.69
+   a=4 pieces=3 gaps=[0.246, 0.706]  delta=0.022676  ratio to interval=396.1034  delta/exp(-pi a)=6502.26
+   a=4 pieces=3 gaps=[0.009, 0.198]  delta=0.0058902  ratio to interval=102.8924  delta/exp(-pi a)=1689.03
+   a=4 pieces=2 gaps=[0.282]  delta=0.0038321  ratio to interval=66.9399  delta/exp(-pi a)=1098.86
+   a=4 pieces=2 gaps=[0.953]  delta=0.0069588  ratio to interval=121.5590  delta/exp(-pi a)=1995.46
+   a=4 smallest ratio 8.6923
+3. G = union of n intervals; h_G(x) = Im Phi(x), Phi' = P/sqrt(R), P monic of degree n with vanishing gap periods and no 1/z term; sup h_G vs |G|/2
+   n=2 |G|=2.593  sup h_G=1.3312  |G|/2=1.2966  ratio=1.0267
+   n=3 |G|=3.975  sup h_G=2.3838  |G|/2=1.9875  ratio=1.1994
+   n=4 |G|=2.808  sup h_G=1.4480  |G|/2=1.4038  ratio=1.0315
+   n=3 |G|=1.630  sup h_G=2.5587  |G|/2=0.8151  ratio=3.1392
+   n=4 |G|=5.118  sup h_G=2.3424  |G|/2=2.5592  ratio=0.9153
+   n=4 |G|=2.944  sup h_G=1.6539  |G|/2=1.4722  ratio=1.1234
+   n=2 |G|=1.875  sup h_G=0.9387  |G|/2=0.9376  ratio=1.0012
+   n=2 |G|=2.583  sup h_G=1.2932  |G|/2=1.2914  ratio=1.0014
+4. test function: f(x) = int_{-1}^1 (1-t^2)^(nu/2) I_nu(beta sqrt(1-t^2)) e^{ixt} dt vs sqrt(2 pi) beta^nu Lambda_{nu+1/2}(x^2-beta^2)
+   beta=3.0 x=0.5  direct=6.74682574551 closed=6.74682574551
+   beta=3.0 x=2.0  direct=4.09256361839 closed=4.09256361839
+   beta=3.0 x=3.3  direct=1.16588550305 closed=1.16588550305
+   beta=3.0 x=6.0  direct=-0.28803804764 closed=-0.28803804764
+   beta=3.0  tail/total=0.0269091  divided by beta^(1/2) e^(-2 beta): 6.2677
+   beta=8.0 x=0.5  direct=372.033366704 closed=372.033366704
+   beta=8.0 x=7.0  direct=10.6570270717 closed=10.6570270717
+   beta=8.0 x=8.3  direct=0.354898452569 closed=0.354898452569
+   beta=8.0 x=16.0  direct=0.164629315319 closed=0.164629315319
+   beta=8.0  tail/total=2.37956e-6  divided by beta^(1/2) e^(-2 beta): 7.4759

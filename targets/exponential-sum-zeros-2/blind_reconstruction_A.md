@@ -1,88 +1,197 @@
 Curated by Paata Ivanisvili
 
-# Blind reconstruction A (level 1): zeros of sums of n exponentials in discs (N125)
+# Blind reconstruction A: zeros of sums of n exponentials in discs (N125)
 
-Status of this file: FIRST VERSION, saved 06:01 PT (Pacific time, 22 Dec 2026; md5 of that version 51c89637bd7e0adb1692f9fdb225c4c2). It will be refined until 07:15 PT.
+## 0. Status, what was read, times
 
-Read: only `targets/exponential-sum-zeros-2/blind_statements_A.md`. Nothing else of the folder, no other folder on the subject, no sheet, no git history. No literature search so far. `blind_hints_A.md` not opened so far.
+All times are Pacific time, 22 December 2026.
 
-Own work started 04:56 PT.
+- Start 04:56 with `blind_statements_A.md` only (level 1).
+- Level 1 version saved 06:01. It had complete reductions of Corollaries 2, 3, 4 to Theorem 1, but NOT a proof of Theorem 1. What was proved of Theorem 1 at that moment is kept in Section 6.
+- `blind_hints_A.md` (level 2) opened at 06:11, 75 minutes after the start; the last 7 of these 75 minutes were a pause, not work. The proof of Theorem 1 in Section 3 was found after that and follows the hints. So Theorem 1 is a LEVEL 2 reconstruction. The hints give the plan (divided differences, Cauchy estimates on two circles, centring, Mρ a small multiple of n) and pose the choice of M and ρ as a question; the formulas, the estimates, the choice of M and ρ and the case N > 2n were worked out here.
+- Not opened: every other file of the folder (in particular `blind_reconstruction_B.md`), the other folders on the subject, the sheet, papers of this project, git history.
+- Literature: see Section 8.
 
-## Verdict table (first version)
+## 1. Verdict table
 
 | Claim | Verdict | Remarks |
 |---|---|---|
-| Theorem 1 | NOT RECONSTRUCTED (so far) | Proved here: the small-disc case (at most n−1 zeros in every disc of radius ρ₀/Δ, ρ₀ absolute), collinear roots (C = 2/π), n ≤ 2, Δ = 0, and the general bounds (n−1) + (2/π)·L·r (L = length of a shortest path through the roots, so L ≤ C√n·Δ) and (3/2)(n−1) + CΔr. Missing: the step from "short path" to an O(Δ) cost; see Section 5. |
-| Corollary 2 | VALID WITH FIXES, conditional on Theorem 1 | Needs l ≥ 1 (false for l = 0 if a disc of radius 0 is a point: e^{iz} − 1, n = 2, l = 0). Any δ < 1/C works. |
-| Corollary 3 | VALID, conditional on Theorem 1 | γ = 1/C. |
-| Corollary 4(a) | VALID, conditional on Theorem 1 | Same C. Case d = 0 by the multiplicity bound; if d′ = 0 the bound holds with d·d′ := 0 even for d = ∞. |
-| Corollary 4(b) | VALID, conditional on Theorem 1 | Jensen's formula; conversely 4(b) implies Theorem 1 with C replaced by (e−1)C. |
+| Theorem 1 | VALID (level 2) | Complete proof in Section 3, self-contained, with C = 12800. The quoted results of Tijdeman, Hayman, Khovanskii and Yakovenko are not used. |
+| Corollary 2 | VALID | Any δ < 1/C. ℕ has to mean {1, 2, …}: for l = 0 the statement is false (Section 4). |
+| Corollary 3 | VALID | γ = 1/C. |
+| Corollary 4(a) | VALID | Same C as in Theorem 1. |
+| Corollary 4(b) | VALID | Same C as in Theorem 1. |
 
-## 1. Conventions and reductions
+## 2. Conventions and reductions
 
-Throughout, p ∈ V_Q ∖ {0}, deg Q = n, the roots of Q (with multiplicity) are μ_1, …, μ_n, and N(p, B) is the number of zeros of p in a set B counted with multiplicity.
+p ∈ V_Q, p ≢ 0, deg Q = n; μ_1, …, μ_n are the roots of Q with multiplicity. Zeros are counted with multiplicity.
 
-(R1) Multiplicity. A zero of p has multiplicity at most n−1: p is the solution of the order-n equation Q(D)p = 0 with initial data (p(z₀), …, p^{(n−1)}(z₀)) at z₀, so these cannot all vanish.
+(R1) A zero of p has multiplicity at most n−1: p solves the linear equation Q(D)p = 0 of order n, so p(z₀) = … = p^{(n−1)}(z₀) = 0 would give p ≡ 0.
 
-(R2) Shift of the roots. e^{−az}p ∈ V_{Q(·+a)}, same zeros. So we may assume the roots lie in the closed disc D̄(0, Δ).
+(R2) Shift of the roots: e^{−az}p ∈ V_{Q(·+a)}, with the same zeros; the roots become μ_j − a.
 
-(R3) Translation of the disc. p(· + z₀) ∈ V_Q. So we may assume the disc is D̄(0, r).
+(R3) Translation: p(· + b) ∈ V_Q.
 
-(R4) Scaling. If Δ > 0, p(z/Δ) ∈ V_{Q̃} with roots μ_k/Δ in D̄(0,1), and D̄(0,r) becomes D̄(0,Δr). So we may assume Δ = 1. If Δ = 0, Q = (ζ−μ)^n and p = e^{μz}P(z) with deg P ≤ n−1, so p has at most n−1 zeros in ℂ.
+(R4) Scaling: for Δ > 0 the function p(z/Δ) lies in the space of the polynomial with the roots μ_j/Δ, and a disc of radius r becomes a disc of radius Δr. If Δ = 0, then p = e^{μz}P with deg P ≤ n−1, and p has at most n−1 zeros in ℂ.
 
-(R5) Additive constants are harmless once the small-disc case is known. If for all p, r one has N(p, D̄(0,r)) ≤ (n−1) + A + BΔr, and N(p, D̄(0,r)) ≤ n−1 whenever Δr ≤ ρ₀, then Theorem 1 holds with C = B + A/ρ₀. So the essential content of Theorem 1 is the coefficient 1 in front of n−1 for large Δr.
+So for Theorem 1 we may assume Δ = 1.
 
-## 2. The corollaries from Theorem 1
+## 3. Proof of Theorem 1
 
-Corollary 4(a). If d = 0, U is at most a point, and (R1) gives at most n−1 zeros. If d′ = 0, p = e^{μz}P with deg P ≤ n−1 (R4). Otherwise pick u ∈ U and a root μ; U ⊂ D̄(u, d) and the roots lie in D̄(μ, d′). Theorem 1 with r = d, Δ = d′ gives at most (n−1) + Cdd′ zeros. VALID (with the stated reading of d·d′ when d′ = 0, d = ∞).
+### 3.0 What has to be shown
 
-Corollary 4(b). Jensen's formula: for every t > 0, m(t) = log|c| + k log t + ∫_0^t (N(s) − k) ds/s, where k is the order of p at z₀, c the leading Taylor coefficient there and N(s) the number of zeros in |z − z₀| < s. Hence m(t₂) − m(t₁) = ∫_{t₁}^{t₂} N(s) ds/s ≤ ∫_{t₁}^{t₂} ((n−1) + CΔs) ds/s = (n−1) log(t₂/t₁) + CΔ(t₂ − t₁). (Zeros on circles do not matter: N(s) differs from the closed-disc count only for countably many s.) VALID.
-Converse: N(t) log(e) ≤ ∫_t^{et} N(s) ds/s ≤ (n−1) + CΔ(e−1)t, so 4(b) implies Theorem 1 for open discs with constant (e−1)C; closed discs by letting the radius decrease to r.
+Let Δ = 1. It suffices to prove:
 
-Corollary 2. Put μ_k = iλ_k ∈ D̄(0,1) and Q = Π(ζ − μ_k) (repetitions allowed; p ∈ V_Q). For l ≥ 1 and δ < 1/C, a disc of radius δl contains at most (n−1) + Cδl < l + n − 1 zeros. VALID for l ≥ 1. For l = 0 the statement is false if a disc of radius 0 is a point: n = 2, p = e^{iz} − 1 has the zero 0, that is l + n − 1 = 1 zero. So ℕ must mean {1, 2, …}. VALID WITH FIXES.
+(3.1) If N ≥ n is an integer and p has at least N zeros in a closed disc of radius r > 0, then N ≤ (n−1) + 12800 r.
 
-Corollary 3. The roots λ̃_k lie in D̄(0, n−1). Let j ≥ n (for j ≤ n−1 the right side is ≤ 0) and ρ = |z − z_j|. The closed disc D̄(z, ρ) contains z_1, …, z_j, so at least j zeros. If ρ = 0, z is a zero of multiplicity ≥ j ≥ n, contradicting (R1). If ρ > 0, Theorem 1 gives j ≤ (n−1) + C(n−1)ρ, i.e. ρ ≥ (j − (n−1))/(C(n−1)). So γ = 1/C works. VALID.
+Fix p, the disc and N, and choose N of the zeros in the disc, z_1, …, z_N, so that B(z) = Π_{i=1}^N (z − z_i) divides p: p = Bh with h entire, h ≢ 0. Use (R2) with a = the mean of the μ_j and (R3) with b = the mean of the chosen z_i. The means lie in the same closed discs as the points, hence we may assume
 
-## 3. What is proved of Theorem 1
+(3.2) Σ_j μ_j = 0, |μ_j| ≤ 2;  Σ_i z_i = 0, |z_i| ≤ 2r.
 
-### 3.1 Two Rolle-type lemmas (variation of the argument)
+### 3.1 Three elementary estimates
 
-For a continuous nonvanishing f on a curve, Var arg f is the total variation of a continuous branch of arg f. For f analytic near a segment or near a convex closed curve Γ, Crofton's formula gives Var arg f = ∫_0^π #{z : Im(e^{iα} f(z)) = 0} dα.
+(E1) For |u| ≤ 1/2: |log(1−u) + u| ≤ Σ_{j≥2} |u|^j/j ≤ |u|²/(2(1−|u|)) ≤ |u|². Consequence: if v_1, …, v_m ∈ ℂ, Σ v_i = 0, |v_i| ≤ a and |z| = R ≥ 2a, then
 
-Lemma A (segment). If f is analytic near a segment I = {z₀ + t e^{iθ} : 0 ≤ t ≤ ℓ}, and f, f′ do not vanish on I, then Var_I arg f ≤ Var_I arg f′ + π.
-Proof. For fixed α, g(t) = Im(e^{iα} f(z₀ + te^{iθ})) has g′(t) = Im(e^{i(α+θ)} f′). Real Rolle: #zeros g ≤ #zeros g′ + 1. Integrate over α ∈ [0, π) and use Crofton (the shift by θ does not change the integral). ∎
+(3.3) e^{−ma²/R²} ≤ Π_i |1 − v_i/z| ≤ e^{ma²/R²},
 
-Lemma B (closed convex curve). If Γ is a convex closed polygon (or a smooth convex closed curve) and f, f′ do not vanish on Γ, then Var_Γ arg f ≤ Var_Γ arg f′ + 2π.
-Proof. g_α = Im(e^{iα} f∘γ) is periodic; between two consecutive zeros its one-sided derivative changes sign, either at a zero of Im(e^{i(α+θ_i)} f′) inside a side, or at a corner. Integrating over α, the corners contribute the sum of the exterior angles, 2π. (For a smooth curve: g′ = Im(e^{iα} f′ γ′) and Var arg γ′ = 2π.) ∎
+because Σ_i log(1 − v_i/z) = Σ_i (log(1 − v_i/z) + v_i/z).
 
-### 3.2 Bounds that follow
+(E2) Let m ≥ 1, let t = (t_1, …, t_m) be uniformly distributed on the simplex {t_i ≥ 0, Σ t_i = 1}, and let s_1, …, s_m be real, |s_i| ≤ m/2. Then
 
-Write V_Γ(f) = Var_Γ arg f / (2π); then N(p, inside Γ) ≤ V_Γ(p) by the argument principle. Assume (R2) with roots in D̄(0, Δ) and choose the curves so that none of the finitely many functions below vanishes on them (possible: countably many zeros).
+(3.4) E exp(Σ t_i s_i) ≤ exp( (1/m) Σ s_i + (1/m²) Σ s_i² ).
 
-(i) Collinear roots: C = 2/π. If all μ_k lie on a line, rotate (z ↦ e^{iφ}z) and shift (R2) so that they are real, in [λ_min, λ_max], λ_max − λ_min ≤ 2Δ. On a horizontal line the function x ↦ p(x + ib) is a quasi-polynomial in x with real exponents; Lemma A applied to e^{−λ₁x}·(·) (a positive factor, so no change of argument) and induction on n give Var arg ≤ (n−1)π on every horizontal segment. In the strip |Im z| ≤ r′ the extreme terms dominate as Re z → ±∞, so all zeros of the strip lie in a rectangle [−X, X] × [−r′, r′]; letting X → ∞ the vertical sides contribute (λ_max − λ_min)·2r′ to the change of the argument. Hence N(p, strip) ≤ (n−1) + (λ_max − λ_min) r′/π ≤ (n−1) + 2Δr′/π. Every disc of radius r lies in such a strip (after rotation), r′ ↓ r. So Theorem 1 holds with C = 2/π for collinear roots. (For n = 2 the roots are always collinear: C = 2/π, sharp up to the rounding.)
+Proof. Let G have the Gamma distribution with parameter m, independent of t. Then G t_1, …, G t_m are independent with density e^{−x}, and E G = m. By Jensen's inequality for the expectation in G, E exp((G/m) Σ t_i s_i) ≥ E exp(Σ t_i s_i). The left side is Π_i (1 − s_i/m)^{−1}, and −log(1−u) ≤ u + u² for |u| ≤ 1/2 by (E1). ∎
 
-(ii) Triangles: (3/2)(n−1) + CΔr. On a segment I in direction e^{iθ}, order the roots by Im(μ e^{iθ}) and apply Lemma A along the chain p, (D−μ₁)p, (D−μ₂)(D−μ₁)p, …, each time multiplied by the exponential of the current root; switching the exponential from μ_k to μ_{k+1} costs |Im((μ_{k+1}−μ_k)e^{iθ})|·|I|, and these costs telescope. Result: Var_I arg p ≤ (n−1)π + 3Δ|I|. Summing over the three sides of a triangle around D̄(0, r): N ≤ (3/2)(n−1) + CΔr. Coefficient 3/2, not 1.
+(E3) For integers 0 ≤ i ≤ m, m ≥ 1: m!/(m−i)! ≥ (m/e)^i.
 
-(iii) Closed curve: (n−1) + (2/π) L r, L = length of the polygonal path μ_1 → μ_2 → … → μ_n (any order). Lemma B along the circle |z| = r′ with the chain e^{−μ₁z}p, e^{−μ₁z}p₁, e^{−μ₂z}p₁, …: each derivative step costs exactly 1, each switch costs V(e^{(μ_{k+1}−μ_k)z}) = 2|μ_{k+1} − μ_k| r′/π, and the last function e^{−μ_n z}p_{n−1} is constant. Hence N ≤ (n−1) + (2r/π)·L. A shortest path through n points of D̄(0,Δ) has length ≤ C√n·Δ (snake through strips of width Δ/√n), so N ≤ (n−1) + C√n·Δr. Coefficient 1, but the r-term is not absolute.
+Proof. φ(i) = log(m!/(m−i)!) − i log(m/e) has the increments φ(i+1) − φ(i) = log((m−i)/m) + 1, which decrease in i. So φ is concave; φ(0) = 0, and φ(m) ≥ 0 because m! ≥ (m/e)^m. ∎
 
-### 3.3 Small discs, every n (Hayman-type, with an absolute radius)
+### 3.2 A formula for h
 
-Proposition H. There is an absolute ρ₀ > 0 such that no p ∈ V_Q ∖ {0}, roots of Q in D̄(0,1), has n zeros (with multiplicity) in a closed disc of radius ρ₀.
+Let Q(ζ) = Σ_{j=0}^n q_j ζ^j, q_n = 1; a_k = p^{(k)}(0); and for 0 ≤ k ≤ n−1 let T_k(ζ) = Σ_{j=0}^k q_j ζ^{j−k−1} (the negative powers in Q(ζ)ζ^{−k−1}).
 
-Proof (own; uses two standard facts: the Harish-Chandra–Itzykson–Zuber formula and concentration of measure on U(n)).
-Let G(z; μ) = ∫_{U(n)} exp(tr(Z U M U*)) dU with Z = diag(z_1..z_n), M = diag(μ_1..μ_n). By HCIZ, det[e^{z_i μ_j}] = V(z) V(μ) G(z; μ) / c_n with c_n = Π_{k<n} k! and V the Vandermonde products; G is entire in all variables. Using divided differences in z (functionals) and in μ (the Newton basis [μ_1..μ_k]_ζ e^{ζz} of V_Q), the matrix of the functionals "divided differences of p on the multiset z_1..z_i" against the Newton basis has determinant ±G(z; μ)/c_n, by continuity also for repeated z's and μ's. If p ∈ V_Q ∖ {0} vanishes on the multiset {z_1..z_n}, this matrix has a kernel, so G(z; μ) = 0.
-Now let |z_i| ≤ ρ, |μ_j| ≤ 1. f(U) = tr(ZUMU*) is 2ρ√n-Lipschitz for the Hilbert–Schmidt distance, E f = tr Z · tr M / n, and on U(n) an L-Lipschitz function satisfies P(|f − Ef| ≥ t) ≤ 4 exp(−n t²/(cL²)) = 4 exp(−t²/(4cρ²)). With X = f − Ef: G = e^{Ef} E e^X and |E e^X − 1| = |E(e^X − 1 − X)| ≤ E(|X|² e^{|X|}) ≤ C′ρ² < 1 for ρ ≤ ρ₀. So G ≠ 0. ∎
+For w ∈ ℂ and f entire let L_w f = (1/2πi) ∮_{|u|=R} f(u) du / (B(u)(u−w)), R > max(|w|, 2r). This is the divided difference f[z_1, …, z_N, w]. Put Λ_w(ζ) = L_w(e^{ζ·}). Then:
 
-Consequence: Theorem 1 holds for Δr ≤ ρ₀ with the bound n−1, and by (R5) Theorem 1 is equivalent to the weaker bound (n−1) + A + BΔr for Δr ≥ ρ₀.
+(a) L_w p = h(w), by Cauchy's formula for h.
 
-## 4. Numerical evidence (not part of any proof)
+(b) L_w(u^m) = 0 for 0 ≤ m ≤ N−1 (the integrand is O(R^{−2}); let R → ∞). Hence Λ_w is entire in ζ with a zero of order at least N at ζ = 0.
 
-`code_blind_A/explore_excess.py`, output `code_blind_A/explore_excess.txt`: for n ∈ {6, 10, 16, 24}, roots in four configurations (Chebyshev points of [−1,1], roots of unity, random in the disc, two clusters at ±1) and n−1 prescribed zeros in four patterns in D̄(0, r), r ∈ {1, 3, 6}, the coefficients are fixed by the n−1 zeros and all zeros in D̄(0, r) are counted by the argument principle (120 digits). The excess (count − (n−1)) is 0 except n = 6, r = 6 (values 1–2) and n = 10, r = 6 (value 1). No sign of an excess growing with n.
+(c) Hermite–Genocchi formula (valid also for coinciding nodes, by continuity): Λ_w(ζ) = (ζ^N/N!) E exp(ζ(t_0 w + Σ_{i=1}^N t_i z_i)), with (t_0, …, t_N) uniform on the simplex.
 
-## 5. Missing step (first version)
+Lemma 3.2. If N ≥ n and M > 2, then for every w ∈ ℂ
 
-The proof of Theorem 1 is not reconstructed. The smallest missing step, as of this version: a bound (n−1) + O(1 + Δr) for roots spread in two dimensions. Both Rolle-type routes above stop short of it: per-side orderings (Lemma A) cost π per derivative on each side (coefficient s/2 for an s-gon), and one closed curve (Lemma B) costs exactly 1 per derivative but forces a single order of the roots, whose path length is of order √n·Δ for spread roots.
+(3.5) h(w) = − Σ_{k=0}^{n−1} a_k (1/2πi) ∮_{|ζ|=M} Λ_w(ζ) T_k(ζ)/Q(ζ) dζ.
 
-## 6. Literature
+Proof. p is a combination of functions z^i e^{μz}, i < n, |μ| ≤ 2, so |a_m| ≤ C_p (1+m)^n 2^m and g(ζ) = Σ_{m≥0} a_m ζ^{−m−1} converges for |ζ| > 2, uniformly on |ζ| = M. Integrating term by term, p(z) = (1/2πi) ∮_{|ζ|=M} e^{ζz} g(ζ) dζ, and applying L_w,
+h(w) = (1/2πi) ∮_{|ζ|=M} Λ_w(ζ) g(ζ) dζ.
+For i ≥ 0 the coefficient of ζ^{−i−1} in Qg is Σ_j q_j a_{i+j} = (Q(D)p)^{(i)}(0) = 0. So Qg equals the sum of its nonnegative powers, Qg = Σ_{k≥0} a_k [Q ζ^{−k−1}]_+. Here [Qζ^{−k−1}]_+ = 0 for k ≥ n and = Qζ^{−k−1} − T_k for k ≤ n−1. As Q ≠ 0 on |ζ| = M,
+g = Σ_{k=0}^{n−1} a_k (ζ^{−k−1} − T_k/Q) on |ζ| = M.
+By (b) and k ≤ n−1 ≤ N−1 the function Λ_w(ζ) ζ^{−k−1} is entire, and its integral vanishes. ∎
 
-Not searched yet (rules: only after the proofs are written down).
+### 3.3 The main inequality
+
+Lemma 3.3. Let N ≥ n, M ≥ 8, ρ ≥ 4r, x := Mρ ≤ (N+1)/2 and 4Mr ≤ N+1. Then
+
+(3.6) 1 ≤ (x^N/N!) e^E Σ_{k=0}^{n−1} k! x^{−k} 2^{k+1−n},
+E = 4Nr²/ρ² + 20n/M² + x/(N+1) + (4NM²r² + x²)/(N+1)².
+
+Proof. Let H = max_{|z|=ρ} |h|; H > 0 since h ≢ 0.
+
+(i) Derivatives at 0. By (3.3) with v_i = z_i, a = 2r, R = ρ ≥ 4r: |B| ≤ ρ^N e^{4Nr²/ρ²} on |z| = ρ. By Cauchy's estimate for p = Bh, |a_k| ≤ k! ρ^{N−k} e^{4Nr²/ρ²} H.
+
+(ii) T_k/Q. By (3.3) with v_j = μ_j, a = 2, m = n: |Q| ≥ M^n e^{−4n/M²} on |ζ| = M, and |Q| ≤ (M/2)^n e^{16n/M²} on |ζ| = M/2 (allowed since M/2 ≥ 4). By Cauchy's estimate on |ζ| = M/2, |q_j| ≤ (M/2)^{n−j} e^{16n/M²}. Hence for |ζ| = M
+|T_k(ζ)/Q(ζ)| ≤ M^{−n} e^{20n/M²} Σ_{j=0}^k (M/2)^{n−j} M^{j−k−1} = e^{20n/M²} M^{−k−1} Σ_{j=0}^k 2^{j−n} ≤ e^{20n/M²} M^{−k−1} 2^{k+1−n}.
+
+(iii) Λ_w. Let |ζ| = M, |w| = ρ, s_0 = Re(ζw), s_i = Re(ζz_i). Then |s_0| ≤ x ≤ (N+1)/2, |s_i| ≤ 2Mr ≤ (N+1)/2, Σ_{i=0}^N s_i = Re(ζw) ≤ x because Σ z_i = 0, and Σ_{i=0}^N s_i² ≤ x² + 4NM²r². By (c) and (3.4) with m = N+1,
+|Λ_w(ζ)| ≤ (M^N/N!) exp( x/(N+1) + (x² + 4NM²r²)/(N+1)² ).
+
+(iv) Take w with |w| = ρ and |h(w)| = H in (3.5). Since |(1/2πi)∮_{|ζ|=M} F dζ| ≤ M max|F|,
+H ≤ Σ_{k<n} k! ρ^{N−k} H · M · (M^N/N!) · M^{−k−1} 2^{k+1−n} · e^E = H (x^N/N!) e^E Σ_{k<n} k! x^{−k} 2^{k+1−n}.
+Divide by H. ∎
+
+### 3.4 End of the proof of (3.1)
+
+Put c = 1/20. Then log(1/c) = 2.9957…, and ec = 0.1359… < 1/7.
+
+**Case 1: n ≤ N ≤ 2n.**
+
+If r > n/6400, then N − (n−1) ≤ n+1 ≤ 2n < 12800 r, as claimed.
+
+Let r ≤ n/6400. Choose M = √(n/r) and ρ = cn/M = c√(nr), so x = cn. The hypotheses of Lemma 3.3 hold: M ≥ 80; ρ ≥ 4r means c²n ≥ 16r, that is r ≤ n/6400; x = n/20 ≤ (N+1)/2; 4Mr = 4√(nr) ≤ n/20 ≤ N+1. Moreover
+4Nr²/ρ² = 4Nr/(c²n) ≤ 3200 r,  20n/M² = 20r,  x/(N+1) ≤ c,  x²/(N+1)² ≤ c²,  4NM²r²/(N+1)² ≤ 4nr/N ≤ 4r,
+so E ≤ 3224 r + 0.0525.
+
+The sum in (3.6) is at most 2 (n−1)! x^{1−n}. For n = 1 it equals 1. For n ≥ 2 the ratio of the term k = n−1−i to the last term is (x/2)^i (n−1−i)!/(n−1)!, which by (E3) with m = n−1 is at most (e x/(2(n−1)))^i = (ec n/(2(n−1)))^i ≤ (ec)^i ≤ 7^{−i}, and Σ 7^{−i} = 7/6.
+
+As N!/(n−1)! = n(n+1)⋯N ≥ n^{N−n+1}, (3.6) gives
+1 ≤ 2 x^{N−n+1} ((n−1)!/N!) e^E ≤ 2 c^{N−n+1} e^{3224 r + 0.0525}.
+Taking logarithms, N−n+1 ≤ (log 2 + 0.0525 + 3224 r)/2.9957 ≤ 1/4 + 1077 r. Since N−n+1 ≥ 1, this forces 1077 r ≥ 3/4, so 1/4 ≤ 359 r and N−n+1 ≤ 1436 r. This is (3.1).
+
+**Case 2: N > 2n.** We show N ≤ 1000 r, which is stronger than (3.1). Suppose N > 1000 r. Choose M = 8, x = cN, ρ = cN/8. The hypotheses of Lemma 3.3 hold: ρ ≥ 4r means N ≥ 640 r; x = N/20 ≤ (N+1)/2; 4Mr = 32r ≤ N+1. With r ≤ N/1000 and n ≤ N/2,
+4Nr²/ρ² = 102400 r²/N ≤ 0.1024 N,  20n/M² ≤ 0.15625 N,  x/(N+1) + x²/(N+1)² ≤ 0.0525,  4NM²r²/(N+1)² ≤ 256 r²/N ≤ 0.0003 N,
+so E ≤ 0.26 N + 0.0525.
+For k ≤ n−1: k! x^{−k} ≤ (k/x)^k ≤ (n/(cN))^k ≤ (1/(2c))^k = 10^k (with 0⁰ = 1), so the sum in (3.6) is at most 2^{1−n} Σ_{k<n} 20^k ≤ 2^{1−n} 20^n/19 ≤ 10^n ≤ 10^{N/2}.
+Finally x^N/N! ≤ (ecN/N)^N = (ec)^N. So the right side of (3.6) is at most
+(ec · √10 · e^{0.26})^N e^{0.0525} ≤ (0.56)^N · 1.06 < 1,
+because 0.13592 · 3.16228 · 1.29694 = 0.5574…. This contradicts (3.6). ∎
+
+This proves (3.1), and with it Theorem 1 with C = 12800.
+
+### 3.5 Remarks on the proof
+
+1. Role of the centring. Without Σ μ_j = 0 and Σ z_i = 0 the first-order terms would remain in (3.3) and (3.4), and the exponent E would contain n/M + Nr/ρ + Mr. Under Mρ = cn this sum is at least of order √(nr), not r. With the centring only the second-order terms n/M², Nr²/ρ², M²r²/N remain, and the choice M² = n/r, ρ² = c²nr makes all three O(r) when N ≤ 2n.
+2. The coefficient 1 in front of n−1 comes from x^{N−n+1}(n−1)!/N! ≤ c^{N−n+1}: every zero beyond the (n−1)-st costs a factor c.
+3. Case 1 with N = n contains the small-disc statement: for r ≤ 1/6400 (and Δ = 1) there are at most n−1 zeros. So no additive constant is left in (3.1).
+4. The proof does not use that the roots are simple.
+
+## 4. The corollaries
+
+C is the constant of Theorem 1.
+
+**Corollary 2.** Put μ_k = iλ_k, |μ_k| ≤ 1, and Q = Π(ζ − μ_k); p ∈ V_Q also when some λ_k coincide. Theorem 1 with Δ = 1, r = δl, δ < 1/C, l ≥ 1 gives at most (n−1) + Cδl < (n−1) + l zeros. ∎
+Remark (l = 0). A disc of radius 0 is a point, and p = (e^{iz/(n−1)} − 1)^{n−1}, n ≥ 2, is a sum of n exponentials with 0 ≤ λ ≤ 1 and has a zero of multiplicity n−1 = l+n−1 at 0. So l ≥ 1 is needed.
+
+**Corollary 3.** For j ≤ n−1 the right side is ≤ 0. Let j ≥ n and R = |z − z_j|. By the ordering, the closed disc with centre z and radius R contains z_1, …, z_j. If R = 0, then z is a zero of multiplicity ≥ j ≥ n, against (R1). If R > 0, Theorem 1 with Δ = n−1 gives j ≤ (n−1) + C(n−1)R, that is R ≥ (j−(n−1))/(C(n−1)). So γ = 1/C. ∎ (If p̃ has only finitely many zeros, the statement concerns the existing z_j.)
+
+**Corollary 4(a).** If d = 0, U has at most one point and (R1) applies. If d′ = 0, then p = e^{μz}P, deg P ≤ n−1, and p has at most n−1 zeros in ℂ (this also covers d = ∞ with 0·∞ = 0). If d = ∞ and d′ > 0, nothing is to be shown. If d, d′ > 0 and d < ∞, take u ∈ U and a root μ of Q: U lies in the closed disc of radius d about u, and all roots lie in the closed disc of radius d′ about μ. Theorem 1 gives (n−1) + Cdd′. ∎
+
+**Corollary 4(b).** Let N(s) be the number of zeros in |z − z_0| ≤ s. Jensen's formula gives m(t_2) − m(t_1) = ∫_{t_1}^{t_2} N(s) ds/s; this also holds when p(z_0) = 0 (divide by (z−z_0)^k) and when there are zeros on the two circles. By Theorem 1, N(s) ≤ (n−1) + CΔs, and integration gives the claim. ∎
+Conversely, 4(b) gives N(t) ≤ ∫_t^{et} N(s) ds/s ≤ (n−1) + (e−1)CΔt, so 4(b) is equivalent to Theorem 1 up to the constant.
+
+## 5. Special and degenerate cases checked
+
+- n = 1: p = ce^{μz} has no zeros; the bound is CΔr ≥ 0.
+- n = 2: p = e^z − e^{−z}, Δ = 1, has 1 + 2⌊r/π⌋ zeros in |z| ≤ r. So C ≥ 2/π.
+- Δ = 0, d = 0, d′ = 0: see (R4) and Section 4.
+- Multiple roots of Q and multiple zeros of p: covered, because (3.5) uses only Q(D)p = 0 and divided differences at a multiset.
+- r → 0: M = √(n/r) → ∞ is allowed.
+
+## 6. State at the end of level 1 (before the hints)
+
+Proved without the hints: the reductions of Section 2, the corollaries given Theorem 1, and the following partial results on Theorem 1. They are not used in Section 3.
+
+(i) Collinear roots: C = 2/π. After rotation and shift the roots are real in an interval of length ≤ 2Δ. On a horizontal line every function Im(e^{iα}p(x+ib)) is a real exponential polynomial of order n in x and has at most n−1 zeros or vanishes identically; so the variation of arg p along a horizontal segment without zeros of p is at most (n−1)π (integrate the number of zeros over α). The argument principle for a long rectangle around the strip |Im z| ≤ r′, r′ ↓ r, gives at most (n−1) + 2Δr/π zeros in the strip.
+
+(ii) (3/2)(n−1) + CΔr, by Rolle's theorem for the variation of the argument on the three sides of a triangle around the disc.
+
+(iii) (n−1) + (2/π)Lr, L = the length of a polygonal path through all roots, by the same Rolle argument on a circle; L ≤ C√n Δ for the best path. This has the form of the quoted bound of Khovanskii and Yakovenko.
+
+(iv) At most n−1 zeros in every disc of radius ρ₀/Δ, ρ₀ > 0 absolute. The determinant that decides whether n zeros are possible is, up to a nonzero factor, ∫_{U(n)} exp(tr(ZUMU*)) dU with Z = diag(z_i), M = diag(μ_j) (Harish-Chandra–Itzykson–Zuber formula), and concentration of measure on U(n) shows that this integral is not 0 when |z_i| ≤ ρ₀, |μ_j| ≤ 1.
+
+What was missing at level 1: a bound (n−1) + O(1 + Δr) for roots that are spread in two dimensions. Rolle-type arguments on a closed curve need one order of the roots, and its path length is of order √n Δ. The idea that closes the gap is the averaging over the simplex in (E2), which sees the N zeros and the point w only through their mean and their quadratic mean.
+
+## 7. Numerical checks (evidence only, no part of a proof)
+
+`code_blind_A/check_main_estimate.py`, output `check_main_estimate.txt` (written after the proof, same numbering as Section 3):
+- formula (3.5) for random p, simple and double roots, N = n and N > n: relative error below 2·10^{−26};
+- the bound for T_k/Q in Lemma 3.3 (ii): largest quotient 0.008 (≤ 1 expected);
+- (3.4), left side computed exactly from complete homogeneous symmetric polynomials, |s_i| up to m/2: holds in all cases, largest log-difference −0.0005;
+- the bound for Λ_w in Lemma 3.3 (iii): holds, largest log-difference −1.16;
+- the sum in (3.6) divided by its last term, Case 1, n ≤ 4000: at most 1.05 (≤ 2 used);
+- the right side of (3.6) with the parameters of Section 3.4 (Case 1: n ≤ 20000; Case 2: n ≤ 1000, N ≤ 1000n; r up to 0.9999 times the bound that the case excludes): always < 1, and the hypotheses of Lemma 3.3 hold each time.
+
+`code_blind_A/explore_excess.py`, output `explore_excess.txt` (from level 1): n ∈ {6, 10, 16, 24}, four root configurations, n−1 prescribed zeros in four patterns in |z| ≤ r, r ∈ {1, 3, 6}; all zeros in |z| ≤ r counted by the argument principle with 120 digits. The excess over n−1 is 0 except for n = 6, r = 6 (at most 2) and n = 10, r = 6 (at most 1). This is consistent with Theorem 1 and says nothing about the size of the best C.
+
+## 8. Literature
+
+Not searched yet; the search follows after this version has been saved.

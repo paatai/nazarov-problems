@@ -8,3 +8,27 @@
   2     64  2   2230800  6.406e-11  4.383e-06  2.352e-07  1.701e-06   |                0.000   2.576   0.138
   2      8  4     16896  1.820e-08  5.606e-04  2.484e-04  1.400e-04   |                0.000   4.004   1.774
   2     16  4     74496  2.730e-10  1.834e-04  8.110e-05  3.991e-05   |                0.000   4.596   2.032
+  2     32  4    410880  4.873e-12  3.335e-05  1.472e-05  5.869e-06   |                0.000   5.683   2.508
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/trace-reconstruction-order/code_audit_A/check_threshold.py", line 54, in <module>
+    for b, K, s in ((1, 5000, 2), (1, 20000, 2), (1, 80000, 2), (2, 8, 2), (2, 16, 2), (2, 32, 2), (2, 64, 2), (2, 8, 4), (2, 16, 4), (2, 32, 4)):
+               ^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/trace-reconstruction-order/code_audit_A/check_threshold.py", line 45, in sup
+    for d2 in ds:
+              ^^^^
+  File "/agent/repos/nazarov-problems/targets/trace-reconstruction-order/code_audit_A/check_threshold.py", line 29, in shift
+    return s.c[d]
+                  
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/fft/_backend.py", line 29, in __ua_function__
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/fft/_basic_backend.py", line 97, in irfft
+    return _execute_1D('irfft', _duccfft.irfft, x, n=n, axis=axis, norm=norm,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/fft/_basic_backend.py", line 32, in _execute_1D
+    return duccfft_func(x, n=n, axis=axis, norm=norm,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/ubuntu/.local/lib/python3.12/site-packages/scipy/fft/_duccfft/basic.py", line 95, in c2r
+    return pfft.c2r(tmp, (axis,), n, forward, norm, None, workers)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt

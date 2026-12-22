@@ -1,0 +1,5 @@
+n = 2  left 9.42477796076938  right 9.42477796076938  (density term -3.141592654 , curvature term 12.56637061 )
+n = 3  left 19.7392088021787  right 19.7392088021787  (density term -9.869604401 , curvature term 29.6088132 )
+n = 4  left 32.8986813369645  right 32.8986813369645  (density term -19.7392088 , curvature term 52.63789014 )
+n = 5  left 46.5094150204497  right 46.5094150204497  (density term -31.00627668 , curvature term 77.5156917 )
+n = 8  left 66.7948052804588  right 66.7948052804588  (density term -51.95151522 , curvature term 118.7463205 )

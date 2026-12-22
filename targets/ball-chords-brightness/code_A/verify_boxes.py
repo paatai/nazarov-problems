@@ -1,12 +1,15 @@
 """Curated by Paata Ivanisvili
 Rigorous check (interval arithmetic with outward rounding) of the two elementary inequalities at the end of the proofs.
 
-Theorem 1 (chords).  For 9/4 <= Q <= 29, m(Q) <= a <= 1, w >= 1:
-    f1 = Q a^2 ((1+w)/2)^2 + (b^4/4) / (r1 + (w-1) max(r3,0))^2  >  2 + 2 D1(etahat),
-    b = 2-a, q = Q^(-1/2), r1 = 1-qa/2, r3 = J1/b, J1 = (2-3q)(1-a) - q a^2/4,
-    m(Q) = max(4^(-etahat), 2-sqrt 3).
-Theorem 2 (central sections).  For 1/10 <= 1-q <= 2/3 (that is Q <= 9), 16^(-etahat) <= a <= 1, w >= 1:
-    f2 = Q a w + (b^3/4) / (r1 + (w-1) max(r3,0))^2  >  2 + 2 D2(etahat),
+Notation: q = Q^(-1/2), eta = 1-q for Q <= 9, eta = 1/2 + Q/54 for Q >= 9, b = 2-a, r1 = 1-qa/2;
+for Q > 9: g = 1-3q, lam = 2 g (1-q), m2(Q) = (1 + lam log 2 + lam^2/(2-lam))^(-1/g); m2(Q) = 0 for Q <= 9;
+m(Q) = max(4^(-eta), m2(Q)).
+
+Theorem 1 (chords).  For 9/4 <= Q <= 10^6, m(Q) <= a <= 1, w >= 1:
+    f1 = Q a^2 ((1+w)/2)^2 + (b^4/4) / (r1 + (w-1) max(r3,0))^2  >  min(2 + 2 D1(eta), 4),
+    r3 = J1/b, J1 = (2-3q)(1-a) - q a^2/4.
+Theorem 2 (central sections).  For 100/81 <= Q <= 10^6, m(Q)^2 <= a <= 1, w >= 1:
+    f2 = Q a w + (b^3/4) / (r1 + (w-1) max(r3,0))^2  >  min(2 + 2 D2(eta), 2.62),
     r3 = J2/b, J2 = 3(1-q) - (5/2-3q) a - q a^2/4.
 
 Method.  1/z^2 >= 3/mu^2 - 2z/mu^3 for all z, mu > 0, and ((1+w)/2)^2 >= w.  So, if
@@ -48,6 +51,7 @@ class Iv:
         if n == 3: return Iv(dn(s.a ** 3, 3), up(s.b ** 3, 3))
         return (s ** 2) ** 2
 def iv(x): return x if isinstance(x, Iv) else Iv(x)
+def ilog(s): return Iv(dn(math.log(s.a), 4), up(math.log(s.b), 4))
 def isqrt(s): return Iv(dn(math.sqrt(s.a)), up(math.sqrt(s.b)))
 def iexp(s): return Iv(dn(math.exp(s.a), 4), up(math.exp(s.b), 4))
 LN2 = Iv(dn(math.log(2), 2), up(math.log(2), 2))
@@ -72,6 +76,14 @@ def D2up(e):
 def etahat(Q):
     def at(x): return 1 - 1 / isqrt(Iv(x)) if x <= 9 else 0.5 + Iv(x) / 54
     return Iv(at(Q.a).a, at(Q.b).b)
+def m2(Q):
+    """lower bound of m2 on the interval Q"""
+    if Q.a < 9: return 0.0
+    q = 1 / isqrt(Q); g = 1 - 3 * q
+    if g.a <= 1e-3: return 0.0
+    lam = 2 * g * (1 - q); den = 2 * q * (4 - 3 * q)          # 2 - lam = 8q - 6q^2
+    ph = 1 + lam * LN2 + (lam ** 2) / den
+    return iexp(-(ilog(ph) / g)).a
 def box(p, Q, a, umax):
     q = 1 / isqrt(Q); b = 2 - a; r1 = 1 - q * a / 2
     if p == 1:
@@ -83,21 +95,19 @@ def box(p, Q, a, umax):
     if not (2 * (M ** 3) * gain.a).a >= need.b: return False
     return (gain + pw * (3 * M - 2 * r1) / (M ** 3)).a > umax
 def run(p):
-    lo, hi = (2.25, 29.0) if p == 1 else (dn(1 / 0.81, 4), 9.0)
-    Q0, h, nb, worst = lo, 0.004, 0, INF
+    lo, hi = (2.25, 1e6) if p == 1 else (dn(1 / 0.81, 4), 1e6)
+    Q0, h, nb = lo, 0.004, 0
     while Q0 < hi:
         Q1 = min(Q0 * (1 + h), hi)
         if Q0 < 9 < Q1: Q1 = 9.0
-        Q = Iv(Q0, Q1); e = etahat(Q)
-        if p == 1:
-            m = max(iexp(-(2 * Iv(e.b) * LN2)).a, (2 - isqrt(Iv(3))).a); u = (2 + 2 * D1(e)).b
-        else:
-            m = iexp(-(4 * Iv(e.b) * LN2)).a; u = up(2 + up(2 * D2up(e)))
+        Q = Iv(Q0, Q1); e = etahat(Q); m = max(iexp(-(2 * Iv(e.b) * LN2)).a, m2(Q))
+        if p == 1: u = min((2 + 2 * D1(e)).b, 4.0) if e.b < 3 else 4.0
+        else: m = dn(m * m); u = min(up(2 + up(2 * D2up(e))), 2.62) if e.b < 3 else 2.62
         todo, ok, cnt = [(m, 1.0)], True, 0
         while todo:
             a0, a1 = todo.pop(); cnt += 1
             if box(p, Q, Iv(a0, a1), u): continue
-            if a1 - a0 < 2e-4: ok = False; break
+            if a1 - a0 < 1e-3 * a0: ok = False; break
             mid = 0.5 * (a0 + a1); todo += [(a0, mid), (mid, a1)]
         nb += cnt
         if ok: Q0 = Q1; h = min(1.3 * h, 0.02)

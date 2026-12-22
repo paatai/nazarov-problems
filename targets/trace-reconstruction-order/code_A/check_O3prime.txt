@@ -1,0 +1,40 @@
+Curated by Paata Ivanisvili
+Output of check_O3prime.py (22 December 2026): exact agreement of brute force and recursion in all 40 random cases
+(trials with an all-zero pattern are skipped); nonzero values in trials 3, 12, 13, 17, 20, 24, 37.
+trial 0: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 1: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 2: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 3: brute force c(S) = -0.010742187500   recursion 2E[B_2] = -0.010742187500   diff 0.0e+00
+trial 4: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 5: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 6: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 7: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 8: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 9: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 11: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 12: brute force c(S) = -0.013671875000   recursion 2E[B_2] = -0.013671875000   diff 0.0e+00
+trial 13: brute force c(S) = -0.014648437500   recursion 2E[B_2] = -0.014648437500   diff 0.0e+00
+trial 14: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 15: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 16: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 17: brute force c(S) = +0.021057128906   recursion 2E[B_2] = +0.021057128906   diff 0.0e+00
+trial 18: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 20: brute force c(S) = +0.018310546875   recursion 2E[B_2] = +0.018310546875   diff 0.0e+00
+trial 21: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 22: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 23: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 24: brute force c(S) = -0.028564453125   recursion 2E[B_2] = -0.028564453125   diff 0.0e+00
+trial 25: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 27: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 28: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 29: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 30: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 31: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 32: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 33: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 34: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 35: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 36: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 37: brute force c(S) = +0.002441406250   recursion 2E[B_2] = +0.002441406250   diff 0.0e+00
+trial 38: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00
+trial 39: brute force c(S) = +0.000000000000   recursion 2E[B_2] = +0.000000000000   diff 0.0e+00

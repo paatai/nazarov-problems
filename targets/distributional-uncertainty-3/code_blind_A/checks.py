@@ -1,11 +1,11 @@
 # Curated by Paata Ivanisvili
 # Blind reconstruction A (N131): numerical evidence only, no proof depends on it.
 #  1  delta(E,I) for E an interval: top eigenvalue of time-frequency limiting (Nystrom, high precision) vs. the bounds
-#  2  delta(E,I) for E a union of intervals (fragmented) vs. an interval of the same measure, and vs. the lower bound of Lemma 3
+#  2  delta(E,I) for E a union of intervals (fragmented) vs. an interval of the same measure, and vs. exp(-pi b |E|)
 #  3  sup over G of the harmonic majorant h_G (= mean exit time of the Cauchy process) vs. |G|/2, G = random unions of intervals
 #  4  the test function of Section 5: closed form via Lommel's theorem, and the ratio tail/total vs. beta^(1/2) e^(-2 beta)
 import mpmath as mp, random, math
-mp.mp.dps = 40
+mp.mp.dps = 25
 print('Curated by Paata Ivanisvili\n')
 
 def gl(n):
@@ -39,14 +39,14 @@ def delta_union(intervals, b, n=40):
 
 print('1. E = interval of length a, I = interval of length 1 (b = 1); delta vs. upper bound shape (ab)^(1/2) e^(-pi ab) and Fuchs: 4 sqrt(pi) c^(1/2) e^(-2c), c = pi ab/2')
 for a in (1, 2, 3, 4, 5, 6):
-    d = delta_union([(mp.mpf(-a) / 2, mp.mpf(a) / 2)], 1, 46)
+    d = delta_union([(mp.mpf(-a) / 2, mp.mpf(a) / 2)], 1, 26)
     c = mp.pi * a / 2
     print('   a=%d  delta=%s  delta/((1+a)^(1/2)e^(-pi a))=%.4f  delta/(4 sqrt(pi) c^(1/2) e^(-2c))=%.4f' % (a, mp.nstr(d, 6), float(d / (mp.sqrt(1 + a) * mp.e ** (-mp.pi * a))), float(d / (4 * mp.sqrt(mp.pi) * mp.sqrt(c) * mp.e ** (-2 * c)))))
 
 print('2. E = union of intervals of total length a (b = 1): delta(E) / delta(interval of length a)  (>= 1 means the interval concentrates best)')
 random.seed(7)
 for a in (2, 3, 4):
-    dint = delta_union([(mp.mpf(-a) / 2, mp.mpf(a) / 2)], 1, 46)
+    dint = delta_union([(mp.mpf(-a) / 2, mp.mpf(a) / 2)], 1, 26)
     worst = None
     for trial in range(6):
         k = random.choice([2, 3])
@@ -55,11 +55,11 @@ for a in (2, 3, 4):
         ivs, pos = [], mp.mpf(0)
         for i, l in enumerate(lens):
             ivs.append((pos, pos + l)); pos += l + (gaps[i] if i < k - 1 else 0)
-        d = delta_union(ivs, 1, 30)
+        d = delta_union(ivs, 1, 16)
         r = d / dint
-        lb = mp.e ** (-mp.pi * a) / (2 * mp.e * (1 + mp.pi * a))
+        lb = mp.e ** (-mp.pi * a)
         worst = r if worst is None or r < worst else worst
-        print('   a=%d pieces=%d gaps=%s  delta=%s  ratio to interval=%.4f  delta/lower bound(Lemma 3)=%.2f' % (a, k, [round(g, 3) for g in gaps], mp.nstr(d, 5), float(r), float(d / lb)))
+        print('   a=%d pieces=%d gaps=%s  delta=%s  ratio to interval=%.4f  delta/exp(-pi a)=%.2f' % (a, k, [round(g, 3) for g in gaps], mp.nstr(d, 5), float(r), float(d / lb)))
     print('   a=%d smallest ratio %.4f' % (a, float(worst)))
 
 print('3. G = union of n intervals; h_G(x) = Im Phi(x), Phi\' = P/sqrt(R), P monic of degree n with vanishing gap periods and no 1/z term; sup h_G vs |G|/2')

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (N115, level 1): perimeters of central sections do not determine an origin-symmetric convex body
 
-Input: `blind_statements_A.md` (md5 d7943205ea673e9b089f6fed209634d1) and the rules only. No other file of the folder, none of the forbidden folders, papers and sheets, no git history. Work of 22 December 2026, task received 04:41 PT.
+Input: `blind_statements_A.md` (md5 d7943205ea673e9b089f6fed209634d1) and the rules only. No other file of the folder, none of the forbidden folders, papers and sheets, no git history. Work of 22 December 2026: task received 04:41 PT, proof complete in outline 06:15 PT, written down 06:28 PT, literature searched afterwards. The status listing shown at the start of the session contained the names of some files of this folder; none of them was opened. No hints file was used.
 
 ## 0. Verdicts
 
@@ -60,12 +60,14 @@ It remains to construct a path ρ_t with the three properties in Proposition 5.
 
 ## 3. The family L_t and its kernel
 
+(From here on T is not the derivative of Section 1, but the variable T = C−z²; T_n is the Chebyshev polynomial.)
+
 Let N ≥ 1, δ = N^{−2}, and let E be the ellipsoid |x′|²+x₃²/(1+N²) ≤ 1. Every direction is given by the point (√(1−δz²)·(cos θ, sin θ), √(1+δ)·z) of ∂E, |z| ≤ N; from now on functions on S² are functions of (z,θ). Fix an even function g ∈ C_c^∞(ℝ) with supp g ⊂ {Λ₀ < |z| < Λ}, |g″| ≤ 1, independent of N (it is chosen in Section 6). For |t| ≤ 1 let L_t be the body with radial function
  ρ_t = λ_tρ_E, λ_t(z) = (1−δtg(z))^{1/2}. So L₀ = E, and L_t = E in all directions with |z| ≤ Λ₀ or |z| ≥ Λ.
 
 For a plane u^⊥ put s = u₃²/(1−u₃²), 1/C = δ+(1+δ)s, z* = (N²−C)^{1/2}. C runs through [0,N²]: C = 0 is the horizontal plane, C = N² the vertical ones. C = (1−u₃²)/(δ+u₃²) and z* = |u₃|((N²+1)/(δ+u₃²))^{1/2} are smooth functions of u (up to the sign of u₃ in z*). If u = (u₁,0,u₃), the plane is x₁ = ±√s x₃ and the section of ∂E is the curve X_E = (ξ,x₂) = ((1+1/C)^{1/2}z, ±(1−z²/C)^{1/2}), |z| ≤ √C, with ξ along the direction of steepest ascent. So **a plane sees only the latitudes |z| ≤ √C.**
 
-**Lemma 6.** *Let F = F(z)cos nθ be even, n even. Then DP(ρ_t)(ρ_tF)(u) = 4(1+C)·𝒜_tF(C)·cos nθ_u, where with T := C−z², T_n the Chebyshev polynomial and cos²ϑ = z²(1−δC)/(C(1−δz²)),*
+**Lemma 6.** *Let F = F(z)cos nθ be even, n even. Then DP(ρ_t)(ρ_tF)(u) = 4(1+C)·𝒜_tF(C)·cos nθ_u, where with T := C−z² and cos²ϑ = z²(1−δC)/(C(1−δz²)),*
  𝒜_tF(C) = ∫₀^{√C} T^{−1/2}(1+T)^{−3/2}·T_n(cos ϑ)·r_t(z,T)·F(z)dz, (3.1)
  r_t = λ²·[1−δtg−½δtzg′+T(½δtg″+3λ′²)]·[1−δtg+(T/(1+T))(−δtzg′+(1+z²)λ′²)]^{−3/2}, λ = λ_t, λ′² = δ²t²g′²/(4λ²).
 
@@ -77,8 +79,8 @@ For n = 4: T₄(cos ϑ) = 1−8cos²ϑ sin²ϑ = 1−8z²T(1−δC)C^{−2}(1−
 
 **Consequences.** (i) The first bracket in r_t is positive for all 0 ≤ T ≤ N² = 1/δ if N ≥ N₀(g), since |½δtg″T| ≤ ½ and the other terms are 1+O(δ). So all central sections of L_t have positive curvature at all points. Every tangent direction of ∂L_t at x is tangent to a central section through x; so the second fundamental form is definite, and L_t is a smooth, positively curved convex body. ρ_t is analytic in t.
 (ii) r_t(z,T) = r_t(z,0)·(1+δtT·e_t(z,T)), e_t = 0 for z ∉ supp g, and
- |e_t| ≤ c, |∂_Te_t| ≤ c/(1+T), |e_t−½g″(z)| ≤ c(δ+1/(1+T)) (0 ≤ T ≤ N²), (3.2)
-c independent of N, t.
+ |e_t| ≤ c, |∂_Te_t| ≤ c/(1+T)², |e_t−½g″(z)| ≤ c(δ+1/(1+T)) (0 ≤ T ≤ N²), (3.2)
+c independent of N, t. Indeed r_t(z,T)/r_t(z,0) = (1+βT)(1+q(T)) with β = (½δtg″+3λ′²)/(λ²−½δtzg′) = ½δtg″+O(δ²) and 1+q = [1+(T/(1+T))q₁]^{−3/2}, q₁ = (−δtzg′+(1+z²)λ′²)/λ² = O(δt); so δte_t = β(1+q)+q/T, q = O(δtT/(1+T)), q′ = O(δt(1+T)^{−2}), (q/T)′ = O(δt(1+T)^{−2}).
 (iii) *Symmetry.* For t = 0, n = 4, in the variables z and z* (C = N²−z*², 1−δC = δz*², C = N²(1−δz*²)) the kernel is
  𝒦₀(z,z*) = k(T)[1−8δ²(δT)z²z*²(1−δz²)^{−2}(1−δz*²)^{−2}], T = N²−z²−z*² > 0, k(T) = T^{−1/2}(1+T)^{−3/2},
 **symmetric in (z,z*)**. We write 𝒦_t(z,z*) for the kernel in (3.1) with n = 4; 𝒦_t = 𝒦₀ for |z| ≥ Λ.
@@ -95,7 +97,7 @@ Fix bases: F₀^t, F₁^t of the null solutions of L_t, with initial data (α₀
 Let Λ ≤ z_♭ < N, z*_♭ := (N²−z_♭²)^{1/2}, and
  𝒲_{ij}(t) = ∫₀^{z*_♭}∫₀^{z_♭}ψ_i(z*)𝒦_t(z,z*)F_j^t(z)dz dz*, i,j = 0,1 (𝒦_t := 0 for T ≤ 0). (4.2)
 
-**Lemma 8.** *Assume that A₄(0) is injective. Then for t₀ ∈ [−1,1] and t near t₀ there are splittings as in Section 2 for A₄(t) with d = 2 and E(t) = 𝒲(t) (up to constant invertible factors). In particular A₄(t) is injective if and only if det 𝒲(t) ≠ 0. So p₄ = sgn(det 𝒲(t₋)·det 𝒲(t₊)) if both are ≠ 0.*
+**Lemma 8.** *Assume that A₄(0) is injective. Then for t₀ ∈ [−1,1] and t near t₀ there are splittings as in Section 2 for A₄(t) with d = 2 and E(t) = 𝒲(t). In particular A₄(t) is injective if and only if det 𝒲(t) ≠ 0. So p₄ = sgn(det 𝒲(t₋)·det 𝒲(t₊)) if both are ≠ 0.*
 
 *Proof.* Let 𝒳 = 𝓔₄∩H^k, 𝒴 = 𝓔₄∩H^{k+1/2}. By (3.1) A₄(t) is 𝒜_t: 𝒳 → 𝒴 up to multiplication by smooth positive functions (of the point and of the plane), analytic in t; we work with 𝒜_t. Let
  𝒳₁ = {F ∈ 𝒳 : F = 0 for |z| < z_♭}, 𝒴₀ = {S ∈ 𝒴 : S = 0 for z* ≥ z*_♭, i.e. C ≤ z_♭²}, 𝒴₁ = {S ∈ 𝒴₀ : ∫₀^{z*_♭}ψ_iS dz* = 0, i = 0,1}.
@@ -117,7 +119,7 @@ The two functionals are linearly independent on 𝒴₀, as ψ₀, ψ₁ are lin
 Convolution with ℓ and differentiation give: (I−𝒯)Q = ∂_C(ℓ∗𝒜_tF), 𝒯Q := ∂_C(ℓ∗𝒮Q). (5.3)
 Here 𝒯Q(C) = ∫₀^C𝒩(C,a)Q(a)da, 𝒩(C,a) = ∫_a^Cℓ(C−D)∂_D[k₁(D−a)m(a,D)]dD (note k₁(0) = 0). Substitute D = a+(C−a)x and use (5.1): the integrand is (x(1−x))^{−1/2} times a smooth function. So 𝒩 is C^∞ in {0 < a ≤ C < N²}, up to the diagonal, and analytic in t; and for a ≤ C ≤ C₀ ≤ 1, C₀ ≤ Λ₀²,
  |(C∂_C)^i𝒩(C,a)| ≤ c_i∫₀¹(x(1−x))^{−1/2}a(a+(C−a)x)^{−2}dx ≤ c_i′(aC)^{−1/2}. (5.4′)
-For C ≤ N²/2: |m| ≤ c(Z/C²+δ1_{Z≤Λ²}), |∂_Cm| ≤ c(Z/C³+δ1_{Z≤Λ²}/(1+C)). (5.4)
+For C ≤ N²/2: |m| ≤ c(Z/C²+δ1_{Z≤Λ²}), |∂_Cm| ≤ c(Z/C³+δ1_{Z≤Λ²}/(1+C)), by (3.2). (5.4)
 Norm: ‖Q‖_* = sup|Q|/ω, ω(Z) = Z^{3/2} for Z ≤ 1, Z^{−2} for Z ≥ 1.
 
 **Lemma 9.** *There are N₀, c such that for N ≥ N₀, |t| ≤ 1, C_max ≤ N²/2: for every f on (0,C_max) with ‖f‖_* < ∞ the equation Q = 𝒯Q+f has exactly one solution with ‖Q‖_* < ∞, and ‖Q‖_* ≤ c‖f‖_*. For N²/2 < C_max < N² this holds with c depending on N, C_max. The case δ = 0, C_max = ∞ ("cylinder", m = 8Z/C²) is included.*
@@ -135,7 +137,7 @@ because ∫cos 4φ dφ = ∫cos 4φ sin²φ dφ = 0 and ∫x(1−x)(1−2x)dφ =
 
 ## 6. The cylinder (N = ∞)
 
-δ = 0: m = 8Z/C², C ∈ (0,∞). As in 5.3 the null solutions Q form a two-dimensional space 𝔑, and |Q| ≤ cZ^{−2} for Z ≥ 1. Write f(z) = 2zQ(z²), so ∫₀^∞f dz = ∫₀^∞Q dZ =: m₀(Q), ∫₀^∞z²f dz = ∫₀^∞ZQ dZ =: m₁(Q) (if convergent).
+δ = 0: m = 8Z/C², C ∈ (0,∞). As in 5.3 (with C_max = ∞) the null solutions Q form a two-dimensional space 𝔑, and |Q| ≤ cZ^{−2} for Z ≥ 1, because Q⁰ has compact support and ∂_C(ℓ∗𝒮Q⁰) = O(C^{−2}) by (5.5), as for Q_< in step C. Write f(z) = 2zQ(z²), so ∫₀^∞f dz = ∫₀^∞Q dZ =: m₀(Q), ∫₀^∞z²f dz = ∫₀^∞ZQ dZ =: m₁(Q) (if convergent).
 
 **Lemma 10.** (i) *If Q ∈ 𝔑, m₀(Q) = 0, then |Q| ≤ cZ^{−3}log(2+Z) for Z ≥ 1; so m₁(Q) converges.* (ii) *If moreover m₁(Q) = 0, then Q = 0.* (iii) *There is a basis Q₀, Q₁ of 𝔑 with m₀(Q₀) ≠ 0, m₀(Q₁) = 0, m₁(Q₁) ≠ 0.*
 *Proof.* (i) S := 𝒮Q = k∗Q satisfies |S(D)| ≤ cD^{−3}log D, |S′(D)| ≤ cD^{−3} for D ≥ 2, S is bounded, and ∫₀^∞S = ∫k·∫Q = 2m₀(Q) = 0. Q = ∂_C(ℓ∗S) is given by (5.5). The first three terms are O(C^{−3}log C). In the last one replace ℓ₁′(C−D) by ℓ₁′(C); the error is ≤ cC^{−3}∫₀^{C/2}D|S|dD = O(C^{−3}), and ℓ₁′(C)∫₀^{C/2}S = −ℓ₁′(C)∫_{C/2}^∞S = O(C^{−4}log C).
@@ -158,7 +160,7 @@ Let f̂₀, f̂₁ correspond to Q₀, Q₁. f̂₁ is even, smooth, decays, is 
 *Corner z, z* ≥ N/2:* |𝔎| ≤ ck(T), ∫∫k(T)dz dz* ≤ cN^{−2}log N (T ≍ N(a+a*) with a, a* the distances to the corner values). By (7.1) the contribution to 𝒲_{0j} is O(N^{−8}log N), to 𝒲_{1j} O(N^{−10}log³N).
 *Elsewhere* δT ≥ ¼, T^{−1} = O(δ), and with (3.2)
  N⁴𝔎 = (1−v−v*)^{−2}T₄[1+½t(1−v−v*)g″(z)]+δ·E₁, where T₄ = 1−8vv*(1−v−v*)(1−v)^{−2}(1−v*)^{−2};
-the first term is a smooth function of (v,v*) with coefficients depending on z through g″(z), and E₁ is bounded together with ∂_{v*}E₁ (explicit formula for r_t, T = N²(1−v−v*)). So
+the first term is a smooth function of (v,v*) with coefficients depending on z through g″(z), and E₁ is bounded together with ∂_{v*}E₁: k(T)T² = (1+1/T)^{−3/2}, 1/T = δ/(1−v−v*), and by (3.2) δT(e_t−½g″) = O(δ), ∂_{v*}[δT(e_t−½g″)] = −(e_t−½g″)−T∂_Te_t = O(δ). So
  N⁴𝔎(z,z*) = a_t(z)+O(v+v*+δ), a_t := 1+½tg″(z), (7.2)
  N⁴[𝔎(z,z*)−𝔎(z,0)] = (1+a_t(z))v*+O(v*(v+v*+δ)). (7.3)
 [At v = 0: (1−v*)^{−2}+½tg″(1−v*)^{−1} = a_t+(2+½tg″)v*+O(v*²).]
@@ -177,7 +179,7 @@ The bodies: K₁ = L_t is an ellipsoid of revolution with semi-axes 1, 1, √(1+
 
 ## 8. Checks
 
-*Consistency with known positive results.* (1) Two bodies of revolution with a common axis and equal perimeters coincide (R. Howard, F. Nazarov, D. Ryabogin, A. Zvavitch). In our setting this is the injectivity of mode 0 (5.4), and it is used in the proof; K₂ is outside this class. (2) At the ball the derivative is R, which is injective. Our bodies are far from the ball: N is large. (3) Polytopes (V. Yaskin): our bodies are smooth.
+*Consistency with known positive results.* (1) Uniqueness is known in the class of bodies of revolution (R. Howard, F. Nazarov, D. Ryabogin, A. Zvavitch; see Section 9). In our setting the infinitesimal version is the injectivity of mode 0 (5.4), which is proved here and used; K₂ is outside this class. (2) At the ball the derivative is R, which is injective. Our bodies are far from the ball: N is large. (3) Polytopes (V. Yaskin): our bodies are smooth.
 
 *Why n = 4.* A plane sees only the latitudes |z| ≤ √C, so in mode n the equation determines F step by step from the equator, up to ⌊n/2⌋ free parameters (the powers z^{n−2}, z^{n−4}, …, ≥ 0, on which ∫₀^{π/2}sin^jφ cos nφ dφ vanishes). For n = 0, 1 there is no freedom, so these modes are never singular. For n = 2, 3 there is one null solution; for the cylinder it is Q = k (n = 2) and Q = k∗k∗k (n = 3), a positive function, and the analogue of the condition ∫a_tf̂₁ = 0 (with a_t > 0) cannot hold. For n = 4 there are two null solutions, and the relevant one has ∫f̂₁ = 0, so it changes sign. This paragraph is an explanation and is not used in the proof.
 
@@ -185,8 +187,8 @@ The bodies: K₁ = L_t is an ellipsoid of revolution with semi-axes 1, 1, √(1+
 - `kernel_check.py`: formula (3.1) against finite differences of the lengths of the sections, n = 0 and n = 4, N = 3, 6, t = 0, 0.7, −1: agreement to 10^{−8} (n = 0) and 10^{−4} or better (n = 4; the test function is not smooth at the poles). Symmetry of the kernel: 10^{−15}.
 - `limit_check.py`: N^{10}det 𝒲(t) for the family of Section 3, supp g = {0.7 ≤ |z| ≤ 2.7}. For N = 6, 12, 24, 48, 96 the slope in t is 0.0108, 0.0074, 0.0062, 0.0060, 0.0061; Proposition 12 predicts 0.0047, 0.0055, 0.0057, 0.0059, 0.0061 on the same grids. The value at t = 0 is −0.59, −0.050, −0.0086, −0.0020, −0.0005, so it tends to 0. The sign change is seen for N = 48 (0 < t < ½) and N = 96.
 - `cylinder.py`: the null solutions of the cylinder; f̂₁ < 0 for z < 0.8, > 0 after that, tails z^{−3} (f̂₀) and z^{−5} (f̂₁).
-- `cones.py`: an independent method (stretched double cones with rounded equator and tips, not close to ellipsoids). For the gauge (|x′|²+0.04x₃²/h²)^{1/2}+(x₃²/h²+0.04|x′|²)^{1/2} the determinant of mode 4 is positive for h ≤ 3 and negative for h ≥ 5. So kernels also occur for moderately elongated bodies.
-- Earlier scans of truncated Galerkin determinants gave sign changes that disappeared for larger matrices; they were discarded.
+- `galerkin_check.py`, `cones.py`: bodies that are not close to ellipsoids, with gauge (|x′|²+0.04x₃²/h²)^{1/2}+(x₃²/h²+0.04|x′|²)^{1/2} (double cones with rounded equator and tips). Two independent methods give a kernel in mode 4 at the same height: h = 4.111 from null solutions started at the equator, h = 4.1108 from a Galerkin matrix with functions that are smooth on the whole sphere (the same for 30, 50, 70 functions; the smallest singular value changes its sign there). So kernels occur already for moderately elongated bodies. `cones.py`: signs of the determinant for other roundings; it changes with h if the equator is sharp enough. (The first method needs the regularity to be tested close to the pole; tested at distances 0.13 and 0.03 it gives 4.21.)
+- Earlier scans with small Galerkin matrices for very long bodies gave sign changes that disappeared for larger matrices; they were discarded.
 
 *Not claimed.* No explicit N, no explicit pair, no value of n_*; nothing about the case where K₁ is a ball.
 
@@ -196,6 +198,6 @@ The bodies: K₁ = L_t is an ellipsoid of revolution with semi-axes 1, 1, √(1+
 
 *Literature* (web, arXiv and citation search, 06:32–06:33 PT, after the proofs were written; no text from an older copy of this repository appeared). A negative or positive answer to the question for all origin-symmetric convex bodies was not found.
 - R. J. Gardner, *Geometric Tomography*, 2nd ed., Problem 7.6; stated as open in the surveys of D. Ryabogin, V. Yaskin, A. Zvavitch (*Harmonic analysis and uniqueness questions in convex geometry*) and of M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin (*Analysis and geometry near the unit ball*, Problems 3 and 4).
-- Positive results: bodies of revolution of class C¹ (Howard, Nazarov, Ryabogin, Zvavitch); an infinitesimal version near the ball (A. Rusu); polytopes (V. Yaskin, J. Math. Anal. Appl. 371 (2010), 447–453).
+- Positive results, as reported in the two sources just quoted and in V. Yaskin's paper (the originals were not checked): star bodies of revolution of class C¹ (Howard, Nazarov, Ryabogin, Zvavitch; the survey says for the problem in this class, Yaskin's paper says for the comparison with a ball); an infinitesimal version near the ball (Rusu); polytopes (V. Yaskin, J. Math. Anal. Appl. 371 (2010), 447–453).
 - D. Ryabogin, V. Yaskin (arXiv:1201.0544): a negative answer without the symmetry assumption.
 - Theorem 1 answers the uniqueness question (Problem 4 of the survey). The question whether a body all of whose central sections have the same perimeter is a ball (Problem 3) is not touched.

@@ -73,3 +73,10 @@ For superharmonic $f$ this is the additivity of the Riesz measure. With it, the 
 2. §3: (3.1) in the whole range $r<|y|<R$, and the choice of $R$.
 
 *Literature:* Corollary 2 and Theorems 1, 3 were not found in the literature (searches of 22 December 2026, see the first file). Theorem 1 is a discrete version of the monotonicity of the flux of a superharmonic function through spheres.
+
+## Errata after the audit
+
+22 December 2026, 06:36 PT. Hostile audit (`audit_hostile_A5.md`) and blind reconstruction (`blind_reconstruction_A5.md`, level 1): Theorem 1, Lemma 4, Corollary 2 and Theorem 3 are VALID. No change in a proof is needed.
+- E1 (cosmetic). §6, item 4: for $n=3$ the number $1-z(a_1)$ vanishes at $\lambda=0.0127$, not $0.0125$. Nothing depends on it.
+- E2 (remark of the blind reconstruction). In Theorem 1 one may take $\lambda_0=1$: for $\lambda_0<\lambda\le1$ use $\beta(\lambda_0)$, since $g$ increases with $\lambda$.
+- E3. The status line "not yet audited" refers to the time of writing. The result is item (xv) of the sheet N029.

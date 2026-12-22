@@ -23,8 +23,8 @@ No smoothness and no closeness to a ball is assumed. Theorem 1 is the affirmativ
 
 | Statement | Tag |
 |---|---|
-| Theorem 1 | [proved]; one inequality between elementary functions of two real variables on a compact set is verified by interval arithmetic (`code_A/verify_boxes.py`, 1420 boxes) and, independently, by the 16-line Table 1 that can be checked with a pocket calculator |
-| Theorem 2 | [proved]; same, interval arithmetic only (1908 boxes) |
+| Theorem 1 | [proved]; one inequality between elementary functions of two real variables on a compact set, (7.2), is verified by interval arithmetic (`code_A/verify_boxes.py`, 4508 boxes); for $Q\le80$ it can also be checked by hand with Table 1 (23 lines) |
+| Theorem 2 | [proved]; the corresponding inequality (7.3) by interval arithmetic (3265 boxes) |
 | Proposition 3 | [proved] |
 | Tests of all lemmas on explicit bodies of revolution (Section 8) | [numerical], not part of the proof |
 | The same statement for the condition $\rho(\theta)^p+\rho(-\theta)^p=$ const, $1<p<2$ | [numerical], not claimed |
@@ -118,27 +118,29 @@ $$2\mu^3Qa^2\ge b^3J_1^+\ \Longrightarrow\ f_1(a,w)\ge Qa^2+\frac{b^4(3\mu-2\var
 for all $w\ge1$. And for $p=1$, $\varrho_3\le\varrho_2=1-\frac34qb\le\varrho_1\le1$ (as $b\ge1\ge a$), so by the inequality of the arithmetic and geometric means ($\frac12Qa^2w$ twice and the last term)
 $$f_1(a,w)\ge Qa^2w+\frac{b^4}{4\varrho_1^2w^2}\ge3\Big(\frac{Qa^2b^2}{4\varrho_1}\Big)^{2/3}.\tag{5.5}$$
 
-## 6. Two bounds that do not depend on $Q$
+## 6. An a priori bound for $r$, and a lower bound for $d$ when $Q$ is large
 
-**Lemma 7.** (a) $2r^2<4$ if $p=1$, and $2r^2<2.62$ if $p=2$. (b) $d\ge2-\sqrt3$ if $p=1$, and $d^2>0.1196$ if $p=2$.
+**Lemma 7.** (a) If $p=1$, then $2r^2\le U(d):=(2-d)^2+\frac4\pi d(2-d)<4$, and $U$ is decreasing on $[0,1]$. If $p=2$, then $2r^2<2.62$.
+
+(b) Let $Q>9$, $\gamma=1-3q\in(0,1)$, $\lambda=2\gamma(1-q)\in(0,2)$. Then
+$$d\ \ge\ m_2(Q):=\Big(1+\lambda\log2+\frac{\lambda^2}{2-\lambda}\Big)^{-1/\gamma}.$$
 
 *Proof.* (a) Let $\rho_K(-e)=d$. The ball $dB$ lies in $K$ and touches $\partial K$ at $-de$, so $K\subset\{y:\langle y,e\rangle\ge-d\}$. By (H1) $K\subset RB$ with $R=2-d$ for $p=1$ and $R=\sqrt{2-d^2}$ for $p=2$. For $u\perp e$ this gives $\pi r^2\le\frac\pi2R^2+2Rd$.
-For $p=1$: $\frac\pi2(2-d)^2+2d(2-d)=2\pi-(2\pi-4)d-(2-\frac\pi2)d^2<2\pi$. For $p=2$, with $d=\sqrt2\sin\phi$: $2r^2\le2-d^2+\frac4\pi d\sqrt{2-d^2}=1+\cos2\phi+\frac4\pi\sin2\phi\le1+\sqrt{1+16/\pi^2}<2.62$.
+For $p=1$ this is $2r^2\le U(d)$, and $U(d)=4-(4-\frac8\pi)d-(\frac4\pi-1)d^2$. For $p=2$, with $d=\sqrt2\sin\phi$: $2r^2\le2-d^2+\frac4\pi d\sqrt{2-d^2}=1+\cos2\phi+\frac4\pi\sin2\phi\le1+\sqrt{1+16/\pi^2}<2.62$.
 
-(b) Let $S=4$ for $p=1$, $S=2.62$ for $p=2$. By (a) and Lemma 1(b), $s_K<S$ almost everywhere. We show $d\ge\sqrt S-\sqrt{S-1}$: the near side of $K$ is not nearer to $o$ than the near side of the sphere of radius $\sqrt S$ that cuts the unit sphere in a great circle.
-Let $\tau=S^{-1/2}$. In $\Omega$, (3.2) gives $\det B\ge\tau^2\rho_K^2(1+x)^2$, so, with $\rho=\rho_K$,
-$$-\Delta F=2+x-\operatorname{tr}B\le2(1-\tau\rho)+(1-2\tau\rho)x .$$
-Let $g(0)=0$, $g'(F)=\exp(F+2\tau(e^{-F}-1))$, and $G=g(F)$. Then $g''=(1-2\tau\rho)g'$ and $-\Delta G=-g'\Delta F-g''x\le H(G)$ in $\Omega$, where $H(G):=2g'(F)(1-\tau\rho)$. One finds
-$$H'(G)=2-4\tau\rho(1-\tau\rho)\in[1,2).$$
-*Model.* Let $\rho_0(t)=\sqrt{1+(S-1)t^2}-\sqrt{S-1}\,t$, $0\le t\le1$. In direction $\theta$ with $\langle\theta,e_0\rangle=t$ this is the radial function of the sphere of radius $\sqrt S$ with centre $-\sqrt{S-1}\,e_0$. For this sphere all inequalities above are equalities ($s=S$, $B$ is a multiple of $I$), so $G_0=g(-\log\rho_0)$ satisfies $-((1-t^2)G_0')'=H(G_0)$, that is
-$(1-t^2)G_0'(t)=\int_t^1H(G_0)ds$, and $G_0(0)=0$.
+(b) By the proof of Lemma 3 and Bernoulli's inequality, $-\Delta F\le2+x-2q(1+x)^{3/2}\le2(1-q)+\gamma x$ in $\Omega$, $x=|\nabla F|^2$. Let $V=\rho_K^{-\gamma}=e^{\gamma F}$. Then $-\Delta V=\gamma V(-\Delta F-\gamma x)\le\lambda V$ in $\Omega$. Put $G=V-1$, so $\Omega=\{G>0\}$ and $-\Delta G\le\lambda(1+G)$ in $\Omega$.
 
-*Rearrangement.* Let $\mu(\tau_1)=|\{G>\tau_1\}|$ and $v(t)=\sup\{\tau_1\ge0:\mu(\tau_1)>2\pi(1-t)\}$ ($\sup\emptyset=0$) for $0\le t\le1$. $v$ is continuous and non-decreasing, $v(0)=0$, and by (4.2) with $M(\tau_1)\le\int_{\{G>\tau_1\}}H(G)$ and $\mu(v(t))=2\pi(1-t)$ (where $v>0$) it is locally Lipschitz on $[0,1)$ with
-$$(1-t^2)v'(t)\le\int_t^1H(v(s))\,ds\qquad\text{for almost every }t;$$
-so $v$ is Lipschitz on $[0,1]$. *Comparison.* Let $z=v-G_0$, $Y(t)=\int_t^1(H(v)-H(G_0))ds$. By the mean value theorem $H(v)-H(G_0)=hz$ with $1\le h<2$. So $Y'=-hz$, $(1-t^2)z'\le Y$, $z(0)=0$, $Y(1)=0$. Multiply by $Y^+/(1-t^2)$ and integrate:
-$$\int_0^1\frac{(Y^+)^2}{1-t^2}dt\ge\int_0^1z'Y^+dt=-\int_0^1z(Y^+)'dt=\int_0^1\frac{((Y^+)')^2}h\,dt .$$
-For Lipschitz functions $y$ on $[0,1]$ with $y(1)=0$ we have $\int_0^1y'^2\ge2\int_0^1\frac{y^2}{1-t^2}$: put $y=(1-t^2)k$; then $\int y'^2=\int(1-t^2)^2k'^2+2\int(1-t^2)k^2$. Since $\frac1h>\frac12$, we conclude $(Y^+)'=0$, $Y^+=0$. Then $z'\le0$ and $z\le0$, so $G\le v(1)\le G_0(1)$, that is $\rho_K\ge\rho_0(1)=\sqrt S-\sqrt{S-1}$ in $\Omega$.
-For $S=4$ this is $2-\sqrt3$; for $S=2.62$ its square is $0.1196\ldots$ $\square$
+*Rearrangement.* Let $\mu(\tau)=|\{G>\tau\}|$ and $v(t)=\sup\{\tau\ge0:\mu(\tau)>2\pi(1-t)\}$ for $0\le t\le1$ (with $\sup\emptyset=0$). $\mu$ is strictly decreasing on $[0,\max G]$ because $G$ is continuous on the connected set $S^2$ and $G\le0$ somewhere; so $v$ is continuous and non-decreasing, $v(0)=0$, $v(1)=\max G$, and
+$\mu(v(t))\le2\pi(1-t)\le\mu(\tau)$ for $\tau<v(t)$. By (4.2), for $t_1<t_2$, $2\pi(t_2-t_1)\ge\int_{v(t_1)}^{v(t_2)}\frac{\mu(4\pi-\mu)}{M}d\tau$, and $M(\tau)\le\lambda\int_{\{G>\tau\}}(1+G)d\sigma$. So $v$ is locally Lipschitz on $[0,1)$. At a point $t$ with $v'(t)>0$ we have $\mu(v(t))=2\pi(1-t)$ (otherwise $v$ is constant to the right of $t$) and
+$\int_{\{G>v(t)\}}(1+G)d\sigma=2\pi\int_t^1(1+v)ds$. Divide by $t_2-t_1$ and let $t_2\downarrow t_1=t$:
+$$(1-t^2)\,v'(t)\le\lambda\int_t^1(1+v(s))\,ds\qquad\text{for almost every }t\in(0,1);\tag{6.1}$$
+the right side is $O(1-t)$, so $v$ is Lipschitz on $[0,1]$.
+
+*Comparison.* Let $\phi(t)=\lambda\log(1+t)+\frac{\lambda^2t}{2-\lambda}$. As $\log(1+s)\le s$,
+$$\lambda\int_t^1(1+\phi)ds\le\lambda(1-t)+\lambda^2\Big(1+\frac\lambda{2-\lambda}\Big)\frac{1-t^2}2=\lambda(1-t)+\frac{\lambda^2(1-t^2)}{2-\lambda}=(1-t^2)\phi'(t).$$
+So $z=v-\phi$ satisfies $(1-t^2)z'\le Y:=\lambda\int_t^1z\,ds$, with $z(0)=0$, $Y(1)=0$, $Y'=-\lambda z$. Multiply by $Y^+/(1-t^2)$ and integrate by parts:
+$$\int_0^1\frac{(Y^+)^2}{1-t^2}dt\ \ge\ \int_0^1z'Y^+dt=-\int_0^1z\,(Y^+)'dt=\frac1\lambda\int_0^1((Y^+)')^2dt .$$
+For every Lipschitz function $y$ on $[0,1]$ with $y(1)=0$ we have $\int_0^1y'^2\ge2\int_0^1\frac{y^2}{1-t^2}$: with $y=(1-t^2)k$ an integration by parts gives $\int y'^2=\int(1-t^2)^2k'^2+2\int(1-t^2)k^2$. As $\lambda<2$, both facts together give $Y^+=0$. So $z'\le0$, $z\le0$, and $d^{-\gamma}=1+v(1)\le1+\phi(1)$. $\square$
 
 ## 7. End of the proofs
 
@@ -156,54 +158,60 @@ On the other hand, $(1-e^{-s})^2\le s^2-s^3+\frac7{12}s^4$ for $0\le s\le6$ and 
 $$D_1(\eta)\le(4L_2+2L_1)\eta^2-(8L_3+4L_2)\eta^3+\big(\tfrac{28}3L_4+\tfrac{16}3L_3\big)\eta^4<\eta^2(1.526-1.562\,\eta+1.074\,\eta^2).$$
 The difference of the two bounds is $\eta^2(0.1075+0.1301\eta-0.0228\eta^2)>0$. This contradicts (7.1).
 
-**Case $9/4\le Q\le29$.** By (4.4) and Lemma 7, $a\ge d\ge m(Q):=\max(4^{-\eta},2-\sqrt3)$. The inequality
-$$f_1(a,w)>2+2D_1(\eta)\qquad(\tfrac94\le Q\le29,\ m(Q)\le a\le1,\ w\ge1)\tag{7.2}$$
-contradicts (7.1). It is verified with (5.4) in interval arithmetic by `code_A/verify_boxes.py`. It also follows from Table 1. *How to read the table.* $D_1$ and $\eta$ increase with $Q$; $a_1=m(Q_1)$, $q_1=Q_1^{-1/2}$. In the first part, for $Q_0\le Q\le Q_1$ and $a_1\le a\le1$, (5.4) is applied with the given $\mu$: the condition holds because
-$c:=2\mu^3Q_0a^2-(2-a)^3J_1(q_1,a)^+$ is increasing in $a$ and positive at $a_1$ ($J_1$ decreases in $q$ and, for $q<\frac23$, in $a$), and then $f_1\ge R(a):=Q_0a^2+\frac{(2-a)^4(3\mu-2+q_1a)}{4\mu^3}$. As $R''\ge2Q_0$ on $[a_1,1]$ (which holds if $9\mu-6-4q_1+5q_1a_1\ge0$), $R\ge R(a_1)-\frac{(R'(a_1)^-)^2}{4Q_0}$; this is the entry "lower bound".
-In the second part the lower bound is $3\big(\frac{Q_0a_1^2(2-a_1)^2}{4-2q_1a_1}\big)^{2/3}$, from (5.5), because $a(2-a)$ and $1/(4-2qa)$ increase with $a$. $D_1(\eta)=1-2I(2\eta)+I(4\eta)+\frac\eta2(1-I(4\eta))$, $I(m)=\int_1^2t^{-m}dt=\frac{1-2^{1-m}}{m-1}$.
+**Case $9/4\le Q\le10^6$.** Let $m(Q)=4^{-\eta}$ for $Q\le9$ and $m(Q)=\max(4^{-\eta},m_2(Q))$ for $Q>9$. By (4.4) and Lemma 7, $a\ge d\ge m(Q)$ and $2r^2<4$. The inequality
+$$f_1(a,w)>\min\{2+2D_1(\eta),\,4\}\qquad(\tfrac94\le Q\le10^6,\ m(Q)\le a\le1,\ w\ge1)\tag{7.2}$$
+therefore contradicts Lemmas 5–7. It is verified in interval arithmetic by `code_A/verify_boxes.py`: the program covers the set of the $(Q,a)$ by boxes, chooses a number $\mu$ on each box, and checks the condition and the bound of (5.4) on the whole box. $D_1(\eta)=1-2I(2\eta)+I(4\eta)+\frac\eta2(1-I(4\eta))$ with $I(m)=\int_1^2t^{-m}dt=\frac{1-2^{1-m}}{m-1}$.
 
-**Table 1** (lower bounds are rounded down, the last column is rounded up).
+For $Q\le80$ Table 1 gives a second verification that needs only a calculator. *How to read it.* (4.1), Lemma 5 and Lemma 7(b) use only the inequality $s_K\le Qh_K^2$ on $U$, so they remain true if $Q$ is replaced there by a larger number. Let $Q_0\le Q\le Q_1$, $q_1=Q_1^{-1/2}$, $a_1=m(Q_1)$. Then $d\ge a_1$, the last column, $\min\{2+2D_1(\eta(Q_1)),U(a_1)\}$, is an upper bound of $2r^2$, and in Lemma 6 we may write $q_1$ for $q$ and $Q_0$ for the factor $Q$ in front of $a^2$.
+*Lines with $\mu$:* for $a_1\le a\le1$ the condition in (5.4) holds, because $c(a)=2\mu^3Q_0a^2-(2-a)^3J_1(q_1,a)^+$ is increasing in $a$ ($J_1$ is decreasing in $a$ for $q<\frac23$) and positive at $a_1$. So $f_1\ge R(a):=Q_0a^2+\frac{(2-a)^4(3\mu-2+q_1a)}{4\mu^3}$. As $R''\ge2Q_0$ on $[a_1,1]$
+(this holds if $9\mu-6-4q_1+5q_1a_1\ge0$), $R\ge R(a_1)-\frac{(R'(a_1)^-)^2}{4Q_0}$; this is the entry "lower bound". *Lines without $\mu$:* the lower bound is $3\big(\frac{Q_0a_1^2(2-a_1)^2}{4-2q_1a_1}\big)^{2/3}$, from (5.5), because $a(2-a)$ and $1/(4-2q_1a)$ increase with $a$.
 
-| $Q_0$ | $Q_1$ | $\mu$ | $a_1$ | $c(a_1)$ | lower bound of $f_1$ | $2+2D_1(\eta(Q_1))$ |
+**Table 1** (lower bounds are rounded down, the last column is rounded up; `code_A/table1.py`).
+
+| $Q_0$ | $Q_1$ | $\mu$ | $a_1$ | $c(a_1)$ | lower bound of $f_1$ | upper bound of $2r^2$ |
 |---|---|---|---|---|---|---|
-| 2.25 | 2.4 | 0.79 | 0.6117 | 0.8302 | 2.2788 | 2.2728 |
-| 2.4 | 2.6 | 0.80 | 0.5906 | 0.8489 | 2.3108 | 2.3061 |
-| 2.6 | 2.85 | 0.82 | 0.5682 | 0.7838 | 2.3549 | 2.3439 |
-| 2.85 | 3.2 | 0.84 | 0.5426 | 0.6649 | 2.4039 | 2.3909 |
-| 3.2 | 3.75 | 0.86 | 0.5114 | 0.4501 | 2.4650 | 2.4530 |
-| 3.75 | 4.75 | 0.89 | 0.4722 | 0.0971 | 2.5490 | 2.5401 |
+| 2.25 | 2.4 | .79 | 0.6117 | 0.8302 | 2.2788 | 2.2728 |
+| 2.4 | 2.6 | .80 | 0.5906 | 0.8489 | 2.3108 | 2.3061 |
+| 2.6 | 2.85 | .82 | 0.5682 | 0.7838 | 2.3549 | 2.3439 |
+| 2.85 | 3.2 | .84 | 0.5426 | 0.6649 | 2.4039 | 2.3909 |
+| 3.2 | 3.75 | .86 | 0.5114 | 0.4501 | 2.465 | 2.453 |
+| 3.75 | 4.75 | .89 | 0.4722 | 0.0971 | 2.549 | 2.5401 |
 | 4.75 | 6.5 | 1 | 0.4306 | 0.0198 | 2.6534 | 2.6445 |
 | 6.5 | 7.9 | 1 | 0.4093 | 0.0221 | 2.9227 | 2.7028 |
 | 7.9 | 9 | 1 | 0.3968 | 0.0572 | 3.1139 | 2.7391 |
-| 9 | 10 | | 0.3867 | | 2.8646 | 2.7693 |
-| 10 | 12 | | 0.3674 | | 2.8990 | 2.8299 |
-| 12 | 15 | | 0.3401 | | 3.0009 | 2.9216 |
-| 15 | 17.5 | | 0.3190 | | 3.2380 | 2.9985 |
-| 17.5 | 21 | | 0.2916 | | 3.2386 | 3.1066 |
-| 21 | 25 | | 0.2679 | | 3.3157 | 3.2301 |
-| 25 | 29 | | 0.2679 | | 3.7195 | 3.3532 |
+| 9 | 10 |  | 0.3867 |  | 2.8646 | 2.7693 |
+| 10 | 12 |  | 0.3674 |  | 2.899 | 2.8299 |
+| 12 | 15 |  | 0.3401 |  | 3.0009 | 2.9216 |
+| 15 | 17.5 |  | 0.319 |  | 3.238 | 2.9985 |
+| 17.5 | 21 |  | 0.2916 |  | 3.2386 | 3.1066 |
+| 21 | 27.5 | 1.32 | 0.2468 | 0.1045 | 3.3403 | 3.3071 |
+| 27.5 | 32.5 | 1.34 | 0.2214 | 0.0486 | 3.4892 | 3.4603 |
+| 32.5 | 37 | 1.34 | 0.2092 | 0.0199 | 3.6185 | 3.5969 |
+| 37 | 40.5 | 1.34 | 0.2012 | 0.1152 | 3.7301 | 3.6965 |
+| 40.5 | 45.5 | 1.36 | 0.1914 | 0.0329 | 3.7257 | 3.7118 |
+| 45.5 | 52 | 1.38 | 0.1807 | 0.0078 | 3.7426 | 3.7284 |
+| 52 | 60 | 1.40 | 0.17 | 0.0582 | 3.774 | 3.7449 |
+| 60 | 71.5 | 1.43 | 0.1578 | 0.0923 | 3.7685 | 3.7637 |
+| 71.5 | 80 | 1.41 | 0.1505 | 0.1494 | 3.9654 | 3.775 |
 
-**Case $Q\ge29$.** For $2-\sqrt3\le a\le1$: $ab=a(2-a)\ge(2-\sqrt3)\sqrt3=2\sqrt3-3$. By (5.5) with $\varrho_1\le1$, $f_1\ge3\big(\frac{29}4(2\sqrt3-3)^2\big)^{2/3}=4.037\ldots>4>2r^2$, which contradicts (7.1).
+**Case $Q\ge10^6$.** Then $q\le10^{-3}$, $2-\lambda=2q(4-3q)$, $1+\lambda\log2+\frac{\lambda^2}{2-\lambda}\le2.387+\frac{4}{2q(4-3q)}\le\frac{0.503}q$ and $\frac1\gamma\le1+3.01q$. So $m_2(Q)\ge\frac q{0.503}\exp(-3.01\,q\log\frac{0.503}q)\ge1.95\,q$ (the exponent is monotone in $q$). For $1.95q\le a\le1$ we get $Qa^2b^2\ge(1.95\cdot1.99)^2>15$, and (5.5) with $\varrho_1\le1$ gives $f_1\ge3(15/4)^{2/3}>7>2r^2$, a contradiction.
 
 So $\rho_K\equiv1$. $\square$ (Theorem 1)
 
 ### 7.2 Theorem 2 ($p=2$)
 
-Now $a\ge d^2\ge16^{-\eta}$ and $a>0.1196$.
+Now $a\ge d^2\ge m(Q)^2$; in particular $a\ge16^{-\eta}$.
 
 **Case $1<Q\le100/81$** ($\eta\le\frac1{10}$). We go back to (5.2), (5.3). There $a\ge16^{-1/10}>\frac34$, so $\kappa=\frac ab>\frac35$. We claim $\tilde t^{5/2}(1-\frac12qA)\ge W$. As $A=2-b/\tilde t$, the left side is $(1-q)\tilde t^{5/2}+\frac12qb\,\tilde t^{3/2}\ge(1-q)(1+\frac52\kappa^2x)+\frac12qb(1+\frac32\kappa^2x)$. Subtract $W=1+\frac32\kappa x-\frac12qa(1+\frac32x)$ and use $a+b=2$,
 $b\kappa^2+a=2\kappa$: the difference is at least $\eta\kappa x(\frac52\kappa-\frac32)\ge0$. Since $b=\ell^2\tilde t$ and $\ell^2=2-A$, (5.3) becomes $s_L(n_1)\ge\frac{(2-A)^3}{(2-qA)^2}$. Put $A'=2-A$, so $2-qA=A'+\eta A$. With $(1+z)^{-2}\ge1-2z+3z^2-4z^3$ $(z\ge0)$ and $Q\ge1+2\eta+3\eta^2$
 $$QA+\frac{A'^3}{(A'+\eta A)^2}\ \ge\ 2+6\eta^2\frac A{A'}-4\eta^3\frac{A^3}{A'^2}\ \ge\ 2+3.6\,\eta^2-0.4\,\eta^2,$$
 because $\frac34<A<1$. So $2r^2\ge2+3.2\eta^2$. But $\log(2-s)\le1-s$ and $1-t^{-4\eta}\le4\eta\log t$ give $D_2(\eta)\le2\eta^2(2\log2-1)<0.773\,\eta^2$. This contradicts Lemma 5.
 
-**Case $100/81\le Q\le9$.** The inequality $f_2(a,w)>2+2D_2(\eta)$ for $16^{-\eta}\le a\le1$, $w\ge1$ contradicts (7.1). It is verified with (5.4) in interval arithmetic by `code_A/verify_boxes.py`; there $D_2$ is replaced by the larger function obtained from $\log(1+y)\le y-\frac{y^2}2+\frac{y^3}3$.
-(The quotient of $\min f_2-2$ and $2D_2$ is at least $1.38$ in this range; it is smallest near $Q=3$.)
+**Case $100/81\le Q\le10^6$.** The inequality
+$$f_2(a,w)>\min\{2+2D_2(\eta),\,2.62\}\qquad(\tfrac{100}{81}\le Q\le10^6,\ m(Q)^2\le a\le1,\ w\ge1)\tag{7.3}$$
+contradicts Lemmas 5–7. It is verified with (5.4) in interval arithmetic by `code_A/verify_boxes.py`; there $D_2$ is replaced by the larger function obtained from $\log(1+y)\le y-\frac{y^2}2+\frac{y^3}3$. (The quotient of $\min f_2-2$ and $2D_2$ is at least $1.38$ for $Q\le9$; it is smallest near $Q=3$.)
 
-**Case $Q\ge9$.** Now $\varrho_1\le1$ and $\varrho_3\le\varrho_2\le\frac32$. With $v=\frac{3w-1}2\ge1$ we have $w=\frac{2v+1}3$ and
-$$f_2\ge\frac{Qa}3+\frac{2Qa}3v+\frac{b^3}{4v^2}\ge\frac{Qa}3+3\Big(\frac{Q^2a^2(2-a)^3}{36}\Big)^{1/3}=:\Lambda(a).$$
-The function $a^2(2-a)^3$ increases on $[0,\frac45]$ and decreases on $[\frac45,1]$ to the value $1$; so for $a_0\le a\le1$, if $a_0^2(2-a_0)^3\le1$, $\Lambda(a)\ge\Lambda(a_0)$.
-*If $9\le Q\le12$*, take $a_0=16^{-\eta(Q)}\le0.1575$. $Qa_0=\frac Q4\,16^{-Q/54}$ increases for $Q\le19$, so $Qa_0\ge9\cdot16^{-2/3}>1.417$ and $\Lambda(a_0)>0.472+3\big(\frac{1.417^2\cdot1.8425^3}{36}\big)^{1/3}>2.58$. But $2+2D_2(\eta)\le2+\eta(1-I(4\eta))\le2.45$ for $\eta\le\eta(12)=\frac{13}{18}$.
-*If $Q\ge12$*, take $a_0=\max(16^{-\eta(Q)},0.1196)$. Then $Qa_0\ge1.62$ (for $12\le Q\le14$ because $Q16^{-\eta(Q)}$ increases, for $Q\ge14$ because $0.1196\cdot14>1.67$), $a_0\le0.1351$, and $\Lambda(a_0)>0.54+3\big(\frac{1.62^2\cdot1.8649^3}{36}\big)^{1/3}>2.87>2.62>2r^2$. Both contradict (7.1).
+**Case $Q\ge10^6$.** As above $m_2(Q)\ge1.95q$, so $f_2\ge Qa\ge Qm_2(Q)^2\ge3.8>2.62>2r^2$, a contradiction.
 
 So $\rho_K\equiv1$. $\square$ (Theorem 2)
 
@@ -253,7 +261,7 @@ Standard tools: Talenti's method of level sets, the isoperimetric inequality on 
 1. Lemma 1(c), (d): the change between normals and directions for $C^{1,1}$ bodies, null sets, $s_L>0$ almost everywhere, and the choice of $\theta$ in Lemma 6 (all almost-everywhere statements at $\theta$, $N(\theta)$, $\tilde N(\theta)$ at once).
 2. Lemma 6: $h_K(n_1)^p\ge2-h_L(n_1)^p$, $a<1$, the use of (4.1) at $\theta\in\Omega$, and the algebra from $W/\tilde t$ to $J_p$.
 3. Lemma 3 for $Q\ge9$ and the definition of $Q$ as a supremum over $U$ only.
-4. Lemma 7(b): $1\le H'<2$, the rearranged inequality, the comparison argument, the weighted inequality.
+4. Lemma 7(b): the rearranged inequality (6.1), the comparison argument, the weighted inequality; Lemma 4 for $C^{1,1}$ functions.
 5. The final inequality: the code, or Table 1.
 
 ## 12. Proposed text for the sheet N110 (section "Our progress")
@@ -279,4 +287,4 @@ Bibliography: [RYZ12] D. Ryabogin, V. Yaskin, A. Zvavitch, *Harmonic analysis an
 
 ## 13. Code
 
-`code_A/verify_boxes.py`: the interval-arithmetic verification (output `verify_boxes.out`; less than a second). `code_A/table1.py`: Table 1. `code_A/test_bodies.py`: tests on bodies of revolution (output `test_bodies.out`).
+`code_A/verify_boxes.py`: the interval-arithmetic verification (output `verify_boxes.out`; about two seconds). `code_A/table1.py`: Table 1 (output `table1.out`). `code_A/test_bodies.py`: tests on bodies of revolution (output `test_bodies.out`).

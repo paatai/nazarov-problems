@@ -29,7 +29,7 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: \textbf{yes}. For every function $\omega(R)\to\infty$ there is a nonzero real function $F$ on $\R$, bounded, integrable and continuous, that vanishes off
 a set of finite measure and whose spectrum satisfies $|Q\cap(x-R,x+R)|\le\omega(R)$ for all $x\in\R$ and all $R\ge R_0$. In particular $Q$ can have uniform density zero. This is best possible: $\omega$ cannot be bounded (Benedicks). The question is answered as
-it is posed, for functions $F\in L^2(\R)$. The function $F$ is \emph{not} an indicator function; for $F=1_S$ the same question remains open. See Section~\ref{sec:ours}, also for earlier results on indicator functions.
+it is posed, for functions $F\in L^2(\R)$. The function $F$ is \emph{not} an indicator function; for $F=1_S$ the same question remains open. See Section~\ref{sec:ours}, also for what is known about indicator functions.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -155,7 +155,25 @@ occur there, and for pieces of bounded bandwidth in Aleksandrov's theorem on $L^
 
 \smallskip
 \noindent\emph{What remains open.} (1) \emph{Indicator functions:} is there a set $S$ with $0<|S|<\infty$ such that $1_S$ has a spectrum of uniform density zero, or at least $D^*(\operatorname{spec}1_S)<1$ (notation below)? The example of Nazarov and Olevskii for the density in $(-R,R)$ is an indicator
-function. The proof above gives none, since the pieces are smooth complex-valued functions. (2) Can the spectrum of $F$ lie in a set $\Lambda+[-W,W]$ with $\Lambda$ a Riesz skeleton as in (4) below?
+function. The proof above gives none, since $F$ is continuous. (2) Can the spectrum of $F$ lie in a set $\Lambda+[-W,W]$ with $\Lambda$ a Riesz skeleton as in (4) below?
+
+\smallskip
+\noindent\emph{What is known about indicator functions.} Two statements restrict them; they do not answer question~(1). (a) \emph{No additive correction of finite energy.} Let $0<|S|<\infty$. The set $U=\{\xi:\widehat{1_S}(\xi)\ne0\}$ is open and contains $0$.
+Let $\alpha:U\to\R$ be measurable, $\alpha(0)=0$, and $\alpha(\xi_1)+\alpha(\xi_2)=\alpha(\xi_3)+\alpha(\xi_4)$ whenever $\xi_i\in U$ and $\xi_1+\xi_2=\xi_3+\xi_4$. If $\int_U|\xi-\alpha(\xi)|\,|\widehat{1_S}(\xi)|^2\,d\xi<\infty$, then $\alpha(\xi)=\xi$ for all $\xi\in U$.
+(b) \emph{Free frequencies.} For $\nu\in\R^\N$ and integer sequences $n=(n_1,n_2,\dots)$ with finitely many nonzero terms put $n\cdot\nu=\sum_jn_j\nu_j$. Let $f_n\in H^1(\R)$, not all $0$, with $\sum_n\|f_n\|_{H^1}^2<\infty$. Let $\nu^{(1)},\nu^{(2)},\dots\in\R^\N$ be
+such that $|n\cdot\nu^{(k)}|\to\infty$ as $k\to\infty$ for every $n\ne0$, and such that for every $k$ the numbers $n\cdot\nu^{(k)}$ with $f_n\ne0$ have mutual distances at least $1$. Then the series $F_k(t)=\sum_nf_n(t)e^{i(n\cdot\nu^{(k)})t}$ converge in $L^2(\R)$, and at
+most finitely many $F_k$ are indicator functions. So a construction with square summable pieces of bounded bandwidth that works for all sufficiently large frequencies, like the one above, cannot give indicator functions. (On a single function (b) says nothing: every $1_S$
+with $|S|<\infty$ is a sum $\sum_{m\in\Z}f_m(t)e^{imt}$ with $\sum_m\|f_m\|_{H^1}^2<\infty$.)
+
+\noindent\emph{Proofs in brief.} (a) Let $F_s$ have the transform $e^{is\alpha}\widehat{1_S}$, $s\in\R$. In $\widehat{F_s^2}(\zeta)=\frac1{2\pi}\int\widehat F_s(\xi)\widehat F_s(\zeta-\xi)\,d\xi$ the phase $\alpha(\xi)+\alpha(\zeta-\xi)$ does not depend on $\xi$, and it is
+$\alpha(\zeta)$ if $\zeta\in U$. So $1_S^2=1_S$ implies $F_s^2=F_s$. Hence $G_s(t)=F_{-s}(t+s)$, with the transform $e^{is(\xi-\alpha(\xi))}\widehat{1_S}(\xi)$, is an indicator function, and $v(s-r):=\|G_s-G_r\|_2^2=\|G_s-G_r\|_1$. By the triangle inequality
+$v(s)\le n\,v(s/n)$, while the integral condition gives $v(r)=o(r)$ as $r\to0$. Hence $v=0$, and $\alpha(\xi)=\xi$ almost everywhere, hence everywhere on $U$. (b) If $F_k^2=F_k$ for infinitely many $k$, test this with $g(t)e^{-i(m\cdot\nu^{(k)})t}$, $g\in C_c(\R)$, and let $k\to\infty$. This gives
+$f_m=\sum_{n+n'=m}f_nf_{n'}$ for all $m$. So $\Phi(t,\theta)=\sum_nf_n(t)e^{in\cdot\theta}$ satisfies $\Phi^2=\Phi$ on $\R\times\mathbb T^\N$. For almost every $\theta$ the function $\Phi(\cdot,\theta)$ is in $H^1(\R)$, so it is continuous, tends to $0$ and has only the
+values $0$ and $1$. So $\Phi=0$.
+
+\noindent\emph{Credit.} Both statements are elementary, and new as far as we can tell. For $\alpha=0$, (a) is the known fact that $1_S\notin H^{1/2}(\R)$ \cite[Theorem~B.1]{BBM}. The functions $F_s$ and $1_S$ have the same triple correlation, and that $F_s$ is an indicator
+function is a variant of \cite[Proposition~2.7]{JK}; whether two sets of finite measure with the same triple correlation are translates of each other seems to be open \cite[Problem~2(b)]{JK}. Item~(1) below follows from (a): one may assume $0\in\Lambda$, and $\alpha(\xi)$ is
+the point of $\Lambda$ with $|\xi-\alpha(\xi)|\le W$.
 
 \subsection*{Earlier results: separated skeletons and indicator functions}
 These results were obtained before the theorem above. They restrict the spectra of indicator functions, and the supports of functions with spectrum in a separated set $\Lambda+[-W,W]$. For a closed set $Q\subset\R$ let
@@ -210,7 +228,7 @@ Olevskii \cite{AmO}, use known methods.
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-\noindent Audit records: \texttt{targets/density-zero-spectrum-3/AUDIT.md} (the theorem), \texttt{targets/density-zero-spectrum/AUDIT.md} (earlier results).\\
+\noindent Audit records: \texttt{targets/density-zero-spectrum-3/AUDIT.md} (the theorem; the two statements on indicator functions), \texttt{targets/density-zero-spectrum/AUDIT.md} (earlier results).\\
 Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Spectra on separated skeletons and a question of Nazarov and Olevskii} (\texttt{paper/density-zero-spectrum/main.pdf}, version~2.1, 22~pp.; final, passed two independent paper audits; written before the theorem above, so it calls the question open).\par}
 
 \small
@@ -232,6 +250,8 @@ Paper on the earlier results: Curated by Paata Ivanisvili, \emph{Spectra on sepa
 \bibitem{Ki} S.~V.~Kislyakov, \emph{Correction up to a function with sparse spectrum and uniformly convergent Fourier integral for the group $\R^n$}, J.\ Math.\ Sci.\ (N.Y.) \textbf{243} (2019), no.~6, 900--906.
 \bibitem{KO} G.~Kozma, A.~Olevskii, \emph{Menshov representation spectra}, J.\ Anal.\ Math.\ \textbf{84} (2001), 361--393; arXiv:math/0510616.
 \bibitem{Al} A.~B.~Aleksandrov, \emph{Spectral subspaces of $L^p$ for $p<1$}, Algebra i Analiz \textbf{19} (2007), no.~3, 1--75 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{19} (2008), no.~3, 327--374.
+\bibitem{BBM} J.~Bourgain, H.~Brezis, P.~Mironescu, \emph{Lifting in Sobolev spaces}, J.\ Anal.\ Math.\ \textbf{80} (2000), 37--86.
+\bibitem{JK} Ph.~Jaming, M.~N.~Kolountzakis, \emph{Reconstruction of functions from their triple correlations}, New York J.\ Math.\ \textbf{9} (2003), 149--164; arXiv:math/0207051.
 \bibitem{Na} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \end{thebibliography}
 \end{document}

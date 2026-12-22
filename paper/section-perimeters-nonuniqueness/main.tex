@@ -51,10 +51,10 @@
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
 
 \subjclass[2020]{Primary 52A15; Secondary 44A12, 45D05, 47J15, 58C15}
-\keywords{Geometric tomography, central section, perimeter, intrinsic volume, body of revolution, Funk transform, weighted Radon transform, bifurcation, Nash--Moser theorem, Volterra equation}
+\keywords{Geometric tomography, central section, perimeter, intrinsic volume, body of revolution, Funk transform, weighted Radon transform, bifurcation, Lyapunov--Schmidt reduction, Volterra equation}
 
 \begin{abstract}
-Gardner asked whether two origin-symmetric convex bodies in $\R^3$ coincide if their sections by every plane through the origin have equal perimeters. We show that the answer is negative. There are two such bodies, with smooth boundaries of positive curvature, whose sections by every plane through the origin have equal perimeters, although one of them is a body of revolution and the other one is not. Consequently, all images of the second body under rotations about the axis of the first one have the same perimeters of central sections. The proof is a bifurcation argument. At a body of revolution the linearized problem is a weighted Funk transform, an elliptic operator that splits into Fourier modes with respect to the angle of rotation. We show that the determinant of the fourth mode can have either sign for long bodies of revolution, which look like a circular cylinder with spherical ends. The Nash--Moser theorem and a degree argument then give the pairs. The case in which one of the two bodies is a ball remains open.
+Gardner asked whether two origin-symmetric convex bodies in $\R^3$ coincide if their sections by every plane through the origin have equal perimeters. We show that the answer is negative. There are two such bodies, with smooth boundaries of positive curvature, whose sections by every plane through the origin have equal perimeters, although one of them is a body of revolution and the other one is not. Consequently, all images of the second body under rotations about the axis of the first one have the same perimeters of central sections. The proof is a bifurcation argument. At a body of revolution the linearized problem is a weighted Funk transform, an elliptic operator that splits into Fourier modes with respect to the angle of rotation. We show that the determinant of the fourth mode can have either sign for long bodies of revolution, which look like a circular cylinder with spherical ends. A Lyapunov--Schmidt reduction and a degree argument then give the pairs. The case in which one of the two bodies is a ball remains open.
 \end{abstract}
 
 \maketitle
@@ -102,11 +102,11 @@ There are an origin-symmetric convex body of revolution $K\subset\R^3$, whose bo
 At the unit ball there is no such function $g$. There the derivative is $-\int_{\Sp\cap u^\perp}g$, and the Funk transform is injective on even functions.
 
 \subsection{What was known, and what remains true}\label{ss:known}
-\emph{Near the ball.} Let $\rho_1,\rho_2\in C^2(\Sp)$ be the radial functions of two origin-symmetric star bodies, and suppose that the norms of their gradients and Hessians on $\Sp$ are at most one tenth of the smaller one of the numbers $\min\rho_1$ and $\min\rho_2$. If the central sections of the bodies have equal perimeters, then the bodies coincide \cite[Theorem~A]{P1}. So the two bodies of a pair in Theorem~\ref{t:main} cannot both be $C^2$-close to the same ball; in our construction they look like long cylinders. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families of origin-symmetric star bodies that start at the ball and keep the perimeters are constant.
+\emph{Near the ball.} Let $\rho_1,\rho_2\in C^2(\Sp)$ be the radial functions of two origin-symmetric star bodies, and suppose that the norms of their gradients and Hessians on $\Sp$ are at most one tenth of the smaller one of the numbers $\min\rho_1$ and $\min\rho_2$. If the central sections of the bodies have equal perimeters, then the bodies coincide \cite[Theorem~A]{P1}. So the two bodies of a pair in Theorem~\ref{t:main} cannot both be $C^2$-close to the same ball; in our construction they look like long cylinders. For convex bodies that are close to the ball only in the Hausdorff metric the uniqueness question remains open. Rusu \cite[Theorem~7]{Rus08} proved earlier that analytic one-parameter families of origin-symmetric star bodies that start at the ball and keep the perimeters are constant.
 
-\emph{Near generic bodies.} The situation in Theorem~\ref{t:first} is exceptional. For an open and dense set of origin-symmetric smooth bodies $K$ of positive curvature there is no such function $g$, and two origin-symmetric smooth bodies whose gauge functions are close enough to that of such a body $K$ in some $C^k$ norm coincide if their central sections have equal perimeters (Proposition~\ref{p:generic}).
+\emph{Near generic bodies.} The situation in Theorem~\ref{t:first} is exceptional. For an open and dense set of origin-symmetric smooth bodies $K$ of positive curvature there is no such function $g$. Two origin-symmetric smooth bodies whose gauge functions are close enough to that of such a body $K$ in some $C^k$ norm coincide if their central sections have equal perimeters, and every even function that is close enough to $\per_K$ is the perimeter function of a body close to $K$ (Proposition~\ref{p:generic}).
 
-\emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26} (\cite[\S1]{Yas10} mentions only the case in which one of the bodies is a ball). For smooth bodies of positive curvature with the same axis there is a short proof in Lemma~\ref{l:mode0}. By Theorem~\ref{t:main}(a), a body of revolution is in general not determined among all origin-symmetric convex bodies.
+\emph{Bodies of revolution.} Howard, Nazarov, Ryabogin and Zvavitch \cite{HNRZ} proved uniqueness in the class of origin-symmetric star bodies of revolution with $C^1$ radial functions; the preprint is unpublished, and we rely on the reports in \cite[\S3]{RYZ13} and \cite[p.~12]{Gar26} (\cite[\S1]{Yas10} mentions only the case in which one of the bodies is a ball). For smooth bodies of positive curvature with the same axis there is a short proof in Lemma~\ref{l:mode0}. (If the axes are different, then the perimeters are constant, and by Lemma~\ref{l:mode0} both bodies are the ball with these perimeters.) By Theorem~\ref{t:main}(a), a body of revolution is in general not determined among all origin-symmetric convex bodies.
 
 \emph{Polytopes.} Two origin-symmetric convex polytopes with \eqref{e:equal} coincide; this is a theorem of Yaskin \cite{Yas10}, who also proves the analogous statement for surface areas of central sections in $\R^n$.
 
@@ -114,7 +114,7 @@ At the unit ball there is no such function $g$. There the derivative is $-\int_{
 
 \emph{Without symmetry.} For convex bodies that contain the origin but are not symmetric the answer was known to be negative, also for \eqref{e:RYZ} with all $i\le k\le n-1$ \cite[Theorem~2.4]{RY13}. There the two bodies have the same pairs of values $\{\rho(\theta),\rho(-\theta)\}$ of the radial functions, a construction that gives nothing for symmetric bodies.
 
-\emph{Largest perimeters.} Instead of the central sections one can consider, for each $u$, the largest perimeter of a section orthogonal to $u$. According to an unrefereed manuscript \cite{He26} there are bodies without a centre of symmetry, arbitrarily close to the ball, for which this function is constant; the proof also uses a weighted circle transform and the Nash--Moser theorem. If $K$ is origin-symmetric and convex, then the largest perimeter belongs to the central section: for a section $A$ of $K$ that is parallel to $u^\perp$ we have $\frac12(A-A)\subset K\cap u^\perp$, and $\frac12(A-A)$ has the same perimeter as $A$. So the largest perimeters do not distinguish the bodies in Theorem~\ref{t:main} either.
+\emph{Largest perimeters.} Instead of the central sections one can consider, for each $u$, the largest perimeter of a section orthogonal to $u$. According to an unrefereed manuscript \cite{He26} there are bodies without a centre of symmetry, arbitrarily close to the ball, for which this function is constant; the proof also uses a weighted circle transform. If $K$ is origin-symmetric and convex, then the largest perimeter belongs to the central section: for a section $A$ of $K$ that is parallel to $u^\perp$ we have $\frac12(A-A)\subset K\cap u^\perp$, and $\frac12(A-A)$ has the same perimeter as $A$. So the largest perimeters do not distinguish the bodies in Theorem~\ref{t:main} either.
 
 \emph{Comparison.} If the perimeters of all central sections of $K$ are smaller than those of $L$, then the surface area of $K$ can still be larger than that of $L$; this is a special case of a result in the unrefereed preprint \cite[Corollary~1.2]{Tao26} on problems of Busemann--Petty type. It does not concern the case of equality.
 
@@ -131,7 +131,7 @@ Let $\Gamma$ be the gauge function of an origin-symmetric body of revolution wit
 \[
 \T g(u)=\int_{\Sp\cap u^\perp}\omega\,g
 \]
-with a positive smooth weight $\omega$ that depends on the point, on the direction of the great circle, and on $\Gamma$. This operator is elliptic and has index $0$, like the Funk transform, and it maps functions of the form $h(z)\cos j\chi$ to functions of the same form; here $\chi$ is the angle of rotation. So it splits into blocks, one for each $j$. If the determinant of one of these blocks (suitably defined) changes its sign along a path of bodies of revolution, and if the other blocks do not interfere (see the end of this subsection), then the equation $\per_{\Gamma+g}=\per_\Gamma$ has small solutions $g\ne0$ for some body on the path. This is proved in Section~\ref{s:bif} with the Nash--Moser theorem, a Lyapunov--Schmidt reduction and the Brouwer degree. Two bodies of revolution with the same axis and with equal perimeters coincide, so $\Gamma+g$ is not the gauge function of a body of revolution.
+with a positive smooth weight $\omega$ that depends on the point, on the direction of the great circle, and on $\Gamma$. This operator is elliptic and has index $0$, like the Funk transform, and it maps functions of the form $h(z)\cos j\chi$ to functions of the same form; here $\chi$ is the angle of rotation. So it splits into blocks, one for each $j$. If the determinant of one of these blocks (suitably defined) changes its sign along a path of bodies of revolution, and if the other blocks do not interfere (see the end of this subsection), then the equation $\per_{\Gamma+g}=\per_\Gamma$ has small solutions $g\ne0$ for some body on the path. This is proved in Section~\ref{s:bif} with a Lyapunov--Schmidt reduction and the Brouwer degree. (The perimeters contain a derivative of $\Gamma$, but in suitable Sobolev spaces no derivatives are lost, so that the implicit function theorem in Banach spaces is sufficient; see Lemma~\ref{l:noloss}.) Two bodies of revolution with the same axis and with equal perimeters coincide, so $\Gamma+g$ is not the gauge function of a body of revolution.
 
 The change of sign happens for $j=4$. Let $(\rho,\chi,z)$ be cylindrical coordinates and $g=\rho\,a(z/\rho)\cos4\chi$. For the function $a$ we get a Volterra equation on the half-line $v=z/\rho>0$ (Section~\ref{s:rev}). Its solutions near the equator $v=0$ have two free parameters, namely $a(0)$ and $a''(0)$, because $1$ and $v^2$ are orthogonal to the Chebyshev polynomial $T_4$. On the other hand, the regularity of $g$ at the pole $v=\infty$ gives two conditions. So the block is singular if and only if a determinant of order two vanishes. We compute the limit of this determinant for long bodies: circular cylinders of length $2c$, $c\to\infty$, with spherical ends, whose side is slightly bent, so that near the equator
 \[
@@ -167,7 +167,7 @@ Let $A_*\ne0$ be a solution of \eqref{e:cylinder} with $\int_0^\infty A_*=0$; se
 \draw (0.06,1)--(-0.06,1) node[left]{\small$1$};
 \foreach \k in {1,2,3,4,5}{\draw (\k,0.03)--(\k,-0.03);}
 \node[below] at (2,-0.27){\small$2$};\node[below] at (4,-0.05){\small$4$};
-\draw[thick] plot[smooth] coordinates {(0.0,1.0000) (0.1,0.9753) (0.2,0.9035) (0.3,0.7910) (0.4,0.6480) (0.5,0.4871) (0.6,0.3214) (0.7,0.1632) (0.8,0.0224) (0.9,-0.0954) (1.0,-0.1875) (1.1,-0.2537) (1.2,-0.2965) (1.3,-0.3194) (1.4,-0.3263) (1.5,-0.3212) (1.6,-0.3076) (1.7,-0.2883) (1.8,-0.2660) (1.9,-0.2422) (2.0,-0.2183) (2.1,-0.1953) (2.2,-0.1736) (2.3,-0.1536) (2.4,-0.1354) (2.6,-0.1045) (2.8,-0.0803) (3.0,-0.0617) (3.2,-0.0475) (3.4,-0.0367) (3.6,-0.0285) (3.8,-0.0223) (4.0,-0.0175) (4.2,-0.0139) (4.4,-0.0111) (4.6,-0.0089) (4.8,-0.0072) (5.0,-0.0059) (5.2,-0.0048) (5.4,-0.0040) (5.6,-0.0033) (5.8,-0.0028) (6.0,-0.0023)};
+\draw[thick] plot[smooth] coordinates {(0.0,1.0000) (0.1,0.9753) (0.2,0.9034) (0.3,0.7908) (0.4,0.6477) (0.5,0.4866) (0.6,0.3208) (0.7,0.1627) (0.8,0.0216) (0.9,-0.0963) (1.0,-0.1883) (1.1,-0.2545) (1.2,-0.2973) (1.3,-0.3201) (1.4,-0.3270) (1.5,-0.3218) (1.6,-0.3080) (1.7,-0.2888) (1.8,-0.2663) (1.9,-0.2425) (2.0,-0.2186) (2.1,-0.1955) (2.2,-0.1738) (2.3,-0.1538) (2.4,-0.1355) (2.6,-0.1046) (2.8,-0.0804) (3.0,-0.0617) (3.2,-0.0475) (3.4,-0.0367) (3.6,-0.0285) (3.8,-0.0223) (4.0,-0.0175) (4.2,-0.0139) (4.4,-0.0111) (4.6,-0.0089) (4.8,-0.0072) (5.0,-0.0059) (5.2,-0.0048) (5.4,-0.0040) (5.6,-0.0033) (5.8,-0.0028) (6.0,-0.0023)};
 \node at (1.0,0.75){\small$A_*(v)$};
 \node at (3.1,-0.62){\small(b)};
 \end{tikzpicture}
@@ -190,7 +190,7 @@ For $u\in\Sp$ let $C_u=\Sp\cap u^\perp$, and let $t\mapsto\theta(t)$, $0\le t\le
 \begin{equation}\label{e:per}
 \per_\Gamma(u)=\int_0^{2\pi}\frac{\sqrt{\Gamma^2+\Gamma_t^2}}{\Gamma^2}\dd t,\qquad\Gamma=\Gamma(\theta(t)),\quad\Gamma_t=\frac{\mathrm d}{\mathrm dt}\Gamma(\theta(t)).
 \end{equation}
-Let $\US=\{(\theta,\eta)\in\Sp\times\Sp:\theta\perp\eta\}$ be the unit tangent bundle of $\Sp$, and let $\cW$ be the space of all $\omega\in C^\infty(\US)$ with $\omega(\pm\theta,\pm\eta)=\omega(\theta,\eta)$ for all choices of the signs. For an even positive function $\Gamma\in C^\infty(\Sp)$ and for $\omega\in\cW$ put
+Let $\US=\{(\theta,\eta)\in\Sp\times\Sp:\theta\perp\eta\}$ be the unit tangent bundle of $\Sp$, and for an integer $m\ge0$ let $\cW^m$ be the space of all $\omega\in C^m(\US)$ with $\omega(\pm\theta,\pm\eta)=\omega(\theta,\eta)$ for all choices of the signs; $\cW=\bigcap_m\cW^m$. For an even positive function $\Gamma\in C^\infty(\Sp)$ and for $\omega\in\cW^0$ put
 \begin{equation}\label{e:omega}
 \omega_\Gamma(\theta,\eta)=\frac{D^2\Gamma(\theta)[\eta,\eta]}{\big(\Gamma(\theta)^2+(\mathrm d\Gamma(\theta)\eta)^2\big)^{3/2}},\qquad
 \T_\omega g(u)=\int_0^{2\pi}\omega(\theta(t),\theta'(t))\,g(\theta(t))\dd t .
@@ -218,22 +218,32 @@ Since $\theta''=-\theta$ and $\mathrm d\Gamma(\theta)\theta=\Gamma(\theta)$, we 
 \subsection{Mapping properties}\label{ss:mapping}
 Let $H^s$, $s\in\R$, be the Sobolev space of even functions on $\Sp$, with norm $\nr\cdot s$; so $H^0$ is the space of even functions in $L^2(\Sp)$. Let $R=\T_1$ be the Funk transform. If $Y$ is a spherical harmonic of degree $l$, then $RY=2\pi P_l(0)Y$ with the Legendre polynomial $P_l$. We have $P_l(0)=0$ for odd $l$, and $|P_l(0)|$ is comparable to $(1+l)^{-1/2}$ for even $l$. So $R$ is an isomorphism of $H^s$ onto $H^{s+1/2}$ for every $s$, and $R$ vanishes on odd functions.
 
+Let $\Omega_1,\Omega_2,\Omega_3$ be the vector fields on $\Sp$ and on $\US$ that generate the rotations about the three coordinate axes. For $J=(i_1,\dots,i_l)$ let $\Omega^J=\Omega_{i_1}\cdots\Omega_{i_l}$ and $|J|=l$. If $k\ge0$ is an integer and $s\in\{0,\frac12\}$, then the norm $\nr g{k+s}$ is equivalent to $\sum_{|J|\le k}\nr{\Omega^Jg}s$.
+
 \begin{lemma}\label{l:bound}
-There is an integer $m_0$ such that $\nr{\T_\omega g}{1/2}\le C\nr\omega{C^{m_0}(\US)}\nr g0$ for all $\omega\in\cW$ and $g\in H^0$.
+\begin{enumerate}
+\item[(i)] $\Omega_i\T_\omega g=\T_\omega\Omega_ig+\T_{\Omega_i\omega}g$ for $\omega\in\cW^1$ and even $g\in C^1(\Sp)$.
+\item[(ii)] There is an integer $m_0$ such that for every integer $k\ge0$
+\[
+\nr{\T_\omega g}{k+1/2}\le C_k\nr\omega{C^{m_0+k}(\US)}\nr gk\qquad(\omega\in\cW^{m_0+k},\ g\in H^k).
+\]
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-The map $(\theta,\eta)\mapsto(\theta\times\eta,\theta)$ identifies $\US$ with the compact submanifold $\{(u,\theta):u\perp\theta\}$ of $\Sp\times\Sp$. We extend $\omega$ from this submanifold to a function $\tilde\omega$ on $\Sp\times\Sp$ with $\nr{\tilde\omega}{C^{m_0}}\le C\nr\omega{C^{m_0}}$, and we expand it into products of orthonormal spherical harmonics, $\tilde\omega(u,\theta)=\sum c_{\alpha\beta}Y_\alpha(u)Y_\beta(\theta)$. If $l_\alpha$ is the degree of $Y_\alpha$, then $|c_{\alpha\beta}|\le C\nr\omega{C^{m_0}}(1+l_\alpha+l_\beta)^{-m_0}$. Now $\T_\omega g=\sum c_{\alpha\beta}Y_\alpha R(Y_\beta g)$. The operator $R$ is bounded from $L^2(\Sp)$ to $H^{1/2}(\Sp)$. The multiplication by $Y_\alpha$ has a norm of at most $C\nr{Y_\alpha}{C^1}\le C(1+l_\alpha)^2$ on $H^{1/2}(\Sp)$, and $\nr{Y_\beta}\infty\le C(1+l_\beta)^{1/2}$. So the series converges in the operator norm if $m_0$ is large enough.
+(i) If $A$ is a rotation, then $(\T_\omega g)(Au)=\int_{C_u}\omega(A\theta,A\theta')\,g(A\theta)\dd t$. We differentiate this in $A$ at the identity.
+
+(ii) Let $k=0$. The map $(\theta,\eta)\mapsto(\theta\times\eta,\theta)$ identifies $\US$ with the compact submanifold $\{(u,\theta):u\perp\theta\}$ of $\Sp\times\Sp$. We extend $\omega$ from this submanifold to a function $\tilde\omega$ on $\Sp\times\Sp$ with $\nr{\tilde\omega}{C^{m_0}}\le C\nr\omega{C^{m_0}}$, and we expand it into products of orthonormal spherical harmonics, $\tilde\omega(u,\theta)=\sum c_{\alpha\beta}Y_\alpha(u)Y_\beta(\theta)$. If $l_\alpha$ is the degree of $Y_\alpha$ and $m_0$ is even, then $|c_{\alpha\beta}|\le C\nr\omega{C^{m_0}}(1+l_\alpha+l_\beta)^{-m_0}$. Now $\T_\omega g=\sum c_{\alpha\beta}Y_\alpha R(Y_\beta g)$. The operator $R$ is bounded from $L^2(\Sp)$ to $H^{1/2}(\Sp)$. The multiplication by $Y_\alpha$ has a norm of at most $C\nr{Y_\alpha}{C^1}\le C(1+l_\alpha)^2$ on $H^{1/2}(\Sp)$, and $\nr{Y_\beta}\infty\le C(1+l_\beta)^{1/2}$. So the series converges in the operator norm if $m_0$ is large enough. For $k\ge1$ and smooth $g$ we apply $\Omega^J$, $|J|\le k$. By (i), $\Omega^J\T_\omega g$ is the sum of the functions $\T_{\Omega^{J'}\omega}\Omega^{J''}g$ over all splittings of $J$ into two subsequences $J',J''$, and we use the case $k=0$. The general case follows by density.
 \end{proof}
 
 We fix $m_0$ from now on.
 
 \begin{lemma}\label{l:elliptic}
 \begin{enumerate}
-\item[(i)] If $\omega\in\cW$ is positive, then $\T_\omega:H^0\to H^{1/2}$ is a Fredholm operator of index $0$, and $g\in H^0$, $\T_\omega g\in C^\infty(\Sp)$ imply $g\in C^\infty(\Sp)$.
-\item[(ii)] Let $\mathcal K\subset\cW$ be compact in $C^\infty(\US)$ and let all $\omega\in\mathcal K$ be positive. There are $C$ and a neighbourhood $\cU$ of $\mathcal K$ in the norm of $C^{m_0}(\US)$ such that
+\item[(i)] Let $\omega\in\cW$ be positive. For every integer $k\ge0$ the operator $\T_\omega:H^k\to H^{k+1/2}$ is a Fredholm operator of index $0$. If $g\in H^0$ and $\T_\omega g\in H^{k+1/2}$, then $g\in H^k$. In particular, the kernel of $\T_\omega$ consists of smooth functions.
+\item[(ii)] Let $\mathcal K\subset\cW$ be compact in $C^\infty(\US)$ and let all $\omega\in\mathcal K$ be positive. There is $C$ such that
 \[
-\nr g0\le C\big(\nr{\T_\omega g}{1/2}+\nr g{-1}\big)\qquad\text{for all }\omega\in\cU\cap\cW,\ g\in H^0 .
+\nr g0\le C\big(\nr{\T_\omega g}{1/2}+\nr g{-1}\big)\qquad\text{for all }\omega\in\mathcal K,\ g\in H^0 .
 \]
 \end{enumerate}
 \end{lemma}
@@ -247,17 +257,25 @@ where $\eta_w(\theta)$ is a unit vector that is tangent at $\theta$ to the great
 \[
 \int_{\R^2}\frac{4\,\omega(\theta,x/|x|)}{|x|}\,e^{-i\langle x,\xi\rangle}\dd x=\frac{8\pi}{|\xi|}\,\omega\Big(\theta,\frac{\xi^\perp}{|\xi|}\Big),
 \]
-where $\xi^\perp$ is $\xi$ rotated by a right angle; compare \cite[Theorem~2.1]{Qui80}. The symbol is positive, so $R\T_\omega$ is elliptic. Hence $R\T_\omega:H^0\to H^1$ is a Fredholm operator, $R\T_\omega g\in C^\infty$ implies $g\in C^\infty$, and $\nr g0\le C(\nr{R\T_\omega g}1+\nr g{-1})$. Since $R$ is an isomorphism of $H^s$ onto $H^{s+1/2}$, we get the statements on $\T_\omega$ except for the index, and also the estimate in (ii) for a single weight $\omega$. The operators $\T_{(1-s)+s\omega}$, $0\le s\le1$, are Fredholm operators and depend continuously on $s$ in the operator norm. So the index of $\T_\omega$ is equal to the index of $R$, which is $0$.
+where $\xi^\perp$ is $\xi$ rotated by a right angle; compare \cite[Theorem~2.1]{Qui80}. The symbol is positive, so $R\T_\omega$ is elliptic. Hence $R\T_\omega:H^k\to H^{k+1}$ is a Fredholm operator, $R\T_\omega g\in H^{k+1}$ implies $g\in H^k$, and $\nr g0\le C(\nr{R\T_\omega g}1+\nr g{-1})$. Since $R$ is an isomorphism of $H^s$ onto $H^{s+1/2}$, we get the statements on $\T_\omega$ except for the index, and also the estimate in (ii) for a single weight $\omega$. The operators $\T_{(1-s)+s\omega}$, $0\le s\le1$, are Fredholm operators and depend continuously on $s$ in the operator norm. So the index of $\T_\omega$ is equal to the index of $R$, which is $0$.
 
-(ii) Suppose that the estimate holds with the constant $C'$ for $\omega_0\in\mathcal K$. By Lemma~\ref{l:bound} it holds with the constant $2C'$ for all $\omega\in\cW$ in a $C^{m_0}$-neighbourhood of $\omega_0$. Finitely many of these neighbourhoods cover the compact set $\mathcal K$.
+(ii) Suppose that the estimate holds with the constant $C'$ for $\omega_0\in\mathcal K$. By Lemma~\ref{l:bound}(ii) it holds with the constant $2C'$ for all $\omega\in\cW$ in a $C^{m_0}$-neighbourhood of $\omega_0$. Finitely many of these neighbourhoods cover the compact set $\mathcal K$.
 \end{proof}
 
-\begin{lemma}\label{l:comm}
-Let $\Omega_1,\Omega_2,\Omega_3$ be the vector fields on $\Sp$ and on $\US$ that generate the rotations about the three coordinate axes. Then $\Omega_i\T_\omega g=\T_\omega\Omega_ig+\T_{\Omega_i\omega}g$ for $\omega\in\cW$ and $g\in C^\infty(\Sp)$.
+The function $\per_\Gamma$ in \eqref{e:per} contains the first derivatives of $\Gamma$, and $\T_\omega$ gains only half a derivative. Nevertheless, no derivatives are lost, because one can integrate by parts along the circles $C_u$. For $k\ge2$ let $H^k_+$ be the open set of all positive functions in $H^k$; recall that $H^k\subset C^{k-2}(\Sp)$.
+
+\begin{lemma}\label{l:noloss}
+There is an integer $k_0$ such that for every integer $k\ge k_0$ the map $\Gamma\mapsto\per_\Gamma$, defined by \eqref{e:per}, is real-analytic from $H^k_+$ to $H^{k+1/2}$. Its derivative at $\Gamma$ is $g\mapsto-\T_{\omega_\Gamma}g$.
 \end{lemma}
 
 \begin{proof}
-If $A$ is a rotation, then $(\T_\omega g)(Au)=\int_{C_u}\omega(A\theta,A\theta')\,g(A\theta)\dd t$. We differentiate this in $A$ at the identity.
+Let $k\ge k_0:=2m_0+8$. For a function $c$ on $\US$ let $\partial_tc$ be its derivative along the geodesic flow, that is, the derivative of $t\mapsto c(\theta(t),\theta'(t))$; functions on $\Sp$ are considered as functions on $\US$ that do not depend on $\eta$. Then $\int_{C_u}\partial_tc\dd t=0$, and $\partial_t$ commutes with the $\Omega_i$. With $E(y,p)=(y^2+p^2)^{1/2}y^{-2}$ we have $\per_\Gamma(u)=\int_{C_u}E(\Gamma,\partial_t\Gamma)\dd t$.
+
+Let $\Gamma\in H^k_+$ be smooth and let $|J|\le k$. As in Lemma~\ref{l:bound}(i), $\Omega^J\per_\Gamma(u)=\int_{C_u}\Omega^J\big(E(\Gamma,\partial_t\Gamma)\big)\dd t$. This is a sum of integrals over $C_u$ of products
+\begin{equation}\label{e:product}
+(\partial_y^{a_1}\partial_p^{a_2}E)(\Gamma,\partial_t\Gamma)\,\prod_i\Omega^{J_i}\partial_t^{e_i}\Gamma,\qquad e_i\in\{0,1\},\quad\sum_i|J_i|=|J|,
+\end{equation}
+where $a_2$ is the number of the indices $i$ with $e_i=1$. If $J=\emptyset$, then there is only the factor $E(\Gamma,\partial_t\Gamma)$, and the integral is $\T_c1$ with $c=E(\Gamma,\partial_t\Gamma)$. Let $J\ne\emptyset$ and let $J_1$ be one of the longest $J_i$; so $|J_i|\le k/2$ for the other ones. Let $c$ be the product of all factors in \eqref{e:product} except for $\Omega^{J_1}\partial_t^{e_1}\Gamma$. If $e_1=1$, we integrate by parts. So the integral is equal to $\T_{c'}\Omega^{J_1}\Gamma$, where $c'=c$ if $e_1=0$ and $c'=-\partial_tc$ if $e_1=1$. The function $c'$ has the symmetries of $\cW$, because $E$ is even in $p$ and $\Gamma$ is even. It contains only derivatives of $\Gamma$ of order at most $\frac k2+2$. Since $k-2\ge m_0+\frac k2+2$, the map $\Gamma\mapsto c'$ is real-analytic from $H^k_+$ to $\cW^{m_0}$. By Lemma~\ref{l:bound}(ii) the integrals of the products \eqref{e:product} define real-analytic maps from $H^k_+$ to $H^{1/2}$. Smooth functions are dense in $H^k_+$, so $\Omega^J\per_\Gamma\in H^{1/2}$ for all $\Gamma\in H^k_+$ and $|J|\le k$, and $\Gamma\mapsto\per_\Gamma$ is real-analytic from $H^k_+$ to $H^{k+1/2}$. The formula for the derivative holds for smooth functions by Lemma~\ref{l:var}(i), and in general by continuity.
 \end{proof}
 
 \subsection{Symmetric classes of functions}\label{ss:sym}
@@ -293,63 +311,54 @@ Indeed, if $S(\tau)\ee=0$ and $\ee\ne0$, then there is $g$ with $\mathbf A(\tau)
 We draw two conclusions. First, \emph{if $\mathbf A$ is not singular at some point of $I$, then the singular points are isolated in $I$, and at each of them $\det S$ has a zero of finite order.} To see this, let $I_0$ be the interior of the set of singular points, which is a closed set in $I$. By \eqref{e:sing} and by the analyticity of $\det S$, a limit point of $I_0$ in $I$ belongs to $I_0$. So $I_0$ is open and closed in $I$, and $I_0\ne I$. Hence $I_0=\emptyset$, and $\det S$ does not vanish identically near $\tau_1$. Second, if $\mathbf X=\bigoplus\mathbf X_j$ and $\mathbf Y=\bigoplus\mathbf Y_j$ are orthogonal sums and $\mathbf A(\tau)$ maps $\mathbf X_j$ to $\mathbf Y_j$ with index $0$ for all $j$, then the borderings of the finitely many blocks that are singular at $\tau_1$ form together a bordering of $\mathbf A$ at $\tau_1$. In this case $S$ is block diagonal, and $\det S$ is the product of the determinants of the blocks.
 
 \subsection{The bifurcation theorem}\label{ss:bif}
-Let $X=X_n$ with an even number $n\ge2$. For $\Gamma\in\cGr$ and small $g\in X\cap C^\infty(\Sp)$ let
+Let $X=X_n$ with an even number $n\ge2$, and $k\ge k_0$. For $\Gamma\in\cGr$ and small $g\in X\cap H^k$ let
 \begin{equation}\label{e:F}
 F_\Gamma(g)=\per_{\Gamma+g}-\per_\Gamma .
 \end{equation}
-Since $\per_{\Gamma\circ A}=\per_\Gamma\circ A$ for orthogonal maps $A$, we have $F_\Gamma(g)\in X$.
+Since $\per_{\Gamma\circ A}=\per_\Gamma\circ A$ for orthogonal maps $A$, we have $F_\Gamma(g)\in X\cap H^{k+1/2}$.
 
-Let $\Gamma_\tau=\Gamma_0+\tau Q$, $\tau\in I$, be functions in $\cGr$, where $I$ is an open interval. Then $\tau\mapsto\omega_{\Gamma_\tau}$ is a real-analytic function with values in $C^{m_0}(\US)$, and so, by Lemma~\ref{l:bound}, the operators $\mathbf A(\tau)=\T_{\omega_{\Gamma_\tau}}|X$ from $\mathbf X=X$ to $\mathbf Y=X\cap H^{1/2}$ depend real-analytically on $\tau$. We only use \emph{smooth} borderings: $f_k\in X\cap C^\infty(\Sp)$ and $\ell_k(g)=\int_{\Sp}g\psi_k$ with $\psi_k\in X\cap C^\infty(\Sp)$.
+Let $\Gamma_\tau=\Gamma_0+\tau Q$, $\tau\in I$, be functions in $\cGr$, where $I$ is an open interval. Then $\tau\mapsto\omega_{\Gamma_\tau}$ is a real-analytic function with values in $C^m(\US)$ for every $m$, and so, by Lemma~\ref{l:bound}(ii), the operators $\mathbf A(\tau)=\T_{\omega_{\Gamma_\tau}}|X$ from $\mathbf X=X$ to $\mathbf Y=X\cap H^{1/2}$ depend real-analytically on $\tau$. We only use \emph{smooth} borderings: $f_j\in X\cap C^\infty(\Sp)$ and $\ell_j(g)=\int_{\Sp}g\psi_j$ with $\psi_j\in X\cap C^\infty(\Sp)$. For a smooth bordering we have:
+\begin{equation}\label{e:allk}
+\begin{gathered}
+\text{if $\mathbf B_\tau$ is bijective, then for every integer $k\ge0$ it is a bijection}\\
+\text{of $(X\cap H^k)\times\R^d$ onto $(X\cap H^{k+1/2})\times\R^d$.}
+\end{gathered}
+\end{equation}
+Indeed, if $\mathbf B_\tau(g,\mu)=(f,\ee)$ with $f\in H^{k+1/2}$, then $\T_{\omega_{\Gamma_\tau}}g\in H^{k+1/2}$, and $g\in H^k$ by Lemma~\ref{l:elliptic}(i).
 
 \begin{proposition}\label{p:bif}
-Let $\mathbf A(\tau)=\T_{\omega_{\Gamma_\tau}}|X$ be singular at $\tau_1\in I$, and suppose that for a smooth bordering at $\tau_1$ the determinant $\det S$ has a zero of odd order at $\tau_1$. Let $I'\subset I$ be a neighbourhood of $\tau_1$. Then there are $\eps_0>0$ and constants $C_m$, $m\in\N$, such that for every $\eps\in(0,\eps_0)$ there are $\tau\in I'$ and $g\in X\cap C^\infty(\Sp)$ with
+Let $\mathbf A(\tau)=\T_{\omega_{\Gamma_\tau}}|X$ be singular at $\tau_1\in I$, and suppose that for a smooth bordering at $\tau_1$ the determinant $\det S$ has a zero of odd order at $\tau_1$. Let $I'\subset I$ be a neighbourhood of $\tau_1$ and let $m\in\N$. Then there are $\eps_0>0$ and $C$ such that for every $\eps\in(0,\eps_0)$ there are $\tau\in I'$ and $g\in X\cap C^\infty(\Sp)$ with
 \[
-F_{\Gamma_\tau}(g)=0,\qquad\big|(\ell_k(g))_{k\le d}\big|=\eps,\qquad\nr g{C^m(\Sp)}\le C_m\eps\quad(m\in\N).
+F_{\Gamma_\tau}(g)=0,\qquad\big|(\ell_j(g))_{j\le d}\big|=\eps,\qquad\nr g{C^m(\Sp)}\le C\eps .
 \]
 \end{proposition}
 
 \begin{proof}
-\emph{Step 1: a smooth tame map.} We use the terminology of \cite{Ham82}. The space $\cX=X\cap C^\infty(\Sp)$ with the norms $\nr\cdot k$, $k=0,1,2,\dots$, is a tame Fréchet space, because $C^\infty(\Sp)$ is tame \cite[Theorem~II.1.3.6]{Ham82}, the gradings by the norms of $C^k$ and of $H^k$ are tamely equivalent, and the orthogonal projection to $X$, an average over a finite group, is a tame linear map onto $\cX$. Let $\cU$ be the set of all $(\tau,g,\mu)\in\R\times\cX\times\R^d$ with $|\tau-\tau_1|<\delta_1$, $\nr g{k_0}<\delta_1$ and $|\mu|<\delta_1$, where $k_0$ is large and $\delta_1$ is small. The map
+\emph{Step 1: Lyapunov--Schmidt reduction.} We fix an integer $k\ge\max(m+2,\,m_0+k_0+5)$. By Lemma~\ref{l:noloss} the map
 \[
-\Phi:\cU\to\R\times\cX\times\R^d,\qquad\Phi(\tau,g,\mu)=\Big(\tau,\ -F_{\Gamma_\tau}(g)+\sum_k\mu_kf_k,\ (\ell_k(g))_k\Big)
+\Phi(\tau,g,\mu)=\Big(-F_{\Gamma_\tau}(g)+\sum_j\mu_jf_j,\ (\ell_j(g))_j\Big)
 \]
-is smooth and tame. Indeed, by \eqref{e:per} the function $\per_{\Gamma_\tau+g}$ is obtained from $\tau$ and $g$ in three steps: first the function is lifted from $\Sp$ to $\US$ by the map $(\theta,\eta)\mapsto\theta$; then we apply a nonlinear differential operator of order $1$ on $\US$, where the derivative with respect to $t$ is the derivative along the geodesic flow; finally we integrate over the fibres of the map $\US\to\Sp$, $(\theta,\eta)\mapsto\theta\times\eta$. The first and the last map are linear and tame, and the second one is a smooth tame map \cite[Corollary~II.2.2.7]{Ham82}. By Lemma~\ref{l:var}(i),
-\begin{equation}\label{e:DPhi}
-D\Phi(\tau,g,\mu)(\hat\tau,\hat g,\hat\mu)=\Big(\hat\tau,\ \T_\omega\hat g+\sum_k\hat\mu_kf_k-\hat\tau\,\partial_\tau F_{\Gamma_\tau}(g),\ (\ell_k(\hat g))_k\Big)
-\end{equation}
-with $\omega=\omega_{\Gamma_\tau+g}$. This weight is invariant under $\Sigma$ and $R_{2\pi/n}$, so $\T_\omega$ maps $X$ to $X$.
-
-\emph{Step 2: tame estimates for the inverses.} Let $\omega_1=\omega_{\Gamma_{\tau_1}}$, and for $\omega\in\cW$ that is invariant under $\Sigma$ and $R_{2\pi/n}$ let $\mathbf B_\omega(g,\mu)=(\T_\omega g+\sum_k\mu_kf_k,(\ell_k(g))_k)$. The operator $\mathbf B_{\omega_1}:X\times\R^d\to(X\cap H^{1/2})\times\R^d$ is bijective. By Lemma~\ref{l:bound} there is $\delta_2>0$ such that $\mathbf B_\omega$ is bijective for $\nr{\omega-\omega_1}{C^{m_0}}<\delta_2$, and
-\begin{equation}\label{e:low}
-\nr g0+|\mu|\le C\big(\nr f{1/2}+|\ee|\big)\qquad\text{if }\mathbf B_\omega(g,\mu)=(f,\ee).
-\end{equation}
-We also assume that $\delta_2$ is so small that these $\omega$ are positive and satisfy the estimate of Lemma~\ref{l:elliptic}(ii) with $\mathcal K=\{\omega_1\}$. If $f$ is smooth, then $g$ is smooth by Lemma~\ref{l:elliptic}(i). We claim that for every $k\in\N$ and smooth $f$
-\begin{equation}\label{e:tame}
-\nr gk+|\mu|\le C_k\Big(\nr f{k+1/2}+|\ee|+\nr\omega{C^{m_0+k}}\big(\nr f{1/2}+|\ee|\big)\Big).
-\end{equation}
-To prove this, let $\Omega^J=\Omega_{i_1}\cdots\Omega_{i_k}$ for $J=(i_1,\dots,i_k)$. By Lemma~\ref{l:comm},
-\[
-\T_\omega\Omega^Jg=\Omega^Jf-\sum_i\mu_i\Omega^Jf_i-\sum\T_{\Omega^{J'}\omega}\Omega^{J''}g ,
-\]
-where the last sum is over all splittings of $J$ into two subsequences $J',J''$ with $|J''|<k$. The function $\Omega^Jg$ is even. By Lemma~\ref{l:elliptic}(ii) and Lemma~\ref{l:bound}, and since the norm $\nr gk$ is equivalent to $\nr g0+\sum_{|J|=k}\nr{\Omega^Jg}0$,
-\[
-\nr gk\le C_k\Big(\nr f{k+1/2}+|\mu|+\nr g{k-1}+\sum_{i<k}\nr\omega{C^{m_0+k-i}}\nr gi\Big).
-\]
-The norms $\nr\omega{C^{m_0}}$ are bounded. By the interpolation inequalities,
-\[
-\nr\omega{C^{m_0+k-i}}\nr gi\le C_k\big(\nr\omega{C^{m_0+k}}\nr g0\big)^{1-i/k}\big(\nr\omega{C^{m_0}}\nr gk\big)^{i/k}\le\delta\nr gk+C_{k,\delta}\nr\omega{C^{m_0+k}}\nr g0
-\]
-for every $\delta>0$ and $0\le i<k$, and $\nr g{k-1}\le\delta\nr gk+C_{k,\delta}\nr g0$. We choose $\delta$ small and use \eqref{e:low} to get \eqref{e:tame}.
-
-If $k_0$ is large and $\delta_1$ is small, then for $(\tau,g,\mu)\in\cU$ the weight $\omega$ in \eqref{e:DPhi} satisfies $\nr{\omega-\omega_1}{C^{m_0}}<\delta_2$ and $\nr\omega{C^{m_0+k}}\le C_k(1+\nr g{m_0+k+4})$. So for all $(\tau,g,\mu)\in\cU$ the operator $D\Phi(\tau,g,\mu)$ is a bijection of $\R\times\cX\times\R^d$. Its inverse maps $(\hat\tau,f,\ee)$ to $(\hat\tau,\mathbf B_\omega^{-1}(f+\hat\tau\,\partial_\tau F_{\Gamma_\tau}(g),\ee))$, and by \eqref{e:tame} the family of the inverses satisfies tame estimates. This family is also continuous. This follows from \eqref{e:tame}, the identity $\mathbf B_\omega^{-1}-\mathbf B_{\omega'}^{-1}=\mathbf B_\omega^{-1}(\mathbf B_{\omega'}-\mathbf B_\omega)\mathbf B_{\omega'}^{-1}$ and the estimate $\nr{(\T_\omega-\T_{\omega'})g}{k+1/2}\le C_k\sum_{i\le k}\nr{\omega-\omega'}{C^{m_0+k-i}}\nr gi$, which is a consequence of Lemma~\ref{l:bound} and Lemma~\ref{l:comm}. By \cite[Theorem~II.3.1.1]{Ham82} the family of the inverses is a smooth tame map. Now the Nash--Moser theorem \cite[Theorem~III.1.1.1]{Ham82} shows that $\Phi$ is a bijection of a neighbourhood of $(\tau_1,0,0)$ onto a neighbourhood of $\Phi(\tau_1,0,0)=(\tau_1,0,0)$, and that its inverse is a smooth tame map.
-
-\emph{Step 3: the reduced equation.} We write $\Phi^{-1}(\tau,0,\ee)=(\tau,\mathbf g(\tau,\ee),\mathbf m(\tau,\ee))$. The maps $\mathbf g$ and $\mathbf m$ are defined and smooth for $|\tau-\tau_1|\le\delta_3$ and $|\ee|\le\delta_3$, with values in $\cX$ and $\R^d$, and
+is real-analytic from a neighbourhood of $(\tau_1,0,0)$ in $\R\times(X\cap H^k)\times\R^d$ to $(X\cap H^{k+1/2})\times\R^d$. We have $\Phi(\tau,0,0)=0$, and the derivative of $\Phi$ with respect to $(g,\mu)$ at $(\tau,0,0)$ is $\mathbf B_\tau$. By \eqref{e:allk} and the implicit function theorem there are $\delta_1>0$ and real-analytic maps $\mathbf g$ and $\mathbf m$ with values in $X\cap H^k$ and $\R^d$, defined for $|\tau-\tau_1|\le\delta_1$ and $|\ee|\le\delta_1$, such that
 \begin{equation}\label{e:reduced}
-F_{\Gamma_\tau}(\mathbf g)=\sum_k\mathbf m_kf_k,\qquad(\ell_k(\mathbf g))_k=\ee,\qquad\mathbf g(\tau,0)=0,\quad\mathbf m(\tau,0)=0 .
+F_{\Gamma_\tau}(\mathbf g)=\sum_j\mathbf m_jf_j,\qquad(\ell_j(\mathbf g))_j=\ee,\qquad\mathbf g(\tau,0)=0,\quad\mathbf m(\tau,0)=0 .
 \end{equation}
-Differentiation at $\ee=0$ gives $\mathbf B_\tau\big(D_\ee\mathbf g(\tau,0)\ee,D_\ee\mathbf m(\tau,0)\ee\big)=(0,\ee)$, so $D_\ee\mathbf m(\tau,0)=S(\tau)$. If $\mathbf m(\tau,\ee)=0$, then $g=\mathbf g(\tau,\ee)$ satisfies $F_{\Gamma_\tau}(g)=0$ and $|(\ell_k(g))_k|=|\ee|$. Moreover, $\nr{\mathbf g(\tau,\ee)}{C^m}\le C_m|\ee|$, because $\mathbf g$ is smooth and $\mathbf g(\tau,0)=0$.
+Differentiation at $\ee=0$ gives $\mathbf B_\tau\big(D_\ee\mathbf g(\tau,0)\ee,D_\ee\mathbf m(\tau,0)\ee\big)=(0,\ee)$, so $D_\ee\mathbf m(\tau,0)=S(\tau)$. If $\mathbf m(\tau,\ee)=0$, then $g=\mathbf g(\tau,\ee)$ satisfies $F_{\Gamma_\tau}(g)=0$ and $|(\ell_j(g))_j|=|\ee|$. Moreover, $\nr{\mathbf g(\tau,\ee)}{C^m}\le C\nr{\mathbf g(\tau,\ee)}k\le C|\ee|$. We may take $\delta_1$ as small as we like.
 
-\emph{Step 4: the degree.} Since $\det S$ has a zero of odd order at $\tau_1$, there are $\tau_-<\tau_1<\tau_+$ with $[\tau_-,\tau_+]\subset I'\cap[\tau_1-\delta_3,\tau_1+\delta_3]$ such that $\det S(\tau_-)$ and $\det S(\tau_+)$ have opposite signs. Choose $\eps_0<\delta_3$ such that $\ee=0$ is the only zero of $\mathbf m(\tau_-,\cdot)$ and of $\mathbf m(\tau_+,\cdot)$ in the ball $|\ee|\le\eps_0$. Let $0<\eps<\eps_0$ and suppose that $\mathbf m(\tau,\ee)\ne0$ for all $\tau\in[\tau_-,\tau_+]$ and $|\ee|=\eps$. Then the Brouwer degree of $\mathbf m(\tau,\cdot)$ on the ball $\{|\ee|<\eps\}$ with respect to the value $0$ does not depend on $\tau\in[\tau_-,\tau_+]$. But for $\tau=\tau_\pm$ it is equal to $\sgn\det S(\tau_\pm)$. This contradiction shows that $\mathbf m(\tau,\ee)=0$ for some $\tau\in[\tau_-,\tau_+]$ and some $\ee$ with $|\ee|=\eps$, and $g=\mathbf g(\tau,\ee)$ has all the required properties.
+\emph{Step 2: the degree.} Since $\det S$ has a zero of odd order at $\tau_1$, there are $\tau_-<\tau_1<\tau_+$ with $[\tau_-,\tau_+]\subset I'\cap[\tau_1-\delta_1,\tau_1+\delta_1]$ such that $\det S(\tau_-)$ and $\det S(\tau_+)$ have opposite signs. Choose $\eps_0<\delta_1$ such that $\ee=0$ is the only zero of $\mathbf m(\tau_-,\cdot)$ and of $\mathbf m(\tau_+,\cdot)$ in the ball $|\ee|\le\eps_0$. Let $0<\eps<\eps_0$ and suppose that $\mathbf m(\tau,\ee)\ne0$ for all $\tau\in[\tau_-,\tau_+]$ and $|\ee|=\eps$. Then the Brouwer degree of $\mathbf m(\tau,\cdot)$ on the ball $\{|\ee|<\eps\}$ with respect to the value $0$ does not depend on $\tau\in[\tau_-,\tau_+]$. But for $\tau=\tau_\pm$ it is equal to $\sgn\det S(\tau_\pm)$. This contradiction shows that $\mathbf m(\tau,\ee)=0$ for some $\tau\in[\tau_-,\tau_+]$ and some $\ee$ with $|\ee|=\eps$. The function $g=\mathbf g(\tau,\ee)$ has all the required properties, except that we only know that $g\in H^k$.
+
+\emph{Step 3: smoothness.} Let $g=\mathbf g(\tau,\ee)$ with $\mathbf m(\tau,\ee)=0$ and let $\Gamma=\Gamma_\tau+g$. Then $\Gamma\in H^k$, and $\per_\Gamma=\per_{\Gamma_\tau}\in C^\infty(\Sp)$ by Lemma~\ref{l:noloss}. We show that $\Gamma\in C^\infty(\Sp)$ if $\delta_1$ is small.
+
+Let $\omega_1=\omega_{\Gamma_{\tau_1}}$. As in Section~\ref{ss:border}, we choose even functions $f_j',\psi_j'\in C^\infty(\Sp)$, $j\le d'$, such that with $\ell_j'(h)=\int_{\Sp}h\psi_j'$ the operator $\mathbf B'_\omega(h,\mu)=\big(\T_\omega h+\sum_j\mu_jf_j',(\ell_j'(h))_j\big)$ is a bijection of $H^0\times\R^{d'}$ onto $H^{1/2}\times\R^{d'}$ for $\omega=\omega_1$. As in \eqref{e:allk}, it is then a bijection of $H^\sigma\times\R^{d'}$ onto $H^{\sigma+1/2}\times\R^{d'}$ for $\omega=\omega_1$ and $\sigma\in\{k_0,k_0+1\}$. By Lemma~\ref{l:bound}(ii) this remains true for all $\omega\in\cW^{m_0+k_0+1}$ that are close to $\omega_1$ in $C^{m_0+k_0+1}(\US)$. If $\delta_1$ is small, then $\omega_\Gamma$ is such a weight, because $k-2\ge m_0+k_0+3$. This implies
+\begin{equation}\label{e:lift}
+h\in H^{k_0},\quad\T_{\omega_\Gamma}h\in H^{k_0+3/2}\quad\Longrightarrow\quad h\in H^{k_0+1}.
+\end{equation}
+Indeed, $\mathbf B'_{\omega_\Gamma}(h,0)$ belongs to $H^{k_0+3/2}\times\R^{d'}$, so it is the image of an element of $H^{k_0+1}\times\R^{d'}$. Since $\mathbf B'_{\omega_\Gamma}$ is injective on $H^{k_0}\times\R^{d'}$, this element is $(h,0)$.
+
+Suppose that $\Gamma\in H^\nu$ for some integer $\nu\ge k$. Let $|J|=\nu-k_0$. We differentiate the identity $\per_{\Gamma\circ A}=\per_\Gamma\circ A$ with respect to the rotation $A$ and get, by the chain rule and Lemma~\ref{l:noloss},
+\[
+\Omega^J\per_\Gamma=-\T_{\omega_\Gamma}\Omega^J\Gamma+\sum\big(D^i\per\big)_\Gamma\big[\Omega^{J_1}\Gamma,\dots,\Omega^{J_i}\Gamma\big],
+\]
+where the sum is over all partitions of $J$ into $i\ge2$ nonempty subsequences $J_1,\dots,J_i$. Here $\Omega^J\Gamma\in H^{k_0}$. In the sum all functions $\Omega^{J_1}\Gamma,\dots,\Omega^{J_i}\Gamma$ belong to $H^{k_0+1}$, so by Lemma~\ref{l:noloss}, with $k_0+1$ in place of $k$, the sum belongs to $H^{k_0+3/2}$. The left side is smooth. So $\Omega^J\Gamma\in H^{k_0+1}$ by \eqref{e:lift}. Since this holds for all $J$ with $|J|=\nu-k_0$, we get $\Gamma\in H^{\nu+1}$. By induction, $\Gamma\in C^\infty(\Sp)$.
 \end{proof}
 
 \subsection{Local uniqueness near generic bodies}\label{ss:generic}
@@ -359,12 +368,12 @@ The following complement to Theorem~\ref{t:first} is not used in the rest of the
 Let $\cG_0$ be the set of all $\Gamma\in\cG$ for which $\T_{\omega_\Gamma}$ is injective on $H^0$.
 \begin{enumerate}
 \item[(i)] $\cG_0$ is open and dense in $\cG$ in the topology of $C^\infty(\Sp)$.
-\item[(ii)] Every $\Gamma_0\in\cG_0$ has a neighbourhood in the norm of $C^{m_0+2}(\Sp)$ such that two functions $\Gamma_1,\Gamma_2\in\cG$ in this neighbourhood with $\per_{\Gamma_1}=\per_{\Gamma_2}$ are equal.
+\item[(ii)] Let $\Gamma_0\in\cG_0$ and let $k\ge k_0$ be an integer. Then $\Gamma\mapsto\per_\Gamma$ is a real-analytic diffeomorphism of a neighbourhood of $\Gamma_0$ in $H^k$ onto a neighbourhood of $\per_{\Gamma_0}$ in $H^{k+1/2}$. In particular, if $\Gamma_1,\Gamma_2\in\cG$ are close enough to $\Gamma_0$ in $H^k$ and $\per_{\Gamma_1}=\per_{\Gamma_2}$, then $\Gamma_1=\Gamma_2$.
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-By Lemma~\ref{l:elliptic}(i), $\T_{\omega_\Gamma}:H^0\to H^{1/2}$ is bijective for $\Gamma\in\cG_0$. By Lemma~\ref{l:bound}, $\T_\omega$ is bijective for all $\omega\in\cW$ that are close to $\omega_\Gamma$ in $C^{m_0}(\US)$. So $\cG_0$ is open. In (ii) let $\omega=\int_0^1\omega_{\Gamma_2+s(\Gamma_1-\Gamma_2)}\dd s$. This weight is close to $\omega_{\Gamma_0}$ in $C^{m_0}(\US)$, and $\T_\omega(\Gamma_1-\Gamma_2)=\per_{\Gamma_2}-\per_{\Gamma_1}=0$ by Lemma~\ref{l:var}(i). Hence $\Gamma_1=\Gamma_2$.
+By Lemma~\ref{l:elliptic}(i), $\T_{\omega_\Gamma}:H^k\to H^{k+1/2}$ is bijective for $\Gamma\in\cG_0$ and all integers $k\ge0$. So (ii) follows from Lemma~\ref{l:noloss} and the inverse function theorem. By Lemma~\ref{l:bound}(ii), $\T_\omega:H^0\to H^{1/2}$ is bijective for all $\omega\in\cW$ that are close to $\omega_\Gamma$ in $C^{m_0}(\US)$. So $\cG_0$ is open.
 
 To show that $\cG_0$ is dense, let $\Gamma\in\cG$ and $\Gamma_s(x)=(1-s)|x|+s\,\Gamma(x)$. These functions belong to $\cG$ for $s$ in an open interval that contains $[0,1]$. The operators $\mathbf A(s)=\T_{\omega_{\Gamma_s}}$ depend real-analytically on $s$ and have index $0$, and $\mathbf A(0)=R$ is bijective. By Section~\ref{ss:border} the singular points of $\mathbf A$ are isolated. So $\Gamma_s\in\cG_0$ for all $s<1$ that are close to $1$, and $\Gamma_s\to\Gamma$ in $C^\infty(\Sp)$ as $s\to1$.
 \end{proof}
@@ -915,7 +924,7 @@ The two relations \eqref{e:Di} are only necessary conditions for the regularity 
 \section{Proofs of the theorems}\label{s:proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:first}]
-Let $c$, $\delta$ and $\Gamma_\tau$ be as in Proposition~\ref{p:sign}. The operator $\fB_{\Gamma_\tau}$ depends continuously on $\tau$ in the operator norm (Lemma~\ref{l:bound}), and so $\mu(\tau)$ is a continuous function on $[-\tau_*,\tau_*]$. It changes its sign, hence $\mu(\tau_0)=0$ for some $\tau_0$. By \eqref{e:mu} there is $g\in\cM_4$ with $\T_{\omega_\Gamma}g=0$ and $\ell(g)=1$, where $\Gamma=\Gamma_{\tau_0}\in\cGr$. So $g\not\equiv0$, and $g\in C^\infty(\Sp)$ by Lemma~\ref{l:elliptic}(i). By Lemma~\ref{l:var}(i) the body $K=K_\Gamma$ and the function $g$ have the required properties.
+Let $c$, $\delta$ and $\Gamma_\tau$ be as in Proposition~\ref{p:sign}. The operator $\fB_{\Gamma_\tau}$ depends continuously on $\tau$ in the operator norm (Lemma~\ref{l:bound}(ii)), and so $\mu(\tau)$ is a continuous function on $[-\tau_*,\tau_*]$. It changes its sign, hence $\mu(\tau_0)=0$ for some $\tau_0$. By \eqref{e:mu} there is $g\in\cM_4$ with $\T_{\omega_\Gamma}g=0$ and $\ell(g)=1$, where $\Gamma=\Gamma_{\tau_0}\in\cGr$. So $g\not\equiv0$, and $g\in C^\infty(\Sp)$ by Lemma~\ref{l:elliptic}(i). By Lemma~\ref{l:var}(i) the body $K=K_\Gamma$ and the function $g$ have the required properties.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{t:main}]
@@ -936,17 +945,17 @@ Let $\mathbf A_j(\tau)=\T_{\omega_{\Gamma_\tau}}|\cM_j$.
 
 \emph{Step 3: the singular parameters.} By ($\alpha$), for $8\le j<j_0$ the family $\mathbf A_j$ is singular only at finitely many points of $[-\tau_*,\tau_*]$. Consider $j=4$. By ($\beta$) a function $g\ne0$ in the kernel of $\mathbf A_4(\tau)$ satisfies $\ell(g)\ne0$. So the kernel has dimension at most one, $(f_c,\ell)$ is a smooth bordering of $\mathbf A_4$ at each of its singular points, and the corresponding matrix $S(\tau)$ is the number $\mu_0(\tau)$. Since $\mu_0$ is real-analytic and $\mu_0(\pm\tau_*)\ne0$, $\mathbf A_4$ also has only finitely many singular points in $[-\tau_*,\tau_*]$, namely the zeros of $\mu_0$. We choose $\tau'\in(0,\tau_*)$ such that no $\mathbf A_j$ is singular at $\pm\tau'$ and $\mu_0(-\tau')<0<\mu_0(\tau')$. Let $\tau_1<\dots<\tau_p$ be the points of $(-\tau',\tau')$ at which at least one of the families $\mathbf A_j$ is singular.
 
-\emph{Step 4: parities.} If $\mathbf A_j$ is singular at $\tau_i$, we fix a smooth bordering of $\mathbf A_j$ at $\tau_i$ with functions $f_k,\psi_k\in\cM_j\cap C^\infty(\Sp)$; for $j=4$ we take $(f_c,\ell)$. Let $\pi_{i,j}\in\{0,1\}$ be the order of the zero of the corresponding determinant at $\tau_i$, modulo $2$. If $\mathbf A_j$ is not singular at $\tau_i$, let $\pi_{i,j}=0$. Let $\mathcal J$ be the set of all $j\in4\N$ for which $\sum_i\pi_{i,j}$ is odd. By Step~1, $\mathcal J\subset[4,j_0)$. The function $\mu_0$ has opposite signs at $\pm\tau'$, so the sum of the orders of its zeros in $(-\tau',\tau')$ is odd. Hence $4\in\mathcal J$.
+\emph{Step 4: parities.} If $\mathbf A_j$ is singular at $\tau_i$, we fix a smooth bordering of $\mathbf A_j$ at $\tau_i$ with functions in $\cM_j\cap C^\infty(\Sp)$; for $j=4$ we take $(f_c,\ell)$. Let $\pi_{i,j}\in\{0,1\}$ be the order of the zero of the corresponding determinant at $\tau_i$, modulo $2$. If $\mathbf A_j$ is not singular at $\tau_i$, let $\pi_{i,j}=0$. Let $\mathcal J$ be the set of all $j\in4\N$ for which $\sum_i\pi_{i,j}$ is odd. By Step~1, $\mathcal J\subset[4,j_0)$. The function $\mu_0$ has opposite signs at $\pm\tau'$, so the sum of the orders of its zeros in $(-\tau',\tau')$ is odd. Hence $4\in\mathcal J$.
 
-\emph{Step 5: part \textup{(a)}.} Let $n$ be the largest element of $\mathcal J$. The space $X=X_n$ is the sum of $\cM_0$, $\cM_n$ and the spaces $\cM_{mn}$, $m\ge2$. The block of $\cM_0$ is never singular by Lemma~\ref{l:mode0}(ii), and $mn\notin\mathcal J$ for $m\ge2$. Therefore $\sum_i\sum_{m\ge1}\pi_{i,mn}$ is odd, and there is an $i$ for which $\sum_{m\ge1}\pi_{i,mn}$ is odd. By Section~\ref{ss:border} the borderings of the blocks $\mathbf A_{mn}$ that are singular at $\tau_i$ form a smooth bordering of $\T_{\omega_{\Gamma_\tau}}|X$ at $\tau_i$, and $\det S$ is the product of their determinants. So $\det S$ has a zero of odd order at $\tau_i$. By Proposition~\ref{p:bif} there is $\eps_0>0$ such that for every $\eps\in(0,\eps_0)$ there are $\tau\in(-\tau',\tau')$ and $g\in X_n\cap C^\infty(\Sp)$ with
+\emph{Step 5: part \textup{(a)}.} Let $n$ be the largest element of $\mathcal J$. The space $X=X_n$ is the sum of $\cM_0$, $\cM_n$ and the spaces $\cM_{mn}$, $m\ge2$. The block of $\cM_0$ is never singular by Lemma~\ref{l:mode0}(ii), and $mn\notin\mathcal J$ for $m\ge2$. Therefore $\sum_i\sum_{m\ge1}\pi_{i,mn}$ is odd, and there is an $i$ for which $\sum_{m\ge1}\pi_{i,mn}$ is odd. By Section~\ref{ss:border} the borderings of the blocks $\mathbf A_{mn}$ that are singular at $\tau_i$ form a smooth bordering of $\T_{\omega_{\Gamma_\tau}}|X$ at $\tau_i$, and $\det S$ is the product of their determinants. So $\det S$ has a zero of odd order at $\tau_i$. Let $\ell_1,\dots,\ell_d$ be the functionals of this bordering, let $m\in\N$ and let $I'\subset(-\tau',\tau')$ be a neighbourhood of $\tau_i$. By Proposition~\ref{p:bif} there are $\eps_0>0$ and $C$ such that for every $\eps\in(0,\eps_0)$ there are $\tau\in I'$ and $g\in X_n\cap C^\infty(\Sp)$ with
 \begin{equation}\label{e:final}
-\per_{\Gamma_\tau+g}=\per_{\Gamma_\tau},\qquad\big|(\ell_k(g))_k\big|=\eps,\qquad\nr g{C^m}\le C_m\eps\quad(m\in\N).
+\per_{\Gamma_\tau+g}=\per_{\Gamma_\tau},\qquad\big|(\ell_k(g))_{k\le d}\big|=\eps,\qquad\nr g{C^m(\Sp)}\le C\eps .
 \end{equation}
-If $\eps$ is small, then $\Gamma_\tau+g\in\cG$. Let $K_1$ and $K_2$ be the bodies with the gauge functions $\Gamma_\tau$ and $\Gamma_\tau+g$. Then $K_1$ is a body of revolution, $\per_{K_1}=\per_{K_2}$, and $K_1\ne K_2$ since $g\ne0$.
+If $m\ge2$ and $\eps$ is small, then $\Gamma_\tau+g\in\cG$. Let $K_1$ and $K_2$ be the bodies with the gauge functions $\Gamma_\tau$ and $\Gamma_\tau+g$. Then $K_1$ is a body of revolution, $\per_{K_1}=\per_{K_2}$, and $K_1\ne K_2$ since $g\ne0$.
 
 Suppose that $K_2$ is invariant under all rotations about a line. This line contains the centroid of $K_2$, which is the origin; let it be $\R e'$, $|e'|=1$. If $e'=\pm e_3$, then $\Gamma_\tau$ and $\Gamma_\tau+g$ belong to $\cGr$, and Lemma~\ref{l:mode0}(i) gives $g=0$, a contradiction. Let $e'\ne\pm e_3$. Since $g\in X_n$, $K_2$ is invariant under the rotation $R_{2\pi/n}$. As $n\ge4$, the lines $\R e'$ and $\R R_{2\pi/n}e'$ are different, and $K_2$ is invariant under all rotations about both of them. These rotations generate the group of all rotations. So $K_2$ is a ball with centre $0$; in particular, it is invariant under the rotations about $\R e_3$, and we get the same contradiction as before. Hence $K_2$ is not a body of revolution.
 
-The pair $(K_1,K_2)$ determines $\Gamma_\tau$ and $g$, so by \eqref{e:final} different values of $\eps$ give different pairs. Let $K_0$ be the body with the gauge function $\Gamma_{\tau_i}$. We can apply Proposition~\ref{p:bif} with any neighbourhood $I'\subset(-\tau',\tau')$ of $\tau_i$. If $I'$ and then $\eps$ are small, then the gauge functions of $K_1$ and $K_2$ are close to that of $K_0$ in $C^m(\Sp)$.
+The pair $(K_1,K_2)$ determines $\Gamma_\tau$ and $g$, so by \eqref{e:final} different values of $\eps$ give different pairs. Let $K_0$ be the body with the gauge function $\Gamma_{\tau_i}$; it does not depend on $m$. If $I'$ and then $\eps$ are small, then the gauge functions of $K_1$ and $K_2$ are close to that of $K_0$ in $C^m(\Sp)$.
 
 \emph{Step 6: part \textup{(b)}.} Let $U$ be a rotation about $\R e$. Then $UK_1=K_1$, and for every $u\in\Sp$
 \[
@@ -989,9 +998,6 @@ R.~J. Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \t
 
 \bibitem[Gar26]{Gar26}
 R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version~3.0, September~14, 2026.
-
-\bibitem[Ham82]{Ham82}
-R.~S. Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~1, 65--222.
 
 \bibitem[He26]{He26}
 Z.~He, \emph{What maximal section perimeters fail to determine}, unrefereed manuscript, version~1.0, December~7, 2026, DOI 10.5281/zenodo.24913750 (the record has been removed from the repository).

@@ -5,7 +5,7 @@
 2. Lemma 9.1(c) and the mean formulas of Sections 9.5 and 10.4.
 3. Section 3: means of f along geodesics of exp(2 eps f) g_0 against the averaged function (Lemma 3.2, first order).
 4. Formula (2.9) for the Weyl quantization, and the solution of the transport equation (5.6), symbolically.
-5. Remark 10.3: Liouville form, on the elliptic billiard-type example S_1, S_2 of a Liouville metric.
+5. Remark 10.3: Liouville form, on the two eikonal functions of a Liouville metric.
 6. Lemma 7.1: number of components of {F != 0} in the set P for random data.
 """
 import math

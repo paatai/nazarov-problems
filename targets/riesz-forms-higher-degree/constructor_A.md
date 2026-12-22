@@ -268,3 +268,17 @@ compactness argument, no such proof with $k<s+2$ points exists (if $d-s\ge\lfloo
 ```
 
 Bibliography additions: V.~Chousionis, L.~Prat, X.~Tolsa, \emph{Square functions of fractional homogeneity and Wolff potentials}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2016}, no.~8, 2295--2319, DOI 10.1093/imrn/rnv202, arXiv:1410.5272; H.~M.~Farag as on sheet N037.
+
+---
+
+# Errata after the audit (22 December 2026)
+
+From `audit_hostile_A.md`, Section 5, and `blind_reconstruction_A.md`. The audited text has md5 665db3966a4f5d0c0fff640996122454; only this section was added. No proof changes.
+1. **(G1) Scope.** "Proof of degree k" means exactly the terms (a)–(d) of Definition 2. Two kinds of three-point terms that are trivially ≥ 0 for measures with growth Λ are not among them: products of two growth deficits, and (e2) ∫_{R^d}(∫q(y−a)dμ(y))²(Λr^s−μ(B(a,r)))da, a square times the growth deficit at a point a that need not belong to the support. In the Status, in Section 7 and in Section 11 read "no proof of the kind (a)–(d)" instead of "no proof with at most three (five, k) points". For k = 3 and 0 < d−s < 1 the functions of Theorem 2 violate (e2), for every normalization; there Theorem 2 says nothing about proofs that use (e2).
+2. **(G2) Closure.** Integrals over parameters, and limits F_n → F with ∫|H_n−H|(0,x′)ρ_j(0,x′)dx′ → 0 for every ρ as in Definition 1, belong to Definition 2. With them the class contains the known three-point proofs (s ≤ 1; the positive pairs, with smooth density averages).
+3. **(G3) Smooth averages.** In Theorem 1 θ(x,2r)−θ(x,r) may be replaced by r^{−s}∫φ(|y−x|/r)dμ(y) for every bounded φ ≢ 0 of bounded support with ∫_0^∞φ(t)t^{s−1}dt = 0; the proof is the same. For positive pairs this version has a proof of degree three.
+4. **(G4) Theorem 3(i).** The hypothesis c ≥ 0, the symmetry of N and the bound for N are not needed, and a multiple of K(x−y)·K(x−z) may be added to B_x.
+5. **(G5) Theorem 2, Lemma 2(c).** Instead of d−s ≥ ⌊k/2⌋−1 it is enough that d−s is an integer (then the functions belong to genuine random planes). The condition cannot be omitted: for k = 4, d = 3, 0 < d−s < 1 the condition (S) fails (blind reconstruction, 3.7).
+6. **Theorem 1.** ψ̂_0 > 0 can be weakened to k_0 ≢ 0 (blind reconstruction, 4.8).
+7. **(G6) Credit.** Definitions 1 and 2 are the usual duality between truncated moment sequences and sums of squares (J. B. Lasserre, SIAM J. Optim. 11 (2001), 796–817; for point configurations D. de Laat, F. Vallentin, Math. Program. 151 (2015), 529–553). The admissible exponents for det(I−CᵀC)^{−α} form the Wallach set.
+8. **Section 11.** The text for the sheets is replaced by `SHEET_TEXT.tex`.

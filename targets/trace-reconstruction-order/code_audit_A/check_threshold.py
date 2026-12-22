@@ -3,7 +3,8 @@ Words of Section 4.4 with Thue-Morse signs of length L = 2^s, s even (s vanishin
 (For odd s the two motifs are mirror images, which kills one more moment of all pair products and hides the effect.)
 For j = 1, 2, 3, 4 the largest value of |E[Y_{s1}...Y_{sj}](x) - E[...](y)| over a grid of (s1, d1, ..., d_{j-1}), d = differences of the s_i,
 is computed by FFT (gaps have the law nu_d).  b = 1: one scale (2 points should already see the difference); b = 2: two scales
-(1, 2, 3 points are suppressed by about K^(-s/2) relative to 4 points as K grows)."""
+(1, 2, 3 points are suppressed by about K^(-s/2) relative to 4 points, once K is large compared with L^2 = 4^s).
+So s = 2 (L^2 = 16) shows the effect; the rows with s = 4 (L^2 = 256 > K) are below the asymptotic range and allow no conclusion."""
 import numpy as np, sys, time
 from scipy.special import gammaln
 from scipy.fft import rfft, irfft, next_fast_len
@@ -50,5 +51,5 @@ def sup(b, K, s, cap):
     return n, r
 if __name__ == '__main__':
     print('  b    K  s         n      1 point     2 points     3 points     4 points   | ratio to 4 points:  1       2       3')
-    for b, K, s in ((1, 5000, 2), (1, 20000, 2), (1, 80000, 2), (2, 8, 2), (2, 16, 2), (2, 32, 2), (2, 64, 2), (2, 8, 4), (2, 16, 4), (2, 32, 4), (2, 64, 4)):
+    for b, K, s in ((1, 5000, 2), (1, 20000, 2), (1, 80000, 2), (2, 8, 2), (2, 16, 2), (2, 32, 2), (2, 64, 2), (2, 8, 4), (2, 16, 4), (2, 32, 4)):
         n, r = sup(b, K, s, 0); print(f'{b:3d} {K:6d} {s:2d} {n:9d}  '+'  '.join(f'{v:.3e}' for v in r)+('   |               '+'  '.join(f'{v/r[3]:6.3f}' for v in r[:3]) if b == 2 else ''), flush=True)

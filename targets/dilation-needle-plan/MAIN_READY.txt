@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+
+N105, targets/dilation-needle-plan. Ready for the hostile audit and the blind reconstruction. 22 December 2026, 06:40 PT.
+
+Theorem 1. For every kappa-concave probability measure mu on R^n (-infinity < kappa <= 1, all n, no smoothness, no moment condition, any dimension of the support) and every Borel set C with mu(C) > 0 there is one map T with T_# mu_C = mu (Monge's map: |x-T(x)| = u(x)-u(T(x)) with a 1-Lipschitz function u; optimal for the cost |x-y| if the first moment is finite) such that density >= 1-delta of A on the initial pieces of [x,T(x)] implies mu(A) >= (delta mu(C)^kappa + 1 - delta)^(1/kappa), for all delta and A.
+Corollary 2. With C = A_delta this is (1.5) in every dimension.
+Proposition 3. u and T are unique (n >= 2), without a moment condition.
+Theorem 4. A second plan with the same implication by bisection only.
+Interpretation: the question is answered YES in the literal sense in every dimension. The proof for n >= 2 uses the decomposition into transport rays, so it is also a localization argument (section 6 of the report).
+
+md5 constructor_A.md       377fdf10edaee5789807c2131ec7dffb
+md5 blind_statements_A.md  7272e00ea7bd15df905431802081a08e
+md5 blind_hints_A.md       c007cd0a4d007b4f11937a19d8542125

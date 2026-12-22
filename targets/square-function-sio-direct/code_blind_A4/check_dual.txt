@@ -1,0 +1,33 @@
+Triangle (P,Q,R) = (0.3, 1, 2.1)
+
+0. The formula for b_l(tau) reproduces the kernel itself
+   null form of (PQ)^-2 R^-1, kappa=5, d=7    direct 3.6533131771e+00  multipliers 3.6533131771e+00
+   p_5, d=7                                   direct -1.1864169536e+01  multipliers -1.1864169561e+01
+
+1. Null forms: B* from the multipliers (5.3) and from star integrals; (A1) = cyclic sum 0
+   null form of (PQ)^-2 R^-1, kappa=5, d=7, s=2
+      B*(0.3, 1.0, 2.1)  multipliers  9.22736729171e+00  star integrals  9.22736729171e+00
+      B*(0.3, 2.1, 1.0)  multipliers  2.14518022390e-02  star integrals  2.14518022390e-02
+      B*(1.0, 2.1, 0.3)  multipliers -9.24881909395e+00  star integrals -9.24881909395e+00
+      cyclic sum 1.6e-14 (sum of absolute values 1.8e+01)
+   null form of (PQ)^-1.25 R^-1.1, kappa=3.6, d=6, s=2.4
+      B*(0.3, 1.0, 2.1)  multipliers  6.44529091798e-01  star integrals  6.44529091799e-01
+      B*(0.3, 2.1, 1.0)  multipliers  9.64135834489e-02  star integrals  9.64135834489e-02
+      B*(1.0, 2.1, 0.3)  multipliers -7.40942675247e-01  star integrals -7.40942675247e-01
+      cyclic sum -8.1e-15 (sum of absolute values 1.5e+00)
+   null form of (P^-1.6 Q^-1.2) symmetrised, R^-1.4, kappa=4.2, d=6, s=1.8
+      B*(0.3, 1.0, 2.1)  multipliers  8.69216565748e-02  star integrals  8.69216565748e-02
+      B*(0.3, 2.1, 1.0)  multipliers  2.67808708031e-01  star integrals  2.67808708031e-01
+      B*(1.0, 2.1, 0.3)  multipliers -3.54730364606e-01  star integrals -3.54730364606e-01
+      cyclic sum 1.3e-14 (sum of absolute values 7.1e-01)
+
+2. The kernel of Section 7:  B = (P+Q)S/(4P^2Q^2R^2) - 1/(PQR), kappa=3, s=d-3; cyclic sum of B* against c^2 p_s
+   d=5: (7.2), max relative error 7.7e-13;  cyclic sum of B* = -1.417300737e+00,  c^2 p_s = -1.417300737e+00
+   d=6: (7.2), max relative error 3.9e-13;  cyclic sum of B* = -2.363315697e+00,  c^2 p_s = -2.363315697e+00
+   d=8: (7.2), max relative error 4.0e-13;  cyclic sum of B* = -4.808366802e+00,  c^2 p_s = -4.808366801e+00
+
+3. (A2) for the dual of the kernel in 2, d=5, s=2: B* M^{s+1} m^{s-1} near the diagonals
+   shortest side 1e-01: (P->0, R->0) at five angles:  -2.4674  -0.2742 |  -0.8804   2.5337 |  -0.3920   3.4717 |  -1.9989   1.0848 |  -2.7141  -0.2467
+   shortest side 1e-02: (P->0, R->0) at five angles:  -2.4674  -0.0249 |  -1.2219   2.4334 |  -0.5924   3.6766 |  -1.8450   1.2592 |  -2.4921  -0.0247
+   shortest side 1e-03: (P->0, R->0) at five angles:  -2.4674  -0.0025 |  -1.2528   2.4235 |  -0.6144   3.6986 |  -1.8297   1.2767 |  -2.4699  -0.0025
+   shortest side 1e-04: (P->0, R->0) at five angles:  -2.4674  -0.0002 |  -1.2559   2.4225 |  -0.6166   3.7009 |  -1.8282   1.2785 |  -2.4676  -0.0002

@@ -1,5 +1,5 @@
---- a/main_v2.tex	2026-12-22 14:32:03.722732580 +0000
-+++ b/main_v2.tex	2026-12-22 14:32:03.722732580 +0000
+--- a/main_v2.tex	2026-12-22 14:41:19.043315594 +0000
++++ b/main_v2.tex	2026-12-22 14:41:19.043315594 +0000
 @@ -92,7 +92,7 @@
  So the chain on a ring is dissipative: it has one conserved density and one entropy whose production has a sign. For comparison, the periodic Volterra lattice $a_k'=a_k(a_{k+1}-a_{k-1})$, $k\in\Z/N$, on positive states conserves $\sum_ka_k$ and $\prod_ka_k$ and preserves the volume $\prod_kda_k/a_k$. The sets $\{\sum_ka_k\le E,\ \prod_ka_k\ge p\}$ with $E,p>0$ are compact and invariant. So by Poincar\'e's recurrence theorem almost every orbit is recurrent in both time directions, and for $N\ge3$ almost every orbit is nonconstant. By Proposition~\ref{p:ring}, for $N\ge3$ the flow of our chain on a ring is therefore not orbitally equivalent to this lattice.
  

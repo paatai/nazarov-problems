@@ -1,5 +1,5 @@
---- a/main_v2.tex	2026-12-22 14:32:03.718732575 +0000
-+++ b/main_v2.tex	2026-12-22 14:32:03.718732575 +0000
+--- a/main_v2.tex	2026-12-22 14:41:19.035315586 +0000
++++ b/main_v2.tex	2026-12-22 14:41:19.035315586 +0000
 @@ -73,7 +73,7 @@
  \]
  \end{theorem}
@@ -23,7 +23,7 @@
  \cA(\ell)\le(1+C\ell^{-1/100})\max\bigl(\cA(2\ell),2\bigr)\qquad(\ell\ge\ell_0)
  \end{equation}
 -with absolute constants $C$ and $\ell_0$. The product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges, and Theorem~\ref{t:main} follows. The errors only have to be summable over dyadic scales. No functional of the solution has to be monotone in time, and none is.
-+with absolute constants $C$ and $\ell_0$. The product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges, and Theorem~\ref{t:main} follows. The errors only have to be summable over dyadic scales. The proof uses no Lyapunov functional.
++with absolute constants $C$ and $\ell_0$. The product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges, and Theorem~\ref{t:main} follows. The errors only have to be summable over dyadic scales. The proof does not need a functional that controls $\sup_ku_k$ and is monotone in time.
  
  The proof of \eqref{e:scale} has two halves.
  \begin{enumerate}
@@ -50,6 +50,15 @@
  \end{remark}
  
  \section{The main stage}\label{s:main}
+@@ -747,7 +747,7 @@
+ 
+ For $f\equiv1$ and zero initial values a front develops. It moves with speed $2$, which is the speed that the Rankine--Hugoniot relation for the first identity in \eqref{e:energy} assigns to a jump of $u^2$ from $1$ to $0$. Behind the front the solution relaxes to $1$. Every site far from the forced end reaches the same peak value $1.40069\ldots$, so fronts overshoot the level of the data.
+ 
+-The largest value that we found is $1.44614\ldots$. It occurs at the site $j=10$ at time $t\approx5.118$, for $f\equiv1$ and initial values that were found by a numerical search. Random initial values in $[0,1]$ on chains of $3000$ sites up to time $400$ gave at most $1.4023$. In these searches we saw no growth with time or with the length of the chain.
++The largest value that we found is $1.44614\ldots$. It occurs at the site $j=10$ at time $t\approx5.118$, for $f\equiv1$ and initial values that were found by a numerical search. Random initial values in $[0,1]$ on chains of $3000$ sites up to time $400$ gave values up to about $1.40$. In these searches we saw no growth with time or with the length of the chain.
+ 
+ The averages in \eqref{e:scale} behave much better than single sites. For several forcings and initial values, on chains of $1500$ sites up to time $500$, the largest average of $u_k^2$ over windows of $n\ge4$ sites was close to $1+\frac1n$ or smaller; for a front it was $1.246$, $1.132$, $1.066$ and $1.033$ for $n=4,8,16,32$.
+ 
 @@ -879,6 +879,11 @@
  \emph{Hydrodynamics of a discrete conservation law},
  Stud. Appl. Math. \textbf{153} (2024), no.~4, e12767.

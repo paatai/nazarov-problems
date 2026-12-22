@@ -1,0 +1,5 @@
+Psi' identity (1, 2, 3 sites): 0 0 0
+contraction identity: largest residual 5.3e-15
+f=1, zero data: max(Psi(t) - 2t) = 0.000 (<= 0), bound of Proposition 11.2 holds: True, weighted distance nonincreasing: True
+random switching, random 0/1 data: max(Psi(t) - 2t) = 0.000 (<= 0), bound of Proposition 11.2 holds: True, weighted distance nonincreasing: True
+constant forcing c = 0.6: largest |u_k - c| / (2^((k+1)/2) e^(-ct/2)) for k < 60, t < 60: 0.190 (<= 1)
