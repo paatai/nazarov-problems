@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `jlm-constants-2` (problem N076)
 
-Level 1: only the rules file and the statements file were read in the repository. The proofs below were found from the statements; the literature was opened afterwards, for §9.
+Level 1: only the rules file and the statements file were read. The proofs below were found from the statements; the literature was opened afterwards, for §9.
 
 ## Verdict table
 
@@ -194,7 +194,7 @@ In particular P{n(r) = ⌊r² + br^α⌋} = exp(−(2|b|³/3 + o(1))r^{3α−2})
 
 Notation: S_r(N) := Σ_k(log b_k² − log b_N²)_+, the exact discrete form of R²Z_{N/R}.
 
-1. *Constants* (`constants.py`). The two formulas for Z_p agree to 14 digits for ten values of p between 0 and 5. Z_{1+δ} < Z_{1−δ} on a grid of 2000 values of δ. S_r(N)/(δ³r^{3α−2}) → 2/3: for r = 3000 and both signs it is 0.6666–0.6673 for α ∈ {1.1, 1.2}, and 0.6651 / 0.6683 (upper / lower tail) for α = 4/3, δ = 1. S_r(⌊pr²⌋)/r⁴ agrees with Z_p to 5 digits at r = 1000.
+1. *Constants* (`constants.py`). The two formulas for Z_p agree to 14 digits for ten values of p between 0 and 5. Z_{1+δ} < Z_{1−δ} on a grid of 2000 values of δ. S_r(N)/(δ³r^{3α−2}) → 2/3: for r = 3000 and both tails it is between 0.6663 and 0.6673 for α ∈ {1.1, 1.2}, δ ∈ {0.5, 1}, and 0.6651 / 0.6683 (upper / lower tail) for α = 4/3, δ = 1. For p ∈ {0, 0.5, 1.5, 2, 3}, S_r(⌊pr²⌋)/r⁴ agrees with Z_p to within 3·10⁻⁵ at r = 1000.
 
 2. *Two-sided bounds for finite r* (`squeeze.py`). Lemma 1, Lemma 2 and the Rouché event, with numerically optimized parameters, give explicit bounds for log P{n(r) − r² > δr^α}/(δ³r^{3α−2}). They close in on −2/3 also for α ≤ 4/3:
 
@@ -205,14 +205,28 @@ Notation: S_r(N) := Σ_k(log b_k² − log b_N²)_+, the exact discrete form of 
 | 1.5 | 1 | [−0.681, −0.611] | [−0.666, −0.657] | |
 | 1.8 | 1 | [−0.594, −0.592] | | |
 
-The last row converges slowly because of the term (1/3)δr^{α−2} of §7(i); for the lower tail the interval is [−0.765, −0.764]. For α = 1.2, δ = 1 the closed forms of Propositions 3 and 4 alone give [−2/3 − 0.018, −2/3 + 0.035] at r = 10^{10} (`props.py`). The same script checks −(Prop. 4) ≤ optimized lower bound ≤ optimized upper bound ≤ (Prop. 3) in 16 cases.
+The last row converges slowly because of the term (1/3)δr^{α−2} of §7(i); for the lower tail the interval is [−0.765, −0.764]. For α = 1.2, δ = 1 the closed forms of Propositions 3 and 4 alone, with m and |J| replaced by their asymptotic values, give [−2/3 − 0.018, −2/3 + 0.035] at r = 10^{10} (`props.py`). The same script checks −(Prop. 4) ≤ optimized lower bound ≤ optimized upper bound ≤ (Prop. 3) in 16 cases.
 
-3. *Key lemma* (`lemma2.py`). For r ∈ {1, 1.5, 2}, m ≤ 4 and η ∈ {0.6, 1}, simulation confirms each step: E e^{−(2−η)mU(r)} ≤ E∏|F(z_j)|^{−(2−η)} ≤ (det Σ)^{−1}(Λ^{η/2}Γ(η/2))^m ≤ the bound (2.1). For m = 1 the second quantity is known exactly and agrees.
+3. *Key lemma* (`lemma2.py`). For r ∈ {1, 1.5, 2}, m ≤ 4 and η ∈ {0.6, 1}, simulation confirms each step: E e^{−(2−η)mU(r)} ≤ E∏|F(z_j)|^{−(2−η)} ≤ (det Σ)^{−1}(Λ^{η/2}Γ(η/2))^m ≤ the bound (2.1). For m = 1 the second quantity is known exactly and agrees within the sampling error.
 
-4. *Rare events* (`splitting_table.py`). Multilevel splitting estimates the true tail probabilities. Each estimate lies between the explicit bounds, and −log P exceeds S_r(N) by less than one unit per suppressed coefficient:
+4. *Rare events* (`splitting_table.py`, `combine_splitting.py`). Multilevel splitting estimates the true tail probabilities P{n(r) ≥ N} (N > r²) and P{n(r) ≤ N} (N < r²). All values are natural logarithms.
 
-<!-- MCTABLE -->
+| r | N | N − r² | log P (runs combined) | single runs | explicit bounds | −S_r(N) |
+|---|---|---|---|---|---|---|
+| 2 | 0 | −4 | −17.6 | −18.0 … −17.3 (4) | [−52.2, −1.5] | −13.8 |
+| 2 | 14 | +10 | −82.5 | −86.1 … −81.8 (4) | [−142.9, −12.4] | −83.0 |
+| 3 | 0 | −9 | −106.8 | −116.2 … −106.1 (4) | [−207.1, −28.4] | −102.7 |
+| 3 | 3 | −6 | −24.1 | −24.5 … −23.8 (4) | [−88.5, 0.0] | −18.2 |
+| 3 | 18 | +9 | −44.3 | −44.6 … −44.0 (4) | [−125.9, −1.1] | −42.1 |
+| 3 | 22 | +13 | −114.3 | −117.5 … −113.1 (4) | [−210.8, −11.7] | −105.6 |
+| 4 | 4 | −12 | −111.1 | −112.1 … −110.2 (4) | [−250.5, −12.3] | −104.2 |
+| 4 | 8 | −8 | −30.7 | −31.1 … −30.4 (4) | [−127.7, 0.0] | −23.2 |
+| 4 | 28 | +12 | −63.4 | −65.4 … −62.2 (4) | [−185.9, −1.7] | −59.0 |
+| 4 | 32 | +16 | −136.3 | −165.3 … −135.0 (4) | [−278.4, −10.8] | −125.0 |
+| 6 | 18 | −18 | −137.8 | −149.0 … −137.1 (2) | [−371.2, −9.0] | −133.1 |
+| 6 | 54 | +18 | −103.6 | −108.5 … −102.9 (2) | [−312.5, −2.8] | −93.7 |
 
+Every estimate lies between the explicit bounds. The ratio −log P/S_r(N) is between 0.99 and 1.11 in the nine cases with S_r(N) > 40, and about 1.3 in the three cases with S_r(N) < 25. The single runs scatter by a few percent, and by more for r = 4, N = 32, where a run can stay in a less likely configuration; the combined value is the logarithm of the mean of the estimates of P. This is a plausibility check of the leading term, not a precise measurement.
 
 ## 9. The question on the sheet, and the literature
 
@@ -227,12 +241,16 @@ The last row converges slowly because of the term (1/3)δr^{α−2} of §7(i); f
 | 1 < α ≤ 4/3, lower bound for P | asserted without proof in both papers for all of (1,2) | Krishnapur 2006, Theorem 4: upper tail, with constant 1 instead of 2/3 |
 | 1 < α ≤ 4/3, upper bound for P | called "plausible" in both papers | not found |
 
-*Details.* (a) For α = 2, Section 4.4 of the CPAM paper bounds P{n(r) ≤ pr²}, p ∈ [0,1), by exp(−Z_pr⁴ + O(r² log² r)). It says that the bounds for {n(r) ≥ pr²}, p > 1, "are obtained in a similar way" and leaves the details to the reader. With the lower bound of its Section 6 for the point probability, this is the tail version. I did not find the formula for L(2,δ) stated as an answer to the question.
-(b) For 4/3 < α < 2, both papers only announce the point asymptotics ("Our methods allow us to also consider …", "Using the results of [32], together with the approach of [40] it is possible to establish …"). The tail statement in the Constr. Approx. paper (Theorem 6.1) concerns finite β-Ginibre ensembles, not the GEF.
+*Details.* (a) For α = 2, Section 4.4 of the CPAM paper bounds P{n(r) ≤ pr²}, p ∈ [0,1), by exp(−Z_pr⁴ + O(r² log² r)). It says that the bounds for {n(r) ≥ pr²}, p > 1, "are obtained in a similar way" and leaves the details for the reader. With the lower bound of its Section 6 for the point probability, this is the tail version. I did not find the formula for L(2,δ) stated as an answer to the question.
+(b) For 4/3 < α < 2, both papers only announce the point asymptotics ("Our methods allows us to also consider smaller fluctuations"; "Using the results of [32], together with the approach of [40] it is possible to establish finer asymptotics"). The tail statement in the Constr. Approx. paper (Theorem 6.1) concerns finite β-Ginibre ensembles, not the GEF.
 (c) For 1 < α ≤ 4/3, the CPAM paper writes "It is plausible the result (8.1) holds in the whole range b ∈ (1,2)", and the Constr. Approx. paper says the same. Nazarov, Sodin and Volberg (2008) have the exponent only, with r^{±ε} losses. I went through the titles of the works citing the two Ghosh–Nishry papers (25 and 32 entries in a public citation index, December 2026) and searched the full text of eight related papers (among them Nishry–Wennman 2024, Mor Waknin 2025, Nishry–Yakir 2025, Dinh–Ghosh–Wu 2024) for this law. None proves the sharp upper bound in this range. Nishry and Yakir (2025), who treat a hierarchical plasma, quote the Constr. Approx. paper for α ∈ (4/3,2) only.
 
 **Literature verdict.** For 1 < α ≤ 4/3 Theorem 1 appears to be new: the sharp upper bound for P, hence the existence and the value of the limit. For 4/3 < α < 2 the constant is in print for point probabilities, without a written proof; the tail version follows from the same kind of argument but is not stated. For α = 2 the result is in print in substance. This rests on a search, not on a complete survey.
 
+**References.** F. Nazarov, M. Sodin, *Random complex zeroes and random nodal lines*, ICM 2010, arXiv:1003.4237. F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008) 833–865, arXiv:0707.3863. M. Krishnapur, J. Stat. Phys. 124 (2006) 1399–1423, arXiv:math/0510588. S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019) 3–62, arXiv:1609.00084. S. Ghosh, A. Nishry, Constr. Approx. 48 (2018) 101–136, arXiv:1810.03268. A. Nishry, *Asymptotics of the hole probability for zeros of random entire functions*, arXiv:0903.4970 (v1 2009, v2 2016). A. Nishry, O. Yakir, Prob. Math. Phys. 6 (2025) 1245–1290, arXiv:2403.03603.
+
 ## 10. Files
 
-`constants.py` (Z_p, minimum, sums S_r(N)); `bounds.py`, `squeeze_core.py`, `squeeze.py` (explicit bounds from Lemma 1, Lemma 2 and Rouché, for finite r); `props.py` (closed forms of Propositions 3 and 4 against the optimized bounds); `lemma2.py` (direct test of Lemma 2); `splitting.c`, `splitting_table.py`, `splitting.py` (rare-event Monte Carlo). Outputs: `out_*.txt`. Every script runs as a single process.
+`constants.py` (Z_p, minimum, sums S_r(N)); `bounds.py`, `squeeze_core.py`, `squeeze.py` (explicit bounds from Lemma 1, Lemma 2 and Rouché, for finite r); `props.py` (closed forms of Propositions 3 and 4 against the optimized bounds); `lemma2.py` (direct test of Lemma 2); `splitting.c`, `splitting_table.py`, `combine_splitting.py` (rare-event Monte Carlo); `splitting.py` (independent first implementation, used to cross-check the C code). Outputs: `out_*.txt`. Every script runs as a single process.
+
+Completed on Monday 21 December 2026, 23:28 PT.

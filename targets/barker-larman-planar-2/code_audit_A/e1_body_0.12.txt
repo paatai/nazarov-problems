@@ -17,3 +17,8 @@ lower loop: F_f iterated from zeta=5.8e-05 near P.  largest relative displacemen
    v=5.521064e+00  ell_K(v)=2.004834672352e+00  ell_K(v+pi/2)-ell_K(v)=7.70e-34  R(v)-R(v-pi/2)=-2.39e-01
    v=-9.985174e-03  ell_K(v)=2.000001878019e+00  ell_K(v+pi/2)-ell_K(v)=-4.62e-33  R(v)-R(v-pi/2)=-4.83e-03
    v=1.582086e+00  ell_K(v)=2.000002400881e+00  ell_K(v+pi/2)-ell_K(v)=-8.09e-33  R(v)-R(v-pi/2)=-5.46e-03
+RESULT over 90 tangent lines: sup|ell_K(v+pi/2)-ell_K(v)| = 2.34e-20 ; sup|R(v)-R(v-pi/2)| = 2.389e-01 ; variation of ell_K itself 4.84e-03
+
+real	2m54.098s
+user	0m39.792s
+sys	0m0.015s

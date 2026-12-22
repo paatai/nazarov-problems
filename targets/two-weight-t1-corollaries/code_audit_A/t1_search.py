@@ -2,6 +2,8 @@
 # Attempts to refute numerically (evidence only, not a proof):
 #   mode 1: n = 1, Theorem B of constructor_A.md:   N / (sqrt A + sqrt A* + T + T^t)  for several elliptic kernels (not gradient elliptic, not odd);
 #   mode 2: n = 2, Theorem 1.1 of arXiv:2612.32079v1:   N / (T0 + T0*)  for the vector Riesz transform;
+#   mode 4: n = 1, (H) with Proposition 6.1 for DEGENERATE kernels:   N / (sqrt A + sqrt A* + T + T^t)   for sin(6 log|x-y|)/(x-y) and for
+#           kernels with random signs eps(s,i) eta(s,j)/|x-y|, s = scale of x-y, i, j = positions at scale 2^-s/2 (a multi-scale version of D2);
 #   mode 3: n = 1, the strengthening B+ of the audit (no A_2 term):   N / (T + T^t)   and   (sqrt A + sqrt A*) / (T + T^t).
 # Finite atomic measures on multi-scale point sets with L levels (fixed positions, plus a few position perturbations); the masses are optimized
 # by gradient ascent for the ratio (soft suprema over cubes).  The suprema in the denominators are taken over finite families of cubes and
@@ -69,6 +71,12 @@ def k1(name):
         if name == 'rotating':          # R^2-valued, |k| = 1/|x-y|, direction turns with log|x-y| and with the sign of x-y
             d = X[:, 0][:, None]-Y[:, 0][None]; off = d != 0; a = np.where(off, np.abs(d), 1); ph = 4*np.log(a)+1.3*(d > 0)
             return np.stack([np.cos(ph)/a*off, np.sin(ph)/a*off])
+        if name.startswith('signs'):
+            d = X[:, 0][:, None]-Y[:, 0][None]; off = d != 0; a = np.where(off, np.abs(d), 1); sc = np.floor(-np.log2(a)).astype(int); h = 2.0**sc*2
+            H = lambda s, i, c: 1-2*((np.sin(12.9898*s+78.233*i+c*37.719+3.1*float(name[5:]))*43758.5453 % 1) > .5)
+            return (H(sc, np.floor(h*X[:, 0][:, None]), 0)*H(sc, np.floor(h*Y[:, 0][None]), 1)/a*off)[None]
+        if name == 'degen': 
+            d = X[:, 0][:, None]-Y[:, 0][None]; off = d != 0; a = np.where(off, np.abs(d), 1); return (np.sin(6*np.log(a))/np.where(off, d, 1)*off)[None]
         d = X[:, 0][:, None]-Y[:, 0][None]; a = np.where(d != 0, np.abs(d), 1); lg = np.log(a); off = d != 0
         k = {'hilbert': 1/np.where(off, d, 1), 'even': 1/a, 'flat': (1+.95*np.sin(1.05*lg*6))/np.where(off, d, 1), 'mix': np.where(d > 0, 1, -.3)*(1+.9*np.sin(6*lg))/a,
              'nonconv': (1+.9*np.sin(6*lg+20*X[:, 0][:, None])*np.cos(3*lg-9*Y[:, 0][None]))/np.where(off, d, 1)}[name]
@@ -80,18 +88,18 @@ def riesz(X, Y):
 
 if __name__ == '__main__':
     mode = int(sys.argv[1]); budget = float(sys.argv[2]); t0 = time.time()
-    if mode in (1, 3):
-        jobs = [(nm, 'N') for nm in ('hilbert', 'even', 'flat', 'mix', 'nonconv')] if mode == 1 else [(nm, q) for nm in ('hilbert', 'even', 'mix', 'nonconv', 'rotating') for q in 'NA']
+    if mode in (1, 3, 4):
+        jobs = [(nm, 'N') for nm in ('hilbert', 'even', 'flat', 'mix', 'nonconv')] if mode == 1 else [(nm, 'N') for nm in ('degen', 'signs1', 'signs2', 'signs3')] if mode == 4 else [(nm, q) for nm in ('hilbert', 'even', 'mix', 'nonconv', 'rotating') for q in 'NA']
         for name, num in jobs:
             res = []
             for L in (1, 2, 3, 4, 5):
                 b = 0
                 for r, sh in ((1/3, .37), (1/4, .5), (.45, .21)):
                     Y = cantor(L, r, 1); X = Y+sh*r**(L-1)*(1-2*r if sh > .3 else 1); rng = np.random.default_rng(L); X = np.vstack([X, Y[:max(1, len(Y)//4)]])   # some common atoms
-                    b = max(b, optimize(setup(X, Y, k1(name), 1), mode == 1, 3 if mode == 1 else 2, 300, t0+1e9, num))
+                    b = max(b, optimize(setup(X, Y, k1(name), 1), mode != 3, 3 if mode == 1 else 2, 300, t0+1e9, num))
                 res.append(round(b, 3))
                 if time.time()-t0 > budget: break
-            print('n=1 %-8s %s, levels 1..%d: %s   (%.0f s)' % (name, 'N/(A2+T+T^t)' if mode == 1 else {'N': 'N/(T+T^t)', 'A': 'A2/(T+T^t)'}[num], len(res), res, time.time()-t0)); sys.stdout.flush()
+            print('n=1 %-8s %s, levels 1..%d: %s   (%.0f s)' % (name, 'N/(A2+T+T^t)' if mode != 3 else {'N': 'N/(T+T^t)', 'A': 'A2/(T+T^t)'}[num], len(res), res, time.time()-t0)); sys.stdout.flush()
     else:
         for r, sh in ((1/3, (.37, .11)), (1/4, (.5, .5)), (.45, (.21, .0)), (1/4, (.0, .0))):
             res = []

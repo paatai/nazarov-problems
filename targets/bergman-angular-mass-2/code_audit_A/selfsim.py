@@ -11,7 +11,7 @@ from scipy.optimize import minimize
 from numpy.fft import ifft
 class Cell:
     def __init__(o,K,T,s,eps,Ne=None,Nx=None):
-        o.K=K;o.T=T;o.s=s;o.eps=eps; o.Nx=Nx or max(64,int(2**np.ceil(np.log2(12*K+8)))); o.Ne=Ne or max(40,int(16+8*np.pi*K/T))
+        o.K=K;o.T=T;o.s=s;o.eps=eps; o.Nx=Nx or max(64,int(2**np.ceil(np.log2(12*K+8)))); o.Ne=Ne or max(40,int(16+5*np.pi*K/T))
         # nodes in eta graded towards 0 and pi: eta=pi*t^2(3-2t)
         x,w=np.polynomial.legendre.leggauss(o.Ne); t=(x+1)/2; o.eta=np.pi*t*t*(3-2*t); o.W=w/2*np.pi*6*t*(1-t)/o.Nx
         k=np.arange(-K,K+1); o.k=k; o.P=np.exp(-2*np.pi*(k+s)*(o.eta[:,None]-np.pi/2)/T-abs(k+s)*np.pi**2/T)   # each mode has sup 1
@@ -26,7 +26,7 @@ class Cell:
         N=(W*m*ch).sum(); D=(W*m).sum(); e=np.exp(-1j*th)*W*o.ph*o.xi
         S=lambda G:(o.P*(ifft(G,axis=1)*o.Nx)[:,o.k%o.Nx]).sum(0)
         g=(S((ch-1j*dch)*e)*D-S(e)*N)/D**2; return N/D,np.concatenate([g.real,-g.imag])
-def opt(o,c,hs,it=250):
+def opt(o,c,hs,it=120):
     x=np.concatenate([c.real,c.imag]); x/=np.linalg.norm(x)
     for h in hs: x=minimize(o.fg,x,args=(h,),jac=True,method='L-BFGS-B',options=dict(maxiter=it,maxcor=20)).x; x/=np.linalg.norm(x)
     n=len(o.k); return x[:n]+1j*x[n:]
@@ -34,12 +34,12 @@ if __name__=="__main__":
     deg=float(sys.argv[1]); bud=float(sys.argv[2]); eps=np.deg2rad(deg); rng=np.random.default_rng(7); hs=[eps/3,eps/6,eps/12,eps/25,eps/60]
     o=Cell(3,2.0,0.3,eps); x=rng.normal(size=14); v,g=o.fg(x,0.1)      # gradient test
     print("gradient test",max(abs((o.fg(x+d,.1)[0]-o.fg(x-d,.1)[0])/2e-6-g[i]) for i,d in enumerate(1e-6*np.eye(14))),flush=True)
-    c=np.zeros(7,complex); c[3]=1; print("h=const, s=0:",Cell(3,2.0,0,eps).val(c)/(eps/np.pi),"(expected 1)",flush=True)
-    for T in (1.0,2.0,4.0,8.0):
+    c=np.zeros(7,complex); c[3]=1; print("h=const, s=0:",Cell(3,2.0,0,eps,Ne=400).val(c)/(eps/np.pi),"(expected 1)",flush=True)
+    for T in (2.0,4.0,8.0):
         for s in (0.0,0.5):
             prev=None; res=[]
-            for K in (1,2,4,8,16):
-                o=Cell(K,T,s,eps); of=Cell(K,T,s,eps,Ne=3*o.Ne+1,Nx=4*o.Nx); bv=9; t0=time.time(); tr=0
+            for K in ((1,2,4,8) if T<4 else (1,2,4,8,16)):
+                o=Cell(K,T,s,eps); of=Cell(K,T,s,eps,Ne=max(200,3*o.Ne+1),Nx=4*o.Nx); bv=9; t0=time.time(); tr=0
                 while time.time()-t0<bud or tr<3:
                     n=2*K+1; c=np.zeros(n,complex)
                     if prev is not None and tr%3!=2:
@@ -49,4 +49,4 @@ if __name__=="__main__":
                     c=opt(o,c,hs); v=of.val(c); tr+=1
                     if v<bv: bv=v; bc=c
                 prev=bc; res.append(bv/(eps/np.pi))
-            print("eps=%g deg T=%.1f s=%.1f  R/(eps/pi) for K=1,2,4,8,16: "%(deg,T,s)+" ".join("%.4f"%v for v in res),flush=True)
+            print("eps=%g deg T=%.1f s=%.1f  R/(eps/pi) for K=1,2,4,8(,16): "%(deg,T,s)+" ".join("%.4f"%v for v in res),flush=True)

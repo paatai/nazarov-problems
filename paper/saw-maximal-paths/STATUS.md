@@ -1,3 +1,10 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (23:26 PT, 21 December 2026): one credit added; the paper stays FINAL
+
+Jacquet (Electron. J. Probab. 28 (2023), Theorem 1.4; Stochastic Process. Appl. 179 (2025), Theorem 1.5) is cited: the analogue of Question 1.1 for optimal paths of first-passage percolation, and why it does not answer the question. References [Jac23], [Jac25] added. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. No theorem, proof, number or other sentence changed. The new passage was not seen by the two paper audits. Exact text: `REVISIONS.md`, section "Version 1.1".
+20 (was 19) pages. `main.tex` md5 `f8a626daa21ea436d89d84e510b60af9`, `main.pdf` md5 `d6df87623ae171631f86bf527fda4d00`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
 # Status — paper/saw-maximal-paths
 
 **Status: FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 1dbbd779…,

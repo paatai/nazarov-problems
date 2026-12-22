@@ -14,7 +14,7 @@ Curated by Paata Ivanisvili
 | Theorem 5 (every order of updates, sweeps) | **VALID** | §3.4 |
 | Theorem 6 (consensus) | **VALID**, also with C_p n³ D^{θ_p} log(1/ε) for p ≥ 2, where D is the average degree of G | §10 |
 
-No correction of the statements is needed. All proofs below are self-contained; nothing is taken from the two preprints.
+No correction of the statements is needed. All proofs below are self-contained; nothing is taken from the two preprints. All constants are independent of the graph, of the degrees, of |B| and of n; the boundary neighbours enter only through (5.2) and Step 1 of §6, where they cost nothing.
 
 **Route.**
 1. *Elliptic estimate* (Proposition 3.1). If g = h on B and 0 ≤ g − 𝓜g ≤ η on I, then max(g − h) ≤ C_p n² D^{θ_p} η (p ≥ 2), respectively ≤ C_p(n^p D η^{p−1} + η) (1 < p < 2). This is a statement without time and without randomness. For p ≥ 2 the
@@ -366,11 +366,13 @@ and by Hölder on a path between a maximum and a minimum point 𝓔(f_t) ≥ 2^{
 
 ## 11. Numerical checks (`code_blind_A/`)
 
-The checks were made before and during the work on the proofs; they are not used in the proofs.
+The checks are not used in the proofs. The complete output is in `code_blind_A/results.txt`.
 
 * `test_elliptic.py` (Proposition 3.1). h and the barrier G (G − 𝓜G = η) are computed by Newton steps. p ∈ {2, 2.2, 2.5, 3, 4}: 240 solves on paths, clique + path, path–clique–path with n ≤ 32 and boundary values of size 0, 1, 10², 10⁴ (η = 1), and 3900 solves on random graphs with n ≤ 14, up to 5 boundary vertices and boundary values of
-  random signs and sizes between 10^{−2} and 10^5. The largest value of max(G − h)/(n²D^{θ_p}η) was 1.0000 (n = 1, and the path for p ≥ 3; the path gives exactly n²η). For p ∈ {2, 2.2, 2.5} and n ≥ 4 the largest values were 0.67, 0.76, 0.87.
+  random signs and sizes between 10^{−2} and 10^5. The largest value of max(G − h)/(n²D^{θ_p}η) was 1.0000 (n = 1, and the path for p ≥ 3; the path gives exactly n²η). On the first group of graphs (n ≥ 4) the largest values for p = 2, 2.2, 2.5 were 0.67, 0.76, 0.87.
   For p ∈ {1.3, 1.6, 1.9} (n ≤ 12, osc h ≤ 1, η^{p−1}n^pD ∈ (10^{−3},1), 399 converged solves) the largest value of max(G − h)/(η^{p−1}n^pD + η) was 0.53.
+* `test_network.py` (the inequalities of §5, p ∈ {2.2, 2.6, 3, 4}; 4887 graphs with n ≤ 15, among them graphs with 150 boundary vertices; boundary values of sizes between 10^{−2} and 10^4). 2Σψλ/M was always ≥ 1, as (5.5) says. Largest values: R/(n(n/M)^{p−2}) = 0.46 (5.8); Q^{(p−2)/(p−1)}r/(m_r+1) = 1.99 for both flows and all levels r (5.9), with
+  Q replaced by the larger number "inflow into {ψ > r} plus sources in {ψ > r}"; Σψ(u)c(u)/(n²D^θ) = 0.65 (5.12); M/(n²D^θη) = 1.000.
 * `test_lemmas.py` (Lemma 4.1). Random sampling followed by a local search for violations, d ≤ 200, entries between 10^{−3} and 10^3, p ∈ {1.2, 1.5, 1.8, 2, 2.5, 3, 4, 6}. The largest value of Y − κ^{−1}log Σq_ze^{κX_z} was 0.173 for κ = 5, 0.046 for κ = 20, 0.013 for κ = 80 (the lemma claims ≤ 1/4 for large κ).
   The same script checks the clique + path graph with random, cyclic and greedy orders: (1 − max over the clique)·n^{(p+1)/(p−1)}/(number of sweeps) stays bounded (≤ 10.6 for p = 2, ≤ 3.7 for p = 2.5, ≤ 2.0 for p = 3; n ≤ 24), as (8.3) requires.
 * `test_dynamics.py` (Monte Carlo, few repetitions). Largest mean of τ/(n³D^{θ_p}log(1/ε)) over paths, cliques with paths and random graphs, n ≤ 10, ε ∈ {0.5, 0.05}: 1.44 for n = 1 (this is 1/log 2), and between 0.6 and 1.3 for n ≥ 2, without growth in n, for p ∈ {2, 2.4, 3, 5}. For p ∈ {1.5, 1.8} the ratio of Theorem 2 was ≤ 0.84. Theorem 4: the ratios of τ to the two

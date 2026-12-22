@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,7 +25,7 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: deletion channel; trace reconstruction).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, \emph{Trace reconstruction with $\exp(O(n^{1/3}))$ samples}, in: Proceedings of the 49th Annual ACM SIGACT Symposium on Theory of Computing (STOC~2017, Montreal), 1042--1046; arXiv:1612.03599, DOI 10.1145/3055399.3055494 \cite{NP}. Section~1 (Introduction), paragraph before Theorem~1 (p.~1 of arXiv v1); also the abstract.\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED: $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q\in(0,1)$ \cite{QLB}, but it is at most quasipolynomial \cite{BVW} (two preprints; both proofs were checked independently twice by this project). The order of growth is open (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -43,19 +44,67 @@ Determine the growth of $T(n)$ as $n\to\infty$ for fixed $q$ and $\delta$. In pa
 \end{question*}
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Refereed bounds}
 \begin{itemize}
 \item \textbf{In the source.} \cite[Theorem~1]{NP}: $T(n)\le\exp(Cn^{1/3})$ for every $q<1$, with $C=C(q,\delta)$, using only single-bit statistics. \cite[Theorem~2]{NP}: estimators that use only the laws of individual output bits need $\exp(\Omega(n^{1/3}))$ traces. Thus any better upper bound must use multi-bit statistics. The same results were found independently by De, O'Donnell and Servedio \cite{DOS}. Before: $\exp(\widetilde O(n^{1/2}))$ \cite{HMPW}.
-\item \textbf{Refereed bounds.}
-\begin{itemize}
-\item Upper bound: Z.~Chase \cite{Cha21b} (STOC 2021), $T(n)\le\exp(\widetilde O(n^{1/5}))$.
-\item Lower bound: Z.~Chase \cite{Cha21a}, $T(n)\ge\widetilde\Omega(n^{3/2})$, improving $\widetilde\Omega(n^{5/4})$ of Holden--Lyons \cite{HL}. (In \cite{HL} the proof of Lemma~3.1 had a gap, found by B.~Gunby and X.~He; an erratum of 2022 gives a correct proof, and the results stand.)
-\end{itemize}
-\item \textbf{Quasipolynomial upper bound (unrefereed human preprint).} A.~Burudgunte, P.~Valiant, H.~Wang \cite{BVW} (5 Jul 2026; no AI involvement stated): $\exp\bigl(p^{-7/3}(\log_2n)^c\bigr)$ traces suffice for retention probability $p$, with $c$ an absolute constant. This is quasipolynomial for constant $q$.
-\item \textbf{Claimed, unrefereed (not counted).} A manuscript without named human authors \cite{AIT} (dated 24~September 2026, released 6~October 2026; declared as machine-generated) claims $T(n)\ge n^{\Omega(\log\log n)}$ at every fixed $q$, so $T(n)$ would not be polynomial. More precisely, its Theorem~1.1 states that at least $n^{c\log(q^3\log n)}$ traces are necessary, for every $c<1/(4\ln2)$ and all large $n$, if $q^3\log n\to\infty$; a machine-checked formalization of this statement is attached. Companion manuscripts of the same origin \cite{AIT2} (5~October 2026) claim that $\exp(O(\log^3n\,(\log\log n)^6))$ traces suffice for fixed $q$.
+\item \textbf{Upper bound.} Z.~Chase \cite{Cha21b} (STOC 2021): $T(n)\le\exp(\widetilde O(n^{1/5}))$.
+\item \textbf{Lower bound.} Z.~Chase \cite{Cha21a}: $T(n)\ge\widetilde\Omega(n^{3/2})$, improving $\widetilde\Omega(n^{5/4})$ of Holden--Lyons \cite{HL}. (In \cite{HL} the proof of Lemma~3.1 had a gap, found by B.~Gunby and X.~He; an erratum of 2022 gives a correct proof, and the results stand.)
 \item \textbf{Restricted models.} Chen--De--Lee--Servedio \cite{CDLS}: lower bounds for reconstruction from local statistical queries.
-\item \textbf{Most recent confirmation of openness.} Burudgunte--Valiant--Wang \cite{BVW} (Jul 2026): ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary [Cha21a]; the best previously known upper bound is exponentially higher''. The question is also Problem~92 in B.~Green's list \cite{Gre} (for $q=\frac12$ and success probability $0.9$).
-\item \textbf{What remains open.} The order of growth of $T(n)$. Rigorously refereed: $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$; with the 2026 human preprint, $T(n)\le\exp((\log n)^{O(1)})$. Whether $T(n)$ is polynomial is open in the refereed literature (the unrefereed claim says no). Even granting all claims, the gap between $n^{\Omega(\log\log n)}$ and $\exp(O(\log^3n(\log\log n)^6))$ remains.
 \end{itemize}
+
+\subsection*{The polynomial question: the answer is no}
+\begin{theorem*}[{\cite[Theorem~1.1]{QLB}}, preprint of September 2026]
+Let $0<q<1$, $0<\delta<1$ and $0<c<\frac1{4\log2}$. Then there is $n_0=n_0(q,\delta,c)$ such that
+\[
+T(n,q,\delta)\ge n^{c\log\log n}\qquad\text{for all }n\ge n_0 .
+\]
+\end{theorem*}
+\noindent So $T(n)$ is not bounded by a polynomial in $n$, for any fixed $q,\delta\in(0,1)$. The estimator may be randomized, and its computation is not restricted. In \cite{QLB} the bound is $T(n,q,\delta)\ge n^{c\log(q^3\log n)}$, eventually along every sequence of pairs $(n,q)$ with $n\to\infty$ and $q^3\log n\to\infty$. For fixed $q$ this gives the theorem, since $c$ can be increased a little.
+
+\smallskip
+\noindent\emph{Idea of the proof.} A trace at rate $q>\frac12$ arises from a trace at rate $\frac12$ by further deletions, so let $q\le\frac12$. At a length scale $N$ one has two different words $x,y$ of the same length, between $N/2$ and $N$, and two probability laws $\mu,\nu$ on an auxiliary space. One random map sends $\mu$ and $\nu$, up to negligible errors, to the trace laws of $x$ and $y$, and the score $Z=\frac{d\nu}{d\mu}-1$ satisfies $\|Z\|_{L^r(\mu)}^2\le N^{-D}$ for a large even~$r$. By tensorization of the Hellinger distance, about $N^D$ traces are then needed to distinguish $x$ from $y$. One step of the construction, with an integer parameter $b\ge2$, goes from the length $N^{2^{-b}}$ (approximately) to the length $N$ and from the exponent $D$ to $D+\frac{b-1}4-\frac1{20}$.
+\begin{itemize}
+\item \emph{Words.} The first new word consists of copies of $x$, except that at $b$ nested scales a few copies in the middle are changed to $y$ at the places where a Thue--Morse pattern of signs is negative. For the second word the opposite pattern is used.
+\item \emph{Hidden places.} For a suitable $k$ the traces of $k$ and of $k+1$ copies of a word have a common part of positive mass. Put a run of $k$ and a run of $k+1$ copies on the two sides of a segment, in random order. With positive probability both traces come from the common part, and then the order is still a fair coin when both traces are known. Many such pairs hide the position of the segment up to a random binomial displacement.
+\item \emph{Cancellation.} Expand the new likelihood ratio in products of old scores. The Thue--Morse signs, averaged over the hidden displacements, make all products with fewer than $2^b$ factors negligible in the difference of the two words. Products of $2^b$ old scores restore the exponent $D$ at the new length. In addition, the uncertainty about the common displacement of two neighbouring blocks gives a factor $N^{-1/4}$ for each of $b-1$ scales.
+\end{itemize}
+The construction starts with a new pair of exponent $2.2$. (The step with $b=2$ needs $D>2$, and for the pair of \cite{Cha21a} the known exponent is only $\frac32$.) About $\frac{\log\log n}{b\log2}$ steps are possible below the length $n$. So the final exponent is about $\frac{b-1}{4b\log2}\log\log n$. Since $b$ can be taken large, this gives every $c<\frac1{4\log2}$.
+
+\smallskip
+\noindent\emph{Status of the proof.} The manuscript \cite{QLB} has no named human authors and is not refereed; automated assistance is disclosed. It contains a complete human-readable proof. Two readers of this project read this proof line by line, independently of each other, and recomputed all estimates; they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N203\_A.md} and \texttt{deep\_check\_N203\_B.md}). A machine-checked formalization of the statement is public; it was not used, and the status does not rest on it. No objection was found (December 2026). The status should be revisited if a critique appears.
+
+\subsection*{The quasipolynomial upper bound}
+\begin{theorem*}[Burudgunte--Valiant--Wang {\cite[Theorem~43]{BVW}}, preprint of July 2026]
+There is an absolute constant $C$ such that for every $0\le q<1$ and $n\ge2$ every $x\in\{0,1\}^n$ can be recovered with probability at least $\frac23$ from
+\[
+\exp\bigl((1-q)^{-7/3}(\log_2n)^C\bigr)
+\]
+independent traces.
+\end{theorem*}
+\noindent A smaller error probability $\delta$ costs at most a factor $O(\log\frac1\delta)$ (repetition and plurality vote). So $\log T(n)\le(\log n)^{O(1)}$ for fixed $q$ and $\delta$.
+
+\smallskip
+\noindent\emph{Idea of the proof.} It is enough to distinguish two given words $x\ne y$. Let $d$ be the first place where they differ. For larger and larger $R$ one constructs a statistic, namely the expectation of a product of $k$ bits of the trace at fixed places, whose values for the parts of $x$ and $y$ that begin at the place $d-R$ differ by at least some $\tau>0$. A longer initial part only blurs a statistic by a binomial shift. So one needs a quantity that survives summation over shifts. Consider the sequences of all shifts of the statistic for $x$ and for $y$, and their Fourier transforms $F$ and $G$. Either a sum over shifts of products of two or three terms separates the two sequences, or the phase of $F/G$ passes a three-point linearity test and is nearly linear; in the second case one low Fourier mode separates them. A product of three expectations at retention probability $p$ is an average of single expectations at retention probability $1-(1-p)^3\le3p$, with weights so smooth that they can be deconvolved by a binomial law. One step replaces $R$ by at least $R^{1.1}$, $k$ by at most $3k$ and $\tau$ by a fixed power of $\tau$. After $O(\log\log n)$ steps the whole words are reached.
+
+\smallskip
+\noindent\emph{Status of the proof.} The preprint is by researchers in the area and is not refereed. The same two readers read the complete proof independently. It is correct up to routine additions: a version of one lemma for products of two factors instead of three, and rounding to integers. They are written out in the two records.
+
+\subsection*{A better upper bound that is not counted yet}
+The manuscript \cite{QLB} belongs to a family of three manuscripts without named human authors. The other two (5~October 2026, not refereed) contain only upper bounds. In \cite{UB1} it is stated that
+\[
+\exp\bigl(O\bigl((1-q)^{-1}(\log n)^3(1+\log\log(2n))^6\bigr)\bigr)
+\]
+traces suffice, and in \cite{UB2} the same bound is stated for rational $q$, together with a decoding algorithm whose running time is polynomial in $n$, the number of traces and the binary length of $q$. The proof in \cite{UB1} was read completely by only one reader of this project, who found no gap. The proof in \cite{UB2} was not checked.
+
+\subsection*{What remains open}
+The order of growth of $T(n)$. For fixed $q,\delta\in(0,1)$, every $c<\frac1{4\log2}$ and all large~$n$,
+\[
+c\,(\log n)\log\log n\;\le\;\log T(n)\;\le\;C_q\,(\log n)^{C},
+\]
+with an absolute constant $C$ that is not specified in \cite{BVW}. The order of $\log T(n)$ between these bounds is not known; it is not even known whether $\log T(n)=(\log n)^{1+o(1)}$. With the bound of \cite{UB1} the right side would be $C_q(\log n)^3(\log\log n)^6$. The best refereed bounds are $\widetilde\Omega(n^{3/2})\le T(n)\le\exp(\widetilde O(n^{1/5}))$.
+
+\smallskip
+\noindent\emph{Openness before these preprints.} Whether polynomially many traces suffice is Problem~92 in B.~Green's list \cite{Gre} (for $q=\frac12$ and success probability $0.9$). In July 2026 the authors of \cite{BVW} still wrote: ``For constant retention probability $p$, the best lower bound says that $\widetilde\Omega(n^{3/2})$ traces are necessary''.
 
 \section{Our progress}
 No progress yet.
@@ -67,9 +116,10 @@ No progress yet.
 \bibitem{Cha21b} Z.~Chase, \emph{Separating words and trace reconstruction}, Proc.\ 53rd Annual ACM SIGACT Symposium on Theory of Computing (STOC 2021), 21--31.
 \bibitem{Cha21a} Z.~Chase, \emph{New lower bounds for trace reconstruction}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~2, 627--643; arXiv:1905.03031.
 \bibitem{HL} N.~Holden, R.~Lyons, \emph{Lower bounds for trace reconstruction}, Ann.\ Appl.\ Probab.\ \textbf{30} (2020), no.~2, 503--525; erratum, ibid.\ \textbf{32} (2022), no.~4, 3201--3203; arXiv:1808.02336.
-\bibitem{BVW} A.~Burudgunte, P.~Valiant, H.~Wang, \emph{Quasipolynomial trace reconstruction}, arXiv:2607.04073 (5 Jul 2026).
-\bibitem{AIT} \emph{Quantitative lower bounds for trace reconstruction}, preprint without named human authors (24 Sep 2026), DOI 10.83295/x4x9-capg; machine-generated, unrefereed.
-\bibitem{AIT2} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, preprint without named human authors (5 Oct 2026), DOI 10.83295/argy-99np, and a companion manuscript of the same date; machine-generated, unrefereed.
+\bibitem{BVW} A.~Burudgunte, P.~Valiant, H.~Wang, \emph{Quasipolynomial trace reconstruction}, arXiv:\allowbreak2607.04073v1 (5~July 2026), 46~pp.; preprint, not refereed.
+\bibitem{QLB} \emph{Quantitative lower bounds for trace reconstruction}, manuscript without named human authors, 24~September 2026 (released 6~October 2026, version~1), 42~pp., DOI 10.83295/x4x9-capg. Not refereed; automated assistance disclosed.
+\bibitem{UB1} \emph{A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction}, manuscript without named human authors, 5~October 2026 (version~1), DOI 10.83295/argy-99np. Not refereed; automated assistance disclosed.
+\bibitem{UB2} \emph{Uniform quasipolynomial-time trace reconstruction}, manuscript without named human authors, 5~October 2026 (version~1), DOI 10.83295/wutv-gb4e. Not refereed; automated assistance disclosed.
 \bibitem{Gre} B.~Green, \emph{100 open problems}, \url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf} (version of 2026), Problem~92.
 \bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, arXiv:2407.11177 (2024).
 \end{thebibliography}

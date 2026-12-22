@@ -67,3 +67,13 @@ The instructions for revision 1 allow only the required fixes, so these are not 
 - audit 1 O1–O8. O1 would align the §7 sentence "for four irrational pairs with $s<0.8$" with R2. That sentence is
   accurate as it stands, since it does not say "the four".
 - audit 2 O1–O4.
+
+## Version 1.1 (23:26 PT, 21 December 2026): credit
+
+Reason: `catalog/recheck/paper_credit_updates_B.md`.
+
+1. Section 1.5. Inserted: "For irrational $\theta$, Anttila and Fraser \cite[Theorem~2.1]{AF} (unrefereed preprint) proved that $C_a+\lambda C_b$ has Assouad dimension $1$ for every $\lambda\ne0$; so, if $d_a+d_b<1$, the quotients $\nu(B(x,r))/r^{d_a+d_b}$ of the measure $\nu=\mu_a*\mu_b$ are unbounded in $x\in C_a+C_b$ and $0<r<1$, but this does not decide the question, because the packing measure depends on the lower densities of $\nu$ at typical points."
+2. Acknowledgments. Old: "This work was done with Grok Bot and Cursor agents." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+3. Version line "Version 1.1, 21 December 2026" on the first page; bibliography as described in `STATUS.md`.
+
+md5: `main.tex` a9b546860b5de23076a6422fc83ab359, `main.pdf` f8ca43ffc67bb2ecf51379aa14918d4e. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

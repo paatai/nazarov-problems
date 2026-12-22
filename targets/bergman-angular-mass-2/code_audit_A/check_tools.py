@@ -55,3 +55,15 @@ for k in (1,2,3,4):
 v=np.geomspace(1e-9,1,100001)
 for b in (-0.9,-0.5,0,1,3):
     r=(-np.expm1(-2*v))**b*np.exp(-2*v)/v**b; print("(e) beta=%.1f: omega/v^beta in [%.4f,%.4f]"%(b,r.min(),r.max()))
+# (f) averaging step for infinite norm and -1<beta<0 (audit, section 2, item 4):
+#     (1/s) int_{1-2s}^{1-s} (1-x^2/rho^2)_+^beta d rho <= C (1-x^2)^beta, C independent of x in (0,1), 0<s<=1/4
+from scipy.special import roots_jacobi
+def mean(x,s,b,N=400):
+    a=max(x,1-2*s); e=1-s
+    if a>=e: return 0.0
+    X,W=roots_jacobi(60,0,b) if a==x else np.polynomial.legendre.leggauss(60)   # weight (1+X)^b at the singular end rho=x
+    r=a+(e-a)*(X+1)/2; g=(1-x*x/r**2)**b
+    return ((g/(1+X)**b if a==x else g)*W).sum()*(e-a)/2/s
+for b in (-0.9,-0.5,-0.1):
+    m=max(mean(x,s,b)/(1-x*x)**b for s in np.geomspace(1e-6,0.25,40) for x in np.concatenate([1-np.geomspace(1.0001,1e4,60)*s,[0.0,0.3,0.6,0.9]]) if 0<=x<1)
+    print("(f) beta=%.1f: sup of mean/(1-x^2)^beta = %.3f"%(b,m))

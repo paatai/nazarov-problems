@@ -1,6 +1,29 @@
+Curated by Paata Ivanisvili
+
 # Paper status: factory-moments (P047-Q2, problem N186)
 
-**Status: FINAL** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 9ea6c89d…,
+**Version 2 (23:26 PT, 21 December 2026). Status: draft of version 2, before the paper audits.** Version 1 passed two paper audits; its record follows below.
+
+- 21 pages. `main.tex` md5 `d5a2bc6d09c96952235fed7fdb9b2325` (890 lines), `main.pdf` md5 `d3e46b59a597ba0cd254d6058dc5ecec`.
+- Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+- Reason: Conjecture D of version 1 is false in both directions (C. D. Long, Hexagon 2612.01357v1, Theorems 2.2 and 2.5), the four open problems of version 1 are answered in the same preprint, and older literature on sequential tests was not cited.
+- Unchanged: Theorems A and B, Proposition C, Corollary C1, Propositions 7.1 and 7.2, all their proofs, and Section 6.
+- Exact old and new text: `REVISIONS.md`, section "Version 2", and `catalog/recheck/paper_credit_updates_B.md`.
+
+| New or changed statement | Source | Verification |
+|---|---|---|
+| Section 1, "Sequential tests": Hoeffding 1960, Abraham 1969 / Berk 1975, Farrell 1964, Robbins–Siegmund 1974, Le Cam 1955 | the papers; Hoeffding through Simons 1967, (1.4), Abraham through Berk | statements read at the source; (1.6) has a two-line proof in the text |
+| Proposition 5.5: every algorithm for the cusp has E N^α = ∞ at 1/2, 0 < α < 1 | `targets/factory-moments/constructor_B.md`, Theorem 3 and Corollary 7, special case of a symmetric two-point measure | the general statement passed hostile audit B and blind reconstruction B (20 December); the text of the proof is new; numerical test of the inequality on 400 random algorithms: no violation |
+| Proposition 7.3: (U) does not imply (L) for α ≥ 1 | Long, Theorem 2.2; one example for all α ≥ 1 in place of two | complete proof in the text, by the writer of version 2; numerical check for α = 1, 1.5, 2, 2.7; not audited |
+| Theorem 7.4: (L) does not imply (U), all α > 0 | Long, Theorem 2.5 | cited; proof checked by the second sweep (two readers) and again by the writer |
+| Quotations of Long, Theorems 1.1, 2.1, Propositions 1.2, 2.3, 2.4, 2.8, Sections 2.4 and 2.5 | the preprint | proofs checked by the writer, no gap found; Proposition 2.7 is not used and was not checked |
+| Section 1, Novelty: archive [TT] (12 October 2026) and manuscript [An] (25 November 2026) | the archive's theorem `bernoulli_logarithmic_common_endpoint_charge`; Theorem M of the manuscript | statements read; the archive was not compiled |
+
+**What a referee should check first:** the proof of Proposition 7.3 (scaling limit and the step from the free auxiliary variable to the model with one fair toss per round, by Proposition 2.5(a)); the proof of Proposition 5.5; the wording of the credits in Section 1.
+
+# Record of version 1 (8 December 2026)
+
+**Status of version 1: final** (passed two independent paper audits; both re-reviews of revision 1 PASS on `main.tex` md5 9ea6c89d…,
 `main.pdf` md5 6412808d…, 18 pp.). Credit as recorded in `targets/factory-moments/AUDIT.md`: Theorem A a routine consequence
 of Taylor's mixture construction; Theorem B, Proposition C and Corollary C1 new as far as we can tell; Conjecture D and the
 cusp for α ≥ 1 with 2α ∉ 2ℕ open (N186 PARTIAL). Marked final 2026-12-08 10:26 PT.
@@ -217,4 +240,4 @@ from timing lines.
     with the creation date pinned.
   - Audit 2: R1, R2, O1 and O2 exact; the other auditor's changes introduce no error (the Section 6 percentages recomputed
     from the shipped outputs); clean build with identical PDF text.
-  - No statement, proof or constant changed. **FINAL** on main.tex md5 9ea6c89d…, main.pdf md5 6412808d…, 18 pp.
+  - No statement, proof or constant changed. final (version 1) on main.tex md5 9ea6c89d…, main.pdf md5 6412808d…, 18 pp.

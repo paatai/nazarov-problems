@@ -68,7 +68,7 @@ They proved that the answer is yes for the bipartite Cayley graphs of non-amenab
 \begin{quote}
 Does every one-ended Cayley graph admit a factor of iid perfect matching a.s.?
 \end{quote}
-In this paper we answer both questions.
+For amenable groups the question of Lyons and Nazarov is also stated as an open problem in the survey of Kechris and Marks \cite[Problem~14.5]{KM}. In this paper we answer these questions.
 
 \subsection{Results}
 \begin{theorem}\label{thm:main}
@@ -109,13 +109,13 @@ Let $\Gamma$ be a finitely generated one-ended amenable group and let $S=S^{-1}\
 
 For perfect matchings in bipartite graphs the corresponding statement is \cite[Corollary~1.2]{BKS}; see also \cite[Corollary~4.8]{BPZ}. Together with Remark~\ref{rem:borel} and Proposition~\ref{prop:dihedral} on groups with two ends this answers a question of Kun \cite[Question~5.1]{Kun} for amenable groups. Let $\Gamma$ be an infinite finitely generated amenable group. Then the graphs $\{\{x,s\cdot x\}:x\in X,\ s\in S\}$ have measurable perfect matchings for all free ergodic measure preserving actions of $\Gamma$ on standard probability spaces $X$ and all finite generating sets $S=S^{-1}\subset\Gamma\sm\{1\}$ if and only if $\Gamma$ is not one of the exceptional groups in Theorem~\ref{thm:main}. For the exceptional groups one can take a Bernoulli shift, by Theorem~\ref{thm:main}.
 
-The last result concerns all automorphisms. Let $G=(V,E)$ be a vertex-transitive graph. An \emph{$\Aut(G)$-FIID perfect matching} of $G$ is defined as above, with $[0,1]^V$ and $\Aut(G)$ in place of $[0,1]^\Gamma$ and $\Gamma$. The graph $G$ is \emph{amenable} if $\inf|\partial F|/|F|=0$ over all finite nonempty sets $F\subset V$.
+The last result concerns all automorphisms. Let $G=(V,E)$ be a vertex-transitive graph. An \emph{$\Aut(G)$-FIID perfect matching} of $G$ is defined as above, with $[0,1]^V$ and $\Aut(G)$ in place of $[0,1]^\Gamma$ and $\Gamma$, and similarly for $k$-factors. The graph $G$ is \emph{amenable} if $\inf|\partial F|/|F|=0$ over all finite nonempty sets $F\subset V$.
 
 \begin{maincorollary}\label{cor:aut}
-Every amenable one-ended vertex-transitive graph has an $\Aut(G)$-FIID perfect matching.
+Every amenable one-ended vertex-transitive graph $G$ has an $\Aut(G)$-FIID perfect matching. If $G$ is not bipartite and $d$ is its degree, then $G$ has an $\Aut(G)$-FIID $k$-factor for every $k\in\{1,\dots,d-1\}$.
 \end{maincorollary}
 
-For bipartite $G$ this is due to Bowen, Kun and Sabok. Their paper is an unrefereed preprint. We therefore include in Appendix~\ref{s:appendix} a complete version of their proof in the case that we need, so that Theorem~\ref{thm:main} depends only on refereed results and on this paper.
+For perfect matchings in bipartite graphs this is due to Bowen, Kun and Sabok. Their paper is an unrefereed preprint. We therefore include in Appendix~\ref{s:appendix} a complete version of their proof in the case that we need, so that Theorem~\ref{thm:main} depends only on refereed results and on this paper.
 
 \subsection{What was known}\label{ss:known}
 \emph{Non-amenable groups.} Theorem~\ref{thm:main} for non-amenable groups is \cite[Theorem~1.1]{CL}. For bipartite Cayley graphs it was proved before in \cite[Theorem~1.1]{LN}, with matchings that are equivariant under all automorphisms \cite[Theorem~2.4]{LN}; this was extended to regular bipartite quasi-transitive unimodular non-amenable graphs in \cite{BHT}. Every Cayley graph has a random perfect matching whose law is invariant under the group \cite[Corollary~1.3]{CL}, but in general such a matching is not a factor of i.i.d.
@@ -124,9 +124,9 @@ For bipartite $G$ this is due to Bowen, Kun and Sabok. Their paper is an unrefer
 
 \emph{Bipartite graphs.} Theorem~\ref{thm:main} for bipartite Cayley graphs is \cite[Theorem~1.4]{BKS} (unrefereed preprint). It follows from a theorem on graphings \cite[Theorem~1.1]{BKS}: a hyperfinite one-ended bipartite graphing with a positive measurable fractional perfect matching has a measurable perfect matching. In \cite[Theorem~4.7 and Corollary~4.8]{BPZ} this is extended to actions of amenable groups that need not preserve the measure; the proof is sketched there. Regular bipartite hyperfinite one-ended graphings also have $k$-factors \cite[Corollary~3.7]{BKS}. Borel edge colourings for bipartite Schreier graphs of groups with two ends are constructed in \cite{Mu} (unrefereed preprint).
 
-\emph{Graphs that are not bipartite.} The Schreier graphs of free Borel actions of non-amenable groups have Baire measurable perfect matchings \cite{KL} (unrefereed preprint). For graphings with large expansion a measurable version of Tutte's theorem does not seem to be known; see \cite[Section~7]{HST} (unrefereed preprint).
+\emph{Graphs that are not bipartite.} If $S$ contains an element of finite even order, then the answer is positive for a simple reason \cite[Section~14]{KM}; see the proof of Proposition~\ref{prop:dihedral}. The Schreier graphs of free Borel actions of non-amenable groups have Baire measurable perfect matchings \cite{KL} (unrefereed preprint). For graphings with large expansion a measurable version of Tutte's theorem does not seem to be known; see \cite[Section~7]{HST} (unrefereed preprint).
 
-As far as we know, Theorems~\ref{thm:transitive}, \ref{thm:general} and~\ref{thm:factor} are new. The same holds for Theorem~\ref{thm:main} in the case of amenable groups that are not abelian and Cayley graphs that are not bipartite, apart from the special cases in \cite{We}.
+As far as we know, Theorems~\ref{thm:transitive}, \ref{thm:general} and~\ref{thm:factor} are new. The same holds for Theorem~\ref{thm:main} in the case of amenable groups that are not abelian and Cayley graphs that are not bipartite, apart from the special cases in \cite{We} and \cite{KM} that were mentioned above.
 
 \subsection{The idea of the proof}
 Let $\cG$ be as in Theorem~\ref{thm:transitive} and let $d$ be the degree of $G$. Let $M$ be a measurable matching of $\cG$ whose unmatched set $U$ has small measure. We show that $M$ can be changed on a set of measure $\eps$ into a matching $M'$ whose unmatched set has measure at most $\eta$. Here $\eps$ depends only on $\mu(U)$ and tends to $0$ with $\mu(U)$, and $\eta>0$ is arbitrary. So we can iterate with $\eps_n=2^{-n}$, and by the Borel--Cantelli lemma the matchings converge to a perfect matching. No quantitative estimate for augmenting paths is needed.
@@ -146,7 +146,7 @@ The method of rounding a point of a matching polytope on a graphing is due to Bo
 For a group with two ends we cut the group into finite pieces that are long in the direction of the ends, and show that all sufficiently long pieces have perfect matchings. If the condition in Tutte's theorem fails for a set $Y$ of vertices of a long piece, then a count of the edges at $Y$ shows that $Y$ misses a whole slab in the middle of the piece. This reduces the condition to the two halves, where it holds by the choice of the pieces.
 
 \subsection{Open questions}
-We do not know whether, for free Borel actions of the groups in Corollary~\ref{cor:actions}, there are Borel perfect matchings that cover every point. For graphings that are not transitive, we do not know whether the uniformity in Theorem~\ref{thm:general} can be weakened, for instance to $w>0$, $w(\partial A)>1$ for finite odd sets $A$ with $|A|\ge3$, and an odd cycle in every component. For bipartite graphings such a statement is \cite[Theorem~1.1]{BKS}. Another question in \cite[Question~1.6]{BKS} is whether every $d$-regular one-ended bipartite hyperfinite graphing has a measurable proper edge colouring with $d$ colours.
+We do not know whether, for free Borel actions of the groups in Corollary~\ref{cor:actions}, there are Borel perfect matchings that cover every point. For graphings that are not transitive, we do not know whether the uniformity in Theorem~\ref{thm:general} can be weakened, for instance to $w>0$, $w(\partial A)>1$ for finite odd sets $A$ with $|A|\ge3$, and an odd cycle in every component. For bipartite graphings such a statement is \cite[Theorem~1.1]{BKS}. A one-ended hyperfinite graphing with a measurable fractional perfect matching that vanishes on some edges need not have a measurable perfect matching \cite[Example~3.1]{BKS}. Another question in \cite[Question~1.6]{BKS} is whether every $d$-regular one-ended bipartite hyperfinite graphing has a measurable proper edge colouring with $d$ colours.
 
 \section{Preliminaries}\label{s:prelim}
 
@@ -185,7 +185,7 @@ See \cite{Ed} and \cite[Corollary~25.1a and Theorem~33.2]{Sch}.
 
 \section{Vertex-transitive graphs}\label{s:transitive}
 
-The following lemma is due to Cs\'oka and Lippner \cite[Lemmas~2.3 and~2.5, Corollary~2.6]{CL} (numbering as in the arXiv version). We include the proof.
+The following lemma is due to Cs\'oka and Lippner \cite[Lemmas~2.3 and~2.6, Corollary~2.7]{CL}. We include the proof.
 
 \begin{lemma}\label{lem:cuts}
 Let $G=(V,E)$ be an infinite connected vertex-transitive graph of degree $d$.
@@ -426,6 +426,10 @@ Let $f_1,f_2,\dots$ be Borel maps from $X$ to $X$ such that $C_x=\{f_i(x):1\le i
 Let $\eps\in(0,1)$. Let $\delta=\eps/24$, let $k$ and $R$ be as in Proposition~\ref{prop:correction2}, and let $\nu$ be the number from Lemma~\ref{lem:exceptional} for $\kappa=\eps/16$. Let $M$ be a Borel matching with $\mu(U(M))\le\nu$, and let $\eta>0$. For the function $z$ from Proposition~\ref{prop:correction2} the number $\beta$ in Proposition~\ref{prop:rounding} is at most $3\delta+2\eps/16=\eps/4$, because the sums in (iii$'$) are at most $2$ for all $x$. So, as in the proof of Proposition~\ref{prop:stability}, there is a Borel matching $M'$ with $\mu(U(M'))\le\eta$ that differs from $M$ on a set of measure at most $\eps$. By (a) and (b), the function $w$ satisfies (i) and (ii). So the proof of Theorem~\ref{thm:transitive} applies, with $w$ in place of the constant $1/d$ in the first step.
 \end{proof}
 
+\begin{remark}\label{rem:varying}
+The components need not be isomorphic to one fixed graph. Let $\cG$ be a hyperfinite graphing whose components are almost surely one-ended and vertex-transitive. Then $\cG$ has a measurable perfect matching. Indeed, the degree $d$ of a component, the length $L$ of its shortest odd cycle ($L=\infty$ if the component is bipartite), and the alternative in Lemma~\ref{lem:cuts}(b) that holds for it are Borel functions on $X$ that are constant on the components and take countably many values. So we may assume that they are constant. If $L=\infty$, we use \cite[Corollary~1.2]{BKS}. If $L<\infty$ and the second alternative holds, then the edges that are not contained in a clique with $d$ vertices form a measurable perfect matching. Otherwise we apply Theorem~\ref{thm:general} with $w=c=1/d$.
+\end{remark}
+
 \section{\texorpdfstring{$k$}{k}-factors: proof of Theorem~\ref{thm:factor}}\label{s:factor}
 
 Let $G=(V,E)$ be as in Section~\ref{s:proof}, but without the assumption \eqref{eq:star}. The complement of a $k$-factor is a $(d-k)$-factor. So we may assume that $k\le d/2$. For $k=1$ the assertion is Theorem~\ref{thm:transitive}. So let $2\le k\le d/2$.
@@ -508,7 +512,7 @@ Fix $o\in V$, and let $\cA_x$ be the stabilizer of $x\in V$ in $\cA$.
 \end{equation}
 for every function $f\ge0$ on $V\times V$ that is invariant under the diagonal action of $\cA$. To see this, one compares for each orbit in $V\times V$ the numbers of its pairs $(o,y)$ and $(y,o)$.
 
-\emph{Step 2: the graphing.} The group $\cA$ acts freely on $\Omega_0$, because the elements of $\Omega_0$ are injective. The compact group $\cA_o$ acts continuously on the Polish space $\Omega_0$. So the $\cA_o$-orbits are compact, and the union of the orbits that meet an open set is open. Hence there is a Borel set $X\subset\Omega_0$ that contains exactly one point of every $\cA_o$-orbit \cite[Theorem~12.16]{Ke}. Let $[\omega]\in X$ be the point in the orbit of $\omega$, and let $\mu$ be the image of $\P$ under the Borel map $\omega\mapsto[\omega]$. For $\omega\in\Omega_0$ and $v\in V$ choose $a\in\cA$ with $a(o)=v$ and let $\pi_\omega(v)=[a^{-1}\omega]$. This does not depend on the choice of $a$. Clearly (b) holds, and (a) follows because $\P$ is invariant under $\cA$. The map $\pi_\omega$ is injective: if $[a^{-1}\omega]=[a'^{-1}\omega]$, then $ha^{-1}\omega=a'^{-1}\omega$ for some $h\in\cA_o$, so $a'h=a$ because the action is free, and $a(o)=a'(o)$. Let $\cG$ be the graph on $X$ whose edges are the pairs $\{\pi_\omega(o),\pi_\omega(v)\}$ with $\omega\in\Omega_0$ and $v$ adjacent to $o$. If $a(o)=v$, then $\pi_{a^{-1}\omega}(u)=\pi_\omega(a(u))$ for all $u\in V$, by (b). So the neighbours of $\pi_\omega(v)$ are the points $\pi_\omega(u)$ with $u$ adjacent to $v$, and $\pi_\omega$ is an isomorphism from $G$ onto the component of $\pi_\omega(o)$. For a Borel function $F\ge0$ on the relation $\cR$ of $\cG$ we have
+\emph{Step 2: the graphing.} The group $\cA$ acts freely on $\Omega_0$, because the elements of $\Omega_0$ are injective. The compact group $\cA_o$ acts continuously on the Polish space $\Omega_0$. So the $\cA_o$-orbits are compact, and the union of the orbits that meet an open set is open. Hence there is a Borel set $X\subset\Omega_0$ that contains exactly one point of every $\cA_o$-orbit \cite[Theorem~12.16]{Ke}. Let $[\omega]\in X$ be the point in the orbit of $\omega$, and let $\mu$ be the image of $\P$ under the Borel map $\omega\mapsto[\omega]$. For $\omega\in\Omega_0$ and $v\in V$ choose $a\in\cA$ with $a(o)=v$ and let $\pi_\omega(v)=[a^{-1}\omega]$. This does not depend on the choice of $a$. Clearly (b) holds, and (a) follows because $\P$ is invariant under $\cA$. The map $\pi_\omega$ is injective: if $[a^{-1}\omega]=[a'^{-1}\omega]$, then $ha^{-1}\omega=a'^{-1}\omega$ for some $h\in\cA_o$, so $a'h=a$ because the action is free, and $a(o)=a'(o)$. Let $\cG$ be the graph on $X$ whose edges are the pairs $\{\pi_\omega(o),\pi_\omega(v)\}$ with $\omega\in\Omega_0$ and $v$ adjacent to $o$. If $a(o)=v$, then $\pi_{a^{-1}\omega}(u)=\pi_\omega(a(u))$ for all $u\in V$, by (b). So the neighbours of $\pi_\omega(v)$ are the points $\pi_\omega(u)$ with $u$ adjacent to $v$, and $\pi_\omega$ is an isomorphism from $G$ onto the component of $\pi_\omega(o)$. As $x=\pi_x(o)$ for $x\in X$, the set $\cG$ is the union of the graphs of the Borel maps $x\mapsto\pi_x(v)$ on $X$ with $v$ adjacent to $o$; so it is Borel. For a Borel function $F\ge0$ on the relation $\cR$ of $\cG$ we have
 \[
 \int\sum_yF(x,y)\,d\mu(x)=\sum_{v\in V}f(o,v),\qquad f(u,v)=\E F(\pi_\omega(u),\pi_\omega(v)),
 \]
@@ -530,7 +534,7 @@ again by \eqref{eq:mtpG}. Hence $\cG$ is hyperfinite.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:aut}]
-Let $G$ be an amenable one-ended vertex-transitive graph, and let $\cG$ be the graphing from Proposition~\ref{prop:bernoulli}. By part (c) it is enough to show that $\cG$ has a measurable perfect matching. If $G$ is not bipartite, this is Theorem~\ref{thm:transitive}. If $G$ is bipartite, we use Proposition~\ref{prop:bks} in Appendix~\ref{s:appendix}. It requires a Borel spanning tree of $\cG$ that has one end in almost every component. By a theorem of Tim\'ar \cite[Theorem~1.1]{Ti2}, there is an $\cA$-FIID set of edges that is almost surely the edge set of a spanning tree with one end; the theorem applies because $G$ is unimodular (Step~1 of the preceding proof), amenable and one-ended. Part (c) of Proposition~\ref{prop:bernoulli} turns it into a Borel spanning tree of $\cG$.
+Let $G$ be an amenable one-ended vertex-transitive graph, and let $\cG$ be the graphing from Proposition~\ref{prop:bernoulli}. By part (c) it is enough to find a measurable perfect matching or a measurable $k$-factor of $\cG$. If $G$ is not bipartite, we use Theorems~\ref{thm:transitive} and~\ref{thm:factor}. If $G$ is bipartite, we use Proposition~\ref{prop:bks} in Appendix~\ref{s:appendix}. It requires a Borel spanning tree of $\cG$ that has one end in almost every component. By a theorem of Tim\'ar \cite[Theorem~1.1]{Ti2}, there is an $\cA$-FIID set of edges that is almost surely the edge set of a spanning tree with one end; the theorem applies because $G$ is unimodular (Step~1 of the preceding proof), amenable and one-ended. Part (c) of Proposition~\ref{prop:bernoulli} turns it into a Borel spanning tree of $\cG$.
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:actions}]
@@ -666,6 +670,10 @@ If $\Gamma$ has a special subgroup $\Delta$, then $\Delta$ is the set of all ele
 
 \section{Remarks}\label{s:remarks}
 
+\begin{remark}[labels on the edges]
+In \cite{LN} the independent labels may also be attached to the edges. This does not change the answer. Independent uniform labels on the vertices are a factor of independent uniform labels on the edges \cite[Remark~2.5]{LN}. Conversely, let $\omega$ be a family of independent uniform labels on the vertices of $\Cay(\Gamma,S)$. We derive from every $\omega(x)$ independent uniform labels $\omega_s(x)$, $s\in S$, and give the edge $\{x,xs\}$ the label $\omega_s(x)+\omega_{s^{-1}}(xs)$ modulo $1$. These labels are independent and uniform, because every $\omega_s(x)$ is used for one edge only, and the construction commutes with the action of $\Gamma$.
+\end{remark}
+
 \begin{remark}[two ends]\label{rem:ends}
 Theorem~\ref{thm:transitive} is false for graphs with two ends. The graph $G=\Cay(\Z,\{\pm1,\pm2\})$ is not bipartite, and it has no FIID perfect matching by Proposition~\ref{prop:odd}. The conclusion of Corollary~\ref{cor:end} fails for this graph, because $|\partial A|=6$ for every interval $A$ with at least two points. As a consequence, property (ii) in Proposition~\ref{prop:correction} can fail for the function $z$ constructed there. Let $M$ have exactly one unmatched point in a long interval $A$ with an odd number of points, let this point lie in the middle of $A$, and let $M\cap\partial A=\emptyset$. Then $z(\partial A)$ is approximately $6\delta/4<1$.
 \end{remark}
@@ -675,7 +683,7 @@ Proposition~\ref{prop:stability} is false for bipartite graphs. Let $G$ be the s
 \end{remark}
 
 \begin{remark}[cliques]
-The second alternative in Lemma~\ref{lem:cuts}(b) occurs, for instance, if every vertex of a $3$-regular tree is replaced by a triangle. If $d$ is odd and the vertex set of $G$ is partitioned into cliques $K$ with $d$ vertices, then $|K|$ is odd and $\frac1d|\partial K|=1$. So the constant function $1/d$ satisfies the inequality (ii) for $A=K$ with equality, and there is no room for the correction in Proposition~\ref{prop:correction}. In this case the perfect matching is explicit.
+The second alternative in Lemma~\ref{lem:cuts}(b) occurs, for instance, if every vertex of the hexagonal lattice is replaced by a triangle. If $d$ is odd and $K$ is one of the cliques with $d$ vertices, then $|K|$ is odd and $\frac1d|\partial K|=1$. So the constant function $1/d$ satisfies the inequality (ii) for $A=K$ with equality, and there is no room for the correction in Proposition~\ref{prop:correction}. In this case the perfect matching is explicit.
 \end{remark}
 
 \appendix
@@ -802,7 +810,7 @@ A.~Connes, J.~Feldman and B.~Weiss, \emph{An amenable equivalence relation is ge
 C.~T.~Conley, D.~Gaboriau, A.~S.~Marks and R.~D.~Tucker-Drob, \emph{One-ended spanning subforests and treeability of groups}, preprint, arXiv:2104.07431.
 
 \bibitem{CL}
-E.~Cs\'oka and G.~Lippner, \emph{Invariant random perfect matchings in Cayley graphs}, Groups Geom. Dyn. \textbf{11} (2017), no.~1, 211--243; arXiv:1211.2374.
+E.~Cs\'oka and G.~Lippner, \emph{Invariant random perfect matchings in Cayley graphs}, Groups Geom. Dyn. \textbf{11} (2017), no.~1, 211--243; arXiv:1211.2374 (numbering as in the journal version).
 
 \bibitem{Ed}
 J.~Edmonds, \emph{Maximum matching and a polyhedron with $0,1$-vertices}, J. Res. Nat. Bur. Standards Sect.~B \textbf{69B} (1965), 125--130.
@@ -821,6 +829,9 @@ A.~Kastner and C.~Lyons, \emph{Baire measurable matchings in non-amenable graphs
 
 \bibitem{Ke}
 A.~S.~Kechris, \emph{Classical Descriptive Set Theory}, Graduate Texts in Mathematics \textbf{156}, Springer, New York, 1995.
+
+\bibitem{KM}
+A.~S.~Kechris and A.~S.~Marks, \emph{Descriptive graph combinatorics}, preprint (numbering as in the preliminary version of October~9, 2020).
 
 \bibitem{KST}
 A.~S.~Kechris, S.~Solecki and S.~Todorcevic, \emph{Borel chromatic numbers}, Adv. Math. \textbf{141} (1999), no.~1, 1--44.
@@ -862,7 +873,7 @@ J.~R.~Stallings, \emph{Group Theory and Three-Dimensional Manifolds}, Yale Mathe
 W.~T.~Tutte, \emph{The factorization of linear graphs}, J. London Math. Soc. \textbf{22} (1947), 107--111.
 
 \bibitem{We}
-F.~Weilacher, \emph{Borel edge colorings for finite-dimensional groups}, Israel J. Math. \textbf{263} (2024), no.~2, 737--780; arXiv:2104.14646.
+F.~Weilacher, \emph{Borel edge colorings for finite-dimensional groups}, Israel J. Math. \textbf{263} (2024), no.~2, 737--780 (numbering as in the preprint version, arXiv:2104.14646).
 
 \end{thebibliography}
 

@@ -113,7 +113,10 @@ So $I$ is not monotone. \textup{(}For $1<p<2$, $B_p(A)=[\frac1{p-1}|a_+|-|a_-|](
 \[
 B_p(A)=c_p\int_0^\infty s^{p-1}\tilde L(A/s)\,ds\quad(p>2),\qquad B_p(A)=c_p\int_0^\infty s^{p-1}L(A/s)\,ds\quad(1<p<2).
 \]
-Since $\int\det Df_t\,dA=0$, Fubini's theorem gives $I(t)=c_p\int_0^\infty s^{p-1}E(s)\,ds$ with $E(s)=\int_{\C}\tilde L(Df_t/s)\,dA$ in both cases.
+The same integrals with absolute values are at most $C_p|A|^p$, and $Df_t\in L^p$. The determinant is a null Lagrangian, so $\int\det Df_t\,dA=0$ by the decay in (ii). Hence Fubini's theorem gives in both cases
+\[
+I(t)=c_p\int_0^\infty s^{p-1}E(s)\,ds,\qquad E(s)=\int_{\C}\tilde L(Df_t/s)\,dA .
+\]
 
 \emph{(iv) A counting formula.} For $s>0$ and $w\in\C$ let $\Psi_{s,w}(z)=\frac s2|z-w|^2-U_t(z)$, and let $N_s(w)$ be the number of critical points of $\Psi_{s,w}$ with positive definite Hessian. Then $N_s(w)\ge1$ for a.e.\ $w$, and
 \[
@@ -130,7 +133,7 @@ The function $W$ is real-analytic, and $W\not\equiv0$ because $U_t$ is not radia
 \emph{(vi) Conclusion.} By (iii), (iv) and (v), $I(t)>0$ for every $t>0$. Moreover $|I(t)|\le C_p\|Df_t\|_p^p\to0$ as $t\to\infty$, because $Df\in L^p$ and $1<p<\infty$.
 \end{proof}
 
-\noindent\emph{Credits and verification.} Functions of this type (discs packed in the unit disc) are the non-radial extremal functions of \cite[\S6]{BMS}, an observation of Iwaniec; for the radial ones $I(t)=0$ for all $t$. The counting formula (iv) is in substance \cite[Lemma~4.3]{Gu}. The proof does not use \cite{AAB}. The non-monotonicity has a second, independent proof: with $\pm\frac12+\zeta|2\zeta|^{-2\alpha}$, $0<\alpha<\min\{\frac12,\frac1p\}$, in the discs $|\zeta|<\frac12$, it gives $I(0)=0$ and $I(t)>0$ for large $t$ from \cite[Theorem~1]{AAB} and from the maximum points of $|\partial f_t|+|\bar\partial f_t|$. Both proofs were audited. As far as we can tell the remark is new; it does not change the status of the problem. Audit records: \texttt{targets/burkholder-heat-flow/AUDIT.md}.
+\noindent\emph{Credits and verification.} Functions of this type (discs packed in the unit disc) are the non-radial extremal functions of \cite[\S6]{BMS}, an observation of Iwaniec; for the radial ones $I(t)=0$ for all $t$. The counting formula (iv) is in substance \cite[Lemma~4.3]{Gu}. The proof does not use \cite{AAB}. The non-monotonicity has a second, independent proof: with $\pm\frac12+\zeta|2\zeta|^{-2\alpha}$, $0<\alpha<\min\{\frac12,\frac1p\}$, in the discs $|\zeta|<\frac12$, it gives $I(0)=0$ and $I(t)>0$ for large $t$ from \cite[Theorem~1]{AAB} and from the maximum points of $|\partial f_t|+|\bar\partial f_t|$. Both proofs were audited; the statement for every $t>0$ rests on the proof above. As far as we can tell the remark is new; it does not change the status of the problem. Audit records: \texttt{targets/burkholder-heat-flow/AUDIT.md}.
 
 \smallskip
 \noindent\emph{Numerical illustration} ($p=4$): $I(0.003)\approx4.4\cdot10^{-7}$, $I(0.01)\approx1.6\cdot10^{-4}$, $I(0.03)\approx4.7\cdot10^{-4}$, $I(0.1)\approx2.7\cdot10^{-5}$, $I(1)\approx6.5\cdot10^{-11}$.

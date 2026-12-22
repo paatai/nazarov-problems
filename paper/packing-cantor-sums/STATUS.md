@@ -1,3 +1,10 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (23:26 PT, 21 December 2026): one credit added; the paper stays FINAL
+
+Anttila and Fraser (arXiv:2610.26119, Theorem 2.1) are cited: the Assouad dimension of the sums is 1 for irrational θ. Reference [AF] added. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. No theorem, proof, number or other sentence changed. The new passage was not seen by the two paper audits. Exact text: `REVISIONS.md`, section "Version 1.1".
+15 pages. `main.tex` md5 `a9b546860b5de23076a6422fc83ab359`, `main.pdf` md5 `f8ca43ffc67bb2ecf51379aa14918d4e`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
 # Status — paper/packing-cantor-sums
 
 Revision 0 was written 2026-12-08 and finished about 15:10 UTC. Revision 1 applies the required fixes of both paper audits

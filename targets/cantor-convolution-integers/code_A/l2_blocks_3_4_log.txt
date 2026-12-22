@@ -27,3 +27,4 @@ t=23  B_t=1.233620e-02  B_t*2^{-(1-dp-dq)t}=9.9471e-02  partial S=0.529719  max 
 t=24  B_t=2.426296e-03  B_t*2^{-(1-dp-dq)t}=2.1423e-02  partial S=0.532145  max term 6.150e-05 at n=33522336  (217s)
 t=25  B_t=1.055007e-02  B_t*2^{-(1-dp-dq)t}=1.0200e-01  partial S=0.542695  max term 1.103e-04 at n=41983840  (417s)
 t=26  B_t=3.016900e-03  B_t*2^{-(1-dp-dq)t}=3.1939e-02  partial S=0.545712  max term 4.897e-05 at n=133529472  (661s)
+t=27  B_t=1.591353e-03  B_t*2^{-(1-dp-dq)t}=1.8448e-02  partial S=0.547303  max term 4.930e-05 at n=143488341  (1201s)

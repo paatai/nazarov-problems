@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 Status: draft 1, before the paper audits
 
 - **Pages:** 20. **Target:** `targets/smooth-backward-nonuniqueness` (problem N181; F. Nazarov, K. Zumbrun, Kinet. Relat. Models 15 (2022), Section 5, second paragraph). By-product: Problem 3.4 of J.-L. Lions and B. Malgrange, Math. Scand. 8 (1960), p. 285.
-- **md5:** `main.tex` 12bb80a739f69311b781e11e1b9d4785, `main.pdf` e85ee0a8338b48f0197ff4af90dedbc3 (21 December 2026, 23:02 PT).
+- **md5:** `main.tex` 4c720432e6a3a5f05c6cca2bc77a2d24, `main.pdf` 39d39eebc0261c3ec21c8654d6d5738a (21 December 2026, 23:25 PT).
 - **Compilation:** `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, warnings, undefined references or overfull boxes.
 - **Sources used (md5):** `constructor_A.md` 769964ca6d30b30b8730394df3e73fcc (audited; the present file has only an errata section added), `constructor_A2.md` cbceb124242ed976702f5b1aacc2eca1 (audited), `constructor_A3.md` 867da4c60b582789e082f9541bbd2de9 (corrections, and Parts VII, VIII), `explicit_example.md` c6a25791830564c16ebf4a8b781e8f84, `audit_explicit_example.md` 824f6c6ae1d3d4c57aa9d0570757800d,
   `audit_hostile_A.md` 0fb6c017eef2c59bd6ba7133d90ad3d1, `blind_reconstruction_A.md` 3ae285758ca29ffdb7787aa60200c34f.
@@ -40,7 +40,8 @@ A complete proof of the negative answer is Section 2 (pp. 5–7); the general cl
 - Remark 4.5: the new short proof through (W1)–(W4).
 - Proposition 2.2 with $f_0\ne0$ (needed for Theorem 1.5(c)) was audited as Step 4 of II.3 of `constructor_A2.md`, once.
 
-**Readings of the paper itself.** The first version was read line by line by two readers who saw only the paper (one for Sections 1–5, one for Theorems 1.4, 1.5 and their proofs). They found no error in a proof; their remarks on wording are included. A third reading, of the rewritten Sections 2–4, is in progress. These readings are not counted as checks above.
+**Readings of the paper itself.** Three readers who saw only the paper read it line by line. The first version: one reader for Sections 1–5, one for Theorems 1.4, 1.5 and their proofs. The rewritten Introduction and Sections 2–4: a third reader. None of them found an error or a gap in a proof. One sentence of the first Introduction was false as written (it allowed cut-off functions $\zeta$ that are too general) and was corrected; all other remarks concern wording and notation and are included. The readings were arranged by the author of the paper, so they are not counted as checks above;
+in particular Theorem 1.3 for general classes stays in the list "one check only". The repairs after the third reading (wording, notation, the explicit choice of $\tau_1$ in Subsection 4.5, the lower bound for $|1+\zeta E|$ before (2.9)) were not read by anybody else.
 
 ## Deviations from the reports
 - Order: elementary example first (Section 2, case $\theta=\frac12$ of Part VI of `constructor_A2.md`), then the general classes. One scalar equation replaces the $2\times2$ system; the reflection $x\mapsto\pi-x$ replaces the translation.

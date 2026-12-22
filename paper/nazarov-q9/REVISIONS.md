@@ -90,3 +90,13 @@ All requested items and all optional items O1–O5 are applied. No proof and no 
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (23:26 PT, 21 December 2026): credit
+
+Reason: `catalog/recheck/paper_credit_updates_B.md`.
+
+1. Section 1.4. Inserted: "A logarithmic lower bound for another maximal operator was found recently by Lai and Liu~\cite[Theorem~1.1]{LL} (unrefereed preprint): the lacunary spherical maximal operator on $\R^d$, $d\ge2$, which averages one function over spheres of the radii $2^k$, is not of weak type $(1,1)$, and for $M$ consecutive radii its weak type constant is at least $c_d\log(2+M)$ with $c_d>0$; we know no implication between their result and ours."
+2. Acknowledgments. Old: "This work was done with Grok Bot and Cursor agents." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+3. Version line "Version 1.1, 21 December 2026" on the first page; bibliography as described in `STATUS.md`.
+
+md5: `main.tex` d300a4481eb1e1de9d0b29732da1e764, `main.pdf` b11080b44f10114ac8bf8221eef3f6c2. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

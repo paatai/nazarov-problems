@@ -9,4 +9,4 @@ Thm 1: max defect (must be <= C0 = 4.4716): 2.160455188915211e-16
 pairs (delta,Lambda): failures 0  max log violation of 3(b): -1.5502046094122761
 item 4: Lam=10, delta=Lam e^{-Lam}/2: log(R_*/cap E) = 1.3267, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded
 item 4: Lam=100, delta=Lam e^{-Lam}/2: log(R_*/cap E) = 2.8609, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded
-item 4: Lam=1000, delta=Lam e^{-Lam}/2: log(R_*/cap E) = 0.0000, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded
+item 4: Lam=1000, delta=Lam e^{-Lam}/2: log(R_*/cap E) = 4.6728, so R_*^{1-c}(cap E)^c / cap E = exp((1-c)*that) -> unbounded

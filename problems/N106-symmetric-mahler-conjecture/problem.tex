@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -33,8 +34,10 @@
 \textbf{Source:} F.~Nazarov, F.~Petrov, D.~Ryabogin, A.~Zvavitch, \emph{A remark on the Mahler conjecture: local
 minimality of the unit cube}, Duke Math. J. \textbf{154} (2010), no.~3, 419--430, DOI 10.1215/00127094-2010-042;
 arXiv:0905.0867. Location: \S1 (Introduction), p.~1 of the arXiv version; the main Theorem is on p.~2 \cite{NPRZ10}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): yes, in every dimension, with equality exactly for the linear images of Hanner
+polytopes; \cite[Theorem~1.1]{SM26} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{SM26}; the complete proof was checked independently twice by
+this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -68,41 +71,119 @@ For every $n\ge2$ and every origin-symmetric convex body $K\subset\R^n$,
 \mathrm{vol}_n(K)\,\mathrm{vol}_n(K^*)\ \ge\ \frac{4^n}{n!}.
 \]
 \end{conjecture*}
-The expected equality cases are the linear images of Hanner polytopes (for $n\ge3$ these include the cube and the
-cross-polytope, and further polytopes for $n\ge4$).
+The expected equality cases were the linear images of Hanner polytopes (defined in Section~\ref{sec:prev}; for $n\ge3$ these
+include the cube and the cross-polytope, and further polytopes for $n\ge4$). Both the inequality and this list of equality cases
+are proved in \cite{SM26}.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
 \item \textbf{Classical results} (as recalled in \cite{NPRZ10}): $n=2$ by Mahler \cite{Mah39}, another proof by Meyer
 \cite{Mey91}; unit balls of spaces with a $1$-unconditional basis \cite{SR81,Rei87,Mey86}; zonoids \cite{Rei86,GMR88};
-Bourgain--Milman \cite{BM87}: $\mathcal P(K)^{1/n}\ge c\,\mathcal P(B^n_\infty)^{1/n}$ with an absolute $c>0$, and the
-best known constant $c=\pi/4$ is due to Kuperberg \cite{Kup08}. In the opposite direction, the Blaschke--Santal\'o
+Bourgain--Milman \cite{BM87}: $\mathcal P(K)^{1/n}\ge c\,\mathcal P(B^n_\infty)^{1/n}$ with an absolute $c>0$; the best constant
+known before 2026 was $c=\pi/4$, due to Kuperberg \cite{Kup08}. In the opposite direction, the Blaschke--Santal\'o
 inequality $\mathcal P(K)\le\mathcal P(B^n_2)$ holds (Santal\'o \cite{San49}), with equality only for ellipsoids.
-\item \textbf{Local minimality of the cube} \cite[Theorem, p.~2]{NPRZ10}: if $d_{BM}(K,B^n_\infty)\le1+\delta$ with
+\item \textbf{Local minimality} \cite[Theorem, p.~2]{NPRZ10}: if $d_{BM}(K,B^n_\infty)\le1+\delta$ with
 $\delta=\delta(n)>0$ small enough, then $\mathcal P(K)\ge\mathcal P(B^n_\infty)$, with equality only if $K$ is a
-parallelepiped.
+parallelepiped. Kim \cite{Kim14} proved the same near every Hanner polytope, with a linear gain: $\mathcal
+P(K)\ge\mathcal P(B^n_\infty)+c(n)\delta$ if $\delta=\min_Hd_{BM}(K,H)-1$ is small ($H$ runs through the Hanner polytopes in $\R^n$).
 \item \textbf{Dimension $3$.} Iriyeh--Shibata \cite{IS20} proved the symmetric conjecture for $n=3$; a shorter proof is
 due to Fradelizi--Hubard--Meyer--Rold\'an-Pensado--Zvavitch \cite{FHMRZ22}. Chen--Li--Xi--Xu \cite{CLXX26a} announce a
 proof of the general (not necessarily symmetric) Mahler conjecture in $\R^3$, with the equality cases, by a ``shadow
 flow'' method, which also gives a new proof of the symmetric three-dimensional case; \cite{CLXX26b} gives another proof of
 the symmetric case $n=3$ by symmetric admissible shadow systems.
-\item \textbf{Claimed solution for all $n$ (2026).} An unrefereed preprint, \emph{The symmetric Mahler conjecture and its
-equality cases}, dated September 22, 2026 and made public on October 6, 2026, was produced by an AI system \cite{AI26}.
-It claims the inequality for all $n$, with equality exactly for linear images of Hanner polytopes, and comes with a
-machine-checked Lean~4 formalization. The project's openness check verified that the formal main theorem states the
-inequality faithfully and that an automated statement-versus-proof comparator accepted it.
-\item \textbf{Why UNCLEAR rather than SOLVED.} There is no refereed proof for $n\ge4$; public commentaries up to late
-November 2026 report no independent human verification of \cite{AI26}. Gardner's update \cite{Gar26} (September 14,
-2026), written before that release, still lists Mahler's problem as solved only for $n=3$.
-\item \textbf{Most recent confirmation of openness:} not applicable (the problem is claimed solved).
+\item \textbf{Openness for $n\ge4$ before the solution.} Gardner's update \cite{Gar26} of September 14, 2026 lists Mahler's problem
+as solved only for $n=3$.
+\end{itemize}
+
+\subsection*{The solution}
+\begin{theorem*}[{\cite[Theorem~1.1]{SM26}}, manuscript dated September 22, 2026, version~1]
+For every integer $n\ge1$ and every origin-symmetric convex body $K\subset\R^n$,
+\[
+\mathrm{vol}_n(K)\,\mathrm{vol}_n(K^*)\ \ge\ \frac{4^n}{n!}.
+\]
+Equality holds if and only if $K$ is the image of a Hanner polytope under an invertible linear map.
+\end{theorem*}
+\noindent \emph{Hanner polytopes} are defined recursively. In $\R$ they are the intervals $[-a,a]$, $a>0$. If $H_1\subset\R^k$ and
+$H_2\subset\R^l$ are Hanner polytopes, then so are $H_1\times H_2$ and
+$\mathrm{conv}\bigl((H_1\times\{0\})\cup(\{0\}\times H_2)\bigr)$ in $\R^{k+l}$.
+
+\medskip
+\noindent\emph{Outline of the proof.} The body $K^*$ is a limit of symmetric polytopes contained in it. So it is enough to treat
+$A=\{X\in\R^d:|b_j\cdot X|\le1,\ 1\le j\le m\}$ with nonzero, pairwise non-parallel vectors $b_j$ that span $\R^d$; then
+$A^*=\mathrm{conv}\{\pm b_1,\dots,\pm b_m\}$.
+\begin{itemize}
+\item[(1)] \emph{A lens.} The function $F(z)=\frac8{\pi^2}\sum_{j\ge0}\frac{(-1)^jz^{2j+1}}{(2j+1)^2}$ maps the unit disc conformally
+onto a convex domain $D$ with $\overline D=\{v+it:|t|\le1,\ |v|\le\lambda(t)\}$, where $\lambda$ is even and concave and
+$\lambda(\pm1)=0$. Since $zF'(z)=\frac8{\pi^2}\arctan z$ and $\mathrm{Re}\arctan z=\pm\frac\pi4$ on the unit circle, the height
+$\mathrm{Im}\,F(e^{i\theta})$ moves with the constant speed $\frac2\pi$. So for a uniformly distributed angle $\theta$ one has
+$F(e^{i\theta})=\varepsilon\lambda(t)+it$, where $t$ is uniformly distributed on $[-1,1]$ and $\varepsilon=\pm1$ is an
+independent fair sign.
+\item[(2)] \emph{Mass at an isolated zero.} Let $U\subset\C^d$ be open, and let $f:U\to\C^N$ be holomorphic with $0$ as its only
+zero. Suppose that $f=H+O(|z|^{k+1})$ near $0$, where $H$ is homogeneous of degree $k$ and vanishes only at $0$, and that
+$\{|f|^2\le s\}$ is compact for every $s<1$. Then
+\[
+\int_{\{|f|<1\}}\sum_{|I|=d}\Bigl|\det\Bigl(\frac{\partial f_i}{\partial z_j}\Bigr)_{i\in I,\,j\le d}\Bigr|^2\,dV\ \ge\
+\frac{(\pi k)^d}{d!}.
+\]
+This is the classical lower bound for the volume of an analytic set in the unit ball in terms of its multiplicity at the centre;
+the manuscript proves it with Stokes' theorem.
+\item[(3)] \emph{High powers.} Let $g=F^{-1}$ and apply (2) to $f=\bigl(g(b_j\cdot z)^k\bigr)_{j\le m}$ on the set where all $b_j\cdot
+z$ lie in $D$. Only sets $I$ of $d$ linearly independent vectors contribute. For such $I$ substitute
+$g(b_i\cdot z)=\rho_i^{1/k}e^{i\theta_i}$, $i\in I$; this removes the factor $k^d$. As $k\to\infty$, $\rho_i^{1/k}\to1$, and Fatou's
+lemma gives $\sum_IP_I\ge1$. Here $P_I$ is the probability that the solution $Z\in\C^d$ of $b_i\cdot Z=F(e^{i\theta_i})$, $i\in I$,
+with independent uniform angles $\theta_i$, satisfies $b_j\cdot Z\in\overline D$ for all $j$.
+\item[(4)] \emph{Back to volumes.} Write $Z=Y+iX$. By (1), $b_i\cdot X=t_i$ and $b_i\cdot Y=\varepsilon_i\lambda(t_i)$ for $i\in
+I$. So $P_I$ is the integral over $X\in A$ of $4^{-d}\,|\det(b_i)_{i\in I}|$ times the number of signs
+$(\varepsilon_i)$ for which $Y$ lies in the polytope $L_X=\{Y:|b_j\cdot Y|\le\lambda(b_j\cdot X)\ \text{for all }j\}$. For almost every
+$X$ these points $Y$ are different vertices of $L_X$. The simplices $\mathrm{conv}(\{0\}\cup\{\varepsilon_ib_i:i\in I\})$ lie in
+the normal cones of $L_X$ at these vertices, so they have disjoint interiors; their volumes are $|\det(b_i)_{i\in I}|/d!$, and they are
+contained in $A^*$. If $\Sigma_X$ is their union, then
+\[
+\frac{4^d}{d!}\ \le\ \frac{4^d}{d!}\sum_IP_I\ =\ \int_A\mathrm{vol}_d(\Sigma_X)\,dX\ \le\ \mathrm{vol}_d(A)\,\mathrm{vol}_d(A^*).
+\]
+\item[(5)] \emph{Equality.} If $\mathcal P(K)=4^n/n!$, then $\mathrm{conv}\bigl((K\times\{0\})\cup(\{0\}\times[-1,1])\bigr)$ is extremal
+in $\R^{n+1}$. Apply (4) to polytopes close to this body: the volume of $A^*\setminus\Sigma_X$, integrated over $X\in A$, tends to $0$.
+Letting $X$ tend to the apex $(0,1)$, one finds for any three points of the normed space with unit ball $K^*$ a fourth point that
+lies metrically between each two of them. Hence three balls that meet pairwise have a common point, and by a theorem of Hansen and Lima
+\cite[Corollary~7.4]{HL81} $K^*$, and therefore $K$, is a linear image of a Hanner polytope.
+\end{itemize}
+
+\medskip
+\noindent\emph{Why this counts as solved.} The manuscript \cite{SM26} has no named human authors and is not refereed (automated
+assistance disclosed by the authors). There is one version, made public on October 6, 2026. It contains a complete human-readable
+proof (Sections 2--8, pages 5--23). Two readers of this project read all of it independently, line by line, the inequality as well as
+the equality cases, and found no gap (December 2026; \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N106\_A.md} and
+\texttt{deep\_check\_N106\_B.md}). The inequality uses only textbook facts. The equality cases use the theorem of Hansen and Lima,
+which is refereed; its statement was compared with the source, its proof was not checked again. The first report also contains a second
+derivation of the inequality from (1) and (2), without the simplices of step~(4). The status does not rest on the machine-checked
+formalization that accompanies the manuscript, nor on a computation. No objection to the manuscript was found (December
+2026). The status should be revisited if a critique appears.
+
+\medskip
+\noindent\emph{Remarks.}
+\begin{itemize}
+\item[(i)] \emph{Stability.} The equality cases and Kim's local theorem \cite{Kim14} give, by compactness (as for $n=3$ in
+\cite[Section~5]{FHMRZ22}), for every $n$ a constant $c(n)>0$ such that every origin-symmetric convex body $K\subset\R^n$ satisfies
+\[
+\mathcal P(K)\ \ge\ \frac{4^n}{n!}+c(n)\Bigl(\min_Hd_{BM}(K,H)-1\Bigr),
+\]
+where $H$ runs through the Hanner polytopes in $\R^n$. This is not stated in \cite{SM26}.
+\item[(ii)] \emph{Consequences.} The functional form $\int e^{-\varphi}\int e^{-\varphi^*}\ge4^n$ for even convex $\varphi$ on $\R^n$ with
+$0<\int e^{-\varphi}<\infty$, where $\varphi^*$ is the Legendre transform \cite[Corollary~1.2]{SM26}. Kalai's
+flag conjecture \cite{Win26} and Makai's inequality \cite{LX26} were derived from the theorem in preprints that were not checked here.
+\item[(iii)] \emph{What stays open.} Nothing of the question of the source. Two neighbouring questions are not settled by the
+theorem. (a)~The conjecture without symmetry, $\mathrm{vol}_n(K)\,\mathrm{vol}_n((K-z)^*)\ge(n+1)^{n+1}/(n!)^2$ for all convex
+bodies $K\subset\R^n$ and $z\in\mathrm{int}\,K$: it is known for $n=2$ (Mahler; Meyer \cite{Mey91}), proved for $n=3$ in the preprint
+\cite{CLXX26a}, and claimed for all $n$ in the manuscript \cite{GM26}, which was not checked by this project. (b)~An explicit constant $c(n)$ in
+(i); we know of none for $n\ge3$.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{SM26}; the contribution of this project is the two
+independent checks of the complete proof.
 
 \begin{thebibliography}{FHMRZ22}
-\bibitem[AI26]{AI26} (AI-produced, unrefereed) \emph{The symmetric Mahler conjecture and its equality cases}, preprint
-dated September 22, 2026, made public October 6, 2026, with a Lean~4 formalization.
 \bibitem[BM87]{BM87} J.~Bourgain, V.~D.~Milman, \emph{New volume ratio properties for convex symmetric bodies in
 $\R^n$}, Invent. Math. \textbf{88} (1987), no.~2, 319--340.
 \bibitem[CLXX26a]{CLXX26a} S.~Chen, Y.~Li, D.~Xi, Z.-F.~Xu, \emph{The Mahler conjecture in three dimensions}, arXiv:2605.09334 (2026).
@@ -113,12 +194,19 @@ Mahler volumes of symmetric convex bodies}, Amer. J. Math. \textbf{144} (2022), 
 10.1353/ajm.2022.0027.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
 (September 14, 2026).
+\bibitem[GM26]{GM26} \emph{The Mahler conjecture for general convex bodies}, manuscript without named human authors, dated
+September 22, 2026, made public October 6, 2026 (version~1; not refereed); DOI 10.83295/gypt-9jav.
 \bibitem[GMR88]{GMR88} Y.~Gordon, M.~Meyer, S.~Reisner, \emph{Zonoids with minimal volume-product---a new proof}, Proc.
 Amer. Math. Soc. \textbf{104} (1988), 273--276.
+\bibitem[HL81]{HL81} A.~B.~Hansen, \AA.~Lima, \emph{The structure of finite dimensional Banach spaces with the 3.2.\
+intersection property}, Acta Math. \textbf{146} (1981), 1--23, DOI 10.1007/BF02392457.
 \bibitem[IS20]{IS20} H.~Iriyeh, M.~Shibata, \emph{Symmetric Mahler's conjecture for the volume product in the
 $3$-dimensional case}, Duke Math. J. \textbf{169} (2020), no.~6, 1077--1134, DOI 10.1215/00127094-2019-0072.
+\bibitem[Kim14]{Kim14} J.~Kim, \emph{Minimal volume product near Hanner polytopes}, J. Funct. Anal. \textbf{266} (2014), no.~4,
+2360--2402, DOI 10.1016/j.jfa.2013.08.008; arXiv:1212.2544.
 \bibitem[Kup08]{Kup08} G.~Kuperberg, \emph{From the Mahler conjecture to Gauss linking integrals}, Geom. Funct. Anal.
 \textbf{18} (2008), no.~3, 870--892.
+\bibitem[LX26]{LX26} Y.~Lian, F.~Xue, \emph{A note on consequences of Mahler's inequalities}, arXiv:2610.34396 (2026).
 \bibitem[Mah39]{Mah39} K.~Mahler, \emph{Ein \"Ubertragungsprinzip f\"ur konvexe K\"orper}, \v{C}asopis P\v{e}st. Mat.
 Fys. \textbf{68} (1939), 93--102.
 \bibitem[Mey86]{Mey86} M.~Meyer, \emph{Une caract\'erisation volumique de certains espaces norm\'es de dimension finie},
@@ -133,7 +221,12 @@ arXiv:0905.0867.
 London Math. Soc. \textbf{36} (1987), 126--136.
 \bibitem[San49]{San49} L.~A.~Santal\'o, \emph{An affine invariant for convex bodies of $n$-dimensional space} (Spanish),
 Portugaliae Math. \textbf{8} (1949), 155--161.
+\bibitem[SM26]{SM26} \emph{The symmetric Mahler conjecture and its equality cases}, manuscript without named human authors, dated
+September 22, 2026, made public October 6, 2026 (version~1, 26~pp.; not refereed; automated assistance disclosed by the authors);
+DOI 10.83295/35f2-3xu3.
 \bibitem[SR81]{SR81} J.~Saint-Raymond, \emph{Sur le volume des corps convexes sym\'etriques}, S\'eminaire d'Initiation
 \`a l'Analyse, 1980/1981, Publ. Math. Univ. Pierre et Marie Curie, Paris, 1981.
+\bibitem[Win26]{Win26} M.~Winter, \emph{A relation between Mahler volume and flag number for convex polytopes},
+arXiv:2610.09990 (2026).
 \end{thebibliography}
 \end{document}

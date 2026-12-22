@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+B delta=0.2   zeta=2.0e-02 kappa*zeta=7.95e-03  e=4.0e-12  sup|Q|/e^2 at e and e/1000: 2.1857e+11 2.3624e+11  times (kappa zeta)^4: 9.425e+02  (kappa zeta)^3: 1.186e+05
+B delta=0.2   zeta=5.0e-03 kappa*zeta=1.99e-03  e=1.6e-14  sup|Q|/e^2 at e and e/1000: 1.4779e+13 1.5122e+13  times (kappa zeta)^4: 2.357e+02  (kappa zeta)^3: 1.186e+05  local exponent -3.00
+B delta=0.2   zeta=1.3e-03 kappa*zeta=4.97e-04  e=6.1e-17  sup|Q|/e^2 at e and e/1000: 9.6300e+14 9.6850e+14  times (kappa zeta)^4: 5.896e+01  (kappa zeta)^3: 1.187e+05  local exponent -3.00
+B delta=0.2   zeta=3.0e-04 kappa*zeta=1.19e-04  e=2.0e-19  sup|Q|/e^2 at e and e/1000: 6.9941e+16 7.0037e+16  times (kappa zeta)^4: 1.415e+01  (kappa zeta)^3: 1.187e+05  local exponent -3.00
+B delta=0.1   zeta=2.0e-02 kappa*zeta=3.99e-03  e=2.5e-13  sup|Q|/e^2 at e and e/1000: 5.6727e+10 5.6739e+10  times (kappa zeta)^4: 1.443e+01  (kappa zeta)^3: 3.613e+03
+B delta=0.1   zeta=5.0e-03 kappa*zeta=9.98e-04  e=9.9e-16  sup|Q|/e^2 at e and e/1000: 3.7417e+12 3.7419e+12  times (kappa zeta)^4: 3.717e+00  (kappa zeta)^3: 3.723e+03  local exponent -3.02
+B delta=0.1   zeta=1.3e-03 kappa*zeta=2.50e-04  e=3.9e-18  sup|Q|/e^2 at e and e/1000: 2.4123e+14 2.4123e+14  times (kappa zeta)^4: 9.361e-01  (kappa zeta)^3: 3.751e+03  local exponent -3.01
+B delta=0.1   zeta=3.0e-04 kappa*zeta=5.99e-05  e=1.3e-20  sup|Q|/e^2 at e and e/1000: 1.7477e+16 1.7477e+16  times (kappa zeta)^4: 2.250e-01  (kappa zeta)^3: 3.756e+03  local exponent -3.00
+B delta=0.05  zeta=2.0e-02 kappa*zeta=2.00e-03  e=1.6e-14  sup|Q|/e^2 at e and e/1000: 8.0372e+10 8.0374e+10  times (kappa zeta)^4: 1.284e+00  (kappa zeta)^3: 6.422e+02
+B delta=0.05  zeta=5.0e-03 kappa*zeta=5.00e-04  e=6.2e-17  sup|Q|/e^2 at e and e/1000: 5.4095e+12 5.4095e+12  times (kappa zeta)^4: 3.375e-01  (kappa zeta)^3: 6.753e+02  local exponent -3.04
+B delta=0.05  zeta=1.3e-03 kappa*zeta=1.25e-04  e=2.4e-19  sup|Q|/e^2 at e and e/1000: 3.5042e+14 3.5042e+14  times (kappa zeta)^4: 8.541e-02  (kappa zeta)^3: 6.836e+02  local exponent -3.01
+B delta=0.05  zeta=3.0e-04 kappa*zeta=3.00e-05  e=8.1e-22  sup|Q|/e^2 at e and e/1000: 2.5424e+16 2.5425e+16  times (kappa zeta)^4: 2.056e-02  (kappa zeta)^3: 6.856e+02  local exponent -3.00

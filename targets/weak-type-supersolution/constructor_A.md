@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N027 (a): an explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem
 
 **Problem:** N027, source (a) (arXiv:1506.04710, end of §4) and the weak form of source (b) (arXiv:1612.03958, §3.2).
-**Times (PT):** started 21 December 2026, 21:53; function found 22:05; this version 23:35.
+**Times (PT):** started 21 December 2026, 21:53; function found 22:05; this version 23:28.
 
 **Status: PROVED.** An explicit function B(F,f,λ,w,m) is given which dominates the obstacle, satisfies the one-step inequality for *all* admissible splittings of the dyadic A_1 problem (also for multipliers |ε_J| ≤ 1), and has the size B ≤ K(Q)F/λ with K(Q) = 84(Q+1)log(1+Q)+4Q ≤ 174 Q log(1+Q). This is a proof of C(Q) ≤ CQ log Q by one Bellman function, which is what source (a) asks for ("It is left to find our 𝔹 to have a sharp estimate from above in A_1 problem"), and it is the supersolution of the weak form of source (b). **Not claimed:** the exact Bellman function 𝐁_Q, the exact value of C(Q), any optimality of the constants 84 and 42 (they are not optimized), and the order Q log Q itself (known: Lerner–Ombrosi–Pérez 2009; proof with explicit Bellman functions for the dual L^p problem plus extrapolation: Osękowski 2017).
 
@@ -122,9 +122,9 @@ K⟨|φ|w⟩_I ≥ B_1(V_I) ≥ 2^{−n} Σ_{|J|=2^{−n}|I|} B_1(V_J) ≥ (1/|I
 
 ## 4. What this means for the sheet, and what stays open
 
-* Source (a): **answered.** The question was to find 𝔹 with the one-step inequality, N_0 ≤ 𝔹 and the sharp estimate from above. The order is sharp because C(Q) ≥ cQ log Q (Osękowski 2021).
+* Source (a): **answered.** The question was to find 𝔹 with the one-step inequality, N_0 ≤ 𝔹 and the sharp estimate from above. The order is sharp because C(Q) ≥ cQ log Q for ±1 transforms and large Q (Ivanisvili–Volberg, arXiv:1711.10578, abstract and §2; explicit constant 1/432: Osękowski 2021).
 * Source (b), weak form of the sheet ("or at least construct a supersolution as in (a) of the sharp size Q log Q"): **answered.** In the coordinates of source (b), x_1 = f, x_2 = −λ, x_3 = F, x_4 = w, x_5 = m, the function B(x_3,x_1,−x_2,x_4,x_5) satisfies Lemma 3.1 of source (b) and equals x_4 for x_2 ≥ 0; hence 𝐁_Q ≤ B.
-* **Open:** the exact function 𝐁_Q, the Monge–Ampère boundary value problem, and the exact C(Q). Numerically (not needed here) the true function is much smaller than B; e.g. for Q = 2 lattice computations give C(2) ≈ 4.6, while K(2) ≈ 285.
+* **Open:** the exact function 𝐁_Q, the Monge–Ampère boundary value problem, and the exact C(Q). Numerically (not needed here) the true function is much smaller than B; e.g. for Q = 2 lattice computations give C(2) ≈ 4.55, while K(2) ≈ 285.
 
 *Remark (existence versus formula).* By duality the true Bellman function is the least supersolution, so the existence of *some* supersolution of size Q log Q follows from Lerner–Ombrosi–Pérez; the content of the question is an explicit one that proves the estimate.
 
@@ -132,7 +132,7 @@ K⟨|φ|w⟩_I ≥ B_1(V_I) ≥ 2^{−n} Σ_{|J|=2^{−n}|I|} B_1(V_J) ≥ (1/|I
 
 **Read:** arXiv:1506.04710v1 (complete), arXiv:1612.03958v1 (complete); the published version of source (b): Anal. PDE 11 (2018), no. 8, 2089–2109 — its title is *On weak weighted estimates of the martingale transform and a dyadic shift* (the sheet has the arXiv title), §2 (introduction and Bellman part); A. Osękowski, *Weighted inequalities for martingale transforms and stochastic integrals*, Mathematika 63 (2017), 433–450 (author's version; introduction and the structure of the proof).
 **Closest known result:** Osękowski 2017, Theorem 1.2: ‖Y‖_{L^{1,∞}(W)} ≤ c[W]_{A_1}log(1+[W]_{A_1})‖X‖_{L¹(W)}. There the special functions are explicit but belong to the *dual L^p estimate* (variables W and its maximal function); the weak-type bound is then obtained by stopping, Chebyshev and extrapolation with p = 1+1/log(1+[W]_{A_1}) ("Our passage … also involves extrapolation-type argument"). There is no function of the variables (F,f,λ,w,m) with the one-step inequality of the weak-type problem itself.
-**Searched (21 December 2026):** works citing source (b) (18), Osękowski 2017 (3), Osękowski 2021 (2: a 2026 preprint on the dyadic square function, arXiv:2609.14430, and Holmes Fay–Rey–Škreb 2025), Reznikov–Volberg 2019 (1) (OpenAlex; for some of these only the counts could be retrieved, see the end of the target-2 report for the lists obtained); arXiv abstracts "Bellman function" & "A_1" (4), "martingale transform" & "weak type" (8), "martingale transform" & weighted & "weak-type" (1), "supersolution" & "Bellman function" & "weak type" (0); web (2 queries). Nothing constructs such a function.
+**Searched (21 December 2026):** all works citing source (a) (22 records), source (b) (20 records), Osękowski 2017, Osękowski 2021 and Reznikov–Volberg 2019 (Semantic Scholar and OpenAlex; titles checked, the close ones opened: Ivanisvili–Volberg, arXiv:1711.10578 (lower bound cQ log Q for martingale transforms; no upper Bellman function for this problem), Osękowski, arXiv:2609.14430 (2026, square function), Holmes Fay–Rey–Škreb 2025 and Holmes Fay–Pence–Small–Zhou (sparse operators, unweighted)); arXiv abstracts "Bellman function" & "A_1" (4), "martingale transform" & "weak type" (8), "martingale transform" & weighted & "weak-type" (1), "supersolution" & "Bellman function" & "weak type" (0); web (2 queries). Nothing constructs such a function.
 **Verdict.** Theorem 1 (the explicit supersolution): NEW AS FAR AS WE CAN TELL. Corollary 2 (the estimate): KNOWN (Lerner–Ombrosi–Pérez 2009; Osękowski 2017), new proof.
 **Credit for the method.** Burkholder's functions and their homogenization by an infimum (as in the exact unweighted function of Nazarov–Reznikov–Vasyunin–Volberg and Osękowski); weights with a concave correction in w are standard in Bellman proofs of weighted L² bounds. New here is the f-dependent concave correction together with the entropy term.
 

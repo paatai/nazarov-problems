@@ -31,3 +31,13 @@ If $s$ is slightly smaller than $m=\max(|g|+|h|)$, then on the set of integratio
 
 
 ```
+
+## Errata after the audit (21 December 2026, 23:22 PT)
+
+From `audit_hostile_A.md` (F1–F4). They change no step of the proof.
+- **F1.** First ∫det Df_t = 0 and the formula for J(s), then the Mellin formula. For p > 2 the pointwise formula is the one for L − det: ∫₀^∞s^(p−1)(L−det)(A/s)ds = 2/(p(p−1)(p−2)) · B_p(A) (with L alone the integral diverges at s = ∞). For 1 < p < 2 it is the one for L: ∫₀^∞s^(p−1)L(A/s)ds = 2/(p(2−p)) · B_p(A).
+- **F2.** [AAB, Theorem 1] is stated for smooth periodic perturbations. It is used here with A = 0, after dilation and density, for maps with Df ∈ L².
+- **F3.** "so all first derivatives of h vanish at z₀; hence z₀ = 0, which contradicts h(0) ≠ 0."
+- **F4.** The sentence "A Bellman function proof of (1) with the function b would need that this integral is nondecreasing" claims too much. Correct: (1) cannot be proved by showing that this integral is monotone in t. Reason for I(t) → 0: |Df_t(z)| ≤ Cτ⁻¹(1+|z|²/τ)⁻¹, so I(t) = O(t^(1−p)).
+
+Note: the sheet N016 now has the second proof (`blind_reconstruction_A.md`), which gives I(t) > 0 for every t > 0. By `audit_hostile_B.md` this conclusion holds for the function above as well.

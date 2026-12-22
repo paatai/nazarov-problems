@@ -4,6 +4,7 @@
 \usepackage{tikz}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
 \hypersetup{pdftitle={Planar convex bodies are not determined by the lengths of their chords tangent to a disc},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}[section]
@@ -92,7 +93,9 @@ For every integer $k\ge2$ and every $\eps>0$ there is a convex body $K\subset\R^
 \end{enumerate}
 \end{theorem}
 
-So the answer to Problem~5 is yes, with $K_1=K$ and $K_2=\Rot K$. Uniqueness in the planar problem of Barker and Larman fails, even for centrally symmetric bodies with smooth boundaries of positive curvature that are as close as we like to a disc. The number $\sqrt2$ is $\sec\frac\pi4$. Remark~\ref{rem:other} extends the construction to the discs of radius $\sec(\pi p/N)$ with $N\ge4$ even and $p$ coprime to $N$. As $\sec\frac\pi N\to1$, it gives pairs of this kind in every neighbourhood of the unit disc.
+So the answer to Problem~5 is yes, with $K_1=K$ and $K_2=\Rot K$. Uniqueness in the planar problem of Barker and Larman fails, even for centrally symmetric bodies with smooth boundaries of positive curvature that are as close as we like to a disc. 
+
+The number $\sqrt2$ is $\sec\frac\pi4$. The construction works in the same way for the discs of radius $\sec(\pi p/N)$ with $N\ge4$ even and $p$ coprime to $N$; see Remark~\ref{rem:other}. These radii are dense in $(1,\infty)$. So two different bodies with equal chords on all lines $L_\theta$ exist in every $C^k$-neighbourhood of every disc $r_0B$ with $r_0\ge1$, in particular in every neighbourhood of the unit disc.
 
 The body is described by the lengths of its tangent segments. For a positive $\pi$-periodic function $R$ consider the curve
 \begin{equation}\label{curve}
@@ -119,7 +122,7 @@ then $D[R]=f$, and therefore $\ell_{K_R}=\ell_{\Rot K_R}$.
 The map $F_f$ is an area-preserving twist map of the annulus $(\R/\pi\Z)\times\R$. By Theorem~\ref{thm:reduction} it suffices to find a function $f$ of period $\frac\pi2$ such that $F_f$ has an invariant graph, close to $S=1$, which does not have period $\frac\pi2$.
 
 \subsection{What was known}
-If all chords of $K$ on the lines $L_\theta$ have the same length, then $K$ is a disc with centre $0$ \cite{San51,BL01}. Barker and Larman \cite{BL01} proved several variants of the uniqueness statement. In the plane two bodies coincide if their chords have equal lengths on all lines at distance between $1-\eps$ and $1$ from the origin, for some $\eps>0$; for sections by subspaces of codimension larger than one the problem has a positive answer (see \cite[\S1]{HR26}). They also showed the following for two different planar bodies with $\ell_{K_1}=\ell_{K_2}$: the closed polygons that are inscribed in $K_1$ or in $K_2$ and have all edges tangent to the unit circle have the same number of vertices, and this number is even. For the bodies of Theorem~\ref{thm:main} it is four, and $\partial K$ and $\partial\Rot K$ meet in exactly four points. Uniqueness holds for polygons \cite{XMC08} and for polytopes in every dimension \cite{Yas11}. In the plane it also holds if the chords agree on the tangent lines of two discs, neither of which contains the other \cite{YZ17}. Further conditions under which bodies are determined by non-central sections are in \cite{YY15,MM16,Mat26,FRSY26}. In \cite{Iv1} the linearized problem near a disc was studied, uniqueness was proved in finite-dimensional classes near the discs of radius $\sec(\pi p/q)$ with $q$ odd, and explicit bodies $K\ne\Rot K$ near the disc of radius $\sqrt2$ were given for which $|\ell_K-\ell_{\Rot K}|\le10^{-89}$.
+If all chords of $K$ on the lines $L_\theta$ have the same length, then $K$ is a disc with centre $0$ \cite{San51,BL01}. Barker and Larman \cite{BL01} proved several variants of the uniqueness statement. In the plane two bodies coincide if their chords have equal lengths on all lines at distance between $1-\eps$ and $1$ from the origin, for some $\eps>0$; for sections by subspaces of codimension larger than one the problem has a positive answer (see \cite[\S1]{HR26}). They also showed the following for two different planar bodies with $\ell_{K_1}=\ell_{K_2}$: the closed polygons that are inscribed in $K_1$ or in $K_2$ and have all edges tangent to the unit circle have the same number of vertices, and this number is even. So a body that has no such polygon, or has one with an odd number of vertices, is determined by its chords on the lines $L_\theta$. For the bodies of Theorem~\ref{thm:main} the number is four, and $\partial K$ and $\partial\Rot K$ meet in exactly four points. Uniqueness holds for polygons \cite{XMC08} and for polytopes in every dimension \cite{Yas11}. In the plane it also holds if the chords agree on the tangent lines of two discs, neither of which contains the other \cite{YZ17}. Further conditions under which bodies are determined by non-central sections are in \cite{YY15,MM16,Mat26,FRSY26}. In \cite{Iv1} the linearized problem near a disc was studied, uniqueness was proved in finite-dimensional classes near the discs of radius $\sec(\pi p/q)$ with $q$ odd, and explicit bodies $K\ne\Rot K$ near the disc of radius $\sqrt2$ were given for which $|\ell_K-\ell_{\Rot K}|\le10^{-89}$.
 
 In higher dimensions one compares a body of revolution with a ball. Haddad and Ryabogin \cite{HR26} proved uniqueness in $\R^4$ for certain values of the volume of the sections. Haddad found approximate counterexamples in $\R^4$ \cite{Had26} and, in a recent preprint \cite{Had26b}, a convex body of revolution in $\R^4$, different from a ball, all of whose sections by hyperplanes tangent to the unit ball have the same volume; the proof is computer-assisted. For $\R^3$ there is an unrefereed preprint with a construction of the same kind \cite{Che26}. In the plane the comparison body cannot be a disc, so a different mechanism is needed. As far as we know, Theorem~\ref{thm:main} is new.
 
@@ -128,7 +131,7 @@ In higher dimensions one compares a body of revolution with a ball. Haddad and R
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=2.55cm,y=1.25cm]
+\begin{tikzpicture}[x=2.4cm,y=1.05cm]
 \draw[->,gray] (-0.15,0)--(3.45,0) node[right,black] {$u$};
 \foreach \c in {-0.75,-0.4,-0.12}
  \foreach \s in {0,1.5708} {
@@ -159,7 +162,7 @@ We correct $f_0$ close to $P$: to the left of $P$ in order to close the lower se
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=1.05cm,y=0.95cm]
+\begin{tikzpicture}[x=1.0cm,y=0.78cm]
 \draw[->,gray] (-6.2,0)--(6.3,0) node[right,black] {$u$};
 \draw[line width=1.1pt,domain=0:5.6,samples=40,smooth] plot (\x,{0.42*\x-0.012*\x*\x});
 \draw[line width=1.1pt,domain=0:5.6,samples=40,smooth] plot (-\x,{0.42*\x-0.012*\x*\x});
@@ -190,7 +193,7 @@ with a cut-off function $\chi$ and a constant $c$ for which $\int b'=0$, removes
 \emph{Why the iteration converges.} We repeat this at places $x_0<x_1<\dots$ with $x_j\to\infty$. The $j$-th step reduces the deviation by a factor of order $e^{-\kappa x_j}$ and costs two derivatives. We measure the functions in Gevrey norms whose radius decreases in the $j$-th step by a quantity of order $j^{-2}$, so the loss is a power of $j$. Since the factors $e^{-\kappa x_j}$ decay geometrically, they win. The quadratic errors are harmless because the deviation at the start is smaller than every power of $\delta$. The sum of all corrections is $C^\infty$ and vanishes to infinite order at $P$, and both separatrices are closed. We never have to invert the linearized operator for data of high frequency, as a Newton iteration would require.
 
 \subsection{Open questions}
-We do not know whether there are two different real-analytic bodies with equal tangent chords; our function $f$ is not analytic at $P$, and correspondingly $\partial K$ is not known to be analytic at four points. We do not know whether uniqueness holds near discs of radius $\sec\beta$ if $\beta/\pi$ is irrational or a fraction with odd denominator. A description of all pairs with equal tangent chords seems to be out of reach.
+We do not know whether there are two different real-analytic bodies with equal tangent chords; our function $f$ is not analytic at $P$, and correspondingly $\partial K$ is not known to be analytic at four points. The pairs in this paper consist of a body and a rotation of it. A description of all pairs of bodies with equal tangent chords seems to be out of reach.
 
 \subsection*{Organization}
 Section~\ref{s:reduction} contains the reduction to twist maps. Section~\ref{s:dyn} states the dynamical result, Proposition~\ref{prop:dyn}, and introduces a standard form in which both sides of $P$ look alike. Section~\ref{s:local} describes the unperturbed curves near $P$ and the drift. Sections~\ref{s:gevrey}--\ref{s:stage} contain the norms, one iteration, and one correction. In Section~\ref{s:closing} the corrections are iterated. Section~\ref{s:start} shows that the unperturbed separatrices are almost closed. Section~\ref{s:end} completes the proof, and Section~\ref{s:other} treats other discs.
@@ -340,11 +343,11 @@ Moreover $|\cY_\si(\zeta)-\zeta|\le C|\zeta|^2$ and $\cY_-(\zeta)=-\cY_+(-\zeta)
 \end{lemma}
 
 \begin{proof}
-Write $\cY=\sum_{k\ge1}\cc_k\zeta^k$ with $\cc_1=1$, and $|\sum a_k\zeta^k|_\rho=\sum|a_k|\rho^k$ for power series; this norm is submultiplicative. Put $\mu_k=1-\lambda^k$, $D_1(\zeta)=\cY(\lambda^2\zeta)-\cY(\lambda\zeta)$ and $D_0(\zeta)=\cY(\lambda\zeta)-\cY(\zeta)$. Their coefficients are $-\lambda^k\mu_k\cc_k$ and $-\mu_k\cc_k$. Let $\Gamma^\circ(t)=\Gamma_\si(t)-t$, a power series that starts with $\si\frac{\tan\beta}2t^2$, and $\vp^\circ(y)=\vp_0(y)-4\delta^2y=O(\delta^2y^3)$. As $4\delta^2=\lambda^{-1}(1-\lambda)^2$, the coefficient of $\zeta^k$ in \eqref{koe} is
+Write $\cY=\sum_{k\ge1}\cc_k\zeta^k$ with $\cc_1=1$, and $|\sum a_k\zeta^k|_\rho=\sum|a_k|\rho^k$ for power series; this norm is submultiplicative. Put $\mu_k=1-\lambda^k$, $D_1(\zeta)=\cY(\lambda^2\zeta)-\cY(\lambda\zeta)$ and $D_0(\zeta)=\cY(\lambda\zeta)-\cY(\zeta)$. Their coefficients are $-\lambda^k\mu_k\cc_k$ and $-\mu_k\cc_k$. Let $\Gamma^\circ(t)=\Gamma_\si(t)-t$, a power series that starts with $\si\frac{\tan\beta}2t^2$, and $\vp^\circ(y)=\vp_0(y)-4\delta^2y=O(\delta^2y^3)$. As $4\delta^2=\lambda^{-1}(1-\lambda)^2$, comparison of the coefficients of $\zeta^k$ in \eqref{koe} gives
 \begin{equation}\label{coeff}
 d_k\cc_k=-\big[\Gamma^\circ(D_1)-\Gamma^\circ(D_0)\big]_k+\big[\vp^\circ(\cY(\lambda\,\cdot))\big]_k,\qquad d_k=\mu_k^2-\lambda^{k-1}(1-\lambda)^2=(1-\lambda^{k-1})(1-\lambda^{k+1}).
 \end{equation}
-For $k=1$ both sides vanish. Let $n(\cY)=\sum_k\mu_k|\cc_k|\rho^k$ and $\nu(\cY)=n(\cY)/\kappa$. Then $|D_0|_\rho,|D_1|_\rho\le n(\cY)$, and $|\cY|_\rho\le n(\cY)/\mu_1\le2\nu(\cY)$, because $\mu_k\ge\mu_1\ge\kappa/2$. So, if $\nu(\cY)$ is smaller than an absolute constant, the right-hand side of \eqref{coeff} has norm at most $C\kappa^2(\nu(\cY)^2+\nu(\cY)^3)$. For $k\ge2$ we have $\mu_k/d_k\le1/(1-\lambda^{k-1})\le2/\kappa$. Hence the map that sends $h=\sum_{k\ge2}\cc_k\zeta^k$ to the series whose coefficients are determined by \eqref{coeff} satisfies $\nu(\text{new }h)\le C(\nu(\cY)^2+\nu(\cY)^3)$, where $\nu(\cY)\le\rho+\nu(h)$ since $\mu_1\le\kappa$. The same estimates for differences give the Lipschitz constant $C(\rho+\nu(h))$. So there are absolute $\eps_0$ and $C'$ such that for every $\rho\le\eps_0$ this map is a contraction of the ball $\{\nu(h)\le C'\rho^2\}$ into itself. The coefficients are also determined recursively by \eqref{coeff}, so the fixed point is unique and does not depend on $\rho$, and with $\rho=|\zeta|$ we get $|h(\zeta)|\le|h|_\rho\le2\nu(h)\le C|\zeta|^2$. The coefficients are real. Since $\vp_0$ is odd and $\Gamma_-(t)=-\Gamma_+(-t)$, the function $-\cY_+(-\zeta)$ solves \eqref{koe} for $\si=-$, so it equals $\cY_-(\zeta)$.
+where $[\,\cdot\,]_k$ is the coefficient of $\zeta^k$. For $k=1$ both sides vanish. Let $n(\cY)=\sum_k\mu_k|\cc_k|\rho^k$ and $\nu(\cY)=n(\cY)/\kappa$. Then $|D_0|_\rho,|D_1|_\rho\le n(\cY)$, and $|\cY|_\rho\le n(\cY)/\mu_1\le2\nu(\cY)$, because $\mu_k\ge\mu_1\ge\kappa/2$. So, if $\nu(\cY)$ is smaller than an absolute constant, the right-hand side of \eqref{coeff} has norm at most $C\kappa^2(\nu(\cY)^2+\nu(\cY)^3)$. For $k\ge2$ we have $\mu_k/d_k\le1/(1-\lambda^{k-1})\le2/\kappa$. Hence the map that sends $h=\sum_{k\ge2}\cc_k\zeta^k$ to the series whose coefficients are determined by \eqref{coeff} satisfies $\nu(\text{new }h)\le C(\nu(\cY)^2+\nu(\cY)^3)$, where $\nu(\cY)\le\rho+\nu(h)$ since $\mu_1\le\kappa$. The same estimates for differences give the Lipschitz constant $C(\rho+\nu(h))$. So there are absolute $\eps_0$ and $C'$ such that for every $\rho\le\eps_0$ this map is a contraction of the ball $\{\nu(h)\le C'\rho^2\}$ into itself. The coefficients are also determined recursively by \eqref{coeff}, so the fixed point is unique and does not depend on $\rho$, and with $\rho=|\zeta|$ we get $|h(\zeta)|\le|h|_\rho\le2\nu(h)\le C|\zeta|^2$. The coefficients are real. Since $\vp_0$ is odd and $\Gamma_-(t)=-\Gamma_+(-t)$, the function $-\cY_+(-\zeta)$ solves \eqref{koe} for $\si=-$, so it equals $\cY_-(\zeta)$.
 
 Let $\Delta=\cY_+-\cY_-$, and let $\Gamma^\sharp(t)=\Gamma_+(t)-\Gamma_-(t)=\Gamma_+(t)+\Gamma_+(-t)$, an even function with $\Gamma^\sharp(t)=O(t^2)$. We subtract the equations \eqref{coeff} for $\si=\pm$ and use the norm with radius $\rho/2$, $\rho\le\eps_0$. The terms in which only $\cY$ changes contribute at most $\frac12\nu(\Delta)$ to $\nu(\Delta)$, by the Lipschitz estimate. The remaining term is $\Gamma^\sharp(D_1)-\Gamma^\sharp(D_0)$ for $\cY=\cY_-$, which is $D_1-D_0$ times a power series in $D_0,D_1$ without constant term. The coefficients of $D_1-D_0$ are $\mu_k^2\cc_k$, and $\mu_k\le k\kappa$, so $|D_1-D_0|_{\rho/2}\le\kappa^2\sum k^22^{-k}|\cc_k|\rho^k\le C\kappa^2\rho$ and $|\Gamma^\sharp(D_1)-\Gamma^\sharp(D_0)|_{\rho/2}\le C\kappa^3\rho^2$. Hence $\nu(\Delta)\le C\kappa\rho^2+\frac12\nu(\Delta)$, and $|\Delta(\zeta)|\le C\kappa|\zeta|^2$ for $|\zeta|=\rho/2$.
 
@@ -441,7 +444,7 @@ Let $x>0$. On the disc $|z-x|\le x/2$ we have $\re z\ge\frac x2$ and $|z|\le\fra
 \end{proof}
 
 \section{One iteration in the time coordinate}\label{s:step}
-Fix $\si$ and write $Y,W,w^0,m,\Gamma,\gamma$ for $Y_\si,W_\si,w^0_\si,m_\si,\Gamma_\si,\gamma_\si$. Let $X\ge0$ be so large that $\zeta:=e^{-\kappa X}\le c_1/4$, where $c_1$ is the constant of Lemma~\ref{l:drift}, decreased if necessary so that the power series in $Y$ used below converge. We work on $[X,X+20]$; $\delta$ is so small that $e^{25\kappa}\le2$. On the complex $2$-neighbourhood of $[X-1,X+20]$ we have $|e^{-\kappa x}|\le2\zeta$, and Lemmas~\ref{l:koenigs}, \ref{l:drift} and \eqref{w0} give
+Fix $\si$ and write $Y,W,w^0,m,\Gamma,\gamma$ for $Y_\si,W_\si,w^0_\si,m_\si,\Gamma_\si,\gamma_\si$. Let $X\ge0$ be so large that $\zeta:=e^{-\kappa X}\le c_1/4$, where $c_1$ is the constant of Lemma~\ref{l:drift}, decreased if necessary so that $c_1\le\eps_0/2$ and the power series in $Y$ used below converge. We work on $[X,X+20]$; $\delta$ is so small that $e^{25\kappa}\le2$. On the complex $2$-neighbourhood of $[X-1,X+20]$ we have $|e^{-\kappa x}|\le2\zeta$, and Lemmas~\ref{l:koenigs}, \ref{l:drift} and \eqref{w0} give
 \begin{equation}\label{sizes}
 |Y|\le C\zeta,\ \ |Y|^{-1}\le\tfrac C\zeta,\ \ |Y'|\le C\kappa\zeta,\ \ |Y'|^{-1}\le\tfrac C{\kappa\zeta},\ \ |W|\le C\kappa\zeta,\ \ |\vartheta|\le C\zeta,\ \ |\alpha|\le C\kappa\zeta,\ \ |\alpha|^{-1}\le\tfrac C{\kappa\zeta},
 \end{equation}
@@ -451,8 +454,9 @@ and the same for $Y_{-\si}$, $W_{-\si}$. By Lemma~\ref{l:gev}(e) the norms $\nr\
 Let $\vp=\vp_0+\vp_1$. If a point of the plane has the coordinates $y=Y(x)$, $q=W(x)+r$, we call $x$ its \emph{position} and $r$ its \emph{deviation}. Let $x_n(x)=x+n+\xi_n(x)$ and $r_n(x)$, $x\in I$, be the positions and the deviations of a family of points. By \eqref{std} and \eqref{Wrel} their images under $\cF_{\si,\vp}$ satisfy
 \begin{equation}\label{step}
 \begin{gathered}
-s_n=r_n+\vp_1(Y(x_n)),\qquad q'=W(x_n+1)+s_n,\qquad y'=Y(x_n+1)+h_n=Y(x_{n+1}),\\
-h_n=\gamma\big(W(x_n+1)+s_n\big)-\gamma\big(W(x_n+1)\big),\qquad \xi_{n+1}=\xi_n+\eta_n,\qquad r_{n+1}=W(x_n+1)+s_n-W(x_{n+1}).
+q'=W(x_n+1)+s_n,\qquad s_n=r_n+\vp_1(Y(x_n)),\\
+y'=Y(x_n+1)+h_n,\qquad h_n=\gamma\big(W(x_n+1)+s_n\big)-\gamma\big(W(x_n+1)\big),\\
+Y(x_{n+1})=y',\qquad x_{n+1}=x_n+1+\eta_n,\qquad \xi_{n+1}=\xi_n+\eta_n,\qquad r_{n+1}=q'-W(x_{n+1}).
 \end{gathered}
 \end{equation}
 Put also
@@ -814,9 +818,9 @@ which is \eqref{rec} for $\si$ and $\vp$. Hence, for small $v>0$,
 \begin{equation}\label{wnear}
 w_\si(\per-v):=\Gamma_\si(\tM(v)-v)=\tw(\tM(v))=\tw(v)+\vp_{-\si}(v)
 \end{equation}
-defines a curve $\{q=w_\si(y)\}$ that is invariant under $\cF_{\si,\vp}$, along which $y$ decreases, and which tends to $(\per,0)$ in reversed time; recall that $q_n=\Gamma_\si(y_n-y_{n-1})$. For $v\ge3\delta^6$ we have $\tM(v)=m_\si(v)$, since $b_{-\si}$ vanishes near $\tM(v)$. So there \eqref{wnear} is the function $w_{\rm in}$ of Lemma~\ref{l:transit}(a).
+defines a curve $\{q=w_\si(y)\}$ that is invariant under $\cF_{\si,\vp}$, along which $y$ decreases, and which tends to $(\per,0)$ in reversed time; recall that $q_n=\Gamma_\si(y_n-y_{n-1})$. For $3\delta^6\le v\le\eps_1$ we have $\tM(v)=m_\si(v)$, since $b_{-\si}$ vanishes near $\tM(v)$. So there \eqref{wnear} is the function $w_{\rm in}$ of Lemma~\ref{l:transit}(a).
 
-\emph{The middle part and the arrival.} By Proposition~\ref{prop:close}, applied on both sides, $\vp=\vp_0$ at all points $y=\per-v$ with $v\ge3\delta^6$ whose position with respect to $(0,0)$, if it is defined, is at most $X_0+4.7$. The part of the curve \eqref{wnear} with $4\delta^6\le v\le5\delta^6$ contains full orbit segments of the curve $\{q=w_{\rm in}(y)\}$, because $\frac54>\frac1\lambda$. So the images of our curve continue as the graph of $w_{\rm in}$, down to $y=\eps_1/4$, and then as the curve in Proposition~\ref{prop:window}. At the positions between $X_\circ$ and $X_0$ this curve is a graph with a deviation of size at most $\delta^{20}$, by \eqref{prop} with $\bar e\le\delta^{30}$. From the positions in $[X_0,X_0+3]$ on, Proposition~\ref{prop:close}(b) continues it as the graph of $w_\si:=w^0_\si+\hat r_\si$, down to $y=0$. So $w_\si$ is defined and $C^\infty$ on $(0,\per)$, and its graph together with the two fixed points is mapped onto itself. It is negative: near $\per$ since $\tM(v)<v$, in the middle by Lemma~\ref{l:transit}, at the positions between $X_\circ$ and $X_0$ because $|w^0_\si(y)|\ge c\kappa y\ge c\delta^7$, and beyond $X_0$ by Proposition~\ref{prop:close}(b).
+\emph{The middle part and the arrival.} By Proposition~\ref{prop:close}, applied on both sides, $\vp=\vp_0$ at all points $y=\per-v$ with $v\ge2\delta^6$ whose position with respect to $(0,0)$, if it is defined, is at most $X_0+4.7$. So under $\cF_{\si,\vp}$ our curve continues as the graph of $w_{\rm in}$, down to $y=\eps_1/4$, and then as the curve in Proposition~\ref{prop:window}. At the positions between $X_\circ$ and $X_0$ this curve is a graph with a deviation of size at most $\delta^{20}$, by \eqref{prop} with $\bar e\le\delta^{30}$. From the positions in $[X_0,X_0+3]$ on, Proposition~\ref{prop:close}(b) continues it as the graph of $w_\si:=w^0_\si+\hat r_\si$, down to $y=0$. So $w_\si$ is defined and $C^\infty$ on $(0,\per)$, and its graph together with the two fixed points is mapped onto itself. It is negative: near $\per$ since $\tM(v)<v$, in the middle by Lemma~\ref{l:transit}, at the positions between $X_\circ$ and $X_0$ because $|w^0_\si(y)|\ge c\kappa y\ge c\delta^7$, and beyond $X_0$ by Proposition~\ref{prop:close}(b).
 
 \subsection{The function \texorpdfstring{$R$}{R}}
 Put
@@ -825,13 +829,13 @@ L(u)=\tan\beta+\frac{w_+(\per-u)}{2\cos^2\!\beta},\qquad U(u)=\tan\beta-\frac{w_
 \end{equation}
 By \eqref{conj}, $F_f$ maps the graph of $U$ onto itself, and also the graph of $S=\tan\beta+w_+(-u)/(2\cos^2\!\beta)$ over $-\per\le u\le0$. Since $F_f$ commutes with the translation by $\per$ in $u$, it maps the graph of $L$ onto itself. At the end points $L=U=\tan\beta$, and $L<\tan\beta<U$ inside. Let $R$ be the function in Proposition~\ref{prop:dyn}. It is $C^\infty$ on $(0,\per)$ and on $(\per,2\per)$. Write $R=\tan\beta+R_1/(2\cos^2\!\beta)$, and let ``flat'' stand for $C^\infty$ functions that vanish to infinite order at the point under consideration.
 
-\emph{At $u=0$.} For small $u>0$ we have $R_1(u)=-w_-(u)=-w^0_-(u)+\text{flat}$. For small $u<0$ we have $R_1(u)=R_1(u+2\per)$, which belongs to $L(u+\per)$, so $R_1(u)=w_+(-u)=w^0_+(-u)+\text{flat}$. By \eqref{w0}, $-w^0_-(u)=w^0_+(-u)$ as analytic functions near $0$. So $R$ is $C^\infty$ near $0$.
+\emph{At $u=0$.} For small $u>0$ we have $R_1(u)=-w_-(u)=-w^0_-(u)+\text{flat}$. For small $u<0$ we have $R(u)=R(u+2\per)=L(u+\per)$, so $R_1(u)=w_+(-u)=w^0_+(-u)+\text{flat}$. By \eqref{w0}, $-w^0_-(u)=w^0_+(-u)$ as analytic functions near $0$. So $R$ is $C^\infty$ near $0$.
 
 \emph{At $u=\per$.} For small $v>0$, \eqref{wnear} with $\si=-$ and Proposition~\ref{prop:close}(a) on the side $+$ give
 \[
 R_1(\per-v)=-w_-(\per-v)=-w^0_-(v)-\vp_0(v)+\text{flat}.
 \]
-For $u=\per+v$, \eqref{wnear} with $\si=+$ and Proposition~\ref{prop:close}(a) on the side $-$ give $R_1(\per+v)=w_+(\per-v)=w^0_+(v)+\vp_0(v)+\text{flat}$. The analytic function $w^0_++\vp_0$ at the argument $-v$ equals $-w^0_-(v)-\vp_0(v)$. So $R$ is $C^\infty$ near $\per$.
+For $u=\per+v$ we have $R(u)=L(v)$, and \eqref{wnear} with $\si=+$ and Proposition~\ref{prop:close}(a) on the side $-$ give $R_1(\per+v)=w_+(\per-v)=w^0_+(v)+\vp_0(v)+\text{flat}$. The analytic function $w^0_++\vp_0$ at the argument $-v$ equals $-w^0_-(v)-\vp_0(v)$. So $R$ is $C^\infty$ near $\per$.
 
 \subsection{The size of \texorpdfstring{$R-\tan\beta$}{R - tan beta}}
 Let $k$ be given. Where $w_\si=w_{\rm in}$ and $y$ is not close to a fixed point, Lemma~\ref{l:transit}(b) and Cauchy's estimate give $|w_\si^{(k)}|\le C_k\delta$. The functions $w^0_\si(y)$ and $v\mapsto\Gamma_\si(m_\si(v)-v)$ are analytic and bounded by $C\delta$ in a disc of absolute radius about $0$, see \eqref{w0}; so their derivatives are at most $C_k\delta$ for $|y|,|v|\le\eps_1$. The remaining terms are the functions in Proposition~\ref{prop:close}(c) and the deviations in \eqref{prop}. The functions $f$ and $R$ do not depend on a choice of $A$, since Proposition~\ref{prop:window} contains estimates of a given curve; so we can use it with every $A$. We find that the derivatives of the remaining terms up to the order $k$ are at most $C_{k,A}\,\delta^{A-8(k+a)-20}$, if $\delta$ is small depending on $k$ and $A$; in the range of \eqref{prop} one derivative with respect to $y$ costs at most a factor $C\delta^{-7}$. We take $A=8(k+a)+21$. So $\nr{R-\tan\beta}{C^k}\le C_k\delta$ if $\delta$ is small depending on $k$. This completes the proof of Proposition~\ref{prop:dyn}. \qed
@@ -855,13 +859,12 @@ All arguments above were written for an arbitrary even $N\ge4$ and an arbitrary 
 
 The proof is the same as for Theorem~\ref{thm:main}, with Lemmas~\ref{l:body} and~\ref{l:reduction} instead of Theorem~\ref{thm:reduction}. For small $\delta$ Proposition~\ref{prop:dyn} gives a function $R$ of period $2\per=4\pi/N$, close to $\tan\beta$ in $C^k$, whose graph is mapped onto itself by $F_f$. By Lemma~\ref{l:reduction} the function $\ell_{K_R}$ has period $\per$. The rotation of $K_R$ by $\per$ is $K_{R(\cdot-\per)}$, and it is different from $K_R$ since $R(\frac\per2)>\tan\beta>R(\frac{3\per}2)$. The only property of the disc that is essential for the construction is $\Gamma_+''(0)=\tan\beta\ne0$; it makes the drift in Lemma~\ref{l:drift} different from zero.
 
-We mention three consequences.
+We mention two consequences.
 \begin{enumerate}
-\item[(i)] Take $p=1$ and let $N\to\infty$. Then $\sec\beta\to1$. So for every $k$ and $\eps>0$ there are two different bodies with equal chords on all tangent lines of the unit circle, with $B$ in their interiors, whose radial functions are $\eps$-close to $1$ in $C^k$. This concerns the sentence that follows Problem~5 in \cite{ANRY23}.
+\item[(i)] The radii $\sec(\pi p/N)$ with $N\ge4$ even and $p$ coprime to $N$ are dense in $(1,\infty)$. So for every $r_0\ge1$, every $k$ and every $\eps>0$ there are two different convex bodies $K_1,K_2$ with $B$ in their interiors such that $\ell_{K_1}=\ell_{K_2}$ and $\nr{\rho_{K_i}-r_0}{C^k}<\eps$ for $i=1,2$. For $r_0=1$ this concerns the sentence that follows Problem~5 in \cite{ANRY23}.
 \item[(ii)] If $N$ is divisible by $4$, then $K=-K$. If $N\equiv2$ modulo $4$, then the rotation of $K$ by $2\pi/N$ is $-K$, because $\pi-\frac{2\pi}N$ is a multiple of $\frac{4\pi}N$; so $K\ne-K$ and $\ell_K=\ell_{-K}$. For instance, near the disc of radius $\sec\frac\pi6=\frac2{\sqrt3}$ there are such bodies with a threefold symmetry.
-\item[(iii)] The radii $\sec(\pi p/N)$ with $N\ge4$ even and $p$ coprime to $N$ are dense in $(1,\infty)$.
 \end{enumerate}
-For $\beta=\pi p/q$ with $q$ odd and for irrational $\beta/\pi$ the construction gives nothing at the disc itself. By \cite{Iv1}, near a disc of radius $\sec(\pi p/q)$ with $q$ odd two different bodies with equal tangent chords must have many common boundary points, and their number tends to infinity as the bodies approach the disc.
+The boundaries of $K$ and of its rotation by $2\pi/N$ meet in exactly $N$ points. If $r_0=\sec(\pi p_0/q_0)$ with $q_0$ odd and $\eps$ is small, then the bodies in (i) belong to large values of $N$. This agrees with \cite{Iv1}: when two different bodies with equal tangent chords approach such a disc, the number of components of the intersection of their boundaries tends to infinity.
 \end{remark}
 
 \begin{thebibliography}{ANRY23}\raggedright

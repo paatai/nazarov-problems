@@ -108,4 +108,21 @@ for every sequence of updates. Together with 3.1 this proves Theorem 7. All cond
 
 ## 5. Numerical check
 
-(To be filled in.)
+`code_blind_A/test_A2.py`: the dynamics on G₁ and G₂ was run with four kinds of orders: random; cyclic from the boundary to the clique; the reversed cyclic order; and an adaptive order that sweeps the path from the boundary to x and then always updates the clique vertex that is farthest from h.
+Values of τ_p(ε)/(n^{2p/(p−1)}log(1/ε)) for G₁, ε = 1/2 and 1/16 (minimum over the four orders):
+
+| p | n = 12 | n = 16 | n = 24 |
+|---|---|---|---|
+| 1.7 | 0.022, 0.022 | 0.023, 0.023 | – |
+| 2 | 0.073, 0.070 | 0.070, 0.067 | 0.067, 0.065 |
+| 2.5 | 0.22, 0.20 | 0.21, 0.19 | 0.19, 0.17 |
+| 3 | 0.41, 0.37 | 0.39, 0.35 | 0.37, 0.33 |
+
+Values of τ_p(ε)/(n^{2p/(p−1)}ε^{−(2−p)/(p−1)}) for G₂, ε = 1/8, 1/32, 1/128 (minimum over the four orders):
+
+| p | n = 12 | n = 16 |
+|---|---|---|
+| 1.7 | 0.0065, 0.0149, 0.0194 | 0.0058, 0.0133, 0.0174 |
+| 1.85 | 0.0117, 0.0308, 0.0454 | 0.0103, 0.0271, 0.0401 |
+
+The ratios stay bounded below, as claimed; the increase as ε decreases comes from the starting level s_0 = 1/4 (the term 4^σ in §3.3). For the random order the values are about twice as large. The numbers are not used in the proofs.

@@ -87,13 +87,30 @@ either |κ| ≤ k' or the argument of κψ_n is at distance ≥ ε_1 from 0, so 
 *Where a counterexample would have to live.* If the sector mass is o(1), then (Section 6 of the proof) all mass goes to the boundary, so it must be passed on from scale to scale. A function that omits Σ_ε near a box is −φ^α and loses mass from one generation to the next at the rate 2^{−2ε/π}. To keep its mass over n generations it must visit Σ_ε with a fixed proportion of the mass. Heavily unbalanced neighbourhoods (exponential growth) are the only other way out, and they are charged to the heavier neighbours. For p > 1 the rate is 2^{−(2−αp)}, which is no loss at all when αp ≥ 2: this is the known counterexample.
 *Explicit families* (`families.py`; R = worst sector ratio divided by ε/π, so R = 1 for z^n; ε = 5°, 10°, 20°, 45°; the worst direction of the sector is taken): z^n: 1. z·exp(Mz), z·exp(Mz^8): 0.83–1. z·exp of the Poisson-type singularity: 0.99. Singular inner factor: 0.98. Koebe function and Koebe(z^5): 0.99. z(1−z)^{−2.9}: 0.89. Lacunary sums and products −z∏(1−0.9z^{2^j}), 1−exp(lacunary): 0.65–0.9.
 1−φ^α with φ the Herglotz transform of a six-scale atomic measure or of a Riesz product: 0.74–0.8. g−g(0) with g onto a thin sector: 0.64. The univalent f_r (single atom): 0.15 at ε = 5°, 0.19 at 10°, 0.29 at 20° for 1−r = 10^{−6}, with a positive limit. In these examples, splitting the mass over several scales or points increases the ratio.
-*Optimizer over polynomials* (`polymin.py`, L-BFGS, continuation in the degree, values recomputed on a finer grid):
+*Optimizer over polynomials* (`polymin.py`, L-BFGS on a smoothed indicator, continuation in the degree, random restarts; values recomputed with the sharp indicator on a finer grid). Smallest ratios found, divided by ε/π:
 
 | ε | n=4 | 8 | 12 | 16 | 24 | 32 | 48 | 64 |
 |---|---|---|---|---|---|---|---|---|
-| 10° (ratio/(ε/π)) | 0.506 | 0.309 | 0.236 | 0.199 | 0.163 | 0.144 | 0.125 | 0.114 |
+| 5° | 0.484 | 0.289 | 0.219 | 0.180 | 0.160 | 0.128 | 0.124 | 0.109 |
+| 10° | 0.506 | 0.309 | 0.236 | 0.199 | 0.163 | 0.144 | 0.125 | 0.114 |
+| 20° | 0.551 | 0.359 | 0.285 | 0.247 | 0.209 | 0.189 | 0.168 | 0.156 |
+| 90° | 0.885 | 0.822 | – | 0.786 | – | 0.763 | – | 0.750 |
 
-The decay exponent between n and 2n falls: 0.71, 0.63, 0.47, 0.33. This is compatible with a positive limit; it cannot prove it: for ε = 10° the loss per generation is only 2^{−1/9}, so degrees far above 2^9 would be needed to see saturation. (Runs for 5° and 20° and for p ≠ 1: in progress.)
+The gain per doubling of n shrinks by a factor of about 0.5–0.6 each time, so the values point to positive limits (rough extrapolation: 0.08·ε/π for 10°, 0.11·ε/π for 20°, 0.73·ε/π for 90°). These are upper bounds for δ_n and evidence only; for n ≥ 48 there were few restarts.
+*Test of the threshold with non-univalent polynomials* (`polymin_p.py`, n = 4, 8, 16, 32; decay exponents between n and 2n):
+
+| p, β, ε | side of the threshold | smallest ratios | exponents |
+|---|---|---|---|
+| 2, 0, 70° | fails (q−2−β = 0.44) | 0.195, 0.131, 0.089, 0.058 | 0.57, 0.57, 0.61 |
+| 2, 0, 90° | fails (equality) | 0.292, 0.239, 0.187, 0.151 | 0.29, 0.35, 0.31 |
+| 2, 0, 110° | holds (−0.44) | 0.415, 0.361, 0.329, 0.307 | 0.20, 0.14, 0.10 |
+| 2, 0, 130° | holds (−0.89) | 0.561, 0.515, 0.487, 0.471 | 0.12, 0.08, 0.05 |
+| 1, −½, 30° | fails (0.17) | 0.090, 0.056, 0.037, 0.026 | 0.67, 0.60, 0.50 |
+| 1, −½, 45° | fails (equality) | 0.156, 0.111, 0.083, 0.065 | 0.49, 0.42, 0.35 |
+| 1, −½, 70° | holds (−0.28) | 0.298, 0.253, 0.222, 0.200 | 0.24, 0.19, 0.15 |
+
+On the "holds" side the exponents go to 0, on the "fails" side they do not (at equality only a logarithmic decay is expected). This agrees with Theorem 2.
+SELFSIM_PLACEHOLDER
 *Attack on Lemma 1(i)* (`lemma1_rate.py`): maximising ∫_{D_k}/∫_{Q_0} over positive combinations of up to 24 Poisson-type kernels with poles at height 2^{−k−2}, for ten triples (p,β,ε), k ≤ 8: the maximum divided by (k+1)2^{−kτ} stays between 0.28 and 1.8 and does not grow except (very slowly) at q = 1, as it should.
 
 ## 7. Novelty (attack 6)

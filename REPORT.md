@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 63 (49 answered positively or constructively, 14 disproved).
 - **Partially solved in this repository:** 82 (the question itself remains open).
 - **Open, with no verified result of this project:** 38 (8 still open in the literature, 11 partially solved by others, 19 of unclear status).
-- **Papers:** 115 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 114 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -147,7 +147,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N181 | disproved | Backward uniqueness fails for (Ax)′ = −x + 𝒢(x) with C^∞ nonlinearity 𝒢 of small derivative: two bounded solutions can coincide from some time on and differ at all earlier times | disproved: backward uniqueness fails in general under the smoothness condition (1.2) of the source. For every γ ∈ (0, 1/4] and every s > 1 there are a compact, injective, positive self-adjoint operator A and a C^∞ map 𝒢 with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ and all … | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) |
 | N182 | disproved | Failure of backward uniqueness for Lipschitz 𝒢 | answer: backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε … | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) |
 | N185 | solved | Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case) | answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) |
-| N186 | partial | Moments of Bernoulli factories are not determined by polynomial approximation | partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) |
+| N186 | partial | Moments of Bernoulli factories are not determined by polynomial approximation | partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) (in preparation) |
 | N187 | partial | Bounded orthonormal bases of exponentials for all arithmetic progressions | partial: for every arithmetic progression of frequencies, of any step and any length, there is an admissible weight and an orthonormal basis bounded on I by an absolute constant (about 1.35, and about 1.03 with a better parameter), built from orthogonal … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) |
 | N188 | disproved | Convolutions of self-similar measures: the correlation dimension can be smaller than expected although all quotients of logarithms of contraction ratios are irrational | disproved: for the correlation dimension the answer is no under the usual non-resonance condition. Let D be the correlation dimension, and let μ and μ′ be self-similar measures of two systems of affine maps of the line with contraction ratios λ_i and λ′_j. … | [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) (in preparation) |
 | N190 | partial | Null sums C_a + λC_b for infinitely many non-integer Pisot pairs | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | — |
@@ -195,6 +195,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/barker-larman-planar-2/`
 - `targets/basin-counts-chains/`
 - `targets/bergman-angular-mass-2/`
+- `targets/beurling-malliavin-common-method/`
 - `targets/beurling-malliavin-real-variable/`
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/`
@@ -211,14 +212,18 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/fiid-matching-exponential/`
 - `targets/fiid-matching-subexponential/`
 - `targets/flat-orthonormal-bases/`
+- `targets/hadamard-log-power/`
+- `targets/halasz-gap-inequality/`
 - `targets/homogeneous-czo-wolff/` — N056: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
 - `targets/jacobi-higher-order-criterion/`
 - `targets/jacobi-simon-counterpart-2/`
 - `targets/jlm-constants-2/`
+- `targets/lambda-p-log-integrability-2/`
 - `targets/landis-split-potentials/`
 - `targets/large-spaces-2/`
 - `targets/leja-complex-2/`
 - `targets/leja-smooth-curves/`
+- `targets/lipschitz-cone-nodal-count/`
 - `targets/local-tb-unbuffered/`
 - `targets/operator-carleson-curvature/`
 - `targets/p-harmonic-relaxation-2/`
@@ -228,6 +233,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/quasiperiodic-halos/`
 - `targets/radial-multipliers-decoupling/`
 - `targets/reflectionless-square-function/`
+- `targets/riesz-null-forms-integer/`
 - `targets/riesz-square-function/`
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
@@ -243,7 +249,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-115 final papers (each passed two independent paper audits), 2471 pages in total.
+114 final papers (each passed two independent paper audits), 2454 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -252,7 +258,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
-| [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | — | 19 | in preparation |
+| [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | — | 20 | in preparation |
 | [The planar Barker–Larman problem: rigidity near odd discs and rigorous near-counterexamples](paper/barker-larman-planar/main.pdf) | N116 | 14 | final |
 | [Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential](paper/basin-tails/main.pdf) | N066 | 13 | final |
 | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) | N204 | 13 | final |
@@ -291,8 +297,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) | N147 | 11 | final |
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
-| [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 18 | final |
-| [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) | — | 20 | in preparation |
+| [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 21 | in preparation |
+| [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) | — | 21 | in preparation |
 | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) | N193 | 12 | in preparation |
 | [The five conditions of Nazarov, Treil and Volberg for two-weight Haar multipliers are not independent](paper/five-conditions/main.pdf) | N005 | 15 | final |
 | [A continuous family of pairwise affinely non-equivalent planar bodies homothetic to their convex bodies of flotation](paper/flotation-continuum/main.pdf) | N124 | 12 | final |
@@ -351,7 +357,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Riesz transforms of measures as sums of square functions](paper/riesz-square-function/main.pdf) | — | 20 | in preparation |
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
-| [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 19 | final |
+| [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 24 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 33 | final |

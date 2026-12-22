@@ -39,7 +39,7 @@
 \keywords{Factor of i.i.d.\ process, regular tree, proper colouring, measurable chromatic number, Bernoulli shift, free group, greedy algorithm, random regular graph}
 
 \begin{abstract}
-We label the vertices of the $d$-regular tree $T_d$ by independent uniform random variables and study proper colourings of $T_d$ that are equivariant measurable functions of the labels. We prove that the least number of colours of such a colouring is $3$ for $d=4$ and $4$ for $d=6$. It is $3$ or $4$ for $d=5$, $4$ or $5$ for $7\le d\le9$, and $5$ or $6$ for $10\le d\le12$. The case $d=4$ shows that the Schreier graph of the Bernoulli shift of the free group $F_2$ has a measurable proper $3$-colouring almost everywhere; this answers a question of Thornton. The colourings come from a greedy rule: the vertices are treated in the order of independent uniform times, and a vertex takes its last colour as soon as only one colour is left. We prove that the rule is well defined on the infinite tree if an explicit polynomial in one variable satisfies an inequality on $[0,1]$. The lower bounds are the first moment bound of Molloy and Reed for random regular graphs, transferred to the tree.
+We label the vertices of the $d$-regular tree $T_d$ by independent uniform random variables and study proper colourings of $T_d$ that are equivariant measurable functions of the labels. We prove that $T_d$ has such a colouring with $k\ge3$ colours whenever $d\le1+k\log k$. The least number of colours is $3$ for $d=4$ and $4$ for $d=6$. The case $d=4$ shows that the Schreier graph of the Bernoulli shift of the free group $F_2$ has a measurable proper $3$-colouring almost everywhere; this answers a question of Thornton. The colourings come from a greedy rule: the vertices are treated in the order of independent uniform times, and a vertex takes its last colour as soon as only one colour is left. We prove that the rule is well defined on the infinite tree if an explicit polynomial in one variable satisfies an inequality on $[0,1]$. The lower bounds are the first moment bound of Molloy and Reed for random regular graphs, transferred to the tree.
 \end{abstract}
 
 \maketitle
@@ -63,7 +63,7 @@ For the shift of $F_2$ on $\{0,1\}^{F_2}$ the same question is Problem~1.1 of th
 \subsection{What was known}\label{ss:known}
 \emph{Large degree.} Rahman and Vir\'ag \cite[Theorem~2.1]{RV} proved that an FIID independent set in $T_d$ has density at most $(1+o(1))\frac{\log d}d$. Hence $\chif(T_d)\ge(1-o(1))\frac d{\log d}$; this improves a bound of Lyons and Nazarov \cite[Section~5]{LN} by a factor two. Bernshteyn \cite[Theorem~1.1]{Ber} proved $\chiG(T_d)\le(1+o(1))\frac d{\log d}$, and the same bound for much more general actions. For $\Gamma=F_n$ these bounds give $\chi^{F_n}_{\mathrm{FIID}}(T_{2n})=(2+o(1))\frac n{\log n}$; see \cite[Section~3]{Ber2}.
 
-\emph{Small degree.} Conley, Marks and Tucker-Drob \cite[Corollary~5.4]{CMT} proved that $d$ colours suffice for every $d\ge3$; see also Remark~\ref{r:brooks}. So $\chif(T_3)=3$ and $\chif(T_4)\in\{3,4\}$. Thornton \cite[Theorems~1.1, 1.2 and~2.18]{Th} found $\Aut(T_4)$-FIID $4$-colourings in which the fourth colour has arbitrarily small probability, and $\Aut(T_6)$-FIID $5$-colourings in which the fifth colour has arbitrarily small probability. So $\chif(T_6)\le5$, and there are approximate colourings of $T_4$ with $3$ colours and of $T_6$ with $4$ colours. An approximate colouring need not be close to an exact one: the $2$-regular tree has approximate FIID $2$-colourings, but no exact one.
+\emph{Small degree.} Conley, Marks and Tucker-Drob \cite[Corollary~5.4]{CMT} proved that $d$ colours suffice for every $d\ge3$. So $\chif(T_3)=3$ and $\chif(T_4)\in\{3,4\}$. Thornton \cite[Theorems~1.1, 1.2 and~2.18]{Th} found $\Aut(T_4)$-FIID $4$-colourings in which the fourth colour has arbitrarily small probability, and $\Aut(T_6)$-FIID $5$-colourings in which the fifth colour has arbitrarily small probability. So $\chif(T_6)\le5$, and there are approximate colourings of $T_4$ with $3$ colours and of $T_6$ with $4$ colours. An approximate colouring need not be close to an exact one: the $2$-regular tree has approximate FIID $2$-colourings, but no exact one.
 
 \emph{Random regular graphs.} Molloy and Reed proved that a random $d$-regular graph is asymptotically almost surely not $k$-colourable if $k(1-1/k)^{d/2}<1$; a proof is given in \cite[Theorem~1.3]{SW2}. Shi and Wormald \cite{SW1,SW2} proved that the chromatic number of a random $d$-regular graph is asymptotically almost surely $3$ for $d=4$, $4$ for $d=6$, $3$ or $4$ for $d=5$, $4$ or $5$ for $7\le d\le9$, and $5$ or $6$ for $d=10$. They used a greedy algorithm with forced colours and differential equations; such an algorithm was used before by Achlioptas and Moore \cite{AM} for random graphs of average degree four. Thornton's proof is based on the same algorithm.
 
@@ -84,7 +84,13 @@ x\,g_{d,k}'(x)<g_{d,k}(x)\qquad\text{for all }0<x\le1 .
 Then $T_d$ has an $\Aut(T_d)$-FIID $k$-colouring.
 \end{theorem}
 
-Condition \eqref{eq:H} says that the function $x/g_{d,k}(x)$ has a positive derivative on $(0,1]$. For $d=4$ and $k=3$ we have $9g_{4,3}(x)=1+6x+12x^2-10x^3$, and \eqref{eq:H} says that $1-12x^2+20x^3>0$ for $0<x\le1$. The minimum of this polynomial on $[0,1]$ is $\frac9{25}$.
+Condition \eqref{eq:H} says that the function $x/g_{d,k}(x)$ has a positive derivative on $(0,1]$. For $d=4$ and $k=3$ we have $9g_{4,3}(x)=1+6x+12x^2-10x^3$, and \eqref{eq:H} says that $1-12x^2+20x^3>0$ for $0<x\le1$. The minimum of this polynomial on $[0,1]$ is $\frac9{25}$. In general the condition holds if $d$ is not too large in terms of $k$.
+
+\begin{theorem}\label{t:all}
+Let $d,k\ge3$ and $d-1\le k\log k$. Then $T_d$ has an $\Aut(T_d)$-FIID $k$-colouring.
+\end{theorem}
+
+The least integer $k$ with $k\log k\ge d-1$ is $(1+o(1))\frac d{\log d}$. So Theorem~\ref{t:all} gives the asymptotically optimal upper bound, with the full symmetry group $\Aut(T_d)$. For the groups $\Gamma$ this asymptotic bound is due to Bernshteyn. For small degrees we obtain the following values.
 
 \begin{theorem}\label{t:small}
 The least number of colours satisfies
@@ -106,7 +112,7 @@ For $4\le d\le10$ these are the values and the ranges that Shi and Wormald found
 Let $n\ge2$ and let $(K,\kappa)$ be a standard probability space such that $\kappa$ is not concentrated in one point. The Schreier graph of the Bernoulli shift $F_n\curvearrowright(K,\kappa)^{F_n}$ with respect to the free generators has measurable chromatic number $3$ for $n=2$ and $4$ for $n=3$. This number is $4$ or $5$ for $n=4$, and $5$ or $6$ for $n=5$ and $n=6$. The same statements hold for the approximate measurable chromatic number.
 \end{corollary}
 
-The definitions are recalled in Section~\ref{s:free}. In particular the answer to Thornton's question is yes, and the number in Problem~1.1 of \cite{AIM} is $3$. For the approximate number the value for $n=2$ and the upper bound for $n=3$ are due to Thornton \cite[Theorem~2.18]{Th}. The definition of the measurable chromatic number ignores null sets, and this is essential. By a theorem of Marks \cite{Mar} a Borel colouring of the Schreier graph on the whole free part of the shift of $F_n$ on $\mathbb N^{F_n}$ needs $2n+1$ colours.
+The definitions are recalled in Section~\ref{s:free}. In particular the answer to Thornton's question is yes, and the number in Problem~1.1 of \cite{AIM} is $3$. For the approximate number the value for $n=2$ and the upper bound for $n=3$ are due to Thornton \cite[Theorem~2.18]{Th}. The definition of the measurable chromatic number ignores null sets, and this is essential. A Borel colouring of the Schreier graph on the whole free part of the shift of $F_n$ on $\mathbb N^{F_n}$ needs $2n+1$ colours; this follows from a theorem of Marks \cite[Theorem~1.2]{Mar}.
 
 \begin{theorem}\label{t:lower}
 Let $\Gamma$ act simply transitively on $V$ by automorphisms of $T_d$, $d\ge3$. Suppose that for every $\delta>0$ there is a measurable map $\ph_\delta\colon[0,1]^V\to[k]^V$ such that $\ph_\delta(\gamma\omega)=\gamma\ph_\delta(\omega)$ for all $\gamma\in\Gamma$ and almost every $\omega$, and $\P(\ph_\delta(\omega)_u=\ph_\delta(\omega)_v)<\delta$ for every edge $uv$. Then
@@ -116,7 +122,9 @@ k\Bigl(1-\frac1k\Bigr)^{d/2}\ge1 .
 In particular $\chiG(T_d)\ge3$ for $d\ge3$, $\chiG(T_d)\ge4$ for $d\ge6$, $\chiG(T_d)\ge5$ for $d\ge10$, and $\chiG(T_d)\ge6$ for $d\ge15$.
 \end{theorem}
 
-As far as we know, the exact colourings in Theorem~\ref{t:small} are new for all $d\ge4$. Theorem~\ref{t:lower} is known in substance, as explained in Section~\ref{ss:known}; we give a complete proof, because we need it for all groups $\Gamma$. Theorem~\ref{t:criterion} also gives the asymptotically optimal number of colours for large $d$, with the full symmetry group $\Aut(T_d)$; see Proposition~\ref{p:large}.
+Since $-\log(1-\frac1k)>\frac1k$, inequality \eqref{eq:lower} implies $k\log k>\frac d2$. So $k\log k>\frac d2$ is necessary for a $\Gamma$-FIID $k$-colouring of $T_d$, and $k\log k\ge d-1$ is sufficient.
+
+As far as we know, the exact colourings in Theorem~\ref{t:small} are new for all $d\ge4$, and so is the explicit condition in Theorem~\ref{t:all}. Theorem~\ref{t:lower} is known in substance, as explained in Section~\ref{ss:known}; we give a complete proof, because we need it for all groups $\Gamma$.
 
 \subsection{The rule}\label{ss:rule}
 The colourings in Theorem~\ref{t:criterion} come from the following rule. Give every vertex $v$ an independent uniform time $U_v\in[0,1]$ and an independent, uniformly random order of the $k$ colours. Treat the vertices in the order of their times. If $v$ has no colour yet when its time comes, give $v$ the first colour in its order that does not occur at its neighbours. Then, as long as there is an uncoloured vertex whose neighbours show $k-1$ different colours, give this vertex the remaining colour; we call this a \emph{forced} colouring. In a tree a chain of forced colourings reaches each vertex through one neighbour only. So the neighbours of an uncoloured vertex never show all $k$ colours, and no conflict arises. In \cite{Th} many vertices are treated at the same time, in many small steps. Then two chains can meet, and a small set of errors remains.
@@ -125,7 +133,7 @@ An infinite tree has no first vertex, so one has to show that the rule makes sen
 \begin{equation}\label{eq:closed}
 x(t)=(1-t)\,g_{d,k}(x(t)).
 \end{equation}
-Suppose that a vertex $v$ is forced at time $t$ by the colour of one neighbour. Then the mean number of the other neighbours of $v$ that are forced by the colour of $v$ is $(1-t)g_{d,k}'(x(t))$; see \eqref{eq:dg}. By \eqref{eq:closed} this is $xg_{d,k}'(x)/g_{d,k}(x)$ with $x=x(t)$. So \eqref{eq:H} says that the chains of forced colourings are subcritical at all times. We show that in this case the outcome of the rule at a vertex, computed in a ball around it, does not change any more when the radius is large. The limit is an exact proper colouring, because every vertex $v$ is coloured at the latest at its own time $U_v<1$. The proof is in Section~\ref{s:criterion}. It uses messages between neighbours and does not use the rule on finite trees. In Section~\ref{s:check} we check condition \eqref{eq:H}, in Section~\ref{s:lower} we prove Theorem~\ref{t:lower}, and in Section~\ref{s:free} we derive Theorem~\ref{t:small} and Corollary~\ref{c:free}.
+Suppose that a vertex $v$ is forced at time $t$ by the colour of one neighbour. Then the mean number of the other neighbours of $v$ that are forced by the colour of $v$ is $(1-t)g_{d,k}'(x(t))$; see \eqref{eq:dg}. By \eqref{eq:closed} this is $xg_{d,k}'(x)/g_{d,k}(x)$ with $x=x(t)$. So \eqref{eq:H} says that the chains of forced colourings are subcritical at all times. We show that in this case the outcome of the rule at a vertex, computed in a ball around it, does not change any more when the radius is large. The limit is an exact proper colouring, because every vertex $v$ is coloured at the latest at its own time $U_v<1$. The proof is in Section~\ref{s:criterion}. It uses messages between neighbours and does not use the rule on finite trees. In Section~\ref{s:check} we study condition \eqref{eq:H} and prove Theorem~\ref{t:all}, in Section~\ref{s:lower} we prove Theorem~\ref{t:lower}, and in Section~\ref{s:free} we derive Theorem~\ref{t:small} and Corollary~\ref{c:free}.
 
 \subsection{Open questions}
 (1) Is $\chif(T_5)$ equal to $3$ or to $4$? For $(d,k)=(5,3)$ the inequality \eqref{eq:lower} holds. But \eqref{eq:H} does not hold, and the rule of Section~\ref{ss:rule} has no limit in the sense described above (Remark~\ref{r:sharp}). (2) Which of the two values is right for $7\le d\le12$? One can let the order of the vertices depend on the number of the available colours, as in \cite{SW1,SW2,Th}. This leads to systems of differential equations in place of the single equation \eqref{eq:closed}; we do not pursue this here. (3) The colourings of Theorem~\ref{t:criterion} are not finitary if $d\ge k$ (Remark~\ref{r:finitary}): the colour of a vertex is not determined by the labels in any finite ball. We do not know whether $T_4$ has a finitary $\Aut(T_4)$-FIID $3$-colouring. (4) Does every free probability measure preserving action of $F_2$ have a measurable proper $3$-colouring almost everywhere? By \cite{CMT} four colours suffice.
@@ -336,24 +344,25 @@ In particular
 g_{d,3}(x)=3\Bigl(\frac{1+2x}3\Bigr)^{d-1}-2x^{d-1},\qquad g_{d,4}(x)=6\Bigl(\frac{1+x}2\Bigr)^{d-1}-8\Bigl(\frac{1+3x}4\Bigr)^{d-1}+3x^{d-1}.
 \end{equation}
 
-\subsection{Degrees three to six}
+\subsection{Three and four colours}
 \begin{lemma}\label{l:small}
-Condition \eqref{eq:H} holds for $(d,k)=(3,3)$, $(4,3)$, $(5,4)$ and $(6,4)$.
+Condition \eqref{eq:H} holds for $(d,k)=(4,3)$ and $(6,4)$.
 \end{lemma}
 
 \begin{proof}
-We expand $g-xg'$ with the help of \eqref{eq:g34}:
+We expand $g-xg'$ with the help of \eqref{eq:g34}. For $(d,k)=(4,3)$ the result is
+\[
+9(g-xg')=1-12x^2+20x^3=\tfrac9{25}+20\bigl(x-\tfrac25\bigr)^2\bigl(x+\tfrac15\bigr),
+\]
+and for $(d,k)=(6,4)$ it is
 \begin{align*}
-(d,k)=(3,3):&\quad3(g-xg')=1+2x^2,\\
-(d,k)=(4,3):&\quad9(g-xg')=1-12x^2+20x^3=\tfrac9{25}+20\bigl(x-\tfrac25\bigr)^2\bigl(x+\tfrac15\bigr),\\
-(d,k)=(5,4):&\quad32(g-xg')=11-18x^2+120x^3-81x^4,\\
-(d,k)=(6,4):&\quad128(g-xg')=23-150x^2+60x^3+855x^4-660x^5\\
-&\quad\phantom{128(g-xg')}=660x^4(1-x)+60\bigl(x-\tfrac35\bigr)^2\bigl(x+\tfrac3{10}\bigr)+195\bigl(x^2-\tfrac{16}{65}\bigr)^2+\tfrac{1529}{325}.
+128(g-xg')&=23-150x^2+60x^3+855x^4-660x^5\\
+&=660x^4(1-x)+60\bigl(x-\tfrac35\bigr)^2\bigl(x+\tfrac3{10}\bigr)+195\bigl(x^2-\tfrac{16}{65}\bigr)^2+\tfrac{1529}{325}.
 \end{align*}
-In the first, second and fourth case the right side is positive on $[0,1]$. In the third case it is at least $11-18x^2+39x^3$ on $[0,1]$, because $x^4\le x^3$. For $x\ge0$ the function $18x^2-39x^3$ has its maximum at $x=\frac4{13}$, and this maximum is $\frac{96}{169}<11$.
+Both are positive on $[0,1]$.
 \end{proof}
 
-\subsection{Degrees nine and twelve}
+\subsection{Five and six colours}
 A polynomial of degree at most $n$ can be written as $\sum_{j=0}^nb_j\binom njy^j(1-y)^{n-j}$ with unique coefficients $b_j$, its \emph{Bernstein coefficients} on the interval $0\le y\le1$. If they are positive, then the polynomial is positive on $[0,1]$.
 
 \begin{lemma}\label{l:912}
@@ -389,11 +398,58 @@ and those of $P(\frac{1+y}2)$ are
 Again all of them are positive.
 \end{proof}
 
-The ancillary file \texttt{code/check.py} computes $g_{d,k}$ from the definition \eqref{eq:g}, compares it with \eqref{eq:formula} and checks all identities, coefficients and signs in Lemmas~\ref{l:small} and~\ref{l:912} in exact rational arithmetic. For $(d,k)=(5,3)$, $(7,4)$, $(10,5)$ and $(13,6)$ we have $g-xg'<0$ at $x=\frac25$. So for these pairs the conclusion of Corollary~\ref{c:stable} is false, by Remark~\ref{r:sharp}.
+For $(d,k)=(5,3)$, $(7,4)$, $(10,5)$ and $(13,6)$ we have $g-xg'<0$ at $x=\frac25$. So for these pairs the conclusion of Corollary~\ref{c:stable} is false, by Remark~\ref{r:sharp}.
 
-\begin{remark}\label{r:brooks}
-For $k=d$ condition \eqref{eq:H} always holds. Indeed $|N_{d-1}|\le d-2$ fails only if $C_1,\dots,C_{d-1}$ are pairwise different colours. So $g_{d,d}(x)=1-c(1-x)^{d-1}$ with $c=d!/d^{d-1}<1$, and $g-xg'=1-c\bigl((1-x)^{d-1}+(d-1)x(1-x)^{d-2}\bigr)\ge1-c>0$. So $\chif(T_d)\le d$ for all $d\ge3$, as in \cite{CMT}.
-\end{remark}
+\subsection{Many colours}
+Let $J_m$ be the number of the colours in $[k]$ that do not occur among $m$ independent, uniformly distributed colours.
+
+\begin{lemma}\label{l:discrete}
+Let $d,k\ge3$ and suppose that
+\begin{equation}\label{eq:discrete}
+\frac{2(d-1-m)}k\,\P(J_m=2)<\P(J_m\ge2)\qquad\text{for all integers }0\le m<d-1 .
+\end{equation}
+Then condition \eqref{eq:H} holds.
+\end{lemma}
+
+\begin{proof}
+Let $n=d-1$ and $a_m=\P(J_m\ge2)$. In the definition \eqref{eq:g} we condition on the number $m$ of the variables $C_1,\dots,C_n$ that are different from $\none$. This gives
+\[
+g(x)=\sum_{m=0}^n\binom nm(1-x)^mx^{n-m}a_m .
+\]
+We differentiate and collect the terms with the same product $(1-x)^mx^{n-m}$. The result is
+\[
+xg'(x)=\sum_{m=0}^{n-1}\binom nm(1-x)^mx^{n-m}(n-m)(a_m-a_{m+1}).
+\]
+Now $a_m-a_{m+1}$ is the probability that two colours are missing after $m$ choices and that the next choice is one of them. So $a_m-a_{m+1}=\frac2k\P(J_m=2)$. Hence $g(x)-xg'(x)$ is a convex combination of the numbers $\P(J_m\ge2)-\frac{2(n-m)}k\P(J_m=2)$, $0\le m\le n$. For $m<n$ they are positive by \eqref{eq:discrete}, and for $m=n$ the number is $\P(J_n\ge2)>0$.
+\end{proof}
+
+\begin{proposition}\label{p:many}
+Let $k\ge6$, $d\ge3$ and $d-1\le k\log k$. Then \eqref{eq:discrete} and condition \eqref{eq:H} hold.
+\end{proposition}
+
+\begin{proof}
+\emph{The case $k\ge100$.} Let $0\le m<d-1$. If $\P(J_m=2)=0$, then \eqref{eq:discrete} holds, because $\P(J_m\ge2)>0$. For $1\le i\le k$ let $H(m,i)$ be the probability that $m$ independent, uniformly distributed elements of $[i]$ exhaust $[i]$. For $i\ge2$ we have $H(m,i-1)\ge H(m,i)$: if we replace every choice of the element $i$ by a new uniform choice in $[i-1]$, we obtain independent uniform choices in $[i-1]$, and they exhaust $[i-1]$ if the original choices exhaust $[i]$. We have $\P(J_m=j)=\binom kj(\frac{k-j}k)^mH(m,k-j)$ for $j<k$. So for $j=2,3$
+\begin{equation}\label{eq:ratio}
+\P(J_m=j+1)\ge\frac{k-j}{j+1}\Bigl(\frac{k-j-1}{k-j}\Bigr)^m\P(J_m=j)\ge\frac{k-j}{j+1}\,e^{-m/(k-j-1)}\,\P(J_m=j).
+\end{equation}
+Since $m\le k\log k$, we have $\frac m{k-j-1}=\frac mk+\frac{(j+1)m}{k(k-j-1)}\le\frac mk+\frac{(j+1)\log k}{k-j-1}$. Let
+\[
+\theta=\Bigl(1-\frac3k\Bigr)k^{-4/(k-4)}\qquad\text{and}\qquad z=\theta k\,e^{-m/k}.
+\]
+Then \eqref{eq:ratio} gives $\P(J_m=3)\ge\frac z3\P(J_m=2)$ and $\P(J_m=4)\ge\frac z4\P(J_m=3)$. Hence
+\[
+\P(J_m\ge2)\ge\Bigl(1+\frac z3+\frac{z^2}{12}\Bigr)\P(J_m=2).
+\]
+On the other hand $\frac{2(d-1-m)}k\le2\log k-\frac{2m}k=2\log z+2\log\frac1\theta$. The function $1+\frac z3+\frac{z^2}{12}-2\log z$ of $z>0$ is convex and has its minimum at $z=\sqrt{13}-1$. The minimum is larger than $0.51$. The number $2\log\frac1\theta=\frac{8\log k}{k-4}-2\log(1-\frac3k)$ decreases in $k$, and for $k=100$ it is smaller than $0.45$. This proves \eqref{eq:discrete}.
+
+\emph{The case $6\le k\le99$.} If \eqref{eq:discrete} holds for some $d$, it also holds for all smaller $d$. So it is enough to consider $d-1=\lfloor k\log k\rfloor$. Let $N_m(i)$ be the number of the sequences in $[k]^m$ with exactly $i$ different terms. Then $k^m\P(J_m=j)=N_m(k-j)$, $N_0(0)=1$, $N_0(i)=0$ for $i\ge1$, and
+\[
+N_{m+1}(i)=i\,N_m(i)+(k-i+1)\,N_m(i-1).
+\]
+So \eqref{eq:discrete} is a finite list of inequalities between integers, $2(d-1-m)N_m(k-2)<k\sum_{i\le k-2}N_m(i)$ for $0\le m<d-1$. We have verified them by computer in exact arithmetic. In all cases with $N_m(k-2)>0$ the right side is more than $1.12$ times the left side.
+\end{proof}
+
+All computations of this section are done by the short program \texttt{code/check.py} in the ancillary files, with integers and fractions only. It computes $g_{d,k}$ from the definition \eqref{eq:g} and compares it with \eqref{eq:formula}. It checks the identities, coefficients and signs in Lemmas~\ref{l:small} and~\ref{l:912} and in the remark after Lemma~\ref{l:912}, and the inequalities in the proof of Proposition~\ref{p:many} for $6\le k\le99$.
 
 \subsection{Monotonicity in the degree}
 \begin{lemma}\label{l:mono}
@@ -404,26 +460,9 @@ Let $d\ge3$. If $T_{d+1}$ has an $\Aut(T_{d+1})$-FIID $k$-colouring, then $T_d$ 
 Let $H$ be the rooted tree in which every vertex has $d$ children. We join every vertex $v$ of $T_d$ by an edge to the root of its own copy $H_v$ of $H$. In the new tree every vertex has degree $d+1$; so it is a copy of $T_{d+1}$. A uniform label $\omega_v$ yields independent uniform labels for $v$ and for all vertices of $H_v$, by a measurable map that does not depend on $v$. Let $\widehat\omega$ be the labelling of $T_{d+1}$ obtained in this way. Every $\gamma\in\Aut(T_d)$ extends to an automorphism $\widehat\gamma$ of $T_{d+1}$ that maps $H_v$ to $H_{\gamma v}$ by the identity of $H$, and the labelling obtained from $\gamma\omega$ is $\widehat\gamma\,\widehat\omega$. So, if $\ph$ is an $\Aut(T_{d+1})$-FIID $k$-colouring of $T_{d+1}$, the restriction of $\ph(\widehat\omega)$ to the vertices of $T_d$ is an $\Aut(T_d)$-FIID $k$-colouring of $T_d$.
 \end{proof}
 
-\subsection{Large degrees}
-\begin{proposition}\label{p:large}
-For every $\eps>0$ there is $d_0$ such that for all $d\ge d_0$ condition \eqref{eq:H} holds with $k=\lceil(1+\eps)\frac d{\log d}\rceil$. Hence $\chif(T_d)\le\lceil(1+\eps)\frac d{\log d}\rceil$ for $d\ge d_0$.
-\end{proposition}
-
-\begin{proof}
-Let $\mu=k(1-\frac1k)^{d-1}$. Let $0\le x\le1$, let $m\in\{d-2,d-1\}$, and let $J=k-|N_m(x)|$ be the number of the colours that do not occur among $C_1,\dots,C_m$. A given colour does not occur with probability $(1-\frac{1-x}k)^m$, so $\E J=k(1-\frac{1-x}k)^m\ge\mu$. Two given colours do not occur with probability $(1-\frac{2(1-x)}k)^m\le(1-\frac{1-x}k)^{2m}$. Hence $\Var J\le\E J$. If $\mu\ge4$, then $\E J-2\ge\frac12\E J$, and Chebyshev's inequality gives
-\[
-\P(J\le2)\le\frac{\Var J}{(\E J-2)^2}\le\frac4{\E J}\le\frac4\mu .
-\]
-With $m=d-1$ we get $g(x)=\P(J\ge2)\ge1-\frac4\mu$. With $m=d-2$ and \eqref{eq:dg} we get $xg'(x)\le\frac{2d}k\P(J=2)\le\frac{8d}{k\mu}$. So \eqref{eq:H} holds if $\mu>\frac{8d}k+4$.
-
-Let $k=\lceil(1+\eps)\frac d{\log d}\rceil$, and let $d$ be large. Then $\frac dk\le\frac{\log d}{1+\eps}$ and $\frac1k\le\frac\eps2$. Since $\log(1-\frac1k)\ge-\frac1k-\frac1{k^2}$, we have
-\[
-\mu\ge k\exp\Bigl(-\frac dk\Bigl(1+\frac1k\Bigr)\Bigr)\ge k\,d^{-(1+\eps/2)/(1+\eps)}\ge\frac{d^{\,\eps/(2+2\eps)}}{\log d},
-\]
-and for large $d$ this is larger than $8\log d+4\ge\frac{8d}k+4$.
+\begin{proof}[Proof of Theorem~\ref{t:all}]
+For $k\ge6$ the theorem follows from Proposition~\ref{p:many} and Theorem~\ref{t:criterion}. Since $3\log3<4$, $4\log4<6$ and $5\log5<9$, the condition $d-1\le k\log k$ means $d\le4$ for $k=3$, $d\le6$ for $k=4$ and $d\le9$ for $k=5$. So for these $k$ the theorem follows from Theorem~\ref{t:criterion} for $(d,k)=(4,3)$, $(6,4)$ and $(9,5)$, by Lemmas~\ref{l:small} and~\ref{l:912}, and from Lemma~\ref{l:mono}.
 \end{proof}
-
-For the groups $\Gamma$ the bound in Proposition~\ref{p:large} is due to Bernshteyn \cite{Ber}, who treats much more general actions. By the theorem of Rahman and Vir\'ag quoted in Section~\ref{ss:known} it is asymptotically optimal.
 
 \section{Lower bounds}\label{s:lower}
 
@@ -481,7 +520,7 @@ for the Shannon entropies of the states of a vertex and of the two ends of an ed
 \section{Small degrees and free groups}\label{s:free}
 
 \begin{proof}[Proof of Theorem~\ref{t:small}]
-By Theorem~\ref{t:criterion} and Lemmas~\ref{l:small} and~\ref{l:912} there are $\Aut(T_d)$-FIID $k$-colourings for $(d,k)=(4,3)$, $(6,4)$, $(9,5)$ and $(12,6)$. By Lemma~\ref{l:mono} the bounds $\chif(T_d)\le3$, $4$, $5$, $6$ hold for all $d\le4$, $6$, $9$, $12$, respectively. The lower bounds for $\chiG(T_d)\le\chif(T_d)$ are in Theorem~\ref{t:lower}.
+By Theorem~\ref{t:all} we have $\chif(T_d)\le3$, $4$ and $5$ for $d\le4$, $d\le6$ and $d\le9$, respectively. By Theorem~\ref{t:criterion} and Lemma~\ref{l:912} there is an $\Aut(T_{12})$-FIID $6$-colouring of $T_{12}$, and by Lemma~\ref{l:mono} $\chif(T_d)\le6$ for all $d\le12$. The lower bounds for $\chiG(T_d)\le\chif(T_d)$ are in Theorem~\ref{t:lower}.
 \end{proof}
 
 Let $\Gamma$ act simply transitively on $V$ by automorphisms of $T_d$. As in Section~\ref{s:lower} we fix $o\in V$, identify $\Gamma$ with $V$ by $\gamma\mapsto\gamma o$, and put $S=\{s\in\Gamma:so\sim o\}$. Let $\Gamma\curvearrowright(X,\mu)$ be a free probability measure preserving action. Its \emph{Schreier graph} has the vertex set $X$ and the edges $\{x,sx\}$, $x\in X$, $s\in S$. Every connected component is a copy of $T_d$. The \emph{measurable chromatic number} of this graph is the least $k$ for which there is a measurable map $c\colon X\to[k]$ such that $c(sx)\ne c(x)$ for all $s\in S$ and almost every $x$. (On the exceptional null set, which can be enlarged to an invariant one, $c$ can be replaced by any proper $2$-colouring. So it makes no difference whether one asks for a proper colouring on the whole space.) The \emph{approximate measurable chromatic number} is the least $k$ such that for every $\eps>0$ there are a measurable set $A\subset X$ with $\mu(A)>1-\eps$ and a measurable map $c\colon A\to[k]$ with $c(sx)\ne c(x)$ whenever $s\in S$ and $x,sx\in A$. For the Bernoulli shift $\Gamma\curvearrowright[0,1]^\Gamma$, $(\gamma\omega)_\beta=\omega_{\gamma^{-1}\beta}$, which is free almost everywhere, this number is $\chiG(T_d)$. Indeed, if $\ph$ is a $\Gamma$-FIID $k$-colouring, then $c(\omega)=\ph(\omega)_e$ satisfies $c(s\omega)=\ph(\omega)_{s^{-1}}\ne\ph(\omega)_e=c(\omega)$ for $s\in S$. Conversely, let $c$ be as above, and let $\Omega_1$ be the invariant set of all $\omega$ with $c(s\gamma\omega)\ne c(\gamma\omega)$ for all $s\in S$ and $\gamma\in\Gamma$. Then $\ph(\omega)_\gamma=c(\gamma^{-1}\omega)$ is a $\Gamma$-FIID $k$-colouring on $\Omega_1$, because $\ph(\omega)_{\gamma s}=c(s^{-1}\gamma^{-1}\omega)$.

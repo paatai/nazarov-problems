@@ -1,0 +1,5 @@
+full norm 22.325 = 0.1162 (log N)^2
+window radius 1/512   : mean excess 0.03820, max |excess| 0.03866; pieces m=1,5,40 measured/predicted: 0.6289/0.5905  0.2228/0.1845  0.0719/0.0339; sum of 40 predicted pieces 3.927
+window radius 1/2048  : mean excess 0.00615, max |excess| 0.00700; pieces m=1,5,40 measured/predicted: 0.5972/0.5903  0.1912/0.1842  0.0391/0.0336; sum of 40 predicted pieces 3.917
+window radius 1/8192  : mean excess 0.00031, max |excess| 0.00050; pieces m=1,5,40 measured/predicted: 0.5898/0.5893  0.1837/0.1832  0.0325/0.0322; sum of 40 predicted pieces 3.873
+window radius 1/32768 : mean excess 0.00002, max |excess| 0.00016; pieces m=1,5,40 measured/predicted: 0.5855/0.5853  0.1790/0.1789  0.0119/0.0119; sum of 40 predicted pieces 3.125

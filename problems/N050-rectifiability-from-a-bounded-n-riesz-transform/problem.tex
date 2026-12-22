@@ -32,7 +32,7 @@
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions}, Publ.\ Mat.\ \textbf{58} (2014), no.~2, 517--532, DOI~10.5565/PUBLMAT\_58214\_26; arXiv:1212.5431; Introduction, p.~3 \cite{NToV14b}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} STILL OPEN; since problem N046 is solved, only sets of vanishing lower density remain (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -51,15 +51,17 @@ Let $1<n<d-1$ be integers (so $d\ge4$) and let $E\subset\R^d$ with $0<\mathcal H
 \begin{problem*}
 If $R_{\mathcal H^n|E}$ is bounded on $L^2(\mathcal H^n|E)$, must $E$ be $n$-rectifiable?
 \end{problem*}
-Following the codimension-one proof, it would suffice to have (a) the David--Semmes problem in codimension $>1$ for AD-regular measures (problem N046) and (b) unboundedness of $R_{\mathcal H^n|E}$ when $\theta^n_*(x,\mathcal H^n|E)=0$ for $\mathcal H^n$-a.e.\ $x\in E$, in codimension $>1$.
+Following the codimension-one proof, it suffices to have (a) the David--Semmes theorem in codimension $>1$ for AD-regular measures (now known, problem N046) and (b) unboundedness of $R_{\mathcal H^n|E}$ when $\theta^n_*(x,\mathcal H^n|E)=0$ for $\mathcal H^n$-a.e.\ $x\in E$, in codimension $>1$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{$n=1$:} L\'eger \cite{Leg99} (Menger curvature method).
 \item \emph{$n=d-1$:} Nazarov--Tolsa--Volberg \cite[Theorem~1.1]{NToV14b}, by combining Pajot's covering theorem \cite{Paj96} with the codimension-one David--Semmes theorem \cite{NToV14a} and the zero-lower-density result of Eiderman--Nazarov--Volberg \cite{ENV14}. As a consequence, a compact $E\subset\R^{n+1}$ with $\mathcal H^n(E)<\infty$ is removable for Lipschitz harmonic functions iff it is purely $n$-unrectifiable \cite[Theorem~1.2]{NToV14b}.
 \item \emph{All $n$, stronger hypothesis:} Tolsa \cite{Tol08}: if the principal values $\lim_{\varepsilon\to0}R_\varepsilon(\mathcal H^n|E)(x)$ exist for $\mathcal H^n$-a.e.\ $x\in E$, then $E$ is $n$-rectifiable.
-\item \emph{Ingredient (a)} is claimed only in an unrefereed 2026 preprint \cite{UR26} (see N046, status UNCLEAR); that preprint treats only AD-regular measures, and the openness check found no lower-density or non-AD-regular statement in it. \emph{Ingredient (b)} is open in codimension $>1$: the ENV scheme relies on a maximum principle that is not available there (problem N047).
-\item \emph{Most recent confirmation of openness:} Tolsa's ICM 2026 survey \cite{Tol26} states the $\mathcal H^n(E)<\infty$ theorem only for $n=1$ or $n=d-1$: ``In the case $n=1$, this result was proved \dots\ by L\'eger \dots\ The case $n=d-1$, $d>2$, is again due to Nazarov, the author, and Volberg.'' Nothing after the 2026 claim addresses (b) (openness check, 2026-12-06).
+\item \emph{Ingredient (a)} is known: \cite[Theorem~1.3]{UR26}, a preprint of 2026 (see problem N046). It is a theorem on AD-regular measures and does not answer the present question: a set of finite $\mathcal H^n$ measure need not have any lower regularity.
+\item \emph{What follows from (a).} The Main Lemma~2.1 of \cite{NToV14b} is stated and proved in $\R^d$ for every $d$: if $\mu$ is a finite measure with compact support, $\mu(B(x,r))\le Cr^n$, $\theta^n_*(x,\mu)>0$ for $\mu$-a.e.\ $x$, and $R_\mu$ is bounded on $L^2(\mu)$, then $\mu\le\sum_k\mu_k$ with AD-regular measures $\mu_k$ such that $R_{\mu_k}$ is bounded on $L^2(\mu_k)$. With (a) in place of the codimension-one theorem, the argument of \cite[Section~2.2]{NToV14b} gives: if $R_{\mathcal H^n|E}$ is bounded on $L^2(\mathcal H^n|E)$ and $\theta^n_*(x,\mathcal H^n|E)>0$ for $\mathcal H^n$-a.e.\ $x\in E$, then $E$ is $n$-rectifiable. By the same argument the problem is now \emph{equivalent} to (b). (For the converse: the lower density of a rectifiable set of finite measure is positive almost everywhere.) These remarks are not in \cite{UR26}.
+\item \emph{Ingredient (b)} is open in codimension $>1$: the ENV scheme relies on a maximum principle that is not available there (problem N047).
+\item \emph{Most recent confirmation of openness:} Tolsa's ICM 2026 survey \cite{Tol26} states the $\mathcal H^n(E)<\infty$ theorem only for $n=1$ or $n=d-1$: ``In the case $n=1$, this result was proved \dots\ by L\'eger \dots\ The case $n=d-1$, $d>2$, is again due to Nazarov, the author, and Volberg.'' We found no later work that addresses (b) (December 2026).
 \end{itemize}
 
 \section{Our progress}

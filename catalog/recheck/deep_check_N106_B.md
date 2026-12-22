@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # N106, second independent reading (reader B): the symmetric Mahler conjecture
 
-**Verdict (21 December 2026, 23:05 PT): Theorem 1.1 of the source is proved. VALID, no gap, no repair needed. This holds for the inequality (all that the sheet asks) and also for the equality cases. The question of the sheet is answered completely: yes, in every dimension.**
+**Verdict (21 December 2026; written at 23:00 PT, before the first report was opened; final version 23:30 PT): SOLVED. Theorem 1.1 of the source is proved. VALID, no gap, no repair needed. This holds for the inequality (all that the sheet asks) and also for the equality cases. The question of the sheet is answered completely: yes, in every dimension.**
 
-The inequality part (Sections 2-6 of the source, about 11 pages) uses no unproved or cited theorem beyond textbook facts (Stokes, Sard, Cauchy-Binet, argument principle, Fatou, inverse function theorem, bipolar theorem). The equality part uses one cited theorem (Hansen-Lima, Acta Math. 1981), which I opened. When this verdict was written, the first report (`deep_check_N106_A.md`), the sweep files, `targets/` and all outside commentaries on the manuscript were unopened.
+The inequality part (Sections 2-6 of the source, about 11 pages) uses no unproved or cited theorem beyond textbook facts (Stokes, Sard, Cauchy-Binet, argument principle, Fatou, inverse function theorem, bipolar theorem). The equality part uses one cited theorem (Hansen-Lima, Acta Math. 1981), which I opened. When the verdict was written, the first report (`deep_check_N106_A.md`), the sweep files, `targets/` and the text of all outside commentaries were unopened (search results had shown a few of their sentences on the status, no mathematics that I used).
 
 ## 1. Source and versions
 
@@ -40,7 +40,8 @@ Same class (compact, convex, non-empty interior, K = −K), same polar, every n,
 | Lemma 8.2 (three balls) | no | VALID | §5.3 |
 | Theorem 8.3 (cited: Hansen-Lima, Corollary 7.4) | no | statement confirmed in the source | §8 |
 | Proposition 8.4 (equality ⇒ Hanner) | no | VALID, given Theorem 8.3 | polarity and Lemma 2.2 |
-| Corollaries 1.2, 1.3 (functional forms) | no | not checked | they rest on cited implications (Fradelizi-Meyer 2008; Gozlan) and are not used for Theorem 1.1 |
+| Corollary 1.2 (even functions, constant 4^n) | no | VALID | direct proof of report A checked, see §13; the source cites Fradelizi-Meyer 2008 |
+| Corollary 1.3 (entropy and transport) | no | not checked | rests on a cited equivalence; not used for Theorem 1.1 |
 
 ## 4. The proof of the inequality, re-derived
 
@@ -96,15 +97,17 @@ Let P(K) = 4^n/n!, Q = K°, ‖·‖ = p_Q, d = n+1, B = K⊕_1[−1,1], C = B°
 4. *Approximation.* By inner polytopes of K°, not by smooth bodies; both volumes converge by the homothetic sandwich (§4.6).
 5. *n = 1, 2, 3.* n = 1: one row, S = P_I = 1, equality for every interval. n = 2: Mahler's bound 8; n = 3: 32/3, as in Iriyeh-Shibata and Fradelizi-Hubard-Meyer-Roldán-Pensado-Zvavitch. Tests in §7.
 6. *Cube and Hanner polytopes.* Cube: one basis, all 2^d signs feasible, Σ_X = cross-polytope for every X, S = 1. For all Hanner polytopes that I tried (d ≤ 5) Σ_X = A° for every sampled X, as the theorem requires.
-7. *Local results.* Nazarov-Petrov-Ryabogin-Zvavitch (cube) and Kim (all Hanner polytopes) prove strict local minimality modulo GL(n). This agrees with the equality list: in each dimension there are finitely many Hanner polytopes up to GL(n), so the minimizers are isolated modulo GL(n). First-order growth near the cube: for the square with two opposite corners cut at depth η, |A||A°| = (4−η²)(2+η/(2−η)) = 8+2η+O(η²), linear in η.
+7. *Local results.* Nazarov-Petrov-Ryabogin-Zvavitch (cube) and Kim (all Hanner polytopes; P(K) ≥ P(B^n_∞)+c(n)δ, where δ is the Banach-Mazur distance to the nearest Hanner polytope minus 1, if δ is small) prove strict local minimality modulo GL(n). This agrees with the equality list: in each dimension there are finitely many Hanner polytopes up to GL(n), so the minimizers are isolated modulo GL(n). The growth is linear in explicit examples: for the square with two opposite corners cut at depth η, |A||A°| = (4−η²)(2+η/(2−η)) = 8+2η+O(η²); for the 3-cube with x+y+z ≤ 3−η, |A||A°| = 32/3+(8/9)η+O(η²).
 8. *Bourgain-Milman constants.* In the form P(K)^{1/n} ≥ c·P(B^n_∞)^{1/n} the theorem gives c = 1. Known before: π/4 (Kuperberg; Berndtsson's proof by complex integrals), (π/4)³ (Nazarov's proof with Hörmander's theorem). These are weaker, so there is no conflict. The loss disappears because the boundary law of Im F is exactly uniform (see §7, last item).
 9. *Key inequality in dimension 1 and 2.* §7.
 
 ## 7. Attempts to refute; numerical tests (own programs)
 
 - **d = 2, S in three ways** (phases on a grid; sum of the triangle areas; area of the union, computed geometrically). In all 18 examples the three values agree to about 10^{−3} and 1 ≤ S ≤ |A||A°|/8: square 1.0000 ≤ 1.0000; hexagon 1.054 ≤ 1.125; octagon 1.082 ≤ 1.172; regular 10-gon (5 rows) 1.096 ≤ 1.194; 24-gon 1.118 ≤ 1.227; square with corners cut (η = 0.02, 0.1, 0.3, 0.6) 1.001, 1.007, 1.024, 1.044 ≤ 1.005, 1.024, 1.064, 1.105; eight random polygons.
-- **d = 3, 4, 5, pointwise test.** For random X the sum of the volumes of the feasible simplices must be ≤ |A°| for a.e. X, not only on average. Found: max over X of the ratio = 1.000000 in all 20 examples, and S ≥ 1. For the cube, the cross-polytope (d = 3, 4) and four mixed Hanner polytopes (d = 4, 5) the ratio is 1 for every X. Dodecahedron S = 1.135 ≤ 1.320, icosahedron 1.142 ≤ 1.320, rhombic dodecahedron 1.109 ≤ 1.250, 24-cell 1.215 ≤ 1.500. The test is sensitive: a wrong transpose in my first program broke both properties at once.
-- **Mass lemma.** Homogeneous maps (d = 2, 3; N = 2 to 5; k = 1, 2, 3, 6): ratio to (πk)^d/d! equal to 1 within the statistical error. Maps of §4.3 for the hexagon: normalized mass 1.005, 1.009, 1.017, 1.033, 1.040, 1.051, 1.055 for k = 1, 2, 4, 8, 16, 64, 256; limit S = 1.054.
+- **The most dangerous case, near the square.** For the square with corners cut at depth η the function |Σ_X| is piecewise constant with explicit boundaries, so S can be computed almost to machine precision: S−1 = 5.4·10^{−2}, 6.6·10^{−3}, 2.9·10^{−4}, 1.06·10^{−5}, 3.5·10^{−7}, 1.14·10^{−8}, 3.65·10^{−10} for η = 1, 10^{−1}, …, 10^{−6}. By hand: S−1 = κη^{3/2}(1+o(1)) with κ = ½∫_0^1((λ−xλ′)cos(πx/2))^{1/2}dx = 0.3671, positive; the computed ratios are 0.3617 and 0.3651 for the last two values. So S > 1 near the square, and S−1 is much smaller than |A||A°|/8−1 ≈ η/4: the main part of the deficit is missing volume.
+- **d = 3, 4, 5, pointwise test.** For random X the sum of the volumes of the feasible simplices must be ≤ |A°| for a.e. X, not only on average. Found: max over X of the ratio = 1.000000 in all 21 examples, and S ≥ 1. For the cube, the cross-polytope (d = 3, 4) and five mixed Hanner polytopes (d = 4, 5) the ratio is 1 for every X. Dodecahedron S = 1.135 ≤ 1.320, icosahedron 1.142 ≤ 1.320, rhombic dodecahedron 1.109 ≤ 1.250, 24-cell 1.215 ≤ 1.500. The test is sensitive: a wrong transpose in my first program broke both properties at once.
+- **Mass lemma.** Homogeneous maps (d = 2, 3; N = 2 to 5; k = 1, 2, 3, 6): ratio to (πk)^d/d! equal to 1 within the statistical error (0.1 % in the runs with 3·10^6 points). Maps of §4.3 for the hexagon: normalized mass 1.005, 1.009, 1.017, 1.033, 1.040, 1.051, 1.055 for k = 1, 2, 4, 8, 16, 64, 256; limit S = 1.054. In dimension 1 with N = 1, 2, 3, 4 (deterministic quadrature, k = 1, 2, 3, 5): all values between 1.0000 and 1.0022, never below 1.
+- **Search for a counterexample.** Random descent on |A||A°| from random polytopes (d = 3, 4, 5; 4 to 10 pairs of facets at the start) never went below 4^d/d!. The smallest values are 1.000000 times this number, at polytopes with 3 or 4 pairs of facets for d = 3 (as cube and octahedron) and 4 or 5 for d = 4 (as cube and octahedron × interval). Random perturbations of size ε of five Hanner polytopes (d = 3, 4) raise the product by at least 0.04ε in relative terms (300 trials each), in line with Kim's theorem.
 - **Would the argument prove something false?** (a) *Non-symmetric bodies*, where 4^n/n! is false (simplex): for a row with −α ≤ bX ≤ β one would need a domain with F(0) = 0 and Im F(e^{iθ}) uniform on [−α,β]; the mean value property gives (β−α)/2 = Im F(0) = 0. So the method needs symmetry exactly here. (b) *A constant above 4*, false by the cube: if Im F(e^{iθ}) has density φ on [−1,1], the method gives (2/sup φ)^d/d!, and sup φ ≥ 1/2. So 4 is the best possible value, reached exactly by the uniform law. (c) *Upper bound of Blaschke-Santaló*: 4^n/n! ≤ π^n/Γ(1+n/2)² for all n, equality for n = 1.
 
 ## 8. Cited theorems
@@ -126,7 +129,12 @@ None needed. Cosmetic only: the letter D is used for the lens domain, for D_I = 
 
 ## 11. Provenance and reception
 
-To be completed after the outside texts have been opened (they were left closed until this verdict was on file).
+Manuscript without named human authors; automated assistance disclosed by the authors. One version. A machine-checked formalization accompanies it; it was not used here in any way. The curator is not an author.
+
+State of 21 December 2026 (three arXiv title and abstract searches on "Mahler", six more on related terms, seven web searches): **no objection, erratum or withdrawal found; no published complete human check found.**
+
+- *Expository.* R. Assouline had public notes on the whole proof (October 2026), which said that he had not completely verified it; the page is no longer online (HTTP 404), no reason is given, and no objection of his is known. E. Kienzle illustrates a related symplectic manuscript and says that he did not check the details. V. Ramos (seminar talk, 29 October 2026, a simple symplectic proof for unconditional bodies) says that he had not checked all details. B. Grechuk (web note, 2 December 2026) and an online encyclopedia (entry of 16 December 2026) report the theorem as proved, without a check of their own. G. Kalai (blog, 7 October 2026): the results still need to be verified by human mathematicians.
+- *Citing papers.* M. Winter, arXiv:2610.09990 ("Assuming this solution is correct", Kalai's flag conjecture follows); Y. Lian, F. Xue, arXiv:2610.34396 (Makai's inequality in dimension n from the symmetric theorem in dimension n+1; stated as implications); H. Li, Y. Wan, Y. Zhang, arXiv:2612.28784 (17 December 2026: preprints "reported proofs"); D. M. Jimenez Cuevas, arXiv:2612.27953 ("currently undergoing community verification").
 
 ## 12. Proposed text for the sheet
 
@@ -137,3 +145,15 @@ Bibliography:
 
 - [SM26] *The symmetric Mahler conjecture and its equality cases*, manuscript without named human authors, September 22, 2026 (public October 6, 2026), version 1, 26 pp., DOI 10.83295/35f2-3xu3.
 - [HL81] A. B. Hansen, Å. Lima, *The structure of finite dimensional Banach spaces with the 3.2. intersection property*, Acta Math. **146** (1981), 1-23, DOI 10.1007/BF02392457.
+
+## 13. Comparison with the first report (opened after the verdict)
+
+Report A reaches the same verdict for every statement; there is no contradiction. Both readers re-derived the lens, the mass lemma, S ≥ 1, the simplex identity and the equality part independently, and the constants, limits and null sets are treated in the same way. Both name the same weak points. Differences:
+
+- *Only here:* the argument-principle proof of univalence, the second computation of the sphere flux over P^{d−1}, the high-precision test near the square with its asymptotic constant, the search for a counterexample.
+- *Only in A:* the disc instead of the lens as a test (S = 1 exactly); a direct proof of Corollary 1.2; and a **second derivation of the inequality** (its Section 5) that avoids Lemma 5.2 and the count of simplices. I checked both.
+  - *Second derivation: correct.* With J_k(v,t) = ∫_0^v k²|g|^{2k−2}|g′|²dv′ and Φ_k = Σ_jJ_k(b_jY,b_jX)b_j one has dd^cτ_k = Σ_idΦ_{k,i}∧dX_i, and Y ↦ Φ_k is the gradient of a convex function, so the mass is ∫_A|Φ_k(X,·)|dX. The identity k²|g|^{2k−2}|g′|² = (k/2)∂_v|g|^{2k}·(π²/8)/Re arctan g gives J_k ≤ (πk/4)(1+ε)|g|^{2k}+ε away from the ends of the lens, hence Φ_k ∈ ((πk/4)(1+ε)+mε)A° on {τ_k<1}; the ends contribute o(1)·k^d as δ → 0. Dividing by (πk/4)^d gives 4^d/d! ≤ |A||A°|. My numerical check: J_k/((πk/4)|g|^{2k}) = 1.0005, 1.0007, 1.0016 at k = 640 for t = 0, 0.4, 0.8.
+  - *Corollary 1.2: correct.* For even φ with φ(0) = 0 apply Theorem 1.1 to {(x,s) ∈ R^{n+m} : ‖s‖_1 ≤ 1−φ(x)/m}; its volume (2^m/m!)∫(1−φ/m)_+^m is at most (2^m/m!)∫e^{−φ}, that of the polar is at most (2^m m^{−n})(∫e^{−φ*}+o(1)) (reverse Fatou; the domination comes from the bound for φ near 0), and 4^{n+m}/(n+m)!·m!m^n/4^m → 4^n.
+- A's remark that Σ_X need not be convex for d ≥ 3 agrees with my picture of Σ_X as a union over the normal cones of L_X. The proof does not use convexity.
+
+With this second complete reading both conditions of the status policy are met: N106 can be recorded as SOLVED (preprint).

@@ -13,3 +13,6 @@
 (e) beta=0.0: omega/v^beta in [0.1353,1.0000]
 (e) beta=1.0: omega/v^beta in [0.1170,2.0000]
 (e) beta=3.0: omega/v^beta in [0.0875,8.0000]
+(f) beta=-0.9: sup of mean/(1-x^2)^beta = 17.295
+(f) beta=-0.5: sup of mean/(1-x^2)^beta = 2.588
+(f) beta=-0.1: sup of mean/(1-x^2)^beta = 1.141

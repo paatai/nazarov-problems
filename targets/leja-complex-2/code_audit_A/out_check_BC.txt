@@ -1,0 +1,19 @@
+capacity of the two circles: 1.824515157406923 1.824515157406924
+[-2,2]      tau 1.0 low : M_m at m = 100, 300, 1200: [3.29 3.34 3.8 ] ; max M_m = 5.27, max M_m/log^2 m = 2.838 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: -0.6 ; max (block mean - M_s - l0 - log q) = 0.00
+[-2,2]      tau 1.0 near: M_m at m = 100, 300, 1200: [3.04 3.6  3.94] ; max M_m = 5.59, max M_m/log^2 m = 2.489 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: -0.6 ; max (block mean - M_s - l0 - log q) = 0.00
+[-2,2]      tau 1.0 rand: M_m at m = 100, 300, 1200: [2.59 4.02 3.79] ; max M_m = 5.33, max M_m/log^2 m = 2.880 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: -0.2 ; max (block mean - M_s - l0 - log q) = 0.00
+[-2,2]      tau 0.5 low : M_m at m = 100, 300, 1200: [4.16 3.31 4.89] ; max M_m = 6.55, max M_m/log^2 m = 3.942 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 0.8 ; max (block mean - M_s - l0 - log q) = -0.69
+[-2,2]      tau 0.5 near: M_m at m = 100, 300, 1200: [3.77 4.02 4.28] ; max M_m = 6.14, max M_m/log^2 m = 3.447 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 1.1 ; max (block mean - M_s - l0 - log q) = -0.69
+[-2,2]      tau 0.5 rand: M_m at m = 100, 300, 1200: [3.28 3.39 4.61] ; max M_m = 6.23, max M_m/log^2 m = 4.124 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 1.1 ; max (block mean - M_s - l0 - log q) = -0.69
+[-2,2]      tau 0.1 low : M_m at m = 100, 300, 1200: [3.92 5.99 6.15] ; max M_m = 8.96, max M_m/log^2 m = 3.803 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 4.0 ; max (block mean - M_s - l0 - log q) = -1.66
+[-2,2]      tau 0.1 near: M_m at m = 100, 300, 1200: [4.81 4.9  5.88] ; max M_m = 8.46, max M_m/log^2 m = 5.275 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 3.5 ; max (block mean - M_s - l0 - log q) = -1.44
+[-2,2]      tau 0.1 rand: M_m at m = 100, 300, 1200: [4.53 3.74 5.55] ; max M_m = 7.52, max M_m/log^2 m = 1.578 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 3.2 ; max (block mean - M_s - l0 - log q) = -2.29
+two circles tau 1.0 low : M_m at m = 100, 300, 1200: [2.73 2.9  3.68] ; max M_m = 4.76, max M_m/log^2 m = 1.439 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 0.3 ; max (block mean - M_s - l0 - log q) = 0.00
+two circles tau 1.0 near: M_m at m = 100, 300, 1200: [2.98 3.11 3.47] ; max M_m = 4.74, max M_m/log^2 m = 2.028 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 0.6 ; max (block mean - M_s - l0 - log q) = 0.00
+two circles tau 1.0 rand: M_m at m = 100, 300, 1200: [2.66 3.45 4.5 ] ; max M_m = 4.76, max M_m/log^2 m = 1.664 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 1.4 ; max (block mean - M_s - l0 - log q) = 0.00
+two circles tau 0.5 low : M_m at m = 100, 300, 1200: [3.74 3.68 5.15] ; max M_m = 6.05, max M_m/log^2 m = 3.141 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 2.0 ; max (block mean - M_s - l0 - log q) = -0.69
+two circles tau 0.5 near: M_m at m = 100, 300, 1200: [3.5  3.33 4.53] ; max M_m = 5.90, max M_m/log^2 m = 2.110 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 2.2 ; max (block mean - M_s - l0 - log q) = -0.69
+two circles tau 0.5 rand: M_m at m = 100, 300, 1200: [3.07 3.87 4.24] ; max M_m = 5.37, max M_m/log^2 m = 1.919 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 1.3 ; max (block mean - M_s - l0 - log q) = -0.69
+two circles tau 0.1 low : M_m at m = 100, 300, 1200: [6.15 4.82 6.46] ; max M_m = 8.26, max M_m/log^2 m = 4.168 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 6.4 ; max (block mean - M_s - l0 - log q) = -2.07
+two circles tau 0.1 near: M_m at m = 100, 300, 1200: [5.11 5.91 6.38] ; max M_m = 8.17, max M_m/log^2 m = 4.150 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 4.9 ; max (block mean - M_s - l0 - log q) = -2.21
+two circles tau 0.1 rand: M_m at m = 100, 300, 1200: [4.75 5.04 5.16] ; max M_m = 7.16, max M_m/log^2 m = 3.894 ; log(||w_n||/min_k |w_n'(x_k)|) at n = 1200: 3.5 ; max (block mean - M_s - l0 - log q) = -2.30

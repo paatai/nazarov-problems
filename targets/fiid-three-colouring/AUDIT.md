@@ -12,7 +12,8 @@ Curated by Paata Ivanisvili
 | `audit_hostile_A.md` | 232145102756582d598dd95752ac890f | hostile audit |
 | `blind_statements_A.md` | e7b9f1504986daf1e5f3665898c7e3f8 | the statements given to the blind reader |
 | `blind_reconstruction_A.md` | bbc3b04b8f8caa24325821209e79f0cc | blind reconstruction, level 1 |
-| `code_A/`, `code_audit_A/`, `code_blind_A/` | | certificates and tests |
+| `audit_extension_B.md` | 4a60b2a0b2443a6e114f49eb592381b1 | second reading of the extension to d ≤ 13; closed bound for all d |
+| `code_A/`, `code_audit_A/`, `code_blind_A/`, `code_extension_B/` | | certificates and tests |
 
 ## Verdict: VERIFIED
 - **Hostile audit A** (22:50 PT): Theorems 1 and 3, Lemmas 1–4, Proposition 5, Lemma 6 and the certificate VALID; Proposition 7 VALID with one missing sentence (F3); Theorem 2 VALID, but known in substance (F2); sheet text with fixes (F1, F2). The finite certificate was confirmed by an independent program in interval arithmetic and, for (d,k) = (4,3), by the closed form of Shi and Wormald; all deterministic statements passed a brute-force test on 274,000 random trees.
@@ -30,7 +31,16 @@ Curated by Paata Ivanisvili
 ## Known, new, open
 - **Known:** the lower bounds; χ_IID(T_3) = 3; approximate 3-colourings of T_4, approximate 4-colourings and exact 5-colourings of T_6 (Thornton); the values for random regular graphs (Shi–Wormald); χ_IID(T_d) = (1+o(1))d/ln d.
 - **New as far as we can tell:** exact FIID 3-colourings of T_4 and exact FIID 4-colourings of T_5 and T_6. This answers Thornton's Problem 4.1 and, with Bowen's theorem on weak isomorphism of Bernoulli shifts, Problem 1.1 of the AIM problem list "Descriptive graph theory" (measurable chromatic number of the shift of F₂ on 2^{F₂}: it is 3).
-- **Open:** whether χ_IID(T_5) is 3 or 4; the exact values for d ≥ 7.
-- **In its check, not on the sheet:** χ_IID(T_d) ∈ {4,5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5,6} for 10 ≤ d ≤ 13 (`audit_hostile_A.md`, A4; report `audit_extension_B.md` expected).
+- **Open:** whether χ_IID(T_5) is 3 or 4; which of the two values is right for 7 ≤ d ≤ 13; the exact values for d ≥ 14.
 
 Recorded on the sheet N193 (partial) at 22:58 PT, 21 December 2026.
+
+## Extension to all degrees: VERIFIED (23:27 PT, 21 December 2026)
+| Statement | First proof | Second, independent check |
+|---|---|---|
+| χ_IID(T_d) ≤ χ_IID(T_(d+1)) ≤ χ_IID(T_d) + 1 | `audit_hostile_A.md`, A3 | `audit_extension_B.md`, Section 1 (complete proofs) |
+| χ_IID(T_d) ∈ {4,5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5,6} for 10 ≤ d ≤ 13 | `audit_hostile_A.md`, A4: certificates for (9,5) and (13,6), with Proposition 7 of `constructor_A.md` | `audit_extension_B.md`, Section 2: both certificates confirmed by a different program. For d ≤ 12 also from the polynomial criterion with (d,k) = (9,5), (12,6) (Sturm chains in `code_blind_A/verify_exact.py`; exact root counts and Bernstein coefficients by the recorder) |
+| χ_IID(T_d) ≤ k for all k ≥ 3 and 3 ≤ d ≤ 1 + k ln k | `audit_extension_B.md`, Section 4 (total positivity; 3 ≤ k < 2500 by computer, k ≥ 2500 by estimates) | read line by line by the recorder; in addition an independent and shorter proof by the recorder (`paper/fiid-three-colouring`, Section 3.4: 6 ≤ k ≤ 99 in integer arithmetic, k ≥ 100 by estimates, k = 3, 4, 5 directly) |
+
+Both proofs of the last line use the criterion x g′(x) < g(x) (Theorem A of `blind_reconstruction_A.md`), which the recorder has read line by line.
+Added to the sheet N193 as item (3) at 23:27 PT. The asymptotic form (1+o(1))d/ln d of the last bound is known for the groups Γ (Bernshteyn), and it is optimal (Rahman–Virág).

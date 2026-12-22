@@ -1,3 +1,10 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (23:26 PT, 21 December 2026): one credit added; the paper stays FINAL
+
+Lai and Liu (arXiv:2612.26394, Theorem 1.1) are cited: a logarithmic lower bound for the lacunary spherical maximal operator. Reference [5] added; the later references are renumbered. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. No theorem, proof, number or other sentence changed. The new passage was not seen by the two paper audits. Exact text: `REVISIONS.md`, section "Version 1.1".
+19 pages. `main.tex` md5 `d300a4481eb1e1de9d0b29732da1e764`, `main.pdf` md5 `b11080b44f10114ac8bf8221eef3f6c2`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
 # STATUS — paper/nazarov-q9
 
 **Status: revisions applied, awaiting confirmation by both auditors.**

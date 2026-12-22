@@ -6,7 +6,7 @@ Constructor A. Started Monday 21 December 2026, 21:04 PT.
 
 **Status: PARTIAL (complete proofs for the ranges stated).**
 Proved: for 1<s<4/3 and every d>=3 the only nice reflectionless measure for the s-Riesz transform in R^d is 0. This answers Question 1.2(a) of Jaye–Nazarov 2019 (N052(a)) for these s, answers Question 10.4 (N055) for them, and gives the
-maximum principle of Eiderman–Nazarov (N047) for these s. For other non-integer s with s<=3 or s>=d-3 a power lower bound for the growth of non-zero reflectionless measures is proved; it answers Question 10.4 also for s in [4/3,8/5), (2,12/5) and (3,16/5) (d<=6 in the last case).
+maximum principle of Eiderman–Nazarov (N047) for these s. For other non-integer s in (1,d-1) with s<=3, or s>=d-3, or d<=11, a power lower bound for the growth of non-zero reflectionless measures is proved; it answers Question 10.4 also for s in [4/3,8/5), (2,12/5) and (3,16/5) (d<=11 in the last case).
 **Not claimed:** N052(a) for non-integer s in [4/3,d-1); anything for integer s. The precise obstruction is described in Section 10.
 **Dependence:** the proofs do not use the results of `targets/riesz-square-function`. The technique is the same (a quadratic form about each point, diagonalized by the Mellin transform and spherical harmonics), but the identity is new.
 From the literature we use only the general theory of reflectionless measures in Jaye–Nazarov 2018 (Lemma 7.1, formulas (3.16), (3.18), (4.1), Lemma 5.2, Lemma 8.4), and for N047 two lemmas of Eiderman–Nazarov 2018.
@@ -22,11 +22,11 @@ A nice measure μ is *reflectionless* for the s-Riesz transform if <R(fμ),1>_μ
 
 **Theorem 1 (N052(a) for 1<s<4/3).** Let d>=3 and 1<s<4/3. Every nice measure on R^d that is reflectionless for the s-Riesz transform is the zero measure.
 
-**Theorem 2 (growth, N055).** Let d>=3 and let s in (1,d-1) be not an integer. Suppose that s<=3 or s>=d-3. Let ⌈s⌉ be the smallest integer >= s and κ*=min{2, 2(⌈s⌉-s)}. If μ is a non-zero nice reflectionless measure for the s-Riesz transform, then for every κ in (0,κ*)
+**Theorem 2 (growth, N055).** Let d>=3 and let s in (1,d-1) be not an integer. Suppose that (P): s<=3, or s>=d-3, or d<=11 (so there is no restriction on s if d<=11). Let ⌈s⌉ be the smallest integer >= s and κ*=min{2, 2(⌈s⌉-s)}. If μ is a non-zero nice reflectionless measure for the s-Riesz transform, then for every κ in (0,κ*)
 
     liminf_{R->∞} R^{-κ} μ(B(0,R)) > 0.
 
-In particular Question 10.4 of [JN19] (is μ(B(0,R))>=R^{s/2+ε} for large R, with some ε>0?) has a positive answer for s in (1,8/5), for s in (2,12/5), and for s in (3,16/5) if d<=6 (for s in (1,4/3) because there is no such μ).
+In particular Question 10.4 of [JN19] (is μ(B(0,R))>=R^{s/2+ε} for large R, with some ε>0?) has a positive answer for s in (1,8/5), for s in (2,12/5), and for s in (3,16/5) if d<=11 (for s in (1,4/3) because there is no such μ).
 
 **Theorem 3 (maximum principle, N047, for 1<s<4/3).** Let d>=3 and 1<s<4/3. There is C=C(d,s) such that for every ρ>=0, continuous with compact support, and μ=ρdx: sup_{R^d}|R^sμ| <= C sup_{supp μ}|R^sμ|.
 
@@ -37,9 +37,9 @@ In particular Question 10.4 of [JN19] (is μ(B(0,R))>=R^{s/2+ε} for large R, wi
 (a) ∫ R^sρ . R^{s'}ρ dρ = ∫ Q_x(ρ) dρ(x).
 (b) Q_x(ρ) = Σ_{l,m} ∫_R β_l(ξ) | ∫|y-x|^{-σ-iξ}Y_{lm}((y-x)/|y-x|)dρ(y) |^2 dξ, where (Y_{lm})_m is an orthonormal basis of the real spherical harmonics of degree l, β_l(ξ)=c(d,s,κ) ξ Im k_l(ξ), c(d,s,κ)=π^{d/2-1}Γ((d+1-s')/2)/(2(s'-1)Γ((s'-1)/2))>0 and
     k_l(ξ)=Γ((l+σ+iξ)/2)Γ((l-1+κ/2-iξ)/2) / [Γ((l+d-σ-iξ)/2)Γ((l+d+1-κ/2+iξ)/2)].
-(c) If s<=3 or s+κ>=d-3, then β_l(ξ)>0 for all l>=0 and ξ != 0; so Q_x(ρ)>=0 for every x.
+(c) If s<=3, or s+κ>=d-3, or d<=11, then β_l(ξ)>0 for all l>=0 and ξ != 0; so Q_x(ρ)>=0 for every x.
 
-For κ=0 this is the identity of `targets/riesz-square-function`. There the positivity needs a condition on (s,d) for 3<s<d-3; the case κ>0 is easier.
+For κ=0 this is the identity of `targets/riesz-square-function`. There the positivity for 3<s<d-3 needs a condition on (s,d), which holds for all s if d<=11.
 
 ---
 
@@ -116,10 +116,19 @@ The arguments in k_l have the real parts a_l+M, a_l, a_l+N, a_l+M+N, and Γ has 
 
     (3.5)   π-θ_l = [π-T(a_l)-T(a_l+1)] + E_l,     E_l=A_η(a_l+2)+A_η(a_l+M+N)-A_η(a_l+M)-A_η(a_l+N).
 
-T(a)+T(a+1) is the argument of (a+iη)(a+1+iη), whose imaginary part is η(2a+1)>=0 for a>=-1/2; so the bracket is >=0. If M<=2, then E_l>=A_η(a_l+M+N)-A_η(a_l+N)>0 because A_η is increasing; the case N<=2 is symmetric.
-So 0<θ_l<π, and Im k_l(ξ)>0 for ξ>0. M<=2 means s<=3, and N<=2 means s+κ>=d-3. As k_l(-ξ) is the conjugate of k_l(ξ), β_l is even. This proves (c). QED
+T(a)+T(a+1) is the argument of (a+iη)(a+1+iη), whose imaginary part is η(2a+1)>=0 for a>=-1/2; so the bracket is >=0. If M<=2, then E_l>=A_η(a_l+M+N)-A_η(a_l+N)>0 because A_η is increasing; the case N<=2 is symmetric. (M<=2 means s<=3, and N<=2 means s+κ>=d-3.)
+*θ_l<π if M>2, N>2 and d<=11.* Put p=3/2+κ/4, q=(d+1)/2-κ/4, σ_1=min(σ,d-σ)/2, σ_2=d/2-σ_1. Then a_l+2=p+l/2, a_l+M+N=q+l/2 and {a_l+M,a_l+N}={σ_1+l/2,σ_2+l/2}. M>2 and N>2 mean σ_1>p, and q-σ_2=σ_1+1/2-κ/4>0; so p<σ_1<=σ_2<q (and d>6, hence p<=q).
+Ψ=Γ'/Γ is strictly concave on (0,∞), σ_1+σ_2=d/2 and p+q=3/2+(d+1)/2 with 3/2<=p<=q<=(d+1)/2. Hence
 
-**3.4. Uniform lower bounds.** Let 0<κ_1<2, s+κ_1<d, and suppose s<=3 or s>=d-3. For every l there is c_l>0, depending only on d,s,κ_1,l, such that
+    (3.5a)   Ψ(p)+Ψ(q)-Ψ(σ_1)-Ψ(σ_2) >= Ψ(3/2)+Ψ((d+1)/2)-2Ψ(d/4) =: g(d) >= g(11) = 4log2-π+199/420 > 0.
+
+(g is decreasing in d, since g'(d)=[Ψ'((d+1)/2)-Ψ'(d/4)]/2<0; for d=11 use Ψ(3/2)=2-γ-2log2, Ψ(6)=137/60-γ, Ψ(11/4)=-γ+π/2-3log2+4/3+4/7. This is the computation of `targets/riesz-square-function/constructor_A.md`, 3.7.)
+*Lemma.* For c'>=0 the function h_η(u)=A_η'(u+c')/Ψ'(u) is strictly increasing on (0,∞); so is Ψ'(u+c')/Ψ'(u) if c'>0. *Proof.* Ψ'(u)=Σ_nw_n(u), w_n(u)=(u+n)^{-2}, and A_η'(u+c')=ηΣ_nw_n(u)b(u+n) with b(v)=v^2/((v+c')^2+η^2), which is strictly increasing because 1/b(v)=(1+c'/v)^2+η^2/v^2 decreases.
+For 0<u<u', w_n(u')=w_n(u)L_n with L_n=((u+n)/(u'+n))^2 increasing in n, and by Chebyshev's inequality h_η(u')/η=Σw_nL_nb(u'+n)/Σw_nL_n>Σw_nL_nb(u+n)/Σw_nL_n>=Σw_nb(u+n)/Σw_n=h_η(u)/η. The second statement is the same with b(v)=v^2/(v+c')^2. QED
+With c'=l/2 and (3.5a), ∫_p^{σ_1}A_η'(u+l/2)du<=h_η(σ_1)∫_p^{σ_1}Ψ'<=h_η(σ_2)∫_{σ_2}^qΨ'<∫_{σ_2}^qA_η'(u+l/2)du, that is, A_η(σ_1+l/2)-A_η(p+l/2)<A_η(q+l/2)-A_η(σ_2+l/2), and E_l>0.
+So in all cases of (c) 0<θ_l<π, and Im k_l(ξ)>0 for ξ>0. As k_l(-ξ) is the conjugate of k_l(ξ), β_l is even. This proves (c). QED
+
+**3.4. Uniform lower bounds.** Let 0<κ_1<2, s+κ_1<d, and suppose (P): s<=3, or s>=d-3, or d<=11. For every l there is c_l>0, depending only on d,s,κ_1,l, such that
 
     (3.6)   β_l(ξ) >= c_l min(ξ^2, |ξ|^{-d})     for all ξ in R, κ in (0,κ_1].
 
@@ -127,7 +136,7 @@ Proof. The factor c(d,s,κ) is bounded below. Let b(κ,ξ)=ξIm k_l(ξ)=ξ|k_l(�
 *ξ->∞.* By Stirling's formula, uniformly in κ in [0,κ_1], |k_l(ξ)|η^{d+1-s'}->1 and θ_l=MN/η+O(η^{-2}). So b(κ,ξ)>=c|ξ|^{s'-d-1}>=c|ξ|^{-d}, as s'>1.
 *ξ->0.* Let 0<η<=1. The numbers a_l+M, a_l+N=(l+d-σ)/2, a_l+M+N stay in a compact subset of (0,∞) for κ in [0,κ_1] (σ<=s+κ_1/2<d). So the corresponding Γ-factors and their inverses are bounded; and |Γ(a_l-iη)|>=c because 1/Γ is entire. So |k_l(ξ)|>=c, and it is enough to show sin θ_l>=cη for small η, uniformly in κ.
 - l>=1: a_l>=0. Every term of the series for A_η'(u)-A_η'(u+M) is non-negative on [a_l,a_l+N]; the term n=0 gives θ_l>=∫_{a_l}^{a_l+N}η[(u+M)^2-u^2]/[(u^2+η^2)((u+M)^2+η^2)]du>=cη.
-- all l: by (3.5) π-θ_l>=E_l, and E_l/η -> Ψ(a_l+2)+Ψ(a_l+M+N)-Ψ(a_l+M)-Ψ(a_l+N) uniformly in κ as η->0 (Ψ=Γ'/Γ; all arguments stay in a compact subset of (0,∞)). As Ψ is strictly increasing on (0,∞), this limit is >=c>0: if M<=2 it is at least Ψ(a_l+M+N)-Ψ(a_l+N), and if N<=2 at least Ψ(a_l+M+N)-Ψ(a_l+M). So π-θ_l>=cη for small η.
+- all l: by (3.5) π-θ_l>=E_l, and E_l/η -> Ψ(a_l+2)+Ψ(a_l+M+N)-Ψ(a_l+M)-Ψ(a_l+N) uniformly in κ as η->0 (Ψ=Γ'/Γ; all arguments stay in a compact subset of (0,∞)). This limit L_l(κ) is continuous in κ on [0,κ_1], and positive for each κ: if M<=2 it is at least Ψ(a_l+M+N)-Ψ(a_l+N)>0, if N<=2 at least Ψ(a_l+M+N)-Ψ(a_l+M)>0 (Ψ is strictly increasing), and in the remaining case (M,N>2, d<=11) it is positive by (3.5a) and the Lemma, applied to Ψ'(u+l/2)/Ψ'(u) as in 3.3 (for l=0 it is >=g(11)). So L_l>=c>0 on [0,κ_1], and π-θ_l>=cη for small η.
 - l=0: a_0=-1/2+κ/4 lies in [-1/2,-(2-κ_1)/4], a compact subset of (-1,0), so A_η(a_0)=A_η(a_0+1)-T(a_0)->-π and θ_0->π uniformly in κ. In particular θ_0>=1 for small η.
 So sin θ_l>=cη for small η in all cases. This proves (3.6). QED
 
@@ -235,7 +244,7 @@ By the Cauchy–Schwarz inequality this is at most (C/R)H_κ(ε)^{1/2}(m∫_0^{1
 
 # 5. The lower bound: comparison of square functions with densities
 
-In this section 1<s<d, 0<κ_1<2, s+κ_1<d, (s<=3 or s>=d-3), and
+In this section 1<s<d, 0<κ_1<2, s+κ_1<d, (P) holds, and
 
     (NI)   s+κ/2 is not an integer for any κ in [0,κ_1].
 
@@ -295,7 +304,7 @@ Finally the pairs with ε<=r<=Nε contribute at most ε^{-κ}∫_ε^{Nε}Φ(r)dr
 
 # 6. The main estimate: removal of the small scales by induction on κ
 
-**Proposition 6.1.** Let 1<s<d, 0<κ_1<2, s+κ_1<d, (s<=3 or s>=d-3), and assume (NI). There is C, depending only on d,s,κ_1, such that for every 1-nice reflectionless measure μ and every R>0, with ν=χ_Rμ,
+**Proposition 6.1.** Let 1<s<d, 0<κ_1<2, s+κ_1<d, and assume (P) and (NI). There is C, depending only on d,s,κ_1, such that for every 1-nice reflectionless measure μ and every R>0, with ν=χ_Rμ,
 
     ∫∫_0^∞ θ_ν(x,r)^2 r^{-κ_1}(dr/r)dν(x) <= C R^{-κ_1}ν(R^d) <= C R^{-κ_1}μ(B(0,2R)).
 
@@ -323,9 +332,9 @@ Let μ be a non-zero nice reflectionless measure; after multiplication by a cons
 
     (7.1)   ∫∫_0^∞θ_ν(x,r)^2r^{-κ_1}(dr/r)dν(x) >= c(μ,R_0,s,κ_1) > 0     for all R>=R_0.
 
-**7.1. Theorem 2.** Let s in (1,d-1) be not an integer, s<=3 or s>=d-3, and 0<κ<κ*=min{2,2(⌈s⌉-s)}. Take κ_1=κ. Then κ_1<2; s<=s+t/2<⌈s⌉ for 0<=t<=κ_1, so (NI) holds; and ⌈s⌉<=d-1 (as s<d-1), so s+κ_1<2⌈s⌉-s<⌈s⌉+1<=d.
+**7.1. Theorem 2.** Let s in (1,d-1) be not an integer with (P), and 0<κ<κ*=min{2,2(⌈s⌉-s)}. Take κ_1=κ. Then κ_1<2; s<=s+t/2<⌈s⌉ for 0<=t<=κ_1, so (NI) holds; and ⌈s⌉<=d-1 (as s<d-1), so s+κ_1<2⌈s⌉-s<⌈s⌉+1<=d.
 By (7.1) and Proposition 6.1, c<=CR^{-κ}μ(B(0,2R)) for R>=R_0. This is Theorem 2.
-Question 10.4 asks for an exponent larger than s/2. κ*>s/2 means s<4 and ⌈s⌉-s>s/4, that is s<(4/5)⌈s⌉: s in (1,8/5), (2,12/5), (3,16/5). In the last case s<=3 fails, so we need d<=s+3, d<=6 (and d>s+1, so d=5 or 6).
+Question 10.4 asks for an exponent larger than s/2. κ*>s/2 means s<4 and ⌈s⌉-s>s/4, that is s<(4/5)⌈s⌉: s in (1,8/5), (2,12/5), (3,16/5). In the last case s<=3 fails and s>=d-3 means d<=6, so (P) means d<=11 (and d>s+1 gives d>=5).
 
 **7.2. Theorem 1.** Let d>=3, 1<s<4/3. Then s<2(2-s), and we can choose κ_1 with s<κ_1<2(2-s)<2. As in 7.1 (⌈s⌉=2<=d-1), the hypotheses of Proposition 6.1 hold. Since μ is 1-nice, (7.1) and Proposition 6.1 give 0<c<=CR^{-κ_1}(2R)^s for all R>=R_0. For R->∞ the right side tends to 0, a contradiction. So μ=0. QED
 
@@ -364,7 +373,7 @@ So ν is a non-zero nice reflectionless measure, in contradiction to Theorem 1. 
 |---|---|---|---|
 | N052(a) | s non-integer, μ reflectionless with μ(B(x,r))<=r^s; is μ=0? | yes for 1<s<4/3 and every d>=3 (Theorem 1) | non-integer s in [4/3,d-1) |
 | N052(b), N051 | integer s, AD-regular reflectionless measures flat? | nothing (see 10.3) | everything recorded on the sheets |
-| N055 | μ != 0 reflectionless for 1<s<d-1; is μ(B(0,R))>=R^{s/2+ε} for large R? | yes for s in (1,4/3) (there is no such μ), and yes for s in [4/3,8/5), (2,12/5), and (3,16/5) with d=5,6 (Theorem 2). For all non-integer s with s<=3 or s>=d-3: μ(B(0,R))>=cR^κ for every κ<κ*=min{2,2(⌈s⌉-s)} | the other s; the strong form ε=s/2 |
+| N055 | μ != 0 reflectionless for 1<s<d-1; is μ(B(0,R))>=R^{s/2+ε} for large R? | yes for s in (1,4/3) (there is no such μ), and yes for s in [4/3,8/5), (2,12/5), and (3,16/5) with 5<=d<=11 (Theorem 2). For all non-integer s with (P), so for all non-integer s if d<=11: μ(B(0,R))>=cR^κ for every κ<κ*=min{2,2(⌈s⌉-s)} | the other s; the strong form ε=s/2 |
 | N047 | sup_{R^d}|R^sμ|<=C sup_{supp μ}|R^sμ| for ρ>=0 continuous, 1<=s<d-1 | yes for 1<s<4/3, every d>=3 (Theorem 3) | s=1 and s in [4/3,d-1) |
 
 *Remarks.*
@@ -448,7 +457,7 @@ The label must be "claimed, audit pending" until the audit and the blind reconst
 \begin{itemize}
 \item[(5)] \emph{Theorem.} Let $d\ge3$ and $1<s<\frac43$. If $\mu$ is a measure on $\R^d$ with $\mu(B(x,r))\le Cr^s$ for all
 $x\in\R^d$, $r>0$, that is reflectionless for the $s$-Riesz transform, then $\mu=0$. So the answer to Question~1.2(a) is yes for these $s$.
-\item[(6)] \emph{Growth.} Let $s\in(1,d-1)$ be not an integer, with $s\le3$ or $s\ge d-3$, and let
+\item[(6)] \emph{Growth.} Let $s\in(1,d-1)$ be not an integer, with $s\le3$, or $s\ge d-3$, or $d\le11$, and let
 $\kappa^*=\min\{2,2(\lceil s\rceil-s)\}$. If $\mu\ne0$ is reflectionless for the $s$-Riesz transform and
 $\mu(B(x,r))\le Cr^s$, then $\liminf_{R\to\infty}R^{-\kappa}\mu(B(0,R))>0$ for every $\kappa<\kappa^*$ (see problem N055).
 \end{itemize}
@@ -470,7 +479,7 @@ $\int|y-x|^{-\sigma-i\xi}Y_{lm}\,\rho\,dy$, with multiplier a positive constant 
 k_l(\xi)=\frac{\Gamma\bigl(\frac{l+\sigma+i\xi}2\bigr)\Gamma\bigl(\frac{l-1+\kappa/2-i\xi}2\bigr)}
 {\Gamma\bigl(\frac{l+d-\sigma-i\xi}2\bigr)\Gamma\bigl(\frac{l+d+1-\kappa/2+i\xi}2\bigr)} .
 \]
-It is positive for all $l$ and $\xi\ne0$ if $s\le3$ or $s+\kappa\ge d-3$.
+It is positive for all $l$ and $\xi\ne0$ if $s\le3$, or $s+\kappa\ge d-3$, or $d\le11$.
 \item \emph{Reflectionless measures.} Let $\mu$ be reflectionless with $\mu(B(x,r))\le r^s$, $\nu=\chi_R\mu$, and
 $\Phi(r)=\int(\nu(B(x,r))/r^s)^2d\nu(x)$. By the bounds of Jaye and Nazarov for the regularized transforms of
 reflectionless measures \cite[Lemma~7.1]{JN18}, the left side of the identity for $\nu*\varphi_\varepsilon$ is only a
@@ -505,9 +514,10 @@ scales at which a reflectionless measure looks like a $2$-plane with small densi
 ```latex
 \begin{quote}
 \textbf{Claimed, audit pending: a positive answer to Question~10.4 for $1<s<\frac85$, for $2<s<\frac{12}5$, and for
-$3<s<\frac{16}5$ if $d\le6$.} For $1<s<\frac43$ there is no non-zero nice reflectionless measure (problem N052, item~(5)). For
-$s$ in the other ranges, item~(6) of problem N052 gives $\mu(B(0,R))\ge cR^\kappa$ for all large $R$ and every
-$\kappa<\kappa^*=\min\{2,2(\lceil s\rceil-s)\}$, and $\kappa^*>\frac s2$ exactly for these $s$ (for $s>3$ the hypothesis $s\ge d-3$ gives $d\le6$).
+$3<s<\frac{16}5$ if $d\le11$.} For $1<s<\frac43$ there is no non-zero nice reflectionless measure (problem N052, item~(5)). For
+the other $s$, item~(6) of problem N052 gives $\mu(B(0,R))\ge cR^\kappa$ for all large $R$ and every
+$\kappa<\kappa^*=\min\{2,2(\lceil s\rceil-s)\}$, and $\kappa^*>\frac s2$ exactly for the ranges above. If $d\le11$, this lower bound
+holds for every non-integer $s\in(1,d-1)$.
 The strong form $\varepsilon=\frac s2$ remains open.
 \end{quote}
 ```

@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target: weak-type-multipliers (N026). Status: PROVED for one-sided level sets {T_eps phi >= lambda} (the definition in both sources); ready for audit and blind reconstruction.
+Time: 21 December 2026, 23:28 PT
+Claims: Theorem 1 (every |eps_J|<=1 strategy on a step weight is matched by a +-1 strategy on a rearranged weight with the same A_1 data, up to delta), Theorem 2 (C_[-1,1](Q)=C_pm(Q) for every Q, on an interval and on R), Theorem 3 (the Bellman functions coincide for x_3>|x_1|x_5), Corollary 4 (two-sided sets: factor 2).
+Not claimed: equality for the two-sided level sets {|T_eps phi| >= lambda} (open, numerical evidence for equality).
+Statements-only brief: blind_statements_A.md
+md5 constructor_A.md: 938cada9a8c5ea1bc8a9d5e8e33d5204
+md5 blind_statements_A.md: de8751fe8d660fff513c8d5559429356
+md5 code_A/replace_eps_by_signs.py: 0a5cb76f758fb25f7f5a30faae34aef9

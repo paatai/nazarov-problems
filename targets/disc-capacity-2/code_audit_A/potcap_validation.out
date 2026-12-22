@@ -1,0 +1,21 @@
+disc r=1e-7                        eps=0.20  cap=1.0268e-07 exact=1e-07 ratio=1.0268
+disc r=1e-7                        eps=0.10  cap=1.0126e-07 exact=1e-07 ratio=1.0126
+disc r=1e-7                        eps=0.05  cap=1.0064e-07 exact=1e-07 ratio=1.0064
+half disc (cap 0.7698 r)           eps=0.20  cap=0.078479 exact=0.07698 ratio=1.0195
+half disc (cap 0.7698 r)           eps=0.10  cap=0.077901 exact=0.07698 ratio=1.0120
+half disc (cap 0.7698 r)           eps=0.05  cap=0.077527 exact=0.07698 ratio=1.0071
+two discs                          eps=0.20  cap=0.0015887 exact=0.0015591 ratio=1.0190
+two discs                          eps=0.10  cap=0.0015685 exact=0.0015591 ratio=1.0060
+two discs                          eps=0.05  cap=0.0015639 exact=0.0015591 ratio=1.0031
+lemniscate s=0.24                  eps=0.20  cap=0.49565 exact=0.4899 ratio=1.0118
+lemniscate s=0.24                  eps=0.10  cap=0.4928 exact=0.4899 ratio=1.0059
+lemniscate s=0.24                  eps=0.05  cap=0.49142 exact=0.4899 ratio=1.0031
+lemniscate s=0.1                   eps=0.20  cap=0.32068 exact=0.31623 ratio=1.0141
+lemniscate s=0.1                   eps=0.10  cap=0.31835 exact=0.31623 ratio=1.0067
+lemniscate s=0.1                   eps=0.05  cap=0.3173 exact=0.31623 ratio=1.0034
+lemniscate s=1e-06                 eps=0.20  cap=0.001017 exact=0.001 ratio=1.0170
+lemniscate s=1e-06                 eps=0.10  cap=0.0010052 exact=0.001 ratio=1.0052
+lemniscate s=1e-06                 eps=0.05  cap=0.0010024 exact=0.001 ratio=1.0024
+ellipse 0.5 x 0.05                 eps=0.20  cap=0.27701 exact=0.275 ratio=1.0073
+ellipse 0.5 x 0.05                 eps=0.10  cap=0.27598 exact=0.275 ratio=1.0035
+ellipse 0.5 x 0.05                 eps=0.05  cap=0.27543 exact=0.275 ratio=1.0016

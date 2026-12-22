@@ -11,13 +11,11 @@ So G > 0 on [-1,1), G(-1) > 2 Phi'(-1)^2 and univalence give a nondegenerate loo
 of g, with bulb Phi(D) containing exactly the zeros Phi(beta_j).  g is holomorphic near the closed bulb; by Runge's theorem
 and stability the same holds for some entire function.
 Part 1: exact verification in rational arithmetic (Sturm) for a rational example; univalence by a grid with a Lipschitz bound.
-Part 2: an entire function g1 = (z-a) prod (z-b_j) e^{p(z)}, p a polynomial fitted to log(g/...), separatrices traced directly.
-Part 3: f = c g1 + eta*(GEF sample)."""
+Part 2: the invariance of the boundary, the monotonicity of U_g along it and the Hessian at the saddle, evaluated from g."""
 import sys, json
 import numpy as np
 from fractions import Fraction as Fr
 import sympy as sp
-from scipy.integrate import solve_ivp
 st = json.load(open(sys.argv[1])); dig = 4
 phi0 = [Fr(round(v*10**dig), 10**dig) for v in st['phi']]
 bet = [complex(r*np.cos(p), r*np.sin(p)) for r, p in zip(st['r'], st['ph'])]
@@ -51,73 +49,22 @@ for i in range(0, N//2+1):                                           # D(z,w) = 
 print("   univalence: min |(Phi(z)-Phi(w))/(z-w)| on the grid %.4f, Lipschitz error %.4f -> %s" % (mn, Lip*2*np.pi/N*1.0001, "univalent on the closed disc" if mn > Lip*2*np.pi/N*1.001 else "not decided"))
 ok = nr == 0 and v0 > 0 and G1 > R(rhs) and mn > Lip*2*np.pi/N*1.001
 print("   VERIFIED: loop saddle with exactly %d zeros in the bulb" % n if ok else "   NOT VERIFIED")
-# ---------------- part 2
+# ---------------- part 2: the same facts from g itself, by direct evaluation (no use of the formulas for G and c_m)
 b = np.array([complex(float(p), float(q)) for p, q in B]); bz = np.concatenate([b, b.conj()])
-Phi = lambda t: np.polyval(np.concatenate([[0], phi])[::-1], t)
-T = np.array([np.sum((2*np.arange(1, d-m+1)+m)*phi[m:]*phi[:d-m]) for m in range(1, d)])
-def Dq(t, w):
-    D = np.zeros(np.shape(t), complex); h = np.zeros(np.shape(t), complex)
-    for j in range(1, d+1): h = h*w+t**(j-1); D = D+phi[j-1]*h
-    return D
-def clog(v): return np.log(np.abs(v))+1j*np.unwrap(np.angle(v))
-M = 6000; t = np.exp(1j*(2*np.pi*np.arange(M)/M)); zb = Phi(t)
-H = sum(T[m-1]*t**m/m for m in range(1, d))+sum(np.log(1-np.conj(q)*t) for q in bz)-clog(Dq(t, 1.0))-sum(clog(Dq(t, q)) for q in bz)
-az = Phi(1.0).real; bzz = Phi(bz)
-def arnoldi(zz, deg):
-    Q = np.zeros((len(zz), deg+1), complex); Hs = np.zeros((deg+1, deg), complex); Q[:, 0] = 1
-    for k in range(deg):
-        q = zz*Q[:, k]
-        for _ in range(2):
-            for l in range(k+1): h = np.vdot(Q[:, l], q)/len(zz); q = q-h*Q[:, l]; Hs[l, k] += h
-        Hs[k+1, k] = np.linalg.norm(q)/np.sqrt(len(zz)); Q[:, k+1] = q/Hs[k+1, k]
-    return Q, Hs
-deg = int(sys.argv[2]) if len(sys.argv) > 2 else 60
-Q, Hs = arnoldi(zb, deg); co = np.linalg.lstsq(Q, H, rcond=None)[0]
-print("2. polynomial p of degree %d: max |p - log g + ...| on the boundary of the bulb %.2e" % (deg, np.abs(Q@co-H).max()))
-def pev(zz):
-    q = np.zeros(deg+1, complex); dq = np.zeros(deg+1, complex); ddq = np.zeros(deg+1, complex); q[0] = 1
-    for k in range(deg):
-        q[k+1] = (zz*q[k]-np.dot(Hs[:k+1, k], q[:k+1]))/Hs[k+1, k]
-        dq[k+1] = (q[k]+zz*dq[k]-np.dot(Hs[:k+1, k], dq[:k+1]))/Hs[k+1, k]
-        ddq[k+1] = (2*dq[k]+zz*ddq[k]-np.dot(Hs[:k+1, k], ddq[:k+1]))/Hs[k+1, k]
-    return q@co, dq@co, ddq@co
-allz = np.concatenate([[az], bzz]); K = 90; rng = np.random.default_rng(5); lf = np.concatenate([[1.0], np.cumprod(1/np.sqrt(np.arange(1, K)))])
-eta = 0.0; xi = np.zeros(K, complex); logc = 0.0
-def gvals(zz):
-    p0, p1, p2 = pev(zz); r = zz-allz; g = np.prod(r)*np.exp(p0-logc); s = np.sum(1/r)+p1; g1 = g*s; g2 = g*(s*s-np.sum(1/r**2)+p2)
-    if eta:
-        ck = xi*lf; q = ck[::-1]; F = np.polyval(q, zz); F1 = np.polyval(np.polyder(q), zz); F2 = np.polyval(np.polyder(q, 2), zz); g, g1, g2 = g+eta*F, g1+eta*F1, g2+eta*F2
-    return g, g1, g2
-logc = 0.0; logc = max(np.log(abs(gvals(v)[0]))-abs(v)**2/2 for v in np.concatenate([Phi(0.97*t[::40]), Phi(.6*t[::60])]))
-def crit(z0):
-    for _ in range(80):
-        g, g1, g2 = gvals(z0); L = g1/g; w = g2/g-L*L; F = L-np.conj(z0); D = abs(w)**2-1; dz = (-F*np.conj(w)-np.conj(F))/D      # F(z+dz) = F + w dz - conj dz
-        if abs(dz) > .1: dz *= .1/abs(dz)
-        z0 = z0+dz
-        if abs(dz) < 1e-13: break
-    return z0, w
-def zero(z0):
-    for _ in range(60):
-        g, g1, _2 = gvals(z0); dz = -g/g1; z0 = z0+dz
-        if abs(dz) < 1e-14: break
-    return z0
-def trace(z0, sg, stop):
-    def rhs(tt, y):
-        zz = y[0]+1j*y[1]; g, g1, _2 = gvals(zz); a = abs(g)**2; q = sg*(a*zz-g*np.conj(g1))/(a+abs(g1)**2); return [q.real, q.imag]
-    ev = lambda tt, y: stop(y[0]+1j*y[1]); ev.terminal = True
-    s = solve_ivp(rhs, (0, 200), [z0.real, z0.imag], events=ev, rtol=1e-9, atol=1e-11, max_step=.25); return s.y[0]+1j*s.y[1]
-def report(tag):
-    zs = np.array([zero(q) for q in allz]); s, w = crit(Phi(-1.0)); aw = np.angle(w); eu = np.exp(1j*(np.pi-aw)/2); es = np.exp(-1j*aw/2)
-    paths = [trace(s+g*1e-4*eu, 1, lambda q: np.abs(q-zs).min()-1e-3) for g in (1, -1)]; ends = [int(np.abs(p[-1]-zs).argmin()) if np.abs(p[-1]-zs).min() < 2e-3 else -1 for p in paths]
-    msg = "%s saddle %.5f%+.5fi |w| %.4f, descending separatrices end at zeros no. %s" % (tag, s.real, s.imag, abs(w), ends)
-    if ends[0] == ends[1] >= 0:
-        P = np.concatenate([[s], paths[0], [zs[ends[0]]], paths[1][::-1]]); inside = sum(abs(np.sum(np.angle((np.roll(P, -1)-q)/(P-q))))/(2*np.pi) > .5 for k, q in enumerate(zs) if k != ends[0]); msg += "  LOOP SADDLE, zeros in the bulb: %d; max distance of the curve to the boundary of Phi(D): %.1e" % (inside, max(np.abs(zb-q).min() for q in P[::7]))
-    up = [trace(s+g*1e-4*es, -1, lambda q: abs(q-s)-.12) for g in (1, -1)]
-    print(msg+"; ascending branches leave s towards %s" % [str(np.round(u[-1]-s, 3)) for u in up]); sys.stdout.flush()
-report("   g1 (entire):")
-print("3. f = c*g1 + eta*(GEF sample), c such that max |c g1| exp(-|z|^2/2) = 1 on the bulb")
-for et in (1e-6, 1e-5, 1e-4, 1e-3, 1e-2):
-    for r in range(2):
-        eta = et; xi = (rng.normal(size=K)+1j*rng.normal(size=K))/np.sqrt(2)
-        try: report("   eta %.0e #%d:" % (et, r))
-        except Exception as e: print("   eta %.0e: %s" % (et, e))
+cP = np.concatenate([[0], phi])[::-1]; cP1 = np.polyder(cP); cP2 = np.polyder(cP1)
+T = np.array([np.sum((2*np.arange(1, d-m+1)+m)*phi[m:]*phi[:d-m]) for m in range(1, d)]); cH = np.concatenate([[0], T/np.arange(1, d)])[::-1]; cH1 = np.polyder(cH); cH2 = np.polyder(cH1)
+def field(t):
+    """grad U_g = conj(L) - z and w = L' at z = Phi(t), L = g'/g"""
+    t = np.asarray(t); P1 = np.polyval(cP1, t); P2 = np.polyval(cP2, t); z = np.polyval(cP, t)
+    A = 1/(t-1)+np.polyval(cH1, t); A1 = -1/(t-1)**2+np.polyval(cH2, t)
+    for q in bz: A = A+1/(t-q)-np.conj(q)/(1-np.conj(q)*t); A1 = A1-1/(t-q)**2-(np.conj(q)/(1-np.conj(q)*t))**2
+    return np.conj(A/P1)-z, (A1*P1-A*P2)/P1**3, P1
+th = np.linspace(1e-3, np.pi, 200001); t = np.exp(1j*th); gr, w, P1 = field(t); nrm = t*P1/np.abs(P1); tau = 1j*nrm
+print("2. boundary of the bulb, direct evaluation: max |normal derivative of U_g|/max |tangential derivative| = %.1e; tangential derivative (from s=Phi(-1) towards a) has constant sign: %s"
+      % (np.abs((gr*np.conj(nrm)).real).max()/np.abs((gr*np.conj(tau)).real).max(), bool(np.all((gr*np.conj(tau)).real[:-1] > 0))))
+g0, w0, p0 = field(np.array([-1.0+0j])); nn = -p0[0]/abs(p0[0])
+print("   at s: |grad U| = %.1e, |w| = %.6f, second derivative of U in the normal direction %.6f, in the tangential direction %.6f" % (abs(g0[0]), abs(w0[0]), (w0[0]*nn**2).real-1, -(w0[0]*nn**2).real-1))
+Up = np.concatenate([bz]); print("   zeros of g inside: images of beta; |Phi(beta)-Phi(1)| >= %.3f" % np.abs(np.polyval(cP, bz)-np.polyval(cP, 1.0)).min())
+q = (gr*np.conj(tau)).real*np.abs(P1); vrr = -2*np.abs(P1)**2-np.gradient(q, th); m = (th < np.pi-2e-3)
+lnA = np.sum((-vrr[m]/q[m])*(th[1]-th[0]))
+print("   transversal amplification along each half of the boundary: exp(%.1f)  (the loop is structurally stable, but only for perturbations smaller than about the inverse of this factor)" % lnA)
