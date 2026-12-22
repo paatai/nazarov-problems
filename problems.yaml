@@ -4872,10 +4872,20 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answered under the two natural normalizations (the source fixes none). The Bang degree of a function f on [0, 1] with |f^(j)| ≤ M_j for all j is a number that is computed from the sequence M_j and from max |f| and bounds the number of zeros of f. (a) Among the real polynomials P of degree at most d for which the maximum of |P^(j)|/M_j over [0, 1] and all j is 1, the largest Bang degree is given by an exact formula and is attained by a rescaled Chebyshev polynomial (inequality of V. A. Markov); it is e^{e/r}(2 arcsinh(√r) d + O(log d)) for M_j = j!/r^j, and d^{e^e+o(1)} if M_j/M_{j−1} = j log(j + e). (b) Let f be analytic with supremum 1 on the r-neighbourhood of [0, 1], M_j = j!/r^j, and let B = −log max |f|, the maximum over [0, 1], be its Bernstein degree; then the Bang degree is at least e^{e/r}⌊B⌋ − 1 and less than e^{e/r}(⌊B⌋ + 1). Elementary'
+  our_status: verified (passed hostile audit and blind reconstruction) — answered under the two natural normalizations (the source fixes none). The Bang degree of a function f on [0, 1] with |f^(j)| ≤ M_j for all j is a number that is computed from the sequence M_j and from max |f| and bounds the number of zeros of f. (a) Among the real polynomials P of degree at most d for which the maximum of |P^(j)|/M_j over [0, 1] and all j is 1, the largest Bang degree is given by an exact formula and is attained by a rescaled Chebyshev polynomial (inequality of V. A. Markov); it is e^{e/r}(2 arcsinh(√r) d + O(log d)) for M_j = j!/r^j, and d^{e^e+o(1)} if M_j/M_{j−1} = j log(j + e). (b) Let f be analytic with supremum 1 on the r-neighbourhood of [0, 1], M_j = j!/r^j, and let B = −log max |f|, the maximum over [0, 1], be its Bernstein degree; then the Bang degree is at least e^{e/r}⌊B⌋ − 1 and less than e^{e/r}(⌊B⌋ + 1). Elementary
+  openness_file: catalog/openness/E1_uncertainty.md
+  status_refs:
+  - label: A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)
+    url: https://arxiv.org/abs/2606.08183
+    locator: Rem. 1.3, Ex. 1.4; Def. 2.5, Rem. 2.7
+  - label: J. Martin, J. Funct. Anal. 283 (2022) — Bang degree for the sequences A^p (p!)^s; for s = 1 this is essentially the upper bound in (b)
+    url: https://doi.org/10.1016/j.jfa.2022.109619
+    locator: Lemma 5.4, (5.21)
+  papers:
+  - bang-degree
+  target: bang-degree
   progress: full
   result: solved
-  target: bang-degree
   short_title: Bang degree of polynomials and analytic functions
   keywords:
   - Bang degree
@@ -4884,12 +4894,7 @@ problems:
   - Markov inequality
   - Bernstein degree
   recorded: '2026-12-21 00:48 PT'
-  recorded_commit: b9032ddf
-  openness_file: catalog/openness/E1_uncertainty.md
-  status_refs:
-  - label: A. Rainer, arXiv preprint (2026) — Bang-degree variant; says the analogy with polynomial degree is limited (no bound by the degree)
-    url: https://arxiv.org/abs/2606.08183
-    locator: Rem. 1.3, Ex. 1.4; Def. 2.5, Rem. 2.7
+  recorded_commit: 'b9032ddf'
 - id: N144
   slug: calculus-of-the-bang-degree
   title: Calculus of the Bang degree
@@ -4901,7 +4906,7 @@ problems:
   year: 2002
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the natural reading (the source asks for results in the spirit of those for the Bernstein degree and fixes no statement). The Bang degree 𝔫_f of a function f on [0, 1] with |f^(j)| ≤ M_j = A(1)⋯A(j) (A nondecreasing) is computed from the sequence and from max |f| and bounds the number of zeros. There are now rules for the four operations named in the source. Products, in every regular class: log(1/‖fg‖) ≤ C(𝔫_f + 𝔫_g + 1), so the Bang degree of fg in the class with 2^j M_j is at most N_A^(2e)(e^(−C(𝔫_f+𝔫_g+1))), linear in 𝔫_f + 𝔫_g for M_j = j!/r^j. Quotients, in every class closed under division: if |g| ≥ b > 0, then (b/2)f/g lies in the class with λ^j M_j, λ = 2H/b, and its Bang degree there is at most N_A^(λe)((b/2)e^(−(𝔫_f+1))). Derivatives: bounds in both directions between the Bang degrees of f and f′, in terms of the oscillation of f. Linear combinations: log(1/‖Σc_i f_i‖) ≤ 2^(m−1)(log⁺(1/‖W‖) + C) for Σ|c_i| = 1, where W is the Wronskian of f_1, …, f_m. Examples show that a lower bound for the denominator, the oscillation and some measure of independence are needed. Also: at most 2𝔫_f zeros, and at most 𝔫_f if |f| is maximal at an end-point. The counterparts for the Bernstein degree are due to Novikov and Yakovenko (1997); closedness under division is classical (Rudin, Siddiqi). Open: constants, classes not closed under division, products with constants independent of the regularity constant'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the natural reading (the source asks for results in the spirit of those for the Bernstein degree and fixes no statement). The Bang degree 𝔫_f of a function f on [0, 1] with |f^(j)| ≤ M_j = A(1)⋯A(j) (A nondecreasing) is computed from the sequence and from max |f| and bounds the number of zeros. There are now rules for the four operations named in the source. Products, in every class: log(1/‖fg‖) ≤ 8(𝔫_f + 𝔫_g + 2), so the Bang degree of fg in the class with 2^j M_j is at most N_A^(2e)(e^(−8(𝔫_f+𝔫_g+2))), linear in 𝔫_f + 𝔫_g for M_j = j!/r^j. This rests on an inequality of Remez type for every class: max_I |f| ≤ (200|I|/|E|)^(𝔫_f+1) sup_E |f| for intervals I ⊂ [0, 1] and measurable E ⊂ I; for 𝔫_f ≥ 1 it contains Theorem B of the source, whose constant depends on the class. Quotients, in every class closed under division: if |g| ≥ b > 0, then (b/2)f/g lies in the class with λ^j M_j, λ = 2H/b, and its Bang degree there is at most N_A^(λe)((b/2)e^(−(𝔫_f+1))). Derivatives: bounds in both directions between the Bang degrees of f and f′, in terms of the oscillation of f. Linear combinations: log(1/‖Σc_i f_i‖) ≤ 2^(m−1)(log⁺(1/‖W‖) + C) for Σ|c_i| = 1, where W is the Wronskian of f_1, …, f_m. Examples show that a lower bound for the denominator, the oscillation and some measure of independence are needed. Also: at most 𝔫_f zeros (Theorem A of the source; its printed proof has a gap, complete proof on N143). The counterparts for the Bernstein degree are due to Novikov and Yakovenko (1997); closedness under division is classical (Rudin, Siddiqi). Open: constants, classes not closed under division'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: D. Novikov, S. Yakovenko, J. London Math. Soc. 56 (1997) — the corresponding rules for the Bernstein degree
@@ -4918,6 +4923,8 @@ problems:
   - label: Th. Bang, Math. Scand. 1 (1953) — the shift formula for the underlying norms; zeros of derivatives
     url: https://doi.org/10.7146/math.scand.a-10374
     locator: (25), Thm VI
+  papers:
+  - bang-degree
   target: bang-degree-2
   progress: full
   result: solved
@@ -4950,6 +4957,8 @@ problems:
   - label: 'J. F. Feinstein, H. Kamowitz, J. London Math. Soc. 69 (2004), after H. Kamowitz (1998) — compositions in algebras of infinitely differentiable functions: max|ψ′| ≤ 1 is necessary, max|ψ′| < 1 is sufficient for analytic ψ'
     url: https://doi.org/10.1112/S0024610703005131
     locator: Thms A, 1.2
+  papers:
+  - bang-degree
   target: bang-degree-2
   progress: full
   result: solved
@@ -5374,6 +5383,8 @@ problems:
   - label: 'L. Cladek, Anal. PDE 11 (2018) — d = 4: p < 36/29, m supported in an annulus; d = 3: restricted strong type for p < 13/12'
     url: https://doi.org/10.2140/apde.2018.11.467
     locator: Thms 1.2, 1.4
+  papers:
+  - radial-multipliers-decoupling
   target: radial-multipliers-decoupling
   progress: full
   result: solved
@@ -5476,6 +5487,8 @@ problems:
   - label: 'D. Goel, Hexagon preprint 2612.02023v1 of 14 Dec 2026 (unrefereed; automated assistance disclosed by the author; not checked by this project): claims (a) for every d on the basis of the manuscript of N158'
     url: https://hexagonmath.org/2612.02023v1
     locator: Theorem 1.1
+  papers:
+  - radial-multipliers-decoupling
   target: radial-multipliers-decoupling
   progress: full
   result: solved
@@ -5527,6 +5540,8 @@ problems:
   - label: 'X. Lai, Radial Fourier multipliers on a fixed annulus, Hexagon preprint 2612.04130v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): the scheme of the local estimates for d ≥ 3, for coefficients of product form'
     url: https://hexagonmath.org/2612.04130v2
     locator: Theorem 3.1
+  papers:
+  - radial-multipliers-decoupling
   target: radial-multipliers-decoupling
   progress: full
   result: solved
@@ -7437,6 +7452,8 @@ problems:
   - label: D. Beltran, G. Garrigós, A. Seeger, note of 20 Dec 2026 — the endpoint for radial functions, all d ≥ 2 and p > 2d/(d − 1)
     url: https://people.math.wisc.edu/~aseeger/papers/Endpoint_LS_for_radial_functions.pdf
     locator: Theorem 1.1
+  papers:
+  - radial-multipliers-decoupling
   target: radial-multipliers-decoupling
   progress: full
   result: solved

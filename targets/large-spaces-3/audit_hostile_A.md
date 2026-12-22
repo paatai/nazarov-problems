@@ -80,7 +80,7 @@ This holds for normed spaces too (no limit is taken). It replaces the bound $C_1
 ## 9. Files
 
 `code_audit_A/`: `common.py`, `t1_potential.py`, `t2_lemmaA.py`, `t3_iteration.py`, `t4_theorem5.py`, `t5_prop6.py`, `t6_constants.py`, `t7_almost.py`, `t8_sidon.py` (Section 4(d)), with outputs `*.out`.
-`t9_second_proof.py` (Section 10) was written after the blind reconstruction had been opened.
+`t9_second_proof.py`, `t10_sheet_proof.py` (Section 10) and `t11_byproducts.py` (Section 11) were written after the blind reconstruction had been opened.
 
 ## 10. After the verdicts: the second proof (blind reconstruction, opened at 04:11 PT)
 
@@ -88,7 +88,7 @@ Sections 1–9 were saved at 04:10 PT (md5 `5a4034af8dca2042820e769b88476640`; s
 
 **A different and simpler proof of Theorem 1.** It uses $D_\alpha(F)=\sum_j(K\alpha_j-\lvert z_j+F_j\rvert)_+^2$ with $K=4/c^2$. For $\lvert x\rvert\le T$,
 $$\tfrac12\bigl[(T-\lvert x+h\rvert)_+^2+(T-\lvert x-h\rvert)_+^2\bigr]\le(T-\lvert x\rvert)^2+\lvert h\rvert^2-2T(\lvert h\rvert-\lvert x\rvert)_+,$$
-and for $\lvert x\rvert>T$ the left side is at most $\lvert h\rvert^2$. With $h=\pm(Kw)^{1/2}f$, $w=\sum_B\alpha_j^2$, one step of norm $(Kw)^{1/2}$ lowers $D_\alpha$ by $Kw$. No Cauchy–Schwarz inequality is needed; so the ratio of the levels is $4/c^2$ and not $2+16/c^2$. The rest is the same iteration. (Tests: `t9_second_proof.py`.)
+and for $\lvert x\rvert>T$ the left side is at most $\lvert h\rvert^2$. With $h=\pm(Kw)^{1/2}f$, $w=\sum_B\alpha_j^2$, one step of norm $(Kw)^{1/2}$ lowers $D_\alpha$ by $Kw$. No Cauchy–Schwarz inequality is needed; so the ratio of the levels is $4/c^2$ and not $2+16/c^2$. The rest is the same iteration. (Tests: `t9_second_proof.py`; `t10_sheet_proof.py` runs the proof with general $K>2/c^2$, $q<2$ literally, as it is printed on the sheet of N141.)
 
 **What it adds; checked by me.**
 * *Exponent.* $\gamma=2\ln(4/c^2)/\ln\frac32$ is enough, and even every $\gamma>2+4\log_2\frac1c$ (its Remark 3.3). Details: for $K>2/c^2$ and $h=\pm Kcw^{1/2}f$ the gain is $\mu w$, $\mu=K(Kc^2-2)$. Let $1<q<2$, $V_s=\exp(-q^s)$. The stage $s$ costs at most $C_2K^{-s}V_s^{1-q/2}$. The index $j$ is settled when $C_2V_s^{1-q/2}\le\frac12a_j$ (then also $V_s<a_j^2$), that is, for $q^s\ge C_3\ln\frac e{a_j}$, and the loss is $K^s\le(C_4\ln\frac e{a_j})^{\ln K/\ln q}$. For $K\downarrow2/c^2$, $q\uparrow2$ the exponent $2\ln K/\ln q$ tends to $2+4\log_2\frac1c$. For $c=1$ every $\gamma>2$ is enough, as in Nazarov's proposition for $U(\mathbb T)$. So the bracket in F4 is superseded: the power of $\ln m$ in Corollary 3 can be any number greater than $1+2\log_2\frac1c$.
@@ -98,3 +98,9 @@ and for $\lvert x\rvert>T$ the left side is at most $\lvert h\rvert^2$. With $h=
 **`ADDENDUM_A.md`** (constructor, 04:05 PT), Corollary 2′: if $\sum_ja_j^2(\ln(ej))^\gamma<\infty$ for some enumeration, the problem is solvable. VALID: $a_j'=\max(a_j,\frac1j)$ satisfies $\ln\frac e{a_j'}\le\ln(ej)$.
 
 **Wording for the sheets.** In Section 8 replace "One can take $\gamma=2\ln(2+16c^{-2})/\ln\frac32$" by "Every $\gamma>2+4\log_2\frac1c$ is possible; $C$ then depends on $c$ and $\gamma$". I recommend the second proof for the sheet.
+
+## 11. Second reading of the by-products of the blind reconstruction (its Section 10)
+
+They are not part of the claims, and their author asks for a separate check. I read both proofs line by line and tested them (`t11_byproducts.py`). They are not on the sheets.
+* **10.1, (D) in terms of random signs: VALID.** With (B), (D) is equivalent, up to the constant, to $\mathbb E\lVert\sum_j\varepsilon_jb_jx_j^*\rVert_{X^*}\ge c_1\lvert b\rvert_2$ for finitely supported $b$ ($c_1=c^2/32$ in one direction, $c=c_1$ in the other). The contraction principle costs a factor 2 for each of the real and imaginary parts, hence $4\varrho$; $G_{i+1}\le\frac12(G_i+4\varrho)$; the interval for $2^{-i/2}$ has ratio $\sqrt2$, so an integer $i\ge0$ exists.
+* **10.2, a weaker integral condition in the theorem of de Leeuw, Kahane and Katznelson: VALID.** With $\Delta(A)$ as defined there, $\int^\infty\Delta(A)(A\ln A)^{-1}dA<\infty$ implies that $X$ is large, also with shifts. Checked: $\sum e_j^2=9w\sum(\lvert f_j\rvert-b_j)^2\le\frac12\delta^2w$; on $B$ both signs give a new term of at most $e_j^2$ and the old term is at least $\delta^2\alpha_j^2$; $\int_{A_{s-1}}^{A_s}\frac{dA}{A\ln A}=\ln\frac32$; $V_sV_{s+1}^{-1/2}=V_s^{1/4}$, $A_sV_s^{1/4}=\exp(-(3/2)^s)$; $\prod(1+\delta_s)<\infty$. The condition of the theorem in [N97, Part 1] is $\int^\infty\Delta(A)A^{-1}dA<\infty$. I did not search the literature for this sharper form.

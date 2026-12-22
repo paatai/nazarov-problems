@@ -20,7 +20,7 @@ def maxw(m, phi, a0=None):                       # alpha with sum exp(alpha.phi_
         a = a+t*d
     return a
 
-def rests(xi, phi, J, tries=300):                # all alpha with sum xi_i exp(alpha.phi_i) phi_i = J, by many starts
+def rests(xi, phi, J, tries=150):                # all alpha with sum xi_i exp(alpha.phi_i) phi_i = J, by many starts
     sol = []; n, m = phi.shape
     # starting points: Maxwellians of random points of the polytope
     A = (xi[:, None]*phi).T; V = []
@@ -35,7 +35,7 @@ def rests(xi, phi, J, tries=300):                # all alpha with sum xi_i exp(a
         for _ in range(80):
             w = xi*np.exp(np.clip(phi@a, -700, 600)); g = phi.T@w-J; H = (phi.T*w)@phi
             if np.linalg.cond(H) > 1e14: break
-            d = np.linalg.solve(H, -g); t = min(1., 2/np.abs(phi@d).max()); a = a+t*d
+            d = np.linalg.solve(H, -g); t = min(1., 2/max(1e-300, np.abs(phi@d).max())); a = a+t*d
             if np.abs(phi@d).max() < 1e-12: break
         w = xi*np.exp(np.clip(phi@a, -700, 600))
         if np.abs(phi.T@w-J).max() < 1e-9*(1+np.abs(J).max()) and not any(np.abs(phi@(a-b)).max() < 1e-6 for b in sol): sol.append(a)
@@ -48,7 +48,7 @@ def field(xi, phi):
     return X
 
 tot, cnt, bad, conn, fail = 0, {}, 0, 0, 0
-for trial in range(400):
+for trial in range(600):
     n = int(rng.integers(5, 8)); xi = rng.choice([-1, 1], n)*rng.uniform(.3, 3, n)
     if (xi > 0).all() or (xi < 0).all(): continue
     en = xi**2+rng.uniform(0, 3, n)*rng.integers(0, 2, n)
@@ -67,7 +67,7 @@ for trial in range(400):
         if h(M[0]) < h(M[1]): M = M[::-1]
         B = null_space((xi[:, None]*phi).T); done = False
         for (src, dst, sign) in ((M[0], M[1], 1), (M[1], M[0], -1)):
-            Jc = np.array([(X(0, src+1e-6*b)-X(0, src-1e-6*b))/2e-6 for b in B.T]).T; L = B.T@Jc@B; ev, W = np.linalg.eig(L); ev = ev.real*sign
+            Jc = np.array([(X(0, src+1e-6*b)-X(0, src-1e-6*b))/2e-6 for b in B.T]).T; L = B.T@Jc; ev, W = np.linalg.eig(L); ev = ev.real*sign
             if (ev > 1e-9).sum() == 1:
                 v = B@W[:, np.argmax(ev)].real; res = []
                 for s0 in (1, -1):

@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/quasisymmetry-scale
 
 ## Revision 1

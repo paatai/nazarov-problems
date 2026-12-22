@@ -1,0 +1,2 @@
+10.1: smallest E||sum eps b x*||/(c^2/32) in 400 bodies: 29.9 (must be >= 1)
+10.2, one step: smallest (decrease of the mean)/(delta^2 w/2) in 40000 configurations: 1.1351 (must be >= 1)

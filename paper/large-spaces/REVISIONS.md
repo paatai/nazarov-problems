@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/large-spaces
 
 Response to `AUDIT_paper_1.md` (R1–R3, O1–O5) and `AUDIT_paper_2.md` (required change 1, optional suggestions 1–4). Both audits

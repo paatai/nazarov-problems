@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/gef-deviations
 
 ## Round 1 (2026-12-07 11:05 PT), after paper audits 1 and 2 (both PASS WITH MINOR REVISIONS)

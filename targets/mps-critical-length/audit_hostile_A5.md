@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A5: `constructor_A5.md` (N138 at the critical length, one lattice coset with short or sparse defect blocks, and boundedly many other runs)
 
-22 December 2026, first version 04:24 PT. Audited: `constructor_A5.md` md5 b66845eb98998e79deac63a0a33b1a07; statements R10, R11 in `blind_statements_A5.md` md5 bebd46c76996d90dd824d06c31fa1e11. No blind reconstruction was opened. Theorem 13 of `constructor_A4.md` is used as verified (`AUDIT.md`, third verdict); I read its proof again for the points that A5 uses.
+22 December 2026, 04:13–04:23 PT (first version 04:20 PT). Audited: `constructor_A5.md` md5 b66845eb98998e79deac63a0a33b1a07; statements R10, R11 in `blind_statements_A5.md` md5 bebd46c76996d90dd824d06c31fa1e11. No blind reconstruction was opened. Theorem 13 of `constructor_A4.md` is used as verified (`AUDIT.md`, third verdict); I read its proof again for the points that A5 uses.
 
 ## 0. Verdicts
 
@@ -56,8 +56,16 @@ F2 (wording, optional): in Section 3.4 say that the gaps of a run are integers, 
 
 - `matching_check.py` (exact integer arithmetic): 1320 sets for K = 1, 2, 3, 5, 8 and η from 1 to 0.007, with adversarial choices of the gaps (greedy for large D, for small D, dense, close to ℤ). (M1), (M2), (M3) hold with the printed constants; max D reaches about half of the bound, so the dependence K/η is real for this algorithm.
 - `pairing_check.py` (own implementation of the lattice part): r(y)|F_R^♯(y)|/(1+log⁺(r/d)) and the sums over a run stay bounded for N up to 16383, also with phases that maximize the leakage.
-- `ratio_search.py`: see the final version.
+- `ratio_search.py` tries to violate the inequality: local minimization of ∫_I|f|/Σ|a_j|/j over complex a (5 to 8 starts, N ≤ 255) for dyadic chains whose blocks lie alternately in ℤ and in sparse blocks, and for the same with three runs in ½+ℤ. The values found at N = 15, …, 255 fall from about 0.49 to 0.40–0.44; for the integers they fall from 0.57 to 0.44. No sign of a decay to 0. For the chain with cosets ℤ and ½+ℤ, which is outside the theorems, the values are the same at this size, so the numerics cannot separate the open case.
 
 ## 5. Literature and novelty
 
-To be completed in the final version.
+Searches of 22 December 2026, 04:18–04:23 PT: arXiv (eight searches by abstract), Crossref (four), zbMATH (four, two without an answer), HAL (three), DataCite with Zenodo (five), Hexagon (six), the title and reference index of World Research State (12,195 papers), one web search. Nearest works: Jaming–Kellay–Saba, Jaming–Saba, Jaming–Kellay–Saba–Wang (all on the sheet); Bloom–Green 2026 and Alsalem 2026 concern integers. Nothing for the length 1 beyond Ingham's bound max|a_j| ≤ 2∫_I|f|. Not seen: the thesis of C. Saba (Bordeaux 2024); its file on HAL did not open for me.
+
+**Theorems 16 and 18 are new as far as I can tell.** They are short extensions of the criterion (Theorem 13): Theorem 16 is a new choice of the map m, Theorem 18 combines it with the protected runs of the paper. Theorem 16 is more than the union of the earlier results: a set with arbitrarily many long runs in θ+ℤ *and* long sparse blocks between them was covered neither by (B1), (B2) nor by Theorem C.
+
+## 6. Accepted wording for the sheet
+
+> **Theorem D.** For all integers K ≥ 1, K' ≥ 0 and all 0 < η ≤ 1 there is c = c(K, K', η) > 0 with the following property. Let Λ = {λ_1 < … < λ_N} be 1-separated, θ ∈ ℝ, and let Λ be the disjoint union of Λ₀ and of at most K' lattice runs of Λ (sets of consecutive elements of Λ in one coset of ℤ) that do not meet θ+ℤ. Suppose that any K+1 consecutive elements of Λ₀, none of which lies in θ+ℤ, span at least K+η. Then ∫_{−1/2}^{1/2}|Σa_je^{2πiλ_jt}|dt ≥ cΣ|a_j|/j for all a ∈ ℂ^N.
+
+It contains Theorem C (no K+1 consecutive elements avoid θ+ℤ, K' = 0) and, for the length 1, (B1) and (B2) (θ chosen with Λ₀∩(θ+ℤ) = ∅). It does not contain Theorem B itself (other lengths, density conditions, explicit dependence on Δ). N138 stays partial. Consequence for the open question: for all K, K', η, every 1-separated set that admits a ≠ 0 with a sufficiently small quotient ∫_I|f|/Σ|a_j|/j contains, for every θ and after the removal of any K' lattice runs outside θ+ℤ, still K+1 consecutive elements outside θ+ℤ with span < K+η. Nothing may be said about the limit η → 0 or about K' → ∞.

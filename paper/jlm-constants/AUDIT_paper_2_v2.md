@@ -2,14 +2,15 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 of version 2 of `paper/jlm-constants` (problem N076)
 
-**Final version, 22 December 2026, 04:23 PT.** The first version with the same verdict and the same `fixes.diff` was saved at 03:49 PT; Section 8 (optional) and a part of Sections 5 and 7 are new.
+**Final version, 22 December 2026, 04:26 PT.** The first version with the same verdict was saved at 03:49 PT. Section 8 (optional) and Section 9 (comparison with audit 1) are later additions.
 
 **Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 4** (and four missing arXiv numbers). No theorem, no proof and no constant changes in substance.
 
 - Audited file: `main.tex`, md5 b6c28e3c86f8e0e4302d645790259c76 (1018 lines, 22 pages); `main.pdf`, md5 da0174c8dd163d0d72834c284a3e8f27.
 - The audit began with md5 d3451bd60f13a1434ba058ee82baa503. That file was replaced at 03:25 PT. The two texts differ only in the proof of Lemma 3.1 and in one parenthesis of Lemma 2.5 ("hence also to S"); both changes are right. Everything below holds for the new file.
 - I read every proof twice, line by line, and derived each formula again. The second reading was of the new file.
-- `AUDIT_paper_1_v2.md` and `code_audit1_v2/` were not opened. The two reports on version 1 were not used.
+- Verdict, statement table and corrections 1–4 were made without `AUDIT_paper_1_v2.md` and `code_audit1_v2/`. I opened these only after my report had been saved with its verdict (04:20 PT, md5 52bfe34a87e89617f07db293d05e6110); see Section 9. The two reports on version 1 were not used.
+- **For the merge use `code_audit2_v2/fixes_merged.diff`**: it contains the corrections of both audits.
 
 ## 1. The answer and the question as printed
 
@@ -75,7 +76,7 @@ All are in `code_audit2_v2/fixes.diff` (use `patch -p1` in the paper folder). Ea
 **4. MINOR. One more paper on the winding number.** J.-M. Azaïs, F. Dalmao and J. R. León, Ann. Inst. Henri Poincaré Probab. Stat. 59 (2023), 1183–1202, arXiv:2004.10333, prove the asymptotics of the variance and the central limit theorem under weaker conditions.
 
 - Old: `variance and central limit theorem are in Buckley and Feldheim \cite{BF18}.`
-- New: `variance and central limit theorem are in Buckley and Feldheim \cite{BF18}, and in Aza\"is, Dalmao and Le\'on \cite{ADL23} for less regular processes.`
+- New: `variance and central limit theorem are in Buckley and Feldheim \cite{BF18}, and in Aza\"is, Dalmao and Le\'on \cite{ADL23} for more general processes.`
 - New entry `ADL23` in the bibliography.
 
 **Cosmetic.** arXiv numbers for BDFZ20 (1709.06760), NY25 (2403.03603), ST04 (math/0210090) and ST05 (math/0312258), as the other entries have them.
@@ -146,15 +147,28 @@ Section 1.5 says that it is not known whether p is differentiable. It is. The te
 2. Lemma 7.6: let ϱ_n be the law with density e^{θΦ(n)}/Z_n. The integral γ(m,n) of e^{q|Δ_{m,n}|}, q = 8Θ, against ϱ_m ⊗ ϱ_n is bounded uniformly in m and n. For a function of the noise near the cut, two further cuts and Hölder's inequality give the factor G^{1/2}, where G is the maximum of γ(k,l) over k + l < m + n. The factor e^{CD} of the density near the cut is beaten by e^{−cD²}. So γ(m,n) ≤ C·G^{1/2}, and induction on m + n gives the bound. It follows that Z_{m+n}/(Z_m Z_n) lies between two positive constants, which is (b).
 3. If p had a corner at θ₀ with one-sided derivatives x₁ < x₂, then by (b) every limit law μ of Φ(T)/T under ϱ_T would have atoms of mass at least e^{−2K} at x₁ and at x₂. Cutting [0,T] at λT and using step 2, μ would have an atom of mass at least c₀ at λx₁ + (1−λ)x₂ for every λ ∈ (0,1), with the same c₀. This is impossible.
 
-*What changes.* If it is accepted, the sentence "nor whether p is differentiable" on the sheet N076 changes too. In the paper: a theorem after Theorem 1.7, one sentence in Section 1.5, one in Section 4.1, and the new Section 7.5. No existing number changes. The diff applies to the audited file alone and after `fixes.diff`; both ways three runs give 24 pages without warnings.
+*What changes.* If it is accepted, the sentence "nor whether p is differentiable" on the sheet N076 changes too. In the paper: a theorem after Theorem 1.7, one sentence in Section 1.5, one in Section 4.1, and the new Section 7.5. No existing number changes. The diff applies to the audited file alone, after `fixes.diff` and after `fixes_merged.diff`; each time three runs give 24 pages without warnings.
 
 *Evidence.* In the simulation log Z_{2T} − 2 log Z_T stays bounded: for θ = 1 it is 0.013, 0.019, 0.018, 0.017, 0.016 for T = 1, 2, 4, 8, 16.
 
-## 9. Files
+## 9. Comparison with audit 1
+
+Audit 1 (md5 96cf7da8ef7cc0e7e2f7442e8110f68d) has the same verdict: ACCEPT WITH FIXES, no fatal and no major issue. It confirms the same statements, also the three that had been checked once or not at all. Its seven minor issues are right. Three of them are also in my list (moments of n near r, white noise, Azaïs–Dalmao–León). About the others:
+
+- *Kiro and Nishry, arXiv:1911.13051, Section 2.1.* I had missed this. Checked in the original: (2.1) with G(z) = e^z gives the integral printed in audit 1, and the geometric series turns it into (5.1); the values agree to 13 digits for r = 0.5, 1, 2, 5. So (5.1) follows in one line from a printed formula. Audit 1 does not have Prosen (1996), who was the first. Both belong in Section 5.1.
+- *"We answer it for all these α"*: I agree with the longer sentence. It says at once that there is no closed formula at α = 1.
+- *Abstract, scaling by 2π*: right; J is the Legendre transform of 2πp.
+- *The survey states (1.3) for α ≥ 1/2*: right.
+- *Lacroix-A-Chez-Toine et al.* (finite Ginibre ensemble): the data agree with Crossref.
+
+`fixes_merged.diff` has 17 replacements: all corrections of both audits, with one common text for Section 5.1. Each old text occurs exactly once. Three runs give 22 pages without warnings; all entries of the bibliography are cited. `fixes.diff` alone contains only my corrections.
+
+## 10. Files
 
 | File | md5 |
 |---|---|
-| `code_audit2_v2/fixes.diff` | 3c09667c4adb745982c088bb4b9351ee |
+| `code_audit2_v2/fixes.diff` | 2ab19730edad8674cbe8740c6da59cad |
+| `code_audit2_v2/fixes_merged.diff` | c721b2d6a6c03413c0f45bc06be5e688 |
 | `code_audit2_v2/optional_differentiability.diff` | 0d2e5d08dbb102a5062d0b464f0459e8 |
 | `code_audit2_v2/check_v2.py` | 9c5f2c7d88e80d2f4e29fe1e19070294 |
 | `code_audit2_v2/check_v2.txt` | 5b5b28ed99f39fd4b094e3f8b54ad43f |

@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/lattice-lebesgue
 
 ## Round 1 (2026-12-07 08:35 PT), after paper audits 1 and 2 (both PASS WITH MINOR REVISIONS)

@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # REVISIONS — paper/ad-regular-zbar-kernel
 
 ## Revision 1 (responds to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`)

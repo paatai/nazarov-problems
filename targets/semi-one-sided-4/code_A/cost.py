@@ -2,7 +2,7 @@
 # Exact cost of a head K for the weight e^{2L chi_F}: cost(K) = 1/dist(e_0, span{(d_k,...,d_0)}), d = coefficients of exp(L(Psi - nu)).
 import numpy as np, math, sys, time
 from flint import acb, arb, acb_series, acb_mat, ctx
-ctx.prec = 400
+ctx.prec = 1000
 
 def threshold_intervals(ks, phases, beta, weights=None, grid=2**17):
     # F^c = {S > tau}, |F^c| = beta, S = sum w cos(2 pi k x + phase)

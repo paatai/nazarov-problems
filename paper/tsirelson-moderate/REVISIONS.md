@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/tsirelson-moderate
 
 ## Revision 1 (2026-12-07, after paper audits 1 and 2; both PASS WITH FIXES)

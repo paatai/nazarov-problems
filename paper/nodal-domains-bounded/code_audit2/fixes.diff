@@ -1,0 +1,104 @@
+--- a/main.tex	2026-12-22 12:21:07.552185004 +0000
++++ b/main.tex	2026-12-22 12:21:07.576185020 +0000
+@@ -49,7 +49,7 @@
+ \keywords{Gaussian field, nodal domain, nodal line, random plane wave, percolation, winding, positive association, reverse hypercontractivity, box-crossing property}
+ 
+ \begin{abstract}
+-We study the nodal domains of smooth stationary Gaussian fields on the plane without assuming that the covariance is nonnegative. First, let the law of the field be invariant under a rotation by an angle that is not a multiple of $\pi$, or let at most one component of its positivity set be unbounded. We show that along every path to infinity in a nodal domain the argument is unbounded above or below. So if the plane is cut along a ray, all nodal domains are bounded. This covers the random plane wave, and it gives bounds for the nodal domains of random spherical harmonics on the sphere cut along an arc. In half-planes we also prove rates of decay. Secondly, let the spectral measure be comparable to the spectral measure of a nonnegative covariance. Under mild regularity assumptions we show that all nodal domains and all level lines in the whole plane are bounded. With the symmetries of the square and fast decay of the covariance we get the box-crossing property and polynomial tails for the diameter of the nodal domain of the origin. The main tool is an inequality for increasing events that replaces the FKG inequality.
++We study the nodal domains of smooth stationary Gaussian fields on the plane without assuming that the covariance is nonnegative. First, let the law of the field be invariant under a rotation by an angle that is not a multiple of $\pi$, or let at most one component of its positivity set be unbounded. We show that along every path to infinity in a nodal domain the argument is unbounded above or below. So if the plane is cut along a ray, all nodal domains are bounded. This covers the random plane wave, and it gives a bound for the nodal domain of a random spherical harmonic next to an end point of a cut along an arc. For isotropic fields with spectral measure in an annulus we also prove rates of decay in half-planes. Secondly, let the spectral measure be comparable to the spectral measure of a nonnegative covariance. Under mild further assumptions on this measure we show that all nodal domains and all level lines in the whole plane are bounded. With the symmetries of the square and fast decay of the covariance we get the box-crossing property and polynomial tails for the diameter of the nodal domain of the origin. The main tool is an inequality for increasing events that replaces the FKG inequality.
+ For the random plane wave in the whole plane the boundedness of the nodal domains remains open.
+ \end{abstract}
+ 
+@@ -172,9 +172,9 @@
+ 
+ Alexander \cite[Theorem~3.10]{Ale96} considered fields with $\kappa\to0$ and with a condition on the decay of the spectral density, without a sign condition. He showed that either all level lines are bounded or the field is \emph{treelike}: for all levels $a$ in some nonempty interval both $\{F>a\}$ and $\{F<a\}$ have exactly one unbounded component. He conjectured that no stationary Gaussian field on $\R^2$ is treelike \cite[Conjecture~3.11]{Ale96}. Theorem~\ref{thm:bounded} confirms this for the fields considered there.
+ 
+-Muirhead, Rivera and Vanneuville \cite{MRV23} studied $C^3$ fields with the symmetries of the square and $\kappa\to0$, the random plane wave included. They proved that all level lines at levels $a\ne0$ are bounded. For the level $0$ they proved the following \cite[Section~4.2]{MRV23}: a strip contains no unbounded component of $Z(F)$, and in a half-plane or a quarter-plane no unbounded component of $Z(F)$ meets the boundary; in a half-plane the same holds for $\{F\ge0\}$ and $\{F\le0\}$. They write that they believe that a quarter-plane contains no unbounded component of $Z(F)$ at all \cite[Remark~4.7]{MRV23}. The statements on strips, half-planes and quarter-planes are contained in Theorem~\ref{thm:slit}; for the sets $\{F\ge0\}$ and $\{F\le0\}$ see Remark~\ref{rem:closed}. No rates are given in \cite{MRV23}. For bond percolation on $\Z^2$ with finitely many infinite clusters Klausen and Kravitz \cite[Theorem~1.2]{KK26} proved without positive association that infinite primal and dual clusters do not coexist in a half-plane; Tim\'ar \cite{Tim26} extended this to random planar maps.
++Muirhead, Rivera and Vanneuville \cite{MRV23} studied $C^3$ fields with the symmetries of the square and $\kappa\to0$, the random plane wave included. They proved that all level lines at levels $a\ne0$ are bounded. For the level $0$ they proved the following \cite[Section~4.2]{MRV23}: a strip contains no unbounded component of $Z(F)$, and in a half-plane or a quarter-plane no unbounded component of $Z(F)$ meets the boundary; in a half-plane the same holds for $\{F\ge0\}$ and $\{F\le0\}$. They write that they believe that a quarter-plane contains no unbounded component of $Z(F)$ at all \cite[Remark~4.7]{MRV23}. The statements on strips, half-planes and quarter-planes are contained in Theorem~\ref{thm:slit}; for the sets $\{F\ge0\}$ and $\{F\le0\}$ see Remark~\ref{rem:closed}. No rates are given in \cite{MRV23}. For bond percolation on $\Z^2$ with finitely many infinite clusters Klausen and Kravitz \cite[Theorem~1.2]{KK26} proved without positive association that infinite primal and dual clusters do not coexist in a half-plane. In particular, if the law is self-dual, there is no infinite cluster in a half-plane \cite[Corollary~1.3]{KK26}; for half-planes this is the lattice analogue of Theorem~\ref{thm:slit} in case (ii). Tim\'ar \cite{Tim26} extended the result to random planar maps.
+ 
+-\emph{Box-crossing without positive association.} Such estimates are known for additive Gaussian fields \cite[Theorem~1.8]{Mui22} and for the Ising model at high temperature \cite[Theorem~1]{BG26}. The latter paper also reports an unpublished result of H.~Vanneuville (2024): a lower bound for the crossing probabilities of rectangles at all scales for the sign of a Gaussian field that need not be positively associated, under conditions on the decay of correlations that depend on the shape of the rectangle. This may overlap with Theorem~\ref{thm:tails}(a).
++\emph{Box-crossing without positive association.} Such estimates are known for additive Gaussian fields $g_1(x_1)+g_2(x_2)$ if $g_1$ and $g_2$ have the same variance \cite[Theorem~1.8]{Mui22}, for Gaussian ensembles whose correlations are nonnegative in the limit, such as the Kostlan ensemble \cite{BMW21}, and for the Ising model at high temperature, also in the antiferromagnetic case \cite[Theorem~1]{BG26}. The first two versions of \cite{BG26} state such a result also for some Gaussian fields on lattices with oscillating covariances; the third version does not contain it. The third version reports an unpublished result of H.~Vanneuville (2024): a lower bound for the crossing probabilities of rectangles at all scales for the sign of a Gaussian field that need not be positively associated, under conditions on the decay of correlations that depend on the shape of the rectangle. This may overlap with Theorem~\ref{thm:tails}(a).
+ 
+ \emph{Ingredients.} The proof of Theorem~\ref{thm:slit} uses that an unbounded nodal domain has at most two unbounded boundary lines. This is due to Alexander \cite[Lemma~2.6 and Remark~2.10]{Ale96}; for percolation on $\Z^2$ Burton and Keane \cite{BK91} showed that the infinite clusters of a stationary process form adjacent strips. That a common direction of infinite paths is deterministic by ergodicity, which contradicts a symmetry, is a standard argument; see Howard and Newman \cite[Section~1.3]{HN01} for one infinite path and Chaika and Krishnan \cite[Corollary~2.14]{CK19} for disjoint infinite paths of stationary lattice walks. We know of no earlier result on the winding of unbounded nodal lines or on the plane cut along a ray. (By \cite[Lemma~2.5(i)]{Ale96} a unique unbounded level line ``winds through every region'' of the plane. This means that it comes close to most points; it is not a statement on the argument.) Theorem~\ref{thm:product} combines a theorem of Pitt \cite{Pit82} with a reverse H\"older inequality for Gaussian vectors \cite{CDP15}, a form of Borell's reverse hypercontractivity \cite{Bor82}. Theorem~\ref{thm:bounded} then follows from Zhang's four-arm argument (see \cite[p.~289]{Gri99}) and the uniqueness theorem of Severo \cite{Sev24}, which needs no positive correlations. Theorem~\ref{thm:tails} follows the scheme of Tassion \cite{Tas16} and uses the mixing estimate of Beliaev, Muirhead and Rivera \cite{BMR20}, which needs no positive correlations either.
+ To the best of our knowledge Theorems~\ref{thm:slit}, \ref{thm:rates}, \ref{thm:bounded} and~\ref{thm:product} are new.
+@@ -194,7 +194,7 @@
+ \section{Preliminaries}\label{sec:prelim}
+ 
+ \subsection{Regularity and ergodicity}\label{ss:reg}
+-Let $F$ be a field on $\R^2$ with $\int|\omega|^6\,d\rho<\infty$. Then $\kappa\in C^6$, and we can and shall assume that $F\in C^2(\R^2)$. As $\kappa$ is even, $F(x)$ and $\nabla F(x)$ are independent. Suppose that $\rho$ is not carried by a straight line through $0$. Then $\Var\partial_eF(x)=\int\langle\omega,e\rangle^2\,d\rho>0$ for all unit vectors $e$, so $(F(x),\nabla F(x))$ has a bounded density that does not depend on $x$. We use the following standard facts; see \cite[Chapters~1 and~3]{AW09} for (R1), (R2).
++Let $F$ be a field on $\R^2$ with $\int|\omega|^6\,d\rho<\infty$. Then $\kappa\in C^6$, and we can and shall assume that $F\in C^2(\R^2)$. As $\kappa$ is even, $F(x)$ and $\nabla F(x)$ are independent. Suppose that $\rho$ is not carried by a straight line through $0$. Then $\Var\partial_eF(x)=\int\langle\omega,e\rangle^2\,d\rho>0$ for all unit vectors $e$, so $(F(x),\nabla F(x))$ has a bounded density that does not depend on $x$. We use the following standard facts; see \cite[Chapters~1, 3 and~6]{AW09} for (R1), (R2).
+ \begin{itemize}
+ \item[(R1)] (Bulinskaya's lemma) Almost surely $\nabla F\ne0$ on $Z(F)$. For a fixed point $x$ almost surely $F(x)\ne0$. For a fixed segment, straight line or circle almost surely the restriction of $F$ to it has only simple zeros.
+ \item[(R2)] (Rice's formula) The mean number of zeros of $F$ on a fixed segment or circle is at most $C_F$ times its length.
+@@ -507,7 +507,7 @@
+ \[
+ \rho_0(\{|\omega|<\eps\})\ge\int\varphi(\omega/\eps)\,d\rho_0(\omega)=\eps^2\int\kappa_0(x)g(\eps x)\,dx .
+ \]
+-As $\kappa_0\ge0$ is continuous and $\kappa_0(0)=\rho_0(\R^2)>0$, the last integral is bounded below by a positive constant for small $\eps$. For the other $\eps\le1$ use that the left side does not decrease in $\eps$.
++As $\kappa_0\ge0$ is continuous and $\kappa_0(0)=\rho_0(\R^2)>0$, the last integral is bounded below by a positive constant for small $\eps$. For the other $\eps\le1$ use that the left side does not decrease in $\eps$. Finally, $\rho\ge c_1\rho_0$.
+ \end{proof}
+ 
+ \begin{remark}[failure for the random plane wave]\label{rem:fails}
+@@ -557,7 +557,7 @@
+ \[
+ \bigl(q(I'_u)\,q(I''_u)\bigr)^\chi\le q(I).
+ \]
+-It remains to find $u$ with $q(I'_u)=q(I''_u)$. The function $q(I'_u)$ does not increase in $u$, and $q(I''_u)$ does not decrease. Both are continuous: almost surely $F\ne0$ at the point of $S_n$ with the given angle $u$, so $F$ has a constant sign on a small arc around this point, and $A_+(I'_{u'})=A_+(I'_u)$ and $A_+(I''_{u'})=A_+(I''_u)$ if $u'$ is close to $u$. If $u\to u_0$, then the upper limit of $\P(A_+(I'_u))$ is at most the probability that $F\ge0$ at the first point of $I$, which is $\frac12$. So $q(I'_u)-q(I''_u)$ is at least $\frac12-q(I)>0$ at $u=u_0$, in the limit, and by symmetry it is negative at $u=u_1$. Hence it vanishes for some $u$.
++It remains to find $u$ with $q(I'_u)=q(I''_u)$. The function $q(I'_u)$ does not increase in $u$, and $q(I''_u)$ does not decrease. Both are continuous: almost surely $F\ne0$ at the point of $S_n$ with the given angle $u$, so $F$ has a constant sign on a small arc around this point, and $A_+(I'_{u'})=A_+(I'_u)$ and $A_+(I''_{u'})=A_+(I''_u)$ if $u'$ is close to $u$. If $u\to u_0$, then the upper limit of $\P(A_+(I'_u))$ is at most the probability that $F\ge0$ at the first point of $I$, which is $\frac12$. By the same argument as for the continuity $q(I''_u)\to q(I)$. So the lower limit of $q(I'_u)-q(I''_u)$ as $u\to u_0$ is at least $\frac12-q(I)>0$, and by symmetry the upper limit as $u\to u_1$ is negative. Hence this difference vanishes for some $u$.
+ 
+ Now let $n$ be large. We apply \eqref{eq:cut} to $S_n$, cut at a fixed point, and then to each of the two parts. We get arcs $I_1,I_2,I_3,I_4$ of $S_n$ in cyclic order with
+ \[
+@@ -582,7 +582,7 @@
+ Both factors in the brackets are at most $2(1+|\omega|^2)(1+|v|^2)$, and for $|v|\le1$ they are at least $\max(1,\frac{|\omega|^2}8)\ge\frac19(1+|\omega|^2)$. So $g*g$ is comparable to $(1+|\omega|^2)^ke^{-|\omega|^2/2}$. \qed
+ 
+ \begin{remark}\label{rem:band}
+-There are also band-limited fields in the class. Let $\rho$ have a continuous density $f$ that is positive on $\{|\omega|<1\}$, vanishes outside, and is comparable to $(1-|\omega|)^{3/2}$ near the boundary. Then \eqref{eq:C} holds with the density $f*f$ of $\rho_0$, where now $f$ is the indicator function of $\{|\omega|<\frac12\}$. On the other hand, a bounded spectral density that is bounded below by a positive constant on a disc and vanishes outside, such as the uniform density, does not satisfy \eqref{eq:C}: $\rho_0$ would have a bounded density and $\kappa_0\ge0$, so $\kappa_0$ would be integrable and the density of $\rho_0$ continuous.
++There are also band-limited fields in the class. Let $\rho$ have a continuous density $f$ that is positive on $\{|\omega|<1\}$, vanishes outside, and is comparable to $(1-|\omega|)^{3/2}$ near the boundary. Then \eqref{eq:C} holds with the density $g*g$ of $\rho_0$, where $g$ is the indicator function of $\{|\omega|<\frac12\}$. On the other hand, a bounded spectral density that is bounded below by a positive constant on a disc and vanishes outside, such as the uniform density, does not satisfy \eqref{eq:C}: $\rho_0$ would have a bounded density and $\kappa_0\ge0$, so $\kappa_0$ would be integrable and the density of $\rho_0$ continuous.
+ \end{remark}
+ 
+ \section{Box-crossing and tails: proof of Theorem~\ref{thm:tails}}\label{sec:tails}
+@@ -689,7 +689,7 @@
+ \appendix
+ \section{Long nodal arcs: proof of Theorem~\ref{thm:arcs}}\label{app:arcs}
+ 
+-Let $F$ be as in Theorem~\ref{thm:arcs}. As in Section~\ref{sec:rates} the constants $C$, $c>0$ depend only on $a$ and $b$. Arcs, overlapping arcs and $r$-arcs are defined as in Section~\ref{sec:rates}. We write $Z=Z(F)$, $B(x,r)$ and $\bar B(x,r)$ for open and closed discs, $D^{+r}=\{x:\dist(x,D)\le r\}$, $|D|$ for the area of $D$, $\cH^1$ for the length, and $[x,y]$ for the segment between $x$ and $y$. The proof compares the mean numbers of $r$-arcs for different $r$. The number of arcs per scale drops by a factor smaller than $1$ unless most long arcs are almost straight. Then, as arcs do not cross, they would have to be almost parallel in large discs. This contradicts isotropy, because averages over large discs are concentrated. Lower bounds for the length of random curves were derived from the absence of straight pieces by Aizenman and Burchard \cite{AB99}; they assume estimates for simultaneous crossings of many rectangles, which are not available here.
++Let $F$ be as in Theorem~\ref{thm:arcs}. As in Section~\ref{sec:rates} the constants $C$, $c>0$ depend only on $a$ and $b$. Arcs, overlapping arcs and $r$-arcs are defined as in Section~\ref{sec:rates}. We write $Z=Z(F)$, $B(x,r)$ and $\bar B(x,r)$ for open and closed discs, $D^{+r}=\{x:\dist(x,D)\le r\}$, $|D|$ for the area of $D$, $\cH^1$ for the length, and $[x,y]$ for the segment between $x$ and $y$. The proof compares the mean numbers of $r$-arcs for different $r$. The number of arcs per scale drops by a factor smaller than $1$ unless most long arcs are almost straight. Then, as arcs do not cross, they would have to be almost parallel in large discs. This contradicts isotropy, because averages over large discs are concentrated. Lower bounds for the length of random curves were derived from the absence of straight pieces by Aizenman and Burchard \cite{AB99}; they assume estimates for simultaneous crossings of many rectangles, which are not available here. Vernotte \cite[Theorem~1.13]{Ver24} adapted their method to fields $q*W$, where $W$ is white noise and $q$ is a smooth function that has the symmetries of the square and decays fast. For these fields, also without positive correlations, he proved that with probability close to $1$ all nodal curves of diameter at least $R$ in a box of size comparable to $R$ have length at least $cR^s$, where $s>1$. His proof uses that distant regions are almost independent, and it does not apply to the random plane wave.
+ 
+ \subsection{Setting}
+ Let $\cH$ be the real Hilbert space of all $v\in L^2(\rho;\C)$ with $v(-\omega)=\overline{v(\omega)}$, and $e_x(\omega)=e^{i\langle x,\omega\rangle}$. The span of the vectors $e_x$ is dense in $\cH$, and $\langle e_x,e_y\rangle=\kappa(x-y)$. So there is an isonormal Gaussian process $W$ on $\cH$ with $F(x)=W(e_x)$. Let $\pi_z$ be the multiplication by $e^{i\langle z,\omega\rangle}$, an orthogonal operator on $\cH$. Then $F(x+z)=W(\pi_ze_x)$. If $G=G[F]$ is a square integrable functional of $F$, then $G[F(\,\cdot+z)]$ denotes the same functional of the translated field.
+@@ -979,6 +979,8 @@
+ 
+ \bibitem[BMR20]{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893.
+ 
++\bibitem[BMW21]{BMW21} D.~Beliaev, S.~Muirhead, I.~Wigman, \emph{Russo--Seymour--Welsh estimates for the Kostlan ensemble of random polynomials}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021), no.~4, 2189--2218.
++
+ \bibitem[BLPS01]{BLPS01} I.~Benjamini, R.~Lyons, Y.~Peres, O.~Schramm, \emph{Uniform spanning forests}, Ann.\ Probab.\ \textbf{29} (2001), no.~1, 1--65.
+ 
+ \bibitem[Bor82]{Bor82} C.~Borell, \emph{Positivity improving operators and hypercontractivity}, Math.\ Z.\ \textbf{180} (1982), no.~3, 225--234.
+@@ -989,7 +991,7 @@
+ 
+ \bibitem[CDP15]{CDP15} W.-K.~Chen, N.~Dafnis, G.~Paouris, \emph{Improved H\"older and reverse H\"older inequalities for Gaussian random vectors}, Adv.\ Math.\ \textbf{280} (2015), 643--689.
+ 
+-\bibitem[DRRV23]{DRRV23} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann.\ Probab.\ \textbf{51} (2023), no.~1, 228--276.
++\bibitem[DRRV23]{DRRV23} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann.\ Probab.\ \textbf{51} (2023), no.~1, 228--276; erratum, ibid.\ \textbf{52} (2024), no.~1, 381--385.
+ 
+ \bibitem[Gri99]{Gri99} G.~Grimmett, \emph{Percolation}, 2nd ed., Grundlehren der mathematischen Wissenschaften, vol.~321, Springer, Berlin, 1999.
+ 
+@@ -1003,7 +1005,7 @@
+ 
+ \bibitem[MRV23]{MRV23} S.~Muirhead, A.~Rivera, H.~Vanneuville (with an appendix by L.~K\"ohler-Schindler), \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann.\ Probab.\ \textbf{51} (2023), no.~5, 1785--1829.
+ 
+-\bibitem[MW25]{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2025), no.~3--4, 2099--2172.
++\bibitem[MW26]{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles: existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2026), no.~3--4, 2099--2172.
+ 
+ \bibitem[NS16]{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3, 205--278.
+ 
+@@ -1019,6 +1021,8 @@
+ 
+ \bibitem[Tim26]{Tim26} \'A.~Tim\'ar, \emph{Parabolic-hyperbolic dichotomy through half-plane coexistence}, unrefereed preprint, arXiv:2603.13642v2, 2026.
+ 
++\bibitem[Ver24]{Ver24} D.~Vernotte, \emph{Fractal behavior for nodal lines of smooth planar Gaussian fields at criticality}, unrefereed preprint, arXiv:2410.01453, 2024.
++
+ \end{thebibliography}
+ 
+ \end{document}

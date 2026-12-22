@@ -485,11 +485,11 @@ Let $\zeta=(\zeta_0,\dots,\zeta_n)=|\zeta|\,\omega$. Then $I(\zeta)=\log|\zeta|+
 \E\,e^{-2\beta I(\zeta)}\le\frac{\Gamma(N-\beta)}{\Gamma(N)}\,\Sigma_N^{\beta/N},\qquad\Sigma_N=\E\,e^{-2N\,I(\omega)} .
 \end{equation}
 
-\emph{The number $\Sigma_N$.} Let $F_N=\alpha q$, where $q=\sum_{k\le n}q_kz^k$ is monic with the zeros $z_1,\dots,z_n$, and let $\|q\|^2=\sum_kk!\,|q_k|^2$. Then $\zeta_k=\sqrt{k!}\,\alpha q_k$ and $|\zeta|=|\alpha|\,\|q\|$. The map $(\alpha,z_1,\dots,z_n)\mapsto\zeta$ is $n!$ to $1$, and its real Jacobian is $|\alpha|^{2n}\prod_{k\le n}k!\prod_{i<j}|z_i-z_j|^2$. We integrate over $\alpha$ and use $\int|\alpha|^{2n}e^{-|\alpha|^2\|q\|^2}dA(\alpha)=\pi\,n!\,\|q\|^{-2N}$. So for every non-negative function $g$ of the zeros
+\emph{The number $\Sigma_N$.} Let $F_N=\alpha T$, where the polynomial $T(z)=\sum_{k\le n}t_kz^k$ is monic and has the zeros $z_1,\dots,z_n$, and let $\|T\|^2=\sum_kk!\,|t_k|^2$. Then $\zeta_k=\sqrt{k!}\,\alpha t_k$ and $|\zeta|=|\alpha|\,\|T\|$. The map $(\alpha,z_1,\dots,z_n)\mapsto\zeta$ is $n!$ to $1$, and its real Jacobian is $|\alpha|^{2n}\prod_{k\le n}k!\prod_{i<j}|z_i-z_j|^2$. We integrate over $\alpha$ and use $\int|\alpha|^{2n}e^{-|\alpha|^2\|T\|^2}dA(\alpha)=\pi\,n!\,\|T\|^{-2N}$. So for every non-negative function $g$ of the zeros
 \[
-\E\,g=\pi^{-n}\prod_{k=0}^nk!\int_{\C^n}\prod_{i<j}|z_i-z_j|^2\,\|q\|^{-2N}\,g\ dA(z_1)\cdots dA(z_n).
+\E\,g=\pi^{-n}\prod_{k=0}^nk!\int_{\C^n}\prod_{i<j}|z_i-z_j|^2\,\|T\|^{-2N}\,g\ dA(z_1)\cdots dA(z_n).
 \]
-We have $I(\omega)=\frac1{\pi N}\int_{D_R}\log|q(z)e^{-|z|^2/2}|\,dA-\log\|q\|$. So $e^{-2NI(\omega)}$ contains the factor $\|q\|^{2N}$, and \emph{the norm cancels}. Moreover $\frac2\pi\int_{D_R}\frac12|z|^2dA=\frac12N^2$ and
+We have $I(\omega)=\frac1{\pi N}\int_{D_R}\log|T(z)e^{-|z|^2/2}|\,dA-\log\|T\|$. So $e^{-2NI(\omega)}$ contains the factor $\|T\|^{2N}$, and \emph{the norm cancels}. Moreover $\frac2\pi\int_{D_R}\frac12|z|^2dA=\frac12N^2$ and
 \[
 \frac2\pi\int_{D_R}\log|z-w|\,dA(z)=V(w):=\begin{cases}|w|^2-N+N\log N&(|w|^2\le N),\\N\log|w|^2&(|w|^2\ge N).\end{cases}
 \]
@@ -967,7 +967,7 @@ W.~Bryc, A.~Dembo, \emph{Large deviations for quadratic functionals of Gaussian 
 R.~Butez, \emph{Large deviations for the empirical measure of random polynomials: revisit of the Zeitouni--Zelditch theorem}, Electron. J. Probab. \textbf{21} (2016), Paper No.~73, 37~pp.
 
 \bibitem{ButT}
-R.~Butez, \emph{Polyn\^omes al\'eatoires, gaz de Coulomb, et matrices al\'eatoires}, thesis, Universit\'e Paris-Dauphine, 2017.
+R.~Butez, \emph{Polyn\^omes al\'eatoires, gaz de Coulomb, et matrices al\'eatoires}, thesis, Universit\'e Paris-Dauphine, 2017, \url{https://theses.hal.science/tel-01827548}.
 
 \bibitem{GD}
 Curated by Paata Ivanisvili, \emph{Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function}, companion preprint, 2026.
