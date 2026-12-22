@@ -4314,6 +4314,7 @@ problems:
   - plank problem
   - variational principle
   recorded: '2026-12-22 01:24 PT'
+  recorded_commit: '7ebb157d'
 - id: N140
   slug: is-h-large-in-h
   title: Is H^∞(𝔻) large in H²(𝔻)?
