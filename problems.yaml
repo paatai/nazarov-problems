@@ -4845,6 +4845,7 @@ problems:
   - Besov spaces
   - simulation
   recorded: '2026-12-21 22:49 PT'
+  recorded_commit: '20496663'
 - id: N187
   slug: uniformly-bounded-orthonormal-basis-of-span-e-i
   title: Uniformly bounded orthonormal basis of span{e^{iξ_j x}} after a bounded change of density
@@ -4978,6 +4979,7 @@ problems:
   - self-similar sets
   - projections of fractals
   recorded: '2026-12-21 22:49 PT'
+  recorded_commit: '20496663'
 - id: N191
   slug: packing-measure-of-c-a-c-b-in-the-subcritical-ca
   title: Packing measure of C_a + C_b in the subcritical case
@@ -5008,6 +5010,7 @@ problems:
   - irrational rotation
   - correlation dimension
   recorded: '2026-12-21 22:49 PT'
+  recorded_commit: '20496663'
 - id: N192
   slug: furstenberg-s-projection-question-for-the-one-di
   title: Furstenberg's projection question for the one-dimensional Sierpiński gasket
@@ -5383,6 +5386,7 @@ problems:
   - real interpolation
   - Bellman function
   recorded: '2026-12-21 22:49 PT'
+  recorded_commit: '20496663'
 - id: N206
   slug: sharp-l-poincar-constant-2-on-the-hamming-cube
   title: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
@@ -5450,6 +5454,7 @@ problems:
   - sum of squares
   - square functions
   recorded: '2026-12-21 22:49 PT'
+  recorded_commit: '20496663'
 - id: N208
   slug: discrete-surface-measure-constant-p-is-1-1
   title: Discrete surface-measure constant σ(p) (is σ(1) = 1?)
@@ -5526,6 +5531,7 @@ problems:
   - large deviations
   - Peierls argument
   recorded: '2026-12-21 22:49 PT'
+  recorded_commit: '20496663'
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights
@@ -5649,6 +5655,7 @@ problems:
   - one force one solution
   - global solutions
   recorded: '2026-12-21 22:49 PT'
+  recorded_commit: '20496663'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting

@@ -155,7 +155,8 @@ Let α ≥ 1, N = N_r = ⌈αr²⌉, P_N(z) = Σ_{k≤N}ζ_k z^k/√(k!), T_N = 
 - R. Butez, *Polynômes aléatoires, gaz de Coulomb, et matrices aléatoires*, thesis, Université Paris-Dauphine, 2017 (theses.fr 2017PSLED055), Theorems 5.2, 5.3, 5.5. Read in the original.
 - S. Ghosh, A. Nishry, *Point processes, hole events, and large deviations: random complex zeros and Coulomb gases*, Constr. Approx. 48 (2018), 101–136, arXiv:1810.03268, Theorem 2.3. Read in the original.
 - S. Ghosh, A. Nishry, *Gaussian complex zeros on the hole event*, arXiv:1609.00084, Section 8.5: P{|n(r,φ) − (r²/π)∫φ| ≥ λ} ≤ exp(−Cλ²/‖∇φ‖² + O(r² log² r)) for φ ∈ C²_c. This gives the order r⁴ (upper bound for the probability) for λ = cr², but no limit and no matching lower bound; conditional bounds on the hole event are Theorems 3 and 8 there, and Section 9 of A. Nishry, A. Wennman, Comm. Pure Appl. Math. 77 (2024), 1766–1849, arXiv:2009.08774 (general holes).
-- B. Tsirelson, arXiv:0801.1050 and *Linear response and moderate deviations: hierarchical approach. V*, arXiv:1909.03238: moderate deviations, c log²r/r → 0, far below the scale of this file.
+- A. Nishry, *Asymptotics of the hole probability for zeros of random entire functions*, Int. Math. Res. Not. IMRN 2010, arXiv:0903.4970: the hole constant e²/4 (used only as a check).
+- B. Tsirelson, *Moderate deviations for random fields and random complex zeroes*, arXiv:0801.1050 and *Linear response and moderate deviations: hierarchical approach. V*, arXiv:1909.03238: moderate deviations, c log²r/r → 0, far below the scale of this file.
 
 I found no statement of Theorem 1 or Corollary 2 in print. All the tools are in print (the large deviation principle for Weyl polynomials, the truncation of the entire function, the obstacle problem on the hole event), so the result is a natural consequence of known tools, but the limit itself, the identification of the rate function on ℂ, and the localization lemma seem to be unpublished.
 
