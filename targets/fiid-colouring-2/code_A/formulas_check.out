@@ -22,3 +22,24 @@ uncoloured at time t (fraction of all vertices):  0.00:0.77017  0.01:0.71392  0.
 
 === d=6 q=4 J=4 thresholds 6300 5200 4100 3500
 --- simulation
+density of I 0.07196
+frequencies of the classes (per directed edge):
+  round 1: a 0.14513 b 0.16503 c 0.08985 d 0.20537
+  round 2: a 0.01377 b 0.03384 c 0.16870 d 0.02449
+  round 3: a 0.00015 b 0.00015 c 0.00958 d 0.00000
+  round 4: a 0.00000 b 0.00000 c 0.00000 d 0.00000
+  left over: 0.00000
+vertices without admissible colour: 0 of 3000000; largest chain 61
+uncoloured at time t (fraction of all vertices):  0.00:0.92804  0.01:0.79026  0.03:0.43150  0.06:0.11954  0.10:0.04519  0.20:0.00853  0.40:0.00047
+--- formulas
+density of I 0.07204
+frequencies of the classes (per directed edge):
+  round 1: c 0.09000 d 0.20538
+  round 2: c 0.16846 d 0.02437
+  round 3: c 0.00954 d 0.00000
+  round 4: c 0.00000 d 0.00000
+  left over: 0.00000
+uncoloured at time t (fraction of all vertices):  0.00:0.92796  0.01:0.79010  0.03:0.43103  0.06:0.11932  0.10:0.04525  0.20:0.00847  0.40:0.00047
+
+=== d=7 q=3 J=5 thresholds 7050 5600 4900 4200 3300
+--- simulation

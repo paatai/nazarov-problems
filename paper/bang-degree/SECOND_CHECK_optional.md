@@ -74,7 +74,7 @@ Every line derived again: the gaps σ/(8N); N^{N−1}/(N−1)! ≤ e^N; Bernstei
 
 ## 6. An earlier form of `optional_1.diff`
 
-The version of 03:55 PT (md5 e076ef6a57182fad8346324a171df122; regular weights, exponent max(1,⌈(1+η)𝔫_f⌉), constant C(γ,η)) was also checked and is right. It has a better exponent than Theorem 1.2 only if η𝔫_f < 1, and then only for regular weights. It is not used.
+The version of 03:55 PT (md5 e076ef6a57182fad8346324a171df122; regular weights, exponent max(1,⌈(1+η)𝔫_f⌉), constant C(γ,η)) was also checked and is right. Its exponent is never smaller than 𝔫_f+1. It is not used.
 
 ## 7. Tests (evidence only)
 

@@ -10,3 +10,4 @@ excess   n=   2 X=  22 T=   25 restarts=24: best excess 0.6217 (largest u on the
 excess   n=   4 X=  24 T=   25 restarts=24: best excess 0.4854 (largest u on the way 1.3150, mean data 0.457, mean f 0.399)
 excess   n=   8 X=  28 T=   25 restarts=24: best excess 0.4985 (largest u on the way 1.3585, mean data 0.444, mean f 0.535)
 excess   n=  16 X=  36 T=   25 restarts=24: best excess 0.4156 (largest u on the way 1.2918, mean data 0.416, mean f 0.633)
+excess   n=  32 X=  52 T=   25 restarts=24: best excess 0.5122 (largest u on the way 1.3191, mean data 0.420, mean f 0.889)

@@ -7211,6 +7211,7 @@ problems:
   - decision trees
   - K-closedness
   recorded: '2026-12-22 04:18 PT'
+  recorded_commit: '997ad6e6'
 - id: N214
   slug: uniqueness-of-global-solutions-one-force-one-sol
   title: Uniqueness of global solutions (one force, one solution) in weak disorder

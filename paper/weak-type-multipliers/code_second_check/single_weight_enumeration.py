@@ -7,6 +7,9 @@
 # Signs: all configurations with positions in (1/(N k))Z^2 in the same box. (Signs satisfy linear equations, so the
 # best positions can have larger denominators; on the same lattice, k = 1, signs can be worse only for this reason.)
 # Claim that is tested: for every value of <psi> the best cost for signs is <= the best cost for multipliers.
+# One-sided level sets: a configuration with p+q = s and cost c can be multiplied by r > 0 (then p+q = rs, cost rc). So the
+# exact smallest cost for signs is at most s*c1, c1 = min(cost/s) over all enumerated configurations with signs; this removes
+# the restriction to a lattice. It is compared with every configuration with multipliers ("by homogeneity").
 # Positive control: with BOTH means prescribed the best cost for signs is larger for some starts.
 # usage: python3 single_weight_enumeration.py SIDES D N L TRIALS SEED k1 k2 ...
 import sys, numpy as np
@@ -52,24 +55,29 @@ def line_minima(a, n):                                   # minimum of the cost o
     size = a.shape[0]; off = L * n * 2 ** D; f = np.fliplr(a)
     return lambda r: int(f.diagonal(size - 1 - (r + 2 * off)).min())
 
-unit = N * 2 ** D; cases = 0; worse = {k: 0 for k in ks}; top = {k: 0.0 for k in ks}; control = 0; equal = 0
+unit = N * 2 ** D; cases = 0; worse = {k: 0 for k in ks}; top = {k: 0.0 for k in ks}; control = 0; equal = 0; hom = 0; homtop = 0.0
 for t in range(trials):
     n = 2 ** D
     W = [int(x) for x in rng.integers(1, 10, n)]; T = [bool(x) for x in rng.random(n) < rng.choice([0.4, 0.6, 0.9])]
     if not any(T): T[int(rng.integers(n))] = True
-    M = node(D, 0, W, T, True, N); lm = line_minima(M, N); best = {}
+    M = node(D, 0, W, T, True, N); lm = line_minima(M, N); best = {}; exact = {}; kk = int(np.lcm.reduce(ks))
     for k in ks:
         A = node(D, 0, W, T, False, N * k); la = line_minima(A, N * k)
         for r in range(1, 2 * unit):
             x, y = la(r * k), lm(r) * k * k              # both are costs times (N k)^2 2^D
-            best[r] = min(best.get(r, BIG), x / (k * k)); 
+            best[r] = min(best.get(r, BIG), x / (k * k)); exact[r] = min(exact.get(r, 1 << 80), x * (kk // k) ** 2)
             if x > y: worse[k] += 1; top[k] = max(top[k], x / y - 1)
         if k == ks[-1]:
             sub = A[::k, ::k]; o = L * unit; e = o + unit
             if (sub[o + 1:e, o + 1:e] > M[o + 1:e, o + 1:e] * k * k).any(): control += 1
+    if sides == 1:
+        num, den = min(((x_, r_) for (r_, x_) in exact.items()), key=lambda z: z[0] / z[1])
+        for r in range(1, 2 * unit):
+            if num * r > lm(r) * den * kk * kk: hom += 1; homtop = max(homtop, float(num * r / (lm(r) * den * kk * kk) - 1))
     for r in range(1, 2 * unit):
         cases += 1; equal += best[r] <= lm(r) + 1e-9
 print(f'sides={sides} D={D} N={N} box=[{-L},{L+1}]^2 weights={trials} seed={seed}, values of <psi>: {cases}')
 for k in ks: print(f'  signs on the lattice 1/{N*k}: worse than multipliers on the lattice 1/{N} in {worse[k]} cases, largest ratio-1 = {top[k]:.4f}')
 print(f'  signs on at least one of these lattices are as good as multipliers in {equal} of {cases} cases')
+if sides == 1: print(f'  by homogeneity: signs worse than multipliers in {hom} of {cases} cases, largest ratio-1 = {homtop:.4f}')
 print(f'  positive control, both means prescribed, signs on 1/{N*ks[-1]}: signs worse at some start in (0,1)^2 for {control} of {trials} weights')

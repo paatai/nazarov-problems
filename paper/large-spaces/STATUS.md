@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.1 (04:18 PT, 22 December 2026): U(𝕋) is large; further positive cases; the paper stays FINAL
+
+The last sentence of Section 1.1 said only that the question on U(𝕋) was left open by Nazarov; it now gives the answer. New: a dated note at the end of Section 7 with further positive cases of Questions 1.2 and 1.3; in general the three questions are still open, and the note says so. New: the version line and one entry of the bibliography ([CP]).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+13 pages. `main.tex` md5 `5341fdf615ea214489b2efb49e10a5d2`, `main.pdf` md5 `c5cfd98a481fad661d50a210f4224116`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `d51fde1a2981cac50511f04126dbdc5f`, `main.pdf` md5 `ca04f0f18074ad8188f29d0ecc47c6a4`; its record follows.
+
 # Status — paper/large-spaces
 
 - Target: large-spaces (P014-Q3, P014-Q4; problems N141, N142). Nazarov's duality conjecture and his finite-subsystem question

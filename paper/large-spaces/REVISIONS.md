@@ -130,3 +130,35 @@ positive answer to Question 1.4 would give for all such X; her Observation conta
 Theorem 1.5, its construction and Proposition 1.8 are not in [LP]. New reference [LP]. Acknowledgment "This work was done with ..." replaced by
 "The proofs in this paper were generated using Grok Bot using Grok Build." Three pdflatex passes: no warnings, no over/underfull boxes, no '??';
 13 pp.; metadata unchanged. main.tex md5 d51fde1a2981cac50511f04126dbdc5f (531 lines), main.pdf md5 ca04f0f18074ad8188f29d0ecc47c6a4.
+
+## Version 1.1 (04:18 PT, 22 December 2026): U(𝕋) is large; further positive cases; the paper stays FINAL
+
+Reason: sheets N139, N141, N142 and the final paper `paper/coefficient-problem-u` (22 December 2026).
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Layout only: room for the version line on the first page.
+   - Old: `\maketitle`
+   - New: `\enlargethispage{6pt}
+\maketitle`
+3. Section 1.1, last sentence.
+   - Old: `is large under the same assumptions was left open in \cite[Part~5]{Na}.`
+   - New: `is large under the same assumptions was left open in \cite[Part~5]{Na}. (Added in version~1.1: it is large \cite[Theorem~1]{CP}.)`
+4. Section 7 (concluding remarks), dated note at the end.
+   - Old: `we do not know whether uniform largeness of the initial sections $\cK\cap\ell^2(\{1,\dots,q\})$ suffices.`
+   - New: `we do not know whether uniform largeness of the initial sections $\cK\cap\ell^2(\{1,\dots,q\})$ suffices.
+
+\emph{Note added in version~1.1 (December 2026).} The companion paper \cite{CP} contains further positive cases. Questions~\ref{q:duality} and~\ref{q:finite} have positive answers for $X=U(\T)$ and all Bessel systems \cite[Corollary~4]{CP}. For any $X$ they have positive answers for those Bessel systems for which the closed linear span of the functionals $f\mapsto(f,\psi_j)$ in $X^*$ is isomorphic to a subspace of some $L^1(\nu)$, or to a space that is convex of order~$2$ in the sense of \cite[Section~1.4]{CP}, where complex scalars are treated as well \cite[Corollary~6]{CP}. In general all three questions are still open.`
+5. Bibliography, new entry.
+   - Old: `\bibitem[dLKK]{dLKK}`
+   - New: `\bibitem[CP]{CP}
+Curated by Paata Ivanisvili, \emph{Large spaces and the coefficient problem for uniformly convergent Fourier series}, preprint, 2026.
+
+\bibitem[dLKK]{dLKK}`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 5341fdf615ea214489b2efb49e10a5d2, `main.pdf` c5cfd98a481fad661d50a210f4224116. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
