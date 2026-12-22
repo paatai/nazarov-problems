@@ -39,3 +39,17 @@ e1=sp.expand_trig(sp.expand(sp.sin(f)*re+sp.cos(f)*im))
 print('closure times e^{i(t/2-30)}, imaginary part + (a+c) sin(30-t/2) - (b-d) sin(30+t/2) =',sp.simplify(sp.expand_trig(e1+(A_+C_)*sp.sin(z-t/2)-(B_-D_)*sp.sin(z+t/2))))
 ar=sp.simplify(sp.expand_trig((A_*D_*sp.sin(sp.pi/3)+B_*C_*sp.sin(2*sp.pi/3))/2*4/R3)); print('area =',ar)
 bd=sp.expand((A_+D_)**2-(B_-C_)**2-3*(A_*D_+B_*C_)); print('(a+d)^2-(b-c)^2-3(ad+bc) = ',bd,' = |BD|^2 - |BD|^2 = 0 by the law of cosines')
+# general (60,t,120,180-t): sides through f = a+d-(b-c), q = a+d+(b-c), T = sqrt3 tan(t/2)
+f,q,T=sp.symbols('f q T',real=True)
+side=[(f/T+f+q-q*T/3)/4,(f/T-f+q+q*T/3)/4,(f/T+f-q+q*T/3)/4,(-f/T+f+q+q*T/3)/4]
+assert sp.simplify(side[0]+side[3]-side[1]+side[2]-f)==0 and sp.simplify(side[0]+side[3]+side[1]-side[2]-q)==0
+sub=[x.subs(T,R3*sp.tan(t/2)) for x in side]
+r1=sp.simplify(sp.expand_trig(sp.expand(sum(sub[j]*sp.cos(th[j]) for j in range(4)))).rewrite(sp.exp)); r2=sp.simplify(sp.expand_trig(sp.expand(sum(sub[j]*sp.sin(th[j]) for j in range(4)))).rewrite(sp.exp))
+print('sides (60,t,120,180-t) through f, q, sqrt3 tan(t/2): closure',r1,r2); assert r1==0 and r2==0
+X=sp.symbols('X'); pol=sp.Poly(X**3+9*X**2-9*X-9,X); print('sqrt3 tan 40:',pol.as_expr(),'irreducible:',pol.is_irreducible,' value',sp.N(pol.eval(R3*sp.tan(2*sp.pi/9)),30)); assert pol.is_irreducible
+assert sp.simplify(sp.expand_trig(sp.tan(3*x))-(3*sp.tan(x)-sp.tan(x)**3)/(1-3*sp.tan(x)**2))==0   # tan 120 = -sqrt3 gives the polynomial
+xj,yj=sp.symbols('xj yj'); dv=[y,-x,x,y]          # relation vector for f = x-y, q = x+y
+print('relation y a - x b + x c + y d =',sp.simplify(sum(dv[j]*side[j].subs({f:x-y,q:x+y}) for j in range(4))))
+# pentagon 60,90,120,150,120: closing defect of the vector of sqrt3-parts
+v=[(1+mu)*g,-h,h,mu*g,g]; d5=[0,sp.pi/2,5*sp.pi/6,sp.pi,4*sp.pi/3]
+print('defect - e^{-i60}(g-ih) =',sp.simplify(sp.expand_complex(sum(v[j]*sp.exp(sp.I*d5[j]) for j in range(5))-sp.exp(-sp.I*sp.pi/3)*(g-sp.I*h))))

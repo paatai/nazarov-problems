@@ -92,3 +92,25 @@ print('    C =', C, '> 0:', C > 0)
 okB = real_roots(A) == 0 and A[0] > 0 and A[4] > 0 and B[1] ** 2 - 4 * B[0] * B[2] < 0 and B[0] > 0 and C > 0
 print('    so E g^3 Lg - q1 E g^4 = A(u,w) + v^2 B(u,w) + C v^4 > 0 for (u,v,w) != 0:', okB)
 print('q2 < q1:', q2 < q1, '  ==> (1D_4) is false:', okB and q2 < q1)
+
+# ---------- (C) t -> infinity: K_m = sup |Pi_d f|_4 / |f|_4 over P_[d,D](R^m), d = 4, D = 6.  By convexity and parity the sup on the line is 1/min_b |He_4 + b He_6|_4 * |He_4|_4.
+print('(C) t -> infinity, d = 4, D = 6, p = 4')
+P2 = [Fr(2), Fr(-4), Fr(1)]; P3 = [Fr(-6), Fr(18), Fr(-9), Fr(1)]                # monic Laguerre polynomials, alpha = 0
+def quart(A, B, m):
+    out = []
+    for j in range(5):
+        x = [Fr(1)]
+        for _ in range(4 - j): x = mul(x, A)
+        for _ in range(j): x = mul(x, B)
+        out.append(m(x))
+    return out
+M = quart(P2, P3, expm); G = quart(He(4), He(6), gau)
+print('    E P_2^{4-j} P_3^j , j = 0..4, s exponential:', [str(x) for x in M])
+print('    E He_4^{4-j} He_6^j, j = 0..4, standard Gaussian:', [str(x) for x in G])
+ev = lambda c, z: sum(comb(4, j) * x * z ** j for j, x in enumerate(c)) / c[0]
+a = Fr(-3, 25)
+print('    radial: E(P_2 + a P_3)^4 / E P_2^4 at a =', a, ':', ev(M, a), '=', float(ev(M, a)))
+k = Fr(142, 1000)
+pol = [comb(4, j) * x / G[0] for j, x in enumerate(G)]; pol[0] -= k
+print('    line: E(He_4 + b He_6)^4 / E He_4^4 -', k, 'has', real_roots(pol), 'real roots, value at b = 0:', pol[0], '> 0')
+print('    so K_2 > K_1:', ev(M, a) < k and real_roots(pol) == 0, '  ==> the two suprema in (1D_4) differ for all large t')

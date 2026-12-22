@@ -5872,6 +5872,7 @@ problems:
   - small-scale creation
   - wave packets
   recorded: '2026-12-22 06:20 PT'
+  recorded_commit: '7e4b70f0'
 - id: N165
   slug: sharpness-of-the-knv-double-exponential-gradient
   title: Sharpness of the KNV double-exponential gradient bound for critical SQG

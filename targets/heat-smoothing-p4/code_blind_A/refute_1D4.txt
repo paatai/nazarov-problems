@@ -5,3 +5,9 @@
     C = 106535088 > 0: True
     so E g^3 Lg - q1 E g^4 = A(u,w) + v^2 B(u,w) + C v^4 > 0 for (u,v,w) != 0: True
 q2 < q1: True   ==> (1D_4) is false: True
+(C) t -> infinity, d = 4, D = 6, p = 4
+    E P_2^{4-j} P_3^j , j = 0..4, s exponential: ['4752', '27072', '202320', '1780704', '17927568']
+    E He_4^{4-j} He_6^j, j = 0..4, standard Gaussian: ['368064', '3939840', '55969920', '942451200', '18231609600']
+    radial: E(P_2 + a P_3)^4 / E P_2^4 at a = -3/25 : 585144/4296875 = 0.13617896727272727
+    line: E(He_4 + b He_6)^4 / E He_4^4 - 71/500 has 0 real roots, value at b = 0: 429/500 > 0
+    so K_2 > K_1: True   ==> the two suprema in (1D_4) differ for all large t
