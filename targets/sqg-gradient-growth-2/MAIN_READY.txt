@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Problem N165. Claims: Theorem B (new): G(M) >= c (log M)^a for large M on the torus and on the plane, unconditional, self-contained proof. Theorem A (known: Miao-Xue, J. Differential Equations 252 (2012), Theorem 1.1 with alpha = 1, on the plane; from Dabkowski-Kiselev-Silvestre-Vicol, Anal. PDE 7 (2014), Section 3, on the torus): G(M) <= C exp(CM); a complete proof is included.
+Time: Mon Dec 21 09:45:38 PM PST 2026
+md5 of constructor_A.md: 3e2bd5af003661a6db2807355549754a

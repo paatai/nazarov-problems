@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N068, target skeleton-topology-2. Claims: (1) on every simply connected domain of finite area the Neumann problem Delta V = -2 with a point sink at one prime end has no critical point; (2) a.s. the skeleton of the GEF gradient flow has no vertex of degree one and every loop saddle has a zero in its bulb (answers Question 12.5 of Nazarov-Sodin-Volberg: yes); (3) isthmuses and (4) vertices of degree two occur with positive probability, hence a.s. infinitely often (no numerics). (3) refutes the second half of the conjecture in paper/skeleton-topology.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 09:37:45 PM PST 2026
+md5 constructor_A.md: 2edb8324ee63c6ec35be81d88c0f107d
+md5 blind_statements_A.md: 64b9a6a7eff0e286bd73fbbbe61ee6ab

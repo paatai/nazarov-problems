@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Claims: (Theorem 1) for V_eps = d1 x1^2 + d2 x2^2 + d3 x3^2 + eps x1^4 on S^2, 0 < |eps| < eps_0(d,delta), all V in a C^2-neighbourhood and all t > 0, at least c(2n+1) of the eigenvalues of -Delta+tV in the n-th cluster (n >= n_0(V,t)) have only real eigenfunctions with at most delta n^2 nodal domains; (Corollary 2) hence N(phi_j) = (a+o(1)) lambda_j fails along every density-one subsequence for a non-empty C^2-open cone of potentials (N092, reading (ii), small potentials: negative). Metrics: remark only, not claimed.
+Time: Monday 21 December 2026, 21:35 PT
+md5 of constructor_A.md: ee921ffc85f9fb4c0fa217471ccc6c5e

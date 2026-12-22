@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N076, target jlm-constants-2. Claims: (1) for 1 < alpha < 2 and delta > 0 both one-sided limits, and L(alpha,delta), equal -(2/3) delta^3; (2) for alpha = 2 the tail limits are -Z_p (Ghosh-Nishry constants), so L(2,delta) = -min(Z_{1-delta}, Z_{1+delta}) for delta < 1 and -Z_{1+delta} for delta >= 1. alpha = 1 stays open.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 09:41:08 PM PST 2026
+md5 constructor_A.md: 0f037cabbc70f9c81cb6f989be083db8
+md5 blind_statements_A.md: 1c99c8a10523aa7f94959d15f91eb810

@@ -1,0 +1,24 @@
+theta=0.6000 (Gevrey order s=1.8000) kappa=0.900
+(0) two contours: relative difference 10^-88.4 ; against the vertical line Re lambda = 1/tau: 10^-39.4
+(0) two contours: relative difference 10^-86.3
+(1) tau=0.120: log10 |W_tau+W_yy|/|W_yy| = -13.0
+(1) tau=0.0500: log10 |W_tau+W_yy|/|W_yy| = -10.1
+(1) tau=0.00: log10|W(tau,1)| on the lines Re lambda = 10, 100, 400: ['-126', '-130', '-137']
+(1) tau=-0.02: log10|W(tau,1)| on the lines Re lambda = 10, 100, 400: ['-51', '-52', '-56']
+(2) [log|W| - leading term]/|r|^{1-theta} in [-16.797, 26.569] at 150 points (tau real and complex, |y| <= 6.1): bounded, no zeros
+(3) tau=0.060 x=2.3 (u-equation): log10 residual -38.4 ; |coupling term|/|principal term| = 2.08e-01
+(3) tau=0.060 x=-2.45 (u-equation): log10 residual -37.8 ; |coupling term|/|principal term| = 6.78e-01
+(3) tau=0.060 x=-0.9 (v-equation): log10 residual -38.2 ; |coupling term|/|principal term| = 1.18e-01
+(3) tau=0.045 x=2.3 (u-equation): log10 residual -37.3 ; |coupling term|/|principal term| = 1.53e-01
+(3) tau=0.045 x=-2.45 (u-equation): log10 residual -36.9 ; |coupling term|/|principal term| = 5.33e-01
+(3) tau=0.045 x=-0.9 (v-equation): log10 residual -13.2 ; |coupling term|/|principal term| = 8.64e-02
+(3) worst log10 of the relative residual of the two equations: -13.2 (6 points with an active coupling)
+(4) tau=0.080 sqrt(r)=12.4  log max|q| = -1.28  = 0.114 * (-kappa sqrt r)
+(4) tau=0.060 sqrt(r)=17.8  log max|q| = -4.68  = 0.292 * (-kappa sqrt r)
+(4) tau=0.050 sqrt(r)=22.3  log max|q| = -7.65  = 0.380 * (-kappa sqrt r)
+(4) tau=0.040 sqrt(r)=29.5  log max|q| = -12.53  = 0.472 * (-kappa sqrt r)
+(4) tau=0.030 sqrt(r)=42.3  log max|q| = -21.23  = 0.558 * (-kappa sqrt r)
+(4) tau=0.080 (|d_t^m q|/(m!)^s)^{1/m}:  1: 270.7  2: 274.4  4: 168.4  8: 76.1  12: 43.9  16: 29.0
+(4) tau=0.060 (|d_t^m q|/(m!)^s)^{1/m}:  1: 16.0  2: 91.1  4: 132.4  8: 91.9  12: 60.9  16: 43.0
+(4) tau=0.050 (|d_t^m q|/(m!)^s)^{1/m}:  1: 1.1  2: 28.7  4: 90.6  8: 92.6  12: 69.6  16: 52.3
+(4) tau=0.040 (|d_t^m q|/(m!)^s)^{1/m}:  1: 0.0  2: 3.6  4: 40.9  8: 79.2  12: 73.7  16: 61.4

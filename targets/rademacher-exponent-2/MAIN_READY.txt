@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N080, target rademacher-exponent-2. Claims: (1) for f in L^2_RF, random constants b with |b|_inf < |f|/20 and measurable E of measure nu > 0: |f|^2 <= exp(C log^2(2/nu) max{1, loglog(2/nu)}) int_E |f-b|^2; (2) hence kappa* = 2; (3) int |log|f||^p <= (Cp)^{2p} log^p(e+p). Exponent exactly 2 (no loglog) is not claimed.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 09:28:56 PM PST 2026
+md5 constructor_A.md: b81f2aac68deb6edf0e0061ea90be83b
+md5 blind_statements_A.md: 51a138385ad22b42413383556037ca00

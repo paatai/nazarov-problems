@@ -1,0 +1,1 @@
+max over tests of row sum / A = 3.2067  bound 4+sqrt2 = 5.4142

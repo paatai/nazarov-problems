@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Target semi-one-sided-2 (N134), constructor_A.md is final.
+Claims: Theorem 1 (missing lemma for heads whose distances from N satisfy the gcd condition, |F|>1/2, factor n instead of C^n; contains the lacunary head N-2^j); Theorem 2 (heads whose distances avoid the multiples of m, m(1-|F|)<1); Theorem 3 (combination); Theorem 4 (for the uniqueness problem it suffices to know the missing lemma for |F|>=1-delta with one fixed delta). Not claimed: arbitrary heads, the question of N134 itself, item (b) of the lead (ratios >= C L^2).
+Time: Mon Dec 21 09:24:19 PM PST 2026
+md5 of constructor_A.md: d7edd9ed05808c9357aa9822f213647a

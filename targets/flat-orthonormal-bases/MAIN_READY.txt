@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Target flat-orthonormal-bases (N187), constructor_A.md is final.
+Claims: Theorem 1 (vectors a_y in F^N with |a_y|<=1 and Bessel constant B: an orthonormal basis with all inner products at most C(B) N^{-1/2}); Theorem 2 (absorption lemma, full proof); Theorem 3 and Corollary 4 (every multiset of N frequencies with diameter at most KN has a C(K)-good pair with the weight 1_{3I}; two clusters of sizes n, m at distance at most K(n+m)). Not claimed: frequency sets with diameter much larger than N.
+Time: Mon Dec 21 09:21:14 PM PST 2026
+md5 of constructor_A.md: 7d3526b3a95f3f037f1d00aa210f027b

@@ -1,0 +1,4 @@
+n 6 numerical dim 12 max_I K/N 0.24 random: mean sup^2 0.59 flat choice: mean sup^2 0.38
+n 12 numerical dim 24 max_I K/N 0.24 random: mean sup^2 0.66 flat choice: mean sup^2 0.37
+n 24 numerical dim 46 max_I K/N 0.24 random: mean sup^2 0.87 flat choice: mean sup^2 0.43
+n 48 numerical dim 83 max_I K/N 0.24 random: mean sup^2 1.04 flat choice: mean sup^2 0.46

@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N062, target bergman-angular-mass-2. Claims: (1) for every eps in (0,pi) there is delta(eps)>0 with int_{f^{-1}(Sigma_eps)}|f|dA >= delta int_D|f|dA for all f in L^1_a, f(0)=0 (no univalence); (2) with |f|^p(1-|z|^2)^beta it holds iff p(2-2eps/pi) < 2+beta, failure already for univalent f; (3) corollary: the Ortel-Smith conjecture on arguments of extremal dilatations.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 09:23:05 PM PST 2026
+md5 constructor_A.md: 98323cd9d5dea122d06702be29531e0d
+md5 blind_statements_A.md: 6f3feaf7061566018c356f67e867fce4
