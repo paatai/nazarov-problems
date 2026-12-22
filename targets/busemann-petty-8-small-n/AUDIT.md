@@ -20,6 +20,7 @@ The proof of the inequality is computer-assisted (inequalities between explicit 
 | `code_audit_A/verify.cpp`, `verify.txt` | a95c7bc092dd1e0768e97cd50341136d, e730ab479907e4660a2f9b84f573f1cc |
 | `code_blind_A/verify_certificate.py`, `certificate_short.json` | a1832c59717b5d94a120824665751de1, b91ef29560b5a1c391b64256e1d2054f |
 | `code_record/check_sheet.cpp`, `sheet_tables.py`, `check_sheet.txt` | 3585a49d24aaccad0a5e464cd94fc665, 2509d32e370d97ea784e8af66577e9b7, 777c40da12d9fec57b8392032d9d5f02 |
+| `code_record/sheet_steps4.py`, `sheet_steps4.txt` | 75bf53d9b069c5a4f3aba5d51e0ce1f6, 995937e865e4995636f6d73666c7ba7a |
 
 `SKETCH.md`, `MAIN_READY.txt` and `code_A2/` are plans and work in progress; nothing of them is on record.
 
@@ -51,7 +52,7 @@ The proof of the inequality is computer-assisted (inequalities between explicit 
 
 Theorems 1 and 2 are now stated for n = 3 and n = 4 together. The proof of Theorem 1 from Theorem 2 is written for every n. The proof of Theorem 2 for n = 3 is unchanged. For n = 4 the sheet has a complete proof with two tables of 20 rows. It is the proof of the blind reconstruction with these changes by the recorder: the bound J ≤ j(z)E(Z−1)² is taken from `constructor_A.md`, Lemma 5 (shorter); the numbers z, T and κ (on the sheet τ) are defined by formulas and not rounded, so three columns are not needed; the smallest values of F are not printed.
 
-*Third reading (recorder; also the author of the hostile audit).* Every step of the proof on the sheet was derived again, and the printed tables were proved by own code.
+*Third reading (recorder; also the author of the hostile audit).* Every step of the proof on the sheet was derived again, and the printed tables were proved by own code. `code_record/sheet_steps4.py` evaluates each formula (13)–(17) of the sheet for 120 bodies in isotropic position and for 484 random laws in all cells, and tests Step 4 with 20000 random distributions: no failure (floating point, evidence only).
 
 ## 4. Known and new
 

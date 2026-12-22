@@ -13,3 +13,6 @@ Curated by Paata Ivanisvili
    c=0.05: E/c^6 = 519.571 (predicted limit 512); corrected wave: E/c^8 = 188.024
 (d) A = (x - 2 cos w)^6 (1.3 + 0.2 x + 0.1 x^2), w = 2.3, slow wave Z at +-w: H/(2 D eps^7 H_6(Z))
    eps=0.04: correction of order 0: 0.8816;  with the first derivative term: 0.5650
+   eps=0.02: correction of order 0: 1.0649;  with the first derivative term: 0.7568
+   eps=0.01: correction of order 0: 1.1691;  with the first derivative term: 0.8715
+   eps=0.005: correction of order 0: 1.2250;  with the first derivative term: 0.9340

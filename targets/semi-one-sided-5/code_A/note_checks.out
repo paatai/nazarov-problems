@@ -1,9 +1,1 @@
-(1) finite difference 0.19382115, formula 2(NC - beta) = 0.19382115
-(2) t = 3: cost^2 = 110, R_1 = 100 (formula (1+t^2)^2 = 100), R_2 = 11 (formula t^2 + 2 = 11)
-(2) t = 10: cost^2 = 10302, R_1 = 10201 (formula (1+t^2)^2 = 10201), R_2 = 102 (formula t^2 + 2 = 102)
-(2) t = 100: cost^2 = 1.0003e+08, R_1 = 1.0002e+08 (formula (1+t^2)^2 = 1.0002e+08), R_2 = 10002 (formula t^2 + 2 = 10002)
-    k = 1: R_k = 13.0648346644, identity 13.0648346644
-    k = 4: R_k = 1.9889631037, identity 1.9889631037
-    k = 6: R_k = 1.5136456875, identity 1.5136456875
-    k = 9: R_k = 1.1513595239, identity 1.1513595239
-(3) ok
+Curated by Paata Ivanisvili

@@ -3,7 +3,9 @@
 # (1) d log cost^2 / dl = 2 (NC - beta) for mu = l chi_E dm (finite differences, 300-bit balls);
 # (2) the abstract example for the removal lemma: C_0 = 1, C_1 = z + t, C_2 = z^2 + t z - 1: both ratios R_1, R_2 >= t^2 with |C_k|^2 <= 2t^2 + 2;
 #     and the identity R_k = (B[K-1]^{-1})_{k-1,k-1} / (B[K]^{-1})_{kk} for a random measure and head;
-# (3) sum_{j<=n} log(1+M/j) <= n + M.
+# (3) sum_{j<=n} log(1+M/j) <= (n + M) log 2;
+# (4) constant-mass path mu_r = P_r * mu: log cost_mu(K)^2 = 2 int_0^1 f(mu_r) dr / r, f = sum q |v^(q)|^2 / |v|^2 (mean frequency of the minimizer);
+# (5) K = {1..n}, mu with mass M/n at each n-th root of unity: R_n = 1 + 4M^2, R_k = 1 for k < n (so removing the largest element is no good).
 import math
 import numpy as np
 from nonconc import minimizer_arcs_hp
@@ -25,5 +27,15 @@ BK, BK1 = np.linalg.inv(B(K)), np.linalg.inv(B([k - 1 for k in K])); cst = lambd
 for i, k in enumerate(K):
     R = cst(K) / cst([j for j in K if j != k]); f = (BK1[i, i] / BK[i, i]).real; print("    k = %d: R_k = %.10f, identity %.10f" % (k, R, f)); assert abs(R / f - 1) < 1e-8
 for n in (1, 5, 50, 500):
-    for M in (0.01, 1, 10, 1000): assert sum(math.log(1 + M / j) for j in range(1, n + 1)) <= n + M
+    for M in (0.01, 1, 10, 1000): assert sum(math.log(1 + M / j) for j in range(1, n + 1)) <= (n + M) * math.log(2)
 print("(3) ok")
+from s_up_climb import resid
+w = np.array([0.5, 0.3, 0.2]); x = np.array([0.1, 0.37, 0.81]); M = 3.0; K = [2, 5, 6, 11]; N = 11; mh = M * mu_hat(w, x, N)
+def fr(r):                                       # mean frequency of the minimizer for mu_r and log cost_{mu_r}(K)^2
+    d = delta_np(mh * r ** np.arange(N + 1), N); v = resid(d, K); a = np.abs(v) ** 2; return float((np.arange(N + 1) * a).sum() / a.sum()), -math.log(float(a.sum()))
+t, wt = np.polynomial.legendre.leggauss(80); r = (t + 1) / 2; I = 2 * sum(0.5 * wi * fr(ri)[0] / ri for ri, wi in zip(r, wt)); L = fr(1.0)[1]
+print("(4) log cost^2 = %.10f, 2 int f dr/r = %.10f" % (L, I)); assert abs(L - I) < 1e-8
+n = 5; M = 4.0; d = delta_np(M * np.array([1.0 if q % n == 0 else 0.0 for q in range(n + 1)], complex), n); K = list(range(1, n + 1))
+cc = lambda J: 1 / float((np.abs(resid(d, J)) ** 2).sum()); Rs = [cc(K) / cc([j for j in K if j != k]) for k in K]
+print("(5) n = 5, M = 4: R_k = %s, 1 + 4M^2 = %g" % ([round(v, 8) for v in Rs], 1 + 4 * M * M)); assert max(abs(v - 1) for v in Rs[:-1]) < 1e-9 and abs(Rs[-1] - 65) < 1e-8
+print("all checks passed")

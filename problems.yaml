@@ -393,7 +393,7 @@ problems:
   - Kapustin conjecture
   - Cantor measures
   recorded: '2026-12-22 01:17 PT'
-  recorded_commit: '0ae4d4a3'
+  recorded_commit: 'a156fe50'
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)
@@ -989,7 +989,7 @@ problems:
   - T1 theorem
   - sharp exponents
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: '62f90187'
+  recorded_commit: 'a156fe50'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -2847,7 +2847,7 @@ problems:
   - Beurling transform
   - factorization
   recorded: '2026-12-08 12:34 PT'
-  recorded_commit: '731647a8'
+  recorded_commit: 'a156fe50'
 - id: N083
   slug: at-which-scale-does-local-quasisymmetry-break-ca
   title: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?
@@ -4224,7 +4224,7 @@ problems:
   - cosine transform
   - bodies of revolution
   recorded: '2026-12-09 07:29 PT'
-  recorded_commit: '62f90187'
+  recorded_commit: 'a156fe50'
 - id: N115
   slug: gardner-s-problem-7-6-uniqueness
   title: Gardner's Problem 7.6 (uniqueness)
@@ -4269,7 +4269,7 @@ problems:
   - Nash–Moser theorem
   - local uniqueness near the ball
   recorded: '2026-12-22 06:42 PT'
-  recorded_commit: 'ed4f9473'
+  recorded_commit: 'a156fe50'
 - id: N116
   slug: the-planar-barker-larman-problem
   title: the planar Barker–Larman problem
