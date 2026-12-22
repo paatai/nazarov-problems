@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: `paper/constant-section-perimeters-r3`, draft 1
 
-22 December 2026, 15:05 PT (start 14:19 PT). Audited: `main.tex`, md5 `1be22960086bfe55fde1dfd396fed972` (the same at the end), 15 pages, and `anc/`. My programs, their outputs and `fixes.diff` are in `code_audit1/`. No file of the author was changed.
+22 December 2026, 15:10 PT (start 14:19 PT). Audited: `main.tex`, md5 `1be22960086bfe55fde1dfd396fed972` (draft 1), 15 pages, and `anc/`. At 15:06 PT the second auditor merged the fixes; I read the changes, see Section 9. My programs, their outputs and `fixes.diff` are in `code_audit1/`. No file of the author was changed.
 
 ## 1. Verdict
 
@@ -96,3 +96,7 @@ Both runs cover 0.577 ≤ ρ ≤ M_0, 0 ≤ x ≤ x_max; x_max and log D are com
 | `lemma52_test.py` | `fc8bc9c4b2ce1385fe990514780b0ab7` | Section 3; output `lemma52_test.txt` |
 | `planar_test.py` | `bfc43e0d1990e4e83f26f60d74ebbd3d` | Section 5; output `planar_test.txt` |
 | `fixes.diff` | `3b8dc9aa587882aece190458b8fcfe63` | the fixes of Section 6 for `main.tex` |
+
+## 9. The merged version (`main.tex`, md5 `f39e665ce3bbef0d3476518e8a8dacf1`, 15:06 PT)
+
+I compared it with draft 1 line by line. MINOR 1–4 are applied. The other changes are correct: Lemma 2.1 (c), (d) and Sections 5, 7 without the assumption that K is not the unit ball (for r ≥ 1 there is nothing to prove in (c)); "bounded measurable", "supremum norm"; the case "lower end" in Step 1 (i) of Lemma 5.2; the reference to (3.2) after (7.4); the new open question for C¹ star bodies (the case of bodies of revolution is Corollary B.1(b) of [CSP]). It compiles without warnings, 15 pages. The programs and data in `anc/` are unchanged (only a comment in `run_all.sh`). *One thing to do:* the bibliography cites version 2.1 of [CSP]; at 15:08 PT that folder contained version 2.

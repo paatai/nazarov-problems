@@ -89,7 +89,7 @@ Notation: 𝔼 is the mean over the unit sphere, h = h_K, ρ = ρ_K, A_K(u) = h_
 - **Theorem E.** For every convex body K ⊂ ℝ³ with 0 in its interior (not necessarily symmetric or smooth): 𝔼log(h/ρ) ≤ 𝔼|∇log h|², 𝔼log(h/ρ) ≤ 𝔼|∇log ρ|², and 𝔼|∇log ρ|² ≤ 2𝔼[(1+|∇log h|²)^(3/2) − 1]; the last one also with an additional term for every smooth test function Λ. The first and the third are equalities for the unit ball without a cap, the second for the convex hull of the unit ball and a point.
 - **Theorem G.** For every n ≥ 3 there is ε_n > 0 (not computed) such that (I) 𝔼_ν°w ≥ 𝔼_νw, with equality only for ellipsoids, for all origin-symmetric convex bodies K with 𝓔 ⊂ K ⊂ (1+ε_n)𝓔 for an ellipsoid 𝓔. No smoothness is assumed.
 - **Corollary.** Let K be such a body. If A_K is constant, or if dν = F(A_K)dν° with a nondecreasing function F ≥ 0, then K is an ellipsoid.
-- **Theorem F** (n = 3: a solution of Problem 5 with 𝓔 ⊂ K ⊂ 1.001·𝓔 is an ellipsoid). Correct, but not a new result: see 2.5. It is a second proof of item (xiii) of the sheet for n = 3.
+- **Theorem F** (n = 3: a solution of Problem 5 with 𝓔 ⊂ K ⊂ 1.001·𝓔 is an ellipsoid). Correct, but not a new result: item (xiii) of the sheet has the larger number 1.0012. On the sheet it is mentioned only as a second proof for n = 3, "with a number of the same size"; see 2.5.
 
 ## 2.2. Evidence
 
@@ -173,4 +173,4 @@ No statement in the papers on Problems 5 and 8 becomes outdated by Part 2.
 
 ## 2.11. Verdict (22 December 2026): VERIFIED
 
-Recorded on the sheet N112 as item (xiv); status unchanged (partial). Not contained in a paper.
+Recorded on the sheet N112 as item (xiv) at 15:08 PT; status unchanged (partial). The sheet has complete proofs for the inequalities of Theorem E without test function and an outline for Theorem G. Not contained in a paper. The sheet N113 was not changed.
