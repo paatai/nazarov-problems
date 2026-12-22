@@ -1,0 +1,46 @@
+--- a/main.tex
++++ b/main.tex
+@@ -165,6 +165,18 @@
+ 
+ The number of components of $X\setminus\{F=\ell\}$ differs from $N(F-\ell)$ almost surely by at most $m$ \cite[Lemma~7.4]{Ens}. So Theorem~\ref{thm:ensembles} and the corollary hold for the number of nodal domains as well.
+ 
++For Kostlan's ensemble the method also gives the probability of a number of components of the maximal order $n^m$, up to a power of $\log n$ in the exponent.
++
++\begin{theorem}[Kostlan polynomials with many components]\label{thm:maximal}
++Let $m\ge2$, and let $F_n$ be Kostlan's ensemble. For all $\ell\in\R$ and $a_0>0$ there are $c,C>0$ and $n_0$ such that
++\[
++\Prob\{N(F_n-\ell)\ge a_0n^m\}\le\exp\bigl(-c\,n^{m+1}(\log n)^{-C}\bigr)\qquad(n\ge n_0).
++\]
++There are $a_1,C>0$, depending only on $m$, with $\Prob\{N(F_n)\ge a_1n^m\}\ge\exp(-Cn^{m+1})$ for all large $n$.
++\end{theorem}
++
++For the total Betti number of $Z(F_n)$, which is at most $Cn^m$, \cite[Theorem~8]{DL22} gives an upper bound $\gamma_1e^{-\gamma_2n}$. As far as we know, the order $n^{m+1}$ is new. The proof is in Section~\ref{sec:maximal}.
++
+ The obstacle to the natural speed is that a large number of components may lie in a small part of the domain. The next theorem describes the probability of this event for a fixed set.
+ 
+ \begin{theorem}[The cost of $\kappa$ components in a bounded set]\label{thm:cost}
+@@ -778,6 +790,24 @@
+ \]
+ Since $h_j\ge c2^j\dg$ and $\dg\ge L$, the $j$-th term is at most $e^{-(j+1)L^m}$ for $L\ge L_0(\eta)$. \qed
+ 
++\subsection{Kostlan polynomials with many components}\label{sec:maximal}
++\begin{proof}[Proof of Theorem~\textup{\ref{thm:maximal}}]
++Let $F=F_n$ be Kostlan's ensemble; so $\dg=n$, $L=\sqrt n$ and $h_{\max}=c_2n$. On $\Sph^m$ almost surely $N(F-\ell)\le\#\pk$ \cite[Lemma~7.4]{Ens}.
++
++\emph{Upper bound.} Proposition~\ref{prop:windows} remains true if $c_2$ is replaced by a smaller positive number. So \eqref{eq:region} holds for all $h\ge h_*:=\kappa_0n$, where $\kappa_0\in(0,c_2]$ is arbitrary; the constants $\rho_1$, $|\mathcal O|$, $c_4$, $C_8$ and the lower bound for $n$ depend on $\kappa_0$. We choose $\kappa_0$ as follows. Let $\rho=(\eta_1h_*)^{1/2}$, and let $\cC\subset\Sph^m$ be a maximal set with mutual distances at least $\frac12\rho$. By packing, $|\cC|\le CL^m\rho^{-m}\le C\kappa_0^{-m/2}$, and the balls $\Ball(a,\frac12\rho)$, $a\in\cC$, cover $\Sph^m$. Let $a\in\cC$ and $\en_a(F)\le e^{h_*}$. By Lemma~\ref{lem:energy}(a), $|f\circ\chi_{\pm a}|\le e^{Ch_*}$ on $\{s\in\C^m:|s|\le8\rho\}$, because $\rho^2\le h_*$; note that $8\rho\le6\sqrt m\rho<\varrho-1$. So on $\{s\in\R^m:|s|<2\rho\}$ these functions are within $\frac12e^{-2h_*}$ of their Taylor polynomials at $0$ of some degree $D\le Ch_*$, and as in the proof of Lemma~\ref{lem:tall} the ball $\Ball(a,\frac12\rho)\subset\chi_a(\bar B(\rho))\cup\chi_{-a}(\bar B(\rho))$ contains at most $Ch_*^m$ peaks of height at most $2h_*$. Hence there are at most $C\kappa_0^{-m/2}(\kappa_0n)^m=C\kappa_0^{m/2}n^m$ peaks of height at most $2h_*$, unless $\en_a(F)>e^{h_*}$ for some $a\in\cC$. We fix $\kappa_0$ such that this number is at most $\frac12a_0n^m$. By Lemma~\ref{lem:energy}(c) the exceptional event has probability at most $C\exp(-\theta_0e^{\kappa_0n})$.
++
++Let $h_j=2^{j+1}h_*$ and $\eta_j=\frac{a_0}4(1+j)^{-2}$ for $j\ge0$; so $\sum_j\eta_j<\frac{a_0}2$. If $N(F-\ell)\ge a_0n^m$ and the exceptional event does not occur, then for some $j$ at least $\eta_jn^m$ peaks have height in $[h_j,2h_j]$, and for some $o\in\mathcal O$ at least $\eta_jn^m/|\mathcal O|$ of them lie in $\psi_o(\bar B(\rho_1))$. As in the proof of Proposition~\ref{prop:verylow}, the probability of this is at most
++\[
++\sum_{j\ge0}\Bigl[|\mathcal O|\exp\Bigl(-\frac{c_4\,h_j\,\eta_jn^m}{|\mathcal O|(1+\log h_j)^{C_8}}\Bigr)+CL^m\exp\bigl(C-\theta_0e^{2\eps_0h_j}\bigr)\Bigr].
++\]
++Since $h_j\eta_j\ge c\,2^j(1+j)^{-2}n$, the upper bound follows.
++
++\emph{Lower bound.} Let $d\in\{n,n-1\}$ be even, $P(x)=\sum_{j=1}^mT_d(\sqrt m\,x_j)-(m-\frac12)$ with the Chebyshev polynomial $T_d$, let $o\in\Sph^m$, and let $g(y)=(o\cdot y)^nP(O_o^\tr y/(o\cdot y))$, a homogeneous polynomial of degree $n$. Then $g\circ\psi_o=\Dn^{-n/2}P$. The coefficients of $P$ are at most $C^n$, so $\lVert g\rVert_H\le C^n$ by the orthonormal basis in the proof of Lemma~\ref{lem:windowsK}. Let $\sigma=C_{16}^{-n}$ with $\lVert\sigma g\rVert_H\le1$. As $\E F(y)^2=1$, we have $|v(y)|\le\lVert v\rVert_H$ for $v\in H$ and $y\in\Sph^m$. If $\lVert F-\sigma g\rVert_H\le r_n:=\frac14\sigma2^{-n/2}$, then $G=\sigma^{-1}\Dn^{n/2}\,F\circ\psi_o$ satisfies $|G-P|\le\frac14$ for $|x|<1$, where $\Dn\le2$. By the proof of property~(a) in Section~\ref{sec:cost}, case (A) with $r_0=1$, we have $N(F)\ge(\frac d2-1)^m$ almost surely on this event. Finally, $F$ is a standard Gaussian vector in the space $H$, whose dimension $\mathsf N$ is at most $(n+1)^m$. So the event has probability at least
++\[
++(2\pi)^{-\mathsf N/2}\,e^{-2}\,r_n^{\mathsf N}\,\frac{\pi^{\mathsf N/2}}{\Gamma(\frac{\mathsf N}2+1)}\ge\exp(-C\mathsf Nn)\ge\exp(-Cn^{m+1}).\qedhere
++\]
++\end{proof}
++
+ \section{From the core estimate to concentration}\label{sec:bulk}
+ 
+ \subsection{Stationary fields}\label{sec:bulkR}

@@ -1,0 +1,15 @@
+Proposition 3
+  E f^3 Lf / E f^4 = 49/15
+  E g^3 Lg / E g^4 = 89/27
+  mean of f: 0
+Proposition 4(a): random integer functions on the cube, n = 1..5
+  identity and both inequalities: True
+Proposition 4(b): p = 4, 6 exactly, random polynomials in 1, 2, 3 variables
+  identity: True
+Lemma 1 and Lemma 2, 10^6 random pairs, worst quotients
+  p=1.3: 0.7101 <= 0.7101,  1.1483 <= 2
+  p=2.0: 1.0000 <= 1.0000,  1.0000 <= 2
+  p=2.5: 0.9600 <= 0.9600,  1.0179 <= 2;  Lemma 2: 1.1487 <= 1.1487
+  p=3.0: 0.8889 <= 0.8889,  1.0516 <= 2;  Lemma 2: 1.2599 <= 1.2599
+  p=4.0: 0.7500 <= 0.7500,  1.1250 <= 2;  Lemma 2: 1.4142 <= 1.4142
+  p=7.0: 0.4898 <= 0.4898,  1.3000 <= 2;  Lemma 2: 1.6407 <= 1.6407

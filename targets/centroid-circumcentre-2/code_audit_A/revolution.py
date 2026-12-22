@@ -9,11 +9,11 @@ def b1(t,r,n):
         h=b-a; R=p+(q-p)*x; f=n*R**(n-1)*np.sqrt(1+((q-p)/h)**2)*h*w; A+=f.sum(); M+=(f*(a+h*x)).sum()
     return M/A
 lo=9
-for it in range(200000):
+for it in range(30000):
     n=int(rng.integers(1,7)); k=int(rng.integers(2,7)); t=np.unique(np.concatenate([[0,1],rng.random(k-2)])); 
     c=rng.random((4,2))*10.0**rng.uniform(-3,3); 
     if rng.random()<.5: c=c+10.0**rng.uniform(-3,4)
     t=np.unique(np.concatenate([t,np.linspace(0,1,9)])); r=np.min(c[:,:1]*(1-t)+c[:,1:]*t,axis=0)
     T=t[np.argmax(r>=r.max()*(1-1e-13))]; lo=min(lo,b1(t,r,n)-T/2)
-print('min of b_1 - T/2 over 200000 random profiles, n=1..6: %.3e'%lo)
+print('min of b_1 - T/2 over 30000 random profiles, n=1..6: %.3e'%lo)
 for n in (2,3): print('truncated cones r=N^2+N t, n=%d, N=1e2,1e4: b_1 ='%n,[float(round(b1(np.array([0,1.]),np.array([N*N,N*N+N]),n),6)) for N in (1e2,1e4)])

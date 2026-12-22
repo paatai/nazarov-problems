@@ -51,4 +51,8 @@ Recorded on the sheet N092 at 05:13 PT: **disproved for individual eigenfunction
 - Reading (i) (random combinations): not affected; see the sheet.
 
 ## Statements elsewhere that are now outdated
-- `paper/nodal-count-small-potentials/main.tex`, line 119 (item "Metrics": "We prove nothing about metrics", in the list of open points) and Remark 9.5 (line 688: "We do not know whether the results have an analogue for metrics close to the round one", and the sentence on resonances). Not changed (the paper is final).
+- `paper/nodal-count-small-potentials/main.tex`, line 119 (item "Metrics": "We prove nothing about metrics", in the list of open points) and Remark 9.5 (line 688: "We do not know whether the results have an analogue for metrics close to the round one", and the sentence on resonances). Not changed at the time of recording (the paper is final). Changed at 05:52 PT: version 1.1 of that paper has dated notes at these places and in the abstract (`REVISIONS.md` there).
+
+## Paper (22 December 2026, 06:05 PT)
+`paper/nodal-count-near-round-metrics` (*Eigenfunctions with few nodal domains for generic metrics close to the round sphere*, 25 pages): draft 1, waits for two paper audits; not linked from the sheet yet. It proves Theorems 1–5 and Corollaries 6, 7 of `constructor_A.md` in full, mostly by the route of the blind reconstruction (map in its `STATUS.md`).
+While it was written, two sentences of the sheet N092 and of `constructor_A.md`, Section 10, were found to be imprecise: the great circles need not meet the level set in four points for *almost all* x, but for all x outside a set of small area. The sheet was corrected at 05:53 PT (`problem.tex` md5 c8dc7ddba080720a74dea01d245b4605); no theorem and no proof is concerned.

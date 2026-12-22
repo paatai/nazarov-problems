@@ -1,0 +1,42 @@
+n=3: largest mass of the kernels for lambda=0 (should be 1, harmonicity): 1.000178
+   Corollary 2, taper L=1          gain/sup b^p0 = 0.0342
+   Corollary 2, taper L=3          gain/sup b^p0 = 0.0640
+   Corollary 2, taper L=10         gain/sup b^p0 = 0.1058
+   Corollary 2, taper L=30         gain/sup b^p0 = 0.1259
+   Corollary 2, taper L=100        gain/sup b^p0 = 0.1354
+   Corollary 2, power taper L=10   gain/sup b^p0 = 0.0995
+   Corollary 2, power taper L=100  gain/sup b^p0 = 0.1311
+   Corollary 2, plateau 100        gain/sup b^p0 = 0.0805
+   Corollary 2, 40 random radial functions: smallest gain/sup b^p0 = 0.0480
+   Theorem 3, lambda=0.2000: smallest gain/(lambda ||f||^p0) = 0.7767 at L=0.5, q=3 ; upper bound ((1+lam)^(n p0)-1)/lam = 20.799
+   Theorem 3, lambda=0.0500: smallest gain/(lambda ||f||^p0) = 1.0800 at L=0.5, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 11.027
+   Theorem 3, lambda=0.0125: smallest gain/(lambda ||f||^p0) = 2.5123 at L=0.5, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 9.463
+   Theorem 3, lambda=0.0030: smallest gain/(lambda ||f||^p0) = 3.8700 at L=200, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 9.109
+n=4: largest mass of the kernels for lambda=0 (should be 1, harmonicity): 1.000040
+   Corollary 2, taper L=1          gain/sup b^p0 = 0.1229
+   Corollary 2, taper L=3          gain/sup b^p0 = 0.1579
+   Corollary 2, taper L=10         gain/sup b^p0 = 0.2093
+   Corollary 2, taper L=30         gain/sup b^p0 = 0.2329
+   Corollary 2, taper L=100        gain/sup b^p0 = 0.2441
+   Corollary 2, power taper L=10   gain/sup b^p0 = 0.2030
+   Corollary 2, power taper L=100  gain/sup b^p0 = 0.2390
+   Corollary 2, plateau 100        gain/sup b^p0 = 0.1266
+   Corollary 2, 40 random radial functions: smallest gain/sup b^p0 = 0.1411
+   Theorem 3, lambda=0.2000: smallest gain/(lambda ||f||^p0) = 2.3678 at L=0.5, q=3 ; upper bound ((1+lam)^(n p0)-1)/lam = 16.499
+   Theorem 3, lambda=0.0500: smallest gain/(lambda ||f||^p0) = 3.6199 at L=0.5, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 9.549
+   Theorem 3, lambda=0.0125: smallest gain/(lambda ||f||^p0) = 4.2944 at L=200, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 8.359
+   Theorem 3, lambda=0.0030: smallest gain/(lambda ||f||^p0) = 5.2018 at L=200, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 8.085
+n=6: largest mass of the kernels for lambda=0 (should be 1, harmonicity): 1.000003
+   Corollary 2, taper L=1          gain/sup b^p0 = 0.3032
+   Corollary 2, taper L=3          gain/sup b^p0 = 0.3218
+   Corollary 2, taper L=10         gain/sup b^p0 = 0.3701
+   Corollary 2, taper L=30         gain/sup b^p0 = 0.3967
+   Corollary 2, taper L=100        gain/sup b^p0 = 0.4097
+   Corollary 2, power taper L=10   gain/sup b^p0 = 0.3587
+   Corollary 2, power taper L=100  gain/sup b^p0 = 0.4031
+   Corollary 2, plateau 100        gain/sup b^p0 = 0.3025
+   Corollary 2, 40 random radial functions: smallest gain/sup b^p0 = 0.2900
+   Theorem 3, lambda=0.2000: smallest gain/(lambda ||f||^p0) = 6.8155 at L=0.5, q=3 ; upper bound ((1+lam)^(n p0)-1)/lam = 20.799
+   Theorem 3, lambda=0.0500: smallest gain/(lambda ||f||^p0) = 6.8623 at L=200, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 11.027
+   Theorem 3, lambda=0.0125: smallest gain/(lambda ||f||^p0) = 6.4409 at L=200, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 9.463
+   Theorem 3, lambda=0.0030: smallest gain/(lambda ||f||^p0) = 7.7057 at L=200, q=1 ; upper bound ((1+lam)^(n p0)-1)/lam = 9.109

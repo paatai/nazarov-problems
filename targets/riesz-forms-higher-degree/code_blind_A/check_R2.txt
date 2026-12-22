@@ -1,0 +1,22 @@
+(1) constants: quadrature against formula
+   d=3 s=1.5 j=1  8.37758041  8.37758041
+   d=3 s=1.5 j=2  21.96649800  21.96649800
+   d=5 s=3.3 j=3  18.40485669  18.40485669
+   d=6 s=3.7 j=4  50.92180884  50.92180884
+   d=7 s=4.2 j=5  268.45261195  268.45261195
+(2) smallest eigenvalue / largest eigenvalue of the Gram matrix, 260 random m-planes in R^n (partly near a common plane), t=0.98
+   m=1 n=4 delta=0.3  4.17e-06   (delta >= m-1 or integer: True)
+   m=1 n=4 delta=1.7  2.68e-04   (delta >= m-1 or integer: True)
+   m=2 n=5 delta=0.3  -3.35e-03   (delta >= m-1 or integer: False)
+   m=2 n=5 delta=0.7  6.97e-03   (delta >= m-1 or integer: False)
+   m=2 n=5 delta=1.0  3.24e-02   (delta >= m-1 or integer: True)
+   m=2 n=5 delta=1.3  8.69e-02   (delta >= m-1 or integer: True)
+   m=2 n=5 delta=2.6  6.80e-01   (delta >= m-1 or integer: True)
+   m=3 n=6 delta=0.5  2.58e-03   (delta >= m-1 or integer: False)
+   m=3 n=6 delta=1.0  1.07e-01   (delta >= m-1 or integer: True)
+   m=3 n=6 delta=1.5  4.55e-01   (delta >= m-1 or integer: False)
+   m=3 n=6 delta=2.0  8.09e-01   (delta >= m-1 or integer: True)
+   m=3 n=6 delta=2.4  9.30e-01   (delta >= m-1 or integer: True)
+   m=3 n=6 delta=3.5  9.94e-01   (delta >= m-1 or integer: True)
+(3) connection coefficients for m = 2
+   largest relative error of C_j^(a) = sum c_{j,i} P_{j-2i}: 1.3e-15;  min coefficient for a=0.8: 3.20e-02

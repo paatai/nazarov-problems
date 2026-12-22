@@ -9,7 +9,7 @@ history of the ideas: `SKETCH.md`. Statements for a blind reconstruction: `blind
 For unrestricted estimators nothing new is proved: the order of log T(n) for fixed q stays between c (log n)(log log n)
 (manuscript QLB) and C (log n)^3 (log log n)^6 (manuscript UB1). New are:
 
-- **Theorem 1.** For fixed q and every k up to c_0 log n / log log n there are two different words of length n whose trace
+- **Theorem 1.** For fixed q and every k up to log n /(50 log log n) there are two different words of length n whose trace
   laws give values within exp(-n^{1/(7k)}) for every bounded function of at most k coordinates of the (padded) trace. The
   k coordinates may be anywhere in the trace; they need not be consecutive.
 - **Corollary 2.** Statistical-query algorithms with queries of size k must use tolerance below exp(-n^{1/(7k)}); in
@@ -55,8 +55,8 @@ are words x != y in {0,1}^n with
     |E f(Y(x)) - E f(Y(y))| <= exp(-n^{1/(7k)})   for every f : {0,1,⊥}^n -> [-1,1] of size at most k.
 
 More precisely, with b = ceil(log_2(k+1)) and constants c_q > 0, C > 0 (c_q depends only on q, C is absolute), the left
-side is at most exp(-c_q k^{-1/3} n^{1/(3(2^b-1))} (log n)^{-2/3} + C k log(2k+2) + 2 log n + 1) for all n >= 16 for which
-the parameters of Section 4.7 are admissible. For k = 1 this is exp(-c_q n^{1/3} (log n)^{-2/3} + O(log n)).
+side is at most exp(-c_q k^{-1/3} n^{1/(3(2^b-1))} (log n)^{-2/3} + C k log(2k+2) + 2 log n + 1) for all n >= 64 for which
+the parameters of Section 4.7 are admissible (this holds for n >= n_0(q) if k <= log n /(50 log log n)). For k = 1 this is exp(-c_q n^{1/3} (log n)^{-2/3} + O(log n)).
 
 ### Corollary 2 [proved]
 Let n >= n_0(q) and 1 <= k <= log n /(50 log log n). Every size-k SQ algorithm for worst-case trace reconstruction on
@@ -308,8 +308,10 @@ products of the nu's sum to at most 1. []
 one of the following holds: (R1) i_1 < h, and m_2 = s_{i_1+1} - s_{i_1} >= m_0; (R2) i_1 = h < k, and
 c := s_{h+1} - s_h >= m_0; (R3) i_1 = h = k.
 
-**Lemma 4.10 (shift).** Let a be in the class, not in B, in the main case, with w_h(a) > 0; let e in Z with
-c_V(a) + e in [0, L), and let a^e be obtained from a by adding eS to a_i for every i in C. If w_h(a^e) > 0, then a^e is in
+(Configurations with c_V(a) not in [0, L) contribute 0 to (4.2), because sigma(c_V) = 0; they are discarded.)
+
+**Lemma 4.10 (shift).** Let a be in the class, not in B, in the main case, with w_h(a) > 0 and c_V(a) in [0, L); let e in Z
+with c_V(a) + e in [0, L), and let a^e be obtained from a by adding eS to a_i for every i in C. If w_h(a^e) > 0, then a^e is in
 the class, not in B, c_V(a^e) = c_V(a) + e, and Xi(a^e) = Xi(a).
 
 *Proof.* (i) Inside I the words of scale j-1 are consecutive blocks of length S. The points of C lie within D_0 <= K S^2/4 of
@@ -412,11 +414,195 @@ E f(Y(y)) is admissible for x and for y. So the algorithm behaves identically on
 probability >= 2/3. Hence tau < exp(-n^{1/(7k)}). (a) is k = 2 (admissible for n >= n_0(q)). (b): if
 k <= log n/(50 log log n) and tau = exp(-(log n)^A), then (log n)^A > n^{1/(7k)}, i.e. k > log n/(7A log log n). []
 
-*Remark 2'.* A size-s query is a combination g(w) of the 3^s indicators 1[(Y_{s_1}, ..., Y_{s_s}) = w]. With
-N_T = ceil(9^s tau^{-2}(s log(3n) + 3)) traces, Hoeffding's inequality and a union bound over the at most (3n)^s indicators
-give all their expectations within tau/3^s simultaneously, with probability >= 1 - 2(3n)^s exp(-2 N_T tau^2 9^{-s}) >= 0.99;
-then every size-s query is answered within tau, also adaptively. So a size-s SQ algorithm with tolerance tau gives an
-estimator from N_T traces with success probability >= 0.65. QLB (Theorem 1.1 there, valid for every fixed success
-probability) gives N_T >= n^{c log log n} for every c < 1/(4 log 2) and large n; hence
-tau <= 3^s (s log(3n) + 4)^{1/2} n^{-(c/2) log log n}, which is n^{-omega(1)} for s = 2. This uses the unrefereed QLB. []
+*Remark 2'.* (Here r denotes the size of the queries.) A size-r query g(Y_{t_1}, ..., Y_{t_r}) is the combination
+Sum_w g(w) 1[(Y_{t_1}, ..., Y_{t_r}) = w] of 3^r indicators. With N_T = ceil(9^r tau^{-2}(r log(3n) + 3)) traces,
+Hoeffding's inequality and a union bound over the at most (3n)^r indicators give all their expectations within tau/3^r
+simultaneously, with probability >= 1 - 2(3n)^r exp(-2 N_T tau^2 9^{-r}) >= 0.99; then every size-r query is answered within
+tau, also adaptively. So a size-r SQ algorithm with tolerance tau gives an estimator from N_T traces with success probability
+>= 0.65. QLB (Theorem 1.1 there, valid for every fixed success probability) gives N_T >= n^{c log log n} for every
+c < 1/(4 log 2) and large n; hence tau <= 3^r (r log(3n) + 4)^{1/2} n^{-(c/2) log log n}, which is n^{-omega(1)} for r = 2.
+This uses the unrefereed QLB. []
+
+## 5. The unrestricted problem: an obstruction for the lower bound, and where the cube sits in the upper bound
+
+### 5.1 Proof of Proposition 3
+
+Let F(z) = Sum_a f(a) z^a and G(z) = Sum_a g(a) z^a (Laurent polynomials with coefficients in {0,1}) and
+(theta F)(z) = Sum_a a f(a) z^a. Then
+
+    Sum_D z^D Sum_a f(a) f(a+D) = F(z) F(1/z),     Sum_D z^D Sum_a a f(a) f(a+D) = (theta F)(1/z) F(z),
+
+since both sides are Sum_{a,b} f(a) f(b) z^{b-a} (times a in the second case). Suppose that, for every D, the two moments of f
+and of g agree. Then F(z)F(1/z) = G(z)G(1/z) and (theta F)(1/z)F(z) = (theta G)(1/z)G(z) as Laurent polynomials. On the unit
+circle z = e^{i phi} the coefficients are real, so F(1/z) is the complex conjugate of F(z) and (theta F)(1/z) that of
+(theta F)(z) = -i (d/d phi) F(e^{i phi}). Hence |F| = |G| on the circle. If F = 0 then G = 0 and f = g = 0. Otherwise F has
+finitely many zeros on the circle; on an open arc J without zeros write F = rho e^{i psi}, G = rho e^{i psi_G} with smooth
+real rho > 0, psi, psi_G. Then (theta F)(e^{i phi}) = (rho psi' - i rho') e^{i psi}, so
+conj(theta F) F = rho^2 psi' + i rho rho', and the second identity gives psi' = psi_G' on J. So F/G is a constant kappa of
+modulus 1 on J; F - kappa G is a Laurent polynomial vanishing on an arc, hence F = kappa G. Taking a with g(a) = 1 gives
+kappa = f(a) in {0,1}, so kappa = 1 and f = g, a contradiction. []
+
+### 5.2 What Proposition 3 says about lower-bound constructions of QLB type (heuristic; not a claim)
+
+In QLB a word of the next scale is cut into windows; inside a window the old words of a short motif have types tau sigma_c
+(sigma the Thue–Morse signs, c the offset), the other old words are of type +, and the position of the motif inside the
+window is hidden by a random shift Y (pairs of runs of k and k+1 copies with a random order). Expanding the likelihood ratio,
+the difference of the two words keeps only the terms that are odd in the type of the root (exactly the expansion of
+Section 4.5). A term in which an odd vertex has one active child is killed by the shift; the surviving terms have at least two
+active children at every odd vertex, hence at least 2^b old scores after b scales, and log T gains only an additive amount
+per step: d -> d + (b-1)/4 while log N is multiplied by 2^b. A lower bound of order (log n)^{1+c} would need surviving terms
+with at least three active children at every odd vertex (3^b old scores per factor 2^b of log N gives exponent log_2 3).
+
+The odd terms with exactly two active children at offsets xi and xi + D (D != 0) are, after summing the two places of the
+signed factor, n^+(xi) n^+(xi+D) - n^-(xi) n^-(xi+D), where n^tau = 1_{B^tau} is the indicator of the negative places
+B^tau = {c : tau sigma_c = -1}. After averaging over the shift Y (a smooth law of width W much larger than the motif), such a
+term is negligible only if the function xi -> n^+(xi)n^+(xi+D) - n^-(xi)n^-(xi+D) has vanishing moments of high order. By
+Proposition 3 (with f = 1_{B^+}, g = 1_{B^-}) already the moments of orders 0 and 1 cannot vanish for all D. For the
+antisymmetric Thue–Morse block of odd order (sigma_{L-1-c} = -sigma_c) the zeroth moments do vanish for all D, because B^- is
+the reflection of B^+ (homometric sets); but the first moment at D = 1 equals -L sigma_0/2 != 0 (write the term as
+-(sigma(xi) + sigma(xi+D))/2 + g_D(xi)/2 with g_D(xi) = sigma(xi)(1 - chi(xi+D)) + (1 - chi(xi)) sigma(xi+D); for D = 1,
+g_1 has the two values sigma_{L-1} at L-1 and sigma_0 at -1). Checked for L = 2^s, s <= 6, by `/tmp/n203ord/bnd.py`: for odd
+s all zeroth moments vanish and D = 1 is never among the shifts with vanishing first moment. Even this zeroth-order cancellation gains nothing in QLB's setting: two forced siblings share
+the global offset V and the product of two zero-mean factors need not have zero mean; only the independent parts H_I of the
+offsets (spread sqrt(t_j), t_j = N^eps) smooth it, which gains N^{-eps+o(eps)} per pair.
+
+Two further observations, both about the geometry of hiding: a gadget that hides a shift by one copy of a word w (a pair of
+runs w^k, w^{k+1}) has length about |w|^2, since the trace lengths of w^k and w^{k+1} must overlap; so the blur produced
+by gadgets is always much smaller than their length. Therefore the old words of one motif are either adjacent (rigid motif,
+one common hidden shift) or separated by gadgets (then the observer knows which one is which). This is why the rigid motif
+with one hidden shift seems forced, and Proposition 3 then rules out ternary forced trees. A lower bound (log n)^{1+c} needs a
+different source of hidden randomness.
+
+### 5.3 Upper bound: where the exponent 3 sits in UB1 (analysis only)
+
+In UB1 the cost B_j of stage j grows by the factor 8 per stage while the scale a_j is squared (a_{j+1} ~ q a_j^2, forced by
+the parabola eta >= phi^2/(2p) of the retention disc near 1). The 8 appears three times and consistently: (i) the phase test
+compares products of 2, 3 or 4 Fourier values with tolerance e^{-6B}, and the Gaussian mask costs e^{1.203B}, which gives
+B_{j+1} = 8B_j with margins 0.49B and 0.26B; (ii) each stage makes up to 4 copies of the old probe; (iii) the masks of level h
+need damping R_h proportional to the number 4^{b-h} of their copies, against t_h proportional to 2^{b-h}, and the final cost
+is Sum_h 4^{b-h} (R_h/t_h) B_h, where every level contributes 8^b. So lowering the growth of B alone (say to 7.21 + o(1) by
+removing the margins) changes nothing: the masks still cost 8^b = (log n)^3. An exponent below 3 needs at the same time fewer
+copies per stage (bispectrum only, 3 copies), R_h/t_h = O(1), and a smaller growth of B; with growth lambda and m copies the
+exponent would be log_2 max(lambda, m). This is a re-engineering of the whole manuscript and was not attempted.
+
+Theorem 1 gives a lower bound in the opposite direction for this kind of algorithm: statistics of the trace that test at most
+log n /(50 log log n) letters cannot have precision better than exp(-(log n)^7) (and better than exp(-n^{1/(7k)}) for size k).
+UB1 uses statistics that test O(8^b) = (log n)^{3+o(1)} letters.
+
+## 6. Bearing on the question of the sheet, and what stays open
+
+The question asks for the growth of T(n) for all estimators, at fixed q. This report does not change the known range
+c (log n)(log log n) <= log T(n) <= C (log n)^3 (log log n)^6.
+
+Theorem 1 concerns the estimators that see the traces only through averages of bounded functions of at most k coordinates of
+the trace (size-k statistical queries; the coordinates may be far apart). Several known algorithms are of this kind: the
+mean-based ones (k = 1), and those of Burudgunte–Valiant–Wang and UB1 (k = polylog n). For them:
+- with k fixed, the precision needed is exp(-n^{c/k}), so such estimators need exponentially many traces (in the usual
+  translation tolerance tau <-> about tau^{-2} traces);
+- a quasipolynomial estimator of this kind (tolerance exp(-(log n)^A)) must test at least about log n /(7A log log n) letters
+  per statistic; UB1 tests (log n)^{3+o(1)}.
+The hard pairs are the hierarchical words of QLB type on b = ceil(log_2(k+1)) scales, without hiding gadgets: the deletion
+channel itself hides the shifts. So the obstacle that QLB turns into n^{c log log n} for all estimators is exponentially
+strong for statistics of bounded size.
+
+For the unrestricted lower bound, Proposition 3 explains why constructions with rigid motifs and one hidden shift give binary
+forced trees, hence log T(n) of order (log n)(log log n) only (Section 5.2). For the upper bound, Section 5.3 shows that the
+exponent 3 of UB1 is built in three times; lowering it needs a new mechanism in several places at once.
+
+Open: (1) the order of log T(n) (unchanged); (2) the right tolerance for size-k statistical queries: is it exp(-n^{Theta(1/k)})?
+No size-2 algorithm better than the mean-based exp(-n^{1/3}) seems to be known; (3) the least size k(n) for which a
+quasipolynomial size-k statistical-query algorithm exists: Theorem 1 and UB1 give log n/log log n << k(n) <= (log n)^{3+o(1)}.
+
+## 7. Literature
+
+Read (December 2026; copies in /tmp, not in the repository):
+- X. Chen, A. De, C. H. Lee, R. A. Servedio, *Trace reconstruction from local statistical queries*, APPROX/RANDOM 2024,
+  LIPIcs 317, 52:1–52:24, doi 10.4230/LIPIcs.APPROX/RANDOM.2024.52; arXiv:2407.11177 v1 (15 July 2024), full text read.
+  Section 1.3 ("Future work") defines size-s statistical queries and states: "Even the following goal appears to be quite
+  challenging: Show that any SQ algorithm for the worst-case trace reconstruction problem that makes only size-2 queries
+  must have tolerance tau = 1/n^{omega(1)}. We believe that this is an interesting target problem for future work."
+  Their Theorem 23 / Claim 24 treat l-juntas (not necessarily local) only for the average case (bound O(l/sqrt n)).
+- A. Burudgunte, P. Valiant, H. Wang, *Quasipolynomial trace reconstruction*, arXiv:2607.04073 v1: Section 1 recalls the local
+  SQ lower bound and says that their algorithm "only queries polylog(n) bits in the trace, these bits could be anywhere, and
+  not consecutive". No size-s lower bound.
+- QLB (manuscript of September 2026, DOI 10.83295/x4x9-capg): cites the local SQ paper only as a "tolerance oracle for
+  functions of contiguous blocks"; no statement on size-s queries. Its Section 7 (expansion (7.6)–(7.7), singleton smoothing,
+  forced binary subtree) is the model for Section 4.5.
+- UB1 (manuscript of October 2026, DOI 10.83295/argy-99np): no discussion of statistical queries (text searched).
+- F. Nazarov, Y. Peres (STOC 2017) and A. De, R. O'Donnell, R. A. Servedio (STOC 2017; Ann. Appl. Probab. 2019): mean-based
+  algorithms need exp(Omega(n^{1/3})) — this is the case k = 1 of Theorem 1.
+Searched: arXiv listing "trace reconstruction" (newest first, up to December 2026; nothing on the worst-case problem after the
+three manuscripts of September/October 2026), web search "trace reconstruction statistical query lower bound size-2 queries
+junta non-local 2025 2026" (only the local SQ paper and the 2026 preprints; nothing on size-s lower bounds), DataCite records
+of the 2026 manuscripts.
+
+Verdicts:
+- Theorem 1 for k >= 2 and Corollary 2: NEW AS FAR AS WE CAN TELL. They settle the goal of Chen–De–Lee–Servedio in a strong
+  form (exp(-n^{1/14}) instead of n^{-omega(1)} for size 2).
+- Theorem 1 for k = 1: KNOWN (Nazarov–Peres; De–O'Donnell–Servedio); the proof here is different (vanishing moments instead
+  of polynomials small on an arc).
+- Remark 2': an immediate consequence of QLB; not stated there; we found it nowhere else.
+- Proposition 3: elementary; it is the classical phase argument for homometric sets with an extra condition on first moments.
+  We found no statement of this form; we do not claim substance.
+- Lemma 4.4 (pigeonhole for {-1,0,1} sequences with s vanishing moments and length O(s^2 log s)): standard; compare
+  P. Borwein, T. Erdelyi, G. Kos, *Littlewood-type problems on [0,1]*, Proc. London Math. Soc. (3) 79 (1999), 22–46.
+
+Credit for the method: the cancellation along a tree of scales with sign patterns of vanishing moments, the parity expansion
+and the forced binary tree are taken from QLB, Sections 5–7; the use of the channel's own random shifts and of smooth position
+laws goes back to the mean-based lower bounds. New here: the reduction of a k-junta of the trace to positions with
+negative binomial increments, the clusters of trace positions and their shift by whole words, and the finite-difference
+estimates that make this work without hiding gadgets and without a surrogate space.
+
+## 8. Steps an auditor should attack hardest
+
+1. Lemma 4.10 (shift): that the class, the bad event and the value Xi are invariant; the role of positive weights in (iii);
+   that every point of the cluster stays inside I; that outside points never share a word of scale j-1 with the cluster.
+2. Lemma 4.11: that the evaluation points z_l are pairwise different over all (I, rho, l), so that their sum is bounded by a
+   full ell^1 norm; the interchange with the sum over a_+ in case (R1); the case (R2) with the tail factor Phi_h.
+3. Lemma 4.7 and Section 4.5: the definition of active children, that the active child of a singleton is signed, and that no
+   other factor contains the offset of a child of the singleton's vertex.
+4. Lemma 4.9: the virtual start cannot lie in C outside B, and the case of the virtual end.
+5. Lemma 4.2(c) (ell^1 bound through a convolution of i unimodal pieces; needs i <= m) and Lemma 4.3.
+6. Section 4.7: admissibility of the parameters, and the final simplification to exp(-n^{1/(7k)}).
+
+## 9. Proposed text for the sheet (LaTeX)
+
+```latex
+\subsection*{A restricted class: statistics of bounded size}
+A function of the trace has \emph{size at most $k$} if it depends on at most $k$ coordinates of the trace (padded by a
+blank symbol, or by zeros), at arbitrary positions. Chen, De, Lee and Servedio \cite{CDLS} proved that statistical-query
+algorithms whose queries depend on blocks of $\widetilde O(n^{1/5})$ \emph{consecutive} coordinates need tolerance
+$\exp(-\widetilde\Omega(n^{1/5}))$, and they asked to show that queries of size $2$ (two arbitrary coordinates) need
+tolerance $n^{-\omega(1)}$ \cite[Section~1.3]{CDLS}.
+
+\begin{theorem*}
+For every $q\in(0,1)$ there is $n_0(q)$ such that for all $n\ge n_0(q)$ and $1\le k\le \log n/(50\log\log n)$ there are words
+$x\ne y$ in $\{0,1\}^n$ with $|\E f(Y(x))-\E f(Y(y))|\le\exp(-n^{1/(7k)})$ for every function $f$ of size at most $k$ of the
+padded trace $Y$, with values in $[-1,1]$. Consequently, statistical-query algorithms with queries of size $k$ need tolerance
+below $\exp(-n^{1/(7k)})$; for $k=2$ below $\exp(-n^{1/14})$; and a statistical-query algorithm with tolerance
+$\exp(-(\log n)^A)$ must use queries of size at least $\min(\log n/(7A\log\log n),\log n/(50\log\log n))$.
+\end{theorem*}
+
+\noindent\emph{Idea of the proof.} A function of $k$ coordinates of the trace is an average, over the positions in $x$ of $k$
+retained letters, of a function of $k$ letters of $x$; these positions form a random walk with negative binomial steps that
+does not depend on $x$. The words are built on $b=\lceil\log_2(k+1)\rceil$ scales: a word of scale $j$ consists of a long run
+of plus-words of scale $j-1$, a short motif of plus- and minus-words with a sign pattern that has many vanishing moments, and
+another long run. Expanding products of letters along this tree, as in \cite{QLB}, every term that distinguishes $x$ from
+$y$ and involves fewer than $2^b$ letters contains a vertex with one signed child. Shifting the cluster of trace positions
+around that child by whole words changes only the sign factor, the conditional weight of the cluster is a product of two
+negative binomial factors, and the vanishing moments give the bound. No hiding gadgets are needed: the channel's own
+randomness hides the shifts. For $k=1$ this is the known bound for mean-based algorithms \cite{NP,DOS}.
+
+\noindent\emph{Status.} Complete proof in \texttt{targets/trace-reconstruction-order/constructor\_A.md} (not yet audited).
+It does not use the unrefereed manuscripts. New as far as we can tell for $k\ge2$. (The weaker statement that size-$2$ queries
+need tolerance $n^{-\omega(1)}$ also follows from the lower bound of \cite{QLB} by simulating the oracle with traces.)
+
+\noindent\emph{What remains open here.} Whether the tolerance $\exp(-n^{\Theta(1/k)})$ is the right order for size-$k$
+queries, and the least size of the queries of a quasipolynomial statistical-query algorithm (between $\log n/\log\log n$ and
+$(\log n)^{3+o(1)}$, the latter by \cite{UB1}).
+```
+
+Bibliography entry to update: \bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local
+statistical queries}, Approximation, Randomization, and Combinatorial Optimization (APPROX/RANDOM 2024), LIPIcs 317, Schloss
+Dagstuhl, 2024, 52:1--52:24, doi 10.4230/LIPIcs.APPROX/RANDOM.2024.52; arXiv:2407.11177.
 

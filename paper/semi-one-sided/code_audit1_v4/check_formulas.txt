@@ -1,0 +1,3 @@
+(1) 150 models: max mu_J/product (11.3) = 0.9937, max mu_J/(bound of Prop. 11.4) = 0.9213 (both must be <= 1)
+(2) 60 models: max of the two sides of (12.1), left/right = 1.0000 (must be <= 1)
+(3) floor((3/2)^j): p_i >= k_{i-3} for 6 <= i <= 399; 60 models: max product/((1+l) rho^{-3(1-nu)}) = 0.6209 (must be <= 1)

@@ -48,9 +48,9 @@ the \emph{centroid and an incentre} (the centre of a largest inscribed ball) rel
 width; for the width and the diameter the constant is $\frac{d-1}d$. Sharp constants for the distance between an \emph{incentre and the circumcentre} relative to
 the circumradius and the diameter (here the upper bounds are elementary or follow from an inequality of Dekster of 1985). For the \emph{centroid and the circumcentre}, relative to the circumradius, a sharp constant $c_d$ if the body has a half-turn
 symmetry or contains two antipodal points of its circumscribed sphere (in the second case one step of the proof is a computation in interval arithmetic for $3\le d<100$), and the bound
-$\sqrt{(d-1)/(d+1)}$ for all bodies. Older results: Steiner point versus centroid, width normalization, sharp constant $\frac{d-1}d$ in every
-dimension; Steiner point versus boundary centroid, $\frac12$ in the plane; mean-width constant $D_d/\gamma_d$ for the two centroids (upper bound conditional for
-$d\ge3$) --- see Section~\ref{sec:own}.
+$\sqrt{(d-1)/(d+1)}$ for all bodies. For the \emph{Steiner point}, relative to the directional width, sharp constants in every dimension: $\frac{d-1}d$ against the centroid and
+$\frac{2d-3}{2d-2}$ against the boundary centroid. For the \emph{centroid and the boundary centroid} the sharp constant $D_d/\gamma_d$ relative to the mean width (this follows from the known
+sharp constant $D_d$ for the diameter, for which we also have a complete proof) --- see Section~\ref{sec:own}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -89,7 +89,7 @@ $|c(\partial\Omega)-c(\Omega)|\le\frac16\,\mathrm{diam}\,\Omega\le\frac1{12}\,\m
 constants are sharp (thin isosceles triangles). Since the mean width of a planar convex body is its perimeter divided by
 $\pi$, the sharp constant for the mean width in the plane is $\pi/12$.
 \item \textbf{All dimensions, width and diameter.} Myroshnychenko--Ryabogin--Tatarko--Yaskin
-\cite[Theorem~1.1]{MRTY26}: for every convex body $K\subset\R^n$, $n\ge2$, and $u\in S^{n-1}$,
+\cite[Theorem~1.1]{MRTY26} (preprint of 8 November 2026, unrefereed, automated assistance disclosed by the authors): for every convex body $K\subset\R^n$, $n\ge2$, and $u\in S^{n-1}$,
 $\langle c(\partial K)-c(K),u\rangle\le D_nw_K(u)$ and $|c(\partial K)-c(K)|\le D_n\,\mathrm{diam}\,K$, with $D_n$ optimal in
 both, where
 \[
@@ -129,8 +129,8 @@ sharp lower bound for $r$ in terms of $R$ and $\diam K$ is known for $d=2$ (Sant
 \cite[Theorem~1.1]{BGR25}). For a triangle and the circle through its vertices $|i-o|^2=R^2-2Rr$ (Chapple, Euler). For a simplex in $\R^d$ and the sphere through its
 vertices the inequality $|i-o|^2\le(R-dr)(R+(d-2)r)$ is due to Grace and to Danielsson for $d=3$ and was conjectured by Egan for $d\ge4$; a proof is given in the preprint
 \cite{Dro23}.
-\item \textbf{What the literature leaves open.} The sharp constant for the mean width when $d\ge3$ (it is finite for each $d$, since the mean
-width is at least a dimensional constant times the diameter), and sharp bounds for other pairs of distinguished points
+\item \textbf{What the literature leaves open.} The sharp constant for the mean width when $d\ge3$ is not stated there (it follows from \cite{MRTY26}, see
+Theorem~\ref{t:cc}). Open are sharp bounds for other pairs of distinguished points
 in dimension $d\ge3$ and, beyond \cite{Egg69,Dut76,Sco89} and the consequence for the incentre and the circumcentre just mentioned, in the plane. We found no further
 results on these. Several of these pairs are settled in Section~\ref{sec:own}.
 \item \textbf{Most recent confirmation of openness:} the concluding remark of \cite{NRY25} quoted above; the November 2026
@@ -350,6 +350,83 @@ The computation for $d<100$ was carried out with three programs that were writte
 sharpness of the two constants in Theorem~\ref{t:io} for $d\ge3$ (for $d=2$ thin isosceles triangles show it, by Euler's formula); Theorem~\ref{t:go} for $d\ge3$; Theorem~\ref{t:anti}; and the two remarks. The inequality of Minkowski and Radon alone gives the constant $\frac d{d+1}$ in place of
 $\frac{d-1}d$ in the first inequality of Theorem~\ref{t:gi} and in place of $\sqrt{(d-1)/(d+1)}$ in Theorem~\ref{t:go}(c); so the gain in (c) is only of second order in $\frac1d$.
 
+\subsection*{Steiner point, centroid and boundary centroid in every dimension}
+\emph{Notation.} $c(K)$ is the centroid and $c(\partial K)$ the boundary centroid, that is, the centroid of the surface measure of $\partial K$. Let $\sigma$ be the rotation invariant probability
+measure on the unit sphere. For almost every unit vector $\theta$ there is exactly one point $x(\theta)\in K$ with $\ip{x(\theta)}\theta=h_K(\theta)$, and $s(K)=\int x(\theta)\,d\sigma(\theta)$ is the
+\emph{Steiner point}. $D_d$ is the constant of Section~\ref{sec:prev}.
+
+\begin{theorem}[Steiner point and boundary centroid]\label{t:sb}
+Let $d\ge2$. For every convex body $K\subset\R^d$ and every unit vector $u$
+\[
+|\ip{s(K)-c(\partial K)}u|<\tfrac{2d-3}{2d-2}\,w_K(u),
+\]
+and the constant is sharp for every $d\ge2$. More precisely, let $\{\ip xu:x\in K\}=[0,1]$, and let $T\in[0,1]$ be the smallest number such that all widths of the sections $K\cap\{\ip xu=t\}$ in
+directions orthogonal to $u$ are nonincreasing functions of $t\in[T,1]$. Then $\ip{s(K)}u\le\frac{1+T}2$ and $\ip{c(\partial K)}u\ge\frac T{2(d-1)}$.
+\end{theorem}
+\noindent The proof gives a little more: $\ip{c(\partial K)}u\ge\frac\tau{2(d-1)}$ if the width of the sections in \emph{one} direction is nondecreasing on $[0,\tau]$, $0<\tau\le1$.
+
+\begin{theorem}[centroid and boundary centroid]\label{t:cc}
+Let $d\ge2$. For every convex body $K\subset\R^d$
+\[
+|c(\partial K)-c(K)|\le D_d\,\diam K\qquad\text{and}\qquad|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\overline w(K).
+\]
+Both constants are sharp for every $d\ge2$.
+\end{theorem}
+\noindent The first inequality in Theorem~\ref{t:cc} is not new: it is due to \cite{NRY25} for $d=2$ and to \cite[Theorem~1.1]{MRTY26} for $d\ge3$. For $d=3$ the second constant is
+$2-\frac23\sqrt6=0.3670\ldots$.
+
+\smallskip\emph{Proof of Theorem~\ref{t:sb}.} Let $n=d-1$. After a similarity, $u=e_1$ and $K$ has the projection $[0,1]$ on the first axis. We write points as $(t,y)$ with the \emph{height} $t\in\R$ and
+$y\in\R^n$, and $K_t=\{y:(t,y)\in K\}$. For a unit vector $\omega\in\R^n$ let $w_\omega(t)=\varrho(t)-\lambda(t)$ with $\varrho(t)=\max_{K_t}\ip\cdot\omega$ and $\lambda(t)=\min_{K_t}\ip\cdot\omega$; $\varrho$ and
+$w_\omega$ are concave and $\lambda$ is convex. Let $P\subset\R^n$ be the projection of $K$ along $e_1$. For $y\in P$ let $h_1(y)\le h_2(y)$ be the smallest and the largest height of a point of $K$ above $y$.
+For $a\in\R^n$ let $K^a=\{(t,y+ta):(t,y)\in K\}$; the sections of $K^a$ are translates of the sections of $K$.
+
+\emph{Step 1: chords in all directions.} \emph{If $\int_P(h_1+h_2-2\beta)\,dy\ge0$ holds for all bodies $K^a$ in place of $K$, then $\ip{c(\partial K)}{e_1}\ge\beta$.} Let $\nu(x)$ be the normal of $\partial K$ at $x$. For a unit vector $\theta$ the integral
+$\int_{\partial K}(x_1-\beta)|\ip{\nu(x)}\theta|\,dS(x)$ is equal to the integral, over the projection of $K$ to $\theta^\perp$, of the sum of the two values of $x_1-\beta$ at the end points of the chord parallel to
+$\theta$. The mean of $|\ip{\nu}\theta|$ over $\theta$ does not depend on $\nu$. If $\theta=(\theta_1,\theta')$ and $\theta_1\ne0$, then the map $(t,y)\mapsto(t,y-t\theta'/\theta_1)$ keeps the heights and makes the chords parallel to
+$e_1$. So the integral is a positive multiple of $\int_P(h_1+h_2-2\beta)\,dy$ for $K^a$, $a=-\theta'/\theta_1$. Now integrate over $\theta$.
+
+\emph{Step 2: one shadow.} \emph{If $w_\omega$ is nondecreasing on $[0,1]$ for some $\omega$, then $\int_P(h_1+h_2)\,dy\ge\frac{|P|}n$.} If $\varrho$ is not nondecreasing, then it is strictly decreasing near $1$, and so is
+$\lambda=\varrho-w_\omega$; since $\lambda$ is convex, it is decreasing on $[0,1]$, and we replace $\omega$ by $-\omega$. So let $\varrho$ be nondecreasing. Put $m=\min\lambda=\lambda(t_0)$, $W=w_\omega(1)>0$ and
+$\kappa=\lambda(1)-m$. Then $\max_P\ip\cdot\omega=\varrho(1)=m+\kappa+W$. We have $\varrho(t)\le m+W+\kappa t$: for $t\ge t_0$ this follows from $\lambda(t)\le m+\kappa t$ (convexity) and $w_\omega\le W$, and for
+$t<t_0$ from $\varrho(t)\le\varrho(t_0)\le m+W$. Since $y\in K_t$ for $t=h_1(y)$, $\kappa h_1(y)\ge\ip y\omega-m-W$. Let $P_1$ and $P_2$ be the parts of $P$ where $\ip y\omega\le m+W$ and $\ip y\omega\ge m+W$. By the
+inequality of Minkowski and Radon the mean over $P_2$ of an affine function with the range $[0,1]$ is at least $\frac1{n+1}$; so $\int_Ph_1\,dy\ge\frac{|P_2|}{n+1}$ (if $\kappa=0$, then $|P_2|=0$). Next, choose $a,a'\in K_1$ with $\ip{a-a'}\omega=W$. Let
+$Z\subset\omega^\perp$ be the projection of $P$ along $a-a'$, and let $p(z)$ be the length of the fibre of $P$ over $z\in Z$ divided by $|a-a'|$. Then $|P|=W\int_Zp\,dz$, and $|P_1|\le W|Z|$ because $\ip\cdot\omega$ varies by at most $W$ on $P_1$. The function $h_2$ is concave
+and nonnegative, and $h_2=1$ on $[a',a]$; so $\{h_2\ge t\}\supset(1-t)P+t[a',a]$. This set has the volume $W(1-t)^{n-1}\int_Z\bigl((1-t)p(z)+t\bigr)dz$. We integrate over $t\in[0,1]$:
+\[
+\int_Ph_2\,dy\ge\frac{|P|}{n+1}+\frac{W|Z|}{n(n+1)}\ge\frac{|P|}{n+1}+\frac{|P_1|}{n(n+1)} .
+\]
+With the bound for $h_1$ the sum is at least $\frac{|P|}{n+1}+\frac{|P_1|+|P_2|}{n(n+1)}=\frac{|P|}n$.
+
+\emph{Step 3: the boundary centroid.} Let $T>0$ and $\beta=\frac T{2n}$. There is an $\omega$ for which $w_\omega$ is nondecreasing on $[0,T]$: for every $T'<T$ some width is not nonincreasing on
+$[T',1]$, so by concavity it is nondecreasing on $[0,T']$; let $T'\to T$. Let $Q=K\cap\{x_1\le T\}$. By Steps~1 and~2 for the body
+$T^{-1}Q$, $\int_{\partial Q}(x_1-\beta)\,dS\ge0$. If $T<1$, the surfaces $\partial K$ and $\partial Q$ differ by the part of $\partial K$ above the height $T$ and by $\{T\}\times K_T$. The first set has at least the area of the
+second one, because its projection along $e_1$ contains the interior of $K_T$, and $x_1-\beta\ge T-\beta\ge0$ there. So $\int_{\partial K}(x_1-\beta)\,dS\ge0$.
+
+\emph{Step 4: the Steiner point.} It is enough that $x(\theta)_1+x(-\theta)_1\le1+T$ for almost all $\theta$; this is clear if $x(-\theta)_1\le T$. Let $\theta=(\cos\psi,\omega\sin\psi)$ with $\sin\psi>0$ and $\cos\psi\ge0$. Then $x(\pm\theta)_1$ are the
+maximizers of the concave functions $H_+=t\cos\psi+\varrho\sin\psi$ and $H_-=-t\cos\psi-\lambda\sin\psi$. If $x(-\theta)_1>T$, then $H_-$ is nondecreasing on $[T,x(-\theta)_1]$, while $H_++H_-=w_\omega\sin\psi$ is
+nonincreasing there. So $H_+$ is nonincreasing on this interval, hence on $[T,1]$, and $x(\theta)_1\le T$.
+
+\emph{Step 5: conclusion.} $\ip{s(K)-c(\partial K)}{e_1}\le\frac{1+T}2-\frac T{2(d-1)}\le\frac{2d-3}{2d-2}$, and the reflection $x\mapsto e_1-x$ gives the other sign. For $d\ge3$ equality requires $T=1$ and
+$\ip{s(K)}{e_1}=1$, but $x(\theta)_1$ is close to $0$ for $\theta$ near $-e_1$. (For $d=2$ the inequality in Step~4 is strict on a set of positive measure if $T>0$; if $T=0$, then $\ip{c(\partial K)}{e_1}>0$.) The constant is sharp for $d\ge3$: let
+\[
+V_N=\{(t,y,z)\in\R\times\R^{d-2}\times\R:\ 0\le t\le1,\ |y|\le N(1-t),\ |z|\le N^3+N^2t\},\qquad N\to\infty .
+\]
+If $|\theta_z|>(N+1)/N^2$, then $x(\theta)_1=1$; so $\ip{s(V_N)}{e_1}\to1$. The surface measure is concentrated on the base $\{t=0\}$ and on $\{|y|=N(1-t)\}$, which have asymptotically equal areas, and the second part
+has its centroid at the height $\frac1{d-1}$; so $\ip{c(\partial V_N)}{e_1}\to\frac1{2(d-1)}$. For $d=2$ take $\{0\le t\le1,\ |z|\le N^2+Nt\}$. $\square$
+
+\smallskip\emph{Theorem~\ref{t:cc}, main steps.} As in Step~1, $\ip{c(\partial K)}{e_1}$ is an average of the mean values over $P$ of $m=\frac12(h_1+h_2)$ for the bodies $K^a$, while
+$\ip{c(K)}{e_1}=\int_PLm\,dy\big/\int_PL\,dy$, $L=h_2-h_1$, for each of them. So it is enough to compare these two numbers for one shadow. The localization lemma of Lov\'asz and Simonovits \cite[Lemma~2.1]{KLS95}
+reduces this to the following inequality on $[0,1]$ with the probability density proportional to $\ell^{d-2}$, $\ell\ge0$ affine: $\operatorname{Cov}(L,m)\le D_d\,\mathbb E L$ if $h_1$ is convex, $h_2$ is concave and
+$0\le h_1\le h_2\le1$. If $A$ is the affine function with the values of $h_2$ at the end points, then $A-h_1$ and $h_2-A$ are concave and nonnegative. The first one is treated by $\operatorname{Cov}(f,A)\le D_d\,\mathbb E f$ for
+concave $f\ge0$ (for $f(t)=t$ this is the definition of $D_d$). For the second one the functional $\frac12\operatorname{Var}f+D_d\,\mathbb E f$ is convex, and this reduces the claim to functions
+$1-h_2$ that are sums of two hinge functions. The second inequality of the theorem follows from the first one because $K$ contains a segment of length $\diam K$, so $\overline w(K)>\gamma_d\diam K$. Both constants are attained
+in the limit for the bodies of \cite[\S4]{MRTY26}. The proof was written before we read the text of \cite{MRTY26}; it turned out to follow the same route.
+
+\smallskip\noindent\emph{How it was checked, and what is new.} Both theorems were proved twice, the second time from the statements alone and with different arguments. In the second proof of Theorem~\ref{t:sb} the volumes of
+the projections of $K\cap\{x_1\ge t\}$, $0\le t\le T$, are compared directly, without the cut in Step~3; in the second proof of Theorem~\ref{t:cc} the reduction to one dimension is proved in full, and the inequality on
+$[0,1]$ is obtained from a maximum over a family of functions with two parameters. As far as we know Theorem~\ref{t:sb} is new. (The case $d=2$, the bound for the Steiner point and the sharpness for $d\ge3$ are in the paper
+quoted below.) In Theorem~\ref{t:cc} only the statement on the mean width is not in the literature as far as we know, and it is an immediate consequence of the bound by the diameter.
+
 \subsection*{Older results: the Steiner point and the mean width}
 \begin{quote}
 Let $s(K)$ be the Steiner point, $c(K)$ the centroid and $c(\partial K)$ the boundary centroid of a convex body $K\subset\R^d$, and $w_K(u)$ its
@@ -363,14 +440,9 @@ and the constant $\frac{d-1}{d}$ is sharp (thin wedges over an edge); it is not 
 largest time at which a width of the cross-sections $K\cap\{\langle x,u\rangle=t\}$ peaks, then $\langle s(K),u\rangle\le\frac{1+T}2$ and
 $\langle c(K),u\rangle\ge\frac Td$. As far as we know this is new.
 
-\textbf{Steiner point and boundary centroid.} In the plane the sharp constant is $\frac12$; for $d\ge3$ it lies in $[\frac{2d-3}{2d-2},1]$
-(and, conditionally on the 2026 preprint of Myroshnychenko--Ryabogin--Tatarko--Yaskin, below $\frac{d-1}d+D_d$, e.g.\ $\le0.8501701$ for
-$d=3$). For bodies of revolution the sharp constant is $\frac12$ in every dimension.
+\textbf{Bodies of revolution.} For the Steiner point and the centroid of a body of revolution the sharp constant is $\frac12$ in every dimension.
 
-\textbf{Mean width.} $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\overline w(K)$, where $\gamma_d$ is the mean width of a unit segment;
-the constant $D_d/\gamma_d$ cannot be improved (explicit thin bodies, unconditional), and the upper bound holds whenever
-$|c(\partial K)-c(K)|\le D_d\,\mathrm{diam}\,K$, which is \cite[Theorem~1.1]{MRTY26} (unrefereed) for $d\ge3$ and \cite{NRY25} for $d=2$. For
-$d=3$ this gives $2-\frac23\sqrt6$. Unconditionally the sharp constant is of order $\sqrt d$.
+\textbf{Mean width.} The constant $D_d/\gamma_d$ in Theorem~\ref{t:cc} is of order $\sqrt d$.
 \end{quote}
 
 \subsection*{What remains open}
@@ -380,18 +452,19 @@ contains two antipodal points of its circumscribed sphere (Theorem~\ref{t:anti})
 \item[(2)] The sharp bounds for the centroid and the circumcentre relative to the diameter, if $d\ge3$, and relative to the mean width.
 \item[(3)] The boundary centroid against the incentre or the circumcentre, and the Steiner point against the circumcentre; the Steiner point against the incentre, except for the directional width in
 dimension $d\ge3$.
-\item[(4)] The constant for the Steiner point and the boundary centroid relative to the directional width for $d\ge3$ (reduced to an explicit lemma on cross-sections); the Steiner point against the
-two centroids relative to other sizes; an unconditional proof of the mean-width constant for the two centroids for $d\ge3$.
+\item[(4)] The Steiner point against the two centroids relative to other sizes than the directional width.
 \end{itemize}
 Not treated here: the directional width for the pairs (centroid, circumcentre) and (incentre, circumcentre), and the mean width for the pair (incentre, circumcentre).
 
 \medskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\medskip\noindent Audit records: \texttt{targets/centroid-circumcentre/AUDIT.md} (new results; the two complete proofs of Theorem~\ref{t:anti} and the programs are in the same folder),
+\medskip\noindent Audit records (complete proofs and programs are in the same folders):\\
+\texttt{targets/centroid-circumcentre/AUDIT.md} (Theorems~\ref{t:gi}--\ref{t:anti}),\\
+\texttt{targets/centroid-circumcentre-2/AUDIT.md} (Theorems~\ref{t:sb} and~\ref{t:cc}),\\
 \texttt{targets/centers-mean-width/AUDIT.md} (older results).
 
 \noindent Paper on the older results: Curated by Paata Ivanisvili, \emph{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width
-bounds} (\texttt{paper/centers-mean-width/main.pdf}, 18~pp.; paper final, passed two independent paper audits).
+bounds} (\texttt{paper/centers-mean-width/main.pdf}, 19~pp.; paper final, passed two independent paper audits; Version~1.2 has an added note on Theorems~\ref{t:sb} and~\ref{t:cc}, which was not part of the audits).
 
 \begin{thebibliography}{MRTY26}
 \bibitem[BCP97]{BCP97} M.~Baronti, E.~Casini, P.~L.~Papini, \emph{Centroids, centers, medians: what is the difference?},
@@ -409,6 +482,8 @@ no.~2, 97--99, DOI 10.1007/BF01098739.
 \textbf{21} (1969), 125--136.
 \bibitem[GMR26]{GMR26} B.~Gonz\'alez Merino, B.~Mar\'in Gimeno, M.~Runge, \emph{On the Perelman--Pukhov quotient of successive radii: better and
 asymptotically optimal bounds}, arXiv:2606.30241 (2026).
+\bibitem[KLS95]{KLS95} R.~Kannan, L.~Lov\'asz, M.~Simonovits, \emph{Isoperimetric problems for convex bodies and a localization lemma}, Discrete Comput. Geom.
+\textbf{13} (1995), 541--559.
 \bibitem[MRTY26]{MRTY26} S.~Myroshnychenko, D.~Ryabogin, K.~Tatarko, V.~Yaskin, \emph{The sharp bound on the distance
 between the centers of mass of a convex body and its boundary}, arXiv:2611.11635 (2026).
 \bibitem[MSW10]{MSW10} M.~Meyer, C.~Sch\"utt, E.~M.~Werner, \emph{A convex body whose centroid and Santal\'o point are far

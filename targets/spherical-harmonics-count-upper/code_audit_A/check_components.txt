@@ -1,0 +1,10 @@
+n | random harmonics: max N, bound n/sin(theta_n) (odd: 1+(n-1)/sin); max length/(2 pi n); min component length/(2 pi sin theta_n); parity ok; odd n: longest component/(2 pi)
+  2 |    2      2.45   0.9980   1.0000   True   
+  3 |    3      4.16   0.9048   1.0040   True   1.001
+  4 |    6      7.87   0.8494   1.0036   True   
+  5 |    7     10.46   0.8332   1.0024   True   1.021
+  6 |    8     16.61   0.8050   1.0115   True   
+  8 |   14     28.67   0.8030   1.0069   True   
+ 11 |   19     49.19   0.7588   1.0083   True   1.158
+ 14 |   24     84.82   0.7463   1.0074   True   
+ 20 |   40    170.90   0.7398   1.0051   True   

@@ -1,0 +1,2 @@
+/agent/repos/nazarov-problems/targets/riesz-forms-higher-degree/code_blind_A/check_R3_R4.py:10: RuntimeWarning: divide by zero encountered in log1p
+  L = np.log1p(r * r - 2 * r * c)

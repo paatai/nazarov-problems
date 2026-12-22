@@ -44,7 +44,7 @@ answers their Question~1 in \cite{BMM25}.
 \emph{(C) Fields with a bounded spectral density} $\rho$ (precisely: $\sum_{z\in\Z^d}\sup_{z+[0,1]^d}\rho<\infty$; the covariance need not be integrable): at every level the variance of both
 counts in a cube or ball of size $R$ has exactly the order $R^d$, and the counts are asymptotically normal. For the nodal set, and at every level if $\rho$ is continuous at $0$, the variance is
 $\sigma^2$ times the volume, up to $o(R^d)$, with $\sigma^2>0$. So for these fields Question~2 has the expected answer, and Question~1 of \cite{BMM25}, whether $\sigma^2>0$, is answered with yes.
-\emph{Further results:} for some non-isotropic plane waves the variance at the nodal level is at least $c\,R^3$, so the assumptions of Theorem~1 of \cite{Sod16} do not
+\emph{Further results:} for some non-isotropic plane waves the variance at the nodal level is at least $c\,R^3$, and in squares it has exactly this order, so the assumptions of Theorem~1 of \cite{Sod16} do not
 imply the volume order that Question~2 expects; for white-noise fields whose covariance is regularly varying with index $\alpha\in(0,d)$ the variance is at least
 $cR^{2d-\alpha}L(R)$, its exact order under mild extra conditions, at every sufficiently high level; for the number $N(R)$ of
 nodal components of the random plane wave in the disc of radius $R$, whose mean is $\sim\nu_0\pi R^2$, the probability of
@@ -778,7 +778,7 @@ Theorem~B. For these fields there is a different proof, sketched below.
 \end{itemize}
 The fields $F_a$ satisfy all assumptions of Theorem~1 of \cite{Sod16}. So by (13) these assumptions do not imply a variance of volume order,
 not even at the nodal level; at levels $\ell\ne0$ this was known for the random plane wave \cite{BMM22}. For squares in place of discs,
-\cite[Theorem~4]{BMM25} gives the upper bound $CR^{7/2}$ for every $F_a$.
+\cite[Theorem~4]{BMM25} gives the upper bound $CR^{7/2}$ for every $F_a$; in (19) this is lowered to $CR^3$.
 \end{quote}
 
 \noindent\emph{Proof in brief of (13)--(15).}
@@ -835,6 +835,20 @@ The details are the same as for random spherical harmonics (problem N096, Theore
 \noindent\emph{Novelty and credit for (16).} New as far as we can tell; the best bound in the literature is $R^{7/2}$ \cite[Corollary~2]{BMM25}. The cancellation in the order $2$ is known for functionals
 of spherical harmonics \cite{GMPPS25}. For the expansion of a component count in chaoses with a leading term that cancels at the symmetric level see \cite{MM25}.
 
+\begin{quote}
+\textbf{Partial result (Q2, waves with a density on the sphere, every dimension and every level): upper bound.}
+\begin{itemize}
+\item[(19)] Let $d\ge2$, let $a\ge0$ be a bounded function on the unit sphere of $\R^d$ with $a(-\omega)=a(\omega)$ whose support is the whole sphere, and let $F$ be the stationary centred
+Gaussian field on $\R^d$ with the spectral measure $a(\omega)\,d\omega$. Let $N(R)$ be the number of components of $\{F=\ell\}$, or of $\{F\ge\ell\}$, contained in a cube of side $R$. For every $\ell\in\R$ there is $C$ with
+$\operatorname{Var}N(R)\le C\,R^{d+1}$ for all $R\ge1$. So for the plane waves $F_a$ to which (13) applies the number of nodal components in squares of side $R$ has a variance of exact order $R^3$.
+\end{itemize}
+\end{quote}
+\noindent\emph{Proof in brief of (19).} As in the first three steps of the proof of Theorem~C, the derivative of the smoothed count in a direction $h$ of the Cameron--Martin space is at most the sum over the unit cubes $Q$ of $\sup_Q|h|$ times the conditional density of the critical points at the
+level in $Q$, and the sum of the squares of these densities has a mean of order $R^d$, uniformly up to an integrable singularity in the smoothing parameter. Here $\sum_Q\sup_Q|h|^2\le C\int_{|x|\le CR}|h|^2dx\le C'R\,\|a\|_\infty\|h\|^2$ for the cubes $Q$ that meet the cube of side $R$:
+$h$ solves $\Delta h=-h$, and the second inequality is that of Agmon and H\"ormander for Fourier transforms of measures on the sphere. So one power of $R$ is added to the volume $R^d$. For the lower bound in squares note that the proof of (13) changes the spectral density by a relative amount
+$R^{-1/2}$ at a bounded cost for the law of the field in a disc; a square of side $R$ lies in a disc of radius $R$, and $\E N=\nu(a)R^2+O(R)$ holds for squares \cite[Proposition~1.1]{KW18}.
+\emph{Novelty.} New as far as we can tell, except for $d=2$ and the isotropic wave, where the bound is contained in Theorem~A; before: $R^{(3d+1)/2}$ for the isotropic wave \cite[Corollary~2]{BMM25}.
+
 \noindent\emph{What remains.}
 \begin{itemize}
 \item For the random plane wave, the order of the variance at the exceptional levels of Theorem~A, above all at the nodal level, which is the case of Question~2. At the
@@ -842,7 +856,7 @@ nodal level we only know that $\operatorname{Var}N(R;F)$ is at least $c\,R$ (11)
 By (14), a non-zero second variation of $\nu(a)$ at $a=1$ would give the lower bound $cR^2$. For the exceptional levels $\ell\ne0$ we have no lower bound. Is the set of exceptional levels finite?
 \item In (17): the removal of the logarithm; a lower bound $e^{-C\varepsilon^pR}$ with a definite $p$ for the upper tail; bounds for all $R\ge1$. (A bound
 $C\exp(-c\,\varepsilon^pR)$ for all $R\ge1$ and $\varepsilon\in(0,1)$ gives $\operatorname{Var}N(R)\le C'R^{4-2/p}$; for $p<\frac43$ this would improve (16).)
-\item For the waves $F_a$ in (13), the order of the variance; it is at least $R^3$, and for squares at most $R^{7/2}$.
+\item For the waves $F_a$ in (13), the leading constant of the variance. The order is $R^3$ in squares by (13) and (19); for discs only the lower bound is written out. For waves in dimension $d\ge3$ we have only the upper bound (19).
 \item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
 (7), the cell-by-cell bounds behind (1) cannot give it.
 \item For fields with integrable covariance that Theorem~C does not cover, the asymptotics of the variance in balls (the theorem of \cite{BMM25} is about boxes).
@@ -862,7 +876,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
 \texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
 \texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}; item (16):
-\texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md}; Theorem~C: \texttt{targets/nodal-variance-general/AUDIT.md}, part N225 (hostile audits and blind reconstructions, December 2026; in Theorem~C the case of balls, and the case of a density without a lower bound on an open set, have complete proofs in the audit report \texttt{audit\_hostile\_A3.md}, Section~6, that were checked by one person only).\\
+\texttt{targets/nodal-variance-cubic/AUDIT.md}; items (17)--(18): \texttt{targets/plane-wave-concentration-exponent/AUDIT.md}; item (19): \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; Theorem~C: \texttt{targets/nodal-variance-general/AUDIT.md}, part N225 (hostile audits and blind reconstructions, December 2026; in Theorem~C the case of balls, and the case of a density without a lower bound on an open set, have complete proofs in the audit report \texttt{audit\_hostile\_A3.md}, Section~6, that were checked by one person only).\\
 Paper on Theorem~B and items (11), (13) and (14): Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields} (\texttt{paper/nodal-count-variance-lower/main.pdf}, 21~pp.; paper final, passed two independent paper audits). It proves Theorem~B for fields with $C^2$ paths, and (11) also for squares. For $d=1$ it refers to a theorem of E.~V.~Slud (Ann.\ Probab.\ \textbf{22} (1994), 1355--1380, Theorem~3.1), which contains the positivity of $\sigma^2$.\\
 Paper on Theorem~A and item~(16): Curated by Paata Ivanisvili, \emph{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics} (\texttt{paper/nodal-count-variance-upper/main.pdf}, 20~pp.; paper final, passed two independent paper audits). It proves Theorem~A without percolation theory and with an error term: the variance is $\frac{\ell^2\nu'(\ell)^2}{2\pi}R^3\iint_{\Omega\times\Omega}\frac{dx\,dy}{|x-y|}+O(R^{5/2}(\log R)^2)$. It also names two preprints of June 2026 in which the same scaling limit is found for local functionals of the random plane wave at levels $\ell\ne0$: L.~Gass, G.~Peccati, M.~Stecconi, arXiv:2606.07842 (area, length, critical points), and D.~Beliaev, A.~Hegde, arXiv:2606.15630 (area).\par}
 

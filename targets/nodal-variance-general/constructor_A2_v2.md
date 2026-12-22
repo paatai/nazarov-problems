@@ -370,3 +370,16 @@ As in [I], and
 - [Sz] G. Szegő, *Orthogonal Polynomials*, 4th ed., Amer. Math. Soc., 1975.
 - [Pom] C. Pommerenke, *Über die Gleichverteilung von Gitterpunkten auf m-dimensionalen Ellipsoiden*, Acta Arith. 5 (1959), 115–125.
 - [NL6] `targets/nodal-variance-lower/constructor_A6.md`.
+
+---
+
+## Errata after the audit
+
+22 December 2026. No proof is changed (audit: `audit_hostile_B.md`; blind reconstruction: `blind_reconstruction_B.md`, all statements VALID).
+
+1. (F1) Theorem 8(b), Lemma 6.2: the number $\nu(F)$ is quoted from [NS16, Theorem 1], which assumes that the spectral measure has no atoms. The proofs use only $\liminf_{R\to\infty}R^{-m}\mathbb EN_R(F)>0$. Read the hypothesis "$\nu(F_p)>0$" in this sense; then no condition on atoms is needed.
+2. (F2) Section 10, Remark (2), Section 11, item 4, and Section 14 (N225): the exact order $R^3$ for the waves $F_a$ is proved in *squares*. The upper bound is Theorem 12(c). For the lower bound: the proof of item (13) of the sheet N225 changes the spectral density by a relative amount $R^{-1/2}$ at a bounded cost for the law of the field in a disc; a square of side $R$ lies in a disc of radius $R$, and $\mathbb EN=\nu(a)R^2+O(R)$ holds in squares too.
+3. Theorem 6(a), second statement: $(\mathrm S1)_3$ and $(\mathrm S2)$ suffice for $\operatorname{Var}N(f_L)=o(L^{2m})$ (`blind_reconstruction_B.md`, Section 5.3).
+4. Theorem 6(c): "for all $L$" means for all $L$ of the index set, which begins at some $L_0(X)$. Theorem 8(a): $L_0$ depends also on $L_1$ and on the rate of $\kappa_L^0\to0$. Section 7.3(b): replace $X_L$ by a Borel subset of almost the same measure.
+5. Section 14: the item number (17) of the sheet N225 is no longer free, and part (a) of the text proposed there is contained in Theorem C of that sheet.
+6. References: the paper of C. Pommerenke has the pages 227–257.

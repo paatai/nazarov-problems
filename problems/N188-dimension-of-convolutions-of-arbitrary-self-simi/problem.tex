@@ -25,7 +25,7 @@
 \sloppy
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; convolutions and projections of self-similar measures; $L^q$ dimensions).\\
-\textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``General self-similar sets'' (p.~19 of arXiv v1).\\
+\textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``General self-similar sets'' (pp.~18--19 of arXiv v1).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: for the correlation dimension $D$ the answer is no under the usual non-resonance condition. Let $\lambda_i$ and $\lambda'_j$ be the contraction ratios of the two systems. The identity $D(\mu*\mu')=\min(D(\mu)+D(\mu'),1)$ can fail although $\log\lambda_i/\log\lambda'_j$ is irrational for some $i,j$ (the condition used for sets in \cite{PS}), and it can fail although $\log\lambda_i/\log\lambda'_j$ is irrational for all $i,j$. In both cases $\mu$ and $\mu'$ can be normalized Hausdorff measures on strongly separated self-similar sets.
 
@@ -40,7 +40,7 @@ C = \bigcup_{i=1}^m f_i(C).
 \]
 If all the $\lambda_i$ coincide, we say that $C$ is an homogeneous self-similar set. It is not hard to see that the proof of Theorem~1.1 extends, with minor modifications, to the restrictions of Hausdorff measure to pairs $C, C'$ of homogeneous self-similar sets satisfying the strong separation condition. In the case of sets, it is possible to reduce the general self-similar case to the homogeneous one, by observing that any self-similar set contains an homogeneous one of arbitrarily close dimension; see [PS, Proposition~6]. However, for measures such reduction does not work, and we do not know if Theorem~1.1 is valid for measures on arbitrary self-similar measures.
 \end{quote}
-\noindent --- \cite[Section~5, p.~19]{NPS}; [PS] $=$ \cite{PS}. (``for measures on arbitrary self-similar measures'' is in the original.)
+\noindent --- \cite[Section~5, pp.~18--19]{NPS}; [PS] $=$ \cite{PS}. (``for measures on arbitrary self-similar measures'' is in the original.)
 
 \noindent\emph{Notation and Theorem~1.1 of \cite{NPS}.} For $0<a<1/2$ let $C_a=\{(1-a)\sum_{j\ge0}\omega_ja^j:\omega_j\in\{0,1\}\}$, let $\mu_a$ be the law of $(1-a)\sum_j\omega_ja^j$ with i.i.d.\ fair bits $\omega_j$, $d_a=\dim_H C_a=\log2/\log(1/a)$, $S_\lambda(x)=\lambda x$ and $\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1})$. For a Borel measure $\nu$ put $\mathcal C_\nu(r)=\int\nu(B(x,r))\,d\nu(x)$; the correlation dimension is $D(\nu)=\lim_{r\downarrow0}\log\mathcal C_\nu(r)/\log r$ when the limit exists (lower/upper versions with $\liminf$/$\limsup$). \textbf{Theorem~1.1:} if $\log b/\log a\notin\mathbb Q$, then $D(\nu^\lambda_{a,b})=\min(d_a+d_b,1)$ for all $\lambda\neq0$; hence also the Hausdorff and packing dimensions of $\nu^\lambda_{a,b}$ equal $\min(d_a+d_b,1)$.
 

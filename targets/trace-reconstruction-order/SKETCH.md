@@ -153,3 +153,10 @@ sigma exists with L ~ s^2 log s (elementary; replaces Borwein–Erdelyi–Kos).
 - Secondary: Proposition "rigid pairs" (two distinct finite 0/1 sequences cannot have all pair products with equal zeroth
   and first moments), full proof via |F|^2 = |G|^2 and equal phase derivatives on the circle.
 Now writing blind_statements_A.md and constructor_A.md.
+
+### 4.2 Progress (06:01 PT)
+- blind_statements_A.md written (Theorem 1, Corollary 2, Proposition 3; definitions of padded trace, size, size-k SQ).
+- constructor_A.md: claims, ledger, idea, complete proofs of Theorem 1 and Corollary 2 (Sections 4.1–4.8) written.
+  One fix made while re-reading: Lemma 4.10 needs c_V(a) in [0, L) (otherwise the summand is 0 anyway).
+- Next: Section 5 (Proposition 3 and what it says about QLB-type constructions; where the cube sits in UB1), Sections 6–9
+  (bearing on the question, literature, weakest steps, sheet text); then a hostile re-reading and MAIN_READY.txt.

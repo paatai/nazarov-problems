@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `nodal-variance-general` (N094; N225, Question 2)
 
-This file has one part for each record. Part N225 concerns the supplement `constructor_A3.md`. A part N094 for `constructor_A_v2.md` and `constructor_A2_v2.md` is added when these files are recorded.
+This file has one part for each record. Part N225 concerns the supplement `constructor_A3.md`; part N094 concerns `constructor_A_v2.md` and `constructor_A2_v2.md`.
 
 ---
 
@@ -51,3 +51,80 @@ F ≢ 0 is a centred stationary Gaussian field on ℝ^m, m ≥ 2, with C³ paths
 - **N225 stays partial.** Open: the order of the variance of the nodal count of the random plane wave (between cR and CR^(5/2)), the main case of the lecture notes; unbounded spectral densities in general; Question 5. Question 6 was solved in the literature.
 
 Recorded on the sheet N225 as Theorem C.
+
+---
+
+# Part N094 — variance of the number of nodal components on closed manifolds
+
+**Problem.** N094 (catalog id P100-Q2). F. Nazarov, M. Sodin, J. Math. Phys. Anal. Geom. 12 (2016), §1.5.2: "Finding an asymptotic formula (or even a decent estimate) for the variance of the total number of nodal components in such regimes remains an open problem." ("Such regimes": tame Gaussian ensembles on a compact manifold X with n_∞(X) > 0.)
+
+## Files (md5 at the time of the record, 22 December 2026, 06:03 PT)
+- [I] = `constructor_A_v2.md` a669ca68f35bb29618e18213a7849272 (with "Errata after the audit"; the audited version was 0201ecd6298b003a51612aaa080c7412, 04:46 PT; nothing else was changed)
+- [II] = `constructor_A2_v2.md` 3c749f2fffb6e7e61de3b84506330d9f (with "Errata after the audit"; the audited version was 43bff689fae940f7de32876adf176a1f, 04:30 PT; nothing else was changed)
+- `audit_hostile_A.md` a3e73e9cb8da5eccdec99930dc1b8f6b (final, 04:57 PT; Part A: [I], version 2; Part B: version 1 of both files), code in `code_audit_A/`
+- `audit_hostile_B.md` 234470947bd4f8c87cd987ac5ffdaf0e (final, 04:56 PT; [II]), code in `code_audit_B/`
+- `blind_statements_A_v2.md` c9a6f6eaed02f733ff01f82bbd6f3e0d (both reconstructions were made from the version 5ad03d4f753cd9ed40591afa9edc55d2; since then only group III, for the supplement, was added); `blind_reconstruction_A.md` 2e5414af2ddbeccab709b71cc8275842 (final, 05:19 PT; group I), code in `code_blind_A/`; `blind_reconstruction_B.md` a0e78c0d7089e7984031dbd125b8f34f (final, 05:51 PT; group II), code in `code_blind_B/`
+- First versions, no longer used: `constructor_A.md`, `constructor_A2.md`, `blind_statements_A.md`
+- Quoted verified files: `targets/bandlimited-variance-upper/constructor_A.md`, `targets/bandlimited-variance/constructor_A.md`, `targets/bandlimited-variance-lebesgue/`, `targets/algebraic-variance-limit/`, `targets/kostlan-variance-limit/`, `targets/nodal-variance-lower/constructor_A5.md`, `constructor_A7.md` (lemmas on Hilbert spaces)
+
+## Claims, and where they stand on the sheet
+| Sheet N094 | File | Content |
+|---|---|---|
+| Theorem 1 | [I] Theorem 1; [II] Theorem 7 | Var N(f_L) ≤ C B_L L^m with the Bessel constant B_L; ≤ C L^(2m−min(β,m)) for correlations of order (1+Ld)^(−β) (a logarithm if β = m); ≤ C T^(2m)/D_T for D_T eigenfunctions |
+| Theorem 2 | [I] Theorem 2 | Var N(f_L) ~ σ²L^m, 0 < σ² < ∞, and central limit theorem, if B_L is bounded, the correlations are uniformly square integrable at large distances and the local limits have a spectral measure bounded below on some open set; nodal domains; finite coverings |
+| Theorem 3(a), (b) | [I] Corollary 4 | Kostlan's ensemble; random real algebraic hypersurfaces |
+| Theorem 3(c) | [I] Corollary 5 | spectral multipliers of bounded variation, band-limited ensembles with sharp cut-offs, on every closed connected manifold |
+| Theorem 3(d) | [I] Corollary 6 | random trigonometric polynomials, frequencies in dilates of a symmetric Jordan measurable set |
+| Theorem 4 | [II] Theorem 6 | all tame ensembles: o(L^(2m)); no better rate; infinite variance possible for m ≥ 4 |
+| Theorem 5 | [II] Theorem 8 | Var N(f_L) ≥ c/∬K_L² |
+| Theorem 6 | [II] Corollaries 9, 10, 11 | spectral windows, monochromatic windows included; spherical harmonics on S^m; arithmetic random waves, m ≥ 5 |
+| Proposition 7 | [I] Theorem 3 | a saddle at the level 0 does not join two unbounded components |
+| (N225, item (19)) | [II] Theorem 12 | stationary fields on ℝ^m: Var N(R) ≤ C R^m for bounded densities (contained in Theorem C of N225), ≤ C R^(m+1) for waves with a bounded density on the sphere |
+
+## Verdict (22 December 2026, 06:03 PT): VERIFIED
+| Statement | Hostile audit | Blind reconstruction, level 1 |
+|---|---|---|
+| [I] Theorem 1 | VALID (A) | VALID, own proof (A, V1; again B, Section 2) |
+| [I] Theorem 2 | VALID (A) | VALID, own proof; the decorrelation of distant pairs by the Gaussian Poincaré inequality (A, V2) |
+| [I] Theorem 3 | VALID (A) | VALID, own proof (A, V3). A third proof, at every level: `blind_reconstruction_A3.md`, Section 6 |
+| [I] Corollaries 4–6, remark on (S3)(ii) | VALID (A) | VALID, own verification of the hypotheses (A, V4) |
+| σ² > 0 | VALID, from [II] Theorem 8(c) (A.3.7; B) | VALID, own proof independent of group II (A, V5); from Theorem 8 (B, 7.6) |
+| [II] Theorem 6(a), (b), (c) | VALID (B) | VALID, own proofs (B, Section 5) |
+| [II] Theorem 7 | VALID (B) | VALID (B, Section 3) |
+| [II] Theorem 8 | (a), (c) VALID, (b) VALID WITH FIX F1 (B) | VALID, own proof by a different method, in a robust form, Theorem 8′ (B, Sections 6, 7) |
+| [II] Corollaries 9–11 | VALID (B) | VALID (B, Section 8) |
+| [II] Theorem 12(b), (c) | VALID (B) | VALID, own proof without the covariance formula (B, Section 4) |
+
+*Fixes.* All applied on the sheet; those that concern the text of the files are in their errata.
+- **G1, G2** (audit A, proposed sheet text only): χ must not be zero almost everywhere; "uniformly square integrable" is defined by the formula (S3)(ii).
+- **F1** (audit B, Theorem 8(b)): applied in the second form that the auditor offers. The hypothesis is liminf R^(−m) E N_R(F_p) > 0; no condition on atoms is needed. The blind reconstruction B has the same version.
+- **F2** (audit B, waves F_a of N225 (13)): "in squares", with the reason; used in the text for N225.
+- Wish of the blind reconstruction A for Corollary 4(b): the normalisation of the curvature metric is stated on the sheet ((i/2)R^h(·,J·); round metric for Kostlan's ensemble).
+- Correction by the recorder: in the references of [II] the paper of Pommerenke has the pages 227–257.
+
+*Differences between the sheet and the files.*
+- Theorem 4(a), second alternative: the sheet assumes the kernels in C^{3,3} and (S2), as in Section 5.3 of `blind_reconstruction_B.md`; [II] assumes C^{k,k}, k = ⌊m/2⌋+2, and obtains more, B_L = o(L^m). The proof of the weaker assumption was read by its author and by the recorder.
+- The example for Theorem 4(b) that is described on the sheet, f_L(x) = h_M(nx), is that of the blind reconstruction B (Section 5.4); the one of [II] (a plane wave with a small random amplitude) is mentioned.
+- For bounded windows the local kernels need not converge; so the lower bound of Theorem 6(a) uses Theorem 8(a) of [II] (Theorem 8′ of the blind reconstruction B), not the form printed as Theorem 5. The sheet says so.
+
+*Two points raised by the blind reconstruction B, compared with the text of [II].*
+- Corollary 9: (S4) fails in general for bounded w_T, so Theorem 8(b) cannot be used. [II], Section 8, does not use it. It applies Theorem 8(a), whose hypotheses (M1), (M2) ask only that the conditioned local fields are close to one of finitely many patterns with positive probability and that pairs of points are non-degenerate. Both follow from the uniform closeness of the local kernels to the compact family k_θ, 0 ≤ θ = w/T ≤ 1/2 (Lemmas 8.1, 8.2), for w ≥ w_* and T ≥ T_0. Correct; no change needed.
+- Corollary 10: on the sphere the two-point hypothesis fails at antipodal points. [II], Section 9, works on ℝP^m, with f_n as a section of a real line bundle (for odd n not trivial), and with the count N_π for the double cover S^m → ℝP^m. Correct; no change needed. The sheet now says this explicitly.
+
+*Dependence.* The lower bounds (Theorem 5, lower halves of Theorem 6), Theorem 4(b), (c), the first alternative of 4(a), and Theorem 12 of [II] do not use Theorem 1. Theorem 2 uses Proposition 7. If a check found a gap in Proposition 7, Theorem 2 would still hold for all ensembles with smooth local limits whose spectral density is positive near 0 (by Severo's uniqueness theorem), and Theorems 1, 4, 5, 6 would not be affected.
+
+*Third reading* by the recorder (author of `audit_hostile_A3.md` and of part N225): [I], [II], Part A of audit A, audit B and both reconstructions were read completely. Followed step by step: [I] Sections 4 and 7–10; [II] Sections 2–4 and 6–9; blind A, V1, V2 and V5; blind B, Sections 5–8. The two proofs of Proposition 7 ([I], Section 11; blind A, V3) were read with care. No error found, except the page numbers above.
+
+*Numerics* (evidence only): gradient formula and variance identity; decay of the probability of joining saddles for three spectra; variance constants for all degrees ≤ L on S² and for |k| ≤ L on T² agree within the errors; factor 2 in the example that shows that (S3)(ii) is needed (`code_audit_A/`); mean number of components with a plane wave of given amplitude, Bessel constants (`code_audit_B/`).
+
+## Known and new
+- Known: for stationary fields on ℝ^m with integrable covariance the variance asymptotics (Beliaev–McAuley–Muirhead, Ann. Probab. 52 (2024), Ann. Inst. H. Poincaré Probab. Stat. 61 (2025)) and the central limit theorem (the same, 2024; McAuley, arXiv:2601.04002v2). McAuley names manifolds as a possible extension. For closed manifolds in the literature: the lower bound L^σ for isotropic ensembles on S² (Nazarov–Sodin 2020) and what follows from concentration for Laplace eigenfunctions.
+- Known from this project (items (1)–(10) of the sheet): the limits of the variance for Kostlan's ensemble and for real algebraic hypersurfaces, volume-order lower bounds for trigonometric and band-limited ensembles, upper bounds there with a gap, the lower bound for isotropic ensembles on S².
+- New as far as we can tell: Theorems 1–6 and Proposition 7 (both audits). Searches: audit A, A.7; audit B, Section 5; blind reconstruction A, V7.
+
+## What stays open; status of N094
+- **N094 is recorded as solved in the sense of the source.** Reasons (audit A, A.6; the recorder read the source again and agrees): the source asks for "an asymptotic formula (or even a decent estimate)". The formula, with a central limit theorem, is proved for both ensembles that the source gives as examples and for a class that contains the usual ensembles with a bounded spectral density. For the whole class of tame ensembles it is proved that no formula in terms of the local limits exists and that nothing better than o(L^(2m)) is true. For random spherical harmonics and monochromatic windows there are two-sided power bounds. The first lines of the sheet name the hypotheses and this scope.
+- A stricter reader may ask for the exact order for every natural tame ensemble, spherical harmonics included. In this reading the answer would be partial. Spherical harmonics on S² are a separate problem of the collection (N096, open).
+- Also recorded with this part: N096 (bounds for spherical harmonics on S^m and for monochromatic windows) and N225 (item (19), from Theorem 12(c)). Both stay partial.
+- Open: the exact order if B_L is unbounded (spherical harmonics, monochromatic windows and windows of length o(T), arithmetic random waves); a rate in Theorem 2, effective constants, values of the constants; a lower bound without the condition on pairs of points; the smoothness that is needed in Theorem 4(a).
+

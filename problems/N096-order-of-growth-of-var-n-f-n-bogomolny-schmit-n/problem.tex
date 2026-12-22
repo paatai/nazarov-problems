@@ -39,7 +39,7 @@ $c\,n\le\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all large $n$, with absolute
 (before: $n^\sigma$ with a small unquantified $\sigma>0$, and $n^{4-2/15}$). For the components of diameter at most $\rho/n$, with a fixed
 $\rho>2j$ ($j=2.404\ldots$ the first zero of $J_0$), the variance of their number lies between $c_\rho n^2$ and $C_\rho n^2\log n$. For every regular ensemble
 $(f_L)$ of \cite{NS20} with decay exponent $\gamma$, $\operatorname{Var}N(f_L)$ is at least $cL^{2\gamma}$ if $\gamma<1$, $cL^2/\log L$ if $\gamma=1$, and $cL^2$ if
-$\gamma>1$ (before: $L^\sigma$ with an unquantified $\sigma>0$). Two papers on
+$\gamma>1$ (before: $L^\sigma$ with an unquantified $\sigma>0$). For random spherical harmonics of degree $n$ on $\mathbb S^m$ the variance lies between $c\,n^{m-1}$ and $C\,n^{m+1}$. Two papers on
 earlier upper bounds ($n^{7/2}$ and $n^{10/3+\gamma}$), each final (passed two independent paper audits). Two papers with the proofs of the lower bounds for all components and of the upper bound $C\,n^{5/2}$ are final, too (two independent paper audits each). Also a sufficient condition for a lower bound $n^{2-4\varepsilon}$ (conditional
 remark; whether the condition holds is open) --- see the section \emph{Our progress} below.
 
@@ -237,7 +237,9 @@ $Q_L=4\pi L^2/(2n+1)$) it is Theorem~1 again. No values of $c$ and $L_0$ are giv
 \end{quote}
 The bound depends on the correlations only through $Q_L$. For the normalised sum of all spherical harmonics of degree between $aL$ and $L$,
 with independent standard Gaussian coefficients and a fixed $0\le a<1$, the decay exponent is $\gamma=1$ because of the antipodal point, but $Q_L$ is bounded, and
-the bound is $cL^2$ (see also item (7) on the sheet of problem N094).
+the bound is $cL^2$. In this case the variance is in fact asymptotic to a positive constant times $L^2$, and $N(f_L)$ is asymptotically normal (sheet of problem N094, Theorem~3(c); for the lower bound see also item (7) there).
+Upper bounds for a regular ensemble follow from Theorem~1(a) on that sheet if the second derivatives of $f_L$ are non-degenerate in the sense of condition (H2) there: $\operatorname{Var}N(f_L)$ is at most $CL^{4-\gamma}$ if $\gamma<2$, $CL^2\log L$
+if $\gamma=2$, and $CL^2$ if $\gamma>2$; so for $\gamma>2$ the order is $L^2$.
 
 \smallskip\noindent\emph{Idea of the proof of Theorem 4.} The method is that of Theorem 1, now with $\delta=c_1/(1+Q_L)$ and $\tau=(\delta L^2)^{-1/2}$: in law
 $f_L=\alpha u+\delta v$, and the law of $v$ is changed at the saddles $p$ of $u$ with $\frac\delta2\le\alpha|u(p)|\le\delta$ at which a small loop can be cut off. The
@@ -253,6 +255,18 @@ $B$ of the second proof of Theorem~1 and the same compactness argument.
 \smallskip\noindent\emph{Credit for Theorem 4.} The notion of a regular ensemble, the lower bound $L^\sigma$ with an unquantified $\sigma>0$, and the
 compactness argument for the local limits are due to Nazarov and Sodin \cite{NS20}; for the method see the credit for Theorem~1. New as far as we can
 tell: the explicit bound for all regular ensembles.
+
+\begin{quote}
+\textbf{Other dimensions and manifolds} (sheet of problem N094, Theorem~6). Let $f_n$ be a random spherical harmonic of degree $n$ on $\mathbb S^m$, $m\ge2$, with independent standard Gaussian coefficients in an orthonormal basis. There are
+$c,C>0$ and $n_0$, depending on $m$, with
+\[
+c\,n^{m-1}\ \le\ \operatorname{Var}N(f_n)\ \le\ C\,n^{m+1}\qquad(n\ge n_0).
+\]
+The same bounds, with $T$ in place of $n$, hold for the monochromatic random functions $\sum_{T-w_*\le\lambda_j\le T}\xi_j\varphi_j$ on every closed connected Riemannian manifold of dimension $m$. Here $-\Delta\varphi_j=\lambda_j^2\varphi_j$, the $\varphi_j$ are
+orthonormal, the $\xi_j$ are independent standard Gaussian variables, and $w_*$, $c$, $C$ and the lower bound for $T$ depend on the manifold.
+\end{quote}
+For $m=2$ the lower bound is Theorem~1, and the upper bound is weaker than Theorem~3. The lower bound is proved by the method of Theorem~1, without the rotation group and in every dimension. The upper bound comes from the variance formula of
+Beliaev, McAuley and Muirhead \cite{BMM25} and a Bessel inequality in the space of spherical harmonics: only pairs of critical points in the same cell of size $1/n$ have to be estimated. New as far as we can tell.
 
 \begin{quote}
 \textbf{Remark} (a sufficient condition for the lower half of the conjecture; conditional). Let $P_n$ be the
@@ -294,11 +308,11 @@ $\operatorname{Var}N(f_n)$ we only have the bounds $c\,n$ and $C\,n^{5/2}$; alre
 open. What is missing is a control of the number of the components of diameter much larger than $1/n$; for the upper half of the conjecture the bound $m_n(L)\le C_\varepsilon L^{1/2+\varepsilon}$ for
 every $\varepsilon>0$ would be enough. For the random plane wave, the local limit of $f_n$, a lower bound of order $R^2$ would follow from a non-zero second variation of the Nazarov--Sodin
 constant at the uniform spectral measure (sheet of problem N225, item (14)); nothing follows for $f_n$ itself. For general regular ensembles
-the true order of the variance is open; Theorem~4 is a lower bound only.
+the true order of the variance is open (for $\gamma>2$ see the remark after Theorem~4). For $m\ge3$ the order on $\mathbb S^m$ is open between $n^{m-1}$ and $n^{m+1}$.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-{\smallskip\raggedright\noindent Audit records: for Theorems 1, 2 and 4 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for Theorem 3 and the reduction,
+{\smallskip\raggedright\noindent Audit records: for Theorems 1, 2 and 4 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for the bounds in other dimensions and on other manifolds, \texttt{targets/nodal-variance-general/AUDIT.md}, part N094; for Theorem 3 and the reduction,
 \texttt{targets/nodal-variance-cubic/AUDIT.md}; for the bound
 $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$, \texttt{targets/nodal-variance/AUDIT.md}. There are two independent complete
 proofs of each theorem: for Theorem 1 in \texttt{constructor\_A5.md} and \texttt{blind\_reconstruction\_G.md} (Section~6) of the folder \texttt{targets/nodal-variance-lower/}; for Theorem 2

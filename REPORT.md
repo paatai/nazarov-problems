@@ -8,8 +8,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
-- **Solved in this repository:** 89 (72 answered positively or constructively, 17 disproved).
-- **Partially solved in this repository:** 73 (the question itself remains open).
+- **Solved in this repository:** 90 (73 answered positively or constructively, 17 disproved).
+- **Partially solved in this repository:** 72 (the question itself remains open).
 - **Open, with no verified result of this project:** 2 (1 still open in the literature, 1 partially solved by others, 0 of unclear status).
 - **Papers:** 153 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
@@ -20,8 +20,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 89 | answered by this project (72 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 73 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| SOLVED IN THIS REPO | 90 | answered by this project (73 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| PARTIALLY SOLVED IN THIS REPO | 72 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 1 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
@@ -95,7 +95,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N091 | partial | Mean number of large nodal components of random spherical harmonics (diameter about n^(−α)): a power below the bound from the nodal length | partial: a power saving over the bound from the nodal length. Let f_n be the Gaussian random spherical harmonic of degree n. There are absolute constants C and c > 0 such that for all 1 ≤ R ≤ πn and all levels u the number N_R of components of {f_n = u} of … | — |
 | N092 | disproved | Nodal components on a perturbed sphere: the random-wave count fails for most eigenfunctions of generic metrics in open sets that reach the round metric, and for an open cone of small potentials | disproved for individual eigenfunctions (reading (ii)), for metrics and for small potentials. Metrics: for every δ > 0 there are an even polynomial f, a number ε₀ > 0 and an open set 𝒲 of smooth metrics on S² that contains e^{2εf}g₀ for 0 < ε < ε₀ (g₀ the … | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) |
 | N093 | partial | Nodal domain of the origin: bounded in the plane cut along a ray (random plane wave) and in the whole plane for some fields with sign-changing covariance; exact tail exponents for additive fields | partial, dimension m = 2. (1) Plane cut along a ray: let F be a planar stationary Gaussian field whose spectral measure ρ has no atoms and a finite sixth moment, with law invariant under the rotation by some angle that is not a multiple of π (for instance the … | [On the boundedness of nodal domains of planar Gaussian fields](paper/nodal-domains-bounded/main.pdf) |
-| N094 | partial | Variance of the number of nodal components — asymptotic formula for Kostlan's ensemble and on every real projective manifold; lower bound of volume order for the trigonometric ensembles, sharp up to logarithms for the cube cutoff; power-saving upper bound for band-limited ensembles | partial: for Kostlan's ensemble on S^m, lim n^{−m/2} Var N(f_n) = 2\|S^m\| σ²_BF(m) for every m ≥ 2, where σ²_BF(m) > 0 is the Bargmann–Fock constant of Beliaev–McAuley–Muirhead and McAuley, so Var N ≍ L^m (the natural guess) with an asymptotic formula; the … | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf) |
+| N094 | solved | Variance of the number of nodal components on closed manifolds: asymptotic formula and central limit theorem for Gaussian ensembles with bounded spectral density (polynomials, band-limited functions) | solved in the sense of the source, which asks for “an asymptotic formula (or even a decent estimate)”. Let f_L be a Gaussian ensemble on a closed Riemannian manifold X of dimension m ≥ 2, and let B_L be its Bessel constant: the best constant in Σ_p … | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf) |
 | N095 | partial | Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold | partial: exponential concentration at the natural speed for the main examples in dimension two; in dimension m >= 3 the lower tail is at the natural speed and the upper tail at speed R^2; for fields with C^2 paths and a power-law spectral density both tails … | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf); [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf); [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) |
 | N096 | partial | Variance of the number of nodal domains of random spherical harmonics: at least c n, at most C n^(5/2); order n², up to a factor log n, for the components of diameter O(1/n) | partial: c n ≤ Var N(f_n) ≤ C n^{5/2} for all large n, with absolute constants c > 0 and C (both bounds new, 22 December 2026). Lower bound: before, only n^σ with a small unquantified σ > 0 was known (Nazarov–Sodin 2020). So goal (b) of the sheet holds for … | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf); [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf); [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf); [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) |
 | N099 | disproved | A nonzero harmonic function that is zero on a C¹ boundary can vanish to infinite order at a boundary point (d ≥ 3): its doubling index is unbounded, strong unique continuation fails | disproved: for every d ≥ 3 the boundary doubling index need not be bounded, neither for arbitrary nor for small Lipschitz constant, and not even in C¹ domains. For every d ≥ 3 and ε > 0 there are a function f ∈ C¹(ℝ^(d−1)) with f(0) = 0, ∇f(0) = 0 and \|∇f\| ≤ … | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf); [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf); [Sign changes of harmonic functions near the boundary: the square Dini condition](paper/boundary-sign-changes/main.pdf) |
@@ -210,7 +210,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 - `targets/ad-regular-zbar-kernel-3/`
 - `targets/averaged-wave-operators-2/`
-- `targets/basin-far-area/`
 - `targets/basin-neighbour-tails/`
 - `targets/basins-at-maximum-order/`
 - `targets/bernoulli-factory-moments-2/`
@@ -219,7 +218,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/burkholder-heat-flow/`
 - `targets/central-section-perimeters-2/`
 - `targets/central-section-perimeters-3/`
-- `targets/centroid-circumcentre-2/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/congruent-pieces-small-n/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
@@ -266,6 +264,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/scalar-to-convex-body/`
 - `targets/separated-bumps/`
 - `targets/sparse-information-loss-2/`
+- `targets/sparse-information-loss-3/`
 - `targets/spherical-harmonics-count-upper/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/sqg-gradient-growth-3/`
@@ -279,7 +278,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-153 final papers (each passed two independent paper audits), 3210 pages in total.
+153 final papers (each passed two independent paper audits), 3211 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -316,12 +315,13 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Bump conditions for arbitrary measures in the two-weight problem](paper/bumps-for-measures/main.pdf) | N019 | 18 | final |
 | [On a question of Kiselev, Nazarov and Shterenberg: continuity in H^r, 0<r<1/2, for the critical fractal Burgers equation](paper/burgers-continuity/main.pdf) | N171 | 14 | final |
 | [Busemann's inequality for k-intersection bodies](paper/busemann-k-intersection/main.pdf) | — | 20 | final |
+| [Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids](paper/busemann-k-intersection-local/main.pdf) | — | 12 | in preparation |
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
 | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 14 | final |
 | [Sums and convolutions of two central Cantor sets](paper/cantor-sums/main.pdf) | — | 15 | in preparation |
 | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) | N054 | 20 | final |
 | [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 13 | final |
-| [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 18 | final |
+| [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 19 | final |
 | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) | N114, N115 | 18 | final |
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
 | [The coefficient problem in general Banach spaces](paper/coefficient-problem-banach/main.pdf) | N141, N142 | 11 | final |

@@ -1,12 +1,12 @@
 # Curated by Paata Ivanisvili
-"""Rigorous check (ball arithmetic, python-flint) of Proposition 13 of constructor_A3.md for given dimensions d.
+"""Rigorous check (ball arithmetic, python-flint) of the facts (F0)-(F7) of constructor_A3.md for given dimensions d (Section 7).
 
 n = d-1, h = (d+1)c_d/d, eps = d(1-h), a0 = arccos h, r0 = tan a0,
 rho = ( 1/n - h^n (1-sin a0)/d )/(1-h) - 1,  kap = 1+rho,  T = s/c, c = sqrt(1-s^2), phi = arcsin s,
 psi*(s) = arctan(rho T),  psi1(s) = arccos(h - s/d),  smax: rho T = r0.
 E(s) = int_{psi*}^{psi1} cos^{d-2}(phi+psi)(cos psi - h) dpsi - (h-s/d) cos^n(phi+psi1)/(nd).
 E(0) = E'(0) = 0 exactly (definitions of h and rho).
-Claim: E(s) < 0 for 0 < |s|, -min(eps,smax) <= s <= smax; and the facts (F1)-(F5).
+Claims: E(s) < 0 for 0 < |s|, -min(eps,smax) <= s <= smax (F6); (F0)-(F5); for d = 3 also (F7), function `window`.
 Method: on [s, s+D]:  E(t) <= E(s) + E'(s)(t-s) + U (t-s)^2/2, U >= sup E'' ; the right side is convex in t (U >= 0) or U < 0.
 """
 import sys, time
@@ -96,7 +96,7 @@ class Dim:
         return integ + tri - ya ** (d - 2) * (psis.cos() - h) * da
 
     def E2(q, s):
-        """second derivative (formula (7.3) of the text)"""
+        """second derivative (formula (7.2) of the text)"""
         d, n, h, rho = q.d, q.n, q.h, q.rho
         c, phi, hp, psi1, T, psis, a, b = q.geo(s)
         ya, yb, sa = a.cos(), b.cos(), a.sin()
@@ -174,6 +174,7 @@ def run_side(q, sign, end):
 
 def facts(q):
     d, n, h, eps, rho, kap, r0 = q.d, q.n, q.h, q.eps, q.rho, q.kap, q.r0
+    F0 = rho > 0 and eps < h
     F1 = kap * eps * eps < 1
     F2 = r0 * r0 < rho
     F3 = 1 / kap.sqrt() < h and q.smax < q.g
@@ -187,7 +188,7 @@ def facts(q):
         t = 1 / (1 + (rho * s / c) ** 2).sqrt()
         F4 &= bool(kap * s * d * (t - h) < 1 - kap * s * s)
         F5 &= bool(n * t < d * h - s)
-    return F1, F2, F3, F4, F5
+    return F0, F1, F2, F3, F4, F5
 
 
 def window(q):
@@ -222,7 +223,7 @@ def main(lo, hi):
         allok &= good
         total += cp + cn
         if not good or d < 10 or d % 100 == 0:
-            print(d, "h", h_str(q.h), "eps", h_str(q.eps), "rho", h_str(q.rho), "smax", h_str(q.smax), "F1-F5", f, "s>0", okp, cp, "s<0", okn, cn, "window", w, flush=True)
+            print(d, "h", h_str(q.h), "eps", h_str(q.eps), "rho", h_str(q.rho), "smax", h_str(q.smax), "F0-F5", f, "s>0", okp, cp, "s<0", okn, cn, "window", w, flush=True)
     print("d from", lo, "to", hi - 1, ": ALL VERIFIED" if allok else ": FAILED", "; cells", total, "; %.0f s" % (time.time() - t0))
 
 

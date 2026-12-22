@@ -1,0 +1,6 @@
+n= 3: 1-z(a1) at lambda=0: 0.00158; =0 at lambda=0.0127; beta/lambda for three lambda: [39.46 39.45 39.45]; max of (L psi - bound): 3.4e-16, 0.0e+00
+n= 4: 1-z(a1) at lambda=0: 0.00524; =0 at lambda=0.0212; beta/lambda for three lambda: [47.24 47.23 47.22]; max of (L psi - bound): 2.1e-16, 0.0e+00
+n= 5: 1-z(a1) at lambda=0: 0.01008; =0 at lambda=0.0273; beta/lambda for three lambda: [55.02 55.   54.98]; max of (L psi - bound): 1.9e-16, 0.0e+00
+n= 6: 1-z(a1) at lambda=0: 0.01562; =0 at lambda=0.0319; beta/lambda for three lambda: [62.78 62.77 62.73]; max of (L psi - bound): 2.7e-15, 0.0e+00
+n= 8: 1-z(a1) at lambda=0: 0.02794; =0 at lambda=0.0383; beta/lambda for three lambda: [78.31 78.28 78.23]; max of (L psi - bound): 3.1e-16, 0.0e+00
+n=12: 1-z(a1) at lambda=0: 0.05467; =0 at lambda=0.0458; beta/lambda for three lambda: [109.34 109.28 109.2 ]; max of (L psi - bound): 4.6e-16, 0.0e+00

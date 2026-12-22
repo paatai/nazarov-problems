@@ -50,7 +50,7 @@ b^1_Q\in L^p,\quad b^2_Q\in L^q,\quad 1_{2Q}Tb^1_Q\in L^{q'},\quad 1_{2Q}T^*b^2_
 \end{equation*}
 [\dots] In the sub-duality case $1/p+1/q\leq 1$, the buffered assumption (H2) already follows from the seemingly weaker (H1) (cf.\ Remark 2.11). In a recent work of Martikainen, Mourgoglou and Tolsa \cite{MMT18}, the buffering is shown to be redundant in a slightly bigger range of exponents, but their main result for local $Tb$ theorems \cite[Theorem 4.6]{MMT18}, while also allowing more general underlying measures, is restricted to antisymmetric kernels, $K(x,y)=-K(y,x)$.
 \end{quote}
-\noindent\hfill --- \cite[Introduction, p.~2]{HN20}; Remark~2.11 ends: ``Our argument still requires the buffering for general exponents.'' Version~1 of the preprint (2012, Remark~2.10, p.~3) says at this place: ``Whether one can remove the word `buffered' from Theorem~2.9 for general exponents remains open.'' (Theorem~2.9 there is Theorem~2.10 of version~2.)
+\noindent\hfill --- \cite[Introduction, p.~2]{HN20}, where (H1) and (H2) have the numbers (1.1) and (1.2); Remark~2.11 ends: ``Our argument still requires the buffering for general exponents.'' Version~1 of the preprint (2012, Remark~2.10, p.~3) says at this place: ``Whether one can remove the word `buffered' from Theorem~2.9 for general exponents remains open.'' (Theorem~2.9 there is Theorem~2.10 of version~2.)
 
 \subsection*{Precise restatement}
 Let $T$ be an operator on $\R^d$ with a standard Calder\'on--Zygmund kernel $K$: $|x-y|^d|K(x,y)|\lesssim1$ and $|x-y|^{d+\alpha}|K(x,y)-K(x',y)|+|x-y|^{d+\alpha}|K(x,y)-K(x,y')|\lesssim(|x-x'|+|y-y'|)^\alpha$ for $|x-x'|+|y-y'|<\frac12|x-y|$, some $\alpha\in(0,1]$ ($K$ qualitatively bounded, as in \cite{HN20}, so that $T$ is defined; only quantitative bounds matter). For $p\in[1,\infty]$, $u\in[0,\infty]$, a \emph{$(p,u)$-accretive system} for $T$ is a family $\{b_Q\}$ indexed by dyadic cubes with $\operatorname{supp}b_Q\subseteq Q$, $\frac1{|Q|}\int_Qb_Q=1$, $(\frac1{|Q|}\int_Q|b_Q|^p)^{1/p}\lesssim1$ and $(\frac1{|Q|}\int_Q|Tb_Q|^u)^{1/u}\lesssim1$; it is \emph{buffered} if the last condition is strengthened to $(\frac1{|2Q|}\int_{2Q}|Tb_Q|^u)^{1/u}\lesssim1$.
@@ -203,7 +203,7 @@ do not change the test functions. Known before without buffer: $\frac1p+\frac1q\
 exponents are necessary to control $\langle Tb^1_Q,b^2_Q\rangle$. We found no counterexample in the literature. The theorem is new as far as we can tell, apart from the known cases of (a).
 
 \smallskip\noindent\textbf{What remains.} Nothing for the problem as stated. For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ two variants with stronger hypotheses are open: the same functions $b_Q$ satisfy the testing conditions for all truncations $T_\varepsilon$ with uniform constants, as in \cite{MMT18,MMP26}
-(in our example this is not so); the kernel is antisymmetric. The variant with test functions on all cubes is settled here for $p,q<2$ only.
+(in our example this is not so); the kernel is antisymmetric. In \cite{MMT18} the problem is stated with test functions on every cube, not only on the dyadic ones. In this form the positive half (a) is the same, but the negative half is proved here only for $p,q<2$; for $d\ge4$, $\max\{p,q\}\ge2$ and $\frac1p+\frac1q>\frac d{d-1}$ this form is not settled here.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 

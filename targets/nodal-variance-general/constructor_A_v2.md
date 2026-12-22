@@ -531,3 +531,13 @@ measurable set $\Lambda\subset\R^m$ of positive measure.
 - [AW] J.-M. Azaïs, M. Wschebor, *Level Sets and Extrema of Random Processes and Fields*, Wiley, 2009.
 - [AT] R. J. Adler, J. E. Taylor, *Random Fields and Geometry*, Springer, 2007.
 - [Bil] P. Billingsley, *Convergence of Probability Measures*, 2nd ed., Wiley, 1999.
+
+---
+
+## Errata after the audit
+
+22 December 2026. The theorems and proofs are unchanged (audit: `audit_hostile_A.md`, all statements VALID; blind reconstruction: `blind_reconstruction_A.md`, all statements VALID).
+
+1. Section 16 (proposed text for the sheet), item (13), last sentence: read "for every function $\chi$ of bounded variation with compact support that is not zero almost everywhere". (For $\chi=\mathbf 1_{\{1\}}$ the ensemble is one eigenspace or $0$. Corollary 5 is stated correctly.)
+2. Section 16, item (11): "uniformly square integrable at large distances" means the formula $(\mathrm S3)$(ii).
+3. Corollary 4(b): "curvature metric" means $\frac i2R^h(\cdot,J\cdot)$, as in the proof; then the local kernel is $e^{-|x|^2/2}$. With another normalisation of the metric the constant changes by the corresponding factor.

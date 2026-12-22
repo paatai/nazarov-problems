@@ -127,7 +127,7 @@ Let $1\le k<n/2$ be an integer, $m=n-2k$, and suppose that $I_kK$ exists. Then $
 with equality if and only if $K$ is a centred ellipsoid. In particular, if $n=2k+1$, then the intersection body of $I_kK$ satisfies $|I(I_kK)|\le|I(I_kB_K)|$.
 \end{lthm}
 
-For $n=2k+1$ the last statement follows from \eqref{eq:conj} and Busemann's inequality for the body $I_kK$; here it is proved without \eqref{eq:conj}.
+For $n=2k+1$ the last statement follows from \eqref{eq:conj} and Busemann's inequality for the body $I_kK$; here it is proved without \eqref{eq:conj}. For $n=2k+1$ Theorem~\ref{thm:3} can also be deduced from \cite[Theorem~2]{Ivk}.
 
 Our last result in this group concerns all $k<n/2$. Let
 \[
@@ -147,7 +147,7 @@ with equality if and only if $K$ is a centred ellipsoid. In particular, \eqref{e
 \end{enumerate}
 \end{lthm}
 
-For $(n,k)=(5,2)$ this is the conjecture in a neighbourhood of the ellipsoids. The neighbourhood in \cite[Theorem~5]{Yas24} is one in the Banach--Mazur distance, that is, for $\rho_K$ uniformly close to $\rho_E$. We do not compute $\delta$ and $c$. Theorem~\ref{thm:4} is a consequence of a more precise inequality for functions, Theorem~\ref{thm:loc}, which also gives a term for the part where $K$ is far from $E$.
+For $(n,k)=(5,2)$ this is the conjecture in a neighbourhood of the ellipsoids. The neighbourhood in \cite[Theorem~5]{Yas24} is one in the Banach--Mazur distance, that is, for $\rho_K$ uniformly close to $\rho_E$. We do not compute $\delta$ and $c$. Theorem~\ref{thm:4} follows from an inequality for functions, Theorem~\ref{thm:loc}. Its remainder term is quadratic where $\rho_K$ is close to $\rho_E$ and of order $|\rho_K^{n-k}/\rho_E^{n-k}-1|^{n/(n-k)}$ where it is not.
 
 \ifpartthree
 \subsection{Real \texorpdfstring{$k$}{k} near \texorpdfstring{$n/m$}{n/m}, and iteration}\label{ss:part3}
@@ -454,7 +454,7 @@ By the Brascamp--Lieb--Luttinger inequality $Q_K\le Q_{B_K}$. Since $m$ is even,
 \[
 Q_{K_i}(a,b)=\int_0^\infty\bigl\langle\one_{a_1K_i}*\one_{a_2K_i},\one_{\{H_i>s\}}\bigr\rangle ds\le\int_0^\infty\bigl\langle\psi,\one_{\{H_i>s\}^*}\bigr\rangle ds=\int\psi H_i^*\,dx\le\int\psi H\,dx=Q_B(a,b).
 \]
-The second inequality holds because $\int_{rB}H_i^*=\sup_{|S|=|rB|}\int_SH_i\le\int_{rB}H$ for all $r$, by the Brascamp--Lieb--Luttinger inequality, and because $\psi$ is radially nonincreasing. So both gaps tend to $0$. The second gap is $\int_0^\infty D_i(r)\,(-d\psi(r))$ with $D_i(r)=\int_{rB}(H-H_i^*)\ge0$, and $-\psi'>0$ on $(|a_1-a_2|,a_1+a_2)$. The functions $D_i$ are Lipschitz, uniformly in $i$, so $D_i\to0$ uniformly on compact subsets of this interval, and since $H_i^*$ is radially nonincreasing and $H$ is continuous, $H_i^*\to H$ at every radius in it. For small $\eta$ the interval contains the radii of the balls $\{H>s\}$ for $0<s<\sup H$, and these radii depend continuously and strictly monotonically on $s$. Hence for these $s$ the radius of $\{H_i>s\}^*$ tends to the radius $\varrho(s)$ of $\{H>s\}$. By the first gap, after passing to a subsequence,
+The second inequality holds because $\int_{rB}H_i^*=\sup_{|U|=|rB|}\int_UH_i\le\int_{rB}H$ for all $r$, by the Brascamp--Lieb--Luttinger inequality, and because $\psi$ is radially nonincreasing. So both gaps tend to $0$. The second gap is $\int_0^\infty D_i(r)\,(-d\psi(r))$ with $D_i(r)=\int_{rB}(H-H_i^*)\ge0$, and $-\psi'>0$ on $(|a_1-a_2|,a_1+a_2)$. The functions $D_i$ are Lipschitz, uniformly in $i$, so $D_i\to0$ uniformly on compact subsets of this interval, and since $H_i^*$ is radially nonincreasing and $H$ is continuous, $H_i^*\to H$ at every radius in it. For small $\eta$ the interval contains the radii of the balls $\{H>s\}$ for $0<s<\sup H$, and these radii depend continuously and strictly monotonically on $s$. Hence for these $s$ the radius of $\{H_i>s\}^*$ tends to the radius $\varrho(s)$ of $\{H>s\}$. By the first gap, after passing to a subsequence,
 \[
 \bigl\langle\one_{a_1K_i}*\one_{a_2K_i},\one_{\{H_i>s\}}\bigr\rangle\Big/\bigl\langle\psi,\one_{\{H_i>s\}^*}\bigr\rangle\to1
 \]
@@ -522,7 +522,7 @@ On $\cH_{2j}$, $j\ge1$, the linear part of $T^2$ at $1$ is multiplication by $(q
 \end{remark}
 
 \begin{remark}
-For $k\ge1$ the conjecture is a sharp endpoint estimate for the Radon transform on $\R^{n-1}$. For a Schwartz function $g$ on $\R^{n-1}$ let $f(\theta)=|\theta_1|^{-n+k}g(\theta'/\theta_1)$, where $\theta=(\theta_1,\theta')$, and let $\mathcal Rg(\omega,s)=\int_{\langle x,\omega\rangle=s}g$ be the Radon transform. By the Fourier slice theorem, $\|T_kf\|_{L^q(\sph)}$ is a constant multiple of $\||\partial_s|^{k-1}\mathcal Rg\|_{L^q(S^{n-2}\times\R)}$ and $\|f\|_{L^p(\sph)}$ of $\|g\|_{L^p(\R^{n-1})}$; here one uses that $kq=n$. The extremal functions become the functions $(1+|x|^2)^{-(n-k)/2}$ and their images under affine maps. For $k=1$ this is the endpoint estimate of Oberlin and Stein \cite{OS82} with the extremal functions found by Christ \cite{Chr11}.
+For $k\ge1$ the conjecture is a sharp endpoint estimate for the Radon transform on $\R^{n-1}$. For a Schwartz function $g$ on $\R^{n-1}$ let $f(\theta)=|\theta_1|^{-n+k}g(\theta'/\theta_1)$, where $\theta=(\theta_1,\theta')$, and let $\mathcal Rg(\omega,s)=\int_{\langle x,\omega\rangle=s}g$ be the Radon transform. Then $\|T_kf\|_{L^q(\sph)}$ is a constant multiple of $\||\partial_s|^{k-1}\mathcal Rg\|_{L^q(S^{n-2}\times\R)}$, and $\|f\|_{L^p(\sph)}$ is a constant multiple of $\|g\|_{L^p(\R^{n-1})}$. Indeed, a function of degree $-n$ has the same integral over $\{\theta\in\sph:\theta_1>0\}$ as over the hyperplane $\{x_1=1\}$. The Fourier transform of $f_{[k]}$ at $(1,r\omega)$, $r>0$, $\omega\in S^{n-2}$, is $\int|t|^{k-1}\hat g(tr\omega)e^{-2\pi it}dt=r^{-k}\int|t|^{k-1}\hat g(t\omega)e^{-2\pi it/r}dt$, and $t\mapsto\hat g(t\omega)$ is the one-dimensional Fourier transform of $\mathcal Rg(\omega,\cdot)$. With $s=1/r$ and $kq=n$, $r^{n-2}r^{-kq}dr=ds$. The extremal functions become the functions $(1+|x|^2)^{-(n-k)/2}$ and their images under affine maps. For $k=1$ this is the endpoint estimate of Oberlin and Stein \cite{OS82} with the extremal functions found by Christ \cite{Chr11}.
 \end{remark}
 \fi
 

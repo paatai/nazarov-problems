@@ -16,7 +16,7 @@ rows, conf = [], []
 for seed in range(s0, s0+K):
     o = subprocess.run(['nice', '-n', '10', '/tmp/n193aud/mc', str(d), str(q), str(N), str(seed), 'control', af], capture_output=True, text=True).stdout
     dens = float(re.search(r'density_I ([\d.]+)', o).group(1)); un = [float(m) for m in re.findall(r'\d\.\d{4}:([\d.]+)', o)]; assert len(un) == len(T), o
-    rows.append([dens]+un); conf.append(int(re.search(r'conflicts (\d+)', o).group(1)))
+    rows.append([dens]+un); conf.append(int(re.search(r'conflicts (\d+)', o).group(1))); open('/tmp/n193aud/seeds_%d_%d.log' % (d, N), 'a').write('%d %s\n' % (seed, ' '.join(map(str, rows[-1]))))
 A = np.array(rows); m, se = A.mean(0), A.std(0, ddof=1)/K**.5
 print("d=%d q=%d, %d graphs with N=%d; conflicts %s (mean %.2f)" % (d, q, K, N, conf, np.mean(conf)))
 for k, name in enumerate(["density of I"]+["uncoloured in F at t=%.3f" % t for t in T]):

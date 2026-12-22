@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # N121, second target: blind reconstruction A (level 1)
 
-All times are Pacific time, 22 December 2026. Statements read 05:31; complete proofs on paper 05:44; numerical checks 05:45–05:58; this text started 05:55. The hint file was not opened. No literature was consulted before the proofs below were written down.
+All times are Pacific time, 22 December 2026. Statements read 05:31; complete proofs 05:44; numerical checks 05:45–06:01; first version of this file 05:55. The hint file was not opened. No literature was consulted before the proofs below were on file (see §§9, 10).
 
 ## Verdicts
 
 | Statement | Verdict | Proof | Remark |
 |---|---|---|---|
-| Theorem 1, inequality (d ≥ 3) | VALID | §3 | follows from Theorem 1' by one line; strictness uses d ≥ 3 |
+| Theorem 1, inequality (d ≥ 3) | VALID | §3 | follows from Theorem 1'; strictness uses d ≥ 3 |
 | Theorem 1, optimality for every d ≥ 3 | VALID | §3 | explicit family |
 | Theorem 1', bound for s(K) | VALID | §1 | pairing of support function values |
 | Theorem 1', bound for c(∂K) | VALID | §2 | layer-cake functions; shears |
@@ -17,7 +17,7 @@ All times are Pacific time, 22 December 2026. Statements read 05:31; complete pr
 | Theorem 3, both inequalities (d ≥ 2) | VALID | §6 | from Theorem 2 |
 | Theorem 3, optimality for every d ≥ 2 | VALID | §6 | thin wedges |
 
-No correction of the statements is needed. The proofs are self-contained up to the area and coarea formulas, Fubini's theorem, the Brunn–Minkowski inequality and Chebyshev's inequality for monotone functions.
+No correction of the statements is needed. The proofs are self-contained up to the following standard facts: Fubini's theorem; the area and coarea formulas for Lipschitz maps on the boundary of a convex body; Chebyshev's inequality (∫FH dν ≤ ∫F dν∫H dν for a probability measure ν on an interval, F bounded and nonincreasing, H bounded and nondecreasing); the Brunn–Minkowski inequality |(1−λ)X+λY|^{1/k} ≥ (1−λ)|X|^{1/k}+λ|Y|^{1/k} for nonempty bounded convex sets X, Y ⊂ R^k and 0 ≤ λ ≤ 1.
 
 ## 0. Conventions and reductions
 
@@ -33,7 +33,7 @@ with a concave and b convex on D; a and b are continuous in int D, and a > b the
 
  M(K) = (1/(2|D|))∫_D(a+b)dx'.
 
-**Lemma 0.** For τ ∈ R^N let A_τ(t,x') = (t,x'−tτ). Then c_1(∂K) is a weighted mean (positive weights, total weight 1) of the numbers M(A_τK), τ ∈ R^N.
+**Lemma 0.** For v ∈ R^N let A_v(t,x') = (t,x'−tv). Then c_1(∂K) is a weighted mean (positive weights, total weight 1) of the numbers M(A_vK), v ∈ R^N.
 
 *Proof.* Let θ = (θ_1,θ') be a unit vector with θ_1 ≠ 0 and D_θ = K|θ^⊥ the orthogonal projection. Every line y+Rθ with y in the relative interior of D_θ meets ∂K in exactly two points x_±(y). At a boundary point with a unique normal ν whose projection lies in the relative boundary of D_θ we have ν ⊥ θ, because a supporting hyperplane of D_θ, extended parallel to θ, supports K. The area formula for the projection ∂K → θ^⊥, whose Jacobian is |⟨ν,θ⟩|, gives for bounded Borel functions F on ∂K
 
@@ -43,11 +43,11 @@ Integrate over θ. The number ∫|⟨ν,θ⟩|dσ(θ) is positive and does not d
 
  c_1(∂K) = ∫|D_θ|M_θ dσ(θ)/∫|D_θ|dσ(θ), M_θ = (1/(2|D_θ|))∫_{D_θ}(t(x_+(y))+t(x_−(y)))dy.
 
-The set θ_1 = 0 is a null set. For θ_1 ≠ 0 let τ = θ'/θ_1. The linear map A_τ keeps the first coordinate and maps θ to θ_1e_1. So it maps the lines parallel to θ which meet K to the lines parallel to e_1 which meet A_τK, and the induced linear isomorphism θ^⊥ ≅ R^d/Rθ → R^d/Re_1 ≅ R^N multiplies Lebesgue measure by a constant. Hence M_θ = M(A_τK). ∎
+The set θ_1 = 0 is a null set. For θ_1 ≠ 0 let v = θ'/θ_1. The linear map A_v keeps the first coordinate and maps θ to θ_1e_1. So it maps the lines parallel to θ which meet K to the lines parallel to e_1 which meet A_vK, and the induced linear isomorphism θ^⊥ ≅ R^d/Rθ → R^d/Re_1 ≅ R^N multiplies Lebesgue measure by a constant. Hence M_θ = M(A_vK). ∎
 
-The maps A_τ change neither the projection to the first axis nor |K|, c_1(K). They translate the slices, (A_τK)_t = K_t−tτ, so
+The maps A_v change neither the projection to the first axis nor |K|, c_1(K). They translate the slices, (A_vK)_t = K_t−tv, so
 
- (0.1) w_{(A_τK)_t}(ω) = w_{K_t}(ω) for all t and ω.
+ (0.1) w_{(A_vK)_t}(ω) = w_{K_t}(ω) for all t and ω.
 
 Therefore: a lower bound for M(K) in terms of the functions t ↦ w_{K_t}(ω) is also a lower bound for c_1(∂K), and a bound |M(K)−c_1(K)| ≤ C for all bodies with projection [0,1] implies |c_1(∂K)−c_1(K)| ≤ C for these bodies.
 
@@ -109,9 +109,9 @@ Since A+B is nonincreasing, ∫_s^r(A+B)dt ≥ (r−s)(A(r)+B(r)). Adding both,
 
 Let k ≥ 1, ε = τ/(k+1), s_j = jε. The sum of (2.4) over the pairs (s_j,s_{j+1}), 0 ≤ j < k, telescopes: E(0) ≥ E(s_k)−ε(A+B)(0) ≥ E(s_k)−2ε|D|. Also E(s_k) ≥ −((τ−s_k)/N)A(s_k) ≥ −ε|D|. So E(0) ≥ −3ε|D| for every k, that is E(0) ≥ 0. This is (2.1). ∎
 
-**Theorem 1', second inequality.** Let ω be a unit vector with T_ω > 0. By 0.3 the function φ_ω is nondecreasing on [0,T_ω]. By (0.1) the same holds for all bodies A_τK. Proposition 2.1 gives M(A_τK) ≥ T_ω/(2(d−1)) for all τ ∈ R^N, and Lemma 0 gives c_1(∂K) ≥ T_ω/(2(d−1)). Take the supremum over ω. ∎
+**Theorem 1', second inequality.** Let ω be a unit vector with T_ω > 0. By 0.3 the function φ_ω is nondecreasing on [0,T_ω]. By (0.1) the same holds for all bodies A_vK. Proposition 2.1 with τ = T_ω gives M(A_vK) ≥ T_ω/(2(d−1)) for all v ∈ R^N, and Lemma 0 gives c_1(∂K) ≥ T_ω/(2(d−1)). Take the supremum over ω. ∎
 
-**Theorem 1', last sentence.** If φ_ω is nondecreasing on [0,1], apply Proposition 2.1 with τ = 1 to the bodies A_τK, and Lemma 0. ∎
+**Theorem 1', last sentence.** If φ_ω is nondecreasing on [0,1], apply Proposition 2.1 with τ = 1 to the bodies A_vK, and Lemma 0. ∎
 
 More precisely, the argument gives c_1(∂K) ≥ T^+/(2(d−1)), where T^+ is the supremum over ω of the *largest* maximum points of φ_ω.
 
@@ -147,7 +147,7 @@ If ρ = ℓ is affine, then I_2(ℓ)/I_1(ℓ)−I_1(ℓ)/I_0(ℓ) = E(s²)/E(s)�
 
 **Lemma 4.1.** For μ ∈ 𝓜_d: Var(s) ≤ D_dE(s) and Var(s) ≤ D_dE(1−s).
 
-*Proof.* The second inequality is the first one for the reflected measure. Let n = d−2; for n = 0 nothing is to prove. Let n ≥ 1, m = E(s), and for λ ∈ [0,1] let ν_λ be the probability measure with density p_λ proportional to ℓ_λ^n, ℓ_λ = (1−λ)(1−s)+λs.
+*Proof.* The second inequality is the first one for the reflected measure. Let n = d−2; for n = 0 there is nothing to prove. Let n ≥ 1, m = E(s), and for λ ∈ [0,1] let ν_λ be the probability measure with density p_λ proportional to ℓ_λ^n, ℓ_λ = (1−λ)(1−s)+λs.
 
 *There is λ with E_{ν_λ}(s) = m.* The mean of ν_λ is continuous in λ and equals 1/(n+2) for λ = 0 and (n+1)/(n+2) for λ = 1. So we need 1/(n+2) ≤ m ≤ (n+1)/(n+2). Let p = (cρ)^n be the density of μ and p_0 = (c_0(1−s))^n. The function cρ−c_0(1−s) is concave and ≥ 0 at s = 1, so it is negative at most on an interval with left end point 0, and nonnegative on the rest. Thus p−p_0 has the sign pattern −,+ and integral 0, so m ≥ E_{ν_0}(s). By reflection m ≤ E_{ν_1}(s).
 
@@ -155,7 +155,7 @@ If ρ = ℓ is affine, then I_2(ℓ)/I_1(ℓ)−I_1(ℓ)/I_0(ℓ) = E(s²)/E(s)�
 
 **Lemma 4.2.** Let L ≥ 0 be concave on [0,1], g affine on [0,1] with |g(1)−g(0)| ≤ 1, μ ∈ 𝓜_d. Then |Cov(g,L)| ≤ D_dE(L).
 
-*Proof.* As g = g(0)+(g(1)−g(0))s, we need |Cov(s,L)| ≤ D_dE(L). Since L is concave and L(0) ≥ 0, L(s)/s is nonincreasing on (0,1]. Chebyshev's inequality for the probability measure s dμ/E(s), the nonincreasing function L(s)/s and the increasing function s gives
+*Proof.* As g = g(0)+(g(1)−g(0))s, we need |Cov(s,L)| ≤ D_dE(L). Since L is concave and L(0) ≥ 0, L(s)/s is nonincreasing on (0,1]. Chebyshev's inequality for the probability measure s dμ/E(s), the nonincreasing function L(s)/s and the increasing function s (L(s)/s may be unbounded at 0, but it is integrable with respect to s dμ; truncate it) gives
 
  E(sL)/E(s) ≤ (E(L)/E(s))·(E(s²)/E(s)),
 
@@ -244,7 +244,7 @@ are bounded on D and continuous in int D, and ∫_Df_1 > 0, ∫_Df_2 > 0. Hence 
 
 If m is a point mass, the left side is 0, a contradiction. Otherwise m lives on a segment and, after an affine map of this segment to [0,1], belongs to 𝓜_d; the restrictions of a and b to the segment are continuous, concave respectively convex, and 0 ≤ b ≤ a ≤ 1. This contradicts Lemma 4.4. ∎
 
-**Lemma 5.2 (bisection).** Let N ≥ 2, P ⊂ R^N a convex body, F_1, F_2 continuous on P with ∫_PF_i > 0. Then there is a probability measure m on P with ∫F_i dm ≥ 0, i = 1,2, which is a point mass or lives on a segment [p,q] ⊂ P, p ≠ q, where it has a density proportional to ρ^{N−1} with respect to length, ρ ≥ 0 concave on [p,q].
+**Lemma 5.2 (bisection).** Let N ≥ 2, P ⊂ R^N a convex body, F_1, F_2 continuous on P with ∫_PF_i > 0. Then there is a probability measure m on P with ∫F_1dm ≥ 0 and ∫F_2dm ≥ 0 which is a point mass or lives on a segment [p,q] ⊂ P, p ≠ q, where it has a density proportional to ρ^{N−1} with respect to length, ρ ≥ 0 concave on [p,q].
 
 *Proof.* (This is the method of Lovász and Simonovits; I give the proof because only this simple form is needed.)
 
@@ -252,11 +252,11 @@ If m is a point mass, the left side is 0, a contradiction. Otherwise m lives on 
 
 *Iteration.* Let Λ_1, Λ_2, … be an enumeration of all subspaces {x_j = r, x_k = r'}, j < k, r,r' ∈ Q. Put P_0 = P. If Λ_i meets int P_{i−1}, let P_i be the half of P_{i−1} given by the bisection with Λ_i; otherwise P_i = P_{i−1}. Let P_∞ = ∩P_i, a nonempty compact convex set. *dim P_∞ ≤ 1:* if dim P_∞ ≥ 2, then for some pair j < k the projection π_{jk}P_∞ to the (x_j,x_k)-plane has interior points; let (r,r') be a rational one and Λ_i = {x_j = r, x_k = r'}. As (r,r') ∈ int π_{jk}P_{i−1} = π_{jk}(int P_{i−1}), Λ_i meets int P_{i−1}. So P_i, and with it P_∞, lies on one side of a hyperplane H ⊃ Λ_i. Such an H is the preimage under π_{jk} of a line through (r,r'). So π_{jk}P_∞ lies on one side of a line through its interior point (r,r'), a contradiction.
 
-*Limit.* Let m be a weak limit point of the uniform probability measures m_i on P_i. Then m lives on P_∞ and ∫F_i dm ≥ 0. If P_∞ is a point, we are done. Let P_∞ = [p,q], L = |q−p| > 0, and let π be the orthogonal projection to the line through p and q, identified with R such that π(p) = 0, π(q) = L. The interval π(P_i) = [α_i,β_i] contains [0,L] and converges to it. By the Brunn–Minkowski inequality π_*m_i has a density ρ_i^{N−1} with ρ_i concave on [α_i,β_i]; ρ_i is upper semicontinuous, since P_i is compact. If ρ_i attains its maximum at t_i, comparison with the two affine functions on [α_i,t_i] and [t_i,β_i] that vanish at α_i, β_i and equal sup ρ_i at t_i gives 1 = ∫ρ_i^{N−1} ≥ (sup ρ_i)^{N−1}(β_i−α_i)/N. So the ρ_i are uniformly bounded. Bounded concave functions are locally uniformly Lipschitz in (0,L), so a subsequence converges locally uniformly in (0,L) to a concave function ρ ≥ 0. By the uniform bound no mass is lost at the ends, and m = π_*m (on the segment) has the density ρ^{N−1}. ∎
+*Limit.* By construction ∫_{P_i}F_1 > 0 and ∫_{P_i}F_2 > 0 for all i. Let m be a weak limit point of the uniform probability measures m_i on P_i. Then m lives on P_∞, ∫F_1dm ≥ 0 and ∫F_2dm ≥ 0. If P_∞ is a point, we are done. Let P_∞ = [p,q], L = |q−p| > 0, and let π be the orthogonal projection to the line through p and q, identified with R such that π(p) = 0, π(q) = L. The interval π(P_i) = [α_i,β_i] contains [0,L] and converges to it. By the Brunn–Minkowski inequality π_*m_i has a density ρ_i^{N−1} with ρ_i concave on [α_i,β_i]; ρ_i is upper semicontinuous, since P_i is compact. If ρ_i attains its maximum at t_i, comparison with the two affine functions on [α_i,t_i] and [t_i,β_i] that vanish at α_i, β_i and equal sup ρ_i at t_i gives 1 = ∫ρ_i^{N−1} ≥ (sup ρ_i)^{N−1}(β_i−α_i)/N. So the ρ_i are uniformly bounded. Bounded concave functions are locally uniformly Lipschitz in (0,L), so a subsequence converges locally uniformly in (0,L) to a concave function ρ ≥ 0. By the uniform bound no mass is lost at the ends, and m = π_*m (on the segment) has the density ρ^{N−1}. ∎
 
 *Remark.* With the localization lemma in the form of Lovász–Simonovits one gets needles with affine ρ at once, and then Lemma 4.1 is not needed. The version above needs no imported theorem except the Brunn–Minkowski inequality.
 
-**Theorem 2** follows: |c_1(∂K)−c_1(K)| ≤ D_d for normalized bodies, by Proposition 5.1 for all bodies A_τK (c_1(A_τK) = c_1(K)) and Lemma 0. ∎
+**Theorem 2** follows: |c_1(∂K)−c_1(K)| ≤ D_d for normalized bodies, by Proposition 5.1 for all bodies A_vK (c_1(A_vK) = c_1(K)) and Lemma 0. ∎
 
 ## 6. Theorem 3
 
@@ -277,19 +277,32 @@ In both cases K converges to the segment [0,e_1] in the Hausdorff metric, so dia
 * **The constants.** For d = 3 normalize I_0 = 1, m = I_1; for affine ℓ then I_2 = m−1/6, with 1/3 ≤ m ≤ 2/3. So I_2/I_1−I_1/I_0 = 1−1/(6m)−m, with maximum 1−√(2/3) at m = 1/√6. This agrees with the statement, as does D_2 = 1/6. The trivial constant in Theorems 1 and 2 is 1 (both points lie in K).
 * **Cylinders** [0,1]×Q: all width functions are constant, T = 0, s_1 = c_1(∂K) = 1/2. The first inequality of Theorem 1' is an equality, the second is trivial, and the last sentence applies (1/2 ≥ 1/(2(d−1)), equality for d = 2).
 * **Cones with vertex at t = 0:** T = 1. **Cones with vertex at t = 1:** T = 0.
-* **The last sentence of Theorem 1'** is stronger than the second inequality: for C_r×[−R/2,R/2] (C_r as in §3) the width in the direction z is constant, all T_ω with ω = ±e_z are 0, and c_1(∂K) → 1/(2(d−1)) as R → ∞, r → ∞. So the constant in the last sentence is optimal for d ≥ 3; for d = 2 cylinders show it.
+* **The last sentence of Theorem 1'** is not contained in the second inequality: for K = C_r×[−R/2,R/2] (C_r as in §3) all width functions are nonincreasing, so T = 0 and the second inequality is trivial; but the width in the direction z is constant, and the last sentence gives c_1(∂K) ≥ 1/(2(d−1)). Here c_1(∂K) → 1/(2(d−1)) as first R → ∞ and then r → ∞. So the constant in the last sentence is optimal for d ≥ 3; for d = 2 cylinders show it.
 * **d = 2 in §2:** N = 1, the projection along i is a point with measure 1, (2.2) says |K_s| ≤ |K_τ|, and the proof goes through without change.
 * **Where d ≥ 3 is used in Theorem 1:** only for the strict inequality in (3.1) for T < 1, and for the example. For d = 2 the same argument gives the bound 1/2·w_K(u); this is not claimed.
 * **Slices of dimension < N** at t = 0 or t = 1 (φ_ω(0) = 0 or φ_ω(1) = 0) cause no problem: only φ(τ) > 0 is used in §2.
-* **Thin bodies.** By (5.1), M(K)−c_1(K) for K close to the graph of an affine function g over D is −Cov(g,L)/E(L), L the length of the chords; so Theorem 2 contains Lemma 4.2, and the extremal case is L proportional to g. This is the example of §6.
+* **Thin bodies.** By (5.1), M(K)−c_1(K) for K close to the graph of an affine function g over D is −Cov(g,L)/E(L), L the length of the chords; so in the limit of thin bodies Theorem 2 is the inequality |Cov_D(g,L)| ≤ D_dE_D(L), the analogue of Lemma 4.2 on D. The extremal case is L proportional to g. This is the example of §6.
 
 ## 8. Numerical checks (evidence only)
 
-Code: `code_blind_A/check_1d.py`, `code_blind_A/check_bodies.py`; outputs in the `.txt` files with the same names.
+Code in `code_blind_A/`; outputs in the `.txt` files with the same names.
 
-* `check_1d`: D_2, …, D_8 = 0.166667, 0.183503, 0.189346, 0.192332, 0.194148, 0.195370, 0.196248. For random and locally optimized piecewise linear a, b and affine ℓ, |Var a−Var b|/(2E(a−b)) stays below D_d for d = 2, 3, 4, 7.
-* `check_bodies`: about 3000 random polytopes in dimensions 2, 3, 4 (sheared, tapered and flattened). No violation of Theorems 1, 1', 2, of Propositions 2.1 and 5.1. The extremal families of §3 and §6 give 0.7462 (bound 0.75) for d = 3 and 0.8271 (bound 0.8333) for d = 4 in Theorem 1, and 0.16666, 0.18151, 0.18662 (bounds 0.16667, 0.18350, 0.18935) for d = 2, 3, 4 in Theorem 3.
+* `check_1d.py`: D_2, …, D_8 = 0.166667, 0.183503, 0.189346, 0.192332, 0.194148, 0.195370, 0.196248. For random and for locally optimized piecewise linear a, b and affine ℓ, |Var a−Var b|/(2E(a−b)) stays below D_d for d = 2, 3, 4, 7.
+* `check_1d_concave.py`: Lemmas 4.1–4.4 and the step (ii.1) for 20000 random concave weights and functions in each of the dimensions 2, 3, 4, 6, 10. No violation. The bounds of Lemmas 4.1 and 4.2 are nearly attained; the largest value of Var(S)/E(S) in Lemma 4.3 is 0.245, so the constant 1/3 there leaves room, which is all that is needed.
+* `check_bodies.py`: 3100 random polytopes in dimensions 2, 3, 4 (sheared, tapered, flattened). No violation of Theorems 1, 1', 2 and of Propositions 2.1 and 5.1. The extremal families of §3 and §6 give 0.7462 for d = 3 (bound 0.75) and 0.8273 for d = 4 (bound 0.8333) in Theorem 1, and 0.16666, 0.18151, 0.18662 for d = 2, 3, 4 (bounds 0.16667, 0.18350, 0.18935) in Theorem 3. The first version of this script printed 0.1644 < 1/6 for one prism of aspect ratio 10^8 in dimension 4 (last sentence of Theorem 1'). This was a rounding error in Gram determinants. With determinants in scaled coordinates the value is 0.1667132 and agrees with the exact formula, which is coded next to it.
 
-## 9. Literature
+## 9. Literature (05:57–06:02, after the first version of this file was saved at 05:55)
 
-(to be added after the proofs were on file)
+* **Theorem 2 and the first half of Theorem 3, d = 2:** F. Nazarov, D. Ryabogin, V. Yaskin, *On the maximal distance between the centers of mass of a planar convex body and its boundary*, Discrete Comput. Geom. 73 (2025), 1016–1036 (arXiv:2305.15646). I read the introduction and the concluding remarks. The theorem is |⟨c(∂Ω)−c(Ω),θ⟩| ≤ w_Ω(θ)/6, as in the statement. The authors suspect the constant D_n in all dimensions and write that they do not see how to prove it.
+* **The constants D_n** come from S. Myroshnychenko, K. Tatarko, V. Yaskin, arXiv:2212.14456: for a convex body K ⊂ R^n and a hyperplane H, |P_Hc(K)−c(P_HK)| ≤ D_nw_K(u), u the direction of this vector. In the notation of §5 this is |Cov_D(t,L)| ≤ D_dE_D(L) for the length L = a−b of the chords, where t is a linear function on the shadow; it is the analogue of Lemma 4.2 on D and the case of thin bodies in Theorem 2. Their formula for D_n and D_3 = 1−√(2/3) agree with the statements file.
+* **Theorem 2 and the first half of Theorem 3, all d:** the 2026 preprint named in the statements file. Its text is forbidden for me, and I did not open it. For the disclosure see below. The one-paragraph public abstract of a talk on it says that the proof compares averages of midpoints of parallel chords and uses the localization lemma to reduce to a one-dimensional inequality. So §§0.2, 5 here follow the same outline, found independently; Theorem 2 must be credited to that preprint. I cannot say whether its one-dimensional argument is the one of Lemma 4.4.
+* **The mean width inequality in Theorem 3** is a direct consequence of Theorem 2; I did not see it stated.
+* **Theorems 1 and 1':** I found no source. The search was short (four queries). s(K) and c(∂K) are two of the curvature centroids of K. The classical papers on these, R. Schneider, *Krümmungsschwerpunkte konvexer Körper I, II*, Abh. Math. Sem. Univ. Hamburg 37 (1972), 112–132 and 204–217, and the older ones quoted there (Kubota 1918, Blaschke 1932, Bose and Roy 1935), were not accessible in full text. They should be checked before a claim of novelty.
+
+No theorem from the literature is used in §§0–6 except the Brunn–Minkowski inequality for convex sets, Chebyshev's inequality for monotone functions, and the area and coarea formulas for Lipschitz maps.
+
+## 10. Disclosure
+
+* Level 1: only `blind_statements_A.md` and the rules were read. The hint file and all other files of the target folder, and the files forbidden in the task, were not opened. No git command was used for this task.
+* The proofs of all statements were complete at 05:44 and on file at 05:55, before the first search at 05:57. Later changes of §§0–7 are clarifications of wording and one change of notation (the parameter v of the shears).
+* The search tool showed excerpts of the forbidden preprint arXiv:2611.11635 at 05:57 (two searches) and at 05:58: its abstract, its introduction with the main theorem, and the first lines of its section on sharpness, where the family of thin bodies is the same as in §6. The tool also saved the full text to local files; I deleted these files without opening them and stopped searching. No excerpt contained a proof of the inequality. No text from a copy of this repository was shown.

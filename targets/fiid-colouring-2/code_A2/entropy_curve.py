@@ -46,16 +46,22 @@ def tail(d,n,D,N,s0):                                               # lower boun
     # H(mu) <= log n_0 + Q + sum_{i>0} (eta(q_i)+q_i log n_i); eta is increasing on [0,1/e]; -2 E log w >= 0; Z >= N_00
     Hmax=iv.log(iv.mpf(n[0]))+Q+sum((eta(iv.mpf([0,q[i].b]))+q[i]*iv.log(iv.mpf(n[i])) for i in range(1,T)),iv.mpf(0))
     return iv.mpf(d)/2*iv.log(iv.mpf(N[0][0]))-(d-1)*Hmax
-U0=14; steps=56000
+U0=14                                                               # s=exp(-u), 0<=u<=U0; the rest by the function tail
+def positive(d,n,D,N,a,b,target,depth=0):
+    """True if F(exp(-u)) >= target for all u in [a,b] is verified, by bisection"""
+    s=iv.exp(-iv.mpf([a,b]))
+    if F(d,n,D,N,s).a>=target: return 1
+    if depth>=30: return 0
+    m=(a+b)/2; r1=positive(d,n,D,N,a,m,target,depth+1)
+    if not r1: return 0
+    r2=positive(d,n,D,N,m,b,target,depth+1)
+    return r1+r2 if r2 else 0
 print("Curated by Paata Ivanisvili")
 ok=True
 for (d,k) in [(5,3),(8,4),(9,4),(11,5),(12,5),(13,5)]:
-    single=iv.log(iv.mpf(k))+iv.mpf(d)/2*iv.log(1-iv.mpf(1)/k)
+    single=iv.log(iv.mpf(k))+iv.mpf(d)/2*iv.log(1-iv.mpf(1)/k); target=iv.mpf(single.a)/2
     for m in (2,3):
-        n,D,N=types(k,m); low=mpf(10); where=None
-        for i in range(steps):
-            u=iv.mpf([mpf(U0)*i/steps,mpf(U0)*(i+1)/steps]); s=iv.exp(-u); v=F(d,n,D,N,s)
-            if v.a<low: low=v.a; where=float(u.a)
-        t=tail(d,n,D,N,iv.exp(-iv.mpf(U0))); low=min(low,t.a); good=low>0; ok&=good
-        print("d=%d k=%d m=%d: F(s) >= %.6f for all s in (0,1]  (smallest bound near u=%.2f, tail bound %.6f; one copy: %.6f)  %s"%(d,k,m,float(low),where,float(t.a),float(single.a),"POSITIVE" if good else "NOT DECIDED"))
+        n,D,N=types(k,m); pieces=positive(d,n,D,N,mpf(0),mpf(U0),target.a); t=tail(d,n,D,N,iv.exp(-iv.mpf(U0)))
+        good=pieces>0 and t.a>=target.a; ok&=good
+        print("d=%d k=%d m=%d: F(s) >= %.4f for all s in (0,1]: %s   (%d subintervals, tail bound %.4f, one copy %.4f)"%(d,k,m,float(target.a),good,pieces,float(t.a),float(single.a)),flush=True)
 print("RESULT:", "verified" if ok else "NOT verified")

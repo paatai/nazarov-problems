@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of fixed_point.py
+sin z, zeros 0,pi                  n=2 N=2 r=1.5708 max|mu|=1.000: identity rel.err 2.1e-61 | min T over rho = 1.4674 at rho=0.393 (must be >= 1) | random zero sets: 0.114 0.905 0.648
+sin z, zeros -2pi..2pi             n=2 N=5 r=6.2832 max|mu|=1.000: identity rel.err 1.2e-59 | min T over rho = 2.2659 at rho=1.571 (must be >= 1) | random zero sets: 13.8 5.94 8.34
+roots of unity, order n-1 at 0, n on a circle n=3 N=5 r=4.2332 max|mu|=1.000: identity rel.err 1.1e-60 | min T over rho = 1.1452 at rho=1.058 (must be >= 1) | random zero sets: 3.33 8.04 1.28
+roots of unity, order n-1 at 0, n on a circle n=4 N=7 r=5.5531 max|mu|=1.000: identity rel.err 2.7e-61 | min T over rho = 1.0966 at rho=1.388 (must be >= 1) | random zero sets: 8.71 0.255 12.5
+roots of unity, order n-1 at 0, n on a circle n=5 N=9 r=6.9487 max|mu|=1.000: identity rel.err 1.7e-60 | min T over rho = 1.0761 at rho=1.737 (must be >= 1) | random zero sets: 40.7 10 21.1
+roots of unity, order n-1 at 0, n on a circle n=6 N=11 r=8.3788 max|mu|=1.000: identity rel.err 1.6e-59 | min T over rho = 1.0652 at rho=2.095 (must be >= 1) | random zero sets: 1.95 1.5 3.32

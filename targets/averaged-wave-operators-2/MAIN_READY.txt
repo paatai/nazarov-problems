@@ -9,3 +9,6 @@ Claims:
    q in {3,4,5}, such that the averages of the past tend weakly to I and those of the future to 0.
 3. Rank <= 2: known (Bessonov 2012); no counterexample of rank 2 exists.
 md5 constructor_A.md: cf789aa6bf67470e4f9640b16f43627b
+Supplement (06:10 PT, 22 December 2026, re-read): Theorem B for EVERY rank r >= 3 with the same explicit measure; optimal by Bessonov's theorem.
+Complete proof in supplement_B3.md (uses Sections 3, 7-10 of constructor_A.md, which is unchanged). Blind statements: blind_statements_B3.md.
+md5 supplement_B3.md: f7c6dbb23d817f5ea8924e38cbeea96d

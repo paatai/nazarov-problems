@@ -17,10 +17,10 @@ Own programs: `code_audit_A/`. Notation as in the audited file: N = N_p(w), σ =
 | Corollary 3 (d): real families with (J) have at least n members | VALID | known: Janson 1977, Corollary 4 |
 | Theorem 4 (a): [w]_{A_2} ≤ CN⁴ | VALID | known (Stein; Nieraeth, Proposition 3.4) |
 | Theorem 4 (b), (c): the power 4 is best possible, single cubes | VALID; the logarithms can be removed (A2 below) | new |
-| Theorem 5: ‖A_𝒮‖ ≤ CN²log(e+N) for one Riesz transform | VALID; the power of the logarithm can be lowered (A3 below) | new |
+| Theorem 5: ‖A_𝒮‖ ≤ CN²log(e+N) for one Riesz transform | VALID; the logarithm can be removed (A3 below): ‖A_𝒮‖ ≤ CN², which is sharp | new |
 | Remark on the proof of [Nie, Theorem A] | CORRECT as a statement on the printed proof; use the formulation in Section 4 | – |
 
-I found no gap. No correction is needed for the validity of a proof. Three corrections concern credit and wording (Section 5: F1–F3). Three additions are mine (Section 6: A1–A3); they need a second check before they go to the sheet.
+I found no gap. No correction is needed for the validity of a proof. Three corrections concern credit and wording (Section 5: F1–F3). Three additions are mine (Section 6: A1–A3); they need a second check before they go to the sheet. The most important one is A3: for one Riesz transform the power 2 holds without a logarithm, for all p.
 
 ## 1. Line by line
 
@@ -92,7 +92,7 @@ q_0×F(R), since F(R) lies in one of G^± and |y_1−x_1| ≥ 3r. (5.3): the set
 3. *Exponents and duality.* Recomputed. The dual family 𝒯^t satisfies the same conditions; ‖A_𝒮‖ is self-dual; [σ]_{A_{p′}} = [w]^{p′−1}.
 4. *Examples of Theorem 2.* The weights are in A_p with the stated constants, the norms of all T_j are bounded as stated for every p, the constants of the sparse families are C_n and 8/7.
 5. *Theorem 4 (b), (c).* Right; the logarithm comes only from the use of the mixed A_2–A_∞ bound, and it can be avoided (A2).
-6. *Theorem 5.* Right; see A3 for the power of the logarithm.
+6. *Theorem 5.* Right. The logarithm comes from the sum over chains in 5.5; it is not needed (A3).
 7. *Nieraeth.* Section 4.
 8. *Numerics.* Section 7.
 9. *Literature.* Section 8.
@@ -125,7 +125,8 @@ A small point: the parenthesis after Theorem 5 ("If (ND) holds and N_p(w) < ∞,
 With Proposition 3.4 as it is stated, the printed argument gives sup_𝒮‖A_𝒮‖ ≤ C‖T‖⁴ in general, and ‖T‖² if Ω has no zeros.
 
 *What is not affected.* All equivalences in Theorem A, and the second quantitative statement there (with condition (vii)).
-*What is not known.* Whether sup_𝒮‖A_𝒮‖ ≤ C‖T‖² itself is true for one Riesz transform. Theorem 5 gives it for X = L^p(w) up to a logarithm. No counterexample is known. So one must not write that the theorem is false; one may write that the proof of the quantitative statement needs another argument for such operators.
+*Does the quantitative statement remain true?* For one Riesz transform: yes, by another argument, for X = L^p(w) by A3 (Theorem 5 of the file gives it up to a logarithm), and for all X by A3 and A1. For other homogeneous kernels with zeros of Ω I know only the power 3 (A1), and no counterexample. So one must not write that the theorem is false; one may write that
+the proof of its quantitative part is incomplete for operators whose Ω has zeros.
 The journal version (J. Funct. Anal. 290 (2026), 111209) was not available to me; the statement should refer to the arXiv version.
 
 ## 5. Corrections (credit and wording; no proof is changed)
@@ -138,18 +139,18 @@ inequality used in [Nie], so for one operator without zeros of Ω his proof is c
 
 **F3 (wording on Nieraeth).** Replace the passage in Section 7 and the sentence "The proof given there uses …, which fails for one Riesz transform" on the sheet by the formulation in Section 9 below: name the version, say that the qualitative theorem is not affected, and that it is not known whether the quantitative statement holds.
 
-Minor: in Section 10 the sentence "It improves it in case (a)" is right (N^{3/2} instead of N²). In the introduction "up to one logarithm" is right as it stands; with A3 it becomes the square root of a logarithm for p = 2.
+Minor: in Section 10 the sentence "It improves it in case (a)" is right (N^{3/2} instead of N²). In the introduction "up to one logarithm" is right as it stands; with A3 the logarithm disappears.
 
 ## 6. Additions (mine; a second check is needed before they are used)
 
 **A1 (Banach function spaces).** *Let X be an order-continuous Banach function space on ℝⁿ with the Fatou property, let 𝒯 satisfy (ND), and N_X = max_j‖T_j‖_{X→X} < ∞. Then for all sparse families ‖A_𝒮‖_{X→X} ≤ Cψ(N_X), where C depends only on n, 𝒯, Λ and*
 - *ψ(t) = t³ in general; ψ(t) = t² if (E) holds; ψ(t) = t^{3/2} if (E) and (J) hold, in particular for H (n = 1) and for all Riesz transforms together;*
-- *ψ(t) = t²log(e+t) for one Riesz transform, n ≥ 2 (with A3: t²(log(e+t))^{1/2}).*
+- *ψ(t) = t² also for one Riesz transform, n ≥ 2 (with A3; with Theorem 5 of the file t²log(e+t)).*
 
-*Proof.* As in [Nie], with Theorem 1 and Theorem 5 for p = 2 at the end. By Grothendieck's theorem each T_j extends to X[ℓ²] with norm ≤ K_GN_X. So for finitely many T_n ∈ {T_1,…,T_M} and f_n ∈ X, ‖(Σ|T_nf_n|²)^{1/2}‖_X ≤ MK_GN_X‖(Σ|f_n|²)^{1/2}‖_X. This is condition (i) of [Nie, Theorem 3.26] (Kalton–Lorist–Weis, Theorem 2.3.1)
+*Proof.* As in [Nie], with Theorem 1 and Theorem 5 (or A3) for p = 2 at the end. By Grothendieck's theorem each T_j extends to X[ℓ²] with norm ≤ K_GN_X. So for finitely many T_n ∈ {T_1,…,T_M} and f_n ∈ X, ‖(Σ|T_nf_n|²)^{1/2}‖_X ≤ MK_GN_X‖(Σ|f_n|²)^{1/2}‖_X. This is condition (i) of [Nie, Theorem 3.26] (Kalton–Lorist–Weis, Theorem 2.3.1)
 for Γ = {T_1,…,T_M}. The proof of [Nie, Proposition 3.4], with T_{j_+} and T_{j_−} in the two steps, gives X ∈ A, so A_𝒮f ∈ X for finite 𝒮 and f ∈ X. Let f ≥ 0. By the theorem there is a weight v with max_j‖T_j‖_{L²(v²)} ≤ CN_X, ‖f‖_{L²(v²)} ≤ C‖f‖_X, ‖A_𝒮f‖_X ≤ C‖A_𝒮f‖_{L²(v²)}. Then v² ∈ A_2 (Stein), and by the results for p = 2
 ‖A_𝒮f‖_X ≤ C‖A_𝒮f‖_{L²(v²)} ≤ Cψ(CN_X)‖f‖_{L²(v²)} ≤ Cψ(N_X)‖f‖_X. For ψ = t³ use (1a) and Theorem 4(a). Sparse families that are not dyadic are dominated by 3ⁿ dyadic ones; infinite ones by the Fatou property. ∎
-So for families with (J), the bound of [Nie, Theorem A] improves from the power 2 to 3/2, and 3/2 is sharp already for X = L²(w), n = 1, T = H.
+So for families with (E) and (J) the bound of [Nie, Theorem A] improves from the power 2 to 3/2, and 3/2 is sharp already for X = L²(w), n = 1, T = H. For one Riesz transform the bound stated there, sup_𝒮‖A_𝒮‖ ≤ C‖T‖², is true, and the power 2 is sharp.
 
 **A2 (Theorem 4(b), (c) without logarithms).** *In (4.1) one can take B² = C/δ. Hence there are w_i ∈ A_2 with N_2(w_i) → ∞ and [w_i]_{A_2} ≥ cN_2(w_i)⁴, and single cubes with ‖A_{{R_i}}‖_{L²(w_i)} ≥ cN_2(w_i)².*
 
@@ -161,13 +162,47 @@ constant on D_i∪D_k. Let ρ_i < ρ_k/8. For x ∈ D_k, y ∈ D_i we have |x−
 The part of T from {d > 1} to {d > 1} is bounded by C. In the matrix (t_{ki}), with {d > 1} divided into shells only for the entries that connect it with {d ≤ 1}, all row sums and all column sums are ≤ Cδ^{−1/2} (geometric series; the largest entries are those with ρ_i ≈ δ, ρ_k ≈ 1). So ‖T‖_{L²(v)} ≤ Cδ^{−1/2}. The rest of the proof
 of (b) gives N_2(w)² ≤ C/δ, while [w]_{A_2} ≥ cδ^{−2} and ‖A_{{R}}‖ ≥ cδ^{−1}. ∎ (Theorem 1.3 of [HP13] is then not needed.) Test 2 in Section 7 agrees: N_2(w)²δ converges.
 
-**A3 (Theorem 5, smaller power of the logarithm).** *For n ≥ 2, 1 < p < ∞, one Riesz transform:* ‖A_𝒮‖_{L^p(w)} ≤ CN²(log(e+N))^{max(1/p,1/p′)}; *for p = 2:* CN²(log(e+N))^{1/2}.
+**A3 (Theorem 5 without the logarithm).** *Let n ≥ 2, 1 < p < ∞ and N = ‖R_1‖_{L^p(w)}. For all w ∈ A_p and all Λ-Carleson 𝒮:* ‖A_𝒮‖_{L^p(w)} ≤ C(n,p,Λ)N². By (2a) the power 2 is best possible for every p.
 
-*Proof.* Only the first display in 5.5 is changed. Let n_l(x) be the number of R ∈ 𝒮_2^{[l]} with x ∈ R, g(R) < H, and A = Σ_{R∈𝒮_2}a_R^p1_R. Then n_l ≤ H, and n_l ≤ 2^{−lp}A since a_R > 2^l. So
- Σ_{R∈𝒮_2,g(R)<H}a_R1_R ≤ 2Σ_l2^ln_l ≤ 2Σ_l min(2^lH,2^{−l(p−1)}A) ≤ C_pH^{1/p′}A^{1/p}
-(split at 2^{lp} = A/H). By (5.3) ∫Aw = Σ_{𝒮_2}a_R^pw(R) ≤ CN^{2p}σ(Q). So the L^p(w) norm of the left side is ≤ CH^{1/p′}N²σ(Q)^{1/p}, H ≈ log(e+N). The cubes with g(R) ≥ H are treated as in the file. So (5.1) holds for τ_1 with (log)^{1/p′} and for τ_2 with (log)^{1/p}; the absorption is the same. ∎
+*Idea.* The file shows that |R_1σ′| is large on a set F(R) near a cube R of type 2 and then goes back from F(R) to R with the norm of R_1, for each cube separately. This is what costs the sum over a chain. If |R_1σ′| ≥ ca_R and |R_1g| ≥ c⟨g⟩_R hold on *one* set F(R) for the function g by which one tests, and the sets F(R) are disjoint, then
+all cubes of type 2 are estimated at once: Σa_R⟨g⟩_R|R| ≤ C∫|R_1σ′||R_1g|dx ≤ CN²‖σ′‖_{L^p(w)}‖g‖_{L^{p′}(σ)}.
 
-*Whether a power of the logarithm is needed* is not known to me. The step that could be sharp is Hölder's inequality in A3: it is sharp if there are chains of length ≈ log N of cubes of type 2 with comparable averages, and if the masses w(R)⟨σ⟩_R^p add up to N^{2p}σ(Q).
+**Lemma C.** *For K_0 ≥ 1, ϱ > 0, ε_0 > 0 there are ε ∈ (0,ε_0) and c_3 > 0 that depend only on n, K_0, ϱ, ε_0, such that the following holds. Let P be a cube of side ℓ, R a cube with 3R ⊂ P, ℓ ≤ 18ℓ(R), t ∈ ℝ, S = {y ∈ P: |y_1−t| < 4εℓ}, a > 0. Let f ≥ 0 be integrable with bounded support, f = 0 on P∖S,
+∫_Rf ≥ ½a|R|, and ∫_{2^kP}f ≤ K_02^{k/2}a|2^kP| for all k ≥ 0. Then |{y ∈ 2R∖S: |R_1f(y)| < c_3a}| ≤ ϱ|P|.*
+Proof. By scaling, P = [0,1]ⁿ and a = 1. If the lemma is false for K_0, ϱ, ε_0, there are for i = 1, 2, … data R_i, t_i, f_i with ε = ε_0/(2i), such that E_i = {y ∈ 2R_i∖S_i: |R_1f_i(y)| < 1/i} has measure > ϱ. We pass to subsequences several times. Let R_i → R (closed cubes, 3R ⊂ P, side ≥ 1/18), t_i → t, and let the
+measures f_idy on P converge weakly∗ to μ. Then μ lives on the hyperplane H = {y_1 = t} and μ(R) ≥ ½18^{−n}; so H meets R.
+*Outside of P.* Let y_\* be the centre of P, κ_i = ∫_{P^c}K(y_\*−z)f_i(z)dz ∈ ℝ, V_i(y) = ∫_{P^c}(K(y−z)−K(y_\*−z))f_i(z)dz. Let J ⊂ int P be compact. For y ∈ J, and also for complex y in a small neighbourhood of J in ℂⁿ, the integrand is defined, holomorphic in y and at most C_J|z−y_\*|^{−n−1}f_i(z), and
+∫_{P^c}|z−y_\*|^{−n−1}f_i(z)dz ≤ CΣ_k2^{−k(n+1)}K_02^{(k+1)/2}2^{(k+1)n} ≤ CK_0. By Montel's theorem a subsequence of V_i converges, locally uniformly in int P, to a function V that is real-analytic in int P. Let also κ_i → κ ∈ [−∞,∞]. The numbers κ_i are not bounded a priori.
+*Limit.* On compact subsets of int P∖H we have R_1(f_i1_P) → R_1μ uniformly, and R_1f_i = R_1(f_i1_P)+V_i+κ_i. The sets E_i lie in J_0 = {y ∈ P: dist_∞(y,∂P) ≥ 1/36}, and E = limsup E_i has |E∖H| ≥ ϱ. For y ∈ E∖H, R_1f_i(y) → 0 along a subsequence. This is impossible if |κ| = ∞. So κ ∈ ℝ, and U = R_1μ+V+κ vanishes on E∖H.
+U is real-analytic on each of the two convex open sets P^± = {y ∈ int P: ±(y_1−t) > 0}, so it vanishes identically on one of them, say on P^+ (for P^− the proof is the same). So R_1μ = −V−κ is bounded on P^+∩J_0, by B say. For z ∈ R∩H and 0 < s < 1/36 the point z+se_1 lies in P^+∩J_0, and
+ B ≥ R_1μ(z+se_1) = c_n∫s(s²+|z−ζ|²)^{−(n+1)/2}dμ(ζ) ≥ cs^{−n}μ(B(z,s)).
+R∩H is covered by Cs^{−(n−1)} such balls. So μ(R) ≤ CBs for all small s, a contradiction. ∎
+
+*Proof of A3.* We keep 5.1 and the cubes P_R; (5.1) is replaced by τ_1(𝒮) ≤ C(K_0)N²+(C_1/K_0)𝔸, C_1 independent of K_0; the absorption is the same. Fix 𝒮 ⊂ 𝒟 finite with (1.1), η = ½, all P_R in one lattice 𝒟^α, Q ∈ 𝒟, σ′ = σ1_Q, and a bounded g ≥ 0 with compact support, ‖g‖_{L^{p′}(σ)} = 1.
+Put a_R = ⟨σ⟩_R, b_R = ⟨g⟩_R. The dual of L^p(w) with respect to dx is L^{p′}(σ); so we have to show
+ Σ_{R∈𝒮,R⊂Q}a_Rb_R|R| ≤ (C(K_0)N²+(C_1/K_0)𝔸)σ(Q)^{1/p}. (6.1)
+Cubes with b_R = 0 are left out.
+*Bad cubes.* R is bad if ⟨σ′⟩_{2^kP_R} > K_02^{k/2}a_R for some k ≥ 0, or ⟨g⟩_{2^kP_R} > K_02^{k/2}b_R for some k ≥ 0. For the first kind the sum in (6.1) is ≤ K_0^{−1}Σ_k2^{−k/2}∫(Σ_R⟨σ′⟩_{2^kP_R}1_R)g dx, for the second kind it is ≤ K_0^{−1}Σ_k2^{−k/2}∫σ′(Σ_R⟨g⟩_{2^kP_R}1_R)dx. By Lerner's inequality
+(as in 5.2) in X = L^p(w) and in X = L^{p′}(σ), where 𝔸 is the same number, both are ≤ (C_1/K_0)𝔸σ(Q)^{1/p}.
+*Parameters.* From now on all cubes are good and constants may depend on K_0. Let ϱ = 9^{−n}/20, ε_0 = 9^{−n}/200, take ε, c_3 from Lemma C, then γ = 2^{−s} ≤ ε/4, then θ ≤ ½γⁿ, then η, each small enough. As in 5.2 we may assume, for the price of a constant factor, (1.1) with η for 𝒮 and for {P_R}, and that R ↦ P_R is injective. Let 𝒢(P) be the grid of
+γ^{−n} cubes of side γℓ in P = P_R, ℓ = ℓ(P).
+*Type 1:* there are q, q′ ∈ 𝒢(P_R) with |x_1−y_1| ≥ εℓ for x ∈ q, y ∈ q′, ∫_qg ≥ θb_R|R|, σ′(q′) ≥ θa_R|R|. *Type 2:* all other cubes.
+*Type 1.* The sum in (6.1) over these cubes is ≤ θ^{−1}∫X′g ≤ θ^{−1}‖X′‖_{L^p(w)}, X′ = Σa_R1_{q(R)}. We estimate X′ as in Steps 3, 4 of Lemma 7, but in the lattice 𝒟^α, with the family 𝒫 = {P_R}, the measure σ′ and the averages a^∗_P = ⟨σ′⟩_P. As R is good, 18^{−n}a_R ≤ a^∗_{P_R} ≤ K_0a_R. On q(R) we have |R_1(σ′1_{q′(R)})| ≥ ca^∗_{P_R}, because the
+kernel has one sign on q×q′ and |x_1−y_1| ≥ εℓ. The principal cubes, the classes 𝒫^i, the numbers h(P) and Lemma 2 are used for (𝒫, σ′); q(R), q′(R) ⊂ P_R as needed. The packing constant of 𝒫 with respect to σ′ is ≤ Cm_σ(𝒮): for P_0 ∈ 𝒟^α, Σ_{P_R⊂P_0}σ′(P_R) ≤ CΣ_{R⊂P_0∩Q}σ(R) ≤ Cm_σ(𝒮)σ′(P_0) (sum over the maximal R).
+So ‖X′‖_{L^p(w)} ≤ CNm_σ^{1/2}σ(Q)^{1/p} ≤ CN²σ(Q)^{1/p} by Lemma 6.
+*Type 2.* There are q_0, q_0′ ∈ 𝒢(P) with ∫_{q_0}g ≥ γⁿb_R|R| and σ′(q_0′) ≥ γⁿa_R|R|. Let t be the first coordinate of the centre of q_0, S = {y ∈ P: |y_1−t| < 4εℓ}. As R is not of type 1 and θ < γⁿ: q_0, q_0′ have distance < εℓ in the direction x_1; a cube of 𝒢(P) that is not contained in S has distance ≥ εℓ in this direction from both; so
+ σ′(P∖S) ≤ γ^{−n}θa_R|R|, ∫_{P∖S}g ≤ γ^{−n}θb_R|R|.
+Lemma C applies to f = σ′1_{S∪P^c}, a = a_R, and to f = g1_{S∪P^c}, a = b_R. By the weak type (1,1) of R_1, the sets {|R_1(σ′1_{P∖S})| > ½c_3a_R} and {|R_1(g1_{P∖S})| > ½c_3b_R} have measure ≤ Cc_3^{−1}γ^{−n}θ|P|. Let F(R) be 2R without S, without the two exceptional sets of Lemma C, without the last two sets, and without the
+cubes P_{R′} ⊊ P_R. Since |2R| ≥ 9^{−n}|P|, |S| ≤ 8ε|P|, we get |F(R)| ≥ (9^{−n}(1−0.04−0.1)−Cc_3^{−1}γ^{−n}θ−η)|P| ≥ ½9^{−n}|P|, and on F(R)
+ |R_1σ′| ≥ ½c_3a_R and |R_1g| ≥ ½c_3b_R.
+The sets F(R) ⊂ P_R are pairwise disjoint. By Hölder's inequality (σ^{1/p′}w^{1/p} = 1) and since R_1^t = −R_1,
+ Σ_{R of type 2}a_Rb_R|R| ≤ CΣ_R∫_{F(R)}|R_1σ′||R_1g|dx ≤ C‖R_1σ′‖_{L^p(w)}‖R_1g‖_{L^{p′}(σ)} ≤ CN²‖σ′‖_{L^p(w)}‖g‖_{L^{p′}(σ)} = CN²σ(Q)^{1/p}.
+This proves (6.1). ∎ (5.4, 5.5 of the file and the bound [w]_{A_p} ≤ CN^{2p} are not needed.)
+
+*Remarks.* 1. The constant is not explicit because of the compactness argument. 2. By rotation the same holds for a_1R_1+…+a_nR_n, a ∈ ℝⁿ∖0. The proof also gives ‖A_𝒮‖_{L^p(w)} ≤ CN_p(w)² for every family 𝒯 with *real-analytic* Ω_j for which some unit vector e satisfies: (i) all common zeros of the Ω_j lie in e^⊥; (ii) m_j(e) ≠ m_j(−e) for some j.
+(Changes: x·e in place of x_1; for type 1 one uses max_j|Ω_j| ≥ c(ε) on {|u·e| ≥ cε} and sums over j. In Lemma C all functions T_jμ+V_j+κ_j vanish on P^+ or on P^−, so all T_jμ are bounded there. Convolve with a smooth bump in H: for a smooth density m on H, T_j(m)(z+se) = s^{−1}m(z)c_j+O(log(1/s)), s → 0+, with c_j = ∫_{u·e>0}Ω_j(u)du, and
+m_j(e)−m_j(−e) = −2πic_j. By (ii) the smoothed density vanishes near R, a contradiction.) For Ω that is only smooth, with Ω(x)x_1 > 0 off {x_1 = 0} (Remark 5.1), real-analyticity is missing; there 5.5 gives at least the smaller power (log(e+N))^{max(1/p,1/p′)}: with n_l(x) = #{R ∈ 𝒮_2^{[l]}: x ∈ R, g(R) < H} ≤ min(H, 2^{−lp}A(x)),
+A = Σ_{𝒮_2}a_R^p1_R, one has Σ_{g(R)<H}a_R1_R ≤ 2Σ_l2^ln_l ≤ C_pH^{1/p′}A^{1/p}, and ∫Aw ≤ CN^{2p}σ(Q) by (5.3).
 
 ## 7. Numerical tests (own programs, not used in the proofs)
 
@@ -201,26 +236,48 @@ sparse domination, necessity of A_p; abstracts of the results. *Found, related, 
 Lacey–Sawyer–Uriarte-Tuero and Reguera–Scurry (idea of the example, credited), Fujii 1977/78 (A_∞ constant by all Riesz transforms, credited). Petermichl's, Buckley's and Hytönen's theorems bound N from above by [w]; the claims here go in the other direction.
 
 *Novelty verdict.* New as far as I can tell: Theorem 1 (a), (c); Theorem 2; Corollary 3 (a)–(c); Theorem 4 (b), (c); Theorem 5; Lemma 7; Lemmas 8–10 for general families with (J). Known: Theorem 1 (b) for one operator (F2), Lemma 3, Theorem 4(a), Corollary 3(d) (F1), for all Riesz transforms essentially the linear bound of the A_∞ constant (Fujii).
-*Does it answer what the sheet lists as open?* Yes for "one operator other than H on one weight, for instance one Riesz transform for n ≥ 2" (homogeneous smooth kernels; exponent of [w] settled for all p; exponent of the norm settled for R_1 up to a power of a logarithm) and for "Theorem t:H for p ≠ 2". The theorem on martingale transforms for p ≠ 2 stays open, as the file says.
+*Does it answer what the sheet lists as open?* Yes for "one operator other than H on one weight, for instance one Riesz transform for n ≥ 2" (homogeneous smooth kernels; exponent of [w] settled for all p; power of the norm for R_1 settled up to one logarithm in the file, completely with A3) and for "Theorem t:H for p ≠ 2". The theorem on martingale transforms for p ≠ 2 stays open, as the file says.
 The result is not trivial: the exponent for one Riesz transform is different from the one for H.
 
 ## 9. Accepted wording for the sheet
 
-The text in Section 10 of the audited file is accepted with these changes.
+The text in Section 10 of the audited file is accepted with the following changes. *Version I* contains only the claims of the file. *Version II* also uses A1–A3; I recommend it, after a second check of A1–A3.
+
+**Both versions.**
 1. In the paragraph after the theorem: "… belongs to (b), by the Borsuk–Ulam theorem \cite[Corollary~4]{Jan77}."
-2. Credit paragraph, new text:
+2. "What remains open": delete the first bullet as far as it concerns one operator other than H, and "t:H for p ≠ 2"; keep the theorem on martingale transforms for p ≠ 2. New bullets: the power of [w] for families with (J) and a common zero of the Ω_j (between 1/4 and 3/8 for p = 2); the power of the norm for other operators with zeros of Ω (between 2 and 3 for p = 2);
+in Version I also the logarithm for one Riesz transform.
+3. Not to be written: that Theorem A of [Nie] is false; that the problem is solved (the status stays partial); that the results hold for all Calderón–Zygmund kernels (the kernels are homogeneous and smooth).
+
+**Version I**, credit paragraph:
 
 ```latex
 \noindent\emph{Credit.} The $H^1$ condition is due to Janson \cite{Jan77} and Uchiyama \cite{Uch82}; Janson also proved that at least $n$ real multipliers are needed. The bound of the $A_\infty$ constant by all Riesz transforms is essentially due to Fujii \cite{Fu78}.
 For one operator whose $\Omega$ has no zeros the first bound in (b) is contained in \cite[Theorem~A]{Nie}, where $\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|T\|_{X\to X}^2$ is stated for every order-continuous Banach function space $X$ with the Fatou property and every non-degenerate linear $T$;
-Theorem~\ref{t:dich}(a) improves the power for $X=L^p(w)$. The proof in the arXiv version of 15 September 2025 uses $[w]_{A_2}\le C\|T\|^2_{L^2(w)}$. This is true if $\Omega$ has no zeros. By Proposition~\ref{p:four}(a) it fails for one Riesz transform, $n\ge2$, so for such operators the quantitative
-part of that theorem needs another argument; the equivalences proved there are not affected. For one Riesz transform and $X=L^p(w)$ Proposition~\ref{p:four}(b) gives the bound up to a logarithm. We do not know whether the logarithm can be removed. The other parts of Theorem~\ref{t:dich} and
-Proposition~\ref{p:four}, except the first sentence of (a), are new as far as we can tell.
+Theorem~\ref{t:dich}(a) improves the power for $X=L^p(w)$. The proof in the arXiv version of 15 September 2025 uses $[w]_{A_2}\le C\|T\|^2_{L^2(w)}$. This is true if $\Omega$ has no zeros. By Proposition~\ref{p:four}(a) it fails for one Riesz transform, $n\ge2$; so for such operators the proof of the quantitative
+part is incomplete. The equivalences proved there are not affected. For one Riesz transform and $X=L^p(w)$ Proposition~\ref{p:four}(b) gives the bound up to a logarithm. The other parts of Theorem~\ref{t:dich} and Proposition~\ref{p:four}, except the first sentence of (a), are new as far as we can tell.
 ```
 
-3. "What remains open": delete the first bullet for one operator and for t:H with p ≠ 2; add: the power of [w] for families with (J) and a common zero (between 1/4 and 3/8 for p = 2); the logarithm for one Riesz transform; the power of the norm for other operators with zeros of Ω (between 2 and 3 for p = 2); the theorem on martingale transforms for p ≠ 2.
-4. After a second check of A2 and A3: Proposition (a) "the exponent 4 cannot be lowered: there are weights with [w]_{A_2} ≥ c‖T‖⁴"; Proposition (b) with (log(e+‖R‖))^{max(1/p,1/p′)}. After a second check of A1: one sentence, "By a theorem of Kalton, Lorist and Weis the bounds for p = 2 pass to all order-continuous Banach function spaces with the Fatou property; so
-‖A_𝒮‖_{X→X} ≤ C‖H‖_{X→X}^{3/2} for n = 1."
-5. Not to be written: that Theorem A of [Nie] is false; that the problem is solved (status stays partial); that the results hold for all Calderón–Zygmund kernels (the kernels are homogeneous and smooth).
+**Version II**, proposition, idea and credit paragraph (Theorem t:dich as in the file):
+
+```latex
+\begin{proposition}[operators with zeros of $\Omega$]\label{p:four}
+Let $n\ge2$. $($a$)$ Let $T$ have the kernel $\Omega(x/|x|)|x|^{-n}$, $\Omega\in C^\infty(\mathbb S^{n-1})$ with mean zero, and let $\Omega(u_0)\Omega(-u_0)\ne0$ for some $u_0$. Then $[w]_{A_2}\le C\|T\|_{L^2(w)}^4$. If $\Omega(u)=\Omega(-u)=0$ for some $u$, for instance for one Riesz transform, there are $w_i$ with
+$\|T\|_{L^2(w_i)}\to\infty$ and $[w_i]_{A_2}\ge c\|T\|_{L^2(w_i)}^4$. $($b$)$ For one Riesz transform $R$, all $1<p<\infty$, all $w\in A_p$ and all $\Lambda$-Carleson families $\mathcal S$
+\[
+\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C(n,p,\Lambda)\,\|R\|_{L^p(w)}^2,
+\]
+and the exponent $2$ cannot be lowered.
+\end{proposition}
+
+\noindent\emph{Idea for \textup{(b)}.} By duality one has to bound $\sum_P\langle\sigma\mathbf 1_Q\rangle_P\langle g\rangle_P|P|$. If in $P$ the masses of $\sigma\mathbf 1_Q$ and $g$ are separated in the direction $x_1$, Step~1 applies. Otherwise both sit in one thin slab orthogonal to $e_1$. A compactness argument
+shows that then $|R(\sigma\mathbf 1_Q)|\ge c\langle\sigma\mathbf 1_Q\rangle_P$ and $|Rg|\ge c\langle g\rangle_P$ on a common part $F(P)$ of $P$, and the sets $F(P)$ can be chosen disjoint. So the sum over these cubes is at most $C\int|R(\sigma\mathbf 1_Q)|\,|Rg|\,dx\le C\|R\|_{L^p(w)}^2\sigma(Q)^{1/p}\|g\|_{L^{p'}(\sigma)}$.
+Cubes with much larger averages around them are absorbed by a lemma of Lerner \cite{Ler13b}.
+
+\noindent\emph{Credit.} The $H^1$ condition is due to Janson \cite{Jan77} and Uchiyama \cite{Uch82}; Janson also proved that at least $n$ real multipliers are needed. The bound of the $A_\infty$ constant by all Riesz transforms is essentially due to Fujii \cite{Fu78}.
+Nieraeth \cite[Theorem~A]{Nie} states $\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|T\|_{X\to X}^2$ for every order-continuous Banach function space $X$ with the Fatou property and every non-degenerate linear $T$. The proof in the arXiv version of 15 September 2025 uses $[w]_{A_2}\le C\|T\|^2_{L^2(w)}$. This is true if $\Omega$ has no zeros,
+so in this case the first bound in (b) of Theorem~\ref{t:dich} for one operator is contained in his theorem. By Proposition~\ref{p:four}(a) it fails for one Riesz transform, $n\ge2$; for that operator his bound follows from Proposition~\ref{p:four}(b) and \cite[Theorem~3.26]{Nie}. In the same way
+Theorem~\ref{t:dich}(a) gives the power $3/2$ for all these spaces $X$, for instance $\|\mathcal A_{\mathcal S}\|_{X\to X}\le C\|H\|_{X\to X}^{3/2}$ for $n=1$. The other parts of Theorem~\ref{t:dich} and Proposition~\ref{p:four}, except the first inequality of (a), are new as far as we can tell.
+```
 
 Status of N028: partial, unchanged. The note "Later work" in the finished paper `paper/sparse-information-loss` and the sentence on open cases there become outdated; to be listed, not edited.

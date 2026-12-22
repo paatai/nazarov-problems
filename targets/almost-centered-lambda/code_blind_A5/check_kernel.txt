@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+n=3: mass-1 = 0.0e+00, Lambda(gamma) = 1.1e-16, min Lambda inside = 1.91e-04, chi increasing: True, EW = 4.035e-03, mean value formula error 1.1e-16
+n=4: mass-1 = 0.0e+00, Lambda(gamma) = -0.0e+00, min Lambda inside = 6.34e-04, chi increasing: True, EW = 6.734e-03, mean value formula error 9.5e-17
+n=5: mass-1 = 0.0e+00, Lambda(gamma) = -2.2e-16, min Lambda inside = 1.22e-03, chi increasing: True, EW = 8.668e-03, mean value formula error 2.2e-16
+n=8: mass-1 = 0.0e+00, Lambda(gamma) = -0.0e+00, min Lambda inside = 3.40e-03, chi increasing: True, EW = 1.216e-02, mean value formula error 1.8e-15

@@ -182,3 +182,12 @@ satisfy $\int_P(h_1+h_2)\ge|P|/(d-1)$; this follows from a volume estimate for $
 $|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\overline w(K)$, both sharp for every $d\ge2$. The first bound is \cite[Theorem~1.1]{MRTY26}. Averaging over all
 directions of chords reduces the inequality to one shadow, and the localization lemma of Lov\'asz and Simonovits reduces it to an inequality on $[0,1]$; the project has checked this proof.
 ```
+
+## Errata after the audit (22 December 2026, 06:02 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (hostile audit `audit_hostile_A.md`, blind reconstruction `blind_reconstruction_A.md`). No statement was changed. R1–R4 are the numbers in `audit_hostile_A.md`, Section 5.
+
+* **R1 (Section 6, citation).** In the printed text of Lovász and Simonovits (1993), Lemma 2.5, the functions are called "upper semi-continuous". This is a slip there. The corrected statement, with lower semicontinuous functions as it is used above, is Lemma 2.1 in R. Kannan, L. Lovász, M. Simonovits, *Isoperimetric problems for convex bodies and a localization lemma*, Discrete Comput. Geom. 13 (1995), 541–559; the corrigendum is in Section 2 of that paper. Cite this lemma. (The blind reconstruction, Lemma 5.2, has a complete proof of the simple form that is needed.)
+* **R2–R4 (Section 12, proposed sheet text).** The sheet has another text: the credit to arXiv:2611.11635 says that the route is the same; the extremal bodies V_N are written out; the refined form with T is stated.
+* **Remark 1.** Theorem 1' holds with the largest maximum points in place of the smallest ones: if some width t ↦ w_{K_t}(ω) is nondecreasing on [0,τ], 0 < τ ≤ 1, then ⟨c(∂K),e_1⟩ ≥ τ/(2(d−1)). (Cut at the height τ as in Section 4. The blind reconstruction, Proposition 2.1, proves this without the cut.)
+* **Remark 2.** For d = 2 the constant (2d−3)/(2d−2) of Theorem 1 is 1/2, the known sharp constant in the plane, and the inequality is strict there as well (paper `centers-mean-width`, Theorem 1.2 (i)). So Theorem 1 is true for every d ≥ 2.

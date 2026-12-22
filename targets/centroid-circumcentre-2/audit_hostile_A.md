@@ -115,8 +115,8 @@ For d = 2 the formula (2d−3)/(2d−2) gives 1/2, which is the known sharp cons
 
 (b) *Bodies of revolution.* For the Steiner point and the boundary centroid of a body of revolution the sharp constant is 1/2 in every dimension, for every direction. Let K = {|y| ≤ r(t), 0 ≤ t ≤ 1}, r concave, n = d−1, and let r first be nondecreasing. With √(1+r'²) = r'+χ, χ is nondecreasing, because r' is nonincreasing and a ↦ √(1+a²)−a decreases. If κ is the volume of the unit ball of ℝ^n, then
  κ^{−1}∫_{∂K}(x_1−½)dS = ½(r(1)^n−r(0)^n)+n∫_0^1(t−½)r^{n−1}r'dt+n∫_0^1(t−½)r^{n−1}χdt ≥ ½(r(1)^n−r(0)^n)+½(r(1)^n+r(0)^n)−∫_0^1r^ndt ≥ 0.
-So ⟨c(∂K),e_1⟩ ≥ ½; by the cut at the height T it is ≥ T/2 for every r. With ⟨s(K),e_1⟩ ≤ (1+T)/2 (strict for T > 0; for T = 0 use ⟨c(∂K),e_1⟩ > 0) the difference is < ½. Both points lie on the axis and [0,e_1] ⊂ K, so w_K(u) ≥ |u_1|, and the bound holds for every u. The truncated cones r = N²+Nt show that ½ is sharp. This answers the first question of item 4 in Section 9 of the paper. (`revolution.py`: 200000 random profiles, n ≤ 6, no violation of ⟨c(∂K),e_1⟩ ≥ T/2.)
+So ⟨c(∂K),e_1⟩ ≥ ½; by the cut at the height T it is ≥ T/2 for every r. With ⟨s(K),e_1⟩ ≤ (1+T)/2 (strict for T > 0; for T = 0 use ⟨c(∂K),e_1⟩ > 0) the difference is < ½. Both points lie on the axis and [0,e_1] ⊂ K, so w_K(u) ≥ |u_1|, and the bound holds for every u. The truncated cones r = N²+Nt show that ½ is sharp. This answers the first question of item 4 in Section 9 of the paper. (`revolution.py`: 30000 random profiles, n ≤ 6, no violation of ⟨c(∂K),e_1⟩ ≥ T/2.)
 
 ## 10. Files
 
-`code_audit_A/`: `polytope_tests.py`, `near_equality.py`, `needle_tests.py`, `lemma4_search.py`, `wedge_exact.py`, `revolution.py` and their outputs (`.txt`).
+`code_audit_A/`: `polytope_tests.py`, `near_equality.py`, `needle_tests.py`, `lemma4_search.py`, `wedge_exact.py`, `margin.py`, `revolution.py` and their outputs (`.txt`).
