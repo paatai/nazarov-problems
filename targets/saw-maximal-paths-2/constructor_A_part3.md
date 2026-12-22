@@ -131,3 +131,52 @@ open paths from Omega_B to the open layer G' \ G (a separating curve would surro
 The first and the last site of s' are outside Q, so s' passes through both doors, and s' cap C is one block of consecutive sites from x to y (or back) through all sites of C. Its mirror image in the axis through x and y is a different block with the same sites. So s' is flexible in B. This proves the claim.
 *Counting.* The event that all maximisers are flexible in B has probability at least P(w = eta on G')P(O_B) >= c_1P(O_B), c_1 = min(p,q)^{K_0^2} (part 1, 7.3). Typically |s^h cap Q| >= m^h(Q) >= m(Q)-hK^2 >= 0.8 lambda K^2. So the sum of |s^h cap B| over all B in Q is at least K_0^2(0.8 lambda K^2-4K_0K). A box with (o1) and without (o2) has |s^h cap B| <= |B \ Int J_B| <= 12 theta_0K_0^2+O(K_0) <= 0.07 lambda K_0^2.
 The expected share of the boxes without (o1) or (o3) is <= 0.1 lambda for large K_0. Hence sum_B P(O_B) >= 0.5 lambda K^2 for large K, E X_Q(s^h) >= 0.5 c_1 lambda K^2, and E m(Q) >= E|s^h cap Q| = E m^h(Q)+hE X_Q(s^h) gives lambda >= lambda^h+0.5 h c_1 lambda. []
+
+## 6. Improvable boxes; the end of the path pays
+A box R of side K' is *improvable* for s if s starts and ends outside R, s cap R is open, and for every path s' that starts and ends outside R and has in R the same sites and steps as s there is a path s'' with the same first and last site, the same sites and steps outside R and between R and its complement as s', with s'' cap R open and
+|s'' cap R| > |s' cap R|, such that the part of s' after its last site in R is also the last part of s''.
+
+**Lemma 6.1.** If s in O_n has m pairwise disjoint improvable boxes of side K', then N_n >= 2^{floor(m/(2K'^2))}.
+*Proof.* Let m' = floor(m/(2K'^2)). At most K'^2m' <= m/2 of the boxes contain one of the last K'^2m' sites of s. Choose m' of the others, R_1,...,R_{m'}. Let L be a subset of {1,...,m'}. Go through the j in L in increasing order and replace the current path s' by s'' for R_j. This is possible, since the earlier steps did not change the path in R_j. The last K'^2m' sites of s are after the last visit to each R_j,
+so they remain the last part of the path in all steps. The final path starts at 0, is open, and has n+g sites, 0 <= g <= K'^2|L| <= K'^2m'. Remove its last g sites; they belong to this last part. The result s^L is in O_n, and |s^L cap R_j| > |s cap R_j| for j in L, = for j not in L. So different L give different paths. []
+
+## 7. Proof of Claim E
+Fix p in (p_c,1), K_0 and h from Lemma 5.2, e = (lambda-lambda^h)/200, theta < 1/100 with 25 theta <= e, then K large, rho = e/K^2. Partition Z^2 into squares Q of side K; 3Q is the concentric square of side 3K. Call Q typical if (t1) the box 3Q has the property of Lemma 4.1; (t2) m(3Q) >= 9(lambda-e)K^2; (t3) m^h(Q) <= (lambda^h+e)K^2.
+These properties depend on the sites in 3Q only, and the probability pi_K that Q is not typical tends to 0.
+
+**7.1** (as in part 2, 7.1) There are at most 64^v connected sets V of v squares of the partition that contain the square of 0, and the probability that at least ev of the squares of V are not typical is <= 2^v pi_K^{ev/25}. For K large 128 pi_K^{e/25} <= 1/2. So with probability >= 1-2^{1-n/K^2} every such V with |V| >= n/K^2 has less than e|V| squares that are not typical. Assume this.
+
+**7.2** Let s in O_n, n > 9K^2, V the set of the squares visited by s, v = |V| >= n/K^2. *Claim: for large n, 3Q is improvable for s for at least rho n squares Q in V, or s has at least rho n flexible boxes of side K_0 (all translates).*
+Suppose not. Let V' be the set of the Q in V that are typical, for which 3Q is not improvable and contains no end of s. As rho n <= ev, |V'| >= (1-2e)v-18. Let Q in V'. Then s is in T(3Q) and visits Q, whose sites have depth >= K > 3 theta(3K) in 3Q. If |s cap 3Q| < m(3Q)-25 theta(3K)^2, then by (t1), applied to every path s' with the same sites and steps in 3Q, 3Q would be improvable. So
+|s cap 3Q| >= m(3Q)-225 theta K^2 >= 9(lambda-2e)K^2. A site of s is in at most 9 of the squares 3Q. Hence 9n >= 9(lambda-2e)K^2((1-2e)v-18), and
+      n >= (lambda-4e)vK^2-18K^2.
+On the other hand, if Q in V is typical and contains no end of s, then s is in T(Q) and |s cap Q| <= m^h(Q)+hX_Q(s) <= (lambda^h+e)K^2+hX_Q(s). The sum of X_Q(s) over Q is at most the number of flexible boxes, so < rho n <= ev. Hence
+      n <= (lambda^h+e)vK^2+ev+(ev+2)K^2 <= (lambda-197e)vK^2+2K^2.
+Together 193 e v <= 20, which is false for large n. []
+
+**7.3** Let O_n be not empty and take s in O_n. In the first case of the claim choose at least rho n/25 squares Q with disjoint 3Q; Lemma 6.1 with K' = 3K gives N_n >= 2^{floor(rho n/(450K^2))}. In the second case N_n >= 2^{rho n/K_0^2} by Lemma 3.2 of part 1 (its proof is for one path and its alternatives; "same weight" is here "open").
+So outside an event of probability <= 2^{1-n/K^2}, O_n is empty or N_n >= 2^{delta n}. This is Claim E. []
+
+## 8. Where to attack
+1. Lemma 2.1, Step 1: the function F, its continuity on the compact set, and the use of the Crofton measure for a norm that may not be strictly convex. The constants: beta does not depend on kappa_1.
+2. Lemma 2.1, Step 4: the area term kappa|R| for a part of diameter < c_2'K.
+3. Lemma 3.1: number of open sites on the chord against the number of ports on both side arcs. (NV) is used only for chords with at most 3 open sites here, and with at most 5 in Lemma 3.2.
+4. Lemma 3.2: the deformation argument (zeta covers a and b), and the cases x = a, x = b, x on Omega.
+5. Lemma 4.1: blocks without site in Ext J are dropped; links may use sites of the old path s inside J, because all of s in Int J is removed.
+6. Lemma 5.2 (i): the curve J_B is made for w, and is used for paths that are open for w' only.
+7. Section 7: V is the set of all visited squares; the lower bound uses 3Q, the upper bound Q.
+
+## 9. Bearing on the question; what stays open; literature
+1. In the plane the conjecture is now proved for all laws with finite support except those with P(w_0 = max) = p_c^site(Z^2). Part 3 contains part 2 (new proof, without smallness of 1-p, without the filling lemma and without the corner computation).
+2. P(w_0 = max) = p_c. The top value does not percolate, but lim M_n/n = 1, because at p_c a path can run through large open clusters with a density of other sites that tends to 0. So part 1 (price of a site < 1) does not apply; and (E1), (E2), (E3) fail (closed clusters are critical, g = 0). Not treated.
+3. d >= 3: Section 3 is planar. For p > p_c in Z^d, d >= 3, a replacement of the linking lemma is needed.
+4. Literature. Used: Russo, Kesten (critical values in the plane), Menshikov, Aizenman-Barsky (exponential decay), Kesten, Cox-Durrett (first-passage percolation), Menger, van den Berg-Kesten (resampling). The question when disjoint paths with given ends on the boundary of a disc exist is treated in general by Robertson and Seymour (Graph Minors VI, J. Combin. Theory Ser. B 41 (1986), 115-138: a cut condition);
+   here only the easy special matchings of 3.0 are needed and Lemma 3.1 is proved directly. Nothing was found on the number of longest or of n-step open self-avoiding paths with exponential probability for p > p_c (sweep of 21 December 2026). Verdict for E, E': NEW AS FAR AS WE CAN TELL.
+
+## 10. Proposed text for the sheet (LaTeX)
+\begin{quote}
+\textbf{Theorem (plane).} Let $d=2$ and let $\omega_0$ have finite support with $\mathbb P(\omega_0=\max\Theta)\ne p_c^{\rm site}(\mathbb Z^2)$. Then there is $\delta>0$ with $\mathbb P(|\Pi^{(n)}_{\max}|\le 2^{\delta n})\le e^{-\delta n}$ for all large $n$. In particular, for site percolation with $p>p_c$ the number $N_n$ of open self-avoiding paths with $n$ sites from the origin satisfies $\mathbb P(1\le N_n\le 2^{\delta n})\le e^{-\delta n}$.
+\end{quote}
+\emph{Proof in brief (supercritical case).} Cut a large box along a closed curve that meets as few open sites as possible (with a small reward for area). For such a curve $J$ every short crosscut with at most five open sites meets at least as many open sites as one of the two arcs of $J$ that it cuts off. Hence the ends on $J$ of the outer pieces of any path can be linked, in cyclic order, by disjoint open paths close to $J$: a common site of two outermost links
+would give a crosscut with one open site and two ports on each side. The same argument from the other side turns the longest trace in the box into one open path. So a path with fewer sites in the box than the longest trace, up to $\varepsilon K^2$, can be improved in the box; the end of the path pays for the additional sites. A path with few improvable boxes is therefore almost as long as the longest traces in the boxes that it visits, and by resampling a fixed
+gadget longest traces have linearly many boxes of a fixed size with a second filling. A union bound over the set of visited boxes finishes the proof.

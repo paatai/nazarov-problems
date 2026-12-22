@@ -201,12 +201,13 @@ static double Lerr(double rhohi, int seg, const I &h8y) { if (seg < 0 || seg >= 
 // ===== beta(nu) of (6.1): alpha - sin(alpha) = pi/2 (1-1/b), b = sqrt(pi^2/4-nu^2), beta = b cos(alpha); lower bound for nu in [1,M_*], 0 if none is found =====
 static I sinB(double a) { I t(a / 4); I s = sinS(t), c = cosS(t); for (int i = 0; i < 2; i++) { I s2 = I(2.0) * s * c; c = I(1.0) - I(2.0) * sq(s); s = s2; } return s; }     // 0<=a<=3.2
 static I cosB(double a) { I s = sinB(.5 * a); return I(1.0) - I(2.0) * sq(s); }
-static double betalow(double nu) { I b2 = sq(PI) / I(4.0) - sq(I(nu)); if (!(lo(b2) >= 1)) return 0; I b = sqrtI(b2), k = PI / I(2.0) * (I(1.0) - inv(b)); double a = 0, c = 1.5707;
-  for (int i = 0; i < 60; i++) { double m = .5 * (a + c); if (lo(I(m) - sinB(m) - k) >= 0) c = m; else a = m; } if (!(lo(I(c) - sinB(c) - k) >= 0)) return 0; double r = lo(b * cosB(c)); return r > 0 ? r : 0; }      // alpha <= c
+static double betalow(double n1, double n2) { I b1 = sq(PI) / I(4.0) - sq(I(n1)), b2 = sq(PI) / I(4.0) - sq(I(n2)); if (!(lo(b1) >= 1) || !(lo(b2) > 0.9)) return 0;      // for nu in [n1,n2]: b >= b(n2), alpha <= alpha(n1)
+  I k = PI / I(2.0) * (I(1.0) - inv(sqrtI(b1))); double a = 0, c = 1.5707; for (int i = 0; i < 60; i++) { double m = .5 * (a + c); if (lo(I(m) - sinB(m) - k) >= 0) c = m; else a = m; }
+  if (!(lo(I(c) - sinB(c) - k) >= 0)) return 0; double r = lo(sqrtI(b2) * cosB(c)); return r > 0 ? r : 0; }
 
 static double best[3] = {9, 9, 9}; static double bestat[3][2];
 // upper bound of the admissible X on the cell rho in [r1,r2]: X <= rho^2/mu_*^2-1, and X <= rho^2/beta(rho)^2 for rho >= 1 (beta increases)
-static double Xadmiss(const I &r1, const I &r2) { double x = hi(sq(r2 / MUST) - I(1.0)); if (lo(r1) >= 1) { double b = betalow(lo(r1)); if (b > 0.3) x = min(x, hi(sq(r2 / I(b)))); } return x > 0 ? x : 0; }
+static double Xadmiss(const I &r1, const I &r2) { double x = hi(sq(r2 / MUST) - I(1.0)); if (lo(r1) >= 1) { double b = betalow(lo(r1), hi(r2)); if (b > 0.3) x = min(x, hi(sq(r2 / I(b)))); } return x > 0 ? x : 0; }
 const int NBETA = 128; static vector<double> cb, sb; static double trigerr;                              // beta_k = k pi/(2 NBETA), doubles near cos 2beta, sin 2beta
 
 // returns the mask of the tests that could not be proved on the cell [y1,y2] x [D.v1,D.v2]; need: mask of the tests to do; target: required lower bound
@@ -219,8 +220,9 @@ static int test(const VCell &D, double y1, double y2, int need, double target, d
     J XV(Xc, Ec_, Ec_), EV(Ec_, Ec_, Ec_), QV(qc, I(1.0) - qc, -(I(1.0) - qc)); ells<J>(J(yc), J(rhoc), XV, EV, QV, D.meanc, lvj); }
   const I h8y = sq(hyI) / I(8.0), h8v = sq(hvI) / I(8.0), h12 = sq(hfI) / I(12.0), wgt = hfI / PI; double reml[4]; for (int a = 0; a < 4; a++) reml[a] = hi(h8y * I(mx(hi(ly[a].e), 0)) + h8v * I(mx(hi(lvj[a].e), 0)));
   // --- W = U - L: for every phi-cell one lambda; W on the box is the multilinear interpolation of the numbers Wb[i][j][side]
-  const int seg = Lseg(.5 * (hi(rho[0]) + hi(rho[1]))); if (seg >= 0 && seg < (int)Lr.size() && !(hi(rho[0]) >= Lr[seg] * (1 - 1e-9))) { fprintf(stderr, "cell not aligned with the table of L\n"); exit(2); } if (seg + 1 < (int)Lr.size() && !(lo(rho[1]) <= Lr[seg + 1] * (1 + 1e-9))) { fprintf(stderr, "cell not aligned with the table of L\n"); exit(2); }
-  const double L0[2] = {lowerL(rho[0], seg), lowerL(rho[1], seg)}, Le = Lerr(hi(rho[1]), seg, h8y); static vector<double> Wb[2][2][2]; for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { We[i][j].assign(NF + 1, 0.); for (int s = 0; s < 2; s++) Wb[i][j][s].assign(NF, 0.); }
+  const int seg = Lseg(.5 * (hi(rho[0]) + hi(rho[1]))); { bool ok = true; if (seg >= 0) ok = mx(lo(rho[0]), lo(MUST)) >= Lr[seg] * (1 - 1e-13); if (seg + 1 < (int)Lr.size()) ok = ok && hi(rho[1]) <= Lr[seg + 1] * (1 + 1e-13);
+    if (!ok) { fprintf(stderr, "cell not aligned with the table of L\n"); exit(2); } }                      // a misalignment of relative size 1e-13 costs less than 1e-10 (slopes < 100)
+  const double L0[2] = {lowerL(rho[0], seg), lowerL(rho[1], seg)}, Le = Lerr(hi(rho[1]), seg, h8y) + 1e-10; static vector<double> Wb[2][2][2]; for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { We[i][j].assign(NF + 1, 0.); for (int s = 0; s < 2; s++) Wb[i][j][s].assign(NF, 0.); }
   const double Xadm = Xadmiss(rho[0], rho[1]), Xt = mx(min(hi(X[1]), Xadm), 0), rmid = .5 * (hi(rho[0]) + hi(rho[1])), Xmid = .5 * (hi(X[0]) + Xt);
   static vector<I> c2f; if ((int)c2f.size() != NF + 1) { c2f.resize(NF + 1); for (int k = 0; k <= NF; k++) c2f[k] = I(0.5) * (I(1.0) + TF->c[k]); }                                  // cos^2 phi_k, cos 2phi_k = cos(pi k/NF)
   for (int k = 0; k < NF; k++) {
@@ -281,6 +283,7 @@ int main(int ac, char **av) {
   Mu = readnum(f); for (int i = 0; i <= DH; i++) Hc[i] = readnum(f); for (int i = 0; i <= DG; i++) for (int j = 0; j < JM; j++) Gc[i][j] = readnum(f); for (int i = 0; i <= PY; i++) for (int k = 0; k <= PJ; k++) Pc[i][k] = readnum(f); for (int i = 0; i <= EY; i++) for (int k = 0; k <= EJ; k++) Ec[i][k] = readnum(f);
   double dummy; if (fscanf(f, "%lf", &dummy) == 1) { fprintf(stderr, "certificate: too many numbers\n"); return 1; } fclose(f); if (!(Mu >= -1)) return 1;
   f = fopen(av[2], "r"); while (fgets(line, sizeof line, f)) if (line[0] != '#') { double a, b; if (sscanf(line, "%lf %lf", &a, &b) == 2) { Lr.push_back(a); Lv.push_back(b); } } fclose(f);      // lines "rho0 L"
+  for (size_t i = 0; i + 1 < Lr.size(); i++) if (!(Lr[i + 1] > Lr[i] + 1e-3) || !(fabs(Lv[i + 1] - Lv[i]) < 90 * (Lr[i + 1] - Lr[i]))) { fprintf(stderr, "table of L\n"); return 1; }
   EL = atof(av[3]); double mu = atof(av[4]); MUST = I(nextafter(mu, 0.), nextafter(mu, 1.));
   int part = ac > 6 ? atoi(av[5]) : 0, nparts = ac > 6 ? atoi(av[6]) : 1; double target = ac > 7 ? atof(av[7]) : 1e-3; setterms();
   fesetround(FE_UPWARD); { volatile double x = 1, y = 1e-30; if (!(x + y > 1) || !(-x + -y >= -1)) { fprintf(stderr, "rounding mode\n"); return 1; } }

@@ -8,15 +8,16 @@ E_t, Sigma_t are the exceptional sets (measure t) on R_- of the majorants of |f|
 
 **1. Only (c) is free of known open problems.** (a) with a constant C implies N134 with C (known). (b) with a constant
 K(p) implies the Morgan-level form of N134: if Phi majorizes |f| on all of R with Phi = O(e^{-B t^p}), Psi majorizes |f^| on
-R_- with Psi = O(e^{-B' t^{p'}}), and B^{1/p}B'^{1/p'} is large, then f = 0 (a majorant on R is one on R_-). This is not known:
-Nazarov's bound e^{97 ab log ab} does not give it (the factor log(ab) wins for b = (B a^p/B')^{1/p'}), and the project results on
-N134 need a pointwise condition on one side. The semi-one-sided form of (c) is Nazarov's "intermediate statement".
+R_- with Psi = O(e^{-B' t^{p'}}), and B^{1/p}B'^{1/p'} is large, then f = 0 (a majorant on R is one on R_-). As far as we can
+tell this is not known: Nazarov's bound e^{97 ab log ab} does not give it (the factor log(ab) wins for b = (B a^p/B')^{1/p'}),
+and the project results on N134 need a pointwise condition on one side or keep a factor log log(ab). The semi-one-sided form of
+(c) is Nazarov's "intermediate statement".
 
 **2. Counterexamples by rearrangement do not exist in the form suggested.** The conditions are invariant under moving
-well-separated blocks, but 1/p + 1/q < 1 forces max(p,q) > 2. A Gaussian packet (any width and position, not in the first
-quadrant) has a level set of measure ~ (log 1/s)^{1/2} on R_- on at least one side, which exceeds (log 1/s)^{1/max(p,q)}. A
-packet in the first quadrant has Gaussian tails across both axes. So sums of separated packets, with any signs and positions,
-fail at deep levels: a counterexample needs cancellation between overlapping pieces. For (a) at one scale: far islands
+well-separated blocks, but 1/p + 1/q < 1 forces max(p,q) > 2. Every Gaussian packet, of any width and position, has level
+sets {|f| > s} and {|f^| > s} on R_- of measure ~ c (log 1/s)^{1/2} (its bulk or its tail), which exceeds (log 1/s)^{1/max(p,q)}
+on the side of order max(p,q). So sums of separated packets, with any signs and positions, fail at deep levels: a
+counterexample needs cancellation between overlapping pieces. For (a) at one scale: far islands
 E_1 x Sigma_1 are cut off from the quadrant (-a,inf) x (-b,inf) by forbidden bands, and the leak of the corner runs along the
 hyperbola (x+a)(xi+b) = ab, of which a product set of finite measure covers only a bounded part. I found no mechanism that beats
 e^{-4 pi^2 ab}, in line with the finite model of the third pass.
