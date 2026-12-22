@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/bm-common-approach`
 
-Object: *One construction for the two theorems of Beurling and Malliavin*, `main.tex`, md5 fc4f957e4cc33a319c7f786bef125906 (draft 1, 24 pages). Started 22 December 2026, 03:45 PT; first version 04:27 PT; FINAL 04:35 PT, after a second complete reading. `AUDIT_paper_1.md` was not opened.
+Object: *One construction for the two theorems of Beurling and Malliavin*, `main.tex`, md5 fc4f957e4cc33a319c7f786bef125906 (draft 1, 24 pages). Started 22 December 2026, 03:45 PT; first version 04:27 PT; FINAL 04:35 PT, after a second complete reading. `AUDIT_paper_1.md` was opened only after Sections 1–10 had been saved (04:36 PT); Section 11 and one line of the table in Section 10 were written then; the verdict and the findings were not changed.
 
 ## 1. Verdict
 
@@ -168,7 +168,15 @@ The novelty claims of §1.6 can stay as they are.
 
 | File | Content |
 |---|---|
-| `code_audit2/fixes.diff` | M1–M8 |
+| `code_audit2/fixes.diff` | M1–M8, for the audited `main.tex` |
+| `code_audit2/fixes_after_audit1.diff` | the same without M2 and M4, to be applied after `code_audit1/fixes.diff` |
 | `code_audit2/construction_test.py`, `.txt` | the construction for one example of each class and for both together |
 | `code_audit2/scale_test.py`, `.txt` | Lemma 3.1 with 40 scales |
 | `code_audit2/jensen_test.py`, `.txt` | Lemmas 10.1, 10.2, (11.1), constants of Section 12 |
+
+## 11. Comparison with audit 1 (written after the verdict)
+
+- The two verdicts agree: ACCEPT WITH FIXES, FATAL 0, MAJOR 0. Both audits checked every proof independently.
+- Common findings: M2 and M4 here are M4 and M3 there.
+- I checked the other six findings of audit 1 and agree with all of them. The most useful ones: the second factor in (1.3) is not the indicator function of the complement of Λ, so "products of majorants of the two classes" in the abstract is loose and should be replaced as proposed there (this qualifies my statement in Section 1 about the abstract); and Theorem 1.2, like Theorems 1.1 and 1.4, is not new as a statement.
+- The two diffs collide, since each paragraph is one line of the source. Order for the merge: first `code_audit1/fixes.diff`, then `code_audit2/fixes_after_audit1.diff`. Tested: both apply, 24 pages, no warnings.

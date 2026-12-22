@@ -2,6 +2,27 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/log-integrability-spectra
 
+## Version 1.2 (04:36 PT, 22 December 2026): a note on Hadamard gaps; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026; `targets/hadamard-log-power/AUDIT.md`; `paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.1, 22 December 2026}`
+   - New: `\date{Version 1.2, 22 December 2026}`
+2. Remark 7.1, first paragraph.
+   - Old: `with $B=B(\Lambda)$ by \cite{N95}, and this gives \eqref{eq:sqrt} with $u^{1/10}$ in place of $\sqrt u$.`
+   - New: `with $B=B(\Lambda)$ by \cite{N95}, and this gives \eqref{eq:sqrt} with $u^{1/10}$ in place of $\sqrt u$. (Note added in version~1.2, December 2026: the power $10$ can be replaced by $2$, with a constant that depends only on the ratio of the gaps \cite[Theorem~3]{Iva2}. So \eqref{eq:sqrt} itself holds for every set $\Lambda$ with Hadamard gaps, with constants that depend only on this ratio.)`
+3. Bibliography, new entry. The numbers of the later references went up by one.
+   - Old: `\bibitem{LL}`
+   - New: `\bibitem{Iva2}
+Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, preprint, 2026.
+
+\bibitem{LL}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 002f612b37194b2ea863be4f2cb391c4, `main.pdf` f373a9c1b5ae2937c035ce6d188cb765. Build: as described in `STATUS.md`. No git command that writes was run.
+
 ## Version 1.1 (02:58 PT, 22 December 2026): a note on two quoted bounds; the paper stays FINAL
 
 Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (1); `targets/hadamard-log-power/second_check_proposition_B.md`, Section 6; sheet N133.

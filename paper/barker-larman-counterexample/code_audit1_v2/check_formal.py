@@ -9,6 +9,7 @@ class G:                                             # Gaussian rationals
     def __add__(s,o): return G(s.a+o.a,s.b+o.b)
     def __mul__(s,o): return G(s.a*o.a-s.b*o.b,s.a*o.b+s.b*o.a)
     def zero(s): return s.a==0 and s.b==0
+    def __eq__(s,o): return s.a==o.a and s.b==o.b
 def add(p,q,c=G(1)):
     r=dict(p)
     for k,v in q.items():
@@ -60,11 +61,11 @@ for trial in range(3):
         n=m+2; V=X+[{}]*(n+1-len(X)); R=E(V,n,co)
         assert all(not R[j] for j in (0,1)) and R[2]==mul(sin,cos) and all(not R[j] for j in range(3,m+2)),'lower orders'
         Phi=R[m+2]; assert add(refl(Phi),Phi)=={} and ev(Phi,1).zero() and ev(Phi,-1).zero()
-        assert G().zero() and Phi.get(0,G()).zero()
+        assert Phi.get(0,G()).zero()
         Psi={j:v*G(0,F(-1,j)) for j,v in Phi.items()}; Psi=add(Psi,{0:G(-1)*ev(Psi,1)}); assert ev(Psi,-1).zero() and refl(Psi)==Psi
         Y={j:G(-1)*v for j,v in divsin(Psi).items()}; assert ev(Y,1).zero() and ev(Y,-1).zero() and refl(Y)==Y
         if m==1: assert Y=={j:G(F(-2,3)*k)*v for j,v in mul(sin,sin).items()}; print('X_2 = -(2k/3) sin^2 for k =',k)
         X.append(Y)
-    V=X; d={}                                        # V_2 - V_1 = -V(theta) - V(-theta): coefficient of eps^2
+    V=X                                              # V_2 - V_1 = -V(theta) - V(-theta): coefficient of eps^2
     d=add({j:G(-1)*v for j,v in V[2].items()},neg(V[2]),G(-1)); assert d=={j:G(F(4,3)*k)*v for j,v in mul(sin,sin).items()}
-    print('trial',trial,'e =',[str(c) for c in co],': X_1..X_%d exist, remainder O(eps^%d); V_2-V_1 = (4k/3) eps^2 sin^2 + O(eps^3)'%(M,M+2-1))
+    print('trial',trial,'e =',[str(c) for c in co],': X_1..X_%d exist, error O(eps^%d) for V = eps X_1 + ... + eps^%d X_%d; V_2-V_1 = (4k/3) eps^2 sin^2 + O(eps^3)'%(M,M+1,M-1,M-1))

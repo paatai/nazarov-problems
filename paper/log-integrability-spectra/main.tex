@@ -33,7 +33,7 @@
 
 \title[Small values of functions with lacunary spectrum]{Small values of functions with lacunary spectrum:\\ two counterexamples}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 1.2, 22 December 2026}
 
 \subjclass[2020]{Primary 42A55; Secondary 43A46, 11B83, 47A16, 60E15}
 \keywords{Lacunary spectrum, logarithmic integral, Zygmund's uniqueness theorem, $\Lambda(p)$-set, $B_s$-set, cyclic vector, bilateral shift, small-ball estimate}
@@ -760,7 +760,7 @@ We let $k\to\infty$ and obtain $\mu\{|f|\le e^{-u}\}\le Ce^{-c\sqrt{u-\log4}}\le
 uniformly in $f$, and $\log(1+1/|f|)\le\log2+\log^+(1/|f|)$. So $K_p(\Lambda)<\infty$. This completes the proof of Theorem~\ref{thm:kis}.\qed
 
 \begin{remark}\label{rem:rate}
-The rate in \eqref{eq:sqrt} can be improved, but not to a power of $e^{-u}$. For comparison, if $\Lambda$ has Hadamard gaps, then $C(E,\Lambda)\le\exp\{B\log^{10}(2/\mu(E))\}$ with $B=B(\Lambda)$ by \cite{N95}, and this gives \eqref{eq:sqrt} with $u^{1/10}$ in place of $\sqrt u$.
+The rate in \eqref{eq:sqrt} can be improved, but not to a power of $e^{-u}$. For comparison, if $\Lambda$ has Hadamard gaps, then $C(E,\Lambda)\le\exp\{B\log^{10}(2/\mu(E))\}$ with $B=B(\Lambda)$ by \cite{N95}, and this gives \eqref{eq:sqrt} with $u^{1/10}$ in place of $\sqrt u$. (Note added in version~1.2, December 2026: the power $10$ can be replaced by $2$, with a constant that depends only on the ratio of the gaps \cite[Theorem~3]{Iva2}. So \eqref{eq:sqrt} itself holds for every set $\Lambda$ with Hadamard gaps, with constants that depend only on this ratio.)
 
 (1) Let $\psi$ be an increasing concave function on $[0,\infty)$ with $\psi(0)=0$ and $\psi(u)/u\to0$ as $u\to\infty$. Then there is a set $\Lambda$ with the properties (b) and (c) such that $\mu\{|f|\le e^{-u}\}\le Ce^{-\psi(u)}$ for all $u\ge0$ and all $f$ as in \eqref{eq:sqrt}, where $C$ depends on $q$ and $\psi$. For this we replace \eqref{eq:delta} by $\delta_j=\frac12e^{-u_j}$ with an increasing sequence $u_j\ge j$ such that $4T_j\psi(u)\le u$ for all $u\ge u_j$. Such a sequence exists, because the numbers $T_j$ do not depend on the $\delta_j$. Section~\ref{s:glue} and the proofs of (b) and (c) use only that $\delta_j\le\frac12$ and that $\delta_j$ decreases to $0$. In the proof of (a) let again $u\ge8$. Case~I does not change. In Case~II we have $\delta_{j-1}>e^{-u}$, so $u>u_{j-1}$ and $N\le T_{j-1}\le u/(4\psi(u))$. The case $N=1$ is excluded as before. For $N\ge2$ we get $\mu(E)\le14\,t^{1/(N-1)}\le14\,t^{4\psi(u)/u}=14\cdot2^{6\psi(u)/u}e^{-\psi(u)}$, and $\psi(u)/u\le\psi(8)/8$, because $\psi$ is concave and $\psi(0)=0$. The other terms are at most $Ce^{-\gamma u/8}$ and $e^{-u/2}$. They are not larger than $Ce^{-\psi(u)}$, because $\psi(u)/u\to0$. For $u<8$ we take $C\ge e^{\psi(8)}$. In the step from finite to arbitrary spectrum one uses that $\psi(u)-\psi(u-\log4)\le\psi(\log4)$ for $u\ge\log4$.
 
@@ -837,6 +837,9 @@ V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}
 
 \bibitem{N133}
 Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitative Zygmund theorem}, problem sheet N133 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem{Iva2}
+Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, preprint, 2026.
 
 \bibitem{LL}
 B.~Levin and M.~Livshits, \emph{Quasi-analytic functions represented by Fourier series}, Mat. Sb. (N.S.) \textbf{9(51)} (1941), no.~3, 693--711 (Russian).

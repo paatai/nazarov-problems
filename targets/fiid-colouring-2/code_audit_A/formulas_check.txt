@@ -1,0 +1,12 @@
+d=5 q=3 c=[5.3, 4.6, 3.7, 2.6] N=4000000: density of I 0.097626 (tree: 0.097533); root generating function 0.0990396 (tree: 0.0989358)
+   class frequencies: largest error 1.1e-04 (of 17 classes); (3.5) at a random y: largest deviation 2.9 standard errors
+   uncoloured vertices of F, simulation (tree): t=0.005: 0.83171 (0.83183), t=0.010: 0.65952 (0.65892), t=0.020: 0.06398 (0.05816), t=0.030: 0.05005 (0.04604), t=0.100: 0.01760 (0.01677), t=0.300: 0.00299 (0.00295);  largest spectral radius on a grid 0.667;  N 4000000 conflicts 39390 uncolourable_or_monochromatic 39390 largest_cluster 1936056
+d=4 q=3 c=[4.45, 3.6, 2.5] N=4000000: density of I 0.123183 (tree: 0.123077); root generating function 0.1940943 (tree: 0.1944168)
+   class frequencies: largest error 5.3e-04 (of 13 classes); (3.5) at a random y: largest deviation 6.1 standard errors
+   uncoloured vertices of F, simulation (tree): t=0.005: 0.83610 (0.83608), t=0.010: 0.78662 (0.78649), t=0.020: 0.66309 (0.66248), t=0.030: 0.51660 (0.51569), t=0.100: 0.10022 (0.10002), t=0.300: 0.02260 (0.02271);  largest spectral radius on a grid 0.644;  N 4000000 conflicts 0 uncolourable_or_monochromatic 0 largest_cluster 74
+d=7 q=3 c=[7.25, 6.4, 5.3, 4.2, 3.1] N=3000000: density of I 0.056918 (tree: 0.056699); root generating function 0.0472331 (tree: 0.0473483)
+   class frequencies: largest error 3.7e-04 (of 21 classes); (3.5) at a random y: largest deviation 4.7 standard errors
+   uncoloured vertices of F, simulation (tree): t=0.005: 0.01439 (0.00287), t=0.010: 0.01284 (0.00263), t=0.020: 0.01031 (0.00221), t=0.030: 0.00839 (0.00186), t=0.100: 0.00230 (0.00057), t=0.300: 0.00006 (0.00002);  largest spectral radius on a grid 0.085;  N 3000000 conflicts 473671 uncolourable_or_monochromatic 473671 largest_cluster 2529525
+d=6 q=4 c=[6.2, 5.5, 4.4, 3.4, 2.3] N=3000000: density of I 0.084869 (tree: 0.084924); root generating function 0.0600829 (tree: 0.0601230)
+   class frequencies: largest error 1.9e-04 (of 21 classes); (3.5) at a random y: largest deviation 4.4 standard errors
+   uncoloured vertices of F, simulation (tree): t=0.005: 0.85005 (0.85015), t=0.010: 0.78241 (0.78237), t=0.020: 0.62662 (0.62701), t=0.030: 0.44745 (0.44828), t=0.100: 0.05062 (0.05080), t=0.300: 0.00226 (0.00232);  largest spectral radius on a grid 0.588;  N 3000000 conflicts 0 uncolourable_or_monochromatic 0 largest_cluster 55

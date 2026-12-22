@@ -32,7 +32,7 @@ I_r^{i,lm}(x) = ∫|z−x|^{−σ}ζ_i'(log(|z−x|/r))Y_{lm}((z−x)/|z−x|)d�
 Ψ_r(x) = ∫|z−x|^{−σ}ζ(log(|z−x|/r))dν(z).
 Elementary facts (ν ≥ 0, finite, without atoms):
 (2.1) r∂_rΨ_r = −c_dI_r^{1,00}; Ψ_r → 0 as r → ∞; Ψ_r ≤ CD_{Cr}; D_r(x) ≤ C∫_0^{2r}(q/r)^σΨ_q(x)dq/q (cover B(x,r) by the shells {q ≤ |z−x| ≤ 2q}; each has ν-measure ≤ Cq^σΨ_{q'} for all q' ∈ [q/2,2q]).
-(2.2) For every 0 < a < σ: D_ρ(x)² ≤ C_a∫_0^∞ min((r/ρ)^σ,(r/ρ)^{2a})J_r(x)²dr/r. (By (2.1), Ψ_q ≤ C∫_q^∞J_rdr/r ≤ C_a(∫_q^∞(r/q)^{2a}J_r²dr/r)^{1/2}; insert this in the last inequality of (2.1) and use Cauchy–Schwarz.)
+(2.2) For 0 < 2a < σ: D_ρ(x)² ≤ C_a∫_0^∞ min((r/ρ)^σ,(r/ρ)^{2a})J_r(x)²dr/r. (By (2.1), Ψ_q ≤ C∫_q^∞J_rdr/r ≤ C_a(∫_q^∞(r/q)^{2a}J_r²dr/r)^{1/2}; insert this in the last inequality of (2.1) and use Cauchy–Schwarz.)
 (2.3) Let supp ν ⊂ B(0,A), x ∈ B(0,A), 0 < b < σ. Then Σ_{ρ≤4A}(ρ/A)^b(1+log(4A/ρ))D_ρ(x)² ≤ C_b∫_0^∞J_r(x)²dr/r. (Then J_r(x) = 0 for r ≥ CA. Insert (2.2) with 2a < b and sum over ρ; for each r ≤ CA the sum is dominated by ρ ≈ r.)
 
 *Reflectionless measures.* Let μ be Λ-nice and reflectionless, T̄_δ := T̄_{μ,δ}(1). By (L1), (L2):

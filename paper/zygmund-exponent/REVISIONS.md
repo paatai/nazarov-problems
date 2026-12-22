@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+
 # Revisions — paper/zygmund-exponent
 
 ## Revision 1
@@ -144,3 +146,27 @@ O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with l
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 855fe81d41c544ecb06cd4b5c475337c, `main.pdf` 8a9c59416d234e2e530b0afeb05c4e3f. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.4 (04:36 PT, 22 December 2026): a note on Hadamard gaps; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026; `targets/hadamard-log-power/AUDIT.md`; `paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.3, 22 December 2026}`
+   - New: `\date{Version 1.4, 22 December 2026}`
+2. Section 1.4, after the sentence on Sartori.
+   - Old: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. Kovrizhkin`
+   - New: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. (Note added in version~1.4, December 2026: for Hadamard gaps the power $10$ can be replaced by $2$, for every measurable $E$ and with a constant that depends only on the ratio of the gaps \cite[Theorem~3]{Iv2}; for the spectrum $\{2^k\}$ the power $2$ is optimal, even for arcs.) Kovrizhkin`
+3. Remark 6.4, on Hadamard lacunary sequences.
+   - Old: `and Nazarov \cite{Na2} proves $C(E,\Lambda)\le\exp\{B\log^{10}\frac2{\mu(E)}\}$ for all $E$. More generally,`
+   - New: `and Nazarov \cite{Na2} proves $C(E,\Lambda)\le\exp\{B\log^{10}\frac2{\mu(E)}\}$ for all $E$ (now with the power $2$ in place of $10$, see the note in \S\ref{sec:related}). More generally,`
+4. Bibliography, new entry. The labels of the other references do not change.
+   - Old: `\bibitem[Ko]{Ko}`
+   - New: `\bibitem[Iv2]{Iv2}
+Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}, preprint, 2026.
+
+\bibitem[Ko]{Ko}`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` b53171a0d4dba47f1c1f6ae4bc58dc6d, `main.pdf` 617c7f69448707bdc352191caf0e98e4. Build: as described in `STATUS.md`. No git command that writes was run.

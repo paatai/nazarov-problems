@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.2 (04:36 PT, 22 December 2026): a note on Hadamard gaps; the paper stays FINAL
+
+The first paragraph of Remark 7.1 compares the rate in (1.4) with Nazarov's bound for Hadamard gaps (power 10). The power 10 can be replaced by 2 (`paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3), so the bound e^{−c√u} itself holds for these spectra; a dated note says so. Reference [13] added, so the numbers of the later references went up by one.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `002f612b37194b2ea863be4f2cb391c4`, `main.pdf` md5 `f373a9c1b5ae2937c035ce6d188cb765`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `3116765edbfb8f6a2d02bd688948141b`, `main.pdf` md5 `0b0ed4ef2fb9572fd884517274c52a18`; its record follows.
+
 ## Version 1.1 (02:58 PT, 22 December 2026): a note on two quoted bounds; the paper stays FINAL
 
 Section 1.1 quotes Nazarov's bounds for C(E,Λ) with the exponents 2 + ε and 4/p + ε. In both the ε can be dropped (sheet N133); a dated note says so, with the consequence for the distribution of |f|. The quotations are unchanged, and no result of the paper is affected. Reference [12] = sheet N133 added, so the numbers of the later references went up by one.

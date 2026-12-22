@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 1.4 (04:36 PT, 22 December 2026): a note on Hadamard gaps; the paper stays FINAL
+
+Section 1.4 and Remark 6.4 quote Nazarov's bound with log^10(2/μ(E)) for spectra with Hadamard gaps as the best one. The power 10 can be replaced by 2 for every measurable E (`paper/rademacher-fourier-exponent-two`, version 2.0, Theorem 3); a dated note in Section 1.4 and a parenthesis in Remark 6.4 say so. Reference [Iv2] added.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.4".
+Acknowledgments: standard acknowledgment sentence.
+18 pages. `main.tex` md5 `b53171a0d4dba47f1c1f6ae4bc58dc6d`, `main.pdf` md5 `617c7f69448707bdc352191caf0e98e4`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `855fe81d41c544ecb06cd4b5c475337c`, `main.pdf` md5 `8a9c59416d234e2e530b0afeb05c4e3f`; its record follows.
+
 ## Version 1.3 (02:58 PT, 22 December 2026): credit to Kovrizhkin; the logarithm in Remark 4.6; the paper stays FINAL
 
 What was missing in version 1.2: (a) the credit to O. Kovrizhkin, J. Math. Anal. Appl. 288 (2003), Lemma 1, who has the exponent 2 with a logarithm in place of the ε of Nazarov's theorem (note in Section 1.1, one sentence in Section 1.4, reference [Ko]); (b) in Remark 4.6 the remark that the logarithm in the bound R²μ^{−2} log(R/μ) can be dropped (sheet N133). The comparison made there stays true. The questions of the last section are still open.

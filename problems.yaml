@@ -3136,7 +3136,7 @@ problems:
   - reverse hypercontractivity
   - box-crossing property
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: '4b005e44'
+  recorded_commit: '823c8e1f'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
