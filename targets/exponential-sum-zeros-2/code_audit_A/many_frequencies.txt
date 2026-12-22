@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 n=3: 168 configurations (0 skipped: precision), largest excess/r = 0.7634
      excess/r=0.7634: 8 zeros in a disc of radius 7.860 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 0.36; 8 zeros in |z|<=9
      excess/r=0.7634: 8 zeros in a disc of radius 7.860 (|centre|=0.00); frequencies circle, prescribed zeros point of radius 0.90; 8 zeros in |z|<=9

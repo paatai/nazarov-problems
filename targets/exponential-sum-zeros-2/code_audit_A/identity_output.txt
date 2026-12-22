@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 simple     n=1 q=0 r=0.001: identity rel.err 0.0e+00 | log(Q+/Q-)=0.000 <= 0.480 | log(B+/rho^N)=0.000 <= 0.240 | |G|N!/M^N=1.008 <= Phi bound 1.017 | sum=1.667e-02 <= 4e beta^(q+1)=1.812e-01 | norm 0.00e+00 <= S bound 3.80e-01
 multiple   n=1 q=0 r=0.001: identity rel.err 0.0e+00 | log(Q+/Q-)=0.000 <= 0.480 | log(B+/rho^N)=0.000 <= 0.240 | |G|N!/M^N=0.999 <= Phi bound 1.017 | sum=1.667e-02 <= 4e beta^(q+1)=1.812e-01 | norm 0.00e+00 <= S bound 3.80e-01
 simple     n=1 q=2 r=0.001: identity rel.err 0.0e+00 | log(Q+/Q-)=0.000 <= 0.480 | log(B+/rho^N)=0.018 <= 0.720 | |G|N!/M^N=1.004 <= Phi bound 1.017 | sum=7.716e-07 <= 4e beta^(q+1)=5.034e-05 | norm 0.00e+00 <= S bound 1.71e-04

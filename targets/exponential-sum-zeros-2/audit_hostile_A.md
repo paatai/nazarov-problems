@@ -125,7 +125,7 @@ All programs are mine and were written from the statement (or, for the first ite
    | 5 | 2.5479 | 3.7382 | 4.6285 | 6.9487 |
    | 6 | 2.8817 | 4.0962 | – | 8.3788 |
    | 8 | 3.5073 | 4.7136 | – | 11.285 |
-ROW10
+   | 10 | 4.0913 | – | – | 14.215 |
 
    Theorem 1 says that q/r ≤ C. The largest quotient in the table is 0.72. For q = 1 the radius grows by about 0.3 when n grows by 1; so the numbers do not contradict (H). For q ≥ 3 and n ≥ 6 only few runs converge, and no value is given.
 3. **`code_audit_A/many_frequencies.py`** (output `many_frequencies.txt`). n = 3, 6, 12, 24, 40; n−1 zeros prescribed (concentrated at a point, at two or three points, on a circle, on a grid, at random; at the scales 0.12n, 0.3n, 0.6n, n), frequencies on a circle, on a grid, on a segment, near two or three points, at random. The coefficients come from linear algebra with up to several thousand bits; all other zeros in |z| ≤ R (R between 1.2n and 3n) from certified root isolation; then all discs with centre 0 or at a zero are counted. The largest value of (number of zeros − (n−1))/r is 0.763, 0.819, 0.712, 0.690, 0.500 for n = 3, 6, 12, 24, 40 (168, 119, 167, 166, 61 configurations); it always occurs for the frequencies on the circle, near the example of item 4.
