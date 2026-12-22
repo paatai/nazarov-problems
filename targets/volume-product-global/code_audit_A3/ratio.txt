@@ -1,15 +1,15 @@
 # Curated by Paata Ivanisvili
 Error test, ellipsoids with axes ratio^2 = 3:  n=3: D -4.4e-15 delta 4.4e-16; n=4: D -7.5e-15 delta 8.9e-16; n=5: D -8.9e-15 delta 0.0e+00; n=8: D -9.5e-15 delta 7.1e-15; n=12: D -8.7e-15 delta 3.6e-15; n=20: D -7.1e-15 delta -7.1e-15; n=40: D -1.4e-14 delta -5.7e-14; n=80: D 3.7e-14 delta -5.7e-14; n=160: D 7.2e-14 delta 1.1e-13;
 Part 1: h_K = 1 + e P_k, D/delta and its prediction
-n=  3 | k=4: D 1.14e-03 delta 7.80e-03 ratio 0.146349 (0.142857) | k=6: D 3.16e-04 delta 1.39e-04 ratio 2.275460 (2.500000) | 6/((n+3)(n+4)) = 0.142857
-n=  4 | k=4: D 2.77e-04 delta 2.52e-03 ratio 0.109895 (0.107143) | k=6: D 4.46e-05 delta 9.22e-05 ratio 0.483439 (0.500000) | 6/((n+3)(n+4)) = 0.107143
-n=  5 | k=4: D 9.06e-05 delta 1.06e-03 ratio 0.085400 (0.083333) | k=6: D 9.04e-06 delta 5.06e-05 ratio 0.178684 (0.181818) | 6/((n+3)(n+4)) = 0.083333
-n=  8 | k=4: D 7.93e-06 delta 1.71e-04 ratio 0.046325 (0.045455) | k=6: D 2.49e-07 delta 9.09e-06 ratio 0.027412 (0.027473) | 6/((n+3)(n+4)) = 0.045455
-n= 12 | k=4: D 8.94e-07 delta 3.53e-05 ratio 0.025329 (0.025000) | k=6: D 8.87e-09 delta 1.51e-06 ratio 0.005892 (0.005882) | 6/((n+3)(n+4)) = 0.025000
-n= 20 | k=4: D 5.21e-08 delta 4.76e-06 ratio 0.010946 (0.010870) | k=6: D 1.02e-10 delta 1.20e-07 ratio 0.000856 (0.000855) | 6/((n+3)(n+4)) = 0.010870
-n= 40 | k=4: D 9.76e-10 delta 3.07e-07 ratio 0.003179 (0.003171) | k=6: D 1.64e-13 delta 2.84e-09 ratio 0.000058 (0.000060) | 6/((n+3)(n+4)) = 0.003171
-n= 80 | k=4: D 1.68e-11 delta 1.95e-08 ratio 0.000863 (0.000861) | k=6: D 4.26e-14 delta 5.50e-11 ratio 0.000775 (0.000004) | 6/((n+3)(n+4)) = 0.000861
-n=160 | k=4: D 3.55e-13 delta 1.23e-09 ratio 0.000289 (0.000224) | k=6: D 7.87e-14 delta 1.25e-12 ratio 0.062944 (0.000000) | 6/((n+3)(n+4)) = 0.000224
+n=  3 | k=4: D 1.14e-03 delta 7.80e-03 ratio 0.146349 (0.142857) | k=6: D 3.16e-04 delta 1.39e-04 ratio 2.275460 (2.500000) | 6/((n+3)(n+4)) = 0.142857 | k=4: n^3 S/delta = 3.711 (3.673)
+n=  4 | k=4: D 2.77e-04 delta 2.52e-03 ratio 0.109895 (0.107143) | k=6: D 4.46e-05 delta 9.22e-05 ratio 0.483439 (0.500000) | 6/((n+3)(n+4)) = 0.107143 | k=4: n^3 S/delta = 5.203 (5.143)
+n=  5 | k=4: D 9.06e-05 delta 1.06e-03 ratio 0.085400 (0.083333) | k=6: D 9.04e-06 delta 5.06e-05 ratio 0.178684 (0.181818) | 6/((n+3)(n+4)) = 0.083333 | k=4: n^3 S/delta = 6.567 (6.481)
+n=  8 | k=4: D 7.93e-06 delta 1.71e-04 ratio 0.046325 (0.045455) | k=6: D 2.49e-07 delta 9.09e-06 ratio 0.027412 (0.027473) | 6/((n+3)(n+4)) = 0.045455 | k=4: n^3 S/delta = 9.823 (9.697)
+n= 12 | k=4: D 8.94e-07 delta 3.53e-05 ratio 0.025329 (0.025000) | k=6: D 8.87e-09 delta 1.51e-06 ratio 0.005892 (0.005882) | 6/((n+3)(n+4)) = 0.025000 | k=4: n^3 S/delta = 12.732 (12.600)
+n= 20 | k=4: D 5.21e-08 delta 4.76e-06 ratio 0.010946 (0.010870) | k=6: D 1.02e-10 delta 1.20e-07 ratio 0.000856 (0.000855) | 6/((n+3)(n+4)) = 0.010870 | k=4: n^3 S/delta = 16.045 (15.942)
+n= 40 | k=4: D 9.76e-10 delta 3.07e-07 ratio 0.003179 (0.003171) | k=6: D 1.64e-13 delta 2.84e-09 ratio 0.000058 (0.000060) | 6/((n+3)(n+4)) = 0.003171 | k=4: n^3 S/delta = 19.423 (19.373)
+n= 80 | k=4: D 1.68e-11 delta 1.95e-08 ratio 0.000863 (0.000861) | k=6: D 4.26e-14 delta 5.50e-11 ratio 0.000775 (0.000004) | 6/((n+3)(n+4)) = 0.000861 | k=4: n^3 S/delta = 21.524 (21.506)
+n=160 | k=4: D 3.55e-13 delta 1.23e-09 ratio 0.000289 (0.000224) | k=6: D 7.87e-14 delta 1.25e-12 ratio 0.062944 (0.000000) | 6/((n+3)(n+4)) = 0.000224 | k=4: n^3 S/delta = 22.709 (22.703)
 Part 2: n^2 D/delta (and delta) for bodies far from the ball
 Quadrature test for the thin slab |x_n|<=.1 (kink of rho): n^2 D/delta without / with splitting of the section integral at the kink, and with splitting for grids N = 801, 1601, 3201
 n= 20: 0.31 / 0.2417 0.2417 0.2417

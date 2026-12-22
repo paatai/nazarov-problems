@@ -8,8 +8,9 @@ from lib import *
 rng = np.random.default_rng(4)
 
 
-def natural(psi):                                                          # psi real on the grid: hat psi(0)+2 sum_{k>=1} hat psi(k) e_k
-    a = np.fft.ifft(psi); G = len(psi); a[1:G // 2] *= 2; a[G // 2:] = 0; return np.fft.fft(a)   # grid shift by 1/2 is harmless: only one-sidedness matters
+def natural(psi, side=1):
+    """hat psi(0)+2 sum_{k>=1} hat psi(k) e(kt) for real psi on the grid t_i=-1/2+i/G; side=-1: the conjugate function (frequencies -k), used as a control only"""
+    a = np.fft.fft(psi); G = len(psi); a[1:G // 2] *= 2; a[G // 2:] = 0; h = np.fft.ifft(a); return h if side == 1 else h.conj()
 
 
 def build(th, pat, j0=2, G=2 ** 19):

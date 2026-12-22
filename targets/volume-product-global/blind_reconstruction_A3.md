@@ -16,7 +16,7 @@ Curated by Paata Ivanisvili
 ## 0. What was read
 
 - For this task: the rules, `blind_statements_A3.md`, and `blind_reconstruction_A.md`, `blind_reconstruction_B.md` (md5 b34a51cd4f55963acc4465f1a1916104, 8804663e8d2ee49975f17f4512c9d51c), called [A] and [B] below. `blind_hints_A3.md` was not opened.
-- *Disclosure.* Before this task I had been the hostile auditor and the recorder of the first part of this target. So I had read `constructor_A.md`, `SKETCH.md` and `blind_hints_A.md` completely, files that are forbidden or not needed now. They contain nothing on δ(K,M), on Problem 8, or on transport. I have not opened `constructor_A2.md`, `constructor_A3.md`, any audit by others, or `blind_reconstruction_A2.md`. From the listing made for the record I know that these files exist. The coordinator's record task told me that a file on the eighth problem in high dimensions exists.
+- *Disclosure.* Before this task I had been the hostile auditor and the recorder of the first part of this target. So I had read `constructor_A.md`, `SKETCH.md` and `blind_hints_A.md` completely, files that are forbidden or not needed now. They contain nothing on δ(K,M) or on transport. On Problem 8 `constructor_A.md` has one remark (a lower bound for |K||K°| of solutions, from D((IK)°) ≤ C(log n)⁴/n). The computation in Section 8(b) below, Minkowski's inequality combined with Hölder's inequality, is that of the public sheet N113, item (ii), which I knew. I have not opened `constructor_A2.md`, `constructor_A3.md`, any audit by others, or `blind_reconstruction_A2.md`. From the listing made for the record I know that these files exist. The coordinator's record task told me that a file on the eighth problem in high dimensions exists.
 
 ## 1. Conventions and facts from [B]
 
@@ -178,7 +178,7 @@ With Theorem 4: D(M) ≤ ε_nδ(K,M) ≤ ε_nD(M), so D(M) = 0, and IK is an ell
 
 ## 9. An addition: small δ (not among the statements)
 
-**Theorem 4⁺⁺.** *There are absolute constants C₁, n₀ such that for n ≥ n₀ and δ = δ(K,M) ≤ 1:* D(M) ≤ (log n)^{C₁}·(δ/n²+δ²/n).
+**Theorem 4⁺⁺.** *There are absolute constants C₃, n₀ such that for n ≥ n₀ and δ = δ(K,M) ≤ 1:* D(M) ≤ (log n)^{C₃}·(δ/n²+δ²/n).
 
 *Proof.* Only the event 𝒜₁ in Lemma B has to be treated more carefully, now with τ = 2ℓ. By (2.1) P(𝒜₁) ≤ Cδ. Write p(X) = E p(X)+(p(X)−E p(X)). By (3.2) |E p(X)| ≤ C_{k₀}n^{k/4−1/2}Λ^{k/2}‖𝒯‖, and by the Poincaré inequality Var p(X) ≤ k²ΛV_{k−1}(𝒯) ≤ C_{k₀}n^{k/2−2}Λ^k‖𝒯‖², because k−1 is odd. So with (F1), Hölder's inequality and Carbery–Wright
  E|g(X)|1_{𝒜₁} ≤ |E p(X)|·E|X|^{−k−1}1_{𝒜₁}+C_kn^{−(k+1)/2}(Var p(X))^{1/2}P(𝒜₁)^{1/2} ≤ C_{k₀}Λ^{k/2}(n^{k/4−1}δ+n^{k/4−3/2}√δ)+n^{−k₀}√δ;

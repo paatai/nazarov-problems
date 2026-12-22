@@ -14,7 +14,6 @@ d=16   1 sign intervals: min of the bracket (g-Ag)^2 =   1.1588, sup|Ag| =   2.0
 d=16   4 sign intervals: min of the bracket (g-Ag)^2 =   1.1588, sup|Ag| =   0.766, |Var - target| <= 4.3e-04
 d=16  12 sign intervals: min of the bracket (g-Ag)^2 =   1.0220, sup|Ag| =   0.251, |Var - target| <= 3.9e-04
 d=16  40 sign intervals: min of the bracket (g-Ag)^2 =   1.1588, sup|Ag| =   0.057, |Var - target| <= 1.0e-04
-
-real	0m59.605s
-user	0m20.232s
-sys	0m0.024s
+refinement of the grid (is the difference an error of the trapezoidal rule at the jumps?)
+d= 8  12 sign intervals: |Var - target| for n = 12000, 24000, 48000: 2.3e-04 1.1e-04 5.7e-05
+d=16   4 sign intervals: |Var - target| for n = 12000, 24000, 48000: 4.3e-04 2.1e-04 1.1e-04

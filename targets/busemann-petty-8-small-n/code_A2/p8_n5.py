@@ -379,7 +379,7 @@ def main():
         if base.lp(base.x) is None:
             if base.nolaw(): print("  lam in [%.5f, %.5f]: no law" % (lam, lb), flush=True); lam = lb; wd = min(.2, wd * 2); continue
             wd /= 2; continue
-        N1 = base.sup(poly=Xp(n) + one * -1, f=base.x ** n - 1); N1 = float(up(1 + N1)); Nm = -base.lp(-base.x ** n)[0]; ok, cells = True, 0; N = 1.0; step = (N1 - Nm) / (4 if lam < 1.4 else 6 if lam < 1.52 else 10); pp = p; mn = 9.0
+        N1 = base.sup(poly=Xp(n) + one * -1, f=base.x ** n - 1); N1 = float(up(1 + N1)); Nm = -base.lp(-base.x ** n)[0]; ok, cells = True, 0; N = 1.0; step = (N1 - Nm) / (5 if lam < 1.4 else 6); pp = p; mn = 9.0
         while N < N1 - 1e-12 and ok:
             Nb = N1 if N1 - N < 1.2 * step else (max(N + step, Nm - 1e-4) if N < Nm - step else N + step); st, dep = None, 0
             while True:
@@ -399,7 +399,7 @@ def main():
             wd /= 2
             if wd < 2e-4: print("FAILED at lam = %.5f, N = %.5f: %s" % (lam, N, st)); return
             continue
-        tot += cells; small = min(small, mn); print("  lam in [%.5f, %.5f]: E rho^5 in [1, %.5f], %d cells, E F >= %.5f   [%.0f s]" % (lam, lb, N1, cells, mn, time.time() - t0), flush=True); lam = lb; wd = min(wd * 1.4, .04 if lam < 1.45 else .012)
+        tot += cells; small = min(small, mn); print("  lam in [%.5f, %.5f]: E rho^5 in [1, %.5f], %d cells, E F >= %.5f   [%.0f s]" % (lam, lb, N1, cells, mn, time.time() - t0), flush=True); lam = lb; wd = min(wd * 1.5, .05)
     print("ALL VERIFIED for n = %d: 1 <= lam <= %.4f; %d cells, smallest lower bound %.6f; %d intervals, %d Jensen tables, %.0f s" % (n, lmax, tot, small, CNT[0], len(CACHE), time.time() - t0))
 
 

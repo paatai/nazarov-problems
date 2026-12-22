@@ -86,4 +86,4 @@ Searched on 22 December 2026: web (four searches: symmetric bodies with isoparam
 - **F3 (Section 12).** The constant 0.71 is for d = 5 only; for d = 8, 14, 26 it is below ½, and the relation there contains derivatives of M_K−A_K at s = 0. Text: `audit_hostile_A2.md`, Section 8.
 - **F4 (references).** That g ∈ {1,2,3,4,6} is in Part II of Münzner's paper (Math. Ann. 256 (1981), 215–232).
 
-First version 12:18 PT; this version @@TIME@@ PT, 22 December 2026.
+First version 12:18 PT; this version 12:33 PT, 22 December 2026.

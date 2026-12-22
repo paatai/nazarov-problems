@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A3: constant projections, and constant maximal sections on almost all directions, in every dimension
 
-**State of this file: FINAL, 22 December 2026, 12:27 PT** (work began at 12:08 PT). Statements: `blind_statements_A3.md`, md5 fadb015d61549e5ea2d67001f5ef7c96.
+**State of this file: FINAL, 22 December 2026, 12:33 PT** (work began at 12:08 PT). Statements: `blind_statements_A3.md`, md5 fadb015d61549e5ea2d67001f5ef7c96.
 
 | claim | verdict | level | where |
 |---|---|---|---|
@@ -66,7 +66,7 @@ the first term is O((s−Y)^{−1/2}), and the j-th term is at most C(s−Y)^{j�
 
 *Proof.* 𝒜 commutes with the dilations D_hf(S) = f(e^hS) and with ϑ = S·d/dS. By (1.2) and the injectivity of 𝒜, D_h𝒩(a,b) = 𝒩(D_ha,D_hb). For smooth a, b that vanish near 0, 𝒩(a,b) = 𝒜^{−1}(𝒜a𝒜b)−a𝒜b−b𝒜a is smooth and ϑ𝒩(a,b) = 𝒩(ϑa,b)+𝒩(a,ϑb), since ϑ is a derivation; by approximation this holds for a, b ∈ C¹, and then 𝒩(a,b) ∈ C¹.
 
-*G ∈ C¹[0,β).* Let v = V[G] = 𝒜φ, φ ∈ C^∞ by 1.1, β′ < β, h > 0 small, Δ_h = (D_hG−G)/h and H_h = D_hG+G on [0,β′]. V[D_hG]−V[G] = h{𝒜(H_hΔ_h)−𝒜H_h𝒜Δ_h}, so by (1.2)
+*G ∈ C¹[0,β).* Let v = V[G] = 𝒜φ, φ ∈ C^∞ by 1.1, β′ < β, h ≠ 0, |h| small (for h > 0 the function D_hG vanishes only on [0,e^{−h}σ′]; so the results above are used with σ′/2 in place of σ′, which changes neither 𝒜 nor N, only the constants), Δ_h = (D_hG−G)/h and H_h = D_hG+G on [0,β′]. V[D_hG]−V[G] = h{𝒜(H_hΔ_h)−𝒜H_h𝒜Δ_h}, so by (1.2)
 
 (H_h−𝒜H_h)Δ_h = H_h𝒜Δ_h + 𝒩(H_h,Δ_h) + (D_hφ−φ)/h.
 
@@ -110,9 +110,9 @@ We look for γ ∈ C⁰[0,β_i], γ = 0 on [0,c_i+η], with V[g+γ] = V[g]−χ_
 
 2(g−𝒜g)γ = −ϱ − γ² + 2g𝒜γ + 2γ𝒜γ + 2𝒩(g,γ) + 𝒩(γ,γ). (2.2)
 
-On [c_i+η/4,β_i] we have |g−𝒜g| ≥ ¼ for small ε. After division by 2(g−𝒜g), the right side is, on a small ball of C⁰, a contraction in a norm ‖·‖_λ: γ² has a small Lipschitz constant, and the other terms are of Volterra type. So there is a solution γ with ‖γ‖_∞ ≤ C‖ϱ‖_∞ → 0. Let G = g+γ. V[G] is smooth on [0,β_i], G = g is smooth on [0,c_i+η], and |G−𝒜G| ≥ 1/8 on [c_i+η/2,β_i]. By 1.4 (α = c_i+η/2, α₁ = c_i+η, β = β_i) G is smooth on [0,β_i). Let θ_i ∈ C^∞, θ_i = 1 on [0,c_{i+1}−η], θ_i = 0 on [c_{i+1}−η/2,1], and g_{i+1}^ε = g+θ_iγ. It is smooth, tends to g_* in the same sense, and is equal to G on [0,c_{i+1}−η]. So V[g_{i+1}^ε] = ŵ on I_i, and nothing has changed on [0,c_i+η], which contains I_l for l < i. This proves the claim.
+On [c_i+η/4,β_i] we have |g−𝒜g| ≥ ¼ for small ε. After division by 2(g−𝒜g), the right side is, on a small ball of C⁰, a contraction in a norm ‖·‖_λ: the terms γ² and γ𝒜γ have small Lipschitz constants, because γ is small, and the other terms are of Volterra type, by (a). So there is a solution γ with ‖γ‖_∞ ≤ C‖ϱ‖_∞ → 0. Let G = g+γ. V[G] is smooth on [0,β_i], G = g is smooth on [0,c_i+η], and |G−𝒜G| ≥ 1/8 on [c_i+η/2,β_i]. By 1.4 (α = c_i+η/2, α₁ = c_i+η, β = β_i) G is smooth on [0,β_i). Let θ_i ∈ C^∞, θ_i = 1 on [0,c_{i+1}−η], θ_i = 0 on [c_{i+1}−η/2,1], and g_{i+1}^ε = g+θ_iγ. It is smooth, tends to g_* in the same sense, and is equal to G on [0,c_{i+1}−η]. So V[g_{i+1}^ε] = ŵ on I_i, and nothing has changed on [0,c_i+η], which contains I_l for l < i. This proves the claim.
 
-Let g₀ = g_{J+1}^ε with a small ε. It is smooth on [0,1], 0 near 0, V[g₀] = ŵ = w on every I_i∩[S₀,S₁], and |g₀−𝒜g₀| ≥ 1/8 there. The sets I_i∩[S₀,S₁] that have interior points are the intervals I_1, …, I_J of the claim. They cover [S₀,S₁] except for the gaps (c_i−η,c_i+2η), whose total length is ≤ 3η(J+1) < δ₁. **This proves Claim 3.** ∎
+Let g₀ = g_{J+1}^ε with a small ε. It is smooth on [0,1], 0 near 0, V[g₀] = ŵ = w on every I_i∩[S₀,S₁], and |g₀−𝒜g₀| ≥ 1/8 there. The sets I_i∩[S₀,S₁] that have interior points, numbered again from left to right, are the intervals of the claim (their number need not be the J used here). They cover [S₀,S₁] except for the gaps (c_i−η,c_i+2η), whose total length is ≤ 3η(J+1) < δ₁. **This proves Claim 3.** ∎
 
 *Remark.* The proof works for every d ≥ 7 in the same way. The switching of the sign is used to make 𝒜g_* and 𝒩(g_*,g_*) small, so that the bracket in (2.1) stays positive; for d ≤ 6 this is not necessary, because (𝒜g)²+𝒩(g,g) ≥ 0 (d = 4, 5, 6) or by a maximum principle (d = 3), see `blind_reconstruction_A2.md`, Section 5.
 
@@ -142,7 +142,7 @@ f₁ = Ψ₁(φ|_{I₁}), f_j = Ψ_j((φ−𝓕_ε′(g)(f₁+…+f_{j−1}))|_{
 
 *Estimates.* Ψ is composed of at most 2J tame linear operators. By induction, from (3.1) and (R5), |f_j|_s ≤ C_s(|φ|_{s+r_j}+|u|_{s+r_j}|φ|_{r_j}), if |u|_{r₀} ≤ δ₀ with an r₀ that is larger than all the r_j; for in |u|_{s+r}|f_{j−1}|_r the second factor is ≤ C|φ|_{r_j}, and |u|_{s+r}|u|_{r₀} ≤ δ₀|u|_{s+r}. So (3.1) holds for Ψ with a larger r, uniformly in ε ∈ (0,ε_*]. As in [R], 3.6, f_j is extended by a constant and cut off outside [0,2], so that Ψφ ∈ C_c^∞(ℝ).
 
-**3.4. Conclusion.** Now Section 4 of [R] applies word for word with Ω = the union of the interiors of I₁, …, I_J in place of (S₀,S₁). The theorem of Saint Raymond (L'Enseignement Math. 35 (1989), 217–226), quoted there, is stated for open sets Ω ⊂ ℝⁿ (see also Remark 1 in Section 6, which needs only an interval); on finitely many disjoint intervals the norms of C^s and H^s are compared interval by interval. The map is Φ_ε(u) = 𝓕_ε(g₀+χũ)−1 on Ω, ũ = θ(|u|²_{3D₀}/δ²)u. By (R5) and 3.3 its hypotheses hold with constants that do not depend on ε, and
+**3.4. Conclusion.** Now Section 4 of [R] applies word for word with Ω = the union of the interiors of I₁, …, I_J in place of (S₀,S₁). The theorem of Saint Raymond (L'Enseignement Math. 35 (1989), 217–226), quoted there, is stated for open sets Ω ⊂ ℝⁿ (see also Remark 1 in Section 6, which needs only an interval); on finitely many disjoint intervals the norms of C^s and H^s are compared interval by interval. The map is Φ_ε(u) = 𝓕_ε(g₀+χũ)−1 on Ω, ũ = θ(|u|²_{3D₀}/δ²)u; as in [R], D₀ is the integer and δ the radius in the hypotheses of that theorem, |·|_s is here the norm of H^s, and θ is a cut-off function, θ = 1 on [0,1], θ = 0 on [2,∞). By (R5) and 3.3 its hypotheses hold with constants that do not depend on ε, and
 
 Φ_ε(0) = 𝓕_ε(g₀)−𝓕_0(g₀) = O(ε) in every C^s(Ω),
 
@@ -150,13 +150,13 @@ because 𝓕_0(g₀)(S) = (1−S²)Var g₀(St) = 1 on I₁∪…∪I_J. So for 
 
 ## 4. Proof of Claim 1
 
-Let S(u) = √(1−⟨u,e⟩²). The image of the surface measure under S is absolutely continuous on [0,1]. So there are 0 < S₀ < S₁ < 1 and δ₁ > 0 such that the complement of {u : S(u) ∈ Z} has measure < δ for every Z ⊂ [S₀,S₁] with |[S₀,S₁]∖Z| < δ₁.
+We may assume δ < |S^{d−1}|, so that 𝒟 below is not empty. Let S(u) = √(1−⟨u,e⟩²). The image of the surface measure under S is absolutely continuous on [0,1]. So there are 0 < S₀ < S₁ < 1 and δ₁ > 0 such that the complement of {u : S(u) ∈ Z} has measure < δ for every Z ⊂ [S₀,S₁] with |[S₀,S₁]∖Z| < δ₁.
 
 *d ≥ 7.* Take g₀, I₁, …, I_J from Claim 3 and ε₀ > 0 from Claim 2 (all ε ∈ (0,ε₀) are admissible). *3 ≤ d ≤ 6.* Take g₀ from Claim 4 of A2, J = 1, I₁ = [S₀,S₁], and ε₀ from Claim 3 of A2. In both cases let 𝒟 = {u : S(u) ∈ I₁∪…∪I_J}, a closed set, and δ′ = ½|S^{d−2}|ε₀². For c₁ ∈ (κ_{d−1}−δ′,κ_{d−1}) let ε be given by ½|S^{d−2}|ε² = κ_{d−1}−c₁. The body K of Claim 2 (or of Claim 3 of A2) has h_K ∈ 𝒲, P_K ≡ κ_{d−1}, M_K = c₁ on 𝒟, and a C^∞ boundary of positive curvature. For a ball M = P; so K is not a ball. ∎
 
 ## 5. Proof of Claim 4
 
-In this section k is the dimension of the subspaces, 2 ≤ k < n. Let d = k+1 ≥ 3 and let e be a unit vector.
+In this section k is the dimension of the subspaces, 2 ≤ k < n. We may assume δ < 1. Let d = k+1 ≥ 3 and let e be a unit vector.
 
 *The body.* Let K′ ⊂ ℝ^d be the body of Claim 1 with a number τ > 0 in place of δ; τ is chosen below. K′ = {ze+y : |y| ≤ R(z)}, y ⊥ e, with a concave function R on an interval. Let K ⊂ ℝⁿ be given by the same formula with y ∈ e^⊥ ⊂ ℝⁿ. It is a convex body of revolution. For a (k+1)-dimensional subspace E that contains e, K∩E is a copy of K′, and K|E = K∩E, because (ze+y)|E = ze+y|E and |y|E| ≤ |y|.
 
@@ -168,18 +168,20 @@ In this section k is the dimension of the subspaces, 2 ≤ k < n. Let d = k+1 �
 
 ## 6. Remarks
 
-1. *Claim 2 with the implicit function theorem for one interval only.* Instead of one application with a union of intervals one can apply Section 4 of [R] J times. Suppose that g^{(j−1)} is as close to g₀ as we like in a prescribed norm C^s, for small ε, and 𝓕_ε(g^{(j−1)}) = 1 on I₁, …, I_{j−1}. Let χ_j ∈ C^∞, χ_j = 0 on (−∞,p_j−2ϑ], χ_j = 1 on [p_j−ϑ,∞), and consider Φ(u) = 𝓕_ε(g^{(j−1)}+χ_jũ)−1 on the interior of I_j, with the right inverse Ψ_j of 3.2, whose values vanish on [0,p_j−ϑ]. Φ(0) = 𝓕_ε(g^{(j−1)})−𝓕_0(g₀) is small in C^{2D₀}(I_j). The solution g^{(j)} = g^{(j−1)}+χ_jũ coincides with g^{(j−1)} on [0,p_j−2ϑ]; so by (R3) the equations on I₁, …, I_{j−1} are preserved. The number of derivatives that must be controlled is finite in each of the J steps, so one chooses these numbers from the last step to the first.
-2. *Where d ≥ 7 is used.* Lemma N needs k ≥ 2 (d ≥ 6): for smaller k the kernel N is not bounded. For 3 ≤ d ≤ 6 Claim 4 of A2 gives more (one interval).
+1. *Claim 2 with the implicit function theorem for one interval only.* Instead of one application with a union of intervals one can apply Section 4 of [R] J times. Suppose that g^{(j−1)} is as close to g₀ as we like in a prescribed norm C^s, for small ε, and 𝓕_ε(g^{(j−1)}) = 1 on I₁, …, I_{j−1}. Let χ_j ∈ C^∞, χ_j = 0 on (−∞,p_j−2ϑ], χ_j = 1 on [p_j−ϑ,∞), and consider Φ(u) = 𝓕_ε(g^{(j−1)}+χ_jũ)−1 on the interior of I_j, with the right inverse Ψ_j of 3.2, whose values vanish on [0,p_j−ϑ]. Φ(0) = 𝓕_ε(g^{(j−1)})−𝓕_0(g₀) is small in C^{2D₀}(I_j). The solution g^{(j)} = g^{(j−1)}+χ_jũ coincides with g^{(j−1)} on [0,p_j−2ϑ]; so by (R3), applied along the segment g^{(j−1)}+λχ_jũ, 0 ≤ λ ≤ 1, the equations on I₁, …, I_{j−1} are preserved. The number of derivatives that must be controlled is finite in each of the J steps, so one chooses these numbers and the radii δ from the last step to the first.
+2. *Where d ≥ 7 is used.* Only in Lemma N. Its proof for integer k works for every k ≥ 1, the one for k = p+½ needs p ≥ 2. So Sections 1 and 2 also cover d = 4 (there N(S;x,y) = −c_d/S²) and d = 6, but not d = 3 and d = 5. This is not needed, since Claim 4 of A2 gives more for 3 ≤ d ≤ 6 (one interval).
 3. *What the claims do not say.* M_K = c₁ is not obtained for all directions. The equation is not solved near S = 0 (g₀ is constant near 0, so Var g₀(St) = 0 there), near S = 1, and in the gaps between the intervals, where g₀(S)−𝔼g₀(St) changes its sign.
 
 ## 7. Tests (evidence only; programs in `code_blind_A3/`)
 
-* `check_kernel.py`: identity (1.3) for d = 7, 8, 9, 10 (relative error 10^(−7) to 10^(−10)); N is bounded on the test points.
-* `check_jump_solution.py`: the solution of (2.1) for d = 8, 10, 12, 16 with 1, 4, 12, 40 sign intervals on [0.1,0.95], computed by an ordinary differential equation; Var recomputed by an independent quadrature agrees with the target up to 4·10^(−4) (the error comes from the jumps). The bracket in (2.1) stays above 1, and sup|𝒜g_*| decreases like the length of the sign intervals (2.7, 0.8, 0.28, 0.07 for d = 8). In these cases one sign interval is already enough; so Claim 4 of A2 may be true for all d, but this is not proved here.
-* `check_body.py`: the bodies K(ε,g) for d = 7, 8 and a function g for which 𝔼g(St)−g(S) changes its sign, at S = 0.45, 0.6, 0.75, 0.9: P_K = κ_{d−1} up to 2·10^(−9); 𝓕_ε(g)(S) → (1−S²)Var g(St) and (ξ₊−ξ₋)/(2ε(1−S²)) → 𝔼g(St)−g(S) for both signs (three digits at ε = 0.005); M is the same for g and −g.
+* `check_kernel.py`: identity (1.3) at one point (x,y,S) = (0.3,0.42,0.8) for d = 4, 6, 7, 8, 9, 10; relative error ≤ 2·10^(−7) (d = 7, 9 with a numerical half-integral), otherwise ≤ 10^(−9). On the test points, which include pairs with y−x = 0.001, the largest |N| is 11.1 = 1/0.3² for d = 4 and between 39 and 55 for the other d.
+* `check_jump_solution.py`: the solution of (2.1) for d = 8, 10, 12, 16 with 1, 4, 12, 40 sign intervals on [0.1,0.95], computed by an ordinary differential equation for the target W1_{[σ,T]} (without the correction φ_σ of 2.1). Var, recomputed by an independent quadrature, agrees with the target up to 2·10^(−7) for one interval and up to 4.3·10^(−4) with jumps; in the two cases that I refined, the second error is halved when the grid is halved, as expected for the trapezoidal rule at jumps. The bracket in (2.1) stays above 1.02, and sup|𝒜g_*| decreases about like the length of the sign intervals (2.66, 0.82, 0.28, 0.07 for d = 8). In these cases one sign interval is already enough; so Claim 4 of A2 may be true for all d (the same is said in [R], Section 7), but this is not proved here.
+* `check_body.py`: the bodies K(ε,g) for d = 7, 8 and one function g for which 𝔼g(St)−g(S) changes its sign, at S = 0.45, 0.6, 0.75, 0.9 and ε = 0.02, 0.01, 0.005: 𝓕_ε(g)(S) agrees with (1−S²)Var g(St) up to 10^(−4), and (ξ₊−ξ₋)/(2ε(1−S²)) with 𝔼g(St)−g(S) up to 0.001 at ε = 0.005, for both signs. At ε = 0.01: |P_K/κ_{d−1}−1| ≤ 2·10^(−9), and the bodies for g and −g have the same M.
+
+The construction in 2.3 and the exact solution in Section 3 were not tested numerically.
 
 ## 8. Sources and literature (searched 12:23–12:27 PT, after the proofs were on file)
 
-* *Imported theorem.* Saint Raymond, L'Enseignement Math. 35 (1989), 217–226. I could not open the paper itself, because the publisher's site asks for a human verification. The statement is quoted from [R]; what a search index shows of the paper agrees with it (Ω an open subset of ℝⁿ, D = 16d²+43d+24). Remark 1 needs it only for an interval.
-* *Neighbours.* F. Nazarov, D. Ryabogin, A. Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections* (arXiv:1112.3976): for even d ≥ 4 two essentially different convex bodies with the same central sections, maximal sections and projections. They write on p. 2: "in any dimension d ≥ 3, it is not even known whether the conditions M_K ≡ c₁, P_K ≡ c₂ are incompatible for c₁ < c₂." The same authors, *An asymmetric convex body with maximal sections of constant volume* (arXiv:1201.0393): for every d ≥ 3 a convex body of revolution with M_K ≡ const that is not a ball. R. Gardner, D. Ryabogin, V. Yaskin, A. Zvavitch (arXiv:1101.3364): Klee's problem on inner section functions.
-* *Verdict.* Six arXiv queries and the three papers above show no result of the form P_K ≡ c₂ and M_K = c₁ on almost all directions. Claims 1–4 are new as far as I can tell. The question for all directions stays open.
+* *Imported theorem.* Saint Raymond, L'Enseignement Math. 35 (1989), 217–226. I could not open the article, because the publisher's site asks for a human verification, and I did not read the proof of the theorem. The statement is taken from [R]. What a search index shows of the article (Ω an open subset of ℝⁿ, smallness of ‖Φ(u₀)‖_{2D₀}, D = 16D₀²+43D₀+24) and a later paper that quotes it (Bull. Korean Math. Soc. 40 (2003), no. 2, 289 ff.) agree with it. By Remark 1 it is needed only for an interval.
+* *Neighbours* (I read the abstracts and introductions, not the whole papers). F. Nazarov, D. Ryabogin, A. Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections* (arXiv:1112.3976): for even d ≥ 4 two essentially different convex bodies with the same central sections, maximal sections and projections. They write on p. 2: "in any dimension d ≥ 3, it is not even known whether the conditions M_K ≡ c₁, P_K ≡ c₂ are incompatible for c₁ < c₂." The same authors, *An asymmetric convex body with maximal sections of constant volume* (arXiv:1201.0393): for every d ≥ 3 a convex body of revolution with M_K ≡ const that is not a ball. R. Gardner, D. Ryabogin, V. Yaskin, A. Zvavitch (arXiv:1101.3364): two convex bodies of revolution, one origin-symmetric and one not centrally symmetric, with the same maximal sections. *Simultaneous Busemann–Petty and Shephard volume comparisons* (arXiv:2608.29505, abstract only): uses a body of constant brightness, but compares central sections.
+* *Verdict.* Six arXiv queries (titles and abstracts) and the papers above show no result of the form P_K ≡ c₂ and M_K = c₁ on almost all directions. Claims 1–4 are new as far as I can tell; I did not follow the citations of these papers. I found no answer to the question for all directions. No search result came from a copy of this repository.

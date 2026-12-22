@@ -195,7 +195,7 @@ Problem 8.4 asks whether $\log C(E,\Lambda)=o(n^2)$ for $L\asymp n$ levels of ho
 4. Lemma F (1): the covering argument. It uses $\rho_j\le\frac{c_0}A$ and $|B|\le10$, $d_a\le\Theta d_b$ for fat batches.
 5. The claim in Lemma F for thin batches: Lemma T is applied to the set $S$, not to single arcs.
 
-## Note after the check (22 December 2026, 12:35 PT)
+## Note after the check (22 December 2026, 12:33 PT)
 
 Added by the recorder; the text above is unchanged (md5 of the checked version `9c8cdadfd6406e4dab5c358c9add009a`). The status line at the top is outdated: a second reader found another proof of Theorem X before he read this one, then checked this proof line by line, and found it VALID without a fix, with both corollaries (`check_theorem_X.md`).
 

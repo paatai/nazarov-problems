@@ -1,0 +1,13 @@
+# own program: nodes 627, step 0.60 deg, ratio 0.08, 24 values of lambda in [0.45,3.90], bytes per number 8, mu_* = 0.56
+row 0 rho0 [0.56000,0.56500] L 0.7308 0.7189 : smallest slack 0.26569 at R=1.1153 r*=52.06 lambda=1.05  cells 3454 ok
+row 1 rho0 [0.56500,0.57000] L 0.7189 0.7070 : smallest slack 0.23202 at R=1.1153 r*=49.06 lambda=1.05  cells 3454 ok
+row 2 rho0 [0.57000,0.57500] L 0.7070 0.6946 : smallest slack 0.20311 at R=1.1153 r*=46.66 lambda=1.05  cells 3454 ok
+row 3 rho0 [0.57500,0.58000] L 0.6946 0.6823 : smallest slack 0.18426 at R=1.0961 r*=43.94 lambda=1.05  cells 3454 ok
+row 4 rho0 [0.58000,0.58500] L 0.6823 0.6695 : smallest slack 0.17542 at R=1.0961 r*=42.14 lambda=1.05  cells 3454 ok
+row 5 rho0 [0.58500,0.59000] L 0.6695 0.6568 : smallest slack 0.17171 at R=1.0961 r*=40.94 lambda=1.05  cells 3454 ok
+row 6 rho0 [0.59000,0.59500] L 0.6568 0.6437 : smallest slack 0.16866 at R=1.0961 r*=39.14 lambda=1.05  cells 3454 ok
+row 7 rho0 [0.59500,0.60000] L 0.6437 0.6306 : smallest slack 0.16802 at R=1.0961 r*=37.94 lambda=1.05  cells 3454 ok
+row 8 rho0 [0.60000,0.60500] L 0.6306 0.6171 : smallest slack 0.16805 at R=1.0961 r*=36.74 lambda=1.05  cells 3454 ok
+row 9 rho0 [0.60500,0.61000] L 0.6171 0.6037 : smallest slack 0.16885 at R=1.0961 r*=36.14 lambda=1.05  cells 3454 ok
+row 10 rho0 [0.61000,0.61500] L 0.6037 0.5895 : smallest slack 0.16955 at R=1.0961 r*=36.74 lambda=1.05  cells 3454 ok
+row 11 rho0 [0.61500,0.62000] L 0.5895 0.5752 : smallest slack 0.17082 at R=1.0961 r*=37.94 lambda=1.05  cells 3454 ok

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/random-spectra-small-ball/constructor_A.md` (N233, polynomials with few terms)
 
-22 December 2026. Started 12:07 PT, first version 12:38 PT.
+22 December 2026. Started 12:07 PT, first version 12:31 PT.
 
 **Audited versions.**
 - `constructor_A.md`: read completely in the version of 12:04 PT (md5 1f790c13343036baa1525d566e6535e9). The final version (12:09 PT, md5 f7b546aac0751df8bc239f31e650fcd4, the one named in `MAIN_READY.txt`) was compared word by word. It changes only the header, Remarks 5.1–5.3 and Sections 6–9. No theorem, no proof and no constant changed. The changed remarks were checked too.
@@ -48,7 +48,7 @@ The accepted text is in Section 7.
 
 **Theorem 4(a): quantifiers.**
 - F is built from ω_α, λ(m) and Turán's constants c_J(m) only. α, γ and n₀ depend only on p, so F depends only on p.
-- Uniformity in t, M and c is essential, and it is there. The lifted pair (t, {M_a}) depends on P and n, and t can be as large as s_n − 1; (D_α) is a supremum over all t, M and c.
+- Uniformity in t, M and c is essential, and it is there. The lifted pair (t, {M_a}) depends on P and n, and t can be as large as s_n; (D_α) is a supremum over all t, M and c.
 - For each m only finitely many n are outside the good range (L_n/s_n → ∞). For these n Turán's lemma is used, so F(m) > 0.
 - Lemma 3.2 is used with L = L_n ≥ 64 s_n/η(m)² ≥ 64|S|/η(m)², as required.
 
@@ -61,7 +61,7 @@ The accepted text is in Section 7.
 - First moment: EX ≥ cn^{d−(1−p)σ} → ∞, because d = rank M ≥ β|M| > (1−p)|M|.
 - Second moment: disjoint pairs are negatively correlated. Pairs that share j ≥ 1 points contribute at most C n^{−(β−(1−p))j}(EX)². This uses the rank bound for the subset π(U) ⊂ M, so here the hereditary form of 𝒞_β is needed.
 - K(η) = |M| is fixed before n.
-- For every F the inequality of N233 fails with probability → 1, not only with probability > 0.01. This refutes N233 for this p.
+- For every F the inequality of N233 then fails with probability → 1, not only with probability > 0.01. So a failure of (D_β) for one β > 1−p refutes N233 for this p.
 - If "spectrum A" in Nazarov's text means that all coefficients are nonzero, nothing changes: zero coefficients can be replaced by very small ones.
 
 **Theorem 4(c): Nazarov's theorem.**
@@ -75,7 +75,7 @@ The accepted text is in Section 7.
 - 𝒞_{1/2} is exactly the class of unions of two linearly independent sets, by Horn's theorem.
 
 **Theorem 3: what it adds.**
-- For all polynomials the inequality was known only for sets of measure > 1 − c(p), with a number c(p) that is not computed (the Λ(q) property, sheet item (v)). For few terms, Turán's lemma gives constants that get worse with the number of terms.
+- For general sets E and all polynomials the inequality was known only for μ(E) > 1 − c(p), with a number c(p) that is not computed (the Λ(q) property, sheet item (v)). For few terms, Turán's lemma gives constants that get worse with the number of terms.
 - Theorem 3 gives, for few terms, the explicit threshold 1 − 1/k(p) and a constant that does not depend on the number of terms.
 
 ## 4. Cited results compared with their sources

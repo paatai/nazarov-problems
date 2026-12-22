@@ -97,4 +97,4 @@ Invariant bodies in dimensions $5,8,14,26$ that are far from the ball are not ex
 
 - **G1:** Lemma 10, Section 5 above. No other fix is needed. For the sheet use Section 8.
 
-This version @@TIME@@ PT, 22 December 2026.
+This version 12:33 PT, 22 December 2026.
