@@ -6526,6 +6526,7 @@ problems:
   - exponential convergence
   - Conley index
   recorded: '2026-12-22 08:11 PT'
+  recorded_commit: '7caa1dea'
 - id: N184
   slug: busemann-petty-problem-in-4
   title: Busemann–Petty problem in ℝ^4

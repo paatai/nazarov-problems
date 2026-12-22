@@ -34,3 +34,11 @@ d=6 far region: VERIFIED
 d=7
    P  (0<=sigma<=1/g) verified: 524 boxes, smallest relative side 2.0e-03, 0s
    NE (-s1<=sigma<0, rho<=he) verified: 170 boxes, smallest relative side 3.1e-02, 0s
+   NI (-s1<=sigma<0, rho>=he) verified: 38820 boxes, smallest relative side 2.4e-04, 28s
+   PL (-delta<=sigma<=-s1, unweighted) verified: 2592 boxes, smallest relative side 7.8e-03, 0s
+   NP+ (near region, 0<=sigma<=s0) verified: 4 boxes, smallest relative side 5.0e-01, 0s
+   NP- (near region, -s0<=sigma<=0) verified: 8 boxes, smallest relative side 2.5e-01, 0s
+d=7 far region: VERIFIED
+d=8
+   P  (0<=sigma<=1/g) verified: 712 boxes, smallest relative side 2.0e-03, 0s
+   NE (-s1<=sigma<0, rho<=he) verified: 214 boxes, smallest relative side 1.6e-02, 0s
