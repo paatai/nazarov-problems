@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Forward audit 7: N092, N094, N099, N139
 
-22 December 2026 (PT). Started 15:26, first version 15:42, final version 15:45. None of the four is own work of this auditor.
+22 December 2026 (PT). Started 15:26, first version 15:42, final version 15:44. None of the four is own work of this auditor.
 The questions were compared with the sources: arXiv:1003.4237, Section 6.5 (N092); arXiv:1507.02017, Sections 1.5.2, 1.6, 2 (N094); arXiv:2104.09012, remark after Lemma 4 (N099); the author's TeX file of the paper of 1997, Parts 1, 3, 5 (N139). All quotations on the sheets are correct.
 
 | problem | verdict | question fully answered? | audit / blind files | own attack | text changes |
