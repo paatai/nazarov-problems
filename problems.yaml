@@ -4172,6 +4172,7 @@ problems:
   - Gram determinants
   - log-integrability
   recorded: '2026-12-22 01:57 PT'
+  recorded_commit: '8b2f5cdd'
 - id: N134
   slug: semi-one-sided-uniqueness-without-the-logarithmi
   title: Semi-one-sided uniqueness without the logarithmic factor

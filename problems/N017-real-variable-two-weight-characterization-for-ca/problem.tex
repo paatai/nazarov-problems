@@ -38,10 +38,10 @@
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}). For $p=2$: the Hilbert transform, and, by a preprint of December 2026, the vector of Riesz
 transforms with arbitrary measures.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, only for $p=2$. \emph{Conditional on Theorem~3.1 of the unrefereed preprint
-\cite{LSVW}, whose proof was checked twice for this sheet:} boundedness is characterized by $A_2$ and testing conditions (a) for every smooth kernel with
-$|k(x,y)|\ge c|x-y|^{-n}$, with tests on polynomials of degree at most $n$ times indicators of cubes; (b) for $n=1$ and every such kernel, with tests on indicators of intervals;
-(c) for doubling measures and every smooth kernel that is elliptic in the sense of Stein, with tests on indicators of cubes. \emph{Unconditional:} $A_2$ is necessary in
-(a) and (b); the reductions to indicators in (b) and (c); if a homogeneous kernel vanishes in some direction (for example one Riesz transform), then $A_2$ is not necessary;
+\cite{LSVW}, whose proof was checked twice for this sheet:} boundedness is characterized (a) for every smooth kernel with
+$|k(x,y)|\ge c|x-y|^{-n}$ by tests on polynomials of degree at most $n$ times indicators of cubes, without an $A_2$ condition; (b) for $n=1$ and every such kernel by the two tests on
+indicators of intervals alone; (c) for doubling measures and every smooth kernel that is elliptic in the sense of Stein by $A_2$ and tests on indicators of cubes. \emph{Unconditional:} in (a) and (b) the
+one-tailed $A_2$ conditions follow from the tests; the reductions to indicators in (b) and (c); if a homogeneous kernel vanishes in some direction (for example one Riesz transform), then $A_2$ is not necessary;
 and for general smooth kernels all tests together do not suffice without $A_2$.
 
 \fussy
@@ -120,10 +120,11 @@ in $\mathcal B_n$ only the tests for the same $a,b$ are needed.
 \begin{theorem}[conditional on (H); $p=2$]\label{t:cond}
 Let $k\in\mathcal K(C_0)$.
 \begin{itemize}
-\item[(a)] If $k$ is non-degenerate, then $N\sim\mathcal A+\mathcal B_n$ for all $\sigma,w$; the constant depends on $n,m,C_0,c_0,\chi$. This covers the kernels
+\item[(a)] If $k$ is non-degenerate, then $N\sim\mathcal B_n$ for all $\sigma,w$; the constant depends on $n,m,C_0,c_0,\chi$. So the tests on polynomials alone characterize
+boundedness, and no $A_2$ condition has to be assumed. This covers the kernels
 $\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$ with $\Omega\in C^{n+1}(S^{n-1};\R^m)$ without zeros, for example the Beurling--Ahlfors kernel $-\frac1{\pi(x-y)^2}$ on $\C=\R^2$.
-\item[(b)] If $n=1$ and $k$ is non-degenerate, then $N\sim\mathcal A+\mathcal T$ for all $\sigma,w$; the constant depends on $m,C_0,c_0,\chi$. So for every non-degenerate kernel on
-the line the one-tailed $A_2$ conditions and the two tests on indicators of intervals characterize boundedness.
+\item[(b)] If $n=1$ and $k$ is non-degenerate, then $N\sim\mathcal T$ for all $\sigma,w$; the constant depends on $m,C_0,c_0,\chi$. So for every non-degenerate kernel on
+the line the two tests on indicators of intervals alone characterize boundedness.
 \item[(c)] If $\sigma,w$ are doubling, then $N\le C(A_2^{1/2}+\mathcal T)$ with $C=C(n,m,C_0,C_d,\chi)$. If in addition $k$ is Stein elliptic (for example one Riesz transform, an
 iterated Riesz transform, or the Beurling--Ahlfors transform), then $N\sim A_2^{1/2}+\mathcal T$; the constant depends also on $c_0$.
 \end{itemize}
@@ -132,7 +133,9 @@ iterated Riesz transform, or the Beurling--Ahlfors transform), then $N\sim A_2^{
 \begin{theorem}[unconditional]\label{t:uncond}
 Nothing in this theorem depends on (H).
 \begin{itemize}
-\item[(i)] If $k\in\mathcal K(C_0)$ is non-degenerate, then $\mathcal A\le C(n,m,C_0,c_0)\,N$ for all $\sigma,w$.
+\item[(i)] Let $k\in\mathcal K(C_0)$ be non-degenerate. Then $\mathcal A\le C(n,C_0,c_0)\,\mathcal B_0$ for all $\sigma,w$; in particular $\mathcal A\le C(n,m,C_0,c_0)N$. If $n=1$, then
+even $\mathcal A\le C(C_0,c_0)\,\mathcal T$: on the line the one-tailed $A_2$ conditions follow from the two tests on indicators of intervals. (The first-order bounds in the definition
+of $\mathcal K(C_0)$ are enough for this item.)
 \item[(ii)] If $n=1$ and $k$ is measurable with $|k(x,y)|\le C_0|x-y|^{-1}$, then $\mathcal B_1\le C(C_0)(\mathcal A+\mathcal T)$ for all $\sigma,w$.
 \item[(iii)] Let $n\ge2$, let $\Omega:S^{n-1}\to\R^m$ be a Lipschitz function with $\Omega(\theta_0)=0$ for some $\theta_0$, and $k(x,y)=\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$. Then there are $\sigma,w$
 with densities bounded on bounded sets such that $N<\infty$, but $A_2=\mathcal A=\infty$. This covers every single Riesz transform and every real-valued Lipschitz $\Omega$ with mean zero.
@@ -150,15 +153,21 @@ $2^{-j}\ell(Q)$. By (1) and the Cauchy--Schwarz inequality, (2) the operator wit
 $\|T_{a,b}\|<\infty$ for fixed $a,b$ if $\mathcal A<\infty$. For $n=1$ we also need (3): for $z\in\R$ the kernel $\max(|x-z|,|y-z|)^{-1}\mathbf 1_{\{x\ne y\}}$ defines an operator with norm at most $C\mathcal A$; this is a
 Hardy inequality.
 
-(i) Let $\Lambda=\Lambda(n,C_0,c_0)$ be large. If $|x-c_Q|\ge\Lambda\ell(Q)$, then $k(x,\cdot)$ is almost constant on $Q$, so $|T_{a,b}\mathbf 1_Q(x)|\ge\frac{c_0}2\sigma(Q)|x-c_Q|^{-n}$ for small $a$ and large $b$. Hence
-$\sigma(Q)\int_{|x-c_Q|\ge\Lambda\ell(Q)}|x-c_Q|^{-2n}dw(x)\le CN^2$. Every pair $x\ne y$ in a cube $Q'$ lies in $J_1\times J_2$ with two dyadic subcubes of side $\ell_j=2^{-j}\ell(Q')$ whose distance is comparable with
-$\Lambda\ell_j$; the last inequality for $J_2$ gives $\sigma(J_2)w(J_1)\le CN^2\ell_j^{2n}$, and for each $j$ there are at most $C2^{jn}$ such pairs of cubes. So $M(Q')\le CN^2\ell(Q')^{2n}$, and the two estimates together give one
-half of (i). The other half follows by transposition. Now (H) gives (a).
+(i) Let $\Lambda=\Lambda(n,C_0,c_0)$ be large. If $|x-c_Q|\ge\Lambda\ell(Q)$, then $k(x,\cdot)$ is almost constant on $Q$, so $|T_{a,b}\mathbf 1_Q(x)|\ge\frac{c_0}2\sigma(Q)|x-c_Q|^{-n}$ for small $a$ and large $b$. The test on
+$\mathbf 1_Q$ gives $\sigma(Q)\int_{|x-c_Q|\ge\Lambda\ell(Q)}|x-c_Q|^{-2n}dw(x)\le C\mathcal B_0^2$. Every pair $x\ne y$ in a cube $Q'$ lies in $J_1\times J_2$ with two dyadic subcubes of side $\ell_j=2^{-j}\ell(Q')$ whose distance is
+comparable with $\Lambda\ell_j$; the last inequality for $J_2$ gives $\sigma(J_2)w(J_1)\le C\mathcal B_0^2\ell_j^{2n}$, and for each $j$ there are at most $C2^{jn}$ such pairs of cubes. So $M(Q')\le C\mathcal B_0^2\ell(Q')^{2n}$, and
+the two estimates together give one half of the first claim. The other half follows by transposition. Now (H) gives (a).
+
+For $n=1$ and the tests $\mathcal T$, whose output is restricted to the test interval, we use a device of Sawyer \cite[Lemma~3]{S26}: if $I,I'$ are adjacent intervals (half-open, or with a common end point without mass), then
+$T_{a,b}\mathbf 1_I=T_{a,b}\mathbf 1_{I\cup I'}-T_{a,b}\mathbf 1_{I'}$, so the tests on $I\cup I'$ and $I'$ give $\|\mathbf 1_{I'}T_{a,b}\mathbf 1_I\|_{L^2(w)}\le2\mathcal T\sigma(I\cup I')^{1/2}$. Cut an interval $I$ into $8\Lambda$ equal pieces and
+take the pieces with the largest $\sigma$-mass and with the largest $w$-mass. If they are far apart, the lower bound for $T_{a,b}\mathbf 1$ of a piece and this estimate give $w(I)\sigma(I)\le C\mathcal T^2|I|^2$. If they are close, the
+same estimates bound all pairs $x\ne y$ in $I$ except those inside an interval of half the length, and we iterate. This gives $M(I)\le C\mathcal T^2|I|^2$. The tails follow by grouping the intervals $2^iI$ according to the growth
+of $\sigma(2^iI)$, as in the proof of \cite[Lemma~2.1]{LSVW}.
 
 (ii) Let $p$ be affine, $I=[\alpha,\beta]$, let $Z$ consist of $\alpha$, $\beta$ and the zero of $p$, $s(x)=\mathrm{dist}(x,Z)$, $\theta=\frac1{100}$. The part of the kernel with $|x-y|\ge\theta s(x)$ is at most $C\sum_{z\in Z}\max(|x-z|,|y-z|)^{-1}$,
 and (3) applies. The part with $|x-y|<\theta s(x)$, $y\in I$, vanishes for $x\notin I$. The points $x\in I$ with $2^l\le s(x)<2^{l+1}$ in an interval of length $\theta2^l$ see only points $y$ of the concentric interval
 $J\subset I$ of length $8\theta2^l$. On $J$ the values of $|p|$ differ by a factor of at most $2$, and $|p(y)-p(x)|\le|p(x)||x-y|/|J|$. So up to terms that are controlled by (1), this part is $p(x)T_{a,b}\mathbf 1_J(x)$, and the test on $J$
-bounds it by $C(\mathcal A+\mathcal T)\|p\mathbf 1_J\|_{L^2(\sigma)}$. The intervals $J$ have bounded overlap. This proves (ii), and with (i) and (H) we get (b).
+bounds it by $C(\mathcal A+\mathcal T)\|p\mathbf 1_J\|_{L^2(\sigma)}$. The intervals $J$ have bounded overlap. This proves (ii), and with the second claim of (i) and (H) we get (b).
 
 (c) For doubling measures $\mathcal A\le CA_2^{1/2}$, $\sigma\{y\in Q:\mathrm{dist}(y,\partial Q)\le\delta\ell(Q)\}\le C\delta^\eta\sigma(Q)$, and $\sup_Q|p|^2\sigma(Q)\le C\int_Q|p|^2d\sigma$ if $\deg p\le n$. The first two facts give
 $\|T_{a,b}\mathbf 1_Q\|_{L^2(w)}\le(\mathcal T+C_\delta\mathcal A+C\delta^{\eta/2}\|T_{a,b}\|)\sigma(Q)^{1/2}$. Replace $p$ on $Q$ by constants on $2^{jn}$ equal subcubes; the error is at most $C2^{-j}\sup_Q|p|$. If we choose first $j$ and then $\delta$, we obtain
@@ -180,11 +189,12 @@ in $L^2$, so the tests are bounded; the roles of $x$ and $y$ can be exchanged, s
 \smallskip
 \noindent\emph{Credits and novelty.} (H), and with it the main difficulty, is due to Li, Shen, Volberg and Wick; the argument for (ii) is theirs for the Hilbert transform \cite[Section~10]{LSVW}. Part (c) is the theorem announced in \cite{AST23}; it is not known without (H),
 see \cite{AST24}. For doubling measures the passage from polynomials to indicators and the necessity of $A_2$ for Stein elliptic kernels were known (Sawyer \cite[Theorem~3]{S19}; \cite[Lemma~10 of arXiv version~4]{AST23}), and (c) for the vector of Riesz transforms is due to
-Lacey and Wick \cite{LW}. Part (b) was known for the Hilbert transform and for gradient elliptic kernels \cite[Theorem~5]{SSU}; for the remaining elliptic kernels Sawyer, Shen and Uriarte-Tuero wrote in the introduction of \cite{SSU} that without gradient ellipticity ``either the $T1$ theorem fails, or its proof requires a completely new idea''. For the necessity of $A_2$ in the presence of common point masses, for vectors of kernels that are elliptic in every direction, see \cite{SSU16}. That $A_2$ is not necessary for one Riesz transform was noted, with measures on a line, in \cite[Remark~1]{SSU14}. The rest, in particular (a), (b), (iv) and
+Lacey and Wick \cite{LW}. Part (b) was known for the Hilbert transform (Sawyer and Wick, see \cite[Corollary~4]{S26}) and, with the $A_2$ conditions as a hypothesis, for gradient elliptic kernels \cite[Theorem~5]{SSU}; for the remaining elliptic kernels Sawyer, Shen and Uriarte-Tuero wrote in the introduction of \cite{SSU} that without gradient ellipticity ``either the $T1$ theorem fails, or its proof requires a completely new idea''.
+That global tests on indicators imply the one-tailed $A_2$ conditions is Lemma~2.1 of \cite{Hy} for the Hilbert transform; that the local tests imply them is due to Sawyer \cite[Lemma~3]{S26} for the Hilbert transform and to \cite[Lemma~2.1]{LSVW} for the vector of Riesz transforms in every dimension. For other non-degenerate kernels, in particular for vector-valued kernels whose direction turns, the second claim of (i) is new as far as we can tell. For the necessity of $A_2$ in the presence of common point masses, for vectors of kernels that are elliptic in every direction, see \cite{SSU16}. That $A_2$ is not necessary for one Riesz transform was noted, with measures on a line, in \cite[Remark~1]{SSU14}. The rest, in particular (a), (b), (iv) and
 the conditional proof of (c), is new as far as we can tell.
 
 \smallskip
-\noindent\emph{What remains open.} $p\ne2$, beyond the quadratic tests for doubling measures; for $n\ge2$ and arbitrary measures, whether tests on indicators suffice in (a) (they do for the vector of Riesz transforms); arbitrary measures and degenerate kernels, for example one Riesz transform; an
+\noindent\emph{What remains open.} $p\ne2$, beyond the quadratic tests for doubling measures; for $n\ge2$ and arbitrary measures, whether tests on indicators suffice in (a) (they do for the vector of Riesz transforms), and whether the local tests on cubes imply the $A_2$ conditions; arbitrary measures and degenerate kernels, for example one Riesz transform; an
 analogue of the Cotlar--Sadosky criterion for other operators. Theorem~\ref{t:cond} depends on a preprint that is not refereed.
 
 \smallskip

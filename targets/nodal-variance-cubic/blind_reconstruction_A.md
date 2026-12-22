@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1), target nodal-variance-cubic, statements file A
 
-First version: 22 December 2026, 01:55 PT. Final version: see the end of this line after the literature check (pending).
+First version: 22 December 2026, 01:55 PT (complete proofs, before any search of the literature). Final version: 01:58 PT.
 
 ## 0. Verdict
 
@@ -228,7 +228,7 @@ $$m(L)\le\frac2L\|\Lambda_L\|\le CL\,\varepsilon_L^{1/3}=o(L).$$
 3. **Small $n$.** $N(f_1)=1$, so the variance is $0$. For $n<n_0$ the statements only say that $N(f_n)$ is bounded.
 4. **Is the hypothesis of Theorem C consistent?** $m_n(L)\ge c$ is not excluded, so $a=0$ is the best possible hypothesis one can hope for; for $a=1$ it is always true. $A\ge1$ is used only to absorb $Cn(\log n)^{1/2}$ and small $n$.
 5. **Numerics** (`code_blind_A/check_modes.py`): for $n=60,200,500$ and $M\le20$ the minimum over $|m|\le M$ of $\int_{B(x,8M)}(e_m^x)^2/M$ is between $14.9$ and $15.9$; no violation of Lemma 2(a); $\sup_y\|\Pi_x^M\Pi_y^M\|^2r(x,y)/M^2$ is $2.54$, $1.43$, $0.99$, $0.80$ for $M=1,2,4,8$, $n=300$.
-6. **Simulation** (`code_blind_A/simulate_counts.py`): running; see the final version.
+6. **Simulation** (`code_blind_A/simulate_counts.py`): $1500,1000,600,250$ samples for $n=10,20,40,80$ give $\operatorname{Var}N(f_n)/n^2=0.112(4),\,0.138(6),\,0.123(7),\,0.123(11)$ and mean$/n^2=0.092,0.069,0.062,0.061$. At $n=80$ the parts with diameter in $[4,8),[8,16),[16,32),[32,64)$ have variance$/n^2$ about $0.105,0.018,0.014,0.004$, so there is no growth with $L$. The data agree with $a=0$ and are far below $n^3$. (Grid with 12 points per wavelength; diameters are measured as widths in 13 directions. This is a test, not a proof.)
 
 ## 7. Remarks
 
@@ -242,4 +242,10 @@ Files of the repository opened for this task before the proofs were written: `/t
 
 Incident (22 December 2026, 01:53 PT): by a clash of session names one command of mine was typed into the terminal session of another worker, whose working folder was `targets/level-count-clt/code_blind_A`. It failed there at once and left one file with its own error message, which I removed. Nothing was overwritten. I saw the name of the folder and of one running script, but no contents.
 
-Literature: not searched yet (first version). The proofs above were written without any search.
+## 9. Literature (searched after the first version was saved, 01:55–01:57 PT)
+
+* Sphere: $\operatorname{Var}N(f_n)\lesssim n^{4-2/15}$, a consequence of the exponential concentration of F. Nazarov and M. Sodin (Amer. J. Math. 131 (2009)); quoted as the best rigorous upper bound in their paper *Fluctuations in the number of nodal domains*, J. Math. Phys. 61 (2020), 123302, where a lower bound $n^\sigma$ is proved. The heuristics of Bogomolny and Schmit predict the order $n^2$.
+* Plane wave: $CR^{4-1/8}$ (L. Priya, arXiv:2012.10302, by concentration) and then $CR^{7/2}$: D. Beliaev, M. McAuley, S. Muirhead, *A covariance formula for the number of excursion set components of Gaussian fields and applications*, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025), 713–745, Corollary 1.12(2) with $d=2$, for boxes and all levels; the authors call it the best known bound and say that it need not be of the correct order.
+* At levels $\ell\ne0$ the variance is at least $cR^3$ under a condition on the mean density that is verified for many levels (the same authors, arXiv:1908.10708, Theorem 2.15). This does not contradict Theorem B: for $\ell\ne0$ there is no invariance under $f\mapsto\lambda f$ and the second chaos does not cancel.
+* The cancellation of the second chaos at level zero is well known for local functionals such as the nodal length.
+* I found no upper bound with exponent $3$, no statement $o(R^3)$ and no conditional bound like Theorem C. As far as these searches show, the three theorems are new. No text from a copy of this repository appeared in the results.

@@ -198,7 +198,7 @@ static void t3(int rep) {
     for (int t = 0; t <= T; t++) {
       double y = 1e300, Q = 0; for (int v = 1; v < m; v++) y = fmin(y, f[v]); Y[t] = y;
       for (int i = 0; i < G.deg[0]; i++) if (G.nb[0][i] >= m) Q += phi(f[0] - f[G.nb[0][i]], p);
-      double mu = pow(10 * fmax(Q, 0) / (m1 * (double)m1), 1 / (p - 1)); int c = 0; for (int v = 1; v < m; v++) if (f[v] > y + mu + 1e-13) c++;
+      double mu = pow(10 * (fmax(Q, 0) + 1e-15) / (m1 * (double)m1), 1 / (p - 1));   /* 1e-15: rounding error of Q */ int c = 0; for (int v = 1; v < m; v++) if (f[v] > y + mu + 1e-13) c++;
       if (Q < -1e-13 || y < f[0] - 1e-12 || c > m1 / 10.0) printf("  Lemma 8.1 violated: p=%g Q=%g c=%d\n", p, Q, c);
       w1 = fmax(w1, c / (m1 / 10.0)); if (t >= b && mu > 0) w2 = fmax(w2, (Y[t - b] - Y[t]) / mu);
       if (t >= b && Y[t - b] > Y[t] + mu + 1e-12) printf("  Lemma 8.2 violated: p=%g\n", p);
@@ -236,7 +236,7 @@ static void t6(int rep) {
 }
 static void t7(int rep) {
   double ps[6] = {1.3, 1.6, 2, 2.5, 3, 5};
-  for (int q = 0; q < 6; q++) { double p = ps[q], w[4] = {0}, ks[4] = {2, 4, 6, 10};
+  for (int q = 0; q < 6; q++) { double p = ps[q], w[4] = {-1e300, -1e300, -1e300, -1e300}, ks[4] = {2, 4, 6, 10};
     for (int r = 0; r < rep; r++) { Graph G; double h[MX], F[MX], s[MX] = {0}, f[MX]; randgraph(&G, 9); int n = G.n; for (int v = 0; v < G.N; v++) h[v] = v < n ? 0.5 : U(); if (!solve(&G, h, s, p)) continue;
       double lam = p >= 2 ? 1 / (4.0 * n * n * pow(G.D, th(p))) : pow(1 / (4 * pow(n, p) * G.D), 1 / (p - 1)); for (int v = 0; v < n; v++) s[v] = lam; memcpy(F, h, sizeof F); if (!solve(&G, F, s, p)) continue;
       memcpy(f, F, sizeof f); for (int v = 0; v < n; v++) f[v] += 1;
