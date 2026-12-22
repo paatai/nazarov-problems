@@ -98,4 +98,4 @@ State of the new files of today (06:45 PT): "both checks" = hostile audit and bl
 
 ## Files
 
-`code_reverse_audit_1/null_forms_lp.py` and `.txt`: the linear programme mentioned under N058 (grid test, proves nothing; about three minutes, one process). It reproduces two proved facts: (13,400) is feasible with simple poles and not without, and (31,91) is infeasible.
+`code_reverse_audit_1/null_forms_lp.py` and `.txt`: the linear programme mentioned under N058 (grid test, proves nothing; about three minutes, one process). It agrees with two proved facts: (13,400) is positive (found with simple poles), and (31,91) is not.

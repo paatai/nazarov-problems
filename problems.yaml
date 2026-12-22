@@ -3042,7 +3042,7 @@ problems:
   - nonsingular nodal sets
   - two-scale construction
   recorded: '2026-12-08 12:31 PT'
-  recorded_commit: '731647a8'
+  recorded_commit: 'cc1701c6'
 - id: N090
   slug: upper-excursion-sets-f-n-have-no-macroscopic-com
   title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
@@ -4179,7 +4179,7 @@ problems:
   - isotropic constant
   - stability of sharp inequalities
   recorded: '2026-12-21 14:40 PT'
-  recorded_commit: 'ef1e800e'
+  recorded_commit: 'cc1701c6'
 - id: N119
   slug: the-sharp-constant-d-n-for-c-c-in-higher-dimensi
   title: the sharp constant D_n for c(Ω) − c(∂Ω) in higher dimensions

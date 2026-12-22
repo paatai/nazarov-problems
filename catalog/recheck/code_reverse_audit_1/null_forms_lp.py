@@ -2,7 +2,7 @@
 # Which pairs (s,d) are "positive" in the sense of targets/riesz-null-forms-integer (kernels B = VL with
 # L = (P-Q)(PQ)^{-H} R^{1-H} sum_{k<=K} (D/(PQR))^k W_k, s = 2H-1), and does it help to drop the condition for l = 1?
 # (For (ii) => (i) of N058 the square functions with l = 1 are bounded by hypothesis.)
-# Check: (13,400) is feasible for K = 1 and not for K = 0, as in Proposition 4.1 there; (31,91) is infeasible, as proved there.
+# Check against proved facts: (13,400) is positive (Proposition 4.1 there, K = 1); (31,91) is not (constructor_A2.md there, Table 3).
 # usage: python3 null_forms_lp.py s1,s2,... d1,d2,... K drop(0|1)
 # L = (P-Q)(PQ)^{-H} R^{1-H} sum_k (D/(PQR))^k W_k ; vertex sum of VL = c * p_s ; multipliers (2.9)
 import numpy as np, sys, time

@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — target `riesz-forms-higher-degree`
 
-22 December 2026. Level 1: of the target folder only `blind_statements_A.md` (md5 ebb587adb9a3f9fd8446eda752c344a9) was opened; no hints were used. The proofs in Sections 1–5 were written before any search in the literature.
+22 December 2026. Level 1: of the target folder only `blind_statements_A.md` (md5 ebb587adb9a3f9fd8446eda752c344a9) was opened; no hints were used. The proofs in Sections 1–5 were written before any search in the literature (Section 3.7 was enlarged later; see the end of Section 7).
 
 ## 0. Verdicts
 
 | Statement | Verdict | Remarks |
 |---|---|---|
 | R1 | VALID | complete proof |
-| R2 | VALID for all k ≥ 3 | complete proof; for k ≤ 5 elementary, for k ≥ 6 only Siegel's integral and the invariants of O(m) are quoted. The hypothesis d−s ≥ ⌊k/2⌋−1 may be replaced by "d−s ≥ ⌊k/2⌋−1 or d−s ∈ ℕ"; it cannot be omitted (k = 4, d = 3, Section 3.7) |
+| R2 | VALID for all k ≥ 3 | complete proof; for k ≤ 5 elementary, for k ≥ 6 only Siegel's integral and the invariant tensors of O(m) are quoted. The hypothesis d−s ≥ ⌊k/2⌋−1 can be weakened to "d−s ≥ ⌊k/2⌋−1 or d−s ∈ ℕ", and this is the exact range for the family γ_jV_j^{−(d−s)} (Proposition 3.2) |
 | R3 | VALID | complete proof; k̂_0 > 0 can be weakened to k_0 ≢ 0 |
 | R4 (i), (ii) | VALID | complete proof; c ≥ 0, the symmetry of N and the bound for N are not needed in (i) |
 
@@ -83,7 +83,7 @@ Let V_{n,m} be the set of real n×m matrices U with UᵀU = I.
 
 **Lemma 3.1.** Let n ≥ 2m, 0 < t < 1 and δ ≥ m−1, δ > 0. The kernel det(I−tXᵀX)^{−δ/2}, X = UᵀU′, is positive semi-definite on V_{n,m}.
 
-*Lemma 3.1 implies (3.3) for i ≥ 1.* Let E be the orthogonal complement of span(u_h−u_1), n = dim E = d−i+1 ≥ 2m, P the projection onto E, and let α, β be the n×m matrices with the columns P(a_h−u_1), P(b_h−u_1). Then V_{i+2m}(u,A,B) = V_i(u)|α∧β|, V_{i+m}(u,A) = V_i(u)|α|, where |α| = det(αᵀα)^{1/2}, and by the formula for the determinant of a block matrix
+*Lemma 3.1 implies (3.3) for i ≥ 1.* Let E be the orthogonal complement of span(u_h−u_1), n = dim E = d−i+1 ≥ 2m, P the projection onto E, and let α, β be the n×m matrices with the columns P(a_h−u_1), P(b_h−u_1). Then V_{i+2m}(u,A,B) = V_i(u)|α∧β|, V_{i+m}(u,A) = V_i(u)|α|, where |α∧β| is the norm of the wedge product of all 2m columns and |α| = det(αᵀα)^{1/2}, and by the formula for the determinant of a block matrix
 
  |α∧β|² = det(αᵀα)det(βᵀβ−βᵀα(αᵀα)^{−1}αᵀβ) = |α|²|β|²det(I−XᵀX), X = U_αᵀU_β, U_α = α(αᵀα)^{−1/2}.
 
@@ -153,11 +153,63 @@ Put h_r(y) = (2r)^{−s}1_{|y|<2r}−r^{−s}1_{|y|<r}. The functionals are sums
 
 So for F = A(∫|R_{ε′,R′}μ|²(1+Θ)dμ+D_{ε′,R′}+μ(R^d))−W_{ε,R} we get 𝔼_ρ[F] = A−Λ²log(R/ε), which is < 0 if log(R/ε) > A/Λ²; and 𝔼_ρ[C·D_{ε′,R′}−W_{ε,R}] = −Λ²log(R/ε) < 0. By R1 there are no proofs of degree k. ∎
 
-### 3.7 Remarks on the hypotheses
+### 3.7 The exact range of d−s for the family of R2
 
-1. The hypothesis d−s ≥ ⌊k/2⌋−1 is used only in Lemma 3.1. By (3.4) R2 also holds if d−s is a positive integer. In that case s is an integer ≥ k−1 and ρ_j(0,·) is the correlation function of the measure Λω_s^{−1}H^s on a uniformly distributed random s-plane through 0; so for integers s the measure of R2 is an average of real measures, and the inequalities of R2 are false for large pieces of s-planes. The content of R2 is the case s ∉ ℤ.
-2. The hypothesis cannot be omitted. Let k = 4, d = 3, 2 < s < 3, so 0 < δ < 1. For i = 0, m = 2, T = 1 the lift gives V_4(A,B) = |α∧β| for α, β ∈ (R⁴)². The unit 2-vector of a plane in R⁴ is ω = (ω_+,ω_−) with self-dual and anti-self-dual parts of norm 1/√2; writing √2ω_+ = u ∈ S², √2ω_− = v ∈ S² we get |α∧β| = |α||β||u·u′−v·v′|/2. By the Funk–Hecke formula the kernel |u·u′−v·v′|^{−δ} acts on the functions P_2(v·v_0) as multiplication by (2π)²∫_{−1}^1P_2(y)g(y)dy, g(y) = ∫_{−1}^1|x−y|^{−δ}dx = ((1+y)^{1−δ}+(1−y)^{1−δ})/(1−δ). On [0,1] the function g is strictly decreasing, P_2 is strictly increasing and ∫_0^1P_2 = 0; so the multiplier is negative. Cutting the eigenfunction off to lines that meet a large ball we get a good test function Q with ∬Q(A)Q(B)V_4(A,B)^{−δ}dAdB < 0. So (S) fails for the family γ_jV_j^{−δ}.
-3. s > k−2 is necessary and sufficient for V_k(0,·)^{−δ} to be locally integrable.
+**Proposition 3.2.** Let k ≥ 3, k−2 < s < d, δ = d−s, and let ρ_j = γ_jV_j^{−δ} with the constants of R2. This is a pseudo-random measure of degree k if and only if δ ≥ ⌊k/2⌋−1 or δ ∈ ℕ = {1,2,…}.
+
+"If" is proved above; for δ ∈ ℕ use (3.4) for all m. In the case δ ∈ ℕ the number s is an integer ≥ k−1, and ρ_j(0,·) is the correlation function of the measure Λω_s^{−1}H^s on a uniformly distributed random s-plane through 0 (ω_s is the volume of the unit ball of R^s). So for integers s the measure of R2 is an average of real measures, and the inequalities of R2 are false for large pieces of s-planes; the content of R2 is the case s ∉ ℤ. "Only if" is an addition; it is not used for R1–R4.
+
+**Lemma 3.3.** Let m ≥ 1, n ≥ 2m, and let ε < n−2m+1 be real. If ∬Q(α)Q(β)|α∧β|^{−ε}dαdβ ≥ 0 for all good Q on (R^n)^m, then ∏_{i=0}^{m−1}(ε−i) ≥ 0.
+
+*Proof.* Put ν = n−m ≥ m. Let Z be the n×m matrix with the columns e_{2h−1}+ie_{2h}; so ZᵀZ = 0 (transposition without conjugation). Put ψ(β) = det(Zᵀβ)². Let β be an n×m matrix with independent standard Gaussian entries. We claim that for a.e. U ∈ V_{n,m}
+
+**(3.5)** E[ψ(β)|U∧β|^{−ε}] = λψ(U), λ = c_0m!∏_{i=0}^{m−1}((ε−i)/(ν−i)), with a constant c_0 ∈ (0,∞).
+
+Complete U by an n×ν matrix U^⊥ to an orthogonal matrix and write β = UG_1+U^⊥G_2; G_1, G_2 are independent and Gaussian, and |U∧β| = |G_2|. Put A = ZᵀU, B = ZᵀU^⊥. Then AAᵀ+BBᵀ = ZᵀZ = 0, and det A ≠ 0 for a.e. U. So C = A^{−1}B satisfies CCᵀ = −I, and det(Zᵀβ) = det(A)det(G_1+CG_2). Denote by e_r(X) the r-th elementary symmetric function of the eigenvalues of X, the sum of the principal minors of order r. If det(G_1+N) is expanded into products of minors of G_1 and N, then different minors of G_1 are uncorrelated (change the signs of rows and columns) and a minor of order m−r has the second moment (m−r)!. With the Cauchy–Binet formula and e_r(XY) = e_r(YX)
+
+ E_{G_1}det(G_1+CG_2)² = Σ_{r=0}^m(m−r)!e_r(G_2ᵀCᵀCG_2) = Σ_{r=0}^m(m−r)!e_r(CᵀC·G_2G_2ᵀ).
+
+The law of G_2 is invariant under G_2 → OG_2, O ∈ O(ν). The average over O of a minor of OWOᵀ with rows I and columns J is 0 for I ≠ J (use diagonal matrices with entries ±1) and does not depend on I for I = J (use permutation matrices); so by Cauchy–Binet the average of e_r(X·OWOᵀ) is e_r(X)e_r(W)/C(ν,r), where C(ν,r) is the binomial coefficient. Here e_r(CᵀC) = e_r(CCᵀ) = (−1)^rC(m,r), and e_r(G_2G_2ᵀ) = e_r(S) with S = G_2ᵀG_2. The density of S is proportional to (det S)^{(ν−m−1)/2}e^{−tr S/2}. With the weight |G_2|^{−ε} = (det S)^{−ε/2} the matrix S becomes, up to the factor c_0 = E|G_2|^{−ε}, a Wishart matrix with ν−ε > m−1 degrees of freedom, and its principal minors of order r have the mean ∏_{i<r}(ν−ε−i). Together
+
+ E[ψ(β)|U∧β|^{−ε}] = ψ(U)c_0Σ_{r=0}^m(−1)^r(m−r)!(C(m,r)²/C(ν,r))∏_{i<r}(ν−ε−i) = ψ(U)c_0m!Σ_{r=0}^m(−1)^rC(m,r)∏_{i<r}((ν−ε−i)/(ν−i)),
+
+and the last sum is ∏_{i<m}((ε−i)/(ν−i)) by the Chu–Vandermonde formula. This is (3.5).
+
+For α = U(αᵀα)^{1/2} we have ψ(α) = |α|²ψ(U) and |α∧β| = |α||U∧β|, so E[ψ(β)|α∧β|^{−ε}] = λ|α|^{−ε−2}ψ(α). λ is real, so this holds for the real part ψ_1 and the imaginary part ψ_2 of ψ. With Q_g(α) = ψ_g(α)e^{−‖α‖²/2}, ‖·‖ the Euclidean norm of R^{nm},
+
+ ∬Q_g(α)Q_g(β)|α∧β|^{−ε}dαdβ = (2π)^{nm/2}λ∫ψ_g(α)²|α|^{−ε−2}e^{−‖α‖²/2}dα.
+
+These integrals converge absolutely, because |ψ(α)| ≤ C|α|². Cutting Q_g off to large balls we get good functions, so the left side is ≥ 0 for g = 1, 2. The integral on the right is positive for at least one g; hence λ ≥ 0. ∎
+
+*Proof of "only if".* Let δ ∉ ℕ, δ < ⌊k/2⌋−1, and suppose that (S) holds. Let j be the integer with j−2 < δ < j−1; then 2 ≤ j ≤ ⌊k/2⌋. Put r = 2j−2, q = d−r. As 2j ≤ k ≤ d+1, we have r ≤ d−1, and δ < q because s > k−2 ≥ r. We use (S) only for i = 0, m = j and q_l = 0 for l < j:
+
+ ∬Q(A)Q(B)V_{2j}(A,B)^{−δ}dAdB ≥ 0 for good Q on (R^d)^j.
+
+*Coordinates.* Let (ā,α), ā = j^{−1/2}Σa_h ∈ R^d, α = (α_1,…,α_{j−1}) ∈ (R^d)^{j−1}, be the coordinates of A = (a_1,…,a_j) with respect to an orthogonal j×j matrix with the first row j^{−1/2}(1,…,1); in the same way B ↔ (b̄,β). The wedge product of the differences a_h−a_1 (h ≥ 2) has the norm √j|α_1∧⋯∧α_{j−1}| and the same span as α; and b_1−a_1 differs from j^{−1/2}(b̄−ā) by an element of span(α,β). Hence
+
+ V_{2j}(A,B) = |(a_h−a_1)_{h≥2}∧(b_h−b_1)_{h≥2}∧(b_1−a_1)| = √j|α∧β||P_{α,β}(ā−b̄)|,
+
+P_{α,β} the projection onto the complement E_{α,β} of span(α,β), dim E_{α,β} = q.
+
+*A positive definite distribution.* Take Q(A) = φ(ā)ψ(α) with real φ ∈ C_c^∞(R^d), ψ ∈ C_c((R^d)^{j−1}). We get ∬φ(a)φ(b)K_ψ(a−b)dadb ≥ 0 for the even function
+
+ K_ψ(x) = ∬ψ(α)ψ(β)|α∧β|^{−δ}|P_{α,β}x|^{−δ}dαdβ.
+
+As ∫_{|x|<ϱ}|P_{α,β}x|^{−δ}dx = Cϱ^{d−δ} and |α∧β|^{−δ} is locally integrable, K_ψ is a tempered distribution; so its Fourier transform is a non-negative measure (Bochner–Schwartz).
+
+*Its Fourier transform.* For Borel functions H ≥ 0
+
+**(3.6)** ∫_{(R^d)^r}∫_{span(x)^⊥}H(ξ,x)dξdx = ∫_{R^d}|ξ|^{−r}∫_{(ξ^⊥)^r}H(ξ,x)|x_1∧⋯∧x_r|dxdξ, x = (x_1,…,x_r).
+
+Indeed, for continuous H_1 with compact support in {ξ ≠ 0, x_1∧⋯∧x_r ≠ 0} compute the limit of (2η)^{−r}∬H_1(ξ,x)1{|ξ·x_h| < η for all h}dξdx for η → 0 in two ways: integrating first over ξ we get ∫|x_1∧⋯∧x_r|^{−1}∫_{span(x)^⊥}H_1dξdx, integrating first over x we get ∫|ξ|^{−r}∫_{(ξ^⊥)^r}H_1dxdξ; then put H_1 = H|x_1∧⋯∧x_r|. For χ ∈ C_c^∞(R^d∖{0}) we have ∫|P_{α,β}x|^{−δ}χ̂(x)dx = C∫_{E_{α,β}}|ξ|^{δ−q}χ(ξ)dξ with C > 0, since 0 < δ < q. So by (3.6) K̂_ψ is on R^d∖{0} the function
+
+ C|ξ|^{δ−d}I_ψ(ξ), I_ψ(ξ) = ∬_{(ξ^⊥)^{j−1}×(ξ^⊥)^{j−1}}ψ(α)ψ(β)|α∧β|^{1−δ}dαdβ.
+
+I_ψ is continuous for ξ ≠ 0, because |α∧β|^{1−δ} is locally integrable on (R^{d−1})^r (δ−1 < q = (d−1)−r+1). Hence I_ψ(ξ) ≥ 0 for all ξ ≠ 0 and all ψ.
+
+*Contradiction.* Good functions on (ξ^⊥)^{j−1} are a.e. limits of uniformly bounded restrictions of such ψ with supports in one ball. So the hypothesis of Lemma 3.3 holds for n = d−1 ≥ 2(j−1), m = j−1, ε = δ−1 < q = n−2m+1, and ∏_{i=0}^{j−2}(δ−1−i) ≥ 0. But the last factor is δ−(j−1) < 0, and the other factors are ≥ δ−(j−2) > 0. ∎
+
+*Remarks.* (1) For δ ∉ ℕ, δ < ⌊k/2⌋−1 the proposition says only that this family fails; it does not say that the inequalities of R2 have proofs of degree k then. (2) Smallest example: k = 4, d = 3, 2 < s < 3. Here V_4(A,B) = |α∧β| for the lifts α, β to R⁴ (T = 1), planes in R⁴ correspond to pairs (u,v) ∈ S²×S² up to sign, |α∧β| = |α||β||u·u′−v·v′|/2, and the eigenvalue of |u·u′−v·v′|^{−δ} on the functions P_2(v·v_0) is the eigenvalue on constants times −δ(1−δ)/((3−δ)(4−δ)) < 0. (3) s > k−2 is necessary and sufficient for the local integrability of V_k(0,·)^{−δ}.
 
 ## 4. R3
 
@@ -200,7 +252,7 @@ The integrals converge absolutely, because V_3(0,·)^{−δ′} is locally integ
 
 ### 4.4 The pseudo-random measure
 
-*First factor.* Let ρ′_1 = 1, ρ′_2 = γ_2|x_1−x_2|^{−δ′}, and let γ_3V_3^{−δ′} be the third function of R2 for (s_0,d′), k = 3 and the growth Λ/2. (For k = 3 the hypotheses of R2 are 1 < s_0 < d′.) Put ρ′_3 = γ_3V_3^{−δ′}+ηΦ′ with η > 0 so small that ηC ≤ γ_3. Then 0 ≤ ρ′_3 ≤ 2γ_3V_3^{−δ′}, so (G) holds with the constant Λ. For k = 3 the condition (S) concerns only (i,m) = (0,1), (1,1), and (S′) is void. For (0,1) the function ρ′_3 does not occur; for (1,1) the left side of (S) is the one of R2 plus η∬q_1(A)q_1(B)Φ′(u,A,B)dAdB ≥ 0 by (4.3). So ρ′ is a pseudo-random measure of order s_0, degree 3 and growth Λ in R^{d′}.
+*First factor.* Let 1, γ_2|x_1−x_2|^{−δ′}, γ_3V_3^{−δ′} be the measure of R2 for (s_0,d′), k = 3 and the growth Λ/2. (For k = 3 the hypotheses of R2 are 1 < s_0 < d′.) Put ρ′_1 = 1, ρ′_2 = γ_2|x_1−x_2|^{−δ′}, ρ′_3 = γ_3V_3^{−δ′}+ηΦ′ with η > 0 so small that ηC ≤ γ_3. Then 0 ≤ ρ′_3 ≤ 2γ_3V_3^{−δ′}, so (G) holds with the constant Λ. For k = 3 the condition (S) concerns only (i,m) = (0,1), (1,1), and (S′) is void. For (0,1) the function ρ′_3 does not occur; for (1,1) the left side of (S) is the one of R2 plus η∬q_1(A)q_1(B)Φ′(u,A,B)dAdB ≥ 0 by (4.3). So ρ′ is a pseudo-random measure of order s_0, degree 3 and growth Λ in R^{d′}.
 
 *Second factor.* On R^N let ρ″ be the measure of R2 of order p, degree 3 and growth 1, if N > p > 1; ρ″_j = |B^N|^{−(j−1)} (normalized Lebesgue measure, |B^N| the volume of the unit ball), if N = p ≥ 1; and ρ″_j = 1 if N = 0. It satisfies the conditions of Definition 1 with order p, degree 3 and growth 1.
 
@@ -290,13 +342,34 @@ So b_l := ∫β_l ≥ 0 for all l ≥ 0. Now (1−c²)^{−δ/2} = Σ_j((δ/2)_j
 
 **Step 6: (ii).** Now c·p_s = B_x+B_y+B_z, and max^{−s−1}min^{1−s} = (max·min)^{−s}(min/max) ≤ (max·min)^{−s}. So B is a function of the kind considered in the property, and B_x(y,z) = cK(x−y)·K(x−z). Take x = 0, z = e, y = re, r → 0: the right side is cr^{−s}, and the bound for B gives |B_0(re,e)| ≤ C′r^{1−s}. Hence c = 0, and then B = 0. ∎
 
-*Remarks.* In (i) the sign of c and the symmetry of N are not used; the bound for N follows from the bounds for p_s and B. The proof also gives J(B_x) = 0, so b_l = 0 for all even l (each even l occurs with a positive coefficient). The bound with the factor min/max is essential: B_x = K(x−y)·K(x−z), N = 0 satisfies all other hypotheses.
+*Remarks.* Step 3 shows that p_s takes both signs for every 1 < s < d (p_s > 0 for equilateral triangles, and J(p_s) = 0). In (i) the sign of c and the symmetry of N are not used; the bound for N follows from the bounds for p_s and B. The proof also gives J(B_x) = 0, so b_l = 0 for all even l (each even l occurs with a positive coefficient). The bound with the factor min/max is essential: B_x = K(x−y)·K(x−z), N = 0 satisfies all other hypotheses.
 
 ## 6. Numerical checks (evidence only; `code_blind_A/`)
 
-- `check_R2.py`, `check_R2.txt`: the constants c_j of Section 3.1 against the closed formula π^{d/2}Γ((q−δ)/2)/(Γ(q/2)Γ(s/2+1)); the connection coefficients of Section 3.4 against the definition of h_j^{(a)}; the smallest eigenvalue of the matrices (det(I−tXᵀX)^{−δ/2}) for random m-planes, t = 0.98. In all cases with δ ≥ m−1 or δ ∈ ℕ the matrices are ≥ 0; for m = 2, δ = 0.3 there is a negative eigenvalue.
-- `check_R3_R4.py`, `check_R3_R4.txt`: J(p_s) for seven pairs (d,s), of size 10^{−5} to 10^{−15}, while J(|p_s|) is between 2.8 and 11.2; the pairing (4.4) for κ = 1, d′ = d_0 and three triples (d_0,s_0;N,p), by Monte Carlo in R^{d_0+N} against the one-dimensional formula: 1960.9 (standard error 22.5) and 1930.5, 998.19 (1.98) and 998.31, 256.80 (0.75) and 257.82.
+- `check_R2.py`, `check_R2.txt`: the constants c_j of Section 3.1 against the closed formula π^{d/2}Γ((q−δ)/2)/(Γ(q/2)Γ(s/2+1)); the connection coefficients of Section 3.4 against the definition of h_j^{(a)}; the smallest eigenvalue of the matrices (det(I−tXᵀX)^{−δ/2}) for random m-planes, t = 0.98. In all cases with δ ≥ m−1 or δ ∈ ℕ the matrices are ≥ 0; for m = 2, δ = 0.3 there is a negative eigenvalue; the integral ∫P_2g for the example k = 4, d = 3 is negative and agrees with its closed form.
+- `check_range.py`, `check_range.txt`: the formula for V_{2j} in the coordinates (ā,α), (b̄,β) (relative error 3·10^{−13}); formula (3.5) by simulation; its terms for m ≤ 4 (agreement up to 0.5 per cent); the last sum in exact arithmetic for m ≤ 6; the example on S²×S².
+- `check_R3_R4.py`, `check_R3_R4.txt`: J(p_s) for seven pairs (d,s), of size 10^{−5} to 10^{−15}, while J(|p_s|) is between 2.8 and 11.2; the pairing (4.4) for κ = 1, d′ = d_0 and three quadruples (d_0,s_0,N,p), by Monte Carlo in R^{d_0+N} against the one-dimensional formula: 1960.9 (standard error 22.5) and 1930.5, 998.19 (1.98) and 998.31, 256.80 (0.75) and 257.82.
 
 ## 7. Imported facts and literature
 
-(To be completed after the search.)
+**Imported facts**, all compared with the sources unless marked as textbook facts.
+1. Connection formula C_n^{(μ)} = Σ_ℓ((λ+n−2ℓ)/λ)((μ)_{n−ℓ}/(λ+1)_{n−ℓ})((μ−λ)_ℓ/ℓ!)C_{n−2ℓ}^{(λ)}: NIST Digital Library of Mathematical Functions, (18.18.16). Used with λ = 1/2, only for m = 2.
+2. Siegel's integral ∫_{X>0}e^{−tr(TX)}(det X)^{a−(m+1)/2}dX = Γ_m(a)(det T)^{−a} for T > 0, a > (m−1)/2: loc. cit., (35.3.1), and (35.4.8) with κ = 0. Used for m ≥ 3 and for the Wishart laws in Lemma 3.3.
+3. First fundamental theorem for O(m) in the tensor form, over R: Goodman–Wallach, Representations and Invariants of the Classical Groups (1998), Theorem 4.3.3 and Proposition 10.1.3, in the form of Theorem 5 of Tokcan–Gryak–Najarian–Derksen, arXiv:2005.12988 (I read the latter). Used for m ≥ 3 only.
+4. Textbook facts: the Funk–Hecke formula; uniqueness of invariant Radon measures on homogeneous spaces (Lemma 4.1); the theorem of Bochner–Schwartz, the Fourier transform of |x|^{−δ} and the Chu–Vandermonde formula (Section 3.7 only).
+
+Lemma 4.1 also follows from the linear Blaschke–Petkantschin formula (Schneider–Weil, Stochastic and Integral Geometry, Theorem 7.2.1, as quoted in arXiv:1711.06578, (23)), applied to pairs of points in R^{d′} and in L.
+
+**Literature.** I found no source that contains R1–R4 or implies them.
+- *R1.* The duality between proofs of bounded degree and "pseudo-correlation functions" is well known in other settings: moment hierarchies for packing problems (de Laat–Vallentin, arXiv:1311.3789; the translation invariant correlation measures of order 2t in Cohn–Salmon, arXiv:2108.10936, Definition 6.15) and realizability of correlation functions (Kuna–Lebowitz–Speer, Ann. Appl. Probab. 21 (2011), 1253–1281, Theorem 3.2). The conditions (G), (S′) and the measures here are different.
+- *R2.* For n = 2m the kernel |α∧β|^{−δ} is the kernel of the Sin^λ-transform of Ólafsson–Pasquale, Adv. Math. 229 (2012), 267–293 (arXiv:1103.4557); their Theorem 6.4 gives all eigenvalues. The quotient of the eigenvalue for (2,…,2) and the one for constants is ∏_{i<m}((δ−i)/(2m−δ−i)) there, and Lemma 3.3 gives the same number for n = 2m. The set {1,2,…}∪[m−1,∞) in Lemma 3.1 is the Gindikin–Wallach set for a = δ/2.
+- *Meaning of R2.* For s ∈ (d−1,d) Jaye–Nazarov–Reguera–Tolsa (Mem. Amer. Math. Soc. 266 (2020), no. 1293, arXiv:1602.02821, Theorem 1.1) prove that boundedness of the s-Riesz transform in L²(μ) implies the bound for the Wolff energy; for s ∈ (1,d−1)∖ℤ this is open in that paper. So for s ∉ ℤ the statement of R2 is not explained by known counterexamples.
+- *R4.* p_s ≥ 0 for 0 < s < 1, and p_s changes sign for s > 1: Farag, Publ. Mat. 43 (1999), 251–260, Theorem 2 (integers s ≥ 2), Prat, Int. Math. Res. Not. 2004, no. 19, 937–981, Section 4, and Mateu–Prat–Verdera, arXiv:math/0411441, Section 2.1. I found neither the identity J(p_s) = 0 nor a decomposition result of the kind of R4.
+
+**Course of the work.** The complete proofs of R1–R4 were saved at 06:16 PT; the searches began at 06:20 PT. Section 3.7 contained at first only the case k = 4, d = 3; Proposition 3.2 and Lemma 3.3 were found and added between 06:25 and 06:45 PT, after I had seen Theorem 6.4 of Ólafsson–Pasquale; their proofs do not use it.
+
+**Disclosure.** No web result that I opened or saw came from an older copy of this repository. At 06:22 PT I searched for the words "Funk–Hecke" in a local folder of saved outputs that is shared with other workers on this machine; the search displayed two truncated lines (at most 200 characters each) of a file which is apparently a text of this project. One line says that certain theorems need only textbook facts; the other gives the size of the largest and the smallest side of a triangle in logarithmic coordinates and the type of the singularity on R×S^{d−1}. I did not open the file and stopped searching that folder. The proof of R4 had been saved before; nothing in this report was changed because of these lines.
+
+## 8. What is taken for granted
+
+As the statements allow: the existence of functions Φ as in R3 for the pairs (31,91), (61,97), (101,202), and the uniqueness property (s,d) in R4 (ii). I did not check either of them. Everything else is proved above, with the imported facts of Section 7.
