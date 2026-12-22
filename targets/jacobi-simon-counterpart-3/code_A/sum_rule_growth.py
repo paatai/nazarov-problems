@@ -14,15 +14,14 @@ A = weight([(2 ** 0.5, 6)])
 
 
 def geronimus(al):
-    """half-line: alpha_{-1} = -1; returns p[1..M-1], q[0..M-1] (site n: b_{n+1}, bond (n-1,n): a_n)"""
-    a = np.concatenate([[0.0], [-1.0], al])          # a[k+2-... ] : alpha_k = a[k+1]
+    """half-line Szego image (Simon, OPUC, Sect. 13.1; alpha_{-1} = -1): q[m] = b_{m+1}, p[m] = a_m (bond m-1,m), m >= 1"""
+    a = np.concatenate([[0.0, -1.0], al])            # alpha_k = a[k+2]
     M = (len(al) - 1) // 2
-    n = np.arange(M)
-    q = (1 - a[2 * n]) * a[2 * n + 1] - (1 + a[2 * n]) * a[2 * n - 1]      # b_{n+1}: alpha_{2n-1}, alpha_{2n}, alpha_{2n-2}
-    q[0] = (1 - a[0]) * a[1] if False else (1 - (-1.0)) * al[0] - 0.0      # alpha_{-1} = -1: b_1 = 2 alpha_0
+    m = np.arange(M)
+    q = (1 - a[2 * m + 1]) * a[2 * m + 2] - (1 + a[2 * m + 1]) * a[2 * m]
     p = np.ones(M)
     k = np.arange(1, M)
-    p[1:] = np.sqrt((1 - a[2 * k - 2]) * (1 - a[2 * k - 1] ** 2) * (1 + a[2 * k]))      # a_k: alpha_{2k-3}, alpha_{2k-2}, alpha_{2k-1}
+    p[1:] = np.sqrt((1 - a[2 * k - 1]) * (1 - a[2 * k] ** 2) * (1 + a[2 * k + 1]))
     return p, q
 
 
@@ -71,7 +70,7 @@ if __name__ == '__main__':
         p, q = geronimus(x)
         h = H_density(A, p, q)
         cs = np.cumsum(h)
-        ks = [2 ** j for j in range(8, 20)]
+        ks = [2 ** j for j in range(8, 18)]
         blocks = [cs[2 * k] - cs[k] for k in ks]
         out[name] = blocks
         print(name, 'block sums:', ' '.join('%.5f' % b for b in blocks))

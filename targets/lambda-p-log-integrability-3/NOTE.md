@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N127 (third pass): obstruction report
 
-Constructor, wave 2. Started 02:14 PT, Tuesday 22 December 2026; this note written from 03:50 PT.
+Constructor, wave 2. Started 02:14 PT, Tuesday 22 December 2026; first version of this note 04:05 PT.
 **Status: OBSTRUCTION.** I do not claim a new theorem on N127. Main problem N127. Its two open directions both reduce to one
 small-ball lemma that I could not prove (Section 3). Some elementary facts are proved along the way (Section 2); they are tools,
 not a step on the question. The backup N132 was tried afterwards, see `SKETCH.md`.
@@ -74,7 +74,8 @@ sets without long progressions; the cube {0,1}^r (no 3-term progressions) is the
 
 **2.7 Direction (i) at p = 4 for Zygmund spectra.** For Lambda with R(Lambda) < infinity, (c)_q for all q < 4 is equivalent (up to the usual
 eps) to mu{|f| <= e^{−u}} <= C(s,R) u^{−s} for all s < 1 (||f||_2 = 1). Known: s = 1/2 with C = C·R (N133, the power 2 without loss);
-s = 1 is false (N128); the arc example gives the lower bound c/u. So (i) at p = 4, already for Zygmund spectra, is the open part of N128/N133.
+the integrability of log|f| itself fails (N128); the arc example (sheet N133, item (5)) shows that the exponent s cannot
+exceed 1. So (i) at p = 4, already for Zygmund spectra, is the open part of N128/N133.
 
 **2.8 Thresholds for the random cube family** (used in Section 3; numerical values from the closed form E|1+z|^q = 2^q Gamma((q+1)/2)/
 (sqrt(pi) Gamma(q/2+1))). Let theta_q = 2 log_2(||1+z||_q/sqrt2). For F_r random of density 2^{−eps r}, the flat function shows
@@ -94,13 +95,14 @@ If, on the contrary, the small-ball estimate fails at a density where lambda_p(F
 The conjecture predicts the third possibility: K_q(F_r) bounded exactly for q < p(eps).
 
 ### 3.1 Evidence for (SB_eps) (heuristic, not a proof)
-- Exact alignment at k steps of the chain 2.2 forces f = prod_{j in K}(a_j + b_j z_j) · g with spec g in the intersection of 2^k independent
-  fibres, of density 2^{−eps r 2^k}; so k <= log_2(1/eps) + o(1). More generally F_r contains Hilbert cubes of dimension <= log_2(1/eps) only.
+- Exact alignment (tau_j = 1) at a step means that f = (1 + lambda(z_{>j}) z_j) h with |lambda| = 1. If lambda is constant or a monomial, the
+  spectrum of h and a translate of it both lie in the fibres over z_j = 0 and z_j = 1; k such steps need a set of density 2^{−eps r 2^k},
+  so k <= log_2(1/eps) + o(1). This matches the largest Hilbert cubes in F_r (dimension about log_2(1/eps)); they cost only a bounded gap.
 - Point zeros are irrelevant in high dimension (a zero of any order at a point gives smallness on a set of measure e^{−cr}).
 - Restrictions of structured functions to F_r are noise-dominated: g restricted to F_r equals rho g + (noise of L^2-norm about sqrt(rho)||g||).
 - Removing the exponentially rare close pairs makes F_r separated at scale kappa r with H(kappa) < eps, so 2.4 applies (k-wise uniformity).
-- The sheet's (6b) gives (SB) for density 2^{−eps r} with eps > 0.2925 (bounded lambda_4); the previous pass found only bounded structures
-  numerically at |F| = 2^{r/2}.
+- For eps >= 0.2925 the lemma holds after removing few points: by coupling, F_r^{eps} is a random subset of the endpoint family of the
+  sheet's item (6d), so its lambda_4 is bounded and (6b) applies. The previous pass found only bounded structures numerically at |F| = 2^{r/2}.
 
 ### 3.2 Why the known methods stop
 - L^2 method of (6b): P(V_J < 1/4) is bounded through E_J Var(V_J) <= (1−kappa)^k (lambda_4^4 − 1); here lambda_4^4 is about

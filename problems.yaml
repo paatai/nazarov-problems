@@ -1712,6 +1712,7 @@ problems:
   - Chousionis–Mattila criterion
   - Jaye–Nazarov kernel
   recorded: '2026-12-22 03:38 PT'
+  recorded_commit: '98142257'
 - id: N054
   slug: measures-in-c-whose-principal-value-cauchy-trans
   title: Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure
@@ -5075,6 +5076,7 @@ problems:
   - Paley-Wiener spaces
   - logarithmic integral
   recorded: '2026-12-22 03:38 PT'
+  recorded_commit: '98142257'
 - id: N151
   slug: real-variable-proof-of-the-beurling-malliavin-en
   title: Real-variable proof of the Beurling–Malliavin "energy" theorem
