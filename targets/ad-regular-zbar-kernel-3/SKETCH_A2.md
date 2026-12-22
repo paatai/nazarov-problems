@@ -101,3 +101,11 @@ L = Re(e^{i phi}C), t = r e^{i phi}, s = -t + O(1), D_l = U cut {L < l}, l below
  deg gamma >= 1: the singularity of gamma(-d/dw) z_+' is too strong: contradiction.  gamma = 0: g(z_+(w)) is analytic at C(p), so S = -g'/C' is holomorphic at p, for every p; S = zbar + O(d), entire, affine: E in a line. Contradiction.
 ## 12. For transcendental gamma the relation B^g = -mu_gamma * B is nonlocal (carrier = indicator diagram [0,b]); isolation has to be done for a moving SEGMENT of length b. This is the remaining gap in a clean form.
  Moments: exact identities (Z) give sum alpha_i q_i^j = 0 for j = 0,1,2 on every loop in the directions of fast growth, so at least 4 critical points with exactly the same critical value on every minimal loop (at every cell and scale).
+
+## 13. Checks and corrections (11:00 PT)
+- WRONG: "isolation" in item 11 (exactly one branch inside Gamma) is not proved: if a critical value is totally ramified (all preimages critical, as for cos z at +-1) no path isolates one branch.
+- WRONG: a tempting argument "sum over critical points, take a tiny cell at the landing point of one ascending ray, all other terms are small". Test: at t = 0 the same identity holds for EVERY measure (int_Gamma d zbar = 0), and it would give absurd conclusions. Error: descending rays from tiny critical points can travel back to large scales. So this argument is dead.
+- RIGHT and complete: gamma = 0 is impossible.
+  I_j(Gamma;zeta,t) = int_Gamma (g+zeta C)^j e^{tC}(g'+zeta C')dz.  d/dzeta I_j = j d/dt I_{j-1} - (j/t) I_{j-1};  I_0 = 0 (law, gamma = 0).  So I_j does not depend on zeta; on a cell of size sigma at x take zeta = conj x: g + conj(x) C has oscillation O(sigma). So I_j(cell) = O(sigma^{j+1} e^{|t||V|}), sum over cells -> 0 for small t, so I_j = 0 for all t.
+  Hence int_Gamma C^i g^j dg = 0 for all i, j: the curve (C,g)(Gamma) in C^2 satisfies all moment conditions; Wermer: it bounds an analytic variety inside its polynomial hull; analytic continuation: C is bounded inside or outside Gamma. Contradiction.
+  Generic injectivity of (C,g): S = -g'/C' = zbar + u/C' forces two points with the same (C,g) to be close; then the polynomial prod (Y - P') is entire and equals (Y-P)^N on E.

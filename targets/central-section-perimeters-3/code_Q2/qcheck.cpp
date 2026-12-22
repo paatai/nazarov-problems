@@ -67,15 +67,18 @@ static J operator*(const J &x, const J &y) { return J(x.f * y.f, x.d * y.f + x.f
 static J operator-(const J &x) { return J(-x.f, -x.d, -x.e); }
 
 // ===== certificate =====
-// mu; h = sum Hc[i] y^i (i<=DH); g_j = sum Gc[i][j] y^i (i<=DG, j=1..JM); F = sum Pc[i][k] y^i q^k (i<=PY,k<=PJ), q = X/(1+X); e = sum Ec[i][k] y^i q^k (i<=EY,k<=EJ)
-const int JMAX = 6, DMAX = 7; static int DH, JM, DG, PY, PJ, EY, EJ; static double Mu, Hc[DMAX], Gc[DMAX][JMAX], Pc[DMAX][DMAX], Ec[DMAX][DMAX]; static I MUST, BETA1;
+// the certificate is a polynomial in s and q; s = y, or s = rho-1 if VARW; d/dy = (ds/dy) d/ds with ds/dy = 1 or rho
+// mu; h = sum Hc[i] s^i (i<=DH); g_j = sum Gc[i][j] s^i (i<=DG, j=1..JM); F = sum Pc[i][k] s^i q^k (i<=PY,k<=PJ), q = X/(1+X); e = sum Ec[i][k] s^i q^k (i<=EY,k<=EJ)
+const int JMAX = 6, DMAX = 7; static int DH, JM, DG, PY, PJ, EY, EJ; static bool VARW = false; static double Mu, Hc[DMAX], Gc[DMAX][JMAX], Pc[DMAX][DMAX], Ec[DMAX][DMAX]; static I MUST, BETA1;
 template <class T> static T horner(const double *a, int st, int n, const T &y) { T r(a[n * st]); for (int i = n - 1; i >= 0; i--) r = T(a[i * st]) + y * r; return r; }                       // sum a[i st] y^i
 template <class T> static T hornerd(const double *a, int st, int n, const T &y) { if (n == 0) return T(0.0); T r(I((double)n) * I(a[n * st])); for (int i = n - 1; i >= 1; i--) r = T(I((double)i) * I(a[i * st])) + y * r; return r; }   // its derivative
-template <class T> static T hf(const T &y) { return horner(Hc, 1, DH, y); }
-template <class T> static T hp(const T &y) { return hornerd(Hc, 1, DH, y); }
-template <class T> static T gf(int j, const T &y) { return horner(&Gc[0][j], JMAX, DG, y); }
-template <class T> static T gp(int j, const T &y) { return hornerd(&Gc[0][j], JMAX, DG, y); }
-// polynomials sum A[i][k] y^i q^k: value, d/dy, d/dq
+template <class T> static T var(const T &y, const T &rho) { return VARW ? rho - T(1.0) : y; }
+template <class T> static T dvar(const T &rho) { return VARW ? rho : T(1.0); }
+template <class T> static T hf(const T &s) { return horner(Hc, 1, DH, s); }                             // h
+template <class T> static T hp(const T &s, const T &rho) { return dvar(rho) * hornerd(Hc, 1, DH, s); }   // dh/dy
+template <class T> static T gf(int j, const T &s) { return horner(&Gc[0][j], JMAX, DG, s); }
+template <class T> static T gp(int j, const T &s, const T &rho) { return dvar(rho) * hornerd(&Gc[0][j], JMAX, DG, s); }
+// polynomials sum A[i][k] y^i q^k: value, derivatives with respect to the two variables
 template <class T> static void poly(const double A[DMAX][DMAX], int ny, int nq, const T &y, const T &q, T &F, T &Fy, T &Fq) {
   T r[DMAX], rq[DMAX]; for (int i = 0; i <= ny; i++) { r[i] = horner(A[i], 1, nq, q); rq[i] = hornerd(A[i], 1, nq, q); }
   F = r[ny]; Fq = rq[ny]; for (int i = ny - 1; i >= 0; i--) { F = r[i] + y * F; Fq = rq[i] + y * Fq; }
@@ -156,8 +159,8 @@ static void build(VCell &D, double v1, double v2) {
 
 // ===== the functions l_0, l_11, l_22, l_d =====
 template <class T> static void ells(const T &y, const T &rho, const T &X, const T &E, const T &q, const T *m, T L[4]) {      // E=1+X, q=X/(1+X), dq/dX=(1-q)^2
-  T one(1.0), w = rho - one, h = hf(y), h1 = hp(y), F, Fy, Fq, e, ey, eq; poly(Pc, PY, PJ, y, q, F, Fy, Fq); poly(Ec, EY, EJ, y, q, e, ey, eq); T dq = (one - q) * (one - q), FX = Fq * dq, eX = eq * dq;
-  T z = -(rho * m[0]) + T(Mu) * rho * m[1], Gc2(0.0), Gs2(0.0); for (int j = 1; j <= JM; j++) { T g = gf(j - 1, y); z = z + gp(j - 1, y) * m[BP + j] + g * m[BQ + j]; Gc2 = Gc2 + g * m[BC + j]; Gs2 = Gs2 + g * m[BS + j]; }
+  T one(1.0), w = rho - one, sv = var(y, rho), h = hf(sv), h1 = hp(sv, rho), F, Fy, Fq, e, ey, eq; poly(Pc, PY, PJ, sv, q, F, Fy, Fq); poly(Ec, EY, EJ, sv, q, e, ey, eq); Fy = dvar(rho) * Fy; ey = dvar(rho) * ey; T dq = (one - q) * (one - q), FX = Fq * dq, eX = eq * dq;
+  T z = -(rho * m[0]) + T(Mu) * rho * m[1], Gc2(0.0), Gs2(0.0); for (int j = 1; j <= JM; j++) { T g = gf(j - 1, sv); z = z + gp(j - 1, sv, rho) * m[BP + j] + g * m[BQ + j]; Gc2 = Gc2 + g * m[BC + j]; Gs2 = Gs2 + g * m[BS + j]; }
   T s16(I(0.0625)), hh(0.5);
   L[0] = w * z + s16 * w * (h1 * X + h * (T(4.0) + T(3.0) * X)) + hh * rho * (T(2.0) * rho - one) + hh * rho * w + X * Fy + (T(2.0) + X) * F + T(2.0) * E * (F + X * FX);
   T k1 = hh * rho * w * m[BM];
@@ -168,8 +171,8 @@ template <class T> static void ells(const T &y, const T &rho, const T &X, const 
 // coefficients in y of the basic functions in z_0, z_11, z_22, z_12, z_d
 const int NC = 7 + 4 * JMAX;                    // 0 -rho  1 mu rho  2 h'/2+2h  3 -h/2  4 -3h/2  5 -2rho  6 h   7.. g_j'   7+JMAX.. g_j   7+2JMAX.. -g_j   7+3JMAX.. -2g_j
 template <class T> static void coefs(const T &y, const T &rho, T c[NC]) {
-  T h = hf(y), h1 = hp(y); c[0] = -rho; c[1] = T(Mu) * rho; c[2] = T(0.5) * h1 + T(2.0) * h; c[3] = -(T(0.5) * h); c[4] = -(T(1.5) * h); c[5] = -(T(2.0) * rho); c[6] = h;
-  for (int j = 0; j < JM; j++) { T g = gf(j, y); c[7 + j] = gp(j, y); c[7 + JMAX + j] = g; c[7 + 2 * JMAX + j] = -g; c[7 + 3 * JMAX + j] = -(T(2.0) * g); } }
+  T sv = var(y, rho), h = hf(sv), h1 = hp(sv, rho); c[0] = -rho; c[1] = T(Mu) * rho; c[2] = T(0.5) * h1 + T(2.0) * h; c[3] = -(T(0.5) * h); c[4] = -(T(1.5) * h); c[5] = -(T(2.0) * rho); c[6] = h;
+  for (int j = 0; j < JM; j++) { T g = gf(j, sv); c[7 + j] = gp(j, sv, rho); c[7 + JMAX + j] = g; c[7 + 2 * JMAX + j] = -g; c[7 + 3 * JMAX + j] = -(T(2.0) * g); } }
 struct Term { int c, b; };
 static vector<Term> ZT[5];                                                                              // z_0, z_11, z_22, z_12, z_d as sums of coefficient * basic function
 static void setterms() { ZT[0] = {{0, 0}, {1, 1}, {2, 2}, {3, 3}}; ZT[1] = {{4, 6}}; ZT[2] = {{5, 4}, {6, 5}}; ZT[3] = {{5, NE}, {6, NE + 1}}; ZT[4] = {{0, 7}};
@@ -220,9 +223,9 @@ static int test(const VCell &D, double y1, double y2, int need, double target, d
     J XV(Xc, Ec_, Ec_), EV(Ec_, Ec_, Ec_), QV(qc, I(1.0) - qc, -(I(1.0) - qc)); ells<J>(J(yc), J(rhoc), XV, EV, QV, D.meanc, lvj); }
   const I h8y = sq(hyI) / I(8.0), h8v = sq(hvI) / I(8.0), h12 = sq(hfI) / I(12.0), wgt = hfI / PI; double reml[4]; for (int a = 0; a < 4; a++) reml[a] = hi(h8y * I(mx(hi(ly[a].e), 0)) + h8v * I(mx(hi(lvj[a].e), 0)));
   // --- W = U - L: for every phi-cell one lambda; W on the box is the multilinear interpolation of the numbers Wb[i][j][side]
-  const int seg = Lseg(.5 * (hi(rho[0]) + hi(rho[1]))); { bool ok = true; if (seg >= 0) ok = mx(lo(rho[0]), lo(MUST)) >= Lr[seg] * (1 - 1e-13); if (seg + 1 < (int)Lr.size()) ok = ok && hi(rho[1]) <= Lr[seg + 1] * (1 + 1e-13);
-    if (!ok) { fprintf(stderr, "cell not aligned with the table of L\n"); exit(2); } }                      // a misalignment of relative size 1e-13 costs less than 1e-10 (slopes < 100)
-  const double L0[2] = {lowerL(rho[0], seg), lowerL(rho[1], seg)}, Le = Lerr(hi(rho[1]), seg, h8y) + 1e-10; static vector<double> Wb[2][2][2]; for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { We[i][j].assign(NF + 1, 0.); for (int s = 0; s < 2; s++) Wb[i][j][s].assign(NF, 0.); }
+  const int seg = Lseg(.5 * (hi(rho[0]) + hi(rho[1]))); { bool ok = true; if (seg >= 0) ok = mx(lo(rho[0]), lo(MUST)) >= Lr[seg] * (1 - 1e-12); if (seg + 1 < (int)Lr.size()) ok = ok && hi(rho[1]) <= Lr[seg + 1] * (1 + 1e-12);
+    if (!ok) { fprintf(stderr, "cell not aligned with the table of L\n"); exit(2); } }                      // a misalignment of relative size 1e-12 changes L by less than 1e-9 (slopes < 100)
+  const double L0[2] = {lowerL(rho[0], seg), lowerL(rho[1], seg)}, Le = Lerr(hi(rho[1]), seg, h8y) + 1e-9; static vector<double> Wb[2][2][2]; for (int i = 0; i < 2; i++) for (int j = 0; j < 2; j++) { We[i][j].assign(NF + 1, 0.); for (int s = 0; s < 2; s++) Wb[i][j][s].assign(NF, 0.); }
   const double Xadm = Xadmiss(rho[0], rho[1]), Xt = mx(min(hi(X[1]), Xadm), 0), rmid = .5 * (hi(rho[0]) + hi(rho[1])), Xmid = .5 * (hi(X[0]) + Xt);
   static vector<I> c2f; if ((int)c2f.size() != NF + 1) { c2f.resize(NF + 1); for (int k = 0; k <= NF; k++) c2f[k] = I(0.5) * (I(1.0) + TF->c[k]); }                                  // cos^2 phi_k, cos 2phi_k = cos(pi k/NF)
   for (int k = 0; k < NF; k++) {
@@ -277,8 +280,9 @@ static int test(const VCell &D, double y1, double y2, int need, double target, d
 static double readnum(FILE *f) { double x; if (fscanf(f, "%lf", &x) != 1) { fprintf(stderr, "certificate: number missing\n"); exit(1); } return x; }
 int main(int ac, char **av) {
   if (ac < 5) { fprintf(stderr, "usage: qcheck certificate lower_table EL MU [part nparts target]\n"); return 1; }
-  char line[4096]; FILE *f = fopen(av[1], "r"); if (!f) return 1;                                         // comment lines (#), then "DH JM DG PY PJ EY EJ", then the numbers mu, h_i, g_ij, P_ik, e_ik (i = power of y first)
+  char line[4096]; FILE *f = fopen(av[1], "r"); if (!f) return 1;                                         // comment lines (#), then "y" or "w" (the variable), "DH JM DG PY PJ EY EJ", then the numbers mu, h_i, g_ij, P_ik, e_ik (i = power of the variable, first index)
   long pos; do { pos = ftell(f); if (!fgets(line, sizeof line, f)) return 1; } while (line[0] == '#'); fseek(f, pos, SEEK_SET);
+  { char v[8]; if (fscanf(f, "%7s", v) != 1 || (v[0] != 'y' && v[0] != 'w') || v[1]) { fprintf(stderr, "certificate: variable y or w\n"); return 1; } VARW = v[0] == 'w'; }
   if (fscanf(f, "%d %d %d %d %d %d %d", &DH, &JM, &DG, &PY, &PJ, &EY, &EJ) != 7 || DH >= DMAX || JM > JMAX || JM < 1 || DG >= DMAX || PY >= DMAX || PJ >= DMAX || EY >= DMAX || EJ >= DMAX) { fprintf(stderr, "certificate: degrees\n"); return 1; }
   Mu = readnum(f); for (int i = 0; i <= DH; i++) Hc[i] = readnum(f); for (int i = 0; i <= DG; i++) for (int j = 0; j < JM; j++) Gc[i][j] = readnum(f); for (int i = 0; i <= PY; i++) for (int k = 0; k <= PJ; k++) Pc[i][k] = readnum(f); for (int i = 0; i <= EY; i++) for (int k = 0; k <= EJ; k++) Ec[i][k] = readnum(f);
   double dummy; if (fscanf(f, "%lf", &dummy) == 1) { fprintf(stderr, "certificate: too many numbers\n"); return 1; } fclose(f); if (!(Mu >= -1)) return 1;
@@ -297,15 +301,15 @@ int main(int ac, char **av) {
   auto inside = [&](double y1, double y2, double v) { I r1 = exp1(y1), r2 = exp1(y2); return !(lo(exp1(v)) > hi(I(1.0) + I(Xadmiss(r1, r2)))); };                          // the cell with lower end v meets the region
   for (size_t i = 0; i + 1 < yb.size(); i++) { int n = (int)ceil((yb[i + 1] - yb[i]) / .016); for (int k = 0; k < n; k++) { double y1 = yb[i] + (yb[i + 1] - yb[i]) * k / n, y2 = k == n - 1 ? yb[i + 1] : yb[i] + (yb[i + 1] - yb[i]) * (k + 1) / n; if (k == 0) y1 = yb[i];
       for (int j = 0; j < 64 && inside(y1, y2, j * dv0); j++) if (j % nparts == part) cells[j * dv0].push_back({y1, y2, 7}); } }
-  double dv = dv0; for (int lev = 0; lev < 9 && !cells.empty(); lev++, dv *= .5) { map<double, vector<YC>> next; static VCell D;
+  double dv = dv0; for (int lev = 0; lev < 7 && !cells.empty(); lev++, dv *= .5) { map<double, vector<YC>> next; static VCell D;
     for (auto &p : cells) { build(D, p.first, p.first + dv); for (auto &y : p.second) { double val[3]; cnt[lev][0]++; total++; int bad_ = test(D, y.a, y.b, y.need, target, val);
         if (dump) fprintf(dump, "%.17g %.17g %.17g %.17g %d %d %.6g %.6g %.6g\n", y.a, y.b, D.v1, D.v2, y.need, bad_, val[0], val[1], val[2]);
         for (int q = 0; q < 3; q++) if ((y.need >> q & 1) && !(bad_ >> q & 1) && val[q] < best[q]) { best[q] = val[q]; bestat[q][0] = exp(y.a); bestat[q][1] = exp(p.first) - 1; }
-        if (bad_) { cnt[lev][1]++; if (lev == 8) { bad++; if (bad < 20) printf("NOT PROVED: rho %.5f X %.5f tests %d values %g %g %g\n", exp(y.a), exp(p.first) - 1, bad_, val[0], val[1], val[2]); continue; }
+        if (bad_) { cnt[lev][1]++; if (lev == 6) { bad++; if (bad < 20) printf("NOT PROVED: rho %.5f X %.5f tests %d values %g %g %g\n", exp(y.a), exp(p.first) - 1, bad_, val[0], val[1], val[2]); continue; }
           double ym = .5 * (y.a + y.b); for (int h = 0; h < 2; h++) { double v = p.first + h * .5 * dv; if (inside(y.a, ym, v)) next[v].push_back({y.a, ym, bad_}); if (inside(ym, y.b, v)) next[v].push_back({ym, y.b, bad_}); } } } }
     printf("level %d: dv=1/%g, %ld cells, %ld subdivided\n", lev, 1 / dv, cnt[lev][0], cnt[lev][1]); fflush(stdout); cells.swap(next); }
   if (!cells.empty()) bad++;
-  printf("mu_*=%g, L = table - %g, part %d of %d: %ld cells; %s\n", mu, EL, part, nparts, total, bad ? "FAILED" : "ALL PROVED");
+  printf("mu_*=%.4g, L = table - %.4g, part %d of %d: %ld cells; %s\n", mu, EL, part, nparts, total, bad ? "FAILED" : "ALL PROVED");
   for (int q = 0; q < 3; q++) printf("Q%d >= %.5f on all cells of this part (smallest value near rho=%.4f, X=%.4f)\n", q, best[q], bestat[q][0], bestat[q][1]);
   return bad ? 3 : 0;
 }

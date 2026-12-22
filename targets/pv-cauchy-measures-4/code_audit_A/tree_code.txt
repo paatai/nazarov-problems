@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+Output of tree_code.py, 22 December 2026
+31 nodes, depth up to 4, 1037 radii, all in (0.969, 1.031); trials for delta: 30
+violations of the separation (node t not extending s inside an interval of s): 0 (expected 0); nodes with an extension inside their intervals: 15
+chain estimate, sum_{n>q} 2 delta_n <= kappa_q for all q: True ; smallest delta: 2^-1021
+Lemma 7.1(a): smallest g_n/g_0 in 20000 random runs 0.7939 (claimed >= 1/2), largest |n_n|/g_0 0.4550 (claimed <= pi/4 = 0.7854)

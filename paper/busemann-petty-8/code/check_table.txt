@@ -1,11 +1,13 @@
-# Curated by Paata Ivanisvili
-# Output of check_table.py
-constants: ok
-   t0     t1   |     T1      T2      T3      T4 | T1-T2-T3-T4 |  bound for w
- 0.547  0.750 |  18.728  11.595   4.233   2.108 |       0.791 |   11.841
- 0.750  0.950 |  18.328  10.249   5.256   2.234 |       0.588 |   13.391
- 0.950  1.200 |  17.828   8.328   6.691   2.248 |       0.561 |   15.338
- 1.200  1.600 |  17.028   5.113   9.345   1.988 |       0.583 |   18.532
- 1.600  1.826 |  16.576   1.321  11.040   1.227 |       2.988 |   19.919
-table: psi > 1/2 and w < 21 on [0.547, 1.826]
-identity 3X - 2Y - Z = E[x^2 psi(rho)]: ok for 50 random distributions
+Curated by Paata Ivanisvili
+Output of check_table.py (22 December 2026)
+
+ t0    t1    q(t0)    q(t1)    T1      T2      T3      T4    difference
+0.50  0.70   1.9375   2.7731  18.600  11.706   4.065   2.075   0.754
+0.70  0.90   2.7731   4.0951  18.200  10.520   5.077   2.262   0.341
+0.90  1.10   4.0951   6.1051  17.800   8.773   6.202   2.198   0.627
+1.10  1.35   6.1051   9.9544  17.300   6.420   7.767   1.942   1.171
+1.35  1.85   9.9544  24.3176  16.300   2.937  11.423   1.583   0.357
+psi > 1/3 on [1/2, 37/20]: proved;  w <= 20.706 < 21 there
+constants: all inequalities hold
+3X-2Y-Z = x^2 psi and 2Y+Z = x^2 w: polynomial identities hold
+psi > 2 on [0.547, 1.826], which contains [1/Q, Q]: proved (Sturm)

@@ -18,5 +18,5 @@ window (4,6)  g = (1)He_4 + (-0.042)He_6  quotient 31336485734/9161656289 = 3.42
 window (5,7)  g = (1)He_5 + (-0.0376)He_7  quotient 281269092621/66024743803 = 4.26005580 < r = 4.2601 : True
 3. The example for the window (4,6) (Theorem 3(c))
 plane: h = ['62', '-136', '43', '-2'], L h = ['272', '-616', '208', '-12'], E h^3 L h = 1256948928, E h^4 = 369327888, quotient 8728812/2564777 = 3.40334150 : True
-line: identity (5.3) True, discriminants [-13723000, -326010004800, -952140585600]
+line: identity for E g^3 L g - (41/12) E g^4 : True, discriminants [-13723000, -326010004800, -952140585600]
 ALL CHECKS PASSED

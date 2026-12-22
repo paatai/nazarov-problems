@@ -1,0 +1,7 @@
+level 0: dv=1/32, 1376 cells, 29 subdivided
+level 1: dv=1/64, 66 cells, 2 subdivided
+level 2: dv=1/128, 2 cells, 0 subdivided
+mu_*=0.62, L = table - 0.02001, part 0 of 1: 1444 cells; ALL PROVED
+Q0 >= 0.00211 on all cells of this part (smallest value near rho=0.8599, X=0.9276)
+Q1 >= 0.00204 on all cells of this part (smallest value near rho=0.7750, X=0.5733)
+Q2 >= 0.00734 on all cells of this part (smallest value near rho=1.0801, X=0.0000)

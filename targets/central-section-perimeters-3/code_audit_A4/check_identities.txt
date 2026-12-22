@@ -1,0 +1,25 @@
+seed 1  rho in [0.757, 1.336]  max X = 0.727  min Q11 -0.55, min det Q -0.90 (no convexity needed)
+truncation error of w at 200 points: 3.2e-14
+Lemma 1 (pointwise, random Z with modes 0..10): max error 8.4e-15, size 0.30
+(1.2) pointwise at 5 directions u: max relative error 2.5e-08 (finite differences)
+Lemma 2, h=1 : -6.25e-17  (local part -0.0463)
+Lemma 2, h=sin(2y) : -1.47e-17  (local part -0.0049)
+(3.1): 8.19e-16  (size 1.965)
+(3.2): 11.298118410506 = 11.298118410506
+Proposition 3, certificate : left 3.3511479953 right 3.3511479953  difference -6.2e-12
+Proposition 3, random 1 : left 3.2844494117 right 3.2844494117  difference -6.4e-12
+Proposition 3, random 2 : left 3.8043513066 right 3.8043513066  difference -6.0e-12
+Proposition 3, certificate_Q : left 3.2486357585 right 3.2486357585  difference -6.3e-12
+
+seed 3  rho in [1.021, 1.715]  max X = 0.500  min Q11 -0.54, min det Q -0.83 (no convexity needed)
+truncation error of w at 200 points: 2.1e-14
+Lemma 1 (pointwise, random Z with modes 0..10): max error 1.6e-14, size 0.39
+(1.2) pointwise at 5 directions u: max relative error 6.6e-09 (finite differences)
+Lemma 2, h=1 : -1.94e-16  (local part -0.0373)
+Lemma 2, h=sin(2y) : -1.18e-16  (local part -0.0205)
+(3.1): 9.71e-17  (size 2.152)
+(3.2): 10.976447109004 = 10.976447109004
+Proposition 3, certificate : left 5.1590286965 right 5.1590286966  difference -1.2e-11
+Proposition 3, random 1 : left 4.2898319198 right 4.2898319198  difference -1.3e-11
+Proposition 3, random 2 : left 5.0288332245 right 5.0288332245  difference -1.3e-11
+Proposition 3, certificate_Q : left 4.8366027512 right 4.8366027512  difference -1.3e-11

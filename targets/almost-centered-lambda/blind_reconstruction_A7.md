@@ -4,15 +4,18 @@ Curated by Paata Ivanisvili
 
 22 December 2026. Started 10:08 PT. The time of this version is in the last line.
 
-**Read.** `/tmp/work/RULES_BLIND2.md`, `targets/almost-centered-lambda/blind_statements_A7.md` (md5 af4e133c7b3b7510d6e15a1663c762dc), and my own report `blind_reconstruction_A6.md`. From the earlier task I also know the sheet N029 and the paper `paper/almost-centered-lower-bounds`. Level 1 until 11:05 PT. At 11:05 PT, 57 minutes after the start, I went to level 2 and read `blind_hints_A7.md` (md5 fb9b27d2a2c14b3aebcba12fee400d3a), numbers 1–11, all at once. Nothing else of the target folder was opened or listed; no git history.
+**Read.** `/tmp/work/RULES_BLIND2.md`, `targets/almost-centered-lambda/blind_statements_A7.md` (md5 af4e133c7b3b7510d6e15a1663c762dc), and my own report `blind_reconstruction_A6.md`. From the earlier task I also know the sheet N029 and the paper `paper/almost-centered-lower-bounds`. **Level 1 until 11:05 PT, level 2 after that.** At 11:05 PT I read `blind_hints_A7.md` (md5 fb9b27d2a2c14b3aebcba12fee400d3a), numbers 1–11, all at once. *Disclosure:* this was 57 minutes after the start; the task allows it after more than 60 minutes, and I had misjudged the time. At that moment Statements 1 and 2 were proved and on file. For the Theorem I had only a plan (families of oscillating pairs separated by about 1/β scales; every pair is paid by g before its flux grows, or absorbed by a larger pair), not a proof. Nothing else of the target folder was opened or listed; no git history.
 
 ## 0. Verdict table
 
 | Claim | Verdict | Where |
 |---|---|---|
 | Theorem (gain of order λ, all f, p = n/(n−2), every n ≥ 3) | **VALID**, complete proof; **level 2** (hints 1–11 read at 11:05 PT) | §4 |
+| Consequence c_n′λ ≤ ε ≤ (1+λ)^n − 1 | **VALID** (the upper bound is quoted in the statements file) | §4.4, end |
 | Statement 1 (peaks) | **VALID**, complete proof (level 1, on file at 10:58 PT) | §2 |
 | Statement 2 (additivity of fluxes) | **VALID**, complete proof (level 1, on file at 10:58 PT) | §3 |
+
+No correction of the statements is necessary. The quoted fact (the inequality for b(x,er)) is used as given.
 
 ## 1. Conventions
 
@@ -83,11 +86,11 @@ and v + v′ ≤ Cd^{2−n}δ_t^{−2} vanishes outside B(x,13d) ⊂ B(x,20d). �
 
 ## 4. The Theorem, for all n ≥ 3
 
-The proof follows the eleven hints (chains, floor, window, greedy selection); all details are mine. It does not use the sixth file.
+The proof follows the eleven hints: the notions of chain, height, floor and window, the greedy selection with the stopping rules (N), (D), (A), and the order of the sums are from there. The proofs of the lemmas are mine. Three points are not in the hints: the window is free on both sides (4.4), so that the payment of a chain comes from the set V well inside U (Lemma 4.3(d)); the constant C₁ is larger for chains with a positive floor (Lemma 4.3(c)); and the children of such chains are only summed with a bounded constant (4.4(iii)). The proof does not use the sixth file.
 
 ### 4.0. Reductions and notation
 
-q = p−1 = 2/(n−2), so (n−2)q = 2 and (n−2)p = n. As in the case n = 3 we may assume 0 ≤ f ∈ C_c(ℝ^n), f ≠ 0, and 0 < λ ≤ λ₀. M_λ commutes with translations and is 1-Lipschitz for the sup norm, so F = M_λf and g = F − f ≥ 0 are bounded and continuous, and A_rf ≤ f + g everywhere. Since f ≤ F, F^p − f^p ≥ F^p − fF^q = gF^q. With **𝒢 = ∫gF^q** it suffices to prove
+q = p−1 = 2/(n−2), so (n−2)q = 2 and (n−2)p = n. As in the case n = 3 we may assume 0 ≤ f ∈ C_c(ℝ^n), f ≠ 0, and 0 < λ ≤ λ₀, where λ₀ is so small that β ≤ 1: M_λ is sublinear and bounded on L^p uniformly in λ, and it increases with λ. M_λ commutes with translations and is 1-Lipschitz for the sup norm, so F = M_λf and g = F − f ≥ 0 are bounded and continuous, and A_rf ≤ f + g everywhere. Since f ≤ F, F^p − f^p ≥ F^p − fF^q = gF^q. With **𝒢 = ∫gF^q** it suffices to prove
  (4.1) ∫f^p ≤ (C/β)𝒢.
 S_r(x) = sup_{r′≥r}A_{r′}f(x) ≤ F(x), φ(x,r) = r^{n−2}S_r(x) ("flux"). S_r(x) is continuous in r and x, does not increase in r, and tends to 0 as r → ∞. Since B(x,r′) ⊂ B(x′,r′+|x−x′|),
  (4.2) S_r(x) ≤ (1+|x−x′|/r)^nS_r(x′).
@@ -192,10 +195,19 @@ The constants do not depend on τ. Let τ → 0. This is (4.1), and β ≥ cλ. 
 
 ## 5. Remarks and tests
 
-REMARKS
+1. *Where λ enters.* Only in Lemma 4.1. It bounds the number of dyadic scales of a chain by C/β (Lemma 4.3(b)). All other sums are bounded by C𝒢 without λ.
+2. *n = 3.* The proof covers n = 3 (q = 2) as well. So it is a second proof of the theorem of the sixth file; the two proofs share the ball walk, fact 1 and Vitali-type arguments, but not the summation.
+3. *The size of q.* q > 0 is used in Σ2^{iq} over a geometric sequence of heights (Lemma 4.4, 4.4(i), (ii)) and in the contraction θ^q (4.4(iii)). q ≥ 1 is not needed. My proof of the sixth file needs q ≥ 1, because there the sum of the squares is compared with the square of the sum.
+4. *Extremal example.* f = min(1,|x|^{2−n})1_{|x|<R}, log R = 1/λ. Here g ≈ λf, δ⁰(z) ≈ max(|z|,1), h ≈ θ|z|^{2−n}, and the cost of the scales between sR and R is about θ^qλ log(1/s). So the floor cuts the function into boundedly many chains with φ_k ≈ 1 and about 1/λ scales each, and 𝒢 ≈ 1, ∫f^p ≈ 1/λ. The estimates are sharp up to constants.
+5. *Statement 1* contains no factor that depends on inf δ; for δ constant it says that ∫_{B(x,3D)}(f−A_{εδ}f)_+ is small if ε and the mean of g are small. *Statement 2* with Y = {y} and g = 0 is the bound A_{2d}f(x) ≥ c(t/d)^{n−2}·(charge at y) for superharmonic f.
+
+**Numerical checks** (`code_blind_A7/checks_A7.py`, output `checks_A7.txt`; evidence only). The walks are simulated with splitting near the small balls.
+- *Lemma 2.1*, n = 3, 4, 5, 6, δ(z) = max(|z−y₀|,s), ε = ½, ¼, s = 0.2, 0.1, 0.05. The mean of vρ²D^{n−2} on the dyadic shells around y₀ is 0.24–0.26 for n = 3, 0.041–0.046 for n = 4, 0.009–0.013 for n = 5 and 0.0018–0.0047 for n = 6. In each run it varies by a factor of at most 1.4 from shell to shell.
+- *Lemma 3.1*, Λ = 1, one point y, t/d = 0.08 and 0.02. The number of visits of B(y,t) times (d/t)^{n−2} is 0.17 and 0.18 for n = 3, 0.046 and 0.051 for n = 4, 0.017 and 0.016 for n = 5, 0.0054 and 0.0057 for n = 6 (only 36 counts for n = 6). For 20 separated points the mean over y is of the same size; for single y and n ≥ 5 the statistics are too poor.
+- *Not tested:* everything in §4.
 
 ## 6. Literature
 
-Not searched in this version (rules: only after the proofs are written down).
+Search on 22 December 2026, after the proofs were on file (11:12 PT): five queries to the arXiv interface at 11:13 PT, without results. I also used the search made for the sixth file (09:34–09:36 PT today, 13 queries). The search was short. No result came from a copy of this repository. The closest papers are those named in the sixth file: Ivanisvili–Jaye–Nazarov (arXiv:1602.05895), Zbarsky (arXiv:1908.08487), Pan–Dong (arXiv:2210.00526). I found no paper with the Theorem or with Statements 1 and 2. Statements 1 and 2 are estimates for a random walk of a standard kind, and similar ones may be known.
 
-*Version of 11:12 PT, 22 December 2026.*
+*Final version: 11:20 PT, 22 December 2026. The proofs in §2 and §3 were on file at 10:58 PT, the proof in §4 at 11:12 PT; after that only wording, §5 and §6 were changed.*

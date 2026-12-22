@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+Target reflectionless-growth-3 (problem N060), constructor A. Main result ready 2026-12-22 11:30 PT.
+constructor_A.md md5: ff431ed535d889378e0f8965f7a5d575
+Statements: blind_statements_A.md; hints: blind_hints_A.md.
+
+Claims:
+1. (Theorem 1) For every sequence of positive weights w_0, w_1, ... with infinite sum there are points p_0 < p_1 < ... -> infinity such that sum w_j delta_{p_j} is k-reflectionless (k(t) = sign(t)|t|^{-beta}, 0 < beta < 1); they are unique up to an increasing affine map, depend continuously on the weights, and are limits of finite convex problems. So the k-reflectionless measures with infinite support, bounded below, without finite accumulation points are parametrized one-to-one by (weights, translation, dilation).
+2. (Theorem 2) Existence for two-sided sequences of weights with infinite mass on both sides.
+3. (Corollary 3) In R^d, s in (d-1,d): the same for locally finite infinite families of parallel hyperplanes in a half-space.
+Not claimed: uniqueness for two-sided sequences; supports with accumulation points or non-atomic parts; measures that are not product measures.

@@ -195,3 +195,14 @@ By (4.1), (4.3) and Proposition 7, $\int_{\{f\ge\eta\}}f^p\le\frac C{\kappa_2}G+
 ## 9. For the sheet
 
 Question (b) for balls is answered for all $1<p<\infty$: for $n\ge3$ the gain of $M_\lambda$, as $\lambda\to0$, is of the exact order $1$ for $p<\frac n{n-2}$, $\lambda$ for $p=\frac n{n-2}$, $\lambda^2$ for $p>\frac n{n-2}$ (and of order $1$ for all $p$ if $n\le2$).
+
+## Errata after the audit (22 December 2026, 11:27 PT; the text above is unchanged, md5 49e4e871a1845f16c71b81de3a4d41d0)
+
+Hostile audit (`audit_hostile_A7.md`) and blind reconstruction (`blind_reconstruction_A7.md`: Lemmas 2 and 3 at level 1, the Theorem at level 2): the Theorem, the Corollary, Lemmas 1–6 and Proposition 7 are VALID. No change in a proof is needed. Remarks, all optional:
+
+- E1 (§3, the window). A ball of radius ½τ₁R meets at most two of the annuli, not three.
+- E2 (§4). The set 𝒳 is measurable: it is the projection of the set of all (x,r) with f(x) > 0, S_r(x) ≥ ½f(x) and (x,r) not quiet, which is a countable union of compact sets.
+- E3 (§1). λ₀ of [A5] is decreased, if necessary, so that β ≤ 1.
+- E4 ((3.1)). κ ≤ θ^q ≤ 1, which is used for κ₂ ≤ τ² and in Lemma 6, follows from 9ε^(−2)κθ^(−q) ≤ θ/(2C_G).
+- E5 (from the blind reconstruction, Section 4). A shorter version of §3: let the region of a chain be the open ball U = B(x,b) itself, with b such that no place of the chain at the scale τR has a distance from x between b−τR and b+τR. Then a point z of U with a large flux at the scale ½εδ(z) is a place of the chain by definition, and the free annulus is needed only for the bounded overlap after (5.2).
+- E6. The status line "not yet audited" refers to the time of writing. The result is item (xvii) of the sheet N029.

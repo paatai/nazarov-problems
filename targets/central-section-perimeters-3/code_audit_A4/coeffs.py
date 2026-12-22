@@ -20,6 +20,20 @@ class Mult:
     def F(s, y, X): return s.p2(s.Fc, y, X)
     def e(s, y, X): return s.p2(s.ec, y, X)
 
+class MultW:
+    """the same with polynomials in w = rho-1 = e^y-1 and S (certificate_Q.txt); derivatives in y are rho d/dw"""
+    def __init__(s, mu, h, g, F, e): s.M = Mult(mu, h, g, F, e); s.mu = mu
+    def h(s, y): r = np.exp(y); a, b = s.M.h(r - 1); return a, r * b
+    def g(s, y): r = np.exp(y); return [(a, r * b) for a, b in s.M.g(r - 1)]
+    def F(s, y, X): r = np.exp(y); a, b, c = s.M.F(r - 1, X); return a, r * b, c
+    def e(s, y, X): r = np.exp(y); a, b, c = s.M.e(r - 1, X); return a, r * b, c
+
+def certificate_w(fn):
+    L = open(fn).read().split('\n'); dh, gi, gj, pi, pj, ei, ej = [int(t) for t in L[1].split(':')[1].split()]; v = np.array([float(t) for t in L[2:] if t.strip() and t[0] != '#'])
+    k = 1; out = []
+    for sh in ((dh + 1,), (gi + 1, gj), (pi + 1, pj + 1), (ei + 1, ej + 1)): n = int(np.prod(sh)); out.append(v[k:k + n].reshape(sh)); k += n
+    assert k == len(v); return MultW(v[0], *out)
+
 def certificate(fn):
     v = np.loadtxt(fn); assert len(v) == 41
     return Mult(v[0], v[1:5], v[5:17].reshape(3, 4), v[17:29].reshape(3, 4), v[29:41].reshape(3, 4))

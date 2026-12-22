@@ -1,0 +1,34 @@
+numbers of shapes: after the area identity, the identity P l + R conj(l) = 3L and (multiples of 30) the field test
+(60, 80, 120, 100) p = 5: 3 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(20, 80, 120, 140) p = 5: 0 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(20, 80, 140, 120) p = 5: 0 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 60, 120, 120) p = 5: 4 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 120, 90, 90) p = 5: 15 shapes, 1 of them with boundary words of length L (least number of sides 4), 1 with a consistent boundary
+      sides/L [0.2, 0.2, 0.17321, 0.3]  (P,R): [((5+0j), (5+0j))]  boundary ((2, 0, 0, 2), (2, 0, 0, 2), (2, 0, 0, 2))
+(60, 120, 150, 30) p = 5: 15 shapes, 1 of them with boundary words of length L (least number of sides 5), 0 with a consistent boundary
+(60, 90, 120, 90) p = 5: 6 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 30, 120, 150) p = 5: 3 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(30, 90, 120, 120) p = 5: 1 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(30, 120, 90, 120) p = 5: 2 shapes; the vertex types allow no boundary word at all
+(60, 80, 120, 100) p = 7: 4 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(20, 80, 120, 140) p = 7: 1 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(20, 80, 140, 120) p = 7: 0 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 60, 120, 120) p = 7: 6 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 120, 90, 90) p = 7: 31 shapes, 1 of them with boundary words of length L (least number of sides 5), 1 with a consistent boundary
+      sides/L [0.14286, 0.21429, 0.12372, 0.28571]  (P,R): [((7+0j), (7+0j))]  boundary ((3, 0, 0, 2), (3, 0, 0, 2), (3, 0, 0, 2))
+(60, 120, 150, 30) p = 7: 31 shapes, 1 of them with boundary words of length L (least number of sides 7), 0 with a consistent boundary
+(60, 90, 120, 90) p = 7: 8 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 30, 120, 150) p = 7: 4 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(30, 90, 120, 120) p = 7: 1 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(30, 120, 90, 120) p = 7: 0 shapes; the vertex types allow no boundary word at all
+(60, 80, 120, 100) p = 11: 6 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(20, 80, 120, 140) p = 11: 1 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(20, 80, 140, 120) p = 11: 0 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 60, 120, 120) p = 11: 9 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 120, 90, 90) p = 11: 83 shapes, 1 of them with boundary words of length L (least number of sides 7), 1 with a consistent boundary
+      sides/L [0.09091, 0.22727, 0.07873, 0.27273]  (P,R): [((11+0j), (11+0j))]  boundary ((5, 0, 0, 2), (5, 0, 0, 2), (5, 0, 0, 2))
+(60, 120, 150, 30) p = 11: 83 shapes, 1 of them with boundary words of length L (least number of sides 11), 0 with a consistent boundary
+(60, 90, 120, 90) p = 11: 12 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(60, 30, 120, 150) p = 11: 6 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(30, 90, 120, 120) p = 11: 0 shapes, 0 of them with boundary words of length L (least number of sides -), 0 with a consistent boundary
+(30, 120, 90, 120) p = 11: 0 shapes; the vertex types allow no boundary word at all

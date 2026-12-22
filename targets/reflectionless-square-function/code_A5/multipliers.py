@@ -39,6 +39,7 @@ if __name__ == '__main__':
         for s in (1.05, 1.2, 1.35, 1.4, 1.45, 1.49):
             kc = 4-2*s
             for k in (2-s+0.03, 0.5*(2-s+kc), kc-0.05, kc+0.05, 0.5*(kc+3-s), 3-s-0.03):
+                if k > 3-s-1e-9: continue                                                # endpoint for s=1.05
                 A1, A2 = Mult(s, k, 1), Mult(s, k, 2); it = 1j*A2.tau; cases += 1; r = 1e9
                 zero = max(abs(A.M(l, it, d)[0]/A.beta(l, it, d)[()] if A.beta(l, it, d)[()] != 0 else A.M(l, it, d)[0]) for l, A in ((1, A1), (2, A2), (6, A2)))
                 for l in (1, 2, 3, 4, 5, 8, 15, 40):

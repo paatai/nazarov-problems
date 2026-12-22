@@ -2,16 +2,16 @@ Curated by Paata Ivanisvili
 
 # Constant projections and constant maximal sections on almost all directions in $\mathbb R^3$
 
-Problem id: N110 (Bonnesen: is a convex body with $M_K\equiv c_1$, $P_K\equiv c_2$ a ball?). Second report of Constructor A, 22 December 2026, 10:25–11:20 PT. It continues `constructor_A.md` ($\mathbb R^4$), which is not changed; it does not use it.
+Problem id: N110 (Bonnesen: is a convex body with $M_K\equiv c_1$, $P_K\equiv c_2$ a ball?). Second report of Constructor A, 22 December 2026, 10:25–11:14 PT. It continues `constructor_A.md` ($\mathbb R^4$, verified), which is not changed; it does not use it.
 
 **Status: PARTIAL (a theorem on a weakened form of the question, now in the dimension of the original question; the question itself stays open).** In $\mathbb R^3$ (and in $\mathbb R^4,\mathbb R^5,\mathbb R^6$) there are smooth convex bodies, arbitrarily close to the unit ball in $C^\infty$ and not balls, such that $P_K$ is constant on the whole sphere and $M_K$ is equal to a *smaller* constant $c_1<c_2$ for all directions outside a set of arbitrarily small measure.
-Not claimed: anything about bodies with both functions constant everywhere (N110, Lemma V); hyperplane sections in $\mathbb R^d$, $d\ge7$.
+Not claimed: anything about bodies with both functions constant everywhere (N110, Lemma V); hyperplane sections in $\mathbb R^d$, $d\ge7$. The bodies are bodies of revolution, and no body of revolution other than a ball satisfies both conditions for all directions, so this is not a step towards a counterexample.
 
 ## 1. Claims
 
 $M_K(u)=\max_t\mathrm{vol}_{d-1}(K\cap(u^\perp+tu))$, $P_K(u)=\mathrm{vol}_{d-1}(K|u^\perp)$, $h_K$ is the support function on $S^{d-1}$, $\kappa_n$ is the volume of the unit ball of $\mathbb R^n$. A body of revolution with the axis $\mathbb Re$, $|e|=1$, is a convex body invariant under all $T\in O(d)$ with $Te=e$.
 
-> **Theorem 1.** Let $3\le d\le6$, $e\in S^{d-1}$, $0<a_0<a_1<1$, and let $\mathcal W$ be a neighbourhood of the constant $1$ in $C^\infty(S^{d-1})$. There are a convex body of revolution $K\subset\mathbb R^d$ with the axis $\mathbb Re$ and $C^\infty$ boundary of positive curvature, which is not a ball, and a number $c_1<\kappa_{d-1}$ such that $h_K\in\mathcal W$,
+> **Theorem 1.** Let $3\le d\le6$, $e\in S^{d-1}$, $0<a_0<a_1<1$, and let $\mathcal W$ be a neighbourhood of the constant $1$ in $C^\infty(S^{d-1})$. For every $c_1<\kappa_{d-1}$ that is close enough to $\kappa_{d-1}$ there is a convex body of revolution $K\subset\mathbb R^d$ with the axis $\mathbb Re$ and $C^\infty$ boundary of positive curvature, which is not a ball, such that $h_K\in\mathcal W$,
 > $$P_K(u)=\kappa_{d-1}\ \text{ for all }u\in S^{d-1},\qquad M_K(u)=c_1\ \text{ for all }u\in S^{d-1}\text{ with }a_0\le|\langle u,e\rangle|\le a_1.$$
 
 The remaining directions form a set whose measure tends to $0$ if $a_0\to0$, $a_1\to1$. For bodies of revolution $M_K=P_K$ at $u=\pm e$ and at $u\perp e$ (`constructor_A.md`, Proposition 2), so these directions cannot be included.
@@ -238,7 +238,7 @@ It is smooth, $W>0$ on $[\sigma,S_1']$, and $\mathcal B_d(\mathcal V_d(g)-q_\var
 
 ## 8. Proofs of Theorems 1 and 3
 
-*Theorem 1.* Let $S_0=\sqrt{1-a_1^2}$, $S_1=\sqrt{1-a_0^2}$. By Lemma 8 ($d=3$) or Lemma 9 ($d=4,5,6$) there is $g_0$ with (1.1). Apply Theorem 2, with $c_1=\kappa_{d-1}-\frac12|S^{d-2}|\varepsilon^2$. $K$ is not a ball because $M_K\ne P_K$. $\square$
+*Theorem 1.* Let $S_0=\sqrt{1-a_1^2}$, $S_1=\sqrt{1-a_0^2}$. By Lemma 8 ($d=3$) or Lemma 9 ($d=4,5,6$) there is $g_0$ with (1.1). Apply Theorem 2 with $\varepsilon=\big(2(\kappa_{d-1}-c_1)/|S^{d-2}|\big)^{1/2}$. $K$ is not a ball because $M_K\ne P_K$. $\square$
 
 *Theorem 3.* Let $d=k+1\in\{3,\dots,6\}$, let $K_0\subset\mathbb R^d$ be a body of Theorem 1, and let $K\subset\mathbb R^n$ be the body of revolution about $\mathbb Re$ with the same meridian. (Its boundary is smooth and has positive curvature.) Let $\dim H=k$, and let $F\supset H$ be a subspace of dimension $k+1$ that contains $e$. The reflection $\pi_F$ in $F$ (identity on $F$, $-1$ on $F^\perp$) maps $K$ onto itself, so $K|F=K\cap F$, and this body is congruent to $K_0$. Therefore $\mathrm{vol}_k(K|H)=\mathrm{vol}_k((K\cap F)|H)=c_2$.
 For $x=x'+x''$, $x'\in F$, $x''\in F^\perp$, the sections of $K$ by $H+x'\pm x''$ have equal volumes, so by the Brunn–Minkowski theorem the section by $H+x'$ is not smaller. So the maximum over $x\in\mathbb R^n$ is the maximum over $x\in F$, which is $M_{K_0}(u)$ for the unit normal $u\in F$ of $H$, and $|\langle u,e\rangle|=\sin\angle(e,H)$. $\square$
@@ -246,26 +246,27 @@ For $x=x'+x''$, $x'\in F$, $x''\in F^\perp$, the sections of $K$ by $H+x'\pm x''
 ## 9. Numerical example in $\mathbb R^3$ (not part of the proof)
 
 `code_A2/example_r3.py` solves (1.1) for $d=3$, $S_0=0.35$, $S_1=0.8$ (residual $10^{-8}$; $\min W_0=0.998$) and forms the bodies $K_{\varepsilon,w_0}$, for which $P_K=\pi$ exactly. The number $(\pi-M_K)/(\pi\varepsilon^2)$, computed directly from (F3), differs from $1$ on this range by at most $1.5\cdot10^{-3}$ for $\varepsilon=0.02$ and by at most $3.7\cdot10^{-4}$ for $\varepsilon=0.01$ (the ratio is $4$, as (3.1) predicts for an even function of $\varepsilon$).
-After four correction steps for $\varepsilon=0.02$ the difference is at most $1.2\cdot10^{-6}$, also at 41 directions that were not used. So this body of constant brightness $\pi$ has maximal sections of area $\pi(1-4\cdot10^{-4})$ for all planes whose normal makes with the axis an angle whose sine is between $0.35$ and $0.8$, up to a relative error $1.2\cdot10^{-6}$ of the difference $c_2-c_1$. The density of its area measure lies in $[0.27,1.73]$, so it is convex. `code_A2/check_limit.py` checks (6.2)–(6.4), (7.2) and the a priori bound for $d=5$ in 40-digit arithmetic at $S=\frac12$. `code_A2/check_second_order.py` checks both formulas of Lemma 2 for $d=3,4,5,6$ with the test function $w=y^3-2y^5$: agreement in 9 and in 5 digits.
+After four correction steps for $\varepsilon=0.02$ the difference is at most $1.2\cdot10^{-6}$, also at 41 directions that were not used. So this body of constant brightness $\pi$ has maximal sections of area $\pi(1-4\cdot10^{-4})$ for all planes whose normal makes with the axis an angle whose sine is between $0.35$ and $0.8$, up to a relative error $1.2\cdot10^{-6}$ of the difference $c_2-c_1$. The density of its area measure lies in $[0.27,1.73]$, so it is convex. `code_A2/check_limit.py` checks (6.2)–(6.4), (7.2) and the a priori bound for $d=5$ in 40-digit arithmetic at $S=\frac12$. `code_A2/check_second_order.py` checks both formulas of Lemma 2 for $d=3,4,5,6$ with the test function $w=y^3-2y^5$: agreement in 9 and in 5 digits. `code_A2/check_linearization.py` compares the formula for $D_w\mathcal M$ in the proof of Lemma 3 (with the kernels $k_\pm$) with a difference quotient of $M_K$ for $d=3,5$: agreement in 9 digits.
 
 ## 10. Remarks
 
 1. *Dimensions $d\ge7$.* Theorem 2 and Lemma 6 hold for all $d$. For even $d$ (1.1) is a system of ordinary differential equations, which can be continued as long as $W\ne0$; numerically (`code_A2/even_dimensions.py`) $W_*^2\ge q_2$ for $0<S\le0.97$ and $d=8,10,12,16,20$. We have no proof for all $d$, so nothing is claimed for $d\ge7$.
    For $d=4$ Theorem 1 is Theorem 1 of `constructor_A.md`; the two proofs are independent of each other.
-2. *What this says about N110.* A proof of uniqueness has to use every direction, also in $\mathbb R^3$: on every compact set of directions that avoids $\pm e$ and $e^\perp$ the two conditions are compatible with $c_1<c_2$, near the ball and with all derivatives under control. For bodies of revolution the obstruction is at $\pm e$ and $e^\perp$ only (Proposition 2 of `constructor_A.md`). In the language of the second-order problem let $V_\varphi(u)=\int_{C_u}(\partial_u\varphi-m_u)^2$, $C_u=S^{d-1}\cap u^\perp$, $m_u$ the mean value of $\partial_u\varphi$ on $C_u$; Lemma V says that smooth odd $\varphi$ with $V_\varphi=$ const are linear. For $3\le d\le6$ let $F$ be odd with $F'=g_*$ on $(0,1)$ (Lemmas 7, 9). Then $\varphi=F(\langle\cdot,e\rangle)$ is smooth outside $\{\pm e\}\cup e^\perp$, it is not linear, and $V_\varphi(u)$ is the same positive constant for all $u\notin\{\pm e\}\cup e^\perp$. So in Lemma V the smoothness of $\varphi$ at the poles and at the equator is essential.
+2. *What this says about N110.* Also in $\mathbb R^3$, and also for smooth bodies near the ball, uniqueness cannot be proved from the directions of a compact set that avoids $\pm e$ and $e^\perp$ alone. For bodies of revolution the obstruction is at $\pm e$ and $e^\perp$ only (Proposition 2 of `constructor_A.md`). In the language of the second-order problem let $V_\varphi(u)=\int_{C_u}(\partial_u\varphi-m_u)^2$, $C_u=S^{d-1}\cap u^\perp$, $m_u$ the mean value of $\partial_u\varphi$ on $C_u$; Lemma V says that smooth odd $\varphi$ with $V_\varphi=$ const are linear. For $3\le d\le6$ let $F$ be odd with $F'=g_*$ on $(0,1)$ (Lemmas 7, 9). Then $\varphi=F(\langle\cdot,e\rangle)$ is smooth outside $\{\pm e\}\cup e^\perp$, it is not linear, and $V_\varphi(u)$ is the same positive constant for all $u\notin\{\pm e\}\cup e^\perp$. So in Lemma V the smoothness of $\varphi$ at the poles and at the equator is essential.
 3. Lemma V and N110 stay open. The attacks (1)–(3) of the task are discussed in Section 8 of `constructor_A.md`.
 
 ## 11. Literature and novelty
 
 * [NRZ13]: "in any dimension $d\ge3$, it is not even known whether the conditions $M_K\equiv c_1$, $P_K\equiv c_2$ are incompatible for $c_1<c_2$." The survey [ANRY] (Problem 1) states the question for $\mathbb R^3$. We found no statement about the two conditions on a part of the sphere (search on 22 December 2026).
 * [NRZ14] constructs in every dimension $d\ge3$ bodies of revolution with $M_K$ constant which are not balls. Their brightness is not constant (it would give a ball, since $M_K=P_K$ for $u\perp e$).
+* J. Haddad, D. Ryabogin, *On convex bodies with constant non-central sections*, arXiv:2605.00299 (2026), use dynamical systems for section problems of bodies of revolution in $\mathbb R^4$ (sections tangent to a ball, no condition on projections).
 * The formulas for $K_H$, $A_H$ and (F5) are from [CSP], where the Nash–Moser theorem was used for the uniqueness question N109. New here: the limiting equation (1.1), its positivity ($W>0$), and the right inverse that is uniform in the small lag.
 
 Verdict: Theorems 1, 2, 3 NEW AS FAR AS WE CAN TELL.
 
 ## 12. Steps an auditor should attack hardest
 
-1. Lemma 2 (second-order expansion; sign and size of the lag). Independent numerical test: Section 9.
+1. Lemma 2 (second-order expansion; sign and size of the lag) and the formula (4.1). Numerical tests: Section 9.
 2. Lemma 4, Step 2: the contraction with constants uniform in $0<\varepsilon<\varepsilon_1$ for every $j$ ($\varepsilon_1$ does not depend on $j$), and Step 4: that every lower-order term contains the factor $\varepsilon$.
 3. Section 5: uniformity of the constants in $\varepsilon$, and the form of the theorem of [SR89].
 4. (6.4) and the bound (6.5); the a priori bound in Lemma 7.
@@ -275,17 +276,17 @@ Verdict: Theorems 1, 2, 3 NEW AS FAR AS WE CAN TELL.
 ## 13. Proposed text for the sheet N110 (section "Our progress"; it replaces the text proposed in `constructor_A.md`)
 
 ```latex
-\item[(iv)] \emph{Almost all directions.} The two conditions are compatible with $c_1<c_2$ outside a set of directions of arbitrarily small measure, also in $\R^3$. Let $3\le d\le6$, $e\in S^{d-1}$, $0<a_0<a_1<1$. There are convex
-bodies of revolution $K\subset\R^d$ with the axis $\R e$, not balls, with $C^\infty$ boundary and arbitrarily close to the unit ball in $C^\infty$, such that $P_K\equiv c_2$ on $S^{d-1}$ and $M_K(u)=c_1<c_2$ for all $u$
+\item[(iv)] \emph{Almost all directions.} The two conditions are compatible with $c_1<c_2$ outside a set of directions of arbitrarily small measure, also in $\R^3$. Let $3\le d\le6$, $e\in S^{d-1}$, $0<a_0<a_1<1$, and let $c_2$ be the volume of the unit ball of $\R^{d-1}$. For every $c_1<c_2$ close enough to $c_2$ there are convex
+bodies of revolution $K\subset\R^d$ with the axis $\R e$, not balls, with $C^\infty$ boundary, close to the unit ball in $C^\infty$, such that $P_K\equiv c_2$ on $S^{d-1}$ and $M_K(u)=c_1$ for all $u$
 with $a_0\le|\langle u,e\rangle|\le a_1$. For $u=\pm e$ and $u\perp e$ one has $M_K(u)=P_K(u)$ for every body of revolution, so these directions cannot be included. In $\R^n$, $n>k$, the same holds for sections and projections
 of dimension $k$, $2\le k\le5$. \emph{Idea of the proof.} The odd part of $(\text{principal radius})^{d-1}$ as a function of the latitude of the normal is free if $P_K$ is constant. For bodies at the distance $\varepsilon$ from
 the ball, $M_K=c_2-\varepsilon^2(\cdots)$, and the second-order coefficient is constant if $\operatorname{Var}_t g(St)=(1-S^2)^{-1}$, where $t\in[0,1]$ has a density proportional to $(1-t^2)^{(d-4)/2}$. This Volterra equation has a solution $g$ on
 $0<S<1$ for which $W(S)=g(S)-\operatorname{E}g(St)$ has no zero. $\varepsilon W$ is, up to a factor, the difference of the latitudes of the normals at the two ends of the largest section; since it does not vanish, the linearization of the exact equation is a difference equation with
-a step of order $\varepsilon$ in a fixed direction, with a right inverse that is bounded uniformly in $\varepsilon$, and the Nash--Moser theorem gives exact solutions. The question itself, and \emph{Lemma V}, stay open: a proof of uniqueness has to use every direction.
+a step of order $\varepsilon$ in a fixed direction, with a right inverse that is bounded uniformly in $\varepsilon$, and the Nash--Moser theorem gives exact solutions. The question itself, and \emph{Lemma V}, stay open.
 ```
 
 Bibliography: [ANRY] M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *Analysis and geometry near the unit ball: proofs, counterexamples and open questions* (survey, 2023). [Ham82] R. S. Hamilton, *The inverse function theorem of Nash and Moser*, Bull. Amer. Math. Soc. 7 (1982), 65–222. [NRZ13] F. Nazarov, D. Ryabogin, A. Zvavitch, *Non-uniqueness of convex bodies with prescribed volumes of sections and projections*, Mathematika 59 (2013), 213–221. [NRZ14] F. Nazarov, D. Ryabogin, A. Zvavitch, *An asymmetric convex body with maximal sections of constant volume*, J. Amer. Math. Soc. 27 (2014), 43–68. [SR89] X. Saint Raymond, *A simple Nash–Moser implicit function theorem*, Enseign. Math. (2) 35 (1989), 217–226.
 
 ## 14. Code
 
-In `code_A2/`, each with its output: `check_second_order.py` (Lemma 2), `check_limit.py` (formulas (6.2)–(6.4), (7.2)), `example_r3.py` (the example of Section 9), `even_dimensions.py` (Remark 1). They are evidence, not part of the proof.
+In `code_A2/`, each with its output: `check_second_order.py` (Lemma 2), `check_linearization.py` (Lemma 3), `check_limit.py` (formulas (6.2)–(6.4), (7.2)), `example_r3.py` (the example of Section 9), `even_dimensions.py` (Remark 1). They are evidence, not part of the proof.

@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+N053, third attack, supplement (constructor A2), version 1. Time: 11:27 PT, 22 December 2026.
+md5 of constructor_A2.md: 1279cd65a3b47b59c917a89c8589f78c
+
+Claim (complete proof, not yet audited):
+Theorem 6. nu AD-regular, unbounded support, constant densities of all orders. Then gamma is not identically 0; if gamma has no pole, it is a non-constant entire function of exponential type.
+Corollary 7. mu AD-regular, T_K bounded, not UR => mu has a uniformly non-flat blow-up limit for which gamma is entire, of exponential type, not constant.
+NOT claimed: exclusion of non-constant entire gamma. N053 stays open.
+Depends on constructor_A.md (Lemma 3.1, Lemma 5.1, Theorem 2, Theorem 3, Corollary 5).
+Weakest points: Lemma 4.2 (two branches with the same (C,g)), Section 4.3 (signs and branches).

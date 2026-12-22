@@ -10,7 +10,6 @@ s=1.40 k=0.90 k_c=1.20 tau=-0.150  Delta=-0.12170136  I(c): -0.12181041 -0.12176
 d=3 s=1.05 k=0.980 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-7.858e-02  min over l=1..40, xi of M_l/size: 2.992
 d=3 s=1.05 k=1.425 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.506e-02  min over l=1..40, xi of M_l/size: 2.037
 d=3 s=1.05 k=1.850 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.194e-04  min over l=1..40, xi of M_l/size: 1.377
-d=3 s=1.05 k=1.950 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 3e-12  M_0(i tau)/(Delta|S|/4pi)=73723073983850.703125  M_0(0)=-1.101e-04  min over l=1..40, xi of M_l/size: 1.257
 d=3 s=1.05 k=1.925 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-11  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.808e-05  min over l=1..40, xi of M_l/size: 1.286
 d=3 s=1.05 k=1.920 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.805e-05  min over l=1..40, xi of M_l/size: 1.292
 d=3 s=1.20 k=0.830 k_c=1.60: |M_l/beta_l|(i tau), l=1,2,6 <= 3e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-5.687e-02  min over l=1..40, xi of M_l/size: 3.250
@@ -43,11 +42,10 @@ d=3 s=1.49 k=0.970 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 7e-13  M_0(i tau)/(
 d=3 s=1.49 k=1.070 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.556e-04  min over l=1..40, xi of M_l/size: 2.422
 d=3 s=1.49 k=1.265 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-3.048e-03  min over l=1..40, xi of M_l/size: 2.018
 d=3 s=1.49 k=1.480 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-8.545e-03  min over l=1..40, xi of M_l/size: 1.655
-== d=3: 36 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 1.257
+== d=3: 35 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 1.286
 d=4 s=1.05 k=0.980 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.520e-01  min over l=1..40, xi of M_l/size: 6.135
 d=4 s=1.05 k=1.425 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-3.086e-02  min over l=1..40, xi of M_l/size: 4.420
 d=4 s=1.05 k=1.850 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.624e-04  min over l=1..40, xi of M_l/size: 2.834
-d=4 s=1.05 k=1.950 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-13  M_0(i tau)/(Delta|S|/4pi)=73723073983850.750000  M_0(0)=-2.466e-04  min over l=1..40, xi of M_l/size: 2.547
 d=4 s=1.05 k=1.925 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 6e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-6.262e-05  min over l=1..40, xi of M_l/size: 2.616
 d=4 s=1.05 k=1.920 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 3e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-4.020e-05  min over l=1..40, xi of M_l/size: 2.630
 d=4 s=1.20 k=0.830 k_c=1.60: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.125e-01  min over l=1..40, xi of M_l/size: 6.881
@@ -80,11 +78,10 @@ d=4 s=1.49 k=0.970 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(
 d=4 s=1.49 k=1.070 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-3.573e-04  min over l=1..40, xi of M_l/size: 5.715
 d=4 s=1.49 k=1.265 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-7.329e-03  min over l=1..40, xi of M_l/size: 4.614
 d=4 s=1.49 k=1.480 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.181e-02  min over l=1..40, xi of M_l/size: 3.555
-== d=4: 36 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 2.547
+== d=4: 35 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 2.616
 d=5 s=1.05 k=0.980 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.243e-01  min over l=1..40, xi of M_l/size: 10.628
 d=5 s=1.05 k=1.425 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-4.649e-02  min over l=1..40, xi of M_l/size: 8.068
 d=5 s=1.05 k=1.850 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-4.036e-04  min over l=1..40, xi of M_l/size: 5.049
-d=5 s=1.05 k=1.950 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-12  M_0(i tau)/(Delta|S|/4pi)=73723073983850.640625  M_0(0)=-3.813e-04  min over l=1..40, xi of M_l/size: 4.357
 d=5 s=1.05 k=1.925 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 6e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-9.669e-05  min over l=1..40, xi of M_l/size: 4.523
 d=5 s=1.05 k=1.920 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-6.206e-05  min over l=1..40, xi of M_l/size: 4.557
 d=5 s=1.20 k=0.830 k_c=1.60: |M_l/beta_l|(i tau), l=1,2,6 <= 3e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.677e-01  min over l=1..40, xi of M_l/size: 12.196
@@ -117,11 +114,10 @@ d=5 s=1.49 k=0.970 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(
 d=5 s=1.49 k=1.070 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 8e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-5.603e-04  min over l=1..40, xi of M_l/size: 10.677
 d=5 s=1.49 k=1.265 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.164e-02  min over l=1..40, xi of M_l/size: 8.612
 d=5 s=1.49 k=1.480 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-3.512e-02  min over l=1..40, xi of M_l/size: 6.474
-== d=5: 36 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 4.357
+== d=5: 35 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 4.523
 d=6 s=1.05 k=0.980 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.806e-01  min over l=1..40, xi of M_l/size: 16.317
 d=6 s=1.05 k=1.425 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-5.875e-02  min over l=1..40, xi of M_l/size: 11.876
 d=6 s=1.05 k=1.850 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-5.149e-04  min over l=1..40, xi of M_l/size: 6.917
-d=6 s=1.05 k=1.950 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 3e-13  M_0(i tau)/(Delta|S|/4pi)=73723073983850.593750  M_0(0)=-4.874e-04  min over l=1..40, xi of M_l/size: 5.954
 d=6 s=1.05 k=1.925 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.235e-04  min over l=1..40, xi of M_l/size: 6.184
 d=6 s=1.05 k=1.920 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-7.928e-05  min over l=1..40, xi of M_l/size: 6.231
 d=6 s=1.20 k=0.830 k_c=1.60: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.109e-01  min over l=1..40, xi of M_l/size: 19.103
@@ -154,11 +150,10 @@ d=6 s=1.49 k=0.970 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(
 d=6 s=1.49 k=1.070 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-7.229e-04  min over l=1..40, xi of M_l/size: 17.264
 d=6 s=1.49 k=1.265 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.509e-02  min over l=1..40, xi of M_l/size: 13.427
 d=6 s=1.49 k=1.480 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-4.580e-02  min over l=1..40, xi of M_l/size: 9.542
-== d=6: 36 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 5.954
+== d=6: 35 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 6.184
 d=8 s=1.05 k=0.980 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-3.145e-01  min over l=1..40, xi of M_l/size: 29.293
 d=8 s=1.05 k=1.425 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-6.648e-02  min over l=1..40, xi of M_l/size: 19.032
 d=8 s=1.05 k=1.850 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-5.874e-04  min over l=1..40, xi of M_l/size: 10.673
-d=8 s=1.05 k=1.950 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-13  M_0(i tau)/(Delta|S|/4pi)=73723073983850.515625  M_0(0)=-5.570e-04  min over l=1..40, xi of M_l/size: 9.166
 d=8 s=1.05 k=1.925 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.411e-04  min over l=1..40, xi of M_l/size: 9.526
 d=8 s=1.05 k=1.920 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-9.055e-05  min over l=1..40, xi of M_l/size: 9.599
 d=8 s=1.20 k=0.830 k_c=1.60: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.377e-01  min over l=1..40, xi of M_l/size: 35.473
@@ -191,11 +186,10 @@ d=8 s=1.49 k=0.970 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 3e-13  M_0(i tau)/(
 d=8 s=1.49 k=1.070 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 4e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-8.356e-04  min over l=1..40, xi of M_l/size: 32.919
 d=8 s=1.49 k=1.265 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.751e-02  min over l=1..40, xi of M_l/size: 23.705
 d=8 s=1.49 k=1.480 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-5.339e-02  min over l=1..40, xi of M_l/size: 15.202
-== d=8: 36 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 9.166
+== d=8: 35 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 9.526
 d=12 s=1.05 k=0.980 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.649e-01  min over l=1..40, xi of M_l/size: 43.336
 d=12 s=1.05 k=1.425 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-3.512e-02  min over l=1..40, xi of M_l/size: 24.755
 d=12 s=1.05 k=1.850 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-3.120e-04  min over l=1..40, xi of M_l/size: 13.795
-d=12 s=1.05 k=1.950 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-12  M_0(i tau)/(Delta|S|/4pi)=73723073983851.015625  M_0(0)=-2.961e-04  min over l=1..40, xi of M_l/size: 11.821
 d=12 s=1.05 k=1.925 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 9e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-7.500e-05  min over l=1..40, xi of M_l/size: 12.292
 d=12 s=1.05 k=1.920 k_c=1.90: |M_l/beta_l|(i tau), l=1,2,6 <= 5e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-4.812e-05  min over l=1..40, xi of M_l/size: 12.388
 d=12 s=1.20 k=0.830 k_c=1.60: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-1.253e-01  min over l=1..40, xi of M_l/size: 56.198
@@ -228,4 +222,4 @@ d=12 s=1.49 k=0.970 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 3e-13  M_0(i tau)/
 d=12 s=1.49 k=1.070 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 1e-12  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-4.491e-04  min over l=1..40, xi of M_l/size: 50.676
 d=12 s=1.49 k=1.265 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-9.438e-03  min over l=1..40, xi of M_l/size: 31.936
 d=12 s=1.49 k=1.480 k_c=1.02: |M_l/beta_l|(i tau), l=1,2,6 <= 2e-13  M_0(i tau)/(Delta|S|/4pi)=1.000000  M_0(0)=-2.884e-02  min over l=1..40, xi of M_l/size: 19.687
-== d=12: 36 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 11.821
+== d=12: 35 parameter pairs, 0 non-positive values of M_l (l>=1), smallest ratio 12.292

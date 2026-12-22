@@ -18,6 +18,7 @@ def report(name, V):   # V: vertices of the closed upper half from -E to E, cloc
     a = sum(I(lo, hi) for lo, hi in zip(ang[:-1], ang[1:])); ed = np.diff(F, axis=0); cr = [ed[i][0] * ed[(i + 1) % len(ed)][1] - ed[i][1] * ed[(i + 1) % len(ed)][0] for i in range(len(ed))]
     dist = min(abs(p[0] * e[1] - p[1] * e[0]) / np.hypot(*e) for p, e in zip(F[:-1], ed)); g = np.linspace(-np.pi / 2, np.pi / 2, 2001); R = np.array([rho(t) for t in g]); Rp = np.array([rho(t + np.pi / 2) for t in g])
     six = min(b - beta(min(x, MS)) for x, b in zip(R, Rp)); L = np.interp(np.log(r0), T[:, 0], T[:, 1])
+    if name.startswith('mu') and (max(cr) > 1e-4 or abs(per / (2 * np.pi) - 1) > 3e-5): return      # spoiled by the rounding of the coordinates
     print('%s: rho0 %.5f  perimeter/(2 pi) %.7f  a(S) %.5f  table L %.4f  a(S)-L %.4f | convex (max cross %.1e), min edge distance %.4f, rho in [%.4f,%.4f], min of rho(r+90)-beta(rho(r)) %.1e' % (name, r0, per / (2 * np.pi), a, L, a - L, max(cr), dist, R.min(), R.max(), six))
 for r0 in (1.14, 1.15, 1.17, 1.19, 1.205, MS - 1e-9):     # rhombus-like: right half is a segment A0E, left half A0, W, -E with W on the prolongation of the edge through E
     for re in ([beta(r0) + 1e-9] if r0 < MS - 1e-6 else [1.]):
@@ -26,3 +27,19 @@ for r0 in (1.14, 1.15, 1.17, 1.19, 1.205, MS - 1e-9):     # rhombus-like: right 
         lo, hi = 0., 2.
         for _ in range(200): m = (lo + hi) / 2; lo, hi = (m, hi) if f(m) < 0 else (lo, m)
         report('t=%.4f' % lo, [[-re, 0], [-(re + lo * d[0]), lo * d[1]], [0, r0], [re, 0]])
+
+print('optimized polygons (search_lower.py; coordinates rounded, last free coordinate adjusted to the perimeter)')
+import re, ast
+def fix(V):   # scale the vertex of largest norm different from A0 and +-E slightly to restore the perimeter 2 pi
+    V = [np.array(v, float) for v in V]; per = lambda W: sum(np.hypot(*(b - a)) for a, b in zip(W[:-1], W[1:])) - np.pi; k = max((i for i in range(1, len(V) - 1) if abs(V[i][0]) > 1e-9), key=lambda i: np.hypot(*V[i])); lo, hi = .99, 1.01
+    for _ in range(100):
+        m = (lo + hi) / 2; W = [v.copy() for v in V]; W[k] *= m
+        if per(W) < 0: lo = m
+        else: hi = m
+    W = [v.copy() for v in V]; W[k] *= lo; return [w for i, w in enumerate(W) if i == 0 or np.hypot(*(w - W[i - 1])) > 2e-3 or i == len(W) - 1]
+for fn, lab in (('/tmp/searchL.txt', 'mu .56'), ('/tmp/searchL2.txt', 'mu .56'), ('/tmp/searchL63a.txt', 'mu .63'), ('/tmp/searchL63b.txt', 'mu .63')):
+    for ln in open(fn):
+        m = re.match(r'rho0 (\S+).*?(\[\[.*\]\])', ln)
+        if m and float(m[1]) in (1.0, 1.06, 1.1, 1.12, 1.13, 1.14, 1.16, 1.18):
+            try: report(lab, fix(ast.literal_eval(m[2])))
+            except Exception as ex: print(lab, m[1], 'skipped', ex)

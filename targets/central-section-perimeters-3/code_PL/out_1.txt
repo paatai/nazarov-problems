@@ -1,0 +1,18 @@
+# nodes 491 (m=245), lambda 32 values in [0.40,4.40], b1=0.0001, goal slack 0.0000
+rho0 [1.10000,1.10100] L -1.6088 -1.6148 : smallest slack 0.0039 at R=1.1557 r*=64.53 lam=1.56  evals 1478 ok
+rho0 [1.10100,1.10200] L -1.6148 -1.6207 : smallest slack 0.0043 at R=1.1562 r*=64.53 lam=1.43  evals 1478 ok
+rho0 [1.10200,1.10300] L -1.6207 -1.6267 : smallest slack 0.0025 at R=1.1567 r*=64.95 lam=1.05  evals 1476 ok
+rho0 [1.10300,1.10400] L -1.6267 -1.6326 : smallest slack 0.0050 at R=1.1572 r*=64.95 lam=1.05  evals 1476 ok
+rho0 [1.10400,1.10500] L -1.6326 -1.6386 : smallest slack 0.0082 at R=1.1577 r*=65.38 lam=3.24  evals 1480 ok
+rho0 [1.10500,1.10600] L -1.6386 -1.6446 : smallest slack 0.0031 at R=1.1582 r*=65.38 lam=0.92  evals 1476 ok
+rho0 [1.10600,1.10700] L -1.6446 -1.6505 : smallest slack 0.0072 at R=1.1587 r*=65.38 lam=0.92  evals 1476 ok
+rho0 [1.10700,1.10800] L -1.6505 -1.6565 : smallest slack 0.0113 at R=1.1592 r*=65.38 lam=0.92  evals 1476 ok
+rho0 [1.10800,1.10900] L -1.6565 -1.6624 : smallest slack 0.0077 at R=1.1425 r*=61.52 lam=3.24  evals 1476 ok
+rho0 [1.10900,1.11000] L -1.6624 -1.6684 : smallest slack 0.0038 at R=1.1431 r*=62.38 lam=3.24  evals 1476 ok
+rho0 [1.11000,1.11100] L -1.6684 -1.6744 : smallest slack 0.0040 at R=1.1438 r*=62.38 lam=3.24  evals 1476 ok
+rho0 [1.11100,1.11200] L -1.6744 -1.6803 : smallest slack 0.0024 at R=1.1445 r*=61.52 lam=2.08  evals 1480 ok
+rho0 [1.11200,1.11300] L -1.6803 -1.6863 : smallest slack 0.0070 at R=1.1517 r*=64.10 lam=1.43  evals 1236 ok
+rho0 [1.11300,1.11400] L -1.6863 -1.6922 : smallest slack 0.0009 at R=1.1523 r*=63.67 lam=1.56  evals 1232 ok
+rho0 [1.11400,1.11500] L -1.6922 -1.6982 : smallest slack 0.0012 at R=1.1529 r*=63.67 lam=1.17  evals 1234 ok
+rho0 [1.11500,1.11600] L -1.6982 -1.7042 : smallest slack 0.0026 at R=1.1535 r*=64.10 lam=3.24  evals 1234 ok
+rho0 [1.11600,1.11700] L -1.7042 -1.7101 : smallest slack 0.0020 at R=1.1541 r*=64.10 lam=0.92  evals 1230 ok

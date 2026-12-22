@@ -24,13 +24,11 @@ R = (R_+ u E) x (R_+ u Sigma).
 ## 1. Opposite direction: counterexamples by rearrangement (09:40-10:20)
 
 Idea: the conditions see only the distributions of |f|, |f^| on R_-, so blocks can be moved.
-- Gaussian atoms (time-frequency shifts with arbitrary coefficients and random signs, well separated): an atom in the
-  third quadrant Q3 costs measure ~ w (log 1/s)^{1/2} in time and ~ w^{-1} (log 1/s)^{1/2} in frequency at level s. For
-  orders p, q one needs w^2 log(1/s)^{...}: precisely, time leak e^{-pi (d/w)^2} <= e^{-eps t^p} and frequency leak
-  e^{-pi (w d')^2} <= e^{-eps t^q} with d, d' <= t force t^2 >= d d' >~ t^{(p+q)/2}, i.e. p + q <= 4. But
-  1/p + 1/q < 1 means p + q < pq <= ((p+q)/2)^2, so p + q > 4. **No atom can sit in Q3 at deep levels**, whatever the
-  arrangement; atoms in Q2/Q4 leak Gaussian tails across the axes. So rearranging atoms cannot beat order 2 on both sides.
-  [elementary; it only excludes constructions without cancellation]
+- Gaussian atoms (time-frequency shifts with arbitrary coefficients and random signs, well separated): every atom, wherever
+  it sits, has level sets {|f| > s}, {|f^| > s} on R_- of measure ~ c (log 1/s)^{1/2} (bulk or tail). But 1/p + 1/q < 1 forces
+  max(p,q) > 2, and the side of that order allows only (log 1/s)^{1/max(p,q)}. So separated atoms fail at deep levels,
+  whatever the signs and positions: rearranging blocks is not enough, a counterexample needs cancellation between
+  overlapping pieces. [elementary]
 - Far islands for (a) at one scale: with E = (-a,0) u E_1, Sigma = (-b,0) u Sigma_1, the leak of the near corner (-a,-b)
   runs along the hyperbola (x+a)(xi+b) = ab, branch x < -a, xi < -b (this is the phase of (1+z/a)^{i lambda} used in the
   paper's sharpness proof). A product set of finite measure covers only a bounded part of this branch, and the parts near

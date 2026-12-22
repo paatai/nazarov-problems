@@ -8,7 +8,7 @@ Let s be an open path with n sites from 0. One shows that, outside an event of p
 in such a way that the changes at different places can be combined. There are four kinds of places:
 bump (gives two more sites, the end of the path pays), free turn, flexible box of fixed side K_0, free region of large fixed side K.
 A free region is a region in which s leaves some slack compared with the longest possible trace. A path without the first three kinds of places and without free regions would have to be
-    10|(almost) a longest trace in most K-squares, but longest traces have a positive density of flexible boxes. This contradiction is a comparison of two linear rates, lambda^h < lambda; no estimate for the
+(almost) a longest trace in most K-squares, but longest traces have a positive density of flexible boxes. This contradiction is a comparison of two linear rates, lambda^h < lambda; no estimate for the
 event "0 is in a finite cluster" or for fjords is needed, because the squares visited by s are controlled by a union bound over connected sets of squares.
 
 ## Order of the lemmas
@@ -18,7 +18,7 @@ event "0 is in a finite cluster" or for fjords is needed, because the squares vi
 3. (Filling.) For small q the sites without closed neighbours contain a giant connected set in most K-squares (contours of closed sites and their neighbours). By 2 a path without bumps and free turns that visits
    such a square covers at least 0.65 of it.
 4. (Re-linking along the boundary of a domain.) Extension of the re-linking lemma of part 1 from a square to a domain made of blocks of side 40, once with the domain inside, once with the domain outside
-    20|   (then the two unbounded parts of the path inside the domain have only one end each on the boundary). Only O(1) layers at the boundary are used, and they must be open.
+   (then the two unbounded parts of the path inside the domain have only one end each on the boundary). Only O(1) layers at the boundary are used, and they must be open.
 5. (Domains with open boundary.) In a typical K-square Q there are domains R' in R in Q, |Q \ R'| <= 16 theta K^2, whose boundary layers of width 40 are open: remove the clusters of bad blocks that touch the boundary.
 6. (All lengths.) Let m(Q) be the longest open trace in Q. With 4 for the complement of R' one obtains one path z inside R with |z| >= m(Q) - 16 theta K^2 between two fixed neighbouring sites. Fully open squares
    of side 1000 serve as adjusters (fingers): all even lengths between 0.05 K^2 and |z| - O(1) are possible, each in at least two ways. With 4 for R: if |s cap R| is between 0.1 K^2 and |z| - O(1), R is free for s.

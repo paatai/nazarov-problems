@@ -8,7 +8,7 @@ Prove the re-linking property with a boundary layer of thickness t = O(1) (indep
 sites that are used must be open, and open layers of constant thickness are what the contour argument gives when q is small. Both versions are needed for (Sat): domain inside (all strands full) and domain
 outside (two half strands with one port each). Then Sections 2, 5, 6, 7 of part 2 carry over almost word for word, with the filling lemma of Section 3 below.
 
-    10|## 1. Re-linking, d >= 3: pieces, ports, valid pairs
+## 1. Re-linking, d >= 3: pieces, ports, valid pairs
 - Cut every strand of s in the cube; what remains outside are pieces. Each piece has two ports on the boundary, except the first and the last piece, which have one. A link between two ports is *valid* if they belong to
   different pieces. If one only ever uses valid links, no cycle is closed, so no mergers are needed. (After a link two pieces become one piece, again with at most two ports.)
 - Of three consecutive ports a, b, c on a line at least one of (a,b), (b,c) is valid. Greedy along a line a_1, a_2, ...: link (a_i,a_{i+1}) if valid (go on with i+2); otherwise leave a_i, link (a_{i+1},a_{i+2}) (go on with
@@ -17,7 +17,7 @@ outside (two half strands with one port each). Then Sections 2, 5, 6, 7 of part 
 - Attempt: (0) follow the ORIGINAL strands in N_1 = boundary sites on strata of codimension >= 2 or adjacent to them, until they leave N_1; strands that stay in N_1 are kept (as in d = 2). (1) Greedy linking on the plates
   [2,K-3]^{d-1} of the faces, then one step inward. (2) Now the ports sit on the boundary of the cube with side K-2, dense only on its strata of codimension >= 2, sparse on its faces. Go from the highest codimension
   down: greedy along the lines of the stratum; a remaining port of codimension k links with, or moves to, one of its k neighbours of codimension k-1 (at most one forbidden partner). For d = 3 the only conflicts that I
-    20|  could not exclude by hand are at the 8 vertices (hexagon c^1,c^2,c^3,x^1,x^2,x^3 around a vertex) and single-site strands on the edge lines. For d = 3 a finite computer check at a vertex block (as Lemma 5.5 of part 1)
+  could not exclude by hand are at the 8 vertices (hexagon c^1,c^2,c^3,x^1,x^2,x^3 around a vertex) and single-site strands on the edge lines. For d = 3 a finite computer check at a vertex block (as Lemma 5.5 of part 1)
   looks possible.
 
 ## 2. Re-linking by hypercubes (promising for all d)
@@ -27,7 +27,7 @@ For P = all vertices this is a theorem of J. Fink (J. Combin. Theory Ser. B 97 (
 For general P: if the complement of P can be paired by edges of the hypercube, add these edges to M and apply Fink's theorem. For the other sets one needs an induction on d in the style of Fink. d = 2 is trivial; d = 3 and 4 can be checked by computer (not done).
 Use: treat the tiles one after the other. In a tile with ports P, some pieces have both ends in P, the others lead elsewhere; pair the latter ones arbitrarily (virtual pairs) and apply (H_d). After removal of the virtual pairs no cycle is
 closed if there is at least one virtual pair. If there is none, leave one link open, move its two ends inward and use them as ports of the next layer. If |P| is odd, one port moves inward. Kept strands inside a tile are forbidden sites; this has to be built into (H_d).
-    30|
+
 ## 3. (Sat), d >= 3, q small: filling lemma in every dimension [proved here]
 Bumps and free turns as in part 2 (they live in 2-planes). In d = 2 a vacancy (open, no closed neighbour, not in s, next to s) has all four neighbours in s. In d >= 3 this is false, and a vacancy may be next to an
 empty region, so the argument of Lemma 3.3 of part 2 does not carry over. Replacement:
@@ -45,5 +45,5 @@ through the good blocks until it touches s. So |s cap Q| >= c_d K^d in a typical
 
 ## 4. Sparse laws, every d >= 3 (alternative to (R_d))
 P(w_0 != min) small. Keep the sites of positive weight z_1,...,z_m of a maximal path in their order and choose the segments between them anew, at random among shortest paths; two such segments with typical length xi meet with probability of
-    40|order xi^{2-d}, so the Lovasz local lemma should give exponentially many disjoint choices. Weight does not decrease and the length does not increase. Difficulty: positive sites at small distance from each other (keep the old path near them), and
+order xi^{2-d}, so the Lovasz local lemma should give exponentially many disjoint choices. Weight does not decrease and the length does not increase. Difficulty: positive sites at small distance from each other (keep the old path near them), and
 the additional free sites needed to restore the length n.

@@ -1,0 +1,2 @@
+seed 1 cases 150 : log(cost ratio)-log(bound) <= -3.4817 ; log(||v'||/||v||)-log(bound) <= -3.4796
+seed 2 cases 150 : log(cost ratio)-log(bound) <= -3.4678 ; log(||v'||/||v||)-log(bound) <= -3.4678

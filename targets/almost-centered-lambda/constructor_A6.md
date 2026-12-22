@@ -174,3 +174,4 @@ Hostile audit (`audit_hostile_A6.md`) and blind reconstruction (`blind_reconstru
 - E5. By linear invariance the Theorem holds for ellipsoids in ℝ³.
 - E6 (from the blind reconstruction, Section 2). Another walk gives Lemma B with explicit constants. Let δ(x) be the distance from x to Y. The jump is uniform in B(x,δ(x)/2) if δ(x) > 2s, and uniform in B(x,3s) if s < δ(x) ≤ 2s; if δ(x) ≤ s, the walk makes two jumps of radius Λs. The occupation measure of this walk is at least s/(216d) times the uniform distribution on every B(y,s), y ∈ Y. No parameter c_* is needed, and C₄ = max(4,2Λ), C₅ = 11, C₆ = 12, c₄ = η/432 are possible.
 - E7. The status line "not yet audited" refers to the time of writing. The result is item (xvii) of the sheet N029.
+- E8 (22 December 2026, 11:27 PT). §7, item 1, and §9: the case n ≥ 4 is settled in `constructor_A7.md`, by another summation over the places; the order is λ for every n ≥ 3.

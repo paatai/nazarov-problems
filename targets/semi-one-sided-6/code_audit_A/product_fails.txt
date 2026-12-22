@@ -1,0 +1,21 @@
+Part 1: beta=0.2, l=50 (M=10), T=240, arcs I_1=[0,1/12] (period 240), I_2=[1/2,7/12] (period 480), rest: period 5760
+  J=2 s=1:  log of the largest eigenvalue 5.1566, limit formula 5.7568
+  J=2 s=2:  log of the largest eigenvalue 5.4120, limit formula 5.7673
+  J=2 s=4:  log of the largest eigenvalue 5.8191, limit formula 5.7674
+  J=2 s=6:  log of the largest eigenvalue 5.8592, limit formula 5.7675
+  J=2 s=9:  log of the largest eigenvalue 5.9101, limit formula 5.7675
+  J=4 s=1:  log of the largest eigenvalue 2.8345, limit formula 3.1585
+  J=4 s=2:  log of the largest eigenvalue 4.5208, limit formula 4.8488
+  J=4 s=4:  log of the largest eigenvalue 5.5910, limit formula 5.7674
+  J=4 s=6:  log of the largest eigenvalue 5.8067, limit formula 5.7675
+  J=4 s=9:  log of the largest eigenvalue 5.8612, limit formula 5.7675
+Part 2: gain per step c = max_J log(Gamma_g(J)/Gamma_g(floor((1-1/Q)J)))/M for the comb density beta=1/10, and the lower bound of the proof
+  Q=2: c = 0.3096, 0.3047, 0.3022 (J = 39, 77, 153), proof uses c_Q = 1/(15Q) = 0.0333
+     tau=2, log C=1: A=28, log H=1.04e+05, M=1.38e+07: n/M=0.0036, log(product)/M >= 8.03 > 2.00 = (n log C)/M+tau
+     tau=5, log C=3: A=48, log H=4.61e+05, M=6.11e+07: n/M=0.0025, log(product)/M >= 14.00 > 5.01 = (n log C)/M+tau
+  Q=4: c = 0.1409, 0.1343, 0.1310 (J = 33, 65, 133), proof uses c_Q = 1/(15Q) = 0.0167
+     tau=2, log C=1: A=63, log H=1.41e+06, M=4.32e+08: n/M=0.0014, log(product)/M >= 8.01 > 2.00 = (n log C)/M+tau
+     tau=5, log C=3: A=108, log H=5.96e+06, M=1.82e+09: n/M=0.0010, log(product)/M >= 13.84 > 5.00 = (n log C)/M+tau
+  Q=10: c = 0.0621, 0.0543, 0.0507 (J = 21, 61, 121), proof uses c_Q = 1/(15Q) = 0.0067
+     tau=2, log C=1: A=159, log H=2.7e+07, M=2.13e+10: n/M=0.0005, log(product)/M >= 7.90 > 2.00 = (n log C)/M+tau
+     tau=5, log C=3: A=278, log H=1.14e+08, M=8.97e+10: n/M=0.0003, log(product)/M >= 13.86 > 5.00 = (n log C)/M+tau

@@ -81,3 +81,4 @@ For superharmonic $f$ this is the additivity of the Riesz measure. With it, the 
 - E2 (remark of the blind reconstruction). In Theorem 1 one may take $\lambda_0=1$: for $\lambda_0<\lambda\le1$ use $\beta(\lambda_0)$, since $g$ increases with $\lambda$.
 - E3. The status line "not yet audited" refers to the time of writing. The result is item (xv) of the sheet N029.
 - E4 (22 December 2026, 09:39 PT). §5: for n = 3 the missing step is proved in `constructor_A6.md` (Lemma B there), and the order is λ for all f. For n ≥ 4 the last sentence of §5 stays true.
+- E5 (22 December 2026, 11:27 PT). §5 and E4: the order at the endpoint is λ for all f and every n ≥ 3, `constructor_A7.md`.

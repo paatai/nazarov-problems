@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/maximal-sections-projections (problem N110), second report. Main proof complete: 22 December 2026, 11:14 PT.
+
+1. Theorem 1. For 3 <= d <= 6, in particular in R^3: let 0 < a_0 < a_1 < 1 and let c_2 be the volume of the unit ball of R^(d-1). For every c_1 < c_2 close enough to c_2 there are smooth convex bodies of
+   revolution K in R^d (axis Re), not balls, close to the unit ball in C^infinity, with P_K = c_2 for all directions and M_K(u) = c_1 for all u with a_0 <= |<u,e>| <= a_1. So both conditions of Bonnesen's question hold, with c_1 < c_2,
+   outside a set of directions of arbitrarily small measure, in the dimension of the original question.
+2. Theorem 2 (all d >= 3). Every solution g of the second-order equation Var_t g(St) = 1/(1-S^2) on [S_0,S_1] (t in [0,1] with density c_d (1-t^2)^((d-4)/2)) with g(S) - E g(St) without
+   zeros gives exact bodies with P_K constant and M_K constant for S_0 <= sqrt(1-<u,e>^2) <= S_1.
+3. Theorem 3. The same for sections and projections of dimension k, 2 <= k <= 5, in every R^n, n > k.
+
+Not claimed: N110 itself, Lemma V, hyperplane sections in R^d, d >= 7. constructor_A.md (R^4, another proof) is unchanged.
+
+md5 of constructor_A2.md: 4e6fb612d4a3fa2815ff8188c901de4b

@@ -8,6 +8,7 @@ For lam in a cell [la, lb] every statement  "E f <= m0"  is proved by a certific
 The multipliers come from a linear program in floating point; the inequality is then verified in ball arithmetic (python-flint) by adaptive
 subdivision with first order Taylor forms.  Only the ball arithmetic counts for the proof.
 """
+import json
 import math
 import sys
 import time
@@ -48,7 +49,7 @@ CP = {p: c_p(N, p) for p in PS}
 
 class Cell:
     def __init__(q, la, lb):
-        q.la, q.lb = arb(la), arb(lb)
+        q.la, q.lb, q.log = arb(la), arb(lb), []                                       # log: certificates in the order E rho^n - 1, U, -omega
         q.r = lo((3 * q.la / (N + 2)).sqrt())                                          # r0 <= r(lam) for lam in the cell
         q.R = up((arb(N + 1) * q.lb / 2).sqrt())
         q.w1 = q.om0(arb(1))
@@ -101,11 +102,12 @@ class Cell:
         if o is None: return None
         for k in range(6):
             m0 = o[0] + (rel * abs(o[0]) + ab) * 2 ** k
-            if q.certify(fun, m0, o[1], o[2]): return arb(m0)
+            if q.certify(fun, m0, o[1], o[2]): q.log.append([m0, float(o[1])] + [float(e) for e in o[2]]); return arb(m0)
         return None
 
 
 COUNT = [0]
+NOLAW, DATA, REG = [], [], {}
 
 
 def positive(g, a, b, depth=0):
@@ -162,6 +164,7 @@ def main_cell(la, lb, par):
     q.val = -o[0]
     if q.val <= 0: return q, "not positive"
     q.m0 = 0.4 * q.val                                                              # certificate:  -F <= -m0 + ...
+    q.log.append([-q.m0, float(o[1])] + [float(e) for e in o[2]])
     return q, ("ok" if q.certify(lambda x: -F(x), -q.m0, o[1], o[2]) else "certificate failed")
 
 
@@ -181,6 +184,7 @@ def region_one(l1, c, cq, kappa):
         X = (a + (b - a) * i / m).union(a + (b - a) * (i + 1) / m)
         assert F(arb_series([X, 1], 3))[2] > 0, i
     assert positive(F, q.r, a) and positive(F, b, q.R)
+    REG.update(l1=l1, par=[float(c), 0.0, float(cq), 0.0], cert=q.log)
     print("region I: lam in [1, %s]: F >= %s (x-1)^2 on [%.4f, %.4f]; C_J <= %.4f, c_log >= %.4f, B_w <= %.5f, E rho^n <= %.5f" % (l1, kappa, float(q.r), float(q.R), float(q.CJ), float(q.clog), float(q.Bw), float(q.N1)))
 
 
@@ -198,11 +202,13 @@ def no_law(la, lb):
     A = -np.vstack([q.x ** (N - 1) - 1, -(q.x ** (N - 1) - 1), q.Hf]).T
     res = linprog(np.ones(n + 2), A_ub=A, b_ub=-1.02 * np.ones(len(q.x)), bounds=(0, None), method="highs")
     if res.status != 0: return False
+    NOLAW.append([float(la), float(lb), float(res.x[0] - res.x[1])] + [float(e) for e in res.x[2:]])
     return q.certify(lambda x: arb(0) * x, -1.0, res.x[0] - res.x[1], res.x[2:])
 
 
 def main():
     t0 = time.time(); assert MN < arb("1.4903")
+    print("n = %d, M_n = %s, c_p: %s" % (N, MN.str(8), ", ".join("%d: %s" % (p, CP[p].str(6)) for p in PS)))
     l1 = 1.02
     region_one(l1, 0.0266, 0.2008, 0.5)
     lam, w, cells, small = l1, 0.002, 0, None
@@ -216,10 +222,12 @@ def main():
             w /= 2
             if w < 1e-6: print("FAILED at lam =", lam, msg); return
         cells += 1
+        if msg == "ok": DATA.append(dict(la=float(lam), lb=float(lb), par=params((lam + lb) / 2), cert=q.log))
         if msg == "ok" and (small is None or q.m0 < small[0]): small = (q.m0, lam)
-        if cells % 40 == 1 or msg == "no law": print("  cell %d: lam in [%.5f, %.5f]: %s%s" % (cells, lam, lb, msg, "" if msg == "no law" else ", E F >= %.5f (LP %.5f), C_J %.3f, c_log %.4f" % (q.m0, q.val, float(q.CJ), float(q.clog))), flush=True)
+        print("  cell %d: lam in [%.5f, %.5f]: %s%s" % (cells, lam, lb, msg, "" if msg == "no law" else ", E F >= %.5f (LP %.5f), C_J %.3f, c_log %.4f" % (q.m0, q.val, float(q.CJ), float(q.clog))), flush=True)
         lam = lb; w = min(w * (1.5 if msg == "ok" else 2.5), 0.05 if msg == "ok" else 0.1)
     print("ALL VERIFIED for n = %d: lam in [1, %.4f], %d cells, smallest m0 = %.6f at lam = %.4f; %d intervals, %.0f s" % (N, lmax, cells, small[0], small[1], COUNT[0], time.time() - t0))
+    json.dump(dict(comment="Curated by Paata Ivanisvili", n=N, p=PS, region1=REG, cells=DATA, nolaw=NOLAW), open("p8_n4_certificates.json", "w"))
 
 
 if __name__ == "__main__":

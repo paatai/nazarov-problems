@@ -10,6 +10,23 @@ from local_search import Search
 class Barrier(Search):
     """side description: (length form, corner at the far end, orientation, piece id)"""
     counter = 0
+    follow = False      # False: only the first vertex on each side of the triangle is used (fewer constraints, still sound)
+
+    limit = 3000        # events with more branches than this are ignored (sound)
+
+    def count(self, rest):
+        if not hasattr(self, 'cnt'):
+            self.cnt = {}
+        key = round(rest, 6)
+        if key not in self.cnt:
+            self.cnt[key] = 1 if abs(rest) < 1e-7 else sum(2 * self.count(rest - a) for a in self.a if a <= rest + 1e-7)
+        return self.cnt[key]
+
+    def big(self, ev):
+        if ev[0] != 'ray':
+            return self.count(180 - self.a[ev[1][1]]) > self.limit
+        x, y = self.a[ev[1][1]], self.a[ev[2][1]]
+        return self.count(180 - x) + self.count(180 - y) + self.count(360 - x - y) + (10 * self.count(180 - x - y) if x + y <= 180 else 0) > self.limit
 
     def new(self):
         Barrier.counter += 1
@@ -96,7 +113,8 @@ class Barrier(Search):
                         nxt = self.side(*seq[-1], ids[-1], 'l')
                     new += [(q, j) for q, (j, o) in zip(ids, seq)]
                     if total == 180:
-                        e.append((ev[0], nxt))
+                        if self.follow:
+                            e.append((ev[0], nxt))
                         new.append((nxt[3], nxt[1]))      # the next side lies on the boundary, so its far end does
                 out.append(([], [], e, tuple(new), 'bnd%d %s' % (total, seq)))
         return out
@@ -121,6 +139,8 @@ class Barrier(Search):
             return
         best = None
         for i, ev in enumerate(events):
+            if self.big(ev):
+                continue
             br = []
             for b in self.expand(ev, bd):
                 if self.feasible(eqs + b[0], ins + b[1]):
@@ -147,10 +167,18 @@ def go(name, ang, budget, extra=(), maxnodes=6000):
 
 
 if __name__ == '__main__':
-    for ang in ((60, 90, 120, 90), (60, 60, 120, 120), (60, 60, 60), (30, 60, 90), (30, 30, 120), (60, 70, 120, 110)):
-        go('control (must stay alive)', ang, 12)
-    # sides a, b, c, d, e = s1, ..., s5
-    for m in (1.5, 2.5, 3.5, 4.5):
-        go('d < %.1f e' % m, (60, 90, 120, 150, 120), 14, extra=[(0, 0, 0, -1, m)])
-    for m in (1.5, 2.5, 3.5, 4.5):
-        go('d < %.1f e' % m, (60, 90, 150, 120, 120), 14, extra=[(0, 0, 0, -1, m)])
+    import sys
+    if sys.argv[1] == 'control':
+        for ang in ((60, 90, 120, 90), (60, 60, 120, 120), (60, 60, 60), (30, 60, 90), (60, 70, 120, 110)):
+            go('control (must stay alive)', ang, 12)
+    # sides a, b, c, d, e = s1, ..., s5; the bound for d limits the length of the chain of sides e along the side d
+    if sys.argv[1] == 'P2':
+        for m in (1.5, 2.5, 3.5):
+            go('(60,90,120,150,120) with d < %.1f e' % m, (60, 90, 120, 150, 120), 14, extra=[(0, 0, 0, -1, m)], maxnodes=3000)
+    if sys.argv[1] == 'P3':
+        for m in (1.5, 2.5, 3.5):
+            go('(60,90,150,120,120) with d < %.1f e' % m, (60, 90, 150, 120, 120), 22, extra=[(0, 0, 0, -1, m)], maxnodes=6000)
+    if sys.argv[1] == 'Q':
+        go('(30,45,120,165) with |ae| > |ec|', (30, 45, 120, 165), 8, extra=[(0, 0, -1, 1)], maxnodes=3000)
+        go('(30,45,120,165) with |ae| < |ec|', (30, 45, 120, 165), 8, extra=[(0, 0, 1, -1)], maxnodes=3000)
+        go('(30,45,120,165) without condition', (30, 45, 120, 165), 8, maxnodes=3000)

@@ -1,0 +1,34 @@
+Status: INCONCLUSIVE. The runs were stopped by hand after round 4; the violations are still about as large as the margin s.
+
+Output of joint_lp_d3.py 1.17
+   r=1.170 round 0: s=+0.03497, off-grid violation: (6.1) relative 0.67057, (6.2) 0.02499  (23s, (16332, 191))
+   r=1.170 round 1: s=+0.01225, off-grid violation: (6.1) relative 0.05644, (6.2) 0.00653  (26s, (22572, 191))
+   r=1.170 round 2: s=+0.00721, off-grid violation: (6.1) relative 0.15835, (6.2) 0.00323  (31s, (28679, 191))
+   r=1.170 round 3: s=+0.00509, off-grid violation: (6.1) relative 0.00258, (6.2) 0.00288  (33s, (34761, 191))
+   r=1.170 round 4: s=+0.00492, off-grid violation: (6.1) relative 0.01035, (6.2) 0.00080  (46s, (40795, 191))
+
+Output of joint_lp_d3.py 1.19
+   r=1.190 round 0: s=+0.03861, off-grid violation: (6.1) relative 0.67558, (6.2) 0.03890  (24s, (16332, 191))
+   r=1.190 round 1: s=+0.01177, off-grid violation: (6.1) relative 0.04956, (6.2) 0.01548  (28s, (22529, 191))
+   r=1.190 round 2: s=+0.00576, off-grid violation: (6.1) relative 0.16106, (6.2) 0.02077  (35s, (28721, 191))
+   r=1.190 round 3: s=+0.00369, off-grid violation: (6.1) relative 0.00579, (6.2) 0.00564  (46s, (34830, 191))
+   r=1.190 round 4: s=+0.00326, off-grid violation: (6.1) relative 0.01044, (6.2) 0.00291  (40s, (40916, 191))
+
+SUPERSEDED values from an earlier version of the script (fixed grid, no test between the grid points).
+The solution for r=1.19 violates (6.1) between the grid points: largest violation .05874 for alpha < .2, 1.13208 for alpha > 3. So these values prove nothing.
+r=1.130 eps_3(r)=0.480 grid: s = +0.0195 ; without omega s = +0.0106 ; size (108562, 167), 50 s
+r=1.150 eps_3(r)=0.548 grid: s = +0.0126 ; without omega s = +0.0026 ; size (108562, 167), 59 s
+r=1.160 eps_3(r)=0.581 grid: s = +0.0090 ; without omega s = -0.0015 ; size (108562, 167), 54 s
+r=1.170 eps_3(r)=0.614 grid: s = +0.0069 ; without omega s = -0.0051 ; size (108562, 167), 46 s
+r=1.180 eps_3(r)=0.647 grid: s = +0.0054 ; without omega s = -0.0082 ; size (108562, 167), 43 s
+r=1.185 eps_3(r)=0.663 grid: s = +0.0051 ; without omega s = -0.0095 ; size (108562, 167), 30 s
+r=1.190 eps_3(r)=0.679 grid: s = +0.0049 ; without omega s = -0.0105 ; size (108562, 167), 27 s
+r=1.195 eps_3(r)=0.695 grid: s = +0.0060 ; without omega s = -0.0115 ; size (108562, 167), 38 s
+r=1.198 eps_3(r)=0.705 grid: s = +0.0090 ; without omega s = -0.0109 ; size (108562, 167), 26 s
+r=1.200 eps_3(r)=0.711 grid: s = +0.0218 ; without omega s = +0.0022 ; size (108562, 167), 20 s
+r=1.205 eps_3(r)=0.727 grid: s = +0.0545 ; without omega s = +0.0355 ; size (108562, 167), 23 s
+
+Finer grid (nphi=30, nw=11, nt=16, nr=10, na=40, nu=(48,80)):
+r=1.170: s = +0.00690
+r=1.190: s = +0.00490
+Two runs on finer grids stopped with a solver error and gave no value (r=1.17 with nphi=34, r=1.195 with nphi=30).

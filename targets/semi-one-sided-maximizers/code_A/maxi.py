@@ -74,8 +74,18 @@ def local(t, m, K, M):
         if a[i] ** 2 < (np.abs(val(v, t)) ** 2).max() * (1 + 1e-7): break
         t = np.append(t, g[i]); m = np.append(m * .95, .05 * M); t, m = refine(t, m, K, M); t, m = merge(t, m, 1e-3 / N); k = m > 1e-8 * M; t, m = refine(t[k], m[k] * M / m[k].sum(), K, M)
     return cost2(solve(t, m, K)), t, m
-def search(K, M, rng, prev=(), nrand=6):
-    N = max(K); cands = []
+def lifts(K, M, rng, depth):
+    """q-periodic lifts of maximizers for K_q = {k/q : q | k in K}: for a q-periodic measure cost_mu(K) = cost_mu'(K_q), mu' with the same mass"""
+    out = []
+    if depth <= 0: return out
+    for q in range(2, max(K) + 1):
+        Kq = sorted(k // q for k in K if k % q == 0)
+        if Kq:
+            b, _ = search(Kq, M, rng, nrand=3, depth=depth - 1); t, m = b[1], b[2]
+            out.append((np.concatenate([(t + j) / q for j in range(q)]) % 1, np.concatenate([m] * q) / q))
+    return out
+def search(K, M, rng, prev=(), nrand=6, depth=1):
+    N = max(K); cands = lifts(K, M, rng, depth)
     ps = sorted(set(list(range(1, min(N, 12) + 1)) + [k for k in K] + [d for k in K for d in range(1, k + 1) if k % d == 0]))
     for p in ps:
         t = (np.arange(p) / p + rng.random()) % 1; cands.append((t, np.full(p, M / p)))

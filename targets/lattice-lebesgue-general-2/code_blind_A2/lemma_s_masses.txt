@@ -1,0 +1,4 @@
+one-sided central mass m1 = 2.5329 (int_0^4 beta_hat^2)
+quadrant central mass m1^2 = 6.4155, half-plane central mass ~ tot^2/2 = 12.8307
+tail beyond 10L (one coordinate, both sides, up to 400L) = 1.46e-02
+max relative variation of beta_hat^2 over a box side 1e-4 in [0,4] = 1.00e-04

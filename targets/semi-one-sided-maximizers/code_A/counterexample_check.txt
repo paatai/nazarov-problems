@@ -1,0 +1,2 @@
+counterexample to max|v| <= Lambda   cost 13.29320 (D(M,4) = 16.24002), max|v|/Lambda = 1.26734, |v| at the atoms / max|v|: [0.3781 0.3677 0.3602 0.3554 0.1914 0.9848]
+3-periodic lift of a point mass      cost 16.24002 (D(M,4) = 16.24002), max|v|/Lambda = 1.00000, |v| at the atoms / max|v|: [1. 1. 1.]

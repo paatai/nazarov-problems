@@ -1,0 +1,20 @@
+t0=0.01 tau=0.2: |u|^2/|p|^2 = 5.472, |p|^2 off J / |p|^2 = 0.0519
+t0=0.01 tau=0.2 M=30: mean a = 1.0000, |v| = 2.508, fraction of |v|^2 outside E = 0.0688
+t0=0.01 tau=0.2 M=300: mean a = 1.0000, |v| = 2.544, fraction of |v|^2 outside E = 0.0462
+t0=0.01 tau=0.2 M=3000: mean a = 1.0000, |v| = 2.544, fraction of |v|^2 outside E = 0.0459
+t0=0.01 tau=0.2 M=30000: mean a = 1.0000, |v| = 2.544, fraction of |v|^2 outside E = 0.0459
+t0=0.001 tau=0.1: |u|^2/|p|^2 = 66.524, |p|^2 off J / |p|^2 = 0.0042
+t0=0.001 tau=0.1 M=30: mean a = 1.0000, |v| = 6.178, fraction of |v|^2 outside E = 0.3256
+t0=0.001 tau=0.1 M=300: mean a = 1.0000, |v| = 8.189, fraction of |v|^2 outside E = 0.0094
+t0=0.001 tau=0.1 M=3000: mean a = 1.0000, |v| = 8.217, fraction of |v|^2 outside E = 0.0045
+t0=0.001 tau=0.1 M=30000: mean a = 1.0000, |v| = 8.217, fraction of |v|^2 outside E = 0.0044
+t0=0.0001 tau=0.05: |u|^2/|p|^2 = 240.983, |p|^2 off J / |p|^2 = 0.0013
+t0=0.0001 tau=0.05 M=30: mean a = 1.0000, |v| = 6.662, fraction of |v|^2 outside E = 0.5994
+t0=0.0001 tau=0.05 M=300: mean a = 1.0000, |v| = 15.248, fraction of |v|^2 outside E = 0.0292
+t0=0.0001 tau=0.05 M=3000: mean a = 1.0000, |v| = 15.553, fraction of |v|^2 outside E = 0.0014
+t0=0.0001 tau=0.05 M=30000: mean a = 1.0000, |v| = 15.556, fraction of |v|^2 outside E = 0.0011
+t0=1e-05 tau=0.03: |u|^2/|p|^2 = 895.788, |p|^2 off J / |p|^2 = 0.0002
+t0=1e-05 tau=0.03 M=30: mean a = 1.0000, |v| = 5.556, fraction of |v|^2 outside E = 0.7038
+t0=1e-05 tau=0.03 M=300: mean a = 1.0000, |v| = 26.669, fraction of |v|^2 outside E = 0.1486
+t0=1e-05 tau=0.03 M=3000: mean a = 1.0000, |v| = 29.908, fraction of |v|^2 outside E = 0.0022
+t0=1e-05 tau=0.03 M=30000: mean a = 1.0000, |v| = 29.946, fraction of |v|^2 outside E = 0.0004

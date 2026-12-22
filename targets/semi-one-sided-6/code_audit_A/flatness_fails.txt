@@ -1,0 +1,3 @@
+M=2 H=19 T=38 y=323: Gamma(y)^2=3.003  best b^2=3.330e-01  bound 17/(6 Gamma^2)=9.436e-01
+M=4 H=52 T=104 y=1716: Gamma(y)^2=41.9  best b^2=2.386e-02  bound 17/(6 Gamma^2)=6.761e-02
+M=6 H=141 T=282 y=6909: Gamma(y)^2=823.5  best b^2=1.214e-03  bound 17/(6 Gamma^2)=3.440e-03

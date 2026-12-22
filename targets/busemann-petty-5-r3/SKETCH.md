@@ -16,3 +16,12 @@ Notation: rho = radial, h = support, phi = log rho, psi = log h, a = log R(rho^2
 4. **How close can a body come to a solution?** Minimizing |psi+a-mean|^2/|phi-mean|^2 over convex bodies with icosahedral symmetry (8 coefficients, degree <= 24): minimum 0.0276, i.e. relative residual 0.166,
    attained at a body with |phi| = 0.027, R/r = 1.10, 98.7 % of phi in degree 6, on the boundary of convexity. (12-fold cut ball at 28 degrees: 0.0395.) So a proof may lose at most 17 % there.
 5. **Flat model** (small deviations of small size t = tan alpha, phi ~ t^2): E_w[phi^2+phi t^2/2-t^4/32] = E_u[psi^2-psi t^2/2-t^4/32]; E(psi-phi) = (E_w t^2+E_u t^2)/4.
+6. **Candidate T1 (gradient form), the best one so far.** H = psi + a. For K with (rho^2)_2 = 0:  T1 = E<grad psi, grad H> > 0 unless K is a ball?  (T1 = 0 for a solution.) Linear regime: sum k(k+1)(1+m_k)|phi_k|^2,
+   m_k = 2P_k(0) >= -5/8, so T1 >= (3/8) E|grad psi|^2. Tests (cube, octahedron, 12, 20 facets, balls with 2, 6, 12, 20 caps, cylinder, bicone, 24 random polytopes): T1/E|grad psi|^2 >= 0.265 always,
+   the minimum at the ball with 12 caps of 28 degrees. In L^2 that body is a near-solution (|H|^2 = 0.04 |phi|^2), in H^1 it is not: E|grad H|^2 >= 0.30 E|grad psi|^2 for all tested bodies.
+   The same with grad phi in place of grad psi is false (-0.07 for the 12 caps).
+   Structure: on every great circle v^perp let psi_v = log h, phi_v = log rho; then T1 = 2 E_v E_theta [psi_v'(t)^2 + psi_v'(t) phi_v'(t+pi/2)] (weights ignored). In the plane E psi'^2 = E phi'^2 exactly
+   (du - dw = d alpha), so for a planar body this is a square; it vanishes for Radon curves.
+7. Near-solution (icosahedral, degree 6): D_phi/D_psi = 1.74, where D_psi = E_u tan^2 alpha = E|grad psi|^2, D_phi = E_w tan^2 alpha = E|grad phi|^2; T1/D_psi = 0.25; <grad psi,grad phi>/D_psi = 1.07.
+8. **Candidate B (smoothness).** For a solution psi = -M phi + const (linearized), M = 2R with multipliers m_k, so sum m_k^(-2) k(k+1)|psi_k|^2 = D_phi. m_k^(-2) = 1.78, 2.56, 3.34, 4.13, ... = 0.393 (k+1/2).
+   For convex bodies one expects ">": it is trivial if D_phi < 1.78 D_psi (position: no degree 2), and D_phi/D_psi is at most about 3 (caps). At the near-solution the left side is 1.77 times the right side.

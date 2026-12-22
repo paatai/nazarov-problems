@@ -4,10 +4,10 @@
 
 1. certificates.json: for each of the eight windows (d,D) the matrices A^{l,j} of Theorem 1.  Stored are the lower
    triangles for the triples (a,b,k) with a >= b; triples that are not listed have zero rows; the other entries are given
-   by A_{(b,a,k),J} = (-1)^j A_{(a,b,k),J}.  Checked: the pivots of every stored matrix are positive, and equation (1.3)
+   by A_{(b,a,k),J} = (-1)^j A_{(a,b,k),J}.  Checked: the pivots of every stored matrix are positive, and the equation of Theorem 1
         (1/24) sum_{tau in S_4} P(tau Gamma) = |Gamma|/2 - lambda
    holds for every multigraph Gamma on four vertices with all degrees in [d,D].
-2. The polynomials g of Section 4.4 and their quotients E g^3 L g / E g^4.
+2. The polynomials g of Section 4 (upper bounds in Theorem 2) and their quotients E g^3 L g / E g^4.
 3. The two computations in the proof of Theorem 3(c)."""
 import json, os, sys
 from fractions import Fraction as Q
@@ -124,7 +124,7 @@ def main():
         ok &= u - Q(41, 12) * v == rhs
     disc = [18700 ** 2 - 4 * 9085325 * 10, 107020 ** 2 - 4 * 4511300 * 18701, 293170 ** 2 - 4 * 1465375 * 177103]
     ok &= all(t < 0 for t in disc) and Q(41, 12) > Q(341, 100); good.append(ok)
-    print("line: identity (5.3) %s, discriminants %s" % (ok, disc))
+    print("line: identity for E g^3 L g - (41/12) E g^4 : %s, discriminants %s" % (ok, disc))
     print("ALL CHECKS PASSED" if all(good) else "FAILURE"); return 0 if all(good) else 1
 
 if __name__ == "__main__": sys.exit(main())

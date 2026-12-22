@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Idea: |g−o| < κ_d·w̄(K) for all convex bodies in every dimension d ≥ 4 (continuation of Theorem 11 (a), problem N121)
 
-Written on 22 December 2026, first version 11:03 PT. Own work after the blind reconstruction; not audited. [B] is `targets/centroid-circumcentre-3/blind_reconstruction_A2.md`. For d = 4, 5, 6 the last step is a computer check of explicit inequalities between elementary functions of at most three real variables (Section 7); everything else is proved here.
+Written on 22 December 2026, first version 11:03 PT. Frozen for the audit at 11:30 PT. Own work after the blind reconstruction; not audited. [B] is `targets/centroid-circumcentre-3/blind_reconstruction_A2.md`. For d = 4, 5, 6 the last step is a computer check of explicit inequalities between elementary functions of at most three real variables (Section 7); everything else is proved here.
 
 ## 1. Results
 
@@ -10,7 +10,7 @@ Written on 22 December 2026, first version 11:03 PT. Own work after the blind re
 
 **Theorem 1.** *For every d ≥ 4 and every convex body K ⊂ ℝ^d, |g−o| < κ_dw̄(K).*
 
-For d ≥ 7 this is [B], Section 4, without a computer. For d = 2 it is false. The case d = 3 stays open here (Section 6).
+For d ≥ 7 this is [B], Section 4, without a computer. For d = 2 it is false. For d = 3 it is open; the numerical experiments of Section 6 are inconclusive.
 
 **Theorem 2.** *Let K ⊂ ℝ^d, d ≥ 2, be a convex body with circumradius R.*
 *(a) |g−o| ≤ R·((1+(d+1)²(d²−1))^{1/2}−1)/(d+1)². More precisely, let R = 1, o = 0, g = Gv, |v| = 1, G > 0, and let p_j ∈ K be unit vectors, λ_j > 0, Σλ_j = 1, Σλ_jp_j = 0, t = −min_j⟨p_j,v⟩. Then (d+1)²G²+2(1+dt)G ≤ d²−1.*
@@ -72,7 +72,7 @@ P is a polynomial in ⟨p,v⟩, ⟨y,v⟩, ⟨y,p⟩, |y|², affine in |y|². So
 
 ## 4. Lower bounds for the mean width
 
-Let R = 1, o = 0, g = Gv, p_j, λ_j, τ_j, t as in Theorem 2 (a), and r := (d+1)G/(d−1). The claim G < κ_dw̄(K) is M(K) > r. As M(K) ≥ 1 ([B], Theorem A), let r ≥ 1. Let b′ = (d−1)r/d. K contains the points p_j and q_j = ((d+1)g−p_j)/d = b′v−p_j/d.
+Let R = 1, o = 0, g = Gv, p_j, λ_j, τ_j, t as in Theorem 2 (a), and r := (d+1)G/(d−1). The claim G < κ_dw̄(K) is M(K) > r. We have M(K) > 1: Theorem A of [B] with x = p_1 gives M(K) ≥ 1+0.17Σλ_j(1−⟨p_j,p_1⟩²), and if this sum is 0, then all p_j are ±p_1, so K contains [−p_1,p_1], and M(K) > 1 by strict monotonicity, because K has interior points. So let r > 1. Let b′ = (d−1)r/d. K contains the points p_j and q_j = ((d+1)g−p_j)/d = b′v−p_j/d.
 
 For a unit vector u with b = ⟨u,v⟩ > 0 let α = max_j⟨p_j,u⟩, β = −min_j⟨p_j,u⟩. Then max_j⟨q_j,u⟩ = b′b+β/d, so w_K(u) ≥ b·W(α/b,β/b) with W(α,β) = max(α,b′+β/d)+β. Exactly as in [B], Lemmas 1 and 2, this gives: *if φ: ℝ → ℝ satisfies φ(0) ≤ b′ and*
 
@@ -109,11 +109,11 @@ J_φ for function 2 is elementary: with D(m) = (1−2mτ+m²)^{1/2} the integral
 
 ## 5. Proof of Theorem 1 for d = 4, 5, 6
 
-Suppose M(K) ≤ r. By Theorem 2 (a), with ε = 1−t and t′ = (1+dt)/(d+1) = 1−dε/(d+1),
+Suppose M(K) ≤ r; then r > 1. By Theorem 2 (a), with ε = 1−t and t′ = (1+dt)/(d+1) = 1−dε/(d+1),
 
 (5.1) r ≤ r_d(ε) := ((d²−1+t′²)^{1/2}−t′)/(d−1).
 
-r_d is increasing and convex, r_d(0) = 1. Let ε_d be the inverse function; so τ_j ≥ −1+ε_d(r) for all j. By Theorem 2 (b), r ≤ r_c := (d+1)C_d/(d−1), that is, r_c = 1.159, 1.131, 1.113 for d = 4, 5, 6.
+r_d is increasing and convex, r_d(0) = 1. Let ε_d be the inverse function; so τ_j ≥ −1+ε_d(r) > −1 for all j. By Theorem 2 (b), r ≤ r_c := (d+1)C_d/(d−1), that is, r_c = 1.159, 1.131, 1.113 for d = 4, 5, 6.
 
 **Case 1: r ≤ r_d(.05).** Use function 1. By (4.2), J_{φ^♯}(τ) = 1+(1−τ²)A(τ;r) with
 
@@ -123,7 +123,7 @@ A increases with r (b′−m and (r−β)²/((d−1)r+β) do), and it is convex 
 
 (5.2) (1+τ)A_1(τ) > r_d(min(1+τ,.05))−1 for −1 < τ ≤ 1;
 
-then J(τ) ≥ 1+(r−1)(1−τ) for all admissible τ, with equality only for τ = 1, and M(K) ≥ Σλ_jJ(τ_j) > r, a contradiction. For τ ≤ −.95, convexity of r_d gives r_d(1+τ)−1 ≤ (1+τ)(r_d(.05)−1)/.05, and A_1(τ) ≥ A_1(−.95) because A_1′(−.95) < 0. For τ ≥ −.95 one uses the tangents of A_1 at −.95 (on [−.95,−.9]) and at −.1 (on [−.9,1]). Values:
+then J(τ) ≥ 1+(r−1)(1−τ) for all τ ∈ [−1+ε_d(r),1], with equality only for τ = 1 (J(1) = φ^♯(1)/2 = 1, because b′ < 1). As Σλ_jτ_j = 0, some τ_j is less than 1, so M(K) ≥ Σλ_jJ(τ_j) > r, a contradiction. For τ ≤ −.95, convexity of r_d gives r_d(1+τ)−1 ≤ (1+τ)(r_d(.05)−1)/.05, and A_1(τ) ≥ A_1(−.95) because A_1′(−.95) < 0. For τ ≥ −.95 one uses the tangents of A_1 at −.95 (on [−.95,−.9]) and at −.1 (on [−.9,1]). Values:
 
 | d | A_1(−.95) | (r_d(.05)−1)/.05 | A_1′(−.95) | A_1(−.1) | A_1′(−.1) |
 |---|---|---|---|---|---|
@@ -133,15 +133,33 @@ then J(τ) ≥ 1+(r−1)(1−τ) for all admissible τ, with equality only for �
 
 **Case 2: r_d(.05) ≤ r ≤ r_c.** Use function 2 with ϱ = .9, σ = 5/4, s = .95 for all r and d. (s ≤ b′/(1−ϱ/d) holds.) The check of Section 7 gives for each of 25 subintervals of r a number c with J_φ(τ) > r+cτ for all τ ∈ [−1+ε_d(r),1]. So M(K) > r, a contradiction. The margin J_φ(τ)−r−cτ is at least about .015. ∎
 
-## 6. The case d = 3
+## 6. The case d = 3 (open)
 
-- Theorem 2 (b) gives r ≤ 1.205 (so |g−o| ≤ .6025R). With polynomials of higher degree one can reach about 1.195.
-- A linear program for the best function φ in (4.1) shows that the method works for r ≤ 1.13 and fails for r ≥ 1.14 (1.1386 at r = 1.14, 1.170 at r = 1.205). So exactly the range 1.13 < r < 1.205 is open for d = 3.
-- In this range the points p_j, q_j are too few: the true body contains also the end points y of (2.1), whose mean is q_j, and which must lie near the unit sphere if r is large. A natural next step is one inequality for all pairs (p,y) which bounds (d−1)M(K)−(d+1)G from below by Σλ_j∫Θ(p_j,y)dV_{p_j}(y), with the free terms F_p of Section 3 (b).
-- Numerical examples with d = 3 near the bound: only bodies near a segment. For the planar body of [B], Section 6 (d), with a thickness proportional to the height, |g−o|/(κ_3w̄) = .935.
+- Theorem 2 gives r ≤ 1.205, so |g−o| ≤ .6025R. For the best function φ in (4.1) a linear program (floating point, on a grid) gives a positive margin at the tested values r ≤ 1.13 and a negative margin at the tested values 1.14 ≤ r ≤ 1.205. So the method of Sections 4 and 5 alone does not settle d = 3.
+- *A stronger joint inequality.* The points p_j, q_j are too few: K contains the points y of (2.1), whose mean over V_{p_j} is q_j. Let δ_j(u) = ∫⟨y−q_j,u⟩_+dV_{p_j}(y). As ⟨y,u⟩ ≤ h_K(u) for V_{p_j}-almost all y, h_K(u) ≥ ⟨q_j,u⟩+δ_j(u), and in the same way h_K(−u) ≥ −⟨q_j,u⟩+δ_j(u). So one may add to φ a term with a function ω ≥ 0:
+
+(6.1) βφ(α)+αφ(−β)+βω(α)δ+αω(−β)δ′ ≤ (α+β)[max(α,b′+β/3+δ′,b′−α/3+δ)+max(β,α/3−b′+δ,−β/3−b′+δ′)] for all α, β > 0, δ, δ′ ≥ 0, with φ(0) ≤ b′, ω(0) ≤ 1.
+
+Then M(K) ≥ Σλ_j∫[J_φ(τ_j)+Θ(p_j,y)]dV_{p_j}(y), Θ(p,y) = 2∫_{⟨u,v⟩>0}ω(⟨p,u⟩/⟨v,u⟩)⟨y−q_p,u⟩_+dσ(u). The terms E_ρF_p(p+ρ(y−p)) of Section 3 (b) and ⟨y−q_p,V_1(τ)v+V_2(τ)p⟩ have the total mean 0. So the claim for a given r follows if
+
+(6.2) J_φ(τ)+Θ(p,y)+E_ρF_p(p+ρ(y−p))+⟨y−q_p,V_1(τ)v+V_2(τ)p⟩ > r for all unit vectors p with τ = ⟨p,v⟩ ≥ −1+ε_3(r) and all |y| ≤ 1.
+
+- *Numerical status: inconclusive.* For given r this is a linear program in φ, ω, V_1, V_2 and the coefficients of H_1, H_2; let s be the margin in (6.2). A first discretization gave s between .0049 and .0545 at 11 values of r in [1.13,1.205]. These numbers prove nothing: the solution for r = 1.19 violates (6.1) between the grid points, by .06 for some α < .2 and by more than 1 for some α > 3. The present version of the program tests both inequalities at random points and adds violated constraints. Then s decreases from round to round:
+
+| round | 0 | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|---|
+| r = 1.17: s | .0350 | .0123 | .0072 | .0051 | .0049 |
+| violation of (6.1) (relative) / (6.2) | .671 / .0250 | .056 / .0065 | .158 / .0032 | .0026 / .0029 | .0104 / .0008 |
+| r = 1.19: s | .0386 | .0118 | .0058 | .0037 | .0033 |
+| violation of (6.1) (relative) / (6.2) | .676 / .0389 | .050 / .0155 | .161 / .0208 | .0058 / .0056 | .0104 / .0029 |
+
+The runs were stopped after round 4. The violations are still about as large as s, so it is not known whether (6.1) and (6.2) have a solution with s > 0 in the whole range.
+
+- I know no convex body in ℝ³ that violates the inequality, but I made no systematic search. One example: for the planar body of [B], Section 6 (d), with a small thickness proportional to the height, |g−o|/(κ_3w̄) tends to .9346.
 
 ## 7. Computer checks
 
 Folder `code_blind_A_part5/`:
 - `check_centroid_bound.py`, `.txt`: inequality (3.2) for d = 2,…,6. Adaptive subdivision of (angle of p, angle of y, |y|); on each cell a Taylor bound of order two, with global bounds for the second derivatives from the Fourier coefficients. Double precision, safety margin 10⁻⁹ (the rounding error is about 10⁻¹⁴).
 - `check_width.py`, `.txt`: (5.2) and Case 2 for d = 4, 5, 6 with ball arithmetic (rigorous). The file also tests (4.1) and the closed form of J_φ numerically.
+- `joint_lp_d3.py`, `.txt`: the linear program of Section 6 for d = 3 (floating point, inconclusive). No theorem of this file uses it.

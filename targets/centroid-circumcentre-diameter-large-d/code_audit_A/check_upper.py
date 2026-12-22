@@ -57,7 +57,7 @@ for d in (6, 10, 20, 50, 100, 200, 400):
         t = terms(d, *r); rat = t['g']/np.sqrt(2*(1+r[4])); v = d*(1-np.sqrt(2)*rat)
         print('  %4d %3d %5.1f  %.5f   %.4f      %+.3f       %+.4f (%.4f)  %+.5f %+.5f %+.5f   %6.3f      %.3f       %.2f' % (d, k, c, rat, v, np.sqrt(d)*(4-v), t['flux'], t['se'], t['L43'], t['L47'], t['L48'], (t['theta']-1)*(t['ups']-1), t['uu'], t['ess']))
 # 5. random contact points in R^k (not regular, unequal weights, also with <g,p_j> large), K = ball, <x,p_j> >= -u-de, y >= y0; exact inequalities (4.3), (4.4), (4.7), (4.8), flux
-bad = dict(L43=9, L44=9, L47=9, L48=9, flux=9); cnt = 0; mix = 0
+bad = dict.fromkeys(('L43', 'L44', 'L47', 'L48', 'flux'), np.inf); cnt = 0; mix = 0
 for t in range(1500):
     k = rng.integers(2, 6); q = rng.integers(2, k+3); Q = rng.normal(size=(q, k)); Q[:, -1] = rng.choice([-.3, -.1, 0., 1.5], size=q)*rng.random(q); Q /= np.linalg.norm(Q, axis=1)[:, None]; lam = rng.dirichlet(np.ones(q)); z = -(lam@Q); m = np.linalg.norm(z)
     if m < 1e-6: continue

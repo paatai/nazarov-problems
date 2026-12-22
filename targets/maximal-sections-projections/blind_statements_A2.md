@@ -9,7 +9,7 @@ $$M_K(u)=\max_{t\in\mathbb R}\mathrm{vol}_{d-1}\big(K\cap(u^\perp+tu)\big),\qqua
 where $K|u^\perp$ is the orthogonal projection of $K$ on $u^\perp$. $h_K$ is the support function of $K$ on $S^{d-1}$. A *body of revolution* with the axis $\mathbb Re$, $|e|=1$, is a convex body that is invariant under all $T\in O(d)$ with $Te=e$. $\kappa_n$ is the volume of the unit ball of $\mathbb R^n$, $|S^{d-2}|$ the surface measure of the unit sphere of $\mathbb R^{d-1}$. The angle between a line $\mathbb Re$ and a subspace $H$ is $\angle(e,H)\in[0,\frac\pi2]$.
 For $d\ge3$ let $t$ be a random variable with values in $[0,1]$ and with the density $c_d(1-t^2)^{(d-4)/2}$.
 
-**Claim 1.** Let $3\le d\le6$, $e\in S^{d-1}$, $0<a_0<a_1<1$, and let $\mathcal W$ be a neighbourhood of the constant function $1$ in $C^\infty(S^{d-1})$. There are a convex body of revolution $K\subset\mathbb R^d$ with the axis $\mathbb Re$, which is not a ball, and a number $c_1<\kappa_{d-1}$ such that
+**Claim 1.** Let $3\le d\le6$, $e\in S^{d-1}$, $0<a_0<a_1<1$, and let $\mathcal W$ be a neighbourhood of the constant function $1$ in $C^\infty(S^{d-1})$. There is $\delta>0$ such that for every $c_1\in(\kappa_{d-1}-\delta,\kappa_{d-1})$ there is a convex body of revolution $K\subset\mathbb R^d$ with the axis $\mathbb Re$, which is not a ball, with
 
 * $h_K\in\mathcal W$,
 * $P_K(u)=\kappa_{d-1}$ for all $u\in S^{d-1}$,

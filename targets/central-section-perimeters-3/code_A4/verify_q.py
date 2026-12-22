@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # N114, constructor_A4.md: rigorous verification of the inequalities (Q0), (Q1), (Q2) on the whole region.
 # Midpoint-radius interval arithmetic in double precision: every number is an array (m,r) with |x-m|<=r, and r contains the rounding errors.
-# usage: python3 verify_q.py certificate_file [h_rho] [h_X]
+# usage: python3 verify_q.py certificate_file table_file [h_rho h_X [EU EO]]
 import numpy as np, sys, time
 u=2.0**-53; UP=1+16*u; TINY=1e-290
 class R:
@@ -38,7 +38,7 @@ def matmul(A,B):
     return R(m,(aA@Br+Ar@(aB+Br)+g*(aA@aB))*(1+4*n*u)*UP+TINY)
 PI=R(np.pi,2.3e-16)
 # ------------------------------------------------------------------ constants
-MU=.63
+MU=None      # lower end of the range of rho = first node of the table
 def tables(fn):
     l=[x for x in open(fn) if x[0]!='#']; T=np.array(l[0].split(),float); A=np.array([x.split() for x in l[1:]],float); return T,A[:,0],A[:,1],A[:,2:]
 EU,EO=.01,.02
@@ -177,7 +177,8 @@ def upint(p,q,d):
     """upper bound of the integral of a product of two nonnegative functions that lie below the linear interpolants of p,q (last axis: nodes)"""
     s=((p[...,:-1]*q[...,:-1]+p[...,1:]*q[...,1:])/3+(p[...,:-1]*q[...,1:]+p[...,1:]*q[...,:-1])/6).sum(-1); return s*d*(1+1e-11)
 def verify(certfile,tabfile,h_rho=.005,h_X=.01,N=128,NF=1024,NB=90,verbose=True,rng=None):
-    t0=time.time(); ce=Cert(certfile); TX,RN,LN,UN=tables(tabfile); z,l=terms(ce)
+    global MU
+    t0=time.time(); ce=Cert(certfile); TX,RN,LN,UN=tables(tabfile); MU=float(RN[0]); z,l=terms(ce)
     # nodes
     rn=[]
     for a,b in zip(RN[:-1],RN[1:]): k=int(np.ceil((b-a)/h_rho-1e-9)); rn+=[a+(b-a)*i/k for i in range(k)]
@@ -288,4 +289,6 @@ def verify(certfile,tabfile,h_rho=.005,h_X=.01,N=128,NF=1024,NB=90,verbose=True,
     for k,nm in enumerate(('Q0 (t)','Q1','Q2')): print(nm,'lower bound %.6f'%worst[k],'at',wh[k])
     ok=worst[0]>0 and worst[1]>=0 and worst[2]>=0 and ce.mu>=-1; print('VERIFIED' if ok else 'NOT VERIFIED','  time %.0fs'%(time.time()-t0)); return ok,worst
 if __name__=="__main__":
-    a=sys.argv; verify(a[1],a[2] if len(a)>2 else 'planar_tables.txt',float(a[3]) if len(a)>3 else .005,float(a[4]) if len(a)>4 else .01)
+    a=sys.argv
+    if len(a)>6: EU,EO=float(a[5]),float(a[6])      # safety terms: U_table+EU, L_table-EO
+    verify(a[1],a[2] if len(a)>2 else 'planar_tables.txt',float(a[3]) if len(a)>3 else .005,float(a[4]) if len(a)>4 else .01)

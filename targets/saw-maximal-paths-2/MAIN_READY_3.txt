@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+N210, second attack, PART 3 (file constructor_A_part3.md; statements in blind_statements_A3.md; hints of level 2 in blind_hints_A3.md). First version complete and re-read once as a hostile referee: 11:16 PT, 22 December 2026.
+Claim E: the statement (Sat) holds in the plane for site percolation with EVERY p in (p_c,1): P(1 <= N_n <= 2^{delta n}) <= e^{-delta n}, N_n = number of open self-avoiding paths with n sites from 0. The confined case is included.
+Claim E': with part 1 and the verified equivalence S14': the full conjecture in the plane for every finite law with P(max) != p_c^site(Z^2).
+Method: not a block renormalisation. The box is cut along a closed curve with (almost) the smallest number of open sites; then the ends of all pieces can be linked by disjoint open paths next to the curve (outermost paths, Menger). Shape theorem and Crofton formula exclude large bottlenecks.
+Part 3 contains part 2 with a new proof (no smallness of 1-p, no filling lemma, no corner computation).
+Not covered: P(max) = p_c, and d >= 3.
+md5 of constructor_A_part3.md (first version): d37a75f825cb8996bda0bbcc7fd25eaa
+md5 of blind_statements_A3.md: e2018ee30f287f0a61dc3b220e584f02
+md5 of blind_hints_A3.md: 08b1b34243147c6948a224f678023b57

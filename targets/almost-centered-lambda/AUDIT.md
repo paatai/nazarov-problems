@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `almost-centered-lambda` (N029; 22 December 2026, PT)
 
-Part 3 (question (a), fixed λ) stands first. Then Part 6 (question (b), the endpoint for balls in ℝ³, all functions), Part 5 (question (b), the endpoint for balls), Part 4 (question (b), other bodies), and Parts 1 and 2 (question (b), the dependence on λ) as recorded at 03:10 PT.
+Part 3 (question (a), fixed λ) stands first. Then Part 7 (question (b), the endpoint for balls in every dimension n ≥ 3, all functions), Part 6 (the same for n = 3, with another proof), Part 5 (question (b), the endpoint for balls), Part 4 (question (b), other bodies), and Parts 1 and 2 (question (b), the dependence on λ) as recorded at 03:10 PT.
 
 ## Part 3 (22 December 2026, 05:02 PT), question (a) for every fixed λ: VERIFIED — N029 is recorded as solved
 
@@ -49,7 +49,55 @@ Known: a gain for each n, by a compactness argument (source, Theorem 1 and Lemma
 
 ### Open refinements
 
-Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 for balls, n ≥ 4 and p = n/(n−2) (see Parts 5 and 6), and for bodies that are not ellipsoids what Part 4 leaves open; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+Sharp constants (cubes and n ≥ 2 for λ = 1; λ < 1); the order as λ → 0 (for balls it is known for all n and p, see Part 7) for bodies that are not ellipsoids what Part 4 leaves open; the best power of λ in bounds that are uniform in n (between 2 and 2max(p,3)).
+
+## Part 7 (22 December 2026, 11:27 PT), question (b), balls in ℝⁿ, every n ≥ 3, the endpoint p = n/(n−2), all f: VERIFIED — addition to N029 (already recorded as solved)
+
+M_λf(x) is the supremum of the means of f over the balls B(a,r) with |x−a| ≤ λr. A_rf(x) is the mean of f over B(x,r), F = M_λf, g = F−f. The constants C, c, c_n, c′_n > 0 depend only on n.
+
+| Statement | Hostile audit | Blind reconstruction | Sheet |
+|---|---|---|---|
+| **Theorem.** n ≥ 3, p = n/(n−2): ‖M_λf‖_p^p ≥ (1+c_nλ)‖f‖_p^p for all 0 ≤ f ∈ L^p(ℝⁿ), 0 ≤ λ ≤ 1 | VALID | VALID, complete proof, **level 2** | (xvii) |
+| **Corollary.** c′_nλ ≤ ε*(n,p,λ) ≤ (1+λ)ⁿ − 1: the order is exactly λ | VALID | VALID (upper bound quoted) | (xvii) |
+| **Lemma 2 (peaks; Statement 1 of the blind reader).** δ > 0 1-Lipschitz, δ ≤ 12D on B(x,11D), 0 < ε ≤ ½: ∫_{B(x,3D)} (f−A_{εδ}f)₊δ⁻² ≤ Cε²D^(n−2)A_Df(x) + C∫_{B(x,11D)} gδ⁻² | VALID | VALID, own proof, level 1 | (xvii), Step 1 (2) |
+| **Lemma 3 (additivity of the fluxes; Statement 2).** Y ⊂ B̄(x,d) finite, distances ≥ 2Lt, L = 2Λ+1, 0 < t ≤ d/(4L): A_{2d}f(x) ≥ c_*(t/d)^(n−2)Σ_Y(A_tf − A_tA_{Λt}A_{Λt}f)(y) − C_*d^(2−n)∫_{B(x,20d)} g·max(dist(w,Y),t)⁻²dw, c_*, C_* depending on n, Λ | VALID | VALID, own proof, level 1 | (xvii), Step 1 (1) |
+
+*What it changes.* The status of N029 does not change (solved, question (a)). Question (b) is now answered for Euclidean balls and ellipsoids for all n and all 1 < p < ∞. The order of the gain as λ → 0 (n and p fixed) is 1 if n ≤ 2 or p < n/(n−2) (N023), λ if n ≥ 3 and p = n/(n−2) (this part), λ² if n ≥ 3 and p > n/(n−2) (Parts 1 and 2).
+
+### Files
+
+| File | md5 | Role |
+|---|---|---|
+| `constructor_A7.md` | audited 49e4e871a1845f16c71b81de3a4d41d0; now c5ba5d73c1d0bce38d76f43d49651b68 (errata appended) | constructor |
+| `blind_statements_A7.md` | af4e133c7b3b7510d6e15a1663c762dc | statements for the blind reader |
+| `blind_hints_A7.md` | fb9b27d2a2c14b3aebcba12fee400d3a | hints (level 2): main idea and order of the lemmas |
+| `audit_hostile_A7.md` | c330041947894b283e6e743f20c35641 (final 10:41 PT) | hostile audit |
+| `blind_reconstruction_A7.md` | d2e07de7ccaf7c9dd7887a55fb172c9a (final 11:20 PT; proofs on file at 10:58 and 11:12 PT) | blind reconstruction |
+
+`code_A/endpoint_radial_general_n.py`, `code_A/lemmas_2_3_check.py`, `code_audit_A7/`, `code_blind_A7/`: numerical evidence only.
+
+### Checks
+
+- **Hostile audit.** Every step derived again, also Theorem 1 of Part 5, the only result that is used. No gap, no required fix. Numerical attack: the smallest value of (‖M_λf‖_p^p − ‖f‖_p^p)/(λ‖f‖_p^p) that was found does not tend to 0. Among all radial functions it is 1.9 to 2.4 for n = 4 and 3.6 to 3.9 for n = 5 (λ from 0.2 to 0.01). For two peaks (λ from 0.2 to 0.025) and for clusters of up to 27 peaks (λ = 0.1 and 0.05) it is about the same as for one peak.
+- **Blind reconstruction.** *Level 1:* own proofs of the two lemmas, with other estimates for the walks (martingales and a direct estimate of the number of visits in place of the potential formula; for Lemma 3 no continuity argument). *Level 2:* the reader had no proof of the Theorem when he read the eleven hints, all at once, at 11:05 PT. This was 57 minutes after the start; the rules allow it after 60 minutes, and he disclosed it. The complete proof was on file at 11:12 PT. The notions of chain, height, floor and window, the stopping rules and the order of the sums are from the hints; the proofs of the lemmas are his. The region of a chain is defined in another way (errata, E5), and so are the levels at which chains start. No correction of the statements. Numerical checks of the walks for n = 3 to 6 agree with the two lemmas.
+- **Recorder.** He is the hostile auditor. He opened the hints and the blind reconstruction only after his report was final, and read the proofs line by line; no error.
+
+### Fixes
+
+None required. Remarks: errata E1–E6 of `constructor_A7.md`.
+
+### Known and new
+
+Known: M₀ has no non-zero fixed point in L^p(ℝⁿ) for p = n/(n−2) (Korry); the upper bound; the tools (stopped random walks and the potentials of their occupation measures, Vitali's lemma, a stopping time selection as in the Calderón–Zygmund decomposition). New as far as we can tell (searches of 22 December 2026 in the audit and in the blind reconstruction): the Theorem; Lemma 2 in this form; Σφ_k^p ≤ CG (Proposition 7 of the constructor), a statement on M₀ alone.
+
+### Open
+
+Nothing for balls and ellipsoids if n is fixed. Constants were not computed, and the dependence of c_n on n was not studied. Other bodies at p = p₀(K): see Part 4.
+
+### Sentences in papers that are no longer true (not changed)
+
+- `paper/almost-centered-lower-bounds/main.tex`, l. 838, open problem (2): "What is the order … It lies between λ² and λ … contains two partial results". A draft of a new version of this paper, with the Theorem and a complete proof, is in `/tmp/coord/drafts_N029/`.
+- `paper/uncentered-maximal-dimension/main.tex`, l. 1315 (note of version 5.3): "for p = n/(n−2) its order lies between λ² and λ": it is λ.
 
 ## Part 6 (22 December 2026, 09:44 PT), question (b), balls in ℝ³, the endpoint p = n/(n−2) = 3, all f: VERIFIED — addition to N029 (already recorded as solved)
 
@@ -67,11 +115,11 @@ M_λf(x) is the supremum of the means of f over the balls B(a,r) with |x−a| �
 
 | File | md5 | Role |
 |---|---|---|
-| `constructor_A6.md` | audited f5b0f688b465f863feb99e27c6d28351; now 235019f7cb97bc0e62786666d9b5dda3 (errata appended) | constructor |
+| `constructor_A6.md` | audited f5b0f688b465f863feb99e27c6d28351; now 9e9fde838f4bbb3908f272fec2037183 (errata appended) | constructor |
 | `blind_statements_A6.md` | d17806daaf8e3bb534f2afddb9cabc4a | statements for the blind reader |
 | `audit_hostile_A6.md` | bc62b992cffb1f4d34dc0fcb321d185c (verdict 09:32 PT, final 09:39 PT) | hostile audit |
-| `blind_reconstruction_A6.md` | b0217aab9cc9c2bb26a430efb79d2123 (version of 09:29 PT, which the recorder read). The later version adds a summary, one remark, numerical checks and literature; the proofs, Sections 1–4, are unchanged (md5 of these sections in both versions: d2a4963d22b327f524f1a614e5e65aa1) | blind reconstruction, level 1 |
-| `NOTE_endpoint.md` | c8f494a2de780c4d3fdc49b82ffbdd68 | note of the constructor on n ≥ 4; only heuristics there |
+| `blind_reconstruction_A6.md` | b0217aab9cc9c2bb26a430efb79d2123 (version of 09:29 PT, which the recorder read); final version c8f214543692ab1908faa137046a0094 (09:55 PT). It adds a summary, one remark, numerical checks and literature; the proofs, Sections 1–4, are unchanged (md5 of these sections in both versions: d2a4963d22b327f524f1a614e5e65aa1) | blind reconstruction, level 1 |
+| `NOTE_endpoint.md` | 0fcc6fe6ad45249751074b32a8bde60e | note of the constructor on n ≥ 4; only heuristics there |
 
 `code_A/lemma_B_walk_check.py`, `code_audit_A6/`, `code_blind_A6/`: numerical evidence only.
 
@@ -91,11 +139,11 @@ Known: M₀ has no non-zero fixed point in L³(ℝ³) (Korry); the upper bound M
 
 ### Open
 
-Balls, n ≥ 4, p = n/(n−2), general f: between λ² and λ. The proof uses p − 1 = 2/(n−2) > 1 in two places (`constructor_A6.md`, Section 7; `NOTE_endpoint.md`). Other bodies at p = p₀(K): see Part 4.
+Nothing for balls (n ≥ 4: Part 7). The proof of this part uses p − 1 = 2/(n−2) > 1 in two places (`constructor_A6.md`, Section 7; `NOTE_endpoint.md`). Other bodies at p = p₀(K): see Part 4.
 
 ### Sentences in papers that become incomplete (not changed)
 
-- `paper/almost-centered-lower-bounds/main.tex`, l. 838 (open problem (2)): "What is the order … It lies between λ² and λ … contains two partial results": for n = 3 the order is λ.
+- `paper/almost-centered-lower-bounds/main.tex`, l. 838 (open problem (2)): "What is the order … It lies between λ² and λ … contains two partial results": the order is λ (Part 7).
 - `paper/uncentered-maximal-dimension/main.tex`, l. 1315 (note of version 5.3): "for p = n/(n−2) its order lies between λ² and λ".
 
 ## Part 5 (22 December 2026, 06:36 PT), question (b), balls, n ≥ 3, the endpoint p₀ = n/(n−2): VERIFIED — partial
@@ -114,7 +162,7 @@ F = M_λf, g = F−f, b(x,r) = |𝕊^(n−1)|⁻¹∫_{r/e<|y−x|<r} f(y)|y−x
 
 | File | md5 | Role |
 |---|---|---|
-| `constructor_A5.md` | audited 517fba90e3e18bc59567064b1558daa2; now 076c7909a260447f68ed7c108a6273ac (errata appended) | constructor |
+| `constructor_A5.md` | audited 517fba90e3e18bc59567064b1558daa2; now 256d344576c72dc54600d7a35d55368a (errata appended) | constructor |
 | `blind_statements_A5.md` | a0a30f85a8c95f56cdc641a9ac390b88 | statements for the blind reader |
 | `audit_hostile_A5.md` | f2bb26d7cf2331c67b96b6a670d6b8cf (final 06:20 PT) | hostile audit |
 | `blind_reconstruction_A5.md` | d595e314f3527de88c3adb059b300dee (proofs complete about 06:00 PT) | blind reconstruction, level 1 |
@@ -142,7 +190,7 @@ Known: no non-zero fixed point of M₀ in L^(p₀) (Korry; Zbarsky for all bodie
 
 ### Open
 
-Question (b), balls, n ≥ 4, p = n/(n−2), general f: the order between λ² and λ. (For n = 3 it is λ, see Part 6, which contains the additivity of the fluxes of several poles that was missing here.)
+Question (b), balls, n ≥ 4, p = n/(n−2), general f: solved, the order is λ (Part 7; for n = 3 also Part 6, which contains the additivity of the fluxes of several poles that was missing here).
 
 ## Part 4 (22 December 2026, 06:53 PT), question (b) for bodies other than balls: VERIFIED — addition to N029 (already recorded as solved)
 
@@ -208,8 +256,8 @@ Together with the theorem of N023 (λ = 0; p < n/(n−2) or n ≤ 2; constants i
 |---|---|---|
 | `constructor_A.md` | 69b2b2d989201ca1b0866fe9699d1fbf | constructor A (audited version, unchanged) |
 | `constructor_A2.md` | audited c7aa0fd1e00d33cff2331ecab8c07106; now d4b5c6be292c902ff8e4a7618628f2b0 (errata appended) | constructor A, addendum: Theorem S |
-| `audit_hostile_A.md` | e8f93076596e2ba6e2816717595e7678 (file of 02:49 PT) | hostile audit of `constructor_A.md` |
-| `audit_hostile_A2.md` | 2de961826423d0c9d50bc4027509a00b (file of 02:49 PT) | hostile audit of `constructor_A2.md` |
+| `audit_hostile_A.md` | e8f93076596e2ba6e2816717595e7678 (file of 02:49 PT, with the verdicts); final 8a1c8e808784e80befe6c9905ea6d54e (later changes: optional remarks only) | hostile audit of `constructor_A.md` |
+| `audit_hostile_A2.md` | 2de961826423d0c9d50bc4027509a00b (file of 02:49 PT, with the verdicts); final 3c9154f4e91d284082353a29af193511 (later changes: optional remarks only) | hostile audit of `constructor_A2.md` |
 | `blind_statements_A.md`, `blind_statements_A2.md` | 635b6c82e1e93f52c9d1ca60e252fab5, 55c8d23f207d592f5e3977691c653451 | statements for the blind reader |
 | `blind_reconstruction_A.md` | 0856a143f4ceba0744a13f61ea265c67 (02:04 PT) | blind reconstruction, level 1 |
 | `blind_reconstruction_A2.md` | 027ae05daff11e8970343b235cda51e8 (02:05 PT) | blind reconstruction of Theorem S, level 1 |
@@ -238,7 +286,7 @@ Known: a constant larger than 1 for every λ > 0, by a compactness argument (sou
 The dependence of the constants on n and p; the exact order at p = n/(n−2); sharpness of λ² for bodies that are not ellipsoids. Theorem S has no consequence for the order at p = n/(n−2).
 Additions of the auditor (`audit_hostile_A.md`, Section 5: an explicit constant for λ → 0; other bodies; heuristics for the endpoint) were not checked by a second reader and are not on the sheet.
 
-## Open (N029 as of 03:10 PT; for question (a) see Part 3, for balls and p = n/(n−2) see Part 5)
+## Open (N029 as of 03:10 PT; for question (a) see Part 3, for balls and p = n/(n−2) see Part 7)
 
 Question (b): balls, n ≥ 3, p = n/(n−2), between λ² and λ (heuristics and numerics of three readers suggest λ); bodies that are not ellipsoids, n ≥ 3, large p; the joint dependence on n and λ. Question (a): see `targets/uncentered-balls-sharp/AUDIT.md`.
 

@@ -31,18 +31,12 @@ for _ in range(400000):
     if ex > worst[0]: worst = (ex, re0, rP, V, P, lam)
 if len(worst) > 1: print('   rho_e: largest excess %.5f, cell [%.4f, %.4f] (width .05), kink at %.4f, V = (%.3f, %.3f), P = (%.3f, %.3f), |P| = %.3f, lambda = %.2f' % (worst[0], worst[1], worst[1] + .05, worst[2], *worst[3], *worst[4], np.hypot(*worst[4]), worst[5]))
 print('   It is absorbed if |P| is lowered by at least the change of the radius of the last edge over the cell in rho_e, in addition to the node distance.')
-print('(b) one vertex at the corner of dR, nodes every 1 degree; loss when the vertex is moved to the better neighbouring node on dR')
-worst = (0,)
-for _ in range(200000):
-    r0 = rng.uniform(.64, 1.15); re = rng.uniform(.64, min(1.2, np.sqrt(np.pi ** 2 / 4 - r0 ** 2))); R = rng.uniform(max(r0, re), 1.2114); t0 = min(np.sqrt(r0 ** 2 / .63 ** 2 - 1), r0 / re) * rng.uniform(.2, 1); lam = rng.uniform(.6, 2.3)
-    A = 1 + t0 ** 2; z = (-r0 * t0 + np.sqrt(max(r0 ** 2 * t0 ** 2 - A * (r0 ** 2 - R ** 2), 0))) / A
-    if z < .02: continue
-    V = np.array([z, r0 + t0 * z]); a = np.arctan2(*V); lo = np.floor(np.degrees(a)); nodes = []
-    for d in (lo, lo + 1):
-        th = np.radians(d); S, C = np.sin(th), np.cos(th); q = C - t0 * S; r = min(R, r0 / q if q > 0 else 9); nodes.append(np.array([r * S, r * C]))
-    if nodes[0][0] <= 1e-9: continue
-    E = np.array([re, 0.]); f = lambda W: chain([W, E], r0, lam); loss = f(V) - max(f(nodes[0]), f(nodes[1])); fl = f(V) - f(np.array([re * .5, r0 * .5]))
-    # corner is a local maximum on dR (both one-sided differences negative at distance 1e-5)
-    e = 1e-5; L = V - e * np.array([1, t0]) / np.hypot(1, t0); tC = np.array([V[1], -V[0]]) / R; Rr = V + e * tC
-    if f(V) > f(L) and f(V) > f(Rr) and loss > worst[0]: worst = (loss, r0, re, R, t0, lam, V)
-print('   largest loss found %.5f (rho0 %.3f, rho_e %.3f, R %.3f, slope %.3f, lambda %.2f, corner (%.3f, %.3f)); slack SL of lower_cells.c for all errors: 0.002 for the sum of both halves' % (*worst[:6], *worst[6]))
+print('(b) dynamic program with nodes every 1 degree on dR, without and with the corners of dR as nodes (no point P); difference of the two suprema for one half')
+from lemma4_example import M1
+worst = (0,); vals = []
+for _ in range(3000):
+    r0 = rng.uniform(.64, 1.2); re = rng.uniform(.64, min(1.2, np.sqrt(np.pi ** 2 / 4 - r0 ** 2))); R = rng.uniform(max(r0, re), 1.2114); t0 = min(np.sqrt(r0 ** 2 / .63 ** 2 - 1), r0 / re) * rng.uniform(.2, 1); lam = rng.uniform(.6, 2.3); te = rng.uniform(-1, 1) * min(np.sqrt(re ** 2 / .63 ** 2 - 1), re / r0)
+    P = np.array([r0 * re / (r0 + re)] * 2) * .5     # inactive
+    a, b = M1(r0, re, t0, te, R, lam, P, 90, corners=False)[0], M1(r0, re, t0, te, R, lam, P, 90)[0]; vals.append(b - a)
+    if b - a > worst[0]: worst = (b - a, r0, re, R, t0, te, lam)
+print('   largest difference %.5f (rho0 %.3f, rho_e %.3f, R %.3f, slope %.3f, tilt %.3f, lambda %.2f); median %.5f, 99%% quantile %.5f; slack SL of lower_cells.c: 0.002 for both halves together' % (*worst, np.median(vals), np.quantile(vals, .99)))

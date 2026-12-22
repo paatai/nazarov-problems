@@ -1,0 +1,13 @@
+controls: these shapes tile an equilateral triangle, so they must stay alive
+(60, 90, 120, 90)          budget  4: alive (nodes 15) 
+(60, 90, 120, 90)          budget  8: alive (nodes 27) 
+(60, 90, 120, 90)          budget 12: alive (nodes 39) 
+(60, 60, 120, 120)         budget  4: alive (nodes 17) 
+(60, 60, 120, 120)         budget  8: alive (nodes 33) 
+(60, 60, 120, 120)         budget 12: alive (nodes 49) 
+(60, 70, 120, 110)         budget  4: alive (nodes 14) 
+(60, 70, 120, 110)         budget  8: alive (nodes 32) 
+(60, 70, 120, 110)         budget 12: alive (nodes 50) 
+(60, 47, 120, 133)         budget  4: alive (nodes 14) 
+(60, 47, 120, 133)         budget  8: alive (nodes 22) 
+(60, 47, 120, 133)         budget 12: alive (nodes 35) 

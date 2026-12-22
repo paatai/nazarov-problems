@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: which rectifiable sets carry a positive solution? (N054, fourth target, main part)
 
-**Object:** `constructor_A.md`, md5 ec2ae517065da217c9180bdcc15eb6c6 (Theorems 1, 2, Corollary 3). The supplement (Theorem 4, Corollary 5) has its own report, `audit_hostile_supplement_A.md`. Audit started 22 December 2026, 10:39 PT. **FIRST VERSION, 11:05 PT.** Of the `blind_*` files only `blind_statements_A.md` and `blind_statements_supplement_A.md` were opened. The results of `pv-cauchy-measures-2` and `-3` are used as verified. My programs: `code_audit_A/`.
+**Object:** `constructor_A.md`, md5 ec2ae517065da217c9180bdcc15eb6c6 (Theorems 1, 2, Corollary 3). The supplement (Theorem 4, Corollary 5) has its own report, `audit_hostile_supplement_A.md`. Audit started 22 December 2026, 10:39 PT. First version 11:05 PT; **FINAL, 11:19 PT.** Of the `blind_*` files only `blind_statements_A.md` and `blind_statements_supplement_A.md` were opened. The results of `pv-cauchy-measures-2` and `-3` are used as verified. My programs: `code_audit_A/`.
 
 ## 1. Verdicts
 
@@ -51,7 +51,7 @@ I found no gap and no error in a proof. The required fixes concern the comments 
 
 The order of the choices is right: δ_0 depends on (K,g), η, but not on λ. Two conditions are not written: δ_0 has to be so small that the new arcs stay in {1/2 < |z| < 2}, and l so small that I′ ⊂ I_i. Both are trivial.
 
-*Numerical test* (`general_step.py`): running.
+*Numerical test* (`general_step.py`), for a balanced pair with four arcs, two of them on one circle, with n of both signs and max|n|/((π/2)g) = 0.90. For δ = 0.004, 0.002, 0.001 the error in (ii) is 0.120, 0.073, 0.041, the error in (iii) on K is 3.6, 2.1, 1.2 (max|n| = 11.5), all densities are positive, the masses on the new arcs have the predicted density up to 1 %, and |n_{g′}|/g′ ≤ 0.12 there. So the errors tend to 0 with δ, as claimed.
 
 ## 5. Section 8, line by line
 * (8.1) is (7.1) for the chain of the initial segments of s_n. So every chain is admissible, although the numbers η, δ_n, λ depend on the whole enumeration.
@@ -68,8 +68,54 @@ The order of the choices is right: δ_0 depends on (K,g), η, but not on λ. Two
 **S2. The comparison with complex solutions, made exact.** The compact sets that carry a non-zero *complex* solution without atoms form an F_σ set in K(ℂ). By `pv-cauchy-measures-2`, Theorem 5, these are the sets that are not purely unrectifiable. A compact K is not purely unrectifiable if and only if for some N ∈ ℕ and one of the four rotations ϱ by multiples of π/4 it belongs to the set F_{N,ϱ} of all K ⊂ {|z| ≤ N} for which there is a function γ:[−N,N] → [−3N,3N] with Lipschitz constant 1 and |{x: ϱ(x+iγ(x)) ∈ K}| ≥ 1/N (cover a rectifiable curve by C¹ arcs, and these by short graphs). The set of all such pairs (K,γ) is closed, because the measure is upper semicontinuous, and the space of the functions γ is compact. So F_{N,ϱ} is closed. ∎
 So the difference between complex and positive solutions is the difference between F_σ and complete analytic.
 
-## 7. Required fixes
-(final version)
+## 7. Required fixes (none touches a proof)
 
-## 8. Status: what is still open?
-(final version)
+* **F1 (header, Sections 10 and 13).** "The last open item" is wrong. The sheet has a second open item, the solutions with atoms, and it is untouched. It has to stay under "What remains".
+* **F2 (wording of the consequence).** Corollary 3 excludes *Borel* criteria for *sets*. The sentence "no condition that is built with countably many operations from the set … decides" is right if such conditions define Borel sets of compact sets; say so. It must also be said that the statement does not concern the measures: the positive solutions form a Borel set in the space of measures (this is part of the proof that P is analytic), and the equation itself is a test for a given measure.
+* **F3 (Section 10, precedents).** Bishop does not call his theorem an answer to the characterization problem. He writes that it "partially explain[s] the difficulty" (abstract and first page). The sheet should not say more about our theorem.
+* **F4 (Section 10, "not contained in one simple arc: by Lemma 4.1 the small arcs must accumulate at interior points").** Lemma 4.1 gives accumulation at *some* points of the circle only. The statement is true by the construction, if χ is taken positive at a fixed interior point of K_0 in every step. Correct the reason or delete the sentence.
+* **F5 (Section 10, "dual form").** No proof is given, and I did not check it. It must not go to the sheet.
+* **F6 (sheet text).** "…is real-analytic on the whole circle and vanishes, but its mean is … > 0" describes a contradiction as a fact. Use the wording in Section 9.
+* **F7 (Lemma 6.1).** Add: δ_0 so small that the new arcs stay in {1/2 < |z| < 2}, and l so small that I′ ⊂ I_i.
+* **F8 (optional).** Replace "Borel" by "continuous" in Theorem 2(c), and "with respect to Borel reductions" by "Σ¹₁-complete" (S1), after a second check.
+
+## 8. Status of N054 after this theorem and after the supplement
+
+**What is settled now about the item "which rectifiable sets carry a non-zero positive solution without atoms?"**
+In general: there is no Borel criterion. In special classes there are explicit answers: on a line, the sets of positive length; on the boundary of a convex set, only sets that have a part of positive length on a line; on a real-algebraic curve, the sets that contain a full polynomial preimage of a set of positive length on a line (supplement); on one real-analytic arc, only if the arc is a segment (three proofs by three readers, see the audit of the supplement, Section 5; no formal audit yet).
+
+**Which part of the question of the source is still open?** Jaye and Nazarov ask for a characterization of the *measures*, for positive measures, and they do not exclude atoms.
+1. *Solutions with atoms.* Untouched by both results. For a purely atomic measure we have only the equation itself.
+2. *Positive measures without atoms in the plane, off algebraic curves.* They are the limits of explicit ones (`pv-cauchy-measures-3`, Theorem 5). Corollary 3 does **not** show that no better description exists, for two reasons. (i) It is about the sets. The positive solutions themselves form a Borel set of measures; a simpler criterion for the measures is not excluded. (ii) Also for sets it excludes only Borel criteria. A criterion of the form "K carries a positive measure with a certain geometric property" is not excluded, and answers of this form are accepted by specialists: a compact set is not removable for bounded analytic functions if and only if it carries a positive measure of linear growth and finite Menger curvature (Tolsa).
+3. *Smooth sets.* The sets K_T that carry positive solutions are never finite unions of arcs. For one C^∞ arc, for finite unions of C¹ arcs and for two analytic arcs that are not algebraic no criterion is known, only examples. This is not in the source, but it is the natural next question.
+
+**How specialists treat such a theorem.** The closest precedent is Bishop's theorem that the conformally removable sets are not a Borel family. He says that it partially explains the difficulty of the characterization problem; he does not say that it solves it.
+
+**My opinion: PARTIAL remains the honest label** (certainty about 70 %). The formula "no explicit (Borel) criterion exists in general; explicit answer on algebraic curves" describes correctly what is known about the *carriers*, and I would put it into the first lines. It is not a characterization of the measures, and it says nothing about atoms.
+*For a new vote* speaks that two readers of the panel named in advance what would change their votes: reader 1 "an answer to (i) [the sets], or a theorem that no better description exists", reader 3 "a condition on the set, already for finite unions of C¹ arcs, or a proof that there is none". Corollary 3 comes close to both conditions but meets neither literally: see 2(i), (ii) for the first and 3 for the second.
+If the question is restricted to measures without atoms, and if the answer to "which sets" is what counts, I would vote SOLVED (no Borel criterion in general, explicit on lines and algebraic curves). In my audit of `pv-cauchy-measures-3` I had recommended "solved" with a qualification; the arguments of the panel and Bishop's own reading of his theorem have made me more cautious.
+
+## 9. Accepted wording for the sheet
+
+*First lines* (replace the last sentence "Open: …" of the present ones):
+```latex
+Which compact sets carry a non-zero positive solution without atoms? In general there is no Borel criterion: these sets form a complete analytic family in the space of compact sets, even among the sets of finite length on countably many concentric circles. On a real-algebraic curve there is an explicit answer: the positive solutions with compact support are exactly the pull-backs of solutions on the line under polynomials. Open: a characterization of the solutions with atoms, and explicit answers for other classes of sets, for example one smooth arc.
+```
+*Item (10):*
+```latex
+\item[(10)] \emph{The sets that carry positive solutions: no Borel criterion.} Let $\mathcal P$ be the family of all compact sets $K\subset\C$ that carry a non-zero positive solution without atoms. In the space of non-empty compact sets with the Hausdorff metric $\mathcal P$ is a complete analytic set; in particular it is not a Borel set. The same holds for the compact sets of finite length that lie, up to a set of length zero, on countably many circles with the centre $0$: no Borel set of compact sets separates those that carry a non-zero positive solution without atoms from those that do not. So no condition on $K$ that is built by countably many operations, and therefore defines a Borel set of compact sets, is equivalent to $K\in\mathcal P$. This partly explains why no geometric description of these sets is known. It is a statement on the sets and not on the measures: the positive solutions form a Borel set in the space of measures. For complex solutions the situation is different, see (4).\\
+\emph{Completion.} For every $\varepsilon>0$ and every sufficiently short arc $K_0$ of a circle there are countably many disjoint arcs of concentric circles, of total length less than $\varepsilon$ and in the $\varepsilon$-neighbourhood of $K_0$, such that $K_0$ and these arcs together carry a positive solution $\nu$ without atoms with $\nu(K_0)\ge(1-\varepsilon)\nu(\C)$. A finite union of arcs of concentric circles never carries a non-zero positive solution without atoms.\\
+\emph{Idea of the proof.} Suppose that a positive solution $\nu$ without atoms charges the circle $|z|=r$ and that no other charge accumulates at this circle. For $|x|=r$ let $n(x)=\frac12\nu(\C)+\frac12\int_{|y|\ne r}\frac{r^2-|y|^2}{|x-y|^2}\,d\nu(y)$. This function is real-analytic on the whole circle and equal to $\operatorname{Re}(x\,C(\nu)(x))=0$ at $\nu$-almost every point of the circle. So it is $0$ everywhere. But its mean over the circle is $\nu(|y|<r)+\frac12\nu(|y|=r)>0$, a contradiction. So other charges must accumulate at every charged circle. Conversely the function $n$ can be cancelled, up to a small error, by small positive masses on short arcs next to the given ones, and this can be repeated. For every tree $T$ of finite sequences of natural numbers this gives a compact set $K_T$ of finite length that carries a non-zero positive solution without atoms if and only if $T$ has an infinite branch. The set of the trees with an infinite branch is complete analytic.
+```
+*Item (11):* see `audit_hostile_supplement_A.md`, Section 8.
+*What remains:*
+```latex
+\item \emph{A characterization of the solutions with atoms.} [unchanged]
+\item \emph{Explicit answers for other classes of sets.} By (10) there is no Borel criterion for all compact sets. Which $C^\infty$ arcs, and which finite unions of smooth arcs, carry a non-zero positive solution without atoms? For real-algebraic curves see (11). A characterization of a different kind, by the existence of a measure with a geometric property, is not excluded by (10).
+```
+*Index:* `progress: partial`, `result: partial` (unless a panel decides otherwise).
+
+## 10. Sources and limits of this audit
+*Opened:* Bishop, *Conformal removability is hard* (author's version of December 2025: abstract, Sections 1, 2, first part of 3; published online 29 October 2026, doi 10.4171/emss/123, according to Crossref); Kechris, *Classical Descriptive Set Theory*, Theorems 17.25 and 27.1 and Exercise 12.11 (excerpts). *Known from the earlier audits:* Mattila–Melnikov 1994. *Searches:* non-Borel families of compact sets in potential theory and complex analysis; Cauchy transforms, reflectionless and critical measures with descriptive set theory; arXiv listings. Nothing on carriers of measures with vanishing principal values. The text of the older public copy of this repository did not appear.
+*Not checked:* the "dual form" in Section 10 of the text; the claims there about sets of uniqueness (standard, from memory).
+*Times (PT):* start 10:39; first version 11:05; supplement read from 10:57; second reading and corrections until 11:19.

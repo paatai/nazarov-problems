@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of curves_lp.py, 22 December 2026 (30, 60, 120 nodes per branch)
+hyperbola, angle pi/4 (rectangular; expected 0): min max|N| = 0.00000, 0.00000, 0.00000
+hyperbola, angle pi/3: min max|N| = 0.10550, 0.10335, 0.10231
+hyperbola, angle pi/6: min max|N| = 0.15357, 0.14822, 0.14558
+hyperbola, angle 0.7: min max|N| = 0.04276, 0.04137, 0.04068
+hyperbola, angle 1.0: min max|N| = 0.08708, 0.08521, 0.08430
+ellipse, half axes 1.25 and 0.75: min max|N| = 0.58642, 0.58836, 0.58827
+parabola y=x^2, |x|<1.5: min max|N| = 0.32183, 0.31490, 0.31127
+cubic y=x^3, |x|<1.2: min max|N| = 0.12519, 0.11809, 0.11466

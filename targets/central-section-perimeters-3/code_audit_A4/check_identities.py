@@ -86,7 +86,8 @@ print('(3.2): %.12f = %.12f' % (I((gg + X * gX) * det), I(.5 * gg * (Q11 + Q22) 
 pk = np.array([per(u) for u in S])
 import os
 cert = certificate(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../code_A4/certificate.txt'))
-for nm, M in (('certificate', cert), ('random 1', randmult(rng)), ('random 2', randmult(rng))):
+cq = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../code_A4/certificate_Q.txt')
+for nm, M in [('certificate', cert), ('random 1', randmult(rng)), ('random 2', randmult(rng))] + ([('certificate_Q', certificate_w(cq))] if os.path.exists(cq) else []):
     lhs = 0
     for t in range(len(S)):
         zz, ll = zl(M, y[t], X[t], ps); E = (A[t] * H(zz)).sum(1) / N

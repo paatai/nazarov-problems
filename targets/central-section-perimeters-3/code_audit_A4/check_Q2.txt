@@ -1,0 +1,5 @@
+md5 certificate_Q.txt 6e63648d5abed33996233a8d17210947  planar_tables.txt 1ca79f1801ba0df3be96c57dd51009f6
+mu = -0.0758; region X <= min(rho^2/0.62^2-1, (rho/beta)^2 for rho>=1); 8100 points, 360 directions beta, 128 nodes phi
+Q0 minimum 0.00679 at rho 1.1594 X 2.4958
+Q1 minimum 0.00374 at rho 0.7995 X 0.6627
+Q2 minimum 0.00509 at rho 1.0851 X 0.0002

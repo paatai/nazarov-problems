@@ -14,7 +14,7 @@ Curated by Paata Ivanisvili
 | Theorem 11 (b), d ≥ 4, diam K = 2R | VALID, own complete proof; for d = 4 it uses the quoted number .68965 |
 | Theorem 11 (c) | VALID |
 
-No correction of the statement is needed. Used as quoted in the statements file: contact points, the inequality of Minkowski and Radon, and the bound .68965 for d = 4. The general bound √((d−1)/(d+1)) is not used. The number 20 can be replaced by 7 (see also `IDEA_mean_width.md` in this folder).
+No correction of the statement is needed. Used as quoted in the statements file: contact points, the inequality of Minkowski and Radon, and the bound .68965 for d = 4. The general bound √((d−1)/(d+1)) is not used. The number 20 can be replaced by 7 with the same proof. The separate file `IDEA_mean_width.md` in this folder (own work after this reconstruction, not audited) goes on to all d ≥ 4, with a computer check of explicit inequalities for d = 4, 5, 6, and gives a second proof of (b) for d = 4, 5 without the quoted number.
 
 ## 2. The proof in short
 
@@ -32,7 +32,7 @@ It follows from the pointwise inequality w_K(u) ≥ Σλ_jf(⟨z,u⟩,⟨p_j,u�
 
 (0.17(d−1)−1)ε+(d−0.34(d−1))B+(d(1−B)−½(d−1))δ ≤ 0.
 
-For d ≥ 7 all coefficients are positive, so ε = B = δ = 0, and then M(K) ≤ 1 for a body that contains the segment [−v,v] and has interior points; this is impossible. For d ≥ 20 the first coefficient is at least 2.23; a constant larger than 1/19 in place of 0.17 is enough. The details are in [B], Section 4. ∎
+For d ≥ 7 all coefficients are positive, so ε = B = δ = 0, and then M(K) ≤ 1 for a body that contains the segment [−v,v] and has interior points; this is impossible. For d ≥ 20 the first coefficient is at least 2.23; there any constant larger than 1/19 in place of 0.17 is enough. The details are in [B], Section 4. ∎
 
 **(b)** K contains ±e, |e| = 1, ⟨e,v⟩ = t ∈ [0,1]. Minkowski–Radon for −e: (d+1)G ≤ dh−t. The triangle conv{e,−e,x} gives M(K) ≥ ½(1+S), S² = 1+h²−t². If G ≥ κ_dw̄(K), then (d−1)(1+S) ≤ 2(dh−t), and this is possible only if (d−1)(1+(2−t²)^{1/2}) ≤ 2(d−t). For d ≥ 6 this fails for 0 ≤ t < 1 (concavity in t), and t = 1 is excluded by strict monotonicity of w̄. For d = 4 one gets G ≥ 9/13 > .692, against the quoted .68965. For d = 5 one gets G ≥ 50/63 and |g′| > .7776 for the projection g′ of g to e^⊥, against |g′| < .777 ([B], Lemma 5, own proof). The details are in [B], Section 5. ∎
 
@@ -40,4 +40,9 @@ For d ≥ 7 all coefficients are positive, so ε = B = δ = 0, and then M(K) ≤
 
 ## 3. Tests and literature
 
-See [B], Sections 7 and 8.
+Tests: [B], Section 7. Literature: [B], Section 8. Two points of credit matter for the text around Theorem 11:
+
+- The stability of Linhart's inequality M(K) ≥ R(K) is known with constants that depend on d: K. J. Böröczky, D. Hug, *A reverse Minkowski-type inequality*, Proc. Amer. Math. Soc. 148 (2020), 4907–4922, Theorem 1.4 (ii). The inequality (1) differs from it by a constant that does not depend on d.
+- In the plane the sharp bound |g−o| ≤ 0.42787…·R is due to Yu. G. Dutkevich (1976) and P. R. Scott (1989).
+
+I found no result that compares |g−o| with the mean width.

@@ -8,7 +8,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 - **Problems:** N058 for s > 1 (partial); N037, N041, N045, N050 for all positive pairs (partial); N046 (solved in the literature; here an independent proof for the positive pairs). N056 is solved for all non-integer s in `paper/homogeneous-kernels-wolff-energy` [HKW]; this paper has the stronger statement (the Riesz kernel alone) for the positive pairs.
 - **Targets:** `targets/square-function-sio-direct/` (`AUDIT.md`, Parts 2–4) and `targets/riesz-null-forms-integer/` (`AUDIT.md`, Parts 1 and 2).
 - **Paper audits:** `AUDIT_paper_1.md` 4f54abb702206a9c9ee5088bdc353947 (0 fatal, 2 major, 4 minor); `AUDIT_paper_2.md` 9fb49ba0f6e616df81d7066709bc9924 (0 fatal, 1 major, 6 minor). Both read draft 1 (28 pages, `main.tex` md5 2d6f9cfb08d85f4dda80af25f18b6549) line by line, independently. Both found all proofs complete and correct. The major points are sentences that were out of date (N056; the range of the positive pairs).
-- **New passages** (Section 4 and the range in Theorem 1.2): complete list with line numbers in `REVISIONS.md`, Section A. The merger checked them line by line. Audit 1 derived the same formulas and verified the same certificates independently (its optional text). One more reader reads only these passages after the merge; not received at the time of this file.
+- **New passages** (Section 4 and the range in Theorem 1.2): complete list with line numbers in `REVISIONS.md`, Section A. The merger checked them line by line. Audit 1 derived the same formulas and verified the same certificates independently (its optional text).
+- **Third reading (only the new passages, after the merge; 22 December 2026, 11:34 PT):** `AUDIT_paper_3.md` 1fd83ea7f5e83129c870d261ad79fdd4: ACCEPT, 0 fatal, 0 major, 0 minor; no change of `main.tex`. Every step of Section 4 and the proofs for regular kernels that are needed for d = 58 were derived again. All certificates were verified with a further exact program, and `anc/verify.py` was run again with the same output. The ranges of Theorem 1.2 were computed again, exactly for all real s.
 
 ## Files
 
@@ -24,6 +25,9 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 | `code_merge/check_series.py`, `.txt` (numerical test of (4.3); evidence only) | 6050472aa39a1541e8cc18f26e186522, b255721da1ed9783568029c5e835f7fe |
 | `code_audit1/fixes.diff`; `code_audit1/optional_A5_A6/optional_A5_A6.diff` | adff3fa55116545bec2662620b6048d6; 56dbb7d6554d80aface5732bb20b1bc8 |
 | `code_audit2/fixes.diff` | a6c3d4095da99c913cdcc78a464c12ce |
+| `code_audit3/check_kernels.py`, `.txt` (third reading: all certificates, rational arithmetic) | e85a07d9eeadf7995bdf4d1a3b038231, 330bf88a932da0f7d6286e3c7030c98f |
+| `code_audit3/ranges.py`, `.txt` (third reading: ranges of Theorem 1.2 for all real s) | cbdb23670c393d419dd8e933cc50ddd8, bb97f25c0dc8105f174ca6d66cb53338 |
+| `code_audit3/series_test.py`, `.txt` (third reading: numerical test of (4.3) and (4.5); evidence only) | d1d2f02bc68cf092518008fa32c91eac, 1c8ce40440ace3d40c4284fa2b64ae50 |
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in this folder: no errors, warnings, undefined references, overfull or underfull boxes; auxiliary files removed. No git command that writes was run.
 

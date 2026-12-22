@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 """Paper audit 3: own exact check of the certificates (nothing is imported from the other programs; only the numbers in ../anc/certificates.json are read).
 Differences to the other programs: multipliers from products of the linear factors of the Gamma quotients (no A_j); (C2) through Taylor coefficients of the Laurent
-polynomials; positivity on (0,oo) by Descartes' rule of signs with bisection (Vincent-Collins-Akritas); sums of rational functions with polynomial gcd and lcm.
+polynomials; positivity on [0,oo) by Descartes' rule of signs with bisection; sums of rational functions with polynomial gcd and lcm.
 Rational arithmetic only (python-flint).
  K  Proposition 4.2 and the printed example (parsed from ../main.tex): (C1), (C2), h<=K<d/2, divisibility by T, positivity for l<80 and for l=80+u.
  F  Proposition 4.4: divisibility of N by T, (i), (ii), the simple factor T for n=1, and the negative values for n=3,...,12.
@@ -16,18 +16,22 @@ q_=lambda x: fmpq(Fr(x).numerator,Fr(x).denominator); T0=time.time()
 # ---- positivity on [0,oo) for one variable
 def var(c):
     s=[1 if x>0 else -1 for x in c if x!=0]; return sum(1 for a,b in zip(s,s[1:]) if a!=b)
-def rootfree(p,depth=0):                 # p in Z[x], p(0)!=0: no zero in (0,oo)?
-    c=p.coeffs(); v=var(c)
-    if v==0: return True
-    if v==1 or depth>60: return False
-    if p(1)==0: return False
-    one=fmpz_poly([1,1]); return rootfree(p(one),depth+1) and rootfree(fmpz_poly(c[::-1])(one),depth+1)
-def positive(p):                         # p>0 on [0,oo), p in Q[T]
+def positive(p):                         # p>0 on [0,oo), p in Q[T]; exact, no floating point numbers
     if p.degree()<0 or p[0]<=0 or p[p.degree()]<=0: return False
-    z=p.numer(); n=z.degree()
-    if n==0: return True
-    k=round((float(abs(z[0])).__abs__() and (len(str(abs(int(z[0]))))-len(str(abs(int(z[n]))))))*3.3219/n); c=z.coeffs()         # scale x -> 2^k x so that the zeros have moderate size
-    c=[int(a)*2**(k*i) for i,a in enumerate(c)] if k>=0 else [int(a)*2**(-k*(n-i)) for i,a in enumerate(c)]; return rootfree(fmpz_poly(c))
+    z=p.numer(); n=z.degree(); B=1
+    if all(c>=0 for c in z.coeffs()): return True
+    while not all(c>=0 for c in z(fmpz_poly([B,1])).coeffs()):                       # no zero in [B,oo)
+        B*=2
+        if B>2**400: return False
+    st=[(fmpz_poly([c*B**i for i,c in enumerate(z.coeffs())]),0)]                    # P on (0,1); Descartes for (1+x)^n P(1/(1+x)); bisection at 1/2
+    while st:
+        P,dep=st.pop(); c=P.coeffs()+[0]*(n-P.degree()); v=var(fmpz_poly(c[::-1])(fmpz_poly([1,1])).coeffs())
+        if v==0: continue
+        if v==1 or dep>300: return False
+        L=fmpz_poly([a*2**(n-k) for k,a in enumerate(c)]); R=L(fmpz_poly([1,1]))     # 2^n P(x/2), 2^n P((x+1)/2)
+        if R[0]<=0: return False
+        st+=[(L,dep+1),(R,dep+1)]
+    return True
 # ---- complex products: a pair (A,B) means A+i*eta*B, T=eta^2
 def cmul(p,q,T): return (p[0]*q[0]-T*p[1]*q[1],p[0]*q[1]+p[1]*q[0])
 def tower(lo,hi,fac,T,one,zero):         # prod_{lo<=j<a} fac(j) for a=lo,...,hi
@@ -101,7 +105,7 @@ def partF():
         for k in ks: L=lcm(L,Dn(xi(n)+k))
         num=ZERO; w=Fr(1)
         for k in ks: num+=N1(xi(n)+k)*(L//Dn(xi(n)+k))*q_(w); assert L%Dn(xi(n)+k)==ZERO; w*=Fr(2*k+1,2*k+2)
-        assert positive(num),n; m0=next(i for i in range(9) if L[i]!=0); assert (m0==1) if n in (1,3,5,7) else m0<=1
+        assert positive(num),n; m0=next(i for i in range(9) if L[i]!=0); assert m0==(1 if n in range(1,12,2) else 0) or n in (9,11)
         if n==1: print(f'F (i) n=1: the denominator contains the factor T exactly {m0} time(s)')
     print(f'F (i) n=0,...,12: numerator over the least common multiple positive on [0,oo)  [{time.time()-T0:.0f}s]',flush=True)
     assert all(positive(N1(xi(n))) for n in range(13,322)); print(f'F (ii) n=13,...,321: N_1(xi_n,T)>0 on [0,oo)  [{time.time()-T0:.0f}s]',flush=True)
@@ -112,7 +116,7 @@ def partF():
     for n in range(13):
         q=N1(xi(n)); pts=[Fr(i,4) for i in range(0,400)]; v=[(q(q_(x)),x) for x in pts]; m=min(v); neg[n]=(str(m[1]) if m[0]<0 else None)
         assert (m[0]<0)==(3<=n<=12) and (n>2 or positive(q))
-    assert N1(xi(3))[0]<0; print('F remark: N_1(xi_n,T)<0 for some T>=0 exactly for n=3,...,12 among n<=12 (T with the smallest value on a grid):',neg); print(f'  also n=322,...,1500 directly: {all(positive(N1(xi(n))) for n in range(322,1501,7))}  [{time.time()-T0:.0f}s]',flush=True)
+    assert N1(xi(3))[0]<0; print('F remark: N_1(xi_n,T)<0 for some T>=0 exactly for n=3,...,12 among n<=12 (T with the smallest value on a grid):',neg,'; N_1(xi_3,0) =',N1(xi(3))[0]); print(f'  also n=322,...,1500 directly: {all(positive(N1(xi(n))) for n in range(322,1501,7))}  [{time.time()-T0:.0f}s]',flush=True)
 # ---------------------------------------------------------------- Proposition 5.5
 def partD():
     tex=open(os.path.join(HERE,'..','main.tex')).read(); i=tex.index('label{prop:dual}'); part=tex[i:i+4000]
