@@ -1,2 +1,8 @@
 Curated by Paata Ivanisvili
 n=3, Theorem 3: smallest (||M f||^p-||f||^p)/(lam ||f||^p) over 120 non-increasing f: lam=0.02: 1.21, lam=0.05: 0.80, lam=0.2: 0.47, lam=1: 2.14
+n=3, Theorem 1: lam=0, beta=0.0000: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 5.51, 5.55, 5.20; Corollary 2: largest sup b(0,.)^p / D = 35.04
+n=3, Theorem 1: lam=0.001, beta=0.0496: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 6.14, 6.77, 6.35
+n=3, Theorem 1: lam=0.003, beta=0.1488: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 8.03, 12.23, 15.50
+n=4, Theorem 3: smallest (||M f||^p-||f||^p)/(lam ||f||^p) over 120 non-increasing f: lam=0.02: 3.14, lam=0.05: 2.74, lam=0.2: 1.84, lam=1: 6.57
+n=4, Theorem 1: lam=0, beta=0.0000: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 3.65, 3.74, 3.55; Corollary 2: largest sup b(0,.)^p / D = 8.58
+n=4, Theorem 1: lam=0.001, beta=0.0594: largest b(0,er)/(right side with C=1) for log(R/r) in [2,5), [5,10), [10,..): 4.48, 5.09, 6.46

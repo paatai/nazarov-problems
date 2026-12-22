@@ -19,3 +19,9 @@ n=3: largest N found 3; bound 4.162; violations 0; even N for odd n: 0
 n=4: largest N found 6; bound 7.868; violations 0; even N for odd n: 0
 n=5: largest N found 7; bound 10.459; violations 0; even N for odd n: 0
 n=6: largest N found 12; bound 16.609; violations 0; even N for odd n: 0
+n=8: largest N found 18; bound 28.673; violations 0; even N for odd n: 0
+n=10: largest N found 28; bound 44.063; violations 0; even N for odd n: 0
+torus lambda=6.283: nodal length 2.113..2.271, bound lambda/2 = 3.142
+torus lambda=14.050: nodal length 4.800..5.273, bound lambda/2 = 7.025
+torus lambda=31.416: nodal length 10.877..11.216, bound lambda/2 = 15.708
+torus lambda=50.657: nodal length 17.524..17.979, bound lambda/2 = 25.328

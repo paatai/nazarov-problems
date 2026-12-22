@@ -7,12 +7,14 @@ Curated by Paata Ivanisvili
 
 ## 1. Does the tree help for F = 1_S? No [proved]
 
-`constructor_A2.md`, Theorem 1: if the pieces have bounded bandwidth (summable H¹ norms) and the
-frequencies can be chosen freely after all other data, then the limit function cannot have finitely
-many values, unless it is 0. Both features are the essence of the tree.
+`constructor_A2_v2.md`, Theorem 1: if the pieces have bounded bandwidth (Σ‖B_N‖²_{H¹} < ∞) and the
+frequencies can be chosen freely after all other data (and as sparse as we like), then the limit in L²
+is not an indicator function, unless it is 0. Both features are the essence of the tree.
+(The function of the tree itself is not an indicator function for a trivial reason: it is a uniformly
+convergent sum of continuous functions.)
 
 The reason in one line: if the frequencies are free, F²=F must hold with independent phases ω in the
-place of the numbers λ_p t; for fixed ω the function of t is smooth and {0,1}-valued, so it is 0.
+place of the numbers λ_p t; for fixed ω the function of t is in H¹ and {0,1}-valued, so it is 0.
 
 The same effect seen from the values [heuristic]: for the indicator one needs absorption, i.e. a new
 term must vanish where F is already 0 or 1. Nazarov and Olevskii use F + F(1−F)cos kt. If F(1−F) is
@@ -22,7 +24,7 @@ doubles in every step.
 
 ## 2. A general obstruction [proved]
 
-`constructor_A2.md`, Theorem 2: let Q = {1̂_S ≠ 0}. If α: Q → ℝ respects the additive relations of Q
+`constructor_A2_v2.md`, Theorem 2: let Q = {1̂_S ≠ 0}. If α: Q → ℝ respects the additive relations of Q
 (α(x)+α(y) = α(x′)+α(y′) for x+y = x′+y′, α(0) = 0) and ∫_Q|x−α(x)||1̂_S|²dx < ∞, then α(x) = x a.e.
 Corollary 3 there: no indicator function if Λ+Λ is 4W-separated and spec 1_S ⊂ Λ+[−W,W].
 
@@ -65,4 +67,4 @@ unbounded deviation from every exactly additive function, and an indicator funct
 I know no example of such a pair, not even on a compact group in the place of ℝ.
 
 I stop here, as agreed. The indicator version goes into the paper as an open problem, together with the two
-theorems of `constructor_A2.md` if the checks confirm them.
+theorems of `constructor_A2_v2.md` if the checks confirm them.
