@@ -262,7 +262,7 @@ On the question in the task "does R_1 give A_2-type information in all direction
 
 ## 9. Numerical sanity checks (not used)
 
-`code_A/block_model.py`: p = 2, n = 2, the weight of 3.1 with point clouds in place of cells and without the diagonal part, N ≤ 48. For Ω = cos²φe^{iφ} (common zeros ±e_2) the norm divided by N stays between 10 and 15, for Ω = e^{iφ} (no zero) it grows from 64 to 666; the lower bound for ‖A_𝒮‖/N² grows from 0.9 to 1.9. This agrees with Proposition 6 and shows that the zero is needed. `code_A/laplacian_check.py`: the identity of Step 5 of Lemma 11, for random lines and weights, has relative error < 10^{−13}.
+`code_A/block_model.py`: p = 2, n = 2, the weight of 3.1 with point clouds in place of cells and without the diagonal part, N ≤ 48. For N = 8, 12, 16, 24, 32, 48 and Ω = cos²φe^{iφ} (common zeros ±e_2) the off-diagonal part of the norm divided by N is between 9.9 and 15.1, without a trend; for Ω = e^{iφ} (no zero) it grows from 64 to 666; the lower bound for ‖A_𝒮‖/N² is between 0.9 and 2.0. This agrees with Proposition 6 and shows that the zero is needed. (The diagonal part is not tested.) `code_A/laplacian_check.py`: the identity of Step 5 of Lemma 11, for random lines and weights, has relative error < 10^{−13}.
 
 ## 10. Literature
 
