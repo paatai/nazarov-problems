@@ -1,0 +1,14 @@
+N=3  H_local=3.316043981107  H_int=3.316043981107
+N=3  H_local=2.986465910662  H_int=2.986465910662
+N=4  H_local=2.498160698810  H_int=2.498160698810
+N=4  H_local=18.278617477096  H_int=18.278617477096
+N=5  H_local=11.082992186958  H_int=11.082992186958
+--- long wave test: H(eps-wave)/(eps^4 * length) versus sum D_k |zeta_k|^4
+N=3  min over zeta of (H-Q)/(eps^4 sum chi^4)/sum D|zeta|^4 = 1.0002
+N=3  min over zeta of (H-Q)/(eps^4 sum chi^4)/sum D|zeta|^4 = 0.9996
+N=4  min over zeta of (H-Q)/(eps^4 sum chi^4)/sum D|zeta|^4 = 0.9964
+N=4  min over zeta of (H-Q)/(eps^4 sum chi^4)/sum D|zeta|^4 = 1.0096
+--- coercivity: min H/(Q+|al|_4^4), n=16, sup norm <= amp
+N=3 min ratio 0.9297
+N=4 min ratio 0.8763
+N=4 min ratio 0.9660

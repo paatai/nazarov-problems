@@ -1,0 +1,148 @@
+% Curated by Paata Ivanisvili
+% Text for the N149 sheet (hostile audit A of targets/jacobi-simon-counterpart). Fragment: uses only the macros and environments of the sheet
+% (\R, \Z, \N, problem*), \mathcal, \mathfrak and \cite; numbers of [NPVY] are those of arXiv v3.
+% Blocks (A)-(E): what each block replaces is said in its first line.  New labels: Ku04, Saf, De, DKS, GZ, SZ, Zl, Yu, Yan26.
+
+% ---------------------------------------------------------------- (A) replaces the lines "Literature status" and "Our progress" of the header
+\textbf{Literature status:} PARTIALLY SOLVED ($A=U_l^2$: \cite[Theorem~6.4]{NPVY}; $A=(4-x^2)^2$: Kupin \cite{Ku04}; see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} partial result --- the counterpart is ``(r2) and $dj\in\ell^4$'' whenever all zeros of $A$ in $[-2,2]$ are double; for interior zeros of
+multiplicity at least $4$ (apart from one exceptional configuration) no condition ``(r2) and $dj\in\ell^r$'' is a characterization (Section~\ref{sec:our}).
+
+% ---------------------------------------------------------------- (B) replaces the environment problem*
+\begin{problem*}
+Let $A\ge0$ be a polynomial, and let $J$ be a half-line Jacobi matrix whose spectrum is $[-2,2]\cup X$, where $X$ accumulates at most at $\pm2$. Put $dj_j=0$ for
+$j\le0$ and understand \textup{(r2)} as $b(S)\,dj\in\ell^2(\Z)$, where $(Sx)_j=x_{j+1}$ and $A(2\cos\varphi)=|b(e^{i\varphi})|^2$, $b$ a real polynomial. For
+$A=U_l^2$, where $U_l(2\cos\varphi)=\sin l\varphi/\sin\varphi$, one has
+\[
+\Lambda_A(J)<\infty\iff\text{\textup{(r2)} holds and }dj\in\ell^4
+\]
+by \cite[Theorem~6.4]{NPVY}. Find the counterpart for the other polynomials $A$: characterize $\Lambda_A(J)<\infty$ by \textup{(r2)} and $\ell^p$ conditions on $dj$,
+with exponents given by the multiplicities of the zeros of $A$ in $[-2,2]$ (these zeros play the role of the critical points $\theta_k$), or, where this is impossible,
+find the condition that has to replace them.
+\end{problem*}
+The paper states no conjecture; it only expresses the belief that (r2) ``should play an important role in a counterpart of Simon's conjecture''. Since the model
+conjecture is false in general (Lukic, below), finding the correct formulation is part of the problem.
+
+% ---------------------------------------------------------------- (C1) in the item "In the paper": replace "($U_l$ the Chebyshev polynomial of the second kind)" by
+($U_l(2\cos\varphi)=\sin l\varphi/\sin\varphi$, the Chebyshev polynomial of the second kind of degree $l-1$)
+
+% ---------------------------------------------------------------- (C2) add at the end of the item "Progress on Lukic's conjecture (OPUC only)"
+If $\alpha\in\ell^4$, the integral condition is equivalent to $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha\in\ell^2$ for all multiplicities (Golinskii--Zlato\v{s}
+\cite[Theorem~1.4]{GZ}); without this assumption Simon's conjecture was proved for $\sum m_k=1$ (Simon) and $\sum m_k=2$ (Simon--Zlato\v{s} \cite{SZ}). Lukic's modified
+conjecture is false in general as well: Yan \cite{Yan26} (unrefereed, 2026) gives a counterexample with multiplicities $(3,3)$.
+
+% ---------------------------------------------------------------- (C3) replaces the item "Jacobi side"
+\item \emph{Jacobi side.} Characterizations of $\Lambda_A(J)<\infty$ are known for $A\equiv1$ ($dj\in\ell^2$, Killip--Simon \cite{KS}); $A=x^2=U_2^2$
+(Laptev--Naboko--Safronov \cite[Theorem~1.2]{LNS}); $A=U_l^2$ \cite[Theorem~6.4]{NPVY} (the Hilbert--Schmidt form also in Damanik--Killip--Simon
+\cite[Theorem~12.3]{DKS}); and $A=(4-x^2)^2$, $J-J_0$ compact: $dj\in\ell^4$ and the second differences of $p$ and of $q$ are in $\ell^2$ (Kupin
+\cite[Theorem~0.1]{Ku04}), which is again ``(r2) and $dj\in\ell^4$''. If $J-J_0\in\mathfrak S_3$ (that is, $dj\in\ell^3$) and $A(\pm2)\ne0$, then $\Lambda_A(J)<\infty$ is
+equivalent to (r2) (Safronov \cite[Theorem~0.1]{Saf}; for $A=U_l^2$ already \cite[Theorem~1.1]{LNS}, where $dj\in\ell^4$ suffices if $p_n=1$ for all large $n$). Safronov asked
+whether $\mathfrak S_3$ can be replaced by a weaker assumption and suggested $\mathfrak S_4$ \cite[Remark~2]{Saf}. For the weights $(4-x^2)^{m-1/2}$, which are not of the form
+$A\sqrt{4-x^2}$ with $A\ge0$ on $\R$ if $m$ is even, see Kupin \cite{Ku03,Ku05} (sufficient conditions) and Zlato\v{s} \cite{Zl}. Gamboa--Nagel--Rouault \cite{GNR}
+re-derive sum rules by large deviations.
+
+% ---------------------------------------------------------------- (C4) replaces the item "Why UNCLEAR"
+\item \emph{What was open.} In all cases in which a characterization without a priori assumptions was known, $A$ has no zeros in $[-2,2]$, or all of them are double and
+at special points (the points $2\cos(\pi k/l)$, or $\pm2$). For other weights we found only results under a priori assumptions; Yuditskii \cite[Introduction]{Yu} wrote in 2015 that only for the family related to Chebyshev polynomials the general
+criterion of \cite{NPVY} could be converted into explicit relations on the coefficients.
+
+% ---------------------------------------------------------------- (C5) in the item "Most recent confirmation of openness": replace "apart from \cite[Theorem~6.4]{NPVY} for $A=U_l^2$" by
+apart from \cite[Theorem~6.4]{NPVY} for $A=U_l^2$ and \cite{Ku04} for $A=(4-x^2)^2$
+
+% ---------------------------------------------------------------- (D) replaces the section "Our progress"
+\section{Our progress}\label{sec:our}
+partial result --- complete answer when all zeros of $A$ in $[-2,2]$ are double; for interior zeros of higher multiplicity the expected form of the answer is wrong.
+
+\subsection*{Statements}
+Notation: $x=dj$, that is, $x_{2n}=2(p_n-1)$ for $n\ge1$, $x_{2n+1}=q_n$ for $n\ge0$, $x_j=0$ for $j\le0$; $S$, $b$ and (r2) are as in the Problem; $a(\varphi)=A(2\cos\varphi)$.
+Real zeros of $A\ge0$ have even multiplicity. $\mathcal J$ is the class of the matrices $J$ in the Problem. For a finitely supported real sequence $x$ on $\Z$, $H_A(x)$ is the
+functional $H_A$ of the two-sided matrix with $p_n=1+x_{2n}/2$, $q_n=x_{2n+1}$.
+
+\medskip\noindent\textbf{Theorem 1} (a priori $\ell^4$). \emph{Let $A\ge0$, $A\not\equiv0$, be a polynomial with zeros of any multiplicity anywhere, and let $dj\in\ell^4$. Then
+$\Lambda_A(J)<\infty$ if and only if \textup{(r2)} holds.}
+
+\medskip\noindent\textbf{Theorem 2} (double zeros). \emph{Let $A\ge0$ be a polynomial all of whose zeros in $[-2,2]$ have multiplicity $2$; they may be at arbitrary points, also at $2$ and
+$-2$. Let $J\in\mathcal J$. Then
+\[
+\Lambda_A(J)<\infty\iff\text{\textup{(r2)} holds and }dj\in\ell^4 .
+\]
+Moreover, there are $\delta,c,C>0$, depending on $A$, such that for all finitely supported real $x$ with $\|x\|_\infty\le\delta$}
+\[
+c\bigl(\|b(S)x\|_2^2+\|x\|_4^4\bigr)\le H_A(x)\le C\bigl(\|b(S)x\|_2^2+\|x\|_4^4\bigr).
+\]
+
+\medskip\noindent\textbf{Theorem 3} (higher multiplicity). \emph{Let $x_0=2\cos\theta\in(-2,2)$ be a zero of $A\ge0$ of multiplicity at least $4$, and let at least one of the numbers
+$A(2)$, $A(-2)$, $A(x_0^2-2)$, $A(2-x_0^2)$ be different from $0$ (for example, let $x_0$ be the only zero of $A$ in $[-2,2]$). Let
+$dj_j=(j+1)^{-1/4}\cos(\theta j+\tau_0)$, $j\ge1$, where $\tau_0=0$ if $x_0\ne0$ and $\tau_0=\pi/4$ if $x_0=0$.}
+
+\emph{\textup{(a)} \textup{(r2)} holds and $dj\in\ell^r$ for every $r>4$, but $\Lambda_A(J)=\infty$.}
+
+\emph{\textup{(b)} There is a Jacobi matrix $J'$ with $dj'_j-dj_j=O(j^{-1/2})$ and $\Lambda_A(J')<\infty$ for which \textup{(r2)} fails and $dj'\notin\ell^4$.}
+
+\medskip\noindent\textbf{Theorem 4} (the model on the circle). \emph{Simon's conjecture is true if all multiplicities are $1$: for distinct $\theta_1,\dots,\theta_N$ and a probability measure on the
+circle with infinite support, density $w$ of its absolutely continuous part and Verblunsky coefficients $\alpha$,
+\[
+\int\prod_{k=1}^N\bigl(1-\cos(\theta-\theta_k)\bigr)\log w(\theta)\,\frac{d\theta}{2\pi}>-\infty\iff\prod_{k=1}^N(S-e^{-i\theta_k})\,\alpha\in\ell^2\ \text{ and }\ \alpha\in\ell^4 .
+\]}
+
+A zero $2\cos\theta$ of $A$ of multiplicity $2m$ corresponds to a critical point with $m_k=m$. So the literal counterpart of Simon's conjecture is true when all zeros are double. Under
+the assumption of Theorem~3 it fails in both directions, even for a single critical point: by (a) no exponent $r>4$ is sufficient (while $r=4$ is, by Theorem~1), and by (b)
+condition (r2) is not necessary. A double zero of $A$ at $\pm2$ is a zero of $a$ of order $4$, but the exponent is still $4$.
+
+\subsection*{Outline of the proofs}
+\emph{Expansion.} For finitely supported $x$ the sum rule reads $H_A(x)=\frac1\pi\int_0^\pi4\sin^2\!\varphi\,a(\varphi)\log|\alpha(\varphi)|\,d\varphi+\sum_jG_A(E_j)$. Here $|\alpha|\ge1$ is
+the factor by which the solution $e^{-i\varphi n}$ of the free equation is amplified by the perturbation, $E_j$ are the eigenvalues outside $[-2,2]$, and $G_A\ge0$. For
+$\|x\|_\infty\le1$ one has $H_A(x)=\frac12\|b(S)x\|_2^2+T_3(x)+T_4(x)+O(\|x\|_5^5)$ with a cubic form $T_3$ and a quartic form $T_4$ of finite range. The cubic form is explicit: only
+frequencies with $\varphi_1+\varphi_2+\varphi_3\in\pi\Z$ interact, and its symbol there is
+\[
+-\tfrac1{12}\sum_{i=1}^3a(\varphi_i)\prod_{l\ne i}\kappa(\varphi_l),\qquad\kappa=\cot(\cdot/2)\ \text{or}\ \tan(\cdot/2)\ \text{ if the sum is }0\ \text{or}\ \pi\ (\mathrm{mod}\ 2\pi).
+\]
+Every term contains a factor $a$, and this gives $|T_3(x)|\le C\|b(S)x\|_2\|x\|_4^2$, for zeros of every multiplicity. Hence $H_A(x)$ and $\frac12\|b(S)x\|_2^2$ bound each other up to a
+factor $2$ and a term $C\|x\|_4^4$. Theorem~1 follows with the sum rule and the semicontinuity of \cite[Theorem~1.4, Corollary~2.3]{NPVY}, applied to truncations of $J$.
+
+\emph{Lower bound for double zeros.} Let $2\cos\theta_k$ be the zeros of $A$ in $(-2,2)$, and assume first $A(\pm2)\ne0$. Split a small $x$ into slowly varying amplitudes $\zeta_k(t)$ of
+$e^{i\theta_kj}$ and a remainder $v$ whose frequencies stay away from $\pm\theta_k$. The part of $T_3$ that is linear in $v$ is not small; it is removed by completing the square. There
+remain $\sum_kc_k\int|\zeta_k'|^2\,dt$, $c_k>0$, and $\int F(\zeta(t))\,dt$ with an explicit quartic form $F$ in the amplitudes. To see that $F$ is positive, one inserts into the sum rule the
+test sequences $\varepsilon\sum_k(\zeta_k\chi(\varepsilon j)e^{i\theta_kj}+\text{c.c.})$ with constants $\zeta_k$, a cut-off $\chi$ that is $1$ on $[0,R]$, and the quadratic correction found by
+completing the square. After division by $\varepsilon^3$ the coefficient side converges as $\varepsilon\to0$, while $\log|\alpha|$ grows linearly in $R$ on intervals of length of order
+$\varepsilon$ around $\theta_k$, where the wave opens a gap. Comparing the terms of order $R$ one gets
+\[
+F(\zeta)\ge\sum_k\tfrac12A''(2\cos\theta_k)|\zeta_k|^4 ,
+\]
+and then the two-sided inequality of Theorem~2. If $\Lambda_A(J)<\infty$, then $\sigma'_{\rm ac}>0$ a.e.\ on $[-2,2]$, so $p_n\to1$, $q_n\to0$ by Denisov's theorem \cite{De}, and the
+inequality applies to the tails of $J$. Near $\pm2$ the amplitude $u$ is real and is governed by the second KdV energy $\int(u''^2-5uu'^2+\frac54u^4)\,dt$; its coercivity is reduced, by adding
+the derivative of a function of $(u,u')$, to an inequality in one variable, which is checked with interval arithmetic.
+
+\emph{Theorem 3.} If $A$ vanishes at $x_0$ to order at least $4$, then $F(\zeta)=0$ for the single frequency $\theta$ (one checks an identity for $A=(x-x_0)^2$ by computer algebra and uses
+linearity in $A$). The products $x_ix_j$ contain the frequencies $0,\pm2\theta$ modulo $\pi$, where $a$ takes the values $A(\pm2)$, $A(\pm(x_0^2-2))$. For the pure wave $dj$ of the theorem
+this gives $H_A=c\log n+O(1)$, $c>0$, for the truncation at $n$. The quadratic correction, of size $j^{-1/2}\notin\ell^2$, removes the logarithm, but destroys (r2).
+
+\emph{Theorem 4} is proved in the same way from the step-by-step sum rule; there are no cubic terms, because the functional is invariant under $\alpha\mapsto e^{i\gamma}\alpha$.
+
+\subsection*{What was known, and credits}
+Theorem~2 for $A=U_l^2$ is \cite[Theorem~6.4]{NPVY} (for $A=x^2$, \cite[Theorem~1.2]{LNS}), and for $A=(4-x^2)^2$ it is Kupin's theorem \cite{Ku04}. If all zeros of $A$ are interior, double and of the form
+$2\cos\pi r$ with rational $r$, then the implication $\Lambda_A(J)<\infty\Rightarrow dj\in\ell^4$ also follows from \cite[Theorem~6.4]{NPVY}, because $U_l^2\le CA$ near $[-2,2]$ for a suitable $l$. Theorem~1
+extends Safronov's theorem \cite{Saf} from $\mathfrak S_3$ to $\mathfrak S_4$ and to zeros at $\pm2$; the upper bound for $H_A$ comes from the use of $J_0+Q$ and $J_0-Q$ together, which he suggested. Its analogue on the circle is
+the theorem of Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ}, which also contains the implication ``$\Leftarrow$'' of Theorem~4. The implication ``$\Rightarrow$'' of Theorem~4 is due to
+Simon for $N=1$ and to Simon and Zlato\v{s} \cite{SZ} for $N=2$. For $N\ge3$ we found only conditional results: \cite{GZ} assumes $\alpha\in\ell^4$, and so do Breuer, Simon and Zeitouni for
+the roots of unity \cite[Theorem~7.1]{BSZ}; for the cube roots of unity see also Du \cite[Theorems~4.12, 4.14]{Du}. That products of slowly decaying oscillations produce new
+critical frequencies is the mechanism of Lukic's counterexample \cite{Lu13}; the idea to determine coefficients in a sum rule by test sequences was used by Lukic \cite{Lu16} for one critical point.
+All sum rules used here go back to Case, Killip--Simon \cite{KS}, \cite{NPVY} and, on the circle, Simon \cite{Simon}.
+
+\subsection*{What remains}
+(i) The correct condition for interior zeros of multiplicity at least $4$. It cannot consist of (r2) and an $\ell^r$ condition; the computation behind Theorem~3 suggests that in (r2) $dj$ has to be
+replaced by $dj$ plus a quadratic (and possibly higher) correction. If $\sigma$ is supported on $[-2,2]$, this correction has a simple meaning: the Geronimus relations express $dj_j$ as
+$\alpha_{j-1}-\alpha_{j-3}$ plus quadratic and higher terms in the Verblunsky coefficients $\alpha$ of the measure on the circle that corresponds to $\sigma$, the quadratic terms are those of
+Theorem~3(b), and $\Lambda_A(J)<\infty$ becomes the condition of the model problem for the weight $a(\theta)\sin^2\theta$. (ii) Zeros of multiplicity at least $4$ at $\pm2$, when no interior zero has multiplicity at least $4$: here only
+Theorem~1 is available. (iii) The exceptional case $A(2)=A(-2)=A(x_0^2-2)=A(2-x_0^2)=0$ in Theorem~3.
+
+% ---------------------------------------------------------------- (E) new entries of the bibliography
+\bibitem{Ku04} S.~Kupin, \emph{On a spectral property of Jacobi matrices}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{132} (2004), 1377--1383.
+\bibitem{Saf} O.~Safronov, \emph{The spectral measure of a Jacobi matrix in terms of the Fourier transform of the perturbation}, Ark.\ Mat.\ \textbf{42} (2004), 363--377.
+\bibitem{De} S.~A.~Denisov, \emph{On Rakhmanov's theorem for Jacobi matrices}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{132} (2004), 847--852.
+\bibitem{DKS} D.~Damanik, R.~Killip, B.~Simon, \emph{Perturbations of orthogonal polynomials with periodic recursion coefficients}, Ann.\ of Math.\ (2) \textbf{171} (2010), 1931--2010; arXiv:math/0702388.
+\bibitem{GZ} L.~Golinskii, A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on the unit circle and higher-order Szeg\H{o} theorems}, Constr.\ Approx.\ \textbf{26} (2007), 361--382; arXiv:math/0509192.
+\bibitem{SZ} B.~Simon, A.~Zlato\v{s}, \emph{Higher-order Szeg\H{o} theorems with two singular points}, J.\ Approx.\ Theory \textbf{134} (2005), 114--129; arXiv:math-ph/0409065.
+\bibitem{Zl} A.~Zlato\v{s}, \emph{Sum rules for Jacobi matrices and divergent Lieb--Thirring sums}, J.\ Funct.\ Anal.\ \textbf{225} (2005), 371--382; arXiv:math-ph/0406007.
+\bibitem{Yu} P.~Yuditskii, \emph{Killip--Simon problem and Jacobi flow on GMP matrices}, arXiv:1505.00972 (2015).
+\bibitem{Yan26} J.~Yan, \emph{A mixed-resonance counterexample to the Lukic conjecture}, arXiv:2607.26419 (2026).

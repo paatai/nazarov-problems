@@ -1,0 +1,8 @@
+theta=1.0000 multiplicity 4:  H_A [3.9756 3.9757 3.9645 3.9632]   sum|b(S)dj|^2 [8.6886 8.7874 8.8861 8.9849]
+theta=1.0000 multiplicity 2:  H_A [1.5115 1.5308 1.5496 1.5698]   sum|b(S)dj|^2 [1.5962 1.6297 1.6631 1.6966]
+theta=1.0472 multiplicity 4:  H_A [2.3223 2.3168 2.3149 2.3143]   sum|b(S)dj|^2 [7.4827 7.5921 7.7014 7.8108]
+theta=1.0472 multiplicity 2:  H_A [1.1502 1.1677 1.1865 1.2057]   sum|b(S)dj|^2 [1.4467 1.4807 1.5147 1.5487]
+theta=2.3000 multiplicity 4:  H_A [-0.0673 -0.0673 -0.0673 -0.0674]   sum|b(S)dj|^2 [10.4192 10.4748 10.5303 10.5858]
+theta=2.3000 multiplicity 2:  H_A [-0.0536 -0.0527 -0.0518 -0.0508]   sum|b(S)dj|^2 [2.6974 2.7253 2.7532 2.7811]
+--- quadratic part of the Geronimus map alpha -> dj versus -sum_w b_w e^{iwj} (several real waves, random amplitudes)
+max difference for 10 <= j < 290: 5.0e-06  (size of the quadratic part 84.73)

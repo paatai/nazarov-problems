@@ -1,0 +1,28 @@
+% Curated by Paata Ivanisvili
+% N127: additional item (6) for the section "Our progress" (hostile audit A of the target havin-log-integrability). All other parts of the sheet stay.
+% The audited proof is Theorem 3 of targets/havin-log-integrability/constructor_A.md.
+
+% (A) Line "Our progress" at the top of the sheet: after "and (c)$_p$ has arithmetic consequences;" insert
+%   the loss of $\varepsilon$ in direction (i) cannot be avoided for $p=4,6,8,\dots$;
+
+% (B) New item, to be placed after item (5):
+\item[(6)] \emph{The $\varepsilon$ in \textup{(i)} is necessary for even $p$.} For every integer $s\ge2$ there are a $\Lambda(2s)$-set $\Lambda\subset\Z$ and a function
+$f\in C^\infty(\mathbb T)$, $f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, with
+\[
+\int_{\mathbb T}\log^{s-1}\Bigl(1+\frac1{|f|}\Bigr)d\mu=\infty .
+\]
+So (b)$_p$ does not imply (c)$_p$ for $p=4,6,8,\dots$; even the integral of a single function can be infinite. For $p=4$ one can take a set $\Lambda$ with pairwise
+distinct differences, see N128.
+
+% (C) To be added at the end of "Proof in brief":
+(6) Let $P>s$ be a prime, $M=\lfloor\frac{P+1}4\rfloor$, $b=4sP$, $Q=b^{s-1}$, and let $[m]_P$ be the residue of $m$ modulo $P$. By Newton's identities all sums of $s$ elements of
+$F=\{Qk+\sum_{j=2}^s[k^j]_P\,b^{s-j}:k\text{ odd},\ |k|\le2M-1\}$ are distinct up to the order of the summands, so $\lambda_{2s}(F)\le(s!)^{1/(2s)}$. Lagrange interpolation at the nodes $F$ gives the
+following: a trigonometric polynomial with a zero of order at least $3$ at $0$ becomes at most $e^{-M}$ in modulus on $\{|x|\le1/(eQ)\}$, if we add a suitable polynomial with spectrum in $F$, which is small when
+$P$ is large (see N128). We iterate this along a fast growing sequence of primes $P_i$. The limit $f$ satisfies $|f|\le e^{-M_i}$ on $\{|x|\le1/(eQ_i)\}$ for all $i$. Since $Q_i\le C_sM_i^{s-1}$, each
+scale contributes at least a constant to the integral. By Littlewood--Paley theory the union of the blocks is a $\Lambda(2s)$-set.
+
+% (D) To be added in "Credit", before the sentence "Gluing is a standard device ...":
+As to item (6): if $\Lambda$ satisfies only condition (a) of Mandelbrojt's theorem with $\alpha=2/p$, then (c)$_p$ can fail for every $p>2$; this follows from a construction of Levin and Livshits \cite[\S1]{LL}.
+
+% (E) Bibliography:
+%\bibitem{LL} B.~Levin, M.~Livshits, \emph{Quasi-analytic functions represented by Fourier series}, Mat.\ Sb.\ \textbf{9(51)} (1941), no.~3, 693--711 (Russian).

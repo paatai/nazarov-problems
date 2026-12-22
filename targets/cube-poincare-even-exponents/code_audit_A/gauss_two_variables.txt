@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of gauss_two_variables.py
+two Gaussian variables, p=1.1000: smallest ratio found 0.98544
+two Gaussian variables, p=1.1200: smallest ratio found 1.00539
+two Gaussian variables, p=1.1429: smallest ratio found 1.02606

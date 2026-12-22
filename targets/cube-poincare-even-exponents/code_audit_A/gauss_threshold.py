@@ -4,13 +4,9 @@
    In dimension one  sup_g Q_q <= 1  is equivalent to the primal inequality for p = q/(q-1).  Constants have ratio 1, so a
    non-constant critical point with ratio > 1 means failure.  Reported: the largest ratio among non-constant limits, and R_p = Q^{-(p-1)}.
 2. (evidence) the critical exponent p_* from the odd critical function (bisection on a fine grid).
-3. (rigorous, ball arithmetic) R_p(phi) < 1 for p = 1.11 and p = 1.115 and an explicit odd piecewise linear phi with dyadic data.
-   Upper bound for int|phi'|^p: exact cell probabilities.  Lower bound for int|phi|^p: the value at the left end of each cell.
+The rigorous failure at p = 1.115 is in failure_certificate.py.
 """
-import sys
 import numpy as np
-from flint import arb, ctx
-from scipy.special import erfcx, ndtr
 
 print("Curated by Paata Ivanisvili\nOutput of gauss_threshold.py")
 rng = np.random.default_rng(7)
@@ -103,36 +99,3 @@ for _ in range(14):
     else:
         hi = mid
 print(f"2. the odd critical function has R_p = 1 at p_* = {lo:.5f}...{hi:.5f};  R_p at 8/7 = {Rodd(8 / 7):.6f}", flush=True)
-
-# 3
-ctx.prec = 80
-def certify(num, den, cells, X=6):
-    """phi odd, slope s_i on [i d, (i+1) d], d = X/cells, constant beyond X; all data dyadic rationals"""
-    p = num / den
-    q = p / (p - 1)
-    g = iterate(np.tanh(x), q, 300)
-    m, b = B(g)
-    d_ = np.interp((np.arange(cells) + .5) * X / cells, x, np.abs(b))
-    s = (d_ / d_.max()) ** (q - 1)
-    si = np.maximum(np.round(s * 2 ** 30), 0).astype(object)           # slopes = si / 2^30
-    P = arb(num) / den
-    sq2 = arb(2).sqrt()
-    dd = arb(X) / cells
-    Q0 = arb(1) / 2                                                     # gamma(x > 0)
-    N, D, a = arb(0), arb(0), 0                                          # a/2^30 * d = phi at the left end
-    for i in range(cells):
-        Q1 = (dd * (i + 1) / sq2).erfc() / 2
-        c = Q0 - Q1
-        if si[i]:
-            N += (arb(int(si[i])) / 2 ** 30) ** P * c
-        if a:
-            D += (arb(int(a)) / 2 ** 30 * dd) ** P * c
-        a += int(si[i])
-        Q0 = Q1
-    D += (arb(int(a)) / 2 ** 30 * dd) ** P * Q0
-    rat = N / D
-    assert rat < 1
-    return rat
-for num, den, cells in ((111, 100, 6000), (1115, 1000, 48000)):
-    rr = certify(num, den, cells)
-    print(f"3. p={num}/{den}: explicit odd phi (piecewise linear, {cells} cells on [0,6]): int|phi'|^p / (int|phi|^p - |int phi|^p) <= {rr.str(8)} < 1 (ball arithmetic)", flush=True)

@@ -1,0 +1,118 @@
+% Curated by Paata Ivanisvili
+% N205, pieces for the sheet from the hostile audit A of targets/cube-poincare-even-exponents/constructor_A.md (21 December 2026).
+% NOT to be used before the blind reconstruction has confirmed Theorem 1 (Gauss space).
+% Only macros of the sheet are used (\R, \E).  Nothing in this file uses the quartic inequality (Q) on the cube.
+% NUMBERING.  On the sheet as it stands the new item is (vii).  If targets/cube-poincare-duality/code_audit_A/n205_sheet.diff is applied
+% first (it adds an item (vii) on the cube), the new item is (viii): replace (vii) by (viii) and "third pass" by "fourth pass" in this file,
+% and use [B] instead of [A] where both are given.
+
+% ====================================================================================================
+% (1) STATUS LINE "Our progress" (replaces the paragraph that begins with \textbf{Our progress:})
+% ====================================================================================================
+%<*status>
+% [A] sheet as it stands
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every fixed dimension
+the sharp constant equals $1$ near $p=2$ (so it is not $s_{p'}$ there), $x_1$ is a strict local minimizer uniformly in the dimension,
+$\kappa_p<1$ on $[1,1.1122]$, and in Gauss space the inequality holds with constant $1$ for every $p\in[\frac87,2]$, in every dimension; the
+question itself remains open; paper final (passed two independent paper audits; it does not contain item (vii)) --- see the section
+\emph{Our progress} below.
+%</status>
+% [B] after n205_sheet.diff: add at the end of its status line, before "--- see the section":
+%     ; in Gauss space the inequality holds with constant $1$ for every $p\in[\frac87,2]$
+
+% ====================================================================================================
+% (2) NEW ITEM (after item (vi); [B]: after item (vii), with the number (viii))
+% ====================================================================================================
+%<*item>
+\item[(vii)] \emph{Gauss space: constant $1$ for $\frac87\le p\le2$} (third pass). Let $\gamma_n$ be the standard Gaussian measure on $\R^n$ and
+$W^{1,p}(\gamma_n)$ the space of weakly differentiable $\varphi$ with $\varphi,|\nabla\varphi|\in L^p(\gamma_n)$. For every $p\in[\frac87,2]$,
+every $n\ge1$ and every real $\varphi\in W^{1,p}(\gamma_n)$,
+\[
+\int|\varphi|^p\,d\gamma_n-\Bigl|\int\varphi\,d\gamma_n\Bigr|^p\le\int|\nabla\varphi|^p\,d\gamma_n .
+\]
+So for $p\ge\frac87$ the central limit theorem gives no obstruction to $\kappa_p=1$: for functions of normalized block sums the ratios $R_p$ converge
+to Gaussian ratios, and these are at least $1$. This does not prove $\kappa_p=1$ for any $p$.
+The exponent $\frac87$ is what the method gives; numerically the inequality holds exactly for $p\ge p_*\approx1.1156$.
+
+\emph{Proof in brief.} (a) \emph{One variable.} Ehrhard's Gaussian rearrangement \cite[Th\'eor\`eme~3.1]{Ehr} replaces a Lipschitz function by a
+nondecreasing function of one variable with the same law and no larger $\int|\nabla\varphi|^p\,d\gamma_n$. By density of smooth functions it is
+enough to treat $n=1$. (b) \emph{Duality.} For a bounded continuous $g$ on $\R$ let $m=\int g\,d\gamma_1$ and let $b$ be the bounded solution of
+$xb-b'=g-m$. Then $\int\varphi g\,d\gamma_1=m\int\varphi\,d\gamma_1+\int\varphi'b\,d\gamma_1$. With $g=|\varphi|^{p-2}\varphi$ and H\"older's
+inequality, the case $n=1$ follows from
+\[
+|m|^q+\int|b|^q\,d\gamma_1\le\int|g|^q\,d\gamma_1,\qquad q=\frac p{p-1}\in[2,8].
+\]
+(c) \emph{The case $q=2$} is an integration by parts: $\int(g-m)^2\,d\gamma_1=\int(b^2+b'^2)\,d\gamma_1$. (d) \emph{The case $q=8$.} There is an
+explicit function $s(x,b,m)=(1+x^2)^{-1}N(x,b,m)$, where $N$ is a polynomial with rational coefficients, homogeneous of degree $8$ in $(b,m)$,
+such that
+\[
+P(g,m,b,x)=g^8-b^8-m^8+\partial_bs\cdot(g-m-xb)-\partial_xs+xs\ \ge0\qquad\text{for all real }g,m,b,x .
+\]
+Along a solution $b=b(x)$ of the equation in (b) the last three terms are $-\rho^{-1}\frac{d}{dx}\bigl(s(x,b(x),m)\,\rho(x)\bigr)$, where $\rho$ is
+the Gaussian density. Their integral is $0$, so $\int(g^8-b^8-m^8)\,d\gamma_1=\int P\,d\gamma_1\ge0$. The inequality $P\ge0$ has a certificate:
+$b^4(1+x^2)^2P$ is a quadratic form, with an explicit positive definite rational matrix, in $62$ explicit polynomials in $g,m,b,x$. This is an
+identity between polynomials with rational coefficients. Independent programs verified it, and the positive definiteness, in exact arithmetic.
+(e) \emph{The case $2<q<8$} follows from $q=2$ and $q=8$ by real interpolation with Peetre's functional for the pair $(L^2,L^8)$, which loses no
+constant here.
+%</item>
+
+% ====================================================================================================
+% (3) SENTENCES TO CHANGE
+% ====================================================================================================
+% (3a) Section "Previous results", item "Upper bound."  Replace the whole item by
+%<*upper>
+\item \textbf{Upper bound.} By the central limit theorem, $\kappa_p$ is at most the best constant in the Gaussian analogue of (3), which is also unknown for $1<p<2$. For $\frac87\le p<2$ the Gaussian constant is at least $1$ (item (vii) below), so this bound does not improve on $\kappa_p\le1$ there.
+%</upper>
+
+% (3b) Item (vi).
+% [A] Replace the last sentence "So the Gaussian limit is no obstruction to $\kappa_p=1$ near $p=2$." by
+%<*six>
+Item (vii) gives the constant $1$ on the longer range $[\frac87,2]$; the gain $1-c\delta$ is proved only near $p=2$.
+%</six>
+% [B] Add at the end of item (vi): "Item (viii) gives the constant $1$ on the longer range $[\frac87,2]$."
+
+% (3c) Paragraph "Still open", last sentence ("Numerically the minimum of $R_p$ is $1$ ... $p_*\approx1.1156$.").  Replace it by
+%<*open>
+Also open: the exact range of $p$ in (vii). Numerically the minimum of $R_p$ is $1$ (at $x_1$) for $p\ge1.12$, and the inequality in (vii) holds
+exactly for $p\ge p_*\approx1.1156$. This is evidence, not proof.
+%</open>
+
+% (3d) Paragraph "Credits".
+% [A] Replace the first sentence ("Statements (ii)--(iv) and (vi) are new ... is implicit in the companion paper of the source.") by
+%<*credits>
+Statements (ii)--(iv), (vi) and (vii) are new as far as we can tell; the ceiling in (v) is implicit in the companion paper of the source. The
+rearrangement step in (vi) and (vii) is Ehrhard's \cite{Ehr}. For $p=2$ (vii) is the classical Gaussian Poincar\'e inequality. For $1<p<2$ the
+companion paper of the source proves the inequality with the constant $s_{p'}^{-p}>1$ on the right side \cite[Corollary~3.5]{INV18}, and for
+$\varphi\ge0$ it is known with an explicit constant \cite[Corollary~3]{IV}. For the related inequality
+$\int|\varphi-\int\varphi\,d\gamma_n|^p\,d\gamma_n\le c\int|\nabla\varphi|^p\,d\gamma_n$ Bobkov and Volzone \cite[p.~3]{BV} state that the best
+constant is unknown except for $p=1,2$; (vii), applied to $\varphi-\int\varphi\,d\gamma_n$, shows that it is at most $1$ for $\frac87\le p\le2$.
+%</credits>
+% [B] In the credits of n205_sheet.diff replace "(vi) and (vii) are new" by "(vi), (vii) and (viii) are new", "The rearrangement step in (vi) is
+%     Ehrhard's." by "The rearrangement step in (vi) and (viii) is Ehrhard's \cite{Ehr}.", and add at the end of the credits, with (viii) for
+%     (vii), the sentence "For $1<p<2$ the companion paper ... \cite[Corollary~3.5]{INV18}." and the last sentence above.
+
+% (3e) Audit record: add the line
+%<*record>
+Audit record: \texttt{targets/cube-poincare-even-exponents/AUDIT.md} (third pass: item (vii); the certificate and the programs are in \texttt{code\_A/} and \texttt{code\_audit\_A/} of the same folder).\\
+%</record>
+
+% ====================================================================================================
+% (4) BIBLIOGRAPHY (IV is also in n205_sheet.diff; keep it once)
+% ====================================================================================================
+%<*bib>
+\bibitem{Ehr} A.~Ehrhard, \emph{In\'egalit\'es isop\'erim\'etriques et int\'egrales de Dirichlet gaussiennes}, Ann.\ Sci.\ \'Ecole Norm.\ Sup.\ (4) \textbf{17} (1984), no.~2, 317--332.
+\bibitem{IV} P.~Ivanisvili, A.~Volberg, \emph{Improving Beckner's bound via Hermite functions}, Anal.\ PDE \textbf{10} (2017), no.~4, 929--942.
+\bibitem{BV} S.~G.~Bobkov, B.~Volzone, \emph{On Gilles Pisier's approach to Gaussian concentration, isoperimetry, and Poincar\'e-type inequalities}, Electron.\ J.\ Probab.\ \textbf{29} (2024), article no.~45, 1--27; arXiv:2311.03506.
+%</bib>
+
+% ====================================================================================================
+% (5) OPTIONAL, AN ADDITION OF THE AUDITOR (not in the constructor's report; proof in audit_hostile_A.md, section 7).  Use it only after a
+%     second check.  It replaces the last sentence of the first paragraph of the new item, from "The exponent $\frac87$ is what ...".
+% ====================================================================================================
+%<*optional>
+The set of all $p\in(1,2]$ for which this inequality holds for all $n$ and $\varphi$ is an interval $[p_G,2]$, and $1.115<p_G<\frac87$; numerically
+$p_G=p_*\approx1.1156$. (The set is an interval because for $n=1$ the inequality is equivalent to the dual inequality in (b), and (e) applies to any
+exponent in place of $8$. The inequality fails for $p=1.115$ and an explicit odd piecewise linear function of one variable, certified in ball
+arithmetic, hence for every $p\in(1,1.115]$. The strict inequality $p_G<\frac87$ comes from the positive definiteness of the matrix in (d), which
+leaves room for a perturbation.)
+%</optional>

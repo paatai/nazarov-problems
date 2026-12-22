@@ -1,0 +1,55 @@
+== Lemma 4.2: 12*c3 + sum a prod kappa (should be 0)
+max relative error 2.1316282072803006e-14
+== Lemma 9.1: F = A''(x0)/2 |zeta|^4 for a single frequency, special and generic angles
+th/pi=0.3333 mult=2  A''/2=4.180000  F= [4.18 4.18 4.18 4.18]  |Im|<8.9e-16  L4 [17.745 17.745]
+th/pi=0.3333 mult=4  A''/2=0.000000  F= [-0. -0. -0. -0.]  |Im|<2.7e-15  L4 [22.77 22.77]
+th/pi=0.3333 mult=6  A''/2=0.000000  F= [-0. -0. -0. -0.]  |Im|<1.8e-14  L4 [91.26 91.26]
+th/pi=0.2500 mult=2  A''/2=5.835807  F= [5.835808 5.835808 5.835808 5.835808]  |Im|<1.8e-15  L4 [24.1876 24.1916]
+th/pi=0.2500 mult=4  A''/2=0.000000  F= [1.e-06 1.e-06 1.e-06 1.e-06]  |Im|<4.9e-15  L4 [14.7328 15.0916]
+th/pi=0.2500 mult=6  A''/2=-0.000000  F= [2.e-06 2.e-06 2.e-06 2.e-06]  |Im|<4.9e-14  L4 [39.2399 40.6621]
+th/pi=0.5000 mult=2  A''/2=2.600000  F= [2.6 2.6 2.6 2.6]  |Im|<6.7e-16  L4 [20.1503  5.3449]
+th/pi=0.5000 mult=4  A''/2=0.000000  F= [-0. -0. -0. -0.]  |Im|<1.1e-15  L4 [0.1255 0.2975]
+th/pi=0.5000 mult=6  A''/2=0.000000  F= [ 0.  0.  0. -0.]  |Im|<6.2e-15  L4 [ 55.662  253.4398]
+th/pi=0.6667 mult=2  A''/2=3.080000  F= [3.08 3.08 3.08 3.08]  |Im|<4.4e-16  L4 [14.8425 14.8425]
+th/pi=0.6667 mult=4  A''/2=0.000000  F= [0. 0. 0. 0.]  |Im|<3.6e-15  L4 [27.72 27.72]
+th/pi=0.6667 mult=6  A''/2=0.000000  F= [1.e-06 1.e-06 1.e-06 1.e-06]  |Im|<2.5e-14  L4 [128.52 128.52]
+th/pi=0.7500 mult=2  A''/2=3.884193  F= [3.884192 3.884192 3.884192 3.884192]  |Im|<5.6e-16  L4 [18.1846 17.5369]
+th/pi=0.7500 mult=4  A''/2=0.000000  F= [-1.e-06 -1.e-06 -1.e-06 -1.e-06]  |Im|<7.1e-15  L4 [15.1581 15.651 ]
+th/pi=0.7500 mult=6  A''/2=0.000000  F= [-2.e-06 -2.e-06 -2.e-06 -2.e-06]  |Im|<9.5e-14  L4 [52.1259 52.3344]
+th/pi=0.2228 mult=2  A''/2=6.451949  F= [6.451949 6.451949 6.451949 6.451949]  |Im|<8.9e-16  L4 [27.779 27.779]
+th/pi=0.2228 mult=4  A''/2=-0.000000  F= [-0. -0. -0. -0.]  |Im|<1.6e-15  L4 [12.8096 12.8096]
+th/pi=0.2228 mult=6  A''/2=-0.000000  F= [-0. -0. -0. -0.]  |Im|<2.1e-14  L4 [27.5143 27.5143]
+th/pi=0.6048 mult=2  A''/2=2.703337  F= [2.703337 2.703337 2.703337 2.703337]  |Im|<4.4e-16  L4 [13.1941 13.1941]
+th/pi=0.6048 mult=4  A''/2=0.000000  F= [-1.e-06 -1.e-06 -1.e-06 -1.e-06]  |Im|<3.6e-15  L4 [32.642 32.642]
+th/pi=0.6048 mult=6  A''/2=0.000000  F= [-9.e-06 -9.e-06 -9.e-06 -9.e-06]  |Im|<1.6e-14  L4 [163.0815 163.0815]
+th/pi=0.2000 mult=2  A''/2=6.976625  F= [6.976625 6.976625 6.976625 6.976625]  |Im|<8.9e-16  L4 [31.2092 31.2092]
+th/pi=0.2000 mult=4  A''/2=-0.000000  F= [-1.e-06 -1.e-06 -1.e-06 -1.e-06]  |Im|<1.8e-15  L4 [11.044 11.044]
+th/pi=0.2000 mult=6  A''/2=0.000000  F= [-2.e-06 -2.e-06 -2.e-06 -2.e-06]  |Im|<4.4e-14  L4 [18.7622 18.7622]
+th/pi=0.1667 mult=2  A''/2=7.727602  F= [7.727602 7.727602 7.727602 7.727602]  |Im|<1.8e-15  L4 [37.649 37.649]
+th/pi=0.1667 mult=4  A''/2=-0.000000  F= [-0. -0. -0. -0.]  |Im|<1.3e-15  L4 [8.2951 8.2951]
+th/pi=0.1667 mult=6  A''/2=-0.000000  F= [-0. -0. -0. -0.]  |Im|<1.5e-14  L4 [9.3562 9.3562]
+== Prop 7.1: F - sum D|z|^4/(4 sin^2) for several frequencies (min over random zeta), normalized by |z|^4
+angles/pi [0.2228 0.6048] extra False  min(F-lower bound)=-6.839e-09  min ratio=1.000000 |Im F|<1.8e-15
+angles/pi [0.2228 0.6048] extra True  min(F-lower bound)=-1.159e-08  min ratio=1.000000 |Im F|<8.9e-15
+angles/pi [0.3333 0.6667] extra False  min(F-lower bound)=-4.885e-15  min ratio=1.000000 |Im F|<1.8e-15
+angles/pi [0.3333 0.6667] extra True  min(F-lower bound)=-2.309e-14  min ratio=1.000000 |Im F|<5.4e-15
+angles/pi [0.25 0.75] extra False  min(F-lower bound)=-1.066e-14  min ratio=1.000000 |Im F|<2.8e-15
+angles/pi [0.25 0.75] extra True  min(F-lower bound)=-1.290e-07  min ratio=1.000000 |Im F|<1.1e-14
+angles/pi [0.191 0.382] extra False  min(F-lower bound)=-4.730e-08  min ratio=1.000000 |Im F|<1.3e-15
+angles/pi [0.191 0.382] extra True  min(F-lower bound)=-5.879e-08  min ratio=1.000000 |Im F|<1.8e-15
+angles/pi [0.191 0.809] extra False  min(F-lower bound)=-7.414e-08  min ratio=1.000000 |Im F|<5.4e-15
+angles/pi [0.191 0.809] extra True  min(F-lower bound)=-9.239e-08  min ratio=1.000000 |Im F|<1.8e-14
+angles/pi [0.5  0.25] extra False  min(F-lower bound)=-8.021e-08  min ratio=1.000000 |Im F|<1.3e-15
+angles/pi [0.5  0.25] extra True  min(F-lower bound)=-1.216e-07  min ratio=1.000000 |Im F|<2.7e-15
+angles/pi [0.1592 0.4775] extra False  min(F-lower bound)=-3.748e-08  min ratio=1.000000 |Im F|<1.8e-15
+angles/pi [0.1592 0.4775] extra True  min(F-lower bound)=-4.318e-08  min ratio=1.000000 |Im F|<5.5e-15
+angles/pi [0.2 0.4 0.6] extra False  min(F-lower bound)=1.288e-13  min ratio=1.000000 |Im F|<6.6e-15
+angles/pi [0.2 0.4 0.6] extra True  min(F-lower bound)=5.116e-13  min ratio=1.000000 |Im F|<7.9e-15
+angles/pi [0.25 0.5  0.75] extra False  min(F-lower bound)=-7.283e-14  min ratio=1.000000 |Im F|<7.1e-15
+angles/pi [0.25 0.5  0.75] extra True  min(F-lower bound)=-2.558e-13  min ratio=1.000000 |Im F|<2.8e-14
+angles/pi [0.1273 0.2546 0.382 ] extra False  min(F-lower bound)=-4.352e-07  min ratio=0.999996 |Im F|<3.7e-14
+angles/pi [0.1273 0.2546 0.382 ] extra True  min(F-lower bound)=-5.769e-07  min ratio=0.999998 |Im F|<9.6e-14
+angles/pi [0.1592 0.3501 0.7321] extra False  min(F-lower bound)=-3.309e-08  min ratio=1.000000 |Im F|<2.1e-14
+angles/pi [0.1592 0.3501 0.7321] extra True  min(F-lower bound)=-3.412e-08  min ratio=1.000000 |Im F|<2.8e-14
+angles/pi [0.1429 0.4286 0.7143] extra False  min(F-lower bound)=-1.113e-08  min ratio=1.000000 |Im F|<1.1e-14
+angles/pi [0.1429 0.4286 0.7143] extra True  min(F-lower bound)=-6.041e-09  min ratio=1.000000 |Im F|<4.4e-14

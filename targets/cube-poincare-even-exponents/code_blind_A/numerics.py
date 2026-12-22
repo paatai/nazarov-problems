@@ -3,6 +3,8 @@
      over all g and over odd g (m = 0).  Values <= 1 are expected for q <= 8; for large q the ratio exceeds 1.
  (2) inequality (Q) on small cubes: maximize ( |Eg|^4 + E|Tg|^4 ) / E g^4.
  (3) the bound P2 on small cubes: minimize E|grad f|^p / (E|f|^p-|Ef|^p) and compare with (2/pi)^(4-3p).
+ (4) the two lemmas behind P2: the heat formula for D_j P_t g, the sup of |Tg| over |g|<=1 (compared with pi/2),
+     and the interpolated inequality |Eg|^q + (2/pi)^(q-4) E|Tg|^q <= E|g|^q for q = 5, 6, 8.
 The maximizations in (1), (2) use the nonlinear power iteration g -> sgn(h)|h|^(1/(q-1)), h = S*(|Sg|^(q-2)Sg);
 the ratio is nondecreasing along it (Hoelder)."""
 import numpy as np
@@ -77,10 +79,10 @@ def cube_ops(n):
     return np.array(T), np.array(Dj)
 
 
-def Q_ratio(n, q=4, starts=200, iters=2000):
+def Q_ratio(n, q=4, starts=200, iters=2000, lam=1.0):
     T, _ = cube_ops(n)
     N = 1 << n
-    best, bestnontriv = 0, 0
+    best = 0
     for s in range(starts):
         g = rng.normal(size=N) if s % 2 else rng.choice([-1.0, 1.0], size=N) * rng.random(N)**rng.integers(0, 6)
         g /= (np.abs(g)**q).mean()**(1 / q)
@@ -89,11 +91,11 @@ def Q_ratio(n, q=4, starts=200, iters=2000):
             m = g.mean()
             G = np.einsum("jab,b->ja", T, g)
             L = np.sqrt((G**2).sum(0))
-            num = abs(m)**q + (L**q).mean()
+            num = abs(m)**q + lam * (L**q).mean()
             if abs(num - r) < 1e-14:
                 break
             r = num
-            h = np.einsum("jba,jb->a", T, L**(q - 2) * G) + abs(m)**(q - 2) * m
+            h = lam * np.einsum("jba,jb->a", T, L**(q - 2) * G) + abs(m)**(q - 2) * m
             g = np.sign(h) * np.abs(h)**(1 / (q - 1))
             g /= (np.abs(g)**q).mean()**(1 / q)
         best = max(best, r)
@@ -115,6 +117,41 @@ def P2_min(n, p, starts=40):
     return best
 
 
+def heat_formula_error(n=3, t=0.37):
+    """max error of D_jP_tg(x) = (e^{2t}-1)^{-1/2} E[delta_j g(x xi)] for random g"""
+    N = 1 << n
+    X = np.array([[1 - 2 * ((i >> j) & 1) for j in range(n)] for i in range(N)], float)
+    r = np.exp(-t)
+    g = rng.normal(size=N)
+    idx = {tuple(v): i for i, v in enumerate(X)}
+    prob = np.prod((1 + r * X) / 2, axis=1)                       # law of xi
+    Pt = lambda h: np.array([sum(prob[k] * h[idx[tuple(X[i] * X[k])]] for k in range(N)) for i in range(N)])
+    err = 0
+    for j in range(n):
+        flip = np.array([idx[tuple(v * np.where(np.arange(n) == j, -1, 1))] for v in X])
+        h = Pt(g)
+        lhs = (h - h[flip]) / 2
+        dl = (X[:, j] - r) / np.sqrt(1 - r * r)
+        rhs = np.array([sum(prob[k] * dl[k] * g[idx[tuple(X[i] * X[k])]] for k in range(N)) for i in range(N)]) / np.sqrt(np.exp(2 * t) - 1)
+        err = max(err, abs(lhs - rhs).max())
+    return err
+
+
+def T_sup(n, starts=200):
+    """largest value found of |Tg(1)| over g in {-1,1}^Omega (alternating maximization in v = Tg/|Tg| and g; a lower bound for the sup)"""
+    T, _ = cube_ops(n)
+    K = T[:, 0, :]
+    best = 0
+    for s in range(starts):
+        v = rng.normal(size=n) if s else np.ones(n)
+        for _ in range(100):
+            g = np.sign(v @ K)
+            w = K @ g
+            v = w / np.linalg.norm(w)
+        best = max(best, np.linalg.norm(w))
+    return best
+
+
 if __name__ == "__main__":
     print("(1) Gauss space, one variable: sup of (|m|^q+int|Bg|^q)/int|g|^q")
     for q in (4, 6, 8, 9, 9.5, 10, 12):
@@ -126,3 +163,7 @@ if __name__ == "__main__":
     for p in (1.05, 1.2, 1.3):
         print("   p = %.2f: " % p, ", ".join("n=%d: %.6f" % (n, P2_min(n, p, 40 if n < 4 else 15)) for n in (1, 2, 3, 4)),
               "  bound %.6f" % ((2 / np.pi)**(4 - 3 * p)), flush=True)
+    print("(4) lemmas for P2: heat formula error %.1e" % heat_formula_error())
+    print("   |Tg| over |g|<=1, largest value found: " + ", ".join("n=%d: %.5f" % (n, T_sup(n)) for n in (1, 2, 3, 5, 7)) + "   (pi/2 = %.5f, sqrt(pi/2) = %.5f)" % (np.pi / 2, np.sqrt(np.pi / 2)))
+    for q in (5, 6, 8):
+        print("   q = %d: sup of (|Eg|^q+(2/pi)^(q-4)E|Tg|^q)/E|g|^q: " % q + ", ".join("n=%d: %.9f" % (n, Q_ratio(n, q, 60, 1000, (2 / np.pi)**(q - 4))) for n in (1, 2, 3, 4)), flush=True)

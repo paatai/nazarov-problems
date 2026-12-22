@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+Output of certificate_check.py
+q=6: 18 coefficients c_kl (all 18 admissible (k,l): True), G of size 37
+   A1: identity holds at all 286 points of the unisolvent set (total degree 10, b = 1) and at 5 further points
+   A2: identity holds in Q[g,m,b,x] (57 monomials)
+   B: G positive definite by 3 exact methods; denominators divide 32768; smallest pivot (diagonal pivoting) 0.034957
+   D: G - 2^-6 I is positive definite (exact), so the smallest eigenvalue of G is at least 2^-6 = 0.015625
+q=8: 28 coefficients c_kl (all 28 admissible (k,l): True), G of size 62
+   A1: identity holds at all 455 points of the unisolvent set (total degree 12, b = 1) and at 5 further points
+   A2: identity holds in Q[g,m,b,x] (82 monomials)
+   B: G positive definite by 3 exact methods; denominators divide 131072; smallest pivot (diagonal pivoting) 0.010456
+   D: G - 2^-7 I is positive definite (exact), so the smallest eigenvalue of G is at least 2^-7 = 0.0078125
+ALL ASSERTIONS PASSED

@@ -1,0 +1,19 @@
+== verify_exact.py
+certificate_q8.json: q=8, D=1+4x^2, k=1, K=2, unknown coefficients 26, monomials in the identity 91
+   identity exact: True | blocks: [35, 27] | positive definite: [True, True] | smallest pivot (rounded for display): [0.02823, 0.05517] | squares vanish at u=0,w=m: True
+   RESULT: CERTIFICATE VALID (0.3 s)
+certificate_q8_alt.json: q=8, D=1+3x^2, k=1, K=2, unknown coefficients 26, monomials in the identity 91
+   identity exact: True | blocks: [35, 27] | positive definite: [True, True] | smallest pivot (rounded for display): [0.01822, 0.04313] | squares vanish at u=0,w=m: True
+   RESULT: CERTIFICATE VALID (0.3 s)
+certificate_q6.json: q=6, D=1+1x^2, k=0, K=0, unknown coefficients 11, monomials in the identity 30
+   identity exact: True | blocks: [12, 7] | positive definite: [True, True] | smallest pivot (rounded for display): [0.02008, 0.02188] | squares vanish at u=0,w=m: True
+   RESULT: CERTIFICATE VALID (0.0 s)
+certificate_q4.json: q=4, D=1+1x^2, k=0, K=0, unknown coefficients 5, monomials in the identity 15
+   identity exact: True | blocks: [6, 3] | positive definite: [True, True] | smallest pivot (rounded for display): [0.01598, 0.01067] | squares vanish at u=0,w=m: True
+   RESULT: CERTIFICATE VALID (0.0 s)
+== verify_symbolic.py
+certificate_q8.json identity: True  leading principal minors > 0: [True, True]  (1.6 s)
+certificate_q8_alt.json identity: True  leading principal minors > 0: [True, True]  (2.1 s)
+certificate_q6.json identity: True  leading principal minors > 0: [True, True]  (0.5 s)
+certificate_q4.json identity: True  leading principal minors > 0: [True, True]  (0.2 s)
+ALL VALID

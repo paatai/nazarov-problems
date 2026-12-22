@@ -1,0 +1,11 @@
+H_A series 80.12294686   sum rule 80.12294686   eigenvalues 3   min|alpha| 1.337648
+H_A series 14.47796263   sum rule 14.47796263   eigenvalues 3   min|alpha| 1.138622
+H_A series 8.26050084   sum rule 8.26050084   eigenvalues 2   min|alpha| 1.303415
+H_A series 37.37822566   sum rule 37.37822566   eigenvalues 3   min|alpha| 1.032716
+H_A series 105.61665730   sum rule 105.61665730   eigenvalues 3   min|alpha| 1.482344
+H_A series 68.69532581   sum rule 68.69532581   eigenvalues 3   min|alpha| 1.072293
+Lemma 6.2: |H^+(J(n)) - H_A(x^(n))| for n_0 = 3 and a random slowly decaying x
+50 0.071232
+200 0.071232
+800 0.071232
+1900 0.071232

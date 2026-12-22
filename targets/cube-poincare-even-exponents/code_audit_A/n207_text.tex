@@ -1,0 +1,129 @@
+% Curated by Paata Ivanisvili
+% N207, pieces for the sheet from the hostile audit A of targets/cube-poincare-even-exponents/constructor_A.md (21 December 2026).
+% NOT to be used before the blind reconstruction has confirmed Theorem 2 (the implication "(Q) implies the bound").
+% Only macros of the sheet are used (\R, \E).
+% The item is CONDITIONAL on the quartic inequality (Q) of targets/cube-poincare-duality, which is under separate verification (hostile audit
+% passed, blind reconstruction not finished).  Three cases:
+%   [A] (Q) not yet verified: use the texts (1)[A], (2)[A] as they stand.
+%   [B] (Q) verified and targets/cube-poincare-duality/code_audit_A/n207_sheet.diff applied: use (2)[B], which refers to item (2) of that patch.
+%   [C] (Q) refuted or withdrawn: do not use the item; the optional text (4) does not need (Q).
+
+% ====================================================================================================
+% (1) STATUS LINE "Our progress"
+% ====================================================================================================
+% [A] replaces "\textbf{Our progress:} No progress yet."
+%<*statusA>
+\textbf{Our progress:} conditional partial result --- if a certain quartic inequality (Q) on the cube holds, then
+$c_p,T_p\ge(2/\pi)^{4-3p}$ for $1<p\le\frac43$, which tends to $1$ as $p\uparrow\frac43$; (Q) is still being verified; the values of $c_p$ and $T_p$
+remain open --- see the section \emph{Our progress} below.
+%</statusA>
+% [B] in the status line of n207_sheet.diff replace "the range $1<p<\frac43$ remains open" by
+%<*statusB>
+for $1<p<\frac43$ the lower bound $c_p,T_p\ge(2/\pi)^{4-3p}$; the values of $c_p$ and $T_p$ for $1<p<\frac43$ remain open
+%</statusB>
+
+% ====================================================================================================
+% (2)[A] SECTION "Our progress" (replaces "\section{Our progress}" and "No progress yet.")
+% ====================================================================================================
+%<*sectionA>
+\section{Our progress}
+\noindent Notation: $\Delta=\sum_j\partial_j$, and $Tg=\nabla\Delta^{-1}(g-\E g)$ for $g:\{-1,1\}^n\to\R$; $Tg$ is a vector field with $n$ components.
+The following statement depends on the quartic inequality
+\[
+|\E g|^4+\E|Tg|^4\le\E g^4\qquad\text{for all }n\ge1\text{ and all }g:\{-1,1\}^n\to\R. \tag{Q}
+\]
+A proof of (Q) by a sum-of-squares certificate is in \texttt{targets/cube-poincare-duality/}. It has passed a hostile audit, but its blind
+reconstruction is not finished; until then we treat (Q) as an assumption.
+\begin{itemize}
+\item[(1)] \emph{A lower bound for $1<p\le\frac43$, conditional on} (Q). If (Q) holds, then for all $1<p\le\frac43$, all $n\ge1$ and all
+$f:\{-1,1\}^n\to\R$,
+\[
+\E|f|^p-|\E f|^p\le\Bigl(\frac\pi2\Bigr)^{4-3p}\,\E|\nabla f|^p .
+\]
+Hence $(2/\pi)^{4-3p}\le c_p\le T_p\le1$ for $1<p\le\frac43$. For $1<p<\frac43$ the lower bound is larger than the published bounds
+$T_p\ge\max\{(2/\pi)^p,s_{p'}^p\}$ and $c_p\ge\max\{\frac12(2/\pi)^p,s_{p'}^p\}$. It tends to $1$ as $p\uparrow\frac43$ and to $2/\pi$ as $p\downarrow1$.
+\end{itemize}
+
+\noindent\emph{Proof in brief.} (a) \emph{Bounded functions.} $\|Tg\|_\infty\le\frac\pi2\|g\|_\infty$ \cite[\S3]{ILHV}. (b) \emph{Truncation.} Let
+$q\ge4$ and $\lambda>0$, and write $g=g_0+g_1$, where $g_1$ is $g$ cut off at the heights $\pm\lambda$. Then $|\E g|\le|\E g_0|+\lambda$ and, by
+(a), $|Tg|\le|Tg_0|+\frac\pi2\lambda$. So (Q) for $g_0$ gives
+\[
+(|\E g|-\lambda)_+^4+\E\bigl(|Tg|-\tfrac\pi2\lambda\bigr)_+^4\le\E(|g|-\lambda)_+^4\qquad(\lambda>0).
+\]
+For $q>4$ multiply by $\lambda^{q-5}$ and integrate over $\lambda$. The result is $|\E g|^q+(\frac2\pi)^{q-4}\,\E|Tg|^q\le\E|g|^q$.
+(c) \emph{Duality.} For real $f,\psi$, $\E f\psi=(\E f)(\E\psi)+\E\nabla f\cdot T\psi$. Take $\psi=|f|^{p-2}f$ and $q=p/(p-1)$, and apply H\"older's
+inequality and (b).
+
+\smallskip
+\noindent\emph{Gauss space.} In Gauss space the inequality (41) holds with constant $1$ for every $p\in[\frac87,2]$, in every dimension (N205,
+item (vii); this does not use (Q)). So for $p\ge\frac87$ the central limit theorem gives no obstruction to $c_p=1$ or $T_p=1$.
+
+\smallskip
+\noindent\emph{Credits.} The implication in (1) is new as far as we can tell. The duality with the field $Tg$ and the bound (a) are in
+\cite[\S\S2--3]{ILHV}; by duality, (a) implies the case $p=1$ of the inequality of \cite{BELP}. The truncation argument is Marcinkiewicz's. The closest
+published form of the last inequality in (b) is $(\E|Tg|^q)^{1/q}\le\frac\pi2(\E|g|^q)^{1/q}$ for $q\ge2$ and $\E g=0$ \cite[Theorem~2.5]{ZY}.
+
+\smallskip
+\noindent\emph{Still open:} the values of $c_p$ and $T_p$ for $1<p<2$, in particular whether they are $1$ for $p\ge1.12$, as numerical experiments
+suggest (see N205).
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+\noindent Audit record: \texttt{targets/cube-poincare-even-exponents/AUDIT.md} (item (1)); for (Q) see \texttt{targets/cube-poincare-duality/AUDIT.md}.
+%</sectionA>
+
+% ====================================================================================================
+% (2)[B] ITEM FOR THE PATCHED SHEET (after item (4) of n207_sheet.diff; there (2) with q=4 is the quartic inequality)
+% ====================================================================================================
+%<*itemB>
+\item[(5)] \emph{A lower bound for $1<p<\frac43$.} For all $1<p\le\frac43$, all $n\ge1$ and all $f:\{-1,1\}^n\to\R$,
+\[
+\E|f|^p-|\E f|^p\le\Bigl(\frac\pi2\Bigr)^{4-3p}\,\E|\nabla f|^p .
+\]
+Hence $(2/\pi)^{4-3p}\le c_p\le T_p\le1$. For $1<p<\frac43$ the lower bound is larger than the published bounds
+$T_p\ge\max\{(2/\pi)^p,s_{p'}^p\}$ and $c_p\ge\max\{\frac12(2/\pi)^p,s_{p'}^p\}$. It tends to $1$ as $p\uparrow\frac43$ and to $2/\pi$ as $p\downarrow1$.
+%</itemB>
+% and in "Proof in brief", after (d):
+%<*proofB>
+\item[(e)] \emph{Statement (5).} Let $q>4$ and $\lambda>0$, and write $g=g_0+g_1$, where $g_1$ is $g$ cut off at the heights $\pm\lambda$. Since
+$\|Tg_1\|_\infty\le\frac\pi2\lambda$ \cite[\S3]{ILHV}, (2) with $q=4$ for $g_0$ gives
+$(|\E g|-\lambda)_+^4+\E(|Tg|-\frac\pi2\lambda)_+^4\le\E(|g|-\lambda)_+^4$. Multiply by $\lambda^{q-5}$ and integrate over $\lambda>0$. The result is
+$|\E g|^q+(\frac2\pi)^{q-4}\,\E|Tg|^q\le\E|g|^q$ for all $q\ge4$, and the argument in (a) gives (5).
+%</proofB>
+% and in "Credits": after "Statements (1)--(3)" add "and (5)"; add "The truncation argument in (e) is Marcinkiewicz's."
+% and in "Still open": replace the first sentence by "the values of $c_p$ and $T_p$ for $1<p<\frac43$." and add
+%<*gaussB>
+In Gauss space the inequality in (1) holds with constant $1$ for every $p\in[\frac87,2]$ (N205, item (viii)). So for $p\ge\frac87$ the central
+limit theorem gives no obstruction to $c_p=1$ or $T_p=1$.
+%</gaussB>
+% and before the line "\noindent Audit record: ..." add
+%<*recordB>
+\noindent Audit record for item (5): \texttt{targets/cube-poincare-even-exponents/AUDIT.md}.
+
+%</recordB>
+
+% ====================================================================================================
+% (3) OTHER SENTENCES TO CHANGE ON THE SHEET AS IT STANDS [A]
+% ====================================================================================================
+% Section "Previous results", item "$1<p<2$.": replace "Best known:" by "The best published bounds:", and add at the end
+%<*prevA>
+A conditional improvement for $1<p<\frac43$ is in the section \emph{Our progress}.
+%</prevA>
+% Bibliography, add (it is also in n207_sheet.diff; keep it once):
+%<*bibA>
+\bibitem{ZY} Y.~Zhang, Y.~Yang, \emph{Sharp $p/\log p$ bounds for metric $X_p$ inequalities and arbitrary Rademacher chaos}, arXiv:2609.26287 (2026).
+%</bibA>
+
+% ====================================================================================================
+% (4) OPTIONAL, AN ADDITION OF THE AUDITOR: AN UNCONDITIONAL BOUND (not in the constructor's report; proof in audit_hostile_A.md, section 7).
+%     Use it only after a second check.  It does not need (Q).  Place: [A] after item (1), as item (2); [B] superseded by (5) for p <= 4/3 and by
+%     (1) for p >= 4/3, so not needed there.
+% ====================================================================================================
+%<*optional>
+\item[(2)] \emph{An unconditional lower bound.} For all $1<p\le2$, all $n\ge1$ and all $f:\{-1,1\}^n\to\R$,
+$\E|f|^p-|\E f|^p\le(\pi/2)^{2-p}\,\E|\nabla f|^p$. Hence $c_p,T_p\ge(2/\pi)^{2-p}$, which is larger than $(2/\pi)^p$ for $1<p<2$ and, numerically,
+larger than $s_{p'}^p$ for $1<p\le1.7$. The proof is that of (1), with the inequality $|\E g|^2+\E|Tg|^2\le\E g^2$ (Parseval's identity) in place of
+(Q) and the exponents $2$ and $q-3$ in place of $4$ and $q-5$ in (b).
+%</optional>

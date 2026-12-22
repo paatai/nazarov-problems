@@ -3,7 +3,7 @@
 1. Proposition 3.2 from the definitions: for many bounded continuous g, compare  int g^q - m^q - int b^q  with  int P(g,m,b,x),
    and record the minimum of P along the curve and the largest ratio (|m|^q + int|b|^q)/int|g|^q for q = 3, 4, 6, 8.
 2. The minimum of  R_p = int|phi'|^p / (int|phi|^p - |int phi|^p)  over ALL phi (not only odd or monotone): piecewise linear phi,
-   L-BFGS on slopes and constant, many starts.  p = 1.10 ... 4/3.
+   L-BFGS on slopes and constant, many starts.  p = 1.10, 1.12, 8/7, 1.2.  (Upper bounds; the accuracy of the minimiser is about 10^-3.)
 3. The odd critical function by shooting for the Euler-Lagrange equation (independent of 2).
 """
 import json, os, sys
@@ -97,8 +97,9 @@ for q in (6, 8):
         mn = min(mn, (PP[sel]).min() / nrm)
         for qq in rat2:
             rat2[qq] = max(rat2[qq], (abs(m)**qq + (np.abs(b)**qq * w).sum()) / (np.abs(G)**qq * w).sum())
-    print(f"1. q={q}: 300 bounded continuous g: max |int(g^q-m^q-b^q) - int P|/int|g|^q = {err:.2e}; min of P/int|g|^q on the curves = {mn:.2e};",
-          "largest ratios:", {k: round(v, 6) for k, v in rat2.items()})
+    print(f"1. q={q}: 300 bounded continuous g (some with kinks and cusps, which limits the quadrature; smooth g: extras_check.py):",
+          f"max |int(g^q-m^q-b^q) - int P|/int|g|^q = {err:.1e}; min of P/int|g|^q on the curves = {mn:.1e};",
+          "largest ratios:", {k: round(float(v), 6) for k, v in rat2.items()}, flush=True)
 
 # ---------- 2
 def setup(ncell, R):
@@ -165,7 +166,7 @@ def minimise(p, ncell=240, R=6.0, starts=14):
     best.sort()
     return best
 
-for p in (1.05, 1.10, 1.11, 1.1156, 1.12, 8 / 7, 1.2, 4 / 3):
+for p in (1.10, 1.12, 8 / 7, 1.2):
     b = minimise(p)
     f, l, r, mi = b[0]
     print(f"2. p={p:.5f}: min R_p found = {f:.6f} (phi(-inf)={l:+.4f}, phi(+inf)={r:+.4f}, min slope/max slope {mi:+.1e}); 5 best: "

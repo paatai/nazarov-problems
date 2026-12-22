@@ -1,0 +1,15 @@
+Curated by Paata Ivanisvili
+Output of gauss_numerics.py
+1. q=6: 300 bounded continuous g (some with kinks and cusps, which limits the quadrature; smooth g: extras_check.py): max |int(g^q-m^q-b^q) - int P|/int|g|^q = 2.5e-05; min of P/int|g|^q on the curves = 6.5e-08; largest ratios: {3: 0.999996, 4: 0.999993, 5: 0.999988, 7: 0.999975, 6: 0.999982}
+1. q=8: 300 bounded continuous g (some with kinks and cusps, which limits the quadrature; smooth g: extras_check.py): max |int(g^q-m^q-b^q) - int P|/int|g|^q = 2.4e-05; min of P/int|g|^q on the curves = 2.8e-14; largest ratios: {3: 0.999993, 4: 0.999987, 5: 0.999978, 7: 0.999954, 8: 0.999939}
+2. p=1.10000: min R_p found = 0.984244 (phi(-inf)=-0.1706, phi(+inf)=+0.1725, min slope/max slope -2.9e-03); 5 best: 0.98424, 0.98435, 0.98437, 0.98455, 0.98492
+2. p=1.12000: min R_p found = 1.004739 (phi(-inf)=-0.1892, phi(+inf)=+0.2065, min slope/max slope -9.5e-03); 5 best: 1.00474, 1.00475, 1.00486, 1.00486, 1.00486
+2. p=1.14286: min R_p found = 1.024978 (phi(-inf)=-0.2548, phi(+inf)=+0.2493, min slope/max slope -5.6e-06); 5 best: 1.02498, 1.02500, 1.02507, 1.02512, 1.02512
+2. p=1.20000: min R_p found = 1.063956 (phi(-inf)=-0.3764, phi(+inf)=+0.3726, min slope/max slope +5.0e-04); 5 best: 1.06396, 1.06396, 1.06396, 1.06396, 1.06396
+3. p=1.10000: eigenvalue lam=0.983723, R_p of the odd critical function = 0.983723 (flux zero at x=7.50)
+3. p=1.11000: eigenvalue lam=0.994375, R_p of the odd critical function = 0.994375 (flux zero at x=7.50)
+3. p=1.11560: eigenvalue lam=1.000023, R_p of the odd critical function = 1.000023 (flux zero at x=7.50)
+3. p=1.12000: eigenvalue lam=1.004310, R_p of the odd critical function = 1.004310 (flux zero at x=7.50)
+3. p=1.14286: eigenvalue lam=1.024632, R_p of the odd critical function = 1.024632 (flux zero at x=7.50)
+3. p=1.20000: eigenvalue lam=1.063734, R_p of the odd critical function = 1.063734 (flux zero at x=7.50)
+3. p=1.33333: eigenvalue lam=1.111707, R_p of the odd critical function = 1.111707 (flux zero at x=7.48)

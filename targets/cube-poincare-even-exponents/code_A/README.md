@@ -12,4 +12,4 @@ Evidence only (floating point):
 - `numerics.py`: sanity checks of Theorems 1 and 2 and of the critical exponent in Gauss space. Output: `numerics.txt`.
 - `two_block_search.py`: gradient ascent for the dual inequality on large cubes, functions of one, two or three block weights. Output: `two_block_search.txt`.
 - `gaussian_limit_sdp.py` (needs clarabel): the semidefinite programs of section 7 in the central limit regime. Output: `gaussian_limit_sdp.txt`.
-- `cube_meanzero_sdp.py` (imports the previous file): the semidefinite program of section 7 on the cube, for mean-zero g and q = 6. It found no certificate. Output: `cube_meanzero_sdp.txt`.
+- `cube_meanzero_sdp.py` (imports the previous file): the semidefinite program of section 7 on the cube, for mean-zero g and q = 6. It appears to have no solution (not certified). Output: `cube_meanzero_sdp.txt`.
