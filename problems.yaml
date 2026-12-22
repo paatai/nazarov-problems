@@ -3710,6 +3710,7 @@ problems:
   - Remez inequality
   - level sets
   recorded: '2026-12-21 16:55 PT'
+  recorded_commit: '7d8b2445'
 - id: N149
   slug: jacobi-counterpart-of-simon-s-higher-order-szeg
   title: Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩
