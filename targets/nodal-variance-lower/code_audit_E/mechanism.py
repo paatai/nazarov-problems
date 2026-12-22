@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # Audit E, end-to-end test of Section 8 on the sphere (own code for spherical harmonics, critical points, loops, counts).
-# usage: mechanism.py n c1 seed samples [grid step].  samples=0: no grid counts, only the conditional means of the gain and of the
+# usage: mechanism.py n c1 seed samples [grid step [factor for tau]].  samples=0: no grid counts, only the conditional means of the gain and of the
 # number of the other events (at all near-critical points outside I and -I), from Gaussian sampling of the values.
 # f1 is sampled once. I = saddles p in the upper half sphere with delta/2<=alpha|f1(p)|<=delta at which a level arc through p
 # returns to p inside the disc of radius 12 and has no second near-critical point (|f1|<=4 delta) on it (this replaces the fixed pattern of Lemma 4.1, which is far too rare for small n;
@@ -15,7 +15,7 @@ from scipy.spatial import cKDTree
 from scipy.special import eval_legendre
 from math import erf, sqrt, pi
 n, c1, seed, NS = int(sys.argv[1]), float(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-rng = np.random.default_rng(seed); nu = sqrt(n * (n + 1)); delta = c1 / n; alpha = sqrt(1 - delta**2); tau = (delta * n * n)**-.5
+rng = np.random.default_rng(seed); nu = sqrt(n * (n + 1)); delta = c1 / n; alpha = sqrt(1 - delta**2); tau = (delta * n * n)**-.5 * (float(sys.argv[6]) if len(sys.argv) > 6 else 1)
 mm = np.arange(n + 2); s = np.sqrt((n + mm) * (n - mm + 1.0))
 
 def leg(th):
@@ -111,7 +111,8 @@ for q_, a in enumerate(cand):
         dd = nu * np.linalg.norm(x[:, None] - path[None, :, h[0]], axis=2).min(1); dd[a] = 9
         if ((dd < 1.5) & (alpha * np.abs(val) <= 4 * delta)).any(): excl += 1; continue
         w = dirs[h[0]] + dirs[hit[h[0]]]; u, v = w @ et[a], w @ ep[a]; I.append(a); vs.append(np.sign(H11[a] * u * u + 2 * H12[a] * u * v + H22[a] * v * v))
-I, vs = np.array(I), np.array(vs); k = len(I)
+I, vs = np.array(I, int), np.array(vs); k = len(I)
+if k == 0: print(f'n={n} c1={c1} seed={seed}: no marked saddle, G=0'); sys.exit()
 
 # --- the second law (6.1)
 th_ = -alpha * val / delta; BI = B[I]; Gam = BI @ BI.T; ev, U = np.linalg.eigh(Gam); kp = (ev >= .5) & (ev <= 1.5); P = U[:, kp] @ U[:, kp].T
@@ -138,4 +139,4 @@ D, J2, OT, RES = map(np.array, (D, J2, OT, RES)); se = lambda z: z.std() / sqrt(
 print(f'   {NS} samples: mean 2 sum J_p = {J2.mean():.3f} +- {se(J2):.3f}; mean D = {D.mean():.3f} +- {se(D):.3f}; mean number of other events {OT.mean():.3f} +- {se(OT):.3f}')
 q0 = RES & (OT == 0)
 print(f'   samples in which the grid resolves all critical values (|c|>0.002): {RES.sum()}; |D-2 sum J|<=number of other events in {(ok & RES).sum()} of them; no other event in {q0.sum()} of them, D=2 sum J in {(q0 & (D == J2)).sum()}; of these with sum J != 0: {(q0 & (J2 != 0)).sum()}, D=2 sum J in {(q0 & (J2 != 0) & (D == J2)).sum()}')
-np.savetxt(f'mech_{n}_{c1:g}_{seed}.txt', np.c_[D, J2, OT, RES], fmt='%d', header='D  2sumJ  other_events  resolved')
+np.savetxt(f'mech_{n}_{c1:g}_{seed}_tau{tau:.3f}.txt', np.c_[D, J2, OT, RES], fmt='%d', header='D  2sumJ  other_events  resolved')

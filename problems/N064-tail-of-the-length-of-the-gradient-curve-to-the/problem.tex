@@ -168,7 +168,7 @@ region $G$ around the curve.
 \begin{itemize}
 \item[(i)] \emph{Travel time.} $\P\{\tau_z>t\}=e^{-2t}$ for all $t\ge0$; this is known (stated in \cite[Section~12.2]{NSV07}, quoted
 above). Moreover $\tau_z$ is independent of the environment seen from the sink, i.e.\ of the random function $U(a_z+\cdot\,)$.
-\item[(ii)] \emph{An explicit bound for all $R$.} $\P\{\ell_z>R\}\le1.5\cdot10^6\,R^4e^{-4R}$ for $R\ge1$. It is explicit; for large $R$ the theorem above is much stronger.
+\item[(ii)] \emph{An explicit bound for all $R$.} $\P\{\ell_z>R\}\le5\cdot10^4\,R^3e^{-4R}$ for $R\ge1$. For large $R$ the theorem above is much stronger.
 \item[(iii)] \emph{Lower bound for the tail.} For $R\ge5\cdot10^{11}$,
 \[
 \P\{\ell_z>R\}\ge\exp\bigl(-26\,R^{3/2}(\log R)^{1/4}\bigr),
@@ -180,14 +180,12 @@ $\ell_z\ge|z-a_z|$ (Section~\ref{sec:prev}). Since $-\log\P\{|z-a_z|>R\}$ is of 
 \item[(v)] \emph{Length in a unit disc.} The bound $\exp(-cR^{3/2}/\log R)$, proved before the theorem above, rests on a local estimate: except on an event of probability $e^{-cR^2}$, for all $w\in\Z[i]$ with $|w|\le R^2$ the part of the curve from $0$ in $\{|z-w|<1\}$ on
 which $|\nabla U|\ge R^{-3}$ has length at most $C(n_w+\log R)$. The proof compares the curve with the points of minimal gradient on the level lines of a rational approximation of $U$ (the method of D'Acunto and Kurdyka \cite{DK21}) and uses Crofton's formula and B\'ezout's theorem.
 \end{itemize}
-\noindent\emph{Proofs in brief.} (ii): along the flow $dU/d\tau=-|\nabla U|^2$, so by Cauchy--Schwarz
+\noindent\emph{Proofs in brief.} (ii): let $Z(u)$, $0\le u<\tau_0$, be the gradient curve from $0$, and let $\lambda_s$ be the length of its part in $\{U\le-s\}$. The flow expands area at the rate $2$, so by mass transport
 \[
-\ell_z\le\sqrt{\tau_z\max\{0,U(z)+\mathrm{Dep}(a_z)\}}+1.
+\P\{\tau_0>u,\ U(Z(u))\le-s\}=e^{-2u}\,\P\{U(0)\le-s\}\le e^{-2u-2s}\qquad(u,s\ge0).
 \]
-Here, for a zero $a$, $\rho(a)$ is the largest $2^{-j}$ ($j\ge1$) such that $f(w)\ne0$ and
-$\operatorname{Re}\bigl(\nabla U(w)\,\overline{(w-a)}\bigr)\ge\frac12|\nabla U(w)|\,|w-a|>0$ for all $w$ with $0<|w-a|\le2^{-j}$, and
-$\mathrm{Dep}(a)=-\min_{|w-a|=\rho(a)}U(w)$. A Palm (Kac--Rice) computation gives $\P\{\mathrm{Dep}(a_z)>K\}\le14620\,e^{-2K}$, and by (i) the
-costs of a long travel time and of a deep sink multiply, $e^{-2R^2/K}\cdot e^{-2K}\le e^{-4R}$, which gives (ii).
+Integration over $u\ge t$, Markov's inequality, and the Cauchy--Schwarz inequality along the curve on the pieces $\{-s-i-1<U\le-s-i\}$, $i\ge0$, give $\P\{\tau_0>t+1,\ \lambda_s>1\}\le8e^{-2s-2t}$: a long travel time and a long arc at depth $s$ have costs that multiply.
+If $\ell_0>R$, $U(0)\le\log R$ and $k\ge0$ is the least integer with $\lambda_k\le1$, then $\tau_0>(R-1)^2/(k+\log R)$, again by the Cauchy--Schwarz inequality. Since $2k+2(R-1)^2/(k+\log R)\ge4(R-1)-2\log R$, summation over $k$ gives (ii).
 
 \noindent(iii): fix a large $L$ (eventually $L\approx2R$), put $g=2\sqrt{\log L}$ and $v=(gL)^{-1/2}$, and let $p$ be an Archimedean spiral of length
 about $L$ whose turns are $g$ apart. The entire function $F=\int e^{-vs+i\psi(s)}k_{p(s)}\,ds$, a superposition of the coherent states
@@ -215,10 +213,9 @@ which the tentacle lemma extends to curved strips; the spiral crest, the coheren
 \smallskip
 {\raggedright\noindent
 Audit records: \texttt{targets/gradient-curve-tail-3/AUDIT.md} for the theorem and (v);\\
-\texttt{targets/gradient-curve-tail/AUDIT.md} for (i)--(iv); \texttt{targets/gradient-curve-tail-2/AUDIT.md} for intermediate bounds.\\
+\texttt{targets/gradient-curve-tail/AUDIT.md} for (i), (iii) and (iv);\\ \texttt{paper/gradient-curve-tail/AUDIT\_paper\_1\_v3.md} and \texttt{AUDIT\_paper\_2\_v3.md} for (ii); \texttt{targets/gradient-curve-tail-2/AUDIT.md} for intermediate bounds.\\
 Paper: Curated by Paata Ivanisvili, \emph{The length of the gradient curve to the sink for the Gaussian entire function: exact order of the tail}
-(\texttt{paper/gradient-curve-tail/main.pdf}, version~3, 25~pp.; paper final, passed two independent paper audits for each of versions~1--3). It contains complete proofs of the theorem above and of (i), (iii) and~(iv),
-and in place of (ii) the stronger bound $\P\{\ell_z>R\}\le5\cdot10^4\,R^3e^{-4R}$ for $R\ge1$ (Proposition~1.6).\par}
+(\texttt{paper/gradient-curve-tail/main.pdf}, version~3, 25~pp.; paper final, passed two independent paper audits for each of versions~1--3). It contains complete proofs of the theorem above and of (i)--(iv).\par}
 
 \begin{thebibliography}{99}
 \bibitem{CPPR10} S.~Chatterjee, R.~Peled, Y.~Peres and D.~Romik, \emph{Gravitational allocation to Poisson points}, Ann.\ of

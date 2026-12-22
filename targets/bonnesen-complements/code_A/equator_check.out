@@ -1,0 +1,13 @@
+  d=3 i=1 j=1 r=0.20: (M_1-M_2)/r^4 = -0.021559, predicted limit -0.021305
+  d=3 i=1 j=1 r=0.10: (M_1-M_2)/r^4 = -0.021371, predicted limit -0.021305
+  d=3 i=1 j=1 r=0.05: (M_1-M_2)/r^4 = -0.021322, predicted limit -0.021305
+  d=3 i=1 j=2 r=0.20: (M_1-M_2)/r^6 = -0.025128, predicted limit -0.024659
+  d=3 i=1 j=2 r=0.10: (M_1-M_2)/r^6 = -0.024777, predicted limit -0.024659
+  d=3 i=1 j=2 r=0.05: (M_1-M_2)/r^6 = -0.024688, predicted limit -0.024659
+  d=4 i=1 j=1 r=0.20: (M_1-M_2)/r^4 = -0.213049, predicted limit -0.230097
+  d=4 i=1 j=1 r=0.10: (M_1-M_2)/r^4 = -0.225898, predicted limit -0.230097
+  d=4 i=1 j=1 r=0.05: (M_1-M_2)/r^4 = -0.229053, predicted limit -0.230097
+  d=5 i=1 j=1 r=0.20: (M_1-M_2)/r^4 = -0.033868, predicted limit -0.033466
+  d=5 i=1 j=1 r=0.10: (M_1-M_2)/r^4 = -0.033569, predicted limit -0.033466
+  d=5 i=1 j=1 r=0.05: (M_1-M_2)/r^4 = -0.033492, predicted limit -0.033466
+identity of Theorem 4: True

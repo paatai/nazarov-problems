@@ -16,3 +16,7 @@ growth in N, zeta = i/2 with multiplicity N, T=6N:
                                                N=160  S: min 1.063 mean 1.063 max 1.063   largest single 1.26   chain basis 2.67 
 adversarial search: maximum over Z of the mean of S over eta, T=1
    N=1: largest value found 0.500 at Z = [(-0.76+0j)]
+   N=2: largest value found 0.639 at Z = [(1.75+0j), (-7.23+0j)]
+   N=3: largest value found 0.710 at Z = [(10.78-0.21j), (1.07-0.27j), (-8.61-0.22j)]
+   N=4: largest value found 0.763 at Z = [(-26.02-4.49j), (5.76-4.03j), (20.63-2.26j), (-9.75-5.21j)]
+   N=6: largest value found 0.534 at Z = [(5.21+20.63j), (24.87-74.35j), (-0.84+7.41j), (-0.5+17.54j), (-5.94+21.93j), (4.54+1.92j)]

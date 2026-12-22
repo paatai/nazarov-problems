@@ -1,0 +1,10 @@
+Part 1 (zonotopes that are not solutions), largest relative error:
+  h_{Pi K}(u) = area of the shadow                   3.0e-16
+  (3.7) c_ij = 4 al h_Q(v)/be                        2.2e-15
+  Lemma 2: S_L({w}) = 2 al s({w}) + S_{L'}({w})      6.6e-16
+  (3.5) h_G(x) = 4 al h_L(R x)                       5.1e-16
+  |G| = 16 al^2 h_{Pi L}(e)                          6.6e-16
+Part 2 (prisms over bodies with arcs): largest error of (4.1)-(4.4), smallest c - A, c' - B, numbers eta and eta'
+  stadium                    errors <= 2.4e-14, min(c-A) = 1.1e-16, min(c'-B) = 1.1e-16, eta = 0.3766, eta' = 0.3766, delta = [0.6234]; A = [1.     0.6234], B = [1.     0.6234]
+  disc and two points        errors <= 8.2e-15, min(c-A) = 0.0e+00, min(c'-B) = 0.0e+00, eta = 0.0609, eta' = 0.0609, delta = [0.2215 0.2215]; A = [1.     0.7176 0.7176], B = [1.     0.7176 0.7176]
+  square with round corners  errors <= 2.7e-15, min(c-A) = 0.0e+00, min(c'-B) = 0.0e+00, eta = 0.0693, eta' = 0.0693, delta = [0.147  0.2939]; A = [1.     0.6368 0.7838], B = [1.     0.6368 0.7838]

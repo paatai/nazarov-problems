@@ -1,1 +1,5 @@
 Curated by Paata Ivanisvili
+gradient test: max error 1.0e-10
+(1) a_j = 1: R/L for N = 16, 64, 256, 1024, 4096
+  L= 1.0 integers           0.625 0.565 0.530 0.507 0.491
+  L= 1.0 dilation 1.5/L     0.487 0.426 0.392 0.369 0.354

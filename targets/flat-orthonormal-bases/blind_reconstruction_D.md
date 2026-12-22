@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction D (level 1): bases that are orthonormal on an interval and bounded inside it, for every finite set of frequencies
 
-Work started at 01:52 PT, Tuesday 22 December 2026, from `blind_statements_D.md` alone. Disclosure in Section 9.
+Work started at 01:52 PT, Tuesday 22 December 2026, from `blind_statements_D.md` alone. Final version: 02:25 PT. Disclosure in Section 9.
 
 ## 1. Verdicts
 
@@ -93,10 +93,10 @@ Apply (Abs) to the set $X=J$ and the space $\{d^{1/2}f:f\in H\}$ of bounded func
 | $\zeta=\frac i2$, multiplicity $N$, long $J$ ($T=6N$), $N=10,20,40,80,160$ | 0.71, 0.83, 0.93, 1.01, 1.06 |
 | $\pm i\sigma$; 5 clusters of multiplicity 8 with distances 1–200 | 0.37–0.67 |
 | 60 equally spaced real frequencies, distance $q\,\frac{2\pi}T$, $0.02\le q\le5$ | 0.45–0.77 |
-| 40–60 random complex frequencies, $|\operatorname{Im}\zeta|\le10,\dots,3000$, $T=1$ | 0.49–0.92 |
+| 40–60 random complex frequencies, $\lvert\operatorname{Im}\zeta\rvert\le10,\dots,3000$, $T=1$ | 0.49–0.92 |
 | $\pm1000i$ (10 each); $0$ (20 times) and $\pm300i$ (10 each), $T=1$ | 0.71–0.72; 0.40–0.65 |
 | lacunary imaginary frequencies $\pm i2^j$ | 0.33–0.60 |
-| very short $J$ ($|\zeta|T\le10^{-4}$), $N=40$ | 0.43–0.56, the values for polynomials |
+| very short $J$ ($\lvert\zeta\rvert T\le2\cdot10^{-4}$), $N=40$ | 0.43–0.56, the values for polynomials |
 | very long $J$: real, resp. complex frequencies, $T=400$ | 0.48–0.51, resp. 0.82–0.84 |
 | maximum of the mean over $\eta$, search over $Z$, $N=1,2,3,4,6$ | at most 0.77 |
 

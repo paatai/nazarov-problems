@@ -171,7 +171,72 @@ sum_{j=k+1}^n E|U_j-U_{j-1}|^2 = sigma^2(R) <= C, sum_j E|V_j-V_{j-1}|^2 = V(R),
 ## 5.3. The Cauchy sums are controlled by the number of non-flat scales
 For three distinct points let c_M be the Menger curvature (1/circumradius; 0 if collinear) and A_1,A_2,A_3 the angles. Then
 (5.4) sum_i 2Re[c(x_i-x_j)conj c(x_i-x_k)] = c_M^2 (Melnikov),   p := sum_i 2Re[K(x_i-x_j)conj K(x_i-x_k)] = -c_M^2(1+8cosA_1cosA_2cosA_3).
-*Proof of the second formula.* K(e^{i t}w)=e^{-3i t}K(w), so p is invariant under rigid motions; we may take x_i=rho u_i, |u_i|=1. With conj u=1/u, K(u_1-u_2) = -1/(u_1u_2(u_1-u_2)) and conj K(u_1-u_3) = -(u_1u_3)^2/(u_1-u_3) (since conj of u_1-u_3 is -(u_1-u_3)/(u_1u_3)).
-So K(u_1-u_2)conj K(u_1-u_3) = u_1u_3^2/(u_2(u_1-u_2)(u_1-u_3)), and p rho^2 = (1/e_3) sum_i u_i^2(u_j^3+u_k^3)/((u_i-u_j)(u_i-u_k)), e_3=u_1u_2u_3. With p_3=sum u_i^3, u_j^3+u_k^3=p_3-u_i^3, and sum_i u_i^m/((u_i-u_j)(u_i-u_k)) is the complete symmetric polynomial h_{m-2}: 1 for m=2 and h_3 for m=5.
-So p rho^2 = (p_3-h_3)/e_3. As p_3=e_1^3-3e_1e_2+3e_3 and h_3=e_1^3-2e_1e_2+e_3, this is 2-e_1e_2/e_3 = 2-|e_1|^2 (e_2/e_3 = conj e_1).
-**Sign check and value.** For an equilateral triangle e_1=0 this would give +2/rho^2, while directly K(x_1-x_2)conj K(x_1-x_3) has argument -3(+-60 deg)=180 deg and p=-2c_M^2. (*) So a sign has to be corrected, see the next line.
+*Proof of the second formula.* K(e^{i t}w)=e^{-3i t}K(w), so p is invariant under rigid motions; take x_i=rho u_i, |u_i|=1. With conj u=1/u one finds K(u_1-u_2) = -1/(u_1u_2(u_1-u_2)) and conj K(u_1-u_3) = (u_1u_3)^2/(u_1-u_3).
+So K(u_1-u_2)conj K(u_1-u_3) = -u_1u_3^2/(u_2(u_1-u_2)(u_1-u_3)), and rho^2 p = -(1/e_3) sum_i u_i^2(u_j^3+u_k^3)/((u_i-u_j)(u_i-u_k)) with e_3=u_1u_2u_3. Here u_j^3+u_k^3=p_3-u_i^3, p_3=sum u_i^3, and sum_i u_i^m/((u_i-u_j)(u_i-u_k)) is the complete symmetric polynomial h_{m-2}, which is 1 for m=2 and h_3 for m=5.
+So rho^2 p = (h_3-p_3)/e_3. As p_3=e_1^3-3e_1e_2+3e_3, h_3=e_1^3-2e_1e_2+e_3 and e_2/e_3=conj e_1, rho^2p = |e_1|^2-2. Finally |e_1|^2 = 3+2(cos2A_1+cos2A_2+cos2A_3) = 1-8cosA_1cosA_2cosA_3. (Checked symbolically: `code_A/perm_check.py`.) QED
+
+(5.5) Always p >= -2c_M^2, since cosA_1cosA_2cosA_3 <= 1/8. If one angle is at least 3pi/4, then p >= 3c_M^2: say A_1>=3pi/4; then cosA_1<=-1/sqrt2 and cosA_2cosA_3 >= cos(A_2+A_3) = -cosA_1 >= 1/sqrt2, so the product is <= -1/2.
+Call a triple *fat* if all its angles are < 3pi/4. (Collinear triples are not fat, and for them p=0=c_M^2.)
+
+Let F(R) = sum of m_Pm_{P'}m_{P''}c_M^2(z_P,z_{P'},z_{P''}) over the unordered fat triples of atoms of P(R).
+
+**Lemma 5.4.** V(R) <= C + 2F(R)/mu(R).
+*Proof.* Expand mu(R)V(R) = sum_P m_P|v(P)|^2. The terms with P'=P'' give at most sum m_Pm_{P'}^2/|w|^2 <= C mu(R); the others give, by (5.4), S := sum over unordered triples of mmm c_M^2. In the same way mu(R)sigma^2(R) >= sum over unordered triples of mmm p >= 3(S-F)-2F. So S <= (mu(R)sigma^2(R)+5F)/3. QED
+
+*Good scales.* Fix eps in (0,1/10] and an integer n_1=n_1(eps) with s_{n_1}<=eps^2. For an atom x=z_P, P in P(R), and an integer l we say that (x,l) is *good* if k<=l<=n-n_1, dist(x,E\R)>=4s_l, and there is a line L with dist(y,L)<=eps s_l for all y in E∩B(x,2s_l). Otherwise (x,l) is bad. Let C_2 be such that every distance between two atoms of P(R) lies in (s_{n+C_2+1},s_{k-C_2}], and let b(x) be the number of l in [k-C_2,n+C_2] for which (x,l) is bad; all l outside [k,n-n_1] are bad.
+
+**Lemma 5.5.** F(R) <= C sum_Pm_Pb(z_P) + omega(eps)mu(R)V(R), where omega(eps)->0 as eps->0 and omega depends only on C_0.
+*Proof.* For an atom x and l put beta(x,l)^2 = inf_L s_l^{-3}sum_{z_P in B(x,s_l)}m_Pdist(z_P,L)^2 and let L_{x,l} be a minimizing line.
+(1) *If (x,l) is good, all z_P in B(x,s_l) have distance at most C eps s_l from L_{x,l}.* Let L be the line in the definition. Then beta(x,l)<=Ceps. By AD-regularity there are two discs B_1,B_2 with radius c s_l and mutual distance >=c' s_l such that the atoms in B_i∩B(x,s_l) have mass >=c''s_l; by Chebyshev each contains an atom at distance <=C beta(x,l)s_l from L_{x,l}, and at distance <=eps s_l from L. So L and L_{x,l} are C eps s_l-close in B(x,s_l).
+(2) *If (x,l) and (x,l+1) are good, the angle between L_{x,l} and L_{x,l+1} is at most C(beta(x,l)+beta(x,l+1)).* The same argument with discs inside B(x,s_{l+1}).
+(3) Let {x,y,z} be a fat triple of atoms, x,y the end points of the shortest side, a=|x-y|, b=|x-z|>=a. The largest angle lies in [pi/3,3pi/4), so c_M = 2 sin(largest angle)/(longest side) <= 2/b. The angle at z is the smallest one. If the angle at x were <pi/8, so would be the angle at z, and the angle at y would be >3pi/4. So the angle at x is in [pi/8,3pi/4), and the lines xy and xz make an angle >=pi/8.
+Let s_{i+1}<a<=s_i, s_{j+1}<b<=s_j; then k-C_2<=j<=i<=n+C_2. Suppose (x,l) is good for all l in [j,i]. By (1) the line xy makes an angle <=C eps with L_{x,i}, and xz an angle <=Ceps with L_{x,j}. By (2), sum_{l=j}^i beta(x,l) >= c_3 if eps is small. As beta(x,l)<=Ceps, i-j+1 >= c_4/eps; and 1 <= c_3^{-2}(i-j+1)sum_{l=j}^ibeta(x,l)^2.
+(4) Given x and j<=i, the pairs (y,z) with these scales have mass at most C s_is_j, and c_M^2<=C s_j^{-2}. So F(R) <= C sum_x m_x sum_{j<=i}delta^{i-j}[ 1{some (x,l), j<=l<=i, is bad} + 1{i-j+1>=c_4/eps}(i-j+1)sum_{j<=l<=i, good}beta(x,l)^2 ].
+The first part is at most C sum_xm_xb(x), because sum_{j<=l<=i}delta^{i-j}<=C for each l. The second part is at most omega_1(eps)sum_xm_xsum_{l good}beta(x,l)^2, with omega_1(eps) = C sum_{q>=c_4/eps-1}(q+1)^2delta^q.
+(5) *For good (x,l): beta(x,l)^2 <= C s_l^{-1} sum mmm c_M^2 over the ordered triples of atoms in B(x,3s_l) with mutual distances >= c_5s_l.* These atoms belong to P(R) because dist(x,E\R)>=4s_l. Let I be the sum. By AD-regularity there are three atoms p_1,p_2,p_3 in B(x,s_l) with mutual distances >=10c_5s_l, and the atoms in B_i=B(p_i,c_5s_l) have mass >=cs_l.
+By Chebyshev there are atoms x_i in B_i with: for each pair i<i', sum_z m_zc_M^2(x_i,x_{i'},z) <= C s_l^{-2}I over the z in B(x,3s_l) with |z-x_i|,|z-x_{i'}|>=c_5s_l; and c_M^2(x_1,x_2,x_3)<=C s_l^{-3}I. Let L=L_{12} be the line through x_1,x_2, etc. Since c_M(x_i,x_{i'},z)=2dist(z,L_{ii'})/(|z-x_i||z-x_{i'}|), dist(z,L_{ii'})<=C s_l^2c_M(x_i,x_{i'},z) for z in B(x,s_l).
+For z in B(x,s_l) at distance >=c_5s_l from x_1 and x_2 use L_{12}. If |z-x_1|<c_5s_l use L_{23}: dist(z,L_{12})<=dist(z,L_{23})+C dist(x_1,L_{23}), because both lines pass through x_2 and |x_1-x_2|>=8c_5s_l; and dist(x_1,L_{23})<=C s_l^2c_M(x_1,x_2,x_3). If |z-x_2|<c_5s_l use L_{13}. Summing, sum_{z in B(x,s_l)}m_zdist(z,L_{12})^2 <= C s_l^4(s_l^{-2}I+s_l s_l^{-3}I) = C s_l^2I. This is (5).
+(6) Sum (5) over l and over x with weight m_x. A given triple with largest side D is used only for l with c_5s_l<=D<=6s_l and x at distance <=3s_l; so sum_xm_xsum_{l good}beta(x,l)^2 <= C S <= C mu(R)V(R), S as in Lemma 5.4. QED
+
+**Corollary 5.6.** There is eps_0>0, depending on C_0, such that V(R) <= C(1+mu(R)^{-1}sum_Pm_Pb(z_P)) for eps=eps_0. *Proof.* Take eps_0 with 2omega(eps_0)<=1/2; V(R) is finite. QED
+
+From now on eps=eps_0 is fixed.
+
+## 5.4. The compactness lemma
+Hypothesis (H): *every reflectionless nu in W(mu) with constant h is supported by a line.*
+
+**Lemma 5.7.** Assume (H). There are an integer A_1 and eta>0 (depending on mu) with the following property. Let k>=k_E, let j, n be integers with k+A_1<=j<=n-A_1, and let x in E be such that no line L satisfies dist(y,L)<=eps_0s_j for all y in E∩B(x,2s_j). Then there are t and Q in D^t, x in Q, of a generation j' in [j-A_1,j], such that
+    sum over the cubes Q'⊂Q of D^t of generations j'+1,...,j+A_1 of ( |h_{Q'}-h_{Q'^}|^2+|U_{Q'}-U_{Q'^}|^2 ) >= eta;
+here Q'^ is the parent of Q', and h, U are computed with the atoms of generation n in the cube R' of D^t_k that contains x.
+
+*Proof.* Suppose not. Then for every large i there are k_i, n_i, j_i, x_i as in the lemma with A_1=i, for which every (t,Q) gives a sum smaller than i^{-6}. By 5.1(iii) there are a_i>=i-C and t_i, Q_i in D^{t_i}, of generation j_i'>=j_i-i, with E∩B(x_i,s_{j_i-a_i})⊂Q_i. Passing to a subsequence, t_i=t. Let R_i' be the cube of generation k_i containing Q_i.
+*Scaling.* We use the coordinates zeta=(z-x_i)/s_{j_i} and divide masses by s_{j_i}; this does not change u, v, kappa, U, V, h. Let mu_i be the scaled measure mu and mu_i^at the scaled atomic measure sum over P(R_i') of m_Pdelta_{z_P}. Every point of E at scaled distance less than delta^{-a_i} from 0 belongs to R_i', and the atoms have scaled diameter <=C delta^{n_i-j_i}->0.
+As s_{j_i}/diam E<=C delta^i->0, a subsequence of mu_i converges weakly to some nu in W(mu), nu is AD-regular with unbounded support, and mu_i^at->nu as well. For every line L there are points y_i of supp mu_i in B(0,2) with dist(y_i,L)>eps_0; hence supp nu has a point at distance >=eps_0 from L. So supp nu is not contained in a line. *We show that nu is reflectionless with constant h; this contradicts (H).*
+
+*Increments.* For Q'⊂Q_i of generation at most j_i+i (in D^t) all increments of U and h between Q' and Q_i are at most i^{-3}, and there are at most 2i of them; so
+(5.6) |U_{Q'}-U_{Q_i}|+|h_{Q'}-h_{Q_i}| <= 4i^{-2}.
+Let U_i=U_{Q_i}, h^{(i)}=h_{Q_i} (bounded; pass to a subsequence with h^{(i)}->h_*), and V_i=V_{Q^*_i}, where Q_i^* is the cube of D^t_{j_i} containing x_i.
+
+*Test functions.* Fix phi in C_c^infinity(B(0,r_0)), r_0>=2, and an integer m>=0; C_phi may depend on phi and r_0, but not on m and i. For large i the cubes Q' of D^t of generation j_i+m that meet B(0,r_0+1) (scaled) are contained in Q_i. By Lemma 5.2(d)
+(5.7) |V_{Q'}-V_i| <= C_phi(1+m).
+Consider
+    S_i(phi) = sum_P m_Pphi(z_P)(u(P)-U_i),    J_i(phi) = sum_P m_Pphi(z_P)[(u(P)-U_i)(v(P)-V_i)-kappa(P)]
+(scaled masses and centres). *Claim:* S_i(phi)->0 and J_i(phi)->h_* int phi dnu.
+Write phi(z_P) = phi(z_{Q'})+psi(P) for P⊂Q'; |psi|<=C_phi delta^m, and psi is Lipschitz with constant C_phi. The contribution of phi(z_{Q'}) to S_i is sum_{Q'}phi(z_{Q'})mu(Q')(U_{Q'}-U_i)->0 by (5.6). The contribution of psi is at most C_phi delta^m sum_{Q'}mu(Q')((|u-U_{Q'}|)_{Q'}+i^{-2}) <= C_phi delta^m by Lemma 5.2(c). Let i->inf and then m->inf.
+For J_i: averaging over Q' gives ((u-U_i)(v-V_i)-kappa)_{Q'} = h_{Q'}+(U_{Q'}-U_i)(V_{Q'}-V_i), so the contribution of phi(z_{Q'}) is sum_{Q'}phi(z_{Q'})mu(Q')(h_*+o(1)), as i->inf. It remains to show
+(5.8) |sum_{P⊂Q'}m_Ppsi(P)[(u-U_i)(v-V_i)-kappa]| <= C_phi(1+m)delta^m mu(Q') + o(1), i->inf.
+Write u-U_i = (u-U_{Q'})+alpha, v-V_i = (v-V_{Q'})+beta, |alpha|<=4i^{-2}, |beta|<=C_phi(1+m).
+The term with beta(u-U_{Q'}) is at most C_phi(1+m)delta^m mu(Q') by Lemma 5.2(c). Next, sum_{P⊂Q'}m_Ppsi v^i = (1/2)sum sum m_Pm_{P'}(psi(P)-psi(P'))/w is at most C_phi mu(Q')^2, and |v^e-V_{Q'}|<=C(l+(l)_{Q'}); so the terms with alpha are O_phi(i^{-2}(1+m)).
+The main term is sum m_Ppsi[(u^i+u^e-U_{Q'})(v^i+v^e-V_{Q'})-kappa]. By Lemma 3.1 and (3.1) (for the Lipschitz function psi; only its Lipschitz constant is used in (3.1)), sum m_Ppsi(u^iv^i-kappa^i) = sum over unordered triples in Q' of mmm s_psi, at most C_phi sum mmm/(longest side) <= C_phi mu(Q')delta^m.
+|sum m_Ppsi kappa^e|<=C_phi delta^m mu(Q'). With q=v^e-V_{Q'}: sum m_Ppsi u^iq = (1/2)sum sum m_Pm_{P'}K(w)(psi(P)q(P)-psi(P')q(P')), and |psi q-psi'q'|<=|psi||q-q'|+|psi-psi'||q'|; the first part is estimated as in the proof of Lemma 5.2(a), with the additional factor C_phi delta^m, the second one by C_phi sum sum m_Pm_{P'}|q(P')| <= C_phi mu(Q')^2. The term with (u^e-U_{Q'})v^i is similar, and the one with (u^e-U_{Q'})(v^e-V_{Q'}) is at most C_phi delta^m(l^2)_{Q'}mu(Q'). This proves (5.8) and the claim.
+
+*Passage to the limit.* Let rho>4r_0 with nu(boundary of B(0,rho))=0. For |z|<rho/2 let g_i(z) = sum_{|z_P|>=rho}m_PK(z-z_P)-U_i, f_i(z) = sum_{|z_P|>=rho}m_P/(z-z_P)-V_i. f_i is holomorphic, dbar g_i=-f_i', and derivatives of order >=1 are bounded by constants depending on rho.
+f_i(0) is bounded: the mean over Q_i^* of v is V_i, and the part of v that comes from the atoms in B(0,rho) has mean at most C(rho) over Q_i^* (as in Lemma 5.2(b)). g_i(0) is bounded: in S_i(phi_0), phi_0>=0 fixed with int phi_0dnu>0, the atoms in B(0,rho) contribute (1/2)iint K(y-y')(phi_0(y)-phi_0(y'))dmu_i^at dmu_i^at (off the diagonal), which is bounded, and S_i(phi_0)->0.
+So for a subsequence f_i->f, g_i->g in C^infinity(B(0,rho/2)), f holomorphic, dbar g=-f'. Let sigma=nu|_{B(0,rho)}. Then
+(5.9) 0 = lim S_i(phi) = (1/2)iint K(y-y')(phi(y)-phi(y'))dsigma dsigma+int phi g dsigma,
+(5.10) h_*int phi dnu = lim J_i(phi) = (1/6)iiint s_phi dsigma^3+(1/2)iint K(y-y')((phi f)(y)-(phi f)(y'))dsigma dsigma+(1/2)iint ((phi g)(y)-(phi g)(y'))/(y-y')dsigma dsigma+int phi fg dsigma.
+Indeed, the kernels are continuous off the diagonals and bounded by C_phi, respectively by C_phi/(longest side); for the pairs with |y-y'|<=tau and the triples with shortest side <=tau the integrals of these bounds with respect to mu_i^at are <=C_phi tau(1+log(1/tau)) for large i, and the sphere |y|=rho is a nu-null set. (kappa enters (5.10) only through the atoms outside B(0,rho), which give at most C_phi delta^{n_i-j_i}, because (sum over P in B(0,rho) of m_Pphi(u_1v_1-kappa_1)) is the sum of mmm s_phi over unordered triples.)
+On B(0,rho/2) put u=K*sigma+g, C=c*sigma+f. By Lemma 3.2 and (3.2), (3.3), the identities (5.9), (5.10) say that for phi in C_c^infinity(B(0,r_0))
+    <dbar(uC)+(1/2)d(C^2),phi> = 0,     <dbar(uC^2)+(1/3)d(C^3),phi> = 2 pi h_*int phi dnu.
+[(3.2), Lemma 3.2(i): the left side of the first is pi times (5.9). For the second, (3.3) and Lemma 3.2 give (pi/3)iiint s_phi + pi iint K(y-y')((2 phi f)(y)-(2 phi f)(y'))/2 + pi iint((phi g)(y)-(phi g)(y'))/(y-y') + 2 pi int phi fg, which is 2 pi times (5.10).]
+The derivatives of f and g are the limits of the far sums; since sum_{|z_P|>=r'}m_P|z-z_P|^{-2}<=C/r', they are the derivatives of the far parts of C_nu and u_nu. So u-u_nu and C-C_nu are constant on B(0,r_0). By the uniqueness of lambda in (1) the constant in u does not depend on r_0. Hence nu is reflectionless, and it has constant h with -(2pi^3/3)h_0=2pi h_*. This contradicts (H). QED

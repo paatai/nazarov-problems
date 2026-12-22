@@ -7,6 +7,6 @@
    flux, d=3: 0.46651 0.46651
 6. K(x).K(y)+K(x-y).K(x)+K(y-x).K(y) = c^2/2: True
    decomposition of J on a random discrete measure: 14.9109029822 14.9109029822
-   line at distance 1 from 0 in R^3, N=  50: J=1.4041 (limit pi^2/2=4.9348),  int m c^2=36.7408 (limit 4 pi^2=39.4784)
-   line at distance 1 from 0 in R^3, N= 200: J=1.4966 (limit pi^2/2=4.9348),  int m c^2=38.7848 (limit 4 pi^2=39.4784)
-   line at distance 1 from 0 in R^3, N= 800: J=1.5200 (limit pi^2/2=4.9348),  int m c^2=39.3044 (limit 4 pi^2=39.4784)
+   line at distance 1 from 0 in R^3, N=  50: J=1.4041 (bounded in N),  int m c^2=36.7408 (limit 4 pi^2=39.4784)
+   line at distance 1 from 0 in R^3, N= 200: J=1.4966 (bounded in N),  int m c^2=38.7848 (limit 4 pi^2=39.4784)
+   line at distance 1 from 0 in R^3, N= 800: J=1.5200 (bounded in N),  int m c^2=39.3044 (limit 4 pi^2=39.4784)

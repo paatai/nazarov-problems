@@ -670,6 +670,8 @@ Lemmas A, B and C of Section 7B give an estimate of this kind for κ<κ_c, unifo
 - `check_multiplier_kappa.py`: for d=3, (s,κ)=(1.2,0.3),(1.2,1.3),(1.5,0.8),(1.5,1.4) and l=0,1,2,3, the form Q_0 of a density h(τ)Y_l, computed directly by one-dimensional integrals, agrees with the spectral formula of Theorem 4(b) with a relative difference about 10^{-4} (discretization error). On a grid 1.02<=s<=3, 0<=κ<2, s+κ<d+1, d in {2,...,40}, l<=7, 10^{-4}<=ξ<=60, arg k_l lies in (0,π).
 - `check_radial_positivity.py`: minimization of J_κ(ρ) over non-negative radial densities in R^3, for (s,κ)=(1.2,0.5),(1.2,1.2),(1.5,1.0),(1.5,1.45),(1.8,1.15): all minima are positive, as Theorem 4 predicts.
 - `check_positivity_d11.py`: g(11)=0.10480559... in (3.5a); min(θ_l,π-θ_l)>0 on a grid for M,N>2, d<=11; the inequality used for case M,N>2 in 3.4.
+- `check_identity_endtoend.py`: for d=3 and ρ=(1-|y|^2)_+, ∫R^sρ.R^{s'}ρ dρ computed from explicit radial potentials agrees with ∫ρ(x)Q_x dx from Theorem 4(b) (sum over l<=40, |ξ|<=128) with a relative difference below 10^{-6}, for (s,κ)=(1.2,1.3),(1.3,0.5),(1.5,1.2),(1.25,1.4).
+- `check_linearization.py`: the first-order formula (B.7) (with (B.8)) for a perturbed plane in R^4: (U_i)/δ converges to the predicted value as δ=10^{-2},10^{-3},10^{-4}, for nine test functions.
 - `check_lemmaA.py`: the inequality P(t)-P(2t)<=2∫q_tdν for random discrete measures in R^3, the signs of the linear terms, and the identity q_t(0)=∬k_tdTdT+(linear terms), to 8 digits in one example.
 - `check_regularized_positivity.py`, `lp_flat_null.py`: experiments for Section 10 (not used in any proof).
 

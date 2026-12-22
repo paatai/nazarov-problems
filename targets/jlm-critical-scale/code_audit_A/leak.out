@@ -11,3 +11,10 @@ L=8: 52 modes; untilted, 40000 samples: var D = 0.1597, P(|D|>1/2)=0.1734, P(|D|
 L=16: 73 modes; untilted, 40000 samples: var D = 0.1578, P(|D|>1/2)=0.1743, P(|D|>1)=3.2e-02, max|D|=2.82
    lambda=  1.0  E_lambda[D]=0.1695  log E e^{lambda D} = 0.085   (divided by lambda^2: 0.0848)
    lambda=  2.0  E_lambda[D]=0.3926  log E e^{lambda D} = 0.366   (divided by lambda^2: 0.0915)
+   lambda=  4.0  E_lambda[D]=1.1098  log E e^{lambda D} = 1.868   (divided by lambda^2: 0.1168)
+   lambda=  6.0  E_lambda[D]=1.6828  log E e^{lambda D} = 4.661   (divided by lambda^2: 0.1295)
+   lambda=  9.0  E_lambda[D]=2.0366  log E e^{lambda D} = 10.240   (divided by lambda^2: 0.1264)
+   lambda= 13.0  E_lambda[D]=2.2289  log E e^{lambda D} = 18.771   (divided by lambda^2: 0.1111)
+   lambda= 18.0  E_lambda[D]=2.3840  log E e^{lambda D} = 30.303   (divided by lambda^2: 0.0935)
+   lambda= 25.0  E_lambda[D]=2.4895  log E e^{lambda D} = 47.361   (divided by lambda^2: 0.0758)
+L=32: 115 modes; untilted, 40000 samples: var D = 0.1589, P(|D|>1/2)=0.1742, P(|D|>1)=3.2e-02, max|D|=2.12

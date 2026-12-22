@@ -1,4 +1,4 @@
-(A) min det Sigma(r), r>=1: 0.00000 at r=1.00; min eigenvalue 0.0001 at r=1.00; limit 1/16=0.0625; det at r=400: 0.06201
+(A) min det Sigma(r), r>=1: 6.606e-07 at r=1.00; min eigenvalue 9.62e-05 at r=1.00; limit 1/16=0.0625; min det for r>=8.5: 0.0434
 (B) plane wave
 random, R=60; random signs                   k=  40 rk P=  22 |G|op=1.321(<=1.732) |G|HS^2/3k=0.117 var/bound=0.131 max|e|=0.96 e' in [0.08,0.51] sum|e|/bound=0.258 E_offdiag=12.0 logEL2/bound=0.376 err=9e-16
 random, R=60; all +                          k=  40 rk P=  22 |G|op=1.000(<=1.732) |G|HS^2/3k=0.183 var/bound=0.145 max|e|=0.66 e' in [0.34,0.70] sum|e|/bound=0.180 E_offdiag=12.0 logEL2/bound=0.451 err=1e-15

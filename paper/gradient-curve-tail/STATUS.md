@@ -19,7 +19,7 @@ Both audited `main.tex` d6537d533ce24d67ba5a1feead8220f8 (25 pages) and found al
 
 **Deviation.** Audit 2, issue 1 concerns the same sentence of the abstract as M2 of audit 1; the text of audit 1 is used. The text of audit 2 ("Outside events of smaller probability ...") is not exact for the travel time: the bound for P{τ_0 > T} is exp(−R^{3/2}(log R)^{1/4}/32), of the same order as the bound of the theorem.
 
-**Not changed** (audit 1: "no change necessary"): the letter M in the proof of Lemma 4.8. Both auditors note that `sim_flow.*`, `check_grid.*` and `check_constants.*` in `code/` belong to version 2.1 and should not accompany the paper; the files are still there.
+**Not changed** (audit 1: "no change necessary"): the letter M in the proof of Lemma 4.8. Both auditors note that `sim_flow.*`, `check_grid.*` and `check_constants.*` in `code/` belong to version 2.1 and should not accompany the paper; since 02:25 PT they are in `code_versions_1_2/`.
 
 ## Theorems
    10|
@@ -48,7 +48,7 @@ Section 4 follows the second proof, `targets/gradient-curve-tail-3/exact_order_B
 
 ## Removed (all of it is in version 2.1, last commit before this version)
 - Theorem A with the depth of the sink (cone radius, Palm law of the depth, Kac–Rice formula) and the remarks on the limits of that method: replaced by Proposition 1.6.
-- The section with simulations; the scripts `code/sim_flow.py`, `check_grid.py`, `check_constants.py` and their outputs are not used by version 3.
+- The section with simulations; the scripts `sim_flow.py`, `check_grid.py`, `check_constants.py` and their outputs are not used by version 3. Since 22 December 2026, 02:25 PT, they are in `code_versions_1_2/` (older files of this folder call them `code/...`).
 - The section "The remaining gap" and all sentences that call the order open.
 - The remark on the "naive spiral lemma" (one sentence at the definition of the strip remains), and two remarks on the travel time.
 

@@ -91,3 +91,9 @@ for N138: general phases, i.e. phases concentrated at the endpoints t = ±1/2 (c
 with uniform decay cannot reach them).
 
 (Times corrected at 02:25 PT from the terminal log; the first version of this file had hand-typed times that were too late.)
+
+**Idea 9 (positive, ALL coefficients; 02:24 PT).** Replace the window by exact biorthogonal functions. If the exponentials e(λ_k t) satisfy the
+L² (Ingham/Beurling) lower bound on a slightly shorter interval I' = [-1/2+ρ, 1/2-ρ], take q_j in L²(I') with ∫q_j e(λ_k·) = δ_jk and
+ψ_j = q_j * (e(-λ_j·)g), g a bump on [-ρ, ρ]: supported in I, ψ_j^(λ_k) = δ_jk exactly, |ψ_j^(y)| <= C|ĝ(y-λ_j)| rapidly decaying.
+Then T = Σ_m G_m Σ_{j in J_m} (u_j/j) ψ_j has main part exactly u_k/k for arbitrary phases u, and the MPS error terms are as before.
+Consequence at length 1: every 1-separated set with λ_{k+M} - λ_k >= γM, γ > 1 (upper density < 1 uniformly). To be checked in detail.

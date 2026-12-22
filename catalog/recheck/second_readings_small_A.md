@@ -126,3 +126,39 @@ operator in $\bigcap_{p>1}S_p$. If we replace $V_i|_{\mathcal A_i}$ by it, all t
 
 New item in the bibliography: S. T. Kuroda, *On a theorem of Weyl–von Neumann*, Proc. Japan Acad. 34 (1958), 11–15.
 
+## 4. N093, `targets/nodal-domain-bounded/audit_hostile_A.md`, Section 10, Remark 1: lower bound for G_0 itself
+
+**Claim.** Let F be a centred stationary Gaussian field on ℝ² with (S): ∫|ω|⁸dρ < ∞, no atoms, ρ ≥ c dω near 0. For every ε > 0 there is c_ε > 0 with P{diam G_0 > R} ≥ c_εR^{−1−ε} and P{vol G_0 > t} ≥ c_εt^{−1−ε} for R, t ≥ 1.
+
+**Verdict: VALID.** The event includes vol G_0 = ∞; under the hypothesis (∗) of the sheet this has probability 0. The absence of atoms is not used.
+
+**Own derivation.** I wrote the proof of Proposition B(ii) of `nodal-domain-tail` again under (S).
+1. *Non-degeneracy.* A relation Σ(c_iF(z_i)+⟨v_i,∇F(z_i)⟩) = 0 with distinct z_i means that E(ω) = Σ(c_i+i⟨v_i,ω⟩)e^{i⟨z_i,ω⟩} vanishes ρ-almost everywhere, hence on a disc, hence identically; so all coefficients are 0. By compactness and stationarity (F(z_i),∇F(z_i))_{i≤N} has a density ≤ C_N for all points z_i in one square 5q with mutual distances ≥ 1/(4N).
+2. *Narrow places.* Let q be a closed unit square, C a nodal domain that meets q and leaves 3q, and |C∩3q| ≤ a. A path in C from q to ∂(2q) contains z_1,…,z_N with mutual distances ≥ 1/(2N) (levels of the distance to q). With S = 1+‖F‖_{C²(5q)}: the disc of radius |F(z_i)|/(2S) ≤ 1/2 about z_i, and the sector of radius |∇F(z_i)|/(2S) and opening 2π/3 around ±∇F(z_i), lie in C∩3q. So |F(z_i)|+|∇F(z_i)| ≤ CSa^{1/2}. If S ≤ a^{−1/16}, the same holds with Ca^{7/16} at points of a net of mesh a^{1/2}. There are ≤ C_Na^{−N} such N-tuples, each has probability ≤ C_Na^{21N/16}, and S has all moments (F ∈ C³ almost surely, Fernique). So the probability that q has such a domain is ≤ C_{N′}a^{N′} for every N′.
+3. *Crossing.* (F,∇F) at a point is non-degenerate, so by Bulinskaya's lemma 0 is almost surely a regular value of F in the plane and on the sides of Q = [0,R]². By duality the probabilities that {F > 0} joins the left and right, or the bottom and top side of Q add up to 1, since F and −F have the same law. So one of them is ≥ 1/2. No isotropy is needed; the direction may depend on R.
+4. *Conclusion.* On this event a component C of {F > 0} with diameter ≥ R meets a unit square in every fourth column (or row); the squares 3q are disjoint. By step 2 with a = R^{−ε} and N large, with probability ≥ 1/4 also |C∩3q| ≥ R^{−ε} for all of them, so |C∩{dist(·,Q) ≤ 3}| ≥ (1/5)R^{1−ε} for large R. Integrating P{diam G_x ≥ R, vol G_x ≥ (1/5)R^{1−ε}} over {dist(x,Q) ≤ 3}, a set of area ≤ CR², gives P{diam G_0 ≥ R, vol G_0 ≥ (1/5)R^{1−ε}} ≥ cR^{−1−ε}. For the volume put t = (1/5)R^{1−ε} and change ε; small R and t are covered by monotonicity. ∎
+
+**On the sheet: yes**, because part (b) of the question asks for estimates of the tail, and the sheet has only upper bounds. In item (2), after the display:
+
+```latex
+Conversely, for every field with $\int|\lambda|^8d\rho<\infty$ and a spectral density bounded below near $0$ (condition $(*)$ and the additional
+assumptions are not needed) and every $\varepsilon>0$ there is $c_\varepsilon>0$ with
+\[
+\P\{\operatorname{diam}(G_0)>R\}\ge c_\varepsilon R^{-1-\varepsilon},\qquad\P\{\operatorname{vol}(G_0)>t\}\ge c_\varepsilon t^{-1-\varepsilon}\qquad(R,t\ge1).
+\]
+```
+
+Proof for the sheet:
+
+```latex
+\noindent\emph{Proof of the lower bounds in (2).} By duality $\{F>0\}$ joins two opposite sides of $[0,R]^2$ with probability at least $\frac12$. The
+component that contains such a crossing meets at least $\frac R5$ unit squares $q$ whose threefold enlargements $3q$ are disjoint. With probability at
+least $\frac34$ its area in each $3q$ is at least $R^{-\varepsilon}$: if a nodal domain meets $q$, leaves $3q$ and has an area of at most $a$ there, then
+$|F|+|\nabla F|\le C\|F\|_{C^2}a^{1/2}$ at $N$ points of it at mutual distances of at least $\frac1{2N}$, and this has a probability of at most
+$C_Na^{cN}$, because the vector of the values of $F$ and $\nabla F$ at distinct points is not degenerate. So the expected area of the points $x$ within
+distance $3$ of $[0,R]^2$ for which the nodal domain of $x$ has a diameter of at least $R$ and an area of at least $\frac15R^{1-\varepsilon}$ is at least
+$cR^{1-\varepsilon}$, and the assertion follows from stationarity. $\square$
+```
+
+With this line the sentence "polynomial bounds on both sides" (fix F2 of the audit) is correct for the fields in item (2).
+

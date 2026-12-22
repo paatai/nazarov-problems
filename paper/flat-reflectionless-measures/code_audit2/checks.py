@@ -48,4 +48,4 @@ for N in (50,200,800):
     h=.05; t_=np.arange(-N,N,h)+h/2; r2=t_**2+1; e_=np.clip(2-4*np.sqrt(r2)/N,0,1); X1=e_*t_/r2; J=0.; C=0.
     for i in range(0,len(t_),1):
         dt=t_[i]-t_; dt[i]=1.; v=(X1[i]-X1)/dt; v[i]=0.; J+=.5*v.sum()*h*h; C+=(np.minimum(e_[i],e_)*4/(r2[i]*r2)).sum()*h*h
-    print('   line at distance 1 from 0 in R^3, N=%4d: J=%.4f (limit pi^2/2=%.4f),  int m c^2=%.4f (limit 4 pi^2=%.4f)'%(N,J,math.pi**2/2,C,4*math.pi**2))
+    print('   line at distance 1 from 0 in R^3, N=%4d: J=%.4f (bounded in N),  int m c^2=%.4f (limit 4 pi^2=%.4f)'%(N,J,C,4*math.pi**2))

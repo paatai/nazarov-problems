@@ -108,3 +108,51 @@ Both diffs are made against `main.tex` with `fixes.diff` applied. They are indep
 ## 8. End
 
 md5 of `main.tex` at the end: bac6b093a9312d2828c2e441cb6aaf4f (unchanged). md5 of the diffs: `fixes.diff` 43218f0b2a3f2f76df27b056f1eed6de, `optional_1.diff` 48906ee1216c91c624636e692f9da24b, `optional_2.diff` 0114d38c6d11c3380996f06b926ca074.
+
+## Cross-check of the optional diffs of audit 2 (02:13–02:30 PT)
+
+Read: `AUDIT_paper_2.md` (md5 bcb51be2b8250cbb0ae4a09e248b0e67), `code_audit2/optional_A.diff` (f4d30b95f61272583ab715fcdbee0f46), `optional_B.diff` (5eacaea8796902dcbc50e670771054b7), `optional_C.diff` (c292360bae4b9f0f1a184f3375e06bfd). All steps were derived again. The three diffs were compiled on the audited text in all combinations that matter (A, B, C, AB, AC, BC, ABC, CBA): no warnings, 17–19 pages. `checks.py` run again: output identical.
+
+| Diff | Verdict | Belongs in the paper? |
+|---|---|---|
+| A: Theorem 4 with $C(k+\log K)^{1/2}$ and $C(1+\log^+\min\{N,\operatorname{diam}\Xi/N\})^{1/2}$ | **VALID WITH FIXES** (one missing credit) | **No.** Theorem U (`targets/flat-orthonormal-bases/blind_reconstruction_C.md`, Section 1) contains it with an absolute constant. The same holds for my `optional_1.diff`. |
+| B: flat bases of $H^0(M,L^k)$, the conjecture of Shiffman | **VALID** | **Yes**, wherever Theorem 3 is: in this paper as last section, or better together with Theorem 3 in a paper of its own (see below) |
+| C: the order in Theorem 3(b) is best possible for all $N\ge\log_5B$ | **VALID** | **Yes**, in Remark 2.7 |
+
+A, B and C agree with my `optional_1.diff` and `optional_2.diff`, which were written independently. So each of the three results has now two derivations; for the two lemmas behind A(b) the proofs are different.
+
+### A(a)
+
+The shifts $c_l$ exist because $\operatorname{diam}\Lambda_l\le(K+40)N\le T=(K+41)N$. The union $\Lambda$ of the shifted sets, with sums of multiplicities, has $N\le T$ points, so $H(\Lambda_l-c_l)\subset H(\Lambda)$ and $\max(\#\Lambda,\ell)=T$ in Lemma 5.2. The added sentence in Lemma 5.2 is right: Lemma 5.1 is used with $T$, and only the last step, (5.2) with $\delta=\frac18$, sees the number of frequencies, which is $\#\Lambda'$ for $f\in H(\Lambda')$. Norms: $\sum_l(C_4n_l)^{1/2}\|v_{(l)}\|\le(C_4N)^{1/2}(\sum_l\|v_{(l)}\|^2)^{1/2}$, then (7.2). Bessel constant: orthogonality of the characters $\omega_l$ gives $4^{k''}C_4T\sum_l\|v_{(l)}\|^2_{L^2(I_1)}\le C4^kKN\|v\|^2$, that is, $B=C4^kK\ge1$ after division by $C_6N$. Theorem 3(b): $|\psi((u_j)_\omega)|\le C(1+\log B)^{1/2}\le C(k+\log K)^{1/2}$, because $k\ge1$. End: for every complex number one of the four rotations has an argument in $[-\frac\pi4,\frac\pi4]$; so $\sum_l|g_l(x)|\le\sqrt2|v_\omega(x)|\le4\sqrt2\max_\psi|\psi(v_\omega)|$. Correct. This proof is shorter than mine, because Lemma 5.2 is applied to $v_\omega$ as a whole.
+
+### A(b)
+
+- *Lemma 5.3, half-line.* The functions $f(x-t)e^{-\alpha t}$ are combinations of $t^re^{-\mu t}$, $\mu=\alpha+i\lambda$; the $\hat e_k$ lie in the image; the sign in $\hat e_k\overline{\hat e_j}=-2\alpha(s+\mu_k)^{-1}(s+\mu_j)^{-1}\prod_{j<i<k}(\cdot)$ is right, since $\overline{s+\mu_j}=-(s-\bar\mu_j)$ for $\operatorname{Re}s=0$; $s\hat e_k(s)\to(2\alpha)^{1/2}$. So $|g(0)|^2\le2n\alpha\|g\|^2$. My own proof is the trace identity $\sum_j|g_j(0)|^2=2\operatorname{Re}\operatorname{tr}\frac d{dy}=2n\alpha$; it needs four lines.
+- *Lemma 5.3, interval.* $[x-1,x]\subset J_*$ for $x\ge\frac12$; the part outside $3I$ has length at most $c_1n^{-2}$ and contributes $2C_5c_1S=\frac S4$; for $t\ge1$, $(Ct)^{2n-2}\le e^{C_5nt}$ if $C_5\ge2(1+\log C)$, and this part contributes $2ne^{-C_5n}S\le\frac S4$ if $e^{-C_5}\le\frac18$. Correct.
+- *Lemma 7.1.* No group has a diameter larger than $10N/\varepsilon$, so the two sets are unions of groups. $\Phi=M_p-M_0$ is bounded on $\mathbb R$, $\kappa*f=f$, and $\kappa^**g=0$, because $\overline{\Phi(\bar z)}$ has zeros of order $m(\xi)$ at the real points $\xi\in\Xi''$. Fubini: $\kappa\in L^1$ with compact support. $G$ vanishes outside the $\varepsilon$-neighbourhoods of $-1$ and $2$, and $\varepsilon\le1$. Both factors are at most $C\varepsilon^{1/2}N$ by Lemma 5.3; for $f$ one needs $\varepsilon\le c_1N^{-2}\le c_1(\#\Xi')^{-2}$. Correct. (My proof: shift of the path of integration by $N^{-3}$.)
+- *End.* Parts have diameters at most $10N^6/c_2$; $|E_{ij}|\le Cc_2N^{-2}$ with $C$ independent of $c_2$; the entries of $E^q$ are at most $2^{-q}N^{-q-1}$; $E$ is Hermitian, so $A(\mathrm{Id}+E)A^*=\mathrm{Id}$. Correct.
+- **Fix (credit; it concerns my `optional_1.diff` as well).** For $x\in3I$ Lemma 5.3 is known: G. Kós, *Two Turán type inequalities*, Acta Math. Hungar. 119 (2008), no. 3, 219–226 ($|f(0)|\le2n\|f\|_{L^2(0,1)}$ if all exponents have real parts $\ge0$), and T. Erdélyi, *Inequalities for exponential sums*, Sb. Math. 208 (2017), no. 3, 433–464, arXiv:1602.02315 (constant $\pi n/2$ on the whole interval; the half-line inequality is Lemma 12.4 of the arXiv version, from the theory of Müntz–Legendre polynomials). A bound slightly outside the interval is in arXiv:2607.10501. With the theorem of Kós the proof has two lines: apply it on $J_*$ and absorb the part of $J_*$ outside $3I$. Then "Half-lines" and (5.3) can be omitted.
+
+**Why A is not needed.** Theorem U: for every finite multiset $\Xi$ the space $H(\Xi)$ has a basis that is orthonormal in $L^2(3I)$ and bounded on $I$ by an absolute constant. I read Sections 1.0–1.4 of `blind_reconstruction_C.md` line by line and derived them again (Lemma 1.1 from the Carleson–Hunt theorem; the identity $\int(x-a)|K(x,a)|^2+\int(b-x)|K(x,b)|^2=N$; $D-D^*=-i(Q_b-Q_a)$; $\lambda_j'=m_j$; at most two eigenvalues cross a level; (1.2)–(1.6)). I found no error. It also settles the "lead" at the end of Section 7 above.
+
+### B
+
+*Proposition 8.1.* (1.6) holds for every $B>0$, since $|a_y|\le B^{1/2}$ follows from (1.5). With $BN$ in place of $B$ it gives $|\psi(u_j)|\le CB^{1/2}$. Correct.
+
+*Theorem 6.* Frame: multiplication by $\exp(\frac12\varphi'(0)+\sum_i\partial_i\varphi'(0)z_i)$ subtracts the real Taylor polynomial of degree one from $\varphi'$, so $\varphi=O(|z|^2)$, $\nabla\varphi=O(|z|)$, uniformly by compactness. For $|z|<k^{-1/2}$ the function $k\varphi$ is bounded and $|\nabla(k\varphi)|\le Ck^{1/2}$. (8.1) is the sub-mean value property of $|f|^2$ in a ball of volume $c\,\delta^{2m}k^{-m}$. (8.2) is Cauchy's estimate for $f$ together with the bound for $\nabla(k\varphi)$. Net: for small $\delta$ the net point next to the maximum lies in the chart, and $|s(y)|\ge\frac12\|s\|_\infty$; the balls of radius $\frac12\delta k^{-1/2}$ are disjoint and contain the sets $\{|z_y|<c\delta k^{-1/2}\}$, so $\sum_Y|s(y)|^2\le Ck^m\|s\|^2$. Dimension $\ge ck^m$ for $k\ge k_0$. The finitely many other $k$ do no harm. Correct; the constants depend only on $M,\omega,L,h$. As audit 2 says, only the lower bound for the dimension uses that $L$ is positive; the Kähler property is not used at all.
+
+*Statement of Shiffman* (arXiv:1404.1508, Section 1): "we conjecture that there exists a uniformly bounded sequence of orthonormal bases for the spaces $H^0(M,L^k)$, $k\in\mathbb Z^+$", for $(L,h)$ positive over a compact Kähler manifold. Theorem 6 is exactly this. *Novelty:* new searches (arXiv listing, web) and the four papers of 2026 on bounded bases, which cite Shiffman but do not mention other manifolds: no proof found. One search service reports the conjecture as solved in 2026; its sources treat only Rudin's problem, that is, projective space.
+
+*Technical:* the first hunk of B does not apply to revision 1 of the paper (the paragraph in Section 1.4 is different there); its one new sentence can be inserted by hand after "but it gives only the existence of the basis."
+
+### C
+
+$q=\lfloor N'/N\rfloor\ge N'/(2N)$, so $qN\ge N'/2$; there are $N'q$ pairs $(i,j)$, hence a pair with $|P_{\mathcal H_i}v_j|^2\ge1/(2q)\ge N/(2N')$; the net gives the factor $\frac78$; $N\ge c(1+\log B)$. The Bessel inequality holds with the same $B$, because the copies are orthogonal. Correct. For $\mathbb F=\mathbb C$ the same real family works with $\frac78\cdot2^{-1/2}$. My version in `optional_2.diff` also says what happens for $B<5$ and for small $N$; either text can be used.
+
+### The required fixes of audit 2 and revision 1
+
+F1–F9 are correct. F1 is a true gap in one sentence, which I had overlooked: the first column and the column $(0,0)$ of the Haar matrix have the same support. F4, F7, F8, F9 are improvements that my list does not have. Revision 1 (`main.tex` 549b102c60c9370409dd01cd7f608efa) was compared word by word with the audited text: it contains exactly the changes listed in STATUS.md, no statement or proof is touched otherwise, and it compiles without warnings (17 pages). **Revision 1 is confirmed.**
+
+### Recommendation for the structure
+
+Theorem U answers the question of the source in its strongest form, with a proof of three pages that uses neither Theorem 2 nor Theorem 3. I suggest two papers. (1) Exponential sums: Theorem U as main theorem, its corollaries (Theorems 1 and 4 and Corollary 5 with the inner product of $L^2(3I)$), and Theorem 2 as a separate result on groups of frequencies. (2) Flat orthonormal bases: Theorem 3, Remarks 2.7 (with C) and 2.8, and B. The second paper has other readers, and the conjecture of Shiffman should be visible in its title or abstract. If everything stays in one paper, Theorem U must come first, and B becomes the last section, with one sentence in the abstract.

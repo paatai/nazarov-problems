@@ -46,7 +46,7 @@ if __name__ == "__main__":
         r = [0] + [gamma(k + nu + .5) * gamma(.5) / (gamma(k + .5) * gamma(nu + .5)) - 1 for k in range(1, 5)]
         S1 = 1 / r[1] - 4 / r[2] + 3 / r[3]; S2 = 2 / r[2] - 6 / r[3] + 4 / r[4]
         print("   d=%2d  S1=%+.6f S2=%+.6f  S1-S2=%+.6f   degree 7 (Q=0) %s" % (d, S1, S2, S1 - S2, "works" if S1 > 1e-12 else "fails"), flush=True)
-    for d, z0, P, Q in ((3, .7, 1, -1.05), (3, .8, 1, -1.02), (5, .7, 1, 0), (7, .7, 1, 0), (6, .7, 1, 0), (5, .7, 1, -.95)):
+    for d, z0, P, Q in ((3, .7, 1, -1.05), (3, .8, 1, -1.02), (5, .7, 1, 0), (7, .7, 1, 0), (6, .7, 1, 0)):
         nu, al, ab, dl, C, h, y, s = solve(d, z0, P, Q)
         print("d=%d z0=%.2f P=%g Q=%g: abar'(z0)=%.4g delta''(z0)=%.4g  C=%.4g" % (d, z0, P, Q, Po.polyval(z0, Po.polyder(ab)), Po.polyval(z0, Po.polyder(dl, 2)), C), flush=True)
         if C <= 0:

@@ -81,18 +81,25 @@ def run(name, k, x, dx, eta, ms, full=False):
     print(' '.join(f"{a}={v}" if isinstance(v, (str, int)) else f"{a}={v:.3g}" for a, v in out.items()), flush=True)
     return x, g, u, hu
 
-if __name__ == '__main__':
-    n = 1600; L = 16.0; dx = L/n; x = (np.arange(n) + .5)*dx
+def examples(n, L):
+    dx = L/n; x = (np.arange(n) + .5)*dx
     rng = np.random.default_rng(1)
     def logspike(c, r, h, q): return h*np.minimum(1, q*np.maximum(0, np.log(r/np.maximum(np.abs(x - c), 1e-12))))
-    ks = {
+    walk = np.zeros(n); m = int(round(6/dx)); walk[:m] = np.abs(np.cumsum(rng.standard_normal(m)))*0.02
+    return x, dx, {
         'spike':  logspike(3, 0.5, 1.0, 0.35)/x,
         'bump0':  np.maximum(0, 1 - np.abs(x - 0.6)/0.5),            # comes close to x = 0
         'jumps':  np.where((x > 2) & (x < 2.6), 0.5, 0) + np.where((x > 4) & (x < 4.2), 0.8, 0),
-        'rough':  np.where(x < 6, np.abs(np.cumsum(rng.standard_normal(n)))*0.02, 0),
+        'rough':  walk,
         'comb':   sum(logspike(c, 0.05, 0.6, 0.5) for c in np.arange(1.0, 5.0, 0.25)),
     }
+
+if __name__ == '__main__':
     ms = [0, 1, 2, 3, 4, 5]
+    x, dx, ks = examples(1600, 16.0)
+    print('window (0,16)')
     for name, k in ks.items():
-        for q in (0.15, 0.5, 2.0):
-            run(name, k, x, dx, round(q*k.max(), 4), ms)
+        for q in (0.15, 0.5, 2.0): run(name, k, x, dx, round(q*k.max(), 4), ms)
+    print('window (0,32), the cases that reached the end of the first window')
+    x, dx, ks = examples(3200, 32.0)
+    for name in ('jumps', 'rough', 'comb'): run(name, ks[name], x, dx, round(0.15*ks[name].max(), 4), ms)

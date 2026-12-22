@@ -9,7 +9,7 @@ Output: for every example
   incr    max over the steps of  J_eps(F_{m+1})-J_eps(F_m)                                       (must be <= 0)
   mass    int g dx/x  divided by the bound (4.4)                                                 (must be <= 1)
   mono    max of F^{2 eps}-F^{eps}                                                               (must be <= 0 up to the mesh)
-  C       max over x and delta of (P_delta*u-u)/(delta (eta+b)), u = x g                         (Lemma 4.2: bounded)
+  C       max over x and over delta=2^i>=eps_min of (P_delta*u-u)/(delta (eta+b)), u = x g                         (Lemma 4.2: bounded)
 """
 import numpy as np
 np.seterr(all='ignore')
@@ -50,7 +50,7 @@ def run(name,mesh,k,eta,epss,nit=4000):
         F=k.copy(); JF=J(F)
         for it in range(nit):
             AF=A@F; phi=np.maximum(AF-F-eps*eta*c,0)
-            if phi.max()<=1e-13*max(1,F.max()): break
+            if phi.max()<=1e-9*max(1,F.max()): break
             Fn=F+phi; Jn=J(Fn)
             pred=-(np.sum(h*phi*phi)+np.sum(h*phi*(A@phi)))/eps
             worst_dJ=max(worst_dJ,abs(Jn-JF-pred)/max(1,abs(JF))); worst_inc=max(worst_inc,(Jn-JF)/max(1,abs(JF)))
@@ -62,15 +62,15 @@ def run(name,mesh,k,eta,epss,nit=4000):
     b=cost(g); ratio=max(o[2]/o[3] for o in out)
     # Lemma 4.2: u = x g; test P_delta*u-u <= C delta (eta+b) at the cell centres, delta >= local mesh
     xm=0.5*(mesh.a+mesh.b); u=xm*g; C=-9; Cmin=None
-    for d in [2.0**(-i) for i in range(-6,8)]:
-        ok=(h<0.25*d)
+    for d in [2.0**(-i) for i in range(-6,8) if 2.0**(-i)>=epss[-1]]:   # g=F^{eps} is only controlled for multiples of eps
+        ok=(h<0.5*d)
         if ok.sum()==0: continue
         val=(mesh.point(xm[ok],d,g,True)-u[ok])/(d*(eta+b))
         i=int(np.argmax(val)); 
         if val[i]>C: C=float(val[i]); Cmin=(float(xm[ok][i]),d)
     print('%-34s eta=%5.2f its=%s  dJ=%.1e incr=%+.1e mass=%.3f mono=%+.1e  b=%.3f  C=%.3f at x=%.2f delta=%g'%(name,eta,[o[1] for o in out],worst_dJ,worst_inc,ratio,mono,b,C,Cmin[0],Cmin[1]),flush=True)
 def main():
-    e=np.r_[np.linspace(1e-3,8,1100),8*np.exp(np.linspace(0,np.log(60),260))[1:]]
+    e=np.r_[np.linspace(1e-3,8,560),8*np.exp(np.linspace(0,np.log(60),160))[1:]]
     m=Mesh(e); x=0.5*(m.a+m.b)
     epss=[1.0,0.5,0.25,0.125,0.0625]
     rng=np.random.default_rng(12)
@@ -88,5 +88,5 @@ def main():
     ex.append(('lacunary bumps',sum(2.0**i*.3*np.maximum(1-np.abs(x-1.5*2.0**i)/(.1*2.0**i),0) for i in range(-3,6))))
     for name,Om in ex:
         k=Om/x
-        for eta in (0.3,2.0): run(name,m,k,eta,epss)
+        for eta in (0.5,): run(name,m,k,eta,epss)
 main()

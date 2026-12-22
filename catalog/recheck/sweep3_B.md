@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Problems: N080 N081 N083 N107 N120 N123 N124 N128 N135 N136 N137 N140 N143 N144 N145 N146 N147 N148 N150 N151 N152 N155 N157 N163 N166 N167. All are counted as solved here. Question for each: was somebody earlier, or is there a stronger result?
 
-FINAL VERSION, 22 December 2026, @@TIME@@ PT.
+FINAL VERSION, 22 December 2026, 02:24 PT.
 
 **Result.**
 - No earlier proof and no stronger result was found for 25 of the 26 problems.
@@ -111,7 +111,7 @@ Columns: number of queries on Zenodo (Z), on all DataCite repositories (D), HAL 
 | N166 | 7 / 9 / 2 / 6 / 3 / 2 | 488 | 34 | Section 1.3 (optional) |
 | N167 | as N166 | 488 | 34 | no hit |
 
-**For every problem also:** one to four patterns on titles and abstracts of these complete lists: the server hexagonmath.org (6,064 texts, September–December 2026); DOI prefix 10.83295 (734 texts); arXiv postings of 1 November – 21 December 2026 in math.CA, CV, FA, MG, SP (2,662); the 10,342 Zenodo records of one author, most of them removed later; @@AUTHORS@@ Shared by all problems: 20 queries on Crossref posted content, 16 on OSF, 18 on figshare, 18 on public code repositories, 52 title words in the DOI prefix 10.13140 (373 titles).
+**For every problem also:** one to four patterns on titles and abstracts of these complete lists: the server hexagonmath.org (6,064 texts, September–December 2026); DOI prefix 10.83295 (734 texts); arXiv postings of 1 November – 21 December 2026 in math.CA, CV, FA, MG, SP (2,662); the 10,342 Zenodo records of one author, most of them removed later; the records since June 2026 of seven further authors with many entries (6,607). Shared by all problems: 20 queries on Crossref posted content, 16 on OSF, 18 on figshare, 18 on public code repositories, 52 title words in the DOI prefix 10.13140 (373 titles).
 
 **Not in any earlier sweep:** N107, N120, N124, N135, N136, N137, N152, N163, N166, N167. For these I also looked at the older literature (citing papers, except for N135–N137; web search).
 

@@ -30,16 +30,16 @@ Same sets (digits 0 and 3 in base 4, side 4^{-n}), same normalisation 1/pi over 
 
 | Statement | Verdict | What I checked |
 |---|---|---|
-| Section 2: sum over the shells, change of scale (2.7), coefficient | VALID | all formulas recomputed; L_{m+1}(s) = L_m(4s)/2 = 2s L_m(1/(4s)) for 0 < s <= 1/2; weights 8^{-j}; F_0, F_1 (also numerically) |
+| Section 2: sum over the shells, (2.5), changes of scale (2.6), (2.7), coefficient (2.8) | VALID | all formulas recomputed; L_{m+1}(s) = L_m(4s)/2 = 2s L_m(1/(4s)) for 0 < s <= 1/2; weights 8^{-j}; F_0, F_1 (also numerically) |
 | (3.1), Lemma 3.1 (localized second moment) | VALID | re-derived; d = log_4(8/3), c_0 = (3d-2)/2 = 0.0613, c_0/(2+c_0) > 1/40, c_0/8 > 1/160; E_i = 1+2(D_0+...+D_{i-1}) also in exact arithmetic for i <= 4 |
 | Lemma 4.1 (stopping) | VALID | re-derived with all constants |
-| (4.4)-(4.6), (2.3): estimates near t = 1/2 | VALID | re-derived; no certificate |
+| (4.3)-(4.5), (2.2): estimates near t = 1/2 | VALID | re-derived; no certificate |
 | Proposition 5.1, (5.2) covariance | VALID | pair identity re-derived and tested in exact arithmetic (4 slopes, i, d <= 2); Jacobian s s' p^2/B; errors O(b^2 s') and O(b^3 (s'/b)^{1/2}) |
 | Proposition 5.1, (5.3) third moment | VALID | coordinates (5.5), Jacobian, count of triples and factor 1/(16q) in (5.6), compared with the brute-force third factorial moment for i <= 4; (5.8): 4^{eta+(1+eta)sigma} 3/4 = 0.856 < 1; prefix count (5.10); d <= 64T^{-3}; decay 4^{-29s/8192} <= 4^{-s/512}; total n^{-12} |
 | Proposition 6.1 (Laplace transform) | VALID | (6.2)-(6.5) re-derived; delay r, cut-off chi, cancellation word by word; 1/lambda grows by lp per block |
-| (6.6) flatness, (6.7) transfer, (2.4) | VALID | re-derived; order of limits: n, then A, then delta |
-| Proposition 4.2 | GAP in the text, repaired | Section 4 below |
-| Lemma 7.1 (cubic estimate), (7.2), (2.5) | VALID, given Proposition 4.2 | nested events, plateau of phi, recursion B_{j+1} <= B_j + C_M(dT^2+T^{-eta})B_m; success probability d_0^2/(512K) |
+| (6.6) flatness, (6.7) transfer, (2.3) | VALID | re-derived; order of limits: n, then A, then delta |
+| Proposition 4.2, (4.6) | GAP in the text, repaired | Section 4 below |
+| (4.7), Lemma 7.1 (cubic estimate), (7.2), (2.4) | VALID, given Proposition 4.2 | nested events, plateau of phi, recursion B_{j+1} <= B_j + C_M(dT^2+T^{-eta})B_m; success probability d_0^2/(512K) |
 | Section 8.1: D_j >= 3^{-j}p, (8.1), (8.3) | VALID | re-derived; 4^{1-2d} = 9/16; (8.3) needs b <= m |
 | Section 8.2: criterion (8.4), growth test, inverse-square test | VALID | re-derived; (8/7)^4 9/16 < 1, (2309/2000)^4 < 16/9 |
 | Section 8.3: dual test (8.5) | VALID | re-derived (Jensen, y = 4x+s) |
@@ -97,7 +97,7 @@ The cells cover 1 <= u <= 3/2 without a gap (580 cells, less than two minutes). 
 
 **5.1 Where the logarithm comes from.** Only from the directions tan(theta) = +-4^{-j}/2 and +-2*4^j, j >= 0. Near t = 1/2 the relevant slopes are t = 1/2+h with 1/n < h < b, and each dyadic shell of h contributes (9/4) log 2 to n int L_n. All errors in the window n^{-1+gamma} <= a <= n^{-gamma} are uniform in a; outside only upper bounds are used. At other slopes with an interval as projection (t = 2/3, ...) D vanishes only like a power abs(t-t_0)^a with a < 1, so 1/D is integrable there. The hard slopes for the uniform bound are the exact overlaps 3/4, 255/256, 1023/1024, ..., and 1.
 
-**5.2 Constants that depend on the finite computation.** Only B_c and W_c of Proposition 4.2. They enter the uniform integrability (4.9) on [c,1], then (2.5), then the band estimate (2.6), hence B and the existence of the limit. The value of C and the constants b, H in (2.3) do not depend on it.
+**5.2 Constants that depend on the finite computation.** Only B_c and W_c of Proposition 4.2. They enter the uniform integrability (4.7) on [c,1], then (2.4), then the band estimate (2.5), hence B and the existence of the limit. The value of C and the constants b, H in (2.2) do not depend on it.
 
 **5.3 Shorter proof of the upper bound.** Yes, see Section 6: Sections 5, 6 and 7 of the preprint are not needed for the order of magnitude. Proposition 4.2 (or at least int_c^1 E_{r+1}/D dt <= C r with r ~ log n) cannot be avoided: P_n >= 1/E_n by Cauchy-Schwarz, so the upper bound itself implies int_c^1 n/E_n dt <= C log n. The neighbouring preprint arXiv:2612.32861 gives such a bound only with a power of log n. I know no proof without any computation, but the computation is now small (Section 4.3).
 
@@ -105,27 +105,27 @@ The cells cover 1 <= u <= 3/2 without a gap (580 cells, less than two minutes). 
 
 Let A_m = int_{1/2}^1 L_m(t) dt.
 
-*Step 1: reduction.* By symmetry F_n = (4/pi) int_0^1 L_n(s)(1+s^2)^{-3/2} ds <= (4/pi) int_0^1 L_n(s) ds. For s = 4^{-j}v with 1/4 <= v <= 1 and j < n, (2.7) gives L_n(s) = 2^{-j} L_{n-j}(v). If 1/4 <= v <= 1/2, put t = 1/(4v); then L_{n-j}(v) = 2v L_{n-j-1}(t) and 2v dv = dt/(8t^3) <= dt in absolute value. Hence
+*Step 1: reduction.* By symmetry F_n = (4/pi) int_0^1 L_n(s)(1+s^2)^{-3/2} ds <= (4/pi) int_0^1 L_n(s) ds. For s = 4^{-j}v with 1/4 <= v <= 1 and j < n, (2.6) gives L_n(s) = 2^{-j} L_{n-j}(v). If 1/4 <= v <= 1/2, put t = 1/(4v); then L_{n-j}(v) = 2v L_{n-j-1}(t) and 2v dv = dt/(8t^3) <= dt in absolute value. Hence
 
 int_0^1 L_n ds <= sum_{j<n} 8^{-j}(A_{n-j} + A_{n-j-1}) + 2*4^{-n}.
 
 So it is enough to show A_m <= C log(m+2)/(m+1): the terms with j <= n/2 give C' log n/n, the others at most C 8^{-n/2}.
 
-*Step 2: near 1/2.* On [1/2,1/2+1/m] use L_m <= 2. For the shells I_a = [1/2+a,1/2+2a], a = 2^i/m <= b, the estimate (2.3) gives int_{I_a} L_m <= (H/m)(1+a log m). There are at most log_2 m + 1 shells and the sum of the a is at most 2b. Together: at most C log(m+2)/m.
+*Step 2: near 1/2.* On [1/2,1/2+1/m] use L_m <= 2. For the shells I_a = [1/2+a,1/2+2a], a = 2^i/m <= b, the estimate (2.2) gives int_{I_a} L_m <= (H/m)(1+a log m). There are at most log_2 m + 1 shells and the sum of the a is at most 2b. Together: at most C log(m+2)/m.
 
-*Step 3: the rest, c = 1/2+b.* Apply Lemma 4.1 with kappa = 2 and r = [960 log_4(m+2)]+1. Outside a set of slopes of measure C m^{-2} one has m P_m <= C(1+E_{r+1}/D), and by Proposition 4.2 (k -> infinity) E_{r+1}/D <= B_c(2+r+W_c). Hence
+*Step 3: the rest, c = 1/2+b.* Apply Lemma 4.1 with kappa = 2 and r = 960 log_4(m+2), rounded up. Outside a set of slopes of measure C m^{-2} one has m P_m <= C(1+E_{r+1}/D), and by Proposition 4.2 (k -> infinity) E_{r+1}/D <= B_c(2+r+W_c). Hence
 
 int_c^1 L_m dt <= 2 int_c^1 P_m dt <= (C/m)(1 + r + int W_c) + C m^{-2} <= C log(m+2)/m. QED
 
-Used: (2.7), Lemma 3.1, Lemma 4.1, (4.4)-(4.6) and (2.3) (three pages of the preprint, no computation), and Proposition 4.2 in the proof of Section 4. The lower bound c log n/n is the refereed theorem of Bateman and Volberg.
+Used (numbers of the preprint): (2.6), Lemma 3.1, Lemma 4.1, (4.3), (4.4) and (2.2), all without computation; and Proposition 4.2 with the proof of Section 4. The lower bound c log n/n is the refereed theorem of Bateman and Volberg.
 
 ## 7. The weakest points and why they hold
 
 1. *Proposition 4.2 near t = 3/4 and t = 1.* Inverse moments alone fail there (rates 1.197 and 1.391 against 1.1547). The repair changes the digit law on one block of k_0 digits. The new law keeps the mass (theta ~ 1) and has the smaller mean square 11/24; the price is one tilted moment. The inequality M < 1 has a true margin of 6 % at t = 1 and 19 % at t = 3/4, and it is certified by three independent programs (two by reader B, one by me).
 2. *Later digits after the block.* The increments must be summed for all n, also when half of the digits lie inside the block. The three ranges of Step 2 cover this; the needed inequality is (9/16)^2 < 11/24.
-3. *Third moment (5.3).* Long chain of parameters; the net exponent 29/8192 against the needed 16/8192.
-4. *Delayed weight (6.4).* The cancellation holds word by word, not on intervals; I recomputed the example -1/96. The gain r/L ~ 1/log n is small but sufficient.
-5. *From O(log n) to o(log n) on [c,1].* (2.5) needs the cubic estimate on sets of slopes of almost full measure and uniform integrability; the order of the choices (M, d_0, K) is correct.
+3. *Third moment, (5.3) of the preprint.* Long chain of parameters; the net exponent 29/8192 against the needed 16/8192.
+4. *Delayed weight, (6.4) of the preprint.* The cancellation holds word by word, not on intervals; I recomputed the example -1/96. The gain r/L ~ 1/log n is small but sufficient.
+5. *From O(log n) to o(log n) on [c,1].* (2.4) needs the cubic estimate on sets of slopes of almost full measure and uniform integrability; the order of the choices (M, d_0, K) is correct.
 
 ## 8. Attempts to refute, numerics
 
