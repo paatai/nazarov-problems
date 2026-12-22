@@ -154,3 +154,13 @@ from $\partial H$ whose law is invariant under translations, which is impossible
 ```
 
 Bibliography entries to add: `KK26`: F. R. Klausen, N. Kravitz, *Half-plane non-coexistence without FKG*, arXiv:2602.12261 (2026); `Sev24`: F. Severo, *Uniqueness of unbounded component for level sets of smooth Gaussian fields*, IMRN 2024, no. 11, 9002–9009, DOI 10.1093/imrn/rnad262.
+
+## Errata after the audit (22 December 2026, PT)
+
+The text above is unchanged (its md5 was d61fce5eb3e6cece34faaae83a71a647). Items 1 and 2 are the fixes F1 and F2 of `audit_hostile_A.md`; items 3–5 come from `blind_reconstruction_A.md` and from the third reading. They concern precision and credit; no statement and no proof changes. Section 9 is superseded by the sheet N093.
+
+1. (F1; Sections 7 and 9) The result of Muirhead, Rivera and Vanneuville is Proposition 4.8 (nodal lines) and Corollary 4.11 (components of $\{f\ge0\}$, $\{f\le0\}$, $\{f=\ell\}$ in a half-plane that meet its boundary). It does not assume that finitely many components are unbounded.
+2. (F2; Sections 4 and 5.3) By Remark 1.3 of Beliaev–Muirhead–Rivera their constants depend only on $\kappa(0)$ and on the derivatives of $\kappa$ of order two and four at $0$, so here only on $a$, $b$. *The example:* Severo assumes a density that is bounded below near $0$; his proof only needs that functions with a smooth Fourier transform supported near $0$ belong to the Cameron–Martin space, and this holds if $\rho\ge c\,d\omega$ near $0$. The sheet assumes a density.
+3. (5.1) The constants in $\mathbb EM_R^2\le CR^{2-2c}$ depend only on $a$, $b$; this is stated on the sheet N091. Only $\mathbb EM_R\le CR^{1-c}$ is used.
+4. (hypothesis (G)) The condition on vertical lines cannot be dropped completely: with an atom of $\rho$ at $0$, that is, for $F=\Lambda X+G$ with an independent Gaussian variable $X$ and large $\Lambda$, Theorem 1 is false (reconstruction, Section 6).
+5. (relation to `nodal-slit-plane`) If almost surely at most one component of $\{F>0\}$ is unbounded, as in the example by Severo's theorem, then Theorem 1 and Corollary 2 are contained in the theorem of `nodal-slit-plane`, case (ii), for all half-planes at once and even for the plane cut along a ray; it needs only that $\rho$ has no atoms. For finitely many unbounded components see `targets/nodal-slit-plane/supplement_finitely_many.md`. The proofs in the present folder are independent of this. Theorem 3 (rates) is not contained there.

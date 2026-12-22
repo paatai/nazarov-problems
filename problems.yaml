@@ -2687,6 +2687,7 @@ problems:
   - real-analytic metrics
   - frequency function
   recorded: '2026-12-22 02:47 PT'
+  recorded_commit: '3cd92f70'
 - id: N085
   slug: sharp-exponent-k-in-the-local-courant-donnelly-f
   title: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
@@ -7382,7 +7383,7 @@ problems:
   - doubling exponent
   - frequency function
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '2c199678'
+  recorded_commit: '3cd92f70'
 - id: N228
   slug: joel-shapiro-s-question-z-n-f-z-n-0-for-self-map
   title: 'Joel Shapiro''s question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)'

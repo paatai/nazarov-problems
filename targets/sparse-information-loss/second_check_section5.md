@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Check of Section 5 of `second_check_supplements.md` (Theorem S, N028, `sparse-information-loss`)
 
 * Checked file: `second_check_supplements.md`, md5 `4096ec9cf6d1788cc2284ec77d77eb84`, Section 5 and the credits in Section 6. It uses (B1), (B2), (B3) and the construction of `audit_hostile_A.md`, Section 5 (md5 `88b5f78341da7899306b22d02a92228d`), which its author has checked.
-* Tuesday, December 22, 2026, 02:39–02:48 PT. The checker is the author of the hostile audit and of Supplements A and B, not of Section 5.
+* Tuesday, December 22, 2026, 02:39–02:46 PT. The checker is the author of the hostile audit and of Supplements A and B, not of Section 5.
 * Notation as there: Hf(x) = p.v.∫f(y)(x−y)^{-1}dy, σ = w^{-1}, [σ]_{A_∞} = sup_Iσ(I)^{-1}∫_IM(σ1_I)dx.
 
 ## 1. Result

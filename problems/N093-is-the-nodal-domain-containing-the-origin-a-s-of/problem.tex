@@ -14,6 +14,8 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{thmA}{Theorem A}
+\newtheorem*{thmB}{Theorem B}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -34,11 +36,12 @@ components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ 
 no.~3, 205--278; arXiv:1507.02017, DOI~10.15407/mag12.03.205; \S1.1.3 ``What can be said about the constant $\nu$?''
 (p.~4 of the arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, $m=2$: the answer to (a) is yes, and all level lines are
-bounded, for all fields whose spectral measure lies between two positive multiples of the spectral measure of a nonnegative covariance, under mild regularity
-conditions. The covariance of the field itself may change sign, as for $(b-|x|^2)e^{-|x|^2/2}$, $b>2$. If the field has the symmetries of the square and its covariance is
-$O(|x|^{-\beta})$ with $\beta>4$, then $\P\{\operatorname{vol}(G_0)>t\}\le C't^{-c'}$ with some $c'>0$. The random plane wave remains open
-(see Section~\ref{sec:ours}).
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, $m=2$. \emph{In the plane cut along a ray} the answer to (a) is yes
+for the random plane wave, and more generally for all fields whose law is invariant under the rotation by some angle that is not a multiple of $\pi$ (conditions: no atoms of the spectral measure, sixth moment finite): almost surely, for all rays $r\subset\R^2$ simultaneously, all
+components of $\{x\notin r:F(x)\ne0\}$ are bounded. \emph{In the whole plane} the answer to (a) is yes, and all level lines are bounded, for all fields whose spectral measure lies between two
+positive multiples of the spectral measure of a nonnegative covariance, under mild regularity conditions. The covariance of the field itself may change sign, as for $(b-|x|^2)e^{-|x|^2/2}$,
+$b>2$. If the field has the symmetries of the square and its covariance is $O(|x|^{-\beta})$ with $\beta>4$, then $\P\{\operatorname{vol}(G_0)>t\}\le C't^{-c'}$ with some $c'>0$. In the
+whole plane the random plane wave remains open (see Section~\ref{sec:ours}).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,7 +70,8 @@ some $u_0\in D$. Let $G_0$ be the component of $\R^m\setminus Z(F)$ containing $
 Assume $(\rho1)$--$(\rho4)$. (a) Is $\P\{\operatorname{vol}(G_0)<\infty\}=1$? (b) Give efficient estimates for the tail
 $\P\{t<\operatorname{vol}(G_0)<\infty\}$ as $t\to\infty$.
 \end{question*}
-\noindent Known in \cite{NS16}: $\P\{\operatorname{vol}(G_0)<\infty\}>0$ and $\nu=\E\{\operatorname{vol}(G_0)^{-1}\}$.
+\noindent Known in \cite{NS16}: $\P\{\operatorname{vol}(G_0)<\infty\}>0$ and $\nu=\E\{\operatorname{vol}(G_0)^{-1}\}$. For $m=2$ part (a) asks whether $G_0$ is almost surely bounded, because
+almost surely every unbounded nodal domain has infinite area (Alexander \cite[Proposition~2.7]{Ale96}).
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -108,8 +112,9 @@ $\R^2$ is treelike \cite[Conjecture~3.11]{Ale96}. The plane wave is not covered,
 Muirhead--Rivera--Vanneuville (with an appendix by K\"ohler-Schindler) prove for a wide class of $D_4$-symmetric fields, the plane wave
 included, that only the level $0$ is in doubt: for $a>0$ all components of $\{F\ge a\}$ are bounded \cite[Theorem~1.3]{MRV23}. They state as a
 conjecture that ``$\{f = 0\}$ has no unbounded
-connected components'' for $D_4$-symmetric fields such as the random plane wave, and prove only the versions for
-half-planes, slabs and quarter-planes.
+connected components'' for $D_4$-symmetric fields such as the random plane wave, and prove \cite[Section~4.2]{MRV23} that slabs contain no unbounded nodal line and that in half-planes and
+quarter-planes no unbounded nodal line meets the boundary (in half-planes also no unbounded component of $\{f\ge0\}$ or $\{f\le0\}$). A lattice analogue for half-planes, without positive
+association and without symmetry: Klausen and Kravitz \cite[Theorem~1.2]{KK26} for percolation on $\Z^2$ with finitely many infinite clusters, Tim\'ar \cite{Tim26} for random planar maps.
 \item \emph{What remains open in the literature}: (a) for planar fields with a covariance that changes sign and tends to $0$ (in particular the
 random plane wave), and for the monochromatic wave in moderate dimensions $m\ge3$; (b) efficient tail estimates: the exact exponents for nonnegative
 planar covariances, and any estimate in the other cases. Section~\ref{sec:ours} contains a partial answer to (a) and (b).
@@ -117,14 +122,151 @@ planar covariances, and any estimate in the other cases. Section~\ref{sec:ours} 
 \cite{MW25}: ``for the band-limited random plane waves $h_\alpha$ (in particular, the notoriously difficult
 monochromatic case $h_1$), it is not known whether there is percolation at criticality''. Searches of Dec.~6, 2026 (the
 162 works citing \cite{NS16}, arXiv, zbMATH) found no resolution for the random plane wave; searches of Dec.~22, 2026
-(arXiv, works citing \cite{MRV23}) neither.
+(arXiv, works citing \cite{Ale96}, \cite{MRV23}) neither.
 \end{itemize}
 
 \section{Our progress}\label{sec:ours}
-verified (passed hostile audit and blind reconstruction) --- partial result for $m=2$.
+verified (passed hostile audit and blind reconstruction) --- partial results for $m=2$.
 
+\subsection{In the plane cut along a ray all nodal domains are bounded}\label{sec:slit}
+A \emph{path to infinity} is a continuous $\gamma:[0,\infty)\to\R^2$ with $|\gamma(t)|\to\infty$ as $t\to\infty$. Its \emph{argument} about $x\in\R^2$ is a continuous branch of
+$\arg(\gamma(t)-x)$, defined for large $t$. Whether the upper limit of the argument as $t\to\infty$ is $+\infty$, $-\infty$ or finite does not depend on $x$; the same holds for the
+lower limit.
+
+\begin{thmA}[December 2026]
+Let $F$ be a centred stationary Gaussian field on $\R^2$ whose spectral measure $\rho\ne0$ has no atoms and satisfies $\int|\lambda|^6d\rho<\infty$. Assume that
+\begin{itemize}
+\item[(i)] the law of $F$ is invariant under the rotation by some angle that is not a multiple of $\pi$, or
+\item[(ii)] almost surely at most one component of $\{F>0\}$ is unbounded.
+\end{itemize}
+Then almost surely, simultaneously for all rays (closed half-lines) $r\subset\R^2$, all components of $\{x\notin r:F(x)\ne0\}$ and of $\{x\notin r:F(x)=a\}$, $a\in\R$, are bounded.
+In particular all nodal domains of $F$ in half-planes and in sectors of angle less than $2\pi$ are bounded.
+
+Moreover, almost surely the upper and the lower limit of the argument are infinite along every path to infinity on which $F\ne0$ and along every unbounded nodal line. If the law of $F$ is
+also invariant under a reflection, then the upper limit is $+\infty$ and the lower limit is $-\infty$: the path winds around every point infinitely often in both directions.
+\end{thmA}
+
+\noindent Condition (i) holds for isotropic fields, for instance the random plane wave, and for fields with the symmetries of the square. Condition (ii) holds without any symmetry
+if $\int|\lambda|^8d\rho<\infty$ and $\rho$ has near $0$ a density that is bounded below by a positive constant: this is a theorem of Severo \cite[Theorem~1.1]{Sev24}. No assumption is made on the sign of the covariance or on its rate of decay. So for all these fields the
+answer to (a) is yes if the plane is cut along a ray. In the whole plane the question remains open for the random plane wave: an unbounded nodal domain, if there is one, has the winding
+property of the theorem.
+
+\smallskip
+\noindent\emph{Half-planes under a weaker condition.} Let $H$ be a half-plane and $\int|\lambda|^6d\rho<\infty$, and assume that $\rho$ is not carried by a line through $0$ and vanishes on all lines
+orthogonal to $\partial H$. If almost surely only finitely many nodal domains of $F$ are unbounded, then almost surely all components of $\{x\in H':F(x)\ne0\}$ and of $\{x\in H':F(x)=a\}$,
+$a\in\R$, are bounded for all half-planes $H'$ with boundary parallel to $\partial H$. This needs no symmetry; the proof adapts arguments of Klausen and Kravitz \cite{KK26}.
+
+\smallskip
+\noindent\emph{Spherical harmonics.} Let $f_n$ be the random spherical harmonic of degree $n$ on $\mathbb S^2$, $\sigma$ an arc of a great circle of length less than $\pi$ with the end
+point $p$, $q_n$ the point at distance $1/n$ from $p$ on the continuation of $\sigma$ beyond $p$, and $D_n$ the diameter of the component of $\{x\in\mathbb S^2\setminus\sigma:f_n(x)\ne0\}$
+that contains $q_n$. The random plane wave is the local limit of $f_n$, and Theorem~A gives $\lim_{R\to\infty}\limsup_{n\to\infty}\P\{D_n\ge R/n\}=0$. Without the cut this statement is
+equivalent to a positive answer to (a) for the random plane wave.
+
+\begin{thmB}[rates in half-planes, December 2026]
+Let $F$ be isotropic with spectral measure in an annulus $\{a\le|\lambda|\le b\}$, $0<a\le b<\infty$, for instance the random plane wave, and let $H$ be a closed half-plane. There are
+$c>0$ and $C<\infty$, depending only on $a$ and $b$, such that for all $R\ge2$:
+\begin{itemize}
+\item a given unit segment of $\partial H$ meets a component of $Z(F)\cap H$ of diameter larger than $R$ with probability at most $CR^{-c}$;
+\item for a given $x\in\partial H$ the component of $\{y\in H:F(y)\ne0\}$ that contains $x$ has diameter larger than $R$ with probability at most $C(\log R)^{-c}$.
+\end{itemize}
+\end{thmB}
+
+\medskip
+\noindent\emph{Proof of Theorem~A.} Neither (i) nor (ii) allows that $\rho$ is carried by a line through $0$. In case (i) $\rho$ would be carried by two such lines, hence by $\{0\}$. In
+case (ii) we would have $F(x)=f(\langle x,e\rangle)$ with an ergodic process $f$, which changes its sign infinitely often. So $(F(0),\nabla F(0))$ is non-degenerate. By Bulinskaya's lemma
+and Rice's formula, almost surely $\nabla F\ne0$ on $Z(F)$, and for every $R\in\N$ the circle $\{|x|=R\}$ contains only finitely many points of $Z(F)$, on average at most $CR$. So $Z(F)$
+is a locally finite union of disjoint curves: closed curves (\emph{ovals}) and curves that go to infinity in both directions (\emph{lines}). Each line has two \emph{ends}. On each side of
+a line there is an unbounded nodal domain next to it, and $F$ has different signs on these two domains. As $\rho$ has no atoms, $F$ is ergodic: translation-invariant events have
+probability $0$ or $1$, and translation-invariant random variables are almost surely constant. The fields $-F$ and $F(-\,\cdot\,)$ have the law of $F$.
+
+\emph{Step 1: disjoint curves wind in the same way.} Let $\kappa_1,\kappa_2:[0,\infty)\to\R^2$ be disjoint curves along which the first coordinate $s$ tends to $+\infty$, and suppose
+that on some line $\{s=\sigma\}$ the last point of $\kappa_2$ lies above the last point of $\kappa_1$. \emph{Claim: the upper limit of the second coordinate along $\kappa_1$ is at most
+the one along $\kappa_2$, and the same holds for the lower limits.} Let $\Theta(u,v)$, $u,v\ge0$, be a continuous branch of the argument of the vector $\kappa_2(v)-\kappa_1(u)$. This
+vector points to the right if $u$ is fixed and $v$ is large, and to the left if $v$ is fixed and $u$ is large. So we may assume that $\Theta\in(-\frac\pi2,\frac\pi2)$ in the first case,
+and then there is $n\in\Z$ with $\Theta\in(\frac\pi2,\frac{3\pi}2)+2\pi n$ in the second case. Let $u_0,v_0$ be the times of the last points on $\{s=\sigma\}$. For $v\ge v_0$ the vector
+$\kappa_2(v)-\kappa_1(u_0)$ does not point to the left, so $\Theta(u_0,v)\in[-\frac\pi2,\frac\pi2]$ and $\Theta(u_0,v_0)=\frac\pi2$. In the same way
+$\Theta(u_0,v_0)\in[\frac\pi2,\frac{3\pi}2]+2\pi n$, so $n=0$. Suppose now that for some $a$ the second coordinate is less than $a$ on $\kappa_2(v)$ for all $v\ge v_1$, but larger than $a$
+at $\kappa_1(u)$ for arbitrarily large $u$. Choose such a $u$ with $\Theta(u,v_1)\in(\frac\pi2,\frac{3\pi}2)$. For $v\ge v_1$ the vector $\kappa_2(v)-\kappa_1(u)$ points downwards, so
+$\Theta(u,v)$ stays in one of the intervals $(-\pi,0)+2\pi j$, and $j=0$ because $\Theta(u,v)\in(-\frac\pi2,\frac\pi2)$ for large $v$. So $\Theta(u,v_1)\in(-\pi,0)$, a contradiction. This
+proves the claim for the upper limits. For the lower limits reflect both curves in the $s$-axis, which exchanges their roles.
+
+Let $\gamma_1,\gamma_2$ be disjoint paths to infinity and $\vartheta_1,\vartheta_2$ their arguments about $x$. For all $k\in\Z$ the curves $(\log|\gamma_1-x|,\vartheta_1+2\pi k)$ and
+$(\log|\gamma_2-x|,\vartheta_2)$ are disjoint. On a line $\{s=\sigma\}$ the last point of the second curve lies between the last points of the first curve for two consecutive values $k$, $k+1$.
+So the claim gives for the upper limits $L_1,L_2$ of $\vartheta_1,\vartheta_2$
+\[
+L_1+2\pi k\le L_2\le L_1+2\pi(k+1),\tag{C}
+\]
+and the same for the lower limits.
+
+\emph{Step 2: the unbounded nodal domains form a chain.} Let $T$ be the graph whose vertices are the unbounded nodal domains and whose edges are the lines; a line joins the two domains
+next to it. Any two unbounded nodal domains can be joined by a path that meets $Z(F)$ finitely often and meets no oval, because an oval can be bypassed on its outer side. So $T$ is connected. It
+has no cycles, because every line separates the plane. Almost surely every vertex of $T$ has at most two edges (Alexander \cite[Lemma~2.6 and Remark~2.10]{Ale96}). Here is a short proof.
+Otherwise there are $r_0$ and $p>0$ such that every disc of radius $r_0$ contains with probability at least $p$ a \emph{tripod}: three arcs that start at one point, are disjoint otherwise, and run
+inside a nodal domain to points of three different lines. Take at least $cR^2$ disjoint discs of radius $r_0$ in $\{|x|<R\}$, let $m$ be the number of those that contain a tripod, and choose one tripod in each of these $m$ discs.
+Let $l$ be the number of lines that meet $\{|x|<R\}$. Contract on each of these lines an arc that contains all end points of the chosen tripods on it. This gives a planar bipartite graph
+(centres of tripods, lines) without multiple edges that has at most $m+l$ vertices and $3m$ edges. Such a graph has at most $2(m+l)$ edges, so $m\le2l$. The mean of $m$ is at least $pcR^2$, but the mean of
+$l$ is at most $CR$, because every such line meets the circle $\{|x|=R\}$ at least twice. For large $R$ this is a contradiction. So $T$ is a finite or infinite path. If there is a line, $T$
+has two \emph{ends}; each of them is a domain next to only one line, or infinite.
+
+\emph{Step 3: the limits are infinite.} Suppose that with positive probability the upper limit of the argument is finite along an end of some line. By ergodicity this has probability $1$,
+and by (C) the upper limits are then finite along all ends of all lines. We attach a direction to each end of $T$.
+
+Let $S$ be one of the two sides of a line $\ell$ (an open set), let $y\in\ell$, and let $\vartheta$ be a continuous branch of $\arg(z-y)$ on the simply connected set
+$\bar S\setminus\{y\}$. On a small circle about $y$ the arc in $S$ joins the two parts of $\ell\setminus\{y\}$. We call these parts $\ell'$ and $\ell''$ so that $\vartheta$ increases along
+the arc from $\ell'$ to $\ell''$. The claim in Step~1, applied to curves of the form $(\log|z-y|,\vartheta(z))$, shows: \emph{the upper limit of $\vartheta$ along every path to infinity
+in $S$ is at least the one along $\ell'$ and at most the one along $\ell''$} (we may let the path start on the small arc). Let $L(S)$ be the upper limit of $\vartheta(z)$ as $z\to\infty$ in
+$S$. It is equal to the one along $\ell''$, hence finite, because for $z\in S$ the circle about $y$ through $z$ contains an arc in $S$ that passes through $z$ and ends on $\ell$, and
+$\vartheta$ is monotone on this arc. Modulo $2\pi$ the number $L(S)$ does not change if $y$ is replaced by any other point outside $S$: if $y$ moves along a compact arc outside $S$, then $\arg(z-y)$ changes by
+$o(1)$ as $z\to\infty$ in $S$.
+
+If an end of $T$ is a domain next to only one line $\ell$, then its direction is $L(S)$ modulo $2\pi$, where $S$ is the side of $\ell$ that contains this domain. If $\ell_1,\ell_2,\dots$ are
+the consecutive lines towards an infinite end of $T$, let $S_j$ be the side of $\ell_j$ that contains $\ell_{j+1}$. Then $S_1\supset S_2\supset\cdots$. With a fixed $y\in\ell_1$ and a fixed
+branch on $S_1$ the numbers $L(S_j)$ do not increase, and they are at least the upper limit along $\ell_1'$, because $S_j$ contains the ends of $\ell_{j+1}$. So they converge, and the direction of the end is the limit modulo $2\pi$.
+
+Let $\Pi\subset\R/2\pi\Z$ be the set of the directions of the two ends. It has one or two elements. It does not change when $F$ is translated, so it is deterministic. When $F$ is rotated,
+$\Pi$ is rotated by the same angle. In case (i) $\Pi$ is therefore invariant under the rotation by an angle that is not a multiple of $\pi$. But every orbit of such a rotation has at least three
+elements, a contradiction. In case (ii) each of the sets $\{F>0\}$ and $\{F<0\}$ has exactly one unbounded component, because there is a line and $-F$ has the law of $F$. So $T$ has two
+vertices, and the direction of the one on which $F>0$ does not change when $F$ is translated; so it is constant. But the field $F(-\,\cdot\,)$ has the law of $F$, and for it this
+direction is larger by $\pi$, a contradiction. So the upper limits along all ends of lines
+are infinite. The lower limits are infinite as well, because the field $F(x_1,-x_2)$ satisfies the same assumptions.
+
+\emph{Step 4: conclusion.} If $\{F\ne0\}$ has no unbounded component, then there are no lines either, and there is nothing to prove. If it has one with positive probability, then by ergodicity, and because $-F$ has the law of
+$F$, almost surely both $\{F>0\}$ and $\{F<0\}$ have unbounded components. By Step~2 there is a line. By (C) and Step~3 the upper and the lower limit of the argument are infinite along
+all lines and along all paths to infinity on which $F\ne0$, and they are of the same kind for all of them. If the law of $F$ is also invariant under a reflection, the event that all these limits
+are $+\infty$ and the event that all are $-\infty$ are disjoint, translation-invariant and equally probable. So both have probability $0$.
+
+Let $r$ be a ray with the initial point $x$, and suppose that $\{y\notin r:F(y)\ne0\}$ has an unbounded component $V$. As $Z(F)$ has finitely many points on the circles
+$\{|y|=R\}$, $R\in\N$, each set $V\setminus\{|y|\le R\}$ has finitely many components, and one of them is unbounded. So $V$ contains a path to infinity. It does not meet $r$, so its
+argument about $x$ is bounded, a contradiction. For $a\ne0$ every component of $\{y\notin r:F(y)=a\}$ lies in a component of $\{y\notin r:F(y)\ne0\}$. An unbounded component of
+$\{y\notin r:F(y)=0\}$ would contain an end of a line, again a path to infinity that does not meet $r$. $\square$
+
+\medskip
+\noindent\emph{Idea of the proof of Theorem~B.} Let $M_R$ be the largest number of non-overlapping arcs of $Z(F)$ whose end points have distance $R$ and which start in the disc of radius $R$
+about $0$. By the theorem recorded under problem N091 of this collection $\E M_R^2\le CR^{2-2c}$. A component of $Z(F)\cap H$ meets $\partial H$ in at most two points. So on average at most
+$CR^{1-c}$ components of diameter larger than $2R$ meet a given boundary segment of length $R$, and stationarity gives the first bound. For the second bound let $a(R)$ be the probability that $\{F>0\}$
+joins a given unit segment of $\partial H$ to distance $R$ in $H$. If near a boundary segment of length $m$ this happens for $\{F>0\}$ and also for $\{F<0\}$, then a long component of
+$Z(F)\cap H$ starts between them; by the first bound this has probability at most $CmR^{-c}$. So for $R\ge m^A$ with a large constant $A$ essentially only one sign is possible on the whole segment, and
+each sign has probability at most $\frac12$ plus a small error. On the other hand the number of connections to a much smaller distance, counted at many places of the segment that are far
+apart, is close to its mean, because distant events are almost independent \cite[Corollary~1.2]{BMR20}. The comparison gives $a(R^A)\le\frac12a(R)+CR^{-1/2}$ with another constant $A$, and
+hence $a(R)\le C(\log R)^{-c}$.
+
+\medskip
+\noindent\emph{Why this does not settle the whole plane.} The proof of Theorem~A uses only stationarity, ergodicity, symmetry and the regularity of $Z(F)$. After a thickening and a random shift the uniform
+spanning tree of $\Z^2$ and its dual tree give a partition of the plane into two unbounded parts with all these properties; also the exchange of the two parts does not change the law. So other arguments are needed.
+
+\medskip
+\noindent\emph{Credit and novelty.} Theorems~A and~B are new as far as we can tell (searches of Dec.~22, 2026). Muirhead, Rivera and Vanneuville \cite[Section~4.2]{MRV23} proved for $C^3$ fields
+with the symmetries of the square and covariance tending to $0$, the random plane wave included, that slabs contain no unbounded nodal line and that in half-planes and quarter-planes no unbounded nodal line meets the
+boundary. They write that they believe that a quarter-plane contains no unbounded nodal line at all; this is contained in Theorem~A. For percolation on $\Z^2$ with finitely many infinite clusters Klausen
+and Kravitz \cite[Theorem~1.2]{KK26} proved without positive association that primal and dual infinite clusters do not coexist in a half-plane. Step~2 is known: for stationary random open
+sets it is Alexander's lemma, and for percolation on $\Z^2$ Burton and Keane \cite{BK91} showed that the infinite clusters form adjacent strips. The argument that by ergodicity a common
+direction of infinite paths is deterministic, which contradicts a symmetry, is standard; see Howard and Newman \cite[Section~1.3]{HN01} for one infinite path, and Chaika and Krishnan
+\cite[Corollary~2.14]{CK19} for the common direction of disjoint infinite paths of stationary lattice walks. A unique unbounded level line ``winds through every region'' of the plane by \cite[Lemma~2.5(i)]{Ale96};
+this means that it comes close to most points, and it is not a statement on the argument. We know of no earlier result on the winding of unbounded nodal lines or on the plane cut along a ray.
+
+\subsection{In the whole plane: fields whose covariance may change sign}\label{sec:bounded}
 \begin{quote}
-\textbf{Planar fields whose covariance may change sign} (December 2026).
+\textbf{A class of planar fields with bounded nodal domains} (December 2026).
 
 Let $F$ be a centred stationary Gaussian field on $\R^2$ with covariance $k$ and spectral measure $\rho$. Assume that
 $\int|\lambda|^8d\rho<\infty$, that $\rho$ has no atoms, that near $0$ it has a density bounded below by a positive constant, and that
@@ -218,7 +360,7 @@ least $1-C'R^{-c'}$ one of them occurs, and then the component of $\{F>0\}$ that
 $-F$.
 
 \medskip
-\noindent\emph{Why the random plane wave needs a different idea.} For it (3) is false with every exponent. With wave number $1$ the mean of $F$ over the circle
+\noindent\emph{Why the random plane wave needs a different idea in the whole plane.} For it (3) is false with every exponent. With wave number $1$ the mean of $F$ over the circle
 $|x|=r$ is $J_0(r)F(0)$, and $J_0(1)>0>J_0(3)$. So $\{F>0$ on $|x|=1\}$ and $\{F>0$ on $|x|=3\}$ are increasing events of positive probability that exclude
 each other. Inequality (3) is false with every exponent also for $k(x)=(2-|x|^2)e^{-|x|^2/2}$, whose spectral density vanishes at $0$. Take a rapidly
 decreasing function $\psi\ge0$, $\psi\not\equiv0$, with compactly supported Fourier transform, and a fixed $\omega\ne0$. The two increasing events
@@ -237,16 +379,25 @@ probabilities of rectangles at all scales for the sign of a Gaussian field that 
 correlations that depend on the shape of the rectangle. This may overlap with (2). The ingredients (Pitt, Borell, Zhang, Tassion, Severo) are known. Inequality (3)
 is new as far as we can tell.
 
-\medskip
-\noindent\emph{What remains open.} Part (a) for planar covariances that change sign and are covered neither by (1) nor by \cite{Mui22}, in particular for the
-random plane wave; (a) for the monochromatic wave in moderate dimensions $m\ge3$; in (b) the exponents, and upper bounds for planar fields outside the class of (2) and the known cases with
-nonnegative covariance.
+\subsection{What remains open}
+\begin{itemize}
+\item Part (a) in the whole plane for planar covariances that change sign and are covered neither by (1) nor by \cite{Mui22}, in particular for the random plane wave. By Theorem~A the question for
+the random plane wave is whether there are unbounded nodal domains in which every path to infinity winds around every point infinitely often in both directions.
+\item A bound $CR^{-c}$ in the second part of Theorem~B, and any rate in the plane cut along a ray.
+\item (a) for the monochromatic wave in moderate dimensions $m\ge3$.
+\item In (b) the exponents, and upper bounds for planar fields outside the class of (2) and the known cases with nonnegative covariance.
+\end{itemize}
 
 \medskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \smallskip
-\noindent Audit record: \texttt{targets/nodal-domain-bounded/AUDIT.md}; the same folder contains two complete proofs of (1) and (2).
+\noindent Audit records:
+\begin{itemize}
+\item \texttt{targets/nodal-slit-plane/AUDIT.md} (Theorem~A);
+\item \texttt{targets/nodal-half-plane/AUDIT.md} (Theorem~B; with two complete proofs);
+\item \texttt{targets/nodal-domain-bounded/AUDIT.md} (Section~\ref{sec:bounded}; with two complete proofs of (1) and (2)).
+\end{itemize}
 
 \begin{thebibliography}{99}
 \bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
@@ -286,5 +437,13 @@ DOI 10.1214/aop/1176993872.
 DOI 10.1007/BF01318906.
 \bibitem{CDP15} W.-K.~Chen, N.~Dafnis, G.~Paouris, \emph{Improved H\"older and reverse H\"older inequalities for Gaussian random vectors}, Adv.\
 Math.\ \textbf{280} (2015), 643--689; DOI 10.1016/j.aim.2014.09.029; arXiv:1306.2410.
+\bibitem{KK26} F.~R.~Klausen, N.~Kravitz, \emph{Half-plane non-coexistence without FKG}, arXiv:2602.12261, version~2 (August 2026).
+\bibitem{Tim26} \'A.~Tim\'ar, \emph{Parabolic-hyperbolic dichotomy through half-plane coexistence}, arXiv:2603.13642, version~2 (December 2026).
+\bibitem{BK91} R.~M.~Burton, M.~Keane, \emph{Topological and metric properties of infinite clusters in stationary two-dimensional site percolation}, Israel J.\ Math.\ \textbf{76} (1991),
+no.~3, 299--316; DOI 10.1007/BF02773867.
+\bibitem{HN01} C.~D.~Howard, C.~M.~Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, Ann.\ Probab.\ \textbf{29} (2001), no.~2, 577--623;
+DOI 10.1214/aop/1008956686.
+\bibitem{CK19} J.~Chaika, A.~Krishnan, \emph{Stationary coalescing walks on the lattice}, Probab.\ Theory Related Fields \textbf{175} (2019), no.~3--4, 655--675;
+DOI 10.1007/s00440-018-0893-2; arXiv:1612.00434.
 \end{thebibliography}
 \end{document}
