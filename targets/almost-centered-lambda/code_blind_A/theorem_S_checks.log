@@ -1,11 +1,11 @@
 Test 1: unit ball: max R = 1.000000 (exact supremum 1)
-Test 1: 60 random ellipsoids, 1.2e6 pairs: max R = 1.000000
-Test 2: radii 1, 1, gap 0.5: max R = 0.898058, max |d sigma||d h|/2 = 0.908995, S1 quotient (>= 1): 1.6114
-Traceback (most recent call last):
-  File "/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_blind_A/theorem_S_checks.py", line 117, in <module>
-    test1(); test2(); test3(); test4()
-             ^^^^^^^
-  File "/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_blind_A/theorem_S_checks.py", line 73, in test2
-    assert np.abs(h(bd) - 1).max() < 1e-6
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-AssertionError
+Test 1: 59 random ellipsoids, 1.2e6 pairs: max R = 0.996033
+Test 2: radii 1, 1, gap 0.5: max R = 0.886583, max |d sigma||d h|/2 = 0.908986, S1 quotient (>= 1): 1.6099
+Test 2: radii 1, 1, gap 0.05: max R = 0.884262, max |d sigma||d h|/2 = 0.915111, S1 quotient (>= 1): 617.2389
+Test 2: radii 1, 0.3, gap 0.1: max R = 0.980728, max |d sigma||d h|/2 = 0.990631, S1 quotient (>= 1): 1.4489
+Test 2: radii 1, 0.1, gap 0.02: max R = 0.991867, max |d sigma||d h|/2 = 0.999455, S1 quotient (>= 1): 1.1590
+Test 2: radii 1, 1, gap 3: max R = 0.886923, max |d sigma||d h|/2 = 0.907584, S1 quotient (>= 1): 1.2041
+Test 3: S1 quotient for 200000 ellipsoids: minimum 1.000032525 (>= 1)
+Test 4: 12 random charge distributions, 14 levels each: largest increase of t^3|{f>t}| in units of the (Monte Carlo) error: 0.21
+        limit for t->0 is (4 pi/3) M^3 = 4.1888; last example: first and last value 4.1875, 2.3532
+exit 0

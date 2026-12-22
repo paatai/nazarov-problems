@@ -9,10 +9,10 @@ def ratios(P):
     U = rng.normal(size=(200, d)); U /= np.linalg.norm(U, axis=1)[:, None]
     s = (d*(U@(g-i))-(d-1)*((Q-i)@U.T).max(0)-r).max()/D          # stronger inequality of the proof: must be < 0
     R1 = math.sqrt((d-1)/(2*d))*D
-    return np.array([a, np.linalg.norm(g-i)*d/((d-1)*D), np.linalg.norm(g-i)*d/(2*(d-1)*R), s, np.linalg.norm(i-o)/R, np.linalg.norm(i-o)/R1, (R-r)/R1, np.linalg.norm(g-o)/(R*math.sqrt((d-1)/(d+1)))])
-names = ['1a', '1b', '1c', '1a strong(<0)', '2 R', '2 diam', '(R-r)/R1', '4']
+    return np.array([a, np.linalg.norm(g-i)*d/((d-1)*D), np.linalg.norm(g-i)*d/(2*(d-1)*R), s, np.linalg.norm(i-o)/R, np.linalg.norm(i-o)/R1, (R-r)/R1, np.linalg.norm(g-o)/(R*math.sqrt((d-1)/(d+1))), R*(R-r)/R1**2 if R >= R1 else 0])
+names = ['1a', '1b', '1c', '1a strong(<0)', '2 R', '2 diam', '(R-r)/R1', '4', 'R(R-r)/R1^2']   # last one: proof of Theorem 2, case R >= R1
 def family(name, gen, n):
-    best = np.full(8, -9.0); bad = 0
+    best = np.full(9, -9.0); bad = 0
     for _ in range(n):
         try: best = np.maximum(best, ratios(gen()))
         except Exception as e: bad += 1
@@ -40,3 +40,10 @@ for d in (2, 3, 4, 5):
         t = rng.uniform(-.9, .95); S = rng.normal(size=(150, d)); S /= np.linalg.norm(S, axis=1)[:, None]; S = S[S[:, 0] >= t]; T = rng.normal(size=(60, d-1)); T /= np.linalg.norm(T, axis=1)[:, None]
         return np.r_[S, np.c_[np.full(60, t), T*math.sqrt(1-t*t)]]
     family('d=%d spherical caps' % d, cap, 30 if d < 5 else 10)
+# Case R > R_1 of Theorem 2 (own random stream): perturbed simplices with a regular base of edge 1 and an apex of height between R_1 and the height of the regular simplex.
+rng2 = np.random.default_rng(2)
+def tall(d):
+    E = np.eye(d); B = np.linalg.svd(E-E.mean(0))[2][:d-1]; S = (E-E.mean(0))@B.T; S /= np.linalg.norm(S[0]-S[1]); R1 = np.linalg.norm(S[0])
+    P = np.r_[np.c_[S, np.zeros(d)], np.r_[np.zeros(d-1), rng2.uniform(R1, math.sqrt(1-R1*R1))][None]]
+    return P+rng2.normal(size=P.shape)*rng2.choice([0, 1e-3, 1e-2])
+for d in (2, 3, 4, 5): family('d=%d tall simplices (R > R_1)' % d, lambda: tall(d), 100)

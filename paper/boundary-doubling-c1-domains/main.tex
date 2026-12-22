@@ -44,7 +44,7 @@
 
 \title[The doubling index at the boundary of $C^1$ domains]{The doubling index at the boundary of $C^1$ domains}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Draft 1, 22 December 2026}
+\date{22 December 2026}
 
 \subjclass[2020]{Primary 31B05, 35B60; Secondary 31B25, 35J05, 35J25}
 \keywords{Harmonic function, doubling index, unique continuation at the boundary, $C^1$ domain, Lipschitz domain, Dini condition, frequency function}
@@ -81,7 +81,7 @@ Let $d\ge3$ and $\eps>0$. There are a function $f\in C^1(\R^{d-1})$ with $f(0)=0
 Moreover, $\sup_{\Omega_f\cap B_r}|h|=O(r^K)$ as $r\to0$ for every $K$. If $d=3$, then $f$ can be chosen in $C^\infty(\R^2\setminus\{0\})$ and equal to $0$ for $|y'|\ge\frac12$.
 \end{theorem}
 
-So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. In the plane the doubling index is bounded for every Lipschitz domain, by a conformal map and reflection; compare \cite{Vi}.
+So the answer to the question above is negative in every dimension $d\ge3$, for Lipschitz domains, for Lipschitz domains with small constant, for the quasiconvex Lipschitz domains of \cite{ZZ} and for $C^1$ domains. Also, strong unique continuation at boundary points fails for $C^1$ domains: a nonzero harmonic function that vanishes on an open piece of the boundary can vanish to infinite order at a point of this piece. Gallegos \cite[Further questions]{Ga} asked whether this is possible in Lipschitz domains. In the plane the doubling index is bounded for every Lipschitz domain. Indeed, a conformal map onto a half-disc extends to a quasiconformal map and carries $h$ to a harmonic function that vanishes on the diameter and can be reflected; compare \cite{Vi}.
 
 The next results show that the Dini condition, which is known to be sufficient, is not necessary. In this part $\Omega\subset\R^d$, $d\ge2$, is a domain with
 \begin{equation}\label{eq:omega}
@@ -96,7 +96,7 @@ where $\omega:(0,2]\to(0,\infty)$ is nondecreasing and $\omega(0+)=0$, and $h\in
 There are $c_2>0$ and $C_2<\infty$ depending only on $d$, and $\rho_0\in(0,\frac1{256}]$ depending only on $L$ and $\omega$, such that for every $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$ the following holds. If $N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, then $N_h(p,\rho)\le N_h(p,r)+C_2$ for all $0<\rho\le r$.
 \end{theorem}
 
-Hence at each boundary point $p\in\partial\Omega\cap B_{1/4}$ either $N_h(p,\cdot)$ is bounded, or $N_h(p,r)>\frac{c_2}{\omega(128r)}-C_2$ for all $0<r\le\rho_0$. That $N_h(p,\cdot)$ is bounded or tends to infinity is due to Kriventsov and Li \cite{KL}; new here are the rate and the bound at all smaller scales. Combined with the growth bound of \cite{LMNN} they give a condition for uniform boundedness.
+Hence at each boundary point $p\in\partial\Omega\cap B_{1/4}$ either $N_h(p,\cdot)$ is bounded, or $N_h(p,r)>\frac{c_2}{\omega(128r)}-C_2$ for all $0<r\le\rho_0$; for $d=2$ the second case never occurs. That $N_h(p,\cdot)$ is bounded or tends to infinity is due to Kriventsov and Li \cite[Theorem~1.3]{KL}. Theorem~\ref{thm:dich} adds the rate and the bound at all smaller scales. Combined with the growth bound of \cite{LMNN} this gives a condition for uniform boundedness.
 
 \begin{theorem}\label{thm:bdd}
 There is an absolute constant $C_*$ such that, if
@@ -110,12 +110,14 @@ then $\sup\{N_h(p,r):p\in\partial\Omega\cap B_{1/4},\ 0<r<\frac1{16}\}\le\Phi(M(
 The conclusion of Theorem~\textup{\ref{thm:bdd}} holds if $\limsup_{r\to0}\omega(r)\log\frac1r<\frac1{C_*}$. Then $h$ vanishes to finite order at every point of $\partial\Omega\cap B_{1/4}$.
 \end{corollary}
 
-For example, $\omega(r)=c/\log(1/r)$ with small $c>0$ and $\omega(r)=1/(\log(1/r)\log\log(1/r))$, for small $r$, are admissible, although $\int_0\omega(t)\,dt/t=\infty$. As far as we know, Theorems~\ref{thm:main}--\ref{thm:bdd} are new.
+For example, $\omega(r)=c/\log(1/r)$ with small $c>0$ and $\omega(r)=1/(\log(1/r)\log\log(1/r))$, for small $r$, are admissible, although $\int_0\omega(t)\,dt/t=\infty$. Condition~\eqref{eq:cond} means that $\int_r^1\omega(t)\frac{dt}t-\frac1{C_*}\log\log\frac1r$ is not bounded below as $r\to0$ (Remark~\ref{rem:W}). As far as we know, Theorems~\ref{thm:main}--\ref{thm:bdd} are new.
 
 \subsection{What was known}
-Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Adolfsson and Escauriaza \cite{AE}, Kukavica and Nystr\"om \cite{KN}) and for convex domains (Adolfsson, Escauriaza and Kenig \cite{AEK}). For quasiconvex Lipschitz domains Zhu and Zhuge \cite{ZZ} proved almost monotonicity. Kriventsov and Li \cite[Theorem~1.3]{KL} proved that at a conical boundary point the doubling index has a limit, which is either one of the values of homogeneous solutions in the tangent cone or $+\infty$, and they noted that their theorem does not exclude the second case. Theorem~\ref{thm:main} shows that it occurs, with a half-space as the tangent cone.
+Bounded doubling at the boundary is known for $C^{1,\mathrm{Dini}}$ domains (Adolfsson and Escauriaza \cite{AE}, Kukavica and Nystr\"om \cite{KN}, Banerjee and Garofalo \cite{BG}) and for convex domains (Adolfsson, Escauriaza and Kenig \cite{AEK}). For quasiconvex Lipschitz domains, a class that contains all $C^1$ domains and all convex domains, Zhu and Zhuge \cite{ZZ} proved almost monotonicity of the doubling index, and they note that it is bounded if the modulus in their one-sided condition is of Dini type. Kriventsov and Li \cite[Theorem~1.3]{KL} proved that at a conical boundary point the doubling index has a limit, which is either one of the values of homogeneous solutions in the tangent cone or $+\infty$, and they noted that their theorem does not exclude the second case. Theorem~\ref{thm:main} shows that it occurs, with a half-space as the tangent cone. In Step~1 of their proof they show, by compactness, that the index cannot pass a value which is not attained by homogeneous solutions, below a scale that depends on this value and on the domain. Lemma~\ref{l:nocross} below is a quantitative version for flat boundary points, uniform in the degree.
 
-Theorem~\ref{thm:main} is not in conflict with the theorem of Tolsa \cite{To}: if $h$ vanishes on an open piece of the boundary of a $C^1$ domain, or of a Lipschitz domain with small constant, and the normal derivative of $h$ vanishes on a subset of positive surface measure, then $h\equiv0$. The set of bad points in our examples has surface measure zero. Kenig and Zhao \cite{KZ} showed that the Dini condition is sharp for another quantity, the $(d-2)$-dimensional measure of the singular set. The known failures of unique continuation at the boundary in $C^{1,\alpha}$ or smooth domains (Bourgain and Wolff \cite{BW} and later work) concern harmonic functions that do not vanish on an open piece of the boundary.
+The interior analogue of Theorem~\ref{thm:bdd} is known. Koch and Tataru \cite[Theorem~1]{KT} proved strong unique continuation at $0$ for equations $\partial_i(g^{ij}\partial_ju)=0$ under a condition that is satisfied, for example, if $|x||\nabla g(x)|\le\eps/\log(1/|x|)$ with a small $\eps$. Also there the exponents of the weights have to avoid the spectrum, and for the exponent $\kappa$ perturbations that are small compared with $1/\kappa$ are harmless \cite[Proposition~5.1]{KT}. Theorem~\ref{thm:bdd} does not follow from this result, because the flattening of a $C^1$ boundary gives coefficients without any bound for the gradient. For interior equations with continuous coefficients, Jiang and Wang \cite[Theorem~3.8]{JW} proved almost monotonicity of the doubling index under a condition on the modulus of continuity that is exponential in an a priori bound for the index. The condition in Lemma~\ref{l:nocross} is linear in the index and needs no such bound.
+
+Tolsa \cite{To} proved the following for $C^1$ domains and for Lipschitz domains with small constant: if $h$ vanishes on an open piece of the boundary and the normal derivative of $h$ vanishes on a subset of positive surface measure, then $h\equiv0$. He remarks that his proof does not show that the frequency function is bounded, not even at single points. By Theorem~\ref{thm:main} it can be unbounded at a point. There is no conflict with his theorem, because the set of bad points in our examples has surface measure zero. Kenig and Zhao \cite{KZ} showed that the Dini condition is sharp for another quantity, the $(d-2)$-dimensional measure of the set where the gradient vanishes; their functions are nonnegative, so their doubling index is bounded. The known failures of unique continuation at the boundary in $C^{1,\alpha}$ or smooth domains (Bourgain and Wolff \cite{BW} and later work) concern harmonic functions that do not vanish on an open piece of the boundary.
 
 \subsection{The idea}
 For $d=3$ let $K_\gamma$ be the circular cone $\{\theta<\gamma\}$, where $\theta$ is the angle with the $y_3$-axis. The homogeneous harmonic functions in $K_\gamma$ with zero boundary values contain two families that react differently to a change of $\gamma$. The degree of the \emph{zonal} functions, which depend only on $|y|$ and $\theta$, is about $\pi j/\gamma$. The \emph{sectoral} functions, which contain the factor $\cos m\varphi$ and have no other zeros, have degree about $m/\sin\gamma$ if $\gamma<\frac\pi2$ and larger than $m$ for all $\gamma$. In the half-space, $\gamma=\frac\pi2$, take a zonal function $X$ of degree $N$ and a sectoral function $X'$ of degree $N+1$. In the cone $K_{\pi/2-\delta}$ their degrees are in the opposite order, for every fixed $\delta>0$ if $N$ is large; for a sectoral $X$ and a zonal $X'$ this happens in $K_{\pi/2+\delta}$.
@@ -127,7 +129,7 @@ In the plane, or for rotationally symmetric domains and one Fourier mode, the de
 For Theorems~\ref{thm:dich} and~\ref{thm:bdd} we show that the doubling index cannot pass the value that corresponds to the degree $k+\frac12$, $k\in\Z$, at scales where the boundary deviates from a plane by less than a small fraction of the wavelength $r/k$. The estimate is uniform in $k$.
 
 \subsection{Open questions}
-What is the optimal condition on $\omega$? By Corollary~\ref{cor:log} the order $1/\log(1/r)$ is safe; the proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$. How large can the set of boundary points with unbounded doubling index be in a $C^1$ domain? For $d\ge4$ it can have dimension $d-3$ (Remark~\ref{rem:set}).
+What is the optimal condition on $\omega$ for $d\ge3$? By Corollary~\ref{cor:log} the modulus $c/\log(1/r)$ is safe if $c$ is small. The proof of Theorem~\ref{thm:main} gives no rate for the modulus of continuity of $\nabla f$, and we do not know any explicit modulus for which the doubling index can be unbounded, for instance $C/\log(1/r)$ with a large $C$; see also Remark~\ref{rem:W}. How large can the set of boundary points with unbounded doubling index be in a $C^1$ domain? For $d\ge4$ it can have dimension $d-3$ (Remark~\ref{rem:set}). For $d=2$, is there a bound for $\sup_{r<1/16}N_h(x_0,r)$ that depends only on the Lipschitz constant and on the doubling index at the scale $1$?
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -442,7 +444,7 @@ As $\omega(2s)\le\frac14$, the number $F(p+z\pm|z|e)$ has the sign $\pm$ if $z\n
 We fix $\rho_0=\rho_0(L,\omega)\le\frac1{256}$ with $\omega(128\rho_0)\le\min(\frac1{4(1+L)},\frac1{256})$ and put $\bar\tau(\rho)=2\omega(128\rho)$. By Lemma~\ref{l:flat}, $\Omega$ is $\bar\tau(\rho)$-flat in $B(p,64\rho)$ for $p\in\partial\Omega\cap B_{1/4}$ and $0<\rho\le\rho_0$, and $\bar\tau(\rho)\le\frac1{128}$.
 
 \subsection{Convexity}
-\begin{quoted}[Kukavica and Nystr\"om \cite{KN}; see {\cite[Lemma~2]{LMNN}}]\label{thm:KN}
+\begin{quoted}[Kukavica and Nystr\"om {\cite[Lemma~3.1]{KN}}; see {\cite[Lemma~3]{LMNN}}]\label{thm:KN}
 Let $D'$ be a domain, $B$ a ball centred on $\partial D'$ such that $\partial D'\cap B$ is of class $C^3$, $u'\in C(\overline{D'})$ harmonic in $D'$, $u'\not\equiv0$, $u'=0$ on $\partial D'\cap B$, $x\in D'$, $B(x,R)\subset B$, and let $D'\cap B(x,R)$ be star-shaped with respect to $x$. Then for $0<r_1<r_2<r_3<R$
 \[
 \log\frac{H_{u'}(x,r_2)}{H_{u'}(x,r_1)}\le\frac{\log(r_2/r_1)}{\log(r_3/r_2)}\,\log\frac{H_{u'}(x,r_3)}{H_{u'}(x,r_2)} .
@@ -570,6 +572,16 @@ If $\omega(r)\le\frac{c'}{\log(1/r)}$ for small $r$ with $C_*c'<1$, then $\int_r
 
 \section{Remarks}
 
+\begin{remark}\label{rem:W}
+Let $W(r)=\int_r^1\omega(t)\frac{dt}t$. Condition~\eqref{eq:cond} holds if and only if $W(r)-\frac1{C_*}\log\log\frac1r$ is not bounded below as $r\to0$. Indeed, if \eqref{eq:cond} fails, then $\omega e^{C_*W}\ge c>0$ for small $r$. With $s=\log\frac1r$ we get $\frac d{ds}e^{C_*W}=C_*\omega e^{C_*W}\ge C_*c$, so $W\ge\frac1{C_*}\log s-C$ for small $r$. Conversely, let $\omega(r_j)e^{C_*W(r_j)}=\eps_j\to0$ for a sequence $r_j\to0$, and define $r_j'<r_j$ by $\log\frac{r_j}{r_j'}=\frac1{\omega(r_j)}$. As $\omega$ is nondecreasing, $W(r_j')\le W(r_j)+1$. Moreover, $\log\log\frac1{r_j'}\ge\log\frac1{\omega(r_j)}=C_*W(r_j)+\log\frac1{\eps_j}$. Hence $W(r_j')-\frac1{C_*}\log\log\frac1{r_j'}\le1-\frac1{C_*}\log\frac1{\eps_j}\to-\infty$.
+
+The proof of Theorem~\ref{thm:bdd} works at a single point $p$. So if $N_h(p,\cdot)$ is unbounded, then \eqref{eq:cond} fails and $\int_r^1\omega(t)\frac{dt}t\ge\frac1{C_*}\log\log\frac1r-C$ for small $r$. This is a lower bound for the modulus of continuity in every example of the type of Theorem~\ref{thm:main}.
+\end{remark}
+
+\begin{remark}\label{rem:order}
+The condition $\tau(1+\mu_k)\le c_1$ in Lemma~\ref{l:nocross} has the right order. Let $d=2$, $0<\alpha<\frac\pi4$, $\tau=\tan\alpha$ and $D=\{y_2>\tau\min(|y_1|,1)\}$. For a suitable $a>0$ the Schwarz--Christoffel map $\Psi$ with $\Psi(0)=0$ and $\Psi'(z)=z^{-2\alpha/\pi}(z^2-a^2)^{\alpha/\pi}$ maps the upper half-plane onto $D$. We have $\Psi(z)\sim z$ as $z\to\infty$ and $\Psi(z)\sim c\,z^{1/\beta}$ as $z\to0$, where $\beta=\frac\pi{\pi-2\alpha}$. The function $u=\operatorname{Im}(\Psi^{-1})^k$ is harmonic in $D$ and vanishes on $\partial D$. Its doubling index $N_u(0,r)$ tends to $(2k+2)\log2=\mu_k-\log2$ as $r\to\infty$ and to $(2\beta k+2)\log2$ as $r\to0$. The second number is larger than $\mu_k$ if $(\beta-1)k>\frac12$, in particular if $\alpha k\ge\frac\pi4$. So $\tau(1+\mu_k)\le c_1$ cannot be replaced by $\tau(1+\mu_k)\le C$ with a large $C$. With functions of two variables the example works in every dimension.
+\end{remark}
+
 \begin{remark}
 In the proof of Theorem~\ref{thm:main} the angle has to change in stage $n$ by at least $c/\nu_{X_n}(\frac\pi2)$, because $|\nu_Y'(\gamma)|\le C\nu_Y(\gamma)$ for $\gamma\in J_0$, by the formula in the proof of (C1) and the identity $\sin^2\gamma\,p'(\gamma)^2=2\nu(\nu+1)\int_0^\gamma p^2\sin\theta\cos\theta\,d\theta$, which follows from \eqref{eq:leg}. As $\nu_{X_n}(\frac\pi2)=n+\mathrm{const}$, the sum of these changes diverges. This is consistent with the boundedness of the doubling index in $C^{1,\mathrm{Dini}}$ domains. The lower bound $c/\omega(Cr)-C$ in Theorem~\ref{thm:dich} is consistent with the relation between slope and degree in each stage.
 \end{remark}
@@ -592,9 +604,17 @@ By the maximum principle the closure of every nodal domain of the function $h$ c
 
 \bibitem{AEK} V.~Adolfsson, L.~Escauriaza and C.~Kenig, \emph{Convex domains and unique continuation at the boundary}, Rev.\ Mat.\ Iberoam.\ \textbf{11} (1995), no.~3, 513--525.
 
+\bibitem{BG} A.~Banerjee and N.~Garofalo, \emph{Quantitative uniqueness for elliptic equations at the boundary of $C^{1,\mathrm{Dini}}$ domains}, J.\ Differential Equations \textbf{261} (2016), no.~12, 6718--6757.
+
 \bibitem{BW} J.~Bourgain and T.~Wolff, \emph{A remark on gradients of harmonic functions in dimension $\ge3$}, Colloq.\ Math.\ \textbf{60/61} (1990), no.~1, 253--260.
 
+\bibitem{Ga} J.~M.~Gallegos, \emph{Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant}, Calc.\ Var.\ Partial Differential Equations \textbf{62} (2023), no.~4, Paper No.~113.
+
+\bibitem{JW} W.~Jiang and J.~Wang, \emph{Geometric sets of elliptic equations with Dini coefficients}, unrefereed preprint, arXiv:2609.17224 (2026).
+
 \bibitem{KZ} C.~Kenig and Z.~Zhao, \emph{Examples of non-Dini domains with large singular sets}, Adv.\ Nonlinear Stud.\ \textbf{23} (2023), no.~1, Paper No.~20220058.
+
+\bibitem{KT} H.~Koch and D.~Tataru, \emph{Carleman estimates and unique continuation for second-order elliptic equations with nonsmooth coefficients}, Comm.\ Pure Appl.\ Math.\ \textbf{54} (2001), no.~3, 339--360.
 
 \bibitem{KL} D.~Kriventsov and Z.~Li, \emph{Asymptotic expansions for harmonic functions at conical boundary points}, Rev.\ Mat.\ Iberoam.\ \textbf{41} (2025), no.~3, 837--866.
 

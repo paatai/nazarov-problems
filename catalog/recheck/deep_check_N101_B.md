@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N101 (Reinhardt's conjecture, smoothed octagon): second independent deep reading (B)
 
-**State of this file: first version, 22 December 2026, 00:40 PT. The verdict is NOT yet on file; the reading continues.**
+**State of this file: second version, 22 December 2026, 02:15 PT. The verdict is NOT yet on file; the reading of the quoted inputs continues.**
 
 ## 1. Text read
 
@@ -18,11 +18,13 @@ Curated by Paata Ivanisvili
 
 | statement | state |
 |---|---|
-| Section 2 (control problem, dictionary lemma, polar speed, area) | re-derived, valid |
+| Section 2 (control problem, dictionary lemma, polar speed, area) | re-derived, valid; the quoted reconstruction theorem still to be read |
 | Section 3 (statements on walks and the assembly of Theorem 1) | logic read; depends on the items below |
-| Section 4 (finite switching: elliptic area bound, one-sided edge, assembly) | re-derived, valid |
-| Section 5 (arc factors, switch form, multiplier rule, secant relation, one-way lemma, normality) | re-derived, valid; also tested on three explicit closed periods |
+| Section 4 (finite switching: elliptic area bound, one-sided edge, assembly) | re-derived, valid; own proof for the quoted edge problem |
+| Section 5 (arc factors, switch form, multiplier rule, secant relation, one-way lemma, normality) | re-derived, valid; also tested on three explicit closed periods, with the lift computed numerically for the octagon and for the regular seven-arc walk |
 | Section 6 (reverse centres) | re-derived, valid |
 | Section 7 (elliptic sheet, winding, forward comparison, forward minimum) | re-derived, valid; finite positivity repeated exactly |
-| Section 8 (mixed walks), Section 9 (all-forward walks), Section 10 (four arcs) | in progress |
-| quoted inputs (reconstruction, compact core, maximum principle, edge problem, existence, realization, Fejes Toth) | in progress |
+| Section 8 (mixed walks) | re-derived, valid; both polynomial certificates repeated exactly, the five-dimensional exclusion repeated with an own interval program (154512 terminal boxes) |
+| Section 9 (all-forward walks) | re-derived, valid; certificate repeated exactly |
+| Section 10 (four arcs) | re-derived, valid |
+| quoted inputs (reconstruction, compact core, maximum principle, edge problem, existence and normalization, realization, Fejes Toth) | in progress |

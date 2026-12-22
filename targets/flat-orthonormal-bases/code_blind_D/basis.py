@@ -21,7 +21,8 @@ class Space:
         Q = np.zeros((s.N, len(s.x)), complex); f = np.exp(1j * s.Z[0] * (s.x - (0 if s.Z[0].imag >= 0 else T)) if True else 0); Q[0] = f / s.nrm(f)
         s.loss = 1.0
         for j in range(1, s.N):
-            z = s.Z[j]; cand = [np.exp(1j * z * (s.x - (0 if z.imag >= 0 else T))), s.solve(z, Q[j - 1], True), s.solve(z, Q[j - 1], False)]; best = (-1, None)
+            z = s.Z[j]; b = z.imag * T; best = (-1, None)      # the integral operators are used only in directions in which they do not overflow
+            cand = [np.exp(1j * z * (s.x - (0 if b >= 0 else T)))] + ([s.solve(z, Q[j - 1], True)] if b > -40 else []) + ([s.solve(z, Q[j - 1], False)] if b < 40 else [])
             for f in cand:
                 f = f / s.nrm(f); g = f - (Q[:j].conj() * s.w @ f) @ Q[:j]; r = s.nrm(g)
                 if r > best[0]: best = (r, g)

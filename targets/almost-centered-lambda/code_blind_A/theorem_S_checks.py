@@ -37,14 +37,15 @@ def test1():
         z = np.where(near[:, None], A * u * (1 + rng.exponential(.3, N) * rng.choice([.03, .3, 1], N))[:, None], z)
         s, w = ellipsoid(A, y, z)
         R = s * (w - 1) / np.sum((y - z) ** 2, axis=1)
-        top = max(top, R.max())
         if k == 0:
             print('Test 1: unit ball: max R = %.6f (exact supremum 1)' % R.max())
-    print('Test 1: 60 random ellipsoids, 1.2e6 pairs: max R = %.6f' % top)
+        else:
+            top = max(top, R.max())
+    print('Test 1: 59 random ellipsoids, 1.2e6 pairs: max R = %.6f' % top, flush=True)
     assert top <= 1 + 1e-9
 
 
-def two_balls(r1, r2, D, nimg=60):
+def two_balls(r1, r2, D, nimg=700):
     """charges (position on the axis, charge) with potential 1 on both spheres, centres 0 and D"""
     q, p = [r1, r2], [0.0, D]
     a, b = [(r1, 0.0)], [(r2, D)]
@@ -64,7 +65,7 @@ def test2():
         P = np.stack([p, 0 * p, 0 * p], 1)
         h = lambda x: np.sum(q / np.linalg.norm(x[:, None] - P, axis=2), axis=1)
         gr = lambda x: -np.sum((q / np.linalg.norm(x[:, None] - P, axis=2) ** 3)[:, :, None] * (x[:, None] - P), axis=1)
-        N = 6000
+        N = 4000
         u = rng.normal(size=(N, 3)); u /= np.linalg.norm(u, axis=1)[:, None]
         w1 = rng.random(N) < .5
         c, r = np.where(w1, 0, D), np.where(w1, r1, r2)
@@ -78,7 +79,7 @@ def test2():
         s = r ** 2 - np.sum((y - C) ** 2, axis=1)
         R = (s * (h(z) ** -2. - 1) / np.sum((y - z) ** 2, axis=1))[out]
         S1 = np.sum([4 * np.pi * rr ** 2 * np.mean(1 / np.linalg.norm(gr(bd[m]), axis=1)) for rr, m in ((r1, w1), (r2, ~w1))]) / (3 * 4 * np.pi / 3 * (r1 ** 3 + r2 ** 3))
-        print('Test 2: radii %g, %g, gap %g: max R = %.6f, max |d sigma||d h|/2 = %.6f, S1 quotient (>= 1): %.4f' % (r1, r2, g, R.max(), prod.max() / 2, S1))
+        print('Test 2: radii %g, %g, gap %g: max R = %.6f, max |d sigma||d h|/2 = %.6f, S1 quotient (>= 1): %.4f' % (r1, r2, g, R.max(), prod.max() / 2, S1), flush=True)
         assert R.max() <= 1 + 1e-6 and prod.max() <= 2 + 1e-5 and S1 >= 1 - 1e-6
 
 

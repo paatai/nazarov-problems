@@ -47,7 +47,7 @@ Hence, for every n ≥ 1 and 1 < p < ∞, **λ·p/(p−1) ≤ inf_f ‖M_λf‖_
 
 The lower bound follows as for λ = 1 (M_λf ≥ f a.e., multiply by pt^{p−2}, integrate). The upper bound: M_λ ≤ M₁. ∎
 
-*Remarks.* (a) So the best constant tends to p/(p−1) as λ → 1, uniformly in the dimension. The constructor's remark (§8, 2) has λⁿ instead of λ. Item (vi) of the sheet has, for every body, γ_n(λ) instead of λ, and γ_n(λ) → λ/(1+λ) as n → ∞.
+*Remarks.* (a) So the best constant tends to p/(p−1) as λ → 1, uniformly in the dimension. The constructor's remark (§8, 2) has λⁿ instead of λ. Item (vi) of the sheet has, for every body, γ_n(λ) instead of λ, and γ_n(λ) → λ/(1+λ) as n → ∞; for small n and small λ, γ_n(λ) is larger than λ (n = 2: λ < 0.4). So for balls the infimum is at least max(λ, γ_n(λ))·p/(p−1).
 (b) The bound is larger than 1 only for p < 1/(1−λ); for the other p see item (viii) of the sheet (balls, every p, constant not explicit).
 (c) *The order 1/λ is optimal among constants that do not depend on n.* Let n ≥ 3, f(x) = |x|^{2−n}. Then M_λf = c f with c ≤ (1+λ)^{n−1}: let |x| = 1 and |x−a| ≤ λr. If r ≤ |a|, then |a| ≥ 1/(1+λ) and ⟨f⟩_{B(a,r)} = |a|^{2−n} ≤ (1+λ)^{n−2}. If r > |a|, then ⟨f⟩_{B(a,r)} = r^{2−n}(1+½(n−2)(1−|a|²/r²)); write r = ρ/(1+λ), ρ ≥ 1; from |a| ≥ 1−λr one gets 1−|a|²/r² ≤ 2(1+λ)(ρ−1), and ρ^{n−2} ≥ 1+(n−2)(ρ−1) gives ⟨f⟩_{B(a,r)} ≤ (1+λ)^{n−1}. The set {M_λf > t} is a ball, and ∫_{M_λf>t}f = (n/(2c))·t|{M_λf > t}|. For λ = 1/n the factor is at least n/(2e) = 1/(2eλ).
 (d) For n = 1 a single interval gives the better constant 2/(1+λ): if (0,ℓ) is a component of U, use the interval with centre ℓλ/(1+λ) and half length ℓ/(1+λ). For n = 2 and a ball U one ball gives (2/(1+λ))² ≤ 1/λ. The sharp constants for λ < 1 are open.
@@ -75,3 +75,4 @@ For cubes C(K) = ∞, in accordance with item (ii) of the sheet. By item (vii) o
 
 `code_record/check_formula.py`, output `.txt` (plane; an irregular region with two holes on a 900×900 grid, exact distance transform, five-point Laplacian of ψ, exact lens and arc formulas): the two sides of (1) agree within 1.6 per cent (grid error) for s = 0.5, 1, 1.25, 1.6, 2.5, 6 and five discs, some of them partly outside U; m(U)/|U| = 1.003; Lemma B2 holds with room.
 `code_record/gamma_q.py`: γ(1.8) = 1.31, γ(1.9) = 1.13, γ(2.1) = 1.12, γ(2.2) = 1.24, γ(3) = 2.30, γ(4) = 3.73.
+`code_record/check_lq.py` (plane, a square with seven points removed, 360×360 grid, 300 test points): for q = 1.5, 2, 4, 8 the divergence of the nearest-point map is nonnegative, m_K(U)/|U| = 1.006, and the coverage by the bodies a+d(a)K stays between 1/γ(q) and γ(q), with room for q ≠ 2.

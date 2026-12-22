@@ -1,0 +1,11 @@
+
+Numerical test of Lemma L and of the iteration in Section 6 of constructor_A.md (evidence only, double precision).
+
+Part 1.  The operator of Lemma L for the loops of varphi_0 (tau, sigma = +-, frequencies k, j <= J):
+         G_k^sigma(g) = e^{2 pi k h_sigma} int V_1(y_sigma(x)) e^{-2 pi i k x} dx  must be  -2 pi i (1 + O + S) g.
+         Printed: the l^1 norms of the two blocks "own loop" (minus identity) and "other loop" (+ -> -, - -> +),
+         the norm of O + S, and the prediction exp(-2 pi m_1), exp(-2 pi m_2) with m_i from (4.2).
+Part 2.  The Newton iteration: varphi^{j+1} = varphi^j + V_1', V_1 with poles on the two arcs, one function for both signs.
+         Printed: max |splitting of the connection sigma| for sigma = + and -, before and after each step.
+         Finally the body: R from (3.1), chords from the geometry (root finding), for K and its rotation by varpi.
+

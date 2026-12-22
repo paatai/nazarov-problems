@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of N069 for three points (target `skeleton-sphere-three`)
 
-Audited file: `constructor_A.md`, md5 a56c0b9b976a8549686a8533915d2cb6 (checked before and after the audit). Read completely, every formula and every sign recomputed. Also read: `paper/sphere-skeletons/main.tex`, Sections 1–4, 8, 10 (md5 1b3e96fe8ac357b976d45b2a1213bb2e); the claims and Sections 1–4 of `targets/skeleton-sphere-pendant/constructor_A.md`; the sheet N069. Not opened: every `blind_*` file and `code_blind_A/`. Scripts and outputs: `code_audit_A/`.
+Audited file: `constructor_A.md`, md5 a56c0b9b976a8549686a8533915d2cb6 (checked before and after the audit). Read completely, every formula and every sign recomputed. Also read: `paper/sphere-skeletons/main.tex`, Sections 1–4, 8, 10 (md5 1b3e96fe8ac357b976d45b2a1213bb2e); the claims and Sections 1–4 of `targets/skeleton-sphere-pendant/constructor_A.md`; the sheet N069. Not opened: every `blind_*` file and `code_blind_A/`. Scripts and outputs: `code_audit_A/`. Audit of 22 December 2026, 01:00–02:04 PT.
 
 ## 1. Verdict
 | Claim | Verdict |
@@ -77,7 +77,7 @@ Own programs. Critical points: roots of a polynomial of degree 5. Both descendin
 | nearly equilateral | 2074 | 326 / 474 | 0 |
 | a pair within 10^{−5}–10^{−1} of antipodal | 1600 | 800 / 0 | 0 |
 
-*Runs in double precision* (`three_check.py`). A first run with 8800 triples, among them 3200 uniform ones with 6531 saddles and 131 with two maxima (4.1 %; the paper has 4.2 %), gave no violation of Theorem 1 or Theorem 2. Its log was overwritten; `three_check.log` belongs to a smaller run of the corrected program: @@SMALL@@
+*Runs in double precision* (`three_check.py`). A first run with 8800 triples, among them 3200 uniform ones with 6531 saddles and 131 with two maxima (4.1 %; the paper has 4.2 %), gave no violation of Theorem 1 or Theorem 2 (181 nearly colliding triples without a conclusion). Its log was overwritten; `three_check.log` belongs to a smaller run of the corrected program: 1100 triples, 2276 saddles, no violation of any tested statement, 22 nearly colliding triples without a conclusion.
 
 *A false alarm, for the record.* In the first run the program reported 42 violations of Lemma 3 and 82 wrong signs for two nearly colliding points. They were rounding errors of my program: there the opposite side passes the saddle at a distance of about 10^{−9}, and arccos(q_k·p) returns 0. With 40 digits Lemma 3 holds in all 2376 tests of a separate sample of this kind, while the arccos formula fails in 74 of them. The program now uses the chord.
 

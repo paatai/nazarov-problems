@@ -1,29 +1,65 @@
-check f=1: [0.99999999 1.         0.99999999]
-check min(1,1/|x|) at d=5, r=3 (harmonic there): 0.1999999989 (exact 0.2)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:15: RuntimeWarning: overflow encountered in power
+  return np.where(t < 1, np.minimum(t, 1)**e1/e1, 1/e1+(np.maximum(t, 1)**e2-1)/e2)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:17: RuntimeWarning: invalid value encountered in subtract
+  d = np.maximum(d, 1e-7*r); lo, hi = np.abs(d-r), d+r; D = [s.J(k, hi)-s.J(k, lo) for k in (1, 2, 3)]
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: overflow encountered in multiply
+  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: divide by zero encountered in divide
+  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: overflow encountered in divide
+  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: invalid value encountered in multiply
+  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: invalid value encountered in add
+  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: overflow encountered in power
+  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:18: RuntimeWarning: invalid value encountered in subtract
+  v = 3/(4*d*r**3)*((r*r-d*d)*D[0]+2*d*D[1]-D[2]); return v+np.where(r > d, 3/r**3*s.J(2, np.maximum(r-d, 0)), 0)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:46: RuntimeWarning: overflow encountered in exp
+  h = c*lam; P = Pw(1-h, 1+h); L = 6/h; X = np.exp(np.concatenate([np.linspace(-L, -6, 60), np.linspace(-5.9, 5.9, 240), np.linspace(6, L, 60)])); u = np.log(X)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:46: RuntimeWarning: divide by zero encountered in log
+  h = c*lam; P = Pw(1-h, 1+h); L = 6/h; X = np.exp(np.concatenate([np.linspace(-L, -6, 60), np.linspace(-5.9, 5.9, 240), np.linspace(6, L, 60)])); u = np.log(X)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:24: RuntimeWarning: invalid value encountered in subtract
+  r = q*np.maximum(x, SC(x)); v = avg(np.maximum(x-lam*r, 0), r)/fx; i = v > out; out = np.where(i, v, out); best = np.where(i, q, best)
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:24: RuntimeWarning: overflow encountered in multiply
+  r = q*np.maximum(x, SC(x)); v = avg(np.maximum(x-lam*r, 0), r)/fx; i = v > out; out = np.where(i, v, out); best = np.where(i, q, best)
+/home/ubuntu/.local/lib/python3.12/site-packages/numpy/lib/_function_base_impl.py:1541: RuntimeWarning: invalid value encountered in subtract
+  a = op(a[slice1], a[slice2])
+/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_audit_A/gain_3d.py:39: RuntimeWarning: invalid value encountered in multiply
+  X = np.logspace(-2, 6, 1600); P = Pw(0., 1.); u = np.log(X); tr = lambda y: np.sum((y[1:]+y[:-1])/2*np.diff(u))
+check: A_3 of 1/|x| at distance 5 (harmonic): 0.200000000000   f=1: 1.000000000000
 
-f=(1+|x|^2)^(-alpha/2): sup_x (M f/f-1)/lambda^2, the maximizing r/(1+|x|) there, and ((||M f||_p^p/||f||_p^p)-1)/lambda^2 for p=1.2*3/alpha
-alpha=0.3 lambda=0.3: sup gain/lambda^2=   0.619 at |x|=10000.00, r/(1+|x|)=0.7907; L^p gain/lambda^2 (p=12.0) = 6.719; far away |x|=1e4: 0.619
-alpha=0.3 lambda=0.1: sup gain/lambda^2=   0.961 at |x|=10000.00, r/(1+|x|)=0.5805; L^p gain/lambda^2 (p=12.0) = 8.225; far away |x|=1e4: 0.961
-alpha=0.3 lambda=0.03: sup gain/lambda^2=   1.059 at |x|=3567.69, r/(1+|x|)=0.2103; L^p gain/lambda^2 (p=12.0) = 8.664; far away |x|=1e4: 1.059
-alpha=0.3 lambda=0.01: sup gain/lambda^2=   1.086 at |x|=0.00, r/(1+|x|)=0.0013; L^p gain/lambda^2 (p=12.0) = 8.652; far away |x|=1e4: 1.068
-alpha=0.3 lambda=0.003: sup gain/lambda^2=  12.066 at |x|=0.00, r/(1+|x|)=0.0013; L^p gain/lambda^2 (p=12.0) = 6.376; far away |x|=1e4: 0.907
-alpha=0.6 lambda=0.3: sup gain/lambda^2=   1.530 at |x|=1272.84, r/(1+|x|)=0.8083; L^p gain/lambda^2 (p=6.0) = 8.097; far away |x|=1e4: 1.530
-alpha=0.6 lambda=0.1: sup gain/lambda^2=   2.935 at |x|=725.48, r/(1+|x|)=0.7734; L^p gain/lambda^2 (p=6.0) = 11.676; far away |x|=1e4: 2.935
-alpha=0.6 lambda=0.03: sup gain/lambda^2=   3.637 at |x|=2693.47, r/(1+|x|)=0.3494; L^p gain/lambda^2 (p=6.0) = 13.453; far away |x|=1e4: 3.637
-alpha=0.6 lambda=0.01: sup gain/lambda^2=   3.736 at |x|=660.59, r/(1+|x|)=0.1238; L^p gain/lambda^2 (p=6.0) = 13.680; far away |x|=1e4: 3.736
-alpha=0.6 lambda=0.003: sup gain/lambda^2=  12.048 at |x|=0.00, r/(1+|x|)=0.0013; L^p gain/lambda^2 (p=6.0) = 12.692; far away |x|=1e4: 3.692
-alpha=0.9 lambda=0.3: sup gain/lambda^2=   2.893 at |x|=10000.00, r/(1+|x|)=0.8264; L^p gain/lambda^2 (p=4.0) = 9.893; far away |x|=1e4: 2.893
-alpha=0.9 lambda=0.1: sup gain/lambda^2=   7.673 at |x|=1397.87, r/(1+|x|)=0.9228; L^p gain/lambda^2 (p=4.0) = 18.325; far away |x|=1e4: 7.672
-alpha=0.9 lambda=0.03: sup gain/lambda^2=  16.690 at |x|=1535.18, r/(1+|x|)=0.8636; L^p gain/lambda^2 (p=4.0) = 32.029; far away |x|=1e4: 16.689
-alpha=0.9 lambda=0.01: sup gain/lambda^2=  21.407 at |x|=10000.00, r/(1+|x|)=0.4554; L^p gain/lambda^2 (p=4.0) = 38.716; far away |x|=1e4: 21.407
-alpha=0.9 lambda=0.003: sup gain/lambda^2=  22.386 at |x|=960.95, r/(1+|x|)=0.1478; L^p gain/lambda^2 (p=4.0) = 39.576; far away |x|=1e4: 22.383
+(1) f=(1+|x|^2)^(-alpha/2): sup_x(M f/f-1)/lambda^2, |x| and r/(1+|x|^2)^(1/2) there; at |x|=1e4; theory for |x|^(-alpha): 5 alpha/(2(1-alpha))
+alpha=0.3 lambda=0.3:    0.619 at |x|=10000.00, r/<x>=0.7836;  |x|=1e4: 0.619;  theory 1.071
+alpha=0.3 lambda=0.1:    0.961 at |x|=10000.00, r/<x>=0.5685;  |x|=1e4: 0.961;  theory 1.071
+alpha=0.3 lambda=0.03:    1.060 at |x|=10000.00, r/<x>=0.2081;  |x|=1e4: 1.060;  theory 1.071
+alpha=0.3 lambda=0.01:    1.069 at |x|=10000.00, r/<x>=0.0730;  |x|=1e4: 1.069;  theory 1.071
+alpha=0.3 lambda=0.003:    1.071 at |x|=10000.00, r/<x>=0.0211;  |x|=1e4: 1.071;  theory 1.071
+alpha=0.6 lambda=0.3:    1.529 at |x|=10000.00, r/<x>=0.8078;  |x|=1e4: 1.529;  theory 3.750
+alpha=0.6 lambda=0.1:    2.934 at |x|=10000.00, r/<x>=0.7665;  |x|=1e4: 2.934;  theory 3.750
+alpha=0.6 lambda=0.03:    3.636 at |x|=10000.00, r/<x>=0.3568;  |x|=1e4: 3.636;  theory 3.750
+alpha=0.6 lambda=0.01:    3.736 at |x|=10000.00, r/<x>=0.1227;  |x|=1e4: 3.736;  theory 3.750
+alpha=0.6 lambda=0.003:    3.747 at |x|=10000.00, r/<x>=0.0383;  |x|=1e4: 3.747;  theory 3.750
+alpha=0.9 lambda=0.3:    2.887 at |x|=10000.00, r/<x>=0.8328;  |x|=1e4: 2.887;  theory 22.500
+alpha=0.9 lambda=0.1:    7.630 at |x|=10000.00, r/<x>=0.9239;  |x|=1e4: 7.630;  theory 22.500
+alpha=0.9 lambda=0.03:   16.694 at |x|=10000.00, r/<x>=0.8762;  |x|=1e4: 16.694;  theory 22.500
+alpha=0.9 lambda=0.01:   21.405 at |x|=10000.00, r/<x>=0.4482;  |x|=1e4: 21.405;  theory 22.500
+alpha=0.9 lambda=0.003:   22.389 at |x|=10000.00, r/<x>=0.1500;  |x|=1e4: 22.389;  theory 22.500
 
-the old test function min(1,1/|x|), p=6: L^p gain/lambda and /lambda^2 (first order does not vanish)
-lambda=0.1: 0.993  9.93
-lambda=0.03: 0.852  28.41
-lambda=0.01: 0.801  80.08
-lambda=0.003: 0.774  257.87
+(2) the old test function min(1,1/|x|), p=6: (||M f||^p/||f||^p-1)/lambda  (the first order does not vanish)
+lambda=0.1: 0.9932
+lambda=0.03: 0.8527
+lambda=0.01: 0.8020
+lambda=0.003: 0.7761
+lambda=0.001: 0.7642
 
-real	0m20.432s
-user	0m5.026s
-sys	0m0.150s
+(3) endpoint p=3: f=|x|^(-1) exp(-h|log|x||), h=c lambda: (||M f||_3^3/||f||_3^3-1)/lambda;  upper bound of Proposition 3: ((1+lambda)^3)^3-1 over lambda -> 9
+lambda=0.1: c=0.25: inf  c=0.5: 3.332  c=1.0: 3.234  c=2.0: 2.942  c=4.0: 2.524
+lambda=0.03: c=0.25: nan  c=0.5: inf  c=1.0: inf  c=2.0: 2.986  c=4.0: 2.890
+lambda=0.01: c=0.25: nan  c=0.5: nan  c=1.0: inf  c=2.0: inf  c=4.0: 3.008
+lambda=0.003: c=0.25: nan  c=0.5: nan  c=1.0: nan  c=2.0: nan  c=4.0: inf
+
+real	2m15.943s
+user	0m8.838s
+sys	0m7.098s

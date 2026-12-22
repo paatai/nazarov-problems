@@ -298,3 +298,24 @@ $C^1$. For $d>3$ take the product with $\R^{d-3}$.
 - [Tol] X. Tolsa, Comm. Pure Appl. Math. 76 (2023), 305–336; arXiv:2004.10721.
 - [Pl] A. Pliś, Bull. Acad. Polon. Sci. Sér. Sci. Math. Astronom. Phys. 11 (1963), 95–100. [Mi] K. Miller, Arch. Rational Mech. Anal. 54 (1974), 105–117.
 - [GT] D. Gilbarg, N. S. Trudinger, *Elliptic partial differential equations of second order*, Springer (standard facts only).
+
+---
+
+## Errata after the audit
+
+*Added on 22 December 2026, 02:04 PT. The version that was audited and is quoted in the reports has the md5 a2762fb7e256bba8d4102bc55e63f142; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A.md`, 01:40 PT) and the blind reconstruction of level 1 (`blind_reconstruction_A.md`, 01:54 PT) confirm all claims. No step of a proof changes. The status line at the top ("not yet audited") and the label in §11 ("claimed, audit pending") are superseded: the results are **verified**. F1–F8 are the numbers of the audit.
+
+1. **F1 (§11, step lemma).** "gives prescribed values to the coefficients of any finite set of other modes" → "gives prescribed values, *small relative to the dominating mode*, to the coefficients of any finite set of other modes" (Lemma 3 needs $|\tau|\le\vartheta$).
+2. **F2 (§11).** The homogeneous solutions *contain* the two families; they do not consist of them (there are also the labels with $m\ge1$ and $j\ge1$, and zonal and sectoral modes are special cases). The exponents of $X$ and $X'$ are in the opposite order in $K_{\pi/2-\delta}$ if $X$ is zonal, and in $K_{\pi/2+\delta}$ if $X$ is sectoral.
+3. **F3 (§§8, 11, open points).** Add: for $d=2$, a bound for $S(h)$ by the doubling indices at the scales between $R/64$ and $R/16$. (For $d\ge3$ there is none, by Theorems 1 and 2.)
+4. **F4 (§§8, 11).** The answer is also negative for quasiconvex Lipschitz domains, because this class (J. Zhu, J. Zhuge, Adv. Math. 502 (2026), 111150, Definition 1.1) contains all $C^1$ domains.
+5. **F5 (§§9, 11).** Add the reference J. M. Gallegos, *Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant*, Calc. Var. Partial Differential Equations 62 (2023), no. 4, 113; arXiv:2201.12307. Its section "Further questions" asks: "Can there exist points with vanishing order $\infty$ in $\Sigma$ in the Lipschitz case?" Theorems 1 and 2 answer: yes for every $d\ge3$, even in $C^1$ domains.
+6. **F6 (§11, bibliography).** The entry `KL25` is already on the sheet. The entries `Pl63`, `Mi74`, `Tol23` have to be cited in the text.
+7. **F7 (§7, item 4; not part of the proof).** The inequality is misprinted. Correct: $N_h(0,2^{-l})\le N_h(0,2^{-4})\prod_{i=5}^{l}(1+C\tau_i)$, where $\tau_i$ is the flatness of the boundary at the scale $2^{-i}$.
+8. **F8.** The label "verified" was to be used only after both checks; this condition is now satisfied.
+
+The remarks in `constructor_A2.md` were checked in the audit and are correct; items 1–4 there make the order of the constants in Lemma 3 and the notation in its Step 4 explicit.
+
+**Remarks of the blind reconstruction (no corrections).** (a) It suggests to state $\lim_{r\to0}\int_{B_{3r/2}}h^2/\int_{B_r}h^2=\infty$ in Theorem 1, because its own proof of Theorem 2 needs a factor smaller than $2$. The computation in §6 above needs only the factor $2$; so Theorem 2 does follow from Theorem 1 as stated. The stronger statement is true: in §5 the quotient of the integrals over $B_{\lambda r}$ and $B_r$ tends to $\infty$ for every $\lambda>1$, by the same estimate. (b) In dimension $d\ge4$ the index tends to infinity at every point of $\{y_1=y_2=0\}\cap S_{\tilde f}$. (c) "$C^1$ domain" in Corollary 3 is meant locally, near the point $0$, since $\Omega_f$ has an edge on the unit sphere; see item 7 of `constructor_A2.md` for a bounded domain whose whole boundary is $C^1$.

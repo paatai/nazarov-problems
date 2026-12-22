@@ -3,7 +3,8 @@
    gcc -O2 -o audit2 audit2.c -lm ;  ./audit2 <test> <seed> <repetitions>
    1 stability (Prop. 4.1, 5.1, p = infinity) and the steps (4.9), (4.12), (4.15);  2 Lemmas 3.1 and 7.1;
    3 Lemmas 8.1, 8.2 for several orders;  4 a path, adversarial orders (Prop. 8.3);  5 sweeps (Theorem 5);
-   6 p = 2 (Theorem 4);  7 one-step inequality in the proof of Prop. 7.2;  8 p = infinity, random order. */
+   6 p = 2 (Theorem 4);  7 one-step inequality in the proof of Prop. 7.2;  8 p = infinity, random order;
+   9 optional part: the graphs that answer the question of Gan, Peres and Zuo (|I||E|diam);  10 optional part: h = 0, stability with r|E|. */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -254,7 +255,27 @@ static void t8(int rep) {
       double E = 0; int K = 10; for (int k = 0; k < K; k++) { double f[MX]; for (int v = 0; v < G.N; v++) f[v] = v < n; long T = 0; f[n] = f[n + 1] = 0; for (;;) { int u = R(n); f[u] = mean(&G, f, u, INFP); T++; double m = 0; for (int v = 0; v < n; v++) m = fmax(m, f[v]); if (m <= 0.5) break; } E += T; }
       mx = fmax(mx, E / K / (pow(n, 3) * log(2))); } printf("p=inf, layered graphs, n=%d: max E tau(1/2)/(n^3 log 2) = %.3f\n", n0, mx); fflush(stdout); }
 }
+/* path 1..n, every vertex has its own boundary leaf with the harmonic value i/(n+1), one more inner vertex (index 0) joined to all of B.
+   g = f - h on the path; new value w: phi(a+w-g_-) - phi(a-w+g_+) + phi(w) = 0, a = 1/(n+1). */
+static void t9(int rep) {
+  double ps[3] = {2.5, 3, 4};
+  for (int q = 0; q < 3; q++) for (int n = 6; n <= 24; n *= 2) { double p = ps[q], a = 1.0 / (n + 1), e0 = 0.5 * a * fmin(1, pow(2 * (p - 1) / (n * (double)n), 1 / (p - 2))), E[3] = {0}, wmin = 1e300;
+    for (int k = 0; k < rep; k++) { double g[MX] = {0}; for (int i = 1; i <= n; i++) g[i] = e0; long t = 0; int j = 0; double tol[3] = {1e-1, 1e-3, 1e-6};
+      while (j < 3) { int i = R(n + 1); t++; if (i == 0) continue; double lo = 0, hi = fmax(g[i - 1], g[i + 1]), m = 0.5 * (g[i - 1] + g[i + 1]);
+        for (int z = 0; z < 60 && hi > 0; z++) { double w = 0.5 * (lo + hi), A = a + w - g[i - 1], B = a - w + g[i + 1], v = pow(B, p - 1) * expm1((p - 1) * log1p((A - B) / B)) + pow(w, p - 1); if (v > 0) hi = w; else lo = w; }
+        double w = 0.5 * (lo + hi); if (m > 0) wmin = fmin(wmin, w / m); g[i] = w; double mx = 0; for (int u = 1; u <= n; u++) mx = fmax(mx, g[u]); while (j < 3 && mx <= tol[j] * e0) E[j++] += (double)t / rep; } }
+    double I = n + 1, Ed = 3 * n + 3, N = 2 * n + 3; printf("p=%g n=%d: E tau/(n^3 log(eta/eps)) = %.3f %.3f %.3f (claimed >= 1/14); min w/mean = %.4f (claimed >= %.4f); E tau/(|I||E| diam log(N/eps)) = %.3f, limit for eps -> 0 about %.3f\n", p, n,
+      E[0] / (pow(n, 3) * log(1e1)), E[1] / (pow(n, 3) * log(1e3)), E[2] / (pow(n, 3) * log(1e6)), wmin, 1 - 1.0 / (n * n), E[2] / (I * Ed * 4 * log(N / (e0 * 1e-6))), (E[2] - E[1]) / log(1e3) / (I * Ed * 4)); fflush(stdout); }
+}
+static void t10(int rep) {
+  double ps[5] = {2, 2.5, 3, 5, 8};
+  for (int q = 0; q < 5; q++) { double p = ps[q], mx = 0; int cnt = 0; for (int r = 0; r < rep; r++) { Graph G; double F[MX], s[MX]; if (r % 4 == 3) gamma1(&G, 3 + R(12), 2 + R(8)); else randgraph(&G, 13); int n = G.n;
+      double lam = 0.01; for (int v = 0; v < G.N; v++) F[v] = 0; for (int v = 0; v < n; v++) { s[v] = U() < 0.8 ? lam : lam * U(); F[v] = lam; } if (!solve(&G, F, s, p)) continue; cnt++;
+      int di[MX], ch = 1; for (int v = 0; v < G.N; v++) di[v] = v < n ? 1 << 20 : 0; while (ch) { ch = 0; for (int v = 0; v < n; v++) for (int i = 0; i < G.deg[v]; i++) if (di[G.nb[v][i]] + 1 < di[v]) { di[v] = di[G.nb[v][i]] + 1; ch = 1; } }
+      int rr = 0; double m = 0; for (int v = 0; v < n; v++) { rr = rr > di[v] ? rr : di[v]; m = fmax(m, F[v]); } mx = fmax(mx, m / (lam * rr * G.m)); }
+    printf("h=0, p=%g: max F/(r |E| lambda) = %.3f (%d graphs)\n", p, mx, cnt); fflush(stdout); }
+}
 int main(int c, char **v) {
   int t = atoi(v[1]), seed = c > 2 ? atoi(v[2]) : 1, rep = c > 3 ? atoi(v[3]) : 100; for (int i = 0; i < 20 + seed; i++) U(); S += 7919ULL * seed; for (int i = 0; i < 20; i++) U();
-  if (t == 1) t1(rep); if (t == 2) t2(rep); if (t == 3) t3(rep); if (t == 4) t4(); if (t == 5) t5(rep); if (t == 6) t6(rep); if (t == 7) t7(rep); if (t == 8) t8(rep); return 0;
+  if (t == 1) t1(rep); if (t == 2) t2(rep); if (t == 3) t3(rep); if (t == 4) t4(); if (t == 5) t5(rep); if (t == 6) t6(rep); if (t == 7) t7(rep); if (t == 8) t8(rep); if (t == 9) t9(rep); if (t == 10) t10(rep); return 0;
 }

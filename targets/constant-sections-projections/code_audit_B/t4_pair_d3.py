@@ -1,5 +1,5 @@
 """An explicit pair: K_1 with exact double contact at y0 (found by a linear program), K_2 by Gauss-Newton iteration.
-arguments: d y0 eps c0 J amp K"""
+arguments: d y0 eps c0 J amplitudes K kap/kap0"""
 import numpy as np, sys, time, pickle
 from pair import *
 t0 = time.time()
@@ -8,9 +8,9 @@ ac, g = choose(d, y0, K, c0); m = (d-2)/2; kap0 = m*g/c0/(1-y0)
 H, x0, v, f = exact_contact(d, ac, y0, eps)
 print('d=%d, H_1 = 1+eps a, deg a=%d, eps=%.2f, y0=%.2f, contact defects %.1e %.1e, x0=%.8f, g=%.4f, flatness constant kappa0=%.3f' % (d, 2*K+1, eps, y0, f[0], f[1], x0, g, kap0))
 yy = np.linspace(-1, 1, 4001); p, q, X = pqX(ChebH(H), yy); print('K_1: p in [%.3f,%.3f], q in [%.3f,%.3f]' % (p.min(), p.max(), q.min(), q.max()))
-pr = Pair(H, d, y0, .5*kap0, J=J)
-nx = int(1.7*J); s = (1-np.cos(np.pi*(np.arange(nx)+.5)/nx))/2; zz = y0+(1-y0)*(.012+.988*s)
-xs = np.array([pr.L.x_of(z) for z in zz]); sc = pr.rowscale(zz)
+pr = Pair(H, d, y0, float(sys.argv[8])*kap0 if len(sys.argv) > 8 else .5*kap0, J=J)
+nx = int(1.7*J); s = (1-np.cos(np.pi*(np.arange(nx)+.5)/nx))/2; zz = y0+(1-y0)*(.02+.98*s)
+xs = np.array([pr.L.x_of(z) for z in zz]); sc = pr.rowscale(zz)+1e-6
 yp = np.array([pr.L.at_x(x)[1] for x in xs]); print('T(z)-z on (y0,1): min %.1e (z=%.3f), max %.2e;  nu(y0)=%.5f' % ((yp-zz).min(), zz[np.argmin(yp-zz)], (yp-zz).max(), pr.L.T_nu(y0)[1]))
 tau0 = np.array([pr.tau(x) for x in xs]); M0 = np.array([pr.M(x, t) for x, t in zip(xs, tau0)])
 print('setup %.0f s; %d collocation points, %d unknowns' % (time.time()-t0, nx, J), flush=True)
@@ -22,8 +22,8 @@ for amp in amps:
         if it == 0:
             sv = np.linalg.svd(Jm); print('singular values of the scaled linearization:', ' '.join('%.1e' % a for a in sv[1][:2]), '...', ' '.join('%.1e' % a for a in sv[1][-5:]))
         A = np.vstack([Jm, pr.end]); rhs = np.append(-r/sc, amp-pr.end@c)
-        dc = np.linalg.lstsq(A, rhs, rcond=1e-14)[0]; c = c+dc
-        print('  iteration %d: max |M_zeta-M_1| = %.2e, step %.1e, zeta(1) = %.4f, max|zeta| = %.4f   (%.0f s)' % (it, np.max(np.abs(r)), np.max(np.abs(pr.Phi@dc)), pr.end@c, np.max(np.abs(pr.Phi@c)), time.time()-t0), flush=True)
+        dc = np.linalg.lstsq(A, rhs, rcond=1e-13)[0]; c = c+dc
+        print('  iteration %d: max |M_zeta-M_1| = %.2e, step %.1e, E(1) = %.2e, max|zeta| = %.4f   (%.0f s)' % (it, np.max(np.abs(r)), np.max(np.abs(pr.Phi@dc)), pr.end@c, np.max(np.abs(pr.Phi@c)), time.time()-t0), flush=True)
         if it and np.max(np.abs(pr.Phi@dc)) < 1e-12: break
 pr.set(c); pickle.dump((H, d, y0, pr.kap, J, c, x0), open('/tmp/n109B/pair_d%d_J%d.pkl' % (d, J), 'wb'))
 idx = [int(i) for i in np.linspace(0, len(pr.g)-1, 15)]

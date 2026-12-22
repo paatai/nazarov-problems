@@ -147,7 +147,33 @@ $$l(h):=\pi\sqrt{1-h}\,\big(\tfrac h4-0.136\overline6\big)<q(h):=h\sqrt{1+h}\,\b
 $q>0$ on $(0,1]$, and $l\le0$ for $h\le0.5466$. $l$ has its maximum $0.0923$ at $h=0.8489$ and decreases afterwards. $q'/q=\frac1h+\frac1{2(1+h)}-\frac1{1.16-h}$ changes sign once, from $+$ to $-$. So on $[0.5466,0.9]$: $q\ge\min(q(0.5466),q(0.9))=0.107>0.0923$; on $[0.9,0.95]$: $l\le l(0.9)=0.0878<0.0928=q(0.95)$; on $[0.95,1]$: $l\le l(0.95)=0.0709<0.0754=q(1)$. $g$ extends continuously to $[0,1]$ with $g(0)=\frac38$, $g(1)=\frac12$, so the supremum is the maximum over a compact interval and is $<0.58$. By Step 5 (i), $c_3\ge e_3=\frac{3\pi}{16}>0.589$. $\square$
 
 ## 8. Numerical checks
-In progress (code in `code_blind_A/`).
 
-## 9. Literature
-Not searched yet (rule: only after the proofs are written).
+Floating point; used as tests only, no proof above depends on them. Code in `code_blind_A/`.
+
+- `constants.py`: $c_2,c_3,c_4,c_5,c_{10}=0.4278734,\,0.5970825,\,0.6896416,\,0.7481239,\,0.8719470$, in agreement with the statement; $c_d>e_d>f_d$ for $d=2,\dots,12,20,50,100,300$; $\Psi<0$ on a grid of $(0,\sigma_0)$ for $d=2,3,4,6,10,30$; maximum of $g(h)$ in Proposition 6: $0.56692$ at $h=0.9115$.
+- `check_formulas.py`: (4.2), the formulas for $T_1$, $T_2$, $\partial_\sigma X_\sigma$, the bound of $\Psi'$, the second moments and the polynomial of Step 5 (i), and the lower bound for $c_d$ in Section 5: all confirmed.
+- `test_random.py`: 5319 polytopes in dimensions 2 to 5 (hulls of random points, simplices, needles, cones, the wedges of Section 2, the prisms of Section 3, caps); centroid from a triangulation, incentre by linear programming, circumball by an exact algorithm; no run failed. Largest quotient left side / right side:
+
+| $d$ | Thm 1 (a) | (b) | (c) | Thm 2, $R$ | Thm 2, diam | Thm 4 |
+|---|---|---|---|---|---|---|
+| 2 | 0.992 | 0.992 | 0.992 | 0.995 | 0.995 | 0.729 (cap) |
+| 3 | 0.988 | 0.912 | 0.911 | 0.989 | 0.989 | 0.701 (cone) |
+| 4 | 0.987 | 0.922 | 0.920 | 0.987 | 0.987 | 0.769 (cone) |
+| 5 | 0.983 | 0.926 | 0.922 | 0.984 | 0.984 | 0.812 (cone) |
+
+  The stronger inequalities of Sections 2 and 3 were never violated. Theorem 1 (d) follows from (b) and was not tested separately.
+- `test_contact.py`, Theorem 3 with random contact points (630 bodies): largest (height of $g$)$/c_d$ $=0.990,\,0.763,\,0.537$ for $d=2,3,4$. Hill climbing for $d=3$, $\sigma=0$: up to $0.984$ for $P=\{\pm e_1\}$ and $0.715$ for an equilateral triangle $P$. The bodies $K_\varepsilon$ of Section 4 with $\varepsilon=0.3,\,0.1,\,0.03,\,0.01$: $0.958,\,0.995,\,0.9995,\,0.9999$ for $d=3$ and for $d=4$; the analogous bodies with $\sigma=0.05,\,0.2,\,0.4$, $\varepsilon=0.01$: $0.969,\,0.874,\,0.734$ ($d=3$) and $0.979,\,0.915,\,0.813$ ($d=4$). Lemma 2: smallest quotient $1.297$ ($n=2$), $2.135$ ($n=3$).
+
+**Two defects of my tests, both repaired.** (1) The first run reported the quotient $1.347$ for Theorem 4 in the family "cones, $d=2$". The generator had produced triangles with two equal base points, that is, bodies of area $0$. Genuine triangles give at most $0.577$. (2) The generator of contact sets waited for three random vectors of $\mathbb R^3$ to be coplanar and did not terminate; such sets are now drawn in a random plane.
+
+## 9. Literature (searched 01:45–02:00 PT, after Sections 1–7 had been saved)
+
+Web search, the arXiv interface, zbMATH, lists of citing papers. No search showed text from a copy of this repository.
+
+- **Centroid and circumcentre, plane: known.** Yu. G. Dutkevich, Mat. Zametki 19 (1976), 161–164 (Math. Notes 19 (1976), 97–99) and P. R. Scott, Quart. J. Math. Oxford (2) 40 (1989), 111–117, proved the sharp bound $|g-o|\le\frac{2z}3R$, $2z\arccos z+z^2=2\sqrt{1-z^2}$, for all planar convex bodies, with a truncated half-disc as the only extremal body. For $d=2$ the equation of $c_2$ with $h=z$ is the same equation, so $c_2=\frac{2z}3=0.427873\ldots$ and $C_2=c_2$. (I saw the abstract of the first paper and the statement as quoted in an appendix of S. S. Dragomir and G. Keady, report of 1998 on Hadamard's inequality and the torsion problem; not the two proofs.) Relative to the diameter: H. G. Eggleston, Compositio Math. 21 (1969), 125–136.
+- **Centroid and circumcentre, $d\ge3$:** no result found. The paper arXiv:2305.15646 (Discrete Comput. Geom. 73 (2025), 1016–1036), on the centroids of a planar body and of its boundary, quotes only the two planar results for this pair and says that many natural questions of this type are open even in the plane.
+- **Centroid and incentre; Steiner point and incentre:** nothing found, in any dimension. (One automatic summary of a search claimed $|g-i|\le\frac{d-1}d\,r$ without a source. This is false: see the wedges of Section 2.)
+- **Incentre and circumcentre:** $|i-o|\le R-r$ is standard; for triangles and tetrahedra there are the relations of Euler and of Grace and Danielsson. A bound relative to the diameter was not found. Close to the proof of Theorem 2 are sharp lower bounds of $r$ in terms of $\operatorname{diam}$ and $R$: L. Santaló (1961) for $d=2$, R. Brandenberg, B. González Merino and M. Runge, arXiv:2509.05028, for $d=3$; according to arXiv:2606.15823 the sharp bound is unknown for $d\ge4$. Theorem 2 needs only the simple bound $r\ge(R^2-R_1^2)/R$ of Section 3.
+- M. Baronti, E. Casini and P. L. Papini, Geom. Dedicata 68 (1997), 157–168, compare centres of finite sets in normed spaces; this is a different question.
+
+**Verdict.** Known: the planar case of the pair $(g,o)$ relative to $R$, that is Theorem 3 (b) and the value of $C_d$ for $d=2$. Theorems 1 and 2, Theorems 3 and 4 for $d\ge3$, and Propositions 5 and 6 were not found.

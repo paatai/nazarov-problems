@@ -21,4 +21,4 @@ def run(q,gam,N=360):
         y=rng.uniform(-.85,.85,2); s=(np.abs(a1-y[0])**q+np.abs(a2-y[1])**q)<da**q; cov.append((ma[s]/(volK*da[s]**2)).sum())
     cov=np.array(cov)
     print('q=%.2f  negative part of div %.4f of the total, m(U)/|U| = %.4f, coverage of 300 points: min %.3f  mean %.3f  max %.3f  (allowed %.3f .. %.3f)'%(q,-ma[ma<0].sum()/ma.sum(),ma.sum()/(2-2*h)**2,cov.min(),cov.mean(),cov.max(),1/gam,gam),flush=True)
-run(2.0,1.0); run(4.0,3.7321); run(1.5,2.2966); run(8.0,10.2)
+run(2.0,1.0); run(4.0,3.7321); run(1.5,2.2966); run(8.0,10.1841)

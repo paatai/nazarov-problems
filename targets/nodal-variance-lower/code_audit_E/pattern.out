@@ -1,0 +1,5 @@
+points of L with 0<|z|<=11: 20  moduli: [np.float64(4.443), np.float64(6.283), np.float64(8.886), np.float64(9.935)]
+interpolation matrix (23, 120): singular values 15.7 .. 0.000234; residual 1.1e-11; l1 norm of coefficients 79363.69
+
+ eta   critical points in |y|<=9 | with |u|<=c (c=eta/2) | max value at corners | loop: end, length, max|y|, min|grad| off 0.3-disc
+ 0.10    23  1 at [[-0.0, 0.0]] det [-1.]   -0.0526 (n=6)   returns 16.52 6.052 0.3031  returns along [ 0.707 -0.707]

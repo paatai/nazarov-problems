@@ -5,10 +5,10 @@ no boundary bias in the mean. E = int over the window of (g^2-1).
 Predicted: slope of N against E -> c = -(l/2) nu'(l), and Var N / R^3 -> I l^2 nu'(l)^2.
 Usage: simulate_bulk.py R samples seed shifts   (shifts=1: also estimate nu' by a central difference, saved to nup.npy)
 """
-import sys, numpy as np
+import os, sys, time, numpy as np
 from scipy.ndimage import label
 R, ns, seed, shifts = float(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
-h, dl, m = 0.25, 0.05, 12.0
+h, dl, m = 0.4, 0.05, 12.0
 levels = np.array([0., .5, 1., 1.5, 2.])
 rng = np.random.default_rng(seed)
 x = np.arange(-m, R + m + h/2, h); n = len(x)
@@ -43,7 +43,8 @@ if shifts:
     se = np.array([(A[:, :, 2] - A[:, :, 0]).std(0)/np.sqrt(ns)/(2*dl*R*R) for A in (NES, NLS)])
     np.save('nup.npy', nup)
 else:
-    nup = np.load('nup.npy'); se = np.full_like(nup, np.nan)
+    while not os.path.exists('nup.npy'): time.sleep(5)
+    time.sleep(1); nup = np.load('nup.npy'); se = np.full_like(nup, np.nan)
 mid = 1 if shifts else 0
 C0 = 4*np.pi*np.sqrt(2*np.pi)
 print("R=%g samples=%d h=%g margin=%g  Var E/R^3=%.3f (limit 4I=%.3f)" % (R, ns, h, m, E.var()/R**3, 4*I))

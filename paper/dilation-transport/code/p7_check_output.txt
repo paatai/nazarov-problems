@@ -1,4 +1,4 @@
-Explicit parameters of Theorem 1.3
+Explicit parameters of Theorem 1.4
   delta=0.2: eps_delta=0.0072906656
   explicit: delta=0.2 m=0.00569583 tau=0.0175856 y0=0.154107 intervals=4540
     mu(C)^delta=0.9988582292  mu(A)=0.9984855555  gap=0.000372674  proof lower bound=1.83404e-5

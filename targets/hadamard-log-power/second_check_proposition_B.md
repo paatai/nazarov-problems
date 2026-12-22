@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second check of Proposition B (by-product for N133), `audit_hostile_A.md`, Section 7
 
-Object: `targets/hadamard-log-power/audit_hostile_A.md`, md5 f0f828fcd9bb981be9ab42e71f088a41, lines 107–116. Work: 22 December 2026, 01:17 to 01:56 PT.
+Object: `targets/hadamard-log-power/audit_hostile_A.md`, md5 f0f828fcd9bb981be9ab42e71f088a41, lines 107–116. Work: 22 December 2026, 01:17 to 02:02 PT.
 
 ## Verdict: Proposition B with (i) and (ii) is VALID. No correction in the statement or in the proof.
 
@@ -14,7 +14,7 @@ Object: `targets/hadamard-log-power/audit_hostile_A.md`, md5 f0f828fcd9bb981be9a
 | 2. β* ∈ [1,2] | Unchanged. β* is an infimum; now β = 2 itself is admissible. |
 | 3. Uniform in Λ? | Yes: Λ enters only through R(Λ) (and K). B_2 sets: log C ≤ C/\|E\|² for all E. Arcs: the true order is R/\|E\| (Section 4). |
 | 3. Further gain through N(ν)? | No: 1/ν is the exact order for the Erdős–Turán B_2 sets on arcs. |
-| 3. Further gain elsewhere? | **Yes, for special classes** (Section 5): log C ≤ C(R/\|E\|)·log(2K) for unions of K arcs, and ≤ C(R/\|E\|)·log(2N) for every E if Λ lies in an interval of length N. This removes log(R/μ) from item (3) of the sheet. Complete proofs in Section 5; so far read only by me, so **not recorded**. |
+| 3. Further gain elsewhere? | **Yes, for special classes** (Section 5): log C ≤ C(R/\|E\|)·log(2K) for unions of K arcs, and ≤ C(R/\|E\|)·log(2N) for every E if Λ lies in an interval of length N. This removes log(R/μ) from item (3) of the sheet. Complete proofs in Section 5; a second reader recomputed them line by line: VALID. **Not on the sheet**, because nobody has reconstructed them from the statement alone. |
 | 4. Recorded | Sheet N133 with a complete proof, index entry, openness line, log, progress (list at the end). |
 
 ## Statement
@@ -111,6 +111,8 @@ After reading the printed proof I replaced two parts of Section 1. This version 
 
 The result is log C(E,Λ) ≤ CΣ_jN(ν_j/2)(N(ν_j/2) + log(2/ν_j)), slightly better than Proposition B.
 
+The text on the sheet was recomputed line by line by a second reader (verdict of 22 December 2026, 02:01 PT): Steps 1–4 VALID, no gap; only changes of wording, all carried out. His numerical tests (evidence only): the inequality for one arc in Step 1 on 413 random examples, and |U∖E|/|B| on 2383 random sets (at least 2/3; the proof needs 1/21).
+
 ## 2. The printed proof, line by line
 
 The paper is `paper/rademacher-fourier-exponent-two/main.tex`, md5 06a8f24b5fdd29a4c37ce44152befcec. It is used with Ω = one point, ζ_m = 1, b = 0, so X = L²_Λ.
@@ -156,31 +158,31 @@ The statement "Definition 2.1 with N(|E'|) in place of D log(2/|E'|)" is used fo
 
 ## 5. Further gain for special classes (not recorded on the sheet)
 
-Found while I answered question 3. The proofs are complete, but they have been read only by me; they need a check of their own before they are used. "Step 1, 2, 4" are the steps of the proof on the sheet N133.
+Found while I answered question 3. A second reader recomputed both proofs line by line (verdict of 22 December 2026, 02:01 PT): VALID, no gap; his suggestions on wording are carried out here. Nobody has reconstructed the propositions from the statements alone, so they are not recorded on the sheet. "Step 1, 2, 4" are the steps of the proof on the sheet N133.
 
 **Proposition 1.**
 (a) If E is a union of at most K arcs, |E| > 0, then log C(E,Λ) ≤ C·(R/|E|)·log(2K).
 (b) If Λ lies in an interval of length N ≥ 1, then log C(E,Λ) ≤ C·(R/|E|)·log(2N) for every measurable E, |E| > 0.
 
-*Proof.* (a) We may assume E ≠ 𝕋. Let ℓ_0 = |E|/(2K), and let F_0 be the union of the components of E of length at least ℓ_0. Then |F_0| ≥ |E|/2 and C(E,Λ) ≤ C(F_0,Λ).
-*One step.* Let F ≠ 𝕋 be a finite union of disjoint closed arcs of length at least ℓ, 0 < ℓ < 1. Let f ∈ L²_Λ, I = ∫_F|f|², n = ⌊8R/|F|⌋ (so n ≥ 8). For s_0,…,s_n ∈ [0,ℓ/2] the set E' = ∩_k(F − s_k) contains [a, b−ℓ/2] for every component [a,b] of F, so |E'| ≥ |F|/2. By Step 4 it has a subspace V with dim V ≤ 4R/|E'| ≤ 8R/|F|, hence dim V ≤ n, and as in Step 2 there is a unit vector a with ‖Σa_kv_{s_k}‖² ≤ κ² := 4(n+1)I/|F|. So the hypothesis of Step 1 holds with δ = ℓ/8. For every end point of every component take the arc of length ℓ/8 with this midpoint. At least half of it lies in F. No point lies in three of these arcs, because the two end points of one component have distance at least ℓ (measured inside the component). By Step 1, and because 1/|F| ≤ n+1,
+*Proof.* (a) We add the end points of the arcs to E and assume E ≠ 𝕋. Let ℓ_0 = |E|/(2K), and let F_0 be the union of the components of E of length at least ℓ_0. Then |F_0| ≥ |E|/2 and C(E,Λ) ≤ C(F_0,Λ).
+*One step.* Let F ≠ 𝕋 be a finite union of disjoint closed arcs of length at least ℓ, 0 < ℓ < 1. Let f ∈ L²_Λ, f ≠ 0, I = ∫_F|f|², n = ⌊8R/|F|⌋ (so n ≥ 8). For s_0,…,s_n ∈ [0,ℓ/2] the set E' = ∩_k(F − s_k) contains [a, b−ℓ/2] for every component [a,b] of F, so |E'| ≥ |F|/2. By Step 4 it has a subspace V with dim V ≤ 4R/|E'| ≤ 8R/|F|, hence dim V ≤ n, and as in Step 2 there is a unit vector (α_0,…,α_n) with ‖Σα_kv_{s_k}‖² ≤ κ² := 4(n+1)I/|F|. So the hypothesis of Step 1 holds with δ = ℓ/8. For every end point of every component take the arc of length ℓ/8 with this midpoint. At least half of it lies in F. No point lies in three of these arcs: otherwise three end points would lie on an arc of length ℓ/8, but one of the two intervals between the middle one and its neighbours is a whole component of F, of length at least ℓ. By Step 1, and because 1/|F| ≤ n+1,
 
     ∫_{F⁺}|f|² ≤ I + C^n(I + κ²) ≤ C^n I,   F⁺ = {x : dist(x,F) ≤ ℓ/16}.
 
 F⁺ is 𝕋 or a finite union of disjoint closed arcs of length at least (9/8)ℓ.
 *Iteration.* F_{i+1} = F_i⁺, ℓ_i = (9/8)^iℓ_0. As long as F_i ≠ 𝕋, |F_i| ≥ max(|E|/2, ℓ_i), so F_i = 𝕋 for some i. Therefore
 
-    log C(E,Λ) ≤ CΣ_i R/|F_i| ≤ (C R/|E|) Σ_{i≥0} min(1, K(8/9)^i) ≤ (C R/|E|) log(2K).
+    log C(E,Λ) ≤ C Σ_{i: F_i ≠ 𝕋} R/|F_i| ≤ (C R/|E|) Σ_{i≥0} min(1, K(8/9)^i) ≤ (C R/|E|) log(2K).
 
-(b) After multiplication by an exponential the spectrum lies in [0,N], so |f|² is a trigonometric polynomial of degree at most N. If it is constant, nothing is to be proved. Otherwise all its level sets are finite, so there is c such that F = {|f|² ≤ c} has measure |E|, and then ∫_F|f|² ≤ ∫_E|f|². As |f|² − c has at most 2N zeros, F is a union of at most N arcs and finitely many points. Use (a) for F. ∎
+(b) After multiplication by an exponential the spectrum lies in [0,N], so |f|² is a trigonometric polynomial of degree at most N. If it is constant, then ‖f‖² = |E|^{−1}∫_E|f|², and log(1/|E|) ≤ R/|E|. Otherwise all its level sets are finite, so there is c such that F = {|f|² ≤ c} has measure |E|, and then ∫_F|f|² ≤ ∫_E|f|². As |f|² − c has at most 2N zeros (with multiplicity), F is a union of at most N arcs and finitely many points. Use (a) for F. ∎
 
 **Proposition 2.** Let D ≥ 1, and suppose that for every E' with |E'| > 0 there is a subspace V as in Step 2 with dim V ≤ D·log(2/|E'|). Then log C(E,Λ) ≤ C(D)·log²(2/|E|).
 
-*Proof.* Let h(p) = p·log(e/p) (0 < p ≤ 1); a set with M elements has at most e^{h(p)M} subsets with at most pM elements. Choose c_0 = c_0(D) ∈ (0,1/64] with D·h(8c_0) ≤ 1/8. Repeat Step 2 with n = ⌈2D·log(4/|E|)⌉ and with δ ∈ (0,1] the largest number such that ω ≤ c_0|E| on [0,δ]; then ω ≤ 4c_0|E| on [0,4δ]. Let s_0,…,s_n ∈ [0,4δ] and let N(x) be the number of k with x+s_k ∉ E. Then ∫_E N ≤ 4c_0(n+1)|E|, so N ≤ 8c_0(n+1) on a subset of E of measure at least |E|/2. By the pigeonhole principle there is a set J ⊂ {0,…,n} with |J| ≥ (1−8c_0)(n+1) ≥ (7/8)(n+1) such that E' = ∩_{k∈J}(E−s_k) has measure at least ½|E|e^{−h(8c_0)(n+1)}. For this E' dim V ≤ D·log(4/|E|) + D·h(8c_0)(n+1) ≤ n/2 + (n+1)/8 < |J|. So there is a unit vector a, supported in J, with Σa_kv_{s_k} ⊥ V, and
+*Proof.* Let h(p) = p·log(e/p) (0 < p ≤ 1); a set with M elements has at most e^{h(p)M} subsets with at most pM elements. Choose c_0 = c_0(D) ∈ (0,1/64] with D·h(8c_0) ≤ 1/8. Let f ∈ L²_Λ, f ≠ 0, I = ∫_E|f|². Repeat Step 2 with n = ⌈2D·log(4/|E|)⌉ and with δ ∈ (0,1] the largest number such that ω ≤ c_0|E| on [0,δ]; then ω ≤ 4c_0|E| on [0,4δ]. Let s_0,…,s_n ∈ [0,4δ] and let m(x) be the number of k with x+s_k ∉ E. Then ∫_E m ≤ 4c_0(n+1)|E|, so m ≤ 8c_0(n+1) on a subset of E of measure at least |E|/2. By the pigeonhole principle there is a set Q ⊂ {0,…,n} with |Q| ≥ (1−8c_0)(n+1) ≥ (7/8)(n+1) such that E' = ∩_{k∈Q}(E−s_k) has measure at least ½|E|e^{−h(8c_0)(n+1)}. For this E' dim V ≤ D·log(4/|E|) + D·h(8c_0)(n+1) ≤ n/2 + (n+1)/8 < |Q|. So there is a unit vector (α_k), supported in Q, with Σα_kv_{s_k} ⊥ V, and
 
-    ‖Σa_kv_{s_k}‖² ≤ (2/|E'|)(n+1)I ≤ κ² := C^nI   (I = ∫_E|f|²).
+    ‖Σα_kv_{s_k}‖² ≤ (2/|E'|)(n+1)I ≤ (n+1)e^{n/2+(n+1)/8}I ≤ κ² := C^nI,
 
-So the hypothesis of Step 1 holds for all s_0,…,s_n ∈ [0,4δ]. If δ = 1, then 1−|E| ≤ c_0, and Step 1 gives ‖f‖² ≤ C^nI. If δ < 1, then |B| = ω(δ) = c_0|E|, and the set U of Step 2 satisfies |U∖E| ≥ |B|/21 = c_0|E|/21 and ∫_U|f|² ≤ C^nI. After at most C(D)·log(2/|E|) steps, each at the cost C^n with n ≤ C(D)·log(2/|E|), we arrive at ‖f‖². ∎
+because 4/|E| ≤ e^{n/2} and h(8c_0) ≤ 1/8. So the hypothesis of Step 1 holds for all s_0,…,s_n ∈ [0,4δ]. If δ = 1, then 1−|E| ≤ c_0, and Step 1 gives ‖f‖² ≤ C^nI. If δ < 1, then |B| = ω(δ) = c_0|E|, and the set U of Step 2 satisfies |U∖E| ≥ |B|/21 = c_0|E|/21 and ∫_U|f|² ≤ C^nI. Every step multiplies the measure by at least 1 + c_0/21, so after at most C(D)·log(2/|E|) steps, each at the cost C^n with n ≤ C(D)·log(2/|E|), we arrive at ‖f‖². ∎
 
 **What this means.** Proposition 1(a) contains the classical bound for one arc and replaces item (3) of the sheet, (16R/μ)log(A_1KR³/μ⁵)+…, by C(R/μ)log(2K), but without an explicit constant. Together with (i): log C(E,Λ) ≤ C(R/|E|)·min{R/|E|, log(2N)} if Λ lies in an interval of length N. Proposition 2 is Theorem 3 of `paper/rademacher-fourier-exponent-two` for Ω = one point and b = 0, with a second proof that does not use the approximate spectrum (Section 4 of that paper). So for the power 2 for Hadamard gaps, which is under a second reconstruction, only the count of the bad directions (at most D(q)·log(2/|E'|)) is needed in addition. I did not check that count here and do not claim the Hadamard case.
 

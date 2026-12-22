@@ -9,3 +9,4 @@ a=0.1 b0=0.215443 m=8 s(b0)=0.7526 alpha(b0)=1.500000 samples=20000
    8      240.516           239.735           236.305           244.408           239.795           239.418
   12      280.798           252.878           243.844           258.924           256.648           254.449
   16      319.259           251.450           244.932           257.896           262.127           252.990
+(Each of the two runs was stopped by a time limit of 900 s before the next value of n was finished.)

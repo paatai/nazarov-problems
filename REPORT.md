@@ -40,7 +40,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N010 | partial | Operator measures that embed the vector Hardy space H²(H): an abstract characterization by bounded analytic operator functions and by a curvature inequality, in every dimension | partial: an abstract characterization, of the type of the Nehari–Page theorem for vectorial Hankel operators, with constants independent of dim H; a condition on μ itself that can be tested is still not known. For a positive operator measure μ on the unit … | — |
 | N012 | solved | Is solvability of the Bellman equation necessary or sufficient? — answered for the reading of the source (viscosity sense): both for convex state spaces with additive gains, where the Bellman function is the least solution; in general necessary (if all internal moves are admissible), but a solution need not give the estimate, and the Bellman function need not be a solution | answered for the interpretation proposed in the source: the supremum in the Bellman equation is 0 and is attained at a non-zero control, in the viscosity sense for functions that are not smooth. If the admissible moves are exactly those that run inside the … | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) |
 | N013 | partial | Operators that intertwine two unitary operators up to a compact operator are overlaps of two close unitary operators; Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3 | partial: the question is open-ended; we describe the operators X for which K = XU_1 − U_2X is compact, and we disprove a conjecture of Kapustin on averaged wave operators for every rank ≥ 3. (A) If K is compact, then X is, up to a factor, the overlap J_2*J_1 … | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) |
-| N017 | partial | Two-weight L² bounds for singular integrals: characterization by A₂ and tests for all elliptic kernels on the line and for doubling measures (conditional on a preprint of 2026) | partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with \|k(x,y)\| ≥ c\|x−y\|^(−n), for example the … | — |
+| N017 | partial | Two-weight L² bounds for singular integrals: for non-degenerate kernels the tests alone characterize boundedness (on the line: tests on intervals); doubling measures with A₂ (conditional on a preprint of 2026) | partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with \|k(x,y)\| ≥ c\|x−y\|^(−n), for example the … | — |
 | N018 | disproved | Bumping only one weight in two-weight inequalities | the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N019 | solved | Bumping general measures: the A_2 condition with a power 1+ε of a logarithm of the averages gives L²(μ) → L²(ν) bounds for all Calderón–Zygmund operators; a variant contains the Orlicz bumps | solved in the form of the precise restatement, by a short combination of published results; the source fixes no notion of bump. Write ⟨σ⟩_Q = σ(Q)/\|Q\|. For arbitrary locally finite measures μ, ν on R^n every operator T_μ: L²(μ) → L²(ν) that comes from a … | — |
 | N022 | solved | Nonexistence of the Bellman function (27) for one-sided bumps | answer NO: the function B(u, v, L, A) with the properties (27) of the source, whose existence would prove the one-sided bump conjecture (N020), does not exist, even in the weakest (locally concave, integrated) reading of (27), for any δ, P, c > 0 and δ₁ < 2c, … | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) |
@@ -255,7 +255,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-122 final papers (each passed two independent paper audits), 2572 pages in total.
+122 final papers (each passed two independent paper audits), 2573 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -271,7 +271,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) | N022 | 13 | final |
 | [The Bellman equation of a dyadic estimate: necessity and sufficiency in the viscosity sense](paper/bellman-equation-viscosity/main.pdf) | N012 | 17 | final |
 | [The angular distribution of mass by Bergman functions without univalence: explicit bounds for wide sectors](paper/bergman-angular-mass/main.pdf) | N062 | 12 | final |
-| [The Marshall–Smith inequality for Bergman functions without univalence](paper/bergman-angular-mass-sectors/main.pdf) | N062 | 8 | final |
+| [The Marshall–Smith inequality for Bergman functions without univalence](paper/bergman-angular-mass-sectors/main.pdf) | N062 | 9 | final |
 | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) | N185 | 14 | final |
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
 | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) | N148 | 15 | final |
@@ -279,7 +279,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 15 | in preparation |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
-| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 13 | in preparation |
+| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 14 | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 16 | in preparation |

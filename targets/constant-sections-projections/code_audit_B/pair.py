@@ -1,5 +1,6 @@
 """Nonlinear pair by direct collocation of M_{K_zeta} = M_{K_1}; the functional equation of the paper is NOT used here.
-zeta(y) = phi(s) s^(-2(m+1)) * (Chebyshev series), s=(y-y0)/(1-y0), phi = exp(-kap(1/s-1)); p_zeta^(d-1) = p_1^(d-1) +- zeta at +-y."""
+Unknown: E(y) = phi(s) * (Chebyshev series), s=(y-y0)/(1-y0), phi = exp(-kap(1/s-1)), and zeta = D^(m+1) E (fractional derivative with
+base point y0), only as a parametrization of zeta; p_zeta^(d-1) = p_1^(d-1) +- zeta at +-y."""
 import numpy as np
 from numpy.polynomial import polynomial as P, chebyshev as C
 from lin import *
@@ -47,7 +48,7 @@ def exact_contact(d, ac, y0, eps, n=60):
 
 
 class Pair:
-    def __init__(self, coef, d, y0, kap, J=40, ng=160, nq=500):
+    def __init__(self, coef, d, y0, kap, J=40, ng=180, nq=100):
         self.b = ChebH(coef); self.L = Ends(self.b, d, 60); self.d = d; self.m = (d-2)/2; self.y0 = y0; self.kap = kap; self.J = J
         k = np.arange(ng); self.xi = np.cos(np.pi*(k+.5)/ng)[::-1]; self.g = y0+(1-y0)*(1+self.xi)/2
         self.bw = ((-1.0)**k*np.sin(np.pi*(k+.5)/ng))[::-1]
@@ -56,18 +57,32 @@ class Pair:
         for j in range(ng):
             e = np.zeros(ng); e[j] = 1; I[:, j] = C.chebval(self.xi, C.chebint(e, lbnd=-1))
         self.Int = I@Vi*(1-y0)/2
-        s = (self.g-y0)/(1-y0); r = 2*(self.m+1)
-        ph = np.exp(-kap*(1/s-1))*s**(-r); dph = ph*(kap/s**2-r/s)/(1-y0)
-        T = C.chebvander(self.xi, J-1)
-        dT = np.array([C.chebval(self.xi, C.chebder(np.eye(J)[j])) if j else 0*self.xi for j in range(J)]).T*2/(1-y0)
-        self.Phi = ph[:, None]*T; self.dPhi = dph[:, None]*T+ph[:, None]*dT
-        self.end = np.ones(J)                                  # zeta(1) = sum c_j
+        al = self.m+1; nn = int(np.ceil(al-1e-9)); fr = nn-al
+        if fr > 1e-9:
+            t, w = roots_jacobi(90, fr-1, 0); t, w = (1+t)/2, w*2.0**(-fr)/gamma(fr)
+            f = lambda k: np.array([(gg-y0)**fr*(w@self.fder(y0+t*(gg-y0), k)) for gg in self.g])
+        else: f = lambda k: self.fder(self.g, k)
+        self.Phi, self.dPhi = f(nn), f(nn+1)                    # zeta_j = D^al f_j and its derivative
+        self.end = np.ones(J)                                  # E(1) = sum c_j
         self.setq(nq); self.set(np.zeros(J))
+
+    def fder(self, y, k):
+        """k-th derivative of f_j = phi T_j at the points y (matrix)"""
+        from math import comb
+        s = (y-self.y0)/(1-self.y0); u = 1/s; kap = self.kap; pol = [np.array([1.0])]
+        for i in range(k):
+            q = pol[-1]; pol.append(P.polysub(kap*np.concatenate([[0, 0], q]), np.concatenate([[0, 0], P.polyder(q)]) if len(q) > 1 else [0.0]))
+        ph = np.exp(-kap*(u-1)); out = 0; xi = 2*s-1
+        for i in range(k+1):
+            r = k-i; E = np.eye(self.J); Dm = C.chebder(E, r, axis=0) if r else E
+            T = C.chebval(xi, Dm).T*2.0**r if Dm.shape[0] else np.zeros((len(y), self.J))
+            out = out+comb(k, i)*(ph*P.polyval(u, pol[i]))[:, None]*T
+        return out/(1-self.y0)**k
 
     def rowscale(self, z): return np.exp(-self.kap*((1-self.y0)/(z-self.y0)-1))
 
     def setq(self, nq):
-        self.xa, self.wa = roots_jacobi(nq, self.m, self.m); self.xd, self.wd = roots_jacobi(nq, self.m-1, self.m-1)
+        self.nout = nq; self.gl = {k: np.polynomial.legendre.leggauss(k) for k in (90, nq)}
 
     def interp(self, y):
         D = y[:, None]-self.g[None, :]; D[np.abs(D) < 1e-15] = 1e-15
@@ -108,15 +123,23 @@ class Pair:
             out.append(sg*y)
         return out
 
-    def quad(self, x, tau, xi):
-        yp, ym = self.ends(x, tau); h = (yp+ym)/2; y = (yp-ym)/2+h*xi
+    def quad(self, x, tau):
+        """y = mid + h sin(theta): the integrands are smooth in theta; pieces split at +-y0, Gauss-Legendre on each"""
+        yp, ym = self.ends(x, tau); h = (yp+ym)/2; mid = (yp-ym)/2
+        cut = [-np.pi/2, np.pi/2]
+        if yp > self.y0: cut.append(np.arcsin((self.y0-mid)/h))
+        if ym > self.y0: cut.append(np.arcsin((-self.y0-mid)/h))
+        cut = np.sort(cut); th = []; w = []
+        for l, r in zip(cut, cut[1:]):
+            gx, gw = self.gl[90 if (r-l) > 1.2 else self.nout]; th.append(l+(r-l)*(1+gx)/2); w.append(gw*(r-l)/2)
+        th, w = np.concatenate(th), np.concatenate(w); y = mid+h*np.sin(th); co = np.cos(th)
         p, q, X = self.pqX(y)
-        R = (x*(1-y*y)*p*p-(1-x)*(tau-X)**2)/((yp-y)*(y+ym))
-        return y, p, q, X, R, h, yp, ym
+        R = (x*(1-y*y)*p*p-(1-x)*(tau-X)**2)/(h*co)**2       # N = (y+-y)(y+y-) R
+        return y, p, q, X, R, h, co, w
 
     def D(self, x, tau):
-        y, p, q, X, R, h, *_ = self.quad(x, tau, self.xd)
-        return h**(2*self.m-1)*np.sum(self.wd*R**(self.m-1)*(tau-X)*q)
+        y, p, q, X, R, h, co, w = self.quad(x, tau)
+        return h**(2*self.m-1)*np.sum(w*co**(2*self.m-1)*R**(self.m-1)*(tau-X)*q)
 
     def tau(self, x, t0=0.0):
         t1 = t0+1e-3; f0, f1 = self.D(x, t0), self.D(x, t1)
@@ -129,16 +152,19 @@ class Pair:
 
     def M(self, x, tau=None):
         if tau is None: tau = self.tau(x)
-        y, p, q, X, R, h, *_ = self.quad(x, tau, self.xa)
-        return kappa(self.d)*x**((1-self.d)/2)*h**(2*self.m+1)*np.sum(self.wa*R**self.m*q)
+        y, p, q, X, R, h, co, w = self.quad(x, tau)
+        return kappa(self.d)*x**((1-self.d)/2)*h**(2*self.m+1)*np.sum(w*co**(2*self.m+1)*R**self.m*q)
 
     def row(self, x, tau):
-        """derivative of M in the direction of the basis functions, formula of Lemma 2.3"""
-        y, p, q, X, R, h, yp, ym = self.quad(x, tau, self.xd)
-        G = np.zeros((len(y), self.J)); n = self.d-1
-        for sg in (1, -1):
-            i = sg*y > self.y0+1e-9
-            if i.any():
-                S = self.Int@(self.Phi/(n*self.tab[sg][4]**(n-1)*self.g**2)[:, None])
-                G[i] = -sg*np.abs(y[i])[:, None]*(self.interp(np.abs(y[i]))@S)
-        return 2*self.m*kappa(self.d)*x**((3-self.d)/2)*h**(2*self.m-1)*((self.wd*R**(self.m-1)*p*q)@G)
+        """derivative of M in the direction of the basis functions (formula of Lemma 2.3), the two outer pieces separately"""
+        n = self.d-1; tot = 0
+        if not hasattr(self, 'th1'):
+            t, w = roots_jacobi(90, self.m-1, 0); self.th1, self.w1 = (1+t)/2, w*2.0**(-self.m)
+        for sg, Y in zip((1, -1), self.ends(x, tau)):
+            if Y <= self.y0+1e-12: continue
+            y = self.y0+(Y-self.y0)*self.th1; p, q, X = self.pqX(sg*y)
+            Q = (x*(1-y*y)*p*p-(1-x)*(tau-X)**2)/(Y-y)
+            S = self.Int@(self.Phi/(n*self.tab[sg][4]**(n-1)*self.g**2)[:, None])
+            G = -sg*y[:, None]*(self.interp(y)@S)
+            tot = tot+(Y-self.y0)**self.m*((self.w1*Q**(self.m-1)*p*q)@G)
+        return 2*self.m*kappa(self.d)*x**((3-self.d)/2)*tot

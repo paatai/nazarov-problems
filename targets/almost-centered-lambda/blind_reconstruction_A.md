@@ -130,7 +130,7 @@ Code and logs in `code_blind_A/`. Sanity checks only, not part of the proofs. Co
 * `radial_tests.py` ($n=3$, balls, radial non-increasing $f$, exact formula for the means).
   *Upper bound:* for $f=(1+|x|^2)^{-\beta/2}$, $p=4$, $\max(M_\lambda f/f-1)/\lambda^2$ tends to $\frac{\beta(n+2)}{2(n-2-\beta)}$ (computed at $\lambda=0.01$: 9.87, 16.9, 40.3 for $\beta=0.8,0.875,0.95$; limits 10, 17.5, 47.5).
   *Lower bound:* minimizing $\|M_\lambda f\|_p^p/\|f\|_p^p-1$ over radial profiles for $p=4$ gives $29.65\lambda^2$ and $29.92\lambda^2$ at $\lambda=0.0125$ and $0.00625$; the minimizers approach the power $|x|^{-n/p}$, for which the limit is $30\lambda^2$. For $\lambda\ge0.05$ indicator-like functions are better, and the ratio is at least $1.3\lambda^2$.
-  *$p=2<3$:* the smallest ratio is much larger than $\lambda^2$ (0.42 and 0.20 at $\lambda=0.2$ and $0.05$).
+  *$p=2<3$:* the smallest ratio found is much larger than $\lambda^2$ (0.42, 0.20, 0.13 at $\lambda=0.2,0.05,0.0125$).
 
 **Remark on the endpoint (not claimed in the statements, not proved here).** For $p=\frac n{n-2}$ the same minimization gives $1.22\lambda$ and $1.37\lambda$ at $\lambda=0.025$ and $0.0125$, while the ratio divided by $\lambda^2$ doubles. This suggests that the order at the endpoint is $\lambda$, that is, that the upper bound of Proposition 3 is sharp. A heuristic reason: with the radius $r(x)=(\mu/f(x))^{1/(n-2)}$ the weight $f^{p-1}r^2$ is constant exactly for $p=\frac n{n-2}$, so the second order loss $\int f^{p-1}r^2\Delta f$ vanishes, and only the gain of order $\lambda$ remains.
 

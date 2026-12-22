@@ -2,8 +2,8 @@
 # Random tests for Section 4 of blind_reconstruction_A.md (floating point; evidence only, not part of any proof).
 #  (1) Lemma 3: sum of 1/(m+k) over all k with T_k(A) meeting J, against |J|/(beta1*l2) + (2*l1 + 2*log(2*C3))/Lambda.
 #      T_k(A) meets J = [g1,g2] exactly when g1^(m+k) <= C3|A| and g2^(m+k) >= |A|/2.
-#  (2) Facts T1, T2: for phi(b) = A + b^m B_b with leading index k of B_b and 0 < r <= |A|/2, the set S = {b in I: |phi| <= r}
-#      is an interval of length <= 4r/(c1(m+k)|A|), and |A|/2 <= b^(m+k) <= C3|A| on S.
+#  (2) Facts T1, T2: phi(b) = A + b^m B_b with leading index k of B_b is strictly monotone, |phi'(b)| >= (m+k)|b^m B_b|, and for
+#      0 < r <= |A|/2 the set S = {b in I: |phi| <= r} has length <= 4r/((m+k)|A|), and |A|/2 <= b^(m+k) <= C3|A| on S.
 # usage: python3 count_check.py [trials1] [trials2]
 import math
 import random
@@ -34,7 +34,8 @@ def lemma3(trials, rng):
 
 
 def transversality(trials, rng):
-    bad_len = bad_T = bad_mono = 0
+    bad_len = bad_T = bad_mono = bad_der = 0
+    least = float('inf')
     worst = 0.0
     for _ in range(trials):
         b1 = rng.uniform(0.05, 0.44)
@@ -52,6 +53,11 @@ def transversality(trials, rng):
                 v = v * b + e
             return b ** (m + k) * (1 - b) * v
 
+        def df(b):
+            v = sum(e * b ** i for i, e in enumerate(eps))
+            dv = sum(i * e * b ** (i - 1) for i, e in enumerate(eps) if i)
+            return b ** (m + k - 1) * ((m + k) * (1 - b) * v + b * (-v + (1 - b) * dv))
+
         b0 = rng.uniform(b1, b2)
         A = -f(b0)
         r = abs(A) / 2 * 10 ** rng.uniform(-3, 0)
@@ -61,6 +67,9 @@ def transversality(trials, rng):
         grid = [b1 + (b2 - b1) * i / 200 for i in range(201)]
         vals = [sgn * f(b) for b in grid]
         bad_mono += any(y <= x for x, y in zip(vals, vals[1:]))
+        ratio = min(sgn * df(b) / ((m + k) * abs(f(b))) for b in grid[::20])
+        least = min(least, ratio)
+        bad_der += ratio < 1
 
         def solve(level):  # b in I with sgn*(A+f(b)) = level, clipped to I
             lo, hi = b1, b2
@@ -77,14 +86,14 @@ def transversality(trials, rng):
             return (lo + hi) / 2
 
         s0, s1 = solve(-r), solve(r)
-        bound = 4 * r / (c1 * (m + k) * abs(A))
+        bound = 4 * r / ((m + k) * abs(A))
         worst = max(worst, (s1 - s0) / bound)
         bad_len += s1 - s0 > bound * (1 + 1e-9)
         for b in (s0, s1):
             p = b ** (m + k)
             bad_T += not (abs(A) / 2 * (1 - 1e-9) <= p <= C3 * abs(A) * (1 + 1e-9))
-    print(f"T1, T2: {trials} random configurations, violations: monotone {bad_mono}, length {bad_len}, S in T_k(A) {bad_T}; "
-          f"largest length/bound {worst:.3f}")
+    print(f"T1, T2: {trials} random configurations, violations: monotone {bad_mono}, derivative {bad_der}, length {bad_len}, "
+          f"S in T_k(A) {bad_T}; least derivative/bound {least:.3f}, largest length/bound {worst:.3f}")
 
 
 if __name__ == "__main__":

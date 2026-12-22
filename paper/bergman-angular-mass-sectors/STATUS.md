@@ -4,21 +4,21 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-Tuesday 22 December 2026, 00:48 PT.
+**Version 1.1**, Tuesday 22 December 2026, 02:04 PT (version 1: 00:48 PT). Changes: `REVISIONS.md`.
 
-- Title: "The Marshall–Smith inequality for Bergman functions without univalence". 8 pages, `amsart`.
+- Title: "The Marshall–Smith inequality for Bergman functions without univalence". 9 pages, `amsart`.
 - Target: `targets/bergman-angular-mass-2` (problem N062, recorded as solved on 22 December 2026; `AUDIT.md` there).
-- Results: Theorem 1 (every ε ∈ (0,π), every holomorphic f with f(0) = 0), Theorem 2 (weights and powers, sharp condition p(2−2ε/π) < 2+β; failure already for univalent f), Corollary 3 (the arguments of an extremal dilatation not of the form k|φ|/φ are dense; conjecture of Ortel and Smith). All three passed the hostile audit A and the blind reconstruction A.
+- Results: Theorem 1 (every ε ∈ (0,π), every holomorphic f with f(0) = 0), Theorem 2 (weights and powers, sharp condition p(2−2ε/π) < 2+β; failure already for univalent f), Corollary 3 (the essential range of an extremal dilatation κ not of the form k|φ|/φ contains the circle {|w| = ‖κ‖_∞}; so the arguments of κ are dense, which is the conjecture of Ortel and Smith). Theorems 1 and 2 and Corollary 3 for the arguments passed the hostile audit A and the blind reconstruction A; for the stronger form and the other additions of version 1.1 see below.
 
 | File | md5 |
 |---|---|
-| `main.tex` | 6847dfda9eefc9e56fadb17aa3338c85 |
-| `main.pdf` (8 pages) | 604ace1445c0a9ca22d16995487f1317 |
+| `main.tex` | 8003ab015ddbde8f7d0e783af513f408 |
+| `main.pdf` (9 pages) | 5574c715b15d2ca1b94ed245f451f3be |
 
-Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
+Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, four runs in a scratch folder; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
 
 ## Paper audits
-Both audits read draft 1 (`main.tex` c1936a1077a01b877520b88c93a67100). No statement and no proof was changed by the fixes.
+Both audits read draft 1 (`main.tex` c1936a1077a01b877520b88c93a67100). No statement and no proof was changed by the fixes (version 1).
 
 | Report | md5 | Verdict |
 |---|---|---|
@@ -34,26 +34,30 @@ Points where the text differs from an audit:
 
 The seven corrections of the hostile audit of the target are contained in the text (credit for part (b), known univalent cases, questions of 2004 and 2009, Krushkal's reference, the bar in k f̄/|f|, notation; Theorem 2(a) is stated for f ∈ A^p_β).
 
-## Optional statements of the two audits (not in the paper)
+## Additions in version 1.1: who proved and who checked them
+The coordinator approved them on 22 December 2026. "Merge" means the reading at the merge of the two audits, by the same reader as the hostile audit of the target and the recording of N062. The assembled file was read once more from beginning to end in this role before it was installed.
 
-| Statement | Text | Checks |
-|---|---|---|
-| Corollary 3, stronger: the essential range of κ contains the circle {\|w\| = ‖κ‖_∞} (on the sheet N062) | `code_audit2/optional_1_essential_range.diff` | two independent proofs (`audit_hostile_A.md`, Section 5; audit 2); both paper auditors recommend it |
-| The half-plane inequality of Remark 4.1 holds if and only if (1.2) does | `code_audit2/optional_3_halfplane.diff`, `code_audit1/optional_a.diff` | two independent proofs |
-| Theorem 2(a) for functions of infinite norm | `code_audit1/optional_a.diff` | two proofs with the same idea (audit 1; erratum E4 in `constructor_A.md`) |
-| Best constant in Theorem 1: δ(ε) ≤ 24ε² for ε ≤ 1/8 | `code_audit2/optional_2_small_sectors.diff` | proof of audit 2, checked line by line for this merge; the order ε² also in `code_audit1/optional_b.diff` |
-| Best constant in Theorem 1: at least cε^37, 0 < ε ≤ 1, c > 0 absolute (second proof of Theorem 1) | `code_audit1/optional_b.diff` | proof of audit 1, checked line by line for this merge, no error found; a further independent check is advisable |
+| Addition | Place | Proved by | Checked by |
+|---|---|---|---|
+| The essential range of κ contains the circle {\|w\| = ‖κ‖_∞} (before: the arguments are dense) | abstract, Corollary 3, Proposition 6.1 | twice, independently: hostile audit of the target (`audit_hostile_A.md`, Section 5) and paper audit 2 (`code_audit2/optional_1_essential_range.diff`; this text is used) | paper audit 1 (the proof on the sheet N062; `AUDIT_paper_1.md`, Section 6); merge |
+| The inequality in the half-plane holds if and only if (1.2) does (before: the case q = 2+β was left out) | Remark 4.1 | twice, independently: paper audit 2 (`code_audit2/optional_3_halfplane.diff`; this text is used) and paper audit 1 (`code_audit1/optional_a.diff`, A2) | merge, line by line; the formula for the masses also numerically for three triples (p, β, a) |
+| Theorem 2(a) for functions of infinite norm | Section 1.2, Remark 4.2 | paper audit 1 (`code_audit1/optional_a.diff`, A1; this text is used); before that, with the same idea, in the hostile audit of the target (`audit_hostile_A.md`, fix 4; erratum E4 in `constructor_A.md`) | merge, line by line; the bound for the mean of the weights also numerically for β = −1/2 and −9/10 |
+| δ(ε) ≤ 24ε² for ε ≤ 1/8, even for univalent functions | Section 1.5, Remark 5.1 | paper audit 2 (`code_audit2/optional_2_small_sectors.diff`); the order ε² independently in paper audit 1 (`code_audit1/optional_b.diff`, upper bound) | merge, line by line, twice; numerically the quotient is about 0.3ε² for ε = 1/8, 0.05, 0.02, 0.01 |
+
+The numerical tests are evidence only; the paper does not use them.
+
+**Unchecked and not in the paper:** the lower bound δ(ε) ≥ cε^37, 0 < ε ≤ 1 (`code_audit1/optional_b.diff`, paper audit 1; no independent check apart from one reading at the merge, none planned).
 
 ## Sources
 `constructor_A.md` 98323cd9d5dea122d06702be29531e0d; `constructor_A2.md` 881eda470691f54600fbd6818f74dd96; `audit_hostile_A.md` 77f2232136709439400aa71765d3bb84; `blind_reconstruction_A.md` 435de9d77d2e1f5eb9f029ea15719d59.
 
-## Deviations from the two verified proofs (all checked by both paper auditors)
+## Deviations from the two verified proofs (all checked by both paper auditors; for the converse in Remark 4.1 see the table above)
 1. **Section 3 (mass near the circle).** The structure is that of the blind reconstruction (local inequality for functions that nearly omit the sector, then an average over all points and scales). The average is done in the half-plane with the affine maps w ↦ x+yw, where it is an exact change of variables (Lemma 3.1). It replaces Lemmas 1 and 2 of the blind reconstruction and the count of bad boxes in the constructor's report.
 2. **Lemma 2.2** compares means over a circle |z| = r with |G(0)|, not integrals over an annulus. The proof (normal families) is the same.
 3. **Lemma 2.1** is proved with the Schwarz formula and Minkowski's inequality (the independent proof given in audit A), for all q at once, instead of Kolmogorov's inequality or subordination.
 4. **Section 5** is the constructor's proof of part (b), in polar coordinates at the point 1/r.
 5. **Section 6, Case 1** uses Fatou's lemma as in the blind reconstruction.
-6. **Remark 4.1** (inequality in a half-plane; the function −(1−iw)^{−α} for q > 2+β) is not in the reports of the target.
+6. **Remark 4.1** (inequality in a half-plane; the functions −(1−iw)^{−a}, a ↓ α, for q ≥ 2+β) is not in the reports of the target.
 
 ## Literature not opened
 The papers of Krushkal (1969), Reich–Strebel (1974) and Huang (1993), and the paper in Contemp. Math. 404; they are cited after Marshall–Smith, Reich's survey, Huang (1994) and Castillo–Ramos Fernández (2007). Hamilton's Theorem 1 was read by audit 2.

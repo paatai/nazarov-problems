@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1) — packing measure of C_a + λC_b (packing-cantor-sums-2)
 
-Protocol. From the target folder only `blind_statements_A.md` was read. The project paper `paper/packing-cantor-sums/main.pdf` (below: [P], version 1.1 of 21 December 2026) was read, as the statements file allows; the results of [P] that are used are listed in Section 0.2.
-The proofs were written before any literature search. Times are Pacific time; first version 22 December 2026, 02:40 PT.
+Protocol. From the target folder only `blind_statements_A.md` was read. The project paper `paper/packing-cantor-sums/main.pdf` (below: [P], version 1.1 of 21 December 2026) was read, as the statements file allows; the results of [P] that are used are listed in Section 0.2. A listing of the paper's folder also showed the names of other files there; none of them was opened.
+Times are Pacific time, 22 December 2026. First version with all proofs: 01:22 PT. Literature search after that, 01:25–01:35 PT; no text from a public copy of the repository was seen. Final version: 02:20 PT. Changes since the first version: 4.1 now contains proofs of the facts taken from [P, §5]; the remark at the end of Section 3 (which hypotheses are used where) was wrong for rational α and is corrected; Sections 6–8.
 
 ## 0. Verdicts
 
@@ -15,7 +15,12 @@ The proofs were written before any literature search. Times are Pacific time; fi
 | R4 (Baire category) | **VALID** (complete proof) | localised version of the transversality estimate of [P, Theorem 5.1] |
 | R5 (Liouville ratios) | **VALID** (complete proof) | R4 + [P, Proposition 6.4] |
 
-No correction of the statements is needed. Three remarks: the bound in R1 holds at *every* point of K_λ, not only almost everywhere; R2 holds without the hypothesis s ≤ 1 (for s > 1 both sides hold trivially); in R3 the positivity part (P^s(K_λ) > 0 for a.e. λ) is known (Peres–Simon–Solomyak, see [P, Remark 5.8]), the constancy is the new content.
+No correction of the statements is needed. Remarks:
+
+- The bound in R1 holds at *every* point of K_λ, not only almost everywhere.
+- R2 holds without the hypothesis s ≤ 1 (for s > 1 both sides hold).
+- In R3 the positivity P^s(K_λ) > 0 for a.e. λ is known (Peres–Simon–Solomyak, see [P, Remark 5.8]). The new content is that the density is constant and that F* does not depend on λ.
+- In R3 the irrationality of α = log a/log b is needed only for the independence of F* from λ and for the last assertion ("empty or dense"). For every a, b with s < 1 and a.e. λ, P^s restricted to K_λ is a constant multiple of ν^λ (Section 3.6). For a = b < 1/9 the exceptional set is neither empty nor dense (Section 6), so the hypothesis cannot be dropped there.
 
 ### 0.1 Conventions
 
@@ -27,7 +32,9 @@ Digits: ω = (ω_j)_{j≥0} ∈ {0,1}^ℕ gives x(ω) = (1−a)Σω_ja^j ∈ C_a
 
 ### 0.2 Results of [P] used
 
-[P, Lemma 2.3]: if μ is a finite Borel measure on ℝ and Θ^s_*(μ,x) < L for every x ∈ F, then μ*(F) ≤ L·P^s(F). [P, Lemma 4.1(i)]: if ν ≠ 0 is a finite Borel measure and liminf_{r→0} r^{−s}C_ν(r) < ∞, then P^s(supp ν) > 0. [P, (4.2)]: since C_ν is nondecreasing, liminf over r → 0 of r^{−s}C_ν(r) is finite iff it is finite along r = c^n. [P, (4.3)]: ν(B(Π(p),a^n)) ≤ a^{ns}M_n(p) and ν(B(Π(p),3a^n)) ≥ ½a^{ns}M_n(p), where Π(x,y) = x+y. [P, Lemmas 5.3, 5.4, 5.5] (transversality for C_a + b^mC_b and the count of leading indices; restated in Section 4). [P, Proposition 6.4]: if α = log a/log b is irrational and limsup_{q→∞} q^{−1}log(1/‖qα‖) = ∞, then sup_n a^{−ns}C_ν(a^n) = ∞.
+[P, Lemma 2.3]: if μ is a finite Borel measure on ℝ and Θ^s_*(μ,x) < L for every x ∈ F, then μ*(F) ≤ L·P^s(F). [P, Lemma 4.1(i)]: if ν ≠ 0 is a finite Borel measure and liminf_{r→0} r^{−s}C_ν(r) < ∞, then P^s(supp ν) > 0. [P, (4.2)]: since C_ν is nondecreasing, liminf over r → 0 of r^{−s}C_ν(r) is finite iff it is finite along r = c^n. [P, (4.3)]: ν(B(Π(p),a^n)) ≤ a^{ns}M_n(p) and ν(B(Π(p),3a^n)) ≥ ½a^{ns}M_n(p), where Π(x,y) = x+y. [P, Lemmas 5.3, 5.4, 5.5] (transversality for C_a + b^mC_b and the count of leading indices; restated and proved again in Section 4). [P, Proposition B]: P^1(C_a+C_b) = 0 if s = 1; [P, Proposition 3.2 and Remark 3.4]: P^s(C_a+C_b) = 0 if α ∈ ℚ (both only in remarks and tests). [P, Proposition 6.4]: if α = log a/log b is irrational and limsup_{q→∞} q^{−1}log(1/‖qα‖) = ∞, then sup_n a^{−ns}C_ν(a^n) = ∞.
+
+The proofs of [P, Lemma 2.3, Lemma 4.1(i), (4.2), (4.3), Lemmas 6.1–6.2(b), Propositions 6.3 and 6.4] were read line by line; they are complete, and their hypotheses hold where they are used below.
 
 ### 0.3 The other half of the density theorem (proof included)
 
@@ -45,7 +52,7 @@ and Θ^s_*(ν^λ,z) ≥ t₀ := 4^{−1−s}λ^{−d_b} for every z ∈ K_λ. Th
 
 **Measurability.** (λ,z) ↦ ν^λ(B(z,r)) = η{(x′,y′) : |x′+λy′−z| ≤ r} is upper semicontinuous, because the set {(λ,z,x′,y′) : |x′+λy′−z| ≤ r} is closed. By right-continuity in r the lower limit may be taken over rational r. So Θ^s_*(ν^λ,z) is a Borel function of (λ,z).
 
-**The formula.** Fix λ and write ν = ν^λ, Θ = Θ^s_*(ν,·). Let B be Borel, ε > 0, t_j = (1+ε)^jt₀ and E_j = {z ∈ K_λ∩B : t_j ≤ Θ(z) < t_{j+1}}, j ≥ 0, E_∞ = {z ∈ K_λ∩B : Θ(z) = ∞}. These are disjoint Borel sets with union K_λ∩B. By Lemma 0, P^s(E_j) ≤ ν(E_j)/t_j, and P^s(E_∞) ≤ ν(E_∞)/t for every t > 0, so P^s(E_∞) = 0. By [P, Lemma 2.3], ν(E_j) ≤ t_{j+1}P^s(E_j). So P^s(E_j) and ∫_{E_j}dν/Θ both lie in [ν(E_j)/t_{j+1}, ν(E_j)/t_j], and their quotient is between (1+ε)^{−1} and 1+ε. Summation over j, countable additivity of P^s on Borel sets and ν(ℝ∖K_λ) = 0 give
+**The formula.** Fix λ and write ν = ν^λ, Θ = Θ^s_*(ν,·). Let B be Borel, ε > 0, t_j = (1+ε)^jt₀ and E_j = {z ∈ K_λ∩B : t_j ≤ Θ(z) < t_{j+1}}, j ≥ 0, E_∞ = {z ∈ K_λ∩B : Θ(z) = ∞}. These are disjoint Borel sets with union K_λ∩B. By Lemma 0, P^s(E_j) ≤ ν(E_j)/t_j, and P^s(E_∞) ≤ ν(E_∞)/t for every t > 0, so P^s(E_∞) = 0. By [P, Lemma 2.3], ν(E_j) ≤ t_{j+1}P^s(E_j). So P^s(E_j) and ∫_{E_j}dν/Θ both lie in [ν(E_j)/t_{j+1}, ν(E_j)/t_j]; they both vanish if ν(E_j) = 0, and otherwise their quotient is between (1+ε)^{−1} and 1+ε. Summation over j, countable additivity of P^s on Borel sets and ν(ℝ∖K_λ) = 0 give
 
   (1+ε)^{−1}∫_B dν/Θ ≤ P^s(K_λ∩B) ≤ (1+ε)∫_B dν/Θ.
 
@@ -98,7 +105,7 @@ Iterating, for all i,j ≥ 0 and all (λ,ω,τ):
 
 ### 3.3 For almost every λ, h(λ,·) is constant almost everywhere
 
-Let m = (dλ/λ)⊗η on (0,∞)×{0,1}^ℕ×{0,1}^ℕ. Since α ∉ ℚ, there are i_n, j_n → ∞ with ρ_n := b^{j_n}a^{−i_n} → 1. Fix c ∈ ℚ, let D = {h ≥ c} and δ(λ) = η{(ω,τ) : (λ,ω,τ) ∈ D}, and let D_n = {(λ,ω,τ) : (λρ_n,σ^{i_n}ω,σ^{j_n}τ) ∈ D}. By (3.1), D_n ⊂ D.
+Let m = (dλ/λ)⊗η on (0,∞)×{0,1}^ℕ×{0,1}^ℕ. Since α ∉ ℚ, there are i_n, j_n → ∞ with ρ_n := b^{j_n}a^{−i_n} → 1 (log ρ_n = i_nℓ_a−j_nℓ_b, and |i−j/α| can be made arbitrarily small with i, j arbitrarily large, by Dirichlet's theorem). Only this property is used in this subsection. Fix c ∈ ℚ, let D = {h ≥ c} and δ(λ) = η{(ω,τ) : (λ,ω,τ) ∈ D}, and let D_n = {(λ,ω,τ) : (λρ_n,σ^{i_n}ω,σ^{j_n}τ) ∈ D}. By (3.1), D_n ⊂ D.
 
 **Claim.** 1_{D_n} → δ(λ) weakly* in L^∞(m). *Proof.* The functions 1_{D_n} are bounded by 1, so it is enough to test with 1_{I×C×C′}, where I ⊂ (0,∞) is a compact interval and C, C′ are cylinders of lengths l, l′ (finite linear combinations of these functions are dense in L¹(m)). If i_n ≥ l and j_n ≥ l′, then under η the first l digits of ω are independent of σ^{i_n}ω, which has the fair Bernoulli law, and the same holds for τ. So ∫1_{D_n}1_{I×C×C′}dm = η(C×C′)∫_Iδ(λρ_n)dλ/λ = η(C×C′)∫_{ρ_nI}δ(λ)dλ/λ → η(C×C′)∫_Iδ(λ)dλ/λ. ∎
 
@@ -114,15 +121,25 @@ With F* = 1/H* ∈ (0,4^{1+s}], for almost every λ: Θ^s_*(ν^λ,z) = λ^{−d_
 
 Let N = {λ > 0 : P^s(K_λ) = 0}. |N| = 0 by the above. K_λ = ∪_{i=0,1}((1−a)i+aK_{λ/a}) and K_λ = ∪_{i=0,1}(λ(1−b)i+K_{λb}), so by monotonicity, scaling and translation invariance of P^s: a^sP^s(K_{λ/a}) ≤ P^s(K_λ) ≤ 2a^sP^s(K_{λ/a}) and P^s(K_{λb}) ≤ P^s(K_λ) ≤ 2P^s(K_{λb}). So λ ∈ N ⟺ λ/a ∈ N ⟺ λb ∈ N, and N is invariant under λ ↦ λa^ib^j, i,j ∈ ℤ. If λ₀ ∈ N, then N contains {λ₀a^ib^j}, which is dense in (0,∞) because {i log a+j log b} is dense in ℝ. So N is empty or dense. **R3 is valid.** ∎
 
-*Role of the hypotheses.* The constancy (3.3, 3.4) uses only α ∉ ℚ. s < 1 is used only for the finiteness (3.1). For α ∈ ℚ the argument of 3.4 gives only that H is periodic in log λ (up to null sets); a constant F* cannot be expected in general.
+### 3.6 Role of the hypotheses; rational α
+
+s < 1 is used only in 3.1 (finiteness). Section 3.3 uses only that there are i_n, j_n → ∞ with b^{j_n}a^{−i_n} → 1. Such sequences exist for every α: if α = p/q in lowest terms, then a^q = b^p, and i_n = nq, j_n = np give b^{j_n}a^{−i_n} = 1. So **for all a, b with s < 1 and for almost every λ > 0 there is F(λ) ∈ (0,4^{1+s}] with P^s⌊K_λ = F(λ)λ^{d_b}ν^λ.** The irrationality of α is used in 3.4 (F does not depend on λ) and in the last step of 3.5 (N is empty or dense). For α = p/q the argument of 3.4 gives only F(λe^θ) = F(λ) for almost every λ, where θ = ℓ_a/p = ℓ_b/q, because {iℓ_a−jℓ_b : i,j ≥ 0} = θℤ in this case.
 
 ## 4. R4
 
 Fix a ∈ (0,½). For a compact interval I = [β₁,β₂] ⊂ (0,b*) let σ₊ = d_a+d_{β₂} < 1, d₊ = d_{β₂}, c₁ = 1−2β₂, and let m ≥ 4/c₁ be an integer. For b ∈ I let ν_b = μ_a*(μ_b∘S_{b^m}^{−1}), the natural measure of C_a+b^mC_b ⊂ C_a+C_b, s(b) = d_a+d_b. As in [P, §5], C_{ν_b}(r) = P(|A+b^mB_b| ≤ r), where the digits of A and of B_b do not depend on b.
 
-### 4.1 Facts from [P]
+### 4.1 Transversality ([P, Lemmas 5.3 and 5.4], with proofs)
 
-Fix a realisation with N_B = k < ∞, |A| > 0, and 0 < r ≤ |A|/2. [P, Lemma 5.4] (from the transversality estimate of Lemma 5.3): S = {b ∈ I : |A+b^mB_b| ≤ r} is an interval, |S| ≤ 4r/(c₁(m+k)|A|), and S ⊂ T_k(A) := {b ∈ I : ½|A| ≤ b^{m+k} ≤ C₃|A|}, C₃ = 3/(2c₁). [P, Lemma 5.5]: Σ_{k : T_k(A) ≠ ∅}1/(m+k) ≤ C₄ for every A with 0 < |A| ≤ 1, C₄ = C₄(I,m). Further, b ∈ T_k(A) gives b^k ≤ C₂|A| with C₂ = 3/(2c₁β₁^m) ≥ 1, and so, since 2^{−k} = (b^k)^{d_b},
+Fix digits of A and of B_b with A ≠ 0 and N_B = k < ∞, and put φ(b) = A+b^mB_b for b ∈ I.
+
+(T1) φ is strictly monotone on I and |φ′(b)| ≥ (m+k)|b^mB_b|.
+
+(T2) If 0 < r ≤ |A|/2, then S = {b ∈ I : |φ(b)| ≤ r} is an interval (possibly empty), |S| ≤ 4r/((m+k)|A|) ≤ 4r/(c₁(m+k)|A|), and S ⊂ T_k(A) := {b ∈ I : ½|A| ≤ b^{m+k} ≤ C₃|A|}, C₃ = 3/(2c₁).
+
+*Proof.* b^mB_b = b^{m+k}g(b) with g(b) = (1−b)Σ_{i≥0}ε_ib^i, ε₀ = ±1 and ε_i ∈ {−1,0,1}. Hence 1 ≥ |g(b)| ≥ 1−2b ≥ c₁, g has the sign of ε₀, and |g′(b)| ≤ Σ_{i≥0}b^i+(1−b)Σ_{i≥1}ib^{i−1} = 2/(1−b), so b|g′(b)| ≤ 2. Now φ′(b) = b^{m+k−1}((m+k)g(b)+bg′(b)) and (m+k)|g(b)| ≥ mc₁ ≥ 4 ≥ 2b|g′(b)|. So the bracket has the sign of ε₀ and modulus at least ½(m+k)|g(b)|. As 2b ≤ 1, |φ′(b)| ≥ (m+k)|b^mB_b|/(2b) ≥ (m+k)|b^mB_b|. This is (T1), and it shows that S is an interval. For b ∈ S, |b^mB_b| lies between |A|−r ≥ ½|A| and |A|+r ≤ (3/2)|A|. So |φ′| ≥ ½(m+k)|A| on S, and φ(S) ⊂ [−r,r] gives |S| ≤ 4r/((m+k)|A|). Finally b^{m+k} ≥ |b^mB_b| ≥ ½|A| and c₁b^{m+k} ≤ |b^mB_b| ≤ (3/2)|A| on S. ∎
+
+If b ∈ T_k(A), then b^k ≤ C₂|A| with C₂ = 3/(2c₁β₁^m) ≥ 1, and so, since 2^{−k} = (b^k)^{d_b} and d_b ≤ d₊,
 
 (4.1)  2^{−k}r^{−s(b)} = r^{−d_a}(b^k/r)^{d_b} ≤ r^{−d_a}(C₂|A|/r)^{d₊} for b ∈ T_k(A), |A| ≥ 2r.
 
@@ -138,6 +155,8 @@ Fix a realisation with N_B = k < ∞, |A| > 0, and 0 < r ≤ |A|/2. [P, Lemma 5.
 
 and ℓ₁′−ℓ₂′ = log(γ₂/γ₁) ≤ (γ₂−γ₁)/γ₁ ≤ |J|/β₁. So the claim holds with C₆′ = 1/(β₁ℓ₂) and C₅ = 2ℓ₁+2log(2C₃). ∎
 
+(T3) *(cf. [P, Lemma 5.5])* There is C₄ = C₄(I,m) such that Σ_{k≥0 : T_k(A) ≠ ∅}1/(m+k) ≤ C₄ whenever 0 < |A| ≤ 1. For |A| ≤ e^{−Λ₀} this is Lemma 3 with J = I. For |A| > e^{−Λ₀}, T_k(A) ≠ ∅ implies β₂^{m+k} ≥ ½|A|, so (m+k)ℓ₂ ≤ Λ₀+log 2; there are boundedly many such k, and each term is ≤ 1/m.
+
 ### 4.3 The local average bound
 
 **Proposition 4.** There is K = K(a,I,m) such that for every interval J ⊂ I with |J| > 0
@@ -146,13 +165,13 @@ and ℓ₁′−ℓ₂′ = log(γ₂/γ₁) ≤ (γ₂−γ₁)/γ₁ ≤ |J|/�
 
 *Proof.* By Tonelli's theorem the integral is Φ₁+Φ₂, the contributions of |A| < 2r and of |A| ≥ 2r to E∫_J1{|A+b^mB_b| ≤ r}r^{−s(b)}db.
 
-*Φ₁.* If |A| < 2r and |A+b^mB_b| ≤ r, then b^m(1−2b)b^{N_B} ≤ b^m|B_b| < 3r. By independence and (F), for each b ∈ I the probability of this event is at most (2r/(1−2a))^{d_a}·(3r/(c₁b^m))^{d_b} for small r (P(b^{N_B} ≤ t) ≤ t^{d_b}, as in (F)). So Φ₁ ≤ (2/(1−2a))·(3/(c₁β₁^m))·|J| =: K₁|J| (both bases are ≥ 1 and both exponents are ≤ 1).
+*Φ₁.* If |A| < 2r and |A+b^mB_b| ≤ r, then b^m(1−2b)b^{N_B} ≤ b^m|B_b| < 3r. By independence and (F), for each b ∈ I the probability of this event is at most (2r/(1−2a))^{d_a}·(3r/(c₁b^m))^{d_b} (P(b^{N_B} ≤ t) ≤ t^{d_b} for t > 0, as in (F)). So Φ₁ ≤ (2/(1−2a))·(3/(c₁β₁^m))·|J| =: K₁|J| (both bases are ≥ 1 and both exponents are ≤ 1).
 
-*Φ₂.* Fix the digits of A with |A| ≥ 2r and condition on N_B = k (probability 2^{−k−1}). By 4.1 the set of b ∈ J with |A+b^mB_b| ≤ r is contained in T_k(A)∩J and has length ≤ 4r/(c₁(m+k)|A|), and (4.1) bounds 2^{−k}r^{−s(b)} there. So
+*Φ₂.* Fix the digits of A with |A| ≥ 2r and condition on N_B = k (probability 2^{−k−1}). By (T2) the set of b ∈ J with |A+b^mB_b| ≤ r is contained in T_k(A)∩J and has length ≤ 4r/(c₁(m+k)|A|), and (4.1) bounds 2^{−k}r^{−s(b)} there. So
 
   Φ₂ ≤ (2C₂^{d₊}/c₁)·E[1{|A| ≥ 2r}·r^{−d_a}(r/|A|)^{1−d₊}·Σ_J(A)], Σ_J(A) = Σ_{k : T_k(A)∩J ≠ ∅}1/(m+k).
 
-By Lemma 3 and Lemma 5.5 of [P], Σ_J(A) ≤ C₆′|J| + C₅/log(1/|A|) if |A| ≤ e^{−Λ₀}, and Σ_J(A) ≤ C₄ otherwise. Let W(r) = 1{|A| ≥ 2r}·r^{−d_a}(r/|A|)^{1−d₊}. By (F), with j = N_A and P(N_A = j) = 2^{−j−1} = ½a^{jd_a}, and since |A| ≥ 2r forces a^j ≥ 2r, i.e. j ≤ j_r := ⌊log(1/(2r))/ℓ_a⌋,
+By Lemma 3 and (T3), Σ_J(A) ≤ C₆′|J| + C₅/log(1/|A|) if |A| ≤ e^{−Λ₀}, and Σ_J(A) ≤ C₄ otherwise. Let W(r) = 1{|A| ≥ 2r}·r^{−d_a}(r/|A|)^{1−d₊}. By (F), with j = N_A and P(N_A = j) = 2^{−j−1} = ½a^{jd_a}, and since |A| ≥ 2r forces a^j ≥ 2r, i.e. j ≤ j_r := ⌊log(1/(2r))/ℓ_a⌋,
 
   E[W(r)·ψ] ≤ ½(1−2a)^{−1}r^{1−σ₊}Σ_{j≤j_r}q^j·sup{ψ(A) : N_A = j}, q = a^{−(1−σ₊)} > 1,
 
@@ -180,17 +199,40 @@ Fix a. The map b ↦ α(b) = log a/log b = ℓ_a/log(1/b) is a homeomorphism of 
 
 ## 6. Tests on special cases
 
-- *R1 for s > 1:* then P^s = 0 on ℝ (bounded sets have finite P^s_δ → 0, [P, §2.3]), so R1 says Θ^s_*(ν^λ,z) = ∞ for ν^λ-a.e. z. Correct: for s > 1, Lebesgue differentiation gives ν^λ(B(z,r))/(2r) → a limit in [0,∞) for Lebesgue-a.e. z, and for ν^λ-a.e. z the limit is > 0 or ∞, hence ν^λ(B(z,r))/(2r)^s → ∞.
-- *R1, sharpness of the direction:* the convention 1/∞ = 0 is needed; on {Θ = ∞} P^s vanishes even though ν^λ may give it mass.
-- *R2 for rational α:* P^s(C_a+C_b) = 0 by [P, Proposition 3.2], so M_n(p) → ∞ for η-a.e. p. This is consistent with the exact overlaps: a rectangle Q ∈ 𝒬_n and its image under an exact coincidence of translations project onto the same interval, and the number of coincidences grows with n.
-- *R3 for a = b (rational α):* 3.3 fails (no i_n, j_n → ∞ with a^{j−i} → 1 except i = j, where (3.1) says nothing new about λ), so no conclusion about constancy is drawn. The hypothesis α ∉ ℚ is used.
-- *R3, scaling check:* the formula P^s(K_λ) = F*λ^{d_b} is consistent with K_λ = ∪((1−a)i+aK_{λ/a}) when the two pieces overlap in a P^s-null set: 2a^sF*(λ/a)^{d_b} = F*λ^{d_b}, since 2a^{d_a} = 1. (In general the pieces overlap; R3 does not claim that the overlap is null.) By symmetry in a, b (K_λ = λ(C_b+λ^{−1}C_a)), F* is symmetric in a and b.
-- *R4, R5:* b near b* is included (I ⊂ (0,b*) arbitrary); b = b* itself is not (s = 1: P^1 = 0 by [P, Proposition B]).
+Notation: Π_λ(x,y) = x+λy on C_a×C_b.
 
-## 7. Numerical checks
+- *R1 for s > 1.* Then P^s = 0 on ℝ ([P, §2.3]), so R1 says Θ^s_*(ν^λ,z) = ∞ for ν^λ-a.e. z. This is correct: by the differentiation theorem ν^λ(B(z,r))/(2r) has a limit in (0,∞] for ν^λ-a.e. z, hence ν^λ(B(z,r))/(2r)^s → ∞.
 
-To be added.
+- *R1, the convention 1/∞ = 0* is needed: P^s vanishes on {Θ^s_* = ∞}, although ν^λ may give this set full mass (for instance for λ = 1 and α ∈ ℚ).
 
-## 8. Literature
+- *R2 for rational α, checked without R1.* Let α = g/h in lowest terms and ρ = a^h = b^g. Then k(lh) = lg, and the rectangles of 𝒬_{lh} are indexed by l pairs of blocks (u_i,v_i), |u_i| = h, |v_i| = g; I+I′ is the translate of [0,2ρ^l] by Σ_iρ^{i−1}t_{u_i,v_i}. The pairs (1^h,0^g) and (0^h,1^g) have the same translation t = 1−ρ ([P, Remark 3.4]). So if N_l(p) is the number of i ≤ l for which the i-th pair of blocks of the address of p is one of these two, then M_{lh}(p) ≥ 2^{N_l(p)}, and N_l(p) → ∞ for η-a.e. p. For general n take n′ ∈ hℕ minimal with 3a^{n′} ≤ a^n; then n′−n is bounded and (4.3) gives M_n(p) ≥ a^{−ns}ν(B(Π(p),3a^{n′})) ≥ ½a^{(n′−n)s}M_{n′}(p) → ∞. So the right side of R2 holds directly, in agreement with P^s(C_a+C_b) = 0 ([P, Proposition 3.2]).
 
-To be added after the search.
+- *R3, "empty or dense" fails for some rational α.* Let a = b < 1/9, so s = 2d_a < 1. Then 1 ∈ N by [P, Proposition 3.2]. If Π_λ is not injective, then λ = (x′−x)/(y−y′) with x ≠ x′ and y ≠ y′, so λ ∈ ∪_{i∈ℤ}a^iQ, where Q = {|u/v| : u,v ∈ D₀} and D₀ is the compact set of differences of points of C_a whose first digits differ; D₀ ⊂ {1−2a ≤ |t| ≤ 1}. Q is a compact subset of [1−2a,1/(1−2a)] with upper box dimension ≤ 2log 3/log(1/a) < 1. So the union is closed in (0,∞) and has measure zero, hence it is nowhere dense. If λ is outside this union, then K_λ is the union of its four pieces (1−a)(i+λj)+aK_λ, which are disjoint; so ν^λ(B(z,r)) ≤ Cr^s for all z, r, and P^s(K_λ) > 0 by R1. Hence N contains 1 and is nowhere dense. The hypothesis α ∉ ℚ is therefore needed in the last assertion of R3.
+
+- *R3, scaling and overlaps.* For a.e. λ, R3 gives P^s(aK_{λ/a}) = a^sF*(λ/a)^{d_b} = ½F*λ^{d_b} = ½P^s(K_λ), since 2a^{d_a} = 1. So R3 implies that for a.e. λ the two pieces (1−a)i+aK_{λ/a} of K_λ overlap in a P^s-null set. This is true for an independent reason. For fixed p = (x,y) the set of λ for which Π_λ(p) has a second preimage lies in {−(x′−x)/(y′−y) : (x′,y′) ∈ C_a×C_b, y′ ≠ y}. This is a countable union of Lipschitz images of subsets of C_a×C_b, so its dimension is ≤ s < 1 and its measure is 0. By Fubini's theorem, for a.e. λ the point Π_λ(p) has only one preimage for η-a.e. p. So the overlap is ν^λ-null, and P^s-null because P^s⌊K_λ is absolutely continuous with respect to ν^λ by R1.
+
+- *R3, second route to the constancy (s < 1).* By the previous item, for a.e. λ the measures T_0ν^{λ/a} and T_1ν^{λ/a} in the proof of Lemma 2 are mutually singular. By the differentiation theorem the ratio T_{1−i}ν^{λ/a}(B(z,r))/T_iν^{λ/a}(B(z,r)) tends to 0 for T_iν^{λ/a}-a.e. z. So equality holds in the first inequality of Lemma 2 almost everywhere, and in the same way in the second one. Then h is invariant (a.e.) under (λ,ω,τ) ↦ (λ/a,σω,τ) and (λ,ω,τ) ↦ (λb,ω,στ), and the mixing argument of 3.3 with the translation argument of 3.4 gives again that h is constant. This confirms R3 without the use of inequalities between lower densities.
+
+- *R3, symmetry.* K_λ = λ(C_b+λ^{−1}C_a) gives F*(a,b)λ^{d_b} = λ^sF*(b,a)λ^{−d_a}, i.e. F*(a,b) = F*(b,a). There is no contradiction with the exponent d_b.
+
+- *R4 is not trivial and cannot be strengthened to an open set.* The b with α ∈ ℚ are dense in (0,b*), and P^s(C_a+C_b) = 0 for them ([P, Proposition 3.2]). So the set in R4 has empty interior. Theorem A of [P] (full measure) does not imply R4. At b = b* the statement fails (s = 1, [P, Proposition B]); in accordance with this, the constant K of Proposition 4 tends to ∞ as β₂ → b*, because C₇ contains the factor 1/(1−a^{1−σ₊}).
+
+## 7. Numerical checks (evidence only; no proof depends on them)
+
+One process at a time, low priority. Files in `code_blind_A/`.
+
+1. `density_check.cpp`, output `density_check.out`. ν^λ(B(z,r)) is bracketed by enumeration of rectangles at random points of K_λ, for (a,b) = (0.1,0.13) with λ = 1, 0.6, 1.7, 3.1, 0.37 (s = 0.6408, α = 1.1286…) and for (a,b) = (1/9,1/3) with λ = 1, 1.7, 2.3 (s = 0.9464, α = 2); 508800 balls in all. There is no violation of the lower bound in R1 (smallest quotient density/bound: 1.78), of the two inequalities behind Lemma 2, or of (4.3) for λ = 1.
+   Illustration of R3 for (0.1,0.13): the medians over 400 random points of λ^{d_b}·min_r ν^λ(B(z,r))/(2r)^s, r ∈ [a^{14},a^{11}], are 0.257, 0.258, 0.235, 0.227, 0.221 for the five values of λ; for r ∈ [a^8,a^5] they are 0.238, 0.263, 0.217, 0.264, 0.257. They do not grow and do not depend visibly on λ. For (1/9,1/3) and λ = 1, where the lower density is infinite almost everywhere, the medians for r ∈ [a^6,a^3], [a^9,a^6], [a^{12},a^9] are 0.52, 0.95, 1.85. For λ = 1.7 and 2.3 they are 0.55, 0.60, 0.69 and 0.43, 0.48, 0.53; these scales do not decide whether the lower density is finite there.
+
+2. `count_check.py`, output `count_check.out`. Lemma 3: 20000 random (I,m,J,A), no violation, largest quotient sum/bound 0.961. (T1) and (T2): 5000 random configurations, no violation.
+
+3. `local_average.cpp`, output `local_average.out`. Illustration of Proposition 4 with E_n(b) = a^{−ns(b)}C_{ν_b}(a^n), a = 0.1. At b₀ = 0.1 (α = 1, m = 7) the values E_n(b₀) for n = 8, 12, 16, 20 are 150, 759, 3844, 19462: exact overlaps. The sampled averages of E_n over intervals J centred at b₀ with |J| = 0.04, 0.01, 0.0025, 0.0006, 0.00015 all lie between 89 and 257 and do not grow with n. At b₀ = a^{2/3} (α = 3/2, m = 8, n = 8, 12, 16) the averages lie between 236 and 263.
+
+## 8. Literature (searched after the first version)
+
+- *R1 and R2.* Both halves of the density theorem for packing measure are classical (Taylor–Tricot; Mattila's book, Theorems 6.10 and 6.11). R1 is their standard combination for a measure whose lower density is bounded below, and R2 is R1 with an elementary count. No novelty is claimed for them.
+- *R3.* Positivity for a.e. λ is the projection theorem of Y. Peres, K. Simon, B. Solomyak, *Self-similar sets of zero Hausdorff measure and positive packing measure*, Israel J. Math. 117 (2000), 353–379. For transversal one-parameter families of self-similar sets, M. Rams, *Generic behavior of iterated function systems with overlaps*, Pacific J. Math. 218 (2005), 173–186, proves for a.e. parameter that the packing measure is positive and equivalent to the natural measure. For a single central Cantor set the exact packing measure and the constant lower density are in I. Garcia, L. Zuberman, *Exact packing measure of central Cantor sets in the line*, J. Math. Anal. Appl. 386 (2012), 801–812, and in arXiv:1612.08895. None of these treats C_a+λC_b with log a/log b irrational beyond positivity. The constancy of the lower density and the formula P^s(K_λ) = F*λ^{d_b} were not found in print.
+- *R4 and R5.* The statement for Lebesgue-almost every b is [P, Theorem A]. Baire category results exist for the Hausdorff measure of generic iterated function systems on the line (arXiv:2006.02412: it is zero when the first cylinders overlap), not for packing measure and not for sums of two Cantor sets. No statement like R4 or R5 was found in print.
+- *Related.* The question about P^s(C_a+C_b): F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850; dimension of C_a+C_b: Y. Peres, P. Shmerkin, arXiv:0705.2628; packing measure of slices (total dimension > 1): arXiv:1309.3896 and arXiv:1502.05248.
+
+**Literature verdict.** R1, R2: standard. R3: positivity known, the rest not found in print. R4, R5: not found in print. The search was short (web and arXiv); it cannot exclude an unnoticed source.

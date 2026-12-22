@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# Status sentences that recent results made outdated, part E: six papers, nine sheets, one catalogue file
+# Status sentences that recent results made outdated, part E: six papers, nine sheets, one catalogue file; second part (Section 7): two papers, five sheets
 
 22 December 2026, 01:10–01:45 PT (two orders of the coordinator; the second asks for the standard acknowledgment in every paper rebuilt today). Only status sentences, credits and acknowledgments changed: no theorem, proof or number of a statement. The exact old and new text of every change is in the `REVISIONS.md` of the paper, a summary at the top of its `STATUS.md`. All six papers stay FINAL. The changed passages were read in the PDF. **The new sentences were not read by the paper auditors.** No git command that writes was run.
 
@@ -64,14 +64,14 @@ These papers are final. The line numbers are those of the target records; I did 
 
 | Paper | Problem | Lines of `main.tex` | Record |
 |---|---|---|---|
-| `dilation-transport` (version 2; revised by another worker at 01:58 PT, commit 8b2f5cdd) | N105 | 93, 128, 156, 547, 799, 879–889 | `targets/dilation-transport-2/AUDIT.md` |
+| `dilation-transport` (version 2; since 01:58 PT there is a draft of version 3 by another worker, commit 8b2f5cdd) | N105 | 93, 128, 156, 547, 799, 879–889 | `targets/dilation-transport-2/AUDIT.md` |
 | `sqg-gradient-growth` (version 1.1) | N165 | 46, 153, 180, 185, 606, 612, 621; according to the record, line 180 makes an incorrect statement about a theorem of Guo and Luo (F1) | `targets/sqg-gradient-growth-2/AUDIT.md` |
 | `sphere-skeletons` (version 2.1) | N069 | 118–127, 213–252, 493, 1013–1030, 1072, 1101–1121, 1165 | `targets/skeleton-sphere-pendant/AUDIT.md` |
 | `busemann-petty-5` (version 5) | N112 | 594, 1339, 1343, 1349 | `targets/busemann-petty-5-reductions/AUDIT.md` |
 | `gef-basins` (version 1.1) | N066, N067 | 907 | `targets/basin-counts-chains/AUDIT.md` |
 | `basin-tails` | N066 | 47–51, 101–113, 122, 513, 522–527 (true, but no longer the best bound) | the same |
 
-In the first, second, fourth and fifth paper I looked at some of these lines at 01:40 PT: they are still there. `sphere-skeletons` still has the md5 given in the record.
+In the first, second, fourth and fifth paper I looked at some of these lines at 01:40 PT: they were still there. `sphere-skeletons` still has the md5 given in the record.
 
 ## 5. For the coordinator
 
@@ -85,7 +85,7 @@ In the first, second, fourth and fifth paper I looked at some of these lines at 
 
 Read for this order: the sheets N018, N020–N022, N062, N076, N078, N217 (head) and N218; the `AUDIT.md` of the target `jlm-constants-2`; the lists of outdated sentences in the `AUDIT.md` of `separated-bumps`, `bergman-angular-mass-2` and the targets named in Section 4; `bergman-angular-mass-sectors`, Sections 1.2–1.5. The statements about the works of Pavlov, Zhou, Ghosh and Nishry, and Pérez-González and Ramos Fernández are those of the sheets and of that paper; I did not read these works again.
 
-## 7. Second part: the lists of outdated sentences by target (01:50–02:05 PT)
+## 7. Second part: the lists of outdated sentences by target (01:50–02:00 PT)
 
 Order of the coordinator of 01:49 PT, same rules. Two more papers, five sheets and seven other files were changed.
 

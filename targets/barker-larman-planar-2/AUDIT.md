@@ -14,7 +14,7 @@ Curated by Paata Ivanisvili
 | `audit_hostile_A.md` | e2f15fae1940574cd018ca87bf6635da | audit A; Section 8: extension to other discs |
 | `audit_hostile_B.md` | dc261348c9f72de3d389504b1fbea4a3 | audit B |
 | `blind_statements_A.md` | d67267dc0344aff9d1add6a06f92a0b0 | level 1 (statement only); the level-2 file was not opened |
-| `blind_reconstruction_A.md` | 9674bfa1070d6a67a7671288a6cfdb3e | own complete proof of Theorem 1 |
+| `blind_reconstruction_A.md` | 981424ecdcbaa4c924cdabc1ba890b7e | own complete proof of Theorem 1 |
 | `code_A/`, `code_audit_A/`, `code_audit_B/`, `code_blind_A/`, `code_recorder/` | – | numerical evidence only; no proof uses a computation |
 
 ## 2. Checks of the case N = 4 (disc of radius √2)
@@ -23,7 +23,7 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | Hostile audit A | 21 December 22:50 – 22 December 01:05 | every claim VALID; five fixes (one misprint, wording) |
 | Hostile audit B | 21 December 22:47 – 22 December 00:57 | every claim VALID, "No mathematical fix is required"; two editorial corrections |
-| Blind reconstruction, level 1 | on file 22 December 01:12, later edited (wording, discussion) | Theorem 1 and its consequence VALID, own complete proof, different method; no correction |
+| Blind reconstruction, level 1 | on file 22 December 01:12; clarifications until 02:00 | Theorem 1 and its consequence VALID, own complete proof, different method; no correction |
 | Reading of the blind proof by the recorder (= author of audit A) | 22 December 01:15–01:35 | no gap; details in Section 4 |
 
 Both audits contain own numerical tests (one function f with corrections on both sides of the fixed point; the chords of the final body measured by geometry; the splitting of the true separatrix after several stages).
@@ -49,16 +49,16 @@ There was no blind reconstruction of the general case. The two paper audits are 
 
 ## 4. Notes of the recorder on the blind proof
 
-Read completely (first version with md5 991a04664b2874780aba1113a21ae6e1, then all later changes). Recomputed:
+Read completely in the version of 01:15 PT (md5 991a04664b2874780aba1113a21ae6e1), then all changes up to the version in Section 1; these are clarifications (reference points of the states, hypotheses of the flux identity, order of the choices, notation), no step is different. Recomputed:
 
 1. *Reduction (Sections 1–3).* e*(x) = −e(−x), e' = 1/(1 − sin x); (1.1); the end points x(θ), x(θ₋) of the chord with θ₋ = σ^{−1}(θ − π/2); (2.2), (2.1); Lemma 3: σ = g on J, σ = h^{−1}(· − π/2) + π/2 on J + π/2, so the kick function has period π/2; the symmetric continuation of the landing (both formulas give a translation for |s| ≤ c).
 2. *Flux identity (Lemma 5).* ∫w ds = Θ(M−1) − Θ(−1) by summation by parts, and Θ = ∫₀¹Q*(d)dY in a free interval, since xe*(x) − E*(x) = Q*(x). The same for the upper family gives Q(a₊) − Q(a₋). So the mean value of the defect is conserved exactly; there is no zero mode.
 3. *Halving (Lemma 6).* Adiabatic invariant δ² − Δ(ζ)²; derivatives of the iterates bounded over O(1/ϵ) steps of size ϵ; the label enters only through pϵ, so a 1-periodic function of the label has derivatives O(ϵ^i) for every i and is constant up to O(ϵ^l) (periodic functions: sup|f'| ≤ sup|f''| ≤ …); the constant is fixed by Lemma 5. Orbits do not interact, so general states follow by substitution.
-4. *Correction (Lemma 7).* w = N − N∘g^{−1}; g^{−1} is v ↦ v − 1 + κ to first order, κ = 1 − a/b ≈ ⅔a; sum over the orbit ν(y) − ν(y+κ); b·ν_j(1 − e^{2πijκ}) = −χ̂(j/N_a)𝔢_j; the small divisors are at least 4|j|κ because |jκ| ≤ ½. All other terms are quadratic: a^{−8}‖𝔢‖₀‖𝔢‖_m.
+4. *Correction (Lemma 7).* w = N − N∘g^{−1}; g^{−1} is v ↦ v − 1 + κ to first order, κ = 1 − a/b ≈ ⅔a; sum over the orbit ν(y) − ν(y+κ); b·ν̂(j)(1 − e^{2πijκ}) = −η(j/n_a)𝔢̂(j); the small divisors are at least 4|j|κ because |jκ| ≤ ½. All other terms are quadratic: a^{−8}‖𝔢‖₀‖𝔢‖_m.
 5. *Convergence (Lemma 8).* The factor Λ in (7.5) does not depend on m, since the smoothing operators are convolutions with kernels of bounded L¹ norm and compositions with id + small change the top norm by a factor 1 + O(ϵ). Then (7.6) with large m gives decay faster than every power of a_r. The induction for (7.2) closes with q = 2k + 10, m₀ = k + q + 2 + ⌈log₂ 2Λ⌉.
 6. *Landing (Section 8).* a_rW_r^{−i} → 0 for every i, so g − id and h − id are flat at X; (8.1): a_r^{−2k−3}a_r^{2k+10} ≤ a_r.
 
-*Own numerical test of this proof* (`code_recorder/landing_check.py`, independent of `code_blind_A/`). One correction reduces a defect of relative size 1.3·10⁻⁶ to 9·10⁻¹¹ (quadratic remainder); with the opposite sign in ν_j the defect doubles. Nine stages with a₀ = 0.01: with the corrections max|𝔢_r|/a_r² goes from 3·10⁻⁶ (stages 2, 3) down to rounding level 10⁻¹⁰; without them it grows by the factor 4 per stage until the orbits are no longer ordered (stage 7). The mean value of the defect is zero up to rounding. The same for (N, p) = (6, 1) and (8, 3).
+*Own numerical test of this proof* (`code_recorder/landing_check.py`, independent of `code_blind_A/`). One correction reduces a defect of relative size 1.3·10⁻⁶ to 9·10⁻¹¹ (quadratic remainder); with the opposite sign in ν̂(j) the defect doubles. Nine stages with a₀ = 0.01: with the corrections max|𝔢_r|/a_r² goes from 3·10⁻⁶ (stages 2, 3) down to rounding level 10⁻¹⁰; without them it grows by the factor 4 per stage until the orbits are no longer ordered (stage 7). The mean value of the defect is zero up to rounding. The same for (N, p) = (6, 1) and (8, 3).
 
 The proof uses only calculus. It gives a little more than Theorem 1: ∂K coincides with the circle of radius √2 outside four short arcs. It does not use hyperbolic fixed points, exponentially small splitting or Gevrey norms.
 

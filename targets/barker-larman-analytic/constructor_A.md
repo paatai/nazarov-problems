@@ -30,7 +30,7 @@ $B$ is the closed unit disc in $\mathbb R^2=\mathbb C$, $L_\theta=\{x:\langle x,
 
 ## 1. Notation and quoted results
 
-$N,p$ are fixed; $\beta=\pi p/N$, $\varpi=2\pi/N$. *Absolute* constants depend only on $N,p$. "$\delta$ small" means $0<\delta\le\delta_0$, $\delta_0$ absolute; if another parameter is named, $\delta_0$ may depend on it. $C,c>0$ are absolute constants that may change from line to line; $C_A$ may depend also on $A$; $O_A$ likewise. "Analytic on a closed set" means continuous there and analytic in the interior. $\sigma,\tau\in\{+,-\}$.
+$N,p$ are fixed; $\beta=\pi p/N$, $\varpi=2\pi/N$. *Absolute* constants depend only on $N,p$. "$\delta$ small" means $0<\delta\le\delta_0$, $\delta_0$ absolute; if another parameter is named, $\delta_0$ may depend on it. $C,c>0$ are absolute constants that may change from line to line; $C_A$ may depend also on $A$, and $O_A(\cdot)$ has a constant that may depend on $A$. Cauchy's estimate is always used on discs of radius at most $1$ in the variable $x$; on such discs $\omega$ (defined in Lemma R) changes by a bounded factor. "Analytic on a closed set" means continuous there and analytic in the interior. $\sigma,\tau\in\{+,-\}$.
 
 $$\Gamma_+(t)=2\cos^2\!\beta\,\big(\tan(\tfrac t2+\beta)-\tan\beta\big),\quad\Gamma_-(t)=-\Gamma_+(-t),\quad\gamma_\sigma=\Gamma_\sigma^{-1},\quad g(S)=2\arctan S-2\beta,\quad F_f(u,S)=\big(u-g(S+f(u)),\,S+f(u)\big).\tag{1.1}$$
 
@@ -135,7 +135,7 @@ By Cauchy's estimate $\|R-\tan\beta\|_{C^k}\le C_k\delta$ on $\mathbb R$. For sm
 
 *Property 4 and the lower bound.* Let $y_-(x_1)=\frac\varpi2$. By (ii), $|\delta x_1|\le C\delta$, and with $h$ as in 3.4, $y_-(x_1-1)-y_-(x_1)=h(-\delta)-h(0)=-\delta\mathsf p'(0)+O(\delta^2)=\frac{4\delta}N+O(\delta^2)$. So $R(\frac\varpi2)=U(\frac\varpi2)\ge\tan\beta+c\delta$; in the same way $R(\frac{3\varpi}2)=L(\frac\varpi2)\le\tan\beta-c\delta$. Let $\phi_1=\frac\varpi2+\arctan R(\frac\varpi2)$. Then $\rho_{K_\delta}(\phi_1)=(1+R(\frac\varpi2)^2)^{1/2}$, while $\rho_{\mathrm{Rot}K_\delta}(\phi_1)=(1+R(u'-\varpi)^2)^{1/2}$ with $u'+\arctan R(u'-\varpi)=\phi_1$, so $|u'-\frac\varpi2|\le C\delta$ and $R(u'-\varpi)=R(\frac{3\varpi}2)+O(\delta^2)$. Hence $\rho_{K_\delta}(\phi_1)-\rho_{\mathrm{Rot}K_\delta}(\phi_1)\ge c\delta$.
 
-*The strip.* $\Theta(u)=u+\arctan R(u)$ is analytic in $|\operatorname{Im}u|<\rho_3$ and $|\Theta(u)-u-\beta|\le C\delta$. For $|\operatorname{Im}\phi|<\rho_1:=\frac{\rho_3}2$ the equation $\Theta(u)=\phi$ has exactly one solution with $|u-(\phi-\beta)|\le C\delta$ (contraction; $|(\arctan R)'|\le C\delta$ on $|\operatorname{Im}u|\le\frac34\rho_3$), analytic in $\phi$, real for real $\phi$. So $\rho_{K_\delta}(\phi)=(1+R(u)^2)^{1/2}$ extends to $|\operatorname{Im}\phi|<\rho_1$ and $|\rho_{K_\delta}-\sec\beta|\le C\delta$ there. This proves the Addendum, and property 2 for small $\delta$ by Cauchy's estimate. $\square$
+*The strip.* $\Theta(u)=u+\arctan R(u)$ is analytic in $|\operatorname{Im}u|<\rho_3$ and $|\Theta(u)-u-\beta|\le C\delta$. For $|\operatorname{Im}\phi|<\rho_1:=\frac{\rho_3}2$ the equation $\Theta(u)=\phi$ has exactly one solution with $|u-(\phi-\beta)|\le C\delta$ (write it as $u=\phi-\arctan R(u)$; this is a contraction, since $|(\arctan R)'|\le C\delta$ on $|\operatorname{Im}u|\le\frac34\rho_3$), analytic in $\phi$, real for real $\phi$. So $\rho_{K_\delta}(\phi)=(1+R(u)^2)^{1/2}$ extends to $|\operatorname{Im}\phi|<\rho_1$ and $|\rho_{K_\delta}-\sec\beta|\le C\delta$ there. This proves the Addendum, and property 2 for small $\delta$ by Cauchy's estimate. $\square$
 
 ---
 
@@ -198,7 +198,7 @@ For $t=0$ the last quotient is $1/\cos2s\ge1$; for $t=1$ it is at most $\cosh2/(
 
 ### 5.2 The kernel
 $$\mathsf K(u,c)=\frac N2\Big(\frac{\sin(Nu/2)}{\sin(Nc/2)}\Big)^4\cot\frac{N(u-c)}2\qquad(c\notin\varpi\mathbb Z).\tag{5.3}$$
-In $u$ it has the period $\varpi$, zeros of order $\ge4$ on $\varpi\mathbb Z$, and simple poles with residue $1$ on $c+\varpi\mathbb Z$, no others.
+As a function of $u$ it has the period $\varpi$, zeros of order $\ge4$ on $\varpi\mathbb Z$, simple poles with residue $1$ on $c+\varpi\mathbb Z$, and no other poles.
 
 ### 5.3 Admissible pairs
 A pair $(y_+,y_-)$ is **admissible** for $(H,d)$ if $y_\sigma$ is analytic in $S_\sigma(H)$, real for real $x$,
@@ -319,7 +319,7 @@ By (I2), $e_j\to0$, and the convergence on the real axis, $y_\sigma$ satisfies (
 
 Claims 1–9 have been read again line by line by the constructor. Nobody else has checked them yet.
 
-**What a referee should check first.** (1) The sign and the size of the time shift (4.2): it comes from $P_1=\frac\sigma3\tan\beta\,\mathfrak s+O(\delta)$. (2) The two inequalities (5.1): the choice $\mathsf d=\frac12b_0\tau_*$ must beat the shift $-b_0\tau_*$ at $t=0$ and the shift $+0.27b_0\tau_*$ at $t=1$, so that both off-diagonal blocks in (5.8) are small for every $k\ge1$. (3) That the constants and exponents in Lemma L do not depend on $A=B$. (4) The mean value $\int\mathsf E_\sigma=0$ in 6.1 (exactness), which allows us to have no condition for $k=0$. (5) Condition (C2) is reproduced by the iteration (6.2). (6) Both signs use one and the same function $V_1$.
+**What a referee should check first.** (1) The sign and the size of the time shift (4.2): it comes from $P_1=\frac\sigma3\tan\beta\,\mathfrak s+O(\delta)$. (2) The two inequalities (5.1): the choice $\mathsf d=\frac12b_0\tau_*$ must beat the shift $-b_0\tau_*$ at $t=0$ and the shift $+0.27b_0\tau_*$ at $t=1$, so that both off-diagonal blocks in (5.8) are small for every $k\ge1$. (3) That the constants and exponents in Lemma L do not depend on $A=B$. (4) The mean value $\int\mathsf E_\sigma=0$ in 6.1 (exactness), which allows us to have no condition for $k=0$. (5) Condition (C2) is reproduced by the iteration (Section 6.2). (6) Both signs use one and the same function $V_1$.
 
 ## 8. What is not claimed
 * Nothing about pairs $K_1,K_2$ that are not rotations of each other; no description of all pairs.

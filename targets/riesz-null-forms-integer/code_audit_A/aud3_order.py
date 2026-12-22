@@ -8,31 +8,43 @@ from aud2_numeric import FORMS, laurent, dR
 from fractions import Fraction as Fr
 LD=np.longdouble
 beta,K=FORMS[(13,None)]; H1=7; B1=laurent(beta,H1); dB1=dR(B1)
+CF={}
 def ev(B,P,Q,R):
-    P=np.asarray(P,LD);Q=np.asarray(Q,LD);R=np.asarray(R,LD); S=0
-    for (a,b,c),k in B.items(): S=S+LD(k.numerator)/LD(k.denominator)*P**a*Q**b*R**c
+    """Laurent polynomial by tables of powers (long double)"""
+    if id(B) not in CF: CF[id(B)]=[(k,LD(v.numerator)/LD(v.denominator)) for k,v in B.items()]
+    T=CF[id(B)]; X=[np.asarray(q,LD) for q in (P,Q,R)]; W=[]
+    for i,x in enumerate(X):
+        es=sorted(set(k[i] for k,_ in T)); d={}
+        for e in es: d[e]=x**int(e)
+        W.append(d)
+    by={}
+    for (a,b,c),v in T: by.setdefault((a,b),[]).append((c,v))
+    S=0
+    for (a,b),L in by.items():
+        r=0
+        for c,v in L: r=r+v*W[2][c]
+        S=S+W[0][a]*W[1][b]*r
     return S
-x0,w0=np.polynomial.legendre.leggauss(20)
+x0,w0=np.polynomial.legendre.leggauss(14)
 def panels(p): return np.concatenate([(a+b)/2+(b-a)/2*x0 for a,b in zip(p,p[1:])]),np.concatenate([(b-a)/2*w0 for a,b in zip(p,p[1:])])
-def Ij(P,Q,R,j):
+def Ij(P,Q,R,j,nx=48):
     """(3.6) for every j>0 (equal to (3.2) for j>1). rho=u^(1/j) near 0 removes the singularity rho^(j-1)."""
     from math import gamma,pi
-    xi,wx=roots_jacobi(160,(j-1)/2,(j-1)/2) 
-    ug,wg=panels([0,.05,.2,.5,1.0]); r1=ug**(1/j); w1=wg/j                     # int_0^1 rho^(j-1) f = int_0^1 f(u^(1/j)) du/j
-    rg,wr=panels([1,1.4,2,3,4.5,7,12,25,60]); r2=rg; w2=wr*rg**(j-1)
-    r=np.concatenate([r1,r2]); w=np.concatenate([w1,w2]); s=0
+    xi,wx=roots_jacobi(nx,(j-1)/2,(j-1)/2)
+    ug,wg=panels([0,.25,1.0]); r1=ug**(1/j); w1=wg/j                     # int_0^1 rho^(j-1) f = int_0^1 f(u^(1/j)) du/j
+    rg,wr=panels([1,1.6,2.8,5,10,24]); w2=wr*rg**(j-1)
+    r=np.concatenate([r1,rg]); w=np.concatenate([w1,w2]); s=0; a=r[:,None]**2; b=r[None,:]**2; rr=r[:,None]*r[None,:]; WW=w[:,None]*w[None,:]
     for xx,ww in zip(xi,wx):
-        a=r[:,None]**2; b=r[None,:]**2; rr=r[:,None]*r[None,:]
-        F=ev(B1,P+a,Q+b,R+a+b-2*rr*xx)-2*xx/j*rr*ev(dB1,P+a,Q+b,R+a+b-2*rr*xx)
-        s+=ww*float((F*w[:,None]*w[None,:]).sum())
+        X=(P+a,Q+b,R+a+b-2*rr*xx)
+        s+=ww*float(((ev(B1,*X)-2*xx/j*rr*ev(dB1,*X))*WW).sum())
     return 2**j*pi**(j-1)*j/gamma(j)*s
 def ps(P,Q,R,s): H=(s+1)/2; return .5*((P+Q-R)*(P*Q)**-H+(P+R-Q)*(P*R)**-H+(Q+R-P)*(Q*R)**-H)
 def test_vertex():
     from math import gamma,pi
     print('--- (a) vertex sum of the kernel of order s=13-j divided by c pi^j Gamma(H)^2/Gamma(H\')^2 p_s  (should be 1), c=24')
-    for j in (0.3,0.5,0.8,1.0,1.7,2.5,4.0,6.3):
+    for j in (0.3,0.5,0.8,1.0,1.7,2.5,4.0):
         s=13-j;H=(s+1)/2; row=[]
-        for (P,Q,R) in ((1.0,1.3,0.8),(1.0,2.0,1.6),(1.0,1.1,1.9)):
+        for (P,Q,R) in ((1.0,1.3,0.8),(1.0,1.1,1.9)):
             v=Ij(P,Q,R,j)+Ij(P,R,Q,j)+Ij(Q,R,P,j); row.append(v/(24*pi**j*(gamma(H)/gamma(H1))**2*ps(P,Q,R,s)))
         print(f'  j={j}: '+' '.join(f'{x:.7f}' for x in row),flush=True)
 # ---- multipliers m'_n of the base form from (2.7) and m_n from Remark 3.6

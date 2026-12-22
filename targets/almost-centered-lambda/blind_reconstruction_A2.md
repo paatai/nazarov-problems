@@ -67,10 +67,27 @@ $$|\{h>\theta\}|\ge\theta^{-p_0}|\Omega|\qquad(0<\theta<1). \tag{2}$$
 
 $M_0^Kf=f$ a.e. gives $\frac1{|rK|}\int_{x+rK}f\le f(x)$ for a.e. $x$ and all rational $r>0$. Let $0\le\eta\in C_c^\infty$. Since $K=-K$, $\int f\,(A_r\eta-\eta)=\int(A_rf-f)\,\eta\le0$, $A_r$ being the average over $x+rK$. By Taylor's formula $r^{-2}(A_r\eta-\eta)\to\frac12\sum_{i,j}q_{ij}\partial_{ij}\eta$ uniformly with supports in a fixed compact set, where $q_{ij}=\frac1{|K|}\int_Ky_iy_j\,dy$ is positive definite. So $\sum q_{ij}\partial_{ij}f\le0$ in the sense of distributions. With $\tilde f(\xi)=f(q^{1/2}\xi)$ this is $\Delta\tilde f\le0$. Hence $\tilde f$ is a.e. equal to a superharmonic function, which is $\ge0$ (it is the limit of the means of $\tilde f\ge0$ over small balls). As $|\{f>t\}|=(\det q)^{1/2}|\{\tilde f>t\}|$, Theorem S gives the claim. ∎ (Only $f\ge A_rf$ for a sequence $r\to0$ is used.)
 
-## 5. Tests
+## 5. Remarks
 
-In progress.
+1. Case B gives $\max_\Omega\sigma\le c^2$, where $c$ is the capacity radius ($h\sim(c/|z|)^{n-2}$ at infinity).
+2. For $t\to0$, $t^{p_0}|\{h>t\}|\to|B|c^n$. So Theorem S contains the isocapacitary inequality $|\Omega|\le|B|c^n$ and shows that it holds along the whole family of level sets.
+3. The usual proof of the isocapacitary inequality (Cauchy–Schwarz and the isoperimetric inequality on the level sets) gives $-N'(t)\ge|\{h=t\}|^2/\operatorname{cap}$. This does not give S1: a ball with many extremely thin needles has bounded perimeter and volume but arbitrarily large capacity.
+4. Theorem S is a statement about $f\ge0$ on the whole space; non-negativity at infinity is used in Step 2.
 
-## 6. Literature
+## 6. Tests
 
-Not searched yet.
+`code_blind_A/theorem_S_checks.py` with log ($n=3$; not part of the proofs).
+* $R(y,z)$ for 59 random ellipsoids (closed forms, $1.2\cdot10^6$ pairs): maximum 0.996; for the ball 1.000000.
+* Two disjoint balls at the same potential (image charges; five configurations): $\max R\le0.992$, $\max\frac12|\partial_\nu\sigma||\partial_\nu h|$ between 0.908 and 0.9995 (the last for radii 1 and 0.1), left side of S1 divided by the right side between 1.16 and 617.
+* S1 for 200 000 random ellipsoids: smallest quotient 1.00003.
+* Theorem S for $f=\sum m_i/|x-y_i|$, 12 random charge distributions, 14 levels each: $t^3|\{f>t\}|$ never increases by more than 0.21 of the Monte Carlo error.
+
+## 7. Literature
+
+Searched on 22 December 2026 from 02:00 PT, after the proofs were on file (01:57 PT); arXiv (11 queries), web (3 queries). No result from a web copy of this repository was opened or seen.
+* *Limit case, known:* the isocapacitary inequality of Poincaré, Faber and Szegő (Pólya–Szegő 1951).
+* *The plane, known:* for holomorphic $f$ on the disc the area of $f(r\mathbb D)$ divided by $r^2$ is non-decreasing (area version of Schwarz's lemma: Burckel, Marshall, Minda, Poggi-Corradini, Ransford, Conform. Geom. Dyn. 12 (2008), 133–152); for quasiregular maps and the conformal capacity in $\mathbb R^n$: Betsakos, Proc. Amer. Math. Soc. 139 (2011), no. 4, 1397 ff., DOI 10.1090/S0002-9939-2010-10604-4. There the flux through the level sets is normalized, and Cauchy–Schwarz with the isoperimetric inequality suffices; for the Newtonian capacity it does not (Remark 3).
+* *Level sets of capacitary potentials:* Agostiniani–Mazzieri, *Monotonicity formulas in potential theory*, Calc. Var. PDE 59 (2020), DOI 10.1007/s00526-019-1665-2: monotonicity of $t^{-\beta(n-1)/(n-2)}\int_{\{u=t\}}|\nabla u|^{\beta+1}$ for $\beta\ge\frac{n-2}{n-1}$. S1 concerns the exponent $\beta=-2$ and the volume; it is not covered.
+* A machine-written search summary attributes the monotonicity of $|\Omega_t|/\operatorname{cap}(\Omega_t)^{n/(n-2)}$ to that paper and to a note of J. L. Jauregui on the capacity–volume inequality. This is wrong: I looked at both texts; the note proves only the isocapacitary inequality.
+
+**Verdict.** Theorem S, Corollary S1, the pointwise bound of Corollary 2 and Proposition 1 were not found: new as far as I can tell. This was a short check; before a claim of novelty the literature on symmetrization of potentials should be searched more thoroughly.

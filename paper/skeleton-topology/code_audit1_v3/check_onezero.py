@@ -56,15 +56,18 @@ def dsmooth(t):
     return s+2*y*sn/den-4*y*y*c*c/(den*den)
 # |d/dt of the beta-term| <= 2y/(1-y)^2, |second derivative| <= 2y(1+y)/(1-y)^3   (Im 2iu/(1-u)^2, u = conj(beta) z)
 B1 = 2*y/(1-y)**2; B2 = 2*y*(1+y)/(1-y)**3
-def Q_int(a, b):                                      # enclosure on [a, b] by the mean value theorem at the midpoint
-    mid = iv.mpf((a+b)/2); r = iv.mpf((b-a)/2); r = iv.mpf([-r.b, r.b]); X = iv.mpf([a, b])
-    return iv.cos(X/2)/iv.sin(X/2)/2+smooth(mid)+r*(L1+B1)
+def Q_int(a, b):                                      # enclosure on [a, b]: Taylor formula of order 2 at the midpoint
+    mid = iv.mpf((a+b)/2); r = iv.mpf((b-a)/2); X = iv.mpf([a, b]); R = iv.mpf([-r.b, r.b])
+    # cot(t/2)/2 is decreasing: its values on [a, b] are enclosed through its derivative -1/(4 sin^2(t/2)) on [a, b]
+    c0 = iv.cos(mid/2)/iv.sin(mid/2)/2; c1 = -1/(4*iv.sin(mid/2)**2); c2 = iv.cos(X/2)/(4*iv.sin(X/2)**3)
+    return c0+smooth(mid)+R*(c1+dsmooth(mid))+R*R*c2/2+R*R.b*(L2+B2)/2
 def sweep(a, b, sign):
     todo = [(a, b)]; n = 0
     while todo:
         u, v = todo.pop(); q = Q_int(u, v); n += 1
         if (q.a > 0 if sign > 0 else q.b < 0): continue
         assert v-u > 1e-9, (u, v); m = (u+v)/2; todo += [(u, m), (m, v)]
+        if n > 20000: raise RuntimeError("too many intervals")
     return n
 mp.dps = 25; pi = mp.pi; e = mpf('0.0005'); t1 = mpf('0.001')
 sup = sum((2*absC[m] for m in range(1, d)), iv.mpf(0))+2*y/(1-y)            # |Q - cot/2| <= sup

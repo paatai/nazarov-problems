@@ -1,0 +1,20 @@
+(1) max over random sets of |grad N|^2 / ((n-2)/n N) (must be <= 1; = 1 for a ball touching 0)
+  n=3: max 1.3035, median 0.387
+  n=4: max 3.0017, median 0.328
+  n=5: max 1.1584, median 0.156
+(2) n=3: largest value of t^3 V(t) / (min over smaller t of s^3 V(s)) (must be <= 1), over 24 levels in 4 decades
+  example 0 k = 5 softened : t^3V/(4pi/3) = [1521.729 1526.614 1520.482 1518.515   21.09     0.   ]  (sum a)^3 = 1522.725  sum a^3 = 428.29
+  example 1 k = 7 point charges : t^3V/(4pi/3) = [914.904 912.773 914.979 915.776 448.93  151.77 ]  (sum a)^3 = 914.911  sum a^3 = 127.349
+  example 2 k = 2 softened : t^3V/(4pi/3) = [1713.613 1712.618 1709.558 1698.929  830.172  623.413]  (sum a)^3 = 1711.641  sum a^3 = 638.784
+  example 3 k = 8 point charges : t^3V/(4pi/3) = [660.457 661.224 656.314 657.834  83.497  36.993]  (sum a)^3 = 660.282  sum a^3 = 31.665
+  max ratio over 24 random examples: 1.0164 (Monte Carlo error about 2e-3)
+(3) ellipsoids: (int dS/|d_nu u|) / (n/(n-2)|Omega|) = (n-2)/2 bbar int_0^inf prod(1+b_i t)^(-1/2) dt >= 1
+  n=3: minimum over 300 random ellipsoids 1.00656
+  n=4: minimum over 300 random ellipsoids 1.01916
+  n=5: minimum over 300 random ellipsoids 1.10061
+  n=6: minimum over 300 random ellipsoids 1.10588
+  two far balls, n=3, radii 1 and 0.2: area^2/(3 cap vol) = 0.8942 (< 1), while (S1)/3|Omega| = 1.0000
+
+real	3m6.984s
+user	0m21.974s
+sys	0m3.307s

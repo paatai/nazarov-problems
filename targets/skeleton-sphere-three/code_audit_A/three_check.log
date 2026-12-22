@@ -1,2 +1,10 @@
 run started 2026-12-22 01:57:06 PT
 uniform: triples 400, saddles 817, M=1 383, M=2 17, no conclusion 0, id 9.7e-13, (3.4) 1.2e-09, sign tests 10008 | violations: 0
+near a great circle: triples 100, saddles 207, M=1 93, M=2 7, no conclusion 0, id 5.2e-12, (3.4) 1.3e-08, sign tests 2568 | violations: 0
+two points close: triples 100, saddles 162, M=1 81, M=2 0, no conclusion 19, id 1.9e-08, (3.4) 2.6e-05, sign tests 1944 | violations: 0
+three points close: triples 100, saddles 194, M=1 97, M=2 0, no conclusion 3, id 6.8e-10, (3.4) 5.4e-06, sign tests 2328 | violations: 0
+nearly isosceles: triples 200, saddles 428, M=1 172, M=2 28, no conclusion 0, id 2.5e-12, (3.4) 4.8e-10, sign tests 5472 | violations: 0
+nearly equilateral: triples 100, saddles 268, M=1 32, M=2 68, no conclusion 0, id 2.9e-14, (3.4) 1.8e-11, sign tests 4032 | violations: 0
+nearly antipodal pair: triples 100, saddles 200, M=1 100, M=2 0, no conclusion 0, id 1.6e-13, (3.4) 1.1e-08, sign tests 2400 | violations: 0
+exit code 0
+run ended 2026-12-22 02:04:15 PT

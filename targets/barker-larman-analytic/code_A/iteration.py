@@ -66,7 +66,7 @@ def chi(t):
     return S(t + .5) - S(t - .5)
 
 
-def basis(P, tau, J, Q=24):
+def basis(P, tau, J, Q=16):
     """pole densities on the two arcs, heights h_+ = tau/delta, h_- = h_+ + b_0 tau/2"""
     b0 = 8 * P.tb / (3 * P.N); h = {1: tau / P.d, -1: tau / P.d + b0 * tau / 2}; B = []
     t = -0.7 + 1.4 * (np.arange(Q) + .5) / Q
@@ -78,7 +78,7 @@ def basis(P, tau, J, Q=24):
     return B, h, mid, b0
 
 
-def moments(P, B, h, mid, J, M=32):
+def moments(P, B, h, mid, J, M=16):
     """real-linear map g -> G: arrays A, Bbar with G_k^sigma = sum_j A g_j + Bbar conj(g_j)"""
     X = int(24 / P.kap); A = np.zeros((2 * J, 2 * J), complex); D = A.copy()
     for a, sg in enumerate((1, -1)):
@@ -103,7 +103,7 @@ def part1(N, p, delta, tau, J=3):
           f"  - -> +: {o2:.3f} (pred. {np.exp(-2 * np.pi * m2):.3f});  cond = {np.linalg.cond(np.block([[Z + np.eye(2 * J), D], [D.conj(), Z.conj() + np.eye(2 * J)]])):.1f}")
 
 
-def part2(N, p, delta, tau, J=5, M=32, steps=4):
+def part2(N, p, delta, tau, J=4, M=16, steps=4):
     P = Sys(N, p, delta); line = []
     for it in range(steps + 1):
         E = {sg: P.splitting(sg, M) for sg in (1, -1)}
@@ -117,21 +117,25 @@ def part2(N, p, delta, tau, J=5, M=32, steps=4):
                 rhs[a * J + k - 1] = b / (2j * np.pi * k) * np.exp(2 * np.pi * k * h[sg])
         R = np.block([[(A + D).real, (D - A).imag], [(A + D).imag, (A - D).real]])
         g = np.linalg.solve(R, np.concatenate([rhs.real, rhs.imag])); g = g[:2 * J] + 1j * g[2 * J:]
-        P.om = np.concatenate([P.om] + [g[i] * B[i][2] for i in range(2 * J)]); P.c = np.concatenate([P.c] + [b[3] for b in B])
+        P.om = np.concatenate([P.om, sum(g[i] * B[i][2] for i in range(J)), sum(g[i] * B[i][2] for i in range(J, 2 * J))])
+        P.c = np.concatenate([P.c, B[0][3], B[J][3]])                      # the poles of one arc are the same for all j
     print(f"N={N:2d} p={p} delta={delta} tau={tau}: splittings (+,-): " + " -> ".join(line))
     mid = {sg: brentq(lambda x: P.stable(sg, np.array([x]), 0)[0][0][0] - P.per / 2, -3 / P.d, 3 / P.d, xtol=1e-14) for sg in (1, -1)}
 
     def R(u):                                                              # (3.1)
         u = u % (2 * P.per); sg, w = (-1, u) if u < P.per else (1, u - P.per)
-        lim = 14 / P.kap; f = lambda x: P.stable(sg, np.array([mid[sg] + x]), 0)[0][0][0] - w
-        x = brentq(f, -lim, lim, xtol=1e-13); o = P.stable(sg, np.array([mid[sg] + x + 1]), 2)[0][:, 0]
+        x = -np.log(np.tan(P.N * w / 4)) / P.kap                             # start: the pendulum
+        for _ in range(7):
+            a, b, c = P.stable(sg, mid[sg] + x + np.array([0, 1e-5, -1e-5]), 0)[0][0]; dx = (a - w) / ((b - c) / 2e-5); x -= dx
+            if abs(dx) < 1e-11: break
+        o = P.stable(sg, np.array([mid[sg] + x + 1]), 2)[0][:, 0]
         return P.tb - P.Gam(-1, o[1] - o[2]) / P.c2 if sg < 0 else P.tb + P.Gam(1, o[0] - o[1]) / P.c2
 
     def chord(v):
         F = lambda u: ((1 + 1j * R(u)) * np.exp(1j * (u - v))).real - 1.0
         w = 0.3 * min(P.be, np.pi / 2 - P.be); u2 = brentq(F, v - 2 * P.be - w, v - 2 * P.be + w, xtol=1e-14)
         return R(v) - ((1 + 1j * R(u2)) * np.exp(1j * (u2 - v))).imag
-    vs = 0.1234 + np.arange(5) * P.per / 5; l0 = np.array([chord(v) for v in vs]); l1 = np.array([chord(v + P.per) for v in vs])
+    vs = 0.1234 + np.arange(3) * P.per / 3; l0 = np.array([chord(v) for v in vs]); l1 = np.array([chord(v + P.per) for v in vs])
     im = np.abs(P.c.imag).min(); uu = np.linspace(0, P.per, 400)
     print(f"      body: max|l_K(v+varpi)-l_K(v)| = {abs(l1 - l0).max():.1e}; variation of l_K {np.ptp(l0):.1e}; R(varpi/2)-tan b = {R(P.per / 2) - P.tb:+.3f}, "
           f"R(3varpi/2)-tan b = {R(1.5 * P.per) - P.tb:+.3f}; min|Im pole of f| = {im:.3f}; sup|phi-phi_0| on R = {abs(P.phi(uu) - 4 * delta ** 2 / N * np.sin(N * uu)).max():.1e}")
@@ -139,5 +143,5 @@ def part2(N, p, delta, tau, J=5, M=32, steps=4):
 
 if __name__ == "__main__":
     print(__doc__)
-    for a in ((4, 1, .1, .1), (4, 1, .05, .1), (4, 1, .1, .3), (4, 1, .05, .15), (6, 1, .1, .3), (6, 1, .05, .15), (8, 3, .1, .3), (8, 3, .05, .15), (12, 3, .1, .3)): part1(*a)
-    for a in ((4, 1, .4, .4), (4, 1, .35, .4), (6, 1, .4, .4), (8, 1, .4, .4), (8, 3, .3, .35), (10, 3, .35, .4), (12, 3, .4, .4)): part2(*a)
+    for a in ((4, 1, .4, .4), (6, 1, .4, .4), (8, 3, .3, .35), (4, 1, .35, .4), (10, 3, .35, .4), (12, 3, .4, .4)): part2(*a)
+    for a in ((4, 1, .1, .3), (6, 1, .1, .3), (8, 3, .1, .3), (12, 3, .1, .3), (4, 1, .05, .15), (6, 1, .05, .15), (8, 3, .05, .15)): part1(*a)

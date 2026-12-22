@@ -32,13 +32,13 @@ New as far as we can tell (three independent searches): Theorem 1, Theorem 2(a) 
 
 ## What stays open
 Nothing in the question. No explicit lower bound for δ(ε) if ε ≤ 83.69°, no order of the best constant as ε → 0, no other domains.
-**Not yet recorded:** δ(ε) ≥ cε^37 for 0 < ε ≤ 1 with an absolute constant c > 0, by a second proof of Theorem 1 (first auditor of the paper, `paper/bergman-angular-mass-sectors/code_audit1/optional_b.diff`). The recorder read this proof line by line and found no error. It needs one more independent check.
+**Not recorded, unchecked:** δ(ε) ≥ cε^37 for 0 < ε ≤ 1 with an absolute constant c > 0, by a second proof of Theorem 1 (first auditor of the paper, `paper/bergman-angular-mass-sectors/code_audit1/optional_b.diff`). The recorder read this proof once, line by line, and found no error; there was no independent check, and none is planned (explicit exponents are not a goal here).
 
 ## Paper
-`paper/bergman-angular-mass-sectors` (8 pages; final, both paper audits: ACCEPT WITH FIXES, all fixes applied). It contains complete proofs of Theorems 1 and 2 and of Corollary 3 in the weaker form (arguments dense). `STATUS.md` there lists the optional statements that are not in the paper.
+`paper/bergman-angular-mass-sectors` (version 1.1 of 22 December 2026, 02:04 PT, 9 pages; final, both paper audits: ACCEPT WITH FIXES, all fixes applied). It contains complete proofs of Theorems 1 and 2 and of Corollary 3 in the strong form (Complement 1), Complement 2, the inequality in the half-plane ("if and only if") and Theorem 2(a) for functions of infinite norm. `STATUS.md` there says who proved and who checked each addition.
 
 ## Outdated sentences in an earlier paper
 `paper/bergman-angular-mass/main.tex` (md5 d374b9de67ecdb06faa28a6a0439b1d4): line 48 (abstract: "the question remains open for every ε ≤ 83.69°", "do not decide whether δ(ε) vanishes"), line 159 (state of the literature), line 340 ("The Question remains open for ε ≤ ε_C"), lines 354–358 (the half-plane problem: its answer is yes, by Theorem 1 and Proposition (b) there; "A positive answer would not obviously suffice for the Question"), and the comments on the numerical experiments that call the question undecided.
-Its explicit constants for wide sectors are not contained in the new result.
+Its explicit constants for wide sectors are not contained in the new result. These sentences were corrected in version 1.1 of that paper (22 December 2026, 01:34 PT; its `REVISIONS.md`).
 
 Recorded on the sheet N062 (solved) at 00:14 PT, 22 December 2026.

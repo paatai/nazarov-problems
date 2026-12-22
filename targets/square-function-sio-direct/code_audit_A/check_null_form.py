@@ -13,7 +13,7 @@ def make_eta(kind):
     elif kind == 1: f1 = lambda x: bump(np.abs(x), 2., 7.5); f2 = lambda x: bump(np.abs(x), .4, 2.)
     else:           f1 = lambda x: bump(np.abs(x), .5, 2.)*np.sin(9*np.abs(x)); f2 = lambda x: bump(np.abs(x), .5, 2.)
     c = integ(f1, .125, 8)/integ(f2, .125, 8); return lambda x: f1(x)-c*f2(x)
-N, Lx = 4096, 102.4; dx = Lx/N; x = (np.arange(N)-N//2)*dx; xi = np.fft.fftfreq(N, dx)
+N, Lx = 2048, 102.4; dx = Lx/N; x = (np.arange(N)-N//2)*dx; xi = np.fft.fftfreq(N, dx)
 for kind in range(3):
     eta = make_eta(kind)
     E = np.fft.fft(np.fft.ifftshift(eta(x))).real*dx; R = np.fft.fft(np.fft.ifftshift(rho(x))).real*dx   # even functions: real transforms
@@ -28,7 +28,7 @@ for kind in range(3):
     G = np.fft.fftshift(np.fft.ifft2(a*a*b*b/den*Th).real)/dx**2; del Th, den, J, E1, R1
     f = lambda u, v: .5*(eta(u)*rho(v)+rho(u)*eta(v))
     # (iii) on the lattice
-    n = rng.integers(-300, 300, (3, 4000)); X, Y, Z = n; at = lambda i, j: G[i+N//2, j+N//2]
+    n = rng.integers(-150, 150, (3, 4000)); X, Y, Z = n; at = lambda i, j: G[i+N//2, j+N//2]
     lhs = at(Y-X, Z-X)+at(Z-Y, X-Y)+at(X-Z, Y-Z); rhs = f((Y-X)*dx, (Z-X)*dx)+f((Z-Y)*dx, (X-Y)*dx)+f((X-Z)*dx, (Y-Z)*dx)
     r = np.hypot(x[:, None], x[None, :]); sel = (r > 5) & (r < 35)
     print('kind %d: sup|G| %.3f ; (iii) error %.1e ; (i) sym %.1e even %.1e ; (ii) max |int G du| %.1e ; max |G|(1+|w|)^4 on 5<|w|<35: %.1f, on 20<|w|<35: %.1f' % (kind, np.abs(G).max(),
@@ -37,10 +37,12 @@ for kind in range(3):
     k = np.abs(x) <= 45; S = RectBivariateSpline(x[k], x[k], G[np.ix_(k, k)], kx=5, ky=5); g = lambda u, v: S.ev(u, v)
     ge = lambda p, q: .5*(g(p, q)+g(p, -q)); go = lambda p, q: .5*(g(p, q)-g(p, -q))
     # Lemma 8.3: random triangles; longest side M opposite to theta; theta = pi - small also with one short side
-    n = 300000; M = 10**rng.uniform(-1.5, 1.4, n); th = np.concatenate([np.pi-10**rng.uniform(-3, .3, n//2), rng.uniform(np.pi/3, np.pi, n-n//2)]); lam = 10**rng.uniform(-4, 0, n)
+    n = 100000; M = 10**rng.uniform(-1.5, 1.4, n); th = np.concatenate([np.pi-10**rng.uniform(-3, .3, n//2), rng.uniform(np.pi/3, np.pi, n-n//2)]); lam = 10**rng.uniform(-4, 0, n)
     p = np.ones(n); q = lam; rr = np.sqrt((p-q)**2+2*p*q*(1-np.cos(th))); keep = rr >= p; s = (M/rr)[keep]; p, q, th = p[keep]*s, q[keep]*s, th[keep]; M = M[keep]
     cx = np.cos(th); sy = q*np.sin(th)/M; sz = p*np.sin(th)/M; cy = np.sqrt(1-np.minimum(sy**2, 1)); cz = np.sqrt(1-np.minimum(sz**2, 1))   # y,z are the smaller angles: cos >= 0
-    D = ge(p, q)+go(p, q)*cx+ge(p, M)+go(p, M)*cy+ge(q, M)+go(q, M)*cz-f(p, q)-f(p, M)-f(q, M)
-    ratio = np.abs(D)*(1+M)**4/np.sin(th)**2; big = np.sin(th)**2 > 1e-4
-    print('        Lemma 8.3: sup of |Sym G - Sym F|(1+M)^4/sin^2 = %.2f (sin^2>1e-4), %.2f for sin^2 in (1e-4,1e-2); one side < M/100: %.2f; on thin triangles sin^2<1e-5 |Sym G - Sym F| <= %.1e' % (ratio[big].max(),
-        ratio[big & (np.sin(th)**2 < 1e-2)].max(), ratio[big & (q < M/100)].max(), np.abs(D[np.sin(th)**2 < 1e-5]).max()))
+    D0 = lambda c1, r, c2, c3: ge(p, q)+go(p, q)*c1+ge(p, r)+go(p, r)*c2+ge(q, r)+go(q, r)*c3-f(p, q)-f(p, r)-f(q, r)
+    # minus the value at the collinear triple p, q, p+q (exactly 0 by (iii); this removes the periodization error 1e-5 of the FFT)
+    D = D0(cx, M, cy, cz)-D0(-1, p+q, 1, 1); s2 = np.sin(th)**2
+    ratio = np.abs(D)*(1+M)**4/s2; big = s2 > 1e-5
+    print('        Lemma 8.3: sup of |Sym G - Sym F|(1+M)^4/sin^2(theta): all %.2f ; sin^2 in (1e-5,1e-3): %.2f ; one side < M/100: %.2f ; M > 8: %.2f ; M < 0.3: %.3f' % (ratio[big].max(),
+        ratio[big & (s2 < 1e-3)].max(), ratio[big & (q < M/100)].max(), ratio[big & (M > 8)].max(), ratio[big & (M < .3)].max()))

@@ -468,12 +468,15 @@ problems:
   year: 2007
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with |k(x,y)| ≥ c|x−y|^(−n), for example the Beurling–Ahlfors kernel, and arbitrary measures σ, w, boundedness from L²(σ) to L²(w) is equivalent to the one-tailed A₂ conditions together with tests on polynomials of degree at most n times indicators of cubes; (b) for n = 1 and every such kernel, tests on indicators of intervals are enough (known before for the Hilbert transform and for gradient elliptic kernels); (c) for doubling measures and every smooth kernel that is elliptic in the sense of Stein, for example a single Riesz transform, boundedness is equivalent to the classical A₂ condition together with tests on indicators of cubes (announced in 2023 by Alexis, Sawyer and Uriarte-Tuero, but weakened by their corrigendum of 2024). Unconditional: A₂ is necessary in (a) and (b); the reductions to tests on indicators in (b) and (c); if a homogeneous kernel on ℝⁿ, n ≥ 2, vanishes in some direction, then A₂ is not necessary (known in substance for one Riesz transform); and there are a smooth kernel, bounded on L²(dx), and a pair of measures for which all tests on polynomials are finite although the operator is unbounded (A₂ fails there). New as far as we can tell: (a), (b) and the last example. For the vector of Riesz transforms and arbitrary measures the same preprint shows that the two tests on indicators characterize boundedness. Open: p ≠ 2; tests on indicators in (a) for n ≥ 2; degenerate kernels and arbitrary measures; an analogue of the Cotlar–Sadosky criterion for other operators'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with |k(x,y)| ≥ c|x−y|^(−n), for example the Beurling–Ahlfors kernel, and arbitrary measures σ, w, boundedness from L²(σ) to L²(w) is characterized by the tests on polynomials of degree at most n times indicators of cubes alone, without an A₂ condition; (b) for n = 1 and every such kernel, the two tests on indicators of intervals alone characterize boundedness (for the Hilbert transform this is due to Sawyer and Wick; for gradient elliptic kernels it was known with the A₂ conditions as a hypothesis); (c) for doubling measures and every smooth kernel that is elliptic in the sense of Stein, for example a single Riesz transform, boundedness is equivalent to the classical A₂ condition together with tests on indicators of cubes (announced in 2023 by Alexis, Sawyer and Uriarte-Tuero, but weakened by their corrigendum of 2024). Unconditional: for the kernels in (a) the one-tailed A₂ conditions follow from the tests on indicators of cubes with global output, and on the line already from the two local tests on intervals (known for the Hilbert transform and, in every dimension, for the vector of Riesz transforms); the reductions to tests on indicators in (b) and (c); if a homogeneous kernel on ℝⁿ, n ≥ 2, vanishes in some direction, then A₂ is not necessary (known in substance for one Riesz transform); and there are a smooth kernel, bounded on L²(dx), and a pair of measures for which all tests on polynomials are finite although the operator is unbounded (A₂ fails there). New as far as we can tell: (a), (b) for kernels other than the Hilbert transform, the unconditional statement on the A₂ conditions for other kernels, and the last example. For the vector of Riesz transforms and arbitrary measures the same preprint shows that the two tests on indicators characterize boundedness. Open: p ≠ 2; tests on indicators in (a) for n ≥ 2, and whether the local tests on cubes imply the A₂ conditions there; degenerate kernels and arbitrary measures; an analogue of the Cotlar–Sadosky criterion for other operators'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: M. Lacey, E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, Duke Math. J. 163 (2014); Hilbert transform, p = 2 solved
     url: https://doi.org/10.1215/00127094-2826690
     locator: Thm 1.2; proof completed in Part II (M. Lacey, same issue)
+  - label: 'E. T. Sawyer, preprint (v14, 6 December 2026); Hilbert transform, p = 2: the two local tests alone characterize boundedness (joint result with B. D. Wick; automated assistance disclosed by the author)'
+    url: https://arxiv.org/abs/2302.13920
+    locator: Lemma 3, Cor. 4
   - label: 'J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, preprint (19 December 2026, unrefereed); vector of Riesz transforms, p = 2, arbitrary measures: the two tests on indicators of cubes characterize boundedness; for all smooth kernels a bound by A₂ and tests on polynomials'
     url: https://arxiv.org/abs/2612.32079
     locator: Thms 1.1, 3.1
@@ -492,7 +495,7 @@ problems:
   target: two-weight-t1-corollaries
   progress: partial
   result: partial
-  short_title: 'Two-weight L² bounds for singular integrals: characterization by A₂ and tests for all elliptic kernels on the line and for doubling measures (conditional on a preprint of 2026)'
+  short_title: 'Two-weight L² bounds for singular integrals: for non-degenerate kernels the tests alone characterize boundedness (on the line: tests on intervals); doubling measures with A₂ (conditional on a preprint of 2026)'
   keywords:
   - two-weight inequalities
   - T1 theorem
@@ -503,8 +506,7 @@ problems:
   - elliptic Calderón–Zygmund kernels
   - doubling measures
   - polynomial testing
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  recorded: '2026-12-22 02:05 PT'
 - id: N018
   slug: can-one-bump-only-one-weight
   title: can one bump only one weight?
