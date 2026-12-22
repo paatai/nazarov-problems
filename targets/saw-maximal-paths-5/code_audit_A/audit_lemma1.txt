@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+Output of audit_lemma1.py (final version of the program), 22 December 2026
+arguments: 2 110 160 2 .52 | 2 110 160 2 .55 | 2 110 160 2 .58 | 2 80 150 3 .54 | 2 130 90 4 .54 | 3 46 9 6 .29 | 3 46 45 8 .26 | 3 46 45 8 .32
+pivotal site outside B_n: ('outside, step 1', True, (((108, 0), (109, 0)), 0, True, True, False))
+d=2, n=110, q=0.52, configurations 160: pivotal sites treated 837 {'bulk': 200, 'bulk, step 1': 431, 'near 0': 23, 'near 0, step 1': 84, 'near boundary': 33, 'near boundary, step 1': 66}, failures 0
+pivotal site outside B_n: ('outside, step 1', True, (((108, 0), (109, 0)), 0, True, True, False))
+d=2, n=110, q=0.55, configurations 160: pivotal sites treated 907 {'bulk': 218, 'bulk, step 1': 490, 'near 0': 19, 'near 0, step 1': 97, 'near boundary': 9, 'near boundary, step 1': 74}, failures 0
+pivotal site outside B_n: ('outside, step 1', True, (((108, 0), (109, 0)), 0, True, True, False))
+d=2, n=110, q=0.58, configurations 160: pivotal sites treated 574 {'bulk': 147, 'bulk, step 1': 235, 'near 0': 16, 'near 0, step 1': 142, 'near boundary': 6, 'near boundary, step 1': 28}, failures 0
+pivotal site outside B_n: ('outside, step 1', True, (((78, 0), (79, 0)), 0, True, True, False))
+d=2, n=80, q=0.54, configurations 150: pivotal sites treated 901 {'bulk': 189, 'bulk, step 1': 299, 'near 0': 92, 'near 0, step 1': 192, 'near boundary': 23, 'near boundary, step 1': 106}, failures 0
+pivotal site outside B_n: ('outside, step 1', True, (((128, 0), (129, 0)), 0, True, True, False))
+d=2, n=130, q=0.54, configurations 90: pivotal sites treated 511 {'bulk': 156, 'bulk, step 1': 252, 'near 0': 2, 'near 0, step 1': 64, 'near boundary': 1, 'near boundary, step 1': 36}, failures 0
+pivotal site outside B_n: ('outside, step 1', True, (((44, 0, 0), (45, 0, 0)), 0, True, True, False))
+d=3, n=46, q=0.29, configurations 9: pivotal sites treated 36 {'bulk': 6, 'bulk, step 1': 11, 'near 0': 6, 'near 0, step 1': 13}, failures 0
+pivotal site outside B_n: ('outside, step 1', True, (((44, 0, 0), (45, 0, 0)), 0, True, True, False))
+d=3, n=46, q=0.26, configurations 45: pivotal sites treated 187 {'bulk': 26, 'bulk, step 1': 36, 'near 0': 22, 'near 0, step 1': 1, 'near boundary': 37, 'near boundary, step 1': 65}, failures 0
+pivotal site outside B_n: ('outside, step 1', True, (((44, 0, 0), (45, 0, 0)), 0, True, True, False))
+d=3, n=46, q=0.32, configurations 45: pivotal sites treated 79 {'bulk': 3, 'bulk, step 1': 28, 'near 0': 14, 'near 0, step 1': 32, 'near boundary, step 1': 2}, failures 0

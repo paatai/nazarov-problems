@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: `paper/constant-section-perimeters-r3`, draft 1
 
-22 December 2026, 15:10 PT (start 14:19 PT). Audited: `main.tex`, md5 `1be22960086bfe55fde1dfd396fed972` (draft 1), 15 pages, and `anc/`. At 15:06 PT the second auditor merged the fixes; I read the changes, see Section 9. My programs, their outputs and `fixes.diff` are in `code_audit1/`. No file of the author was changed.
+22 December 2026, 15:23 PT (start 14:19 PT; the version of 15:08 PT, on which the merge is based, differs only in the outcome of the last run in Section 5, which was not finished then). Audited: `main.tex`, md5 `1be22960086bfe55fde1dfd396fed972` (draft 1), 15 pages, and `anc/`. At 15:06 PT the second auditor merged the fixes; I read the changes, see Section 9. My programs, their outputs and `fixes.diff` are in `code_audit1/`. No file of the author was changed.
 
 ## 1. Verdict
 
@@ -11,7 +11,7 @@ Curated by Paata Ivanisvili
 - Every statement and every step of every proof was derived again, in particular the reduction of the second blind reader (Lemmas 5.1 and 5.2, Section 3 below). No gap in the mathematics.
 - `anc/run_all.sh` was run in a copy: all three outputs end with VERIFIED and agree with the files in `anc/`.
 - The pointwise inequalities (6.3) were proved again with my own program in ball arithmetic. It uses the definitions (4.2), (4.3) and not the formulas (4.5)–(4.7).
-- The table of Proposition 5.3 was proved again for ρ_0 ≥ 1.1 with a second program of mine, in ball arithmetic and with another reduction; for ρ_0 ≤ 1.1 this run is not finished yet.
+- The table of Proposition 5.3 was proved again with a second program of mine, in ball arithmetic and with another reduction. So neither of the two finite verifications rests on one program.
 
 ## 2. Proofs, statement by statement
 
@@ -64,7 +64,7 @@ Both runs cover 0.577 ≤ ρ ≤ M_0, 0 ≤ x ≤ x_max; x_max and log D are com
 - *Read line by line:* `iv.h`, `gen_tables.py`, `verify_lower.cpp`, `verify_point.cpp`. They do what Sections 5 and 6 say. The coverings have no gaps (ρ_0-intervals, h, angles, pairs α ≤ β, x), and the directions of rounding are right. Table 1 agrees with `certificate.txt` (42 numbers).
 - *Run:* rectangles 31 866 + 36 818 = 68 684, boxes 139 299 513, 36 715 rectangles in (ρ,x), as printed; 2 minutes of processor time.
 - *Rounding mode.* `verify_lower.cpp` changes it around the calls of log, sin, cos, and the compiler does not promise to keep operations on their side of such a change. I compiled it without optimization, where this cannot happen: again VERIFIED, with the same 68 684 rectangles and 139 299 513 boxes. See fix 3. In a run of `verify_point.cpp` the mode is not changed after the start.
-- **Second proof of the table of Proposition 5.3** (`own_lower.cpp`, `run_own_lower.sh`; Arb, 128 bits). It uses the other reduction (convex arcs with vertices on the circle |V| = max ρ), which I checked line by line in `targets/central-section-perimeters-3/check_planar_lower_1.md`, with ρ ≥ 0.577 and this table as target. ρ_0 ≤ 1.1: the run is not finished yet (no cell was rejected so far). ρ_0 ≥ 1.1: 190 912 cells, 1 055 left; 3 898 finer cells, 782 left; 4 927 still finer cells, **all accepted**. The table is close to the truth only near ρ_0 = 1.144, where the smallest A that I know lies 0.048 above it.
+- **Second proof of the table of Proposition 5.3** (`own_lower.cpp`, `run_own_lower.sh`; Arb, 128 bits). It uses the other reduction (convex arcs with vertices on the circle |V| = max ρ), which I checked line by line in `targets/central-section-perimeters-3/check_planar_lower_1.md`, with ρ ≥ 0.577 and this table as target. ρ_0 ≤ 1.1: 138 539 + 59 713 cells, all accepted. ρ_0 ≥ 1.1: 190 912 cells, 1 055 left; 3 898 finer cells, 782 left; 4 927 still finer cells, **all accepted**. The table is close to the truth only near ρ_0 = 1.144, where the smallest A that I know lies 0.048 above it.
 - `planar_test.py`: 60 000 random polygons satisfy Lemma 5.1 (smallest difference 0.013); 26 208 of them satisfy (5.4), (5.5) and lie above the table (smallest difference 0.019).
 
 ## 6. Issues
@@ -90,8 +90,8 @@ Both runs cover 0.577 ≤ ρ ≤ M_0, 0 ≤ x ≤ x_max; x_max and log D are com
 | File | md5 | Content |
 |---|---|---|
 | `own_point.cpp` | `a064549e1729a474f5d1b4731ad0bccb` | program of Section 4; outputs `own_point_1.txt`, `own_point_2.txt` |
-| `own_lower.cpp` | `55ebb6778451f5eed32c2a02f7a45e2e` | second proof of Proposition 5.3; outputs `own_lower_1.txt` … `own_lower_4.txt`, cells left `own_lower_left1.txt` … `own_lower_left4.txt` |
-| `run_own_lower.sh` | `0c2f49e2d30055733e4fb1d883027859` | the four runs |
+| `own_lower.cpp` | `55ebb6778451f5eed32c2a02f7a45e2e` | second proof of Proposition 5.3; outputs `own_lower_1.txt` … `own_lower_5.txt`, cells left `own_lower_left1.txt` … `own_lower_left5.txt` |
+| `run_own_lower.sh` | `d63bca84deb721ce4bceb7d4e8d89f60` | the five runs |
 | `own_identity.py` | `588d1f009916069fbab83ec8e8d72e7b` | Proposition 4.1 and the left sides of (6.3) from the definitions; output `own_identity.txt` |
 | `lemma52_test.py` | `fc8bc9c4b2ce1385fe990514780b0ab7` | Section 3; output `lemma52_test.txt` |
 | `planar_test.py` | `bfc43e0d1990e4e83f26f60d74ebbd3d` | Section 5; output `planar_test.txt` |

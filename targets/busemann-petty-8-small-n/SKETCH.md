@@ -2,17 +2,20 @@ Curated by Paata Ivanisvili
 
 # SKETCH: Problem 8 of Busemann and Petty (N113) in small dimensions
 
-Last change: 22 December 2026, 14:13 PT. Notation: `constructor_A2.md`, Section 1 and 3.
+Last change: 22 December 2026, 15:45 PT. Notation: `constructor_A2.md`, Section 1 and 3.
 
 ## State
 
 | n | state | file |
 |---|---|---|
 | 3 | proved | `targets/volume-product-intersection-body/` |
-| 4 | proved, hostile audit passed | `constructor_A.md`, `code_A/` (frozen) |
-| 5 | proved, two independent programs; not yet audited | `constructor_A2.md`, `code_A2/` (frozen) |
-| 6 | **not proved.** Certified: a solution in isotropic position has λ < 1.3270; missing 1 < λ < 1.3270 | this file, `code_A3/` (unfinished) |
-| ≥ 7 | not done; the same method misses by 0.05–0.5 (floating point) | this file |
+| 4 | proved, audited | `constructor_A.md`, `code_A/` (frozen) |
+| 5 | proved, audited, blind reconstruction done | `constructor_A2.md`, `code_A2/` (frozen) |
+| 6 | proved, two independent programs; **in the checks** | `constructor_A3.md`, `code_A3/` (frozen) |
+| 7 | not proved; misses by 0.02–0.05 with one new tool | `SKETCH_7.md` |
+| ≥ 8 | not done; this route ends at n = 7 or 8 | `SKETCH_7.md` |
+
+(The section on n = 6 of earlier versions of this file is superseded by `constructor_A3.md`. (M4) and (M5) below are not needed there.)
 
 ## Lemmas for n ≥ 6 (derived on paper, checked numerically, NOT audited)
 
@@ -30,27 +33,6 @@ Then 1+EΨ ≤ v·(1+E M(a)−Eγ(x)), where Ψ = z(sec α−1)+z sec α·P(ρco
 **(M4) Convexity rows.** If ρ(w) = X, then ρ ≥ r/cos(arccos(r/X)−θ) at distance θ from w. So for X' < X, σ{ρ > X'} ≥ σ(cap of radius β(μ)+arccos(r/X)−arccos(r/X')). Again a chord.
 
 **(M5) Tail cells.** Extra cells for b = E(Q−Q(1.4))₊, and, for small b, the splitting of `constructor_A2.md`, Section 6.
-
-## n = 6: what is certified, and what is missing
-
-**Certified (own program, double precision with explicit error terms; not audited).** *If K ⊂ ℝ⁶ is an isotropic solution of Problem 8, then λ = Eρ⁸/Eρ⁶ < 1.3270* (the ball has λ = 1, the a priori bound is λ ≤ 8/3).
-- 1.40 ≤ λ ≤ 8/3: (M)+(M1)+(M2) alone, 126 cells in 50 s (`code_A3/run_up.py`, `run_up.txt`). [2.6327,8/3] by hand: there x⁸−λx⁶ ≤ 20.6(x⁵−1)−0.9 on [r,R], and the means of the left side and of x⁵−1 are 0.
-- 1.3270 ≤ λ ≤ 1.40: the same and (M3) with one cap, 8 cells for N per interval (`code_A3/run_down.py`, `run_down.txt`).
-- Program: `code_A3/p8_n6_partial.py`. Bounds E f ≤ m₀ are certified on a partition of [r,R] with second-order Taylor bounds; γ, P, g and the indicators are step functions; the partition is refined at the jumps. Negative controls: cells that contain the ball do not close.
-
-**Missing: 1 < λ < 1.3270.**
-(a) λ₁ ≤ λ < 1.3270 with tail cells (M5). Test at λ = 1.30, N-cell 4 of 8: without tail cells −0.0029; with six tail cells +0.0032, +0.0001, **−0.0009**, +0.0022, closed, closed; so one more subdivision is needed there. In floating point the picture is the same down to λ = 1.05:
-
-| λ | (M)+(M1)+(M2) | with (M3), one cap, tail cells |
-|---|---|---|
-| 1.05 | about −0.006 | ≥ +0.0007 |
-| 1.12 | −0.0098 | > 0 except −0.0023 in one tail cell (with (M4)) |
-| 1.2 | −0.0099 | > 0 except up to −0.004 for tails between 0.4 and 0.8 of the maximum in one N-cell (without (M4)) |
-
-Measured time: about 4 s for a tail cell, about 100–200 s for an interval of λ of length 0.003–0.005.
-(b) 1 ≤ λ ≤ λ₁: the pointwise argument of `constructor_A2.md`, Section 6, with δ = β = 0 and with (M1). With the old energy it works for n = 6 up to λ₁ = 1.003 in floating point (margin 0.84(x−1)²). Not repeated with (M1).
-(c) Not tested at all: 1.003 < λ < 1.05 with (M3) and tail cells.
-So n = 6 looks like a matter of computation, but it is **not proved**.
 
 ## n ≥ 7
 

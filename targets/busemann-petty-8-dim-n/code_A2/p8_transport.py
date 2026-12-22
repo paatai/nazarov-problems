@@ -2,7 +2,7 @@
 """Linear programme for solutions of Problem 8 in R^n (floating point).  Notation and rows: constructor_A2.md, Sections 2-5.
 Unknown: the law of (h,x,A) at a random normal u; h = h_K(u), x = |grad h_K(u)| (Euclidean norm of the boundary point), A = s^{1/(n+1)}, s = density of S_K, |K| = |B|.
 CellH(G,S,fk,l,T,m,e,x0): cell for lh = E min(rho,x0)^{n+2}, T = E (rho^{n+2}-x0^{n+2})_+, m = E rho^{n-1}, e = E A.
-solve() > 0: multipliers were found with  min Psi > bound  on the grid; -1: a law exists on the grid; -2: numerical failure (never counted as closed).
+solve() > 0: multipliers were found with  min Psi > bound + mar  on the grid (rows scaled to size about 1, multipliers with sum <= 1); -1: a law exists on the grid; -2: numerical failure (never counted as closed).
 NOTHING here is a proof: the inequalities are tested on a grid only."""
 import sys, time
 import numpy as np
@@ -94,6 +94,19 @@ class CellH:
                 if c<1.5: continue
                 le((c*I-(h>=x1*np.cos(th)))/max(c,1.),0); d=np.arccos(min(q.r/x1,1))-th
                 if d>0: le((c*I-J*(x>=q.r/np.cos(d)))/max(c,1.),0)
+        # domination: rho(v) <= h(v) at the same point;  gradient bound for E(h - rho);  Levy's inequality for the neighbourhoods of {rho >= x1}
+        for t in (.75,.82,.88,.93,.97,1.,1.03,1.07,1.12,1.18,1.25,1.33,1.42,1.55,1.7,1.9): le(J*(x>=t)-(h>=t),0)
+        for k in (.5,1.,2.): le(h-J*x-.5*k*J*y-.5/k*(x*x-h*h),0)
+        for x1 in (1.34,1.38,1.42,1.47,1.53,1.6,1.7,1.85,2.):
+            if x1>=q.R or x1<=x0: continue
+            mu=T[1]/(x1**(n+2)-W0)
+            if mu>.45: continue
+            I=J*(x>=x1); be=np.interp(mu,q.fk.c,q.fk.th)
+            for th in (.08,.16,.26,.38,.52,.7):
+                c=np.interp(min(be+th,np.pi),q.fk.th,q.fk.c)/mu
+                if c<1.05: continue
+                le((c*I-(h>=x1*np.cos(th)))/max(c,1.),0); d=np.arccos(min(q.r/x1,1))-th
+                if d>0: le((c*I-J*(x>=q.r/np.cos(d)))/max(c,1.),0)
         q.rp,q.rv=(n-1)/(n+2)*x0**-3.,n/(n+2)*x0**-2.; Bp=q.rp*T[1]; kf=q.S.kap(max(Bp,1e-12),q.R**(n-1.)-x0**(n-1.)) if q.R>x0 else 0.; ga=(e[1]/m[0])**2; m0=(m[0]+m[1])/2-Bp/2
         for ep in q.eps: le(A*A-(e[0]+e[1])*A-ga*(1+ep)*q.nu4**2*J*(fh[0]**2-2*m0*fh[0])-ga*(1+1/ep)*kf*J*ff[0],-e[0]*e[1]+ga*(1+ep)*q.nu4**2*m0*m0,[-ga*(1+ep)*(q.nu2**2-q.nu4**2),0,0])
         from math import comb
@@ -116,7 +129,7 @@ class CellH:
         v,b,g=q.cutrow(cut,q.h,q.x,q.A); c=min(max(np.abs(v).max(),abs(b),np.abs(g).max(),1e-9),1e9)/3; v,b,g=v/c,b/c,g/c; q.sc=np.r_[q.sc,c]; q.M=np.vstack([q.M,v]); q.b=np.r_[q.b,b]; q.g=np.vstack([q.g,g]); q.cuts.append(cut)
     def Fr(q,u):
         c=[u[0]*(m-a)+u[1]*(1-bb)+u[2]*l for m in q.mm for a in (0,q.rp*q.T[1]) for bb in (0,q.rv*q.T[1]) for l in q.l]; return min(c),max(c)
-    def solve(q,iters=60,cuts=None,cols=None,tl=6.):
+    def solve(q,iters=60,cuts=None,cols=None,tl=6.,mar=2e-4):
         K,n=q.K,q.n; rng=np.random.default_rng(0); S=set(rng.choice(K,min(350,K),replace=False)); S.add(int(np.argmin((q.h-1)**2+(q.x-1)**2+(q.A-1)**2)))
         for c in cuts or []: q.add(c)
         t00=time.time()
@@ -126,12 +139,12 @@ class CellH:
             r=linprog(np.r_[np.zeros(L+3),1.],A_ub=Aub,b_ub=q.b,A_eq=np.r_[np.ones(L),np.zeros(4)][None],b_eq=[1],bounds=[(0,None)]*L+[(0,None),(None,None),(0,None),(0,None)],method='highs',options=dict(time_limit=4.))
             if r.status: return -2.
             tau=r.x[-1]; y=-r.ineqlin.marginals; w=r.x[:L]; red=y@q.M; val=red.min(); rhs=y@q.b; q.y,q.val,q.rhs,q.tau=y,val,rhs,tau; q.P=(C,w); q.gsol=r.x[L:L+3]
-            if val-rhs>1e-7 and it>0: q.it=it; return val-rhs
+            if val-rhs>mar and it>0: q.it=it; return val-rhs
             j=np.argsort(red)[:60]; new=[int(t) for t in j if red[t]<(red[C].min()-1e-9)]; S.update(new); nc=0; g=q.gsol; G2=np.array([[g[0],g[1],0],[g[1],g[2],0],[0,0,0]])
             h,x,A=q.h[C],q.x[C],q.A[C]; J=A**(n+1)*h*x**(-float(n))*w; xh=np.minimum(x,q.x0); f=[xh**float(k) for k in q.ks]; y_=(x*x/h/h-1)*(x<q.x0); mu=np.array([(J*t).sum() for t in f]); CC=np.array([[(J*a*b).sum() for a in f] for b in f])-np.outer(mu,mu); Gm=np.array([[(J*a*b*ka*kb*y_).sum() for a,ka in zip(f,q.ks)] for b,kb in zip(f,q.ks)])
             for M,kind in ((CC-G2,'S'),(Gm-2*n*G2-4*(n+2)*(CC-G2),'E'),(G2[:2,:2],'P')):
                 k=len(M); d=1/np.sqrt(np.maximum(np.diag(Gm if kind=='E' else CC)[:k],1e-9)); ev,U=np.linalg.eigh(M*np.outer(d,d))
                 for t in range(k):
                     if ev[t]<-1e-5: u=np.r_[U[:,t]*d,np.zeros(3-k)]; u=u/np.abs(u).max(); q.add((kind,u,q.Fr(u) if kind=='E' else float(u@mu))); nc+=1
-            if not new and not nc: return -1. if tau<1e-9 else val-rhs
-        return val-rhs
+            if not new and not nc: return val-rhs if val-rhs>mar else -1.
+        return val-rhs if val-rhs>mar else -1.

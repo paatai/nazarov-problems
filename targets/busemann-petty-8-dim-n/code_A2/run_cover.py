@@ -27,12 +27,12 @@ for l2,l1 in zip(edges[:-1],edges[1:]):
         w=width(b)
         if stage==1: w[1]=0
         if w.max()>(6 if stage==2 else 12): st+=split(b,int(np.argmax(w))); continue
-        q=CellH(G,S,fk,*b,x0=x0,NG=20,NA=18,eps=(.12,.5)); r=q.solve(iters=40,cuts=pool,tl=3.); cnt['lp']+=1
+        q=CellH(G,S,fk,*b,x0=x0,NG=24,NA=22,eps=(.12,.5)); r=q.solve(iters=50,cuts=pool,tl=5.); cnt['lp']+=1
         if r is not None and r>0:
             cnt['closed']+=1; log(dict(cell=[list(map(float,t)) for t in b],tau=None if r is None else float(q.tau)))
             if r: pool=[c for c,y in zip(q.cuts,q.y[-len(q.cuts):]) if y>1e-7][:8]
             continue
-        if w.max()<.25: cnt['fail']+=1; log(dict(fail=[list(map(float,t)) for t in b])); print('  FAIL',[tuple(np.round(t,4)) for t in b],flush=True); continue
+        if w.max()<.35: cnt['fail']+=1; log(dict(fail=[list(map(float,t)) for t in b])); print('  FAIL',[tuple(np.round(t,4)) for t in b],flush=True); continue
         st+=split(b,int(np.argmax(w)))
     for k in tot: tot[k]+=cnt[k]
     print('n',n,'stage',stage,'slab [%.3f,%.3f]'%(l1,l2),cnt,'%.0fs'%(time.time()-ts),flush=True); log(dict(slab=[float(l1),float(l2)],cnt=cnt))

@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 1. Lemma 2.1: random concave g; V_flat(I) <= V <= V_sharp(I)
    n=3: smallest slack -3.7e-08
    n=6: smallest slack -5.6e-08
@@ -16,16 +17,6 @@
    n=6 12-gon                 rho in [0.988,1.023]: E Psi between 5.33e-05 and 7.21e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = 8e-06
    n=6 wavy                   rho in [0.989,1.021]: E Psi between 3.09e-05 and 2.20e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = -4e-16
    n=6: smallest value of E Psi over 124 certificates and 9 bodies: 1.65e-05
-   n=7 l_1.3-sum              rho in [0.972,1.453]: E Psi between 9.43e-05 and 8.73e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = -5e-06
-   n=7 l_1.7-sum              rho in [0.990,1.128]: E Psi between 1.06e-05 and 3.05e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = -3e-07
-   n=7 l_4-sum                rho in [0.725,1.040]: E Psi between 1.59e-04 and 2.05e-03; smallest slack in Proposition 2: 0.0e+00; E b - 1 = 2e-16
-   n=7 l_20-sum               rho in [0.598,1.100]: E Psi between 9.99e-04 and 1.33e-02; smallest slack in Proposition 2: -1.2e-03; E b - 1 = 0e+00
-   n=7 ball with 2 caps cut   rho in [0.855,1.004]: E Psi between 3.98e-06 and 2.51e-04; smallest slack in Proposition 2: -1.6e-05; E b - 1 = -2e-07
-   n=7 ball in a cylinder     rho in [0.925,1.032]: E Psi between 6.00e-05 and 4.79e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = 6e-06
-   n=7 1-norm + 2-norm        rho in [0.970,1.448]: E Psi between 1.34e-04 and 9.70e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = -3e-05
-   n=7 12-gon                 rho in [0.988,1.023]: E Psi between 3.72e-05 and 2.82e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = 1e-05
-   n=7 wavy                   rho in [0.990,1.026]: E Psi between 6.20e-06 and 2.80e-04; smallest slack in Proposition 2: 0.0e+00; E b - 1 = 0e+00
-   n=7: smallest value of E Psi over 133 certificates and 9 bodies: 3.98e-06
 4. Proposition 2 with a fine quadrature (400000 points): (n-1)E[(t-rho)_+/rho] - E[y; rho<t], relative to the first term; equality is expected for the ball with two caps cut off, t <= radius
    n=3 l_20-sum                5.0e-01  4.9e-01  4.6e-01  4.4e-01  4.4e-01
    n=3 ball with 2 caps cut    4.8e-04  8.0e-05  1.4e-05 -1.6e-05 -1.6e-05

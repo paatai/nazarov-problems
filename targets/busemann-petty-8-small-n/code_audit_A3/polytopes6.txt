@@ -1,0 +1,9 @@
+# Curated by Paata Ivanisvili
+c = 1.0: lambda 1.1195, N 1.0353, E a = 1.0042, entry 149 (Fb): min (H) 4.5e-04; E Psi = 0.2946 (without P: 0.2810) >= D1 = 0.0679; v(1+E M-E gamma)-1 = -0.0537 <= D_T = 0.0762; opposite inequality: 0.3134 > 0.0045
+c = 1.5: lambda 1.1083, N 1.0330, E a = 1.0037, entry 141 (D1): min (H) 1.5e-04; E Psi = 0.2771 (without P: 0.2687) >= D1 = 0.0821; v(1+E M-E gamma)-1 = -0.0086 <= D_T = 0.0786; opposite inequality: 0.2532 > 0.0000
+c = 2.0: lambda 1.0621, N 1.0203, E a = 1.0025, entry 111 (D1): min (H) 8.1e-05; E Psi = 0.2227 (without P: 0.2212) >= D1 = 0.0584; v(1+E M-E gamma)-1 = -0.0160 <= D_T = 0.0483; opposite inequality: 0.2171 > 0.0000
+c = 2.6: lambda 1.0340, N 1.0113, E a = 1.0004, entry 87 (Fb): min (H) 2.8e-03; E Psi = 0.1990 (without P: 0.1979) >= D1 = 0.0204; v(1+E M-E gamma)-1 = -0.0129 <= D_T = 0.0235; opposite inequality: 0.1945 > 0.0029
+c = 3.3: lambda 1.0649, N 1.0229, E a = 0.9977, entry 111 (D1): min (H) 4.9e-04; E Psi = 0.8014 (without P: 0.2891) >= D1 = 0.0584; v(1+E M-E gamma)-1 = 0.0018 <= D_T = 0.0483; opposite inequality: 0.5867 > 0.0000
+c = 4.0: lambda 1.1293, N 1.0445, E a = 0.9964, entry 157 (D1): min (H) 1.1e-04; E Psi = 6.5135 (without P: 0.4605) >= D1 = 0.1069; v(1+E M-E gamma)-1 = 0.0198 <= D_T = 0.0980; opposite inequality: 1.9971 > 0.0000
+c = 5.0: lambda 1.1726, N 1.0567, E a = 0.9959, entry 171 (D1): min (H) 5.8e-04; E Psi = 14.4976 (without P: 0.5868) >= D1 = 0.1253; v(1+E M-E gamma)-1 = 0.0111 <= D_T = 0.1216; opposite inequality: 2.7296 > 0.0000
+c = 6.0: lambda 1.1742, N 1.0571, E a = 0.9959, entry 171 (D1): min (H) 3.1e-04; E Psi = 14.6088 (without P: 0.5932) >= D1 = 0.1253; v(1+E M-E gamma)-1 = -0.0047 <= D_T = 0.1216; opposite inequality: 2.7526 > 0.0000

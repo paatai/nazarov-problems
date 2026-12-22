@@ -21,6 +21,10 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+% The dimensions below n_0 in which the problem is settled, and those in which it is open. The text uses only these two lines
+% (and, in the outline of the proof of the computer-assisted theorem, the table of the computations).
+\newcommand{\settled}{n=6}
+\newcommand{\unsettled}{3\le n<n_0,\ n\ne6}
 
 \title{N112. The fifth Busemann--Petty problem}
 \author{Curated by Paata Ivanisvili}
@@ -38,10 +42,10 @@ M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{Analysis and geometry
 counterexamples, and open questions}, in: Harmonic Analysis and Convexity (A.~Koldobsky, A.~Volberg, eds.), Adv. Anal.
 Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011; \S5, p.~15 of the authors' preprint,
 \url{https://www.math.ualberta.ca/~vladyaskin/papers/SurveyANRY.pdf} \cite{ANRY23}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- \emph{the answer is yes in all sufficiently high dimensions}: there is an
-absolute constant $n_0$, which is not computed, such that for $n\ge n_0$ every origin-symmetric convex body $K\subset\R^n$ satisfying (1) is an ellipsoid; no smoothness and no
-closeness to an ellipsoid is assumed. The problem stays open for $3\le n<n_0$. For $n\ge n_0$ an inequality for \emph{all} origin-symmetric convex bodies, between the deficits in the
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $\settled$ and for all sufficiently large $n$ the problem is solved in the section \emph{Our progress}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- \emph{the answer is yes for $\settled$ and in all sufficiently high dimensions}: for $\settled$ and for $n\ge n_0$, where $n_0$ is an
+absolute constant that is not computed, every origin-symmetric convex body $K\subset\R^n$ satisfying (1) is an ellipsoid; no smoothness and no
+closeness to an ellipsoid is assumed. (The proof for $\settled$ is computer-assisted.) The problem stays open for $\unsettled$. For $n\ge n_0$ an inequality for \emph{all} origin-symmetric convex bodies, between the deficits in the
 inequalities of Blaschke--Santal\'o and Minkowski, contains this result, a stability statement, and the positive answer to Problem~8 (problem N113). In every dimension $n\ge3$ every body of revolution
 solving (1), and every solution that is invariant under $O(p)\times O(q)$, $p+q=n$, is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
 An explicit neighbourhood of the ellipsoids contains no other solutions, in every dimension $n\ge3$ (item (xiii)).
@@ -124,7 +128,7 @@ which the boundary is $C^2$ with positive curvatures; if a solution is an $\ell_
 subspaces, then $p=2$ and both are ellipsoids; if $u\mapsto\mathrm{vol}_{n-1}(K\cap u^\perp)$ is a finite sum of spherical harmonics for a solution $K$, then $K$ is a ball. Their
 case of strictly convex $C^2$ bodies of revolution in $\R^4$ is contained in item (viii) of \emph{Our progress}.
 \item \textbf{Best known now:} ellipsoids are the only solutions in a Banach--Mazur neighbourhood of the ball
-\cite{ANRY21}; for all solutions in high dimensions, and for solutions with symmetries in every dimension, see the section \emph{Our progress}.
+\cite{ANRY21}; for all solutions in the dimensions named at the beginning of this sheet, and for solutions with symmetries in every dimension, see the section \emph{Our progress}.
 \item \textbf{Most recent confirmation of openness:} Milman--Shabelman--Yehudayoff \cite[\S9.2]{MSY25}: ``Problem 5 of
 Busemann and Petty [16], whose equivalent formulation (see [47, Open Problem 12.6]) asks whether the only
 (origin-symmetric) convex bodies satisfying $(IK)^*=cK$ for some $c>0$ are centered ellipsoids; this is known to be false
@@ -134,10 +138,73 @@ in dimension $n=2$ but remains open for $n\ge3$. We do not see how to extend our
 \end{itemize}
 
 \section{Our progress}
-\subsection*{All sufficiently high dimensions}
-Write $|\cdot|$ for the volume in the respective dimension and $\kappa_n$ for the volume of the unit ball of $\R^n$.
+Write $|\cdot|$ for the volume in the respective dimension and $\kappa_m$ for the volume of the unit ball of $\R^m$. Two theorems settle the problem in certain dimensions, for all bodies: the first one for
+$\settled$, the second one for $n\ge n_0$.
 
-\smallskip\noindent\textbf{Theorem.} \emph{There are absolute constants $n_0$ and $C_0$ with the following properties. Let $n\ge n_0$ and let $K\subset\R^n$ be an
+\subsection*{Low dimensions: a computer-assisted theorem}
+\noindent\textbf{Theorem (computer-assisted).} \emph{Let $\settled$, and let $K\subset\R^n$ be an origin-symmetric convex body. If $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, then
+$K$ is an ellipsoid.}
+
+\smallskip
+No smoothness, no further symmetry and no closeness to an ellipsoid is assumed. Equivalently, in these dimensions $(IK)^\circ=cK$ with a number $c>0$ holds only for ellipsoids. The proof reduces
+the theorem by hand to finitely many inequalities for explicit functions of three real variables, which are then verified in interval arithmetic. One ingredient holds for all convex bodies in every
+dimension. Let $\sigma$ be the rotation invariant probability measure and $\nabla$ the gradient on $S^{n-1}$.
+
+\smallskip\noindent\textbf{Proposition.} \emph{Let $n\ge2$, let $K\subset\R^n$ be a convex body with $0$ in its interior, and let $\varrho$ be its radial function. For every $t>0$}
+\[
+\int_{\{\varrho<t\}}|\nabla\log\varrho|^2\,d\sigma\le(n-1)\int\frac{\max(t-\varrho,0)}{\varrho}\,d\sigma .
+\]
+\emph{Proof.} The gauge $\|\cdot\|_K$ is convex and homogeneous of degree $1$. So its restriction $q=1/\varrho$ to the sphere satisfies $\Delta q+(n-1)q\ge0$ in the sense of distributions. Test this
+with the Lipschitz function $\max(t-\varrho,0)\ge0$. $\square$ If $K$ is the unit ball from which disjoint caps have been cut off, there is equality for all $t\le1$.
+
+\smallskip\noindent\emph{Outline of the proof of the theorem.} Let $K$ satisfy (1), let $h=h_K$, $\varrho=\varrho_K$, and let $\mathcal R$ be normalized by $\mathcal R1=1$. Steps 1 to 3 hold for every $n\ge3$.
+
+\emph{Step 1: three numbers.} (1) does not change under linear maps. So we may assume that $\int_K\langle x,u\rangle^2dx$ is the same for all unit vectors $u$ and that $\int\varrho^{n-1}d\sigma=1$. Put
+$p=\varrho^{n-1}$ and $b=\mathcal Rp$. Then (1) says $h=c/b$ with a constant $c$, and $\varrho^{n+2}$ has no part of degree $2$ in its expansion in spherical harmonics. Let $v=\int\varrho^nd\sigma$ and
+$w=\int\varrho^{n+2}d\sigma$. The inequalities of H\"older and of Blaschke and Santal\'o give $1\le v\le c^n$ and $w\ge v^3$. Let $X$ be uniformly distributed in $K$ and let $f_u$ be the density of
+$\langle X,u\rangle$. It is even, and by the Brunn--Minkowski theorem $f_u^{1/(n-1)}$ is concave on $[-h(u),h(u)]$. By (1) the number $h(u)f_u(0)=\kappa_{n-1}c/(\kappa_nv)$ is the same for all $u$. For
+given $h(u)$ and $f_u(0)$ the second moment of $f_u$ is largest if $f_u^{1/(n-1)}$ is linear on $[0,h(u)]$, and smallest if it is constant on some $[0,a]$ and linear on $[a,h(u)]$ with the value $0$ at
+$h(u)$. But the second moment is $w/((n+2)v)$ for all $u$. This gives explicit numbers $r=r(c,v,w)$ and $R=R(c,v,w)$ with $r\le\varrho\le h\le R$. As $\min h=\min\varrho\le1$, only a bounded set of triples
+$(c,v,w)$ is possible.
+
+\emph{Step 2: inequalities at almost every point of the sphere.} Let $\varphi=\log\varrho$, $\psi=\log h$ and $D=1-\varrho/h\ge0$. The gradients of $h_K$ and of $\|\cdot\|_K$ at a unit vector are points of $K$ and of
+$K^\circ$. Their scalar product is at most $1$, and this says $\langle\nabla\varphi,\nabla\psi\rangle\ge D$. The distance of $0$ from the supporting hyperplane of $K$ at $\varrho(u)u$ is at least $r$; since $K$ lies on one side of
+this hyperplane and in the ball of radius $R$,
+\[
+|\nabla\varphi|^2\le\frac{\varrho^2}{r^2}-1\qquad\text{and}\qquad h\varrho\le r^2+\bigl((\varrho^2-r^2)(R^2-r^2)\bigr)^{1/2} .
+\]
+
+\emph{Step 3: certificates.} Let $\nu_k$ be the multiplier of $\mathcal R$ on the harmonics of even degree $k$, that is $(-1)^{k/2}\frac{1\cdot3\cdots(k-1)}{(n-1)(n+1)\cdots(n+k-3)}$. So $b-1$ has the parts $\nu_kp_k$, and
+these are small for $k\ge4$. Fix integers $a_0=n-1$, $a_1=n+2$, $a_2$, $a_3$, and let $\Psi$ be the sum of the following functions on the sphere: a quadratic form in the five functions $\varrho^{a_i}-1$ and $b-1$; a
+quadratic form in their gradients, in which $|\nabla b|^2$ has a negative coefficient; multiples of $p-1$ and of $b-1$; squares $(p-\alpha\varrho^{n+2}+\beta)^2$ and functions
+$(n-1)\max(t-\varrho,0)/\varrho-\mathbf 1_{\{\varrho<t\}}|\nabla\varphi|^2$, both with nonnegative coefficients. The mean of such a square is at least $\int p_2^2\,d\sigma$, because $\varrho^{n+2}$ has no part of degree $2$. So, by the
+Proposition, $\int\Psi\,d\sigma$ is at least a sum over all even degrees $k$ of quadratic forms with explicit $4\times4$ matrices $M_k$. (For $k=0$ and $k=2$ one row and one column are deleted, since $p-1$ has mean $0$ and
+$\varrho^{n+2}$ has no part of degree $2$.) If all these matrices are positive definite, then $\int\Psi\,d\sigma\ge0$. On the other hand, the inequalities of Step~2 bound $\Psi$ from above by an explicit function of $\varrho$, $h$ and $c$. If
+this function is negative for all $\varrho,h$ that are allowed by Step~2, there is no solution with these $c$, $r$, $R$. A certificate consists of an interval for $c$, of numbers $r$, $R$ and of coefficients of $\Psi$ for which both
+conditions hold. The unit ball is a solution, with $c=1$ and $\Psi\ge0$. So for $c$ close to $1$ one takes coefficients for which the upper bound of $\Psi$ is $0$ at $\varrho=h=c=1$ and negative at all other points. Then a solution
+has $\varrho=h=1$ almost everywhere, and it is the unit ball.
+
+\emph{Step 4: the computation.} It is verified in interval arithmetic that the matrices $M_k$ are positive definite, for all even $k$ at once from some degree on, that the upper bounds for $\Psi$ are negative (adaptive division of the
+domain of $(\varrho,\varrho/h,c)$ into boxes), and that every possible triple $(c,v,w)$ belongs to a certificate (division into cells; some cells contain no triple of a solution for elementary reasons).
+\begin{center}
+\begin{tabular}{c|c|c|c|c|c}
+$n$&exponents $a_0,\dots,a_3$&certificates&boxes&cells for $(c,v,w)$&largest possible $R/r$\\\hline
+$6$&$5,\,8,\,-3,\,12$&$124$&$57\,695$&$156\,062$&$1.588$
+\end{tabular}
+\end{center}
+How the coefficients were found (by semidefinite programming) is irrelevant for the proof. $\square$
+
+\smallskip
+The complete proof, the programs and the certificates are in the first folder under \emph{Audit records} below. In the plane Radon curves are solutions, so there are no certificates for them; there $|\nu_k|=1$ for all even $k$.
+
+\smallskip\noindent\emph{How it was checked.} An audit derived every step of the part that is done by hand again and found no gap. It confirmed all certificates and the covering of the triples $(c,v,w)$ with programs that were written
+independently (exact rational and ball arithmetic, another way to bound $\Psi$, another division of the set of triples). A second proof was written by a reader who knew the statements of the Theorem and of the Proposition and some hints on
+the method. It has the same structure, but other certificates ($287$ for boxes of triples, $6$ for $c\le1.02$), found and verified with other programs.
+
+\smallskip\noindent\emph{Credits.} The theorem and the method are new as far as we can tell; the Proposition is a short consequence of convexity and may be known. The local theorem of \cite{ANRY21} is not used.
+
+\subsection*{All sufficiently high dimensions}
+\noindent\textbf{Theorem.} \emph{There are absolute constants $n_0$ and $C_0$ with the following properties. Let $n\ge n_0$ and let $K\subset\R^n$ be an
 origin-symmetric convex body.}
 
 \noindent(a) \emph{If $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, then $K$ is an ellipsoid.}
@@ -457,7 +524,7 @@ local theorem \cite{ANRY21} $K_j$ is an ellipsoid for large $j$, a contradiction
 $\int_Kh_{\Pi K}\le C^2$ that is behind (x)\,(d), and ends with a computer verification of an elementary inequality in three parameters.
 \item[(xiii)] \emph{An explicit neighbourhood of the ellipsoids.} \emph{Let $n\ge3$, let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (1), and let $B$ be the unit ball. If
 $B\subset TK\subset\bigl(1+\frac1{90n^2}\bigr)B$ for some linear map $T$, then $K$ is an ellipsoid. For $n\ge7$ the factor $1+\frac3{5n^2}$ is enough.} No smoothness is assumed. That some
-neighbourhood has this property is the theorem of \cite{ANRY21}; its size is not computed there, nor in \cite{dM26}, nor in item~(xi). For $n\ge n_0$ the statement is contained in the theorem on all bodies
+neighbourhood has this property is the theorem of \cite{ANRY21}; its size is not computed there, nor in \cite{dM26}, nor in item~(xi). For $\settled$ and for $n\ge n_0$ the statement is contained in the theorems on all bodies
 above. Together with (xii)\,(a) it says: a solution $K\subset\R^3$ that is not an ellipsoid satisfies $\mathcal E\subset K\subset1.285\,\mathcal E$ for some ellipsoid $\mathcal E$, but
 $\mathcal E\subset K\subset1.0012\,\mathcal E$ for none. For Problem~8 see problem N113, item~(iii).
 
@@ -497,7 +564,7 @@ close to those of the ball. The critical term is the mean of $a(u(\theta))-a(\th
 from $\theta$ to $u(\theta)$: the intermediate points have a distribution with bounded density except near the end of the arc, and there $a$ is semiconcave. (A second proof, written from the statement alone, uses the outer parallel surfaces
 of $K$ in place of the arc.)
 \end{itemize}
-\noindent\emph{Still open:} the problem itself in the dimensions $3\le n<n_0$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$, and that are
+\noindent\emph{Still open:} the problem itself in the dimensions $\unsettled$, for bodies that are not linear images of bodies invariant under some $O(p)\times O(q)$, $p+q=n$, and that are
 outside the neighbourhood in item (xiii); no value of $n_0$ is known. In $\R^3$ the problem is equivalent to $C\le\frac34|K|$ for all solutions of (1); we know $C<0.8091\,|K|$. Also open: the best factor in (2); the inequality (4) of item (xiv) for all bodies; the inequality of item (iii) for all bodies; for $n\ge n_0$ only bodies that are almost extremal in the Blaschke--Santal\'o
 inequality are left. Also open, as far as we know: Mustafaev's question in (ix) for $d\ge4$, and the largest value of $\min_uh_K(u)|K\cap u^\perp|/|K|$ in $\R^3$, which lies between $0.75019$ and $0.80902$ (items (ix) and (xii)).
 
@@ -511,7 +578,8 @@ $\log\varrho_K$ are the potentials of an optimal transport problem on the sphere
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit records: \texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$; item (xiii), not contained in the papers);\\
+Audit records: \texttt{targets/busemann-petty-5-linear/AUDIT.md} (the computer-assisted theorem; not contained in the papers);\\
+\texttt{targets/volume-product-global/AUDIT.md} (the two theorems for $n\ge n_0$; item (xiii), not contained in the papers);\\
 \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii));\\
 \texttt{targets/busemann-petty-5-reductions/AUDIT.md} (items (ix) and (x); not contained in the papers);\\

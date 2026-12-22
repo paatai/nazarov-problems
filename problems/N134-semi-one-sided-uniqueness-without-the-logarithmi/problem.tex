@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); seventh pass (verified): for every set of low coefficients the largest value in the extremal problem of item~(9) is given exactly by an integral that contains only the extremal measures, so a bound for these measures would be enough (item~(11) below); eighth pass (verified): for point masses the conjecture of item~(9) is true for every set of low coefficients, because of a new inequality for Laguerre polynomials with gaps (item~(12) below), and this gives no new case of the question; the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); seventh pass (verified): for every set of low coefficients the largest value in the extremal problem of item~(9) is given exactly by an integral that contains only the extremal measures, so a bound for these measures would be enough (item~(11) below); eighth pass (verified): for point masses the conjecture of item~(9) is true for every set of low coefficients, because of a new inequality for Laguerre polynomials with gaps (item~(12) below), and this gives no new case of the question; ninth pass (verified): the same for equal point masses at the $N$th roots of a number, and a further sufficient condition, which is open (item~(13) below); the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -68,7 +68,7 @@ $\beta_f(b)=\inf\{\int_{\R_-\setminus\Sigma}|\hat f|^2:\Sigma\subset\R_-,\ |\Sig
 functions, and the problem is equivalent to asking whether $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ forces $f\equiv0$.
 \begin{itemize}
 \item[(0)] \emph{Gaussian threshold.} For $f(x)=e^{-\pi x^2}$, $\liminf_{a,b\to\infty}e^{\pi ab}(\alpha_f(a)+\beta_f(b))=0$; so every admissible
-constant is larger than $\pi$, also in (1) below. (By now a better bound is known: it is at least $\pi^2$, see the remark after item (12).)
+constant is larger than $\pi$, also in (1) below. (By now a better bound is known: it is at least $\pi^2$, see the remark after item (13).)
 \item[(1)] \emph{The near window.} If $\liminf_{a,\Lambda\to\infty}e^{Ca\Lambda}(\Phi_a^2+\tau(\Lambda))=0$ for some $C>48\log2$ ($\approx33.3$), then
 $f\equiv0$. Consequently, if $\Psi\colon(0,\infty)\to[0,\infty]$ is decreasing with $|\hat f(\xi)|\le\Psi(|\xi|)$ for almost every $\xi<0$ and
 $\liminf_{a,b\to\infty}e^{Cab}(\Phi_a^2+\Psi_b^2)=0$ for some $C>48\log2$, then $f\equiv0$: for pointwise majorants of $\hat f$ the logarithm can be
@@ -151,7 +151,7 @@ $D(M,n)=\bigl(\sum_{q=0}^nE_q(M)^2\bigr)^{1/2}$. We conjecture that
 \mathrm{cost}_\mu(K)\le D(\mu(\mathbb T),|K|)\qquad\text{for all }\mu\text{ and }K .
 \]
 This is open. It would give a positive answer to the problem with every constant larger than $48\log(4\sqrt2)\approx83.2$. It holds for $K=\{1,\dots,n\}$ and for
-$K=\{2\}$, and for point masses $\mu$ it holds for every $K$ (item (12)). There is equality for $K=\{d,2d,\dots,nd\}$ and every measure with equal masses at the $d$ points $\zeta$ with $\zeta^d=w$, $|w|=1$ (for $d=1$ these
+$K=\{2\}$, and for point masses $\mu$, and equal masses at the $N$th roots of a number, it holds for every $K$ (items (12), (13)). There is equality for $K=\{d,2d,\dots,nd\}$ and every measure with equal masses at the $d$ points $\zeta$ with $\zeta^d=w$, $|w|=1$ (for $d=1$ these
 are the point masses). For $K=\{k\}$ the conjecture says that
 \[
 |a_k|^2\le4\Bigl(\log\frac1{|a_0|}\Bigr)^2\sum_{i<k}|a_i|^2
@@ -243,12 +243,31 @@ increases.
 
 (c) The conjecture in (9)(b) holds for every point mass $\mu$ and every $K$. If $\mu\ne0$, there is equality exactly for $K=\{1,\dots,|K|\}$.
 
-\emph{Limits.} No new case of the problem follows from (12): the measures in (9)(a) are absolutely continuous, and the proof does not extend to several atoms as it stands.
+\emph{Limits.} No new case of the problem follows from (12): the measures in (9)(a) are absolutely continuous, and the proof does not extend to several atoms as it stands, except as in (13)(b).
+\item[(13)] \emph{Sums of Laguerre polynomials, several atoms, and a path bound} (ninth pass). Let $\|\cdot\|_a$ be as in (12), let $\exp\frac{cw}{1-w}=\sum\varphi_q(c)w^q$, and let $\mathcal T_n(c)$ be the lower
+triangular $n\times n$ matrix with the entries $\varphi_{i-m}(c)$, $m\le i$. For $0<\beta\le\frac12$ let $\mathcal E_\beta$ be the set of the measures $\beta^{-1}\chi_E\,d\sigma$, $|E|=\beta$.
+
+(a) Let $Q=\sum_{i\le n}p_iL_{k_i}$ with integers $0\le k_1<\dots<k_n$ and $p_i\in\C$. Then $|Q(a)|^2\le n\|Q\|_a^2$ for $a\ge0$, and
+$\|Q\|_a\le\|\mathcal T_n(b-a)\|\,\|Q\|_b\le L_{n-1}(a-b)\,\|Q\|_b$ for $0\le a<b$. For $\{k_1,\dots,k_n\}=\{0,\dots,n-1\}$ the constants $n$ and $\|\mathcal T_n(b-a)\|$ cannot be improved; so gaps do not increase them.
+
+(b) If $\mu$ has equal masses at the $N$ solutions of $\zeta^N=w$, $|w|=1$, then the conjecture in (9)(b) holds for $\mu$ and every $K$.
+
+(c) Let $\bar\mu$ be a probability measure on $\mathbb T$, $M>0$ and $K=\{k_1<\dots<k_n\}\ne\emptyset$. For $0\le t\le M$ let $C_k(t)=\sum_{i\le k}\overline{\hat\delta_{t\bar\mu}(k-i)}\,z^i$, let $e_0,\dots,e_n$ be the
+orthonormalization of $1,C_{k_1}(t),\dots,C_{k_n}(t)$ in $H^2$, and $G_{ii}(t)=\int|e_i|^2d\bar\mu$. Let $\mathcal P$ be the supremum of $\int_0^MG_{i(t)i(t)}(t)\,dt$ over the nondecreasing step functions
+$i\colon[0,M]\to\{0,\dots,n\}$. Then $\int_0^tG_{ii}\le t$ for all $i$ and $t$, and $\mathrm{cost}_{M\bar\mu}(K)\le(1+\frac2\varepsilon)^ne^{(1+\varepsilon)\mathcal P-M}$ for all $\varepsilon>0$. So the problem has a positive answer
+if for one $\beta$ there are $C<1/\beta$ and $C'$ with $\mathcal P\le CM+C'|K|$ for all $\bar\mu\in\mathcal E_\beta$, $M$ and $K$. (The bound $\mathcal P\le M/\beta$ is trivial.)
+
+(d) Let $T_t$ be the linear map on polynomials with $T_tz^k=C_k(t)$. Let $0\le A<\frac1\beta-1$, $B\ge0$, $c\ge1$, and suppose that $\|T_tg\|_2\le c\,e^{Bn+AM}\|T_Mg\|_2$ for all
+$\bar\mu\in\mathcal E_\beta$, $0\le t\le M$, $n\ge1$ and all polynomials $g$ with at most $n$ nonzero coefficients. Then for every $A_1\in(A,\frac1\beta-1)$ there is $c_1$, depending only on $\beta,c,A,A_1$, with
+$\mathrm{cost}_{M\bar\mu}(K)\le c_1e^{B|K|+A_1M}$ for all $\bar\mu\in\mathcal E_\beta$, $M>0$, $K\ne\emptyset$. So (9)(a) applies.
+
+\emph{Limits.} No new case of the problem follows from (13), and the problem itself stays open. The conditions in (c) and (d) are not known for any $\beta$; the one in (d), already for $t=0$, is a reformulation
+of the inequality in (9)(a).
 \end{itemize}
 The verified statements carry the constants above. The paper (version~4) also proves, outside the verified record but with complete proofs
 checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
 $\sqrt2\,(2e)^n\rho^{1/4}$ for a comb and $\sqrt2\,(e/\ell)^n\rho^{\ell/2}$ for an arc of length $\ell$, and that every $C>128\,q\log(2eq)$ works
-in (6). Items (9)--(11) are in the second paper named below, (12) is not. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
+in (6). Items (9)--(11) are in the second paper named below, (12) and (13) are not. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
 for $C\ge\pi^2$ (paper \emph{Sharp constants in one-sided uncertainty principles}, \texttt{paper/distributional-uncertainty-tail/main.pdf}, see N130; proofs checked by two paper audits). By Corollary~4(iv) of the same paper every admissible constant in the problem itself is at least $\pi^2$.
 
 \emph{Proof in brief.} Nazarov's proof periodizes $f\chi_E$ at a random scale of order $1/a$. This gives $h\in H^2$ with $\|h\|_2\le1$, small in
@@ -534,6 +553,24 @@ $N(z)=\beta_1z+\beta_0+\frac1\pi\int_\R(\frac1{s-z}-\frac s{1+s^2})\,\mathrm{Im}
 \]
 and this is positive if $c\ne0$.
 
+\emph{Proof of (13).} (a) Let $Q=\sum\xi_iq_i$ with the orthonormalization $q_1,\dots,q_n$ of the $L_{k_i}$ for $\langle\cdot,\cdot\rangle_a$. By (12)(a), $|q_i(a)|\le1$; so $|Q(a)|\le\sum|\xi_i|\le\sqrt n\,\|Q\|_a$.
+Differentiation in $a$, as in (9)(e), gives $\xi_m'=\frac12(1-q_m(a)^2)\xi_m-\sum_{i>m}q_m(a)q_i(a)\xi_i$. So if $a$ decreases from $b$, the $|\xi_m|$ are at most the solutions of $y_m'=\sum_{i>m}y_i$ with the same
+initial values, $y=\mathcal T_n(b-a)^Ty(0)$. The sums of the rows and columns of $\mathcal T_n(c)$ are at most $\sum_{j<n}\varphi_j(c)=L_{n-1}(-c)$. If $k_i=i-1$, then $q_i(s)=L_{i-1}(s-a)$ and
+$L_i(s-b)=\sum_{m\le i}\varphi_{i-m}(b-a)L_m(s-a)$, which gives equality.
+
+(b) Let $\mu'$ be the point mass $M=\mu(\mathbb T)$ at $w$, $K'=\{k/N:k\in K,\,N\mid k\}$, and $u$ the minimizer for $\mu'$ and $K'$. As $\delta_\mu(z)=\delta_{\mu'}(z^N)$, $u(z^N)$ is admissible for $\mu$ and $K$; so
+$\mathrm{cost}_\mu(K)\le\|u\|_2\le D(M,|K'|)$ by (12)(c).
+
+(c) For $f=\sum c_jC_j(t)$ with fixed $c_j$, $\frac d{dt}\|f\|_2^2=2\|f\|_2^2-2\int|f|^2d\bar\mu$. So the distance $d_i$ of $C_{k_i}$ from the span of $1,C_{k_1},\dots,C_{k_{i-1}}$ satisfies $(\log d_i)'=1-G_{ii}$.
+As $d_i\ge1=d_i(0)$, $\int_0^tG_{ii}\le t$. Let $V_i(t)=(1+\varepsilon)\sup\int_t^MG_{j(u)j(u)}(u)\,du$ over the nondecreasing step functions $j\colon[t,M]\to\{i,\dots,n\}$. Then $V_i\le V_m$ for $m<i$, $V_i(M)=0$,
+$V_0(0)=(1+\varepsilon)\mathcal P$ and $V_i'\le-(1+\varepsilon)G_{ii}$ almost everywhere. Let $\rho=\frac\varepsilon{2+\varepsilon}$, $\eta_i=\rho^ie^{V_i}\alpha_i$ and $Y=\sum|\eta_i|^2$, with the $\alpha_i$ of (9)(e). Their differential
+equation and $|G_{im}|^2\le G_{ii}G_{mm}$ give $Y'\le2\sum_i(G_{ii}-1+V_i')|\eta_i|^2+\frac{4\rho}{1-\rho}\sum_iG_{ii}|\eta_i|^2\le-2Y$. So $\rho^{2n}\mathrm{cost}_{M\bar\mu}(K)^2\le Y(M)\le e^{2(1+\varepsilon)\mathcal P-2M}$. For the
+problem use (9)(a) with $A=(1+\varepsilon)C-1$ and a small $\varepsilon$.
+
+(d) $\mathrm{cost}_{M\bar\mu}(K)^{-1}$ is the least $\|T_Mg\|_2$ for $g=1+\sum_{k\in K}g_kz^k$. So the hypothesis for $t=0$ gives $\mathrm{cost}_{M\bar\mu}(K)\le c\,e^B\cdot e^{B|K|+AM}$; this suffices for
+(9)(a) (for $c_1$ independent of $B$ see the audit record). Conversely, the backward shift commutes with $T_M$; so (9)(a) for the parts $\sum_{i\ge j}g_iz^{m_i-m_j}$ of
+$g=\sum_{i\le n}g_iz^{m_i}$ gives $\|g\|_2\le\sqrt n\,c_0e^{Bn+AM}\|T_Mg\|_2$.
+
 \emph{Credit.} (1) and its consequences are new as stated but of low novelty: pointwise one-sided analogues are classical (part (B) of Morgan's
 theorem \cite{Mor}, Dzhrbashyan's one-sided theorems \cite[\S2.2]{Hv}, and Demange \cite{Dem}), and the proofs are short modifications of Nazarov's
 argument. (2) only makes the constant of \cite[Theorem~2.4]{N93} explicit and smaller. The Euler-operator lemma and the results that depend on it,
@@ -552,13 +589,15 @@ subordinate functions \cite{Rog}. The reduction to one inequality for all heads,
 robust prediction theory the measures with the largest cost are least favourable spectral measures (compare Franke \cite{Fra}); for the $n$-th coefficient of zero-free bounded functions extremal measures with at most $n$ atoms are due to
 Hummel, Scheinberg and Zalcman \cite{HSZ}, and for general holomorphic functionals of finitely many coefficients see \cite{ILV}. The formulas in (11)(a) and (c) and the condition in (d) are new as far as we can tell.
 (12) is new as far as we can tell; (12.5) is of the type of Nicholson's formula for Bessel functions, and equivalent product formulas for Whittaker functions are known (Erd\'elyi 1938; compare Volkmer \cite{Vol}).
+(13) is new as far as we can tell; without gaps the first inequality in (a) is elementary. For exponential sums $F(u)=\sum_{j\le n}v_je^{i\lambda_ju}$ with any real $\lambda_j$ R.~Zhang \cite{ZhR} proved the sharp
+inequality $|F(-r)|^2\le\sum_{m<n}L_m(-r)^2\int_0^\infty|F(u)|^2e^{-u}du$, $r\ge0$; (13)(a) is an analogue for Laguerre polynomials with gaps.
 No published improvement of the logarithmic factor is known.
 
 \noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below and the
 head is spread over many scales, except for the heads in (7) and, for $|F|$ close to $1$, in (8) and (10). The open case that matters for the problem is that of heads with
 many terms in each of many scales. They arise when the far part of the spectral set contains, at many different scales, intervals
 that are much longer than $1/a$, or several short intervals far from each other. For the sets $K$ of the distances of such heads from $N$ the inequality
-$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. By (11)(b) a bound for the measures with the largest cost would be enough. The conjecture in (9)(b) is open already for sets $K$ with one element (for general measures). Also open: lacunary heads with a small ratio, such as
+$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. By (11)(b) a bound for the measures with the largest cost would be enough, and by (13)(c) a bound for the path integral $\mathcal P$. The conjecture in (9)(b) is open already for sets $K$ with one element (for general measures). Also open: lacunary heads with a small ratio, such as
 $k_j=\lfloor(3/2)^j\rfloor$, when $\frac12\le|F|\le\frac34$ (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
 $F$); Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
 factor $\log\log ab$ in (3).
@@ -567,7 +606,7 @@ factor $\log\log ab$ in (3).
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11), \texttt{targets/laguerre-gaps/AUDIT.md} for (12).\\
+Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11), \texttt{targets/laguerre-gaps/AUDIT.md} for (12) and (13).\\
 Papers: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$. Curated by Paata Ivanisvili, \emph{An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided-extremal/main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains (9)--(11).\par}
 
 \begin{thebibliography}{99}
@@ -593,5 +632,6 @@ Papers: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov'
 \bibitem{ILV} S.~M.~Instanes, A.~Llinares, D.~Vukoti\'c, \emph{On extremal problems related to the Krzy\.z conjecture}, unrefereed preprint, arXiv:2610.23817, version~2 (October 2026).
 \bibitem{Stu} D.~L.~Stupin, \emph{The sharp estimates of all initial Taylor coefficients in the Krzy\.z's problem}, in: Application of Functional Analysis in Approximation Theory, Tver, 2010, 52--60; arXiv:1104.3984.
 \bibitem{Stu2} D.~L.~Stupin, \emph{A new method of estimation of moduli of initial Taylor coefficients on the class of bounded non-vanishing functions}, Russian Universities Reports. Mathematics \textbf{29} (2024), no.~145, 98--120 (Russian), DOI 10.20310/2686-9667-2024-29-145-98-120.
+\bibitem{ZhR} R.~Zhang, \emph{Optimal extrapolation bounds for sparse Fourier sums}, unrefereed preprint, arXiv:2607.10501, version~2 (13~October 2026), Theorem~A.1 and Lemma~A.6 (Theorem~3.1 of version~1).
 \end{thebibliography}
 \end{document}

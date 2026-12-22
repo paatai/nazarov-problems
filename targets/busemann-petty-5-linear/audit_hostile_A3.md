@@ -56,7 +56,7 @@ Fixes: text only (Section 6).
 
 ## 4. Floating-point tests of the hand-written part (evidence only)
 
-- *Lemma 1* (`check_A3.py`): 8 bodies of revolution, n = 3, 5, 8, a = −10,…,10, k = 1, 2, 3, 5. The inequality holds with room to spare; for the ball with two caps cut off the left side is 0 up to the discretization error (relative size 3·10⁻³, and 6·10⁻⁸ with a four times finer grid), as it must be.
+- *Lemma 1* (`check_A3.py`): 8 bodies of revolution, n = 3, 5, 8, a = −10,…,10, k = 1, 2, 3, 5. The inequality holds with room to spare; for the ball with two caps cut off, where equality is expected, the relative values lie between −4·10⁻⁸ and 2.5·10⁻³ if the grid points next to the edges of the caps are left out.
 - *Pointwise inequality:* the exact supremum of Ψ over all (y,z,s) with s ≥ D, s² ≤ yz, y ≤ A², z ≤ B², without θ and θ₂, at 10⁴ random points per certificate: for c₁ > 1 at most −1.0·10⁻⁶, −4.9·10⁻⁶, −2.7·10⁻⁶ (n = 5, 7, 8); near the ball at most −0.0147, −0.074, −0.069 times (ρ−1)²+(b−1)²+(c−1)².
 - *EΨ ≥ 0:* for 7 isotropic bodies of revolution that are not solutions (D and s from the true support function, b = Rρ^{n−1}) and all certificates; smallest values 2.3·10⁻⁵, 8.0·10⁻⁶, 1.8·10⁻⁷.
 

@@ -3,6 +3,10 @@
    n=3: l_1.3 0.370; l_4 0.292; l_12 0.175; ball, 2 caps cut -0.002; ellipsoid 1.4 0.605; 12-gon 0.208; cone 0.250; wavy 0.642
    n=5: l_1.3 0.509; l_4 0.564; l_12 0.475; ball, 2 caps cut -0.003; ellipsoid 1.4 0.830; 12-gon 0.446; cone 0.340; wavy 0.791
    n=8: l_1.3 0.618; l_4 0.745; l_12 0.713; ball, 2 caps cut -0.003; ellipsoid 1.4 0.940; 12-gon 0.617; cone 0.463; wavy 0.864
+   the equality case (ball, 2 caps cut) again, without grid points within 10^-4 of the edges of the caps (the difference quotient of log rho is wrong only there):
+   n=3: values between -2.6e-08 and 1.9e-03
+   n=5: values between -3.1e-08 and 2.2e-03
+   n=8: values between -3.9e-08 and 2.5e-03
 2. n=5, 150 certificates: largest sup Psi at 10000 random points each, c1 > 1: -1.05e-06; c1 = 1: largest sup Psi/((rho-1)^2+(b-1)^2+(c-1)^2): -1.47e-02
    E Psi >= 0 for 7 isotropic bodies of revolution that are not solutions, all certificates: smallest value 2.27e-05
 2. n=7, 152 certificates: largest sup Psi at 10000 random points each, c1 > 1: -4.88e-06; c1 = 1: largest sup Psi/((rho-1)^2+(b-1)^2+(c-1)^2): -7.41e-02

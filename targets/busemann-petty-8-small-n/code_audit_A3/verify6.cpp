@@ -121,7 +121,7 @@ int main(){
     int NP=3000;double x0=(I(q.r)/I(q.sb)).a;V xs(NP+1),P(NP);for(int i=0;i<=NP;i++)xs[i]=i<NP?x0+(1-x0)*i/NP:1.0;
     for(int i=0;i<NP;i++){double x1=xs[i],x2=xs[i+1];double lim=up(x2/q.kh);double am=ahi;if(lim<R3)am=-1;else{int t=int(upper_bound(CH.begin(),CH.end(),lim)-CH.begin());if(t<(int)CH.size())am=min(ahi,up(FI[t]/q.smin));}                 // H^(a) <= x2 implies a <= am
       double p=1.0;if(am>alo){Po z=M;add(z,0,-(I(gam[0])+(I(1)-I(1)/ipow(I(x2),n))/I(n)));Pl zz(z);auto f=[&](I a,I){I i7=I(1)/ipow(a,n+1);T h{i7,-(I(n+1)*i7/a),I((n+1)*(n+2)/2)*i7/sq(a)};T v=zz(a)*h;return T{-v.v,-v.d,-v.s};};p=dn(-sup(f,pieces(alo,am,8),1e-8,NA)-up(1-x1));}
-      else if(am>=0)p=0;P[i]=max(0.0,i?min(P[i-1],p):p);}
+      else if(am>=0)p=0;P[i]=max(0.0,i?min(P[i-1],p):p);if(P[i]>50)die("P too large");}
     // ---- energy: b, b', S_omega, S_y
     double b=bound(q,cb,zero,1e-10,0,true,I(-1)),bp=max(0.0,-bound(q,cbp,zero,1e-10,0,true,I(1)));Po gw,gy;gw[n+2]=-I(c);gw[0]=I(c)-I(k);gy[m]=I(1);gy[n+2]=-I(c2);gy[0]=I(c2)-I(k2)-I(1);double FS[2];
     for(int i=0;i<2;i++){double S=0;if(cS[i].empty())die("no S");for(size_t t=0;t<cS[i].size();t++){Cap cp{1.0,t?up(Sqrt(I(20)).b*S):1e150,i==0,Pl(i?gy:gw)};double v=sqrt(max(bound(q,cS[i][t],zero,1e-11,0,false,I(0),I(0),{cp}),1e-14));v=up(up(v));S=t?min(S,v):v;}FS[i]=up(Sqrt(I(20)).b*S);}
@@ -138,7 +138,7 @@ int main(){
     // ---- Lemma 10: lower bounds of x^{n-1} g(x) on a grid
     V nd=brk;int KX=int((q.R-q.r)/1.0e-4)+1;for(int i=1;i<KX;i++)nd.push_back(q.r+(q.R-q.r)*i/KX);sort(nd.begin(),nd.end());nd.erase(unique(nd.begin(),nd.end()),nd.end());int LS=1600;V S(LS+1);double sm=up(up(q.R/q.r));for(int l=0;l<=LS;l++){double t=double(l)/LS;S[l]=l<LS?1+t*sqrt(t)*(sm-1):sm;}
     V zg(nd.size()-1);double dx=(1-x0)/NP;for(size_t i=0;i+1<nd.size();i++){double u=nd[i],v=nd[i+1],kk=up((I(q.r1)/(I(q.r1)+I(u))).b),sl=up(v/q.r),vs=up(v/q.sa),g=9,c1=0;for(int l=0;l<LS&&S[l]<=sl;l++){double s1=S[l],s2=S[l+1],cc=(s2-1)-kk*(s2*s2-1);double z=up(vs/s1),pz=0;if(z<=1){int t=int((z-x0)/dx);t=max(0,min(NP-1,t));while(t<NP-1&&xs[t+1]<z)t++;pz=P[t];}
-        double val=min(c1,cc)+s1*pz;if(val<g)g=val;c1=cc;}g-=1e-13;/* rounding: all terms are below 20 */zg[i]=g>=0?(I(g)*ipow(I(u),m)).a:(I(g)*ipow(I(v),m)).a;}
+        double val=min(c1,cc)+s1*pz;if(val<g)g=val;c1=cc;}g-=1e-12;/* rounding: a few operations with terms below 200 */zg[i]=g>=0?(I(g)*ipow(I(u),m)).a:(I(g)*ipow(I(v),m)).a;}
     // ---- D_1, D_T, F
     double bs=up(b+bp);I L4(4*(n+2)),bb=I(b)*I(bp);vector<Pc> pD;for(size_t i=0;i+1<nd.size();i++)pD.push_back({nd[i],nd[i+1],-zg[i]});Po fD;fD[0]=-(L4*I(dn((bb).a)));/* b b' >= lower bound */double D1=max(0.0,-bound(q,cD,fD,1e-8,&pD,true,-(L4*(I(b)+I(bp))),-L4,{Cap{2.0*n+8,FS[0],true,Pl(gw)}}));(void)bs;
     if(!(Tt>-0.5))die("T");I L=I(m)/I(n)*Log(I(N1))+Log(I(1)+I(Tt)),l1=Log(I(1)+I(D1));double DT=up(up(exp(L.b))*(1+1e-14)-1);

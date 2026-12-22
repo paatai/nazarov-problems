@@ -5,3 +5,4 @@ Part II (a reduction): Theorem 7, cost <= (n+1)^{1/2} (1+2/eps)^n exp((1+eps)P -
 Not claimed: the hypotheses of these criteria, Conjecture X in general, N134.
 md5 constructor_A2.md 87b4bc9e371249798c66dcccaacbd4da
 md5 blind_statements_A2.md 62747b817b5e8b0ddbe46987e2b1b329
+Correction by the recorder, 15:33 PT: the criterion with single distances is withdrawn, because its hypothesis (1.2) is false (ERRATA_A2.md, F1). "Any uniform improvement of a trivial exponent is enough" is true for the path integral P only. The criterion with fixed polynomials is a reformulation of the inequality that has to be proved (H2).

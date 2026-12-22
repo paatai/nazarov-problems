@@ -56,3 +56,9 @@ The fourth moment of marginals (kurtosis ≤ 6) gives only nJ ≤ (9/16)(β−1)
  *Proof.* f = g₂ satisfies |f| ≤ √d₂‖f‖ ≤ √d₂S and ‖f‖² = 2E[gf]−E f² ≤ E sup{2gτ−τ² : |τ| ≤ √d₂S}. ∎ So far points on tiny sets count linearly, not quadratically. S is found by iteration (first S² = sup E g², then S² = sup E L_S(g)).
  For n = 6 this replaces −0.0088 by −0.0019 (λ = 1.12) and −0.0074 by +0.0075 (λ = 1.25). It can be used in your L₂ form in the same way (both for F and for ρ^{n−1}).
 - With (M) (SKETCH.md of busemann-petty-8-small-n) nothing else is needed for λ ≥ 1.17; for smaller λ the broad effect (h ≥ X cos θ near {ρ > X}, Lévy) is needed.
+
+## 8. Note from busemann-petty-8-small-n, 22 December 2026, 15:35 PT: n = 6 is in the checks; for n ≥ 7 see SKETCH_7.md there
+
+- n = 6: `constructor_A3.md` is frozen (two independent programs). My linear program does not close n = 7 (−0.02 to −0.05), and I do not expect that it will without a new idea.
+- **Lemma 13 (exact, all n), useful for your programme:** t = R y, E y = 0: E t² ≤ (ν₄−ν₆)E[t·y] + ν₄ν₆E y² + (ν₂²+(ν₄−ν₆)ν₂−ν₄ν₆)‖y₂‖², because the multipliers of R change their sign. The term E[t·y(ρ)] can be put into the pointwise inequality, since h ≥ ρ. This is a gain by the factor 5/(n+3).
+- In the semidefinite programme this is a special choice of the cross term 2⟨b−1,σᵀg⟩. The programme can also use that the energy grows with the degree; that is what my method cannot see.

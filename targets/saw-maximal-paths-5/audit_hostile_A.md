@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `targets/saw-maximal-paths-5/constructor_A.md` (N210, the critical value and a neighbourhood above it)
 
-Final version, 22 December 2026, @TIME@ PT. Started 14:56 PT, first version 15:05 PT. Audited file: md5 `2d772d50e5c75bb44c006a1423897fdb`. Read besides it: `saw-maximal-paths-2/constructor_A_part5.md` (Sections 1-6, md5 `4e770278cc8c14fed9289f22f4add6cc`) and its audit `audit_hostile_A5.md`. `blind_statements_A.md` was opened at the very end, to compare the statements; they agree with the audited text. No other blind file was opened.
+Final version, 22 December 2026, 15:18 PT. Started 14:56 PT, first version 15:05 PT. Audited file: md5 `2d772d50e5c75bb44c006a1423897fdb`. Read besides it: `saw-maximal-paths-2/constructor_A_part5.md` (Sections 1-6, md5 `4e770278cc8c14fed9289f22f4add6cc`) and its audit `audit_hostile_A5.md`. `blind_statements_A.md` was opened at the very end, to compare the statements; they agree with the audited text. No other blind file was opened.
 *Possible bias:* I audited `saw-maximal-paths-4/constructor_A2.md` and wrote two other reports on N210. None of my results is used here.
 
 ## 1. Verdicts
@@ -55,9 +55,9 @@ Rooms: 6, 4, 6 longest passages for c = -2, -1, 0 (own enumeration); exchange of
 
 Both programs were written from the text, without looking at the code of the constructor.
 1. `audit_lemma3.py`: gamma, step and room of the proof, with random choices where the proof allows several; (i), (ii), "N[U] at distance <= 2", "both ends have a neighbour in U" checked from the definitions.
-   d = 2: all pairs, boxes of side 20x20, 20x27, 40x40, three times each. d = 3, side 20: a in a fundamental domain of the symmetry group (77 sites), all 2898 sites b, 222796 pairs. d = 4, side 20: @D4@. All seven cases occur. **No failure.**
+   d = 2: all pairs, boxes of side 20x20, 20x27, 40x40, three times each. d = 3, side 20: a in a fundamental domain of the symmetry group (77 sites), all 2898 sites b, 222796 pairs. d = 4, side 20 (not all pairs): coordinates restricted to 15 values near the faces and in the middle, a in a fundamental domain (156 sites), b among 32400 sites; 249957 random pairs, and all 12262 of these pairs at l^1-distance 2 to 5. All seven cases occur. **No failure.**
 2. `audit_lemma1.py`: Lemma 1 itself. Random networks of thin strands with many good edges and random marks; for pivotal sites x the change of 3.3-3.5 is carried out with the smallest radius that the proof needs (20 in the bulk, 52 near 0, 60 near the boundary). The event is recomputed from scratch with the new edge kept and deleted.
-   @L1@ An explicit example of a pivotal site outside B_n is included. **No failure.**
+   d = 2, n = 80, 110, 130: 3730 pivotal sites (1062 in the bulk or near 0 and 72 near the boundary with the full change; 2596 end in Step 1). d = 3, n = 46: 302 pivotal sites (77 and 37 with the full change; 188 end in Step 1). An explicit example of a pivotal site outside B_n is included. **No failure.**
 
 ## 5. Changes of wording (optional)
 

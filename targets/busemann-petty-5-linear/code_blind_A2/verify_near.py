@@ -46,15 +46,16 @@ def laurent(x,r):   # u(rho)=U(rho,0,1) for rho>max t_j, as an exact Laurent pol
     for i in range(m):
         for j in range(m): Y=add(Y,{pw[i]+pw[j]:x['Bint'][i][j]*pw[i]*pw[j]})
     return add(U,mul({2:1/(r*r),0:Fr(-1)},Y))
+def spos(x,r,R):      # S/b = sum e_i q_i rho^{q_i} > 0 on [r,R]  (sigma=S has to be >=0)
+    e=np.linspace(float(dn(float(r))),float(up(float(R))),4001); s=None; rh=I(e[:-1],e[1:])
+    for q,z in zip(x['pw'],x['e']): t=V.powi(rh,q)*iv(z)*float(q); s=t if s is None else s+t
+    return bool(np.all(s.lo>0))
 def verify_near(x,x0=0.03,D0=0.01,verbose=True):
     x=build(x); n=x['n']; ok,msg=V.matrices(x)
     if not ok: return False,msg
     E=Fr(1,10**9); c0,wm=Fr(x['c0']),Fr(x['wm']); v2=min(c0**n,Fr(float(up(float(wm)**(1/3))))+E); assert v2**3>=wm or v2==c0**n
     r=V.rlo(n,Fr(1),v2,Fr(1)); R=V.Rhi(n,c0,Fr(1),wm); ts=np.array(x['ts']); 
-    # S/b>0 on [r,R], U_c<0, U_D<0 and u''<0 near (1,0,1)
-    e=np.linspace(float(dn(float(r))),float(up(float(R))),4001); s=None; rh=I(e[:-1],e[1:])
-    for q,z in zip(x['pw'],x['e']): t=V.powi(rh,q)*iv(z)*float(q); s=t if s is None else s+t
-    if not np.all(s.lo>0): return False,'S'
+    if not spos(x,r,R): return False,'S'
     assert ts.max()<1-x0
     u=laurent(x,r); assert sum(u.values())==0 and sum(p*c for p,c in u.items())==0        # U(1,0,1)=0 and U_rho(1,0,1)=0, exactly
     # Taylor formula at (1,0,1): U = -a D + l2 eta + (1/2) z'H(xi)z, z=(rho-1, D, eta=c-1); hull of the Hessian over the neighbourhood
@@ -95,7 +96,9 @@ def verify_strip(x,c1,frac=.02,verbose=False):
     x=build(x); n=x['n']; ok,msg=V.matrices(x)
     if not ok: return False,msg
     E=Fr(1,10**9); c0,wm=Fr(x['c0'])+E,Fr(x['wm'])+E; v2=min(c0**n,Fr(float(up(float(wm)**(1/3))))+E); assert v2**3>=wm or v2==c0**n
-    r=V.rlo(n,Fr(1),v2,Fr(1)); R=V.Rhi(n,c0,Fr(1),wm); a=float(Fr(c1)-E); end=float(up(float(c0))); k=0; tot=0
+    r=V.rlo(n,Fr(1),v2,Fr(1)); R=V.Rhi(n,c0,Fr(1),wm)
+    if not spos(x,r,R): return False,'S'
+    a=float(Fr(c1)-E); end=float(up(float(c0))); k=0; tot=0
     while a<end:
         st=frac*(a-1)
         while True:
@@ -106,4 +109,7 @@ def verify_strip(x,c1,frac=.02,verbose=False):
         a=b; k+=1; tot+=int(msg.split()[1])
     return True,'c-intervals %d, cells %d'%(k,tot)
 if __name__=='__main__':
-    t0=time.time(); x=json.loads(open(sys.argv[1]).read()); print('near the ball: c<=%s, w0<=%s:'%(x['c0'],x['wm']),verify_near(x,x.get('x0',.05),x.get('D0',.03)),'time %.0f s'%(time.time()-t0))
+    # python3 verify_near.py corner.json strips.json
+    t0=time.time(); x=json.loads(open(sys.argv[1]).read()); print('corner 1<=c<=%s, w0<=%s:'%(x['c0'],x['wm']),verify_near(x,x['x0'],x['D0']),'time %.0f s'%(time.time()-t0),flush=True)
+    for z in open(sys.argv[2]):
+        t0=time.time(); x=json.loads(z); print('strip %s<=c<=%s, w0<=%s:'%(x['c1'],x['c0'],x['wm']),verify_strip(x,x['c1']),'time %.0f s'%(time.time()-t0),flush=True)

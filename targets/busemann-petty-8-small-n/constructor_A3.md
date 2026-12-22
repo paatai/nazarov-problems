@@ -41,7 +41,7 @@ Let λ = Eρ^{n+2}/Eρⁿ, s = √λ/N, q² = λ/(n+2), r = √3·q, R = ((n+1)�
 
 (F1) E y(ρ) = 0 and Q(ρ)₂ = 0. (F2) r ≤ h, r ≤ ρ ≤ R. (F3) 1 ≤ N ≤ √λ, so s ≥ 1; 1 ≤ λ ≤ (n+2)/3.
 (F4) Eρ^{n+p} ≤ c_pλ^{p/2}N for p > 2, Eρ^{n+1} ≥ c₁λ^{1/2}N; and the same with c_p replaced by the constants A_p+l_ps (p > 2), A₁−l₁s of [A2, Lemma 8], l_p ≥ 0.
-(F5) Y_n/s ≤ a ≤ M_n/s. (For n = 6: Y₆ = 0.8033…, M₆ = 1.5743….) (F6) h(u) ≥ q·χ_*(a(u)s), χ_* ≥ √3 the nondecreasing step function of [A2, Lemma 6].
+(F5) Y_n/s ≤ a ≤ M_n/s. (For n = 6: Y₆ = 0.80159…, M₆ = 1.57429….) (F6) h(u) ≥ q·χ_*(a(u)s), χ_* ≥ √3 the nondecreasing step function of [A2, Lemma 6].
 (F7) E t² ≤ ν₄²E y² + (ν₂²−ν₄²)‖y₂‖², y = y(ρ) ([A, Lemma 5]).
 (F8) The eigenvalues of −Δ on even functions are 0, 2n, 4(n+2), …; so for an even Lipschitz function f, E|∇f|² ≥ 4(n+2)(E f²−(E f)²) − (2n+8)‖f₂‖².
 
@@ -84,11 +84,11 @@ and the same with A_p+l_ps_max (p = 3, 4, 6, 8, 12) and A₁−l₁s_max, s_max 
    + (1+w₀)^{−1}{w₀−δ−C″[ν₄²y²+(ν₂²−ν₄²)L_{S_y}(y−c'Q−k')]+γ₋}.
  *A certificate for E F > 0 finishes the cell.* (In the broad case the weights w_ij in (iv) and (vi) may differ.)
 
-**Result for n = 6.** @@RESULT@@
+**Result for n = 6.** The set 1.003 ≤ λ ≤ 8/3 is divided into 55 intervals. For λ ≥ 2.4305 there is no body (4 intervals, one certificate each). In the other 51 intervals N is divided into about six parts, which gives 313 cells: 3 are empty, 202 are finished in step (v) (56 of them with the broad effect), and 108 in step (vi) (96 with the broad effect), with E F ≥ 0.00019 in all of them. The broad effect is needed only for some of the cells, those with the smaller values of N. For λ ≈ 1.5 the majorant M has C″ between 1.1 and 3.0 and β between 0.05 and 0.32, instead of C' ≈ 5.5 in the inequality M = C't² of [A2]; for λ ≥ 1.68 often C″ = 0, and M is affine. So there is no isotropic solution with λ ≥ 1.003.
 
 ## 6. The cell 1 ≤ λ ≤ 1.003
 
-This is Section 6 of [A2], which is written for all n. By Proposition 2 of [A2] a solution satisfies V/v−1 ≤ E Γ(a,h/N^{1/n}), i.e. (5.1) of [A2]. For n = 6 take λ₁ = 1.003, x₀ = 1.3, ε = 0.34, ε' = 0.29, c = 0.033, c' = 0.374. The constants are C' = 8.7183, γ(1+ξ) = 2.011ξ²/(1+5.9ξ), B_Q = 0.0048, B_y = 0.0011, B_σ = 0.0015, Λ ≥ 126, κ_f = 0.0066, ϑ ≥ 0.9939, and the function (6.1) of [A2] satisfies
+This is Section 6 of [A2], which is written for all n. By Proposition 2 of [A2] a solution satisfies V/v−1 ≤ E Γ(a,h/N^{1/n}), i.e. (5.1) of [A2]. For n = 6 take λ₁ = 1.003, x₀ = 1.3, ε = 0.34, ε' = 0.29, c = 0.033, c' = 0.374. The constants are C' = 8.7183, γ(1+ξ) = 2.011ξ²/(1+5.9ξ), B_Q = 0.0048, B_y = 0.00104, B_σ = 0.0015, Λ ≥ 126, κ_f = 0.0066, ϑ ≥ 0.9938, and the function (6.1) of [A2] satisfies
   F(x) ≥ ¼(x−1)² for all x ∈ [r(1),R(1.003)] = [0.6123…,1.8737…].
 So E(ρ−1)² = 0 and K is the unit ball. Together with Section 5 (no solution with λ ≥ 1.003) this proves (1.3) and Theorem A₆. ∎
 
@@ -98,9 +98,9 @@ So E(ρ−1)² = 0 and K is the unit ball. Together with Section 5 (no solution 
 
 1. `code_A3/p8_n6.py 6 1.003 2.666666666666667 .0004 records.json` (output `p8_n6.txt`). Linear programming in floating point proposes c, k, c', k', δ, β, C″, m₁, η_j, w_ij. Then the inequalities are checked on a partition of [r₀,R₀] into about 9000 intervals, refined at all jumps and at the end points, with second-order Taylor bounds in double precision and explicit error terms (10⁻¹² relative to the sum of the absolute values of all terms).
 2. `code_A3/region_n6.py` (output `region_n6.txt`): Section 6, with the routine of [A2] (ball arithmetic).
-3. *Second verification*, `code_A3/verify_n6.py` (output `verify_n6.txt`). It shares no code with 1 and 2. It reads the cells, the parameters c, k, c', k', δ, β, C″, N₀, w₀ and the multipliers, and computes **every** bound again (N₁, b, b', S_ω, S_y, μ̄_j, T, D₁, D_T, F): numpy interval arithmetic with outward rounding, mean value forms, bisection; the tables χ_*, γ, P, g, A_p, l_p, Λ on other grids; closed formulas for ω and for the measure of caps. It also checks that the cells cover all λ ∈ [1.003,8/3] and all N. @@VERIFY@@
+3. *Second verification*, `code_A3/verify_n6.py` (output `verify_n6.txt`). It shares no code with 1 and 2. It reads the cells, the parameters c, k, c', k', δ, β, C″, N₀, w₀, ϑ and the multipliers, and computes **every** bound again (N₁, b, b', S_ω, S_y, μ̄_j, T, D₁, D_T, F): numpy interval arithmetic with outward rounding, mean value forms, bisection; the tables χ_*, γ, P, g, A_p, l_p, Λ on other grids; closed formulas for ω and for the measure of caps. It also checks that the cells cover all λ ∈ [1.003,8/3] and all N. Result: 368 of 368 records verified, the covering is complete (234 s; the first program needs 665 s). The cell λ ≤ 1.003 is checked in the same way by `verify_region_n6.py` (output `verify_region_n6.txt`): own bounds for N₁, b, B_Q, B_y, B_σ, Λ, κ_f, ϑ, own table (4.1), and F ≥ ¼(x−1)².
 
-*Sanity checks.* @@SANITY@@
+*Sanity checks.* (1) `check_prop3.py`: spheroids in ℝ⁶ that are not in isotropic position satisfy the hypothesis of Proposition 3. For six of them and three functions P the inequality was tested numerically, with M defined by equality in (H); it holds, and near the ball it is almost an equality (1.001870 ≤ 1.001876 for the ratio 1.1 of the axes). (2) *Changed certificates.* In a sample of three cells of type (vi) the second program rejects every certificate in which C″, a multiplier, m₁, λ_b, N_b or c is changed by 1–30 per cent in the wrong direction, δ = 0, the broad effect is left out or Lévy's bound is halved, d₂ is doubled, or ν₄² is enlarged by 20 per cent; the same for the multipliers, λ_b and N_b in three cells of type (v) and for two empty cells. (3) Cells that contain the ball (λ = 1) do not close, as it must be (three such cells were tried).
 
 ## 8. How far the method reaches
 

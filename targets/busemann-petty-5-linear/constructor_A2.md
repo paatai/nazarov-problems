@@ -134,3 +134,12 @@ The question is from Busemann and Petty (Math. Scand. 4 (1956), 88–94). The lo
 3. (3.3), and that h ∈ [ρ,H(ρ)] with r_cert ≤ min h, R_cert ≥ max h (H is monotone in r and R).
 4. 7.1: the tail l > L, in particular Λ.
 5. The programs: an independent implementation of (S) and (P) for the numbers in `certs_n6.txt`, and an independent covering of the (c,v₀,w)-domain.
+
+# Errata after the audit (22 December 2026, 15:33 PT)
+
+The text above is unchanged (md5 ee9d4c6e8a2413e950cd8a688840c312). No step of the proof changes.
+
+1. Theorem 1 is computer-assisted; read "Theorem 1 (computer-assisted)".
+2. Section 8, item 2 (the plane): the reason given there is wrong, because T¹ can compensate the term −Zλ_lν_l². Correct: Radon curves are solutions, so by Proposition 3 there is no certificate for their parameters.
+3. `code_A2/check_cover.py`: `vmax=float((C2**n).b)` rounds to nearest, so vmax can be smaller than c₂ⁿ by one unit in the last place. Read `vmax=float((C2**n).b)*(1+1e-14)`. The audit ran the program with this change: same output (156 062 cells, all covered).
+4. Section 9: the file in /tmp is a working note of this project; it is not a reference.

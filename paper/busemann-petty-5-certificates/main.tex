@@ -1,0 +1,555 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+% The list of dimensions is used only through the next three macros, in \title, and in Tables 1 and 2.
+\newcommand{\dims}{\{5,6,7,8\}}
+\newcommand{\dimwords}{five to eight}
+\newcommand{\nextdim}{9}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={The fifth Busemann-Petty problem in dimensions \dimwords},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=2em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cN}{\mathcal{N}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\sph}{S^{n-1}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\tran}{^{\mathsf T}}
+\newcommand{\Vs}{V_\sharp}
+\newcommand{\Vf}{V_\flat}
+\DeclareMathOperator{\GL}{GL}
+
+\begin{document}
+
+\title[The fifth Busemann--Petty problem]{The fifth Busemann--Petty problem\\ in dimensions five to eight}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A38, 44A12, 90C22, 65G30}
+\keywords{Busemann--Petty problems, characterization of ellipsoids, central sections, intersection body, spherical Radon transform, semidefinite programming, computer-assisted proof, interval arithmetic}
+
+\begin{abstract}
+In 1956 Busemann and Petty asked whether an origin-symmetric convex body $K\subset\R^n$, $n\ge3$, must be an ellipsoid if $h_K(u)\,|K\cap u^\perp|$ does not depend on the unit vector $u$, where $h_K$ is the support function (Problem~5). We prove that the answer is positive for $n\in\dims$. No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. The convexity of the norm with the unit ball $K$ gives integral inequalities for the gradient of the radial function, which hold for all convex bodies. We combine them with pointwise inequalities and with the spectral decomposition of the spherical Radon transform. Given suitable multipliers, this reduces the problem to the positive definiteness of a sequence of $4\times4$ matrices and to finitely many inequalities between explicit functions of three real variables. For $n\in\dims$ these conditions are verified in interval arithmetic, twice and with independent programs.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The problem}\label{ss:problem}
+In 1956 Busemann and Petty \cite{BP56} posed ten problems on the central sections of symmetric convex bodies. The first one, on the comparison of volumes, has been solved, see \cite{Kol05}. We consider the fifth one.
+
+A \emph{convex body} is a compact convex set with nonempty interior, and $|A|$ is the volume of a set $A$ in the dimension that is clear from the context. Let $K\subset\R^n$, $n\ge3$, be an origin-symmetric convex body, that is, $K=-K$. For a unit vector $u$ let $u^\perp$ be the hyperplane through the origin that is orthogonal to $u$, and let $C(u)$ be the largest volume of a cone with base $K\cap u^\perp$ and apex in $K$. In this notation the problem is \cite[p.~91]{BP56}:
+\begin{quote}
+\textsc{Problem 5.} Are the ellipsoids characterized by the property that $C(u)$ is constant (i.e.\ independent of $u$ for fixed $K$)?
+\end{quote}
+Let $h_K(u)=\max_{x\in K}\la x,u\ra$ be the support function of $K$. The apex of a largest cone lies in a supporting hyperplane of $K$ parallel to $u^\perp$, so $C(u)=\frac1nh_K(u)\,|K\cap u^\perp|$. Hence the condition is
+\begin{equation}\label{P5}\tag{P5}
+h_K(u)\,|K\cap u^\perp|=C_0\qquad\text{for all }u\in\sph,
+\end{equation}
+with a constant $C_0>0$. This condition is invariant under invertible linear maps (see Section~\ref{ss:norm}), and it holds for all ellipsoids with centre at the origin. It says that the intersection body of $K$ is a dilate of the polar body of $K$; in this form the problem is \cite[Open Problem~12.6]{Lut93}.
+
+\subsection{The result}\label{ss:result}
+\begin{theorem}\label{thm:main}
+Let $n\in\dims$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies \eqref{P5}. Then $K$ is an ellipsoid.
+\end{theorem}
+
+No smoothness of $K$ is assumed, and no closeness to an ellipsoid. The proof is computer-assisted. In Sections~\ref{s:norm}--\ref{s:cert} we show, for every $n\ge3$, that a body with \eqref{P5} is an ellipsoid if certain finite sets of numbers exist, which we call \emph{certificates}. They consist of multipliers that satisfy explicit inequalities. For $n\in\dims$ such certificates are contained in the files that accompany this paper, and the inequalities are verified in interval arithmetic (Section~\ref{s:comp}). The verification was done twice, with programs that have no common code and use different arithmetic.
+
+\subsection{What was known}\label{ss:known}
+In the plane the answer is negative: the bodies that are bounded by Radon curves satisfy \eqref{P5}, and they need not be ellipses \cite{Day47}. For every $n\ge3$, Alfonseca, Nazarov, Ryabogin and Yaskin \cite{ANRY21} proved that a body with \eqref{P5} is an ellipsoid if it is sufficiently close to the Euclidean ball in the Banach--Mazur distance; see also the survey \cite{ANRY23}. An explicit neighbourhood with this property is given in \cite[item~(xiii)]{N112}; its size is of the order $n^{-2}$. The answer is positive for bodies that are invariant under $O(p)\times O(q)$ with $p+q=n\ge3$, in particular for bodies of revolution \cite[Theorem~2]{Iv2}; for bodies of revolution in even dimensions see also \cite[Theorem~H]{Iv1}. For arbitrary $K$ with \eqref{P5} and $n\ge3$, every face of $K$ is a point or a strictly convex set of dimension $n-1$ \cite[Theorem~A]{Iv1}.
+
+For all bodies the answer is positive in every dimension $n\ge n_0$, where $n_0$ is an absolute constant that is not computed \cite{Iv4}. The proof in \cite{Iv4} gives no information for a specific dimension, and the methods are different from those of the present paper.
+
+Milman, Shabelman and Yehudayoff \cite{MSY25} proved that for $n\ge3$ only centred ellipsoids satisfy $I^2K=cK$, where $I$ is the intersection body operator; about Problem~5 they write ``We do not see how to extend our results in this direction'' \cite[Section~9.2]{MSY25}. The unrefereed notes \cite{OMN26} contain partial results on the regularity of bodies with \eqref{P5} and on special classes of bodies. For $n=3$ an inequality in the unrefereed preprint \cite[Theorem~2]{Fei26} implies that $C_0\ge\frac34|K|$ in \eqref{P5}, with equality only for ellipsoids.
+
+The eighth problem of Busemann and Petty asks a similar question about the Gauss curvature of the boundary. It has a positive answer for $n=3$ and $n=4$ \cite{Iv3}, for $n=5$ \cite{N113}, and for all $n\ge n_0$ \cite{Iv4}. The proof for $n=4$ in \cite{Iv3} also uses multipliers and interval arithmetic, but for functions of one variable; the method does not apply to Problem~5.
+
+As far as we know, Theorem~\ref{thm:main} is new, and it is the first result on Problem~5 for all convex bodies in a given dimension $n\ge3$.
+
+\subsection{The idea of the proof}\label{ss:idea}
+Let $\rho$ be the radial function and $h$ the support function of $K$, and let $D=1-\rho/h\ge0$. Convexity gives $\la\nabla\log\rho,\nabla\log h\ra\ge D$ almost everywhere on the sphere. So $D$ is small if the gradients are small. If $K$ satisfies \eqref{P5}, then, in a suitable position, $h=c/\cR(\rho^{n-1})$ with a constant $c$, where $\cR$ is the spherical Radon transform. It multiplies the spherical harmonics of even degree $l$ by numbers $\nu_l$ that decrease to $0$ in absolute value. So the gradient of $\log h$ is small in the mean, compared with $\rho^{n-1}-1$ and its gradient. To control the gradient of $\log\rho$ we use that $1/\rho$ is the restriction of a norm to the sphere, and therefore
+\[
+\Delta\frac1\rho+\frac{n-1}\rho\ge0
+\]
+in the sense of distributions. We test this inequality with the functions $(t-\rho)_+$ and $\rho^dD^m$. The results are inequalities for means over the sphere that hold for every convex body (Proposition~\ref{prop:conv}); for example,
+\[
+\int_{\{\rho<t\}}|\nabla\log\rho|^2\ \le\ (n-1)\int\frac{(t-\rho)_+}\rho\qquad\text{for all }t>0 .
+\]
+
+For bodies close to the ball facts of this kind can be combined by hand; see Proposition~\ref{prop:exist} and, for an explicit neighbourhood, \cite[item~(xiii)]{N112}. For all bodies in a fixed dimension all constants matter. We take a linear combination of all identities and inequalities with multipliers. It defines a function $\Psi$ on the sphere, which depends only on $\rho$, $h$, their gradients and the constant $c$. The multipliers are chosen such that the mean of $\Psi$ is nonnegative whenever \eqref{P5} holds, while $\Psi$ is negative at every point. The first property is a condition on one $4\times4$ matrix for every degree $l$. The second one follows from inequalities between explicit functions of $\rho$, $h$ and $c$, which have to be satisfied only in the range that is allowed by a priori bounds. These bounds follow from the Brunn--Minkowski theorem (Lemma~\ref{lem:apriori}). For given bounds the search for multipliers is a problem of semidefinite programming. How the multipliers were found plays no role in the proof. For the ball itself we have $\Psi=0$, so near the ball the certificates have a slightly different form (Section~\ref{ss:near}).
+
+\subsection{What remains open}\label{ss:open}
+Problem~5 is open for $n=3$, for $n=4$, and for $\nextdim\le n<n_0$, where $n_0$ is the constant of \cite{Iv4}, except for bodies near the ellipsoids and for bodies with symmetries. Sections~\ref{s:norm}--\ref{s:cert} hold for all $n\ge3$. For every $n\ge3$ there are certificates near the ball (Proposition~\ref{prop:exist}); this gives another proof of the local theorem of \cite{ANRY21} for Problem~5. For $n=3$ and $n=4$ we do not have certificates for the whole range of $\rho$ and $h$ that is allowed by the a priori bounds; see Remark~\ref{rem:small}.
+
+\section{Normalization and a priori bounds}\label{s:norm}
+
+\subsection{Notation}\label{ss:notation}
+Let $n\ge3$. For a function $f$ on $\sph$ let $\E f$ be its mean with respect to the rotation invariant probability measure, and let $\nabla f$ be its gradient on $\sph$. Lipschitz functions are differentiable almost everywhere. Let $\kappa_m$ be the volume of the Euclidean unit ball $B$ of $\R^m$. For a convex body $K$ with $0$ in its interior let $h(u)=h_K(u)$ and $\rho(u)=\max\{t>0:tu\in K\}$, $u\in\sph$, be the support function and the radial function. Then $\min\rho=\min h$ and $\max\rho=\max h$, and $\rho\le h$. In polar coordinates $|K|=\kappa_n\E\rho^n$ and $|K\cap u^\perp|=\kappa_{n-1}\cR(\rho^{n-1})(u)$, where $\cR f(u)$ is the mean of $f$ over the great sphere $\sph\cap u^\perp$.
+
+For $l\ge0$ let $\lambda_l=l(l+n-2)$; this is the eigenvalue of $-\Delta$ on the space of the spherical harmonics of degree $l$. By the Funk--Hecke formula $\cR$ acts on this space as the multiplication by a number $\nu_l$, where $\nu_l=0$ for odd $l$, $\nu_0=1$, and
+\begin{equation}\label{eq:nu}
+\nu_l=(-1)^{l/2}\,\frac{1\cdot3\cdots(l-1)}{(n-1)(n+1)\cdots(n+l-3)}\qquad(l=2,4,6,\dots).
+\end{equation}
+So $|\nu_{l+2}|=\frac{l+1}{l+n-1}|\nu_l|<|\nu_l|$ for even $l$. For $f\in L^2(\sph)$ let $f_l$ be the orthogonal projection of $f$ to the harmonics of degree $l$. If $f$ and $\tilde f$ are Lipschitz functions, then $\E\la\nabla f,\nabla\tilde f\ra=\sum_l\lambda_l\,\E[f_l\tilde f_l]$.
+
+\subsection{Normalized solutions}\label{ss:norm}
+Let $K$ satisfy \eqref{P5}. We extend $h_K$ and $A_K(u)=|K\cap u^\perp|$ to $\R^n\setminus\{0\}$ as homogeneous functions of the degrees $1$ and $-1$. For $T\in\GL(n)$ we have $h_{TK}(x)=h_K(T^*x)$ and $A_{TK}(x)=|\det T|\,A_K(T^*x)$, because $A_K(x)=\lim_{\eps\to0}\frac1{2\eps}|\{y\in K:|\la x,y\ra|\le\eps\}|$. The product $h_KA_K$ is homogeneous of degree $0$ and constant, so $TK$ satisfies \eqref{P5} as well. We can choose $T$ such that $\int_{TK}\la x,u\ra^2dx$ does not depend on $u\in\sph$. This property and \eqref{P5} are not changed by dilations.
+
+We call $K\subset\R^n$ a \emph{normalized solution} if $K$ is an origin-symmetric convex body that satisfies \eqref{P5}, if $\int_K\la x,u\ra^2dx$ does not depend on $u\in\sph$, and if $\E\rho^{n-1}=1$. We have shown: \emph{every origin-symmetric convex body with \eqref{P5} has a linear image that is a normalized solution.} So for a given $n$ Theorem~\ref{thm:main} is equivalent to the statement that the unit ball is the only normalized solution in $\R^n$.
+
+For a normalized solution let
+\begin{equation}\label{eq:pbvw}
+b=\cR(\rho^{n-1}),\qquad v=\E\rho^n,\qquad\E\rho^{n+2}=(1+w)\,v^3 .
+\end{equation}
+The last equation defines $w$. By \eqref{P5}, with $c=C_0/\kappa_{n-1}$,
+\begin{equation}\label{eq:hcb}
+h=\frac cb,\qquad\E\rho^{n-1}=\E b=1 .
+\end{equation}
+
+\begin{lemma}\label{lem:params}
+Let $K$ be a normalized solution.
+\begin{enumerate}
+\item[(a)] $(\rho^{n+2})_2=0$, and $\frac1{|K|}\int_K\la x,u\ra^2dx=\frac{(1+w)v^2}{n+2}$ for all $u\in\sph$.
+\item[(b)] $c\ge1$, $1\le v\le c^n$, $w\ge0$, $\min h\le1$ and $\max h\ge c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In polar coordinates $\int_K\la x,u\ra^2dx=\frac{n\kappa_n}{n+2}\,\E f_u$ with $f_u(\theta)=\rho(\theta)^{n+2}\la\theta,u\ra^2$. Since this does not depend on $u$, $\rho^{n+2}$ is orthogonal to the functions $\la\cdot,u\ra^2-\frac1n$, which span the harmonics of degree $2$. The mean of the integral over all $u$ is $\frac{\kappa_n}{n+2}\E\rho^{n+2}=\frac{\kappa_n}{n+2}(1+w)v^3$, and $|K|=\kappa_nv$.
+
+(b) By Jensen's inequality $v\ge(\E\rho^{n-1})^{n/(n-1)}=1$. By H\"older's inequality $v\le(\E\rho^{n-1})^{2/3}(\E\rho^{n+2})^{1/3}$, that is, $w\ge0$. The volume of the polar body of $K$ is $\kappa_n\E h^{-n}$, so the Blaschke--Santal\'o inequality \cite[Section~10.7]{Sch14} says $v\,\E h^{-n}\le1$. Hence $1=(\E b)^n\le\E b^n=c^n\,\E h^{-n}\le c^n/v$. This gives $v\le c^n$, and $c\ge1$. Finally $\min h=\min\rho\le1$ and $\min b\le1$ by \eqref{eq:hcb}, and $\max h=c/\min b\ge c$.
+\end{proof}
+
+\subsection{A priori bounds}\label{ss:apriori}
+For $\frac1n\le I\le1$ we define two numbers $\Vf(I)$ and $\Vs(I)$. For a function $g\colon[0,1]\to[0,1]$ with $g(0)=1$ let
+\[
+I(g)=\int_0^1g(t)^{n-1}dt,\qquad V(g)=\frac1{I(g)}\int_0^1t^2g(t)^{n-1}dt .
+\]
+Let $\Vs(I)=V(g)$ for the function $g(t)=1-st$, $s\in[0,1]$, with $I(g)=I$, and let $\Vf(I)=V(g)$ for the function that is $1$ on $[0,a]$ and equal to $\frac{1-t}{1-a}$ on $[a,1]$, $a\in[0,1]$, with $I(g)=I$. (For $a=1$ we take $g=1$.) So
+\[
+I=a+\frac{1-a}n,\qquad\Vf(I)=\frac1I\Bigl(\frac{a^3}3+(1-a)\Bigl(\frac{a^2}n+\frac{2a(1-a)}{n(n+1)}+\frac{2(1-a)^2}{n(n+1)(n+2)}\Bigr)\Bigr).
+\]
+
+\begin{lemma}\label{lem:one}
+Let $g\colon[0,1]\to[0,1]$ be concave and nonincreasing with $g(0)=1$. Then $\frac1n\le I(g)\le1$ and $\Vf(I(g))\le V(g)\le\Vs(I(g))$. The functions $\Vf$ and $\Vs$ are nondecreasing on $[\frac1n,1]$, and $\Vs\le\frac13$.
+\end{lemma}
+
+\begin{proof}
+Since $1-t\le g(t)\le1$, we have $\frac1n\le I(g)\le1$. Let $I(g)=I$. Let $g_1(t)=1-st$ with $I(g_1)=I$. The function $g-g_1$ is concave and vanishes at $0$, so there is $t_0\in[0,1]$ with $g\ge g_1$ on $[0,t_0]$ and $g\le g_1$ on $[t_0,1]$. Hence
+\[
+\int_0^1t^2\bigl(g^{n-1}-g_1^{n-1}\bigr)dt=\int_0^1(t^2-t_0^2)\bigl(g^{n-1}-g_1^{n-1}\bigr)dt\le0 .
+\]
+Now let $g_2$ be the function in the definition of $\Vf(I)$. Then $g\le1=g_2$ on $[0,a]$, and on $[a,1]$ the function $g-g_2$ is concave, $\le0$ at $a$ and $\ge0$ at $1$. So there is $t_0$ with $g\le g_2$ on $[0,t_0]$ and $g\ge g_2$ on $[t_0,1]$, and the same computation gives $V(g)\ge V(g_2)$.
+
+For the monotonicity let $s<s'$. The quotient $(1-st)/(1-s't)$ is increasing in $t$. So the probability measure with a density proportional to $(1-st)^{n-1}$ gives a mean of $t^2$ that is at least as large as the one for $s'$. Since $I(g)$ decreases in $s$, $\Vs$ is nondecreasing, and $\Vs(1)=\frac13$. For $a<a'$ the quotient of the corresponding functions, the one for $a'$ divided by the one for $a$, is $1$ on $[0,a]$, increasing on $[a,a']$ and constant on $[a',1)$. So $\Vf$ is nondecreasing as well.
+\end{proof}
+
+\begin{lemma}\label{lem:apriori}
+Let $K$ be a normalized solution and $I=\frac{\kappa_n\,v}{2\,\kappa_{n-1}\,c}$. Then $\frac1n\le I\le1$ and
+\begin{equation}\label{eq:apriori}
+\frac{(1+w)\,v^2}{(n+2)\,\Vs(I)}\ \le\ h(u)^2\ \le\ \frac{(1+w)\,v^2}{(n+2)\,\Vf(I)}\qquad\text{for all }u\in\sph .
+\end{equation}
+In particular $c\le\max h\le\max_{1/n\le I\le1}\bigl(\Vs(I)/\Vf(I)\bigr)^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+Fix $u$ and write $h=h(u)$. Let $f(t)=|K\cap(tu+u^\perp)|/|K|$ for $|t|\le h$. This is an even probability density on $[-h,h]$, and by the Brunn--Minkowski theorem \cite[Section~7.1]{Sch14} $f^{1/(n-1)}$ is concave there. Let $g(t)=(f(ht)/f(0))^{1/(n-1)}$ for $0\le t\le1$. This function satisfies the assumptions of Lemma~\ref{lem:one}. By \eqref{eq:hcb},
+\[
+h\,f(0)=\frac{h\,|K\cap u^\perp|}{|K|}=\frac{\kappa_{n-1}\,h\,b(u)}{\kappa_n\,v}=\frac{\kappa_{n-1}\,c}{\kappa_n\,v}=\frac1{2I},
+\]
+so $I(g)=\frac1{2hf(0)}=I$ for every $u$. Moreover $V(g)=\frac1{I}\cdot\frac1{2h^3f(0)}\int t^2f(t)\,dt=h^{-2}\int t^2f(t)\,dt=\frac{(1+w)v^2}{(n+2)h^2}$ by Lemma~\ref{lem:params}(a). Now \eqref{eq:apriori} is Lemma~\ref{lem:one}. The last statement follows, because $c\le\max h$ and $\min h\le1$ by Lemma~\ref{lem:params}(b).
+\end{proof}
+
+Comparison arguments as in Lemma~\ref{lem:one} are classical, see Hensley \cite{Hen80} and Fradelizi \cite{Fra99}. That a position with the property in Lemma~\ref{lem:params}(a) is useful for \eqref{P5} was observed in \cite{ANRY21}. That $I$ does not depend on $u$ for bodies with \eqref{P5}, so that $h$ is bounded from both sides by the same numbers in all directions, was used for $n=3$ in \cite[item~(x)]{N112}.
+
+\section{Inequalities for the radial function and the support function}\label{s:ineq}
+
+\subsection{Pointwise inequalities}\label{ss:point}
+Let $K\subset\R^n$ be a convex body with $0$ in its interior. We put
+\begin{equation}\label{eq:yzs}
+\ph=\log\rho,\quad\psi=\log h,\quad y=|\nabla\ph|^2,\quad z=|\nabla\psi|^2,\quad s=\la\nabla\ph,\nabla\psi\ra,\quad D=1-\frac\rho h .
+\end{equation}
+Then $0\le D<1$. All these functions are defined almost everywhere on $\sph$, because $h$ and $1/\rho$ are restrictions of convex functions and $\rho$ and $h$ are Lipschitz.
+
+\begin{lemma}\label{lem:point}
+Let $0<r\le\min h$ and $R\ge\max h$. Then $r\le\rho\le h\le R$, and almost everywhere on $\sph$
+\begin{gather}
+D\le s\le(yz)^{1/2},\qquad0\le y\le A(\rho):=\frac{\rho^2}{r^2}-1,\qquad z\le B(h):=\frac{R^2}{h^2}-1,\label{eq:point}\\
+h\le H(\rho):=\frac{r^2}\rho+\Bigl(\Bigl(1-\frac{r^2}{\rho^2}\Bigr)\bigl(R^2-r^2\bigr)\Bigr)^{1/2}\le R .\label{eq:H}
+\end{gather}
+\end{lemma}
+
+\begin{proof}
+Let $\|x\|_K=\min\{t\ge0:x\in tK\}$ be the gauge of $K$, so $\|u\|_K=1/\rho(u)$ on $\sph$. It is the support function of the polar body $K^\circ$. Let $h_K$ and $\|\cdot\|_K$ be differentiable at $u\in\sph$. Their gradients in $\R^n$ are
+\[
+X=h\,(u+\nabla\psi)\in K,\qquad\xi=\frac1\rho\,(u-\nabla\ph)\in K^\circ ,
+\]
+because $\nabla\frac1\rho=-\frac1\rho\nabla\ph$. Hence $1\ge\la X,\xi\ra=\frac h\rho(1-s)$, that is, $s\ge D$. Since $rB\subset K\subset RB$, we have $|\xi|\le\frac1r$ and $|X|\le R$. As $|\xi|^2=\rho^{-2}(1+y)$ and $|X|^2=h^2(1+z)$, this gives the bounds for $y$ and $z$.
+
+For \eqref{eq:H} let $N=\xi/|\xi|$ and $d=1/|\xi|$. Then $\la x,N\ra\le d$ for $x\in K$, $\la u,N\ra=\frac d\rho$, and $r\le d\le\rho$. So $h(u)$ is at most the maximum of $\la x,u\ra$ over the set of all $x$ with $|x|\le R$ and $\la x,N\ra\le d$. Let $\alpha=\arccos\frac d\rho$ be the angle between $u$ and $N$, and let $\vartheta=\arccos\frac dR\ge\alpha$. The point $Ru$ satisfies $\la Ru,N\ra=\frac{Rd}\rho\ge d$. Therefore the maximum is attained at a point with $\la x,N\ra=d$ and $|x|=R$, and it is equal to $R\cos(\vartheta-\alpha)$. The derivative of $\vartheta-\alpha$ with respect to $d$ is $(\rho^2-d^2)^{-1/2}-(R^2-d^2)^{-1/2}\ge0$. So $R\cos(\vartheta-\alpha)$ is largest for $d=r$, and this value is $H(\rho)$.
+\end{proof}
+
+\subsection{Integral inequalities from convexity}\label{ss:conv}
+\begin{lemma}\label{lem:conv}
+Let $K\subset\R^n$, $n\ge2$, be a convex body with $0$ in its interior. Then $(n-1)\,\E\frac F\rho\ge\E\la\nabla F,\nabla\frac1\rho\ra$ for every Lipschitz function $F\ge0$ on $\sph$.
+\end{lemma}
+
+\begin{proof}
+Let $q=1/\rho$. Assume first that $\|\cdot\|_K$ is smooth outside of $0$. It is convex and homogeneous of degree $1$. So the trace of its second derivative at $u\in\sph$ is nonnegative and equal to $\Delta q(u)+(n-1)q(u)$. We multiply by $F$ and integrate by parts. In general let $(\eta_j)$ be smooth probability densities on the group $SO(n)$ with respect to the Haar measure that concentrate at the identity. The functions $x\mapsto\int\|gx\|_K\,\eta_j(g)\,dg$ are convex, homogeneous of degree $1$ and smooth outside of $0$. Their restrictions to $\sph$ converge to $q$ in the Sobolev space $H^1(\sph)$. So the inequality for these functions implies the inequality for $q$.
+\end{proof}
+
+\begin{proposition}\label{prop:conv}
+Let $K\subset\R^n$, $n\ge2$, be a convex body with $0$ in its interior.
+\begin{enumerate}
+\item[(a)] For every $t>0$
+\[
+\E\Bigl[(n-1)\,\frac{(t-\rho)_+}\rho-\one_{\{\rho<t\}}\,y\Bigr]\ge0 .
+\]
+\item[(b)] For all integers $d$ and $m\ge1$
+\[
+\E\Bigl[(n-1)\,\rho^{d-1}D^m+\rho^{d-1}\bigl(d\,D^m-m\,D^{m-1}(1-D)\bigr)\,y+m\,\rho^{d-1}D^{m-1}(1-D)\,s\Bigr]\ge0 .
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+We use Lemma~\ref{lem:conv} and $\nabla\frac1\rho=-\frac1\rho\nabla\ph$.
+
+(a) Let $F=(t-\rho)_+$. Almost everywhere $\nabla F=-\one_{\{\rho<t\}}\,\rho\nabla\ph$, so $\la\nabla F,\nabla\frac1\rho\ra=\one_{\{\rho<t\}}\,y$.
+
+(b) Let $F=\rho^dD^m$. This function is Lipschitz, and $F\ge0$ because $\rho\le h$. Since $1-D=e^{\ph-\psi}$, we have $\nabla D=(1-D)(\nabla\psi-\nabla\ph)$. Hence
+\[
+\Bigl\la\nabla F,\nabla\frac1\rho\Bigr\ra=-\frac1\rho\la\nabla F,\nabla\ph\ra=-\rho^{d-1}\bigl(d\,D^m\,y+m\,D^{m-1}(1-D)(s-y)\bigr) .\qedhere
+\]
+\end{proof}
+
+\begin{remark}\label{rem:caps}
+Let $K$ be a ball with centre $0$ from which disjoint caps have been cut off that do not contain $0$. On each cap $1/\rho$ is the restriction of a linear function, so $\Delta\frac1\rho+\frac{n-1}\rho=0$ there. The functions $F$ in the proof vanish outside of the caps, in (a) if $t$ is at most the radius of the ball. So in these cases there is equality in (a) and (b).
+\end{remark}
+
+\subsection{Quadratic forms and the Radon transform}\label{ss:quad}
+In this subsection $K$ is a normalized solution, and $b$, $c$ are as in \eqref{eq:pbvw} and \eqref{eq:hcb}. Let $a_0=n-1$, $a_1=n+2$, and let $a_2$, $a_3$ be integers. We consider the vectors
+\[
+g=\bigl(\rho^{a_i}-1\bigr)_{i=0,\dots,3},\qquad\dot g=\bigl(a_i\,\rho^{a_i}\bigr)_{i=0,\dots,3},\qquad e=(1,0,0,0)\tran .
+\]
+So $\nabla g_i=\dot g_i\nabla\ph$ and $b-1=\cR g_0$. Since $b=c/h$, we have $\nabla b=-b\nabla\psi$. For $l\ge0$ let $(Y_{l,k})_k$ be an orthonormal basis of the harmonics of degree $l$ with respect to the scalar product $\E[f\tilde f]$, and let $G_{l,k}=\E[g\,Y_{l,k}]\in\R^4$.
+
+\begin{lemma}\label{lem:quad}
+Let $T^0$, $T^1$ be real symmetric $4\times4$ matrices, $\sigma,\tau\in\R^4$ and $\eta,Z\in\R$. Then
+\[
+\E\Bigl[g\tran T^0g+y\,\dot g\tran T^1\dot g+2(b-1)\,\sigma\tran g-2bs\,\tau\tran\dot g+\eta\,(b-1)^2-Zb^2z\Bigr]=\sum_{l\text{ even}}\ \sum_kG_{l,k}\tran M_l\,G_{l,k}
+\]
+with
+\begin{equation}\label{eq:M}
+M_l=T^0+\lambda_lT^1+\nu_l\,(e\sigma\tran+\sigma e\tran)+\lambda_l\nu_l\,(e\tau\tran+\tau e\tran)+(\eta\,\nu_l^2-Z\lambda_l\nu_l^2)\,ee\tran .
+\end{equation}
+Moreover $(G_{0,k})_0=0$ and $(G_{2,k})_1=0$ for all $k$.
+\end{lemma}
+
+\begin{proof}
+All functions are even and Lipschitz, and the coefficient of $b-1$ with respect to $Y_{l,k}$ is $\nu_l(G_{l,k})_0$. The six terms are, in this order, $\sum T^0_{ij}g_ig_j$, $\sum T^1_{ij}\la\nabla g_i,\nabla g_j\ra$, $2(b-1)\sum\sigma_ig_i$, $2\sum\tau_i\la\nabla b,\nabla g_i\ra$, $\eta(b-1)^2$ and $-Z|\nabla b|^2$. So the formula follows from the expansion in spherical harmonics. The last statement says that $\E g_0=0$, which is \eqref{eq:hcb}, and that $(g_1)_2=0$, which is Lemma~\ref{lem:params}(a).
+\end{proof}
+
+\section{Certificates}\label{s:cert}
+
+\subsection{Definition}\label{ss:def}
+Let $n\ge3$. A \emph{set of multipliers} consists of the following data:
+\begin{itemize}
+\item numbers $1\le c_1\le c_2$ and $0<r<R$, and integers $a_2$, $a_3$;
+\item real symmetric $4\times4$ matrices $T^0$ and $T^1$, vectors $\sigma,\tau\in\R^4$, and numbers $\eta\in\R$ and $Z>0$;
+\item affine functions $\mu_1$ and $\mu_2$ of one real variable;
+\item finitely many triples $(\alpha_j,\beta_j,\omega_j)$ of real numbers with $\omega_j\ge0$;
+\item finitely many pairs $(t_j,\gamma_j)$ with $t_j>0$ and $\gamma_j\ge0$;
+\item finitely many triples $(d_j,m_j,\zeta_j)$ with integers $d_j$ and $m_j\ge1$ and with $\zeta_j\ge0$.
+\end{itemize}
+Let $A$, $B$ and $H$ be the functions of Lemma~\ref{lem:point} for these numbers $r$ and $R$. For $r\le\rho\le R$, $\rho\le h\le H(\rho)$ and $c_1\le c\le c_2$ let $b=c/h$ and $D=1-\rho/h$, let $g$ and $\dot g$ be the vectors of Section~\ref{ss:quad}, and let
+\begin{align*}
+\Phi_0&=g\tran T^0g+2(b-1)\,\sigma\tran g+\eta\,(b-1)^2+\sum_j\omega_j\,(g_0-\alpha_jg_1+\beta_j)^2-\mu_1(c)\,g_0-\mu_2(c)\,(b-1)\\
+&\qquad+(n-1)\sum_j\gamma_j\,\frac{(t_j-\rho)_+}\rho+(n-1)\sum_j\zeta_j\,\rho^{d_j-1}D^{m_j},\\
+\Phi_1&=\dot g\tran T^1\dot g-\sum_{j\colon t_j>\rho}\gamma_j+\sum_j\zeta_j\,\rho^{d_j-1}\bigl(d_jD^{m_j}-m_jD^{m_j-1}(1-D)\bigr),\\
+\Phi_2&=-2b\,\tau\tran\dot g+\sum_j\zeta_j\,m_j\,\rho^{d_j-1}D^{m_j-1}(1-D).
+\end{align*}
+We number the rows and columns of the matrices $M_l$ in \eqref{eq:M} by $0,1,2,3$. The two conditions are:
+\begin{enumerate}
+\item[(S)] $M_l$ is positive definite for $l=4,6,8,\dots$; the matrix $M_2+\bigl(\sum_j\omega_j\bigr)ee\tran$ without row and column $1$ is positive definite; the matrix $T^0$ without row and column $0$ is positive definite.
+\item[(P)] For all $\rho\in[r,R]$, $h\in[\rho,H(\rho)]$ and $c\in[c_1,c_2]$ there are numbers $\theta,\theta'\ge0$ such that
+\begin{equation}\label{eq:P}
+\Phi_0-\theta D+\theta'B(h)<0\quad\text{and}\quad\Phi_0-\theta D+\theta'B(h)+A(\rho)\Bigl(\Phi_1+\frac{(\Phi_2+\theta)^2}{4(Zb^2+\theta')}\Bigr)<0 .
+\end{equation}
+\end{enumerate}
+A set of multipliers with (S) and (P) is called a \emph{certificate} for $(c_1,c_2,r,R)$.
+
+\begin{proposition}\label{prop:excl}
+If there is a certificate for $(c_1,c_2,r,R)$, then there is no normalized solution $K\subset\R^n$ with $c_1\le c\le c_2$ and $r\le h\le R$ on $\sph$.
+\end{proposition}
+
+\begin{proof}
+Suppose that $K$ is such a solution. With the functions \eqref{eq:yzs} of $K$ let
+\[
+\Psi=\Phi_0+\Phi_1\,y+\Phi_2\,s-Zb^2z ,
+\]
+where $\Phi_0$, $\Phi_1$, $\Phi_2$ are taken at $(\rho,h,c)=(\rho(u),h(u),c)$. This function is defined almost everywhere on $\sph$; by Lemma~\ref{lem:point}, $(\rho(u),h(u),c)$ is in the domain above.
+
+\emph{The mean of $\Psi$ is nonnegative.} By \eqref{eq:hcb} the terms with $\mu_1$ and $\mu_2$ have mean $0$. By Proposition~\ref{prop:conv} the terms with $\gamma_j$ and those with $\zeta_j$ have a nonnegative mean. Since $(g_1)_2=0$, we have $\E(g_0-\alpha_jg_1+\beta_j)^2\ge\E\bigl[(g_0)_2^2\bigr]=\sum_k(G_{2,k})_0^2$. The other terms are those of Lemma~\ref{lem:quad}. Hence
+\[
+\E\Psi\ \ge\sum_kG_{0,k}\tran M_0G_{0,k}+\sum_kG_{2,k}\tran\Bigl(M_2+\sum_j\omega_j\,ee\tran\Bigr)G_{2,k}+\sum_{l=4,6,\dots}\sum_kG_{l,k}\tran M_lG_{l,k} .
+\]
+Since $(G_{0,k})_0=0$, only the matrix $M_0$ without row and column $0$ matters in the first sum. It is the same as for $T^0$, because $\lambda_0=0$ and the other terms in \eqref{eq:M} contribute only to row and column $0$. Since $(G_{2,k})_1=0$, only the matrix without row and column $1$ matters in the second sum. By (S) all terms are nonnegative.
+
+\emph{$\Psi$ is negative almost everywhere.} Let $\theta$ and $\theta'$ be the numbers in (P) for $(\rho(u),h(u),c)$. By \eqref{eq:point}, $\theta(s-D)\ge0$ and $\theta'(B-z)\ge0$, and
+\[
+(\Phi_2+\theta)\,s\le|\Phi_2+\theta|\,(yz)^{1/2}\le\frac{(\Phi_2+\theta)^2}{4(Zb^2+\theta')}\,y+(Zb^2+\theta')\,z .
+\]
+We add these inequalities and get
+\begin{equation}\label{eq:upper}
+\Psi\le\Phi_0-\theta D+\theta'B+\Bigl(\Phi_1+\frac{(\Phi_2+\theta)^2}{4(Zb^2+\theta')}\Bigr)\,y .
+\end{equation}
+The right side is an affine function of $y\in[0,A]$, and by \eqref{eq:P} it is negative for $y=0$ and for $y=A$. So $\Psi<0$ almost everywhere. This contradicts $\E\Psi\ge0$.
+\end{proof}
+
+\subsection{Near the ball}\label{ss:near}
+The unit ball is a normalized solution with $\rho=h=c=1$. So by Proposition~\ref{prop:excl} there is no certificate with $c_1=1$ and $r\le1\le R$, and we have to change condition (P) near $\rho=h=c=1$. Consider a set of multipliers with
+\begin{equation}\label{eq:near}
+c_1=1,\qquad\mu_1(1)=\mu_2(1)=0,\qquad\beta_j=0\ \text{ for all }j ,
+\end{equation}
+and let $\delta>0$ be a number with $t_j\le1-\delta$ for all $j$. Instead of $(\rho,h,c)$ we use the variables $(\rho,D,c)$, so $h=\frac\rho{1-D}$ and $b=\frac{c(1-D)}\rho$. Let
+\[
+\cN=\bigl\{(\rho,D,c):|\rho-1|\le\delta,\ 0\le D\le\delta,\ 1\le c\le1+\delta\bigr\}.
+\]
+\begin{enumerate}
+\item[(P$'$)] For all $(\rho,h,c)$ as in (P) with $(\rho,D,c)\notin\cN$ there are $\theta,\theta'\ge0$ with \eqref{eq:P}. There is a number $\theta\ge0$ such that at all points of $\cN$
+\begin{equation}\label{eq:Pnear}
+\Phi_1+\frac{(\Phi_2+\theta)^2}{4Zb^2}<0\qquad\text{and}\qquad\frac{\partial\Phi_0}{\partial D}<\theta ,
+\end{equation}
+and for $|\rho-1|\le\delta$, $1\le c\le1+\delta$ the second derivative of $(\rho,c)\mapsto\Phi_0(\rho,0,c)$ is negative definite.
+\end{enumerate}
+A set of multipliers with \eqref{eq:near}, (S) and (P$'$) is called a \emph{certificate near the ball} for $(1,c_2,r,R)$.
+
+\begin{proposition}\label{prop:near}
+If there is a certificate near the ball for $(1,c_2,r,R)$, then the unit ball is the only normalized solution $K\subset\R^n$ with $1\le c\le c_2$ and $r\le h\le R$ on $\sph$.
+\end{proposition}
+
+\begin{proof}
+Let $K$ be such a solution, and let $\Psi$ be as in the proof of Proposition~\ref{prop:excl}. Again $\E\Psi\ge0$, and $\Psi<0$ at almost every $u$ with $(\rho(u),D(u),c)\notin\cN$. At almost every other point \eqref{eq:upper} with $\theta'=0$ and the number $\theta$ of (P$'$) gives
+\[
+\Psi\ \le\ \Phi_0-\theta D\ \le\ \Phi_0(\rho,0,c)
+\]
+by \eqref{eq:Pnear}, with equality in the second inequality only for $D=0$. At $\rho=c=1$, $D=0$ we have $g=0$ and $b=1$. So by \eqref{eq:near} the function $\Phi_0(\rho,0,c)$ and its first derivatives vanish at $\rho=c=1$; note that in $\cN$ there are no terms with $\gamma_j$, and that the terms with $\zeta_j$ vanish for $D=0$. Since the second derivative is negative definite, $\Phi_0(\rho,0,c)\le0$, with equality only for $\rho=c=1$. Therefore $\Psi\le0$ almost everywhere, with equality only at points with $\rho=1$ and $D=0$, and only if $c=1$. As $\E\Psi\ge0$, we have $\rho=1$ almost everywhere, and $K$ is the unit ball.
+\end{proof}
+
+Propositions~\ref{prop:excl} and~\ref{prop:near} are applied in the following way: a certificate for $(c_1,c_2,r,R)$ can be used for all normalized solutions with $c_1\le c\le c_2$, $r\le\min h$ and $\max h\le R$; the exact values of $\min h$ and $\max h$ need not be known.
+
+The following proposition explains the form of condition (P$'$). It is not used in the proof of Theorem~\ref{thm:main}.
+
+\begin{proposition}\label{prop:exist}
+For every $n\ge3$ there are numbers $c_2>1$ and $r<1<R$ and a certificate near the ball for $(1,c_2,r,R)$.
+\end{proposition}
+
+\begin{proof}
+We use no triples $(\alpha_j,\beta_j,\omega_j)$, no pairs $(t_j,\gamma_j)$, and only one triple $(d_1,m_1,\zeta_1)=(1,1,\zeta)$ with a number $\zeta\in(0,1]$. Let $a=(a_0,a_1,a_2,a_3)\tran$ with arbitrary integers $a_2$ and $a_3$, and let $P$ be the matrix of the orthogonal projection of $\R^4$ onto $a^\perp$. For $N>0$ let
+\[
+T^0=\frac{aa\tran}{|a|^4}+NP,\quad T^1=\frac\zeta2\,\frac{aa\tran}{|a|^4}+P,\quad\sigma=\frac a{|a|^2},\quad\tau=\frac{n\zeta}2\,\frac a{|a|^2},\quad\eta=\frac9{10},\quad Z=\zeta^2,
+\]
+$\mu_1(c)=\frac6{5(n-1)}(c-1)$ and $\mu_2(c)=c-1$. We choose first $\zeta$, then $N$, and then $\delta$.
+
+\emph{Condition} (S). Let $M_l'$ be the matrix $M_l$ for $N=0$, and let $m_l=(n-1)\nu_l$. As $a\tran e=n-1$,
+\[
+a\tran M_l'\,a=\Bigl(1+2m_l+\frac9{10}m_l^2\Bigr)+\zeta\lambda_l\Bigl(\frac12+n\,m_l-\zeta m_l^2\Bigr).
+\]
+For even $l\ge4$ we have $m_l\ge-|m_6|=-\frac{15}{(n+1)(n+3)}\ge-\frac58$. So the first bracket is at least $1-\frac54+\frac9{10}\cdot\frac{25}{64}=\frac{13}{128}$. Since $m_l\to0$ for $l\to\infty$, the second bracket is positive for all $l$ larger than a number that does not depend on $\zeta$. So $a\tran M_l'\,a>0$ for all even $l\ge4$ if $\zeta$ is small, and we fix such a $\zeta$. The matrix $T^1$ is positive definite and $\lambda_l^{-1}M_l'\to T^1$. Hence $M_l'$, and also $M_l=M_l'+NP$, is positive definite for all large $l$. For each of the remaining even $l\ge4$ the quadratic form of $M_l'$ is positive on the kernel $\R a$ of $P$, so $M_l$ is positive definite if $N$ is large. The subspaces of all $x\in\R^4$ with $x_1=0$ or with $x_0=0$ do not contain $a$, so $P$ is positive definite on them. Therefore the conditions for $l=2$ and for $T^0$ are also satisfied if $N$ is large.
+
+\emph{Condition} (P$'$). At $\rho=c=1$, $D=0$ we have $g=0$, $\dot g=a$, $b=1$ and $Pa=0$. Hence
+\[
+\Phi_1=\frac\zeta2-\zeta=-\frac\zeta2,\qquad\Phi_2=-n\zeta+\zeta,\qquad\frac{\partial\Phi_0}{\partial D}=(n-1)\,\zeta .
+\]
+So \eqref{eq:Pnear} is true at this point for $\theta=(n-1)\zeta+\eps$ if $\eps>0$ is small. With $x=\rho-1$ and $x'=c-1$ we have $b-1=x'-x$ up to terms of second order for $D=0$, and therefore up to terms of third order
+\[
+\Phi_0(\rho,0,c)=x^2+2(x'-x)x+\tfrac9{10}(x'-x)^2-\tfrac65\,x'x-x'(x'-x)=-\tfrac1{10}\bigl(x^2+x'^2\bigr).
+\]
+By continuity all inequalities in the second part of (P$'$) are true on $\cN$ if $\delta$ is small. Let $r=1-\frac\delta2$, $R=1+\frac\delta2$ and $c_2=1+\delta$. Then $D\le1-\frac rR\le\delta$ for all $(\rho,h,c)$ in (P), so all these points belong to $\cN$, and (P$'$) is true.
+\end{proof}
+
+If an origin-symmetric convex body with \eqref{P5} is close to an ellipsoid in the Banach--Mazur distance, then the normalized solution that belongs to it is close to the unit ball, because the matrix of the second moments depends continuously on the body; moreover $1\le c\le\max h$. So Propositions~\ref{prop:near} and~\ref{prop:exist} give another proof of the theorem of \cite{ANRY21} for \eqref{P5}. They give no information on the size of the neighbourhood.
+
+\section{The computation, and the proof of Theorem~\ref{thm:main}}\label{s:comp}
+
+\subsection{The certificates}\label{ss:files}
+For $n\in\dims$ let $\mathcal C_n$ be the list of the sets of multipliers in the file \texttt{certs\_n}$\la n\ra$\texttt{.txt} (for example \texttt{certs\_n5.txt}) in the directory \texttt{code} that accompanies this paper. The numbers in these files are decimal numbers with up to $17$ digits. The multipliers are the binary64 numbers (IEEE double precision) to which they are rounded. Each set of multipliers is marked as a set for (P) or as a set for (P$'$) with $c_1=1$. We have to prove two statements.
+
+\begin{proposition}\label{prop:cert}
+Let $n\in\dims$. Every element of $\mathcal C_n$ is a certificate or a certificate near the ball for its numbers $(c_1,c_2,r,R)$.
+\end{proposition}
+
+\begin{proposition}\label{prop:cover}
+Let $n\in\dims$. For every normalized solution $K\subset\R^n$ there is an element of $\mathcal C_n$ with $c_1\le c\le c_2$, $r\le\min h$ and $\max h\le R$.
+\end{proposition}
+
+\begin{proof}[Proof of Theorem~\textup{\ref{thm:main}} from Propositions~\textup{\ref{prop:cert}} and~\textup{\ref{prop:cover}}]
+Let $K\subset\R^n$ be a normalized solution, and choose an element of $\mathcal C_n$ by Proposition~\ref{prop:cover}. By Propositions~\ref{prop:cert} and~\ref{prop:excl} it is not a certificate. So it is a certificate near the ball, and by Proposition~\ref{prop:near} $K$ is the unit ball. As we have seen in Section~\ref{ss:norm}, this proves the theorem.
+\end{proof}
+
+Propositions~\ref{prop:cert} and~\ref{prop:cover} are proved by computation. In the rest of this section we describe the programs. All computations are done in interval arithmetic: every number is replaced by an interval that contains it, and the end points of the result of every operation are rounded outwards. An inequality is accepted only if it holds for the whole computed interval. So rounding errors cannot make a proof wrong.
+
+\subsection{Condition (S)}\label{ss:S}
+A symmetric matrix is positive definite if Gaussian elimination without exchange of rows gives only positive pivots. The program does the elimination in interval arithmetic. This is a proof for all symmetric matrices whose entries lie in the given intervals. The degrees $l=0,2,4,\dots,L$ are treated one by one, for $l=0$ and $l=2$ without the row and column that is named in (S). For the degrees $l>L$ we write
+\[
+\lambda_l^{-1}M_l=T^1+\nu_l\,(e\tau\tran+\tau e\tran)-Z\nu_l^2\,ee\tran+\lambda_l^{-1}\bigl(T^0+\nu_l\,(e\sigma\tran+\sigma e\tran)+\eta\,\nu_l^2\,ee\tran\bigr).
+\]
+Since $|\nu_l|$ decreases and $\lambda_l$ increases, the numbers $\nu_l$, $\nu_l^2$ and $\lambda_l^{-1}$ lie in the intervals $[-|\nu_L|,|\nu_L|]$, $[0,\nu_L^2]$ and $[0,\lambda_L^{-1}]$. The program checks that the matrix with these intervals is positive definite. This is possible if $T^1$ is positive definite and $L$ is large. The number $L$ is the first of the numbers $64,128,256,\dots$ for which the test succeeds.
+
+\subsection{Conditions (P) and (P\texorpdfstring{$'$}{'})}\label{ss:P}
+We use the variables $(\rho,D,c)$. The domain in (P) is
+\[
+r\le\rho\le R,\qquad0\le D\le1-\frac\rho{H(\rho)},\qquad c_1\le c\le c_2 .
+\]
+It is contained in a finite union of boxes $[\rho_1,\rho_2]\times[0,D_2]\times[c_1,c_2]$, where $\rho_1<\rho_2$ are consecutive elements of the set of $r$, $R$ and the numbers $t_j$ between them (for (P$'$) also $1$ and $1\pm\delta$), and $D_2$ is an upper bound of $1-\rho/H(\rho)$ on $[\rho_1,\rho_2]$. In the interior of each of these boxes the functions $\Phi_i$ are smooth; at $\rho=t_j$ both one-sided values of $\Phi_1$ are tested. The boxes are divided adaptively. For a box $Q$ with midpoint $q$ the program chooses two numbers $\theta,\theta'\ge0$, for which the two functions in \eqref{eq:P} are small at $q$, and computes upper bounds of these functions $f$ on $Q$ with these constant numbers. There are two upper bounds: the interval extension of $f$ on $Q$, and the mean value form
+\[
+f(q)+\sum_i\partial_if(Q)\,(Q_i-q_i),
+\]
+where $\partial_if(Q)$ is an interval that contains the values of the partial derivative $\partial_if$ on $Q$, and $Q_i$ is the $i$-th edge of $Q$. The derivatives are computed by automatic differentiation. If the smaller upper bound is negative for both functions, then $Q$ is finished. If $Q$ lies outside of the domain, it is deleted. In all other cases $Q$ is divided into two halves, in the direction that contributes most to the mean value form.
+
+For (P$'$) the program looks for a suitable $\delta$ among the numbers $2^{-i}\cdot0.016$, $i\ge1$. It chooses a number $\theta\ge0$ and proves the inequalities \eqref{eq:Pnear} and the statement about the second derivative (two negative diagonal elements and a positive determinant) for the whole box $\cN$ at once. Boxes $Q\subset\cN$ are then omitted in the procedure for (P).
+
+\subsection{The parameters}\label{ss:param}
+Let $K$ be a normalized solution with the parameters $c$, $v$ and $w$. By Lemma~\ref{lem:apriori}, $1\le c\le\bar c_n$ with $\bar c_n=\max_I(\Vs(I)/\Vf(I))^{1/2}$. We divide the range of $c$ at the end points of all intervals $[c_1,c_2]$ in $\mathcal C_n$, and beyond the last one into intervals of length at most $0.04$. We divide the ranges $v\ge1$ and $w\ge0$ into intervals of length $0.003$. Consider a cell
+\[
+c'\le c\le c'',\qquad v'\le v\le v'',\qquad w'\le w\le w''.
+\]
+For the number $I$ in Lemma~\ref{lem:apriori} we have $I'\le I\le I''$ with $I'=\max\{\frac1n,\frac{\kappa_nv'}{2\kappa_{n-1}c''}\}$ and $I''=\min\{1,\frac{\kappa_nv''}{2\kappa_{n-1}c'}\}$. By the monotonicity in Lemma~\ref{lem:one}, for all normalized solutions with parameters in the cell
+\begin{equation}\label{eq:cell}
+r_0\le h\le R_0\ \text{ on }\sph,\qquad r_0^2=\frac{(1+w')\,v'^2}{(n+2)\,\Vs(I'')},\qquad R_0^2=\frac{(1+w'')\,v''^2}{(n+2)\,\Vf(I')} .
+\end{equation}
+There is no such solution, and the cell is called empty, in each of the following cases:
+\begin{enumerate}
+\item[(E1)] $I'>I''$, or $v'>(c'')^n$, or $r_0>1$, or $R_0<c'$. This follows from Lemma~\ref{lem:params}(b) and Lemma~\ref{lem:apriori}.
+\item[(E2)] There are $\xi\in(0,R_0)$ and real numbers $A_1$, $B_1$, $C_1$ with $C_1>0$ such that the function
+\begin{equation}\label{eq:descartes}
+q(x)=A_1+B_1x^{n-1}+C_1x^n-x^{n+2}
+\end{equation}
+has a double zero at $\xi$ and a zero at $R_0$, and $(1+w')\,v'^3>A_1+B_1+C_1v''$.
+\end{enumerate}
+To see that (E2) is sufficient, we note that by Descartes' rule of signs $q$ has at most three positive zeros, counted with multiplicity. So it has no zeros in $(0,\infty)$ except $\xi$ and $R_0$, it changes its sign only at $R_0$, and $q\ge0$ on $(0,R_0]$, because $q(x)\to-\infty$ for $x\to\infty$. If $\rho\le R_0$, then
+\[
+0\le\E\,q(\rho)=A_1+B_1+C_1v-(1+w)\,v^3\le A_1+B_1+C_1v''-(1+w')\,v'^3 .
+\]
+
+Since $\Vs\le\frac13$, all cells with $3(1+w')v'^2>n+2$ are empty by (E1). So only finitely many cells are left. For each of them the program finds out that it is empty, or it finds an element of $\mathcal C_n$ with $c_1\le c'$, $c_2\ge c''$, $r\le r_0$ and $R\ge R_0$. This proves Proposition~\ref{prop:cover}. For $\Vs$ the program uses an upper bound: it computes a number $s$ such that the function $1-st$ in the definition of $\Vs$ has a slightly larger integral $I(g)$, and then $V(g)$ by an explicit formula. The numbers $A_1$, $B_1$, $C_1$ are explicit rational functions of $\xi$ and $R_0$.
+
+\subsection{Results}\label{ss:results}
+The program \texttt{verify.cpp} proves Proposition~\ref{prop:cert}, and the program \texttt{cover.py} proves Proposition~\ref{prop:cover}. This completes the proof of Theorem~\ref{thm:main}. Table~\ref{tab:one} contains some data. The integers $a_2$ and $a_3$ are the same for all elements of $\mathcal C_n$. All certificates near the ball have the same number $c_2$. The column ``largest bound'' contains the largest one of the upper bounds that were accepted for the functions in \eqref{eq:P}. It is close to $0$ because these functions are small near the ball.
+
+\begin{table}[ht]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|cccc|cc|ccc}
+&\multicolumn{4}{c|}{the list $\mathcal C_n$}&\multicolumn{2}{c|}{conditions (P), (P$'$)}&\multicolumn{3}{c}{the parameters}\\
+$n$&$a_2,\ a_3$&elements&near the ball&$c_2$ there&boxes&largest bound&$\bar c_n\le$&cells with $r_0\le1$&empty by (E2)\\\hline
+5&$-3,\ 12$&150&2&1.004&585\,271&$-3\cdot10^{-14}$&1.5072&124\,518&53\,843\\
+6&$-3,\ 12$&124&2&1.008&71\,176&$-1\cdot10^{-11}$&1.5876&156\,062&64\,002\\
+7&$-5,\ 17$&152&3&1.004&72\,222&$-2\cdot10^{-9}$&1.6568&220\,071&100\,085\\
+8&$-6,\ 20$&204&3&1.004&102\,073&$-3\cdot10^{-9}$&1.7169&295\,964&137\,454
+\end{tabular}
+\caption{The first verification.}\label{tab:one}
+\end{table}
+
+\subsection{The second verification}\label{ss:second}
+A second proof was done with the programs \texttt{second\_verify.py} and \texttt{second\_cover.py}. They have no common code with the first two programs. They use exact arithmetic with rational numbers, interval arithmetic with at least $100$ binary digits, and other methods.
+
+\emph{Condition} (S). For even $n$ we multiply the row and the column $0$ of $M_l$ by $(l+1)(l+3)\cdots(l+n-3)$. Then the leading minors are polynomials in $l$ with rational coefficients, for each of the two signs of $\nu_l$. If all coefficients of such a polynomial with respect to $l-L$ are nonnegative and the constant one is positive, then the polynomial is positive for all $l\ge L$. The finitely many smaller $l$ are treated exactly. For odd $n$ the degrees $l\le400$ are treated one by one. The larger $l$ are divided into blocks $L'<l\le L''$ with $L''\approx1.01\,L'$, in which $\nu_l$ and $\lambda_l$ are replaced by intervals, and the last block contains all $l>L'$.
+
+\emph{Condition} (P). On each box we put $\theta=2b\vartheta$ and $\theta'=Zb^2\vartheta'$ with constants $\vartheta,\vartheta'\ge0$. After multiplication by $c^2$ the functions in \eqref{eq:P} are polynomials in $D$ and $c$, whose coefficients are polynomials in $\rho$ and $\rho^{-1}$. They are bounded from above by means of the Bernstein coefficients with respect to $(D,c)$ and of a Taylor expansion of order $5$ with respect to $\rho$ with a bound for the remainder. In (P$'$) the condition on the second derivative is replaced by the statement for which it is used in the proof of Proposition~\ref{prop:near}, namely $\Phi_0(\rho,0,c)<0$ for $(\rho,c)\ne(1,1)$. By exact division, $\Phi_0(\rho,0,c)$ multiplied by a power of $\rho$ is written as $P_1(\rho)(\rho-1)^2+P_2(\rho)(\rho-1)(c-1)+P_3(\rho)(c-1)^2$ with polynomials $P_i$, and this quadratic form in $\rho-1$ and $c-1$ is negative definite for every $\rho$ in a neighbourhood of $1$.
+
+\emph{The parameters.} The region
+\[
+1\le c\le\Bigl(\frac{(n+1)(n+2)}6\Bigr)^{1/2},\qquad1\le v\le\Bigl(\frac{n+2}3\Bigr)^{1/2},\qquad0\le w\le\frac{n-1}3
+\]
+contains the parameters of all normalized solutions, because $\Vs\le\frac13$ and $\Vf\ge\Vf(\frac1n)=\frac2{(n+1)(n+2)}$. It is divided adaptively, until every box is empty for one of the reasons in Section~\ref{ss:param} or because $v'>R_0$ (we have $v=\E\rho^n\le\max\rho$), or until one certificate covers it. The inequality $q\ge0$ is proved again for each function \eqref{eq:descartes} that is used, by exact division by $(x-\xi)^2(R_0-x)$. Only certificates that were verified by \texttt{second\_verify.py} are used. Table~\ref{tab:two} contains some data.
+
+\begin{table}[ht]
+\centering
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c|cc|cc}
+&\multicolumn{2}{c|}{conditions (S), (P), (P$'$)}&\multicolumn{2}{c}{the parameters}\\
+$n$&verified&boxes&boxes&certificates used\\\hline
+5&150&246\,973&20\,979&146\\
+6&124&28\,232&26\,764&119\\
+7&152&22\,929&31\,482&146\\
+8&204&26\,832&39\,218&168
+\end{tabular}
+\caption{The second verification.}\label{tab:two}
+\end{table}
+
+\subsection{How to repeat the computation}\label{ss:repeat}
+The directory \texttt{code} contains the certificates, the programs and their outputs. The file \texttt{README.txt} there describes the format of the certificates and lists the commands and the required software. The program \texttt{verify.cpp} is written in C++ and uses only the standard library; the other programs are written in Python. For each $n$, \texttt{verify.cpp} needs a few seconds and \texttt{cover.py} one or two minutes on one processor. The second verification needs less than two minutes for each $n$.
+
+The certificates were found by the program \texttt{search.py}, which is not a part of the proof. The condition that $\Psi<0$ for all admissible values of $(\rho,h,c,y,z,s)$ and condition (S) are linear in the multipliers, apart from the choice of the finitely many numbers $\alpha_j$, $\beta_j$, $t_j$, $a_j$, $d_j$ and $m_j$, which are fixed in advance. So for given $(c_1,c_2,r,R)$ the search is a problem of semidefinite programming. It is solved approximately in floating point arithmetic, with finitely many points $(\rho,h,c,y,z,s)$ and finitely many degrees $l$. Then the result is tested with \texttt{verify.cpp}. The numbers $r$ and $R$ are chosen such that they suffice for a group of cells of Section~\ref{ss:param}. We did not try to find small lists $\mathcal C_n$.
+
+\subsection{Remarks}\label{ss:remarks}
+\begin{remark}\label{rem:terms}
+In a certificate many multipliers can be $0$. The terms with $\zeta_j$ are absent in more than half of the elements of $\mathcal C_n$; they occur only for $c$ close to $1$. In a certificate near the ball $\Phi_1<0$ is needed at $\rho=h=1$ by \eqref{eq:Pnear}, while $T^1$ has to be positive definite because of the high degrees in (S). The terms with $m_j=1$ make both possible: for $\rho=h=1$ they contribute $-\zeta_j$ to $\Phi_1$.
+\end{remark}
+
+\begin{remark}\label{rem:small}
+The dimension enters only through the existence of certificates. By Proposition~\ref{prop:exist} there are certificates near the ball for every $n\ge3$ if $r$ and $R$ are close enough to $1$. But the a priori bounds \eqref{eq:apriori} require fixed numbers $r$ and $R$. In numerical experiments for $n=4$, which are not a proof, the semidefinite problem with the terms of Section~\ref{ss:def} has solutions for $c$ close to $1$ only if the interval $[r,R]$ is about half as long as the one that is given by \eqref{eq:apriori}. So further inequalities for convex bodies seem to be necessary. For $n=3$ the numbers $|\nu_l|$ are larger, and we expect the same difficulty. For $n\ge\nextdim$ we did not do the computation.
+\end{remark}
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{ANRY21}
+
+\bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{A solution to the fifth and the eighth Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), Paper No.~107920, \href{https://doi.org/10.1016/j.aim.2021.107920}{doi:10.1016/j.aim.2021.107920}; arXiv:2101.08384.
+
+\bibitem[ANRY23]{ANRY23} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin and V.~Yaskin, \emph{Analysis and geometry near the unit ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Convexity, Adv. Anal. Geom. \textbf{9}, De Gruyter, Berlin, 2023, 445--468, \href{https://doi.org/10.1515/9783110775389-011}{doi:10.1515/9783110775389-011}.
+
+\bibitem[BP56]{BP56} H.~Busemann and C.~M.~Petty, \emph{Problems on convex bodies}, Math. Scand. \textbf{4} (1956), 88--94, \href{https://doi.org/10.7146/math.scand.a-10457}{doi:10.7146/math.scand.a-10457}.
+
+\bibitem[Day47]{Day47} M.~M.~Day, \emph{Some characterizations of inner-product spaces}, Trans. Amer. Math. Soc. \textbf{62} (1947), 320--337.
+
+\bibitem[Fei26]{Fei26} F.~D.~Fei, \emph{The sixth Busemann--Petty problem in dimension three}, unrefereed preprint, 2026, \href{https://doi.org/10.5281/zenodo.25217521}{doi:10.5281/zenodo.25217521}.
+
+\bibitem[Fra99]{Fra99} M.~Fradelizi, \emph{Hyperplane sections of convex bodies in isotropic position}, Beitr\"age Algebra Geom. \textbf{40} (1999), 163--183.
+
+\bibitem[Hen80]{Hen80} D.~Hensley, \emph{Slicing convex bodies---bounds for slice area in terms of the body's covariance}, Proc. Amer. Math. Soc. \textbf{79} (1980), no.~4, 619--625, \href{https://doi.org/10.1090/S0002-9939-1980-0572315-5}{doi:10.1090/S0002-9939-1980-0572315-5}.
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions}, companion preprint, 2026.
+
+\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, companion preprint, 2026.
+
+\bibitem[Iv3]{Iv3} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem in dimensions three and four}, companion preprint, 2026.
+
+\bibitem[Iv4]{Iv4} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems in high dimensions}, companion preprint, 2026.
+
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/surv/116}{doi:10.1090/surv/116}.
+
+\bibitem[Lut93]{Lut93} E.~Lutwak, \emph{Selected affine isoperimetric inequalities}, in: Handbook of Convex Geometry, Vol.~A, North-Holland, Amsterdam, 1993, 151--176 (problem number cited after \cite[Section~9.2]{MSY25}).
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, \href{https://doi.org/10.1007/s00222-025-01342-z}{doi:10.1007/s00222-025-01342-z}; arXiv:2408.08171 (section number of the arXiv version).
+
+\bibitem[N112]{N112} Curated by Paata Ivanisvili, \emph{The fifth Busemann--Petty problem}, problem sheet N112 (with outlines of the proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N113]{N113} Curated by Paata Ivanisvili, \emph{The eighth Busemann--Petty problem}, problem sheet N113 (with an outline of the proof for $n=5$) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[OMN26]{OMN26} \emph{Open mathematics notes}, unrefereed notes in a public repository, December 2026, \url{https://github.com/Destopirow/open-math-notes}, folders \texttt{busemann-petty-fifth-*} and \texttt{bp5-complex-polarity-rigidity}.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, second expanded edition, Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014, \href{https://doi.org/10.1017/CBO9781139003858}{doi:10.1017/CBO9781139003858}.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

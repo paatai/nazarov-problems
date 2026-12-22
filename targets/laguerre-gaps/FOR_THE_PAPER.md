@@ -22,4 +22,10 @@ Let L_m be the Laguerre polynomials, L_m(0) = 1, and ⟨f,g⟩_a = ∫_a^∞f(s)
 * *Optional:* the reduction of the sheet could replace Section 8.1 of the diff (saves about one page and gives an exact formula for ⟨r,r⟩_a − r(a)²).
 * *Optional, one reader, immediate from (a):* |f(a)|² ≤ #S·∫_a^∞|f|²e^{a−s}ds for f ∈ span{L_j : j ∈ S}, S finite. (Expand f in the orthonormalization of the L_j.) At a = 0 it is trivial. It is the analogue of the half-line inequality for exponential sums with #S terms in arXiv:2607.10501 (Theorem A.1 of version 2 at r = 0).
 * For `STATUS.md`: Theorem 6(a), and (b) with d = 1: both checks; hostile audit `audit_hostile_A.md` (md5 11377f253edac85724e40a3772974952), blind reconstruction as above (Theorem (b) at level 2, the implications at level 1).
-* No other result of this folder is verified yet (`constructor_A2.md` is being audited).
+
+## Addition, 15:34 PT: part A2 is recorded, and the paper is final without the theorem
+The final paper (14 pages, `main.tex` md5 65f02cb046e9c2d7699c0c8cbfdced34) does not contain the theorem above. For a version 2:
+* **The extension to d > 1 now has both checks.** Equal masses at the d points with ζ^d = w: Statement 5 of `blind_statements_A2.md` (hostile audit and blind reconstruction VALID; `AUDIT.md`, Part A2). The first point under "Points for the merge" is settled.
+* **|f(a)|² ≤ #S·∫_a^∞|f|²e^{a−s}ds now has both checks**, too (Theorem 4(a) of `constructor_A2.md`), together with the comparison of the norms for two end points (Theorem 4(b)). Credit to R. Zhang, arXiv:2607.10501, for the analogous inequality for exponential sums: `ERRATA_A2.md`, F2.
+* *Places in the final paper that are true but weaker than what is known now:* `main.tex`, line 46 (abstract, "and for point masses if K = {1,…,n−1,k}"): now all K, also for equal masses at the points with ζ^d = w; line 191 (Theorem 5, "This condition is satisfied for all M if K = {1,…,n−1,k} with k ≥ n. In particular, … all sets K with one element"): it is satisfied for all K. `STATUS.md`, line 52, calls part A2 "in audit" and the inequality for #S terms "one reader only".
+* *Not to be used:* the criterion with single distances in `constructor_A2.md` (false and withdrawn; `ERRATA_A2.md`, F1). The paper does not contain it.

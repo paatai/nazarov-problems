@@ -26,6 +26,13 @@ for n in (3, 5, 8):
                 t1 = (n-1)*r**(a-1)*D**k; t2 = r**(a-1)*((a*D**k-k*D**(k-1)*(1-D))*y+k*D**(k-1)*(1-D)*s); lo = min(lo, np.sum(w*(t1+t2))/np.sum(w*(t1+abs(t2))))
         out.append("%s %.3f" % (nm, lo))
     print("   n=%d: %s" % (n, "; ".join(out)))
+print("   the equality case (ball, 2 caps cut) again, without grid points within 10^-4 of the edges of the caps (the difference quotient of log rho is wrong only there):")
+for n in (3, 5, 8):
+    al, w, r, p, h, d = profile(n, norms["ball, 2 caps cut"], 20000); ok = np.minimum(abs(al-math.acos(.85)), abs(math.pi-al-math.acos(.85))) > 1e-4; w = w*ok; D = 1-r/h; y = p*p; s = p*d; v = []
+    for a in range(-10, 11, 2):
+        for k in (1, 2, 3, 5):
+            t1 = (n-1)*r**(a-1)*D**k; t2 = r**(a-1)*((a*D**k-k*D**(k-1)*(1-D))*y+k*D**(k-1)*(1-D)*s); v.append(np.sum(w*(t1+t2))/np.sum(w*(t1+abs(t2))))
+    print("   n=%d: values between %.1e and %.1e" % (n, min(v), max(v)))
 def parts(C, r, h, c, left):
     b = c/h; D = 1-r/h; g = [r**a-1. for a in C.a]; gd = [a*r**a for a in C.a]; k = C.k
     P = f(C.eta)*(b-1)**2-(f(C.m1)+f(C.m1p)*(c-1))*g[0]-(f(C.m2)+f(C.m2p)*(c-1))*(b-1); Ky = 0*r; Ks = 0*r

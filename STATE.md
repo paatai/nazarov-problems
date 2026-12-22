@@ -25,8 +25,8 @@ Snapshot 2026-12-22 02:25 PT (237 problems: 78 solved here (63 solved, 15 dispro
 Pull request #2 (https://github.com/paatai/nazarov-problems/pull/2) was merged into main by the owner at 2026-12-21 11:20 PT
 (merge commit cd409d70). Later work is on the head branch of pull request #3 (https://github.com/paatai/nazarov-problems/pull/3),
 created 11:20 PT from that merge commit (follow-up pull request into main, not merged). Repository root on this machine:
-`/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili
-<ivanishvili.paata@gmail.com>; hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
+`/agent/repos/nazarov-problems`. Commit with `/home/ubuntu/bin/nzcommit "msg" [nopush]` (author and committer Paata Ivanishvili;
+hooks dir `/home/ubuntu/nz-hooks` = secret scanners only, so no trailer; `/home/ubuntu/bin/nzsanitize.py`
 refuses staged text with a company e-mail). If the machine is new, recreate both from the description in PROGRESS.md (continuation run).
 Owner rules for this run: green disk only after a hostile audit AND a blind reconstruction by this hunt; yellow = solved in the
 literature (citation); half = partial; red = open. Author line exactly "Curated by Paata Ivanisvili". Every NEW PDF says that the proof was
@@ -737,7 +737,7 @@ Pacific time in December is PST = UTC−8 (see the erratum at the top of PROGRES
 - Continue from the current state and the pending audits, blind reconstructions and revisions; do not restart.
 - Attack only problems verified STILL OPEN (literature_status STILL OPEN after the openness check).
 - Green (or half) disks only after a hostile audit AND a blind reconstruction.
-- Author line exactly 'Curated by Paata Ivanisvili'. Commits by Paata Ivanishvili <ivanishvili.paata@gmail.com>, no Co-authored-by. Never
+- Author line exactly 'Curated by Paata Ivanisvili'. Commits by Paata Ivanishvili, no Co-authored-by. Never
   include any company or work e-mail address in any file, commit message or PR (nzsanitize.py redacts such addresses).
 - The repository is being made PUBLIC. Another agent changes the README intro to 'A public collection of open problems found in Fedor
   Nazarov's papers, assembled by Grok Bot' with smaller status disks so rows fit. DONE in commit 2121ef03 (11:11 PT), which changed README.md AND
@@ -3014,7 +3014,7 @@ not sum to the number of problems. Claims under audit are listed under the table
 Do not edit STATE.md with scripted find-next-bullet slicing (that is what truncated it at 14:55 PT); use exact-string replacements or rewrite it whole.
 
 ## Git
-Commits authored "Paata Ivanishvili <ivanishvili.paata@gmail.com>", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
+Commits authored "Paata Ivanishvili", no Co-authored-by trailer: `/home/ubuntu/bin/nzcommit "msg" [nopush]`
 (runs `/home/ubuntu/bin/nzsanitize.py`, hooks dir `/home/ubuntu/nz-hooks` with only the secret scanners). `.gitignore` keeps target logs
 (`!targets/**/*.log`, `!targets/**/*.out`); paper outputs must be `.txt`.
 

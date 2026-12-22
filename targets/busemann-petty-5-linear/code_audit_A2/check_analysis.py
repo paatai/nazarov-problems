@@ -8,6 +8,7 @@ sys.argv = [sys.argv[0]]+sys.argv[1:]
 src = open('verify_certs.py').read().replace('if __name__ == "__main__": main()', ''); exec(src)
 rng = np.random.default_rng(11)
 
+print("# Curated by Paata Ivanisvili")
 print("1. Lemma 2.1: random concave g; V_flat(I) <= V <= V_sharp(I)")
 def lemma21(n, trials=4000, N=2001):
     t = np.linspace(0, 1, N); w = np.ones(N); w[1:-1:2] = 4; w[2:-1:2] = 2; w /= 3*(N-1); worst = 9.
