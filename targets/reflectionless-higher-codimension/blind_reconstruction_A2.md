@@ -1,10 +1,12 @@
 Curated by Paata Ivanisvili
 
-# Blind reconstruction A2 of `targets/reflectionless-higher-codimension`, part 2, level 1
+# Blind reconstruction A2 of `targets/reflectionless-higher-codimension`, parts 2 and 3, level 1
 
-Statements file: `blind_statements_A2.md`, md5 `f0595527cb33a290e104120588591f0f`. Tuesday 22 December 2026, start 04:21 PT. Files opened in this folder: this statements file, the statements file `blind_statements_A.md` of part 1 and my own report on part 1, `blind_reconstruction_A.md` (md5 `3b515c8de2fe4e03f2dd819b9acf6901`), quoted below as **[P1]**. I opened no hints file and none of the forbidden files. Programs: `code_blind_A2/`.
+Statements files: part 2, `blind_statements_A2.md`, md5 `f0595527cb33a290e104120588591f0f`; part 3, `blind_statements_A3.md`, md5 `7a79605872a9ff5c934f0aca40ded157`. Tuesday 22 December 2026, start 04:21 PT. Files opened in this folder: these two statements files, the statements file `blind_statements_A.md` of part 1 and my own report on part 1, `blind_reconstruction_A.md` (md5 `3b515c8de2fe4e03f2dd819b9acf6901`), quoted below as **[P1]**. I opened no hints file and none of the forbidden files. Programs: `code_blind_A2/`.
 
 *Versions of the statements file.* I read it at 04:21 PT. I was told that it was replaced at 04:29 PT by a version with one more statement, and later that the first version is valid again. When I looked at 04:33 PT the file had again the md5 `f0595527cb33a290e104120588591f0f` and the text that I knew. I have not seen the other version. The proofs of Sections 1–6 were on file at 04:32 PT.
+
+*Part 3.* I opened its statements file at 04:36 PT. All that I knew about it before was half a sentence in a message of 04:33 PT, that $S$ “never splits off a line on which …”; this was after the proofs of part 2 were on file.
 
 ## 0. Verdicts
 
@@ -16,6 +18,9 @@ Statements file: `blind_statements_A2.md`, md5 `f0595527cb33a290e104120588591f0f
 | Theorem 9 | **VALID**, complete proof | Section 3 |
 | Theorem 10, all parts | **VALID**, complete proof | Section 4 |
 | Theorem 11 | **VALID**, complete proof; boundary regularity and the boundary monotonicity formula are not needed | Section 5 |
+| Theorem 12 (a) (part 3) | **VALID**, complete proof | 9.1–9.3 |
+| Theorem 12 (b) (part 3) | **VALID**, complete proof | 9.4 |
+| Proposition 13 (part 3) | **VALID**, complete proof | Section 10 |
 
 No correction of the statements is necessary. (In the last sentence of Theorem 10, (1.1) is void if all measures are flat, because then no singular points exist.)
 
@@ -202,9 +207,80 @@ $$b\,\mu(A\setminus Y)\le\int_{Y\setminus\Sigma}|\nabla u|\,dH^n .$$
 ---
 
 ## 8. Literature on part 2
-Search from 04:34 to 04:37 PT, after Sections 1–6 were on file. No result came from an older copy of this repository.
+Search from 04:33 to 04:35 PT, after Sections 1–6 were on file and before I opened the statements file of part 3. No result came from an older copy of this repository.
 
 * **Correction of the literature verdict of [P1], Section 11.** There I wrote that I found no source for Theorem 1. The first statement of Theorem 1 is known. In the terminology of F. R. Harvey and H. B. Lawson a function with $\operatorname{tr}_ED^2u\ge0$ for all $p$-dimensional $E$ is *$p$-plurisubharmonic*. *Removable singularities for nonlinear subequations* (arXiv:1303.0437), Propositions 10.2 and 10.3: the Riesz kernel $-|x|^{2-p}$, $p>2$, is $p$-plurisubharmonic on $\mathbb R^d$, with the formula for its Hessian, and so are the Riesz potentials of compactly supported positive measures. With $p=n+1$ this is the kernel $\Phi$. What remains of Theorem 1 is the renormalization at infinity and the case of equality (flatness).
 * **The mechanism of Theorems 2 and 11** (a $p$-plurisubharmonic function is subharmonic on minimal submanifolds and has $\operatorname{tr}_TD^2u\ge0$ on minimal currents) is also theirs: *$p$-convexity, $p$-plurisubharmonicity, and the Levi problem* (arXiv:1111.3895), the restriction theorem and the corollaries on minimal currents. The inequalities themselves, that is, the use of the corner of $u$ along $\mathrm{Reg}$ to bound the mass, I did not find there. These papers should be quoted for Theorems 1, 2, 3 and 11.
 * *Theorem 11 in codimension one* has a well-known relative: for a conductivity equation the equipotential surfaces minimize the area weighted by the current density $|J|$ (A. Nachman, A. Tamasan, A. Timonov, Inverse Problems 23 (2007), Theorem 2.1, for critical surfaces; SIAM J. Appl. Math. (2010), Theorem 2.6, for minimizers). There the gradient field is a calibration. In higher codimension there is no calibration, and the minimal filling $T$ replaces it.
 * For Theorems 8, 9, 10 I found no source. The method for the dimension in Theorem 8(a) (separated points at one scale, then a Cantor set) and the bound for porous sets are standard.
+
+---
+
+# Part 3
+
+The definitions are those of `blind_statements_A3.md`. $(n,d)$ is good in the whole part. $u(\mathrm{Reg})$ denotes the set of values of $u$ on $\mathrm{Reg}$.
+
+**Main ideas.** *Theorem 12(a):* $H^n(S)=0$. If $u$ is not constant along a line that $S$ splits off, Eilenberg's inequality and the translations show that *every* level set of $u|_S$ has $H^{n-1}$ measure $0$. Then every level set of $u$ in $\mathrm{Reg}$ is a cycle, by Theorem 2 there are only finitely many of them, and $u$ takes only finitely many values. If $u$ is constant along an $(n-1)$-plane that $S$ splits off, then $u(S)$ has length $0$, which contradicts the descending curves of Proposition 4.2. *Theorem 12(b):* if $\Lambda=\lambda_0$, Proposition 4.2 gives a line in $S$ with slope exactly equal to the Lipschitz constant; this makes $u|_S$ linear and, after one more limit, $S$ invariant along the line, against (a). *Proposition 13:* points of density.
+
+## 9. Theorem 12
+
+### 9.1 Level sets of $u$ with small singular part
+**Lemma 9.1.** Let $\mu\in\mathcal R$, $\tau\in u(\mathrm{Reg})$, $A_\tau=\{x\in\mathrm{Reg}:u(x)=\tau\}$ and $S_\tau=\{x\in S:u(x)=\tau\}$. If $H^{n-1}(S_\tau)=0$, then $\partial[A_\tau]=0$ in $\mathbb R^d$, and $H^n(A_\tau\cap B(y,s))\ge cs^n$ for all $y\in A_\tau$, $s>0$. The number of values $\tau\in u(\mathrm{Reg})$ with $H^{n-1}(S_\tau)=0$ is at most $C$.
+
+*Proof.* By Proposition 0(c) $u$ is locally constant on $\mathrm{Reg}$. So $A_\tau$ is relatively open and closed in the $C^1$ manifold $\mathrm{Reg}$, and its closure in $\mathbb R^d$ is contained in $A_\tau\cup S_\tau$. Let $R>0$. For almost every $\varrho\in(R,2R)$ we have $H^{n-1}(\Sigma\cap\partial B_\varrho)<\infty$; fix such a $\varrho$. Let $\eta\in(0,1)$. Cover the compact set $S_\tau\cap\bar B_\varrho$ by finitely many balls $B(x_i,r_i)$ with $r_i<\eta$ and $\sum_ir_i^{n-1}<\eta$. As in Lemma 1.1 there are $s_i\in(r_i,2r_i)$ with $H^{n-1}(\Sigma\cap\partial B(x_i,s_i))\le Cr_i^{n-1}$. Let $W_\eta=\bigcup_iB(x_i,s_i)$ and $G_\eta=A_\tau\cap B_\varrho\setminus W_\eta$. The closure of $G_\eta$ is contained in $A_\tau\cap\bar B_\varrho\setminus W_\eta$, so it is a compact subset of the manifold $\mathrm{Reg}$, and the boundary of $G_\eta$ relative to $\mathrm{Reg}$ is contained in $(\Sigma\cap\partial B_\varrho)\cup\bigcup_i(\Sigma\cap\partial B(x_i,s_i))$. This set has finite $H^{n-1}$ measure. So $G_\eta$ has finite perimeter, and $\partial[G_\eta]=\sigma_\eta+\sigma_\eta'$, where $\sigma_\eta$ is carried by $\partial B_\varrho$ and $M(\sigma'_\eta)\le C\sum_ir_i^{n-1}\le C\eta$. Moreover $H^n(\Sigma\cap W_\eta)\le C\sum_ir_i^n\le C\eta$. So for $\eta\to0$ we have $[G_\eta]\to[A_\tau\cap B_\varrho]$ in mass, and $\partial[A_\tau\cap B_\varrho]$ is the limit of $\sigma_\eta$ in the flat norm. As $\sigma_\eta$ is supported in $\partial B_\varrho$, so is the limit. Hence $\partial[A_\tau]=0$ in $B_\varrho$, for every $R$.
+
+*Mass.* Let $y\in A_\tau$ and $m(s)=H^n(A_\tau\cap B(y,s))>0$. As $\partial[A_\tau]=0$, for almost every $s$ the chain $\partial[A_\tau\cap B(y,s)]$ is a slice of $[A_\tau]$, of mass at most $m'(s)$. By the isoperimetric inequality it bounds a rectifiable $n$-chain $Y_s$ with compact support and $M(Y_s)\le Cm'(s)^{n/(n-1)}$. By Theorem 2 $m(s)\le C\,M(Y_s)\le C\,m'(s)^{n/(n-1)}$. So $(m^{1/n})'\ge c$ almost everywhere. As $m^{1/n}$ is nondecreasing, $m(s)\ge cs^n$.
+
+*Number of values.* Let $\tau_1,\dots,\tau_k$ be different values of this kind and $y_i\in A_{\tau_i}$. The sets $A_{\tau_i}$ are disjoint. So for large $s$, $kcs^n\le\sum_iH^n(A_{\tau_i}\cap B(y_i,s))\le H^n(\Sigma\cap B(y_1,2s))\le Cs^n$. $\square$
+
+### 9.2 Part (a): $\xi=0$
+Suppose $\xi\ne0$. Let $e=\xi/|\xi|$ and $\lambda=|\xi|$. Then $S+te=S$ and $u(x+te)=u(x)+\lambda t$ for $x\in S$, $t\in\mathbb R$. By Theorem 6 $H^n(S)=0$. Eilenberg's inequality for the Lipschitz function $u|_S$ gives
+$$\int_{\mathbb R}^*H^{n-1}(S_\tau)\,d\tau\le C\,H^n(S)=0 .$$
+So $H^{n-1}(S_\tau)=0$ for almost every $\tau$. As $S_{\tau+\lambda t}=S_\tau+te$, this holds for *every* $\tau\in\mathbb R$. By Lemma 9.1 $u(\mathrm{Reg})$ is a finite set. As $H^n(S)=0$, $\mathrm{Reg}$ is dense in $\Sigma$. So $u(\Sigma)$ is finite. But for $x\in S$ we have $u(\Sigma)\supset u(x+\mathbb Re)=\mathbb R$, a contradiction. So $\xi=0$. $\square$
+
+### 9.3 Part (a): $\dim W\le n-2$
+Now $\xi=0$, so $u(x+w)=u(x)$ for $x\in S$, $w\in W$. Suppose $\dim W\ge n-1$, let $W_1\subset W$ be a subspace of dimension $n-1\ge1$, $\pi_1$ the orthogonal projection to $W_1$, and $S'=S\cap W_1^\perp$. As $S+w=S$ for $w\in W_1$, $S\cap\pi_1^{-1}(w)=S'+w$. Eilenberg's inequality for $\pi_1|_S$ gives
+$$\int_{W_1}^*H^1(S'+w)\,dw\le C\,H^n(S)=0,\qquad\text{so}\quad H^1(S')=0 .$$
+As $u$ is constant along $W_1$ on $S$, $u(S)=u(S')$, and $H^1(u(S))\le L\,H^1(S')=0$. On the other hand let $x\in S$ and let $\gamma$ be the curve of Proposition 4.2. The function $t\mapsto u(\gamma(t))$ is continuous, equal to $u(x)$ at $t=0$ and tends to $-\infty$. So $u(S)\supset(-\infty,u(x)]$, a contradiction. $\square$
+
+### 9.4 Part (b)
+**(9.1)** *If $\mu_j\to\mu$ in $\mathcal R$ and $0\in S(\mu_j)$ for all $j$, then $\operatorname{Lip}(u|_{S(\mu)})\le\liminf_j\operatorname{Lip}(u_j|_{S(\mu_j)})$.* By (1.3) points $x,y\in S(\mu)$ are limits of $x_j,y_j\in S(\mu_j)$, and $u_j\to u$ locally uniformly. So $|u(x)-u(y)|=\lim|u_j(x_j)-u_j(y_j)|\le|x-y|\liminf_j\operatorname{Lip}(u_j|_{S(\mu_j)})$.
+
+*$\Lambda$ is attained.* Take a minimizing sequence; by (1.1) we may assume that $0\in S(\mu_j)$. For a limit $\mu$ we have $0\in S(\mu)$, and $\operatorname{Lip}(u|_{S(\mu)})\le\Lambda$ by (9.1).
+
+*$\Lambda\ge\lambda_0$.* For $x\in S(\mu)$ we have $\lambda_0\le D_\mu(x)\le\operatorname{Lip}(u|_{S(\mu)})$.
+
+*$\Lambda\ne\lambda_0$.* Suppose $\Lambda=\lambda_0$, and let $\mu$ attain $\Lambda$, $0\in S(\mu)$. Then $D_\mu(0)=\lambda_0$. By Proposition 4.2 and the translation argument of 4.3 there are a unit vector $e$ and a limit $\mu^1$ of translates of $\mu$ with $\mathbb Re\subset S^1:=S(\mu^1)$ and $u^1(te)=-\lambda_0t$ for $t\in\mathbb R$. By (9.1) $\operatorname{Lip}(u^1|_{S^1})\le\lambda_0$.
+
+*Step 1: $u^1(y)=-\lambda_0y\cdot e$ for all $y\in S^1$.* For $t>0$
+$$u^1(y)=u^1(y)-u^1(te)-\lambda_0t\le\lambda_0(|y-te|-t),\qquad u^1(y)=u^1(y)-u^1(-te)+\lambda_0t\ge-\lambda_0(|y+te|-t).$$
+For $t\to\infty$, $|y-te|-t\to-y\cdot e$ and $|y+te|-t\to y\cdot e$.
+
+*Step 2: $S^1+te\subset S^1$ for $t\ge0$.* Let $y\in S^1$. Then $\lambda_0\le D_{\mu^1}(y)\le\operatorname{Lip}(u^1|_{S^1})\le\lambda_0$. By Proposition 4.2 there is a unit vector $e'$ with $y+te'\in S^1$ and $u^1(y+te')=u^1(y)-\lambda_0t$ for $t\ge0$. By Step 1 the last equation says $e'\cdot e=1$, so $e'=e$.
+
+*Step 3: a limit that is invariant.* By Step 2 the sets $S^1-Te$ increase with $T\ge0$. Let $T_j\to\infty$ be an increasing sequence for which the translates $(\mu^1)_{T_je,1}$, with the singular sets $S^1-T_je$ and the potentials $u^1(T_je+\cdot)+\lambda_0T_j$, converge to $\mu^2\in\mathcal R$. By (1.3) $S^2:=S(\mu^2)$ is the closure of $U=\bigcup_{T\ge0}(S^1-Te)$. We have $U+te\subset U$ for all $t\in\mathbb R$: if $y\in S^1-Te$, then $y+te\in S^1-(T-t)e$; for $T\ge t$ this is contained in $U$, and for $T<t$ it is contained in $S^1\subset U$ by Step 2. So $S^2+te=S^2$ for all $t\in\mathbb R$. If $Y\in S^2$, $Y=\lim Y_j$ with $T_je+Y_j\in S^1$, then by Step 1 $u^2(Y)=\lim(-\lambda_0(T_je+Y_j)\cdot e+\lambda_0T_j)=-\lambda_0Y\cdot e$. So $\mu^2$, $W=\mathbb Re$ and $\xi=-\lambda_0e\ne0$ satisfy the hypotheses of (a). This contradicts (a). $\square$
+
+## 10. Proposition 13
+Let $C_\nu$ be the doubling constant of $\nu$. For $a\in\mathbb R$, $\rho>0$ let
+$$F_{a,\rho}=\{x\in S:\ u(x)-u(y)\le a|x-y|\ \text{ for all }y\in S\text{ with }|x-y|<\rho\}.$$
+This set is closed: if $x_k\in F_{a,\rho}$, $x_k\to x$, and $|x-y|<\rho$, then $|x_k-y|<\rho$ for large $k$.
+
+**(10.1)** *Let $x$ be a $\nu$-point of density of a closed set $F\subset S$. For every $\epsilon>0$ there is $r_\epsilon>0$ such that $\operatorname{dist}(y,F)<\epsilon r$ for all $y\in S\cap\bar B(x,r)$, $0<r<r_\epsilon$.* Let $\epsilon<1$ and choose $m$ with $2^m\epsilon\ge3$. As $B(x,2r)\subset B(y,3r)$, $\nu(B(y,\epsilon r))\ge C_\nu^{-m}\nu(B(y,2^m\epsilon r))\ge C_\nu^{-m}\nu(B(x,2r))>0$. For small $r$ we have $\nu(B(x,2r)\setminus F)<C_\nu^{-m}\nu(B(x,2r))$. As $B(y,\epsilon r)\subset B(x,2r)$, $B(y,\epsilon r)$ meets $F$.
+
+By Lebesgue's density theorem for $\nu$ there is a set $N$ with $\nu(N)=0$ such that for all rational $a$ and all rational $\rho>0$ every point of $F_{a,\rho}\setminus N$ is a point of density of $F_{a,\rho}$, and such that the same is true with $-u$ instead of $u$. $S$ has no isolated points (Theorem 6(a)), and $|D^\pm|\le L$.
+
+*$D^+=D^-$.* Let $x\in S\setminus N$ and let $a>D^-(x)$ be rational. Then $x\in F_{a,\rho}$ for some rational $\rho$. Let $y\in S$, $y\to x$, $r=|x-y|$. By (10.1) there is $y'\in F_{a,\rho}$ with $|y'-y|=o(r)$. For small $r$, $|y'-x|<\rho$, so by the definition of $F_{a,\rho}$ for the point $y'$
+$$u(y)-u(x)\le u(y')-u(x)+L|y-y'|\le a|y'-x|+o(r)\le ar+o(r).$$
+So $D^+(x)\le a$, and $D^+(x)\le D^-(x)$. With $-u$ instead of $u$ we get $D^-(x)\le D^+(x)$.
+
+*Blow-ups.* Let $x\in S\setminus N$, $a(x)=D^\pm(x)$, $a>a(x)$ rational, and $x\in F_{a,\rho}$ as before. Let $\mu_{x,r_j}\to\mu_0$, $r_j\to0$, with the potential $u_0=\lim(u(x+r_j\cdot)-u(x))/r_j$. Let $Y,Z\in S(\mu_0)$. By (1.3) there are $y_j,z_j\in S$ with $(y_j-x)/r_j\to Y$, $(z_j-x)/r_j\to Z$. By (10.1) there are $y_j'\in F_{a,\rho}$ with $|y_j'-y_j|=o(r_j)$. For large $j$, $|y_j'-z_j|<\rho$, so $u(y_j')-u(z_j)\le a|y_j'-z_j|$. Divide by $r_j$ and let $j\to\infty$: $u_0(Y)-u_0(Z)\le a|Y-Z|$. Exchange $Y$ and $Z$. So $\operatorname{Lip}(u_0|_{S(\mu_0)})\le a$ for every rational $a>a(x)$. $\square$
+
+## 11. Remarks on part 3 (not part of the claims)
+**11.1.** *For $\nu$-almost every $x\in S$: $a(x)\ge\Lambda>\lambda_0$, and $\operatorname{Lip}(u_0|_{S(\mu_0)})=a(x)$ for at least one blow-up $\mu_0$ at $x$.* The first statement follows from Proposition 13 and the definition of $\Lambda$. For the second one take $y_j\to x$ in $S$ with $(u(x)-u(y_j))/|x-y_j|\to D^-(x)$ and $r_j=|x-y_j|$. If $\mu$ attains $\Lambda$, then $a(x)=\Lambda$ for $\nu$-almost every $x$, and all blow-ups of $\mu$ at these points attain $\Lambda$ too.
+
+**11.2.** *Let $\mu\in\mathcal R$ be not flat. Then $u(\mathrm{Reg})$ is infinite, and for all but at most $C$ of the values $\tau\in u(\mathrm{Reg})$ we have $H^{n-1}(S\cap\{u=\tau\})>0$; but $H^{n-1}(S\cap\{u=\tau\})=0$ for almost every $\tau\in\mathbb R$.* If $u(\mathrm{Reg})$ were finite, $u$ would attain its minimum on $\Sigma$, and $\mu$ would be flat by Theorem 5. The other statements are Lemma 9.1 and Eilenberg's inequality.
+
+**11.3.** *$u(S)$ is an interval that is unbounded from below, for every $\mu\in\mathcal R$ that is not flat.* (Proposition 4.2; if $x,x'\in S$, $u(x)<u(x')$, then $u(S)\supset(-\infty,u(x')]$.)
+
+## 12. Literature on part 3
+(to be completed)

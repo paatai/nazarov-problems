@@ -1,0 +1,12 @@
+N=4 p=1 kappa=0.20:  x1-x2 = -0.02294-0.70083i, theory 0.00000-0.66447i;  largest error at 4 points 0.04299 = 0.215 kappa
+N=4 p=1 kappa=0.10:  x1-x2 = -0.00013-0.67292i, theory 0.00000-0.66447i;  largest error at 4 points 0.00846 = 0.085 kappa
+N=4 p=1 kappa=0.05:  x1-x2 = -0.00000-0.66631i, theory 0.00000-0.66447i;  largest error at 4 points 0.00184 = 0.037 kappa
+N=4 p=1 kappa=0.03:  x1-x2 = -0.00000-0.66491i, theory 0.00000-0.66447i;  largest error at 4 points 0.00045 = 0.018 kappa
+N=8 p=3 kappa=0.20:  x1-x2 = -0.02946-0.84648i, theory 0.00000-0.80208i;  largest error at 4 points 0.05328 = 0.266 kappa
+N=8 p=3 kappa=0.10:  x1-x2 = -0.00019-0.81270i, theory 0.00000-0.80208i;  largest error at 4 points 0.01062 = 0.106 kappa
+N=8 p=3 kappa=0.05:  x1-x2 = -0.00000-0.80438i, theory 0.00000-0.80208i;  largest error at 4 points 0.00229 = 0.046 kappa
+N=8 p=3 kappa=0.03:  x1-x2 = 0.00000-0.80264i, theory 0.00000-0.80208i;  largest error at 4 points 0.00056 = 0.022 kappa
+N=6 p=1 kappa=0.20:  x1-x2 = -0.00920-0.27052i, theory 0.00000-0.25575i;  largest error at 4 points 0.01740 = 0.087 kappa
+N=6 p=1 kappa=0.10:  x1-x2 = -0.00004-0.25909i, theory 0.00000-0.25575i;  largest error at 4 points 0.00333 = 0.033 kappa
+N=6 p=1 kappa=0.05:  x1-x2 = -0.00000-0.25648i, theory 0.00000-0.25575i;  largest error at 4 points 0.00073 = 0.015 kappa
+N=6 p=1 kappa=0.03:  x1-x2 = 0.00000-0.25593i, theory 0.00000-0.25575i;  largest error at 4 points 0.00018 = 0.007 kappa

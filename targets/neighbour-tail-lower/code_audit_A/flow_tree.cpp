@@ -153,12 +153,15 @@ int main(int argc, char **argv) {
     }
     for (int v = 0; v < 3; v++) { printf("lambda_%d", v); pq(" = ", lam[fk[v]]); printf("\n"); }
     // Descend from every saddle along both descending separatrices; first for F, then for F + H with the SAME parameters.
-    // H = sum of coherent states with centres w near the tree and coefficients of modulus eps*|F(w)|e^{-|w|^2/2} (so |H/F| is about eps near the tree).
-    R epsl[4] = {0, 1e-24Q, 1e-15Q, 1e-9Q};
+    // H = sum of 120 coherent states with centres w near the tree; the coefficients are chosen such that each term is <= eps*|F| at 600 sample points of the
+    // three crests between a and the forks (the hypothesis (9.1): a bound relative to |F| on the whole tree, also near the forks, where |F| is steep).
+    R epsl[4] = {0, 1e-24Q, 1e-15Q, 1e-9Q}; std::vector<C> smp; std::vector<R> slev;
+    for (int v = 0; v < 3; v++) for (int i = 0; i < 200; i++) { int e = fk[v]; R x = (0.3Q + (E[e].p * E[e].g + 1 - 0.3Q) * i / 199) / E[e].g; C w = mk(x, 0); if (e) w = mk(E[0].L, 0) + mk(0, (R)E[e].side) * w; R lev; C vv; logder(w, &lev, &vv); smp.push_back(w); slev.push_back(lev + logq(ab(vv)) - (w.x * w.x + w.y * w.y) / 2); }
     for (int q = 0; q < 4; q++) {
         pert.clear(); R eps = epsl[q]; printf("---- relative perturbation %.0e\n", (double)eps);
         if (eps > 0) { srand(7); std::vector<Pert> np; for (int k = 0; k < 120; k++) { int e = k % 3 == 0 ? 0 : k % 3 == 1 ? 1 : 4; R x = (E[e].p + 1) * (rand() / (R)RAND_MAX), y = -2 + 4 * (rand() / (R)RAND_MAX), ph = 2 * M_PIq * (rand() / (R)RAND_MAX);
-            C w = mk(x, y); if (e) w = mk(E[0].L, 0) + mk(0, (R)E[e].side) * w; R lev; C v; logder(w, &lev, &v); Pert p; p.w = w; p.la = lev + logq(ab(v)) - (w.x * w.x + w.y * w.y) / 2; p.c = mk(eps * cosq(ph), eps * sinq(ph)); np.push_back(p); } pert = np; }
+            C w = mk(x, y); if (e) w = mk(E[0].L, 0) + mk(0, (R)E[e].side) * w; Pert p; p.w = w; p.la = 1e30Q; for (size_t i = 0; i < smp.size(); i++) { C d = smp[i] - w; p.la = fminq(p.la, slev[i] + (d.x * d.x + d.y * d.y) / 2); } p.c = mk(eps * cosq(ph), eps * sinq(ph)); np.push_back(p); } pert = np;
+            R mr = 0; for (size_t i = 0; i < smp.size(); i++) { C h = mk(0, 0); for (auto &q2 : pert) { C d = smp[i] - q2.w; h = h + q2.c * ex(mk(q2.la - (d.x * d.x + d.y * d.y) / 2 - slev[i], smp[i].y * q2.w.x - smp[i].x * q2.w.y)); } mr = fmaxq(mr, ab(h)); } printf("     largest |H/F| on the crests: %.2e\n", (double)mr); }
         a = mk(1e-3Q, 1e-4Q); for (int it = 0; it < 60; it++) { C d = mk(1, 0) / logder(a); a = a - d; if (ab(d) < 1e-32Q || ab(a) < 1e-32Q) break; }
         for (int v = 0; v < 3; v++) { C dirx = E[fk[v]].par < 0 ? mk(1, 0) : mk(0, (R)E[fk[v]].side); S[v] = saddle(S[v], es[v], eu[v], ls, lu); if (es[v].x * dirx.x + es[v].y * dirx.y < 0) es[v] = mk(-es[v].x, -es[v].y); }
     for (int v = 0; v < 3; v++) {
