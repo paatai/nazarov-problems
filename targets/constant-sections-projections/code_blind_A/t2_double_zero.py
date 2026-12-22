@@ -33,7 +33,7 @@ def tune(d, z0, P, Q, amp, n=28, width=.12):
 
 
 if __name__ == "__main__":
-    for d, z0, P, Q, amp in ((3, .7, 1, -1.05, 1.0), (3, .7, 1, -1.05, 8.0), (5, .7, -1, 0, .3), (5, .7, -1.0, .02, 1.0)):
+    for d, z0, P, Q, amp in ((3, .7, 1, -1.05, 1.0), (3, .7, 1, -1.05, .3), (5, .85, -1, 0, .3)):
         a = poly_a(d, z0, P, Q, amp)[0]
         th, zs = tune(d, z0, P, Q, amp); a, al, ab, dl = poly_a(d, z0, P, Q, amp, th); K = Body(d, a)
         t = np.linspace(-1, 1, 401); w, dw, x, m = K.fun(t.copy())

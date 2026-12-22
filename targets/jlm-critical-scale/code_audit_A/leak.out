@@ -5,3 +5,5 @@ L=8: 52 modes; untilted, 40000 samples: var D = 0.1597, P(|D|>1/2)=0.1734, P(|D|
    lambda=  4.0  E_lambda[D]=1.1232  log E e^{lambda D} = 1.879   (divided by lambda^2: 0.1175)
    lambda=  6.0  E_lambda[D]=1.6670  log E e^{lambda D} = 4.670   (divided by lambda^2: 0.1297)
    lambda=  9.0  E_lambda[D]=2.0392  log E e^{lambda D} = 10.229   (divided by lambda^2: 0.1263)
+   lambda= 13.0  E_lambda[D]=2.2561  log E e^{lambda D} = 18.820   (divided by lambda^2: 0.1114)
+   lambda= 18.0  E_lambda[D]=2.4031  log E e^{lambda D} = 30.468   (divided by lambda^2: 0.0940)

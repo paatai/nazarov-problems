@@ -830,7 +830,7 @@ problems:
   - zigzag martingales
   - subaffine functions
   recorded: '2026-12-22 01:07 PT'
-  recorded_commit: 'd29e1532'
+  recorded_commit: '2a1cff3e'
 - id: N027
   slug: a-bellman-function-for-the-weighted-weak-type-es
   title: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))

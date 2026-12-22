@@ -25,10 +25,10 @@ Problems. Open: N026 N028 N038 N058 N088 N091 N093 N101 N122 N153 N164 N183 N197
 | d | 3 | 4 | 5 | 6 |
 |---|---|---|---|---|
 | this preprint | 0.445464 | 0.400880 | 0.365276 | 0.336039 |
-| best earlier values without a proved error bound | 0.445327 (Csóka) | 0.404073 (Csóka) | 0.35930 (Hoppen–Wormald) | 0.33296 (Hoppen–Wormald) |
+| best earlier values | 0.445327 (Csóka) | 0.404073 (Csóka) | 0.35930 (Hoppen–Wormald) | 0.33296 (Hoppen–Wormald) |
 | upper bound (Harangi) | 0.450786 | 0.411095 | 0.379171 | 0.352900 |
 
-The algorithm is analysed in the pairing model with a fixed number of rounds, so the same numbers are lower bounds for α*_d. For d = 3 the best earlier bound with a complete proof was 0.4361.
+The earlier values come from numerical solutions of differential equations; Csóka says that his have no proved error bound. For d = 3 the best earlier bound with a complete proof was 0.4361. The algorithm of the new preprint is analysed in the pairing model with a fixed number of rounds, so its numbers are lower bounds for α*_d as well.
 
 **The proof (Section 3 of the text).** Nodes of degree 1 and 2 (for d ≥ 4 also 3 and 4) are folded in stars, other nodes are deleted. The masses of all types of nodes follow an exact integer recursion; every rounding is a real thinning of the random process. Then the rounds are reversed. An excluded node may carry permissions on some of its edges. The invariant is: on every open edge at most one end is selected or permitted. With it a deleted node, or one leaf of a fold, can be selected later without a conflict.
 
@@ -60,7 +60,7 @@ This answers the question about DOI 10.83295/wutv-gb4e.
 - Burudgunte–Valiant–Wang have exp(p^{−7/3}(log₂n)^C) with an absolute constant C that is not specified. So the new bound is better in both parameters. It does not settle the order of growth: the lower bound is n^{c log log n}.
 - Both manuscripts are on the sheet ([UB2] and [UB1], in "A better upper bound that is not counted yet"), with the right bound.
 
-**Recommended action.** Nothing on the sheet now. The bound can be counted after a second complete reading of argy-99np; the first one found no gap (`deep_check_N203_A.md`, Section 10). In the three saved collections there is no other text on this problem.
+**Recommended action.** Nothing on the sheet now. The bound can be counted after a second complete reading of argy-99np; the first one found no gap (`deep_check_N203_A.md`, Section 10). In the saved collections there is no other text on the worst-case problem.
 
 ### 1.4 N028: what sparse domination loses
 
@@ -152,7 +152,7 @@ Queries: Z = Zenodo, own search (01:11–01:37); R = Zenodo through the DOI regi
 
 - **Zenodo.** Its own search refused our network later. All problems were searched again through the DOI registry, which also has the removed records. The registry has titles and abstracts, not full texts.
 - **Further queries for all problems together:** 7 with the names of the authors of the questions; 14 in the DOI prefix 10.13140 (nothing for our problems); 27 in the public registry of open physics problems (Section 1.5; the entry on constant width there gives a weaker bound than Liu's theorem).
-- **OpenAlex** was not available (daily limit of the shared network). Citing works came from a second index for 11 source papers; all others were covered by the second sweep on 21 December.
+- **OpenAlex** was not available (daily limit of the shared network). A second index gave the citing works of 21 source papers; I read all titles since July 2026, nothing new. It did not answer for the sources of N047, N088 and N093; these and all others were covered by the second sweep on 21 December.
 - **OSF** can be searched by words in the title only.
 - I read titles and abstracts, and the text where it touched a question. A result that is hidden in a long paper under other words would be missed.
 

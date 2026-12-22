@@ -163,4 +163,12 @@ with c > 0. This holds for N_LS and N_ES, for the ball and for the cube, and for
 
 **Points to check first.** (3.3); Step 5 of the proof of Proposition 2, change (iii); Lemma 3(c); Lemma 1 for the cube (contact with ∂D_R is possible only inside a facet).
 
-**Numerical checks** (`code_blind_F/check_F.py`, output `check_F.out`; illustration only).
+**Numerical checks** (`code_blind_F/check_F.py`, output `check_F.out`; illustration only). (1) The inequalities (3.3) for four random examples, also with strongly dependent directions. (2) The derivative of the probability of a passage at a quadratic maximum in d = 2, compared with θϕ(θ): the difference is of order α. (3) d = 2, spectral density proportional to 1_E with E the product of two symmetric fat Cantor sets (depth 7, relative area 0.27), 150 samples: Var N_⋆(R)/R² lies between 0.05 and 0.17 for R = 15, 30, 60, 120, ℓ = 0, 1, 2 and both counts.
+
+## 8. Literature
+
+Searches on 22 December 2026, 02:19 PT (arXiv, title and abstract; 5 queries, in addition to those in [B], Section 8 and [D], Section 9, of the same night). No result came from a copy of this repository.
+- D. Beliaev, M. McAuley, S. Muirhead (arXiv:2303.07823), Theorem 3: for K ∈ L¹ (and their Assumption 1) Var N_⋆(R) = σ²R^d+o(R^d) with σ² ≥ 0; Question 1 there asks whether σ² > 0 in general, and it is said that this is known only for a restricted class of fields. Corollary H1 answers this question: σ² > 0 always. The earlier lower bounds of these authors (arXiv:1908.10708, Theorem 2.7) are for d = 2, need a spectral density that is positive near 0 and a nonzero derivative of the density of components with respect to the level.
+- F. Nazarov, M. Sodin (arXiv:2006.07730): for regular ensembles on the sphere Var N(f_L) ≥ L^σ with an unquantified σ > 0. Theorem I of report G gives an explicit exponent.
+- M. McAuley (arXiv:2601.04002): limit theorems with a limiting variance σ² ≥ 0; no general lower bound was found there.
+**Verdict: Theorems H, H1, I and Theorem B⁺ of report G are new as far as I can tell.** The ingredients (low critical points as in Nazarov–Sodin, comparison of means under a change of measure) are known; the choice of the operator B with the weights φ, which controls nonlocal effects with the L²-norm of the correlations only, I did not find.
