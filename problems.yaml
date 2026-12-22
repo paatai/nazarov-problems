@@ -1542,6 +1542,7 @@ problems:
     url: https://doi.org/10.1007/978-3-319-59078-3_12
     locator: Thm 2.3, Prop. 3.1
   papers:
+  - reflectionless-cubic-identity
   - riesz-max-principle
   target: reflectionless-square-function
   progress: partial
@@ -1733,6 +1734,7 @@ problems:
     url: https://doi.org/10.83295/x64v-efgw
     locator: Thm 6.4, Lemma 3.3
   papers:
+  - reflectionless-cubic-identity
   - flat-reflectionless-measures
   - reflectionless-higher-codimension
   - reflectionless-first-variation
@@ -1874,6 +1876,7 @@ problems:
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer to Question 10.4 of Jaye and Nazarov is yes for 1 < s < (1 + √97)/6 ≈ 1.808, for 2 < s < (1 + √17)/2 ≈ 2.561, and, if d ≤ 11, for 3 < s < (5 + √217)/6 ≈ 3.288: every nonzero measure μ on ℝᵈ with μ(B(x, r)) ≤ Λrˢ that is reflectionless for the s-Riesz transform satisfies μ(B(0, R)) ≥ R^{s/2+ε} for all large R, with some ε = ε(s) > 0. (For 1 < s < 4/3 + η_d there is no such measure, see N052.) More precisely, let s ∈ (1, d − 1) be not an integer, k = ⌈s⌉, and s ≤ 3, or s ≥ d − 3, or d ≤ 11. Then R^{−g}μ(B(0, R)) → ∞ for every g < 2k/(3s + 3 − 2k), and limsup R^{−g}μ(B(0, R)) = ∞ for every g ≤ 2k/3. Since 2k/3 > s/2, the exponent s/2 + ε is reached along a sequence of radii for all these s. New as far as we can tell. Earlier result for every s ∈ (1, d − 1), integer or not: μ(B(0, R)) ≥ cR^b for all large R, for every b < (s − 1)/(s + 3) if s ≤ 2 and for an explicit b(s) > 0 if s > 2, with a uniform constant if μ(B(0, 1)) ≥ 1; and a part of μ that is isolated by an empty annulus is light and nearly flat. Open: the exponent s/2 + ε for all large R for the other s; the same along a sequence of radii for integer s and for non-integer s with d ≥ 12 and 3 < s < d − 3; the strong form μ(B(0, R)) ≥ cRˢ'
   openness_file: catalog/openness/B_riesz.md
   papers:
+  - reflectionless-cubic-identity
   - reflectionless-growth
   target: reflectionless-square-function
   progress: partial

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sketch — N134, fifth pass (semi-one-sided-5)
 
-Started Tuesday 22 December 2026, 06:40 PT; last update 09:28 PT. **Main problem: N134** (remove the logarithm in Nazarov's Theorem 2.4). No second
+Started Tuesday 22 December 2026, 06:40 PT; last update 12:26 PT (Sections 5, 6 and the remark in Section 3 are new). **Main problem: N134** (remove the logarithm in Nazarov's Theorem 2.4). No second
 problem. Rules: WAVE2 and WAVE3. Earlier passes: `targets/semi-one-sided/`, `-2/`, `-4/` and the paper (version 4).
 
 ## 0. Reformulation (07:00 PT)
@@ -24,7 +24,7 @@ refinement of the measure at many far apart places at different scales, heads wi
 - Increments of cost² when the head positions are added in increasing order: numerically each is ≤ E_i(M)², but the recursion of the majorant,
   d_i ≤ (2M/i)Σ_jj·d_{i−j}, fails (ratio 1.088). The weaker recursion d_i ≤ 2MΣ_{j<i}d_j holds numerically and gives only (1+2M)^n.
 
-## 3. Comparison in the mass (08:20 PT; SURVIVES)
+## 3. Comparison in the mass (08:20 PT; (S) was refuted at 09:50 PT, see ERRATA_A.md; its weaker form (Z′) survives, Section 5)
 c(M) = cost_{Mμ̄}(K)² satisfies c′ = 2(∫|v|²dμ̄ − c), v the minimizer. Numerically ∫|v|²dμ̄ ≤ Ψ_n(‖v‖²) (**inequality (S)**), with equality for one atom and
 {1,…,n}; and this inequality implies Conjecture X by comparison (constructor_A.md, Proposition 4).
 *A step that fails.* For one head term k, (S) would follow from ∫|δ_{<k}|²dμ̄ ≤ ‖δ_{<k}‖², but this is false (ratio up to 1.127 in a hill climb,

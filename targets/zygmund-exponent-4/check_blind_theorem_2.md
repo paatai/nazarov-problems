@@ -10,7 +10,13 @@ Target `zygmund-exponent-4`, problem N133. 22 December 2026, 12:19 PT. Object: S
 $$\log C(E,\Lambda)\le CR\Bigl(\frac1{|I|}+\sum_{j\le L}\frac{\rho_j}{\mu_j}+\sum_{j<L}\frac1{Q_j\mu_j}\Bigr)\log\frac{2R}\mu\le C\,\frac R\mu\Bigl(1+\sum_{j\le L}\rho_j+\sum_{j<L}\frac1{Q_j}\Bigr)\log\frac{2R}\mu .$$
 *Corollary. If every cell of length $d_j$ in $I$ contains a hole of length at least $\kappa\rho_jd_j$ $(0<\kappa\le1)$, then $\sum_j\rho_j/\mu_j\le4/(\kappa\mu)$. If moreover $\rho_j\ge\rho>0$ for all $j$, then $\log C(E,\Lambda)\le\frac C{\kappa\rho}\,\frac R\mu\log\frac{2R}\mu$ for every number $L$ of scales.*
 
-*Meaning.* It contains Theorem 6 and Corollary 7 of `constructor_A2.md` (there $4d_1\le\mu$ gives $M\ge4$, and $16A\ge8$). The Corollary covers sets of Cantor type whose measure tends to $0$; for them the bounds with the factor $A=|I|/\mu$ are not better than the general bound $CR^2/\mu^2$ if $R$ is bounded.
+*Meaning.* It contains Theorem 6 and Corollary 7 of `constructor_A2.md` (there $4d_1\le\mu$ gives $M\ge4$, and $16A\ge8$).
+
+*How much is new in the Corollary.* For sets of Cantor type with bounded ratios and holes of relative size at least $\kappa\rho$ the known bound $C\frac R\mu\log(2K)$ for unions of $K$ arcs (sheet N133) already gives the power $1$ with one logarithm: $\log K\le C\sum_j\log Q_j$ and $\log\frac{|I|}\mu\ge c\kappa\rho L$, so $\log K\le C\frac{\log\max Q_j}{\kappa\rho}\log\frac{|I|}\mu$. So the gain of the Corollary is only that the constant does not depend on the ratios. The bounds of `constructor_A.md` and `constructor_A2.md`, with the factor $A$, give nothing for such sets.
+
+*A better consequence (two lines, from the Theorem and the first part of the Corollary).* If every cell of length $d_j$ in $I$ contains a hole of length at least $\kappa\rho_jd_j$, and $\rho_jd_j\ge d_{j+1}$ for $j<L$, then $\sum_{j<L}\frac1{Q_j\mu_j}\le\sum_{j<L}\frac{\rho_j}{\mu_j}\le\frac4{\kappa\mu}$, hence
+$$\log C(E,\Lambda)\le\frac C\kappa\,\frac R\mu\log\frac{2R}\mu ,$$
+with no lower bound for $\rho_j$, for any number of scales and any ratios $Q_j\ge8$. For small $\rho_j$ this is better than the bound for unions of arcs.
 
 ## Line-by-line check
 
@@ -38,4 +44,4 @@ The basis (Section 4 of the blind report: heavy and light steps, the claim on is
 
 ## Wording that is safe
 
-"There is no loss of the factor $|I|/\mu$" and "for sets of Cantor type with $Q_j\ge8$, $\rho\le\rho_j\le\frac1{64}$ and a hole of length at least $\kappa\rho_jd_j$ in every cell, the power $1$ holds up to one logarithm, with a constant that depends on $\kappa\rho$ only, for any number of scales". Not covered: $\rho_j>\frac1{64}$ or ratios below $8$ (for small holes and all ratios see `theorem_X.md`, there with the factor $A$).
+"The factor $|I|/\mu$ is not needed" and "if in addition every cell contains a hole of length at least $\kappa\rho_jd_j$ and $\rho_jd_j\ge d_{j+1}$, then the power $1$ holds up to one logarithm, with a constant that depends on $\kappa$ only, for any number of scales". Not safe: to call the case of bounded ratios and holes of fixed relative size new without the remark on unions of arcs. Not covered: $\rho_j>\frac1{64}$, or ratios below $8$ (for small holes and all ratios see `theorem_X.md`, there with the factor $A$).

@@ -55,6 +55,7 @@ if __name__ == '__main__':
             m = np.exp(x[J:2 * J] - x[J:2 * J].max()); m = m / m.sum() * np.exp(np.clip(x[-1], lmin, 3.2)); return -quotients(x[:J] % 1, m, K)[0]
         r = minimize(f, x0, method='Nelder-Mead', options=dict(maxiter=1500, maxfev=2000, xatol=1e-7, fatol=1e-10)); nc += 1
         x = r.x; m = np.exp(x[J:2 * J] - x[J:2 * J].max()); m = m / m.sum() * np.exp(np.clip(x[-1], lmin, 3.2)); t = x[:J] % 1
-        q = quotients(t, m, K); smax = max(smax, q[1]); best.append((q[0], K, float(m.sum()), J, t, m))
-    best.sort(key=lambda b: -b[0]); print('%d climbs; largest min-quotient %.10f; largest average quotient seen on the way %.4f' % (nc, best[0][0], smax))
-    for b in best[:6]: print('  %.10f (200 bits: %s) K=%s M=%.3f atoms=%d' % (b[0], mp.nstr(exact(b[4], b[5], b[1]), 12), b[1], b[2], b[3]))
+        q = quotients(t, m, K); smax = max(smax, q[1]); best.append((q[0], K, float(m.sum()), J, t, m, cost2(solve(t, m, K))))
+    best.sort(key=lambda b: -b[0]); nd = [b for b in best if b[6] > 1.5]; print('%d climbs; largest min-quotient %.10f; largest average quotient seen on the way %.4f' % (nc, best[0][0], smax))
+    print('largest min-quotient among climbs with |v|^2 > 1.5 (%d of them): %.6f' % (len(nd), max([b[0] for b in nd], default=float('nan'))))
+    for b in best[:6]: print('  %.10f (200 bits: %s) K=%s M=%.3f atoms=%d |v|^2=%.6f' % (b[0], mp.nstr(exact(b[4], b[5], b[1]), 12), b[1], b[2], b[3], b[6]))

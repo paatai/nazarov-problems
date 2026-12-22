@@ -55,6 +55,7 @@ def slope_minus(g, kap, th, fL, fR, a):
 
 def is_bound(U, kap, th):
     """True if sup_Q <= 0 for g=U is certified, that is M(kappa;sin th,cos th)<=U"""
+    if not (2 * U > th.sin()): return False
     e = ends(U, kap, th)
     if e is None: return True
     if e is False: return False

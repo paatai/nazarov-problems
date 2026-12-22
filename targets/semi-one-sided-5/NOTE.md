@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Note — N134: a weaker bound for the minimizer; two routes and where they stop (semi-one-sided-5)
 
-Tuesday 22 December 2026, 12:20 PT. Task: a bound cost_μ(K) ≤ c_0e^{B|K|+Aμ(𝕋)} with A < (1−β)/β, by a well-chosen path of measures or by removing one
+Tuesday 22 December 2026, 12:25 PT. Task: a bound cost_μ(K) ≤ c_0e^{B|K|+Aμ(𝕋)} with A < (1−β)/β, by a well-chosen path of measures or by removing one
 frequency at a time. **No theorem; N134 and Conjecture X stay open.** Notation of constructor_A.md and constructor_A2.md: n = |K|, M = μ(𝕋), μ = Mμ̄, v = v_{μ,K},
 C_k = P_+(δ̄z^k), V_J = span{C_k : k ∈ J}. Numerics are in `code_A/`; no proof uses them.
 
@@ -15,8 +15,12 @@ R_k ≤ C(1+M/n)^p.
 - *Equivalent form [proved].* Let ê_k ∈ V_K be a unit vector orthogonal to C_j for j ∈ K∖{k}. By Pythagoras dist(1,V_{K∖{k}})² = dist(1,V_K)² + |ê_k(0)|²,
   so R_k = 1 + cost_μ(K)²|ê_k(0)|². The constant 1 lies within 1/cost_μ(K) of V_K, and (R) says that some dual direction ê_k is nearly orthogonal to it.
 - *What a proof has to use.* |δ| ≤ e^M is not enough: for δ = 1+tz−z², t > 0 (|δ| ≤ t+2 on 𝕋, but δ has a zero in 𝔻, so it is not a δ_μ) and K = {1,2},
-  R_1 = (1+t²)² and R_2 = t²+2; as t → ∞ both exceed every power of 1+log(t+2). So positivity of μ, for instance |(log δ)^(q)| ≤ 2M, must enter. The good k depends on μ: for K = {1,…,n} and mass M/n at
-  each n-th root of unity, R_n = 1+4M² but R_k = 1 for k < n; for one atom, K = {1,…,5} and M = 40, R_5 is the smallest ratio and R_1 = 115(1+M/n)².
+  R_1 = (1+t²)² and R_2 = t²+2; as t → ∞ both exceed every power of 1+log(t+2). So positivity of μ, for instance |(log δ)^(q)| ≤ 2M, must enter.
+  The good k depends on μ: for K = {1,…,n} and mass M/n at each n-th root of unity, R_n = 1+4M² but R_k = 1 for k < n; for one atom, K = {1,…,5} and M = 40,
+  R_5 is the smallest ratio and R_1 = 115(1+M/n)².
+- *The Euler multiplier does not suffice.* Let x = 1 + Σ_{j∈K}p_jC_j be the residual of 1 (x ⊥ V_K) and y = Σ_{j∈K}jp_jC_j. Then x − y/k contains no C_k and y ⊥ x, so
+  R_k ≤ 1 + ‖y‖²/(k²‖x‖²) for every k ∈ K [proved]. At k = n this is an equality for the periodic measure above, but for one atom, K = {1,…,7} and M ≈ 4.9 the
+  smallest of these bounds is 155(1+M/n)² (`euler_removal.out`). A proof needs a multiplier adapted to x.
 - *Evidence [numerical].* Hill climbs over measures (≤ 6 atoms), mass and head: min_kR_k ≤ 3.82(1+M/n)² (M ≤ 40, n ≤ 8) and ≤ 3.67(1+M/n)² (M ≤ 20, n ≤ 14);
   the maxima are at K = {1,…,n} and, up to negligible weights, one atom (`removal_test_B.out`, `removal_test_B2.out`). There R_n/(1+M/n)² → 4 as M → ∞,
   because E_n(M) ~ (2M)^n/n! (`dense_growth.out`).

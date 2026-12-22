@@ -8,9 +8,9 @@ Curated by Paata Ivanisvili
 |---|---|
 | **Proposition 2** (⟨∇h,∇ρ⟩ ≥ ρ(h−ρ) almost everywhere, for every convex body with 0 in its interior) | **VALID**, complete proof (Section 3), with the case of equality |
 | **Proposition 3** (necessary condition for solutions of (1), n ≥ 3) | **VALID**, complete proof (Section 4) |
-| Theorem 1 (n ≥ n₀) | not treated yet |
+| Theorem 1 (n ≥ n₀) | **NOT RECONSTRUCTED** (optional in the task; not claimed here) |
 
-Statements file: `blind_statements_A.md`, md5 f88d4260b413b5332c338f81c896e2ac, opened 22 December 2026, 12:04 PT. It contains Theorem 1 and Proposition 3; Proposition 2 is taken from the task message. First version 12:12 PT.
+Statements file: `blind_statements_A.md`, md5 f88d4260b413b5332c338f81c896e2ac, opened 22 December 2026, 12:04 PT. It contains Theorem 1 and Proposition 3; Proposition 2 is taken from the task message. First version 12:07 PT.
 **Level 1.** No hints file and no other file of the target folder was opened. I know the sheets N112 and N113 and the target `volume-product-intersection-body` from earlier tasks; the formulas for ∇h and ∇ρ below are standard and occur there.
 
 ## 2. Notation
@@ -45,3 +45,15 @@ The map q ↦ a commutes with rotations; so it acts on the harmonics of degree l
 
 **Remarks.** (1) The proof uses (1) only through ∇(ha) = 0 almost everywhere. For an arbitrary origin-symmetric convex body it gives, with g = log(ha), the inequality Σλ_lν_l‖q_l‖₂² + (n−1)∫aq(1−ρ/h)dσ ≤ (n−1)∫(aq/ρ)⟨∇g,∇ρ⟩dσ.
 (2) The second term is ≥ 0, and it is 0 only if ρ = h, i.e. if K is a ball. The numbers ν_l are positive for l ≡ 0 mod 4 and negative for l ≡ 2 mod 4. So for a solution that is not a ball, q has a part of degree ≡ 2 mod 4.
+
+## 5. Tests
+
+`code_blind_A/test_props.py`, output `code_blind_A/test_props.txt`; plain floating-point tests, they are not used in the proofs.
+- Proposition 2 on random non-symmetric polytopes with 0 in the interior, n = 2, 3, 4, 5, gradients by finite differences: 19275 points, smallest value of ⟨∇h,∇ρ⟩ − ρ(h−ρ) equal to −2.3·10⁻⁹ (rounding), equality up to rounding at 17707 points (for a polytope the support point is a vertex, and it often lies on the facet that contains ρ(u)u).
+- Proposition 3: for 15 ellipsoids of revolution (n = 3, 4, 5, 8, 12), which satisfy (1), the left side is negative in all cases; example n = 3, half-axis 0.6: −0.1057 + 0.0553 = −0.0504.
+
+## 6. Remarks on the statements
+
+No correction is needed. Proposition 2 needs no symmetry; in Proposition 3 the symmetry is used only to have (4.1) with one body on both sides. The values ν_2 = −1/(n−1) and ν_4 = 3/((n−1)(n+1)) are the Funk–Hecke values. No literature search was made for this short task.
+
+Closed 22 December 2026, 12:22 PT.

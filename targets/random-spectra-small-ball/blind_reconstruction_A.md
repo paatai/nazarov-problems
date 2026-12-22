@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): random spectra, polynomials with few terms (N233)
 
-Source: `blind_statements_A.md`, md5 bac9c2372baa2187aeeb7213a88f4df6 (12:04 PT), read at 12:07 PT on 22 December 2026. **Level 1:** `blind_hints_A.md` was not opened. Nothing else in the target folder, no sheet and no related target was opened. From the paper `zygmund-union-large-sets` I read the introduction up to Theorem 1, and the statements of Theorem 1 and Corollary 2 (both allowed); a listing also showed me the statement of its Theorem 3, which is not used. First version 12:14 PT, final version @@END@@ PT.
+Source: `blind_statements_A.md`, md5 bac9c2372baa2187aeeb7213a88f4df6 (12:04 PT), read at 12:07 PT on 22 December 2026. **Level 1:** `blind_hints_A.md` was not opened. Nothing else in the target folder, no sheet and no related target was opened. From the paper `zygmund-union-large-sets` I read the introduction up to Theorem 1, and the statements of Theorem 1 and Corollary 2 (both allowed); a listing also showed me the statement of its Theorem 3, which is not used. Earlier today, in another task, I had seen the titles of the project's targets on N233 in a list, without any content. First version 12:14 PT, final version 12:21 PT.
 
 ## 0. Verdicts
 
@@ -22,7 +22,9 @@ Source: `blind_statements_A.md`, md5 bac9c2372baa2187aeeb7213a88f4df6 (12:04 PT)
 | Corollary 5(i) | **VALID** | Section 9 |
 | Corollary 5(ii) | **VALID** | Section 9 |
 
-No correction of a statement is needed. One point to check for the reader who knows the source: the statements file does not quote the question N233. I read it as: *is there F : (0,1] → (0,∞) such that, with probability tending to 1 as n → ∞, ∫_E|f|² ≥ F(μ(E))‖f‖² for all f with spectrum in A_n and all measurable E with μ(E) > 0?*
+No correction of a statement is needed.
+
+*The question N233.* The statements file does not quote it. After the proofs were finished I looked it up in the archived copy of Nazarov's problem page (28 August 2008, problem 5): for 1/2 < p < 1 and a random subset A of {1, …, n} with n^p elements, is there a positive function F independent of n such that, "with probability 0.99", ∫_E|P|² ≥ F(|E|)∫|P|² for every trigonometric polynomial P with spectrum A and every measurable E of positive measure? Theorem 4(b) and Corollary 5 cover this form: for every F the inequality fails with probability tending to 1. (If "spectrum A" is taken literally, add very small coefficients at the other elements of A_n; the inequality in Theorem 4(b) is strict, so it survives.)
 
 **Route.** Everything probabilistic is a first or a second moment count of integer points on subspaces. The analytic part is one comparison lemma (Lemma 1): two random variables with values in [0, s] that have the same moments up to the order ≈ s/η² have comparable probabilities to be ≤ η². It is used three times: to replace x ∈ T by a random point of the torus T^t that is dual to Z^S modulo the short relations (Theorem 4(a)), to replace T^t by T (Theorem 4(b)), and to apply Nazarov's theorem on T^t (Theorem 4(c)). For β > 1/2 the rank condition gives R(M) ≤ 1/(2β−1).
 
@@ -128,7 +130,7 @@ Hence Var Z = o((EZ)²), and Prob(Z = 0) → 0 by Chebyshev's inequality.
 
 *Proof.* Join w to w + r whenever both are in M; let m be the number of these edges. No cycles occur, so the edges form disjoint paths (progressions with difference r). Let π be the number of paths with at least one edge; π ≤ m, and they have m + π vertices. The vertices lie in the span of r and of the π first points. So β(m + π) ≤ π + 1, hence βm ≤ 1 + (1−β)π ≤ 1 + (1−β)m. ∎
 
-*Nazarov's theorem* (F. Nazarov 1993, Theorem 3.6, as quoted in the paper): C(E, Λ) ≤ exp{B(ε, R(Λ)) μ(E)^{−2−ε}} for Λ ⊂ Z with R(Λ) < ∞, ε > 0. Let R = ⌊1/(2β−1)⌋ and B = max_{R'≤R}B(1, R'). If R(Λ) ≤ R, f ∈ L²(T) has its spectrum in Λ, f ≠ 0, and E = {|f| < η‖f‖} has the measure m > 0, then ‖f‖² ≤ e^{Bm^{−3}}η²m‖f‖², so log(1/η²) ≤ Bm^{−3}. So for 0 < η < 1
+*Nazarov's theorem* (F. Nazarov 1993, Theorem 3.6; checked in the source, Section 12): C(E, Λ) ≤ exp{B(ε, R(Λ)) μ(E)^{−2−ε}} for Λ ⊂ Z with R(Λ) < ∞ and small ε > 0. Take ε = 1/2; since μ(E) ≤ 1, C(E, Λ) ≤ exp{B(1/2, R(Λ)) μ(E)^{−3}}. Let R = ⌊1/(2β−1)⌋ and B = max_{R'≤R}B(1/2, R'). If R(Λ) ≤ R, f ∈ L²(T) has its spectrum in Λ, f ≠ 0, and E = {|f| < η‖f‖} has the measure m > 0, then ‖f‖² ≤ e^{Bm^{−3}}η²m‖f‖², so log(1/η²) ≤ Bm^{−3}. So for 0 < η < 1
 
 (8.1) μ{|f| < η‖f‖} ≤ b(η) := (B/log(1/η²))^{1/3} → 0 as η → 0.
 
@@ -142,10 +144,12 @@ Let (t, M) ∈ 𝒞_β, c ∈ C^M, c ≠ 0, s = |M|, 0 < η < 1, 0 < τ ≤ 1/e,
 ## 10. Remarks, special cases
 
 1. *Lemma 4 is sharp.* M = {v_i, v_i + r : i ≤ 3} with v_1, v_2, v_3, r linearly independent has β = 2/3 and three representations of r; 1/(2·⅔ − 1) = 3. For β = 1/2 there is no bound: k pairs {v_i, v_i + r} have rank k + 1 and 2k elements. So the proof of (c) stops exactly at 1/2.
-2. *Relation to unions of spectra (my addition).* If for some k the constant C(E, Λ_1 ∪ … ∪ Λ_k) has a bound that depends only on μ(E) and k for all Λ_j ⊂ Z with R(Λ_j) ≤ 1, then (D_{1/k}) holds: by Lemma 2 every M in 𝒞_{1/k} is a union of k linearly independent sets, for these R ≤ 1, and Section 8 applies word for word. So a positive answer to Nazarov's question on unions of spectra for all k would give β* = 0 and 𝒮(p) for all p < 1.
+2. *Relation to unions of spectra (my addition).* If for some k the constant C(E, Λ_1 ∪ … ∪ Λ_k) has a bound that depends only on μ(E) and k for all Λ_j ⊂ Z with R(Λ_j) ≤ 1, then (D_{1/k}) holds: by Lemma 2 every M in 𝒞_{1/k} is a union of k linearly independent sets, a linearly independent set has R ≤ 1, and the argument of Section 8 works with this bound in place of Nazarov's theorem (it needs only that the bound is finite for every μ(E) > 0). So a positive answer to Nazarov's question on unions of spectra for all k would give β* = 0 and 𝒮(p) for all p < 1.
 3. *The shift in Section 7 is needed.* For β ≤ 2/3 a set M₀ ∈ 𝒞_β can contain v, w, −v−w, and then no X makes all ⟨v, X⟩ positive.
 4. *Lemma 3 and the group generated by the short relations.* This group can have an index > 1 in W ∩ Z^S (Section 11 has an example with 20 elements and index 2). This does no harm: the elements of W ∩ Z^S that it misses are longer than L, and Lemma 3(ii) uses only κ with ‖κ‖₁ ≤ L.
 5. *Threshold.* The condition β > 1 − p in (b) and α < 1 − p in (a) is the usual one for configurations in random sets: for M = {(1,0), (1,1), (1,2)} (three-term progressions) β = 2/3, and random sets with n^p elements contain such progressions for p > 1/3 and, by Proposition 2, typically no short three-term relations at all for p < 1/3.
+
+6. *What is unconditional.* Together, (a) and (c) give 𝒮(p) for p < 1/2 only. There a stronger statement is immediate: by a first moment count n^{1+r−2r(1−p)} → 0 for r > 1/(1−2p), so with probability tending to 1 R(A_n) ≤ C(p), and Nazarov's theorem gives the inequality for all polynomials with spectrum in A_n, without a bound on the number of terms. For p ≥ 1/2 Theorem 4(a) is conditional on (D_α) for some α < 1 − p ≤ 1/2. Theorem 3 is unconditional for all p < 1.
 
 ## 11. Tests (evidence only; no proof uses them)
 
@@ -155,4 +159,11 @@ Let (t, M) ∈ 𝒞_β, c ∈ C^M, c ≠ 0, s = |M|, 0 < η < 1, 0 < τ ≤ 1/e,
 
 ## 12. Literature
 
-@@LIT@@
+Searched after the proofs were written (12:18–12:20 PT): web searches, the arXiv interface (with a control query), and the text of F. Nazarov's paper of 1993 (author's preprint, archived copy). No search result came from a copy of this repository.
+
+* *Theorem used in Section 8:* F. L. Nazarov, *Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type*, Algebra i Analiz 5 (1993), no. 4, 3–66, Theorem 3.6: checked in the preprint; hypotheses and conclusion as in Section 8. The paper uses random sets only to show that this theorem is nearly sharp (Section 4.3); it says nothing on random sets with p > 1/2.
+* *Lemma 2:* A. Horn, *A characterization of unions of linearly independent sets*, J. London Math. Soc. 30 (1955), 494–496, and R. Rado (1962); the statement was checked in Horn's abstract (Bull. Amer. Math. Soc. 1955, no. 144) and in arXiv:1112.0161. The proof above is self-contained.
+* *Second moment in Section 7:* the existence of solutions of linear systems in random sets, with the same rank condition and the same method, is the 1-statement of the threshold theorem of J. Rué, C. Spiegel, A. Zumalacárregui, arXiv:1212.5496, Theorem 1.2 (for sets with independent elements, and for systems with a positive solution). So this part of (b) is known in substance; the shift that makes all values positive and the transfer of the small values are additional.
+* I found no result on the values of polynomials with few terms and random spectrum for p > 1/2, and none on (D_β). Related, for another class: Nazarov, Nishry, Sodin, arXiv:1301.0529 (Rademacher Fourier series).
+
+*Verdict:* Theorems 1, 3, 4, Proposition 2 and Corollary 5 are new as far as this short search shows; the counting arguments are standard. A complete priority search was not made.
