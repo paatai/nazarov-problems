@@ -4010,6 +4010,9 @@ problems:
   - label: D. Ryabogin, V. Yaskin, Proc. Amer. Math. Soc. 141 (2013); two bodies with equal central sections and equal projections need not be congruent
     url: https://doi.org/10.1090/S0002-9939-2013-11539-X
     locator: Cor. 2.3 (arXiv:1201.0544)
+  papers:
+  - bonnesen-sections
+  - ball-chords-brightness
   target: ball-chords-brightness
   progress: partial
   result: partial

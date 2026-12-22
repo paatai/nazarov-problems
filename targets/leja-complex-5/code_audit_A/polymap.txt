@@ -1,0 +1,10 @@
+square: closing error 3.8e-16, side 1.6944261696, exact side/cap 1.6944261696
+star 4 0.9 closing error 2.3e-16 vertices [0.    +0.j     1.2036+0.j     1.5755-1.1447j 1.5755+0.0589j
+ 2.7202+0.4308j 1.5166+0.4308j 1.1447+1.5755j 1.1447+0.3719j]
+star 3 0.95 closing error 1.2e-15 vertices [0.    +0.j     1.4945+0.j     2.435 -1.1614j 1.6877+0.1328j
+ 2.2233+1.528j  1.4761+0.2338j]
+star 2 0.97 closing error 8.3e-16 vertices [0.    +0.j     1.9603+0.j     3.9119+0.1845j 1.9516+0.1845j]
+star 2 0.5 closing error 3.8e-16 vertices [0.    +0.j     1.6944+0.j     1.6944+1.6944j 0.    +1.6944j]
+bent segment, right angle: closing error 1.1e-14 vertices [ 0.     +0.j       2.27951+0.j      -0.     +0.j      -0.     +2.27951j]
+T: closing error 7.2e-15 vertices [ 0.     +0.j       1.18208+0.j      -0.     +0.j      -0.     +1.82534j
+ -0.     -1.82534j]

@@ -1,0 +1,2 @@
+O bodies 300 least quotient 8.154 at J = 1.97e-03; second order predicts 8.0 (degree 4), 25.6 (degree 6)
+I bodies 300 least quotient 26.355 at J = 5.04e-05; second order predicts 8.0 (degree 4), 25.6 (degree 6)

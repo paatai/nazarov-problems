@@ -157,6 +157,7 @@ for rep in range(5):
                     if t is a: a = t2
                     else: b = t2
             st = [1]*L; zc = [1]*L; zc[c] = -1; main += sg[c]*D(Ac, st, zc)
+            th = th2                                                 # the next step starts from the new text
         ok &= abs(total-main-err) < 1e-13
 print('F: decomposition in the proof of Lemma 3.2, all', len(vec), 'vectors, 5 random g: identity holds:', ok)
 sg, K = [1, -1], 4; L = 2; S = layout(2, K, sg); S1 = S[1]; U0 = 7; tests = 0; ok = True

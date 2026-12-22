@@ -2,4 +2,95 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A7 — N029, question (b), balls in ℝⁿ, n ≥ 3, the endpoint p = n/(n−2), all f
 
-Tuesday 22 December 2026, started 10:08 PT. **In progress: no verdict yet.** Audited file: `constructor_A7.md`, md5 49e4e871a1845f16c71b81de3a4d41d0. No `blind_*` file of this target is opened for this audit.
+Tuesday 22 December 2026, 10:08 PT to @TIME@ PT.
+Audited file: `constructor_A7.md`, md5 49e4e871a1845f16c71b81de3a4d41d0, the same at the start and at the end. Also read: `constructor_A5.md` (the only input; Theorem 1 was derived again), `NOTE_endpoint.md`, `MAIN_READY_A7.txt`. No `blind_*` file on part 7 was opened. (I was also the auditor of parts 5 and 6, and I have read the blind reconstruction of part 6.)
+
+## 1. Verdict
+
+| Claim | Verdict |
+|---|---|
+| **Theorem.** For every n ≥ 3, p = n/(n−2): ‖M_λf‖_p^p ≥ (1+c_nλ)‖f‖_p^p for all 0 ≤ f ∈ L^p(ℝⁿ), 0 ≤ λ ≤ 1, with c_n > 0 depending only on n | **VALID** |
+| **Corollary.** c′_nλ ≤ ε*(n,p,λ) ≤ (1+λ)ⁿ − 1 for Euclidean balls: the order is exactly λ | **VALID** |
+| Lemma 1 (growth of the flux) | **VALID** |
+| Lemma 2 (peaks), Lemma 3 (exchange) | **VALID** |
+| Lemmas 4, 5, 6 (chains) | **VALID** |
+| Section 4 (selection; (P1)–(P5); the algorithm stops) | **VALID** |
+| **Proposition 7** (Σφ_k^p ≤ C_nG) | **VALID** |
+
+**Required fixes: none.** Optional remarks: Section 6.
+**Novelty:** new as far as I can tell (Section 5).
+**What it means:** with N023 and item (xii) of the sheet, question (b) is answered for Euclidean balls for all n and all 1 < p < ∞: the order of the gain as λ → 0 is 1 if n ≤ 2 or p < n/(n−2), λ if n ≥ 3 and p = n/(n−2), and λ² if n ≥ 3 and p > n/(n−2).
+
+## 2. Line-by-line check
+
+q = p−1 = 2/(n−2), so (n−2)q = 2 and (n−2)p = n. These two identities are used everywhere, and correctly.
+
+**The input, Theorem 1 of A5.** Used: for 0 < λ ≤ λ₀, all centres v, all r > 0 and R ≥ e²r, b(v,er) ≤ C(r/R)^β b(v,R) + C∫_{r<|w−v|<R} g|w−v|^{−2}(r/|w−v|)^β dw with cλ ≤ β ≤ Cλ, constants depending only on n. This is exactly its statement; it holds for every 0 ≤ f ∈ L^p, no monotonicity or symmetry of f is needed. I derived it again (admissible ball with centre (1−λ/4)y and radius |y|/4; harmonicity of |·|^{2−n} off 0 gives z(0) = (1−λ/4)^{2−n}; root β of the convex function z; sign of 𝖫ψ on the three intervals). C does not blow up for λ → 0.
+
+**Section 1.**
+- Reductions. M_λ is sublinear and bounded on L^p, so both sides are continuous in L^p, and C_c is dense. For f ∈ C_c, F is a supremum of functions with one modulus of continuity; F ≥ f everywhere. F^p−f^p−gF^q = f(F^q−f^q) ≥ 0. Monotonicity in λ reduces to λ ≤ λ₀; for λ > λ₀, 1+cλ₀ ≥ 1+cλ₀λ.
+- (1.2): B(x,r′) ⊂ B(x′,r′+Lr) and (r′+Lr)/r′ ≤ 1+L. Correct. The two-sided bound for φ(x,Lr) follows with L−1 in place of L.
+- **Lemma 1.** Case r′ ≥ R/8: 8ⁿ(r/R)^{n−2} ≤ 8ⁿ(r/R)^β since β ≤ 1 ≤ n−2. Case r′ < R/8: R/2 ≥ e²r′/2 because e² < 8. For w ∈ B(y,r′) the set of v ∈ B(y,r′) with r′/2 < |w−v| < er′/2 has measure ≥ cr′ⁿ also for w at the boundary (er′/2 > r′). B(v,R/2) ⊂ B(y,R). The mean of |w−v|^{−2} over v, |w−v| > r′/2, is ≤ C max(|w−y|,r′)^{−2}. Multiplication by (r/r′)^{n−2} ≤ (r/r′)^β, and r′ ≥ r in the integral. Correct.
+
+**Section 2 (walks).** Only superharmonicity of Γ is used, never of f.
+- The walk leaves 𝒢 after a time with exponential tail, because the steps are bounded below; W is bounded; mass of π = mass of m; (2.1) is the sum of the identities Γ*δ_x − Γ*u_{x,ϱ} = Γ_ϱ(·−x). Correct also for signed m.
+- Γ_r ≥ cr^{2−n} for |v| ≤ r/2: the difference at |v| = r/2 is γ_nr^{2−n}(2^{n−2} − n/2 + (n−2)/8) > 0 for n ≥ 3, and it decreases in |v|.
+- (2.2), (2.3): the comparisons ⅔ϱ(z) ≤ ϱ(x) ≤ 2ϱ(z), 𝒜_z ⊂ B(z,2ϱ(z)), the bounded covering, and the local integral ∫_{|v|<a}Γ = Ca² are correct. In (2.3) c′ depends on K′/k only. (2.4) is an identity.
+- **Lemma 2.** δ ≤ 12D gives εδ ≤ 6D and m ≤ CD^{2−n}(εδ)^{−2}. For z ∈ B(x,3D): Γ*m ≥ γ_n(4D)^{2−n} and Γ*π ≤ γ_n(8D)^{2−n} (the exit points are outside B(x,11D)); the difference is ≥ ½γ_n(4D)^{2−n} for n ≥ 3. So cD^{2−n}(εδ)^{−2} ≤ W ≤ CD^{2−n}(εδ)^{−2} with constants depending only on n, **uniformly in ε and δ**. (f−Tf)₊ ≤ (f−Tf)+g because Tf ≤ f+g. Correct.
+- **Lemma 3.** The balls B(y,Lt) are disjoint and in B(x,5d/4). (2.5): the sum of the φ_y has disjoint supports. (2.6): on B(y,Lt) t^{−2} ≤ C_Λϱ^{−2}. The lower bound c_Λ in (W_σP)(z) ≥ c_Λd^{2−n}t^{−2} uses (2.6) with a constant that is independent of c_* ≤ 1; so c_* can be chosen after c_Λ. Continuity argument: {σ : W_σ ≥ 0} is a closed interval (W_σ is affine in σ); a negative part can only live outside 𝒦, and N ≤ (NP)1_𝒢 forces N = 0. Correct. In the end ∫f dω_y = A_tA_{Λt}A_{Λt}f(y).
+
+**Section 3 (chains).**
+- **Constants.** Order: C₀, C₉, c₉, C₁₃, C₆, **A** (n only); θ from C₆θ^q ≤ ⅛; ε ≤ c₉ from C₁″θ ≥ **A**, possible because C₁″ = 2^{2n+1}C_Gε^{2−n} and n ≥ 3; then Λ, N_θ, K_θ, τ₁, τ from θ alone; κ from θ, ε; κ₂ ≤ ⅛κτ². There is no circle: Lemma 4 does not contain ε, κ, κ₂. All inequalities between constants that the text uses were also checked by a program (Section 4).
+- **Lemma 4.** φ(y,r₁) ≤ C₁₃φ for r₁ ∈ [r,R] (Lemma 1, B(y,R) ⊂ Z). Drop: S_{Λr}(y) ≤ C₁₃Λ^{2−n}θ^{−1}S_r(y). Density of ω_y at most |B(0,Λt)|^{−1}, so A_tA_{Λt}A_{Λt}f ≤ (L/Λ)ⁿA_{Lt}f ≤ 3ⁿA_{Lt}f. Lemma 3 is applicable: Lt ≤ R/4 ≤ d/4, distances K_θr = 4LΛr ≥ 2Lt, B(x,60C₀R) ⊂ Z. A_{2d}f(x) ≤ S_R(x). The bound for #Y′ and then #Y depends on n, θ. Correct.
+- **The window.** 3N_θ+2 annuli of width τ₁R; a ball of radius ½τ₁R meets at most two (the text says three). So a free annulus exists. E_r increases with r also across r = τR.
+- The floor. The cost is ℓ^q∫g/δ² since (n−2)q = 2; it is continuous and non-increasing in s; at s = 1 it is ≤ θ^qκ₂φ^p ≤ κφ^p. So s exists, and s > 0 forces equality in (3.4).
+- **Lemma 5.** (a): y ∈ E_r ⊂ Ê_r gives φ(y,2δ) ≥ ℓ for r ≤ 2δ ≤ R. (b): δ(w) ≤ (3/ε)max(|w−z|,r), B(z,r′) ⊂ Z. (c): if φ(z,r) ≥ 2C_Gℓ at r = ½εδ(z), then z ∈ Ê_r by (b) for all r′ ∈ [r,R]; for r < τR the free annulus puts z into B̄(x,bR), so z ∈ E_r and δ₀(z) ≤ r < δ(z), hence δ(z) = sR. Correct; no peak of flux ≥ 2C_Gℓ is overlooked in Reg.
+- **Lemma 6.** #Y ≤ N_θ by Lemma 5(d), (3.5) and Lemma 4; |D_a| ≤ C_θr_aⁿ; ℓ^p r_a^{(2−n)p}r_aⁿ = ℓ^p. The number of non-empty D_a is ≤ C_θ/β by Lemma 1. This is the only place where 1/β appears.
+
+**Section 4 (selection).**
+- (4.1): Vitali with bounded radii; F ≥ ch on B_i by (1.2); Σ_h h^q1{F ≥ ch} ≤ CF^q for every q > 0.
+- (4.2): r → 0 in (3.2) gives g(x) ≤ Cκ₂M₀f(x) ≤ Cκ₂F(x), since g is continuous.
+- **b**, **d**, **a**_k are well defined; r_* and the upper bound of **d** depend on f and η, but they are used only for the existence of x_k and for the termination, not in an estimate.
+- (P1)–(P5): correct. (P2) is the key: x_{k′} ∈ Reg_k and R_{k′} ≥ c₉δ_k(x_{k′}) would give φ(x_{k′},r) ≥ C₁″c₉^{n−2}θφ_k > C₁₃φ_k.
+- Termination: two late chains with near centres and comparable radii contradict (P2). So for every x ∈ 𝒮, f(x) ≤ C₁h_k(x) for some k with x ∈ Reg_k.
+
+**Section 5 (Proposition 7).**
+- Types: if R_k = **d**(x_k) and s_k = 0, then φ(x_k,r) > c₈M = φ_k ≥ ℓ_k on [ρ,R_k), so x_k ∈ E_ρ and Lemma 1 gives M ≤ 2C_Gc₈M = M/4. Contradiction. Correct.
+- (N): the balls B(x_k,R_k) with comparable e_k are disjoint by (P4), (P5); Vitali for the Z_k; equality in (3.2). Correct.
+- (F): the part of the cost outside 𝓘_k is ≤ 4τ^{−2}κ₂φ^p ≤ ½κφ^p. The claim Σ1_{𝓘_k}h_k^q ≤ C_θF^q: nested pairs differ by the factor 4 (P3); for a pair that is not nested R_{k′} > c_θR_k, because w lies within (b_k+½τ)R_k of x_k and the annulus of width ½τ₁R_k belongs to Reg_k; so at most C_θ chains per level. Σ4^{−tq} converges for every q > 0. Correct.
+- (A): A_{R_k}f(x_k) = S_{R_k}(x_k) = C₁″h_m(x_k), because S_r(x_k) is strictly smaller for r > R_k. The B_k with the same parent are disjoint. (f−T_εf)₊ has the integral ≥ ¾C₁″h_m(x_k)|B_k| over B_k. **The powers of ε cancel:** C₁″^qε² = (2^{2n+1}C_G)^q, because (n−2)q = 2. So (5.4) has a constant C₆ = C₆(n), and θ makes it a contraction, for every q > 0. (5.5) uses Lemma 5(b) at the scale δ/4 ≤ R_m. Every child has one parent. Correct.
+- 𝒯 is finite, so ¼𝒯 can be absorbed.
+
+**Section 6.** The constants do not depend on η; η → 0. Correct.
+
+## 3. Points named in the task, and attacks that failed
+
+1. *Superharmonicity, Riesz potentials at the endpoint.* f is never assumed superharmonic, and no potential of −Δf is used. The potentials are those of the occupation measures of the walks, with bounded densities and compact supports.
+2. *Integrability at infinity.* f ∈ C_c after the reduction; φ(x,r) ≤ Cr^{−2}‖f‖₁ is used only to see that **d** is finite and that the radii are bounded. No constant depends on ‖f‖₁. The final inequality passes to L^p by density.
+3. *Infinitely many peaks.* The number of chains is finite for f ∈ C_c and η > 0, but unbounded; all sums over chains are estimated by G or absorbed, with constants independent of their number. Peaks with small flux are never charged individually (this was the obstruction for n ≥ 5): they are bounded by their parent through (5.4), which is linear in the fluxes and uses only q > 0.
+4. *Packing.* (4.1) and (5.1) are Vitali arguments at one level; (5.3) is a bounded overlap argument. No Carleson type sum over all scales remains.
+5. *Constants independent of f.* Checked above; r_*, sup **d** and the number of chains do not enter.
+6. *λ near 1.* Monotonicity in λ; λ₀ = λ₀(n).
+7. *Dimension 3.* p = 3, q = 2: nothing special is used, so this is a second proof of the theorem of part 6.
+8. *λ = 0.* Lemma 6 gives nothing, as it must; Proposition 7 is still true and consistent with fixed points of M₀ not being in L^p.
+9. *Too strong?* For p > n/(n−2) the gain is ≈ λ²; the proof must fail there. It does: (n−2)p > n makes the contributions of the scales in Lemma 6 grow towards the small scales, and (n−2)q > 2 destroys the cancellation in (5.4).
+
+## 4. Numerics (evidence only; `code_audit_A7/`)
+
+@NUMERICS@
+
+## 5. Literature and novelty
+
+@LITERATURE@
+
+## 6. Optional remarks (no change of the proof)
+
+@REMARKS@
+
+## 7. Accepted wording for the sheet
+
+@WORDING@
+
+## 8. Sentences that become outdated
+
+@OUTDATED@

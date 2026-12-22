@@ -35,9 +35,9 @@ def iterate(eta, n=3000, stages=14):
             bad = np.abs(u) < tp*a; w = (a[bad]**2).sum()
             if w <= rho**1.5: break
             b = np.where(bad, a/np.sqrt(w), 0); er = np.zeros(n); i, j = np.flatnonzero(bad), np.flatnonzero(~bad)
-            if rng.random() < .75 or not len(j):          # adversary 1: the cheapest errors after which as much mass as possible fails again (for a suitable direction)
-                left = eta**2*.999; need = np.maximum(b-.999*(np.abs(u)+tp*a)/(3*t*np.sqrt(w)), 0)
-                for q in i[np.argsort(-a[i]**2/np.maximum(need[i], 1e-300)**2)]:
+            if rng.random() < .75 or not len(j):          # adversary 1: x_j(f) is almost 0 for as much mass of B as the error allows, so these j fail at all later levels, too
+                left = eta**2*.999; need = .98*b
+                for q in i[np.argsort(-a[i])]:
                     if need[q]**2 <= left: er[q] = -need[q]; left -= need[q]**2
             else:                                         # adversary 2: disturb the indices outside B that are close to the level t
                 q = j[np.argsort(np.abs(np.abs(u[j])/a[j]-t))[:200]]; er[q] = a[q]; er *= eta/np.linalg.norm(er)
