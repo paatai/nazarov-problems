@@ -33,7 +33,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 | Remarks 7.3, 8.1, 8.2 | both paper audits |
 | Remark 8.3 | a sketch without proof; nothing depends on it |
 | Remark 8.4(a) (f in C⁴ with compact support) | audit 2 (`code_audit2/optional_1.diff`). Second proof: Theorem MR in Section 4.2 of blind reconstruction A3 covers all f with Σ\|c_(j,m)(f)\|^(1/3) < ∞. Audit 1 has the case of 24 derivatives |
-| Remark 8.4(b), (c) (F̂ integrable; impossible for some continuous f) | proved independently by both paper auditors (`code_audit1/optional_which.diff`, `code_audit2/optional_1.diff`); third reading by the author of audit A3. (c) uses Olevskii 1985, Theorem 2.1; all three opened it |
+| Remark 8.4(b), (c) (F̂ integrable; impossible for some continuous f) | proved independently by both paper auditors (`code_audit1/optional_which.diff`, `code_audit2/optional_1.diff`); third reading by the author of audit A3. (c) uses Olevskii 1985, Theorem 2.1; audit 2 and the author of audit A3 compared it with the source |
 
 ## Files
 

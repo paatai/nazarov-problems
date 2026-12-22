@@ -13,3 +13,13 @@ theta := 8|K|-c >= 0; theta = 0 iff prism. Exact: theta h_K(x) = (16/3) E m_x (a
     Adjacent gain eps*(|Yhat|-|R|). Sum >= c E| |R|-|Yhat| | >= c'(E|R|+E|Yhat|), because E||Y-Y''|-r| >= r/3 (three copies).
 (7) Correlation of a2 and a3: law equation (a2,a3) ~ (a2'+(a3-a3')c2, a3) up to o(theta), then Jensen in c2.
 Weights (family products 12*21 etc.) are NOT o(theta): keep exact forms.
+
+## Second part (09:xx PT)
+Basic formula: if z4 is the shortest of z1..z4, S_Phi = sum_{i<=3}[Phi(z_i+z4)-Phi(z_i)] - Phi(z4). So |S_Phi| <= C min|z_i|.
+Type (1,1',2,3): z1=lam v1, z1'=-lam' v1', z2=al2 v2, z3=al3 v3; al2=d2-al3 c2, al3=d3-al2 b3; d2=lam'a2'-lam a2, d3=lam'a3'-lam a3.
+z1+z3=(..,lam a2+al3 c2, lam'a3'), z1+z2=(..,lam'a2'-al3 c2, lam a3), z2+z3=(small,d2,d3).
+Lemma R (robust, no moments): (x_i,y_i) iid, q=r|y-y'|, r<=1/4: E{(q-2|x-x''|)_+ +(q-2|x'-x''|)_+} + eps0 E{min(|x-x'|,|y-y'|)-q} >= c0 E{q+min(|x-x'|,|y-y'|)}.
+ Proof: n=600 copies, Q=r max|y_i-y_j|. If some |x_i-x_k|<=Q/16: first terms >= 3Q/8 for one triple. Else x_i are Q/16-separated: each i has <=129 j with |x_i-x_j|<4Q; other pairs have min>=4q; bad pairs are compensated by q_ij<=q_ik+q_kj.
+E|x-x''+(y'-y)c|-E|x-x''| >= E(q-2|x-x''|)_+ by averaging over centred c.
+Difficulty: vectors away from the axes (escaping mass): adjacent products are only O(theta), not o(theta).
+Energy distance: 2E|U-V| >= E|U-U'|+E|V-V'|.
