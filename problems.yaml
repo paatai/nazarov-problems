@@ -4788,6 +4788,7 @@ problems:
   - projections of measures
   - exact overlaps
   recorded: '2026-12-21 22:10 PT'
+  recorded_commit: '73d20c16'
 - id: N189
   slug: is-a-b-absolutely-continuous-when-d-a-d-b-1-and
   title: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
