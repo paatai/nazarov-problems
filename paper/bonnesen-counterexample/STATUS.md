@@ -4,27 +4,31 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- **Title:** A negative answer to Bonnesen's uniqueness question for maximal sections and projections. **Pages:** 26, 24 references, one figure, `amsart`. **Date:** 22 December 2026, 04:59 PT.
+- **Title:** A negative answer to Bonnesen's uniqueness question for maximal sections and projections. **Pages:** 26, 25 references, one figure, `amsart`. **Date:** 22 December 2026, 05:37 PT.
 - **Problem:** N109 (Bonnesen 1929; Problem 2 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, 2023), disproved.
 - **Targets:** `targets/constant-sections-projections/` (Theorems 1 and 2), `targets/bonnesen-complements/` (Theorems 3–5, Corollary 2); see `AUDIT.md` in both.
 - **Paper audits:** `AUDIT_paper_1.md` b119233adcdd61ccd8e4338393ae6c9c (0 fatal, 0 major, 9 minor); `AUDIT_paper_2.md` c85005e5da0bf18d865480e982b61b5c (0 fatal, 0 major, 11 minor). Both read draft 1 (19 pages, `main.tex` md5 0b28e9a02698fd707e4c5ccc960ee24e) line by line. Both found no gap; all statements and proofs are correct up to the minor points. Audit 1 also computed a pair of bodies in ℝ³ independently.
-- **Added after the audits:** Section 1.5 and Section 9 (the complements). **The two paper auditors did not read them.** The statements passed a hostile audit and a blind reconstruction; the printed text was checked line by line only by its writer: `SECOND_CHECK_optional.md`. **Open: an independent reading of these two sections**, which audit 2 (finding 11) asks for.
+- **Added after the audits:** Section 1.5 and Section 9 (the complements). The two paper auditors did not read them. **The complements now have an independent reading:** `AUDIT_paper_3_complements.md` fab69e8541c6401bd38775697659e50b (second reader, printed text, every step derived again; ACCEPT WITH FIXES, 0 fatal, 0 major, 7 minor, all applied, `code_audit3/fixes.diff`). Before that the statements passed a hostile audit and a blind reconstruction, and the writer checked the printed text line by line (`SECOND_CHECK_optional.md`, which refers to `main.tex` cc2110650223f7510a40534371220230).
 - **Changes against draft 1:** `REVISIONS.md`.
 
 ## Files
 
 | file | md5 |
 |---|---|
-| `main.tex` (1180 lines) | cc2110650223f7510a40534371220230 |
-| `main.pdf` (26 pages) | 21c2b82187ecd1add5b5d0521a21b641 |
+| `main.tex` (1183 lines) | 14e473a34598260af85bf7d28d8c3361 |
+| `main.pdf` (26 pages) | bd096ce7f402de690a100d72ae2a1fa5 |
 | `code_second_check/check_equator.py`, `.txt` | 064d8abbf2575edd6b8725fda48d3552, 5a41730f654282951c13c9506cd7ce1c |
 | `code_second_check/check_complements.py`, `.txt` | 2492919c07891fd2394225833583cd36, 9dbb71e5718ad18b57266d6fcfe2eda1 |
+| `code_audit3/fixes.diff` | 55f6a3ee90fc427e0f3a0a1b825a841c |
+| `code_audit3/check_theorem4.py`, `.txt` | e24d5ee4577f10ecb344acdca5780159, 153581d9a0c7252833c34967dbecac46 |
+| `code_audit3/check_theorem5.py`, `.txt` | 8537e8a3d2c24aca62ae64824cfc99e9, d85ea4d3fda23b1aec1468ec15456f5d |
+| `code_audit3/check_algebra.py`, `.txt` | c845dc71881decb51420da29ab8454be, d15f9757792c3e79781c161a5b44b9ce |
 
 Build: pdfTeX, four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory: no warnings, no undefined references, no overfull or underfull boxes. No computation is used in the proofs. No git command that writes was run.
 
 ## Deviations from the audits
 
-1. Audit 2, finding 11: if the complements are added, their proofs need a new reading. They are added, but so far only the writer has read them again.
+1. Audit 2, finding 11: if the complements are added, their proofs need a new reading. They are added, and this reading is done: `AUDIT_paper_3_complements.md`.
 2. Where both audits repair the same place, one text is used (`REVISIONS.md`).
 
 The two optional points are done as well: the title (`code_audit1/optional_title.diff`) and the letter for the kernels in Section 4 (ϰ is now 𝒦).
@@ -36,8 +40,8 @@ The two optional points are done as well: the title (`code_audit1/optional_title
 | Theorem 1 (d ≥ 3, d ≠ 4: non-congruent bodies of revolution near the ball with equal M and P; polynomial of degree 9; family K₂(c)) | two hostile audits, blind reconstruction (level 1), both paper audits |
 | Corollary 1 (every d ≥ 2) | Theorem 1; d = 4: Nazarov, Ryabogin and Zvavitch 2013; d = 2 classical |
 | Theorem 2 (d = 3: zero divisors of the bilinear form B) | as Theorem 1 |
-| Theorem 3 (every dimension k), Theorem 4 (equator, real-analytic bodies), Theorem 5, Corollary 2 (equal central sections, odd d) | hostile audit, blind reconstruction (level 1); printed text: only `SECOND_CHECK_optional.md` |
-| Consequence of Theorem 4 if only one body is a body of revolution (Section 1.5, abstract) | hostile audit; Theorem 4 and Theorem D of [Iv] |
+| Theorem 3 (every dimension k), Theorem 4 (equator, real-analytic bodies), Theorem 5, Corollary 2 (equal central sections, odd d) | hostile audit, blind reconstruction (level 1); printed text: `SECOND_CHECK_optional.md` (writer) and `AUDIT_paper_3_complements.md` (independent reading) |
+| Consequence of Theorem 4 if only one body is a body of revolution (Section 1.5, abstract) | hostile audit; Theorem 4 and Theorem D of [Iv]; independent reading (the condition d ≥ 3 is written now) |
 | Remark 6.4 (d = 4) | hostile audit B, recording of N109, both paper audits |
 | Remark 8.1 (Theorem 2 for d ≠ 4; none for d = 4) | blind reconstruction, both paper audits |
 | Section 1.4 (a), c_L → 0 | both paper audits (audit 2 completed the argument) |
@@ -47,7 +51,7 @@ The two optional points are done as well: the title (`code_audit1/optional_title
 
 - *Theorem 1:* the proof of the constructor (`constructor_A.md`, Sections 1–7 and errata), with the slab argument of the blind reconstruction in Lemma 3.2, Lemma 4.3 for every body near the ball, and tame calculus on boxes with proofs (Lemmas 7.4, 7.5). The Nash–Moser theorem is cited (Hamilton 1982; numbers and hypotheses compared by both paper audits).
 - *Theorem 2:* constructor, written for general d.
-- *Theorems 3–5:* see `SECOND_CHECK_optional.md`, Section 3.
+- *Theorems 3–5:* see `SECOND_CHECK_optional.md`, Section 3; read again in `AUDIT_paper_3_complements.md`.
 
 ## Sources (md5)
 

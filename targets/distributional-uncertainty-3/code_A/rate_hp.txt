@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+Output of: python3 rate_hp.py 192
+intervals .7   |E||S|=0.490 M=26.31 ratio 53.69 ||f||=9.84 (log2 delta=-40)
+intervals 1    |E||S|=1.000 M=44.09 ratio 44.09 ||f||=9.64 (log2 delta=-65)

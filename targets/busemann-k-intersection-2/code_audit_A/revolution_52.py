@@ -15,7 +15,7 @@ class Rev:
         s.m=(-1.)**j*np.exp(lg(j+k/2)+lg((n-k)/2)-lg(j+(n-k)/2)-lg(k/2))
         s.r=(-1.)**j*np.exp(lg(j+.5)+lg((n-1)/2)-lg(j+(n-1)/2)-lg(.5))           # spherical Radon transform
         # eigenvalues of |x.y|^beta: known closed form, sign (-1)^{j+1} for 0<beta<2, j>=1; checked below against quadrature
-        b=s.beta; s.c=np.exp(lg(abs(j-b/2)+0.) if False else 0*j)
+        b=s.beta
         s.c=np.array([np.prod([(i-b/2)/(i+(n+b)/2) for i in range(jj)]) for jj in j])*(-1.)**j
         x,wx=np.polynomial.legendre.leggauss(4000); th=(x+1)*np.pi/4; tt=np.cos(th); ww=np.sin(th)**(n-2)*wx   # t in (0,1)
         P=np.array([eval_gegenbauer(2*jj,a,tt)/eval_gegenbauer(2*jj,a,1.) for jj in range(8)]); q=(P*tt**b*ww).sum(1); s.cerr=abs(q/q[0]-s.c[:8]).max()

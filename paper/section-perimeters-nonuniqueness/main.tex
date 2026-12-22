@@ -654,3 +654,242 @@ So $W(\lambda)\to0$ as $\lambda\to0$, a contradiction.
 \begin{remark}\label{r:two}
 The mode $j=4$ is the first even mode in which this can happen. For $j=2$ there is one free parameter at the equator, because $T_2$ is orthogonal to $1$ but not to $v^2$, and there is one condition at the pole. On the infinite cylinder the solution is $a_2(v)=(1+v^2)^{-3/2}$: with $v=P\cos\chi$ the integral over $0<\chi<\pi/2$ vanishes, because $\cos2\chi$ is odd and the other factors are even under $\chi\mapsto\frac\pi2-\chi$. Since $a_2>0$, the arguments of Section~\ref{s:sign} show no change of sign for $j=2$. We do not use this remark.
 \end{remark}
+
+\section{Long bodies with spherical ends}\label{s:bodies}
+
+\subsection{The profiles of the side}\label{ss:profiles}
+By Lemma~\ref{l:cyl}(ii) we can choose $Z\ge1$ such that on $(0,Z)$ the function $A_*$ takes positive and negative values and is not affine. There are even functions $\psi_*,\xi\in C^\infty(\R)$ with the following properties.
+\begin{itemize}
+\item $\psi_*>0$ on $(-Z,Z)$, $\psi_*=0$ outside $(-Z,Z)$, and $\int_0^\infty\psi_*A_*\dd v=0$.
+\item The support of the restriction of $\xi$ to $[0,\infty)$ is a compact subset of $(0,Z)$, and
+\[
+\int_0^\infty\xi\dd v=\int_0^\infty v\,\xi\dd v=0,\qquad\int_0^\infty\xi A_*\dd v=1 .
+\]
+\end{itemize}
+To find $\psi_*$, start from an even smooth function that is positive exactly on $(-Z,Z)$, and add a nonnegative even bump supported in the part of $(-Z,Z)$ where $A_*(|v|)$ has the appropriate sign. The function $\xi$ exists, because the three functionals $\int\xi$, $\int v\xi$ and $\int\xi A_*$ on $C_c^\infty(0,Z)$ are linearly independent. Choose $\tau_*>0$ such that
+\[
+\psi_\tau:=\psi_*+\tau\xi>0\quad\text{on }(-Z,Z)\qquad\text{for }|\tau|\le\tau_* .
+\]
+The numbers $p_0=\int_0^\infty\psi_\tau\dd v$ and $p_1=\int_0^\infty v\,\psi_\tau\dd v$ do not depend on $\tau$. For $a\in\cS$ let $\sL_\tau(a)=\int_0^\infty\psi_\tau a\dd v$. Then
+\begin{equation}\label{e:Ltau}
+\sL_\tau(A_*)=\tau\qquad(|\tau|\le\tau_*).
+\end{equation}
+
+\subsection{Exact spherical ends}\label{ss:exact}
+Let $c$ be large. Put $\nu=1-p_1c^{-2}$ and $\vartheta=p_0c^{-2}$, and for $0\le v\le v_c$, where $v_c>Z$ is defined below, let
+\begin{equation}\label{e:Gc}
+G_{c,\tau}(v)=1+c^{-2}\int_0^v(v-y)\,\psi_\tau(y)\dd y ;\qquad\text{so }G_{c,\tau}(v)=\nu+\vartheta v\quad\text{for }Z\le v\le v_c .
+\end{equation}
+For $Z\le v\le v_c$ the surface $\{\rho G_{c,\tau}(z/\rho)=1\}$ is a part of the cone $\nu\rho+\vartheta z=1$. Let $\Sigma_c$ be the sphere with the centre $c\,e_3$ and the radius $\mathsf r_c=(1-\vartheta c)(\nu^2+\vartheta^2)^{-1/2}$. It touches this cone along the circle $\rho=\rho_c$, $z=z_c$, where
+\[
+\rho_c=\frac{\mathsf r_c\,\nu}{\sqrt{\nu^2+\vartheta^2}},\qquad z_c=c+\frac{\mathsf r_c\,\vartheta}{\sqrt{\nu^2+\vartheta^2}},\qquad\text{and we put }v_c=\frac{z_c}{\rho_c} .
+\]
+For $v>v_c$ let the surface $\{\rho G_{c,\tau}(z/\rho)=1\}$ be the part $\{z>z_c\}$ of $\Sigma_c$; along its meridians $z/\rho$ increases from $v_c$ to $\infty$ as the point moves up to the pole. We extend $G_{c,\tau}$ to an even function on $\R$. So the surface $\{\rho G_{c,\tau}(z/\rho)=1\}$ is a long convex surface with spherical ends, and for $|z/\rho|\ge Z$ it does not depend on $\tau$. As $c\to\infty$ we have $\mathsf r_c=1+O(c^{-1})$, $\rho_c=1+O(c^{-1})$ and $v_c=c\,(1+O(c^{-1}))$.
+
+The function $G_{c,\tau}$ belongs to $C^{1,1}_{\mathrm{loc}}(\R)$, $G_{c,\tau}''=c^{-2}\psi_\tau$ on $[0,v_c)$, and $G_{c,\tau}$ is smooth on $[v_c,\infty)$. Let $N_{c,\tau}=G_{c,\tau}-vG_{c,\tau}'$. For $v<v_c$ we have $N_{c,\tau}=1-c^{-2}\int_0^vy\,\psi_\tau\dd y\ge1-p_1c^{-2}>0$. On the spherical part let $\nn$ be the outward unit normal vector at the point $x=c\,e_3+\mathsf r_c\nn$. There $\nabla\Gamma=\nn/\langle\nn,x\rangle$ for $\Gamma=\rho G_{c,\tau}(z/\rho)$, where $\langle\nn,x\rangle=c\,\nn_z+\mathsf r_c>0$, so $N_{c,\tau}=\partial_\rho\Gamma>0$ off the axis. Since a sphere has positive curvature, $D^2\Gamma$ is positive definite on its tangent planes, and hence $G_{c,\tau}''>0$ for $v\ge v_c$.
+
+\begin{lemma}\label{l:hyp}
+There are $c_0$ and $C_0$ such that for $c\ge c_0$ and $|\tau|\le\tau_*$ we have $\frac c2\le v_c\le2c$, and $G_{c,\tau}$ satisfies {\rm(H1)} and {\rm(H2)} with $\sigma_*=v_c^2$ and $\epsilon=C_0/c$. For every $V\ge1$, $G_{c,\tau}\to1$ in $\fG(V,1,2)$ as $c\to\infty$, uniformly in $\tau$.
+\end{lemma}
+
+\begin{proof}
+The last statement is clear, because $\psi_\tau$ is smooth and even. Let $0\le v<v_c$ and write $G,N$ for $G_{c,\tau},N_{c,\tau}$. Then $1\le G\le C$, $0\le G'\le Cc^{-2}$ and $1-p_1c^{-2}\le N\le1$, so $G^2+r(N^2+G'^2)\ge\frac12(1+r)$. For $v<Z$ and $0\le r<v_c^2$ we have $0\le N+rG''\le1+Cc^{-2}v_c^2\le C$, and
+\[
+|\partial_rk_G|\le Cc^{-2}(1+r)^{-3/2}+C(1+r)^{-5/2}\le C(1+r)^{-5/2},
+\]
+because $1+r\le Cc^2$. For $Z\le v<v_c$ and all $r\ge0$ we have $G''=0$, $N=\nu$, $G'=\vartheta$ and
+\[
+k_G(r;v)=\frac\nu{\big[(\nu+\vartheta v)^2+r(\nu^2+\vartheta^2)\big]^{3/2}}=\frac\nu{(\nu^2+\vartheta^2)^{3/2}}\,(w^2+r)^{-3/2},\qquad w=\frac{\nu+\vartheta v}{\sqrt{\nu^2+\vartheta^2}} .
+\]
+Here $w=1+O(c^{-1})$ and $\nu(\nu^2+\vartheta^2)^{-3/2}=1+O(c^{-2})$. This gives (H2) with $\epsilon=C_0/c$, and (H1) for $v\ge Z$.
+\end{proof}
+
+\subsection{Smoothing}\label{ss:smooth}
+Fix $c\ge c_0$. We make $G_{c,\tau}$ smooth and strictly convex by a small change of the second derivative on a part of $(0,v_c)$. Choose $0<z_1<z_2<Z$ such that $\supp\xi\cap[0,\infty)\subset(z_1,z_2)$. We claim that for all small $\delta>0$ there are even bounded functions $e_\delta$, independent of $\tau$, such that
+\begin{equation}\label{e:ed}
+\begin{gathered}
+e_\delta=0\text{ outside }\{z_1\le|v|\le v_c\},\qquad\int_0^\infty e_\delta\dd v=\int_0^\infty v\,e_\delta\dd v=0,\qquad\sup_\delta\nr{e_\delta}\infty<\infty,\\
+\nr{e_\delta}{L^1}\to0\ \text{ and }\ e_\delta(v)\to0\ \text{ for }|v|\ne v_c\quad\text{as }\delta\to0,
+\end{gathered}
+\end{equation}
+and such that $G_{c,\tau}''+e_\delta$ is a positive function in $C^\infty(\R)$ for $|\tau|\le\tau_*$.
+
+To see this, let $G_{\mathrm{sph}}$ be the function with $\{\rho\,G_{\mathrm{sph}}(z/\rho)=1\}\subset\Sigma_c$ that is equal to $G_{c,\tau}$ for $v\ge v_c$. It is smooth, with positive second derivative, also in a neighbourhood of $v_c$, because the ray $z=v_c\rho$ meets $\Sigma_c$ transversally. Let $\eta_\delta\in C^\infty(\R)$, $0\le\eta_\delta\le1$, $\eta_\delta=0$ on $(-\infty,v_c-\delta]$, $\eta_\delta=1$ on $[v_c,\infty)$, and let $\eta\in C^\infty(\R)$, $0\le\eta\le1$, $\eta=0$ on $(-\infty,z_2]$, $\eta>0$ on $(z_2,\infty)$. For $v\ge0$ put
+\[
+h_\delta=\eta_\delta\,G_{\mathrm{sph}}''+(1-\eta_\delta)\,(c^{-2}\psi_\tau+\delta\eta).
+\]
+This function is smooth and positive on $[0,\infty)$, it is equal to $c^{-2}\psi_\tau$ on $[0,z_2]$ and to $G_{c,\tau}''$ on $[v_c,\infty)$, and $h_\delta-G_{c,\tau}''$ is $O(\delta)$ in $L^1(0,\infty)$ and does not depend on $\tau$. Let $\phi_1,\phi_2\in C_c^\infty(z_1,z_2)$ be nonnegative bumps with different centres of mass. There are numbers $c_1(\delta),c_2(\delta)=O(\delta)$ such that $e_\delta=h_\delta-G_{c,\tau}''+c_1(\delta)\phi_1+c_2(\delta)\phi_2$ has the two vanishing moments. Since $\psi_\tau$ has a positive lower bound on $[z_1,z_2]$ for $|\tau|\le\tau_*$, the function $G_{c,\tau}''+e_\delta$ is positive for small $\delta$. The even extension of $e_\delta$ has all the properties.
+
+Now put
+\begin{equation}\label{e:Gd}
+G_{c,\tau,\delta}(v)=G_{c,\tau}(v)+\int_0^v(v-y)\,e_\delta(y)\dd y,\qquad\Gamma_{c,\tau,\delta}=\rho\,G_{c,\tau,\delta}(z/\rho).
+\end{equation}
+By \eqref{e:ed}, $G_{c,\tau,\delta}=G_{c,\tau}$ for $|v|\le z_1$ and for $|v|\ge v_c$. If $\delta$ is small, then $G_{c,\tau,\delta}-vG_{c,\tau,\delta}'=N_{c,\tau}-\int_0^vy\,e_\delta\dd y>0$ for all $v$. Near the axis $\Gamma_{c,\tau,\delta}$ is the gauge function of the sphere $\Sigma_c$ or of its reflection. So there is $\delta_0(c)>0$ such that
+\begin{equation}\label{e:inG}
+\Gamma_{c,\tau,\delta}\in\cGr\qquad\text{for }|\tau|\le\tau_*,\ 0<\delta\le\delta_0(c).
+\end{equation}
+Moreover, $\Gamma_{c,\tau,\delta}=\Gamma_{c,0,\delta}+\tau c^{-2}\rho\,q(z/\rho)$ with $q(v)=\int_0^v(v-y)\,\xi(y)\dd y$. The function $q$ vanishes near $v=0$ and for $|v|\ge Z$, so $\rho\,q(z/\rho)$ is smooth. For fixed $c$ and for $\delta\to0$, $G_{c,\tau,\delta}\to G_{c,\tau}$ in $\fG(v_c,z_1,C(c))$, uniformly in $|\tau|\le\tau_*$.
+
+\subsection{Two orthogonality relations at the spherical ends}\label{ss:orth}
+Let $c'=c/\mathsf r_c$ and $\bb=\sqrt{c'^2-1}$, which is defined for large $c$. Since $z_c\ge c$ and $\rho_c\le\mathsf r_c$, we have $v_c\ge c'>\bb$. The number $\bb$ depends only on $c$, and $\bb=c\,(1+O(c^{-1}))$. For $P>v_c$ we use the variable $x=\bb/P\in(0,\bb/v_c)$, and we put
+\begin{equation}\label{e:wi}
+w_i(x)=x^{2i}\sqrt{1-x^2}\,\frac{\bb^2}{x^2+\bb^2}\qquad(0\le x\le1,\ i=0,1).
+\end{equation}
+
+\begin{lemma}\label{l:orth}
+Let $a\in C([v_c,\infty))$, $|a(v)|\le C(1+v)$, and let
+\[
+\Lambda^\sharp(P)=(1+P^2)\int_{v_c}^Pk_G(P^2-v^2;v)\,a(v)\,T_4\Big(\frac vP\Big)\frac{\dd v}{\sqrt{P^2-v^2}}\qquad(P>v_c),\qquad G=G_{c,\tau} .
+\]
+Then $\displaystyle\int_0^{\bb/v_c}w_i(x)\,\Lambda^\sharp(\bb/x)\dd x=0$ for $i=0$ and $i=1$.
+\end{lemma}
+
+\begin{proof}
+Let $\Gamma=\rho G(z/\rho)$ and $g=\rho\,a(z/\rho)\cos4\chi$ on the set $\{z>v_c\rho\}$. The plane $z=Px$ meets the part $\{z>v_c\rho\}$ of $\Sigma_c$ in an arc, which consists of two halves with $0<\pm\chi<\frac\pi2$. By the second statement of Lemma~\ref{l:mode} and by Lemma~\ref{l:var}(ii), which hold pointwise,
+\begin{equation}\label{e:arc}
+2\Lambda^\sharp(P)=-\int\varkappa\,\nu\dd\ell
+\end{equation}
+where the integral is over this arc, $\varkappa$ is the curvature of the section of $\Sigma_c$, and $\nu$ is the normal velocity in the plane. (Here $a$ need not be smooth, because the formulas contain no derivatives of $g$.)
+
+We use the coordinates $\mathbf X\in\Sp$ on $\Sigma_c$, $x=c\,e_3+\mathsf r_c\mathbf X$. The plane $z=Px$ is given by $\mathbf X_3+c'=P\mathbf X_1$. Its distance from the centre $\mathbf X=0$ is $c'(1+P^2)^{-1/2}$, so it cuts $\Sp$ in a circle whose radius $\Upsilon$ satisfies
+\[
+\Upsilon^2=1-\frac{c'^2}{1+P^2}=\frac{\bb^2(1-x^2)}{x^2+\bb^2},\qquad x=\frac\bb P .
+\]
+Hence $\varkappa=(\mathsf r_c\Upsilon)^{-1}$. The normal velocity of the surfaces $\{\Gamma+sg=1\}$ in $\R^3$ at $s=0$ is $-g/|\nabla\Gamma|=\zeta\cos4\chi$, where $\zeta$ is a bounded continuous function of $z/\rho$; it is bounded because $\rho\,|a(z/\rho)|\le C(\rho+z)$. The cosine of the angle between the normal vector $\mathbf X$ of the sphere and the plane is $\Upsilon$, and so $\nu=\Upsilon^{-1}\zeta\cos4\chi$. Finally, $\mathrm d\ell=\mathsf r_c\dd\ell_{\mathbf X}$, where $\mathrm d\ell_{\mathbf X}$ is the length element on $\Sp$. Therefore
+\begin{equation}\label{e:arc2}
+\int\varkappa\,\nu\dd\ell=\Upsilon^{-2}\int\zeta\cos4\chi\dd\ell_{\mathbf X} .
+\end{equation}
+
+Let $\gamma=1/c'$ and
+\[
+\Theta(\mathbf X)=\frac{\big(\sqrt{1-\gamma^2}\,\mathbf X_1,\ \sqrt{1-\gamma^2}\,\mathbf X_2,\ \mathbf X_3+\gamma\big)}{1+\gamma\mathbf X_3} .
+\]
+$\Theta$ is a conformal map of $\Sp$ onto itself with the conformal factor $\sqrt{1-\gamma^2}/(1+\gamma\mathbf X_3)$; it fixes $e_3$ and commutes with the rotations about the axis $\R e_3$. On the plane we have $1+\gamma\mathbf X_3=\gamma P\mathbf X_1$. So the first coordinate of $\Theta(\mathbf X)$ is $\sqrt{1-\gamma^2}/(\gamma P)=\bb/P=x$ there, and $\Theta$ maps the circle onto the circle $\{\mathbf Y\in\Sp:\mathbf Y_1=x\}$. In particular, a point of $\Sigma_c$ with $z/\rho=v$ and $\chi=0$ lies in the plane $z=vx$, so the circle of latitude $\{z/\rho=v\}$ is mapped to a circle of latitude at the distance $\bb/v$ from the axis. We have $\bb/v<1$ for $v\ge v_c$. Since $\Theta$ fixes $e_3$, the part $\{z>v_c\rho\}$ of $\Sigma_c$ is mapped onto the part of the upper half of $\Sp$ that lies over the disc of radius $\bb/v_c<1$.
+
+On the circle $\{\mathbf Y_1=x\}$ we use the coordinate $y=\mathbf Y_2$. In the upper half of $\Sp$ the length element is $\sqrt{1-x^2}\,(1-x^2-y^2)^{-1/2}\dd y$. So
+\[
+\int\zeta\cos4\chi\dd\ell_{\mathbf X}=\sqrt{1-x^2}\int_{x^2+y^2<(\bb/v_c)^2}\tilde\zeta\big(\sqrt{x^2+y^2}\,\big)\cos4\chi\dd y,\qquad\tilde\zeta=\frac{\zeta\,(1+\gamma\mathbf X_3)}{\sqrt{1-\gamma^2}\sqrt{1-x^2-y^2}} ,
+\]
+where $\tilde\zeta$ is a bounded continuous function of the distance from the axis, and $\chi$ is the polar angle of the point $(x,y)$. Since $w_i(x)\,\Upsilon^{-2}\sqrt{1-x^2}=x^{2i}$, \eqref{e:arc} and \eqref{e:arc2} give
+\[
+-2\int_0^{\bb/v_c}w_i(x)\Lambda^\sharp(\bb/x)\dd x=\iint_{x>0,\ x^2+y^2<(\bb/v_c)^2}x^{2i}\,\tilde\zeta\cos4\chi\dd y\dd x=\frac12\int_0^{\bb/v_c}\tilde\zeta(s)\,s^{2i+1}\dd s\int_0^{2\pi}\cos^{2i}\chi\cos4\chi\dd\chi .
+\]
+The last integral is $0$ for $i=0$ and $i=1$.
+\end{proof}
+
+\section{The change of sign}\label{s:sign}
+
+\subsection{A bordering of the mode 4}\label{ss:border4}
+Let $I_k=\int_0^1x^k\sqrt{1-x^2}\dd x$; so $I_0=\frac\pi4$, $I_2=\frac\pi{16}$ and $I_4=\frac\pi{32}$. Fix a function $f\in C^\infty([0,1])$ that is constant near $0$, vanishes near $1$, and satisfies
+\begin{equation}\label{e:f}
+\int_0^1f(x)\sqrt{1-x^2}\dd x=I_0,\qquad\int_0^1f(x)\,x^2\sqrt{1-x^2}\dd x=I_2 .
+\end{equation}
+We extend $f$ by $0$ to $[0,\infty)$. Fix a function $q_0\in C_c^\infty(0,\infty)$ with $\int_0^\infty A_*q_0\dd v=1$. For large $c$ define $f_c\in\cM_4\cap C^\infty(\Sp)$ and the functional $\ell$ on $\cM_4$ by
+\begin{equation}\label{e:fc}
+f_c(u_{P,\beta})=-4f(\bb/P)\cos4\beta,\qquad\ell(g)=\int_0^\infty a(v)\,q_0(v)\dd v\quad\text{for }g=\rho\,a(z/\rho)\cos4\chi .
+\end{equation}
+If $u=u_{P,\beta}$, then $1/P=|u_3|(1-u_3^2)^{-1/2}$. So $f_c$ vanishes near $\pm e_3$, and it is smooth near the equator, because $f$ is constant near $0$. The functional is $\ell(g)=\int_{\Sp}g\psi$ with $\psi=(2\pi)^{-1}(1+v^2)^2q_0(v)\cos4\chi$, $v=|z|/\rho$, which is a smooth function in $\cM_4$. For $\Gamma\in\cGr$ let
+\begin{equation}\label{e:Bg}
+\fB_\Gamma(g,\mu)=\big(\T_{\omega_\Gamma}g+\mu f_c,\ \ell(g)\big),\qquad\fB_\Gamma:\cM_4\times\R\to(\cM_4\cap H^{1/2})\times\R .
+\end{equation}
+This is a Fredholm operator of index $0$ by Section~\ref{ss:sym}.
+
+\subsection{Three linear equations}\label{ss:three}
+Let $c$ be large, $0<\delta\le\delta_0(c)$, $|\tau|\le\tau_*$, $\Gamma=\Gamma_{c,\tau,\delta}$ and $G=G_{c,\tau,\delta}$. Suppose that
+\begin{equation}\label{e:Tgmu}
+\T_{\omega_\Gamma}g+\mu f_c=0,\qquad g\in\cM_4,\ \mu\in\R .
+\end{equation}
+Then $g$ is smooth by Lemma~\ref{l:elliptic}(i). We write $g=\rho\,a(z/\rho)\cos4\chi$ and denote by $\alpha\in\R^2$ the data of $a$. By Lemma~\ref{l:mode}, \eqref{e:Tgmu} is equivalent to
+\begin{equation}\label{e:Tgmu2}
+(1+P^2)\,\cT_Ga(P)=\mu f(\bb/P)\qquad(P>0).
+\end{equation}
+Since $\bb/v_c\to1$ as $c\to\infty$, for large $c$ we have $f=0$ on $[\bb/v_c,\infty)$. So $\cT_Ga=0$ on $(0,v_c)$, and by Lemma~\ref{l:equator} the function $a$ coincides on $[0,v_c)$ with the solution $a^\delta=a^\delta_{c,\tau,\alpha}$ of this equation with the data $\alpha$. For $P>v_c$ we split the integral in $\cT_Ga(P)$ at $v=v_c$. For $v\ge v_c$ we have $G=G_{c,\tau}$. We put $P=\bb/x$, multiply \eqref{e:Tgmu2} by $w_i(x)$, integrate over $0<x<\bb/v_c$, and use Lemma~\ref{l:orth}. The result is
+\begin{equation}\label{e:Di}
+D_i\alpha=\mu\int_0^1w_if\dd x\qquad(i=0,1),
+\end{equation}
+where
+\begin{equation}\label{e:Lambda}
+D_i\alpha=\int_0^{\bb/v_c}w_i(x)\,\Lambda(\bb/x)\dd x,\qquad\Lambda(P)=(1+P^2)\int_0^{v_c}k_G(P^2-v^2;v)\,a^\delta(v)\,T_4\Big(\frac vP\Big)\frac{\dd v}{\sqrt{P^2-v^2}} .
+\end{equation}
+(The double integrals converge absolutely; see the proof of Lemma~\ref{l:delta}.) We define a linear map $\fM_{c,\tau,\delta}$ of $\R^2\times\R$ to $\R^3$ by
+\[
+\fM_{c,\tau,\delta}(\alpha,\hat\mu)=\Big(c^2D_0\alpha-\hat\mu\int_0^1w_0f\dd x,\ \ c^2D_1\alpha-\hat\mu\int_0^1w_1f\dd x,\ \ \int_0^\infty a^\delta q_0\dd v\Big),
+\]
+where $c$ is so large that $\supp q_0\subset(0,v_c)$. We have shown:
+\begin{equation}\label{e:shown}
+\text{if \eqref{e:Tgmu} holds and $a$ has the data $\alpha$, then}\quad\fM_{c,\tau,\delta}(\alpha,c^2\mu)=(0,0,\ell(g)).
+\end{equation}
+Let $\fM_{c,\tau,0}$ be defined by the same formulas with $G_{c,\tau}$ in place of $G_{c,\tau,\delta}$ and with the corresponding solution $a^0=a^0_{c,\tau,\alpha}$ in place of $a^\delta$. Finally, let
+\[
+\fM_\tau(\alpha,\hat\mu)=\Big(I_0\,(\sL_\tau(A_\alpha)-\hat\mu)+I_2\,\sm(A_\alpha),\ \ I_2\,(\sL_\tau(A_\alpha)-\hat\mu)+I_4\,\sm(A_\alpha),\ \ \int_0^\infty A_\alpha q_0\dd v\Big).
+\]
+
+\begin{lemma}\label{l:delta}
+For every fixed large $c$, $\fM_{c,\tau,\delta}\to\fM_{c,\tau,0}$ as $\delta\to0$, uniformly in $|\tau|\le\tau_*$.
+\end{lemma}
+
+\begin{proof}
+It is sufficient to consider sequences $\delta_m\to0$, $\tau_m\to\tau$ and $\alpha_m\to\alpha$. By Lemma~\ref{l:equator}(ii) with $V=v_c$, the solutions $a^{\delta_m}$ converge to $a^0$ uniformly on $[0,v_c)$. On $[0,v_c]$ the functions $G_{c,\tau,\delta}$ and $N_{c,\tau,\delta}$ are bounded from below, and $G_{c,\tau,\delta}''$ is bounded, by constants that depend on $c$ only. So $k_G(r;v)\le C_c(1+r)^{-1/2}$. Since $\mathrm dx=\bb P^{-2}\dd P$, the integrands in $D_i\alpha$, as functions of $(v,P)$, are bounded by $C_c(1+P^2-v^2)^{-1/2}(P^2-v^2)^{-1/2}$. This function is integrable over $\{0<v<v_c<P\}$. The integrands converge almost everywhere, because $e_\delta(v)\to0$ for $v<v_c$. So the claim follows by dominated convergence.
+\end{proof}
+
+\begin{lemma}\label{l:limit}
+$\fM_{c,\tau,0}\to\fM_\tau$ as $c\to\infty$, uniformly in $|\tau|\le\tau_*$.
+\end{lemma}
+
+\begin{proof}
+Let $|\alpha|\le1$; the constants $C$ below do not depend on $c$, $\tau$ and $\alpha$. By Lemma~\ref{l:hyp} we can apply Lemma~\ref{l:decay} to $G_{c,\tau}$ on $[0,v_c)$ for all large $c$, with $t_0$ independent of $c$ and $\tau$. On $[0,\sqrt{t_0}]$ the functions $a^0$ are bounded by Lemma~\ref{l:equator}(i) and Lemma~\ref{l:hyp}. So
+\begin{equation}\label{e:a0}
+|a^0(v)|\le C(1+v)^{-2}\qquad(0\le v<v_c).
+\end{equation}
+By Lemma~\ref{l:equator}(ii), $a^0\to A_\alpha$ as $c\to\infty$, uniformly on each interval $[0,V]$ and uniformly in $\tau$ and $\alpha$. This gives the convergence of the third component of $\fM_{c,\tau,0}$. Since $w_i(x)\to x^{2i}\sqrt{1-x^2}$ uniformly on $[0,1]$, \eqref{e:f} implies $\int_0^1w_0f\dd x\to I_0$ and $\int_0^1w_1f\dd x\to I_2$. It remains to show that
+\begin{equation}\label{e:goal}
+c^2D_i\alpha\to I_{2i}\,\sL_\tau(A_\alpha)+I_{2i+2}\,\sm(A_\alpha)\qquad(i=0,1).
+\end{equation}
+
+Fix $V\ge Z$ and split the integral over $v$ in \eqref{e:Lambda} at $v=V$. Let $P>v_c$ and $r=P^2-v^2$; recall that $v_c\ge c/2$.
+
+\emph{The part $v\le V$.} On $[0,V]$ we have $G,N=1+O_V(c^{-2})$, $G'=O_V(c^{-2})$ and $G''=c^{-2}\psi_\tau$, and $P\ge c/2$. So
+\[
+N+rG''=\Big(1+\frac{P^2}{c^2}\psi_\tau(v)\Big)\big(1+O_V(c^{-2})\big),\qquad G^2+r(N^2+G'^2)=P^2\big(1+O_V(c^{-2})\big),
+\]
+and $T_4(v/P)=1+O_V(c^{-2})$. Hence
+\[
+(1+P^2)\,k_G(r;v)\,T_4\Big(\frac vP\Big)\frac1{\sqrt{P^2-v^2}}=\Big(\frac1{P^2}+\frac{\psi_\tau(v)}{c^2}\Big)\big(1+O_V(c^{-2})\big).
+\]
+Since $c^2P^{-2}=c^2\bb^{-2}x^2\to x^2$ uniformly and $\bb/v_c\to1$, the contribution of $v\le V$ to $c^2D_i\alpha$ tends to
+\[
+\int_0^1x^{2i}\sqrt{1-x^2}\int_0^V\big(x^2+\psi_\tau(v)\big)A_\alpha(v)\dd v\dd x=I_{2i}\,\sL_\tau(A_\alpha)+I_{2i+2}\int_0^VA_\alpha\dd v ,
+\]
+uniformly in $\tau$ and $\alpha$.
+
+\emph{The part $V<v<v_c$.} Here $G''=0$ and, by (H2), $k_G(r;v)\le C(1+r)^{-3/2}$ for all $r\ge0$. By \eqref{e:a0} and $\mathrm dx=\bb P^{-2}\dd P$, the contribution to $c^2D_i\alpha$ is at most
+\[
+Cc^3\iint_{V<v<v_c<P}\frac{\mathrm dv\dd P}{v^2\,(1+r)^{3/2}\,r^{1/2}} .
+\]
+If $v\le v_c/2$ or $P\ge2v_c$, then $r\ge\frac34P^2$. So this part of the integral, with the factor $Cc^3$, is at most $Cc^3V^{-1}\int_{v_c}^\infty P^{-4}\dd P\le C/V$. In the remaining region $v_c/2<v<v_c<P<2v_c$ we have $v^{-2}\le Cc^{-2}$ and $r\ge v_c(P-v)=p+q$, where $p=v_c(P-v_c)$ and $q=v_c(v_c-v)$ are between $0$ and $v_c^2$. So this part is at most
+\[
+Cc^3\cdot c^{-2}\cdot v_c^{-2}\iint_{0<p,q<v_c^2}\frac{\mathrm dp\dd q}{(1+p+q)^{3/2}(p+q)^{1/2}}\le\frac Cc\int_0^{2v_c^2}\frac{m^{1/2}\dd m}{(1+m)^{3/2}}\le\frac{C\,L(c)}c .
+\]
+
+Altogether, the upper limit for $c\to\infty$ of the difference of the two sides of \eqref{e:goal} is at most $C/V+C\int_V^\infty|A_\alpha|\dd v$, uniformly in $\tau$ and $\alpha$. We let $V\to\infty$ and use \eqref{e:Sdecay}.
+\end{proof}
+
+\begin{proposition}\label{p:sign}
+There are $c$ and $\delta$ such that for $\Gamma_\tau=\Gamma_{c,\tau,\delta}$, $|\tau|\le\tau_*$, the following holds. The operator $\fB_{\Gamma_\tau}$ is bijective for all $|\tau|\le\tau_*$, and the number $\mu(\tau)$ defined by
+\begin{equation}\label{e:mu}
+\fB_{\Gamma_\tau}(g,\mu(\tau))=(0,1)\qquad\text{with some }g\in\cM_4
+\end{equation}
+satisfies $\mu(-\tau_*)<0<\mu(\tau_*)$.
+\end{proposition}
+
+\begin{proof}
+First we compute $\fM_\tau^{-1}(0,0,1)$. Let $\fM_\tau(\alpha,\hat\mu)=(0,0,s)$. Since $I_0I_4-I_2^2=\pi^2/256\ne0$, the first two components give $\sL_\tau(A_\alpha)=\hat\mu$ and $\sm(A_\alpha)=0$. By Lemma~\ref{l:cyl}(i), $A_\alpha=\eta A_*$ for some $\eta\in\R$. The third component gives $\eta=s$, and then $\hat\mu=s\tau$ by \eqref{e:Ltau}. So $\fM_\tau$ is injective, hence bijective, and the last component of $\fM_\tau^{-1}(0,0,1)$ is $\tau$. The map $\fM_\tau$ depends continuously on $\tau\in[-\tau_*,\tau_*]$.
+
+By Lemma~\ref{l:limit} and Lemma~\ref{l:delta} we can fix first $c$ and then $\delta$ such that for all $|\tau|\le\tau_*$ the map $\fM_{c,\tau,\delta}$ is bijective, and the last component $\hat\mu(\tau)$ of $\fM_{c,\tau,\delta}^{-1}(0,0,1)$ satisfies $|\hat\mu(\tau)-\tau|<\tau_*/2$.
+
+Let $\fB_{\Gamma_\tau}(g,\mu)=(0,0)$. By \eqref{e:shown}, $\fM_{c,\tau,\delta}(\alpha,c^2\mu)=(0,0,0)$. So $\alpha=0$ and $\mu=0$, hence $\cT_Ga=0$ on $(0,\infty)$ by \eqref{e:Tgmu2}, and $a=0$ by Lemma~\ref{l:equator}(i), applied for all $V$. This shows that $\fB_{\Gamma_\tau}$ is injective. It has index $0$, so it is bijective. Finally, \eqref{e:mu} and \eqref{e:shown} give $\fM_{c,\tau,\delta}(\alpha,c^2\mu(\tau))=(0,0,1)$, so $c^2\mu(\tau)=\hat\mu(\tau)$. For $\tau=\pm\tau_*$ this number has the sign of $\tau$.
+\end{proof}
+
+\begin{remark}\label{r:necessary}
+The two relations \eqref{e:Di} are only necessary conditions for the regularity of $g$ at the poles. This is sufficient, because the index of $\fB_\Gamma$ is known.
+\end{remark}

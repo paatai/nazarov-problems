@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1: paper/constant-width-minimal-volume
 
-"The smallest volume of bodies of constant width in high dimensions", 14 pages, draft 1. Tuesday, 22 December 2026. 04:52–05:40 PT.
+"The smallest volume of bodies of constant width in high dimensions", 14 pages, draft 1. Tuesday, 22 December 2026. 04:52–05:38 PT.
 Audited `main.tex`: md5 81225c3b2a2e849a8009b23e6e79c046 at the start and at the end. The report of the other auditor was not opened.
 
 ## 1. Verdict: ACCEPT WITH FIXES
@@ -97,7 +97,7 @@ This is a complete proof, but it needs a second check before it is used. The com
 | `best_const.py` | best constant of the argument in Section 4: 0.798506 |
 | `check_sym.py` | Proposition 6.2, Step 3: 40,000 random cases with random blocks, no violation, largest |P+Q| = 2.000000; Lemma 6.3 for the ball: the n-th root of the quotient tends to 1 (0.990 for n = 1200) |
 | `check_n3.py` | Theorem 1.5(a) for n = 3: the smallest quotient Φ(K)/Φ(M₃) over 300 random bodies is 1.0596 |
-| `check_notmin.py` | the volumes in M1; the first variation in Section 5 for n = 2: difference quotients −0.2278, −0.2215, −0.2184 for ε = 0.02, 0.01, 0.005, predicted limit −0.2153 |
+| `check_notmin.py` | the volumes in M1 (U₃ and U₄ by Monte Carlo: 3.362 ± 0.002 and 3.545 ± 0.003; literature 3.3635 and 3.5494); the first variation in Section 5 for n = 2: difference quotients −0.2278, −0.2215, −0.2184 for ε = 0.02, 0.01, 0.005, predicted limit −0.2153 |
 
 I also looked for a body with Θ(K) < r_0, which would give r_∞ < r_0 by Theorem 1.3. For M_n the quotient Θ(M_n)ⁿ/r_0ⁿ tends to about 1.52. For small changes of M_n that keep the invariance under permutations the smallest value that I found is 1.38 (numerical, not a proof). So nothing is added to Section 7, item (1).
 

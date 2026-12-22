@@ -1,73 +1,80 @@
 Curated by Paata Ivanisvili
 
-# AUDIT — target `local-tb-unbuffered` (N049; 21 December 2026, PT)
+# AUDIT — target `local-tb-unbuffered` (N049; 21–22 December 2026, PT)
 
-Problem N049: Hofmann's local Tb problem without buffering (Hytönen–Nazarov, Adv. Math. 372 (2020), 107306; "HN" below, numbers of arXiv version 2).
+Problem N049: Hofmann's local Tb problem without buffering (Hytönen–Nazarov, Adv. Math. 372 (2020), 107306; "HN" below, numbers of arXiv version 2). `σ = 1/p + 1/q`.
 
-## Verdict (21 December 2026, 23:47 PT; file updated 22 December 2026, 01:15 PT): VERIFIED — partial
-Solved for `d = 1` and `d = 2` (all `p, q ∈ (1,∞)`); for `d >= 3` in the range `1/p + 1/q <= d/(d-1)`. In these cases unbuffered accretive systems for `T` and `T*` imply that `T` is bounded on `L^2(R^d)`.
+## Verdict (22 December 2026, 05:37 PT): VERIFIED — solved
+For `d <= 2` the buffer is not needed, for all `p, q ∈ (1,∞)`. For `d >= 3` it can be dropped if and only if `σ <= d/(d-1)`. (Systems on the dyadic cubes, as in the source.)
+The positive half was recorded on 21 December 2026, 23:47 PT, as a partial result.
 
-| Statement | Hostile audit A | Blind reconstruction A |
-|---|---|---|
-| Theorem for `K` bounded qualitatively (`constructor_A2.md`, Theorem 1; contains Proposition B of `constructor_A.md`) | VALID, given HN Theorem 2.13 | VALID, own complete proof, given HN Theorem 2.10; the range `d/(d-1)` was found independently |
-| The same for truncations `T_δ`, uniformly in `δ` | VALID, given HN Theorem 2.13 | not covered (his statement has a bounded kernel) |
-| Proposition 4 (for `d >= 3`, `1/p + 1/q > d/(d-1)` no cut-off satisfies the estimate of Lemma 3) | VALID; a limit of the method, not a counterexample | no explicit verdict (his file does not mention it) |
-| Lemma 3, Proposition 2 (Cotlar inequality without buffer) | VALID | not used in his proof |
-| Proposition B'' (first version of `constructor_A.md`: `T` bounded a priori, unbounded kernel) | INVALID as proved | – (withdrawn by the constructor, not recorded) |
+## The question and the reading that is used
+*On the sheet (precise restatement):* "Let `p,q ∈ (1,∞)` with `1/p+1/q > 1`. Suppose `T` has a (not necessarily buffered) `(p,q')`-accretive system and `T*` has a `(q,p')`-accretive system. Is `T` bounded on `L^2(R^d)`, with norm controlled by the implied constants? (No antisymmetry of `K` is assumed.)"
+*In the source:* "The question then became whether these testing conditions for the model case also suffice for genuine singular integral operators" (HN, p. 2); "Whether one can remove the word 'buffered' from Theorem 2.9 for general exponents remains open" (arXiv version 1, Remark 2.10).
 
-The sheet marks the sentence on truncations as checked by the hostile audit only.
-Proposition 4 is **not** on the sheet; it is superseded by the counterexample below.
+- *Reading used:* a question for each dimension and each pair `(p,q)`. This is the literal wording of the restatement, and the stronger of the two possible readings. Every pair is decided:
+
+| d | exponents | is the buffer superfluous? | part |
+|---|---|---|---|
+| 1, 2 | all | yes | (a) |
+| >= 3 | `σ <= d/(d-1)`, endpoint included | yes | (a) |
+| >= 3 | `σ > d/(d-1)` | no | (b) |
+
+- *Weaker reading* ("does it hold for all exponents at once?"): yes for `d <= 2`, no for `d >= 3`. The status would be the same.
+- "Solved" and not "disproved", because the answer is yes for `d <= 2` and in a part of the range for `d >= 3`. Not "partial", because no pair is left open.
+- **The range `1 + 1/d < σ <= 1 + 1/(d-1)` is not open.** `blind_statements_A.md` contains the positive theorem only for `σ <= 1 + 1/d`, an older and weaker form, and `blind_reconstruction_C.md` (Section 1) quotes it in this form. The theorem up to `d/(d-1)` is Theorem 1 of `constructor_A2.md` and Theorem 2 of `blind_reconstruction_A.md` (found there independently); both checks are VALID, and the complete proof is on the sheet.
+
+## Statements and checks
+
+| Statement | Source of the proof | Hostile audit | Independent reconstruction |
+|---|---|---|---|
+| (a) `σ <= d/(d-1)` or `d <= 2`; `K` bounded qualitatively | `constructor_A2.md`, Theorem 1; `blind_reconstruction_A.md`, Theorem 2 (two different proofs) | A: VALID, given HN Theorem 2.13 | A (level 1): VALID, given HN Theorem 2.10 |
+| The same for truncations `T_δ`, uniformly in `δ` | `constructor_A2.md`, Section 3 | A: VALID; both paper audits: correct | only for `σ <= 1` (B, Proposition 2; C, Section 11); not decided there for `σ > 1` |
+| (b) Counterexample, dyadic cubes, `p, q < 2` | `blind_reconstruction_A.md`, Theorem 3 | B: VALID | B (Claim A): VALID; C (Claim A): VALID |
+| (b) Counterexample, dyadic cubes, all `p, q` | Theorem 4 there | B: VALID | C (Claim B): VALID. (B: for `d = 3` only, where it is Claim A) |
+| (b) One operator with `|K| <= 1` that is not bounded, dyadic cubes | `audit_hostile_B.md`, Section 7 | both paper audits: correct | B, Proposition 3: own proof, for every pair for which the counterexample exists |
+| Counterexample with test functions on **all cubes**, `p, q < 2` | `blind_reconstruction_A.md`, Theorem 5 | B: VALID WITH FIXES (one sentence on uniformity); both paper audits: correct | C (Claim C, Section 10): VALID, by a different construction. (B: not reconstructed) |
+| `(s,s)`-systems do not suffice for `s < 2`, any `d`, all cubes | by-product of `blind_reconstruction_A.md`, 6.5 | B: VALID | B, Corollary in Section 2: VALID |
+| Proposition 4 of `constructor_A2.md` (no cut-off works for `σ > d/(d-1)`) | | A: VALID | superseded by (b); not on the sheet |
+| Proposition B'' of `constructor_A.md`, first version (unbounded kernel, `T` bounded a priori) | | A: INVALID as proved | withdrawn, not recorded |
+
+**All cubes and dyadic cubes.** (a) needs test functions on dyadic cubes only, so it holds a fortiori if they are given on all cubes. (b) is claimed for test functions on the dyadic cubes for all `p, q`, and on all cubes for `p, q < 2` (for `d = 3` this is always the case).
+
+**Not recorded: all cubes for `max(p,q) >= 2` (`d >= 4`).** Theorem C in Section 10 of `blind_reconstruction_C.md` (version of 05:32 PT) covers all `p, q`. The recorder read this proof line by line, tested its algebra and the geometry of the cut rays with his own program, and found no error; but it is one proof with one reading. With a second check the answer would be the same for systems on all cubes.
 
 ## Files
 | File | md5 | Remarks |
 |---|---|---|
-| `constructor_A.md` | cdf8877ea580b37123f5d97253779aa7 | audited version 886af4c809a60e1aaae291c803393457; then only the section "Errata after the audit" was added |
-| `constructor_A2.md` | 007022e6a748b0c914a58fe91845d3ba | audited version 44f37eac111d98bb48ba23791712e2b5; then only the section "Errata after the audit" was added |
-| `audit_hostile_A.md` | 03d97d99536834e0e3c827c2f67aed86 | finished 21 December 2026, 23:17 PT; code in `code_audit_A/` |
-| `blind_statements_A.md` | 50b44ad6daad877acf38352183a87c35 | level 1: statement for `1/p + 1/q <= 1 + 1/d`, and the question whether this condition can be weakened |
-| `blind_reconstruction_A.md` | 4b6edbdc6081495ea58dc784b9ca9d44 | final version (file of 22 December 2026, 00:30 PT). Version 1 (21 December, 21:58 PT), on which the record rests, had md5 c756378ddd94ab85de0d2bee1c990e35; Sections 1–3 are the same up to one remark |
-| `audit_hostile_B.md` | 46bde2dcb3656f3f00f129a3f5e641d9 | 22 December 2026, 01:11 PT; formal audit of Sections 4–6 of `blind_reconstruction_A.md` (counterexample); code in `code_audit_B/` |
+| `constructor_A.md` | cdf8877ea580b37123f5d97253779aa7 | with "Errata after the audit" |
+| `constructor_A2.md` | 007022e6a748b0c914a58fe91845d3ba | with "Errata after the audit" |
+| `audit_hostile_A.md` | 03d97d99536834e0e3c827c2f67aed86 | 21 December, 23:17 PT; positive half |
+| `blind_reconstruction_A.md` | 4b6edbdc6081495ea58dc784b9ca9d44 | final version, 22 December, 00:30 PT; Sections 1–3 positive half, Sections 4–6 counterexample |
+| `audit_hostile_B.md` | 46bde2dcb3656f3f00f129a3f5e641d9 | 22 December, 01:11 PT; counterexample |
+| `blind_reconstruction_B.md` | 04fde8e9dde64ad73da04d39fe9419f1 | version 3, 22 December, 04:46 PT |
+| `blind_reconstruction_C.md` | fbac85e0eb6bc15c6e029c442d2ab87c | 22 December, 05:32 PT; the head of the file says "final reading in progress". Section 10 was still "not reconstructed" in the version of 05:23 PT |
+| `blind_statements_A.md`, `blind_statements_B.md` | 50b44ad6daad877acf38352183a87c35, 7572db825036268adc57eee138b1d724 | statements for the readers |
+| `blind_hints_B.md`, `blind_hints_B2.md` | af5f4ce5a9eb62055ea0a3ffee7cca59, d43c7380f66c7d4a9f8325401c403296 | hints of level 2 |
 
-`code_A/` and `code_audit_A/` are evidence only; no statement depends on them.
+`code_A/`, `code_audit_A/`, `code_audit_B/`, `code_blind_A/`, `code_blind_B/`, `code_blind_C/` are evidence only; no statement depends on them.
 
-## The checks
-- **Hostile audit A.** Overall VALID WITH FIXES; no fix touches a proof. The hypotheses of HN Theorems 2.10 and 2.13 were compared line by line with arXiv version 2, and the proof of Theorem 2.13 was read; a second (unrefereed) proof of a theorem of this kind is in arXiv:2610.40135v2, Theorem 1.3.
-- **Blind reconstruction A (level 1).** Both the original statement and the larger range are proved completely, by a shorter argument: the cut-off depends on one test function only and is a product of functions of one variable, which are constant on the slabs where the test function is concentrated. It makes the system buffered, and HN Theorem 2.10 applies.
-- **Recorder.** The recorder is the author of the hostile audit, so this is not a third independent check. He read the proof of the blind reconstruction line by line and found it correct. It stands on the sheet as the main proof, with full details; the proof of `constructor_A2.md` is the second proof there, in brief.
+## The checks of the counterexample
+- **Author.** The counterexample was found by the blind reader of the positive half; so for (b) and for the statement on all cubes he is the author, and reader B, reader C and audit B are the checks.
+- **Reader B (level 2, first hints at 01:34 PT).** Claim A by a different walk between two ends and one direction per exit. Proposition 3 (one operator). He had seen the audit file of 21 December before the task and knew the positive range, but nothing about the counterexample.
+- **Reader C (level 2).** One hour without hints; `blind_hints_B.md` at 03:38 PT, `blind_hints_B2.md` at 04:06 PT (statements of the main steps, no proofs). Known from the hints: the walk with two companions, the chains, the exit condition, and for all exponents the remark on extra steps and on the difference `hA - gB`. All proofs are his own. Different from the original: nothing leaves `Q_0` (absorption at the last exit); the additional steps stand at the beginning of every visit, with variance `π^(2θ)`, `1/p' < θ < 1/q`; the exit kernel contains an extra ball that carries the difference `hA - gB`. For all cubes (no hints): fluxes sorted by pairs of levels, and "gates".
+- **Recorder.** The author of the audits A and B is also the recorder; so this is not a further independent check. He read Sections 3–10 of `blind_reconstruction_C.md` line by line and found no error. Own tests: the nine compatibility conditions of the exit kernel and the horizontal fluxes (symbolic), the moment bounds of Lemma 3 (uniform in the length of the walk inside the window for `θ`, lost outside), the flux identity (10.2) and the ray kernels of Section 10 (random finite models, defects of size 10⁻¹⁴).
 
-## Fixes required by the audit (its Section 7)
-| No. | Fix | Where it is done |
-|---|---|---|
-| 1, 2 | proof sketch: `η` is a large multiple of the path distance; bad cubes and normalization for `ℓ(R) = 1`; lower the exponents first if `1/p + 1/q <= 1` | sheet; errata of `constructor_A2.md` |
-| 3 | truncations: the hypotheses are on `T_δ` and `(T_δ)*` | sheet; errata of `constructor_A2.md` |
-| 4 | one numbering for HN, version named | sheet: arXiv version 2 throughout (2.10, 2.11, 2.13 instead of 2.2, 2.3, 2.6, also inside the quotation); errata |
-| 5 | credit: "beyond duality"; for `d = 1` the case `p, q <= 2` was known | sheet; errata of `constructor_A2.md` |
-| 6 | wording of the limit of the method | errata of `constructor_A2.md`; the paragraph is not on the sheet, see above |
-| 7 | remark after Lemma 1: example | errata of `constructor_A.md` |
-| 8 | table in Section 9: measure of the set where `η ≠ 1` | errata of `constructor_A2.md` |
-| 9 | environment `theorem*` | sheet |
+## Fixes
+- Audit A, Section 7: all done (sheet; errata of `constructor_A.md` and `constructor_A2.md`).
+- Audit B, Section 9: fixes 4 (every `α ∈ (0,1]`) and 6 (limits of the counterexample) are on the sheet; fixes 1, 2, 3, 5 are explanations for `blind_reconstruction_A.md`; they are given in full in the audit, count as errata of that file, and are included in the paper.
+- Readers B and C ask for no correction of a statement.
 
 ## Known and new
-- *Known without buffer:* `1/p + 1/q <= 1` (Auscher–Yang; Auscher–Routin, by Hardy's inequality); `p, q ∈ (1,2]`, `1/p + 1/q < 1 + 1/(d max(p,q))` (Martikainen–Mourgoglou–Tolsa for antisymmetric kernels; Merlo–Mourgoglou–Puliatti, arXiv:2610.40135, unrefereed, in general). For `d = 1` the latter is all `p, q <= 2`.
-- *Black boxes:* HN Theorems 2.10 and 2.13. The depth of the result lies there.
-- *New as far as we can tell:* the theorem outside the known range. For `d = 1` the gain is small.
-- Auscher and Routin expected that the statement without buffer fails for exponents close to 1; for `d = 1, 2` this is not so.
-- The qualitative boundedness of the kernel cannot simply be dropped from the proofs: for `1/p + 1/q > 1` the duality `∫ β Tf = ∫ f T*β` can fail (examples in `audit_hostile_A.md`, Section 3, and in `constructor_A.md`, Section 4). Hofmann's formulation also assumes a bounded kernel.
+- *Known without buffer:* `σ <= 1` (Auscher–Yang; Auscher–Routin; Lacey–Vähäkangas); `p, q ∈ (1,2]`, `σ < 1 + 1/(d max(p,q))` (Martikainen–Mourgoglou–Tolsa for antisymmetric kernels; Merlo–Mourgoglou–Puliatti, arXiv:2610.40135, unrefereed, in general). For `d = 1` the latter is all `p, q <= 2`.
+- *Black boxes:* HN Theorems 2.10 and 2.13, for the positive half only. The counterexample is self-contained.
+- *New as far as we can tell:* the rest. Auscher and Routin expected a failure for exponents close to 1; this is right for `d >= 3` and wrong for `d <= 2`. No counterexample was found in the literature.
 
-## Open
-`d >= 3` and `1/p + 1/q > d/(d-1)`. The verified results say nothing about this range; see the next section.
-
-## Counterexample beyond `d/(d-1)`: hostile audit passed, second check pending, NOT recorded
-`blind_reconstruction_A.md`, Sections 4–6. *Theorems 3 and 4: for `d >= 3` and all `p, q ∈ (1,∞)` with `1/p + 1/q > d/(d-1)` the theorem without buffer is false.* There are kernels in `C_c^∞` with uniform Calderón–Zygmund constants and uniform unbuffered systems for `T` and `T*`, but with arbitrarily large norms. Theorem 5: for `p, q < 2` this also holds with test functions on all cubes.
-
-| Statement | Hostile audit B (`audit_hostile_B.md`, 22 December 2026, 01:11 PT) | Blind reconstruction B |
-|---|---|---|
-| Theorem 3 (`p, q < 2`) | VALID | pending (`blind_statements_B.md`, Claim A) |
-| Theorem 4 (all `p, q`) | VALID | pending (Claim B) |
-| Theorem 5 (all cubes) | VALID WITH FIXES (one sentence on uniformity) | pending (Claim C, optional) |
-| One operator with `|K| <= 1` that is not bounded (`audit_hostile_B.md`, Section 7) | proved there by the auditor | not among the claims |
-
-If the second check is positive, N049 is answered completely in the formulation of the source: *yes if `d <= 2`; for `d >= 3` yes if and only if `1/p + 1/q <= d/(d-1)`.* Not covered: test functions that serve for all truncations of `T` at once (Martikainen–Mourgoglou–Tolsa, Theorem 4.6; Merlo–Mourgoglou–Puliatti, Corollary 1.5). Proposition 4 is superseded by the counterexample. The truncation sentence on the sheet (`T_δ`) was given to the second reader as side question D.
+## Open variants (not part of the question)
+For `d >= 3`, `σ > d/(d-1)`: the same test functions for all truncations `T_ε` at once (Martikainen–Mourgoglou–Tolsa, Theorem 4.6; Merlo–Mourgoglou–Puliatti, Corollary 1.5; our example violates this hypothesis); antisymmetric kernels.
 
 ## Recorded
-Sheet N049 (`problem.tex`, `problem.pdf`), status partial; one line in `catalog/openness/B_riesz.md` (P085-Q1).
+Sheet N049 (`problem.tex`, `problem.pdf`), status solved; one line in `catalog/openness/B_riesz.md` (P085-Q1); note and table of checks in `paper/local-tb-unbuffered/STATUS.md`. The paper itself ("The local Tb theorem without buffer: the sharp range of exponents", final) is unchanged.

@@ -6,6 +6,8 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
 22 December 2026, 04:45 PT.
 
+**Note, 22 December 2026, 05:37 PT.** The independent reconstruction of the negative part is finished and positive (`targets/local-tb-unbuffered/blind_reconstruction_B.md`, `blind_reconstruction_C.md`; summary in `AUDIT.md` there). Problem N049 is recorded as solved. The last column of the table of checks and the paragraph after it are updated. `main.tex` and `main.pdf` say nothing about the checks and are unchanged.
+
 - Title: "The local Tb theorem without buffer: the sharp range of exponents". 27 pages, `amsart`, 2 figures, 3 tables, 12 references.
 - Target: `targets/local-tb-unbuffered` (problem N049, question of Hytönen and Nazarov: arXiv:1206.0907, version 1, Remark 2.10, p. 3; version 2, Remark 2.11, p. 4).
 
@@ -34,16 +36,16 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 | Statement in the paper | Hostile audit | Paper audits 1, 2 (line by line) | Independent reconstruction |
 |---|---|---|---|
 | Theorem 1(a): no buffer needed for d <= 2, and for d >= 3 if 1/p + 1/q <= d/(d-1) | A: VALID | correct, correct | A (level 1): VALID, own proof; this proof is used in the paper |
-| Theorem 1(b): the same for truncations, uniformly | A: VALID | correct, correct | not covered |
-| Theorem 2, dyadic cubes, p, q < 2 (Sections 3-6) | B: VALID | correct, correct | **pending** |
-| Theorem 2, dyadic cubes, all p, q (Section 7) | B: VALID | correct, correct | **pending** |
-| Theorem 2, all cubes, p, q < 2 (Section 8) | B: VALID WITH FIXES (included) | correct, correct | **pending** |
-| Corollary 3 (complete answer) | B: VALID | correct, correct | **pending** (follows from Theorems 1 and 2) |
-| Corollary 4 (one operator) | proof in audit B, Section 7, item 3 | correct, correct | reader B, Proposition 3: dyadic cubes, conditional on Theorem 2 |
-| Theorem 5 ((s,s)-systems, s < 2) | B: checked as a by-product | correct, correct | **pending** (first step of Theorem 2) |
+| Theorem 1(b): the same for truncations, uniformly | A: VALID | correct, correct | B and C: own proofs for 1/p + 1/q <= 1 only |
+| Theorem 2, dyadic cubes, p, q < 2 (Sections 3-6) | B: VALID | correct, correct | B and C (level 2): VALID, own proofs |
+| Theorem 2, dyadic cubes, all p, q (Section 7) | B: VALID | correct, correct | C (level 2): VALID, own proof |
+| Theorem 2, all cubes, p, q < 2 (Section 8) | B: VALID WITH FIXES (included) | correct, correct | C (Section 10): VALID, by a different construction |
+| Corollary 3 (complete answer) | B: VALID | correct, correct | follows from Theorems 1 and 2 |
+| Corollary 4 (one operator) | proof in audit B, Section 7, item 3 | correct, correct | B, Proposition 3: own proof for dyadic cubes, given Theorem 2 |
+| Theorem 5 ((s,s)-systems, s < 2) | B: checked as a by-product | correct, correct | B, Corollary in Section 2: VALID, own proof, all cubes |
 | The sentences O1 and O3 (all (s,s)-systems are buffered; stronger testing conditions on Q) | - | proposed by audit 1, checked by the merger | - |
 
-**The negative part (Sections 3-9: Theorems 2 and 5, Corollaries 3 and 4) still waits for the independent reconstruction.** It now has three positive line-by-line checks of the written proof, but no proof found independently. It is recorded on the problem sheet separately, after the reconstruction. If the reconstruction finds an error that cannot be repaired: remove Sections 3-9, Theorems 2 and 5, Corollaries 3 and 4 and the corresponding parts of the introduction; Theorem 1 alone is a paper of about 6 pages.
+Reader C also gives a proof of Theorem 2 with test functions on all cubes for all p, q, which is case (iii) of Section 1.5 ("What we do not treat"). It has been read once; it needs a second check before it is used. If it is confirmed, it can be added in a later version; no statement of the present version changes.
 
 ## Sources (md5)
 

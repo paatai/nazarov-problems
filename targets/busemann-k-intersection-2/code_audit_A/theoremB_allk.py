@@ -5,13 +5,13 @@ for linear images diag(s,1,...,1)."""
 import numpy as np
 from revolution_52 import Rev,bodies
 for n,k in[(5,2),(7,2),(8,3),(9,2),(9,4),(10,3),(10,4),(11,4)]:
-    s=Rev(n,k,J=60,Q=400); m=n-2*k; j=np.arange(60)
+    s=Rev(n,k,J=120,Q=700); m=n-2*k; j=np.arange(120)
     from scipy.special import gammaln as g
     mm=(-1.)**j*np.exp(g(j+m/2)+g((n-m)/2)-g(j+(n-m)/2)-g(m/2))
     cnt=0;mx=0;mn=9;mom=0
-    for r in bodies(s,300):
+    for r in bodies(s,120):
         f=r**(n-k); L=s.ap(s.m,f); l=s.mean(abs(L)**(n/k))**(k/n); mom=max(mom,l/np.sqrt(s.mean(f*f)))
         if L.min()<=0: continue
         cnt+=1; N=s.ap(mm,L*L); mn=min(mn,N.min()/N.max())
         if N.min()>0: mx=max(mx,s.mean(N**(n/m))**(m/n)/s.mean(r**n)**(2*(n-k)/n))
-    print(f"(n,k,m)=({n},{k},{m}) I_kK exists for {cnt:3d} of 300; min over bodies of min N/max N = {mn:9.2e} (>0); max normalized |I_m I_kK|^(m/n) -1 = {mx-1:9.2e}; max of l/||f||_2 -1 = {mom-1:9.2e}",flush=True)
+    print(f"(n,k,m)=({n},{k},{m}) I_kK exists for {cnt:3d} of 120; min over bodies of min N/max N = {mn:9.2e} (>0); max normalized |I_m I_kK|^(m/n) -1 = {mx-1:9.2e}; max of l/||f||_2 -1 = {mom-1:9.2e}",flush=True)

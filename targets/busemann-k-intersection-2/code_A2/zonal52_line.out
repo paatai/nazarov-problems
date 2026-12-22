@@ -1,0 +1,5 @@
+discretized ratio of the ellipsoid: exp(0.63511940)
+start  0 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.00e-01, end log(R/R_ell)=+3.997e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [3s]
+start  1 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.09e-01, end log(R/R_ell)=+3.858e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [5s]
+start  2 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.19e-01, end log(R/R_ell)=+3.846e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [8s]
+start  3 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.61e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [12s]

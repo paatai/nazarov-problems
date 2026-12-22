@@ -2,6 +2,21 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/bonnesen-counterexample
 
+## Independent reading of the complements (22 December 2026, 05:37 PT)
+
+Before: `main.tex` md5 cc2110650223f7510a40534371220230, 26 pages, 24 references. After: `main.tex` md5 14e473a34598260af85bf7d28d8c3361, 26 pages, 25 references.
+`AUDIT_paper_3_complements.md` (Sections 1.5 and 9): ACCEPT WITH FIXES, fatal 0, major 0, minor 7, all applied. No theorem, no formula of a proof and no number of a statement, equation or section changed. Exact text: `code_audit3/fixes.diff`.
+
+| Point | Place | Change |
+|---|---|---|
+| 1 | abstract, last sentence | the condition d ≥ 3 added (for d = 2 the sentence is false: bodies of constant width) |
+| 2 | Section 1.5, consequence of Theorem 4 | the same condition added |
+| 3 | Section 1.5, k = 1 | "another body of the same constant width" |
+| 4 | Section 1.5, after Corollary 2 | "oscillate more and more" explained: a quotient ‖·‖_k/‖·‖₀ is unbounded along the sequence of pairs; convergence in C^∞ said |
+| 5 | Section 9, first paragraph; before (9.7) | a smooth even function of ϱ is a smooth function of ϱ²: said and cited, new entry [Whi43] |
+| 6 | Lemma 9.1(ii) and its proof, Section 9.3 | the function Γ is now Ω, because Γ is the gamma function in Lemma 9.2 |
+| 7 | Section 9.3, Conclusion | the body is called K; i was an exponent in the same lines |
+
 ## Final version (22 December 2026): paper audits 1 and 2 merged, complements added
 
 Before (draft 1, the audited text): `main.tex` md5 0b28e9a02698fd707e4c5ccc960ee24e, 19 pages, 23 references. After: `main.tex` md5 cc2110650223f7510a40534371220230, 26 pages, 24 references.
@@ -41,6 +56,6 @@ The facts in 2-2, 2-3 and 2-4 were read again in [NRZ13] (Section 4 with (8), (9
 | Section 1.5, Sections 9.4, 9.5 | Theorem 5, Corollary 2: equal central sections in addition, odd d, near the ball |
 | abstract, after Theorem 1, Section 1.8, references | one sentence each; new entry [Gro96] |
 
-These sections were not in the draft that the two paper auditors read. Audit 2 (finding 11) says that their proofs need a new reading if they are added; so far only the writer has read them again.
+These sections were not in the draft that the two paper auditors read. Audit 2 (finding 11) says that their proofs need a new reading if they are added. This reading is done, see the section above.
 
 **Files.** `complements/` (the draft of these sections, 04:27 PT) is removed, because its text is now in `main.tex`; its test program is in `code_second_check/`.
