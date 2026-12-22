@@ -275,6 +275,7 @@ problems:
     url: https://doi.org/10.1016/j.aim.2015.11.048
   - label: P. Ivanisvili, D. Stolyarov, V. Vasyunin, P. Zatitskiy, Mem. Eur. Math. Soc. (2026); Bellman functions on simple non-convex plane domains
     url: https://doi.org/10.4171/mems/30
+  papers: [bellman-equation-viscosity]
   target: bellman-equation-solvability
   progress: full
   result: solved
@@ -1484,6 +1485,7 @@ problems:
   - label: D. Elboim, Y. Spinka, O. Yakir, Optimal matchings of randomly perturbed lattices, Int. Math. Res. Not. IMRN 2026 — solves the part on Gaussian perturbations of the lattice (matching tails exp(−cr⁴)); the parts on GEF zeros and the Ginibre process are posed there as open questions
     url: https://doi.org/10.1093/imrn/rnag034
     locator: §1 (displayed statement after (1.1)) and Theorem 1.1; open parts in §4.2
+  papers: [gef-zeros-weakly-correlated-lattice]
   target: weakly-correlated-lattice
   progress: full
   result: solved
@@ -1766,6 +1768,7 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — solved, for two explicit notions of weak correlation (the source fixes none). There is a field ξ on the lattice Λ = √π Z², invariant in law under shifts, such that λ + ξ_λ runs through the zeros of the Gaussian entire function (a bijection), P(|ξ_λ| > R) ≤ C exp(−cR⁴) (optimal; the known bound had an additional logarithm), and ξ is a quasi-local function of independent labels: up to exp(−cr²), ξ_λ depends only on the labels within distance r outside an event of probability C exp(−cr). Hence covariances of bounded Lipschitz functions of ξ_A and ξ_B, and, for finite sets, the total variation distance between the joint law and the product law, are at most C(|A| + |B|) exp(−c dist(A, B)). Method: the quotient of F and the Weierstrass sigma function is equivariant under Λ, the increments of its argument along the sides of the cells give an integer-valued local flow, and random blocks exchange their surplus of zeros. The upper bounds of the Jancovici–Lebowitz–Manificat law for α > 1 can be read off from the field. New as far as we can tell. Not covered: Gaussian perturbations (Section 1.4.2 of the source), the JLM law for α < 1 and its lower bounds. Open: the best rate of decorrelation; a matching that is a function of the zero set alone and has a rate'
   openness_file: catalog/openness/C1_random_zeros.md
+  papers: [gef-zeros-weakly-correlated-lattice]
   target: weakly-correlated-lattice
   progress: full
   result: solved
@@ -3755,6 +3758,7 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — solved in the following sense: (a) a proof of Beurling''s theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor''s formula); (b) a quantitative version for arbitrary sequences, an inequality between two level sets: if ‖f‖ = 1, E_N(f) ≤ exp(−Λ) and s ≤ Λ, then |{|f| ≤ exp(−Λ)}| is at most about |{|f| ≤ exp(−s)}|^(Λ/s) in the natural normalization. It contains Theorem A of the source with a rate, has the order of Theorem B of part I for regular sequences, and is two-sided there: the largest level set decreases like exp(−Λ/Λ_*), where S(Λ_*) = const and S(Λ) = Σ min(λ_n, Λ, n)/n². For irregular sequences and small level sets no matching lower bound is claimed.'
   openness_file: catalog/openness/E1_uncertainty.md
+  papers: [beurling-constructive-sharp]
   target: beurling-sharp
   progress: full
   result: solved
@@ -4388,6 +4392,7 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — answer YES, in the sense of a supermartingale argument: the upper bound (1.10) for the conditional gauge is proved, for all 0 < α ≤ 2 and under the hypotheses of Frazier, Nazarov and Verbitsky, by an explicit supermartingale of the conditioned process, in the manner of Khas''minskii''s lemma with a scale. The method needs no symmetry and only an upper bound for the potential kernel; it also gives the bound up to the exit from an arbitrary open set. A symmetric Markov chain shows that the quasi-metric hypothesis cannot simply be dropped. A second probabilistic proof (Hölder''s inequality and shells) comes from the blind reconstruction. New as far as we can tell; the inequality itself is a theorem of the source. A construction path by path is not given'
   openness_file: catalog/openness/F_operators_pde.md
+  papers: [reverse-jensen-gauge]
   target: reverse-jensen
   progress: full
   result: solved
