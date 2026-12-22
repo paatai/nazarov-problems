@@ -16,5 +16,8 @@ for c in (1.0, .5, .1, .02):
         best = q.max()
         for i in np.argsort(-q)[:12]:
             r = minimize(lambda p: -ratio(p) if abs(p[2]+1j*cplx*p[3]) > 1e-3 else 0, [x[i].real, x[i].imag, y[i].real, y[i].imag], method='Nelder-Mead', options=dict(xatol=1e-10, fatol=1e-13, maxiter=4000)); best = max(best, -r.fun)
+        W = 0                                # the largest ratios again with 60 digits
+        for i in np.argsort(-q)[:400]:
+            X, Y, C = mp.mpmathify(complex(x[i])), mp.mpmathify(complex(y[i])), mp.mpf(c); W = max(W, (phi_mp(abs(X+Y), C)+phi_mp(abs(X-Y), C)-2*phi_mp(abs(X), C))/abs(Y)**2/(C*C/8))
         x = rng.uniform(0, 1, n)**.5*(np.exp(2j*np.pi*rng.uniform(size=n)) if cplx else rng.choice([-1, 1], n)); y = rng.uniform(0, 1, n)**.5*(np.exp(2j*np.pi*rng.uniform(size=n)) if cplx else rng.choice([-1, 1], n))
-        print('   E=%s: sup of the second difference / |y|^2 = %.8f = kappa*(1%+.1e);  (2.2): max error %.1e' % (name, best, best/kap-1, np.abs(g(x+y, c)+g(x-y, c)-2*g(x, c)+np.abs(y)**2).max()))
+        print('   E=%s: sup of the second difference / |y|^2 = %.8f = kappa*(1%+.1e); in 60 digits: kappa*(1%+.1e);  (2.2): max error %.1e' % (name, best, best/kap-1, W-1, np.abs(g(x+y, c)+g(x-y, c)-2*g(x, c)+np.abs(y)**2).max()))

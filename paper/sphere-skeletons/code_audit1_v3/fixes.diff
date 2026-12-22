@@ -1,0 +1,33 @@
+--- a/main.tex
++++ b/main.tex
+@@ -300,3 +300,3 @@
+ 
+-The analogous question for rational functions, without randomness and without the term $-\frac N2\log(1+|z|^2)$, has been answered. Let $f$ be a rational function whose numerator has a larger degree than its denominator. The trajectories of $-\nabla\log|f|$ are those of the Newton flow $\dot z=-f(z)/f'(z)$, with sinks at the zeros and sources at the poles of $f$. If this flow is structurally stable, then the zeros of $f$ and the descending separatrices of the saddles, with the saddles, form a connected plane multigraph $G(f)$, and each of its bounded faces contains exactly one pole. So $G(f)$ corresponds to the zero graph $G_A$, the poles correspond to the local maxima of $U_A$, and the dual of $G(f)$ corresponds to the skeleton. Jongen, Jonker and Twilt~\cite[Theorems~A and~B]{JJT91} proved that a connected plane multigraph with more than two vertices is, up to homeomorphisms of the plane, such a graph $G(f)$ if and only if every cycle $C$ satisfies
++The analogous question for rational functions, without randomness and without the term $-\frac N2\log(1+|z|^2)$, has been answered. Let $f$ be a rational function whose numerator has a larger degree than its denominator. The trajectories of $-\nabla\log|f|$ are those of the Newton flow $\dot z=-f(z)/f'(z)$, with sinks at the zeros and sources at the poles of $f$. If this flow is structurally stable, then the zeros of $f$ and the descending separatrices of the saddles, with the saddles, form a connected plane multigraph $G(f)$, and each of its bounded faces contains exactly one pole. So $G(f)$ corresponds to the zero graph $G_A$, the poles correspond to the local maxima of $U_A$, and the dual of $G(f)$ corresponds to the skeleton. If $f$ is a polynomial, then $G(f)$ is a plane tree, and every plane tree occurs; this answer to a question of Smale is due to Marin~\cite{Mar87} and to Shub, Tischler and Williams~\cite{STW88}. For rational functions Jongen, Jonker and Twilt~\cite[Theorems~1.1, A and~B]{JJT91} proved that a connected plane multigraph with more than two vertices is, up to homeomorphisms of the plane, such a graph $G(f)$ if and only if every cycle $C$ satisfies
+ \[
+@@ -1022,3 +1022,3 @@
+ 
+-\emph{The degree of $0$.} Let $J$ be the Jordan curve formed by $s^\pm$, $x_\pm$ and these four separatrices. It is contained in $\Sigma\cup D_+\cup D_-$, a set with connected complement. So one of the components of $S^2\setminus J$, which we call $\mathcal O$, is contained in $\Sigma\cup D_+\cup D_-$. The curve $J$ meets the curve $\{X=0\}$ in $\Sigma$ only at $s^+$ and $s^-$, and crosses it there; the part of $\{X=0\}$ with $y_\eta<y\le y_1$ leads to the boundary of $\Sigma$, so it lies outside $\mathcal O$, and the part between $s^-$ and $s^+$, which contains $0$, lies in $\mathcal O$. So $0$ is the only critical point in $\mathcal O$, and $\mathcal O$ contains no zero of $F$. The domain $\mathcal O$ is invariant under the flow. Each of the saddles $s^\pm$ has exactly one ascending separatrix in $\mathcal O$. As $t\to-\infty$ it converges to a critical point in $\overline{\mathcal O}$ at which $U$ is larger than $U(s^+)=U(s^-)$, that is, to $0$. Conversely, an ascending separatrix that starts at $0$ stays in $\mathcal O$ and converges to $s^+$ or $s^-$. So exactly two ascending separatrices start at $0$.
++\emph{The degree of $0$.} Let $J$ be the Jordan curve formed by $s^\pm$, $x_\pm$ and these four separatrices. It is contained in $\Sigma\cup D_+\cup D_-$, a set with connected complement. So one of the components of $S^2\setminus J$, which we call $\mathcal O$, is contained in $\Sigma\cup D_+\cup D_-$. The curve $J$ meets the curve $\{X=0\}$ in $\Sigma$ only at $s^+$ and $s^-$, and crosses it there; the part of $\{X=0\}$ with $y_\eta<y\le y_1$ leads to the boundary of $\Sigma$, so it lies outside $\mathcal O$, and the part between $s^-$ and $s^+$, which contains $0$, lies in $\mathcal O$. So $0$ is the only critical point in $\mathcal O$, and $\mathcal O$ contains no zero of $F$. The domain $\mathcal O$ is invariant under the flow. Each of the saddles $s^\pm$ has exactly one ascending separatrix in $\mathcal O$. As $t\to-\infty$ it converges to a critical point in $\overline{\mathcal O}$. This is not one of the saddles $s^\pm$, because the descending separatrices of $s^\pm$ lie on $J$; so it is $0$. Conversely, an ascending separatrix that starts at $0$ stays in $\mathcal O$ and converges to $s^+$ or $s^-$. So exactly two ascending separatrices start at $0$.
+ 
+@@ -1555,3 +1555,7 @@
+ 
+-By Theorem~\ref{thm:sink}, $2\pi\le\alpha\le3\pi$, and for spherical caps the bound $3\pi$ is exact. The numerical evaluation of~\eqref{eq:slope} for the image $D$ of the unit disc under $\Phi(\zeta)=(0.112\,\zeta+0.040\,\zeta^2+0.025\,\zeta^3)/(1-0.966\,\zeta-0.037\,\zeta^2-0.070\,\zeta^3)$, whose area is about $2.964\,\pi$, indicates that $\alpha<3\pi$.
++By Theorem~\ref{thm:sink}, $2\pi\le\alpha\le3\pi$. For spherical caps the bound $3\pi$ is exact. Indeed, with the notation of the proof of part~(c) let $\beta=\frac{1-c^2}{1+c^2}$ and $x+iy=\frac{1+\zeta}{1-\zeta}$. The geodesics that end at the sink are the half-lines $\{x>0,\ y=\mathrm{const}\}$, directed towards $x=+\infty$, and, up to a constant, $v=k\beta\log((1+x)^2+y^2)-k\log(1+2\beta x+x^2+y^2)$. So
++\[
++\frac{\partial v}{\partial x}=-\frac{2k(1-\beta)\,x\,\bigl((1+x)(1+2\beta+x)+y^2\bigr)}{\bigl((1+x)^2+y^2\bigr)\bigl(1+2\beta x+x^2+y^2\bigr)} ,
++\]
++which is negative for all $x>0$ and $y\in\R$ if and only if $\beta\ge-\frac12$, that is, $\Area(D)=2\pi(1-\beta)\le3\pi$. The numerical evaluation of~\eqref{eq:slope} for the image $D$ of the unit disc under $\Phi(\zeta)=(0.112\,\zeta+0.040\,\zeta^2+0.025\,\zeta^3)/(1-0.966\,\zeta-0.037\,\zeta^2-0.070\,\zeta^3)$, whose area is about $2.964\,\pi$, indicates that $\alpha<3\pi$.
+ 
+@@ -1610,2 +1614,5 @@
+ 
++\bibitem[Mar87]{Mar87}
++A. Marin, \emph{Les arbres de Shub--Smale}, Publ. D\'ep. Math. (Lyon) (1987), no.~4B, 1--7.
++
+ \bibitem[Mil06]{Mil06}
+@@ -1634,2 +1641,5 @@
+ 
++\bibitem[STW88]{STW88}
++M. Shub, D. Tischler and R.~F. Williams, \emph{The Newtonian graph of a complex polynomial}, SIAM J. Math. Anal. \textbf{19} (1988), no.~1, 246--256.
++
+ \bibitem[Sun15]{Sun15}

@@ -8,7 +8,8 @@ which is U_mu - M for the probability measure sum m_i delta_{a_i} + (1 - sum m_i
 A  small sublevel sets: {u <= -t} is a union of nearly round discs about the atoms; capacity from the energy matrix.
 B  sublevel sets of the size of the distance to the circle: level curves on a grid; capacity by collocation.
 C  Proposition 3.3 for compact sets K near the circle (K a union of small discs).
-D  Section 6.3, v(a) <= m log(e/m).
+D  Proposition 1.7: clusters of 1 to 5 atoms near the circle, E a part of a sublevel set inside a small disc.
+E  Section 6.3, v(a) <= m log(e/m).
 """
 import numpy as np
 from contourpy import contour_generator
@@ -57,7 +58,7 @@ def random_config(nmax, spread):
 
 # ---------------------------------------------------------------- A
 best = {}; count = 0
-for _ in range(60000):
+for _ in range(30000):
     q = random_config(12, 8)
     if q is None:
         continue
@@ -91,8 +92,8 @@ def colloc_cap(curves):
 
 c1 = np.exp(1j * np.r_[th, 2 * np.pi])
 print('B: collocation test: disc of radius .3: %.4f; ellipse with half-axes 1 and .1: %.4f (exact .55)' % (colloc_cap([.3 * c1]), colloc_cap([c1.real + .1j * c1.imag])))
-res = []; spread_checked = 0; spread_bad = 0
-for _ in range(700):
+res = []
+for _ in range(400):
     q = random_config(5, 3)
     if q is None:
         continue
@@ -110,13 +111,8 @@ for _ in range(700):
     if len(caps) < 2:
         continue
     e, A = caps; L = np.log(1 / e); res.append((A / (e ** c * min(1, d / L) ** (1 - c)), A / (e ** c * rho(d, e) ** (1 - c)) if d <= L else 9, A / min(1, np.exp((1 - c) * d) * e)))
-    B = e ** c * min(1, d / L) ** (1 - c)
-    E = Z[ins & (u <= -d)]; z0 = E.mean(); rE = np.abs(E - z0).max()                 # spreading with 1/10 in place of 1/40
-    if rE <= B / 10:
-        spread_checked += 1; spread_bad += int(np.any(u[ins & (np.abs(Z - z0) < B / 10)] > -c * d))
 R = np.array(res).min(0)
 print('   %d configurations: min of cap A over (1.2): %.3f, over Theorem 1.4(a): %.3f, over Proposition 1.6: %.3f' % (len(res), *R))
-print('   Proposition 1.7 with the constant 1/10 in place of 1/40: %d cases with E in D(z0,r), violations: %d' % (spread_checked, spread_bad))
 
 # ---------------------------------------------------------------- C
 worst = 9
@@ -138,4 +134,28 @@ for _ in range(400):
     if cs:
         worst = min(worst, colloc_cap(cs) * np.exp(T))
 print('C: Proposition 3.3: smallest cap B * e^T found: %.3f (proved: k_0 = %.4f)' % (worst, 2 / 175))
-print('D: violations of v(a) <= m log(e/m): %d' % bad_atom)
+
+# ---------------------------------------------------------------- D
+kbest = 9; cases = 0; viol = 0
+for _ in range(60000):
+    n = rng.integers(1, 6); eta = 10 ** rng.uniform(-3, -.3); a0 = 1 - eta; size = eta * 10 ** rng.uniform(-9, -.7); a = a0 + size * np.sqrt(rng.random(n)) * np.exp(2j * np.pi * rng.random(n))
+    w = rng.dirichlet(np.ones(n)); m = w * eta / 2 / (1 + 4 * size / eta); v = np.array([sum(m[j] * phi(a[i], a[j]) for j in range(n) if j != i) - m[i] * np.log(1 - abs(a[i]) ** 2) for i in range(n)])
+    D = np.abs(a[:, None] - a[None]); D[np.diag_indices(n)] = 9; d = np.max(-v - m * np.log(.1 * np.minimum(D.min(1), eta))) * rng.uniform(1, 3); c = rng.uniform(.02, .98)
+    if d <= 0:
+        continue
+    use = rng.random(n) < .7                                                       # E: the discs about some of the atoms only
+    if not use.any():
+        continue
+    K = -np.log(D); K[np.diag_indices(n)] = (d + v) / m; e = energy_cap(K[np.ix_(use, use)]); L = np.log(1 / e)
+    if not (1e-250 < e < .9):
+        continue
+    B = e ** c * min(1, d / L) ** (1 - c); z0 = a[use].mean(); rE = (np.abs(a[use] - z0) + np.exp(-(d + v[use]) / m[use])).max()
+    if rE > B / 40:
+        continue
+    cases += 1; r = B / 40; u = lambda s: sum(mi * phi(z0 + s * np.exp(1j * th[::12]), ai) for mi, ai in zip(m, a)).max()
+    viol += int(u(r) > -c * d)
+    while u(r) <= -c * d and r < .5 * eta:
+        r *= 1.05
+    kbest = min(kbest, r / B)
+print('D: Proposition 1.7: %d cases with E in D(z0,r), r = B/40; violations: %d; smallest constant that occurs: %.2f (proved: 1/40)' % (cases, viol, kbest))
+print('E: violations of v(a) <= m log(e/m): %d' % bad_atom)

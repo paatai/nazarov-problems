@@ -30,3 +30,7 @@ ratio with absolute values | ratio with signs | control (even kernel)
   lacunary segments        N =   86 : 0.0042 | +0.0009 | 0.086
   lacunary segments        N =  342 : 0.0047 | +0.0013 | 0.199
   lacunary segments        N = 1366 : 0.0049 | +0.0015 | 0.381
+  lacunary segments        N = 2730 : 0.0050 | +0.0015 | 0.504
+  random points            N =   64 : 0.0069 | -0.0011 | 0.035
+  random points            N =  256 : 0.0059 | -0.0002 | 0.034
+  random points            N = 1024 : 0.0061 | -0.0001 | 0.038

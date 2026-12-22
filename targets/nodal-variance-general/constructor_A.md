@@ -100,7 +100,7 @@ The covariance of $(U(p),U(q))$ for $f^{(n)}$ is at least that of the second sum
 
 ## 3. The count as a function on the coefficient space
 
-Let $f=\sum_{i\le D}\xi_iY_i$ be nice and $f_\xi=\sum\xi_iY_i$ for $\xi\in\mathbb R^D$. For $p\in X$ let $\mathcal M(p)\xi=U_\xi(p)$ be the scaled 1-jet of $f_\xi$ at $p$, $A(p)=\mathcal M(p)\mathcal M(p)^T=\operatorname{Cov}U_L(p)$, $L_p=\ker\mathcal M(p)$ (dimension $D-m-1$), $H_\xi(p)$ the scaled Hessian at $p$, and $Y(p)\in\mathbb R^D$ the vector with $\langle\xi,Y(p)\rangle=\langle f_\xi(p),e_p(p)\rangle$; so $\langle Y(p),Y(q)\rangle=K_L(p,q)$. $X_\bullet\sim\mathcal N(0,I_D)$ denotes the coefficient vector (written $\mathsf X$ below). Let $C_0(\xi)$ be the set of the singular zeros of $f_\xi$, $\Delta=\{\xi:C_0(\xi)\ne\emptyset\}$ and $\Delta_{reg}$ the set of $\xi\in\Delta$ with exactly one singular zero $p(\xi)$, $\det H_\xi(p(\xi))\ne0$. $\mathcal H^{D-1}$ is the Hausdorff measure. Let $\pi:\tilde X\to X$ be a covering with $n_0$ sheets, $N_1(\xi)$ the number of components of $Z(f_\xi)$ and $N_\pi(\xi)$ the number of components of $\pi^{-1}(Z(f_\xi))$. In Sections 3, 4 and 7–9 $N$ denotes one of the three functions $N_1$, $N_\pi$, $n_0N_1-N_\pi$, and $n_N=1,\ n_0,\ 0$ respectively. Constants may depend on $n_0$.
+Let $f=\sum_{i\le D}\xi_iY_i$ be nice and $f_\xi=\sum\xi_iY_i$ for $\xi\in\mathbb R^D$. For $p\in X$ let $\mathcal M(p)\xi=U_\xi(p)$ be the scaled 1-jet of $f_\xi$ at $p$, $A(p)=\mathcal M(p)\mathcal M(p)^T=\operatorname{Cov}U_L(p)$, $L_p=\ker\mathcal M(p)$ (dimension $D-m-1$), $H_\xi(p)$ the scaled Hessian at $p$, and $Y(p)\in\mathbb R^D$ the vector with $\langle\xi,Y(p)\rangle=\langle f_\xi(p),e_p(p)\rangle$; so $\langle Y(p),Y(q)\rangle=K_L(p,q)$. $\mathsf X\sim\mathcal N(0,I_D)$ denotes the coefficient vector. Let $C_0(\xi)$ be the set of the singular zeros of $f_\xi$, $\Delta=\{\xi:C_0(\xi)\ne\emptyset\}$ and $\Delta_{reg}$ the set of $\xi\in\Delta$ with exactly one singular zero $p(\xi)$, $\det H_\xi(p(\xi))\ne0$. $\mathcal H^{D-1}$ is the Hausdorff measure. Let $\pi:\tilde X\to X$ be a covering with $n_0$ sheets, $N_1(\xi)$ the number of components of $Z(f_\xi)$ and $N_\pi(\xi)$ the number of components of $\pi^{-1}(Z(f_\xi))$. In Sections 3, 4 and 7–9 $N$ denotes one of the three functions $N_1$, $N_\pi$, $n_0N_1-N_\pi$, and $n_N=1,\ n_0,\ 0$ respectively. Constants may depend on $n_0$.
 
 **Proposition 3.1.** (a) $\Delta$ is closed and a Lebesgue null set, $N$ is finite and locally constant on $\mathbb R^D\setminus\Delta$. (b) $\Delta_{reg}$ is a $C^\infty$ hypersurface, relatively open in $\Delta$, with unit normal $\mathbf v(\xi)=Y(p(\xi))/|Y(p(\xi))|$; $\mathcal H^{D-1}(\Delta\setminus\Delta_{reg})=0$ and $\mathcal H^{D-1}(\Delta\cap B_r)\le C_fr^{D-1}$. (c) Near $\xi_0\in\Delta_{reg}$ the function $N$ takes one value $N_+$ on the side to which $\mathbf v$ points and one value $N_-$ on the other side, and $|N_+-N_-|\le2n_0$. (d) For every Borel function $g\ge0$
 $$\int\sum_{p\in C_0(\xi)}g(p,\xi)\,d\mathcal H^{D-1}(\xi)=\int_X\int_{L_p}g(p,\xi)\,|\det H_\xi(p)|\Big(\frac{K_L(p,p)}{\det A(p)}\Big)^{1/2}d\mathcal H^{D-m-1}(\xi)\,dV_L(p).\tag{3.1}$$
@@ -381,3 +381,73 @@ The hypotheses are needed for large $L$ only.
 **Corollary 5.** Let $L=T$, and consider $T^{-m/2}f_T$, with the covariance $T^{-m}\mathcal K_T(x,y)$, $\mathcal K_T(x,y)=\sum_j\chi^2(\tau_j/T)\varphi_j(x)\varphi_j(y)$. The function $w=\chi^2$ is even and belongs to $C_c^\infty(\mathbb R)$. By [BV, Lemma 2.4(b)] (heat kernel expansion and Stone–Weierstrass theorem), in all charts $E_p$ the kernel converges to $k_\chi(u-v)$, $k_\chi(z)=(2\pi)^{-m}\int_{\mathbb R^m}\chi(|\xi|)^2\cos(\xi\cdot z)d\xi$, in $C^k$ on compact sets for every $k$, uniformly in $p$. As in (a) this gives $(\mathrm S1)_k$, $(\mathrm S2)$, $(\mathrm S4)$ for large $T$ (jets of $F_\chi$ are linearly independent by Lemma 6.1(b)). By [BV, Lemma 2.5] (finite propagation speed) $|\partial_x^\alpha\partial_y^\beta\mathcal K_T(x,y)|\le C_nT^{m+|\alpha|+|\beta|}(1+Td(x,y))^{-n}$ for all $n$; so $|J_T(p,q)|\le C(1+Td(p,q))^{-m-1}$, and $(\mathrm S3)$ holds. As $\chi$ is even and smooth, $\xi\mapsto\chi(|\xi|)$ is in $C_c^\infty(\mathbb R^m)$, and $F_\chi=q*W$ with the real Schwartz function $q$ whose Fourier transform is a multiple of $\chi(|\xi|)$. So Theorem 3(b) gives (LU), and Theorem 2 and Lemma 8.1(c) give the claim. $\square$
 
 *Remarks.* (1) In Corollary 5 the cut-off $\chi$ may vanish near $0$: bands $\{\alpha T\le\tau_j\le T\}$ with smooth edges are covered. If $\chi(0)\ne0$, Theorem 3(a) is enough. (2) For $V_0=0$ one may write $\sqrt{\mu_j}$ ($\mu_j$ the eigenvalues of $-\Delta_g$) in place of $\tau_j=\sqrt{\mu_j+1}$: $\chi(\sqrt{\mu_j}/T)=\chi_T(\tau_j/T)$ with $\chi_T(x)=\chi(\sqrt{x^2-T^{-2}})$, which extends to an even function in $C_c^\infty(\mathbb R)$ and converges to $\chi$ with all derivatives; all estimates are uniform. (3) On the flat torus Corollary 5 concerns random trigonometric polynomials $\sum_k\chi(|k|/T)(\xi_k\cos kx+\eta_k\sin kx)$; the same proof works for anisotropic smooth weights $\chi(k/T)$, $\chi\in C_c^\infty(\mathbb R^m)$ even.
+
+---
+
+## 12. Bearing on the question and on the sheet N094
+
+1. *"An asymptotic formula".* For all ensembles with integrable correlations whose local limits have the property (LU), Theorem 2 gives the asymptotic formula with an explicit constant (Lemma 8.1), and the fluctuations are Gaussian. By Theorem 3(b) the property (LU) is no restriction for the usual examples. The natural guess $\operatorname{Var}N(f_L)\asymp L^m$ of the sheet is thus an asymptotic formula for this class.
+2. *Items under "What remains" of the sheet that are removed:* the central limit theorem for Kostlan's ensemble with the normalisation $n^{m/4}$; the central limit theorem for $N_d$ on real algebraic manifolds with the normalisation $d^{m/4}$ (Corollary 4).
+3. *"A decent estimate".* Theorem 1 holds without any information on the correlations; it gives a power saving as soon as $\kappa_L\le L^{-c}$. The consequences for spectral windows and tame ensembles are in `constructor_A2.md`.
+4. *What stays open:* the order of the variance if the correlations are not integrable (sharp spectral cut-offs, spherical harmonics, monochromatic windows); rates in Theorem 2; (LU) for all fields with integrable covariance (we know it in the cases of Theorem 3; it is needed only if $\int k_p=0$ and $k_p$ is not given by a moving average with a fast decaying kernel).
+
+## 13. Literature
+
+*Read:* [NS16] (§§1.2–1.5, definitions of controllable and tame ensembles, Theorems 1–4); [BMM24], [BMM25] (statements, Theorem 3, Question 1), [McA26] (Sections 2, 3, 5); [Sev] (completely); [NS20] (statements). *Searched* on 22 December 2026 (arXiv, by date): "nodal components" with "central limit", "nodal domains" with "variance", "connected components" with "Gaussian field" and "central limit theorem", "Kostlan" with "central limit theorem", "random real algebraic" with "variance", "unbounded component" with "Gaussian field", "quasi-association" with "Gaussian". No result on the variance or on a limit law of the number of nodal components on a closed manifold was found besides those recorded on the sheet. The central limit theorems for Kostlan's ensemble in the literature concern the number of real roots, the volume of the zero set and critical points (Dalmao; Armentano–Azaïs–Dalmao–León; Ancona–Letendre; Ancona–Gass–Letendre–Stecconi), i.e. local functionals.
+
+*Verdicts and credit.*
+- **Theorem 1: new as far as we can tell.** The variance identity and the bound of the two-point density near the diagonal are those of [BMM25] in the Euclidean case and of the verified files [BU], [KV] on manifolds. [BMM25, Theorem 4] is the Euclidean analogue with $\int|K|$ and with a two-point non-degeneracy; the new point is that Cauchy–Schwarz for the positive semidefinite form $B_t$ (Lemma 4.1) replaces every non-degeneracy at a positive distance.
+- **Theorem 2: new as far as we can tell.** For stationary fields on $\mathbb R^m$ the variance asymptotics is due to [BMM24], [BMM25] and the central limit theorem to [BMM24] (martingales) and [McA26] (quasi-association; integrable correlations, all levels). McAuley [McA26, §2.5] mentions limit theorems on manifolds as a possible extension. The proof here is different: smoothing in the coefficient space, a gradient that involves one conditioned point only, and the second-order Poincaré inequality of Nourdin, Peccati and Reinert [NPR]. The localisation of the jumps goes back to [KVL] and [McA26, Lemma 4.4].
+- **Theorem 3(a)** is a transfer of Severo's theorem to the conditioned field (for the Bargmann–Fock field: [KVL, Proposition 7.4]). **Theorem 3(b): new as far as we can tell**; the argument is that of Aizenman, Kesten and Newman [AKN] for Bernoulli percolation (see also [GGR]), adapted to moving averages by a block decomposition of the white noise.
+- **Corollaries 4 and 5: new as far as we can tell.** For smooth multipliers on closed manifolds the law of large numbers is contained in [NS16, Theorem 3].
+
+## 14. Steps that an auditor should attack
+
+1. Lemma 4.1 and its use for the truncated count: the form $B_t$ is taken over $\Delta_{reg}$ with the vector weight $J_K\mathbf v$; the absolute convergence for $t<1$.
+2. Lemma 7.1(c): the formula for $DS$, in particular the factor from (3.1) and the statement that only the field conditioned at one point enters.
+3. Lemma 5.4: that on $\mathsf{Good}_R$ the global jump is determined inside $B_R$, for all topologies of $X$ and for coverings.
+4. The exchange of limits in Section 8.2: $L\to\infty$ for fixed $R$, $b$, $s$; then $R\to\infty$, $b\to\infty$, and only at the end $s\to1$.
+5. (*) in Section 9: approximation of $Q_L(p;\cdot)$ by a function of finitely many values, uniformly in $L$. (A direct mixing argument for functionals of the local fields would fail for analytic fields.)
+6. Section 10.1: the expected number of events outside $\bar B_1$ along $\theta c\cdot v$, $\theta\le2^{-j}$, is summable in $j$, including all spheres $\partial B_{R_l}$ at once.
+7. Section 10.4: the blocks are revealed in an order that depends only on the past; $\mathcal R(\mathcal C)$ depends only on the cluster; the function $k_i$ depends on $\zeta_i$ only through the event at $x_i$; the sign of $k_i^+-k_i^-$.
+8. Section 10.3, Step 2: the truncation of $q$ at the distance $n^{1/(8m)}$ does not change the event $\mathsf T_{2n}$, with probability tending to $1$.
+
+## 15. Proposed text for the sheet N094
+
+```latex
+\begin{itemize}
+\item[(11)] \emph{Short-range ensembles: asymptotic formula and central limit theorem.} Let $X$ be a closed Riemannian manifold of
+dimension $m\ge2$ and let $f_L$ be centred Gaussian functions (or sections of real line bundles) on $X$ such that, in the scale $1/L$
+and uniformly in $L$ and in the points: the covariance kernels are bounded in $C^{4,4}$; $(f_L,\nabla f_L)(p)$ is non-degenerate, and so is
+every second derivative $\partial_v\partial_wf_L(p)$ given $(f_L,\nabla f_L)(p)$; the covariances $J_L(p,q)$ of the $1$-jets are integrable,
+$\sup_pL^m\int_{d(p,q)\ge b/L}|J_L(p,q)|\,dV(q)\to0$ as $b\to\infty$. Suppose that at almost every point $p$ the kernels converge to the
+covariance $k_p$ of a stationary field $F_p$ on $\R^m$, and that $\int k_p>0$ or $F_p$ is the convolution of white noise with a Schwartz
+function. Then $L^{-m}\operatorname{Var}N(f_L)\to\sigma^2=\int_X\sigma^2(F_p)\,dV(p)\in(0,\infty)$ and
+$L^{-m/2}(N(f_L)-\E N(f_L))$ converges in law to $\mathcal N(0,\sigma^2)$. The same holds for the number of nodal domains.
+\item[(12)] \emph{Kostlan's ensemble and real algebraic manifolds.} In (6) and (8) one has central limit theorems:
+$n^{-m/4}(N(f_n)-\E N(f_n))\Rightarrow\mathcal N(0,2|\mathbb S^m|\sigma^2_{BF}(m))$ and
+$d^{-m/4}(N_d-\E N_d)\Rightarrow\mathcal N(0,\operatorname{vol}_{\mathbf g}(\R X)\sigma^2_{BF}(m))$.
+\item[(13)] \emph{Smooth spectral multipliers.} In the setting of (7) let $f_T=\sum_j\chi((\mu_j+c)^{1/2}/T)\,\xi_j\varphi_j$ with an even
+$\chi\in C_c^\infty(\R)$, $\chi\not\equiv0$. Then $\operatorname{Var}N(f_T)\sim\sigma_\chi^2\operatorname{vol}(M)\,T^m$ with $\sigma_\chi^2>0$, and
+$T^{-m/2}(N(f_T)-\E N(f_T))$ is asymptotically normal.
+\item[(14)] \emph{A general upper bound.} With the first two hypotheses of (11) only ($C^{3,3}$ suffices),
+$\operatorname{Var}N(f_L)\le C\,L^{2m}\big(\iint_{X\times X}|J_L|^2\,dV\,dV\big)^{1/2}$ for $L\ge L_0$.
+\end{itemize}
+```
+*Proof in brief.* The variance is a time integral of a form in the normals of the discriminant (item (1)). This form is positive semidefinite; so pairs of small cubes with strong correlations are controlled by the diagonal, and the other pairs have a bounded two-point density. This gives (14), and it shows that $N$ is close in $L^2$, uniformly in $L$, to its image $S$ under the Ornstein–Uhlenbeck semigroup at a small time. The gradient of $S$ is an integral over $X$ of the peak functions with bounded weights; the weight at $p$ is the mean jump of $N$ for the field conditioned to have a singular zero at $p$. The jump is local with probability close to $1$, because a saddle of the conditioned local limit does not join two unbounded components. So the weights are close to local functionals, and the variance limit and, by the second-order Poincaré inequality, the central limit theorem follow. The statement on saddles follows from Severo's theorem if $\int k_p>0$; for convolutions of white noise it is proved by the exploration argument of Aizenman, Kesten and Newman.
+
+## 16. References
+
+- [NS16] F. Nazarov, M. Sodin, *Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions*, J. Math. Phys. Anal. Geom. 12 (2016), no. 3, 205–278; arXiv:1507.02017.
+- [NS20] F. Nazarov, M. Sodin, *Fluctuations in the number of nodal domains*, J. Math. Phys. 61 (2020), 123302; arXiv:2006.07730.
+- [BMM24] D. Beliaev, M. McAuley, S. Muirhead, *A central limit theorem for the number of excursion set components of Gaussian fields*, Ann. Probab. 52 (2024), no. 3, 882–922; arXiv:2205.09085.
+- [BMM25] D. Beliaev, M. McAuley, S. Muirhead, *A covariance formula for the number of excursion set components of Gaussian fields and applications*, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025), no. 1, 713–745; arXiv:2303.07823.
+- [McA26] M. McAuley, *Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association*, arXiv:2601.04002 (v2, 2026).
+- [Sev] F. Severo, *Uniqueness of unbounded component for level sets of smooth Gaussian fields*, Int. Math. Res. Not. IMRN 2024, no. 11, 9002–9009; arXiv:2208.04340.
+- [NP] I. Nourdin, G. Peccati, *Normal Approximations with Malliavin Calculus*, Cambridge Tracts in Mathematics 192, Cambridge University Press, 2012.
+- [NPR] I. Nourdin, G. Peccati, G. Reinert, *Second order Poincaré inequalities and CLTs on Wiener space*, J. Funct. Anal. 257 (2009), no. 2, 593–609.
+- [AKN] M. Aizenman, H. Kesten, C. M. Newman, *Uniqueness of the infinite cluster and continuity of connectivity functions for short and long range percolation*, Comm. Math. Phys. 111 (1987), no. 4, 505–531.
+- [GGR] A. Gandolfi, G. Grimmett, L. Russo, *On the uniqueness of the infinite cluster in the percolation model*, Comm. Math. Phys. 114 (1988), no. 4, 549–552.
+- [AW] J.-M. Azaïs, M. Wschebor, *Level Sets and Extrema of Random Processes and Fields*, Wiley, 2009.
+- [AT] R. J. Adler, J. E. Taylor, *Random Fields and Geometry*, Springer, 2007.
+- [Bil] P. Billingsley, *Convergence of Probability Measures*, 2nd ed., Wiley, 1999.

@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # The set of boundary points near which a harmonic function changes sign: finite $(d-2)$-measure under the square Dini condition, quadratic dependence of the dimension on the Lipschitz constant
 
 - **Problem.** Follow-up to N099 (catalog P132-Q1); converse direction to `targets/boundary-sign-change-lipschitz` (constructor report of the same day). There: for every modulus $\omega$ with $\int_0^1\omega^2\frac{dr}r=\infty$ there is a $C^{1,\omega}$ domain and a harmonic $h$ with bounded doubling index, zero on the boundary, such that the set $\mathcal Z(h)$ of boundary points near which $h$ changes sign is not of $\sigma$-finite $\mathcal H^{d-2}$ measure; and for every small $\tau$ a domain with Lipschitz constant $\tau$ with $\dim\mathcal Z(h)\ge d-2+c\tau^2$. Here both statements are shown to be sharp.
-- **Time (PT).** Tuesday 22 December 2026, 03:45–TIME_END.
+- **Time (PT).** Tuesday 22 December 2026, 03:32–03:42 (text), re-read until MAIN_READY.
 - **STATUS: PROVED (constructor's proof, not yet audited).** One external theorem is used for the measure bound: the discrete rectifiable Reifenberg theorem of Naber and Valtorta [NV, Theorem 3.4]; for rectifiability also [AT, Corollary 1.3].
 - **Not claimed.** Dependence of the constants on the doubling index; anything about points with infinite doubling index; variable coefficients.
 
@@ -135,7 +135,7 @@ $$\mathcal N\bigl(\mathcal Z\cap B(x,\kappa_mR),t\bigr)\le A_m\Bigl(\frac Rt\Big
 
 *Proof.* Induction on $m$. *$m=1$:* by (Q1) with $r=R$ every $p\in\partial\Omega\cap B(x,R)$ has a neighbourhood in which $h$ has no zero in $\Omega$. So $\mathcal Z=\emptyset$ and $A_1=0$.
 
-Let $m\ge2$ and assume the proposition for $m-1$. We choose constants in this order: $\kappa,\kappa_0$ from Lemma 4.1; $\rho\in(0,\frac1{64})$, a power of $2$ depending only on $d$ (see (6.3)); $\delta,\tau'$ from Lemma 5.1 for $\kappa$ and $\rho$; $\kappa_m$, a power of $2$ with $\kappa_m\le\min(\frac{\kappa_0}8,\frac\delta8,\frac1{64})$; $\tau_m\le\min(\tau',\tau_{m-1})$, so small that all previous statements hold. For $T\ge1$ let
+Let $m\ge2$ and assume the proposition for $m-1$. We choose constants in this order: $\kappa,\kappa_0$ from Lemma 4.1; $\rho\in(0,\frac1{64})$, a power of $2$ depending only on $d$ (see (6.2)); $\delta,\tau'$ from Lemma 5.1 for $\kappa$ and $\rho$; $\kappa_m$, a power of $2$ with $\kappa_m\le\min(\frac{\kappa_0}8,\frac\delta8,\frac1{64})$; $\tau_m\le\min(\tau',\tau_{m-1})$, so small that all previous statements hold. For $T\ge1$ let
 $$A(T)=\sup\ \mathcal N(\mathcal Z\cap B(x,\kappa_mR),t)\Bigl(\frac t{\kappa_mR}\Bigr)^k ,$$
 over all $\Omega,h,x,R,t$ satisfying $(H_m)$ with $\frac Rt\le T$. $A(T)<\infty$, because $\mathcal N(B(x,R),t)\le C(R/t)^d$. We show
 $$A(T)\le C_7\,\rho\,A(T)+C_8,\tag{6.1}$$
@@ -157,7 +157,7 @@ $$C(d)\rho^{-(d-3)}\Bigl[A(T)(4\rho)^{d-2}+1\Bigr]\Bigl(\frac rt\Bigr)^k\le\bigl
 *Case 2: $r_p<\kappa\kappa_m$ for all $p\in\mathcal Z\cap B(x,\kappa_m)$.* For these $p$ let $r_p^*=\max(\frac{r_p}\kappa,t)$; it is dyadic, $t\le r_p^*\le\kappa_m$, $r_p\le\kappa r_p^*$. By Vitali's covering lemma there are finitely many $p_i\in\mathcal Z\cap B(x,\kappa_m)$ such that with $r_i=r^*_{p_i}$ the balls $B(p_i,r_i)$ are disjoint and the balls $B(p_i,5r_i)$ cover $\mathcal Z\cap B(x,\kappa_m)$. By Lemma 4.1 with $\rho_0=\kappa_m$, $\sum_ir_i^k\le C_5\kappa_m^k$. If $r_i=t$, then $\mathcal N(B(p_i,5r_i),t)\le C(d)$. If $r_i>t$, then $r_{p_i}=\kappa r_i$ and Claim S applies with $p=p_i$, $r=r_i$. So
 $$\mathcal N(\mathcal Z\cap B(x,\kappa_m),t)\le\sum_i\bigl[C_7'\rho A(T)+C_8'+C(d)\bigr]\Bigl(\frac{r_i}t\Bigr)^k\le C_5\bigl[C_7'\rho A(T)+C_8'+C(d)\bigr]\Bigl(\frac{\kappa_m}t\Bigr)^k .$$
 This is (6.1) with $C_7=(1+C_5)C_7'$, which depends only on $d$. We choose $\rho$ with
-$$(1+C_5)\,C_7'\,\rho\le\tfrac12 .\tag{6.3}$$
+$$(1+C_5)\,C_7'\,\rho\le\tfrac12 .\tag{6.2}$$
 $\square$
 
 ## 7. Proofs of the theorems
@@ -175,6 +175,32 @@ $\mathcal Z(h)$ is relatively closed in $\partial\Omega\cap B_{1/4}$ and $N_h(\c
 **7.3. Theorem 3.** Let $m$ be the least integer with $\Lambda\le\mu_m-\frac12$. Let $\operatorname{Lip}f\le\tau$. (F) holds with $\nu_p=e_d$ and $\theta\equiv\tau$, if $65R\le\frac18$ and $|x|\le\frac3{16}$. If $\tau_\Lambda(1+\mu_m)\le c_1$, then by (Q2) $N_h(p,2^{-i}r_0)\le\mu_m$ for all $i\ge0$ and $p\in\partial\Omega\cap B_{1/4}$. Let $Q$ be the largest power of $2$ with $\tau^2\log(64Q)\le\tau_m^2$. If $\tau\le\tau_\Lambda$ is small, then $\log Q\ge\frac{\tau_m^2}{2\tau^2}$ and $\log\frac{\kappa_mQ}2\ge\frac{\tau_m^2}{4\tau^2}>0$. $(H_m)$ holds for $(x,R,\frac RQ)$ for every $R=2^{-i}r_0$ and $x\in\partial\Omega$, $|x|\le\frac3{16}$. Proposition 6.1 gives
 $$\mathcal N\bigl(\mathcal Z(h)\cap B(x,\kappa_mR),\tfrac RQ\bigr)\le A_mQ^k\qquad(|x|\le\tfrac3{16},\ R=2^{-i}r_0).$$
 Let $\varrho_0=\kappa_mr_0$ and $\varrho_n=\varrho_0q^{-n}$, $q=\frac{\kappa_mQ}2$. A ball of radius $\frac RQ$ that meets $\mathcal Z(h)$ is contained in a ball of radius $\frac{2R}Q=\frac{\kappa_mR}q$ with centre in $\mathcal Z(h)$. So by induction $\mathcal Z(h)\cap B(x,\varrho_0)$, $x\in\mathcal Z(h)\cap B_{1/8}$, is covered by $(A_mQ^k)^n$ balls of radius $\varrho_n$ with centres in $\mathcal Z(h)$. (All centres stay in $\{|x|\le\frac18+4\varrho_0\}\subset\{|x|\le\frac3{16}\}$.) We have $A_mQ^k=A_m(\frac2{\kappa_m})^kq^k$. So
-$$\overline{\dim}_M(\mathcal Z(h)\cap B_{1/8})\le k+\frac{\log\bigl(A_m(2/\kappa_m)^k\bigr)^+}{\log q}\le d-2+C_\Lambda\tau^2 .\qquad\square$$
+$$\overline{\dim}_M(\mathcal Z(h)\cap B_{1/8})\le k+\frac{\log\bigl(\max(A_m,1)\,(2/\kappa_m)^k\bigr)}{\log q}\le d-2+C_\Lambda\tau^2 .\qquad\square$$
 
 **7.4. Corollary 4.** (a)$\Rightarrow$(b) is Theorem 1, (b)$\Rightarrow$(c) is trivial. (c)$\Rightarrow$(a): if $\int_0^1\omega^2\frac{dr}r=\infty$, Theorem 2 of `boundary-sign-change-lipschitz` gives $\Omega$ with modulus $\omega$ and $h$ such that $\mathcal Z(h)$ is not $\sigma$-finite; if the construction starts with the segment $\{(0,t):|t|\le\frac1{20}\}$ instead of $\{|t|\le\frac15\}$, the exceptional set lies in $B_{1/8}$ (for $d\ge4$ take $a_d$ small). There $S(h)<\infty$: for $d=3$, all $p\in S_f$ with $|p'|\le\frac12$ and $2^{-9}\le r\le2^{-8}$ we have $N_h(p,r)\le8\log2-\frac12$ by the proof of Lemma 2.1(b) of that report, so $N_h(p,r)\le8\log2$ for all $r\le2^{-8}$ by (Q2), and for $2^{-8}\le r<\frac1{16}$ the index is bounded because $H_h(p,r)\ge c$. For $d\ge4$, $h(x,z,y_d)=h_3(x,y_d)$, and $H_h((x,z,y_d),r)$ is between $cr^{d-3}H_{h_3}((x,y_d),\frac r2)$ and $Cr^{d-3}H_{h_3}((x,y_d),r)$. The same examples (Theorem 1 of that report) show that the exponent $2$ in Theorem 3 is optimal: there $\operatorname{Lip}f\le\tau$, the index is bounded by a constant $\Lambda(d)$ at the scales in question, and the dimension is at least $d-2+c\tau^2$. $\square$
+
+## 8. Remarks
+
+1. *What is new.* For Dini domains the finiteness of $\mathcal H^{d-2}(\mathcal Z(h)\cap K)$ and the rectifiability are contained in [KZ1]. The point here is the weaker, and by the companion report sharp, square Dini condition, and the quadratic rate in Theorem 3. In [KZ1] monotonicity of a frequency function is used, with an error that is linear in $\omega$; so the total error is finite only under the Dini condition. Here no monotone quantity is used. The linear recursion of Lemma 2.1 gives a bound for the distance to the homogeneous solutions, which is square summable under the square Dini condition.
+2. *Why the square.* A first order perturbation turns the polynomials $P_{p,r}$ and moves $\mathcal Z(h)$, but the $(d-2)$-measure changes only in second order. The first order turning is not summable in general, so $\mathcal Z(h)$ need not have tangent planes in the sense of a $C^1$ manifold; it is still rectifiable.
+3. *The set $\{h=0,\partial_\nu h=0\}$.* In a square Dini domain that is not Dini this set can be larger than $\mathcal Z(h)$ and of infinite measure [KZ2], already for positive $h$.
+4. *Unbounded index.* If $S(h)=\infty$, Theorem 2 leaves the set $\mathcal B(h)$; its Minkowski dimension is at most $d-2$ (`boundary-singular-set-dimension`, Corollary 3).
+5. *Theorem 3 and $\overline{\dim}_M\mathcal Z(h)\le d-2+\varepsilon(d,\tau)$* (`boundary-singular-set-dimension`, Theorem 2). There $\varepsilon$ does not depend on the index. In Theorem 3 the constant depends on the index, but the rate is the right one.
+
+## 9. Steps to attack
+
+1. Lemma 2.1, Step 1: linear dependence on $\theta$ (the maximum principle is applied to $h-Q_r$, whose boundary values are $-Q_r=O(\theta)$; the comparison of domains costs only $\theta^{1/2}$ times $\mathbf e(r)$). Step 2: the iteration for the lower degrees runs from small to large scales and starts at $r_p$.
+2. Lemma 3.1: the plane depends on $p,r$ only; no symmetry of $P$ is needed.
+3. Lemma 4.1: verification of the hypothesis of (NV), in particular the exchange of the sums for the terms $D(p_j,2\bar s)$, and that $C_5$ depends only on $d$.
+4. Lemma 5.1: the alternative $\dim W=d-2$ is excluded by the point $p\in\mathcal Z$ at which the degree drops at the scale $r$.
+5. Proposition 6.1: order of the constants ($\rho$ depends only on $d$; $\delta$ and $\kappa_m$ are chosen after $\rho$), and that the balls $B(z_j,4\rho r)$ are of the form $B(z_j,\kappa_mR_1)$ with $R_1\le1$ and $(H_m)$ for $(z_j,R_1,t)$.
+6. Theorem 3: the hypothesis (1.2) with lower limit $t=\frac RQ$.
+
+## 10. References
+
+- [AT] J. Azzam, X. Tolsa, Characterization of $n$-rectifiability in terms of Jones' square function: Part II, Geom. Funct. Anal. 25 (2015), 1371–1412; arXiv:1501.01572.
+- [G] J. M. Gallegos, Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant, Calc. Var. Partial Differential Equations 62 (2023); arXiv:2201.12307.
+- [KZ1] C. Kenig, Z. Zhao, Boundary unique continuation on $C^1$-Dini domains and the size of the singular set, Arch. Ration. Mech. Anal. 245 (2022); arXiv:2102.07281.
+- [KZ2] C. Kenig, Z. Zhao, Examples of non-Dini domains with large singular sets, arXiv:2212.01541.
+- [NV] A. Naber, D. Valtorta, Rectifiable-Reifenberg and the regularity of stationary and minimizing harmonic maps, Ann. of Math. (2) 185 (2017), 131–227; arXiv:1504.02043.
+- Companion reports in this project: `targets/boundary-doubling-modulus` (Lemmas 1.1 and 4), `targets/boundary-singular-set-dimension` (Lemma 2.2), `targets/boundary-sign-change-lipschitz` (Theorems 1 and 2).

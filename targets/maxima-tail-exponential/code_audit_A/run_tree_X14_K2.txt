@@ -2,3 +2,13 @@ X=14.142 K=2 J=2: N=[200, 258, 1110] (lengths L_i/X), junctions/X=[[], [98, 178]
 gen 2 crest []: strip 0.1915 ridge max U_x -5.29e-04 right side max U_x -0.2506 | left side min U_x 0.0062
 gen 1 crest [(0, 1)]: local 0.0e+00 neckU 0.0995 neckL 0.1105 | strip 0.1483 ridge max U_x -2.43e-03 right side max U_x -0.2523
 gen 1 crest [(0, -1)]: local 0.0e+00 neckU 0.1005 neckL 0.1095 | strip 0.1483 ridge max U_x -2.43e-03 right side max U_x -0.2523
+gen 1 crest [(1, 1)]: local 0.0e+00 neckU 0.0993 neckL 0.1107 | strip 0.1483 ridge max U_x -2.43e-03 right side max U_x -0.2523
+gen 1 crest [(1, -1)]: local 0.0e+00 neckU 0.1007 neckL 0.1093 | strip 0.1483 ridge max U_x -2.43e-03 right side max U_x -0.2523
+gen 0 crest [(0, 1), (0, 1)]: local 0.0e+00 neckU 0.0976 neckL 0.1124 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, 1), (0, -1)]: local 0.0e+00 neckU 0.1024 neckL 0.1076 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, -1), (0, 1)]: local 0.0e+00 neckU 0.0976 neckL 0.1124 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, -1), (0, -1)]: local 0.0e+00 neckU 0.1024 neckL 0.1076 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, 1), (1, 1)]: local 0.0e+00 neckU 0.0970 neckL 0.1130 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, 1), (1, -1)]: local 0.0e+00 neckU 0.1030 neckL 0.1070 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, -1), (1, 1)]: local 0.0e+00 neckU 0.0970 neckL 0.1130 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, -1), (1, -1)]: local 0.0e+00 neckU 0.1030 neckL 0.1070 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530

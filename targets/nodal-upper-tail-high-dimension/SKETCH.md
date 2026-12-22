@@ -29,3 +29,12 @@ Small Hessians: take instead points x in the nodal domain with grad F(x) = xi, |
 ## Plan
 1. One ball: P(k peaks) <= exp(-k^{1+1/m}/polylog). 2. Separated balls: covariance bounds from singular values + Gaussian decay. 3. Excess sum over cells <= eps R^m outside
 probability e^{-cR^m}. 4. The rest of the proof of items (26)-(28) of the sheet runs already at the speed of the volume.
+
+## Improved plan (04:00 PT): height classes instead of overloaded balls
+- Better one-step form of Lemma D: use n-fold products. N(nt, poly * eta^n) <= C n (C n log(t+2))^m N(t,eta).
+- Class h: peaks y with e^{-2h} < |F(y)| <= e^{-h}, h = 2^j h_0. Cubes Q of side r_h = A sqrt(h) (Bargmann-Fock type, strip) or A h (band-limited). In such a cube: K peaks of class h
+  give k >= K/(C (log h)^m) points with density loss <= h/8 per point and gain h per point. So P(K_h(Q_i) >= K_i for all i) <= prod exp(-c K_i h/(log h)^m) for separated cubes.
+- Hence the number of class-h peaks in RS exceeds eps_h R^m, eps_h = h^{-1/2}(log h)^m, with probability <= exp(-c h^{1/2} R^m). Sum over h = 2^j h_0: all peaks with |F| <= e^{-h_0} are
+  at most eps R^m, outside probability e^{-cR^m}. Peaks with |F| > e^{-h_0}: at most C(h_0 + log sup|F|)^m per unit cell (Bezout). No greedy selection of balls.
+- Points instead of peaks: phi = chi F, chi = 4r^2-|x-c|^2; for |xi| <= delta every nodal domain in the ball has x with grad phi(x)=xi; random xi: |det D^2 phi(x)| >= (delta/4r)^m for most.
+- Subset selection: Fekete points for the k-dimensional space of good singular vectors: Lagrange functions with norm <= 2 sqrt(K)/eta. Hermite: l_x^2, l_x^2 (z-x)_a.

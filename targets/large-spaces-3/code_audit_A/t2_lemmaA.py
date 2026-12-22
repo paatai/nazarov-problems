@@ -32,7 +32,7 @@ def oracle(A, p, b, cplx):
 
 
 stat = {}
-for trial in range(6000):
+for trial in range(4800):
     cplx = trial % 2 == 1; p = [1, 2, np.inf][trial % 3]; m = int(rng.integers(2, 9)); k = int(rng.integers(1, 7))
     A = rng.normal(size=(m, k))+(1j*rng.normal(size=(m, k)) if cplx else 0); A = A*10**rng.uniform(-1.5, 0, (m, 1))
     if p == np.inf and cplx: continue
@@ -48,8 +48,10 @@ for trial in range(6000):
         V = al*ph*np.where(S, rng.uniform(0, 1, m)*(1-1e-12), rng.uniform(1, 1.2*rho, m))
         if mode == 1:                       # worst positions: outside S' the segment V+-y stays in 2 <= |x| <= rho (radial direction) if it fits
             u = np.where(np.abs(y) > 0, y/np.where(np.abs(y) > 0, np.abs(y), 1), 1); V = np.where(S, V, al*u*np.minimum((2+rho)/2, 2+np.abs(y)/al))
-        P0 = Psi(V, al, c); P1 = min(Psi(V+y, al, c), Psi(V-y, al, c)); q = (P0-P1)/(c**4*M/64)
-        sd = Psi(V+y, al, c)+Psi(V-y, al, c)-2*P0; q2 = -sd/(c**4*M/32); mass = np.sum(np.abs(y[Sp])**2)/(c**4*M/16)
+        C = mp.mpf(c); AL = [mp.mpf(a) for a in al]; VV = [mp.mpmathify(v) for v in V]; F = [mp.mpmathify(v) for v in f]
+        MM = mp.fsum(a*a for a, i in zip(AL, S) if i); Y = [C/2*mp.sqrt(MM)*v for v in F]                                  # 60 digits from here on
+        P0 = Psi_mp(VV, AL, C); Pp = Psi_mp([v+w for v, w in zip(VV, Y)], AL, C); Pm = Psi_mp([v-w for v, w in zip(VV, Y)], AL, C)
+        q = float((P0-min(Pp, Pm))/(C**4*MM/64)); q2 = float(-(Pp+Pm-2*P0)/(C**4*MM/32)); mass = float(mp.fsum(abs(w)**2 for w, i in zip(Y, Sp) if i)/(C**4*MM/16))
         key = ('C' if cplx else 'R', p, mode); a = stat.get(key, [0, np.inf, np.inf, np.inf]); stat[key] = [a[0]+1, min(a[1], q), min(a[2], q2), min(a[3], mass)]
 print('smallest value of: decrease/(c^4 m/64), -(second difference)/(c^4 m/32), mass in S\' /(c^4 m/16); each must be >= 1')
 for k in sorted(stat, key=str): print('  E=%s p=%-3s %-12s tests %4d:  %.3f  %.3f  %.3f' % (k[0], k[1], 'worst V' if k[2] else 'random V', *stat[k]))

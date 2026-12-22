@@ -1,0 +1,7 @@
+caps, v_rr(b)/k against c^2(c^2-3)/(1+c^2)^2: 5.051514762044462e-15
+first variation in eps at c^2 = 3: v_rr(b)/k: 0.4330126975626847  expected sqrt(3)/4 = 0.4330127018922193 ; area: 0.0  expected 0
+first variation in c   at c^2 = 3: v_rr(b)/k: 0.6495190522959327  expected 3 sqrt(3)/8 = 0.649519052838329 ; area/pi: 0.8660254059489758  expected sqrt(3)/2 = 0.8660254037844386
+c = sqrt(3) - 0.01, eps = 0.02: area = 2.99144 pi, v_rr(b)/k = 0.00243, critical point on the real axis: None
+c = sqrt(3) - 0.025, eps = 0.05: area = 2.97902 pi, v_rr(b)/k = 0.00708, critical point on the real axis: None
+c = sqrt(3) - 0.05, eps = 0.1: area = 2.95959 pi, v_rr(b)/k = 0.01731, critical point on the real axis: -0.9598117329511477
+c = sqrt(3) - 0.1, eps = 0.2: area = 2.92694 pi, v_rr(b)/k = 0.04435, critical point on the real axis: -0.9148567322190868

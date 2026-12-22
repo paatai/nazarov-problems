@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+Output of check_pointwise.py (random test, evidence only), 22 December 2026, 03:37 PT
+kappa=1e+12 Lam=1e+03  max Lam*F_1 (b<B) =    4.843  max F_1/(Lam KK b) (b>=B) =  2.013 | max F_-9/Lam (b<B) =  112.663  ratio (b>=B) =  2.013
+kappa=1e+12 Lam=1e+04  max Lam*F_1 (b<B) =    4.605  max F_1/(Lam KK b) (b>=B) =  2.013 | max F_-9/Lam (b<B) =  112.627  ratio (b>=B) =  2.013
+kappa=1e+12 Lam=1e+06  max Lam*F_1 (b<B) =    4.510  max F_1/(Lam KK b) (b>=B) =  2.013 | max F_-9/Lam (b<B) =  112.623  ratio (b>=B) =  2.013
+kappa=1e+16 Lam=1e+03  max Lam*F_1 (b<B) =    4.843  max F_1/(Lam KK b) (b>=B) =  2.009 | max F_-9/Lam (b<B) =  112.663  ratio (b>=B) =  2.009
+kappa=1e+16 Lam=1e+04  max Lam*F_1 (b<B) =    4.605  max F_1/(Lam KK b) (b>=B) =  2.009 | max F_-9/Lam (b<B) =  112.627  ratio (b>=B) =  2.009
+kappa=1e+16 Lam=1e+06  max Lam*F_1 (b<B) =    4.507  max F_1/(Lam KK b) (b>=B) =  2.009 | max F_-9/Lam (b<B) =  112.623  ratio (b>=B) =  2.009
+kappa=1e+24 Lam=1e+03  max Lam*F_1 (b<B) =    4.729  max F_1/(Lam KK b) (b>=B) =  2.005 | max F_-9/Lam (b<B) =  112.660  ratio (b>=B) =  2.005
+kappa=1e+24 Lam=1e+04  max Lam*F_1 (b<B) =    3.461  max F_1/(Lam KK b) (b>=B) =  2.005 | max F_-9/Lam (b<B) =  112.616  ratio (b>=B) =  2.005
+kappa=1e+24 Lam=1e+06  max Lam*F_1 (b<B) =    4.009  max F_1/(Lam KK b) (b>=B) =  2.005 | max F_-9/Lam (b<B) =  112.600  ratio (b>=B) =  2.005
+kappa=1e+30 Lam=1e+03  max Lam*F_1 (b<B) =    3.786  max F_1/(Lam KK b) (b>=B) =  2.004 | max F_-9/Lam (b<B) =  110.077  ratio (b>=B) =  2.004
+kappa=1e+30 Lam=1e+04  max Lam*F_1 (b<B) =    4.231  max F_1/(Lam KK b) (b>=B) =  2.004 | max F_-9/Lam (b<B) =   43.851  ratio (b>=B) =  2.004
+kappa=1e+30 Lam=1e+06  max Lam*F_1 (b<B) =    4.061  max F_1/(Lam KK b) (b>=B) =  2.004 | max F_-9/Lam (b<B) =   98.754  ratio (b>=B) =  2.004

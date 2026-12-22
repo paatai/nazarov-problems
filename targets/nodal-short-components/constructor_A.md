@@ -98,3 +98,100 @@ $$\nu_\eta(T)=\mathbb E_\varphi\mathsf E\big[\mathfrak D\exp(TX_{\varphi,m}-T^2Y
 Altogether $\nu_\eta(T)=\nu_\eta(0)+\frac{T^4}{24}L_\infty+O_\eta(e^{-cm\log m})+O_\eta((T^2m)^3)$. With $m=\lceil\log\frac1{|T|}\rceil$ the error is $O_\eta(T^6\log^3\frac1{|T|})$. So $b_\eta=\frac83\cdot\frac1{24}L_\infty$. $\square$
 
 ---
+
+## 5. Short components around a critical point are nearly circular
+
+*Constants.* For $k\ge2$ let $\Lambda_k=J_k'(j)/J_k(j)$ and
+$$\mu_k=\frac{2\pi}j\big(k^2+1+2j\Lambda_k\big)\Big(\frac{J_k(j)}{J_1(j)}\Big)^2 .$$
+$J_k$ increases on $[0,j'_{k,1}]$ and $j'_{k,1}\ge j'_{2,1}>3>j$ for $k\ge2$; so $\Lambda_k>0$ and $\mu_k>0$. (For $k=1$ the same formula gives $0$, since $\Lambda_1=-\frac1j$; this mode corresponds to translations.) From $J_k(j)=\frac{(j/2)^k}{k!}(1+O(\frac1k))$ we get $\mu_{k+1}/\mu_k=\frac{j^2}{4k^2}(1+O(\frac1k))$. Let
+$$K=K(\eta)=\max\{k\ge2:\ \mu_k\ge k^{12}\eta\},\qquad K_1=K^3 .$$
+For small $\eta$, $K$ is well defined, $K\to\infty$ as $\eta\downarrow0$, and $2K\log K=(1+o(1))\log\frac1\eta$, so $K=(\frac12+o(1))\frac{\log(1/\eta)}{\log\log(1/\eta)}$. Since the $\mu_k$ decrease for $k\ge k_0$ and are bounded below on $2\le k\le k_0$,
+$$\mu_k\ge K^{12}\eta\ \ (2\le k\le K),\qquad\mu_k\le K^{-12}\Big(\frac2{K^2}\Big)^{k-K-14}\eta\ \ (k\ge K+14). \tag{5.1}$$
+(For the second bound: $\mu_{K+1}<(K+1)^{12}\eta$, and the ratios $\mu_{k+1}/\mu_k$ are at most $\frac{1.5}{K^2}$ for $k>K$.) A sequence $x$ is *typical* if $|a_0|\ge e^{-K_1}$ and $|a_k|\le(k+1)K_1$ for all $k\ge0$, $k\ne1$. Since $\mathsf P\{|a_0|<e^{-K_1}\}\le e^{-K_1}$ and $\mathsf P\{|a_k|>s\}\le2e^{-s^2/2}$, $\mathsf P\{x\text{ not typical}\}\le2e^{-K_1}$ for small $\eta$. In this section $\eta$ is small and $C$ is absolute; $K_1^C$ stands for a power of $K_1$ that may change, so $K_1^C\eta^{0.01}\le1$.
+
+**Lemma 5.1.** Let $x$ be typical, $\gamma\in\mathcal C_\eta(u_x)$, $0\in D(\gamma)$. Then $P:=u_x/a_0-J_0(|\cdot|)$ satisfies $\|P\|_{C^4(B(0,j+1/K_1))}\le\eta^{1/6}$, and $\gamma=\{r=j+\delta(\theta)\}$ with $\|\delta\|_{C^3}\le C\eta^{1/6}$.
+
+*Proof.* Let $u=u_x$, $D=D(\gamma)$, and $c$ as in Lemma 4.1(b).
+*Step 1 (eigenfunction).* $v=u\mathbf 1_D\in H_0^1(B^+)$, $B^+=B(c,j+C\sqrt\eta)$, satisfies $\int|\nabla v|^2=\int v^2$. Let $\phi=J_0(j|\cdot-c|/(j+C\sqrt\eta))$, the first Dirichlet eigenfunction of $B^+$, with eigenvalue $\lambda_1\ge1-C\sqrt\eta$; the second eigenvalue is at least $2$. Write $v=\alpha\phi+z$ with $z\perp\phi$ in $L^2$ (then also $\int\nabla z\cdot\nabla\phi=0$). So $\alpha^2(1-\lambda_1)\|\phi\|_2^2=\|\nabla z\|_2^2-\|z\|_2^2\ge\frac12\|\nabla z\|_2^2$; in particular $\alpha\ne0$, and $\|z\|_{H^1}\le C\eta^{1/4}|\alpha|$. As $\|\phi-J_0(|\cdot-c|)\|_\infty\le C\sqrt\eta$ on $B(c,j)$, $\|u/\alpha-J_0(|\cdot-c|)\|_{L^2(B(c,j-C\sqrt\eta))}\le C\eta^{1/4}$. This function solves $\Delta h+h=0$; by interior elliptic estimates its $C^4$ norm on $B(c,j-\frac14)$ is at most $C\eta^{1/4}$.
+*Step 2 (critical points).* Since $J_0'=-J_1$ is negative on $(0,j-\frac14]$ and $J_0''(0)=-\frac12$, $u$ has exactly one critical point $p$ in $B(c,j-\frac14)$, and $|p-c|\le C\eta^{1/4}$. Let $a_k(p)$ be the modes of $u$ at $p$; $a_1(p)=0$. We claim
+$$|a_k(p)|\le C(k+1)K_1\ (k\ge0),\qquad|a_0(p)|\ge ce^{-K_1}. \tag{5.2}$$
+By the addition theorem $a_k(p)=\sum_l\pm e^{i(\dots)}J_{k-l}(|p|)a_l$, with $|J_m(s)|\le(s/2)^{|m|}/|m|!$ and $|p|\le3j$; so typicality gives the first bound. $|a_0(p)|=|u(p)|\ge\frac12|\alpha|$ by Step 1. The heat kernel bound $\sup_D|u|\le e\|p_1(x,\cdot)\|_{L^2(\mathbb R^2)}\|u\|_{L^2(D)}\le C\|v\|_2\le C|\alpha|$ (for $u|_D=e\cdot e^{\Delta_D}u|_D$) and $|a_0|=|u(0)|\ge e^{-K_1}$ give the second one.
+*Step 3 (all modes at $p$).* In polar coordinates at $p$, $h=u/a_0(p)-J_0(r)=\sum_{k\ge2}2\operatorname{Re}(\sigma_ke^{ik\theta})J_k(r)$ with $\sigma_k=a_k(p)/a_0(p)$. By Lemma 4.1(b) and Step 2, $B(p,r_*)\subset D$ with $r_*=j-C\eta^{1/4}$, and $u/a_0(p)>0$ in $D$. So $h\ge-J_0(r)$ on the circle of radius $r\le r_*$ about $p$; as $h$ has mean $0$ on this circle and $J_0\ge0$ on $[0,j]$, $\int_0^{2\pi}|h|d\theta=2\int h_-d\theta\le4\pi J_0(r)$. Hence $|\sigma_k|J_k(r)=\big|\frac1{2\pi}\int he^{-ik\theta}d\theta\big|\le2J_0(r)$ for *every* $k\ge2$, and with $r=r_*$
+$$|\sigma_k|\,J_k(r_*)\le C\eta^{1/4}\qquad(k\ge2). \tag{5.3}$$
+*Step 4.* Let $B'=B(p,j+\frac1{K_1})$. For $2\le k\le K_1$: $(\log J_k)'(r)\le\frac kr$ on $(0,j'_{k,1})$, so $J_k(r)\le J_k(r_*)(r/r_*)^k\le CJ_k(r_*)$ for $r_*\le r\le j+\frac1{K_1}$, and $\|J_k(r)e^{ik\theta}\|_{C^4(B')}\le CK_1^4J_k(r_*)$ (recurrences for $J_k'$ if $r\ge1$, elliptic estimates if $r\leq1$). For $k>K_1$: $|\sigma_k|\le CkK_1e^{K_1}$ by (5.2) and $\|J_k(r)e^{ik\theta}\|_{C^4(B(p,3))}\le C^k/k!$; the sum over $k>K_1$ is at most $e^{-K_1}$. With (5.3), $P_p:=u/a_0(p)-J_0(|\cdot-p|)$ satisfies $\|P_p\|_{C^4(B')}\le K_1^C\eta^{1/4}+e^{-K_1}\le\eta^{1/6}$. Since $\nabla P_p(p)=0$ and $|\nabla J_0(|\cdot-p|)|\ge c|\cdot-p|$ on $B'$, $p$ is the only critical point of $u$ in $B'\supset D$. But $0\in D$ is a critical point of $u$. So $p=0$, $P=P_p$, $s_k:=a_k/a_0=\sigma_k$.
+*Step 5.* $\gamma$ lies in $\{|r-j|\le C\eta^{1/4}\}$ by Lemma 4.1(b). There $J_0+P=0$ has for each $\theta$ exactly one solution $r=j+\delta(\theta)$ ($J_0'(j)\ne0$, implicit function theorem), with $\|\delta\|_{C^3}\le C\eta^{1/6}$; this graph is a closed curve in the zero set of $u$, so it is $\gamma$. $\square$
+
+**Lemma 5.2 (length).** Let $x$ be typical and $\|P\|_{C^4(B(0,j+1/K_1))}\le\varepsilon$ with $\varepsilon\le\eta^{0.1}$. In $\{|r-j|\le\frac1{2K_1}\}$ the zero set of $u_x$ is one closed curve $\{r=j+\delta(\theta)\}$, and its length is
+$$2\pi j+\mathcal Q(x)+O(\varepsilon^3+e^{-K_1}),\qquad\mathcal Q(x)=\sum_{2\le k\le K_1}\mu_k\Big|\frac{a_k}{a_0}\Big|^2 .$$
+
+*Proof.* The first statement follows as in Step 5. Put $\delta_1=P(j,\cdot)/J_1(j)=\sum_{k\ge2}2\operatorname{Re}(d_ke^{ik\theta})$, $d_k=\frac{a_k}{a_0}\frac{J_k(j)}{J_1(j)}$. Since $J_0(j)=0$, $J_0'(j)=-J_1(j)$ and $J_0''(j)=\frac{J_1(j)}j$, the equation $J_0(j+\delta)+P(j+\delta,\theta)=0$ gives in $C^1$
+$$\delta=\delta_1+\frac{\delta_1\,\partial_rP(j,\cdot)}{J_1(j)}+\frac{\delta_1^2}{2j}+O(\varepsilon^3),\qquad\frac{\partial_rP(j,\cdot)}{J_1(j)}=\sum_{k\ge2}2\operatorname{Re}(\Lambda_kd_ke^{ik\theta}).$$
+The length is $\int_0^{2\pi}\sqrt{(j+\delta)^2+\delta'^2}\,d\theta=2\pi j+\int\delta\,d\theta+\frac1{2j}\int\delta_1'^2d\theta+O(\varepsilon^3)$. As $\int\delta_1=0$, $\int\delta_1^2=4\pi\sum|d_k|^2$, $\int\delta_1\frac{\partial_rP}{J_1(j)}=4\pi\sum\Lambda_k|d_k|^2$ and $\int\delta_1'^2=4\pi\sum k^2|d_k|^2$, the length is $2\pi j+4\pi\sum_{k\ge2}\big(\Lambda_k+\frac1{2j}+\frac{k^2}{2j}\big)|d_k|^2+O(\varepsilon^3)=2\pi j+\sum_{k\ge2}\mu_k|a_k/a_0|^2+O(\varepsilon^3)$. The terms $k>K_1$ are $O(e^{-K_1})$ for typical $x$ (Step 4 above). $\square$
+
+**Lemma 5.3.** Let $x$ be typical and $\frac\eta2\le\eta'\le\eta$. (a) If $\gamma_0(x)$ exists and $|\gamma_0(x)|\le2\pi j+\eta'$, then $\mathcal Q(x)\le(1+\eta^{1/4})\eta'$. (b) If $\mathcal Q(x)\le(1-\eta^{1/4})\eta'$, then $\gamma_0(x)$ exists and $|\gamma_0(x)|\le2\pi j+\eta'$.
+
+*Proof.* Since $\Lambda_k>0$, $\mathcal Q(x)\ge\frac{2\pi}j\sum_{2\le k\le K_1}k^2|d_k|^2$; so $|a_k/a_0|J_k(j)\le C\mathcal Q^{1/2}/k$, and with $J_k(r)\le CJ_k(j)$ for $r\le j+\frac1{K_1}$, $k\le K_1$, as in Step 4
+$$\|P\|_{C^4(B(0,j+1/K_1))}\le K_1^C\mathcal Q(x)^{1/2}+e^{-K_1}\qquad(x\text{ typical}). \tag{5.4}$$
+(a) By Lemmas 5.1 and 5.2, $\mathcal Q\le\eta'+C\eta^{1/2}\le2\eta^{1/2}$. Then (5.4) and Lemma 5.2 give $\mathcal Q\le\eta'+K_1^C\mathcal Q^{3/2}+Ce^{-K_1}$, and three iterations give $\mathcal Q\le2\eta^{0.7}$, $\mathcal Q\le(1+\eta^{0.04})\eta'$, $\mathcal Q\le(1+\eta^{1/4})\eta'$.
+(b) By (5.4), $\|P\|_{C^4}\le\eta^{0.45}$. So $u_x/a_0>0$ on $B(0,j-\frac1{2K_1})$, because $J_0\ge\frac c{K_1}$ there, and the curve of Lemma 5.2 is a closed nodal curve that encloses $0$, with length $2\pi j+\mathcal Q+O(\eta^{1.35})\le2\pi j+\eta'$. It is $\gamma_0(x)$ by uniqueness (Lemma 4.1(a)). $\square$
+
+---
+
+## 6. The law of the modes, an exact identity, and the sign
+
+*The comparison law.* For $t>0$ let $\mathfrak D^0_t(x)=\frac1{4\pi}(a_0^2-|a_2|^2)\mathbf 1\{\mathcal Q(x)\le t\}$. For $t\le2\eta$ and small $\eta$, $|a_2|^2\le t\mu_2^{-1}a_0^2\le\frac12a_0^2$ on $\{\mathcal Q\le t\}$, so $\mathfrak D^0_t\ge0$. Let $\langle\,\cdot\,\rangle_t$ be the expectation with respect to the probability measure with density $\mathfrak D^0_t/\mathsf E\mathfrak D^0_t$ with respect to $\mathsf P$. Write $R_k=|a_k|^2$, $n'=K_1-1$ (the number of $k$ with $2\le k\le K_1$), and $D_e=\sum(1-R_k)$ over even $k\in[2,K_1]$, $D_o=\sum(1-R_k)$ over odd $k\in[3,K_1]$, $D=D_e+D_o$. Under $\langle\cdot\rangle_t$: the modes $k>K_1$ are independent standard; the sign of $a_0$ and the phases of $a_2,\dots,a_{K_1}$ are independent, uniform, and independent of $(|a_0|,(R_k))$; and $(|a_0|,(R_k)_{2\le k\le K_1})$ has a density proportional to
+$$(a_0^2-R_2)\,e^{-a_0^2/2-\sum R_k}\,\mathbf 1\Big\{\sum_{2\le k\le K_1}\mu_kR_k\le t\,a_0^2\Big\} .\tag{6.1}$$
+
+**Lemma 6.1.** Let $\frac\eta4\le t\le2\eta$, $\eta$ small.
+(a) *(scaling)* If $h$ is a polynomial in $a_0$ and the $R_k$, homogeneous of degree $q$ if $a_0$ has degree $1$ and each $R_k$ degree $2$, then $\langle h\,(a_0^2+2\sum R_k)\rangle_t=(2n'+3+q)\langle h\rangle_t$.
+(b) For $3\le k\le K_1$ the conditional law of $R_k$ given $a_0$ and $(R_l)_{l\ne k}$ is the law of an exponential variable conditioned to be at most $M_k=\mu_k^{-1}(ta_0^2-\sum_{l\ne k}\mu_lR_l)$. For $k=2$ it is stochastically smaller than an exponential variable. So all moments of $R_k$ under $\langle\cdot\rangle_t$ are at most those of an exponential variable, and $\langle a_0^{2p}\rangle_t\le(CK_1)^p$ for $p\le10$.
+(c) $\langle\mathbf 1\{\mathcal Q\ge(1-\varepsilon)t\}\rangle_t\le K_1\varepsilon$ for $0<\varepsilon\le1$, and $\mathsf E\mathfrak D^0_{t'}\le2\mathsf E\mathfrak D^0_t$ for $t\le t'\le(1+\frac1{4K_1})t$.
+(d) $\mathsf E\mathfrak D^0_t\ge\exp(-CK^2\log K)$.
+
+*Proof.* (a) Let $I(\lambda)=\int h\,(a_0^2-R_2)e^{-\lambda^2(a_0^2/2+\sum R_k)}\mathbf 1\{\dots\}\,da_0\,dR$. Substituting $a_0\to a_0/\lambda$, $R_k\to R_k/\lambda^2$, under which the indicator is invariant, $I(\lambda)=\lambda^{-(q+2+1+2n')}I(1)$. Differentiate at $\lambda=1$.
+(b) is read off from (6.1); for $k=2$ the additional factor $a_0^2-R_2$ is decreasing in $R_2$. By (a) with $h=a_0^{2p-2}$, $\langle a_0^{2p}\rangle_t\le(2n'+1+2p)\langle a_0^{2p-2}\rangle_t$.
+(c) The map $R\mapsto(1-\varepsilon)R$ (with $a_0$ fixed) maps $\{\sum\mu_kR_k\le ta_0^2\}$ onto $\{\sum\mu_kR_k\le(1-\varepsilon)ta_0^2\}$, with Jacobian $(1-\varepsilon)^{n'}$, and it does not decrease the density in (6.1). So the measure of $\{\mathcal Q\le(1-\varepsilon)t\}$ is at least $(1-\varepsilon)^{n'}\ge1-n'\varepsilon$ times that of $\{\mathcal Q\le t\}$. This gives both claims.
+(d) The $R_k$ are independent exponential under $\mathsf P$. On $\{1\le|a_0|\le2\}\cap\{\mu_kR_k\le2^{-k-3}\eta,\ 2\le k\le K_1\}$ we have $\mathcal Q\le t$ and $a_0^2-R_2\ge\frac12$. So $\mathsf E\mathfrak D_t^0\ge c\prod_{2\le k\le K_1}\big(1-\exp(-2^{-k-3}\eta/\mu_k)\big)$. For $k\ge K+14$, $2^{-k-3}\eta/\mu_k\ge2^{-k-3}K^{12}(K^2/2)^{k-K-14}\ge k$, and these factors have a product $\ge\frac12$. For $k<K+14$ each factor is at least $c2^{-k}\min(1,\eta/\mu_k)\ge\exp(-CK\log K)$, since $\log\frac{\mu_k}\eta\le C\log\frac1\eta\le CK\log K$. $\square$
+
+**Proposition 6.2 (comparison).** Let $\Phi=\frac13\mathbb E_\varphi:\!X_{\varphi,K_1}^4\!:$ (Proposition 4.4). For small $\eta$, $\nu_\eta(0)=\mathsf E\mathfrak D>0$, and
+$$\frac{3b_\eta}{\nu_\eta(0)}\le\sup_{\eta/2\le t\le\eta}\langle\Phi\rangle_t+\eta^{1/20} .$$
+
+*Proof.* $\chi_\eta(s)=\frac2\eta\int_{\eta/2}^\eta\mathbf 1\{s\le2\pi j+t\}dt$, so $\mathfrak D=\frac2\eta\int_{\eta/2}^\eta\mathfrak D_t\,dt$ with $\mathfrak D_t=\frac1{4\pi}(a_0^2-|a_2|^2)\mathbf 1\{\gamma_0\text{ exists},|\gamma_0|\le2\pi j+t\}$. Let $\varepsilon_1=\eta^{1/4}$. By Lemma 5.3, for typical $x$ the set in $\mathfrak D_t$ contains $\{\mathcal Q\le(1-\varepsilon_1)t\}$ and is contained in $\{\mathcal Q\le(1+\varepsilon_1)t\}$. So for $\Psi\in\{1,\Phi\}$ and $\frac\eta2\le t\le\eta$
+$$\mathsf E|\mathfrak D_t-\mathfrak D^0_t||\Psi|\le\mathsf E\big[\mathfrak D^0_{(1+\varepsilon_1)t}\mathbf 1\{\mathcal Q\ge(1-\varepsilon_1)t\}|\Psi|\big]+\mathsf E\big[(a_0^2+|a_2|^2)|\Psi|\mathbf 1\{x\text{ not typical}\}\big].$$
+$\Phi$ is a polynomial of degree $4$ in the modes $k\le K_1$ with $K_1^C$ bounded coefficients. By Lemma 6.1(b), (c) and the Cauchy–Schwarz inequality the first term is at most $K_1^C\varepsilon_1^{1/2}\,\mathsf E\mathfrak D^0_t$; the second one is at most $K_1^Ce^{-K_1/2}\le\eta\,\mathsf E\mathfrak D_t^0$ by Lemma 6.1(d), since $K_1=K^3$. So $\mathsf E\mathfrak D_t\ge\frac12\mathsf E\mathfrak D^0_t>0$ and $\mathsf E[\mathfrak D_t\Phi]=(\langle\Phi\rangle_t+O(\eta^{0.1}))\,\mathsf E\mathfrak D_t$. Integrating over $t$, $\mathsf E[\mathfrak D\Phi]\le(\sup_t\langle\Phi\rangle_t+C\eta^{0.1})\,\mathsf E\mathfrak D$. By Proposition 4.4, $\frac{3b_\eta}{\nu_\eta(0)}=\frac{L_\infty}{3\mathsf E\mathfrak D}$ and $|L_\infty-3\mathsf E[\mathfrak D\Phi]|\le C\eta^{-C}e^{-cK^3\log K}$, which is much smaller than $\eta\,\mathsf E\mathfrak D$ by Lemma 6.1(d). $\square$
+
+**Proposition 6.3 (exact identity).** For $\frac\eta4\le t\le2\eta$,
+$$\langle\Phi\rangle_t=\Big\langle-a_0^2D_e+D_e^2+D_o^2+D_o+\sum_{2\le k\le K_1}\big(\tfrac12-\tfrac34R_k^2\big)+\tfrac12\Big\rangle_t .$$
+
+*Proof.* *Averaging over the phases.* Given $(|a_0|,(R_k))$, the variables $t_k=2\operatorname{Re}a_k$ are independent, with means $0$, second moments $2R_k$ and fourth moments $6R_k^2$. With $X=w_0a_0+\sum_{k\ge2}w_kt_k$ and $\mathsf A=w_0^2a_0^2+2\sum_{k\ge2}w_k^2R_k$ (sums up to $K_1$), the conditional means of $X^2$ and $X^4$ are $\mathsf A$ and $3\mathsf A^2-2w_0^4a_0^4-6\sum w_k^4R_k^2$, so that of $:\!X^4\!:$ is $3(\mathsf A-2Y)^2-2w_0^4a_0^4-6\sum_{k\ge2}w_k^4R_k^2$. As $w_k^2=\cos^2\varphi$ for even $k$ and $\sin^2\varphi$ for odd $k$, $\mathsf A-2Y=\cos^2\varphi\,\mathsf p-2\sin^2\varphi\,\mathsf q$ with $\mathsf p=a_0^2-1-2D_e$, $\mathsf q=1+D_o$. Averaging over $\varphi$ ($\mathbb E\cos^4\varphi=\mathbb E\sin^4\varphi=\frac38$, $\mathbb E\cos^2\varphi\sin^2\varphi=\frac18$),
+$$\langle\Phi\rangle_t=\Big\langle\tfrac18(3\mathsf p^2-4\mathsf p\mathsf q+12\mathsf q^2)-\tfrac14a_0^4-\tfrac34\sum_{k\ge2}R_k^2\Big\rangle_t .\tag{6.2}$$
+*Scaling identities.* Lemma 6.1(a) with $h=1$, $h=a_0^2$, $h=\sum R_k$, and $\sum R_k=n'-D$ give
+$$\langle a_0^2\rangle=3+2\langle D\rangle,\qquad\langle a_0^4\rangle=5\langle a_0^2\rangle+2\langle a_0^2D\rangle,\qquad\langle a_0^2D\rangle=2\langle D^2\rangle+5\langle D\rangle-2n' .\tag{6.3}$$
+Expanding (6.2) and using the second identity,
+$$\langle\Phi\rangle=\big\langle-\tfrac58a_0^2-\tfrac54a_0^2D_e-\tfrac14a_0^2D_o+\tfrac32D_e^2+\tfrac32D_o^2+D_eD_o+\tfrac52D_e+\tfrac72D_o+\tfrac{19}8-\tfrac34\sum R_k^2\big\rangle .$$
+Insert the first identity for $-\frac58a_0^2$, and write $-\frac54a_0^2D_e-\frac14a_0^2D_o=-a_0^2D_e-\frac14a_0^2D$ and use the third identity for $-\frac14a_0^2D$. The terms $D_eD_o$ and $D_e$ cancel, the constants give $\frac12+\frac{n'}2$, and the claim follows. $\square$
+
+**Proposition 6.4 (sign).** There are absolute $K_0,C$ such that $\langle\Phi\rangle_t\le-\frac12K^2+CK$ for $\frac\eta2\le t\le\eta$, if $K=K(\eta)\ge K_0$.
+
+*Proof.* Let $\mathsf C=\{2,\dots,K\}$, $\mathsf T=\{K+1,\dots,K+13\}$, $\mathsf F=\{K+14,\dots,K_1\}$, and let $N_e$, $N_o$ be the number of even and of odd $k\in\mathsf C$; $N_e+N_o=K-1$ and $N_o\le N_e$. Write $D_e=N_e-\epsilon_e+\tau_e+f_e$ with $\epsilon_e=\sum_{\mathsf C,\,\mathrm{even}}R_k$, $\tau_e=\sum_{\mathsf T,\,\mathrm{even}}(1-R_k)$, $f_e=\sum_{\mathsf F,\,\mathrm{even}}(1-R_k)$, and in the same way $D_o=N_o-\epsilon_o+\tau_o+f_o$. $\langle\cdot\rangle=\langle\cdot\rangle_t$.
+*(1) $\mathsf C$.* On $\{\mathcal Q\le t\}$, $R_k\le ta_0^2/\mu_k\le K^{-12}a_0^2$ for $k\in\mathsf C$ by (5.1).
+*(2) $\mathsf T$.* $|\mathsf T|=13$, and by Lemma 6.1(b) the moments of $R_k$ are bounded.
+*(3) $\mathsf F$.* For $k\in\mathsf F$, given the other variables, $R_k$ is an exponential variable conditioned to be at most $M_k$; so with $\mathsf g(M)=\min(1,(1+M^2)e^{-M})$ the conditional means of $1-R_k$, $(1-R_k)^2-1$ and $R_k^2-2$ are at most $C\mathsf g(M_k)$ in modulus. With $i=k-K-14\ge0$: $M_k\ge a_0^2(t-\mathcal Q)/\mu_k\ge a_0^2\frac{t-\mathcal Q}\eta K^{12}(K^2/2)^i$ by (5.1). So $M_k\ge K$ if $a_0^2\ge1$ and $\mathcal Q\le(1-K^{-10-i})t$, and by Lemma 6.1(c)
+$$\langle\mathsf g(M_k)\rangle\le K_1K^{-10-i}+\mathsf P_t\{a_0^2<1\}+CK^2e^{-K}\le K^{-6-i}+C4^{-K}+CK^2e^{-K}.$$
+Here $\mathsf P_t\{a_0^2<1\}\le C4^{-K}$ was used. To see this, let $p(a)=\int(1-R_2/a^2)e^{-\sum R_k}\mathbf 1\{\sum\mu_kR_k\le ta^2\}dR$. $p$ is increasing. In $p(2a)$ restrict the integration to $\{\sum\mu_kR_k\le4ta^2\}$ and substitute $R_k\to4R_k$ for $k\in\mathsf C$ only; with (1), for $a\le1$ we get $p(2a)\ge\frac14\,4^{K-1}p(a)$. As the density of $|a_0|$ is proportional to $a^2p(a)e^{-a^2/2}$, $\mathsf P_t\{|a_0|\le1\}\le C\,p(1)/p(2)$.
+So $\sum_{k\in\mathsf F}\langle\mathsf g(M_k)\rangle^{1/2}\le CK^{-3}$ (note $|\mathsf F|\le K^3$).
+*(4) Moments of $a_0$.* By (6.3) and (1)–(3), $\langle a_0^2\rangle=3+2\langle D\rangle=2(K-1)+O(1)$. Since $1-R_k\le1$, (6.3) gives $\langle a_0^4\rangle\le(2K+C)\langle a_0^2\rangle+2\langle a_0^2(f_e+f_o)\rangle$, and $|\langle a_0^2(1-R_k)\rangle|\le C\langle a_0^4\rangle^{1/2}\langle\mathsf g(M_k)\rangle^{1/2}$ for $k\in\mathsf F$. So $\langle a_0^4\rangle\le CK^2$.
+*(5) The terms.* With (1)–(4) and the Cauchy–Schwarz inequality,
+$$\langle a_0^2D_e\rangle=N_e\langle a_0^2\rangle+O(K)=2N_e(N_e+N_o)+O(K).$$
+In $\langle D_e^2\rangle$ the products of $f_e$ with $N_e-\epsilon_e+\tau_e$ and the products $\langle(1-R_k)(1-R_l)\rangle$, $k\ne l\in\mathsf F$, are bounded by $CK\langle\mathsf g(M_k)\rangle^{1/2}$ and $C\langle\mathsf g(M_k)\rangle^{1/2}$ (condition on all variables except $R_k$), so their sums are $O(1)$. Hence
+$$\langle D_e^2\rangle=N_e^2+|\mathsf F_e|+O(K),\quad\langle D_o^2\rangle=N_o^2+|\mathsf F_o|+O(K),\quad\langle D_o\rangle=O(K),\quad\sum_{2\le k\le K_1}\big\langle\tfrac12-\tfrac34R_k^2\big\rangle=-|\mathsf F|+O(K),$$
+where $\mathsf F_e,\mathsf F_o$ are the even and the odd elements of $\mathsf F$ (for the last formula: $\frac12-\frac34\cdot2=-1$ for $k\in\mathsf F$, up to $C\langle\mathsf g(M_k)\rangle$). The contributions of $\mathsf F$ cancel. By Proposition 6.3
+$$\langle\Phi\rangle_t=-2N_e(N_e+N_o)+N_e^2+N_o^2+O(K)=-(N_e+N_o)^2+2N_o^2+O(K)\le-\tfrac12(K-1)^2+O(K).\qquad\square$$
+
+---
+
+## 7. Proof of Theorem 1
+
+By Propositions 6.2 and 6.4, $\frac{3b_\eta}{\nu_\eta(0)}\le-\frac12K(\eta)^2+CK(\eta)+1$ for all small $\eta$. The right side is at most $-\frac14K(\eta)^2<0$ if $\eta\le\eta_0$, with an absolute $\eta_0$, because $K(\eta)\to\infty$ as $\eta\downarrow0$. As $\nu_\eta(0)>0$, $b_\eta<0$, and with $K(\eta)=(\frac12+o(1))\frac{\log(1/\eta)}{\log\log(1/\eta)}$ this is (a). Statements (b) and (c) are Proposition 3.1 for $\chi=\chi_\eta$, since $b_\eta\ne0$. For the remark after Theorem 1 write $\chi$ as a mixture of the indicators $\mathbf 1\{s\le2\pi j+t\}$, $t\in[\frac\eta2,\eta]$, as in the proof of Proposition 6.2; the constant $C_\eta$ in Lemma 4.3 then depends on the Lipschitz constant of $\chi$, and for a Lipschitz constant larger than $\eta^{-C}$ one uses in Proposition 6.2 a truncation of the modes at a level $K_1$ that depends on it. $\square$
+
+---

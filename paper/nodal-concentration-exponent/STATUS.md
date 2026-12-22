@@ -2,15 +2,15 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-concentration-exponent
 
-Status: draft 1, before the paper audits. Tuesday 22 December 2026, 03:36 PT.
+Status: draft 1, before the paper audits. Tuesday 22 December 2026, 03:37 PT.
 
-- Title: "The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics". 15 pages, `amsart`, 15 references.
+- Title: "The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics". 15 pages, `amsart`, 14 references.
 - Target: `targets/nodal-concentration-exponent` (problem N087, recorded as solved on 22 December 2026; `AUDIT.md` there).
 
 | File | md5 |
 |---|---|
-| `main.tex` | 423606b7e7551de3747a100b1124668a |
-| `main.pdf` | d93e36573ed1ae0040822145f335cbc4 |
+| `main.tex` | 9458f8917d99197b66423a1abf834e75 |
+| `main.pdf` | e49c0a0bf31760f6d32730d3fe582890 |
 | `targets/nodal-concentration-exponent/constructor_A.md` (with errata) | 479e412e8611cf9109a8bc2b212df520 |
 | `targets/nodal-concentration-exponent/audit_hostile_A.md` | d5fe5ad90f019cdae1fb7cae42c409b1 |
 | `targets/nodal-concentration-exponent/blind_reconstruction_A.md` | ee3da2a620507c8d55d260b9a96f8698 |

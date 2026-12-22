@@ -180,7 +180,7 @@ We write $Y_k^{(x,e)}$ if the frame matters. The numbers $a_k(u)=\langle u,Y_k\r
 \[
 \Pi_x=\Pi_{x,e}^{K}:\cH\to\R^d,\qquad\Pi_xu=\bigl(a_0,\sqrt2\re a_k,\sqrt2\im a_k\bigr)_{1\le k\le K}.
 \]
-These are orthonormal coordinates, so $\Pi_x\Pi_x^*=I_d$, and $\Pi_x^*b$ is the function in $\cH$ with the coordinates $b\in\R^d$ and without modes of order larger than $K$.
+These are orthonormal coordinates, so $\Pi_x\Pi_x^*=I_d$, and for $\ba\in\R^d$ the function $\Pi_x^*\ba\in\cH$ has the coordinates $\ba$ and no modes of order larger than $K$.
 
 \begin{lemma}\label{lem:basic}
 Let $u\in\cH$, $u\ne0$.
@@ -531,7 +531,7 @@ Let $\eta=c_2\,\eps\log^{-5/2}(1/\eps)$, where $c_2>0$ is an absolute constant. 
 \end{proof}
 
 \begin{remark}[The range of $n$]\label{rem:threshold}
-The proof shows that one can take $n_1(\eta)=\eta^{-12}$ in Theorem~\ref{thm:ent}. The number $n_0(\eps)$ in Theorem~\ref{thm:upper} depends in addition on the rate of the convergence $\E N(f_n)/n^2\to a$, for which \cite{NS09} gives no estimate. If $a$ is replaced by $\E N(f_n)/n^2$, the convergence is not needed, and the proof gives
+The proof shows that one can take $n_1(\eta)=\eta^{-12}$ in Theorem~\ref{thm:ent}. (All conditions on $n$ in Section~\ref{s:local} follow from $n\ge\eta^{-12}$ and $\eta\le\eta_0$.) The number $n_0(\eps)$ in Theorem~\ref{thm:upper} depends in addition on the rate of the convergence $\E N(f_n)/n^2\to a$, for which \cite{NS09} gives no estimate. If $a$ is replaced by $\E N(f_n)/n^2$, the convergence is not needed, and the proof gives
 \[
 \P\bigl\{|N(f_n)-\E N(f_n)|>\eps n^2\bigr\}\le2\exp\Bigl(-\frac{c\,\eps}{\log^{5/2}(1/\eps)}\,n\Bigr)\qquad(0<\eps\le\eps_0,\ n\ge\eps^{-13}).
 \]

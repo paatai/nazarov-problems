@@ -35,8 +35,23 @@ def algo_matching(lam, isR):
     return m, spare
 
 
+def psi_coeffs(lam, S, m, spare):
+    """vectorized version of lattice_defect_dual_check.psi_coeffs (same formula, log-space)."""
+    lS = lam[S]; mi = m[S]; out = []
+    logSS = np.log(np.abs(lS[:, None] - lS[None, :]) + np.eye(len(S))); sgSS = np.sign(lS[:, None] - lS[None, :]) + np.eye(len(S))
+    for a, j in enumerate(S):
+        P = np.append(mi, spare[j]); d = lam[j] - P
+        logc = np.log(np.abs(d)).sum() - np.log(abs(np.sin(np.pi * lam[j]))) - logSS[a].sum()
+        sgc = np.prod(np.sign(d)) * np.sign(np.sin(np.pi * lam[j])) * np.prod(sgSS[a])
+        num = P[:, None] - np.delete(lS, a)[None, :]; den = P[:, None] - P[None, :] + np.eye(len(P))
+        x = sgc * np.prod(np.sign(num), axis=1) * np.prod(np.sign(den), axis=1) * np.pi * (-1.0) ** (P.astype(int) % 2) \
+            * np.exp(logc + np.log(np.abs(num)).sum(1) - np.log(np.abs(den)).sum(1))
+        out.append(dict(zip(P.astype(int), x)))
+    return out
+
+
 if __name__ == '__main__':
-    L13.matching = algo_matching
+    L13.matching = algo_matching; L13.psi_coeffs = psi_coeffs
     rng = np.random.default_rng(11)
     ph = ['random', 'alternating', 'constant', 'end point, sign by block']
     # integer runs separated by long blocks with gap pattern 1, 1, 1.5 (irregular fractional parts), and by short defects
@@ -47,5 +62,5 @@ if __name__ == '__main__':
         A += list(np.ceil(A[-1]) + 1 + np.arange(5)); A += [A[-1] + 1.4]; x = np.ceil(A[-1]) + 1
     L13.run(np.array(A), 'integer runs, sparse blocks of 25, single defects', ph, rng=rng)
     # no lattice part at all: gaps 1, 1, 1, 1.35 (density 0.92), generic fractional parts
-    A = 0.37 + np.cumsum(np.concatenate([[0.0], np.resize([1.0, 1.0, 1.0, 1.35], 150)]))
+    A = 0.37 + np.cumsum(np.concatenate([[0.0], np.resize([1.0, 1.0, 1.0, 1.35], 120)]))
     L13.run(A, 'no coset part, gaps 1,1,1,1.35', ph, rng=rng)

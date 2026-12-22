@@ -141,3 +141,7 @@ graph equivalent to $\Gamma$.
 (7) For $N=3$ the known necessary conditions ($N$ faces, at most $2N-4$ vertices, all degrees at least two, no isthmus) are not sufficient.
 \emph{Still open} for $N\ge4$: the list $T_N$, and whether almost every configuration is Morse--Smale.
 ```
+
+## 10. Addendum (03:39 PT, after the blind reconstruction had been opened)
+
+*Correction of a numerical statement in Section 5 ("Sampling for N = 4").* My program read the arrival angles at up to 2 percent of the distance to the next critical point, which can interchange two edges that arrive at almost the same angle. With angles read much closer to the points, the single configuration of the type "double edge, pendant edges on different sides" (degrees 4,4) is of the type "on the same side" (degrees 2,6), and so is the example for this type in the constructor's output. The other 12 types were reclassified with accurate angles: unchanged. So **12 types are confirmed for N = 4, not 14**; the two rare types of §11 (degrees 4,4 with a double edge; degrees 2,4,4) are most likely artefacts. No verdict and no proof is concerned. (Report of 03:23 PT without this addendum: md5 50de0a2d240be0bb1e57555a0f9b0ae7.)

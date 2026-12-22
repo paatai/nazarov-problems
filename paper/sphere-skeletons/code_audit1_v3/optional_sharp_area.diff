@@ -1,0 +1,68 @@
+--- a/main.tex
++++ b/main.tex
+@@ -53,3 +53,3 @@
+ \begin{abstract}
+-Let $a_1,\dots,a_N$ be distinct points of the unit sphere $S^2$ and $U(x)=\sum_i\log|x-a_i|$. The basins of the points $a_i$ under the gradient flow of $U$ form the gravitational allocation of Holden, Peres and Zhai. The skeleton of the flow is the graph on the sphere whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins. Nazarov, Sodin and Volberg asked for a description of all skeletons that occur with positive probability when the points are independent and uniformly distributed. We answer the question for $N\le3$. For three points exactly two skeletons occur: the figure-eight, if $U$ has one local maximum, and the theta graph, if it has two. The reason is that, for almost every configuration of three points, the two gradient curves that descend from a saddle end at the two points nearest to the saddle. For every $N\ge2$, almost surely at least two edges end at every local maximum, so there is no vertex of degree one. This follows from a theorem on the Neumann problem: on a simply connected domain of the sphere of area at most $2\pi$, the solution of $\Delta V=-1$ with zero normal derivative and one point sink on the boundary has no critical point. The condition on the area cannot be omitted. Vertices of degree exactly two occur for every $N\ge4$, and saddles whose two descending curves end at the same point, which give rise to isthmuses, for every $N\ge13$. We also show that the skeleton is connected and that its faces are the basins, which are discs of area $4\pi/N$; that for $N\ge3$ there are at most $2N-4$ local maxima and at most $5N-10$ critical points, with equality for the vertices of the regular tetrahedron, octahedron and icosahedron; and that several infinite families of skeletons occur. A complete list for $N\ge4$ is not known.
++Let $a_1,\dots,a_N$ be distinct points of the unit sphere $S^2$ and $U(x)=\sum_i\log|x-a_i|$. The basins of the points $a_i$ under the gradient flow of $U$ form the gravitational allocation of Holden, Peres and Zhai. The skeleton of the flow is the graph on the sphere whose vertices are the local maxima of $U$ and whose edges are the boundary curves of the basins. Nazarov, Sodin and Volberg asked for a description of all skeletons that occur with positive probability when the points are independent and uniformly distributed. We answer the question for $N\le3$. For three points exactly two skeletons occur: the figure-eight, if $U$ has one local maximum, and the theta graph, if it has two. The reason is that, for almost every configuration of three points, the two gradient curves that descend from a saddle end at the two points nearest to the saddle. For every $N\ge2$, almost surely at least two edges end at every local maximum, so there is no vertex of degree one. This follows from a theorem on the Neumann problem: on a simply connected domain of the sphere of area at most $2\pi$, the solution of $\Delta V=-1$ with zero normal derivative and one point sink on the boundary has no critical point. The bound $2\pi$ for the area is best possible. Vertices of degree exactly two occur for every $N\ge4$, and saddles whose two descending curves end at the same point, which give rise to isthmuses, for every $N\ge13$. We also show that the skeleton is connected and that its faces are the basins, which are discs of area $4\pi/N$; that for $N\ge3$ there are at most $2N-4$ local maxima and at most $5N-10$ critical points, with equality for the vertices of the regular tetrahedron, octahedron and icosahedron; and that several infinite families of skeletons occur. A complete list for $N\ge4$ is not known.
+ \end{abstract}
+@@ -274,3 +274,4 @@
+ \item[(b)] If $\Area(D)\le2\pi$, then $V$ is strictly decreasing along every hyperbolic geodesic of $D$ that ends at the sink, that is, along $\Phi(\gamma)$ for every geodesic $\gamma$ of $\DD$ that ends at $s_0$. In particular, $V$ has no critical point in $D$.
+-\item[(c)] If $D$ is a spherical cap with $\Area(D)>3\pi$, then $V$ has a critical point in $D$.
++\item[(c)] Let $D$ be a spherical cap. If $\Area(D)\le3\pi$, then the conclusions of (b) hold. If $\Area(D)>3\pi$, then $V$ has a critical point in $D$.
++\item[(d)] The constant $2\pi$ in (b) is best possible: for every $\eps>0$ there are a simply connected domain $D\subset S^2$ with $2\pi<\Area(D)<2\pi+\eps$ and a point $s_0\in\TT$ such that $V$ has a critical point in $D$.
+ \end{enumerate}
+@@ -278,3 +279,3 @@
+ 
+-Condition~\eqref{eq:weak} is the weak form of the following problem: $\Delta_SV=-k$ in $D$, the normal derivative of $V$ vanishes on $\partial D$, and the whole flux $k\Area(D)$ leaves $D$ through a point sink on the boundary. For Jordan domains whose boundary is a $C^1$ curve except at the sink, classical solutions are covered by Proposition~\ref{prop:classical}. In the plane, with the Euclidean metric, the analogue of (b) holds for all simply connected domains of finite area, by an identity for the Taylor coefficients of $\Phi$ \cite[Theorem~1.5]{Iva3}; it uses that the density $|\Phi'|^2$ is the squared modulus of a holomorphic function. More generally, it holds for all metrics of nonpositive curvature and finite area on the disc \cite[Remark~2.7]{Iva3}. On the sphere the density is $4|\Phi'|^2(1+|\Phi|^2)^{-2}$, and by (c) a condition on the area is needed. The new ingredient is the inequality
++Condition~\eqref{eq:weak} is the weak form of the following problem: $\Delta_SV=-k$ in $D$, the normal derivative of $V$ vanishes on $\partial D$, and the whole flux $k\Area(D)$ leaves $D$ through a point sink on the boundary. For Jordan domains whose boundary is a $C^1$ curve except at the sink, classical solutions are covered by Proposition~\ref{prop:classical}. In the plane, with the Euclidean metric, the analogue of (b) holds for all simply connected domains of finite area, by an identity for the Taylor coefficients of $\Phi$ \cite[Theorem~1.5]{Iva3}; it uses that the density $|\Phi'|^2$ is the squared modulus of a holomorphic function. More generally, it holds for all metrics of nonpositive curvature and finite area on the disc \cite[Remark~2.7]{Iva3}. On the sphere the density is $4|\Phi'|^2(1+|\Phi|^2)^{-2}$, and by (c) and (d) a condition on the area is needed. The new ingredient is the inequality
+ \[
+@@ -282,3 +283,3 @@
+ \]
+-for nonconstant meromorphic functions $\psi$ in $\DD$ with $\int_\DD\rho\,dA\le\frac\pi2$ (Proposition~\ref{prop:ineq}). We do not know the largest area for which (b) is true.
++for nonconstant meromorphic functions $\psi$ in $\DD$ with $\int_\DD\rho\,dA\le\frac\pi2$ (Proposition~\ref{prop:ineq}). The domains in part~(d) are sectors of the chart whose angle is slightly larger than $\pi$. By (d) and the proof of (b), the constant $\frac\pi2$ in the last condition is best possible as well, even for injective functions $\psi$.
+ 
+@@ -888,7 +889,25 @@
+ \]
+-satisfies $\Delta v=-k\varrho$ in $\DD$ and $\partial_nv=0$ on $\TT\setminus\{1\}$, and by the computation in the proof of Lemma~\ref{lem:kernel} it satisfies~\eqref{eq:weak}. It is symmetric about the real axis, and for $0<x<1$
+-\[
+-\frac d{dx}v(-x)=2kc^2\Bigl(\frac2{(1+c^2)(1+x)}-\frac x{1+c^2x^2}\Bigr)=\frac{2kc^2(1-x)\bigl(2-(c^2-1)x\bigr)}{(1+c^2)(1+x)(1+c^2x^2)} .
+-\]
+-This vanishes at $x=2/(c^2-1)$, and this number is smaller than $1$ if and only if $c^2>3$, that is, $\Area(D)>3\pi$.
++satisfies $\Delta v=-k\varrho$ in $\DD$ and $\partial_nv=0$ on $\TT\setminus\{1\}$, and by the computation in the proof of Lemma~\ref{lem:kernel} it satisfies~\eqref{eq:weak}. We use the coordinate $u=x+iy=\frac{1+\zeta}{1-\zeta}$, which maps $\DD$ onto the half-plane $\mathbb H=\{x>0\}$ and the point $s_0=1$ to $\infty$. The hyperbolic geodesics that end at the sink are the half-lines $\{x>0,\ y=\mathrm{const}\}$, directed towards $x=+\infty$. Let $\beta=\frac{1-c^2}{1+c^2}$, so that $\Area(D)=2\pi(1-\beta)$. Since $1-\zeta=\frac2{1+u}$ and $1+c^2|\zeta|^2=(1+c^2)\frac{1+2\beta x+|u|^2}{|1+u|^2}$, we have, up to a constant, $v=k\bigl(2\beta\log|1+u|-\log(1+2\beta x+|u|^2)\bigr)$, and
++\[
++\frac{\partial v}{\partial x}=-\frac{2k(1-\beta)\,x\,\bigl((1+x)(1+2\beta+x)+y^2\bigr)}{|1+u|^2\,(1+2\beta x+|u|^2)} .
++\]
++If $\Area(D)\le3\pi$, then $\beta\ge-\frac12$, and this is negative in $\mathbb H$. If $\Area(D)>3\pi$, then $-1<\beta<-\frac12$, and it vanishes at the point $x=-1-2\beta$, $y=0$. This is a critical point, because $v$ is symmetric about the real axis.
++
++\emph{Part~\textup{(d)}.} We keep the coordinate $u$ and the sink $u=\infty$. Let $1<\alpha<2$ and $0\le\tau\le1$, and let $D_\tau=\{z\in\C:|\arg(z+\tau)|<\frac{\alpha\pi}2\}$, a sector in the chart. The map $u\mapsto u^\alpha-\tau$ (principal branch) is a conformal bijection $\mathbb H\to D_\tau$, and in the coordinate $u$ the area measure of $S^2$ has the density
++\[
++\varrho_\tau(u)=\frac{4\alpha^2|u|^{2\alpha-2}}{(1+|u^\alpha-\tau|^2)^2}\le C\min\bigl(|u|^{2\alpha-2},|u|^{-2\alpha-2}\bigr),
++\]
++where $C$ does not depend on $\tau$ and $u$. If $u$ and $u'$ are the coordinates of $\zeta$ and $w$, then~\eqref{eq:kernel} becomes $G(\zeta,w)=-\frac1{2\pi}\log\bigl(|u-u'||u+\bar u'|\bigr)+\frac1\pi\log|1+u'|$. Hence, on the half-line $\{u=x>0\}$,
++\[
++v'(x)=-\frac k{2\pi}\int_{\mathbb H}\Re\Bigl(\frac1{x-u}+\frac1{x+u}\Bigr)\varrho_\tau(u)\,dA(u)=-\frac{kx}\pi\int_{\mathbb H}\Re\Bigl(\frac1{x^2-u^2}\Bigr)\varrho_\tau(u)\,dA(u).
++\]
++For $u\in\mathbb H$ we have $|x+u|\ge\max(x,|u|)$. So the disc $\{|u-x|<\frac x2\}$ contributes at most $C'\min(x^{2\alpha-2},x^{-2\alpha-2})$ to the last integral, and outside this disc $|x^2-u^2|\ge\frac14\max(x,|u|)^2$. By dominated convergence
++\[
++\lim_{x\to\infty}x\,v'(x)=-\frac k\pi\Area(D_\tau),\qquad\lim_{x\to0}\frac{v'(x)}x=\frac k\pi I(\tau),\qquad I(\tau)=\int_{\mathbb H}\Re(u^{-2})\,\varrho_\tau(u)\,dA(u) ;
++\]
++the integral $I(\tau)$ converges absolutely, because $\alpha>1$. The density $\varrho_0$ is radial and $\int_{-\pi/2}^{\pi/2}\cos2\phi\,d\phi=0$, so $I(0)=0$. The derivative $\partial_\tau\varrho_\tau$ has a bound of the same form as $\varrho_\tau$, so we may differentiate under the integral sign, and
++\[
++I'(0)=16\alpha^2\int_0^\infty\frac{r^{3\alpha-3}}{(1+r^{2\alpha})^3}\,dr\int_{-\pi/2}^{\pi/2}\cos2\phi\,\cos\alpha\phi\,d\phi>0,
++\]
++because the second integral is equal to $2\alpha\sin(\frac{\alpha\pi}2)/(4-\alpha^2)$. So for small $\tau>0$ we have $I(\tau)>0$. Then $v'(x)$ is positive for small $x$ and negative for large $x$, and $v'(x_0)=0$ for some $x_0>0$. Since $\varrho_\tau(\bar u)=\varrho_\tau(u)$, $v$ is symmetric about the real axis; so $x_0$ is a critical point of $v$. Finally $\Area(D_\tau)\to\Area(D_0)=2\alpha\pi$ as $\tau\to0$, where $\alpha$ is as close to $1$ as we like, and $\Area(D_\tau)>2\pi$ by (b).
+ \end{proof}
+@@ -1550,13 +1569,2 @@
+ 
+-\subsection*{One sink}
+-\begin{question}\label{q:area}
+-What is the largest number $\alpha$ such that Theorem~\textup{\ref{thm:sink}(b)} holds for all simply connected domains $D\subset S^2$ with $\Area(D)<\alpha$, in place of the condition $\Area(D)\le2\pi$?
+-\end{question}
+-
+-By Theorem~\ref{thm:sink}, $2\pi\le\alpha\le3\pi$. For spherical caps the bound $3\pi$ is exact. Indeed, with the notation of the proof of part~(c) let $\beta=\frac{1-c^2}{1+c^2}$ and $x+iy=\frac{1+\zeta}{1-\zeta}$. The geodesics that end at the sink are the half-lines $\{x>0,\ y=\mathrm{const}\}$, directed towards $x=+\infty$, and, up to a constant, $v=k\beta\log((1+x)^2+y^2)-k\log(1+2\beta x+x^2+y^2)$. So
+-\[
+-\frac{\partial v}{\partial x}=-\frac{2k(1-\beta)\,x\,\bigl((1+x)(1+2\beta+x)+y^2\bigr)}{\bigl((1+x)^2+y^2\bigr)\bigl(1+2\beta x+x^2+y^2\bigr)} ,
+-\]
+-which is negative for all $x>0$ and $y\in\R$ if and only if $\beta\ge-\frac12$, that is, $\Area(D)=2\pi(1-\beta)\le3\pi$. The numerical evaluation of~\eqref{eq:slope} for the image $D$ of the unit disc under $\Phi(\zeta)=(0.112\,\zeta+0.040\,\zeta^2+0.025\,\zeta^3)/(1-0.966\,\zeta-0.037\,\zeta^2-0.070\,\zeta^3)$, whose area is about $2.964\,\pi$, indicates that $\alpha<3\pi$.
+-
+ \subsection*{Many points}

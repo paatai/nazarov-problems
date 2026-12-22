@@ -8,7 +8,7 @@ Curated by Paata Ivanisvili
 - `constructor_A.md` 479e412e8611cf9109a8bc2b212df520 (with the section "Errata after the audit"; the audited version was 48223b161b2221c7a4430d0bf5717ac1, 02:18 PT; nothing else was changed)
 - `audit_hostile_A.md` d5fe5ad90f019cdae1fb7cae42c409b1, code and output in `code_audit_A/`
 - `blind_statements_A.md` 106b948dd366440c957967209cd9dba5, `blind_hints_A.md` e7d18ec69268581ac41d2e4a374ef888 (not opened by the reconstructor)
-- `blind_reconstruction_A.md` 9bbc0a141d6bb709d9f9513c35f9bfb8, code in `code_blind_A/`
+- `blind_reconstruction_A.md` ee3da2a620507c8d55d260b9a96f8698 (final version, 03:22 PT; the version at the time of the record was 9bbc0a141d6bb709d9f9513c35f9bfb8, since then only the simulation in Section 7 was added), code in `code_blind_A/`
 - Quoted: `targets/nodal-variance-cubic/constructor_A.md`, Lemmas 3.2, 4.2–4.4, Corollaries 3.3, 4.5 and the bound for the total length (its own audit and blind reconstruction are VALID). The blind reconstruction does not use this file.
 
 ## Claims
@@ -28,7 +28,7 @@ Curated by Paata Ivanisvili
 - No fix was needed. Editorial points E1–E6 and two simplifications S1, S2 are in the errata of `constructor_A.md`.
 - **Third reading** by the recorder: both proofs read in full; no error found.
 - *The two proofs of Theorem 1* were found independently and have the same architecture: Föllmer drift of the conditional law, decomposition by the diameter of the components, vanishing of the first two orders by invariance and scaling, small third derivative because a spherical harmonic has few parameters and many places. They differ in the local functionals (weights by the distance to the nodal line, against weights by arc length with a cut-off of the local nodal length), in the treatment of the high angular modes and of the end of the path. *The two proofs of Theorem 2* use the same change of the law; the constructor counts points of the band by the Kac–Rice formula, the reconstructor uses the areas of the nodal domains and Markov's inequality.
-- *Numerics* (`code_audit_A/`, n = 40 and n = 100, 300 samples per law; evidence only): the change of the law of Theorem 2 lowers the mean by a proportion close to sin ϱ at a cost proportional to ϱn; a change of variances with entropy η(2n+1) changes the mean by about 0.02 to 0.05 times ηn², so not more than linearly in η.
+- *Numerics* (`code_audit_A/`, n = 40 and n = 100, 300 samples per law; `code_blind_A/`, n = 60, 120, 240; both agree; evidence only): the change of the law of Theorem 2 lowers the mean by a proportion close to sin ϱ at a cost proportional to ϱn; a change of variances with entropy η(2n+1) changes the mean by about 0.02 to 0.05 times ηn², so not more than linearly in η.
 
 ## Why "solved"
 The printed question asks for a smaller power than 15; the power 3 + γ was recorded on 6 December 2026. Now the best power is known, p_* = 1, with proofs in both directions. The restatement on the sheet ("ideally determine the optimal exponent p_*") is answered completely.
@@ -44,3 +44,5 @@ The printed question asks for a smaller power than 15; the power 3 + γ was reco
 - The random plane wave (N225): Remark 7.5 of the constructor is a plan and not a proof. Nothing was recorded there; the exponent on that sheet stays 3 + γ.
 
 Recorded on the sheet N087. The earlier theorem (`targets/nodal-concentration/AUDIT.md`, paper `paper/nodal-concentration`) stays on the sheet, because it is uniform in n.
+
+**Paper.** `paper/nodal-concentration-exponent` (draft 1, 22 December 2026, before the paper audits): complete proofs, Section 4 of the constructor with simplification S1, lower bound from the blind reconstruction (S2).

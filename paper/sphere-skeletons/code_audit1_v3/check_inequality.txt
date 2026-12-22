@@ -1,0 +1,9 @@
+Proposition 8.1: 4048 random rational functions with int rho <= pi/2; largest |int(1/z+conj z)rho|/(2 int rho) = 0.97555 < 1
+  caps of area 2.000 pi: supremum over base points of this quotient 0.9995
+  caps of area 2.667 pi: supremum over base points of this quotient 0.9998
+  caps of area 3.000 pi: supremum over base points of this quotient 1.0000
+  caps of area 3.111 pi: supremum over base points of this quotient 1.0004
+  caps of area 3.333 pi: supremum over base points of this quotient 1.0119
+Section 13 example, grid 200 x 1024: area 2.96377783 pi, quotient 1.0000158905 > 1
+Section 13 example, grid 400 x 2048: area 2.96377783 pi, quotient 1.0000158905 > 1
+  smallest zero of Phi' has modulus 1.1275 > 1; min |X(s)-X(t)|/|e^{is}-e^{it}| = 0.0161 > 0; the value -1 has 0 preimages in the disc: Phi is injective

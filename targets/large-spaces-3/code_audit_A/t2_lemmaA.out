@@ -1,0 +1,14 @@
+smallest value of: decrease/(c^4 m/64), -(second difference)/(c^4 m/32), mass in S' /(c^4 m/16); each must be >= 1
+  E=C p=1   random V     tests  800:  8.315  7.393  1.815
+  E=C p=1   worst V      tests  800:  8.043  7.039  1.815
+  E=C p=2   random V     tests  800:  8.044  7.028  1.391
+  E=C p=2   worst V      tests  800:  8.144  7.000  1.391
+  E=R p=1   random V     tests  800:  7.971  7.046  2.180
+  E=R p=1   worst V      tests  800:  8.817  7.025  2.180
+  E=R p=2   random V     tests  800:  8.050  7.000  1.235
+  E=R p=2   worst V      tests  800:  8.076  7.000  1.235
+  E=R p=inf random V     tests  800:  9.337  7.000  1.123
+  E=R p=inf worst V      tests  800:  8.602  7.000  1.123
+  one index, c=1.0: decrease/(c^4 m/64) = 8.00
+  one index, c=0.5: decrease/(c^4 m/64) = 10.39
+  one index, c=0.2: decrease/(c^4 m/64) = 62.47

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-domains-bounded
 
-**Status: draft 1, before the paper audits** (03:34 PT, 22 December 2026).
+**Status: draft 1, before the paper audits** (03:37 PT, 22 December 2026).
 
 - Title: "On the boundedness of nodal domains of planar Gaussian fields". 24 pages, `amsart`.
 - Problem N093 (Nazarov–Sodin 2016, Section 1.1.3), sheet Section 3. Targets: `nodal-slit-plane`, `nodal-half-plane`, `nodal-domain-bounded`; Appendix A: planar case of `nodal-large-components` (N091).
@@ -10,8 +10,8 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` (1021 lines) | 87b3d5f53704c0df02af637dab8e862d |
-| `main.pdf` (24 pages) | 697084466410d3bfa594a0112b04938e |
+| `main.tex` (1025 lines) | a59ece1e22700a293384a9b4089f7f00 |
+| `main.pdf` (24 pages) | 6565278df40f3df734b9bd6594df13fe |
 
 Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes. Auxiliary files removed.
 
@@ -48,7 +48,7 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 | Lemmas 3.1, 3.2, 3.5 | B1 Lemma 1, Corollary in Section 2, Sections 4 and 5 | as Theorem 1; written out in more detail |
 | Lemmas 3.3, 3.4 | B1 Section 3; Alexander 1996, Lemma 2.6 | both |
 | **Remark 3.6** (finitely many unbounded components) | S1 | **written by one reader only; no second check yet** |
-| **Remark 3.7** (closed sets) | short argument written for this paper | **new, not checked** |
+| **Remark 3.7** (closed sets) | C1, erratum 3 (fix F3 of H1): pushing {F ≥ 0} into {F > 0} | proposed by the auditor; **the short argument for the components is written here for the first time** |
 | Remark 3.8 (spanning tree) | C1 Section 8, B1 Section 9, H1 | both, as a remark; the references Theorems 10.1 and 12.2 of Benjamini–Lyons–Peres–Schramm were read |
 | Corollary 2 | C1 Section 7; proof of B1 Section 8 (stability in the sup norm) | both |
 | **Remark 4.1** (sphere without a cut) | H1 | statement VALID in the audit; **the proof is written out here for the first time** |
@@ -86,4 +86,4 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 
 ## Bibliography
 
-25 entries, all cited. The data were compared on 22 December 2026 with the DOI registry or, for preprints, with the arXiv pages. Read for the statements used here: Nazarov–Sodin (arXiv v1), Alexander, Severo (arXiv v2), Chen–Dafnis–Paouris, Beliaev–Muirhead–Rivera, Tassion, Rivera–Vanneuville, Muirhead–Rivera–Vanneuville, Muirhead (arXiv v2), Beffara–Gayet (both), Klausen–Kravitz, Benjamini–Lyons–Peres–Schramm. Quoted through these or through the reports: Pitt, Borell, Burton–Keane, Howard–Newman, Chaika–Krishnan, Timár, Aizenman–Burchard, Rivera (HAL), Duminil-Copin–Rivera–Rodriguez–Vanneuville. Books: Azaïs–Wschebor, Janson.
+26 entries, all cited. The data were compared on 22 December 2026 with the DOI registry or, for preprints, with the arXiv pages. Read for the statements used here: Nazarov–Sodin (arXiv v1), Alexander, Severo (arXiv v2), Chen–Dafnis–Paouris, Beliaev–Muirhead–Rivera, Tassion, Rivera–Vanneuville, Muirhead–Rivera–Vanneuville, Muirhead (arXiv v2), Beffara–Gayet (both), Klausen–Kravitz, Benjamini–Lyons–Peres–Schramm. Quoted through these or through the reports: Pitt, Borell, Burton–Keane, Howard–Newman, Chaika–Krishnan, Timár, Aizenman–Burchard, Rivera (HAL), Duminil-Copin–Rivera–Rodriguez–Vanneuville. Books: Azaïs–Wschebor, Janson, Grimmett (page 289 for Zhang's argument: quoted through Klausen–Kravitz).
