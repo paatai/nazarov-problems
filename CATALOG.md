@@ -180,7 +180,7 @@ Papers listed: 144. Papers catalogued: 144. Problems extracted from papers: 266.
   English (cataloguer's translation): "Reinhardt [6] posed the problem of finding a two-dimensional convex region 𝔑, centrally symmetric with respect to the origin O, for which the density δ(𝔑) of the densest lattice packing of 𝔑 is the smallest possible. This is equivalent to finding the region 𝔑 of least area V(𝔑) with critical determinant Δ(𝔑) = 1. Reinhardt conjectured that such a region is 𝔐_0, the regular octagon smoothed by arcs of hyperbolas. [...] We show that δ(𝔐) has a strict local minimum at 𝔐_0, namely: THEOREM. There is ε > 0 such that for every convex region 𝔐 symmetric about O satisfying 𝔐 ⊂ (1+ε)𝔐_0, Δ(𝔐) = Δ(𝔐_0) = 1, one has δ(𝔐) ≥ δ(𝔐_0) (equivalently V(𝔐) ≥ V(𝔐_0)), with equality only if 𝔐 is an affine image of 𝔐_0. The somewhat artificial choice of conditions (1) [...] can be replaced by closeness in some other natural metric."
 - Restatement: Among all centrally symmetric convex bodies K ⊂ R², minimize δ_L(K) = |K|/(4Δ(K)) (density of the densest lattice packing; Δ = critical determinant). Reinhardt's conjecture: the minimum is attained exactly by affine images of the smoothed octagon, with δ = (8 − 4√2 − ln 2)/(2√2 − 1) ≈ 0.902414.
 - Known in the paper: strict local minimality of the smoothed octagon in the neighborhood described by (1), with equality only for affine images.
-- Assessment: precision=precise, difficulty=famous-hard, note=global Reinhardt conjecture still open as far as I know (T. Hales's optimal-control programme).
+- Assessment: precision=precise, difficulty=famous-hard, note=global Reinhardt conjecture still open as far as I know (T. Hales's optimal-control programme). [Note of 22 December 2026: solved since, preprints of November 2026; see sheet N101.]
 
 #### Soft remarks
 - p. 104: the neighborhood condition (1) "can be replaced by closeness in some other natural metric" (remark, no question).
@@ -2325,7 +2325,7 @@ A_δ = { x ∈ A : mes(A ∩ Δ)/mes(Δ) ≥ 1 − δ for any interval Δ ⊂ K 
   - Lower bound \(\mathrm{Fav}(\mathcal K_n)\ge c/n\) (Mattila).
   - Upper bound, Theorem 1: for every \(\delta>0\), \(\mathrm{Fav}(\mathcal K_n)\le C_\delta n^{\delta-1/6}\).
   - Corollary (§4, Theorem, p. 15): for \(h(t)=t(\log\frac1t)^c\) with \(c\in(0,1/6)\), almost every projection of \(\mathcal K\) has \(\mathcal H_h\)-measure zero.
-- Assessment: precision=precise; difficulty=hard; note: well-known benchmark problem. Largely settled since (preprints; see sheet N038): the exponent is \(1\), and \(c\,\frac{\log n}n\le\mathrm{Fav}(\mathcal K_n)\le C\frac{(\log n)^A}n\); the exact order is only claimed.
+- Assessment: precision=precise; difficulty=hard; note: well-known benchmark problem. Solved since (preprints; see sheet N038): \(\mathrm{Fav}(\mathcal K_n)\sim\mathcal C\,\frac{\log n}n\), so the exponent is \(1\).
   - After this paper the best bounds are roughly \(\frac{\log n}{n}\lesssim \mathrm{Fav}(\mathcal K_n)\lesssim n^{-1/6+\delta}\).
   - The authors themselves say beating \(n^{-1/4}\) "would require new ideas" (Q3).
 
@@ -6246,7 +6246,7 @@ Setting: G = (V,E) finite connected, |V| = n, f_0 : V → [0,1]; at each step a 
 - First polynomial (and sharp) convergence-time bounds for asynchronous ℓ^p-energy minimization (p ≠ 2) and for Lipschitz learning dynamics, with and without boundary; for p = 2 the bound matches Elboim–Peres–Peretz up to a log factor.
 
 #### Hints for openness check
-- Very recent preprint (Aug 2025); Q1 and Q2 were presumed open when this file was written. Update of 22 December 2026: both are answered in this project, Q1 on the sheet N217 (the answer is no) and Q2 on the sheet N218 (the conjecture is true). Search citing works of arXiv:2508.19411 and literature on "p-harmonic extension iterative method convergence rate graphs" (Flores–Calder–Lerman; Elmoataz–Desquesnes–Toutain; Adil–Kyng–Peng–Sachdeva ℓ^p-regression).
+- Very recent preprint (Aug 2025); Q1 and Q2 were presumed open when this file was written. Update of 22 December 2026: both are answered. Q1: the answer is no (this project, 6 December 2026, sheet N217). Q2: the conjecture is true; first proof by Z. He, "Pinned p-mean relaxation on finite graphs", version 1.0 (21 December 2026, preprint WRS-P011775, unrefereed; proof checked twice by this project), with the worst-case order for every 1 < p < ∞; independent proof by a different method, about one day later, on the sheet N218 and in `paper/p-harmonic-relaxation-times`. Search citing works of arXiv:2508.19411 and literature on "p-harmonic extension iterative method convergence rate graphs" (Flores–Calder–Lerman; Elmoataz–Desquesnes–Toutain; Adil–Kyng–Peng–Sachdeva ℓ^p-regression).
 - The TeX source contains further commented-out draft questions (random vs. optimal update orders, synchronous updates, boxes in ℤ^d with boundary, bounded-degree graphs as p → 1, weighted/reversible chains, Eulerian digraphs, i.i.d. initial data on infinite graphs, tug-of-war absorption times); they do not appear in the arXiv PDF and are not catalogued as problems.
 
 ## P143 — Covering lemmas associated to maximal operators of weak type
@@ -6367,7 +6367,7 @@ Cross-references to other catalogue entries:
   - Apply it as follows. Either $P>0$ on $B(0,\frac18)$, or $P$ vanishes at some $p$ with $|p|<\frac18$.
   - On every line through $p$, Chebyshev's inequality bounds the growth of $P$ from radius $\frac1{16}$ to radius $\frac18$ by $T_N(2)\le(2+\sqrt3)^N$. So the doubling index on $B(p,\frac18)$ is at most $N\log_2(2+\sqrt3)$, which gives $c\,N^{-2}$.
   - The question asks for every $d>0$.
-- Assessment: precision=precise, difficulty=hard, note=special case (polynomials, dimension 3) of P034-Q4 (Nazarov–Polterovich–Sodin, §7.4). It was claimed solved in 2026, in the strong form $c(\log N)^{-2}$, together with P034-Q4; see the openness file.
+- Assessment: precision=precise, difficulty=hard, note=special case (polynomials, dimension 3) of P034-Q4 (Nazarov–Polterovich–Sodin, §7.4). Solved in 2026, in the strong form $c(\log N)^{-2}$, together with P034-Q4 for harmonic functions (preprint; proof read by two readers of this project); see sheet N227 and the openness file.
 - Cross-reference: W001-Q1 ↔ P034-Q4.
 
 ##### W001-Q2: Dividing an equilateral triangle into n congruent (possibly disconnected) polygons
@@ -6529,7 +6529,7 @@ Cross-references to other catalogue entries:
 - None (a list of problems).
 
 #### Hints for openness check
-- Q1: Zhehui Wang, arXiv:2609.11444 (2026) claims $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$. Check its status under the AI-assistance policy; P034-Q4 is UNCLEAR in `openness/C2_nodal.md`.
+- Q1: Zhehui Wang, arXiv:2609.11444 (2026) proves $\mathcal H^n(\{u>0\}\cap\frac12B)\ge c(\log(1+\mathcal N))^{1-n}$ (unrefereed; proof read by two readers of this project, 22 December 2026; see sheet N227). P034-Q4 is PARTIALLY SOLVED in `openness/C2_nodal.md`: the question on harmonic functions is solved.
 - Q2: Math.SE 1838617 (2016–2025 answers); Patrakeev, Amer. Math. Monthly 124 (2017) 547; Laczkovich, "Tilings of triangles" (1995), Thm 3.3; Beeson's triangle-tile impossibility results (arXiv:1811.09723, 1812.07014, 2607.19572); Feng–Liu–Pan–Tian, arXiv:2405.11132 (tiling numbers and elliptic curves).
 - Q3: no literature found. Try the literal statement (unbounded counterexamples) and the bounded version (Bohr–Fourier coefficients are $H^\infty$ functions).
 - Q4: MathOverflow 28295 ("Salem Inequality"); Zygmund, Vol. I, Ch. V §9; search "Ingham inequality L^p".
@@ -6554,7 +6554,7 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
   - 23 are explicit attributions by other authors.
   - 3 are borderline: a coauthor restating a joint question, or a gap "left partially unresolved".
 - **12 solved.** The fixed-point part of the Fish–Nazarov–Ryabogin–Zvavitch question is counted as solved.
-- **1 claimed solved** in an unrefereed 2026 preprint: the Nazarov–Polterovich–Sodin higher-dimensional positivity volume.
+- **1 claimed solved** in an unrefereed 2026 preprint: the Nazarov–Polterovich–Sodin higher-dimensional positivity volume. The proof has been checked since; it is recorded as solved for harmonic functions.
 - **4 partially solved.**
 - **9 open**, of which 2 are borderline.
   - Craciun–Nazarov–Pantea: there are 2026 claims in unrefereed preprints; their proofs have been checked since, and the conjectures are recorded as solved.
@@ -6586,7 +6586,7 @@ Search window: one session (about 2.5 h, 2026-12-06). The search is not exhausti
 | `gmn-gelfand-jet-extremal-bound` *(borderline)* | Sharp asymptotics \(u^*_\alpha(0)\asymp A\), \(f'(A)\asymp\log\alpha\), for the extremal solution of the Gelfand-type turbulent-jet problem, without extra assumptions on \(f\) | Czemerinski–Mikheyenko–Tannas–Yao arXiv:2607.22306 (2026; unrefereed) | UNCLEAR (solution claimed in an unrefereed preprint) | precise / medium |
 | `kns-schwartz-convergent-interpolation` | For supercritical Fourier uniqueness pairs \((\Lambda,M)\), is there an interpolation formula converging in the topology of \(\mathcal S\)? | Cassese–Ramos arXiv:2503.15733 (2025); Berghaus–Bondarenko–Radchenko–Seip–Sun arXiv:2512.18677 | PARTIAL (yes for \(\{\pm cn^\alpha\},\{\pm cn^\beta\}\), \(\alpha,\beta<2/9\)) | precise / medium–hard; **possibly tractable** (extend the range) |
 | `lyons-nazarov-measurable-chromatic-free-group` | Correct value of the measurable chromatic number of the shift graph of \(\mathbb F_n\) | Bernshteyn, Adv. Math. 2019 (arXiv:1604.07349), and arXiv:2105.11557; Marks, ICM erratum | SOLVED: \((2+o(1))\,n/\ln n\) | precise / was hard |
-| `nps-higher-dim-positivity-volume` | \(n\ge3\): optimal lower bound for \(\mathrm{Vol}\{u>0\}\) for harmonic \(u\) with \(u(0)=0\), in terms of the doubling index (NPS 2005 §7.4) | Zhehui Wang arXiv:2609.11444 (2026) | CLAIMED SOLVED: \(c_n(\log(1+\mathcal N))^{1-n}\), sharp (unrefereed) | precise / hard |
+| `nps-higher-dim-positivity-volume` | \(n\ge3\): optimal lower bound for \(\mathrm{Vol}\{u>0\}\) for harmonic \(u\) with \(u(0)=0\), in terms of the doubling index (NPS 2005 §7.4) | Zhehui Wang arXiv:2609.11444 (2026) | SOLVED (preprint): \(c_n(\log(1+\mathcal N))^{1-n}\), sharp (unrefereed; proof read by two readers of this project; sheets N084, N227) | precise / hard |
 | `anp-lp-relaxation-monotonicity` | Is \(\mathbb E\tau_{p_2}(\epsilon)\le C\,\mathbb E\tau_{p_1}(\epsilon)\) for \(p_1<p_2\), for every graph, profile and \(\epsilon\)? (Amir–Nazarov–Peres Question 6.1). Also the boundary-value rate question | Gan arXiv:2609.03856 (2026) | OPEN (partial: worst-profile comparison with \(p_1=2\) and a log loss) | precise / medium–hard; **possibly tractable** |
 | `hns-endpoint-local-smoothing` | Wave-equation local smoothing with \(\varepsilon=0\) for \(p>\frac{2d}{d-1}\) | Guth–Wang–Zhang, Ann. of Math. 2020 (arXiv:1909.10693); Roos–Seeger arXiv:2511.11283 | PARTIALLY SOLVED (true for \(d=2\) and, by this project, for all \(d\ge4\), in the whole range \(p>\frac{2d}{d-1}\); open: \(d=3\); see sheet N219) | precise / famous-hard |
 | `nazarov-lebesgue-constants-ball-lower-bound` | \(\int_{\mathbb T^n}\lvert\sum_{k\in\mathbb Z^n\cap NW}e^{ik\cdot x}\rvert\,dx\gtrsim_W\ln^nN\) for every bounded \(W\) containing a ball (Yudin: convex \(W\)); "a natural extension of the Littlewood conjecture" | Liflyand, Online J. Anal. Comb. 1 (2006), §4.2 | OPEN ("still open" in 2006; nothing later found) | precise / hard; **possibly tractable** (\(n=2\), special classes) |
@@ -6655,7 +6655,7 @@ I found no later paper attributing any of these to Nazarov, except the Sudler-su
 - **Jaming–Kellay–Saba–Wang**, arXiv:2409.07093. "Nazarov's inequality" (Turán-type): its validity at \(T=1/\gamma\) and for symmetric sums is described as open. This is a question about Nazarov's theorem, not a question he posed.
 - **Doubtsov–Tselishchev–Vasilyev**, arXiv:2603.05233. Chui's conjecture; Nazarov's two-charge argument is used. No question attributed.
 - **Sarason's product problem.** Nazarov disproved Sarason's conjecture (unpublished preprint, 1997). Sarason's general problem (which \(f,g\) give a bounded \(T_fT_{\bar g}\)) is still described as open (Virtanen 2022). Sarason's problem, not Nazarov's.
-- **Favard length of the four-corner Cantor set.** The decay exponent is settled: the upper bound \(C(\log N)^A/N\) (Marshall–Uriarte-Tuero, arXiv:2612.32861, preprint; improving \(N^{-1/6}\), Nazarov–Peres–Volberg, and \(N^{-1/5+\varepsilon}\), Marshall) and the lower bound \(c\log N/N\) (Bateman–Volberg) agree up to a power of \(\log N\); the power of the logarithm is open (N038, N040). Others do not attribute it as a Nazarov conjecture.
+- **Favard length of the four-corner Cantor set.** The decay exponent is settled: the upper bound \(C(\log N)^A/N\) (Marshall–Uriarte-Tuero, arXiv:2612.32861, preprint; improving \(N^{-1/6}\), Nazarov–Peres–Volberg, and \(N^{-1/5+\varepsilon}\), Marshall) and the lower bound \(c\log N/N\) (Bateman–Volberg) agree up to a power of \(\log N\); the exact order is \(\log N/N\), with an explicit constant (Peng–Tang–Zheng, Hexagon 2612.01998v2, preprint) (N038, N040). Others do not attribute it as a Nazarov conjecture.
 - **Dinghuai Wang**, arXiv:2609.08975. "Ombrosi and Nazarov have recently given negative answers to both the Fefferman–Stein-type question and the related weighted weak-type (1,1) question (personal communication)". These are Nazarov's results, not his questions.
 - **Engelstein–Jeznach–Mayboroda**, arXiv:2208.07342. Notes that the Jaye–Nazarov reflectionless approach is hard to check for other kernels. No question attributed.
 - **Nazarov's own "Unsolved problems" web page** (University of Wisconsin, live about 2006–2010, offline since 2011). Archived copy: `web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html`; the frameset is at `.../web/20100616231304/http://www.math.wisc.edu/~nazarov/unsolved.html`. It lists 11 "problems I tried but could not solve":
@@ -7825,7 +7825,7 @@ for every disc deeply intersected by \(\{\varphi_\lambda>0\}\). It is sharp up t
 
 ### Optimal positivity volume of harmonic functions in higher dimensions (Nazarov–Polterovich–Sodin)
 
-**Status: CLAIMED SOLVED** in an unrefereed single-author preprint (Zhehui Wang, arXiv:2609.11444, September 2026). Not independently verified.
+**Status: SOLVED (preprint) for harmonic functions** (updated 2026-12-22; see sheets N084 and N227): Zhehui Wang, arXiv:2609.11444v2, 22 September 2026, unrefereed; the complete proof was read by two readers of this project. For eigenfunctions the question is open for metrics that are smooth but not real-analytic. The sections below describe the state before this check.
 
 #### Origin
 F. Nazarov, L. Polterovich, M. Sodin, *Sign and area in nodal geometry of Laplace eigenfunctions*, Amer. J. Math. 127 (2005). arXiv:math/0402412.
@@ -7860,7 +7860,7 @@ For harmonic polynomials of degree \(N\) the doubling index on comparable balls 
 #### Assessment
 - **Precision:** precise.
 - **Difficulty:** hard. In dimension two it rests on quasiconformal and complex-analytic tools that are unavailable for \(n\ge3\).
-- **Status:** if Wang's argument holds, the question is closed. Check the proof, or later citations, before treating it as solved.
+- **Status:** closed for harmonic functions; the proof was checked on 22 December 2026 (`catalog/recheck/deep_check_N227_A.md`, `catalog/recheck/deep_check_N227_B.md`).
 
 ### Expected number of neighbouring basins in gravitational allocation to Gaussian entire function zeros (Nazarov–Sodin–Volberg Q. 12.3; Nazarov–Sodin ICM §2.2.3)
 

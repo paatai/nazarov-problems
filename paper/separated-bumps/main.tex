@@ -42,7 +42,7 @@
 \keywords{Two-weight inequalities, separated bumps, Orlicz norms, entropy bumps, Calder\'on--Zygmund operators, sparse operators}
 
 \begin{abstract}
-The separated bump conjecture of Cruz-Uribe, Reznikov and Volberg states that two conditions on a pair of weights, in each of which an Orlicz bump is applied to only one weight, imply a two-weight $L^p$ inequality for every Calder\'on--Zygmund operator. Recently Zhou proved this for $p=2$ and a class of doubling Young functions, and Pavlov proved it for all Young functions and all $1<p<\infty$. We give a short proof of this theorem. It rests on a general principle for sparse sums, in which an estimate of entropies, an idea of Pavlov, avoids the loss of a logarithm. The principle has further consequences. One of the two conditions alone implies the weak type $(p,p)$ inequality, which is their second conjecture. The Young functions can be replaced by arbitrary nondecreasing functions for which the relevant integrals converge. The constants depend linearly on these integrals, and this is optimal. Separated entropy bounds hold with the first power of the penalty function for all $p$, which was known for $p=2$. A conjecture of Lerner and Rahm on bumps that depend only on the averages of the weights is true. It also follows that the additional condition in the one-sided bump theorems of Nazarov, Reznikov and Volberg can be removed.
+The separated bump conjecture of Cruz-Uribe, Reznikov and Volberg states that two conditions on a pair of weights, in each of which an Orlicz bump is applied to only one weight, imply a two-weight $L^p$ inequality for every Calder\'on--Zygmund operator. Recently Zhou proved this for $p=2$ and a class of doubling Young functions, and Pavlov proved it for all Young functions and all $1<p<\infty$. We give a short proof, based on a general principle for sparse sums, in which an entropy estimate, an idea of Pavlov, avoids the loss of a logarithm. One of the two conditions alone implies the weak type $(p,p)$ inequality, which is their second conjecture; this can also be deduced from Pavlov's estimates. The Young functions can be replaced by arbitrary nondecreasing functions for which the relevant integrals converge. The constants depend linearly on these integrals, and this is optimal. Separated entropy bounds hold with the first power of the penalty function for all $p$, which was known for $p=2$. A conjecture of Lerner on bumps that depend only on the averages of the weights is true; its analogue for fractional sparse operators is false. It also follows that the additional condition in the one-sided bump theorems of Nazarov, Reznikov and Volberg can be removed.
 \end{abstract}
 
 \maketitle
@@ -72,7 +72,7 @@ then \eqref{eq:strong} holds for every Calder\'on--Zygmund operator $T$, and the
 \end{equation}
 In this form the question is called the \emph{one-sided bump conjecture} by Nazarov, Reznikov and Volberg \cite[\S1.2]{NRV}, who write that the conjecture ``in full generality (for all $\Phi$ \dots) might be actually wrong''. Lerner \cite[\S6.3]{Le22} wrote in 2022 that the conjecture is still open.
 
-Two recent preprints concern the strong type inequality. Zhou \cite{Zh} proved \eqref{eq:strong} for $p=2$ and a class of doubling Young functions, and outlined a more general result. Pavlov \cite{Pa} proved that the two conditions \eqref{eq:CURV} imply \eqref{eq:strong} for all Young functions $A_1$, $A_2$ as above and all $1<p<\infty$. The weak type inequality is not mentioned in these preprints. We give a short proof that covers both inequalities and applies to more general conditions.
+Two recent preprints concern the strong type inequality. Zhou \cite{Zh} proved \eqref{eq:strong} for $p=2$ and a class of doubling Young functions, and outlined a more general result. Pavlov \cite{Pa} proved that the two conditions \eqref{eq:CURV} imply \eqref{eq:strong} for all Young functions $A_1$, $A_2$ as above and all $1<p<\infty$. The weak type inequality is not mentioned in these preprints. For Young functions it follows from the testing inequality \cite[Theorem~1.2]{Pa} and a theorem of Lacey, Sawyer and Uriarte-Tuero \cite[Theorem~1.8]{LSU}. We give a short proof that covers both inequalities and applies to more general conditions.
 
 \subsection{Results}\label{ss:results}
 We do not need convexity. A \emph{growth function} is a nondecreasing function $\Phi\colon[0,\infty)\to[0,\infty]$ with $\Phi(t)\ge t$ for $t\ge1$; no continuity and no doubling condition is assumed, and $\Phi(t)/t$ need not be monotone. For such $\Phi$ we define $\|u\|_{\Phi,Q}$ by \eqref{eq:norm}. The inequality $\Phi(t)\ge t$ is only a normalization: if $\Phi$ is nondecreasing and $t/\Phi(t)\to0$ as $t\to\infty$, then $t\mapsto\Phi(ct)$ is a growth function for some $c\ge1$, and it defines $c\,\|u\|_{\Phi,Q}$.
@@ -94,7 +94,7 @@ Let $u$, $v$ be weights on $\R^n$, let $K_1=\sup_Q\|u\|_{\Phi_1,Q}^{p-1}\ave v_Q
 \end{enumerate}
 \end{theorem}
 
-If $A_1$, $A_2$ are Young functions as in \eqref{eq:CURV}, then the theorem can be applied with $\Phi_1(t)=A_1(t^{1/p'})$ and $\Phi_2(t)=A_2(t^{1/p})$, up to dilations. In this case part (a) is the theorem of Pavlov \cite[Theorem~1.1]{Pa}, and a constant that is linear in $I_1$ is contained in \cite[Theorem~1.2]{Pa}. With part (b) we get the following result.
+If $A_1$, $A_2$ are Young functions as in \eqref{eq:CURV}, then the theorem can be applied with $\Phi_1(t)=A_1(t^{1/p'})$ and $\Phi_2(t)=A_2(t^{1/p})$, up to dilations. In this case part (a) is the theorem of Pavlov \cite[Theorem~1.1]{Pa}, a constant that is linear in $I_1$ is contained in \cite[Theorem~1.2]{Pa}, and part (b) follows from \cite[Theorem~1.2]{Pa} and \cite[Theorem~1.8]{LSU}. So the following result is contained in \cite{Pa}, up to this remark.
 
 \begin{corollary}\label{cor:CURV}
 Both conjectures of Cruz-Uribe, Reznikov and Volberg stated in Section~\textup{\ref{ss:question}} are true for all Young functions $A_1$ and $A_2$ with $\bar A_1\in B_p$ and $\bar A_2\in B_{p'}$.
@@ -112,7 +112,7 @@ The authors write about \eqref{eq:eps}: ``This is the restriction one would wish
 The conclusions of Theorems~\textup{3.1} and~\textup{3.2} of \cite{NRV} hold for every convex increasing function $\Phi$ with $\int_1^\infty dt/\Phi(t)<\infty$. In particular, both theorems remain true if \eqref{eq:eps} is deleted from their hypotheses.
 \end{corollary}
 
-The conditions \eqref{eq:I} and the dependence on $I_1$ and $I_2$ are optimal in the following sense. We consider the class of growth functions that contains, after normalization, all Young functions and all functions that come from \eqref{eq:CURV}.
+The conditions \eqref{eq:I} and the dependence on $I_1$ and $I_2$ are optimal in the following sense. We consider the class of growth functions that contains, after a normalization (see the end of Section~\ref{s:sharp}), all Young functions and all functions that come from \eqref{eq:CURV}.
 
 \begin{theorem}\label{thm:sharp}
 Let $1<p<\infty$, $0<\theta\le1$, and let $\Phi$ be a growth function with $\Phi(1)=1$ for which $\Phi(t)/t^\theta$ is nondecreasing. For every $N<\sup_t\Phi(t)$ there are bounded weights $u,v$ with compact support in $\R$ such that $\int u=1$,
@@ -122,7 +122,7 @@ Let $1<p<\infty$, $0<\theta\le1$, and let $\Phi$ be a growth function with $\Phi
 where $H$ is the Hilbert transform and $I$ runs through all intervals, and such that $\sup_I\ave u_I\|v\|_{\Psi,I}^{p'-1}\le C(p,\Psi)$ for every growth function $\Psi$ with $\lim_{t\to0}\Psi(t)=0$.
 \end{theorem}
 
-So if $I_1=\infty$, there is no bound in Theorem~\ref{thm:main}(a) that depends only on $K_1$ and $K_2$, and the factor $(1+I_1)^{1/p}$ has the right order. By duality the same is true for $I_2$, in (a) and in (b); see Section~\ref{s:sharp}. The necessity of \eqref{eq:I} is due to Treil and Volberg \cite[Section~9]{TV} (for $p\ne2$ see Remark~9.2 there), who construct a single pair of weights for each $\Phi$, also for conditions in which both weights are bumped.
+So if $I_1=\infty$, there is no bound in Theorem~\ref{thm:main}(a) for $n=1$ and $T=H$ that depends only on $K_1$ and $K_2$, and the factor $(1+I_1)^{1/p}$ has the right order. By duality the same is true for $I_2$, in (a) and in (b); see Section~\ref{s:sharp}. The necessity of \eqref{eq:I} is due to Treil and Volberg \cite[Section~9]{TV} (for $p\ne2$ see Remark~9.2 there). They construct a single pair of weights for each $\Phi$, also for conditions in which both weights are bumped. Our weights are a truncated version of theirs. Theorem~\ref{thm:sharp} adds the quantitative form, and functions $\Phi$ that are not equivalent to convex functions.
 
 \subsection{Two further conditions}\label{ss:further}
 Theorem~\ref{thm:main} follows from a principle for sparse sums (Proposition~\ref{prop:principle}). We mention two more applications. Let $M$ be the Hardy--Littlewood maximal operator and
@@ -130,6 +130,8 @@ Theorem~\ref{thm:main} follows from a principle for sparse sums (Proposition~\re
 \rho_Q(u)=\frac1{u(Q)}\int_QM(u\one_Q)\,dx\ \ge1\qquad(u(Q)>0).
 \]
 Conditions with $\rho_Q$ are called entropy bumps. They were introduced by Treil and Volberg \cite{TV}.
+
+In the suprema of the next two theorems the cubes with $u(Q)v(Q)=0$ are omitted.
 
 \begin{theorem}\label{thm:entropy}
 Let $1<p<\infty$, and let $\alpha\colon[1,\infty)\to(0,\infty)$ be such that $t\alpha(t)$ is nondecreasing and
@@ -143,7 +145,7 @@ L_1=\sup_Q\ave u_Q^{p-1}\ave v_Q\,\rho_Q(u)\,\alpha(\rho_Q(u)),\qquad L_2=\sup_Q
 Then Theorem~\textup{\ref{thm:main}} holds with $C_\alpha L_1$ and $C_\alpha L_2$ in place of $(1+I_1)K_1$ and $(1+I_2)K_2$.
 \end{theorem}
 
-For $p=2$ part (a) is due to Zhou \cite[Theorem~2.6 and Remark~7.2]{Zh}. Before, separated conditions were known to suffice with $\alpha^2$ in place of $\alpha$ for $p=2$ \cite[Theorem~2.6]{TV}, and under the stronger assumption $\int_1^\infty\alpha(t)^{-1/p}\frac{dt}t<\infty$ (with the exponent $1/p'$ in the second condition) for all $p$ \cite[Theorem~1.6]{LS}. Lacey and Spencer remark that it is not known whether their integrability condition is sharp. Theorem~\ref{thm:entropy} shows that it is not.
+For $p=2$ part (a) is due to Zhou \cite[Theorem~2.6 and Remark~7.2]{Zh}. Before, separated conditions were known to suffice with $\alpha^2$ in place of $\alpha$ for $p=2$ \cite[Theorem~2.6]{TV}, and under the stronger assumption $\int_1^\infty\alpha(t)^{-1/p}\frac{dt}t<\infty$ (with the exponent $1/p'$ in the second condition) for all $p$ \cite[Theorem~1.6]{LS}. Lacey and Spencer remark that it is not known whether their integrability condition is sharp. Theorem~\ref{thm:entropy} shows that it is not. For $p=2$ and regular $\alpha$ the condition $C_\alpha<\infty$ is necessary \cite[Remark~9.1]{TV}. If $\alpha$ is constant on $[1,B]$ and $\rho_Q(u)\le B$ for all $Q$, the testing inequality behind Theorem~\ref{thm:entropy} was proved for all $p$ by Cen \cite[Lemma~2.3]{Ce} (unrefereed preprint), with the factor $1+\log B$; he deduces a bound for the norm of $T$ on $L^p(w)$, $w\in A_p$, and shows that the power of the logarithm in it is optimal.
 
 \begin{theorem}\label{thm:averages}
 Let $1<p<\infty$, and let $\psi\colon(0,\infty)\to(0,\infty)$ be nonincreasing on $(0,1)$ and nondecreasing on $(1,\infty)$, with $\inf\psi>0$ and
@@ -153,7 +155,7 @@ D_\psi=\frac1{\inf\psi}+\int_0^\infty\frac{dt}{t\,\psi(t)}<\infty .
 Let $L_1=\sup_Q\ave u_Q^{p-1}\ave v_Q\,\psi(\ave u_Q)$ and $L_2=\sup_Q\ave v_Q^{p'-1}\ave u_Q\,\psi(\ave v_Q)$. Then Theorem~\textup{\ref{thm:main}} holds with $D_\psi L_1$ and $D_\psi L_2$ in place of $(1+I_1)K_1$ and $(1+I_2)K_2$.
 \end{theorem}
 
-Conditions of this kind were introduced by Rahm and Spencer \cite{RS}. The testing inequality behind Theorem~\ref{thm:averages} was conjectured by Lerner \cite[(6.4)]{Le22}, and the theorem for sparse operators by Rahm \cite[Conjecture~2.1]{Ra}. Lerner proved the testing inequality for the cubes with $\ave u_Q\ge1$ under a mild growth condition on $\psi$, and for the other cubes with an additional factor. (That $\inf\psi>0$ is understood there; compare \cite[Proposition~3.1]{Le22}.) For sparse operators from $L^p(u)$ to $L^q(v)$ with $p<q$ analogues of Theorems~\ref{thm:entropy} and~\ref{thm:averages} are due to Rahm \cite[Theorems~1.2 and~1.3]{Ra}.
+Conditions of this kind were introduced by Rahm and Spencer \cite{RS}. The testing inequality behind Theorem~\ref{thm:averages} was conjectured by Lerner \cite[(6.4)]{Le22}. Rahm \cite[Conjecture~2.1]{Ra} conjectured the strong type inequality for sparse operators, in a setting that includes fractional sparse operators. Theorem~\ref{thm:averages} is the case of order zero, for weights instead of measures. For positive order the statement is false; see Section~\ref{ss:fractional}. Lerner proved the testing inequality for the cubes with $\ave u_Q\ge1$ under a mild growth condition on $\psi$, and for the other cubes with an additional factor. (That $\inf\psi>0$ is understood there; compare \cite[Proposition~3.1]{Le22}.) For sparse operators from $L^p(u)$ to $L^q(v)$ with $p<q$ analogues of Theorems~\ref{thm:entropy} and~\ref{thm:averages} are due to Rahm \cite[Theorems~1.2 and~1.3]{Ra}.
 
 \subsection{Earlier results and credit}\label{ss:history}
 \emph{Pavlov's theorem.} For Young functions, Theorem~\ref{thm:main}(a) is due to Pavlov \cite{Pa} (unrefereed preprint). The main step of his proof is a packing estimate for principal cubes \cite[Theorem~3.1]{Pa}. It is proved with the Shannon entropy of the distribution of the integer part of $\log_2u$ with respect to the measure $u\,dx$. The same idea is the main point of our Section~\ref{ss:crossing}. The arrangement of the cubes is different. Pavlov considers cubes of a fixed generation inside a principal cube, on which the averages and the bump ratios are of a given size, and he changes the relevant set of integers along the way. We sort the cubes by the size of $\ave u_Q^{p-1}\ave v_Q$, and entropy is used only to estimate the Carleson constant of certain exceptional cubes. The proof becomes shorter in this way, and it shows which properties of a bump are needed: the properties (A)--(C) in Proposition~\ref{prop:principle}.
@@ -164,7 +166,7 @@ Conditions of this kind were introduced by Rahm and Spencer \cite{RS}. The testi
 
 \emph{A negative result.} Let $A\in B_p$. By H\"older's inequality the first quantity in \eqref{eq:CURV} with $A_1=\bar A$ is not smaller than one half of $\ave v_Q^{1/p}\ave u_Q/\|u^{1/p}\|_{A,Q}$. Li \cite[Conjecture~5.1]{Li} conjectured that this smaller quantity can be used. Wu \cite{Wu} (unrefereed preprint) shows that this is false. We explain in Remark~\ref{rem:Li} why our proof does not apply.
 
-\emph{What is new.} As far as we know, the following is new: Theorem~\ref{thm:main}(b), except for the partial results just mentioned; Theorem~\ref{thm:main}(a) for growth functions that do not come from Young functions; the optimality of the dependence on $I_1$ and $I_2$; Theorem~\ref{thm:entropy}, except for part (a) with $p=2$; Theorem~\ref{thm:averages}; and the proofs in Sections~\ref{s:principle} and~\ref{s:young}.
+\emph{What is new.} As far as we know, the following is new: the proofs in Sections~\ref{s:principle} and~\ref{s:young}; Theorem~\ref{thm:main} for growth functions that do not come from Young functions (the proof in \cite{Pa} can be adapted to them as well); the additions in Theorem~\ref{thm:sharp} to the example of Treil and Volberg; Theorem~\ref{thm:entropy} for $p\ne2$, except for the case of \cite{Ce} mentioned above; and Theorem~\ref{thm:averages}. Theorem~\ref{thm:main}(b) for Young functions and Theorem~\ref{thm:entropy}(b) for $p=2$ are not stated in \cite{Pa} and \cite{Zh}, but they follow from the testing inequalities proved there and from \cite[Theorem~1.8]{LSU}.
 
 \emph{One weight.} The dependence on $I_1$ and $I_2$ in Theorem~\ref{thm:main} is consistent with the known sharp bounds. Let $[w]_{A_p}=\sup_Q\ave w_Q\ave{w^{1-p'}}_Q^{p-1}$ and $[w]_{A_\infty}=\sup_Q\rho_Q(w)$. For $w\in A_p$ let $u=w^{1-p'}$ and $v=w$, and let $\Phi_1(t)=t^{1+\eps_1}$ and $\Phi_2(t)=t^{1+\eps_2}$, where $\eps_1$ and $\eps_2$ are small multiples of $1/[u]_{A_\infty}$ and $1/[w]_{A_\infty}$. By the reverse H\"older inequality of \cite{HP}, $K_1\le C[w]_{A_p}$ and $K_2\le C[w]_{A_p}^{p'-1}$, while $I_1=1/((p-1)\eps_1)$ and $I_2=1/((p'-1)\eps_2)$. So Theorem~\ref{thm:main} gives
 \[
@@ -511,7 +513,7 @@ Let $\Phi^{-1}(y)=\sup\{t\colon\Phi(t)\le y\}$ for $y\ge1$. Then $1\le\Phi^{-1}(
 \begin{equation}\label{eq:doubling}
 \Phi^{-1}(4y)\le4^{1/\theta}\,\Phi^{-1}(y)\qquad(y\ge1).
 \end{equation}
-Let $m\ge1$ be an integer with $2^m\ge N$, and let $Q_k=[0,2^{-k})$ for $0\le k\le m$. We put
+The following weights are a truncated version of the example in \cite[Section~9]{TV}. Let $m\ge1$ be an integer with $2^m\ge N$, and let $Q_k=[0,2^{-k})$ for $0\le k\le m$. We put
 \[
 u=2^m\one_{Q_m},\qquad v=\sum_{k=0}^{m-1}\beta_k\one_{Q_k\setminus Q_{k+1}}+\beta_m\one_{Q_m},\qquad\beta_k=\bigl(2^{-m}\Phi^{-1}(2^{m-k})\bigr)^{p-1}.
 \]
@@ -535,6 +537,8 @@ Since $\Phi(t)>2^{q-1}$ for $t>t_{q-1}$, we have $\int_{t_{q-1}}^{t_q}(t/\Phi(t)
 \Bigl|\int f\,u\,Hv\,dx\Bigr|=\Bigl|\int H(fu)\,v\,dx\Bigr|\le p'\,C_w\,\|f\|_{L^p(u)}\Bigl(\int v\Bigr)^{1/p'}
 \]
 for bounded $f$ with compact support, and so $\|Hv\|_{L^{p'}(u)}\le p'C_w$. Hence the power $p-1$ of $1+I_2$ in Theorem~\ref{thm:main}(b), and the power $1/p'$ in (a), cannot be improved.
+
+\emph{Normalization.} Let $\Phi$ be a growth function such that $\Phi(t)/t^\theta$ is nondecreasing for some $\theta\in(0,1]$, and let $\Phi(c)<\infty$ for some $c\ge1$. (If there is no such $c$, then $I_1=0$.) Then $\Phi^*(t)=\max\{\Phi(ct)/\Phi(c),t\}$ satisfies the hypotheses of Theorem~\ref{thm:sharp}. For $t\ge1$ we have $\Phi(ct)/\Phi(c)\le\Phi^*(t)\le\Phi(ct)/c$, because $\Phi(ct)\ge ct$ and $\Phi(c)\ge c$. So the integral in \eqref{eq:I} converges for $\Phi$ if and only if it converges for $\Phi^*$. Moreover $\|u\|_{\Phi,I}\le c^{-1}\Phi(c)^{1/\theta}\|u\|_{\Phi^*,I}$. Indeed, let $\mu>\|u\|_{\Phi^*,I}$ and $A=\Phi(c)\ge1$. The mean of $\Phi(cu/\mu)$ over $I$ is at most $A$, and $\Phi(A^{-1/\theta}s)\le A^{-1}\Phi(s)$ for all $s\ge0$; so the mean of $\Phi(A^{-1/\theta}cu/\mu)$ is at most $1$. Hence the examples for $\Phi^*$ show that $I_1<\infty$ is necessary, in the sense explained after Theorem~\ref{thm:sharp}, for every such $\Phi$.
 
 \section{Young functions: a shorter argument}\label{s:young}
 For Young functions the packing inequality \eqref{eq:packing} and a supermartingale property replace the properties (A)--(C), and Section~\ref{ss:crossing} is not needed. The supermartingale property is also an essential point in \cite{Zh}.
@@ -584,8 +588,27 @@ The proof in \cite{NRV} uses a Bellman function of four variables. The authors d
 \subsection{Other operators}
 The operator $T$ enters only through the pointwise bound by sparse sums at the beginning of the proof of Proposition~\ref{prop:reduction}. So Theorems~\ref{thm:main}, \ref{thm:entropy} and~\ref{thm:averages} hold for every operator with such a bound. The constants depend on $T$ only through the constant in this bound.
 
+\subsection{Fractional sparse operators}\label{ss:fractional}
+For $0\le\gamma<n$ let $A_\cS^\gamma g=\sum_{Q\in\cS}|Q|^{\gamma/n}g_Q\one_Q$. With $\psi$ as in Theorem~\ref{thm:averages}, Rahm's conjecture for these operators says that
+\begin{equation}\label{eq:rahm}
+\|A_\cS^\gamma(fu)\|_{L^p(v)}\le C\bigl(L_1^{1/p}+L_2^{1/p'}\bigr)\|f\|_{L^p(u)},\qquad\begin{aligned}L_1&=\sup_Q|Q|^{\gamma p/n}\ave u_Q^{p-1}\ave v_Q\,\psi(\ave u_Q),\\L_2&=\sup_Q|Q|^{\gamma p'/n}\ave v_Q^{p'-1}\ave u_Q\,\psi(\ave v_Q),\end{aligned}
+\end{equation}
+where $C$ does not depend on $\cS$, $u$ and $v$. We show that this is false for every $\gamma\in(0,n)$, if $\psi(t)=(1+|\log_2t|)^{1+\delta}$ with $0<\delta<\min(p,p')-1$. For Orlicz bumps and fractional integrals the analogous failure was shown by He \cite{He} (unrefereed preprint) with weights of the same kind.
+
+Let $\beta$ be a power of $2$ with $\beta^\gamma\ge8$ and $\beta^{n-\gamma}\ge2$, and let $X_k=\beta^{(n-\gamma)k}$. Let $P_0=1$ and, for $k\ge1$, let $c_k$ be the smallest integer with $c_k\ge X_k/P_{k-1}$, and $P_k=c_kP_{k-1}$. By induction $X_k\le P_k\le X_k+P_{k-1}\le2X_k$, and so $c_k\le2X_k/X_{k-1}=2\beta^{n-\gamma}\le\frac14\beta^n$. Let $\cX_0=\{[0,1)^n\}$, and let $\cX_k$ consist of $c_k$ of the $\beta^n$ dyadic subcubes of side $\beta^{-k}$ of each cube of $\cX_{k-1}$. For $N\ge1$ let $\cS=\cX_0\cup\dots\cup\cX_N$; this family satisfies \eqref{eq:sparse}. Let $u=v=w$, where $w$ is the multiple of the indicator function of $\bigcup\cX_N$ with $\int w=1$. For $Q\in\cX_k$ we have $w(Q)=1/P_k$ and $|Q|^{\gamma/n}w_Q=X_k/P_k\ge\frac12$. So $A_\cS^\gamma w\ge\frac12N$ on the support of $w$, and the norm on the left side of \eqref{eq:rahm} is at least $\frac12N$ for $f=1$ on $[0,1)^n$, while $\|f\|_{L^p(u)}=1$.
+
+Now let $Q$ be a cube of side $\ell$ with $w(Q)>0$, and let $t=|Q|^{\gamma/n}w_Q=\ell^{\gamma-n}w(Q)$. We claim that there is a $y\in(0,1]$ with
+\[
+t\le Cy,\qquad|\log_2\ell|\le C(N+|\log_2y|),
+\]
+where $C$ depends on $n$, $\gamma$ and $\beta$ only. If $\ell\ge1$, let $y=\ell^{\gamma-n}$. If $\beta^{-k-1}\le\ell<\beta^{-k}$ with $0\le k<N$, then $Q$ meets at most $2^n$ cubes of $\cX_k$, so $t\le\beta^{(n-\gamma)(k+1)}2^n/P_k\le C$, and we take $y=1$. If $\ell<\beta^{-N}$, then $w\le\beta^{nN}/P_N$ gives $t\le(\ell\beta^N)^\gamma$, and we take $y=(\ell\beta^N)^\gamma$. Since $w_Q=t\,\ell^{-\gamma}$, we get
+\[
+\psi(w_Q)\le\bigl(1+|\log_2t|+\gamma|\log_2\ell|\bigr)^{1+\delta}\le C\,N^{1+\delta}(1+|\log_2t|)^{1+\delta}(1+|\log_2y|)^{1+\delta} .
+\]
+As $t\le Cy$ and $y\le1$, the products $t^p\psi(w_Q)$ and $t^{p'}\psi(w_Q)$ are at most $CN^{1+\delta}$, now with $C$ depending also on $p$ and $\delta$. So the right side of \eqref{eq:rahm} is at most $C N^{(1+\delta)/\min(p,p')}$, and this is $o(N)$ as $N\to\infty$.
+
 \subsection{Open points}
-For growth functions that do not satisfy the hypothesis of Theorem~\ref{thm:sharp} for any $\theta>0$ we do not know whether the convergence of the integrals \eqref{eq:I} is necessary. We have not considered matrix weights, or estimates from $L^p(u)$ to $L^q(v)$ with $p\ne q$.
+For growth functions that do not satisfy the hypothesis of Theorem~\ref{thm:sharp} for any $\theta>0$ we do not know whether the convergence of the integrals \eqref{eq:I} is necessary. We have not considered matrix weights, or estimates from $L^p(u)$ to $L^q(v)$ with $p\ne q$. For fractional sparse operators of positive order and $p=q$ we do not know which integrability condition on $\psi$ is the right one in \eqref{eq:rahm}.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -595,6 +618,9 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem{ACM}
 T.~C.~Anderson, D.~Cruz-Uribe, and K.~Moen, \emph{Logarithmic bump conditions for Calder\'on--Zygmund operators on spaces of homogeneous type}, Publ. Mat. \textbf{59} (2015), no.~1, 17--43, \href{https://doi.org/10.5565/PUBLMAT_59115_02}{doi:10.5565/PUBLMAT\_59115\_02}.
 
+\bibitem{Ce}
+X.~Cen, \emph{A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for {C}alder\'on--{Z}ygmund operators}, unrefereed preprint (2026), arXiv:2611.22097. The numbers of statements refer to the first version.
+
 \bibitem{CUP}
 D.~Cruz-Uribe and C.~P\'erez, \emph{Sharp two-weight, weak-type norm inequalities for singular integral operators}, Math. Res. Lett. \textbf{6} (1999), no.~4, 417--427, \href{https://doi.org/10.4310/MRL.1999.v6.n4.a4}{doi:10.4310/MRL.1999.v6.n4.a4}.
 
@@ -603,6 +629,9 @@ D.~Cruz-Uribe, A.~Reznikov, and A.~Volberg, \emph{Logarithmic bump conditions an
 
 \bibitem{Bel}
 Curated by Paata Ivanisvili, \emph{Nonexistence of a Bellman function for one-sided bumps}, companion preprint, 2026.
+
+\bibitem{He}
+Z.~He, \emph{Failure of separated critical log--loglog bumps for fractional potentials}, unrefereed preprint WRS-P003052, version~1.0 (4 December 2026), \href{https://worldresearchstate.com/research/papers/WRS-P003052/v/1/}{worldresearchstate.com/\allowbreak research/\allowbreak papers/\allowbreak WRS-P003052/\allowbreak v/1/}.
 
 \bibitem{HL}
 T.~P.~Hyt\"onen and M.~T.~Lacey, \emph{The $A_p$--$A_\infty$ inequality for general Calder\'on--Zygmund operators}, Indiana Univ. Math. J. \textbf{61} (2012), no.~6, 2041--2052, \href{https://doi.org/10.1512/iumj.2012.61.4777}{doi:10.1512/iumj.2012.61.4777}.

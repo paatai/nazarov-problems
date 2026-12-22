@@ -1,0 +1,4 @@
+scale 1e-02: max|W-2j|=2.186e-04  max error=6.716e-08  ratio error/scale^3=0.07
+scale 1e-03: max|W-2j|=4.337e-06  max error=1.107e-08  ratio error/scale^3=11.07
+scale 1e-04: max|W-2j|=8.630e-08  max error=1.112e-08  ratio error/scale^3=11123.34
+d_k=J_k'(j)/J_k(j) > 0 for k=2..39: True  k/j-d_k max: 0.46090953041460864

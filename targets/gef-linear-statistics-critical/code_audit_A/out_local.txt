@@ -1,0 +1,9 @@
+r=4.0 points=1264 coefficients=76 chains=20 steps=8000 seed=51
+theta= 0.225 E nbar=  0.2873+-0.0126 (starts 0.2923 0.2824; first/second half of the run 0.2984 0.2762) [18s]
+theta=-0.800 E nbar= -0.6885+-0.0115 (starts -0.6845 -0.6925; first/second half of the run -0.6766 -0.7005) [17s]
+r=8.0 points=5024 coefficients=160 chains=20 steps=9000 seed=52
+theta= 0.225 E nbar=  0.4462+-0.0117 (starts 0.4451 0.4474; first/second half of the run 0.4603 0.4323) [122s]
+theta=-0.800 E nbar= -0.8706+-0.0085 (starts -0.8588 -0.8824; first/second half of the run -0.8691 -0.8721) [119s]
+r=11.0 points=9500 coefficients=244 chains=20 steps=9000 seed=53
+theta= 0.225 E nbar=  0.4801+-0.0156 (starts 0.4647 0.4955; first/second half of the run 0.4819 0.4783) [295s]
+theta=-0.800 E nbar= -0.9306+-0.0054 (starts -0.9288 -0.9325; first/second half of the run -0.9178 -0.9434) [335s]

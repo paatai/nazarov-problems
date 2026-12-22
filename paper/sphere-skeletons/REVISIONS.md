@@ -91,7 +91,7 @@ Version 2.1 is in the git history: `git show 6cd191ba:paper/sphere-skeletons/mai
 (the second half of Conjecture 10.1 of version 2.1 is a theorem), vertices of degree one are excluded for every N, and `paper/skeleton-topology` (version 3) cites the theorem on domains of area at most 2π. Sources and checks: `STATUS.md`.
 
 ## New in version 3 (numbers of version 3)
-- Theorem 1.8(c): the complete list for N = 3, and Theorem 1.10 (three points; new content under the old number); Section 10 (Lemmas 10.1–10.4, Remark 10.5, Figure 2).
+- Theorem 1.8(c): the complete list for N = 3, and Theorem 1.10 (three points; new content under the old number); Section 10 (Lemmas 10.1–10.5, Remark 10.6, Figure 2).
 - Theorem 1.11 (no vertex of degree one; both sides of a loop saddle contain points of A), Sections 9.1 and 9.2.
 - Theorem 1.12 (one sink), Section 8: Proposition 8.1 (inequality for meromorphic functions), Lemma 8.2 (Neumann function), Lemma 8.3 (comparison), Proposition 8.4 (classical solutions).
 - Theorem 1.13 (degree two for every N ≥ 4, loop saddles for every N ≥ 13), Sections 9.3 and 9.4.

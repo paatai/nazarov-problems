@@ -214,7 +214,7 @@ first number is larger, and the Chapman--Robbins inequality gives the claim.
 
 ## Errata after the audit
 
-Added on 22 December 2026, 03:05 PT, when parts F and G were recorded. The text above is unchanged (md5 2cd8557c177cca934d4543257a30d527). No theorem, lemma or proof is affected. F1–F4 are fixes of `audit_hostile_F.md`.
+Added on 22 December 2026, 03:02 PT, when parts F and G were recorded. The text above is unchanged (md5 2cd8557c177cca934d4543257a30d527). No theorem, lemma or proof is affected. F1–F4 are fixes of `audit_hostile_F.md`.
 
 1. (F1; Section 10.) Items (3) and (8) of the sheet N225 assume only $q\in C^3$ with bounds for the derivatives of order at most $3$. This guarantees $C^2$ paths of $q*W$, not $C^3$ paths. So (3) and (8) are contained in Theorem H if the paths are $C^3$; item (4) and Theorem F of `constructor_A4.md` (item (15) of the sheet) always are.
 2. (F2; Sections 10 and 13.) Question 2 is about balls, Theorem 3 of Beliaev–McAuley–Muirhead (2025) about boxes. So "Q2 is answered" is to be read as: for integrable covariance the variance in cubes is $\sigma^2R^d+o(R^d)$ with $\sigma^2>0$; in balls Theorem H gives the lower bound $cR^d$.

@@ -1,50 +1,71 @@
 Curated by Paata Ivanisvili
 
-# Draft, part 1: unconditional tools (all 2 <= n <= d-1). Working file, to be merged into constructor_A.md
+# AD-regular reflectionless measures for the n-Riesz transform in codimension at least two (N051, N052(b)): partial results
 
-## 1. Potential, compactness, epsilon-regularity
+Constructor A. Started Tuesday 22 December 2026, 00:07 PT. This version: VERSION_TIME.
 
-Notation of `constant-potential-flat/blind_reconstruction_A.md` ([BR]) with K(x)=x|x|^{-n-1}, Phi(x)=-|x|^{1-n}/(n-1), grad Phi=K. m=d-n. 𝓡=𝓡(d,n,c_0,C_0).
+**Status: PARTIAL.** The question (is every n-AD-regular reflectionless measure in R^d, 2<=n<=d-2, a multiple of H^n on an n-plane?) is **not** settled here. Proved for all 2<=n<=d-1: a convexity property of the potential with a sharp case of equality, a quasi-minimality property of the support modulo 2, a flatness criterion of Alt–Caffarelli–Friedman type, and for d=n+2 a half-space theorem.
+Proved for *good pairs* (n,d) (min(n,d-n)<=3, or d<=11, see 1.2): flatness if the potential has an affine minorant on the support that touches it (in particular if the potential is constant on the support, for all cones, and for measures with nearly equal regularity constants c_0, C_0), and a dichotomy for the singular set: **either μ is flat, or every blow-down of μ has a singular set S that contains 0 and has infinite H^{n-1} measure in every ball centred on S.**
+What is missing for the full answer is stated as one precise lemma in Section 10. *Not claimed:* flatness in general; existence of non-flat examples; anything about measures that are not AD-regular.
 
-**1.1 The potential.** Let zeta in C_c^infty([0,2)), zeta=1 on [0,1], c(y)=(1-zeta(|y|))K(-y), mu in 𝓡. Put
-U_0(x)=int [Phi(x-y)-(1-zeta(|y|))(Phi(-y)+x.K(-y))]dmu(y), V(x)=int [K(x-y)-c(y)]dmu(y).
-As in [BR, 3.1-3.3] (the proofs use only |K(x)|<=|x|^{-n}, |DK|<=C|x|^{-n-1} and AD-regularity): there is A in R^d with
-(1.1) Lambda(phi)=A int phi dmu for all compactly supported Lipschitz phi, where, for bounded Borel E containing a neighbourhood of supp phi,
-Lambda(phi)=(1/2)∬_{ExE}K(x-y)(phi(x)-phi(y))dmu dmu+int phi(x) int_{E^c}[K(x-y)-c(y)]dmu(y)dmu(x)-int phi dmu int_E c dmu;
-u(x)=U_0(x)-A.x is Lipschitz on R^d with a constant L=L(d,n,c_0,C_0), grad u=V-A off Sigma. We call u + const the potential of mu.
+The results for good pairs use the positivity of a quadratic form proved in `targets/riesz-square-function/constructor_A.md` (audited in this project, not refereed). The codimension one case n=d-1 (Theorem 1 of `targets/constant-potential-flat`, also audited here and not refereed) is used in the equality case of Theorem 1 and in Theorems 3 and 4. Uniform rectifiability (N046) is not used.
 
-**1.2 Compactness.** mu_j -> mu in 𝓡, 0 in Sigma_j, u_j(0)=0 ==> u_j -> u locally uniformly, D^k u_j -> D^k u locally uniformly off Sigma (k>=1), u the potential of mu with u(0)=0.
-Proof. Lambda_j(phi) -> Lambda(phi) for fixed phi, as in [BR, Lemma 1.1]; so A_j -> A. V_j -> V locally uniformly off Sigma, and the same for derivatives. The u_j are equi-Lipschitz. |Sigma|=0.
+---
 
-**1.3 Scaling.** The potential of mu_{x,r} is z -> (u(x+rz)-u(x))/r. The potential of kappa H^n on an n-plane P is b kappa dist(.,P)+const, b=int_{R^n}(1+|y|^2)^{-(n+1)/2}dy.
+# 1. Claims
 
-**1.4 Epsilon-regularity.** There are eps_2, delta_0, m_1>0 and L_1, depending on d,n,c_0,C_0 only, such that for mu in 𝓡, x in Sigma, r>0 with E(x,r)<=eps_2:
-(i) Sigma∩B(x,delta_0 r) is a C^{1,1/2} graph {p+g(p)} over a relatively open piece of an n-plane P (g with values in P^perp, |Dg|<=1/9), relatively closed in B(x,delta_0r) without boundary there;
-(ii) u=u(x) on Sigma∩B(x,delta_0 r);
-(iii) m_1 dist(X,Sigma)<=u(X)-u(x)<=L dist(X,Sigma) for X in B(x,delta_0 r).
-Proof: [BR, Lemma 4.1(a)-(f)], word for word, with e^perp replaced by an n-plane and |z.e| by the distance to it (b kappa takes values in a compact subinterval of (0,infty)).
-Reg = set of x in Sigma with E(x,r)<=eps_2 for some r>0; S=Sigma\Reg; S is closed; u is locally constant on Reg.
-[S is the set of points at which mu is non-flat at every scale: E(x,r)>eps_2 for all r>0.]
+**1.1. Definitions.** Let 1<=n<d be integers and K(x)=x|x|^{-n-1} on R^d\{0}. A Borel measure μ on R^d is *n-AD-regular* with constants 0<c_0<=C_0 if c_0r^n<=μ(B(x,r))<=C_0r^n for all x in Σ:=supp μ and all r>0. It is *reflectionless* if ⟨R(fμ),1⟩=0 for all Lipschitz f with compact support and ∫f dμ=0, where
+⟨R(fμ),1⟩=(1/2)∬_{E×E}K(x-y)(f(y)-f(x))dμ(x)dμ(y)+∫_{E^c}∫K(x-y)f(y)dμ(y)dμ(x) for one (every) ball E whose interior contains supp f. 𝓡(d,n,c_0,C_0) is the set of all such measures. μ is *flat* if μ=cH^n restricted to an affine n-plane, c>0.
+μ_{x,r}(A)=r^{-n}μ(x+rA). *Blow-downs* of μ are the weak limits of μ_{x,r_j}, x in Σ, r_j->∞.
+E(x,r)^2=inf_P r^{-n-2}∫_{B(x,r)}dist(y,P)^2dμ(y) over affine n-planes P. x in Σ is *regular* if E(x,r)->0 as r->0; Reg is the set of regular points and S=Σ\Reg the *singular set*. (By an ε-regularity lemma S is closed, Reg is an n-dimensional C^1 submanifold, and E(x,r)>=ε_2 for all r>0 if x in S.)
 
-## 2. T1: u is (n+1)-plurisubharmonic
+*The potential.* For μ in 𝓡(d,n,c_0,C_0), n>=2, there is a Lipschitz function u on R^d, unique up to a constant, with second derivatives
 
-DK(w)=|w|^{-n-1}(I-(n+1)w⊗w/|w|^2). For an (n+1)-dimensional subspace E: tr_E DK(w)=(n+1)|w_{E^perp}|^2|w|^{-n-3}>=0.
-**Lemma 2.1.** For X not in Sigma: tr_E D^2u(X)=(n+1) int |(X-y)_{E^perp}|^2|X-y|^{-n-3}dmu(y)>=0, and =0 only if Sigma ⊂ X+E.
-On X_0+E, as a distribution, Delta_E u = w_{n+1} mu|_{X_0+E} + (n+1) (int_{y not in X_0+E} |(X-y)_{E^perp}|^2|X-y|^{-n-3}dmu(y)) dX >=0 [w_{n+1}=|S^n|]. So u is subharmonic on every (n+1)-plane.
-Proof of the second formula: Phi(.-y) restricted to X_0+E is smooth for y outside, and is the fundamental solution of the Laplacian of R^{n+1} for y inside. Fubini, and local uniform convergence of the truncated potentials.
+(1.1) D^2u(X)=∫|X-y|^{-n-1}(I-(n+1)(X-y)⊗(X-y)/|X-y|^2)dμ(y) for X not in Σ,
 
-**Lemma 2.2 (minimal surfaces).** Let V be a stationary (n+1)-varifold in an open set G, with weight ||V||, let s<sup_{spt||V||} u and suppose that spt||V||∩{u>=s} is compact. Then spt ||V|| ∩{u>s} is empty: contradiction. (No local maximum above the boundary values.)
-Proof. u_e=u*phi_e is smooth, Lipschitz, (n+1)-psh, u_e -> u uniformly. g=u_e+e'|X|^2. For s<t: f=(g-t)^+ restricted to spt||V|| has compact support in G (e,e' small). Stationarity with the field f grad g: 0=int (|grad^T f|^2+f tr_T D^2 g)d||V|| >= 2e'(n+1) int f d||V||. So f=0 on spt ||V||. Let e,e'->0.
+and with ∇u "=0 on Σ" in the weak sense (3.2)–(3.3); formally u(x)=-(n-1)^{-1}∫|x-y|^{1-n}dμ(y), ∇u=Rμ. For μ=κH^n on a plane P, u=bκ dist(.,P)+const.
 
-## 3. T2: no compact regular part
+**1.2. Good pairs.** With Ψ=Γ'/Γ, (n,d) is *good* if Ψ(n/2)+Ψ((d-n)/2)<=Ψ(3/2)+Ψ((d+1)/2). All pairs with min(n,d-n)<=3 and all pairs with d<=11 are good.
 
-**Theorem 3.1.** mu in 𝓡. Sigma has no non-empty compact relatively open subset A with A ⊂ Reg.
-Proof. A is a compact C^1 n-manifold without boundary, u is locally constant on A, max_A u=:u_*. Let M be an (n+1)-dimensional mass-minimizing flat chain mod 2 with boundary [A] (exists, compact support in the convex hull). It is stationary off A. A ⊂ spt M; the points of the component(s) P of A with u=u_* are limits of points X of spt M\A [H^{n+1}(A)=0 and M has no isolated lower-dimensional pieces, by the density lower bound at points of spt M\A; and P ⊂ spt ∂M]. By 1.4(iii), u(X)>u_* there. So s:=sup_{spt M}u>u_*. Take u_*<t<s; the set spt M∩{u>=t} is compact and does not meet A. Lemma 2.2 gives a contradiction.
+**Theorem 1 (all 2<=n<=d-1).** Let μ in 𝓡(d,n,c_0,C_0). The restriction of u to every affine (n+1)-plane is subharmonic. For X not in Σ and every linear subspace E of dimension n+1
 
-## 4. T3: the criterion of Alt-Caffarelli-Friedman type
+(1.2) tr_E D^2u(X)=(n+1)∫|(X-y)_{E^⊥}|^2|X-y|^{-n-3}dμ(y)>=0.
 
-**Theorem 4.1.** mu in 𝓡. Suppose that for some (n+1)-plane E and some c the open set {X in E: u(X)>c} is not connected. Then mu is flat.
-Proof. O_1 a component, O_2 the union of the other ones; u_i=(u-c)1_{O_i}: continuous, >=0, Lipschitz (constant L), subharmonic on E, u_1u_2=0. E is connected, so there is x_0 in E\(O_1∪O_2), u_i(x_0)=0. ACF: J(r)=r^{-4} prod_i int_{B(x_0,r)∩E}|grad u_i|^2|y-x_0|^{1-n}dy is non-decreasing, bounded by C L^4, and positive for large r. So J(r) -> J_infty in (0,infty).
-z in Sigma, R_j -> infty; mu_j=mu_{z,R_j} -> mu_infty; potentials v_j(X)=(u(z+R_jX)-c)/R_j -> u_infty (v_j(0)->0). E_j=(E-z)/R_j=e_j+E_0, e_j->0. The rescaled u_i: w_{i,j}(Y)=u_i(z+R_j(e_j+Y))/R_j, Y in E_0, converge locally uniformly (subsequence) to w_i>=0, Lipschitz, subharmonic, w_1w_2=0, w_1+w_2=(u_infty)^+ on E_0.
-Strong convergence of gradients in L^2_loc: int eta|grad w|^2=int eta(Delta(w^2)/2-wDelta w), Delta w_{i,j} converge weakly as measures and w_{i,j} uniformly. The weight |Y-x_j|^{1-n} is harmless since the gradients are bounded by L. So the ACF functional of (w_1,w_2) at 0 equals J_infty for all r>0.
-Equality case of ACF: w_1=a_1(Y.e)^+, w_2=a_2(Y.e)^-, a_i>0, e a unit vector of E_0. So u_infty=(u_infty)^+>0 on E_0 off the n-plane N={Y in E_0: Y.e=0}, and u_infty|E_0 is harmonic on E_0\N. Take X in E_0\(N∪Sigma_infty) (Sigma_infty∩E_0 has measure zero in E_0). Lemma 2.1: tr_{E_0}D^2u_infty(X)=0 ==> Sigma_infty ⊂ E_0. Then Delta_{E_0}u_infty=w_{n+1}mu_infty vanishes off N ==> Sigma_infty ⊂ N. [BR, Lemma 1.6]: mu_infty is flat. So E_mu(z,R_j) -> 0, and mu is flat by [BR, Theorem 2]. QED
+If the left side is 0 for one X and one E, then μ is flat.
+
+**Theorem 2 (quasi-minimality modulo 2; all 2<=n<=d-1).** There is C=C(d,n,c_0,C_0) such that for μ in 𝓡(d,n,c_0,C_0), every bounded Borel set A ⊂ Reg and every rectifiable n-chain Y modulo 2 with compact support and ∂Y=∂[A]: H^n(A)<=C M(Y). Consequently Σ has no non-empty compact relatively open subset that consists of regular points, and a part A of Reg that is relatively open in Σ and relatively closed in a ball B(y,r), y in A, has H^n(A)>=C^{-1}r^n.
+
+**Theorem 3 (criterion; all 2<=n<=d-1).** Let μ in 𝓡, F an affine (n+1)-plane, q an affine function on R^d, v=u+q. Suppose that there are a connected component O of {X in F: v(X)>0} and a Lipschitz function h>=0 on F, subharmonic, not identically 0, with h=0 on O. Then μ is flat. In particular μ is flat (i) if {X in F: v(X)>0} is not connected, (ii) if v is bounded above on a half-space of F.
+
+**Theorem 4 (codimension two).** Let d=n+2, n>=2, μ in 𝓡(d,n,c_0,C_0). (i) If an open ball B does not meet Σ, the points of Σ∩∂B are regular. (ii) If Σ is contained in a half-space, or if y.e<=ω(|y|)|y| on Σ for a unit vector e and a function ω with ω(t)->0 as t->∞, then μ is flat. For any d the same holds if all measures in 𝓡(d-1,n,c_0,C_0) are flat.
+
+**Theorem 5 (good pairs).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0). If there are x in Σ and ℓ in R^d with u(y)>=u(x)+ℓ.(y-x) for all y in Σ, then μ is flat. In particular μ is flat
+(i) if u is constant on Σ; (ii) if μ is n-homogeneous about a point of Σ (a cone); (iii) if C_0<=(1+ε)c_0, where ε=ε(n,d)>0.
+
+**Theorem 6 (good pairs).** Let (n,d) be good, n>=2, μ in 𝓡(d,n,c_0,C_0).
+(a) Every connected component of Σ is unbounded, and so is every component of {x in Σ: u(x)<=c}, c in R.
+(b) S is porous in Σ and μ(S)=0. There are K,c>0, depending on d,n,c_0,C_0, such that for x in S and r>0 there is y in S with r<=|y-x|<=Kr and u(y)<=u(x)-c|y-x|. Every component of S is unbounded, and H^1(S∩B(x,r))>=cr for x in S, r>0.
+(c) If x in S and r>0, then the boundary modulo 2 of Σ has infinite mass in B(x,r), and H^{n-1}(S∩B(x,r))=∞.
+(d) If μ is not flat, then every blow-down μ_∞ of μ has 0 in S(μ_∞). So *μ is flat if it has one blow-down μ_∞ with H^{n-1}(S(μ_∞)∩B(0,1))<∞.*
+
+(For flat μ and for S=∅ the statements about S are void.)
+
+---
+
+# 2. Claim ledger
+
+| Claim | Tag | Uses |
+|---|---|---|
+| Existence and properties of u (Section 3) | [proved] | [BR] (audited file of this project) |
+| Theorem 1, formula and subharmonicity | [proved] | nothing |
+| Theorem 1, equality case | [proved, given codimension one] | [CF] |
+| Theorem 2 | [proved] | standard facts on chains modulo 2 (5.1) |
+| Theorem 3 | [proved, given codimension one] | Alt–Caffarelli–Friedman formula with its equality case, [CF], [BR, Theorem 2] |
+| Theorem 4 | [proved, given codimension one] | [CF], [BR, Theorem 2] |
+| Theorem 5 | [conditional on the positivity theorem of [RSF] for good pairs] | [RSF, Theorem 2', (5.5), Lemma 6.1], [BR, Theorem 2] |
+| Theorem 6 | [conditional on the same] | Theorems 2, 5; Fleming's rectifiability theorem |
+| Flatness of all measures in 𝓡(d,n,c_0,C_0), 2<=n<=d-2 | [open] | Section 10 |
+| Search for reflectionless unions of T^2-orbits in R^4, n=2 | [numerical], negative, no claim | `code_A/` |
+| Other approaches | [failed], see 10.3 | |
+
+---

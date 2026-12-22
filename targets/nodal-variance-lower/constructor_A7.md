@@ -163,7 +163,7 @@ $\delta=c_1/(1+Q_L)$ and a compactness argument for the local limits of the ense
 
 ## Errata after the audit
 
-Added on 22 December 2026, 03:05 PT, when parts F and G were recorded. The text above is unchanged (md5 c0f4d687f03090871bb2ba1853310fc5). No theorem, lemma or proof is affected.
+Added on 22 December 2026, 03:02 PT, when parts F and G were recorded. The text above is unchanged (md5 c0f4d687f03090871bb2ba1853310fc5). No theorem, lemma or proof is affected.
 
 1. (F3 of `audit_hostile_F.md`; Section 7.) Beliaev, McAuley and Muirhead do not use the Chapman–Robbins inequality. The scheme (compare the mean count under two laws of the field that are close to each other) is theirs (Probab. Math. Phys. 3 (2022), 105–144, Section 2.3), with the total variation distance and a lemma of S. Chatterjee (Ann. Probab. 47 (2019), 2140–2171).
 2. (Section 4.) The constant $C_6$ depends on $r_1$ (through Lemma 2.1(b)), which is chosen before; so the order of the choices is correct.

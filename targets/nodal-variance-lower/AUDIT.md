@@ -18,7 +18,7 @@ Curated by Paata Ivanisvili
 
 # Part F — every field whose spectral measure has an absolutely continuous part (N225, Question 2)
 
-## Verdict (22 December 2026, 03:08 PT): VERIFIED — partial result on N225; complete answer to Question 1 of Beliaev–McAuley–Muirhead (2025)
+## Verdict (22 December 2026, 03:06 PT): VERIFIED — partial result on N225; complete answer to Question 1 of Beliaev–McAuley–Muirhead (2025)
 Let d ≥ 2, and let F be a centred stationary Gaussian field on ℝ^d with C³ paths and spectral measure μ. N_LS(R) and N_ES(R) are the numbers of components of {F = ℓ} and of {F ≥ ℓ} contained in the cube or ball D_R of size R.
 1. **Theorem H.** If μ is not singular with respect to Lebesgue measure, then for every ℓ and for both counts there are c > 0 and R₀ with Var N(R) ≥ c R^d for all R ≥ R₀.
 2. **Corollary H1.** If moreover the covariance is integrable, then the constant σ² in Var N(R) = σ²R^d + o(R^d) (cubes; D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025), 713–745, Theorem 3) is positive, for every ℓ and for both counts. This is their Question 1 ("Is the constant σ² ≥ 0 in Theorem 3 strictly positive in general?") for every field in that theorem.
@@ -28,7 +28,7 @@ No values of c and R₀ are given; they depend on ℓ. Nothing is claimed for si
 ## Files
 | File | md5 | Remark |
 |---|---|---|
-| `constructor_A6.md` | 2cd8557c177cca934d4543257a30d527 (audited); 4c1ce2d7fcfce44390298a0aba440fe4 (now) | since the audit only the last section, "Errata after the audit", was added |
+| `constructor_A6.md` | 2cd8557c177cca934d4543257a30d527 (audited); 9c156b87093b5e411728e4cdbdb99a17 (now) | since the audit only the last section, "Errata after the audit", was added |
 | `audit_hostile_F.md` | 5b0618e73078bade9f4280dbd9033389 | hostile audit, final version |
 | `blind_statements_F.md`, `blind_reconstruction_F.md` | 21eb3ed59b6911883d241b1cc0c85780, 0edaf4e367c1d6c382db6a4e1129138b | blind reconstruction, level 1 |
 
@@ -37,7 +37,7 @@ No values of c and R₀ are given; they depend on ℓ. Nothing is claimed for si
 ## Checks
 - **Hostile audit F** (22 December, 02:02–02:47 PT). All lemmas, Theorem H and Corollary H1 VALID; no gap. Fixes F1–F5 concern wording and credit. The hypotheses of Theorem 3 and the text of Question 1 were compared with arXiv:2303.07823v2. Tests: the inequalities for the change of the law on 300 point sets; the rules for the jumps of the count at 285 single events along random paths in squares, discs and cubes (also at edges and corners); the variance in growing squares for a field with ∫K = 0 and for a field with atoms.
 - **Blind reconstruction F** (level 1, statements only; 22 December, 02:21 PT). Theorem H and Corollary H1 VALID with a complete proof of its own; no hypothesis has to be changed. The structure is the same (a piece of the field with a square integrable covariance, local maxima close to the level, comparison with a second law, Kac–Rice count along a path). Different: the second law is given by a positive operator B = D⁻¹CD⁻¹, which is damped in the directions of the other nearly critical points and is controlled by trace inequalities; only maxima below the level are used; one inequality for a fixed background (Proposition 2 there) serves parts E, F and G.
-- **Third reading** by the recorder, who is the author of the audit and opened the reconstruction only after his report was final: `blind_reconstruction_F.md` read line by line, 02:53 PT: no gap. In both proofs the constants are chosen in a correct order (small δ after the constants of the gain and of the errors; there: first λ, then α).
+- **Third reading** by the recorder, who is the author of the audit and opened the reconstruction only after his report was final: `blind_reconstruction_F.md` read line by line, 02:54 PT: no gap. In both proofs the constants are chosen in a correct order (small δ after the constants of the gain and of the errors; there: first λ, then α).
 
 ## Fixes of the audit
 | Fix | Content | Status |
@@ -65,7 +65,7 @@ The order of the variance when the covariance is not integrable, in general; the
 
 # Part G — regular ensembles on the sphere (N096 goal (b); N094)
 
-## Verdict (22 December 2026, 03:08 PT): VERIFIED — partial results on N096 and N094
+## Verdict (22 December 2026, 03:06 PT): VERIFIED — partial results on N096 and N094
 (f_L) is a regular ensemble in the sense of F. Nazarov and M. Sodin (J. Math. Phys. 61 (2020), 123302): isometry-invariant Gaussian functions on the sphere of radius L, 𝔼f_L² = 1, covariance K_L(x,y) = k_L(d(x,y)) bounded in C^(3+ν,3+ν) uniformly in L, |k_L(d)| ≤ C₀(1+d)^(−γ), γ > 0. Q_L = ∫K_L(x₀,y)²dy, and N(f_L) is the number of components of {f_L = 0}.
 **Theorem I.** There are c > 0 and L₀ with Var N(f_L) ≥ c L²/(1+Q_L) for all L ≥ L₀. So Var N(f_L) ≥ c L^(2γ) for γ < 1, ≥ c L²/log L for γ = 1, ≥ c L² for γ > 1. The same holds if f_L(−x) = ±f_L(x) and |k_L(d)| ≤ C₀(1+min(d,πL−d))^(−γ).
 
@@ -74,14 +74,14 @@ For spherical harmonics (γ = ½, Q_L of order n) this is Theorem G of part E. N
 ## Files
 | File | md5 | Remark |
 |---|---|---|
-| `constructor_A7.md` | c0f4d687f03090871bb2ba1853310fc5 (audited); 651c54028897582b461a6032f80a51cb (now) | uses Lemmas 4.1, 5.1, 6.1, 6.2 of `constructor_A5.md`; since the audit only the last section, "Errata after the audit", was added |
+| `constructor_A7.md` | c0f4d687f03090871bb2ba1853310fc5 (audited); 52cbcc8c99c247337b3eee6e2cf74cae (now) | uses Lemmas 4.1, 5.1, 6.1, 6.2 of `constructor_A5.md`; since the audit only the last section, "Errata after the audit", was added |
 | `audit_hostile_F.md`, Section 3 | 5b0618e73078bade9f4280dbd9033389 | hostile audit |
 | `blind_statements_G.md`, `blind_reconstruction_G.md` | dcf69b4cbc6eaae49cc2517856cd4594, f6e477ee5c46f783dfee028fd8d916a5 | blind reconstruction, level 1 |
 
 ## Checks
 - **Hostile audit** (22 December, 02:06–02:47 PT). Lemmas 2.1, 3.1, 3.2 and Theorem I VALID in both cases, also the four lemmas of `constructor_A5.md`, whose proofs do not use the equation Δu = −u. The definition of a regular ensemble was compared with the source. Fixes: F3, F5 of part F.
 - **Blind reconstruction G** (level 1, statements only; 22 December, 02:22 PT). Theorem I VALID with a complete proof of its own (Proposition 2 of `blind_reconstruction_F.md`, saddles with a loop, compactness for the local limits). Its author had read an earlier version of the statements, without the case of antipodal symmetry. His Sections 1–4 prove the case of the definition above; Section 6 adds the changes for the antipodal symmetry, written for spherical harmonics.
-- **Third reading** by the recorder, who is the author of the audit and opened the reconstruction only after his report was final: read line by line, 02:55 PT: no gap. The changes of Section 6 there are valid for every ensemble with antipodal symmetry: the local limits and the one-point bounds are the same; the two-point bound holds for points at distance ≥ r from each other and from the antipodes of each other, because f_L(−y) = ±f_L(y) and k_L is small when both distances are large; one point of each pair ±p is used, and the changes of the count at x and −x are equal. So this case has two proofs, too.
+- **Third reading** by the recorder, who is the author of the audit and opened the reconstruction only after his report was final: read line by line, 02:54 PT: no gap. The changes of Section 6 there are valid for every ensemble with antipodal symmetry: the local limits and the one-point bounds are the same; the two-point bound holds for points at distance ≥ r from each other and from the antipodes of each other, because f_L(−y) = ±f_L(y) and k_L is small when both distances are large; one point of each pair ±p is used, and the changes of the count at x and −x are equal. So this case has two proofs, too.
 
 ## Known and new
 - *Known:* Var N(f_L) ≥ L^σ with an unquantified σ > 0, the notion of a regular ensemble, the role of the near-critical saddles and the compactness argument (Nazarov–Sodin 2020).
@@ -136,7 +136,7 @@ The sentences with the older bounds were changed on N096, N225, N088 and N094.
 - *New as far as we can tell:* the order n (and R), the local construction, and the second law that depends on the first field. Searches of the audit, 22 December 2026, 01:55–02:26 PT (arXiv, works citing the two papers above, web): no explicit exponent at level 0 found. OpenAlex did not answer.
 
 ## What stays open
-The order of Var N(f_n) (conjecture: n^(2+o(1)); bounds now c n and C n³, the upper one from `targets/nodal-variance-cubic/`) and of Var N(R;F) at the nodal level (bounds now c R and o(R³), the upper one from `targets/level-count-clt/`); every lower bound n^σ with σ > 1. (General regular ensembles: part G. Added at 03:08 PT: the upper bounds are now C n^(5/2) and C R^(5/2), `targets/nodal-variance-cubic/AUDIT.md`.)
+The order of Var N(f_n) (conjecture: n^(2+o(1)); bounds now c n and C n³, the upper one from `targets/nodal-variance-cubic/`) and of Var N(R;F) at the nodal level (bounds now c R and o(R³), the upper one from `targets/level-count-clt/`); every lower bound n^σ with σ > 1. (General regular ensembles: part G. Added at 03:06 PT: the upper bounds are now C n^(5/2) and C R^(5/2), `targets/nodal-variance-cubic/AUDIT.md`.)
 
 ---
 

@@ -148,3 +148,25 @@ c\,n\le\Var N(f_n)\le C\,n^{5/2}
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 3bb24b490b36561b43647940294417b3, `main.pdf` 27b683b71d45cf709f4c99bcfcda3ed3. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (03:05 PT, 22 December 2026): two more facts recorded today; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT, part (3); sheet N088 (proposition of 03:02 PT) and sheet N225 (Theorem B); `targets/nodal-small-components-clt/AUDIT.md`, `targets/nodal-variance-lower/AUDIT.md`, part F.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 1.3, 22 December 2026}`
+2. Section 1.4, sentence on fields with integrable correlations.
+   - Old: `with an explicit constant $\sigma^2\ge0$ \cite[Theorem~3]{BMM25}; its positivity is known only for a restricted class of fields.`
+   - New: `with an explicit constant $\sigma^2\ge0$ \cite[Theorem~3]{BMM25}; its positivity was known only for a restricted class of fields when this paper was written, and is now proved for every field in that theorem \cite{N225}.`
+3. End of the introduction, dated note, heading.
+   - Old: `\emph{Note added in versions~1.1 and~1.2 (December 2026).}`
+   - New: `\emph{Note added in versions~1.1--1.3 (December 2026).}`
+4. End of the introduction, dated note, sentence on the components of bounded size.
+   - Old: `has the variance $\beta_\rho n^2\log n+O(n^2)$ with a constant $\beta_\rho\ge0$; that $\beta_\rho>0$ is not proved \cite{N088}.`
+   - New: `has the variance $\beta_\rho n^2\log n+O(n^2)$ with a constant $\beta_\rho\ge0$, which is positive at least for $\rho$ close to $2j$ \cite{N088}.`
+5. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 4b78bd4559cfcafc077dfe28e0d2cab9, `main.pdf` 18c99ad46f09b9fbfda985a3cdfc29ee. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

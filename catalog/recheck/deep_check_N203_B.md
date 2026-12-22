@@ -240,3 +240,49 @@ because min_x(7.8e^{−x}+6x) = 6(1+log 1.3) = 7.574. Both are o(e^{−6B}), als
 *Not used:* any formalization or computation. The only numerical input of the proof is the table with five rows.
 
 *Provenance.* Manuscript without named human authors; automated assistance is disclosed. Not refereed. Version 1 is the only version (registry entry of 31 October 2026, date of issue 6 October 2026); the public files have not changed since 6 October 2026. A machine-checked formalization exists only for the lower bound of the same family. On 22 December 2026 I found no erratum, no objection and no published human check of this manuscript.
+
+## 17. Comparison with the first report (opened after the verdict)
+
+The verdict in Section 10 was on file at 02:50 PT. Only then did I open `deep_check_N203_A.md`, Section 10. **The verdicts agree in all nine parts: no gap, no repair.** The numbers agree too: minimum 7.574 of the exponent for the next pivot, tail exponent 7.47, base constant below 1.203B (1.2002B there, 1.2001B here), all five rows of the table. Differences without consequence: the first report tested the product inequality for κ at 10⁶ random points; I tested the vertex-cover bound, the final identity for the statistic T (25 cases by complete enumeration), formula (2) and the compactification. The status under the project's rule is now: complete proof read independently twice, no gap. This supersedes the two remarks in Part 1 (Sections 7 and 9) that this bound had only one reading and should not be used.
+
+## 18. The companion with the algorithm: first complete reading
+
+*Uniform quasipolynomial-time trace reconstruction*, manuscript without named human authors, 5 October 2026, version 1, DOI 10.83295/wutv-gb4e, 29 pages; automated assistance disclosed, not refereed. I read all sections with proofs (TeX sources; PDF md5 f69078be61b3b9ab551ffb272f3d2bdb). Theorem 1 (shortened): for rational p there is one randomized machine that requests at most ⌈exp(C p⁻¹(log n)𝒳²(1+log 𝒳)⁶)⌉ traces, returns every x ∈ {0,1}ⁿ with probability ≥ 2/3, and halts within (n + L + number of traces)^c bit operations; L is the binary length of p.
+
+**Verdict: VALID (one reading; I found no gap).** The proof is self-contained and does not use the manuscript of Sections 10–17.
+
+| Part | What was checked |
+| --- | --- |
+| Moment arrays of order 2D that fix a wrong prefix; Δ[P] = E[P] − P(x) | \|m_J\| ≤ 1; positivity on polynomials of degree ≤ D; Δ vanishes on monomials before the place d |
+| Gaussian window, interior signal, ∫Λ dμ ≤ 1.001E | tilting identity, both tails, Cauchy density as the lift of the Poisson kernel |
+| Cauchy matching | the unused density is (2/r)τ(1−τ²)cos a/(1−2τ²cos 2a+τ⁴) ≥ 0, τ = e^{−π/r}; covered mass 1−(4/π)arctan τ ≥ 0.739 for r ≤ 2 (also numerically) |
+| Frequencies | mass 0.4211 > 0.418, so 2.40E; pairs 2·1.001/0.733 = 2.7313 < 2.74 |
+| Gram chain | \|⟨v_J,v_0⟩−1\| ≤ 2J²ξ; the chain has neighbours with total frequency ≤ b; 7.94−2·2.75 = 2.44 > 2.40 |
+| Bent Gaussian contour | with ρ = 1/2.002 one has 4ρ² = 0.998 < 1, so the quadratic form stays negative; s′ = b+ρ\|Ω\|, \|Ω\| ≤ 2.002s′; identity tested numerically for one and two factors |
+| Interleavings | every merged gap is crossed; distinct edges for distinct gaps (nonzero determinant); H_{f′} ≤ H_f⁴(1+1/b)³ |
+| Scales | S_h ≤ 1/n after ⌈log₂Y⌉+H steps; the cost of a step, O(4^j(j+A_0)), is absorbed because 4 < 7.98 |
+| Products of parameters | a ≥ γ min(\|θ\|, D_*θ²) for each factor and at most D_* factors give Re((1+z)/(1−z)) ≥ cγ (Cauchy–Schwarz; 3·10⁵ random tests) |
+| Transfer to traces | (∏Z_r)G(u) = p^kF(Z), Z_r = q+pu_r (tested by enumeration, n = 7, k ≤ 3); half-plane Re w ≥ q/p; left boundary, division by (2+v)^{2k}, weight 1/(2R+1) |
+| Decoder | Chebyshev: failure ≤ 1/32; a correct prefix has slack ζ/8 (mixture with independent uniform signs), a wrong one is infeasible; relaxation steps gain λ²/2 each; exact rational test of positivity; integer parameters |
+
+The new idea is the use of positivity: the evaluation at a second word y is replaced by any positive moment functional that fixes a wrong prefix. This replaces the phase argument of Section 12 and makes the test computable (semidefinite feasibility of polylogarithmic degree). If the functional is the evaluation at y, one gets **a second, different proof of the upper bound for T(n)**.
+
+**Remark (mine; not stated in either manuscript).** The estimates of the companion give more than its theorem. With Y ≤ 2𝒳, the logarithm of the inverse separation is at most C p⁻¹(log n)Y^{t+α−1}(1+log Y) + C p⁻¹(log n)Y², where t+α = log₂7.98+0.001 < 2.998. So the factor 1+log Y is absorbed, and the bound is C p⁻¹(log n)𝒳². The number D_* of tested bits is at most CY², so the union bound has the same size. Hence exp(O(p⁻¹(log n)𝒳²)) traces suffice, that is **log T(n) ≤ C_q (log n)³ for fixed q**, without a power of log log n. (The manuscript displays the bound with 1+log Y and then replaces it by the weaker budget of its theorem.) This needs a second reader before the sheet uses it.
+
+## 19. Match with the question, status, text for the sheet
+
+*Question* (Nazarov–Peres, p. 1): "Given δ>0, how many samples are needed so that there is a choice of X̂ that satisfies P_x[X̂=x] ≥ 1−δ for every x ∈ {0,1}ⁿ?" The deletion probability q and δ are fixed; the question is the growth of T(n) = T(n,q,δ).
+
+- *Answered (no):* is T(n) polynomial? T(n) ≥ n^{c log log n} for every fixed q, δ ∈ (0,1), every c < 1/(4 log 2) and large n (Part 1).
+- *Answered up to a power:* log T(n) ≤ C_q (log n)³(log log n)⁶ (Theorem 1; it gives success probability 2/3, and a smaller δ costs a factor O(log(1/δ)) by repetition and plurality vote).
+- *Open:* the order of log T(n) between (log n) log log n and (log n)³(log log n)⁶.
+
+**Status: PARTIALLY SOLVED** (unchanged). Text for the sheet:
+
+> *Literature status: PARTIALLY SOLVED.* T(n) is not bounded by a polynomial in n, for any fixed q ∈ (0,1) [QLB], but log T(n) ≤ C_q (log n)³(log log n)⁶ for large n [UB1]; the first quasipolynomial bound is due to Burudgunte, Valiant and Wang [BVW]. All three texts are unrefereed; each proof was checked independently twice by this project.
+> **Theorem** ([UB1, Theorem 1]). There is an absolute constant C such that for 0 ≤ q < 1 and n ≥ 2 every x ∈ {0,1}ⁿ can be recovered with probability ≥ 2/3 from exp(C(1−q)⁻¹(log n)³(1+log log(2n))⁶) traces.
+> *Open:* the order of growth of log T(n).
+
+[QLB] *Quantitative lower bounds for trace reconstruction*, manuscript without named human authors, 24 September 2026, DOI 10.83295/x4x9-capg. [BVW] A. Burudgunte, P. Valiant, H. Wang, *Quasipolynomial trace reconstruction*, arXiv:2607.04073v1. [UB1] *A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction*, manuscript without named human authors, 5 October 2026, DOI 10.83295/argy-99np. [UB2] *Uniform quasipolynomial-time trace reconstruction*, same kind, DOI 10.83295/wutv-gb4e.
+
+*Reception, 22 December 2026:* an arXiv query (three search strings, newest first) shows no later paper on the worst-case problem; arXiv:2607.04073 is still at version 1.

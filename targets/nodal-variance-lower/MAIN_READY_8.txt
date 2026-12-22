@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Eighth file of this target (N088, local part: the constant b_rho is not 0 for rho near 2j): constructor_A8.md, statements in blind_statements_H.md, evidence in code_A8/.
+Theorem J: as rho decreases to 2j, with eps = rho - 2j, b_rho = -(7/48 + o(1)) (log(1/eps)/log log(1/eps))^2 nu_rho(0). So b_rho < 0 for 2j < rho < rho_1.
+Corollary: for these rho, Var N_rho(f_n) ~ 576 b_rho^2 n^2 log n, and N_rho(f_n) is asymptotically normal, without further conditions.
+This answers, for rho near 2j, the question "whether b_rho is not 0" on the sheet N088.
+Uses the verified theorem of targets/nodal-small-components-clt (series for b_rho and its bound (6.1)). The lead is due to auditor C (audit_hostile_C.md, end of Section 3).
+Not claimed: b_rho != 0 for other rho, a value of rho_1, anything about all components.
+Time: Tuesday 22 December 2026, 03:07 PT
+md5 constructor_A8.md: fccee5665ec24cccce8264d232d1c0fa
+md5 blind_statements_H.md: 4c959b3e970cea8377623424aa4d23e1

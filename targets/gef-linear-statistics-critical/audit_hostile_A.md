@@ -46,7 +46,7 @@ I found no error in a proof. The required fixes concern wording, scope and credi
 
 **Lemma 11.** The case θ_* = θ_c is covered: M_0 is convex and lower semicontinuous on ℝ, so M_0(θ_c) = lim_{θ↑θ_c}Λ_0(θ). M_0 = ∞ beyond θ_c because {g < −A_+θ_c/θ} is open and not empty.
 
-**Proposition 12 (lower bound).** Correct. g_+ is paired with the lower bound ψ_ε−δ, g_− with the upper bound ψ_κ, κ = C_δε. The constant c_τ of Cantelli's inequality does not depend on r. δ and τ are fixed when ε → 0. *This is where the linear part of the rate gets its own lower bound*, see Section 3, item 3.
+**Proposition 12 (lower bound).** Correct. g_+ is paired with the lower bound ψ_ε−δ, g_− with the upper bound ψ_κ, κ = C_δε. The constant c_τ of Cantelli's inequality does not depend on r. δ and τ are fixed when ε → 0. *This is where the linear part of the rate gets its own lower bound*, see Section 4, item 3.
 
 **Lemma 14.** Checked: m ≤ 2ηT/log(5/4) < 9ηT; 14/3+6 < 11; T/(4m) ≥ 1/(36η) > 27 log T; |E| ≤ CT^{−27}. The cost T²/log³T with T = r^{1.2} beats r².
 
@@ -60,7 +60,7 @@ I found no error in a proof. The required fixes concern wording, scope and credi
 
 **Lemma 15.** Recomputed: V(z) = ½|z|²−½N+½N log N on D_1, ∫V dβ = ½N²log N−¼N², Σ_{k<N}log k! = ½N²log N−¾N²+O(N). The terms N²log N and N² cancel. The L² bound: every ρ̃_j has a bounded density, integral 0 and support in a disc of fixed radius; the Neumann solutions extend by 0 with the right divergence; bounded overlap by δ_0-separation. Correct.
 
-**Lemma 16.** The pieces outside the tiles have area exactly π in total multiples, angles between π/(13R_1) and 2π/(15R_1); the points of modulus R_1−5 are ≥ 0.14 apart. Points of Λ, centres and outer points are 0.1-separated. Correct.
+**Lemma 16.** The area outside the tiles is a multiple of π; the pieces have opening angles between π/(13R_1) and 2π/(15R_1); the points of modulus R_1−5 are ≥ 0.14 apart. Points of Λ, centres and outer points are 0.1-separated. Correct.
 
 **(3.1), (3.2).** Submean property of log|F|, mean of |y|²/2 over D(z,1) is |z|²/2+¼. Λ depends on the profile s only, not on F; this is allowed, because (3.2) is a bound for each fixed s.
 
@@ -116,7 +116,7 @@ All runs are Markov chains (random blocks of Taylor coefficients, with moves tha
 | 2 | 4.5 | 4.089 ± 0.052 | 4.142 | 0.814 ± 0.007 | 0.711 |
 | 3 | 4.5 | 5.599 ± 0.064 | 5.712 | 0.986 ± 0.007 | 0.871 |
 
-The identity E|F̂|² = τ holds within the errors except near s = −2/π = −0.637, where the deviation decreases with ϱ (at s = −0.6: 0.116 for ϱ = 4.5, 0.098 for ϱ = 7). The bounds of Theorems 4(b) and 7 hold in all cases, and p'(s)−½log⟨|F̂|²⟩ increases in s through all eleven values (from −0.29 to 0.13), as the convexity of p−p_G requires (`predict.py`, `out_predict.txt`). Integration gives p(−2/π) ≈ 0.36 (not a rigorous value; Theorem 7 gives ≥ 1/π).
+The identity E|F̂|² = τ holds up to 2 per cent for s > 0 and up to 0.02 for −0.5 ≤ s < 0; the deviations go towards the value 1 outside the disc, as expected for a finite radius. Near s = −2/π = −0.637 the deviation is larger and decreases with ϱ (at s = −0.6: 0.116 for ϱ = 4.5, 0.098 for ϱ = 7, limit 0.058). The bounds of Theorems 4(b) and 7 hold in all cases, and p'(s)−½log⟨|F̂|²⟩ increases in s through all eleven values (from −0.29 to 0.13), as the convexity of p−p_G requires (`predict.py`, `out_predict.txt`). Integration gives p(−2/π) ≈ 0.36 (not a rigorous value; Theorem 7 gives ≥ 1/π).
 
 **(b) Localisation formula** (`local_check.py`, `out_local.txt`). h(x) = (1−|x|²)⁴ on the unit disc, A_+ = 16, A_− = 4, law ∝ exp(θr²n̄(r,h)). Prediction: E_θ n̄ → P'(θ) = ∫(Δh/2π)p'(θΔh/2π)dA, computed from the table above.
 
@@ -125,7 +125,7 @@ The identity E|F̂|² = τ holds within the errors except near s = −2/π = −
 | 0.225 (critical value 0.25) | 0.287 ± 0.013 | 0.446 ± 0.012 | 0.480 ± 0.016 | 0.57 ± 0.07 | 0.556 |
 | −0.8 (critical value −1) | −0.689 ± 0.012 | −0.871 ± 0.009 | −0.931 ± 0.005 | −1.09 ± 0.03 | −1.045 |
 
-The approach is of order 1/r. For comparison, the exact variance: r²Var n̄ = 1.150 (r = 4), 1.498 (r = 8), limit 1.648. The Gaussian (linear response) values at these two θ would be 0.371 and −1.319, so the data distinguish the formula from linear response, in both directions.
+The approach is of order 1/r (larger radii were not finished; they are not needed). For comparison, the exact variance (`variance_exact.py`): r²Var n̄ = 1.150 (r = 4), 1.498 (r = 8), limit 1.648. The Gaussian (linear response) values at these two θ would be 0.371 and −1.319, so the data distinguish the formula from linear response, in both directions.
 
 **(c) Lemma 16** (`gram_admissible.py`): for random and for clustered admissible sets n^{−2}log det Γ ≥ −1.12 for all sizes tried; no decay with n.
 
@@ -133,93 +133,131 @@ The approach is of order 1/r. For comparison, the exact variance: r²Var n̄ = 1
 
 ## 6. Solved or partial?
 
-**The four earlier regimes and Theorem 2 fit together without a gap.** *Corollary (mine; immediate from the results on the sheet).* Put R_±(r,t) = r²J(±t/r) for t ≤ r² and R_±(r,t) = r⁴J_{±h}(t/r³) for t > r², J_{±h} the function of the regime t = cr³. If t = t(r) → ∞ and, in the case M_± = 0, limsup t/r³ < ‖h‖_{L¹}/π, then
- log P{±r n̄(r,h) > t} = −(1+o(1)) R_±(r,t) as r → ∞.
-*Proof.* Pass to subsequences with t/r → κ ∈ [0,∞] and t/r³ → c ∈ [0,∞]. κ = 0: the result of N077 and J(±κ) ~ κ²/(2σ²‖Δh‖²). 0 < κ < ∞: Theorem 2, monotonicity in t, continuity of J. κ = ∞, c = 0: both formulas for R_± are ~ 4rt/A_±, by J(±κ) ~ 4κ/A_± and J_{±h}(c) ~ 4c/A_±. 0 < c < ∞: the theorem for t = cr³. c = ∞ (then M_± > 0): J_{±h}(c) ~ c²/(2M_±²)·log c. ∎
+**The four earlier regimes and Theorem 2 fit together without a gap.** I proved this for the first version of this report by passing to subsequences with t/r → κ and t/r³ → c; it is now Corollary 9 of `constructor_A3.md`, with the same proof: put 𝓡_±(r,t) = r²J(±t/r) for t ≤ r² and 𝓡_±(r,t) = r⁴J_{±h}(t/r³) for t > r²; then log P{±r n̄(r,h) > t} = −(1+o(1))𝓡_±(r,t), uniformly for t ≥ t_0, r ≥ r_0 (for ±h ≤ 0: up to t ≤ (1−ϵ)r³‖h‖_{L¹}/π).
 
 **Recommendation: solved.** Reasons.
-- The source asks no precise question. It says that there are "no results about large or huge deviations … when t is comparable or much larger than r". The sheet's restatement asks for "the order of magnitude, and ideally the exact asymptotics (rate function)". The limit now exists in every regime, and its value is given.
+- The source asks no precise question. It says that there are "no results about large or huge deviations … when t is comparable or much larger than r". The sheet's restatement asks for "the order of magnitude, and ideally the exact asymptotics (rate function)". The limit now exists in every regime, its value is given, and one formula covers all t.
 - The only part that is not explicit at t ≍ r is one universal function p of one real variable, which does not depend on h. It is the free energy of the field log|F| and plays the same role as the pressure in the large deviation principles of statistical mechanics. A closed formula was not asked for and is not to be expected.
-- What is known on p: domain, convexity, p(0) = p'(0) = 0, p''(0) in the sense of F4, boundedness at −2/π, p' → −∞ there. This is enough for the slope, for the presence of the linear part, and for both limits κ → 0 and κ → ∞.
+- What is known on p: its domain, p = p_G + (convex function with minimum 0 at s = 0) with an explicit p_G, boundedness at −2/π, p' → −∞ there, and the behaviour at 0. This is enough for the slope, for the presence of the linear part, for J ∈ C¹, and for both limits κ → 0 and κ → ∞.
 
-What stays open, and should be said on the sheet: a closed formula or numerical values for p; differentiability of p; the behaviour of the zeros conditioned on the deviation; the degenerate case of F1.
+What stays open, and should be said on the sheet: a closed formula or numerical values for p; differentiability of p; finiteness of κ_± if ∓Δh has degenerate maxima; the behaviour of the zeros conditioned on the deviation; the degenerate end point of F1 for general h.
 
 *If one insists on an explicit rate function, the status would be partial. I do not recommend this reading, because the source and the sheet do not ask for it.*
 
-## 7. Accepted text for the sheet
+## 7. Accepted text for the sheet (all parts, including `constructor_A3.md`)
 
 *Head:*
 ```latex
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the exact first-order asymptotics of
-$\log\P\{\pm r\,\bar n(r,h)>t\}$ are known in all regimes $t\gtrsim r$ (and, by problem N077, for $t\ll r$). For $t=\kappa r$ with fixed
-$\kappa>0$ the limit of $r^{-2}\log\P$ exists; it is the Legendre transform of $\theta\mapsto\int_\C p(\theta\Delta h/2\pi)\,dA$, where $p$ is a universal
-function of one variable (the free energy of $\log|F|$), for which no closed formula is known.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: for every real $h\in C^2_0$ the asymptotics of
+$\log\P\{\pm r\,\bar n(r,h)>t\}$ are known to first order for all $t\ge t_0$, uniformly in $t$. Let $A_+=\max(-\Delta h)$, $A_-=\max\Delta h$, $M_\pm=\max(\pm h)$.
+For $t=\kappa r$ with fixed $\kappa>0$ the value is $-J(\pm\kappa)\,r^2$, where $J$ is the Legendre transform of $\theta\mapsto\int_\C p(\theta\Delta h/2\pi)\,dA$ and $p$
+is a universal function of one variable, the free energy of $\log|F|$, for which no closed formula is known (fourth pass, December 2026). For $r\ll t\ll r^3$ it is
+$-4rt/A_\pm$; for $t=cr^3$ it is $-J_{\pm h}(c)\,r^4$, the value of a convex variational problem of obstacle type; for $t\gg r^3$ it is
+$-\frac{t^2}{2M_\pm^2r^2}\log\frac t{r^3}$ if $M_\pm>0$. For $t\ll r$ the asymptotics are Gaussian (problem N077). One case is excluded: $\pm h\le0$ and $t$ close to the
+largest possible value $\frac{r^3}\pi\|h\|_{L^1}$.
 ```
 *Theorems (section "Our progress"):*
 ```latex
 Let $\bar U(z)=\log|F(z)|-\frac12|z|^2+\frac\gamma2$ ($\gamma$ is Euler's constant); its law is invariant under translations and $\E\bar U=0$.
 \begin{theorem*}[free energy]
-For every real $s$ the limit $p(s)=\lim_{L\to\infty}L^{-2}\log\E\exp\bigl(s\int_{[0,L]^2}\bar U\,dA\bigr)\in[0,\infty]$ exists. It is finite
-for $s\ge-\frac2\pi$ and infinite for $s<-\frac2\pi$. On $[-\frac2\pi,\infty)$ it is convex and continuous, $p(0)=p'(0)=0$, and
-$p'_\pm(s)\le\frac12\log\bigl(1+\frac{\pi s}2\bigr)+\frac\gamma2$ for $-\frac2\pi<s<0$; so $p'(s)\to-\infty$ as $s\downarrow-\frac2\pi$.
+For every real $s$ the limit $p(s)=\lim_{L\to\infty}L^{-2}\log\E\exp\bigl(s\int_{[0,L]^2}\bar U\,dA\bigr)\in[0,\infty]$ exists. It is finite for
+$s\ge-\frac2\pi$ and infinite for $s<-\frac2\pi$. With $\tau=1+\frac{\pi s}2$, the function $p(s)-\frac1\pi(\tau\log\tau-\tau+1)$ is convex and continuous on
+$[-\frac2\pi,\infty)$, and it has its minimum, $0$, at $s=0$. In particular $p$ is strictly convex, $p(0)=p'(0)=0$, and the one-sided derivatives of $p$ are
+$\le\frac12\log(1+\frac{\pi s}2)$ for $-\frac2\pi<s<0$ and $\ge\frac12\log(1+\frac{\pi s}2)$ for $s>0$.
 \end{theorem*}
 \begin{theorem*}[large deviations, $t=\kappa r$]
 Let $h\in C^2_0$ be real, $h\not\equiv0$, and $P(\theta)=\int_\C p\bigl(\frac{\theta\,\Delta h}{2\pi}\bigr)dA$; this is finite exactly for
 $-\frac4{A_-}\le\theta\le\frac4{A_+}$. Then $\bar n(r,h)$ satisfies the large deviation principle on $\R$ with speed $r^2$ and rate function
-$J(\kappa)=\sup_\theta(\theta\kappa-P(\theta))$. In particular, for every $\kappa>0$,
+$J(\kappa)=\max_\theta(\theta\kappa-P(\theta))$. In particular, for every $\kappa>0$,
 \[
-\lim_{r\to\infty}r^{-2}\log\P\{\pm r\,\bar n(r,h)>\kappa r\}=-J(\pm\kappa).
+\lim_{r\to\infty}r^{-2}\log\P\{\pm r\,\bar n(r,h)>\kappa r\}=\lim_{r\to\infty}r^{-2}\log\P\{\pm r\,\bar n(r,h)\ge\kappa r\}=-J(\pm\kappa).
 \]
-$J$ is finite, convex and continuous, $J(0)=0$, and $J$ is strictly monotone on each half-line. Moreover
-$J(\pm\kappa)\sim\kappa^2/(2\sigma^2\|\Delta h\|_{L^2}^2)$ as $\kappa\to0$ and $J(\pm\kappa)=\frac{4\kappa}{A_\pm}-P(\pm\frac4{A_\pm})+o(1)$ as $\kappa\to\infty$.
+$J$ is convex and continuously differentiable, $J(0)=J'(0)=0$, and $J$ is strictly monotone on each half-line. Moreover
+\begin{gather*}
+J(\pm\kappa)\sim\frac{\kappa^2}{2\sigma^2\|\Delta h\|_{L^2}^2}\quad(\kappa\to0),\qquad
+J(\pm\kappa)=\frac{4\kappa}{A_\pm}-P\Bigl(\pm\frac4{A_\pm}\Bigr)+o(1)\quad(\kappa\to\infty),\\
+J(\kappa)\le\max_{-4/A_-\le\theta\le4/A_+}\Bigl(\theta\kappa-\frac1\pi\int_\C\Bigl(1+\frac{\theta\Delta h}4\Bigr)\log\Bigl(1+\frac{\theta\Delta h}4\Bigr)dA\Bigr).
+\end{gather*}
 \end{theorem*}
 \begin{theorem*}[linear part]
-Let $\kappa_+\in(0,\infty]$ be the left derivative of $P$ at $\frac4{A_+}$. Then $J(\kappa)=\frac{4\kappa}{A_+}-P(\frac4{A_+})$ if and only if
-$\kappa\ge\kappa_+$ \textup($\kappa>0$\textup). If $|\{-\Delta h\ge A_+-\tau\}|\le C\tau$ for small $\tau>0$, then $\kappa_+<\infty$; this holds if $h\in C^4$ and all
-maximum points of $-\Delta h$ are non-degenerate. If $-\Delta h=A_+$ on a set of positive measure, then $\kappa_+=\infty$. For lower deviations
-replace $h$ by $-h$.
+Let $\kappa_+\in(0,\infty]$ be the left derivative of $P$ at $\frac4{A_+}$. For $\kappa>0$, $J'(\kappa)=\frac4{A_+}$ if and only if $\kappa\ge\kappa_+$; so
+$J(\kappa)=\frac{4\kappa}{A_+}-P(\frac4{A_+})$ for $\kappa\ge\kappa_+$. One has $\kappa_+\ge\frac1{4\pi}\int_\C\Delta h\,\log(1+\frac{\Delta h}{A_+})\,dA>0$. If
+$|\{-\Delta h\ge A_+-\delta\}|\le C\delta$ for small $\delta>0$, then $\kappa_+<\infty$; this holds if $h\in C^4$ and all maximum points of $-\Delta h$ are
+non-degenerate. If $-\Delta h=A_+$ on a set of positive measure, then $\kappa_+=\infty$. For lower deviations replace $h$ by $-h$.
 \end{theorem*}
 \noindent\emph{Interpretation} (not proved as a statement on the conditioned field): for $\kappa\le\kappa_+$ the deviation is spread over the support of
 $\Delta h$; beyond $\kappa_+$ the excess is produced by one region of area $o(r^2)$ near a maximum point of $-\Delta h$ in which $|F|$ is very small.
-\begin{corollary*}[all regimes]
-Let $R_\pm(r,t)=r^2J(\pm t/r)$ for $t\le r^2$ and $R_\pm(r,t)=r^4J_{\pm h}(t/r^3)$ for $t>r^2$. If $t=t(r)\to\infty$ as $r\to\infty$ and, in the case
-$M_\pm=0$, $\limsup t/r^3<\frac1\pi\|h\|_{L^1}$, then $\log\P\{\pm r\,\bar n(r,h)>t\}=-(1+o(1))R_\pm(r,t)$.
-\end{corollary*}
+\begin{theorem*}[one formula for all $t$]
+Let $J_h$ be the function in the theorem on macroscopic deviations below. Put $R_\pm(r,t)=r^2J(\pm t/r)$ for $0<t\le r^2$ and $R_\pm(r,t)=r^4J_{\pm h}(t/r^3)$ for $t>r^2$. For every $\varepsilon>0$ there are $r_0,t_0$ such that
+\[
+\bigl|\log\P\{\pm r\,\bar n(r,h)>t\}+R_\pm(r,t)\bigr|\le\varepsilon R_\pm(r,t)\qquad\text{for all }r\ge r_0,\ t\ge t_0;
+\]
+if $M_\pm=0$, this holds for $t_0\le t\le(1-\varepsilon)\frac{r^3}\pi\|h\|_{L^1}$, and the probability is $0$ for $t\ge\frac{r^3}\pi\|h\|_{L^1}$.
+\end{theorem*}
+\noindent\emph{Less smooth $h$.} Let $h$ be bounded, Borel, with compact support and not a.e.\ zero. If $\Delta h$ is an integrable function with
+$A_+=\operatorname{ess\,sup}(-\Delta h)<\infty$ and $\int(\Delta h)_+\log(2+(\Delta h)_+)\,dA<\infty$, then $r^{-2}\log\P\{r\,\bar n(r,h)>\kappa r\}\to-J(\kappa)$ for all $\kappa>0$, with
+the same formula (maximum over $0\le\theta\le4/A_+$). In all other cases $r^{-2}\log\P\{r\,\bar n(r,h)>\kappa r\}\to0$ for every $\kappa>0$ (example: the indicator function of a disc).
 ```
 *Main steps of the proof:*
 ```latex
-Write $\hat F(z)=F(z)e^{-|z|^2/2}$, $g=\Delta h$, $\psi_\varepsilon(v)=\frac12\log(|v|^2+\varepsilon^2)$; then $2\pi r^2\bar n(r,h)=\int g(z/r)\log|\hat F|\,dA$.
-(1) \emph{Negative exponents.} $(x+\varepsilon^2)^{-\beta}$ is a mixture of exponentials $e^{-ux}$, and $\E e^{-\sum u_i|V_i|^2}=\det(1+M)^{-1}$ for complex
-Gaussian $V$. By Fischer's inequality $\E e^{s\int_{A\cup B}\psi_\varepsilon(\hat F)}\ge\E e^{s\int_A\psi_\varepsilon(\hat F)}\,\E e^{s\int_B\psi_\varepsilon(\hat F)}$ for $s<0$, disjoint $A,B$ and
-$\varepsilon\ge0$ $(\psi_0=\log|\cdot|)$. So the free energy $p_\varepsilon(s)$ of $\psi_\varepsilon$ is a supremum over $L$, and $p_\varepsilon(s)\uparrow p(s)$ as $\varepsilon\downarrow0$.
-(2) \emph{The critical value.} For $s<-\frac2\pi$ let the first $\varrho^2+O(\varrho^{3/2})$ Taylor coefficients be of size $e^{-\varrho}$: the cost is $2\varrho^3$, the gain
-$\pi|s|\varrho^3$. For $s=-(1-\epsilon)\frac2\pi$ average over the shifts of a lattice with four points in each cell of area $\pi$. The probability that $|\hat F|\le e^{-s_z}$ at
-one chosen point per cell is at most $e^{Cn^2-2\sum s_z}$ ($n^2$ cells), because the determinant of the covariance matrix is at least $e^{-Cn^2}$ (Vandermonde
-determinant and the energy of a neutral system). The choice of the points gives a further factor $e^{-c\sum|s_z-s_{z'}|}$ over neighbours, so the sum over all
-profiles is at most $e^{Cn^2}/\epsilon$, and $p$ stays bounded. The bound for $p'$ comes from the scaling of the first $\varrho^2$ coefficients: under the law with density
-proportional to $e^{s\int_{|z|<\varrho}\bar U}$ the mean of $|\hat F|^2$ over the disc is at most $1+\frac{\pi s}2+o(1)$; then use Jensen's inequality.
-(3) \emph{Regularized functionals.} For $\varepsilon>0$ the field in disjoint squares of side $\ell$ is replaced by independent fields built from the white noise in these
-squares, with an error whose exponential moments are $e^{O(r^2/\ell)}$. Hence $S_r=\int[g_+(z/r)\psi_{\varepsilon_1}(\hat F)-g_-(z/r)\psi_{\varepsilon_2}(\hat F)]dA$ satisfies a large deviation
-principle whose rate function is the Legendre transform of a function that is finite on all of $\R$.
-(4) \emph{Lower bound.} If $F'$ is an independent copy, $(F+\eta F')/\sqrt{1+\eta^2}$ has the law of $F$. Given $F$, the conditional mean of its statistic is at least $S_r-\tau r^2$
-($\varepsilon_1\ll\eta=\varepsilon_2\ll1$) and its conditional variance is $O(r^4)$; so $\P\{2\pi r^2\bar n>xr^2\}\ge c_\tau\P\{S_r>(x+2\tau)r^2\}$. Let $\varepsilon_i\to0$. As the rate functions in (3) are
-finite everywhere, this also covers the linear part.
-(5) \emph{Upper bound.} By the Poisson--Jensen formula $\log|\hat F|$ may be replaced by $\psi_\sigma(\hat F)$, $\sigma=e^{-r^{1.2}}$, off an event of probability $e^{-r^{2.3}}$. Squares of side
-$r^{0.9}$ that are separated by corridors of width $r^{0.7}$ are independent up to negligible errors, and in each square the exponential moment is at most
-$e^{(p(s)+o(1))|Q|}$, for $s<0$ by (1) and for $s>0$ by the comparison in (4).
+Write $\hat F(z)=F(z)e^{-|z|^2/2}$, $g=\Delta h$, $\psi_\varepsilon(v)=\frac12\log(|v|^2+\varepsilon^2)+\frac\gamma2$; then $\bar U=\psi_0(\hat F)$ and
+$2\pi r^2\bar n(r,h)=\int g(z/r)\,\bar U\,dA$. For bounded $w\ge0$ with bounded support let $\Phi(w)=\log\E\exp(-\int w\,\bar U\,dA)\in[0,\infty]$.
+
+(1) \emph{Two inequalities.} For $0\le w\le w'$ and $a,b\ge0$ (bounded, with bounded supports)
+\[
+\Phi(w)+\Phi(w'+a)\ge\Phi(w')+\Phi(w+a),\qquad
+\E e^{\int(b-w)\bar U\,dA}\le\E e^{\int b\,\bar U\,dA}\;\E e^{-\int w\,\bar U\,dA}.
+\]
+It suffices to consider finitely many values $V_i=\hat F(z_i)$ and $\psi_\varepsilon$, $\varepsilon>0$, in place of $\psi_0$. The function $(|v|^2+\varepsilon^2)^{-\beta/2}$ is a mixture of the functions
+$e^{-u(|v|^2+\varepsilon^2)}$, $u>0$. Under the density proportional to $e^{-\sum u_i|V_i|^2}$ the vector $V$ is again Gaussian, with a covariance matrix $\Gamma_u\le\Gamma$. Since
+$\partial_{u_i}\partial_{u_j}\log\E e^{-\sum u_i|V_i|^2}=|(\Gamma_u)_{ij}|^2\ge0$, the mixing variables $u_i$ have a log-supermodular joint density, and by the FKG inequality
+$\partial_{w_i}\partial_{w_j}\Phi=\frac14\operatorname{Cov}(\log u_i,\log u_j)\ge0$; this is the first inequality. For the second, $V=V'+Y$ in law, where $V'$ has covariance $\Gamma_u$ and $Y$ is
+independent and circular; as $\psi_\varepsilon$ is subharmonic, Jensen's inequality gives $\E e^{\sum b_i\psi_\varepsilon(V_i)}\ge\E e^{\sum b_i\psi_\varepsilon(V_i')}$.
+
+(2) \emph{Free energy for $s<0$.} By (1), $\E e^{s\int_A\psi_\varepsilon(\hat F)}$ is supermultiplicative in $A$ for every $\varepsilon\ge0$. So the free energy $p_\varepsilon(s)$ of $\psi_\varepsilon$ is a supremum over $L$,
+and $p_\varepsilon(s)\uparrow p(s)$ as $\varepsilon\downarrow0$. For $s<-\frac2\pi$ let the first $\varrho^2+O(\varrho^{3/2})$ Taylor coefficients be of size $e^{-\varrho}$: the cost is $2\varrho^3$, the gain $\pi|s|\varrho^3$, so
+$p(s)=\infty$. For $s=-(1-\epsilon)\frac2\pi$ average over the shifts of a lattice with four points in each cell of area $\pi$. The probability that $|\hat F|\le e^{-s_z}$ at one chosen
+point $z$ of each cell is at most $e^{Cn^2-2\sum s_z}$ ($n^2$ cells), because the determinant of the covariance matrix is at least $e^{-Cn^2}$ (Vandermonde determinant and the
+energy of a neutral system). The freedom in the choice of the points gives a further factor $e^{-c\sum|s_z-s_{z'}|}$ over neighbours, so the sum over all profiles is at most
+$e^{Cn^2}/\epsilon$, and $p$ stays bounded as $\epsilon\to0$.
+
+(3) \emph{Regularized functionals.} For $\varepsilon>0$ the field in disjoint squares of side $\ell$ is replaced by independent fields built from the white noise in these squares, with an
+error whose exponential moments are $e^{O(r^2/\ell)}$. Hence $S_r=\int[g_+(z/r)\psi_{\varepsilon_1}(\hat F)-g_-(z/r)\psi_{\varepsilon_2}(\hat F)]dA$ satisfies a large deviation principle whose rate function is
+the Legendre transform of a function that is finite on all of $\R$.
+
+(4) \emph{Lower bound.} If $F'$ is an independent copy, $(F+\eta F')/\sqrt{1+\eta^2}$ has the law of $F$. Given $F$, the conditional mean of its statistic is at least $S_r-\delta r^2$
+$(\varepsilon_1\ll\eta=\varepsilon_2\ll1)$ and its conditional variance is $O(r^4)$; so $\P\{2\pi r^2\bar n>xr^2\}\ge c_\delta\P\{S_r>(x+2\delta)r^2\}$. Let $\varepsilon_i\to0$. As the rate functions in (3) are
+finite everywhere, this also covers the linear part. The same device gives $p_\varepsilon(s)\to p(s)$ for $s>0$.
+
+(5) \emph{Upper bound.} Let $0<\theta'=\frac\theta{2\pi}<\frac2{\pi A_+}$. By the second inequality in (1), $\E e^{\theta r^2\bar n(r,h)}$ is at most the product of the exponential moments of the parts with $g_+$ and
+$g_-$. For the first part use $\bar U\le\psi_\varepsilon(\hat F)$ and (3). For the second let $w=\theta'g_-\le\beta<\frac2\pi$, let $Q$ be a square that contains its support, and let $\beta_1<\dots<\beta_m=\beta$ be equidistant levels and
+$E_j=\{\beta_{j-1}<w\le\beta_j\}$. Add the functions $\beta_j\mathbf 1_{rE_j}$ in the order $j=1,\dots,m$. By the first inequality in (1) the increment of $\Phi$ in step $j$ is at most its increment
+when $\beta_j\mathbf 1_{rE_j}$ is added to $\beta_j\mathbf 1_{r(Q\setminus E_j)}$. By (2) the latter is $r^2|E_j|\,p(-\beta_j)+o(r^2)$. So $\Phi(w(\cdot/r))\le r^2\int p(-w)\,dA+o(r^2)$ as $m\to\infty$, and
+$\limsup r^{-2}\log\E e^{\theta r^2\bar n(r,h)}\le P(\theta)$; now use Markov's inequality.
+
+(6) \emph{The explicit part of $p$.} Let $D$ be a disc of radius $\varrho$ and $n\approx\varrho^2$. If $(\zeta_k)_{k<n}=\rho\,G$ with $\rho^2=\frac1n\sum_{k<n}|\zeta_k|^2$, then $\rho$ and $G$ are independent,
+$\log\E\rho^{s|D|}=|D|\bigl(\frac1\pi(\tau\log\tau-\tau+1)+o(1)\bigr)$, and the other factor is the exponential moment of a linear functional, which is log-convex in $s$. (The proof uses the scaling
+$\zeta_k\mapsto e^a\zeta_k$, $k<n$, and the Gibbs variational principle, which also takes care of the coefficients with $k\ge n$.) The statements on $J'$ and $\kappa_+$ follow by convex duality.
+
+(7) \emph{All $t$.} If the formula failed for a sequence $(r_j,t_j)$ with $r_j,t_j\to\infty$, pass to a subsequence along which $t_j/r_j$ and $t_j/r_j^3$ converge in $[0,\infty]$; each of the five cases
+($t\ll r$, $t\asymp r$, $r\ll t\ll r^3$, $t\asymp r^3$, $t\gg r^3$) is covered by one of the theorems, and $r^2J(t/r)$ and $r^4J_h(t/r^3)$ are both asymptotic to $4rt/A_+$ for $r\ll t\ll r^3$.
 ```
 *Credit and open points:*
 ```latex
 \emph{Credit.} The order $r^2$, the slope $4/A_\pm$ and the threshold are from the first pass; the asymptotics as $\kappa\to0$ are from problem N077. Large deviations of
-additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV85}; for quadratic functionals linear parts of the rate function,
-in cases where the limit of the exponential moments is not steep, are known \cite{BD97,BGR97}. The theorems above are new as far as we can tell. \emph{Still open:} a closed formula for $p$; differentiability of $p$; the
-behaviour of the zeros conditioned on the deviation; and, if $\pm h\le0$, the case $t/r^3\to\frac1\pi\|h\|_{L^1}$, where the event approaches a hole event.
+additive functionals of stationary Gaussian processes go back to Donsker and Varadhan \cite{DV85}; for quadratic functionals linear parts of the rate function, in cases
+where the limit of the exponential moments is not steep, are known \cite{BD97,BGR97}. For finite Gaussian vectors and negative exponents the first inequality in (1) with $w=0$ is due to
+Wei \cite{Wei14}; the second one is the complex form of an inequality of Lan, Ouimet and Sun \cite{LOS25}. The first inequality in (1) rests on the FKG inequality \cite{FKG71}.
+The theorems above are new as far as we can tell.
+
+\emph{Still open:} a closed formula for $p$; differentiability of $p$; whether $\kappa_+<\infty$ when $-\Delta h$ has degenerate maxima; the behaviour of the zeros conditioned on the
+deviation; and, if $\pm h\le0$, the case $t/r^3\to\frac1\pi\|h\|_{L^1}$, where the event approaches the hole event for the set $\{h\ne0\}$ and the answer depends on the regularity of its boundary.
 ```
 Do not write "explicit rate function", and do not write that one well "carries" the excess without the word interpretation.
 
 ## 8. Novelty
 
-**New as far as I can tell:** the existence of the limit at t = κr, its value, the domain of p, the bound for p', the variational form, and the dichotomy κ_c < ∞ or κ_c = ∞.
+**New as far as I can tell:** the existence of the limit at t = κr, its value, the domain of p, the convexity of p−p_G, the variational form, the dichotomy κ_c < ∞ or κ_c = ∞, the criterion for bounded h, and the uniform formula for all t. For the inequalities of Lemma 18 see `audit_hostile_A3.md`, Section 6.
 
 *Searched, 22 December 2026.* arXiv: 22 queries (Gaussian entire function, 24 items, all titles; Gaussian analytic functions with large deviations; linear statistics of zeros with large or moderate deviations; hole probability; overcrowding; Bargmann–Fock; functionals of stationary Gaussian processes; one-component plasma). Works citing the source and its neighbours, by title: Nazarov–Sodin 2010 (48), Nazarov–Sodin on normality (70), Nazarov–Sodin–Volberg 2008 (42), Krishnapur 2006 (50), Tsirelson 2008 (10) and 2019 (1), the survey of Ghosh and Nishry (31), Nishry–Wennman (16). Three web searches. One large citation index was not available (request limit).
 
@@ -232,9 +270,14 @@ Bibliography for the sheet:
 \bibitem{DV85} M.~D.~Donsker, S.~R.~S.~Varadhan, \emph{Large deviations for stationary Gaussian processes}, Comm.\ Math.\ Phys.\ \textbf{97} (1985), 187--210, DOI 10.1007/BF01206186.
 \bibitem{BD97} W.~Bryc, A.~Dembo, \emph{Large deviations for quadratic functionals of Gaussian processes}, J.\ Theoret.\ Probab.\ \textbf{10} (1997), 307--332, DOI 10.1023/A:1022656331883.
 \bibitem{BGR97} B.~Bercu, F.~Gamboa, A.~Rouault, \emph{Large deviations for quadratic forms of stationary Gaussian processes}, Stochastic Process.\ Appl.\ \textbf{71} (1997), 75--90, DOI 10.1016/S0304-4149(97)00071-9.
+\bibitem{FKG71} C.~M.~Fortuin, P.~W.~Kasteleyn, J.~Ginibre, \emph{Correlation inequalities on some partially ordered sets}, Comm.\ Math.\ Phys.\ \textbf{22} (1971), 89--103, DOI 10.1007/BF01651330. For densities on $\R^N$: C.~J.~Preston, ibid.\ \textbf{36} (1974), 233--241; S.~Karlin, Y.~Rinott, J.\ Multivariate Anal.\ \textbf{10} (1980), 467--498.
+\bibitem{Wei14} A.~Wei, \emph{Representations of the absolute value function and applications in Gaussian estimates}, J.\ Theoret.\ Probab.\ \textbf{27} (2014), 1059--1070, DOI 10.1007/s10959-013-0486-z.
+\bibitem{LOS25} G.~Lan, F.~Ouimet, W.~Sun, \emph{Results related to the Gaussian product inequality conjecture for mixed-sign exponents in arbitrary dimension}, preprint (2025), arXiv:2505.09976.
 ```
 
 ## 9. Not checked
 - The earlier regimes (t ≪ r, r ≪ t ≪ r³, t = cr³, t ≫ r³): taken from the sheet, where they are recorded as verified.
-- The interpolation theorem of Seip and Wallstén; by O2 it is not needed.
+- The interpolation theorem of Seip and Wallstén; by O2 (and `constructor_A3.md`, Section 9) it is not needed for the new theorems.
 - Heuristic item 5 of Section 12 of A (superseded by Theorem 4 and Corollary 5).
+
+Final version: Tuesday, 22 December 2026, 03:06 PT.

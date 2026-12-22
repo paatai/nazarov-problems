@@ -25,3 +25,5 @@ for amp in amps:
 pr.set(c); pr2 = Pair(H, d, y0, pr.kap, pr.s0, J=J, ng=ng+50, nq=nq+40); rng = np.random.default_rng(5); xr = rng.uniform(x0, 1, 25)
 def Ms(c): pr2.set(c); return np.array([pr2.M(x, pr2.tau(x)) for x in xr])
 m1, m2, m3 = Ms(0*c), Ms(c), Ms(c*(1+.3*np.cos(np.arange(J)))); print('25 random directions, finer quadrature: max|M_{K_2}-M_{K_1}| = %.1e; with zeta changed by 30%%: %.1e; max|H_2-H_1| = %.2e' % (np.abs(m2-m1).max(), np.abs(m3-m1).max(), max(np.abs(pr.tab[s][3]).max() for s in (1, -1))))
+dq = {s: pr.tab[s][1] for s in (1, -1)}; k = {s: int(np.argmax(np.abs(dq[s]))) for s in (1, -1)}
+print('change of q: max|q_2-q_1| = %.2e at y=%.4f (upper side), %.2e at y=%.4f (lower side); nu(y0)-1 = %.2e' % (np.abs(dq[1]).max(), pr.g[k[1]], np.abs(dq[-1]).max(), -pr.g[k[-1]], pr.L.T_nu(y0)[1]-1))

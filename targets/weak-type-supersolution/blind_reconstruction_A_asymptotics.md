@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): leading asymptotics of the weighted weak-type constant (N027, source (b))
 
-**FIRST COMPLETE VERSION, 22 December 2026, 03:00 PT.** Written from `blind_statements_A_asymptotics.md` alone. No other file of the target folder was opened. The literature was not searched before the proofs were written.
+**FINAL VERSION, 22 December 2026, @@TIME@@ PT.** Written from `blind_statements_A_asymptotics.md` alone. No other file of the target folder was opened. The proofs were written down (first complete version 02:57 PT) before the literature was searched (03:03–03:05 PT).
 
 ## 0. Verdicts
 
@@ -10,10 +10,10 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | Theorem A, lower bound: liminf C(Q)/(Q log Q) ≥ 4/(8−e), also for C_±, C^{(2)}, C^{(2)}_± | **VALID** | Section 2 |
 | Theorem A, upper bound: limsup C(Q)/(Q log Q) ≤ 4/(8−e), also for C_±, C^{(2)}, C^{(2)}_± | **VALID** | Section 3 |
-| Theorem B, existence for θ > 4/(8−e) | **VALID** (with C_θ = 0; B is the Bellman function itself, not an explicit formula) | Section 4 |
+| Theorem B, existence for θ > 4/(8−e) | **VALID** (even with C_θ = 0; here B is the Bellman function itself; the explicit formula mentioned in the statement is not given there, so it was not checked) | Section 4 |
 | Theorem B, non-existence for θ < 4/(8−e) | **VALID** | Section 4 |
 
-No correction of the statements is needed. Black box 2 (C_± = C) is not used. Black box 1 is used only at the end of Section 3 (with an unspecified constant), black box 3 only for the existence of T_εφ and the passage to the limit.
+No correction of the statements is needed. **Black boxes 1 and 2 are not used**: the lower bound is proved directly for ε_J = ±1, and the upper bound contains a proof of C^{(2)}(Q) = O(Q log Q). Black box 3 is used only for the existence of T_εφ and for passing to the limit.
 
 **Route in five lines.** Near a point where φ has a small mean f, the best strategies are nearly invariant under translations in λ. So the value function has the local form −κyλ + κ(c f log(1/f) + f g(y)) − f, y = w/(Qm). Concavity for fixed m means −c g'' ≥ (1+|g'|)². The only other dyadic step, in which m increases, gives g(1) ≥ g(y') − c log 2 + 1 − y'. Both are possible iff c(2−e/4) ≥ 1. Lower bound: run the extremal strategy and average over λ. Upper bound: an explicit supersolution with a cut-off at f ~ 1/(Q log Q), and a stopping argument that removes an error term.
 
@@ -31,7 +31,7 @@ For V = (F,f,λ,w,m) ∈ D_Q let 𝔹(V) be the supremum of |I|^{−1}ω{T_εφ 
 
 ## 2. The lower bound
 
-We prove liminf C_±(Q)/(Q log Q) ≥ c. Since C_± ≤ C ≤ C^{(2)} and C_± ≤ C^{(2)}_± ≤ C^{(2)}, this is enough. Let Q ≥ 3 and Λ_* := C_±(Q)/Q, finite by black box 1.
+We prove liminf C_±(Q)/(Q log Q) ≥ c. Since C_± ≤ C ≤ C^{(2)} and C_± ≤ C^{(2)}_± ≤ C^{(2)}, this is enough. Let Q ≥ 3 and Λ_* := C_±(Q)/Q; we may assume that it is finite.
 
 ### 2.1 The function p
 
@@ -65,7 +65,7 @@ U(f,λ,y) := −yλ + c f log(ŷ/f) − fŷ,  and U(0,λ,y) := −yλ for all y 
 
 **Lemma 2.** (J*) U(f,λ,1) = ½U(2f,λ+f,c/2) + ½U(0,λ−f,μ). (II*) U(f,λ,y) = K^{−1}U(Kf,λ−(K−1)f,Ky) if Ky ≤ c. (S*) U(f,λ,y) = π_1U(r_1f,λ−(1−r_1)f,1)+π_2U(r_2f,λ+(r_2−1)f,c) for c < y < 1. (II**) For 0 < δ < 1−c and K = 1+δ/c: U(f,λ,c) = K^{−1}U(Kf,λ−(K−1)f,c+δ) + d_δ f, d_δ := c log((c+δ)/(c−δ)) − 2δ, 0 ≤ d_δ ≤ C δ³ for δ ≤ 0.1.
 
-*Proof.* (J*) The right side is −(c/4)(λ+f)+cf log(c/(4f))−cf/2−(1−c/4)(λ−f) = −λ+f(1−c)+cf log(c/(4f)). The left side is −λ+cf log((2c−1)/f)−f(2c−1). They agree iff c log(4(2c−1)/c) = c, i.e. 4(2c−1) = ec. (II*) K^{−1}U(…) = −y(λ−(K−1)f)+cf log(y/f)−Kyf = −yλ+cf log(y/f)−fy. (S*) With ỹ = 2c−y ∈ (2c−1,c), ŷ = ỹ along the segment, and U at (rf,λ+(r−1)f,2c−rỹ) is −(2c−rỹ)(λ−f+rf)+crf log(ỹ/f)−r²fỹ, which is affine in r, because the terms r²ỹf cancel. (II**) K^{−1}U(Kf,…,c+δ) = −c(λ−(δ/c)f)+cf log((c−δ)/(Kf))−f(c−δ), and U(f,λ,c) = −cλ+cf log(c/f)−cf. The difference is cf log(cK/(c−δ))−2δf. The expansion of the logarithm gives d_δ = 2c Σ_{j≥1}(δ/c)^{2j+1}/(2j+1). ∎
+*Proof.* (J*) The right side is −(c/4)(λ+f)+cf log(c/(4f))−cf/2−(1−c/4)(λ−f) = −λ+f(1−c)+cf log(c/(4f)). The left side is −λ+cf log((2c−1)/f)−f(2c−1). They agree iff c log(4(2c−1)/c) = c, i.e. 4(2c−1) = ec. (II*) K^{−1}U(…) = −y(λ−(K−1)f)+cf log(y/f)−Kyf = −yλ+cf log(y/f)−fy. (S*) With ỹ = 2c−y ∈ (2c−1,c), ŷ = ỹ along the segment, and U at (rf,λ+(r−1)f,2c−rỹ) is −(2c−rỹ)(λ−f+rf)+crf log(ỹ/f)−r²fỹ, which is affine in r, because the terms r²ỹf cancel. (II**) As K^{−1}(c+δ) = c, K^{−1}U(Kf,…,c+δ) = −c(λ−(δ/c)f)+cf log((c−δ)/(Kf))−f(c−δ), and U(f,λ,c) = −cλ+cf log(c/f)−cf. The difference is cf log(cK/(c−δ))−2δf. The expansion of the logarithm gives d_δ = 2c Σ_{j≥1}(δ/c)^{2j+1}/(2j+1). ∎
 
 ### 2.4 The strategy
 
@@ -161,7 +161,7 @@ By Lemma 3 (c), (d) and r = f+ν ≥ ν,
 
 **Lemma 5.** (a) Φ ≥ w if M ≤ |f| ≤ 2M+1; so B̂ = min(w,Φ) for |f| ≤ 2M+1. (b) B̂ ≥ 0. (c) B̂ = w if |t| ≥ Λ. (d) If |f| < M and |t| ≤ 2Λ_1, then B̂ ≤ QF+(a+2κ(K+1))w.
 
-*Proof.* H ≥ 0. (a) Φ ≥ Q(F−|f|m)+Qm|f|/M+a(w−m) ≥ Qm. (b) Φ ≥ Q(F−|f|m)+a(w−m). (c) κψ(t) ≥ 1 and w ≥ m. (d) By (3.1) κH(|f|,y)−α|f| ≤ κH(0,y), and ν ≤ 1/Q ≤ ŷ·(1 or 2·(1/2)) gives ν ≤ ŷ, so H(0,y) ≤ (1+δ)(c_1ν log(1+ŷ/ν)+Kŷ log(1+ν/ŷ)) ≤ (1+δ)(1+K)y. ∎
+*Proof.* H ≥ 0. (a) Φ ≥ Q(F−|f|m)+Qm|f|/M+a(w−m) ≥ Qm. (b) Φ ≥ Q(F−|f|m)+a(w−m). (c) κψ(t) ≥ 1 and w ≥ m. (d) Let y = w/(Qm) ≥ 1/Q. By (3.1) κH(|f|,y)−α|f| ≤ κH(0,y). Since ŷ ≥ min(y,1/2) ≥ 1/Q ≥ ν, H(0,y) ≤ (1+δ)(c_1ν log(1+ŷ/ν)+Kŷ log(1+ν/ŷ)) ≤ (1+δ)(c_1ŷ+Kν) ≤ 2(1+K)y. ∎
 
 ### 3.2 Fixed m
 
@@ -219,19 +219,27 @@ With x = r_+/r̂ ≤ 2/C_5 we have x[1+(1+δ)(c_1 log(1/x)+C_10)] ≤ β if C_5 
 
 *Proof.* Apply Proposition 8 to the n-th generation: B̂(V_I) ≥ |I|^{−1}Σ|J|B̂(V_J) ≥ |I|^{−1}ω{|t_n| ≥ Λ} by Lemma 5 (b), (c), where t_n is t plus the n-th partial sum. If |t+T_εφ| > Λ at a point, then |t_n| ≥ Λ there for large n. Use Fatou's lemma. ∎
 
-**Removing the error term.** Let C_0 be the constant of black box 1 and Λ_1 := a^{1/2} log Q (large). Let φ, ω, ε be given, t_I = 0. Let 𝒥 be the family of maximal J ∈ 𝒟(I) with |t_J| ≥ Λ_1 or F_J ≥ m_JΛ_1/4 (F_J = ⟨|φ|ω⟩_J, m_J = ess inf_Jω); 𝒥_1 the J ∈ 𝒥 with F_J ≥ m_JΛ_1/4 and 𝒥_2 = 𝒥∖𝒥_1. Outside ⋃𝒥, |T_εφ| ≤ Λ_1 < Λ. For J ∈ 𝒥_1, ω(J) ≤ Qm_J|J| ≤ (4Q/Λ_1)F_J|J|. Let J ∈ 𝒥_2. Then J ≠ I, and its parent J' has |t_{J'}| < Λ_1 and |f_{J'}| ≤ F_{J'}/m_{J'} < Λ_1/4; also |f_J| < Λ_1/4. So |t_J−t_{J'}| ≤ |f_J−f_{J'}| < Λ_1/2 and |t_J| < 2Λ_1. By Corollary 9 on J and Lemma 5 (d) (if |f_J| ≥ M, then F_J ≥ Mm_J ≥ m_J ≥ w_J/Q and B̂ = w_J ≤ QF_J),
+**Removing the error term.** At the start (t = 0) B̂ is only bounded by QF+(small)·w. The following stopping argument removes the second term. For n ≥ 1 let C_n be the best constant in ω{|T_εφ| ≥ λ} ≤ C_n|I|⟨|φ|ω⟩_I/λ for all |ε_J| ≤ 1 with ε_J = 0 if |J| < 2^{−n}|I|. It is finite: |f_J| ≤ F_J/m_J ≤ 2^{n+1}F_I/m_I for the intervals J that matter, so |T_εφ| ≤ 2(n+1)2^{n+1}F_I/m_I; for larger λ the set is empty, and for smaller λ use ω(I) ≤ Qm_I|I|. (F_J = ⟨|φ|ω⟩_J, m_J = ess inf_Jω, w_J = ⟨ω⟩_J.)
 
-ω({|T_εφ| > Λ}∩J) ≤ |J|QF_J+(a+2κ(K+1))ω(J).
+Let Q ≥ Q_1, Λ_1 := a^{1/2} log Q, t_I = 0, and let ε be of depth n as above. Let 𝒥 be the family of the maximal J ∈ 𝒟(I) with |t_J| ≥ Λ_1 or F_J ≥ m_JΛ_1/4; 𝒥_1 the J ∈ 𝒥 with F_J ≥ m_JΛ_1/4, and 𝒥_2 = 𝒥∖𝒥_1.
+* Outside ⋃𝒥 we have |T_εφ| ≤ Λ_1 < Λ.
+* For J ∈ 𝒥_1: ω(J) ≤ Qm_J|J| ≤ (4Q/Λ_1)F_J|J|.
+* Let J ∈ 𝒥_2. Then J ≠ I, and its parent J' has |t_{J'}| < Λ_1 and |f_{J'}| ≤ F_{J'}/m_{J'} < Λ_1/4; also |f_J| < Λ_1/4. So |t_J−t_{J'}| ≤ |f_J−f_{J'}| < Λ_1/2 and |t_J| < 2Λ_1. By Corollary 9 on J (with t = t_J) and Lemma 5 (d), ω({|T_εφ| > Λ}∩J) ≤ |J|QF_J+(a+2κ(K+1))ω(J). (If |f_J| ≥ M, this holds because w_J ≤ Qm_J ≤ QF_J.)
+* Σ_{𝒥_2}ω(J) ≤ ω{|T_{ε'}φ| ≥ Λ_1} ≤ C_n|I|F_I/Λ_1, where ε'_J = 0 if J is contained in an interval of 𝒥 and ε'_J = ε_J otherwise; then T_{ε'}φ = t_J on J ∈ 𝒥, and ε' is of depth n.
 
-Finally Σ_{𝒥_2}ω(J) ≤ ω{|T_{ε'}φ| ≥ Λ_1} ≤ C_0Q log(1+Q)|I|F_I/Λ_1, where ε'_J = 0 if J is contained in an interval of 𝒥 and ε'_J = ε_J otherwise (then T_{ε'}φ = t_J on J ∈ 𝒥). Altogether
+Since Σ_𝒥F_J|J| ≤ F_I|I|, altogether
 
-|I|^{−1}ω{|T_εφ| > Λ} ≤ QF_I·G_Q,  G_Q = 1+4/Λ_1+(a+2κ(K+1))C_0 log(1+Q)/Λ_1.
+|I|^{−1}ω{|T_εφ| > Λ} ≤ Q(1+4/Λ_1)F_I + (a+2κ(K+1))C_nF_I/Λ_1.
 
-Apply this to a multiple of φ: C^{(2)}(Q) ≤ QΛG_Q. As Q → ∞ with fixed c_1, δ, M, a: κ → 0, G_Q → 1+C_0a^{1/2}, Λ/log Q → 2a^{1/2}+(1+δ)c_1/(1−1/M). So
+Apply this to the function (1+η)Λφ/λ and let η → 0: C_n ≤ QΛ(1+4/Λ_1)+χ_QC_n with χ_Q := (a+2κ(K+1))Λ/Λ_1. As Q → ∞ with fixed c_1, δ, M, a: κ → 0, Λ/log Q → b := 2a^{1/2}+(1+δ)c_1/(1−1/M), χ_Q → a^{1/2}b. If a is so small that a^{1/2}b < 1, then for large Q
 
-limsup C^{(2)}(Q)/(Q log Q) ≤ (2a^{1/2}+(1+δ)c_1/(1−1/M))(1+C_0a^{1/2}).
+C_n ≤ QΛ(1+4/Λ_1)/(1−χ_Q) for all n.
 
-Let a → 0, δ → 0, M → ∞, c_1 → c. ∎
+If |T_εφ| > λ at a point, the same holds for the truncated transforms with large n. So by Fatou C^{(2)}(Q) has the same bound (first for {|T_εφ| > λ}, then, since λ is arbitrary, for {|T_εφ| ≥ λ}), and
+
+limsup C^{(2)}(Q)/(Q log Q) ≤ b/(1−a^{1/2}b).
+
+Let a → 0, then δ → 0, M → ∞, c_1 → c. ∎
 
 With Section 2 this proves Theorem A for all four constants.
 
@@ -240,3 +248,38 @@ With Section 2 this proves Theorem A for all four constants.
 *Existence.* Let θ > c. By Theorem A there is Q_θ with C(Q) ≤ θQ log Q for Q ≥ Q_θ. Then B := 𝔹 satisfies (i), (ii) by Lemma 1 and (iii) with C_θ = 0.
 
 *Non-existence.* Let B satisfy (i)–(iii) for some Q. Then 𝔹(F,f,λ,w,m) ≤ (θQ log Q+C_θQ)F/λ for λ > 0: with λ_n = λ−η−(n-th partial sum of T_εφ), 0 < η < λ, (ii) and (i) give B(F,f,λ−η,w,m) ≥ |I|^{−1}ω{λ_n ≤ 0}, and T_εφ ≥ λ implies λ_n ≤ 0 for large n; let n → ∞ and then η → 0 in (iii). So C(Q) ≤ θQ log Q+C_θQ. If this holds for all Q ≥ Q_θ, then θ ≥ c by Theorem A. ∎
+
+## 5. Where the constant comes from (explanation, not used in the proofs)
+
+Normalise F by the price Q per unit of ⟨|φ|ω⟩ and all weights by Qm. By homogeneity the value for f = 0 is y·q(λ), y = w/(Qm). Near a point λ_0 with slope q'(λ_0) = −κ and for small f the value is −f−κyλ+κG(f,y)+const with G = c f log(1/f)+f g(y): the boundary values −κyλ for f = 0 are invariant under λ → λ+s up to a term linear in y, and y is a martingale.
+
+* *Fixed m.* Concavity in the directions (Δf,Δλ,Δy) = (1,±1,η) is −c+2|η|(1+|g'|)+g''η² ≤ 0 (after scaling η by f), i.e. (A) −c g'' ≥ (1+|g'|)². Equality gives g = c log ŷ−ŷ with ŷ = min(y,2c−y) (the maximum of g is at y = c). On (0,1] this needs 2c > 1.
+* *Growing m.* In a dyadic step w_+ ≤ 2w, so m can grow at most by the useful factor μ = w_+/(Qm) ≤ 2. The best such step has f_+ = 0, f_− = 2f and gives (B) g(y) ≥ g(y')−c log 2+y−y'. The worst case is y = 1, y' = c/2, μ = 2−c/2: 1−2c+c log(2c−1) ≥ c log(c/2)−c+1−c log 2, i.e. log(4(2c−1)/c) ≥ 1.
+* *Cut-off.* The slope of the value at f = 0+ is −1+κ(c log(1/f)+O(1)); it must be ≤ 0 down to the scale f ~ 1/Q, where the losses caused by w ≥ m become visible. So κ·c log Q ≈ 1 and C(Q)/Q ≈ 1/κ ≈ c log Q.
+
+The extremal strategy is a cycle: y = 1 → (step with growing m) y' = c/2 → (f grows, y grows) y = c → a random walk in y on [c,1], reflected at c, until y = 1. The cycle without the random walk gives only 0.74673.
+
+*Remark (heuristic, not proved here).* The constant depends on the dyadic structure. Without steps with growing m, (A) alone gives c = 1/2 (martingales with continuous paths). If steps with arbitrarily small probability were allowed (general filtrations), then (B) would hold for all μ, and the same local analysis gives c = 2.
+
+## 6. Computer checks (not used in the proofs)
+
+Folder `code_blind_A_asymptotics/`, results in `outputs.txt`; one process at low priority.
+* `check_lower.py`: the identities of Lemma 2 at random points (errors < 10^{−14}); the strategy tree of Section 2.4: Σρ*_j = 1 up to O(f_0/f_max), Σρ'_if'_i = f_0, and gain/(f_0 log(f_max/f_0)) = 0.7571 for δ = 0.01, log Q = 400 (c = 0.75733).
+* `check_upper.py` (50 digits, log Q up to 10^{20}): Lemma 3 (a), Lemma 4, the quadratic form in Lemma 6, Lemma 7 and D ≥ 0 in Proposition 8 at random points for three sets of parameters; all inequalities hold with positive margins.
+* `check_local.py`: the least c for which (A) and (B) have a solution, found numerically, is 0.75733. Negative control: with c_1 = 0.757 < c the quantity D is negative at y = 1, μ = 2−c_1/2, f_+ = 0; with c_1 = 0.7574 > c it is positive.
+
+A direct computation of the Bellman function for moderate Q was not made. It could not decide the constant, because the corrections are of relative size (log log Q)/log Q.
+
+## 7. Comments
+
+* *Special cases.* Q = 1 is not covered (the claim is a limit). The statement is not trivial: single steps only give bounds of order Q; the logarithm comes from about log Q scales of f.
+* *Where the hypotheses enter.* |λ_+−λ_−| ≤ |f_+−f_−| (Lemmas 2 and 6); w ≤ Qm (y ≤ 1); w ≥ m (cut-off at f ~ 1/Q: loss (1−c/2)/(2Q) in (J), monotonicity in m in Lemma 7); dyadic steps (μ < 2 in Proposition 8).
+* *Two-sided problem.* ψ is even and vanishes near 0, so the same function treats {T_εφ ≥ λ} and {|T_εφ| ≥ λ}.
+* *Rate.* The proof gives no rate. Formally κ^{−1} = c log Q+O(log log Q) for fixed parameters, but the parameters have to tend to their limits.
+
+## 8. Literature (searched after the proofs were written)
+
+* Order of magnitude, upper bound: A. Lerner, S. Ombrosi, C. Pérez (2009) for singular integrals; A. Osękowski, *Weighted inequalities for martingale transforms and stochastic integrals*, Mathematika (2017), Theorem 1.2, for continuous-path stochastic integrals, with a statement for Haar multipliers; absolute constants, not computed.
+* Lower bounds for martingale transforms: F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018), 2089–2109 (arXiv:1612.03958, arXiv:1506.04710): C(Q) ≥ cQ(log Q)^{1/3}; there the Bellman function of five variables and its domain are those of the statement. P. Ivanisvili, A. Volberg, arXiv:1711.10578, Theorem 3.2: ≥ cQ log Q with an absolute c > 0 for a sequence Q → ∞, following A. Lerner, F. Nazarov, S. Ombrosi (Hilbert transform).
+* Searches: web search on the exact constant, the leading asymptotics and best constants for A_1 weights and martingale transforms; arXiv listings. No value of the limit of C(Q)/(Q log Q), and not even its existence, was found. **Literature verdict: new as far as I can tell.** Known are the order Q log Q and the Bellman set-up.
+* No page of this project was opened or appeared in the search results.

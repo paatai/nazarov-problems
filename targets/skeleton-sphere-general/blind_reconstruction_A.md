@@ -17,6 +17,8 @@ Statements file: `blind_statements_A.md`, md5 `42db7c7ec6da0e1d3b58cf04301b6bfb`
 | Theorem 6 (no restriction on subgraphs) | **VALID**, complete proof from (P2) (Section 7) | (P2) itself is used as permitted and was not checked |
 | Conclusion on necessary and sufficient conditions | **VALID** (Section 8) | |
 
+*Not part of the claims:* Section 12 contains a stronger version of Theorem 1 with a complete proof (points can be replaced by cacti with empty cycles; every cycle gives a new maximum). It needs a second check before it is used.
+
 ---
 
 ## 1. Tools
@@ -41,7 +43,7 @@ In particular $|D|\ge4\pi/N$ if $D$ contains a sink, and $n_j\omega_j\le\frac N2
 ### 1.4 Persistence
 **Lemma 3.** Let $s$ be a nondegenerate saddle of $U$ and $\gamma$ a descending separatrix of $s$ that ends at a sink $a$. Let $U_\lambda\to U$ in $C^2$ near $\{s\}\cup\gamma$ outside a small disc about $a$, and in this disc, in a chart centred at a point $a_\lambda\to a$, $U_\lambda=n\log|z|+h_\lambda$ with $h_\lambda\to h$ in $C^\infty$. Then for small $\lambda$ there is exactly one critical point $s_\lambda$ near $s$, it is a nondegenerate saddle, and its descending separatrix close to $\gamma$ ends at $a_\lambda$; the direction of arrival converges to that of $\gamma$. The analogous statement holds for ascending separatrices that come from nondegenerate maxima.
 
-*Proof.* Implicit function theorem; $C^1$ dependence of local unstable manifolds on the vector field; continuity of the flow on finite time intervals; Lemma 1(b), respectively the fact that a nondegenerate maximum attracts a neighbourhood under $+\nabla U$. $\square$
+*Proof.* Implicit function theorem; $C^1$ dependence of local unstable manifolds on the vector field; continuity of the flow on finite time intervals; Lemma 1(b), respectively the fact that a nondegenerate maximum attracts a neighbourhood under $+\nabla U$. (Several separatrices may be tangent to each other at a maximum; but they cross a small level curve of $U$ around it transversally, in a cyclic order that does not change. So the graphs formed by such separatrices keep their type under small changes.) $\square$
 
 ### 1.5 Polynomials
 Let $q$ be a polynomial of degree $n\ge2$ with
@@ -118,7 +120,7 @@ Let $k\ge3$, $\varrho>0$, $F_\varrho(z)=\log|z^k-\varrho^k|-\frac k2\log(1+|z|^2
 $$\theta_{in}(\varrho)=\tfrac12\,|\operatorname{int}Z_\varrho| .\tag{4.1}$$
 **Claim.** $\theta_{in}$ takes every value in $(0,2\pi)$. It is continuous by Lemma 3. The reflection $z\mapsto1/\bar z$ gives $\theta_{in}(1/\varrho)=2\pi-\theta_{in}(\varrho)$. So it is enough that $\theta_{in}(\varrho)\to0$ as $\varrho\to0$. Let $\varrho<1$ and $\varrho<r<1$. On $|z|=r$, with $Q=(z/\varrho)^k$, $|Q|>1$,
 $$\partial_\rho F=k\operatorname{Re}\frac1{1-1/Q}-\frac{kr^2}{1+r^2}>\frac k2-\frac{kr^2}{1+r^2}>0 .$$
-So $-\nabla F$ points into the disc $|z|<r$. The saddles have $|s_j|=\varrho^{k/(k-2)}<\varrho$. So their descending separatrices stay in $|z|\le\varrho$, $\operatorname{int}Z\subset\{|z|\le\varrho\}$, and $\theta_{in}(\varrho)\le\frac12\cdot\frac{4\pi\varrho^2}{1+\varrho^2}\to0$. $\square$
+So $-\nabla F$ points into the disc $|z|<r$. The saddles have $|s_j|=\varrho^{k/(k-2)}<\varrho$. So their descending separatrices stay in $|z|\le\varrho$. $Z$ winds once around $0$ (it crosses the sectors one after the other), so it separates $0$ from the connected set $\{|z|>\varrho\}$, and $\operatorname{int}Z\subset\{|z|\le\varrho\}$. Hence $\theta_{in}(\varrho)\le\frac12\cdot\frac{4\pi\varrho^2}{1+\varrho^2}\to0$. $\square$
 
 ### 4.2 The construction
 Let $G,Z,k,L,R$ be as in Theorem 3, $n=L+R+1$; $G$ has $N=kn$ vertices. If $n=1$, $G=Z$ is realized by $U_0$. Let $n\ge2$. Let $v_1,\dots,v_k$ be the vertices of $Z$ in counterclockwise order and $T_j$ the component of $G$ minus the edges of $Z$ that contains $v_j$, a plane tree with $n$ vertices. At $v_j$ the counterclockwise order of the edges of $G$ is: edge to $v_{j+1}$, inner edges, edge to $v_{j-1}$, outer edges. By Lemma 5 choose $q_j$ with $T(q_j)\cong T_j$ such that the arguments of the inner edges at $v_j$ lie in $(0,\pi)$ and those of the outer edges at $v_j$ in $(\pi,2\pi)$. By (1.1) the directions $\eta^1_j=\eta(v_j,0)$ and $\eta_j^2=\eta(v_j,\pi)$ satisfy $\eta_j^2-\eta_j^1=\frac{(2L+1)\pi}n$. As $0<2L+1<2n$, by 4.1 there is $\varrho$ with $\theta_{in}(\varrho)=\frac{(2L+1)\pi}n$. In $U_0$ let $\theta_j^1$, $\theta_j^2$ be the directions of arrival at $a_j$ of the edges to $a_{j+1}$ and to $a_{j-1}$; the counterclockwise angle from $\theta_j^1$ to $\theta_j^2$ is on the side of $\operatorname{int}Z$, so it is $\theta_{in}(\varrho)$. Put $\varphi_j=\theta_j^1-\eta_j^1$. Then $\theta_j^i-\varphi_j=\eta_j^i$, $i=1,2$. The trajectories from infinity in these directions end at the zero $b_{v_j}$, so $\eta_j^i\notin E_{q_j}$, and $(\varphi_j)$ is admissible in Theorem 1. By the rule in 2.3 both edges of $Z$ at $a_j$ are attached to $b_{v_j}$, in the corners that contain the arguments $0$ and $\pi$. So the cyclic order at $b_{v_j}$ is that of $G$ at $v_j$, and $G_{A_t}\cong G$ for small $t$. Its dual is $K_{A_t}\in T_N$. $\square$
@@ -155,7 +157,7 @@ So $f(\rho_*,\cdot)$ has exactly the critical points $0,\pi$ ($f_{\theta\theta}<
 The Jordan curve $J=e_+\cup e_-$ is close to $J_0$. So its side $D$ near $D_0$ has $|D|<\frac{4\pi}N$ and contains no point of $A$ (Lemma 2). $G_A$ has exactly $M=2$ faces, one on each side of $J$; so $D$ is a face, bounded by the two edges $e_+,e_-$. (An edge of $G_A$ inside $D$ would divide $D$ into two faces.) The maximum in $D$ is the vertex of $K_A$ dual to this face; its degree is the length of the boundary walk, exactly two. $\square$
 
 ### 5.3 The consequences
-For $N\le3$ all $G_A$ are simple: $N=1$: a point; $N=2$: $|x-a||x-b|$ has, for $b\ne-a$, one maximum and one saddle, $G_A$ is one edge; $N=3$: the duals of the figure-eight and of the theta graph are the path with three vertices and the triangle. These are all connected simple maps with at most three vertices; so $T_N$ is the set of duals of the connected simple maps with $N$ vertices for $N\le3$. For $N\ge4$ the configuration of 5.2 shows that both statements fail. $\square$
+For $N\le3$ all $G_A$ are simple: $N=1$: a point; $N=2$: for $b\ne-a$ choose the chart such that $a,b=\pm\varrho$, $0<\varrho<1$; the computation in 4.1 with $k=2$ shows that the only critical points are $\infty$, a maximum, and $0$, where the Hessian of $-\operatorname{Re}(z^2)/\varrho^2-|z|^2$ is that of a saddle; so $G_A$ is one edge ($b=-a$ is not MS); $N=3$: the duals of the figure-eight and of the theta graph are the path with three vertices and the triangle. These are all connected simple maps with at most three vertices; so $T_N$ is the set of duals of the connected simple maps with $N$ vertices for $N\le3$. For $N\ge4$ the configuration of 5.2 shows that both statements fail. $\square$
 
 ---
 
@@ -224,9 +226,53 @@ The map with vertices $u,v$, two edges $uv$ and a loop at $u$ has $2-3+F=2$, so 
 ---
 
 ## 10. Literature and the question on the sheet
-(to be added after the literature search)
+Searched on 22 December 2026, 02:58–03:05 PT, after the proofs were on file (indexes, arXiv, web). No copy of this repository was opened.
+
+* *Nazarov, Sodin, Volberg*, GAFA 17 (2007), 887–935, Section 12.4: Question 12.6 is quoted correctly. Question 12.5 there is the planar question behind Theorem 6.
+* *Holden, Peres, Zhai*, Ann. Probab. 49 (2021), 287–321, Theorem 4: the expected number of maxima for $n$ uniform points is of order $n/\log n$. The authors relate this to Question 12.6; they do not discuss which graphs occur.
+* **Known part of Theorem 2.** The realization of plane trees by polynomials is in print: *Shub, Tischler, Williams*, The Newtonian graph of a complex polynomial, SIAM J. Math. Anal. 19 (1988), 246–256 (the flow of $-q/q'$ has the trajectories of $-\nabla\log|q|$; the generic case is Theorem A there, with a topological proof by Stoilow's theorem; they mention an independent proof of the generic case). Lemma 5 adds the control of the arguments and the angles (1.1). These papers should be cited.
+* *Jongen, Jonker, Twilt*, J. Combin. Theory Ser. B 51 (1991), 256–270: for rational functions (the sources are poles) the plane graphs that occur are characterized by inequalities $n(C)<r(C)<n(C)+l(C)$ for all cycles $C$, which come from the condition that all angles at every zero and in every face add up to $2\pi$. On the sphere with the uniform background there is no such condition for the faces: by Lemma 2 the sum of the angles in a face of $G_A$ is $\frac N2$ times its area, which is not prescribed.
+* I found none of the Theorems 1, 3, 4, 5, 6 in print, and no description of the skeletons for the sphere.
+
+**What is answered.** *Question 12.6* (all skeletons that occur with positive probability): partially. Since MS configurations form an open set, every map in $T_N$ occurs with positive probability. The one-vertex skeletons are described completely (duals of plane trees); there are many skeletons with more vertices (Theorems 1, 3, 4; Section 12); necessary conditions are listed. A full description for $N\ge4$ is not given. *Question 10.3 of the companion paper:* both parts are answered completely. For $N\ge3$, $G_A$ is simple for every MS configuration iff $N=3$, and $T_N$ is the set of duals of connected simple maps with $N$ vertices iff $N=3$.
+
+---
 
 ## 11. Comments on the statements
-1. *Theorem 1*: add the rule in 2.3.
-2. *Theorem 5(b)*: holds with $N_0=13$; (P1) is not needed.
-3. *Theorem 4*: the proof gives more: for every $N\ge4$ there is an open set of MS configurations with $M=2$ and a double edge that bounds an empty digon.
+1. *Theorem 1*: add the rule of 2.3 (where the edges of $G_0$ are attached).
+2. *Theorem 5(b)*: holds with $N_0=13$; (P1) is not needed (6.3).
+3. *Theorem 2*: cite the polynomial result of 1988 (Section 10).
+4. *Theorem 4*: the proof gives more: for every $N\ge4$ there is an open set of MS configurations with $M=2$ and a double edge that bounds an empty digon.
+5. *Theorem 3*: if all trees are outside the cycle ($k\ge3$), the assumption of equal numbers is not needed (Corollary 8 below).
+
+---
+
+## 12. An extension (not part of the claims; needs a second check)
+
+**Setting.** Let $q$ be a polynomial of degree $n\ge2$ with $n$ simple zeros and distinct critical points $c_h$ of multiplicities $\mu_h\ge1$, $\sum_h\mu_h=n-1$, whose critical values have pairwise different arguments. From $c_h$ start $k_h=\mu_h+1$ descending separatrices of $\log|q|$. As in Lemma 4, zeros, critical points and descending separatrices form a plane tree $\widehat T(q)$, and Lemma 4(c),(d) hold ($E_q$ is the finite set of the directions of all ascending separatrices). Let $\mathcal C(q)$ be the plane graph on the zeros in which every $c_h$ with the neighbours $v_1,\dots,v_k$ (counterclockwise, $k=k_h$) is replaced by the edge $v_1v_2$ if $k=2$ and by the cycle $v_1v_2\dots v_k$ with empty interior if $k\ge3$.
+
+**Theorem 7.** Let $U_0$ be MS as in Theorem 1, and let $q_j$ ($n_j\ge2$) be polynomials of degree $n_j$ as above. There are polynomials $q_{j,t}$ of degree $n_j$ with $q_{j,t}\to q_j$ as $t\to0$ such that for all $(\varphi_j)$ outside a finite union of hyperplanes $\varphi_j=\mathrm{const}$ and all small $t>0$ the configuration $A_t$, built as in Theorem 1 from the zeros of $q_{j,t}$, is MS. It has $M_0+\sum_j\#\{h:\mu_h\ge2\}$ maxima, and $G_{A_t}$ is $G_0$ with each $a_j$, $n_j\ge2$, replaced by $\mathcal C(q_j)$, with the rule of 2.3.
+
+**Corollary 8.** Let $\mathcal C$ be a *plane cactus with empty cycles*: a connected plane graph with $N\ge2$ vertices in which every bounded face is bounded by a cycle of length $\ge3$ and no two bounded faces have a common edge. Then $\mathcal C$ is the zero graph of an MS configuration of $N$ points; it has $1+f$ maxima, $f$ the number of cycles, $0\le f\le\frac{N-1}2$.
+
+*Proof of Corollary 8.* In every bounded face put a new vertex $h$, join it to the vertices of the cycle and delete the edges of the cycle; subdivide all other edges by new vertices $h$. This gives a plane tree $\widehat T$. Choose pairwise different $\alpha(h)$ such that at every old vertex the counterclockwise order of its neighbours $h$ is the cyclic order of the $\alpha(h)$. As in Lemma 5 take copies $\mathbb C_v$, slit along $[1,\infty)e^{i\alpha(h)}$, $h$ adjacent to $v$, and at $h$ with the neighbours $v_1,\dots,v_k$ (counterclockwise) glue such that crossing the slit with increasing $\arg w$ leads from $\mathbb C_{v_i}$ to $\mathbb C_{v_{i+1}}$. Then $\chi(X)=N-\sum_h(k_h-1)=1$, because $\widehat T$ has $\sum k_h=N+\#h-1$ edges. As in Lemma 5 we get a polynomial $q$ of degree $N$ with $\widehat T(q)\cong\widehat T$, $\mathcal C(q)\cong\mathcal C$. Apply Theorem 7 with $k=1$, $U_0=N\log|x-a_1|$. $\square$
+
+*Proof of Theorem 7.* **Step 1 (choice of $q_{j,t}$).** Near $a_j$, with $z=te^{i\varphi_j}\zeta$, the potential is $\log|q_{j,t}(\zeta)|+\operatorname{Re}H_{j,t}(z)-\frac N2\log(1+|z|^2)+\mathrm{const}$ with $H_{j,t}$ holomorphic in $|z|<2r_0$ (the other points). For $c=c_h$ with $\mu_h\ge2$ let
+$$Q_h(\zeta)=q_{j,t}(\zeta)\,e^{H_{j,t}(te^{i\varphi_j}\zeta)}\,(1+t^2\bar c\zeta)^{-N}.$$
+Since $(1+t^2|\zeta|^2)(1+t^2|c|^2)=|1+t^2\bar c\zeta|^2+t^2|\zeta-c|^2$,
+$$U_t=\log|Q_h(\zeta)|+g_h(\zeta)+\mathrm{const},\qquad g_h=-\tfrac N2\log\Big(1+\frac{t^2|\zeta-c|^2}{|1+t^2\bar c\zeta|^2}\Big).\tag{12.1}$$
+We want: *$Q_h$ has at $c_h$ a critical point of multiplicity $\mu_h$, for all $j$ and all $h$ with $\mu_h\ge2$.* Write $q_{j,t}=q_j+p_j$, $\deg p_j\le n_j-1$. The conditions are $Q_h^{(l)}(c_h)=0$, $1\le l\le\mu_h$. For $t=0$ the last two factors of $Q_h$ are constants; so the conditions hold for $p=0$, and their linearization in $p$ is, up to constant factors, $p_j\mapsto(p_j^{(l)}(c_h))_{h,\,1\le l\le\mu_h}$. Its kernel consists of the $p_j$ for which $p_j'$ is divisible by $\prod_{\mu_h\ge2}(\zeta-c_h)^{\mu_h}$. This kernel has the dimension $n_j-\sum_{\mu_h\ge2}\mu_h$. So the rank is the number of conditions, and by the implicit function theorem there is a smooth solution $p(t)$ with $p(0)=0$.
+
+**Step 2 (critical points).** As in 2.1 and 2.2 the critical points of $U_t$ are nondegenerate critical points close to those of $U_0$, one nondegenerate saddle near every $c_h$ with $\mu_h=1$, and points near the $c_h$ with $\mu_h\ge2$. Let $\mu=\mu_h\ge2$, $k=\mu+1$, $u=\zeta-c_h$, $Q_h=Q_h(c_h)(1+C_tu^k+O(u^{k+1}))$, $C_t\to C\ne0$. We have $\partial_\zeta U_t=\frac{Q_h'}{2Q_h}+O(t^2|u|)$ and $|Q_h'/Q_h|\ge c|u|^\mu$ for $|u|\le u_0$. Put $\varpi=t^{2/(\mu-1)}$. So there are no critical points for $S_0\varpi\le|u|\le u_0$. With $u=\varpi s$ and $\varpi^k=t^2\varpi^2$, for every $S$
+$$U_t=\mathrm{const}+t^2\varpi^2\,[W(s)+o(1)]\ \text{ in }C^2(|s|\le S),\qquad W(s)=\operatorname{Re}(Cs^k)-\tfrac N2|s|^2 .\tag{12.2}$$
+$W$ has the nondegenerate maximum $0$ and the critical points with $kCs^\mu=N\bar s$, that is, $Cs^k=\frac Nk|s|^2>0$: $k$ points $\sigma_i$, one on each of the rays $Cs^k>0$. There $|W_{ss}|=\frac{\mu N}2>\frac N2=|W_{s\bar s}|$, so they are nondegenerate saddles, and $W$ increases in the radial directions. So near $c_h$, $U_t$ has exactly one maximum and $k$ saddles, all nondegenerate.
+
+**Step 3 (separatrices).** For the saddles near those of $U_0$ and near the $c_h$ with $\mu_h=1$ the proof of Proposition 6 applies: for $(\varphi_j)$ outside finitely many hyperplanes all their descending separatrices end at sinks, as described by the rule. Consider a saddle near $c_h$, $\mu\ge2$.
+*(i) In the scale $s$.* The rays $Cs^k>0$ ("hills") and $Cs^k<0$ ("valleys") are invariant for $-\nabla W$ by symmetry, and there are no critical points in the open sectors between them. The two descending separatrices of $\sigma_i$ enter the two sectors next to its hill and stay there, so they go to infinity. With $G=Cs^k$, $\dot s=-2W_{\bar s}$ we have $\dot G=-k^2|C|^2|s|^{2\mu}+kNG$. So $\operatorname{Im}G$ grows at most exponentially, while $\operatorname{Re}G\to-\infty$ in finite time, because $|s|^{2\mu}$ is a constant times $|G|^{2\mu/k}$ and $\frac{2\mu}k>1$. Hence $\arg G\to\pm\pi$: the separatrices approach the valleys. By (12.2), for $S$ large and then $t$ small the separatrices of $U_t$ cross $|u|=S\varpi$ with $|\arg(Cu^k)\mp\pi|\le\epsilon_S$, $\epsilon_S\to0$ for $S\to\infty$.
+*(ii) For $S\varpi\le|u|\le u_0$.* Along $\dot\zeta=-2\partial_{\bar\zeta}U_t$ we have $\frac d{d\tau}\log Q_h=-\big|\frac{Q_h'}{Q_h}\big|^2-2\frac{Q_h'}{Q_h}\partial_{\bar\zeta}g_h$. So $|\frac d{d\tau}\arg Q_h|\le C't^2|u|^{\mu+1}$, and $\frac d{d\tau}\log|Q_h|\le-c'|u|^{2\mu}$ if $S$ is large, because $t^2|u|^{\mu+1}\le S^{1-\mu}|u|^{2\mu}$. As long as the trajectory is in the sector $|\arg(Cu^k)\mp\pi|\le\frac12$, $\log|Q_h(c_h)/Q_h|$ is comparable to $|u|^k$ and increases; integration of $|d\arg Q_h|\le C''t^2|u|^{1-\mu}\,|d\log|Q_h||$ gives
+$$|\arg Q_h-\arg Q_h(c_h)|\le C'''\big(\epsilon_S(S\varpi)^k+t^2|u|^2\big)\le C'''(\epsilon_S+S^{1-\mu})|u|^k .$$
+So for $S$ large and $u_0$ small the trajectory stays in this sector until $|u|=u_0$, and there $\arg Q_h-\arg Q_h(c_h)\to0$ as $t\to0$. As $Q_h\to\mathrm{const}\cdot q_j$, it is there as close as we like to the descending separatrix of $c_h$ for $\log|q_j|$ in this valley.
+*(iii)* It follows this separatrix to the zero of $q_{j,t}$ close to its end $v_i$.
+So all descending separatrices end at sinks, and $A_t$ is MS. The saddle on the hill between the valleys of $v_i$ and $v_{i+1}$ gives an edge $v_iv_{i+1}$ close to the star of $c_h$. The two edges that arrive at $v_i$ from $c_h$ come along the two sides of the edge $c_hv_i$ of $\widehat T(q_j)$, with nothing between them. So the star of $c_h$ is replaced by the cycle $v_1\dots v_k$, whose interior contains one maximum and no other critical point or sink. $\square$
+
+*Numerical test* (`cactus.py`, `output_cactus.txt`): the correction of $q$ solves a linear system if $k=1$. The program finds the bow-tie ($N=5$, $M=3$, degrees of the maxima $6,3,3$), a 4-cycle and a triangle with a common vertex ($N=6$: $7,4,3$), two triangles with two more edges ($N=7$: $10,3,3$) and three triangles with a common vertex ($N=7$, $M=4$: $9,3,3,3$), as predicted.

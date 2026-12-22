@@ -100,3 +100,5 @@ Exceptions and limits, to be stated on the sheet:
 
 ## 7. Not checked
 The refereed versions of the papers on Gaussian product inequalities (only the arXiv text of the last one was read); the earlier regimes themselves.
+
+Final version: Tuesday, 22 December 2026, 03:06 PT.

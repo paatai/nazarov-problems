@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N058 for s > 1: null forms, fractional planes, and what a direct proof has to do (target `square-function-sio-direct`, constructor A, part 2)
 
-Continues `constructor_A.md` (0<s≤1, frozen, md5 fb9292ea41215b405debbfa1c20e5274). Notation as there; $d\ge2$, $1<s<d$ unless stated otherwise. Times (PT, 22 December 2026): begun 01:45; this version: see the end.
+Continues `constructor_A.md` (0<s≤1, frozen, md5 fb9292ea41215b405debbfa1c20e5274). Notation as there; $d\ge2$, $1<s<d$ unless stated otherwise. Times: see Section 8.
 
 **Status: PARTIAL.** For $s>1$ no implication of the source is proved here. Proved: a complete description of the "null form method" on triangles whose angles are bounded below (Theorem A) with its consequence for good pairs (Corollary A); an obstruction which shows that, for *every* $s\in(1,d)$, no symmetrization argument can bound the triple energy ($\approx$ Wolff energy) by the square function (Theorem B);
 a lemma that removes the "linear" terms for homogeneous kernels (Lemma D). Section 6 reduces (iii)⇒(i) for good pairs to one statement about nearly collinear triangles, which is open.
@@ -96,7 +96,7 @@ For $t_i<16\delta$ we use $\mathcal U_{l,i}\le C(1+l)^{C}\Lambda$ and the geomet
 *Proof.* (i) Theorem A, 4.1 (after relabelling, for the vertices $y$ and $z$), 4.2; $\int Q_{x,\delta}d\nu\le C\int|R^s_\delta\nu|^2d\nu+C\Lambda^2\nu(\mathbb R^d)$. All integrals converge absolutely: on triangles with angles bounded below and scale $\rho$ the integrand is $O(\rho^{-2s}\min(\rho/t_{i_0},t_{i_0}/\rho))$, and the triple measure is $\le C\Lambda^2\rho^{2s}\nu(\mathbb R^d)$. (ii) $\Phi_0(F_{(j)})=\Phi_0(F)$ and $\Phi_1(F_{(j)})=\Phi_1(F)-2j\log2\,\Phi_0(F)$. Fix $B$ as in Theorem A with $\Phi_0(B)=1$, and let $F'=F+\frac{\Phi_1(F)}{2\log2}(B_{(1)}-B)$. Then $\Phi_0(F')=\Phi_1(F')=0$, and
 $\sum_{j\in J}F_{(j)}=\sum_{j\in J}F'_{(j)}-\frac{\Phi_1(F)}{2\log2}\big(B_{(j_2+1)}-B_{(j_1)}\big)$, $J=[j_1,j_2]$. The last terms contribute at most $C\Lambda^2\nu(\mathbb R^d)$. For the first sum use 4.1 for every $j$ and $\sum_j2^{-|i-j|}\le3$. $\square$
 
-*Remark.* (ii) is where $\Phi_1$ disappears: in a sum over all scales a term that $\Phi_1$ sees telescopes. If the scales have arbitrary coefficients $\epsilon_j=\pm1$, (ii) is false in general.
+*Remark.* (ii) is where $\Phi_1$ disappears: in a complete sum over scales the part of $F$ that $\Phi_1$ sees telescopes. With coefficients $\epsilon_j=\pm1$ in front of $F_{(j)}$ the argument still controls $\sum_j\epsilon_j\iiint F'_{(j)}d\nu^3$, but the telescoping of the terms $B_{(j+1)}-B_{(j)}$ is lost.
 
 ---
 
@@ -122,9 +122,56 @@ The left side does not change if the vertices are relabelled. (c) $T=(pq)^{-s}\t
 
 **5.3. Discussion.** (a) $\iiint_{p,q,r>\delta}L^{-2s}d\nu^3$ is comparable to the truncated Wolff energy. For $s<1$ the opposite of Theorem B holds: `constructor_A.md`, Lemma 4.2, gives $F\in\mathcal D$ with $\operatorname{Sym}F\ge cL^{-2s}$. There is no contradiction: for $s\le1$ the weight $\sin^{s-2}\theta$ is not integrable at $\theta=0,\pi$, and $\varphi_0$ does not exist. For $s=1$ the energy is infinite for a line.
 (b) For integer $s\ge2$, $\varphi_0$ is the distribution of the shapes of triangles in an $s$-plane $V$, and Theorem B is plain: $\mathcal H^s|_V$ has square function $0$ and infinite Wolff energy. For non-integer $s$ the implication "square function bounded ⇒ Wolff energy condition" is *true* [JNT18, Theorem 1.1], but no argument that estimates symmetrized forms triangle by triangle can prove it. The fractional $s$-plane is a "measure" that passes every test of positivity at one vertex although it does not exist.
-(c) *Odd kernels are not obstructed.* If $K$ is odd, the rotation average of $K(y-x)\cdot K(z-x)$ contains only odd $P_l$; so $\varphi_0=0$ and $\Phi_0=\Phi_1=0$. By Lemma 5.2(a) every $F\in\mathcal D$ with the same vertex sum has $\hat f_l(0)=0$ for all even $l$ with $\gamma_l>0$. The Riesz form satisfies this ($b_l(0)=0$ for $l\ne1$).
+(c) *Odd kernels are not obstructed.* If $K$ is odd, the rotation average of $K(y-x)\cdot K(z-x)$, and of every piece of it that is localized in $p$ and $q$, contains only odd $P_l$; so $\Phi_0=\Phi_1=0$ on these pieces. Theorem B does not obstruct (iii)⇒(i); it only says that a proof cannot pass through the energy. Lemma 5.2(a) gives a necessary condition for certificates: if $F\in\mathcal D$ has the vertex sum of a form with $\varphi_0=0$, then $\hat f_l(0)=0$ for all even $l$ with $\gamma_l>0$. The Riesz form satisfies it ($b_l(0)=0$ for $l\ne1$); this is the condition at $\tau=0$ of `LEAD_null_forms.md`, Section 2.
 (d) *Non-homogeneous forms.* Suppose $\iint F\,d\nu d\nu\le C(S_\nu(x)^2+\Lambda^2)$ for all $x$ and all $\nu$ with growth $\Lambda$. Average $F$ over rotations and over dilations $F\mapsto\lambda^{2s}F(\lambda\cdot)$, $\log\lambda\in[-N,N]$, and let $N\to\infty$: the averages have homogeneous limits, the constant $\Lambda^2$ is lost against the number of scales, and the limit is in $\mathcal D$ if it has a regular expansion. So Theorem B is not an artefact of homogeneity. (Sketch.)
 
 > **Proposition C.** Let $s\ge2$ be an integer. If $T\ge0$ is a symmetric function of triangles that vanishes on almost all triangles contained in $s$-dimensional planes, then $T=0$ almost everywhere.
 
 *Proof.* Every triangle lies in an $s$-plane, and the triangles in random $s$-planes have the density $c\,\mathrm{Area}^{s-3}dPdQdR>0$. $\square$ So for integer $s\ge2$ there is no analogue of the Menger curvature, i.e. no non-negative triple density that detects planes (Farag, Publ. Mat. 43 (1999), had shown that the symmetrized Riesz kernels are not non-negative). For $s=1$ the triangles in lines are degenerate, and the curvature exists.
+
+---
+
+## 6. What remains: linear terms, and nearly collinear triangles
+
+**6.1. Linear terms with dilation invariant profiles.** In `NOTE.md`, Section 2, the missing step was the control of products (average without cancellation at a coarse scale) × (average with cancellation at a fine scale), summed over the scales. If the profiles at all scales are dilates of each other, this is automatic:
+
+> **Lemma D.** Let $a,c\in C_c^\infty((0,\infty))$ be real, $\int_0^\infty c(\rho)\rho^{s-1}d\rho=0$, $l\ge0$, $m\ge0$. For a finite measure $\nu$ with compact support in $\mathbb R^d\setminus\{x\}$ let $V^a_t(x)=\int t^{-s}a(\tfrac pt)Y_l(\omega_y)d\nu(y)\in\mathbb R^{D_l}$ and $A_l(\tau)=\int p^{-s-i\tau}Y_l(\omega_y)d\nu(y)$. Then
+> $$\int_0^\infty\big\langle V^a_t(x),V^c_{2^{-m}t}(x)\big\rangle\frac{dt}t=\frac1{2\pi}\int w(\tau)|A_l(\tau)|^2d\tau,\qquad|w(\tau)|\le C(1+m)\min(\tau^2,|\tau|^{-N}) .$$
+
+*Proof.* Let $\check a(\tau)=\int_0^\infty a(\rho)\rho^{s-1+i\tau}d\rho$, similarly $\check c$. By Mellin inversion $V^a_t=\frac1{2\pi}\int\check a(\tau)t^{i\tau}A_l(\tau)d\tau$ and $V^c_{2^{-m}t}=\frac1{2\pi}\int\check c(\tau)2^{-im\tau}t^{i\tau}A_l(\tau)d\tau$; by Plancherel in $\log t$, and since $|A_l(-\tau)|=|A_l(\tau)|$, $\check a(-\tau)=\overline{\check a(\tau)}$, the left side is $\frac1{2\pi}\int\operatorname{Re}\big[\check a(\tau)\overline{\check c(\tau)}2^{im\tau}\big]|A_l(\tau)|^2d\tau$. Near $\tau=0$: $\check a(0)\in\mathbb R$, $\check c(0)=0$ and $\check c'(0)=i\int c(\rho)\log\rho\,\rho^{s-1}d\rho\in i\mathbb R$. So the bracket is $\check a(0)\overline{\check c'(0)}\tau+O((1+m)\tau^2+m^2|\tau|^3)$, and its first term is imaginary. For $|\tau|\le\frac1{1+m}$ this gives the bound; for $|\tau|\ge\frac1{1+m}$ use $|\check a\check c|\le C|\tau|(1+|\tau|)^{-N-1}\le C(1+m)\tau^2(1+|\tau|)^{-N}$. $\square$
+
+So, for good pairs, such products are controlled at every vertex by $\sum_i\mathcal U_{l,i}(x)^2$, with a constant that grows only linearly in the distance $m$ of the scales. A single product, or a sum with arbitrary coefficients, is not controlled in this way. Two averages *without* cancellation are not controlled at a vertex either: their multiplier is $\check a(0)\check b(0)\ne0$ at $\tau=0$. They are controlled in the sum over the three vertices if $\Phi_0$ vanishes on them, as far as angles are bounded below (Corollary A(ii)).
+
+**6.2. A reduction (sketch, not a proof).** Let $(s,d)$ be good and not exceptional, $K(u)=|u|^{-s-i\sigma}Y_n(u/|u|)$, $n$ odd; for $n=1$, $\sigma=0$ this is the Riesz kernel. Write $K=\int_0^\infty K_t\frac{dt}t$ with pieces that are analytic and concentrated (Gaussian in $\log|u|$) at the scale $t$, all dilates of each other.
+1. *Two scales* $t$ and $2^{-m}t$, $m\ge m_0$. The kernel at the fine scale is odd; antisymmetrize in $x\leftrightarrow z$ and expand $K_t(y-x)-K_t(y-z)$ in powers of $z-x$. The $k$-th term ($k\ge1$) is a product $\langle V^{(k)}_t(x),M^{(k)}_{2^{-m}t}(x)\rangle$ of averages of even or odd degree at $x$, with a factor $(C2^{-m})^k$. Write $M^{(k)}_{2^{-m}t}=M^{(k)}_t+(\text{averages with cancellation at intermediate scales})$ and use Lemma D for the differences. What remains is $\langle V^{(k)}_t,M^{(k)}_t\rangle$, at one scale.
+2. All terms that were discarded have $\Phi_0=0$, and so have the original pieces (odd degree). So what remains is $\int F_t\frac{dt}t$ with one smooth form $F_t$ at the scale $t$, $F_t(x;y,z)=t^{-2s}f(\frac pt,\frac qt,\theta)$, and $\Phi_0(F_t)=0$.
+3. The part of $F_t$ on triangles with angles bounded below, corrected by a multiple of a fixed bump so that $\Phi_0=0$, is controlled by Corollary A(ii).
+4. Triangles with $y$ close to $z$, $|y-z|\sim2^{-i}t$, $i\ge i_0$: expand at the vertex $y$ in powers of $z-y$. The terms are $2^{-i(k+s)}\langle V'^{(k)}_t(y),M'^{(k)}_{2^{-i}t}(y)\rangle$, $k\ge0$. By Lemma D they reduce to forms at one scale with coefficients $O(2^{-i_0s})$, i.e. to the same problem with a small factor, and are absorbed for large $i_0$ (all quantities are finite for a finite measure and truncated scales).
+5. **What remains: nearly collinear triangles** at one scale, no two of the points close to each other.
+
+> **Problem (nearly collinear triangles).** Let $1<s<d$, $(s,d)$ good. Let $F$ be a smooth form at the scale $1$, supported on triangles with all sides between two constants and with all angles outside $[\epsilon,\pi-\epsilon]$ — so nearly collinear — and $\Phi_0(F)=0$. Is
+> $\big|\sum_{j\in J}\iiint F_{(j)}d\nu^3\big|\le C_F\big(\int|R^s_\delta\nu|^2d\nu+\Lambda^2\nu(\mathbb R^d)\big)$ for all $\nu$ and all intervals $J$?
+
+A positive answer, with a constant that is polynomial in the norms of $F$, would give, by the steps above, direct proofs of ($R^s_\mu$ bounded)⇒(all kernels $|u|^{-s-i\sigma}Y_n(\frac u{|u|})$, $n$ odd, bounded), and of (iii)⇒($R^s_\mu$ bounded) (as in `constructor_A.md`, Section 10, with the additional factor $1-h(\varepsilon\log\frac pq)$, which is again dilation invariant), for all good pairs. For $s=1$ the corresponding statement is the content of Sections 7 and 8 of `constructor_A.md`: the curvature controls the deviation from collinear triples, and the null form on the line controls the forms on collinear triples.
+For $s>1$ the triple measure of nearly collinear triangles at one scale is $O(\epsilon^{s-1})$ by growth, but such a bound cannot be summed over the scales; and Theorem A does not apply near the boundary of the hyperbolic plane, where the vector fields $L_v$ are large and its explicit formulas lose powers of $1/\sin\theta$.
+
+---
+
+## 7. Literature
+
+Three web searches (03:05–03:06 PT), after Sections 1–6 were written; read: abstracts and the quoted passages only.
+
+* **Positivity after symmetrization.** For $0<\alpha<1$ the symmetrized Riesz kernel is comparable to $L^{-2\alpha}$; for $\alpha>1$ it changes sign (L. Prat, IMRN 2004, no. 19, 937–981, Lemma 4.2 and the text around it; Mateu–Prat–Verdera, J. Reine Angew. Math. 578 (2005)). For integer $m\ge2$ no non-negative expression can be derived from the Riesz kernels in Melnikov's way (H. M. Farag, Publ. Mat. 43 (1999), 251–260). The absence of a curvature for $s>1$ is often quoted as the main difficulty.
+  Theorem B says more and something different: *no* form that the square function controls at every vertex (all degrees, all multipliers, null forms included) has a symmetrization bounded below by the triple energy, for any $s\in(1,d)$, integer or not. It was not found.
+* **The space of triangles.** That triangles of fixed area form the hyperbolic plane with the action of $SL_2(\mathbb R)$ is known (Y. Saglam, Expo. Math. 40 (2022), 249–253). The functional $\mathrm{Area}^{s-d}$, "fractional $s$-planes", and its vanishing on null forms with non-negative even degrees are in `LEAD_null_forms.md`. Theorem A (the two functionals are the only obstructions for angles bounded below, with explicit identities) and the role of $\Phi_1$ were not found.
+* **$s\in(1,d-1)\setminus\mathbb Z$.** The implication "$R^s_\mu$ bounded ⇒ Wolff energy condition" is stated as open in Jaye–Nazarov–Reguera–Tolsa (arXiv:1602.02821); `targets/riesz-square-function/` proves it for good pairs, by compactness.
+
+Verdicts: Theorem A, Corollary A, Theorem B, Lemma D: NEW AS FAR AS WE CAN TELL. Proposition C: simple; related to Farag's theorem.
+
+---
+
+## 8. Code and times
+
+`code_A2/` (one thread, seconds to a minute; numerical or exact checks): `check_sl2.py` (relations (2.1), (2.3)); `ideal_certificate.py` (the identities (3.1), (3.2), exact rational arithmetic); `check_certificate_operators.py` (the same identities as differential operators in $(P,Q,R)$, on random polynomials, exact); `check_ideal.py` (dimension count modulo a prime); `check_gegenbauer_bl.py` (Lemma 5.1; growth of $b_l$ in $l$).
+
+**Times (PT, 22 December 2026).** 01:45–02:05 plan (`SKETCH_A2.md`); 02:20–02:47 identities found and checked; 02:57 numerical checks; Sections 0–7 written 02:59–03:07.

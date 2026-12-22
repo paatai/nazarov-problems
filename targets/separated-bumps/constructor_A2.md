@@ -139,3 +139,21 @@ For convex Φ (more generally, if Φ(t)/t is comparable with a nondecreasing fun
 - in the theorem: "let Φ_1, Φ_2: [0,∞) → [0,∞] be nondecreasing with (I)" (no convexity; ‖·‖_{Φ,Q} by the same formula), and the bound with (1+I_i)K_i after the normalization Φ_i(t) ≥ t for t ≥ 1;
 - under "What remains open": delete (i) and (ii). Text: "Conjectures 1 and 2 of [CURV] are true for all Young functions. The constant is C(n,p,T)·((1+I_1)K_1)^{1/p} + …, and the dependence on I_1, I_2 is optimal."
 - in the remark on earlier proofs: "For general Φ the supermartingale property fails; it is replaced by an entropy estimate."
+
+## 7. Errata after the audit (22 December 2026, 03:05 PT)
+Hostile audit `audit_hostile_A2.md` (02:13 PT): VALID WITH FIXES, no gap, no proof changed. The text above is the audited version; these corrections belong to it.
+
+*Mathematics and conventions.*
+- **M1** (Section 0). In all suprema the cubes with u(Q)v(Q) = 0 are omitted. ρ_Q(u) = ∞ is possible; then ρ_Qα(ρ_Q) = ∞ (tα(t) → ∞, because C_α < ∞).
+- **M2** (2.1). After the passage to the left-continuous version Φ(t) ≥ t holds for t > 1 only. So g ≤ 1 on (1,∞). Nothing else changes.
+- **M3** (Section 4, normalization). A dilation alone does not give Φ(1) = 1 together with Φ(t) ≥ t. Correct: choose c ≥ 1 with Φ(c) < ∞ and replace Φ(t) by Φ*(t) = max{Φ(ct)/Φ(c), t}. For a growth function Φ(ct)/Φ(c) ≤ Φ*(t) ≤ Φ(ct)/c on [1,∞), so both integrals converge or both diverge; and ‖u‖_{Φ,Q} ≤ c^{−1}Φ(c)^{1/θ}‖u‖_{Φ*,Q}, because Φ(A^{−1/θ}s) ≤ A^{−1}Φ(s) with A = Φ(c). (Written out in `paper/separated-bumps`, end of Section 5.)
+- **M4** (Section 4). The example is for n = 1 and the Hilbert transform. "I_1 < ∞ is necessary" means: necessary for a bound that depends only on K_1 and K_2.
+- **M5** (Section 5). The sentence "κ can fall and rise again along nested cubes that carry the same mass. But for this the mass must change its heights" is false (u = H1_E, Φ constant on long intervals). Correct: what matters is κ at a fixed level relative to the principal cube. W(i,r) depends only on i and r; so the label must have different distributions on a crossing cube Q and on π(Q), and this gives a fixed amount of information about the label. The sentence is not used in any proof.
+
+*Credit.*
+- **C1.** Conjecture 2 for Young functions (Theorem A(b)) also follows from Pavlov's Theorem 1.2, applied to (w,σ,p′,A), and Theorem 1.8 of Lacey–Sawyer–Uriarte-Tuero. He does not state it.
+- **C2.** Pavlov's proof covers nondecreasing Φ as well, after changes of constants. The general form is new only in form.
+- **C3.** Theorem B: X. Cen, arXiv:2611.22097v1 (17 November 2026, unrefereed), Lemma 2.3, has the testing inequality for all p if α is constant on [1,H] and ρ_Q ≤ H, with the factor 1+log H. For p = 2: Zhou. All α with C_α < ∞ and p ≠ 2: no earlier proof found.
+- **C4.** Theorem C is Lerner's conjecture (6.4), and the case α = 0 of Conjecture 2.1 of Rahm, which is formulated for fractional sparse operators T_{α,S}, 0 ≤ α < d. For 0 < α < d that conjecture is false (R2 in the audit; a simpler version with complete proof in `paper/separated-bumps`, Section 7.3).
+- **C5.** The example of Section 4 is a truncated version of the one of Treil and Volberg (arXiv:1408.0385, Section 9 and Remark 9.2). New are the quantitative form and functions Φ that are not equivalent to convex ones.
+- **C6.** The last sentence of the credit box should read: "The example of Section 4 is due to Treil and Volberg. For Theorem B with p ≠ 2 and all α with C_α < ∞, and for Theorem C, no earlier proof was found."

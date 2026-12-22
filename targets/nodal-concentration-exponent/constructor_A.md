@@ -262,3 +262,18 @@ Three web searches (exponential concentration of the number of nodal domains and
 ## 12. Hostile re-reading by the constructor (02:14–02:17 PT)
 
 Checked line by line: Schur averaging (3.1) and Lemma 3.1; the constants $j!$ in (3.3); the Itô equations for $y_1,y_2$ and the comparison lemma; $y_2(0)=\varpi^2/D$; the Gibbs bounds in Lemmas 3.2 and 4.2; the powers of $\eta$ in Lemmas 4.3–4.5; the hypotheses of [C, Lemma 4.4] ($u'$ arbitrary) in Step 3(i); the variances in (6.3), (6.6) and the constants in Step 4. One gap was closed: the uniformity of (6.4) near the poles.
+
+---
+
+## Errata after the audit (22 December 2026, 03:07 PT)
+
+The hostile audit and the blind reconstruction found no error; nothing above was changed. Editorial points and one simplification:
+
+- **E1** (Lemma 4.2). Let $A$ be at least the constant in $\psi_x^L\le C$. Then nothing is truncated for $L=1$, and the argument is needed only for $L\ge2$.
+- **E2** (Lemma 4.1). If $u$ vanishes on a whole geodesic $\mathbf c_j$, then $\log^-|u(q_j)|=\infty$ and the bound is trivially true.
+- **E3** (Section 6, Step 1). The condition "$n\ge n_0(\varrho)$" for the cost is $n\ge2/\varrho^2$.
+- **E4** (Theorem 2). The lower bound is for the lower tail only. Nothing is claimed about a lower bound for $\mathbb P\{N/n^2>a+\varepsilon\}$. It is not needed for $p_*=1$.
+- **E5** (Remark 7.3). All conditions on $n$ in the proof of Theorem 4 follow from $n\ge C\ell^{12}\eta^{-4}$. So Theorem 1, centred at $\mathbb EN(f_n)$ instead of $an^2$, holds for $n\ge\varepsilon^{-5}$, $\varepsilon\le\varepsilon_0$. (Checked by the auditor only.)
+- **E6** (Section 10). In the text for the sheet: $p=1$ itself is open. The sheet has its own text.
+- **S1** (simplification, from the blind reconstruction). In Section 4 one can drop the modes of order $>K$ instead of averaging over them: with $F(a)=\hat\psi_x^L(u_a)$ in place of $\mathbb E'\hat\psi_x^L(u_a+f'_{>K})$ one has $F(ta)=F(a)$ for $t\ne0$, hence $\varpi=0$ exactly, and Lemma 4.5 is not needed.
+- **S2** (from the blind reconstruction). Theorem 2 has a shorter proof without the Kac–Rice formula: count nodal domains by the integral of $1/|\Omega_x|$ and use Markov's inequality and the explicit density of the two laws.

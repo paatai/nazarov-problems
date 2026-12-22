@@ -13,7 +13,7 @@
 """
 import numpy as np
 import sympy as sp
-from scipy.optimize import minimize, minimize_scalar
+from scipy.optimize import minimize
 from scipy.special import gamma
 
 y, D = sp.symbols("y d")
@@ -27,7 +27,7 @@ C = sp.symbols("C")
 sol = C * y * (1 - y ** 2) ** (-D / 2)
 print("    solution C y (1-y^2)^(-d/2):", sp.simplify(y * (1 - y ** 2) * sol.diff(y) - (1 + (D - 1) * y ** 2) * sol) == 0)
 
-X, WX = np.polynomial.legendre.leggauss(80)
+X, WX = np.polynomial.legendre.leggauss(40)
 sphere = lambda n: 2 * np.pi ** (n / 2) / gamma(n / 2)       # area of S^{n-1}
 kappa = lambda n: np.pi ** (n / 2) / gamma(n / 2 + 1)
 
@@ -38,18 +38,23 @@ class Body:
 
     def rho(self, sinpsi):                                   # radial function, argument <v,e>
         psi = np.arcsin(np.clip(sinpsi, -1, 1)); phi = psi.copy()
-        for _ in range(60):
+        for _ in range(80):
             H, Hp = self.p(np.sin(phi)), self.q(np.sin(phi)) * np.cos(phi)
-            phi = psi - np.arctan2(Hp, H)
+            new = psi - np.arctan2(Hp, H); change = np.abs(new - phi).max(); phi = new
+            if change < 1e-15:
+                break
         H, Hp = self.p(np.sin(phi)), self.q(np.sin(phi)) * np.cos(phi)
         return np.sqrt(H * H + Hp * Hp)
 
     def section(self, d, x, t):                              # vol_{d-1}(K cap {<.,u> = t}), <u,e> = x
         chi = np.pi / 2 * (X + 1); wt = np.pi / 2 * WX; r = np.sqrt(1 - x * x)
         R = np.ones_like(chi)
-        for _ in range(60):
+        for _ in range(80):
             n = np.sqrt(t * t + R * R)
-            R = np.sqrt(self.rho((t * x + R * r * np.cos(chi)) / n) ** 2 - t * t)
+            new = np.sqrt(self.rho((t * x + R * r * np.cos(chi)) / n) ** 2 - t * t)
+            change = np.abs(new - R).max(); R = new
+            if change < 1e-15:
+                break
         return sphere(d - 2) * np.dot(wt, R ** (d - 1) * np.sin(chi) ** (d - 3)) / (d - 1)
 
     def A(self, d, x):
@@ -100,13 +105,16 @@ for trial in range(6):
     if trial == 1:
         Q = np.eye(4)[:, [0, 1, 2, 3]]
     B, N = Q[:, :2], Q[:, 2:]
-    ang = 2 * np.pi * np.arange(400) / 400; dirs = B @ np.array([np.cos(ang), np.sin(ang)])
+    ang = 2 * np.pi * np.arange(128) / 128; dirs = B @ np.array([np.cos(ang), np.sin(ang)])
 
     def area(z):
-        c = N @ z; R = np.ones(400)
+        c = N @ z; R = np.ones(128)
         for _ in range(80):
             v = c[:, None] + R * dirs; n = np.linalg.norm(v, axis=0); rr = K.rho(v[3] / n)
-            R = np.maximum(-(c @ dirs) + np.sqrt(np.maximum((c @ dirs) ** 2 - c @ c + rr ** 2, 0)), 1e-9)
+            new = np.maximum(-(c @ dirs) + np.sqrt(np.maximum((c @ dirs) ** 2 - c @ c + rr ** 2, 0)), 1e-9)
+            change = np.abs(new - R).max(); R = new
+            if change < 1e-13:
+                break
         return np.mean(R ** 2) * np.pi
     best = -minimize(lambda z: -area(z), np.array([.05, -.04]), method="Nelder-Mead", options=dict(xatol=1e-8, fatol=1e-13)).fun
     cosE = np.linalg.norm(B.T @ e); x = np.sqrt(max(0, 1 - cosE ** 2))     # <u,e> = sin of the angle between e and E

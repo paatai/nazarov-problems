@@ -2,7 +2,23 @@ Curated by Paata Ivanisvili
 
 # Revisions of paper/bm-energy-real-variable
 
-## Version 2, draft (22 December 2026)
+## Version 2, final (22 December 2026, 03:15 PT)
+Two paper audits of the draft (`main.tex` md5 `3c787c1e06275e42922874860520dbb2`), both ACCEPT WITH FIXES (FATAL 0, MAJOR 0; MINOR 7 and 5): `AUDIT_paper_1_v2.md` (A1),
+`AUDIT_paper_2_v2.md` (A2). All fixes are applied. No statement, proof or constant of the draft has changed. 16 pages (draft: 15).
+
+| Finding | Answer | Place |
+|---|---|---|
+| A1-M1, A2-M4: [JZ, Theorem 3.2] is a quantitative form of the test, not of the majorant theorem | Done: moved to "Real-variable tests"; [Lis, Theorem 1.3] stays with the majorants, "for Hölder continuous Ω" | Section 1.4 |
+| A1-M2, A2-M3: mainly increasing functions: the oscillation condition is on πσx + hu, not on hu | Done, wording of A2. Compared with the definition in [BaHa, § 1.5] | Section 1.4 |
+| A1-M3: [Ko1, § 5] assumes ∫Ωx⁻²dx < ∞ | Done; confirmed in the source, formula (5.16). The same correction on the sheet N151 | Section 1.4 |
+| A1-M4, A2-M5: the energy theorem is Theorems 7.17 and 7.18 of [Li] | Done | Section 1.4 |
+| A1-M5, A2-M1: the finite energy of the example with log log singularities needs a reason | Done, text of A2 with a shorter form of the inequality: 0 ≤ v(sx) − v(x) ≤ log(1/s)/max{1, log(1/x)} | after Theorem 1.1 |
+| A1-M6: reference to Remark 7.1 for the definition of hΩ₁ in [MNH] | Done | after Theorem 1.6 |
+| A1-M7: number of [BaHa, Theorem 1.2] not confirmed | Confirmed in the Russian original (Funktsional. Anal. i Prilozhen. 40 (2006), no. 4, 3–21): Theorem 1.2 is the description of admissibility, Theorem 1.4 the one on mainly increasing functions. Reference to [MNH, § 3.5.4] added | Remark 3.1 |
+| A2-M2: why exponents p < 1 are no restriction in [MP] | Done (entire functions of exponential type in L^p(ℝ) are bounded on ℝ) | Section 1.4 |
+| A2, Section 7, optional: real-variable proof for phases with τ′ ≥ δ|x|^ν | **Included** as Theorem 1.7, proof in Section 6.4. It answers the question that stood in Section 1.5 of the draft. Found and written by the second paper auditor; checked line by line at the merge by the writer of the paper, no gap; not seen by the first paper auditor. Two changes of wording: the sentence in the abstract, the first sentence of Section 6 | abstract, Sections 1.4, 1.5, 6.4 |
+
+## Version 2, draft (22 December 2026, 01:06 PT)
 Basis: `targets/beurling-malliavin-real-variable/` (problem N151 solved). New title: *A real-variable proof of the Beurling–Malliavin energy theorem* (version 1:
 *An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem*). The text is written anew; only the source quotations, the weight
 of Theorem 1.6 and a part of the credits come from version 1.

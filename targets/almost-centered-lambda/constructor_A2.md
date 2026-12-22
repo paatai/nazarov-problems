@@ -59,3 +59,12 @@ Proposition 3 of the main report: $c\lambda^2\le\varepsilon^*(n,p_0,\lambda)\le 
 ## 6. The steps to attack hardest
 
 Step 1 (the bathtub argument and the values for the ball); in Step 2 the sign and the vanishing of the term at infinity in Green's identity, and the passage from the integral inequality for $V$ to the monotonicity.
+
+## Errata after the audit
+
+22 December 2026, 03:10 PT, added by the recorder; the text above is unchanged (audited version: md5 c7aa0fd1e00d33cff2331ecab8c07106).
+
+1. (Credit, required by the audit.) Step 1, the inequality $|\nabla N|^2\le\frac{n-2}nN$ with the sharp constant, is **known**. It is due to V. G. Tkachev: Corollary 2.2 of *Subharmonicity of higher dimensional exponential transforms* (Oper. Theory Adv. Appl. 156, 2005, 257--277; arXiv:0902.2742) contains it for points outside the support, in a stronger form; see also *Sharp pointwise gradient estimates for Riesz potentials with a bounded density* (Anal. Math. Phys. 8 (2018), 711--730; arXiv:1803.11376). For points of the support remove a small ball around the point and let its radius tend to $0$. So the verdict in §4 refers to Theorem S and to the Corollaries S1 and S2 only.
+2. (Literature.) The planar analogue of Theorem S for Green functions is Theorem 3 of Z. Błocki and W. Zwonek, New York J. Math. 21 (2015), 151--161 (arXiv:1404.7692): $e^{-2t}|\{G<t\}|$ is non-decreasing.
+3. (Optional remarks of the auditor.) Step 4 proves that $t\mapsto(t-b)^{p_0}|\{f>t\}|$ is non-increasing on $(b,\infty)$, $b=\inf f$. Theorem S is equivalent to: $r^{n-2}f^*(r)$ is non-decreasing, where $f^*$ is the symmetric decreasing rearrangement.
+4. §5 is a heuristic argument. It is not a proof and was not audited as one.
