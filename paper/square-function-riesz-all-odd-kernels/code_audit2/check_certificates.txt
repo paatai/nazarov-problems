@@ -13,3 +13,6 @@ positive kernel (33,53): 96 terms, K = 17, degree 16; l < 4 one by one, l >= 4 w
 positive kernel (35,53): 107 terms, K = 18, degree 17; l < 2 one by one, l >= 2 with 29 triangles: OK
 positive kernel (37,53): 118 terms, K = 19, degree 18; l < 2 one by one, l >= 2 with 13 triangles: OK
 positive kernel (43,57): 153 terms, K = 22, degree 21; l < 3 one by one, l >= 3 with 1 triangles: OK
+dual certificate (31,91): 27 terms; l < 30 one by one, l >= 30 with 569 triangles: OK; the printed numbers agree with the file
+dual certificate (61,97): 19 terms; l < 4 one by one, l >= 4 with 533 triangles: OK; the printed numbers agree with the file
+ALL CHECKS PASSED

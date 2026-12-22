@@ -9,6 +9,6 @@ rows=dict(VERSION_LINE=sys.argv[1].replace('TIME',t),
 for k,v in rows.items(): h=h.replace(k,v)
 import os
 parts=[h]
-for f in ['part1_necessity.md','part2_sufficiency.md','part3_theorem2.md']:
+for f in ['part1_necessity.md','part2_sufficiency.md','part3_theorem2.md','part4_literature.md']:
     if os.path.exists(here+'code_blind_B/'+f): parts.append(open(here+'code_blind_B/'+f).read())
 open(here+'blind_reconstruction_B.md','w').write('\n'.join(p.rstrip()+'\n' for p in parts))

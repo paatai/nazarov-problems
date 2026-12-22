@@ -1,2 +1,8 @@
 Curated by Paata Ivanisvili
 # output of: python3 two_modes_audit.py
+(1) lowest frequencies in the class: [('0.5000', 'cos(0ax) sin(1y/2)'), ('0.9014', 'cos(1ax) sin(1y/2)'), ('1.2500', 'sin(1ax) sin(1y)'), ('1.5000', 'cos(0ax) sin(3y/2)'), ('1.5811', 'cos(2ax) sin(1y/2)'), ('1.6771', 'cos(1ax) sin(3y/2)')]
+    J(e,S1) = (a/4)(N1+N3): 3.6e-16   J(e,N1) = (a/8)(3S3-S1-C3+3C1): 6.7e-16
+(2) max error of d/dt<v,chi> = -<Lv,J(e,chi)>: 4.5e-14
+(3) max error of the formula for P': 2.3e-14; largest P'/bound for random v: 0.973
+    operator norm of the form: 2.301221, sqrt(5.2964) = 2.301391; growth rate/a on E=0: 0.178889 (used: 0.179)
+(4) min of <Lv,v> - A0(D_+ - nu P) over random v: 4.924e-01 (must be >= 0)

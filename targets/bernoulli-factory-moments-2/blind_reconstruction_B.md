@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction B: which functions have a Bernoulli factory with a bounded α-moment (N186)
 
 Statements: `blind_statements_A.md`, md5 67b6acae508250371b07793505cf94e4. Started 22 December 2026, 07:14 PT.
-FIFTH VERSION, 09:19 PT. Final version due 10:00 PT.
+SIXTH VERSION, 09:19 PT. Final version due 10:00 PT.
 
 ## 1. Verdicts and disclosure
 
@@ -259,3 +259,7 @@ The *territory* of ν is B_ν = [z_ν−R_ν, z_ν+R_ν], R_ν = 3δ_L. *Stages:
 because m_νw_ν² > 1/87. By (W1), 4^{−L_{r(ν')}}m_{ν'} > 4m_ν for a child ν', so the numbers n belonging to different nodes of the path are different. Therefore Σ_{n}n^αW_n(p) ≥ c_6Σ_ν4^{−j(ν)α} (sum over the nodes of the path). For the nodes in stage r, Σ_νϱ_r4^{−j(ν)α} ≥ r^{−2} by the definition of the stages, so Σ_νc_64^{−j(ν)α} ≥ c_6r^{−2}/ϱ_r ≥ 1. There are infinitely many stages, so Σ_nn^αW_n(p) = ∞, a contradiction. So f does not have (P), and therefore not (U). ∎
 
 *Remarks.* (1) Only the property ω(u) = o(u^α) enters (through ϱ_r → 0). The proof shows why the threshold is an iterated logarithm: a source can hide at most L^{θ²/2} of its L children from the points at which they are placed, and the children sit at the distances where the source would be visible at the scale n_j with the width θ𝔇 ≈ (log L)^{1/2}. (2) For ω(u) = (1+u)^α the condition of Theorem 2 is the condition of Proposition "the cost of a bump" in `paper/factory-moments`, which implies (U); so the exponent in ω(u) = o(u^α) cannot be improved in this scale.
+
+## 7. Literature (searched 22 December 2026, 09:20 PT, after the proofs were written)
+
+Two web searches ("Bernoulli factory", moments of the number of tosses, characterization, local polynomial approximation, iterated logarithm, 2026). Found: Holtz, Nazarov and Peres (question at the end of their paper); C. D. Long, *Stopping-time moments of Bernoulli factories*, preprint 2612.01357 (December 2026): a dual characterization of the attainable moment bounds by finite tests on finitely many values of f, and the failure of the condition with local approximation numbers in both directions; his proof for the sufficiency direction has the same source as the lower bound here (likelihood ratios given survival; a tree of nested intervals), and the statement of Theorem 2 can be seen as a sharp form of it. Online notes on Bernoulli factories list the question as open. I found no characterization of (U) or (P) by local approximation numbers and no statement equivalent to Theorem 1 or Theorem 2; both are new as far as I can tell. No search result came from a copy of this repository.
