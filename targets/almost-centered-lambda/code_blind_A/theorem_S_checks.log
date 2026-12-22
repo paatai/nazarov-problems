@@ -1,0 +1,11 @@
+Test 1: unit ball: max R = 1.000000 (exact supremum 1)
+Test 1: 60 random ellipsoids, 1.2e6 pairs: max R = 1.000000
+Test 2: radii 1, 1, gap 0.5: max R = 0.898058, max |d sigma||d h|/2 = 0.908995, S1 quotient (>= 1): 1.6114
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_blind_A/theorem_S_checks.py", line 117, in <module>
+    test1(); test2(); test3(); test4()
+             ^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/almost-centered-lambda/code_blind_A/theorem_S_checks.py", line 73, in test2
+    assert np.abs(h(bd) - 1).max() < 1e-6
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

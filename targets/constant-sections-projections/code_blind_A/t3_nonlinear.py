@@ -44,7 +44,7 @@ def setup(d, z0, P, Q, amp):
     a1 = Po.polyval(zs, Po.polyder(ab)); d2 = Po.polyval(zs, Po.polyder(dl, 2)); return K, a, zs, t0, 2 * K.nu * a1 / d2 / (2 * t0)
 
 
-def solve(d, z0, P, Q, amp, c, N=26, M=70, frac=.6, verbose=True):
+def solve(d, z0, P, Q, amp, c, N=26, M=70, frac=.6, reg=.25, rcond=1e-9, verbose=True):
     K1, a, zs, t0, Ct = setup(d, z0, P, Q, amp); ev = basis(t0, frac * Ct, N)
     zz = zs + (1 - zs) * (1 + np.cos(np.pi * (np.arange(M) + .5) / M)) / 2
     J1, p1 = K1.maxJ(zz); A = linear_matrix(K1, zz, p1, ev, N) / (1 - zz)[:, None]
@@ -54,25 +54,28 @@ def solve(d, z0, P, Q, amp, c, N=26, M=70, frac=.6, verbose=True):
     fd = (dJ[0] - dJ[1]) / (2 * e) / (1 - zz)
     if verbose:
         print("d=%d amp=%g: z0=%.6f t0=%.6f C_t=%.4f; linearisation against finite differences: max|diff|=%.1e of %.1e" % (d, amp, zs, t0, Ct, np.max(np.abs(fd - A[:, j])), np.max(np.abs(fd))))
-    sc = np.linalg.norm(A, axis=0); U, S, Vt = np.linalg.svd(A / sc); 
-    if verbose:
-        print("   singular values: largest %.2e ... last four %s" % (S[0], S[-4:]))
-    # normalisation u(1)=int psi tau^-2 = c
+    # regularisation: psi=E(t) sum c_j T_j(s); penalise high degree so that only smooth psi are used
     x, w = Le.leggauss(200); t = t0 + (1 - t0) * (x + 1) / 2; nrm = (ev(t)[0] * (w * (1 - t0) / 2 / t ** 2)[:, None]).sum(0)
-    B = np.vstack([A / np.max(np.abs(A)), nrm[None, :] / np.max(np.abs(nrm))]); co = np.zeros(N); hist = []
-    for it in range(8):
+    D = np.exp(-reg * np.arange(N)); An = np.max(np.abs(A)); S = np.linalg.svd(A * D / An, compute_uv=False)
+    if verbose:
+        print("   singular values (weighted basis):", " ".join("%.1e" % q for q in S[:3]), "...", " ".join("%.1e" % q for q in S[-5:]))
+    B = np.vstack([A * D / An, 10 * (nrm * D)[None, :] / np.max(np.abs(nrm))]); co = np.zeros(N); hist = []; best = None
+    for it in range(9):
         K2 = Body(d, a, t0, (lambda t: tuple(q @ co for q in ev(t)))); J2, p2 = K2.maxJ(zz, p1)
         r = (J2 - J1) / (1 - zz); hist.append(np.max(np.abs(r)))
-        rhs = -np.append(r / np.max(np.abs(A)), (nrm @ co - c) / np.max(np.abs(nrm)))
-        co = co + np.linalg.lstsq(B, rhs, rcond=1e-13)[0]
-        if it > 2 and hist[-1] > .3 * hist[-2]:
+        if it and (best is None or hist[-1] < best[0]):
+            best = (hist[-1], co.copy())
+        rhs = -np.append(r / An, 10 * (nrm @ co - c) / np.max(np.abs(nrm)))
+        co = co + D * np.linalg.lstsq(B, rhs, rcond=rcond)[0]
+        if it > 3 and hist[-1] > .5 * hist[-2]:
             break
+    co = best[1]
     K2 = Body(d, a, t0, (lambda t: tuple(q @ co for q in ev(t))))
     return K1, K2, a, zs, t0, ev, co, hist, zz
 
 
 if __name__ == "__main__":
-    for args in ((3, .7, 1, -1.05, 1.0, .02), (5, .7, -1, 0, .3, .02)):
+    for args in ((3, .7, 1, -1.05, 1.0, .02), (5, .85, -1.0, .82, 3.0, .01)):
         K1, K2, a, zs, t0, ev, co, hist, zz = solve(*args)
         print("   residuals max|J2-J1|/(1-z) along the iteration:", " ".join("%.1e" % h for h in hist), flush=True)
         zt = zs + (1 - zs) * np.linspace(.03, .999, 23); J1, p1 = K1.maxJ(zt, nq=80); J2, p2 = K2.maxJ(zt, p1, nq=80)

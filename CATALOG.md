@@ -1758,6 +1758,7 @@ Main content: Theorem BM1 (if ω is a majorant with finite logarithmic integral 
 - Restatement: Prove, by the real-variable method of this paper (Hilbert transform, no energy/potential theory/complex analysis), the Beurling–Malliavin theorem: if ∫Ω(x)/(1+x²)dx < ∞ and the Dirichlet-type integral E(Ω/x) < ∞, then L^p_ω = {f: f/ω ∈ L^p} contains a nonzero function with spectrum of arbitrarily small width (p < ∞), and the regularized majorant ω_ε is fully admissible (p = ∞).
 - Known in the paper: Theorem BM1 and the multiplier theorem by the elementary method; the general energy theorem only via the original [BM1] proof.
 - Assessment: precision=precise (as a statement to be proved by a specified method), difficulty=medium/hard, note=methodological question; the theorem itself is known.
+- Solved by this project on 22 December 2026 (sheet N151; paper/bm-energy-real-variable/).
 
 #### Soft remarks
 - §0.6, p. 701: for model subspaces "its possibilities seem to be very far from exhausted" (programme).
@@ -6245,7 +6246,7 @@ Setting: G = (V,E) finite connected, |V| = n, f_0 : V → [0,1]; at each step a 
 - First polynomial (and sharp) convergence-time bounds for asynchronous ℓ^p-energy minimization (p ≠ 2) and for Lipschitz learning dynamics, with and without boundary; for p = 2 the bound matches Elboim–Peres–Peretz up to a log factor.
 
 #### Hints for openness check
-- Very recent preprint (Aug 2025); Q1 and Q2 are presumably open. Search citing works of arXiv:2508.19411 and literature on "p-harmonic extension iterative method convergence rate graphs" (Flores–Calder–Lerman; Elmoataz–Desquesnes–Toutain; Adil–Kyng–Peng–Sachdeva ℓ^p-regression).
+- Very recent preprint (Aug 2025); Q1 and Q2 were presumed open when this file was written. Update of 22 December 2026: both are answered in this project, Q1 on the sheet N217 (the answer is no) and Q2 on the sheet N218 (the conjecture is true). Search citing works of arXiv:2508.19411 and literature on "p-harmonic extension iterative method convergence rate graphs" (Flores–Calder–Lerman; Elmoataz–Desquesnes–Toutain; Adil–Kyng–Peng–Sachdeva ℓ^p-regression).
 - The TeX source contains further commented-out draft questions (random vs. optimal update orders, synchronous updates, boxes in ℤ^d with boundary, bounded-degree graphs as p → 1, weighted/reversible chains, Eulerian digraphs, i.i.d. initial data on infinite graphs, tug-of-war absorption times); they do not appear in the arXiv PDF and are not catalogued as problems.
 
 ## P143 — Covering lemmas associated to maximal operators of weak type

@@ -1,4 +1,5 @@
-# Theorems 1, 2, 4 on random and special polytopes.  Printed: largest ratio left/right over the family (must be < 1).
+# Theorems 1, 2, 4 on random and special polytopes.  Printed: number of bodies tested (failed runs of the geometry routines are counted, not hidden)
+# and the largest ratio left/right over the family (must be < 1; for '1a strong' the difference left-right, must be < 0).
 import numpy as np, sys, math
 from bodies import *
 rng = np.random.default_rng(1)
@@ -11,11 +12,11 @@ def ratios(P):
     return np.array([a, np.linalg.norm(g-i)*d/((d-1)*D), np.linalg.norm(g-i)*d/(2*(d-1)*R), s, np.linalg.norm(i-o)/R, np.linalg.norm(i-o)/R1, (R-r)/R1, np.linalg.norm(g-o)/(R*math.sqrt((d-1)/(d+1)))])
 names = ['1a', '1b', '1c', '1a strong(<0)', '2 R', '2 diam', '(R-r)/R1', '4']
 def family(name, gen, n):
-    best = np.full(8, -9.0)
+    best = np.full(8, -9.0); bad = 0
     for _ in range(n):
         try: best = np.maximum(best, ratios(gen()))
-        except Exception as e: pass
-    print('%-34s' % name, '  '.join('%s %.4f' % (a, b) for a, b in zip(names, best)), flush=True)
+        except Exception as e: bad += 1
+    print('%-34s' % name, 'tested %d, failed %d; ' % (n-bad, bad), '  '.join('%s %.4f' % (a, b) for a, b in zip(names, best)), flush=True)
 for d in (2, 3, 4, 5):
     n = {2: 600, 3: 500, 4: 250, 5: 120}[d]
     family('d=%d gaussian points' % d, lambda: rng.normal(size=(rng.integers(d+1, d+12), d)), n)

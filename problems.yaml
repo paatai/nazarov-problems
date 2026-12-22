@@ -903,21 +903,32 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: question (a) is answered for the uncentered operator, question (b) in part. (a) For every p > 1, every dimension n and every symmetric convex body K, ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p for all f ≥ 0, with an absolute constant c > 0. So the gain ε*(n,p,1) of the uncentered maximal function is bounded below independently of n and does not decay with the dimension (new as far as we can tell; the proof uses Bourgain''s dimension-free L² bound for the centered maximal operator). For 1 < p < 2 there is the simple bound ε*(n,p,1) ≥ (p/(2(p−1)))^(1/p) − 1. For fixed λ < 1: for Euclidean balls and cross-polytopes the gain ε*(n,p,λ) is bounded below independently of n, for every λ ∈ (0,1] and every p > 1; for every symmetric convex body this holds if p < 1 + λ/((1+λ)(1−λ)(1+2λ)), a bound that tends to infinity as λ → 1 (new as far as we can tell). Cubes: ε*(n,p,1) ≤ (p/(p−1))^(1/p) − 1 in every dimension (known in substance), and ε*(n,p,1) does not increase with n; whether equality holds is open. A level-set inequality that would give equality fails in every dimension n ≥ 2: a 128×128 square with two unit holes has no fractional cover of total area at most its own by squares that meet its complement (exact integer certificate). On the other hand every open set has a fractional cover by cubes that meet its complement with total volume less than twice its own, in every dimension. Balls: every tested family of functions grows with n (radial non-increasing functions at least like 2^(n/2−p), slabs at least like √n), which suggests that ε*(n,p,1) tends to infinity. (b) If n ≥ 3 and 1 < p < n/(n−2), then ε*(n,p,λ) ≥ c(n,p) > 0 for all λ ∈ [0,1] and every symmetric convex body, so there is no decay as λ → 0; this follows from the inequality for the centered maximal operator proved for N023. For balls, n ≥ 3 and p > n/(n−2), ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) as λ → 0 (new as far as we can tell). Open: cubes and other bodies with flat caps at fixed λ < 1 and large p; for balls, n ≥ 3 and p ≥ n/(n−2), a quantitative lower bound as λ → 0; the sharp constants'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: question (a) is answered for the uncentered operator (λ = 1), for Euclidean balls with the exact constant; question (b) in part. (a) Euclidean balls and ellipsoids: the best constant in ‖M₁f‖_p ≥ A‖f‖_p, f ≥ 0, is A(n,p,1) = (p/(p−1))^(1/p) for every dimension n and every 1 < p < ∞, so there is no dependence on n (new for n ≥ 2 as far as we can tell; for n = 1 the bound is due to Lerner, 2010). The proof is an exact formula: every open set of finite measure is a fractional disjoint union of balls that touch its complement, with an explicit measure on the centres; it gives ∫_{M₁f>t} f ≤ t|{M₁f>t}|. Every symmetric convex body K: the gain ε*(n,p,1) lies between a positive constant that does not depend on n and (p/(p−1))^(1/p) − 1; the lower bound is ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p with an absolute constant c > 0 (new as far as we can tell; the proof uses Bourgain''s dimension-free L² bound for the centered maximal operator). For fixed λ < 1: for Euclidean balls and cross-polytopes ε*(n,p,λ) is bounded below independently of n, for every λ ∈ (0,1] and every p > 1; for every symmetric convex body this holds if p < 1 + λ/((1+λ)(1−λ)(1+2λ)), a bound that tends to infinity as λ → 1 (new as far as we can tell). Cubes: ε*(n,p,1) does not increase with n; whether it equals (p/(p−1))^(1/p) − 1 for n ≥ 2 is open. The level-set inequality that would give equality fails for cubes in every dimension n ≥ 2: a 128×128 square with two unit holes has no fractional cover of total area at most its own by squares that meet its complement (exact integer certificate). On the other hand every open set has a fractional cover by cubes that meet its complement with total volume less than twice its own, in every dimension. (b) If n ≥ 3 and 1 < p < n/(n−2), then ε*(n,p,λ) ≥ c(n,p) > 0 for all λ ∈ [0,1] and every symmetric convex body, so there is no decay as λ → 0; this follows from the inequality for the centered maximal operator proved for N023. For balls, n ≥ 3 and p > n/(n−2), ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) as λ → 0 (new as far as we can tell). Open: the sharp constant for cubes (n ≥ 2, λ = 1) and for λ < 1; cubes and other bodies with flat caps at fixed λ < 1 and large p; for balls, n ≥ 3 and p ≥ n/(n−2), a quantitative lower bound as λ → 0'
   openness_file: catalog/openness/A2_weights.md
-  target: uncentered-maximal-dimension
+  status_refs:
+  - label: A. K. Lerner, J. Anal. Math. 112 (2010) — the sharp lower bound on the line, by the rising sun lemma
+    url: https://doi.org/10.1007/s11854-010-0032-1
+    locator: Section 4
+  - label: W.-Y. Pan, X.-H. Dong, preprint (2022) — the same constant when the level sets have suitable disjoint covers
+    url: https://arxiv.org/abs/2210.00526
+    locator: Theorem 3.6
+  papers:
+  - uncentered-maximal-dimension
+  target: uncentered-balls-sharp
   progress: partial
   result: partial
-  short_title: Lower bounds for uncentered maximal functions - a dimension-free gain for every p, covering constant below 2, no growth for cubes
+  short_title: Lower bounds for uncentered maximal functions - the exact constant (p/(p−1))^(1/p) for balls in every dimension; a gain that does not depend on the dimension for every convex body and every p
   keywords:
   - uncentered maximal function
   - lower bounds
+  - sharp constants
   - dimension dependence
   - rising sun lemma
+  - distance function
+  - tilings by balls
   - tilings by cubes
   - Bennett-Sharpley problem
-  recorded: '2026-12-09 13:51 PT'
-  recorded_commit: 'aaeca029'
+  recorded: '2026-12-22 01:59 PT'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -1930,7 +1941,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the order of decay is exp(−Θ(R^(3/2) (log R)^(1/4))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. With φ(R) = R^(3/2) (log(R+1))^(1/4) there are absolute constants C, c > 0 such that c exp(−Cφ(R)) ≤ P(ℓ_z > R) ≤ C exp(−cφ(R)) for all R ≥ 1. This answers Question 12.2 of Nazarov, Sodin and Volberg as printed, in the form in which they state their own results. The upper bound is new (December 2026) and has two independent proofs: where the curve is slow, f''/f is close to a rational function of degree O(log R) in discs of radius √(log R), and by complex dynamics (Fatou; Khavinson and Neumann) such a function has only O(log R) attracting fixed points; so the area plus the number of zeros near the curve is at least a constant times the length times √(log R), which makes depth expensive, while a long travel time is unlikely by its exponential law. The lower bound comes from a gradient curve that follows an Archimedean spiral with turns about 2√(log R) apart (Theorem D of the paper: exp(−26 R^(3/2) (log R)^(1/4)) for R ≥ 5·10^11). So long gradient curves are much more likely than long displacements, whose tail is exp(−Θ(R^(8/5))). New as far as we can tell. Not determined, and not asked in the source: the asymptotic constant'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the order of decay is exp(−Θ(R^(3/2) (log R)^(1/4))). Here ℓ_z is the length of the gradient curve from a point z to the zero (sink) at which it ends. With φ(R) = R^(3/2) (log(R+1))^(1/4) there are absolute constants C, c > 0 such that c exp(−Cφ(R)) ≤ P(ℓ_z > R) ≤ C exp(−cφ(R)) for all R ≥ 1. This answers Question 12.2 of Nazarov, Sodin and Volberg as printed, in the form in which they state their own results. The upper bound is new (December 2026) and has two independent proofs: where the curve is slow, f''/f is close to a rational function of degree O(log R) in discs of radius √(log R), and by complex dynamics (Fatou; Khavinson and Neumann) such a function has only O(log R) attracting fixed points; so the area plus the number of zeros near the curve is at least a constant times the length times √(log R), which makes depth expensive, while a long travel time is unlikely by its exponential law. The lower bound comes from a gradient curve that follows an Archimedean spiral with turns about 2√(log R) apart (Theorem 1.2 of the paper: exp(−26 R^(3/2) (log R)^(1/4)) for R ≥ 5·10^11). So long gradient curves are much more likely than long displacements, whose tail is exp(−Θ(R^(8/5))). New as far as we can tell. Not determined, and not asked in the source: the asymptotic constant'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: D. D'Acunto, K. Kurdyka, Ann. Polon. Math. 127 (2021), 13–50; lengths of gradient curves of polynomials (method)
@@ -2866,7 +2877,7 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, dimension m = 2: the answer to (a) is yes for a class of planar fields whose covariance may change sign. Let ρ be the spectral measure of a planar stationary Gaussian field and suppose that c₁ρ₀ ≤ ρ ≤ c₂ρ₀ for some measure ρ₀ with nonnegative Fourier transform (and: 8 moments, no atoms, density bounded below near 0). Then almost surely all nodal domains and all level lines are bounded; no sign condition, no symmetry and no rate of decay is assumed for the covariance of the field itself. Examples: every spectral density comparable to (1+|λ|²)^(−N), N > 5; the covariance (b−|x|²)exp(−|x|²/2) for every b > 2; h + εM for every ε > 0, h with bounded compactly supported spectral density, M an independent field with density (1+|λ|²)^(−6). Part (b): if in addition the field has the symmetries of the square and its covariance is O(|x|^(−β)) with β > 4, then the box-crossing property holds at level 0 and P{diam G₀ > R} ≤ C R^(−c), P{vol G₀ > t} ≤ C t^(−c/2). Tool: P(E₁ ∩ … ∩ E_j) ≥ ∏ P(E_i)^(c₂/c₁) for increasing events, a substitute for the FKG inequality (from Pitt''s theorem and Borell''s reverse hypercontractivity); it is false for the random plane wave. New as far as we can tell; an unpublished result of Vanneuville (2024) on crossing probabilities without positive association, reported by Beffara and Gayet, may overlap with (b). For nonnegative covariances (a) is Alexander''s theorem (1996). Open: the random plane wave and all other sign-changing planar covariances outside this class and the additive fields of Muirhead (2022); the exponents'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, Ann. Probab. 51 (2023) — m ≥ 3: an unbounded nodal hypersurface exists (negative answer for Bargmann–Fock and positively correlated fields)'
@@ -2878,6 +2889,9 @@ problems:
   - label: 'V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)'
     url: https://doi.org/10.1007/s10240-017-0093-0
     locator: Thm 1.3, Cor. 1.4
+  - label: 'A. Rivera, H. Vanneuville, Ann. Inst. Henri Poincaré Probab. Stat. 55 (2019) — m = 2, nonnegative covariance: box-crossing property for decay |x|^(−β), β > 4'
+    url: https://doi.org/10.1214/18-AIHP931
+    locator: Thm 1.1
   - label: 'A. Rivera, preprint (2021) — monochromatic waves in all sufficiently high dimensions: an unbounded nodal component exists'
     url: https://hal.science/hal-03320870
     locator: Thm 1.2, Cor. 1.3
@@ -2887,6 +2901,24 @@ problems:
   - label: 'V. Dewan, S. Muirhead, Probab. Theory Related Fields 185 (2023) — m = 2, positive correlations: lower bound for the tail (one-arm exponent at most 1/3)'
     url: https://doi.org/10.1007/s00440-022-01176-3
     locator: Thm 1.2, Cor. 1.9
+  - label: V. Beffara, D. Gayet, arXiv:1710.10644, version 3 (June 2026) — box-crossing property without positive association for the Ising model at high temperature; reports an unpublished result of H. Vanneuville for signs of Gaussian fields
+    url: https://arxiv.org/abs/1710.10644v3
+    locator: Thm 1; Related works
+  target: nodal-domain-bounded
+  progress: partial
+  result: partial
+  short_title: 'Nodal domain of the origin: bounded almost surely, with polynomial tails, for a class of planar Gaussian fields whose covariance may change sign; the random plane wave stays open'
+  keywords:
+  - stationary Gaussian fields
+  - nodal domains
+  - level lines
+  - percolation without positive association
+  - FKG inequality
+  - reverse hypercontractivity
+  - box-crossing property
+  - Russo–Seymour–Welsh theory
+  - random plane wave
+  recorded: '2026-12-22 01:59 PT'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds

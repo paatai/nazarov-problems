@@ -6,17 +6,38 @@ from lin import *
 from profile_lp import choose
 
 
-def exact_contact(d, al, y0, eps):
-    """H_1 = 1+eps*a, a' = sum al_j y^(2j) + v0 y^2 + v1 y^4, v such that y_+ - y_- has a double zero at the x with y_-(x)=y0"""
+class Ends:
+    """T = y_+ o y_-^(-1) and nu for a general H (formula (3.1))"""
+    def __init__(self, b, d, n=60):
+        self.b, self.d, self.m, self.S = b, d, (d-2)/2, Section(b, d, n)
+
+    def at_x(self, x):
+        t = self.S.tau(x) if x < 1 else 0.0
+        return (t,)+tuple(self.S.ends(x, t))
+
+    x_of = Lin.x_of
+
+    def kend(self, x, tau, sg, y):
+        p, q, X = pqX(self.b, sg*y)
+        return abs(self.S.dN(x, tau, sg*y))**(self.m-1)*q/(y*p**(self.d-3))
+
+    def T_nu(self, z):
+        x = self.x_of(z); t, yp, ym = self.at_x(x)
+        return yp, self.kend(x, t, -1, ym)/self.kend(x, t, 1, yp), x
+
+
+def exact_contact(d, ac, y0, eps, n=60):
+    """H_1 = 1+eps*(a + v0 y^3/3 + v1 y^5/5), v such that y_+ - y_- has a double zero at the x with y_-(x)=y0"""
+    c3, c5 = C.poly2cheb([0, 0, 0, 1/3]), C.poly2cheb([0, 0, 0, 0, 0, 1/5])
+
     def F(v):
-        A = np.zeros(2*len(al)+1); A[2::2] = al; A[2] += v[0]; A[4] += v[1]
-        H = P.polyadd([1.0], eps*P.polyint(A)); L = Lin(H, d, n=48); x0 = L.x_of(y0); h = 2e-3
+        H = C.chebadd([1.0], eps*C.chebadd(ac, C.chebadd(v[0]*c3, v[1]*c5))); L = Ends(ChebH(H), d, n); x0 = L.x_of(y0); h = 1e-3
         g = lambda x: (lambda r: r[1]-r[2])(L.at_x(x))
         return np.array([g(x0), (8*(g(x0+h)-g(x0-h))-(g(x0+2*h)-g(x0-2*h)))/(12*h)])/eps, H, x0
     v = np.zeros(2)
-    for it in range(8):
+    for it in range(7):
         f, H, x0 = F(v)
-        if np.max(np.abs(f)) < 1e-11: break
+        if np.max(np.abs(f)) < 3e-11: break
         J = np.empty((2, 2)); e = 1e-4
         for k in range(2):
             w = v.copy(); w[k] += e; w2 = v.copy(); w2[k] -= e
@@ -27,7 +48,7 @@ def exact_contact(d, al, y0, eps):
 
 class Pair:
     def __init__(self, coef, d, y0, kap, J=40, ng=160, nq=500):
-        self.L = Lin(coef, d, n=nq); self.b = self.L.b; self.d = d; self.m = (d-2)/2; self.y0 = y0; self.kap = kap; self.J = J
+        self.b = ChebH(coef); self.L = Ends(self.b, d, 60); self.d = d; self.m = (d-2)/2; self.y0 = y0; self.kap = kap; self.J = J
         k = np.arange(ng); self.xi = np.cos(np.pi*(k+.5)/ng)[::-1]; self.g = y0+(1-y0)*(1+self.xi)/2
         self.bw = ((-1.0)**k*np.sin(np.pi*(k+.5)/ng))[::-1]
         V = C.chebvander(self.xi, ng-1); Vi = np.linalg.inv(V)

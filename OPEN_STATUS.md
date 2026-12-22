@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 50, UNCLEAR: 25, SOLVED: 71 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -159,7 +159,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 | P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | N023: answered |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | N026: answered |
-| P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | — |
+| P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | N093: partial |
 | P100-Q2 | Variance of the total number of nodal components for tame ensembles on manifolds | PARTIALLY SOLVED | N094: partial |
 | P100-Q3 | Exponential concentration of the number of nodal components | PARTIALLY SOLVED | N095: partial |
 | P112-Q1 | Sample complexity of worst-case trace reconstruction | PARTIALLY SOLVED | — |
@@ -3841,6 +3841,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
 - Searches done: P100 citing works (162, scanned); arXiv `all:"random plane wave" AND all:percolation` 2, `all:"Russo-Seymour-Welsh" AND all:"random plane wave"` 1; zbMATH "random plane wave percolation" 10; WebSearch "random plane wave nodal lines bounded 'no percolation at criticality' proof" (5); Beliaev's survey (Probab. Surveys 2023). Dec 6, 2026.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low (random plane wave case); key difficulty=no FKG and no quasi-independence at criticality for sign-changing, slowly decaying correlations;
   suggested angle=push MRV's Harris-type half-plane argument towards full-plane non-percolation for $D_4$-symmetric fields.
+- 2026-12-22: status unchanged (PARTIALLY SOLVED); partial result of this project for $m=2$, hostile audit and blind reconstruction passed (sheet N093; `targets/nodal-domain-bounded/AUDIT.md`): if $c_1\rho_0\le\rho\le c_2\rho_0$ for a measure $\rho_0$ with nonnegative Fourier transform (8 moments, no atoms, density bounded below near $0$), then a.s. all nodal domains and level lines are bounded; the covariance itself may change sign, for example $(b-|x|^2)e^{-|x|^2/2}$, $b>2$. With the symmetries of the square and $k=O(|x|^{-\beta})$, $\beta>4$: box-crossing property at level $0$ and $\mathbb P\{\operatorname{vol}(G_0)>t\}\le Ct^{-c}$. The random plane wave is not covered and stays open. Correction to the lines above: Alexander's theorem needs no symmetry; the additive planar fields of Muirhead (2022) are a further known case with a sign-changing covariance.
+- Our progress (verified, from `problems.yaml`): N093 — partial; see [sheet](problems/N093-is-the-nodal-domain-containing-the-origin-a-s-of/problem.pdf), `targets/nodal-domain-bounded/AUDIT.md`.
 
 ### P100-Q2: Variance of the total number of nodal components for tame ensembles on manifolds
 - Statement: For a tame parametric Gaussian ensemble $(f_L)$ on a compact $X^m$ with $n_\infty(X)>0$ (Kostlan with $L=\sqrt n$, random spherical harmonics, trigonometric), find the asymptotics of $\operatorname{Var}N(f_L)$, or at least nontrivial bounds; the guess is $\asymp L^m$.
@@ -3978,7 +3980,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogu
   suggested angle=numerically evaluate \(\|M_uf\|_p/\|f\|_p\) for radial test functions (Gaussians, ball indicators, truncated powers) for the uncentered ball operator as \(n\) grows. This decides between exponential decay and a dimension-free bound before attempting a proof.
 - 2026-12-21: consequence of the theorem under P089-Q1 for part (b): for \(n\ge3\), \(1<p<n/(n-2)\) and every \(K\), \(\varepsilon(n,p,\lambda)\ge\varepsilon(n,p,0)\ge c(n,p)>0\) for all \(\lambda\in[0,1]\), because \(M_\lambda\ge M_0\); so there is no decay as \(\lambda\to0\) in this range (sheet N029, item (v)). For balls and \(p\ge n/(n-2)\) a quantitative lower bound as \(\lambda\to0\) is still missing.
 - 2026-12-22: part (a) for \(\lambda=1\) and Euclidean balls is settled by this project: \(\inf_{f\ge0}\|M_1f\|_p^p/\|f\|_p^p=\frac p{p-1}\) for every \(n\ge1\) and \(1<p<\infty\), so there is no dependence on \(n\) (new for \(n\ge2\) as far as we can tell; \(n=1\): Lerner, J. Anal. Math. 112 (2010)). For every symmetric convex \(K\) the gain at \(\lambda=1\) is at most \((p/(p-1))^{1/p}-1\). Still open: the sharp constant for cubes and \(n\ge2\); sharp constants for \(\lambda<1\); part (b) as above (sheet N029, item (ix)).
-- Our progress (verified, from `problems.yaml`): N029 — partial; see [sheet](problems/N029-the-true-dependence-of-a-n-p-1-on-the-dimension/problem.pdf), `targets/uncentered-maximal-dimension/AUDIT.md`.
+- Our progress (verified, from `problems.yaml`): N029 — partial; see [sheet](problems/N029-the-true-dependence-of-a-n-p-1-on-the-dimension/problem.pdf), `targets/uncentered-balls-sharp/AUDIT.md`.
 
 ### P108-Q2: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
 - Statement: for \(s\notin\mathbb Z\) and non-atomic \(\mu\), suppose every operator with kernel \(\Omega(x/|x|)|x|^{-s}\) (\(\Omega\) odd, \(\|\Omega\|_{C^1}\le1\)) is uniformly \(L^2(\mu)\)-bounded. Does \(\mathcal W_2(\mu,Q)\le C\mu(Q)\) follow? Only \(s\in(1,d-1)\), \(d\ge3\), is open.

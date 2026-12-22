@@ -72,6 +72,8 @@ def simulate(D0, m, chains=3000, sweeps=1500, burn=500, seed=0):
     print(f'D0={D0:.0e} m={m}: <X>={Xs.mean():.1f}+-{bl.std()/np.sqrt(9):.1f}; effective V_e={ve:.2f}, V_o={vo:.2f}, -2(V_e^2+2V_eV_o-V_o^2)={-2*(ve*ve+2*ve*vo-vo*vo):.1f}; M_k (k=2..): ' + ' '.join(f'{x:.2f}' for x in Ms), flush=True)
 
 
+# usage: python3 near_threshold.py chains sweeps indices-of-jobs (comma separated)
 if len(sys.argv) > 1:
-    for D0, m in ((1e-1, 7), (1e-2, 8), (1e-3, 9), (1e-4, 10), (1e-6, 12), (1e-8, 13), (1e-12, 16)):
-        simulate(D0, m, chains=int(sys.argv[1]), sweeps=int(sys.argv[2]))
+    jobs = ((1e-1, 7), (1e-2, 8), (1e-3, 9), (1e-4, 10), (1e-6, 12), (1e-8, 13), (1e-12, 16))
+    for i in map(int, sys.argv[3].split(',')):
+        simulate(*jobs[i], chains=int(sys.argv[1]), sweeps=int(sys.argv[2]), burn=int(sys.argv[2]))

@@ -51,13 +51,18 @@ def climb_all():
         for thin in (0, 1): print('d=3 hill climbing', name, 'thin start' if thin else 'fat start', ' best/c_3 = %.4f  half thickness %.3f' % climb(3, P, 14, 1500, thin), flush=True)
 
 def family():
-    """the optimal family K_eps of Theorem 3 for d = 3: |y| <= eps t, (x1,t) in L_h, inside the ball"""
-    d = 3; cd = float(c(d)); h = (d+1)*cd/d
-    for e in (.3, .1, .03, .01):
-        X = []
-        for a in np.linspace(-math.acos(h), math.acos(h), 60):
-            x, z = math.sin(a), math.cos(a); y = e*z; f = 1/math.sqrt(1+y*y); X += [[x*f, y*f, z*f], [x*f, -y*f, z*f]]
-        print('d=3 K_eps, eps=%.2f: height/c_3 = %.5f' % (e, centroid(np.r_[[[1., 0, 0], [-1, 0, 0]], X])[0][-1]/cd), flush=True)
+    """near-extremal bodies for d = 3, 4: hull of (+-rho, 0, -sigma) and {|y| <= eps (t+sigma), t >= h} in the ball, h = ((d+1)c_d+sigma)/d"""
+    for d in (3, 4):
+        cd = float(c(d)); D = [np.array([1.]), np.array([-1.])] if d == 3 else [np.array([math.cos(a), math.sin(a)]) for a in np.arange(12)*math.pi/6]
+        for sg, eps in ((0, (.3, .1, .03, .01)), (.05, (.01,)), (.2, (.01,)), (.4, (.01,))):
+            h = ((d+1)*cd+sg)/d; rho = math.sqrt(1-sg*sg)
+            if h >= 1: continue
+            for e in eps:
+                X = [np.r_[s*rho, np.zeros(d-2), -sg] for s in (1, -1)]
+                for a in np.linspace(-math.acos(h), math.acos(h), 40):
+                    for u in D:
+                        p = np.r_[math.sin(a), e*(math.cos(a)+sg)*u, math.cos(a)]; X.append(p/np.linalg.norm(p))
+                print('d=%d sigma=%.2f eps=%.2f: height/c_d = %.5f' % (d, sg, e, centroid(np.array(X))[0][-1]/cd), flush=True)
 
 def lemma2():
     for n in (2, 3):

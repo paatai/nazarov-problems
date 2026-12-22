@@ -114,7 +114,7 @@ class Tree:
             best.append(np.sqrt(sum((a ** 2).sum() for a in F) + (top ** 2).sum()))
         return best[-1]
 
-    def sparse(self, it=40, para=False):
+    def sparse(self, it=40, para=False, reverse=False):
         """power iteration for A_S (positive, start sigma) or, if para, for the dyadic paraproduct sum <h>_{R_i} e_{R_i},
         e_{R_i} = +1 on R_{i+1} and -1/(2^n - 1) on the rest of R_i, i < N, from L^2(sigma) to L^2(w)"""
         K, M, N = self.K, self.M, self.N
@@ -161,6 +161,23 @@ class Tree:
                 v = vP.ravel()
             return F, v * (self.wK if tow else self.sK), G1, G2
 
+        if reverse:
+            # the paraproduct (or A_S) from L^2(w) to L^2(sigma)
+            gF = [np.full(self.cnt[j], self.wF[j]) for j in range(K)]
+            g1 = [np.full((self.cnt[j], M - 1), self.w1[j]) for j in range(K)]
+            g2 = [np.full((self.cnt[j], M - 1), self.w2[j]) for j in range(K)]
+            gt = np.full(self.cnt[K], self.wK)
+            first = None
+            for _ in range(it):
+                ng = np.sqrt(sum((a ** 2).sum() for a in gF + g1 + g2) + (gt ** 2).sum())
+                gF, g1, g2, gt = [a / ng for a in gF], [a / ng for a in g1], [a / ng for a in g2], gt / ng
+                F, top, _, _ = down(up(gF, gt, g1, g2, True, False), False, True)
+                nf = np.sqrt(sum((a ** 2).sum() for a in F) + (top ** 2).sum())
+                if first is None:
+                    first = nf
+                F, top = [a / nf for a in F], top / nf
+                gF, gt, g1, g2 = down(up(F, top, None, None, False, para), True, False)
+            return first, nf
         F = self.one_f()
         F, top = F[:-1], F[-1]
         first = None
@@ -175,16 +192,13 @@ class Tree:
             F, top, _, _ = down(up(gF, gt, g1, g2, True, para), False, False)
         return first, ng
 
-    def para_dual(self, it=40):
-        return None
-
-
-print("N K | ||A_S(1_H sigma)||, ||A_S|| | dyadic paraproduct (T1 in BMO, T*1 = 0): on sigma, norm | sup over Haar multipliers (lower bounds, several starts)")
-for N, K in ((3, 2), (3, 4), (3, 6), (3, 8), (4, 2), (4, 3), (4, 4), (4, 5), (5, 2), (5, 3), (5, 4)):
-    t = Tree(N, K)
-    big = t.cnt[K] > 5e5
-    a1, a = t.sparse(it=15 if big else 40)
-    p1, p = t.sparse(it=15 if big else 40, para=True)
-    hs = [t.haar_sup(t.one_f(), it=15 if big else 40)] + [t.haar_sup(t.rand_f(), it=20 if big else 60) for _ in range(1 if big else 4)]
-    print("%d %d | %.3f %.3f | %.3f %.3f | %s" % (N, K, a1, a, p1, p, " ".join("%.3f" % h for h in hs)))
-    sys.stdout.flush()
+if __name__ == "__main__":
+    print("N K | ||A_S(1_H sigma)||, ||A_S|| | dyadic paraproduct (T1 in BMO, T*1 = 0): on sigma, norm | sup over Haar multipliers (lower bounds, several starts)")
+    for N, K in ((3, 2), (3, 4), (3, 6), (3, 8), (4, 2), (4, 3), (4, 4), (4, 5), (5, 2), (5, 3), (5, 4)):
+        t = Tree(N, K)
+        big = t.cnt[K] > 5e5
+        a1, a = t.sparse(it=15 if big else 40)
+        p1, p = t.sparse(it=15 if big else 40, para=True)
+        hs = [t.haar_sup(t.one_f(), it=15 if big else 40)] + [t.haar_sup(t.rand_f(), it=20 if big else 60) for _ in range(1 if big else 4)]
+        print("%d %d | %.3f %.3f | %.3f %.3f | %s" % (N, K, a1, a, p1, p, " ".join("%.3f" % h for h in hs)))
+        sys.stdout.flush()

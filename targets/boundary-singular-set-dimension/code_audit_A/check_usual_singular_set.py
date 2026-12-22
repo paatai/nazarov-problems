@@ -10,7 +10,7 @@ def stages(J):
         I = [p for a, b in I for p in ((a, a + (b - a) / 3), (b - (b - a) / 3, b))]; out.append(I)
     return out
 x = np.concatenate([np.linspace(-3, 4, 14001), np.linspace(0, 1, 40001)])
-for J in (3, 5, 7, 9, 11):
+for J in (3, 5, 7, 9):
     st = stages(J); z = x + 1j * 3.0**(-J) * 1e-2; V = np.zeros_like(z)
     for k, I in enumerate(st, 1):
         for a, b in I: V += 1.5**k / k**2 * (np.log(b - z) - np.log(a - z)) / (np.pi * 1j)

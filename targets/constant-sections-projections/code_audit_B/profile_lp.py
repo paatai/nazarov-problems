@@ -1,26 +1,37 @@
-"""Choice of a K_1 that is good for numerics: A(y) = sum alpha_j y^(2j), maximize -A'(y0) under
-(A-Abar) = (A-Abar)' = 0 at y0,  Abar-A >= c0 (z-y0)^2 (z >= y0),  |A'| <= 1."""
+"""Choice of a K_1 that is good for numerics.  A = a' = sum alpha_k T_{2k}(y) (k=0..K), maximize g=-A'(y0) under
+(A-Abar) = (A-Abar)' = 0 at y0,  Abar-A >= c0 (z-y0)^2 (z >= y0),  |a-yA| <= 1, |a-yA+(1-y^2)A'| <= 1  (so p,q in 1 +- eps)."""
 import numpy as np
 from scipy.optimize import linprog
-from numpy.polynomial import polynomial as P
+from scipy.special import roots_jacobi
+from numpy.polynomial import chebyshev as C
 
 
-def choose(d, y0, J, c0):
-    c = [1.0]
-    for i in range(J): c.append(c[-1]*(2*i+1)/(2*i+d-1))
-    c = np.array(c); j = np.arange(1, J+1)
-    A = lambda y: np.asarray(y)[:, None]**(2*j); dA = lambda y: 2*j*np.asarray(y)[:, None]**(2*j-1)
-    y00 = np.array([y0]); f = lambda y: A(y)*(1-c[1:]); df = lambda y: dA(y)*(1-c[1:])
-    Aeq = np.vstack([f(y00), df(y00)]); z = np.linspace(y0, 1, 60)[1:]; y = np.linspace(0, 1, 160)
-    Aub = np.vstack([f(z), dA(y), -dA(y)]); bub = np.concatenate([-c0*(z-y0)**2, np.ones(320)])
-    r = linprog(dA(y00)[0], A_ub=Aub, b_ub=bub, A_eq=Aeq, b_eq=np.zeros(2), bounds=[(None, None)]*J, method='highs')
-    return r.x, -r.fun, c
+def basis(K):
+    E = [np.eye(2*K+1)[2*k] for k in range(K+1)]
+    I = [C.chebint(e, lbnd=0) for e in E]; D = [C.chebder(e) if k else np.zeros(1) for k, e in enumerate(E)]
+    ev = lambda L: (lambda y: np.array([C.chebval(np.asarray(y, float), e) for e in L]).T)
+    return ev(I), ev(E), ev(D), I
+
+
+def choose(d, y0, K, c0, ny=140, nz=50):
+    m = (d-2)/2; t, w = roots_jacobi(60, m-1, m-1); w = w/w.sum()
+    a, A, dA, I = basis(K)
+    f = lambda z: np.array([w@A(zz*t)-A(np.array([zz]))[0] for zz in z])           # Abar - A
+    df = lambda z: np.array([(w*t)@dA(zz*t)-dA(np.array([zz]))[0] for zz in z])
+    y00 = np.array([y0]); z = y0+(1-y0)*np.linspace(0, 1, nz)[1:]; y = np.sin(np.linspace(0, np.pi/2, ny))
+    pp = a(y)-y[:, None]*A(y); qq = pp+(1-y*y)[:, None]*dA(y)
+    r = linprog(dA(y00)[0], A_ub=np.vstack([-f(z), pp, -pp, qq, -qq]), b_ub=np.concatenate([-c0*(z-y0)**2, np.ones(4*ny)]),
+                A_eq=np.vstack([f(y00), df(y00)]), b_eq=np.zeros(2), bounds=[(None, None)]*(K+1), method='highs')
+    if r.x is None: raise ValueError('infeasible')
+    ac = np.zeros(2*K+2)
+    for k in range(K+1): ac[:len(I[k])] += r.x[k]*I[k]
+    return ac, -r.fun
 
 
 if __name__ == '__main__':
     for d in (3, 5, 6):
-        for y0 in (.5, .6, .7):
-            for J in (4, 6, 8):
+        for y0 in (.45, .55, .65):
+            for K in (4, 6, 8, 12, 16):
                 try:
-                    al, g, c = choose(d, y0, J, .5); print(d, y0, J, 'g = %.4f' % g, np.round(al, 3))
-                except Exception as e: print(d, y0, J, 'infeasible')
+                    ac, g = choose(d, y0, K, .3); print('d=%d y0=%.2f K=%d  g=%.4f  (1-y0^2)g m*2=%.4f  max|coef|=%.2f' % (d, y0, K, g, (1-y0*y0)*g*(d-2), np.max(np.abs(ac))), flush=True)
+                except Exception as e: print(d, y0, K, e)

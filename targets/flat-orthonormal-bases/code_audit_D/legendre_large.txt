@@ -1,0 +1,4 @@
+N=   8: mean over j of sup_J d|v_j(s)|^2: avg_s 0.347, max_s 0.352;  of sup_{|x|<1/3} |v_j(s)|^2: avg_s 0.383
+N=  32: mean over j of sup_J d|v_j(s)|^2: avg_s 0.425, max_s 0.427;  of sup_{|x|<1/3} |v_j(s)|^2: avg_s 0.421
+N= 128: mean over j of sup_J d|v_j(s)|^2: avg_s 0.486, max_s 0.486;  of sup_{|x|<1/3} |v_j(s)|^2: avg_s 0.392
+N= 512: mean over j of sup_J d|v_j(s)|^2: avg_s 0.523, max_s 0.523;  of sup_{|x|<1/3} |v_j(s)|^2: avg_s 0.369

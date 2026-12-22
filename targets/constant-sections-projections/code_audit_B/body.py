@@ -17,6 +17,17 @@ class PolyH:
     def d2H(self, y): return P.polyval(y, self.c2)
 
 
+class ChebH:
+    """H given by a Chebyshev series on [-1,1]"""
+    def __init__(self, coef):
+        from numpy.polynomial import chebyshev as C
+        self.C = C; self.c = np.asarray(coef, float); self.c1 = C.chebder(self.c); self.c2 = C.chebder(self.c1)
+
+    def H(self, y): return self.C.chebval(y, self.c)
+    def dH(self, y): return self.C.chebval(y, self.c1)
+    def d2H(self, y): return self.C.chebval(y, self.c2)
+
+
 def pqX(b, y):
     h, h1, h2 = b.H(y), b.dH(y), b.d2H(y)
     p = h-y*h1

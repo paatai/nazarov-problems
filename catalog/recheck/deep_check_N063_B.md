@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Source: Z. He, *Signed flux and invariant matchings at the scale of holes*, version 1.0, DOI 10.5281/zenodo.25225186, registered 15 December 2026. Text read: the copy of a web search index (md5 a7ad9444b5369a9210cd5ce89d9dd4cc; a second retrieval on 22 December gave the same file). The original file is no longer available (Section 7).
 
-First version: 22 December 2026, 01:58 PT. The verdict and Sections 1 to 6 were written before I opened the part "Our progress" of the sheet N063, the sheet N073, the first report or any other file about this manuscript.
+Final version, 22 December 2026. Sections 1 to 7 are those of the first version (01:56 PT, md5 eb9038b0b65fe5ac037ea4ff95d5c633; later only this paragraph and one sentence of Section 7 were reworded). They were written before I opened the part "Our progress" of the sheet N063, the sheet N073, the first report or any other file about this manuscript. Sections 8 to 10 were added afterwards.
 
 ## 1. Verdict
 
@@ -98,4 +98,54 @@ Citations opened: Nazarov and Sodin 2010 (p. 10), Elboim, Spinka and Yakir (Sect
 
 ## 7. Provenance and reception
 
-One named author with an affiliation. The copy contains no statement about automated assistance. Not refereed. The registry of DOIs lists one version (1.0, 15 December 2026). The repository removed the record on 18 December 2026; its page gives the reason "spam" and the note "User was blocked". This is a decision about the account and contains no mathematical objection. I found no archived copy of the file, no later version, no erratum and no published comment.
+One named author with an affiliation. The copy contains no statement about automated assistance. Not refereed. The registry of DOIs lists one version (1.0, 15 December 2026). The repository removed the record on 18 December 2026; its page gives the reason "spam" and the note "User was blocked". The page names no mathematical objection. I found no archived copy of the file, no later version, no erratum and no published comment.
+
+## 8. Comparison with our sheets
+
+**In the manuscript (15 December 2026; our results were recorded on 21 December).**
+* N063: the existence of the matching for 𝒵 and of the matching for 𝒢, with the tail Ce^{−cR⁴} and invariance under the lattice.
+* N073: Theorem 1(a), (b), read as an existence statement for an invariant field with this tail.
+
+**Not in the manuscript.**
+
+| Sheet | Statement | Remark |
+|---|---|---|
+| N063 | (i), transportation of m₂/π to 𝒵; the same for 𝒢 | not stated, follows in two lines |
+| N063 | (iii) for 𝒮 | not treated; known from Elboim, Spinka and Yakir |
+| N063 | the field for 𝒵 is a function of independent labels; the integer flow from arg(F/σ) | different construction |
+| N063 | for 𝒢: log E e^{t(X_ψ−E X_ψ)} ≤ Ct² for smooth tests of every scale and all t; the stationary electric field; the rounding to an invariant integer flow | (10) and (11) of the manuscript are weaker than the first bound |
+| N063 | theorem on other processes with sub-Gaussian smooth statistics | not stated, but **the method of the manuscript gives it**, see below |
+| N073 | Theorem 1(c), quasi-local dependence on the labels | nothing comparable |
+| N073 | Theorem 2, exponential decay of covariances and of total variation | nothing comparable; the matching of the manuscript is a weak limit |
+| N073 | Theorem 3, upper bounds of the Jancovici–Lebowitz–Manificat law read off from the field | nothing comparable |
+
+*Other processes.* Propositions 2.1 and 4.1 are themselves a criterion for stationary processes of intensity one. The hypothesis of our theorem gives, for tests f of a bounded family, Var Z(f,R,z) ≤ C and P{|Z(f,R,z)| > t} ≤ 2e^{−ct²} for all t > 0. This implies (10), because t² ≥ min(t²/R,t) for R ≥ 1, and (11), because t² ≥ t³/(C_0R²) for t ≤ C_0R². The bound ‖(Ξ−λ)[g]‖ ≤ C‖∇g‖₂ is not implied in general, but the proof of Proposition 4.1 uses it only for g_± and for L/R times tests of a bounded family at scale R, and there the variance bound suffices. So the matching of our theorem follows from the manuscript with this small change. The sheet should not call the criterion new without saying this.
+
+*In the manuscript and not on our sheets:* Theorem 1.2 for i.i.d. perturbations with polynomial tails in dimension d ≥ 2, also with infinite mean. This is what Elboim, Spinka and Yakir conjecture in Section 4.3. I read its proof and found no error; the first reader reports the same for Lemma 3.1 and Section 3.
+
+## 9. Comparison with the first report
+
+The first report is Section 1.1 of `catalog/recheck/sweep3_A.md` (version of 01:55 PT). Same result: no error, the same missing passage, and the same facts supplied, by the same standard argument (it uses the mesh a = 3/2, I use a = 2; both are correct). Differences:
+1. It lists the criterion for general processes among the things that stay new. I agree only with the restriction in Section 8.
+2. It proposes "found later, by a different construction" instead of "independent". I agree. The files of the two targets record that the author of the proof for 𝒵 read the text only after writing the proofs, and that the author of the proof for 𝒢 knew short descriptions of it.
+
+## 10. Proposed text
+
+*Recommendation.* The words "claimed" and "It is not counted" on N063, and "was also claimed" on N073, should go: the proof has been checked twice. For the coordinator to decide: whether the literature status of N063 becomes "solved in an unrefereed manuscript", although the record is no longer available and the copy lacks about one page.
+
+*N063, in place of the item "A removed claim":*
+
+    \item \emph{The tail $e^{-cR^4}$.} Z.~He \cite[Theorem~1.1]{He26} constructed translation-invariant matchings of the lattice with $\mathcal Z$ and with
+      $\mathcal G$ with this tail, in an unrefereed manuscript of 15~December 2026. This answers (ii), and (iii) for $\mathcal G$; (i) follows at once. Fluxes of a signed
+      solid angle through the sides of adaptive dyadic squares (after \cite{ESY26}) balance lattice points and points of the process; Hall's theorem and an average over translations give
+      the matching. The repository removed the record on 18~December 2026; its page names no mathematical reason. Two readers of this project checked the proof
+      independently, in a copy that lacks about one page of standard estimates, which they supplied.
+
+*N063, credit:* "The matchings for $\mathcal Z$ and $\mathcal G$ were first constructed in \cite{He26}. Our proofs were found later and are different: the flows are integer-valued, and Hall's theorem is not used. The method of \cite{He26} also gives the matching in the theorem on other processes."
+
+*N073, credit:* "A translation-invariant matching with the tail $e^{-cR^4}$, without a statement on correlations, was constructed before in \cite{He26}; our construction was found later and is different."
+
+    \bibitem{He26} Z.~He, \emph{Signed flux and invariant matchings at the scale of holes}, unrefereed manuscript, version~1.0, 15~December 2026;
+    DOI 10.5281/zenodo.25225186 (record removed by the repository on 18~December 2026).
+
+The same sentences occur in `paper/gef-zeros-weakly-correlated-lattice/main.tex` ("were also claimed", "as claimed in", "independent of it").
