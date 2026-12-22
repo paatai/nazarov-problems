@@ -5,7 +5,7 @@ def sphere(nz,nf):
     z,wz=np.polynomial.legendre.leggauss(nz); k=z>0; z,wz=z[k],wz[k]; f=(np.arange(nf)+.5)*2*np.pi/nf
     Z,F=np.meshgrid(z,f,indexing='ij'); s=np.sqrt(1-Z**2); w=np.repeat(wz[:,None],nf,1)/nf
     return np.stack([s*np.cos(F),s*np.sin(F),Z],-1).reshape(-1,3),w.ravel()      # weights: mean over S^2 of even functions
-U,WU=sphere(96,192); X,WX=sphere(300,600)
+U,WU=sphere(96,192); X,WX=sphere(200,400)
 def hull(V):
     V=np.vstack([V,-V]); H=ConvexHull(V); return V,H
 def isotropic(V):

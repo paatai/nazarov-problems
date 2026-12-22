@@ -5207,7 +5207,7 @@ problems:
   - C*-algebras
   - cotype 2
   recorded: '2026-12-22 01:38 PT'
-  recorded_commit: '1b8e8faf'
+  recorded_commit: '31ea7873'
 - id: N142
   slug: is-largeness-determined-by-finite-subsystems
   title: Is largeness determined by finite subsystems?
@@ -5252,7 +5252,7 @@ problems:
   - complex convexity
   - C*-algebras
   recorded: '2026-12-22 01:38 PT'
-  recorded_commit: '876c7834'
+  recorded_commit: '31ea7873'
 - id: N143
   slug: bounding-the-bang-degree-by-the-degree-or-by-the
   title: Bounding the Bang degree by the degree or by the Bernstein degree

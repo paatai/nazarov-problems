@@ -1,0 +1,35 @@
+body: Q=R/r | s^3(m a^3)^4/(v^2 (m a^4)^3) [>=1] | slacks of the steps (all must be >=0)
+cube                   Q=1.7321 | 1.82321 | pinch=0.0936 s_ge_1X=0.1534 E1=0.0071 E2=0.0178 varA=0.0010 amax=0.2663 amin=0.2370 H=0.0336 final=0.0663 | vol err -7.7e-05 mean a err -6.0e-06
+octahedron             Q=1.7321 | 1.57767 | pinch=0.0936 s_ge_1X=0.1132 E1=0.0050 E2=0.0126 varA=0.0007 amax=0.1148 amin=0.2943 H=0.0205 final=0.0570 | vol err -1.3e-04 mean a err 1.3e-05
+cuboctahedron          Q=1.4142 | 1.32660 | pinch=0.4115 s_ge_1X=0.0725 E1=0.0029 E2=0.0073 varA=0.0005 amax=0.2331 amin=0.3325 H=0.0087 final=0.0199 | vol err -1.1e-06 mean a err -1.7e-05
+rhombic dodecahedron   Q=1.4143 | 1.33561 | pinch=0.4114 s_ge_1X=0.0806 E1=0.0020 E2=0.0051 varA=0.0006 amax=0.3283 amin=0.3001 H=0.0077 final=0.0170 | vol err 1.5e-05 mean a err -2.1e-05
+icosahedron            Q=1.2584 | 1.20094 | pinch=0.5673 s_ge_1X=0.0525 E1=0.0010 E2=0.0026 varA=0.0004 amax=0.3756 amin=0.3404 H=0.0031 final=0.0079 | vol err -1.9e-05 mean a err -6.4e-06
+double cone            Q=1.5815 | 1.28435 | pinch=0.2443 s_ge_1X=0.0563 E1=0.0030 E2=0.0077 varA=0.0003 amax=0.1052 amin=0.3318 H=0.0122 final=0.0301 | vol err -6.9e-05 mean a err 3.0e-06
+cylinder               Q=1.5284 | 1.46622 | pinch=0.2973 s_ge_1X=0.0922 E1=0.0045 E2=0.0116 varA=0.0005 amax=0.2835 amin=0.2437 H=0.0189 final=0.0384 | vol err 2.0e-04 mean a err -1.8e-04
+hexagonal prism        Q=1.6125 | 1.60607 | pinch=0.2133 s_ge_1X=0.1232 E1=0.0050 E2=0.0128 varA=0.0008 amax=0.2765 amin=0.2427 H=0.0209 final=0.0427 | vol err 7.4e-06 mean a err -3.6e-06
+hexagonal bipyramid    Q=1.6329 | 1.39963 | pinch=0.1928 s_ge_1X=0.0842 E1=0.0033 E2=0.0086 varA=0.0005 amax=0.1067 amin=0.3223 H=0.0132 final=0.0344 | vol err -7.0e-05 mean a err -1.0e-05
+ball with two spikes   Q=1.5304 | 1.13776 | pinch=0.2953 s_ge_1X=0.0219 E1=0.0021 E2=0.0055 varA=0.0001 amax=0.2330 amin=0.3342 H=0.0095 final=0.0197 | vol err -1.8e-06 mean a err -2.1e-05
+random 6 points        Q=1.7093 | 1.43608 | pinch=0.1164 s_ge_1X=0.0861 E1=0.0041 E2=0.0104 varA=0.0005 amax=0.1318 amin=0.2817 H=0.0178 final=0.0437 | vol err 2.9e-06 mean a err 7.7e-06
+random 9 points        Q=1.6768 | 1.41950 | pinch=0.1490 s_ge_1X=0.0826 E1=0.0042 E2=0.0106 varA=0.0005 amax=0.2378 amin=0.2640 H=0.0184 final=0.0371 | vol err -7.7e-06 mean a err -9.9e-06
+random 12 points       Q=1.6788 | 1.41160 | pinch=0.1470 s_ge_1X=0.0848 E1=0.0036 E2=0.0093 varA=0.0005 amax=0.2072 amin=0.2811 H=0.0156 final=0.0350 | vol err 4.2e-07 mean a err -9.4e-06
+random 15 points       Q=1.6289 | 1.37312 | pinch=0.1968 s_ge_1X=0.0775 E1=0.0034 E2=0.0086 varA=0.0005 amax=0.1610 amin=0.3074 H=0.0135 final=0.0323 | vol err -6.2e-08 mean a err 1.0e-05
+random 18 points       Q=1.5225 | 1.24494 | pinch=0.3032 s_ge_1X=0.0519 E1=0.0024 E2=0.0061 varA=0.0003 amax=0.2493 amin=0.2950 H=0.0100 final=0.0204 | vol err -3.2e-06 mean a err -2.0e-07
+random 21 points       Q=1.5056 | 1.27045 | pinch=0.3202 s_ge_1X=0.0610 E1=0.0022 E2=0.0056 varA=0.0004 amax=0.2378 amin=0.3013 H=0.0087 final=0.0187 | vol err 1.9e-06 mean a err 4.5e-06
+random 24 points       Q=1.4867 | 1.29732 | pinch=0.3390 s_ge_1X=0.0646 E1=0.0026 E2=0.0068 varA=0.0004 amax=0.1622 amin=0.2951 H=0.0102 final=0.0229 | vol err -4.4e-07 mean a err -1.8e-06
+random 27 points       Q=1.4610 | 1.24364 | pinch=0.3647 s_ge_1X=0.0547 E1=0.0021 E2=0.0055 varA=0.0003 amax=0.2676 amin=0.3040 H=0.0079 final=0.0165 | vol err -4.4e-07 mean a err -8.6e-06
+random 30 points       Q=1.5641 | 1.29054 | pinch=0.2616 s_ge_1X=0.0595 E1=0.0030 E2=0.0076 varA=0.0003 amax=0.2857 amin=0.2683 H=0.0127 final=0.0240 | vol err 1.0e-06 mean a err 5.8e-06
+random 33 points       Q=1.5336 | 1.29354 | pinch=0.2921 s_ge_1X=0.0623 E1=0.0027 E2=0.0070 varA=0.0004 amax=0.2294 amin=0.2817 H=0.0113 final=0.0237 | vol err -1.8e-06 mean a err 6.7e-06
+random 36 points       Q=1.7035 | 1.46963 | pinch=0.1222 s_ge_1X=0.0949 E1=0.0041 E2=0.0106 varA=0.0006 amax=0.1766 amin=0.2760 H=0.0179 final=0.0414 | vol err 3.2e-05 mean a err -1.4e-05
+random 39 points       Q=1.5742 | 1.28647 | pinch=0.2516 s_ge_1X=0.0610 E1=0.0026 E2=0.0068 varA=0.0004 amax=0.1786 amin=0.3065 H=0.0105 final=0.0242 | vol err -5.9e-07 mean a err 8.8e-06
+random sphere 8        Q=1.5706 | 1.32946 | pinch=0.2551 s_ge_1X=0.0712 E1=0.0028 E2=0.0073 varA=0.0005 amax=0.2155 amin=0.2829 H=0.0113 final=0.0248 | vol err -6.0e-06 mean a err 2.8e-06
+random sphere 16       Q=1.2468 | 1.13639 | pinch=0.5789 s_ge_1X=0.0341 E1=0.0010 E2=0.0025 varA=0.0002 amax=0.3136 amin=0.3196 H=0.0033 final=0.0068 | vol err 1.0e-08 mean a err -8.0e-06
+random sphere 24       Q=1.2937 | 1.15105 | pinch=0.5320 s_ge_1X=0.0338 E1=0.0015 E2=0.0039 varA=0.0002 amax=0.3116 amin=0.3179 H=0.0054 final=0.0102 | vol err -5.8e-06 mean a err -8.5e-07
+random sphere 32       Q=1.2000 | 1.08651 | pinch=0.6257 s_ge_1X=0.0230 E1=0.0005 E2=0.0013 varA=0.0001 amax=0.3540 amin=0.3388 H=0.0016 final=0.0034 | vol err 1.5e-06 mean a err 2.5e-07
+ellipsoid (1, 1, 1) f/A^4 const: 5.069335109707378e-16  S^3 I3^4/(144 pi^2 V^2 I4^3) = 0.9999999999999997
+ellipsoid (1, 2, 3) f/A^4 const: 1.14060039968416e-15  S^3 I3^4/(144 pi^2 V^2 I4^3) = 0.9999999999999881
+ellipsoid (1, 1, 5) f/A^4 const: 9.240975460404074e-16  S^3 I3^4/(144 pi^2 V^2 I4^3) = 0.9999999999999859
+ellipsoid (0.3, 1, 2) f/A^4 const: 1.2166404263297707e-15  S^3 I3^4/(144 pi^2 V^2 I4^3) = 0.9999999999999868
+
+real	0m30.139s
+user	0m10.764s
+sys	0m1.090s
