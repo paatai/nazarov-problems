@@ -3734,6 +3734,7 @@ problems:
   - orthogonal polynomials
   - spectral measures
   recorded: '2026-12-21 16:28 PT'
+  recorded_commit: 'ff62b7f9'
 - id: N150
   slug: common-approach-to-bm1-positive-majorants-and-bm
   title: Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ)
