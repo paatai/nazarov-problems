@@ -4540,7 +4540,7 @@ problems:
   - Jensen inequality in a sector
   - decreasing rearrangement
   recorded: '2026-12-09 19:30 PT'
-  recorded_commit: '1ed2f29a'
+  recorded_commit: '6f04f398'
   paper: one-sided-morgan-distribution
 - id: N131
   slug: sharp-exponent-in-the-amrein-berthier-nazarov-in

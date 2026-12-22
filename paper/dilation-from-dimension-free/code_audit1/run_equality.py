@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # (1) Equality sets for the uniform measure mu on (0,1).  beta(r) = P(Y <= r) is the extremal density of Section 3 (core (0,u), parameter delta).
-#     Cut (u,1) into finitely many cells and give B in every cell the mass and the centroid of beta.  Then |B| = 1-u^delta EXACTLY, and s = 0 is a
+#     Cut (u,1) into finitely many geometric cells and give B in every cell the mass and the centroid of beta.  Then |B| = 1-u^delta EXACTLY, and s = 0 is a
 #     critical point of nu_s(B)+nu_s((0,u])^delta.  If the exact computation returns the core (0,u] (for all s, all y, all z), then the quotient is 1.
 # (2) Two-sided equality sets: mirror copies of (1) on both sides of a point t (this is the case p,p'>0 in Section 5.3).
 # (3) A minimizing search with mu(core) in [0.05,0.95].
@@ -10,24 +10,27 @@ from scipy.special import betainc
 from scipy.optimize import minimize
 from exact_sharp import *
 U = Mu([(0.0, 0.0)])
-def one_sided(delta, u, cells):
+def one_sided(delta, u, M):
+    """geometric cells r_j = u+(1-u)(1-1/M)^j as in Section 4.1 of the paper, stopped when beta(r_j) < delta/3; the last cell is (u,r_J]"""
     beta = lambda r: 1-betainc(delta, 1-delta, np.clip(u*(1-r)/(r*(1-u)), 0, 1))
-    g, w = np.polynomial.legendre.leggauss(60)
-    c = u+(1-u)*(np.arange(cells+1)/cells)**1.7; B = []; tot = 0
+    g, w = np.polynomial.legendre.leggauss(80)
+    c = [1.0]
+    while beta(c[-1]) > delta/3 and len(c) < 400: c.append(u+(c[-1]-u)*(1-1/M))
+    c = np.array(c[::-1]); c = np.concatenate([[u], c]); B = []; tot = 0
     for lo, hi in zip(c, c[1:]):
         r = lo+(hi-lo)*(np.sin(np.pi*g/2)+1)/2; ww = w*(hi-lo)*np.cos(np.pi*g/2)*np.pi/4       # clustering at the ends (singular derivative)
         m0 = (ww*beta(r)).sum(); m1 = (ww*r*beta(r)).sum()/m0; B.append([m1-m0/2, m1+m0/2]); tot += m0
-    k = (1-u**delta-tot); B[-1][0] -= k                          # removes the quadrature error (about 1e-13), so that |B| = 1-u^delta
+    k = (1-u**delta-tot); B[-1][0] -= k                          # removes the quadrature error, so that |B| = 1-u^delta
     return [tuple(map(float, x)) for x in B], k
 res = []
 for delta in (.1, .25, .5, .75, .9):
     for u in (.05, .2, .5, .8):
-        for cells in (4, 8, 16, 32):
+        for cells in (max(4, round(2/delta)), max(8, round(4/delta))):
             B, k = one_sided(delta, u, cells); Q, c = quotient(B, delta, U)
             first = c[0] if c and c[0][0] == 0 else (0, 0); res.append((delta, u, cells, Q, first[1]-u, len(c), B, abs(k)))
 eq = [r for r in res if abs(r[3]-1) < 1e-9]
 print("(1) sets", len(res), " smallest quotient - 1: %.2e" % (min(r[3] for r in res)-1), "; equality |Q-1|<1e-9:", len(eq))
-for r in eq[::max(1, len(eq)//8)][:8]: print("   delta %.2f u %.2f cells %2d: Q-1 = %+.1e, end of core - u = %+.1e, components of the core: %d" % (r[0], r[1], r[2], r[3]-1, r[4], r[5]))
+for r in eq[::max(1, len(eq)//8)][:8]: print("   delta %.2f u %.2f M %2d: Q-1 = %+.1e, end of core - u = %+.1e, components of the core: %d" % (r[0], r[1], r[2], r[3]-1, r[4], r[5]))
 print("   not equality, examples:", [(r[0], r[1], r[2], round(float(r[3]), 6)) for r in res if abs(r[3]-1) >= 1e-9][:6])
 two = []
 for r in eq:
