@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 79 (63 answered positively or constructively, 16 disproved).
 - **Partially solved in this repository:** 80 (the question itself remains open).
 - **Open, with no verified result of this project:** 5 (2 still open in the literature, 2 partially solved by others, 1 of unclear status).
-- **Papers:** 124 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 123 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -80,7 +80,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N071 | solved | Normality for Hölder test functions when R^α σ → ∞ | answer YES: let h be real, of class C^α with compact support, 0 < α ≤ 1, and let σ(R)² be the variance of the sum of h(a/R) over the zeros a of the Gaussian entire function; if R^α σ(R) → ∞ as R → ∞, then this sum is asymptotically normal (proof by bounds for … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
 | N072 | solved | Normality for rough test functions of negative smoothness | the answer depends on the meaning of the class C^α for −1 < α < 0, which the source does not define. Let p = 2/\|α\|, and let σ(R)² be the variance of the sum of h(a/R) over the zeros a of the Gaussian entire function. If C^α is replaced by L^p, the sum is … | [Asymptotic normality of linear statistics of random complex zeroes for rough test functions](paper/gef-normality/main.pdf) |
 | N073 | solved | GEF zeros as a perturbed lattice with exponentially decaying correlations | solved, for two explicit notions of weak correlation (the source fixes none). There is a field ξ on the lattice Λ = √π Z², invariant in law under shifts, such that λ + ξ_λ runs through the zeros of the Gaussian entire function (a bijection), P(\|ξ_λ\| > R) ≤ C … | [Zeros of the Gaussian entire function as a weakly correlated perturbation of the lattice](paper/gef-zeros-weakly-correlated-lattice/main.pdf) |
-| N076 | solved | Exact constants in the Jancovici–Lebowitz–Manificat law for zeros of the Gaussian entire function (solved for all α in [1/2, 2]; at α = 1 a large deviation principle, no closed formula) | solved: the limit exists for every α in [1/2, 2], the whole range of the question, and every δ > 0, and at the critical scale α = 1 the answer is a large deviation principle, whose rate function is given by a limit and by a variational formula; no closed … | [Gaussian moderate deviations for the number of zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) |
+| N076 | solved | Exact constants in the Jancovici–Lebowitz–Manificat law for zeros of the Gaussian entire function (solved for all α in [1/2, 2]; at α = 1 a large deviation principle, no closed formula) | solved: the limit exists for every α in [1/2, 2], the whole range of the question, and every δ > 0, and at the critical scale α = 1 the answer is a large deviation principle, whose rate function is given by a limit and by a variational formula; no closed … | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) (in preparation) |
 | N077 | solved | Moderate deviations for smooth linear statistics of Gaussian entire zeros under t/r -> 0 | answer YES: the assumption t log^2 r / r -> 0 in the moderate deviation theorem of Tsirelson (Theorem 1.4 of the ICM survey) can be replaced by the natural condition t/r -> 0. For every real h in C^2_0, h not identically 0, and every t = t(r) > 0 with t/r -> … | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) |
 | N078 | partial | Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function | partial: the exact first-order asymptotics of log P{±r·n̄(r,h) > t} in the three regimes with t/r → ∞, and the order of magnitude for t ≍ r. For r ≪ t ≪ r³ it equals −(1+o(1))·4rt/A, where A is the maximum of −Δh (upper deviations) or of Δh (lower … | [Large and huge deviations of smooth linear statistics of zeros of the Gaussian entire function](paper/gef-deviations/main.pdf) |
 | N080 | solved | The distributional inequality for Rademacher Fourier series holds with the exponent 2 (instead of 6), and 2 is optimal: ∫\|f\|² ≤ exp(C log²(2/μ(E))) ∫_E\|f\|² | solved: κ* = 2, and the exponent 2 itself is admissible. There is an absolute constant C such that for every Rademacher Fourier series f, every random constant b with ‖b‖_∞ < ‖f‖₂/20 and every measurable E ⊂ Q = Ω × 𝕋 with μ(E) > 0 one has ∫_Q \|f\|² dμ ≤ exp(C … | [An improved exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-exponent/main.pdf); [The sharp exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-fourier-exponent-two/main.pdf) |
@@ -182,7 +182,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N216 | solved | Tails of the free energy of directed polymers in weak disorder | answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the … | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) |
 | N217 | disproved | Monotonicity in p of the consensus time of ℓ^p-energy minimization | answer NO: there is no absolute constant C with E τ_q(ε) ≤ C E τ_p(ε) for all connected graphs, initial profiles, ε > 0 and 1 < p < q < ∞, where τ_p(ε) is the first time at which the asynchronous ℓ^p-energy minimization has oscillation at most ε. Even for p = … | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) |
 | N219 | partial | Endpoint local smoothing for the wave equation without ε-loss: true for all p > 2d/(d−1) in every dimension d ≠ 3; d = 3 open | partial: for every d ≥ 4 the endpoint estimate, with (d − 1)/2 − d/p derivatives and no loss of ε, holds in the whole conjectured range p > 2d/(d − 1) (known before: p > 2(d − 1)/(d − 3), Heo–Nazarov–Seeger). For p > 2(d + 1)/(d − 1) the only deep input is … | [Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher](paper/radial-multipliers-decoupling/main.pdf) (in preparation) |
-| N223 | partial | Lebesgue constants for dilates of non-convex sets containing a ball | partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n … | [Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane](paper/lattice-lebesgue/main.pdf) |
+| N223 | partial | Lebesgue constants of dilates of non-convex sets: the order (ln N)^n for Lipschitz, Hölder and John domains, polyhedra, semialgebraic sets, and all sets with one good exposed boundary point | partial: Nazarov's lower bound c lnⁿ N, in every dimension n, for all large real N and uniformly for all translates of NW, is proved for the following bounded sets W ⊂ ℝⁿ. (1) Sets with an interior corkscrew condition (for all x ∈ W and 0 < s ≤ r₀ the set W ∩ … | [Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane](paper/lattice-lebesgue/main.pdf) |
 | N225 | partial | Number of components of level sets of Gaussian fields: exact variance for the random plane wave off the nodal level; at least volume order for every field with a spectral density part | partial (Q2). (A) Random plane wave F (covariance J₀(\|x−y\|)); ν(ℓ) is the mean number of components of {F = ℓ} (or of {F ≥ ℓ}) per unit area. At every level ℓ ≠ 0 with ν′(ℓ) ≠ 0 their number in the disc of radius R has variance ~ (8/3)ℓ²ν′(ℓ)²R³ and is … | — |
 | N228 | solved | Shapiro question on the coefficients [z^n] of f^n for self-maps of the disc | answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {\|phi\| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of … | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) |
 | N229 | disproved | Parseval identity for functions with disjoint spectra | negative answer: explicit counterexample on the circle and on the line; paper final | [Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov](paper/nazarov-q11/main.pdf) |
@@ -206,7 +206,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark on a special class of potentials in N097 and N098 (both problems are now solved in the literature). The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
 - `targets/ad-regular-zbar-kernel-2/`
+- `targets/basin-neighbour-tails/`
 - `targets/bernoulli-factory-moments-2/`
+- `targets/boltzmann-shock-profiles/`
 - `targets/bonnesen-complements/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/boundary-sign-change-lipschitz/`
@@ -239,11 +241,12 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/maxima-tail-exponential/`
 - `targets/neighbour-tail-lower/`
 - `targets/nodal-domain-tail/`
+- `targets/nodal-short-components/`
 - `targets/nodal-variance-general/`
 - `targets/nodal-whole-plane/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/p-harmonic-relaxation-2/`
-- `targets/random-sparse-zygmund-3/`
+- `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the exponent 1, up to a logarithm, for finite unions of arcs and for bounded spectra; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/reflectionless-higher-codimension/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-forms-higher-degree/`
@@ -254,7 +257,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/scalar-to-convex-body/`
 - `targets/semi-one-sided-4/`
 - `targets/separated-bumps/`
-- `targets/skeleton-sphere-general/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/sqg-gradient-growth-3/`
 - `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
@@ -263,7 +265,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-124 final papers (each passed two independent paper audits), 2629 pages in total.
+123 final papers (each passed two independent paper audits), 2614 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -285,10 +287,10 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
 | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) | N148 | 15 | final |
 | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) | N082 | 20 | final |
-| [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) | — | 19 | in preparation |
+| [One construction for the two theorems of Beurling and Malliavin](paper/bm-common-approach/main.pdf) | — | 23 | in preparation |
 | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | N151 | 16 | final |
-| [A negative answer to Bonnesen's question on maximal sections and projections](paper/bonnesen-counterexample/main.pdf) | — | 18 | in preparation |
-| [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
+| [A negative answer to Bonnesen's question on maximal sections and projections](paper/bonnesen-counterexample/main.pdf) | — | 19 | in preparation |
+| [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 16 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 21 | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
@@ -338,12 +340,12 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 22 | final |
 | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) | N107 | 17 | final |
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
-| [Gaussian moderate deviations for the number of zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 16 | final |
+| [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 22 | in preparation |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | — | 13 | final |
 | [Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane](paper/lattice-lebesgue/main.pdf) | N223 | 39 | final |
 | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) | N162 | 20 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces](paper/local-asymmetry-sharp/main.pdf) | N081 | 21 | final |
-| [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) | N049 | 27 | in preparation |
+| [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) | N049 | 26 | in preparation |
 | [Small values of functions with lacunary spectrum: two counterexamples](paper/log-integrability-spectra/main.pdf) | N127, N128 | 19 | final |
 | [Asynchronous ℓ^p-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound](paper/lp-boundary/main.pdf) | N218 | 22 | final |
 | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) | N217 | 15 | final |
@@ -358,6 +360,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 18 | final |
 | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf) | — | 20 | in preparation |
 | [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf) | — | 18 | in preparation |
+| [On the boundedness of nodal domains of planar Gaussian fields](paper/nodal-domains-bounded/main.pdf) | — | 24 | in preparation |
 | [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) | N095 | 23 | final |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | — | 13 | final |

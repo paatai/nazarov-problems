@@ -1,0 +1,8 @@
+a_2 (Wigner) (0.9854654708160147-1.174424764338718j)  from second differences at the equator: |f11-f22-2i f12| = 1.4724673246084048   f11-f22= 0.9486288697931711  -2f12= -1.1261719626390831
+sign of a_2 relative to the convention of the text: 1.0
+n=5, 5000 + 5000 samples: E N=3.657 Var N=2.666, frequencies of sigma=-1,-1/2,0,1/2,1: [0.491, 0.013, 0.003, 0.011, 0.482]
+   s0=0.3 s1=0.5: E T=0.042+-0.034 Var T=5.7 | E[NT]=0.454+-0.051   right side=0.333+-0.122   difference/std.err.=0.91
+   s0=0.3 s1=1.0: E T=0.069+-0.052 Var T=13.3 | E[NT]=0.557+-0.079   right side=0.365+-0.188   difference/std.err.=0.94
+   s0=0.6 s1=0.6: E T=0.050+-0.044 Var T=9.9 | E[NT]=0.662+-0.064   right side=0.524+-0.170   difference/std.err.=0.76
+   s0=1.0 s1=1.0: E T=0.065+-0.071 Var T=25.0 | E[NT]=1.072+-0.102   right side=0.882+-0.266   difference/std.err.=0.67
+   s0=1.0 s1=3.0: E T=0.077+-0.093 Var T=43.5 | E[NT]=1.163+-0.137   right side=0.970+-0.341   difference/std.err.=0.52

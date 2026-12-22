@@ -16,3 +16,6 @@ Curated by Paata Ivanisvili
   d=5 k=3 H perp e  s=1.0000  M_k direct 4.188790205  low-dim 4.188790205  diff -1.8e-15   P_k direct 4.188790205 low-dim 4.188959668 diff -1.7e-04
   d=6 k=4 random    s=0.6073  M_k direct 5.187901461  low-dim 5.187901464  diff -2.7e-09
   d=6 k=4 e in H    s=0.0000  M_k direct 5.321336799  low-dim 5.321338163  diff -1.4e-06
+
+Note. The run was stopped by a time limit after the last line. The column 'P_k ... low-dim' of this run used an older quadrature for Cauchy's formula
+(error up to 2e-4 because of the kink of |<u,v>|); accurate values are in projection_k.txt.

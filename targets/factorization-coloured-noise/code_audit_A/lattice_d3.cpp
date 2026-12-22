@@ -1,6 +1,7 @@
 // Exact test (no sampling) of Theorem (C)/(D), Propositions 11 and 13, on a lattice analogue in d=3 with noise correlated in time.
 // Lazy walk on Z^3 (stay p0, each neighbour (1-p0)/6). Noise U_{t,x} i.i.d.; weight of the time k: f(U_{k,w_k}) g(U_{k+1,w_k+e1}), f=e^{bU}, g=e^{k bU}.
 // So the weights of the times k, k+1 are dependent if w_{k+1}=w_k+e1: range one in time, no reflection or time reversal symmetry, drift m != 0.
+// Usage: lattice_d3 Bl Ml b  (table for N=32,64,96)  or  lattice_d3 Bl Ml b Nmax  (all <X^2>_n at velocity 0, input of extrapolate.py).
 // c[i][j]=<f^i g^j>. Pair (w,w'), d=w'-w: the pair is a Markov chain with a defect near d=0; the centre is treated by Fourier transform in w.
 #include <complex>
 #include <vector>
@@ -57,7 +58,6 @@ int main(int argc,char**argv){
       int M=Ml,m=Ml/4,k=Ml/2; double a1=1/sqrt(M),b1=pow(M,-1.5),a2=1/sqrt(k),b2=pow(k,-1.5),a3=1/sqrt(m),b3=pow(m,-1.5); double p1=g[M]-g[k],p2=g[M]-g[m],A1=a1-a2,B1=b1-b2,A2=a1-a3,B2=b1-b3,det=A1*B2-A2*B1,x=(p1*B2-p2*B1)/det,y=(A1*p2-A2*p1)/det; return g[M]-x*a1-y*b1;};
     double g=lim(G),gh=lim(Gh); printf("\nv=%.2f theta=%.6f  second moments: <Z_M^2>=%.6f (M=%d), limit %.6f; backwards %.6f, limit %.6f; product of the limits %.6f\n",v,th,G[Ml],Ml,g,Gh[Ml],gh,g*gh);
     double tiltdist=lim(G)-2*lim(X0)+lim(G0); printf("  squared L2 distance of the tilted and untilted forward limits: %.6f\n",tiltdist);
-    double xs[3],ns[3];
     for(int in=0;in<3;in++){int N=Ns[in],M=N/8,Lp=N<=32?12:(N<=64?14:16),B=N<=32?10:(N<=64?13:16); auto D=defects(t,t),Dz=defects(t,z); double X2=0,XY=0,XY0=0,K=0; double zz=N*v;
       // two Fourier grids: the pinned pair has a narrow law (Lp points per coordinate), the single walk a wide one (L2 points)
       int L2=N<=32?20:(N<=64?28:34),Bw=12;
@@ -72,9 +72,6 @@ int main(int argc,char**argv){
         if(pow(abs(lam),N-2*M-1)>1e-12){XY+=mult*(cross(t,D,ph,lam)*e).real(); XY0+=mult*(cross(z,Dz,ph,lam)*e).real();}});
       grid(Lp,[&](double mult,Ph ph,C e){Box x=start(B,t,t,ph); for(int n=2;n<=N;n++) x=fwd(x,t,t,D,ph); X2+=mult*(x.at({0,0,0})*c[0][2]*e).real();});
       double V3=pow(L2,3); K/=V3; X2/=pow(Lp,3)*K*K; XY/=V3*K*t.r*t.r; XY0/=V3*K*z.r*z.r;
-      double Y2=G[M]*Gh[M],Y20=G0[M]*Gh0[M]; xs[in]=X2; ns[in]=N;
+      double Y2=G[M]*Gh[M],Y20=G0[M]*Gh0[M];
       printf("  N=%3d M=%2d: <X^2>=%.6f  <XY>=%.6f  <Y^2>=%.6f  <(X-Y)^2>=%.6f (times sqrt M: %.4f) | untilted windows: <(X-Y0)^2>=%.6f\n",N,M,X2,XY,Y2,X2-2*XY+Y2,(X2-2*XY+Y2)*sqrt(M),X2-2*XY0+Y20); fflush(stdout);}
-    // fit <X^2>_N = A + B/sqrt N + C/N
-    double a[3][4]; for(int i=0;i<3;i++){a[i][0]=1;a[i][1]=1/sqrt(ns[i]);a[i][2]=1/ns[i];a[i][3]=xs[i];} for(int i=0;i<3;i++){double q=a[i][i]; for(int j=0;j<4;j++)a[i][j]/=q; for(int k=0;k<3;k++)if(k!=i){double r=a[k][i]; for(int j=0;j<4;j++)a[k][j]-=r*a[i][j];}}
-    printf("  extrapolation of <X^2> (fit A+B/sqrt N+C/N): %.5f, to be compared with the product of the limits %.5f\n",a[0][3],g*gh); fflush(stdout);
   } }

@@ -30,7 +30,7 @@ B is the closed unit disc, ℓ_K(θ) the length of the chord of K on the tangent
 | `blind_statements_A.md` | 97b3ae642c9cd46b6ba3f83da8805307 | level 1, statements only |
 | `blind_hints_A.md` | 9eb36a713c3f82d179f31c152f7da2ca | level 2; not opened by the author of the blind reconstruction |
 | `blind_reconstruction_A.md` | 05a8d041a10f31a3ec36a752300608ef | own complete proof of all statements |
-| `code_A/`, `code_audit_A/`, `code_blind_A/` | – | numerical evidence only; no proof uses a computation |
+| `code_A/`, `code_audit_A/`, `code_blind_A/`, `code_recorder/` | – | numerical evidence only; no proof uses a computation |
 
 The constructor's proof started from a draft section by an auditor of the paper `barker-larman-counterexample` (`paper/barker-larman-counterexample/code_audit2/optional_analytic.diff`).
 
@@ -58,6 +58,8 @@ Read completely, md5 as above. Recomputed:
 6. *One step (Lemma 6).* B(x)(y(x+1) − y(x)) = N(x) by summation along the orbit; (5.2); the quadratic remainder by Cauchy's estimate in a complex parameter s, |s| ≤ ν⁷ϱ³/δ, which needs no bound for derivatives of w. Exponents: error δ → ν^{−15}ϱ^{−6}δ², closed by (5.4).
 7. *Fixed points (Lemma 8).* σ is analytic in a disc of fixed radius about 0 by a contraction with the factor 1 − ν, and by the same estimate it is the only solution on each side; the point π by symmetry.
 
+*Own numerical tests of this proof* (`code_recorder/`). `formal_solution.py`: exact recursion with symbolic κ; X₂ to X₅ are trigonometric polynomials with the stated properties, and 𝓔[σ_V] − ½ε² sin 2ϑ has the order ε^{M+2} for M = 1, 2, 3, 4 and (N, p) = (4,1), (6,1), (8,3). `one_step.py`: the linear problem and one step of the iteration for (4,1), (6,1), (8,3), (10,3); the block of the own arc is the identity up to 4·10⁻⁸ for ε = 0.1 and up to 4·10⁻⁴ for ε = 0.2, the block of the other arc decreases geometrically in k, and one step reduces the error by a factor between 120 and 910.
+
 *Comparison.* Both proofs follow the same plan: two families of orbits in complex time, poles on two arcs, a Newton iteration in strips of width const/δ. They were found independently and differ in every technical step: interpolating Hamiltonian against explicit trigonometric polynomials; ℓ¹ estimates with a partition of unity against Cauchy integrals over arcs with a large gap; exactness against symmetry for the mean value; normal form of the map at the fixed point against a contraction for the circle map. The blind proof is self-contained (it uses only calculus and Cauchy's estimates) and shorter.
 
 ## 5. Known and new
@@ -72,4 +74,4 @@ A description of all pairs; pairs that are not rotations of each other; an exact
 
 ## 7. Record
 
-Sheet N116: "disproved" (progress full, unchanged); theorem, corollary, proof and list of open questions changed on 22 December 2026, 03:01 PT. Literature status: STILL OPEN (no answer for the plane in the literature). Paper: `paper/barker-larman-counterexample`; its final version of 22 December, 01:39 PT (`main.tex` md5 c9571e2afa4d85a2b49484b9a7139d30, 20 pages) contains the C^∞ case only. A new version with the real-analytic case is written after this record; its new part needs two paper audits.
+Sheet N116: "disproved" (progress full, unchanged); theorem, corollary, proof and list of open questions changed on 22 December 2026, 03:01 PT. Literature status: STILL OPEN (no answer for the plane in the literature). Paper: `paper/barker-larman-counterexample`; its final version of 22 December, 01:39 PT (`main.tex` md5 c9571e2afa4d85a2b49484b9a7139d30, 20 pages) contains the C^∞ case only. Version 2 (22 December, 03:24 PT; `main.tex` md5 f2a4716ca0840132d61f1596fdb6ad52, 28 pages) contains the real-analytic case with complete proof in Section 11, which combines the two proofs of this target. This new part, and Remark 12.4 there, wait for two paper audits.

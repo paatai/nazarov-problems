@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/ad-regular-zbar-kernel-2/constructor_A.md` (N053, fourth pass)
 
-Tuesday 22 December 2026, Pacific time. Started 02:46, first version 03:11, final version 03:45.
+Tuesday 22 December 2026, Pacific time. Started 02:46, first version 03:11, final version 03:22.
 
 **File audited.** md5 `2c344b9200e69bedc8f4c5529153802a` (header: "revised 02:48 PT").
 The task named md5 `29e21d12b73678a072a67aa19a655b36`. The file was revised while the audit began; I compared both versions line by line. No claim changed. The changes are:
@@ -29,7 +29,7 @@ The question of the sheet stays open. The right status is **partial**.
 # 2. Answers to the questions of the task
 
 **Is C proved for all AD-regular measures or only with an extra hypothesis?**
-For all of them. The hypotheses are: mu AD-regular (bounded or unbounded support), T_K bounded on L^2(mu), mu not uniformly rectifiable. There is no hypothesis on separation, recurrence, density of blow-ups or self-similarity.
+For all of them. The hypotheses are: mu AD-regular (bounded or unbounded support), T_K bounded on L^2(mu), mu not uniformly rectifiable. There is no hypothesis on separation, recurrence, density of blow-ups or self-similarity. The boundedness of T_K is used only through the test functions 1_R, R a cube of one of the adjacent dyadic systems ((5.2)).
 The statement (H) in Section 5.4 is only the negation of the conclusion: the proof shows "(H) and T_K bounded => UR".
 Two remarks on the meaning of the conclusion:
 (1) The limits are taken along *moving* centres x_i in supp mu with scales s_i, s_i/diam -> 0. They are not tangent measures at a fixed point. If supp mu is unbounded, W(mu) contains mu itself and blow-downs.
@@ -134,18 +134,19 @@ I redid the two-case estimate (|w| <= max d/2 and |w| > max d/2). It is correct,
 Proof. With m_i = 2 pi r_i theta_i the criterion of Theorem A is theta_i = sum_{n>=1} p_{i,n} theta_{i+n}, where p_{i,n} = 2 rho(1-2rho^2), rho = r_{i+n}/r_i. For small e_0 we have rho < 1/sqrt2, so p_{i,n} > 0. Put s_i = sum_n p_{i,n}. For e = 0 we have s_i = 1; so |s_i-1| <= C sum_n x^n(|e_i|+|e_{i+n}|), and sum_i|s_i-1| < infinity.
 Put theta_j^N = 1 for j > N and define theta_i^N by the formula for i = N, N-1, ..., 0. By induction prod_{k>=i} min(1,s_k) <= theta_i^N <= prod_{k>=i} max(1,s_k). A diagonal subsequence, N -> infinity, converges to a solution with the same bounds. QED
 
-**Proposition R (replacement for "General form").** *Let G be a finite family of patterns; a pattern is a finite union Gamma of disjoint closed segments of total length 1 such that the translates Gamma+l, l in Z, are pairwise disjoint. Start with [0,1]. At step n replace every segment J = [p, p+|J|a] of step n-1 by the segments of p + (|J|/N_n) a (l+Gamma_n), l = 0,...,N_n-1, with Gamma_n in G and N_n -> infinity. Let E be the limit set and mu the measure that gives every segment its length. Then mu is AD-regular, and if T_K is bounded on L^2(mu), then mu is UR.*
-Proof. The segments of step n from one parent J have length comparable with |J|/N_n, and by periodicity mutual distance at least c|J|/N_n. So mu is AD-regular (lengths are preserved), and the part of E that comes from a segment J of step n lies within C|J|/N_{n+1} of J and is uniformly distributed along J up to o(1).
+**Proposition R (replacement for "General form").** *Let G be a finite family of patterns; a pattern is a finite union Gamma of disjoint closed segments of total length 1 such that the translates Gamma+l, l in Z, are pairwise disjoint. Start with [0,1]. At step n replace every segment J = [p, p+|J|a] of step n-1 by the segments of p + (|J|/N_n) a (l+Gamma_n), l = 0,...,N_n-1, with Gamma_n in G, N_n >= N_*(G) for all n, and N_n -> infinity. Let E be the limit set and mu the measure that gives every segment its length. Then mu is AD-regular, E is purely unrectifiable, and T_K is unbounded on L^2(mu).*
+Proof. The segments of step n from one parent J have length comparable with |J|/N_n, and by periodicity mutual distance at least c|J|/N_n. The part of E that comes from a segment J of step n lies within C|J|/N_{n+1} of J; so for N_* large the parts coming from different segments of one step stay separated. As lengths are preserved, mu is AD-regular, and it is uniformly distributed along J up to o(1), n -> infinity.
 Let x_i in E, s_i -> 0, and let J_i be the last segment of the history of x_i with |J_i| > s_i, replaced at step n = n_i, t_i = |J_i|/N_{n}. The relatives of J_i have distance at least c|J_i| from it.
 If s_i/|J_i| stays bounded below, pass to the parent of J_i; its period is comparable with |J_i|. So we may assume that s_i is comparable with t_i, or that t_i << s_i << |J_i|.
-In the first case the limit is a row or half-row of translates of a pattern of G with uniform measure on each segment; in the second case it is uniform measure on a line or half-line. Both are locally segments off a closed discrete set. Corollary E applies. QED
+In the first case the limit is a row or half-row of translates of a pattern of G with uniform measure on each segment; in the second case it is uniform measure on a line or half-line. Both are locally segments off a closed discrete set. So by Corollary E boundedness of T_K would imply UR.
+But E is purely unrectifiable: at mu-almost every point of a rectifiable part all blow-ups at this point would be uniform measures on a full line, while at every point of E the scales t = |J|/N_n (J the segments of its history) give rows of separated segments. QED
 This contains the example "each segment is replaced by a row of N_k segments perpendicular to it".
 
 # 6. Numerical checks (folder `code_audit_A/`, one core, each under 5 minutes)
 
 * `aud1_identities.py`: exact constant of Theorem A; principal values on rings 0-5 below 2e-12; triangle identity, permutation formula, extremal values of cos cos cos (1/8 and -1/2); jump formulas for (1) and (2), exact;
   (1) and (2) on the rings with a non-radial test function, relative errors 2e-15 and 1e-12; B(c) for two arbitrary periodic rows (a graph, a row of closed curves), in the form int_P [2 pi U V-(2 pi^3/3)theta^2 e^{-4i alpha}] dnu = -(2 pi^3/3) D^3, agreement 1e-13.
-* `aud2_martingale.py`: random four-corner type sets, depth 3-6: max |h_Q| <= 0.37 while V grows from 1.53 to 3.02 and max |v| from 2.1 to 4.2; martingale identities and the drift formula to rounding error; sum E|dh|^2 <= 0.03 (1+sigma V^{1/2}). Rings plus a segment with touching cells: h_Q bounded at all intermediate levels. Lemma 5.4 on 260 points.
+* `aud2_martingale.py`: random four-corner type sets, depth 3-6: max |h_Q| <= 0.37 while V grows from 1.53 to 3.02 and max |v| from 2.1 to 4.2; martingale identities and the drift formula to rounding error; sum E|dh|^2 <= 0.03 (1+sigma V^{1/2}). Rings plus a segment with touching cells: h_Q bounded at all intermediate levels (at the level of atoms h_P = -kappa(P), which is large there only because centres of touching grid cells can be very close; this cannot happen for the cubes of 5.1). Lemma 5.4 on 260 points.
 * `aud3_limit.py`: the constant h_* = -(pi^2/3) h_0 of Lemma 5.7 on a segment with random cells, on the rings and on the 60-degree star, errors 0.002-0.007 at the finest level, independent of the choice of atoms. Rings and star have non-constant h, as they must.
 * `aud4_rings_perturbed.py`: Remark (ii): three random sequences of radii, principal values below 3e-12.
 * `aud5_huovinen.py`: Huovinen's set after 1, 2, 3 double steps, exact integration over the segments. For K the mean square of the imaginary part of T1 grows linearly in the number of steps; the increase per doubling is 0.7, 1.6, 2.5 for m = 8, 32, 128 (limit (pi/2)^2 = 2.47).
@@ -168,10 +169,10 @@ Huovinen 2001: text of the construction through a search index, the publisher's 
 # 8. Wording accepted for the sheet
 
 \begin{itemize}
-\item[(7)] \emph{A conservation law, and no example of Huovinen's type.} Let $\nu$ be AD-regular with unbounded support and reflectionless for $K$, $u=K*\nu$, $C=\frac1z*\nu$ (normalized at infinity). Then $\bar\partial(uC^2)+\frac13\partial(C^3)=-\frac{2\pi^3}3h\nu$ with a bounded density $h$, and $h=\theta^2e^{-4i\alpha}$ where $\nu=\theta\,\mathcal H^1$ is carried by a $C^1$ arc with tangent angle $\alpha$.
+\item[(7)] \emph{A conservation law, and no example of Huovinen's type.} Let $\nu$ be AD-regular with unbounded support and reflectionless for $K$: in the weak sense $K*\nu$ is a constant $\lambda$ on $\nu$ (integrals normalized at infinity). Put $u=K*\nu-\lambda$ and $C=\frac1z*\nu$. Then $\bar\partial(uC^2)+\frac13\partial(C^3)=-\frac{2\pi^3}3h\nu$ with a bounded density $h$. Where the support is locally a $C^1$ arc with tangent angle $\alpha$ and $\nu=\theta\,\mathcal H^1$, one has $h=\theta^2e^{-4i\alpha}$ almost everywhere.
 If $T_K$ is bounded on $L^2(\mu)$, $\mu$ is AD-regular and $\mu$ is not uniformly rectifiable, then some blow-up limit of $\mu$ (with moving centres) is reflectionless, has constant $h$, and is not contained in a line. The support of such a limit cannot be locally a $C^1$ arc off a closed discrete set.
 Hence no AD-regular set all of whose blow-up limits have this form answers the question. In particular $T_K$ is unbounded on Huovinen's purely unrectifiable set.
-\item[(8)] \emph{Compact balanced sets.} The circles $|z|=x^i$, $i\ge0$, $x=\frac{3-\sqrt5}2$, with arclength form a compact AD-regular measure whose principal value for $K$ vanishes almost everywhere. So reflectionless AD-regular measures are not only lines and $60^\circ$ stars.
+\item[(8)] \emph{Compact balanced sets.} The circles $|z|=x^i$, $i\ge0$, $x=\frac{3-\sqrt5}2$, with arclength form a compactly supported AD-regular (and rectifiable) measure on which $T_K$ is bounded and whose principal value for $K$ vanishes almost everywhere. So reflectionless AD-regular measures are not only lines and $60^\circ$ stars.
 \end{itemize}
 \emph{Still open:} whether there is a reflectionless AD-regular measure with constant $h$ and unbounded support that is not contained in a line. If there is none, the answer to the question is no.
 

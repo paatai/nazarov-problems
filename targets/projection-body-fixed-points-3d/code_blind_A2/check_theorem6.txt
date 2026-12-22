@@ -1,0 +1,5 @@
+Pi(prism) = prism, largest relative error 4.440892098500626e-16
+pairs 210  min of LHS-RHS 0.018661571639781632 at (0, 6)  max 0.9072014954682877
+dilate: LHS-RHS = 1.1102230246251565e-16
+parallelepipeds with parallel edges, not dilates: LHS-RHS = 8.326672684688674e-17
+Lemma 3.1: 0.253332920851  0.253332920851

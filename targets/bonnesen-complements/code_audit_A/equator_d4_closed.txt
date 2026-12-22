@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+
+d=4 i=1 j=1 r=0.08  closed-slices: 9.6e-49, -1.3e-48   quotient (closed) -0.0527217156684
+d=4 i=1 j=1 r=0.02  closed-slices: 1.4e-47, -1.9e-49   quotient (closed) -0.0524017103805
+d=4 i=2 j=1 r=0.08  closed-slices: -6.4e-50, -5.3e-49   quotient (closed) -0.0538202147017
+d=4 i=2 j=1 r=0.02  closed-slices: 1.1e-49, 2.2e-47   quotient (closed) -0.0533541587215

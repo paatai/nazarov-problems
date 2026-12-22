@@ -82,7 +82,11 @@ def Pk_direct(K, B, k):                       # vol_k(K|H) from the support func
 def Pk_low(K, s, k):                          # Cauchy's formula in R^(k+1), <u,e> = s; surface area density p^(k-1) q
     yy = np.linspace(-1, 1, 60); c = Po.polyfit(yy, K.h(yy), 14); c1 = Po.polyder(c); c2 = Po.polyder(c1)
     p = lambda y: Po.polyval(y, c)-y*Po.polyval(y, c1); q = lambda y: p(y)+(1-y*y)*Po.polyval(y, c2)
-    g, w = np.polynomial.legendre.leggauss(300); th = np.pi/2*(g+1); wt = w*np.pi/2      # v = cos th e + sin th omega
+    g, w = np.polynomial.legendre.leggauss(120); t0 = np.arctan2(s, np.sqrt(max(0., 1-s*s)))     # v = cos th e + sin th omega
+    th, wt = [], []                                                                          # split where |<u,v>| starts to have a zero in omega
+    for l, r in ((0, t0), (t0, np.pi-t0), (np.pi-t0, np.pi)):
+        if r-l > 1e-12: th.append(l+(r-l)*(g+1)/2); wt.append(w*(r-l)/2)
+    th, wt = np.concatenate(th), np.concatenate(wt)
     om = 2*np.pi**((k-1)/2)/gamma((k-1)/2); tot = 0.
     a = np.sqrt(1-s*s)
     for t, W in zip(th, wt):                  # integral over omega in S^(k-1), z = <omega,omega0>

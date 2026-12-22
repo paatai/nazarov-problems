@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 of `paper/projection-body-fixed-points-3d/main.tex`
 
-Audited file: `main.tex`, draft 1 of 22 December 2026, 03:02 PT, 12 pages, md5 a1dae529247aef72b727e0b7f407fc6f (checked at the start and at the end). Audit: 22 December 2026, from 03:03 PT; this version 03:20 PT. The report of the other paper auditor was not opened. Also read: STATUS.md of the paper; the sheet N108; `AUDIT.md`, `constructor_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`, `LITERATURE.md` of the target; the introductions of the two companion papers [Iv1], [Iv2].
+Audited file: `main.tex`, draft 1 of 22 December 2026, 03:02 PT, 12 pages, md5 a1dae529247aef72b727e0b7f407fc6f (checked at the start and at the end). Audit: 22 December 2026, from 03:03 PT; first version 03:20 PT, this version 03:29 PT. The report of the other paper auditor was not opened. Also read: STATUS.md of the paper; the sheet N108; `AUDIT.md`, `constructor_A.md`, `blind_reconstruction_A.md`, `audit_hostile_A.md`, `LITERATURE.md` of the target; the introductions of the two companion papers [Iv1], [Iv2].
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -111,7 +111,7 @@ In this section we prove Theorem~\ref{thm:entropy}. The solution $K$ plays no ro
 
 **m8 (source of (F4)).** Cauchy's formula is in Section 5.3 of Schneider's book, which is missing in the list of sections. Old: `in particular Sections 1.7, 4.2, 7.2, 8.1 and 8.2 there.` New: `in particular Sections 1.7, 4.2, 5.3, 7.2, 8.1 and 8.2 there.`
 
-*Not in the diff.* The date line "Draft 1" has to be changed in the final version. The macros `\Q` and `\eps` are not used.
+*Not in the diff.* The page number 2631 of the journal version of [FNRZ11] is taken from the sheet and was not seen by me. The date line "Draft 1" has to be changed in the final version. The macros `\Q` and `\eps` are not used.
 
 ## The proofs, derived again
 
@@ -152,19 +152,36 @@ Numerical tests (evidence only): `code_audit1/checks.py`, `checks.txt`.
 ## History and references, checked in the sources
 | Reference | Result |
 |---|---|
-| [FNRZ11] | the quotation agrees with arXiv:1003.4056, p. 2, except for the omitted "(see [Ga], [K])", which is marked; the page of the journal was not seen |
+| [FNRZ11] | the quotation agrees with arXiv:1003.4056, p. 2; the omission of "(see [Ga], [K])" is marked |
 | [AIM, Problem 1.44] | correct, asked by W. Weil |
 | [MSY25, Section 9.2, Theorem 1.1] | "very interesting to classify"; Schneider, pp. 570–571; I²K = cK only for centred ellipsoids, n ≥ 3 |
-| [Sch87], [SZ17, (1)] | P(K) ≥ P(ΠK) with equality if and only if K is homothetic to Π²K |
+| Schneider's inequality | P(K) ≥ P(ΠK) with equality if and only if K is homothetic to Π²K: stated in [SZ17, (1)] and [Sar15, Section 1] with the same references; the original [Sch87] and the book [Sch14] were not seen |
 | [SZ17, Section 1, Theorem 1.1], [Iva18, Theorem in Section 1], [OMS21] | Weil's theorem as quoted; local results as described; [OMS21] does not cover Π itself, and the paper does not say that it does |
 | [Sar15, Theorems 1.2, 1.4] | correct, with these numbers in arXiv:1409.4347 |
 | [CFLXX26] | record of the DOI: title, five authors, d = 3, constant 3π²/4, equality for ellipsoids |
 | [dBE48] | seen: the Corollary of Theorem 1 is the statement in the paper, with the case of equality |
 | [LT26] | title and authors of version 2 (15 December 2026); version 1 had another title |
 | [Iv1, Theorem A], [Iv2, Theorem 3] | titles, numbers and hypotheses agree |
-| [BLYZ13], [Wei71], [OMS21], [MSY25], [Iva18], [SZ17], [Sar15], [Sch87], [FNRZ11] | volume, year and pages agree with Crossref |
+| [BLYZ13], [Wei71], [OMS21], [MSY25], [Iva18], [SZ17], [Sar15], [Sch87], [FNRZ11] | title, volume, year and pages agree with Crossref |
+| New: [BL88] | Crossref, and a machine transcription of the preprint; the quotations in M1 are from the transcription, the fixes only paraphrase |
+| New: [BO25] | Section 1 read in arXiv:2302.11973; volume and pages from the record of an institutional repository |
+| [Sch14, Section 5.3] (m1, m8) | through secondary sources: a thesis (L. Mathis, 2022) quotes Theorem 5.3.3 for the surface area measure of a zonoid and (5.80) for Cauchy's formula; an article of Schneider (Adv. Math. 2011) quotes Section 5.3 of the first edition for the related volume formula. So I cite the section, not the theorem |
+| Not opened | [Wei71] (as in the paper: through [SZ17]), [CT06], [BLYZ13] |
 
-*Novelty.* Three web searches (classification of Π²K = cK in ℝ³; Weil's theorem for bodies that are not polytopes; entropy form of the theorem of de Bruijn and Erdős). Nothing that contains Theorem 1 or Theorem 3 was found. An automatic summary claimed that an entropy proof of the theorem of de Bruijn and Erdős is in a survey on entropy methods; the text of that survey does not mention the theorem. The sentence "As far as we know …" can stay.
+*Novelty.* Four web searches (classification of Π²K = cK in ℝ³; Weil's theorem for bodies that are not polytopes; two on an entropy form of the theorem of de Bruijn and Erdős). Nothing that contains Theorem 1 or Theorem 3 was found. An automatic summary claimed that an entropy proof of the theorem of de Bruijn and Erdős is in a survey on entropy methods; the text of that survey does not mention the theorem. The sentence "As far as we know …" can stay.
+
+## Optional: purely atomic solutions in all dimensions (needs a second check before it is used)
+`code_audit1/optional_all_dimensions.diff` (md5 8f9fdb65a09f9806ecf771788f23c7aa; to be applied after `fixes.diff`; tested, 17 pages, no warnings) adds a Section 9 with a complete proof of the following statement, and one sentence each in the abstract and in Sections 1.2, 1.3, 1.5.
+
+> **Theorem 6.** Let d ≥ 3 and let K ⊂ ℝ^d be a convex body with Π²K = cK, c > 0, whose surface area measure is purely atomic. Then K is a linear image of a cartesian product of segments and of planar convex bodies C = −C.
+
+For polytopes this is Weil's theorem; for infinitely many facets and d ≥ 4 it is stronger than what the paper and the sheet state. The steps:
+1. *Entropy inequality in ℝ^d* (Proposition 9.1): for a random simplex with density |det| the hyperplane of a facet has at least the entropy of a vertex. Induction on d: H(V) − H(X₁) ≥ H(V|X₂) − H(X₁∨X₂|X₂), and for given X₂ = x this is the inequality for the projection to x^⊥. It is strict if every line through two points of P contains a third one.
+2. *Decomposition* (Lemmas 9.2, 9.3): the set P of atoms splits along ℝ^d = E₁⊕…⊕E_k into such irreducible sets, and K splits into a product. For polytopes the Sylvester–Gallai theorem then gives dim E_i ≤ 2 at once: a short proof of Weil's theorem in all dimensions (Remark 9.4).
+3. *Finite entropies* (Lemma 9.5): the proof of Lemma 6.2, with the finitely many lines cut out by d−2 of the large hyperplanes in place of the large lines.
+4. If dim E_i ≥ 3, then H(m′) > H(m) and H(m) ≥ H(m′), a contradiction.
+
+I wrote the proof and then read the printed version again line by line; `optional_checks.py` tests the inequality with its cases of equality for d = 4, 5, the two determinant bounds, and the constants for products in ℝ⁴. No other person has checked it, and I made no separate literature search for it. The verdict above does not depend on it.
 
 ## Form
 Author line and pdfauthor are exactly "Curated by Paata Ivanisvili". The disclosure sentence occurs once, in an unnumbered subsection Acknowledgments. No other names of companies, products or assistants, no e-mail address, no internal jargon. All 17 references are cited. The paper compiles without warnings.

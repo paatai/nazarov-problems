@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target large-spaces-3 (N141, N142), constructor A. Time: Tue Dec 22 03:25:55 AM PST 2026
+Claims (blind_statements_A.md, all proved in constructor_A.md):
+Thm 1: for EVERY Banach space X with a Bessel system, (D) with constant c implies |F_j| >= a_j solvable with |F|_X <= C(c) for all a with sum a_j^2 (ln(e/a_j))^gamma <= 1, gamma = gamma(c).
+   Also for affine targets |z_j + F_j| >= a_j, any z. So N141 is true up to a logarithm.
+Cor 2: the same from uniform finite largeness (N142 up to a logarithm).  Cor 3: L(K) <= C'(c) (ln em)^{gamma/2} for K in B_2^m with d(K) >= c.
+Cor 4: Ball's question for all spaces of cotype 2, up to a logarithm.
+Thm 5: finite largeness coming from duals of 2-uniformly PL-convex spaces (Bang type) implies largeness.  Prop 6: without the Bessel inequality N142 is false.
+Open: square-summable a outside the logarithmic class, i.e. N141/N142 themselves.
+md5 of constructor_A.md: 831fcda418ebd5b29ae3d0df2f845663

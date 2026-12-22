@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A — factorization formula for fields that are correlated in time (N215)
 
 Target `factorization-coloured-noise`. Audited files: `constructor_A.md` (md5 8544290422190f2e8ba70050a2686d4d) = [A], and `constructor_A2.md` (md5 344fc597c47ae6d9879806c65708d341) = [A2] (Section 7 of this report).
-Audit on 22 December 2026, started 02:52 PT; first version 03:30 PT. No `blind_*` file was read. My programs: `code_audit_A/`.
+Audit on 22 December 2026, started 02:52 PT; first version 03:16 PT, final version 03:30 PT. No `blind_*` file was read before this version was final. My programs: `code_audit_A/`.
 
 ## 1. Verdicts
 
@@ -69,7 +69,13 @@ Notation as in [A]. "ok" means: I redid the computation and agree.
 
 `check_identities_audit.py`: identities (3.5), (3.6) for the classes F and G; Lemma M3, the vanishing of the terms with |J| = 1 and the composition formula of [A2] for class M. Largest relative error 3.8e-14 (most are 3e-15).
 
-`lattice_d3.cpp`: exact computation (no sampling) for a lattice analogue in d = 3 with a noise of range one in time, without reflection and time-reversal symmetry (so m is not 0). Results: Section 4 of the final version.
+`lattice_d3.cpp`: exact computation (no sampling) for a lattice analogue in d = 3. Lazy random walk on Z^3; the weight of the time k is f(U_{k,w_k})g(U_{k+1,w_k+e_1}) with i.i.d. three-valued U. So the noise has range one in time, consecutive weights are dependent, and there is neither reflection nor time-reversal symmetry (m = 0.0142 e_1 for the parameters used). The proof of [A] applies word for word to this model. The pair of replicas is a Markov chain with a local defect; its centre is treated by a Fourier transform.
+
+* *The constant in Proposition 13.* Velocity 0 (which is not m, so theta = -0.0547): product of the limits of the two point-to-line second moments 1.98735. The limit of <X^2>_N has to be extrapolated from N <= 60 in powers of N^{-1/2}, and this is not sharp: the fits that use N >= 16 give values between 1.984 and 1.993 (the ones that change least with the range give 1.987), fits that include smaller N scatter between 1.92 and 2.06, and a three-point fit with N = 32, 64, 96 gives 2.000. So the test confirms the constant within about half a per cent. This is enough to exclude an additional factor from the dependence of the noise at the two cuts: two consecutive weights are correlated by a factor 1.12 in this model.
+* *Statement (C).* <(X-Y)^2> with windows M = N/8, for N = 32, 64, 96: 0.271, 0.217, 0.187 (velocity 0); 0.371, 0.297, 0.255 (velocity e_1/4); 0.284, 0.231, 0.200 (velocity -e_1/4). Slow decay, as expected from the exponent gamma = 1/2 in d = 3.
+* *The tilt is necessary.* The same with untilted windows at the velocities +-e_1/4: 0.456, 0.455, 0.465 and 0.375, 0.381, 0.397: no decay.
+
+(The numbers are tests, not arguments. Outputs: `out_*.txt`.)
 
 ## 5. Required fixes (all minor)
 
@@ -81,17 +87,30 @@ Notation as in [A]. "ok" means: I redid the computation and agree.
 
 ## 6. Supplements (mine)
 
-**S1. The formula with the heat kernel p, normalized by constants c_T, is false already at the diffusive scale.** Let xi be as in Section 7.1, beta != 0 small. Then e.nabla^2 Psi(0)e = -(2 pi)^{-d} int_0^infinity rho(u)u^2 int Rhat(k)(k.e)^2 e^{-u|k|^2/2} dk du < 0, so Sigma = I + beta^2 nabla^2 Psi(0) + O(beta^4) is not I. Suppose Z^{y,t}_{x,s} = c_T p_T(y-x)(Z^infinity_{x,s}Z^{y,t}_{-infinity}+delta) with <|delta|> -> 0 for y = x and for |y-x| = r T^{1/2}. By (D), <Z^infinity_{x,s}Z^{y,t}_{-infinity}> -> 1. So <Z^{y,t}_{x,s}>/(c_Tp_T(y-x)) -> 1 at both points, but by (1.5) the quotient of the two values tends to exp(-r^2 e.(Sigma^{-1}-I)e/2) != 1. So for coloured noise the annealed kernel (or its Gaussian approximation with the matrix Sigma) is necessary; the literal restatement on the sheet ("with p in place of q") has to be read in this way.
+**S1. The formula with the heat kernel p, normalized by constants c_T, is false already at the diffusive scale.** Let xi be as in Section 7.1, beta != 0 small. Then e.nabla^2 Psi(0)e = -(2 pi)^{-d} int_0^infinity rho(u)u^2 int Rhat(k)(k.e)^2 e^{-u|k|^2/2} dk du < 0, so Sigma = I + beta^2 nabla^2 Psi(0) + O(beta^4) is not I. Suppose Z^{y,t}_{x,s} = c_T p_T(y-x)(Z^infinity_{x,s}Z^{y,t}_{-infinity}+delta) with <|delta|> -> 0 for y = x and for |y-x| = r T^{1/2}. By (D), <Z^infinity_{x,s}Z^{y,t}_{-infinity}> -> 1. So <Z^{y,t}_{x,s}>/(c_Tp_T(y-x)) -> 1 at both points, but by (1.5) the quotient of the two values tends to exp(-r^2 e.(Sigma^{-1}-I)e/2) != 1, a contradiction. So for coloured noise the annealed kernel (or its Gaussian approximation with the matrix Sigma) is necessary; the literal restatement on the sheet ("with p in place of q") has to be read in this way.
 
-**S2. m is not 0 in general.** Let xi be as in Section 7.1 and xi_w(t,x) = xi(t,x-tw), w in R^d. This is class G if |w| is small or rho has compact support or decays fast enough. By the Cameron–Martin formula lambda_w(theta) = theta.w-|w|^2/2+lambda(theta-w), so m_w = w-nabla lambda(w) = -beta^2 nabla Psi(w)+O(beta^4|w|), which is not 0 for small w != 0 and small beta != 0. For such a field the region |y-x| <= (t-s)^sigma of the source is not centred at the typical velocity; there (C) applies, with the tilt theta(v) and v near 0.
+**S2. m is not 0 in general.** Let xi be as in Section 7.1 and xi_w(t,x) = xi(t,x-tw), w in R^d. This field is again in class G. By the Cameron–Martin formula lambda_w(theta) = theta.w-|w|^2/2+lambda(theta-w), so m_w = w-nabla lambda(w) = -beta^2 nabla Psi(w)+O(beta^4|w|), which is not 0 for small w != 0 and small beta != 0. For such a field the region |y-x| <= (t-s)^sigma of the source is not centred at the typical velocity; there (C) applies, with the tilt theta(v) and v near 0.
 
 ## 7. [A2]: class M
 
-First pass finished, no gap found; details in the final version of this section. Points checked: supports and traces (two atoms with disjoint traces have disjoint supports: true because the supports are intervals that meet [1,N]); Lemma M1 (Finner's inequality) with exponents p_i = C(i+1)^3; Lemma M2 for large i; Lemma M3; (3.3) and (4.1); the constants alpha_l, alpha_r in (5.1); Lemma M6.
+**Verdict: Theorem M and both examples VALID.** Step by step:
+
+* *Supports and traces.* J_alpha has at most 2i+4 blocks and contains k-1, k, k+1. If the traces on [1,N] of two atoms are disjoint, the supports are disjoint: both are intervals that meet [1,N], so a common point outside [1,N] would force a common point 1 or N. ok. For N >= 2 every trace has at least two blocks, so nothing interacts inside a single block.
+* *Lemma M1* is Finner's inequality; the proof given (Hölder slice by slice) is complete. The exponents p_i = C_*(i+1)^3 satisfy the condition with a factor 2 to spare, which is needed for two replicas.
+* *Lemma M2.* If <e^{s|X|}> <= 2, then ||X||_p <= 4p/s. With s = beta_0e^{c_0i}/4 and p = 2p_i, 3p_i: norms <= C|beta|p_ie^{-c_0i}; the growth of p_i is absorbed by e^{-c_0i/2}; the condition 8p_i|beta| <= s holds for all i at once if beta is small. The difference of the normalized variables also contains the difference of the means; same bound. ok.
+* *Convergence.* The product over i >= 0 converges in L^1 with the bounds of Lemmas M1, M2; the sums over finite sets of atoms converge absolutely. ok.
+* *Lemma M3.* ok, proved again and tested exactly (Section 4). In a free region only atoms whose trace lies in the region are counted; this produces four types of free weights (true or inner end on each side).
+* *Lemma M4.* (|tr|-1) summed over the atoms of an irreducible pair is >= n-1; |J_alpha|-1 <= 2i+4; e^{c_1(2i+4)}delta_i <= C|beta|e^{-c_0i/4} with c_1 = c_0/16: ok. Decay in space: the localized variables of the two replicas depend on the noise in disjoint half-spaces, the telescoping error is (|S|+|S'|)l^{-q} times the product of the delta_i; no interpolation is needed, so qbar = q is allowed.
+* *(3.3), (4.1), (5.1).* ok. The residue gives a^{tt} = W^l(u_*)W^r(u_*)a^{ii} etc.; after a left chain the free region has an inner left end and a true right end (factor alpha_l per replica), before a right chain the mirror image (alpha_r). For the replica with the shorter window the condition on the traces is the same as for a true end. ok.
+* *Lemma M6* and its use in (iii): a support that joins the two windows, or that reaches from a window beyond the middle block, has length >= 3N/8, so the error is e^{-c_1N/8} against tilts and normalizations of size e^{4c_2M}, c_2M <= c_1N/256: ok. The good families in <XY> give (alpha_l^{1_{j>=1}}alpha_r^{1_{j'>=1}})^2, one factor from each replica: the same constant as in <X^2> and <Y^2>.
+* *Examples.* (a): exponential moments of Gaussian and compensated Poisson integrals: ok; q = p-d/2 (for Gaussian fields class G gives more). (b): geometric mean of the two bounds and Hölder: ok, every q < p-d/2.
+* *Scope.* Class M contains Gaussian and Poisson moving averages with exponential decay in time, for example stationary solutions of linear equations with damping driven by such noise, and Lipschitz functions of them. It does not contain all fields of class F, nor all exponentially mixing fields.
+
+No fix is required.
 
 ## 8. Literature and novelty
 
-(Searches of 22 December 2026, arXiv interface, general web search, a second preprint server; see the final version for the list.) No factorization formula and no local limit theorem for point-to-point functions was found for noise that is correlated in time, in particular nothing from September–December 2026.
+Searches of 22 December 2026, 03:05–03:25 PT: 40 queries of the arXiv interface (authors Hurth, Khanin, Navarro Lameda, Ioffe, Velenik; directed/random/Brownian polymers, stochastic and random heat equation, parabolic Anderson model, KPZ, weak disorder, coloured, time-correlated, space-time correlated noise, local limit theorems, Ornstein–Zernike; for polymers and heat equations complete lists of August–December 2026); 13 queries on a second preprint server; 5 general web searches; Crossref for the bibliographic data. Not available today: the citation indexes OpenAlex and Semantic Scholar (rate limits) and Zenodo (access refused). **No factorization formula and no local limit theorem for point-to-point functions was found for noise that is correlated in time**, in particular nothing from September–December 2026.
 
 * T. Hurth, K. Khanin, B. Navarro Lameda, *On global solutions to the semidiscrete stochastic heat equation*, arXiv:2605.23222 (May 2026), third remark after Theorem 3: "The independence in x and the white behavior in t are purely technical conditions that simplify our proofs; they can be relaxed by considering weakly dependent potentials." No proof and no statement is given. This has to be quoted on the sheet.
 * Y. Bakhtin, K. Khanin, *On global solutions of the random Hamilton–Jacobi equations and the KPZ problem*, Nonlinearity 31 (2018), R93–R121, Conjecture 1: fields "with exponential decay of space-time correlations". So exponential decay is a natural reading of "sufficiently fast".
@@ -101,10 +120,18 @@ First pass finished, no gap found; details in the final version of this section.
 
 ## 9. N215: what is answered
 
-Printed question (HKNN, Section 1, remark 2): "We believe that a similar factorization formula can be proved in the fully continuous case. For this, one would need to assume that the correlations of the disorder field {xi(x,t)} are decaying sufficiently fast."
+Printed text (HKNN, Section 1, remark 2): "We believe that a similar factorization formula can be proved in the fully continuous case. For this, one would need to assume that the correlations of the disorder field {xi(x,t)} are decaying sufficiently fast."
 
-*Answered:* yes, for small beta and every sigma < 1, with a polynomial rate, for (F) finite range in time, arbitrary law with an exponential moment, decorrelation in space faster than |x|^{-2}; (G) Gaussian fields with exponential decay in time and decay faster than |x|^{-2} in space; (M) functionals of a space-time noise with exponential approximation in time and approximation in space of order q > 2. With two necessary corrections: the heat kernel is replaced by the annealed kernel (S1), and the range is centred at m(t-s) (m = 0 under reflection or time-reversal symmetry; S2).
+*Answered:* yes, for small beta and every sigma < 1, with a polynomial rate in L^1, for stationary fields of three classes: (F) finite range in time, arbitrary law with an exponential moment, decorrelation in space faster than |x|^{-2}; (G) Gaussian fields with exponential decay in time and decay faster than |x|^{-2} in space; (M) functionals of a space-time noise with exponential approximation in time and approximation of order q > 2 in space. Two corrections are necessary and not only technical: the heat kernel has to be replaced by the annealed kernel <Z> (S1), and the range is centred at m(t-s), with m = 0 under reflection or time-reversal symmetry (S2).
 
-*Not answered:* all beta in the L^2 region or below the critical value, for fields correlated in time; abstract mixing conditions in time and polynomial decay in time; positivity of the limits; optimal exponents.
+*Not answered:* all beta in the L^2 region, or in the weak-disorder phase, for fields correlated in time (the source has the explicit condition alpha_d lambda < 1 in the lattice case); non-Gaussian fields that satisfy only an abstract mixing condition in time; polynomial decay in time; positivity of the limits; optimal exponents.
 
-(Final wording for the sheet: final version of this report.)
+*Referee's reading.* The remark is an existence statement: under *some* assumption of fast decay a formula similar to Theorem 2.3 of the source holds. The theorem proves this under explicit assumptions that contain the standard examples, and the phrase "sufficiently fast" excludes slow decay from the question. The source's own theorem and its two successors (arXiv:2605.09377, 2605.23222) are for small beta (the L^2 region), so "similar" does not ask for more. In this sense the printed question is answered. The items under "not answered" are extensions, and must be named on the sheet.
+
+## 10. Accepted wording
+
+For the sheet (head): "for small beta the factorization holds for stationary fields that are correlated in time: (F) ..., (G) ..., (M) ...; <Z^{y,t}_{x,s}> takes the place of p_{t-s}(y-x), and the range is |y-x-m(t-s)| <= (t-s)^sigma, every sigma < 1, with a drift m that vanishes if the law of the field is invariant under x -> -x or t -> -t. With the heat kernel itself the formula is false in general."
+
+Not accepted: "for all fields with decaying correlations", "in the whole L^2 region" or "in weak disorder" (for fields correlated in time), "with the heat kernel", "for |y-x| <= (t-s)^sigma" without the condition m = 0 or the tilted limits, "almost surely".
+
+Credit to be given: the question and the lattice result (Hurth, Khanin, Navarro Lameda, Nazarov); the assertion without proof in arXiv:2605.23222; Sinai and Vargas for the scheme; Gu–Ryzhik–Zeitouni and Dunlap–Gu–Ryzhik–Zeitouni for Gaussian noise of finite range in time (annealed measure, L^2 limit for theta = 0 with the same rate); Mukherjee, Betz–Spohn for the central limit theorem of the annealed measure; Ioffe–Velenik for the annealed renewal structure with two replicas (stretched polymers). "New as far as we can tell" is accepted for (C), (D) and for (1.4) in this setting.

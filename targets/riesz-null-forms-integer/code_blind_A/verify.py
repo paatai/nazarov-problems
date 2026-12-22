@@ -70,9 +70,10 @@ def check_form(s, F_, c):
             m2 = sum((x * (pw(al) + pw(be)) for (al, be, ga), x in zip(F_, c) if ga == e), fmpq(0))
             assert m1 == 0 and m2 == 0, ("A2", e, n)
 
-def multiplier_polynomial(s, lo, F_, c):
-    """P(t,l,d) with b_l(tau) = (1/(2 pi)) pi^{d/2} Gamma(d/2-K) |phi_lo(t)|^2 P, t=tau/2, K=-lo"""
-    K = -lo; half = fmpq(1, 2); L = (l + s) * half; D = (l + d - s) * half; h = d * half; ph = {lo: (one, t * 0)}
+def multiplier_polynomial(s, lo, F_, c, dval=None):
+    """P(t,l,d) with b_l(tau) = (1/(2 pi)) pi^{d/2} Gamma(d/2-K) |phi_lo(t)|^2 P, t=tau/2, K=-lo; dval: a fixed integer dimension instead of the variable d"""
+    dd = d if dval is None else one * dval
+    K = -lo; half = fmpq(1, 2); L = (l + s) * half; D = (l + dd - s) * half; h = dd * half; ph = {lo: (one, t * 0)}
     for e in range(lo + 1, max(max(f) for f in F_) + 1):
         x, y = ph[e - 1]; A = L + (e - 1); B = D - e         # phi_e = phi_{e-1} (A+it)(B-it)
         re = A * B + t * t; im = t * (B - A); ph[e] = (x * re - y * im, x * im + y * re)
@@ -97,10 +98,10 @@ def check_piece(D, pole):
 def verify(fn):
     S = json.load(open(fn)); s, lo = S['s'], S['lo']; F_ = [tuple(f) for f in S['forms']]; c = [q(x) for x in S['c']]; a = (s + 1) // 2; K = -lo
     check_form(s, F_, c)
-    P = multiplier_polynomial(s, lo, F_, c); l0 = S['l0']
+    P = multiplier_polynomial(s, lo, F_, c, S.get('d')); l0 = S['l0']
     assert l0 > 1 - 2 * (a + lo); pole = lambda n: n % 2 == 1 and (n - 1) // 2 + a + lo <= 0
     if 'd' in S:
-        dd = S['d']; assert dd > 2 * K; P = P.compose(t, l, one * dd); rng = f"d = {dd}"; shift_d = lambda Q: Q
+        dd = S['d']; assert dd > 2 * K; rng = f"d = {dd}"; shift_d = lambda Q: Q
     else:
         d0 = S['d0']; assert d0 > 2 * K; rng = f"all d >= {d0}"; shift_d = lambda Q: Q.compose(t, l, d + d0)
     P = shift_d(P)
@@ -112,7 +113,7 @@ def gamma_check(fn, trials=6):
     """floating point: compare P with sum c_f pi^{d/2} Gamma(d/2+ga)/Gamma(-ga) Re(phi_al conj phi_be)"""
     import mpmath as mp
     S = json.load(open(fn)); s, lo = S['s'], S['lo']; F_ = [tuple(f) for f in S['forms']]; c = [q(x) for x in S['c']]; K = -lo; worst = 0
-    P = multiplier_polynomial(s, lo, F_, c)
+    P = multiplier_polynomial(s, lo, F_, c, S.get('d'))
     for _ in range(trials):
         n = random.randint(0, 12); dd = S.get('d', None) or S['d0'] + random.randint(0, 9); tt = F(random.randint(1, 400), 37)
         val = P.compose(one * q(tt), one * n, one * dd).to_dict().get((0, 0, 0), fmpq(0))

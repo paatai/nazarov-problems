@@ -138,7 +138,7 @@ but $\|T\|_{L^2\to L^2}\ge M$.
 So $(s,s)$-accretive systems for $T$ and $T^*$ do not imply boundedness if $s<2$. For $s\ge2$ they do, by Theorem~\ref{thm:HN1}: then $s\ge s'$, so these systems are $(s,s')$-accretive systems, which are buffered automatically. If $T$ and $T^*$ are replaced by their maximal truncations, then $(s,s)$-systems are sufficient for every $s>1$; this is the main theorem of \cite{HN}, see Theorem~\ref{thm:HN2} below.
 
 \subsection{What was known}\label{ss:known}
-Local $Tb$ theorems go back to Christ \cite{Ch}; see \cite{NTV} for test functions in $L^\infty$ with images in BMO. For perfect dyadic operators Auscher, Hofmann, Muscalu, Tao and Thiele \cite[Theorem~6.8 and the remarks after its proof]{AHMTT} proved a local $Tb$ theorem under the conditions \eqref{eq:H}, for all exponents. They remark that the dual exponents are necessary to control expressions like $\int b^2_Q\,Tb^1_Q$; compare Theorem~\ref{thm:ss}. For singular integrals and $\frac1p+\frac1q\le1$ the conditions \eqref{eq:H} are sufficient by a theorem of Auscher and Yang \cite{AY}, which was preceded by \cite{Ho1}; a direct proof is due to Auscher and Routin \cite{AR}. For $\frac1p+\frac1q>1$ Auscher and Routin \cite[Theorem~3.1]{AR} assume the buffered conditions and two further conditions. They wrote ``we think that the statement proposed in \cite{Ho2} is not correct for exponents close to $1$, due to the inapplicability of Hardy inequalities, without a further hypothesis'' \cite[arXiv version~2, p.~2]{AR}. We see that this is so for $d\ge3$, but not for $d\le2$.
+Local $Tb$ theorems go back to Christ \cite{Ch}; see \cite{NTV} for test functions in $L^\infty$ with images in BMO. For perfect dyadic operators the conditions \eqref{eq:H} are sufficient for all exponents, by a theorem of Auscher, Hofmann, Muscalu, Tao and Thiele \cite[Theorem~6.8 and the remarks after its proof]{AHMTT}. They remark that the dual exponents are necessary to control expressions like $\int b^2_Q\,Tb^1_Q$; compare Theorem~\ref{thm:ss}. For singular integrals and $\frac1p+\frac1q\le1$ the conditions \eqref{eq:H} are sufficient by a theorem of Auscher and Yang \cite{AY}, which was preceded by \cite{Ho1}; a direct proof is due to Auscher and Routin \cite{AR}. For $\frac1p+\frac1q>1$ Auscher and Routin \cite[Theorem~3.1]{AR} assume the buffered conditions and two further conditions. They wrote ``we think that the statement proposed in \cite{Ho2} is not correct for exponents close to $1$, due to the inapplicability of Hardy inequalities, without a further hypothesis'' \cite[arXiv version~2, p.~2]{AR}. We see that this is so for $d\ge3$, but not for $d\le2$.
 
 The first results without buffer beyond duality are due to Martikainen, Mourgoglou and Tolsa \cite{MMT}. They proved a Cotlar inequality that does not need the buffer if
 \begin{equation}\label{eq:MMT}
@@ -164,14 +164,14 @@ If $p<2\le q$, two different surpluses $\aS g_Q$ and $\aS^*h_Q$ have to be contr
 \subsection{What stays open}\label{ss:open}
 Theorem~\ref{thm:neg} concerns the problem in the form of \cite{HN}: one operator with a qualitatively bounded kernel, and bounds that do not depend on the size of the kernel. We do not know what happens for $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ in the following three cases.
 \begin{enumerate}
-\item[(i)] The testing conditions hold for all truncations $T_\eps$, uniformly in $\eps$ and with the same test functions, as in \cite{MMT,MMP}. In our examples this is not so, see Remark~\ref{rem:trunc}.
+\item[(i)] The testing conditions hold for all truncations $T_\eps$, uniformly in $\eps$ and with the same test functions, as in \cite{MMT,MMP}. In our examples this is not so, see Section~\ref{ss:trunc}.
 \item[(ii)] The kernel is antisymmetric.
 \item[(iii)] $\max\{p,q\}\ge2$, and the test functions are given on all cubes.
 \end{enumerate}
 The positive result covers (i)--(iii) in the range \eqref{eq:range}. We do not treat measures other than the Lebesgue measure.
 
 \subsection{Organization and notation}
-Section~\ref{s:pos} contains the proof of Theorem~\ref{thm:pos}. The other sections are independent of it. Section~\ref{s:walk} treats the random walk, Section~\ref{s:coarse} the operator $\aS$ and Section~\ref{s:fine} the operator $\aZ$. In Section~\ref{s:small} we collect the order in which all parameters are chosen, and prove Theorem~\ref{thm:neg} for $p,q<2$ and dyadic cubes. Section~\ref{s:all} contains the changes for the other exponents. In Section~\ref{s:cubes} we prove Theorem~\ref{thm:ss} and the part of Theorem~\ref{thm:neg} about all cubes, and in Section~\ref{s:cons} Corollary~\ref{cor:one}.
+Section~\ref{s:pos} contains the proof of Theorem~\ref{thm:pos}. The other sections do not depend on it. Section~\ref{s:walk} treats the random walk, Section~\ref{s:coarse} the operator $\aS$ and Section~\ref{s:fine} the operator $\aZ$. In Section~\ref{s:small} we list the order of all choices and prove Theorem~\ref{thm:neg} for $p,q<2$ and dyadic cubes; Section~\ref{s:all} contains the changes for the other exponents. In Section~\ref{s:cubes} we prove Theorem~\ref{thm:ss} and the part of Theorem~\ref{thm:neg} about all cubes, and in Section~\ref{s:cons} Corollary~\ref{cor:one}.
 
 We write $\ip fg=\int fg$. The letters $C$ and $c$ denote positive constants which may change from line to line. In Sections~\ref{s:walk}--\ref{s:cubes} they depend only on $d$, $p$, $q$ (and on some fixed smooth functions), and on no other parameter of the construction. For a kernel $K$ let $T_K$ be the operator with this kernel; its transpose $T_K^*$ has the kernel $K(y,x)$. The unit vectors of the coordinate axes are $\bu_1,\dots,\bu_d$.
 
@@ -284,6 +284,10 @@ In the last term we have used Fubini's theorem; the kernel of $T_\eps$ is bounde
 The operators $M_p$ and $M_{q'}$ map $L^p$ to $L^{p,\infty}$ and $L^{q'}$ to $L^{q',\infty}$. So \eqref{eq:cotlar} implies that $\|\one_Q(T^\eps)_\#\tilde b^1_Q\|_{L^u}\le C|Q|^{1/u}$ for every $u<\min\{p,q'\}$, with $C$ depending also on $u$. The hypotheses are symmetric in $(T_\eps,p,q)$ and $((T_\eps)^*,q,p)$. Hence $\|\one_Q((T^\eps)^*)_\#\tilde b^2_Q\|_{L^u}\le C|Q|^{1/u}$ for every $u<\min\{q,p'\}$. We apply Theorem~\ref{thm:HN2} to $T^\eps$ with $p_0=\min\{p,q\}$ and some $u\in(1,\min\{p,q,p',q'\})$, and obtain $\|T^\eps\|_{L^2\to L^2}\le C$. Finally $|T_\eps f-T^\eps f|\le C\,Mf$, so $\|T_\eps\|_{L^2\to L^2}\le C$.\qed
 
 \begin{remark}
+In \cite[Remark~3.3]{HN} it is mentioned that $T$ is assumed to be bounded on $L^2$, qualitatively. This is no restriction for our applications of Theorems~\ref{thm:HN1} and~\ref{thm:HN2}. Let $\chi_0\colon[0,\infty)\to[0,1]$ be smooth and nonincreasing, $\chi_0=1$ on $[0,1]$ and $\chi_0=0$ on $[2,\infty)$. For $n\ge1$ let $T^{(n)}$ be the operator with the kernel $K(x,y)\chi_0(|x-y|/n)$. This kernel is standard, uniformly in $n$, and $T^{(n)}$ is bounded on $L^2$ by Schur's test. Since $\chi_0(t)=\int_t^\infty(-\chi_0')$, every truncation of $T^{(n)}$ is an average of differences of two truncations of $T$, so $(T^{(n)})_\#f\le2T_\#f$. A buffered $(p,q')$-accretive system for $T$ and a buffered $(q,p')$-accretive system for $T^*$ satisfy the hypotheses of Theorem~\ref{thm:HN2} \cite[Proposition~2.12]{HN}. Hence they satisfy them also for $T^{(n)}$, and Theorem~\ref{thm:HN2} for $T^{(n)}$ gives a bound which does not depend on $n$. Now let $n\to\infty$.
+\end{remark}
+
+\begin{remark}
 The kernel has to be bounded, or truncated, because we use Fubini's theorem. If $K$ is unbounded and $\frac1p+\frac1q>1$, the identity $\int\beta\,Tf=\int f\,T^*\beta$ can fail for $f\in L^p$ and $\beta\in L^q$, even if both integrals converge absolutely. An example is the Hilbert transform $Hf(x)=\frac1\pi\,\mathrm{p.v.}\!\int_{-1}^1\frac{f(y)}{x-y}\,dy$ on $(-1,1)$ with $f(x)=(\frac{1+x}{1-x})^{1/2}$ and $\beta(x)=(1-x^2)^{-1/2}$: here $Hf=-1$ and $H\beta=0$ on $(-1,1)$.
 \end{remark}
 
@@ -374,8 +378,6 @@ Let $s\in(1,2)$. If $\nu=\nu(s)$ is large enough, there is a constant $C=C(s)$ s
 \E\bigl(|g_{\mathrm{end}}|^s+|A_{\mathrm{end}}|^s\bigr)\le C.
 \]
 \end{lemma}
-
-We prove the lemma in Sections~\ref{ss:visit} and~\ref{ss:prooflemma}.
 
 \subsection{One visit}\label{ss:visit}
 A \emph{visit} is a maximal period with a constant base $a$ and a constant direction $\sigma$. At the beginning of a visit, its \emph{entrance}, we have $W=a$ and $j=0$. Let $\Lambda=2^{N-n}$ with the value of $n$ at the entrance. So the first node is $a+\sigma\Lambda$, and $\Lambda\ge1$, because an exit is possible only at a node of distance $2\Lambda>1$. Let $(g,A)$ be the pair at the entrance. We describe it by the numbers
@@ -620,7 +622,7 @@ There are pairwise disjoint simple smooth arcs $\Gamma_I$, $I\in\cI$, with the f
 \end{lemma}
 
 \begin{proof}
-We construct the arcs one after another. Let $Y$ be the union of the arcs which are already constructed, and let $H$ be the union of the closed cubes $\frac12I'$, $I'\in\cI$. Since $R_{j+1}(I)$ is the parent of $R_j(I)$, the cube $R_j(I)$ has a face whose relative interior lies in the interior of $R_{j+1}(I)$. The faces of the cubes of $\cQ$ consist of faces of cells, so they do not meet $H$, and $Y$ has finite length. So we can choose a point $z_j(I)\notin Y$ in the relative interior of such a face for $j\le n_*$, and in a face of $Q_0$ for $j=n_*+1$. The open sets $\inter R_1(I)\setminus H$ and $\inter R_{j+1}(I)\setminus(\overline{R_j(I)}\cup H)$ are connected, because they consist of parts of cells which are connected through the common faces of adjacent cells. They remain connected if we remove $Y$. Indeed, if $x$ and $y$ lie outside $Y$ in a small ball in one of these sets, then for almost every $z$ in this ball the segments $[x,z]$ and $[z,y]$ do not meet $Y$, because the cone with the vertex $x$ over $Y$ has dimension at most $2<d$. The arc $\Gamma_I$ begins with the segment from $x_I$ to $x_I+\frac\ell4\bu_1$, which does not meet $Y$. We join the end of this segment to $z_1(I)$, then $z_1(I)$ to $z_2(I)$, and so on, in these sets without $Y$, and we can arrange that the arc is simple and smooth and has the required form near the points $z_j(I)$. From $z_{n_*+1}(I)$ we go a short way out of $Q_0$.
+We construct the arcs one after another. Let $Y$ be the union of the arcs which are already constructed, and let $H$ be the union of the closed cubes $\frac12I'$, $I'\in\cI$. Since $R_{j+1}(I)$ is the parent of $R_j(I)$, the cube $R_j(I)$ has a face whose relative interior lies in the interior of $R_{j+1}(I)$. The faces of the cubes of $\cQ$ consist of faces of cells, so they do not meet $H$, and $Y$ has finite length. So we can choose a point $z_j(I)\notin Y$ in the relative interior of such a face for $j\le n_*$, and of a face of $Q_0$ for $j=n_*+1$. For $j\ge2$ we choose it outside $\overline{R_{j-1}(I)}$; this is possible, because $R_{j-1}(I)$ is only one of the $2^{d-1}$ dyadic children of $R_j(I)$ which touch the face. The open sets $\inter R_1(I)\setminus H$ and $\inter R_{j+1}(I)\setminus(\overline{R_j(I)}\cup H)$ are connected, because they consist of parts of cells which are connected through the common faces of adjacent cells. They remain connected if we remove $Y$. Indeed, if $x$ and $y$ lie outside $Y$ in a small ball in one of these sets, then for almost every $z$ in this ball the segments $[x,z]$ and $[z,y]$ do not meet $Y$, because the cone with the vertex $x$ over $Y$ has dimension at most $2<d$. The arc $\Gamma_I$ begins with the segment from $x_I$ to $x_I+\frac\ell4\bu_1$, which does not meet $Y$. We join the end of this segment to $z_1(I)$, then $z_1(I)$ to $z_2(I)$, and so on, in these sets without $Y$, and we can arrange that the arc is simple and smooth and has the required form near the points $z_j(I)$. From $z_{n_*+1}(I)$ we go a short way out of $Q_0$.
 \end{proof}
 
 \emph{Chains.} The arcs do not depend on $J$. If $J$ is large enough, we can choose for every $I\in\cI$ balls
@@ -858,7 +860,7 @@ Since $|X_Q|\le C2^{n_*-m_*}|Q|$, we get $\int_Q|Tf_Q^1|^u\le C|Q|+CG^u2^{n_*-m_
 \emph{The norm.} Let $P_*$ and $E$ be as in Lemma~\ref{lem:coarse}(b). By Lemma~\ref{lem:fine}(b), $|T\one_{P_*}|\ge L-C$ on $E$, so $\|T\|_{L^2\to L^2}\ge(L-C)/\sqrt2$. All constants $C$ are independent of $N$, and $L=2^N$ is as large as we like. This proves the first part of Theorem~\ref{thm:neg} for $p,q<2$.\qed
 
 \begin{remark}\label{rem:outside}
-Outside $Q$ the function $Tb^1_Q$ is not bounded in $L^{q'}$. On the ball $B_{i+1}^I$ with $i=i_Q(I)$ it contains the term $\xi$ of Lemma~\ref{lem:exit}, which is of the size $|g_Q(I)|\,|I|/(a'_J\rho_J^d)$. Since $\kappa'q<d-1$, the integral of its $q'$-th power over this ball is at least $c\,|g_Q(I)|^{q'}|I|\,2^{Jq'/q}$, which tends to infinity with $J$. So these systems are not buffered, as it must be by Theorem~\ref{thm:HN1}.
+These systems are not buffered, as it must be by Theorem~\ref{thm:HN1}. On the ball $B_{i+1}^I$ with $i=i_Q(I)$, which lies outside $Q$, the function $Tb^1_Q$ contains the term $\xi$ of Lemma~\ref{lem:exit}. It is of the size $|g_Q(I)|\,|I|/(a'_J\rho_J^d)$, and since $\kappa'q<d-1$, the integral of its $q'$-th power is at least $c\,|g_Q(I)|^{q'}|I|\,2^{Jq'/q}$.
 \end{remark}
 
 \section{All exponents}\label{s:all}
@@ -981,7 +983,7 @@ F_l=\sum_{i=1}^l|I^i|N_Q(I^i)\quad(0\le l\le m),\qquad\text{so}\quad F_0=F_m=0,\
 \end{equation}
 For $1\le l<m$ we choose a smooth arc $\Gamma^Q_l$ from $z^l$ to $z^{l+1}$, whose other points lie in the interior of $Q$. Since $d\ge3$, we can choose these arcs for all $Q\in\cQ$, one after another as in the proof of Lemma~\ref{lem:arcs}, such that they do not meet the cubes $\frac12I$, $I\in\cI$, and such that all arcs $\Gamma_I$ and $\Gamma^Q_l$ are pairwise disjoint, except that $\Gamma^Q_{l-1}$, $\Gamma^Q_l$ and $\Gamma_{I^l}$ have the common point $z^l$. Near $z^l$ these three arcs are segments with three different directions, which form fixed angles. The arcs do not depend on $J$.
 
-\emph{New balls.} If $J$ is large, we put balls of radius $\rho_J$ on every arc $\Gamma^Q_l$ as we did on the arcs $\Gamma_I$. The first and the last one have the distance $C_7\rho_J$ from $z^l$ and from $z^{l+1}$, where $C_7=C_7(d)$ is so large that all balls on all arcs are pairwise disjoint. Let $\Pi_Q$ be the union of the balls on $\Gamma^Q_1,\dots,\Gamma^Q_{m-1}$. For $1<l\le m$ let $H^-_l$ be the last ball on $\Gamma^Q_{l-1}$, and for $1\le l<m$ let $H_l^+$ be the first ball on $\Gamma^Q_l$. From now on $\cN$ is the union of all balls $B_i^I$, $i>J$, and of all sets $\Pi_Q$, $Q\in\cQ$; the functions $\e_a^I$ and $\e_a'^I$ are zero on the new balls. The relation \eqref{eq:small} and its consequences remain true. We put
+\emph{New balls.} If $J$ is large, we put balls of radius $\rho_J$ on every arc $\Gamma^Q_l$ as we did on the arcs $\Gamma_I$. The first and the last one have the distance $C_7\rho_J$ from $z^l$ and from $z^{l+1}$, where $C_7=C_7(d)$ is so large that all balls on all arcs are pairwise disjoint and that the balls on $\Gamma^Q_l$ are contained in $Q$. Let $\Pi_Q$ be the union of the balls on $\Gamma^Q_1,\dots,\Gamma^Q_{m-1}$. For $1<l\le m$ let $H^-_l$ be the last ball on $\Gamma^Q_{l-1}$, and for $1\le l<m$ let $H_l^+$ be the first ball on $\Gamma^Q_l$. From now on $\cN$ is the union of all balls $B_i^I$, $i>J$, and of all sets $\Pi_Q$, $Q\in\cQ$; the functions $\e_a^I$ and $\e_a'^I$ are zero on the new balls. The relation \eqref{eq:small} and its consequences remain true. We put
 \begin{equation}\label{eq:f2}
 \begin{aligned}
 f_Q^1&=\one_Q\sum_{I\subset Q}\bigl(g_Q(I)\,\e_1^I+A_Q(I)\,\e_2^I\bigr)+a_J\one_{\Pi_Q},\\
@@ -1056,7 +1058,7 @@ The rest is as in Section~\ref{ss:proofsmall}, with $(h_Q,B_Q)$ and $\aS^*$ in p
 
 In this section we prove the second part of Theorem~\ref{thm:neg}, and Theorem~\ref{thm:ss}. In Sections~\ref{ss:geometry}--\ref{ss:proofcubes} we assume $d\ge3$, $p,q\in(1,2)$ and $\frac1p+\frac1q>\frac d{d-1}$, and $s=\max\{p,q\}$. In Section~\ref{ss:Scubes} it is enough that $d\ge1$ and $s\in(1,2)$.
 
-For dyadic cubes we have changed one link of a chain for every cube that is left by the chain. For the family of all cubes this is not possible. If the chain of a cell $I$ is cut at the same link, or at neighbouring links, for two cubes $Q$ and $Q'$, then the compatibility condition for $b^1_Q$ and $b^2_{Q'}$ says that the vectors $(g_Q(I),A_Q(I))$ and $(g_{Q'}(I),A_{Q'}(I))$ are parallel. So these vectors must be determined by the place where the chain is cut. This can be achieved, because a cell needs only $k_*$ different vectors, and because the scales \eqref{eq:scales} are very different.
+For the family of all cubes we cannot change one link of a chain for every cube that is left by the chain. If the chain of a cell $I$ is cut at the same link, or at neighbouring links, for two cubes $Q$ and $Q'$, then the compatibility condition for $b^1_Q$ and $b^2_{Q'}$ says that the vectors $(g_Q(I),A_Q(I))$ and $(g_{Q'}(I),A_{Q'}(I))$ are parallel. So these vectors must be determined by the place where the chain is cut. This can be achieved, because a cell needs only $k_*$ different vectors, and because the scales \eqref{eq:scales} are very different.
 
 \subsection{Test functions for the coarse operator}\label{ss:Scubes}
 Let $M_0\ge1$ be a number, which will be chosen after $G$ and before the scales. In \eqref{eq:choice} we require in addition
@@ -1228,7 +1230,7 @@ Altogether $|Tf_Q^1|\le C$ on $Q\setminus X_Q$ and $|Tf_Q^1|\le CG$ on $X_Q$, he
 \]
 by \eqref{eq:M0choice}. All formulas are symmetric in the two families of functions, so the same is true for $T^*f_Q^2$. The functions $b_Q^1=f_Q^1/\av{f_Q^1}Q$ and $b_Q^2=f_Q^2/\av{f_Q^2}Q$ have all the required properties. This completes the proof of Theorem~\ref{thm:neg}.\qed
 
-\section{One operator, and remarks}\label{s:cons}
+\section{One operator, and truncations}\label{s:cons}
 
 \subsection{\texorpdfstring{Proof of Corollary~\ref{cor:one}}{Proof of Corollary 4}}
 For $j\ge1$ let $K_j$ be the kernel of Theorem~\ref{thm:neg} for $M=j$. By the construction it vanishes outside $2Q_0\times2Q_0$. We put rescaled copies of these kernels far away from each other. Choose integers $\lambda_1<\lambda_2<\dots$ and points $y_j\in2^{\lambda_j}\Z^d$, one after another, such that
@@ -1254,42 +1256,36 @@ We construct the test functions. Let $Q$ be a dyadic cube, or, if $p,q<2$, any c
 \]
 As $d\ge3$, the set $Q\setminus\bigcup_i2Q_i$ has at least the measure $\frac12|Q|$. Let $b_Q^1=b_Q^2$ be the multiple of its indicator function with mean one. Then $|b_Q^1|\le2$ and $Tb_Q^1=T^*b_Q^2=0$.\qed
 
-\subsection{Remarks}
-
-\begin{remark}[All truncations at once]\label{rem:trunc}
+\subsection{All truncations at once}\label{ss:trunc}
 In Theorem~\ref{thm:neg} the test functions belong to the operator $T$, but not to all its truncations $T_\eps$ at the same time. Let us look at the cube $Q_0$ and at $\eps=2^{-m_{L+1}}$. The kernels of $\aS_l$ with $l>L$ and of $\aZ$ vanish for $|x-y|\ge\eps$. By Lemma~\ref{lem:first} we have $\sum_{l\le L}\aS_lf_{Q_0}^1=L+O(1)$ on the living cubes of $\cD_{n_L}$. Since $\eps$ is much smaller than $2^{-m_l}$ for $l\le L$, the truncation changes these terms only by $O(1)$. So $|T_\eps b^1_{Q_0}|\ge L-C$ on most of $Q_0$, although $Tb^1_{Q_0}=O(1)$ on most of $Q_0$. This is in accordance with Theorem~\ref{thm:HN2}: the functions $T_\#b^1_Q$ and $(T^*)_\#b^2_Q$ cannot both satisfy a testing condition with constants that do not depend on $N$.
-\end{remark}
-
-\begin{remark}[The exponent]
-For a Lipschitz cut-off that does not depend on the test function, the argument in Section~\ref{s:pos} gives only $\frac1p+\frac1q\le1+\frac1d$. The larger number $1+\frac1{d-1}$ is the condition for a fractional integral of order one in the $d-1$ variables transversal to a curve. In the counterexample the same number appears as the condition for carrying a parcel along a curve. In both cases the curve connects the interior of $Q$ with the complement of $Q$. For $d=2$ the condition $\frac1p+\frac1q\le2$ is always satisfied.
-\end{remark}
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
+\enlargethispage{2\baselineskip}
 \begin{thebibliography}{99}
 
-\bibitem{AHMTT} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao and C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ. Mat. \textbf{46} (2002), no.~2, 257--325.
+\bibitem{AHMTT} P.~Auscher, S.~Hofmann, C.~Muscalu, T.~Tao and C.~Thiele, \emph{Carleson measures, trees, extrapolation, and $T(b)$ theorems}, Publ. Mat. \textbf{46} (2002), 257--325.
 
-\bibitem{AR} P.~Auscher and E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J. Geom. Anal. \textbf{23} (2013), no.~1, 303--374; arXiv:1011.1747.
+\bibitem{AR} P.~Auscher and E.~Routin, \emph{Local $Tb$ theorems and Hardy inequalities}, J. Geom. Anal. \textbf{23} (2013), 303--374; arXiv:1011.1747.
 
-\bibitem{AY} P.~Auscher and Q.~X. Yang, \emph{BCR algorithm and the $T(b)$ theorem}, Publ. Mat. \textbf{53} (2009), no.~1, 179--196.
+\bibitem{AY} P.~Auscher and Q.~X. Yang, \emph{BCR algorithm and the $T(b)$ theorem}, Publ. Mat. \textbf{53} (2009), 179--196.
 
-\bibitem{Ch} M.~Christ, \emph{A $T(b)$ theorem with remarks on analytic capacity and the Cauchy integral}, Colloq. Math. \textbf{60/61} (1990), no.~2, 601--628.
+\bibitem{Ch} M.~Christ, \emph{A $T(b)$ theorem with remarks on analytic capacity and the Cauchy integral}, Colloq. Math. \textbf{60/61} (1990), 601--628.
 
-\bibitem{Ho1} S.~Hofmann, \emph{A proof of the local $Tb$ theorem for standard Calder\'on--Zygmund operators}, unpublished manuscript (2007), arXiv:0705.0840.
+\bibitem{Ho1} S.~Hofmann, \emph{A proof of the local $Tb$ theorem for standard Calder\'on--Zygmund operators}, arXiv:0705.0840 (2007).
 
 \bibitem{Ho2} S.~Hofmann, \emph{Local $T(b)$ theorems and applications in PDE}, in: Harmonic Analysis and Partial Differential Equations, Contemp. Math. \textbf{505}, Amer. Math. Soc., Providence, RI, 2010, 29--52.
 
 \bibitem{HN} T.~Hyt\"onen and F.~Nazarov, \emph{The local $Tb$ theorem with rough test functions}, Adv. Math. \textbf{372} (2020), 107306; arXiv:1206.0907.
 
-\bibitem{LV} M.~T. Lacey and A.~V. V\"ah\"akangas, \emph{On the local $Tb$ theorem under minimal integrability}, arXiv:1206.2861 (2012), withdrawn.
+\bibitem{LV} M.~Lacey and A.~V\"ah\"akangas, \emph{On the local $Tb$ theorem under minimal integrability}, arXiv:1206.2861 (2012), withdrawn.
 
-\bibitem{MMT} H.~Martikainen, M.~Mourgoglou and X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J. Funct. Anal. \textbf{274} (2018), no.~5, 1255--1275; arXiv:1512.02950.
+\bibitem{MMT} H.~Martikainen, M.~Mourgoglou and X.~Tolsa, \emph{Improved Cotlar's inequality in the context of local $Tb$ theorems}, J. Funct. Anal. \textbf{274} (2018), 1255--1275; arXiv:1512.02950.
 
 \bibitem{MMP} A.~Merlo, M.~Mourgoglou and C.~Puliatti, \emph{Local $Tb$ theorems with applications to the Neumann problem and caloric measure}, unrefereed preprint (2026), arXiv:2610.40135v2.
 
-\bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Accretive system $Tb$-theorems on nonhomogeneous spaces}, Duke Math. J. \textbf{113} (2002), no.~2, 259--312.
+\bibitem{NTV} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Accretive system $Tb$-theorems on nonhomogeneous spaces}, Duke Math. J. \textbf{113} (2002), 259--312.
 
 \end{thebibliography}
 

@@ -39,10 +39,11 @@ def run(T, b, v1, ns, seed, rad=2):
             F = math.cosh(b)**2*((1+4+2*math.cosh(a))/7)*(c2+c1*(4+2*math.cosh(a)))**(tau-1)
             Y = keep[name]/F*U[name][win]/F
             out[name].append((np.abs(X-Y).mean(), ((X-Y)**2).mean(), X.mean(), (X**2).mean()))
-    r = {n: np.array(v).mean(0) for n, v in out.items()}
+    r = {n: (np.array(v).mean(0), np.array(v).std(0, ddof=1)/math.sqrt(ns)) for n, v in out.items()}
     return th, r
 b = 0.3
 for v1 in (0.0, 0.5):
-    for T, ns in ((12, 120), (24, 60), (36, 24), (48, 12)):
-        th, r = run(T, b, v1, ns, 100*T+int(10*v1))
-        print('v=(%.1f,0,0) T=%2d th=%.3f: <X>=%.3f <X^2>=%.3f | L1 error with th(v): %.4f, L2: %.4f | with th=0: L1 %.4f' % (v1, T, th, r['0'][2], r['0'][3], r['th(v)'][0], r['th(v)'][1]**.5, r['0'][0]), flush=True)
+    for T, ns in ((12, 600), (24, 300), (48, 90)):
+        th, r = run(T, b, v1, ns, 1000*T+int(10*v1)+7)
+        (m, e), (m0, e0) = r['th(v)'], r['0']
+        print('v=(%.1f,0,0) T=%2d samples=%3d th(v)=%.3f: <X>=%.3f(%.3f) <X^2>=%.2f(%.2f) | <|X-Y|>: th(v) %.3f(%.3f), th=0 %.3f(%.3f)' % (v1, T, ns, abs(th), m[2], e[2], m[3], e[3], m[0], e[0], m0[0], e0[0]), flush=True)

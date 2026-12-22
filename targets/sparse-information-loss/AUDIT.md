@@ -94,3 +94,5 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 22 December 2026, 02:32 PT: sheet N028, index entry `/tmp/coord/yaml/N028.yaml`, `/tmp/coord/log/N028.md`, `/tmp/coord/progress/N028.md`, `catalog/openness/A2_weights.md` (block P103-Q1).
 
 22 December 2026, 02:50 PT: items 3b and 5 added to the sheet (Proposition 6, Theorem 8), to the index entry, log, progress and openness files.
+
+22 December 2026, 03:21 PT: paper `paper/sparse-information-loss/`, draft 1, not yet audited. It contains Theorem 5 (a) for 𝒦₀ and Theorem 6 with complete proofs; its `STATUS.md` asks both paper auditors to check them.

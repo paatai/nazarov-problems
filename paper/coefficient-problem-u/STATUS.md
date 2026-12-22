@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS: "Large spaces and the coefficient problem for uniformly convergent Fourier series"
 
-Status: draft 1, before the paper audits (03:20 PT, 22 December 2026)
+Status: draft 1, frozen for the paper audits (03:23 PT, 22 December 2026; `main.tex` unchanged since 03:20 PT)
 
 - **Pages:** 17. **Problems:** N139 (F. Nazarov, *The Bang solution of the coefficient problem*, Algebra i Analiz 9 (1997), no. 2, 272–287; question on U(𝕋), pp. 283 and 286): solved. N141 (duality, p. 273) and N142 (finite subfamilies, p. 282): partial results; both questions stay open in general, and the paper says so in the abstract, in Section 1.3 and in Section 8.
 - **Targets:** `targets/coefficient-problem-u/` (Sections 3, 4), `targets/large-spaces-2/` (Sections 5–7). Verdicts: `AUDIT.md` in both folders.
@@ -21,7 +21,7 @@ Status: draft 1, before the paper audits (03:20 PT, 22 December 2026)
 
 ## Which checks cover what
 
-CA, HA, RA = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md` in `targets/coefficient-problem-u/`; ca, ha, ra, rb, rc, hc = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md`, `_B.md`, `_C.md`, `audit_hostile_C.md` in `targets/large-spaces-2/`. "Writer" = every line derived again for the paper; this is not an independent check.
+CA, HA, RA = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md` in `targets/coefficient-problem-u/`; ca, ha, ra, rb, rc, hc = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md`, `_B.md`, `_C.md`, `audit_hostile_C.md` in `targets/large-spaces-2/`. The writer of the paper read the proofs and tested some constants and elementary inequalities numerically (second differences, Remark 3.2, the integral of |Δχ| in Proposition 5.3, the constants of Section 4.1); this is not an independent check and is not listed in the table.
 
 | Paper | Proof used | Checks before the paper |
 |---|---|---|
@@ -63,10 +63,10 @@ CA, HA, RA = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.m
 
 ## Sources and bibliography
 
-- *Nazarov 1997.* The Russian original was read in the full text of Math-Net.Ru (aa774); the pages 272 (definition, one constant for all sequences), 273 (conjecture; U(𝕋) as an exception; bounded orthonormal families), 282 (finite subfamilies), 283–284 (U(𝕋)), 286 (concluding remarks) were found from the running heads in the text. The English quotation is from the author's file `coe.tex` (archived copy); it agrees in content with the Russian text. The page numbers of the English translation (407–419) were not accessible.
+- *Nazarov 1997.* The passages quoted or cited were read in the machine-read full text of the Russian original at Math-Net.Ru (aa774): p. 272 (definition, one constant for all sequences), 273 (conjecture; U(𝕋) as an exception; bounded orthonormal families), 282 (finite subfamilies), 283–284 (U(𝕋)), 286 (concluding remarks). Printed page heads are visible in that text only for 273, 282, 284 and 287. **Pages 283 and 286 are inferred**: the passages stand directly before the heads of 284 and 287. An auditor with access to the page images should confirm them. The English quotation is from the author's file `coe.tex` (archived copy); it agrees in content with the Russian text. The page numbers of the English translation (407–419) were not accessible.
 - *Kislyakov 1995:* Theorem 1 with A1 and A2 (p. 179), Corollary 1 (p. 181), Theorem 4 (p. 183) were read. *Kislyakov 1988:* introduction and Part II, Theorem 4 with the remark at the end of Section 1. *Ball, Handbook:* Theorems 12, 16 and Section 3.4 (author's version). *Pisier:* Theorem 5.2 (arXiv version). *Bourgain–Davis:* pp. 511–512; their (3.2) is our (1.7), and they quote Davis–Garling–Tomczak-Jaegermann for L¹, for the duals of C*-algebras and for L¹/H¹.
 - *Not seen:* Davis–Garling–Tomczak-Jaegermann 1984 (quoted from Bourgain–Davis and from arXiv:1701.03823, Section 2, with the numbers 4.2 and 4.3); Lee 2005 (quoted from arXiv:1701.03823); Lust-Piquard 1997 (Theorem 5 and Theorem 3(d) quoted from the reports rb, hc and from the sheets; rb had read the paper); Yosida–Hewitt 1952 (standard decomposition); S. V. Kislyakov, *Banach spaces and classical harmonic analysis*, Handbook of the Geometry of Banach Spaces, Vol. 1 (2001), 871–898. The review of this chapter in zbMATH lists its subjects; the coefficient problem is not among them. The chapter should still be looked at before a publication.
-- Bibliographic data compared with Crossref on 22 December 2026 (except the papers in Trudy Mat. Inst. Steklov. and C. R. Acad. Sci. Paris).
+- Bibliographic data compared with Crossref on 22 December 2026, Nazarov's paper with Math-Net.Ru. Not compared: Kislyakov 1981 (Trudy Mat. Inst. Steklov.) and de Leeuw–Katznelson–Kahane 1977 (C. R. Acad. Sci. Paris); their data are those of `paper/hinf-large`.
 
 ## Relation to other papers of this repository
 

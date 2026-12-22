@@ -1,0 +1,1009 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={On the boundedness of nodal domains of planar Gaussian fields},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{theoremA}[lemma]{Theorem}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\renewcommand{\P}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cE}{\mathcal{E}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\cH}{\mathcal{H}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cM}{\mathcal{M}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cX}{\mathcal{X}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\area}{area}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\inter}{int}
+\DeclareMathOperator{\Imag}{Im}
+
+\begin{document}
+
+\title[Nodal domains of planar Gaussian fields]{On the boundedness of nodal domains\\ of planar Gaussian fields}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 60G60, 60G15; Secondary 60K35, 82B43}
+\keywords{Gaussian field, nodal domain, nodal line, random plane wave, percolation, winding, positive association, reverse hypercontractivity, box-crossing property}
+
+\begin{abstract}
+We study the nodal domains of smooth stationary Gaussian fields on the plane without assuming that the covariance is nonnegative. First, let the law of the field be invariant under a rotation by an angle that is not a multiple of $\pi$, or let at most one component of its positivity set be unbounded. We show that along every path to infinity in a nodal domain the argument is unbounded above or below. So if the plane is cut along a ray, all nodal domains are bounded. This covers the random plane wave, and it gives bounds for the nodal domains of random spherical harmonics on the sphere cut along an arc. In half-planes we also prove rates of decay. Secondly, let the spectral measure be comparable to the spectral measure of a nonnegative covariance. Under mild regularity assumptions we show that all nodal domains and all level lines in the whole plane are bounded. With the symmetries of the square and fast decay of the covariance we get the box-crossing property and polynomial tails for the diameter of the nodal domain of the origin. The main tool is an inequality for increasing events that replaces the FKG inequality. For the random plane wave in the whole plane the boundedness of the nodal domains remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $F$ be a real centred stationary Gaussian field on $\R^m$, $m\ge2$, with continuous covariance $\E F(x)F(y)=\kappa(x-y)$, and let $\rho$ be its spectral measure, that is, the finite symmetric Borel measure on $\R^m$ with
+\[
+\kappa(x)=\int e^{i\langle x,\omega\rangle}\,d\rho(\omega)\qquad(x\in\R^m).
+\]
+We always assume that $\rho\ne0$. Let $Z(F)=\{F=0\}$. The components of $\R^m\setminus Z(F)$ are called \emph{nodal domains}, and $G_0$ is the nodal domain that contains the origin. Nazarov and Sodin \cite{NS16} proved a law of large numbers for the number $N(R;F)$ of components of $Z(F)$ in the ball of radius $R$. They assumed that ($\rho$1) $\int|\omega|^4\,d\rho<\infty$, ($\rho$2) $\rho$ has no atoms, and ($\rho$3) $\rho$ is not supported on a hyperplane; a fourth condition ($\rho$4), which holds for instance if $0$ belongs to the support of $\rho$, makes the limiting density positive. In \cite[Section~1.1.3]{NS16} they write:
+\begin{quote}
+The random variable $\operatorname{vol}(G_0)$ is, perhaps, even more mysterious than $N(R;F)$. Our theorem shows that $\mathcal P\{\operatorname{vol}(G_0)<+\infty\}>0$, but we still do not even know how to prove that this probability is $1$, not mentioning any efficient tail estimate for its distribution.
+\end{quote}
+
+In dimension $m\ge3$ the probability is smaller than $1$ for many fields \cite{DRRV23,Riv21,Mui22}. This paper is about the plane. For $m=2$ almost surely every unbounded nodal domain has infinite area \cite[Proposition~2.7]{Ale96}, so the question is whether $G_0$ is almost surely bounded. Alexander \cite[Theorem~3.4]{Ale96} proved that all level lines of $F$ are bounded if $\kappa\ge0$ and $\kappa(x)\to0$ as $|x|\to\infty$; then $G_0$ is bounded. The proof is based on the inequality of Fortuin, Kasteleyn and Ginibre (FKG), which for Gaussian fields is equivalent to $\kappa\ge0$ \cite{Pit82}. If $\kappa$ changes its sign, little is known. The most prominent case is the \emph{random plane wave}, for which $\rho$ is the uniform probability measure on the unit circle and $\kappa(x)=J_0(|x|)$. Muirhead, Rivera and Vanneuville \cite[Conjecture~1.11]{MRV23} state as a conjecture that its nodal lines are bounded; this is open.
+
+We prove two kinds of positive results that need no positive correlations. The first one covers the random plane wave, but only if the plane is cut along a ray. The second one is about the whole plane, but needs spectral mass near the origin. From now on $F$ is a field on $\R^2$.
+
+\subsection{The plane cut along a ray}\label{ss:slit}
+A \emph{path to infinity} is a continuous $\gamma:[0,\infty)\to\R^2$ with $|\gamma(t)|\to\infty$ as $t\to\infty$. Its \emph{argument} about $x\in\R^2$ is a continuous branch of $\arg(\gamma(t)-x)$, which is defined for large $t$. The arguments about two points differ by a function that converges to a multiple of $2\pi$. So it does not depend on $x$ whether the upper limit of the argument as $t\to\infty$ is $+\infty$, $-\infty$ or finite; the same holds for the lower limit. A \emph{ray} is a closed half-line.
+
+\begin{theorem}\label{thm:slit}
+Let $\int|\omega|^6\,d\rho<\infty$, let $\rho$ have no atoms, and assume that
+\begin{itemize}
+\item[(i)] the law of $F$ is invariant under the rotation by some angle that is not a multiple of $\pi$, or
+\item[(ii)] almost surely at most one component of $\{F>0\}$ is unbounded.
+\end{itemize}
+Then almost surely the following holds.
+\begin{itemize}
+\item[(a)] Along every path to infinity on which $F\ne0$, and along every path to infinity in $Z(F)$, the upper limit and the lower limit of the argument are infinite. If the law of $F$ is also invariant under a reflection, then the upper limit is $+\infty$ and the lower limit is $-\infty$.
+\item[(b)] For all rays $r\subset\R^2$ simultaneously, all components of $\{x\notin r:F(x)\ne0\}$ and of $\{x\notin r:F(x)=a\}$, $a\in\R$, are bounded. In particular all nodal domains of $F$ in half-planes and in sectors of angle less than $2\pi$ are bounded.
+\end{itemize}
+\end{theorem}
+
+Condition (i) holds for isotropic fields, for instance for the random plane wave, and for fields with the symmetries of the square. Condition (ii) holds without any symmetry if $\int|\omega|^8\,d\rho<\infty$ and $\rho$ has near $0$ a density that is bounded below by a positive constant; this is a theorem of Severo \cite[Theorem~1.1]{Sev24}. Instead of (ii) it is enough that only finitely many components of $\{F>0\}$ are unbounded (Remark~\ref{rem:finite}). No assumption is made on the sign of $\kappa$ or on its rate of decay.
+
+So for the random plane wave an unbounded nodal domain, if there is one, has a peculiar form: every path to infinity in it winds around every point infinitely often in both directions. If the plane is cut along a ray, all nodal domains are bounded. The local limit of random spherical harmonics is the random plane wave, and we obtain the following.
+
+\begin{corollary}\label{cor:sphere}
+Let $f_n$ be the random spherical harmonic of degree $n$, that is, the centred Gaussian field on the unit sphere $\mathbb S^2$ with covariance $P_n(\cos d(x,y))$, where $P_n$ is the Legendre polynomial and $d$ the geodesic distance. Let $\sigma\subset\mathbb S^2$ be an arc of a great circle of length in $(0,\pi)$, $p$ an end point of $\sigma$, and $q_n$ the point at distance $1/n$ from $p$ on the continuation of $\sigma$ beyond $p$. Let $D_n$ be the diameter of the component of $\{x\in\mathbb S^2\setminus\sigma:f_n(x)\ne0\}$ that contains $q_n$. Then
+\[
+\lim_{R\to\infty}\,\limsup_{n\to\infty}\,\P\{D_n\ge R/n\}=0 .
+\]
+\end{corollary}
+
+If the sphere is not cut, the corresponding statement is equivalent to the boundedness of the nodal domains of the random plane wave (Remark~\ref{rem:uncut}).
+
+For components that meet the boundary of a half-plane we have rates of decay.
+
+\begin{theorem}\label{thm:rates}
+Let $F$ be isotropic with spectral measure in an annulus $\{a\le|\omega|\le b\}$, $0<a\le b<\infty$, for instance the random plane wave, and let $H$ be a closed half-plane. There are $c>0$ and $C<\infty$ that depend only on $a$ and $b$ such that for all $R\ge2$:
+\begin{itemize}
+\item[(a)] with probability at least $1-CR^{-c}$ all components of $Z(F)\cap H$ that meet a given unit segment of $\partial H$ have diameter at most $R$;
+\item[(b)] with probability at least $1-C(\log R)^{-c}$ the component of $\{x\in H:F(x)\ne0\}$ that contains a given point of $\partial H$ has diameter at most $R$.
+\end{itemize}
+\end{theorem}
+
+\subsection{A class of fields with bounded nodal domains}\label{ss:class}
+We say that $\rho$ is \emph{comparable to the spectral measure of a nonnegative covariance} if
+\begin{equation}\label{eq:C}
+c_1\rho_0\le\rho\le c_2\rho_0
+\end{equation}
+for some constants $0<c_1\le c_2<\infty$ and some finite symmetric Borel measure $\rho_0$ whose Fourier transform $\kappa_0(x)=\int e^{i\langle x,\omega\rangle}\,d\rho_0(\omega)$ is nonnegative on $\R^2$. The covariance $\kappa$ itself may change its sign. We shall also assume that
+\begin{equation}\label{eq:S}
+\int|\omega|^8\,d\rho<\infty,\quad\rho\text{ has no atoms, and near }0\text{ it has a density bounded below by a positive constant.}
+\end{equation}
+If \eqref{eq:C} holds with an integrable $\kappa_0\not\equiv0$, the last two conditions in \eqref{eq:S} hold automatically, because then $\rho_0$ has a continuous density, which is equal to $(2\pi)^{-2}\int\kappa_0>0$ at $0$. Fields with \eqref{eq:S} satisfy ($\rho$1)--($\rho$4), see \cite[Section~C.2]{NS16} for ($\rho$4).
+
+\begin{theorem}\label{thm:bounded}
+Assume \eqref{eq:C} and \eqref{eq:S}. Then almost surely all nodal domains of $F$ and all components of all level sets $\{F=a\}$, $a\in\R$, are bounded.
+\end{theorem}
+
+No symmetry and no rate of decay of $\kappa$ is assumed. If $\kappa\ge0$, we can take $\rho_0=\rho$; so for fields with \eqref{eq:S} the theorem contains Alexander's theorem.
+
+\begin{corollary}\label{cor:examples}
+The conclusion of Theorem~\ref{thm:bounded} holds in the following cases.
+\begin{itemize}
+\item[(i)] $\rho$ has a density between $c(1+|\omega|^2)^{-N}$ and $C(1+|\omega|^2)^{-N}$, where $N>5$ and $0<c\le C$.
+\item[(ii)] $F=h+\eps M$ with any $\eps>0$, where $h$ is a stationary Gaussian field with a bounded, compactly supported spectral density and $M$ is an independent field with spectral density $(1+|\omega|^2)^{-6}$. The field $h$ can be a random wave with frequencies in a thin annulus.
+\item[(iii)] $\kappa(x)=(b-|x|^2)e^{-|x|^2/2}$ with any $b>2$. This function is a covariance if and only if $b\ge2$, and it is negative for $|x|^2>b$. More generally, $\rho$ has a density between $c(1+|\omega|^2)^ke^{-|\omega|^2/2}$ and $C(1+|\omega|^2)^ke^{-|\omega|^2/2}$, where $k\ge0$ and $0<c\le C$.
+\end{itemize}
+\end{corollary}
+
+With symmetry and decay we also get estimates for the size of $G_0$. The law of $F$ \emph{has the symmetries of the square} if it is invariant under $(x_1,x_2)\mapsto(-x_1,x_2)$ and $(x_1,x_2)\mapsto(x_2,x_1)$.
+
+\begin{theorem}\label{thm:tails}
+Assume \eqref{eq:C} and \eqref{eq:S}, let the law of $F$ have the symmetries of the square, let $\partial^\alpha\kappa(x)\to0$ as $|x|\to\infty$ for $|\alpha|\le2$, and let $|\kappa(x)|\le C|x|^{-\beta}$ for $|x|\ge1$ with some $\beta>4$.
+\begin{itemize}
+\item[(a)] For every $\varrho>0$ there is $c(\varrho)>0$ such that for all large $s$ the set $\{F>0\}$ joins the left and the right side of $[0,\varrho s]\times[0,s]$ inside this rectangle with probability between $c(\varrho)$ and $1-c(\varrho)$. Here $c(\varrho)$ depends only on $\varrho$ and $c_2/c_1$.
+\item[(b)] There are $c'>0$, which depends only on $\beta$ and $c_2/c_1$, and $C'<\infty$ such that
+\[
+\P\{\diam(G_0)>R\}\le C'R^{-c'},\qquad\P\{\area(G_0)>t\}\le C't^{-c'/2}\qquad(R,t\ge1).
+\]
+\end{itemize}
+\end{theorem}
+
+This applies to $\kappa(x)=(b-|x|^2)e^{-|x|^2/2}$ with $b>2$, and to $h+\eps M$ as in Corollary~\ref{cor:examples}(ii) if $h$ is isotropic with a compactly supported spectral density of class $C^5$.
+
+Both theorems rest on a substitute for the FKG inequality. An event is called \emph{increasing} if it belongs to the smallest class $\cM$ of events that contains all $\{F(x)>t\}$ and $\{F(x)\ge t\}$, $x\in\R^2$, $t\in\R$, and is closed under countable unions and countable intersections. \emph{Decreasing} events are defined in the same way with $<$ and $\le$.
+
+\begin{theorem}\label{thm:product}
+Assume \eqref{eq:C} and $\int|\omega|^2\,d\rho<\infty$. If $E_1,\dots,E_j$ are increasing events, or if they are decreasing events, then
+\begin{equation}\label{eq:product}
+\P(E_1\cap\dots\cap E_j)\ge\prod_{i=1}^j\P(E_i)^{c_2/c_1}.
+\end{equation}
+\end{theorem}
+
+For $c_1=c_2$ this is the FKG inequality. For the random plane wave \eqref{eq:product} is false with every exponent, already for $j=2$ (Remark~\ref{rem:fails}). In general \eqref{eq:C} forces spectral mass near the origin: $\rho(\{|\omega|<\eps\})\ge c\,\eps^2$ for small $\eps$ (Lemma~\ref{lem:mass}). So Theorem~\ref{thm:bounded} says nothing about the random plane wave.
+
+
+\subsection{Known results}\label{ss:known}
+\emph{Boundedness.} For $\kappa\ge0$, $\kappa\to0$ see above. For fields with $\kappa\ge0$, the symmetries of the square and fast decay, Beffara and Gayet \cite{BG17} proved the box-crossing property, and Rivera and Vanneuville \cite[Theorem~1.1]{RV19} did so for decay $|x|^{-\beta}$ with every $\beta>4$; this gives polynomial tails for $\diam(G_0)$ as in Theorem~\ref{thm:tails}. Muirhead \cite[Theorem~1.2]{Mui22} proved that the nodal domains of additive fields $g_1(x_1)+g_2(x_2)$ are bounded, where $g_1,g_2$ are independent stationary processes. These covariances may change sign, but they do not tend to $0$ along the coordinate axes, and the spectral measure is carried by two lines. So \eqref{eq:S} does not hold for them. We know of no earlier proof that the nodal domains are bounded for a smooth planar field whose covariance changes its sign and tends to $0$.
+
+Alexander \cite[Theorem~3.10]{Ale96} considered fields with $\kappa\to0$ and with a condition on the decay of the spectral density, without a sign condition. He showed that either all level lines are bounded or the field is \emph{treelike}: for all levels $a$ in some nonempty interval both $\{F>a\}$ and $\{F<a\}$ have exactly one unbounded component. He conjectured that no stationary Gaussian field on $\R^2$ is treelike \cite[Conjecture~3.11]{Ale96}. Theorem~\ref{thm:bounded} confirms this for the fields considered there.
+
+Muirhead, Rivera and Vanneuville \cite{MRV23} studied $C^3$ fields with the symmetries of the square and $\kappa\to0$, the random plane wave included. They proved that all level lines at levels $a\ne0$ are bounded. For the level $0$ they proved the following \cite[Section~4.2]{MRV23}: a strip contains no unbounded component of $Z(F)$, and in a half-plane or a quarter-plane no unbounded component of $Z(F)$ meets the boundary; in a half-plane the same holds for $\{F\ge0\}$ and $\{F\le0\}$. They write that they believe that a quarter-plane contains no unbounded component of $Z(F)$ at all \cite[Remark~4.7]{MRV23}. All this is contained in Theorem~\ref{thm:slit}, except for the closed sets $\{F\ge0\}$ and $\{F\le0\}$, for which see Remark~\ref{rem:closed}. No rates are given in \cite{MRV23}. For bond percolation on $\Z^2$ with finitely many infinite clusters Klausen and Kravitz \cite[Theorem~1.2]{KK26} proved without positive association that infinite primal and dual clusters do not coexist in a half-plane; Tim\'ar \cite{Tim26} extended this to random planar maps.
+
+\emph{Box-crossing without positive association.} Such estimates are known for additive Gaussian fields \cite[Theorem~1.8]{Mui22} and for the Ising model at high temperature \cite[Theorem~1]{BG26}. The latter paper also reports an unpublished result of H.~Vanneuville (2024): a lower bound for the crossing probabilities of rectangles at all scales for the sign of a Gaussian field that need not be positively associated, under conditions on the decay of correlations that depend on the shape of the rectangle. This may overlap with Theorem~\ref{thm:tails}(a).
+
+\emph{Ingredients.} The proof of Theorem~\ref{thm:slit} uses that an unbounded nodal domain has at most two unbounded boundary lines. This is due to Alexander \cite[Lemma~2.6 and Remark~2.10]{Ale96}; for percolation on $\Z^2$ Burton and Keane \cite{BK91} showed that the infinite clusters of a stationary process form adjacent strips. That a common direction of infinite paths is deterministic by ergodicity, which contradicts a symmetry, is a standard argument; see Howard and Newman \cite[Section~1.3]{HN01} for one infinite path and Chaika and Krishnan \cite[Corollary~2.14]{CK19} for disjoint infinite paths of stationary lattice walks. We know of no earlier result on the winding of unbounded nodal lines or on the plane cut along a ray. (By \cite[Lemma~2.5(i)]{Ale96} a unique unbounded level line ``winds through every region'' of the plane. This means that it comes close to most points; it is not a statement on the argument.) Theorem~\ref{thm:product} combines a theorem of Pitt \cite{Pit82} with a reverse H\"older inequality for Gaussian vectors \cite{CDP15}, a form of Borell's reverse hypercontractivity \cite{Bor82}. Theorem~\ref{thm:bounded} then follows from Zhang's four-arm argument and the uniqueness theorem of Severo \cite{Sev24}, which needs no positive correlations. Theorem~\ref{thm:tails} follows the scheme of Tassion \cite{Tas16} and uses the mixing estimate of Beliaev, Muirhead and Rivera \cite{BMR20}, which needs no positive correlations either. To the best of our knowledge Theorems~\ref{thm:slit}, \ref{thm:rates}, \ref{thm:bounded} and~\ref{thm:product} are new.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{The plane cut along a ray.} The unbounded nodal domains form a chain: each of them has at most two unbounded boundary lines, and each unbounded nodal line separates two of them. If two paths to infinity are disjoint, then their arguments are comparable, up to a multiple of $2\pi$, so their upper limits are finite or infinite simultaneously. Suppose that they are finite. Then each of the two ends of the chain has a direction. This gives a set of at most two directions, which is determined by $F$ and does not change if $F$ is translated. By ergodicity it is deterministic. But it rotates with $F$, and a set of at most two directions is not invariant under a rotation by an angle that is not a multiple of $\pi$. In case (ii) there is exactly one unbounded nodal line; the direction of its side on which $F>0$ is deterministic, but the symmetry $x\mapsto-x$ changes it by $\pi$. So all arguments are unbounded. A path that avoids a ray has a bounded argument.
+
+\emph{Half-planes.} By planarity and isotropy, the number of disjoint nodal arcs of span $R$ that start in a disc of radius $R$ is at most $CR^{1-c}$ on average, a power less than the bound $CR$ from the length (Theorem~\ref{thm:arcs}). By stationarity along $\partial H$ this gives part (a) of Theorem~\ref{thm:rates}. So near a boundary segment only one of the sets $\{F>0\}$, $\{F<0\}$ can reach a distance that is a large power of the length of the segment, and each of them has probability about $\frac12$. Comparing many distant places we find that the probability of a connection to distance $R$ is halved if $R$ is replaced by a fixed power of $R$.
+
+\emph{Positive association up to a power.} If \eqref{eq:C} holds, then $F$ is the sum of two independent fields $F_1$ and $F_2$, where $F_1$ has the spectral measure $c_1\rho_0$. Given $F_2$, the field $F$ is positively associated by Pitt's theorem. The correlation of linear functionals of $F$ and of $F_2$ is at most $(1-c_1/c_2)^{1/2}<1$. So by reverse hypercontractivity the conditional probability of an event of $F$, given $F_2$, is not small on average, and this gives \eqref{eq:product}. The constants do not depend on the scale. So \eqref{eq:product} can replace the FKG inequality in arguments that combine a bounded number of events on each scale.
+
+\subsection{What remains open}\label{ss:open}
+The main question is whether the nodal domains of the random plane wave are bounded in the whole plane. By Theorem~\ref{thm:slit} one has to exclude unbounded nodal domains in which all paths to infinity wind around every point infinitely often in both directions. The proof of Theorem~\ref{thm:slit} uses only stationarity, ergodicity, symmetries and the regularity of $Z(F)$; such arguments cannot settle the question (Remark~\ref{rem:ust}). Also open are the boundedness of the nodal domains for other planar covariances that change sign and tend to $0$ without \eqref{eq:C}, for instance for the uniform spectral density on a disc; rates in the plane cut along a ray; a power of $R$ in Theorem~\ref{thm:rates}(b); and the exponents in Theorem~\ref{thm:tails}.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{Regularity and ergodicity}\label{ss:reg}
+Let $F$ be a field on $\R^2$ with $\int|\omega|^6\,d\rho<\infty$. Then $\kappa\in C^6$, and we can and shall assume that $F\in C^2(\R^2)$. As $\kappa$ is even, $F(x)$ and $\nabla F(x)$ are independent. Suppose that $\rho$ is not carried by a straight line through $0$. Then $\Var\partial_eF(x)=\int\langle\omega,e\rangle^2\,d\rho>0$ for all unit vectors $e$, so $(F(x),\nabla F(x))$ has a bounded density that does not depend on $x$. We use the following standard facts; see \cite[Chapters~1 and~3]{AW09} for (R1), (R2).
+\begin{itemize}
+\item[(R1)] (Bulinskaya's lemma) Almost surely $\nabla F\ne0$ on $Z(F)$. For a fixed point $x$ almost surely $F(x)\ne0$. For a fixed segment, straight line or circle almost surely the restriction of $F$ to it has only simple zeros.
+\item[(R2)] (Rice's formula) The mean number of zeros of $F$ on a fixed segment or circle is at most $C_F$ times its length.
+\item[(R3)] The fields $-F$ and $F(-\,\cdot\,)$ have the law of $F$. If $\rho$ is invariant under an orthogonal map $A$, then so is the law of $F$.
+\item[(R4)] If $\rho$ has no atoms, then the action of the translations on $F$ is ergodic (Fomin, Grenander, Maruyama; see \cite[Appendix~B]{NS16}). So every translation-invariant event has probability $0$ or $1$, and every translation-invariant random variable with values in a separable metric space is almost surely constant.
+\end{itemize}
+
+\emph{Measurability.} We complete the probability space. The random sets and numbers that we use are obtained by countable operations from two kinds of data: the existence of paths in open sets $\{\pm F>0\}\cap D$ between given sets, for which polygonal paths with rational vertices are sufficient, and the components of $Z(F)$ through the simple zeros of $F$ on a countable family of segments, which depend measurably on $F$. We shall not comment on this further.
+
+\subsection{Nodal lines}\label{ss:lines}
+Let $F$ be as in (R1). Then $Z(F)$ is a closed one-dimensional submanifold of class $C^2$. Its components are closed, and only finitely many of them meet a given bounded set. A bounded component is a Jordan curve; we call it an \emph{oval}. An unbounded component is the image of a proper injective curve $\R\to\R^2$; we call it a \emph{line} (it need not be straight), and we denote the set of all lines by $\cL$. The two halves of a line, seen as paths to infinity, are its two \emph{ends}. Changing a bounded part of an end does not matter below.
+
+Let $\ell\in\cL$. Then $\ell\cup\{\infty\}$ is a Jordan curve in the sphere $\R^2\cup\{\infty\}$. So $\R^2\setminus\ell$ has exactly two components, the \emph{sides} of $\ell$. They are open and unbounded, and by the Schoenflies theorem $S\cup\ell$ is homeomorphic to a closed half-plane if $S$ is a side. On the two sides of a component of $Z(F)$, close to it, $F$ has different signs. Each side $S$ of a line $\ell$ contains exactly one nodal domain whose boundary contains $\ell$; we say that it is \emph{next to} $\ell$. It is unbounded.
+
+\section{The plane cut along a ray}\label{sec:slit}
+
+\subsection{Disjoint curves}
+Points of the plane are written $(s,\theta)$ in the first lemma. We say that a point is above another one if they have the same first coordinate and it has the larger second coordinate.
+
+\begin{lemma}\label{lem:curves}
+Let $\lambda_1,\lambda_2:[0,\infty)\to\R^2$ be continuous curves with disjoint images along which the first coordinate tends to $+\infty$. Suppose that both curves meet the line $\{s=\sigma\}$ and that the last point of $\lambda_2$ on it is above the last point of $\lambda_1$ on it. Then the upper limit of the second coordinate along $\lambda_1$ is at most the upper limit along $\lambda_2$, and the same holds for the lower limits.
+\end{lemma}
+
+\begin{proof}
+As $\lambda_1(u)\ne\lambda_2(v)$ for all $u,v\ge0$, there is a continuous branch $\Theta(u,v)$ of the argument of the vector $\lambda_2(v)-\lambda_1(u)$. If $u$ stays in a bounded set and $v$ is large, this vector points to the right, that is, its first coordinate is positive. If $v$ stays in a bounded set and $u$ is large, it points to the left. So we may assume that $\Theta\in(-\frac\pi2,\frac\pi2)$ in the first case, and then there is $n\in\Z$ with $\Theta\in(\frac\pi2,\frac{3\pi}2)+2\pi n$ in the second case.
+
+Let $u_0,v_0$ be the times of the last points on $\{s=\sigma\}$. For $v\ge v_0$ the vector $\lambda_2(v)-\lambda_1(u_0)$ does not point to the left. So $\Theta(u_0,v)$ stays in $[-\frac\pi2,\frac\pi2]$, and $\Theta(u_0,v_0)=\frac\pi2$ because $\lambda_2(v_0)$ is above $\lambda_1(u_0)$. For $u\ge u_0$ the vector $\lambda_2(v_0)-\lambda_1(u)$ does not point to the right. So $\Theta(u_0,v_0)\in[\frac\pi2,\frac{3\pi}2]+2\pi n$, and hence $n=0$.
+
+Suppose now that for some $a$ the second coordinate of $\lambda_2(v)$ is less than $a$ for all $v\ge v_1$, but the second coordinate of $\lambda_1(u)$ is larger than $a$ for arbitrarily large $u$. Choose such a $u$ with $\Theta(u,v_1)\in(\frac\pi2,\frac{3\pi}2)$. For $v\ge v_1$ the vector $\lambda_2(v)-\lambda_1(u)$ has a negative second coordinate. So $\Theta(u,v)$ stays in one of the intervals $(-\pi,0)+2\pi j$, $j\in\Z$, and $j=0$ because $\Theta(u,v)\in(-\frac\pi2,\frac\pi2)$ for large $v$. Hence $\Theta(u,v_1)\in(-\pi,0)$, a contradiction. This proves the statement on the upper limits. For the lower limits apply it to the images of $\lambda_2$ and $\lambda_1$ under $(s,\theta)\mapsto(s,-\theta)$, for which the order is reversed.
+\end{proof}
+
+\begin{lemma}\label{lem:paths}
+Let $\gamma_1,\gamma_2$ be paths to infinity with disjoint images, let $\vartheta_1,\vartheta_2$ be their arguments about a point $x$, and let $L_i$ be the upper limit of $\vartheta_i$. There is $k\in\Z$ with
+\begin{equation}\label{eq:comp}
+L_1+2\pi k\le L_2\le L_1+2\pi(k+1).
+\end{equation}
+The same holds for the lower limits. In particular $L_1$ is $+\infty$, finite, or $-\infty$ if and only if $L_2$ is.
+\end{lemma}
+
+\begin{proof}
+For $k\in\Z$ the curves $(\log|\gamma_1-x|,\vartheta_1+2\pi k)$ and $(\log|\gamma_2-x|,\vartheta_2)$, restricted to large times, are disjoint. On a line $\{s=\sigma\}$ with large $\sigma$ the last point of the second curve lies between the last points of the first curve for two consecutive values $k$ and $k+1$. Apply Lemma~\ref{lem:curves} twice.
+\end{proof}
+
+\subsection{The chain of unbounded nodal domains}\label{ss:chain}
+Let $T$ be the graph whose vertices are the unbounded nodal domains and whose edges are the lines $\ell\in\cL$; a line joins the two nodal domains next to it.
+
+\begin{lemma}\label{lem:tree}
+Let $F$ be as in \textup{(R1)}. Then $T$ is a tree. If there are at least two unbounded nodal domains, then $\cL\ne\varnothing$.
+\end{lemma}
+
+\begin{proof}
+Let $D\ne D'$ be unbounded nodal domains, $p\in D$ and $p'\in D'$. By Sard's theorem, applied to $z\mapsto(z-p)/|z-p|$ on $Z(F)$, almost all straight half-lines from $p$ meet $Z(F)$ in a locally finite set; the same holds for $p'$. So $p$ and $p'$ can be joined by a path that consists of two segments and meets $Z(F)$ in finitely many points. Suppose that this path meets an oval $O$. As $D$ and $D'$ are connected, unbounded and disjoint from $O$, the points $p$ and $p'$ are outside $O$. So shortly before its first point on $O$ and shortly after its last point on $O$ the path is outside $O$, close to $O$. We replace the part in between by a curve close to $O$ on its outer side, on which $F\ne0$. The new path meets fewer ovals, and it does not meet $Z(F)$ more often. After finitely many steps we get a path from $p$ to $p'$ that meets no oval. It has to meet $Z(F)$, so $\cL\ne\varnothing$. Between two consecutive points on $Z(F)$ it stays in one nodal domain, which is next to a line and hence a vertex of $T$, and two consecutive nodal domains are equal or joined by an edge. So $T$ is connected.
+
+Let $\ell\in\cL$ have the sides $S$ and $S'$. Every other line lies in $S$ or in $S'$, together with the two nodal domains next to it. So if the edge $\ell$ is removed, no edge joins a vertex in $S$ to a vertex in $S'$. Hence $T$ has no cycles and no multiple edges.
+\end{proof}
+
+\begin{lemma}[Alexander {\cite[Lemma~2.6 and Remark~2.10]{Ale96}}]\label{lem:two}
+Let $\int|\omega|^6\,d\rho<\infty$, and let $\rho$ not be carried by a straight line through $0$. Then almost surely every vertex of $T$ has at most two edges.
+\end{lemma}
+
+\begin{proof}
+We give a short proof. A \emph{tripod} is a union of three arcs that start at a common point, are disjoint otherwise, and end at points of three different lines, such that apart from these three end points it is contained in one nodal domain. If a nodal domain $D$ is next to three lines, then there is a tripod: take an arc in $D$ between points of the first two lines, and an arc in $D$ from a point of the third line to its first point on the first arc.
+
+Suppose that with positive probability some vertex of $T$ has three edges. Then there are $r_0>0$ and $p>0$ such that the disc of radius $r_0$ about $0$ contains a tripod with probability at least $p$; by stationarity this holds for every disc of radius $r_0$. For large $R$ choose at least $c(R/r_0)^2$ disjoint discs of radius $r_0$ in $B=\{|x|<R\}$. Let $m$ be the number of those that contain a tripod, and choose one tripod in each of these $m$ discs. Let $l$ be the number of lines that meet $B$. On each of these lines choose a compact arc that contains all end points of the chosen tripods on it, and contract this arc to a point. The chosen tripods then form a planar bipartite graph: its vertices are the $m$ centres of the tripods and at most $l$ further points, and it has $3m$ edges and no multiple edges. Such a graph has at most $2(m+l)$ edges, so $m\le2l$. Every line that meets $B$ meets $\partial B$ at least twice. So by (R2) $\E m\le2\,\E l\le C_F2\pi R$. But $\E m\ge pc(R/r_0)^2$. For large $R$ this is a contradiction.
+\end{proof}
+
+So under the hypotheses of Lemma~\ref{lem:two} the tree $T$ is almost surely a finite or infinite path. If $\cL\ne\varnothing$, it has at least one edge, and then it has two different \emph{ends}: each end is either a vertex with only one edge, that is, a nodal domain next to only one line, or an infinite end.
+
+\subsection{The direction of a side}
+\begin{lemma}\label{lem:side}
+Let $S$ be a side of a line $\ell$, and suppose that the upper limits of the argument along the two ends of $\ell$ are finite. For $y\in\R^2\setminus S$ let $\vartheta_y$ be a continuous branch of $\arg(z-y)$, $z\in S$. Then
+\[
+L(S,y)=\limsup_{z\to\infty,\;z\in S}\vartheta_y(z)
+\]
+is finite, and its class $M(S)$ in $\R/2\pi\Z$ does not depend on $y$ and on the branch. Moreover, for $y\in\ell$ there is a number $L'>-\infty$, which depends on $\ell$, $S$, $y$ and the branch, such that the upper limit of $\vartheta_y$ along every path to infinity in $S$ is at least $L'$.
+\end{lemma}
+
+\begin{proof}
+The set $S$ is simply connected, so the branches exist. Let first $y\in\ell$. Then $\bar S\setminus\{y\}=(S\cup\ell)\setminus\{y\}$ is also simply connected, and we extend $\vartheta_y$ to a continuous branch on this set. If $\eps>0$ is small, the circle of radius $\eps$ about $y$ meets $\ell$ in exactly two points, one on each of the two parts of $\ell\setminus\{y\}$, and its part in $S$ is an open arc $A_\eps$ between these points. We denote the two parts by $\ell'$ and $\ell''$ so that $\vartheta_y$ increases on $A_\eps$ from $\ell'$ to $\ell''$. Let $\gamma$ be a path to infinity in $S$. We may assume that it starts on $A_\eps$. The curves $(\log|z-y|,\vartheta_y(z))$ with $z$ on $\ell'$, on $\gamma$ and on $\ell''$ are disjoint, because $z$ is determined by $(\log|z-y|,\vartheta_y(z))$. The last point of $\gamma$ on the circle of radius $\eps$ is on $A_\eps$. So on the line $\{s=\log\eps\}$ the last points of the three curves are in this order, and by Lemma~\ref{lem:curves} the upper limits $L'$, $L(\gamma)$, $L''$ of $\vartheta_y$ along $\ell'$, $\gamma$, $\ell''$ satisfy
+\begin{equation}\label{eq:between}
+L'\le L(\gamma)\le L''.
+\end{equation}
+By assumption $L'$ and $L''$ are finite. This proves the last statement.
+
+Clearly $L(S,y)\ge L''$. Let $z\in S$. The circle about $y$ through $z$ meets $\ell$, because $y\in\ell$ and $\ell$ is connected and unbounded. So the component of this circle minus $\ell$ that contains $z$ is an open arc in $S$ with end points on $\ell$, and $\vartheta_y$ is strictly monotone on it. Hence $\vartheta_y(z)$ is smaller than the value of $\vartheta_y$ at one of the two end points, which have the same distance from $y$ as $z$. So $L(S,y)\le\max(L',L'')=L''$, and $L(S,y)=L''$ is finite.
+
+Let now $y,y'\in\R^2\setminus S$. The set $\R^2\setminus S$ is homeomorphic to a closed half-plane, so there is an arc $\beta$ in it from $y$ to $y'$. For $z\in S$ let $\eps(z)$ be the change of a continuous branch of $\arg(z-\,\cdot\,)$ along $\beta$. It depends continuously on $z$ and tends to $0$ as $z\to\infty$, because $\beta$ is compact. The function $\vartheta_y+\eps$ is a continuous branch of $\arg(z-y')$ on $S$. So $L(S,y')-L(S,y)\in2\pi\Z$.
+\end{proof}
+
+Suppose that $\cL\ne\varnothing$, that every vertex of $T$ has at most two edges, and that the upper limits of the argument are finite along all ends of all lines. We attach a direction $M(e)\in\R/2\pi\Z$ to each end $e$ of $T$. If $e$ is a nodal domain $D$ next to only one line $\ell$, then $M(e)=M(S)$, where $S$ is the side of $\ell$ that contains $D$. If $e$ is infinite, let $\ell_1,\ell_2,\dots$ be consecutive lines towards $e$, and let $S_j$ be the side of $\ell_j$ that contains $\ell_{j+1}$. As $\ell_{j+1}$ separates $\ell_j$ from $\ell_{j+2}$, we have $S_1\supset S_2\supset\cdots$. Fix $y\in\ell_1$ and a branch $\vartheta_y$ on $S_1$. Then $L(S_1,y)\ge L(S_2,y)\ge\cdots$, where all these numbers are defined with the same branch. As $S_j$ contains the ends of $\ell_{j+1}$, all of them are at least $L'$ by Lemma~\ref{lem:side}, applied to $S_1$. So they converge, and the classes $M(S_j)$ converge in $\R/2\pi\Z$. Let $M(e)$ be the limit; it does not depend on the first line $\ell_1$. Let
+\[
+\Pi(F)=\{M(e):e\text{ an end of }T\}\subset\R/2\pi\Z .
+\]
+This is a set with one or two elements. By construction it has the following properties, where $h\in\R^2$ and $R_\alpha$ is the rotation by $\alpha$ about $0$:
+\begin{equation}\label{eq:equivariance}
+\Pi(F(\,\cdot+h))=\Pi(F),\qquad\Pi(F\circ R_\alpha^{-1})=\Pi(F)+\alpha .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:slit}}\label{ss:proofslit}
+\emph{Step 0.} In both cases $\rho$ is not carried by a straight line through $0$, so that (R1)--(R4) hold. In case (i) $\rho$ would be carried by two different straight lines through $0$, hence by $\{0\}$, but $\rho$ has no atoms. In case (ii) we would have $F(x)=f(\langle x,e\rangle)$ with a unit vector $e$ and a stationary ergodic Gaussian process $f\ne0$. By the ergodic theorem $f$ changes its sign infinitely often, and $\{F>0\}$ would have infinitely many unbounded components.
+
+\emph{Step 1: both signs or none.} The event that $\{F>0\}$ has an unbounded component is translation-invariant, and it has the same probability as the corresponding event for $\{F<0\}$, by (R3). So by (R4) either almost surely no nodal domain is unbounded, or almost surely both $\{F>0\}$ and $\{F<0\}$ have unbounded components. In the first case there are no lines either, because the nodal domains next to a line are unbounded, and there is nothing to prove. So we assume the second case. By Lemma~\ref{lem:tree} almost surely $\cL\ne\varnothing$.
+
+\emph{Step 2: the limits along the ends of lines are infinite.} Suppose that with positive probability the upper limit of the argument is finite along some end of some line. This event is translation-invariant, so it has probability $1$. Different ends of lines are disjoint, up to bounded parts. So by Lemma~\ref{lem:paths} almost surely the upper limits are finite along all ends of all lines. By Lemma~\ref{lem:two} the set $\Pi(F)$ is almost surely defined, and by \eqref{eq:equivariance} and (R4) it is almost surely equal to a deterministic set $\Pi_0$ with one or two elements.
+
+In case (i) let the law of $F$ be invariant under $R_\alpha$, $\alpha\notin\pi\Z$. By \eqref{eq:equivariance} $\Pi_0+\alpha=\Pi_0$. So $\Pi_0$ contains with every element $\theta$ also $\theta+\alpha$ and $\theta+2\alpha$. These are three different elements, because $\alpha\notin2\pi\Z$ and $2\alpha\notin2\pi\Z$. This is a contradiction.
+
+In case (ii) each of the sets $\{F>0\}$ and $\{F<0\}$ has exactly one unbounded component, by Step~1 and (R3). So $T$ has two vertices, and there is exactly one line $\ell$. Let $S^+$ be the side of $\ell$ that contains the unbounded component of $\{F>0\}$. By Lemma~\ref{lem:side} $M(S^+)$ is a translation-invariant random variable, so it is almost surely equal to a constant $M_0$. The field $F(-\,\cdot\,)$ has the law of $F$. For this field the side $S^+$ is replaced by $-S^+$, and $M(-S^+)=M(S^+)+\pi$ because $\arg(-z-(-y))=\arg(z-y)+\pi$. So $M_0=M_0+\pi$ in $\R/2\pi\Z$, a contradiction.
+
+Hence almost surely the upper limits along all ends of all lines are infinite. The field $F(x_1,-x_2)$ satisfies the same assumptions, and the reflection turns lower limits into upper limits with the opposite sign. So the lower limits are infinite as well.
+
+\emph{Step 3: all paths.} Let $\gamma$ be a path to infinity in $Z(F)$. Then $\gamma$ stays in one line $\ell=c(\R)$, where $c$ is proper and injective. So $\gamma(t)=c(u(t))$ with a continuous function $u$ that tends to $+\infty$ or to $-\infty$, and $u$ takes all values near this limit. So the upper and the lower limit of the argument along $\gamma$ are those along an end of $\ell$. Let $\gamma$ be a path to infinity on which $F\ne0$. It is disjoint from the lines. As $\cL\ne\varnothing$, Lemma~\ref{lem:paths} and Step~2 show that the upper and the lower limit of the argument along $\gamma$ are infinite. This proves the first part of (a). It also shows that
+\begin{equation}\label{eq:sametype}
+\text{the upper limits are the same for all these paths, and so are the lower limits.}
+\end{equation}
+
+Let the law of $F$ be invariant under the reflection in some straight line. Because of stationarity we may assume that this straight line contains $0$. The event that all upper and lower limits are $+\infty$ and the event that all of them are $-\infty$ are translation-invariant and disjoint, and the reflection exchanges them. So they have the same probability, which is $0$ or $1$, and their sum is at most $1$. Hence both have probability $0$, and by \eqref{eq:sametype} the upper limits are $+\infty$ and the lower limits are $-\infty$. This completes the proof of (a).
+
+\emph{Step 4: rays.} Almost surely (a) holds and $Z(F)$ has only finitely many points on every circle $\{|x|=R\}$, $R\in\N$. The rest of the proof is deterministic, so it holds for all rays simultaneously. Let $r$ be a ray with the initial point $x_0$, and suppose that $\{x\notin r:F(x)\ne0\}$ has an unbounded component $V$. Let $R\in\N$ be so large that $V$ meets $\{|x|<R\}$. The set $\{|x|=R\}\setminus(Z(F)\cup r)$ consists of finitely many arcs. Every component of $V\setminus\{|x|\le R\}$ has one of these arcs in its boundary, and an arc in $V$ is in the boundary of only one of them. So $V\setminus\{|x|\le R\}$ has finitely many components, and one of them is unbounded. Repeating this inside this component for the radii $R+1,R+2,\dots$, we get unbounded sets $V_R\supset V_{R+1}\supset\cdots$, where $V_{R'}$ is a component of $V\setminus\{|x|\le R'\}$. Choose points $z_j\in V_j$ and join $z_j$ to $z_{j+1}$ in $V_j$. This gives a path to infinity in $V$. It does not meet $r$, so its argument about $x_0$ does not take the values that belong to the direction of $r$, and it is bounded. This contradicts (a).
+
+Let $a\ne0$. A component of $\{x\notin r:F(x)=a\}$ is contained in a component of $\{x\notin r:F(x)\ne0\}$, so it is bounded. An unbounded component of $\{x\notin r:F(x)=0\}$ would be an unbounded connected part of a line, so it would contain an end of this line, which is a path to infinity with bounded argument about $x_0$. This contradicts (a). Finally, the complement of a half-plane or of a sector of angle less than $2\pi$ contains a ray $r$, and the nodal domains of $F$ in the half-plane or sector are connected subsets of $\{x\notin r:F(x)\ne0\}$. \qed
+
+\subsection{Remarks}
+\begin{remark}[finitely many unbounded nodal domains]\label{rem:finite}
+Theorem~\ref{thm:slit} remains true if (ii) is replaced by the condition that almost surely only finitely many components of $\{F>0\}$ are unbounded. Only the end of Step~2 has to be changed. The numbers of unbounded components of $\{F>0\}$ and of $\{F<0\}$ are translation-invariant, so they are almost surely constant, and they are equal by (R3). So $T$ is almost surely a finite path with an even number of vertices. The two nodal domains next to a line have different signs, so the signs alternate along $T$. Hence exactly one of the two vertices at the ends of $T$ is a component $D^+$ of $\{F>0\}$. It is next to only one line. Let $S^+$ be the side of this line that contains $D^+$. The rest of the argument does not change.
+
+If $T$ is infinite, it is infinite in both directions: otherwise the sign of $F$ on the only vertex with one edge would be deterministic, which contradicts (R3). In this case the conclusion can be false, as fields of the form $F(x)=f(x_2)$ show.
+\end{remark}
+
+\begin{remark}[closed sets]\label{rem:closed}
+Theorem~\ref{thm:slit}(a) holds for paths to infinity in $\{F\ge0\}$ and in $\{F\le0\}$ as well, and so all components of $\{x\notin r:F(x)\ge0\}$ and of $\{x\notin r:F(x)\le0\}$ are bounded. Indeed, as $\nabla F\ne0$ on $Z(F)$, there is a continuous map of $\{F\ge0\}$ into $\{F>0\}$ that moves every point by at most $1$. It maps a path to infinity in $\{F\ge0\}$ to a path to infinity in $\{F>0\}$, and the arguments of the two paths differ by a function that tends to $0$, for suitable branches.
+\end{remark}
+
+\begin{remark}[limits of the method]\label{rem:ust}
+The proof uses only stationarity, ergodicity, the symmetries, the regularity (R1), and that the mean number of zeros on a circle of radius $R$ is $o(R^2)$. There are random partitions of the plane into two parts with these properties for which both parts are connected and unbounded: take a small neighbourhood of the uniform spanning tree of $\Z^2$, with smooth boundary, and its complement, which is a neighbourhood of the dual tree, and shift everything by a random vector. The uniform spanning tree of $\Z^2$ and its dual are both infinite trees with one end and have the same law up to a shift \cite[Sections~2 and~10]{BLPS01}. The two parts have exactly one common boundary line, and by the proof above it winds around every point infinitely often in both directions. So arguments of this kind cannot show that the nodal domains of the random plane wave are bounded in the whole plane.
+\end{remark}
+
+\section{Spherical harmonics: proof of Corollary~\ref{cor:sphere}}\label{sec:sphere}
+
+Let $F$ be the random plane wave. It satisfies the assumptions of Theorem~\ref{thm:slit}, and its law is invariant under all rotations. Let $r=\{(s,0):s\ge0\}$ and $q=(-1,0)$. We identify the tangent plane of $\mathbb S^2$ at $p$ with $\R^2$ so that $\sigma$ leaves $p$ in the direction of $r$, and put
+\[
+G_n(x)=f_n(\exp_p(x/n)),\qquad|x|\le n.
+\]
+Let $B_A=\{|x|\le A\}$. If $A$ is fixed and $n$ is large, $x\mapsto\exp_p(x/n)$ maps $r\cap B_A$ onto the part of $\sigma$ at distance at most $A/n$ from $p$, and it maps $q$ to $q_n$.
+
+\emph{Local limit.} We claim that $G_n\to F$ in law in $C(B_A)$ for every $A$. By Laplace's integral
+\[
+P_n(\cos t)=\frac1\pi\int_0^\pi(\cos t+i\sin t\cos\varphi)^n\,d\varphi ,
+\]
+$P_n(\cos(s/n))$ converges to $\frac1\pi\int_0^\pi e^{is\cos\varphi}\,d\varphi=J_0(s)$, locally uniformly in $s$. As $n\,d(\exp_p(x/n),\exp_p(y/n))\to|x-y|$ locally uniformly, the covariance of $G_n$ converges to $J_0(|x-y|)$, locally uniformly. Moreover
+\[
+\sum_{n\ge0}P_n(\cos t)z^n=(1-ze^{it})^{-1/2}(1-ze^{-it})^{-1/2},
+\]
+and $(1-x)^{-1/2}$ has positive Taylor coefficients. So $P_n(\cos t)=\sum_{|k|\le n}a_k\cos kt$ with $a_k\ge0$ and $\sum a_k=P_n(1)=1$. Hence $1-P_n(\cos t)\le n^2t^2/2$ and $\E|G_n(x)-G_n(y)|^2\le C_A|x-y|^2$ for $x,y\in B_A$. By Kolmogorov's criterion the laws of $G_n$ in $C(B_A)$ are tight, and the claim follows.
+
+\emph{Blocking.} For $A>1$ let $\mathcal V_A$ be the set of all $h\in C(B_A)$ for which there is a path from $q$ to $\partial B_A$ in $B_A\setminus r$ on which $h\ne0$. We claim that almost surely there are $A>1$ and $\delta>0$ such that $h\notin\mathcal V_A$ for all $h\in C(B_A)$ with $\sup_{B_A}|h-F|<\delta$.
+
+Almost surely $F(0)\ne0$, $F(q)\ne0$, $\nabla F\ne0$ on $Z(F)$, the zeros of $F$ on the line that contains $r$ are simple, and by Theorem~\ref{thm:slit}(b) the component of $\{x\notin r:F(x)\ne0\}$ that contains $q$ is bounded. We identify $\R^2$ with $\C$. Let $\bar{\mathbb H}$ be the closed upper half-plane and $\mathbb H$ its interior. The map $w\mapsto w^2$ is a homeomorphism of $\mathbb H$ onto $\R^2\setminus r$, and it maps $\R$ onto $r$. Let $g(w)=F(w^2)$ for $w\in\bar{\mathbb H}$. Then $g(0)\ne0$, $\nabla g\ne0$ at the zeros of $g$ in $\mathbb H$, and the derivative of $g$ along $\R$ is not zero at the zeros of $g$ in $\R$. Let $Q$ be the component of $\{w\in\bar{\mathbb H}:g(w)\ne0\}$ that contains $i$. We may assume that $g>0$ on $Q$. A path in $Q$ can be moved into $Q\cap\mathbb H$ by a small vertical translation. So $Q\cap\mathbb H$ is connected, and it corresponds to the component of $\{x\notin r:F(x)\ne0\}$ that contains $q$. Hence $Q$ is bounded.
+
+Let $K$ be the closure of $Q$. Every $k\in K\setminus Q$ is a zero of $g$. So it has a neighbourhood $N_k$ in $\bar{\mathbb H}$ in which the zero set of $g$ is an arc that separates two connected sets, one with $g>0$ and one with $g<0$. As $k$ is in the closure of $Q$, the first set is contained in $Q$, and so $g<0$ on $N_k\setminus K$. If $w\in\bar{\mathbb H}\setminus K$ and $k$ is a point of $K$ nearest to $w$, then $k\in K\setminus Q$, because otherwise the segment from $k$ to $w$ would start with points of $Q$. As $K\setminus Q$ is compact, there is $\eta>0$ such that $g<0$ on $\{w\in\bar{\mathbb H}:0<\dist(w,K)\le\eta\}$. Let $\Sigma=\{w\in\bar{\mathbb H}:\dist(w,K)=\eta\}$. This is a compact set. Choose $A>1$ such that $|w|^2<A$ if $\dist(w,K)\le\eta$, and $\delta>0$ such that $g<-\delta$ on $\Sigma$ and $g(i)>\delta$. Let $\sup_{B_A}|h-F|<\delta$. Then $h(q)>0$, and $h(w^2)<0$ for $w\in\Sigma$. A path from $q$ in $B_A\setminus r$ on which $h\ne0$ corresponds to a path in $\mathbb H$ that starts at $i$ and does not meet $\Sigma$. So $\dist(w,K)<\eta$ along this path, and it does not reach $\partial B_A$. This proves the claim.
+
+\emph{Conclusion.} Let $\mathcal U_A$ be the interior of $C(B_A)\setminus\mathcal V_A$. Let $A'>A$. A path from $q$ to $\partial B_{A'}$ meets $\partial B_A$. So if the restriction of $h\in C(B_{A'})$ to $B_A$ is in $\mathcal U_A$, then $h\in\mathcal U_{A'}$. With the claim we get $\P\{F\in\mathcal U_A\}\to1$ as $A\to\infty$. Let $R>2A$. If $D_n\ge R/n$, then the component of $\{x\in\mathbb S^2\setminus\sigma:f_n(x)\ne0\}$ that contains $q_n$ is not contained in the disc of radius $A/n$ about $p$, so $G_n\in\mathcal V_A$ if $n$ is large. As $\mathcal U_A$ is open, the convergence in law gives
+\[
+\limsup_{n\to\infty}\P\{D_n\ge R/n\}\le\limsup_{n\to\infty}\P\{G_n\notin\mathcal U_A\}\le\P\{F\notin\mathcal U_A\}.
+\]
+Let first $R\to\infty$ and then $A\to\infty$. \qed
+
+\begin{remark}[the sphere without a cut]\label{rem:uncut}
+Let $D_n'$ be the diameter of the nodal domain of $f_n$ that contains a given point $p$. Then
+\begin{equation}\label{eq:uncut}
+\lim_{R\to\infty}\,\limsup_{n\to\infty}\,\P\{D_n'\ge R/n\}=0
+\end{equation}
+if and only if almost surely the nodal domains of the random plane wave $F$ are bounded. To see this, let $\mathcal V'_A$ be the set of all $h\in C(B_A)$ for which there is a path from $0$ to $\partial B_A$ on which $h\ne0$. If the nodal domains of $F$ are bounded, then \eqref{eq:uncut} follows as above; the proof is simpler, because there is no cut and the map $w\mapsto w^2$ is not needed. Conversely, let \eqref{eq:uncut} hold. The set $\mathcal V'_A$ is open in $C(B_A)$, so $\P\{F\in\mathcal V'_A\}\le\liminf_n\P\{G_n\in\mathcal V'_A\}\le\limsup_n\P\{D_n'\ge A/n\}$, and this tends to $0$ as $A\to\infty$. So the nodal domain of $F$ that contains $0$ is bounded almost surely. By stationarity the same holds for all points with rational coordinates, and hence for all nodal domains.
+\end{remark}
+
+\section{Rates in half-planes: proof of Theorem~\ref{thm:rates}}\label{sec:rates}
+
+Let $F$ be as in Theorem~\ref{thm:rates}. We may assume that $\kappa(0)=1$. The measure $\rho$ is invariant under rotations, hence also under reflections. So by stationarity we may assume that $H=\{x_2\ge0\}$, that the segment is $[0,1]\times\{0\}$, and that the given point is $0$. The facts (R1)--(R4) hold. In this section and in Appendix~\ref{app:arcs} the constants $C$ and $c>0$ depend only on $a$ and $b$, and $C$ can change from line to line. Let $\bar B(x,R)$ be the closed disc of radius $R$ about $x$.
+
+An \emph{arc} is a subset of $Z(F)$ homeomorphic to $[0,1]$. Two arcs \emph{overlap} if they have a common point that is an end point of neither; then they have a common part of positive length. For $R>0$ an \emph{$R$-arc} is an arc with end points $x$ and $y$, $|x-y|=R$, that is contained in $\bar B(x,R)$; the point $x$ is called its \emph{start}. Let $M_R$ be the largest number of pairwise non-overlapping $R$-arcs with start in $\bar B(0,R)$. An $R$-arc has length at least $R$, and the mean length of $Z(F)\cap\bar B(0,2R)$ is $CR^2$. So $\E M_R\le CR$. We need the gain of a power.
+
+\begin{theorem}\label{thm:arcs}
+Let $F$ be isotropic with $\kappa(0)=1$ and spectral measure in $\{a\le|\omega|\le b\}$, $0<a\le b<\infty$. There are $c\in(0,1]$ and $C$ that depend only on $a$ and $b$ such that $\E M_R^2\le CR^{2-2c}$ for all $R\ge1$.
+\end{theorem}
+
+The proof is given in Appendix~\ref{app:arcs}. We fix this $c$. Only the first moment $\E M_R\le CR^{1-c}$ is used in this section.
+
+\subsection{Nodal lines}
+Almost surely $F$ has only simple zeros on $\partial H$. So $Z(F)\cap H$ is a one-dimensional manifold with boundary $Z(F)\cap\partial H$, and each of its components contains at most two points of $\partial H$. For $x\in Z(F)\cap\partial H$ let $\Gamma_x$ be the component of $Z(F)\cap H$ that contains $x$. Let $\lambda_R$ be the mean number of points $x\in Z(F)\cap([0,1]\times\{0\})$ with $\Gamma_x\not\subset\bar B(x,R)$. Then
+\begin{equation}\label{eq:lambdaR}
+\lambda_R\le CR^{-c}\qquad(R\ge1).
+\end{equation}
+Indeed, let $x\in[-R,R]\times\{0\}$ be a zero with $\Gamma_x\not\subset\bar B(x,R)$. The part of $\Gamma_x$ from $x$ to its first point at distance $R$ from $x$ is an $R$-arc with start $x$. The arcs in different components are disjoint. So there are at most $2M_R$ such points, and by stationarity $2R\lambda_R\le2\,\E M_R\le CR^{1-c}$.
+
+If a component of $Z(F)\cap H$ meets $[0,1]\times\{0\}$ in $x$ and has diameter larger than $R\ge2$, then it is not contained in $\bar B(x,R/2)$. The probability of this is at most $\lambda_{R/2}\le CR^{-c}$. This is part (a) of the theorem.
+
+\subsection{The two signs do not coexist}
+For $s\in\R$ and $R\ge1$ let $Q_R(s)=[s-R,s+R]\times[0,R]$, and let $\partial^*Q_R(s)$ be the union of the left, the right and the upper side of $Q_R(s)$. Let $\cA^s_\pm(R)$ be the event that a component of $\{x\in Q_R(s):\pm F(x)>0\}$ meets both $[s-1,s+1]\times\{0\}$ and $\partial^*Q_R(s)$. By stationarity and (R3) the number
+\[
+\alpha(R)=\P(\cA^s_+(R))=\P(\cA^s_-(R))
+\]
+does not depend on $s$. It does not increase if $R$ increases. If the component of $\{x\in H:F(x)\ne0\}$ that contains $0$ has diameter larger than $3R$, it is not contained in $Q_R(0)$, and $\cA^0_+(R)\cup\cA^0_-(R)$ occurs. So
+\begin{equation}\label{eq:diam3R}
+\P\bigl\{\text{the component of }\{x\in H:F(x)\ne0\}\text{ that contains }0\text{ has diameter}>3R\bigr\}\le2\alpha(R).
+\end{equation}
+
+\begin{lemma}\label{lem:coexist}
+Let $m\ge1$, $s,s'\in[0,m]$ and $R\ge4m+8$. Almost surely on $\cA^s_+(R)\cap\cA^{s'}_-(R)$ there is $x\in Z(F)\cap([-1,m+1]\times\{0\})$ with $\Gamma_x\not\subset\bar B(x,R/4)$.
+\end{lemma}
+
+\begin{proof}
+Let $Q=Q_{R/2}(m/2)$. Almost surely $F$ has only simple zeros on the four sides of $Q$ and does not vanish at the corners. Then every component of $Z(F)\cap Q$ is an oval or an arc that has its end points on $\partial Q$ and no other points on $\partial Q$. The rectangle $Q$ is contained in $Q_R(s)\cap Q_R(s')$ and disjoint from $\partial^*Q_R(s)\cup\partial^*Q_R(s')$, and its lower side contains $[-1,m+1]\times\{0\}$. So on the event in question there are a path $\gamma_+$ in $Q$ from a point $p_+\in[s-1,s+1]\times\{0\}$ to $\partial^*Q$ on which $F>0$, and a path $\gamma_-$ in $Q$ from a point $p_-\in[s'-1,s'+1]\times\{0\}$ to $\partial^*Q$ on which $F<0$.
+
+Suppose that no component of $Z(F)\cap Q$ that meets the segment $[p_+,p_-]$ meets $\partial^*Q$. Then these components are arcs with both end points on the lower side of $Q$. Let $\Gamma$ be one of them, with end points $y$ and $y'$. The curve $\Gamma\cup[y,y']$ is a Jordan curve in $Q$. Neither $p_+$ nor $p_-$ lies between $y$ and $y'$, because otherwise $\gamma_+$ or $\gamma_-$, which does not meet $\Gamma$, could not reach $\partial^*Q$. So $y$ and $y'$ are both in $[p_+,p_-]$. Hence the zeros of $F$ in $[p_+,p_-]$ are the end points of disjoint arcs, and their number is even. But it is odd, because the zeros are simple and $F$ has different signs at $p_+$ and $p_-$. This is a contradiction.
+
+So there is a component $\Gamma$ of $Z(F)\cap Q$ that contains a point $x\in[p_+,p_-]\subset[-1,m+1]\times\{0\}$ and a point of $\partial^*Q$. The distance of $x$ from $\partial^*Q$ is at least $\frac R2-\frac m2-1\ge\frac{3R}8$. As $\Gamma\subset\Gamma_x$, the lemma follows.
+\end{proof}
+
+By \eqref{eq:lambdaR} we get for every finite set $\Sigma\subset[0,m]$ and $R\ge4m+8$
+\begin{equation}\label{eq:coexist}
+\P\bigl(\cA^s_+(R)\cap\cA^{s'}_-(R)\text{ for some }s,s'\in\Sigma\bigr)\le(m+2)\lambda_{R/4}\le CmR^{-c}.
+\end{equation}
+
+\subsection{Mixing}\label{ss:mix}
+Let $D$ be a finite union of disjoint closed rectangles and closed square annuli, whose sides may be divided into finitely many segments, and let $\mathcal S$ be the finite set of the open faces, the open segments and the end points of the segments of $D$. A \emph{topological event} in $D$ is an event that depends only on the class of $\{F>0\}\cap D$ under isotopies of $D$ that map every element of $\mathcal S$ onto itself. For instance, the existence of a path with $F>0$ in $D$ between two given segments and the existence of a closed curve with $F>0$ around the hole of an annulus are topological events. We use the following result of Beliaev, Muirhead and Rivera \cite[Corollary~1.2]{BMR20}. \emph{Let $F$ be almost surely of class $C^2$ and suppose that the vector $(F(x),\nabla F(x),F(y),\nabla F(y))$ is non-degenerate for all $x\ne y$. There are $c_*,C_*>0$ such that for topological events $E_1$, $E_2$ in sets $D_1$, $D_2$ of this kind with $|\partial^\alpha\kappa(x-y)|<c_*$ for $x\in D_1$, $y\in D_2$, $|\alpha|\le2$,
+\begin{equation}\label{eq:BMR}
+|\P(E_1\cap E_2)-\P(E_1)\P(E_2)|\le C_*\,|\mathcal S_1||\mathcal S_2|\max_{S_1\in\mathcal S_1,S_2\in\mathcal S_2}\int_{S_1}\int_{S_2}|\kappa(x-y)|\,dx\,dy ,
+\end{equation}
+where $\mathcal S_i$ is the set $\mathcal S$ for $D_i$, and the integrals are with respect to area, length or counting measure.} The constants depend only on $\kappa(0)$, on the Hessian of $\kappa$ at $0$ and on an upper bound for the fourth derivatives of $\kappa$ at $0$; the dependence on the first two is locally uniform \cite[Remark~1.3 and its proof in Section~6]{BMR20}. In our case the Hessian is $-\frac12\int|\omega|^2d\rho$ times the identity. So $c_*$ and $C_*$ depend only on $a$ and $b$.
+
+We verify the hypothesis. Suppose that $x\ne y$ and that the vector is degenerate. Then there are real $(\alpha,\beta,\alpha',\beta')\ne0$ such that
+\[
+(\alpha+i\langle\beta,\omega\rangle)e^{i\langle x,\omega\rangle}+(\alpha'+i\langle\beta',\omega\rangle)e^{i\langle y,\omega\rangle}=0
+\]
+for $\rho$-almost all $\omega$. As $\rho$ is isotropic, this holds for all $\omega$ on some circle $\{|\omega|=\tau\}$, $\tau>0$. Let $\theta$ be the angle between $\omega$ and $y-x$. Both sides are entire functions of $\theta$, and we put $\theta=\frac\pi2+it$, $t\to\infty$. Then $e^{i\langle y-x,\omega\rangle}=e^{\tau|y-x|\sinh t}$ grows like a double exponential, while the two other factors are linear combinations of $1$, $\sinh t$ and $\cosh t$. This is possible only if $\alpha'=0$, $\beta'=0$, and then also $\alpha=0$, $\beta=0$, a contradiction.
+
+As $\kappa(x)=\int J_0(|\omega||x|)\,d\rho(\omega)$, we have $|\partial^\alpha\kappa(x)|\le C|x|^{-1/2}$ for $|x|\ge1$, $|\alpha|\le2$. The event $\cA^s_+(R)$ is a topological event in $Q_R(s)$, whose lower side is divided by the points $(s\pm1,0)$. So there is $v_0$, which depends only on $a$ and $b$, such that
+\begin{equation}\label{eq:mixing}
+|\P(\cA^s_+(R)\cap\cA^{s'}_+(R))-\alpha(R)^2|\le CR^4v^{-1/2}\qquad\text{if }|s-s'|\ge v\ge\max(v_0,4R).
+\end{equation}
+
+\subsection{Halving}
+Let $A=12/c$, let $R_0$ be large, $R_{j+1}=R_j^A$ and $\alpha_j=\alpha(R_j)$. We show that
+\begin{equation}\label{eq:halving}
+\alpha_{j+1}\le\tfrac12\alpha_j+CR_j^{-1/2}.
+\end{equation}
+Let $k=\lceil R_j\rceil$, $v=R_j^{10}$, $s_i=iv$ for $1\le i\le k$, and $m=kv\le2R_j^{11}$. Then $R_{j+1}\ge R_j^{12}\ge4m+8$. Let $N$ be the number of $i\le k$ for which $\cA^{s_i}_+(R_j)$ occurs. Then $\E N=k\alpha_j$, and by \eqref{eq:mixing}
+\[
+\Var N\le k+Ck^2R_j^4v^{-1/2}\le k+Ck^2R_j^{-1}\le Ck^2R_j^{-1}.
+\]
+So $\E|N-k\alpha_j|\le CkR_j^{-1/2}$. Let $S_\pm$ be the event that $\cA^{s_i}_\pm(R_{j+1})$ occurs for some $i\le k$. By (R3) $\P(S_+)=\P(S_-)$, and by \eqref{eq:coexist}
+\[
+\P(S_+\cap S_-)\le CmR_{j+1}^{-c}\le CR_j^{11-12}=CR_j^{-1}.
+\]
+So $2\,\P(S_+)\le1+CR_j^{-1}$. As $\cA^{s_i}_+(R_{j+1})\subset\cA^{s_i}_+(R_j)\cap S_+$,
+\[
+k\alpha_{j+1}\le\E[N\one_{S_+}]\le k\alpha_j\P(S_+)+\E|N-k\alpha_j|\le\tfrac12k\alpha_j+CkR_j^{-1/2}.
+\]
+This is \eqref{eq:halving}. As $R_j=R_0^{A^j}$, it follows that $\alpha_j\le C2^{-j}$. If $R_j\le R\le R_{j+1}$, then $\log R\le A^{j+1}\log R_0$, and so
+\[
+\alpha(R)\le\alpha_j\le C2^{-j}\le C(\log R)^{-\log2/\log A}.
+\]
+With \eqref{eq:diam3R} this proves part (b) of Theorem~\ref{thm:rates}. \qed
+
+\section{Positive association up to a power}\label{sec:product}
+
+In this section we prove Theorem~\ref{thm:product}. We write
+\[
+\chi=c_2/c_1\ge1 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+\emph{Step 0: reductions.} If $E$ is a decreasing event for $F$, it is an increasing event for $-F$, and $-F$ has the law of $F$. So it is enough to treat increasing events. The class $\cM$ is the smallest monotone class that contains the lattice $\cM_0$ of all finite unions of finite intersections of events of the form $\{F(x)>t\}$ or $\{F(x)\ge t\}$; indeed, the smallest monotone class that contains a lattice is closed under finite, and hence under countable, unions and intersections. Both sides of \eqref{eq:product} are continuous along monotone sequences of events in each of the variables $E_1,\dots,E_j$. So if \eqref{eq:product} holds for events in $\cM_0$, we can replace first $E_1$, then $E_2$, and so on, by arbitrary events of $\cM$. Hence we may assume that there are points $x_1,\dots,x_n$ and Borel sets $U_1,\dots,U_j\subset\R^n$ that are increasing (with $y$ also all $y'$ with $y'_a\ge y_a$ for all $a$ belong to $U_i$) such that
+\[
+E_i=\{Y\in U_i\},\qquad Y=(F(x_1),\dots,F(x_n)).
+\]
+
+\emph{Step 1: conditioning.} Let $p=1/\chi=c_1/c_2$. By \eqref{eq:C} $\rho-c_1\rho_0\ge0$, and $c_1\rho_0\ge p\rho$. In law $F=F_1+F_2$ with independent centred stationary Gaussian fields $F_1$, $F_2$ whose spectral measures are $c_1\rho_0$ and $\rho-c_1\rho_0$. Let $Y_1$ and $Y_2$ be the vectors of their values at $x_1,\dots,x_n$, and let $K$ and $K_2$ be the covariance matrices of $Y$ and $Y_2$. As $\rho-c_1\rho_0\le(1-p)\rho$,
+\begin{equation}\label{eq:K2}
+K_2\le(1-p)K
+\end{equation}
+as quadratic forms. The covariances $c_1\kappa_0(x_a-x_b)$ of $Y_1$ are nonnegative. So by Pitt's theorem \cite{Pit82} $Y_1$ is positively associated, and for every fixed $y$ the events $\{Y_1+y\in U_i\}$ satisfy the FKG inequality. Hence almost surely
+\begin{equation}\label{eq:condFKG}
+\P(E_1\cap\dots\cap E_j\mid Y_2)\ge\prod_{i=1}^j\P(E_i\mid Y_2).
+\end{equation}
+
+\emph{Step 2: decoupling.} Let $Y_1^{(1)},\dots,Y_1^{(j)}$ be copies of $Y_1$ that are independent of each other and of $Y_2$, and let $X_i=Y_1^{(i)}+Y_2$. Each $X_i$ has the law of $Y$, and
+\begin{equation}\label{eq:decoupling}
+\E\prod_{i=1}^j\P(E_i\mid Y_2)=\P(X_1\in U_1,\dots,X_j\in U_j).
+\end{equation}
+We may assume that $K$ is non-singular. Otherwise we omit some of the coordinates of $Y$, which are linear combinations of the others; the vectors $X_i$ satisfy the same linear relations, and in this step the sets $U_i$ can be arbitrary Borel sets. The covariance matrix $T$ of $(X_1,\dots,X_j)$ has the blocks $K$ on the diagonal and the blocks $K_2$ elsewhere. Let $I_j$ be the identity matrix and $J$ the $j\times j$ matrix whose entries are all $1$. By \eqref{eq:K2}
+\[
+T-p\,(I_j\otimes K)=I_j\otimes\bigl((1-p)K-K_2\bigr)+J\otimes K_2\ge0 .
+\]
+Under this condition a theorem of Chen, Dafnis and Paouris \cite[Theorem~1(ii)]{CDP15} says that
+\[
+\E\prod_{i=1}^jf_i(X_i)\ge\prod_{i=1}^j\bigl(\E f_i(X_i)^p\bigr)^{1/p}
+\]
+for all nonnegative Borel functions $f_1,\dots,f_j$. For the indicator functions of $U_1,\dots,U_j$ this gives $\P(X_1\in U_1,\dots,X_j\in U_j)\ge\prod_i\P(Y\in U_i)^{1/p}$. With \eqref{eq:condFKG} and \eqref{eq:decoupling} we get \eqref{eq:product}.
+\end{proof}
+
+\emph{Connection events.} Let $D\subset\R^2$ and $K,K'\subset D$. The event that $\{F>0\}\cap D$ contains a path from $K$ to $K'$ is increasing. Indeed, the paths in $D$ from $K$ to $K'$ form a separable metric space with the uniform distance. Choose a countable dense subset. If $F>0$ on some path, then by continuity $F>0$ on a path of this subset; and $\{F>0\text{ on }\gamma\}=\bigcup_k\bigcap_t\{F(\gamma(t))\ge1/k\}$, where $k\in\N$ and $t$ runs through the rational numbers in the interval on which $\gamma$ is defined.
+
+\begin{lemma}\label{lem:mass}
+If \eqref{eq:C} holds, then there is $c>0$ such that $\rho(\{|\omega|<\eps\})\ge c\,\eps^2$ for $0<\eps\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $f$ be the indicator function of $\{|\omega|<\frac12\}$, $\varphi=f*f$, and $g(x)=(2\pi)^{-2}\int e^{-i\langle x,\omega\rangle}\varphi(\omega)\,d\omega=(2\pi)^{-2}\hat f(x)^2$. Then $0\le\varphi\le1$, $\varphi=0$ for $|\omega|\ge1$, $g\ge0$ is integrable and continuous, and $g(0)>0$. As $\varphi(\omega/\eps)=\int e^{i\langle x,\omega\rangle}\eps^2g(\eps x)\,dx$,
+\[
+\rho_0(\{|\omega|<\eps\})\ge\int\varphi(\omega/\eps)\,d\rho_0(\omega)=\eps^2\int\kappa_0(x)g(\eps x)\,dx .
+\]
+As $\kappa_0\ge0$ is continuous and $\kappa_0(0)=\rho_0(\R^2)>0$, the last integral is bounded below by a positive constant for small $\eps$. For the other $\eps\le1$ use that the left side does not decrease in $\eps$.
+\end{proof}
+
+\begin{remark}[failure for the random plane wave]\label{rem:fails}
+Let $F$ be the random plane wave. For every $r>0$ the mean of $F$ over the circle $\{|x|=r\}$ is $J_0(r)F(0)$, because the mean of $e^{i\langle x,\omega\rangle}$ over this circle is $J_0(r)$ if $|\omega|=1$. As $J_0(1)>0>J_0(3)$, the increasing events $\{F>0\text{ on }|x|=1\}$ and $\{F>0\text{ on }|x|=3\}$ exclude each other. Both have positive probability: in the expansion $F(x)=\sum_m\xi_mJ_m(r)e^{im\theta}$ the coefficient $\xi_0=F(0)$ is independent of the others, and on each of the two circles $F>0$ if $J_0(r)\xi_0$ is large and the other terms are small. So \eqref{eq:product} is false with every exponent.
+
+Inequality \eqref{eq:product} is false with every exponent also for $\kappa(x)=(2-|x|^2)e^{-|x|^2/2}$, whose spectral density $\frac1{2\pi}|\omega|^2e^{-|\omega|^2/2}$ vanishes at $0$. Let $\psi\ge0$, $\psi\not\equiv0$, be a rapidly decreasing smooth function with compactly supported Fourier transform, $\omega_0\ne0$, $Y_0=\int F(x)\psi(\eps x)\,dx$ and $Y_1=\int F(x)\psi(\eps x)\cos\langle x,\omega_0\rangle\,dx$. Then $\Var Y_0$ is bounded and $\Var Y_1\ge c\,\eps^{-2}$ as $\eps\to0$. Up to null sets the events $\{Y_0+Y_1>0\}$ and $\{Y_0-Y_1>0\}$ are increasing, because the weights $\psi(\eps x)(1\pm\cos\langle x,\omega_0\rangle)$ are nonnegative. They have probability $\frac12$, and the probability of their intersection $\{|Y_1|<Y_0\}$ tends to $0$.
+\end{remark}
+
+\section{Boundedness: proofs of Theorem~\ref{thm:bounded} and Corollary~\ref{cor:examples}}\label{sec:bounded}
+
+\subsection{Four arms}
+Let $B_n=\{|x|\le n\}$ and $S_n=\{|x|=n\}$.
+
+\begin{lemma}\label{lem:four}
+Let $0<n<N$, let $x_1,x_2,x_3,x_4$ be different points on $S_n$ in this cyclic order, and let $U_+$ and $U_-$ be disjoint open sets. Suppose that for $i=1,3$ there is a path from $x_i$ to $S_N$ in $U_+\cap\{|x|\ge n\}$ and that for $i=2,4$ there is a path from $x_i$ to $S_N$ in $U_-\cap\{|x|\ge n\}$. Then it is not possible that $x_1$ and $x_3$ are joined by a path in $U_+\cap B_N$ and $x_2$ and $x_4$ are joined by a path in $U_-\cap B_N$.
+\end{lemma}
+
+\begin{proof}
+We may choose the paths from $x_i$ to $S_N$ as simple arcs $\gamma_i$ in $\{n\le|x|\le N\}$ that have only their end points $z_i$ in common with $S_N$. The union $c_i$ of the segment $[0,x_i]$ and $\gamma_i$ is a simple arc from $0$ to $z_i$.
+
+We claim that $\gamma_1\cap\gamma_3=\varnothing$. Otherwise $\gamma_1\cup\gamma_3$ contains a simple arc from $x_1$ to $x_3$. Together with the segments $[0,x_1]$ and $[0,x_3]$ it forms a Jordan curve $\Gamma\subset B_N$. Near $0$ this curve consists of two segments, so the two sectors near $0$ that are bounded by these segments belong to different components of $\R^2\setminus\Gamma$. The arcs $c_2$ and $c_4$ start at $0$ in different sectors, and $c_2\setminus\{0\}$ and $c_4\setminus\{0\}$ do not meet $\Gamma$, because $U_+\cap U_-=\varnothing$. So $z_2$ and $z_4$ are in different components of $\R^2\setminus\Gamma$. But every point of $S_N\setminus\Gamma$ is in the unbounded component, because $\Gamma\subset B_N$. This is a contradiction. In the same way $\gamma_2\cap\gamma_4=\varnothing$.
+
+So $c_1\cup c_3$ is a simple arc in $B_N$ that has only its end points $z_1$ and $z_3$ on $S_N$. As before, $c_2\setminus\{0\}$ and $c_4\setminus\{0\}$ are in different components of $B_N\setminus(c_1\cup c_3)$. So $z_2$ and $z_4$ are in different components of $S_N\setminus\{z_1,z_3\}$. If the paths in the last sentence of the lemma existed, then, together with the arcs $\gamma_i$, there would be a path from $z_1$ to $z_3$ in $U_+\cap B_N$ and a path from $z_2$ to $z_4$ in $U_-\cap B_N$. Two such paths meet, but $U_+\cap U_-=\varnothing$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:bounded}}
+By \eqref{eq:S} $\rho$ is not carried by a straight line, so (R1)--(R4) hold.
+
+\emph{Step 1: at most one unbounded component of each sign.} Suppose that a nodal domain is unbounded with positive probability. Then by (R3) and (R4) almost surely both $\{F>0\}$ and $\{F<0\}$ have unbounded components. We use a theorem of Severo \cite[Theorem~1.1]{Sev24}. \emph{Let $F$ be a centred stationary ergodic Gaussian field with $\kappa\in C^8$, such that $(F(0),\nabla F(0))$ is non-degenerate and the spectral measure has near $0$ a density that is bounded below by a positive constant. Then for every $a\in\R$ almost surely the set $\{F\ge a\}$ has at most one unbounded component.} By \eqref{eq:S} the hypotheses are satisfied. The set $\{F\ge0\}$ is a surface with boundary $Z(F)$, because $\nabla F\ne0$ on $Z(F)$. So different components of $\{F>0\}$ belong to different components of $\{F\ge0\}$. The same holds for $-F$. Hence almost surely
+\begin{equation}\label{eq:oneone}
+\{F>0\}\text{ and }\{F<0\}\text{ have exactly one unbounded component each.}
+\end{equation}
+
+\emph{Step 2: arms from arcs.} For $n\in\N$ and a closed arc $I\subset S_n$ let $A_\pm(I)$ be the event that for every integer $N>n$ there is a path from $I$ to $S_N$ in $\{\pm F>0\}\cap\{|x|\ge n\}$. The event $A_+(I)$ is increasing. By (R3) $\P(A_+(I))=\P(A_-(I))$, and we put
+\[
+q(I)=1-\P(A_+(I))=1-\P(A_-(I)).
+\]
+Almost surely $S_n\setminus Z(F)$ has finitely many components. So on $A_\pm(I)$ almost surely some unbounded component of $\{\pm F>0\}\cap\{|x|\ge n\}$ meets $I$.
+
+By \eqref{eq:oneone} $q(S_n)\to0$ as $n\to\infty$. Indeed, let $V$ be the unbounded component of $\{F>0\}$. If $V$ meets $\{|x|<n\}$, then for every $N>n$ there is a path in $V$ from a point in $\{|x|<n\}$ to $S_N$, and the part of this path after its last point on $S_n$ shows that $A_+(S_n)$ occurs. The probability that $V$ meets $\{|x|<n\}$ tends to $1$.
+
+\emph{Step 3: cutting arcs.} Let $I\subset S_n$ be a closed arc (or the full circle, cut at one point) with $q(I)<\frac12$. We claim that $I$ can be divided into two closed arcs $I'$ and $I''$ such that
+\begin{equation}\label{eq:cut}
+q(I')=q(I'')\le q(I)^{1/(2\chi)}.
+\end{equation}
+Let $I'_u$ and $I''_u$ be the parts of $I$ before and after the point with the angle $u$, $u_0\le u\le u_1$. If $A_+(I)$ occurs, then $A_+(I'_u)$ or $A_+(I''_u)$ occurs. So the intersection of the decreasing events $A_+(I'_u)^c$ and $A_+(I''_u)^c$ has probability at most $q(I)$, and Theorem~\ref{thm:product} gives
+\[
+\bigl(q(I'_u)\,q(I''_u)\bigr)^\chi\le q(I).
+\]
+It remains to find $u$ with $q(I'_u)=q(I''_u)$. The function $q(I'_u)$ does not increase in $u$, and $q(I''_u)$ does not decrease. Both are continuous: almost surely $F\ne0$ at the point of $S_n$ with the given angle $u$, so $F$ has a constant sign on a small arc around this point, and $A_+(I'_{u'})=A_+(I'_u)$ and $A_+(I''_{u'})=A_+(I''_u)$ if $u'$ is close to $u$. If $u\to u_0$, then the upper limit of $\P(A_+(I'_u))$ is at most the probability that $F\ge0$ at the first point of $I$, which is $\frac12$. So $q(I'_u)-q(I''_u)$ is at least $\frac12-q(I)>0$ at $u=u_0$, in the limit, and by symmetry it is negative at $u=u_1$. Hence it vanishes for some $u$.
+
+Now let $n$ be large. We apply \eqref{eq:cut} to $S_n$, cut at a fixed point, and then to each of the two parts. We get arcs $I_1,I_2,I_3,I_4$ of $S_n$ in cyclic order with
+\[
+q(I_i)\le q(S_n)^{1/(4\chi^2)}\to0\qquad(n\to\infty).
+\]
+
+\emph{Step 4: contradiction.} So for large $n$ the event $A_+(I_1)\cap A_-(I_2)\cap A_+(I_3)\cap A_-(I_4)$ has a probability of at least $1-\sum_iq(I_i)>0$. Almost surely on this event there are unbounded components of $\{F>0\}\cap\{|x|\ge n\}$ that meet $I_1$ and $I_3$ in points $x_1$ and $x_3$, and unbounded components of $\{F<0\}\cap\{|x|\ge n\}$ that meet $I_2$ and $I_4$ in points $x_2$ and $x_4$. These points are different: $F$ has different signs at neighbouring ones, and $I_1\cap I_3=\varnothing=I_2\cap I_4$, because no $I_i$ is a single point. By \eqref{eq:oneone} $x_1$ and $x_3$ can be joined by a path in $\{F>0\}$, and $x_2$ and $x_4$ can be joined by a path in $\{F<0\}$. Let $N>n$ be so large that these two paths are in $B_N$. This contradicts Lemma~\ref{lem:four} with $U_\pm=\{\pm F>0\}$. So almost surely all nodal domains are bounded.
+
+\emph{Step 5: level sets.} For $a\ne0$ a component of $\{F=a\}$ is contained in a nodal domain, so it is bounded. An unbounded component of $Z(F)$ would be a line, and the nodal domains next to it would be unbounded. \qed
+
+\subsection{Proof of Corollary~\ref{cor:examples}}
+We have to find $\rho_0$ in each case. The condition \eqref{eq:S} is clear.
+
+(i) Let $\rho_0$ have the density $(1+|\omega|^2)^{-N}=\frac1{\Gamma(N)}\int_0^\infty u^{N-1}e^{-u(1+|\omega|^2)}\,du$. This is a mixture of centred Gaussian densities, up to constant factors, so $\kappa_0>0$. The integral $\int|\omega|^8(1+|\omega|^2)^{-N}d\omega$ is finite for $N>5$.
+
+(ii) The spectral density of $F$ is $f_h+\eps^2(1+|\omega|^2)^{-6}$, where $f_h\ge0$ is bounded by a constant $A$ and vanishes for $|\omega|>L$. So it is between $\eps^2(1+|\omega|^2)^{-6}$ and $(\eps^2+A(1+L^2)^6)(1+|\omega|^2)^{-6}$. This is a case of (i).
+
+(iii) The function $e^{-|x|^2/2}$ is the Fourier transform of $\frac1{2\pi}e^{-|\omega|^2/2}$, and $-\Delta e^{-|x|^2/2}=(2-|x|^2)e^{-|x|^2/2}$. So $(b-|x|^2)e^{-|x|^2/2}$ is the Fourier transform of $\frac1{2\pi}(b-2+|\omega|^2)e^{-|\omega|^2/2}$. This function is nonnegative if and only if $b\ge2$, and for $b>2$ it is comparable to $(1+|\omega|^2)e^{-|\omega|^2/2}$. So it is enough to treat densities that are comparable to $(1+|\omega|^2)^ke^{-|\omega|^2/2}$, $k\ge0$. Let $g(\omega)=(1+|\omega|^2)^{k/2}e^{-|\omega|^2}$ and let $\rho_0$ have the density $g*g$. As $g$ is even, its Fourier transform $\hat g$ is real, and $\kappa_0=\hat g^2\ge0$. As $|\frac\omega2+v|^2+|\frac\omega2-v|^2=\frac{|\omega|^2}2+2|v|^2$,
+\[
+(g*g)(\omega)=e^{-|\omega|^2/2}\int\bigl[(1+|\tfrac\omega2+v|^2)(1+|\tfrac\omega2-v|^2)\bigr]^{k/2}e^{-2|v|^2}\,dv .
+\]
+Both factors in the brackets are at most $2(1+|\omega|^2)(1+|v|^2)$, and for $|v|\le1$ they are at least $\max(1,\frac{|\omega|^2}8)\ge\frac19(1+|\omega|^2)$. So $g*g$ is comparable to $(1+|\omega|^2)^ke^{-|\omega|^2/2}$. \qed
+
+\begin{remark}\label{rem:band}
+There are also band-limited fields in the class. Let $\rho$ have a continuous density $f$ that is positive on $\{|\omega|<1\}$, vanishes outside, and is comparable to $(1-|\omega|)^{3/2}$ near the boundary. Then \eqref{eq:C} holds with the density $f*f$ of $\rho_0$, where now $f$ is the indicator function of $\{|\omega|<\frac12\}$. On the other hand, a bounded spectral density that is bounded below by a positive constant on a disc and vanishes outside, such as the uniform density, does not satisfy \eqref{eq:C}: $\rho_0$ would have a bounded density and $\kappa_0\ge0$, so $\kappa_0$ would be integrable and the density of $\rho_0$ continuous.
+\end{remark}
+
+\section{Box-crossing and tails: proof of Theorem~\ref{thm:tails}}\label{sec:tails}
+
+We follow the scheme of Tassion \cite{Tas16}. He uses the FKG inequality only to combine a bounded number of events on each scale; here Theorem~\ref{thm:product} replaces it. We give all steps, because we need that the constants depend only on $\chi=c_2/c_1$. Let $F$ be as in Theorem~\ref{thm:tails}. The constants $a_1\ge a_2\ge a_3>0$, $C_1$ and $C_3$ below depend only on $\chi$.
+
+\subsection{Notation}
+Let $K_s=[-s,s]^2$ and $U_s=K_{2s}\setminus\inter K_s$. A \emph{crossing} of a rectangle from one part of its boundary to another one is a path in the rectangle between these parts on which $F>0$. Let $f_s(\varrho)$ be the probability that there is a crossing of $[0,\varrho s]\times[0,s]$ from the left to the right side. By stationarity and the symmetries of the square it is the same for all translates of this rectangle and their images under rotations by $\frac\pi2$ and reflections. Clearly $f_s(\varrho)$ does not increase in $\varrho$. Let $\cB_s$ be the event that $\{F>0\}\cap U_s$ contains a Jordan curve around $K_s$. All these events are increasing.
+
+By (R1) almost surely the following duality holds for a given rectangle: either there is a crossing from the left to the right side, or there is a path from the lower to the upper side on which $F<0$, but not both. So by the symmetries and (R3)
+\begin{equation}\label{eq:half}
+f_s(1)=\tfrac12,\qquad1-f_s(\varrho)=f_{\varrho s}(1/\varrho)\qquad(s,\varrho>0).
+\end{equation}
+
+For $-\frac s2\le\alpha\le\alpha'\le\frac s2$ let $\cH_s(\alpha,\alpha')$ be the event that there is a crossing of $K_{s/2}$ from the left side to $\{\frac s2\}\times[\alpha,\alpha']$. For $0\le\alpha\le\frac s2$ let $\cX_s(\alpha)$ be the event that in $K_{s/2}$ there are a crossing $\gamma_-$ from $\{-\frac s2\}\times[-\frac s2,-\alpha]$ to $\{-\frac s2\}\times[\alpha,\frac s2]$, a crossing $\gamma_+$ from $\{\frac s2\}\times[-\frac s2,-\alpha]$ to $\{\frac s2\}\times[\alpha,\frac s2]$, and a crossing that joins $\gamma_-$ to $\gamma_+$.
+
+\subsection{One scale}
+\begin{lemma}\label{lem:alpha}
+Let $a_1=2^{-17\chi}$. For every $s>0$ there is $\alpha_s\in(0,\frac s4]$ such that
+\begin{itemize}
+\item[(P1)] $\P(\cX_s(\alpha))\ge a_1$ for $0\le\alpha\le\alpha_s$;
+\item[(P2)] if $\alpha_s<\frac s4$, then $\P(\cH_s(0,\alpha))\ge\frac18+\P(\cH_s(\alpha,\frac s2))$ for $\alpha_s\le\alpha\le\frac s2$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+The function $\phi(\alpha)=\P(\cH_s(0,\alpha))-\P(\cH_s(\alpha,\frac s2))$ does not decrease on $[0,\frac s2]$. It is continuous, by the argument in Step~3 of the proof of Theorem~\ref{thm:bounded}. We have $\phi(0)\le0$, because $\cH_s(0,0)\subset\cH_s(0,\frac s2)$. By \eqref{eq:half} and the reflection $x_2\mapsto-x_2$, $\frac12=f_s(1)\le2\,\P(\cH_s(0,\frac s2))$. Let $\alpha_s$ be the minimum of $\frac s4$ and of the smallest $\alpha\in[0,\frac s2]$ with $\phi(\alpha)\ge\frac18$, if there is one. Then $\alpha_s>0$, and (P2) is clear. Let $\alpha\le\alpha_s$. Then $\phi(\alpha)\le\frac18$, so
+\[
+\tfrac14\le\P(\cH_s(0,\tfrac s2))\le\P(\cH_s(0,\alpha))+\P(\cH_s(\alpha,\tfrac s2))\le\tfrac18+2\,\P(\cH_s(\alpha,\tfrac s2)),
+\]
+and $\P(\cH_s(\alpha,\frac s2))\ge\frac1{16}$. The four images of $\cH_s(\alpha,\frac s2)$ under the reflections in the coordinate axes, together with a crossing of $K_{s/2}$ from the lower to the upper side, imply $\cX_s(\alpha)$, because the last crossing meets the four others. So by Theorem~\ref{thm:product} $\P(\cX_s(\alpha))\ge(16^{-4}\cdot\frac12)^\chi=a_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:circuit}
+If $f_s(\frac43)\ge q$ with $q\le\frac12$, then $\P(\cB_s)\ge q^{68\chi}$.
+\end{lemma}
+
+\begin{proof}
+There is a crossing of $[0,4s]\times[0,s]$ from the left to the right side if there are such crossings of the nine rectangles $[\frac{js}3,\frac{js}3+\frac{4s}3]\times[0,s]$, $0\le j\le8$, and crossings from the lower to the upper side of the eight squares $[\frac{js}3,\frac{js}3+s]\times[0,s]$, $1\le j\le8$. The annulus $U_s$ is the union of four rectangles with the sides $4s$ and $s$. If all of them are crossed in the long direction, $\cB_s$ occurs. So $\cB_s$ is implied by $4\cdot17=68$ events with probabilities at least $q$. Use Theorem~\ref{thm:product}.
+\end{proof}
+
+\begin{lemma}\label{lem:onescale}
+Let $a_2=a_1^{340\chi^2}$. If $\alpha_s=\frac s4$ or $\alpha_s\le2\alpha_{2s/3}$, then $\P(\cB_s)\ge a_2$.
+\end{lemma}
+
+\begin{proof}
+\emph{Case 1: $\alpha_s=\frac s4$.} For an integer $j$ let $E_j$ be the event that there is a crossing of $[0,s]\times[\frac{js}4,\frac{(j+4)s}4]$ from $\{0\}\times[\frac{js}4,\frac{(j+1)s}4]$ to $\{0\}\times[\frac{(j+3)s}4,\frac{(j+4)s}4]$. By (P1) with $\alpha=\frac s4$ and stationarity $\P(E_j)\ge a_1$. The end points of the paths in $E_j$ and $E_{j+1}$ alternate on the line $\{x_1=0\}$, and the paths are in $\{x_1\ge0\}$. So they meet. Hence on $E_0\cap\dots\cap E_4$ there is a path with $F>0$ in $[0,s]\times\R$ from a point with $x_2\le\frac s4$ to a point with $x_2\ge\frac{7s}4$, and $[0,s]\times[\frac s4,\frac{7s}4]$ is crossed from the lower to the upper side. So $f_s(\frac43)\ge f_s(\frac32)\ge a_1^{5\chi}$.
+
+\emph{Case 2: $\alpha_s<\frac s4$ and $\alpha_s\le2a$ with $a=\alpha_{2s/3}\le\frac s6$.} Let $\mathcal R=(-\frac s6,-a)+K_{s/2}$ and $\mathcal R'=(\frac s6,-a)+K_{s/2}$. Both squares contain $K_{s/3}$; the right sides of $\mathcal R$ and of $K_{s/3}$ are on the line $\{x_1=\frac s3\}$, and the left sides of $\mathcal R'$ and of $K_{s/3}$ are on $\{x_1=-\frac s3\}$. Let $E$ be the event that there is a crossing of $\mathcal R$ from its left side to $\{\frac s3\}\times[-a,a]$, and $E'$ the event that there is a crossing of $\mathcal R'$ from $\{-\frac s3\}\times[-a,a]$ to its right side. As $\alpha_s\le2a\le\frac s2$, (P2) and the symmetries give $\P(E)=\P(E')=\P(\cH_s(0,2a))\ge\frac18$. By (P1) $\P(\cX_{2s/3}(a))\ge a_1$. On $\cX_{2s/3}(a)$ the path $\gamma_+\subset K_{s/3}\subset\mathcal R$ separates $\{\frac s3\}\times[-a,a]$ from the left side of $\mathcal R$ in $\mathcal R$. So the path of $E$ meets $\gamma_+$, and in the same way the path of $E'$ meets $\gamma_-$. Hence the three events together give a crossing of $\mathcal R\cup\mathcal R'$ from the left to the right side. This is a rectangle with the width $\frac{4s}3$ and the height $s$. So $f_s(\frac43)\ge(a_1/64)^\chi$.
+
+As $a_1\le2^{-17}$, we have $f_s(\frac43)\ge a_1^{5\chi}$ in both cases. Use Lemma~\ref{lem:circuit}.
+\end{proof}
+
+\begin{lemma}\label{lem:nextscale}
+Let $a_3=(a_2/64)^{68\chi^2}$. If $t\ge4s$, $\P(\cB_s)\ge a_2$ and $\alpha_t\le s$, then $\P(\cB_t)\ge a_3$.
+\end{lemma}
+
+\begin{proof}
+If $\alpha_t=\frac t4$, use Lemma~\ref{lem:onescale}. Otherwise (P2) and stationarity give, as $\alpha_t\le s\le\frac t2$, that with probability at least $\frac18$ there is a crossing of $[-t,0]\times[-\frac t2,\frac t2]$ from the left side to $\{0\}\times[0,s]$. With the same probability there is a crossing of $[0,t]\times[-\frac t2,\frac t2]$ from $\{0\}\times[0,s]$ to the right side. If also $\cB_s$ occurs, both paths meet the Jordan curve around $K_s$, because they have one end point in $K_s$ and the other one outside $K_{2s}$. Then $[-t,t]\times[-\frac t2,\frac t2]$ is crossed from the left to the right side. So $f_t(\frac43)\ge f_t(2)\ge(a_2/64)^\chi$. Use Lemma~\ref{lem:circuit}.
+\end{proof}
+
+\subsection{Mixing}
+The vector $(F(x),\nabla F(x),F(y),\nabla F(y))$ is non-degenerate for $x\ne y$. Indeed, otherwise the relation in Section~\ref{ss:mix} would hold for almost all $\omega$ in a neighbourhood of $0$, by \eqref{eq:S}, and hence for all $\omega\in\R^2$; but different exponentials are linearly independent over the polynomials. So we can use \eqref{eq:BMR}. As $\partial^\alpha\kappa(x)\to0$ for $|\alpha|\le2$ and $|\kappa(x)|\le C|x|^{-\beta}$, there are constants $C_\kappa$ and $s_\kappa$, which depend on the law of $F$, with the following property. Let $D_1,D_2\subset K_u$, $u\ge1$, be unions of at most $l$ disjoint square annuli, with $\dist(D_1,D_2)\ge v\ge s_\kappa$, and let $E_i$ be a topological event in $D_i$. Then
+\begin{equation}\label{eq:mix8}
+|\P(E_1\cap E_2)-\P(E_1)\P(E_2)|\le C_\kappa\,l^2u^4v^{-\beta}.
+\end{equation}
+
+\begin{lemma}\label{lem:large}
+There are $C_1\ge4$ and $s_0$, where $s_0$ depends on the law of $F$, such that if $s\ge s_0$ and $\P(\cB_s)\ge a_2$, then $\alpha_{s'}\ge s$ for some $s'\in[4s,C_1s]$.
+\end{lemma}
+
+\begin{proof}
+Let $J$ be such that $(1-a_3)^J\le\frac1{32}$, $C_1=4\cdot5^J$ and $T=C_1s$. Suppose that $\alpha_t<s$ for all $t\in[4s,T]$. By Lemma~\ref{lem:nextscale} $\P(\cB_{5^is})\ge a_3$ for $1\le i\le J$. The annuli $U_{5^is}$, $1\le i\le J$, are contained in $K_{T/2}$ and have mutual distances of at least $s$. We apply \eqref{eq:mix8} $J$ times. The probability that none of the events $\cB_{5^is}$, $1\le i\le J$, occurs is at most $\frac1{32}+C(J,\kappa)s^{4-\beta}<\frac18$ if $s\ge s_0$.
+
+On the other hand, $\alpha_T<s\le\frac T4$. So by (P2), with probability at least $\frac18$ there is a crossing $\pi$ of $[-T,0]\times[-\frac T2,\frac T2]$ from the left side to $\{0\}\times[0,s]$, but there is no crossing of this rectangle from the left side to $\{0\}\times[s,\frac T2]$. Then none of the events $\cB_{5^is}$ occurs: a Jordan curve in $U_{5^is}$ around $K_{5^is}$ contains an arc in $\{x_1\le0\}$ that joins $\{0\}\times[5^is,2\cdot5^is]$ to $\{0\}\times[-2\cdot5^is,-5^is]$ and separates $\{0\}\times[0,s]$ from the left side of the rectangle. The path $\pi$ meets this arc. So the left side is joined to $\{0\}\times[5^is,2\cdot5^is]\subset\{0\}\times[s,\frac T2]$, which was excluded. So the probability that none of the events $\cB_{5^is}$ occurs is at least $\frac18$. This is a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:scales}
+There are $C_3$ and a sequence $s_1<s_2<\cdots$ with $s_1\ge s_0$, $4s_i\le s_{i+1}\le C_3s_i$ and $\P(\cB_{s_i})\ge a_2$ for all $i$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $\alpha_s>2\alpha_{2s/3}$ for all $s\ge s_0$. Then $\alpha_{(3/2)^ks_0}\ge2^k\alpha_{s_0}>0$ for all $k\ge1$. This contradicts $\alpha_u\le\frac u4$. So there is $s_1\ge s_0$ with $\alpha_{s_1}\le2\alpha_{2s_1/3}$, and $\P(\cB_{s_1})\ge a_2$ by Lemma~\ref{lem:onescale}. Let $s_i\ge s_0$ with $\P(\cB_{s_i})\ge a_2$ be given. By Lemma~\ref{lem:large} there is $s'\in[4s_i,C_1s_i]$ with $\alpha_{s'}\ge s_i\ge s'/C_1$. If $\alpha_u>2\alpha_{2u/3}$ for $u=(\frac32)^js'$, $1\le j\le k$, then
+\[
+2^ks'/C_1\le2^k\alpha_{s'}\le\alpha_{(3/2)^ks'}\le\tfrac14(\tfrac32)^ks',
+\]
+so $(\frac43)^k\le C_1/4$. Hence there is $k_0$, which depends only on $C_1$, and $j\in\{1,\dots,k_0\}$ such that $s_{i+1}=(\frac32)^js'$ satisfies $\alpha_{s_{i+1}}\le2\alpha_{2s_{i+1}/3}$. Then $\P(\cB_{s_{i+1}})\ge a_2$ by Lemma~\ref{lem:onescale}, and $4s_i\le s_{i+1}\le(\frac32)^{k_0}C_1s_i$.
+\end{proof}
+
+\subsection{Proof of part (a)}
+Let $\varrho>0$, let $s$ be large, and let $s'$ be the largest element of the sequence $(s_i)$ with $s'\le\frac s4$; so $s'\ge\frac s{4C_3}$. Let $k$ be the least integer with $ks'\ge\varrho s$; so $k\le4C_3\varrho+1$. For $0\le j\le k$ let $z_j=(js',\frac s2)$, and suppose that $\cB_{s'}$ occurs for the field $F(\,\cdot+z_j)$ for all these $j$. This means that there is a Jordan curve $\gamma_j$ in $z_j+U_{s'}\subset\R\times[0,s]$ around $z_j+K_{s'}$ on which $F>0$. Consecutive curves $\gamma_j$ and $\gamma_{j+1}$ meet: their interiors have common points; $\gamma_j$ is not in the interior of $\gamma_{j+1}$, because it contains points with $x_1\le js'-s'$, while $x_1\ge js'-s'$ on $z_{j+1}+K_{2s'}$; and in the same way $\gamma_{j+1}$ is not in the interior of $\gamma_j$. So $\gamma_0\cup\dots\cup\gamma_k$ is connected, and $[0,\varrho s]\times[0,s]$ is crossed from the left to the right side. By Theorem~\ref{thm:product} $f_s(\varrho)\ge a_2^{(k+1)\chi}\ge c_0(\varrho)$, where $c_0(\varrho)>0$ depends only on $\varrho$ and $\chi$. By \eqref{eq:half} $1-f_s(\varrho)=f_{\varrho s}(1/\varrho)\ge c_0(1/\varrho)$ for large $s$. This proves (a) with $c(\varrho)=\min(c_0(\varrho),c_0(1/\varrho))$.
+
+\subsection{Proof of part (b)}
+Let $\cB^-_s$ be the event $\cB_s$ for the field $-F$. Then $\P(\cB^-_{s_i})=\P(\cB_{s_i})\ge a_2$. Let $R$ be large, and let $i$ run through the indices with $R^{1/2}\le s_i\le\frac R8$. As $s_{i+1}\le C_3s_i$, there are at least $c\log R$ of them, where $c>0$ depends only on $\chi$, and at most $\log R$, as $s_{i+1}\ge4s_i$. If the component of $\{F>0\}$ that contains $0$ has diameter larger than $R$, then it is not contained in $K_{R/4}$, and none of the events $\cB^-_{s_i}$ occurs. The distance between $U_{s_i}$ and $K_{2s_{i-1}}$ is at least $s_i-2s_{i-1}\ge\frac{s_i}2$, and $K_{2s_{i-1}}$ contains all $U_{s_{i'}}$ with $i'<i$. So we can apply \eqref{eq:mix8} successively, with $u=2s_i$, $v=\frac{s_i}2$ and $l\le\log R$, and we get
+\[
+\P\Bigl(\bigcap_i(\cB^-_{s_i})^c\Bigr)\le(1-a_2)^{c\log R}+\sum_iC(\log R)^2s_i^{4-\beta}\le C'R^{-c'}
+\]
+with $c'>0$ that depends only on $\beta$ and $\chi$. The same holds for the component of $\{F<0\}$ that contains $0$. This proves the first inequality in (b). The second one follows, because $\area(G_0)\le\pi\diam(G_0)^2$. \qed
+
+\begin{remark}\label{rem:applies}
+Theorem~\ref{thm:tails} applies to $\kappa(x)=(b-|x|^2)e^{-|x|^2/2}$, $b>2$. It also applies to $h+\eps M$ as in Corollary~\ref{cor:examples}(ii) if $h$ is isotropic with a spectral density of class $C^5$ and with compact support: this field is isotropic, the covariance of $h$ is $O(|x|^{-5})$ by partial integration, the covariance of $M$ decays exponentially, and the derivatives of $\kappa$ of order at most $2$ tend to $0$ by the Riemann--Lebesgue lemma. It does not apply to all fields in Corollary~\ref{cor:examples}; for instance, a jump of the spectral density along a circle gives a covariance that decays only like $|x|^{-3/2}$.
+\end{remark}
+
+\appendix
+\section{Long nodal arcs: proof of Theorem~\ref{thm:arcs}}\label{app:arcs}
+
+Let $F$ be as in Theorem~\ref{thm:arcs}. As in Section~\ref{sec:rates} the constants $C$, $c>0$ depend only on $a$ and $b$. We write $Z=Z(F)$, $B(x,r)$ and $\bar B(x,r)$ for open and closed discs, $D^{+r}=\{x:\dist(x,D)\le r\}$, $|D|$ for the area of $D$, $\cH^1$ for the length, and $[x,y]$ for the segment between $x$ and $y$. The proof compares the mean numbers of $r$-arcs for different $r$. The number of arcs per scale drops by a factor smaller than $1$ unless most long arcs are almost straight. Then, as arcs do not cross, they would have to be almost parallel in large discs. This contradicts isotropy, because averages over large discs are concentrated. Lower bounds for the length of random curves were derived from the absence of straight pieces by Aizenman and Burchard \cite{AB99}; they assume estimates for simultaneous crossings of many rectangles, which are not available here.
+
+\subsection{Setting}
+Let $\cH$ be the real Hilbert space of all $v\in L^2(\rho;\C)$ with $v(-\omega)=\overline{v(\omega)}$, and $e_x(\omega)=e^{i\langle x,\omega\rangle}$. The span of the vectors $e_x$ is dense in $\cH$, and $\langle e_x,e_y\rangle=\kappa(x-y)$. So there is an isonormal Gaussian process $W$ on $\cH$ with $F(x)=W(e_x)$. Let $\pi_z$ be the multiplication by $e^{i\langle z,\omega\rangle}$, an orthogonal operator on $\cH$. Then $F(x+z)=W(\pi_ze_x)$. If $G=G[F]$ is a square integrable functional of $F$, then $G[F(\,\cdot+z)]$ denotes the same functional of the translated field.
+
+For $n\in\N$ let $\cH_n$ be the closed subspace of all $v\in\cH$ of the form $v(\tau\cos\theta,\tau\sin\theta)=\sum_{|m|\le n}v_m(\tau)e^{im\theta}$, let $\mathsf P_n$ be the orthogonal projection onto $\cH_n$, let $F^{[n]}(x)=W(\mathsf P_ne_x)$, and let $\cF_n$ be the completed $\sigma$-algebra generated by $W(v)$, $v\in\cH_n$. The subspaces $\cH_n$ are invariant under rotations about $0$.
+
+The counts of arcs below have the form ``the largest $k$ such that there are arcs $\sigma_1,\dots,\sigma_k\subset\{h=0\}$ with certain properties'', where $h$ is a random $C^2$ function. If the arcs are parametrized by injective elements of $C([0,1];\R^2)$, the properties are Borel conditions. So the counts are measurable with respect to the completed $\sigma$-algebras, because projections of Borel sets are universally measurable.
+
+\begin{lemma}\label{lem:facts}
+\begin{itemize}
+\item[(a)] For every $q<\infty$, $\E\sup_{B(x,1)}(|\nabla F|+|\nabla^2F|)^q\le C_q$.
+\item[(b)] For $0<\lambda\le1$, $\P\{|F(x)|\le\lambda,|\nabla F(x)|\le\lambda\}\le C\lambda^3$.
+\item[(c)] For every $q<\infty$ and $r\ge1$, $\|\cH^1(Z\cap B(x,r))\|_{L^q}\le C_qr^2$.
+\item[(d)] There is $C_2\ge1$, which depends only on $b$, such that for $s\ge1$ and all integers $n\ge C_2s$
+\[
+\P\bigl\{\|F-F^{[n]}\|_{C^1(B(0,5s))}>e^{-s}\bigr\}\le Ce^{-s}.
+\]
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The derivative $\partial^\alpha F(x)$ is Gaussian with variance at most $b^{2|\alpha|}$. Use the Sobolev embedding $W^{2,2}\subset L^\infty$ on discs.
+
+(b) $F(x)$ and $\nabla F(x)$ are independent, with the laws $N(0,1)$ and $N(0,\sigma^2I)$, where $\sigma^2=\frac12\int|\omega|^2d\rho\ge a^2/2$.
+
+(c) By covering and Minkowski's inequality we may assume that $r=1$ and $x=0$. Let $\gamma$ be a straight line that meets $B(0,1)$, parametrized by arc length, with $\gamma(0)$ the point nearest to $0$. The function $g(\tau)=F(\gamma(\tau))$ extends to an entire function with $\E|g(\zeta)|^2\le e^{2b|\Imag\zeta|}$. Let $S=\sup_{|\zeta|\le4}|g|$. As $|g|^2$ is subharmonic, $\E S^2\le C$. By Jensen's formula the number $\nu(\gamma)$ of zeros of $g$ in $[-1,1]$ is at most
+\[
+\frac1{\log2}\log\frac S{|g(0)|}\le C\Bigl(\log_+S+\log_+\frac1{|g(0)|}\Bigr).
+\]
+As $g(0)$ has the law $N(0,1)$, all moments of $\nu(\gamma)$ are bounded, uniformly in $\gamma$. By Crofton's formula $\cH^1(Z\cap B(0,1))$ is at most $\frac12\int\nu(\gamma)\,d\gamma$, the integral over all lines that meet $B(0,1)$, a set of finite measure. Now use Jensen's inequality.
+
+(d) Let $g=F-F^{[n]}$, so $g(x)=W((I-\mathsf P_n)e_x)$. For $x=|x|(\cos\varphi,\sin\varphi)$ and $\omega=\tau(\cos\theta,\sin\theta)$ we have
+\[
+e^{i\langle x,\omega\rangle}=\sum_{m\in\Z}i^mJ_m(\tau|x|)e^{im(\varphi-\theta)},\qquad|J_m(t)|\le\frac{(t/2)^{|m|}}{|m|!}\le\Bigl(\frac{et}{2|m|}\Bigr)^{|m|}.
+\]
+If $|x|\le6s$, $\tau\le b$ and $|m|\ge3e^2bs$, then $|J_m(\tau|x|)|\le e^{-|m|}$. The derivative $\partial^\alpha g(x)$ is $W((I-\mathsf P_n)(i\omega)^\alpha e_x)$, and multiplication by $\omega^\alpha$ changes $m$ by at most $|\alpha|$. So $\|(I-\mathsf P_n)\omega^\alpha e_x\|\le b^{|\alpha|}\|(I-\mathsf P_{n-|\alpha|})e_x\|$. Hence, if $n-3\ge3e^2bs$, all derivatives of $g$ of order at most $3$ have variance at most $Ce^{-2n}$ on $B(0,6s)$. The Sobolev embedding on unit discs gives $\E\|g\|^2_{C^1(B(0,5s))}\le Cs^2e^{-2n}$. Now use Chebyshev's inequality.
+\end{proof}
+
+\subsection{Concentration of averages}
+\begin{lemma}\label{lem:conc}
+Let $\ell>0$, let $n\ge1$ be an integer, and let $G\in L^2$ be $\cF_n$-measurable. Then
+\[
+\Var\Bigl(\frac1{|B(0,\ell)|}\int_{B(0,\ell)}G[F(\,\cdot+z)]\,dz\Bigr)\le C\,\frac n\ell\,\Var G .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $G=\E G+\sum_{k\ge1}I_k(\Phi_k)$ be the chaos expansion \cite[Chapter~2]{Jan97}, with symmetric kernels $\Phi_k\in\cH^{\otimes k}$ and $\Var G=\sum_kk!\,\|\Phi_k\|^2$. As $G$ is $\cF_n$-measurable, $\Phi_k\in\cH_n^{\otimes k}$, so $\Phi_k=(\mathsf P_n\otimes I)\Phi_k$ in $\cH\otimes\cH^{\otimes(k-1)}$. Moreover $G[F(\,\cdot+z)]=\E G+\sum_kI_k(\pi_z^{\otimes k}\Phi_k)$. We write $\langle\,\cdot\,\rangle_z$ for the average over $z\in B(0,\ell)$ and put $T=\langle\pi_z\mathsf P_n\pi_z^{-1}\rangle_z$. Let $\Psi\in\cH^{\otimes k}$ be a unit vector. Then
+\[
+\bigl\langle\langle\pi_z^{\otimes k}\Phi_k\rangle_z,\Psi\bigr\rangle=\bigl\langle\langle\Phi_k,(\mathsf P_n\otimes I)(\pi_z^{\otimes k})^{-1}\Psi\rangle\bigr\rangle_z\le\|\Phi_k\|\,\bigl\langle\|(\mathsf P_n\otimes I)(\pi_z^{\otimes k})^{-1}\Psi\|^2\bigr\rangle_z^{1/2}.
+\]
+The operator $I\otimes(\pi_z^{-1})^{\otimes(k-1)}$ is an isometry and commutes with $\mathsf P_n\pi_z^{-1}\otimes I$. So the norm on the right is $\|(\mathsf P_n\pi_z^{-1}\otimes I)\Psi\|$, its square is $\langle(\pi_z\mathsf P_n\pi_z^{-1}\otimes I)\Psi,\Psi\rangle$, and the average of the square is $\langle(T\otimes I)\Psi,\Psi\rangle\le\|T\|$. Hence $\|\langle\pi_z^{\otimes k}\Phi_k\rangle_z\|^2\le\|T\|\,\|\Phi_k\|^2$ for all $k$, and the variance in question is at most $\|T\|\Var G$.
+
+The operator $T$ acts on each circle $\{|\omega|=\tau\}$, $a\le\tau\le b$, separately. With respect to $d\theta'/2\pi$ it has the kernel $\hat w(\tau e^{i\theta}-\tau e^{i\theta'})D_n(\theta-\theta')$, where $D_n(\theta)=\sum_{|m|\le n}e^{im\theta}$ and
+\[
+\hat w(\xi)=\frac1{|B(0,\ell)|}\int_{B(0,\ell)}e^{i\langle z,\xi\rangle}\,dz=\frac{2J_1(\ell|\xi|)}{\ell|\xi|},\qquad|\hat w(\xi)|\le\min\bigl(1,C(\ell|\xi|)^{-3/2}\bigr).
+\]
+As $|D_n|\le2n+1$ and $|e^{i\theta}-e^{i\theta'}|\ge\frac2\pi|\theta-\theta'|$ for $|\theta-\theta'|\le\pi$, Schur's test gives $\|T\|\le(2n+1)\int_{-\pi}^\pi\min(1,C(\ell\tau|\theta|)^{-3/2})\,d\theta\le\frac{Cn}{a\ell}$.
+\end{proof}
+
+\subsection{Densities of arcs}
+For a bounded set $D$ and $s>0$ let $N_s(D)$ be the largest number of pairwise non-overlapping $s$-arcs with start in $D$, and let $M_s(x)=N_s(\bar B(x,s))$. So $M_s=M_s(0)$.
+
+\emph{Subdivision.} Let $\sigma$ be an arc with an end point $x$ that contains a point at distance at least $s$ from $x$. Let $x_0=x$, and let $x_{i+1}$ be the first point after $x_i$ on $\sigma$ with $|x_i-x_{i+1}|=s$, as long as there is one. The pieces of $\sigma$ from $x_i$ to $x_{i+1}$ are $s$-arcs with start $x_i$, and the part of $\sigma$ after the last point $x_m$ stays in $B(x_m,s)$. If $\sigma$ is a $Ks$-arc with end points $x,y$ and an integer $K$, then the number $m$ of the pieces is at least $K$, because $Ks=|x-y|\le ms+|x_m-y|<(m+1)s$. This gives the following properties.
+\begin{align}
+&N_s(D)\le\textstyle\sum_iN_s(D_i)\ \text{ if }D\subset\bigcup_iD_i,\text{ with equality if }D=\bigcup_iD_i,\ \dist(D_i,D_j)>2s\text{ for }i\ne j;\label{eq:A1}\\
+&s\,N_s(D)\le\cH^1(Z\cap D^{+s}),\qquad N_s(D)\le N_{s'}(D)\ \text{ for }s'\le s;\label{eq:A2}\\
+&K\,N_{Ks}(D)\le N_s(D^{+Ks})\ \text{ for integers }K\ge1;\label{eq:A3}\\
+&N\le s^{-2}\int_{D^{+s}}M_s(w)\,dw\ \text{ for every family of $N$ non-overlapping $s$-arcs with start in }D.\label{eq:A4}
+\end{align}
+For \eqref{eq:A4} count, for each $w$, the arcs with start in $\bar B(w,s)$; every start lies in $\bar B(w,s)$ for a set of $w$ of area $\pi s^2$. Let $Q_T=[0,T)^2$. By \eqref{eq:A1} and stationarity $\E N_s(Q_{jT})\le j^2\,\E N_s(Q_T)$ for $j\in\N$, and $N_s(Q_T)$ does not decrease in $T$. So the limit
+\[
+\lambda_s=\lim_{T\to\infty}T^{-2}\,\E N_s(Q_T)
+\]
+exists, and it does not change if $Q_T$ is replaced by $Q_T^{+r}$ with a fixed $r$. Let
+\[
+\Lambda_s=s\lambda_s,\qquad V_s=\frac{\|M_s\|_{L^2}}s .
+\]
+
+\begin{lemma}\label{lem:dens}
+Let $s\ge1$ and let $K\ge1$ be an integer.
+\begin{itemize}
+\item[(a)] $\Lambda_{Ks}\le\Lambda_s$.
+\item[(b)] $s\Lambda_s\le\E M_s\le Cs\Lambda_s$.
+\item[(c)] $\E N_s(\bar B(0,js))\le Cs\Lambda_s$ and $\|N_s(\bar B(0,js))\|_{L^2}\le CsV_s$ for $1\le j\le10$.
+\item[(d)] $V_{Ks}\le CV_s$.
+\item[(e)] $\Lambda_s\le V_s\le C$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) By \eqref{eq:A3} with $D=Q_T$, $K\lambda_{Ks}\le\lambda_s$. (b) The first inequality is \eqref{eq:A4} with $D=Q_T$. For the second one apply the equality in \eqref{eq:A1} to the discs $\bar B(x,s)$, $x\in5s\Z^2\cap Q_T$; this gives $\E M_s\le25s^2\lambda_s$. (c) Cover $\bar B(0,js)$ by $C$ discs of radius $s$ and use \eqref{eq:A1} and (b). (d) By \eqref{eq:A3} $KM_{Ks}\le N_s(\bar B(0,2Ks))$. Cover this disc by $CK^2$ discs of radius $s$. (e) By (b) $s\Lambda_s\le\|M_s\|_{L^2}$, and $\|M_s\|_{L^2}\le Cs$ by \eqref{eq:A2} and Lemma~\ref{lem:facts}(c).
+\end{proof}
+
+\subsection{Counts at scale \texorpdfstring{$s$}{s} depend on few angular modes}
+For $x\ne y$ let $\vartheta(x,y)\in\R/\pi\Z$ be the direction of the line through $x$ and $y$. For $\eps\in[0,\frac12]$, $s\ge1$, a closed interval $S\subset\R/\pi\Z$ and $h\in C^2(\R^2)$ let
+\begin{itemize}
+\item $\hat M_{s,\eps}[h]$ be the largest number of pairwise non-overlapping arcs $\sigma\subset\{h=0\}$ with end points $x,y$ such that $|x|\le(1+\eps)s$, $|x-y|\ge(1-\eps)s$, $\sigma\subset\bar B(x,(1+\eps)s)$;
+\item $G_{s,\eps,S}[h]$ be the same number for arcs with $|x|\le(1+\eps)s$, $\bigl||x-y|-s\bigr|\le\eps s$, $\sigma\subset[x,y]^{+\eps s}$ and $\vartheta(x,y)\in S$.
+\end{itemize}
+(The numbers can be infinite.) Both numbers increase with $\eps$ and $S$. We have $M_s=\hat M_{s,0}[F]$ and $G_{s,\eps,S}\le\hat M_{s,2\eps}$ for $\eps\le\frac14$, and by \eqref{eq:A2}
+\begin{equation}\label{eq:A5}
+\hat M_{s,\eps}[F]\le N_{s/2}(\bar B(0,2s)),\qquad\hat M_{s,\eps}[F]\le\tfrac2s\,\cH^1(Z\cap B(0,4s)).
+\end{equation}
+Let $S^{+\eps}$ be the closed $\eps$-neighbourhood of $S$.
+
+\begin{lemma}\label{lem:modes}
+Let $0<\eps\le\frac1{20}$. There is $s_0(\eps)$ such that for $s\ge s_0(\eps)$ and $n=\lceil C_2s\rceil$ there is an event $\Omega_s$ with $\P(\Omega_s^c)\le Cs^{-20}$ on which, for all $S$,
+\begin{gather*}
+G_{s,\eps,S}[F]\le G_{s,2\eps,S^{+\eps}}[F^{[n]}]\le G_{s,3\eps,S^{+2\eps}}[F]\le s^3,\\
+M_s\le\hat M_{s,\eps}[F^{[n]}]\le\hat M_{s,2\eps}[F]\le s^3 .
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+Let $\beta=s^{-25}$, and let $\Omega_s$ be the event that
+\begin{enumerate}
+\item $|\nabla F|+|\nabla^2F|\le s$ on $B(0,6s)$;
+\item there is no $x\in B(0,5s)$ with $|F(x)|\le\beta$ and $|\nabla F(x)|\le\beta$;
+\item $\|F-F^{[n]}\|_{C^1(B(0,5s))}\le e^{-s}$;
+\item $\cH^1(Z\cap B(0,4s))\le s^3$.
+\end{enumerate}
+By Lemma~\ref{lem:facts}(a), (c), (d) and Chebyshev's inequality for a high moment, (1), (3) and (4) fail with probability at most $Cs^{-20}$. Suppose that (1) holds and that (2) fails at $x$. If $|y-x|\le\beta$, then $|\nabla F(y)|\le2s\beta$ and $|F(y)|\le2s\beta$. So the set of all $y\in B(0,6s)$ with $|F(y)|\le2s\beta$ and $|\nabla F(y)|\le2s\beta$ has area at least $\beta^2$. By Lemma~\ref{lem:facts}(b) its mean area is at most $Cs^2(s\beta)^3$. So the probability is at most $Cs^5\beta=Cs^{-20}$.
+
+On $\Omega_s$ let $g=F^{[n]}-F$ and $h_\tau=F+\tau g$, $0\le\tau\le1$. If $x\in B(0,5s)$ and $h_\tau(x)=0$, then $|F(x)|\le e^{-s}\le\beta$, so $|\nabla F(x)|>\beta$ by (2) and $|\nabla h_\tau(x)|\ge\beta/2$, if $s$ is large. Consider the differential equation
+\[
+\dot x=-g(x)\,\frac{\nabla h_\tau(x)}{|\nabla h_\tau(x)|^2}.
+\]
+Along its solutions $\frac d{d\tau}h_\tau(x(\tau))=0$. So a solution that starts on $\{h_0=0\}\cap B(0,4s)$ stays on $\{h_\tau=0\}$, where the speed is at most $\eps_s=2s^{25}e^{-s}$. It exists for $0\le\tau\le1$ and moves by at most $\eps_s$. This gives a continuous injective map from $\{F=0\}\cap B(0,4s)$ into $\{F^{[n]}=0\}$ that moves every point by at most $\eps_s$. If the time is reversed, we get such a map from $\{F^{[n]}=0\}\cap B(0,4s)$ into $\{F=0\}$. These maps take arcs to arcs and non-overlapping arcs to non-overlapping arcs. All arcs in the definitions lie in $B(0,4s)$. Let $s_0(\eps)$ be so large that $\eps_s\le\eps/100$ for $s\ge s_0(\eps)$. If the end points $x,y$ of an arc with $|x-y|\ge s/2$ are moved by at most $\eps_s$, then $|x-y|$ and $[x,y]$ change by at most $2\eps_s$, and $\vartheta(x,y)$ changes by at most $\eps$. So the first map takes arcs that are admissible for $(\eps,S)$ to arcs that are admissible for $(2\eps,S^{+\eps})$, and the second one takes these to arcs that are admissible for $(3\eps,S^{+2\eps})$. The same holds for the arcs in the definition of $\hat M$. The bound $s^3$ follows from \eqref{eq:A5} and (4).
+\end{proof}
+
+\begin{lemma}\label{lem:trunc}
+In the situation of Lemma~\ref{lem:modes} let
+\[
+\tilde G_S=\min\bigl(G_{s,2\eps,S^{+\eps}}[F^{[n]}],s^3\bigr),\quad\tilde M_s=\min\bigl(\hat M_{s,\eps}[F^{[n]}],s^3\bigr),\quad\cE_s=\one_{\Omega_s^c}\tfrac2s\cH^1(Z\cap B(0,4s)).
+\]
+Then $\tilde G_S$ and $\tilde M_s$ are $\cF_n$-measurable, $\|\cE_s\|_{L^2}\le Cs^{-4}$, and
+\begin{gather*}
+G_{s,\eps,S}[F]\le\tilde G_S+\cE_s,\qquad M_s\le\tilde M_s+\cE_s,\\
+\E\tilde G_S\le\E G_{s,3\eps,S^{+2\eps}}[F]+Cs^{-4},\qquad\E\tilde M_s\le Cs\Lambda_{s/2}+Cs^{-4},\\
+\|\tilde G_S\|_{L^2}+\|\tilde M_s\|_{L^2}\le CsV_{s/2}+Cs^{-4}.
+\end{gather*}
+\end{lemma}
+
+\begin{proof}
+On $\Omega_s$ use Lemma~\ref{lem:modes}, and for the last bounds also \eqref{eq:A5} and Lemma~\ref{lem:dens}(c) with $s/2$ in place of $s$. On $\Omega_s^c$ the left sides of the first line are at most $\cE_s$ by \eqref{eq:A5}, and $\tilde G_S,\tilde M_s\le s^3$, where $\|s^3\one_{\Omega_s^c}\|_{L^2}\le Cs^{-7}$. By H\"older's inequality and Lemma~\ref{lem:facts}(c) $\|\cE_s\|_{L^2}\le\frac2s\|\cH^1(Z\cap B(0,4s))\|_{L^4}\P(\Omega_s^c)^{1/4}\le Cs\cdot s^{-5}$.
+\end{proof}
+
+\subsection{The first recursion}
+\begin{lemma}\label{lem:rec1}
+There is $r_1\ge1$ such that for all even integers $K\ge2$ and all $r\ge r_1$
+\[
+V_{Kr}\le C\bigl(\Lambda_r+K^{-1/2}V_r+r^{-4}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $s=2r$, $k=K/2$ and $\ell=(2k+1)s$. By \eqref{eq:A3} and \eqref{eq:A4}
+\[
+k\,M_{ks}\le N_s(\bar B(0,2ks))\le s^{-2}\int_{B(0,\ell)}M_s(w)\,dw .
+\]
+As $M_s(w)=M_s[F(\,\cdot+w)]$, Lemma~\ref{lem:trunc} with $\eps=\frac1{20}$ gives $M_s(w)\le\tilde M_s[F(\,\cdot+w)]+\cE_s[F(\,\cdot+w)]$. By Lemma~\ref{lem:conc} with $n=\lceil C_2s\rceil$, so that $\frac n\ell\le\frac Ck$, the $L^2$ norm of the average of $\tilde M_s[F(\,\cdot+w)]$ over $w\in B(0,\ell)$ is at most $\E\tilde M_s+Ck^{-1/2}\|\tilde M_s\|_{L^2}$. Hence
+\[
+k\,\|M_{ks}\|_{L^2}\le\frac{\pi\ell^2}{s^2}\Bigl(\E\tilde M_s+Ck^{-1/2}\|\tilde M_s\|_{L^2}+Cs^{-4}\Bigr)\le Ck^2\bigl(s\Lambda_r+k^{-1/2}sV_r+s^{-4}\bigr).
+\]
+Divide by $k\cdot ks$; note that $ks=Kr$.
+\end{proof}
+
+\subsection{The second recursion: isotropy against straightness}
+\begin{lemma}\label{lem:cross}
+Let $\sigma_1,\sigma_2\subset\R^2$ be homeomorphic images of $[0,1]$ with end points $p_i,q_i$ and $\sigma_i\subset[p_i,q_i]^{+\varsigma}$. Let the sine of the angle between the lines $p_1q_1$ and $p_2q_2$ be at least $\varkappa>0$, let $\rho_0>0$ and $\rho_2=4(\rho_0+\varsigma)/\varkappa$. Suppose that there are $w_i\in[p_i,q_i]$ with $|w_i|\le\rho_0+\varsigma$ and $|w_i-p_i|,|w_i-q_i|\ge3\rho_2$, $i=1,2$. Then $\sigma_1$ and $\sigma_2$ have a common point that is an end point of neither.
+\end{lemma}
+
+\begin{proof}
+Both lines have distance at most $\rho_0+\varsigma$ from $0$. So they meet at a point $c$ with $|c|\le2(\rho_0+\varsigma)/\varkappa=\rho_2/2$, and $|w_i-c|\le\rho_2$. Let $e_i$ be the unit vector from $p_i$ to $q_i$, use the coordinates $c+\xi_1e_1+\xi_2e_2$, and let $\Pi=\{|\xi_1|,|\xi_2|\le\rho_2\}$. Then $\xi_1(p_1)\le-2\rho_2$ and $\xi_1(q_1)\ge2\rho_2$. A point of $\sigma_1$ has distance at least $\varkappa|\xi_2|$ and at most $\varsigma$ from the line $p_1q_1$, so $|\xi_2|\le\varsigma/\varkappa<\rho_2$ on $\sigma_1$. Hence a part of $\sigma_1$ joins the sides $\xi_1=-\rho_2$ and $\xi_1=\rho_2$ of $\Pi$ inside $\Pi$. In the same way a part of $\sigma_2$ joins the two other sides inside $\Pi$. Two such curves in a parallelogram meet, and the end points of $\sigma_1$ and $\sigma_2$ are not in $\Pi$.
+\end{proof}
+
+\begin{lemma}\label{lem:rec2}
+For every $\eta\in(0,1)$ and $K_0\ge1$ there are an even integer $K\ge K_0$, $\delta\in(0,\frac1{16}]$ and $C_\eta$, which depend only on $a$, $b$, $\eta$ and $K_0$, such that for all $r\ge1$
+\[
+\Lambda_{Kr}\le(1-\delta)\Lambda_r\qquad\text{or}\qquad\Lambda_r\le\eta V_r+C_\eta r^{-4}.
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Parameters.} They are chosen in this order: an even integer $p$ and an integer $L$ (at the end of the proof, $p$ depends only on $a,b$, and $L$ on $a,b,\eta$); then
+\[
+L'=300pL,\qquad m_0=8L',\qquad\eps=\frac1{10^4p},\qquad\eps_0=\frac\eps{100m_0};
+\]
+then $\delta\le\frac1{16}$ and a multiple $K\ge K_0$ of $2m_0$ such that
+\begin{equation}\label{eq:A6}
+2\sqrt{\sqrt\delta+\tfrac3K}+\tfrac3K\le\eps_0,\qquad\tfrac K{m_0}\ge s_0(\eps).
+\end{equation}
+Let $s=Kr$ and $t=\frac s{m_0}=\frac K{m_0}r$. Then $\frac t{2r}$ is an integer, $t\ge s_0(\eps)$, and $\eps_0s=\frac{\eps t}{100}$. Assume that $\Lambda_s>(1-\delta)\Lambda_r$. We have to derive the second alternative. Let $D=Q_T$ with a large $T$, and choose a family $\mathcal Y$ of $N_s(D)$ pairwise non-overlapping $s$-arcs with start in $D$.
+
+\emph{Step 1: most arcs are almost straight.} For $\sigma\in\mathcal Y$ let $m(\sigma)\ge K$ be the number of $r$-arcs in its subdivision into $r$-arcs. All these $r$-arcs together do not overlap and start in $D^{+s}$, so $\sum_{\sigma\in\mathcal Y}m(\sigma)\le N_r(D^{+s})$. We say that $\sigma$ is \emph{good} if $m(\sigma)\le(1+\sqrt\delta)K$. Let $\mathcal Y_g$ be the set of the good arcs. Then $K|\mathcal Y|+\sqrt\delta K|\mathcal Y\setminus\mathcal Y_g|\le N_r(D^{+s})$, that is,
+\begin{equation}\label{eq:A7}
+|\mathcal Y_g|\ge N_s(D)-\frac{N_r(D^{+s})-KN_s(D)}{\sqrt\delta\,K}.
+\end{equation}
+The mean of the right side, divided by $|D|$, has for $T\to\infty$ the limit
+\begin{equation}\label{eq:A8}
+\lambda_s-\frac{\lambda_r-K\lambda_s}{\sqrt\delta\,K}=\frac1s\Bigl(\Lambda_s-\frac{\Lambda_r-\Lambda_s}{\sqrt\delta}\Bigr)\ge\frac{1-\delta-\sqrt\delta}s\Lambda_r\ge\frac{\Lambda_r}{2s}.
+\end{equation}
+
+\emph{Claim 1. Let $\sigma$ be a good arc with start $x$ and other end point $y$. Then $\sigma\subset[x,y]^{+\eps_0s}$, and if $q$ comes before $q'$ on $\sigma$, then $|x-q'|\ge|x-q|-\eps_0s$.} Let $x=x_0,\dots,x_m$ be the points of the subdivision, and $\eta_1=\sqrt\delta+\frac1K$, so that $(m+1)r\le(1+\eta_1)s$. We have $|x-x_i|\le ir$ and $|x_i-y|\le(m+1-i)r$, so $|x-x_i|+|x_i-y|\le(1+\eta_1)|x-y|$. So $x_i$ lies in an ellipse with foci $x,y$ and hence at distance at most $\sqrt{\eta_1}\,s$ from $[x,y]$. Every point of $\sigma$ has distance at most $r=\frac sK$ from some $x_i$. With \eqref{eq:A6} this gives the first claim. For $i\le j$ we have $|x-x_j|\ge s-(m+1-j)r\ge jr-\eta_1s\ge|x-x_i|-\eta_1s$. If we replace $x_i$ and $x_j$ by points of the pieces that start there, we get errors of at most $r$ each. As $\eta_1+\frac2K\le\eps_0$, the second claim follows.
+
+\emph{Step 2: inner pieces at scale $t$.} We subdivide a good arc $\sigma$ from $x$ to $y$ into $t$-arcs, with the points $x=y_0,y_1,\dots,y_{m'}$. Let $d_j=|x-y_j|$. Then $d_0=0$, $|d_{j+1}-d_j|\le t$ and $d_{m'}\ge s-t$. The piece from $y_j$ to $y_{j+1}$ is called \emph{inner} if $L't\le d_j\le s-L't$. Let $j_1$ be the last index with $d_{j_1}<L't$ and $j_2$ the first index after $j_1$ with $d_{j_2}>s-L't$. The pieces that start at $y_j$ with $j_1<j<j_2$ are inner, and $s-(2L'+1)t\le d_{j_2}-d_{j_1+1}\le(j_2-j_1-1)t$. So $\sigma$ has at least $m_0-2L'-1\ge\frac{m_0}2$ inner pieces. Let $\cT$ be the set of all inner pieces of all good arcs. Then
+\begin{equation}\label{eq:A9}
+|\cT|\ge\tfrac{m_0}2|\mathcal Y_g|.
+\end{equation}
+
+\emph{Claim 2. Let $\tau\in\cT$ be the piece of $\sigma$ from $y_j$ to $y_{j+1}$. Then $\tau\subset[y_j,y_{j+1}]^{+\eps t}$, and $\vartheta(y_j,y_{j+1})$ differs from $\vartheta(x,y)$ by at most $\eps$.} Let $\varsigma=\eps_0s=\frac{\eps t}{100}$. By Claim~1, $\sigma$ lies in the $\varsigma$-neighbourhood of $[x,y]$. Let $\xi(q)$ be the coordinate of the orthogonal projection of $q$ to the line $xy$, measured from $x$ towards $y$. Then $\bigl|\xi(q)-|x-q|\bigr|\le2\varsigma$ for $q\in\sigma$. So Claim~1 gives $\xi(y_j)-5\varsigma\le\xi(q)\le\xi(y_{j+1})+5\varsigma$ for $q\in\tau$. The points $y_j,y_{j+1}$ have distance $t$ from each other and at most $\varsigma$ from the line $xy$. So $|\xi(y_{j+1})-\xi(y_j)|\ge t-2\varsigma>5\varsigma$, and therefore $\xi(y_j)<\xi(y_{j+1})$. It follows that $\tau$ lies in the $7\varsigma$-neighbourhood of $[y_j,y_{j+1}]$, and $7\varsigma<\eps t$. The sine of the angle between the lines $y_jy_{j+1}$ and $xy$ is at most $\frac{2\varsigma}t<\frac\eps2$.
+
+\emph{Step 3: pieces near a point are almost parallel.} For $z\in\R^2$ let $\cT_z$ be the set of all $\tau\in\cT$ with start in $B(z,Lt)$, and let $\vartheta(\tau)$ be the direction given by the end points of $\tau$.
+
+\emph{Claim 3. For $\tau_1,\tau_2\in\cT_z$ the distance of $\vartheta(\tau_1)$ and $\vartheta(\tau_2)$ is at most $\frac\pi{4p}$.} Suppose not, and let $\tau_i$ be a piece of $\sigma_i\in\mathcal Y_g$ with end points $x^{(i)},y^{(i)}$. By Claim~2 the directions $\vartheta(x^{(i)},y^{(i)})$, $i=1,2$, have distance at least $\frac\pi{4p}-2\eps\ge\frac\pi{5p}$. So $\sigma_1\ne\sigma_2$, and the sine of the angle is at least $\varkappa=\frac2{5p}$. We apply Lemma~\ref{lem:cross} to the arcs $\sigma_i-z$ with $\varsigma=\eps_0s\le Lt$ and $\rho_0=Lt$, so that $\rho_2\le20pLt$. Let $w_i$ be the point of $[x^{(i)},y^{(i)}]$ nearest to the start of $\tau_i$, so $|w_i-z|\le\rho_0+\varsigma$. As $\tau_i$ is inner, its start has distance at least $L't$ from $x^{(i)}$ and from $y^{(i)}$. So $w_i$ has distance at least $L't-\varsigma\ge60pLt\ge3\rho_2$ from both end points. By the lemma $\sigma_1$ and $\sigma_2$ overlap, a contradiction.
+
+\emph{Step 4: counting by directions.} For $1\le i\le4p$ let $S_i\subset\R/\pi\Z$ be the closed interval of half-length $\frac\pi{2p}$ about $\frac{\pi i}{4p}$. By Claim~3 for every $z$ there is an $i$ with $\vartheta(\tau)\in S_i$ for all $\tau\in\cT_z$. Let $\ell=(L+1)t$ and $G_i(w)=G_{t,\eps,S_i}[F(\,\cdot+w)]$. If we count as in \eqref{eq:A4} and use Claim~2, we get
+\[
+t^2\,|\cT_z|\le\max_{1\le i\le4p}\int_{B(z,\ell)}G_i(w)\,dw .
+\]
+Every $\tau\in\cT$ belongs to $\cT_z$ for a set of $z$ of area at least $L^2t^2$, and $\cT_z=\varnothing$ for $z\notin D^{+2s}$. With \eqref{eq:A9} we obtain
+\[
+\tfrac{m_0}2|\mathcal Y_g|\,L^2t^2\le\int_{D^{+2s}}|\cT_z|\,dz\le t^{-2}\int_{D^{+2s}}\max_i\int_{B(z,\ell)}G_i(w)\,dw\,dz .
+\]
+We insert \eqref{eq:A7}, take means, divide by $|D|$, let $T\to\infty$ and use \eqref{eq:A8}. By stationarity the mean of the maximum does not depend on $z$. As $m_0t=s$ and $|B(0,\ell)|\le4\pi L^2t^2$, this gives
+\begin{equation}\label{eq:A10}
+t\Lambda_r\le16\pi\,\E\max_{1\le i\le4p}\frac1{|B(0,\ell)|}\int_{B(0,\ell)}G_i(w)\,dw .
+\end{equation}
+
+\emph{Step 5: concentration.} We apply Lemma~\ref{lem:trunc} at the scale $t$ with $S=S_i$ and write $\tilde G_i$ for $\tilde G_{S_i}$. So $G_i(w)\le\tilde G_i[F(\,\cdot+w)]+\cE_t[F(\,\cdot+w)]$. We use Lemma~\ref{lem:conc} with $n=\lceil C_2t\rceil$, $\frac n\ell\le\frac CL$, and $\max_iY_i\le\max_i\E Y_i+\sum_i|Y_i-\E Y_i|$. So the mean in \eqref{eq:A10} is at most
+\begin{equation}\label{eq:A11}
+\max_i\E\tilde G_i+CpL^{-1/2}\max_i\|\tilde G_i\|_{L^2}+Ct^{-4}\le\max_i\E G_{t,3\eps,S_i^{+2\eps}}[F]+CpL^{-1/2}\,tV_r+Cp\,t^{-4}.
+\end{equation}
+Here we used that $\|\tilde G_i\|_{L^2}\le CtV_{t/2}+Ct^{-4}$ and that $V_{t/2}\le CV_r$ by Lemma~\ref{lem:dens}(d), as $\frac t2$ is an integer multiple of $r$.
+
+\emph{Step 6: separated directions. Claim 4. Let $\mathcal I=\{8j:1\le j\le\frac p2\}$. Then $\sum_{i\in\mathcal I}G_{t,3\eps,S_i^{+2\eps}}[F]\le N_{t/2}(\bar B(0,2t))$.} For $i\in\mathcal I$ let $\mathcal G_i$ be a family of arcs of $Z$ for which the maximum in the definition of $G_{t,3\eps,S_i^{+2\eps}}[F]$ is attained. For different $i,i'\in\mathcal I$ directions in $S_i^{+2\eps}$ and $S_{i'}^{+2\eps}$ have distance at least $\frac{2\pi}p-\frac\pi p-4\eps\ge\frac\pi{2p}$, so the sine of the angle is at least $\frac1p$. Let $\sigma\in\mathcal G_i$ and $\sigma'\in\mathcal G_{i'}$. Each of them lies in a strip of half-width $3\eps t$ about a line. So $\sigma\cap\sigma'$ lies in a parallelogram of diameter at most $12p\eps t<\frac t{200}$.
+
+Let $\zeta$ be a component of $\sigma\cap\sigma'$; it is a point or an arc. An end point of $\zeta$ cannot be an inner point of both $\sigma$ and $\sigma'$, because $\sigma$ and $\sigma'$ would then agree near it. Neither $\zeta=\sigma$ nor $\zeta=\sigma'$ is possible, because the diameters of $\sigma$ and $\sigma'$ are at least $\frac t2$. It follows that $\zeta$ contains an end point of $\sigma$ and an end point of $\sigma'$: if $\zeta$ is an arc, its end points cannot both be end points of $\sigma$, because then $\zeta=\sigma$, and the same holds for $\sigma'$; if $\zeta$ is a point and an end point of $\sigma$ but an inner point of $\sigma'$, then $\sigma\cap\sigma'$ contains an arc at $\zeta$, which is impossible. So every component of $\sigma\cap\sigma'$ is a part of $\sigma$ that contains an end point of $\sigma$ and has diameter less than $\frac t{200}$.
+
+For $\sigma\in\bigcup_i\mathcal G_i$ with end points $x,y$ let $x^*$ be the first point on $\sigma$, seen from $x$, at distance $\frac t{100}$ from $x$, let $y^*$ be the first point, seen from $y$, at distance $\frac t{100}$ from $y$, and let $\sigma^*$ be the part of $\sigma$ between $x^*$ and $y^*$. By the last paragraph $\sigma^*$ is disjoint from all $\sigma'$ in the other families. So all arcs $\sigma^*$ are pairwise non-overlapping. Moreover $|x^*-y^*|\ge(1-3\eps)t-\frac t{50}\ge\frac t2$ and $|x^*|\le2t$. So each $\sigma^*$ contains a $\frac t2$-arc with start in $\bar B(0,2t)$. This proves Claim~4.
+
+The law of $F$ is invariant under the rotations about $0$, and these shift the direction $\vartheta$. So $\E G_{t,3\eps,S_i^{+2\eps}}[F]$ does not depend on $i$, and by Claim~4 and Lemma~\ref{lem:dens}(c), (a)
+\begin{equation}\label{eq:A12}
+\E G_{t,3\eps,S_i^{+2\eps}}[F]\le\frac2p\,\E N_{t/2}(\bar B(0,2t))\le\frac Cp\,t\Lambda_{t/2}\le\frac Cp\,t\Lambda_r .
+\end{equation}
+
+\emph{Step 7: conclusion.} By \eqref{eq:A10}, \eqref{eq:A11} and \eqref{eq:A12} there is a constant $C_5$ that depends only on $a,b$ such that
+\[
+t\Lambda_r\le C_5\Bigl(\frac1p\,t\Lambda_r+pL^{-1/2}\,tV_r+p\,t^{-4}\Bigr).
+\]
+We choose $p\ge2C_5$ and then $L\ge(2C_5p/\eta)^2$, and we get $\Lambda_r\le\eta V_r+2C_5p\,t^{-5}$. As $t\ge r\ge1$, this is the second alternative.
+\end{proof}
+
+\subsection{End of the proof}
+Let $\bar V_r=V_r+r^{-1}$. By Lemma~\ref{lem:rec1} there is $C_6\ge1$, which depends only on $a$ and $b$, such that for every even $K$ and all $r\ge r_0(K)$
+\begin{equation}\label{eq:A13}
+\bar V_{Kr}\le C_6\bigl(\Lambda_r+K^{-1/2}\bar V_r\bigr),
+\end{equation}
+because $r^{-4}\le r^{-3}\bar V_r\le K^{-1/2}\bar V_r$ for large $r$, and $(Kr)^{-1}\le K^{-1}\bar V_r$. Let $\eta=\frac1{8C_6}$ and $K_0=16C_6^2$, and let $K,\delta,C_\eta$ be as in Lemma~\ref{lem:rec2}. Then $C_6K^{-1/2}\le\frac14$. If $r\ge r_0$ with a large $r_0$, then $C_\eta r^{-4}\le\eta\bar V_r$, so $\Lambda_{Kr}\le(1-\delta)\Lambda_r$ or $\Lambda_r\le\frac1{4C_6}\bar V_r$. In both cases $\Lambda_{Kr}\le\Lambda_r$ by Lemma~\ref{lem:dens}(a).
+
+Let $\eps_*=\frac\delta{2C_6}$ and $\Phi_r=\Lambda_r+\eps_*\bar V_r$. We claim that $\Phi_{Kr}\le(1-\frac\delta2)\Phi_r$ for $r\ge r_0$. In the first case
+\[
+\Phi_{Kr}\le(1-\delta)\Lambda_r+\eps_*C_6\Lambda_r+\tfrac{\eps_*}4\bar V_r=(1-\tfrac\delta2)\Lambda_r+\tfrac{\eps_*}4\bar V_r\le(1-\tfrac\delta2)\Phi_r .
+\]
+In the second case $\Phi_{Kr}\le\Lambda_r+\eps_*(\frac14+\frac14)\bar V_r$. This is at most $(1-\frac\delta2)\Phi_r$ if $\frac\delta2\Lambda_r\le(\frac12-\frac\delta2)\eps_*\bar V_r$. As $\Lambda_r\le\frac1{4C_6}\bar V_r$, it is enough that $\frac\delta{8C_6}\le\frac{(1-\delta)\delta}{4C_6}$, and this is true.
+
+Let $c>0$ be defined by $K^{-c}=1-\frac\delta2$. By Lemma~\ref{lem:dens}(e) $\Phi_r\le C$ for all $r\ge1$. For $R\ge r_0$ write $R=K^jr$ with $r_0\le r<Kr_0$ and an integer $j\ge0$. Then $\eps_*V_R\le\Phi_R\le K^{-cj}\Phi_r\le CR^{-c}$. For $1\le R\le r_0$ we have $V_R\le C$. So $(\E M_R^2)^{1/2}=RV_R\le CR^{1-c}$ for all $R\ge1$. This proves Theorem~\ref{thm:arcs}. \qed
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{DRRV23}
+
+\bibitem[AB99]{AB99} M.~Aizenman, A.~Burchard, \emph{H\"older regularity and dimension bounds for random curves}, Duke Math.\ J.\ \textbf{99} (1999), no.~3, 419--453.
+
+\bibitem[Ale96]{Ale96} K.~S.~Alexander, \emph{Boundedness of level lines for two-dimensional random fields}, Ann.\ Probab.\ \textbf{24} (1996), no.~4, 1653--1674.
+
+\bibitem[AW09]{AW09} J.-M.~Aza\"is, M.~Wschebor, \emph{Level sets and extrema of random processes and fields}, John Wiley \& Sons, Hoboken, NJ, 2009.
+
+\bibitem[BG17]{BG17} V.~Beffara, D.~Gayet, \emph{Percolation of random nodal lines}, Publ.\ Math.\ Inst.\ Hautes \'Etudes Sci.\ \textbf{126} (2017), 131--176.
+
+\bibitem[BG26]{BG26} V.~Beffara, D.~Gayet, \emph{Percolation without FKG}, unrefereed preprint, arXiv:1710.10644v3, 2026.
+
+\bibitem[BMR20]{BMR20} D.~Beliaev, S.~Muirhead, A.~Rivera, \emph{A covariance formula for topological events of smooth Gaussian fields}, Ann.\ Probab.\ \textbf{48} (2020), no.~6, 2845--2893.
+
+\bibitem[BLPS01]{BLPS01} I.~Benjamini, R.~Lyons, Y.~Peres, O.~Schramm, \emph{Uniform spanning forests}, Ann.\ Probab.\ \textbf{29} (2001), no.~1, 1--65.
+
+\bibitem[Bor82]{Bor82} C.~Borell, \emph{Positivity improving operators and hypercontractivity}, Math.\ Z.\ \textbf{180} (1982), no.~3, 225--234.
+
+\bibitem[BK91]{BK91} R.~M.~Burton, M.~Keane, \emph{Topological and metric properties of infinite clusters in stationary two-dimensional site percolation}, Israel J.\ Math.\ \textbf{76} (1991), no.~3, 299--316.
+
+\bibitem[CK19]{CK19} J.~Chaika, A.~Krishnan, \emph{Stationary coalescing walks on the lattice}, Probab.\ Theory Related Fields \textbf{175} (2019), no.~3--4, 655--675.
+
+\bibitem[CDP15]{CDP15} W.-K.~Chen, N.~Dafnis, G.~Paouris, \emph{Improved H\"older and reverse H\"older inequalities for Gaussian random vectors}, Adv.\ Math.\ \textbf{280} (2015), 643--689.
+
+\bibitem[DRRV23]{DRRV23} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann.\ Probab.\ \textbf{51} (2023), no.~1, 228--276.
+
+\bibitem[HN01]{HN01} C.~D.~Howard, C.~M.~Newman, \emph{Geodesics and spanning trees for Euclidean first-passage percolation}, Ann.\ Probab.\ \textbf{29} (2001), no.~2, 577--623.
+
+\bibitem[Jan97]{Jan97} S.~Janson, \emph{Gaussian Hilbert spaces}, Cambridge Tracts in Mathematics, vol.~129, Cambridge University Press, Cambridge, 1997.
+
+\bibitem[KK26]{KK26} F.~R.~Klausen, N.~Kravitz, \emph{Half-plane non-coexistence without FKG}, unrefereed preprint, arXiv:2602.12261v2, 2026.
+
+\bibitem[Mui22]{Mui22} S.~Muirhead, \emph{Boundedness of the nodal domains of additive Gaussian fields}, Theory Probab.\ Math.\ Statist.\ \textbf{106} (2022), 143--155.
+
+\bibitem[MRV23]{MRV23} S.~Muirhead, A.~Rivera, H.~Vanneuville (with an appendix by L.~K\"ohler-Schindler), \emph{The phase transition for planar Gaussian percolation models without FKG}, Ann.\ Probab.\ \textbf{51} (2023), no.~5, 1785--1829.
+
+\bibitem[NS16]{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3, 205--278.
+
+\bibitem[Pit82]{Pit82} L.~D.~Pitt, \emph{Positively correlated normal variables are associated}, Ann.\ Probab.\ \textbf{10} (1982), no.~2, 496--499.
+
+\bibitem[Riv21]{Riv21} A.~Rivera, \emph{High-dimensional monochromatic random waves approximate the Bargmann--Fock field}, unrefereed preprint, HAL hal-03320870, 2021.
+
+\bibitem[RV19]{RV19} A.~Rivera, H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{55} (2019), no.~3, 1679--1711.
+
+\bibitem[Sev24]{Sev24} F.~Severo, \emph{Uniqueness of unbounded component for level sets of smooth Gaussian fields}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2024}, no.~11, 9002--9009.
+
+\bibitem[Tas16]{Tas16} V.~Tassion, \emph{Crossing probabilities for Voronoi percolation}, Ann.\ Probab.\ \textbf{44} (2016), no.~5, 3385--3398.
+
+\bibitem[Tim26]{Tim26} \'A.~Tim\'ar, \emph{Parabolic-hyperbolic dichotomy through half-plane coexistence}, unrefereed preprint, arXiv:2603.13642v2, 2026.
+
+\end{thebibliography}
+
+\end{document}

@@ -22,3 +22,11 @@ print("S_{1/z} = c^2: max relative error (far from flat) %.1e" % np.max((abs(S(k
 s = np.array([a, b, c]); i0 = np.argmin(abs(s), axis=0); i1 = np.argmax(abs(s), axis=0); q = s[i0, range(n)] / s[i1, range(n)]
 ang = np.arctan2(abs(q.imag), abs(q.real)); ok = (ang <= np.arctan(.5)) & (abs(q) > .003) & (ang > .01)
 print("min of S_K/S_C over angle <= arctan(1/2): %.4f (limit 7 for flat triples); min over all: %.4f; max |S_K| L^2 = %.2f" % (np.min((S(K) / curv**2)[ok]), np.min((S(K) / curv**2)[abs(q) > .003]), np.max(abs(S(K)) * L**2)))
+# (4) formula (7.4): with a+b = 1, a = p+it the shortest side, q = ab, X = Re q:  S_K = (4t^2/|q|^4)(7X^2-20Xt^2-t^2+12t^4), S_{1/z} = 4t^2/|q|^2;
+#     threshold angle arctan(1/4) of Lemma 8(b).
+p = rng.uniform(0, .5, n); t = rng.uniform(-1, 1, n); keep = ((1 - p)**2 + t**2 <= 1) & (p * p + t * t > 1e-4); p, t = p[keep], t[keep]
+a = p + 1j * t; b = 1 - a; q = a * b; X = q.real
+SK = abs(K(a))**2 + abs(K(b))**2 + 1 - abs(K(a) + K(b) - 1)**2; SC = abs(1 / a)**2 + abs(1 / b)**2 + 1 - abs(1 / a + 1 / b - 1)**2
+f = 4 * t**2 / abs(q)**4 * (7 * X**2 - 20 * X * t**2 - t**2 + 12 * t**4)
+print("(7.4): max |S_K - formula| |a|^2 = %.1e, S_{1/z}: %.1e" % (np.max(abs(SK - f) * abs(a)**2), np.max(abs(SC - 4 * t**2 / abs(q)**2) * abs(a)**2)))
+flat = (abs(t) <= p / 4) & (abs(t) > 1e-3 * p); print("min S_K/S_{1/z} for |t| <= p/4: %.3f" % np.min((f / (4 * t**2 / abs(q)**2))[flat]))

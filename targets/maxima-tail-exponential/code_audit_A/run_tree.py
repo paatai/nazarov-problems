@@ -11,8 +11,8 @@ import sys, itertools, math
 from tree import *
 import numpy as np
 
-def test(X2=900, K=1, J=2, bits=420, W=16, npt=40):
-    T = Tree(X2, K, J, bits=bits, W=W); X = T.Xf; t1, t2, dl = f(T.t1), f(T.t2), f(T.delta)
+def test(X2=900, K=1, J=2, bits=420, W=16, npt=40, spacing=20):
+    T = Tree(X2, K, J, bits=bits, W=W, spacing=spacing); X = T.Xf; t1, t2, dl = f(T.t1), f(T.t2), f(T.delta)
     print(f"X={X:.3f} K={K} J={J}: N={T.N} (lengths L_i/X), junctions/X={T.x}, delta/X^2={dl/X2:.3f}")
     yp = lambda x: .1/X*(2 - x/X); ym = lambda x: -1.1/X*(1 + (X + t2 - x)/(10*X))
     crests = [[]]
@@ -55,4 +55,4 @@ def test(X2=900, K=1, J=2, bits=420, W=16, npt=40):
         print(f"gen {gen} crest {c}: " + ' | '.join(out), flush=True)
 
 if __name__ == '__main__':
-    test(int(sys.argv[1]) if len(sys.argv) > 1 else 900, int(sys.argv[2]) if len(sys.argv) > 2 else 1)
+    test(int(sys.argv[1]) if len(sys.argv) > 1 else 900, int(sys.argv[2]) if len(sys.argv) > 2 else 1, spacing=float(sys.argv[3]) if len(sys.argv) > 3 else 20)

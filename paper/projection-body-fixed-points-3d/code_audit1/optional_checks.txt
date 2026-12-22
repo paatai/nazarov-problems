@@ -1,0 +1,5 @@
+1  d=4: 161 sets (up to 12 points) in a direct sum of dimensions <= 2: max|gap| = 0.0e+00;  99 others: min gap = 4.48e-02
+1  d=5: 26 sets (up to 12 points) in a direct sum of dimensions <= 2: max|gap| = 0.0e+00;  34 others: min gap = 1.53e-01
+2  min |n_2^..^n_d| / |det|^(d-2) = 1.000041 (>= 1);  min(|n_i.e| - |omega_L ^ ...|) = 2.8e-11 (>= 0)
+3  product type (2, 2) : c^3 M = Phi(N) error 1.2e-15; c h_K error 4.4e-16; law of A_1 = m' error 3.0e-15
+3  product type (2, 1, 1) : c^3 M = Phi(N) error 1.3e-15; c h_K error 4.4e-16; law of A_1 = m' error 4.6e-16

@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+
+Numerical evidence quoted in Section 7 of the paper. No proof depends on these files.
+
+| File | Content |
+|---|---|
+| `planar_nu.cpp`, `planar_nu.out` | nu_rho(T): mean number per unit area of the components of diameter at most rho of {g + T cos(y_1 + phi) = 0}, six values of T, 20500 windows of area 10^4 |
+| `sphere_reg.cpp`, `sphere_20.out`, `sphere_40.out`, `sphere_80.out` | joint samples of N_rho(f_n) and h_n for n = 20, 40, 80 |
+| `fit_b.py`, `fit_b.out` | fit of b_rho from the planar data and comparison with the sphere: `python3 fit_b.py planar_nu.out sphere_20.out sphere_40.out sphere_80.out` |
+| `check_order4.py`, `check_order4.out` | best constant for functionals in the chaos of order 4 on the sphere (Section 7.3) |
+
+`g++ -O2 -o planar_nu planar_nu.cpp && ./planar_nu 20500 1 planar_nu.out` (number of windows, seed, output file).

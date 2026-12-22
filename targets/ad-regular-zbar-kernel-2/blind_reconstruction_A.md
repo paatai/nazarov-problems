@@ -12,13 +12,15 @@ Protocol. From the target folder only `blind_statements_A.md` was read (md5 b208
 | Theorem B (conservation law; (a), (b), (c)) | **VALID** (complete proof) | invariance under C ↦ C + const, blow-up at Lebesgue points |
 | Theorem C (blow-up theorem) | **VALID** (complete proof, modulo the cited theorem of David and Semmes BWGL ⇒ UR and the existence of David's cubes) | h is a covariance: h_Q = −(3/π²)Cov_Q(u,C); martingale identity; curvature positivity of K for flat triples; compactness |
 | Theorem D (no piecewise C¹ limits) | **VALID** (complete proof) | (b) + blow-up at vertices |
-| Corollary E | **VALID** (complete proof, from C and D) | description of W(μ) for Huovinen's sets |
+| Corollary E | **VALID** (complete proof, from C and D); the name of the sets has to be corrected, see below | description of W(μ) |
 
-No correction of the statements is needed. Remarks:
+**One correction, of wording only.** The sets described in Corollary E (perpendicular segments) are not the sets of Huovinen's paper (Proc. Amer. Math. Soc. 129 (2001)). There all segments are horizontal: each segment is doubled by a small vertical shift, then it is subdivided and every second piece is removed. The hypothesis on W(μ) holds for both constructions (Section 8), so the corollary is true for both. All other statements are correct as they stand.
+
+Remarks:
 
 - Theorem B(b) holds at ν-almost every point at which ν has a tangent line measure; so it holds for every rectifiable reflectionless ν, not only for arcs (Section 4).
 - In Theorem D the constancy of h is used only to see that the pieces are straight segments of two perpendicular directions and that the density is constant. The vertices are excluded by (1) alone.
-- In Theorem C one cannot expect a limit ν that is itself not UR: the non-flat scales of μ may be very sparse, and then all elements of W(μ) are UR. The proof is therefore an estimate for μ, not for its limits.
+- If an AD-regular μ is not UR, W(μ) need not contain a measure that is not UR: the non-flat scales of μ may be very sparse (for the sets in Corollary E all elements of W(μ) are UR). So Theorem C cannot be reduced to the study of the limits alone. The proof below is an estimate for μ; the limits are used only in Lemma 10.
 
 **Route for Theorem C.** Let u_r, C_r be the mollified fields of μ. For a cube Q let F_Q, c_Q be their means and h_Q = −(3/π²)Cov_Q(u_r,C_r). (1) |h_Q| ≤ C for every AD-regular μ, by the conservation law. (2) The decomposition of a covariance over the children gives E_Q[h_{Q′}] = h_Q + (3/π²)E_Q[(F_{Q′}−F_Q)(c_{Q′}−c_Q)]. The increments of F are square summable, because T_K is bounded. So Σ|Δh|² ≤ C(1+(Σ|Δc|²)^{1/2}). (3) Σ|Δc|² is the energy of the Cauchy transform, i.e. a curvature integral. The symmetrisation of K is ≥ the squared Menger curvature for flat triples. Hence Σ|Δc|² ≤ C(1+Y), where Y is the (normalised) number of non-flat cubes. (4) If all reflectionless ν ∈ W(μ) with constant h are lines, then by compactness every non-flat cube has an increment of F or h that is ≥ η in its neighbourhood. So Y ≤ C(1+(1+Y)^{1/2}), Y ≤ C, and μ is UR by the bilateral weak geometric lemma.
 
@@ -119,7 +121,7 @@ The same proof works for every ν = θH¹|_F with a rectifiable set F, because t
 
 **(c)** Let S = {0 ≤ Re z < 1} and let 𝔪 = ν|_S, of mass D > 0. We have Σ_n1/(ζ−n) = π cot πζ (symmetric summation), Σ_n(ζ−n)^{−2} = π²/sin²πζ, and K(ζ) = 1/ζ − 2i(Im ζ)/ζ². So
 
-  C_ν(z) = π∫cot π(z−w)d𝔪(w)+const, u_ν(z) = π∫cot π(z−w)d𝔪(w) − 2πi·π∫Im(z−w)/sin²π(z−w)d𝔪(w)+const.
+  C_ν(z) = π∫cot π(z−w)d𝔪(w)+const, u_ν(z) = π∫cot π(z−w)d𝔪(w) − 2iπ²∫Im(z−w)/sin²π(z−w)d𝔪(w)+const.
 
 Both functions have the period 1. As Im z → ±∞, cot πz → ∓i and the second integral tends to 0 exponentially. So C_ν → C_± and u → u_± uniformly, C₊−C₋ = u₊−u₋ = −2πiD =: j. For a function f of period 1 and f ∈ L¹_loc with limits f_± and η(y) = 1 for |y| ≤ R, η = 0 for |y| ≥ R+1, test ∂̄f with ψ(Re z)η(Im z), where ψ ∈ C_c^∞(ℝ), Σ_nψ(·+n) = 1. As Σψ(·+n) = 1, the terms with ψ′ cancel, and for R → ∞
 
@@ -136,11 +138,11 @@ since j³ = (−2πiD)³ = 8π³iD³. So I = D³. If ν = θH¹ on a locally fin
 **Lemma 6.** Let ν be AD-regular with unbounded support, reflectionless, and supp ν ⊂ L for a line L. Then ν = DH¹|_L for a constant D > 0.
 
 *Proof.* By rotation and translation (K(e^{iβ}z) = e^{−3iβ}K(z)) let L = ℝ. Then ν = θ(t)dt with θ ∈ L^∞, θ ≥ 0. For z ∉ ℝ, K(z−t) = 1/(z−t)−2iy/(z−t)², y = Im z; so u_ν = C_ν+2iyC_ν′ and u = C+2iyC′−λ with C = C_ν. Here |yC′| ≤ ∫|y|θ(t)|z−t|^{−2}dt ≤ C, and yC′(t+iy) → 0 for almost every t as y → 0 (Lebesgue points; the kernel y/(z−t)² has integral 0 and is dominated by the Poisson kernel). The boundary functions C(·±iε) converge in L^p_loc(ℝ), p < ∞, to C_± = f∓πiθ, where f is real (principal value).
-Let φ ∈ C_c^∞(ℂ). Off ℝ the expression in (1) vanishes pointwise. Integrating by parts in {|y| > ε} and letting ε → 0,
+Let φ ∈ C_c^∞(ℂ). Off ℝ, Λ₁(u,C) = 0 pointwise, so there uC∂̄φ+½C²∂φ = ∂̄(uCφ)+½∂(C²φ). For a function G with compact support, ∫_{y>ε}∂̄G dA = −(i/2)∫_ℝG(t+iε)dt and ∫_{y>ε}∂G dA = (i/2)∫_ℝG(t+iε)dt, and in {y < −ε} the signs are opposite. Hence, with u = C−λ+2iyC′ and ε → 0,
 
-  0 = ⟨Λ₁(u,C),φ⟩ = lim (−i/2)... = −(i/2)∫_ℝφ{[uC−½C²]₊−[uC−½C²]₋}dt·(−1) up to the common factor, that is ∫_ℝφ{½C₊²−λC₊−½C₋²+λC₋}dt = ∫_ℝφ(C₊−C₋)(f−λ)dt = 0.
+  0 = ⟨Λ₁(u,C),φ⟩ = −lim∫_{|y|>ε}(uC∂̄φ+½C²∂φ)dA = (i/2)∫_ℝφ{(½C₊²−λC₊)−(½C₋²−λC₋)}dt = (i/2)∫_ℝφ(C₊−C₋)(f−λ)dt = π∫_ℝφθ(f−λ)dt.
 
-So θ(f−λ) = 0 almost everywhere; in particular λ is real. Consider g = (C−λ)² in the upper half-plane ℍ. Its boundary values (f−λ)²−π²θ²−2πiθ(f−λ) are real almost everywhere, and g(·+iε) converges to them in L¹_loc. So w = Im g is harmonic in ℍ, and w(·+iε) → 0 in L¹_loc(ℝ); by the interior estimate |∇w(t+iε)| ≤ Cε^{−1}⨍_{B(t+iε,ε/2)}|w| the odd reflection of w is harmonic in ℂ. By Lemma 1, ⨍_{B(0,R)∩ℍ}|g| ≤ C(1+log R)² for large R. So the reflected function is constant, hence w = 0. Then g is a real holomorphic function on ℍ, so it is constant, and C is constant on ℍ. Hence C₊ = f−πiθ is constant, θ = D almost everywhere, and D > 0. ∎
+So θ(f−λ) = 0 almost everywhere; in particular λ is real, because θ > 0 on a set of positive measure. Consider g = (C−λ)² in the upper half-plane ℍ. Its boundary values (f−λ)²−π²θ²−2πiθ(f−λ) are real almost everywhere, and g(·+iε) converges to them in L¹_loc. So w = Im g is harmonic in ℍ, and w(·+iε) → 0 in L¹_loc(ℝ); by the interior estimate |∇w(t+iε)| ≤ Cε^{−1}⨍_{B(t+iε,ε/2)}|w| the odd reflection of w is harmonic in ℂ. By Lemma 1, ⨍_{B(0,R)∩ℍ}|g| ≤ C(1+log R)² for large R. So the reflected function is constant, hence w = 0. Then g is a real holomorphic function on ℍ, so it is constant, and C is constant on ℍ. Hence C₊ = f−πiθ is constant, θ = D almost everywhere, and D > 0. ∎
 
 ## 6. Theorem D
 
@@ -161,7 +163,7 @@ and prove that μ is UR. This is Theorem C in the second formulation, and the fi
 
 ### 7.1 Cubes and mollified fields
 
-*David's cubes* (G. David; M. Christ). There are C₂ ≥ 1, γ ∈ (0,1) depending on C₀, and for every integer k with 2^{−k} ≤ diam E a partition 𝒟_k of E into Borel sets such that, with ℓ(Q) = 2^{−k} for Q ∈ 𝒟_k: (D1) cubes of different generations are nested or disjoint; (D2) C₂^{−1}ℓ(Q) ≤ μ(Q) ≤ C₂ℓ(Q), diam Q ≤ C₂ℓ(Q); (D3) μ{y ∈ Q : dist(y,E∖Q) ≤ tℓ(Q)} ≤ C₂t^γℓ(Q) for 0 < t ≤ 1. Let x_Q ∈ Q and B_Q = B(x_Q,4C₂ℓ(Q)).
+*David's cubes* (G. David; M. Christ; see David–Semmes, *Analysis of and on uniformly rectifiable sets*, 1993). There are C₂ ≥ 1, γ ∈ (0,1) depending on C₀, and for every integer k with 2^{−k} ≤ diam E a partition 𝒟_k of E into Borel sets such that, with ℓ(Q) = 2^{−k} for Q ∈ 𝒟_k: (D1) cubes of different generations are nested or disjoint; (D2) C₂^{−1}ℓ(Q) ≤ μ(Q) ≤ C₂ℓ(Q), diam Q ≤ C₂ℓ(Q); (D3) μ{y ∈ Q : dist(y,E∖Q) ≤ tℓ(Q)} ≤ C₂t^γℓ(Q) for 0 < t ≤ 1. Let x_Q ∈ Q and B_Q = B(x_Q,4C₂ℓ(Q)).
 
 Let φ ∈ C_c^∞(B(0,1)) be radial, φ ≥ 0, ∫φ = 1, φ_r(z) = r^{−2}φ(z/r). For r > 0 let C_r = C_μ*φ_r, u_r = u_μ*φ_r, μ_r = μ*φ_r. These are smooth functions, ∂̄C_r = πμ_r, ∂̄u_r = −∂C_r. For Q ∈ 𝒟 with ℓ(Q) ≥ r and a function g put
 
@@ -180,8 +182,8 @@ These are the conditional expectations of the function (y,v) ↦ g(y+rv) on E×B
 (d) E_Q|u_r−F_Q|² ≤ C.
 
 *Proof.* Let c̃ = C_μ(B_Q), F̃ = u_μ(B_Q), ℓ = ℓ(Q). We prove (b) first with c̃, F̃ in place of c_Q, F_Q; then ψ = 1 gives (a), and (a) gives (b).
-Let d(y) = dist(y,E∖Q) for y ∈ Q (d = ∞ if Q = E). By Lemma 1, |C_r−c̃|+|u_r−F̃| ≤ C(1+log(ℓ/r)) on the r-neighbourhood of Q. By (D3) the set Q_∂ = {y ∈ Q : d(y) ≤ 20r} has measure ≤ C(r/ℓ)^γℓ (≤ Cℓ if 20r > ℓ). So its contribution to the integrals over Q is ≤ CM_ψ(1+log(ℓ/r))²(r/ℓ)^γℓ ≤ CM_ψμ(Q).
-For y ∈ Q∖Q_∂ let ρ(y) = min(d(y),ℓ)/20 ≥ min(r,ℓ/20). By the covering lemma choose y_i ∈ Q∖Q_∂, ρ_i = ρ(y_i), such that the discs B(y_i,ρ_i/5) are disjoint and the discs B(y_i,ρ_i) cover Q∖Q_∂. As ρ is Lipschitz with constant 1/20, the discs B_i = B(y_i,4ρ_i) have bounded overlap, and B_i∩E ⊂ Q. Let χ_i ∈ C_c^∞(B(y_i,2ρ_i)), 0 ≤ χ_i ≤ 1, |∇χ_i| ≤ C/ρ_i, Σχ_i ≤ 1 on Q, Σχ_i = 1 on Q∖Q_∂. It remains to estimate the integrals with the weights χ_i(y).
+Let d(y) = dist(y,E∖Q) for y ∈ Q (d = ∞ if Q = E). By Lemma 1, |C_r−c̃|+|u_r−F̃| ≤ C(1+log(ℓ/r)) on the r-neighbourhood of Q. If ℓ ≤ 20r, this is ≤ C and there is nothing to prove; let ℓ > 20r. By (D3) the set Q_∂ = {y ∈ Q : d(y) ≤ 20r} has measure ≤ C(r/ℓ)^γℓ. So its contribution to the integrals over Q is ≤ CM_ψ(1+log(ℓ/r))²(r/ℓ)^γℓ ≤ CM_ψμ(Q).
+For y ∈ Q∖Q_∂ let ρ(y) = min(d(y),ℓ)/20 ≥ r. By the covering lemma choose y_i ∈ Q∖Q_∂, ρ_i = ρ(y_i), such that the discs B(y_i,ρ_i/5) are disjoint and the discs B(y_i,ρ_i) cover Q∖Q_∂. As ρ is Lipschitz with constant 1/20, the discs B_i = B(y_i,4ρ_i) have bounded overlap, and B_i∩E ⊂ Q. Let χ_i ∈ C_c^∞(B(y_i,2ρ_i)), 0 ≤ χ_i ≤ 1, |∇χ_i| ≤ C/ρ_i, Σχ_i ≤ 1 on Q, Σχ_i = 1 on Q∖Q_∂. It remains to estimate the integrals with the weights χ_i(y).
 Let c_i, F_i be the means of C_μ, u_μ over B_i, and let ψ_i = χ_iψ; ‖∇ψ_i‖_∞ ≤ CM_ψ/ρ_i. By (1.1) and partial integration
 
   2π∫ψ_i(u_r−F_i)(C_r−c_i)μ_rdA = −∫(u_r−F_i)(C_r−c_i)²∂̄ψ_i − ⅓∫(C_r−c_i)³∂ψ_i,
@@ -193,7 +195,7 @@ By Lemma 1(a) all these integrals are ≤ CM_ψρ_i in modulus. By Lemma 1(c), |
   |∫ψ_i(u_r−F̃)(C_r−c̃)μ_rdA| ≤ CM_ψρ_i(1+log(ℓ/ρ_i))²,
 
 and similar bounds for the other two integrals. The integral ∫ψ_i(z)g(z)μ_r(z)dA(z) = ∫∫ψ_i(y+rv)g(y+rv)φ(v)dA(v)dμ(y) differs from the one with χ_i(y)ψ(y+rv) by at most C(r/ρ_i)(1+log(ρ_i/r))²M_ψρ_i ≤ CM_ψρ_i, if we expand around F_i, c_i first (|C_r−c_i|+|u_r−F_i| ≤ C(1+log⁺(ρ_i/r)) on B(y_i,3ρ_i)). Finally Σ_iρ_i(1+log(ℓ/ρ_i))² ≤ CΣ_{n≥0}(1+n)²μ{y ∈ Q : d(y) ≤ C2^{−n}ℓ} ≤ CΣ_n(1+n)²2^{−nγ}ℓ ≤ Cμ(Q). This proves (b).
-(c) follows from (a) and Lemma 1(c). (d) For |v| ≤ 1, |(K*φ_r)(ζ+rv)−K(ζ)1_{|ζ|>4r}| ≤ Cr/(|ζ|+r)². So for y ∈ Q, u_r(y+rv) = ∫_{2B_Q,|y−w|>4r}K(y−w)dμ(w)+(a term with oscillation ≤ C on Q). The L²(μ)-norm of the integral is ≤ C₁μ(2B_Q)^{1/2}. ∎
+(c) follows from (a) and Lemma 1(c) (compare both discs with a common larger disc). (d) For |v| ≤ 1, |(K*φ_r)(ζ+rv)−K(ζ)1_{|ζ|>4r}| ≤ Cr/(|ζ|+r)². So for y ∈ Q, u_r(y+rv) = ∫_{2B_Q,|y−w|>4r}K(y−w)dμ(w)+(a term with oscillation ≤ C on Q). The L²(μ)-norm of the integral is ≤ C₁μ(2B_Q)^{1/2}. ∎
 
 ### 7.2 The martingale identity
 
@@ -211,15 +213,15 @@ As |h| ≤ C, E_Q|h_{Q′}−h_Q|² = E_Q|h_{Q′}|²−|h_Q|²−2Re(h̄_QE_Q[h
 
 ### 7.3 The energy of the Cauchy transform
 
-For distinct points x, y, w let a = x−y, b = y−w, c = w−x. For an odd kernel κ, the sum of κ(x₁−x₂)·conj κ(x₁−x₃) over the six orders of the points is
+For distinct points x, y, w let a = x−y, b = y−w, f = w−x. For an odd kernel κ, the sum of κ(x₁−x₂)·conj κ(x₁−x₃) over the six orders of the points is
 
-  S_κ = −2Re[κ(a)κ̄(b)+κ(b)κ̄(c)+κ(c)κ̄(a)] = |κ(a)|²+|κ(b)|²+|κ(c)|²−|κ(a)+κ(b)+κ(c)|².
+  S_κ = −2Re[κ(a)κ̄(b)+κ(b)κ̄(f)+κ(f)κ̄(a)] = |κ(a)|²+|κ(b)|²+|κ(f)|²−|κ(a)+κ(b)+κ(f)|².
 
 For κ = 1/z this is c(x,y,w)², the square of the Menger curvature (Melnikov). Let 𝓛 be the longest side.
 
 **Lemma 8.** (a) |S_K|+S_{1/z} ≤ C/𝓛². (b) If the angle between the lines through the shortest and through the longest side is ≤ arctan ¼, then S_K ≥ S_{1/z}.
 
-*Proof.* Both expressions are invariant under rotations and homogeneous of degree −2. So let a+b = 1, c = −1, |a| ≤ |b| ≤ 1; a = p+it. |b| ≤ 1 and |a| ≤ |b| give 0 ≤ p ≤ ½. Let q = ab = a−a², X = Re q = p(1−p)+t², e = 1−2p; Im q = te, e² = 1−4X+4t². Since 1/a+1/b−1 = (1−q)/q and |a|²+|b|² = 1−2p(1−p)+2t²,
+*Proof.* Both expressions are invariant under rotations and homogeneous of degree −2. So let f = −1, a+b = 1, |a| ≤ |b| ≤ 1; a = p+it. |b| ≤ 1 and |a| ≤ |b| give 0 ≤ p ≤ ½. Let q = ab = a−a², X = Re q = p(1−p)+t², e = 1−2p; Im q = te, e² = 1−4X+4t². Since 1/a+1/b−1 = (1−q)/q and |a|²+|b|² = 1−2p(1−p)+2t²,
 
   S_{1/z} = (|a|²+|b|²+|q|²−|1−q|²)/|q|² = (|a|²+|b|²−1+2X)/|q|² = 4t²/|q|².
 
@@ -231,7 +233,7 @@ and Im[d(q̄−q̄²)] = t[e²(1−2X)+2X−2X²+2t²e²]. With |q|² = X²+t²e
 
 (7.4) S_K = (4t²/|q|⁴)(7X²−20Xt²−t²+12t⁴).
 
-(a) |b| ≥ ½, so |q| ≥ |a|/2, |t| ≤ |a| ≤ 2|q|, |X| ≤ |q|; so |S_K| ≤ Ct²/|q|² ≤ C. (b) Let |t| ≤ p/4. As X ≥ p(1−p) ≥ p/2, t² ≤ p²/16 ≤ X²/4 and t² ≤ (p/16)·p ≤ X/16. So 7X²−20Xt²−t²+12t⁴−|q|² ≥ 6X²−20Xt²−2t² ≥ (6−5/4−1/2)X² ≥ 0. ∎
+(a) |b| ≥ ½, so |q| ≥ |a|/2, |t| ≤ |a| ≤ 2|q|, |X| ≤ |q|; so |S_K| ≤ Ct²/|q|² ≤ C. (b) Let |t| ≤ p/4. As X ≥ p(1−p) ≥ p/2, t² ≤ p²/16 ≤ X²/4, and t² ≤ p²/16 ≤ X/16 because p² ≤ p/2 ≤ X. So 7X²−20Xt²−t²+12t⁴−|q|² ≥ 6X²−20Xt²−2t² ≥ (6−5/4−1/2)X² ≥ 0. ∎
 
 *Flatness.* For x ∈ E, t > 0 let b(x,t) = inf_𝓵 t^{−1}[sup_{y∈E∩B(x,t)}dist(y,𝓵)+sup_{y∈𝓵∩B(x,t)}dist(y,E)] (𝓵 lines), t_k = 2^{−k}, and fix ε₀ > 0. For J ≥ 1 let
 
@@ -247,7 +249,7 @@ where the suprema are over x₀ ∈ E, 0 < R ≤ 8C₂diam E, and Σ(x₀,R,ρ) 
 
 Indeed the left side is the integral of κ(x−y)·conj κ(x−w) over |x−y| > ρ, |x−w| > ρ. The part with |y−w| ≤ ρ is O(∫∫_{|x−y|>ρ}ρ|x−y|^{−2}) = O(R), since there |x−w| ≥ ½|x−y|. The rest is symmetric.
 *β-numbers.* Let β(x,t)² = inf_𝓵 t^{−3}∫_{B(x,t)}dist(y,𝓵)²dμ(y), and let 𝓵_k(x) be a minimising line for t = t_k. We use three facts for t ≤ C diam E.
-(β1) dist(y,𝓵_k) ≤ Cβ(x,t_k)^{2/3}t_k for y ∈ E∩B(x,t_k/2): if this distance is s, then points of B(y,s/2) have distance ≥ s/2 from 𝓵_k, and μ(B(y,s/2)∩B(x,t_k)) ≥ cs.
+(β1) If β(x,t_k) is small, then dist(y,𝓵_k) ≤ Cβ(x,t_k)^{2/3}t_k for y ∈ E∩B(x,t_k/2): if min(dist(y,𝓵_k),t_k) = s, then points of B(y,s/2) have distance ≥ s/2 from 𝓵_k, and μ(B(y,s/2)∩B(x,t_k)) ≥ cs, so s³ ≤ Cβ(x,t_k)²t_k³; in particular s < t_k.
 (β2) The angle between 𝓵_k and 𝓵_{k+1} is ≤ C(β(x,t_k)+β(x,t_{k+1})): by AD-regularity there are discs of radius ct_k about x and about a point y′ ∈ E with c′t_k ≤ |x−y′| ≤ t_{k+1}/2, 4c ≤ c′; averaging over the two discs one finds in each of them a point whose distances from both lines are ≤ C(β(x,t_k)+β(x,t_{k+1}))t_k.
 (β3) β(x,t)² ≤ Ct^{−1}∫∫∫S_{1/z}dμ³ over the triples in B(x,t) with mutual distances ≥ c₃t. Choose y₁,y₂,y₃ ∈ E∩B(x,t/2) with mutual distances ≥ 4c₃t and let z_i ∈ E∩B(y_i,c₃t), 𝓵 the line z₁z₂. For w ∈ E∩B(x,t) at distance ≥ c₃t from z₁ and z₂, dist(w,𝓵) = ½c(w,z₁,z₂)|w−z₁||w−z₂| ≤ 2t²c(w,z₁,z₂). If |w−z₁| < c₃t, use the line z₂z₃: dist(w,𝓵) ≤ dist(w,z₂z₃)+Cdist(z₁,z₂z₃) ≤ Ct²(c(w,z₂,z₃)+c(z₁,z₂,z₃)); similarly for z₂. Square, integrate over w, and average over z₁,z₂,z₃.
 *The bad triples.* By (7.5), the L²-bound for T_K and Lemma 8, ∫∫∫_ΣS_{1/z} ≤ ∫∫∫_ΣS_K+C∫∫∫_{Σ∩𝓑}𝓛^{−2} ≤ CR+C∫∫∫_{Σ∩𝓑}𝓛^{−2}dμ³, where 𝓑 is the set of triples for which the angle in Lemma 8(b) is > φ₁ = arctan ¼. Let x be the common point of the shortest side [x,y] and the longest side [x,w], and let i ≤ j with t_{i+2} ≤ |x−w| < t_{i+1}, t_{j+2} ≤ |x−y| < t_{j+1}. Then 2ρ < t_j ≤ t_i ≤ 8R.
@@ -271,7 +273,7 @@ For Q ∈ 𝒟 and N ≥ 1 let Win_N(Q) be the set of all R ∈ 𝒟 with 2^{−
 (7.6) ∫Φu^nμ^ndA → 0, ∫Φu^nC^nμ^ndA → −(π²/3)h₀∫Φdν.
 
 Then Λ₁(u,C_ν) = 0 and Λ₂(u,C_ν−a) = −(2π³/3)h₀ν; so ν is reflectionless with constant h₀. By (H) and Lemma 6, ν = DH¹|_L with 0 ∈ L, and by the convergence of the supports b(x_n,s_n) → 0, a contradiction.
-Let Φ_n(z) = Φ((z−x_n)/s_n) and let k′ be a large integer. Let 𝓡 be the set of the cubes R with ℓ(R) = 2^{−k′}s_n that meet B(x_n,(A+1)s_n). For large n, 𝓡 ⊂ Win_n(Q_n), and Σ_{R∈𝓡}μ(R) ≤ C_As_n. The integrals in (7.6) are s_n^{−1}Σ_{R∈𝓡}μ(R)E_R[Φ_n(u_{r_n}−F_{Q_n})] and s_n^{−1}Σ_{R∈𝓡}μ(R)E_R[Φ_n(u_{r_n}−F_{Q_n})(C_{r_n}−c_{Q_n})]. Write Φ_n = Φ_n(x_R)+ψ_R; then M_{ψ_R} ≤ C2^{−k′}‖∇Φ‖_∞ in Lemma 7 for R. We have |F_R−F_{Q_n}| ≤ 1/n and |c_R−c_{Q_n}| ≤ C_A(1+k′). So
+Let Φ_n(z) = Φ((z−x_n)/s_n) and let k′ be a large integer. Let 𝓡 be the set of the cubes R with ℓ(R) = 2^{−k′}s_n that meet B(x_n,(A+1)s_n). For large n, 𝓡 ⊂ Win_n(Q_n), and Σ_{R∈𝓡}μ(R) ≤ C_As_n. The integrals in (7.6) are s_n^{−1}Σ_{R∈𝓡}μ(R)E_R[Φ_n(u_{r_n}−F_{Q_n})] and s_n^{−1}Σ_{R∈𝓡}μ(R)E_R[Φ_n(u_{r_n}−F_{Q_n})(C_{r_n}−c_{Q_n})]. Write Φ_n = Φ_n(x_R)+ψ_R; then M_{ψ_R} ≤ C2^{−k′}‖∇Φ‖_∞ in Lemma 7 for R. We have |F_R−F_{Q_n}| ≤ 1/n and |c_R−c_{Q_n}| ≤ C_A(1+k′) by Lemma 7(a) and Lemma 1(c). So
 
   E_R[Φ_n(u−F_{Q_n})] = Φ_n(x_R)(F_R−F_{Q_n})+E_R[ψ_R(u−F_R)]+(F_R−F_{Q_n})E_R[ψ_R] = O(1/n)+O(2^{−k′}),
   E_R[Φ_n(u−F_{Q_n})(C−c_{Q_n})] = Φ_n(x_R)[−(π²/3)h_R+(F_R−F_{Q_n})(c_R−c_{Q_n})]+O((1+k′)2^{−k′})+O((1+k′)/n)
@@ -288,7 +290,7 @@ For a function g on 𝒟 let |∂g_S|² = Σ|g_{S′}−g_S|² over the children
 
 ### 7.6 End of the proof
 
-Let 0 < ε₀ ≤ ε₁ and take N, η, κ₀ from Lemma 10. C_N denotes constants depending on N, η, κ₀ and C₀, C₁. Let x₀ ∈ E, R ≤ κ₁diam E with a small κ₁ = κ₁(N,κ₀), J ≥ 1, and r = 2^{−2N−10}κ₀2^{−J}R. Let 𝒫 be the set of the cubes P with ℓ(P) = 2^{N_1}R′, where R′ ∈ [8R,16R) is a power of 2, N₁ = N+10, that have distance ≤ ℓ(P) from B(x₀,R). The number of these cubes is ≤ C. If x ∈ B(x₀,R), 2^{−J}R ≤ t_k ≤ 8R, b(x,t_k) > ε₀ and x ∈ Q ∈ 𝒟_k, then all cubes of Win_N(Q) are contained in ∪𝒫 and lie at most J₁ := J+2N+20 generations below 𝒫, and by Lemma 10 two of them satisfy |F_{R₁}−F_{R₂}|+|h_{R₁}−h_{R₂}| ≥ η. We connect R₁ and R₂ with their ancestors R₁*, R₂* of side 2^Nℓ(Q), which satisfy dist(R₁*,R₂*) ≤ Cℓ(R₁*). Each cube S belongs to at most C_N of the windows. So by Lemma 11 (for g = F and g = h; the hypothesis on 𝒫 holds by Lemma 7), (7.1), (7.3) and μ(S′) ≥ cμ(S) for children,
+Let 0 < ε₀ ≤ ε₁ and take N, η, κ₀ from Lemma 10. The property in Lemma 10 remains true if N is increased, so we may assume 2^N ≥ C₂. C_N denotes constants depending on N, η, κ₀ and C₀, C₁. Let x₀ ∈ E, R ≤ κ₁diam E with κ₁ = 2^{−N−14}κ₀, J ≥ 1, and r = 2^{−2N−10}κ₀2^{−J}R. Let 𝒫 be the set of the cubes P with ℓ(P) = 2^{N_1}R′, where R′ ∈ [8R,16R) is a power of 2, N₁ = N+10, that have distance ≤ ℓ(P) from B(x₀,R). The number of these cubes is ≤ C. If x ∈ B(x₀,R), 2^{−J}R ≤ t_k ≤ 8R, b(x,t_k) > ε₀ and x ∈ Q ∈ 𝒟_k, then all cubes of Win_N(Q) are contained in ∪𝒫 and lie at most J₁ := J+2N+20 generations below 𝒫, and by Lemma 10 two of them satisfy |F_{R₁}−F_{R₂}|+|h_{R₁}−h_{R₂}| ≥ η. We connect R₁ and R₂ with their ancestors R₁*, R₂* of side 2^Nℓ(Q), which satisfy dist(R₁*,R₂*) ≤ Cℓ(R₁*). Each cube S belongs to at most C_N of the windows. So by Lemma 11 (for g = F and g = h; the hypothesis on 𝒫 holds by Lemma 7), (7.1), (7.3) and μ(S′) ≥ cμ(S) for children,
 
   η²∫_{B(x₀,R)}#{k : 2^{−J}R ≤ t_k ≤ 8R, b(x,t_k) > ε₀}dμ(x) ≤ C_N[Σ_S(|∂F_S|²+|∂h_S|²)μ(S)+R] ≤ C_NΣ_{P∈𝒫}(1+V_{J₁}(P)^{1/2})μ(P)+C_NR.
 
@@ -296,32 +298,44 @@ By Lemma 9, V_{J₁}(P) ≤ C(1+Y_{J₁}) ≤ C_N(1+Y_J). So, if Y_J′ is the s
 
   ∫_{B(x₀,R)}#{k : t_k ≤ R, b(x,t_k) > ε₀}dμ(x) ≤ C(ε₀)R for all x₀ ∈ E, R ≤ diam E, 0 < ε₀ ≤ ε₁.
 
-Since b(x,t) ≤ 2b(x,t_k) for t_{k+1} ≤ t ≤ t_k, the set {(x,t) : b(x,t) > ε} is a Carleson set for every ε > 0. This is the *bilateral weak geometric lemma* (BWGL). By a theorem of David and Semmes (*Analysis of and on uniformly rectifiable sets*, Part I, Chapter 2), an AD-regular set with the BWGL is uniformly rectifiable. So μ is UR. **Theorem C is valid.** ∎
+Since b(x,t) ≤ 2b(x,t_k) for t_{k+1} ≤ t ≤ t_k, the set {(x,t) : b(x,t) > ε} is a Carleson set for every ε > 0. This is the *bilateral weak geometric lemma* (BWGL). By [David–Semmes, *Analysis of and on uniformly rectifiable sets*, Part I, Theorem 2.4] an AD-regular set is uniformly rectifiable if and only if it satisfies the BWGL. So μ is UR. **Theorem C is valid.** ∎
 
 ## 8. Corollary E
 
 Let every ν ∈ W(μ) have the property of Theorem D, and let T_K be bounded on L²(μ). If μ were not UR, Theorem C would give a reflectionless ν ∈ W(μ) with constant h whose support is not contained in a line; by Theorem D it is a line, a contradiction. An AD-regular UR set is rectifiable, so it is not purely unrectifiable.
 
-**Huovinen's sets.** Let l_k be the length of the segments of stage k, l_k = l_{k−1}/N_k, let 𝒮_k be the set of these segments, and E_k = ∪𝒮_k. The total length H¹(E_k) = l₀ does not change, and H¹|_{E_k} converges weakly to a measure μ that gives the mass l_k to the descendants of every S ∈ 𝒮_k, since for a Lipschitz function f the integrals over E_k and E_{k+1} differ by ≤ Cl_{k+1}l₀Lip(f). The descendants of S lie within distance l_{k+1} of S if N_j ≥ 2. Segments of 𝒮_k with the same parent are parallel at distances that are multiples of l_k; segments with different parents have a distance ≥ cl_{k−1} for large k. So for x ∈ E = supp μ and l_k ≤ s < l_{k−1} the disc B(x,s) meets the descendants of at most C(1+s/l_k) segments of 𝒮_k, and it contains the descendants of at least c·s/l_k of them if s ≥ Cl_k, and a piece of mass ≥ cl_k if s < Cl_k. So μ is AD-regular.
+**The sets with perpendicular segments** (as described in the statement). Let l_k be the length of the segments of stage k, l_k = l_{k−1}/N_k, let 𝒮_k be the set of these segments, and E_k = ∪𝒮_k. The total length H¹(E_k) = l₀ does not change, and H¹|_{E_k} converges weakly to a measure μ that gives the mass l_k to the descendants of every S ∈ 𝒮_k, since for a Lipschitz function f the integrals over E_k and E_{k+1} differ by ≤ Cl_{k+1}l₀Lip(f). The descendants of S lie within distance l_{k+1} of S if N_j ≥ 2. Segments of 𝒮_k with the same parent are parallel at distances that are multiples of l_k; segments with different parents have a distance ≥ cl_{k−1} for large k. So for x ∈ E = supp μ and l_k ≤ s < l_{k−1} the disc B(x,s) meets the descendants of at most C(1+s/l_k) segments of 𝒮_k, and it contains the descendants of at least c·s/l_k of them if s ≥ Cl_k, and a piece of mass ≥ cl_k if s < Cl_k. So μ is AD-regular.
 Let x_n ∈ E, s_n → 0 and μ_{x_n,s_n} → ν. Choose k = k(n) with l_k ≤ s_n < l_{k−1}, and pass to a subsequence with s_n/l_k → 𝒜 ∈ [1,∞], l_{k−1}/s_n → 𝒷 ∈ [1,∞]. As N_k = (s_n/l_k)(l_{k−1}/s_n) → ∞, at least one of the limits is ∞. Let S_n ∈ 𝒮_{k−1} be the segment whose descendants contain x_n.
 – 𝒜 = 𝒷 = ∞: in the scale s_n, S_n has length → ∞, its children have length → 0 and constant density along S_n, and all other segments of 𝒮_{k−1} are at distance → ∞. So ν is H¹ on a line or on a half-line.
 – 𝒜 < ∞: the children of S_n become segments of length 1/𝒜 at the distances m/𝒜 (m ∈ ℤ) from each other, perpendicular to a line and centred on it; their number tends to ∞ on at least one side; the grandchildren have length → 0. So ν is H¹ on such an array, infinite in one or in both directions.
 – 𝒷 < ∞: the same with S_n and its siblings (their number N_{k−1} → ∞): an array of segments of length 𝒷 at distance 𝒷.
-In all cases supp ν is a closed locally finite union of disjoint segments, half-lines or lines. It is locally a C¹ arc off the set of the endpoints, which is closed and discrete. **Corollary E is valid.** ∎
+In all cases supp ν is a closed locally finite union of disjoint segments, half-lines or lines. It is locally a C¹ arc off the set of the endpoints, which is closed and discrete.
+
+**Huovinen's sets** (Proc. Amer. Math. Soc. 129 (2001), 3345–3351). I₀ = {[0,1]}; for odd n, I_n consists of the segments J and J+iδ_n, J ∈ I_{n−1}, where δ_n = λ_{n−1}/m_n and λ_n is the length of the segments in I_n; for even n every J ∈ I_{n−1} is replaced by the right halves of its m_n equal parts, so λ_n = λ_{n−1}/(2m_n), with gaps of length λ_n. The m_n increase rapidly (m_{n+1} > m_n², in particular), and μ is the limit of ½H¹ (n odd) and H¹ (n even) on the union of I_n; it is AD-regular. The characteristic lengths are strongly separated: for odd n, λ_{n+1}/δ_n = m_n/(2m_{n+1}) → 0 and δ_{n+2}/λ_{n+1} = 1/m_{n+2} → 0. Let s_k → 0. After passing to a subsequence there are four cases. If s_k ~ δ_n (n odd), the limit is ½H¹ on two parallel lines or on two parallel half-lines. If s_k ~ λ_n (n even), it is H¹ on a periodic row of intervals on one line, with gaps of the same length, infinite in one or in both directions. If s_k lies strictly between these lengths (all ratios → 0 or ∞), it is ½H¹ or H¹ on a line or a half-line. So again supp ν is a closed locally finite union of disjoint segments, half-lines or lines, and the hypothesis holds. **Corollary E is valid.** ∎
 
 (Theorem D shows directly that none of the arrays is reflectionless with constant h: the endpoints of the segments are not allowed.)
 
 ## 9. Tests on special cases
 
 - *Constants.* For a line, h_Q = −(3/π²)(−πiD)²e^{−4iα}E[m²] = D²e^{−4iα} with E[m²] = 1/3; this agrees with Lemma 4, with Theorem B(b) and with D³ in Theorem B(c).
-- *Array of unit segments* {m}×[−½,½], density 1 (the limit in Huovinen's construction). D = 1, α = π/2, e^{−4iα} = 1, θ = 1: the mean of θ²e^{−4iα} is 1 = D². So Theorem B(c) alone does not exclude this array, and h could be constant. It is excluded by the endpoints (Theorem D (ii)).
+- *Array of unit segments* {m}×[−½,½], density 1 (a limit in the construction with perpendicular segments). D = 1, α = π/2, e^{−4iα} = 1, θ = 1: the mean of θ²e^{−4iα} is 1 = D². So Theorem B(c) alone does not exclude this array, and h could be constant. It is excluded by the endpoints (Theorem D (ii)).
 - *Circles.* For μ_* the bracket Λ₂ is −(2π³/3)hμ_* with h = e^{−4iα}, α = arg z+π/2, whose integral over each circle is 0. This is consistent with ∫u_rC_rμ_rdA = 0, which holds for every compactly supported μ by (1.1) (the integrals of ∂̄(u_rC_r²) and ∂(C_r³) vanish).
 - *Sharpness of Lemma 8(b).* For s = |a| → 0 and angle φ, S_K/S_{1/z} → 7cos²φ−sin²φ: 7 for flat triples and −1 for φ = π/2. So K has no global positivity, and the number of non-flat cubes must appear in Lemma 9.
 
-## 10. Numerical checks
+## 10. Numerical checks (evidence only; no proof depends on them)
 
-To be added.
+Files in `code_blind_A/`, one process at a time, low priority.
 
-## 11. Literature
+1. `circles.py`, output `circles.out`. Direct quadrature. (2.1), the vanishing inside, and (2.3) for 200 random circles and points: relative errors ≤ 5·10^{−16}, 8·10^{−17}, 2·10^{−12}. For μ_* (40 circles) the principal value at random points of the circles 0,…,11 is ≤ 1.3·10^{−11}; the largest single term is π. For 300 random families of 8 circles the principal value agrees with z^{−3}[Σ_{j>i}m_j(r_i²−2r_j²)−½m_ir_i²] up to 4·10^{−13}/r_i.
+2. `symmetrization.py`, output `symmetrization.out`. 4·10⁵ random triples with side ratios down to 10^{−3}: the permutation identities, S_{1/z} = c(x,y,w)², and (7.4) hold up to rounding errors; min S_K/S_{1/z} = 5.7 for |t| ≤ p/4 (Lemma 8(b) claims ≥ 1); max|S_K|𝓛² = 7.7. Also the sum of K(x₁−x₂)/(x₁−x₃) over the six orders is 0; this is the algebraic form of ∫u_rC_rμ_rdA = 0.
+3. `covariance.py`, output `covariance.out` (Gaussian mollifier). |∫u_rC_rdμ_r| ≤ 4·10^{−4}∫|u_rC_r|dμ_r for a random discrete measure. On a segment with density 1.7 and direction 0.6, h_Q near the centre is −1.998−1.831i; the value for the full line is D²e^{−4iα} = −2.131−1.952i (the difference is the influence of the ends and of the finite r). For the four corner Cantor set and for the set of perpendicular segments with N = 4, sup_Q|h_Q| stays below 0.06 and 0.55, while Var(C_r) grows by 0.50 and by 2.5 per generation.
+4. `covariance_deep.py`, output `covariance_deep.out`. For the perpendicular segments with 4, 5, 6 generations, max|h_Q| over all cubes is 0.505, 0.545, 0.548 (attained at the central generations); this is the saturation predicted by Lemma 7.
 
-To be added after the search.
+## 11. Literature (after the first version, 03:22–03:26 PT)
+
+- B. Jaye, F. Nazarov, *Three revolutions in the kernel are worse than one*, arXiv:1307.3678 (read). It contains the field of a circle (2.1) and the vanishing inside (proof of their Lemma 3.1), and the consequence that the area measure of a disc is reflectionless. Their purely unrectifiable measure with bounded T_K is not AD-regular, and they say that they could not construct an AD-regular one. Theorem A (circles), the bracket (2), the function h, and Theorems C and D are not in this paper.
+- P. Huovinen, *A nicely behaved singular integral on a purely unrectifiable set*, Proc. Amer. Math. Soc. 129 (2001), 3345–3351. The publisher's file could not be downloaded; the construction in Section 8 is quoted from the text of the paper as displayed by a search engine. The kernel there is Re z/|z|²−(Re z)³/|z|⁴, not K. According to Jaye and Nazarov, Huovinen's thesis (1997) proves for K: if the lower density is positive and finite and the principal value exists almost everywhere, then the measure is rectifiable. This concerns principal values, not L²-boundedness.
+- Related method: B. Jaye, F. Nazarov, *Reflectionless measures and the Mattila–Melnikov–Verdera uniform rectifiability theorem*, arXiv:1307.1156, and *Reflectionless measures for Calderón–Zygmund operators* I, II, arXiv:1409.8556, 1507.08329 (abstracts only). The scheme "bounded operator, blow-up, reflectionless measure" is theirs. The additional property "constant h" and the covariance argument were not found.
+- Imported theorems, checked in secondary sources: BWGL ⇔ UR is [David–Semmes 1993, Part I, Theorem 2.4]; the cubes (D1)–(D3) with ratio ½ and small boundaries are in the same book and in M. Christ's paper on the T(b) theorem.
+
+**Literature verdict.** (2.1) is known; Theorems A–D and Corollary E were not found in print. Only the papers named in the statements file and the abstracts above were looked at, so this is not a complete search. No text from a public copy of the repository was seen.

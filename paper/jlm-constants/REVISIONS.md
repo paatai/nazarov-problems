@@ -82,3 +82,23 @@ Curated by Paata Ivanisvili, \emph{Exact constants in the Jancovici--Lebowitz--M
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 7131acadc779e19bd5352fe584b6601a, `main.pdf` 996fec94738679a28d66f86b66d84341. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.0 (03:25 PT, 22 December 2026): the complete answer for all α in [1/2, 2]; draft, before the paper audits
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT, after N076 was recorded as solved. The text is new; version 1.1 (`main.tex` md5 7131acadc779e19bd5352fe584b6601a) is the basis for the question, the footnote on the hole constant, the variance proposition and a part of the credits.
+
+1. **Title.** Old: "Gaussian moderate deviations for the number of zeros of the Gaussian entire function". New: "The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function". Class `amsart`; the radius is called r, the function F.
+2. **New results.** Theorem 1.1 (the answer for every α ∈ [1/2, 2]), Theorem 1.2 (large deviation principle at α = 1, the rate function at 0 and at ∞), Theorem 1.4 and Corollary 1.5 (1 < α ≤ 2 and all scales between √r and r²), Theorem 1.6 (variational formula, rate of convergence), Theorem 1.7 (explicit bound).
+3. **Theorem 1.1 of version 1.1** (moderate deviations for √r ≪ t, t(log r)^15/r → 0) is now Theorem 1.3, in the full range √r ≪ t ≪ r and with another proof. Corollary 1.2 of version 1.1 is a part of Theorem 1.1. Sections 2.3–5 of version 1.1 (lemmas of Nazarov, Sodin and Volberg, decoupling lemma, long arcs and gaps) are dropped.
+4. **Proposition 2.4 of version 1.1** (variance) is now Proposition 5.1, with a direct proof and in the form Var n(r) = 2r⁴ Σ_j e^{−2jr²}(I_0 − I_1)(2jr²); the series and the two constants are the same as before, since d/dx (x e^{−x} I_1(x)) = x e^{−x}(I_0(x) − I_1(x)).
+5. **Removed sentences on what is open:**
+   - Section 1.3: "This paper does not determine the limit for 1 ≤ α ≤ 2. For 1 < α ≤ 2 it has been found since [N076]; for α = 1 see Section 6."
+   - Section 6.1: "We have not tried to reach the full range √R ≪ t_R ≪ R."
+   - Section 6.3, "The case α = 1": "For α = 1 (deviations of order R, speed R) the existence of lim R^{−1} log P{|n(R) − R²| > δR} remains open", and the heuristic formula, which is now Theorem 1.2(b).
+   - Section 6.4: the note added in version 1.1 and "this gives the limit for every α ∈ [1/2, 2] except α = 1".
+6. **Credits.** Added: Tsirelson 2019, Buckley–Feldheim, Sodin–Wennman–Yakir, Le Doussal–Etzioni–Horovitz, Buckley–Nishry–Peled–Sodin, Ghosh–Nishry 2019, Basu–Dembo–Feldheim–Zeitouni, Ai–Fang–Hou, Nishry–Yakir. Dropped with the sentences that used them: Döring–Eichelsbacher, Kiro–Nishry, Nazarov–Sodin 2012, Shirai, and the reference to the problem sheet N076. The attribution to Ghosh and Nishry is in the table and in two paragraphs of Section 1.3.
+7. Acknowledgments: the standard sentence, once.
+
+`paper/gef-deviations`: the sentence that excluded α = 1 had already been corrected there at 02:58 PT (version 2.3 of that paper, `main.tex` md5 82972c32fae2c8520e5f68fcd95e58d1); it was compared with Theorem 1.1 and is right. Nothing was changed there.
+
+md5: `main.tex` b6c28e3c86f8e0e4302d645790259c76, `main.pdf` da0174c8dd163d0d72834c284a3e8f27 (22 pages). Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sketch: variance of the number of nodal components for general ensembles (N094)
 
-22 December 2026, 03:35 PT. Constructor A. Not a proof.
+22 December 2026, 03:19 PT. Constructor A. Not a proof.
 
 **Question (Nazarov–Sodin 2016, §1.5.2).** Asymptotic formula, or a decent estimate, for the variance of the total number N(f_L) of nodal components of a tame ensemble on a closed manifold X of dimension m.
 

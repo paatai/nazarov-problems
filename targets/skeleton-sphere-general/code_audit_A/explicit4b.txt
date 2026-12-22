@@ -1,0 +1,16 @@
+a1..a4 = [(0.6644069049-0.4297964097j), (-0.6644069049+0.4297964097j), (0.6508126892+0.2854272901j), (-0.6508126892-0.2854272901j)]
+ tolerance 1e-09
+  5 critical points in the chart (and possibly infinity): 1 maxima
+  max    (-0.0000000000, -0.0000000000) U=-1.151292546456  eigenvalues -7.992, -0.008  
+  saddle (0.0000157230, 0.0315952184) U=-1.151294541476  eigenvalues -8, 0.01596  down:a4 down:a3 up:max1 up:infinity
+  saddle (-0.0000157230, -0.0315952184) U=-1.151294541476  eigenvalues -8, 0.01596  down:a4 down:a3 up:infinity up:max1
+  saddle (-0.6886348918, 0.0670189917) U=-2.160240382076  eigenvalues -17.1, 13.44  down:a2 down:a4 up:infinity up:infinity
+  saddle (0.6886348918, -0.0670189917) U=-2.160240382076  eigenvalues -17.1, 13.44  down:a3 down:a1 up:infinity up:infinity
+ tolerance 1e-12
+  5 critical points in the chart (and possibly infinity): 1 maxima
+  max    (-0.0000000000, -0.0000000000) U=-1.151292546456  eigenvalues -7.992, -0.008  
+  saddle (0.0000157230, 0.0315952184) U=-1.151294541476  eigenvalues -8, 0.01596  down:a4 down:a3 up:max1 up:infinity
+  saddle (-0.0000157230, -0.0315952184) U=-1.151294541476  eigenvalues -8, 0.01596  down:a4 down:a3 up:infinity up:max1
+  saddle (-0.6886348918, 0.0670189917) U=-2.160240382076  eigenvalues -17.1, 13.44  down:a2 down:a4 up:infinity up:infinity
+  saddle (0.6886348918, -0.0670189917) U=-2.160240382076  eigenvalues -17.1, 13.44  down:a3 down:a1 up:infinity up:infinity
+Tue Dec 22 03:19:25 AM PST 2026

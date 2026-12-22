@@ -8,10 +8,10 @@ Tuesday 22 December 2026. Read: `blind_statements_A.md` only. No other file of t
 
 | Claim | Verdict | Where |
 |---|---|---|
-| (a) unions of at most K arcs: log C(E,Λ) ≤ C (R/|E|) log(2K) | **VALID**, complete proof | Sections 2–4, Theorem 4.2 |
+| (a) unions of at most K arcs: log C(E,Λ) ≤ C (R/|E|) log(2K) | **VALID**, complete proof | Sections 2–4, Theorem 4.2 (self-contained; the Turán–Nazarov lemma is not used) |
 | (b) Λ in an interval of length N, E measurable: log C(E,Λ) ≤ C (R/|E|) log(2N) | **VALID**, complete proof | Section 5, Theorem 5.2 (uses (a) and the Turán–Nazarov lemma) |
 | (c) K = 1, R = 1: log C(E,Λ) ≥ c/ν for suitable arcs and Λ | **VALID**, complete proof | Section 6, Theorem 6.1 |
-| Is the factor log(2K) needed? (not a claim) | not decided; not needed for equally spaced arcs of equal length, for any Λ | Section 7 |
+| Is the factor log(2K) needed? (not a claim) | not for equally spaced arcs of equal length (proved), and not for very large K with |E| and R fixed (by the known general theorem); otherwise not decided | Sections 7 and 9 |
 
 **Route in four lines.** (1) The operator P_Λ1_SP_Λ minus |S| is Hilbert–Schmidt, so L²_Λ has at most 4R/|S| directions that are bad for a set S. (2) L²_Λ is invariant under translations. So some combination of n+1 ≈ 4R/|S| translates f(·+ks) has no bad part, and f satisfies on all of 𝕋 a difference equation of order n and step s with a small right side; its characteristic polynomial can be taken with unimodular roots. (3) This equation carries f from an arc to points at distance ≤ 8|E| at the cost exp(O((R/|E|) log(2K))), and so from E to a set of measure ≥ 4|E| that again is a union of at most K arcs. The costs for |E|, 4|E|, 16|E|, … form a geometric series. (4) For (b), most of the zeros of the polynomial are far from most of the arcs of length 1/N; this replaces E by a union of at most N arcs, and (a) applies.
 
@@ -135,13 +135,11 @@ For n ≥ 3 let p be a prime with n ≤ p < 2n (Bertrand; p is odd). Any n-eleme
 
 Since 4νn ≤ 4/(8πe³) < 1 and −log(4e^{−4}) = 4−2log2 > 2.6, C(E,Λ) ≥ 1/∫_E|f|² ≥ e^{2.6(n−1)}, and 2.6(n−1) ≥ 2.6(1/(8πe³ν)−2) ≥ 1/(400ν) for ν ≤ 1/2000 (8πe³ = 504.8…). ∎
 
-So for R = 1 and K = 1 the bound (R/|E|)·log(2K) in (a) cannot be improved except for the constant, if (a) holds. The proof also shows where the number 1/ν comes from: a Sidon set of n points fits into [0, 8n²], and n−1 vanishing moments make f small on an arc as long as the arc length times n² is a small multiple of n.
-
 So for R = 1 and K = 1 the order R/|E| in (a) is right. The proof also shows where 1/ν comes from: a Sidon set of n points fits into [0, 8n²], and n−1 vanishing moments make f small on an arc of length ν if νn is small.
 
 ## 7. Is the factor log(2K) needed?
 
-Not decided. I have neither a proof without the logarithm nor an example that needs it.
+Not decided in general. I have neither a proof without the logarithm for all K nor an example that needs it. For very large K see also the last item of Section 9.
 
 **It is not needed for equally spaced arcs of equal length, for any Λ.** Let E = {t : Kt mod 1 ∈ I} with an arc I, |I| = ν. Write f = Σ_{j=0}^{K−1}f_j, where f_j has its spectrum in Λ∩(j+Kℤ). The spectrum of 1_E is in Kℤ, so ∫_Ef_i f̄_j = 0 for i ≠ j. Also f_j(t) = e(jt)g_j(Kt), where g_j has its spectrum in {(λ−j)/K : λ ∈ Λ, λ ≡ j mod K}; for this set each difference r ≠ 0 also occurs at most R times. Since ∫_E|f_j|² = ∫_I|g_j|² and ‖f_j‖ = ‖g_j‖, Theorem 4.2 with K = 1 gives log C(E,Λ) ≤ C·R/ν.
 
@@ -152,19 +150,26 @@ Not decided. I have neither a proof without the logarithm nor an example that ne
 - **Extreme cases.** K = 1: Theorem 4.2 gives log C ≤ C·R/ν, which matches (c). Λ = {0,…,m} (R = m) and an arc of length ν: log C is about 2m log(1/ν) for small ν, which is less than Cm/ν. E = 𝕋: trivial. |E| close to 1: one or two steps of Proposition 4.1. N = 1: only the second case of Theorem 5.2 and E = 𝕋 occur.
 - **Dependence of the sets on f.** F′, S, O and s in Section 4 depend only on E, K and R; only Q and h depend on f. In Section 5, F depends on f, which is harmless because Theorem 4.2 is uniform over all unions of at most N arcs of measure ≥ ν/4.
 - **Numerical control of the two key inequalities** (random data, outside the repository): |Q(w)| ≤ 8ⁿ|P(w)| in 4000 trials with n ≤ 11, and Lemma 3.2 in 3000 trials with n ≤ 7; no violation.
+- **End-to-end control of Lemma 3.1** (60 digits, outside the repository): F = [0,ν) with 1/ν = 4, 8, 12, 16, 20; Λ a Golomb ruler with 10 marks or a greedy set with 14 points (R = 1); f the extremal function for F; n = dim W(S) (from 2 to 7) and s = ν/(4n). The inequalities (3.1), ‖h‖ ≤ 8ⁿ‖g‖ and dim W ≤ 4R(1−μ)/μ held in all 10 cases. Example: for 1/ν = 20 and the greedy set, ∫_F|f|² = 8.3·10^{−15}‖f‖², and the combination g of 7 translates has ‖g‖ = 1.5·10^{−7}‖f‖ on all of 𝕋; the bound (3.1) is 4.7·10^{−6}‖f‖.
+- **Several arcs** (evidence only): for 16 random unions of K arcs for each K = 2, 3, 5, 8 (1/ν = 10, 20; three sets Λ with R = 1), log C never exceeded its value for one arc of the same measure. Random unions are not extremal, so this says little about the factor log(2K).
 - **Numerical size of log C for one arc and R = 1** (evidence only; smallest eigenvalues of the matrices (sin πν(λ−λ′)/π(λ−λ′)) in high precision):
 
 | Λ | 1/ν | largest ν·log C over the sets tried |
 |---|---|---|
 | subsets of the sets A_p of Section 6, 3 ≤ n ≤ 32 | 10, 20, 40, 80, 160 | 0.36, 0.41, 0.43, 0.42, 0.43 |
 | optimal Golomb rulers with 8 to 11 (1/ν = 40) and 9 to 16 (1/ν = 80) marks | 40, 80 | 0.97, 0.84 |
-| greedy search from {0,1,4}: add the integer that increases C most and keeps R = 1 (21 and 25 points) | 20, 40 | 1.63, 1.44 |
+| greedy search from {0,1,4}: among the candidates in a window (±400; ±600 partly at random), add the integer that increases C most and keeps R = 1; up to 21 and 25 points | 20, 40 | 1.63, 1.44 |
 
-  In the greedy search the last eight added points changed ν·log C by at most 0.01 in total for 1/ν = 20. For the example of Theorem 6.1, log C is 30.2 for 1/ν = 2000 (n = 3) and 77.1 for 1/ν = 4000 (n = 7); the theorem guarantees 5 and 10.
+  In the greedy search the values level off: the last seven points (14 to 21) add 0.010 to ν·log C for 1/ν = 20, and the last four points (21 to 25) add 0.003 for 1/ν = 40. For the example of Theorem 6.1, log C is 30.2 for 1/ν = 2000 (n = 3) and 77.1 for 1/ν = 4000 (n = 7); the theorem guarantees 5 and 10.
 
 ## 9. Literature
 
-Not searched yet.
+Searches: 22 December 2026, 03:21–03:23 PT, after Sections 2–6 had been saved. No result showed text of this project, and no public copy of it was opened.
+
+- **The known general theorem.** F. L. Nazarov, *Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type*, Algebra i Analiz 5 (1993), no. 4, 3–66 (English: St. Petersburg Math. J. 5 (1994), 663–717), Theorem 3.6: for every ε > 0, C(E,Λ) ≤ exp(D(ε,R(Λ))/|E|^{2+ε}) for all measurable E with |E| > 0. I could not open the original (the journal site did not answer), so I took the statement from two quotations: arXiv:1310.7542, Section 2.3 (there with D(ε,R)), and O. Kovrijkine's thesis (Caltech, 2000), Introduction, which gives the number 3.6. Both have the same hypothesis R(Λ) < ∞. For Hadamard lacunary Λ the first source also quotes a bound exp(C log^{10}(2/|E|)) from a 1995 preprint of the same author. This is a smaller class of sets.
+- **Comparison.** (a) and (b) need the extra structure (K arcs, or a spectrum in an interval of length N) and give the first power of 1/|E| up to a logarithm, with a linear dependence on R. I found neither statement in the sources seen. I also found no theorem that contains (a) for one arc with the bound exp(C R/|E|). The searches were short, so this is "not found", not "new".
+- **Attribution of the method.** Lemma 2.1 is Zygmund's argument in its Hilbert–Schmidt form. The use of almost linearly dependent small shifts (Lemma 3.1) is the technique of Chapter III of Nazarov's paper; it is explained in arXiv:1310.7542, Sections 2.6 and 3, with an approximation by exponential polynomials and a spreading lemma. There the constants have the form (Cn)^{2n}, because all small shifts and a differential equation are used. Here one fixed step and a difference equation give Cⁿ; this removes a further factor log(R/|E|) and gives C·R/|E| for one arc. The growth step for unions of arcs (costs in a geometric series) and the passage to arcs in Lemma 5.1 were found here; I do not know whether they are new.
+- **Consequence for the question about log(2K).** By the general theorem, (a) can be replaced by log C(E,Λ) ≤ min{C(R/|E|)log(2K), D(ε,R)|E|^{−2−ε}}. So for fixed |E| and R the constant stays bounded as K → ∞, and the factor log(2K) is not the right order when log K is much larger than |E|^{−1−ε}. The same holds for log(2N) in (b). For smaller K the question stays open here. (This point rests on the quoted theorem, not on Sections 2–6.)
 
 ## 10. Versions
 

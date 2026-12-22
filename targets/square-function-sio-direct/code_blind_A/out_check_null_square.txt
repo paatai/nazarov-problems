@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 ratios for the kernels (i), (ii), (iii); (iii) has to grow with the number of scales
   segment                  N =   64 : 0.007 0.011 0.258   (int R^2 = 3.01, Lambda^2 = 4.50)
   segment                  N =  256 : 0.007 0.011 0.393   (int R^2 = 3.21, Lambda^2 = 4.50)

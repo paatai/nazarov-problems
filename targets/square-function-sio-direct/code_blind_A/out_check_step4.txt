@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+(1) max |F1 + F2 - psi f| = 2.9e-13
+(2) telescoping error = 2.8e-17
+(3) sup |m_l * E|, l = 0..8: 4.2e-06 1.1e-07 1.5e-09 1.0e-11 3.1e-14 1.1e-16 3.4e-17 1.8e-17 1.7e-17 ; reconstruction error 2.2e-16

@@ -1,661 +1,1018 @@
-\documentclass[11pt]{article}
+\documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage[margin=0.9in]{geometry}
-\usepackage{enumitem}
-\usepackage[hidelinks]{hyperref}
-\hypersetup{
-  pdftitle={Gaussian moderate deviations for the number of zeros of the Gaussian entire function},
-  pdfauthor={Curated by Paata Ivanisvili},
-  pdfsubject={},
-  pdfkeywords={},
-  pdfcreator={},
-  pdfproducer={}
-}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The exact constants in the Jancovici-Lebowitz-Manificat law for the zeros of the Gaussian entire function},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\relax\fi
 
 \newtheorem{theorem}{Theorem}[section]
-\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
-\theoremstyle{definition}
-\newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
 
-\setlist{itemsep=2pt,topsep=4pt}
-
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \newcommand{\Prob}{\mathbb{P}}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\D}{\mathbb{D}}
-\newcommand{\T}{\mathbb{T}}
-\newcommand{\Rset}{\mathbb{R}}
 \newcommand{\eps}{\varepsilon}
-\newcommand{\dA}{\,\mathrm{d}A}
+\newcommand{\dA}{\,dA}
 \newcommand{\one}{\mathbf{1}}
+\newcommand{\nn}{\mathbf{n}}
+\newcommand{\cX}{\mathcal{X}}
+\newcommand{\cK}{\mathcal{K}}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\hF}{\widehat F}
 \DeclareMathOperator{\Var}{Var}
-
-\title{Gaussian moderate deviations for the number of zeros\\ of the Gaussian entire function}
-\author{Curated by Paata Ivanisvili}
-\date{Version 1.1, 22 December 2026}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
 
 \begin{document}
-\maketitle
+
+\title[Exact constants in the Jancovici--Lebowitz--Manificat law]{The exact constants in the Jancovici--Lebowitz--Manificat law\\ for the zeros of the Gaussian entire function}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.0, 22 December 2026}
+
+\subjclass[2020]{Primary 60F10; Secondary 30B20, 30C15, 60G15, 60G55}
+\keywords{Gaussian entire function, random zeros, large deviations, moderate deviations, Jancovici--Lebowitz--Manificat law, winding number, stationary Gaussian process, relative entropy}
 
 \begin{abstract}
-Let $n(R)$ be the number of zeros of the Gaussian entire function $f(z)=\sum_{k\ge0}\zeta_kz^k/\sqrt{k!}$ in the disk $\{|z|\le R\}$. Then $\E\, n(R)=R^2$ and $\Var n(R)=c_1R+O(R^{-1})$, where $c_1=\zeta(3/2)/(4\sqrt\pi)$. We prove that $n(R)$ satisfies Gaussian moderate deviations at every scale $t_R$ with $\sqrt R\ll t_R\ll R(\log R)^{-15}$: for every $x>0$,
-\[
-\frac{R}{t_R^2}\,\log\Prob\bigl\{n(R)-R^2>x\,t_R\bigr\}\longrightarrow-\frac{x^2}{2c_1}\qquad(R\to\infty),
-\]
-and the same holds for the lower tail. In particular, for $\frac12<\alpha<1$ and $\delta>0$,
-\[
-R^{1-2\alpha}\log\Prob\bigl\{|n(R)-R^2|>\delta R^\alpha\bigr\}\longrightarrow-\frac{\delta^2}{2c_1}=-\frac{2\sqrt\pi}{\zeta(3/2)}\,\delta^2 .
-\]
-This gives the exact constant in the Jancovici--Lebowitz--Manificat law in the moderate range, answers on this range a question of Nazarov and Sodin, and sharpens the bounds $\exp(-R^{2\alpha-1\pm\eps})$ of Nazarov, Sodin and Volberg. The proof decouples the increments of the argument of $f$ along arcs of length $(\log R)^3$ separated by gaps of length of order $\sqrt{\log R}$, and identifies the variance through the exact variance formula of Nazarov and Sodin.
+Let $n(r)$ be the number of zeros of the Gaussian entire function in the disc $\{|z|<r\}$. Nazarov and Sodin asked to show that $r^{-\phi(\alpha)}\log\Prob\{|n(r)-r^2|>\delta r^\alpha\}$ has a limit as $r\to\infty$ for all $\alpha\le2$ and $\delta>0$, and to find its value; here $\phi(\alpha)=2\alpha-1$ for $\frac12\le\alpha\le1$ and $\phi(\alpha)=3\alpha-2$ for $1\le\alpha\le2$. We prove that the limit exists for all these $\alpha$. It is $-\delta^2/(2c_1)$, $c_1=\zeta(3/2)/(4\sqrt\pi)$, for $\frac12<\alpha<1$, and $-\frac23\delta^3$ for $1<\alpha<2$. At the critical exponent $\alpha=1$ it is $-J(\delta)$, where $J$ is the rate function of a large deviation principle for $(n(r)-r^2)/r$ with speed $r$. This function is the Legendre transform of the limiting cumulant generating function of the winding number of a stationary Gaussian process on the line, and we also give a variational formula for it; no closed formula is known. We show that $J(\delta)\sim\delta^2/(2c_1)$ as $\delta\to0$, that $J(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$, and that $\log\Prob\{\pm(n(r)-r^2)>t\}\sim-rJ(t/r)$ whenever $\sqrt r\ll t\ll r^2$. The value at $\alpha=2$ and the constant $\frac23$ for $\frac43<\alpha<2$ are due to Ghosh and Nishry, and $\alpha=\frac12$ is the central limit theorem.
 \end{abstract}
+
+\maketitle
 
 \section{Introduction}\label{sec:intro}
 
-\subsection{Zeros of the Gaussian entire function}
-Let $\zeta_0,\zeta_1,\dots$ be independent standard complex Gaussian random variables (with density $\pi^{-1}e^{-|w|^2}$ with respect to Lebesgue measure on $\C$), and let
+\subsection{The question}
+Let $\zeta_0,\zeta_1,\dots$ be independent standard complex Gaussian random variables, with density $\pi^{-1}e^{-|w|^2}$. The random entire function
 \begin{equation}\label{eq:GEF}
-f(z)=\sum_{k=0}^\infty\zeta_k\,\frac{z^k}{\sqrt{k!}}\,,\qquad z\in\C .
+F(z)=\sum_{k=0}^\infty\zeta_k\frac{z^k}{\sqrt{k!}},\qquad z\in\C,
 \end{equation}
-This random entire function is the \emph{Gaussian entire function} (GEF). Its zero set is a point process in the plane whose distribution is invariant under the isometries of $\C$, and whose first intensity is $\pi^{-1}$ times Lebesgue measure \cite{ST1,HKPV}. Let
-\[
-n(R)=\#\{z\in\C:\ f(z)=0,\ |z|\le R\},
-\]
-so that $\E\,n(R)=R^2$. Forrester and Honner \cite{FH} found the asymptotics of the variance of the number of zeros in large domains. In the form given in \cite[\S1.2]{NS11} and \cite[\S1.1]{NS10}, $\Var n(rG)=\frac{\zeta(3/2)+o(1)}{8\pi^{3/2}}\,r\,L(\partial G)$ as $r\to\infty$, for a bounded domain $G$ with piecewise smooth boundary of length $L(\partial G)$. For the disk this reads
+is called the \emph{Gaussian entire function}. The law of its zero set is invariant under the isometries of the plane, and the mean number of zeros in a set of area $A$ is $A/\pi$; see \cite{ST04,HKPV}. Let $n(r)$ be the number of zeros of $F$ in the disc $\{|z|<r\}$. Then $\E n(r)=r^2$, and
 \begin{equation}\label{eq:var-intro}
-\Var n(R)=c_1R\,(1+o(1)),\qquad c_1=\frac{\zeta(3/2)}{4\sqrt\pi}=0.36846\,87400\ldots.
+\Var n(r)=(c_1+o(1))\,r\quad(r\to\infty),\qquad c_1=\frac{\zeta(3/2)}{4\sqrt\pi}=0.368468\ldots,
 \end{equation}
-The universal constant $\zeta(3/2)/(8\pi^{3/2})$ also appears in \cite[Thm.~1.1]{SZ}, in the setting of random holomorphic sections of powers of a positive line bundle over a compact K\"ahler manifold (for instance, random $SU(2)$ polynomials), and $c_1$ is obtained for the GEF in \cite[Thm.~1.4]{KN} and \cite[Thm.~1]{BS}. The fluctuations of $n(R)$ are asymptotically normal \cite[Cor.~1.2]{NS10}: $(n(R)-R^2)/\sqrt{\Var n(R)}$ converges in distribution to the standard Gaussian law.
-
-Large fluctuations of $n(R)$ are governed by the \emph{Jancovici--Lebowitz--Manificat (JLM) law}, proved by Nazarov, Sodin and Volberg \cite[Thm.~1]{NSV}: for every $\alpha>\frac12$ and every $\eps>0$,
+by Forrester and Honner \cite{FH99}. Large fluctuations of $n(r)$ obey the \emph{Jancovici--Lebowitz--Manificat law}, proved by Nazarov, Sodin and Volberg \cite[Theorem~1]{NSV08}: for every $\alpha>\frac12$ and every $\eps>0$,
 \begin{equation}\label{eq:JLM}
-\exp\bigl(-R^{\phi(\alpha)+\eps}\bigr)<\Prob\bigl\{|n(R)-R^2|>R^\alpha\bigr\}<\exp\bigl(-R^{\phi(\alpha)-\eps}\bigr)\qquad\bigl(R\ge R_0(\alpha,\eps)\bigr),
+\exp\bigl(-r^{\phi(\alpha)+\eps}\bigr)<\Prob\bigl\{|n(r)-r^2|>r^\alpha\bigr\}<\exp\bigl(-r^{\phi(\alpha)-\eps}\bigr)\qquad\text{for all }r>r_0(\alpha,\eps),
 \end{equation}
 where
-\[
-\phi(\alpha)=\begin{cases}2\alpha-1,&\frac12<\alpha\le1,\\ 3\alpha-2,&1\le\alpha\le2,\\ 2\alpha,&\alpha\ge2.\end{cases}
-\]
-Earlier, Sodin and Tsirelson \cite{ST3} had treated the case $\alpha=2$, which contains the hole probability $\Prob\{n(R)=0\}$, and Krishnapur \cite{Kri} had proved that $\log\Prob\{n(R)>R^\alpha\}=-(\frac\alpha2-1+o(1))R^{2\alpha}\log R$ for $\alpha>2$, as well as the lower bound in \eqref{eq:JLM} for $1<\alpha<2$. A law of this shape was found by Jancovici, Lebowitz and Manificat \cite{JLM} for charge fluctuations in Coulomb systems. In the \emph{moderate} range $\frac12<\alpha<1$ the deviation is small compared with the length of the circle $\{|z|=R\}$. Nazarov, Sodin and Volberg remark \cite[\S1]{NSV} that in this range ``the exponent $\phi(\alpha)=2\alpha-1$ is universal and seems to be determined by the asymptotic normality at the endpoint $\alpha=\frac12$''.
-
-\subsection{A question of Nazarov and Sodin}
-In their survey for the International Congress of Mathematicians 2010, Nazarov and Sodin state \eqref{eq:JLM} as Theorem~1.3 and then write, in \cite[Part~I, \S1.4.3 ``Comments and questions'']{NS10}:
+\begin{equation}\label{eq:phi}
+\phi(\alpha)=2\alpha-1\ \ (\tfrac12\le\alpha\le1),\qquad\phi(\alpha)=3\alpha-2\ \ (1\le\alpha\le2),\qquad\phi(\alpha)=2\alpha\ \ (\alpha\ge2).
+\end{equation}
+For charge fluctuations in Coulomb systems a law of this form was found by Jancovici, Lebowitz and Manificat \cite{JLM93}. In their survey \cite[Section~1.4.3 ``Comments and questions'', p.~8 of the arXiv version]{NS10} Nazarov and Sodin state \eqref{eq:JLM} as Theorem~1.3 and write:
 \begin{quote}
-``The bounds in Theorem 1.3 are not too tight. As we've already mentioned, in some cases, much better bounds are known. It would be good to improve precision of Theorem 1.3 in other cases. For instance, to show that for $\alpha\le 2$ and for $\delta>0$ there exists the limit
+``The bounds in Theorem~1.3 are not too tight. As we've already mentioned, in some cases, much better bounds are known. It would be good to improve precision of Theorem~1.3 in other cases. For instance, to show that for $\alpha\le2$ and for $\delta>0$ there exists the limit
 \[
 \lim_{r\to\infty}\frac{\log\mathcal P\left\{|n(r)-r^2|>\delta r^\alpha\right\}}{r^{\phi(\alpha)}}
 \]
 and to find its value.''
 \end{quote}
-Here $r$ is the radius and $\mathcal P$ stands for probability. Among the cases with much better bounds recalled in the same subsection is the hole probability.\footnote{In \cite[\S1.4.3]{NS10} Nishry's asymptotics of the hole probability is displayed as $\log\Prob\{n(r)=0\}=-\frac{3e^2}{4}r^4+O(r^{18/5})$, with the constant of the original version of \cite{Nis}. The correct constant is $\frac{e^2}{4}$, that is, $\log\Prob\{n(r)=0\}=-\frac{e^2}{4}r^4+O(r^{18/5})$, as in the revised version (arXiv:0903.4970v2) of \cite{Nis}; $\frac{e^2}{4}$ is the leading coefficient of $\sum_{k:\,r^{2k}\ge k!}\log(r^{2k}/k!)=\frac{e^2}{4}r^4+O(r^2\log r)$.}
+Here $\mathcal P$ denotes probability. On the exponent $\alpha=1$, a corner of $\phi$, they say in the same section: ``The point $\alpha=1$ corresponds to the classical large deviations principle.'' The function $\phi$ is defined for $\alpha\ge\frac12$; so the question concerns the range $\frac12\le\alpha\le2$. We answer it for all these $\alpha$.
 
-\subsection{Results}
-\begin{theorem}\label{thm:main}
-Let $R\mapsto t_R>0$ satisfy
-\begin{equation}\label{eq:H}
-\frac{t_R}{\sqrt R}\to\infty\qquad\text{and}\qquad\frac{t_R(\log R)^{15}}{R}\to0\qquad(R\to\infty),
+\subsection{Results}\label{ss:results}
+Let $L(\alpha,\delta)$ denote the limit in the question. Put
+\begin{equation}\label{eq:Z}
+\psi(x)=x\log x-x+1\ \ (x>0),\qquad\psi(0)=1,\qquad Z_p=\int_0^\infty\bigl(\psi(p)-\psi(x)\bigr)_+\,dx\quad(p\ge0).
 \end{equation}
-and put $a_R=t_R^2/R$. Then for every $x>0$,
-\begin{equation}\label{eq:main}
-\lim_{R\to\infty}\frac1{a_R}\log\Prob\bigl\{n(R)-R^2>x\,t_R\bigr\}=\lim_{R\to\infty}\frac1{a_R}\log\Prob\bigl\{n(R)-R^2<-x\,t_R\bigr\}=-\frac{x^2}{2c_1},
-\end{equation}
-and the same holds with $\ge$ and $\le$ in place of $>$ and $<$. More generally, the random variables $(n(R)-R^2)/t_R$ satisfy the large deviation principle with speed $a_R$ and good rate function $z\mapsto z^2/(2c_1)$.
+
+\begin{theorem}[the answer]\label{thm:answer}
+For every $\alpha\in[\frac12,2]$ and every $\delta>0$ the limit $L(\alpha,\delta)$ exists, and
+\[
+L(\alpha,\delta)=\begin{cases}
+\log\Prob\{|\xi|>\delta/\sqrt{c_1}\}, &\alpha=\frac12,\\
+-\delta^2/(2c_1), &\frac12<\alpha<1,\\
+-J(\delta), &\alpha=1,\\
+-\frac23\delta^3, &1<\alpha<2,\\
+-Z_{1+\delta}, &\alpha=2,
+\end{cases}
+\]
+where $\xi$ is a real standard Gaussian random variable and $J$ is the rate function in Theorem~\textup{\ref{thm:critical}}. If $\frac12<\alpha<2$, then each of the one-sided probabilities $\Prob\{n(r)-r^2>\delta r^\alpha\}$ and $\Prob\{n(r)-r^2<-\delta r^\alpha\}$ has the same limit.
 \end{theorem}
 
-\begin{corollary}\label{cor:main}
-For every $\alpha\in(\frac12,1)$ and every $\delta>0$,
-\begin{equation}\label{eq:cor}
-\lim_{R\to\infty}\frac{\log\Prob\bigl\{|n(R)-R^2|>\delta R^\alpha\bigr\}}{R^{2\alpha-1}}=-\frac{\delta^2}{2c_1}=-\frac{2\sqrt\pi}{\zeta(3/2)}\,\delta^2=-1.35696\,72\ldots\,\delta^2 ,
+Not all of this is new; see Section~\ref{ss:known}. For the critical exponent $\alpha=1$ we need a stationary process on the line. For real $x$ let $X(x)=F(x)e^{-x^2/2}$. This is a stationary complex Gaussian process with $\E X(x)\overline{X(y)}=e^{-(x-y)^2/2}$, and almost surely it has no zeros. Let $\nu_T$ be $\frac1{2\pi}$ times the increment of $\arg X$ along $[0,T]$, that is, the number of turns of $X$ around the origin. We say that a family of random variables $V_t$, $t\to\infty$, satisfies the \emph{large deviation principle} with speed $a_t\to\infty$ and rate function $\Lambda^*\colon\R\to[0,\infty]$ if the sets $\{\Lambda^*\le c\}$, $c\ge0$, are compact and
+\[
+\limsup_{t\to\infty}\frac{\log\Prob\{V_t\in A\}}{a_t}\le-\inf_A\Lambda^*,\qquad\liminf_{t\to\infty}\frac{\log\Prob\{V_t\in G\}}{a_t}\ge-\inf_G\Lambda^*
+\]
+for all closed $A\subset\R$ and all open $G\subset\R$.
+
+\begin{theorem}[the critical scale]\label{thm:critical}
+\textup{(a)} For every $\theta\in\R$ the limit
+\begin{equation}\label{eq:p}
+p(\theta)=\lim_{T\to\infty}\frac1T\log\E e^{\theta\nu_T}
 \end{equation}
-and each of the one-sided probabilities $\Prob\{n(R)-R^2>\delta R^\alpha\}$ and $\Prob\{n(R)-R^2<-\delta R^\alpha\}$ has the same limit.
+exists and is finite. The function $p$ is convex and even. Its Legendre transform $I(x)=\sup_{\theta\in\R}(\theta x-p(\theta))$ is finite, convex, even and continuous on $\R$, $I(0)=0$, and $I$ is strictly increasing on $[0,\infty)$. As $T\to\infty$, $\nu_T/T$ satisfies the large deviation principle with speed $T$ and rate function $I$.
+
+\textup{(b)} As $r\to\infty$, $(n(r)-r^2)/r$ satisfies the large deviation principle with speed $r$ and rate function
+\begin{equation}\label{eq:J}
+J(x)=2\pi\,I\Bigl(\frac x{2\pi}\Bigr)=\sup_{\theta\in\R}\bigl(\theta x-2\pi p(\theta)\bigr).
+\end{equation}
+In particular, for every $\delta>0$,
+\[
+\lim_{r\to\infty}\frac{\log\Prob\{n(r)-r^2>\delta r\}}r=\lim_{r\to\infty}\frac{\log\Prob\{n(r)-r^2<-\delta r\}}r=L(1,\delta)=-J(\delta).
+\]
+
+\textup{(c)} $J(\delta)/\delta^2\to1/(2c_1)$ as $\delta\to0$, and $\bigl|J(\delta)-\frac23\delta^3\bigr|\le C\delta\log\delta$ for all $\delta\ge2$, with an absolute constant $C$.
+\end{theorem}
+
+So the answer at $\alpha=1$ is a classical large deviation principle, as the quoted remark says, and its rate function has the values of the neighbouring regimes at its two ends. The next two theorems concern scales $t=t_r$ that need not be powers of $r$.
+
+\begin{theorem}[moderate deviations]\label{thm:moderate}
+Let $t=t_r>0$ satisfy $t/\sqrt r\to\infty$ and $t/r\to0$ as $r\to\infty$. Then $(n(r)-r^2)/t$ satisfies the large deviation principle with speed $t^2/r$ and rate function $x\mapsto x^2/(2c_1)$. In particular $\log\Prob\{\pm(n(r)-r^2)>t\}=-(1+o(1))\,\frac{t^2}{2c_1r}$ for both signs.
+\end{theorem}
+
+\begin{theorem}[deviations larger than the perimeter]\label{thm:large}
+For every $K\ge2$ there is a constant $C=C(K)$ such that
+\begin{equation}\label{eq:large}
+\Bigl|\log\Prob\bigl\{\pm(n(r)-r^2)>t\bigr\}+r^4Z_{1\pm t/r^2}\Bigr|\le C\,t\log\frac tr
+\end{equation}
+for all $r,t>0$ with $Cr\le t\le Kr^2$, where for the lower sign we assume in addition that $t\le(1-\frac1K)r^2$. The same holds with $\ge$ in place of $>$.
+\end{theorem}
+
+We shall see that $Z_{1+\eps}=\frac23|\eps|^3(1+O(\eps))$ as $\eps\to0$. So the main term in \eqref{eq:large} is $\frac23t^3/r^2$ if $t/r^2\to0$.
+
+\begin{corollary}[all scales between $\sqrt r$ and $r^2$]\label{cor:scales}
+If $t/\sqrt r\to\infty$ and $t/r^2\to0$ as $r\to\infty$, then for both signs
+\[
+\log\Prob\bigl\{\pm(n(r)-r^2)>t\bigr\}=-(1+o(1))\,r\,J(t/r).
+\]
 \end{corollary}
 
-Thus, for $\frac12<\alpha<1$, the limit in the question of Nazarov and Sodin exists, does not depend on $\alpha$, and equals the value one would get if $n(R)$ were a Gaussian random variable with variance $c_1R\sim\Var n(R)$; this confirms the heuristics in the remark of Nazarov, Sodin and Volberg quoted above. For $\delta=1$, \eqref{eq:cor} reads $\Prob\{|n(R)-R^2|>R^\alpha\}=\exp\bigl(-(\frac{1}{2c_1}+o(1))R^{2\alpha-1}\bigr)$, which removes the losses $R^{\pm\eps}$ in the exponents of \eqref{eq:JLM} on this range. At the endpoint $\alpha=\frac12$, where $\phi(\frac12)=0$, the limit in the question exists by the central limit theorem and \eqref{eq:var-intro}, and equals $\log\Prob\{|\xi|>\delta/\sqrt{c_1}\}$ for a standard Gaussian random variable $\xi$. This paper does not determine the limit for $1\le\alpha\le2$. For $1<\alpha\le2$ it has been found since \cite{N076}; for $\alpha=1$ see Section~\ref{sec:remarks}. We do not consider the point probabilities $\Prob\{n(R)=\lfloor R^2+\tau R^\alpha\rfloor\}$, which would require a local limit theorem at the moderate scale.
-
-\subsection{Relation to other work}
-\emph{The variance.} The constant $c_1$ is classical \cite{FH,SZ,KN}; Buckley and Sodin \cite[Thm.~1]{BS} showed that the increment of the argument of $f$ along a fixed curve dilated by $r$ has variance $\frac{\sqrt\pi}{2}\zeta(\frac32)=2\pi c_1$ per unit length, asymptotically. In Proposition~\ref{prop:var} we derive from the exact formula of Nazarov and Sodin \cite[Thm.~1.1]{NS11} the expansion $\Var n(R)=c_1R+c_2R^{-1}+O(R^{-3})$; we have not found it stated in the literature, and only the leading term is used in the proof of Theorem~\ref{thm:main}.
-
-\emph{Smooth linear statistics.} Tsirelson \cite{Tsi} proved Gaussian moderate deviations for smooth linear statistics $\sum_{f(a)=0}h(a/r)$, $h\in C^2_0$, at deviations of $t$ standard deviations, as $r\to\infty$ with $t(\log r)^2/r\to0$; see \cite[Thm.~1.4]{NS10}. The variance of such statistics decays like $r^{-2}$ \cite{FH,NS11}, whereas $\Var n(R)\asymp R$, and Tsirelson's theorem does not apply to indicator functions.
-
-\emph{The determinantal analogue.} The infinite Ginibre process is a determinantal point process with intensity $\pi^{-1}$; the number $\xi(D_r)$ of its points in the disk $D_r=\{|z|<r\}$ has $\E\,\xi(D_r)=r^2$ and $\Var\xi(D_r)\sim r/\sqrt\pi$. Fenzl and Lambert \cite{FL} proved that $-\log\Prob\{\xi(D_r)-r^2\ge xr^\gamma\}=\frac{x^2}{2}r^{2\gamma-1}(\sqrt\pi+o(1))$ for $\frac12<\gamma<1$, as predicted in \cite{JLM}; this is the exact analogue of Corollary~\ref{cor:main} for the Ginibre process. They also found precise asymptotics at $\gamma=1$, with a rate function given by an explicit Legendre transform; the large deviation principle at $\gamma=2$ is due to Shirai \cite{Shi}. These proofs rely on Kostlan's theorem, by which the squared moduli of the Ginibre points are independent Gamma variables; no such structure is known for the zeros of the GEF. Ghosh and Nishry \cite[\S5]{GN} formulate the JLM law for two-dimensional Coulomb gases as a conjecture, with the constant in the moderate range dictated by the central limit theorem.
-
-\emph{Cumulants.} A standard route to moderate deviations goes through bounds on all cumulants with explicit dependence on their order \cite{DE}. For $n(R)$ such bounds would have to be of the order of the perimeter $R$, while those that follow from the clustering of the correlation functions \cite{NS12} are of the order of the area $R^2$. Our argument does not use cumulants.
-
-\subsection{Idea of the proof}\label{subsec:idea}
-By the argument principle, $2\pi(n(R)-R^2)$ is the sum of the centred increments $\delta(f,I)=\Delta_I\arg f-|I|R$ of the argument of $f$ along the arcs $I$ of any partition of the circle $R\T=\{|z|=R\}$ (Section~\ref{subsec:incr}). We cut $R\T$ into $N\asymp R(\log R)^{-3}$ \emph{long arcs} $I_j$ of length $L\approx(\log R)^3$, separated by \emph{gaps} $I_j'$ of length $\ell\asymp\sqrt{\log R}$.
-\begin{enumerate}[label=(\roman*)]
-\item \emph{Decoupling} (Lemma~\ref{lem:decoupling}). The almost independence lemma of \cite{NSV} gives independent GEFs $f_j$ with $\delta(f,I_j)=\delta(f_j,\tilde I_j)+E_j$, where $\tilde I_j$ is the arc $I_j$ translated to the origin. The errors $E_j$ are tiny outside rare events, and on the rare events we use the estimate of \cite{NSV} for the probability that a few arcs carry a large total increment. As a result, $\Prob\{|\sum_jE_j|\ge\eps t_R\}=e^{-\omega(a_R)}$. This extends Lemma~12 of \cite{NSV}, which decouples arcs of length at most $2$ separated by gaps of length at least $\log R$.
-\item \emph{The gaps are negligible} (Lemma~\ref{lem:gaps}). They cover a proportion $O((\log R)^{-5/2})$ of the circle, and the same decoupling applied to the gaps shows that their total contribution exceeds $\eps t_R$ only with probability $e^{-\omega(a_R)}$.
-\item \emph{The variance} (Proposition~\ref{prop:blockvar}). The sum $\sum_j\delta(f_j,\tilde I_j)$ consists of $N$ independent identically distributed terms, whose cumulant generating function we expand to second order (Lemma~\ref{lem:moments}); then the G\"artner--Ellis theorem gives Gaussian moderate deviations for $n(R)$ with the variance $N\E\delta(f,I_1)^2/(4\pi^2)$. We do not compute $\E\delta(f,I_1)^2$ directly: the $L^2$ part of the decoupling lemma, the smallness of the gaps and the asymptotics $\Var n(R)\sim c_1R$ give $N\E\delta(f,I_1)^2=4\pi^2c_1R\,(1+o(1))$.
-\end{enumerate}
-In the proof of the upper bound in \eqref{eq:JLM} for $\frac12<\alpha<1$ (see the outline in \cite[\S1]{NSV}), the decoupled arcs have length one and are separated by gaps of length $R^\eps$, so they cover only a proportion $R^{-\eps}$ of the circle. The point of the present paper is that the estimates of \cite{NSV} suffice to decouple arcs of polylogarithmic length separated by gaps of length $O(\sqrt{\log R})$, so that almost the whole circle is used.
-
-\subsection{Conventions}
-Throughout, $\log$ is the natural logarithm, $\D$ is the open unit disk, $\T=\partial\D$, $D(w,s)$ is the open disk of radius $s$ centred at $w$, and $\mathrm{d}A$ is Lebesgue measure on $\C\cong\Rset^2$. Arcs of a circle $R\T$ are closed and oriented counterclockwise; for such an arc $I$ we write $|I|$ for its length, $w(I)$ for its midpoint, and $\tilde I=I-w(I)$. A \emph{numerical constant} is an absolute constant. The numerical constants $A$, $B$, $b$, $b_1$, $R_*$ come from \cite{NSV} (Lemmas~\ref{lem:NSV5}, \ref{lem:NSV10}, \ref{lem:NSV11}), and $K_0$ is that of Lemma~\ref{lem:moments}; $R_0$ is a numerical constant, depending only on these, so large that all statements claimed below for $R\ge R_0$ hold. The lemmas of \cite{NSV} are numbered as in arXiv:0707.3863. In Sections~\ref{sec:blocks} and~\ref{sec:proof}, ``eventually'' means ``for all sufficiently large $R$'', with a threshold that may depend on $t_R$ and on other fixed parameters.
-
-\section{Preliminaries}\label{sec:prelim}
-
-\subsection{Translations and increments of the argument}\label{subsec:incr}
-For an entire function $g$ put $g^*(z)=|g(z)|e^{-|z|^2/2}$. A \emph{GEF} is any random entire function with the distribution of \eqref{eq:GEF}; equivalently, a centred circularly symmetric complex Gaussian process on $\C$ with covariance $\E\,g(z)\overline{g(z')}=e^{z\bar z'}$.
-\begin{enumerate}[label=(G\arabic*)]
-\item\label{G1} For $w\in\C$ put $T_wg(z)=g(z+w)\,e^{-z\bar w-|w|^2/2}$. If $g$ is a GEF, then so is $T_wg$, since its covariance is again $e^{z\bar z'}$ \cite[\S2.4]{NSV}. Moreover, $(T_wg)^*(z)=g^*(z+w)$.
-\item\label{G2} If $g$ is a GEF and $|\omega|=1$, then $z\mapsto g(\omega z)$ is a GEF.
-\item\label{G3} Since the zeros of a GEF have a locally integrable first intensity, for every fixed rectifiable curve $\gamma$ a GEF has almost surely no zeros on $\gamma$.
-\end{enumerate}
-For an oriented curve $\gamma$ and a continuous function $h\colon\gamma\to\C\setminus\{0\}$, we denote by $\Delta_\gamma\arg h$ the increment along $\gamma$ of a continuous branch of $\arg h$. By \ref{G3}, $\Delta_\gamma\arg g$ is almost surely defined for a GEF $g$ and a fixed curve $\gamma$.
-
-\begin{definition}[{\cite[\S2.7]{NSV}}]\label{def:good}
-Let $r>0$. A piecewise $C^1$ curve $\gamma\subset r\D$ is \emph{good} if its length does not exceed $r$ and $|\Delta_\gamma\arg(z-\zeta)|\le2\pi$ for every $\zeta\in\C\setminus\gamma$.
-\end{definition}
-
-If $r\ge1$, $\gamma\subset r\D$ is good, and $g$ is a GEF, then $\Delta_\gamma\arg g$ is integrable by \cite[Claim~10-3]{NSV} (see also \cite[Claim~10-4]{NSV}), and we put
+We do not know a closed formula for $p$ or $J$. The next two theorems describe in which sense they are explicit. Let $W$ be a complex white noise on $\C$. Then $F(z)=\pi^{-1/2}\int_\C e^{z\bar w-|w|^2/2}\,dW(w)$ is a Gaussian entire function. The parts of $W$ in the strips $\{j<\re w<j+1\}$, $j\in\Z$, are independent. They can be described by independent, identically distributed random elements $\xi_j$ of $\cX=\C^\N$ in such a way that the translation $w\mapsto w+1$, together with a phase factor, becomes the shift of the sequence $(\xi_j)_{j\in\Z}$; see Section~\ref{ss:strips}. Let $P$ be the law of this sequence. For $T\in\N$ let $\Phi(T)$ be the number of turns around the origin on $[0,T]$ of the function that is constructed from $\xi_0,\dots,\xi_{T-1}$ alone, that is, from the noise in $\{0<\re w<T\}$. For a shift-invariant probability measure $Q$ on $\cX^\Z$ let
 \[
-\delta(g,\gamma)=\Delta_\gamma\arg g-\E\,\Delta_\gamma\arg g .
+h(Q)=\lim_{T\to\infty}\frac1T\,H(Q_T\,|\,P_T)\in[0,\infty]
 \]
+be its specific relative entropy with respect to $P$. Here $H$ is the relative entropy, and $Q_T$, $P_T$ are the laws of $(\xi_0,\dots,\xi_{T-1})$ under $Q$ and $P$.
 
-\begin{lemma}\label{lem:arcs-good}
-Let $I\subset R\T$ be an arc with $1\le|I|<2\pi R$. Then $|\Delta_I\arg(z-\zeta)|\le2\pi$ for every $\zeta\in\C\setminus I$, and $\tilde I\subset\{|z|<|I|/2\}$. In particular, $\tilde I$ is a good curve in $|I|\,\D$.
-\end{lemma}
+\begin{theorem}[variational formula and rate of convergence]\label{thm:var}
+\textup{(a)} If $h(Q)<\infty$, then the limit $e(Q)=\lim_{T\to\infty}T^{-1}\E_Q\Phi(T)$ exists and is finite.
 
-\begin{proof}
-Parametrize $I$ by $z(t)=Re^{it}$, $t_0\le t\le t_0+|I|/R$. For $\zeta\notin I$,
+\textup{(b)} For all $\theta,x\in\R$
 \[
-\frac{\mathrm{d}}{\mathrm{d}t}\arg\bigl(z(t)-\zeta\bigr)=\operatorname{Im}\frac{iz(t)}{z(t)-\zeta}=\operatorname{Re}\frac{1}{1-\zeta/z(t)} .
+p(\theta)=\max\{\theta e(Q)-h(Q):\ h(Q)<\infty\},\qquad I(x)=\min\{h(Q):\ h(Q)<\infty,\ e(Q)=x\},
 \]
-If $|\zeta|<R$, then $1-\zeta/z(t)$ lies in the disk $D(1,1)$, which is mapped by $u\mapsto1/u$ into the right half-plane; so the derivative is positive. Since the increment of $\arg(z-\zeta)$ over the whole circle is $2\pi$, the increment over $I$ lies in $(0,2\pi)$. If $|\zeta|=R$, then $\zeta/z(t)=e^{i\varphi}\ne1$ and $\operatorname{Re}(1-e^{i\varphi})^{-1}=\frac12$, so the increment over $I$ equals $|I|/(2R)<\pi$. If $|\zeta|>R$, then $\operatorname{Re}\bigl((z-\zeta)\bar\zeta\bigr)\le R|\zeta|-|\zeta|^2<0$ for all $z\in R\T$, so the values $z-\zeta$ stay in an open half-plane and the increment has absolute value less than $\pi$. Finally, a point of $I$ at arc distance $u\le|I|/2$ from $w(I)$ is at distance $2R\sin\frac u{2R}<u$ from $w(I)$; hence $\tilde I\subset\{|z|<|I|/2\}$.
-\end{proof}
+and both extrema are attained.
 
-We record four facts about an arc $I\subset R\T$ with $1\le|I|<2\pi R$; put $w=w(I)$.
-\begin{enumerate}[label=(A\arabic*)]
-\item\label{A1} (\cite[\S2.4]{NSV}) Almost surely $\Delta_{\tilde I}\arg T_wf=\Delta_I\arg f-\Delta_I\operatorname{Im}(z\bar w)$, and the last term is deterministic. Hence, by Lemma~\ref{lem:arcs-good}, $\Delta_I\arg f$ is integrable, and $\delta(f,I):=\Delta_I\arg f-\E\,\Delta_I\arg f=\delta(T_wf,\tilde I)$.
-\item\label{A2} (\cite[\S2.4]{NSV}) By rotation invariance and the argument principle, $\E\,\Delta_I\arg f=|I|R$; thus $\delta(f,I)=\Delta_I\arg f-|I|R$.
-\item\label{A3} If $R\T$ is the union of arcs $I_1,\dots,I_m$ with pairwise disjoint interiors, then, by the argument principle and \ref{G3}, almost surely
+\textup{(c)} There is an absolute constant $C$ such that for all $\theta\in\R$ and all $T\in\N$
 \[
-\sum_{j=1}^m\delta(f,I_j)=\Delta_{R\T}\arg f-2\pi R^2=2\pi\bigl(n(R)-R^2\bigr).
+\Bigl|p(\theta)-\frac1T\log\E e^{\theta\nu_T}\Bigr|\le C(1+|\theta|)^{9/2}\,T^{-1/8}.
 \]
-\item\label{A4} For every GEF $g$, the random variable $\delta(f,I)$ has the law of $\delta(g,\tilde I)$, by \ref{A1} and \ref{G1}. If $I'=\omega I$ with $|\omega|=1$, then $\tilde I'=\omega\tilde I$ and $\delta(g,\omega\tilde I)=\delta(g(\omega\,\cdot),\tilde I)$; so, by \ref{G2}, $\delta(f,I)$ and $\delta(f,I')$ have the same law whenever $|I|=|I'|$.
-\end{enumerate}
-
-\subsection{The variance of \texorpdfstring{$n(R)$}{n(R)}}
-\begin{theorem}[{\cite[Thm.~1.1]{NS11}}]\label{thm:NS-var}
-Let $h\in(L^1\cap L^2)(\Rset^2)$ be real-valued and not identically zero, and let $n(R,h)=\sum_{a:\,f(a)=0}h(a/R)$. Then, for every $R>0$,
-\[
-\Var n(R,h)=R^2\int_{\Rset^2}|\hat h(\lambda)|^2\,M(\lambda/R)\dA(\lambda),\qquad M(\lambda)=\pi^3|\lambda|^4\sum_{a\ge1}\frac{1}{a^3}\,e^{-\pi^2|\lambda|^2/a},
-\]
-where $\hat h(\lambda)=\int_{\Rset^2}h(x)e^{-2\pi i\langle\lambda,x\rangle}\dA(x)$.
 \end{theorem}
 
-In \cite{NS11} the computation is written out for $h\in C^2_0$, and the general case is obtained by continuity. We use Theorem~\ref{thm:NS-var} only for $h\in C_0^\infty$, and pass to the indicator function of the disk directly. We also use that $M$ is bounded. Indeed, $M$ is continuous, and for $x>0$ the function $s\mapsto s^{-3}e^{-x/s}$ on $(0,\infty)$ is unimodal with maximum $27e^{-3}x^{-3}$, so $\sum_{a\ge1}a^{-3}e^{-x/a}$ differs from $\int_0^\infty s^{-3}e^{-x/s}\,\mathrm{d}s=x^{-2}$ by at most $54e^{-3}x^{-3}$; with $x=\pi^2|\lambda|^2$ this gives $M(\lambda)=\pi^{-1}+O(|\lambda|^{-2})$ as $|\lambda|\to\infty$. (Nazarov and Sodin note after \cite[Thm.~1.1]{NS11} that $M(\lambda)\simeq\min(|\lambda|^4,1)$.)
+So $I(x)$ is the smallest cost, in relative entropy per unit length, of a stationary noise for which the process turns around the origin $x$ times per unit length. No constant in the proof of (c) comes from a compactness argument; $p$ can therefore, in principle, be computed with a guaranteed error.
+
+\begin{theorem}[an explicit bound]\label{thm:JG}
+For $\delta>0$ let
+\begin{equation}\label{eq:JG}
+J_G(\delta)=\min\Bigl\{\int_\R(s-1-\log s)\,dy:\ s\colon\R\to(0,\infty)\text{ measurable},\ \int_\R(y-\delta)\,s(y)\,e^{-y^2/2}\,dy=0\Bigr\}.
+\end{equation}
+The minimum is attained exactly for $s(y)=\bigl(1-\lambda(y-\delta)e^{-y^2/2}\bigr)^{-1}$ with a certain $\lambda=\lambda(\delta)>0$, and $J(\delta)\le J_G(\delta)$. Moreover $J_G(\delta)=\frac23\delta^3+O(\delta\log\delta)$ as $\delta\to\infty$, and $J_G(\delta)\sim2\sqrt\pi\,\delta^2=\zeta(\frac32)\,\delta^2/(2c_1)$ as $\delta\to0$.
+\end{theorem}
+
+The bound comes from laws under which the coefficients $\zeta_k$ are still independent and Gaussian, but have the variances $s((k-r^2)/r)$. It is sharp to leading order as $\delta\to\infty$, but not as $\delta\to0$.
+
+\subsection{What was known, and what is new}\label{ss:known}
+Numbers of theorems, lemmas and sections of the cited papers are those of the arXiv versions, if there is one. The following table gives the source of each value of $L(\alpha,\delta)$.
+\begin{center}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}lll@{}}
+\toprule
+$\alpha$ & $L(\alpha,\delta)$ & source\\ \midrule
+$\frac12$ & $\log\Prob\{|\xi|>\delta/\sqrt{c_1}\}$ & known: central limit theorem \cite{NS10}, variance \cite{FH99}\\
+$(\frac12,1)$ & $-\delta^2/(2c_1)$ & new\\
+$1$ & $-J(\delta)$ & new\\
+$(1,\frac43]$ & $-\frac23\delta^3$ & new; lower bound for the probability announced in \cite{GN18,GN19}\\
+$(\frac43,2)$ & $-\frac23\delta^3$ & Ghosh and Nishry \cite{GN18,GN19}: point probabilities, stated without proof\\
+$2$ & $-Z_{1+\delta}$ & contained in the results of Ghosh and Nishry \cite{GN19}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\emph{The exponents.} The moderate range $\frac12<\alpha<1$ of \eqref{eq:JLM} is due to Nazarov, Sodin and Volberg \cite{NSV08}, and the case $\alpha=2$ to Sodin and Tsirelson \cite{ST05}. For $1<\alpha<2$ the order $r^{3\alpha-2}$ was known without the $\eps$ in the exponent: $\Prob\{n(r)\ge r^2+\gamma r^\alpha\}\ge\exp(-(1+o(1))\gamma^3r^{3\alpha-2})$ for $\gamma>0$ by Krishnapur \cite[Theorem~4]{Kr06}, and $\Prob\{|n(r)-r^2|>r^\alpha\}\le\exp(-cr^{3\alpha-2})$ with an unspecified $c>0$ by \cite[Section~3]{NSV08}. For $\alpha>2$ the constant is known, with another normalization: $\log\Prob\{n(r)\ge r^2+\gamma r^\alpha\}=-(\frac\alpha2-1+o(1))\gamma^2r^{2\alpha}\log r$ \cite[Theorem~3]{Kr06}.
+
+\emph{The case $\alpha=2$.} Nishry \cite{Ni10} proved $\log\Prob\{n(r)=0\}=-\frac{e^2}4r^4+O(r^{18/5})$. (The survey \cite{NS10} prints the constant as $3e^2/4$, as in the first arXiv version of~\cite{Ni10}; the second version has the correct value $e^2/4$.) Ghosh and Nishry \cite[Theorem~6]{GN19} proved, for fixed $p\in[0,\infty)\setminus\{1\}$,
+\[
+\Prob\{n(r)=\lfloor pr^2\rfloor\}=\exp\bigl(-Z_pr^4+O(r^2\log^2r)\bigr),\qquad Z_p=\Bigl|\int_p^{q(p)}x\log x\,dx\Bigr|,
+\]
+where $q(p)\ne p$ solves $q(\log q-1)=p(\log p-1)$ if $p\in(0,1)\cup(1,e)$, $q(0)=e$, and $q(p)=0$ if $p\ge e$. This is the constant in \eqref{eq:Z}: $p$ and $q(p)$ are the end points of the interval $\{x\ge0:\psi(x)<\psi(p)\}$, and one integrates by parts. Their upper bound is proved for the events $\{n(r)\le pr^2\}$, $p<1$, and $\{n(r)\ge pr^2\}$, $p>1$ (\cite[Section~4.4]{GN19}; for $p>1$ the details are left to the reader). So the value $L(2,\delta)=-Z_{1+\delta}$ is contained in their work, although it is not stated there. Theorem~\ref{thm:large} is a second proof.
+
+\emph{The range $1<\alpha<2$.} For fixed $b\ne0$ and $\frac43<\alpha<2$, Ghosh and Nishry state
+\[
+\Prob\{n(r)=\lfloor r^2+br^\alpha\rfloor\}=\exp\bigl(-\tfrac23|b|^3r^{3\alpha-2}(1+o(1))\bigr)
+\]
+(\cite[Theorem~5.2]{GN18}, \cite[formula~(8.1)]{GN19}, without proof), and they add that the lower bound holds for $1<\alpha<2$ and that the formula is plausible in this range. So the constant $\frac23$ is theirs. New, as far as we know, are the upper bound for the probability with this constant for $1<\alpha\le\frac43$, and with it the existence of the limit; the bound for the tails, with the error term in \eqref{eq:large}; and the range $r\ll t\ll r^{1+\eps}$.
+
+\emph{The case $\alpha=1$.} For the zeros of $F$ only the exponent was known. For the infinite Ginibre process there is a large deviation principle at this scale, whose rate function is the Legendre transform of an explicit integral: Jancovici, Lebowitz and Manificat \cite[(2.9a), (2.9b)]{JLM93}, proved by Fenzl and Lambert \cite[Propositions~1.2 and~2.4]{FL22}, who also have the analogue of the case $\frac12<\alpha<1$. These proofs use Kostlan's theorem, by which the set of the squared moduli of the Ginibre points has the law of a set of independent Gamma variables; nothing similar is known for the zeros of $F$. A principle with an explicit rate function was also found for the zeros of the Hardy--Szeg\H{o} random function, which form a determinantal process, in long horizontal windows (Ai, Fang and Hou \cite{AFH26}, unrefereed preprint).
+
+\emph{Increments of the argument.} By the argument principle, $2\pi n(r)$ is the increment of $\arg F$ along the circle $|z|=r$. For the increments along dilated curves Buckley and Sodin \cite[Theorem~1]{BS17} found the asymptotics of the variance and proved asymptotic normality; Sodin, Wennman and Yakir \cite{SWY23} study the same quantity, as electric flux, for rectifiable curves. The variance of the winding number of a stationary Gaussian process was found by Le~Doussal, Etzioni and Horovitz \cite{LEH09}; variance and central limit theorem are in Buckley and Feldheim \cite{BF18}. In \cite{LEH09} the averages of $e^{ia\varphi}$, where $\varphi$ is the winding angle, are computed for integers $a$; for other $a$ they ``are not simple functions, but rather unknown and more complicated functionals'' of the covariance. We know of no large deviation principle in this context. For the real zeros of stationary real Gaussian processes, Basu, Dembo, Feldheim and Zeitouni \cite{BDFZ20} proved exponential concentration.
+
+\emph{The methods.} The representation of $F$ by white noise, the splitting of $F$ into independent parts by cutting the noise along lines, and H\"older's inequality iterated over a hierarchy of scales are due to Tsirelson \cite[Sections~1, 4, 6 and~7]{Ts08}, \cite[Theorem~5.25]{Ts19}. He used them to prove Gaussian moderate deviations for smooth linear statistics of the zeros; there it is enough that the error of one cut has a small exponential moment. New here is that the error of one cut in the argument of $F$ along a curve has exponential moments of all orders, uniformly in the length of the curve (Lemma~\ref{lem:leak}), and what follows from this. For deviations $t\gg r$, Jensen's formula and a few dominant or suppressed Taylor coefficients are the tools of \cite{ST05,Kr06,Ni10,GN19}. The negative moments at equidistant points in Lemma~\ref{lem:neg} are a variant of the method of Buckley, Nishry, Peled and Sodin \cite[Section~2.1, Lemmas~10 and~15]{BNPS18}. The new point is that the number of sample points is only of order $t$, and that no factor $\log r$ is lost. The formula for $I$ in Theorem~\ref{thm:var} has the form of the contraction principle for the empirical process of the sequence $(\xi_j)$, for which $h$ is the classical rate function (Donsker and Varadhan; see \cite[Section~6.5.3]{DZ98}). It does not follow directly, since $\Phi(T)$ is neither bounded nor continuous nor additive in $T$. For large charge fluctuations in the hierarchical Coulomb gas see Nishry and Yakir \cite{NY25}.
+
+\subsection{Idea of the proof}\label{ss:idea}
+Let $U(z)=\log|F(z)|-\frac12|z|^2$. By Green's formula $n(r)-r^2$ is the flux of $\frac1{2\pi}\nabla U$ through the circle $|z|=r$, and $\nu_T$ is the flux through the segment $[0,T]$. Two fluxes through the same curve $\gamma$, for two functions $f$ and $g$ in place of $F$, differ by $\frac1{2\pi}$ times the increment of $\arg(f/g)$ along $\gamma$.
+
+\emph{The critical scale.} Cut the plane into two parts by a line and let $F'$, $F''$ be the functions built from the noise in the two parts. They are independent, $F=F'+F''$, and at a point at distance $d$ from the line the function built on the other side is smaller than the typical size of $F$ by a factor of order $e^{-d^2/2}$. So the flux of $F$ through a curve that crosses the line is the sum of two independent fluxes and an error, and the error comes from the part of the curve near the line. It is large only if one of the functions is very small at many places, or very large, and we show that all its exponential moments are finite, uniformly in the length of the curve. After repeated halving the flux through a circle or a segment is a sum of independent fluxes through arcs of a fixed length $L$, up to an error whose logarithmic exponential moments are $O(1/L)$ per unit length. For $r\to\infty$ and fixed $L$ the arcs of the circle become straight. This gives Theorem~\ref{thm:critical}(a) and~(b), and, since the error is quadratically small for small exponents, also Theorem~\ref{thm:moderate} and the behaviour of $J$ at $0$. The same estimate for one cut shows that under any law of finite specific entropy the mean flux is additive up to lower order terms; this is the main step for Theorem~\ref{thm:var}.
+
+\emph{Large deviations.} Let $A_\varrho$ be the mean of $U$ over the circle $|z|=\varrho$. By Jensen's formula an excess or a deficiency of zeros forces $A_r$ to be very negative. We bound the probability of this by the joint density of the values of $F$ at about $t$ equidistant points of the circle, which is about the number of Taylor coefficients that have to be small. Conversely, if the coefficients $\zeta_k$ with $k<m$, or those with $k>m$, are suppressed by a suitable amount, then $n(r)$ is at least, respectively at most, $m$ up to a small error.
+
+\subsection{What stays open}
+We do not know a closed formula for $p$ or $J$, nor whether $p$ is differentiable. We do not expect the exponent $\frac18$ in Theorem~\ref{thm:var}(c) to be optimal.
+
+\subsection{Conventions}\label{ss:conv}
+We write $D(a,\varrho)$ for open discs and $dA$ for the area measure. $C$ and $c$ are positive absolute constants whose values may change from line to line; $C(K)$ depends only on $K$. All complex Gaussian vectors are centred and circular, so that their laws are determined by the numbers $\E\xi\bar\eta$; \emph{standard} means $\E|\xi|^2=1$. Relations between random variables hold almost surely. We write $x_+=\max(x,0)$. For $q>1$ let $q'=q/(q-1)$.
+
+\section{White noise, flux and four estimates}\label{sec:est}
+
+\subsection{White noise}\label{ss:noise}
+Let $W$ be a complex white noise on $\C$, that is, a linear map from $L^2(\C)=L^2(\C,dA)$ into a space of complex Gaussian random variables with $\E W(\varphi)\overline{W(\chi)}=\int\varphi\bar\chi\dA$. The functions $e_k(w)=\bar w^ke^{-|w|^2/2}/\sqrt{\pi k!}$, $k\ge0$, are orthonormal in $L^2(\C)$. For a Borel set $S\subset\C$ put
+\begin{equation}\label{eq:FS}
+F_S(z)=\sum_{k\ge0}W(\one_Se_k)\frac{z^k}{\sqrt{k!}}=W(\one_Sg_z),\qquad g_z(w)=\pi^{-1/2}e^{z\bar w-|w|^2/2}.
+\end{equation}
+The coefficients have variance at most $1$. So $F_S$ is a random entire function, and $F_\C$ has the law of \eqref{eq:GEF}; from now on $F=F_\C$. If $S$ is the disjoint union of $S'$ and $S''$, then $F_S=F_{S'}+F_{S''}$, and $F_{S'}$, $F_{S''}$ are independent. Let $\hF_S(z)=F_S(z)e^{-|z|^2/2}$. Since $|g_z(w)|e^{-|z|^2/2}=\pi^{-1/2}e^{-|z-w|^2/2}$,
+\begin{equation}\label{eq:var-loc}
+\E|\hF_S(z)|^2=\frac1\pi\int_Se^{-|z-w|^2}\dA(w)\le e^{-\dist(z,S)^2}.
+\end{equation}
+
+For $a\in\C$ let $F_{S,a}(z)=F_S(a+z)\,e^{-\bar az-|a|^2/2}$. This is an entire function of $z$, and
+\begin{equation}\label{eq:shift}
+|F_{S,a}(z)|=e^{|z|^2/2}\,|\hF_S(a+z)|,\qquad F_{S,a}(z)=\sum_{k\ge0}W(\one_Se_{a,k})\frac{z^k}{\sqrt{k!}},\quad e_{a,k}(w)=e_k(w-a)\,e^{i\im(a\bar w)}.
+\end{equation}
+The second formula holds because $g_{a+z}(w)e^{-\bar az-|a|^2/2}=g_z(w-a)e^{i\im(a\bar w)}$. For fixed $a$ the functions $e_{a,k}$, $k\ge0$, are orthonormal.
+
+\emph{Symmetries.} Let $A(z)=\omega z+a$ with $|\omega|=1$, and $K(z,w)=\exp(z\bar w-\frac12|z|^2-\frac12|w|^2)$. Then $\hF_S(z)=\pi^{-1/2}W(\one_SK(z,\cdot))$ and $K(Az,Aw)=K(z,w)e^{i\beta(z)-i\beta(w)}$ with $\beta(z)=\im(\omega z\bar a)$. Let $W'(\chi)=W(\varphi)$, where $\varphi(Aw)=e^{-i\beta(w)}\chi(w)$. This is again a white noise, and $\hF_{A(S)}(Az)=e^{i\beta(z)}\hF'_S(z)$, where $\hF'_S$ is formed with $W'$. Therefore
+\begin{equation}\label{eq:iso}
+|\hF_{A(S)}\circ A|\ \text{ and }\ |\hF_S|\ \text{ have the same law, for every direct isometry $A$ of the plane.}
+\end{equation}
+If $S$ is symmetric with respect to $\R$, then $z\mapsto\overline{F_S(\bar z)}$ has the same law as $F_S$, because $e_k(\bar w)=\overline{e_k(w)}$.
+
+\subsection{Flux}\label{ss:flux}
+By an \emph{arc} we mean an oriented segment, or an oriented arc of a circle of radius at least~$1$; the whole circle is allowed. Its length is $|\gamma|$. Let $\tau$ be its unit tangent vector and $\nn=-i\tau$, the normal that points to the right; for a circle with the counterclockwise orientation this is the outer normal. For an entire function $f$ without zeros on $\gamma$ put
+\begin{equation}\label{eq:flux}
+\Phi_f(\gamma)=\frac1{2\pi}\int_\gamma\partial_\nn\bigl(\log|f|-\tfrac12|z|^2\bigr)\,ds=\frac1{2\pi}\Delta_\gamma\arg f-\frac1{2\pi}\int_\gamma\re(\nn\bar z)\,ds,
+\end{equation}
+where $\Delta_\gamma\arg f$ is the increment along $\gamma$ of a continuous branch of $\arg f$. The two expressions are equal by the Cauchy--Riemann equations. If $f$ and $g$ have no zeros on $\gamma$, then
+\begin{equation}\label{eq:quot}
+\Phi_f(\gamma)-\Phi_g(\gamma)=\frac1{2\pi}\Delta_\gamma\arg\frac fg .
+\end{equation}
+On the real axis $\re(\nn\bar z)=0$. Hence $\Phi_{F_S}([0,T])$ is the number of turns of $F_S$ around the origin on $[0,T]$; in particular $\Phi_F([0,T])=\nu_T$. For the circle, by the argument principle,
+\begin{equation}\label{eq:circle}
+\Phi_F(\{|z|=r\})=n(r)-r^2 .
+\end{equation}
+Since $\Phi_f(\gamma)$ depends only on $|f|e^{-|z|^2/2}$, \eqref{eq:iso} shows that $\Phi_{F_{A(S)}}(A\gamma)$ has the same law as $\Phi_{F_S}(\gamma)$ for every direct isometry $A$. If $\bar S=S$ and $\gamma\subset\R$, then the law of $\Phi_{F_S}(\gamma)$ is symmetric, because $\arg\overline{F_S(\bar x)}=-\arg F_S(x)$ for $x\in\R$. We shall see that all these random variables have finite exponential moments. In particular $\E\nu_T=0$.
+
+\subsection{One arc}
+\begin{lemma}\label{lem:det}
+Let $f\not\equiv0$ be an entire function, $M=\max_{|z|\le6}|f|$ and $m=\max_{|z|\le1}|f|$. If $\gamma\subset\overline{D(0,1)}$ is an arc with $|\gamma|\le2$ and $f$ has no zero on $\gamma$, then $|\Delta_\gamma\arg f|\le C\log(M/m)$.
+\end{lemma}
+\begin{proof}
+Let $|w|\le1$ and $|f(w)|=m$, and let $z_1,\dots,z_n$ be the zeros of $f$ in $\overline{D(0,2)}$, with multiplicity. Then $|z_j-w|\le3$, and Jensen's formula in $D(w,5)\subset D(0,6)$ gives $n\log\frac53\le\log(M/m)$. Let $B(z)=\prod_j(z-z_j)$ and $g=f/B$. On $|z|=4$ we have $|B|\ge2^n\ge1$, so $|g|\le M$ in $D(0,4)$; and $|g(w)|\ge m3^{-n}$. Hence $v=\log(M/|g|)$ is harmonic and nonnegative in a neighbourhood of $\overline{D(0,2)}$, and $v(w)\le\log(M/m)+n\log3\le C\log(M/m)$. By Harnack's inequality $v\le Cv(w)$ in $D(0,\frac32)$, and so $|\nabla v|\le Cv(w)$ in $\overline{D(0,1)}$. By the Cauchy--Riemann equations $|\Delta_\gamma\arg g|\le\int_\gamma|\nabla v|\,ds\le Cv(w)$. For $\zeta\notin\gamma$ the increment of $\arg(z-\zeta)$ along $\gamma$ is at most $2\pi$ in absolute value: it is at most $\pi$ if $\gamma$ is a segment, or if $\gamma$ lies on a circle and $\zeta$ is not inside this circle; and if $\zeta$ is inside, then $\arg(z-\zeta)$ is monotone along the circle and its increment along the full circle is $2\pi$. So $|\Delta_\gamma\arg f|\le2\pi n+Cv(w)\le C\log(M/m)$.
+\end{proof}
+
+For $a\in\C$ and a Borel set $S$ let
+\[
+Y_a(S)=\log\frac{\max_{|z|\le6}|F_{S,a}(z)|}{\max_{|z|\le1}|F_{S,a}(z)|}\ge0 .
+\]
+By \eqref{eq:shift}, $\log|F_{S,a}(z)|-\frac12|z|^2=\log|\hF_S(a+z)|$, so that $\Phi_{F_S}(\gamma)=\Phi_{F_{S,a}}(\gamma-a)$. With \eqref{eq:flux} and Lemma~\ref{lem:det} we get
+\begin{equation}\label{eq:one-arc}
+|\Phi_{F_S}(\gamma)|\le C_0\bigl(1+Y_a(S)\bigr)\qquad\text{for every arc }\gamma\subset\overline{D(a,1)}\text{ with }|\gamma|\le2\text{ and without zeros of }F_S .
+\end{equation}
+
+\subsection{Many arcs}
+We say that a point $a\in\C$ is \emph{adjacent} to a Borel set $S$ if $S$ contains an open disc of radius $\frac14$ whose centre has distance $\frac14$ from $a$. Every point is adjacent to $\C$. We call a finite sequence $a_1,\dots,a_n$ in $\C$ \emph{spread} if $|a_j-a_k|\ge\frac1{10}|j-k|-1$ for all $j,k$.
+
+\begin{lemma}\label{lem:exp}
+Let $a_1,\dots,a_n$ be a spread sequence of points that are adjacent to $S$. Then for all $q\ge0$
+\[
+\E\exp\Bigl(q\sum_{j=1}^nY_{a_j}(S)\Bigr)\le\exp\bigl(C(1+q)^4n\bigr).
+\]
+\end{lemma}
+\begin{proof}
+We may assume that $q\ge1$. Let $M_j$ and $m_j$ be the maxima of $|F_{S,a_j}|$ over $|z|\le6$ and over $|z|\le1$. By the Cauchy--Schwarz inequality it is enough to bound $\E\prod_jM_j^{2q}$ and $\E\prod_jm_j^{-2q}$ by $\exp(Cq^4n)$.
+
+\emph{Positive moments.} The function $|F_{S,a}|^2$ is subharmonic, and by \eqref{eq:shift} it is at most $e^{49}|\hF_S(a+z)|^2$ for $|z|\le7$. So $M_j^2\le C\int_{D(a_j,7)}|\hF_S|^2\dA$. A point lies in at most $C$ of the discs $D(a_j,7)$, because the sequence is spread. Let $V$ be the union of these discs; $|V|\le49\pi n$. Then $\sum_jM_j^2\le C_1\mathcal I$ with $\mathcal I=\int_V|\hF_S|^2\dA$. For $u\in L^2(V)$ the variable $\int_V\hF_S\bar u\dA$ equals $W(\one_S\varphi_u)$, where $\varphi_u$ does not depend on $S$. Hence the covariance operator of $\hF_S$ on $L^2(V)$ is at most the one of $\hF$, whose kernel has the absolute value $e^{-|z-w|^2/2}$; so its norm is at most $2\pi$, and its trace is at most $|V|$. If $\mu_i$ are its eigenvalues, then $\mathcal I$ has the law of $\sum\mu_i|\eta_i|^2$ with independent standard $\eta_i$, and for $0<\eps\le1/(4\pi)$
+\[
+\E e^{\eps\mathcal I}=\prod_i(1-\eps\mu_i)^{-1}\le e^{2\eps|V|}.
+\]
+Since $q\log x\le\eps'x+q\log\frac q{e\eps'}$ for $x>0$, we get with $\eps'=1/(4\pi C_1)$ that $\E\prod_jM_j^{2q}\le\exp(nq\log(Cq)+Cn)$.
+
+\emph{Negative moments: one point.} Let $J\in\N$ and let $\zeta_{a,k}=W(\one_Se_{a,k})$ be the coefficients in \eqref{eq:shift}. By Cauchy's inequality on $|z|=1$,
+\begin{equation}\label{eq:mj}
+m_j\ge\max_{k<J}\frac{|\zeta_{a_j,k}|}{\sqrt{k!}}\ge(J!)^{-1/2}\max_{k<J}|\zeta_{a_j,k}|.
+\end{equation}
+Let $B$ be a disc of radius $\frac14$ whose centre $w_0$ has absolute value $\frac14$. We claim that
+\begin{equation}\label{eq:tau}
+\int_B\Bigl|\sum_{k<J}b_ke_k\Bigr|^2\dA\ge\tau\sum_{k<J}|b_k|^2,\qquad\tau=\tau_J=e^{-C_2J\log(J+1)}.
+\end{equation}
+The integrand is $\pi^{-1}|f|^2e^{-|w|^2}$ with $f(w)=\sum_{k<J}\bar b_kw^k/\sqrt{k!}$. Let $\mu=\max_{|w-w_0|\le1/8}|f|$. The mean value property on discs of radius $\frac18$ shows that $\mu^2$ is at most $64e^{1/4}$ times the left side of \eqref{eq:tau}. By the maximum principle for $f(w)(w-w_0)^{1-J}$ outside the disc $D(w_0,\frac18)$, $|f|\le10^{J-1}\mu$ on $|w|\le1$. By Cauchy's inequality $|b_k|\le\sqrt{k!}\,10^{J-1}\mu$, hence $\sum_{k<J}|b_k|^2\le J\,J!\,100^J\mu^2$, and \eqref{eq:tau} follows. If $a$ is adjacent to $S$, then $S-a$ contains such a disc $B$. Since $\E\zeta_{a,k}\overline{\zeta_{a,l}}=\int_{S-a}e_k\bar e_l\dA$, the covariance matrix of $(\zeta_{a,k})_{k<J}$ is at least $\tau$ times the unit matrix.
+
+\emph{Two distant points.} Let $d=|a-b|$ and $d^2\ge24J$. Then
+\begin{equation}\label{eq:far}
+|\E\zeta_{a,k}\overline{\zeta_{b,l}}|\le2e^{-d^2/16}\qquad(k,l<J).
+\end{equation}
+Indeed, the left side is at most $\int|e_k(w-a)||e_l(w-b)|\dA(w)$. The sets $\{|w-a|\ge\frac d2\}$ and $\{|w-b|\ge\frac d2\}$ cover the plane, so by the Cauchy--Schwarz inequality this is at most the sum of $(\int_{|w|\ge d/2}|e_k|^2\dA)^{1/2}$ and the same with $l$. With $x=d^2/4\ge6J$ we have $\int_{|w|\ge d/2}|e_k|^2\dA=e^{-x}\sum_{i\le k}x^i/i!\le6^ke^{-5x/6}\le e^{-x/2}$.
+
+\emph{Negative moments: many points.} Let $R=\lceil C_3(J\log(J+1))^{1/2}\rceil$ with a large constant $C_3\ge25$, and divide $\{1,\dots,n\}$ into the $R$ residue classes modulo $R$. If $j\ne k$ are in one class $\cK$, then $|a_j-a_k|\ge\frac1{10}|j-k|-1\ge\frac1{20}|j-k|$. Consider the covariance matrix $\Sigma_S$ of the vector $(\zeta_{a_j,k})_{j\in\cK,k<J}$. Its diagonal blocks are at least $\tau$. By \eqref{eq:far} the sum of the absolute values of the other entries of a row is at most $4J\sum_{i\ge1}\exp(-i^2R^2/6400)\le\frac12\tau$, if $C_3$ is large enough. So $\Sigma_S\ge\frac12\tau$. For $S=\C$ the diagonal blocks are unit matrices; hence $\Sigma_S\le\Sigma_\C\le\frac32$. So with $N=J|\cK|$ the density of the vector is at most $\pi^{-N}(2/\tau)^Ne^{-\frac23|\zeta|^2}$, and the expectation of a nonnegative function of the vector is at most $(3/\tau)^N$ times its expectation for the vector $(\sqrt{3/2}\,\eta_{j,k})$ with independent standard $\eta_{j,k}$. If $0<s\le J$, then $\E(\max_{k<J}|\eta_{j,k}|)^{-s}\le1+\int_1^\infty u^{-2J/s}\,du\le2$, because $\Prob\{\max_{k<J}|\eta_{j,k}|\le x\}\le x^{2J}$. Together with \eqref{eq:mj} we obtain
+\[
+\E\prod_{j\in\cK}m_j^{-s}\le\bigl(2(3/\tau)^J(J!)^{s/2}\bigr)^{|\cK|}\le\exp\bigl(CJ^2\log(J+1)\,|\cK|\bigr)\qquad(0<s\le J).
+\]
+Choose $J\le Cq^2\log(q+1)$ such that $2qR\le J$. H\"older's inequality for the $R$ classes, with $s=2qR$, gives
+\[
+\E\prod_{j=1}^nm_j^{-2q}\le\exp\bigl(CJ^2\log(J+1)\,n/R\bigr)\le\exp\bigl(CJ^{3/2}(\log(J+1))^{1/2}n\bigr)\le\exp(Cq^4n).\qedhere
+\]
+\end{proof}
+
+\begin{lemma}[small values]\label{lem:small}
+Let $\gamma\subset\overline{D(a,1)}$ be an arc with $|\gamma|\le2$ all of whose points are adjacent to $S$. Then $\Prob\{\min_\gamma|\hF_S|\le\eps\}\le C\sqrt\eps$ for $0<\eps\le1$. In particular, almost surely $F_S$ has no zeros on $\gamma$.
+\end{lemma}
+\begin{proof}
+If $x$ is adjacent to $S$, then $\E|\hF_S(x)|^2\ge\frac1{16}e^{-1/4}$ by \eqref{eq:var-loc}. Let $D_*=\max_{|z|\le1}|F_{S,a}'(z)|$. Since the coefficients in \eqref{eq:shift} have variance at most $1$, $\E D_*^2\le C$, and so $\Prob\{D_*>\eps^{-1/4}\}\le C\sqrt\eps$. Suppose that $D_*\le\eps^{-1/4}$ and that $|\hF_S(a+z)|\le\eps$ for some $a+z\in\gamma$. Then $|F_{S,a}(z)|\le e^{1/2}\eps\le2\eps$. Choose at most $2\eps^{-5/4}$ points of $\gamma-a$ such that every point of $\gamma-a$ has distance at most $\eps^{5/4}$ from one of them. At one of these points $|F_{S,a}|\le3\eps$. For each point the probability of this is at most $C\eps^2$, because $F_{S,a}$ is there a complex Gaussian variable of variance at least~$c$. The sum over the points is at most $C\eps^{3/4}$.
+\end{proof}
+
+\begin{corollary}\label{cor:exp}
+Let $\gamma$ be a segment, or an arc of a circle of radius $\varrho\ge1$ with $|\gamma|\le\pi\varrho$, and suppose that all points of $\gamma$ are adjacent to $S$. Then $\E\exp(q|\Phi_{F_S}(\gamma)|)\le\exp(C(1+q)^4(1+|\gamma|))$ for $q\ge0$.
+\end{corollary}
+\begin{proof}
+Divide $\gamma$ into $n=\lceil|\gamma|\rceil$ arcs of equal length $\lambda\le1$. If $n\ge2$, then $\lambda\ge\frac12$. The distance of two points of a circle of radius $\varrho$ whose distance along the circle is $x\le\pi\varrho$ is $2\varrho\sin(x/2\varrho)\ge2x/\pi$. So the midpoints of the arcs are spread, and the claim follows from \eqref{eq:one-arc} and Lemma~\ref{lem:exp}.
+\end{proof}
+
+\subsection{The influence of distant noise}
+\begin{lemma}\label{lem:leak}
+Let $S'\subset S$ be Borel sets. Let $\beta_1,\dots,\beta_n$ be arcs of length at most $1$ whose points are adjacent to $S'$ (hence also to $S$), such that the midpoints $a_1,\dots,a_n$ form a spread sequence and $\dist(a_j,S\setminus S')\ge\frac j{10}-1$ for all $j$. Then for $s\ge0$
+\[
+\E\exp\Bigl(s\sum_{j=1}^n\bigl|\Phi_{F_S}(\beta_j)-\Phi_{F_{S'}}(\beta_j)\bigr|\Bigr)\le\exp\bigl(C(1+s)^8\bigr).
+\]
+The constant does not depend on $n$, on the arcs and on the sets $S$, $S'$.
+\end{lemma}
+\begin{proof}
+Let $G=F_{S\setminus S'}=F_S-F_{S'}$ and $\widehat G=\hF_S-\hF_{S'}$. Let $d_j=(\frac j{10}-1)_+$ and $\eps_j=\exp(-d_j^2/16)\le1$. By subharmonicity, as in the proof of Lemma~\ref{lem:exp}, and by \eqref{eq:var-loc},
+\[
+\E\max_{\overline{D(a_j,1)}}|\widehat G|^2\le C\int_{D(a_j,2)}\E|\widehat G|^2\dA\le C\exp\bigl(-(d_j-2)_+^2\bigr)\le C\exp(-d_j^2/2).
+\]
+So $\Prob\{\max_{\overline{D(a_j,1)}}|\widehat G|>\eps_j^2\}\le C\eps_j^{-4}\exp(-d_j^2/2)=C\exp(-d_j^2/4)$. By Lemma~\ref{lem:small}, $\Prob\{\min_{\beta_j}|\hF_{S'}|\le2\eps_j\}\le C\exp(-d_j^2/32)$. Let $B_j$ be the union of these two events; $\Prob(B_j)\le C\exp(-d_j^2/32)$.
+
+Let $\Delta_j=\Phi_{F_S}(\beta_j)-\Phi_{F_{S'}}(\beta_j)$. Outside $B_j$ we have $|G/F_{S'}|\le\frac12\eps_j\le\frac12$ on $\beta_j$. So $F_S/F_{S'}=1+G/F_{S'}$ has an argument in $[-\eps_j,\eps_j]$, and $|\Delta_j|\le\eps_j$ by \eqref{eq:quot}. On $B_j$ we use \eqref{eq:one-arc}: $|\Delta_j|\le Z_j:=C_0(2+Y_{a_j}(S)+Y_{a_j}(S'))$. Hence $\sum_j|\Delta_j|\le\sum_j\eps_j+\sum_j\one_{B_j}Z_j\le C+\sum_j\one_{B_j}Z_j$. If at least one of the events $B_j$ occurs, let $i$ be the largest index of such an event; then $\sum_j\one_{B_j}Z_j\le\sum_{j\le i}Z_j$. So in any case
+\[
+\exp\Bigl(s\sum_j\one_{B_j}Z_j\Bigr)\le1+\sum_{i=1}^n\one_{B_i}\exp\Bigl(s\sum_{j\le i}Z_j\Bigr).
+\]
+We take expectations and use the Cauchy--Schwarz inequality and Lemma~\ref{lem:exp} for $S$ and for $S'$:
+\[
+\E\exp\Bigl(s\sum_j\one_{B_j}Z_j\Bigr)\le1+\sum_{i\ge1}\Prob(B_i)^{1/2}\Bigl(\E e^{2s\sum_{j\le i}Z_j}\Bigr)^{1/2}\le1+C\sum_{i\ge1}\exp\bigl(-ci^2+C(1+s)^4i\bigr)\le\exp\bigl(C(1+s)^8\bigr),
+\]
+since $d_i^2\ge\frac1{200}i^2-1$.
+\end{proof}
+
+\section{Decomposition into independent blocks}\label{sec:blocks}
+
+A \emph{cell} is one of the following two kinds of sets, together with an arc, its \emph{base}. (i) A strip $\{\alpha<\re w<\beta\}$, $-\infty<\alpha<\beta<\infty$, $\beta-\alpha\ge1$; its base is the segment $[\alpha,\beta]\subset\R$, oriented to the right. (ii) A sector $\{\varrho e^{i\varphi}:\varrho>0,\ \varphi_0<\varphi<\varphi_0+\beta\}$ with $0<\beta\le2\pi$ of a circle of radius $r\ge1$, with $r\beta\ge1$; its base is the arc $\{re^{i\varphi}:\varphi_0\le\varphi\le\varphi_0+\beta\}$, oriented counterclockwise. A sector with $\beta=2\pi$ is the plane without a ray; since a ray is a null set, its function is $F$.
+
+\emph{All points of the base of a cell are adjacent to the cell.} For a strip this holds because its width is at least $1$. For a sector let $a$ be a point of the base; by symmetry we may assume that its angular distance from the end of the base is at least $\beta/2$. The disc of radius $\frac14$ that touches the ray $\{\varrho a:\varrho>0\}$ at $a$ and lies on the side of this end is seen from $0$ under the angle $2\arctan\frac1{4r}\le\frac1{2r}\le\frac\beta2$. So it lies in the sector.
+
+\begin{lemma}\label{lem:cut}
+Let $S'$ be a cell with base $\gamma'$, and let $S\supset S'$ be a Borel set. Then for $s\ge0$
+\[
+\E\exp\bigl(s|\Phi_{F_S}(\gamma')-\Phi_{F_{S'}}(\gamma')|\bigr)\le\exp\bigl(C(1+s)^8\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Cut $\gamma'$ at its midpoint, and divide each half into arcs of equal length $\lambda\in[\frac12,1]$; this is possible since $|\gamma'|\ge1$. Number the arcs of each half from the end of $\gamma'$. Let $a_1,a_2,\dots$ be the midpoints of the arcs of one half. The distance of $a_j$ from the nearer end along $\gamma'$ is $x_j=(j-\frac12)\lambda$. For a strip $|a_j-a_k|=\lambda|j-k|$ and $\dist(a_j,\C\setminus S')=x_j$. For a sector of a circle of radius $r$ we have $x_j\le\frac12|\gamma'|\le\pi r$. So $|a_j-a_k|\ge\frac2\pi\lambda|j-k|$ as in the proof of Corollary~\ref{cor:exp}. The distance of $a_j$ from a ray that starts at $0$ and forms the angle $\varphi\in[0,\pi]$ with the direction of $a_j$ is $r\sin\varphi$ for $\varphi\le\frac\pi2$ and $r$ for $\varphi\ge\frac\pi2$; it is a nondecreasing function of $\varphi$ and at least $r\varphi/\pi$. For the two rays that bound $S'$ this angle is at least $x_j/r$. So $\dist(a_j,\C\setminus S')\ge x_j/\pi$. In all cases the midpoints are spread, and $\dist(a_j,S\setminus S')\ge\frac1{2\pi}(j-\frac12)\ge\frac j{10}-1$. As the points of $\gamma'$ are adjacent to $S'$, we can apply Lemma~\ref{lem:leak} to both halves, with $2s$ in place of $s$, and the claim follows from the Cauchy--Schwarz inequality.
+\end{proof}
+
+\begin{proposition}\label{prop:blocks}
+Let $L\ge1$ and $N\in\N$. Let either $S=\{0<\re w<NL\}$ and $\gamma=[0,NL]$, or $S=\C$ and let $\gamma$ be the circle $|z|=r$ with $r\ge1$ and $2\pi r=NL$, where $N$ is even. Divide $\gamma$ into $N$ consecutive arcs $\gamma_1,\dots,\gamma_N$ of length $L$, let $S_i$ be the cell with base $\gamma_i$, a strip in the first case and a sector in the second case, and let
+\[
+\cD=\Phi_{F_S}(\gamma)-\sum_{i=1}^N\Phi_{F_{S_i}}(\gamma_i).
+\]
+The random variables $\Phi_{F_{S_i}}(\gamma_i)$ are independent and identically distributed. Moreover $|\E\cD|\le CN$, $\E\cD=0$ in the first case, and
+\begin{equation}\label{eq:D}
+\log\E e^{s(\cD-\E\cD)}\le CN\,s^2(1+|s|)^8\qquad\text{for all }s\in\R.
+\end{equation}
+\end{proposition}
+\begin{proof}
+The first statement follows from \eqref{eq:iso}, since the $S_i$ are disjoint.
+
+\emph{The tree.} We may assume that $N\ge2$. Consider the binary tree whose nodes are the following sets of consecutive indices. The root is $\{1,\dots,N\}$. A node $\nu$ with $m(\nu)\ge2$ elements has two children $\nu'$ and $\nu''$, which consist of its first $\lceil m(\nu)/2\rceil$ and its last $\lfloor m(\nu)/2\rfloor$ elements. The leaves are the single indices. For a node $\nu$ let $\gamma_\nu$ be the union of the arcs $\gamma_i$, $i\in\nu$, and $S_\nu$ the cell with base $\gamma_\nu$; for the root in the second case we take $S_\nu=\C$, and its children are two half-planes. Up to a null set $S_\nu$ is the disjoint union of $S_{\nu'}$ and $S_{\nu''}$. For an inner node let
+\[
+\Delta_\nu=\Phi_{F_{S_\nu}}(\gamma_\nu)-\Phi_{F_{S_{\nu'}}}(\gamma_{\nu'})-\Phi_{F_{S_{\nu''}}}(\gamma_{\nu''}).
+\]
+Then $\cD=\sum_\nu\Delta_\nu$, the sum over the $N-1$ inner nodes. As $\Phi_{F_{S_\nu}}(\gamma_\nu)=\Phi_{F_{S_\nu}}(\gamma_{\nu'})+\Phi_{F_{S_\nu}}(\gamma_{\nu''})$, Lemma~\ref{lem:cut} gives $\log\E e^{s|\Delta_\nu|}\le C(1+s)^8$ for $s\ge0$. In particular $|\E\Delta_\nu|\le C$. In the first case all fluxes have symmetric laws (Section~\ref{ss:flux}), so $\E\Delta_\nu=0$. Let $\Delta^\circ_\nu=\Delta_\nu-\E\Delta_\nu$. Then
+\begin{equation}\label{eq:one-cut}
+\log\E e^{s\Delta^\circ_\nu}\le Cs^2(1+|s|)^8\qquad(s\in\R).
+\end{equation}
+For $|s|\le1$ this follows from $\E e^{s\Delta^\circ_\nu}\le1+\frac{s^2}2\E\bigl[(\Delta^\circ_\nu)^2e^{|\Delta^\circ_\nu|}\bigr]\le1+Cs^2$; for $|s|\ge1$ from $(1+|s|)^8\le s^2(1+|s|)^8$.
+
+\emph{Summation over the tree.} For $k\ge1$ let $\mathcal N_k$ be the set of the nodes with $2^{k-1}<m(\nu)\le2^k$. A child of a node in $\mathcal N_k$ has at most $2^{k-1}$ elements. So the nodes in $\mathcal N_k$ are pairwise disjoint, their number is at most $2^{1-k}N$, and the variables $\Delta_\nu$, $\nu\in\mathcal N_k$, are independent, because $\Delta_\nu$ depends only on the noise in $S_\nu$. Let $q_k=\pi^2k^2/6$, so that $\sum_{k\ge1}1/q_k=1$. By H\"older's inequality between the levels and \eqref{eq:one-cut},
+\[
+\log\E e^{s(\cD-\E\cD)}\le\sum_{k\ge1}\frac1{q_k}\sum_{\nu\in\mathcal N_k}\log\E e^{q_ks\Delta^\circ_\nu}\le\sum_{k\ge1}\frac{2^{1-k}N}{q_k}\,C(q_ks)^2(1+q_k|s|)^8\le CNs^2(1+|s|)^8\sum_{k\ge1}2^{-k}q_k^9 .\qedhere
+\]
+\end{proof}
+
+For real $T\ge1$ let
+\begin{equation}\label{eq:PhiT}
+\Phi(T)=\Phi_{F_S}([0,T]),\qquad S=\{0<\re w<T\}.
+\end{equation}
+This is the number of turns around the origin on $[0,T]$ of the function built from the noise in the strip. In the first case of Proposition~\ref{prop:blocks} the summands have the law of $\Phi(L)$. By Section~\ref{ss:flux} the law of $\Phi(T)$ is symmetric. By Lemma~\ref{lem:cut} with $S=\C$,
+\begin{equation}\label{eq:nuPhi}
+\log\E e^{s|\nu_T-\Phi(T)|}\le C(1+s)^8\qquad(s\ge0,\ T\ge1).
+\end{equation}
+
+\begin{lemma}[blocks of a large circle]\label{lem:straight}
+Let $L\ge1$ be fixed. For $r\ge L$ let $N_r=2\lfloor\pi r/L\rfloor$ and $L_r=2\pi r/N_r$, and let $X_r=\Phi_{F_S}(\gamma)$, where $S$ is a sector of the circle of radius $r$ whose base $\gamma$ has the length $L_r$. Then $L\le L_r\le2L$, $L_r\to L$, and as $r\to\infty$
+\[
+\E e^{\theta X_r}\to\E e^{\theta\Phi(L)}\ \ (\theta\in\R),\qquad\E X_r^k\to\E\Phi(L)^k\ \ (k\in\N).
+\]
+Moreover $\sup_{r\ge2L}\E e^{s|X_r|}<\infty$ for every $s\ge0$.
+\end{lemma}
+\begin{proof}
+The law of $X_r$ does not depend on the position of the sector. By \eqref{eq:iso} we may replace the sector and its base by their images $S_r$ and $\Gamma_r$ under a direct isometry for which $\Gamma_r$ has the parametrization $z_r(x)=ir(1-e^{ix/r})$, $0\le x\le L_r$; the centre of the circle is moved to $ir$, and $\Gamma_r$ starts at $0$ in the direction of the positive real axis. As $r\to\infty$, $z_r(x)\to x$ and the right normal $-ie^{ix/r}$ tends to $-i$, uniformly for $0\le x\le2L$, and $\one_{S_r}\to\one_S$ almost everywhere, where $S=\{0<\re w<L\}$. We use the same noise $W$ for all these sets. By \eqref{eq:var-loc} and dominated convergence $\int_{D(0,3L)}\E|F_{S_r}-F_S|^2\dA\to0$. By subharmonicity $F_{S_r}\to F_S$ uniformly on $D(0,3L-\frac12)$, in probability. Almost surely $F_S$ has no zeros on $[0,L]$ (Lemma~\ref{lem:small}), hence none in a neighbourhood of $[0,L]$. So $\Delta_{\Gamma_r}\arg F_{S_r}\to\Delta_{[0,L]}\arg F_S$ in probability. By \eqref{eq:flux}, $\Phi_{F_{S_r}}(\Gamma_r)\to\Phi(L)$ in probability, since $\re(\nn\bar z)\to0$ uniformly on $\Gamma_r$. By Corollary~\ref{cor:exp} the exponential moments of $\Phi_{F_{S_r}}(\Gamma_r)$ are bounded uniformly in $r\ge2L$. So the random variables $e^{\theta X_r}$ and $X_r^k$ are uniformly integrable, and the expectations converge.
+\end{proof}
+
+\section{The critical scale: proof of Theorem~\ref{thm:critical}(a), (b)}\label{sec:critical}
+
+\subsection{Large deviations by approximation}
+We use the theorem of G\"artner and Ellis \cite[Theorem~2.3.6]{DZ98} in the following form. Let $a_t\to\infty$ and let $V_t$ be real random variables such that $\Lambda(\theta)=\lim_ta_t^{-1}\log\E e^{\theta a_tV_t}$ exists and is finite for every $\theta\in\R$. Then the upper bound of the large deviation principle holds with speed $a_t$ and the function $\Lambda^*(x)=\sup_\theta(\theta x-\Lambda(\theta))$, whose sublevel sets are compact. If $\Lambda$ is differentiable on $\R$, then the lower bound holds too. In \cite{DZ98} the theorem is stated for sequences and with the speed $n$; the proof is the same for every speed that tends to infinity, and one applies it along arbitrary sequences $t_i\to\infty$. We do not know whether the function $p$ in Theorem~\ref{thm:critical} is differentiable. This is why we need the next lemma.
+
+\begin{lemma}\label{lem:LDP}
+Let $V_t$, $t\ge1$, be real random variables. Suppose that for every $L\in\N$ and all large $t$ there is a random variable $V_{t,L}$ on the same probability space as $V_t$ such that
+\begin{enumerate}
+\item[(H1)] for every $\theta\in\R$ the limit $\Lambda_L(\theta)=\lim_{t\to\infty}t^{-1}\log\E e^{\theta V_{t,L}}$ exists and is finite, and $\Lambda_L$ is differentiable on $\R$;
+\item[(H2)] for every $s\ge0$, $\eps_L(s)=\limsup_{t\to\infty}t^{-1}\log\E e^{s|V_t-V_{t,L}|}$ tends to $0$ as $L\to\infty$.
+\end{enumerate}
+Then for every $\theta\in\R$ the limits $\Lambda(\theta)=\lim_{t\to\infty}t^{-1}\log\E e^{\theta V_t}$ and $\lim_{L\to\infty}\Lambda_L(\theta)$ exist, are finite, and are equal. If $\Lambda^*$ is finite on $\R$, then $V_t/t$ satisfies the large deviation principle with speed $t$ and rate function $\Lambda^*$.
+\end{lemma}
+\begin{proof}
+Let $\overline\Lambda(\theta)$ and $\underline\Lambda(\theta)$ be the upper and the lower limit of $t^{-1}\log\E e^{\theta V_t}$, and let $\lambda^+$ and $\lambda^-$ be the upper and the lower limit of $\Lambda_L$ as $L\to\infty$. Let $q>1$. By H\"older's inequality
+\[
+\overline\Lambda(\theta)\le\tfrac1q\Lambda_L(q\theta)+\tfrac1{q'}\eps_L(q'|\theta|),\qquad\Lambda_L(\theta/q)\le\tfrac1q\underline\Lambda(\theta)+\tfrac1{q'}\eps_L(q'|\theta|/q).
+\]
+For $L\to\infty$ we get $\overline\Lambda(\theta)\le\frac1q\lambda^-(q\theta)$ and $\lambda^+(\theta/q)\le\frac1q\underline\Lambda(\theta)$. The two inequalities above, for one large $L$, show that $\overline\Lambda(\theta)<\infty$ and $\underline\Lambda(\theta)>-\infty$; so $\lambda^\pm$ are finite too. Moreover $\lambda^+(\theta/q^2)\le\frac1q\underline\Lambda(\theta/q)\le\frac1q\overline\Lambda(\theta/q)\le q^{-2}\lambda^-(\theta)$. The function $\lambda^+$ is convex, as an upper limit of convex functions, hence continuous. For $q\to1$ we obtain $\lambda^+\le\lambda^-$. So $\Lambda_L$ converges to a finite convex function $\lambda$. Now $q\lambda(\theta/q)\le\underline\Lambda(\theta)\le\overline\Lambda(\theta)\le\frac1q\lambda(q\theta)$, and for $q\to1$ the first claim follows with $\Lambda=\lambda$.
+
+The upper bound of the large deviation principle follows from the theorem of G\"artner and Ellis. Let $\Lambda^*$ be finite on $\R$. We claim that
+\begin{equation}\label{eq:claim}
+\limsup_{L\to\infty}\Lambda_L^*(y)\le\Lambda^*(y)\qquad(y\in\R).
+\end{equation}
+Let $b=\max(\Lambda^*(y-1),\Lambda^*(y+1))$. From $\Lambda(\theta)\ge\theta(y\pm1)-b$ we get $\theta y-\Lambda(\theta)\le b-|\theta|$. Let $\Theta=b+2$. For large $L$ the concave function $\theta\mapsto\theta y-\Lambda_L(\theta)$ is at most $-1$ at $\pm\Theta$, and it is $0$ at $0$; so it is negative for $|\theta|\ge\Theta$, and $\Lambda_L^*(y)=\max_{|\theta|\le\Theta}(\theta y-\Lambda_L(\theta))$. Pointwise convergence of convex functions is uniform on compact sets. This proves \eqref{eq:claim}.
+
+Let $G$ be open, $y\in G$ and $(y-2\eta,y+2\eta)\subset G$. Then
+\[
+\Prob\{V_t/t\in G\}\ge\Prob\{|V_{t,L}/t-y|<\eta\}-\Prob\{|V_t-V_{t,L}|\ge\eta t\}.
+\]
+By (H1) and the theorem of G\"artner and Ellis the lower limit of $t^{-1}\log$ of the first probability is at least $-\Lambda_L^*(y)$. By Chebyshev's inequality the upper limit of $t^{-1}\log$ of the second one is at most $-s\eta+\eps_L(s)$ for every $s\ge0$. Take $s=(\Lambda^*(y)+2)/\eta$. For all large $L$ we have $\eps_L(s)\le\frac12$ and, by \eqref{eq:claim}, $\Lambda_L^*(y)\le\Lambda^*(y)+\frac12$. So the second probability is negligible, and the lower limit of $t^{-1}\log\Prob\{V_t/t\in G\}$ is at least $-\Lambda_L^*(y)$. For $L\to\infty$ this gives the lower bound.
+\end{proof}
+
+\subsection{The limit \texorpdfstring{$p$}{p}}\label{ss:limit}
+We apply Lemma~\ref{lem:LDP} twice. For $L\in\N$ let
+\begin{equation}\label{eq:LambdaL}
+\Lambda_L(\theta)=\frac1L\log\E e^{\theta\Phi(L)} .
+\end{equation}
+By Corollary~\ref{cor:exp} this is finite for all $\theta\in\R$; so it is a real-analytic function of $\theta$.
+
+\emph{The line.} Let $V_T=\nu_T$. For $T\ge L$ let $N=\lfloor T/L\rfloor$, and let $V_{T,L}=\sum_{i\le N}\Phi_{F_{S_i}}(\gamma_i)$ be the sum in the first case of Proposition~\ref{prop:blocks}. This is a sum of $N$ independent copies of $\Phi(L)$; so (H1) holds with the functions \eqref{eq:LambdaL}. Furthermore
+\[
+V_T-V_{T,L}=\cD+\bigl(\nu_{NL}-\Phi(NL)\bigr)+\Phi_F([NL,T]).
+\]
+By \eqref{eq:D}, \eqref{eq:nuPhi} and Corollary~\ref{cor:exp}, and since $\E e^{s|\cD|}\le\E e^{s\cD}+\E e^{-s\cD}$, we have $\eps_L(s)\le C(1+s)^{10}/L$, and (H2) holds.
+
+\emph{The circle.} Let $t=2\pi r$ and $V_t=n(r)-r^2$. For $r\ge L$ let $N=N_r$ and $L_r$ be as in Lemma~\ref{lem:straight}. The second case of Proposition~\ref{prop:blocks}, with $L_r$ in place of $L$, and \eqref{eq:circle} give
+\begin{equation}\label{eq:decomp}
+n(r)-r^2=\sum_{i=1}^{N_r}X^\circ_{r,i}+\cD_r^\circ .
+\end{equation}
+Here $X_{r,1},X_{r,2},\dots$ are independent copies of $X_r$, $X_{r,i}^\circ=X_{r,i}-\E X_r$ and $\cD_r^\circ=\cD_r-\E\cD_r$; the means cancel since $\E n(r)=r^2$. Let $V_{t,L}$ be the sum. By Lemma~\ref{lem:straight}, $\E X_r\to\E\Phi(L)=0$ and $\E e^{\theta X_r^\circ}\to\E e^{\theta\Phi(L)}$; and $N_r/(2\pi r)=1/L_r\to1/L$. So (H1) holds, again with the functions \eqref{eq:LambdaL}. By \eqref{eq:D}, $\eps_L(s)\le C(1+s)^{10}/L$.
+
+So by the first part of Lemma~\ref{lem:LDP} the following limits exist, are finite and are equal:
+\begin{equation}\label{eq:pp}
+p(\theta)=\lim_{T\to\infty}\frac1T\log\E e^{\theta\nu_T}=\lim_{r\to\infty}\frac1{2\pi r}\log\E e^{\theta(n(r)-r^2)}=\lim_{L\to\infty}\Lambda_L(\theta).
+\end{equation}
+The function $p$ is convex, as a limit of convex functions, and even, because the law of $\nu_T$ is symmetric. As $\E\nu_T=0$, Jensen's inequality gives $p\ge0=p(0)$.
+
+For $q>1$, $L\in\N$ and $|\theta|\le1/q'$ the decomposition \eqref{eq:decomp} gives more precisely
+\begin{equation}\label{eq:quant}
+p(\theta)\le\tfrac1q\Lambda_L(q\theta)+\frac{Cq'\theta^2}L,\qquad\Lambda_L(\theta/q)\le\tfrac1q\,p(\theta)+\frac{Cq'\theta^2}L .
+\end{equation}
+Indeed, by H\"older's inequality and \eqref{eq:D},
+\begin{align*}
+\log\E e^{\theta(n(r)-r^2)}&\le\tfrac1qN_r\log\E e^{q\theta X_r^\circ}+\tfrac1{q'}CN_r(q'\theta)^2(1+q'|\theta|)^8,\\
+N_r\log\E e^{\theta X^\circ_r/q}&\le\tfrac1q\log\E e^{\theta(n(r)-r^2)}+\tfrac1{q'}CN_r(q'\theta/q)^2(1+q'|\theta|/q)^8 ;
+\end{align*}
+divide by $2\pi r$ and let $r\to\infty$. Since $\E\Phi(1)=0$, we have $\Lambda_1(2\theta)\le C\theta^2$ for $|\theta|\le\frac12$, and \eqref{eq:quant} with $L=1$, $q=2$ gives
+\begin{equation}\label{eq:p-small}
+p(\theta)\le C\theta^2\qquad(|\theta|\le\tfrac12).
+\end{equation}
+
+\subsection{Independent Gaussian coefficients}
+\begin{lemma}\label{lem:tilt}
+Let $s\colon\R\to(0,\infty)$ be a continuous function with $|s(y)-1|\le C_se^{-y^2/4}$ for all $y$, where $C_s$ is a constant, and let
+\[
+\delta=\frac{\int_\R y\,s(y)e^{-y^2/2}\,dy}{\int_\R s(y)e^{-y^2/2}\,dy}.
+\]
+Then $2\pi p(\theta)\ge\theta\delta-\int_\R(s-1-\log s)\,dy$ for all $\theta\in\R$. So $J(\delta)\le\int_\R(s-1-\log s)\,dy$.
+\end{lemma}
+\begin{proof}
+Let $Q_r$ be the law under which the coefficients $\zeta_k$ in \eqref{eq:GEF} are independent centred complex Gaussian variables with the variances $s_k=s((k-r^2)/r)$. The relative entropy of a complex Gaussian law of variance $\sigma$ with respect to the standard one is $\sigma-1-\log\sigma$. So $H(Q_r|\Prob)=\sum_{k\ge0}(s_k-1-\log s_k)=r\int_\R(s-1-\log s)\,dy+o(r)$ as $r\to\infty$. Indeed, $r^{-1}$ times the sum is a Riemann sum with mesh $1/r$ on $[-r,\infty)$ of a continuous function that is $O(e^{-y^2/4})$.
+
+Let $\kappa(u)=\sum_ks_ku^{2k}/k!=\E_{Q_r}|F(z)|^2$ for $|z|=u$. By Jensen's formula and since $\E\log|\eta|$ is the same number for all standard $\eta$, $\int_{u_1}^{u_2}\E_{Q_r}n(u)\frac{du}u=\frac12\log\frac{\kappa(u_2)}{\kappa(u_1)}$. As $\E_{Q_r}n(u)$ is nondecreasing in $u$ and the right side is smooth, $\E_{Q_r}n(u)=\frac u2\frac{\kappa'(u)}{\kappa(u)}$ for all $u>0$. Hence
+\[
+\frac{\E_{Q_r}n(r)-r^2}r=\frac1r\cdot\frac{\sum_k(k-r^2)s_kr^{2k}/k!}{\sum_ks_kr^{2k}/k!}=\frac{\E\,Y_rs(Y_r)}{\E\,s(Y_r)},\qquad Y_r=\frac{\mathcal P_r-r^2}r,
+\]
+where $\mathcal P_r$ is a Poisson variable with mean $r^2$. As $r\to\infty$, $Y_r$ converges in law to a real standard Gaussian variable, and $\E Y_r^2=1$. So the quotient tends to $\delta$.
+
+For a random variable $V$ that is integrable with respect to a law $Q$ with $H(Q|\Prob)<\infty$ we have $\log\E e^V\ge\E_QV-H(Q|\Prob)$. We take $V=\theta(n(r)-r^2)$ and $Q=Q_r$, divide by $r$, let $r\to\infty$ and use \eqref{eq:pp}.
+\end{proof}
+
+\subsection{End of the proof}
+\emph{The function $J$ is finite.} Let $\delta\ge0$. For $b\ge0$ let $s_b(y)=1+b\exp(-\frac12(y-3\delta-3)^2)$. The quotient in Lemma~\ref{lem:tilt} is for $s=s_b$ a continuous function of $b$, equal to $0$ for $b=0$, and it tends to $\frac12(3\delta+3)>\delta$ as $b\to\infty$. So there is $b$ for which it is $\delta$, and Lemma~\ref{lem:tilt} gives $J(\delta)<\infty$. As $J$ is even, it is finite on $\R$, and so is $I$.
+
+\emph{The function $I$} is convex and even; being finite, it is continuous. Since $p\ge0=p(0)$, we have $I\ge0=I(0)$. By \eqref{eq:p-small}, $I(x)\ge\sup_{|\theta|\le1/2}(\theta x-C\theta^2)>0$ for $x\ne0$. If $0\le x<y$, then $I(x)\le\frac xyI(y)<I(y)$. So $I$ is strictly increasing on $[0,\infty)$. This and Lemma~\ref{lem:LDP} for the line prove Theorem~\ref{thm:critical}(a).
+
+\emph{The circle.} By Lemma~\ref{lem:LDP}, $(n(r)-r^2)/(2\pi r)$ satisfies the large deviation principle with speed $2\pi r$ and rate function $I$. This is the same as the principle for $(n(r)-r^2)/r$ with speed $r$ and rate function $J(x)=2\pi I(x/2\pi)$. Since $J$ is continuous and strictly increasing on $[0,\infty)$, its infimum over $(\delta,\infty)$ and over $[\delta,\infty)$ is $J(\delta)$. So the probability of $\{n(r)-r^2>\delta r\}$ has the asserted limit. As $J$ is even, the same holds for $\{n(r)-r^2<-\delta r\}$. The two-sided probability is at least the larger and at most twice the larger one-sided probability. This proves Theorem~\ref{thm:critical}(b). \qed
+
+\section{The variance, small \texorpdfstring{$\delta$}{delta}, and moderate deviations}\label{sec:small}
+
+\subsection{The variance of \texorpdfstring{$n(r)$}{n(r)}}
+The asymptotics \eqref{eq:var-intro} are due to Forrester and Honner \cite{FH99}; for analogous results on complex manifolds see Shiffman and Zelditch \cite{SZ08}. Nazarov and Sodin \cite[Theorem~1.1]{NS11} have an exact formula for the variance of all linear statistics of the zeros. For the disc the variance takes the following form, for which we give a direct proof. We have not found the explicit formula \eqref{eq:var-exact} and the second term of the expansion in the literature. Only the leading term is used below.
 
 \begin{proposition}\label{prop:var}
-For every $R>0$,
-\begin{equation}\label{eq:var-series}
-\Var n(R)=R^2\sum_{a=1}^\infty\frac1a\,\varphi'(2aR^2),\qquad\varphi(x)=x\,e^{-x}I_1(x),
+Let $\mathrm I_0$ and $\mathrm I_1$ be the modified Bessel functions of the first kind. For every $r>0$
+\begin{equation}\label{eq:var-exact}
+\Var n(r)=2r^4\sum_{j=1}^\infty e^{-2jr^2}\bigl(\mathrm I_0(2jr^2)-\mathrm I_1(2jr^2)\bigr).
 \end{equation}
-where $I_\nu$ is the modified Bessel function of the first kind. Consequently, as $R\to\infty$,
-\begin{equation}\label{eq:var-asymp}
-\Var n(R)=c_1R+\frac{c_2}{R}+O(R^{-3}),\qquad c_1=\frac{\zeta(3/2)}{4\sqrt\pi},\quad c_2=\frac{3\,\zeta(5/2)}{64\sqrt\pi}=0.03547\,749\ldots
-\end{equation}
+As $r\to\infty$, $\Var n(r)=c_1r+c_2r^{-1}+O(r^{-3})$ with $c_1=\zeta(3/2)/(4\sqrt\pi)$ and $c_2=3\zeta(5/2)/(64\sqrt\pi)$.
 \end{proposition}
-
 \begin{proof}
-\emph{Step 1: the formula of Theorem~\ref{thm:NS-var} for $h=\one_\D$.} Fix a radial function $\chi\in C_0^\infty(\Rset^2)$ with $\chi\ge0$, $\int\chi=1$ and support in $\D$. Put $\chi_\eps(x)=\eps^{-2}\chi(x/\eps)$ and $h_\eps=\one_\D*\chi_\eps\in C_0^\infty$. Then $0\le h_\eps\le1$, $h_\eps(x)=\one_\D(x)$ whenever $\bigl||x|-1\bigr|\ge\eps$, and $\hat h_\eps(\lambda)=\hat\one_\D(\lambda)\hat\chi(\eps\lambda)$ with $|\hat\chi|\le1$ and $\hat\chi(\eps\lambda)\to1$ as $\eps\to0$. Hence $|n(R,h_\eps)-n(R)|\le\nu_\eps$, the number of zeros in the annulus $\{(1-\eps)R\le|z|\le(1+\eps)R\}$. For $\eps\le\frac12$ we have $\nu_\eps\le\nu_{1/2}$, which has a finite second moment (all moments of the number of zeros in a bounded set are finite, for instance by Jensen's formula), and $\nu_\eps\to0$ almost surely as $\eps\to0$ by \ref{G3}. By dominated convergence, $n(R,h_\eps)\to n(R)$ in $L^2$, so $\Var n(R,h_\eps)\to\Var n(R)$. On the other side, $|\hat h_\eps|^2M(\cdot/R)\le|\hat\one_\D|^2\sup M$ and $\hat\one_\D\in L^2$, so dominated convergence applies again. Therefore
+Let $A_u$ be the mean of $U=\log|F|-\frac12|z|^2$ over the circle $|z|=u$. If $\xi$ and $\eta$ are jointly complex Gaussian and standard, then $\Cov(\log|\xi|,\log|\eta|)=\frac14\sum_{j\ge1}|\E\xi\bar\eta|^{2j}/j^2$ \cite[Lemma~2.2]{NS11}. The correlation coefficient of $F(z)$ and $F(w)$ has the absolute value $e^{-|z-w|^2/2}$. So for $u,v>0$
 \[
-\Var n(R)=R^2\int_{\Rset^2}|\hat\one_\D(\lambda)|^2M(\lambda/R)\dA(\lambda),\qquad\hat\one_\D(\lambda)=\frac{J_1(2\pi|\lambda|)}{|\lambda|},
+\Cov(A_u,A_v)=\frac14\sum_{j\ge1}\frac1{j^2}\cdot\frac1{2\pi}\int_0^{2\pi}e^{-j|u-ve^{i\varphi}|^2}\,d\varphi=:c(u,v)=\frac14\sum_{j\ge1}\frac{e^{-j(u^2+v^2)}\,\mathrm I_0(2juv)}{j^2}.
 \]
-where $J_1$ is the Bessel function of the first kind; the formula for $\hat\one_\D$ is classical.
+We differentiate the terms, using $\mathrm I_0'=\mathrm I_1$ and $\mathrm I_1'(x)=\mathrm I_0(x)-\mathrm I_1(x)/x$. With $x=2juv$,
+\[
+\partial_u\partial_v\bigl(e^{-j(u^2+v^2)}\,\mathrm I_0(2juv)\bigr)=4j^2e^{-j(u-v)^2}\Bigl(2uv\,e^{-x}\bigl(\mathrm I_0(x)-\mathrm I_1(x)\bigr)-(u-v)^2e^{-x}\mathrm I_1(x)\Bigr).
+\]
+As $e^{-x}\mathrm I_1(x)=O(x^{-1/2})$, $e^{-x}(\mathrm I_0(x)-\mathrm I_1(x))=O(x^{-3/2})$ and $(u-v)^2e^{-j(u-v)^2}\le1/j$, the $j$-th term of the differentiated series is $O(j^{-3/2})$, locally uniformly in $u,v>0$; the series of the first derivatives converges in the same way. So $c$ has the continuous mixed derivative $\partial_u\partial_vc$, which on the diagonal is $\partial_u\partial_vc(r,r)=2r^2\sum_je^{-2jr^2}(\mathrm I_0-\mathrm I_1)(2jr^2)$.
 
-\emph{Step 2: the series.} In polar coordinates and by Tonelli's theorem,
+For $u<v$ Jensen's formula gives $A_v-A_u=\int_u^v(n(x)-x^2)\frac{dx}x$. As $x\to r$, $n(x)\to n(r)$ almost surely and in $L^2$: almost surely there are no zeros on the circle $|z|=r$, and $n(x)\le n(2r)$ for $x\le2r$, where $n(2r)$ has finite moments by \eqref{eq:decomp}. So $(A_v-A_u)/(v-u)\to(n(r)-r^2)/r$ in $L^2$ as $u,v\to r$, $u<v$. On the other hand
 \[
-\Var n(R)=\frac{2\pi^4}{R^2}\sum_{a\ge1}\frac1{a^3}\int_0^\infty J_1(2\pi s)^2\,e^{-\pi^2s^2/(aR^2)}\,s^3\,\mathrm{d}s .
+\Var(A_v-A_u)=c(v,v)-2c(u,v)+c(u,u)=\int_u^v\int_u^v\partial_x\partial_yc(x,y)\,dx\,dy .
 \]
-Weber's second exponential integral \cite[10.22.67]{DLMF} with $\nu=1$ gives, for $q,\kappa>0$,
+Hence $\Var n(r)=r^2\,\partial_u\partial_vc(r,r)$, which is \eqref{eq:var-exact}. By \cite[10.40.1]{DLMF}, as $x\to\infty$,
 \[
-F(q):=\int_0^\infty e^{-qs^2}J_1(\kappa s)^2\,s\,\mathrm{d}s=\frac{1}{2q}\,e^{-\kappa^2/(2q)}\,I_1\Bigl(\frac{\kappa^2}{2q}\Bigr)=\frac{\varphi(x)}{\kappa^2},\qquad x=\frac{\kappa^2}{2q}.
+\sqrt{2\pi x}\,e^{-x}\mathrm I_0(x)=1+\tfrac1{8x}+\tfrac9{128x^2}+O(x^{-3}),\qquad\sqrt{2\pi x}\,e^{-x}\mathrm I_1(x)=1-\tfrac3{8x}-\tfrac{15}{128x^2}+O(x^{-3}),
 \]
-Differentiating under the integral sign (which is legitimate since $|J_1|\le1$), we obtain
-\[
-\int_0^\infty e^{-qs^2}J_1(\kappa s)^2\,s^3\,\mathrm{d}s=-F'(q)=\frac{\varphi'(x)}{2q^2}.
-\]
-With $\kappa=2\pi$ and $q=\pi^2/(aR^2)$ we have $x=2aR^2$ and $1/(2q^2)=a^2R^4/(2\pi^4)$, and \eqref{eq:var-series} follows.
-
-\emph{Step 3: asymptotics.} Since $I_1'=\frac12(I_0+I_2)$ \cite[10.29.1]{DLMF},
-\[
-\varphi'(x)=e^{-x}\Bigl[I_1(x)+x\Bigl(\tfrac12\bigl(I_0(x)+I_2(x)\bigr)-I_1(x)\Bigr)\Bigr].
-\]
-The large-argument expansion \cite[10.40.1]{DLMF} gives, as $x\to+\infty$,
-\begin{align*}
-\sqrt{2\pi x}\,e^{-x}I_0(x)&=1+\tfrac{1}{8x}+\tfrac{9}{128x^2}+O(x^{-3}),\\
-\sqrt{2\pi x}\,e^{-x}I_1(x)&=1-\tfrac{3}{8x}-\tfrac{15}{128x^2}+O(x^{-3}),\\
-\sqrt{2\pi x}\,e^{-x}I_2(x)&=1-\tfrac{15}{8x}+\tfrac{105}{128x^2}+O(x^{-3}).
-\end{align*}
-Hence $\sqrt{2\pi x}\,e^{-x}\bigl(\frac12(I_0+I_2)-I_1\bigr)(x)=-\frac1{2x}+\frac{9}{16x^2}+O(x^{-3})$, and, by continuity on bounded intervals,
-\begin{equation}\label{eq:phiprime}
-\varphi'(x)=\frac{1}{\sqrt{2\pi x}}\Bigl(\frac12+\frac{3}{16x}+O(x^{-2})\Bigr),\qquad x\ge2 .
-\end{equation}
-Substituting $x=2aR^2$, we get for $R\ge1$
-\[
-\frac{R^2}{a}\,\varphi'(2aR^2)=\frac{R}{4\sqrt\pi}\,a^{-3/2}+\frac{3}{64\sqrt\pi\,R}\,a^{-5/2}+O\bigl(a^{-7/2}R^{-3}\bigr),
-\]
-and summation over $a\ge1$ gives \eqref{eq:var-asymp}.
+so that $e^{-x}(\mathrm I_0(x)-\mathrm I_1(x))=(2\pi x)^{-1/2}\bigl(\frac1{2x}+\frac3{16x^2}+O(x^{-3})\bigr)$. For $x=2jr^2$ the $j$-th term of \eqref{eq:var-exact} is $\frac r{4\sqrt\pi}j^{-3/2}+\frac3{64\sqrt\pi\,r}j^{-5/2}+O(r^{-3}j^{-7/2})$. Summation over $j$ gives the claim.
 \end{proof}
 
-\subsection{Four lemmas of Nazarov, Sodin and Volberg}
-\begin{lemma}[{Almost independence, \cite[Lemma~5]{NSV}}]\label{lem:NSV5}
-There is a numerical constant $A>1$ with the following property. Let $D(w_j,r_j+A\rho_j)$, $1\le j\le n$, be pairwise disjoint disks with $r_j\ge1$ and $\rho_j\ge\max\bigl(1,\sqrt{\log r_j}\bigr)$. Then one can write $T_{w_j}f=f_j+h_j$, where $f_1,\dots,f_n$ are independent GEFs and
-\[
-\Prob\Bigl\{\max_{|z|\le r_j}|h_j(z)|\,e^{-|z|^2/2}\ge e^{-\rho_j^2}\Bigr\}\le2\exp\bigl(-\tfrac12e^{\rho_j^2}\bigr),\qquad1\le j\le n .
-\]
+\subsection{The function \texorpdfstring{$p$}{p} near \texorpdfstring{$0$}{0}}
+\begin{lemma}\label{lem:sigma}
+Let $V_L=\Var\Phi(L)$ for $L\in\N$. Then $V_L/L\to c_1/(2\pi)$ as $L\to\infty$, and
+\begin{equation}\label{eq:p0}
+p(\theta)=\Bigl(\frac{c_1}{4\pi}+o(1)\Bigr)\theta^2\qquad(\theta\to0).
+\end{equation}
 \end{lemma}
+\begin{proof}
+By \eqref{eq:D} the variance of $\cD_r^\circ$ in \eqref{eq:decomp} is at most $CN_r$; compare the coefficients of $s^2$ at $s=0$. So the triangle inequality in $L^2$ gives $|(\Var n(r))^{1/2}-(N_r\Var X_r)^{1/2}|\le(CN_r)^{1/2}$. Divide by $\sqrt r$ and let $r\to\infty$. Then $N_r/r\to2\pi/L$, $\Var X_r\to V_L$ by Lemma~\ref{lem:straight}, and $\Var n(r)/r\to c_1$ by Proposition~\ref{prop:var}. So $|\sqrt{c_1}-(2\pi V_L/L)^{1/2}|\le(C/L)^{1/2}$, and the first claim follows.
 
-The GEFs $f_j$ are constructed in \cite[Appendix]{NSV} from $f$ and, possibly, auxiliary independent Gaussian random variables. Thus $f,f_1,\dots,f_n$ live on one probability space, which may be an extension of the original one. This does not change the probabilities of events defined in terms of $f$, and we use the letter $\Prob$ on all such spaces.
-
-\begin{lemma}[{\cite[Lemma~8]{NSV}}]\label{lem:NSV8}
-Let $g$ be a GEF, let $r\ge1$, and let $\gamma$ be a curve of length at most $r$. Then, for $0<\eps\le\frac14$,
+All exponential moments of $\Phi(L)$ are finite, and $\E\Phi(L)=0$. So $\Lambda_L(\theta)=(\frac{V_L}{2L}+o(1))\theta^2$ as $\theta\to0$, for fixed $L$. We divide \eqref{eq:quant} by $\theta^2$ and let $\theta\to0$:
 \[
-\Prob\Bigl\{\min_{z\in\gamma}g^*(z)<\eps\Bigr\}<100\,r\,\eps\sqrt{\log(1/\eps)} .
+\frac{V_L}{2qL}-\frac{Cqq'}L\le\liminf_{\theta\to0}\frac{p(\theta)}{\theta^2}\le\limsup_{\theta\to0}\frac{p(\theta)}{\theta^2}\le\frac{qV_L}{2L}+\frac{Cq'}L .
 \]
-\end{lemma}
+Let first $L\to\infty$ and then $q\to1$.
+\end{proof}
 
-\begin{lemma}[{\cite[Lemma~10]{NSV}}]\label{lem:NSV10}
-There is a numerical constant $B>1$ \textup{(}the constant of \cite[Lemma~9]{NSV}\textup{)} such that for every $r\ge1$, every good curve $\gamma\subset r\D$, every $m\ge25B$ and every GEF $g$,
-\[
-\Prob\bigl\{|\delta(g,\gamma)|\ge mr^2\bigr\}\le2\exp\Bigl(-\frac{m^2r^4}{16B^2\log m}\Bigr).
-\]
-\end{lemma}
+\begin{proof}[Proof of the first part of Theorem~\ref{thm:critical}\textup{(c)}]
+Let $\sigma^2=c_1/(2\pi)$. By \eqref{eq:p0}, $p(\theta)=(\frac12\sigma^2+o(1))\theta^2$ as $\theta\to0$. With $\theta=x/\sigma^2$ we get $I(x)\ge x^2/(2\sigma^2)+o(x^2)$ as $x\to0$. Let $0<\eta<1$, and choose $\theta_0>0$ such that $p(\theta)\ge\frac12(1-\eta)\sigma^2\theta^2$ for $|\theta|\le\theta_0$. By convexity and $p(0)=0$ we have $p(\theta)\ge\frac12(1-\eta)\sigma^2\theta_0|\theta|$ for $|\theta|\ge\theta_0$. So for $|x|\le\frac12(1-\eta)\sigma^2\theta_0$ only $|\theta|\le\theta_0$ matters in $I(x)=\sup_\theta(\theta x-p(\theta))$, and $I(x)\le x^2/(2(1-\eta)\sigma^2)$. Hence $I(x)/x^2\to1/(2\sigma^2)$ as $x\to0$, and $J(\delta)/\delta^2=2\pi I(\delta/2\pi)/\delta^2\to1/(4\pi\sigma^2)=1/(2c_1)$ as $\delta\to0$.
+\end{proof}
 
-\begin{lemma}[{Few arcs with large increments, \cite[Lemma~11]{NSV}}]\label{lem:NSV11}
-There are numerical constants $b,b_1\in(0,1)$ and $R_*\ge1$ with the following property. Let $R\ge R_*$ and $r\ge1$, let $I_1,\dots,I_n$ be pairwise disjoint arcs of $R\T$ of length $r$ \textup{(}so that $n\le2\pi R/r$\textup{)}, and let $g_1,\dots,g_n$ be independent GEFs. Let $R^{1/2}\le\Lambda\le R^2$, and let $q$ be an integer with $1<q<b\Lambda/(r^2+\log R)$. Then each of the events
+\subsection{Proof of Theorem~\ref{thm:moderate}}
+Let $y\in\R$ and $\lambda=\lambda_r=yt/r$; so $\lambda\to0$ as $r\to\infty$. Fix $L\in\N$ and $q>1$. As in the proof of \eqref{eq:quant}, H\"older's inequality in \eqref{eq:decomp} and \eqref{eq:D} give for large $r$
 \begin{align*}
-\Omega_1&=\Bigl\{\text{there is }J\subset\{1,\dots,n\}\text{ with }|J|=q\text{ and }\textstyle\sum_{j\in J}|\delta(f,I_j)|\ge\Lambda\Bigr\},\\
-\Omega_2&=\Bigl\{\text{there is }J\subset\{1,\dots,n\}\text{ with }|J|=q\text{ and }\textstyle\sum_{j\in J}|\delta(g_j,\tilde I_j)|\ge\Lambda\Bigr\}
+\log\E e^{\lambda(n(r)-r^2)}&\le\tfrac1qN_r\log\E e^{q\lambda X_r^\circ}+Cq'\lambda^2N_r,\\
+N_r\log\E e^{\lambda X_r^\circ/q}&\le\tfrac1q\log\E e^{\lambda(n(r)-r^2)}+Cq'\lambda^2N_r .
 \end{align*}
-has probability at most $e^{-b_1r^2\Lambda}$.
-\end{lemma}
-
-\begin{remark}[on the hypotheses of Lemma~\ref{lem:NSV11}]\label{rem:NSV11}
-(a) In \cite{NSV} the assumption on $R$ reads ``$R$ is sufficiently big''. In the proof, the size of $R$ enters only through the conditions $\Lambda\ge R^{1/2}$, $r^2<b\Lambda$ (which follows from $1<q<b\Lambda/(r^2+\log R)$), $n\le2\pi R$ and $\Lambda\le R^2$. Hence the threshold $R_*$ is numerical; it does not depend on $r$ or on the family of arcs.
-
-(b) The family of arcs in \cite[Lemma~11]{NSV} is any family of $n\le2\pi R/r$ disjoint arcs of length $r$; it need not tile the circle. In the proof the arcs are numbered counterclockwise, and their geometry enters only through the inequality
+By Lemma~\ref{lem:straight} the numbers $\E|X_r^\circ|^3e^{|X_r^\circ|}$ are bounded for fixed $L$, and $\Var X_r\to V_L$. Hence $\log\E e^{b\lambda X_r^\circ}=\frac12b^2\lambda^2(V_L+o(1))$ as $r\to\infty$, for fixed $b$. Let $\overline\ell(y)$ and $\underline\ell(y)$ be the upper and the lower limit of $\frac r{t^2}\log\E e^{y(t/r)(n(r)-r^2)}$. Since $\frac r{t^2}\lambda^2N_r=y^2N_r/r\to2\pi y^2/L$,
 \[
-|w_j-w_k|\ge2R\sin\frac{|j-k|_*\,r}{2R}\ge\frac2\pi\,|j-k|_*\,r,
+\overline\ell(y)\le\frac{y^2}2\Bigl(\frac{2\pi qV_L}L+\frac{Cq'}L\Bigr),\qquad\underline\ell(y)\ge\frac{y^2}2\Bigl(\frac{2\pi V_L}{qL}-\frac{Cqq'}L\Bigr).
 \]
-where $w_j=w(I_j)$ and $|j-k|_*$ is the cyclic distance between $j$ and $k$ in $\{1,\dots,n\}$. This holds for every such family, because the shorter arc of $R\T$ between $w_j$ and $w_k$ contains at least $|j-k|_*-1$ of the arcs $I_i$ together with halves of $I_j$ and $I_k$, so that its length lies between $|j-k|_*\,r$ and $\pi R$. (In \cite{NSV} itself, Lemma~11 is applied to non-tiling families in the proof of Lemma~12.)
+Let $L\to\infty$ and then $q\to1$. By Lemma~\ref{lem:sigma}, $2\pi V_L/L\to c_1$. So $\frac r{t^2}\log\E e^{y(t/r)(n(r)-r^2)}\to\frac12c_1y^2$ for every $y\in\R$. As $t^2/r\to\infty$, the theorem of G\"artner and Ellis with the speed $a_r=t^2/r$ and the variables $(n(r)-r^2)/t$ gives the large deviation principle with the rate function $\sup_y(xy-\frac12c_1y^2)=x^2/(2c_1)$. \qed
 
-(c) The curves $\tilde I_j$ enter the proof through \cite[Lemma~10]{NSV}, which requires them to be good curves in $r\D$; this holds by Lemma~\ref{lem:arcs-good}.
+\section{Deviations larger than the perimeter}\label{sec:large}
+
+In this section we prove Theorem~\ref{thm:large} and complete the proofs of Theorems~\ref{thm:answer} and~\ref{thm:critical} and of Corollary~\ref{cor:scales}. Fix $K\ge2$. In this section $C,c>0$ denote constants that depend only on $K$. We put
+\[
+a=t/r,\qquad\lambda_k=\lambda_k(r)=e^{-r^2}\frac{r^{2k}}{k!}\ \ (k\ge0),\qquad\sum_k\lambda_k=1 .
+\]
+The assumption $Cr\le t\le Kr^2$ means $C\le a\le Kr$. So $a$ and $r$ are as large as we like if the constant $C$ in Theorem~\ref{thm:large} is large.
+
+\subsection{Preliminaries}
+\emph{The function $\psi$.} We have $\psi'=\log$, $\psi$ is convex, decreasing on $[0,1]$ and increasing on $[1,\infty)$, and
+\begin{equation}\label{eq:psi}
+\psi(1+x)\le x^2\ \ (x\ge-1),\qquad\psi(1+x)\ge cx^2\ \ (-1\le x\le2K).
+\end{equation}
+The upper bound follows from $\log(1+x)\le x$; for the lower bound note that $\psi(1+x)/x^2$ is positive and tends to $\frac12$ as $x\to0$. For $y\ge0$ let $\ell(y)$ be the length of the interval $\{x\ge0:\psi(x)<y\}$. By \eqref{eq:psi}, $\ell(\psi(p))\le C|p-1|$ for $0\le p\le1+2K$. By \eqref{eq:Z}, $Z_p=\int_0^{\psi(p)}\ell(y)\,dy$. Hence for $\frac1{2K}\le p\le1+2K$
+\begin{equation}\label{eq:Zest}
+Z_p\le C|p-1|^3,\qquad\Bigl|\frac{dZ_p}{dp}\Bigr|=\ell(\psi(p))\,|\log p|\le C(p-1)^2 .
+\end{equation}
+Since $\psi(1+x)=\frac12x^2(1+O(x))$ as $x\to0$, we have $\ell(y)=2\sqrt{2y}\,(1+O(\sqrt y))$ as $y\to0$, and
+\begin{equation}\label{eq:Zsmall}
+Z_{1+\eps}=\tfrac23|\eps|^3\bigl(1+O(\eps)\bigr)\qquad(\eps\to0).
+\end{equation}
+
+\emph{Sums.} The function $x\mapsto(y-\psi(x))_+$ increases on $[0,1]$, decreases on $[1,\infty)$, and is at most $y$. Comparing the sum with the integral we get for $y=\psi(p)$
+\begin{equation}\label{eq:Riem}
+\Bigl|\sum_{k\ge0}\bigl(r^2\psi(p)-r^2\psi(k/r^2)\bigr)_+-r^4Z_p\Bigr|\le2r^2\psi(p).
+\end{equation}
+
+\emph{Stirling's formula.} For $k\ge1$ there is $\vartheta_k\in(0,\frac1{12})$ such that
+\begin{equation}\label{eq:Stir}
+-\log\lambda_k=r^2\psi(k/r^2)+\tfrac12\log(2\pi k)+\vartheta_k,\qquad\text{and}\quad-\log\lambda_0=r^2\psi(0).
+\end{equation}
+
+\emph{Jensen's formula.} Let $A_u$ be the mean of $\log|F|-\frac12|z|^2$ over the circle $|z|=u$. Then for $0<u<v$
+\begin{equation}\label{eq:Jensen}
+A_v-A_u=\int_u^vn(x)\frac{dx}x-\tfrac12(v^2-u^2).
+\end{equation}
+
+\subsection{A negative moment}
+\begin{lemma}\label{lem:neg}
+Let $r>0$ and $s\ge1$, and let $\mathcal W$ be a set of $M\ge1$ consecutive integers $k\ge0$. Then
+\[
+\Prob\{A_r\le-s\}\le e^{-2Ms+M}(1+2s)^M\prod_{k\in\mathcal W}\frac1{M\lambda_k}.
+\]
+\end{lemma}
+\begin{proof}
+Let $\tau=2-\frac1s\in[1,2)$ and $G_j=\hF(re^{2\pi ij/M})$ for $0\le j<M$. The number $A_r$ is the mean over $\varphi\in[0,2\pi]$ of $\frac1M\sum_j\log|\hF(re^{i\varphi+2\pi ij/M})|$. The exponential function is convex and the law of $F$ is invariant under rotations; so $\E e^{-\tau MA_r}\le\E\prod_j|G_j|^{-\tau}$. The covariance matrix $\Gamma$ of $(G_j)$ has the entries $\sum_k\lambda_ke^{2\pi ik(j-l)/M}$. It is circulant, its diagonal entries are $1$, and its eigenvalues are $M\sum_{k\equiv l\,(\mathrm{mod}\,M)}\lambda_k$, $0\le l<M$. Since $\mathcal W$ contains exactly one element of each residue class, $\det\Gamma\ge\prod_{k\in\mathcal W}M\lambda_k$.
+
+We have $\prod_j|G_j|^{-\tau}\le\prod_j(1+|G_j|^{-\tau}\one_{\{|G_j|\le1\}})$, and we expand the product over the sets $E\subset\{0,\dots,M-1\}$ of indices. The density of $(G_j)_{j\in E}$ is at most $(\pi^{|E|}\det\Gamma_E)^{-1}$, where $\Gamma_E$ is the corresponding submatrix; $\det\Gamma\le\det\Gamma_E$ by the inequalities of Fischer and Hadamard, because the diagonal entries are $1$; and $\int_{|w|\le1}|w|^{-\tau}\dA(w)=2\pi s$. So $\E\prod_j|G_j|^{-\tau}\le\sum_E(2s)^{|E|}/\det\Gamma=(1+2s)^M/\det\Gamma$. By Chebyshev's inequality $\Prob\{A_r\le-s\}\le e^{-\tau Ms}\,\E e^{-\tau MA_r}$, and $\tau Ms=2Ms-M$.
+\end{proof}
+
+\subsection{Upper bound for the probability}\label{ss:upper}
+Let $\mu=r^2\pm t$, $\varrho=\sqrt\mu$ and $Q=r^2\psi(\mu/r^2)$. Let $E=\{n(r)\ge\mu\}$ for the upper sign and $E=\{n(r)\le\mu\}$ for the lower sign. By \eqref{eq:psi}, $ca^2\le Q\le a^2$.
+
+\emph{Reduction to $A_r$.} For the upper sign $\varrho>r$, and on $E$ we have $n(x)\ge\mu$ for $r\le x\le\varrho$. So by \eqref{eq:Jensen}, $A_\varrho-A_r\ge\mu\log\frac\varrho r-\frac12(\mu-r^2)=\frac12Q$. For the lower sign $\varrho<r$, on $E$ we have $n(x)\le\mu$ for $\varrho\le x\le r$, and $A_r-A_\varrho\le\mu\log\frac r\varrho-\frac12(r^2-\mu)=-\frac12Q$. Therefore in both cases
+\begin{equation}\label{eq:incl}
+E\subset\{A_\varrho\ge2\log a\}\cup\{A_r\le-s\},\qquad s=\tfrac12Q-2\log a .
+\end{equation}
+
+\emph{The first event} is negligible. By Jensen's inequality and Parseval's identity $2A_\varrho\le\log\sum_k\lambda_k(\varrho)|\zeta_k|^2$, where $\lambda_k(\varrho)=e^{-\mu}\mu^k/k!$. With $k_0=\lfloor\mu\rfloor$ we have $\max_k\lambda_k(\varrho)=\lambda_{k_0}(\varrho)\le e^{-k_0}k_0^{k_0}/k_0!\le(2\pi k_0)^{-1/2}\le1/(2\varrho)$ for $\mu\ge3$. So $\E\exp(\varrho\sum_k\lambda_k(\varrho)|\zeta_k|^2)=\prod_k(1-\varrho\lambda_k(\varrho))^{-1}\le e^{2\varrho}$, because $-\log(1-x)\le2x$ on $[0,\frac12]$. Chebyshev's inequality gives $\Prob\{A_\varrho\ge2\log a\}\le\exp(2\varrho-\varrho a^4)$. As $\varrho\ge r/\sqrt K$ and $r^4Z_{\mu/r^2}\le Ca^3r$ by \eqref{eq:Zest}, this is at most $\exp(-r^4Z_{\mu/r^2})$ if $a$ is large.
+
+\emph{The second event.} Let $\mathcal W=\{k\ge0:r^2\psi(k/r^2)\le2s\}$ and $M=|\mathcal W|$. These are consecutive integers, since $\psi$ is convex. As $\frac14Q\le s\le\frac12Q$ for large $a$, \eqref{eq:psi} shows that $ct\le M\le Ct$: on the one hand $\mathcal W$ contains all integers $k$ with $0\le k-r^2\le r\sqrt{2s}$, on the other hand it lies in the set where $\psi(k/r^2)\le\psi(\mu/r^2)$, which is an interval of length at most $Ct$. For $k\in\mathcal W$, $k\ge1$, we have $k\le Cr^2$, and by \eqref{eq:Stir}
+\[
+-\log(M\lambda_k)\le r^2\psi(k/r^2)+\tfrac12\log(Cr^2)-\log(ct)+1\le r^2\psi(k/r^2)+C ,
+\]
+because $t\ge r$. The same holds for $k=0$. So Lemma~\ref{lem:neg} gives
+\[
+\log\Prob\{A_r\le-s\}\le-\sum_{k\in\mathcal W}\bigl(2s-r^2\psi(k/r^2)\bigr)+CM\bigl(1+\log(1+2s)\bigr)\le-\sum_{k\ge0}\bigl(Q-r^2\psi(k/r^2)\bigr)_++Ct\log a .
+\]
+In the last step we used $2s=Q-4\log a$, that at most $Ct$ terms are not zero, and $s\le a^2$. By \eqref{eq:Riem}, and since $Q\le a^2=at/r\le Kt$, the right side is at most $-r^4Z_{\mu/r^2}+Ct\log a$. With \eqref{eq:incl} we get
+\begin{equation}\label{eq:upper}
+\log\Prob\{\pm(n(r)-r^2)\ge t\}\le-r^4Z_{1\pm t/r^2}+Ct\log a .
+\end{equation}
+
+\subsection{Lower bound for the probability}\label{ss:lower}
+\emph{The event.} Let $B\ge1$ be a constant, depending only on $K$, which will be chosen at the end; the constants $C,c$ below do not depend on $B$, but $a$ is supposed to be large also with respect to $B$. Let $m=\lceil r^2+t+Br/a\rceil$ for the upper sign and $m=\lfloor r^2-t-Br/a\rfloor$ for the lower sign. Since $Br/a=Bt/a^2$ is small compared with $t$,
+\begin{equation}\label{eq:m}
+t\le|m-r^2|\le2t,\qquad\frac{r^2}{2K}\le m\le3Kr^2,\qquad Q_m:=r^2\psi(m/r^2)\in[ca^2,4a^2].
+\end{equation}
+For the upper sign let $\cK=\{k<m:\lambda_k>a^{-6}\lambda_m\}$, for the lower sign $\cK=\{k>m:\lambda_k>a^{-6}\lambda_m\}$. The sequence $\lambda_k$ increases for $k\le r^2$ and decreases for $k\ge r^2$. So $\cK$ is a set of consecutive integers, which begins or ends next to $m$. Let $\mathcal E$ be the event that
+\[
+|\zeta_k|^2\le\sigma_k^2:=a^{-6}\lambda_m/\lambda_k\qquad\text{for all }k\in\cK .
+\]
+Here $\sigma_k^2<1$. As $1-e^{-x}\ge x/2$ on $[0,1]$, $\Prob(\mathcal E)=\prod_{k\in\cK}(1-e^{-\sigma_k^2})\ge\prod_{k\in\cK}\frac12\sigma_k^2$, that is,
+\begin{equation}\label{eq:PE}
+-\log\Prob(\mathcal E)\le\sum_{k\in\cK}\Bigl(\log\frac{\lambda_k}{\lambda_m}+6\log a+\log2\Bigr).
+\end{equation}
+
+\begin{lemma}\label{lem:cost}
+$|\cK|\le Ct$, and $-\log\Prob(\mathcal E)\le r^4Z_{1\pm t/r^2}+C_Bt\log a$, where $C_B$ depends on $K$ and $B$.
+\end{lemma}
+\begin{proof}
+Let $k^+=\max(k,1)$. By \eqref{eq:Stir}
+\begin{equation}\label{eq:ratio}
+\log\frac{\lambda_k}{\lambda_m}\le Q_m-r^2\psi(k/r^2)+\tfrac12\log\frac m{k^+}+2 .
+\end{equation}
+For the lower sign $k>m$, and the logarithm is negative. So for $k\in\cK$ we have $r^2\psi(k/r^2)\le Q_m+6\log a+2\le Ca^2$. As $a\le Kr$, it follows that $\psi(k/r^2)\le C$, so $k/r^2\le C$, and then $|k-r^2|\le Car=Ct$, because $\psi(1+x)\ge cx^2$ on bounded sets. So $|\cK|\le Ct$. For the upper sign let first $t\ge c_3r^2$ with a small constant $c_3$. Then $|\cK|\le m\le Ct$ and $\sum_{k<m}\frac12\log(m/k^+)\le m\le Ct$, because $\log(m^m/m!)\le m$. Now let $t<c_3r^2$, that is, $a<c_3r$. If $k\in\cK$ and $k\le\frac12r^2$, then \eqref{eq:ratio} and \eqref{eq:m} give $r^2\psi(\frac12)\le r^2\psi(k/r^2)\le4a^2+6\log a+\frac12\log m+2\le4c_3^2r^2+C\log r$, which is impossible if $c_3$ is small and $r$ is large. So $k>\frac12r^2$ on $\cK$, the third term in \eqref{eq:ratio} is at most $C$, and as before $|k-r^2|\le Ct$. Again $|\cK|\le Ct$.
+
+In all cases \eqref{eq:PE}, \eqref{eq:ratio} and \eqref{eq:Riem} give
+\[
+-\log\Prob(\mathcal E)\le\sum_{k\ge0}\bigl(Q_m-r^2\psi(k/r^2)\bigr)_++Ct\log a\le r^4Z_{m/r^2}+2Q_m+Ct\log a ,
+\]
+and $Q_m\le4a^2\le4Kt$. By \eqref{eq:Zest} and \eqref{eq:m}, $r^4|Z_{m/r^2}-Z_{1\pm t/r^2}|\le r^4\cdot C(t/r^2)^2\cdot(Br/a+1)/r^2=C(Bt+a^2)\le C_Bt$.
+\end{proof}
+
+\emph{The two parts of $F$.} Write $F=H+R$. For the upper sign let $H(z)=\sum_{k\ge m}\zeta_kz^k/\sqrt{k!}$ and $R(z)=\sum_{k<m}\zeta_kz^k/\sqrt{k!}$; for the lower sign let $H$ be the sum over $k\le m$ and $R$ the sum over $k>m$. So $\mathcal E$ depends only on $R$, and $H$ is independent of $R$ and $\mathcal E$. Let $r'=r(1-\frac1t)$ for the upper sign and $r'=r(1+\frac1t)$ for the lower sign. Let $\Prob_{\mathcal E}=\Prob(\,\cdot\,|\mathcal E)$ and $\E_{\mathcal E}$ be the conditional probability and expectation. For $u\in\{r,r'\}$ and $|z|=u$ let
+\[
+v_H=\E|H(z)|^2,\qquad v_R=\E_{\mathcal E}|R(z)|^2,\qquad\eps(u)=v_R/v_H .
+\]
+
+\begin{lemma}\label{lem:epsu}
+$\eps(u)\le Ca^{-4}$ for $u\in\{r,r'\}$.
+\end{lemma}
+\begin{proof}
+Given $\mathcal E$ the $\zeta_k$ are still independent with rotation invariant laws, and $\lambda_k\E_{\mathcal E}|\zeta_k|^2\le\min(\lambda_k,a^{-6}\lambda_m)$ for the indices $k$ in $R$. Let $x=u/r$. We consider first the upper sign; so $1-\frac1t\le x\le1$ and
+\[
+e^{-r^2}v_R\le x^{2m}\sum_{k<m}\min(\lambda_k,a^{-6}\lambda_m)\,x^{-2(m-k)},\qquad x^{-2(m-k)}\le e^{4(m-k)/t}.
+\]
+The terms with $k\in\cK$ contribute at most $C|\cK|a^{-6}\lambda_m\le Cta^{-6}\lambda_m$ to the sum, since $m-k\le|\cK|\le Ct$ for them. Let $k_1=\min\cK$. We claim that $k_1\le r^2-c_4t$ for some constant $c_4>0$. To see this let $k=\lfloor r^2-c_4t\rfloor$ with $c_4\le1/(4K)$. By \eqref{eq:Stir} and \eqref{eq:psi}, $-\log\lambda_k\le(c_4a+\frac1r)^2+\frac12\log(2\pi r^2)+1$ and $-\log\lambda_m\ge Q_m+\frac12\log(2\pi r^2)$. By \eqref{eq:m} we have $\lambda_k>\lambda_m$ if $c_4$ is small and $a$ is large; so $k\in\cK$. For $k<k_1$ we have $\lambda_k\le a^{-6}\lambda_m$ and $\lambda_{k-1}/\lambda_k=k/r^2\le1-c_4t/r^2$. So $\lambda_{k_1-i}\le a^{-6}\lambda_me^{-c_4(i-1)a/r}$ for $1\le i\le k_1$. The factor $x^{-2(m-k)}$ is here at most $Ce^{4i/t}$, and $4/t=4/(ar)\le\frac12c_4a/r$ for large $a$. So these terms contribute at most $Ca^{-6}\lambda_m\sum_{i\ge1}e^{-c_4(i-1)a/(2r)}\le Ca^{-6}\lambda_m(1+r/a)\le Ca^{-6}\lambda_mt$. Together $e^{-r^2}v_R\le Cx^{2m}ta^{-6}\lambda_m$.
+
+On the other side, for $0\le i\le r/a$,
+\[
+\frac{\lambda_{m+i}}{\lambda_m}=\prod_{l=1}^i\frac{r^2}{m+l}\ge\Bigl(\frac{r^2}{m+i}\Bigr)^i\ge\exp\Bigl(-i\,\frac{m+i-r^2}{r^2}\Bigr)\ge\exp\Bigl(-\frac ra\cdot\frac{2ar+r/a}{r^2}\Bigr)\ge c ,
+\]
+and $x^{2i}\ge e^{-4i/t}\ge c$. So $e^{-r^2}v_H\ge x^{2m}\sum_{0\le i\le r/a}\lambda_{m+i}x^{2i}\ge cx^{2m}\lambda_mr/a$. The quotient is at most $Ca^{-6}ta/r=Ca^{-4}$.
+
+The lower sign is the mirror image. Now $1\le x\le1+\frac1t$, the sum for $v_R$ is over $k>m$ with the factor $x^{2(k-m)}\le e^{2(k-m)/t}$, and with $k_2=\max\cK$ we have $k_2\ge r^2+c_4t$ for the same reason, and $\lambda_{k_2+i}\le a^{-6}\lambda_me^{-c(i-1)a/r}$ for $i\ge1$, because $\lambda_{k+1}/\lambda_k=r^2/(k+1)\le(1+c_4t/r^2)^{-1}$ for $k\ge k_2$. For $v_H$ we use $0\le i\le r/a$ again; then $m-i\ge r^2/(4K)$ and
+\[
+\frac{\lambda_{m-i}}{\lambda_m}=\prod_{l=0}^{i-1}\frac{m-l}{r^2}\ge\Bigl(\frac{m-i}{r^2}\Bigr)^i\ge\exp\Bigl(-i\,\frac{r^2-m+i}{m-i}\Bigr)\ge\exp\Bigl(-\frac ra\cdot\frac{C(ar+r/a)}{r^2}\Bigr)\ge c,\qquad x^{-2i}\ge c .\qedhere
+\]
+\end{proof}
+
+\begin{lemma}\label{lem:log}
+Let $g$ be a standard complex Gaussian variable and $b\in\C$. Then $\E\bigl|\log|1+b/g|\bigr|\le C_5|b|$ with an absolute constant $C_5$.
+\end{lemma}
+\begin{proof}
+Let $|b|\le1$. On $\{|g|\ge2|b|\}$ the integrand is at most $2|b|/|g|$, and $\E|g|^{-1}=\sqrt\pi$. As the density of $g$ is at most $\frac1\pi$, the part over $\{|g|<2|b|\}$ is at most $\frac1\pi\int_{|w|<2|b|}|\log|1+b/w||\dA(w)=\frac{|b|^2}\pi\int_{|w|<2}|\log|1+1/w||\dA(w)\le C|b|^2$. If $|b|>1$, we use $|\log|1+b/g||\le|\log|g+b||+|\log|g||$, $\log^+|g+b|\le|g|+|b|$ and $\E\log^-|g+b|\le\frac1\pi\int_{|w|<1}\log\frac1{|w|}\dA(w)$.
+\end{proof}
+
+\emph{The number of zeros on $\mathcal E$.} For $u\in\{r,r'\}$ let $\Theta_u$ be the mean of $|\log|1+R/H||$ over the circle $|z|=u$. For fixed $z$ the variable $H(z)$ is Gaussian with variance $v_H$ and independent of $R(z)$ and $\mathcal E$. By Lemmas~\ref{lem:log} and~\ref{lem:epsu}
+\begin{equation}\label{eq:Theta}
+\E_{\mathcal E}\Theta_u\le C_5\,\E_{\mathcal E}|R(z)|\,v_H^{-1/2}\le C_5\,\eps(u)^{1/2}\le Ca^{-2}.
+\end{equation}
+Write $\mathcal M_u(f)$ for the mean of $\log|f|$ over $|z|=u$. So $\mathcal M_u(F)=\mathcal M_u(H)+\mathcal M_u(1+R/H)$, and $|\mathcal M_u(1+R/H)|\le\Theta_u$. By Jensen's formula $\mathcal M_v(F)-\mathcal M_u(F)=\int_u^vn(x)\frac{dx}x$ for $u<v$.
+
+For the upper sign $H(z)=z^mH_1(z)$ with an entire function $H_1$, and $\mathcal M_u(H_1)$ is nondecreasing in $u$. Hence
+\[
+n(r)\log\frac r{r'}\ge\int_{r'}^rn(x)\frac{dx}x=\mathcal M_r(F)-\mathcal M_{r'}(F)\ge m\log\frac r{r'}-\Theta_r-\Theta_{r'} .
+\]
+For the lower sign $H$ is a polynomial of degree at most $m$, and so $\mathcal M_{r'}(H)-\mathcal M_r(H)\le m\log\frac{r'}r$. Hence
+\[
+n(r)\log\frac{r'}r\le\int_r^{r'}n(x)\frac{dx}x=\mathcal M_{r'}(F)-\mathcal M_r(F)\le m\log\frac{r'}r+\Theta_r+\Theta_{r'} .
+\]
+In both cases $|\log(r/r')|\ge\frac1{2t}$, so $\pm(m-n(r))\le2t(\Theta_r+\Theta_{r'})$. By \eqref{eq:Theta} the expectation of the right side under $\Prob_{\mathcal E}$ is at most $C_6ta^{-2}=C_6r/a$, where $C_6$ depends only on $K$. Now let $B=\max(2C_6,1)+1$. By Chebyshev's inequality $\Prob_{\mathcal E}\{\pm(m-n(r))\ge Br/a\}\le\frac12$. If the event in braces does not occur, then $\pm(n(r)-r^2)>\pm(m-r^2)-Br/a\ge t$. So
+\[
+\Prob\{\pm(n(r)-r^2)>t\}\ge\tfrac12\Prob(\mathcal E),
+\]
+and Lemma~\ref{lem:cost} gives $\log\Prob\{\pm(n(r)-r^2)>t\}\ge-r^4Z_{1\pm t/r^2}-Ct\log a$. Together with \eqref{eq:upper} this proves Theorem~\ref{thm:large}. \qed
+
+\subsection{Conclusions}
+\begin{proof}[Proof of the second part of Theorem~\ref{thm:critical}\textup{(c)}]
+Let $\delta\ge C$, where $C$ is the constant of Theorem~\ref{thm:large} for $K=2$, and let $t=\delta r$. By \eqref{eq:Zsmall}, $r^{-1}\cdot r^4Z_{1+\delta/r}\to\frac23\delta^3$ as $r\to\infty$. So Theorems~\ref{thm:large} and~\ref{thm:critical}(b) give $|J(\delta)-\frac23\delta^3|\le C\delta\log\delta$. On a bounded interval $[2,C]$ the function $J$ is bounded, and the inequality holds there with a larger constant.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:scales}]
+It is enough to show that every sequence $r_i\to\infty$ has a subsequence along which the claim holds. So we may assume that $t/r$ has a limit $\delta_0\in[0,\infty]$. If $\delta_0=0$, then both sides are $-(1+o(1))t^2/(2c_1r)$, by Theorem~\ref{thm:moderate} and Theorem~\ref{thm:critical}(c). If $0<\delta_0<\infty$, then for every $\eta\in(0,\delta_0)$ the event $\{\pm(n(r)-r^2)>t\}$ lies, for large $r$ in the sequence, between the events with $(\delta_0+\eta)r$ and $(\delta_0-\eta)r$ in place of $t$; the claim follows from Theorem~\ref{thm:critical}(b) and the continuity of $J$. If $\delta_0=\infty$, then by \eqref{eq:Zsmall} the main term in \eqref{eq:large} is $(\frac23+o(1))t^3/r^2$, and the error $Ct\log(t/r)$ is of smaller order, because $t/r\to\infty$. And $rJ(t/r)=(\frac23+o(1))t^3/r^2$ by Theorem~\ref{thm:critical}(c).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:answer}]
+For $\alpha=\frac12$ the claim follows from \eqref{eq:var-intro} and the asymptotic normality of $n(r)$ \cite[Corollary~1.2]{NS10}. For $\frac12<\alpha<1$ and for $1<\alpha<2$ we apply Corollary~\ref{cor:scales} with $t=\delta r^\alpha$. By Theorem~\ref{thm:critical}(c), $rJ(\delta r^{\alpha-1})$ is $(1+o(1))\frac{\delta^2}{2c_1}r^{2\alpha-1}$ in the first case and $(1+o(1))\frac23\delta^3r^{3\alpha-2}$ in the second one. The two-sided probability is at least the larger and at most twice the larger one-sided probability. The case $\alpha=1$ is Theorem~\ref{thm:critical}(b).
+
+Let $\alpha=2$. By Theorem~\ref{thm:large} with $t=\delta r^2$ and $K$ large, $r^{-4}\log\Prob\{n(r)-r^2>\delta r^2\}\to-Z_{1+\delta}$, and $r^{-4}\log\Prob\{n(r)-r^2<-\delta r^2\}\to-Z_{1-\delta}$ if $\delta<1$. If $\delta\ge1$, the second event is empty. For $0<\delta<1$
+\[
+\psi(1-\delta)-\psi(1+\delta)=-\int_0^\delta\log(1-x^2)\,dx>0 .
+\]
+As $Z_p$ is an increasing function of $\psi(p)$, $Z_{1+\delta}<Z_{1-\delta}$. So $L(2,\delta)=-Z_{1+\delta}$ for every $\delta>0$: for large $r$ an excess of zeros is more likely than a deficiency of the same size.
+\end{proof}
+
+\section{The variational formula: proof of Theorem~\ref{thm:var}}\label{sec:var}
+
+\subsection{Noise in unit strips}\label{ss:strips}
+Let $(\varphi_n)_{n\in\N}$ be an orthonormal basis of $L^2(\{0<\re w<1\})$. For $j\in\Z$ let $\varphi_{j,n}(w)=\varphi_n(w-j)e^{-ij\im w}$. These functions, $n\in\N$, are an orthonormal basis of $L^2(\{j<\re w<j+1\})$. So the variables $W(\varphi_{j,n})$, $j\in\Z$, $n\in\N$, are independent and standard, and they determine $W$. Let $\xi_j=(W(\varphi_{j,n}))_{n\in\N}$. These are independent random elements of $\cX=\C^\N$ with the same law $\pi$, and $P=\pi^{\otimes\Z}$. The space $\cX$ with the product topology is Polish.
+
+For integers $\alpha<\beta$ let $\Phi_{[\alpha,\beta]}=\Phi_{F_S}([\alpha,\beta])$ with $S=\{\alpha<\re w<\beta\}$. So $\Phi(T)=\Phi_{[0,T]}$. Let $\sigma$ be the shift, $(\sigma\xi)_j=\xi_{j+1}$. Then
+\begin{equation}\label{eq:shiftPhi}
+\Phi_{[\alpha,\beta]}=\Phi(\beta-\alpha)\circ\sigma^\alpha ,\qquad\text{and this is a function of }\xi_\alpha,\dots,\xi_{\beta-1}.
+\end{equation}
+To see this let $K(z,w)=\exp(z\bar w-\frac12|z|^2-\frac12|w|^2)$ as in Section~\ref{ss:noise}. For real $x$ we have $K(x,w+j)=K(x-j,w)e^{-ij\im w}$. So $\int K(x,w)\overline{\varphi_{j,n}(w)}\dA(w)=k_n(x-j)$ with $k_n(x)=\int_{\{0<\re w<1\}}K(x,w)\overline{\varphi_n(w)}\dA(w)$, and
+\[
+\hF_S(x)=\pi^{-1/2}\sum_{j=\alpha}^{\beta-1}\sum_{n\in\N}k_n(x-j)\,W(\varphi_{j,n})\qquad(x\in\R).
+\]
+On the real axis the flux is the number of turns of $\hF_S$ (Section~\ref{ss:flux}), and \eqref{eq:shiftPhi} follows. We regard $\Phi(T)$ as a measurable function on $\cX^T$, defined almost everywhere with respect to $P_T=\pi^{\otimes T}$.
+
+\begin{lemma}\label{lem:add}
+For $T,m,n\in\N$ and $s\ge0$
+\begin{enumerate}
+\item[(i)] $\log\E e^{s|\Phi(T)|}\le C(1+s)^4T$ and $\log\E e^{s|\nu_T|}\le C(1+s)^4T$;
+\item[(ii)] $\Delta_{m,n}=\Phi(m+n)-\Phi(m)-\Phi(n)\circ\sigma^m$ satisfies $\log\E e^{s|\Delta_{m,n}|}\le C(1+s)^8$;
+\item[(iii)] $\log\E e^{s|\nu_T-\Phi(T)|}\le C(1+s)^8$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) is Corollary~\ref{cor:exp}, and (iii) is \eqref{eq:nuPhi}. For (ii) we apply Lemma~\ref{lem:cut} to the two strips $\{0<\re w<m\}$ and $\{m<\re w<m+n\}$ in $\{0<\re w<m+n\}$ and use \eqref{eq:shiftPhi}.
+\end{proof}
+
+\subsection{Relative entropy}
+We use the following facts for probability measures on a Polish space; see \cite[Section~6.2]{DZ98}. By the formula of Donsker and Varadhan, $H(\mu|\nu)=\sup_f(\int f\,d\mu-\log\int e^f\,d\nu)$ with $f$ bounded and continuous. So $H(\cdot|\nu)$ is convex and lower semicontinuous for the weak topology. For measurable $f\ge0$ and $s>0$
+\begin{equation}\label{eq:ent}
+\int f\,d\mu\le\frac1s\Bigl(H(\mu|\nu)+\log\int e^{sf}\,d\nu\Bigr),\qquad\mu(A)\le\frac{H(\mu|\nu)+\log2}{\log(1+1/\nu(A))};
+\end{equation}
+the second inequality is the first one for $f=\one_A$ and $e^s=1+1/\nu(A)$. Let $V$ be a random variable with $\int e^V\,d\nu<\infty$, and let $\nu^V$ be the probability measure with density proportional to $e^V$. If $V\in L^1(\mu)$ and $H(\mu|\nu)<\infty$, then
+\begin{equation}\label{eq:gibbs}
+\log\int e^V\,d\nu\ge\int V\,d\mu-H(\mu|\nu),\qquad\text{with equality for }\mu=\nu^V\text{ if }V\in L^1(\nu^V).
+\end{equation}
+Relative entropy does not increase under measurable maps, and $H(\mu|\nu_1\otimes\nu_2)\ge H(\mu_1|\nu_1)+H(\mu_2|\nu_2)$ for the marginals $\mu_1$, $\mu_2$ of $\mu$, with equality if $\mu=\mu_1\otimes\mu_2$. So for shift-invariant $Q$ the sequence $H(Q_T|P_T)$ is superadditive. Hence the limit $h(Q)$ exists, $h(Q)=\sup_TT^{-1}H(Q_T|P_T)$, and the law under $Q$ of any $k$ consecutive coordinates has relative entropy at most $kh(Q)$.
+
+\begin{lemma}\label{lem:nearly}
+Let $(x_T)_{T\in\N}$ be real numbers with $|x_{m+n}-x_m-x_n|\le b(m+n)^{7/8}$ for all $m,n\in\N$. Then $x=\lim_{T\to\infty}x_T/T$ exists, and $|x_T/T-x|\le Cb\,T^{-1/8}$ for all $T$.
+\end{lemma}
+\begin{proof}
+We use the binary tree from the proof of Proposition~\ref{prop:blocks} for $N$ blocks of length $T$. There are at most $2^{1-k}N$ nodes with more than $2^{k-1}$ and at most $2^k$ blocks. So $|x_{NT}-Nx_T|\le\sum_{k\ge1}2^{1-k}N\,b(2^kT)^{7/8}\le CNb\,T^{7/8}$, that is, $|x_{NT}/(NT)-x_T/T|\le Cb\,T^{-1/8}$ for all $N,T$. Comparing $x_S/S$ and $x_T/T$ with $x_{ST}/(ST)$ we see that $(x_T/T)$ is a Cauchy sequence. Let $N\to\infty$.
+\end{proof}
+
+\begin{lemma}[the mean flux]\label{lem:mean}
+Let $Q$ be shift-invariant and $h(Q)<\infty$. Then $\Phi(T)\in L^1(Q)$ for all $T\in\N$, the limit $e(Q)=\lim_{T\to\infty}T^{-1}\E_Q\Phi(T)$ exists and is finite, and for all $T\in\N$ and $s>0$
+\begin{equation}\label{eq:mean}
+\Bigl|e(Q)-\frac1T\E_Q\Phi(T)\Bigr|\le C(1+h(Q))\,T^{-1/8},\qquad|e(Q)|\le\frac1s\bigl(h(Q)+C(1+s)^4\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+As $H(Q_T|P_T)<\infty$, $Q_T$ is absolutely continuous with respect to $P_T$, and $\Phi(T)$ is defined $Q$-almost surely. By \eqref{eq:ent} and Lemma~\ref{lem:add}(i), $\E_Q|\Phi(T)|\le\frac1s(Th(Q)+C(1+s)^4T)$. This gives the integrability, and the second bound in \eqref{eq:mean} once the limit exists. By \eqref{eq:ent} and Lemma~\ref{lem:add}(ii) with $s=(m+n)^{1/8}\ge1$,
+\[
+\E_Q|\Delta_{m,n}|\le(m+n)^{-1/8}\bigl((m+n)h(Q)+C(1+s)^8\bigr)\le C(1+h(Q))(m+n)^{7/8}.
+\]
+Since $Q$ is shift-invariant, $\E_Q\Phi(n)\circ\sigma^m=\E_Q\Phi(n)$. So Lemma~\ref{lem:nearly} applies to $x_T=\E_Q\Phi(T)$ with $b=C(1+h(Q))$.
+\end{proof}
+Lemma~\ref{lem:mean} contains Theorem~\ref{thm:var}(a).
+
+\begin{lemma}[compactness]\label{lem:compact}
+For $c_0\ge0$ let $\cK_{c_0}$ be the set of the shift-invariant probability measures $Q$ on $\cX^\Z$ with $h(Q)\le c_0$, with the weak topology.
+\begin{enumerate}
+\item[(i)] $\cK_{c_0}$ is convex and compact, and $h$ is convex and lower semicontinuous on the set of the shift-invariant measures.
+\item[(ii)] The function $e$ is continuous on $\cK_{c_0}$, and it is affine on the convex set $\{h<\infty\}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(i) The map $Q\mapsto Q_T$ is affine and continuous. So $h=\sup_TT^{-1}H(\cdot_T|P_T)$ is convex and lower semicontinuous, and $\cK_{c_0}$ is convex and closed. We show that it is tight. Let $\eps>0$. Since $\cX$ is Polish, $\pi$ is tight, and for $k\in\Z$ there is a compact set $\mathcal C_k\subset\cX$ with $(c_0+\log2)/\log(1+1/\pi(\cX\setminus\mathcal C_k))\le2^{-|k|-2}\eps$. Under $Q\in\cK_{c_0}$ the law of one coordinate has relative entropy at most $c_0$ with respect to $\pi$. So by \eqref{eq:ent}, $Q(\prod_k\mathcal C_k)\ge1-\sum_k2^{-|k|-2}\eps\ge1-\eps$, and the product is compact. By Prokhorov's theorem $\cK_{c_0}$ is compact.
+
+(ii) Let $T\in\N$, $f=\Phi(T)$ and $Q\in\cK_{c_0}$. For $s>0$ and $M>0$ we get from \eqref{eq:ent}
+\[
+\E_Q|f|\one_{\{|f|>M\}}\le\frac1s\Bigl(c_0T+\log\E_P\exp\bigl(s|f|\one_{\{|f|>M\}}\bigr)\Bigr),
+\]
+and for fixed $s$ the last term tends to $0$ as $M\to\infty$. So $\sup_{Q\in\cK_{c_0}}\E_Q|f|\one_{\{|f|>M\}}\to0$ as $M\to\infty$. Let $f_M=\max(-M,\min(f,M))$ and $\eps>0$. By the theorems of Lusin and Tietze there is a continuous function $g$ on $\cX^T$ with $|g|\le M$ and $P_T(f_M\ne g)\le\eps$. By \eqref{eq:ent}, $|\E_Qf_M-\E_Qg|\le2M(c_0T+\log2)/\log(1+1/\eps)$ for all $Q\in\cK_{c_0}$. So $Q\mapsto\E_Q\Phi(T)$ is on $\cK_{c_0}$ a uniform limit of continuous functions, hence continuous. By \eqref{eq:mean} the functions $T^{-1}\E_Q\Phi(T)$ converge to $e(Q)$ uniformly on $\cK_{c_0}$. They are affine in $Q$.
+\end{proof}
+
+\subsection{Rate of convergence}
+Let $V_1$ and $V_2$ be random variables with finite exponential moments of all orders, on a probability space with law $\Prob$, and write $\E^{V_1}$ for the expectation under the law with density proportional to $e^{V_1}$. From \eqref{eq:gibbs} we get
+\begin{equation}\label{eq:bog}
+\E^{V_2}(V_1-V_2)\le\log\E e^{V_1}-\log\E e^{V_2}\le\E^{V_1}(V_1-V_2),\qquad H(\Prob^{V_1}|\Prob)\le2\log\E e^{2|V_1|}.
+\end{equation}
+For the first two inequalities use \eqref{eq:gibbs} for $V_1$ with the measure of $V_2$, for which there is equality for $V_2$, and vice versa. For the last one note that $H(\Prob^{V_1}|\Prob)=\E^{V_1}V_1-\log\E e^{V_1}$. Here $-\log\E e^{V_1}\le\E|V_1|\le\frac12\log\E e^{2|V_1|}$, and $\E^{V_1}|V_1|\le\frac12(H(\Prob^{V_1}|\Prob)+\log\E e^{2|V_1|})$ by \eqref{eq:ent}.
+
+Fix $\theta\in\R$. Let $\ell_T=\log\E e^{\theta\nu_T}$ and $\ell^\#_T=\log\E e^{\theta\Phi(T)}$ for $T\in\N$. Let $N=m+n$ and let $V$ be one of the variables $\theta\nu_N$, $\theta\Phi(N)$, $\theta(\Phi(m)+\Phi(n)\circ\sigma^m)$. The two summands of the last one are independent, so that $\log\E e^V=\ell_m^\#+\ell_n^\#$ in this case. By \eqref{eq:bog} and Lemma~\ref{lem:add}(i), $H(\Prob^V|\Prob)\le C(1+|\theta|)^4N$. Let $\Delta$ be $\Delta_{m,n}$ or $\nu_N-\Phi(N)$. By \eqref{eq:ent} and Lemma~\ref{lem:add} with $s=(1+|\theta|)^{1/2}N^{1/8}\ge1$,
+\[
+\E^V|\Delta|\le\frac1s\bigl(C(1+|\theta|)^4N+C(1+s)^8\bigr)\le C(1+|\theta|)^{7/2}N^{7/8}.
+\]
+So the first part of \eqref{eq:bog} gives
+\[
+|\ell^\#_{m+n}-\ell^\#_m-\ell^\#_n|\le C(1+|\theta|)^{9/2}(m+n)^{7/8},\qquad|\ell_T-\ell^\#_T|\le C(1+|\theta|)^{9/2}T^{7/8}.
+\]
+By Lemma~\ref{lem:nearly} the limit of $\ell_T^\#/T$ exists; it is $p(\theta)=\lim\ell_T/T$, and
+\begin{equation}\label{eq:rate}
+\Bigl|p(\theta)-\frac{\ell_T}T\Bigr|\le C(1+|\theta|)^{9/2}T^{-1/8},\qquad\Bigl|p(\theta)-\frac{\ell^\#_T}T\Bigr|\le C(1+|\theta|)^{9/2}T^{-1/8}\qquad(T\in\N).
+\end{equation}
+This proves Theorem~\ref{thm:var}(c).
+
+\subsection{Proof of Theorem~\ref{thm:var}\textup{(b)}}
+\emph{Upper bound for $\theta e-h$.} Let $h(Q)<\infty$. By \eqref{eq:gibbs} on $\cX^T$, $\ell^\#_T\ge\theta\E_Q\Phi(T)-H(Q_T|P_T)$. Divide by $T$ and let $T\to\infty$; then $p(\theta)\ge\theta e(Q)-h(Q)$.
+
+\emph{Nearly optimal measures.} Fix $\theta$ and $T\in\N$. Let $\varrho$ be the law on $\cX^T$ with density proportional to $e^{\theta\Phi(T)}$ with respect to $P_T$, and $\eta=H(\varrho|P_T)$; by \eqref{eq:bog}, $\eta\le C(1+|\theta|)^4T$. Let $\widetilde Q$ be the law on $\cX^\Z$ under which the blocks $(\xi_{kT},\dots,\xi_{kT+T-1})$, $k\in\Z$, are independent with the law $\varrho$, and let $\overline Q$ be the mean of the images of $\widetilde Q$ under $\sigma^i$, $0\le i<T$. This is a shift-invariant measure. Any $nT$ consecutive coordinates lie in $n+1$ blocks. So $H(\overline Q_{nT}|P_{nT})\le(n+1)\eta$ by convexity, and $h(\overline Q)\le\eta/T$.
+
+We compare $e(\overline Q)$ with $T^{-1}\E_\varrho\Phi(T)$. By \eqref{eq:shiftPhi}, $\E_{\overline Q}\Phi(nT)=T^{-1}\sum_{i<T}\E_{\widetilde Q}\Phi_{[i,i+nT]}$. For given $i$ the multiples of $T$ divide $[i,i+nT]$ into at most $n+1$ pieces. We apply the binary tree from the proof of Proposition~\ref{prop:blocks} to these pieces. The difference between $\Phi_{[i,i+nT]}$ and the sum of the fluxes $\Phi_{[\alpha,\beta]}$ of the pieces is a sum of variables $\Delta_\nu$ over the inner nodes $\nu$. Each $\Delta_\nu$ is a shift of some $\Delta_{m',n'}$. If $\nu$ consists of $k$ pieces, then $\Delta_\nu$ depends only on the coordinates in at most $k$ blocks, whose joint law under $\widetilde Q$ has relative entropy at most $k\eta$. By \eqref{eq:ent} and Lemma~\ref{lem:add}(ii) with $s=(kT)^{1/8}$, $\E_{\widetilde Q}|\Delta_\nu|\le C(1+\eta/T)(kT)^{7/8}$. As in the proof of Lemma~\ref{lem:nearly}, the sum over the nodes is at most $C(1+\eta/T)(n+1)T^{7/8}$. All pieces, except perhaps the first and the last one, are full blocks with the mean flux $\E_\varrho\Phi(T)$; the mean absolute fluxes of the other two are at most $\eta+CT$, by \eqref{eq:ent} with $s=1$ and Lemma~\ref{lem:add}(i). We divide by $nT$ and let $n\to\infty$:
+\[
+\Bigl|e(\overline Q)-\frac1T\E_\varrho\Phi(T)\Bigr|\le C\Bigl(1+\frac\eta T\Bigr)T^{-1/8}\le C(1+|\theta|)^4T^{-1/8}.
+\]
+By \eqref{eq:gibbs}, $\theta\E_\varrho\Phi(T)-\eta=\ell_T^\#$. With \eqref{eq:rate} we get
+\[
+\theta e(\overline Q)-h(\overline Q)\ge\frac{\ell^\#_T}T-C(1+|\theta|)^5T^{-1/8}\ge p(\theta)-C(1+|\theta|)^5T^{-1/8}.
+\]
+Since $T$ is arbitrary, $p(\theta)=\sup\{\theta e(Q)-h(Q):h(Q)<\infty\}$.
+
+\emph{The maximum is attained.} By \eqref{eq:mean} with $s=2|\theta|+1$, $\theta e(Q)\le\frac12h(Q)+C(1+|\theta|)^4$. So $\theta e(Q)-h(Q)<0\le p(\theta)$ if $h(Q)>c_0:=2C(1+|\theta|)^4$. Hence the supremum may be taken over $\cK_{c_0}$. By Lemma~\ref{lem:compact} the function $\theta e-h$ is upper semicontinuous on this compact set. So it attains its supremum.
+
+\emph{The formula for $I$.} Let $g(x)=\inf\{h(Q):h(Q)<\infty,\ e(Q)=x\}$, with $\inf\emptyset=\infty$. By what we proved, $p(\theta)=\sup_x(\theta x-g(x))$. The function $g$ is convex, because $h$ is convex and $e$ is affine on $\{h<\infty\}$. Let $g(x)\le c_0<\infty$. There are $Q_i\in\cK_{c_0+1}$ with $e(Q_i)=x$ and $h(Q_i)\to g(x)$. By Lemma~\ref{lem:compact} a subsequence converges to some $Q\in\cK_{c_0+1}$ with $e(Q)=x$ and $h(Q)\le g(x)$. So the infimum is attained, and $\{g\le c_0\}=e(\cK_{c_0})$ is compact. Hence $g$ is lower semicontinuous. As $\E_P\Phi(T)=0$, $g(0)=h(P)=0$; so $g$ is not identically $\infty$. By the Fenchel--Moreau theorem $g$ is the Legendre transform of $p$, that is, $g=I$. Since $I$ is finite on $\R$ by Theorem~\ref{thm:critical}, for every $x\in\R$ there is $Q$ with $h(Q)<\infty$ and $e(Q)=x$, and the minimum is attained. \qed
+
+\section{The explicit bound: proof of Theorem~\ref{thm:JG}}\label{sec:JG}
+
+Let $\delta>0$ and $G(y)=G_\delta(y)=(y-\delta)e^{-y^2/2}$.
+
+\emph{The parameter $\lambda$.} Let $G$ attain its maximum at $y_*>\delta$, and let $\lambda_*=1/G(y_*)$. For $0\le\lambda<\lambda_*$ the function $s_\lambda=(1-\lambda G)^{-1}$ is positive and continuous, and we put $M(\lambda)=\int_\R Gs_\lambda\,dy$. Then $M(0)=-\sqrt{2\pi}\,\delta<0$ and $M'(\lambda)=\int_\R G^2s_\lambda^2\,dy>0$. As $\lambda\uparrow\lambda_*$ the integrand increases for $y>\delta$ to a function that is at least $c_\delta(y-y_*)^{-2}$ near $y_*$, and the integral over $y<\delta$ is at least $-\int_{y<\delta}|G|\,dy$. So $M(\lambda)\to\infty$, and there is exactly one $\lambda=\lambda(\delta)\in(0,\lambda_*)$ with $M(\lambda)=0$. Let $s=s_{\lambda(\delta)}$.
+
+\emph{The minimum.} Let $s_1>0$ be a measurable function with $\int G s_1\,dy=0$ and $\int(s_1-1-\log s_1)\,dy<\infty$. The function $x\mapsto x-1-\log x$ is strictly convex, and its derivative at $s$ is $1-1/s=\lambda G$. So $s_1-1-\log s_1\ge s-1-\log s+\lambda G(s_1-s)$, with strict inequality where $s_1\ne s$. Integration gives
+\begin{equation}\label{eq:minJG}
+\int_\R(s_1-1-\log s_1)\,dy\ge\int_\R(s-1-\log s)\,dy,
+\end{equation}
+with equality only if $s_1=s$ almost everywhere. So the minimum in \eqref{eq:JG} is attained exactly for $s$.
+
+\emph{The inequality $J\le J_G$.} We have $s-1=\lambda Gs=O(e^{-y^2/4})$, and $\int Gs\,dy=0$ says that the quotient in Lemma~\ref{lem:tilt} is $\delta$. So $J(\delta)\le J_G(\delta)$ by this lemma.
+
+\emph{Large $\delta$.} By Theorem~\ref{thm:critical}(c), $J_G(\delta)\ge J(\delta)\ge\frac23\delta^3-C\delta\log\delta$ for $\delta\ge2$. For the upper bound we use \eqref{eq:minJG} with a simple function $s_1$. For $\omega\ge2$ let $b=4\log\omega$ and $\omega_1=(\omega^2+2b)^{1/2}$, and let $s_1=e^{-f}$ with $f(y)=\frac12(\omega^2-y^2)+b$ for $-\omega_1\le y\le\omega$ and $f(y)=0$ for all other $y$. Then $f\ge0$, and $s_1(y)e^{-y^2/2}$ is the constant $\omega^{-4}e^{-\omega^2/2}$ on $[-\omega_1,\omega]$. As $e^{-\omega_1^2/2}=\omega^{-4}e^{-\omega^2/2}$,
+\begin{align*}
+e^{\omega^2/2}\int_\R s_1e^{-y^2/2}\,dy&=\omega^{-4}(\omega+\omega_1)+e^{\omega^2/2}\Bigl(\int_\omega^\infty+\int_{\omega_1}^\infty\Bigr)e^{-y^2/2}\,dy=\frac1\omega+O(\omega^{-3}),\\
+e^{\omega^2/2}\int_\R ys_1e^{-y^2/2}\,dy&=\omega^{-4}\,\tfrac12(\omega^2-\omega_1^2)+1-\omega^{-4}=1+O(\omega^{-4}\log\omega).
+\end{align*}
+So the quotient $\delta(\omega)$ of the second and the first integral is $\omega+O(1/\omega)$. It is a continuous function of $\omega$. Hence for every large $\delta$ there is $\omega=\delta+O(1/\delta)$ with $\delta(\omega)=\delta$, that is, $\int Gs_1\,dy=0$, and by \eqref{eq:minJG}
+\[
+J_G(\delta)\le\int_\R(f-1+e^{-f})\,dy\le\int_\R f\,dy\le\int_{-\omega}^\omega\tfrac12(\omega^2-y^2)\,dy+b(\omega+\omega_1)=\tfrac23\omega^3+O(\omega\log\omega)=\tfrac23\delta^3+O(\delta\log\delta).
+\]
+
+\emph{Small $\delta$.} Let $0<\delta\le1$. We have $\int G\,dy=-\sqrt{2\pi}\,\delta$ and $\int G^2\,dy=\sqrt\pi(\frac12+\delta^2)$. For $\lambda\to0$, uniformly in $\delta\le1$, $M(\lambda)=-\sqrt{2\pi}\,\delta+\lambda\sqrt\pi(\frac12+\delta^2)+O(\lambda^2)$. As $M$ is increasing, $\lambda(\delta)=2\sqrt2\,\delta(1+O(\delta))$ as $\delta\to0$. With $s=(1-u)^{-1}$, $u=\lambda G$, we have $s-1-\log s=\frac u{1-u}+\log(1-u)=\frac12u^2+O(|u|^3)$. So
+\[
+J_G(\delta)=\tfrac12\lambda^2\int_\R G^2\,dy+O(\lambda^3)=4\delta^2\cdot\tfrac{\sqrt\pi}2\,(1+O(\delta))=2\sqrt\pi\,\delta^2(1+O(\delta)).
+\]
+Finally $2\sqrt\pi=\zeta(\frac32)/(2c_1)$ by the definition of $c_1$. \qed
+
+\begin{remark}
+By Theorem~\ref{thm:critical}(c), $J_G(\delta)/J(\delta)\to\zeta(\frac32)=2.612\ldots$ as $\delta\to0$. The cheapest way to produce a small excess of zeros is therefore not a change of the variances of the Taylor coefficients.
 \end{remark}
 
-\subsection{Moments of increments}
-\begin{lemma}\label{lem:moments}
-There is a numerical constant $K_0\ge\frac43$ such that the following holds for every $r\ge1$, every good curve $\gamma\subset r\D$ and every GEF $g$. The random variable $X=\delta(g,\gamma)$ satisfies
-\begin{enumerate}[label=(\alph*)]
-\item $\E X^2\le K_0r^4$ and $\E X^4\le K_0r^8$;
-\item $\E e^{\theta X}\le\exp(K_0\theta^2r^4/2)$ for $|\theta|\le r^{-2}$;
-\item $\bigl|\log\E e^{\theta X}-\frac12\theta^2\,\E X^2\bigr|\le K_0|\theta|^3r^6$ for $|\theta|\le(K_0r^2)^{-1}$.
-\end{enumerate}
-By Lemma~\ref{lem:arcs-good} and \ref{A1}, \textup{(a)--(c)} hold for $X=\delta(f,I)$, where $I\subset R\T$ is an arc with $1\le|I|<2\pi R$ and $r=|I|$.
-\end{lemma}
-
-\begin{proof}
-Put $W=X/r^2$ and $\Phi(t)=(1+t)^4e^{2t}$. By Lemma~\ref{lem:NSV10}, for $t\ge25B$ we have $\Prob\{|W|\ge t\}\le2\exp(-t^2r^4/(16B^2\log t))\le2\exp(-t^2/(16B^2\log t))$. Hence
-\[
-\E\,\Phi(|W|)=\Phi(0)+\int_0^\infty\Phi'(t)\Prob\{|W|>t\}\,\mathrm{d}t\le\Phi(25B)+2\int_{25B}^\infty\Phi'(t)\,e^{-t^2/(16B^2\log t)}\,\mathrm{d}t=:K_0'<\infty .
-\]
-Let $K_0=\max(\frac43,K_0')$. Since $\Phi(t)\ge\max(t^2,t^4,t^2e^t,t^3e^t)$ for $t\ge0$, we get (a). For (b) and (c), recall that $\E X=0$ and use $|e^y-1-y|\le\frac12y^2e^{|y|}$ and $|e^y-1-y-\frac12y^2|\le\frac16|y|^3e^{|y|}$. If $|\theta|\le r^{-2}$, then $|\theta X|\le|W|$, so
-\[
-\E e^{\theta X}\le1+\tfrac12\theta^2r^4\,\E\bigl[W^2e^{|W|}\bigr]\le1+\tfrac12K_0\theta^2r^4\le\exp\bigl(\tfrac12K_0\theta^2r^4\bigr).
-\]
-For (c), let $|\theta|\le(K_0r^2)^{-1}$ and write $\E e^{\theta X}=1+u$ with $u=\frac12\theta^2\sigma^2+\rho_3$, where $\sigma^2=\E X^2$ and $|\rho_3|\le\frac16|\theta|^3r^6\,\E[|W|^3e^{|W|}]\le\frac16K_0|\theta|^3r^6$. Since $K_0|\theta|r^2\le1$ and $K_0\ge\frac43$, we have $\frac12\theta^2\sigma^2\le\frac1{2K_0}\le\frac38$ and $|\rho_3|\le\frac{1}{6K_0^2}\le\frac3{32}$, so $|u|\le\frac12$ and $|\log(1+u)-u|\le u^2$. Moreover,
-\[
-u^2\le\tfrac12\theta^4\sigma^4+2\rho_3^2\le\tfrac12K_0^2\theta^4r^8+2\cdot\tfrac3{32}|\rho_3|\le\bigl(\tfrac12+\tfrac1{32}\bigr)K_0|\theta|^3r^6 ,
-\]
-using $K_0|\theta|r^2\le1$ once more. Therefore $|\log\E e^{\theta X}-\frac12\theta^2\sigma^2|\le|\rho_3|+u^2\le(\frac16+\frac12+\frac1{32})K_0|\theta|^3r^6\le K_0|\theta|^3r^6$.
-\end{proof}
-
-\subsection{Two facts from large deviation theory}
-\begin{theorem}[{G\"artner--Ellis, \cite[Thm.~2.3.6]{DZ}}]\label{thm:GE}
-Let $Z_R$ be real random variables and let $a_R\to\infty$ as $R\to\infty$. Suppose that for every $\lambda\in\Rset$ the limit $\Psi(\lambda)=\lim_{R\to\infty}a_R^{-1}\log\E e^{\lambda a_RZ_R}$ exists and is finite, and that $\Psi$ is differentiable on $\Rset$. Then $(Z_R)$ satisfies the large deviation principle with speed $a_R$ and good rate function $\Psi^*(z)=\sup_{\lambda\in\Rset}(\lambda z-\Psi(\lambda))$: for every closed set $F\subset\Rset$ and every open set $G\subset\Rset$,
-\[
-\limsup_{R\to\infty}\frac1{a_R}\log\Prob\{Z_R\in F\}\le-\inf_F\Psi^*,\qquad\liminf_{R\to\infty}\frac1{a_R}\log\Prob\{Z_R\in G\}\ge-\inf_G\Psi^* .
-\]
-\end{theorem}
-
-A function $\Psi$ that is finite and differentiable on $\Rset$ is lower semicontinuous and essentially smooth, as required in \cite[Thm.~2.3.6]{DZ}.
-
-\begin{theorem}[{Exponential equivalence, \cite[Thm.~4.2.13]{DZ}}]\label{thm:expeq}
-Suppose that $(Z_R)$ satisfies the large deviation principle with speed $a_R$ and good rate function $I$, that $Z_R'$ is defined on the same probability space as $Z_R$, and that $\lim_{R\to\infty}a_R^{-1}\log\Prob\{|Z_R-Z_R'|>\eta\}=-\infty$ for every $\eta>0$. Then $(Z_R')$ satisfies the large deviation principle with the same speed and the same rate function.
-\end{theorem}
-
-In \cite{DZ}, Theorem~2.3.6 is formulated for sequences with speed $n$ (the remarks following it extend it to continuous-parameter families), and Theorem~4.2.13 for families indexed by $\eps\to0$ with speed $1/\eps$. Their statements and proofs carry over verbatim to families indexed by $R\to\infty$ with speed $a_R\to\infty$, where $a_R$ need not be monotone. Alternatively, one may apply them along an arbitrary sequence $R_k\to\infty$; this suffices for all the limits in Theorem~\ref{thm:main}, since a limit superior or inferior as $R\to\infty$ is attained along some such sequence.
-
-\section{The decoupling lemma}\label{sec:decoupling}
-The following lemma extends \cite[Lemma~12]{NSV}; see Remark~\ref{rem:NSV12} for a comparison.
-
-\begin{lemma}[Decoupling]\label{lem:decoupling}
-There is a numerical constant $R_0$ such that the following holds for $R\ge R_0$. Put $\rho=\sqrt{40\log R}$. Let $2\le r\le(\log R)^4$, and let $I_1,\dots,I_n$ be pairwise disjoint arcs of $R\T$ of length $r$ whose midpoints $w_j=w(I_j)$ satisfy
-\begin{equation}\label{eq:sep}
-|w_j-w_k|>r+2A\rho\qquad(j\ne k).
-\end{equation}
-Then there are independent GEFs $f_1,\dots,f_n$, defined on an extension of the probability space of $f$, such that the random variables
-\[
-E_j=\delta(f,I_j)-\delta(f_j,\tilde I_j),\qquad1\le j\le n,
-\]
-satisfy
-\begin{enumerate}[label=(\alph*)]
-\item $\E E_j^2\le R^{-9}$ for every $j$;
-\item for every $\Lambda$ with $3\sqrt R\le\Lambda\le R$ and $\Lambda\le\frac{3n}{b}\,(r^2+\log R)$,
-\[
-\Prob\Bigl\{\Bigl|\sum_{j=1}^nE_j\Bigr|\ge\Lambda\Bigr\}\le2\pi R\,e^{-R^{40}/2}+2e^{-b_1r^2\Lambda/3}+R^{-3b\Lambda/(r^2+\log R)} .
-\]
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-\emph{Construction.} By \eqref{eq:sep}, the disks $D(w_j,\frac r2+A\rho)$ are pairwise disjoint. Since $\frac r2\ge1$ and $\rho\ge\max(1,\sqrt{\log(r/2)})$, Lemma~\ref{lem:NSV5} with $r_j=\frac r2$ and $\rho_j=\rho$ gives independent GEFs $f_j$ with $T_{w_j}f=f_j+h_j$ and, since $e^{-\rho^2}=R^{-40}$,
-\[
-\Prob(G_j^c)\le2e^{-R^{40}/2},\qquad G_j=\Bigl\{\max_{|z|\le r/2}|h_j(z)|\,e^{-|z|^2/2}<R^{-40}\Bigr\}.
-\]
-Let $U_j=\{\min_{z\in\tilde I_j}f_j^*(z)<R^{-20}\}$. The events $U_1,\dots,U_n$ are independent, since $U_j$ depends only on $f_j$, and by Lemma~\ref{lem:NSV8} (the curve $\tilde I_j$ has length $r$; $\eps=R^{-20}$)
-\[
-p:=\Prob(U_j)\le100\,r\,R^{-20}\sqrt{20\log R}\le\tfrac14R^{-19}\qquad(R\ge R_0).
-\]
-
-\emph{Arcs with small errors.} By Lemma~\ref{lem:arcs-good}, $\tilde I_j\subset\{|z|<r/2\}$. On $G_j\setminus U_j$ we have, for $z\in\tilde I_j$,
-\[
-\frac{|h_j(z)|}{|f_j(z)|}=\frac{|h_j(z)|\,e^{-|z|^2/2}}{f_j^*(z)}<R^{-20};
-\]
-hence $T_{w_j}f/f_j=1+h_j/f_j$ has a continuous branch of the argument on $\tilde I_j$ with values in the interval $[-\arcsin R^{-20},\arcsin R^{-20}]$, and
-\[
-\bigl|\Delta_{\tilde I_j}\arg T_{w_j}f-\Delta_{\tilde I_j}\arg f_j\bigr|\le2\arcsin R^{-20}\le\pi R^{-20}.
-\]
-Since $T_{w_j}f$ and $f_j$ are GEFs, $\E\,\Delta_{\tilde I_j}\arg T_{w_j}f=\E\,\Delta_{\tilde I_j}\arg f_j$, and by \ref{A1} we get $E_j=\Delta_{\tilde I_j}\arg T_{w_j}f-\Delta_{\tilde I_j}\arg f_j$. Thus $|E_j|\le\pi R^{-20}$ on $G_j\setminus U_j$.
-
-\emph{Proof of \textup{(a)}.} By Lemma~\ref{lem:moments}(a), applied to $T_{w_j}f$ and to $f_j$ on the good curve $\tilde I_j\subset r\D$, we have $\E E_j^4\le8\bigl(\E\,\delta(f,I_j)^4+\E\,\delta(f_j,\tilde I_j)^4\bigr)\le16K_0r^8$. By the Cauchy--Schwarz inequality,
-\[
-\E E_j^2\le\pi^2R^{-40}+\bigl(\E E_j^4\bigr)^{1/2}\bigl(\Prob(G_j^c)+\Prob(U_j)\bigr)^{1/2}\le\pi^2R^{-40}+4\sqrt{K_0}\,r^4\bigl(2e^{-R^{40}/2}+R^{-19}\bigr)^{1/2}\le R^{-9}
-\]
-for $R\ge R_0$, because $r\le(\log R)^4$.
-
-\emph{Proof of \textup{(b)}.} Let $\Lambda$ be as in (b) and put
-\[
-Q=\Bigl\lceil\frac{b\Lambda}{6(r^2+\log R)}\Bigr\rceil .
-\]
-Since $\Lambda\ge3\sqrt R$ and $r\le(\log R)^4$, we have $b\Lambda/(6(r^2+\log R))\ge2$ for $R\ge R_0$; hence $2\le Q<b\Lambda/(3(r^2+\log R))$. The assumption $\Lambda\le\frac{3n}{b}(r^2+\log R)$ gives $Q\le\frac n2+1$, so $n\ge2$ and $Q\le n$. Suppose that the event $G=\bigcap_jG_j$ occurs, and let $\mathcal U=\{j:U_j\text{ occurs}\}$. Since $n\le2\pi R/r\le\pi R$,
-\[
-\Bigl|\sum_{j\notin\mathcal U}E_j\Bigr|\le\pi R\cdot\pi R^{-20}<\frac\Lambda3 .
-\]
-Hence, if $|\sum_jE_j|\ge\Lambda$, then
-\[
-\sum_{j\in\mathcal U}\bigl(|\delta(f,I_j)|+|\delta(f_j,\tilde I_j)|\bigr)\ge\sum_{j\in\mathcal U}|E_j|>\frac{2\Lambda}3 .
-\]
-If, in addition, $|\mathcal U|\le Q$, we can choose $J\supset\mathcal U$ with $|J|=Q$, and then $\sum_{j\in J}|\delta(f,I_j)|\ge\frac\Lambda3$ or $\sum_{j\in J}|\delta(f_j,\tilde I_j)|\ge\frac\Lambda3$. Therefore
-\[
-\Bigl\{\Bigl|\sum_jE_j\Bigr|\ge\Lambda\Bigr\}\subset G^c\cup\bigl\{|\mathcal U|\ge Q+1\bigr\}\cup\Omega_1\cup\Omega_2,
-\]
-where $\Omega_1$ and $\Omega_2$ are the events of Lemma~\ref{lem:NSV11} with $\Lambda/3$ in place of $\Lambda$, with $q=Q$ and $g_j=f_j$. The hypotheses of Lemma~\ref{lem:NSV11} hold, since $R^{1/2}\le\Lambda/3\le R^2$ and $1<Q<b(\Lambda/3)/(r^2+\log R)$; hence $\Prob(\Omega_1)+\Prob(\Omega_2)\le2e^{-b_1r^2\Lambda/3}$. Next, $\Prob(G^c)\le2ne^{-R^{40}/2}\le2\pi R\,e^{-R^{40}/2}$. Finally, the events $U_j$ are independent, $np\le\frac\pi4R^{-18}<R^{-18}$, and $Q+1\ge\frac{b\Lambda}{6(r^2+\log R)}$, so
-\[
-\Prob\bigl\{|\mathcal U|\ge Q+1\bigr\}\le\binom{n}{Q+1}p^{Q+1}\le(np)^{Q+1}\le R^{-18(Q+1)}\le R^{-3b\Lambda/(r^2+\log R)} .
-\]
-Adding up the three bounds proves (b).
-\end{proof}
-
-\begin{remark}[comparison with {\cite[Lemma~12]{NSV}}]\label{rem:NSV12}
-Lemma~12 of \cite{NSV} states: \emph{Suppose that $R$ is sufficiently big, that $1\le r\le2$, and that $3R^{1/2}\le\Lambda\le R$. Then, given a collection of disjoint arcs $\{I_j\}$ of length $r$ of the circumference $R\T$ that are separated by arcs of length at least $\log R$, there exists a collection of independent GEFs $\{f_j\}$ such that $\Prob\{|\sum_j\delta(f,I_j)-\sum_j\delta(f_j,\tilde I_j)|\ge\Lambda\}\le e^{-b_2\Lambda}$, where $b_2$ is a positive numerical constant.} Lemma~\ref{lem:decoupling} follows the same proof, with three changes needed below: it allows arcs of length up to $(\log R)^4$, with the dependence on $r$ explicit in (b) (for the long arcs of Section~\ref{sec:blocks} the last term in (b) only requires $t_R(\log R)^5/R\to0$, which is weaker than \eqref{eq:H}; the binding constraint on $t_R$ is the cubic term in Step~2 of Section~\ref{sec:proof}); it requires only the separation \eqref{eq:sep}, so that gaps of length $2A\rho+2\asymp\sqrt{\log R}$ suffice; and it adds the $L^2$ bound (a), used to identify the variance in Proposition~\ref{prop:blockvar}. The assumption $\Lambda\le\frac{3n}{b}(r^2+\log R)$ ensures that $Q\le n$.
-\end{remark}
-
-\section{Long arcs and short gaps}\label{sec:blocks}
-
-\subsection{The partition}
-For $R\ge R_0$ put
-\[
-\rho=\sqrt{40\log R},\qquad\ell=\lceil2A\rho\rceil+2,\qquad L_0=(\log R)^3,\qquad N=\Bigl\lfloor\frac{2\pi R}{L_0+\ell}\Bigr\rfloor,\qquad L=\frac{2\pi R}{N}-\ell .
-\]
-Then, for $R\ge R_0$:
-\begin{enumerate}[label=(P\arabic*)]
-\item\label{P1} $L_0\le L\le L_0+1$;
-\item\label{P2} $2\le\ell\le3A\rho$, so that $\ell^2\le360A^2\log R$; moreover, $\ell\le L\le(\log R)^4$;
-\item\label{P3} $R/L_0\le N\le2\pi R/L_0$.
-\end{enumerate}
-Indeed, since $\ell\le L_0$, we have $\frac{2\pi R}{L_0}\ge N\ge\frac{2\pi R}{L_0+\ell}-1\ge\frac{\pi R}{L_0}-1\ge\frac R{L_0}$, which is \ref{P3}; in particular, $N\ge L_0+\ell$. Next, $N\le2\pi R/(L_0+\ell)$ gives $L\ge L_0$, while $N+1>2\pi R/(L_0+\ell)$ gives $2\pi R/N<(L_0+\ell)(1+1/N)\le L_0+\ell+1$; this proves \ref{P1}. For \ref{P2}, note that $\ell\le2A\rho+3\le3A\rho$ since $A\rho\ge3$.
-
-Starting from the point $R$ and going counterclockwise, we cut $R\T$ into consecutive arcs
-\[
-I_1,\ I_1',\ I_2,\ I_2',\ \dots,\ I_N,\ I_N',\qquad|I_j|=L,\quad|I_j'|=\ell ,
-\]
-which is possible because $N(L+\ell)=2\pi R$. We call the $I_j$ \emph{long arcs} and the $I_j'$ \emph{gaps}.
-\begin{enumerate}[label=(P\arabic*),resume]
-\item\label{P4} For $j\ne k$, $|w(I_j)-w(I_k)|>L+2A\rho$ and $|w(I_j')-w(I_k')|>\ell+2A\rho$.
-\end{enumerate}
-Indeed, the midpoints of consecutive long arcs, and those of consecutive gaps, are at arc distance $L+\ell$. For $j\ne k$, the shorter arc of $R\T$ between $w(I_j)$ and $w(I_k)$ has length between $L+\ell$ and $\pi R$, so, using $\sin y\ge y-y^3/6$,
-\[
-|w(I_j)-w(I_k)|\ge2R\sin\frac{L+\ell}{2R}\ge(L+\ell)-\frac{(L+\ell)^3}{24R^2}>L+\ell-1 ,
-\]
-and the same bound holds for the gaps. Since $\ell-1>2A\rho$ and $L-1>2A\rho$, \ref{P4} follows.
-
-Put
-\[
-X_j=\delta(f,I_j),\qquad Y_j=\delta(f,I_j'),\qquad S_X=\sum_{j=1}^NX_j,\qquad S_Y=\sum_{j=1}^NY_j .
-\]
-By \ref{A3},
-\begin{equation}\label{eq:split}
-2\pi\bigl(n(R)-R^2\bigr)=S_X+S_Y .
-\end{equation}
-By \ref{A4}, the $X_j$ are identically distributed, and so are the $Y_j$; we put $\sigma_L^2=\E X_1^2$ (it depends on $R$).
-
-By \ref{P2} and \ref{P4}, Lemma~\ref{lem:decoupling} applies to the long arcs (with $r=L$, $n=N$) and, separately, to the gaps (with $r=\ell$, $n=N$). For the long arcs it gives independent GEFs $f_1,\dots,f_N$; we write
-\[
-\tilde X_j=\delta(f_j,\tilde I_j),\qquad\tilde S_X=\sum_{j=1}^N\tilde X_j,\qquad E_X=\sum_{j=1}^N(X_j-\tilde X_j),\qquad S_X=\tilde S_X+E_X .
-\]
-For the gaps it gives independent GEFs $g_1,\dots,g_N$ (on another extension); we write $\tilde Y_j=\delta(g_j,\tilde I_j')$, $\tilde S_Y=\sum_j\tilde Y_j$ and $E_Y=S_Y-\tilde S_Y$. By \ref{A4}, each $\tilde X_j$ has the law of $X_1$, and each $\tilde Y_j$ has the law of $Y_1$. The two couplings are never used simultaneously: $S_Y$ is a function of $f$, and its law is the same on every extension.
-
-\subsection{The variance of the long-arc sum}
-\begin{proposition}\label{prop:blockvar}
-As $R\to\infty$, $\E S_Y^2=O(R/\log R)$ and
-\[
-N\sigma_L^2=4\pi^2c_1R\,\bigl(1+O((\log R)^{-1/2})\bigr).
-\]
-\end{proposition}
-
-\begin{proof}
-All random variables involved are centred; $\|\cdot\|_2$ denotes the $L^2$ norm. By independence, Lemma~\ref{lem:moments}(a), \ref{P2} and \ref{P3},
-\[
-\|\tilde S_Y\|_2^2=N\,\E Y_1^2\le NK_0\ell^4\le\frac{2\pi R}{(\log R)^3}\,K_0\,(360A^2\log R)^2=O\Bigl(\frac R{\log R}\Bigr),
-\]
-and by Lemma~\ref{lem:decoupling}(a), $\|E_Y\|_2\le NR^{-9/2}\le R^{-3}$ and, likewise, $\|E_X\|_2\le R^{-3}$. Hence $\|S_Y\|_2=O((R/\log R)^{1/2})$, which is the first claim. Next, $\|\tilde S_X\|_2=\sqrt N\,\sigma_L$ by independence, and by \eqref{eq:split} and \eqref{eq:var-asymp}, $\|S_X+S_Y\|_2=2\pi(\Var n(R))^{1/2}=2\pi\sqrt{c_1R}+O(R^{-3/2})$. Since $S_X+S_Y=\tilde S_X+E_X+S_Y$, the triangle inequality gives
-\[
-\bigl|\sqrt N\,\sigma_L-2\pi\sqrt{c_1R}\bigr|\le\|E_X\|_2+\|S_Y\|_2+O(R^{-3/2})=O\bigl((R/\log R)^{1/2}\bigr),
-\]
-and squaring proves the second claim.
-\end{proof}
-
-In particular $\sigma_L^2/L\to2\pi c_1$, since $N(L+\ell)=2\pi R$ and $\ell/L\to0$: long arcs carry the variance $2\pi c_1$ per unit length; compare \cite[Thm.~1]{BS}.
-
-\subsection{The gaps are negligible}
-\begin{lemma}\label{lem:gaps}
-Let $t_R$ satisfy \eqref{eq:H}, and let $a_R=t_R^2/R$. Then, for every $\eta>0$,
-\[
-\lim_{R\to\infty}\frac1{a_R}\log\Prob\bigl\{|S_Y|\ge\eta\,t_R\bigr\}=-\infty .
-\]
-\end{lemma}
-
-\begin{proof}
-Note that $a_R\to\infty$ and, eventually, $a_R\le R$. Let $s=\eta t_R/2$. Since $S_Y=\tilde S_Y+E_Y$, it suffices to prove that $a_R^{-1}\log\Prob\{|E_Y|\ge s\}\to-\infty$ and $a_R^{-1}\log\Prob\{|\tilde S_Y|\ge s\}\to-\infty$.
-
-\emph{The error term.} By \eqref{eq:H}, eventually $3\sqrt R\le s\le R$; moreover $s\le\frac{3N}{b}\log R$, because $\frac{3N}{b}\log R\ge\frac{3R}{b(\log R)^2}$ by \ref{P3} and $t_R(\log R)^2/R\to0$. Therefore Lemma~\ref{lem:decoupling}(b), applied to the gaps with $\Lambda=s$, gives
-\[
-\Prob\{|E_Y|\ge s\}\le2\pi R\,e^{-R^{40}/2}+2e^{-b_1\ell^2s/3}+R^{-3bs/(\ell^2+\log R)} .
-\]
-We divide the logarithms of the three terms by $a_R$. For the first term we get $-\infty$ in the limit, since $a_R\le R$. For the second, $b_1\ell^2s/(3a_R)\ge b_1\eta R/(6t_R)\to\infty$. For the third, $\ell^2+\log R\le(360A^2+1)\log R$ by \ref{P2}, so
-\[
-\frac{3bs\log R}{(\ell^2+\log R)\,a_R}\ge\frac{3b\eta}{2(360A^2+1)}\cdot\frac R{t_R}\to\infty .
-\]
-
-\emph{The independent sum.} Let $\theta=s/(NK_0\ell^4)$. By \ref{P3} and \eqref{eq:H}, $\theta\ell^2\le s(\log R)^3/(RK_0\ell^2)\to0$, so eventually $\theta\le\ell^{-2}$. By Markov's inequality, independence, and Lemma~\ref{lem:moments}(b) for the good curves $\tilde I_j'\subset\ell\D$,
-\[
-\Prob\{\tilde S_Y\ge s\}\le e^{-\theta s}\prod_{j=1}^N\E e^{\theta\tilde Y_j}\le\exp\Bigl(-\theta s+\frac{NK_0\theta^2\ell^4}{2}\Bigr)=\exp\Bigl(-\frac{s^2}{2NK_0\ell^4}\Bigr),
-\]
-and the same bound holds for $\Prob\{\tilde S_Y\le-s\}$. Since $N(L+\ell)=2\pi R$, $L\ge L_0$ and $\ell^4\le(360A^2\log R)^2$,
-\[
-\frac{s^2}{2NK_0\ell^4a_R}=\frac{\eta^2R}{8NK_0\ell^4}=\frac{\eta^2(L+\ell)}{16\pi K_0\ell^4}\ge\frac{\eta^2\log R}{16\pi K_0(360A^2)^2}\to\infty .
-\qedhere
-\]
-\end{proof}
-
-\section{Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:main}}\label{sec:proof}
-Let $t_R$ satisfy \eqref{eq:H}. Recall that $a_R=t_R^2/R\to\infty$ and that, eventually, $a_R\le R$. We work on the probability space of the coupling for the long arcs and use the notation of Section~\ref{sec:blocks}. By \eqref{eq:split},
-\begin{equation}\label{eq:decomp}
-\frac{n(R)-R^2}{t_R}=Z_R+\frac{E_X+S_Y}{2\pi t_R},\qquad Z_R=\frac{\tilde S_X}{2\pi t_R}=\frac1{2\pi t_R}\sum_{j=1}^N\tilde X_j .
-\end{equation}
-
-\emph{Step 1: the decoupling error is negligible.} We claim that, for every $\eta>0$,
-\begin{equation}\label{eq:EX}
-\lim_{R\to\infty}\frac1{a_R}\log\Prob\bigl\{|E_X|\ge\eta\,t_R\bigr\}=-\infty .
-\end{equation}
-Let $\Lambda=\eta t_R$. By \eqref{eq:H}, eventually $3\sqrt R\le\Lambda\le R$; moreover, by \ref{P1} and \ref{P3}, $\Lambda\le R\le\frac{3RL_0}{b}\le\frac{3N}{b}L^2$. So Lemma~\ref{lem:decoupling}(b), applied to the long arcs, gives
-\[
-\Prob\{|E_X|\ge\eta t_R\}\le2\pi R\,e^{-R^{40}/2}+2e^{-b_1L^2\eta t_R/3}+R^{-3b\eta t_R/(L^2+\log R)} .
-\]
-We divide the logarithms of the three terms by $a_R$. The first term gives $-\infty$, since $a_R\le R$. For the second, $b_1L^2\eta t_R/(3a_R)=b_1\eta L^2R/(3t_R)\to\infty$. For the third, $L^2+\log R\le2L^2\le8(\log R)^6$ by \ref{P1}, so
-\[
-\frac{3b\eta t_R\log R}{(L^2+\log R)\,a_R}\ge\frac{3b\eta}{8}\cdot\frac{R}{t_R(\log R)^5}\to\infty
-\]
-by \eqref{eq:H}. This proves \eqref{eq:EX}.
-
-\emph{Step 2: the cumulant generating function of $Z_R$.} Fix $\lambda\in\Rset$ and put $\theta=\lambda t_R/(2\pi R)$. Since $L\le2L_0$, we have $K_0|\theta|L^2\le4K_0|\lambda|t_R(\log R)^6/(2\pi R)\to0$, so eventually $|\theta|\le(K_0L^2)^{-1}$. By independence, \ref{A4} and Lemma~\ref{lem:moments}(c) (for the good curves $\tilde I_j\subset L\D$),
-\[
-\frac1{a_R}\log\E e^{\lambda a_RZ_R}=\frac N{a_R}\log\E e^{\theta\tilde X_1}=\frac N{a_R}\Bigl(\frac{\theta^2\sigma_L^2}{2}+\eps_R\Bigr),\qquad|\eps_R|\le K_0|\theta|^3L^6 .
-\]
-By Proposition~\ref{prop:blockvar},
-\[
-\frac N{a_R}\cdot\frac{\theta^2\sigma_L^2}{2}=\frac{\lambda^2N\sigma_L^2}{8\pi^2R}\to\frac{c_1\lambda^2}{2},
-\]
-and, by \ref{P1} and \ref{P3},
-\[
-\frac N{a_R}\,K_0|\theta|^3L^6\le K_0\,\frac{2\pi R}{L_0}\cdot\frac R{t_R^2}\cdot\frac{|\lambda|^3t_R^3}{8\pi^3R^3}\cdot(2L_0)^6=\frac{16K_0|\lambda|^3}{\pi^2}\cdot\frac{t_R(\log R)^{15}}{R}\to0
-\]
-by \eqref{eq:H}. Hence $\Psi(\lambda)=\lim_{R\to\infty}a_R^{-1}\log\E e^{\lambda a_RZ_R}=\frac12c_1\lambda^2$ for every $\lambda\in\Rset$. This function is differentiable, and $\Psi^*(z)=z^2/(2c_1)$. By Theorem~\ref{thm:GE}, $(Z_R)$ satisfies the large deviation principle with speed $a_R$ and good rate function $z^2/(2c_1)$.
-
-\emph{Step 3: conclusion.} By \eqref{eq:decomp}, if $|(n(R)-R^2)/t_R-Z_R|>\eta$, then $|E_X|>\pi\eta t_R$ or $|S_Y|>\pi\eta t_R$. By \eqref{eq:EX} and Lemma~\ref{lem:gaps},
-\[
-\lim_{R\to\infty}\frac1{a_R}\log\Prob\Bigl\{\Bigl|\frac{n(R)-R^2}{t_R}-Z_R\Bigr|>\eta\Bigr\}=-\infty\qquad\text{for every }\eta>0 .
-\]
-By Theorem~\ref{thm:expeq}, $(n(R)-R^2)/t_R$ satisfies the large deviation principle with speed $a_R$ and rate function $z^2/(2c_1)$. For $x>0$, the infimum of $z^2/(2c_1)$ over both $[x,\infty)$ and $(x,\infty)$ equals $x^2/(2c_1)$, hence
-\[
--\frac{x^2}{2c_1}\le\liminf_{R\to\infty}\frac1{a_R}\log\Prob\bigl\{n(R)-R^2>xt_R\bigr\}\le\limsup_{R\to\infty}\frac1{a_R}\log\Prob\bigl\{n(R)-R^2\ge xt_R\bigr\}\le-\frac{x^2}{2c_1}.
-\]
-The lower tail is treated in the same way, with the sets $(-\infty,-x]$ and $(-\infty,-x)$. This proves Theorem~\ref{thm:main}.\qed
-
-\begin{proof}[Proof of Corollary~\ref{cor:main}]
-Let $t_R=\delta R^\alpha$. Since $\frac12<\alpha<1$, we have $t_R/\sqrt R=\delta R^{\alpha-1/2}\to\infty$ and $t_R(\log R)^{15}/R\to0$, so that \eqref{eq:H} holds; moreover, $a_R=\delta^2R^{2\alpha-1}$. Theorem~\ref{thm:main} with $x=1$ gives
-\[
-\frac{\log\Prob\{n(R)-R^2>\delta R^\alpha\}}{R^{2\alpha-1}}=\delta^2\,\frac{\log\Prob\{n(R)-R^2>t_R\}}{a_R}\to-\frac{\delta^2}{2c_1},
-\]
-and the same for $\Prob\{n(R)-R^2<-\delta R^\alpha\}$. Since $\Prob\{|n(R)-R^2|>\delta R^\alpha\}$ is the sum of these two probabilities, it lies between their maximum and twice their maximum, and \eqref{eq:cor} follows.
-\end{proof}
-
-\section{Remarks and open questions}\label{sec:remarks}
-
-\subsection{The range of \texorpdfstring{$t_R$}{t\_R}}
-The exponent $15$ in \eqref{eq:H} comes from Step~2 of Section~\ref{sec:proof}: there the third-order term is of order $t_RL_0^5/R$, because Lemma~\ref{lem:moments}(c) bounds the cubic term of the cumulant generating function of $\delta(f,I)$ by $K_0|\theta|^3|I|^6$. If we take $L_0=(\log R)^{K/5}$ with $10<K\le15$ instead of $(\log R)^3$, the proof goes through under the weaker assumption $t_R(\log R)^K/R\to0$: Proposition~\ref{prop:blockvar} holds with $\E S_Y^2=O(R(\log R)^{2-K/5})=o(R)$; the exponent in the bound for $\tilde S_Y$ in Lemma~\ref{lem:gaps} is of order $\eta^2(\log R)^{K/5-2}\to\infty$; Step~1 requires $t_R(\log R)^{2K/5-1}/R\to0$; and the third-order term in Step~2 is $O(t_R(\log R)^K/R)$. We have not tried to reach the full range $\sqrt R\ll t_R\ll R$. This would require a bound for the cubic term of order $|\theta|^3|I|$ for long arcs, and a decoupling lemma with a better dependence on the length of the arcs.
-
-\subsection{Where the constant comes from}
-Two features of the argument are responsible for the exact constant. First, all but a proportion $O((\log R)^{-5/2})$ of the circle is covered by decoupled arcs, and, for every fixed $\eta>0$, the total decoupling error exceeds $\eta t_R$ only on events of probability $e^{-\omega(a_R)}$. Second, the variance of the decoupled sum is identified with $\Var n(R)$ up to a factor $1+o(1)$ (Proposition~\ref{prop:blockvar}), instead of being estimated. The first feature requires the gaps to be short compared with the arcs, while the decoupling requires gaps of length $\gtrsim\sqrt{\log R}$: the almost independence lemma must be applied with $\rho\asymp\sqrt{\log R}$, so that the approximation errors $e^{-\rho^2}$ are polynomially small in $R$. This forces the arcs to be long. In \cite{NSV}, the selection of a sparse family of unit arcs costs a factor $R^{\eps}$ in the deviation and in the variance, which is why the upper bound in \eqref{eq:JLM} carries the loss $R^{-\eps}$ in the exponent and no constant. The lower bound there is obtained by changing the variances of some of the Taylor coefficients of $f$ with indices $k$, $|k-R^2|\le2R$, which yields $\Prob\{n(R)\le R^2-c_0R^\alpha\}\ge e^{-3R^{2\alpha-1}}$ with a numerical constant $c_0>0$.
-
-\subsection{The case \texorpdfstring{$\alpha=1$}{alpha=1}}
-For $\alpha=1$ (deviations of order $R$, speed $R$) the existence of $\lim_{R\to\infty}R^{-1}\log\Prob\{|n(R)-R^2|>\delta R\}$ remains open. Our argument breaks down for two reasons. First, for $\Lambda\asymp R$ the error terms in Lemma~\ref{lem:decoupling}(b) are of order $\exp(-cR/(\log R)^5)$, which is not small compared with $e^{-MR}$; decoupling at the exponential scale would need arcs and gaps of bounded length, but then the exceptional events of Lemmas~\ref{lem:NSV5} and~\ref{lem:NSV8} have probabilities bounded away from zero. Second, the answer is presumably not quadratic in $\delta$. Heuristically, if the increments along disjoint long arcs were independent, one would get
-\[
-\lim_{R\to\infty}\frac1R\log\Prob\{n(R)-R^2>xR\}=-2\pi\,\Phi^*(x),\qquad\Phi(\theta)=\lim_{L\to\infty}\frac1L\log\E\exp\bigl(\theta\,\delta(f,[0,L])\bigr),
-\]
-where $[0,L]$ is a segment of the real line and $\Phi^*$ is the Legendre transform of $\Phi$; we do not know whether $\Phi$ exists. This heuristic is consistent with Corollary~\ref{cor:main}, since $\Phi(\theta)=\pi c_1\theta^2+o(\theta^2)$ as $\theta\to0$ would give $2\pi\Phi^*(x)\sim x^2/(2c_1)$ as $x\to0$, and with the exponent $3\alpha-2$ for $\alpha>1$, which corresponds to growth of $\Phi(\theta)$ like $\theta^{3/2}$ as $\theta\to\infty$. For the Ginibre process the rate function at $\gamma=1$ is given in \cite{FL} by an explicit Legendre transform.
-
-\subsection{The range \texorpdfstring{$1<\alpha\le\frac43$}{1<alpha<=4/3}}
-For $1<\alpha<2$ the exponent in \eqref{eq:JLM} is $\phi(\alpha)=3\alpha-2>2\alpha-1$, so the Gaussian rate of Theorem~\ref{thm:main} is no longer relevant, and the method of this paper does not apply. In their survey, Ghosh and Nishry state \cite[Thm.~5.2]{GN} that, for fixed $\tau\ne0$ and $\frac43<a<2$,
-\[
-\Prob\bigl\{n(R)=\lfloor R^2+\tau R^a\rfloor\bigr\}=\exp\Bigl(-\frac{2|\tau|^3}{3}\,R^{3a-2}\,(1+o(1))\Bigr);
-\]
-they indicate that it can be obtained by combining their results on the hole event with the approach of \cite{Kri}, but do not give the details. They also assert, without proof, that the lower bound in this asymptotics holds for all $a\in(1,2)$. This has been proved since \cite{N076}, and it gives
-\[
-\liminf_{R\to\infty}\frac{\log\Prob\{n(R)-R^2>\delta R^\alpha\}}{R^{3\alpha-2}}\ge-\frac{2\delta^3}{3}\qquad(1<\alpha<2),
-\]
-and similarly for the lower tail. When this paper was written, no matching upper bound was known for $1<\alpha\le\frac43$, and we had not checked whether the tail version for $\frac43<\alpha<2$ follows from the point asymptotics. \emph{Note added in version~1.1 (December 2026).} Both have been settled since \cite{N076}: for every $\alpha\in(1,2)$ and every $\delta>0$ the quotient in the last display converges to $-\frac23\delta^3$, and so do the corresponding quotients for the lower tail and for $|n(R)-R^2|$. For $\alpha=2$ the limit in the question of Nazarov and Sodin exists as well; its value is contained in results of Ghosh and Nishry and is given in \cite{N076}. Together with Corollary~\ref{cor:main} and the central limit theorem, this gives the limit for every $\alpha\in[\frac12,2]$ except $\alpha=1$. (For the $\beta$-Ginibre ensembles with $\beta\ne2$, the analogous range $a\in(1,\frac43]$ is described as open in \cite[\S6]{GN}.)
-
-\section*{Acknowledgments}
+\subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
-{\small
-\begin{thebibliography}{99}
+\begin{thebibliography}{HKPV09}
 
-\bibitem{BS}
-J.~Buckley and M.~Sodin, \emph{Fluctuations of the increment of the argument for the Gaussian entire function}, J. Stat. Phys. \textbf{168} (2017), no.~2, 300--330.
+\bibitem[AFH26]{AFH26}
+Q.~Ai, X.~Fang and S.~Hou, \emph{Hardy--Szeg\H{o} point processes: large deviations and strong Szeg\H{o} asymptotics}, unrefereed preprint, 2026, arXiv:2608.17509.
 
-\bibitem{DZ}
-A.~Dembo and O.~Zeitouni, \emph{Large Deviations Techniques and Applications}, 2nd ed., Applications of Mathematics \textbf{38}, New York, 1998.
+\bibitem[BDFZ20]{BDFZ20}
+R.~Basu, A.~Dembo, N.~Feldheim and O.~Zeitouni, \emph{Exponential concentration for zeroes of stationary Gaussian processes}, Int. Math. Res. Not. IMRN \textbf{2020}, no.~23, 9769--9796.
 
-\bibitem{DE}
-H.~D\"oring and P.~Eichelsbacher, \emph{Moderate deviations via cumulants}, J. Theoret. Probab. \textbf{26} (2013), no.~2, 360--385.
+\bibitem[BF18]{BF18}
+J.~Buckley and N.~Feldheim, \emph{The winding of stationary Gaussian processes}, Probab. Theory Related Fields \textbf{172} (2018), no.~1--2, 583--614; arXiv:1606.08208.
 
-\bibitem{FL}
+\bibitem[BNPS18]{BNPS18}
+J.~Buckley, A.~Nishry, R.~Peled and M.~Sodin, \emph{Hole probability for zeroes of Gaussian Taylor series with finite radii of convergence}, Probab. Theory Related Fields \textbf{171} (2018), no.~1--2, 377--430; arXiv:1602.03076.
+
+\bibitem[BS17]{BS17}
+J.~Buckley and M.~Sodin, \emph{Fluctuations of the increment of the argument for the Gaussian entire function}, J. Stat. Phys. \textbf{168} (2017), no.~2, 300--330; arXiv:1608.05590.
+
+\bibitem[DZ98]{DZ98}
+A.~Dembo and O.~Zeitouni, \emph{Large deviations techniques and applications}, 2nd ed., Applications of Mathematics (New York), vol.~38, Springer, New York, 1998.
+
+\bibitem[DLMF]{DLMF}
+F.~W.~J.~Olver, D.~W.~Lozier, R.~F.~Boisvert and C.~W.~Clark (eds.), \emph{NIST handbook of mathematical functions}, Cambridge University Press, Cambridge, 2010; online version: \emph{NIST Digital Library of Mathematical Functions}, \url{https://dlmf.nist.gov/}.
+
+\bibitem[FL22]{FL22}
 M.~Fenzl and G.~Lambert, \emph{Precise deviations for disk counting statistics of invariant determinantal processes}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~10, 7420--7494; arXiv:2003.07776.
 
-\bibitem{FH}
+\bibitem[FH99]{FH99}
 P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials}, J. Phys. A \textbf{32} (1999), no.~16, 2961--2981; arXiv:cond-mat/9812388.
 
-\bibitem{GN}
+\bibitem[GN18]{GN18}
 S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb gases}, Constr. Approx. \textbf{48} (2018), no.~1, 101--136; arXiv:1810.03268.
 
-\bibitem{HKPV}
-J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Zeros of Gaussian Analytic Functions and Determinantal Point Processes}, University Lecture Series \textbf{51}, American Mathematical Society, Providence, RI, 2009.
+\bibitem[GN19]{GN19}
+S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region}, Comm. Pure Appl. Math. \textbf{72} (2019), no.~1, 3--62; arXiv:1609.00084.
 
-\bibitem{JLM}
+\bibitem[HKPV09]{HKPV}
+J.~B.~Hough, M.~Krishnapur, Y.~Peres and B.~Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, University Lecture Series, vol.~51, American Mathematical Society, Providence, RI, 2009.
+
+\bibitem[JLM93]{JLM93}
 B.~Jancovici, J.~L.~Lebowitz and G.~Manificat, \emph{Large charge fluctuations in classical Coulomb systems}, J. Statist. Phys. \textbf{72} (1993), no.~3--4, 773--787.
 
-\bibitem{KN}
-A.~Kiro and A.~Nishry, \emph{Fluctuations for zeros of Gaussian Taylor series}, J. Lond. Math. Soc. (2) \textbf{104} (2021), no.~3, 1172--1203.
+\bibitem[Kr06]{Kr06}
+M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423; arXiv:math/0510588.
 
-\bibitem{Kri}
-M.~Krishnapur, \emph{Overcrowding estimates for zeroes of planar and hyperbolic Gaussian analytic functions}, J. Stat. Phys. \textbf{124} (2006), no.~6, 1399--1423.
+\bibitem[LEH09]{LEH09}
+P.~Le Doussal, Y.~Etzioni and B.~Horovitz, \emph{Winding of planar Gaussian processes}, J. Stat. Mech. Theory Exp. \textbf{2009}, P07012; arXiv:0904.0582.
 
-\bibitem{N076}
-Curated by Paata Ivanisvili, \emph{Exact constants in the Jancovici--Lebowitz--Manificat law}, problem sheet N076 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem[NS10]{NS10}
+F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 
-\bibitem{NS10}
-F.~Nazarov and M.~Sodin, \emph{Random complex zeroes and random nodal lines}, in: Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
-
-\bibitem{NS11}
+\bibitem[NS11]{NS11}
 F.~Nazarov and M.~Sodin, \emph{Fluctuations in random complex zeroes: asymptotic normality revisited}, Int. Math. Res. Not. IMRN \textbf{2011}, no.~24, 5720--5759; arXiv:1003.4251.
 
-\bibitem{NS12}
-F.~Nazarov and M.~Sodin, \emph{Correlation functions for random complex zeroes: strong clustering and local universality}, Comm. Math. Phys. \textbf{310} (2012), no.~1, 75--98.
-
-\bibitem{NSV}
+\bibitem[NSV08]{NSV08}
 F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random complex zeroes}, Comm. Math. Phys. \textbf{284} (2008), no.~3, 833--865; arXiv:0707.3863.
 
-\bibitem{Nis}
+\bibitem[Ni10]{Ni10}
 A.~Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int. Math. Res. Not. IMRN \textbf{2010}, no.~15, 2925--2946; revised version: arXiv:0903.4970v2.
 
-\bibitem{DLMF}
-F.~W.~J.~Olver, D.~W.~Lozier, R.~F.~Boisvert and C.~W.~Clark (eds.), \emph{NIST Handbook of Mathematical Functions}, Cambridge, 2010; online version: NIST Digital Library of Mathematical Functions, \texttt{https://dlmf.nist.gov/}.
+\bibitem[NY25]{NY25}
+A.~Nishry and O.~Yakir, \emph{Large charge fluctuations in the hierarchical Coulomb gas}, Probab. Math. Phys. \textbf{6} (2025), no.~4, 1245--1290.
 
-\bibitem{SZ}
-B.~Shiffman and S.~Zelditch, \emph{Number variance of random zeros on complex manifolds}, Geom. Funct. Anal. \textbf{18} (2008), no.~4, 1422--1475.
+\bibitem[SZ08]{SZ08}
+B.~Shiffman and S.~Zelditch, \emph{Number variance of random zeros on complex manifolds}, Geom. Funct. Anal. \textbf{18} (2008), no.~4, 1422--1475; arXiv:math/0608743.
 
-\bibitem{Shi}
-T.~Shirai, \emph{Large deviations for the fermion point process associated with the exponential kernel}, J. Stat. Phys. \textbf{123} (2006), no.~3, 615--629.
-
-\bibitem{ST1}
+\bibitem[ST04]{ST04}
 M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
 
-\bibitem{ST3}
+\bibitem[ST05]{ST05}
 M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J. Math. \textbf{147} (2005), 371--379.
 
-\bibitem{Tsi}
-B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, preprint (2008), arXiv:0801.1050.
+\bibitem[SWY23]{SWY23}
+M.~Sodin, A.~Wennman and O.~Yakir, \emph{The random Weierstrass zeta function II. Fluctuations of the electric flux through rectifiable curves}, J. Stat. Phys. \textbf{190} (2023), no.~10, Paper No.~164; arXiv:2211.01312.
+
+\bibitem[Ts08]{Ts08}
+B.~Tsirelson, \emph{Moderate deviations for random fields and random complex zeroes}, unrefereed preprint, 2008, arXiv:0801.1050.
+
+\bibitem[Ts19]{Ts19}
+B.~Tsirelson, \emph{Linear response and moderate deviations: hierarchical approach. V}, unrefereed preprint, 2019, arXiv:1909.03238.
 
 \end{thebibliography}
-}
 
 \end{document}

@@ -2,3 +2,9 @@ X^2=100 factor i: max log|H'| = -518.2 at (x-x_l)/X = -0.15;  delta+1.1367X^2 = 
         smallest sufficient log kappa' = -517.6 = -5.176 X^2;  text: log kappa_* = -420.0, log(1/K) = -410.0, -4 delta = -590.1
 X^2=100 factor 1: max log|H'| = -260.7 at (x-x_l)/X = -0.31;  delta+1.1367X^2 = 261.2, twice = 522.4; sign changes of H': 25
         smallest sufficient log kappa' = -257.6 = -2.576 X^2;  text: log kappa_* = -420.0, log(1/K) = -410.0, -4 delta = -590.1
+X^2=200 factor i: max log|H'| = -990.6 at (x-x_l)/X = 0.01;  delta+1.1367X^2 = 497.7, twice = 995.5; sign changes of H': 18
+        smallest sufficient log kappa' = -993.2 = -4.966 X^2;  text: log kappa_* = -840.0, log(1/K) = -820.0, -4 delta = -1081.6
+X^2=200 factor 1: max log|H'| = -496.8 at (x-x_l)/X = 0.01;  delta+1.1367X^2 = 497.7, twice = 995.5; sign changes of H': 9
+        smallest sufficient log kappa' = -493.2 = -2.466 X^2;  text: log kappa_* = -840.0, log(1/K) = -820.0, -4 delta = -1081.6
+X^2=400 factor i: max log|H'| = -1912.7 at (x-x_l)/X = 0.01;  delta+1.1367X^2 = 958.6, twice = 1917.2; sign changes of H': 10
+        smallest sufficient log kappa' = -1914.3 = -4.786 X^2;  text: log kappa_* = -1680.0, log(1/K) = -1640.0, -4 delta = -2015.6

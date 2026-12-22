@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): the exponent of $\varepsilon$ in the concentration of the number of nodal components
 
-Started 2026-12-22, 02:30 PT. Input: `blind_statements_A.md` (md5 106b948dd366440c957967209cd9dba5) and my own earlier report `targets/nodal-small-components-clt/blind_reconstruction_A.md` (below: **[R1]**). `blind_hints_A.md` was not opened.
+Started 2026-12-22, 02:30 PT. First version saved 02:48 PT, completed 03:22 PT (simulation, sources, clarifications; no step of a proof was changed). Input: `blind_statements_A.md` (md5 106b948dd366440c957967209cd9dba5) and my own earlier report `targets/nodal-small-components-clt/blind_reconstruction_A.md` (below: **[R1]**). `blind_hints_A.md` was not opened.
 
 ## Verdict table
 
@@ -174,7 +174,9 @@ Thus $\gamma(A)=e^{-H}\le\exp\big(-\frac{c\,\varepsilon n}{\log^{5/2}(1/\varepsi
 * **Search for counterexamples.** I looked for a tilt of $f_n$ that changes $N$ by $\varepsilon n^2$ at entropy $o(\varepsilon n)$ (up to logarithms). *Shift by a fixed $h$* (entropy $\frac12\|h\|^2$): locally one adds a wave of amplitude $\hat h^x$, the change of the mean is of second order in the amplitude, and $n^2\mathbb A_x\hat h^x(0)^2\approx\frac n2\|h\|^2$. *Rescaling $f\mapsto tf$:* $N$ does not change. *Change of the variances of the coefficients by a factor $1+\eta$ on a subspace of positive proportion:* entropy $\asymp\eta^2n$; a first-order effect $\asymp\eta n^2$ would give the exponent $2$ in $\varepsilon$, but the first-order effect is the pairing with the second chaos of $N$, which vanishes ((4.5)). So the cancellation of the second chaos is exactly what makes the exponent $1$ possible; for a functional without it the exponent is $2$: for example the length of $\{f_n=1\}$ changes to first order under $f\mapsto(1+\eta)f$, at entropy $\asymp\eta^2n$. (This item is heuristic and is not used in the proof.)
 * **Uniformity in $n$.** The proof needs $n\ge n_0(\varepsilon)$ in four places: $\mathbb E N/n^2\to a$ without a rate, the comparison with the plane on discs of radius $C/\varepsilon$, $K_j\le n^{1/5}$, and the term $C(\varepsilon)n^{7/4}$ in 5.1. The statement claims no more.
 * **Where the logarithms come from.** $\ell^{5/2}=\Lambda\cdot(J+\ell)\cdot\sqrt{\log(1/\tau_0)}$: the cut-off of the local nodal length, the number of diameter scales, and the time integral $\int_{\tau_0}^1d\tau/\tau$.
-* **Simulation of the tilt of §1** (`code_blind_A/tilt_check.cpp`, `.out`): see the output; the loss of $\mathbb EN/n^2$ is proportional to $\alpha$ and the entropy per $n$ is proportional to $\alpha$.
+* **Simulation of the tilt of §1** (`code_blind_A/tilt_check.cpp`, `tilt_check.out`; grid step $0.3$ in the scaled variable; the same $f_n$ with and without tilt; one standard deviation). Let $\Delta=\frac{\mathbb EN(f_n)-\mathbb EN(f_n+\xi)}{n^2}$ and let $H=\frac12\dim W(b-\log(1+b))$ be the entropy of the tilt. Theorem 1 requires that $\Delta n/H$ stays bounded up to logarithms, Theorem 2 that it stays bounded below for $A$ fixed and $\alpha\to0$.
+  - $A=4$, $\alpha=0.1,0.2,0.3,0.4$: $\Delta n/H=0.0057,0.0061,0.0063,0.0063$ for $n=120$ and $0.0058,0.0066,0.0066,0.0065$ for $n=240$ (errors $\le0.0003$). So $\Delta$ and $H/n$ are both proportional to $\alpha$.
+  - $n=60$, $\alpha=0.6$, $A=8,4,2,1.5,1,0.7,0.5$: $\Delta n/H=0.0017,\ 0.0061,\ 0.019,\ 0.028,\ 0.041,\ 0.051(4),\ 0.065(10)$; for $\alpha=1$: $0.0012,\ 0.0044,\ 0.014,\ 0.020,\ 0.029,\ 0.035(4),\ 0.037(10)$. A first-order effect (no cancellation of the second chaos) would make $\Delta n/H$ grow like $A^{-2}$ as $A\to0$, i.e. by a factor $4$ from $A=1$ to $A=0.5$; the observed factors are $1.6\pm0.3$ and $1.3\pm0.4$. This is the regime where a violation of the exponent $1$ would show up, and there is none.
 
 ## 8. Sources and literature (searched after the proofs were saved at 02:48 PT)
 

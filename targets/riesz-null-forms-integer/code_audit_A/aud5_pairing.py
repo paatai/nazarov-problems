@@ -55,3 +55,30 @@ for s,d,a in ((3.,6,(1.2,0.8,1.0)),(3.,7,(1.7,0.9,1.4)),(2.5,6,(1.6,0.7,1.2)),(5
     f=lambda t,C,R: B(np.exp(t),np.exp(-t),R)*F(np.exp(t),np.exp(-t),R)
     g=lambda t,C,R: C/2*F(np.exp(t),np.exp(-t),R)
     I=integrate(f,d,22.); J=integrate(g,d,60.); print(f'  (s,d)=({s},{d}) a={a}: int beta psi = {I:.10g}, 2(s-1) psi^_1(0) = {2*(s-1)*J:.10g}, ratio-1 = {I/(2*(s-1)*J)-1:+.1e}; psi^_1(0) from Lemma 1: {sum(2*lemma1(p,d,1,0.) for p in ((a[0],a[1],a[2]),(a[1],a[2],a[0]),(a[2],a[0],a[1])))/J-1:+.1e}')
+print('--- Table 3 directly from the definition: psi^_l(tau) of the three certificates by quadrature on the cylinder, divided by the sum of the absolute values of its terms; second number: from (4.3)/(2.1)')
+import json
+from fractions import Fraction as Fr
+from numpy.polynomial.legendre import leggauss
+C=json.load(open('/agent/repos/nazarov-problems/targets/riesz-null-forms-integer/code_A2/certificates_dual.json'))
+xg,wg=leggauss(40)
+def grid(ed): ed=np.array(ed); return ((ed[:-1,None]+ed[1:,None])/2+(ed[1:,None]-ed[:-1,None])/2*xg[None,:]).ravel(),((ed[1:,None]-ed[:-1,None])/2*wg[None,:]).ravel()
+def lgG(u,x,D,e): return loggamma(x+u+1j*e)-loggamma(x+D-u-1j*e)
+for c in C:
+    s,d=c['s'],c['d']; de=d-s; u0=(Fr(de+3,2)-c['sh'])/3; D=d/2+1
+    t,wt=grid([0,.1,.2,.35,.5,.75,1,1.4,2,2.8,4,6,9,14,20,30]); th,wh=grid(np.linspace(0,np.pi,33)); T,H=np.meshgrid(t,th,indexing='ij'); W=wt[:,None]*wh[None,:]
+    R=4*np.sinh(T/2)**2+4*np.sin(H/2)**2; lR=np.log(R); ls=(d-2)*np.log(np.sin(H)); x=np.cos(H); lam=(d-2)/2
+    lc=np.log(4)+(d-1)/2*np.log(np.pi)-gammaln((d-1)/2)          # 2*|S^{d-2}|
+    res=[]
+    for l,tau in ((0,0.),(1,0.),(1,1.),(2,.5),(3,2.),(6,0.)):
+        P=gegen(l,d,x)*np.cos(tau*T); S=A=0.; F=0.; xl=(l-1)/2; e=tau/2
+        for k,v in c['kappa'].items():
+            idx=tuple(map(int,k.split(','))); a=[float(Fr(de+1,2)-u0-i) for i in idx]; n=len(set(idx)); eps=.5 if n==3 else 1.; K=float(Fr(v))*eps
+            per=sorted(set(permutations(a))); q=0.
+            for y in per: q=q+np.exp((y[1]-y[0])*T-y[2]*lR+ls+lc-60.)
+            I=np.sum(W*q*P); S+=K*I; A+=abs(K)*np.sum(W*q*np.abs(P))
+            u=[float(u0)+i for i in idx]; z=0.
+            for i,j in ((0,1),(1,2),(2,0)):
+                w=u[i]+u[j]; z+=np.exp(np.conj(lgG(u[i],xl,D,e))+lgG(u[j],xl,D,e)+gammaln(D-w)-gammaln(w-1)+d/2*np.log(np.pi)-60.).real
+            F+=K*2*z/{3:1,2:2,1:6}[n]
+        res.append(f'(l,tau)=({l},{tau:g}): {S/A:+.6e} / {F/A:+.6e}')
+    print(f'  (s,d)=({s},{d}): '+'; '.join(res),flush=True)

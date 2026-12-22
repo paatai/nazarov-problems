@@ -1,0 +1,19 @@
+drift m = 0.014233 e1;  c11/(c10 c01)=1.1155
+
+v=0.00 theta=-0.054656  second moments: <Z_M^2>=1.207752 (M=160), limit 1.229594; backwards 1.587422, limit 1.616232; product of the limits 1.987310
+  squared L2 distance of the tilted and untilted forward limits: 0.002455
+  N= 32 M= 4: <X^2>=1.903739  <XY>=1.615759  <Y^2>=1.599189  <(X-Y)^2>=0.271409 (times sqrt M: 0.5428) | untilted windows: <(X-Y0)^2>=0.272155
+  N= 64 M= 8: <X^2>=1.942873  <XY>=1.711658  <Y^2>=1.697898  <(X-Y)^2>=0.217455 (times sqrt M: 0.6151) | untilted windows: <(X-Y0)^2>=0.218187
+  N= 96 M=12: <X^2>=1.957307  <XY>=1.758119  <Y^2>=1.745636  <(X-Y)^2>=0.186704 (times sqrt M: 0.6468) | untilted windows: <(X-Y0)^2>=0.187538
+
+v=0.25 theta=0.880568  second moments: <Z_M^2>=1.265306 (M=160), limit 1.292589; backwards 1.729583, limit 1.767012; product of the limits 2.284021
+  squared L2 distance of the tilted and untilted forward limits: 0.209017
+  N= 32 M= 4: <X^2>=2.161375  <XY>=1.770092  <Y^2>=1.749601  <(X-Y)^2>=0.370793 (times sqrt M: 0.7416) | untilted windows: <(X-Y0)^2>=0.456320
+  N= 64 M= 8: <X^2>=2.218780  <XY>=1.904831  <Y^2>=1.888162  <(X-Y)^2>=0.297280 (times sqrt M: 0.8408) | untilted windows: <(X-Y0)^2>=0.455372
+  N= 96 M=12: <X^2>=2.239920  <XY>=1.969383  <Y^2>=1.954019  <(X-Y)^2>=0.255172 (times sqrt M: 0.8839) | untilted windows: <(X-Y0)^2>=0.465023
+
+v=-0.25 theta=-0.989880  second moments: <Z_M^2>=1.226002 (M=160), limit 1.249906; backwards 1.582845, limit 1.613819; product of the limits 2.017123
+  squared L2 distance of the tilted and untilted forward limits: 0.203149
+  N= 32 M= 4: <X^2>=1.917845  <XY>=1.617146  <Y^2>=1.600823  <(X-Y)^2>=0.284375 (times sqrt M: 0.5687) | untilted windows: <(X-Y0)^2>=0.375173
+  N= 64 M= 8: <X^2>=1.963395  <XY>=1.718443  <Y^2>=1.704737  <(X-Y)^2>=0.231246 (times sqrt M: 0.6541) | untilted windows: <(X-Y0)^2>=0.381389
+  N= 96 M=12: <X^2>=1.980575  <XY>=1.768013  <Y^2>=1.755454  <(X-Y)^2>=0.200002 (times sqrt M: 0.6928) | untilted windows: <(X-Y0)^2>=0.397264

@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Boundary points near which a harmonic function changes sign: dimension larger than $d-2$ in Lipschitz domains with small constant, infinite $(d-2)$-measure in $C^{1,\omega}$ domains without the square Dini condition
 
 - **Problem.** Follow-up to N099 (catalog P132-Q1). J. M. Gallegos [G], "Further questions", first item: *"Is it true that $\dim_{\overline{\mathcal M}}\mathcal S'_\Sigma(u)\cap K$ is at most $d-2$ for any compact $K\subset\Sigma$ ($\epsilon_1\equiv1$)? What about the (slightly) easier case where $\Omega$ is a $C^1$ domain?"* The second sentence was answered positively for harmonic functions in `targets/boundary-singular-set-dimension` (verified). Here the first sentence is answered: **no**, for every $d\ge3$ and every positive bound for the Lipschitz constant. The same construction shows that in $C^1$ domains the $(d-2)$-dimensional measure can be infinite, for every modulus of continuity $\omega$ of the normal with $\int_0^1\omega(r)^2\frac{dr}r=\infty$.
-- **Time (PT).** Tuesday 22 December 2026, 03:05–TIME_END.
+- **Time (PT).** Tuesday 22 December 2026, 03:05–03:26 (text), re-read until MAIN_READY.
 - **STATUS: PROVED (constructor's proof, not yet audited).**
 - **Not claimed.** An upper bound of the form $d-2+C\tau^2$; finiteness of the measure if $\int_0^1\omega^2\frac{dr}r<\infty$; explicit constants.
 
@@ -157,7 +157,7 @@ By the mass distribution principle the Hausdorff dimension of $\mathcal Z(h)\sup
 
 **5.5. Theorem 2, $d=3$.** Let $C_9$ be the constant $C$ in (i) of Proposition 4.1 and $c_*=\frac1{4+2C_9}$. Choose $\sigma_0\le2^{-9}$ with $c_*\omega(\sigma_0)\le\min(\tau,\tau_0)$. Let $t_j=s_*^j\sigma_0$ and $a_j=c_*\omega(t_j)$, $j\ge0$. Then $\sum_ja_j^2=\infty$, because $\int_{t_{j+1}}^{t_j}\omega^2\frac{dr}r\le\omega(t_j)^2\log\frac1{s_*}$. *Choice of the scales.* Let $j_0=0$ and, for $k\ge1$,
 $$j_k=\min\{j>j_{k-1}:\ s_*^{\,j-j_{k-1}}a_{j_{k-1}}\le c_5a_j\}.$$
-The minimum exists; otherwise $a_j\le c_5^{-1}s_*^{\,j-j_{k-1}}a_{j_{k-1}}$ for all $j>j_{k-1}$ and $\sum a_j^2<\infty$. Let $\sigma_k=t_{j_k}$, $\tau_k=a_{j_k}$, $s_k=\sigma_k/\sigma_{k-1}=s_*^{\,j_k-j_{k-1}}$. Then $s_k\le s_*$, $s_k\tau_{k-1}\le c_5\tau_k$, $\tau_k$ is nonincreasing and $\tau_1\le\min(\tau,\tau_0)$. For $j_{k-1}<j<j_k$ we have $a_j<c_5^{-1}s_*^{\,j-j_{k-1}}\tau_{k-1}$, so $\sum_{j_{k-1}\le j<j_k}a_j^2\le C\tau_{k-1}^2$. Hence $\sum_k\tau_k^2=\infty$, and by (5.2) $\varrho_k\to0$.
+The minimum exists; otherwise $a_j\le c_5^{-1}s_*^{\,j-j_{k-1}}a_{j_{k-1}}$ for all $j>j_{k-1}$ and $\sum a_j^2<\infty$. Let $\sigma_k=t_{j_k}$, $\tau_k=a_{j_k}$, $s_k=\sigma_k/\sigma_{k-1}=s_*^{\,j_k-j_{k-1}}$. Then $s_k\le s_*$, $s_k\tau_{k-1}\le c_5\tau_k$, $\tau_k$ is nonincreasing and $\tau_1\le\min(\tau,\tau_0)$. For $j_{k-1}<j<j_k$ we have $a_j<c_5^{-1}s_*^{\,j-j_{k-1}}a_{j_{k-1}}$, so $\sum_{j_{k-1}\le j<j_k}a_j^2\le C\,a_{j_{k-1}}^2$. Hence $\sum_k\tau_k^2=\infty$, and by (5.2) $\varrho_k\to0$.
 
 *Regularity of $f$.* By (5.1) and (i), $\operatorname{supp}b_k\subset\{\operatorname{dist}(y',\Gamma_{k-1})>\sigma_k\}\subset\{\operatorname{dist}(y',\Gamma_\infty)>\frac{\sigma_k}2\}$ and $\operatorname{supp}b_k\subset\{\operatorname{dist}(y',\Gamma_\infty)<3\sigma_k\}$. So near every point outside $\Gamma_\infty$ only finitely many $b_k$ are different from $0$, and $f$ is smooth there. On $\Gamma_\infty$ we have $f=0$, and on $\operatorname{supp}b_k$ we have $0\le f\le\tau_k\sigma_k\le2\tau_k\operatorname{dist}(y',\Gamma_\infty)$. As $\tau_k\to0$, $f$ is differentiable at the points of $\Gamma_\infty$ with $\nabla f=0$. In all points $\nabla f=\sum_k\nabla b_k$ (at most one term is not zero) and $|\nabla f|\le\tau$. Let $r=|x'-y'|>0$. If $r\ge\sigma_k$, then $|\nabla b_k(x')-\nabla b_k(y')|\le2\tau_k=2c_*\omega(\sigma_k)\le2c_*\omega(r)$. If $r<\sigma_k$, then $|\nabla b_k(x')-\nabla b_k(y')|\le C_9\frac{\tau_k}{\sigma_k}r=C_9c_*\frac{\omega(\sigma_k)}{\sigma_k}r\le C_9c_*\omega(r)$, since $\omega(r)/r$ is nonincreasing. For given $x',y'$ at most two terms of $\sum_k(\nabla b_k(x')-\nabla b_k(y'))$ are not zero. So $|\nabla f(x')-\nabla f(y')|\le2(2+C_9)c_*\,\omega(r)=\omega(r)$. In particular $f\in C^1$.
 
@@ -168,3 +168,31 @@ The minimum exists; otherwise $a_j\le c_5^{-1}s_*^{\,j-j_{k-1}}a_{j_{k-1}}$ for 
 Let $f_3,h_3,\Gamma_\infty,\mu$ be the objects of Section 5 for $d=3$. Write $y'=(x,z)$, $x\in\mathbb R^2$, $z\in\mathbb R^{d-3}$, and put $f(x,z)=f_3(x)$, $h(x,z,y_d)=h_3(x,y_d)$. If $|y|<1$, then $|(x,y_d)|<1$; so $h\in C(\overline{\Omega_f})$ is harmonic in $\Omega_f$ and $0$ on $S_f$. The bounds for $\nabla f$ are those for $\nabla f_3$. If $x\in\Gamma_\infty$, then $h_3$ has zeros in $\Omega_{f_3}$ arbitrarily close to $(x,0)$, so $h$ has zeros in $\Omega_f$ arbitrarily close to $(x,z,0)$. Hence $\mathcal Z(h)\supset\Gamma_\infty\times\{|z|\le a_d\}$ with a small $a_d>0$ (recall that $|x|\le0.22$ on $\Gamma_\infty$). Let $\lambda$ be the Lebesgue measure on $\{|z|\le a_d\}\subset\mathbb R^{d-3}$. Then
 $$(\mu\otimes\lambda)(B(p,r))\le C_d\,r^{d-3}\sup_x\mu(B'(x,r)),$$
 which is at most $C\,r^{d-3+D}$ in the situation of Theorem 1 and at most $C_d\,\varepsilon(r)\,r^{d-2}$ in the situation of Theorem 2. As in Section 5 it follows that the Hausdorff dimension of $\mathcal Z(h)$ is at least $d-3+D\ge d-2+c\tau^2$, respectively that $\mathcal Z(h)$ is not of $\sigma$-finite $\mathcal H^{d-2}$ measure. $\square$
+
+## 7. Remarks
+
+1. *Position of the result.* For $C^1$ domains $\overline{\dim}_M\mathcal Z(h)\le d-2$, and for Lipschitz constant $\tau\to0$ the bound tends to $d-2$ (`boundary-singular-set-dimension`). Theorem 1 shows that for no $\tau>0$ the bound $d-2$ is true in the class of Lipschitz domains with constant $\tau$; so the condition $C^1$ (uniform vanishing of the oscillation of the normal) cannot be replaced by a small constant. Theorem 2 shows that in $C^1$ domains "dimension $d-2$" cannot be replaced by "finite" or "$\sigma$-finite measure".
+2. *Comparison with the set $\{\partial_\nu h=0\}$.* For $C^{1,\mathrm{Dini}}$ domains the larger set $\{h=0,\nabla h=0\}$ has finite $\mathcal H^{d-2}$ measure [KZ1], and the Dini condition is sharp for that set [KZ2]. The examples of [KZ2] are positive harmonic functions, for which $\mathcal Z(h)=\emptyset$; the reason there is the first order effect of the boundary on $|\nabla h|$. For $\mathcal Z(h)$ the first order effect only moves and turns the set; the length is changed in the second order. So the natural condition is the square Dini condition $\int_0^1\omega^2\frac{dr}r<\infty$. Theorem 2 is the necessity of this condition. (The converse direction is the subject of a separate report.)
+3. All functions $h$ in Theorems 1 and 2 have a doubling index at most $8\log2$ (for $d=3$) at the points of $\Gamma_\infty$ and all scales $\le2^{-8}$, so the phenomenon has nothing to do with large or unbounded doubling indices.
+4. In Theorem 1 the domain is the region above a graph which is smooth outside a compact set of dimension $D+d-3$ (Section 5: $f$ is smooth outside $\Gamma_\infty$).
+
+## 8. Literature, novelty
+
+[G] proves $\overline{\dim}_M\mathcal Z(h)\cap K\le d-1-\epsilon_1$ for Lipschitz domains with small constant and asks for $d-2$. I know of no result in the literature on the first sentence of the question of [G], and of no example with $\mathcal H^{d-2}(\mathcal Z(h))=\infty$. A search of arXiv on 22 December 2026 (terms: singular set + boundary + Dini; square Dini + boundary; boundary unique continuation; nodal set + boundary + Lipschitz; doubling index + boundary) gave [KZ1], [KZ2], a note on critical sets near the boundary by the same authors (arXiv:2402.08881), and papers on Dini domains with potentials, slit domains and Neumann conditions; none of them contains Theorem 1 or 2. New as far as we can tell.
+
+## 9. Steps to attack
+
+1. Lemma 2.1(b): the use of (Q2) with $k=2$ at all scales, with constants that do not depend on $f\in\mathcal G_{\tau_0}$. Everything later depends on this uniformity.
+2. The sum over the bumps in 4.2: growth of $M_f(q_i,\sigma)$ against the decay of the harmonic measure, and the counting with exponent $\frac54$.
+3. The compactness argument for (4.3): the tail $W''$ and the convergence of $W'$; the order of the choice of constants $\varepsilon_1\to(\tau_0,s_0,L_1)\to c_5$.
+4. The curvature induction (v): $K$ is independent of $c_5$. Without (v) the loss from the curvature would be $s\tau$ instead of $\tau^2$.
+5. (5.3): the passage from $\mu_j$ to $\mu_k$, and that $\Gamma_{k-1}\cap B'(z,18r)$ is a single flat arc.
+
+## 10. References
+
+- [G] J. M. Gallegos, Size of the zero set of solutions of elliptic PDEs near the boundary of Lipschitz domains with small Lipschitz constant, Calc. Var. Partial Differential Equations 62 (2023); arXiv:2201.12307.
+- [KN] I. Kukavica, K. Nyström, Unique continuation on the boundary for Dini domains, Proc. Amer. Math. Soc. 126 (1998), 441–446.
+- [KZ1] C. Kenig, Z. Zhao, Boundary unique continuation on $C^1$-Dini domains and the size of the singular set, Arch. Ration. Mech. Anal. 245 (2022); arXiv:2102.07281.
+- [KZ2] C. Kenig, Z. Zhao, Examples of non-Dini domains with large singular sets, arXiv:2212.01541.
+- [LMNN] A. Logunov, E. Malinnikova, N. Nadirashvili, F. Nazarov, The sharp upper bound for the area of the zero sets of Dirichlet Laplace eigenfunctions, Geom. Funct. Anal. 31 (2021).
+- Companion reports in this project: `targets/boundary-doubling-modulus` (Lemma 4), `targets/boundary-singular-set-dimension` (Lemma 2.2, Theorems 1 and 2).

@@ -1,0 +1,8 @@
+X=14.142 K=1 J=2: N=[200, 178, 612] (lengths L_i/X), junctions/X=[[], [98], [314]], delta/X^2=1.352
+gen 2 crest []: strip 0.1915 ridge max U_x -1.10e-03 right side max U_x -0.2510 | left side min U_x 0.0062
+gen 1 crest [(0, 1)]: local 0.0e+00 neckU 0.0989 neckL 0.1111 | strip 0.1482 ridge max U_x -3.90e-03 right side max U_x -0.2534
+gen 1 crest [(0, -1)]: local 0.0e+00 neckU 0.1011 neckL 0.1089 | strip 0.1482 ridge max U_x -3.90e-03 right side max U_x -0.2534
+gen 0 crest [(0, 1), (0, 1)]: local 0.0e+00 neckU 0.0961 neckL 0.1139 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, 1), (0, -1)]: local 0.0e+00 neckU 0.1039 neckL 0.1061 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, -1), (0, 1)]: local 0.0e+00 neckU 0.0961 neckL 0.1139 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530
+gen 0 crest [(0, -1), (0, -1)]: local 0.0e+00 neckU 0.1039 neckL 0.1061 | strip 0.1482 ridge max U_x -4.31e-03 right side max U_x -0.2530

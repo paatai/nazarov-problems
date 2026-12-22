@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 (N1) Lemma 2.2: min over 4*10^5 triangles of p_sigma * L^(2 sigma), kernel X/|X|^(sigma+1)
    sigma = 0.10 : 0.9948   (2 - 2^sigma = 0.9282)
    sigma = 0.30 : 0.9466   (2 - 2^sigma = 0.7689)

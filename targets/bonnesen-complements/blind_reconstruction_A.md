@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): complements to the negative answer to Bonnesen's question
 
 Input: `blind_statements_A.md` (md5 74e4c74072da2055cffe90cfb87f2d7f) and nothing else.
-Times (Pacific, Tuesday 22 December 2026): start 02:46, first version 03:17, final FINALTIME.
+Times (Pacific, Tuesday 22 December 2026): start 02:46, first version with all proofs 03:17, final 03:28.
 Not opened and not listed: every other file of this folder, `targets/constant-sections-projections`, the sheets N109-N111, `paper/bonnesen-*`, the git history.
 
 ## 0. Verdicts
@@ -11,211 +11,245 @@ Not opened and not listed: every other file of this folder, `targets/constant-se
 | claim | verdict | level | comment |
 |---|---|---|---|
 | Theorem 1 | VALID | 1 | all k from 1 to d-1, all k-dimensional subspaces; k = 1 is elementary, k ≥ 2 is a reduction to dimension k+1 |
-| Theorem 2 | VALID | 1 | direct from the quoted fact and Lemma 1 |
+| Theorem 2 | VALID | 1 | from the quoted Fact and Lemma 1 |
 | Theorem 3 | VALID | 1 | the projections are used only through the relation (P) near y = 0, the sections only near e |
-| Theorem 4 | VALID | 1 | r_1 = 8 is enough for every d; d odd is used only in Lemma 5 |
+| Theorem 4 | VALID | 1 | r_1 = 8 is enough for every d; "d odd" is used only in Lemma 5 |
 | Corollary | VALID | 1 | |
 
-No correction of the statements is needed. All proofs below are complete; the imported facts are listed in 1.2 (textbook theorems) and in the statements file (the quoted Fact, and the four-dimensional
-example of Nazarov, Ryabogin and Zvavitch, used only for k = 3).
+No correction of the statements is needed. All proofs are complete. Imported facts: the Fact of the statements file (used as stated; Theorems 1 and 2), the four-dimensional
+example of Nazarov, Ryabogin and Zvavitch (only for k = 3 in Theorem 1), and the textbook facts (F1)-(F3) of 1.2.
 
 ## 1. Preliminaries
 
 ### 1.1 Notation
 
-y = <v,e>. For a function H put G = H - yH'. κ_n is the volume of the unit ball of R^n, |S^n| the area of the unit sphere S^n (|S^0| = 2). ∇_S is the gradient on S^{d-1}. "Even" and "odd" refer to the change of
-sign of the variable. [z^n]g is the n-th Taylor coefficient of g at 0. For a smooth body of revolution K with function H, the boundary point with outer normal v is
+y = <v,e>. For a function f on [-1,1] put f^♯ := f - y f'. The operation ♯ preserves parity and 1^♯ = 1. For a body with function H we write G = H^♯ = H - yH'.
+κ_n is the volume of the unit ball of R^n, |S^n| the area of the unit sphere S^n (|S^0| = 2), ∇_S the gradient on S^{d-1}, [z^n]g the n-th Taylor coefficient of g at 0.
+"Even" and "odd" refer to the change of sign of the variable. ℓ = {te : t ∈ R} is the axis (the line R e of the statements).
+
+For a smooth body of revolution K with function H the boundary point with outer normal v is
 
     X(v) = h_K(v) v + ∇_S h_K(v) = G(y) v + H'(y) e.                                                      (1.1)
 
-For v = (1-y²)^{1/2} ω + y e with ω ∈ S^{d-2} ⊂ e^⊥ this is (1-y²)^{1/2} G ω + (yG + H') e. The principal radii of curvature are G (d-2 times) and G + (1-y²)H''; the surface area measure has the density
+For v = (1-y²)^{1/2} ω + y e with ω ∈ S^{d-2} ⊂ e^⊥ this is (1-y²)^{1/2} G ω + (yG + H') e. The principal radii of curvature are G (d-2 times) and G + (1-y²)H''.
+So the surface area measure has the density s_K(v) = s(<v,e>),
 
-    s_K(y) = G^{d-2} (G + (1-y²) H'').                                                                      (1.2)
+    s(y) = G^{d-2} (G + (1-y²) H'').                                                                      (1.2)
 
-Conversely, if H ∈ C²[-1,1] and G > 0, G + (1-y²)H'' > 0 on [-1,1], then H is the function of a convex body (the Hessian of the 1-homogeneous extension of H(<v,e>) has these eigenvalues on v^⊥, and 0 on v).
-In particular this holds if ‖H - 1‖_2 is small.
+Conversely, if H ∈ C²[-1,1] and G > 0, G + (1-y²)H'' > 0 on [-1,1], then H is the function of a convex body, because the Hessian of the 1-homogeneous extension of H(<v,e>) at v
+has these eigenvalues on v^⊥ and 0 on v. In particular this holds if ‖H - 1‖_2 is small.
 
 ### 1.2 Standard facts
 
-(F1) Cauchy: P_K(u) = (1/2) ∫_{S^{d-1}} |<u,v>| s_K(v) dv for a convex body with a continuous density s_K of the surface area measure.
+(F1) Cauchy: P_K(u) = (1/2) ∫_{S^{d-1}} |<u,v>| s_K(v) dv for a convex body whose surface area measure has a continuous density s_K.
 
-(F2) If φ is an even continuous function on S^{d-1}, d ≥ 3, and ∫_{S^{d-1}} |<u,v>| φ(v) dv = 0 for all u, or ∫_{S^{d-1} ∩ u^⊥} φ = 0 for all u, then φ = 0. (Both transforms are symmetric and commute with
-rotations, so they multiply a spherical harmonic of degree n by a number. For even n these numbers are -2|S^{d-2}| P_n(0)/((n-1)(n+d-1)) and |S^{d-2}| P_n(0), where P_n is the Legendre polynomial of degree n in
-dimension d and P_n(0) = ± (1·3···(n-1))/((d-1)(d+1)···(d+n-3)) ≠ 0. So all harmonic components of φ vanish.) For functions φ(<v,e>) and odd d the second statement is also the case p = 0, q = 1 of Lemma 5 (3) below.
+(F2) Let φ be an even continuous function on S^{d-1}, d ≥ 3. If ∫_{S^{d-1}} |<u,v>| φ(v) dv = 0 for all u, or if ∫_{S^{d-1} ∩ u^⊥} φ = 0 for all u, then φ = 0.
+Reason: both transforms are symmetric and commute with rotations, so they multiply a spherical harmonic of degree n by a number. For even n these numbers are
+-2|S^{d-2}| p_n/((n-1)(n+d-1)) and |S^{d-2}| p_n, where p_n = ± (1·3···(n-1))/((d-1)(d+1)···(d+n-3)) ≠ 0 is the value at 0 of the Legendre polynomial of degree n in dimension d.
+So all harmonic components of φ vanish. (In Theorem 4 only functions φ(<v,e>) and odd d occur; then the second statement is also contained in Lemma 5 (3) with p = 0, q = 1.)
 
-(F3) Brunn-Minkowski: t -> vol_{d-1}(K ∩ (u^⊥ + tu))^{1/(d-1)} is concave on the interval where the section is not empty. Hence a critical point of the volume of the section in the interior of this interval (with positive
-volume) is a global maximum.
+(F3) Brunn and Minkowski: t -> vol_{d-1}(K ∩ (u^⊥ + tu))^{1/(d-1)} is concave on the interval where the section is not empty. Hence a critical point of the volume of the section at which
+this volume is positive, in the interior of the interval, is a global maximum.
 
-(F4) For σ = ±1 and b ∈ R the body σK + be has the function H(σy) + by, and M and P do not change; A does not change under K -> -K. (M_{-K}(u) = M_K(-u) = M_K(u), and so on.)
+(F4) For σ = ±1, b ∈ R the body σK + be has the function H(σy) + by, and it has the same M and P as K. Also A_{-K} = A_K. (Trivial.)
 
 ### 1.3 Congruence and change of the dimension
 
-**Lemma 1.** (a) Let d ≥ 3 and let K_1, K_2 ⊂ R^d be convex bodies of revolution about Re with functions H_1, H_2. They are congruent if and only if H_2(y) = H_1(σy) + by on [-1,1] for some σ ∈ {1,-1} and b ∈ R.
-(b) If H is the function of a convex body of revolution in R^n, n ≥ 3, then for every d ≥ 3 there is a unique convex body in R^d with support function H(<v,e>).
-(c) Let n ≥ 3, let e_1, e_2 be unit vectors of R^n with e_2 ≠ ±e_1, and let O(n)_{e_i} be the stabilizer of e_i. The group Γ generated by O(n)_{e_1} and O(n)_{e_2} is transitive on S^{n-1}.
+**Lemma 1.** (a) Let d ≥ 3 and let K_1, K_2 ⊂ R^d be convex bodies of revolution about ℓ with functions H_1, H_2. They are congruent if and only if there are σ ∈ {1,-1} and b ∈ R with
+H_2(y) = H_1(σy) + by on [-1,1].
+(b) If H is the function of a convex body of revolution in R^n, n ≥ 3, then for every d ≥ 3 there is a unique convex body in R^d with the support function H(<v,e>).
+(c) Let n ≥ 3 and let e_1, e_2 be unit vectors of R^n, e_2 ≠ ±e_1. The group Γ generated by the stabilizers O(n)_{e_1} and O(n)_{e_2} is transitive on S^{n-1}.
 
-*Proof.* (c) Replace e_2 by -e_2 if necessary, so that the angle θ between e_1 and e_2 is in (0,π/2]. The orbit of e_1 under O(n)_{e_2} is {v : <v,e_2> = cos θ}, a sphere of dimension n-2 ≥ 1, hence connected. It contains e_1
-and a point at angle 2θ from e_1, hence points at every angle from [0,2θ]. Applying O(n)_{e_1} we see that Γe_1 contains the cap {v : angle(v,e_1) ≤ 2θ}. If v = ge_1 with g ∈ Γ, then Γe_1 contains the cap with the same radius about v. So
-Γe_1 is open, and it is closed (a point w of the closure is at angle < 2θ from some point of Γe_1). Since S^{n-1} is connected, Γe_1 = S^{n-1}.
+*Proof.* (c) Replacing e_2 by -e_2 we may assume that the angle θ between e_1 and e_2 is in (0,π/2]. The orbit of e_1 under O(n)_{e_2} is {v : <v,e_2> = cos θ}, a sphere of dimension
+n-2 ≥ 1, hence connected. It contains e_1 and the point 2cos(θ)e_2 - e_1 at angle 2θ from e_1, so it contains points at every angle from [0,2θ]. Applying O(n)_{e_1} we see that Γe_1
+contains the cap {v : angle(v,e_1) ≤ 2θ}. If v = ge_1, g ∈ Γ, then Γe_1 contains the cap of the same radius about v. So Γe_1 is open; it is also closed, since a point of its closure is
+at an angle < 2θ from some point of Γe_1. Since S^{n-1} is connected, Γe_1 = S^{n-1}.
 
-(a) "If" is (F4). Let φ(x) = Rx + z be an isometry with φ(K_1) = K_2. If K_1 is a ball, its centre is fixed by O(d)_e and lies on Re, the same holds for K_2, the radii are equal, and H_2 - H_1 = by. Let K_1, hence K_2, not be a ball. K_2 is invariant
-under all isometries that fix Re pointwise and under all isometries that fix the line φ(Re) pointwise. The centroid c of K_2 is fixed by all of them, so it lies on both lines. If the directions of the two lines were different (up to sign), then by (c)
-the support function of K_2 - c would be constant, and K_2 would be a ball. So φ(Re) = Re, that is Re = τe with τ = ±1, and z = φ(0) ∈ Re, z = be. Hence h_{K_2}(v) = h_{K_1}(R^{-1}v) + <z,v> = H_1(<v,Re>) + by = H_1(τy) + by.
+(a) "If" is (F4). Let φ(x) = Ux + z, U ∈ O(d), be an isometry with φ(K_1) = K_2. If K_1 is a ball, its centre is fixed by O(d)_e, so it lies on ℓ; the same holds for K_2, the radii are
+equal, and H_2 - H_1 = by. Now let K_1, and hence K_2, not be a ball. K_2 is invariant under all isometries that fix ℓ pointwise and under all isometries that fix the line φ(ℓ) pointwise.
+The centroid c of K_2 is fixed by all of them, so it lies on both lines. If Ue ≠ ±e, then by (c) (with e_1 = e, e_2 = Ue) the support function of K_2 - c would be constant and K_2 would be
+a ball. So Ue = τe with τ = ±1, φ(ℓ) = ℓ, and z = φ(0) = be for some b. Hence h_{K_2}(v) = h_{K_1}(U^{-1}v) + <z,v> = H_1(<v,Ue>) + by = H_1(τy) + by.
 
-(b) The 1-homogeneous function h(x) = |x| H(<x,e>/|x|), h(0) = 0, is a support function if and only if h(x+x') ≤ h(x) + h(x') for all x, x'. The vectors x, x', e lie in a subspace of dimension ≤ 3, which can be mapped isometrically into R^n with e -> e. So
-the inequality in R^d follows from the inequality in R^n. The convex set has interior points if and only if H(y) + H(-y) > 0 for all y (the widths), a condition without d. ∎
+(b) The function h(x) = |x| H(<x,e>/|x|), h(0) = 0, is a support function if and only if h(x+x') ≤ h(x) + h(x') for all x, x'. The vectors x, x', e lie in a subspace of dimension ≤ 3 of
+R^d, which can be mapped isometrically into R^n with e -> e. So the inequality in R^d follows from the inequality in R^n. The convex set has interior points if and only if its widths
+H(y) + H(-y) are positive, a condition without d. ∎
 
-The criterion in (a) does not contain d. This is used in Theorem 1.
+The criterion in (a) does not contain the dimension. This is used in Theorem 1.
 
-**Lemma 2.** Let K_1, K_2 be smooth bodies of revolution. Then P_{K_1} = P_{K_2} on S^{d-1} if and only if
+**Lemma 2.** Let K_1, K_2 be smooth bodies of revolution about ℓ. Then P_{K_1} = P_{K_2} on S^{d-1} if and only if
 
-    G_1(y)^{d-1} + G_1(-y)^{d-1} = G_2(y)^{d-1} + G_2(-y)^{d-1}   for all y ∈ [-1,1].                         (P)
+    G_1(y)^{d-1} + G_1(-y)^{d-1} = G_2(y)^{d-1} + G_2(-y)^{d-1}   for all y ∈ [-1,1].                      (P)
 
-*Proof.* By (F1) and (F2), P_{K_1} = P_{K_2} if and only if s_1(y) + s_1(-y) = s_2(y) + s_2(-y). Since G' = -yH'',
+*Proof.* By (F1) and (F2), P_{K_1} = P_{K_2} if and only if s_1(y) + s_1(-y) = s_2(y) + s_2(-y) on [-1,1]. Since G' = -yH'',
 
     d/dy [ (1-y²)^{(d-1)/2} G(y)^{d-1} ] = -(d-1) y (1-y²)^{(d-3)/2} G^{d-2} (G + (1-y²)H'') = -(d-1) y (1-y²)^{(d-3)/2} s(y),
 
-and the same formula with s(-y) holds for (1-y²)^{(d-1)/2} G(-y)^{d-1}. Let D be the difference of the two sides of (P). If the even parts of s_1, s_2 agree, (1-y²)^{(d-1)/2} D is constant, equal to its value 0 at y = 1, so D = 0. If D = 0, then
-the even parts of s_1 and s_2 agree for 0 < |y| < 1, and by continuity everywhere. ∎
+and in the same way d/dy [(1-y²)^{(d-1)/2} G(-y)^{d-1}] = -(d-1) y (1-y²)^{(d-3)/2} s(-y). Let Δ be the left side minus the right side of (P). If the even parts of s_1 and s_2 agree, then
+(1-y²)^{(d-1)/2} Δ is constant, and it is 0 at y = 1, so Δ = 0. If Δ = 0, then the even parts of s_1 and s_2 agree for 0 < |y| < 1, and everywhere by continuity. ∎
 
 ## 2. Theorem 1
 
-**k = 1.** Let E = Rw, |w| = 1. A chord of K parallel to w has the length ℓ if and only if it is [p, p+ℓw] with p, p+ℓw ∈ K. Hence M_{1,K}(E) = max{ℓ : ℓw ∈ K-K}, and P_{1,K}(E) = h_K(w) + h_K(-w) = h_{K-K}(w). Both depend only on K-K.
-Let K_1 be the unit ball and let K_2 have the function 1 + εy³ with a small ε > 0 (convex by 1.1). Then h_{K_2-K_2} = 2, so K_2-K_2 = K_1-K_1. The bodies are not congruent, because 1 + εy³ is not of the form 1 + by (Lemma 1).
+**k = 1.** Let E = {tw : t ∈ R}, |w| = 1. K contains a segment of length a parallel to w if and only if aw ∈ K-K. So M_{1,K}(E) = max{a : aw ∈ K-K} and
+P_{1,K}(E) = h_K(w) + h_K(-w) = h_{K-K}(w); both depend only on K-K. Let K_1 be the unit ball and let K_2 have the function 1 + εy³ with a small ε > 0 (a convex body by 1.1). Then
+h_{K_2-K_2} = 2 = h_{K_1-K_1}, so K_2-K_2 = K_1-K_1. The two bodies are not congruent by Lemma 1 (a), because 1 + εy³ is not of the form 1 + by.
 
-**2 ≤ k ≤ d-1.** Put n = k+1, so 3 ≤ n ≤ d.
+**2 ≤ k ≤ d-1.** Put n = k+1, so that 3 ≤ n ≤ d.
 
-*Step 1: the functions.* There are functions H_1, H_2 of convex bodies of revolution K_1^{(n)}, K_2^{(n)} about Re in R^n with equal M and equal P, such that H_2 is not of the form H_1(σy) + by.
- - n ≠ 4: take H^{(c)}, H^{(c')} with c ≠ c' from the Fact. If H^{(c')}(y) = H^{(c)}(σy) + by on [-1,1], then H_1(y) = H_1(σy) + by on [-y_0,y_0]. For σ = 1 this gives b = 0 and H^{(c')} = H^{(c)}, a contradiction. For σ = -1 it says that the odd part of H_1 is by/2 on
-   [-y_0,y_0], a contradiction to the Fact.                                                                      (2.1)
- - n = 4: take the two bodies of Nazarov, Ryabogin and Zvavitch. We may assume that both have the axis Re: translations do not matter, and if the axes had different directions e_1, e_2, then M_{K_1} = M_{K_2} and P_{K_1} = P_{K_2} would be invariant under the group Γ of
-   Lemma 1 (c), hence constant, and they would remain equal after a rotation of K_2 alone. The functions are not related by H_2 = H_1(σy) + by, by Lemma 1 (a).
+*Step 1: the functions.* There are convex bodies of revolution K_1^{(n)}, K_2^{(n)} about ℓ in R^n with functions H_1, H_2, equal M and equal P, such that H_2 is not of the form H_1(σy) + by.
+ - n ≠ 4. Take H^{(c)} and H^{(c')} with c ≠ c' from the Fact, and call H_* the function H_1 of the Fact. If
+
+       H^{(c')}(y) = H^{(c)}(σy) + by on [-1,1],  then  H_*(y) = H_*(σy) + by on [-y_0,y_0].               (2.1)
+
+   For σ = 1 this gives b = 0 and H^{(c')} = H^{(c)}, a contradiction. For σ = -1 it says that the odd part of H_* is by/2 on [-y_0,y_0], a contradiction to the Fact.
+ - n = 4. Take the two bodies of Nazarov, Ryabogin and Zvavitch. In their construction both have the same axis. (This is no restriction anyway: translations do not matter, and if the axes had
+   different directions, then M_{K_1} = M_{K_2} and P_{K_1} = P_{K_2} would be invariant under the group Γ of Lemma 1 (c), hence constant, and they would remain equal after a rotation of K_2
+   alone.) The bodies are not congruent, so by Lemma 1 (a) their functions are not related by H_2(y) = H_1(σy) + by.
 
 *Step 2: the bodies.* Let K_1, K_2 ⊂ R^d be the convex bodies with the functions H_1, H_2 (Lemma 1 (b)). By Lemma 1 (a), used in R^d, they are not congruent.
 
-*Step 3: reduction to a (k+1)-dimensional subspace.* Let E be any k-dimensional subspace of R^d, and let K be one of K_1, K_2 with function H. Choose a subspace L of dimension k+1 with E ⊂ L and e ∈ L: L = E + Re if e ∉ E, and L = E + Rw with any w ∉ E if e ∈ E. Let
-s be the reflection which is the identity on L and -1 on L^⊥. Since se = e, h_K∘s = h_K and sK = K.
- (i) K|L = K ∩ L. If x ∈ K, then x|L = (x + sx)/2 ∈ K. The other inclusion is trivial. The support function of K|L in L is the restriction of h_K to L, that is H(<v,e>). So K_L := K ∩ L = K|L is a copy of K^{(n)} (an isometry L -> R^n with e -> e maps one to the other).
- (ii) Let u ∈ L be a unit normal of E in L. Since E ⊂ L, K|E = (K|L)|E, so P_{k,K}(E) = vol_k(K_L | E) = P_{K^{(n)}}(u) (u is identified with its image in R^n).
- (iii) Let x = x_L + x', x_L ∈ L, x' ∈ L^⊥. If p ∈ K ∩ (E + x), then p|L = p - x' ∈ K_L ∩ (E + x_L) by (i). So K ∩ (E+x) - x' ⊂ K_L ∩ (E+x_L), and vol_k(K ∩ (E+x)) ≤ vol_k(K_L ∩ (E+x_L)). Hence M_{k,K}(E) = max_{x ∈ L} vol_k(K_L ∩ (E+x)) = M_{K^{(n)}}(u).
-The special positions are included: e ∈ E means u ⊥ e, and E ⊥ e means u = ±e. For k = d-1 we have L = R^d and there is nothing to reduce.
+*Step 3: reduction to a (k+1)-dimensional subspace.* Let E be an arbitrary k-dimensional subspace of R^d, and let K be one of K_1, K_2, with function H. Choose a subspace L of dimension k+1
+with E ⊂ L and e ∈ L: L = E + ℓ if e ∉ E, and L = E + Rw with any w ∉ E if e ∈ E. Let s be the reflection that is the identity on L and -1 on L^⊥. Since se = e, h_K∘s = h_K and sK = K.
+ (i) *K|L = K ∩ L.* If x ∈ K, then x|L = (x + sx)/2 ∈ K; the other inclusion is trivial. The support function of K_L := K|L = K ∩ L in L is the restriction of h_K to L, that is H(<v,e>). So an
+     isometry L -> R^n with e -> e maps K_L to K^{(n)}.
+ (ii) *Projections.* Let u ∈ L be a unit normal of E in L. Since E ⊂ L, K|E = (K|L)|E = K_L|E. So P_{k,K}(E) = P_{K^{(n)}}(u), where u is identified with its image in R^n.
+ (iii) *Sections.* Let x = x_L + x' with x_L ∈ L, x' ∈ L^⊥. If p ∈ K ∩ (E + x), then p - x' = p|L ∈ K_L ∩ (E + x_L) by (i). So vol_k(K ∩ (E+x)) ≤ vol_k(K_L ∩ (E+x_L)), and
+     M_{k,K}(E) = max_{x ∈ L} vol_k(K_L ∩ (E+x)) = M_{K^{(n)}}(u).
 
-By (ii), (iii) and Step 1, M_{k,K_1}(E) = M_{K_1^{(n)}}(u) = M_{K_2^{(n)}}(u) = M_{k,K_2}(E), and the same for P. ∎
+The special positions are included: e ∈ E means u ⊥ e, and E ⊥ e means u = ±e. For k = d-1 we have L = R^d and nothing is reduced.
 
-*Remark.* For k ≠ 1, 3 the bodies can be taken smooth and in any C^∞-neighbourhood of the ball, and in a one-parameter family, because the functions are those of the Fact; for k = 1 the family 1 + cy³ does the same.
+By (ii), (iii) and Step 1, M_{k,K_1}(E) = M_{K_1^{(n)}}(u) = M_{K_2^{(n)}}(u) = M_{k,K_2}(E), and P_{k,K_1}(E) = P_{k,K_2}(E) in the same way. ∎
+
+*Remark.* For k ≠ 1, 3 the functions are those of the Fact. So the bodies can be taken smooth, in any C^∞-neighbourhood of the ball, and in a one-parameter family. For k = 1 the family 1 + cy³ does
+the same.
 
 ## 3. Theorem 2
 
-Let U be a neighbourhood of the function 1 in C^∞(S^{d-1}) (support functions; near the unit ball the topologies defined by support functions, by radial functions and by the boundaries are the same). The linear map T: C^∞[-1,1] -> C^∞(S^{d-1}), (TH)(v) = H(<v,e>), is
-continuous, so W = T^{-1}(U) is a neighbourhood of 1. The Fact with n = d (d ≥ 3, d ≠ 4) gives functions H^{(c)} ∈ W, |c| < c_0; let K(c) be the bodies in R^d. They are smooth, their support functions are in U, and they have the same M and the same P. For c ≠ c' they are not congruent by (2.1)
-and Lemma 1. ∎
+Let 𝒰 be a neighbourhood of 1 in C^∞(S^{d-1}) (support functions; near the unit ball the topologies given by support functions, radial functions and boundaries are the same). The linear map
+H -> H(<·,e>), C^∞[-1,1] -> C^∞(S^{d-1}), is continuous, so the set W of all H with H(<·,e>) ∈ 𝒰 is a neighbourhood of 1 in C^∞[-1,1]. The Fact with n = d (d ≥ 3, d ≠ 4) gives functions
+H^{(c)} ∈ W, |c| < c_0; let K(c) ⊂ R^d be the bodies. They are smooth, their support functions are in 𝒰, and they have the same M and the same P. For c ≠ c' the bodies K(c), K(c') are not
+congruent by Lemma 1 (a) and the argument after (2.1). ∎
 
 ## 4. Theorem 3
 
 ### 4.1 Normalisation and the slope variable
 
-Let H_1, H_2 be as in the theorem. By (F4) we may add linear functions to H_1 and H_2, and we assume H_1'(0) = H_2'(0) = 0. We show that then
+By (F4) a linear function can be added to H_1 and to H_2, and we assume H_1'(0) = H_2'(0) = 0. We show that then there is σ ∈ {1,-1} with
 
-    H_2(y) - H_1(σy) = O(y^N) for all N, with some σ ∈ {1,-1}.                                               (4.1)
+    H_2(y) - H_1(σy) = O(|y|^N) for all N,   y -> 0.                                                     (4.1)
 
-For the original functions this is the claim with b = H_2'(0) - σH_1'(0).
+For the original functions this is the claim of the theorem with b = H_2'(0) - σH_1'(0).
 
-For one body put k = y/(1-y²)^{1/2} ∈ R (the slope of the normal) and S(k) = (1+k²)^{1/2} H(k/(1+k²)^{1/2}) = h_K(ω + ke), ω ∈ S^{d-2} ⊂ e^⊥. By (1.1) the boundary point with normal ω + ke is x ω + z e with
+For one body let k = y(1-y²)^{-1/2} ∈ R be the slope of the normal and
 
-    z = S'(k),   x = S(k) - kS'(k) = (1-y²)^{1/2} G(y),   and S'' = (1-y²)^{3/2} (G + (1-y²)H'') > 0.          (4.2)
+    S(k) = (1+k²)^{1/2} H(k(1+k²)^{-1/2}) = h_K(ω + ke),   ω ∈ S^{d-2} ⊂ e^⊥.
 
-(S' is the derivative of h_K at ω + ke in the direction e; S = <xω + ze, ω + ke> = x + kz.) The map H -> S is linear, preserves parity, and H = O(y^N) if and only if S = O(k^N), because k is an odd smooth function of y with k'(0) = 1. Therefore (4.1) is equivalent to S_2(k) - S_1(σk) = O(k^N)
-for all N. Let S(k) ~ Σ s_n k^n be the Taylor series at 0:
+By (1.1) the boundary point with normal ω + ke is xω + ze with
 
-    s_0 = R = H(0) > 0,  s_1 = H'(0) = 0,  s_2 = A/2 with A = S''(0) > 0.                                   (4.3)
+    z = S'(k),   x = S(k) - kS'(k) = (1-y²)^{1/2} G(y),   S''(k) = (1-y²)^{3/2} (G + (1-y²)H'') > 0          (4.2)
 
-s_n^{(i)} denotes the coefficients of S_i.
+(z is the derivative of h_K at ω + ke in the direction e, and S = <xω + ze, ω + ke> = x + kz). The map H -> S is linear and preserves parity, and H = O(|y|^N) if and only if S = O(|k|^N), because
+k is a smooth odd function of y with derivative 1 at 0 and (1+k²)^{1/2} is smooth, even and positive. So (4.1) is equivalent to S_2(k) - S_1(σk) = O(|k|^N) for all N. Let S(k) ~ Σ s_n k^n be the
+Taylor series at 0. Then
+
+    s_0 = B := H(0) > 0,   s_1 = H'(0) = 0,   s_2 = A/2 with A := S''(0) > 0.                              (4.3)
+
+We write s_n^{(i)} for the coefficients of S_i. (B > 0 because H(0) = G(0) > 0; B is the radius of the equator if H'(0) = 0.)
 
 ### 4.2 What (P) gives
 
-After multiplication by (1-y²)^{(d-1)/2} the relation (P) says that the even part of (S - kS')^{d-1} is the same for S_1 and S_2. Here S - kS' ~ R + Σ_{n≥2} (1-n) s_n k^n, so for m ≥ 1
+After multiplication by (1-y²)^{(d-1)/2} the relation (P) says that the even part of (S - kS')^{d-1} is the same for S_1 and S_2. We have S - kS' ~ B + Σ_{n≥2} (1-n) s_n k^n, so for m ≥ 1
 
-    [k^{2m}] (S - kS')^{d-1} = (d-1) R^{d-2} (1-2m) s_{2m} + Q_m,                                              (4.4)
+    [k^{2m}] (S - kS')^{d-1} = (d-1) B^{d-2} (1-2m) s_{2m} + Q_m,                                          (4.4)
 
-where Q_m is a polynomial in R, s_2, ..., s_{2m-2}, a sum of monomials with at least two factors s_n, n ≥ 2, the sum of the indices being 2m. In every monomial the number of factors with odd index is even. The coefficient of k^0 gives R_1 = R_2 =: R, and m = 1 (where Q_1 = 0) gives A_1 = A_2 =: A.
+where Q_m is a polynomial in B, s_2, ..., s_{2m-2}: a sum of monomials with at least two factors s_n, n ≥ 2, the sum of whose indices is 2m. In every monomial the number of factors with an odd index is
+even. The coefficient of k^0 gives B_1 = B_2 =: B, and m = 1, where Q_1 = 0, gives A_1 = A_2 =: A.
 
-(P1) *Let q ≥ 3 be odd and let s_n^{(1)} = s_n^{(2)} = 0 for all odd n < q. Then s_{2m}^{(1)} = s_{2m}^{(2)} for 2m ≤ 2q-2.* Induction on m: a monomial of Q_m with a factor of odd index has two such factors; if it is not zero, both indices are ≥ q, and 2m ≥ 2q. So for 2m ≤ 2q-2 only even indices < 2m
-occur in Q_m, and (4.4) gives the claim.
+(P1) *Let q ≥ 3 be odd and s_n^{(1)} = s_n^{(2)} = 0 for all odd n < q. Then s_{2m}^{(1)} = s_{2m}^{(2)} for 2m ≤ 2q-2.* Induction on m. A non-zero monomial of Q_m with a factor of odd index has at least two
+such factors, both indices are ≥ q, and so 2m ≥ 2q. Hence for 2m ≤ 2q-2 only even indices < 2m matter in Q_m, and (4.4) gives s_{2m}^{(1)} = s_{2m}^{(2)}.
 
-(P2) *Let in addition p > q be odd and s_n^{(1)} = s_n^{(2)} for all odd n < p. Then s_{2m}^{(1)} = s_{2m}^{(2)} for 2m ≤ p+q-2.* Induction on m: a non-zero monomial of Q_m with a factor of odd index has at least two such factors, all their indices are ≥ q, so each of them is ≤ 2m - q ≤ p-2. So Q_m contains only
-coefficients which agree.
+(P2) *Let in addition p > q be odd and s_n^{(1)} = s_n^{(2)} for all odd n < p. Then s_{2m}^{(1)} = s_{2m}^{(2)} for 2m ≤ p+q-2.* Induction on m. A non-zero monomial of Q_m with a factor of odd index has at
+least two such factors, all their indices are ≥ q, so each of them is ≤ 2m-q ≤ p-2. So all coefficients that matter in Q_m agree.
 
 ### 4.3 The profile
 
-K = {x' + ze : x' ∈ e^⊥, |x'| ≤ f(z)}, and since |x'| + kz ≤ S(k) for all k describes K (up to the two normals ±e, which are limits), f(z) = min_k (S(k) - kz). Near z = 0 the minimum is at the unique k = k(z) with S'(k) = z, k is smooth, k(0) = 0, f is smooth and
+K = {x' + ze : x' ∈ e^⊥, |x'| ≤ f(z)}. The inequalities |x'| + kz ≤ S(k), k ∈ R, describe K (the normals ±e are limits), so f(z) = min_k (S(k) - kz). For z near 0 the minimum is at the unique
+k = k(z) with S'(k) = z; k(z) is smooth, k(0) = 0, f is smooth, and
 
-    f(0) = R,  f'(z) = -k(z),  f'(0) = 0,  f''(0) = -1/A.                                                     (4.5)
+    f(0) = B,   f'(z) = -k(z),   f'(0) = 0,   f''(0) = -1/A.                                             (4.5)
 
-**Lemma 3.** Let S be as above, let T be smooth near 0, T(k) = O(k^p), p ≥ 3, and let f_S, f_{S+T} be the critical values of S(k) - kz and S(k) + T(k) - kz near k = 0, k_S(z) the critical point for S. Then
+**Lemma 3.** Let S be smooth near 0, S(k) = B + Ak²/2 + O(|k|³), A > 0, and let T be smooth, T(k) = O(|k|^p), p ≥ 3. Let f_S(z), f_{S+T}(z) be the critical values near k = 0 of S(k) - kz and of
+S(k) + T(k) - kz, and let k_S(z) be the critical point for S. Then
 
-    f_{S+T}(z) - f_S(z) = T(k_S(z)) - T'(k_S(z))² / (2 S''(k_S(z))) + O(|z|^{3p-4}),    z -> 0.
+    f_{S+T}(z) - f_S(z) = T(k_S(z)) - T'(k_S(z))² / (2 S''(k_S(z))) + O(|z|^{3p-4}),   z -> 0.
 
-*Proof.* For λ ∈ [0,1] let k_λ(z) be the critical point for S + λT; it is smooth in (λ,z) for small z, k_λ(0) = 0, so k_λ(z) = O(|z|). Let f_λ be the critical value. Then ∂_λ f_λ = T(k_λ), ∂_λ k_λ = -T'(k_λ)/(S''+λT'')(k_λ) = O(|z|^{p-1}), ∂_λ² f_λ = -T'(k_λ)²/(S''+λT'')(k_λ), and
-∂_λ³ f_λ consists of the terms T'T''∂_λk_λ, T'²(S'''+λT''')∂_λk_λ and T'²T'' with bounded factors, so it is O(|z|^{3p-4}). Taylor's formula in λ at λ = 0 gives the claim. ∎
+*Proof.* For λ ∈ [0,1] let k_λ(z) be the critical point for S + λT and f_λ(z) the critical value. These are smooth functions of (λ,z) for small z, and k_λ(0) = 0, so k_λ(z) = O(|z|). We have
+∂_λ f_λ = T(k_λ), ∂_λ k_λ = -T'(k_λ)/(S''+λT'')(k_λ) = O(|z|^{p-1}), ∂_λ² f_λ = -T'(k_λ)²/(S''+λT'')(k_λ), and ∂_λ³ f_λ is a sum of the terms T'T''∂_λk_λ, T'²(S'''+λT''')∂_λk_λ, T'²T'' (at k_λ) with bounded
+factors, so ∂_λ³ f_λ = O(|z|^{3p-4}). Taylor's formula in λ at λ = 0 gives the claim. ∎
 
 ### 4.4 The sections near e
 
-Fix a unit vector ν ⊥ e. For small s let u_s = (e - sν)/(1+s²)^{1/2}. The hyperplanes orthogonal to u_s are {z = s<x',ν> + t}, x = x' + ze. The orthogonal projection of K ∩ {z = s<x',ν> + t} to e^⊥ is the convex set Ω(s,t) = {x' ∈ e^⊥ : |x'| ≤ f(s<x',ν> + t)}, and the volume of the section is (1+s²)^{1/2} vol(Ω(s,t)).
-By rotational symmetry M_K(u) depends only on |<u,e>|, so equality of M near e means equality of max_t vol(Ω(s,t)) for |s| < s_0.
+Fix a unit vector ν ⊥ e, and for small s let u_s = (e - sν)/(1+s²)^{1/2}. The hyperplanes orthogonal to u_s are {x' + ze : z = s<x',ν> + t}, t ∈ R. The orthogonal projection of the section of K by
+this hyperplane to e^⊥ is the convex set Ω(s,t) = {x' ∈ e^⊥ : |x'| ≤ f(s<x',ν> + t)}, and the volume of the section is (1+s²)^{1/2} vol_{d-1}(Ω(s,t)). By rotational symmetry and M_K(-u) = M_K(u)
+the number M_K(u) depends only on |<u,e>|. So the hypothesis on M means that max_t vol_{d-1}(Ω(s,t)) is the same for K_1 and K_2 if |s| < s_0.
 
-For small σ, t the equation ϱ = f(t + σϱ) has a unique solution ϱ = ϱ(σ,t) near R, it is smooth, ϱ(0,t) = f(t) (implicit function theorem). For small s, t the origin is an interior point of Ω(s,t) and the radial function of Ω(s,t) at ω ∈ S^{d-2} is ϱ(s<ω,ν>,t) (a boundary point ϱω satisfies ϱ = f(t + sϱ<ω,ν>), and
-sϱ<ω,ν> is small). Let μ be the uniform probability measure on S^{d-2} and μ_n = ∫ <ω,ν>^n dμ(ω); μ_n = 0 for odd n. So vol(Ω(s,t)) = |S^{d-2}| v(s,t) with the smooth function
+For small σ and t the equation ϱ = f(t + σϱ) has a unique solution ϱ = ϱ(σ,t) near B; it is smooth and ϱ(0,t) = f(t) (implicit function theorem). For small s and t the origin is an interior point of
+Ω(s,t), and the radial function of Ω(s,t) at ω ∈ S^{d-2} is ϱ(s<ω,ν>,t): a boundary point rω satisfies r = f(t + sr<ω,ν>), and sr<ω,ν> is small, so r is near B. Let μ be the uniform probability
+measure on S^{d-2} and μ_n = ∫ <ω,ν>^n dμ(ω); μ_n = 0 for odd n. Then vol_{d-1}(Ω(s,t)) = |S^{d-2}| v(s,t) with the smooth function
 
-    v(s,t) = (1/(d-1)) ∫ ϱ(s<ω,ν>,t)^{d-1} dμ(ω).                                                             (4.6)
+    v(s,t) = (1/(d-1)) ∫ ϱ(s<ω,ν>,t)^{d-1} dμ(ω).                                                         (4.6)
 
-*Lagrange's formula.* From ϱ = f(t + σϱ) we get (1 - σf')∂_σϱ = f'ϱ and (1 - σf')∂_tϱ = f', so ∂_σϱ = ϱ ∂_tϱ. This implies for N ≥ 1, n ≥ 0
+*Lagrange's formula.* From ϱ = f(t + σϱ) we get (1 - σf')∂_σϱ = f'ϱ and (1 - σf')∂_tϱ = f', so ∂_σϱ = ϱ∂_tϱ. This implies for all N ≥ 1, n ≥ 0
 
-    ∂_σ^n (ϱ^N) = N/(n+N) ∂_t^n (ϱ^{n+N}):
+    ∂_σ^n (ϱ^N) = (N/(n+N)) ∂_t^n (ϱ^{n+N}).
 
-for n = 0 it is trivial, and if it holds for n, then ∂_σ^{n+1}ϱ^N = N/(n+N) ∂_t^n ((n+N)ϱ^{n+N-1} ϱ ∂_tϱ) = N ∂_t^n(ϱ^{n+N}∂_tϱ) = N/(n+N+1) ∂_t^{n+1} ϱ^{n+N+1}. At σ = 0, with N = d-1, we obtain ∂_s^n v(0,t) = μ_n/(n+d-1) · (d/dt)^n f(t)^{n+d-1}, that is
+For n = 0 this is trivial. If it holds for n, then ∂_σ^{n+1}(ϱ^N) = (N/(n+N)) ∂_t^n((n+N)ϱ^{n+N-1}·ϱ∂_tϱ) = N∂_t^n(ϱ^{n+N}∂_tϱ) = (N/(n+N+1)) ∂_t^{n+1}(ϱ^{n+N+1}). With N = d-1 and σ = 0 we obtain
+∂_s^n v(0,t) = (μ_n/(n+d-1)) (d/dt)^n f(t)^{n+d-1}, that is
 
-    [s^n t^j] v = μ_n · C(n+j,n)/(n+d-1) · [z^{n+j}] f(z)^{n+d-1}.                                              (4.7)
+    [s^n t^j] v = μ_n · C(n+j,n)/(n+d-1) · [z^{n+j}] f(z)^{n+d-1}.                                          (4.7)
 
-In particular ∂_t v(0,0) = 0 and ∂_t² v(0,0) = -R^{d-2}/A < 0. So for small s there is a unique critical point t(s) of v(s,·) near 0, and by (F3) it gives the global maximum:
+In particular ∂_t v(0,0) = 0 and ∂_t² v(0,0) = -B^{d-2}/A < 0. So for small s the function v(s,·) has a unique critical point t(s) near 0, and by (F3) it gives the global maximum over all t:
 
-    m(s) := max_t v(s,t) = v(s,t(s)).                                                                       (4.8)
+    m(s) := max_t v(s,t) = v(s,t(s)).                                                                   (4.8)
 
 The hypothesis on M is m_1(s) = m_2(s) for |s| < s_0.
 
 ### 4.5 The first odd order
 
-If s_n^{(1)} = s_n^{(2)} = 0 for all odd n, then by (P1) with q arbitrarily large all even coefficients agree, and (4.1) holds with σ = 1. Otherwise let q ≥ 3 be the smallest odd number such that s_q^{(1)} ≠ 0 or s_q^{(2)} ≠ 0. By (P1) there is an even polynomial S_E of degree ≤ 2q-2 with
+If s_n^{(1)} = s_n^{(2)} = 0 for all odd n, then all even coefficients agree by (P1) with arbitrarily large q, and (4.1) holds with σ = 1. Otherwise let q ≥ 3 be the smallest odd number with
+s_q^{(1)} ≠ 0 or s_q^{(2)} ≠ 0. By (P1) there is an even polynomial S_E of degree ≤ 2q-2, the same for i = 1, 2, such that
 
-    S_i(k) = S_E(k) + β_i k^q + (odd powers from k^{q+2} on) + O(k^{2q}),   β_i = s_q^{(i)},   i = 1, 2.
+    S_i(k) = S_E(k) + β_i k^q + (odd powers k^{q+2}, k^{q+4}, ...) + O(|k|^{2q}),   β_i := s_q^{(i)}.
 
-Let f_E be the critical value of S_E(k) - kz; it is even, and κ(z) := -f_E'(z), the critical point, is odd, κ(z) = z/A + O(z³). Lemma 3 with S = S_E, T = S_i - S_E, p = q (error O(|z|^{3q-4}), 3q-4 ≥ 2q-1) gives
+Let f_E(z) be the critical value of S_E(k) - kz and k_E(z) = -f_E'(z) the critical point. f_E is even, k_E is odd, k_E(z) = z/A + O(|z|³). We apply Lemma 3 with S = S_E, T = S_i - S_E and p = q; the error
+O(|z|^{3q-4}) is O(|z|^{2q-1}) since q ≥ 3. T(k_E(z)) is an odd function up to O(|z|^{2q}), and T'(k_E)²/(2S_E''(k_E)) = q²β_i² k_E^{2q-2}/(2A) + O(|z|^{2q}). So
 
-    f_i = f_E + o_i + ε_i z^{2q-2} + O(|z|^{2q-1}),   o_i odd,  o_i = α_i z^q + O(z^{q+2}),
-    α_i = β_i A^{-q},   ε_i = -q²β_i² A^{-(2q-2)}/(2A) = -(A/2) q² α_i²,                                        (4.9)
+    f_i = f_E + o_i + ε_i z^{2q-2} + O(|z|^{2q-1}),   o_i odd,   o_i = α_i z^q + O(|z|^{q+2}),
+    α_i = β_i A^{-q},   ε_i = -q²β_i² A^{-(2q-2)}/(2A) = -(A/2) q² α_i².                                  (4.9)
 
-because T(κ(z)) is odd up to O(z^{2q}), and T'(κ)²/(2S_E''(κ)) = q²β_i²κ^{2q-2}/(2A) + O(z^{2q}).
+We compute m_i(s) up to O(|s|^{2q-1}). By (4.9), for N ≥ 1, the odd coefficients of f_i^N of order < q vanish, [z^q] f_i^N = N B^{N-1} α_i, and the even coefficients of f_i^N of order ≤ 2q-2 are those of
+f_E^N, plus N B^{N-1} ε_i for the order 2q-2 (the terms quadratic in o_i have order ≥ 2q). So (4.7) gives
+ - [s^n t] v_i = 0 for n < q-1, and [s^{q-1} t] v_i = μ_{q-1} (q/(q+d-2)) (q+d-2) B^{q+d-3} α_i = q μ_{q-1} B^{q+d-3} α_i;
+ - [t²] v_i = -B^{d-2}/(2A);
+ - [s^n] v_i does not depend on i for n < 2q-2, and [s^{2q-2}] v_i = (a number that does not depend on i) + μ_{2q-2} B^{2q+d-4} ε_i.
 
-We compute m_i(s) up to O(|s|^{2q-1}). In (4.7), for even n: the odd coefficients of order < q of a power f_i^N vanish, [z^q] f_i^N = N R^{N-1} α_i, and the even coefficients of order ≤ 2q-2 of f_i^N are those of f_E^N, plus N R^{N-1} ε_i for the order 2q-2 (the terms quadratic in o_i have order ≥ 2q). So
+By the first item ∂_t v_i(s,0) = O(|s|^{q-1}), and ∂_t² v_i is bounded away from 0 near (0,0). So the critical point satisfies |t_i(s)| ≤ C|s|^{q-1}. For |t| ≤ C|s|^{q-1} every monomial s^n t^j with
+n + (q-1)j ≥ 2q-1 is O(|s|^{2q-1}), and so is the remainder O((|s|+|t|)^{2q-1}) of the Taylor polynomial of order 2q-2. The monomials with n + (q-1)j ≤ 2q-2 have j = 0, or j = 1 and n ≤ q-1, or j = 2 and
+n = 0. Hence with t = s^{q-1}τ, uniformly for |τ| ≤ C,
 
- - [s^n t] v_i = 0 for n < q-1, and [s^{q-1} t] v_i = μ_{q-1} (q/(q+d-2)) (q+d-2) R^{q+d-3} α_i = q μ_{q-1} R^{q+d-3} α_i;
- - [t²] v_i = -R^{d-2}/(2A);
- - [s^n] v_i does not depend on i for n < 2q-2, and [s^{2q-2}] v_i = (a number independent of i) + μ_{2q-2} R^{2q+d-4} ε_i.
+    v_i(s, s^{q-1}τ) = v_E(s) + s^{2q-2} [ q μ_{q-1} B^{q+d-3} α_i τ - (B^{d-2}/(2A)) τ² + μ_{2q-2} B^{2q+d-4} ε_i ] + O(|s|^{2q-1})
 
-By the first item ∂_t v_i(s,0) = O(|s|^{q-1}), and ∂_t² v_i is bounded away from 0 near (0,0), so the critical point satisfies t_i(s) = O(|s|^{q-1}). For |t| ≤ C|s|^{q-1} every monomial s^n t^j with n + (q-1)j ≥ 2q-1 is O(|s|^{2q-1}), and so is the remainder O((|s|+|t|)^{2q-1}) of the Taylor polynomial of
-order 2q-2. Hence with t = s^{q-1} τ, uniformly for |τ| ≤ C,
+with a polynomial v_E that does not depend on i. The quadratic function of τ has its maximum at τ = A q μ_{q-1} B^{q-1} α_i. In the same way ∂_t v_i(s,t) = q μ_{q-1} B^{q+d-3} α_i s^{q-1} - (B^{d-2}/A) t + O(|s|^q)
+for |t| ≤ C|s|^{q-1}. So
 
-    v_i(s, s^{q-1}τ) = v_E(s) + s^{2q-2} [ q μ_{q-1} R^{q+d-3} α_i τ - (R^{d-2}/(2A)) τ² + μ_{2q-2} R^{2q+d-4} ε_i ] + O(|s|^{2q-1})
+    t_i(s) = A q μ_{q-1} B^{q-1} α_i s^{q-1} + O(|s|^q),                                                  (4.10)
+    m_i(s) = v_E(s) + (A/2) q² B^{2q+d-4} α_i² (μ_{q-1}² - μ_{2q-2}) s^{2q-2} + O(|s|^{2q-1}).                (4.11)
 
-with a polynomial v_E that does not depend on i. The maximum over τ is at τ = A q μ_{q-1} R^{q-1} α_i. So
+By the Cauchy-Schwarz inequality μ_{q-1}² < μ_{2q-2}; the inequality is strict because <ω,ν>^{q-1} is not constant on S^{d-2}, d ≥ 3. So m_1 = m_2 implies α_1² = α_2², and by the choice of q both are not zero.
+If α_2 = -α_1, replace K_1 by -K_1, that is H_1(y) by H_1(-y). This changes neither M nor P nor the normalisation, and it corresponds to σ = -1 in (4.1). So we may assume from now on that
 
-    t_i(s) = A q μ_{q-1} R^{q-1} α_i s^{q-1} + O(|s|^q),                                                      (4.10)
-    m_i(s) = v_E(s) + (A/2) q² R^{2q+d-4} α_i² (μ_{q-1}² - μ_{2q-2}) s^{2q-2} + O(|s|^{2q-1}).                    (4.11)
+    s_q^{(1)} = s_q^{(2)} = β ≠ 0,   α_1 = α_2 = α := βA^{-q} ≠ 0,                                         (4.12)
 
-(For (4.10): ∂_t v_i(s,t) = q μ_{q-1} R^{q+d-3} α_i s^{q-1} - (R^{d-2}/A) t + O(|s|^q) for |t| ≤ C|s|^{q-1}.)
-
-By the Cauchy-Schwarz inequality μ_{q-1}² < μ_{2q-2}, strictly, because <ω,ν>^{q-1} is not constant on S^{d-2}, d ≥ 3. So m_1 = m_2 implies α_1² = α_2², and both are not zero. If α_2 = -α_1, replace K_1 by -K_1 (H_1(y) by H_1(-y)); this changes neither M nor P nor the normalisation, and the sign σ in (4.1) becomes -1. So from now on
-
-    s_q^{(1)} = s_q^{(2)} = β ≠ 0,   α := βA^{-q} ≠ 0.                                                        (4.12)
+and we have to prove (4.1) with σ = 1.
 
 ### 4.6 The higher odd orders
 
@@ -223,43 +257,48 @@ By the Cauchy-Schwarz inequality μ_{q-1}² < μ_{2q-2}, strictly, because <ω,�
 
 *Proof.* Let c = s_p^{(2)} - s_p^{(1)}. By (P2) the even coefficients agree up to the order p+q-2, so
 
-    T := S_2 - S_1 = c k^p + (odd powers from k^{p+2} on) + O(k^{p+q}).
+    T := S_2 - S_1 = c k^p + (odd powers k^{p+2}, k^{p+4}, ...) + O(|k|^{p+q}).
 
-Lemma 3 with S = S_1 gives f_2 - f_1 = T(k_1(z)) + O(|z|^{2p-2}), and 2p-2 ≥ p+q since p ≥ q+2. By (4.9) k_1(z) = -f_1'(z) = κ(z) - qα z^{q-1} + O(|z|^q) (note 2q-3 ≥ q). So
+Let k_1(z) be the critical point for S_1. Lemma 3 with S = S_1 gives f_2 - f_1 = T(k_1(z)) + O(|z|^{2p-2}), and 2p-2 ≥ p+q since p ≥ q+2. By (4.9), k_1(z) = -f_1'(z) = k_E(z) - qα z^{q-1} + O(|z|^q)
+(note that 2q-3 ≥ q). So
 
-    T(k_1(z)) = T(κ(z)) + T'(κ(z)) (k_1(z) - κ(z)) + O(|z|^{p-2+2(q-1)}),
+    T(k_1(z)) = T(k_E(z)) + T'(k_E(z)) (k_1(z) - k_E(z)) + O(|z|^{p-2+2(q-1)}),
 
-where T(κ(z)) is odd up to O(|z|^{p+q}), T'(κ(z)) = p c A^{-(p-1)} z^{p-1} + O(|z|^{p+1}), and p-2+2(q-1) ≥ p+q-1. With γ := cA^{-p} this is
+where T(k_E(z)) is odd up to O(|z|^{p+q}), T'(k_E(z)) = p c A^{-(p-1)} z^{p-1} + O(|z|^{p+1}), and p-2+2(q-1) ≥ p+q-1. With γ := cA^{-p} we get
 
-    f_2 - f_1 = D(z) + ε z^{p+q-2} + O(|z|^{p+q-1}),   D odd,  D = γz^p + O(z^{p+2}),   ε = -A p q α γ.          (4.13)
+    f_2 - f_1 = o_*(z) + ε z^{p+q-2} + O(|z|^{p+q-1}),   o_* odd,   o_* = γz^p + O(|z|^{p+2}),   ε = -A p q α γ.    (4.13)
 
-Let w = v_2 - v_1. We compute w(s,t) for |t| ≤ C|s|^{q-1} up to O(|s|^{p+q-1}). As before only the monomials s^n t^j with n even and n + (q-1)j ≤ p+q-2 matter. By (4.7) the coefficient of s^n t^j is μ_n C(n+j,n)/N · [z^{n+j}](f_2^N - f_1^N) with N = n+d-1, and
-f_2^N - f_1^N = (f_2-f_1) Σ_{l<N} f_2^l f_1^{N-1-l}, where the sum is N R^{N-1} + (even powers) + O(|z|^q) by (4.9). So the coefficients of f_2^N - f_1^N of order < p vanish, the coefficient of order p is N R^{N-1} γ, the even coefficients of order < p+q-2 vanish, and the one of order p+q-2 is N R^{N-1} ε
-(D times an odd part of order ≥ q has order ≥ p+q).
- - j = 0: only n = p+q-2 contributes, with μ_{p+q-2} R^{p+q+d-4} ε.
- - j = 1: n + 1 ≥ p and n ≤ p-1, so n = p-1, with p μ_{p-1} R^{p+d-3} γ.
+We compute v_2(s,t) - v_1(s,t) for |t| ≤ C|s|^{q-1} up to O(|s|^{p+q-1}). As before, only the monomials s^n t^j with n even and n + (q-1)j ≤ p+q-2 matter. By (4.7) their coefficients in v_2 - v_1 are
+μ_n (C(n+j,n)/N) [z^{n+j}](f_2^N - f_1^N) with N = n+d-1, and f_2^N - f_1^N = (f_2-f_1) Σ_{0≤l<N} f_2^l f_1^{N-1-l}, where the sum is N B^{N-1} + (even powers) + O(|z|^q) by (4.9). So for f_2^N - f_1^N
+the coefficients of order < p vanish, the coefficient of order p is N B^{N-1} γ, the even coefficients of order < p+q-2 vanish, and the coefficient of order p+q-2 is N B^{N-1} ε.
+ - j = 0: only n = p+q-2 contributes, with μ_{p+q-2} B^{p+q+d-4} ε.
+ - j = 1: n+1 ≥ p and n ≤ p-1, so only n = p-1 contributes, with p μ_{p-1} B^{p+d-3} γ.
  - j ≥ 2: n + j ≥ p and n + (q-1)j ≤ p+q-2 give (q-2)j ≤ q-2, which is impossible.
+
 Hence, uniformly for |t| ≤ C|s|^{q-1},
 
-    v_2(s,t) - v_1(s,t) = p μ_{p-1} R^{p+d-3} γ s^{p-1} t + μ_{p+q-2} R^{p+q+d-4} ε s^{p+q-2} + O(|s|^{p+q-1}).       (4.14)
+    v_2(s,t) - v_1(s,t) = p μ_{p-1} B^{p+d-3} γ s^{p-1} t + μ_{p+q-2} B^{p+q+d-4} ε s^{p+q-2} + O(|s|^{p+q-1}).     (4.14)
 
-Now m_2 - m_1 lies between v_2(s,t_1(s)) - v_1(s,t_1(s)) and v_2(s,t_2(s)) - v_1(s,t_2(s)), and by (4.10), (4.12) both t_i(s) are A q μ_{q-1} R^{q-1} α s^{q-1} + O(|s|^q). Inserting this and ε = -Apqαγ in (4.14) we get
+Since m_i(s) = v_i(s,t_i(s)) is the maximum of v_i(s,·), the number m_2(s) - m_1(s) lies between the values of (4.14) at t = t_1(s) and at t = t_2(s). By (4.10) and (4.12) both t_i(s) are equal to
+A q μ_{q-1} B^{q-1} α s^{q-1} + O(|s|^q). Inserting this and ε = -Apqαγ we get
 
-    m_2(s) - m_1(s) = A p q α γ R^{p+q+d-4} (μ_{p-1} μ_{q-1} - μ_{p+q-2}) s^{p+q-2} + O(|s|^{p+q-1}).               (4.15)
+    m_2(s) - m_1(s) = A p q α γ B^{p+q+d-4} (μ_{p-1} μ_{q-1} - μ_{p+q-2}) s^{p+q-2} + O(|s|^{p+q-1}).              (4.15)
 
-The bracket is negative: for independent ω, ω' with law μ and X = <ω,ν>, X' = <ω',ν>,
+The bracket is negative. Indeed, for independent ω, ω' with law μ, X = <ω,ν> and X' = <ω',ν>,
 
-    2 (μ_{p+q-2} - μ_{p-1} μ_{q-1}) = E (X^{p-1} - X'^{p-1})(X^{q-1} - X'^{q-1}) > 0,
+    2 (μ_{p+q-2} - μ_{p-1} μ_{q-1}) = 𝔼 [ (X^{p-1} - X'^{p-1})(X^{q-1} - X'^{q-1}) ] > 0   (𝔼 is the expectation),
 
 because p-1 and q-1 are even and positive, so both factors have the sign of X² - X'², and X² is not constant on S^{d-2}, d ≥ 3. Since m_1 = m_2 and Aα ≠ 0, we get γ = 0, that is c = 0. ∎
 
 ### 4.7 End of the proof
 
-By (4.12), the claim and induction on p, all odd coefficients of S_1 and S_2 agree; by (P2) with arbitrarily large p all even coefficients agree. This proves (4.1) (with the sign σ chosen in 4.5), hence the first part of Theorem 3.
+By (4.12), the claim and induction on p all odd coefficients of S_1 and S_2 agree. By (P2) with arbitrarily large p all even coefficients agree. This is (4.1), and the first part of Theorem 3 is proved.
 
-If h_{K_i} is real-analytic on S^{d-1}, then H_i(sin φ) = h_{K_i}(cos φ ω + sin φ e) is real-analytic in φ, so H_i is real-analytic on (-1,1). The function H_2(y) - H_1(σy) - by is real-analytic on (-1,1) and vanishes to infinite order at 0, so it is 0 on (-1,1), and on [-1,1] by continuity. By (F4), K_2 = σK_1 + be. ∎
+If h_{K_i} is real-analytic on S^{d-1}, then H_i(sin φ) = h_{K_i}(cos φ ω + sin φ e) is real-analytic in φ, so H_i is real-analytic on (-1,1). Then H_2(y) - H_1(σy) - by is real-analytic on (-1,1) and
+vanishes to infinite order at 0. So it is 0 on (-1,1), and on [-1,1] by continuity. By (F4), K_2 = σK_1 + be. ∎
 
-*Remark.* The conclusion "infinite order" cannot be improved to equality near the poles: the functions of the Fact are different and agree only on [-y_0,y_0]. The proof uses the values of M only in a neighbourhood of e, and the projections only through the Taylor series of (P) at y = 0.
+*Remarks.* The proof uses M only near e, and P only through the Taylor series of (P) at y = 0. "Infinite order" cannot be replaced by equality on [-1,1]: the functions of the Fact are different although
+they agree on [-y_0,y_0].
 
 ## 5. Theorem 4
 
@@ -267,206 +306,244 @@ We show the theorem with r_1 = 8 for every odd d ≥ 3.
 
 ### 5.1 The contradiction hypothesis
 
-Fix d odd and (C_k). Suppose that no δ > 0 has the property for r_1 = 8. Then for every n ≥ 2 there are smooth bodies of revolution K_{1,n}, K_{2,n} with functions H_{1,n}, H_{2,n} such that ‖H_{i,n} - 1‖_8 < 1/n, A, M and P are equal on S^{d-1}, the functions a_n = (H_{1,n})_o - (H_{2,n})_o and
-b_n = (H_{1,n})_o + (H_{2,n})_o satisfy ‖a_n‖_k ≤ C_k‖a_n‖_0 and ‖b_n‖_k ≤ C_k‖b_n‖_0 for all k, and K_{2,n} ≠ K_{1,n}, K_{2,n} ≠ -K_{1,n}. We derive a contradiction.
+Fix an odd d and (C_k), and suppose that no δ > 0 has the property for r_1 = 8. Then for every n ≥ 2 there are smooth bodies of revolution K_{1,n}, K_{2,n} with functions H_{1,n}, H_{2,n} such that
+ - ‖H_{i,n} - 1‖_8 < 1/n, and A, M and P of the two bodies are equal on S^{d-1};
+ - a_n := (H_{1,n})_o - (H_{2,n})_o and b_n := (H_{1,n})_o + (H_{2,n})_o satisfy ‖a_n‖_k ≤ C_k‖a_n‖_0 and ‖b_n‖_k ≤ C_k‖b_n‖_0 for all k;
+ - K_{2,n} ≠ K_{1,n} and K_{2,n} ≠ -K_{1,n}.
 
-Let g_{i,n} be the even part of H_{i,n} and E_n = g_{1,n} - g_{2,n}. The odd parts are (b_n + a_n)/2 for i = 1 and (b_n - a_n)/2 for i = 2. All of g_{i,n} - 1, a_n, b_n, E_n tend to 0 in C^8. Moreover
+We derive a contradiction. Let g_{i,n} be the even part of H_{i,n} and E_n := g_{1,n} - g_{2,n}. The odd parts are o_{1,n} = (b_n + a_n)/2 and o_{2,n} = (b_n - a_n)/2. All the functions g_{i,n} - 1, a_n, b_n, E_n tend
+to 0 in C^8. Moreover
 
-    K_{2,n} = K_{1,n} if and only if E_n = 0 and a_n = 0;   K_{2,n} = -K_{1,n} if and only if E_n = 0 and b_n = 0.     (5.1)
+    K_{2,n} = K_{1,n} if and only if E_n = 0 and a_n = 0;    K_{2,n} = -K_{1,n} if and only if E_n = 0 and b_n = 0.   (5.1)
 
 ### 5.2 The relation (P) controls E_n
 
-Write Df = f - yf' for a function f; D preserves parity. The even part of (DH)^{d-1} is Ψ(Dg, (Do)²) for H = g + o with even part g and odd part o, where Ψ(ξ,η) = Σ_{j ≥ 0} C(d-1,2j) ξ^{d-1-2j} η^j. So (P) is
+For H = g + o with g even and o odd, the even part of (H^♯)^{d-1} is Ψ(g^♯,(o^♯)²), where Ψ(ξ,ζ) = Σ_{j≥0} C(d-1,2j) ξ^{d-1-2j} ζ^j. So (P) says
 
-    Ψ(Dg_{1,n}, (Do_{1,n})²) = Ψ(Dg_{2,n}, (Do_{2,n})²).
+    Ψ(g_{1,n}^♯, (o_{1,n}^♯)²) = Ψ(g_{2,n}^♯, (o_{2,n}^♯)²).
 
-The difference of the second arguments is D(o_{1,n} - o_{2,n}) · D(o_{1,n} + o_{2,n}) = Da_n · Db_n. By the mean value formula 0 = Ψ_ξ^* · DE_n + Ψ_η^* · Da_n Db_n, where Ψ_ξ^*, Ψ_η^* are the averages of ∂_ξΨ, ∂_ηΨ over the segment between the two arguments. Since the arguments tend to (1,0) in C^7,
-Ψ_ξ^* -> d-1 and Ψ_η^* -> (d-1)(d-2)/2 in C^7. So for large n
+The difference of the first arguments is E_n^♯, and the difference of the second arguments is (o_{1,n} - o_{2,n})^♯ (o_{1,n} + o_{2,n})^♯ = a_n^♯ b_n^♯. Let Ψ_1, Ψ_2 be the averages of ∂_ξΨ and ∂_ζΨ over the segment between the
+two pairs of arguments. Then Ψ_1 E_n^♯ + Ψ_2 a_n^♯ b_n^♯ = 0. The arguments tend to (1,0) in C^7, so Ψ_1 -> d-1 and Ψ_2 -> (d-1)(d-2)/2 in C^7. Omitting finitely many n we have
 
-    DE_n = -Θ_n · Da_n · Db_n,   Θ_n -> (d-2)/2 in C^7[-1,1].                                                  (5.2)
+    E_n^♯ = -Θ_n a_n^♯ b_n^♯,   Θ_n -> (d-2)/2 in C^7[-1,1].                                                (5.2)
 
-*Inversion of D on even functions.* Let E ∈ C^∞ be even and F = DE. Then F is even, F(0) = E(0), and Q(y) := (F(y)-F(0))/y² = ∫_0^1 (1-τ)F''(τy) dτ is smooth and even. For y > 0 we have ((E - F(0))/y)' = -(F - F(0))/y² = -Q, and (E - E(0))/y -> E'(0) = 0 as y -> 0. Therefore
+*Inversion of ♯ on even functions.* Let E ∈ C^∞[-1,1] be even and F = E^♯ = E - yE'. Then F is even, F(0) = E(0), and Q(y) := (F(y)-F(0))/y² = ∫_0^1 (1-τ)F''(τy) dτ is smooth and even. For y > 0 we have
+((E - E(0))/y)' = -(F - F(0))/y² = -Q, and (E - E(0))/y -> E'(0) = 0 as y -> 0. Therefore
 
-    E(y) = F(0) - y² ∫_0^1 Q(yσ) dσ,   and   ‖E‖_k ≤ c_k ‖DE‖_{k+2}   for all k.                               (5.3)
+    E(y) = F(0) - y² ∫_0^1 Q(yσ) dσ,   and   ‖E‖_k ≤ c_k ‖E^♯‖_{k+2} for all k.                              (5.3)
 
-If a_n = 0 or b_n = 0 for some large n, then DE_n = 0, so E_n = 0, and K_{2,n} = ±K_{1,n} by (5.1), a contradiction. So
+If a_n = 0 or b_n = 0, then E_n^♯ = 0, so E_n = 0 and K_{2,n} = ±K_{1,n} by (5.1), a contradiction. So
 
-    s_n := ‖a_n‖_0 > 0,   t_n := ‖b_n‖_0 > 0,   s_n, t_n -> 0,
+    s_n := ‖a_n‖_0 > 0,   t_n := ‖b_n‖_0 > 0,   s_n -> 0,   t_n -> 0,
 
-and by (5.2), (5.3) and the hypothesis on the derivatives
+and by (5.3), (5.2) and the hypothesis on the derivatives, with c, c' independent of n,
 
-    ‖E_n‖_5 ≤ c ‖Da_n · Db_n‖_7 ≤ c' ‖a_n‖_8 ‖b_n‖_8 ≤ c' C_8² s_n t_n.                                       (5.4)
+    ‖E_n‖_5 ≤ c ‖a_n^♯ b_n^♯‖_7 ≤ c' ‖a_n‖_8 ‖b_n‖_8 ≤ c' C_8² s_n t_n.                                     (5.4)
 
 ### 5.3 Limits
 
-Put ā_n = a_n/s_n, b̄_n = b_n/t_n, Ē_n = E_n/(s_n t_n). For every k the sequences ‖ā_n‖_k and ‖b̄_n‖_k are bounded by C_k, and ‖Ē_n‖_5 is bounded. By the theorem of Arzelà and Ascoli and a diagonal sequence we may assume (passing to a subsequence)
+Put ā_n = a_n/s_n, b̄_n = b_n/t_n, Ē_n = E_n/(s_n t_n). Then ‖ā_n‖_k ≤ C_k and ‖b̄_n‖_k ≤ C_k for all k and n, and ‖Ē_n‖_5 is bounded. By the theorem of Arzelà and Ascoli and a diagonal choice we may assume,
+passing to a subsequence, that
 
-    ā_n -> ā, b̄_n -> b̄ in C^k[-1,1] for every k,   Ē_n -> Ē in C^4[-1,1].
+    ā_n -> ā and b̄_n -> b̄ in C^k[-1,1] for every k,    Ē_n -> Ē in C^4[-1,1].
 
-ā and b̄ are odd functions in C^∞[-1,1] with ‖ā‖_0 = ‖b̄‖_0 = 1, and Ē ∈ C^4 is even. Dividing (5.2) by s_n t_n and passing to the limit we get
+The functions ā, b̄ ∈ C^∞[-1,1] are odd and ‖ā‖_0 = ‖b̄‖_0 = 1; Ē ∈ C^4[-1,1] is even. Dividing (5.2) by s_n t_n and letting n -> ∞ we get
 
-    DĒ = -((d-2)/2) · Dā · Db̄.                                                                              (5.5)
+    Ē^♯ = -((d-2)/2) ā^♯ b̄^♯.                                                                          (5.5)
 
 ### 5.4 The family of bodies
 
 For p = (s,t,λ) ∈ R³ put
 
-    H_n(y;p) = g_{2,n}(y) + λĒ_n(y) + s ā_n(y) + t b̄_n(y),    H_∞(y;p) = 1 + λĒ(y) + s ā(y) + t b̄(y).
+    H_n(y;p) = g_{2,n}(y) + λĒ_n(y) + sā_n(y) + tb̄_n(y),    H_∞(y;p) = 1 + λĒ(y) + sā(y) + tb̄(y).
 
-Since g_{1,n} = g_{2,n} + s_n t_n Ē_n, we have H_{1,n} = H_n(·;p_n') and H_{2,n} = H_n(·;p_n'') with p_n' = (s_n/2, t_n/2, s_n t_n) and p_n'' = (-s_n/2, t_n/2, 0). For every bounded set of p, H_n -> H_∞ in C^4 with respect to (y,p), and H_∞(·;0) = 1.
+Since g_{1,n} = g_{2,n} + s_n t_n Ē_n, we have H_{1,n} = H_n(·;p_n') and H_{2,n} = H_n(·;p_n'') with
 
-**Lemma 4.** There are η > 0 and n_0 such that for p ∈ Q := [-η,η]³ and n_0 ≤ n ≤ ∞ the function H_n(·;p) is the function of a convex body K_n(p) with 0 in its interior, and for every u ∈ S^{d-1} the functions p -> A_{K_n(p)}(u) and p -> M_{K_n(p)}(u) are in C²(Q) and converge in C²(Q), as n -> ∞, to the functions
-with n = ∞.
+    p_n' = (s_n/2, t_n/2, s_n t_n) -> 0,    p_n'' = (-s_n/2, t_n/2, 0) -> 0.
 
-*Proof.* We use repeatedly that solutions of equations with a non-degenerate derivative depend on the data continuously in C^j (implicit function theorem), and we take η small and n_0 large when necessary. Let h_n(v;p) = H_n(<v,e>;p); h_n -> h_∞ in C^4(S^{d-1} × Q), and h_∞(·;0) = 1. So h_n(·;p) is C²-close to 1, and it is the support function
-of a convex body near the unit ball whose boundary is the image of X_n(v;p) = h_n v + ∇_S h_n, X_n -> X_∞ in C³(S^{d-1} × Q), X_∞(v;0) = v.
+On bounded sets of p, H_n -> H_∞ in C^4 with respect to (y,p), and H_∞(·;0) = 1.
 
-*(i) Radial functions.* N_n(·;p) = X_n/|X_n| is C²-close to the identity of S^{d-1}, so it is a diffeomorphism. By the inverse function theorem for (v,p) -> (N_n(v;p),p) the inverse maps are of class C³ in (v,p) and converge in C³. So the radial functions ρ_n(w;p) = |X_n(N_n(·;p)^{-1}(w);p)| are of class C³ and converge in C³(S^{d-1} × Q). Hence
-A_{K_n(p)}(u) = (1/(d-1)) ∫_{S^{d-1} ∩ u^⊥} ρ_n(θ;p)^{d-1} dθ is of class C³ and converges in C³(Q).
+**Lemma 4.** There are η > 0 and n_0 such that for p ∈ 𝒬 := [-η,η]³ and n_0 ≤ n ≤ ∞ the function H_n(·;p) is the function of a convex body K_n(p) with 0 in its interior, and for every u ∈ S^{d-1} the functions
+p -> A_{K_n(p)}(u) and p -> M_{K_n(p)}(u) belong to C²(𝒬) and converge in C²(𝒬), as n -> ∞, to the functions for n = ∞.
 
-*(ii) Sections.* Let |τ| ≤ 1/2 and θ ∈ S^{d-1} ∩ u^⊥. The boundary of the section K_n(p) ∩ (u^⊥ + τu) in the direction θ from the point τu is τu + rθ, where r > 0 solves |τu + rθ| = ρ_n((τu + rθ)/|τu + rθ|;p). For ρ = 1 the difference of the two sides is (τ²+r²)^{1/2} - 1; on [1/2,2] its derivative in r is ≥ 2^{-1/2}, it is negative at r = 1/2 and positive at
-r = 2. So for ρ_n(·;p) which is C¹-close to 1 there is a unique solution r = r_n(θ;τ,p), it lies in (1/2,2), and it is of class C³ in (θ,τ,p) and converges in C³. The same holds for the volume V_n(τ,p) = (1/(d-1)) ∫ r_n(θ;τ,p)^{d-1} dθ of the section on [-1/2,1/2] × Q.
+*Proof.* We use that the solution of an equation with an invertible derivative depends on the data continuously in C^j (implicit function theorem), and we decrease η and increase n_0 when necessary. Let
+h_n(v;p) = H_n(<v,e>;p). Then h_n -> h_∞ in C^4(S^{d-1}×𝒬) and h_∞(·;0) = 1. So h_n(·;p) is C²-close to 1, and by 1.1 it is the support function of a convex body near the unit ball. Its boundary is the
+image of X_n(v;p) = h_n v + ∇_S h_n, and X_n -> X_∞ in C³(S^{d-1}×𝒬), X_∞(v;0) = v.
 
-*(iii) The maximal section.* For the unit ball V(τ) = κ_{d-1}(1-τ²)^{(d-1)/2}, V'(0) = 0, V''(0) = -(d-1)κ_{d-1}. Choose τ_1 ∈ (0,1/2] and c > 0 with V'' ≤ -2c on [-τ_1,τ_1]. Then ∂_τ²V_n ≤ -c on [-τ_1,τ_1] × Q and ∂_τV_n(-τ_1,p) > 0 > ∂_τV_n(τ_1,p). So ∂_τV_n(·,p) has exactly one zero τ_n(p) in [-τ_1,τ_1], τ_n ∈ C²(Q), and
-τ_n -> τ_∞ in C²(Q), since ∂_τV_n ∈ C² converges in C². By (F3) M_{K_n(p)}(u) = V_n(τ_n(p),p). This is a function in C²(Q) which converges in C²(Q). ∎
+*(i) Radial functions.* N_n(·;p) = X_n/|X_n| is C²-close to the identity of S^{d-1}, so it is a diffeomorphism of S^{d-1}. By the inverse function theorem for (v,p) -> (N_n(v;p),p) the inverse maps are of
+class C³ in (v,p) and converge in C³. So the radial functions ρ_n(w;p) = |X_n(N_n(·;p)^{-1}(w);p)| are of class C³ and converge in C³(S^{d-1}×𝒬). The same holds for
+A_{K_n(p)}(u) = (1/(d-1)) ∫_{S^{d-1}∩u^⊥} ρ_n(θ;p)^{d-1} dθ as a function of p.
 
-Fix u ∈ S^{d-1} and let Φ_n(p), n ≤ ∞, be one of the two functions of Lemma 4. The odd parts change their sign if (s,t) is replaced by (-s,-t), so K_n(-s,-t,λ) = -K_n(s,t,λ), and by (F4)
+*(ii) Sections.* Let |τ| ≤ 1/2 and θ ∈ S^{d-1} ∩ u^⊥. The boundary point of the section K_n(p) ∩ (u^⊥ + τu) in the direction θ from τu is τu + rθ, where r > 0 solves
+|τu + rθ| = ρ_n((τu + rθ)/|τu + rθ|;p). For ρ = 1 the difference of the two sides is (τ²+r²)^{1/2} - 1: negative at r = 1/2, positive at r = 2, with a derivative ≥ 2^{-1/2} on [1/2,2]. Since ρ_n(·;p) is C¹-close to 1,
+there is a unique solution r = r_n(θ;τ,p); it lies in (1/2,2), it is of class C³ in (θ,τ,p) and converges in C³. The same holds for the volume of the section V_n(τ,p) = (1/(d-1)) ∫ r_n(θ;τ,p)^{d-1} dθ on
+[-1/2,1/2]×𝒬.
 
-    Φ_n(-s,-t,λ) = Φ_n(s,t,λ).                                                                               (5.6)
+*(iii) The maximal section.* For the unit ball V(τ) = κ_{d-1}(1-τ²)^{(d-1)/2}, V'(0) = 0, V''(0) = -(d-1)κ_{d-1} < 0. Choose τ_1 ∈ (0,1/2] and c > 0 with V'' ≤ -2c on [-τ_1,τ_1]. Then ∂_τ²V_n ≤ -c on [-τ_1,τ_1]×𝒬 and
+∂_τV_n(-τ_1,p) > 0 > ∂_τV_n(τ_1,p). So ∂_τV_n(·,p) has exactly one zero τ_n(p) in [-τ_1,τ_1]. Since ∂_τV_n is of class C² and converges in C², the same holds for τ_n on 𝒬. By (F3), M_{K_n(p)}(u) = V_n(τ_n(p),p). This
+function of p is of class C² and converges in C²(𝒬). ∎
 
-The hypothesis is Φ_n(p_n') = Φ_n(p_n'') for all large n. We expand:
+Fix u ∈ S^{d-1} and let Φ_n(p), n_0 ≤ n ≤ ∞, be one of the two functions of Lemma 4. If (s,t) is replaced by (-s,-t), the odd part of H_n(·;p) changes its sign, so K_n(-s,-t,λ) = -K_n(s,t,λ), and by (F4)
 
-    Φ_n(s_n/2,t_n/2,s_n t_n) - Φ_n(s_n/2,t_n/2,0) = s_n t_n (∂_λΦ_∞(0) + o(1))
+    Φ_n(-s,-t,λ) = Φ_n(s,t,λ).                                                                          (5.6)
 
-by the mean value theorem and the convergence in C¹. Let D_n(s,t) = Φ_n(s,t,0) - Φ_n(-s,t,0). Then D_n(0,t) = 0, and D_n(s,0) = 0 by (5.6). So
+The hypothesis is Φ_n(p_n') = Φ_n(p_n''). By the mean value theorem and the convergence in C¹(𝒬)
 
-    D_n(s_n/2,t_n/2) = ∫_0^{s_n/2} ∫_0^{t_n/2} [ (∂_s∂_tΦ_n)(s',t',0) + (∂_s∂_tΦ_n)(-s',t',0) ] dt' ds' = s_n t_n ( (1/2) ∂_s∂_tΦ_∞(0) + o(1) )
+    Φ_n(s_n/2, t_n/2, s_n t_n) - Φ_n(s_n/2, t_n/2, 0) = s_n t_n (∂_λΦ_∞(0) + o(1)).
 
-by the convergence in C². The sum of the two differences is Φ_n(p_n') - Φ_n(p_n'') = 0. Dividing by s_n t_n and letting n -> ∞ we obtain for every u and for both functions Φ = A(u), M(u):
+Let Δ_n(s,t) = Φ_n(s,t,0) - Φ_n(-s,t,0). Then Δ_n(0,t) = 0, and Δ_n(s,0) = 0 by (5.6). So by the convergence in C²(𝒬)
 
-    ∂_λΦ_∞(0) + (1/2) ∂_s∂_tΦ_∞(0) = 0.                                                                       (5.7)
+    Δ_n(s_n/2, t_n/2) = ∫_0^{s_n/2} ∫_0^{t_n/2} [ (∂_s∂_tΦ_n)(s',t',0) + (∂_s∂_tΦ_n)(-s',t',0) ] dt' ds' = s_n t_n ( (1/2) ∂_s∂_tΦ_∞(0) + o(1) ).
+
+The sum of the two left sides is Φ_n(p_n') - Φ_n(p_n'') = 0. Dividing by s_n t_n > 0 and letting n -> ∞ we obtain, for every u and for both functions A(u) and M(u) of the family K_∞(p),
+
+    ∂_λΦ_∞(0) + (1/2) ∂_s∂_tΦ_∞(0) = 0.                                                                  (5.7)
 
 ### 5.5 The derivatives at the ball
 
-*Central sections.* Let g = λĒ + sā + tb̄, considered as the function g(<v,e>) on S^{d-1}. For h = 1 + g we have X = (1+g)v + ∇_S g, |X| = 1 + g + |∇_S g|²/2 + O(|p|³), and w = X/|X| = v + ∇_S g(v) + O(|p|²), so g(v) = g(w) - |∇_S g(w)|² + O(|p|³). So the radial function is
+*Central sections.* Let g = λĒ + sā + tb̄, also considered as the function g(<v,e>) on S^{d-1}. For the support function 1 + g we have X = (1+g)v + ∇_S g, |X| = 1 + g + |∇_S g|²/2 + O(|p|³), and
+w = X/|X| = v + ∇_S g(v) + O(|p|²), so g(v) = g(w) - |∇_S g(w)|² + O(|p|³). So the radial function is
 
-    ρ(w) = 1 + g(w) - |∇_S g(w)|²/2 + O(|p|³)   uniformly in w,
+    ρ(w) = 1 + g(w) - |∇_S g(w)|²/2 + O(|p|³),   uniformly in w,
 
-and
+and A(u) = (1/(d-1)) ∫ ρ^{d-1} = κ_{d-1} + ∫_{S^{d-1}∩u^⊥} [ g - |∇_S g|²/2 + ((d-2)/2) g² ] dθ + O(|p|³). Here ∇_S is the full gradient on S^{d-1}, so <∇_S ā, ∇_S b̄> = (1-y²) ā'(y) b̄'(y) with y = <θ,e>. Hence
 
-    A(u) = κ_{d-1} + ∫_{S^{d-1} ∩ u^⊥} [ g - |∇_S g|²/2 + ((d-2)/2) g² ] dθ + O(|p|³).
+    ∂_λA(0) = ∫ Ē dθ,    ∂_s∂_tA(0) = ∫ [ (d-2) āb̄ - (1-y²) ā'b̄' ] dθ,                                       (5.8)
 
-Since <∇_S ā, ∇_S b̄> = (1-y²) ā'(y) b̄'(y) (the full gradient on S^{d-1}, y = <θ,e>), we get
+where the integrals are over S^{d-1} ∩ u^⊥ and the argument is y = <θ,e>. By (5.7) the integral of Ē + ((d-2)/2)āb̄ - ((1-y²)/2)ā'b̄' over S^{d-1} ∩ u^⊥ is 0 for every u. This is a continuous even function of <θ,e>,
+so by (F2)
 
-    ∂_λA(0) = ∫ Ē dθ,    ∂_s∂_tA(0) = ∫ [ (d-2) āb̄ - (1-y²) ā'b̄' ] dθ,                                         (5.8)
+    Ē = -((d-2)/2) āb̄ + ((1-y²)/2) ā'b̄'   on [-1,1].                                                     (5.9)
 
-the integrals being over S^{d-1} ∩ u^⊥ with the argument y = <θ,e>. By (5.7) the function Ē + ((d-2)/2)āb̄ - ((1-y²)/2)ā'b̄' of <v,e>, which is continuous and even, has the integral 0 over S^{d-1} ∩ u^⊥ for every u. By (F2)
+*Maximal sections.* Write V(τ,p) = V_∞(τ,p) and τ(p) = τ_∞(p), so M = V(τ(p),p), A = V(0,p), τ(0) = 0. Since ∂_τV(τ(p),p) = 0, we get ∂_λM(0) = ∂_λA(0), ∂_tτ(0) = -∂_τ∂_tV/∂_τ²V, and
 
-    Ē = -((d-2)/2) āb̄ + ((1-y²)/2) ā'b̄'   on [-1,1].                                                          (5.9)
+    ∂_s∂_tM(0) = ∂_s∂_tA(0) - (∂_τ∂_sV)(∂_τ∂_tV)/∂_τ²V   at (0,0),    ∂_τ²V(0,0) = -(d-1)κ_{d-1}.
 
-*Maximal sections.* Let V(τ,p) = V_∞(τ,p), so M = V(τ_∞(p),p), A = V(0,p). Since ∂_τV(0,0) = 0, we have ∂_λM(0) = ∂_λA(0) and, by differentiation of ∂_τV(τ_∞(p),p) = 0,
+For p = (s,0,0) differentiate |τu + rθ| = 1 + sā(<w,e>) + O(s²), w = (τu+rθ)/|τu+rθ|, at s = 0, where r = (1-τ²)^{1/2}: r∂_s r = ā(<τu + rθ,e>). So
+∂_sV(τ,0) = ∫ r^{d-2} ∂_s r dθ = (1-τ²)^{(d-3)/2} ∫ ā(<τu + (1-τ²)^{1/2}θ, e>) dθ, and therefore
 
-    ∂_s∂_tM(0) = ∂_s∂_tA(0) - ∂_τ∂_sV · ∂_τ∂_tV / ∂_τ²V   at (0,0),    ∂_τ²V(0,0) = -(d-1)κ_{d-1}.
+    ∂_τ∂_sV(0,0) = Lā(u) := <u,e> ∫_{S^{d-1}∩u^⊥} ā'(<θ,e>) dθ,    ∂_τ∂_tV(0,0) = Lb̄(u).                      (5.10)
 
-For p = (s,0,0) differentiate |τu + rθ| = 1 + sā + O(s²) at s = 0, where r = (1-τ²)^{1/2}: r ∂_s r = ā(<τu + rθ,e>). So ∂_sV(τ,0) = ∫ r^{d-2} ∂_s r dθ = (1-τ²)^{(d-3)/2} ∫ ā(<τu + (1-τ²)^{1/2}θ, e>) dθ, and
+So (5.7) for M minus (5.7) for A is Lā(u)Lb̄(u)/(2(d-1)κ_{d-1}) = 0, that is
 
-    ∂_τ∂_sV(0,0) = Lā(u) := <u,e> ∫_{S^{d-1} ∩ u^⊥} ā'(<θ,e>) dθ,    ∂_τ∂_tV(0,0) = Lb̄(u).                        (5.10)
+    Lā(u) · Lb̄(u) = 0   for all u ∈ S^{d-1}.                                                              (5.11)
 
-So (5.7) for M minus (5.7) for A is Lā(u) Lb̄(u) / (2(d-1)κ_{d-1}) = 0, that is
-
-    Lā(u) · Lb̄(u) = 0   for all u ∈ S^{d-1}.                                                                  (5.11)
-
-Let r = (1-<u,e>²)^{1/2} ∈ (0,1). For θ ∈ S^{d-1} ∩ u^⊥ we have <θ,e> = r<θ,e'> with a unit vector e' ∈ u^⊥, and since ā' is even,
+Let r = (1-<u,e>²)^{1/2} ∈ (0,1), so <u,e> ≠ 0. For θ ∈ S^{d-1} ∩ u^⊥ we have <θ,e> = r<θ,e'> with a unit vector e' ∈ u^⊥, and ā' is even. So
 
     ∫ ā'(<θ,e>) dθ = 2|S^{d-3}| ∫_0^1 ā'(rη)(1-η²)^{(d-4)/2} dη = 2|S^{d-3}| r^{-(d-3)} Λā'(r),
-    Λφ(r) := ∫_0^r φ(y)(r²-y²)^{(d-4)/2} dy,    φ ∈ C[0,1],  0 < r ≤ 1.                                          (5.12)
+    Λφ(r) := ∫_0^r φ(y)(r²-y²)^{(d-4)/2} dy = r^{d-3} ∫_0^1 φ(rη)(1-η²)^{(d-4)/2} dη,   φ ∈ C[0,1],  0 < r ≤ 1.   (5.12)
 
-(For d = 3 this is the measure 2(1-η²)^{-1/2}dη on the circle, and |S^0| = 2.) Λφ is continuous on (0,1] because Λφ(r) = r^{d-3} ∫_0^1 φ(rη)(1-η²)^{(d-4)/2}dη. So (5.11) gives
+(For d = 3 the measure is 2(1-η²)^{-1/2}dη on the circle, in accordance with |S^0| = 2.) By the second formula Λφ is continuous on (0,1] and bounded. So (5.11), and continuity at r = 1, give
 
-    Λā'(r) · Λb̄'(r) = 0   for 0 < r ≤ 1.                                                                      (5.13)
+    Λā'(r) · Λb̄'(r) = 0   for 0 < r ≤ 1.                                                                  (5.13)
 
 ### 5.6 ā'b̄' = 0
 
-Let ψ = ā'b̄' ∈ C^∞[-1,1]. Insert (5.9) in (5.5). With E = -((d-2)/2)ab + ((1-y²)/2)ψ, ψ = a'b', one has
+Let ψ = ā'b̄' ∈ C^∞[-1,1]. For E = -((d-2)/2)ab + ((1-y²)/2)a'b' and ψ = a'b' one computes
 
-    E - yE' = -((d-2)/2)(ab - y(ab)') + ((1-y²)/2)ψ + y²ψ - (y(1-y²)/2)ψ',      (a-ya')(b-yb') = ab - y(ab)' + y²ψ,
+    E - yE' = -((d-2)/2)(ab - y(ab)') + ((1-y²)/2)ψ + y²ψ - (y(1-y²)/2)ψ',      a^♯ b^♯ = ab - y(ab)' + y²ψ.
 
-so (5.5) becomes
+So the insertion of (5.9) in (5.5) gives
 
-    (1 + (d-1)y²) ψ = y(1-y²) ψ'.                                                                             (5.14)
+    (1 + (d-1)y²) ψ = y(1-y²) ψ'   on [-1,1].                                                             (5.14)
 
-On (0,1) this is ψ'/ψ = 1/y + dy/(1-y²), a linear equation of first order; its solutions are ψ = C y (1-y²)^{-d/2}. Since ψ is bounded near y = 1, C = 0. So ψ = 0 on [0,1], and ψ is even:
+On (0,1) this is the linear equation ψ' = (1/y + dy/(1-y²))ψ, whose solutions are ψ = Cy(1-y²)^{-d/2}. Since ψ is bounded near y = 1, C = 0. So ψ = 0 on [0,1], and ψ is even. Hence
 
-    ā'(y) b̄'(y) = 0   on [-1,1].                                                                              (5.15)
+    ā'(y) b̄'(y) = 0   on [-1,1].                                                                         (5.15)
 
-### 5.7 The transform Λ for odd d
+### 5.7 The transform Λ for odd d, and disjoint supports
 
-Let d be odd, m = (d-3)/2 ∈ {0,1,2,...}, and κ = (d-4)/2 = m - 1/2 (this κ is a number, not the function of Section 4).
+Let d be odd, m = (d-3)/2 ∈ {0,1,2,...} and χ = (d-4)/2 = m - 1/2, so that Λφ(r) = ∫_0^r φ(y)(r²-y²)^χ dy.
 
 **Lemma 5.** Let 0 ≤ p < q ≤ 1 and φ ∈ C[0,1].
- (1) If φ = 0 on (p,q), then Λφ is real-analytic on (p,q); if moreover Λφ vanishes on a non-empty open subinterval of (p,q), then φ = 0 on [0,q).
+ (1) If φ = 0 on (p,q), then Λφ is real-analytic on (p,q). If moreover Λφ = 0 on a non-empty open subinterval of (p,q), then φ = 0 on [0,q).
  (2) If Λφ = 0 on (p,q), then φ coincides on (p,q) with a function that is real-analytic on (p,∞).
- (3) If Λφ = 0 on (p,q) and φ = 0 on [0,p], then φ = 0 on [0,q).
+ (3) If Λφ = 0 on (p,q) and φ = 0 on [0,p) (no condition if p = 0), then φ = 0 on [0,q).
 
-*Proof.* (1) For p = 0 the assumption already gives φ = 0 on [0,q) by continuity, and Λφ = 0 on (0,q). Let p > 0. For r ∈ (p,q), Λφ(r) = Z(r) := ∫_0^p φ(y)(r²-y²)^κ dy. For complex r with Re r > p and 0 ≤ y ≤ p the number r²-y² is not in (-∞,0], so Z is holomorphic in {Re r > p}. If Z vanishes on an open interval, Z = 0 on (p,∞). For r ≥ 2p the binomial series
-converges uniformly in y ∈ [0,p] and
+*Proof.* (1) If p = 0, then φ = 0 on [0,q) by continuity and Λφ = 0 on (0,q). Let p > 0. For r ∈ (p,q) we have Λφ(r) = Z(r) := ∫_0^p φ(y)(r²-y²)^χ dy. If Re r > p and 0 ≤ y ≤ p, then r²-y² is not in (-∞,0]. So Z is
+holomorphic in {Re r > p}, and this gives the first statement. If Z = 0 on an open interval, then Z = 0 on (p,∞). For r ≥ 2p the binomial series converges uniformly in y ∈ [0,p], and
 
-    0 = r^{-2κ} Z(r) = Σ_{j≥0} (-1)^j C(κ,j) r^{-2j} ∫_0^p φ(y) y^{2j} dy.
+    0 = r^{-2χ} Z(r) = Σ_{j≥0} (-1)^j C(χ,j) r^{-2j} ∫_0^p φ(y) y^{2j} dy.
 
-This is a power series in r^{-2}, so all its coefficients vanish. Since κ is not a non-negative integer, C(κ,j) = κ(κ-1)···(κ-j+1)/j! ≠ 0 for all j. So ∫_0^p φ(y) y^{2j} dy = 0 for all j ≥ 0. The polynomials in y² are dense in C[0,p] (Weierstrass), so φ = 0 on [0,p].
+This is a power series in r^{-2} that vanishes for all r ≥ 2p, so all its coefficients vanish. Since χ is not a non-negative integer, C(χ,j) = χ(χ-1)···(χ-j+1)/j! ≠ 0 for all j. So ∫_0^p φ(y)y^{2j}dy = 0 for all j ≥ 0. The
+polynomials in y² are dense in C[0,p] (Weierstrass), so φ = 0 on [0,p].
 
-(2) Put φ_1(Y) = φ(Y^{1/2})/(2Y^{1/2}), 0 < Y ≤ 1, an integrable function, continuous on (0,1], and J(T) = Λφ(T^{1/2}) = ∫_0^T φ_1(Y)(T-Y)^{m-1/2} dY; J is bounded and continuous on (0,1] by the formula after (5.12). For 0 < S ≤ 1 Fubini's theorem and the Beta integral give
+(2) Put φ_1(Y) = φ(Y^{1/2})/(2Y^{1/2}) for 0 < Y ≤ 1; it is integrable, and continuous on (0,1]. Let J(T) = Λφ(T^{1/2}) = ∫_0^T φ_1(Y)(T-Y)^{m-1/2} dY; it is bounded and continuous on (0,1]. For 0 < S ≤ 1 Fubini's theorem
+and the Beta integral ∫_Y^S (T-Y)^{m-1/2}(S-T)^{-1/2} dT = B_m (S-Y)^m, B_m > 0, give
 
-    ∫_0^S J(T)(S-T)^{-1/2} dT = B(m+1/2,1/2) ∫_0^S φ_1(Y)(S-Y)^m dY.
+    ∫_0^S J(T)(S-T)^{-1/2} dT = B_m ∫_0^S φ_1(Y)(S-Y)^m dY.
 
-Let S ∈ (p²,q²). Since J = 0 on (p²,q²), the left side is I(S) := ∫_0^{p²} J(T)(S-T)^{-1/2} dT, which is holomorphic for Re S > p². Differentiating m+1 times we get φ_1(S) = I^{(m+1)}(S)/(m! B(m+1/2,1/2)) on (p²,q²). So φ(y) = 2y φ_1(y²) coincides on (p,q) with a function that is real-analytic on (p,∞).
+Let S ∈ (p²,q²). Since J = 0 on (p²,q²), the left side is I(S) := ∫_0^{p²} J(T)(S-T)^{-1/2} dT, which is holomorphic for Re S > p². We differentiate m+1 times and get φ_1(S) = I^{(m+1)}(S)/(m! B_m) on (p²,q²). So
+φ(y) = 2yφ_1(y²) coincides on (p,q) with a function that is real-analytic on (p,∞).
 
-(3) Under this assumption J(T) = 0 for T ≤ p² as well, so I = 0, φ_1 = 0 on (p²,q²), φ = 0 on (p,q), and φ(q') = 0 for q' < q. ∎
+(3) Now also J(T) = 0 for T ≤ p². So I = 0, φ_1 = 0 on (p²,q²), φ = 0 on (p,q), and φ = 0 on [0,q) by the assumption and continuity. ∎
 
 **Lemma 6.** Let α, β ∈ C^∞[0,1], αβ = 0 on [0,1] and Λα · Λβ = 0 on (0,1]. Then α = 0 or β = 0.
 
-*Proof.* Suppose that both are not identically 0. We call an interval (p,q) ⊂ (0,1) an *α-gap* if α = 0 on (p,q), (p,q) is maximal with this property among the open subintervals of (0,1), and α is not identically 0 on [0,p]. By continuity then p > 0. A *β-gap* is defined in the same way.
+*Proof.* Suppose that α and β are both not identically 0. An open interval (p,q) ⊂ (0,1) is called an *α-gap* if α = 0 on (p,q), (p,q) is maximal with this property among the open subintervals of (0,1), and α is not identically 0
+on [0,p]. Then p > 0 by continuity. A *β-gap* is defined in the same way.
 
-*Step 1. Let (p,q) be an α-gap such that β is not identically 0 on (p,q). Then Λβ = 0 on (p,q), and q = 1.* By Lemma 5 (1) Λα is real-analytic on (p,q) and does not vanish on an open subinterval (otherwise α = 0 on [0,p]). So its zeros in (p,q) are isolated, Λβ = 0 on a dense subset of (p,q), and Λβ = 0 on (p,q) by continuity. By Lemma 5 (2) β coincides on (p,q) with a
-real-analytic function β̃ on (p,∞), and β̃ is not identically 0. Suppose q < 1. Since (p,q) is maximal, there are points y_n > q, y_n -> q, with α(y_n) ≠ 0. Then β = 0 in a neighbourhood of y_n, so β^{(j)}(y_n) = 0 for all j, and β^{(j)}(q) = 0 for all j since β ∈ C^∞. But β̃^{(j)}(q) = lim_{y↑q} β^{(j)}(y) = β^{(j)}(q) = 0 for all j, and β̃ is analytic at q, so β̃ = 0, a contradiction. So q = 1.
+*Step 1. Let (p,q) be an α-gap on which β is not identically 0. Then Λβ = 0 on (p,q), and q = 1.* By Lemma 5 (1) Λα is real-analytic on (p,q) and does not vanish on any open subinterval, because α is not identically 0 on [0,p].
+So the zeros of Λα in (p,q) are isolated, Λβ = 0 on a dense subset of (p,q), and Λβ = 0 on (p,q) by continuity. By Lemma 5 (2) β coincides on (p,q) with a function β̃ that is real-analytic on (p,∞), and β̃ is not identically 0.
+Suppose q < 1. Since (p,q) is maximal, there are points y_n > q, y_n -> q, with α(y_n) ≠ 0. Then β = 0 in a neighbourhood of y_n, so β^{(j)}(y_n) = 0 for all j ≥ 0, and β^{(j)}(q) = 0 for all j since β ∈ C^∞. But then
+β̃^{(j)}(q) = lim_{y↑q} β^{(j)}(y) = β^{(j)}(q) = 0 for all j, and β̃ is analytic at q, so β̃ = 0, a contradiction. So q = 1.
 
-*Step 2. After an exchange of α and β, if necessary, there is an α-gap (p,q) and a point y_2 ∈ (p,q) with β(y_2) ≠ 0.* By continuity there are y_1, y_2 ∈ (0,1) with α(y_1) ≠ 0, β(y_2) ≠ 0; y_1 ≠ y_2 since αβ = 0. Exchanging α and β we may assume y_1 < y_2. Since β ≠ 0 near y_2, α = 0 near y_2. Let (p,q) be the maximal open interval in (0,1) which contains y_2 and on which α = 0. Then p ≥ y_1,
-and α is not identically 0 on [0,p].
+*Step 2. After an exchange of α and β, if necessary, there is an α-gap (p,q) and a point y_2 ∈ (p,q) with β(y_2) ≠ 0.* By continuity there are y_1, y_2 ∈ (0,1) with α(y_1) ≠ 0 and β(y_2) ≠ 0, and y_1 ≠ y_2 since αβ = 0. Exchanging α and β
+we may assume y_1 < y_2. Since β ≠ 0 near y_2, α = 0 near y_2. Let (p,q) be the maximal open subinterval of (0,1) that contains y_2 and on which α = 0. Then p ≥ y_1, so α is not identically 0 on [0,p].
 
-*Step 3. Contradiction.* By Step 1, Λβ = 0 on (p,q). If β = 0 on [0,p], then β = 0 on [0,q) by Lemma 5 (3), against β(y_2) ≠ 0. So β is not identically 0 on [0,p], and there is y_3 ∈ (0,p) with β(y_3) ≠ 0. Since (p,q) is maximal and p > 0, there is y_4 ∈ (y_3,p) with α(y_4) ≠ 0. Then β = 0 near y_4. Let (p',q') be the maximal open interval in (0,1) which contains y_4 and on which β = 0. We
-have p' ≥ y_3, so β is not identically 0 on [0,p'], and (p',q') is a β-gap on which α is not identically 0. By Step 1 with α and β exchanged, q' = 1. But y_4 < p < y_2 < 1 and β(y_2) ≠ 0, so q' ≤ y_2 < 1, a contradiction. ∎
+*Step 3. Contradiction.* By Step 1, Λβ = 0 on (p,q). If β were 0 on [0,p], then β = 0 on [0,q) by Lemma 5 (3), against β(y_2) ≠ 0. So there is y_3 ∈ (0,p) with β(y_3) ≠ 0. Since (p,q) is maximal and p > 0, there is y_4 ∈ (y_3,p) with
+α(y_4) ≠ 0. Then β = 0 near y_4. Let (p',q') be the maximal open subinterval of (0,1) that contains y_4 and on which β = 0. Then p' ≥ y_3, so β is not identically 0 on [0,p'], and (p',q') is a β-gap on which α is not identically 0. By
+Step 1 with α and β exchanged, q' = 1. But y_4 < p < y_2 < 1 and β(y_2) ≠ 0, so q' ≤ y_2 < 1, a contradiction. ∎
 
 ### 5.8 End of the proof
 
-By (5.13) and (5.15), Lemma 6 can be applied to the restrictions of ā' and b̄' to [0,1]. So ā' = 0 or b̄' = 0 on [0,1]. In the first case ā is constant on [0,1], ā(0) = 0 because ā is odd, so ā = 0 on [-1,1], against ‖ā‖_0 = 1. The second case is the same with b̄. This contradiction proves Theorem 4 with r_1 = 8 and a δ that depends only on d and on the sequence (C_k). ∎
+By (5.15) and (5.13), Lemma 6 applies to the restrictions of ā' and b̄' to [0,1]. So ā' = 0 or b̄' = 0 on [0,1]. In the first case ā is constant on [0,1] and ā(0) = 0, because ā is odd; so ā = 0 on [-1,1], against ‖ā‖_0 = 1. The second case
+is the same with b̄. This contradiction proves Theorem 4 with r_1 = 8 and a number δ > 0 that depends only on d and on the sequence (C_k). ∎
 
 ## 6. The corollary
 
-Let a(ε,y), b(ε,y) be the difference and the sum of the odd parts of H_1(ε,·), H_2(ε,·), and E(ε,y) the difference of the even parts. They are C^∞ on (-ε_0,ε_0) × [-1,1], and a(0,·) = b(0,·) = 0.
+Let a(ε,y) and b(ε,y) be the difference and the sum of the odd parts of H_1(ε,·) and H_2(ε,·), as in Theorem 4, and E(ε,y) the difference of the even parts. These functions are C^∞ on (-ε_0,ε_0)×[-1,1], and a(0,·) = b(0,·) = 0.
 
-*Step 1: a or b vanishes to infinite order at ε = 0.* Suppose not. Then there are m, n ≥ 1 and functions a_m, b_n ∈ C^∞[-1,1], not identically 0, with
+*Step 1: a or b vanishes to infinite order at ε = 0.* Suppose not. By Taylor's formula in ε there are m, n ≥ 1 and functions a_m, b_n ∈ C^∞[-1,1], both not identically 0, such that
 
-    a(ε,y) = ε^m (a_m(y) + ε r(ε,y)),   b(ε,y) = ε^n (b_n(y) + ε r̃(ε,y)),   r, r̃ ∈ C^∞((-ε_0,ε_0) × [-1,1])
+    a(ε,y) = ε^m (a_m(y) + ε r(ε,y)),   b(ε,y) = ε^n (b_n(y) + ε r̃(ε,y)),   r, r̃ ∈ C^∞((-ε_0,ε_0)×[-1,1]).
 
-(Taylor's formula in ε). Choose ε_1 ∈ (0,ε_0) with ε_1 sup_{|ε| ≤ ε_1} ‖r(ε,·)‖_0 ≤ ‖a_m‖_0/2 and the same for b. For |ε| ≤ ε_1 we have ‖a(ε,·)‖_0 ≥ |ε|^m ‖a_m‖_0/2 and
+For ε_1 ∈ (0,ε_0) let ϱ_k = ε_1 sup_{|ε|≤ε_1} ‖r(ε,·)‖_k < ∞, and choose ε_1 so small that ϱ_0 ≤ ‖a_m‖_0/2. For |ε| ≤ ε_1
 
-    ‖a(ε,·)‖_k ≤ |ε|^m ( ‖a_m‖_k + ε_1 sup_{|ε| ≤ ε_1} ‖r(ε,·)‖_k ) ≤ C_k ‖a(ε,·)‖_0,    C_k := 2 ( ‖a_m‖_k + ε_1 sup_{|ε| ≤ ε_1} ‖r(ε,·)‖_k ) / ‖a_m‖_0,
+    ‖a(ε,·)‖_0 ≥ |ε|^m ‖a_m‖_0/2   and   ‖a(ε,·)‖_k ≤ |ε|^m (‖a_m‖_k + ϱ_k) ≤ C_k ‖a(ε,·)‖_0,   C_k := 2(‖a_m‖_k + ϱ_k)/‖a_m‖_0.
 
-and the same for b (take the larger of the two constants). The numbers C_k do not depend on ε. Let δ be the number of Theorem 4 for d and this sequence. For small ε we have ‖H_i(ε,·) - 1‖_8 < δ, and the bodies are smooth (1.1). By Theorem 4 K_2(ε) = ±K_1(ε), so a(ε,·) = 0 or b(ε,·) = 0 for all small ε ≠ 0, against ‖a(ε,·)‖_0 ≥ |ε|^m‖a_m‖_0/2 > 0 and the same
-for b.
+The same holds for b (decrease ε_1; for C_k take the larger of the two constants). The numbers C_k do not depend on ε. Let δ be the number of Theorem 4 for d and this sequence. For small ε we have ‖H_i(ε,·) - 1‖_8 < δ, and the bodies are
+smooth by 1.1. By Theorem 4, K_2(ε) = ±K_1(ε), so a(ε,·) = 0 or b(ε,·) = 0 for every small ε ≠ 0. This contradicts ‖a(ε,·)‖_0 ≥ |ε|^m‖a_m‖_0/2 > 0 and the same inequality for b.
 
-*Step 2: E.* By Step 1, ‖a(ε,·)‖_3 = O(|ε|^N) for all N, or this holds for b (the derivatives in y of the Taylor coefficients in ε vanish too). The other function is bounded in C³. By (5.2) (whose proof uses only (P), and H_i(ε,·) -> 1 in C^3) and (5.3), ‖E(ε,·)‖_0 ≤ c‖DE‖_2 ≤ c'‖a(ε,·)‖_3 ‖b(ε,·)‖_3 = O(|ε|^N) for all N.
+*Step 2: E.* Let a be the function which vanishes to infinite order (the other case is the same). Then all derivatives ∂_y^i∂_ε^j a(0,y) vanish, so ‖a(ε,·)‖_3 = O(|ε|^N) for all N, while ‖b(ε,·)‖_3 is bounded. The proof of (5.2)
+used only (P) and the convergence to 1, so E^♯ = -Θ a^♯ b^♯ with a function Θ = Θ(ε,·) that is bounded in C² for small ε. By (5.3), ‖E(ε,·)‖_0 ≤ c‖E^♯‖_2 ≤ c'‖a(ε,·)‖_3 ‖b(ε,·)‖_3 = O(|ε|^N) for all N.
 
 *Step 3.* If a vanishes to infinite order, take σ = 1: H_2(ε,y) - H_1(ε,y) = -E(ε,y) - a(ε,y). If b does, take σ = -1: H_2(ε,y) - H_1(ε,-y) = -E(ε,y) + b(ε,y). In both cases this is O(|ε|^N) for all N, uniformly in y ∈ [-1,1]. ∎
 
 ## 7. Tests, degenerate cases, weak points attacked
 
- 1. *Theorem 3, no cancellation.* In (4.11) and (4.15) two effects of the same order compete: the shift of the maximal section (the product μ_{p-1}μ_{q-1}) and the even term that the Legendre transform produces from two odd terms (μ_{p+q-2}). The result is a covariance, with a strict sign for d ≥ 3. For d = 2 it is 0 (<ω,ν>² = 1 on S^0), and this must be so: in the
-    plane M and P depend only on K-K, and Theorem 3 is false. `code_blind_A/check_theorem3.py` confirms the coefficients of (4.11) and (4.15) exactly (rational arithmetic, d = 3,...,7, q = 3, 5, p ≤ q+4, order ≤ 10), and, without the series (4.7), by direct computation of the sections for d = 3, 4, 5 (the quotient by the claimed term is 0.998, 0.995, ... at s = 0.05 and tends to 1).
- 2. *Theorem 4, the second order formulas.* `code_blind_A/check_theorem4.py` confirms (5.8), (5.10) and the formula for ∂_s∂_t(M-A) by finite differences for d = 3, 4, 5, 6 (relative size of the errors 10^{-5}), and the identity that gives (5.14) symbolically.
- 3. *Theorem 1.* The same script compares M_2 and P_2 of planes in R^4 (two special positions and four random ones; the maximum is searched over the two-dimensional set of translations) with M and P of the three-dimensional body with the same function: difference 10^{-11}.
- 4. *Where d odd is used in Theorem 4.* Only in Lemma 5 (1), through C(κ,j) ≠ 0. For even d ≥ 4 the kernel (r²-y²)^κ is a polynomial and Lemma 6 is false: let α have its support in [p_1,p_2] ⊂ (0,1) with ∫ α y^{2j} dy = 0 for 0 ≤ j ≤ κ, and let β have its support in [p_2,p_3], p_3 < 1; then αβ = 0, Λα = 0 on [p_2,1], Λβ = 0 on (0,p_2]. This agrees with the known pairs with equal A, M and P in even
-    dimensions. The other steps (5.1-5.6) hold for all d ≥ 3; in particular equality of A and P alone gives ā'b̄' = 0 in the limit, for every d ≥ 3.
- 5. *Where the bounds for all k are used.* ā, b̄ must be C^∞ in Step 1 of Lemma 6; bounds for finitely many derivatives give a limit of finite smoothness, and then the argument at the point q does not work.
- 6. *Trivial cases.* In Theorem 4 the hypotheses on a, b hold if one of them is 0; then (P) alone gives E = 0. In Theorem 3 the case without odd coefficients needs only (P). In Theorem 1 the case k = 1 is the classical remark on bodies of constant width; it needs its own proof, because the quoted Fact starts at n = 3.
- 7. *Quantifiers in Theorem 4.* δ comes from a compactness argument, so it depends on d and on the whole sequence (C_k) and is not explicit. The direction u is fixed in (5.7); no uniformity in u is needed. The parameters p_n', p_n'' tend to 0 because s_n, t_n -> 0, which follows from ‖H_{i,n} - 1‖_0 < 1/n.
+ 1. *Theorem 3, no cancellation.* In (4.11) and (4.15) two effects of the same order compete: the shift of the maximal section (the product μ_{p-1}μ_{q-1}) and the even term which the Legendre transform produces from two odd terms (μ_{p+q-2}).
+    The result is a covariance with a strict sign for d ≥ 3. For d = 2 it is 0 (<ω,ν>² = 1 on S^0), and this must be so, because in the plane M and P depend only on K-K and Theorem 3 is false there (functions 1 + εy³).
+    `code_blind_A/check_theorem3.py` confirms the coefficients of (4.11) and (4.15) exactly (rational arithmetic, d = 3,...,7, q = 3, 5, p ≤ q+4, order ≤ 10; the number B is called R there). A second test in the same script does not use (4.7): the sections are computed from
+    the profile by quadrature, d = 3, 4, 5, (q,p) = (3,5), (3,7), and the quotient of m_2 - m_1 and the main term of (4.15) is between 0.994 and 0.999 at s = 0.05 and tends to 1.
+ 2. *Theorem 4, second order formulas.* `code_blind_A/check_theorem4.py` confirms (5.8), (5.10) and the formula for ∂_s∂_t(M-A) by central differences for d = 3, 4, 5, 6 at five directions (errors ≤ 4·10^{-5}), and the identity behind (5.14) symbolically.
+    *Translation test.* For ā = y the first parameter is a translation along ℓ, so ∂_s∂_tM(0) must be 0 for every b̄. The formulas give, with x = <u,e> and r² = 1-x², ∂_s∂_tM(0) = ∫ [ (d-2)yb̄ - (1-y²)b̄' ] dθ + x² ∫ b̄' dθ
+    = ∫ [ (d-2)yb̄ - (r²-y²)b̄' ] dθ, and this is 0 by integration by parts, because dθ has the density const·(r²-y²)^{(d-4)/2}dy. Also (5.5) gives Ē = 0 in this case, as it must be, since y^♯ = 0.
+ 3. *Theorem 1.* The same script compares M_2 and P_2 of six planes in R^4 (e ∈ E, e ⊥ E, four random planes; the maximum is searched over the two-dimensional set of all translations) with M and P of the three-dimensional body with the same
+    function; the differences are ≤ 10^{-11}.
+ 4. *Where "d odd" is used in Theorem 4.* Only in Lemma 5, essentially in (1), through C(χ,j) ≠ 0. For even d ≥ 4 the kernel (r²-y²)^χ is a polynomial and Lemma 6 is false: let α have its support in [p_1,p_2] ⊂ (0,1) with ∫α y^{2j}dy = 0 for
+    0 ≤ j ≤ χ, and let β have its support in [p_2,1]; then αβ = 0, Λα = 0 on [p_2,1] and Λβ = 0 on (0,p_2]. This agrees with the examples of Nazarov, Ryabogin and Zvavitch for all even d, where two odd perturbations of the profile have disjoint
+    supports. Sections 5.1-5.6 hold for all d ≥ 3. In particular, equality of A and P alone gives ā'b̄' = 0 in the limit for every d ≥ 3; the sections M are needed to exclude disjoint supports.
+ 5. *Where the bounds for all k are used in Theorem 4.* ā and b̄ must be C^∞ in Step 1 of Lemma 6 (all derivatives of β vanish at q). With bounds for finitely many k the limits have finite smoothness and this argument does not work.
+ 6. *Quantifiers in Theorem 4.* δ comes from a compactness argument; it depends on d and on the whole sequence (C_k) and is not explicit. The even parts need no hypothesis on their derivatives: g_{2,n} -> 1 in C^8 by assumption, and E_n is controlled
+    by (5.4). The direction u is fixed in (5.7); no uniformity in u is needed.
+ 7. *Trivial cases.* In Theorem 4 the hypotheses on a and b hold if one of them is 0; then (P) alone gives E = 0. In Theorem 3 the case without odd coefficients needs only (P). In Theorem 1 the case k = 1 is the classical remark on bodies of constant
+    width; it needs its own proof because the Fact starts with n = 3.
+
+## 8. Literature and disclosures
+
+After the first version with all proofs was on file, the abstracts of a preprint server were searched (six queries, about 03:20) and one source was opened: F. Nazarov, D. Ryabogin, A. Zvavitch, *Non-uniqueness of convex bodies with prescribed
+volumes of sections and projections*, arXiv 1112.3976. Its Theorem 2 gives, for every even d ≥ 4, two essentially different convex bodies of revolution (about the same coordinate axis) with equal A, M and P; so the quoted case n = 4 is correct.
+Theorems 1-4 were not found in this short search. No text from this repository appeared in the results. After the search the proofs were changed only in notation and wording; the sentence on the common axis (2, Step 1),
+the translation test and the reference to these examples in item 4 of Section 7 were added.
+An automatic status display at the start of the session showed one file name from the folder `targets/constant-sections-projections` (its statements file), no content.

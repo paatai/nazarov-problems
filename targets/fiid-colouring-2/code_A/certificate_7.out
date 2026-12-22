@@ -1,0 +1,9 @@
+d=7 J=100: largest relative width 1.19e-145, P_J=0.04139221
+d=7 q=3 J=100: 401 classes, 11 of them with probability zero; smallest other weight 3.75e-07, relative width at most 4.3e-13
+  interval  20: [0.006466,0.006789]  kappa 0.96637  max v 4.9  component a_1 of the box [0.92224,0.92690]
+  interval  40: [0.010867,0.011037]  kappa 0.97512  max v 11.2  component a_1 of the box [0.83736,0.84222]
+  interval  60: [0.013213,0.013267]  kappa 0.97827  max v 19.8  component a_1 of the box [0.73726,0.74104]
+  interval  80: [0.014355,0.014433]  kappa 0.98301  max v 20.3  component a_1 of the box [0.64140,0.64733]
+  interval 100: [0.041049,0.047800]  kappa 0.59137  max v 2.2  component a_1 of the box [0.28551,0.31208]
+  interval 116: [0.973456,1.000000]  kappa 0.00000  max v 1.0  component a_1 of the box [0.00000,0.00044]
+VERIFIED: (i) and (ii) hold on 116 intervals that cover [0,1); largest kappa 0.994491 (at t=0.010640); max v 23.2; 151 trials

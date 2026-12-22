@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 d=2 A=1 : flat error 7.0e-09 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =   11.064 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.192
 d=2 A=2 : flat error 2.3e-09 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    3.498 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.098
 d=2 A=8 : flat error 1.6e-10 ; max |D-T1-T2-T3| t^2 e^{(..)/2t^2}/(sin^2+sin^2) =    1.147 ; max |T1(e)-T1(f)| t^2/(sin^2's) = 0.025

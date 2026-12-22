@@ -2,13 +2,13 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): N150, statements A, H, B, C, D, E
 
-22 December 2026 (Pacific time). Read in this folder: only `blind_statements_A.md`. The proofs in Sections 1–8 were found and written before any literature search (Section 10).
+22 December 2026 (Pacific time). Read in this folder: only `blind_statements_A.md`. Complete proofs of all statements were on file at 03:19, before any literature search; then §2 was replaced by a fully explicit construction, and the first version of §2 became the Appendix (see the disclosure in Section 9).
 
 ## 0. Verdicts and route
 
 | Statement | Verdict | Where |
 |---|---|---|
-| A | **VALID** (complete proof from scratch) | §§1–4 |
+| A | **VALID** (complete proof from scratch, with explicit constructions) | §§1–4 |
 | H | **VALID** (from A and a real-variable lemma) | §5 |
 | B | **VALID** | §6 |
 | C | **VALID** | §7 |
@@ -17,12 +17,12 @@ Curated by Paata Ivanisvili
 
 **Route for A.** Fix D*(Λ) < d < σ and ε = π(σ−d).
 1. *Points.* There is a Lipschitz function ℓ ∈ L¹(P) with small Lipschitz constant such that intervals of length ≥ ℓ contain at most d′ < d points of Λ per unit length (§1). Each point λ is exchanged against a piece of the density d·dx near λ by adding an explicit compactly supported function ψ((z−λ)/ℓ(λ)). This gives a subharmonic function πd|y|+Σψ with mass at all points of Λ which is ≤ C ℓ on ℝ (§3).
-2. *Weight.* It remains to find u ≥ Ω+Cℓ+O(1) in L¹(P) with |D|u ≥ −ε, where |D| = H d/dx. This is an obstacle problem: u is the projection of a point onto a convex set in a Hilbert space, and the identity ∫(u−w)(|D|u+ε)x^{−2}dx = 0 gives the bound for ∫u x^{−2}dx (§2). In the variable log|x| the operator |D| is a positive operator minus an integration, and the integration is harmless when the integral is small.
+2. *Weight.* It remains to find u ≥ Ω+Cℓ+O(1) in L¹(P) with |D|u ≥ −ε, where |D| = H d/dx. An explicit formula works (§2): v is the supremum over s of peaks of height Ω(s) with power tails (1+|x−s|/(NΩ(s)))^{−2}, and u is v averaged over the scale v. The tails are integrable, and they are so slow that v(y) ≤ C(v(x)+v(x)^{1/3}(|x−y|/N)^{2/3}); this gives |D|u ≥ −C(log N)/N−(small).
 3. *Function.* The sum of the two subharmonic functions is replaced by the one with the same boundary values and all mass on ℝ, the mass outside Λ is rounded to integers, and the result is log|f| (§4).
 
 So Ω and Λ enter one and the same construction, with D*(Λ) used only through ℓ and d.
 
-**Tools used for A and H.** Vitali's covering lemma; the projection theorem in a Hilbert space; boundedness of the Hilbert transform in L²; Poisson integrals, outer functions, Paley–Wiener theorem; Weierstrass products. No form of the first Beurling–Malliavin theorem, of the multiplier theorem or of the completeness theorem is used. The projection theorem is the only tool that is not literally on the list in the statements file (it replaces an explicit construction of u).
+**Tools used for A and H.** Vitali's covering lemma, explicit constructions and elementary estimates; Poisson integrals, bounded functions and their conjugates, outer functions, the Paley–Wiener theorem; Weierstrass products. No form of the first Beurling–Malliavin theorem, of the multiplier theorem or of the completeness theorem is used, and no extremal problem. (The Appendix contains a second proof of the main step by quadratic minimization.)
 
 **Conventions.** "Interval" means bounded interval of positive length; AI is the interval with the centre of I and length A|I|. P_y(x) = y/(π(x²+y²)). C, c denote positive constants that may depend on the data that are fixed in the context. For φ ∈ C_c^∞(ℝ)
  |D|φ(x) = (1/π) PV∫(φ(x)−φ(y))(x−y)^{−2}dy; |D|φ = O(1/x²), and −∂_y(P_y∗φ)|_{y=0} = |D|φ.
@@ -59,62 +59,55 @@ The intervals I_i of the block k lie in {2^{k−1} < |t| < 2^{k+2}}. So for each
 
 ---
 
-## 2. The obstacle problem
+## 2. An explicit majorant
 
-**Proposition 2.1.** Let w ≥ 0 be even, Lipschitz and in L¹(P), and let ε > 0. There are a constant C_w and an even function u ≥ 0 with u ≥ w−C_w a.e., ∫u(x)x^{−2}dx < ∞, and
- (2.1) ∫u|D|φ dx ≥ −ε∫φ dx for all φ ∈ C_c^∞(ℝ), φ ≥ 0.
+For u ∈ C²(ℝ)∩L¹(P) put |D|u(x) = (1/π)∫_0^∞(2u(x)−u(x+r)−u(x−r))r^{−2}dr; the integral converges absolutely.
 
-**2.1. The spaces.** For real functions let ⟨u,v⟩ = (1/2π)∫∫(u(x)−u(y))(v(x)−v(y))(x−y)^{−2}dxdy, ‖u‖² = ⟨u,u⟩. Then ⟨u,φ⟩ = ∫u|D|φ dx for φ ∈ C_c^∞(ℝ), u ∈ L²(ℝ), ‖u‖ < ∞. Let O_n = {e^{−n} < |x| < e^n} and 𝓔_n = {u ∈ L²(ℝ): u even, u = 0 a.e. outside O_n, ‖u‖ < ∞}. For u ∈ 𝓔_n
- (2.2) ‖u‖² ≥ (1/π)∫_{O_n}u(x)²∫_{|y|>e^n}(x−y)^{−2}dy dx ≥ c_n∫u²dx,
-so 𝓔_n is a Hilbert space with the norm ‖·‖.
+**Proposition 2.1.** Let Ω ≥ 0 be Lipschitz and in L¹(P), and let ε > 0. There are a constant C_Ω and a function u ∈ C²(ℝ)∩L¹(P), u > 0, with
+ u ≥ Ω−C_Ω and |D|u ≥ −ε on ℝ.
+The function u is given by the formulas (2.1), (2.2).
 
-**2.2. Logarithmic coordinates.** Let k(r) = cosh r/sinh²r, j(r) = coth r−sgn r, b(r) = 1/(1+cosh r). For real functions g, h with compact support put
- Q(g,h) = (1/2π)∫∫(g(t)−g(s))(h(t)−h(s))k(t−s)dsdt, B(g,h) = (1/π)∫∫g(t)h(s)b(t−s)dsdt,
- J(g,h) = (1/π)lim_{δ→0}∫∫_{|s−t|>δ}h(t)g(s)j(s−t)dsdt.
+*Construction.* Replacing Ω by 1+Ω we may assume Ω ≥ 1. Let L ≥ 1 be a Lipschitz constant of Ω, ⟨x⟩ = 1+|x|, and let N ≥ 100, R ≥ 1 be numbers to be chosen (N depends on ε only, R on N and Ω). For |s| ≥ R put h_s = Ω(s) and
+ b_s(x) = h_s(1+|x−s|/(Nh_s))^{−2}, ψ_s(x) = min(⟨x⟩/⟨s⟩,⟨s⟩/⟨x⟩)², c_s = ψ_sb_s,
+ (2.1) v(x) = sup_{|s|≥R}c_s(x).
+Let 0 ≤ η ∈ C_c^∞(−1,1), ∫η = 1, and
+ (2.2) u(x) = 2∫η((x−y)/v(y))dy.
+(Each value Ω(s) is spread to a peak with a power tail of width Nh_s; the exponent 2 makes the tails integrable, and at the same time they are so slow that v cannot increase too fast away from any point, see (2.4).) The constants C below are absolute.
 
-**Lemma 2.2.** Let u, φ ∈ 𝓔_n, u(x) = |x|g(log|x|), φ(x) = |x|^{−1}h(log|x|). Then ∫φ dx = 2∫h dt, ∫u x^{−2}dx = 2∫g dt, and
- (2.3) ½⟨u,φ⟩ = Q(g,h)+B(g,h)−J(g,h)−(2/π)∫h(t)∫_t^∞g(s)ds dt.
-*Proof.* The first two formulas are the substitution |x| = e^t. Let first g, h ∈ C_c^∞(ℝ). For x = e^t > 0 and even u
- |D|u(x) = (1/π)PV∫_0^∞(u(x)−u(y))[(x−y)^{−2}+(x+y)^{−2}]dy = (1/π)PV∫(g(t)−e^rg(t+r))k(r)dr =: Tg(t)
-(substitute y = xe^r and use 2(1+e^{2r})e^r(1−e^{2r})^{−2} = k(r)). Since e^r−1 = sinh r+(cosh r−1), (e^r−1)k(r) = coth r+cosh r/(1+cosh r) = 2·1_{r>0}+j(r)−b(r). Hence
- Tg(t) = (1/π)PV∫(g(t)−g(t+r))k(r)dr+(1/π)∫g(t+r)b(r)dr−(1/π)PV∫g(t+r)j(r)dr−(2/π)∫_t^∞g(s)ds,
-and ½⟨u,φ⟩ = ½∫φ|D|u dx = ∫h Tg dt, which is (2.3). In general let g_η, h_η be mollifications. For functions supported in [−n−1,n+1] the norms ‖u‖+‖u‖_{L²} and Q(g,g)^{1/2}+‖g‖_{L²} are equivalent, with constants depending on n, and similarly for φ and h, because x = ±e^t is a smooth change of variables on this set and k(r) is comparable to r^{−2} for bounded r. Mollification converges in these norms, and both sides of (2.3) are continuous in them (see (2.5) for J). ∎
+**2.1. Properties of v.** Let θ_R = sup_{|s|≥R}Ω(s)/⟨s⟩; θ_R → 0 as R → ∞ by Corollary 1.3(i). We take R so large that θ_R ≤ 1/(8N).
+(a) 0 < v(x) ≤ θ_R⟨x⟩, and v ≥ Ω for |x| ≥ R. Indeed c_s(x) ≤ θ_R⟨s⟩ψ_s(x) ≤ θ_R⟨x⟩ (consider ⟨x⟩ ≤ ⟨s⟩ and ⟨x⟩ > ⟨s⟩), and c_x(x) = Ω(x).
+(b) v is Lipschitz with constant 4/N. Indeed |b_s′| ≤ 2/N and |ψ_s′| ≤ 2ψ_s/⟨x⟩ a.e., so |c_s′| ≤ 2/N+2c_s/⟨x⟩ ≤ 2/N+2θ_R ≤ 4/N.
+(c) *Growth.* If r = |x−y| ≤ ⟨x⟩/2, then
+ (2.3) v(x) ≥ ¼v(y)(1+r/(Nv(y)))^{−2}, and therefore
+ (2.4) v(y) ≤ 16v(x)+3v(x)^{1/3}(r/N)^{2/3}.
+Proof. Let A = 1+|y−s|/(Nh_s), so b_s(y) = h_sA^{−2} ≤ h_sA. Then b_s(x) ≥ h_s(A+r/(Nh_s))^{−2} = b_s(y)(1+r/(Nh_sA))^{−2} ≥ b_s(y)(1+r/(Nb_s(y)))^{−2}. As ⟨y⟩/⟨x⟩ ∈ [½,3/2], ψ_s(x) ≥ ¼ψ_s(y). With t = b_s(y), ψ = ψ_s(y) ≤ 1, ρ = r/N we have ψt(1+ρ/t)^{−2} ≥ ψt(1+ρ/(ψt))^{−2}. So c_s(x) ≥ ¼c_s(y)(1+r/(Nc_s(y)))^{−2}. The function q ↦ q(1+ρ/q)^{−2} = q³/(q+ρ)² is increasing, so the supremum over s gives (2.3). If r ≤ Nv(y), then (2.3) gives v(y) ≤ 16v(x). If r > Nv(y), then v(x) ≥ ¼v(y)(2r/(Nv(y)))^{−2} = N²v(y)³/(16r²).
+(d) *Integral.* For fixed N, ∫v dP → 0 as R → ∞. Proof. Let R be so large that Nh_s ≤ |s|/8 for |s| ≥ R. *First,*
+ (2.5) ∫c_s dP ≤ CNh_s²/s².
+On |x−s| ≤ |s|/2 use ψ_s ≤ 1, ∫b_sdx = 2Nh_s². For |x−s| > |s|/2 we have b_s(x) ≤ N²h_s³/|x−s|²; on |x| ≤ 2|s| use ψ_s ≤ (⟨x⟩/⟨s⟩)², which gives CN²h_s³s^{−4}∫_{|x|≤2|s|}dx; on |x| > 2|s| use |x−s| ≥ |x|/2, which gives CN²h_s³∫_{|x|>2|s|}x^{−4}dx. Both are ≤ CN²h_s³/|s|³ ≤ CNh_s²/s². *Second,* let k ≥ 0 and S_k = {s: |s| ≥ R, 2^k ≤ |s| < 2^{k+1}}. By Vitali's lemma there are countably many s_i ∈ S_k such that the intervals J_i = (s_i−Nh_{s_i},s_i+Nh_{s_i}) are pairwise disjoint and for each s ∈ S_k there is i with |s−s_i| ≤ N(h_s+h_{s_i}), h_s ≤ 2h_{s_i}. Write h = h_{s_i}. Since q ↦ q(1+a/q)^{−2} is increasing and 1+|x−s_i|/(Nh) ≤ 4+|x−s|/(Nh) ≤ 4(1+|x−s|/(2Nh)),
+ b_s(x) ≤ 2h(1+|x−s|/(2Nh))^{−2} ≤ 32b_{s_i}(x),
+and ψ_s ≤ 4ψ_{s_i} because ⟨s⟩/⟨s_i⟩ ∈ [½,2]. So sup_{s∈S_k}c_s ≤ 128Σ_ic_{s_i}. *Third,* Ω ≥ h/2 on |t−s_i| ≤ h/(2L), an interval contained in J_i ⊂ {2^{k−1} < |t| < 2^{k+2}}; so h² ≤ 2L∫_{J_i}Ω dt, and h²/s_i² ≤ CL∫_{J_i}Ω dP. Summing (2.5) over i and k we get ∫v dP ≤ CNL∫_{|t|≥R/2}Ω dP → 0.
 
-**2.3. Estimates.** For g ≥ 0 put X(g) = (Q(g,g)+B(g,g))^{1/2} and m(g) = ∫g dt. Since (a−b)²+2ab = a²+b² and k, b ≥ c on [−1,1], X(g)² ≥ c∫∫_{|t−s|<1}(g(t)²+g(s)²)dsdt, so
- (2.4) ‖g‖_{L²} ≤ C X(g) for g ≥ 0.
-b is integrable, j(r)−r^{−1}1_{|r|<1} is integrable, and the truncated Hilbert transform is bounded in L². So |B(g,h)|+|J(g,h)| ≤ C‖g‖_{L²}‖h‖_{L²}, |Q(g,h)| ≤ Q(g,g)^{1/2}Q(h,h)^{1/2}, and with an absolute constant C_0
- (2.5) |Q(g,h)|+|B(g,h)|+|J(g,h)| ≤ C_0X(g)X(h) for g, h ≥ 0.
-j is odd, so J(g,g) = 0; and ∫g(t)∫_t^∞g(s)dsdt = ½m(g)². So for u = |x|g(log|x|) ∈ 𝓔_n, g ≥ 0, and φ = u/x², i.e. h = g,
- (2.6) ½⟨u,u/x²⟩ = X(g)²−m(g)²/π.
-(The operator |D| in the variable t is a positive operator minus an integration; the integration produces the negative term.)
+**2.2. Properties of u.** If |x−y| ≤ v(y) or |x−y| ≤ 2v(x), then ½v(x) ≤ v(y) ≤ 2v(x) by (b). In particular the integrand in (2.2) vanishes for |x−y| > 2v(x). Since v is locally bounded away from 0 and ∞, u ∈ C^∞. For m = 0, 1, 2
+ u^{(m)}(x) = 2∫_{|x−y|≤2v(x)}q^{−m}η^{(m)}((x−y)/q)|_{q=v(y)}dy.
+If we replace q = v(y) by q = v(x), the integral becomes 2v(x) for m = 0 and 0 for m = 1, 2. The derivative of the integrand in q is ≤ C v(x)^{−m−1} for ½v(x) ≤ q ≤ 2v(x), and |v(y)−v(x)| ≤ (4/N)·2v(x). So
+ (2.6) |u(x)−2v(x)| ≤ (C/N)v(x), |u′(x)| ≤ C/N, |u″(x)| ≤ C/(Nv(x)).
+Let N ≥ C. Then v ≤ u ≤ 3v. So u ∈ L¹(P), and u ≥ Ω for |x| ≥ R; hence u ≥ Ω−C_Ω with C_Ω = max_{|x|≤R}Ω.
 
-**2.4. The data.** Let G(t) = e^{−t}w(e^t). For t ≥ 0, G is bounded and |G′| ≤ |w′|+G, so there is L ≥ 1 with G ≤ L, |G′| ≤ L on [0,∞); and ∫_0^∞G dt = ∫_1^∞w x^{−2}dx < ∞. For R ≥ 1 and n > log R+2 put
- G_R(t) = G(t)min(1,(t−log R)_+), G_{R,n}(t) = G_R(t)min(1,(n−t)_+).
-These functions have Lipschitz constant ≤ 3L. For a function 0 ≤ g ≤ L with Lipschitz constant 3L we have k(r) ≤ C r^{−2} and
- ∫∫_{g(s)≤g(t)}(g(t)−g(s))²(t−s)^{−2}dsdt ≤ ∫∫min(9L²,g(t)²(t−s)^{−2})dsdt = 12L∫g dt,
-and B(g,g) ≤ C∫g² ≤ CL∫g. So X(G_{R,n})² ≤ C L∫G_R dt → 0 as R → ∞, uniformly in n. We fix R so large that
- (2.7) δ² := sup_n{(C_0²/4)X(G_{R,n})²+ε∫G_{R,n}dt} satisfies δ² < πε²/4.
-Let w_n(x) = |x|G_{R,n}(log|x|) ∈ 𝓔_n (a Lipschitz function with compact support in O_n), 0 ≤ w_n ≤ w.
+**2.3. The bound for |D|u.** Let x ∈ ℝ, v = v(x). By (a), Nv ≤ ⟨x⟩/8. We estimate 2u(x)−u(x+r)−u(x−r) from below.
+- 0 < r < v: by (2.6) it is ≥ −C r²/(Nv). Contribution to ∫…r^{−2}dr: ≥ −C/N.
+- v < r < Nv: by (2.6) it is ≥ −C r/N. Contribution ≥ −C(log N)/N.
+- Nv < r < ⟨x⟩/2: by (2.4) it is ≥ −3(v(x+r)+v(x−r)) ≥ −C(v+v^{1/3}(r/N)^{2/3}). Contribution ≥ −C(v·(Nv)^{−1}+v^{1/3}N^{−2/3}(Nv)^{−1/3}) = −2C/N.
+- r > ⟨x⟩/2: here |x−y| > ⟨x⟩/2 implies ⟨y⟩ ≤ 3|x−y| for y = x±r. Contribution ≥ −∫_{|x−y|>⟨x⟩/2}u(y)(x−y)^{−2}dy ≥ −C∫u dP.
+So
+ (2.7) |D|u(x) ≥ −C(1+log N)/N−C∫v dP for all x ∈ ℝ.
+Choose first N so large that the first term is ≥ −ε/2, and then R so large that the second one is ≥ −ε/2 (by (d)). ∎
+(*Remark.* The estimates for r < Nv are two-sided, and 2u(x)−u(x+r)−u(x−r) ≤ 2u(x) ≤ 6v for r > Nv. So also |D|u ≤ C(1+log N)/N. Thus Ω_1 = u+C_Ω ≥ Ω satisfies |Ω_1′| ≤ ε and ||D|Ω_1| ≤ ε if N and then R are large; the upper bounds are not needed below.)
 
-**2.5. Minimization.** Let 0 ≤ s ≤ 1 and 𝒦_s = {v ∈ 𝓔_n: v ≥ s w_n a.e.}, a nonempty closed convex set. The functional v ↦ ∫v dx is bounded on 𝓔_n by (2.2), so ∫v dx = ⟨e_n,v⟩ with e_n ∈ 𝓔_n. Let u_s be the projection of −εe_n onto 𝒦_s, i.e. the minimizer of ½‖v‖²+ε∫v dx on 𝒦_s. Then
- (2.8) ⟨u_s,v−u_s⟩+ε∫(v−u_s)dx ≥ 0 for all v ∈ 𝒦_s.
-*(a) Continuity in s.* Use (2.8) for s with v = u_{s′}+(s−s′)w_n ∈ 𝒦_s, and for s′ with v = u_s+(s′−s)w_n, and add: ‖u_s−u_{s′}‖² ≤ (s−s′)⟨u_s−u_{s′},w_n⟩. So ‖u_s−u_{s′}‖ ≤ |s−s′|‖w_n‖. By (2.2), m(s) := ½∫u_sx^{−2}dx is a continuous function of s; and u_0 = 0, m(0) = 0.
-*(b) The identity.* Let θ(x) = e^{−2n}x^{−2} on O_n, so 0 ≤ θ ≤ 1. On O_n θ coincides with a bounded Lipschitz function, so θv ∈ 𝓔_n for v ∈ 𝓔_n. Both functions u_s±θ(u_s−sw_n) belong to 𝒦_s. So (2.8) gives
- (2.9) ⟨u_s,(u_s−sw_n)x^{−2}⟩+ε∫(u_s−sw_n)x^{−2}dx = 0.
-*(c) The estimate.* Write u_s = |x|g(log|x|), so g ≥ sG_{R,n} ≥ 0 and m = m(s) = ∫g dt. Divide (2.9) by 2 and use Lemma 2.2 with h = g−sG_{R,n}, (2.6) and (2.5). The last term of (2.3) for the pair (g,sG_{R,n}) has a favourable sign: −½⟨u_s,sw_nx^{−2}⟩ ≥ −C_0X(g)X(sG_{R,n}). So
- X(g)²−m²/π+εm ≤ C_0X(g)X(sG_{R,n})+ε∫sG_{R,n}dt ≤ X(g)²+δ²,
-that is
- (2.10) εm(s)−m(s)²/π ≤ δ² for 0 ≤ s ≤ 1.
-By (2.7) the numbers m with εm−m²/π ≤ δ² form two disjoint sets {m ≤ m_−}, {m ≥ m_+}, m_± = (π/2)(ε±(ε²−4δ²/π)^{1/2}), m_− < m_+. As m(s) is continuous and m(0) = 0, m(1) ≤ m_− ≤ 2δ²/ε. The first inequality in (c) for s = 1 also gives X(g) ≤ C with C independent of n.
+**2.4. The subharmonic function V.** Let u be as in Proposition 2.1, U(x,y) = (P_y∗u)(x) for y > 0, and
+ V(x+iy) = ε|y|−U(x,|y|) for y ≠ 0, V(x) = −u(x) for x ∈ ℝ.
+*V is continuous and subharmonic in ℂ, and harmonic off ℝ.* Continuity is clear. For φ ∈ C²(ℝ) with compact support −∂_yP_y∗φ = P_y∗(|D|φ). Write u = χu+(1−χ)u with a cut-off χ near a given point; for the second part ∂_yP_y∗((1−χ)u) extends continuously to y = 0 near that point. So −∂_yU(x,y) → |D|u(x) as y → 0+, locally uniformly. Hence ∂_yV(x,0+) = ε+|D|u(x) ≥ 0, and by Green's formula in the two half-planes ∫VΔΦ dxdy = 2∫(ε+|D|u(x))Φ(x,0)dx ≥ 0 for 0 ≤ Φ ∈ C_c^∞(ℂ). ∎
 
-**2.6. The limit n → ∞.** Let g_n be the function g of 2.5(c) for s = 1. By (2.4) (g_n) is bounded in L²(ℝ). Let g be a weak limit of a subsequence. Then g ≥ G_R a.e. and ∫g dt ≤ 2δ²/ε. Put u(x) = |x|g(log|x|). So u is even, ∫u x^{−2}dx ≤ 4δ²/ε < ∞, u ≥ 0, and u ≥ w for |x| ≥ eR. Hence u ≥ w−C_w with C_w = max_{|x|≤eR}w.
-*Proof of (2.1).* Let 0 ≤ φ ∈ C_c^∞(ℝ∖{0}). Since the functions u_n := |x|g_n(log|x|) are even, we may assume that φ is even. For large n, u_n+φ ∈ 𝒦_1, so (2.8) gives ∫u_n|D|φ dx ≥ −ε∫φ dx. Let a be large. For |x| > e^a we have |D|φ(x) ≤ 0 (x is outside supp φ). For |x| < e^{−a}, ∫_{|x|<e^{−a}}u_n||D|φ| ≤ Ce^{−2a}∫u_nx^{−2}dx ≤ Ce^{−2a}. So
- ∫_{e^{−a}<|x|<e^a}u_n|D|φ dx ≥ −ε∫φ dx−Ce^{−2a}.
-Let n → ∞ and then a → ∞ (|D|φ = O(x^{−2}), and ∫u x^{−2}dx < ∞): (2.1) holds for φ. For a general 0 ≤ φ ∈ C_c^∞(ℝ) let χ ∈ C_c^∞(−1,1), 0 ≤ χ ≤ 1, χ = 1 near 0, and χ_η(x) = χ(x/η), 0 < η < 1. By scaling ||D|(φχ_η)(x)| ≤ C min(1/η,η/x²) ≤ C′η/x². So |∫u|D|(φχ_η)dx| ≤ C′η∫u x^{−2}dx → 0 as η → 0, and (2.1) for φ(1−χ_η) gives (2.1) for φ. ∎
-
-**2.7. The subharmonic function V.** Let u be as in Proposition 2.1 and U(x,y) = (P_y∗u)(x), y > 0. We may use φ = P_y(x−·) in (2.1): the functions φχ(·/N) have |||D|(φχ(·/N))|(s)| ≤ C_{x,y}/(1+s²) uniformly in N ≥ 1, and converge. So −∂_yU(x,y) = ∫u(s)|D|[P_y(x−·)](s)ds ≥ −ε, i.e. y ↦ εy−U(x,y) is nondecreasing on (0,∞). Define
- V(x+iy) = ε|y|−U(x,|y|) for y ≠ 0, V(x) = lim_{y→0+}(εy−U(x,y)) ∈ [−∞,0] for x ∈ ℝ.
-*V is subharmonic in ℂ, and V = −u a.e. on ℝ.* Indeed V is the limit, decreasing as δ ↓ 0, of the functions V_δ(x+iy) = ε(|y|+δ)−U(x,|y|+δ). These are continuous in ℂ, harmonic off ℝ, symmetric in y, and ∂_yV_δ(x,0+) = ε−∂_yU(x,δ) ≥ 0; so they are subharmonic. ∎
+(A second, independent proof of Proposition 2.1 by quadratic minimization is given in the Appendix.)
 
 ---
 
@@ -142,11 +135,11 @@ by (3.1) with C′ = 80C. So V_Λ is subharmonic (it is continuous with values i
 ## 4. Proof of Statement A
 
 Let Ω, Λ, σ, M be as in A. Choose d with D*(Λ) < d < σ, ε = π(σ−d). Let ℓ, S, V_Λ, C_* be as in Proposition 3.2 (A_0 = 1). For M_1 ≥ 1 (chosen in 4.3) the function
- w(x) = Ω(x)+Ω(−x)+C_*(ℓ(x)+ℓ(−x))+M_1log(2+x²)
-is even, Lipschitz, ≥ 0 and in L¹(P). Let u be the function of Proposition 2.1 for w and ε, and V the function of 2.7.
+ w(x) = Ω(x)+C_*ℓ(x)+M_1log(2+x²)
+is Lipschitz, ≥ 0 and in L¹(P). Let u be the function of Proposition 2.1 for w (in place of Ω) and ε, so u ≥ w−C_w, and let V be the function of 2.4.
 
-**4.1. Boundary values.** V_tot = V+V_Λ is subharmonic in ℂ. Let v = V_tot|_ℝ. Then a.e. on ℝ
- (4.1) v = −u+S ≤ −w+C_w+C_*ℓ ≤ C_w−Ω(x)−M_1log(2+x²),
+**4.1. Boundary values.** V_tot = V+V_Λ is subharmonic in ℂ. Let v = V_tot|_ℝ. Then on ℝ
+ (4.1) v = −u+S ≤ −w+C_w+C_*ℓ = C_w−Ω(x)−M_1log(2+x²),
 and v ∈ L¹(P), because u ∈ L¹(P) and S ∈ L¹(P) (Proposition 3.2). Define
  Ṽ(x+iy) = πσ|y|+(P_{|y|}∗v)(x) for y ≠ 0, Ṽ(x) = v(x) for x ∈ ℝ.
 *Claim 1. Ṽ is subharmonic in ℂ and harmonic off ℝ; its Riesz measure (carried by ℝ) is ≥ Σ_{λ∈Λ}δ_λ.*
@@ -261,14 +254,80 @@ D* is subadditive: if d_i > D*(Λ_i) and #((Λ_1∪Λ_2)∩I) ≥ (d_1+d_2)|I| f
 
 ## 9. Checks and remarks
 
-- *The strict inequality in A and H is necessary.* Λ = ℤ, σ = 1 = D*(ℤ), Ω = 0: a function f ∈ L²(ℝ) with spectrum in [0,1] that vanishes on ℤ is 0 (its Fourier coefficients on [0,1] vanish).
-- *Special cases.* Λ = ∅ in A is the first Beurling–Malliavin theorem for Lipschitz weights; then §3 is not needed and ε = πσ. Ω = 0 is the hard half of the second theorem; then w = C_*(ℓ(x)+ℓ(−x))+M_1log(2+x²). Λ = ∅ in H is the multiplier theorem. For Λ with one point of multiplicity N the function ℓ is bounded and the construction only changes constants.
-- *Where the hypotheses enter.* Ω ∈ L¹(P) and "Lipschitz" enter only through (2.7): the energy X(G_R)² of the tail is ≤ C L∫G_R. D*(Λ) < σ enters only through Corollary 1.3(iii) and ε = π(σ−d) > 0. The threshold in (2.10) is real: for large data the minimizer on O_n jumps to the branch m ≥ m_+ and grows with n; therefore the data must be cut off to |x| > R first.
-- *No circularity.* The proof of A uses Sections 1–4 only, H uses A and Lemma 5.1, B uses Section 1 and log|f| ∈ L¹(P), C uses (H) as a hypothesis, D and E use A and Proposition 6.1.
-- *Numerical tests* (not used in the proofs; scripts outside the repository). (1) |D|u(e^t) = Tg(t) with the decomposition in the proof of Lemma 2.2, for a smooth g: agreement to 10^{−6}; ∫gTg = X(g)²−m²/π, where X(g)² = (1/2π)∫τcoth(πτ/2)|ĝ(τ)|²dτ: agreement to 10^{−6}. (2) Discrete obstacle problem in the variable t for sums of three tents: (2.9) and (2.10) hold; for ε = 0.5 and m(G) = 0.44, m = 0.49; for ε = 0.25 and the same G the solution is on the upper branch, as described above. (3) Lemma 3.1: K⁴ max|e| = 8.4–8.5 for K = 6,…,96.
-- *Corrections to the statements:* none. In E the hypothesis σ < 1 can be dropped. In D the constant c is not needed (c = 1 is possible in (ii)).
-- *Remark on the tools.* The only step that is not an explicit construction is the choice of u in §2.5 as a projection in a Hilbert space. Everything else is on the list in the statements file.
-- *Disclosure.* Nothing else in this folder or in the two related folders was opened, and the sheet of N150 was not opened. The classical facts that a multiplier corresponds to a function u with |D|u ≥ −ε, and that the energy of Ω(x)/x is finite for Lipschitz Ω ∈ L¹(P), were known to me from general knowledge of the subject before I started.
+- *The strict inequality in A and H is necessary.* Λ = ℤ, σ = 1 = D*(ℤ), Ω = 0: a function f ∈ L²(ℝ) with spectrum in [0,1] that vanishes on ℤ is 0 (all Fourier coefficients of f̂ on [0,1] vanish).
+- *Special cases.* Λ = ∅ in A is the first Beurling–Malliavin theorem for Lipschitz weights; then §3 is not needed and ε = πσ. Ω = 0 is the hard half of the second theorem; then w = C_*ℓ+M_1log(2+x²). Λ = ∅ in H is the multiplier theorem. If Λ is one point of multiplicity N, then ℓ is bounded and only constants change.
+- *Where the hypotheses enter.* Ω ∈ L¹(P) and "Lipschitz" enter through θ_R → 0 and through h² ≤ 2L∫_{J}Ω in 2.1(d). D*(Λ) < σ enters only through Corollary 1.3(iii) and ε = π(σ−d) > 0.
+- *Why the tails in §2 have the exponent 2.* With tails (1+·)^{−γ}, (2.4) holds with the exponent γ/(1+γ) < 1 in place of 2/3; this makes ∫_{Nv}^∞ converge in 2.3 and removes the logarithmic divergence that every fixed small Lipschitz constant would give. Integrability of the tails needs γ > 1.
+- *No circularity.* The proof of A uses Sections 1–4 only; H uses A and Lemma 5.1; B uses Section 1 and log|f| ∈ L¹(P); C uses (H) as a hypothesis; D and E use A and Proposition 6.1.
+- *Numerical tests* (not used in the proofs; scripts outside the repository). (1) Explicit majorant (2.1), (2.2) for peaks of height a·2^j at the distances 2^j from one point, j = 2,…,10 (the critical case with many scales): for N = 10, 30, 100 the minimum of |D|u was −0.35, −0.10, −0.05, i.e. −(0.7…1.1)(1+log N)/N; for N = 300 the term with ∫u dP dominates, as (2.7) allows. (2) End-to-end test of §4 with Λ = ∅ (majorant from the Appendix, rounding of the measure, product over about 11 000 and 15 000 zeros): log|f| ≤ −u−0.2log(2+x) in one example, and ≤ −u+4.2log(2+x) in an example with Lipschitz constant about 4; this is the loss predicted in 4.3. (3) Lemma 3.1: K⁴max|e| = 8.4…8.5 for K = 6,…,96. (4) Appendix: |D|u(e^t) = Tg(t) and ∫gTg = X(g)²−m²/π up to about 2·10^{−6}; in the discrete obstacle problem (A.9) holds and the two branches of (A.10) both occur (for large data the minimizer jumps to the branch m ≥ m_+).
+- *Corrections to the statements:* none needed. In E the hypothesis σ < 1 can be dropped. In D(ii) one can always take c = 1.
+- *Disclosure.* Nothing else in this folder or in the two related folders was opened, and the sheet of N150 was not opened. The classical dictionary (multipliers correspond to functions u with |D|u ≥ −ε; finite energy of Ω(x)/x) was known to me from general knowledge of the subject. Complete proofs of all six statements were on file at 03:19, with the Appendix in the place of §2. I started the literature search at 03:20. The explicit construction in §2 was found at 03:23, after the first search results were on my screen; these contained the statement of the key theorem of the paper [MNH] below, the remark that its proof avoids extremal problems, and one paragraph that describes its dyadic regularization with "tails" of large cells. I did not read that proof. The construction in §2 is a different one (a supremum of peaks with power tails, no dyadic partitions), but the reader should not count §2 as independent of the literature; the Appendix is.
 
-## 10. Literature
-(To be added; the search had not started at the time of this version.)
+## 10. Literature (searched 03:20–03:25, after complete proofs were on file)
+
+- *The statements A, H, B are known as statements.* B and the case Ω = 0 of A are the second Beurling–Malliavin theorem (Acta Math. 118, 1967), Λ = ∅ in A and H is the first theorem and the multiplier theorem (Acta Math. 107, 1962). The general case of A follows from these theorems by multiplying two functions with spectra in short intervals. So the content of A and H is the proof.
+- *The joint problem.* J. Mashreghi, F. Nazarov, V. Havin, *Beurling–Malliavin multiplier theorem: the seventh proof*, St. Petersburg Math. J. 17 (2006), 699–744 [MNH], §3.3: "It would be interesting to find an approach to the admissibility problem suitable for the two classes of majorants, either positive as in Theorem BM1, or vanishing on a discrete set as in Theorem BM2." Statement A with the proof of §§1–4 treats both classes, and majorants of mixed type, in one construction; Statement D characterizes the majorants that are admissible for all σ′ > σ.
+- *Theorem 2 of [MNH]:* for 0 ≤ Ω ∈ Lip ∩ L¹(P) and ε > 0 there is Ω_1 ≥ Ω in L¹(P) such that Ω_1 and its Hilbert transform are Lipschitz with constant ε. The remark after (2.7) gives this theorem with a different and shorter construction; for A only the lower bound for |D|u is needed.
+- *Other approaches to both theorems.* N. Makarov, A. Poltoratski, *Beurling–Malliavin theory for Toeplitz kernels* (arXiv:math/0702497), prove general versions of both, with a multiplier theorem (finite weighted Dirichlet norm) as a separate step; they call the first theorem "(so far) a necessary step in the proof of BM2". Lecture notes of A. Limani (arXiv:2604.24900) formulate the first theorem as an obstacle-type problem and use Hörmander's method. B. Khabibullin and coauthors (arXiv:2204.11603, 2210.09406) treat entire functions with given zeros and bounds by balayage, in other formulations. I found no single proof of both theorems, and no source for the implication C or for the characterizations D and E.
+- *Extent of the search.* Three web searches, seven queries to the arXiv interface, and text searches in [MNH], in the paper of Makarov and Poltoratski and in the lecture notes; so the statements "I found no …" are not proofs of novelty. No page with text of this repository appeared.
+
+---
+
+## Appendix. A second proof of the main step by quadratic minimization
+
+This was my first proof (on file at 03:19). It gives a function u with the same properties in the weak sense, for even data (apply it to w(x)+w(−x)); with the function V of A.7 it can be used in §4 instead of Proposition A.1.
+
+**Proposition A.1.** Let w ≥ 0 be even, Lipschitz and in L¹(P), and let ε > 0. There are a constant C_w and an even function u ≥ 0 with u ≥ w−C_w a.e., ∫u(x)x^{−2}dx < ∞, and
+ (A.1) ∫u|D|φ dx ≥ −ε∫φ dx for all φ ∈ C_c^∞(ℝ), φ ≥ 0.
+
+**A.1. The spaces.** For real functions let ⟨u,v⟩ = (1/2π)∫∫(u(x)−u(y))(v(x)−v(y))(x−y)^{−2}dxdy, ‖u‖² = ⟨u,u⟩. Then ⟨u,φ⟩ = ∫u|D|φ dx for φ ∈ C_c^∞(ℝ), u ∈ L²(ℝ), ‖u‖ < ∞. Let O_n = {e^{−n} < |x| < e^n} and 𝓔_n = {u ∈ L²(ℝ): u even, u = 0 a.e. outside O_n, ‖u‖ < ∞}. For u ∈ 𝓔_n
+ (A.2) ‖u‖² ≥ (1/π)∫_{O_n}u(x)²∫_{|y|>e^n}(x−y)^{−2}dy dx ≥ c_n∫u²dx,
+so 𝓔_n is a Hilbert space with the norm ‖·‖.
+
+**A.2. Logarithmic coordinates.** Let k(r) = cosh r/sinh²r, j(r) = coth r−sgn r, b(r) = 1/(1+cosh r). For real functions g, h with compact support put
+ Q(g,h) = (1/2π)∫∫(g(t)−g(s))(h(t)−h(s))k(t−s)dsdt, B(g,h) = (1/π)∫∫g(t)h(s)b(t−s)dsdt,
+ J(g,h) = (1/π)lim_{δ→0}∫∫_{|s−t|>δ}h(t)g(s)j(s−t)dsdt.
+
+**Lemma A.2.** Let u, φ ∈ 𝓔_n, u(x) = |x|g(log|x|), φ(x) = |x|^{−1}h(log|x|). Then ∫φ dx = 2∫h dt, ∫u x^{−2}dx = 2∫g dt, and
+ (A.3) ½⟨u,φ⟩ = Q(g,h)+B(g,h)−J(g,h)−(2/π)∫h(t)∫_t^∞g(s)ds dt.
+*Proof.* The first two formulas are the substitution |x| = e^t. Let first g, h ∈ C_c^∞(ℝ). For x = e^t > 0 and even u
+ |D|u(x) = (1/π)PV∫_0^∞(u(x)−u(y))[(x−y)^{−2}+(x+y)^{−2}]dy = (1/π)PV∫(g(t)−e^rg(t+r))k(r)dr =: Tg(t)
+(substitute y = xe^r and use 2(1+e^{2r})e^r(1−e^{2r})^{−2} = k(r)). Since e^r−1 = sinh r+(cosh r−1), (e^r−1)k(r) = coth r+cosh r/(1+cosh r) = 2·1_{r>0}+j(r)−b(r). Hence
+ Tg(t) = (1/π)PV∫(g(t)−g(t+r))k(r)dr+(1/π)∫g(t+r)b(r)dr−(1/π)PV∫g(t+r)j(r)dr−(2/π)∫_t^∞g(s)ds,
+and ½⟨u,φ⟩ = ½∫φ|D|u dx = ∫h Tg dt, which is (A.3). In general let g_η, h_η be mollifications. For functions supported in [−n−1,n+1] the norms ‖u‖+‖u‖_{L²} and Q(g,g)^{1/2}+‖g‖_{L²} are equivalent, with constants depending on n, and similarly for φ and h, because x = ±e^t is a smooth change of variables on this set and k(r) is comparable to r^{−2} for bounded r. Mollification converges in these norms, and both sides of (A.3) are continuous in them (see (A.5) for J). ∎
+
+**A.3. Estimates.** For g ≥ 0 put X(g) = (Q(g,g)+B(g,g))^{1/2} and m(g) = ∫g dt. Since (a−b)²+2ab = a²+b² and k, b ≥ c on [−1,1], X(g)² ≥ c∫∫_{|t−s|<1}(g(t)²+g(s)²)dsdt, so
+ (A.4) ‖g‖_{L²} ≤ C X(g) for g ≥ 0.
+b is integrable, j(r)−r^{−1}1_{|r|<1} is integrable, and the truncated Hilbert transform is bounded in L². So |B(g,h)|+|J(g,h)| ≤ C‖g‖_{L²}‖h‖_{L²}, |Q(g,h)| ≤ Q(g,g)^{1/2}Q(h,h)^{1/2}, and with an absolute constant C_0
+ (A.5) |Q(g,h)|+|B(g,h)|+|J(g,h)| ≤ C_0X(g)X(h) for g, h ≥ 0.
+j is odd, so J(g,g) = 0; and ∫g(t)∫_t^∞g(s)dsdt = ½m(g)². So for u = |x|g(log|x|) ∈ 𝓔_n, g ≥ 0, and φ = u/x², i.e. h = g,
+ (A.6) ½⟨u,u/x²⟩ = X(g)²−m(g)²/π.
+(The operator |D| in the variable t is a positive operator minus an integration; the integration produces the negative term.)
+
+**A.4. The data.** Let G(t) = e^{−t}w(e^t). For t ≥ 0, G is bounded and |G′| ≤ |w′|+G, so there is L ≥ 1 with G ≤ L, |G′| ≤ L on [0,∞); and ∫_0^∞G dt = ∫_1^∞w x^{−2}dx < ∞. For R ≥ 1 and n > log R+2 put
+ G_R(t) = G(t)min(1,(t−log R)_+), G_{R,n}(t) = G_R(t)min(1,(n−t)_+).
+These functions have Lipschitz constant ≤ 3L. For a function 0 ≤ g ≤ L with Lipschitz constant 3L we have k(r) ≤ C r^{−2} and
+ ∫∫_{g(s)≤g(t)}(g(t)−g(s))²(t−s)^{−2}dsdt ≤ ∫∫min(9L²,g(t)²(t−s)^{−2})dsdt = 12L∫g dt,
+and B(g,g) ≤ C∫g² ≤ CL∫g. So X(G_{R,n})² ≤ C L∫G_R dt → 0 as R → ∞, uniformly in n. We fix R so large that
+ (A.7) δ² := sup_n{(C_0²/4)X(G_{R,n})²+ε∫G_{R,n}dt} satisfies δ² < πε²/4.
+Let w_n(x) = |x|G_{R,n}(log|x|) ∈ 𝓔_n (a Lipschitz function with compact support in O_n), 0 ≤ w_n ≤ w.
+
+**A.5. Minimization.** Let 0 ≤ s ≤ 1 and 𝒦_s = {v ∈ 𝓔_n: v ≥ s w_n a.e.}, a nonempty closed convex set. The functional v ↦ ∫v dx is bounded on 𝓔_n by (A.2), so ∫v dx = ⟨e_n,v⟩ with e_n ∈ 𝓔_n. Let u_s be the projection of −εe_n onto 𝒦_s, i.e. the minimizer of ½‖v‖²+ε∫v dx on 𝒦_s. Then
+ (A.8) ⟨u_s,v−u_s⟩+ε∫(v−u_s)dx ≥ 0 for all v ∈ 𝒦_s.
+*(a) Continuity in s.* Use (A.8) for s with v = u_{s′}+(s−s′)w_n ∈ 𝒦_s, and for s′ with v = u_s+(s′−s)w_n, and add: ‖u_s−u_{s′}‖² ≤ (s−s′)⟨u_s−u_{s′},w_n⟩. So ‖u_s−u_{s′}‖ ≤ |s−s′|‖w_n‖. By (A.2), m(s) := ½∫u_sx^{−2}dx is a continuous function of s; and u_0 = 0, m(0) = 0.
+*(b) The identity.* Let θ(x) = e^{−2n}x^{−2} on O_n, so 0 ≤ θ ≤ 1. On O_n θ coincides with a bounded Lipschitz function, so θv ∈ 𝓔_n for v ∈ 𝓔_n. Both functions u_s±θ(u_s−sw_n) belong to 𝒦_s. So (A.8) gives
+ (A.9) ⟨u_s,(u_s−sw_n)x^{−2}⟩+ε∫(u_s−sw_n)x^{−2}dx = 0.
+*(c) The estimate.* Write u_s = |x|g(log|x|), so g ≥ sG_{R,n} ≥ 0 and m = m(s) = ∫g dt. Divide (A.9) by 2 and use Lemma A.2 with h = g−sG_{R,n}, (A.6) and (A.5). The last term of (A.3) for the pair (g,sG_{R,n}) has a favourable sign: −½⟨u_s,sw_nx^{−2}⟩ ≥ −C_0X(g)X(sG_{R,n}). So
+ X(g)²−m²/π+εm ≤ C_0X(g)X(sG_{R,n})+ε∫sG_{R,n}dt ≤ X(g)²+δ²,
+that is
+ (A.10) εm(s)−m(s)²/π ≤ δ² for 0 ≤ s ≤ 1.
+By (A.7) the numbers m with εm−m²/π ≤ δ² form two disjoint sets {m ≤ m_−}, {m ≥ m_+}, m_± = (π/2)(ε±(ε²−4δ²/π)^{1/2}), m_− < m_+. As m(s) is continuous and m(0) = 0, m(1) ≤ m_− ≤ 2δ²/ε. The first inequality in (c) for s = 1 also gives X(g) ≤ C with C independent of n.
+
+**A.6. The limit n → ∞.** Let g_n be the function g of A.5(c) for s = 1. By (A.4) (g_n) is bounded in L²(ℝ). Let g be a weak limit of a subsequence. Then g ≥ G_R a.e. and ∫g dt ≤ 2δ²/ε. Put u(x) = |x|g(log|x|). So u is even, ∫u x^{−2}dx ≤ 4δ²/ε < ∞, u ≥ 0, and u ≥ w for |x| ≥ eR. Hence u ≥ w−C_w with C_w = max_{|x|≤eR}w.
+*Proof of (A.1).* Let 0 ≤ φ ∈ C_c^∞(ℝ∖{0}). Since the functions u_n := |x|g_n(log|x|) are even, we may assume that φ is even. For large n, u_n+φ ∈ 𝒦_1, so (A.8) gives ∫u_n|D|φ dx ≥ −ε∫φ dx. Let a be large. For |x| > e^a we have |D|φ(x) ≤ 0 (x is outside supp φ). For |x| < e^{−a}, ∫_{|x|<e^{−a}}u_n||D|φ| ≤ Ce^{−2a}∫u_nx^{−2}dx ≤ Ce^{−2a}. So
+ ∫_{e^{−a}<|x|<e^a}u_n|D|φ dx ≥ −ε∫φ dx−Ce^{−2a}.
+Let n → ∞ and then a → ∞ (|D|φ = O(x^{−2}), and ∫u x^{−2}dx < ∞): (A.1) holds for φ. For a general 0 ≤ φ ∈ C_c^∞(ℝ) let χ ∈ C_c^∞(−1,1), 0 ≤ χ ≤ 1, χ = 1 near 0, and χ_η(x) = χ(x/η), 0 < η < 1. By scaling ||D|(φχ_η)(x)| ≤ C min(1/η,η/x²) ≤ C′η/x². So |∫u|D|(φχ_η)dx| ≤ C′η∫u x^{−2}dx → 0 as η → 0, and (A.1) for φ(1−χ_η) gives (A.1) for φ. ∎
+
+**A.7. The subharmonic function V.** Let u be as in Proposition A.1 and U(x,y) = (P_y∗u)(x), y > 0. We may use φ = P_y(x−·) in (A.1): the functions φχ(·/N) have |||D|(φχ(·/N))|(s)| ≤ C_{x,y}/(1+s²) uniformly in N ≥ 1, and converge. So −∂_yU(x,y) = ∫u(s)|D|[P_y(x−·)](s)ds ≥ −ε, i.e. y ↦ εy−U(x,y) is nondecreasing on (0,∞). Define
+ V(x+iy) = ε|y|−U(x,|y|) for y ≠ 0, V(x) = lim_{y→0+}(εy−U(x,y)) ∈ [−∞,0] for x ∈ ℝ.
+*V is subharmonic in ℂ, and V = −u a.e. on ℝ.* Indeed V is the limit, decreasing as δ ↓ 0, of the functions V_δ(x+iy) = ε(|y|+δ)−U(x,|y|+δ). These are continuous in ℂ, harmonic off ℝ, symmetric in y, and ∂_yV_δ(x,0+) = ε−∂_yU(x,δ) ≥ 0; so they are subharmonic. ∎

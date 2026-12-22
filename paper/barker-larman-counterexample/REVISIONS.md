@@ -2,6 +2,47 @@ Curated by Paata Ivanisvili
 
 # Revisions: paper/barker-larman-counterexample
 
+## Version 2 (22 December 2026): real-analytic boundaries
+
+From version 1 (`main.tex` md5 c9571e2afa4d85a2b49484b9a7139d30). Sections 2–10 are unchanged, byte for byte, and keep their numbers. The remarks are now Section 12 (before: Section 11). In Section 1 there is a new formula (1.4); the former (1.4) is (1.5).
+
+### New
+- **Theorem 3** (Section 1.2) and the two paragraphs after it.
+- **Section 11** with the complete proof (Proposition 11.1, Lemmas 11.2–11.5, Proposition 11.6, Lemma 11.7, Figure 3). It uses only Section 2.
+- **Remark 12.4**, with proof: f cannot be a trigonometric polynomial (after Ushiki 1980).
+- References [Ber23], [Ush80].
+
+### Changed sentences
+| Place | Before | Now |
+|---|---|---|
+| First page | – | "Version 2, 22 December 2026"; keywords shortened to one line |
+| Abstract | "with a $C^\infty$ boundary"; description of the first construction only | "with a real-analytic boundary"; both constructions in four sentences |
+| 1.3, last sentence | "Theorem 1 is new" | "Theorems 1 and 3 are new" |
+| 1.4, "The pendulum" | – | added: "It is not zero, see Remark 12.4." |
+| 1.4, "Two curves, one function" | – | added: credit to Berger (2023), real-analytic maps with pairs of unbroken separatrices |
+| 1.4, next paragraph | "We correct $f_0$ close to $P$" | "For $C^\infty$ boundaries we correct $f_0$ close to $P$" |
+| 1.4, end | "We never have to invert …" | "In this construction we never have to invert …"; new paragraph "Real-analytic boundaries" |
+| 1.5 | "This paper does not decide whether there are two different bodies with real-analytic boundaries …" and the sentence on cut-off functions | deleted; new: "We do not know other pairs", and the question whether ∂K can be an algebraic curve |
+| Organization | – | Sections 11 and 12 |
+| Remark 12.1 | – | two sentences: the same is true for Section 11 |
+| Layout | one line more on page 1 | no longer needed |
+
+### Where the steps of Section 11 come from
+Two complete proofs were available: `constructor_A.md` and `blind_reconstruction_A.md` in `targets/barker-larman-analytic`.
+
+| Step | Source | Why this version; what is different here |
+|---|---|---|
+| 11.1 Reduction to a map of the circle | blind reconstruction, Section 1 | shorter with Theorem 2: D[R] is expressed by the map s = id + g∘R, no new computation of chords |
+| 11.2 Formal solution | blind reconstruction, Lemma 2 | explicit trigonometric polynomials; the constructor needs an interpolating Hamiltonian, its separatrix and two corrections of constants |
+| 11.3 Time shift, widths of the strips | blind reconstruction, Lemma 3 and (3.8) | the shift is one integral; the gap can be made as large as we like, so the arcs decouple up to e^{−4πk} |
+| 11.4 Linear problem | blind reconstruction, Lemmas 4 and 5 | no partition of unity. Different here: the families are written as S_i⁰∘(id + υ_i), so the comparison of the kernels needs only four derivatives of υ_i |
+| 11.5 One step | blind reconstruction, Lemma 6 | the Cauchy estimate in a complex parameter is kept. Different here: the correction is a change of time S_i(x + τ_i(x)), which avoids an implicit equation and gives explicit exponents (ν^{−7}ϱ^{−5}, start with M = 20) |
+| 11.6 Fixed points | blind reconstruction, Lemma 8 | self-contained; the constructor uses a normal form and four cases |
+
+---
+
+# Version 1
+
 Response to `AUDIT_paper_1.md` and `AUDIT_paper_2.md`, both ACCEPT WITH FIXES (fatal 0, major 0) for draft 2, and the promotion of Remark 11.1 to the main theorem (decision of the coordinator, 22 December 2026). No proof step of draft 2 changed; the proofs were already written for general N and p.
 
 | | `main.tex` (md5, lines) | `main.pdf` (md5, pages) |

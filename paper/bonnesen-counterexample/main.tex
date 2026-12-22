@@ -50,7 +50,7 @@
 \keywords{Convex body, maximal section, inner section function, projection function, brightness function, geometric tomography, body of revolution, linear functional equation, Nash--Moser theorem}
 
 \begin{abstract}
-For a convex body $K\subset\R^d$ and a unit vector $u$ let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$, and let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$. Bonnesen asked whether a convex body in $\R^3$ is determined by these two functions. We show that it is not. If $d\ge3$ and $d\ne4$, then every $C^\infty$-neighbourhood of the unit ball contains two convex bodies of revolution with smooth boundaries of positive curvature that have the same functions $M_K$ and $P_K$, but are not images of each other under an isometry. As far as we know this is new for all odd $d$; for even $d\ge4$ Nazarov, Ryabogin and Zvavitch constructed such pairs, with equal central sections in addition. The equation for the projections is solved explicitly. There remains one nonlinear equation for one function of one variable. Its linearization is a functional equation that connects the values of the unknown function at the two ends of the maximal section. We choose the first body in such a way that this equation has smooth solutions which vanish on an interval, and then we apply the Nash--Moser theorem. We also show that in $\R^3$ uniqueness fails at second order near the ball: the bilinear form that describes the problem there has zero divisors among smooth functions, although it has none among polynomials.
+For a convex body $K\subset\R^d$ and a unit vector $u$ let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$, and let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$. Bonnesen asked whether a convex body in $\R^3$ is determined by these two functions. We show that it is not. If $d\ge3$ and $d\ne4$, then every $C^\infty$-neighbourhood of the unit ball contains two convex bodies of revolution with smooth boundaries of positive curvature that have the same functions $M_K$ and $P_K$, but are not images of each other under an isometry. For odd $d$ the question was open; for even $d\ge4$ Nazarov, Ryabogin and Zvavitch constructed such pairs, with equal central sections in addition. The equation for the projections is solved explicitly. There remains one nonlinear equation for one function of one variable. Its linearization is a functional equation that connects the values of the unknown function at the two ends of the maximal section. We choose the first body in such a way that this equation has smooth solutions which vanish on an interval, and then we apply the Nash--Moser theorem. We also show that in $\R^3$ uniqueness fails at second order near the ball: the bilinear form that describes the problem there has zero divisors among smooth functions, although it has none among polynomials.
 \end{abstract}
 
 \maketitle
@@ -68,7 +68,7 @@ This question goes back to Bonnesen. We quote from the paper of Nazarov, Ryabogi
 \begin{quote}
 In 1929 T.~Bonnesen asked whether \emph{every} convex body $K\subset\R^3$ is uniquely defined by $P_K$ and $M_K$, (see [BF], page 51).
 \end{quote}
-Here [BF] is the book \cite{BF34} of Bonnesen and Fenchel. In the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23} the question is Problem~2:
+Here [BF] is the English translation of the book \cite{BF34} of Bonnesen and Fenchel; for the date we rely on this quotation. In the survey of Alfonseca, Nazarov, Ryabogin and Yaskin \cite[\S7]{ANRY23} the question is Problem~2:
 \begin{quote}
 Do there exist two convex bodies $K_1,K_2\subset\R^3$ such that $M_{K_1}\equiv M_{K_2}$ and $P_{K_1}\equiv P_{K_2}$ but $K_1$ cannot be obtained from $K_2$ by a rigid motion?
 \end{quote}
@@ -85,7 +85,7 @@ M_{K_1}=M_{K_2}\quad\text{and}\quad P_{K_1}=P_{K_2}\qquad\text{on }\bS^{d-1},
 but $K_1$ and $K_2$ are not congruent. One can take $h_{K_1}(v)=1+a(\ip ve)$ with an odd polynomial $a$ of degree $9$. For this body $K_1$ there are $c_0>0$ and bodies $K_2(c)$, $0<|c|<c_0$, with all the properties of $K_2$, such that no two of the bodies $K_1$ and $K_2(c)$, $0<|c|<c_0$, are congruent and $h_{K_2(c)}\to h_{K_1}$ in $C^\infty(\bS^{d-1})$ as $c\to0$.
 \end{theorem}
 
-As far as we know, the theorem is new for all odd $d$. For even $d\ge4$, $d=4$ included, Theorem~2 of \cite{NRZ13} gives more: there the central section functions $A_K(u)=\vol_{d-1}(K\cap u^\perp)$ are equal as well. The boundary of the body $K_1$ in the second part of Theorem~\ref{t:main} is real-analytic. Those of the bodies $K_2(c)$ are not, because $h_{K_2(c)}$ is equal to $h_{K_1}$ near the equator $\{\ip ve=0\}$ of the sphere, but not everywhere.
+As far as we know, the theorem is new for all odd $d$. For even $d\ge4$, $d=4$ included, Theorem~2 of \cite{NRZ13} gives more: there the central section functions $A_K(u)=\vol_{d-1}(K\cap u^\perp)$ are equal as well. In the language of \cite{Gar06}, the bodies $K_1$ and $K_2$ have the same projection body and the same cross-section body. If $h_{K_1}$ is a polynomial as in the theorem, then the boundary of $K_1$ is real-analytic. The boundaries of the bodies $K_2(c)$ are not, because $h_{K_2(c)}$ is equal to $h_{K_1}$ near the equator $\{\ip ve=0\}$ of the sphere, but not everywhere.
 
 \begin{corollary}\label{c:all}
 In no dimension $d\ge2$ is every convex body $K\subset\R^d$ determined up to congruence by the functions $M_K$ and $P_K$. In particular, Bonnesen's question has a negative answer.
@@ -112,32 +112,33 @@ Hence $\varphi=\frac12(b+a)$ and $\psi=\frac12(b-a)$ satisfy $V_\varphi\equiv V_
 
 \emph{Maximal sections.} Bonnesen \cite{Bon26} used the numbers $M_K(u)$ and $P_K(u)$, under the names inner and outer \emph{Querma\ss}, in a sharpening of the isoperimetric inequality in $\R^3$. Klee \cite{Kle69,Kle71} asked whether $M_K$ alone determines $K$ up to translation and reflection in the origin, and whether $K$ is a ball if $M_K$ is constant. The first question was answered by Gardner, Ryabogin, Yaskin and Zvavitch \cite[Theorem~3.1]{GRYZ12}: for every $d\ge3$ there are two smooth convex bodies of revolution with the same function $M_K$, arbitrarily close to the unit ball, one of them origin-symmetric and the other one without a centre of symmetry. The answer to the second question is negative as well: Nazarov, Ryabogin and Zvavitch found bodies of revolution with constant $M_K$ that are not balls, first for $d=4$ \cite[Theorem~1]{NRZ13} and then for all $d\ge3$ \cite[Theorem~1]{NRZ14}.
 
-\emph{Projections.} By Cauchy's formula, $P_K$ carries the same information as the even part of the surface area measure of $K$. So $P_K$ alone does not determine $K$. Ryabogin and Yaskin \cite[Corollary~2.3 and Theorem~2.4]{RY13} proved that in every dimension there are non-congruent convex bodies with the same functions $P_K$ and $A_K$, which can be chosen as smooth bodies of revolution. The difficulty in Bonnesen's question comes from the maximal sections.
+\emph{Projections.} By Cauchy's formula, $P_K$ carries the same information as the even part of the surface area measure of $K$. So $P_K$ alone does not determine $K$. In every dimension there are even non-congruent convex bodies with the same functions $P_K$ and $A_K$, which can be chosen as smooth bodies of revolution of positive curvature \cite[Proposition~2.2 and Corollary~2.3]{RY13}; see also \cite{GV94,GSW97}. So the difficulty in Bonnesen's question comes from the maximal sections.
 
-\emph{Even dimensions.} The bodies in \cite[Theorem~2]{NRZ13} are bodies of revolution close to the ball. Their profiles differ only on two short intervals that are symmetric to each other, and there the reflection in the centre exchanges them. Then the projections and the central sections agree automatically, and the maximal sections agree in most directions. In the remaining directions one has to satisfy equations between integrals of the power $\frac{d-2}2$ of a quadratic expression in the profile. If $d$ is even, then this power is an integer, and finitely many moment equations are sufficient; they are solved with the help of the Borsuk--Ulam theorem (for $d=4$ a simpler argument is given). If $d$ is odd, then the power is not an integer, and there are infinitely many equations. Our construction is different: the bodies differ near the poles of the axis, and the equality of the maximal sections comes from a balance between the two ends of each section.
+\emph{Even dimensions.} The bodies in \cite[Theorem~2]{NRZ13} are bodies of revolution close to the ball. Their profiles differ only on two short intervals that are symmetric to each other, and there the reflection in the centre exchanges them. Then the projections and the central sections agree automatically, and the maximal sections agree in most directions. In the remaining directions one has to satisfy equations between integrals of the power $\frac{d-2}2$ of a quadratic expression in the profile. If $d$ is even, then this power is an integer, and finitely many moment equations are sufficient; they are solved with the help of the Borsuk--Ulam theorem (for $d=4$ one can use equimeasurable functions). If $d$ is odd, then the power is not an integer, and the problem does not reduce to finitely many equations in this way. Our construction is different. The two bodies differ near the poles of the axis, and the equality of the maximal sections comes from a balance between the two ends of each section.
 
-\emph{Constant functions.} Bonnesen also asked whether $K\subset\R^d$, $d\ge3$, must be a ball if $M_K$ and $P_K$ are constant; see \cite[\S4]{GRYZ12}, where \cite{Bon26b} is quoted, and \cite[\S7, Problem~1]{ANRY23}. This is open. If the two constants are equal, then $K$ is a ball; for $\R^3$ this is in \cite[p.~271]{Bon26}, see also \cite[Question~10]{RYZ12}. A body that is symmetric with respect to a hyperplane, in particular a body of revolution, is a ball if $M_K$ and $P_K$ are constant \cite[Theorem~A]{CS}. For other pairs of functions there are positive results: $K$ is a ball with centre $0$ if $A_K$ and $M_K$ are constant \cite[Theorem~3]{MM96}, and $K=-K$ if $A_K=M_K$ \cite[Corollary~3.2]{MMO00}; here $0$ is an interior point of $K$.
+\emph{Constant functions.} Bonnesen also asked whether $K\subset\R^d$, $d\ge3$, must be a ball if $M_K$ and $P_K$ are constant; see \cite[\S4]{GRYZ12}, where \cite{Bon26b} is quoted, and \cite[\S7, Problem~1]{ANRY23}. This is open. If the two constants are equal, then $K$ is a ball; for $\R^3$ this is in \cite[p.~271]{Bon26}, see also the remark after Question~10 in \cite{RYZ12}. A body that is symmetric with respect to a hyperplane, in particular a body of revolution, is a ball if $M_K$ and $P_K$ are constant \cite[Theorem~A]{CS}. For other pairs of functions there are positive results: $K$ is a ball with centre $0$ if $A_K$ and $M_K$ are constant \cite[Theorem~3]{MM96}, and $K=-K$ if $A_K=M_K$ \cite[Corollary~3.2]{MMO00}; here $0$ is an interior point of $K$.
 
 \subsection{Relation to the companion paper}\label{ss:relation}
 The companion paper \cite{Iv} was written when the question was open in all odd dimensions. It contains uniqueness theorems for special classes of bodies. They remain true, and together with the results above they show where the border between uniqueness and non-uniqueness lies.
 \begin{enumerate}
-\item[(a)] If $\varphi$ and $\psi$ are odd spherical \emph{polynomials} with $V_\varphi\equiv V_\psi$, then $\psi-\varphi$ or $\psi+\varphi$ is linear \cite[Theorem~A]{Iv}. By Theorem~\ref{t:zero} this is false for smooth functions, even if $\varphi-\psi$ is a polynomial. So the statement that is called Lemma~U in \cite{Iv} is false. If we approximate the function $b$ of Theorem~\ref{t:zero} in $C^1(\bS^2)$ by odd polynomials, then we also see that there is no lower bound for $\max_u|B(a,b)(u)|$, with $a$ and $b$ normalized modulo linear functions, that holds uniformly for all odd polynomials; numerical experiments in \cite{Iv} pointed to this.
+\item[(a)] If $\varphi$ and $\psi$ are odd spherical \emph{polynomials} with $V_\varphi\equiv V_\psi$, then $\psi-\varphi$ or $\psi+\varphi$ is linear \cite[Theorem~A]{Iv}. By Theorem~\ref{t:zero} this is false for smooth functions, even if $\varphi-\psi$ is a polynomial. So the statement that is called Lemma~U in \cite{Iv} is false, and part~(b) of the conditional Proposition~6.1 there, which assumes such a statement, is void. There are no such pairs either among the functions of $\ip\theta e$ that are real-analytic on $\bS^2\setminus\{\pm e\}$ \cite[Remark~6.3(b)]{Iv}; the function $b$ in Theorem~\ref{t:zero} is not analytic, because it vanishes near the equator. Let $c_L$ be the minimum of $\max_u|B(a,b)(u)|$ over all odd polynomials $a$, $b$ of degree at most $L$ that are orthogonal to the linear functions and have the norm $1$ in $L^2(\bS^2)$, $L\ge3$. We have $c_L>0$ by \cite[Theorem~A]{Iv}. If we approximate the function $b$ of Theorem~\ref{t:zero} by odd polynomials in $C^1(\bS^2)$, then we see that $c_L\to0$ as $L\to\infty$. Numerical experiments in \cite[Section~6.3]{Iv} pointed to this.
 \item[(b)] For every $L$ there is $\eps_L>0$ such that two convex bodies in $\R^3$ with the same functions $M$ and $P$ satisfy $K_2=\pm K_1+b$ if their support functions are spherical polynomials of degree at most $L$ whose distance from $1$ in $L^2(\bS^2)$ is less than $\eps_L$ \cite[Theorem~B]{Iv}. In Theorem~\ref{t:main} the function $h_{K_1}$ is a polynomial, but $h_{K_2(c)}$ is not.
 \item[(c)] Let $K_1\subset\R^d$, $d\ge3$, be a body of revolution, and let $K_2$ be a convex body with $M_{K_2}=M_{K_1}$ and $P_{K_2}=P_{K_1}$. If $d\ge4$, or if $d=3$ and $K_2$ is strictly convex, then a translate of $K_2$ is a body of revolution about the same axis \cite[Theorem~D]{Iv}. So it is natural to look for pairs of bodies of revolution with a common axis, as in Theorem~\ref{t:main}.
 \end{enumerate}
 
 %%% ===================================================================================================
 %%% PLACE RESERVED FOR THE COMPLEMENTS (targets/bonnesen-complements).
-%%% To be filled only when BOTH checks of that target (hostile audit and blind reconstruction) are VALID.
-%%% Until then nothing from that target is used or announced in this paper.
-%%% What belongs here, if it is confirmed:
-%%%   - sections and projections of every dimension k, 1 <= k <= d-1, instead of k = d-1 (Theorem 1 there);
-%%%   - the size of the set of counterexamples near the ball: families of pairwise non-congruent bodies
-%%%     with the same functions M and P (Theorem 2 there);
-%%%   - bodies of revolution with real-analytic support functions (Theorem 3 there): then item (2) of
-%%%     Section 1.6 has to be changed;
-%%%   - equal central sections in addition, odd d (Theorem 4 there): then item (1) of Section 1.6 has to
-%%%     be supplemented.
+%%% To be filled only when BOTH checks of that target, the hostile audit and the blind reconstruction,
+%%% are final and VALID. Until then nothing from that target is used or announced in this paper.
+%%% What belongs here, if it is confirmed (numbers of its constructor_A.md; use the wording that its audit
+%%% accepts, and give complete proofs or a reference):
+%%%   (1) the size of the set of counterexamples near the ball: families of pairwise non-congruent bodies
+%%%       with the same M and P (Theorem 2 there; for the family K_2(c) this is part of Theorem 1 here);
+%%%   (2) sections and projections of every dimension k, 1 <= k <= d-1 (Theorem 1 there);
+%%%   (3) bodies of revolution with real-analytic boundaries (Theorem 3 there). Then item (2) of
+%%%       Section 1.6 has to be restricted to pairs of which neither body is a body of revolution;
+%%%   (4) equal central sections in addition, odd d, near the ball (Theorem 4 there). Then a sentence has to
+%%%       be added to item (1) of Section 1.6.
 %%% ===================================================================================================
 
 \subsection{The idea of the proof}\label{ss:idea}
@@ -149,7 +150,7 @@ Let $K$ be a body of revolution about $\R e$, $h_K(v)=H(\ip ve)$. We call $y=\ip
 \draw[dashed] (-1.45,0)--(1.75,0) node[right] {$\R e$};
 \draw[thick,domain=0:360,samples=180,smooth,variable=\t] plot ({cos(\t)+0.16*(-2*cos(\t)^4+3*cos(\t)^2-0.6)},{sin(\t)*(1-0.32*cos(\t)^3)});
 \draw (-0.7615,0.6378)--(0.8067,-0.5900);
-\fill (0.0531,0) circle (0.6pt) node[above right=-1pt] {$\tau$};
+\fill (0.0531,0) circle (0.6pt) node[below left=-1pt] {$\tau$};
 \fill (-0.7615,0.6378) circle (0.6pt); \fill (0.8067,-0.5900) circle (0.6pt);
 \draw[->] (0.8067,-0.5900)--(1.2486,-0.9959) node[right] {$\ip ve=y_+$};
 \draw[->] (-0.7615,0.6378)--(-1.2686,0.9585) node[left] {$\ip ve=-y_-$};
@@ -359,7 +360,7 @@ D\cM(\zeta)\eta\,(x)=2m\kappa\,x^{\frac{3-d}2}\int_{-y_-}^{y_+}N_{H_\zeta}\big(x
 \end{lemma}
 
 \begin{proof}
-The right side of \eqref{e:M} is a smooth function on $[\frac18,1]$. It vanishes on $[\frac18,x_0]$ by Lemma~\ref{l:far}. It also vanishes at $x=1$: by Lemma~\ref{l:proj}(ii), $S_{H_\zeta}(1,\cdot)$ is the value of $P_{K_\zeta}=P_{K_0}$ at the vectors $u\perp e$. So $\cM(\zeta)\in\cF$. The second statement follows from Lemma~\ref{l:far}, Proposition~\ref{p:max}(iv) and $M_K(-u)=M_K(u)$. For the last one we use Lemma~\ref{l:var} and the chain rule; the derivative of $\tau_{H_\zeta}(x)$ does not contribute, because $\partial_\tau S_{H_\zeta}(x,\tau_{H_\zeta}(x))=0$ by \eqref{e:dS}.
+The right side of \eqref{e:M} is defined and smooth on $[\frac18,1]$. It vanishes on $[\frac18,x_0]$ by Lemma~\ref{l:far}. It also vanishes at $x=1$: by Lemma~\ref{l:proj}(ii), $S_{H_\zeta}(1,\cdot)$ is the value of $P_{K_\zeta}=P_{K_0}$ at the vectors $u\perp e$. So $\cM(\zeta)\in\cF$. The second statement follows from Lemma~\ref{l:far}, Proposition~\ref{p:max}(iv) and $M_K(-u)=M_K(u)$. For the last one we use Lemma~\ref{l:var} and the chain rule; the derivative of $\tau_{H_\zeta}(x)$ does not contribute, because $\partial_\tau S_{H_\zeta}(x,\tau_{H_\zeta}(x))=0$ by \eqref{e:dS}.
 \end{proof}
 
 \section{The linearized equation}\label{s:lin}
@@ -396,9 +397,12 @@ Let $H\in\cN\cap C^\infty[-1,1]$, and write $N(x,y)=N_H(x,\tau_H(x),y)$ and $y_\
 \begin{equation}\label{e:Q}
 N(x,\pm y)=(y_\pm(x)-y)\,Q_\pm(x,y)\qquad(\tfrac14\le y\le1)
 \end{equation}
-with smooth functions $Q_\pm\ge\frac14$; the point $y$ may lie on both sides of $y_\pm(x)$. Let $J=[\frac38,1]$. For $x\in[\frac18,1]$ and $t\in J$ let
+with smooth functions $Q_\pm\ge\frac14$; here $y$ may be smaller or larger than $y_\pm(x)$. Let $J=[\frac38,1]$. For $x\in[\frac18,1]$ and $t\in J$ let
 \begin{equation}\label{e:k}
-k_\pm(x,t)=\frac{\Gamma(m+1)}{(d-1)\,p_H(\pm t)^{d-2}\,t^2}\int_0^1(1-\theta)^{m-1}g_\pm\big(x,t+\theta(y_\pm(x)-t)\big)\dd\theta,\qquad g_\pm(x,y)=Q_\pm(x,y)^{m-1}(p_Hq_H)(\pm y)\,y .
+\begin{gathered}
+k_\pm(x,t)=\frac{\Gamma(m+1)}{(d-1)\,p_H(\pm t)^{d-2}\,t^2}\int_0^1(1-\theta)^{m-1}g_\pm\big(x,t+\theta(y_\pm(x)-t)\big)\dd\theta,\\
+g_\pm(x,y)=Q_\pm(x,y)^{m-1}\,p_H(\pm y)\,q_H(\pm y)\,y .
+\end{gathered}
 \end{equation}
 These functions are smooth and positive, because $t+\theta(y_\pm-t)\in[\frac14,1]$. Since $Q_\pm(x,y_\pm)=|\partial_yN(x,\pm y_\pm)|$ and $\Gamma(m+1)=m\Gamma(m)$,
 \begin{equation}\label{e:kdiag}
@@ -469,9 +473,9 @@ In this section $I=[y_0,1]$ with $0<y_0<1$. We consider quadruples $\pp=(T,\nu,L
 \item[(A1)] $T(y_0)=y_0$, $T(1)=1$, $T(z)>z$ for $y_0<z<1$, $T'>0$, $T'(y_0)=1$, $T''(y_0)>0$ and $T'(1)<1$.
 \item[(A2)] $\nu>0$, $\nu(y_0)>1$ and $\nu(1)=1$.
 \item[(A3)] $L_1(1,t)+L_2(1,t)=0$ for $t\in I$.
-\item[(A4)] $\Xi(z)<1$ for $y_0\le z<1$, where
+\item[(A4)] $\Xi(z)<1$ for $y_0\le z<1$, where $L(z,t)=L_1(z,t)1_{\{t<T(z)\}}+L_2(z,t)1_{\{t<z\}}$ and
 \[
-\Xi(z)=\frac1{\nu(z)}\bigg[\Big(\frac{1-T(z)}{1-z}\Big)^{1/2}+(1-z)^{-1/2}\int_I|L(z,t)|(1-t)^{1/2}\dd t\bigg],\qquad L(z,t)=L_1(z,t)1_{\{t<T(z)\}}+L_2(z,t)1_{\{t<z\}} .
+\Xi(z)=\frac1{\nu(z)}\bigg[\Big(\frac{1-T(z)}{1-z}\Big)^{1/2}+(1-z)^{-1/2}\int_I|L(z,t)|(1-t)^{1/2}\dd t\bigg].
 \]
 \end{enumerate}
 We write $\LL E(z)=\int_IL(z,t)E(t)\dd t$ and $[\pp]_k=1+\nr Tk+\nr\nu k+\nr{L_1}k+\nr{L_2}k$, and $T^i$ is the $i$-th iterate of $T$.
@@ -601,8 +605,11 @@ because $2(m-1)+1-(d-3)=0$. The reflection $y\mapsto-y$ replaces $a$ by $-a$ and
 \subsection{The profile}
 Let
 \[
-\Delta(w)=\begin{cases}w(w-1)^2(w-\frac45)&\text{if }d=3,\\ w^2(w-1)^2&\text{if }d\ge4,\end{cases}\qquad
-\Delta(w)=\sum_{j=1}^4\Delta_jw^j,\qquad \beta(w)=\sum_{j=1}^4\frac{\Delta_j}{1-\gamma_j}w^j,\qquad\bar\beta(w)=\sum_{j=1}^4\frac{\gamma_j\Delta_j}{1-\gamma_j}w^j .
+\Delta(w)=\begin{cases}w(w-1)^2(w-\frac45)&\text{if }d=3,\\ w^2(w-1)^2&\text{if }d\ge4,\end{cases}
+\]
+and write $\Delta(w)=\sum_{j=1}^4\Delta_jw^j$. With the numbers \eqref{e:gamma} let
+\[
+\beta(w)=\sum_{j=1}^4\frac{\Delta_j}{1-\gamma_j}w^j,\qquad\bar\beta(w)=\sum_{j=1}^4\frac{\gamma_j\Delta_j}{1-\gamma_j}w^j .
 \]
 Then $\beta-\bar\beta=\Delta$, and for every $\rho>0$ the mean \eqref{e:mean} of $\al(y)=\beta(y^2/\rho^2)$ is $\bal(z)=\bar\beta(z^2/\rho^2)$. There is $c_*>0$ with
 \begin{equation}\label{e:cstar}
@@ -705,7 +712,7 @@ Let $\mathcal A$ and $\mathcal B$ be tame spaces, $\cU\subset\mathcal A$ open, a
 \end{quoted}
 
 \begin{quoted}[{\cite[Theorem~II.3.1.1]{Ham82}}]\label{t:inv}
-Let $D:\cU\times\mathcal A\to\mathcal B$ be a smooth tame map that is linear in the second variable. Suppose that for every $\zeta\in\cU$ and $g\in\mathcal B$ the equation $D(\zeta)\eta=g$ has a unique solution $\eta=V(\zeta)g$, and that $V:\cU\times\mathcal B\to\mathcal A$ is continuous and tame. Then $V$ is a smooth tame map.
+Let $\mathcal A_1$, $\mathcal A$ and $\mathcal B$ be tame spaces, $\cU\subset\mathcal A_1$ open, and let $\mathcal L:\cU\times\mathcal A\to\mathcal B$ be a smooth tame map that is linear in the second variable. Suppose that for every $\zeta\in\cU$ and $g\in\mathcal B$ the equation $\mathcal L(\zeta)\eta=g$ has a unique solution $\eta=V(\zeta)g$, and that $V:\cU\times\mathcal B\to\mathcal A$ is continuous and tame. Then $V$ is a smooth tame map.
 \end{quoted}
 
 \begin{lemma}\label{l:spaces}
@@ -733,7 +740,11 @@ On boxes the interpolation inequalities \cite[Theorem~II.2.2.1 and Corollary~II.
 \begin{equation}\label{e:comp}
 \nr{\Psi(\cdot,g(\cdot))}k\le C_k(1+\nr gk),\qquad\nr{g(\cdot,\omega(\cdot))}k\le C_k\big(\nr gk+\nr g1\nr\omega k\big),
 \end{equation}
-where $C_k$ depends on $\Psi$ and on a compact set of values of $g$ in the first case, and on a bound for $\nr\omega1$ in the second. (a) is \cite[Theorems~II.2.1.5 and~II.2.1.6]{Ham82} and the product rule. (b) and (c) are proved as in \cite[Theorems~II.2.2.6 and~II.2.3.3]{Ham82}: the maps are smooth, their derivatives are again of the form considered here by the chain rule, and all of them satisfy tame estimates by \eqref{e:comp}.
+where $C_k$ depends on $\Psi$ and on a compact set of values of $g$ in the first case, and on a bound for $\nr\omega1$ in the second. (a) is \cite[Theorems~II.2.1.5 and~II.2.1.6]{Ham82} and the product rule. (b) and (c) are proved as in \cite[Theorems~II.2.2.6 and~II.2.3.3]{Ham82}. By \eqref{e:comp} the maps are tame. Their derivatives in the direction $\eta$ are
+\[
+\partial_w\Psi(\cdot,\Phi(\zeta))\cdot D\Phi(\zeta)\eta\qquad\text{and}\qquad\big(D\Phi(\zeta)\eta\big)(\cdot,\omega(\zeta))+\big(\partial_w\Phi(\zeta)\big)(\cdot,\omega(\zeta))\cdot D\omega(\zeta)\eta ,
+\]
+where $w$ stands for the last variables. These maps are of the same form, so by induction all derivatives are tame.
 
 (d) By the implicit function theorem, $w_\zeta\in C^\infty(Q)$, and $w_\zeta$ depends continuously on $\zeta$ in the norm of $C^1(Q)$. Let $\zeta$ be in a small neighbourhood of a point of $\cU$. We have $\partial_{z_i}w_\zeta=-\partial_{z_i}\Phi(\zeta)/\partial_w\Phi(\zeta)$ at the points $(z,w_\zeta(z))$, and the denominator is bounded away from $0$. So \eqref{e:comp} gives $\nr{w_\zeta}{k+1}\le C_k(1+\nr{\Phi(\zeta)}{k+1}+\nr{w_\zeta}k)$, and by induction $\nr{w_\zeta}k\le C_k(1+\nr{\Phi(\zeta)}k)$ for $k\ge1$. This is a tame estimate. It also shows, together with the theorem of Arzel\`a and Ascoli, that $\zeta\mapsto w_\zeta\in C^\infty(Q)$ is continuous. By the implicit function theorem with a parameter, the derivative in a direction $\eta$ is
 \[
@@ -801,15 +812,15 @@ We integrate by parts and write $\delta(r)=\Delta(r/w_0)$ and $\gamma(r)=m\,k'(r
 \end{equation}
 By \eqref{e:cstar}, $\delta(r)\ge C^{-1}(r-w_0)^2$ on $[w_0,1]$ with some $C>0$. We have $\delta(w_0)=\delta'(w_0)=0$, and by Lemma~\ref{l:sigma} $\gamma(w_0)=m\sigma_d/w_0>0$.
 
-\emph{A flat solution.} Let $\epsilon(r)=\exp\big(-\int_r^1\gamma/\delta\big)$ for $w_0<r\le1$. Since $\delta$ has a zero of order two at $w_0$ and $\gamma(w_0)>0$, there are $C,c>0$ with
+\emph{A flat solution.} Let $\varpi(r)=\exp\big(-\int_r^1\gamma/\delta\big)$ for $w_0<r\le1$. Since $\delta$ has a zero of order two at $w_0$ and $\gamma(w_0)>0$, there are $C,c>0$ with
 \begin{equation}\label{e:flat}
-\epsilon(r)\le C\exp\Big(-\frac c{r-w_0}\Big).
+\varpi(r)\le C\exp\Big(-\frac c{r-w_0}\Big).
 \end{equation}
-Near $w_0$ we have $(\delta\epsilon)'=(\delta'+\gamma)\epsilon\ge\frac12\gamma(w_0)\epsilon$, and $\delta\epsilon\to0$ at $w_0$. So $\int_{w_0}^r\epsilon\le C\delta(r)\epsilon(r)$ for $r$ near $w_0$, and with another constant for all $r\in(w_0,1]$. We insert $\Lambda=\epsilon g$ into \eqref{e:volt}. Since $\delta\epsilon'=\gamma\epsilon$, we obtain
+Near $w_0$ we have $(\delta\varpi)'=(\delta'+\gamma)\varpi\ge\frac12\gamma(w_0)\varpi$, and $\delta\varpi\to0$ at $w_0$. So $\int_{w_0}^r\varpi\le C\delta(r)\varpi(r)$ for $r$ near $w_0$, and with another constant for all $r\in(w_0,1]$. We insert $\Lambda=\varpi g$ into \eqref{e:volt}. Since $\delta\varpi'=\gamma\varpi$, we obtain
 \begin{equation}\label{e:g}
-g'(r)=\frac1{\delta(r)\epsilon(r)}\int_{w_0}^r\partial_t\kp(r,t)\,\epsilon(t)\,g(t)\dd t .
+g'(r)=\frac1{\delta(r)\varpi(r)}\int_{w_0}^r\partial_t\kp(r,t)\,\varpi(t)\,g(t)\dd t .
 \end{equation}
-The absolute value of the right side is at most $C\sup_{[w_0,r]}|g|$. So the equation $g(r)=1+\int_{w_0}^rg'$, with $g'$ given by \eqref{e:g}, is a Volterra equation, and it has exactly one solution $g\in C[w_0,1]$. The function $\Lambda=\epsilon g$ solves \eqref{e:volt} on $(w_0,1]$. By \eqref{e:volt} it is smooth on $(w_0,1]$. We have $|\Lambda|\le C\epsilon$ and $\int_{w_0}^r|\Lambda|\le C\delta\epsilon$, and by induction \eqref{e:volt} gives $|\Lambda^{(k)}(r)|\le C_k(r-w_0)^{-2k}\epsilon(r)$ for all $k$. By \eqref{e:flat}, $\Lambda$ extends to a function in $\cE_0$. It is not identically $0$, because $g(w_0)=1$. So $\psi=D^m\Lambda\in\cE_0$, extended by $0$ to $[0,w_0]$, is a solution of \eqref{e:abel2} that does not vanish identically, and $B(a,b)\equiv0$. Finally, $b_0$ vanishes on $[-y_0,y_0]$, but not identically, so $b$ is not linear.
+The absolute value of the right side is at most $C\sup_{[w_0,r]}|g|$. So the equation $g(r)=1+\int_{w_0}^rg'$, with $g'$ given by \eqref{e:g}, is a Volterra equation, and it has exactly one solution $g\in C[w_0,1]$. The function $\Lambda=\varpi g$ solves \eqref{e:volt} on $(w_0,1]$. By \eqref{e:volt} it is smooth on $(w_0,1]$. We have $|\Lambda|\le C\varpi$ and $\int_{w_0}^r|\Lambda|\le C\delta\varpi$, and by induction \eqref{e:volt} gives $|\Lambda^{(k)}(r)|\le C_k(r-w_0)^{-2k}\varpi(r)$ for all $k$. By \eqref{e:flat}, $\Lambda$ extends to a function in $\cE_0$. It is not identically $0$, because $g(w_0)=1$. So $\psi=D^m\Lambda\in\cE_0$, extended by $0$ to $[0,w_0]$, is a solution of \eqref{e:abel2} that does not vanish identically, and $B(a,b)\equiv0$. Finally, $b_0$ vanishes on $[-y_0,y_0]$, but not identically, so $b$ is not linear.
 \end{proof}
 
 \begin{remark}\label{r:dims}
@@ -821,7 +832,7 @@ If $a_0$ is a polynomial and not linear, then $\al-\bal$ is a polynomial and not
 \end{remark}
 
 \begin{remark}\label{r:limit}
-Theorem~\ref{t:zero} is the limit case of the linearized equation of Section~\ref{s:lin}. If $h_{K}=1+\eps a$ and the support function is changed in the direction $G_\eta$, for which $P_K$ does not change, then by the expansion of $P_K-M_K$ quoted before Theorem~\ref{t:zero} the derivative of $M_K$ is $-\eps B(a,G_\eta)+O(\eps^2)$ for $d=3$. So to first order in $\eps$ the equation $D\cM(0)\eta=0$ says that $B(a,G_\eta)=0$.
+Theorem~\ref{t:zero} is the limit case $\eps\to0$ of the linearized equation of Section~\ref{s:lin}. Let $d=3$, and consider the bodies of revolution with the support functions $1+\eps a+rG$. By Remark~\ref{r:param}, $P_K-M_K$ is a smooth function of $(\eps,r)$, and by the expansion quoted before Theorem~\ref{t:zero} its terms of second order are $\frac12V_{\eps a+rG}$. So its derivative with respect to $r$ at $r=0$ is $\eps B(a,G)+O(\eps^2)$. If $G=G_\eta$ is a direction in which $P_K$ does not change, then to first order in $\eps$ the equation $D\cM(0)\eta=0$ says that $B(a,G_\eta)=0$.
 \end{remark}
 
 \subsection*{Acknowledgments}
@@ -853,6 +864,12 @@ R.~J. Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Updat
 
 \bibitem[GRYZ12]{GRYZ12}
 R.~J. Gardner, D.~Ryabogin, V.~Yaskin and A.~Zvavitch, \emph{A problem of Klee on inner section functions of convex bodies}, J. Differential Geom. \textbf{91} (2012), no.~2, 261--279.
+
+\bibitem[GSW97]{GSW97}
+P.~Goodey, R.~Schneider and W.~Weil, \emph{On the determination of convex bodies by projection functions}, Bull. London Math. Soc. \textbf{29} (1997), no.~1, 82--88.
+
+\bibitem[GV94]{GV94}
+R.~J. Gardner and A.~Vol\v{c}i\v{c}, \emph{Tomography of convex and star bodies}, Adv. Math. \textbf{108} (1994), no.~2, 367--399.
 
 \bibitem[Ham82]{Ham82}
 R.~S. Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~1, 65--222.

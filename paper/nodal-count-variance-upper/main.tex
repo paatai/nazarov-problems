@@ -45,7 +45,7 @@
 
 \title[Variance of component counts of random waves]{The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Draft 1, 22 December 2026}
+\date{Version 1.0, 22 December 2026}
 
 \subjclass[2020]{Primary 60G60; Secondary 60G15, 60F05, 58J50, 33C55}
 \keywords{Random spherical harmonics, random plane wave, nodal domains, level sets, variance, Wiener chaos, central limit theorem}
@@ -65,7 +65,7 @@ Let $f_n$ be the random spherical harmonic of degree $n$, that is, the centred G
 \end{quote}
 The upper bound holds with $\sigma=\frac2{15}$ \cite[Remark~1.2]{NS09}. The heuristics even predict that $\Var N(f_n)\sim bn^2$ with some $b>0$, and that the fluctuations of $N(f_n)$ are Gaussian \cite{BS02,NS09,NS10}.
 
-On the scale $1/n$ the functions $f_n$ converge to the random plane wave $g$, the centred Gaussian function on $\R^2$ with covariance $\E g(x)g(y)=J_0(|x-y|)$. We fix a non-empty bounded convex open set $\Omega\subset\R^2$. For $\ell\in\R$ and $R>0$ let $N_\LS(R,\ell)$ be the number of connected components of the level set $\{g=\ell\}$, and $N_\ES(R,\ell)$ the number of connected components of the excursion set $\{g\ge\ell\}$, that are contained in $R\Omega$. We write $N(R)=N_\LS(R,0)$ for the number of nodal components. The best upper bound in the literature is $\Var N_\star(R,\ell)\le CR^{7/2}$, $\star\in\{\LS,\ES\}$, for squares and all $\ell$ \cite[Corollary~2]{BMM25}. On the other hand $\Var N_\star(R,\ell)\ge cR^3$ at many levels $\ell\ne0$ \cite{BMM22}. Beliaev, McAuley and Muirhead conjecture \cite[Conjecture~2.22]{BMM22} that outside a finite, possibly empty set of levels $\Var N_\star(R,\ell)$ is asymptotic to a positive constant times $R^3$, and that it is $o(R^3)$ at the levels of this set. They ask whether the constant is proportional to the square of $\ell$ times the derivative of the mean density of components \cite[Question~2.24]{BMM22}, whether the fluctuations are Gaussian \cite[Question~2.25]{BMM22}, and what the order of the variance is at $\ell=0$ \cite[Question~2.26]{BMM22}.
+On the scale $1/n$ the functions $f_n$ converge to the random plane wave $g$, the centred Gaussian function on $\R^2$ with covariance $\E g(x)g(y)=J_0(|x-y|)$. We fix a non-empty bounded convex open set $\Omega\subset\R^2$. For $\ell\in\R$ and $R>0$ let $N_\LS(R,\ell)$ be the number of connected components of the level set $\{g=\ell\}$, and $N_\ES(R,\ell)$ the number of connected components of the excursion set $\{g\ge\ell\}$, that are contained in $R\Omega$. We write $N(R)=N_\LS(R,0)$ for the number of nodal components. The best upper bound in the literature is $\Var N_\star(R,\ell)\le CR^{7/2}$, $\star\in\{\LS,\ES\}$, for squares and all $\ell$ \cite[Corollary~2]{BMM25}. (Statements in papers that are on arXiv are quoted with the numbers of the arXiv versions.) On the other hand $\Var N_\star(R,\ell)\ge cR^3$ at many levels $\ell\ne0$ \cite{BMM22}. Beliaev, McAuley and Muirhead conjecture \cite[Conjecture~2.22]{BMM22} that outside a finite, possibly empty set of levels $\Var N_\star(R,\ell)$ is asymptotic to a positive constant times $R^3$, and that it is $o(R^3)$ at the levels of this set. They ask whether the constant is proportional to the square of $\ell$ times the derivative of the mean density of components \cite[Question~2.24]{BMM22}, whether the fluctuations are Gaussian \cite[Question~2.25]{BMM22}, and what the order of the variance is at $\ell=0$ \cite[Question~2.26]{BMM22}.
 
 \subsection{All nodal components}
 $C$ and $c$ denote positive constants, which may change from line to line.
@@ -91,7 +91,7 @@ C_aA^2\,n^2\log n&\text{if }0\le a<\frac12 ,
 where $C$ is an absolute constant and $C_a$ depends only on $a$.
 \end{theorem}
 
-So the upper half of the conjecture, $\Var N(f_n)\le n^{2+o(1)}$, would follow from $\mm_n(L)\le L^{1/2+o(1)}$ uniformly in $n$. In critical percolation, the model of Bogomolny and Schmit, the corresponding quantity is bounded. Every bound $\mm_n(L)\le CL^{1-c}$ with $0<c<\frac12$ improves the exponent $\frac52$ in Theorem~\ref{t:upper}(a) to $\frac52-c$. By a bound for the number of long nodal arcs such a $c$ exists \cite{N091,N096}; it is not explicit.
+So the upper half of the conjecture, $\Var N(f_n)\le n^{2+o(1)}$, would follow from $\mm_n(L)\le L^{1/2+o(1)}$ uniformly in $n$. In critical percolation, the model of Bogomolny and Schmit, the corresponding quantity is bounded. Every bound $\mm_n(L)\le CL^{1-c}$ with $0<c<\frac12$ improves the exponent $\frac52$ in Theorem~\ref{t:upper}(a) to $\frac52-c$. By a bound for the number of long nodal arcs such a $c$ exists \cite{N091,N096}; it is not explicit. For the random plane wave there is a similar statement, see \eqref{eq:mainplane}.
 
 \subsection{Nodal components of bounded diameter}
 Let $j_0=2.404\ldots$ be the first positive zero of $J_0$. For $\rho>0$ let $N_\rho(f_n)$ be the number of components of $\{f_n=0\}$ of diameter at most $\rho/n$. If $\rho<2j_0$, there are no such components for large $n$, by the Faber--Krahn and the isodiametric inequality. Put
@@ -110,7 +110,7 @@ Let $\rho>2j_0$.
 \end{enumerate}
 \end{theorem}
 
-The condition $b_\rho\ne0$ is not empty: $b_\rho<0$ for all $\rho$ in some interval $(2j_0,2j_0+\delta)$. The proof is long and is given elsewhere \cite{N088}. For other $\rho$ we do not know a proof, but in simulations $b_\rho$ is negative for all $\rho$ that were tested (Section~\ref{s:remarks}). So the variance of the number of components of diameter $O(1/n)$ exceeds the order $n^2$ by the factor $\log n$ if $b_\rho\ne0$. Nothing follows for $\Var N(f_n)$, because our constants depend on $\rho$.
+The condition $b_\rho\ne0$ is not empty: there is $\delta>0$ such that $b_\rho<0$ for all $\rho\in(2j_0,2j_0+\delta)$ \cite{N088}. We do not include the proof, which is long. For other $\rho$ we do not know a proof, but in simulations $b_\rho$ is negative for all $\rho$ that were tested (Section~\ref{s:remarks}). In all cases $\Var N_\rho(f_n)\ge c(\rho)n^2$ for large $n$ \cite{N096}. So the variance of the number of components of diameter at most $\rho/n$ has the exact order $n^2\log n$ if $b_\rho\ne0$, and $n^2$ if $b_\rho=0$. Nothing follows for $\Var N(f_n)$, because our constants depend on $\rho$.
 
 \subsection{Levels different from zero}
 Put
@@ -127,7 +127,7 @@ Let $\star\in\{\LS,\ES\}$.
 \lim_{R\to\infty}R^{-3}\,\E\Bigl|N_\star(R,\ell)-\E N_\star(R,\ell)-c_\star(\ell)\int_{R\Omega}(g^2-1)\dd x\Bigr|^2=0 .
 \]
 \item[(c)] $\lim_{R\to\infty}R^{-3}\Var N_\star(R,\ell)=\mathcal I(\Omega)\,\ell^2\nu_\star'(\ell)^2$ for $\ell\ne0$. For $\ell=0$ the limit is $0$.
-\item[(d)] For $\ell_1,\dots,\ell_m\in\R$ the vector $R^{-3/2}\bigl(N_\star(R,\ell_i)-\E N_\star(R,\ell_i)\bigr)_{i\le m}$ converges in law to $2\sqrt{\mathcal I(\Omega)}\,\bigl(c_\star(\ell_i)\bigr)_{i\le m}Z$, where $Z$ is one standard normal variable. In particular $N_\star(R,\ell)$ is asymptotically normal if $\ell\ne0$ and $\nu'_\star(\ell)\ne0$.
+\item[(d)] Let $\ell_1,\dots,\ell_m\in\R$, and let $Z$ be a standard normal variable. As $R\to\infty$, the vector with the components $R^{-3/2}\bigl(N_\star(R,\ell_i)-\E N_\star(R,\ell_i)\bigr)$, $i\le m$, converges in law to the vector with the components $2\sqrt{\mathcal I(\Omega)}\,c_\star(\ell_i)\,Z$. In particular $N_\star(R,\ell)$ is asymptotically normal if $\ell\ne0$ and $\nu'_\star(\ell)\ne0$.
 \end{enumerate}
 \end{theorem}
 
@@ -149,12 +149,15 @@ At a level $\ell\neq0$ the part of order $2$ does not vanish. All other orders t
 For the components of diameter at most $\rho$ the orders $q\ge6$ contribute $O(n^2)$ to the variance. The part of order $4$ is $b_\rho h_n+O(n)$, because at large distances the correlations of the coefficients depend only on $k$ modulo $4$. The number $b_\rho$ is found with the Cameron--Martin formula for the shift by a plane wave.
 
 \subsection{Relation to earlier work}
-\emph{Upper bounds.} For $f_n$ the exponents $\frac72$ and $\frac{10}3+\gamma$, $\gamma>0$, were obtained in the companion papers \cite{IvA,IvB}, the first one by the method of \cite{BMM25}, the second one by concentration of measure. For the random plane wave the exponent $4-\frac18$ follows from the concentration estimate of \cite{LP26}, and $\frac72$ is \cite[Corollary~2]{BMM25}. That the parts of order $1$ and $2$ vanish for functionals of $f_n$ that are invariant under rotations and scaling is known \cite[Corollaries~2.18--2.20]{GMPPS25}. McAuley and Muirhead \cite{MM25} expanded the number of clusters of the Gaussian free field on $\Z^d$, $d\ge3$, in Wiener chaoses and found that the leading term cancels at the symmetric level. The decomposition by size, the estimate of the correlations, and Theorems~\ref{t:upper} and~\ref{t:reduction} are new as far as we know.
-\emph{Lower bounds.} $\Var N(f_n)\ge n^\sigma$ with an unquantified $\sigma>0$ is the theorem of \cite{NS20}. It is improved to $cn$, and to $cR$ for $\Var N(R)$, in \cite{N096,N225}.
+\emph{Upper bounds.} For $f_n$ the exponents $\frac72$ and $\frac{10}3+\gamma$, $\gamma>0$, were obtained in the companion papers \cite{IvA,IvB}, the first one by the method of \cite{BMM25}, the second one by concentration of measure. For the random plane wave the exponent $4-\frac18$ follows from the concentration estimate of \cite{LP26}, and $\frac72$ is \cite[Corollary~2]{BMM25}. That the parts of order $1$ and $2$ vanish for functionals of $f_n$ that are invariant under rotations and scaling is known \cite[Corollaries~2.18--2.20]{GMPPS25}. McAuley and Muirhead \cite{MM25} expanded the number of clusters of the Gaussian free field on $\Z^d$, $d\ge3$, in Wiener chaoses and found that the leading term cancels at the symmetric level.
+
+\emph{Lower bounds.} $\Var N(f_n)\ge n^\sigma$ with an unquantified $\sigma>0$ is the theorem of \cite{NS20}. In the companion paper \cite{IvC} it is improved to $cn$, and to $cR$ for the random plane wave in the disc of radius $R$.
 
 \emph{Bounded diameter.} The asymptotics $\E h_n^2\sim576\,n^2\log n$ and the central limit theorem for $h_n$ are due to Marinucci and Wigman \cite{MW14}. That a geometric functional of $f_n$ is asymptotically a multiple of $h_n$ was known for the length of the nodal set \cite{Wig10,MRW20} and for the number of critical points \cite{CW17,CM22}; see \cite{Gas25} for general functionals of finitely many derivatives at a point. Theorem~\ref{t:small} is the analogue for a number of components, which is not of this kind.
 
 \emph{Levels $\ell\ne0$.} The lower bound $cR^3$ under a condition on the derivative of $\nu_\star$ is \cite[Theorem~2.15]{BMM22}. Part (a) of Theorem~\ref{t:level} also follows from \cite[Theorem~2.11]{BMM20} and the theorem of Muirhead, Rivera and Vanneuville that the level lines at levels $\ell\neq0$ are bounded \cite[Theorem~1.3]{MRV23}; our proof does not use percolation. That the part of order $2$ dominates and is given by the derivative in the direction of scaling is well known for local functionals, for instance for the Euler characteristic of the excursion sets \cite{DST}, and in \cite{MM25} for clusters of the lattice Gaussian free field. For planar fields with rapidly decaying correlations the variance has the order of the area, and a central limit theorem is known \cite{BMM24,McA26}.
+
+As far as we know, the following is new: Theorems~\ref{t:upper}, \ref{t:reduction} and~\ref{t:small}, parts (b)--(d) of Theorem~\ref{t:level}, the decomposition by size, and the estimate of the correlations in Lemma~\ref{l:corr}.
 
 \subsection{What remains open}
 The orders of $\Var N(f_n)$ and of $\Var N(R)$; the order of the variance at the exceptional levels $\ell\ne0$, and whether there are finitely many of them; whether $b_\rho\ne0$ for every $\rho>2j_0$, and the behaviour of $b_\rho$ as $\rho\to\infty$. If Theorem~\ref{t:small} is typical for all components, then $\Var N(f_n)$ is of order $n^2\log n$ and not $n^2$; we do not know whether this is so.
@@ -182,7 +185,7 @@ Let $x\in X$, let $\uu$ be a unit tangent vector at $x$, and let $(r,\varphi)$ b
 \[
 \lambda_k(r)=\Bigl(\frac{(n-k)!}{(n+k)!}\Bigr)^{1/2}(\sin\theta)^k\,P_n^{(k)}(\cos\theta),\quad\theta=\frac r{\nb},\qquad\lambda_{-k}=(-1)^k\lambda_k ,
 \]
-where $P_n^{(k)}$ is the $k$-th derivative of $P_n$. For $n=\infty$ let $\lambda_k=J_k$, $k\in\Z$. Put $E_k=E_k^{x,\uu}=\lambda_k(r)e^{ik\varphi}$ for $|k|\le n$. By the addition theorems for Legendre and Bessel functions $\cK(y,y')=\sum_kE_k(y)\overline{E_k(y')}$. So $(E_k)_{|k|\le n}$ is an orthonormal basis of $\cH$, and
+where $P_n^{(k)}$ is the $k$-th derivative of $P_n$. For $n=\infty$ let $\lambda_k=J_k$, $k\in\Z$. Put $E_k=E_k^{x,\uu}=\lambda_k(r)e^{ik\varphi}$ for $|k|\le n$. By the addition theorems for Legendre and Bessel functions $\cK(y,y')=\sum_kE_k(y)\overline{E_k(y')}$, and the $E_k$ are linearly independent, since they have different angular frequencies. So $(E_k)_{|k|\le n}$ is an orthonormal basis of $\cH$, and
 \begin{equation}\label{eq:modes}
 f=\sum_{|k|\le n}a_kE_k,\qquad a_k=a_k(x,\uu)=\langle f,E_k\rangle,\qquad\E a_j\overline{a_k}=\delta_{jk},\qquad a_{-k}=(-1)^k\overline{a_k},\qquad a_0=f(x).
 \end{equation}
@@ -359,7 +362,7 @@ If $p\in\gamma$, then $d(\cdot,\gamma)\le\frac L2$ on $B(p,\frac L2)$; so $w_\ga
 \begin{lemma}\label{l:stab}
 There is an absolute $\eps_0>0$ with the following properties. Let $x\in X$, $1\le r\le\nb/10$, $0<\eps\le\eps_0$, $B=B(x,r+1)$.
 
-\textup{(a)} Let $u,u'$ be real analytic near $\overline B$, $\|u-u'\|_{C^1(B)}\le\eps$ and $|u-\ell|+|\nabla u|\ge\eps^{1/4}$ on $B$. Then there is an injective map $\gamma\mapsto\gamma'$ from the set of the level curves of $u$ in $B(x,r+\frac12)$ to the set of the level curves of $u'$, whose image contains all level curves of $u'$ in $B(x,r)$. The Hausdorff distance of $\gamma$ and $\gamma'$ is at most $4\eps^{3/4}$, and $\varsigma(\gamma)=\varsigma(\gamma')$.
+\textup{(a)} Let $u,u'$ be real analytic near $\overline B$, $\|u-u'\|_{C^1(B)}\le\eps$ and $|u-\ell|+|\nabla u|\ge\eps^{1/4}$ on $B$. Then there is an injective map $\gamma\mapsto\gamma'$ from the set of the level curves of $u$ in $B(x,r+\frac12)$ to the set of the level curves of $u'$, whose image contains all level curves of $u'$ in $B(x,r)$. The Hausdorff distance of $\gamma$ and $\gamma'$ is at most $2\eps^{3/4}$, and $\varsigma(\gamma)=\varsigma(\gamma')$.
 
 \textup{(b)} Let $u=f+v$ with a deterministic $v$, $\|v\|_{C^2(B)}\le1$. The probability that $|u-\ell|+|\nabla u|<\eps^{1/4}$ at some point of $B$ is at most $Cr^2\eps^{1/5}$.
 \end{lemma}
@@ -367,7 +370,7 @@ There is an absolute $\eps_0>0$ with the following properties. Let $x\in X$, $1\
 \begin{proof}
 (a) Let $\beta=\eps^{1/4}$ and $u_s=u+s(u'-u)$, $0\le s\le1$. If $z\in B$ and $u_s(z)=\ell$, then $|u(z)-\ell|\le\eps$, so $|\nabla u(z)|\ge\beta-\eps$ and $|\nabla u_s(z)|\ge\beta-2\eps\ge\frac\beta2$. The field $V_s=-(u'-u)\nabla u_s/|\nabla u_s|^2$ satisfies $|V_s|\le2\eps/\beta=2\eps^{3/4}\le\frac14$ at these points, and its flow preserves the set $\{(s,z):u_s(z)=\ell\}$. So this flow carries every level curve $\gamma\subset B(x,r+\frac12)$ of $u$ in $B$ to a level curve $\gamma'$ of $u'$, and the backward flow carries every level curve of $u'$ in $B(x,r)$ to one of $u$ in $B(x,r+\frac12)$. No point moves by more than $2\eps^{3/4}$. The side of the curve on which $u_s>\ell$ does not change during the motion.
 
-(b) Let $Q=\eps^{-1/40}$. The probability that $\|u\|_{C^2(B)}>Q$ is at most $Cr^2\eps$ by Lemma~\ref{l:modes}(c). Otherwise $|u-\ell|\le3\beta$ and $|\nabla u|\le3\beta$ at a point of a fixed net of $B$ with spacing $\beta/Q$ and at most $Cr^2(Q/\beta)^2$ points. The density of $(u,\partial_1u,\partial_2u)$ at a point is bounded, so the probability is at most $Cr^2(Q/\beta)^2\beta^3=Cr^2Q^2\beta=Cr^2\eps^{1/5}$.
+(b) Let $\beta=\eps^{1/4}$ and $Q=\eps^{-1/40}$. The probability that $\|u\|_{C^2(B)}>Q$ is at most $Cr^2\eps$ by Lemma~\ref{l:modes}(c). Take a net of $B$ with spacing $\beta/Q$ and at most $Cr^2(Q/\beta)^2$ points. If $\|u\|_{C^2(B)}\le Q$ and $|u-\ell|+|\nabla u|<\beta$ at some point of $B$, then $|u-\ell|\le3\beta$ and $|\nabla u|\le3\beta$ at a point of the net. As the density of $(u,\partial_1u,\partial_2u)$ at a point is bounded, this has probability at most $Cr^2(Q/\beta)^2\beta^3=Cr^2Q^2\beta=Cr^2\eps^{1/5}$.
 \end{proof}
 
 For $H\ge1$ and $t\ge0$ let $\cut t=t$ if $t\le H$ and $\cut t=0$ if $t>H$.
@@ -384,13 +387,13 @@ The second estimate follows from the first one, because $\cut{\psi_x^L(f_{\le K}
 \[
 \Prob(G^c)\le C8^{-K}4^K+CL^2\,4^{-K/5}\le C2^{-K/4}.
 \]
-On $G$ the curves that contribute to $\psi(f)$ or to $\psi(f_{\le K})$ correspond to each other. If two curves have Hausdorff distance at most $h=4\eps^{3/4}$, then their diameters differ by at most $2h$ and the integrals in the denominators of \eqref{eq:psi}, which are at least $cL^2$, by at most $ChL$; so $\chi_L(\diam\gamma)w_\gamma^L(x)$ and $\chi_L(\diam\gamma')w_{\gamma'}^L(x)$ differ by at most $ChL^{-3}$. Hence on $G$ $|\psi(f)-\psi(f_{\le K})|\le C\eps^{3/4}\mathcal N$, where $\mathcal N$ is the number of level curves of $f$ in $B$ with $\frac L4<\diam\gamma<3L$ if $L\ge2$, or with $\diam\gamma<3$ if $L=1$. As in Lemma~\ref{l:psi}, $\|\mathcal N\|\le CL$. So $\|(\psi(f)-\psi(f_{\le K}))\one_G\|\le C2^{-K}$.
+On $G$ the curves that contribute to $\psi(f)$ or to $\psi(f_{\le K})$ correspond to each other. If two curves have Hausdorff distance at most $h=2\eps^{3/4}$, then their diameters differ by at most $2h$ and the integrals in the denominators of \eqref{eq:psi}, which are at least $cL^2$, by at most $ChL$; so $\chi_L(\diam\gamma)w_\gamma^L(x)$ and $\chi_L(\diam\gamma')w_{\gamma'}^L(x)$ differ by at most $ChL^{-3}$. Hence on $G$ $|\psi(f)-\psi(f_{\le K})|\le C\eps^{3/4}\mathcal N$, where $\mathcal N$ is the number of level curves of $f$ in $B$ with $\frac L4<\diam\gamma<3L$ if $L\ge2$, or with $\diam\gamma<3$ if $L=1$. As in Lemma~\ref{l:psi}, $\|\mathcal N\|\le CL$. So $\|(\psi(f)-\psi(f_{\le K}))\one_G\|\le C2^{-K}$.
 
 On $G\cap\{\psi(f_{\le K})>H\}$ either $\psi(f)\ge\frac H2$, or $\psi(f)<\frac H2<|\psi(f)-\psi(f_{\le K})|$. Therefore
 \[
 \bigl\|\psi(f)-\cut{\psi(f_{\le K})}\bigr\|\le2\bigl\|(\psi(f)-\psi(f_{\le K}))\one_G\bigr\|+\bigl\|\psi(f)\one\{\psi(f)\ge\tfrac H2\}\bigr\|+\|\psi(f)\one_{G^c}\|+H\,\Prob(G^c)^{1/2}.
 \]
-By Lemma~\ref{l:psi} the second term is at most $\|\psi(f)\|_{5/2}^{5/4}(\frac H2)^{-1/4}\le C2^{-K/400}$, the third one at most $\|\psi(f)\|_{5/2}\Prob(G^c)^{1/10}\le C2^{-K/40}$, and the last one at most $C2^{K/100-K/8}$.
+By Lemma~\ref{l:psi} the second term is at most $\|\psi(f)\|_{5/2}^{5/4}(\frac H2)^{-1/4}\le C2^{-K/400}$. By H\"older's inequality the third one is at most $\|\psi(f)\|_{5/2}\Prob(G^c)^{1/10}\le C2^{-K/40}$, and the last one is at most $C2^{K/100-K/8}$.
 \end{proof}
 
 \section{Random spherical harmonics: the upper bounds}\label{s:sphere}
@@ -506,7 +509,7 @@ Let $R\ge1$, $1\le L\le R$, $A=R\Omega$ and $\widetilde N_L=\int_A\psi_x^L(g)\dd
 \begin{proof}
 For $\zeta\in\R^2$ let $\widehat{\one_A}(\zeta)=\int_Ae^{ix\cdot\zeta}\dd x$, and for $r>0$ let $M_A(r)=\frac1{2\pi}\int_0^{2\pi}|\widehat{\one_A}(r\xi(\vartheta))|^2\dd\vartheta$.
 
-\emph{Claim:} $M_A(r)\le CR^{3/2}r^{-5/2}$. We have $M_A(r)=\iint_{A\times A}J_0(r|x-y|)\dd x\dd y$. Introduce the line through $x$ and $y$ and the positions of $x$, $y$ on it: $dx\,dy=|s-t|\,ds\,dt\,dp\,d\phi$, where $\phi\in[0,\pi)$ is the direction of the line and $p\in\R$ its distance from the origin. The line meets the convex set $A$ in a chord of some length $\Lambda\le CR$, and this happens only for $p$ in an interval of length at most $CR$. Since $\frac{d}{dt}\bigl(\frac tr J_1(rt)\bigr)=tJ_0(rt)$, integration by parts gives
+\emph{Claim:} $M_A(r)\le CR^{3/2}r^{-5/2}$. We have $M_A(r)=\iint_{A\times A}J_0(r|x-y|)\dd x\dd y$. Introduce the line through $x$ and $y$ and the positions of $x$, $y$ on it: $dx\,dy=|s-t|\,ds\,dt\,dp\,d\phi$, where $\phi\in[0,\pi)$ is the direction of the line and $p\in\R$ its signed distance from the origin. The line meets the convex set $A$ in a chord of some length $\Lambda\le CR$, and this happens only for $p$ in an interval of length at most $CR$. Since $\frac{d}{dt}\bigl(\frac tr J_1(rt)\bigr)=tJ_0(rt)$, integration by parts gives
 \[
 \int_0^\Lambda\!\!\int_0^\Lambda J_0(r|s-t|)|s-t|\dd s\dd t=2\int_0^\Lambda(\Lambda-t)\,t\,J_0(rt)\dd t=\frac2r\int_0^\Lambda tJ_1(rt)\dd t=\frac2{r^3}\int_0^{r\Lambda}vJ_1(v)\dd v .
 \]
@@ -549,7 +552,7 @@ If $\ell=0$ and $\star=\LS$, then $\|N(R)-\E N(R)\|\le CR^{5/4}$.
 \begin{proof}
 The convergence follows from $0\le\mu_L\le\|\psi_0^L(g)\|\le CL^{-1}$ and Lemma~\ref{l:second}(b). Let $A=R\Omega$.
 
-\emph{Components and curves.} Almost surely $\ell$ is a regular value of $g$. Then the components of $\{g=\ell\}$ contained in $A$ are level curves. A bounded component $E$ of $\{g\ge\ell\}$ has exactly one boundary curve $\gamma_E$ with $E\subset\overline{\inter\gamma_E}$; the map $E\mapsto\gamma_E$ is a bijection onto the set of the level curves $\gamma$ with $g>\ell$ in $\inter\gamma$ near $\gamma$, and $E\subset A$ if and only if $\gamma_E\subset A$, because $A$ is convex. So in both cases $N_\star(R,\ell)=\sum_{\gamma\subset A}\varsigma(\gamma)$.
+\emph{Components and curves.} Almost surely $\ell$ is a regular value of $g$. Then the components of $\{g=\ell\}$ contained in $A$ are level curves. A bounded component $P$ of $\{g\ge\ell\}$ has exactly one boundary curve $\gamma_P$ with $P\subset\overline{\inter\gamma_P}$; the map $P\mapsto\gamma_P$ is a bijection onto the set of the level curves $\gamma$ with $g>\ell$ in $\inter\gamma$ near $\gamma$, and $P\subset A$ if and only if $\gamma_P\subset A$, because $A$ is convex. So in both cases $N_\star(R,\ell)=\sum_{\gamma\subset A}\varsigma(\gamma)$.
 
 \emph{Large curves and the boundary.} Let $L_R$ be the largest power of $2$ with $L_R\le R$. For $L\le L_R$ put $N_L=\sum_{\gamma\subset A}\varsigma(\gamma)\chi_L(\diam\gamma)$ and $\widetilde N_L=\int_A\psi_x^L(g)\dd x$. The curves $\gamma\subset A$ with $\diam\gamma>L_R$ have length $>R$, so by Lemma~\ref{l:length} the $L^2$ norm of their number is at most $R^{-1}\|\Lambda(A)\|\le CR$. If a curve $\gamma$ has a distance $>L$ from $\partial A$, then $\int_Aw_\gamma^L$ is $1$ for $\gamma\subset A$ and $0$ for $\gamma\cap A=\emptyset$. So $|N_L-\widetilde N_L|$ is at most the number of the level curves with $\chi_L(\diam\gamma)>0$ in the $3L$-neighbourhood of $\partial A$. This set is covered by $CRL$ unit discs, so for $L\ge2$ the norm of this number is at most $L^{-1}\cdot CRL=CR$ by Lemma~\ref{l:length}, and for $L=1$ it is at most $CR$ by Lemma~\ref{l:smallcurves} in addition. Altogether
 \begin{equation}\label{eq:bdry}
@@ -595,7 +598,7 @@ By Schur's test the norm of this form is at most $C\int_{-\pi}^\pi r^2(1+r|\eta|
 \end{remark}
 
 \begin{remark}\label{r:rates}
-\emph{Rates.} By \eqref{eq:approx} and \eqref{eq:energy}, $\Var N_\star(R,\ell)=4\mathcal I(\Omega)c_\star(\ell)^2R^3+O(R^{11/4}\log R)$. If $c_\star(\ell)\ne0$, then the Wasserstein distance between the law of $N_\star(R,\ell)$, centred and normalized, and the standard normal law is at most $CR^{-1/4}\log R$; the constant depends on $c_\star(\ell)$. For $\sum_i\tau_i(\zeta_i^2-1)$ this follows with the bound $C\sum_i\tau_i^3(\sum_i\tau_i^2)^{-3/2}\le CR^{-1/2}$ for sums of independent variables, and the remainder in \eqref{eq:approx} contributes $CR^{5/4}\log R\cdot R^{-3/2}$.
+\emph{Rates.} By \eqref{eq:approx} and \eqref{eq:energy}, $\Var N_\star(R,\ell)=4\mathcal I(\Omega)c_\star(\ell)^2R^3+O(R^{11/4}\log R)$. If $c_\star(\ell)\ne0$, then the Wasserstein distance between the law of $N_\star(R,\ell)$, centred and normalized, and the standard normal law is at most $CR^{-1/4}\log R$; the constant depends on $c_\star(\ell)$. Indeed, for the normalized variable $\sum_i\tau_i(\zeta_i^2-1)$ this distance is at most $C(\sum_i\tau_i^4)^{1/2}(\sum_i\tau_i^2)^{-1}\le CR^{-1/2}$ by \cite[Theorem~3.1 and Proposition~3.2]{NP09}, and the remainder in \eqref{eq:approx} contributes $CR^{5/4}\log R\cdot R^{-3/2}$.
 \end{remark}
 
 \section{Nodal components of bounded diameter}\label{s:small}
@@ -653,13 +656,13 @@ Let $n_0\le n\le\infty$, $x\in X$, $B=B(x,\rho+6)$.
 \begin{equation}\label{eq:pair}
 |d(a,b)-\rho_n|\le\eta:=\eps^{1/2},\qquad u(a)=u(b)=0,\qquad\partial_\perp u(a)=\partial_\perp u(b)=0 .
 \end{equation}
-On $G$ Lemma~\ref{l:stab}(a) applies with $r=\rho+3$. If $\gamma$ is a level curve of $u$ in $B(x,\rho+3)$ and $\diam\gamma=d(a,b)$ with $a,b\in\gamma$, then $\gamma$ is orthogonal at $a$ and $b$ to the geodesic through $a$ and $b$, and so $\partial_\perp u(a)=\partial_\perp u(b)=0$. By \eqref{eq:pair} $|\diam\gamma-\rho_n|>\eta$. The diameters of $\gamma$ and $\gamma'$ differ by at most $8\eps^{3/4}<\eta$. So $\diam\gamma\le\rho_n$ if and only if $\diam\gamma'\le\rho_n$. The weights $w_\gamma^1(x)$ and $w_{\gamma'}^1(x)$ differ by at most $C\eps^{3/4}$, and by (a) $|\psi_x(u)-\psi_x(u')|\le C\eps^{3/4}$ on $G$.
+On $G$ Lemma~\ref{l:stab}(a) applies with $r=\rho+3$. If $\gamma$ is a level curve of $u$ in $B(x,\rho+3)$ and $\diam\gamma=d(a,b)$ with $a,b\in\gamma$, then $\gamma$ is orthogonal at $a$ and $b$ to the geodesic through $a$ and $b$, and so $\partial_\perp u(a)=\partial_\perp u(b)=0$. By \eqref{eq:pair} $|\diam\gamma-\rho_n|>\eta$. The diameters of $\gamma$ and $\gamma'$ differ by at most $4\eps^{3/4}<\eta$. So $\diam\gamma\le\rho_n$ if and only if $\diam\gamma'\le\rho_n$. The weights $w_\gamma^1(x)$ and $w_{\gamma'}^1(x)$ differ by at most $C\eps^{3/4}$, and by (a) $|\psi_x(u)-\psi_x(u')|\le C\eps^{3/4}$ on $G$.
 
 It remains to bound $\Prob(G^c)$. By Lemmas~\ref{l:modes}(c) and~\ref{l:stab}(b) only the last condition has to be considered, under the assumption $\|u\|_{C^2(B)}\le Q$. The set of all pairs $(a,b)$ with $|d(a,b)-\rho_n|\le\eta$ in $B(x,\rho+3)^2$ is covered by $C\eta^{-3}$ balls of radius $\eta$ with centres in it. If \eqref{eq:pair} holds for some $(a,b)$, then at the centre $(a',b')$ of one of these balls the four numbers $u(a'),u(b'),\partial_\perp u(a'),\partial_\perp u(b')$ are at most $CQ\eta$ in modulus. We claim that $(f(a'),f(b'),\partial_\perp f(a'),\partial_\perp f(b'))$ has a density at most $C$. Then the probability is at most $C\eta^{-3}(Q\eta)^4=CQ^4\eta=C\eps^{2/5}$. To prove the claim note that by reflection the pair of the values and the pair of the derivatives are independent. With $s=d(a',b')$ their correlation coefficients are $\lambda_0(s)$ and, by the computation of $t_{11}$ in the proof of Lemma~\ref{l:two}(a), $\frac{2\lambda_1(s)}{\nb\sin(s/\nb)}$. By Lemma~\ref{l:limit} these converge, uniformly for $\frac\rho2\le s\le2\rho+1$, to $J_0(s)$ and $\frac{2J_1(s)}s$ as $n\to\infty$. For $s>0$ both limits are less than $1$ in modulus, because $J_0(s)=\int e^{is\cos\vartheta}\frac{d\vartheta}{2\pi}$ and $\frac{2J_1(s)}s=\int e^{is\cos\vartheta}\,2\sin^2\!\vartheta\,\frac{d\vartheta}{2\pi}$.
 
-(c) Use (b) with $v=0$, $u'=f_{\le K}$, $\eps=4^{-K}$ and Lemma~\ref{l:modes}(b). Let $M=\max|k_i|\ge1$. The Wick product is orthogonal to $L^2(\cG_{M-1}^x)$, and its norm is at most $\sqrt{q!}$. So the second estimate follows from the first one with $K=M-1$.
+(c) For $K\ge1$ use (b) with $v=0$, $u'=f_{\le K}$, $\eps=4^{-K}$ and Lemma~\ref{l:modes}(b); for $K=0$ use (a). Let $M=\max|k_i|\ge1$. The Wick product is orthogonal to $L^2(\cG_{M-1}^x)$, and its norm is at most $\sqrt{q!}$. So the second estimate follows from the first one with $K=M-1$.
 
-(d) Put $u=g$, $u'=f^{(n)}\circ\exp_x$, $\eps=n^{-1/8}$, and proceed as in (b) in the plane. By Lemma~\ref{l:limit} $\Prob(\|u-u'\|_{C^2(B(0,\rho+6))}>\eps)\le Cn^{-1/8}$. The functional $\psi_x(f^{(n)})$ is computed with the distances and areas of $X_n$, which in the coordinates $\exp_x$ differ from the Euclidean ones by $O(n^{-2})$, and with $\rho_n=\rho+O(n^{-1})$ instead of $\rho$. So the diameters of corresponding curves minus $\rho$ and $\rho_n$, respectively, differ by at most $8\eps^{3/4}+Cn^{-1}<\eta$, and the weights by at most $C\eps^{3/4}$.
+(d) Put $u=g$, $u'=f^{(n)}\circ\exp_x$, $\eps=n^{-1/8}$, and proceed as in (b) in the plane. By Lemma~\ref{l:limit} $\Prob(\|u-u'\|_{C^2(B(0,\rho+6))}>\eps)\le Cn^{-1/8}$. The functional $\psi_x(f^{(n)})$ is computed with the distances and areas of $X_n$, which in the coordinates $\exp_x$ differ from the Euclidean ones by $O(n^{-2})$, and with $\rho_n=\rho+O(n^{-1})$ instead of $\rho$. So the diameters of corresponding curves minus $\rho$ and $\rho_n$, respectively, differ by at most $4\eps^{3/4}+Cn^{-1}<\eta$, and the weights by at most $C\eps^{3/4}$.
 \end{proof}
 
 \subsection{The parts of order different from four}
@@ -710,7 +713,7 @@ For $n_0\le n\le\infty$ let
 \[
 A_k^{(n)}=\E\,\psi_x(f^{(n)})\,\wick{\overline{a_{k_1}}\,\overline{a_{k_2}}\,\overline{a_{k_3}}\,\overline{a_{k_4}}},\qquad b^{(n)}=\frac1{24}\sum_kA_k^{(n)}\,i^{\,k_1+k_2-k_3-k_4}.
 \]
-By isotropy these numbers depend neither on $x$ nor on the frame, and $A_k^{(n)}=0$ unless $\sum k_s=0$. With $a_{-k}=(-1)^k\overline{a_k}$ it follows that $A_{-k}^{(n)}=\overline{A_k^{(n)}}$ and that $b^{(n)}$ is real. By Lemma~\ref{l:smallstab}(c) $|A_k^{(n)}|\le C2^{-c\max|k_i|}$, uniformly in $n$. For $n<\infty$ $\W_4\psi_x(f)=\frac1{24}\sum_kA_k^{(n)}\wick{a_{k_1}\cdots a_{k_4}}$, and $f(x)^4-6f(x)^2+3=\wick{a_0(x)^4}$. We apply Lemma~\ref{l:four} three times. For $Y_x=\wick{a_0(x)^4}$ we have $A_0=24$, $b=1$, and $\int_XY_xdx=h_n$; so
+By isotropy these numbers depend neither on $x$ nor on the frame, and $A_k^{(n)}=0$ unless $\sum k_s=0$. With $a_{-k}=(-1)^k\overline{a_k}$ it follows that $A_{-k}^{(n)}=\overline{A_k^{(n)}}$ and that $b^{(n)}$ is real. By Lemma~\ref{l:smallstab}(c) $|A_k^{(n)}|\le C2^{-c\max|k_i|}$, uniformly in $n$. For $n<\infty$ $\W_4\psi_x(f)=\frac1{24}\sum_kA_k^{(n)}\wick{a_{k_1}\cdots a_{k_4}}$, and $f(x)^4-6f(x)^2+3=\wick{a_0(x)^4}$. We apply Lemma~\ref{l:four} several times. For $Y_x=\wick{a_0(x)^4}$ we have $A_0=24$, $b=1$, and $\int_XY_xdx=h_n$; so
 \begin{equation}\label{eq:hn}
 \|h_n\|^2=576\,n^2\log n+O(n^2).
 \end{equation}
@@ -721,6 +724,10 @@ For $Y_x=\W_4\psi_x(f)$ we get
 For $Y_x=\W_4\psi_x(f)-b^{(n)}\wick{a_0(x)^4}$ the number $b$ is $0$; so
 \begin{equation}\label{eq:W4b}
 \|\W_4N_\rho(f_n)-b^{(n)}h_n\|\le Cn .
+\end{equation}
+By polarization, that is, by Lemma~\ref{l:four} for $Y_x=\W_4\psi_x(f)+\wick{a_0(x)^4}$, we also get
+\begin{equation}\label{eq:mixed}
+\E\,N_\rho(f_n)h_n=576\,b^{(n)}\,n^2\log n+O(n^2).
 \end{equation}
 
 \subsection{The response to a plane wave}
@@ -758,13 +765,13 @@ In \cite{MW14} there is a better rate. A short proof: let $\mathsf e_x=\cK(\cdot
 \begin{proof}[Proof of Theorem~\ref{t:small}]
 (a) is Lemma~\ref{l:response}(b). For bounded $n$ the statements (b) and (c) are trivial. Let $n\ge n_0$. By \eqref{eq:six} and \eqref{eq:W4b}, $\|N_\rho(f_n)-\E N_\rho(f_n)-b^{(n)}h_n\|\le Cn$, and by Lemma~\ref{l:response} and \eqref{eq:hn} $|b^{(n)}-b_\rho|\,\|h_n\|\le Cn^{-c}\cdot n(\log n)^{1/2}\le Cn$. This is (b). By \eqref{eq:W4} and \eqref{eq:six} $\Var N_\rho(f_n)=576\,(b^{(n)})^2n^2\log n+O(n^2)$, and $|(b^{(n)})^2-b_\rho^2|\,n^2\log n\le Cn^2$. This is (c).
 
-(d) Let $b_\rho\neq0$, $N=N_\rho(f_n)$, $\mathsf s=(\Var N)^{1/2}$. By (b) $\|N-\E N-b_\rho h_n\|\le Cn$, so $|\mathsf s-|b_\rho|\|h_n\||\le Cn$, while $\mathsf s\ge cn(\log n)^{1/2}$ for large $n$. Hence the $L^2$ distance of $(N-\E N)/\mathsf s$ and $\sgn(b_\rho)h_n/\|h_n\|$ is at most $C(\log n)^{-1/2}$. The first statement of (d) follows from Lemma~\ref{l:clt}, and the correlation coefficient of $N$ and $h_n$ is $\sgn b_\rho+O((\log n)^{-1/2})$.
+(d) Let $b_\rho\neq0$, $N=N_\rho(f_n)$, $\mathsf s=(\Var N)^{1/2}$. By (b) $\|N-\E N-b_\rho h_n\|\le Cn$, so $|\mathsf s-|b_\rho|\|h_n\||\le Cn$, while $\mathsf s\ge cn(\log n)^{1/2}$ for large $n$. Hence the $L^2$ distance of $(N-\E N)/\mathsf s$ and $\sgn(b_\rho)h_n/\|h_n\|$ is at most $C(\log n)^{-1/2}$. The first statement of (d) follows from Lemma~\ref{l:clt}. By \eqref{eq:mixed}, \eqref{eq:hn}, (c) and Lemma~\ref{l:response} the correlation coefficient of $N$ and $h_n$ is $\sgn b_\rho+O(1/\log n)$.
 \end{proof}
 
 \section{Remarks}\label{s:remarks}
 
 \subsection{The sign of \texorpdfstring{$b_\rho$}{b(rho)}}
-A direct simulation of $\nu_\rho(T)$, $0\le T\le1$, in windows of total area $2\cdot10^8$ gives $b_\rho=-1.4,\,-3.1,\,-4.1,\,-4.5$ (in units of $10^{-3}$, with standard errors between $0.15$ and $0.3$) for $\rho=5.5,\,6,\,7,\,12$. The program and its output are in the folder \texttt{code} of this paper. This is evidence only. We note that $576\,b_\rho^2\approx0.01$ is small; in simulations with $n\le80$ the variance of $N_\rho(f_n)$ is about $0.1\,n^2$, and the logarithm is hardly visible.
+We counted components of diameter at most $\rho$ of the zero set of $g(y)+T\cos(y_1+\varphi)$ for six values of $T\in[0,1]$ in windows of total area $2\cdot10^8$, and fitted $\nu_\rho(T)-\nu_\rho(0)$ by a combination of $T^4,T^6,T^8$. The result is $10^3b_\rho=-1.4(2),\,-3.1(2),\,-4.1(3),\,-4.5(3)$ for $\rho=5.5,\,6,\,7,\,12$, with the standard error of the last digit in parentheses. On the sphere, for $n=20,40,80$, the numbers $\E N_\rho(f_n)h_n/n^2$ grow with $\log n$ at the rate $576\,b_\rho$ within the errors for $\rho\ge6$, as they should by \eqref{eq:mixed}. The programs and their outputs are in the folder \texttt{code} of this paper. This is evidence only. The coefficient $576\,b_\rho^2$ is at most about $0.012$ for these $\rho$, while $\Var N_\rho(f_n)/n^2$ is about $0.1$ for $\rho\ge6$ and $n\le80$; so the logarithm is hardly visible in simulations of the variance.
 
 \subsection{Random spherical harmonics at levels different from zero}
 The method of Section~\ref{s:plane} also works on the sphere, where it is simpler because there is no boundary.
@@ -786,7 +793,7 @@ Now $|f|^2$ is a sum of $2n+1$ independent squares of standard normal variables,
 \end{proof}
 
 \subsection{On the exponent \texorpdfstring{$\frac52$}{5/2}}
-Only the components of diameter $n^{-1/2+o(1)}$ contribute the order $n^{5/2}$ in our proof. For these we use only the bound $\mm_n(L)\le CL$, that is, the length of the nodal set. The estimate of the correlations is not the place where something is lost for general functionals: for $q=4$ and $K^2\le n$, the bound $CK^3(1+\log\frac n{K^2})$ in Lemma~\ref{l:sum} has the right order for functionals that are sums, over the directions, of functions of a single wave packet of width $K$ and length $K^2$. So to improve the exponent one needs more information about the components of diameter about $n^{-1/2}$, as in Theorem~\ref{t:reduction}.
+In our proof only the components of diameter $n^{-1/2+o(1)}$ contribute the order $n^{5/2}$, and for these we use only the bound $\mm_n(L)\le CL$, that is, the length of the nodal set. The estimate of the correlations seems to be sharp for general functionals. Consider families $F_x$ as in Lemma~\ref{l:sum} on the sphere that belong to the chaos of order $4$. The supremum of $\|\int_XF_x\dd x\|^2/(|X|\,\|F_x\|^2)$ over all such families is the largest eigenvalue of an explicit matrix, because the projection onto the invariant tensors is explicit. For $n=40,80,160,320$ and $3\le K\le\sqrt n$ it is between $4.9$ and $6.7$ times $K^3(1+\log\frac n{K^2})$ (program \texttt{check\_order4.py} in the folder \texttt{code}; evidence only). So with no other information about the functionals $\psi_x^L$ than their norm one should not expect a better exponent; one needs more information about the number of the components of diameter about $n^{-1/2}$, as in Theorem~\ref{t:reduction}.
 
 \begin{thebibliography}{GMPPS25}
 
@@ -814,6 +821,8 @@ Only the components of diameter $n^{-1/2+o(1)}$ contribute the order $n^{5/2}$ i
 
 \bibitem[Iv2]{IvB} Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$}, companion preprint, 2026.
 
+\bibitem[Iv3]{IvC} Curated by Paata Ivanisvili, \emph{Lower bounds for the variance of the number of nodal components of Gaussian fields}, companion preprint, 2026.
+
 \bibitem[LP26]{LP26} M.~E.~Lakshmi Priya, \emph{Concentration for the nodal component count of Gaussian Laplace eigenfunctions}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{62} (2026), no.~3, 1926--1968; arXiv:2012.10302.
 
 \bibitem[McA26]{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, unrefereed preprint, arXiv:2601.04002 (2026).
@@ -831,8 +840,6 @@ Only the components of diameter $n^{-1/2+o(1)}$ contribute the order $n^{5/2}$ i
 \bibitem[N091]{N091} Curated by Paata Ivanisvili, \emph{Mean number of large nodal components}, problem sheet N091 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[N096]{N096} Curated by Paata Ivanisvili, \emph{Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny--Schmit: $n^{2\pm\epsilon}$)}, problem sheet N096 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
-
-\bibitem[N225]{N225} Curated by Paata Ivanisvili, \emph{Large components and component-count variance for random nodal sets (Sodin's lecture notes)}, problem sheet N225 (with proofs) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[NP09]{NP09} I.~Nourdin and G.~Peccati, \emph{Stein's method on Wiener chaos}, Probab. Theory Related Fields \textbf{145} (2009), no.~1--2, 75--118; arXiv:0712.2940.
 

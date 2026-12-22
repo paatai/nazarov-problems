@@ -2,3 +2,4 @@ s=1.2 kappa=1.3: Q_0 definition 5.0331462407  spectral 5.0331462407  rel. diff 9
 s=1.25 kappa=0.4: Q_0 definition 3.0967248838  spectral 3.0967248838  rel. diff 1.2e-14 | shares of l=0,1,2,3: [0.432 0.432 0.108 0.02 ] | signed density 0.40072212 0.40072212 2.2e-14
 s=1.5 kappa=1.2: Q_0 definition 1.3170355721  spectral 1.3170355721  rel. diff 1.0e-14 | shares of l=0,1,2,3: [0.624 0.309 0.049 0.013] | signed density 0.23053360 0.23053360 2.5e-14
 s=1.9 kappa=0.6: Q_0 definition 6.0666399534  spectral 6.0666399534  rel. diff 2.8e-14 | shares of l=0,1,2,3: [0.837 0.138 0.021 0.003] | signed density 1.12066205 1.12066205 1.9e-14
+s=1.1 kappa=1.75: Q_0 definition 3.7746688855  spectral 3.7746688855  rel. diff 1.6e-15 | shares of l=0,1,2,3: [0.768 0.124 0.079 0.022] | signed density 2.04382814 2.04382814 6.1e-15

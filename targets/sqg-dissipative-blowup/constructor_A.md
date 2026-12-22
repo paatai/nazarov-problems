@@ -13,10 +13,10 @@ The plan of `SKETCH.md` for the unforced equation fails for every α > 0; the th
 
 > **Setting.** 𝕋² = (ℝ/2πℤ)², Λ = (−Δ)^{1/2}, ∇^⊥ = (−∂₂,∂₁), 𝒰 = ∇^⊥Λ^{−1} (zero on constants).
 >
-> **Theorem 1.** There are α₀, ϵ ∈ (0,1/4) such that for every α ∈ (0,α₀) there are T ∈ (0,1] and real functions, even in x,
-> θ ∈ C^∞([0,T)×𝕋²), f ∈ C^∞([0,T)×𝕋²) ∩ C([0,T]; C^{1,ϵ}(𝕋²)),
+> **Theorem 1.** There are α₀, ϵ ∈ (0,1/4) such that for every α ∈ (0,α₀) and every κ > 0 there are T ∈ (0,1] and real functions, even in x,
+> θ ∈ C^∞([0,T)×𝕋²), f ∈ C^∞([0,T)×𝕋²) ∩ C([0,T]; C^{1,ϵ}(𝕋²)), sup_{[0,T]}‖f(t)‖_{C^{1,ϵ}} ≤ κ,
 > with θ_t + 𝒰θ·∇θ + Λ^{2α}θ = f on [0,T)×𝕋² and ∫₀^T‖∇θ(t)‖_∞dt = ∞.
-> One can take θ(0,·) = 0. The same holds without the term Λ^{2α}θ.
+> If the bound by κ is dropped, one can take θ(0,·) = 0.
 >
 > **Lemma R (unforced equation, reduction to finite cascades).** Let 0 < α < 1/2 and m ≥ 3. If every mean-zero θ₀ ∈ C^∞(𝕋²) has a global smooth solution of θ_t + 𝒰θ·∇θ + Λ^{2α}θ = 0, then for all A, T
 > sup{‖θ(t)‖_{H^m} : 0 ≤ t ≤ T, θ₀ ∈ C^∞(𝕋²) of mean zero, ‖θ₀‖_{H^m} ≤ A} < ∞.
@@ -25,9 +25,9 @@ The plan of `SKETCH.md` for the unforced equation fails for every α > 0; the th
 
 | id | claim | tag | where |
 |---|---|---|---|
-| T1 | Theorem 1 | [proved here, using (S1)–(S4); audit pending] | §§3–8 |
+| T1 | Theorem 1 | [proved here, using (S1)–(S4); audit pending] | §§3–8, 9.1, 9.2 |
 | P5 | one strip with a growing wave, a slowly varying linear flow and small dissipation, up to an error d_*^{16} | [proved here, using (S1)–(S4)] | §§3–5 |
-| R | Lemma R | [proved; standard argument] | `KILLTESTS.md`, §7 |
+| R | Lemma R | [proved; standard argument] | §9.5 |
 | O | the plan of `SKETCH.md` fails for every α > 0 | [heuristic analysis of exponents, not a theorem] | `KILLTESTS.md` |
 
 **External input.** [S] = L. Silvestre, *Formation of singularities for the surface quasi-geostrophic equation*, preliminary version, December 2026 (unrefereed; automated assistance disclosed by the author). Two complete readings in this project found no gap in it (`catalog/recheck/deep_check_N169_A.md`, `deep_check_N169_B.md`). Used as a black box: (S1) Section 6.1 and Lemma 6.1; (S2) Lemma 6.2, Remark 6.3 and (6.12)–(6.13); (S3) Section 7.1, Lemma 7.1, Corollary 7.3 and (7.18); (S4) Section 8, in particular Lemma 8.1. They are restated in Section 2. The proof of Proposition 3.1 below follows the proof of [S], Proposition 10.2, for one period; it is given in full.
@@ -66,9 +66,9 @@ For Z = 0, Φ = 0: 𝓕(0) = 0 and 𝓕′(0)f = 𝓛_{λ,B}f := λ∂_x(−(U+B
 **2.6. The wave (S4).** Put L = μ^{−1/12}, so μ = L^{−12}, and r₀ := L^{−22}, r(s) := r₀e^{hs}. There is F = F_μ ∈ C^∞(E) with ‖F‖_{C^m} ≤ C_m, F(−y) = −\overline{F(y)}, such that Z₁(x,y) := −Re(e^{ix}F(y)) satisfies 𝓛_{λ_f,0}Z₁ = hZ₁ and
 (2.3) c ≤ G_{λ_f}(pF)(0) ≤ C, G_κ := (κ²−∂_y²)^{−1/2} ([S], (8.1), (8.2)).
 For given m, A there are n and trigonometric polynomials Z₂,…,Z_n in x, odd, with smooth coefficients on E, such that 𝗓(ρ) := Σ_{i=1}^nρ^iZ_i satisfies for L ≥ L(m,A) and |ρ| ≤ 2r₀
-(2.4) ‖𝗓(ρ)−ρZ₁‖_{C^m} ≤ C_mL^{−20}|ρ|, ‖∂_ρ^i(𝗓(ρ)−ρZ₁)‖_{C^m} ≤ C_mL^{−20}r₀^{1−i} (1 ≤ i ≤ 3),
-(2.5) ‖hρ∂_ρ𝗓−𝓕_f(𝗓)‖_{H^m} ≤ L^{−A}|ρ|, ‖∂_ρ^i(hρ∂_ρ𝗓−𝓕_f(𝗓))‖_{H^m} ≤ L^{−A} (1 ≤ i ≤ 3).
-Here 𝓕_f is (2.1) with λ = λ_f, B = 0, Φ = 0. This is [S], Lemma 8.1, with the derivatives in ρ added. Indeed, by [S], (8.7), ‖Z_i‖_{C^m} ≤ C_{i,m}μ^{−2⌊(i−1)/2⌋}. So the left sides of (2.4) are bounded by C(|ρ|²+|ρ|³μ^{−2}), C(r₀+r₀²μ^{−2}), C(1+r₀μ^{−2}), Cμ^{−2} for i = 0, 1, 2, 3, and r₀μ^{−2} = L². And hρ∂_ρ𝗓−𝓕_f(𝗓) is a convergent power series in ρ whose terms start at degree n+1, with coefficients ≤ C_{m,n}^dμ^{1−d} at degree d; so its derivatives of order i ≤ 3 are ≤ C_{m,n}r₀^{1−i}(r₀/μ)^n ≤ C_{m,n}L^{44−10n}, and for i = 0 there is a factor |ρ|/r₀.
+(2.4) ‖𝗓(ρ)−ρZ₁‖_{C^m} ≤ C_mL^{−20}|ρ|, ‖∂_ρ^i(𝗓(ρ)−ρZ₁)‖_{C^m} ≤ C_mL^{−20}r₀^{1−i} (1 ≤ i ≤ 5),
+(2.5) ‖hρ∂_ρ𝗓−𝓕_f(𝗓)‖_{H^m} ≤ L^{−A}|ρ|, ‖∂_ρ^i(hρ∂_ρ𝗓−𝓕_f(𝗓))‖_{H^m} ≤ L^{−A} (1 ≤ i ≤ 5).
+Here 𝓕_f is (2.1) with λ = λ_f, B = 0, Φ = 0. This is [S], Lemma 8.1, with the derivatives in ρ added. Indeed, by [S], (8.7), ‖Z_i‖_{C^m} ≤ C_{i,m}μ^{−2⌊(i−1)/2⌋}. So for |ρ| ≤ 2r₀ the term of degree l ≥ max(2,i) contributes at most C|ρ|^{l−i}μ^{−2⌊(l−1)/2⌋} to the i-th derivative. For i = 0 the sum is ≤ C(|ρ|²+|ρ|³μ^{−2}) ≤ CL^{−20}|ρ|. For i = 1, 2 it is ≤ C(r₀+r₀²μ^{−2}) ≤ CL^{−20} and ≤ C(1+r₀μ^{−2}) ≤ CL². For 3 ≤ i ≤ 5 it is ≤ Cμ^{1−i} = CL^{12(i−1)} ≤ CL^{22(i−1)−20}. This is (2.4). And hρ∂_ρ𝗓−𝓕_f(𝗓) is a convergent power series in ρ whose terms start at degree n+1, with coefficients ≤ C_{m,n}^dμ^{1−d} at degree d; so its derivatives of order i ≤ 5 are ≤ C_{m,n}r₀^{1−i}(r₀/μ)^n ≤ C_{m,n}L^{88−10n}, and for i = 0 there is a factor |ρ|/r₀.
 
 ---
 
@@ -118,17 +118,17 @@ because ∂_yT_{0,f} is bounded; this contains one derivative in y less, at the 
 
 **Proposition 4.1.** For all m ≥ 9 and A₁ there is A₀ such that for L ≥ L(m,A₁) the following holds. Let 1 ≤ S ≤ L^{14}, let λ, B be continuous on 𝒥 and u₀(s,Y) odd in Y with
 (4.1) |λ−λ_f|+|B|+‖u₀‖_{C^{m+20}([−3,3])} ≤ L^{−A₀} on 𝒥,
-and let 𝓕 be (2.1) with Φ = (u₀,0). For η ∈ [−1,2] there is a unique solution Z₀(s,x,y;η) of Z_s = 𝓕(Z) on 𝒥 with Z₀(−S) = 𝗓(ηr(−S)). It is odd in (x,y), it vanishes for η = 0, and for 0 ≤ i ≤ 3
+and let 𝓕 be (2.1) with Φ = (u₀,0). For η ∈ [−1,2] there is a unique solution Z₀(s,x,y;η) of Z_s = 𝓕(Z) on 𝒥 with Z₀(−S) = 𝗓(ηr(−S)). It is odd in (x,y), it vanishes for η = 0, and for 0 ≤ i ≤ 5
 (4.2) ‖∂_η^i(Z₀(s;η)−𝗓(ηr(s)))‖_{C^m(𝕋×E)} ≤ L^{−A₁}r(s).
 
-*Proof.* Let q = m+12 and take 𝗓 from 2.6 with q+2 in place of m and a large A = A₂. Put Z^a(s;η) = 𝗓(ηr(s)). Since r_s = hr, ∂_sZ^a = (hρ∂_ρ𝗓)(ηr(s)). So F^a := 𝓕(Z^a)−∂_sZ^a is the sum of (𝓕_f(𝗓)−hρ∂_ρ𝗓)(ηr(s)) and 𝓕(Z^a)−𝓕_f(Z^a). The second difference vanishes for Z^a = 0 (2.3), so by 2.4(a) its H^q norm is ≤ C_qL^{−A₀}‖Z^a‖_{C^{q+2}}. With ∂_η = r(s)∂_ρ and (2.4), (2.5), ⦀∂_η^iF^a⦀_q ≤ L^{−A₂}+C_qL^{−A₀} for i ≤ 3.
+*Proof.* Let q = m+12 and take 𝗓 from 2.6 with q+2 in place of m and a large A = A₂. Put Z^a(s;η) = 𝗓(ηr(s)). Since r_s = hr, ∂_sZ^a = (hρ∂_ρ𝗓)(ηr(s)). So F^a := 𝓕(Z^a)−∂_sZ^a is the sum of (𝓕_f(𝗓)−hρ∂_ρ𝗓)(ηr(s)) and 𝓕(Z^a)−𝓕_f(Z^a). The second difference vanishes for Z^a = 0 (2.3), so by 2.4(a) its H^q norm is ≤ C_qL^{−A₀}‖Z^a‖_{C^{q+2}}. With ∂_η = r(s)∂_ρ and (2.4), (2.5), ⦀∂_η^iF^a⦀_q ≤ L^{−A₂}+C_qL^{−A₀} for i ≤ 5.
 By (2.4) Z^a satisfies (3.1) with Z^{(1)} = ηr(s)Z₁.
 
 *Existence.* Z₀ = Z^a+f is a solution if and only if f(−S) = 0 and f_s = 𝓕′(Z^a)f−c(f)f_x+F^a+𝒬(f), 𝒬 = 𝒬_{Z^a} (2.4(c)). For u in the ball ⦀u⦀_q ≤ L^{−A₃} let f = 𝖲(u) be the solution of f_s = 𝓕′(Z^a)f−c(u)f_x+F^a+𝒬(u), f(−S) = 0. As e^{hs} ≤ 1, ‖c(u)‖_{H^q} ≤ C_qL^{−A₃} ≤ L^{−P_q} and ⦀𝒬(u)⦀_q ≤ C_qL^{−2A₃} for A₃ large, so Proposition 3.1 gives ⦀f⦀_q ≤ L^{C_q}(L^{−A₂}+C_qL^{−A₀}+C_qL^{−2A₃}) ≤ L^{−A₃} if first A₃ and then A₂, A₀ are large. If f = 𝖲(u), f̃ = 𝖲(ũ), then f−f̃ solves the linear equation with coefficient c(u) and source 𝒬(u)−𝒬(ũ)−(c(u)−c(ũ))f̃_x, so by 2.4(c) and Proposition 3.1 with i = q−1, ⦀f−f̃⦀_{q−1} ≤ C_qL^{C_q−A₃}⦀u−ũ⦀_{q−1}. The ball is complete in the norm ⦀·⦀_{q−1}. So 𝖲 has a fixed point f with ⦀f⦀_q ≤ L^{−A₃}. Two solutions with the same datum agree (energy estimate for the difference in L²). The map Z(x,y) ↦ −Z(−x,−y) preserves the equation, because u₀ and BY are odd in Y; so Z₀ is odd. For η = 0, Z = 0 is the solution.
 
 *Derivatives in η.* Difference quotients in η solve linear equations of the type in Proposition 3.1 with convergent coefficients, so z = ∂_ηZ₀ exists and z_s = 𝓕′(Z₀)z, z(−S) = ∂_ηZ^a(−S). Hence g = ∂_η(Z₀−Z^a) solves
 g_s = 𝓕′(Z₀)g+(𝓕′(Z₀)−𝓕′(Z^a))∂_ηZ^a+∂_ηF^a, g(−S) = 0.
-Since ‖f‖_{C^{q−2}} ≤ C‖f‖_{H^q}, Z₀ satisfies (3.1) at the order q−4, and the source has ⦀·⦀_{q−4} ≤ C_q(L^{−A₃}+L^{−A₂}+L^{−A₀}). So ⦀g⦀_{q−4} ≤ L^{C_q−A₃+1}. Differentiate twice more; every derivative in η costs one derivative in (x,y). So ⦀∂_η^i(Z₀−Z^a)⦀_{q−3−i} ≤ L^{C_q−A₃+C} for i ≤ 3. As q−6 ≥ m+2 and r(s) = L^{−22}e^{hs}, (4.2) holds if A₃ is large. ∎
+Since ‖f‖_{C^{q−2}} ≤ C‖f‖_{H^q}, Z₀ satisfies (3.1) at the order q−4, and the source has ⦀·⦀_{q−4} ≤ C_q(L^{−A₃}+L^{−A₂}+L^{−A₀}). So ⦀g⦀_{q−4} ≤ L^{C_q−A₃+1}. Differentiate four times more; every derivative in η costs one derivative in (x,y). So ⦀∂_η^i(Z₀−Z^a)⦀_{q−3−i} ≤ L^{C_q−A₃} for i ≤ 5, with another C_q. As q−8 ≥ m+2 and r(s) = L^{−22}e^{hs}, (4.2) holds if A₃ is large. ∎
 
 ---
 
@@ -140,12 +140,12 @@ Let 0 < α ≤ 1/4, ω(Y) := (1+Y²)^{1/2+α}, and ‖g‖_{C^l_ω} := Σ_{|ι|�
 (5.1) |λ−λ_f|+|B| ≤ L^{−A(k)}, sup d ≤ d_*, t₀+∫_{−S}^0d(s)ds ≤ d_* ≤ e^{−K_kL},
 and let b̃(s,·) := exp(−(t₀+∫_{−S}^sd)|D_Y|^{2α})b. There is a real function W ∈ C^∞([−S+¼,0]×𝒞×[0,1]), W = W(s,x,Y;η), even in (x,Y), with
 (i) W(s,·;0) = b̃(s);
-(ii) |∂_η^i∂^ι(W−b̃)| ≤ C_kr(s)ω^{−1} and |∂^ιb̃| ≤ C_kω^{−1} for i ≤ 3, i+|ι| ≤ k;
-(iii) 𝓔[W] := W_s+λBYW_x+V_λ[W]·∇_λW+d(−Δ_λ)^αW satisfies |∂_η^i∂^ι𝓔[W]| ≤ d_*^{16}r(s)ω^{−1} for i ≤ 3, i+|ι| ≤ k;
+(ii) |∂_η^i∂^ι(W−b̃)| ≤ C_kr(s)ω^{−1} and |∂^ιb̃| ≤ C_kω^{−1} for i ≤ 5, i+|ι| ≤ k;
+(iii) 𝓔[W] := W_s+λBYW_x+V_λ[W]·∇_λW+d(−Δ_λ)^αW satisfies |∂_η^i∂^ι𝓔[W]| ≤ d_*^{16}r(s) for i ≤ 5, i+|ι| ≤ k;
 (iv) let 𝖠 = (𝖠_{ij}) be the matrix D_{X,Y}(V_λ[W(s,·;η)])(0), X = x/λ, which has trace 0. Then c_* ≤ 𝖠₁₂ ≤ C_*, |𝖠₁₁|+|𝖠₂₁| ≤ C_*r(s), and 𝖠₂₁ ≥ c_*r(s) if η = 1.
 
 In the proof η ∈ [−1,2]. For functions g(s,x,Y;η) and f(s,x,y;η), y ∈ E, put
-N_l(g) := sup_{s,η}e^{−hs}Σ_{i=0}^3‖∂_η^ig‖_{C^{l+3−i}_ω}, N^E_l(f) := sup_{s,η}e^{−hs}Σ_{i=0}^3‖∂_η^if‖_{C^{l+3−i}(𝕋×E)}.
+N_l(g) := sup_{s,η}e^{−hs}Σ_{i=0}^5‖∂_η^ig‖_{C^{l+5−i}_ω}, N^E_l(f) := sup_{s,η}e^{−hs}Σ_{i=0}^5‖∂_η^if‖_{C^{l+5−i}(𝕋×E)}.
 M := e^{K′L}, where K′ depends only on k. Every constant below of the form C_{k,α}, L^{C_k}, e^{C_kL} is ≤ M if K′ is large (depending on k) and L ≥ L(k,α).
 
 **Step 0: three auxiliary estimates.**
@@ -153,13 +153,13 @@ M := e^{K′L}, where K′ depends only on k. Every constant below of the form C
 (5.2) *‖V_λ[q]‖_{C^l(𝒞)} ≤ C_{l,α}‖q‖_{C^{l+1}_ω} and ‖(−Δ_λ)^αq‖_{C^l_ω} ≤ C_{l,α}‖q‖_{C^{l+1}_ω}. If q = 0 for |Y| > 3, the first constant does not depend on α.* The operators commute with ∂_x, ∂_Y, so let l = 0. Lift q to the plane, X = x/λ. In V_λ[q](z) = p.v.∫k(z−z′)q(z′)dz′ the part |z−z′| ≤ 1 is ≤ C‖∇q‖_∞ since k is odd, and the rest is ≤ C∫ω(Y′)^{−1}∫_{|z−z′|≥1}|z−z′|^{−2}dX′dY′‖q‖_{C⁰_ω} ≤ C_α‖q‖_{C⁰_ω}. For the second estimate, the part |z−z′| ≤ 1 is ≤ C‖∇q‖_{L^∞(|Y′−Y|≤1)}, and the rest is ≤ C_α|q(z)|+C_α∫(1+|Y−Y′|)^{−1−2α}|q|dY′, where sup_x is understood; and ∫(1+|Y−Y′|)^{−1−2α}ω(Y′)^{−1}dY′ ≤ C_αω(Y)^{−1}.
 
 (5.3) *Transport.* Let v = (BY+v̂₁,v₂)(s,x,Y;η), λ∂_xv̂₁+∂_Yv₂ = 0, and
-|∂^ιv̂₁| ≤ C_l, |∂^ι∂_xv̂₁|+|∂^ιv₂| ≤ C_lr(s) for |ι| ≤ l+3, |∂_η^i∂^ι(v̂₁,v₂)| ≤ C_lr(s) for 1 ≤ i ≤ 3, i+|ι| ≤ l+3.
+|∂^ιv̂₁| ≤ C_l, |∂^ι∂_xv̂₁|+|∂^ιv₂| ≤ C_lr(s) for |ι| ≤ l+5, |∂_η^i∂^ι(v̂₁,v₂)| ≤ C_lr(s) for 1 ≤ i ≤ 5, i+|ι| ≤ l+5.
 *Then the solution of ∂_sg+v·∇_λg = R, g(−S) = 0, satisfies N_l(g) ≤ e^{C′_lL}N_l(R).*
-Proof. Let Ψ be the flow of ẋ = λ(BY+v̂₁), Ẏ = v₂. It preserves dxdY. A tangent vector satisfies |ξ̇₁| ≤ Cr|ξ₁|+C|ξ₂|, |ξ̇₂| ≤ Cr(|ξ₁|+|ξ₂|). Let 𝔴(s) = max(r(s)^{1/2},L^{−20}), which is nondecreasing, and n = |ξ₁|+𝔴^{−1}|ξ₂|. Since r ≤ 𝔴² ≤ 𝔴, ṅ ≤ C𝔴n. As ∫_𝒥𝔴ds ≤ 2r₀^{1/2}/h+L^{−20}S ≤ CL, |DΨ| ≤ L^{20}e^{CL} between any two times, and the same for the inverse, because the determinant is 1. The derivatives of Ψ of order i ≥ 2 satisfy the same linear equation with a source that is a polynomial in the lower ones with bounded coefficients; so they are ≤ e^{C_iL}. Along trajectories |Ẏ| ≤ Cr and ∫r ds ≤ 1, so ω changes by a bounded factor. Now g(s) = ∫_{−S}^sR(u)∘Ψ_{s→u}du and ∫_{−S}^se^{hu}du ≤ e^{hs}/h give the bound for i = 0. ∂_ηg solves the same equation with the source ∂_ηR−∂_ηv·∇_λg, which contains one derivative of g more; so the cases i = 1, 2, 3 follow one after the other. ∎
+Proof. Let Ψ be the flow of ẋ = λ(BY+v̂₁), Ẏ = v₂. It preserves dxdY. A tangent vector satisfies |ξ̇₁| ≤ Cr|ξ₁|+C|ξ₂|, |ξ̇₂| ≤ Cr(|ξ₁|+|ξ₂|). Let 𝔴(s) = max(r(s)^{1/2},L^{−20}), which is nondecreasing, and n = |ξ₁|+𝔴^{−1}|ξ₂|. Since r ≤ 𝔴² ≤ 𝔴, ṅ ≤ C𝔴n. As ∫_𝒥𝔴ds ≤ 2r₀^{1/2}/h+L^{−20}S ≤ CL, |DΨ| ≤ L^{20}e^{CL} between any two times, and the same for the inverse, because the determinant is 1. The derivatives of Ψ of order i ≥ 2 satisfy the same linear equation with a source that is a polynomial in the lower ones with bounded coefficients; so they are ≤ e^{C_iL}. Along trajectories |Ẏ| ≤ Cr and ∫r ds ≤ 1, so ω changes by a bounded factor. Now g(s) = ∫_{−S}^sR(u)∘Ψ_{s→u}du and ∫_{−S}^se^{hu}du ≤ e^{hs}/h give the bound for i = 0. ∂_ηg solves the same equation with the source ∂_ηR−∂_ηv·∇_λg, which contains one derivative of g more; so the cases i = 1,…,5 follow one after the other. ∎
 
 (5.4) *Composition.* If Z, Z+f are odd and small in C^{l+1}(𝕋×E), then θ_{Z+f}−θ_Z = 0 for |Y| > 3 and ‖θ_{Z+f}−θ_Z‖_{C^l} ≤ C_l‖f‖_{C^l}, with the corresponding bounds for derivatives in η. Indeed (d/dτ)θ_{Z+τf} = pf/(1+Z_y+τf_y) at the point (x,y+Z+τf), by (6.1) of [S] differentiated in τ, and p is flat at the endpoints of E.
 
-**Step 1: the first approximation.** Υ₀(s,Y) := b̃−b is even, and ‖Υ₀‖_{C^l_ω} ≤ C_{l,α}d_*. (Υ₀ = −∫₀^{t}e^{−τ|D|^{2α}}|D|^{2α}b dτ, t ≤ d_*; |D|^{2α}b and its derivatives are ≤ C_{l,α}ω^{−1} by (5.2), and convolution with the kernel P_τ of e^{−τ|D|^{2α}}, 0 ≤ P_τ(Y) ≤ C_ατ|Y|^{−1−2α}, ∫P_τ = 1, preserves this decay for τ ≤ 1.) So V_λ[Υ₀] = (u₀(s,Y),0), u₀ odd, ‖u₀‖_{C^l} ≤ C_{l,α}d_*. If A(k) and K_k are large, (4.1) holds with m = k+190 and we take Z₀ from Proposition 4.1 for this u₀. By (2.4) and (4.2), for i ≤ 3 and derivatives in (x,y) of order ≤ k+190,
+**Step 1: the first approximation.** Υ₀(s,Y) := b̃−b is even, and ‖Υ₀‖_{C^l_ω} ≤ C_{l,α}d_*. (Υ₀ = −∫₀^{t}e^{−τ|D|^{2α}}|D|^{2α}b dτ, t ≤ d_*; |D|^{2α}b and its derivatives are ≤ C_{l,α}ω^{−1} by (5.2), and convolution with the kernel P_τ of e^{−τ|D|^{2α}}, 0 ≤ P_τ(Y) ≤ C_ατ|Y|^{−1−2α}, ∫P_τ = 1, preserves this decay for τ ≤ 1.) So V_λ[Υ₀] = (u₀(s,Y),0), u₀ odd, ‖u₀‖_{C^l} ≤ C_{l,α}d_*. If A(k) and K_k are large, (4.1) holds with m = k+190 and we take Z₀ from Proposition 4.1 for this u₀. By (2.4) and (4.2), for i ≤ 5 and derivatives in (x,y) of order ≤ k+190,
 (5.5) Z₀ = ηr(s)Z₁+Z₀^{(2)}, |∂_η^iZ₀^{(2)}| ≤ L^{−18}r(s) ≤ L^{−40}.
 
 **Step 2: errors.** For an odd graph Z and an even function Υ put W = θ_Z+Υ, v = V_λ[W]+(BY,0), let 𝓕_Υ be (2.1) with Φ = V_λ[Υ], and
@@ -172,27 +172,27 @@ For (Z₀,Υ₀): 𝖱^Z₀ = 0. Since Υ₀ does not depend on x and ∂_sΥ₀
 ∂_sΥ′+v_n·∇_λΥ′ = −𝖱_n^Υ, Υ′(−S) = 0; f_s = 𝓕′_{Υ_n}(Z_n)f+Φ′₂−λΦ′₁∂_xZ_n−𝖱_n^Z, f(−S) = 0,
 where Φ′ = V_λ[Υ′] is evaluated at (x,y+Z_n), and put Z_{n+1} = Z_n+f, Υ_{n+1} = Υ_n+Υ′. Let x_n := N^E_{k_n}(𝖱_n^Z)+N_{k_n}(𝖱_n^Υ).
 
-*Claim.* For 0 ≤ n ≤ 16: x_n ≤ (M^{16}d_*)^nM²d_* and N^E_{k_n}(Z_n−Z₀)+N_{k_n}(Υ_n−Υ₀) ≤ M⁷d_*.
+*Claim.* For 0 ≤ n ≤ 16: x_n ≤ (M^{16}d_*)^nM²d_* and N^E_{k_n}(Z_n−Z₀)+N_{k_n}(Υ_n−Υ₀) ≤ M⁸d_*.
 For n = 0: θ_{Z₀}−b is O(r(s)) with its derivatives by (5.4), (5.5), and vanishes for |Y| > 3; so (5.6) and (5.2) give x₀ ≤ M²d_*.
 Suppose the claim holds for n ≤ 15.
-– *Hypotheses.* W_n−b̃ = (θ_{Z_n}−b)+(Υ_n−Υ₀). The first term is bounded by C_kr(s) and vanishes for |Y| > 3, the second is ≤ M⁷d_*e^{hs} in C_ω^{k_n+3}. As V_{λ,2}[b̃] = 0, ∂_xV_λ[b̃] = 0, ∂_ηb̃ = 0 and M^{C}d_* ≤ L^{−100}, v_n satisfies the hypothesis of (5.3) with l = k_n−2, with constants that do not depend on α. Also Z_n satisfies (3.1) at the order k_n with Z^{(1)} = ηr(s)Z₁ and Φ = V_λ[Υ_n], by (5.5).
-– *Corrections.* (5.3) gives N_{k_n−2}(Υ′) ≤ Mx_n, and (5.2) gives ‖∂_η^iV_λ[Υ′]‖_{C^{k_n−i}} ≤ M²x_ne^{hs}. Proposition 3.1 with m = k_n for f, and with m = k_n−i for ∂_η^if (each derivative in η of the equation produces the term (∂_η𝓕′_{Υ_n}(Z_n))f, with one derivative in x more), and the embedding H^{j} ⊂ C^{j−2} give N^E_{k_n−5}(f) ≤ M⁴x_n. With (5.4), N_{k_n−5}(W_{n+1}−W_n) ≤ M⁶x_n. This proves the second part of the claim for n+1, as Σ_{i≤n}M⁵x_i ≤ M⁷d_*.
+– *Hypotheses.* W_n−b̃ = (θ_{Z_n}−b)+(Υ_n−Υ₀). The first term is bounded by C_kr(s) and vanishes for |Y| > 3, the i-th derivative in η of the second is ≤ M⁸d_*e^{hs} in C_ω^{k_n+5−i}. As V_{λ,2}[b̃] = 0, ∂_xV_λ[b̃] = 0, ∂_ηb̃ = 0 and M^{C}d_* ≤ L^{−100}, v_n satisfies the hypothesis of (5.3) with l = k_n−2, with constants that do not depend on α. Also Z_n satisfies (3.1) at the order k_n with Z^{(1)} = ηr(s)Z₁ and Φ = V_λ[Υ_n], by (5.5).
+– *Corrections.* (5.3) gives N_{k_n−2}(Υ′) ≤ Mx_n, and (5.2) gives ‖∂_η^iV_λ[Υ′]‖_{C^{k_n−i}} ≤ M²x_ne^{hs}. Proposition 3.1 with m = k_n for f, and with m = k_n−i for ∂_η^if (each derivative in η of the equation produces the term (∂_η𝓕′_{Υ_n}(Z_n))f, with one derivative in x more), and the embedding H^{j} ⊂ C^{j−2} give N^E_{k_n−7}(f) ≤ M⁴x_n. With (5.4), N_{k_n−7}(W_{n+1}−W_n) ≤ M⁶x_n. This proves the second part of the claim for n+1, as Σ_{i≤n}M⁵x_i ≤ 2M⁷d_*.
 – *New errors.* From the definitions,
 𝖱^Υ_{n+1} = V_λ[W_{n+1}−W_n]·∇_λΥ_{n+1}+d(−Δ_λ)^α(W_{n+1}−W_n),
 𝖱^Z_{n+1} = −(𝓕_{Υ_n}(Z_n+f)−𝓕_{Υ_n}(Z_n)−𝓕′_{Υ_n}(Z_n)f)−(Φ′₂−λΦ′₁∂_x(Z_n+f))|_{Z_n+f}+(Φ′₂−λΦ′₁∂_xZ_n)|_{Z_n}.
-In the first line ∇_λΥ_{n+1} = O(M⁷d_*)ω^{−1}, so N_{k_n−7}(𝖱^Υ_{n+1}) ≤ ½M^{16}d_*x_n. The second line is quadratic in (f,Φ′) (2.4(c)), so N^E_{k_n−8}(𝖱^Z_{n+1}) ≤ M(M⁴x_n)² ≤ ½M^{16}d_*x_n. As k_{n+1} = k_n−10, x_{n+1} ≤ M^{16}d_*x_n. The claim is proved.
+In the first line ∇_λΥ_{n+1} = O(M⁸d_*)ω^{−1}, so N_{k_n−8}(𝖱^Υ_{n+1}) ≤ ½M^{16}d_*x_n. The second line is quadratic in (f,Φ′) (2.4(c)), so N^E_{k_n−9}(𝖱^Z_{n+1}) ≤ M(M⁴x_n)² ≤ ½M^{16}d_*x_n. As k_{n+1} = k_n−10, x_{n+1} ≤ M^{16}d_*x_n. The claim is proved.
 
-**Step 4: the function W₁₆ := θ_{Z₁₆}+Υ₁₆.** Let K_k := 400K′, so M^{400}d_* ≤ 1. Then N_{k}(𝓔[W₁₆]) ≤ Mx₁₆ ≤ M^{259}d_*^{17} ≤ L^{−30}d_*^{16}, and e^{hs} = L^{22}r(s). So (iii) holds with a factor L^{−8} to spare. For η = 0 we have Z₀ = 0, all errors vanish, and W₁₆ = b̃. (ii) follows from (5.5), (5.4) and N_k(Υ₁₆−Υ₀) ≤ M⁷d_* ≤ L^{−30}. All functions have the required parity.
-(iv): W₁₆ = b+Υ₀+(θ_{Z₁₆}−b)+(Υ₁₆−Υ₀). The function b gives the matrix with the single entry 𝖠₁₂ = U′(0) > 0. Υ₀ changes 𝖠₁₂ by C_αd_*. By (5.2) Υ₁₆−Υ₀ contributes at most M⁹d_*e^{hs} ≤ L^{−10}r(s). Finally θ_{Z₁₆}−b = ηr(s)pZ₁+O(L^{−10}r(s)) in L^∞, supported in 1 ≤ |Y| ≤ 3 (by (5.5), Z₁₆−Z₀ = O(M⁷d_*e^{hs}) and the formula in (5.4)). At distance ≥ 1 from the origin the derivative of the kernel is ≤ C|z|^{−3}, so the error contributes O(L^{−10}r). The main term is −ηrRe(e^{ix}pF); its potential is −ηrRe(e^{ix}G_λ(pF)(Y)), and with ∂_X = λ∂_x its contribution to 𝖠₂₁ = ∂_XV_{λ,2} is ηr(s)λ²G_λ(pF)(0), which is ηr(s)λ_f²G_{λ_f}(pF)(0)+O(L^{−10}r). Its contributions to the other entries are O(r). Now use (2.3).
+**Step 4: the function W₁₆ := θ_{Z₁₆}+Υ₁₆.** Let K_k := 400K′, so M^{400}d_* ≤ 1. Then N_{k}(𝓔[W₁₆]) ≤ Mx₁₆ ≤ M^{259}d_*^{17} ≤ L^{−30}d_*^{16}, and e^{hs} = L^{22}r(s). So (iii) holds with a factor L^{−8} to spare. For η = 0 we have Z₀ = 0, all errors vanish, and W₁₆ = b̃. (ii) follows from (5.5), (5.4) and N_k(Υ₁₆−Υ₀) ≤ M⁸d_* ≤ L^{−30}. All functions have the required parity.
+(iv): W₁₆ = b+Υ₀+(θ_{Z₁₆}−b)+(Υ₁₆−Υ₀). The function b gives the matrix with the single entry 𝖠₁₂ = U′(0) > 0. Υ₀ changes 𝖠₁₂ by C_αd_*. By (5.2) Υ₁₆−Υ₀ contributes at most M^{10}d_*e^{hs} ≤ L^{−10}r(s). Finally θ_{Z₁₆}−b = ηr(s)pZ₁+O(L^{−10}r(s)) in L^∞, supported in 1 ≤ |Y| ≤ 3 (by (5.5), Z₁₆−Z₀ = O(M⁸d_*e^{hs}) and the formula in (5.4)). At distance ≥ 1 from the origin the derivative of the kernel is ≤ C|z|^{−3}, so the error contributes O(L^{−10}r). The main term is −ηrRe(e^{ix}pF); its potential is −ηrRe(e^{ix}G_λ(pF)(Y)), and with ∂_X = λ∂_x its contribution to 𝖠₂₁ = ∂_XV_{λ,2} is ηr(s)λ²G_λ(pF)(0), which is ηr(s)λ_f²G_{λ_f}(pF)(0)+O(L^{−10}r). Its contributions to the other entries are O(r). Now use (2.3).
 
-**Step 5: smoothness.** W₁₆ and ∂_sW₁₆ have finitely many continuous derivatives. Let w = W₁₆−b̃ and let w_κ be the convolution of w with a smooth kernel of total mass 1, supported in |x|,|Y|,|η| ≤ κ, 0 ≤ s′ ≤ κ (so w_κ(s) uses the values w(s−s′)), even in (x,Y). For s ≥ −S+¼ and η ∈ [0,1] put W := b̃+w_κ(·;η)−w_κ(·;0). As κ → 0, w_κ → w and ∂_sw_κ → ∂_sw together with the derivatives in (ii), (iii), in the norms with the weight ω, because w and ∂_sw are bounded in these norms with one derivative more; and w(·;0) = 0. So for κ small (depending on L, S, …) W has all the properties. ∎
+**Step 5: smoothness.** W₁₆ and ∂_sW₁₆ have finitely many continuous derivatives. Let w = W₁₆−b̃; it is defined for η ∈ [−1,2] and vanishes for η = 0. First replace w by χ₀(Y/Y₀)w with χ₀ ∈ C_c^∞(ℝ) even, χ₀ = 1 near 0. As Y₀ → ∞ this changes w, ∂_sw, BY∂_xw, V_λ[w], (−Δ_λ)^αw and their derivatives by functions that tend to 0 uniformly on 𝒥×𝒞×[−1,2], because |Y|ω^{−1} → 0 and ω^{−1} is integrable. So (ii)–(iv) remain true for Y₀ large, with C_k replaced by 2C_k and half of the spare factor. Now w has compact support. Let w_κ be its convolution with a smooth kernel of total mass 1, supported in |x|,|Y|,|η| ≤ κ, 0 ≤ s′ ≤ κ (so w_κ(s) uses the values w(s−s′)), even in (x,Y). For s ≥ −S+¼ and η ∈ [0,1] put W := b̃+w_κ(·;η)−w_κ(·;0). As κ → 0, w_κ → w and ∂_sw_κ → ∂_sw together with all derivatives that occur in (ii)–(iv), uniformly, because w and ∂_sw are bounded with one derivative more. So for κ small (depending on L, S, d_*, …) W has all the properties. ∎
 
 ---
 
 ## 6. Truncation
 
 Let χ₀ ∈ C_c^∞((−1,1)) be even, 0 ≤ χ₀ ≤ 1, χ₀ = 1 on [−½,½]. Let W(x,Y;η), η ∈ [0,1], be even in (x,Y), with
-(6.1) |∂_η^i∂^ιW| ≤ C_Wω^{−1} for i ≤ 3, i+|ι| ≤ 5, W(x,Y;0) independent of x.
+(6.1) |∂_η^i∂^ιW| ≤ C_Wω^{−1} for i+|ι| ≤ 5, W(x,Y;0) independent of x.
 Let D ≥ 40, D ≤ ℓ ≤ 4D, 𝖫 ≥ D², η₀ ∈ [0,1], λ ∈ [λ_c/2,2λ_c], and
 η(X) := η₀χ₀(X/ℓ), χ(X,Y) := χ₀(X/𝖫)χ₀(Y/D), G(X,Y) := χ(X,Y)W(λX,Y;η(X)).
 For Q = Q(x,Y;η) write [Q](X,Y) := Q(λX,Y;η(X)). V[G] := 𝒰G on ℝ².
@@ -304,7 +304,7 @@ Let θ := Σ_jθ_j. Since θ_j = 0 for t < t_j^{in} → T, the sum is locally fi
 (8.2) ℛ_j/δ_j(T) = 4Λ⁴D_j²R_j² ≤ H_j^{17+2C₁}, ℛ_j/δ_{j−1}(T) = 4Λ⁴D_j²R_jH_j^{−C₃} ≤ H_j^{−83−9C₁} (j ≥ 2).
 By Proposition 5.1(ii), Lemma 6.1(d) and scaling, for 0 ≤ n ≤ 3 and all t,
 (8.3) |D^nθ_j|+|D^n𝒰θ_j| ≤ Ca_jδ_j^{−n}, |∇θ_j(z)| ≤ Ca_jδ_j^{−2}|z|, |D^n𝒰θ_j(z)| ≤ Ca_jℛ_j²|z|^{−2−n} for 2ℛ_j ≤ |z| ≤ π.
-(The second bound holds because θ_j is even. The third follows from the size of the support. The smooth part of the kernel on 𝕋² contributes ≤ Ca_jℛ_j² to all derivatives.) The constants depend on α and b only.
+(The second bound holds because θ_j is even. The third follows from the size of the support. The smooth part of the kernel on 𝕋² contributes ≤ Ca_jℛ_j² to all derivatives.) In this section C depends on α and b only; Γ₁ is chosen after α, so C ≤ H₁^{1/1000}.
 Write u_k = 𝒰θ_k and 𝓔_j(z) := Σ_{k<j}u_k(z)−M_{j−1}z near the origin. Then f = Σ_jE_j+Σ_j𝓔_j·∇θ_j+Σ_{j<k}u_k·∇θ_j, where
 E_j := ∂_tθ_j+M_{j−1}z·∇θ_j+u_j·∇θ_j+Λ^{2α}θ_j.
 
@@ -336,6 +336,98 @@ For |z| ≥ 2ℛ_k use the last bound in (8.3) for u_k. For 2ℛ_k ≤ |z| ≤ �
 With (8.1), ‖u_k·∇θ_j‖_{C^{1,ϵ}} ≤ Cν_kν_j(ℛ_k/δ_j)δ_k^{−ϵ} ≤ CΛ^4H_k^{2+1/100−83} ≤ H_k^{−2}. ∎
 
 **8.5. End of the proof.** Order the terms of f by the larger index: f = Σ_kf_k, f_k := E_k+𝓔_k·∇θ_k+Σ_{j<k}u_k·∇θ_j. By 8.2–8.4 sup_t‖f_k(t)‖_{C^{1,ϵ}} ≤ (k+1)H_k^{−2}, which is summable. Every f_k is smooth on [0,T]×𝕋², because the functions θ_j are smooth up to the time T. So f extends to a function in C([0,T];C^{1,ϵ}(𝕋²)), and f ∈ C^∞([0,T)×𝕋²).
-*The integral of the gradient.* Let t ∈ [t_j^+,T), j ≥ 2. By Proposition 5.1(ii) and |b̃_j−b| ≤ C_αH_j^{−2/5} (with derivatives), W_j(s,0,Y;1) differs from b(Y) by O(L_j^{−20}) in C¹. Take Y₀ ∈ (1,1+ε₀) with b′(Y₀) ≠ 0 and let z be the point with coordinates (0,Y₀) in the frame of strip j. There |∇θ_j| ≥ cν_j ≥ ½cH_j. For k > j, θ_k = 0 near z, because ℛ_k < δ_j. For k < j, |∇θ_k(z)| ≤ Ca_kδ_k^{−2}|z| ≤ CΛH_kδ_j/δ_k, and Σ_{k<j}H_kδ_j/δ_k ≤ 1, since δ_j/δ_k ≤ Λ²ℛ_j/δ_{j−1}(T) ≤ H_j^{−80}. So ‖∇θ(t)‖_∞ ≥ ¼cν_j(t) on [t_j^+,T), and
+*The integral of the gradient.* Let t ∈ [t_j^+,T), j ≥ 2. By Proposition 5.1(ii) and |b̃_j−b| ≤ C_αH_j^{−2/5} (with derivatives), W_j(s,0,Y;1) differs from b(Y) by O(L_j^{−20}) in C¹. Take Y₀ ∈ (1,1+ε₀) with b′(Y₀) ≠ 0 and let z be the point with coordinates (0,Y₀) in the frame of strip j. There |∇θ_j| ≥ cν_j ≥ ½cH_j. For k > j, θ_k = 0 near z, because ℛ_k < δ_j. For k < j, |∇θ_k(z)| ≤ Ca_kδ_k^{−2}|z| ≤ CΛH_kδ_j/δ_k, and ΛΣ_{k<j}H_kδ_j/δ_k ≤ 1, since δ_j ≤ 2δ_j(T) ≤ 2ℛ_j, δ_k ≥ Λ^{−1}δ_{j−1}(T) and (8.2). So ‖∇θ(t)‖_∞ ≥ ¼cν_j(t) on [t_j^+,T), and
 ∫₀^T‖∇θ(t)‖_∞dt ≥ ¼c∫_{t_j^+}^Tν_jdt = ¼c(S_j−1) → ∞ as j → ∞.
-This proves Theorem 1 for α ∈ (0,α₀), except for the last two sentences of the statement (Section 9). ∎
+This proves Theorem 1, except for the bound by κ and the last sentence, which are in 9.1 and 9.2. ∎
+
+---
+
+## 9. Complements
+
+**9.1. Small force.** By 8.5, sup_t‖f(t)‖_{C^{1,ϵ}} ≤ Σ_k(k+1)H_k^{−2} ≤ CH₁^{−2}. So for given κ > 0 this is ≤ κ if Γ₁ is large. (The strips with i(j) = 1 are part of the datum θ(0,·); for them E_j contains no insertion term.)
+
+**9.2. Zero datum.** Near t = 0 only the finitely many strips with i(j) = 1 are present, since t_j^{in} > 0 if i(j) ≥ 2; so θ is smooth near t = 0, up to t = 0. Extend θ to a function in C^∞([−½,T)×𝕋²), even in x, multiply it for t < 0 by a smooth function of t that is 1 near 0 and 0 near −½, and define f on [−½,0] by the equation. This f is smooth. Shift the time by ½. As T ≤ ½ for Γ₁ large, the new time is ≤ 1. (Here the force is not small.)
+
+**9.3. Without dissipation, and in the plane.** If the term Λ^{2α}θ is omitted, put d_j = 0, b̃_j = b; Section 5 reduces to W = θ_{Z₀} (Proposition 4.1, with u₀ = 0, and Step 5), and all other sections apply with simplifications. In ℝ² the same functions θ_j, which have compact support, give the statement with θ(t,·) ∈ C_c^∞(ℝ²); there are no periodic corrections.
+
+**9.4. The meaning of the condition on f.** *Let θ ∈ C^∞([0,T′)×𝕋²) solve the equation with f ∈ L¹(0,T′;C^{1,ϵ}). If ∫₀^{T′}‖∇θ‖_∞dt < ∞ then sup_{t<T′}‖θ(t)‖_{C^{1,ϵ}} < ∞.* So in Theorem 1 the solution leaves the class C^{1,ϵ} at the time T although the force stays in it, and the equation is locally well posed in this class. (This remark is not used in the proof.)
+Proof. Let g = ∇θ, u = 𝒰θ, δ_hg(x) = g(x+h)−g(x), Q = δ_hg/|h|^ϵ, ψ(t) = ‖Q(t)‖_∞. From g_t+u·∇g+Λ^{2α}g = −(∇u)^tg+∇f and δ_h(u·∇g) = u·∇_xδ_hg+δ_hu·∇_hδ_hg we get
+Q_t+u·∇_xQ+δ_hu·∇_hQ+Λ_x^{2α}Q = −ϵ(δ_hu·h)|h|^{−2}Q+|h|^{−ϵ}δ_h(−(∇u)^tg+∇f).
+By the maximum principle ψ′ ≤ ϵ‖∇u‖_∞ψ+‖∇u‖_∞ψ+[∇u]_ϵ‖g‖_∞+[∇f]_ϵ. Now [∇u]_ϵ ≤ C_ϵψ and ‖∇u‖_∞ ≤ C_ϵ(1+‖g‖_∞)(1+log(2+ψ)). So ψ′ ≤ C_ϵ(1+‖g‖_∞)(1+log(2+ψ))ψ+‖f‖_{C^{1,ϵ}}, and ψ stays bounded. ∎
+
+**9.5. Proof of Lemma R.** Energy estimate (commutator estimate, H^{m−1} ⊂ L^∞ for m ≥ 3): (d/dt)‖θ‖²_{H^m}+2‖Λ^αθ‖²_{H^m} ≤ C_m‖θ‖³_{H^m}. So there is τ = τ(A,m) ∈ (0,T) with ‖θ(t)‖_{H^m} ≤ 2A on [0,τ] and ∫₀^τ‖θ‖²_{H^{m+α}}dt ≤ C(A). At order s > m the right side is C_s‖θ‖_{H^m}‖θ‖²_{H^s}. Going from s to s+α on successive subintervals of [0,τ], finitely many times, we get ‖θ(τ)‖_{H^{m+2}} ≤ C′(A).
+Suppose the supremum is infinite. Then there are data θ₀^n with ‖θ₀^n‖_{H^m} ≤ A and sup_{[0,T]}‖θ^n‖_{H^m} → ∞; for large n the supremum is attained after τ. A subsequence of θ^n(τ) converges in H^{m+1} to some φ ∈ H^{m+2}. The solution Φ with datum φ exists for a short time and is smooth for positive times; by hypothesis it is global. It is bounded in H^{m+1} on [0,T]. For f = θ^n(τ+·)−Φ, (d/dt)‖f‖_{H^m} ≤ C(‖Φ‖_{H^{m+1}}+‖f‖_{H^m})‖f‖_{H^m} and ‖f(0)‖_{H^m} → 0. So sup_{[0,T]}‖f‖_{H^m} → 0, a contradiction. ∎
+*Use.* To prove blow-up without force for one α > 0 it is enough to construct, for some A and T and for every J, a datum in the ball ‖θ₀‖_{H³} ≤ A for which ‖∇θ‖_∞ reaches the size J before the time T.
+
+---
+
+## 10. Bearing on N164, and what stays open
+
+N164 asks: for fixed 0 < α < ½ and smooth data, is every solution of the equation *without force* global? **Theorem 1 does not answer this.** What it adds:
+– a singularity for the supercritical dissipative SQG equation, for all small α, within a class of forces in which the equation is well posed; the force may be small in this class;
+– the mechanism of [S] (slowly growing waves on thin strips) is compatible with a dissipation Λ^{2α}, if the strips do not have to survive from time 0.
+What stays open: f = 0; every α that is not small; forces that are C^∞ up to the time T.
+
+**Why the method does not give f = 0** (heuristic, details in `KILLTESTS.md`). If all strips are present at time 0, then (1) strips of width w are damped by exp(−cw^{−2α}), so the widths cannot decrease faster than a power of L_j, while the wave of one strip compresses only labels below a multiple of 1/L_j²; (2) the waves are damped by exp(−cR_j^{4α}) and have to be regained by a long phase of growth, in which faster waves amplify every error; (3) the plateau of the older strip is not preserved by the dissipation. Each point has a repair at the level of exponents, but together they need new propositions (preparation of the data through nonlinear flow maps, structure of the younger strips, prescribed coefficients) that are not proved. By Lemma R finite cascades would suffice.
+
+---
+
+## 11. Literature
+
+Searched on 22 December 2026 (web, arXiv, two preprint servers; phrasings with "supercritical", "dissipative", "forced", "force", "singularity", "blow-up", "SQG").
+– D. Córdoba, L. Martínez-Zoroa, F. Zheng, *Finite time blow-up for the hypodissipative Navier–Stokes equations with a force in L¹_tC^{1,ε}_x∩L^∞_tL²_x*, Arch. Ration. Mech. Anal. 250 (2026), 38; arXiv:2407.06776 (abstract, Theorem 1 and introduction read). Model for the statement of Theorem 1; the mechanism there is different.
+– D. Córdoba, Ó. Domínguez, J. Lucas-Manchón, L. Martínez-Zoroa, *Blow-up at finite time for the generalized SQG equations in the Sobolev well-posedness regime*, arXiv:2608.17192 (introduction and Theorem 1 read). Forced, no dissipation, velocity γ ∈ (0,1) derivatives more singular than for SQG. The authors say explicitly that SQG (γ = 0) is outside the scope of their approach.
+– D. Li, J. Rodrigo, *Blow up for the generalized surface quasi-geostrophic equation with supercritical dissipation*, Comm. Math. Phys. 286 (2009), 111–124 (abstract read). A different equation: according to the review in the MaRDI portal the analysis is for radial solutions of constant sign, which are stationary for the inviscid SQG equation.
+– D. Córdoba, L. Martínez-Zoroa, *Global unique solutions with instantaneous loss of regularity for SQG with fractional diffusion*, arXiv:2303.07178 (Theorem 1.1 read): rough data, solution smooth for t > 0; no singularity from smooth data.
+– F. Mengual, M. Solera, *Sharp nonuniqueness for the forced 2D Navier–Stokes and dissipative SQG equations*, arXiv:2601.00331 (abstract and Theorem 1.1 read): non-uniqueness with a force, not a singularity of a smooth solution.
+– M. Coti Zelati, V. Vicol, arXiv:1410.3186: no blow-up for given data if α is close to ½.
+– [S] and the two unverified manuscripts for the plane (X. Xu; Z. Wang) treat α = 0, f = 0.
+**Verdict.** Theorem 1: NEW AS FAR AS WE CAN TELL. Lemma R: standard argument (compare T. Tao, *A quantitative formulation of the global regularity problem for the periodic Navier–Stokes equation*, Dyn. Partial Differ. Equ. 4 (2007)); no novelty claimed.
+**Credit.** The strips, the slowly growing wave near the end of the unstable band, and its linear and weakly nonlinear theory are due to [S]. The idea to use a force of class C^{1,ε} in this kind of construction is due to Córdoba, Martínez-Zoroa and Zheng.
+
+---
+
+## 12. The steps an auditor should attack hardest
+
+1. **Proposition 3.1**: the count of powers of L (Step 5) with S ≤ L^{14}, and the statement that the first order terms cannot map |k| = 1 into |k| = 1; the use of [S], (7.15), at k = 1 and of the positivity of 𝓑_κ for |k| ≥ 2.
+2. **(5.3)**: the constant in e^{C′_lL} must not depend on α; the growth of DΨ near the hyperbolic points is only e^{CL}, because ∫r^{1/2}ds ≤ CL.
+3. **Step 3 of Section 5**: the loss of derivatives (10 per step, 16 steps) and the claim that every new error has a factor d_* or is quadratic.
+4. **Order of the constants in 7.1**: K₉ must be known before ϖ; C₁, C₃, C₄ must not depend on ϖ; Λ depends on ϖ but only Γ₁ is chosen after it.
+5. **(7.7)–(7.8)**: the number of factors is bounded by N_ϖ for all j; the behaviour of v_k at the time t_j^{in} (is strip k−1 still without a wave?).
+6. **Lemma 6.1**: the region ℓ ≤ |X| ≤ 𝖫, where the amplitude of the strip is reduced but the wave is absent; the slowly varying amplitude η(X) of the wave.
+7. **8.3 and 8.4**: the exponents, in particular C₃ = 100+10C₁.
+8. **Is the statement trivial?** The force is in C^{1,ϵ} uniformly up to the time T, and by 9.4 the equation cannot leave this class before ∫‖∇θ‖_∞ diverges.
+
+---
+
+## 13. Proposed sheet text (LaTeX)
+
+```latex
+\section{Our progress}
+\textbf{Partial result (blow-up with a small $C^{1,\epsilon}$ force); the question itself is open.}
+Write $\Lambda=(-\Delta)^{1/2}$.
+\begin{theorem*}
+There are $\alpha_0,\epsilon\in(0,\frac14)$ such that for all $\alpha\in(0,\alpha_0)$ and $\kappa>0$ there are $T\in(0,1]$,
+$\theta\in C^\infty([0,T)\times\T^2)$ and $f\in C^\infty([0,T)\times\T^2)\cap C([0,T];C^{1,\epsilon}(\T^2))$ with
+$\sup_t\|f(t)\|_{C^{1,\epsilon}}\le\kappa$,
+\[
+\theta_t+u\cdot\nabla\theta+(-\Delta)^{\alpha}\theta=f,\quad u=\nabla^\perp\Lambda^{-1}\theta,\qquad
+\int_0^T\|\nabla\theta(t)\|_\infty\,dt=\infty .
+\]
+Without the bound by $\kappa$ one can take $\theta(0,\cdot)=0$.
+\end{theorem*}
+The equation is locally well posed in $C^{1,\epsilon}$ with such forces, so the singularity is not contained in the force.
+This is the analogue of a theorem of C\'ordoba, Mart\'inez-Zoroa and Zheng \cite{CMZ} for the hypodissipative Navier--Stokes equations.
+\emph{Idea of the proof.} Strips of width $\delta_j\to0$ and amplitude $a_j$, $a_j/\delta_j=H_j\to\infty$, are nested around the origin.
+A strip carries a slowly growing wave (Silvestre \cite{S}) whose velocity stretches the next strips.
+Strip $j$ is inserted by the force when it is still wide, so that the dissipation removes only a fraction $H_j^{-1/3}$ of it,
+and its wave is inserted at the end with amplitude $H_j^{-8}$.
+Each strip is an explicit approximate solution with relative error $H_j^{-5}$; the errors form the force.
+The proof uses the linear and weakly nonlinear theory of one periodic wave in \cite{S} (an unrefereed manuscript, read twice in full in this project).
+
+\textbf{What remains open.} The equation without force, for every $\alpha\in(0,\frac12)$. The construction does not extend directly:
+strips and waves that are present at time $0$ are damped too strongly. For $\alpha>0$ it would suffice to construct, for data in a fixed ball
+of $H^3$ and on a fixed time interval, solutions with arbitrarily large gradient.
+\bibitem{S} L.~Silvestre, \emph{Formation of singularities for the surface quasi-geostrophic equation}, preliminary version, December 2026.
+\bibitem{CMZ} D.~C\'ordoba, L.~Mart\'inez-Zoroa, F.~Zheng, \emph{Finite time blow-up for the hypodissipative Navier--Stokes equations with a force in $L^1_tC^{1,\varepsilon}_x\cap L^\infty_tL^2_x$}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{250} (2026), 38; arXiv:2407.06776.
+```

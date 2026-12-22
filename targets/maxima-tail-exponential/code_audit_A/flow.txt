@@ -1,0 +1,3 @@
+X=14.142 N=[200, 178, 612] junctions [[], [98], [314]] delta=270.4 log(eps)=-0.3 X^2 (|F| = height of the crest times exp(-X^2/4) at the edge of S)
+      left S at (15.393044359810226+2.682792536730688e-158j)
+crest [] start (x,y)=(8640.8,7.1) in S: True; end (15.731821,0.000000) U=541.766225 steps 3330 left S: True [79s]

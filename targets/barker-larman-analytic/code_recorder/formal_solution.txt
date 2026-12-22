@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+X_2: trigonometric polynomial of degree 2, vanishes at 0 and pi, invariant under theta -> pi - theta
+X_3: trigonometric polynomial of degree 3, vanishes at 0 and pi, invariant under theta -> pi - theta
+X_4: trigonometric polynomial of degree 4, vanishes at 0 and pi, invariant under theta -> pi - theta
+X_5: trigonometric polynomial of degree 5, vanishes at 0 and pi, invariant under theta -> pi - theta
+X_2 = -(2 kappa/3) sin^2 theta: exact
+(4,1) M=1: remainder 1.3e-02 1.6e-03 2.0e-04 for eps = 0.4, 0.2, 0.1; order 3.03, 3.02 (expected 3)
+(4,1) M=2: remainder 3.7e-03 2.3e-04 1.4e-05 for eps = 0.4, 0.2, 0.1; order 4.03, 4.03 (expected 4)
+(4,1) M=3: remainder 1.1e-03 3.2e-05 9.5e-07 for eps = 0.4, 0.2, 0.1; order 5.10, 5.08 (expected 5)
+(4,1) M=4: remainder 4.4e-04 6.6e-06 9.9e-08 for eps = 0.4, 0.2, 0.1; order 6.05, 6.06 (expected 6)
+(6,1) M=1: remainder 7.1e-03 7.5e-04 8.4e-05 for eps = 0.4, 0.2, 0.1; order 3.25, 3.16 (expected 3)
+(6,1) M=2: remainder 3.2e-03 2.0e-04 1.2e-05 for eps = 0.4, 0.2, 0.1; order 4.00, 4.01 (expected 4)
+(6,1) M=3: remainder 5.8e-04 1.5e-05 4.1e-07 for eps = 0.4, 0.2, 0.1; order 5.27, 5.19 (expected 5)
+(6,1) M=4: remainder 3.0e-04 4.7e-06 7.2e-08 for eps = 0.4, 0.2, 0.1; order 6.00, 6.03 (expected 6)
+(8,3) M=1: remainder 1.5e-02 1.9e-03 2.3e-04 for eps = 0.4, 0.2, 0.1; order 3.00, 3.01 (expected 3)
+(8,3) M=2: remainder 4.5e-03 2.7e-04 1.7e-05 for eps = 0.4, 0.2, 0.1; order 4.02, 4.03 (expected 4)
+(8,3) M=3: remainder 1.4e-03 4.2e-05 1.3e-06 for eps = 0.4, 0.2, 0.1; order 5.08, 5.06 (expected 5)
+(8,3) M=4: remainder 5.7e-04 8.7e-06 1.3e-07 for eps = 0.4, 0.2, 0.1; order 6.04, 6.06 (expected 6)

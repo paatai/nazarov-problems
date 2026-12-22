@@ -385,3 +385,16 @@ separatrices end at the same $a_i$.
 together with the absence of isthmuses: for $N=3$ the digon with a loop does not occur.
 \emph{Still open:} the list $T_N$ for $N\ge4$; whether almost every configuration of $N\ge4$ points is Morse--Smale.
 ```
+
+## 17. Errata after the audit (22 December 2026, 03:29 PT)
+
+Audited version: md5 28ba8b93590145c048b225b4c5ef2ce2. No step of a proof changes. Sources: `audit_hostile_A.md` (F1–F6), `blind_reconstruction_A.md` (Sections 2.3, 6.3, 11, 13).
+
+- **E1 (statement of Theorem 1).** The rule by which the edges of G_0 are attached belongs to the statement: *an edge of G_0 that arrives at a_j in the direction θ is attached to the vertex v_(q_j)(θ−φ_j) of T(q_j), in the corner that contains the trajectory of −∇log|q_j| coming from infinity in the direction θ−φ_j.* It is proved at the end of 4.3 and used in §6 and §7.7.
+- **E2 (result box, "Conclusion").** That "no isthmus" is not necessary for maps in T_N does not follow from Theorem 5, because the configurations there are not known to be Morse–Smale. The statement is nevertheless true for all sufficiently large N. Two independent proofs: `audit_hostile_A.md`, Section 7 (S1(a)), and `blind_reconstruction_A.md`, Section 13 (Theorem 13).
+- **E3 (Theorem 6 in the result box).** For the configurations of Theorem 6 as proved here the skeleton K_A is not defined, since they are not known to be Morse–Smale; the correct wording is that of `blind_statements_A.md`. The stronger statement "for all large N some K ∈ T_N contains Γ as a subgraph, with at least m points of A in every face" is proved in `audit_hostile_A.md`, S1(b), and `blind_reconstruction_A.md`, Theorem 14.
+- **E4.** "Not sufficient" and "no list of T_N by these local conditions is possible" are proved for N = 3 only.
+- **E5 (Theorem 5).** Loop saddles occur on open sets for *every* N ≥ 13, odd or even, and (P1) is not needed: `blind_reconstruction_A.md`, 6.3; another construction for even N: `targets/skeleton-sphere-pendant/audit_hostile_A.md`, S3. A weaker form of Theorem 4 (without the property Morse–Smale) is S2 there.
+- **E6.** "Question 10.3" is the number in version 2.1 of `paper/sphere-skeletons`.
+- **E7 (literature).** Add B. Fiedler, Japan J. Indust. Appl. Math. 42 (2025), no. 4, 1499–1561, DOI 10.1007/s13160-025-00749-8, Theorem 2.3 (all finite connected multigraphs on the sphere for the flows ẇ = P/Q), and H. Th. Jongen, P. Jonker, F. Twilt, J. Combin. Theory Ser. B 51 (1991), 256–270 (graphs of structurally stable rational Newton flows). Marin's paper: Publ. Dép. Math. (Lyon) 1987, no. 4B, 1–7.
+- **E8.** The text in §16 is replaced by that on the sheet N069.

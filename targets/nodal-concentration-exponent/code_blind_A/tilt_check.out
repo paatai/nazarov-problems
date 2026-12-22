@@ -1,0 +1,47 @@
+n=60, A=0.5, 700 samples
+ no tilt:    E N/n^2 = 0.06121 +- 0.00022
+ alpha=0.40: E N/n^2 = 0.06050 +- 0.00022   loss 0.00071 +- 0.00011 (same f_n)   loss/alpha = 0.0018   dim W = 10   H/(alpha n) = 0.03   loss*n/H = 0.0614 +- 0.0097
+ alpha=0.60: E N/n^2 = 0.06040 +- 0.00022   loss 0.00082 +- 0.00013 (same f_n)   loss/alpha = 0.0014   dim W = 22   H/(alpha n) = 0.02   loss*n/H = 0.0651 +- 0.0102
+ alpha=1.00: E N/n^2 = 0.06075 +- 0.00023   loss 0.00046 +- 0.00013 (same f_n)   loss/alpha = 0.0005   dim W = 56   H/(alpha n) = 0.01   loss*n/H = 0.0367 +- 0.0102
+n=60, A=0.7, 700 samples
+ no tilt:    E N/n^2 = 0.06121 +- 0.00022
+ alpha=0.40: E N/n^2 = 0.05952 +- 0.00023   loss 0.00170 +- 0.00015 (same f_n)   loss/alpha = 0.0042   dim W = 10   H/(alpha n) = 0.09   loss*n/H = 0.0478 +- 0.0044
+ alpha=0.60: E N/n^2 = 0.05916 +- 0.00023   loss 0.00206 +- 0.00016 (same f_n)   loss/alpha = 0.0034   dim W = 22   H/(alpha n) = 0.07   loss*n/H = 0.0510 +- 0.0041
+ alpha=1.00: E N/n^2 = 0.05972 +- 0.00024   loss 0.00149 +- 0.00017 (same f_n)   loss/alpha = 0.0015   dim W = 56   H/(alpha n) = 0.04   loss*n/H = 0.0350 +- 0.0040
+n=60, A=1.0, 700 samples
+ no tilt:    E N/n^2 = 0.06121 +- 0.00022
+ alpha=0.40: E N/n^2 = 0.05694 +- 0.00024   loss 0.00427 +- 0.00020 (same f_n)   loss/alpha = 0.0107   dim W = 10   H/(alpha n) = 0.26   loss*n/H = 0.0411 +- 0.0019
+ alpha=0.60: E N/n^2 = 0.05609 +- 0.00024   loss 0.00512 +- 0.00021 (same f_n)   loss/alpha = 0.0085   dim W = 22   H/(alpha n) = 0.21   loss*n/H = 0.0407 +- 0.0017
+ alpha=1.00: E N/n^2 = 0.05707 +- 0.00024   loss 0.00414 +- 0.00021 (same f_n)   loss/alpha = 0.0041   dim W = 56   H/(alpha n) = 0.14   loss*n/H = 0.0289 +- 0.0015
+n=60, A=1.5, 700 samples
+ no tilt:    E N/n^2 = 0.06121 +- 0.00022
+ alpha=0.40: E N/n^2 = 0.05238 +- 0.00024   loss 0.00883 +- 0.00022 (same f_n)   loss/alpha = 0.0221   dim W = 10   H/(alpha n) = 0.78   loss*n/H = 0.0284 +- 0.0007
+ alpha=0.60: E N/n^2 = 0.05010 +- 0.00024   loss 0.01112 +- 0.00025 (same f_n)   loss/alpha = 0.0185   dim W = 22   H/(alpha n) = 0.67   loss*n/H = 0.0277 +- 0.0006
+ alpha=1.00: E N/n^2 = 0.05141 +- 0.00024   loss 0.00980 +- 0.00025 (same f_n)   loss/alpha = 0.0098   dim W = 56   H/(alpha n) = 0.50   loss*n/H = 0.0196 +- 0.0005
+n=60, A=2.0, 200 samples
+ no tilt:    E N/n^2 = 0.06079 +- 0.00042
+ alpha=0.40: E N/n^2 = 0.04825 +- 0.00045   loss 0.01254 +- 0.00042 (same f_n)   loss/alpha = 0.0313   dim W = 10   H/(alpha n) = 1.58   loss*n/H = 0.0198 +- 0.0007
+ alpha=0.60: E N/n^2 = 0.04484 +- 0.00044   loss 0.01594 +- 0.00047 (same f_n)   loss/alpha = 0.0266   dim W = 22   H/(alpha n) = 1.41   loss*n/H = 0.0188 +- 0.0006
+ alpha=1.00: E N/n^2 = 0.04530 +- 0.00039   loss 0.01549 +- 0.00050 (same f_n)   loss/alpha = 0.0155   dim W = 56   H/(alpha n) = 1.12   loss*n/H = 0.0139 +- 0.0004
+n=60, A=4.0, 200 samples
+ no tilt:    E N/n^2 = 0.06079 +- 0.00042
+ alpha=0.40: E N/n^2 = 0.04163 +- 0.00035   loss 0.01916 +- 0.00036 (same f_n)   loss/alpha = 0.0479   dim W = 10   H/(alpha n) = 7.56   loss*n/H = 0.0063 +- 0.0001
+ alpha=0.60: E N/n^2 = 0.03477 +- 0.00033   loss 0.02602 +- 0.00040 (same f_n)   loss/alpha = 0.0434   dim W = 22   H/(alpha n) = 7.13   loss*n/H = 0.0061 +- 0.0001
+ alpha=1.00: E N/n^2 = 0.03391 +- 0.00033   loss 0.02688 +- 0.00047 (same f_n)   loss/alpha = 0.0269   dim W = 56   H/(alpha n) = 6.14   loss*n/H = 0.0044 +- 0.0001
+n=60, A=8.0, 200 samples
+ no tilt:    E N/n^2 = 0.06079 +- 0.00042
+ alpha=0.40: E N/n^2 = 0.03702 +- 0.00033   loss 0.02377 +- 0.00035 (same f_n)   loss/alpha = 0.0594   dim W = 10   H/(alpha n) = 32.27   loss*n/H = 0.0018 +- 0.0000
+ alpha=0.60: E N/n^2 = 0.02979 +- 0.00030   loss 0.03100 +- 0.00036 (same f_n)   loss/alpha = 0.0517   dim W = 22   H/(alpha n) = 31.16   loss*n/H = 0.0017 +- 0.0000
+ alpha=1.00: E N/n^2 = 0.02857 +- 0.00028   loss 0.03222 +- 0.00045 (same f_n)   loss/alpha = 0.0322   dim W = 56   H/(alpha n) = 27.92   loss*n/H = 0.0012 +- 0.0000
+n=120, A=4.0, 150 samples
+ no tilt:    E N/n^2 = 0.06009 +- 0.00026
+ alpha=0.10: E N/n^2 = 0.05273 +- 0.00034   loss 0.00736 +- 0.00026 (same f_n)   loss/alpha = 0.0736   dim W = 2   H/(alpha n) = 12.91   loss*n/H = 0.0057 +- 0.0002
+ alpha=0.20: E N/n^2 = 0.04850 +- 0.00027   loss 0.01159 +- 0.00021 (same f_n)   loss/alpha = 0.0579   dim W = 6   H/(alpha n) = 9.45   loss*n/H = 0.0061 +- 0.0001
+ alpha=0.30: E N/n^2 = 0.04463 +- 0.00026   loss 0.01546 +- 0.00020 (same f_n)   loss/alpha = 0.0515   dim W = 12   H/(alpha n) = 8.22   loss*n/H = 0.0063 +- 0.0001
+ alpha=0.40: E N/n^2 = 0.04109 +- 0.00023   loss 0.01900 +- 0.00022 (same f_n)   loss/alpha = 0.0475   dim W = 20   H/(alpha n) = 7.56   loss*n/H = 0.0063 +- 0.0001
+n=240, A=4.0, 30 samples
+ no tilt:    E N/n^2 = 0.05941 +- 0.00036
+ alpha=0.10: E N/n^2 = 0.05190 +- 0.00040   loss 0.00751 +- 0.00035 (same f_n)   loss/alpha = 0.0751   dim W = 4   H/(alpha n) = 12.91   loss*n/H = 0.0058 +- 0.0003
+ alpha=0.20: E N/n^2 = 0.04906 +- 0.00037   loss 0.01035 +- 0.00024 (same f_n)   loss/alpha = 0.0518   dim W = 10   H/(alpha n) = 7.88   loss*n/H = 0.0066 +- 0.0002
+ alpha=0.30: E N/n^2 = 0.04449 +- 0.00039   loss 0.01492 +- 0.00023 (same f_n)   loss/alpha = 0.0497   dim W = 22   H/(alpha n) = 7.54   loss*n/H = 0.0066 +- 0.0001
+ alpha=0.40: E N/n^2 = 0.04084 +- 0.00034   loss 0.01857 +- 0.00022 (same f_n)   loss/alpha = 0.0464   dim W = 38   H/(alpha n) = 7.18   loss*n/H = 0.0065 +- 0.0001

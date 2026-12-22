@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction C (level 1): Lebesgue constants of dilates of sets in ℝ^n (N223)
 
-Input: `blind_statements_C.md` (md5 cd0aae61abd9708a49feb07c19840c91), opened 02:31 PT, 22 December 2026, and the common rules; nothing else of this project was read for this task. `blind_hints_C.md` was not opened: all proofs below are of level 1. Complete text of all proofs on file: 03:07 PT.
+Input: `blind_statements_C.md` (md5 cd0aae61abd9708a49feb07c19840c91), opened 02:31 PT, 22 December 2026, and the common rules; nothing else of this project was read for this task. `blind_hints_C.md` was not opened: all proofs below are of level 1. Complete text of all proofs on file: 03:07 PT; Sections 8 and 9 added afterwards; final version after a second reading of the whole text: 03:22 PT.
 
 ## 0. Verdicts
 
@@ -82,7 +82,7 @@ where η = α in the case (C′) and η = η(n,c) > 0 in the case (K′). C_4 de
 
 *Case (C′).* For p ∈ T choose x ∈ U with π_i(x) = p and l as in (C′); this defines T^l. Let y_l = π_i(ν_l) and s_0 = (t/c_0)^α. For s_0 ≤ s < h apply (2.2) to z = x+sν_l and ϱ = c_0s^{1/α} ≥ t: p+sy_l+w ∉ T for |w| < ½c_0s^{1/α}. Lemma 2 with the lattice Λ_i gives #(…) ≤ C(t^α+R^α)/V_i ≤ Ct^α/V_i.
 
-*Case (K′).* Let s_0 = t/c. If s_0 > r, the trivial bound C/V_i suffices. For p ∈ T, x ∈ U above p and s_0 ≤ s ≤ r take z from (K′); by (2.2) with ϱ = cs ≥ t the ball of radius cs/2 about π_i(z) does not meet T, and it lies in B(p,s). Lemma 3 gives the bound with η(n,c) = min_{1≤d≤n−1}η(d,c). ∎
+*Case (K′).* Let s_0 = t/c. If s_0 > r, the trivial bound C/V_i suffices. For p ∈ T, x ∈ U above p and s_0 ≤ s ≤ r take z from (K′); by (2.2) with ϱ = cs ≥ t the ball of radius cs/2 about π_i(z) does not meet T, and it lies in B(p,s). Lemma 3 gives the bound with η(n,c) = min_{1≤d≤n−1}η(d,c) (for n = 1 there is nothing to prove; put η(1,c) = 1). ∎
 
 **Corollary 5.** Let ε, η ∈ (0,1]. Put δ_1 = ε/3, δ_{i+1} = ηδ_i/5, and c(n,ε,η) = C_0^nΠ_{i=1}^n(δ_i/2). In the situation of Lemma 4 (with exponent η) let N ≥ 2, d_l ≤ C_5N^{−ε} for all l, and suppose that π_{n−1}(U) contains an interval of length κ_0 > 0. There is N_0, depending on n, ε, D, C_5, κ_0 and the constants in (C′) or (K′), but not on b and the basis, such that for N ≥ N_0
   Σ_j‖S^{(m_j)}‖/j ≥ C_0^{−1}c(n,ε,η)(ln N)^n and ‖S‖ ≥ c(n,ε,η)(ln N)^n.
@@ -91,7 +91,7 @@ where η = α in the case (C′) and η = η(n,c) > 0 in the case (K′). C_4 de
 
 ## 3. Theorem A, the examples, Theorem C
 
-**Theorem A: VALID.** *Proof.* For k ∈ ℤ^n, k ∈ NW+b if and only if −b/N+Σk_le_l/N ∈ W. Apply Corollary 5 with v_l = e_l/N, d_l = 1/N, ε = 1, the shift −b/N, and U = U_+ = W. (K) is (K′) with r = r_0, and (C) is (C′) with h = h_0. As W ≠ ∅, W contains a ball, so π_{n−1}(W) contains an interval. The constant is c(n,1,η) with η = η(n,c) in (i) and η = α in (ii). It does not depend on r_0, c_0, h_0, L, diam W; only N_0 does. ∎
+**Theorem A: VALID.** *Proof.* For k ∈ ℤ^n, k ∈ NW+b if and only if −b/N+Σk_le_l/N ∈ W. Apply Corollary 5 with v_l = e_l/N, d_l = 1/N, ε = 1, the shift −b/N, and U = U_+ = W. (K) is (K′) with r = r_0, and (C) is (C′) with h = h_0. As W ≠ ∅, W contains a ball, so π_{n−1}(W) contains an interval. The constant is c(n,1,η) with η = η(n,c) in (i) and η = α in (ii); so in (ii) it is C_0^nΠ_{i=1}^n(1/6)(α/5)^{i−1}. It does not depend on r_0, c_0, h_0, L, diam W; only N_0 does. ∎
 
 **Examples: VALID.**
 *John domains.* Let every x ∈ W be joined with x_0 by a curve γ ⊂ W, parametrised by arc length, γ(0) = x, γ(ℓ) = x_0, with dist(γ(t),∂W) ≥ c_Jt, c_J ≤ 1. Let r_0 = min(1,dist(x_0,∂W)) and 0 < s ≤ r_0. If ℓ ≥ s/2, z = γ(s/2) satisfies B(z,c_Js/2) ⊂ W∩B(x,s). If ℓ < s/2, then B(x_0,s/2) ⊂ W∩B(x,s). So (K) holds with c = c_J/2.
@@ -186,3 +186,16 @@ Hence Σ_{i=1}^{n−1}N^{4δ_{i+1}}·(mean of V_iτ_i) ≤ CΣN^{−2δ_{i+1}} <
 *The other hypotheses.* d_l ≤ C_5N^{−ε} ≤ N^{−2δ_1}. If F(y_0) = Z, then G(y_0) ≥ 7Z/8, so by continuity D_β contains a ball about y_0 whose radius depends only on F; this gives (T_n). δ_{i+1} ≤ δ_i/4 and N^{δ_n} ≥ 3 are clear. Proposition 1 and (7.5) yield ‖R_N‖ ≥ C_0^nΠ(δ_i ln N−1) ≥ C_0^nΠ(δ_i/2)(ln N)^n for N ≥ N_0(F,θ); δ_i depends only on n, α, s. ∎
 
 *Remark.* The proof includes n = 1 (then (T) is void). Hölder continuity is used only for the polynomial bound of κ_i.
+
+## 8. Remarks and tests
+
+1. *Attempts to find a counterexample.* (a) Thin parts, dust, infinitely many pieces: they are harmful only if the thin sections are not polynomially few, and (C), (K) exclude this. (b) The constants in A do not depend on c_0, h_0, L or diam W, although these numbers enter into the number of thin sections; they can be absorbed in N_0, since only the exponent η matters. (c) A thin curved cusp such as {|y−x^{3/2}| < x^6, 0 < x < 1} violates (C) for every α and every finite set of directions; it is covered by D(ii), not by A. (d) In F the set {0 < F < t} may have a measure that does not decay like a power of t. So rows near the edge of the support can be thin in large number, and a direct summation over R_N fails. The coset a_β+Γ′ avoids this region: on D_β we have F > β+λ·y > 3Z/8. (e) For the condition in F it matters that Γ′ = {k: k·p_1 ≡ 0 mod j_1} and not j_1ℤ^n is used: j_1 may be larger than N.
+2. *What is used of W.* The proofs of A, B, D, F use only the number of thin sections. So (N) holds, with a constant that depends on n and η, for every bounded W with interior points for which the conclusion of Lemma 4 holds (v_l = e_l/N, 1/N ≤ t ≤ 1).
+3. *Numerical tests* (`code_blind_C/`, evidence only). `theoremF_step.py`: for four θ ∈ ℝ^2, among them (√2,0), (g,g/2+1/3) with g = (√5−1)/2 and a point close to (1/7,2/7), and N = 200, 777.7, 1400, the inequalities (7.1), (7.2) hold, the identity R_N∩(a_β+Γ′) = (a_β+Γ′)∩ND_β holds for all β ∈ 𝔅 without exception, and for the best β there are no thin rows (rows with fewer points than the square root of the longest row). `small_norms.py`: for a disc, a cusp, sixty small discs, a corkscrew set and the curved cusp in (c), N = 32, …, 512, the sum L(S) that results from (1.1) is between 0.45 and 1.6 times (ln N)^2.
+
+## 9. Literature (searched after the proofs were on file, from 03:16 PT on 22 December 2026; interfaces of arXiv and Crossref, texts from arXiv and from the publisher of the survey)
+
+- *The conjecture* is quoted in E. Liflyand, *Lebesgue constants of multiple Fourier series*, Online J. Anal. Comb. 1 (2006), #5, Section 4.2: Yudin's lower bound ln^nN needs convexity; "his [Nazarov's] conjecture is that the only, in a sense, assumption should be the one that a ball is contained in a generating set. […] This problem is still open."
+- *Convex sets.* V. A. Yudin, Math. Notes 25 (1979), 63–65: ≥ c(W)ln^nN for closed bounded convex sets that contain a ball. For convex polyhedra Yu. Kolomoitsev and T. Lomako, Trans. Amer. Math. Soc. 370 (2018), 6909–6932, prove a lower bound with a constant c(n) and upper bounds of the same order. If ∂W contains a smooth piece with non-vanishing curvature, the norms grow like a power N^{(n−1)/2} (Liflyand; Liflyand, Ramm, Zaslavsky, J. Fourier Anal. Appl. 2 (1995), 287–301), so Theorems A–G are of interest for other sets.
+- *The iteration of MPS.* Inequality (1.1) is Theorem 1.2 of B. Hanson, *Littlewood's problem for sets with multidimensional structure*, Int. Math. Res. Not. IMRN 2021, 16736–16750, and must be credited to him. His Theorem 1.3 gives C_0^nΠ ln n_i if **all** non-empty fibres are large; G. Petridis, Math. Proc. Cambridge Philos. Soc. 154 (2013), 381–392, has earlier, weaker bounds of this type. Neither covers sets with thin non-empty sections.
+- I found none of the statements A, B, C, D(ii), E, F, G in the literature; D(i) is known for convex polyhedra. As far as I can tell the counting of thin sections (Lemmas 2–4 with Proposition 1) and the reduction of Theorem F are new. The conjecture itself (every bounded W with interior points) is not decided here.

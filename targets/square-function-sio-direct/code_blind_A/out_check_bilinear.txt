@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+ratio with absolute values | ratio with signs | control (even kernel)
+  segment                  N =   64 : 0.0081 | +0.0020 | 0.118
+  segment                  N =  256 : 0.0087 | +0.0024 | 0.269
+  segment                  N = 1024 : 0.0089 | +0.0026 | 0.523
+  segment                  N = 2048 : 0.0090 | +0.0027 | 0.695
+  circle                   N =   64 : 0.0162 | +0.0005 | 0.109
+  circle                   N =  256 : 0.0171 | +0.0010 | 0.221
+  circle                   N = 1024 : 0.0174 | +0.0012 | 0.391
+  circle                   N = 2048 : 0.0175 | +0.0012 | 0.500
+  curve, angle .5 random   N =   64 : 0.0077 | +0.0007 | 0.067
+  curve, angle .5 random   N =  256 : 0.0058 | +0.0004 | 0.084
+  curve, angle .5 random   N = 1024 : 0.0060 | +0.0008 | 0.133
+  curve, angle .5 random   N = 2048 : 0.0050 | +0.0010 | 0.142
+  curve, angle 1/sqrt j    N =   64 : 0.0071 | -0.0005 | 0.040
+  curve, angle 1/sqrt j    N =  256 : 0.0047 | -0.0001 | 0.061
+  curve, angle 1/sqrt j    N = 1024 : 0.0068 | +0.0003 | 0.091

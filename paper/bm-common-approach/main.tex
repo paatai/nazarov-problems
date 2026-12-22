@@ -49,7 +49,8 @@
 \keywords{Beurling--Malliavin theorems, admissible majorant, multiplier theorem, completeness of exponentials, zeros of entire functions, Hilbert transform, logarithmic integral}
 
 \begin{abstract}
-The first theorem of Beurling and Malliavin says that a majorant $e^{-\Omega}$ on the line, where $\Omega\ge0$ is Lipschitz and has a finite logarithmic integral, dominates a nonzero square integrable function with spectrum in an arbitrarily short interval. The harder half of the second theorem says that a nonzero square integrable function with spectrum in $[0,\sigma]$ can vanish on a given discrete set $\Lambda$ of real numbers if $\sigma$ is larger than the Beurling--Malliavin density of $\Lambda$. The usual proofs of the second statement rely on the first one, in the form of the multiplier theorem. Mashreghi, Nazarov and Havin asked for an approach that is suitable for both classes of majorants, the positive ones of the first theorem and those that vanish on a discrete set. We give such an approach. For $\Omega$, $\Lambda$ and $\sigma$ as above, one explicit formula gives a nonzero square integrable function with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ and is dominated by $e^{-\Omega}$. The proof uses neither of the two theorems and not the multiplier theorem. Every point of $\Lambda$ is compensated by a smooth density at a distance that depends on the point, and an elementary lemma on families of intervals shows that all these compensating densities together are only slightly larger than the density of $\Lambda$. The same formula gives the energy theorem of Beurling and Malliavin with prescribed zeros, and a criterion, in terms of $\Omega$ itself, for the smoothed majorants $e^{-P_\varepsilon*\Omega}$, where $P_\varepsilon$ is the Poisson kernel, to dominate nonzero functions with spectra in arbitrarily short intervals.
+The first theorem of Beurling and Malliavin says that $e^{-\Omega}$, where $\Omega\ge0$ is a Lipschitz function on the line with a finite logarithmic integral, dominates a nonzero square integrable function with spectrum in an arbitrarily short interval. The harder half of their second theorem says that a nonzero square integrable function with spectrum in $[0,\sigma]$ can vanish on a given discrete set $\Lambda$ of real numbers if $\sigma$ is larger than the Beurling--Malliavin density of $\Lambda$. The usual proofs of the second statement use the first one, in the form of the multiplier theorem. Mashreghi, Nazarov and Havin asked for an approach that is suitable for both classes of majorants, the positive ones of the first theorem and those that vanish on a discrete set. We give such an approach. For $\Omega$, $\Lambda$ and $\sigma$ as above, one explicit formula yields a nonzero square integrable function with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ and is dominated by $e^{-\Omega}$. The proof uses neither of the two theorems, nor the multiplier theorem. Every point of $\Lambda$ is compensated by a smooth density at a distance that depends on the point, and an elementary lemma on families of intervals controls the sum of these densities. The same formula gives the energy theorem of Beurling and Malliavin with prescribed zeros, and a criterion, in terms of $\Omega$ itself, for the smoothed majorants $e^{-P_\varepsilon*\Omega}$, where $P_\varepsilon$ is the Poisson kernel, to dominate nonzero functions with spectra in arbitrarily short intervals.
+We also give a direct proof that the second theorem implies the first one, a description of all admissible majorants, up to an arbitrarily small increase of the spectrum, by products of majorants of the two classes, and a common criterion for majorants that are prescribed on the integers.
 \end{abstract}
 
 \maketitle
@@ -67,9 +68,9 @@ A function $\om:\R\to[0,1]$ is called \emph{$\sigma$-admissible} if there is a n
 If $\Om\ge0$ is a Lipschitz function in $L^1(P)$, then $e^{-\Om}$ is fully admissible.
 \end{BMone}
 
-It is equivalent to the multiplier theorem \cite{BM1}, \cite[\S3.1]{MNH}: if $F$ is an entire function of exponential type with $\int\log^+|F|\,dP<\infty$ and $\eps>0$, then there is a nonzero entire function $m$ of exponential type at most $\eps$ such that $m$ and $mF$ are bounded on $\R$.
+Koosis showed that it is equivalent to the multiplier theorem of \cite{BM1}; see \cite[\S3.1]{MNH}. The multiplier theorem says the following: if $F$ is an entire function of exponential type with $\int\log^+|F|\,dP<\infty$ and $\eps>0$, then there is a nonzero entire function $m$ of exponential type at most $\eps$ such that $m$ and $mF$ are bounded on $\R$.
 
-The second theorem is about zeros. Let $\Lambda$ be a locally finite multiset of real numbers; all points of $\Lambda$ are counted with multiplicities. A function \emph{vanishes on $\Lambda$} if at every $\lambda\in\Lambda$ it has a zero whose order is at least the multiplicity of $\lambda$. A countable family of bounded intervals $I$, which may overlap, is called \emph{short} if
+The second theorem is about zeros. Let $\Lambda$ be a locally finite multiset of real numbers; all points of $\Lambda$ are counted with multiplicities. A function \emph{vanishes on $\Lambda$} if at every $\lambda\in\Lambda$ it has a zero whose order is at least the multiplicity of $\lambda$. A countable family of bounded intervals $I$ of positive length, which may overlap, is called \emph{short} if
 \begin{equation}\label{eq:short}
 \sum_I\frac{|I|^2}{1+\dist(0,I)^2}<\infty
 \end{equation}
@@ -79,7 +80,7 @@ and \emph{long} otherwise. The (exterior) \emph{Beurling--Malliavin density} $D^
 If $\sigma<D^*(\Lambda)$, then $f=0$ is the only function in $L^2(\R)$ that has its spectrum in an interval of length $\sigma$ and vanishes on $\Lambda$. If $\sigma>D^*(\Lambda)$, then there is a nonzero function in $L^2(\R)$ that has its spectrum in $[0,\sigma]$ and vanishes on $\Lambda$.
 \end{BMtwo}
 
-For a set $\Lambda$ this means, by duality, that $\frac12D^*(\Lambda)$ is the supremum of all $r>0$ such that the exponentials $e^{2\pi i\lambda x}$, $\lambda\in\Lambda$, span a dense subspace of $L^2(-r,r)$. The first statement is the easier half of the theorem and follows from Jensen's formula. The second statement, the harder half, says that the majorant $\one_{\R\setminus\Lambda}$ is $\sigma$-admissible if $\sigma>D^*(\Lambda)$. Usually one first constructs a nonzero function of the Cartwright class that vanishes on $\Lambda$, and then one makes it bounded by means of the multiplier theorem. Mashreghi, Nazarov and Havin describe this in their paper \cite{MNH} on a real-variable proof of Theorem BM1, and continue \cite[\S3.3, p.~729 of the translation]{MNH}:
+For a set $\Lambda$ this means, by duality, that $\frac12D^*(\Lambda)$ is the supremum of all $r>0$ such that the exponentials $e^{2\pi i\lambda x}$, $\lambda\in\Lambda$, span a dense subspace of $L^2(-r,r)$. The first statement is the easier half of the theorem and follows from Jensen's formula. The second statement, the harder half, says that the majorant $\one_{\R\setminus\Lambda}$ is $\sigma$-admissible if $\sigma>D^*(\Lambda)$. Usually one first constructs a nonzero function of the Cartwright class that vanishes on $\Lambda$, and then one makes it bounded by means of the multiplier theorem. Mashreghi, Nazarov and Havin describe this in their paper \cite{MNH}, which contains a real-variable proof of Theorem BM1, and they continue \cite[\S3.3, p.~729 of the translation]{MNH}:
 \begin{quote}
 In essence, in the second part of the proof of Theorem BM2, we again encounter an admissibility (more precisely, $2\pi r$-admissibility) problem, but this time for majorants $\om$ of the special form $\om=\chi_{\R\setminus\Lambda}$, where $\Lambda$ is a discrete subset of $\R$. [\dots] But $\om$ is not covered by Theorem BM1: it is discontinuous and (in the first place!) vanishes somewhere. Theorem BM1 interferes in the admissibility proof for such $\om$'s only in an indirect way. It would be interesting to find an approach to the admissibility problem suitable for the two classes of majorants, either positive as in Theorem BM1, or vanishing on a discrete set as in Theorem BM2.
 \end{quote}
@@ -94,7 +95,7 @@ Let $\Lambda$ be a locally finite multiset of real numbers and let $\Om\ge0$ be 
 \]
 \end{theorem}
 
-So $e^{-\Om}\one_{\R\setminus\Lambda}$ is $\sigma$-admissible for all $\sigma>D^*(\Lambda)$. For $\Lambda=\emptyset$ this is Theorem BM1, and for $\Om=0$ it is the harder half of Theorem BM2. By the easier half the condition on $\sigma$ is sharp. As a statement Theorem~\ref{thm:main} is not new, since one can multiply a function from Theorem BM1 and a function from Theorem BM2. The point is the proof. It treats both obstacles, the prescribed smallness and the prescribed zeros, by one explicit formula, and it uses neither Theorem BM1 nor the multiplier theorem.
+So $e^{-\Om}\one_{\R\setminus\Lambda}$ is $\sigma$-admissible for all $\sigma>D^*(\Lambda)$. For $\Lambda=\emptyset$ this is Theorem BM1, and for $\Om=0$ it is the harder half of Theorem BM2. By the easier half (Proposition~\ref{prop:easy}) the condition on $\sigma$ is sharp: the conclusion fails if $\sigma<D^*(\Lambda)$. As a statement Theorem~\ref{thm:main} is not new, since one can multiply a function from Theorem BM1 and a function from Theorem BM2. The point is the proof. It treats both obstacles, the prescribed smallness and the prescribed zeros, by one explicit formula, and it uses neither Theorem BM1 nor the multiplier theorem.
 
 The same formula applies to weights without any regularity if they have finite energy. Let $P_\eps(s)=\eps/(\pi(s^2+\eps^2))$ for $\eps>0$, and for a measurable function $\kappa$ on $\R$ let
 \[
@@ -110,7 +111,7 @@ Let $\Om:\R\to[0,\infty)$ be measurable, $\Om\in L^1(P)$ and $E(\Om/x)<\infty$. 
 
 For $\Lambda=\emptyset$ this is the energy theorem of Beurling and Malliavin \cite{BM1}, \cite[\S3.4]{MNH}.
 
-The next theorem concerns positive majorants only. The condition $\Om\in L^1(P)$ is necessary for the admissibility of $e^{-\Om}$, but it is far from sufficient. We characterize, for arbitrary $\Om\in L^1(P)$, the full admissibility of the smoothed majorants $e^{-P_\eps*\Om}$. The \emph{cells} are the intervals $[2^j,2^{j+1})$ and $[-2^{j+1},-2^j)$, $j=0,1,2,\dots$, and all intervals that are obtained from them by repeated halving. For a bounded interval $I$ and a measurable function $g:I\to[0,\infty)$ let
+The next theorem concerns positive majorants only. The condition $\Om\in L^1(P)$ is necessary for the admissibility of $e^{-\Om}$, but it is far from sufficient. We characterize, for arbitrary $\Om\in L^1(P)$, the full admissibility of the smoothed majorants $e^{-P_\eps*\Om}$. The \emph{cells} are the intervals $[2^j,2^{j+1})$ and $[-2^{j+1},-2^j)$, $j=0,1,2,\dots$, and all intervals that are obtained from them by repeated halving. For a bounded interval $I$ and a measurable function $g:I\to[0,\infty]$ let
 \begin{equation}\label{eq:mI}
 m_I(g)=\inf\Bigl\{\mu(\bar I):\ \mu\ge0\text{ on }\bar I,\ \int_{\bar I}\log\frac{4|I|}{|x-t|}\,d\mu(t)\ge g(x)\text{ for a.e.\ }x\in I\Bigr\},
 \end{equation}
@@ -129,9 +130,48 @@ Suppose in addition that there are $\alpha\ge1$, $\beta\ge0$ and $l>0$ such that
 \end{enumerate}
 \end{theorem}
 
-The additional assumption is the local regularity condition of Koosis \cite[(0.2)]{Ko83}.
+The additional assumption is the local regularity condition of Koosis \cite[(0.2)]{Ko83}. If $\Om$ is Lipschitz, then (3) and the additional assumption are satisfied (Remark~\ref{rem:lipcrit}), so Theorem~\ref{thm:crit} contains Theorem BM1.
 
-% PLACE FOR FURTHER RESULTS (kept out of this draft): the multiplier theorem with prescribed zeros; the second theorem implies the first one by Jensen's formula; the structure of all admissible majorants; majorants on the integers.
+\subsection{Further results}\label{ss:further}
+The proof of Theorem~\ref{thm:main} uses only a covering property of $\Om$, which the logarithms of the functions of the Cartwright class share. This gives the multiplier theorem with prescribed zeros.
+
+\begin{theorem}\label{thm:mult}
+Let $F$ be an entire function of exponential type with $\int\log^+|F|\,dP<\infty$. Let $D^*(\Lambda)<\sigma<\infty$ and $M\ge1$. There is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ and satisfies $|f(x)|\max(1,|F(x)|)\le(1+|x|)^{-M}$ for all $x\in\R$.
+\end{theorem}
+
+The usual proofs derive the harder half of Theorem BM2 from Theorem BM1. We also give a short proof of an implication in the opposite direction. It uses only the Schwarz lemma and covering arguments.
+
+\begin{theorem}\label{thm:implies}
+Suppose that for every locally finite multiset $\Lambda\subset\R$ and every $\sigma>D^*(\Lambda)$ there is a nonzero function in $L^2(\R)$ that has its spectrum in $[0,\sigma]$ and vanishes on $\Lambda$. Then $e^{-\Om}$ is fully admissible for every Lipschitz function $\Om\ge0$ in $L^1(P)$.
+\end{theorem}
+
+The question quoted above concerns two classes of majorants. The next theorem says that, up to an arbitrarily small increase of the spectrum, their products suffice to describe all admissible majorants.
+
+\begin{theorem}\label{thm:structure}
+Let $\om:\R\to[0,1]$ be an arbitrary function and let $\sigma\ge0$. The following statements are equivalent:
+\begin{enumerate}
+\item[(i)] $\om$ is $\sigma'$-admissible for every $\sigma'>\sigma$;
+\item[(ii)] for every $\sigma'>\sigma$ there are a locally finite multiset $\Lambda\subset\R$ with $D^*(\Lambda)\le\sigma'$, a Lipschitz function $\ell\ge1$ in $L^1(P)$ and a number $c>0$ such that
+\begin{equation}\label{eq:structure}
+\om(x)\ge c\,e^{-\ell(x)}\prod_{\lambda\in\Lambda,\ |x-\lambda|<\ell(x)}\frac{|x-\lambda|}{\ell(x)}\qquad\text{for all }x\in\R .
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The right side of \eqref{eq:structure} is the product of a majorant $e^{-\ell}$ as in Theorem BM1 and of a function that vanishes exactly on $\Lambda$ and is equal to $1$ at all $x$ whose distance to $\Lambda$ is at least $\ell(x)$. If the majorant is prescribed only on the integers, then no function $\ell$ is needed.
+
+\begin{theorem}\label{thm:integers}
+Let $\om:\Z\to[0,1]$ and $\sigma\ge0$. The following statements are equivalent:
+\begin{enumerate}
+\item[(i)] for every $\sigma'>\sigma$ there is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma']$ and $|f(n)|\le\om(n)$ for all $n\in\Z$;
+\item[(ii)] for every $\sigma'>\sigma$ there is a set $Z\subset\Z$ with $D^*(Z)\le\sigma'$ such that $\om>0$ on $\Z\setminus Z$ and
+\[
+\sum_{n\in\Z\setminus Z}\frac{\log(1/\om(n))}{1+n^2}<\infty .
+\]
+\end{enumerate}
+\end{theorem}
+
+Only the case $\sigma<1$ is of interest. If $\sigma\ge1$, both statements hold for every $\om$, since one can take $Z=\Z$ and $f(x)=(e^{2\pi ix}-1)(e^{2\pi i(\sigma'-1)x}-1)/x$. If $\om>0$ and the sum over all integers is finite, then (i) holds for $\sigma=0$. This is a form of Theorem BM1 on the integers that needs no regularity of $\om$; the values of $\om$ that are too small for a Lipschitz majorant are replaced by zeros of $f$.
 
 \subsection{The construction}\label{ss:construction}
 The method of \cite{MNH} for positive majorants has two steps. Let
@@ -142,7 +182,7 @@ be the Hilbert transform of $u\in L^1(P)$, and let $\D u=(hu)'$; this is the ope
 \begin{equation}\label{eq:onesided}
 \D u\ge\pi\sum_{\lambda\in\Lambda}\delta_\lambda-\pi\sigma'\qquad\text{for some }\sigma'<\sigma,
 \end{equation}
-then there is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ and satisfies $|f|\le Ce^{-P_1*u}$. The function $f$ is given by a formula in terms of $u$ and $hu$. So it remains to find a function $u$ with \eqref{eq:onesided} that is large where $\Om$ is large.
+then there is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma]$ that vanishes on $\Lambda$ and satisfies $|f|\le Ce^{-P_1*u}$. The function $f$ is given by an explicit formula in terms of $u$ and $hu$, see \eqref{eq:test}--\eqref{eq:f}. So it remains to find a function $u$ with \eqref{eq:onesided} that is large where $\Om$ is large.
 
 One logarithmic singularity can be compensated on the line. There is an explicit even function $k\ge0$ with compact support, with $k(s)=\log\frac1{|s|}+O(1)$ as $s\to0$, such that
 \[
@@ -160,41 +200,45 @@ Let $D^*(\Lambda)<\rho<\sigma'$. The rising sun lemma gives a short family of di
 \begin{equation}\label{eq:slow}
 \int_\R\frac1{L(t)}\,b\Bigl(\frac{x-t}{L(t)}\Bigr)dt\le\pi+C\eps\qquad\text{for all }x\in\R .
 \end{equation}
-So everything is reduced to one lemma on short families of intervals (Lemma~\ref{lem:scale}): for every short family $\{I_j\}$ and every $\eps\in(0,\frac1{16}]$ there is a function $L\in L^1(P)$ with \eqref{eq:slow} such that $|I_j|\le\eps L$ on $I_j$ for all $j$ with finitely many exceptions. The function $L$ is explicit, see \eqref{eq:L}. It does not suffice that $L$ is Lipschitz with a small constant, because then the integral in \eqref{eq:slow} need not be bounded. We need a power of the distance with an exponent smaller than $1$ in the bound for the growth of $L$, see \eqref{eq:growth}.
+So everything is reduced to one lemma on short families of intervals (Lemma~\ref{lem:scale}): for every short family $\{I_j\}$ and every $\eps\in(0,\frac1{16}]$ there is a function $L\in L^1(P)$ with \eqref{eq:slow} such that $|I_j|\le\eps L$ on $I_j$ for all $j$ with finitely many exceptions. The function $L$ is explicit, see \eqref{eq:L}. For the finitely many points of $\Lambda$ in exceptional intervals $L(\lambda)$ is replaced by a large constant. It does not suffice that $L$ is Lipschitz with a small constant, because then the integral in \eqref{eq:slow} need not be bounded. We need a power of the distance with an exponent smaller than $1$ in the bound for the growth of $L$, see \eqref{eq:growth}.
 
-If $\Om=0$, the term $dt$ in \eqref{eq:u} can be omitted. For Theorems~\ref{thm:energy} and~\ref{thm:crit} we add to the measure in \eqref{eq:u} nearly extremal measures of the problem \eqref{eq:mI}, for the cells on which the weight is large in comparison with their length.
+If $\Om=0$, the term $dt$ in \eqref{eq:u} can be omitted. If $\Lambda=\emptyset$, the formula also gives a short proof of the main theorem of \cite{MNH} on the preservation of the Lipschitz property under the Hilbert transform (Remark~\ref{rem:twosided}). For Theorems~\ref{thm:energy} and~\ref{thm:crit} we add to the measure in \eqref{eq:u} nearly extremal measures of the problem \eqref{eq:mI}, for the cells on which the weight is large in comparison with their length.
 
 \subsection{In which sense the question is answered}\label{ss:sense}
-The question asks for an approach, so it is a matter of judgement whether it is answered. We regard it as answered for the following reasons. Positive majorants and zeros enter the formula \eqref{eq:u} in the same way, through one measure and one scale function $L$. Products of the two kinds of majorants are covered as well, with the sharp condition $\sigma>D^*(\Lambda)$. Neither of the two theorems is used to prove the other one, and the multiplier theorem is not used. In the usual proofs of the harder half of Theorem BM2 one first constructs a function that may be very large near the intervals where $\Lambda$ is dense, and one needs the multiplier theorem to make it bounded. Here $u\ge0$ from the beginning, because every zero is compensated at a distance much larger than the length of the interval $I_j$ that contains it.
+The question asks for an approach, so it is a matter of judgement whether it is answered. We regard it as answered for the following reasons. Positive majorants and zeros enter the formula \eqref{eq:u} in the same way, through one measure and one scale function $L$. Products of the two kinds of majorants are covered as well, with the sharp condition $\sigma>D^*(\Lambda)$.
+By Theorem~\ref{thm:structure} such products suffice for all admissible majorants, up to an arbitrarily small increase of the spectrum.
+Neither of the two theorems is used to prove the other one, and the multiplier theorem is not used. In the usual proofs of the harder half of Theorem BM2 one first constructs a function that may be very large near the intervals where $\Lambda$ is dense, and one needs the multiplier theorem to make it bounded. Here $u\ge0$ from the beginning, because every zero is compensated at a distance much larger than the length of the interval $I_j$ that contains it.
 
 Two features of the usual proofs remain. The function $f$ has further real zeros, which are produced by the test and not prescribed. The proof uses one auxiliary function of small exponential type, the elementary factor $\bigl((e^{2\pi iax}-1)/(2\pi iax)\bigr)^K$ with a small $a>0$, which gives polynomial decay. The tools are the Hilbert transform on $L^2$, Zygmund's estimate for conjugate functions of bounded functions, outer functions and the Hardy space $H^2$ of the half-plane.
 
 \subsection{What was known}\label{ss:known}
 \emph{Theorem BM1.} The proofs are surveyed in \cite[\S3.4]{MNH}. Energy methods are used in \cite{BM1,dB,Mal,HJ}; superharmonic majorants are used by Koosis \cite{Ko83a,Ko92,Ko96}; the proof in \cite{MNH} uses only the Hilbert transform. The ``fundamental lemma'' of Beurling and Malliavin on positive harmonic functions, for which Kargaev, Sj\"ogren and Nazarov found proofs, also leads to Theorem BM1; see \cite[\S3.4]{MNH} and \cite{Ko96}. All these proofs concern positive majorants.
 
-\emph{Theorem BM2.} In all proofs of the harder half that we found one first constructs a nonzero function of the Cartwright class that vanishes on $\Lambda$ and has a type smaller than the allowed one. This step is sometimes called the little multiplier theorem; see \cite[\S5]{Kah}, \cite[Chapter~X]{Ko92}, \cite[\S4]{MP}, \cite{Po15}. Then the multiplier theorem is applied. This is also the case for the approach of Makarov and Poltoratski by Toeplitz kernels, where Theorem BM1 is called ``(so far) a necessary step in the proof of BM2'' \cite[\S1.1]{MP}, for the proofs of Krasichkov-Ternovski\u\i{} \cite{KT} and Khabibullin \cite{Kh94}, and for the recent lecture notes \cite{Po26,Li}. Proposition~\ref{prop:u} with $\Om=0$ can be seen as a form of the little multiplier theorem with the additional property $u\ge0$. Redheffer \cite{Red} proved that Theorem BM2 is equivalent to a stability theorem for the length of the interval of completeness (his Theorem~78), and he found it doubtful that an elementary proof of the latter would be found. Khabibullin writes in his monograph \cite[pp.~40--41]{Kh11} that no proof of Theorem BM2 without the multiplier theorem was known, and that the multiplier theorem can in turn be derived from Theorem BM2. Bergman \cite[Theorem~2]{Be} constructs functions with prescribed zeros directly, in the more general setting of Toeplitz kernels; he assumes that $\Lambda$ is separated and uses the uniform upper density in place of the Beurling--Malliavin density.
+\emph{Theorem BM2.} In all proofs of the harder half that we found one first constructs a nonzero function of the Cartwright class that vanishes on $\Lambda$ and has a type smaller than the allowed one. This step is sometimes called the little multiplier theorem; see \cite[\S5]{Kah}, \cite[Chapter~X]{Ko92}, \cite[\S4]{MP}, \cite{Po15}. Then the multiplier theorem is applied. This is also the case for the approach of Makarov and Poltoratski by Toeplitz kernels, where Theorem BM1 is called ``(so far) a necessary step in the proof of BM2'' \cite[\S1.1]{MP}, for the proofs of Krasichkov-Ternovski\u\i{} \cite{KT} and Khabibullin \cite{Kh94}, and for the recent expositions \cite{Po26,Li}. Proposition~\ref{prop:u} with $\Om=0$ can be seen as a form of the little multiplier theorem with the additional property $u\ge0$. Redheffer \cite{Red} derived from Theorem BM2 a stability theorem for the length of the interval of completeness (his Theorem~78), remarked that it implies Theorem BM2 in turn, and found it doubtful that an elementary proof of it would be found. Khabibullin writes in his monograph \cite[pp.~40--41]{Kh11} that no proof of Theorem BM2 without the multiplier theorem was known, and that the multiplier theorem can in turn be derived from Theorem BM2. Bergman \cite[Theorem~2]{Be} constructs functions with prescribed zeros directly, in the more general setting of Toeplitz kernels; he assumes that $\Lambda$ is separated and uses the uniform upper density in place of the Beurling--Malliavin density.
 
-\emph{Dual criteria.} Khabibullin, Talipova and F.~Khabibullin \cite{KTK} describe by duality, with a supremum over a class of test functions, the subsets of the zero sets of the entire functions of exponential type at most $\sigma$ that are bounded on $\R$. They announce that Theorem BM2 can be derived from this description. A dual criterion for a majorant and zeros together is in \cite{KK}. These criteria are not constructive.
+\emph{Dual criteria.} Khabibullin, Talipova and F.~Khabibullin \cite{KTK} describe by duality, with a supremum over a class of test functions, the sets on which a nonzero entire function of exponential type at most $\sigma$ that is bounded on $\R$ can vanish. They announce that Theorem BM2 can be derived from this description. A dual criterion for a majorant and zeros together is in \cite{KK}. These criteria are not constructive.
 
 \emph{The test.} Theorem~1 of \cite{MNH} says that $e^{-u}$ is $\sigma$-admissible if $0\le u\in L^1(P)$ and $hu$ is Lipschitz with a constant less than $\pi\sigma$. The one-sided form without zeros is \cite[Theorem~1.3]{Iv1}. The replacement of a positive measure by point masses is a classical device for the construction of entire functions; see \cite[\S3.4]{MNH}.
 
 \emph{Variable scales.} Families of intervals in which neighbours have comparable lengths are the main tool in Nazarov's construction of majorants \cite[\S2]{MNH} and in its extension by Vasilyev \cite{Va}. For Lipschitz weights Koosis \cite{Ko94} constructed a superharmonic majorant from the Green functions of a strip whose width varies from place to place; the width is found by iteration, and the proof uses the estimate of Ahlfors and Carleman for harmonic measure. This corresponds to the term $dt$ in \eqref{eq:u}. In these papers $\Lambda=\emptyset$. Families of intervals on which the counting function of $\Lambda$ is balanced by a linear function are used in \cite[\S5]{Kah} and \cite[\S4]{MP}.
 
-\emph{Full admissibility.} That the full admissibility of a weight is equivalent to the existence of suitable superharmonic majorants is due to Koosis \cite{Ko83a,Ko92}. For even weights with the local regularity condition of Theorem~\ref{thm:crit} he also proved a necessary and sufficient condition \cite[\S3]{Ko83}: there is a smooth majorant of the logarithm of the weight, with finite logarithmic integral, for which the derivative of the Hilbert transform is bounded above outside a short family of intervals, and its excess has a small mean value on each of these intervals. In Theorem~\ref{thm:crit} the condition is stated for $\Om$ itself, one dyadic interval at a time.
+\emph{Full admissibility.} That the full admissibility of a weight is equivalent to the existence of suitable superharmonic majorants is due to Koosis \cite{Ko83a,Ko92}. For even weights with the local regularity condition of Theorem~\ref{thm:crit} he also proved a necessary and sufficient condition \cite[\S3]{Ko83}: there is a smooth majorant of the logarithm of the weight, with finite logarithmic integral, for which the derivative of the Hilbert transform is bounded above outside a short family of intervals, and its excess has a small mean value on each of these intervals. In Theorem~\ref{thm:crit} the condition is stated for $\Om$ itself, one dyadic interval at a time. For weights of finite energy the existence of majorants $v\in L^1(P)$ with $\D v\ge-\eta$ was proved, in other terms, by Koosis \cite[\S5]{Ko83a} and by Makarov and Poltoratski \cite[\S5]{MP}.
 
-\emph{What is new.} As far as we know, the following is new: the common proof of Theorems~\ref{thm:main} and~\ref{thm:energy}, in particular a proof of the harder half of Theorem BM2 that does not use the multiplier theorem, and Theorem~\ref{thm:crit}.
+\emph{Further results.} As a statement Theorem~\ref{thm:mult} follows from the multiplier theorem and Theorem BM2 by multiplication. The statement of Theorem~\ref{thm:implies} is contained in the remark of Khabibullin mentioned above; we did not find a proof in the literature. Theorem~\ref{thm:integers} can be derived from Poltoratski's solution of the type problem \cite{Po13}, which relies on the Beurling--Malliavin theorems. Baranov and Havin \cite{BaHa} parametrize the admissible majorants of model subspaces; their description contains an arbitrary integer-valued function.
+
+\emph{What is new.} As far as we know, the following is new: the common proof of Theorems~\ref{thm:main} and~\ref{thm:energy}, in particular a proof of the harder half of Theorem BM2 that does not use the multiplier theorem; Theorem~\ref{thm:crit}; Theorem~\ref{thm:structure}; the proofs of Theorems~\ref{thm:mult}, \ref{thm:implies} and~\ref{thm:integers}.
 
 \subsection{Two companion papers}\label{ss:companion}
-The paper \cite{Iv1} is about the energy theorem and positive majorants. It contains the test for $\Lambda=\emptyset$ and two real-variable constructions of a function $v\ge\Om$ in $L^1(P)$ with $\D v\ge-\eta$, for weights of finite energy and with an arbitrarily small $\eta>0$ if $\Om$ is multiplied by a suitable cut-off function. Since the operator $\D$ is linear, Theorem~\ref{thm:energy} also follows from \cite{Iv1}, if one adds to $v$ the function \eqref{eq:u} for $\Lambda$ without the term $dt$ and applies Proposition~\ref{prop:test} to the sum. The proof given below is independent of \cite{Iv1} and uses the same formula as the proof of Theorem~\ref{thm:main}.
+The paper \cite{Iv1} is about the energy theorem, that is, about the case $\Lambda=\emptyset$ of Theorem~\ref{thm:energy}. It contains the test of Section~\ref{s:test} for $\Lambda=\emptyset$ and two real-variable constructions of majorants $v$ of weights of finite energy with $\D v\ge-\eta$ and small $\eta>0$. Since $\D$ is linear, such a function $v$ can be added to the function \eqref{eq:u}. So Theorem~\ref{thm:energy} can also be derived from \cite{Iv1} and Proposition~\ref{prop:test}. The proof given below is independent of \cite{Iv1} and uses the same formula as the proof of Theorem~\ref{thm:main}.
 
-The paper \cite{Iv2} is about another theorem of Beurling, for which Borichev, Nazarov and Sodin asked for a new proof: a function on an interval that is approximated by polynomials of degree $n$ with an error at most $e_n$ cannot vanish on a set of positive measure if and only if $\sum n^{-2}\log(1/e_n)=\infty$. There, too, a logarithmic integral or sum decides and complex analysis is replaced by real-variable arguments, but the proofs have nothing else in common. No result of \cite{Iv2} is used here.
+The paper \cite{Iv2} is about another theorem of Beurling, for which Borichev, Nazarov and Sodin \cite{BNS} asked for a new proof. It says that a class of continuous functions on an interval, defined by bounds $e_n$ for the errors of approximation by polynomials of degree $n$, contains no nonzero function that vanishes on a set of positive measure if and only if $\sum n^{-2}\log(1/e_n)=\infty$. There, too, a logarithmic sum decides, and complex analysis is replaced by real-variable arguments. Otherwise the proofs have nothing in common, and no result of \cite{Iv2} is used here.
 
 \subsection{Open questions}\label{ss:open}
 (a) \emph{The critical length.} Theorem~\ref{thm:main} says nothing for $\sigma=D^*(\Lambda)$. Both cases occur: the majorant $\one_{\R\setminus\Lambda}$ is not $1$-admissible for $\Lambda=\Z$, but it is for $\Lambda=\Z\setminus\{0\}$, as the function $(e^{2\pi ix}-1)/x$ shows; in both cases $D^*(\Lambda)=1$. For which pairs $(\Om,\Lambda)$ with $D^*(\Lambda)>0$ is $e^{-\Om}\one_{\R\setminus\Lambda}$ admissible for $\sigma=D^*(\Lambda)$?
 
-(b) \emph{Arbitrary positive majorants.} Theorem~\ref{thm:crit} characterizes the full admissibility of $e^{-\Om}$ only if $\Om$ is smoothed or satisfies a local regularity condition. Is there a criterion of a similar kind for all $\Om$? The authors of \cite[\S3.4]{MNH} express doubts that one can describe full admissibility in reasonable terms.
+(b) \emph{Arbitrary majorants.} Theorem~\ref{thm:crit} characterizes the full admissibility of $e^{-\Om}$ only if $\Om$ is smoothed or satisfies a local regularity condition, and Theorem~\ref{thm:structure} contains the existence of $\Lambda$ and $\ell$. Is there a criterion in terms of the majorant itself for all majorants? The authors of \cite[\S3.4]{MNH} express doubts that one can describe full admissibility in reasonable terms.
 
-(c) \emph{Model spaces.} In the theory of admissible majorants for model subspaces of $H^2$ the function $2\pi\sigma x$ is replaced by the argument of a meromorphic inner function; see \cite{MP} and \cite[\S3.5]{MNH}. Is there an analogue of \eqref{eq:u} in this setting?
+(c) \emph{Model spaces.} In the theory of admissible majorants for model subspaces of $H^2$ the function $2\pi\sigma x$ is replaced by the argument of a meromorphic inner function; see \cite{MP}, \cite[\S3.5]{MNH} and \cite[Theorem~1.7]{Iv1}. Is there an analogue of \eqref{eq:u} with prescribed zeros in this setting?
 
 (d) \emph{Several variables.} Vasilyev \cite{Va25} proved a version of Theorem BM1 in several variables. Does the method of this paper give functions of several variables with a prescribed majorant and prescribed zeros?
 
@@ -265,11 +309,11 @@ P_\eps*u\le P_1*u+\eta\eps\qquad(\eps\ge1).
 \subsection{The kernel}\label{ss:kernel}
 
 \begin{lemma}\label{lem:kernel}
-There are even functions $k,b:\R\to[0,\infty)$, $k$ being defined on $\R\setminus\{0\}$, with the following properties.
+There are even functions $k:\R\setminus\{0\}\to[0,\infty)$ and $b:\R\to[0,\infty)$ with the following properties.
 \begin{enumerate}
-\item[(i)] $k$ is continuous on $\R\setminus\{0\}$, $k(s)=0$ for $|s|\ge2$, $k(s)\ge\log\frac1{|s|}$ for all $s\ne0$, and $k(s)\le\log\frac4{|s|}$ for $0<|s|<2$.
+\item[(i)] $k$ is continuous, $k(s)=0$ for $|s|\ge2$, $k(s)\ge\log\frac1{|s|}$ for all $s\ne0$, and $k(s)\le\log\frac4{|s|}$ for $0<|s|<2$.
 \item[(ii)] $b\in C^\infty(\R)$, $b=0$ on $[-1,1]$, $\int_\R b\,ds=\pi$, and $b(s)+(1+|s|)|b'(s)|\le C_0\beta_0(s)$ with an absolute constant $C_0\ge1$.
-\item[(iii)] $\displaystyle\D\Bigl[k\Bigl(\frac{\cdot-t}L\Bigr)\Bigr]=\pi\delta_t-\frac1L\,b\Bigl(\frac{\cdot-t}L\Bigr)$ for all $t\in\R$ and $L>0$.
+\item[(iii)] $\D\bigl[k(\tfrac{\cdot-t}L)\bigr]=\pi\delta_t-\tfrac1L\,b(\tfrac{\cdot-t}L)$ for all $t\in\R$ and $L>0$.
 \end{enumerate}
 \end{lemma}
 
@@ -315,7 +359,7 @@ We use the following standard facts on the half-plane $\C_+$; see \cite{Dur,Gar}
 \[
 \int_\R e^{\kappa|hg|}dP\le\frac2{\cos\kappa}\qquad\text{and}\qquad h(hg)=-g+\int_\R g\,dP\quad\text{a.e.}
 \]
-Indeed, $\cG=g+ihg$ is the boundary function of an analytic function in $\C_+$ with $\cG(i)=\int g\,dP$. The first estimate (Zygmund) follows from $\re e^{\mp i\kappa\cG}\ge e^{\pm\kappa hg}\cos\kappa$ on $\R$ and $|e^{\mp i\kappa\cG(i)}|=1$. The function $-i(\cG-\cG(i))$ has the real part $hg$ on $\R$ and vanishes at $i$; this gives the second formula.
+Indeed, $g+ihg$ is the boundary function of an analytic function $\Gamma$ in $\C_+$ with $\Gamma(i)=\int g\,dP$. The first estimate (Zygmund) follows from $\re e^{\mp i\kappa\Gamma}\ge e^{\pm\kappa hg}\cos\kappa$ on $\R$ and $|e^{\mp i\kappa\Gamma(i)}|=1$. The function $-i(\Gamma-\Gamma(i))$ has the real part $hg$ on $\R$ and vanishes at $i$; this gives the second formula.
 
 (H2) Let $w\in L^1(P)$ be real. There is an outer function $O$ in $\C_+$ whose boundary values are $e^{-w-ihw}$ a.e.\ on $\R$. If $E$ is a bounded analytic function in $\C_+$ and $OE\in L^2(\R)$, then $OE$ belongs to the Hardy space $H^2(\C_+)$ by Smirnov's theorem, that is, its spectrum is contained in $[0,\infty)$.
 
@@ -403,7 +447,7 @@ Altogether, the integral in (d) is at most $\int\beta\,ds+C_\beta\bigl[16B\delta
 \end{proof}
 
 \begin{remark}\label{rem:exponent}
-The exponent $2$ in $q_j$ can be replaced by any $a>1$. The condition $a>1$ gives $\int q_j\,dx\le Cl_j^2$, which is needed for (c), and the finiteness of $a$ gives the exponent $\frac a{a+1}<1$ in \eqref{eq:growth}, which is needed for (d). The factor $\theta_j$ is needed because $l_j/|c_j|$ may tend to $0$ so slowly that $\sum_jq_j(0)=\infty$.
+The exponent $2$ in $q_j$ can be replaced by any $a>1$. The condition $a>1$ gives $\int q_j\,dx\le Cl_j^2$, which is needed for (c), and the finiteness of $a$ gives the exponent $\frac a{a+1}<1$ in \eqref{eq:growth}, which is needed for (d). The factor $\theta_j$ is needed because $l_j/|c_j|$ may tend to $0$ so slowly that $\sup_jq_j(0)=\infty$.
 \end{remark}
 
 \begin{lemma}\label{lem:compare}
@@ -418,7 +462,7 @@ We have $|t-t'|\le2|I_j|\le2\eps L(t')$ by (b), and hence $|L(t)-L(t')|\le2\eps^
 \[
 2\,\frac{L(t)}{L(t')}\cdot\frac{L(t')^2+(x-t')^2}{L(t)^2+(x-t)^2} .
 \]
-Here $(x-t')^2\le2(x-t)^2+8\eps^2L(t')^2$ and $(1+8\eps^2)L(t')^2\le2L(t)^2$, so the second fraction is at most $2$, and the quotient is at most $5$. For the second inequality, (a) and (b) give $|t-t'|\le2\eps L(t')\le2+2\eps^2|t'|\le2+\frac1{128}|t'|$. So $|t'|\le\frac{128}{127}(|t|+2)$ and $1+t'^2\le9.2\,(1+t^2)$.
+Here $(x-t')^2\le2(x-t)^2+8\eps^2L(t')^2$ and $(1+8\eps^2)L(t')^2\le2L(t)^2$, so the second fraction is at most $2$, and the quotient is at most $5$. For the second inequality, (a) and (b) give $|t-t'|\le2\eps L(t')\le2+2\eps^2|t'|\le2+\frac1{128}|t'|$. So $|t'|\le\frac{128}{127}(|t|+2)$ and $1+t'^2\le9.2\,(1+t^2)$. Since $L(t)\le\frac{129}{128}L(t')$, the second inequality follows.
 \end{proof}
 
 \section{Two short families}\label{s:families}
@@ -439,7 +483,7 @@ U=\{x\in\R:\ H(y)>H(x)\text{ for some }y>x\} .
 
 \emph{Step} $2$. \emph{Let $(a,b)$ be a component of $U$ with $b<\infty$. Then $H(x)\le H(b)$ for all $x\in(a,b)$. If moreover $a>-\infty$, then $H(a)=H(b)$, that is, $\#(\Lambda\cap(a,b])=\rho(b-a)$.} Since $b\notin U$, we have $H(y)\le H(b)$ for $y>b$. Suppose that $H(x)>H(b)$ for some $x\in(a,b)$. Then $H(y)<H(x)$ for all $y\ge b$, so in Step~1 we have $s\in[x,b)\subset U$, a contradiction. If $a>-\infty$, then $a\notin U$ gives $H(b)\le H(a)$, and by right continuity $H(a)=\lim_{x\downarrow a}H(x)\le H(b)$.
 
-\emph{Step} $3$. \emph{All components of $U$ are bounded.} Suppose that $(a,\infty)\subset U$. For $x>a$ Step~1 gives $s=\infty$. So there are $1<x_0<x_1<\dots$ in $(a,\infty)$ with $x_{i+1}\ge2x_i$ and $H(x_{i+1})\ge H(x_i)$. The intervals $(x_i,x_{i+1}]$ have length at least $x_i$ and contain at least $\rho(x_{i+1}-x_i)$ points of $\Lambda$. They form a long family, so $D^*(\Lambda)\ge\rho$, a contradiction. Suppose that $(-\infty,b)$ is a component of $U$ with $b<\infty$. Then $\#(\Lambda\cap(x,b])\ge\rho(b-x)$ for all $x<b$ by Step~2. Let $D^*(\Lambda)<\rho'<\rho$ and $x_0=b$. If $x_i$ is given, then
+\emph{Step} $3$. \emph{All components of $U$ are bounded.} Suppose that $(a,\infty)\subset U$. For $x>a$ the number $s$ in Step~1 is infinite, since otherwise $s\in U$. So there are $1<x_0<x_1<\dots$ in $(a,\infty)$ with $x_{i+1}\ge2x_i$ and $H(x_{i+1})\ge H(x_i)$. The intervals $(x_i,x_{i+1}]$ have length at least $x_i$ and contain at least $\rho(x_{i+1}-x_i)$ points of $\Lambda$. They form a long family, so $D^*(\Lambda)\ge\rho$, a contradiction. Suppose that $(-\infty,b)$ is a component of $U$ with $b<\infty$. Then $\#(\Lambda\cap(x,b])\ge\rho(b-x)$ for all $x<b$ by Step~2. Let $D^*(\Lambda)<\rho'<\rho$ and $x_0=b$. If $x_i$ is given, then
 \[
 \#(\Lambda\cap(x_{i+1},x_i])\ge\rho(b-x_{i+1})-\#(\Lambda\cap(x_i,b])\ge\rho'(x_i-x_{i+1})
 \]
@@ -633,6 +677,14 @@ So $|f(x)|\le C'(1+|x|)^{-M}e^{-\Om(x)}$ for all $x$. Divide $f$ by $C'$.
 Of $\Om$ we have only used the conclusion of Lemma~\ref{lem:lip} for one $\delta>0$: there is a short family of pairwise disjoint intervals $J_i$ such that $\Om\le\delta|J_i|$ on $J_i$ and $\Om$ is bounded outside $\bigcup_iJ_i$. For such a function $\Om\ge0$ one takes in addition $\eps\le\frac1{16\delta}$ in the proof of Proposition~\ref{prop:u}. So Theorem~\ref{thm:main} holds for all $\Om$ with this property.
 \end{remark}
 
+\begin{remark}\label{rem:twosided}
+For $\Lambda=\emptyset$ the function $u$ is Lipschitz and $\D u$ is bounded from both sides. This gives a short proof of \cite[Theorem~2]{MNH}, the main step of the proof of Theorem BM1 in \cite{MNH}: \emph{for every Lipschitz function $\Om\ge0$ in $L^1(P)$ and every $\eta>0$ there is $\Om_1\ge\Om$ in $L^1(P)$ such that $\Om_1$ and $h\Om_1$ are Lipschitz with constant $\eta$.} Indeed, let $u(x)=\int k(\frac{x-t}{L(t)})\,dt$ be the function of Proposition~\ref{prop:u} for $\Lambda=\emptyset$, constructed with a small $\eps$. By Proposition~\ref{prop:majorant} $\D u=\pi-g$ with $g\le\pi+C_1\eps$. For a lower bound of $g(x)$ we use only the part $|t-x|\le BL(x)$ of the integral, see Part~1 in the proof of Lemma~\ref{lem:scale}. There $\frac1L\ge(1+2B\delta)^{-1}|U'|$, and $U$ takes all values in $[-\frac B2,\frac B2]$. Since $B\delta\le\eps$ and $B^{-1}\le\eps$, we get
+\[
+g(x)\ge\frac1{1+2B\delta}\int_{-B/2}^{B/2}b\,ds\ge\pi-C\eps
+\]
+with an absolute constant $C$. So $hu$ is a.e.\ equal to a function that is Lipschitz with constant $C\eps$. The function $k$ belongs to $C^\infty(\R\setminus\{0\})$ and satisfies $|k'(s)|+|s\,k''(s)|\le C|s|^{-1}$. Since $L$ is Lipschitz with constant $\eps$, the functions $\frac1{L(t)}k'(\frac{x-t}{L(t)})$ and $\frac1{L(x)}k'(\frac{x-t}{L(x)})$ of $t$ vanish for $|x-t|\ge3L(x)$ and differ by at most $C\eps/L(x)$. The integral of the second one over $\{|x-t|>r\}$ is $0$ for every $r>0$. So the integral of the first one over this set is at most $C\eps$ in absolute value. As $r\to0$ we see that $|u'|\le C\eps$ in the sense of distributions. Take $\Om_1=u+C'$ with a large constant $C'$ and note that $h1=0$.
+\end{remark}
+
 \section{Short families from mean values}\label{s:poisson}
 
 \begin{lemma}\label{lem:select}
@@ -659,11 +711,15 @@ The sum over these $c$ is at most $8\pi$.
 \end{proof}
 
 \begin{lemma}\label{lem:poisson}
-Let $g\ge0$, $g\in L^1(P)$ and $\delta>0$, and let $\cC$ be a countable family of pairwise disjoint bounded intervals $c$ with lengths $h_c$ and centres $x_c$ such that $P_{h_c}*g(x_c)\ge\delta h_c$ for all $c\in\cC$. Then $\cC$ is short. In particular $\cC$ is short if there is $\delta'>0$ with $\int_{3c}g\,dt\ge\delta'h_c^2$ for all $c\in\cC$.
+Let $g\ge0$, $g\in L^1(P)$ and $\delta>0$, and let $\cC$ be a countable family of pairwise disjoint bounded intervals $c$ with lengths $h_c$ and centres $x_c$ such that $P_{h_c}*g(x_c)\ge\delta h_c$ for all $c\in\cC$. Then $\cC$ is short. In particular, $\cC$ is short in each of the following cases:
+\begin{enumerate}
+\item[(i)] there is $\delta'>0$ with $\int_{3c}g\,dt\ge\delta'h_c^2$ for all $c\in\cC$;
+\item[(ii)] $g$ is Lipschitz and there is $\delta'>0$ with $\sup_cg\ge\delta'h_c$ for all $c\in\cC$.
+\end{enumerate}
 \end{lemma}
 
 \begin{proof}
-Since $P_{h_c}(x_c-t)\ge\frac4{13\pi h_c}$ on $3c$, the last statement follows from the first one. The hypothesis is
+In case (i) we have $P_{h_c}*g(x_c)\ge\frac{4\delta'}{13\pi}h_c$, because $P_{h_c}(x_c-t)\ge\frac4{13\pi h_c}$ on $3c$. In case (ii) there is $x\in c$ with $g(x)\ge\frac{\delta'}2h_c$, so $g\ge\frac{\delta'}4h_c$ on a subinterval of $3c$ whose length is at least a constant times $h_c$, and (i) holds with another $\delta'$. So it suffices to prove the first statement. The hypothesis is
 \begin{equation}\label{eq:hyp}
 \int_\R\frac{g(t)\,dt}{(t-x_c)^2+h_c^2}\ge\pi\delta\qquad(c\in\cC).
 \end{equation}
@@ -693,7 +749,7 @@ On $\bar I$ we have $V_I^\mu\ge\mu(\bar I)\log4\ge\mu(\bar I)$. The number $m_I(
 \end{equation}
 because there is $\mu$ with $\mu(\bar I)<\delta|I|$ and $V_I^\mu\ge g$ a.e.\ on $I$, and $\int_I\log\frac{4|I|}{|x-t|}\,dx\le(1+\log8)|I|\le4|I|$ for all $t\in\bar I$.
 
-Two cells are disjoint or one of them contains the other, and the cells cover $\R\setminus[-1,1)$ up to the point $-1$. We call the cells $[2^j,2^{j+1})$ and $[-2^{j+1},-2^j)$ \emph{blocks}. A cell $c$ that is not a block is one half of a cell of length $2|c|$, its \emph{parent} $\hat c$. We have $\hat c\subset3\bar c$.
+Two cells are disjoint or one of them contains the other, and the union of all cells is $\R\setminus[-1,1)$. We call the cells $[2^j,2^{j+1})$ and $[-2^{j+1},-2^j)$ \emph{blocks}. A cell $c$ that is not a block is one half of a cell of length $2|c|$, its \emph{parent} $\hat c$. We have $\hat c\subset3\bar c$.
 
 \subsection{From heavy cells to the majorant}
 
@@ -861,12 +917,152 @@ So $\int_cu\,dx\ge\frac{\gamma\delta}{2C_4}|c|^2$ for all $c\in\cA_\delta$. Sinc
 \]
 Since $m_c(\alpha_1\Om^\flat)=\alpha_1m_c(\Om^\flat)$, condition (3) holds for $\alpha_1\Om$ in place of $\Om$. By the implication (3)$\Rightarrow$(2) the function $e^{-\alpha_1P_1*\Om}\le e^\beta e^{-\Om}$ is fully admissible, and so is $e^{-\Om}$. \qed
 
+\begin{remark}\label{rem:lipcrit}
+Let $\Om\ge0$ be a function in $L^1(P)$ that is Lipschitz with the constant $K_0$. Then (3) holds. Indeed, if $|c|\ge1$ and $m_c(\Om^\flat)\ge\delta|c|$, then $\sup_c\Om\ge\sup_c\Om^\flat\ge m_c(\Om^\flat)\ge\delta|c|$, because $V_c^\mu\ge\mu(\bar c)$ on $c$. So $\cA_\delta$ is short by Lemma~\ref{lem:poisson}(ii). The additional assumption of Theorem~\ref{thm:crit} holds with $l=\alpha=1$ and $\beta=K_0$.
+\end{remark}
+
+\section{Zeros near the line, and the multiplier theorem with prescribed zeros}\label{s:easy}
+
+The first statement of Theorem BM2 is the case $\ell=0$ of the following proposition. The use of Jensen's formula, integrated over the centres of the circles, is due to Koosis and Kahane; see \cite[\S4]{Kah}.
+
+\begin{proposition}\label{prop:easy}
+Let $f\in L^2(\R)$, $f\ne0$, have its spectrum in an interval of length $\sigma$, and let $\ell\ge0$ be a Lipschitz function in $L^1(P)$. Let $\Lambda_\ell$ be the multiset of the real parts $a$ of all zeros $a+ib$ of $f$ with $|b|\le\ell(a)$. Then $D^*(\Lambda_\ell)\le\sigma$.
+\end{proposition}
+
+\begin{proof}
+We may assume that the spectrum lies in $[0,\sigma]$ and that $|f|\le1$ on $\R$. Let $u=-\log|f|$ and let $z_j=a_j+ib_j$ be the zeros of $f$, as in Section~\ref{ss:jensen}. Suppose that $\sigma<d<D^*(\Lambda_\ell)$. There is a long family of pairwise disjoint intervals $K$ with $\#(\Lambda_\ell\cap K)\ge d|K|$. Choose $\beta,\gamma\in(0,\frac12)$ with $2\beta d+2\gamma\sigma\le\frac12(d-\sigma)$. Let $K$ be a member of the family.
+
+If $\ell(x_0)>\beta^2\gamma|K|$ for some $x_0\in K$, then $\int_{3K}\ell\,dx\ge\delta_1|K|^2$ with some $\delta_1>0$ that does not depend on $K$, because $\ell$ is Lipschitz. Otherwise let $r=\gamma|K|$ and $K^+=K+(-r,r)\subset3K$. If $a_j\in K$ and $|b_j|\le\ell(a_j)$, then $|b_j|\le\beta^2r$, and
+\[
+\int_{K^+}\int_0^r\one_{\{|x-z_j|<s\}}\frac{ds}s\,dx=\int_{|b_j|}^r2\sqrt{s^2-b_j^2}\,\frac{ds}s\ge2\int_{|b_j|}^r\Bigl(1-\frac{|b_j|}s\Bigr)ds\ge2r(1-2\beta),
+\]
+because $1-\tau-\tau\log\frac1\tau\ge1-2\sqrt\tau$ for $0<\tau\le1$. So the integral of \eqref{eq:J1} over $x\in K^+$ gives
+\[
+\int_{3K}u\,dx\ge2r(1-2\beta)d|K|-2\sigma r(|K|+2r)=2\gamma|K|^2\bigl[(1-2\beta)d-(1+2\gamma)\sigma\bigr]\ge\gamma(d-\sigma)|K|^2 .
+\]
+Hence $\int_{3K}(u+\ell)\,dx\ge\delta'|K|^2$ for all $K$, with some $\delta'>0$. Since $u+\ell\in L^1(P)$, the family is short by Lemma~\ref{lem:poisson}, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mult}]
+Let $\Om=\log^+|F|$ on $\R$, and let $A_0\ge1$ be larger than the exponential type of $F$. If $F_1$ is an entire function of the same type with $\int\log^+|F_1|\,dP<\infty$, then
+\[
+\log^+|F_1(x+iy)|\le P_{|y|}*\log^+|F_1|(x)+A_0|y|\qquad(x\in\R,\ y\ne0);
+\]
+see \cite[Chapter~III]{Ko88}. Let $h>0$ and $F_1(z)=F(z-\frac{ih}2)$. The inequality for $F$ and $y=-\frac h2$ says that $\log^+|F_1|\le P_{h/2}*\Om+\frac12A_0h$ on $\R$. So we can apply it to $F_1$ and $y=\frac h2$, and we get
+\begin{equation}\label{eq:regF}
+\Om(x)=\log^+|F_1(x+\tfrac{ih}2)|\le P_h*\Om(x)+A_0h\qquad(x\in\R,\ h>0).
+\end{equation}
+
+If $\Om(x)>0$, let $J(x)$ be the dyadic interval that contains $x$ and satisfies $\frac{\Om(x)}{4A_0}<|J(x)|\le\frac{\Om(x)}{2A_0}$. Let $h=|J(x)|$ and let $\bar x$ be the centre of $J(x)$. By \eqref{eq:regF} $P_h*\Om(x)\ge\frac12\Om(x)\ge A_0h$. Since $(\bar x-t)^2+h^2\le2[(x-t)^2+h^2]$, we get $P_h*\Om(\bar x)\ge\frac12A_0h$. As we saw in the proof of Lemma~\ref{lem:poisson}, no point lies in arbitrarily long intervals with this property. So every $J(x)$ lies in a maximal interval of the form $J(x')$. Let $J_i$ be the maximal ones. They are pairwise disjoint, and they form a short family by Lemma~\ref{lem:poisson}. We have $\Om=0$ outside $\bigcup_iJ_i$. If $x\in J_i$ and $\Om(x)>0$, then $J(x)\subset J_i$ and $\Om(x)<4A_0|J_i|$. By Remark~\ref{rem:less} the assertion of Theorem~\ref{thm:main} holds for $\Om$, and $e^{-\Om}=1/\max(1,|F|)$ on $\R$.
+\end{proof}
+
+For $\Lambda=\emptyset$ this is a proof of the multiplier theorem. It also shows that $\log^+|F|$ is dominated by a Lipschitz function in $L^1(P)$. This is a theorem of Koosis; see \cite[\S3.1]{MNH}.
+
+\section{The second theorem implies the first}\label{s:implies}
+
+\begin{proof}[Proof of Theorem~\ref{thm:implies}]
+Let $\Om\ge0$ be a Lipschitz function in $L^1(P)$, let $\sigma>0$, $m=240$ and $\eps=\min(\frac1{960},\frac\sigma{20})$. We apply Lemma~\ref{lem:scale} with this $\eps$ to the family $\{J_i\}$ of Lemma~\ref{lem:lip} for $\delta=1$. So $\Om\le|J_i|\le\eps L$ on $J_i$ with finitely many exceptions, and hence $\Om\le\eps L+C$ on $\R$.
+
+Let $x_0=0$ and let the points $x_j$, $j\in\Z$, be defined by $x_{j+1}=x_j+L(x_j)$; this is possible because $t\mapsto t+L(t)$ is an increasing homeomorphism of $\R$. Since $L\ge\frac1\eps$, the intervals $[x_j,x_{j+1})$ cover $\R$. Put $L_j=L(x_j)$ and let $N_j$ be the smallest integer with $N_j\ge\frac\sigma6L_j$. As $L_j\ge\frac{20}\sigma$, we have $N_j\le\frac\sigma3L_j$. For $i=0,1,\dots,m-1$ let $\Lambda_i$ be the multiset that consists of the points $x_j$ with $j\equiv i$ mod $m$, each with the multiplicity $N_j$.
+
+\emph{We have $D^*(\Lambda_i)<\sigma/m$.} Since $|L_{j+1}-L_j|\le\eps L_j$ and $m\eps\le\frac14$, we have $L_{j+p}\ge\frac34L_j$ for $0\le p\le m$, and so $x_{j+m}-x_j\ge\frac34mL_j$. Let $J$ be an interval. We estimate $N_j$ for the last point $x_j$ of $\Lambda_i$ in $J$ by $\frac\sigma3\sup_JL$, and for the others by $\frac\sigma3L_j\le\frac{4\sigma}{9m}(x_{j+m}-x_j)$. This gives
+\[
+\#(\Lambda_i\cap J)\le\frac{4\sigma}{9m}|J|+\frac\sigma3\sup_JL .
+\]
+If $\#(\Lambda_i\cap J)\ge\frac{5\sigma}{9m}|J|$, then $\sup_JL\ge\frac1{3m}|J|$. By Lemma~\ref{lem:poisson}(ii) a family of pairwise disjoint intervals $J$ with this property is short. So $D^*(\Lambda_i)\le\frac{5\sigma}{9m}$.
+
+By the assumption there are nonzero functions $f_i\in L^2(\R)$ with spectrum in $[0,\frac\sigma m]$ that vanish on $\Lambda_i$, and we may assume that $|f_i|\le1$ on $\R$. Then $|f_i(z)|\le e^{2\pi(\sigma/m)|\im z|}$ in $\C$. Let $x_j\le x<x_{j+1}$ and $i\equiv j$ mod $m$. The function $f_i$ has a zero of order at least $N_j$ at $x_j$, and $|x-x_j|<L_j$. By the Schwarz lemma in the disc $\{|z-x_j|<eL_j\}$
+\[
+|f_i(x)|\le e^{-N_j}\exp\Bigl(\frac{2\pi e\sigma}mL_j\Bigr)\le\exp\Bigl(-\frac\sigma6L_j+\frac{2\pi e}{240}\,\sigma L_j\Bigr)\le e^{-\sigma L_j/12} .
+\]
+On the other hand, $\Om(x)\le\eps L(x)+C\le\frac\sigma{20}(1+\eps)L_j+C\le\frac\sigma{12}L_j+C$. So the product $f=f_0f_1\cdots f_{m-1}$ satisfies $|f|\le Ce^{-\Om}$ on $\R$. It is not $0$, it belongs to $L^2(\R)$, and its spectrum is contained in $[0,\sigma]$. Divide $f$ by $C$.
+\end{proof}
+
+\section{All admissible majorants}\label{s:structure}
+
+\begin{lemma}\label{lem:reg}
+Let $g\ge0$ and $g\in L^1(P)$. There is a function $\ell_0\ge1$ in $L^1(P)$ that is Lipschitz with constant $\frac1{16}$, such that $\int_Jg\,dx\le|J|^2$ for every dyadic interval $J$ that contains a point $x$ with $\ell_0(x)\le|J|$.
+\end{lemma}
+
+\begin{proof}
+We call a dyadic interval $J$ heavy if $\int_Jg\,dx>|J|^2$. As in the proof of Lemma~\ref{lem:lip}, no point lies in arbitrarily long heavy intervals, so every heavy interval lies in a maximal heavy interval. Let $J_i$ be the maximal ones. They are pairwise disjoint and form a short family by Lemma~\ref{lem:poisson}. Let $L$ be the function of Lemma~\ref{lem:scale} for this family and $\eps=\frac1{16}$. Since $|J_i|<L$ on $J_i$ with finitely many exceptions, there is a constant $C$ such that $\ell_0=L+C$ satisfies $\ell_0>|J_i|$ on $J_i$ for all $i$. If $J$ is heavy, then $J\subset J_i$ for some $i$, and $|J|\le|J_i|<\ell_0(x)$ for all $x\in J$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:structure}]
+\emph{\textup{(ii)}$\Rightarrow$\textup{(i)}.} Let $\sigma''>\sigma'>\sigma$, and let $\Lambda$, $\ell$ and $c$ be as in (ii) for $\sigma'$. Let $K_0\ge1$ be a Lipschitz constant of $\ell$ and $K_1=9\pi K_0(4\pi\sigma''+\frac\pi2)$. By Theorem~\ref{thm:main} there is a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma'']$ that vanishes on $\Lambda$ and satisfies $|f|\le e^{-K_1\ell}$ on $\R$. We apply (H3) to $f$ in $\C_+$ and to $e^{-2\pi i\sigma''z}f(z)$ in the lower half-plane and get
+\[
+\log|f(z)|\le2\pi\sigma''|\im z|-K_1P_{|\im z|}*\ell(\re z)\qquad(z\in\C\setminus\R).
+\]
+Fix $x\in\R$, put $r=\ell(x)$, and let $\lambda_1,\dots,\lambda_n$ be the points of $\Lambda$ in $(x-r,x+r)$. Consider the circle $z=x+2re^{i\vartheta}$. We have $\ell\ge\frac r2$ on the interval $\{|t-x|\le\frac r{2K_0}\}$, and there $P_{|\im z|}(\re z-t)=\frac{|\im z|}{\pi|z-t|^2}\ge\frac{2|\sin\vartheta|}{9\pi r}$, since $|z-t|\le3r$. So $P_{|\im z|}*\ell(\re z)\ge\frac{r|\sin\vartheta|}{9\pi K_0}$, and $\log|f(z)|\le-\frac\pi2r|\sin\vartheta|$. The mean value of the right side is $-r$. The function $f_1(z)=f(z)\prod_i(z-\lambda_i)^{-1}$ is entire, and $|z-\lambda_i|\ge r$ on the circle. So $\log|f_1(x)|$, which is at most the mean value of $\log|f_1|$ over the circle, is at most $-r-n\log r$. This says that
+\[
+|f(x)|\le e^{-\ell(x)}\prod_{\lambda\in\Lambda,\ |x-\lambda|<\ell(x)}\frac{|x-\lambda|}{\ell(x)}\le\frac{\om(x)}c .
+\]
+So $\om$ is $\sigma''$-admissible.
+
+\emph{\textup{(i)}$\Rightarrow$\textup{(ii)}.} Let $\sigma'>\sigma$, and let $f\ne0$ have its spectrum in $[0,\sigma']$ and satisfy $|f|\le\om\le1$ on $\R$. We use the notation of Section~\ref{ss:jensen} with $\sigma'$ in place of $\sigma$, and $z_j=a_j+ib_j$. Let $\ell_0$ be the function of Lemma~\ref{lem:reg} for $g=u$.
+
+Let $x\in\R$, and let $J$ be the dyadic interval with $x\in J$ and $\ell_0(x)\le|J|<2\ell_0(x)$. Since $\int_Ju\,dt\le|J|^2$, there is a regular point $x'$ with
+\begin{equation}\label{eq:xprime}
+|x-x'|\le2\ell_0(x)\qquad\text{and}\qquad u(x')\le2\ell_0(x).
+\end{equation}
+Let $\Lambda$ be the multiset of all $a_j$ with $|b_j|\le6\ell_0(a_j)$. By Proposition~\ref{prop:easy} $D^*(\Lambda)\le\sigma'$. If $|z_j-x|<4\ell_0(x)$, then $\ell_0(a_j)\ge\frac34\ell_0(x)$, so $|b_j|<6\ell_0(a_j)$ and $a_j\in\Lambda$; moreover $|x-z_j|\ge|x-a_j|$. Hence \eqref{eq:J2} with $r=2\ell_0(x)$ gives, for all regular $x$,
+\begin{equation}\label{eq:ulow}
+u(x)\le(18\pi\sigma'+6)\,\ell_0(x)+\sum_{\lambda\in\Lambda,\ |x-\lambda|<4\ell_0(x)}\log\frac{4\ell_0(x)}{|x-\lambda|} .
+\end{equation}
+Let $\ell=(18\pi\sigma'+6)\ell_0$. Since $\ell\ge4\ell_0$, the inequality remains true if $4\ell_0$ is replaced by $\ell$. This is \eqref{eq:structure} for $|f|$ in place of $\om$ and $c=1$. If $x$ is not regular, then $x\in\Lambda$ and the right side of \eqref{eq:structure} is $0$. Since $\om\ge|f|$, (ii) follows.
+\end{proof}
+
+\section{Majorants on the integers}\label{s:integers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:integers}]
+\emph{\textup{(ii)}$\Rightarrow$\textup{(i)}.} Let $\sigma''>\sigma'>\sigma$, and let $Z$ be as in (ii) for $\sigma'$. The function $g=\sum_{n\in\Z\setminus Z}\log\frac1{\om(n)}\one_{[n,n+1)}$ belongs to $L^1(P)$. Let $\ell_0$ be the function of Lemma~\ref{lem:reg} for $g$. For $K\ge1$ let
+\[
+S=\Bigl\{n\in\Z\setminus Z:\ \log\frac1{\om(n)}>K\ell_0(n)\Bigr\} .
+\]
+
+\emph{We have $D^*(S)\le6/K$.} For $n\in S$ let $Q_n$ be the dyadic interval with $n\in Q_n$ and $\ell_0(n)\le|Q_n|<2\ell_0(n)$. Then $\int_{Q_n}g\,dx\le|Q_n|^2$, and $\ell_0\ge\frac12|Q_n|-\frac1{16}|Q_n|\ge\frac25|Q_n|$ on $Q_n$. As $|Q_n|\ge1$, it follows that
+\[
+\#(S\cap Q_n)\cdot\tfrac25K|Q_n|\le\sum_{n'\in S\cap Q_n}\log\frac1{\om(n')}\le\int_{Q_n}g\,dx\le|Q_n|^2 ,
+\]
+that is, $\#(S\cap Q_n)\le\frac3K|Q_n|$. Let $J$ be an interval. The maximal intervals among the $Q_n$, $n\in S\cap J$, are pairwise disjoint and cover $S\cap J$, and the sum of their lengths is at most $|J|+4\sup_J\ell_0$. So $\#(S\cap J)\le\frac3K(|J|+4\sup_J\ell_0)$. If $\#(S\cap J)\ge\frac6K|J|$, then $\sup_J\ell_0\ge\frac14|J|$. By Lemma~\ref{lem:poisson}(ii) a family of pairwise disjoint intervals $J$ with this property is short.
+
+Let $d_1>D^*(Z)$ and $d_2>D^*(S)$. If all members $I$ of a family of pairwise disjoint intervals satisfy $\#((Z\cup S)\cap I)\ge(d_1+d_2)|I|$, then each of them satisfies $\#(Z\cap I)\ge d_1|I|$ or $\#(S\cap I)\ge d_2|I|$, so the family is short. Hence $D^*(Z\cup S)\le D^*(Z)+D^*(S)\le\sigma'+6/K$. For large $K$ this is less than $\sigma''$. Theorem~\ref{thm:main} with $\Lambda=Z\cup S$ and $\Om=K\ell_0$ gives a nonzero $f\in L^2(\R)$ with spectrum in $[0,\sigma'']$ such that $f=0$ on $Z\cup S$ and $|f(n)|\le e^{-K\ell_0(n)}\le\om(n)$ for all $n\in\Z\setminus(Z\cup S)$.
+
+\emph{\textup{(i)}$\Rightarrow$\textup{(ii)}.} Let $\sigma'>\sigma$, and let $f\ne0$ have its spectrum in $[0,\sigma']$ and satisfy $|f(n)|\le\om(n)$ for all $n\in\Z$. We may assume that $|f|\le1$ on $\R$. Let $u$, $\ell_0$ and $\Lambda$ be as in the second part of the proof of Theorem~\ref{thm:structure}. So $D^*(\Lambda)\le\sigma'$ and \eqref{eq:ulow} holds. Let $Z$ be the set of all $n\in\Z$ such that $[n-\frac12,n+\frac12)$ contains a point of $\Lambda$.
+
+\emph{We have $D^*(Z)\le D^*(\Lambda)$.} Let $d>d_1>D^*(\Lambda)$, and let $\{J\}$ be a family of pairwise disjoint intervals with $\#(Z\cap J)\ge d|J|$. Those with $|J|<\max(1,\frac{d_1}{d-d_1})$ form a short family by Lemma~\ref{lem:poisson}(i) with $g=1$. For the others let $J^+=J+[-\frac12,\frac12]$. Then $\#(\Lambda\cap J^+)\ge\#(Z\cap J)\ge d|J|\ge d_1|J^+|$. As $|J|\ge1$, the intervals $J^+$ can be divided into three families of pairwise disjoint intervals. Since $d_1>D^*(\Lambda)$, these families are short, and so is the family of these $J$.
+
+\emph{The sum.} Let $n\in\Z\setminus Z$. Then $|n-\lambda|\ge\frac12$ for all $\lambda\in\Lambda$, and $n$ is regular. By \eqref{eq:ulow} $\om(n)\ge|f(n)|>0$ and
+\[
+\log\frac1{\om(n)}\le C\ell_0(n)+\sum_{\lambda\in\Lambda,\ \frac12\le|n-\lambda|<4\ell_0(n)}\log\frac{4\ell_0(n)}{|n-\lambda|} .
+\]
+Since $\ell_0$ is Lipschitz and belongs to $L^1(P)$, we have $\sum_n\ell_0(n)/(1+n^2)<\infty$ and $\ell_0(x)\le C(1+|x|)$. If $|n-\lambda|<4\ell_0(n)$, then $\ell_0(n)\le\frac43\ell_0(\lambda)$ and $1+\lambda^2\le C(1+n^2)$. We exchange the sums over $n$ and $\lambda$ and use
+\[
+\sum_{n:\,\frac12\le|n-\lambda|<6\ell_0(\lambda)}\log\frac{6\ell_0(\lambda)}{|n-\lambda|}\le C\ell_0(\lambda).
+\]
+So it remains to prove that $\sum_{\lambda\in\Lambda}\ell_0(\lambda)/(1+\lambda^2)<\infty$. We claim that
+\begin{equation}\label{eq:count}
+\#\{\lambda\in\Lambda:|x-\lambda|\le\ell_0(x)\}\le C\ell_0(x)\qquad(x\in\R).
+\end{equation}
+Let $x'$ be as in \eqref{eq:xprime}. If $a_j\in\Lambda$ and $|x-a_j|\le\ell_0(x)$, then $|b_j|\le6\ell_0(a_j)\le7\ell_0(x)$, and so $|z_j-x'|\le10\ell_0(x)$. By \eqref{eq:J1} the number of these $j$ is at most
+\[
+n(x',11\ell_0(x))\le\frac1{\log2}\int_{11\ell_0(x)}^{22\ell_0(x)}n(x',s)\frac{ds}s\le\frac{(44\sigma'+2)\,\ell_0(x)}{\log2} .
+\]
+If $|x-\lambda|<\frac12\ell_0(\lambda)$, then $|x-\lambda|\le\ell_0(x)$ and $1+x^2\le C(1+\lambda^2)$. Hence, by \eqref{eq:count},
+\[
+\sum_{\lambda\in\Lambda}\frac{\ell_0(\lambda)}{1+\lambda^2}\le C\sum_{\lambda\in\Lambda}\int_{|x-\lambda|<\ell_0(\lambda)/2}\frac{dx}{1+x^2}\le C\int_\R\frac{\#\{\lambda\in\Lambda:|x-\lambda|\le\ell_0(x)\}}{1+x^2}\,dx\le C\int_\R\frac{\ell_0(x)}{1+x^2}\,dx<\infty .\qedhere
+\]
+\end{proof}
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begingroup
 \raggedright
 \begin{thebibliography}{Kh11}
+
+\bibitem[BaHa]{BaHa}
+A.~D. Baranov and V.~P. Havin, \emph{Admissible majorants for model subspaces, and arguments of inner functions}, Funct. Anal. Appl. \textbf{40} (2006), no.~4, 249--263, \href{https://doi.org/10.1007/s10688-006-0042-z}{doi:10.1007/s10688-006-0042-z}.
 
 \bibitem[Be]{Be}
 A. Bergman, \emph{Inner approximations of doubling weights with applications to Beurling--Malliavin theory in Toeplitz kernels}, unrefereed preprint, arXiv:2509.21229 (2025).
@@ -919,13 +1115,16 @@ P. Koosis, \emph{La plus petite majorante surharmonique et son rapport avec l'ex
 \bibitem[Ko2]{Ko83}
 P. Koosis, \emph{Fonctions enti\`eres de type exponentiel comme multiplicateurs. Un exemple et une condition n\'ecessaire et suffisante}, Ann. Sci. \'Ecole Norm. Sup. (4) \textbf{16} (1983), no.~3, 375--407, \href{https://doi.org/10.24033/asens.1453}{doi:10.24033/asens.1453}.
 
-\bibitem[Ko3]{Ko92}
+\bibitem[Ko3]{Ko88}
+P. Koosis, \emph{The logarithmic integral. I}, Cambridge Studies in Advanced Mathematics, vol.~12, Cambridge University Press, Cambridge, 1988, \href{https://doi.org/10.1017/CBO9780511566196}{doi:10.1017/CBO9780511566196}.
+
+\bibitem[Ko4]{Ko92}
 P. Koosis, \emph{The logarithmic integral. II}, Cambridge Studies in Advanced Mathematics, vol.~21, Cambridge University Press, Cambridge, 1992, \href{https://doi.org/10.1017/CBO9780511566202}{doi:10.1017/CBO9780511566202}.
 
-\bibitem[Ko4]{Ko94}
+\bibitem[Ko5]{Ko94}
 P. Koosis, \emph{Construction of a certain superharmonic majorant}, Ann. Inst. Fourier (Grenoble) \textbf{44} (1994), no.~3, 729--766, \href{https://doi.org/10.5802/aif.1416}{doi:10.5802/aif.1416}.
 
-\bibitem[Ko5]{Ko96}
+\bibitem[Ko6]{Ko96}
 P. Koosis, \emph{Le\c cons sur le th\'eor\`eme de Beurling et Malliavin}, Les Publications CRM, Montr\'eal, 1996.
 
 \bibitem[KT]{KT}
@@ -943,10 +1142,13 @@ P. Malliavin, \emph{On the multiplier theorem for Fourier transforms of measures
 \bibitem[MNH]{MNH}
 J. Mashreghi, F.~L. Nazarov and V.~P. Havin, \emph{Beurling--Malliavin multiplier theorem: the seventh proof}, Algebra i Analiz \textbf{17} (2005), no.~5, 3--68; English transl., St. Petersburg Math. J. \textbf{17} (2006), no.~5, 699--744, \href{https://doi.org/10.1090/S1061-0022-06-00926-5}{doi:10.1090/S1061-0022-06-00926-5}.
 
-\bibitem[Po1]{Po15}
+\bibitem[Po1]{Po13}
+A. Poltoratski, \emph{A problem on completeness of exponentials}, Ann. of Math. (2) \textbf{178} (2013), no.~3, 983--1016, \href{https://doi.org/10.4007/annals.2013.178.3.4}{doi:10.4007/annals.2013.178.3.4}.
+
+\bibitem[Po2]{Po15}
 A. Poltoratski, \emph{Toeplitz approach to problems of the uncertainty principle}, CBMS Regional Conference Series in Mathematics, vol.~121, American Mathematical Society, Providence, RI, 2015, \href{https://doi.org/10.1090/cbms/121}{doi:10.1090/cbms/121}.
 
-\bibitem[Po2]{Po26}
+\bibitem[Po3]{Po26}
 A. Poltoratski, \emph{Complex analysis in completeness, spectral and scattering problems}, unrefereed preprint, arXiv:2608.28801 (2026).
 
 \bibitem[Re]{Red}

@@ -56,3 +56,11 @@ To do: literature check for the existence of the limit; spherical version (Hall-
   P = {(q_1..q_k)/sqrt k}; completion L lies in {sum psi(x_i) >= 0}; Gaussian + log-concavity: nu(L) <= (poly(N) nu(K))^k. K x {0}: nu(L) <= nu(K).
 - Sphere, w > pi/2: polarity; K' = K^* has width pi-w, L = (completion of P(K'))^* lies in {sum m'(x_i) >= 0}. Same estimate. So lim sigma_n(w) exists for every w (HPS: "not known").
 - Search engine text at 03:00 PT claims "by Fekete's lemma the limit exists" without any source; the cited pages do not contain it. HPS (11 Aug. 2026) say it is not known.
+
+## 03:50 PT. Second result, candidate: permutation-invariant bodies
+Self-dual cones: conjecture sum v_k x^k >= ((1+x)/2)^n (orthant extremal). True for n <= 4 by the 2^{-n} theorem; no counterexample in random tests for n = 5; I have no proof (the monotonicity proof does not survive a soft weight: boundary terms).
+S_n-invariant K: points = increasing functions P on (0,1) (sorted coordinates times sqrt n), distance of orbits D(P1,P2) = |P1+P2^-|, P^-(p) = -P(1-p).
+P = mu + S + A, S odd about 1/2, A even with mean 0, |A'| <= S'. D(P1,P2)^2 = |S1+S2|^2+|A1-A2|^2+(mu1-mu2)^2 <= 4. So |S| <= 1 on K.
+Volume rate = max of the entropy int log P'. For the body of the source the maximizer is Q* (two half-normals), rate 0.89071.
+Question: is Q*+tau in K for some tau, for every S_n-invariant K of constant width 2? Then 0.89071 is the exact rate in this class (this includes simplex-symmetric bodies).
+Helly on the line: need l1+l2 >= sqrt(4-|S1+S2|^2-|A1-A2|^2), l_i^2 = 4-|S_Q+S_i|^2-|A_Q-A_i|^2, for all admissible (S_i,A_i).

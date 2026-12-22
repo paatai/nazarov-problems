@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 s < 1: min over 4*10^5 triangles of F * L^(2s) (averaged), and without averaging
   s = 0.2   eta 0.010:   33.498 | eta 0.050:    6.351 | eta 0.100:    2.974 | eta 0.400:    0.516  | raw phi: -0.133
   s = 0.5   eta 0.010:   18.124 | eta 0.050:    3.406 | eta 0.100:    1.575 | eta 0.250:    0.498  | raw phi: -0.333
