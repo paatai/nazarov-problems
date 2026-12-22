@@ -1,0 +1,19 @@
+# Curated by Paata Ivanisvili
+(1) first-chaos error of Proposition 5; columns T = 1e2, 1e3, 1e4, 1e5
+  v=b        : E*T^(1/2)       1.2689 1.2902 1.2926 1.2929
+  v=b, b=(9,0,0): the same     1.2689 1.2902 1.2926 1.2929
+  |v-b|=0.01 : E              0.1271 0.0418 0.0171 0.0202   E/min(1,|v-b|)^(2/3) at T=1e5: 0.436
+  |v-b|=0.03 : E              0.1288 0.0515 0.0588 0.0709   E/min(1,|v-b|)^(2/3) at T=1e5: 0.735
+  |v-b|=0.1  : E              0.1567 0.1907 0.2283 0.2354   E/min(1,|v-b|)^(2/3) at T=1e5: 1.093
+  |v-b|=0.3  : E              0.4875 0.6154 0.6390 0.6446   E/min(1,|v-b|)^(2/3) at T=1e5: 1.438
+  |v-b|=1    : E              1.4935 1.5825 1.6019 1.6072   E/min(1,|v-b|)^(2/3) at T=1e5: 1.607
+  |v-b|=3    : E              2.6250 2.7087 2.7276 2.7328   E/min(1,|v-b|)^(2/3) at T=1e5: 2.733
+  |v-b|=10   : E              3.4285 3.5119 3.5308 3.5360   E/min(1,|v-b|)^(2/3) at T=1e5: 3.536
+(2) first-chaos form of Theorem 1, y = (1,1,0); columns as above
+  f=exp(-b.x), G^(b)                                         0.00e+00 0.00e+00 0.00e+00 2.22e-16
+  f=exp(-|x|^2/2) (velocity 0), G^(0)                        8.34e-04 3.22e-05 1.07e-06 3.45e-08
+  f=exp(-b.x-|x|^2/20) (velocity 0), G^(0)                   2.34e-03 5.26e-05 1.29e-06 3.66e-08
+  the same data, G^(b): wrong velocity                       8.87e-02 1.00e-01 1.02e-01 1.02e-01
+  f=exp(-b.x)+exp(-b.x/2) (velocity b), G^(b)                2.22e-16 0.00e+00 0.00e+00 2.22e-16
+  the same data, G^(b/2): wrong velocity                     3.39e-02 3.43e-02 3.44e-02 3.44e-02
+  f=exp(-b.x)+exp(b.x) (no velocity), G^(b)                  1.35e-01 1.41e-01 1.42e-01 1.43e-01

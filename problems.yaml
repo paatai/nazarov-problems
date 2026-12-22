@@ -284,15 +284,17 @@ problems:
   source: Nazarov–Volberg, The Bellman function, the two-weight Hilbert transform, and embeddings of the model spaces \(K_\theta\), Journal d'Analyse Mathématique 87, no. , 385-414 (2002)
   source_short: Nazarov–Volberg
   year: 2002
-  literature_status: UNCLEAR
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin''s conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and of U_2^(−n) X U_1^n are asymptotically equal in the weak operator topology. For rank ≤ 2 this is a theorem of Bessonov. We construct a singular continuous measure μ on the circle and a bounded X on L²(μ) with XU − UX of rank 3 for which the difference of the two averages has the limit −64/(15π) along a subsequence, for one pair of vectors; direct sums give every rank ≥ 3. There is also an X with XU − UX of rank 4 for which the averages for the future converge weakly to zero while those for the past do not converge; so one averaged wave operator can exist without the other. New as far as we can tell. Open: a description of the operators X with rank(XU_1 − U_2X) ≥ 2'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
-  - label: 'C. Liaw, S. Treil, J. Anal. Math. 130 (2016); related: Clark model for rank-one perturbations of singular unitaries'
-    url: https://doi.org/10.1007/s11854-016-0038-4
-  - label: 'C. Liaw, S. Treil, AWM Ser. (Springer, 2017); related: rank-one perturbations via two-weight Cauchy transforms'
-    url: https://doi.org/10.1007/978-3-319-51593-9_4
+  - label: 'V. Kapustin, Zap. Nauchn. Sem. POMI 376 (2010); rank one, and the conjecture on averaged wave operators'
+    url: https://doi.org/10.1007/s10958-010-0193-6
+  - label: 'R. Bessonov, Zap. Nauchn. Sem. POMI 389 (2011); proves the conjecture for rank at most 2'
+    url: https://arxiv.org/abs/1106.5203
+  - label: 'R. Bessonov, V. Kapustin, Complex Anal. Oper. Theory 10 (2016); the conjecture for a symmetric class of commutators, rank 3 and higher open'
+    url: https://arxiv.org/abs/1504.03820
   target: singular-almost-intertwiners
   progress: partial
   result: partial

@@ -72,6 +72,7 @@ def R_fixed_point(p, n=1600, iters=400, tol=1e-13):
             break
         Rold = R
     sinv = np.pi * f / np.hypot(pv, np.pi * f)
+    R_fixed_point.v = np.arctan2(np.pi * f, pv)
     return R, it, t, u, sinv, g
 
 
