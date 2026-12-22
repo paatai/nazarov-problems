@@ -26,7 +26,7 @@ Recorded on the sheet N012. The paper `paper/bellman-equation-viscosity` does no
 ## Third verdict (21 December 2026, 18:55 PT): weaker hypotheses in Proposition N VERIFIED
 Statement: if all internal moves are admissible, g is finite in Omega (nothing is assumed about g on D minus Omega) and B is finite on D, then (P) has a solution V <= B (standing assumptions of the sheet: g is upper semicontinuous in Omega and B > -inf on D). The two local bounds of the earlier version are superfluous.
 - Source: Section 3 of `blind_reconstruction_B.md`.
-- Hostile audit C of that proof (`audit_hostile_C.md`, md5 130c6b62e8695b05098bcae7fb97595f): VALID, no gap.
+- Hostile audit C of that proof (`audit_hostile_C.md`, md5 130c6b62e8695b05098bcae7fb97595f): VALID, no gap. Its verdict paragraph announces a list of points of wording "at the end"; there is no such list, and the only two such points are in its item (2).
 - Blind reconstruction C, level 1 (`blind_statements_C.md`, `blind_reconstruction_C.md`, md5 133b0895e1a3642b1dd7654b97f8bae4): VALID with an own, shorter proof (Baire's theorem on lines, then the vertices of a box). This proof is on the sheet; the coordinator checked it line by line.
 Recorded on the sheet N012 in place of the earlier version.
 Also recorded (18:57 PT): if B_0 is locally bounded from below in Omega, (P) has a solution if and only if B_0 is finite on D and locally bounded in Omega (Theorem 1 for the reduced problem). It was found independently in Section 3 of hostile audit B and in Section 3 of blind reconstruction B; neither had seen the other.
