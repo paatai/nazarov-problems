@@ -25,11 +25,12 @@ def gram(freqs, delta):
 
 
 def dist2(m, Lam, Gr):
+    """squared distance in H_delta of e_m to span{e_l : l in Lam}"""
     Lam = list(Lam)
     A = Gr[np.ix_(Lam, Lam)]
-    v = Gr[np.ix_([m], Lam)][0]           # <e_m, e_lam>
-    c = np.linalg.solve(A.T, v)           # sum_mu c_mu <e_mu,e_lam> = <e_m,e_lam>
-    return max((Gr[m, m] - np.vdot(v, c).conj()).real if False else (Gr[m, m] - np.sum(c * v.conj())).real, 0.0)
+    v = Gr[m, Lam]                        # <e_m, e_l>
+    c = np.linalg.solve(A.T, v)           # sum_j c_j <e_j, e_l> = <e_m, e_l>
+    return max((Gr[m, m] - np.sum(c * v.conj())).real, 0.0)
 
 
 def main(K=8, G=400, delta=0.30, n_target=3, trials=400):

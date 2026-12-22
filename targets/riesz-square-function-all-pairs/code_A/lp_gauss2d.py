@@ -25,7 +25,7 @@ if L1:
     x=None if r.x is None else r.x[:n]-r.x[n:]
     print('s',s,'status',r.status,'l1',r.fun,'time',round(time.time()-t0,1))
 else:
-    r=linprog(np.r_[np.zeros(n),-1],A_ub=np.hstack([-A,W[:,None]]),b_ub=np.zeros(len(A)),bounds=[(-1,1)]*n+[(None,1)],method='highs-ipm')
+    r=linprog(np.r_[np.zeros(n),-1],A_ub=np.hstack([-A,W[:,None]]),b_ub=np.zeros(len(A)),bounds=[(-1,1)]*n+[(None,1)],method='highs-ds',options=dict(time_limit=400))
     x=None if r.x is None else r.x[:-1]
     print('s',s,'status',r.status,'delta',None if r.x is None else r.x[-1],'time',round(time.time()-t0,1))
 if x is not None:

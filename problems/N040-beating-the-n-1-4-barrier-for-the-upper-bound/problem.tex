@@ -32,8 +32,8 @@
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; English transl.\ St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72, DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942; \S1, first Remark after Theorem~1 (p.~3) \cite{NPV}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): yes, for every exponent $p<1$, Marshall and Uriarte-Tuero \cite[Theorem~1.1]{MUT26} (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} none; the problem was found already solved in the literature \cite{MUT26}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,24 +51,41 @@ Prove that there are $p>1/4$ and $C<\infty$ such that $\operatorname{Fav}(\mathc
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Refereed results.} The best refereed bound is $\operatorname{Fav}(\mathcal K_n)\le C_\delta n^{-1/6+\delta}$ \cite[Theorem~1]{NPV}; the lower bound is $\operatorname{Fav}(\mathcal K_n)\ge c\log n/n$ (Bateman--Volberg \cite{BV10}). See problem N038 for the full history.
-\item \emph{Unrefereed human-written preprint.} Marshall \cite{Mar25} (arXiv:2509.02882): an earlier version claimed the exponent $1/4$; this claim has been withdrawn, and the latest version (August 2026) claims $\operatorname{Fav}(\mathcal K_n)\le C_u n^{-1/5+u}$ for every $u>0$, adding that ``Anything beyond this 1/5 barrier would require either a significant reworking of the combinatorial arguments \dots\ or else another perspective''.
-\item \emph{Claimed solution (why UNCLEAR).} A public code repository by Yongxi Lin (September 2026) \cite{Lin26} contains a Lean~4/Mathlib proof of
-\[\exists\,C>0\ \ \forall n\ge1:\quad \operatorname{Fav}(\mathcal K_n)\le C\,n^{-156307/625000},\qquad \tfrac{156307}{625000}=0.2500912,\]
-(theorem \texttt{favard\_le\_rpow\_beyond\_quarter}). According to its README, the informal manuscripts were written with an AI tool and the Lean proof was produced by AI agents. In the openness check (2026-12-06) the Lean definitions of $\mathcal C_n$, $\mathcal K_n$, the projection and $\operatorname{Fav}$ were found to match the definitions above exactly; the project was rebuilt locally (Lean and Mathlib v4.35.0-rc2), and the main theorem depends only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}, with no \texttt{sorry} outside the challenge file. The gain over $1/4$ is only $9.1\cdot10^{-5}$. Following the project's policy, a claim supported only by a machine-generated formalization without a refereed human-readable proof is not counted as a solution; hence the status UNCLEAR.
-\item \emph{A second claim} (literature re-check of 21~December 2026). Y.~Peng, H.~Tang, Z.~Zheng \cite{PTZ26} (Hexagon preprint, December 2026; AI-assisted, unrefereed; see N038) claim $\operatorname{Fav}(\mathcal K_n)\le B\,\frac{\log n}{n}$, which would give the decay $n^{-p}$ for every $p<1$. It is not counted as a solution either, for the same reason.
-\item \emph{Most recent confirmation of openness:} not applicable (claimed solved). For context, Dabrowski's survey \cite{Dab26} (October 2026) cites Marshall's $n^{-(1/5-\varepsilon)}$ as the latest upper bound.
+\item \emph{Refereed results.} The best refereed bound is $\operatorname{Fav}(\mathcal K_n)\le C_\delta n^{-1/6+\delta}$ for every $\delta>0$ \cite[Theorem~1]{NPV}. The lower bound is $\operatorname{Fav}(\mathcal K_n)\ge c\,\frac{\log n}n$, $n\ge2$ (Bateman--Volberg \cite{BV10}). See problem N038 for the full history.
+\item \emph{Solution (preprint).} Marshall and Uriarte-Tuero \cite[Theorem~1.1]{MUT26}, version~1 of 20~December 2026: there are absolute constants $A,C>0$ such that
+\[
+\operatorname{Fav}(\mathcal K_n)\le C\,\frac{(\log(n+2))^{A}}{n}\qquad\text{for all }n\ge1 .
+\]
+The sets in \cite{MUT26} are the sets $\mathcal K_n$ above, scaled by the factor $\frac13$ (digits $0,1$ in place of $0,3$); this only changes $C$. The definition of the Favard length is the same. So the bound asked for holds for \emph{every} $p<1$. By the lower bound of \cite{BV10} it fails for $p=1$.
+\item \emph{Outline of the proof} (in our words). By symmetry and self-similarity it is enough to consider the projections $(x,y)\mapsto x+ty$ with $\frac14\le t\le1$. Let $E_K$ be the set of those $t$ for which the projection of $\mathcal K_n$ has length more than $c_0/K$, with a suitable absolute constant $c_0$. The main estimate is $|E_K|\le\frac Kn(\log n)^{O(1)}$ for $2\le K\le n$; the theorem follows by summation over the powers of two $K\le n$.
+\begin{enumerate}
+\item[(1)] \emph{Stopping.} Follow the construction from the first generation on, and stop at a square as soon as its projection contains a point that lies in the projections of at least $2K$ squares of the same generation. Replace everything below a stopped square by the uniform mass on the projection of this square. In every direction the density of the projected mass obtained in this way has squared $L^2$ norm at most $CK$, because the parent of a stopped square was not yet stopped, so that at most $16K$ squares of the same generation can overlap a stopped one. If $t\in E_K$, then self-similarity and a covering argument show that the squares stopped within the first $n/(\log n)^{O(1)}$ generations carry at most the fraction $C(\log n)^{-2}$ of the mass.
+\item[(2)] \emph{A damped Riesz product.} After scaling, the square of the Fourier transform of the projected mass is a product of two Riesz products, in $x$ and in $tx$. Salem's method needs a non-negative weight with non-negative Fourier transform. The weight of \cite{MUT26} consists of $M\approx(\log n)^{13}$ pairs of factors $1+(1-a)\cos(2\pi4^jx)$, $1+(1-a)\cos(2\pi4^jtx)$ with $a=(\log n)^{-12}$, after a gap of $s$ positions. The damping makes the weight near the origin smaller by the factor $n^{-20}$. The neighbourhood of the origin, the main obstacle in the earlier proofs, becomes harmless.
+\item[(3)] \emph{Averaging over the directions.} This is the main new estimate. Let $P_1,P_2$ be Riesz products (with factors $1+r_j\cos(2\pi S4^jx)$, $0\le r_j\le1$, $S=4^s$), and let $\psi$ be smooth with compact support in $(0,\infty)$. Then
+\[
+\int_{1/4}^1\Bigl|\int\psi(x)P_1(x)\bigl(P_2(tx)-1\bigr)\,dx\Bigr|\,dt\le C_\psi\,\frac{\log(2+S)}S,
+\]
+with a constant that does not depend on the number of factors. So one may replace the second product by its mean value, on any set of directions; nothing has to be known about $E_K$.
+\item[(4)] \emph{Lower bound.} For $t\in E_K$ there is a set of frequencies that carries, on average, at least the fraction $c/\log n$ of the weighted mass, and on which the damped product is at most $S(\log n)^{O(1)}$ times each partial product of the original factors. To restrict the integral to those intervals of a grid that do not meet early stopped squares costs only $C|E_K|(\log n)^{-2}$. Both statements hold up to an error of size $(\log n)^{O(1)}/S$, which comes from (3).
+\item[(5)] \emph{Upper bound.} On these intervals the original and the stopped density differ only by the contributions of squares that are stopped later. The Fourier transform of the part below a stopped square of generation $r$ contains all factors of the full product except those of the first $r$ generations. The quotient is controlled by (4), and the remaining power of $4$ is compensated by the bounded number $16K$ of neighbours from (1). An average over the mesh of the grid gives a gain of $1/n$, up to logarithms.
+\item[(6)] \emph{Conclusion.} Together, $|E_K|\le(\log n)^{O(1)}\bigl(\frac1S+\frac{KS}n|E_K|\bigr)$ for every $S=4^s\le n/K$. The best choice of $S$ gives the main estimate.
+\end{enumerate}
+\item \emph{Why this counts as solved.} The preprint is by established researchers and is not refereed (automated assistance disclosed by the authors). Its proof is a complete text that does not rest on a computation or on a formalization. The proof was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/recheck/sweep2\_A.md} and \texttt{catalog/recheck/second\_check\_N040.md}, 21~December 2026). No objection to the preprint is known (December 2026). The status should be revisited if a critique appears. The authors also mention a machine-checked proof of an earlier version, with $A=26$; it was not examined here.
+\item \emph{What is not settled.} The power of the logarithm: $c\,\frac{\log n}n\le\operatorname{Fav}(\mathcal K_n)\le C\,\frac{(\log n)^A}n$ for $n\ge2$. The exact order is problem N038.
+\item \emph{Other claims} (unrefereed, not needed for the answer). Marshall \cite{Mar25}: $\operatorname{Fav}(\mathcal K_n)\le C_un^{-1/5+u}$ for every $u>0$ (August 2026; an earlier version claimed the exponent $\frac14$, which was withdrawn). Lin \cite{Lin26}: a machine-checked proof of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$, where $\frac{156307}{625000}=0.2500912$, without a refereed human-readable counterpart. Peng, Tang and Zheng \cite{PTZ26}: $\operatorname{Fav}(\mathcal K_n)\le B\,\frac{\log n}n$ (automated assistance disclosed by the authors; not checked here). The survey \cite{Dab26} of October 2026 still gives $n^{-(1/5-\varepsilon)}$ as the latest upper bound.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+There is no result of this project on this problem. It was found already solved in the literature \cite{MUT26}.
 
-\begin{thebibliography}{99}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NPV} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72. DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942.
 \bibitem{BV10} M.~Bateman, A.~Volberg, \emph{An estimate from below for the Buffon needle probability of the four-corner Cantor set}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~5, 959--967. DOI~10.4310/MRL.2010.v17.n5.a12.
+\bibitem{MUT26} C.~Marshall, I.~Uriarte-Tuero, \emph{The Favard length of the four-corner Cantor set}, preprint, arXiv:2612.32861 (v1, 20~December 2026; automated assistance disclosed by the authors).
 \bibitem{Mar25} C.~Marshall, \emph{Improved power laws for the Favard length problem in all dimensions}, arXiv:2509.02882 (v1 September 2025, v2 August 2026), unrefereed.
-\bibitem{Lin26} Y.~Lin, Lean~4/Mathlib formalization of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$ (theorem \texttt{favard\_le\_rpow\_beyond\_quarter}), public code repository, September 2026, unrefereed.
-\bibitem{PTZ26} Y.~Peng, H.~Tang, Z.~Zheng, \emph{The exact asymptotic for the Favard length of the four-corner Cantor set}, Hexagon preprint 2612.01998v2 (14 December 2026), \url{https://hexagonmath.org/2612.01998v2}; AI-assisted, unrefereed.
+\bibitem{Lin26} Y.~Lin, machine-checked formal proof of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$, public code repository, September 2026, unrefereed.
+\bibitem{PTZ26} Y.~Peng, H.~Tang, Z.~Zheng, \emph{The exact asymptotic for the Favard length of the four-corner Cantor set}, Hexagon preprint 2612.01998v2 (14~December 2026), \url{https://hexagonmath.org/2612.01998v2}; unrefereed; automated assistance disclosed by the authors.
 \bibitem{Dab26} D.~Dabrowski, \emph{Survey on Favard length and rectifiability}, arXiv:2610.35502 (October 2026).
 \end{thebibliography}
 \end{document}

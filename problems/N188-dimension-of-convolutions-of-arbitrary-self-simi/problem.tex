@@ -7,10 +7,12 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
 \newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 
@@ -25,7 +27,9 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: fractal geometry; convolutions and projections of self-similar measures; $L^q$ dimensions).\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850, DOI 10.1007/s11856-011-0164-8 \cite{NPS}. Section~5 ``Remarks and open questions'', paragraph ``General self-similar sets'' (p.~19 of arXiv v1).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- disproved: for the correlation dimension $D$ the answer is no under the usual non-resonance condition. Let $\lambda_i$ and $\lambda'_j$ be the contraction ratios of the two systems. The identity $D(\mu*\mu')=\min(D(\mu)+D(\mu'),1)$ can fail although $\log\lambda_i/\log\lambda'_j$ is irrational for some $i,j$ (the condition used for sets in \cite{PS}), and it can fail although $\log\lambda_i/\log\lambda'_j$ is irrational for all $i,j$. In both cases $\mu$ and $\mu'$ can be normalized Hausdorff measures on strongly separated self-similar sets.
+
+\noindent\emph{Still open} is the case in which there is no exact relation $\prod_i\lambda_i^{n_i}=\prod_j(\lambda'_j)^{m_j}$ at all, with integers $n_i,m_j\ge0$ that are not all zero. All our examples contain such a relation. If the absence of exact relations holds in a quantitative form, the identity is true under the open set condition \cite{ShU} (2026 preprint). For the Hausdorff and packing dimensions the answer to the question is yes (known). See Sections~\ref{sec:prev} and~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -41,36 +45,153 @@ If all the $\lambda_i$ coincide, we say that $C$ is an homogeneous self-similar 
 \noindent\emph{Notation and Theorem~1.1 of \cite{NPS}.} For $0<a<1/2$ let $C_a=\{(1-a)\sum_{j\ge0}\omega_ja^j:\omega_j\in\{0,1\}\}$, let $\mu_a$ be the law of $(1-a)\sum_j\omega_ja^j$ with i.i.d.\ fair bits $\omega_j$, $d_a=\dim_H C_a=\log2/\log(1/a)$, $S_\lambda(x)=\lambda x$ and $\nu^\lambda_{a,b}=\mu_a*(\mu_b\circ S_\lambda^{-1})$. For a Borel measure $\nu$ put $\mathcal C_\nu(r)=\int\nu(B(x,r))\,d\nu(x)$; the correlation dimension is $D(\nu)=\lim_{r\downarrow0}\log\mathcal C_\nu(r)/\log r$ when the limit exists (lower/upper versions with $\liminf$/$\limsup$). \textbf{Theorem~1.1:} if $\log b/\log a\notin\mathbb Q$, then $D(\nu^\lambda_{a,b})=\min(d_a+d_b,1)$ for all $\lambda\neq0$; hence also the Hausdorff and packing dimensions of $\nu^\lambda_{a,b}$ equal $\min(d_a+d_b,1)$.
 
 \subsection*{Precise restatement}
-Let $\mu$ and $\mu'$ be self-similar measures on $\R$: $\mu=\sum_ip_i\,\mu\circ f_i^{-1}$ with $f_i(x)=\lambda_ix+t_i$, $0<|\lambda_i|<1$, probability weights $p_i>0$, and similarly $\mu'$ with $(\lambda'_j,t'_j,p'_j)$. Different contraction ratios (non-homogeneous systems), overlaps and arbitrary weights are allowed.
+Let $\mu$ and $\mu'$ be self-similar measures on $\R$: $\mu=\sum_ip_i\,\mu\circ f_i^{-1}$ with $f_i(x)=\lambda_ix+t_i$, $0<|\lambda_i|<1$, probability weights $p_i>0$, and similarly $\mu'$ with $(\lambda'_j,t'_j,p'_j)$. Different contraction ratios (non-homogeneous systems), overlaps and arbitrary weights are allowed. (In a narrower reading the source asks only about normalized Hausdorff measures on self-similar sets. The examples in Section~\ref{sec:our} cover both readings.)
+
+The source does not say which condition replaces $\log b/\log a\notin\Q$ when a system has several contraction ratios. There are three natural candidates:
+\begin{itemize}
+\item[(N1)] $\log|\lambda_i|/\log|\lambda'_j|\notin\Q$ for some $i,j$;
+\item[(N2)] $\log|\lambda_i|/\log|\lambda'_j|\notin\Q$ for all $i,j$;
+\item[(N3)] there is no \emph{exact relation} $\prod_i|\lambda_i|^{n_i}=\prod_j|\lambda'_j|^{m_j}$ with integers $n_i,m_j\ge0$ that are not all zero.
+\end{itemize}
+Clearly (N3) implies (N2), and (N2) implies (N1); if both systems are homogeneous, the three conditions are equivalent. Condition (N1) is the one that is used for sets: Peres and Shmerkin \cite{PS} call two systems \emph{algebraically resonant} if (N1) fails, and the source borrows this terminology. In \cite{ARW} condition (N1) is called ``arithmetic non-resonance''.
 
 \begin{question*}
-Assume a non-resonance condition (the paper leaves it implicit; the natural analogue of $\log b/\log a\notin\mathbb Q$ is that the contraction ratios are not commensurable, e.g.\ $\log|\lambda_i|/\log|\lambda'_j|\notin\mathbb Q$ for some $i,j$). Is
+Assume \textup{(N1)}, or one of the stronger conditions \textup{(N2)}, \textup{(N3)}. Is
 \[
 D\bigl(\mu*(\mu'\circ S_\lambda^{-1})\bigr)=\min\bigl(D(\mu)+D(\mu'),1\bigr)\qquad\text{for every }\lambda\neq0,
 \]
 and is the analogous identity true for the Hausdorff (and packing) dimension of the measures?
 \end{question*}
+\noindent\emph{Summary of what is known.} Hausdorff and packing dimension: yes under (N1). Correlation dimension: no under (N1) and no under (N2), by the examples in Section~\ref{sec:our}; open under (N3), where the answer is yes if a quantitative form of (N3) and the open set condition are assumed.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{In the source.} True for $\mu_a,\mu_b$ (Theorem~1.1) and, by the same proof, for normalized Hausdorff measures on homogeneous self-similar sets with strong separation. For \emph{sets}, $\dim_H(C+\lambda C')=\min(\dim_HC+\dim_HC',1)$ reduces to the homogeneous case \cite[Proposition~6]{PS}.
-\item \textbf{Hausdorff dimension: solved in full generality.}
+\item \textbf{In the source.} The identity is true for $\mu_a,\mu_b$ (Theorem~1.1) and, by the same proof, for normalized Hausdorff measures on homogeneous self-similar sets with strong separation. For \emph{sets}, $\dim_H(C+\lambda C')=\min(\dim_HC+\dim_HC',1)$ for all $\lambda\ne0$ under (N1) \cite[Theorem~2]{PS}; the proof reduces the general case to the homogeneous one \cite[Proposition~6]{PS}.
+\item \textbf{Almost every $\lambda$.} If $D(\mu)$ and $D(\mu')$ exist, the identity holds for Lebesgue-almost every $\lambda$, without any condition on the ratios. This follows from the potential-theoretic proof of Marstrand's projection theorem; see the comment after Theorem~1.1 in \cite{NPS}. The question is about every $\lambda$, in particular $\lambda=1$.
+\item \textbf{Hausdorff and packing dimension of the measures: yes under (N1), for all $\lambda\ne0$.}
 \begin{itemize}
-\item M.~Hochman and P.~Shmerkin \cite[Theorem~1.4]{HS}: Gibbs measures on regular (C$^{1+\varepsilon}$, strongly separated) IFSs under a minimality (irrationality) assumption, for every projection with nonzero coefficients.
-\item B.~B\'ar\'any, A.~K\"aenm\"aki, A.~Py\"or\"al\"a, M.~Wu \cite[Theorem~1.5]{BKPW}: for independent conformal IFSs on $\R$ (e.g.\ $\log\lambda(f_i)/\log\lambda(g_j)\notin\mathbb Q$) and quasi-Bernoulli measures, $\dim(\mu*\nu)=\min\{1,\dim\mu+\dim\nu\}$, with no separation condition. This covers all $\lambda\neq0$ with overlaps allowed.
+\item M.~Hochman and P.~Shmerkin \cite[Theorem~1.4]{HS}: Gibbs measures, in particular self-similar measures, for systems of orientation preserving $C^{1+\varepsilon}$ contractions $f_i$ of $[0,1]$ for which the sets $f_i((0,1))$ are pairwise disjoint subsets of $(0,1)$, and every projection with nonzero coefficients. The density hypothesis of the theorem (``minimality assumption'') follows from (N1).
+\item B.~B\'ar\'any, A.~K\"aenm\"aki, A.~Py\"or\"al\"a, M.~Wu \cite[Theorem~1.5]{BKPW} (2023 preprint): $\dim(\mu*\nu)=\min\{1,\dim\mu+\dim\nu\}$ for quasi-Bernoulli measures of two independent conformal systems on $\R$, with no separation condition. Condition (N1) implies independence. So overlaps are allowed.
 \end{itemize}
-\item \textbf{Correlation and $L^q$ dimensions.}
+The packing dimension has the same value: self-similar measures are exact dimensional \cite{FH}, so the packing dimension of $\mu*(\mu'\circ S_\lambda^{-1})$ is at most $\min(\dim\mu+\dim\mu',1)$, and it is at least the Hausdorff dimension.
+\item \textbf{Correlation and $L^q$ dimensions: yes in the following cases.}
 \begin{itemize}
-\item P.~Shmerkin \cite[Theorem~7.2]{Sh}: $D(\eta_1*\eta_2,q)=\min(D(\eta_1,q)+D(\eta_2,q),1)$ for all $q\in(1,\infty)$, for homogeneous self-similar measures $\eta_1,\eta_2$ with $\log\lambda_2/\log\lambda_1\notin\mathbb Q$, under an exponential-separation hypothesis. Here $D(\cdot,q)$ is the $L^q$ dimension; $q=2$ is the correlation dimension.
-\item D.~Galicer, S.~Saglietti, P.~Shmerkin, A.~Yavicoli \cite{GSSY}: extensions of \cite{NPS} to some random (1-variable) convolutions.
-\item \emph{Non-homogeneous measures under separation (2026 preprint).} P.~Shmerkin, S.~Usuki \cite[Theorem~1.1]{ShU}: if $\Phi=\{\lambda_ix+a_i\}$ and $\Psi=\{\lambda'_jx+a'_j\}$ satisfy the open set condition and the ratios satisfy a Diophantine condition (there are $K$, $c_0>0$ and infinitely many $N$ such that $|\sum_in_i\log\lambda_i-\sum_jm_j\log\lambda'_j|\ge c_0N^{-K}$ for all integers $0\le n_i,m_j\le N$, not all zero), then for self-similar measures $\mu,\nu$ with arbitrary weights, every $q\in(1,\infty)$ and every $r\neq0$, $D_q(\mu*S_r\nu)=\min\{(\tau_{\Phi,p}(q)+\tau_{\Psi,p'}(q))/(q-1),1\}$, which is $\min\{D_q\mu+D_q\nu,1\}$ under the open set condition. Their Theorem~7.1 replaces the open set condition by strong exponential separation, which allows some overlaps. The Diophantine condition holds for almost every choice of ratios, and for two homogeneous systems it reduces to $\log\lambda/\log\lambda'\notin\mathbb Q$. At $q=2$ this is the identity asked for, under separation and the Diophantine condition. Their Section~1.4 says the main ideas were found without AI, and that language models were used for literature review, for drafts of some technical proofs and for checking, all verified and rewritten by the authors.
+\item P.~Shmerkin \cite[Theorem~7.2]{Sh}: $D(\eta_1*\eta_2,q)=\min(D(\eta_1,q)+D(\eta_2,q),1)$ for all $q\in(1,\infty)$, for homogeneous self-similar measures $\eta_1,\eta_2$ with $\log\lambda_2/\log\lambda_1\notin\Q$, under an exponential-separation hypothesis. Here $D(\cdot,q)$ is the $L^q$ dimension; $q=2$ is the correlation dimension.
+\item D.~Galicer, S.~Saglietti, P.~Shmerkin, A.~Yavicoli \cite{GSSY}: extensions of \cite{NPS} to some random (1-variable) convolutions, with homogeneous rules.
+\item P.~Shmerkin, S.~Usuki \cite[Theorem~1.1]{ShU} (2026 preprint, unrefereed; automated assistance disclosed by the authors): \emph{non-homogeneous} systems $\{\lambda_ix+a_i\}$ and $\{\lambda'_jx+a'_j\}$ that satisfy the open set condition and a Diophantine condition: there are $K$, $c_0>0$ and infinitely many $N$ such that $|\sum_in_i\log\lambda_i-\sum_jm_j\log\lambda'_j|\ge c_0N^{-K}$ for all integers $0\le n_i,m_j\le N$, not all zero. Then the identity holds for the $L^q$ dimensions of $\mu*(\mu'\circ S_\lambda^{-1})$, for all $q\in(1,\infty)$, all $\lambda\neq0$ and arbitrary weights. Their Theorem~7.1 replaces the open set condition by strong exponential separation, which allows some overlaps. The Diophantine condition is a quantitative form of (N3) and implies (N3). It holds for almost every choice of the ratios. It is equivalent to (N3) if all ratios are algebraic, and also if $\lambda_i=r^{k_i}$, $\lambda'_j=s^{l_j}$ with positive integers $k_i,l_j$ \cite[\S7.1]{ShU}. The paper does not say whether the identity can fail without (N3).
 \end{itemize}
-\item \textbf{Most recent confirmation of openness.} Shmerkin--Usuki \cite{ShU} (Oct 2026), after Theorem~1.1: ``It is plausible that (1.3) holds assuming only that $\prod_i\lambda_i^{n_i}\neq\prod_j(\lambda'_j)^{m_j}$'' for all $(n,m)\neq0$. Earlier, Galicer--Saglietti--Shmerkin--Yavicoli \cite{GSSY}: ``Recently many related results have been obtained for Hausdorff dimension, but much less is known for $L^q$ dimensions.'' Among the 31 works citing \cite{NPS} scanned on 6 December 2026, none gave the non-homogeneous correlation-dimension statement (\cite{ShU} was found in the re-check of 20 December 2026); Algom--Rodriguez Hertz--Wang \cite{ARW} (Sep 2026) still quote \cite{NPS} as the $L^2$ result for $\mu_a*\mu_b$.
-\item \textbf{What remains open.} The correlation ($L^2$) and, more generally, $L^q$ dimension of $\mu*(\mu'\circ S_\lambda^{-1})$ for non-homogeneous self-similar measures (different contraction ratios within one IFS), for every $\lambda\neq0$, without separation (arbitrary overlaps) or under bare non-resonance instead of the Diophantine condition of \cite{ShU}. Shmerkin's $L^q$ inverse theorem iterates convolutions of a single-ratio structure, which is why the homogeneous case is the one that is known.
+\item \textbf{What was open before our work.} The identity for the correlation dimension, and for the $L^q$ dimensions, for non-homogeneous systems under (N1), (N2) or (N3), apart from the results of \cite{ShU}. Some statements in print: ``The assumption that each rule is homogeneous is critical for our method, and it would be interesting to know whether it can be dropped'' \cite[\S2.2]{GSSY}. On projections of planar self-similar measures that are not homogeneous: ``The problem of whether Theorem~4.1 remains valid in this setting, for any values of $q$, remains open'' \cite[\S4.1]{ShS}. On slices of planar self-similar sets: ``the homogeneity assumption is likely an artifact of the proof'' \cite[remark~d) after Corollary~8.3]{Sh}. In \cite[Remark~1.4]{ShU} it is called ``plausible'' that a bound for the dimension of slices, formula (1.3) there, holds under (N3) alone; this remark is not about the $L^q$ identity, which is formula (1.2) there.
+\item \textbf{Search.} In December 2026 we searched the full texts of about 400 arXiv papers that cite \cite{NPS} or related papers such as \cite{PS,HS,BKPW,Sh,GSSY,ShU,ShS}. We found no statement that the identity for the correlation or $L^q$ dimensions fails for non-homogeneous systems.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+\textbf{For the correlation dimension the answer is negative under (N1), and it is negative under (N2).} In the examples $\lambda=1$, and $\mu$ and $\mu'$ can be normalized Hausdorff measures on strongly separated self-similar sets. \textbf{Every example contains an exact relation}, namely $\frac13=\frac13$ or $\frac1{16}\cdot\frac1{36}=\bigl(\frac1{24}\bigr)^2$. So the examples say nothing about (N3).
+
+\smallskip\noindent\emph{Notation.} For a map $h$ and a measure $\nu$ let $h\nu=\nu\circ h^{-1}$; so $S_\lambda\mu'=\mu'\circ S_\lambda^{-1}$. For $q>1$ let $D_q^+(\nu)$ and $D_q^-(\nu)$ be the upper and the lower limit of
+\[
+\frac{\log\int\nu(B(x,r))^{q-1}\,d\nu(x)}{(q-1)\log r}\qquad\text{as }r\downarrow0,
+\]
+and let $D_q(\nu)$ be the common value if they agree (the $L^q$ dimension). For $q=2$ this is the correlation dimension; we write $D_\pm=D_2^\pm$ and $D=D_2$. A system $\{f_i\}$ with attractor $E$ is \emph{strongly separated} if the sets $f_i(E)$ are pairwise disjoint. In this case, with $s=\dim_HE$, the normalized Hausdorff measure $\mathcal H^s|_E/\mathcal H^s(E)$ is the self-similar measure with the weights $|\lambda_i|^s$ \cite{Hut}. Let $C$ be the middle-third Cantor set. The \emph{Cantor measure} is the self-similar measure of $x/3$, $(x+2)/3$ with weights $\frac12,\frac12$, which is the normalized Hausdorff measure on $C$.
+
+\begin{theorem*}
+\textup{(1)} Let $\mu$ be the self-similar measure of $x/3$, $(x+2)/3$, $x/4+3/8$ with weights $\frac{19}{40},\frac{19}{40},\frac1{20}$, and let $\mu'$ be the Cantor measure; note that $\log4/\log3\notin\Q$. Then $D(\mu)+D(\mu')>1.3$, but $D_+(\mu*\mu')\le\log(3200/1083)/\log3<0.987$. For every $q\in(1,\infty)$ there are weights $(p,p,1-2p)$ for the same three maps such that $D_q^+(\mu*\mu')<1<D_q(\mu)+D_q(\mu')$.
+
+\textup{(2)} Let $E$ be the attractor of $x/3$, $(x+2)/3$, $cx+t$, where $0<c\le1/100$, $\log c/\log3\notin\Q$ and $[t,t+c]\subset(\frac13,\frac23)$. Let $\mu$ and $\mu'$ be the normalized Hausdorff measures on $E$ and on $C$. Then $D(\mu)+D(\mu')=\dim_HE+\dim_HC>1$, but $D_+(\mu*\mu')<1$.
+
+\textup{(3)} Let $E$ and $E'$ be the attractors of the systems
+\[
+\Bigl\{\frac x{16},\ \frac x{16}+\frac12,\ \frac x{36}+\frac14,\ \frac x{36}+\frac34\Bigr\}\qquad\text{and}\qquad\Bigl\{\frac x{24},\ \frac x{24}+\frac12\Bigr\},
+\]
+and let $\mu$ and $\mu'$ be the normalized Hausdorff measures on $E$ and on $E'$. Both quotients $\log16/\log24$ and $\log36/\log24$ are irrational, and $D(\mu)+D(\mu')=\dim_HE+\dim_HE'=0.6593\ldots<1$, but $D_+(\mu*\mu')\le0.6458$. For every $q\in(1,\infty)$ there are weights for the four maps of the first system such that, with the same $\mu'$, $D_q^+(\mu*\mu')<D_q(\mu)+D_q(\mu')<1$.
+
+\textup{(4)} The bounds for $\mu*\mu'$ in \textup{(1)} and \textup{(2)} hold also for $\mu*S_\lambda\mu'$ with $\lambda=\pm3^k$, and those in \textup{(3)} for $\mu*S_\lambda\mu'$ with $\lambda=\pm24^k$, $k\in\Z$.
+\end{theorem*}
+
+\subsection*{Proof}
+All contraction ratios are positive, and in each system the images of $[0,1]$ are pairwise disjoint subintervals of $[0,1]$; so all systems are strongly separated. The quotients in \textup{(1)} and \textup{(3)} are irrational by the uniqueness of the factorization into primes. For a word $w=i_1\cdots i_n$ put $f_w=f_{i_1}\circ\cdots\circ f_{i_n}$, $\lambda_w=\lambda_{i_1}\cdots\lambda_{i_n}$ and $p_w=p_{i_1}\cdots p_{i_n}$. Iterating $\mu=\sum_ip_if_i\mu$ we get $\mu=\sum_{|w|=n}p_wf_w\mu$.
+
+\smallskip
+\emph{Step 1: $D_q$ for strongly separated systems.} Let $\tau>0$ be the solution of $\sum_ip_i^q\lambda_i^{-\tau}=1$. Then $D_q(\mu)=\tau/(q-1)$. To see this, let $0<r<1$, let $w^-$ be the word $w$ without its last letter, and let $W_r$ be the set of all words $w$ with $\lambda_w\le r<\lambda_{w^-}$. The sets $f_w(E)$, $w\in W_r$, form a partition of $E$. They have mass $p_w$, diameter at most $r\operatorname{diam}E$, and mutual distances greater than $\eta r$, where $\eta$ is the smallest distance between two of the sets $f_i(E)$. So $\int\mu(B(x,\rho))^{q-1}d\mu(x)$ is at least $\sum_{w\in W_r}p_w^q$ for $\rho=r\operatorname{diam}E$, and at most $\sum_{w\in W_r}p_w^q$ for $\rho=\eta r$. This sum is comparable with $r^\tau$, because $\sum_{w\in W_r}p_w^q\lambda_w^{-\tau}=1$. In particular, $D_q(\mu)=\dim_HE$ for all $q$ if $\mu$ is the normalized Hausdorff measure on $E$.
+
+\smallskip
+\emph{Step 2: a sub-system gives an upper bound for $D_q^+$.} Let $\nu$ be a probability measure on an interval of length $\ell$, and suppose that $\nu\ge\sum_kq_kh_k\nu$ for finitely many maps $h_k(x)=\rho x+c_k$ with the same ratio $0<\rho<1$ and with $q_k>0$. Then
+\begin{equation}\tag{A}\label{eq:A}
+D_q^+(\nu)\le\frac{\log\bigl(1/\sum_kq_k^q\bigr)}{(q-1)\log(1/\rho)}.
+\end{equation}
+Indeed, iterating $n$ times we get $\nu\ge\sum_Hq_Hh_H\nu$, where $H$ runs through the words of length $n$, and $h_H\nu$ is a probability measure on an interval $J_H$ of length $\rho^n\ell$. For $x\in J_H$ we have $\nu(B(x,\rho^n\ell))\ge q_H$. So $\int\nu(B(x,\rho^n\ell))^{q-1}d\nu(x)\ge\sum_Hq_H^q=\bigl(\sum_kq_k^q\bigr)^n$, and \eqref{eq:A} follows, because the integral is monotone in the radius. If some of the maps $h_k$ coincide, we add their weights first. This makes the bound smaller, and it is the way in which exact overlaps enter.
+
+\smallskip
+\emph{Step 3: \textup{(1)} and \textup{(2)}.} Let $\varepsilon$ be the weight of the third map; the first two have the weight $(1-\varepsilon)/2$. In \textup{(2)}, $\varepsilon=c^s$ with $s=\dim_HE$. Put $\nu=\mu*\mu'$. In $\mu=\sum_ip_if_i\mu$ we keep only the two maps of ratio $\frac13$, and we convolve with the corresponding identity for $\mu'$. Since $\frac{x+a}3+\frac{y+b}3=\frac{(x+y)+(a+b)}3$ and $a,b\in\{0,2\}$, this gives
+\[
+\nu\ \ge\ (1-\varepsilon)\Bigl(\frac14k_0\nu+\frac12k_1\nu+\frac14k_2\nu\Bigr),\qquad k_d(x)=\frac{x+2d}3 .
+\]
+Hence, by \eqref{eq:A},
+\begin{equation}\tag{B}\label{eq:B}
+D_q^+(\nu)\le\frac{-\log(2\cdot4^{-q}+2^{-q})-q\log(1-\varepsilon)}{(q-1)\log3},\qquad D_+(\nu)\le\frac1{\log3}\log\frac8{3(1-\varepsilon)^2} .
+\end{equation}
+The second bound is less than $1$ if and only if $\varepsilon<1-\sqrt{8/9}=0.0571\ldots$. For $\varepsilon=\frac1{20}$ it is $\log(3200/1083)/\log3$. By Step~1, $D(\mu)>0.7$ in \textup{(1)}, because $2(\frac{19}{40})^23^{0.7}+(\frac1{20})^24^{0.7}<1$, and $D(\mu')=\log2/\log3>0.63$. In \textup{(2)}, $2\cdot3^{-s}<1$ gives $s>\log2/\log3$, so $\dim_HE+\dim_HC>1$ and $\varepsilon=c^s<100^{-\log2/\log3}<0.055$. For the last statement of \textup{(1)} let $\varepsilon\to0$. The first bound in \eqref{eq:B} tends to a number less than $1$, because $4^{-q}+2^{-q}+4^{-q}>3\cdot3^{-q}$ by the strict convexity of $x\mapsto x^q$, and $D_q(\mu)+D_q(\mu')$ tends to $2\log2/\log3>1$ by Step~1.
+
+\smallskip
+\emph{Step 4: \textup{(3)}.} Let $n$ be even. Let $w$ run through the words of length $n$ of the first system that contain $n/2$ letters of each ratio, and let $v$ run through all words of length $n$ of the second system, whose maps we call $g_j$. Since $16\cdot36=24^2$, both words have the ratio $24^{-n}$. Therefore $f_w\mu*g_v\mu'=h_{w,v}\nu$ with $h_{w,v}(x)=24^{-n}x+f_w(0)+g_v(0)$ and $\nu=\mu*\mu'$, and
+\[
+\nu\ \ge\ \sum_{w,v}p_w2^{-n}\,h_{w,v}\nu,\qquad p_w=(16\cdot36)^{-sn/2}=24^{-sn},\qquad s=\dim_HE .
+\]
+Fix the order of the ratios in $w$, and let $\Lambda_i$ be the product of the first $i$ of them. The letters number $i+1$ of $w$ and $v$ contribute $\Lambda_i(b+\frac e2)+24^{-i}\frac{e'}2$ to $f_w(0)+g_v(0)$, where $e,e'\in\{0,1\}$ are free and $b\in\{0,\frac14\}$ depends only on the ratio of the letter. If the first $i$ letters of $w$ contain both ratios equally often, then $\Lambda_i=24^{-i}$, and the contribution depends only on $b$ and $e+e'$. The values $0,1,2$ of $e+e'$ occur $1,2,1$ times, and $1^2+2^2+1^2=6$, whereas four different values would give $4$. So, if this happens for $L$ of the indices $i\in\{0,\dots,n-1\}$, and if the weights of equal maps are added, then the pairs $(w,v)$ with the given order of ratios contribute at least $(24^{-sn}2^{-n})^2\,6^L4^{n-L}=24^{-2sn}(\frac32)^L$ to the sum of the squares of the weights. The orders of the ratios correspond to the paths of length $n$ of the simple random walk $S$ on $\Z$ with $S_n=0$, and $L$ is the number of zeros before time $n$. So the sum of the squares is at least
+\[
+24^{-2sn}\,2^nZ_n,\qquad Z_n=\E\bigl[(\tfrac32)^L;\,S_n=0\bigr],\qquad L=\#\{0\le i<n:\,S_i=0\} .
+\]
+Let $s'=\dim_HE'=\log2/\log24$ and $\delta=2\cdot16^{-s}-2\cdot36^{-s}$. Since $2\cdot16^{-s}+2\cdot36^{-s}=1$, we have $(4\cdot24^{-s})^2=4(2\cdot16^{-s})(2\cdot36^{-s})=1-\delta^2$. Since $24^{-s'}=\frac12$, it follows that $24^{-2sn}2^n=24^{-n(s+s')}(1-\delta^2)^{n/2}$. By \eqref{eq:A},
+\begin{equation}\tag{C}\label{eq:C}
+D_+(\nu)\ \le\ s+s'-\frac{\log\bigl((1-\delta^2)^{n/2}Z_n\bigr)}{n\log24}\qquad\text{for every even }n .
+\end{equation}
+The time $T$ of the first return of $S$ to $0$ satisfies $\sum_k\P(T=2k)\,t^k=1-\sqrt{1-t}$. Splitting the paths at their zeros we get
+\[
+\sum_{k\ge0}Z_{2k}t^k=\sum_{m\ge0}\Bigl(\tfrac32\bigl(1-\sqrt{1-t}\,\bigr)\Bigr)^m=\frac2{3\sqrt{1-t}-1} .
+\]
+The coefficients are positive, and the singularity closest to $0$ is $t=\frac89$. So $\limsup_kZ_{2k}^{1/k}=\frac98$, and \eqref{eq:C} gives
+\[
+D_+(\nu)\ \le\ s+s'-\frac{\log\bigl(9(1-\delta^2)/8\bigr)}{2\log24}=0.64579\ldots,
+\]
+because $s=0.44121\ldots$, $s'=0.21810\ldots$ and $\delta=0.17701\ldots$.
+
+For other $q$ choose the weights so that $p_i^q\lambda_i^{-\tau}=\frac14$ for all four maps, where $\tau$ is determined by $\sum_ip_i=1$. Then $\tau=(q-1)D_q(\mu)$ by Step~1. The same computation, with $1+2^q+1$ in place of $6$, gives
+\[
+D_q^+(\nu)\ \le\ D_q(\mu)+s'-\frac{\log Z_n^{(q)}}{n(q-1)\log24},\qquad Z_n^{(q)}=\E\bigl[\beta^L;\,S_n=0\bigr],\qquad\beta=\frac{2+2^q}4>1 .
+\]
+Now $\sum_kZ_{2k}^{(q)}t^k=\bigl(1-\beta(1-\sqrt{1-t})\bigr)^{-1}$ has a pole in $(0,1)$, so $Z_n^{(q)}>1$ for some even $n$. Moreover $D_q(\mu')=s'$ and $D_q(\mu)+s'\le\dim_HE+\dim_HE'<1$.
+
+\smallskip
+\emph{Step 5: \textup{(4)}.} Let $w$ and $v$ be words of the first and of the second system. From $\mu\ge p_wf_w\mu$ and $\mu'\ge p'_vg_v\mu'$ we get $\mu*S_\lambda\mu'\ge p_wp'_v\,h(\mu*S_{\lambda\lambda'_v/\lambda_w}\mu')$ with an affine map $h$ of ratio $\lambda_w$. Therefore
+\begin{equation}\tag{D}\label{eq:D}
+D_q^\pm(\mu*S_\lambda\mu')\le D_q^\pm(\mu*S_{\lambda\lambda'_v/\lambda_w}\mu') .
+\end{equation}
+So the bounds for $\lambda=1$ hold for all $\lambda=\lambda_w/\lambda'_v$. These numbers include all $3^k$ in \textup{(1)} and \textup{(2)}, and all $24^k$ in \textup{(3)}, where we take words $w$ with equally many letters of both ratios. Finally, $S_{-1}\mu'$ is a translate of $\mu'$ in all three cases.\hfill$\square$
+
+\subsection*{Remarks}
+\emph{What this means.} The correlation dimension sees parts of a measure whose mass is exponentially small in $\log(1/r)$. In \textup{(1)} and \textup{(2)} the words of length $n$ without the third map carry only the mass $(1-\varepsilon)^n$ of $\mu$. But this part resonates with $\mu'$, and its contribution to $\int\nu(B(x,r))\,d\nu(x)$ at the scale $r=3^{-n}$ is larger than the identity allows. For the Hausdorff dimension it is negligible. So a theorem on the correlation dimension must exclude at least some exact relations, and not only rational quotients $\log\lambda_i/\log\lambda'_j$. This agrees with \cite{ShU}: the Diophantine condition there excludes all exact relations.
+
+\emph{Slices.} In \textup{(1)} and \textup{(2)} the set $E$ contains $C$, and $\dim_HE<1$. So the line $\{x=y\}$ meets $E\times C$ in a copy of $C$, of dimension $\dim_HC>\dim_H(E\times C)-1$. Hence the bound $\max\{\dim_H(E\times C)-1,0\}$ for the dimension of slices by lines not parallel to the axes, which is proved in \cite[Theorem~1.1]{ShU} under the Diophantine condition, fails under (N1) as well.
+
+\emph{A related question in the plane.} Let $\Pi_e(z)=\langle z,e\rangle$ for unit vectors $e\in\R^2$. The survey \cite[\S4.1]{ShS} states as open whether, for any $q$, the identity $D_q(\Pi_e\mu)=\min(D_q(\mu),1)$ holds for all $e$ if $\mu$ is a planar self-similar measure that is not homogeneous and some composition of its maps contains an irrational rotation. For $q=2$ it can fail. Let $R_\gamma$ be the rotation by $\gamma$ with $\gamma/\pi\notin\Q$, let $0<\lambda<\frac13$ and $t\ne0$, and let $\mu$ be the self-similar measure of $\lambda R_\gamma z$, $\lambda R_{-\gamma}z+t$ with weights $\frac12,\frac12$. This system is strongly separated, and $D(\mu)=\log2/\log(1/\lambda)<1$. Call the maps $f_1,f_2$. The six words $w$ of length $4$ with two letters of each kind contain no rotation, so $\Pi_e\circ f_w=\lambda^4\Pi_e+c_w$. If $e\perp f_1f_2(0)-f_2f_1(0)=(\lambda R_\gamma-1)t$, then $c_w$ is the same for the four words $1212$, $1221$, $2112$, $2121$, and \eqref{eq:A} for $\Pi_e\mu$ gives $D_+(\Pi_e\mu)\le\log(128/9)/(4\log(1/\lambda))<D(\mu)$.
+
+\emph{More values of $\lambda$.} By \eqref{eq:D} the bounds hold for all $\lambda=\pm\lambda_w/\lambda'_v$. By (N1) these numbers are dense in $\R$. It follows with Baire's theorem that in each example the bound for $D_+(\mu*\mu')$ is also a bound for the lower dimension $D_-(\mu*S_\lambda\mu')$ for all $\lambda$ in a dense $G_\delta$ set.
+
+\emph{How these statements were checked.} The theorem and the remark on slices were proved twice, independently. For the question in the plane the second proof uses a different example, with eight maps of ratio $\frac1{20}$. The remark on more values of $\lambda$ has been checked only once. The constants were verified in exact or interval arithmetic.
+
+\subsection*{Novelty and credit}
+The examples are elementary; \textup{(1)} and \textup{(2)} are small perturbations of the resonant pair of two Cantor measures. As far as we can tell they are new. For large $q$ the failure under (N1) follows quickly from known facts: if the identity were true for all $q$ for the measures in \textup{(2)} and $\lambda=-1$, then \cite[Lemmas~1.7 and~1.8]{Sh} would give the slicing bound for $E\times C$, which is false by the remark on slices. The idea that compositions of the maps, and not only the maps themselves, should have different ratios is in \cite[Remark~1.4]{ShU} and, for intersections of self-similar sets, in the introduction of \cite{AHW}. Related phenomena are known for a single measure: the $L^q$ dimension of a stationary measure of M\"obius maps \cite[Theorem~1.7]{Us}, or of the natural measure of an analytic system \cite[\S1.2.2]{BKT}, can be smaller than expected for large $q$ if two of the maps have a common fixed point.
+
+\subsection*{What remains open}
+\begin{itemize}
+\item[(i)] The question under (N3): does the identity for the correlation dimension hold for all $\lambda\ne0$ if there is no exact relation, say for strongly separated systems? By \cite[Theorem~1.1 and \S7.1]{ShU} this is true if all ratios are algebraic.
+\item[(ii)] The same question without a separation condition. Some overlaps are allowed in \cite[Theorem~7.2]{Sh} and \cite[Theorem~7.1]{ShU}.
+\item[(iii)] Which exact relations are harmful. For example, we do not know whether the identity can fail for the ratios $\frac13,\frac14$ and $\frac13,\frac15$, where the only exact relations are $(\frac13)^n=(\frac13)^n$. We also do not know the exact value of the correlation dimension of $\mu*\mu'$ in \textup{(1)}--\textup{(3)}.
+\end{itemize}
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit records: \texttt{targets/correlation-dimension-nonhomogeneous/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, Y.~Peres, P.~Shmerkin, \emph{Convolutions of Cantor measures without resonance}, Israel J.\ Math.\ \textbf{187} (2012), 93--116; arXiv:0905.3850.
@@ -81,5 +202,11 @@ No progress yet.
 \bibitem{GSSY} D.~Galicer, S.~Saglietti, P.~Shmerkin, A.~Yavicoli, \emph{$L^q$ dimensions and projections of random measures}, Nonlinearity \textbf{29} (2016), no.~9, 2609--2640; arXiv:1504.04893.
 \bibitem{ARW} A.~Algom, F.~Rodriguez Hertz, Z.~Wang, \emph{Absolutely continuous convolutions and projections of fractal measures}, arXiv:2609.36035 (28 Sep 2026).
 \bibitem{ShU} P.~Shmerkin, S.~Usuki, \emph{Markov-driven self-similar measures and non-homogeneous slicing}, arXiv:2611.00962 (31 Oct 2026), unrefereed preprint.
+\bibitem{ShS} P.~Shmerkin, \emph{Projections of self-similar and related fractals: a survey of recent developments}, in: Fractal Geometry and Stochastics~V, Progr.\ Probab.\ \textbf{70}, Birkh\"auser/Springer, 2015, 53--74; arXiv:1501.00875.
+\bibitem{Hut} J.~E.~Hutchinson, \emph{Fractals and self-similarity}, Indiana Univ.\ Math.\ J.\ \textbf{30} (1981), no.~5, 713--747.
+\bibitem{FH} D.-J.~Feng, H.~Hu, \emph{Dimension theory of iterated function systems}, Comm.\ Pure Appl.\ Math.\ \textbf{62} (2009), no.~11, 1435--1500.
+\bibitem{AHW} A.~Algom, M.~Hochman, M.~Wu, \emph{New results on embeddings of self-similar sets via renormalization}, Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{133} (2026), no.~1, e70177; arXiv:2410.19648.
+\bibitem{Us} S.~Usuki, \emph{On the $L^q$ dimension of stationary measures for M\"obius iterated function systems}, arXiv:2501.13729 (2025).
+\bibitem{BKT} B.~B\'ar\'any, I.~Kolossv\'ary, S.~Troscheit, \emph{On exponential separation of analytic self-conformal sets on the real line}, arXiv:2509.07888 (2025).
 \end{thebibliography}
 \end{document}

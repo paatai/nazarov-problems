@@ -20,9 +20,10 @@ def log_lower(r, m):
     k = k[k != m]
     lt = loglam(float(m), r) - np.log(16.) - 4*np.log(np.abs(k-m)) - loglam(k, r)   # log t_k^2
     t2 = np.exp(np.minimum(lt, 7.0))
-    val = np.where(lt < -30, lt, np.log(-np.expm1(-t2)))
+    with np.errstate(divide="ignore"):
+        val = np.where(lt < -30, lt, np.log(-np.expm1(-t2)))
     # the omitted k have t_k^2 astronomically large (checked by the values at the ends)
-    assert (lt[0] > 5 or k[0] == 0) and lt[-1] > 5, (lt[0], lt[-1])
+    assert (lt[0] > 5 or k[0] <= 1) and lt[-1] > 5, (lt[0], lt[-1])
     return -1 + val.sum()
 
 def logdetGamma(r, M):

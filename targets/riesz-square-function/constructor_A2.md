@@ -89,7 +89,7 @@ Hence 100^{-n}a_0/3<=R^{-n}μ(F_1)=ν(B_1)<=2c(d)κ, a contradiction to the choi
 | Claim | Verdict |
 |---|---|
 | Theorem 1 | NEW AS FAR AS WE CAN TELL |
-| Theorem 2 | NEW AS FAR AS WE CAN TELL; for s=d-1 it is the integrated form of a known formula (Weiss 1999 for obstacle type problems); the use for Riesz transforms of measures was not found |
+| Theorem 2 | NEW AS FAR AS WE CAN TELL; for s=d-1 it is the integrated form of a known formula (Weiss' monotonicity formula with homogeneity one, G. S. Weiss, J. Geom. Anal. 9 (1999), 317–326, DOI 10.1007/BF02921941); its use for ∫|Rμ|^2dμ was not found |
 | Theorem 2', 3, 6 | NEW AS FAR AS WE CAN TELL |
 | Theorem 4, 1<s<d-1 | NEW AS FAR AS WE CAN TELL; for d-1<s<d known (Jaye–Nazarov–Reguera–Tolsa 2020) |
 | Theorem 5(a), 2<=n<=d-2 | no refereed proof known; claimed for all pairs by an unrefereed preprint of 2026 with a different method; for n=d-1 known (Nazarov–Tolsa–Volberg 2014) |
@@ -100,6 +100,19 @@ Hence 100^{-n}a_0/3<=R^{-n}μ(F_1)=ν(B_1)<=2c(d)κ, a contradiction to the choi
 
 *Credit.* Symmetrization of ∫|Rμ|^2dμ: Melnikov, Melnikov–Verdera (s=1), Mateu–Prat–Verdera (0<s<1). Square functions and rectifiability: David–Semmes, Mattila–Preiss, Mayboroda–Volberg, Jaye–Nazarov–Tolsa. Conical measures and the composition of two dilations: standard in geometric measure theory (tangent measures, Mattila, Preiss) and in free boundary problems.
 Domination from above and from below (6.4): Jaye–Nazarov–Volberg, Jaye–Nazarov, Jaye–Nazarov–Reguera–Tolsa. Positivity of Mellin multipliers and its failure in high dimension: Maz'ya, Eilertsen. The identity itself was found independently twice in this project (`SKETCH.md`; `catalog/recheck/sweep2_B.md`, Section 0.1).
+
+## B.3. arXiv queries (abstract search, 21 December 2026, evening)
+
+- `"Riesz transform" AND measure`, newest first (141 in all; the 30 newest, December 2025 to 19 December 2026, were read by title). Relevant: 2612.32079 (two-weight T1 theorem for the Riesz transform), 2612.21895 (David–Semmes problem in the Heisenberg group), 2611.18991 (non-doubling Calderón–Zygmund theory across geometries), 2610.42142 and 2610.32534 (parabolic), 2609.32179 (reflectionless Riesz measures), 2607.16457 (Tolsa's survey), 2512.14534 (Tolsa, codimension one).
+  None treats lower bounds for non-integer s in (1,d-1), or 2<=n<=d-2 without extra assumptions.
+- `"David-Semmes problem"`: 3 hits (2612.21895, 2509.26547, 1810.06477). `"Mateu-Prat-Verdera"`: 1 hit (1602.02821). `"Riesz transform" AND "monotonicity formula"`: 0. `"monotonicity formula" AND "Riesz energy"`: 0.
+- Further queries (Wolff energy; weighted positivity; Menger curvature with Riesz transform; rectifiability with Riesz transform; reflectionless) were refused by the server ("rate exceeded"); these topics were covered by the web searches of B.1 and by the sweep of the same day (`catalog/recheck/sweep2_B.md`, general searches).
+
+## B.4. Data of the additional references
+
+[Eil00] S. Eilertsen, *On weighted positivity and the Wiener regularity of a boundary point for the fractional Laplacian*, Ark. Mat. 38 (2000), 53–75, DOI 10.1007/BF02384490 (read). [ENV25] N. Edelen, A. Naber, D. Valtorta, *Quantitative Reifenberg theorem for measures*, Math. Z. 310 (2025), no. 3, Paper 45, DOI 10.1007/s00209-025-03743-5, arXiv:1612.08052v3 (Sections 1–2 read).
+[Far00] H. M. Farag, *Curvatures of the Melnikov type, Hausdorff dimension, rectifiability, and singular integrals on R^n*, Pacific J. Math. 196 (2000), 317–339, DOI 10.2140/pjm.2000.196.317. [MM09] S. Mayboroda, V. Maz'ya, *Boundedness of the gradient of a solution and Wiener test of order one for the biharmonic equation*, Invent. Math. 175 (2009), 287–334, DOI 10.1007/s00222-008-0150-x.
+[NV17] A. Naber, D. Valtorta, *Rectifiable-Reifenberg and the regularity of stationary and minimizing harmonic maps*, Ann. of Math. 185 (2017), 131–227 (Theorem 3.4, an earlier discrete version). [Pra04] L. Prat, *Potential theory of signed Riesz kernels: capacity and Hausdorff measure*, Int. Math. Res. Not. 2004, no. 19, 937–981 (Lemma 4.2 read).
 
 ---
 
@@ -169,7 +182,7 @@ New bibliography entries:
 
 ```latex
 \bibitem{Far99} H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ.\ Mat.\ \textbf{43} (1999), no.~1, 251--260. DOI~10.5565/publmat\_43199\_11.
-\bibitem{Wei99} G.~S.~Weiss, \emph{A homogeneity improvement approach to the obstacle problem}, Invent.\ Math.\ \textbf{138} (1999), no.~1, 23--50. DOI~10.1007/s002220050340.
+\bibitem{Wei99} G.~S.~Weiss, \emph{Partial regularity for a minimum problem with free boundary}, J.\ Geom.\ Anal.\ \textbf{9} (1999), no.~2, 317--326. DOI~10.1007/BF02921941.
 \bibitem{Eil00} S.~Eilertsen, \emph{On weighted positivity and the Wiener regularity of a boundary point for the fractional Laplacian}, Ark.\ Mat.\ \textbf{38} (2000), no.~1, 53--75. DOI~10.1007/BF02384490.
 ```
 
@@ -343,3 +356,11 @@ New bibliography entries:
 
 (no new entries)
 
+---
+
+# D. Small corrections and clarifications to `constructor_A.md`
+
+1. 4.10 and 11: the reference for the Weiss formula with homogeneity one is G. S. Weiss, J. Geom. Anal. 9 (1999), 317–326.
+2. 8.3: use Lemma A.4 of this file instead of [AT15, Theorem 7.1]; then every external theorem used for Theorem 5(b) has a complete published proof.
+3. 10, row N046: "independent of the preprint" means: no statement of the preprint is used, and the method is different.
+4. The time in the header of `constructor_A.md` (21:45 PT) is approximate; `MAIN_READY.txt` was written at 21:39 PT.

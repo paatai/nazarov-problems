@@ -542,10 +542,8 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — complement: failure at the endpoint p = n/(n−2) for balls (outside the asked range); main question open'
-  progress: none
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally symmetric convex body K; C does not depend on K. Hence ‖M₀f‖_p ≥ A‖f‖_p with A = A(n,p) > 1 (Lerner''s inequality). The same proof covers n = 1, 2 and all 1 < p < ∞. For balls and n ≥ 3 the range is sharp: the inequality fails for every p ≥ n/(n−2); so for balls it holds if and only if n ≤ 2 or p < n/(n−2). Proof: if a set has density δ in a ball, then a number of iterates of M₀ that depends only on n and δ makes its indicator function at least c·δ^((n−2)/n) on the whole ball (number of visits of a random walk; averages over the heat kernel, or over small copies of K); a covering argument and integration over level sets give ‖M₀^N f‖_p ≥ 2‖f‖_p for some N = N(n,p), and subadditivity passes from the iterates to M₀. Known before: n = 1 (Ivanisvili–Zbarsky for p < 2, Pérez Lázaro), n = 1, 2 for every K, with constants depending on K (Zbarsky), n ≥ 3 with p close to 1, and the failure for p > n/(n−2) (the source; Korry). New as far as we can tell: the whole range 1 < p < n/(n−2) for n ≥ 3; for n = 2 the independence of K, which Zbarsky called likely; and the failure at p = n/(n−2) (an earlier remark of this project). Open: for n ≥ 3 and bodies K other than ellipsoids, the supremum of the exponents for which the inequality holds (a question of Zbarsky; it is at least n/(n−2))'
   openness_file: catalog/openness/A2_weights.md
-  target: mini-observations
   status_refs:
   - label: S. Zbarsky, J. Geom. Anal. 31 (2021); proves n = 1, 2 for all p and all symmetric convex K
     url: https://doi.org/10.1007/s12220-019-00301-4
@@ -556,6 +554,24 @@ problems:
   - label: F. J. Pérez Lázaro, J. Math. Anal. Appl. 486 (2020); n = 1, all p, explicit ε_p
     url: https://doi.org/10.1016/j.jmaa.2020.123928
     locator: Thm 1.1
+  papers:
+  - mini-observations
+  target: centered-lerner-inequality
+  progress: full
+  result: solved
+  short_title: 'Centered maximal function: the lower bound ‖Mf‖_p ≥ (1+ε)‖f‖_p (Lerner''s inequality) holds in ℝⁿ, n ≥ 3, for all 1 < p < n/(n−2), and for balls for no larger p'
+  keywords:
+  - centered maximal function
+  - Hardy–Littlewood maximal operator
+  - Lerner's inequality
+  - lower norm bounds
+  - iterated maximal functions
+  - superharmonic functions
+  - random walks
+  - hitting probabilities
+  - log-concave densities
+  - convex bodies
+  recorded: '2026-12-21 22:10 PT'
 - id: N024
   slug: is-p-p-1-1-p-sharp-for-the-uncentered-maximal-fu
   title: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?

@@ -124,11 +124,13 @@ def legendre_table(n, th, ms_max):
     return out
 
 
-def count(phi, rel=1e-8):
+def count(phi, rel=1e-8, saddle_rule=True):
     """Number of nodal domains of the function sampled on the (theta, phi) grid, periodic in phi.
     Pixels are 4-connected; in a cell with alternating signs exactly one diagonal is connected, chosen
     by the sign of the bilinear interpolant at its saddle point (f00*f11 > f01*f10: join 00 and 11).
     Without this rule nearly crossing nodal lines are counted as crossings and D is overestimated.
+    For eps = 0 the eigenfunctions are products (separation of variables), nodal lines really cross,
+    and saddle_rule=False is the correct choice.
     Returns (all domains, domains on which |phi| exceeds rel*max|phi| somewhere).
     The difference consists of domains in the shadow region where the computed values are
     dominated by rounding errors, so that only the second number is meaningful."""
@@ -150,10 +152,11 @@ def count(phi, rel=1e-8):
     i, j = np.nonzero(amb)
     j1 = (j + 1) % nph
     f00, f11, f01, f10 = phi[i, j], phi[i + 1, j1], phi[i, j1], phi[i + 1, j]
-    d = f00 * f11 > f01 * f10
-    edges.append(np.stack([lab[i[d], j[d]], lab[i[d] + 1, j1[d]]]))
-    d = ~d
-    edges.append(np.stack([lab[i[d], j1[d]], lab[i[d] + 1, j[d]]]))
+    if saddle_rule:
+        d = f00 * f11 > f01 * f10
+        edges.append(np.stack([lab[i[d], j[d]], lab[i[d] + 1, j1[d]]]))
+        d = ~d
+        edges.append(np.stack([lab[i[d], j1[d]], lab[i[d] + 1, j[d]]]))
     e = np.concatenate(edges, axis=1)
     G = coo_matrix((np.ones(e.shape[1], dtype=np.int8), (e[0], e[1])), shape=(K, K))
     nc, comp = connected_components(G, directed=False)
@@ -185,7 +188,7 @@ def run(n, eps_list, targets, ppn=16):
                 if ms[0] == 0:
                     coef[:, 0] *= np.sqrt(2)
                 phi = np.fft.irfft(coef, n=nph, axis=1)
-                D, Ds = count(phi)
+                D, Ds = count(phi, saddle_rule=(eps != 0))
                 small = (np.abs(phi) < 1e-8 * np.abs(phi).max()) * np.sin(th)[:, None]
                 noise = small.sum() / (np.sin(th).sum() * nph)
                 print(f"n={n:4d} eps={eps:5.2f} sector=({parity},{trig}) E={w[i]:.4f} "

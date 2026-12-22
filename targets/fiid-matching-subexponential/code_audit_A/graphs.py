@@ -60,6 +60,11 @@ def cycle(m): return finite([[(i - 1) % m, (i + 1) % m] for i in range(m)])
 def complete(m): return finite([[j for j in range(m) if j != i] for i in range(m)])
 
 
+def zx3_fibre():
+    """two-ended control: Z x Z/3 with all generators +-e and the triangle"""
+    return product(zn([(1,)]), complete(3))
+
+
 def heisenberg(gens):
     """integer Heisenberg group (a,b,c)(a',b',c') = (a+a', b+b', c+c'+a b')"""
     mul = lambda g, h: (g[0] + h[0], g[1] + h[1], g[2] + h[2] + g[0] * h[1])
@@ -159,6 +164,7 @@ GRAPHS = {
     "3.12.12 (triangles, degree 3)": truncated_hexagonal,
     # partitions into odd cliques / odd fibres
     "Z^2 x Z/3 (triangle fibres)": lambda: product(zn([(1, 0), (0, 1)]), complete(3)),
+    "Z^2 x Z/3, (1,0,1),(0,1,1),(1,1,0)": lambda: zn_times_cyclic([(1, 0, 1), (0, 1, 1), (1, 1, 0)], 3),   # shortest odd cycle: 9
     "Z^2 x K_5": lambda: product(zn([(1, 0), (0, 1)]), complete(5)),
     "Z^2 x C_5": lambda: product(zn([(1, 0), (0, 1)]), cycle(5)),
     "Z^2 x C_7": lambda: product(zn([(1, 0), (0, 1)]), cycle(7)),
@@ -173,5 +179,6 @@ GRAPHS = {
     "tricosm group t,e1": lambda: semidirect(RHO3, 0, [(0, 0, 1), (1, 0, 0)]),
     "Fabrykowski-Gupta group a,t": fabrykowski_gupta,
 }
+TWO_ENDED = {"Z, +-1,+-2": lambda: zn([(1,), (2,)]), "Z x Z/3": zx3_fibre}      # controls: Theorem 1 is false here
 EXCEPTIONAL = ["3.12.12 (triangles, degree 3)"]          # second case of Lemma 2
 BIPARTITE = ["square lattice (bipartite control)", "Heisenberg <x,y> (bipartite control)"]

@@ -294,3 +294,9 @@ Twenty-six items; [De], [Ra], [RS1], [RS2] and [Ru] are new. DOIs are not printe
 - Edited files: `main.tex` (8 lines: 45, 173, 181, 190, 192, 802, 945, 981), `main.pdf`, `code/check_v2.py` (one check),
   `code/check_v2_output.txt`, `STATUS.md` (this part only) and `REVISIONS.md` (a section appended; the version-1 record is
   unchanged). The audit files and the scratch directories `code_audit1_v2/` and `code_audit2_v2/` were not modified.
+
+## Version 2, revision 2
+- 2026-12-21 22:03 PT: **Version 2, revision 2 (status of the question only).** The question of [NZ, Section 5] under (1.2) (the "Question") and the linear Problem 6.3 have been answered since, both in the negative (`targets/smooth-backward-nonuniqueness/AUDIT.md`; sheet N181).
+  The sentences of the paper that called them open (l. 45, 81, 176, 567, 601, 622, 977, 979) now say so, with a dated note in Section 8; "Not claimed" and "Answer" above describe the paper itself and stay correct, except that the question is no longer open.
+  Still open as stated in the paper: the quasi-analytic classes and the large solutions of the bilinear model. No statement, proof, number or reference changed. main.tex md5 3c066f1e366bc5576f590c1e267fcac8, main.pdf 26 pages, md5 e0938c7a43c33aebd9bbc01a5b77fbb8;
+  four runs, clean log, no auxiliary files. The paper stays FINAL.

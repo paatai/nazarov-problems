@@ -352,3 +352,16 @@ coefficients. As far as we can tell the $C^\infty$ and Gevrey version for coerci
 
 Bibliography entries: `\bibitem{LM} J.-L. Lions, B. Malgrange, \emph{Sur l'unicit\'e r\'etrograde dans les probl\`emes mixtes paraboliques}, Math. Scand. \textbf{8} (1960), 277--286.`
 `\bibitem{P60} A. Pli\'s, \emph{Non-uniqueness in Cauchy's problem for differential equations of elliptic type}, J. Math. Mech. \textbf{9} (1960), 557--562.`
+
+## Errata after the audit (21 December 2026)
+
+Required by `audit_hostile_A.md`, Section 7. No statement and no proof in Sections 1–4 changes, except for the line that item 3 adds to Corollary 4. The sheet text proposed in Section 8 is superseded by the sheet N181, where all points below are applied. The same corrections, and those to `constructor_A2.md`, are listed by the author in `constructor_A3.md`.
+
+1. *Section 8, "The norms of the solutions can be made arbitrarily small".* The nonlinearity changes with the norm: $G_\varepsilon(z)=\varepsilon G(z/\varepsilon)$ has the same $\sup\|DG\|$, but $\sup\|D^mG_\varepsilon\|=\varepsilon^{1-m}\sup\|D^mG\|$ grows for $m\ge2$ as $\varepsilon\to0$.
+2. *Section 8, credit.* Add A. Pliś, *A smooth linear elliptic differential equation without any solution in a sphere*, Comm. Pure Appl. Math. 14 (1961), 599–617: elliptic operators with $C^\infty$ coefficients and characteristics of high multiplicity without uniqueness in the Cauchy problem (not consulted; known from
+   later papers). The $C^\infty$ part (not the Gevrey part) of Theorem 1 and Corollary 4 may be implicit there. The novelty claim is restricted to the Gevrey version, the coercive forms with small non-symmetric part, the answer to Problem 3.4 of Lions and Malgrange and the application to (1.1).
+3. *Corollary 4.* To answer Problem 3.4 literally, add: with $T=t_*$ the function $w$ satisfies (1.1)–(1.4) of Lions–Malgrange, that is, $w\in L^2(0,T;V)$, $w'\in L^2(0,T;V)\subset L^2(0,T;H)$, the form $\psi\mapsto a(t;w(t),\psi)=-\langle w'(t),\psi\rangle_H$ is continuous for the norm of $H$, so
+   $w(t)\in D[A(t)]$ and $w'+A(t)w=0$, and $w(T)=0$.
+4. *Section 5, last line.* "For $A\ge0$ with $DG$ symmetric, uniqueness holds" was verified before for injective $A$ (`paper/backward-uniqueness`, Theorem 1.3(d)); for $A\ge0$ that is not injective see Part III of `constructor_A2.md`.
+5. $DG(0)=0$ is not claimed, and it is false for the map $G$ of Section 3.9: $DG(0)=0\oplus cS$. It can be had, even $G=0$ near the origin: change $\Psi(y)$ for $y<e^{-t_*}$, where $e(-\log y)=0$ (audit, Remark M1).
+6. *Section 6.* The later accounts of Pliś 1961 differ in the form of the operator: Matsumoto (Proc. Japan Acad. 50 (1974), p. 101) and Alinhac (Journées EDP 1981, exp. 7, p. 3; a fourth order operator in three variables).

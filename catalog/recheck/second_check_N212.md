@@ -84,7 +84,7 @@ First check: `sweep2_G.md`, block N212 (proposal SOLVED). Read after the text ab
 
 - *Verdict:* the same. The list of formulas checked there (matrix form, strip formula, determinant with vertex ≥ 1, the two hyperbolic inequalities, flow with det X = 0, coverage of the boundary, interior, duality) agrees with Section 4; no formula differs. Its numerical scan for 2 < p ≤ q < 3 also found no violation.
 - *Where this check goes further:* the ranges p = 1 and p ≤ 2 ≤ q are proved here instead of quoted, Weissler's Theorem 2′ was opened and its condition and exclusions compared, necessity and tensorization were recomputed, the identities were tested at 40 digits, and the online objection to v1 is answered.
-- *Conflict of interest:* the first check asked that the second check be done by somebody other than the curator. This was the case; the curator took no part in it.
+- *Conflict of interest:* the first check asked that the second check be done by somebody other than the curator. This was the case, and no information from the authors was used beyond the public paper.
 
 ## 8. Proposed text for the sheet
 

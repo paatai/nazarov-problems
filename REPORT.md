@@ -8,9 +8,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 47 (citations in the README).
-- **Solved in this repository:** 58 (46 answered positively or constructively, 12 disproved).
+- **Solved in this repository:** 59 (47 answered positively or constructively, 12 disproved).
 - **Partially solved in this repository:** 83 (the question itself remains open).
-- **Open, with no verified result of this project:** 49 (10 still open in the literature, 12 partially solved by others, 27 of unclear status).
+- **Open, with no verified result of this project:** 48 (10 still open in the literature, 11 partially solved by others, 27 of unclear status).
 - **Papers:** 115 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -20,10 +20,10 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 47 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 58 | answered by this project (46 solved, 12 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| SOLVED IN THIS REPO | 59 | answered by this project (47 solved, 12 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
 | PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 10 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 12 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 11 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 27 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
@@ -41,6 +41,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N013 | partial | Operators that almost intertwine singular unitary operators - Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3 | partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin's conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and … | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) |
 | N018 | disproved | Bumping only one weight in two-weight inequalities | the literal question has a negative answer (elementary tail example; folklore-level); the separated-bump conjecture is separate | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N022 | solved | Nonexistence of the Bellman function (27) for one-sided bumps | answer NO: the function B(u, v, L, A) with the properties (27) of the source, whose existence would prove the one-sided bump conjecture (N020), does not exist, even in the weakest (locally concave, integrated) reading of (27), for any δ, P, c > 0 and δ₁ < 2c, … | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) |
+| N023 | solved | Centered maximal function: the lower bound ‖Mf‖_p ≥ (1+ε)‖f‖_p (Lerner's inequality) holds in ℝⁿ, n ≥ 3, for all 1 < p < n/(n−2), and for balls for no larger p | solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally … | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf) |
 | N024 | solved | Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function | answer: YES, the constant in the lower bound ‖Mf‖_p ≥ (p/(p−1))^{1/p} ‖f‖_p for the uncentered maximal function M is the best possible, on the line and, in every dimension n, for parallelepipeds with sides parallel to n fixed vectors; paper final | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) |
 | N029 | partial | Lower bounds for uncentered maximal functions - a dimension-free gain for every p, covering constant below 2, no growth for cubes | partial: for cubes the best constant cannot grow with the dimension: ε*(n,p,1) ≤ (p/(p−1))^(1/p) − 1 in every dimension and is non-increasing in n; if every union of lattice cubes admits a fractional cover by cubes that meet its complement with total volume … | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) |
 | N031 | solved | Matrix-weighted bounds for positive sparse operators | answer NO for every matrix size d ≥ 3: in the dyadic formulation of the source (its §5 uses dyadic A₂ and A∞) there are 3×3 weights with [W]^{dy}_{A₂} ≤ Q and sparse families S with ‖L_S ⊗ I_d‖ ≥ cQ^{3/2}, so the exponent 3/2 cannot be improved (built on a … | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) |
@@ -177,40 +178,46 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-10 problems are still open in the literature as of December 2026 and have no verified result here; 12 are partially solved by others; 27 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+10 problems are still open in the literature as of December 2026 and have no verified result here; 11 are partially solved by others; 27 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N010, N027, N050, N056, N088, N091, N160, N164, N183, N219
-- **Partially solved:** N017, N023, N026, N037, N049, N093, N157, N159, N188, N189, N193, N203
+- **Partially solved:** N017, N026, N037, N049, N093, N157, N159, N188, N189, N193, N203
 - **Unclear:** N015, N016, N019, N020, N021, N028, N038, N040, N046, N058, N086, N097, N098, N101, N106, N122, N150, N153, N158, N169, N197, N199, N200, N201, N202, N206, N212
 
 ## 4. What failed, or remains open after an attack
 
 These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified remark that does not change the status of N097 and N098. The attack records, including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.
 
+- `targets/bang-degree-2/`
 - `targets/barker-larman-planar-2/`
 - `targets/bergman-angular-mass-2/`
 - `targets/bumps-for-measures/`
 - `targets/cantor-sums-2/`
 - `targets/cantor-sums-measure/` — N190: Null sums C_a + λC_b for infinitely many non-integer Pisot pairs
-- `targets/centered-lerner-inequality/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/correlation-dimension-nonhomogeneous/`
+- `targets/disc-capacity-2/`
 - `targets/endotactic-planar/`
+- `targets/fiid-matching-exponential/`
 - `targets/fiid-matching-subexponential/`
 - `targets/fiid-three-colouring/`
 - `targets/flat-orthonormal-bases/`
 - `targets/gef-linear-statistics-2/`
 - `targets/gradient-curve-tail-2/`
 - `targets/homogeneous-czo-wolff/` — N056: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
+- `targets/jacobi-simon-counterpart-2/`
 - `targets/jlm-constants-2/`
 - `targets/landis-split-potentials/`
+- `targets/large-spaces-2/`
+- `targets/leja-complex-2/`
 - `targets/local-tb-unbuffered/`
 - `targets/nodal-count-small-potentials/`
 - `targets/nodal-variance-lower/`
 - `targets/p-harmonic-relaxation-2/`
 - `targets/poincare-cube-lp-2/`
 - `targets/polymer-factorization-poisson/`
+- `targets/quasiperiodic-halos/`
 - `targets/rademacher-exponent-2/`
 - `targets/reflectionless-square-function/`
 - `targets/riesz-square-function/`
@@ -220,10 +227,10 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/semi-one-sided-2/`
 - `targets/separated-bumps/`
 - `targets/skeleton-topology-2/`
-- `targets/smooth-backward-nonuniqueness/`
 - `targets/sqg-gradient-growth-2/`
 - `targets/two-weight-t1-corollaries/`
 - `targets/u-large-bessel/` — N139: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
+- `targets/weak-type-supersolution/`
 
 ## 5. Papers
 
@@ -257,11 +264,13 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The fifth Busemann–Petty problem: faces of solutions, and a positive answer for bodies of revolution in even dimensions](paper/busemann-petty-5/main.pdf) | N112 | 45 | final |
 | [The fifth and eighth Busemann–Petty problems and fixed points of the projection body operator for bodies of revolution](paper/busemann-petty-revolution/main.pdf) | N108, N112, N113 | 14 | final |
 | [Measures in the plane with vanishing principal-value Cauchy transform](paper/cauchy-pv-zero-density/main.pdf) | N054 | 20 | final |
+| [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) | N023 | 12 | in preparation |
 | [The Steiner point, the centroid and the boundary centroid of a convex body: sharp width bounds](paper/centers-mean-width/main.pdf) | N121 | 18 | final |
 | [Perimeters of central sections near the ball: local uniqueness, bodies of revolution, and non-convex examples](paper/central-section-perimeters/main.pdf) | N114, N115 | 18 | final |
 | [On γ-uniform L^∞ bounds for a Fokker–Planck flow arising in chemotaxis-enhanced reactions](paper/chemotaxis-bound/main.pdf) | N178, N179 | 72 | final |
 | [The factorization formula for continuum Brownian polymers in the sub-ballistic range](paper/continuous-factorization/main.pdf) | N215 | 12 | final |
 | [On the dimension dependence of convex body domination](paper/convex-body-domination/main.pdf) | N032 | 17 | final |
+| [Non-homogeneous self-similar measures whose convolutions lose correlation dimension](paper/correlation-dimension-nonhomogeneous/main.pdf) | — | 13 | in preparation |
 | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf) | N205, N207 | 18 | final |
 | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) | N033, N034 | 17 | final |
 | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | N161 | 22 | final |

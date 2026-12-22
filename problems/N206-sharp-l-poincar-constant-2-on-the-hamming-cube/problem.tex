@@ -7,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -24,8 +25,8 @@
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: $L^1$ Poincar\'e inequality on the discrete cube).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: Duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930, DOI 10.19086/da.3113 \cite{INV}. Section~1, after Corollary~1.2, around eq.~(3), p.~2; repeated in Section~3.5.1, p.~12.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprints): yes, $\sqrt{2/\pi}$ is the sharp constant for real-valued functions; first proof by Tomar \cite{Tom}, independent proof of a stronger inequality by Han and Wang \cite{HW}, Corollary~6.1 (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{Tom,HW}; the proof was checked independently twice by this project.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -54,27 +55,83 @@ i.e.\ $T_1=\sqrt{2/\pi}$, $C=\sqrt{\pi/2}$.
 \noindent The constant cannot be improved: the sharp Gaussian inequality $\int|f-\int f\,d\gamma|\,d\gamma\le\sqrt{\pi/2}\int|\nabla f|\,d\gamma$ (eq.~(48) of \cite{INV}) follows from the cube inequality by the central limit theorem.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{Before the solution}
 \begin{itemize}
-\item \textbf{What is claimed, and by whom.}
-\begin{itemize}
-\item Tomar \cite{Tom}, a self-archived preprint (21 Oct 2026), proves that the optimal constant is $C=\sqrt{\pi/2}$. It comes with a public Lean~4 development (tag v3), whose README states that the main theorems use only the standard axioms and contain no \texttt{sorry}.
-\item B.-X.~Han and Y.-H.~Wang \cite{HW} (6 Nov 2026; AI tools acknowledged) give an independent proof via a Beckmann-boundary relaxation and a Fourier positivity principle: ``the optimal dimension-free constant in the classical L1-Poincar\'e inequality on the Hamming cube is $\sqrt{\pi/2}$, answering a question of Ivanisvili et al.''
+\item \emph{Bounds for $C=1/T_1$.} $C\le\pi/2$, i.e.\ $T_1\ge2/\pi$ (Ben-Efraim--Lust-Piquard \cite{BELP}, eq.~(3) above); $C<\pi/2$ (Ivanisvili--Li--van Handel--Volberg \cite{ILHV}); $C\le\pi/2-0.00013$ (Ivanisvili--Stone \cite{IS}). Talagrand \cite{Tal}: $T_p>0$ for all $p\ge1$. Theorem~1.1 of \cite{INV} gives nothing at $p=1$, since $s_{p'}\to0$.
+\item \emph{Boolean functions.} For $\{0,1\}$-valued $f$ the inequality holds with the constant $1$ in place of $\sqrt{2/\pi}$ (Durcik--Ivanisvili--Roos--Xie \cite{DIRX}). Before the solution they wrote (February 2026): ``it is still open to determine the sharp constant in this inequality for real-valued $f$''.
 \end{itemize}
-\item \textbf{Why it is not counted as solved.} Neither proof is refereed, and there is no refereed human-readable proof yet. The online table of optimization constants maintained by T.~Tao and collaborators \cite{Tao} (entry 11a, consulted 6 Dec 2026) lists $\sqrt{\pi/2}$ as an unverified claim. It records the verified bounds $\sqrt{\pi/2}\le C\le\pi/2-0.00013$, the upper bound being due to Ivanisvili--Stone \cite{IS}.
-\item \textbf{Earlier bounds.} $C\le\pi/2$, i.e.\ $T_1\ge2/\pi$ (Ben-Efraim--Lust-Piquard \cite{BELP}, eq.~(3) above); $C<\pi/2$ (Ivanisvili--Li--van Handel--Volberg \cite{ILHV}); $C\le\pi/2-0.00013$ \cite{IS}. Talagrand \cite{Tal}: $T_p>0$ for all $p\ge1$. Theorem~1.1 of \cite{INV} gives nothing at $p=1$, since $s_{p'}\to0$.
-\item \textbf{Most recent confirmation of openness (before the claims).} Durcik--Ivanisvili--Roos--Xie \cite{DIRX} (Feb 2026): ``it is still open to determine the sharp constant in this inequality for real-valued $f$''. They prove the sharp inequality for Boolean $f$.
-\item \textbf{What would settle the status.} Refereeing of \cite{Tom} or \cite{HW}, or an independent check of the Lean development and of the faithfulness of its formal statement.
+
+\subsection*{The solution}
+\begin{theorem*}[Tomar {\cite[Theorem~1.1]{Tom}}, October 2026; Han--Wang {\cite[Corollary~6.1, case $q=2$]{HW}}, 6~November 2026]
+For every $n\ge1$ and every $f:\{-1,1\}^n\to\R$,
+\[
+\E|f-\E f|\le\sqrt{\pi/2}\;\E|\nabla f| .
+\]
+\end{theorem*}
+\noindent In \cite{HW} the statement is: for $1\le q\le2$ the inequality $\|g-\mu(g)\|_{L^1(\mu)}\le2^{2/q-1}C_q\,\mathsf B_q(g)$ holds for all $g:\{-1,1\}^N\to\R$, and the constant is optimal uniformly over $N$. Here $\mu$ is the uniform measure, $C_2=\sqrt{\pi/2}$, and $\mathsf B_2(g)$ is the infimum of $\E|v|$ over all fields $v$ on the edges with the same divergence as the gradient of $g$; so $\mathsf B_2(g)\le\E|\nabla g|$. Han and Wang report that they found the argument independently and learned of an earlier online preprint later. The two proofs have the same main steps, which are combined here.
+
+\begin{proof}[Proof \textup{(condensed from \cite{HW} and \cite{Tom})}]
+Let $\Delta=\sum_j\partial_j$ and $P_t=e^{-t\Delta}$. Let $\beta_1(s),\dots,\beta_n(s)$ be independent, equal to $1$ with probability $s$ and to $0$ with probability $1-s$. For $u\in\R^n$ put
+\[
+\mathfrak B(u)=\int_0^1\E\Bigl|\sum_ju_j(\beta_j(s)-s)\Bigr|\frac{ds}s ;
+\]
+the expectation is at most $2s(1-s)\sum_j|u_j|$, so the integral is finite.
+
+\emph{Step 1: reduction} (a formula of \cite{IHV}). Let $|g|\le1$. Since $\partial_j^2=\partial_j$, $\E(f-\E f)g=\E\sum_j\partial_jf\int_0^\infty\partial_jP_tg\,dt$. Let $s=(1-e^{-t})/2$. Then $P_tg(x)=\E g(x\cdot(-1)^{\beta(s)})$ with coordinatewise signs, and changing the sign of $x_j$ replaces $\beta_j$ by $1-\beta_j$. Comparing probabilities one gets
+\[
+\partial_jP_tg(x)=-\frac{e^{-t}}{2s(1-s)}\,\E\bigl[g(x\cdot(-1)^{\beta(s)})(\beta_j(s)-s)\bigr].
+\]
+As $ds=\frac12e^{-t}dt$, $\frac1{s(1-s)}=\frac1s+\frac1{1-s}$, and $\beta_j(1-s)-(1-s)$ has the law of $-(\beta_j(s)-s)$, it follows that
+\begin{equation*}\tag{4}
+\Bigl|\sum_ju_j\int_0^\infty\partial_jP_tg(x)\,dt\Bigr|\le\mathfrak B(u)\qquad(x\in\{-1,1\}^n,\ u\in\R^n),
+\end{equation*}
+and with $u=\nabla f(x)$ that $\E|f-\E f|\le\E\,\mathfrak B(\nabla f)$. It remains to prove $\mathfrak B(u)\le\sqrt{\pi/2}\,|u|$.
+
+\emph{Step 2: $\mathfrak B(u)\le\mathfrak B(|u_1|,\dots,|u_n|)$.} Write $\sum_ju_j(\beta_j-s)=X-Y$, where $X$ and $Y$ are the sums over $u_j>0$ and over $u_j<0$ with coefficients $|u_j|$. They are independent. From $\E|Z|=\frac2\pi\int_0^\infty(1-\E\cos rZ)\frac{dr}{r^2}$ and $\cos(\alpha-\beta)-\cos(\alpha+\beta)=2\sin\alpha\sin\beta$,
+\[
+\mathfrak B(|u_1|,\dots,|u_n|)-\mathfrak B(u)=\frac4\pi\int_0^\infty\Bigl(\int_0^1\E\sin(rX)\,\E\sin(rY)\,\frac{ds}s\Bigr)\frac{dr}{r^2};
+\]
+Fubini's theorem applies because $|\E\sin rX|=|\E(\sin rX-rX)|\le\min\{1,\frac12r^2s|u|^2\}$. The inner integral is nonnegative for every $r>0$. Indeed, for $v>0$ the function $s\mapsto\E e^{irv(\beta(s)-s)}$ takes the value $1$ at $s=0$ and at $s=1$, and its Fourier coefficients on $[0,1]$ are $\bigl(\frac{\sin(rv/2)}{\pi k+rv/2}\bigr)^2\ge0$, $k\in\Z$. As a sequence in $k$ this is the sum of a symmetric unimodal sequence and a nonnegative sequence supported on $k<0$. The coefficients $p(k)$ of $s\mapsto\E e^{irX}$ are the convolution of these sequences over the coordinates with $u_j>0$. Expand it and use that symmetric unimodal sequences on $\Z$ are closed under convolution: this gives $p(k)\le p(-k)$ for $k\ge1$. So $\E\sin(rX)=\sum_{k\ge1}(p(k)-p(-k))\sin(2\pi ks)$ has only nonpositive coefficients. The same holds for $Y$. Finally $\int_0^1\sin(2\pi ks)\sin(2\pi ls)\frac{ds}s=\frac12\int_{2\pi|k-l|}^{2\pi(k+l)}\frac{1-\cos\rho}\rho\,d\rho\ge0$.
+
+\emph{Step 3: a formula for $u_j\ge0$,}
+\begin{equation*}\tag{5}
+\mathfrak B(u)=\int_0^\infty\Bigl(1-\prod_j(1+u_js)e^{-u_js}\Bigr)\frac{ds}{s^2}.
+\end{equation*}
+Let $\sum_ju_j=1$, $X_s=\sum_ju_j\beta_j(s)-s$, $u_A=\sum_{j\in A}u_j$. By the symmetry $s\leftrightarrow1-s$ and $\E X_s=0$, $\mathfrak B(u)=\int_0^1\E[X_s\mathbf 1_{X_s>0}]\frac{ds}{s(1-s)}$. Since $\E[(\beta_i-s)\psi(\beta_i)]=s(1-s)(\psi(1)-\psi(0))$,
+\begin{align*}
+\mathfrak B(u)&=\sum_iu_i\int_0^1\P\Bigl(\sum_{j\ne i}u_j\beta_j(s)\le s<\sum_{j\ne i}u_j\beta_j(s)+u_i\Bigr)ds\\
+&=\sum_iu_i\int_0^{u_i}\sum_{A\not\ni i}(s+u_A)^{|A|}(1-s-u_A)^{n-1-|A|}\,ds .
+\end{align*}
+By an identity of Hurwitz \cite{Hu} the last sum is $\sum_{A\not\ni i}|A|!\prod_{j\in A}u_j=\int_0^\infty e^{-\sigma}\prod_{j\ne i}(1+u_j\sigma)\,d\sigma$ for every~$s$. So $\mathfrak B(u)=\int_0^\infty\sum_iu_i^2e^{-\sigma}\prod_{j\ne i}(1+u_j\sigma)\,d\sigma$. The integrand is $-\Pi'(\sigma)/\sigma$ with $\Pi(\sigma)=\prod_j(1+u_j\sigma)e^{-u_j\sigma}$, and an integration by parts gives (5).
+
+\emph{Step 4.} Since $(1+x)e^{-x}\ge e^{-x^2/2}$ for $x\ge0$, (5) gives $\mathfrak B(u)\le\int_0^\infty(1-e^{-s^2|u|^2/2})\frac{ds}{s^2}=\sqrt{\pi/2}\,|u|$ for $u_j\ge0$, and by Step~2 for all $u\in\R^n$.
+\end{proof}
+
+\noindent Optimality: see the remark after the conjecture; with $f=\tanh\bigl(an^{-1/2}\sum_jx_j\bigr)$, $n\to\infty$ and then $a\to\infty$, the ratio of the two sides tends to $1$.
+
+\smallskip
+\noindent\emph{Why this counts as solved.} Both papers are unrefereed preprints (automated assistance disclosed by the authors). The proof is complete and elementary; it was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/recheck/second\_check\_N206.md}, with proofs of the identity of Hurwitz and of the statement on unimodal sequences). A public machine-checked formalization of the theorem, by a slightly different route \cite{Tom}, exists; it was rebuilt in the second check, but the status does not rest on it. No objection was found (December 2026); Fu and Gao \cite{FG} quote the result. The status should be revisited if a critique appears. The curator of this collection is a co-author of the source \cite{INV} and of \cite{ILHV,IS,DIRX,IHV}, and is not an author of \cite{Tom} or \cite{HW}.
+
+\smallskip
+\noindent\emph{Remarks.}
+\begin{itemize}
+\item[(i)] By (4), $|\nabla\Delta^{-1}(g-\E g)|\le\sqrt{\pi/2}\,\|g\|_\infty$ at every point, for real $g$. This is the dual form of the inequality; it is used for $1<p<\frac43$ on the sheet of N207.
+\item[(ii)] For fixed $n$ the same method gives a constant $c_n<\sqrt{\pi/2}$ \cite[Theorem~1.1]{Tom}.
+\item[(iii)] Not part of this problem, and open: the sharp constant for complex-valued $f$. It lies between $\sqrt{\pi/2}$ and $\pi^{3/2}/4$ \cite[Remark~5.1]{Tom}; Step~2 uses real coefficients.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{Tom,HW}; the contribution of this project is the two independent checks of the proof.
 
-\begin{thebibliography}{99}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{INV} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Square functions and the Hamming cube: duality}, Discrete Analysis 2018, Paper No.~1, 18~pp.; arXiv:1706.01930.
 \bibitem{BELP} L.~Ben-Efraim, F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab.\ Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
-\bibitem{Tom} Tomar, \emph{The L1 Poincar\'e constant of the Hamming cube}, preprint (21 Oct 2026), DOI 10.5281/zenodo.23524863.
-\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, arXiv:2611.09620 (6 Nov 2026).
-\bibitem{Tao} T.~Tao et al., online table of optimization constants, entry 11a (consulted 6 Dec 2026).
+\bibitem{Tom} T.~S.~Tomar, \emph{The $L^1$ Poincar\'e constant of the Hamming cube}, preprint, October 2026, DOI 10.5281/zenodo.23524863 (all versions); not refereed; automated assistance disclosed by the author.
+\bibitem{HW} B.-X.~Han, Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, preprint, arXiv:2611.09620 (version~1, 6~November 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{IHV} P.~Ivanisvili, R.~van Handel, A.~Volberg, \emph{Rademacher type and Enflo type coincide}, Ann.\ of Math.\ (2) \textbf{192} (2020), no.~2, 665--678.
+\bibitem{Hu} A.~Hurwitz, \emph{\"Uber Abel's Verallgemeinerung der binomischen Formel}, Acta Math.\ \textbf{26} (1902), 199--203.
+\bibitem{FG} J.~Fu, L.~Gao, \emph{Dimension-free vector-valued $L_1$-Poincar\'e inequalities via the semigroup method}, arXiv:2612.30314 (2026).
 \bibitem{IS} P.~Ivanisvili, Y.~Stone, \emph{Sharpening the gap between $L^1$ and $L^2$ norms}, arXiv:2407.04835 (2024).
 \bibitem{ILHV} P.~Ivanisvili, D.~Li, R.~van Handel, A.~Volberg, \emph{Improving constant in end-point Poincar\'e inequality on Hamming cube}, arXiv:1811.05584.
 \bibitem{Tal} M.~Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity}, Geom.\ Funct.\ Anal.\ \textbf{3} (1993), no.~3, 295--314.

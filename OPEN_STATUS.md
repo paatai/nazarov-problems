@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 46, SOLVED: 53 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -154,7 +154,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogu
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
 | P085-Q1 | Hofmann's local Tb problem without buffering, super-duality range | PARTIALLY SOLVED | — |
-| P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | — |
+| P089-Q1 | Lerner's inequality for the centered maximal function (\(n=1\), \(n=2\), and \(n\ge3\) with \(1<p<n/(n-2)\)) | PARTIALLY SOLVED | N023: answered |
 | P092-Q2 | / P104-Q1: Classification of reflectionless measures for the \(s\)-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | P099-Q2 | does allowing multipliers \(/\varepsilon_J/\le1\) instead of \(\pm1\) change the weighted weak-type norm? | PARTIALLY SOLVED | — |
 | P100-Q1 | Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$ | PARTIALLY SOLVED | — |
@@ -2389,6 +2389,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogu
 - Best known results now: \(c\log n/n\le\mathrm{Fav}(\mathcal K_n)\le Cn^{-0.2500912}\). The upper bound is Lean-verified and unrefereed; the best refereed exponent is \(1/6-\delta\).
 - Searches done: OpenAlex citing P052 (42; all 2024–2026 items opened); OpenAlex full text "four-corner Cantor set" (103); zbMATH "Favard length four corner Cantor" (10) and "Improved Power Laws Favard Length" (1, preprint); WebSearch (Favard length / four-corner Cantor / exponent 2026 / Lean formalization); a public code repository (FavardLength repository); 2026-12-06.
 - Attack assessment: precision=precise; tractability=low; key difficulty=Fourier small-value and large-value combinatorics stall near exponent \(1/4\), and a better lower bound needs new geometry; suggested angle=mine the Lean-verified argument past \(1/4\) for a further gain, or improve Bateman–Volberg's \(\log n\) factor.
+- 2026-12-21: **exponent settled; status word stays UNCLEAR.** C. Marshall, I. Uriarte-Tuero, "The Favard length of the four-corner Cantor set", arXiv:2612.32861v1 (20 Dec 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1.1: \(\mathrm{Fav}(\mathcal K_n)\le C(\log(n+2))^A/n\). With Bateman–Volberg: \(\mathrm{Fav}(\mathcal K_n)=n^{-1+o(1)}\), so \(p=1\). Complete proof checked line by line by two readers of this project, no gap (`catalog/recheck/sweep2_A.md`, block N040; `catalog/recheck/second_check_N040.md`). Open: the exact order between \(\log n/n\) and \((\log n)^A/n\); the claim \(\log n/n\) of Peng–Tang–Zheng is unrefereed and not checked here, therefore UNCLEAR and not PARTIALLY SOLVED. The line "Best known results now" above is superseded.
 
 ### P052-Q2: Does \(\mathrm{Fav}(\mathcal K_n)\) decay like \(n^{-1}\)?
 - Statement: is \(\mathrm{Fav}(\mathcal K_n)\le C/n\)?
@@ -2416,6 +2417,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogu
 - Best known results now: exponent \(0.2500912\) (Lean-verified).
 - Searches done: WebSearch and a public code repository for Favard length Lean formalizations past 1/4; local Lean build; 2026-12-06.
 - Attack assessment: precision=precise; tractability=n/a (closed). Useful for the project as a verified base for pushing the exponent further.
+- 2026-12-21: **SOLVED (preprint).** C. Marshall, I. Uriarte-Tuero, "The Favard length of the four-corner Cantor set", arXiv:2612.32861v1 (20 Dec 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1.1: \(\mathrm{Fav}(\mathcal K_n)\le C(\log(n+2))^A/n\) for all \(n\ge1\), so every exponent \(p<1\) is admissible. Complete proof checked independently twice, line by line, no gap (`catalog/recheck/sweep2_A.md`, block N040; `catalog/recheck/second_check_N040.md`). The proof does not rest on a formalization or on a computation.
 
 ### P053-Q1 / P083-Q1 / P097-Q1 / P104-Q2 / P108-Q1 / P110-Q2 / P111-Q1: Mateu–Prat–Verdera conjecture for non-integer \(s\)
 - Statement: common core. For \(d\ge3\), \(s\in(1,d-1)\setminus\mathbb Z\) and non-atomic \(\mu\) with \(R^s_\mu\) bounded on \(L^2(\mu)\), show \(\int_Q\int_0^\infty(\mu(Q\cap B(x,r))/r^s)^2\frac{dr}{r}d\mu\le C\mu(Q)\) for all cubes \(Q\). Equivalently, \(\gamma_{s,+}\lesssim C_{\frac23(d-s),\frac32}\).
@@ -2551,6 +2553,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogu
   - Keyword scan of the AI-preprint repository index (one family on the entropy-rate dimension formula).
 - Attack assessment: precision=semi (the paper leaves the non-resonance hypothesis implicit); tractability in a 2-day intense effort=low; key difficulty=Shmerkin's L^q inverse theorem iterates convolutions of a single-ratio (homogeneous) structure;
   suggested angle=run Shmerkin's L^q-flattening along a common scale sequence for non-homogeneous IFSs (random-walk scenery), starting with q = 2.
+- 2026-12-21: **answered by this project for the correlation dimension: NO** (sheet N188, `targets/correlation-dimension-nonhomogeneous/AUDIT.md`; hostile audit and blind reconstruction VALID). The identity can fail under the condition of the statement (log|λ_i|/log|λ′_j| ∉ ℚ for some i, j), and also if log|λ_i|/log|λ′_j| ∉ ℚ for all i, j; in both cases already for λ = 1 and normalized Hausdorff measures on strongly separated self-similar sets. For every q > 1 the L^q identity fails for suitable weights. All examples contain an exact relation ∏λ_i^{n_i} = ∏(λ′_j)^{m_j}; for systems without such a relation the question stays open. The literature status stays PARTIALLY SOLVED. Missing above: P. Shmerkin, S. Usuki, "Markov-driven self-similar measures and non-homogeneous slicing", arXiv:2611.00962v1 (31 Oct 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1.1: the L^q identity for all q > 1, all λ ≠ 0 and arbitrary weights, for non-homogeneous systems with the open set condition and a Diophantine condition that excludes all exact relations. So the lines "Status" and "Best known results now" above are superseded for the L^q version. No source states that the identity fails (full texts of 399 arXiv works that cite the source or related papers).
 
 ### P058-Q2: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
 - Statement: For 0 < a, b < 1/2 with log 2/log(1/a) + log 2/log(1/b) > 1 and log b/log a ∉ ℚ, is the convolution μ_a ∗ μ_b (λ = 1) of the Cantor–Lebesgue measures absolutely continuous?
@@ -3481,6 +3484,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogu
   - All on 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium; key difficulty=near the endpoint the extremal candidates are truncated Newtonian potentials, so one needs a quantitative "almost superharmonic implies \(|x|^{2-n}\) tails" statement with a power-type (not logarithmic) gain;
   suggested angle=for balls and \(n=3\), show \(\|M_0f-f\|_p\gtrsim\|f\|_p\) by comparing \(f\) with its least superharmonic majorant (Riesz decomposition). The tail \(|x|^{2-n}\notin L^p\) gives a power gap for \(p<n/(n-2)\).
+- 2026-12-21: **settled by this project** (sheet N023; hostile audit and blind reconstruction VALID, `targets/centered-lerner-inequality/AUDIT.md`). For \(n\ge3\), \(1<p<n/(n-2)\) and every centrally symmetric convex body \(K\): \(\|f\|_p\le C(n,p)\|M_0f-f\|_p\) for all \(0\le f\in L^p\), with \(C\) independent of \(K\); the same proof gives \(n=1,2\), \(1<p<\infty\). So for balls the inequality holds if and only if \(n\le2\) or \(p<n/(n-2)\). The literature status stays PARTIALLY SOLVED (\(n=1,2\): Zbarsky, Pérez Lázaro); searches of 2026-12-21 found nothing for \(n\ge3\) beyond \(p\) near 1 (one more citing work: J. Wu, arXiv:2612.32660, 19 Dec 2026, in passing). Not on the list above: J. Martín, J. Soria, Ann. Acad. Sci. Fenn. Math. 31 (2006) 39–46, arXiv:math/0409017 (fixed points in rearrangement invariant spaces). Open: \(p_0(K)\) for \(n\ge3\) and bodies other than ellipsoids.
+- Our progress (verified, from `problems.yaml`): N023 — answered; see [sheet](problems/N023-lerner-s-inequality-for-the-centered-maximal-fun/problem.pdf), `targets/centered-lerner-inequality/AUDIT.md`.
 
 ### P089-Q2 / P107-Q2: is \((p/(p-1))^{1/p}\) sharp for the uncentered maximal function on \(\mathbb R\) and over parallelepipeds?
 - Statement: is \(\inf_{0\le f\ne0}\|M_{\mathcal Q}f\|_p^p/\|f\|_p^p=p/(p-1)\)? Here \(\mathcal Q\) is the family of all intervals on \(\mathbb R\), or, in \(\mathbb R^n\), of all parallelepipeds with sides parallel to \(n\) fixed independent vectors (the strong maximal function after a linear change of variables).
@@ -3863,6 +3868,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogu
   - All on 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=every known lower-bound proof goes through a covering lemma with exponential overlap, while known dimension-free maximal estimates are upper bounds;
   suggested angle=numerically evaluate \(\|M_uf\|_p/\|f\|_p\) for radial test functions (Gaussians, ball indicators, truncated powers) for the uncentered ball operator as \(n\) grows. This decides between exponential decay and a dimension-free bound before attempting a proof.
+- 2026-12-21: consequence of the theorem under P089-Q1 for part (b): for \(n\ge3\), \(1<p<n/(n-2)\) and every \(K\), \(\varepsilon(n,p,\lambda)\ge\varepsilon(n,p,0)\ge c(n,p)>0\) for all \(\lambda\in[0,1]\), because \(M_\lambda\ge M_0\); so there is no decay as \(\lambda\to0\) in this range (sheet N029, item (v)). For balls and \(p\ge n/(n-2)\) a quantitative lower bound as \(\lambda\to0\) is still missing.
 - Our progress (verified, from `problems.yaml`): N029 — partial; see [sheet](problems/N029-the-true-dependence-of-a-n-p-1-on-the-dimension/problem.pdf), `targets/uncentered-maximal-dimension/AUDIT.md`.
 
 ### P108-Q2: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?
@@ -4495,6 +4501,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 151 catalogu
   - For positive $A$ and constant $M$, $K=A^{-1/2}(I-M)A^{-1/2}$ has numerical range in the sector $|\arg z|\le\arctan\frac13$, so $-K$ generates an analytic, injective semigroup, which gives backward uniqueness.
   - For $C^\infty$ $\mathcal G$, the derivative $M'(t)$ is bounded on compact subsets of $(0,\infty)$, whereas the cascade mechanism of P134-Q3 needs $\|M'\|\sim L^2/\alpha_n\to\infty$. This suggests the answer is "yes".
   - So try log-convexity for sectorial forms with bounded $M'$.
+- Addition of 2026-12-21: answered by this project, **in the negative** (sheet N181, `targets/smooth-backward-nonuniqueness/AUDIT.md`; hostile audit and blind reconstruction passed): for every $\gamma\in(0,\frac14]$ and every $s>1$ there are a compact, injective, positive self-adjoint $A$ and $\mathcal G$ with (1.2), $\sup\|D\mathcal G\|\le\gamma$, of Gevrey order $s$, and two bounded $C^\infty$ solutions that coincide for $t\ge t_*$ and differ at every $t<t_*$. So the expectation "yes" in the assessment above was wrong: a bounded $M'(t)$ does not help if $M(t)$ is not self-adjoint. The status in the literature stays STILL OPEN (no citing works found on 2026-12-21). Literature missing above: J.-L. Lions, B. Malgrange, Math. Scand. 8 (1960), 277–286, Problem 3.4 (the linear version, for coercive non-symmetric forms smooth in $t$; also answered in the negative by the same examples; recalled in J. Johnsen, arXiv:1912.09372, Remark 11, and close to Problem 27 of arXiv:2410.00416); A. Pliś, J. Math. Mech. 9 (1960), 557–562, and Comm. Pure Appl. Math. 14 (1961), 599–617 (the mechanism, for elliptic equations). Positive results of this project, on the same sheet: analytic and quasi-analytic $\mathcal G$. Open: the bilinear model with solutions that are not small.
 - Our progress (verified, from `problems.yaml`): N181 — partial; see [sheet](problems/N181-backward-uniqueness-for-ax-x-g-x-under-the-smoot/problem.pdf), `targets/smooth-backward-uniqueness/AUDIT.md`.
 
 ### P134-Q3: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?

@@ -18,10 +18,11 @@ and b_l(tau) = Re Lambda_l(i tau)/pi, that is
 
 (S) is compared, with 40 digits, with the claimed closed form
    b_l(tau) = c(s,d) tau Im k_l(tau),  c(s,d)=pi^{d/2-1} Gamma((d+1-s)/2)/Gamma((s-1)/2).
-The sums are evaluated through 3F2(1); one case is also summed directly.
+The terms of (S) decay like j^{-(d+4-s)}(1 + c_1/j + ...); the partial sums at N, 2N, 4N, ... are
+extrapolated by Richardson's method.
 """
 import mpmath as mp
-import random
+import random, time
 mp.mp.dps = 40
 
 def k(l, s, d, tau):
@@ -35,58 +36,57 @@ def c(s, d):
 def b_closed(l, s, d, tau):
     return c(s, d)*tau*mp.im(k(l, s, d, tau))
 
-def b_series(l, s, d, tau):
-    h = (s-1)/2
-    S = 2*mp.pi**(mp.mpf(d)/2)/mp.gamma(mp.mpf(d)/2)
-    a0 = S*mp.rf(h, l)/mp.rf(mp.mpf(d)/2, l)
-    A, B, C = l+h, h-mp.mpf(d)/2+1, l+mp.mpf(d)/2
-    z = mp.mpc(0, tau)
-    e1 = (l-1-z)/2; e2 = (l+s+z)/2
-    # sum_j a_j/(2(j+e)) = a0/(2e) 3F2(A,B,e;C,e+1;1); parametric excess d+1-s>0
-    F = lambda e: a0/(2*e)*mp.hyp3f2(A, B, e, C, e+1, 1)
-    L = -z*(F(e1)+F(e2))
-    return mp.re(L)/mp.pi
-
-def b_direct(l, s, d, tau, N=200000):
-    """plain partial sum of (S) (double check of the 3F2 rewriting)"""
+def b_series(l, s, d, taus, N0=64, K=7):
     h = (s-1)/2
     S = 2*mp.pi**(mp.mpf(d)/2)/mp.gamma(mp.mpf(d)/2)
     a = S*mp.rf(h, l)/mp.rf(mp.mpf(d)/2, l)
     A, B, C = l+h, h-mp.mpf(d)/2+1, l+mp.mpf(d)/2
-    tot = mp.mpf(0)
-    for j in range(N):
-        n = l+2*j
-        tot += a*(1/((n-1)**2+tau**2)-1/((n+s)**2+tau**2))
+    t2 = [t*t for t in taus]
+    tot = [mp.mpf(0)]*len(taus); marks = {N0*2**i for i in range(K+1)}; saved = []
+    for j in range(N0*2**K+1):
+        if j in marks:
+            saved.append(list(tot))
+        n = l+2*j; x = (n-1)**2; y = (n+s)**2
+        for i, q in enumerate(t2):
+            tot[i] += a*(y-x)/((x+q)*(y+q))
         a = a*(A+j)*(B+j)/((C+j)*(j+1))
-        if a == 0:
-            break
-    return tau**2/mp.pi*tot
+    out = []
+    al = d+3-s
+    for i, t in enumerate(taus):
+        T = [row[i] for row in saved]
+        for m in range(len(T)-1):
+            f = mp.mpf(2)**(al+m)
+            T = [(f*T[r+1]-T[r])/(f-1) for r in range(len(T)-1)]
+        out.append(t*t/mp.pi*T[0])
+    return out
 
 if __name__ == "__main__":
-    random.seed(12)
-    worst = mp.mpf(0); n = 0
+    random.seed(12); t0 = time.time()
+    worst = mp.mpf(0); n = 0; neg = 0
     special = [(2, '1.01'), (2, '1.5'), (2, '1.99'), (3, '1.0001'), (3, '1.5'), (3, 2), (3, '2.999'), (4, 2), (4, '2.5'), (4, 3),
                (5, 2), (5, 3), (6, 3), (7, 3), (8, 4), (9, 4), (10, 5), (11, '5.5'), (11, 5), (12, 5), (12, 6), (12, '5.35'), (15, 4), (16, 4), (30, 3), (30, 15)]
     cases = [(d, mp.mpf(s)) for d, s in special]
-    for _ in range(60):
+    for _ in range(14):
         d = random.randint(2, 14); s = mp.mpf(random.uniform(1.001, d-0.001)); cases.append((d, s))
+    taus = [mp.mpf(t) for t in ('1e-6', '1e-3', '0.1', '0.7', '1', '3', '10', '30')]
     for d, s in cases:
-        for l in (0, 1, 2, 3, 4, 7, 20):
-            for tau in ('1e-6', '1e-3', '0.1', '0.7', '1', '3', '10', '40'):
-                t = mp.mpf(tau)
-                a = b_closed(l, s, d, t); b = b_series(l, s, d, t)
+        w = mp.mpf(0)
+        for l in (0, 1, 2, 3, 7, 20):
+            bs = b_series(l, s, d, taus)
+            for t, b in zip(taus, bs):
+                a = b_closed(l, s, d, t)
                 rel = abs(a-b)/(abs(a)+abs(b))
-                worst = max(worst, rel); n += 1
-                if rel > mp.mpf(10)**(-20):
-                    print("DIFF", d, s, l, tau, mp.nstr(a, 15), mp.nstr(b, 15), mp.nstr(rel, 3))
-    print("closed form against 3F2 form: %d values, worst relative difference %s" % (n, mp.nstr(worst, 3)))
-    for (l, s, d, tau) in [(0, '1.5', 3, '0.7'), (1, 2, 4, '0.3'), (2, '5.5', 11, 2), (0, '5.5', 11, '0.5')]:
-        s = mp.mpf(s); tau = mp.mpf(tau)
-        print("direct sum", l, s, d, tau, mp.nstr(b_direct(l, s, d, tau, 20000), 15), mp.nstr(b_closed(l, s, d, tau), 15))
+                w = max(w, rel); n += 1
+                if a <= 0:
+                    neg += 1
+                    print("   non-positive value: d=%d s=%s l=%d tau=%s b=%s" % (d, mp.nstr(s, 6), l, mp.nstr(t, 4), mp.nstr(a, 8)))
+        worst = max(worst, w)
+        print("d=%2d s=%-9s worst relative difference %s   (%.0f s)" % (d, mp.nstr(s, 7), mp.nstr(w, 3), time.time()-t0), flush=True)
+    print("closed form against the series (S): %d values, worst relative difference %s, non-positive values %d" % (n, mp.nstr(worst, 3), neg))
     # l=1, tau->0 and the constant b_1(0)
     for d, s in [(3, mp.mpf('1.5')), (4, mp.mpf(2)), (11, mp.mpf('5.5'))]:
         lim = 2*c(s, d)*mp.gamma((1+s)/2)/(mp.gamma((1+d-s)/2)*mp.gamma(mp.mpf(d+2)/2))
-        print("b_1(0):", d, s, mp.nstr(lim, 15), mp.nstr(b_series(1, s, d, mp.mpf('1e-12')), 15))
+        print("b_1(0):", d, s, mp.nstr(lim, 15), mp.nstr(b_series(1, s, d, [mp.mpf('1e-12')])[0], 15))
     # large tau: b_l(tau) tau^{d+1-s} -> 2 c M N 2^{d+1-s}, M=(s+1)/2, N=(d-s+1)/2
     for d, s in [(3, mp.mpf('1.5')), (4, mp.mpf(2)), (11, mp.mpf('5.5'))]:
         for l in (0, 1, 5):

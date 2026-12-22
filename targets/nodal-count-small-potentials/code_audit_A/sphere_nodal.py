@@ -167,6 +167,7 @@ def eval_points(B, c, theta, phi):
 
 # ---------------------------------------------------------------- nodal domains
 CORNER_TO_AMPLITUDE = 100.0
+RESOLVED = 1e-10
 
 class DSU:
     def __init__(self, n):
@@ -244,7 +245,12 @@ def nodal_domains(f, north, south, tol=1e-9, want_labels=False, ctol=1e-7):
             d.union(lab[a_, kk], lab[a_ + 1, k_])
     roots = np.array([d.find(q) for q in range(1, kp + kn + 1)])
     D = len(np.unique(roots))
-    info = dict(cells=len(i), changed=changed, crossings=int(crossing.sum()), raw=kp + kn)
+    # domains on which |f| exceeds RESOLVED * max|f| somewhere (the others lie in a region where f is rounding noise)
+    mx = ndi.maximum(np.abs(f), lab, np.arange(1, kp + kn + 1))
+    res = np.zeros(kp + kn + 1); np.maximum.at(res, roots, mx)
+    small = float(np.mean((np.abs(f) < RESOLVED * scale) * np.sin((np.arange(Nt) + 0.5) * np.pi / Nt)[:, None]) * np.pi / 2)
+    info = dict(cells=len(i), changed=changed, crossings=int(crossing.sum()), raw=kp + kn,
+                resolved=int(np.sum(res > RESOLVED * scale)), unresolved_area=small)
     if want_labels:
         return D, info, lab, np.concatenate([[0], roots])
     return D, info

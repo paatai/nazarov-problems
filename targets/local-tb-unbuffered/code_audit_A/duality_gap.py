@@ -57,21 +57,18 @@ print("int f Tf   (numerical)     = %.8f" % val)
 print("(1/2) int n h(n) dn        = %.8f" % exact)
 print("int f T*f  = - int f Tf    = %.8f   -> the two sides of the duality step differ by %.8f" % (-val, 2 * val))
 
-# the same with the kernel truncated at |x-y|>delta: now the kernel is bounded, Fubini holds, and int f T_delta f = 0
-print("\ntruncated operator, kernel K 1_{|x-y|>delta} (bounded):  int f T_delta f  and  int |T_delta f - Tf|^r near 0")
-for delta in [1e-2, 1e-4, 1e-6]:
-    # work in log variables on a finite window: x = e^s, y = e^t ; |x-y|>delta
-    ds = 2e-3
-    s = np.arange(np.log(delta) - 6, 1.0, ds)
-    S, R = np.meshgrid(s, s, indexing="ij")
-    ker = h(S - R) * (np.abs(np.exp(S) - np.exp(R)) > delta) if len(s) < 6500 else None
-    if ker is None:
-        continue
-    Fs = F(s)
-    Tdf = ker @ Fs * ds                             # e^{s/2} T_delta f(e^s)
-    pairing = np.sum(Tdf * Fs) * ds
+# The same with the kernel truncated at |x-y|>delta: the kernel is bounded, Fubini holds, int f T_delta f = 0 for every delta,
+# but T_delta f does NOT stay bounded in L^r, r > 2, although Tf vanishes near 0.  So truncating T does not keep the testing
+# condition 1_Q T b_Q in L^{q'} (q' > 2), and the limit delta -> 0 cannot be used to save the duality step.
+print("\ntruncated operator (kernel K 1_{|x-y|>delta}, bounded):")
+for delta in [1e-2, 1e-3, 1e-4, 1e-5, 1e-6]:
+    ds = 4e-3
+    s = np.arange(np.log(delta) - 6, 1.0, ds)           # x = e^s
     x = np.exp(s)
-    near = s < -4
-    for r in (1.5, 3.0):
-        norm = (np.sum((np.abs(Tdf[near]) * np.exp(-s[near] / 2)) ** r * x[near]) * ds) ** (1 / r)
-        print("  delta=%.0e  int f T_delta f = %+.2e   ||T_delta f||_{L^%.1f(0,e^-4)} = %.3e" % (delta, pairing, r, norm))
+    ker = h(s[:, None] - s[None, :]) * (np.abs(x[:, None] - x[None, :]) > delta)
+    Fs = F(s)
+    Tdf = ker @ Fs * ds                                  # = x^{1/2} T_delta f(x)
+    near = s < -4                                        # there Tf = 0
+    nr = lambda r: (np.sum((np.abs(Tdf[near]) * x[near] ** -0.5) ** r * x[near]) * ds) ** (1 / r)
+    print("  delta=%.0e  int f T_delta f = %+.1e   ||T_delta f||_{L^1.5(0,e^-4)} = %.2e   ||T_delta f||_{L^4(0,e^-4)} = %.2e"
+          % (delta, np.sum(Tdf * Fs) * ds, nr(1.5), nr(4.0)))

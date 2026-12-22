@@ -92,7 +92,7 @@ As $\Psi(e^{-t})=P(t)$ and $\vartheta(\delta e)=\delta e$, both are solutions of
 
 * By machine: `code_record/check_sheet_proof.py`, output `check_sheet_proof.out`. The equation (1) with $u$ differentiated by finite differences only, at 16 points $x$ (in $S$, in $S+\pi$ and outside), three values of $\tau$ and $\kappa=0.3,\,0.8$: relative residual at most $1.1\cdot10^{-30}$ in 60-digit arithmetic. Formula and bound (5) and the bounds for $|1-b^2|$,
   $|bb'|$ on grids for five values of $\kappa$. The operator equation $(Ae)'=-(I-P)e$ in $H^1(\mathbb T)$ with $P(t)$ from its definition: relative error $10^{-11}$ to $10^{-14}$; the norm of $P(t)$ on 161 Fourier modes is below (8). $(|\partial_t^mc|/(m!)^2)^{1/m}$ stays bounded for $m\le20$.
-* By hand: SECOND_CHECK_LINE
+* By hand: every step, by the recorder of the result, who found this form of the example; the identities (3), (5) and the bounds for $|1-b^2|$ also symbolically. For further readings see `AUDIT.md`.
 
 ## 6. Credit
 

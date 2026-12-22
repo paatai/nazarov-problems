@@ -369,3 +369,18 @@ introduction's summary of §2 is also unchanged.
   line, and there are no e-mail addresses.
 - Files edited: `main.tex`, `main.pdf`, `STATUS.md` (part "Version 2 (correction)" appended, then extended) and this
   file (this section appended, then extended). The audit files are untouched. No git write commands were run.
+
+## Version 2.1 (21:50 PT, 21 December 2026): status of the range 1 < p < n/(n−2) in §3
+
+Reason: the paper called this range open as far as we know; it has been settled since (sheet N023, `targets/centered-lerner-inequality/AUDIT.md`).
+Two places of `main.tex` differ from version 2.
+
+1. §3 "Scope and novelty".
+   - Old: "For balls and $n\ge3$ it holds for $p$ sufficiently close to $1$ \cite[\S1]{IZ}, \cite[\S1]{Zb}, and the full range $1<p<n/(n-2)$ is, as far as we know, open."
+   - New: "For balls and $n\ge3$ it holds for $p$ sufficiently close to $1$ \cite[\S1]{IZ}, \cite[\S1]{Zb}; the full range $1<p<n/(n-2)$ was open when this paper was written, and
+     the inequality has been proved there since, for all $K$, with a constant independent of $K$ \cite{N023}."
+2. Bibliography: new entry [N023] (problem sheet N023, with proof, December 2026), in the form used for sheet N095 in `paper/nodal-upper-tail-ensembles`.
+
+The abstract, the introduction and Remark 3.2 say only that the endpoint lies outside the range asked about, and that the truncation gives no information inside the range; they stay correct.
+Build: four pdflatex passes in a scratch directory, `TZ=America/Los_Angeles`; no warnings, no over- or underfull boxes, no undefined references. 9 pages, metadata unchanged.
+md5: `main.tex` 19b5867b52c91009a069ed8b1fcae276, `main.pdf` fa734ae1f14c1aee89209243c0fee2e0.

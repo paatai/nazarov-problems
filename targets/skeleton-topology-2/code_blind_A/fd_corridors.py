@@ -157,8 +157,9 @@ def main():
 
     print("--- positive controls (interior critical points must be detected) ---")
     M = rects([(0, 5, 0, 1), (4, 5, 0, 5), (0, 5, 4, 5), (0, 1, 0, 5)], h)
-    M[c(4):c(4.25), c(2.4375):c(2.5625)] = False      # two-sided short neck in the corridor
-    M[c(4.75):, c(2.4375):c(2.5625)] = False          # opposite to the sink
+    M[c(4):c(4.25), c(2.25):c(2.75)] = False      # two-sided neck in the corridor
+    M[c(4.75):, c(2.25):c(2.75)] = False          # opposite to the sink
+    # the extremum found here, near (4.71, 2.42), is stable for h = 1/32, 1/64, 1/128
     report("annulus with a neck (not simply connected)", M, [(0, c(2.53), 1.)], h)
     M = rects([(0, 3, 0, 3)], h)
     report("square, two sinks", M, [(0, c(1.5), .5), (c(3) - 1, c(1.5), .5)], h)

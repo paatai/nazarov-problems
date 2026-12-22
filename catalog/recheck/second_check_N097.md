@@ -103,7 +103,12 @@ Remarks on the quantifiers.
 
 ## 7. Comparison with the first check
 
-To be added after reading `sweep2_C2.md`.
+Read after Sections 1–6 were written: `sweep2_C2.md`, block N097.
+
+- *Verdict:* identical (SOLVED (preprint), negative answer). The first reader went through §§2–4 and §6 line by line and §5 quickly; I read everything. No difference in any step.
+- *Numerics:* consistent. The first check has max|V|·log k/k² = 75, 23, 16 for k = 10¹², 10¹⁶, 10²⁴ with h = 0; here 74, 22, 14.3 for k = 10¹², 10²⁰, 10⁴⁰ with random h. Its bound |∇Re F|/(|F||β|) ≥ 0.65 is for h = 0; with random h the minimum is 0.50.
+- *Added here:* the test on the zeros of Re F, the lower bound in Lemma 5, the numerical decay of the product, the exterior-domain and "for every C" versions of the question, the table of related work.
+- *Added there:* nothing that changes this report.
 
 ## 8. Proposed text for the sheet
 

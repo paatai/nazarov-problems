@@ -114,7 +114,12 @@ Numbers are those of the PDF.
 
 ## 7. Comparison with the first check
 
-To be added after reading `sweep2_C2.md`.
+Read after Sections 1–6 were written: `sweep2_C2.md`, block N098.
+
+- *Verdict:* identical (SOLVED (preprint), negative answer; strong form false for every C, weak form false exactly for ε < 1/3 apart from the borderline constant). Every lemma was read there too; no difference in any step. The first check also names the conflict of interest.
+- *Difference in a citation:* the first check quotes the cylinder theorem of Filonov and Krymskii as Theorem 0.4. In arXiv:2311.14491v2 it is Theorem 0.1; Theorem 0.4 there is a theorem of Elton.
+- *Added there:* one more citing paper, S. Campagne, arXiv:2611.21874; I opened it ("the conjecture proved to be false in dimension ≥ 3. In recent work of Frank and Ivanisvili (2026), a counterexemple …").
+- *Added here:* the cosmetic fix in Lemma 10, the rebuild of the formal proof, the numerical test with its control, the relation to Davey–Jeznach.
 
 ## 8. Proposed text for the sheet
 

@@ -65,3 +65,12 @@
 - Build: four pdflatex passes in a scratch directory, with a clean log: no warnings, no over- or underfull boxes,
   and no undefined references or citations. [AP] and [SLP] resolve at all their citations. PDF metadata: Author
   "Curated by Paata Ivanisvili", Title unchanged, Creator and Producer empty.
+
+## Version 2.1 (status of the range 1 < p < n/(n−2) in §3)
+
+- 2026-12-21 21:50 PT: **Version 2.1 (one sentence only).** §3 "Scope and novelty" said that the full range 1 < p < n/(n−2) of Lerner's
+  inequality for the centered maximal function is, as far as we know, open. The inequality has been proved there since, for every centrally
+  symmetric convex body, with a constant independent of the body (sheet N023; `targets/centered-lerner-inequality/AUDIT.md`: hostile audit
+  and blind reconstruction VALID). The sentence now says so and cites the sheet as [N023] (one new bibliography entry). No theorem, proof or
+  number changed; the endpoint result, Proposition 3.1, is unchanged. Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+  `main.tex` md5 19b5867b52c91009a069ed8b1fcae276, `main.pdf` 9 pages, md5 fa734ae1f14c1aee89209243c0fee2e0; clean log. The paper stays FINAL.

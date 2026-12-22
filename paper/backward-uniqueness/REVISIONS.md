@@ -238,3 +238,13 @@ Version 2 received two independent audits: `AUDIT_paper_1_v2.md` (PASS WITH MINO
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 2, status revision (22:03 PT, 21 December 2026): status of the smooth case
+
+The question of [NZ, Section 5] for smooth nonlinearities under (1.2) has been answered since, in the negative (`targets/smooth-backward-nonuniqueness/AUDIT.md`; sheet N181). Exactly five lines of `main.tex` changed:
+- l. 44 (abstract): "to our knowledge, the smooth case remains open in general" → "the smooth case in general was open when this paper was written, and it has been answered since, in the negative (see the note in the last section)".
+- l. 145 (Section 1, "Smoothness"): "remains open in general, in particular for ..." → "was open when this paper was written; it has been shown since that it can fail, for a positive operator A and with DG not self-adjoint (see the note in Section 7.3)".
+- l. 845 (Remark 7.5, "Scope"): "A smooth counterexample, if one exists, would need a genuinely different geometry" → "needs ...; such counterexamples have been found since this paper was written"; "would moreover need" → "moreover needs".
+- l. 859 (Section 7.3, "The smooth case"): "To our knowledge, the question remains open in general" → "was open when this paper was written", followed by a dated note with the result (no proof; "will be given elsewhere"); at the end of the paragraph the answer (negative) to the linear question.
+- l. 861 (Section 7.3, "Intermediate regularity"): the answer (yes, even for G in C^∞); the remarks that follow concern the constructions of the paper.
+No statement, proof, number or reference of the paper changed. `main.tex` md5 b820b3207a46093390661d99afdd5633; `main.pdf` 21 pages, md5 078215fd57b7425607800d26d4ff2d9e; four runs, clean log.

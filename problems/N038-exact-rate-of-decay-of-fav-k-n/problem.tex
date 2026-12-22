@@ -28,10 +28,11 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; English transl.\ St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72, DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942; Abstract (p.~1) and \S1, Remarks after Theorem~1 (p.~3) \cite{NPV}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} UNCLEAR. Settled (preprint \cite{MUT26} and \cite{BV10}): the exponent is $p=1$, and $c\,\frac{\log n}n\le\operatorname{Fav}(\mathcal K_n)\le C\frac{(\log n)^A}n$. The exact order $\frac{\log n}n$ is only claimed \cite{PTZ26} (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -57,24 +58,31 @@ Find an explicit function $\phi$ with $c\,\phi(n)\le\operatorname{Fav}(\mathcal 
 \begin{itemize}
 \item \emph{Lower bounds.} $\operatorname{Fav}(\mathcal K_n)\ge c/n$ follows from Mattila \cite{Mat90} (as noted in \cite{NPV}). Bateman--Volberg \cite{BV10}: $\operatorname{Fav}(\mathcal K_n)\ge c\,\frac{\log n}{n}$; in particular the rate $n^{-1}$ of the random model is \emph{not} the rate for $\mathcal K_n$.
 \item \emph{Refereed upper bounds.} Peres--Solomyak \cite{PS}: $\operatorname{Fav}(\mathcal K_n)\le C\exp(-c\log_*n)$. Nazarov--Peres--Volberg \cite[Theorem~1]{NPV}: for every $\delta>0$ there is $C$ with $\operatorname{Fav}(\mathcal K_n)\le C\,n^{\delta-1/6}$ for all $n$. The authors remark that $1/6$ can be improved slightly by their methods but that decay faster than $O(n^{-1/4})$ ``would require new ideas'' (problem N040).
-\item \emph{Unrefereed upper bounds.} Marshall \cite{Mar25} (arXiv:2509.02882, latest version 2026) claims $\operatorname{Fav}(\mathcal K_n)\le C_u\,n^{-1/5+u}$ for every $u>0$; an earlier version claimed the exponent $1/4$, a claim since withdrawn. He writes: ``Anything beyond this 1/5 barrier would require either a significant reworking of the combinatorial arguments \dots\ or else another perspective''. A formal proof, machine-checked in Lean~4/Mathlib and produced with AI assistance, of $\operatorname{Fav}(\mathcal K_n)\le C\,n^{-156307/625000}=C\,n^{-0.2500912}$ was posted in a public code repository in September 2026 \cite{Lin26}; it has no refereed human-readable counterpart (see N040, status UNCLEAR).
-\item \emph{Claimed solution (why UNCLEAR).} Y.~Peng, H.~Tang, Z.~Zheng \cite{PTZ26} (preprint on the Hexagon server, v2 of 14~December 2026, 28~pp.)\ claim the exact asymptotics: $\operatorname{Fav}(\mathcal K_n)\sim\mathcal C\,\frac{\log n}{n}$ with $\mathcal C=\frac{18}{\pi}\sum_{j\ge0}8^{-j}(1+16^{-j}/4)^{-3/2}\approx4.90$, and $c\,\frac{\log n}{n}\le\operatorname{Fav}(\mathcal K_n)\le B\,\frac{\log n}{n}$ for all $n\ge2$ (Theorem~1.1). This would answer the question with $\phi(n)=\log n/n$, i.e.\ Bateman--Volberg's lower bound is sharp. The record declares a mix of human-written and AI-generated text, with generative AI tools used for the derivations, the finite certificates and a Lean~4 formalization, whose full clean build the repository guide lists as not yet verified. It is unrefereed and has not been checked independently (literature re-check of 21~December 2026). Under the project's policy for AI-assisted unrefereed claims it is not counted as a solution; hence the status UNCLEAR.
-\item \emph{Best known now:} $c\,\frac{\log n}{n}\le\operatorname{Fav}(\mathcal K_n)\le C_\delta\,n^{-1/6+\delta}$ in the refereed literature; the unrefereed human-written bound has exponent $1/5$, the Lean-verified claim $0.2500912$, and the AI-assisted claim \cite{PTZ26} gives the order $\log n/n$.
-\item \emph{Most recent confirmation of openness} (before the claim \cite{PTZ26}): Dabrowski's survey \cite{Dab26} (October 2026) asks ``What is the rate of decay of $\operatorname{Fav}(K_n)$? \dots'', reports that the upper bound was ``improved in a very recent preprint of Marshall to $\operatorname{Fav}(K_n)\lesssim_\varepsilon n^{-(1/5-\varepsilon)}$'', and says of $\log n/n$ that ``currently this is the best lower bound for $\operatorname{Fav}(K_n)$''. \L{}aba--McDonald--Taylor \cite{LMT26} (July 2026) also treat the rate as open.
+\item \emph{The exponent is $1$ (preprint).} Marshall and Uriarte-Tuero \cite[Theorem~1.1]{MUT26}, version~1 of 20~December 2026: there are absolute constants $A,C>0$ with $\operatorname{Fav}(\mathcal K_n)\le C(\log(n+2))^A/n$ for all $n\ge1$. (Their sets are the sets $\mathcal K_n$ above, scaled by the factor $\frac13$.) With the lower bound of \cite{BV10},
+\[
+c\,\frac{\log n}{n}\le\operatorname{Fav}(\mathcal K_n)\le C\,\frac{(\log n)^A}{n}\qquad(n\ge2),
+\]
+where $c$ and $C$ are absolute constants. So $\operatorname{Fav}(\mathcal K_n)=n^{-1+o(1)}$: the second part of the problem has the answer $p=1$. The preprint is not refereed (automated assistance disclosed by the authors). Its proof was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/recheck/sweep2\_A.md} and \texttt{catalog/recheck/second\_check\_N040.md}, 21~December 2026). An outline of the proof is on the sheet of problem N040. The authors do not optimize $A$.
+\item \emph{Claimed solution (why UNCLEAR).} Y.~Peng, H.~Tang, Z.~Zheng \cite{PTZ26} (preprint on the Hexagon server, version~2 of 14~December 2026, 28~pp.)\ claim the exact asymptotics: $\operatorname{Fav}(\mathcal K_n)\sim\mathcal C\,\frac{\log n}{n}$ with $\mathcal C=\frac{18}{\pi}\sum_{j\ge0}8^{-j}(1+16^{-j}/4)^{-3/2}\approx4.90$, and $c\,\frac{\log n}{n}\le\operatorname{Fav}(\mathcal K_n)\le B\,\frac{\log n}{n}$ for all $n\ge2$ (Theorem~1.1). This would answer the first part of the problem with $\phi(n)=\log n/n$: the lower bound of Bateman and Volberg would be sharp. The preprint is unrefereed; automated assistance is disclosed by the authors. The proof uses finite certificates found by computer, and according to the authors a clean build of the accompanying formal proof is not yet verified. It has not been checked by this project, and we know of no independent check. By the rules of this collection such a claim is not counted as a solution. So the status is UNCLEAR, although the exponent is settled. The authors of \cite{MUT26} state that their work is independent of \cite{PTZ26}.
+\item \emph{What stays open} (apart from this claim). The exact order of $\operatorname{Fav}(\mathcal K_n)$, between $\frac{\log n}n$ and $\frac{(\log n)^A}n$, that is, the power of the logarithm.
+\item \emph{Earlier upper bounds, now superseded} (unrefereed). Marshall \cite{Mar25}: $C_u\,n^{-1/5+u}$ for every $u>0$ (an earlier version claimed the exponent $1/4$, a claim since withdrawn). Lin \cite{Lin26}: a machine-checked proof of $C\,n^{-156307/625000}=C\,n^{-0.2500912}$ (September 2026), without a refereed human-readable counterpart.
+\item \emph{Most recent confirmation of openness} (before the two preprints of December 2026): Dabrowski's survey \cite{Dab26} (October 2026) asks ``What is the rate of decay of $\operatorname{Fav}(K_n)$? \dots'', reports that the upper bound was ``improved in a very recent preprint of Marshall to $\operatorname{Fav}(K_n)\lesssim_\varepsilon n^{-(1/5-\varepsilon)}$'', and says of $\log n/n$ that ``currently this is the best lower bound for $\operatorname{Fav}(K_n)$''. \L{}aba--McDonald--Taylor \cite{LMT26} (July 2026) also treat the rate as open.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No progress yet. (The results above belong to the authors named there.)
 
-\begin{thebibliography}{99}
+\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NPV} F.~Nazarov, Y.~Peres, A.~Volberg, \emph{The power law for the Buffon needle probability of the four-corner Cantor set}, Algebra i Analiz \textbf{22} (2010), no.~1; St.~Petersburg Math.~J.\ \textbf{22} (2011), no.~1, 61--72. DOI~10.1090/S1061-0022-2010-01133-6; arXiv:0801.2942.
 \bibitem{PS} Y.~Peres, B.~Solomyak, \emph{How likely is Buffon's needle to fall near a planar Cantor set?}, Pacific J.\ Math.\ \textbf{204} (2002), no.~2, 473--496. DOI~10.2140/pjm.2002.204.473.
 \bibitem{Mat90} P.~Mattila, \emph{Orthogonal projections, Riesz capacities and Minkowski content}, Indiana Univ.\ Math.\ J.\ \textbf{39} (1990), 185--198.
 \bibitem{BV10} M.~Bateman, A.~Volberg, \emph{An estimate from below for the Buffon needle probability of the four-corner Cantor set}, Math.\ Res.\ Lett.\ \textbf{17} (2010), no.~5, 959--967. DOI~10.4310/MRL.2010.v17.n5.a12.
+\bibitem{MUT26} C.~Marshall, I.~Uriarte-Tuero, \emph{The Favard length of the four-corner Cantor set}, preprint, arXiv:2612.32861 (version~1, 20~December 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{PTZ26} Y.~Peng, H.~Tang, Z.~Zheng, \emph{The exact asymptotic for the Favard length of the four-corner Cantor set}, Hexagon preprint 2612.01998v2 (14~December 2026), \url{https://hexagonmath.org/2612.01998v2}; unrefereed; automated assistance disclosed by the authors.
 \bibitem{Mar25} C.~Marshall, \emph{Improved power laws for the Favard length problem in all dimensions}, arXiv:2509.02882 (v1 September 2025, v2 August 2026), unrefereed.
-\bibitem{Lin26} Y.~Lin, Lean~4/Mathlib formalization of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$ (theorem \texttt{favard\_le\_rpow\_beyond\_quarter}), public code repository, September 2026, unrefereed.
+\bibitem{Lin26} Y.~Lin, machine-checked formal proof of $\operatorname{Fav}(\mathcal K_n)\le Cn^{-156307/625000}$, public code repository, September 2026, unrefereed.
 \bibitem{Dab26} D.~Dabrowski, \emph{Survey on Favard length and rectifiability}, arXiv:2610.35502 (October 2026).
-\bibitem{PTZ26} Y.~Peng, H.~Tang, Z.~Zheng, \emph{The exact asymptotic for the Favard length of the four-corner Cantor set}, Hexagon preprint 2612.01998v2 (14 December 2026), \url{https://hexagonmath.org/2612.01998v2}; AI-assisted, unrefereed.
 \bibitem{LMT26} I.~\L{}aba, A.~McDonald, K.~Taylor, \emph{Favard length and generalized projections}, arXiv:2607.28793 (July 2026).
 \end{thebibliography}
 \end{document}

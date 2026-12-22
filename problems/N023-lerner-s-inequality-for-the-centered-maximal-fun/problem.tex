@@ -36,8 +36,8 @@
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}): $n=1$ and $n=2$; for $n\ge3$ only exponents close to $1$.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the answer to all three parts of the question is yes. For $n\ge3$ and
 $1<p<\frac n{n-2}$ there is a constant $C=C(n,p)$ with $\|f\|_p\le C\,\|M_0f-f\|_p$ for all $0\le f\in L^p(\R^n)$, for balls and for every centrally symmetric convex body $K$; the
-constant does not depend on $K$. Hence $\|M_0f\|_p\ge A\|f\|_p$ with $A=A(n,p)>1$. The same proof gives this for $n=1,2$ and all $1<p<\infty$, where the inequality was known with
-constants depending on $K$. For balls and $n\ge3$ the range is sharp: the inequality fails for $p>\frac n{n-2}$ (known) and for $p=\frac n{n-2}$ (an earlier remark of this project,
+constant does not depend on $K$. Hence $\|M_0f\|_p\ge A\|f\|_p$ with $A=A(n,p)>1$. The same proof gives this for $n=1,2$ and all $1<p<\infty$, where the inequality was known (for $n=2$ with
+constants depending on $K$). For balls and $n\ge3$ the range is sharp: the inequality fails for $p>\frac n{n-2}$ (known) and for $p=\frac n{n-2}$ (an earlier remark of this project,
 paper final) --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -66,8 +66,8 @@ Does Lerner's inequality hold for $M_0$ when $n=1$ and $n=2$ (all $1<p<\infty$),
 \item \emph{Fixed points.} Korry \cite{Ko}: the centered ball operator has non-constant fixed points in $L^p$ if and only if $n\ge3$ and $p>n/(n-2)$. Mart\'in and Soria \cite{MS}: a rearrangement invariant space contains such a fixed point if and only if $n\ge3$ and it contains $L^{n/(n-2),\infty}\cap L^\infty$. Absence of fixed points does not imply the inequality; the exponent $p=n/(n-2)$ is an example, see the next section.
 \item \emph{$n=1$.} Paata Ivanisvili and Zbarsky \cite{IZ}, Theorem~1: $\|M_0f\|_p\ge(\frac{p}{2(p-1)})^{1/p}\|f\|_p$ on $\R$ (non-trivial for $1<p<2$). P\'erez L\'azaro \cite{PL}: all $1<p<\infty$, with an explicit $\varepsilon_p>0$ in $\|M_0f\|_p\ge(1+\varepsilon_p)\|f\|_p$.
 \item \emph{$n=1,2$: solved.} Zbarsky \cite{Zb}: for $d=1,2$, all $1<p<\infty$ and every centrally symmetric convex $K$ there is $\epsilon(K,p)>0$ with $\|M_0f\|_p\ge(1+\epsilon)\|f\|_p$. For $d\ge3$ he shows only that there are no fixed points for $p\le d/(d-2)$, and for generic $K$, for example for the cube, none for $p\le q$ with some $q>d/(d-2)$.
-\item \emph{$n\ge3$, $p$ near $1$.} For balls $M_0f\ge2^{-n}M_uf$, so the bound of \cite{IJN17} gives the inequality for $1<p<p_1(n)$, where $p_1(n)$ solves $1+\frac1{(p-1)B(n)}=2^{np}$; $p_1(n)-1$ is exponentially small (noted qualitatively in \cite{IZ,Zb}).
-\item \emph{Open in the literature (why PARTIALLY SOLVED).} For $n\ge3$ the range $p_1(n)\le p<n/(n-2)$, for balls and for all other bodies. In \cite{IZ} ``the full characterization of the pairs $(p,n)$'' for which the inequality holds for balls is called unknown, and Zbarsky \cite{Zb} writes: ``It is natural to ask what is the maximal $p_{0}(K)$ for which if $1<p<p_{0}(K)$ then [Lerner's inequality] holds.'' No paper that cites \cite{Zb} or \cite{IZ} treats $d\ge3$ (searches of 6 and 21 December 2026). This range is settled in the next section.
+\item \emph{$n\ge3$, $p$ near $1$.} For every $K$ one has $M_0f\ge2^{-n}M_uf$, so the bound of \cite{IJN17} gives the inequality for $1<p<p_1(n)$, where $p_1(n)$ solves $1+\frac1{(p-1)B(n)}=2^{np}$; $p_1(n)-1$ is exponentially small (noted qualitatively in \cite{IZ,Zb}).
+\item \emph{Open in the literature (why PARTIALLY SOLVED).} For $n\ge3$ the range $p_1(n)\le p<n/(n-2)$, for balls and for all other bodies. In \cite{IZ} ``the full characterization of the pairs $(p,n)$'' for which the inequality holds for balls is called unknown, and Zbarsky \cite{Zb} writes: ``It is natural to ask what is the maximal $p_{0}(K)$ for which if $1<p<p_{0}(K)$ then [Lerner's inequality] holds.'' No later paper that cites \cite{Zb} or \cite{IZ} treats this range (searches of 6 and 21 December 2026). It is settled in the next section.
 \end{itemize}
 
 \section{Our progress}
@@ -82,7 +82,7 @@ Then there is a constant $C=C(n,p)$, which does not depend on $K$, such that
 and therefore $\|M_0f\|_p\ge(1+C^{-p})^{1/p}\,\|f\|_p$ for all $0\le f\in L^p(\R^n)$. If $K$ is a ball, $n\ge3$ and $\frac n{n-2}\le p<\infty$, both inequalities fail for every $C<\infty$.
 \end{theorem*}
 
-\noindent So for balls Lerner's inequality holds if and only if $n\le2$ or $p<\frac n{n-2}$. The same is true for ellipsoids, because all statements are invariant under linear maps.
+\noindent So for balls Lerner's inequality holds if and only if $n\le2$ or $p<\frac n{n-2}$; this is the characterization of the pairs $(p,n)$ that was asked for in \cite{IZ}. The same is true for ellipsoids, because all statements are invariant under linear maps.
 
 \medskip\noindent\textbf{Proof for balls and $n\ge3$.} The letters $c,C>0$ denote constants that depend only on $n$. We use that $M_0$ is monotone, sublinear and bounded on $L^p(\R^n)$, and that $h\le M_0h$ a.e.\ for
 $h\ge0$; so the iterates $M_0^Nh$ increase with $N$ almost everywhere.
@@ -94,7 +94,7 @@ S_i=\mathbf 1_E+\sum_{j=1}^iG_{jt}*\mathbf 1_E,\qquad 0\le i\le J.
 \]
 The function $G_t$ is an average of the functions $|B(0,r)|^{-1}\mathbf 1_{B(0,r)}$, $r>0$; hence $G_t*h\le M_0h$ for all $h\ge0$. Since $G_{jt}*\mathbf 1_E\le(4\pi jt)^{-n/2}|E|=(4\pi j)^{-n/2}$ and $n\ge3$, we have $S_J\le2$.
 By induction, $S_i\le2M_0^i\mathbf 1_E$ a.e.\ for $0\le i\le J$: on $E$ we have $S_i\le2$ and $M_0^i\mathbf 1_E=1$ a.e., and outside $E$ we have $S_{i+1}=G_t*S_i\le2G_t*M_0^i\mathbf 1_E\le2M_0^{i+1}\mathbf 1_E$.
-(The expected number of visits of a random walk to $E$, divided by a bound for this number that holds for all starting points, is a lower bound for the probability to hit $E$.) If $x\in B$, $y\in E$ and $j\ge m$, then $|x-y|^2\le4\rho^2\le4jt$, so
+(In probabilistic terms: the expected number of visits of a random walk to $E$, divided by a bound for this number that holds for all starting points, is a lower bound for the probability that the walk hits $E$.) If $x\in B$, $y\in E$ and $j\ge m$, then $|x-y|^2\le4\rho^2\le4jt$, so
 $G_{jt}*\mathbf 1_E(x)\ge e^{-1}(4\pi j)^{-n/2}$. We sum over $m<j\le2m$ and get $2M_0^J\mathbf 1_E\ge S_J\ge c\,m^{1-n/2}\ge c\,\delta^{(n-2)/n}$ a.e.\ on $B$, because $m\le C\delta^{-2/n}$.
 
 \emph{Step 2 (all scales).} \emph{For every $M\ge1$ there is $N=N(n,M)$ with $|\{M_0^N\mathbf 1_E\ge c\,M^{-(n-2)/n}\}|\ge c\,M|E|$ for all measurable $E\subset\R^n$ with $0<|E|<\infty$.} Let $\delta=\frac1{2M}$ and $N=J(n,\delta)$. For almost
@@ -112,30 +112,30 @@ The exponent of $M$ is positive because $p<\frac n{n-2}$. So we can fix $M$, and
 $C(n,p)=\sum_{i=0}^{N-1}\|M_0\|_{L^p\to L^p}^i$, which is the first inequality of the theorem. The second one follows, because $(a+b)^p\ge a^p+b^p$ for $a,b\ge0$ gives
 $\|M_0f\|_p^p=\|f+g\|_p^p\ge\|f\|_p^p+\|g\|_p^p$. $\square$
 
-\medskip\noindent\textbf{Changes for other bodies and for $n\le2$.} By linear invariance we may assume that $|K|^{-1}\int_Kx_ix_k\,dx=\delta_{ik}$. In Step~1 let $B=z+\rho K$, and replace $G_t$ by the uniform density $\psi$ of $rK$ with $r=\delta^{1/n}\rho$; then
+\medskip\noindent\textbf{Changes for other bodies and for $n\le2$.} By linear invariance we may assume that the covariance matrix $|K|^{-1}\int_Kxx^{\mathsf T}dx$ is the identity matrix $I$. In Step~1 let $B=z+\rho K$, and replace $G_t$ by the uniform density $\psi$ of $rK$ with $r=\delta^{1/n}\rho$; then
 $\psi*h\le M_0h$ and $|E|=|rK|$. We need, for the convolution powers of $\varphi=|K|^{-1}\mathbf 1_K$,
 \[
 \varphi^{*j}\le C\,j^{-n/2}\ \text{ on }\R^n,\qquad\varphi^{*j}(x)\ge c\,j^{-n/2}\ \text{ for }|x|\le c\sqrt j,\qquad K\subset\{|x|\le C\},
 \]
-with constants that depend only on $n$. The function $\varphi^{*j}$ is even with covariance matrix $jI$, and it is log-concave by the Brunn--Minkowski inequality. Let $h$ be any even log-concave probability density with covariance matrix $\sigma^2I$, and let
-$\|\cdot\|_L$ be the norm with unit ball $L=\{h\ge h(0)/e\}$. Then $h(x)\le h(0)e^{1-\|x\|_L}$ and $h(0)|L|\le e$. So, if $|\langle x,\theta\rangle|\le w$ on $L$ for a unit vector $\theta$, then $\sigma^2=\int\langle x,\theta\rangle^2h(x)\,dx\le Cw^2$. Hence $L$
-contains the ball $\{|x|<c\sigma\}$, and $h(0)\le C\sigma^{-n}$; and $h(0)\ge c\,\sigma^{-n}$ by Chebyshev's inequality. This gives the first two bounds. The third one follows from the case $j=1$: $K$ contains a ball of radius $c$, and $|K|\le C$. For $n\ge3$ Step~1 is now
-proved as before, with $m$ of order $\delta^{-2/n}$. For $n\le2$ the series $\sum j^{-n/2}$ diverges. Here $S_J\le1+C\sum_{j\le J}j^{-n/2}$ everywhere and $S_J\ge c\sum_{m\le j\le J}j^{-n/2}$ on $B$, so for a large $J=J(n,\delta)$ we get $M_0^J\mathbf 1_E\ge c$ a.e.\ on $B$. Steps~2--4
+with constants that depend only on $n$. The probability density $h=\varphi^{*j}$ is even, its covariance matrix is $jI$, and it is log-concave by the Brunn--Minkowski inequality. Hence $h\le h(0)$, and $L=\{h\ge h(0)/e\}$ is a symmetric convex body. Let
+$\|\cdot\|_L$ be the norm with unit ball $L$. By log-concavity $h(x)\le h(0)e^{1-\|x\|_L}$, and clearly $h(0)|L|\le e$. So, if $|\langle x,\theta\rangle|\le w$ on $L$ for a unit vector $\theta$, then $j=\int\langle x,\theta\rangle^2h(x)\,dx\le Cw^2$. Hence $L$
+contains the ball $\{|x|<c\sqrt j\}$, and therefore $h(0)\le Cj^{-n/2}$; and $h(0)\ge c\,j^{-n/2}$ by Chebyshev's inequality. This gives the first two bounds. The third one follows from the case $j=1$: $K$ contains a ball of radius $c$, and $|K|\le C$. For $n\ge3$ Step~1 is now
+proved as before, with $m$ of order $\delta^{-2/n}$ and with a constant $C$ in place of the bound $2$ for $S_J$. For $n\le2$ the series $\sum j^{-n/2}$ diverges. Here $S_J\le1+C\sum_{j\le J}j^{-n/2}$ everywhere and $S_J\ge c\sum_{m\le j\le J}j^{-n/2}$ on $B$, so for a large $J=J(n,\delta)$ we get $M_0^J\mathbf 1_E\ge c$ a.e.\ on $B$. Steps~2--4
 do not change, except that for $n\le2$ the exponent $\frac{n-2}n$ is replaced by $0$; the covering argument and the bound of $M_0$ on $L^p$ hold for every norm on $\R^n$ with constants that depend only on $n$ and $p$. $\square$
 
-\medskip\noindent\textbf{Failure for balls, $n\ge3$, $p\ge\frac n{n-2}$.} The function $u(x)=\min(|x|^{2-n},1)$ is superharmonic, so $M_0u=u$; if $p>\frac n{n-2}$, then $u\in L^p(\R^n)$ \cite[Remark~1]{IJN13}. Let $p=\frac n{n-2}$ and $f_R=u\,\mathbf 1_{B(0,R)}$, $R\ge2$. Since $M_0f_R\le u$,
+\medskip\noindent\textbf{Failure for balls, $n\ge3$, $p\ge\frac n{n-2}$.} The function $u(x)=\min(|x|^{2-n},1)$ is superharmonic, so $M_0u=u$; if $p>\frac n{n-2}$, then $u\in L^p(\R^n)$, and both inequalities fail for $f=u$ \cite[Remark~1]{IJN13}. Let $p=\frac n{n-2}$ and $f_R=u\,\mathbf 1_{B(0,R)}$, $R\ge2$. Since $M_0f_R\le u$,
 we have $M_0f_R=f_R$ a.e.\ in $B(0,R)$; moreover $M_0f_R(x)\le CR^2|x|^{-n}$ for $|x|\ge2R$. Therefore
 \[
 \|M_0f_R-f_R\|_p^p\le\int_{R\le|x|\le2R}\frac{dx}{|x|^n}+CR^{2p}\int_{|x|\ge2R}\frac{dx}{|x|^{np}}\le C,\qquad\|f_R\|_p^p\ge c\log R ,
 \]
-because $2p+n-np=0$. Now let $R\to\infty$. $\square$
+because $2p+n-np=0$. For $R\to\infty$ we see that both inequalities fail for every $C$. $\square$
 
-\medskip\noindent\textbf{Credit and novelty.} The cases $n=1$ \cite{PL,Zb} and $n=2$ \cite{Zb}, and the failure for $p>\frac n{n-2}$ \cite{IJN13,Ko}, were known. New as far as we can tell: the inequality for $n\ge3$ and all $p<\frac n{n-2}$, and, for $n=2$, a constant that does not depend on $K$
+\medskip\noindent\textbf{Credit and novelty.} The cases $n=1$ \cite{PL,Zb}, $n=2$ \cite{Zb}, and $n\ge3$ with $p$ close to $1$ \cite{IZ,Zb}, and the failure for $p>\frac n{n-2}$ \cite{IJN13,Ko}, were known. New as far as we can tell: the inequality for $n\ge3$ in the whole range $1<p<\frac n{n-2}$, and, for $n=2$, a constant that does not depend on $K$
 (Zbarsky \cite[Remark~2]{Zb} writes that this ``seems likely'', ``but it is not clear how to show this''; for $n=1$ there is only one body up to scaling). The failure at $p=\frac n{n-2}$ is an earlier remark of this project, also new as far as we can tell. Step~4 is taken from
-\cite{IZ,Zb}, and level sets and balls with a prescribed average are used in \cite{IJN17}. For balls the iterates of $M_0$ increase to the least superharmonic majorant (Kinnunen and Martio \cite[Theorem~2.5]{KM}); Steps~1 and~2 are a version of this with a finite number of iterates that does not
+\cite{IZ,Zb}, and level sets and balls with a prescribed average are used in \cite{IJN17}. For balls the iterates of $M_0$ increase to the least superharmonic majorant (Kinnunen and Martio \cite[Theorem~2.5]{KM}); Steps~1 and~2 are a quantitative version of this for indicator functions, with a number of iterates that does not
 depend on the set.
 
-\medskip\noindent\textbf{What remains open.} For $n\ge3$ and bodies $K$ that are not ellipsoids, the supremum $p_0(K)$ of the exponents for which the inequality holds, a question of Zbarsky \cite[Section~1]{Zb}. The theorem gives $p_0(K)\ge\frac n{n-2}$; since for generic $K$ there are no
+\medskip\noindent\textbf{What remains open.} For $n\ge3$ and bodies $K$ that are not ellipsoids we do not know the supremum $p_0(K)$ of the exponents for which the inequality holds; this is a question of Zbarsky \cite[Section~1]{Zb}. The theorem gives $p_0(K)\ge\frac n{n-2}$; since for generic $K$ there are no
 fixed points in $L^p$ up to some exponent larger than $\frac n{n-2}$, the range in the theorem need not be sharp for these bodies.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.

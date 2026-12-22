@@ -110,7 +110,7 @@ First check: `sweep2_A.md`, blocks N015 and N016 (proposal SOLVED for both). Rea
 - *Verdict:* the same for both problems. The outline of the proof there (steps 1–4) agrees with Section 4 in every formula; its Mellin identity ∫₀^∞t^{−p−1}L(tA)dt is mine after t → 1/t.
 - *Where this check goes further:* the first check quotes Burkholder's pointwise inequality, the passage from the torus to the plane and the density argument; they are proved in 5.4. New here: closedness of the constraint set, the explicit mirror case and the answer to the online objection (5.2), the search for counterexamples from exact extremals, the comparison with the known failures of quasiconvexity in other sizes, and the rebuilt formal proof.
 - *Small correction to the first check:* it says that the paper calls itself a preliminary version. This notice is in v1 only; v2 does not have it.
-- *N016:* both checks note that the composition with heat extensions is not treated in the paper. Section 6 adds that the monotone-in-time version is false in general (numerical), so the literal route is closed and not only unused.
+- *N016:* both checks note that the composition with heat extensions is not treated in the paper. Section 6 adds that the monotone-in-time version is false in general (numerical evidence), so the most obvious form of the literal route does not work.
 - *Openness check* (quoted in the sheet N015): no conflict; it found no gap either.
 
 ## 9. Proposed text for the sheets
