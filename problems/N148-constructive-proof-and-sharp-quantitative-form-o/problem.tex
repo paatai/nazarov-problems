@@ -54,7 +54,7 @@ For $f\in C[-1,1]$ let $E_n(f)=\min_{P\in\mathcal P_n}\|f-P\|_{[-1,1]}$, where $
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \textbf{Beurling's theorem} \cite[pp.~396--403]{Beu}, proved by the Laplace transform and harmonic estimation (``if'' part) and the Paley--Wiener theorem (``only if'' part). Beurling's general quasianalyticity condition contains those of Bernstein and Denjoy--Carleman; the theorem quoted above is a special case \cite[\S6.1]{BNS}. According to \cite{BNS}, the quantitative estimate extractable from his proof is essentially weaker than the results below.
+\item \textbf{Beurling's theorem} \cite[pp.~396--403]{Beu}, proved by the Laplace transform and harmonic estimation (``if'' part) and the Paley--Wiener theorem (``only if'' part). Beurling's general quasianalyticity condition contains those of Bernstein and Denjoy--Carleman; the theorem quoted above is a special case \cite[\S6.1]{BNS}. We have not seen the lectures \cite{Beu} and cite them after \cite{BNS}. According to \cite{BNS}, the quantitative estimate extractable from his proof is essentially weaker than the results below.
 \item \textbf{Theorem~A of the source} \cite{BNS}: if $E_n(f)\le e^{-\beta n}$ for some $\beta>0$ along a sequence $n_j$ with $n_{j+1}/n_j\to\infty$, then the level sets $m_f(t)=|\{x\in[-1,1]:|f(x)|\le t\}|$ satisfy $|\log m_f(E^*_{n_{j+1}}(f))|/|\log m_f(E^*_{n_j}(f))|\to\infty$, where $E^*_n(f)=\max(E_n(f),e^{-n})$. Its proof is constructive (polynomial spreading and comparison lemmas). Theorem~B of \cite{BNS} shows that Bernstein quasianalytic functions may have deep zeros of prescribed flatness.
 \item \textbf{Denjoy--Carleman classes.} \cite[Theorem~B]{NSV} gives a Remez-type inequality with exponent $2\mathfrak n_f$ (the Bang degree). Rainer's 2026 papers \cite{Rai1,Rai2} give effective Remez inequalities and B\'ezout bounds for quasianalytic Denjoy--Carleman classes, not for the Bernstein classes $\mathcal F_{\{e_n\}}$.
 \item \textbf{Regular sequences.} Under a regularity condition on $(e_n)$ the ``if'' part is older than Beurling's theorem. Bernstein
@@ -62,7 +62,8 @@ For $f\in C[-1,1]$ let $E_n(f)=\min_{P\in\mathcal P_n}\|f-P\|_{[-1,1]}$, where $
 the values of its derivatives at one point if $E_n(f)<1/\varphi(n)$ for all $n$, where $\varphi(x)=\prod_j(1+x^2/\beta_j^2)$ and
 $\sum_j1/\beta_j=\infty$. He considered it probable that the divergence of $\int^\infty x^{-2}\log\varphi(x)\,dx$ is the only condition that is needed
 \cite[p.~410]{Ber24}. Mandelbrojt \cite{Man35} proved the corresponding theorem for Fourier series with coefficients $O(e^{-p(n)})$, where $tp'(t)$
-increases to $\infty$ and $\int^\infty t^{-2}p(t)\,dt=\infty$. A smooth function that vanishes on a set of positive measure has a zero of infinite
+increases to $\infty$ and $\int^\infty t^{-2}p(t)\,dt=\infty$. He attributes earlier theorems of this kind, under stronger conditions, to de la Vall\'ee
+Poussin (for cosine series) and to Bernstein \cite{Ber26}. A smooth function that vanishes on a set of positive measure has a zero of infinite
 order, so these theorems contain the ``if'' part for such sequences. A quantitative form for regular sequences follows from \cite[Theorem~B]{NSV}, because
 Bernstein's inequality turns the bounds for $E_n(f)$ into bounds for the derivatives of $f$.
 \item \textbf{Why the status is UNCLEAR.} The request is programmatic: ``a sharp form'' is not specified, so there is no precise statement to call open or solved. No constructive proof of Beurling's theorem for arbitrary sequences was found (openness check of 6 December 2026).
@@ -88,7 +89,7 @@ Two regularity conditions, with a constant $A\ge2$, are used in Theorem~3 only: 
 $\lambda_{2n}\le A\lambda_n<\infty$ for all $n\ge n_0$. Both hold, for instance, for $\lambda_n=\beta n$, $n/\log n$ and $\beta\sqrt n$.
 
 \begin{quote}
-\textbf{Theorem 1 (arbitrary sequences).} There is an absolute constant $C$ such that the following holds for all $n_0$, $(\lambda_n)$ and $\Lambda$.
+\textbf{Theorem 1 (arbitrary sequences).} There is an absolute constant $C$ with the following properties. In (1) and (2), $n_0$, $(\lambda_n)$ and $\Lambda$ are arbitrary.
 \begin{itemize}
 \item[(1)] If $f$ is admissible and $|f|\le e^{-\Lambda}$ on a measurable set $E$ with $|E|>0$, then
 $S(\Lambda)\le C+C\log\log\frac C{|E|}$ and $\min(\lambda_n,\Lambda)\le C\,n\log\frac C{|E|}$ for all $n\ge n_0$.
@@ -166,20 +167,22 @@ $\Lambda_*=\beta n_0e^{C/\beta}$ for $\lambda_n=\beta n$, and $\Lambda_*=n_0^C$ 
 absolute constant. (iii) \emph{All sequences at once.} By (3) the double logarithm in
 (1) cannot be replaced by a function of $|E|$ of smaller order if the bound is to hold for all sequences.
 For regular sequences Theorem~3(a) is much stronger. (iv) \emph{The yardstick of the source.} The source finds the estimate that follows from Beurling's
-proof essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~2 implies the first of them (by Theorem~4), and for regular
+proof essentially weaker than \cite[Theorem~A]{BNS} and \cite[Theorem~B]{NSV}. Theorem~2, together with (1), implies the first of them (by Theorem~4), and for regular
 sequences it gives the order of the second one (Theorem~3(a)). We do not claim that the rate in Theorem~4 is sharp.
 
 \smallskip\noindent\emph{Credit and novelty.} Theorem~3(a) is known in substance: by Bernstein's inequality an admissible function belongs to a regular
 Denjoy--Carleman class, with Bang degree less than $\Lambda_0$ if $S(\Lambda_0)$ is large, and \cite[Theorem~B]{NSV} applies. Jaye and Mitkovski \cite{JM}
-used this route for $L^2$ functions. Theorem~2 is a quantitative form of the comparison lemma of \cite[\S3]{BNS}; its proof is a two-constants argument, which we
-also used for the question in \cite[\S6.2]{BNS} (sheet N146). The spreading step in Theorem~1 is a variant of the lemma of \cite[\S2]{BNS}, which goes back to
-Nadirashvili. To add up the lengths of the steps is the idea of Bang's proof of the Denjoy--Carleman theorem, see \cite[\S2]{NSV}. The truncated sequence
-$\min(\lambda_n,n)$ occurs in Beurling's proof, see \cite[Section~VII.B.2--3]{Koo}. The construction in (2) is standard. We have not found in the
-literature the constructive proof for arbitrary sequences, the first bound in (1) and its sharpness (2), (3), Theorem~2, the lower bound in Theorem~3(b), and
-the rate in Theorem~4. But we have not seen several works on these functions that are quoted in the source: Beurling's lectures \cite{Beu}, in which a section has the
-title ``Two remarks on the Bernstein class'', Bernstein's book of 1926, and the memoirs of Mergelyan (1951) and Ple\'sniak (1977). Some of these statements may be
-contained there. The proof of Beurling's theorem in \cite{Koo} is qualitative; a direct quantitative version of it bounds $S(\Lambda)$, as far as we see, at best by a
-multiple of $|E|^{-1/2}$, which is much weaker than the first bound in (1).
+used this route for $L^2$ functions. Theorem~2 is a quantitative form, on the circle, of the comparison lemma of \cite[\S3]{BNS}; its proof is a two-constants
+argument, which we also used for the question in \cite[\S6.2]{BNS} (sheet N146). The spreading step in Theorem~1 is a variant of the lemma of
+\cite[\S2]{BNS}, which goes back to Nadirashvili. To add up the lengths of the steps is the idea of Bang's proof of the Denjoy--Carleman theorem, see
+\cite[\S2]{NSV}. The construction in (2) is standard. Koosis' book \cite[Sections~VII.B.2--3]{Koo} contains a proof of the ``if'' part of Beurling's general
+theorem; the truncation that leads from $\lambda_n$ to $\min(\lambda_n,n)$ occurs there. This proof is qualitative. The set $E$ enters it through a harmonic
+measure, as a factor $\theta\le C|E|^{1/2}$ in an exponent, so that a direct quantitative version bounds $S(\Lambda)$, as far as we see, at best by a multiple
+of $|E|^{-1/2}$. This is much weaker than the first bound in (1). We have not found the following in the literature: a constructive proof of Beurling's theorem
+for arbitrary sequences, the first bound in (1) and its sharpness in the sense of (2) and (3), Theorem~2 with its explicit threshold, the lower bound in
+Theorem~3(b), and the rate in Theorem~4. But we have not seen several works on Bernstein quasianalytic functions that are quoted in \cite[\S1]{BNS}, namely
+Beurling's lectures \cite{Beu}, in which Section~7 has the title ``Two remarks on the Bernstein class'', Bernstein's book \cite{Ber26}, Mergelyan's memoir
+\cite[Chapter~VII]{Mer51} and Ple\'sniak's memoir \cite{Ple77}; some of these statements may be contained there.
 
 \smallskip\noindent\emph{What remains.} Two-sided bounds for small level sets and irregular sequences, in particular the sharp rate in Theorem~4;
 the value of the constant in $S(\Lambda_*)=\mathrm{const}$; a proof of Theorem~2 without potential theory; a constructive proof of Beurling's more general
@@ -193,7 +196,10 @@ theorem, in which polynomials are replaced by functions that are analytic on one
 \begin{thebibliography}{99}
 \bibitem{BNS} A.~Borichev, F.~Nazarov, M.~Sodin, \emph{Lower bounds for quasianalytic functions, II. The Bernstein quasianalytic functions}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 44--58, DOI 10.7146/math.scand.a-14448, arXiv:math/0301217.
 \bibitem{NSV} F.~Nazarov, M.~Sodin, A.~Volberg, \emph{Lower bounds for quasianalytic functions, I. How to control smooth functions?}, Math.\ Scand.\ \textbf{95} (2004), no.~1, 59--79, DOI 10.7146/math.scand.a-14449, arXiv:math/0208233.
-\bibitem{Beu} A.~Beurling, \emph{Quasianalyticity}, Mittag-Leffler Lectures on Complex Analysis (1977--1978), in: Collected Works, Vol.~I, Birkh\"auser, Boston, 1989.
+\bibitem{Beu} A.~Beurling, \emph{Quasi-analyticity}, Chapter~III of the Mittag-Leffler Lectures on Complex Analysis (1977--1978), in: The Collected Works of Arne Beurling, Vol.~1: Complex Analysis, Birkh\"auser, Boston, 1989, pp.~396--431.
+\bibitem{Ber26} S.~Bernstein, \emph{Le\c{c}ons sur les propri\'et\'es extr\'emales et la meilleure approximation des fonctions analytiques d'une variable r\'eelle}, Gauthier-Villars, Paris, 1926.
+\bibitem{Mer51} S.~N.~Mergelyan, \emph{Certain questions of the constructive theory of functions}, Trudy Mat.\ Inst.\ Steklov.\ \textbf{37} (1951), 3--91 (Russian).
+\bibitem{Ple77} W.~Ple\'sniak, \emph{Quasianalytic functions in the sense of Bernstein}, Dissertationes Math.\ (Rozprawy Mat.) \textbf{147} (1977), 66~pp.
 \bibitem{Rai1} A.~Rainer, \emph{Effective quasianalytic Remez inequalities on tame sets}, arXiv:2606.08183 (2026).
 \bibitem{Rai2} A.~Rainer, \emph{B\'ezout bounds and rational points on quasianalytic graphs}, arXiv:2610.21725 (2026).
 \bibitem{Ber24} S.~Bernstein, \emph{Le probl\`eme de l'approximation des fonctions continues sur tout l'axe r\'eel et l'une de ses applications}, Bull.\ Soc.\ Math.\ France \textbf{52} (1924), 399--410, DOI 10.24033/bsmf.1059.
