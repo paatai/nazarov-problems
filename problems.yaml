@@ -3016,6 +3016,7 @@ problems:
   - planar convex geometry
   - Radon curves
   recorded: '2026-12-21 17:06 PT'
+  recorded_commit: 'd9a05abe'
 - id: N124
   slug: a-continuum-of-affinely-inequivalent-non-ellipti
   title: a continuum of affinely inequivalent non-elliptic solutions
