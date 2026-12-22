@@ -14,7 +14,7 @@ def edgesJ(al,N):
         return np.linalg.eigvalsh(M)[::-1]              # decreasing
     e0,e1=ev(1),ev(-1); g=[]
     for l in range(1,N):                                 # gap near 2cos(pi l/N): periodic if l even, antiperiodic if l odd ; eigenvalues number l, l+1 of that family counted from the top
-        L=e0 if l%2==0 else e1; i=l-1; g.append((L[i+1],L[i]) if l%2 else (L[i],L[i-1]))
+        L=e0 if l%2==0 else e1; g.append((L[l],L[l-1]))
     top=e0[0]; bot=(e0 if N%2==0 else e1)[-1]; return top,bot,[(min(x),max(x)) for x in g]
 def edgesC(al,N):
     P=2*N; out=[]
@@ -62,7 +62,7 @@ for N in (3,4,5,6,7):
                 m=max(m,abs(G-abs(a[h]-T(tb,a,h)))/c**5)
         row.append(m)
     print(" N=%d:"%N,"  ".join("%.2f"%x for x in row),flush=True)
-print("== Test 3 (min and max of F/M over 4000 random configurations; M = 1e-4, 1e-6, 1e-8, 1e-10)")
+print("== Test 3 (min and max of F/M over 4000 random configurations; M = 1e-6, 1e-8, 1e-10, 1e-12)")
 cfg=[("mult 6 at sqrt2",4,{1:3}),("mult 6 at sqrt2, 4 at 0, 2 at -2",4,{1:3,2:2,4:3}),("mult 4 at 1, 2 at 2",3,{1:2,0:3}),("mult 6 at 2cos(pi/5), 4 at 2cos(2pi/5)",5,{1:3,2:2}),
      ("mult 6 at 2cos(2pi/7), 2 at 2, 2 at -2",7,{2:3,0:3,7:3}),("mult 4 at 2cos(pi/5), 4 at 2cos(3pi/5)",5,{1:2,3:2}),("mult 6 at 0 only",2,{1:3})]
 def FM(a,N,mk,crit,tb,mod):
@@ -76,14 +76,14 @@ def FM(a,N,mk,crit,tb,mod):
 for name,N,mk in cfg:
     P=2*N; crit={0,N}|set(mk)|{(-h)%P for h in mk}; tb=table(N,crit); res=[]
     for mod in (1,-1,0):
-        for M0 in (1e-4,1e-6,1e-8,1e-10):
+        for M0 in (1e-6,1e-8,1e-10,1e-12):
             lo,hi=9e9,0
             for _ in range(4000 if mod==1 else 800):
                 x=rng.random(N+1)**3*(rng.random(N+1)<.6); s=x.sum()+1e-9; x=x/s
                 a=rnd(N,lambda h:(M0*x[h])**(1/(2*mk.get(h,1)+2)) if h in crit else 0.)
                 for h in range(1,N):
                     if h not in crit: a[h]=mod*T(tb,a,h)+np.sqrt(M0*x[h])*np.exp(2j*np.pi*rng.random()); a[-h%P]=np.conj(a[h])
-                F,M=FM(a,N,mk,crit,tb,mod); 
+                F,M=FM(a,N,mk,crit,tb,mod)
                 if M>1e-3*M0: lo=min(lo,F/M); hi=max(hi,F/M)
             res.append("%.2g..%.2g"%(lo,hi))
     print(" %-42s N=%d T: %s | -T: %s | no T: %s"%(name,N,"  ".join(res[:4]),"  ".join(res[4:8]),"  ".join(res[8:])),flush=True)

@@ -1,0 +1,743 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Lower bounds for almost centered maximal operators that do not decay with the dimension},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{mainprop}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\loc}{\mathrm{loc}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vp}{\varphi}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cG}{\mathcal{G}}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\nm}[1]{\|#1\|}
+\newcommand{\tn}[1]{|\!|\!|#1|\!|\!|}
+\DeclareMathOperator{\dv}{div}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\interior}{int}
+
+\begin{document}
+
+\title[Almost centered maximal operators]{Lower bounds for almost centered maximal operators\\ that do not decay with the dimension}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42B25; Secondary 31B05, 52A20, 60G44, 60J65}
+\keywords{almost centered maximal operator, uncentered maximal function, lower bounds, dimension-free constants, convex bodies, heat semigroup, Doob's inequality, Besov norms, superharmonic functions}
+
+\begin{abstract}
+Let $K\subset\R^n$ be a symmetric convex body and $0\le\lambda\le1$. For $f\ge0$ let $M_\lambda f(x)$ be the supremum of the averages of $f$ over the bodies $a+rK$ with $\|x-a\|_K\le\lambda r$; so $M_0$ is the centered and $M_1$ the uncentered maximal operator of $K$. Ivanisvili, Jaye and Nazarov proved that $\|M_\lambda f\|_p\ge(1+\eps)\|f\|_p$ for $0<\lambda\le1$ and $1<p<\infty$. Their $\eps=\eps(n,p,\lambda)>0$ decays exponentially with $n$, and they did not know the true dependence. We show that there is no decay: $\|M_\lambda f\|_p^p\ge(1+c_p\lambda^{2\max(p,3)})\|f\|_p^p$ with $c_p>0$ depending only on $p$, for all $n$, all $K$ and all $0<\lambda\le1$. For $p\ge3$ we also show that $\|M_\lambda f-f\|_p\ge c_p\lambda^2\|f\|_p$; here the order in $\lambda$ is best possible. The proof uses neither a covering lemma nor a maximal theorem for the averages over the dilates of $K$. We compare these averages with the heat semigroup. If $f$ oscillates, a shift of the center along the gradient of the heat extension of $f$ gives a gain. If the oscillation of $f$ is small at every scale, the gain comes from an exact form of Doob's inequality for continuous martingales. We also treat the dependence on $\lambda$ for fixed $n$. For every $K$ the best $\eps$ is at least $c(n,p)\lambda^2$. For Euclidean balls we find its order as $\lambda\to0$ for every $p\ne\frac n{n-2}$. It is $\lambda^2$ if $n\ge3$ and $p>\frac n{n-2}$, and there is no decay in the other cases.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The question}
+Let $K\subset\R^n$ be a \emph{symmetric convex body}, that is, a compact convex set with non-empty interior and $K=-K$, and let $\nm{\cdot}_K$ be the norm with the unit ball $K$. For $0\le f\in L^1_\loc(\R^n)$, $r>0$ and $0\le\lambda\le1$ put
+\begin{equation}\label{eq:def}
+A_rf(x)=\frac1{|rK|}\int_{x+rK}f(y)\dd y,\qquad M_\lambda f(x)=\sup\bigl\{A_rf(a):\ r>0,\ a\in\R^n,\ \nm{x-a}_K\le\lambda r\bigr\}.
+\end{equation}
+So $M_0$ is the centered and $M_1$ the uncentered maximal operator of $K$, and $M_\lambda$ increases with $\lambda$. These operators are bounded on $L^p(\R^n)$ for $1<p\le\infty$, and $M_\lambda f\ge f$ almost everywhere. Answering a question of Lerner, Ivanisvili, Jaye and Nazarov \cite[Theorem~1]{IJN} proved that for all $n\ge1$, $1<p<\infty$ and $0<\lambda\le1$ there is $\eps=\eps(n,p,\lambda)>0$ with
+\begin{equation}\label{eq:lower}
+\nm{M_\lambda f}_p\ge(1+\eps)\,\nm f_p\qquad\text{for all }0\le f\in L^p(\R^n).
+\end{equation}
+For $0<\lambda<1$ they call $M_\lambda$ \emph{almost centered}. On the constant they write \cite[\S1.1]{IJN}, with $A(n,p,\lambda)=1+\eps(n,p,\lambda)$:
+\begin{quote}
+Our proof yields $A(n,p,\lambda)=1+\eps(n,p,\lambda)$, where $\eps(n,p,\lambda)$ decays exponentially with the dimension $n$. This dependence is a direct consequence of our use of the Besicovitch covering lemma, and we do not know what the true dependence should be. The constant $\eps(n,p,\lambda)$ must (in general) tend to zero as $\lambda\to0$, but the dependence on $\lambda$ in our argument is essentially qualitative, as we rely on a compactness argument (Lemma 1 below).
+\end{quote}
+Let $\eps^*_K(p,\lambda)$ be the largest $\eps\ge0$ for which \eqref{eq:lower} holds. We show that $\eps^*_K(p,\lambda)$ does not decay with the dimension, for any body, any $p$ and any fixed $\lambda\in(0,1]$. We also make the dependence on $\lambda$ quantitative.
+
+\subsection{Results}\label{ss:results}
+
+\begin{theorem}\label{thm:main}
+For every $1<p<\infty$ there is $c_p>0$, depending only on $p$, such that
+\begin{equation}\label{eq:main}
+\nm{M_\lambda f}_p^p\ge\bigl(1+c_p\,\lambda^{2\max(p,3)}\bigr)\nm f_p^p
+\end{equation}
+for all $n\ge1$, all symmetric convex bodies $K\subset\R^n$, all $\lambda\in(0,1]$ and all $0\le f\in L^p(\R^n)$. If $p\ge3$, then moreover
+\begin{equation}\label{eq:diff}
+\nm{M_\lambda f-f}_p\ge c_p\,\lambda^2\,\nm f_p .
+\end{equation}
+\end{theorem}
+
+An upper bound of the same kind holds as well.
+
+\begin{theorem}\label{thm:upper}
+For all $n\ge1$, all symmetric convex bodies $K\subset\R^n$ and all $1<p<\infty$
+\[
+\inf\Bigl\{\frac{\nm{M_1f}_p^p}{\nm f_p^p}:\ 0\le f\in L^p(\R^n),\ f\ne0\Bigr\}\le\frac p{p-1}.
+\]
+Consequently $\eps^*_K(p,\lambda)\le\bigl(\frac p{p-1}\bigr)^{1/p}-1$ for all $\lambda\in[0,1]$.
+\end{theorem}
+
+So for fixed $p$ and $\lambda\in(0,1]$ the number $\eps^*_K(p,\lambda)$ lies between two positive constants that depend neither on $n$ nor on $K$. This answers the question about the dependence on $n$. 
+The next theorem concerns the dependence on $\lambda$ for a fixed dimension.
+
+\begin{theorem}\label{thm:small}
+Let $n\ge1$ and $1<p<\infty$, and let $K\subset\R^n$ be a symmetric convex body.
+
+\textup{(a)} There is $c(n,p)>0$, which does not depend on $K$, such that
+\[
+\nm{M_\lambda f}_p^p\ge\bigl(1+c(n,p)\,\lambda^2\bigr)\nm f_p^p\qquad\text{for all }0<\lambda\le1\text{ and }0\le f\in L^p(\R^n).
+\]
+
+\textup{(b)} If $\eps^*_K(p,0)=0$, then $\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ for all $0<\lambda\le1$.
+
+\textup{(c)} If $K$ is a Euclidean ball, $n\ge3$ and $p>\frac n{n-2}$, then $\eps^*_K(p,\lambda)\le C(n,p)\,\lambda^2$ for all $0<\lambda\le1$.
+\end{theorem}
+% ======================================================================
+% PLACE FOR THE RESULT ON OTHER BODIES (C^3 boundary; polytopes), PART 1 OF 3: part (d) of this theorem, or a separate theorem.
+% To be inserted only after both checks of the fourth report of the target are positive.
+% ======================================================================
+
+So for every $K$ and $p$ there are two cases. If $\eps^*_K(p,0)>0$, then there is no decay as $\lambda\to0$, because $M_\lambda\ge M_0$. If $\eps^*_K(p,0)=0$, then $c'(n,p)\lambda^2\le\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ with $c'(n,p)>0$. The first case occurs for all $K$ if $n\le2$, and also if $n\ge3$ and $p<\frac n{n-2}$ \cite{Zb,CLI}. For Euclidean balls, $n\ge3$ and $p\ge\frac n{n-2}$ the second case occurs \cite{Ko,IJN,CLI}, and for $p>\frac n{n-2}$ the order of $\eps^*_K(p,\lambda)$ is exactly $\lambda^2$ by (a) and (c). By linear invariance the same is true for ellipsoids.
+
+For Euclidean balls Theorem~\ref{thm:main} can be improved. In Section~\ref{sec:joint} we show that for $p\ge3$ and $p>\frac n{n-2}$ the best constant $c$ in $\nm{M_\lambda f-f}_p\ge c\,\nm f_p$ is of the order $\min(1,n\lambda^2)$, with constants that depend only on $p$.
+
+\subsection{What was known}\label{ss:known}
+\emph{Lower bounds with constants that depend on $n$.} Lerner \cite{Le10} proved $\nm{M_1f}_p\ge(\frac p{p-1})^{1/p}\nm f_p$ for $n=1$. The constant is sharp \cite{MLB}. For $\lambda=1$ and all $n$ the constant of Ivanisvili, Jaye and Nazarov \cite[Section~2]{IJN} is $(1+\frac1{(p-1)B(n)})^{1/p}$, where $B(n)$ is the constant in the Besicovitch covering lemma. For the maximal operator over all parallelepipeds with sides in $n$ fixed directions they proved the lower bound $(\frac p{p-1})^{1/p}$ in every dimension \cite[Corollary~1]{IJN}, and this constant is sharp \cite{MLB}; but that family of sets is not of the form \eqref{eq:def}. Pan and Dong \cite{PD} studied uncentered operators on metric measure spaces, and Lerner \cite{Le26} an improved restricted reverse weak-type inequality for cubes. Their constants are again of Besicovitch type.
+
+\emph{Bounds that do not decay with $n$.} The following is proved in \cite{UMD}.
+\begin{itemize}
+\item[(i)] For $\lambda=1$, all $K$ and all $p$: $\nm{M_1f}_p^p\ge\bigl(1+\frac1{1+64A_0^2(p-1)^2}\bigr)\nm f_p^p$, where $A_0$ is the absolute constant in Bourgain's bound \cite{Bo86a} for the norm of $M_0$ on $L^2(\R^n)$.
+\item[(ii)] For $0<\lambda\le1$ and all $K$: $\nm{M_\lambda f}_p^p\ge\frac\lambda{1+\lambda}\,\frac p{p-1}\,\nm f_p^p$. For $p$ near $1$ this is better than \eqref{eq:main}, for $p\ge1+\lambda$ it is trivial.
+\item[(iii)] For Euclidean balls and for cross-polytopes, all $\lambda\in(0,1)$ and all $p$: a lower bound that does not depend on $n$; it is explicit for $n\ge n_0(p,\lambda)$.
+\item[(iv)] For all $K$ and all $p$: a lower bound that depends neither on $n$ nor on $K$, if $\lambda$ is close to $1$, depending on $p$.
+\end{itemize}
+For fixed $\lambda<1$, large $p$ and other bodies, for example cubes, the question was open \cite[Section~12]{UMD}. Theorem~\ref{thm:main} answers it. Its proof is independent of \cite{UMD}. The explicit constants of \cite{UMD} are not contained in Theorem~\ref{thm:main}, since we do not compute $c_p$.
+
+For Euclidean balls and $\lambda=1$ the best constant in \eqref{eq:lower} is $(\frac p{p-1})^{1/p}$ in every dimension \cite[item~(ix)]{N029}. So in this case there is equality in the last inequality of Theorem~\ref{thm:upper}. For cubes Theorem~\ref{thm:upper} is part of \cite[Theorem~A]{UMD}, and for cubes and $n\ge2$ it is not known whether there is equality for $\lambda=1$.
+
+\emph{The centered operator.} For Euclidean balls, $n\ge3$ and $p>\frac n{n-2}$ the superharmonic function $\min(1,|x|^{2-n})$ is a fixed point of $M_0$ in $L^p(\R^n)$ \cite{Ko,IJN}, and so $\eps_K^*(p,0)=0$. Zbarsky \cite[Theorem~1]{Zb} proved $\eps^*_K(p,0)>0$ for $n\le2$, all $K$ and all $1<p<\infty$; for $n=1$ see also \cite{IZ,PL}. For $n\ge3$ and $1<p<\frac n{n-2}$ this was proved for all $K$ in \cite[Theorem~1]{CLI}, and for Euclidean balls it is false for $p=\frac n{n-2}$ \cite[Theorem~2]{CLI}. The constants in \cite[Theorem~1]{CLI} do not depend on $K$. The best $p_0(K)$ with $\eps^*_K(p,0)>0$ for $p<p_0(K)$ was introduced by Zbarsky \cite{Zb}; for many bodies, for example for cubes and $n\ge3$, it is larger than $\frac n{n-2}$ \cite{Zb,CLI}. Theorem~\ref{thm:small}(b) is elementary. For Euclidean balls and $p>\frac n{n-2}$ the best previous upper bound for $\eps^*_K(p,\lambda)$ was of the order $\lambda$ \cite[Theorem~I]{UMD}. For $\eps^*_K(p,0)=0$ and fixed $n$ no quantitative lower bound for $\eps^*_K(p,\lambda)$ as $\lambda\to0$ was known \cite[Section~11]{UMD}.
+
+\emph{Upper bounds for operator norms.} The norms of $M_0$ on $L^p(\R^n)$ are bounded independently of $n$. This was proved by Stein \cite{St82,SS} for Euclidean balls and $p>1$, by Bourgain \cite{Bo86a} for all $K$ and $p=2$, by Bourgain \cite{Bo86b} and Carbery \cite{Ca} for all $K$ and $p>\frac32$, by M\"uller \cite{Mu} for the unit balls of $\ell^n_q$, $1\le q<\infty$, and $p>1$, and by Bourgain \cite{Bo14} for cubes and $p>1$. See the survey \cite{DGM}, and \cite{KMPW} for discrete analogues. In \cite{Bo86a,Bo86b,Ca} the averages over $x+rK$ are compared with the Poisson semigroup. We use the same idea for lower bounds, with the heat semigroup. We do not need a bound for a maximal function of the difference; a bound in $\ell^p$ over the dyadic scales suffices. This is elementary, and it works for all $K$ and all $p>2$.
+
+As far as we know, Theorem~\ref{thm:main}, Theorem~\ref{thm:upper} for bodies other than cubes, Theorem~\ref{thm:small}(a) and~(c), and the results of Section~\ref{sec:joint} are new. The problem sheet \cite{N029} contains the first three of them, with short versions of the proofs.
+
+\subsection{Ideas of the proofs}
+\emph{Theorem~\ref{thm:main}.} By a linear change of variables we may assume that the uniform distribution on $K$ has the identity as its covariance matrix. Then $K$ contains the Euclidean unit ball. Let $u_t=e^{t\Delta/2}f$, $h=M_\lambda f-f$ and
+\[
+\cB^p=\int_0^\infty\!\!\int_{\R^n}\bigl(\sqrt t\,|\nabla u_t|\bigr)^p\dd x\,\frac{dt}t ,
+\]
+the $p$-th power of a Besov norm of $f$. The proof has two steps.
+
+(A) \emph{A gain by a shift.} We have $M_\lambda u_t\le u_t+e^{t\Delta/2}h$. We average $u_t$ over $x+y+rK$, where $r$ is a small multiple of $\lambda\sqrt t$, and $y$ has the direction of $\nabla u_t(x)$ and the Euclidean length $\lambda r$. This shift is admissible, and it raises the average by about $\lambda r|\nabla u_t(x)|$. The averaging itself changes $u_t$ by about $\frac{r^2}2\Delta u_t$, which can be large in high dimensions. But we integrate against a weight $W$, and since $K=-K$, one derivative can be moved to $W$. So the loss is about $\frac{r^2}2\int\ip{\nabla W}{\nabla u_t}$, and no factor $n$ appears. With the weight $W=(\sqrt t|\nabla u_t|)^{p-1}$ and all $t$ together we get $\lambda^2\cB^p\le C_p\nm h_p\nm f_p^{p-1}$ for $p\ge3$.
+
+(B) \emph{Small oscillation.} Let $X$ be a Brownian motion. Then $u_{T-s}(X_s)$, $0\le s\le T$, is a continuous martingale with the last value $f(X_T)$. Its maximal function exceeds $f(X_T)$ by at least $\frac1p\nm f_p$ in $L^p$, up to a term that vanishes as $T\to\infty$; for continuous martingales Doob's inequality can be reversed in this way. If $\cB$ is small, then the martingale stays close to the averages $A_rf(X_T)$ at the corresponding scales, and these are at most $f+h$. So $\nm f_p\le C_p(\nm h_p+\cB)$.
+
+If $\cB\le c_p\nm f_p$ with a small $c_p$, then (B) gives $\nm h_p\ge c_p'\nm f_p$, and otherwise (A) gives $\nm h_p\ge c_p'\lambda^2\nm f_p$. This is \eqref{eq:diff}, and \eqref{eq:main} for $p\ge3$ follows. For $p<3$ we apply \eqref{eq:main} with the exponent $3$ to $f^{p/3}$.
+
+For fixed $n$ an alternative of this kind is used in \cite{IJN}. By \cite[Lemma~1]{IJN} there is a gain at one scale, or $M_\lambda f$ is on most of the body almost as large as the average of $f$. By \cite[Theorem~2]{IJN} the constant is close to $(\frac p{p-1})^{1/p}$ for families of sets which can be partitioned again and again such that the averages of $f$ increase only by factors close to $1$ in each step.
+
+\emph{Theorem~\ref{thm:upper}.} We remove from a cube thin parallel slabs of relative density $1-\theta$, and repeat this at much finer scales. The level sets of $M_1\one_E$ for the resulting set $E$ are nearly as small as possible.
+
+\emph{Theorem~\ref{thm:small}.} The lower bound rests on a quantitative form of \cite[Lemma~1]{IJN}. If $0\le g\le1$ and the mean of $M_\lambda g-g$ on a body is at most $\eta\lambda^2$, then the gradient of a mollification of $g$ is of the order $\sqrt\eta$, and so $g$ is nearly constant. A stopping-time argument and Vitali's covering lemma give (a). For (c) we show that $M_\lambda(u^\alpha)\le(1+C\lambda^2)u^\alpha$ if $u>0$ is superharmonic and $0<\alpha<1$. A shift of the center can raise the average of $u$ by a term of the first order in $\lambda$, but for $u^\alpha$ the strict concavity compensates this up to $C\lambda^2$.
+
+\subsection*{Notation}
+$|x|$ is the Euclidean norm of $x\in\R^n$, $B$ is the closed Euclidean unit ball, $B(a,r)=a+rB$, and $|E|$ is the Lebesgue measure of $E$. For functions with values in a Euclidean space, in particular for gradients and for matrices with the Hilbert--Schmidt norm $|\cdot|$, $\nm F_p$ is the norm of $|F|$ in $L^p(\R^n)$. $\nabla F$ is the matrix of all first derivatives of $F$, $D^2u=\nabla\nabla u$. $C_p$ and $c_p$ denote positive constants that depend only on $p$ and may change from line to line; $p'=\frac p{p-1}$. All functions $f$ to which a maximal operator is applied are non-negative.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The operators}
+Let $f\in L^1_\loc(\R^n)$, $f\ge0$. By definition
+\begin{equation}\label{eq:basic}
+A_rf(x+v)\le M_\lambda f(x)\qquad\text{if }r>0,\ \nm v_K\le\lambda r .
+\end{equation}
+For fixed $r$ and $v$ the left side is a continuous function of $x$, so $M_\lambda f$ is lower semicontinuous. By Lebesgue's theorem $M_\lambda f\ge f$ almost everywhere. If $T$ is an invertible linear map and $M^K_\lambda$ is the operator of $K$, then $M_\lambda^{TK}(f\circ T^{-1})=(M_\lambda^Kf)\circ T^{-1}$. So the quotients $\nm{M_\lambda f}_p/\nm f_p$ and $\nm{M_\lambda f-f}_p/\nm f_p$ do not change, and in all theorems we may replace $K$ by $TK$. If $0<s\le1$, then Jensen's inequality for the averages gives
+\begin{equation}\label{eq:power}
+M_\lambda(f^s)\le(M_\lambda f)^s .
+\end{equation}
+
+\subsection{Normal position}
+Let $w$ be a random point with the uniform distribution on $K$; $\Pb$ and $\E$ denote probability and expectation. The covariance matrix of $w$ is positive definite. We say that $K$ is in \emph{normal position} if it is the identity, that is, if
+\begin{equation}\label{eq:normal}
+\E\ip w\theta^2=1\qquad\text{for all unit vectors }\theta\in\R^n .
+\end{equation}
+Every $K$ has a linear image in normal position. If \eqref{eq:normal} holds, then $\max_{v\in K}\ip v\theta\ge1$ for all unit vectors $\theta$, and hence $B\subset K$. Let $\varrho_K\ge1$ be the largest number with $\varrho_KB\subset K$; then
+\begin{equation}\label{eq:rho}
+\nm v_K\le|v|/\varrho_K\le|v|\qquad(v\in\R^n).
+\end{equation}
+For the Euclidean ball $\varrho_K^2=n+2$, for the cube $\varrho_K^2=3$, and for the cross-polytope $\varrho_K^2=\frac{(n+1)(n+2)}{2n}$.
+
+\begin{lemma}\label{lem:borell}
+Let $K$ be in normal position, let $g$ be a standard Gaussian vector in $\R^n$, and let $2\le q<\infty$. For every linear map $S$ from $\R^n$ to a Euclidean space
+\begin{equation}\label{eq:borell}
+(\E|Sw|^q)^{1/q}\le C_q|S|,\qquad(\E|Sg|^q)^{1/q}\le C_q|S| .
+\end{equation}
+If $F$ is a smooth function with values in a Euclidean space and $F,\nabla F\in L^q$, then for $r>0$
+\begin{equation}\label{eq:diffq}
+\bigl(\E\nm{F(\cdot+rw)-F}_q^q\bigr)^{1/q}\le C_q\,r\,\nm{\nabla F}_q,\qquad\bigl(\E\nm{F(\cdot+rg)-F}_q^q\bigr)^{1/q}\le C_q\,r\,\nm{\nabla F}_q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:normal}, $\E|Sw|^2=|S|^2=\E|Sg|^2$. By Borell's lemma \cite{Bo74,Bo75} the moments of a seminorm of a random vector with a log-concave distribution are comparable, with constants that depend only on the order of the moments. This proves \eqref{eq:borell}. For \eqref{eq:diffq} write $F(x+rw)-F(x)=\int_0^r\nabla F(x+sw)w\dd s$. By Minkowski's inequality the first left side is at most $\int_0^r(\E\int|\nabla F(x+sw)w|^q\dd x)^{1/q}\dd s$. For fixed $w$ and $s$ the substitution $x\mapsto x-sw$ removes the shift. So the integrand is $(\int\E|\nabla F(x)w|^q\dd x)^{1/q}\le C_q\nm{\nabla F}_q$ by \eqref{eq:borell}. The proof for $g$ is the same.
+\end{proof}
+
+\begin{lemma}\label{lem:fourier}
+There is an absolute constant $C$ such that $|\E e^{i\ip\xi w}|\le C/|\xi|$ for every $K$ in normal position and every $\xi\in\R^n\setminus\{0\}$.
+\end{lemma}
+
+\begin{proof}
+By Brunn's theorem $\ip w{\xi/|\xi|}$ has a density $\psi$ that is even and log-concave, and $\int s^2\psi(s)\dd s=1$ by \eqref{eq:normal}. So $\psi$ does not increase on $[0,\infty)$, and by the second mean value theorem
+\[
+|\E e^{i\ip\xi w}|=2\,\Bigl|\int_0^\infty\psi(s)\cos(|\xi|s)\dd s\Bigr|\le\frac{2\psi(0)}{|\xi|} .
+\]
+It remains to bound $\psi(0)$. Let $s_0=\sup\{s\ge0:\psi(s)\ge\psi(0)/e\}\in(0,\infty)$. Then $1=\int\psi\ge2s_0\psi(0)/e$. By log-concavity $\psi(s)\le\psi(0)e^{-s/s_0}$ for $s>s_0$. Hence $1=\int s^2\psi\le C\psi(0)s_0^3\le C\psi(0)(\frac e{2\psi(0)})^3$, and $\psi(0)$ is bounded by an absolute constant.
+\end{proof}
+
+\subsection{The heat semigroup}
+For $t>0$ let $P_tF(x)=\E F(x+\sqrt t\,g)$, that is, $P_t=e^{t\Delta/2}$. These operators commute with translations and with the averages $A_r$, and they are contractions on $L^q$, $1\le q\le\infty$.
+
+\begin{lemma}\label{lem:heat}
+\textup{(i)} If $F$ has values in a Euclidean space, then $\sqrt t\,|\nabla P_tF|\le(P_t|F|^2)^{1/2}$ pointwise. So $\sqrt t\,\nm{\nabla P_tF}_q\le\nm F_q$ for $2\le q\le\infty$.
+
+\textup{(ii)} If $F$ is a vector field on $\R^n$ and $2\le q<\infty$, then $\sqrt t\,\nm{\dv P_tF}_q\le C_q\nm F_q$.
+
+\textup{(iii)} If $z\in\R^n$, $|z|\le\sqrt t$, then $|P_{t/2}F(x+z)|\le e\,(P_{t/2}|F|^2(x))^{1/2}$.
+\end{lemma}
+
+\begin{proof}
+(i) Integration by parts for the Gaussian measure gives $\sqrt t\,\nabla P_tF(x)=\E F(x+\sqrt tg)\otimes g$. The scalar product of this matrix with a matrix $S$ is $\E\ip{F(x+\sqrt tg)}{Sg}\le(P_t|F|^2(x))^{1/2}(\E|Sg|^2)^{1/2}$, and $\E|Sg|^2=|S|^2$. The norm inequality follows, since $P_t$ is a contraction on $L^{q/2}$.
+
+(ii) Let $\vp\in L^{q'}$ be scalar. For a unit vector $\theta$ H\"older's inequality gives $|\E\vp(x+\sqrt tg)\ip g\theta|\le(P_t|\vp|^{q'}(x))^{1/q'}(\E|\ip g\theta|^q)^{1/q}$. So $\sqrt t\,|\nabla P_t\vp|\le C_q(P_t|\vp|^{q'})^{1/q'}$ pointwise and $\sqrt t\,\nm{\nabla P_t\vp}_{q'}\le C_q\nm\vp_{q'}$. Since $\int\vp\dv P_tF=-\int\ip{\nabla P_t\vp}F$, (ii) follows by duality.
+
+(iii) The density $\gamma$ of $\sqrt{t/2}\,g$ satisfies $\gamma(y-z)=\gamma(y)e^{2\ip yz/t-|z|^2/t}$. By the Cauchy--Schwarz inequality $|P_{t/2}F(x+z)|\le(P_{t/2}|F|^2(x))^{1/2}(\E e^{4\ip{\sqrt{t/2}\,g}z/t-2|z|^2/t})^{1/2}$, and the last expectation is $e^{4|z|^2/t-2|z|^2/t}\le e^2$.
+\end{proof}
+
+The next lemma is due to Stein \cite[Chapters~II,~III]{St70}; that the constants do not depend on $n$ is important for us. We give the short proof with Brownian motion, since we need the same setting in Section~\ref{sec:small}. Let $T>0$, let $b=(b_s)_{0\le s\le T}$ be a Brownian motion in $\R^n$ with $b_0=0$, and let $\M$ be the product of the Lebesgue measure on $\R^n$ and the distribution of $b$. Let $X_s=x+b_s$ on this measure space, and let $\tn\cdot_q$ be the norm of $L^q(\M)$. For every $s$ the distribution of $X_s$ under $\M$ is the Lebesgue measure. Moreover
+\begin{equation}\label{eq:reversal}
+\text{under $\M$, $y=X_T$ and $\beta_t=X_{T-t}-X_T$, $0\le t\le T$, have the joint distribution of $x$ and $b$.}
+\end{equation}
+For $f\in L^q(\R^n)$, $1<q<\infty$, put
+\begin{equation}\label{eq:mart}
+u_t=P_tf\quad(t>0),\qquad m_s=u_{T-s}(X_s)\quad(0\le s<T),\qquad m_T=f(X_T).
+\end{equation}
+For almost every fixed $x$ this is the martingale $\E[f(x+b_T)|b_{s'},s'\le s]$. It is continuous for $s<T$, and $m_s\to m_T$ almost surely as $s\to T$.
+
+\begin{lemma}\label{lem:LP}
+\textup{(i)} $\nm{\sup_{t>0}P_t|f|}_q\le q'\,\nm f_q$ for $1<q<\infty$.
+
+\textup{(ii)} $\nm{\sup_{t>0}\sqrt t\,|\nabla u_t|}_q\le C_q\nm f_q$ for $2<q<\infty$.
+
+\textup{(iii)} $\bigl\|(\int_0^\infty|\nabla u_t|^2\dd t)^{1/2}\bigr\|_q\le C_q\nm f_q$ for $2\le q<\infty$.
+\end{lemma}
+
+\begin{proof}
+(i) Let $f\ge0$. By Doob's inequality for almost every $x$, integrated over $x$, $\tn{\sup_{s<T}m_s}_q\le q'\tn{m_T}_q=q'\nm f_q$. By \eqref{eq:reversal} $m_{T-t}=u_t(y+\beta_t)$, and the mean of this over $\beta$ is $P_tu_t(y)=P_{2t}f(y)$. So $\sup_{t\le T}P_{2t}f(y)$ is at most the mean over $\beta$ of $\sup_{s<T}m_s$, and its norm in $L^q(dy)$ is at most $q'\nm f_q$. Let $T\to\infty$.
+
+(ii) By Lemma~\ref{lem:heat}(i) the function is at most $(\sup_tP_t(f^2))^{1/2}$. Use (i) with the exponent $\frac q2>1$.
+
+(iii) By It\^o's formula the quadratic variation of $m$ on $[0,T)$ is $\int_0^T|\nabla u_{T-s}(X_s)|^2\dd s$. By the inequality of Burkholder, Davis and Gundy \cite{BDG} for almost every $x$, integrated over $x$, $\tn{(\int_0^T|\nabla u_{T-s}(X_s)|^2\dd s)^{1/2}}_q\le C_q\tn{m_T-m_0}_q\le C_q\nm f_q$. By \eqref{eq:reversal} the integral is $\int_0^T|\nabla u_t(y+\beta_t)|^2\dd t$. Since $\frac q2\ge1$, Jensen's inequality for the mean over $\beta$ gives $\nm{(\int_0^TP_t|\nabla u_t|^2\dd t)^{1/2}}_q\le C_q\nm f_q$. Finally $|\nabla u_{2t}|^2=|P_t\nabla u_t|^2\le P_t|\nabla u_t|^2$, so $\int_0^{2T}|\nabla u_t|^2\dd t=2\int_0^T|\nabla u_{2t}|^2\dd t\le2\int_0^TP_t|\nabla u_t|^2\dd t$. Let $T\to\infty$.
+\end{proof}
+
+\subsection{The oscillation of a function}
+Let $2<p<\infty$, $f\in L^p(\R^n)$ and $u_t=P_tf$. Put
+\begin{equation}\label{eq:B}
+a(t)=\sqrt t\,\nm{\nabla u_t}_p,\qquad\cB=\cB_p(f)=\Bigl(\int_0^\infty a(t)^p\,\frac{dt}t\Bigr)^{1/p}.
+\end{equation}
+
+\begin{lemma}\label{lem:B}
+\textup{(i)} $\cB\le C_p\nm f_p$. \ \textup{(ii)} $t\,\nm{D^2u_t}_p\le2a(\frac t2)$. \ \textup{(iii)} $\sum_{k\in\Z}a(4^k)^p\le2^p\cB^p$.
+\end{lemma}
+
+\begin{proof}
+(i) $\cB^p=\int\int_0^\infty(\sqrt t|\nabla u_t|)^{p-2}|\nabla u_t|^2\dd t\dd x\le\int(\sup_t\sqrt t|\nabla u_t|)^{p-2}\int_0^\infty|\nabla u_t|^2\dd t\dd x$. By H\"older's inequality with the exponents $\frac p{p-2}$, $\frac p2$ and Lemma~\ref{lem:LP} this is at most $C_p\nm f_p^p$.
+
+(ii) $D^2u_t=\nabla P_{t/2}(\nabla u_{t/2})$. By Lemma~\ref{lem:heat}(i) $t\,\nm{D^2u_t}_p\le t(\frac t2)^{-1/2}\nm{\nabla u_{t/2}}_p=2a(\frac t2)$.
+
+(iii) As $\nabla u_t=P_{t-s}\nabla u_s$ for $s<t$, $\nm{\nabla u_t}_p$ does not increase with $t$. So $a(4^k)\le2a(t)$ for $4^{k-1}\le t\le4^k$. Integrate $a(4^k)^p\le2^pa(t)^p$ over this interval with respect to $\frac{dt}t$, and note that $\int_{4^{k-1}}^{4^k}\frac{dt}t=\log4>1$.
+\end{proof}
+
+\section{A gain by a shift of the center}\label{sec:shift}
+
+\begin{proposition}\label{prop:A}
+Let $K$ be in normal position, $3\le p<\infty$, $0<\lambda\le1$, $0\le f\in L^p(\R^n)$, $h=M_\lambda f-f$ and $\mu=\min(1,\lambda\varrho_K)$. Then
+\[
+\mu^2\,\cB_p(f)^p\le C_p\,\nm h_p\,\nm f_p^{p-1}.
+\]
+\end{proposition}
+
+\begin{proof}
+$h\in L^p$, because $M_\lambda$ is bounded on $L^p(\R^n)$ (only $h\in L^p$ is used, not the size of the norm), and $h\ge0$ almost everywhere. We apply $P_t$ to \eqref{eq:basic}. Since $P_t$ commutes with translations and with $A_r$,
+\begin{equation}\label{eq:ut}
+A_ru_t(x+v)\le u_t(x)+P_th(x)\qquad\text{for all }x\in\R^n,\ t,r>0\text{ and }\nm v_K\le\lambda r .
+\end{equation}
+Here $v$ may depend on $x$ and $t$. Fix $t$ and write $u=u_t$, $F=\sqrt t\,\nabla u$ and $W=|F|^{p-1}$. So $\nm F_p=a(t)$ and $\nm W_{p'}=a(t)^{p-1}$. Let $0<\epsilon\le1$ and $r=\epsilon\sqrt t$. Let $v(x)=\mu r\,\nabla u(x)/|\nabla u(x)|$ if $\nabla u(x)\ne0$, and $v(x)=0$ otherwise. Then $|v(x)|\le\mu r$, and $\nm{v(x)}_K\le\lambda r$ by \eqref{eq:rho}. We multiply \eqref{eq:ut} by $W$ and integrate:
+\begin{equation}\label{eq:I123}
+\int W\,P_th\dd x\ge\int W(x)\bigl[A_ru(x+v(x))-u(x)\bigr]\dd x=I_1+I_2+I_3,
+\end{equation}
+\[
+I_1=\int W\,(A_ru-u)\dd x,\qquad I_2=\int W\ip v{\nabla A_ru}\dd x,\qquad I_3=\int W\bigl[A_ru(x+v)-A_ru(x)-\ip v{\nabla A_ru(x)}\bigr]\dd x .
+\]
+
+\emph{The loss $I_1$.} We have $I_1=\E\int W(x)(u(x+rw)-u(x))\dd x$. The random points $w$ and $-w$ have the same distribution. We replace $w$ by $-w$ and then substitute $x\mapsto x+rw$; this gives $I_1=-\E\int W(x+rw)(u(x+rw)-u(x))\dd x$. The mean of the two formulas is
+\[
+I_1=-\tfrac12\,\E\int\bigl(W(x+rw)-W(x)\bigr)\bigl(u(x+rw)-u(x)\bigr)\dd x .
+\]
+Since $\bigl||\xi|^{p-1}-|\zeta|^{p-1}\bigr|\le(p-1)(|\xi|^{p-2}+|\zeta|^{p-2})|\xi-\zeta|$, H\"older's inequality for the product measure with the exponents $\frac p{p-2},p,p$ gives
+\[
+|I_1|\le(p-1)\,a(t)^{p-2}\bigl(\E\nm{F(\cdot+rw)-F}_p^p\bigr)^{1/p}\bigl(\E\nm{u(\cdot+rw)-u}_p^p\bigr)^{1/p}.
+\]
+By \eqref{eq:diffq} and Lemma~\ref{lem:B}(ii) the first bracket has the norm $\le C_pr\sqrt t\,\nm{D^2u}_p\le C_p\epsilon\,a(\frac t2)$, and the second one $\le C_pr\nm{\nabla u}_p=C_p\epsilon\,a(t)$. Hence $|I_1|\le C_p\epsilon^2a(t)^{p-1}a(\frac t2)$.
+
+\emph{The gain $I_2$.} We have $W\ip v{\nabla A_ru}=\mu\epsilon\,|F|^{p-2}\ip F{A_rF}$. As $\nm{A_rF-F}_p\le(\E\nm{F(\cdot+rw)-F}_p^p)^{1/p}\le C_p\epsilon\,a(\frac t2)$,
+\[
+I_2\ge\mu\epsilon\,a(t)^p-C_p\mu\epsilon^2a(t)^{p-1}a(\tfrac t2).
+\]
+
+\emph{The remainder $I_3$.} As $|v|\le\mu r\le\sqrt t$, the bracket in $I_3$ is at most $\frac12\mu^2r^2\sup_{|z|\le\sqrt t}|D^2A_ru(x+z)|$ in absolute value. Now $D^2A_ru=P_{t/2}(A_rD^2u_{t/2})$. By Lemma~\ref{lem:heat}(iii) the supremum is at most $e(P_{t/2}|A_rD^2u_{t/2}|^2(x))^{1/2}$. Its norm in $L^p$ is at most $e\nm{D^2u_{t/2}}_p\le\frac{4e}t\,a(\frac t4)$, by Lemma~\ref{lem:B}(ii) for $\frac t2$. So $|I_3|\le2e\mu^2\epsilon^2a(t)^{p-1}a(\frac t4)$.
+
+\emph{All scales.} Altogether $\int W_tP_th\dd x\ge\mu\epsilon\,a(t)^p-C_p\epsilon^2a(t)^{p-1}(a(\frac t2)+a(\frac t4))$, where $W_t=(\sqrt t|\nabla u_t|)^{p-1}$. We integrate with respect to $\frac{dt}t$. This measure is invariant under dilations, so by H\"older's inequality $\int_0^\infty a(t)^{p-1}a(\frac t2)\frac{dt}t\le\cB^p$, and the same holds for $\frac t4$. As $\cB<\infty$,
+\begin{equation}\label{eq:allt}
+(\mu\epsilon-C_p\epsilon^2)\,\cB^p\le\int_0^\infty\!\!\int W_t\,P_th\dd x\,\frac{dt}t .
+\end{equation}
+Since $p\ge3$, $\int_0^\infty W_t\frac{dt}t=\int_0^\infty(\sqrt t|\nabla u_t|)^{p-3}|\nabla u_t|^2\dd t\le(\sup_t\sqrt t|\nabla u_t|)^{p-3}\int_0^\infty|\nabla u_t|^2\dd t$. So the right side of \eqref{eq:allt} is at most
+\[
+\int\Bigl(\sup_{t>0}P_th\Bigr)\Bigl(\sup_{t>0}\sqrt t\,|\nabla u_t|\Bigr)^{p-3}\Bigl(\int_0^\infty|\nabla u_t|^2\dd t\Bigr)\dd x\le C_p\,\nm h_p\,\nm f_p^{p-3}\,\nm f_p^2
+\]
+by H\"older's inequality with the exponents $p,\frac p{p-3},\frac p2$ and Lemma~\ref{lem:LP}. In \eqref{eq:allt} let $C_p\ge1$ and $\epsilon=\frac\mu{2C_p}$. The left side is then $\frac{\mu^2}{4C_p}\cB^p$.
+\end{proof}
+
+\section{Functions with a small oscillation}\label{sec:small}
+
+\begin{proposition}\label{prop:B}
+Let $K$ be in normal position, $2<p<\infty$, $0\le f\in L^p(\R^n)$ and $0\le h\in L^p(\R^n)$. Suppose that $A_rf\le f+h$ almost everywhere, for every $r>0$. Then
+\[
+\nm f_p\le C_p\bigl(\nm h_p+\cB_p(f)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+We may assume $f\ne0$. Let $T=4^{k_0}$, $k_0\in\N$. We use the martingale \eqref{eq:mart}, and put $m^*=\sup_{0\le s<T}m_s$; so $m^*\ge m_T$.
+
+\emph{Step 1: a lower bound for $m^*-m_T$.} Fix $x$, such that $m$ is a martingale with $\E(m_T)^p<\infty$. Then $m_0=u_T(x)$ is a number, and $\E m_T=m_0$. For $\alpha>m_0$ let $\sigma_\alpha$ be the first time $s<T$ with $m_s=\alpha$. By continuity $\{m^*>\alpha\}\subset\{\sigma_\alpha<T\}\subset\{m^*\ge\alpha\}$. So $\E[m_T;m^*\ge\alpha]=\alpha\,\Pb(m^*\ge\alpha)$ for all $\alpha>m_0$ except countably many. We multiply by $(p-1)\alpha^{p-2}$ and integrate over $\alpha>m_0$:
+\[
+\E\bigl[m_T\bigl((m^*)^{p-1}-m_0^{p-1}\bigr)\bigr]=\tfrac{p-1}p\,\E\bigl[(m^*)^p-m_0^p\bigr].
+\]
+All terms are finite by Doob's inequality. With $\E m_T=m_0$ this becomes $\E[(m^*)^{p-1}(m^*-m_T)]=\frac1p\E(m^*)^p-\frac1pm_0^p$. We integrate over $x$ and use H\"older's inequality on the left side:
+\[
+\tn{m^*}_p^{p-1}\,\tn{m^*-m_T}_p\ge\tfrac1p\bigl(\tn{m^*}_p^p-\nm{u_T}_p^p\bigr).
+\]
+As $\tn{m^*}_p\ge\tn{m_T}_p=\nm f_p$, division by $\tn{m^*}_p^{p-1}$ gives
+\begin{equation}\label{eq:doob}
+\tn{m^*-m_T}_p\ge\tfrac1p\bigl(\nm f_p-\nm{u_T}_p^p\,\nm f_p^{1-p}\bigr).
+\end{equation}
+
+\emph{Step 2: comparison with averages.} We use \eqref{eq:reversal} and write $y=X_T$; so $m_{T-t}=u_t(y+\beta_t)$ and $m_T=f(y)$. Let $4^{k-1}<t\le4^k$, $k\le k_0$. By hypothesis $A_{2^k}f(y)\le f(y)+h(y)$ for almost every $y$ and all $k$. Hence $u_t(y+\beta_t)-f(y)\le h(y)+U_k+V_k+Z_k$ with
+\begin{gather*}
+U_k=\sup_{4^{k-1}<t\le4^k}\bigl|u_t(y+\beta_t)-u_{4^k}(y+\beta_{4^k})\bigr|,\qquad V_k=\bigl|u_{4^k}(y+\beta_{4^k})-u_{4^k}(y)\bigr|,\\
+Z_k=\bigl|P_{4^k}f(y)-A_{2^k}f(y)\bigr| .
+\end{gather*}
+A supremum over $k$ is at most the $\ell^p$ norm over $k$. So
+\begin{equation}\label{eq:UVZ}
+\tn{m^*-m_T}_p\le\nm h_p+\Bigl(\sum_{k\le k_0}\tn{U_k}_p^p\Bigr)^{1/p}+\Bigl(\sum_{k\le k_0}\tn{V_k}_p^p\Bigr)^{1/p}+\Bigl(\sum_{k\le k_0}\nm{(P_{4^k}-A_{2^k})f}_p^p\Bigr)^{1/p}.
+\end{equation}
+
+\emph{Step 3: $U_k$ and $V_k$.} The variable $\beta_{4^k}$ is distributed like $2^kg$ and independent of $y$. So by \eqref{eq:diffq} $\tn{V_k}_p\le C_p2^k\nm{\nabla u_{4^k}}_p=C_pa(4^k)$. $U_k$ is the supremum of $|m_s-m_{T-4^k}|$ over $T-4^k\le s<T-4^{k-1}$. By Doob's inequality $\tn{U_k}_p\le p'\tn{m_{T-4^{k-1}}-m_{T-4^k}}_p$. Let $q=u_{4^{k-1}}$ and $\sigma=4^k-4^{k-1}=3\cdot4^{k-1}$. The increment has the distribution of $q(z+\sqrt\sigma g)-P_\sigma q(z)$, where $z$ has the Lebesgue measure as its distribution and is independent of $g$. Its norm is at most $2(\E\nm{q(\cdot+\sqrt\sigma g)-q}_p^p)^{1/p}\le C_p\sqrt\sigma\,\nm{\nabla q}_p\le C_pa(4^{k-1})$. By Lemma~\ref{lem:B}(iii) the first two sums in \eqref{eq:UVZ} contribute at most $C_p\cB$.
+
+\emph{Step 4: $Z_k$.} Let $\rho=2^k$. In $L^p$ we have $P_{\rho^2}f-f=\frac12\int_0^{\rho^2}\Delta P_sf\dd s=\int_0^{\rho^2/2}\dv P_\sigma(\nabla u_\sigma)\dd\sigma$, where we have put $s=2\sigma$. We apply $A_\rho$ and get
+\begin{equation}\label{eq:Z}
+(P_{\rho^2}-A_\rho)f=(1-A_\rho)u_{\rho^2}+\int_0^{\rho^2/2}R_\sigma\bigl(\sqrt\sigma\,\nabla u_\sigma\bigr)\frac{d\sigma}\sigma,\qquad R_\sigma F=\sqrt\sigma\,A_\rho\dv P_\sigma F .
+\end{equation}
+By \eqref{eq:diffq} $\nm{(1-A_\rho)u_{\rho^2}}_p\le C_p\rho\nm{\nabla u_{\rho^2}}_p=C_pa(4^k)$. The operator $R_\sigma$ maps vector fields to functions. By Lemma~\ref{lem:heat}(ii) its norm on $L^{2p}$ is at most $C_p$. On $L^2$ it acts on the Fourier transform by $\hat F(\xi)\mapsto i\sqrt\sigma\,\ip{\hat F(\xi)}\xi\,\E e^{i\rho\ip\xi w}\,e^{-\sigma|\xi|^2/2}$. By Lemma~\ref{lem:fourier} its norm on $L^2$ is at most $\sup_\xi\sqrt\sigma\,|\xi|\frac C{\rho|\xi|}=C\sqrt\sigma/\rho$. By the Riesz--Thorin theorem its norm on $L^p$ is at most $C_p(\sqrt\sigma/\rho)^\theta$ with $\theta=\frac1{p-1}$, because $\frac1p=\frac{1-\theta}{2p}+\frac\theta2$. Hence
+\[
+\nm{(P_{4^k}-A_{2^k})f}_p\le C_pa(4^k)+C_p\int_0^{4^k}\bigl(\sigma4^{-k}\bigr)^{\theta/2}a(\sigma)\,\frac{d\sigma}\sigma .
+\]
+By H\"older's inequality the $p$-th power of the integral is at most $C_p\int_0^{4^k}(\sigma4^{-k})^{\theta/2}a(\sigma)^p\frac{d\sigma}\sigma$, and $\sum_{k:\,4^k\ge\sigma}(\sigma4^{-k})^{\theta/2}\le C_p$. With Lemma~\ref{lem:B}(iii) it follows that the last sum in \eqref{eq:UVZ} contributes at most $C_p\cB$.
+
+\emph{Conclusion.} By \eqref{eq:doob} and \eqref{eq:UVZ} $\frac1p(\nm f_p-\nm{P_Tf}_p^p\nm f_p^{1-p})\le\nm h_p+C_p\cB$, where $C_p$ does not depend on $T$. As $T\to\infty$, $\nm{P_Tf}_p\to0$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+We prove a little more.
+
+\begin{theorem}\label{thm:rho}
+Let $K\subset\R^n$ be a symmetric convex body in normal position, $0<\lambda\le1$, and $\mu=\min(1,\lambda\varrho_K)\ge\lambda$. Then for all $0\le f\in L^p(\R^n)$
+\begin{align}
+\nm{M_\lambda f-f}_p&\ge c_p\,\mu^2\,\nm f_p&&(3\le p<\infty),\label{eq:diffmu}\\
+\nm{M_\lambda f}_p^p&\ge\bigl(1+c_p\,\mu^{2\max(p,3)}\bigr)\nm f_p^p&&(1<p<\infty).\label{eq:mainmu}
+\end{align}
+\end{theorem}
+
+\begin{proof}
+Let $p\ge3$ and $h=M_\lambda f-f$. By \eqref{eq:basic} with $v=0$ the hypothesis of Proposition~\ref{prop:B} holds. Let $C_p$ be the constant of Proposition~\ref{prop:B}. If $C_p\cB_p(f)\le\frac12\nm f_p$, then $\nm h_p\ge\frac1{2C_p}\nm f_p\ge\frac{\mu^2}{2C_p}\nm f_p$. Otherwise $\cB_p(f)^p>(2C_p)^{-p}\nm f_p^p$, and Proposition~\ref{prop:A} gives $\nm h_p\ge c_p\mu^2\nm f_p$. This proves \eqref{eq:diffmu}. Since $(\alpha+\beta)^p\ge\alpha^p+\beta^p$ for $\alpha,\beta\ge0$,
+\[
+\nm{M_\lambda f}_p^p=\nm{f+h}_p^p\ge\nm f_p^p+\nm h_p^p\ge\bigl(1+c_p^p\,\mu^{2p}\bigr)\nm f_p^p .
+\]
+Let now $1<p<3$ and $q=f^{p/3}\in L^3(\R^n)$. By \eqref{eq:power} $M_\lambda q\le(M_\lambda f)^{p/3}$. Hence by the case $p=3$
+\[
+\nm{M_\lambda f}_p^p\ge\nm{M_\lambda q}_3^3\ge(1+c\,\mu^6)\nm q_3^3=(1+c\,\mu^6)\nm f_p^p .\qedhere
+\]
+\end{proof}
+
+Theorem~\ref{thm:main} follows, because every $K$ has a linear image in normal position and $\mu\ge\lambda$.\qed
+
+\begin{remark}
+(a) The parameter $\lambda>0$ is used only in Proposition~\ref{prop:A}. For $\lambda=0$ and $\mu=0$ this proposition is empty. Proposition~\ref{prop:B} holds for the centered operator, too. If $M_0f=f$, then it says that $\nm f_p\le C_p\cB_p(f)$: the fixed points of $M_0$ oscillate.
+
+(b) For $p\to1$ the constant in \eqref{eq:main} stays bounded, while $\eps^*_K(p,\lambda)\to\infty$; see (ii) in Section~\ref{ss:known}. For $p\to\infty$ and fixed $\lambda<1$ the constant must decay exponentially. For $n=1$, $K=[-1,1]$ and $f=\one_{[0,1]}$ we have $M_\lambda f=\frac{1+\lambda}{2(1+s)}$ at the distance $s>0$ from $[0,1]$, so $\nm{M_\lambda f}_p^p-\nm f_p^p=\frac2{p-1}(\frac{1+\lambda}2)^p$.
+
+(c) For $1<p<3$ one gets $\nm{M_\lambda f-f}_p\ge c\,\lambda^{6/p}\nm f_p$: with $q=f^{p/3}$ we have $M_\lambda q-q\le(M_\lambda f)^{p/3}-f^{p/3}\le(M_\lambda f-f)^{p/3}$.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:upper}}\label{sec:upper}
+
+In this section $M=M_1$ is the uncentered operator of $K$, $S$ always denotes a set $a+rK$, $r>0$, and $\kappa=|K|/(\diam K)^n$; so $|S|=\kappa(\diam S)^n$. We construct sets $E$ for which $\nm{M\one_E}_p^p/|E|$ is close to $\frac p{p-1}$. We take a cube and remove thin slabs from it, at many different scales. In \cite{MLB} sets of this type are used for intervals, and more complicated ones for parallelepipeds.
+
+Let $\cG$ be the class of all sets $G=A\times(0,1)^{n-1}$, where $A\subset(0,1)$ is a non-empty finite union of disjoint open intervals ($G=A$ if $n=1$). For $\theta\in(0,1)$ and $\delta>0$ let $P_\delta=\{x\in\R^n:\ x_1\in\delta(k,k+\theta)\text{ for some }k\in\Z\}$. If $G\in\cG$, then $G\cap P_\delta\in\cG$ for all small $\delta$.
+
+\begin{lemma}\label{lem:sets1}
+Let $G\in\cG$.
+
+\textup{(i)} $\{M\one_G\ge1\}\subset\overline G$, and so $|\{M\one_G\ge1\}|=|G|$.
+
+\textup{(ii)} Let $0<s\le1$ and $G_\delta=G\cap P_\delta$. As $\delta\to0$, $|G_\delta|\to\theta|G|$ and $\limsup|\{M\one_{G_\delta}\ge\theta s\}|\le|\{M\one_G\ge s\}|$.
+\end{lemma}
+
+\begin{proof}
+(i) Always $M\one_G\le1$. Let $M\one_G(x)=1$. There are $S_i=a_i+r_iK\ni x$ with $|S_i\cap G|/|S_i|\to1$. Then $|S_i|\le2|G|$ for large $i$, and after passing to a subsequence $r_i\to r\ge0$ and $a_i\to a$. If $r=0$, then $x\in\overline G$, because $S_i$ meets $G$ and $\diam S_i\to0$. If $r>0$, let $S=a+rK$. Then $x\in S$ and $|S\cap G|=|S|$. So the open set $\interior S\setminus\overline G$ has measure $0$ and is empty, and $S\subset\overline G$. The last claim follows because $|\overline G\setminus G|=0$ and $M\one_G\ge1$ on the open set $G$.
+
+(ii) Let $A$ have $L$ components. The function $\one_{P_\delta}-\theta$ depends only on $x_1$, has the period $\delta$ and the mean $0$, and it is bounded by $1$. So its integral over an interval of the $x_1$-axis is at most $\delta$ in absolute value. For $x'\in(0,1)^{n-1}$ the set $\{x_1\in A:\ (x_1,x')\in S\}$ is a union of at most $L$ intervals, because $S$ is convex. Hence
+\begin{equation}\label{eq:strips}
+\bigl||S\cap G_\delta|-\theta\,|S\cap G|\bigr|\le L\delta\qquad\text{for all }S .
+\end{equation}
+For $S\supset G$ this gives $|G_\delta|\to\theta|G|$. Let $\epsilon>0$ and $\dist(x,\overline G)>\epsilon$. If $x\in S$ and $S$ meets $G$, then $\diam S>\epsilon$ and $|S|\ge\kappa\epsilon^n$. So \eqref{eq:strips} gives $M\one_{G_\delta}(x)\le\theta M\one_G(x)+L\delta/(\kappa\epsilon^n)$, and
+\[
+\{M\one_{G_\delta}\ge\theta s\}\subset\{x:\dist(x,\overline G)\le\epsilon\}\cup\bigl\{M\one_G\ge s-L\delta/(\theta\kappa\epsilon^n)\bigr\}.
+\]
+The sets $\{M\one_G\ge s'\}$, $s'>0$, are bounded, because $M\one_G(x)\le|G|/(\kappa\dist(x,G)^n)$ for $x\notin\overline G$. Let first $\delta\to0$ and then $\epsilon\to0$. The upper limit is at most $|\overline G\cup\{M\one_G\ge s\}|=|\{M\one_G\ge s\}|$, since $M\one_G\ge1\ge s$ on $G$ and $|\overline G\setminus G|=0$.
+\end{proof}
+
+\begin{lemma}\label{lem:sets2}
+Let $0<\theta<1$, $N\in\N$ and $\tau>0$. There is a set $E\in\cG$ with
+\[
+|\{M\one_E\ge\theta^k\}|\le(1+\tau)\,\theta^{-k}\,|E|\qquad\text{for }k=0,1,\dots,N .
+\]
+\end{lemma}
+
+\begin{proof}
+Choose $\epsilon\in(0,1)$ with $(\frac{1+\epsilon}{1-\epsilon})^N\le1+\tau$, and let $E_0=(0,1)^n$. If $E_{j-1}\in\cG$ has been chosen, let $E_j=E_{j-1}\cap P_\delta$, where $\delta=\delta_j$ is so small that $E_j\in\cG$ and
+\[
+|E_j|\ge(1-\epsilon)\theta|E_{j-1}|,\qquad|\{M\one_{E_j}\ge\theta^k\}|\le(1+\epsilon)\,|\{M\one_{E_{j-1}}\ge\theta^{k-1}\}|\quad(1\le k\le j).
+\]
+This is possible by Lemma~\ref{lem:sets1}(ii) with $s=\theta^{k-1}$. Let $E=E_N$. For $0\le k\le N$ we apply the second inequality $k$ times and then Lemma~\ref{lem:sets1}(i):
+\[
+|\{M\one_E\ge\theta^k\}|\le(1+\epsilon)^k|\{M\one_{E_{N-k}}\ge1\}|=(1+\epsilon)^k|E_{N-k}|\le\Bigl(\frac{1+\epsilon}{1-\epsilon}\Bigr)^k\theta^{-k}|E|.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper}]
+Let $q=\frac{1+p}2\in(1,p)$, and let $C$ be the $q$-th power of the norm of $M$ on $L^q(\R^n)$. Let $E$ be a set from Lemma~\ref{lem:sets2}. We have $|\{M\one_E>t\}|=0$ for $t\ge1$. If $\theta^N\le t<1$, choose $k\in\{1,\dots,N\}$ with $\theta^k\le t<\theta^{k-1}$; then $|\{M\one_E>t\}|\le(1+\tau)\theta^{-k}|E|\le\frac{1+\tau}{\theta t}|E|$. If $0<t<\theta^N$, then $|\{M\one_E>t\}|\le Ct^{-q}|E|$ by Chebyshev's inequality. Hence
+\[
+\frac{\nm{M\one_E}_p^p}{|E|}\le\frac{1+\tau}\theta\int_0^1p\,t^{p-2}\dd t+C\int_0^{\theta^N}p\,t^{p-1-q}\dd t=\frac{1+\tau}\theta\cdot\frac p{p-1}+\frac{Cp}{p-q}\,\theta^{N(p-q)} .
+\]
+Choose first $\theta$ close to $1$, then $N$ large, and let $\tau$ be small. The right side is then as close to $\frac p{p-1}$ as we like. The last claim of the theorem follows from $M_\lambda\le M_1$.
+\end{proof}
+
+\section{The dependence on \texorpdfstring{$\lambda$}{lambda} in a fixed dimension}\label{sec:lambda}
+
+In Sections~\ref{ss:onescale} and~\ref{ss:lowerfixed} we may replace $K$ by a linear image. Let $v_1,\dots,v_n\in K$ be such that $|\det(v_1,\dots,v_n)|$ is maximal, and map $v_i$ to $\sqrt n\,e_i$. The coordinates of every point of $K$ in the basis $v_1,\dots,v_n$ are at most $1$ in absolute value. So the image of $K$ contains the points $\pm\sqrt n\,e_i$ and is contained in $\sqrt n\,[-1,1]^n$. Hence we may assume that
+\begin{equation}\label{eq:pos}
+B\subset K\subset nB .
+\end{equation}
+Then $|x|/n\le\nm x_K\le|x|$.
+
+\subsection{One scale}\label{ss:onescale}
+
+\begin{lemma}\label{lem:onescale}
+For every $n\ge1$ and $\kappa\in(0,1)$ there is $\eta=\eta(n,\kappa)\in(0,1)$ such that the following holds for all $K$ with \eqref{eq:pos} and all $\lambda\in(0,1]$. If $g:\R^n\to[0,1]$ is measurable and $A_4(M_\lambda g-g)(0)\le\eta\lambda^2$, then $A_2\bigl(|g-A_1g(0)|\bigr)(0)\le\kappa$.
+\end{lemma}
+
+\begin{proof}
+Let $G=M_\lambda g$ and $\delta=A_4(G-g)(0)\le\eta\lambda^2$. Let $0<s\le\frac12$ and $u=A_sA_sg$. So $u(y)=\int\vp(z)g(y-z)\dd z$ with an even function $\vp\ge0$ such that $\int\vp=1$, $\vp\le|sK|^{-1}$, and $\vp=0$ outside $2sK\subset K$. We write $C(s)$ for constants that depend only on $n$ and $s$.
+
+\emph{(i) The gain of $u$.} Let $y\in3K$, $r>0$ and $\nm v_K\le\lambda r$. As $A_rg(y-z+v)\le G(y-z)$ for all $z$,
+\[
+A_ru(y+v)=\int\vp(z)A_rg(y-z+v)\dd z\le u(y)+\int\vp(z)(G-g)(y-z)\dd z\le u(y)+\Bigl(\frac4s\Bigr)^n\delta .
+\]
+
+\emph{(ii) Smoothness.} If $\psi$ is measurable and $|\psi|\le1$, then $|A_s\psi(x+b)-A_s\psi(x)|\le|(sK+b)\triangle sK|/|sK|\le C(s)|b|$. So $A_sg$ is a Lipschitz function, and $\nabla u=A_s\nabla(A_sg)$ is a Lipschitz function, too, both with constants $C(s)$. The mean of $z$ over $rK$ is $0$, and $|v+z|\le n(\lambda r+r)\le2nr$ for $z\in rK$. Hence
+\[
+A_ru(y+v)\ge u(y)+\ip{\nabla u(y)}v-C(s)r^2 .
+\]
+
+\emph{(iii) The gradient is small.} By (i) and (ii) $\ip{\nabla u(y)}v\le C(s)(r^2+\delta)$ for $y\in3K$, $r>0$ and $\nm v_K\le\lambda r$. If $\nabla u(y)\ne0$, take $v=\lambda r\nabla u(y)/|\nabla u(y)|$ and $r=\sqrt\eta\,\lambda$; then $\nm v_K\le|v|=\lambda r$. We get $\sqrt\eta\,\lambda^2|\nabla u(y)|\le2C(s)\eta\lambda^2$. So $|\nabla u|\le C(s)\sqrt\eta$ on $3K$. Let $m=u(0)$. Then $|u-m|\le\omega$ on $3K$ with $\omega=C(s)\sqrt\eta$.
+
+\emph{(iv) $g$ is close to $m$.} For almost every $y\in3K$ we have $u(y)=A_s(A_sg)(y)\le A_sG(y)=A_sg(y)+A_s(G-g)(y)\le G(y)+(\frac4s)^n\delta$. Hence $g=G-(G-g)\ge m-\omega-(\frac4s)^n\delta-(G-g)$ almost everywhere on $3K$, and
+\[
+A_2\bigl((m-g)_+\bigr)(0)\le\omega+\Bigl(\frac4s\Bigr)^n\delta+2^n\delta .
+\]
+On the other hand $\int_{2K}u=\int g\,(\one_{2K}*\vp)\ge\int_{(2-2s)K}g$. So $\int_{2K}g\le\int_{2K}u+|2K|(1-(1-s)^n)$ and $A_2g(0)\le m+\omega+ns$. With $|g-m|=(g-m)+2(m-g)_+$ we get
+\[
+A_2\bigl(|g-m|\bigr)(0)\le3\omega+ns+4\Bigl(\frac4s\Bigr)^n\delta .
+\]
+Since $|A_1g(0)-m|\le2^nA_2(|g-m|)(0)$, it follows that $A_2(|g-A_1g(0)|)(0)\le(1+2^n)(3C(s)\sqrt\eta+ns+4(\frac4s)^n\eta)$. Choose first $s=s(n,\kappa)$ and then $\eta=\eta(n,\kappa)$ small.
+\end{proof}
+
+By translation, dilation and multiplication by constants we get for all $x\in\R^n$ and $r,H>0$:
+\begin{equation}\label{eq:scaled}
+0\le g\le H,\quad A_{4r}(M_\lambda g-g)(x)\le\eta\lambda^2H\quad\Longrightarrow\quad A_{2r}\bigl(|g-A_rg(x)|\bigr)(x)\le\kappa H .
+\end{equation}
+
+\subsection{Proof of Theorem~\ref{thm:small}\textup{(a)}}\label{ss:lowerfixed}
+We assume \eqref{eq:pos}. All constants depend only on $n$ and $p$. Let $0\le f\in L^p(\R^n)$, $f\ne0$, and $F=M_\lambda f$. Put
+\[
+\kappa=\frac{5^{-n}}{32}\Bigl(\frac5{16}\Bigr)^p,\qquad\eta=\eta(n,\kappa),\qquad c_0=\tfrac34\,5^{-n}.
+\]
+For $k\in\Z$ let $P_k=\{2^k<f\le2^{k+1}\}$, $f_k=\min(f,2^{k+1})$ and $F_k=M_\lambda f_k\le\min(F,2^{k+1})$. For almost every $x\in P_k$ we have $A_rf_k(x)\to f(x)>2^k$ as $r\to0$. Moreover $A_rf_k(x)\le|rK|^{-1/p}\nm f_p\to0$ as $r\to\infty$, and $A_rf_k(x)$ is continuous in $r$. So there is $r=r(x)$ with
+\begin{equation}\label{eq:rx}
+A_rf_k(x)=\tfrac34\,2^k ,
+\end{equation}
+and for fixed $k$ the numbers $r(x)$ are bounded. Let $P_k'$ be the set of these $x$ with $A_{4r(x)}(F_k-f_k)(x)>\eta\lambda^22^{k+1}$, and $P_k''$ the set of the other ones. In the following estimates $|\cdot|$ is the outer measure, if necessary.
+
+\emph{The points of $P_k'$.} Let $r=r(x)$ and $y\in x+4rK$. Then $y+5rK\supset x+rK$, so $F_k(y)\ge A_{5r}f_k(y)\ge5^{-n}A_rf_k(x)=c_02^k$. By Vitali's covering lemma there are disjoint sets $x_i+4r_iK$, $x_i\in P_k'$, $r_i=r(x_i)$, with $P_k'\subset\bigcup_i(x_i+20r_iK)$. So
+\[
+|P_k'|\le5^n\sum_i|4r_iK|\le\frac{5^n}{\eta\lambda^22^{k+1}}\sum_i\int_{x_i+4r_iK}(F_k-f_k)\dd y\le\frac{5^n}{\eta\lambda^22^{k+1}}\int(F_k-f_k)\,\one_{\{F_k\ge c_02^k\}}\dd y .
+\]
+We multiply by $2^{kp}$ and sum over $k$. For almost every $y$ the following holds. If $f(y)\ge2^{k+1}$, then $F_k(y)=f_k(y)=2^{k+1}$. Otherwise $f_k(y)=f(y)$ and $F_k(y)-f_k(y)\le F(y)-f(y)$. Moreover, only those $k$ contribute for which $c_02^k\le F(y)$. Hence
+\[
+\sum_k2^{k(p-1)}(F_k-f_k)(y)\one_{\{F_k\ge c_02^k\}}(y)\le(F-f)(y)\!\!\sum_{2^k\le F(y)/c_0}\!\!2^{k(p-1)}\le C(F-f)F^{p-1}(y)\le C(F^p-f^p)(y),
+\]
+and so $\sum_k2^{kp}|P_k'|\le C_1\lambda^{-2}\int(F^p-f^p)$ with some $C_1=C_1(n,p)$.
+
+\emph{The points of $P_k''$.} Let $x\in P_k''$ and $r=r(x)$. By \eqref{eq:scaled} with $H=2^{k+1}$ and \eqref{eq:rx}, $A_{2r}(|f_k-\frac342^k|)(x)\le\kappa2^{k+1}$. Let $Q_k=\{\frac582^k\le f\le\frac782^k\}$. We have $|f_k-\frac342^k|>\frac142^k$ on $P_k$ and $|f_k-\frac342^k|>\frac182^k$ outside $Q_k$. So by Chebyshev's inequality
+\[
+|P_k\cap(x+2rK)|\le8\kappa\,|2rK|,\qquad|(x+2rK)\setminus Q_k|\le16\kappa\,|2rK| .
+\]
+As $|\frac25rK|=5^{-n}|2rK|$ and $16\kappa5^n\le\frac12$, the second inequality gives $|Q_k\cap(x+\frac25rK)|\ge\frac12|\frac25rK|$. By Vitali's covering lemma there are disjoint sets $x_i+\frac25r_iK$, $x_i\in P_k''$, with $P_k''\subset\bigcup_i(x_i+2r_iK)$. Hence
+\[
+|P_k''|\le\sum_i|P_k\cap(x_i+2r_iK)|\le8\kappa5^n\sum_i\bigl|\tfrac25r_iK\bigr|\le16\kappa5^n\sum_i\bigl|Q_k\cap(x_i+\tfrac25r_iK)\bigr|\le16\kappa5^n\,|Q_k| .
+\]
+The sets $Q_k$ are disjoint, and $2^k\le\frac85f$ on $Q_k$. So $\sum_k2^{kp}|P_k''|\le16\kappa5^n(\frac85)^p\int f^p$.
+
+\emph{Conclusion.} By the choice of $\kappa$
+\[
+\int f^p\le\sum_k2^{(k+1)p}|P_k|\le2^p\sum_k2^{kp}\bigl(|P_k'|+|P_k''|\bigr)\le2^pC_1\lambda^{-2}\int(F^p-f^p)+\frac12\int f^p .
+\]
+So $\int(F^p-f^p)\ge2^{-p-1}C_1^{-1}\lambda^2\int f^p$.\qed
+
+\subsection{Proof of Theorem~\ref{thm:small}\textup{(b)}}\label{ss:upperfixed}
+If $\nm{x-a}_K\le\lambda r$, then $a+rK\subset x+(1+\lambda)rK$, and so $A_rf(a)\le(1+\lambda)^nA_{(1+\lambda)r}f(x)$. Hence
+\begin{equation}\label{eq:trivial}
+M_\lambda f\le(1+\lambda)^nM_0f .
+\end{equation}
+This gives $1+\eps^*_K(p,\lambda)\le(1+\lambda)^n(1+\eps^*_K(p,0))$.\qed
+
+For balls and $p\ge\frac n{n-2}$ the hypothesis $\eps_K^*(p,0)=0$ is satisfied. For $p>\frac n{n-2}$ this was explained in Section~\ref{ss:known}. For the reader's convenience we give the short argument for $p=\frac n{n-2}$, which proves $\eps^*_K(p,\lambda)\le(1+\lambda)^n-1$ directly; see \cite[Theorem~2]{CLI}. Let $K=B$, $u=\min(1,|x|^{2-n})$ and $u_R=u\one_{\{|x|<R\}}$, $R\ge2$. As $(n-2)p=n$, $\int u_R^p=|B|(1+n\log R)$. Since $M_0u=u$, \eqref{eq:trivial} gives $M_\lambda u_R\le M_\lambda u\le(1+\lambda)^nu$. Let $|x|\ge2R$, and suppose that $B(a,r)$ meets $B(0,R)$ and $|x-a|\le\lambda r$. Then $|x|<R+(1+\lambda)r\le\frac12|x|+2r$, so $r>\frac14|x|$, and $A_ru_R(a)\le C|x|^{-n}\int u_R\le CR^2|x|^{-n}$ with $C=C(n)$. So $\int_{|x|\ge2R}(M_\lambda u_R)^p\le CR^{2p}R^{n-np}=C$, and
+\[
+\int(M_\lambda u_R)^p\le(1+\lambda)^{np}\,|B|\,(1+n\log2R)+C .
+\]
+Divide by $\int u_R^p$ and let $R\to\infty$.
+
+\subsection{Proof of Theorem~\ref{thm:small}\textup{(c)}}\label{ss:balls}
+From now on $K=B$.
+
+\begin{lemma}\label{lem:super}
+Let $n\ge3$ and $0<\alpha<1$. There is $C=C(n,\alpha)$ such that for every continuous superharmonic function $u>0$ on $\R^n$
+\[
+M_\lambda(u^\alpha)\le(1+C\lambda^2)\,u^\alpha\qquad(0<\lambda\le1).
+\]
+\end{lemma}
+
+\begin{proof}
+The averages of $u$ over balls and over spheres with the center $x$ are at most $u(x)$. Let $|x-a|=\rho\le\lambda R$; we estimate the average of $u^\alpha$ over $B(a,R)$. If $\lambda>\frac14$, then $B(a,R)\subset B(x,2R)$. By Jensen's inequality this average is at most $2^nu(x)^\alpha\le(1+2^{n+4}\lambda^2)u(x)^\alpha$. Let $\lambda\le\frac14$. By translation and scaling we may assume $a=0$ and $R=1$, so $|x|=\rho\le\frac14$. We may also assume $\rho>0$.
+
+Let $2\rho\le s\le1$, let $\sigma_s$ be the normalized surface measure on $\{|y|=s\}$, and let
+\begin{equation}\label{eq:poisson}
+P_s(y)=\frac{s^{n-2}(s^2-\rho^2)}{|x-y|^n}\qquad(|y|=s)
+\end{equation}
+be the Poisson kernel for the point $x$. Then $\int P_s\dd\sigma_s=1$, and $\int uP_s\dd\sigma_s\le u(x)$, because $u$ is superharmonic. By H\"older's inequality with the exponents $\frac1\alpha$, $\frac1{1-\alpha}$, and with $\beta=\frac\alpha{1-\alpha}$,
+\begin{equation}\label{eq:holder}
+\int u^\alpha\dd\sigma_s=\int(uP_s)^\alpha P_s^{-\alpha}\dd\sigma_s\le u(x)^\alpha\Bigl(\int P_s^{-\beta}\dd\sigma_s\Bigr)^{1-\alpha}.
+\end{equation}
+Since $s-\rho\le|x-y|\le s+\rho$ and $\frac\rho s\le\frac12$, we have $P_s=1+e$ with $|e|\le C\frac\rho s$, $1+e\ge c>0$ and $\int e\dd\sigma_s=0$, where $c,C$ depend only on $n$. As $(1+e)^{-\beta}\le1-\beta e+Ce^2$, the right side of \eqref{eq:holder} is at most $u(x)^\alpha(1+C\rho^2/s^2)$. For the small ball we use $B(0,2\rho)\subset B(x,3\rho)$ and Jensen's inequality:
+\begin{equation}\label{eq:smallball}
+\int_{B(0,2\rho)}u^\alpha\dd y\le\int_{B(x,3\rho)}u^\alpha\dd y\le(3\rho)^n\,|B|\,u(x)^\alpha .
+\end{equation}
+Together
+\[
+\frac1{|B|}\int_Bu^\alpha\dd y\le u(x)^\alpha\Bigl[(3\rho)^n+\int_{2\rho}^1ns^{n-1}\Bigl(1+C\frac{\rho^2}{s^2}\Bigr)\dd s\Bigr]\le\Bigl(1+(3\rho)^n+\frac{Cn}{n-2}\rho^2\Bigr)u(x)^\alpha\le(1+C'\rho^2)\,u(x)^\alpha ,
+\]
+where $n\ge3$ was used twice. As $\rho\le\lambda$, the lemma follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}\textup{(c)}]
+Since $p>\frac n{n-2}$, there is $\alpha\in(0,1)$ with $\alpha(n-2)p>n$. Let $u(x)=(1+|x|^2)^{-(n-2)/2}$; then $\Delta u=-n(n-2)(1+|x|^2)^{-(n+2)/2}<0$. So $f=u^\alpha\in L^p(\R^n)$, and by Lemma~\ref{lem:super} $f\le M_\lambda f\le(1+C\lambda^2)f$. Hence $\eps^*_K(p,\lambda)\le C\lambda^2$.
+\end{proof}
+
+The same function shows that
+\begin{equation}\label{eq:optimal}
+\nm{M_\lambda f-f}_p\le C(n,p)\,\lambda^2\,\nm f_p\qquad\text{for some }0\le f\in L^p(\R^n),\ f\ne0,
+\end{equation}
+if $K=B$, $n\ge3$ and $p>\frac n{n-2}$. For every $p\ge3$ there are such $n$, for example $n=4$. So the order $\lambda^2$ in \eqref{eq:diff} is best possible.
+% ======================================================================
+% PLACE FOR THE RESULT ON OTHER BODIES (C^3 boundary; polytopes), PART 2 OF 3: a section with the proofs.
+% To be inserted only after both checks of the fourth report of the target are positive.
+% ======================================================================
+
+\section{Euclidean balls: the joint dependence on \texorpdfstring{$n$}{n} and \texorpdfstring{$\lambda$}{lambda}}\label{sec:joint}
+
+For Euclidean balls $\varrho_K^2=n+2$ in normal position. So Theorem~\ref{thm:rho} contains more than Theorem~\ref{thm:main}, and the first inequality of that theorem has the right order in $n$ and $\lambda$ together.
+
+\begin{proposition}\label{prop:joint}
+Let $K$ be a Euclidean ball in $\R^n$, $n\ge3$, let $p\ge3$ and $p>\frac n{n-2}$. There are constants $c_p,C_p>0$ that depend only on $p$ with
+\begin{equation}\label{eq:joint}
+c_p\min(1,n\lambda^2)\le\inf\Bigl\{\frac{\nm{M_\lambda f-f}_p}{\nm f_p}:\ 0\le f\in L^p(\R^n),\ f\ne0\Bigr\}\le C_p\min(1,n\lambda^2)\qquad(0<\lambda\le1).
+\end{equation}
+Consequently $c_p\min(1,n\lambda^2)^p\le\eps^*_K(p,\lambda)\le C_p\min(1,n\lambda^2)$.
+\end{proposition}
+
+The condition on $p$ and $n$ excludes only the case $n=p=3$. We need Lemma~\ref{lem:super} with an explicit dependence on $n$.
+
+\begin{lemma}\label{lem:tracked}
+Let $0<\alpha<1$. There are $c\in(0,\frac1{16}]$ and $C<\infty$, depending only on $\alpha$, such that for $n\ge3$, every continuous superharmonic function $u>0$ on $\R^n$ and all $\lambda\in(0,1]$ with $n\lambda^2\le c$
+\[
+M_\lambda(u^\alpha)\le(1+Cn\lambda^2)\,u^\alpha .
+\]
+\end{lemma}
+
+\begin{proof}
+As $\lambda\le\sqrt{c/n}\le\frac14$, we are in the second case of the proof of Lemma~\ref{lem:super}. We use its notation: $a=0$, $R=1$, $0<\rho=|x|\le\lambda$. Let $\nu=n\rho^2\le c$. In this proof $C_1,C_2,\dots$ depend only on $\alpha$.
+
+\emph{Spheres.} Let $2\rho\le s\le1$, $\tau=\rho/s\le\frac12$, and for $|y|=s$ let $\zeta=\ip x y/(\rho s)$. Then $|x-y|^2=s^2(1-2\tau\zeta+\tau^2)$, and by \eqref{eq:poisson}
+\[
+P_s^{-\beta}=(1-\tau^2)^{-\beta}(1-2\tau\zeta+\tau^2)^{n\beta/2}\le(1-\tau^2)^{-\beta}e^{n\beta\tau^2/2}\,e^{-n\beta\tau\zeta}.
+\]
+The even moments of $\zeta$ are $\int\zeta^{2k}\dd\sigma_s=\frac{1\cdot3\cdots(2k-1)}{n(n+2)\cdots(n+2k-2)}\le\frac{(2k)!}{2^kk!\,n^k}$, and the odd ones are $0$. So $\int e^{z\zeta}\dd\sigma_s\le e^{z^2/(2n)}$ for $z\in\R$, and with $z=n\beta\tau$ we get $\int P_s^{-\beta}\dd\sigma_s\le(1-\tau^2)^{-\beta}e^{n\beta(1+\beta)\tau^2/2}$. Now $(1-\alpha)(1+\beta)=1$ and $(1-\alpha)\beta=\alpha<1$. Moreover $(1-\tau^2)^{-1}\le e^{4\tau^2/3}\le e^{n\tau^2}$. By \eqref{eq:holder}
+\begin{equation}\label{eq:sphere}
+\int u^\alpha\dd\sigma_s\le u(x)^\alpha e^{C_1\nu/s^2}\qquad(2\rho\le s\le1),\qquad C_1=1+\frac\beta2 .
+\end{equation}
+
+\emph{Integration over $s$.} By \eqref{eq:smallball} and \eqref{eq:sphere} the average of $u^\alpha$ over $B$ is at most $u(x)^\alpha(J_1+J_2+J_3)$, where
+\[
+J_1=(3\rho)^n,\qquad J_2=\int_{\max(2\rho,\sqrt\nu)}^1ns^{n-1}e^{C_1\nu/s^2}\dd s,\qquad J_3=\int_{2\rho}^{\max(2\rho,\sqrt\nu)}ns^{n-1}e^{C_1\nu/s^2}\dd s .
+\]
+Since $3\rho<1$, $J_1\le9\rho^2\le3\nu$. If $s\ge\sqrt\nu$, then $e^{C_1\nu/s^2}\le1+C_2\nu/s^2$ with $C_2=C_1e^{C_1}$. So $J_2\le1+\frac{C_2n}{n-2}\nu\le1+3C_2\nu$. If $n\le4$, then $\sqrt\nu\le2\rho$ and $J_3=0$. Let $n\ge5$. The function $s^ne^{C_1\nu/s^2}$ first decreases and then increases on $(0,\infty)$. So on $[2\rho,\sqrt\nu]$ it is at most the maximum of its values at the end points, which are $(4e^{C_1/2}\nu/n)^{n/2}$ and $e^{C_1}\nu^{n/2}$. Put $b=4e^{C_1/2}$ and $c=\frac1{4b}$. As $\nu\le c$, both values are at most $C_3(b\nu)^{n/2}\le C_3b\,\nu\,2^{2-n}$. Moreover $\int_{2\rho}^{\sqrt\nu}\frac{ds}s=\frac12\log\frac n4$. Hence $J_3\le n\cdot\frac12\log\frac n4\cdot C_3b\,\nu\,2^{2-n}\le C_4\nu$. Altogether $J_1+J_2+J_3\le1+C\nu\le1+Cn\lambda^2$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:joint}]
+\emph{Lower bounds.} We may assume that $K$ is in normal position. Then $\varrho_K^2=n+2$, so $\mu^2=\min(1,(n+2)\lambda^2)\ge\min(1,n\lambda^2)$ in Theorem~\ref{thm:rho}. This gives the first inequality in \eqref{eq:joint}. Moreover $\eps^*_K(p,\lambda)\ge(1+c_p\mu^{2p})^{1/p}-1\ge c_p'\mu^{2p}$.
+
+\emph{Upper bounds.} If $p>3$, let $\alpha=\frac12(1+\frac3p)$. Then $\alpha<1$ and $\alpha p>3\ge\frac n{n-2}$. If $p=3$, then $n\ge4$; let $\alpha=\frac56$, so that $\alpha p=\frac52>2\ge\frac n{n-2}$. In both cases $f(x)=(1+|x|^2)^{-\alpha(n-2)/2}$ belongs to $L^p(\R^n)$, and it is the power $u^\alpha$ of a superharmonic function. Let $c$ be the constant of Lemma~\ref{lem:tracked} for this $\alpha$. If $n\lambda^2\le c$, then $0\le M_\lambda f-f\le C_pn\lambda^2f$. If $n\lambda^2>c$, then by Theorem~\ref{thm:upper} there is $f\ne0$ with $\nm{M_\lambda f-f}_p\le\nm{M_1f}_p\le(\frac{2p}{p-1})^{1/p}\nm f_p$. This proves \eqref{eq:joint}. Finally $\eps^*_K(p,\lambda)\nm f_p\le\nm{M_\lambda f}_p-\nm f_p\le\nm{M_\lambda f-f}_p$ for all $f$.
+\end{proof}
+
+For the cube $\varrho_K^2=3$ for all $n$, and Theorem~\ref{thm:rho} gives no more than Theorem~\ref{thm:main}. For the cross-polytope $\varrho_K^2\ge\frac n2$, and the lower bounds in Proposition~\ref{prop:joint} hold, with the same proof.
+
+\section{Open problems}\label{sec:open}
+
+(1) \emph{The power of $\lambda$ in \eqref{eq:main}.} Is $\nm{M_\lambda f}_p^p\ge(1+c_p\lambda^2)\nm f_p^p$ for all $n$, $K$ and $\lambda$, with $c_p>0$ depending only on $p$? By Theorem~\ref{thm:small}(a) this is true with $c(n,p)$ in place of $c_p$, and by Theorem~\ref{thm:small}(c) no power smaller than $2$ is possible. For $p<3$ we do not know whether \eqref{eq:diff} holds.
+
+(2) \emph{The critical exponent for balls.} Let $K$ be a Euclidean ball, $n\ge3$ and $p=\frac n{n-2}$. What is the order of $\eps^*_K(p,\lambda)$ as $\lambda\to0$? It lies between $\lambda^2$ and $\lambda$.
+
+% ======================================================================
+% PLACE FOR THE RESULT ON OTHER BODIES (C^3 boundary; polytopes), PART 3 OF 3: problem (3) has to be changed.
+% ======================================================================
+(3) \emph{Other bodies.} Suppose that $\eps^*_K(p,0)=0$. By Theorem~\ref{thm:small} the order of $\eps^*_K(p,\lambda)$ lies between $\lambda^2$ and $\lambda$. Is it $\lambda^2$, for example for cubes and large $p$?
+
+(4) \emph{Sharp constants.} For $\lambda=1$ the best constant is known for ellipsoids only. Is $\eps^*_K(p,1)=(\frac p{p-1})^{1/p}-1$ for cubes and $n\ge2$? For fixed $\lambda<1$ no sharp constant is known.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Bo74}
+C.~Borell, \emph{Convex measures on locally convex spaces}, Ark. Mat. \textbf{12} (1974), 239--252.
+
+\bibitem{Bo75}
+C.~Borell, \emph{Convex set functions in $d$-space}, Period. Math. Hungar. \textbf{6} (1975), no.~2, 111--136.
+
+\bibitem{Bo86a}
+J.~Bourgain, \emph{On high dimensional maximal functions associated to convex bodies}, Amer. J. Math. \textbf{108} (1986), no.~6, 1467--1476.
+
+\bibitem{Bo86b}
+J.~Bourgain, \emph{On the $L^p$-bounds for maximal functions associated to convex bodies in $\R^n$}, Israel J. Math. \textbf{54} (1986), no.~3, 257--265.
+
+\bibitem{Bo14}
+J.~Bourgain, \emph{On the Hardy--Littlewood maximal function for the cube}, Israel J. Math. \textbf{203} (2014), no.~1, 275--293.
+
+\bibitem{BDG}
+D.~L.~Burkholder, B.~J.~Davis and R.~F.~Gundy, \emph{Integral inequalities for convex functions of operators on martingales}, in: Proceedings of the Sixth Berkeley Symposium on Mathematical Statistics and Probability, Vol.~II, Univ. California Press, Berkeley, 1972, pp.~223--240.
+
+\bibitem{Ca}
+A.~Carbery, \emph{An almost-orthogonality principle with applications to maximal functions associated to convex bodies}, Bull. Amer. Math. Soc. (N.S.) \textbf{14} (1986), no.~2, 269--273.
+
+\bibitem{DGM}
+L.~Deleaval, O.~Gu\'edon and B.~Maurey, \emph{Dimension free bounds for the Hardy--Littlewood maximal operator associated to convex sets}, Ann. Fac. Sci. Toulouse Math. (6) \textbf{27} (2018), no.~1, 1--198; arXiv:1602.02015.
+
+\bibitem{IJN}
+P.~Ivanisvili, B.~Jaye and F.~Nazarov, \emph{Lower bounds for uncentered maximal functions in any dimension}, Int. Math. Res. Not. IMRN \textbf{2017}, no.~8, 2464--2479; arXiv:1602.05895. (The numbers of theorems and sections are those of the arXiv version.)
+
+\bibitem{IZ}
+P.~Ivanisvili and S.~Zbarsky, \emph{Centered Hardy--Littlewood maximal operator on the real line: lower bounds}, C. R. Math. Acad. Sci. Paris \textbf{357} (2019), no.~4, 339--344; arXiv:1807.04399.
+
+\bibitem{Ko}
+S.~Korry, \emph{Fixed points of the Hardy--Littlewood maximal operator}, Collect. Math. \textbf{52} (2001), no.~3, 289--294.
+
+\bibitem{KMPW}
+D.~Kosz, M.~Mirek, P.~Plewa and B.~Wr\'obel, \emph{Some remarks on dimension-free estimates for the discrete Hardy--Littlewood maximal functions}, Israel J. Math. \textbf{254} (2023), no.~1, 1--38; arXiv:2010.07379.
+
+\bibitem{Le10}
+A.~K.~Lerner, \emph{Some remarks on the Fefferman--Stein inequality}, J. Anal. Math. \textbf{112} (2010), 329--349.
+
+\bibitem{Le26}
+A.~K.~Lerner, \emph{On an improved restricted reverse weak-type bound for the maximal operator}, Bull. Lond. Math. Soc. \textbf{58} (2026), no.~6, Paper No.~e70419; arXiv:2601.19272.
+
+\bibitem{Mu}
+D.~M\"uller, \emph{A geometric bound for maximal functions associated to convex bodies}, Pacific J. Math. \textbf{142} (1990), no.~2, 297--312.
+
+\bibitem{CLI}
+Curated by Paata Ivanisvili, \emph{Lerner's inequality for the centered maximal function}, companion paper, 2026 (\path{paper/centered-lerner-inequality/main.pdf} in the same repository).
+
+\bibitem{UMD}
+Curated by Paata Ivanisvili, \emph{Lower bounds for uncentered maximal functions: dimension-free bounds for every $p$ and fractional covers touching the boundary}, companion paper, 2026 (\path{paper/uncentered-maximal-dimension/main.pdf} in the same repository).
+
+\bibitem{MLB}
+Curated by Paata Ivanisvili, \emph{Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions}, companion paper, 2026 (\path{paper/maximal-lower-bound/main.pdf} in the same repository).
+
+\bibitem{N029}
+Curated by Paata Ivanisvili, \emph{The true dependence of $A(n,p,\lambda)-1$ on the dimension $n$ and on $\lambda$}, problem sheet N029 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem{PD}
+W.-Y.~Pan and X.-H.~Dong, \emph{Lower bounds for uncentered maximal functions on metric measure space}, unrefereed preprint, 2022, arXiv:2210.00526.
+
+\bibitem{PL}
+F.~J.~P\'erez L\'azaro, \emph{Lower bounds for the centered Hardy--Littlewood maximal operator on the real line}, J. Math. Anal. Appl. \textbf{486} (2020), no.~2, Paper No.~123928; arXiv:1908.08425.
+
+\bibitem{St70}
+E.~M.~Stein, \emph{Topics in harmonic analysis related to the Littlewood--Paley theory}, Annals of Mathematics Studies, No.~63, Princeton Univ. Press, Princeton, 1970.
+
+\bibitem{St82}
+E.~M.~Stein, \emph{The development of square functions in the work of A.~Zygmund}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), no.~2, 359--376.
+
+\bibitem{SS}
+E.~M.~Stein and J.-O.~Str\"omberg, \emph{Behavior of maximal functions in $\R^n$ for large $n$}, Ark. Mat. \textbf{21} (1983), 259--269.
+
+\bibitem{Zb}
+S.~Zbarsky, \emph{Lower bounds and fixed points for the centered Hardy--Littlewood maximal operator}, J. Geom. Anal. \textbf{31} (2021), no.~1, 817--824; arXiv:1908.08487.
+
+\end{thebibliography}
+
+\end{document}

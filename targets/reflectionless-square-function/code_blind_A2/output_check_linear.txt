@@ -1,0 +1,6 @@
+k=2, degree<=6: heights: l=1: 13, l<=2: 13 (harmonic polynomials: 13); l<=3: 3 (affine: 3);  density, q=theta_e: 1 (constants: 1)
+k=3, degree<=5: heights: l=1: 36, l<=2: 36 (harmonic polynomials: 36); l<=3: 4 (affine: 4);  density, q=theta_e: 1 (constants: 1)
+k=4, degree<=4: heights: l=1: 55, l<=2: 55 (harmonic polynomials: 55); l<=3: 5 (affine: 5);  density, q=theta_e: 1 (constants: 1)
+harmonicity of the test polynomials: [0, 0, 0]
+psi_0 admissible: (k Om + t Om') t^(k-1) - (t^k Om)' = 0
+exponents: 3g-2s-kappa_c = 0 ;  3g-3s-(2(K-s)-s) = 0

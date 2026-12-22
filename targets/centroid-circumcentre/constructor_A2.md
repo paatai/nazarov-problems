@@ -203,3 +203,12 @@ Same sources as [A], Section 13. No result for the pair (centroid, circumcentre)
 3. The identity (4.4) and the signs in the estimates below it.
 4. (5.1): the comparison e_{φ'}(a_1,a_2) ≤ E(φ').
 5. Section 6: the constants in (6.1)–(6.4).
+
+## Errata after the audit (22 December 2026, 05:32 PT; added when the result was recorded)
+
+The text above is unchanged. The status is now: verified (hostile audit `audit_hostile_A2.md`, blind reconstruction `blind_reconstruction_A2.md`). No statement was changed. R1–R3 are the remarks 1–3 in `audit_hostile_A2.md`, Section 5.
+
+* **R1.** Section 6, Case 1, second item: read "as TX_2 < 0.0007" in place of "as TX_2 < 0.0016". (e^{0.0016} is slightly larger than 1.0016. The correct bound is TX_2 = ωx_2/(n−1) ≤ 0.582/998 < 0.0007, so the printed factor 1.0016 is right.)
+* **R2.** Section 5 (iii), d = 3: the program takes the point φ' = arcsin(Sε), not the last point of (ii). Both are allowed.
+* **R3. Two simplifications.** For d ≥ 4 step (ii) of Section 5 is not needed: L_d(s) > 0 for small σ and the bound from (4.2) for the other σ cover (0,1] (audit, Section 3). For d ≥ 1000 the inequality (6.4) reduces to one variable and to a table with nine lines, so this part needs no computer (audit, Section 4).
+* **R4. The range of the computation.** The blind reconstruction has a proof without a computer for all d ≥ 100. So only 3 ≤ d ≤ 99 depends on a computation. It also proves the inequality |c(M)| ≤ c_d for the centroid c(M) of every planar convex set M between the segment and the half disc (weight y^{d−2}); Theorem 7 follows from it directly, without [A], Theorem 3.

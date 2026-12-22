@@ -1,0 +1,25 @@
+1. second variation
+   n=3 k=1.0: (q-1) l_1^2/(p-1) = 1.000000000000;  -log R/eps^2 = 0.012153, formula 0.012153
+   n=3 k=0.4: (q-1) l_1^2/(p-1) = 1.000000000000;  -log R/eps^2 = 0.006220, formula 0.006220
+   n=5 k=2.0: (q-1) l_1^2/(p-1) = 1.000000000000;  -log R/eps^2 = 0.002182, formula 0.002182
+   n=5 k=1.3: (q-1) l_1^2/(p-1) = 1.000000000000;  -log R/eps^2 = 0.002124, formula 0.002124
+   n=8 k=3.0: (q-1) l_1^2/(p-1) = 1.000000000000;  -log R/eps^2 = 0.000500, formula 0.000500
+   n=12 k=5.5: (q-1) l_1^2/(p-1) = 1.000000000000;  -log R/eps^2 = 0.000073, formula 0.000073
+2. normalized perturbations: f = a f_E (1 + phi), phi orthogonal to H_0 and H_2 (zonal case: one parameter c of E)
+   n=3 k=1.0: 1011 functions with |phi|_p < .35 (|phi|_inf up to 4.5): max R = 0.99999987, min -log R/|phi|_p^2 = 0.0004
+   n=3 k=0.4: 1104 functions with |phi|_p < .35 (|phi|_inf up to 9.6): max R = 0.99999975, min -log R/|phi|_p^2 = 0.0006
+   n=5 k=2.0: 1030 functions with |phi|_p < .35 (|phi|_inf up to 10.7): max R = 0.99999993, min -log R/|phi|_p^2 = 0.0002
+   n=5 k=1.3: 1114 functions with |phi|_p < .35 (|phi|_inf up to 30.3): max R = 0.99999989, min -log R/|phi|_p^2 = 0.0003
+   n=6 k=2.5: 1075 functions with |phi|_p < .35 (|phi|_inf up to 18.6): max R = 0.99999997, min -log R/|phi|_p^2 = 0.0003
+3. bodies: V_k(K)/V_k(B_K) = R(f_K)^q
+   n=3 k=1 spike           d(K) = 0.1659, V_k(K)/V_k(B_K) = 0.95235920
+   n=3 k=1 equatorial fin  d(K) = 0.0973, V_k(K)/V_k(B_K) = 0.96825973
+   n=3 k=1 dent            d(K) = 0.0806, V_k(K)/V_k(B_K) = 0.96070870
+   n=3 k=1 ellipsoid 1:2   d(K) = 0.0011, V_k(K)/V_k(B_K) = 1.00000000
+   n=5 k=2 spike           d(K) = 0.0221, V_k(K)/V_k(B_K) = 0.98861461
+   n=5 k=2 equatorial fin  d(K) = 0.3353, V_k(K)/V_k(B_K) = 0.91067518
+   n=5 k=2 dent            d(K) = 0.1061, V_k(K)/V_k(B_K) = 0.95086999
+   n=5 k=2 ellipsoid 1:2   d(K) = 0.0011, V_k(K)/V_k(B_K) = 1.00000000
+4. C3: bodies with M_K = c I: |K tri B_K|/|K| <= 2 sqrt(n^2/(n+2) ((L_K/L_B)^2 - 1))
+   n=3: largest quotient 0.4545 (must be <= 1)
+   n=5: largest quotient 0.4538 (must be <= 1)

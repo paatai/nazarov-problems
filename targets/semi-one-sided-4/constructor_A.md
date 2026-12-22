@@ -306,3 +306,16 @@ spectra*, Harmonic Analysis at Mount Holyoke, Contemp. Math. 320 (2003), 249–2
 S. Tikhonov, *A Logvinenko–Sereda theorem for lacunary spectra*, J. Geom. Anal. 36 (2026), no. 9, doi:10.1007/s12220-026-02555-1.
 M. Pourahmadi, A. Inoue, Y. Kasahara, *A prediction problem in L²(w)*, Proc. Amer. Math. Soc. 135 (2007), no. 4, 1233–1239,
 doi:10.1090/S0002-9939-06-08575-3. Already in the bibliography of the paper: Nakazi, Kozma–Olevskii.
+
+---
+
+## Errata after the audit (22 December 2026)
+
+Both checks found all claims and proofs correct (`audit_hostile_A.md`, `blind_reconstruction_A.md`; record: `AUDIT.md`). The text above was not changed.
+
+- **E1 (credit, F1 of the audit; Sections 7 and 9).** Corollary 5 is a statement on pseudocontinuation of lacunary series, and this literature has to be named. R. G. Douglas, H. S. Shapiro, A. L. Shields, Ann. Inst. Fourier 20 (1970), no. 1, 37–76, Theorems 2.5.1, 2.5.5: no pseudocontinuation of bounded characteristic across 𝕋. B. Jöricke, Zap. Nauchn. Sem. LOMI 126 (1983), 88–96 (J. Soviet Math. 27 (1984), 2481–2486), Theorem 1: the uniqueness statement for **every** set of positive measure if q_{j+1} is a multiple of q_j. J. M. Anderson, J. Clunie, Complex Variables 3 (1984), 33–44, Theorem 3: f = 0 on an interval, Q of density zero. V. Havin, B. Jöricke, *The Uncertainty Principle in Harmonic Analysis* (1994), Part One, Chapter 1. E. Abakumov, Michigan Math. J. 42 (1995), 277–299; A. B. Aleksandrov, J. Math. Sci. 92 (1998), 3550–3559, and Algebra i Analiz 9 (1997), no. 1, 3–31. New in Corollary 5, as far as we can tell: lacunary Q that are not divisibility chains, for sets that contain no interval.
+- **E2 (wording, F3; Section 9).** "whose distances from 0 grow at least like θ^i" must be replaced by the condition of Theorem 4, t_{i+1} ≥ θ(t_i+ℓ_i). The sheet has the exact condition.
+- **E3 (bibliography, F4).** Saucedo–Tikhonov: Paper No. 308. Cheng–Pourahmadi: Statist. Probab. Lett. 33 (1997), no. 4.
+- **E4 (improvements from the blind reconstruction).** In Theorem 2 the condition for i = r (k_r−k_{r−1} > L) is not needed. In Theorem 4 every c < 1/(4(R(θ)+3)) and C* = 16(R(θ)+3)log 2 are enough. The sheet uses these constants.
+- **E5.** The condition |F| > R(θ)/(R(θ)+1) in Corollary 5 can probably be dropped: Theorem U in Section 5 of `audit_hostile_A.md`. This is an addition of the auditor and has not been checked independently.
+- **E6 (cosmetic).** The header of `code_A/check_tel.py` says 400 bits, the program uses 1600. In Section 6 the cost per term for the head 2^j and log(1/ρ) = 2n does not decrease from n = 4 to n = 6 (0.403, 0.404).

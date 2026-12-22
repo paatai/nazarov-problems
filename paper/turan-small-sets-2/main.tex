@@ -95,7 +95,7 @@ for all $n\ge1$, all $f\in\cE_n$ and all measurable $X\subset[-1,1]$ with $|X|\l
 for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|\le\frac1{16}$.
 \end{proposition}
 
-So the question concerns the value of a sum at the centre of an interval, where one expects a rate that is linear in $|X|$, as for polynomials, for real exponents \cite{BE00} and on the circle.
+So the question concerns the value of a sum at the centre of an interval, where one may expect a rate that is linear in $|X|$, as for polynomials, for real exponents \cite{BE00} and on the circle.
 
 \begin{theorem}\label{thm:nbhd}
 There is an absolute constant $C$ with the following property. Let $n\ge1$, $P\in\cE_n$ and let $E\subset I$ be measurable. If $0<\delta\le r\le\frac14$ and $|E_\delta|\le\frac r{32}$, then
@@ -135,7 +135,7 @@ There is an absolute constant $C$ such that, for all $n,m\ge1$, all $P\in\cE_n$ 
 Consequently, if $\varphi\colon[1,\infty)\to[1,\infty)$ satisfies $\varphi(t)/t\to0$ as $t\to\infty$, then Problem~Q holds on the class of pairs for which $E$ is a union of at most $\varphi(1/|E|)$ intervals.
 \end{corollary}
 
-The bound depends on $m$ only through $m|E|$. For a fixed number $m\ge2$ of intervals it improves the rate $6\sqrt3\,(4|E|)^{1/(2m)}$ of \cite[Proposition~10.3]{Iv1} for small $|E|$; for one interval, Theorem~\ref{thm:halasz} gives the better rate $O(|E|^{1/2})$ \cite[Proposition~10.2]{Iv1}.
+The bound depends on $m$ only through $m|E|$. For one interval, Theorem~\ref{thm:halasz} gives the better rate $O(|E|^{1/2})$ \cite[Proposition~10.2]{Iv1}, and a repeated application gives the rate $O(m|E|^{1/2})$ for $m$ intervals; see Remark~\ref{rem:few}. For a fixed number $m\ge2$ of intervals this improves the rate $6\sqrt3\,(4|E|)^{1/(2m)}$ of \cite[Proposition~10.3]{Iv1}. Theorem~\ref{thm:halasz} can also be used at every scale: if every $t\in E$ has an interval $J\subset I\setminus E$ of positive length with $\dist(t,J)\le\varrho|J|$, where $\varrho\le1$, then $\nrm PI\le30\,n^2e^{6\sqrt\varrho\,n}\nrm P{I\setminus E}$. This covers, for example, any number of equally spaced intervals of small total length, although $\theta(E)$ is not small if their number is larger than $|E|^{-1}$. It does not cover sets with structure at many scales.
 
 For arbitrary measurable sets we have the following result, which uses the local bound \cite[Theorem~A]{Iv1} (Theorem~\ref{thm:local} below).
 
@@ -414,6 +414,18 @@ In the example after \eqref{eq:cover} we have $E_\delta\subset G_{2\delta}\subse
 Let $y=m|E|$. If $y=0$, then $\nrm PI=\nrm P{I\setminus E}$ by continuity. If $y>1$, then \eqref{eq:intervals} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge C_0$. Let $0<y\le1$, and put $\delta=y^{2/3}/m$. The set $E$ has at most $m$ components, and their total length is $|E|\le y$. So $|E_\delta|\le y+2m\delta\le3y^{2/3}$ and $|E|/\delta=y^{1/3}$; hence $\theta(E)\le3y^{1/3}$, and \eqref{eq:oneparam} gives \eqref{eq:intervals}. For the second statement, \eqref{eq:intervals} gives \eqref{eq:Q} with $B(x)=C\sup_{0<y\le x}(y\,\varphi(1/y))^{1/3}$, which tends to $0$ as $x\to0$, and $\eps_n=\log(Cn^{7/2})$.
 \end{proof}
 
+\begin{remark}[few intervals]\label{rem:few}
+If $E\subset I$ is a union of at most $m$ intervals and $(m+2)|E|\le1$, then
+\begin{equation}\label{eq:few}
+\nrm PI\ \le\ (30\,n^2)^m\,e^{12m|E|^{1/2}n}\,\nrm P{I\setminus E}\qquad(P\in\cE_n).
+\end{equation}
+So for every fixed $m$ Problem~Q holds on the class of these pairs with $B(x)=12m\sqrt x$, the order of the lower bound in Section~\ref{sec:known}. The proof uses only Theorem~\ref{thm:halasz}. Let $E_1,\dots,E_k$, $k\le m$, be the components of $E$. The longest component of $I\setminus E$ has length $g\ge(1-|E|)/(m+1)\ge|E|$. Let $J$ be its closure. If $J\ne I$, then a component $E_j$ of $E$ is adjacent to $J$. The points of $E_j$ have distance at most $|E_j|\le g\le|J|$ from $J$; so Theorem~\ref{thm:halasz} and an affine change of variables give $|P|\le30n^2e^{6n(|E_j|/g)^{1/2}}\nrm PJ$ on $E_j$. We enlarge $J$ by $E_j$ and by the component of $I\setminus E$ behind $E_j$, if there is one, and repeat this step. After $k$ steps $J=I$, and
+\[
+\nrm PI\le(30n^2)^k\exp\Bigl\{6n\sum_{j=1}^k\Bigl(\frac{|E_j|}g\Bigr)^{1/2}\Bigr\}\nrm P{I\setminus E}.
+\]
+Since $1-|E|\ge\frac{m+1}{m+2}$, the sum is at most $(k|E|/g)^{1/2}\le(m(m+1)|E|/(1-|E|))^{1/2}\le(m(m+2)|E|)^{1/2}\le2m|E|^{1/2}$.
+\end{remark}
+
 \section{The spread: proof of Theorem~\ref{thm:spread}}\label{sec:spread}
 
 \subsection{Dense spots}
@@ -517,7 +529,7 @@ Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{e
 \subsection{Open problems}
 \begin{enumerate}
 \item[(1)] Problem~Q, or equivalently the central estimate \eqref{eq:central}. By Theorem~\ref{thm:constraints}, a family of counterexamples needs $\Lambda(P)|E|^2\ge\kappa n$ and exceptional sets $E$ with at least a constant times $|E|^{-1}$ dense spots, as described there. For the quadratic frequencies $\{k(k+1)/2:0\le k<n\}$ and for Cantor-type sets $\{\sum_i\eps_i3^i:\eps_i\in\{0,1\}\}$ of frequencies the question is open for small fixed $|E|$.
-\item[(2)] For unions of $m$ intervals, Corollary~\ref{cor:intervals} has the rate $(m|E|)^{1/3}$, while for one interval the rate is of order $|E|^{1/2}$. Is the rate $O((m|E|)^{1/2})$ possible for all $m$?
+\item[(2)] For unions of $m$ intervals we have the rates $O((m|E|)^{1/3})$ and, for bounded $m$, $O(m|E|^{1/2})$. Is the rate $O((m|E|)^{1/2})$ possible for all $m$? A bound in terms of $|E|$ alone, uniform in $m$, is equivalent to Problem~Q: every measurable $E$ can be replaced by $\{t\in I:|P(t)|>\nrm P{I\setminus E}\}$, which is contained in $E$ and is a finite union of intervals.
 \item[(3)] Is $B(x)=O(\sqrt x)$ possible in Problem~Q, the order given by Chebyshev polynomials?
 \end{enumerate}
 

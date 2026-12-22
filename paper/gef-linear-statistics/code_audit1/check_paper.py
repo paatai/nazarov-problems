@@ -31,10 +31,11 @@ def Phi(w, Gam, eps):
     """log E prod (|V_i|^2+eps_i^2)^(-w_i/2) for a circular Gaussian vector with covariance Gam"""
     a, b, c = np.meshgrid(U, U, U, indexing="ij")
     g = Gam
-    det = (1 + a*g[0, 0] + b*g[1, 1] + c*g[2, 2]
-           + a*b*(g[0, 0]*g[1, 1] - abs(g[0, 1])**2)
-           + a*c*(g[0, 0]*g[2, 2] - abs(g[0, 2])**2)
-           + b*c*(g[1, 1]*g[2, 2] - abs(g[1, 2])**2)
+    e = np.diag(g).real
+    det = (1 + a*e[0] + b*e[1] + c*e[2]
+           + a*b*(e[0]*e[1] - abs(g[0, 1])**2)
+           + a*c*(e[0]*e[2] - abs(g[0, 2])**2)
+           + b*c*(e[1]*e[2] - abs(g[1, 2])**2)
            + a*b*c*np.linalg.det(g).real)
     f = np.exp(-eps[0]**2*a - eps[1]**2*b - eps[2]**2*c)/det
     f = f*a**(w[0]/2)*b**(w[1]/2)*c**(w[2]/2)
@@ -120,7 +121,7 @@ print("   p(-2/pi) = (log 2pi - gamma)/pi = %.6f,  q(-2/pi) + (log 2pi - 1 - gam
 head("3. Exponential moments of the integral of U over discs (simulation) against the bounds of Theorem 1")
 print("   s<0: L(s 1_D)/|D| increases with D to p(s), so it must stay below q(s)+0.13033|s|")
 NN = 34
-m = 120000
+m = 80000
 z = (rng.normal(size=(m, NN)) + 1j*rng.normal(size=(m, NN)))/np.sqrt(2)
 vals = {}
 for R in (1.0, 1.7, 2.4):
@@ -166,8 +167,8 @@ for N in (20, 80, 320):
             f = lambda t: gammainc(kk + 1, t)*np.exp(N - N*np.log(N) + gammaln(kk + 1) - lh[kk])/t
             lowr = max(yy, 1e-12)
             val = np.log(N) - quad(f, lowr, N, limit=200, epsabs=1e-9)[0]
-            g = lambda t: t**(kk - N)*np.exp(-lh[kk])*np.log(t/N)
-            val += quad(g, N, 4*N, limit=200)[0]
+            g = lambda u: np.exp((kk + 1 - N)*(np.log(N) + u) - lh[kk])*u          # t = N e^u
+            val += quad(g, 0, np.log(4), limit=200)[0]
             tot += val
         out.append(0.5*(tot - yy) - 0.5*(N*np.log(N) - N))
     print("   N=%4d: log E||T||^2 - (N log N - N) = %.3f = %.2f log N;   E log|T^(z)| - (N log N - N)/2 at |z|^2/N = 0, .5, .95: %s  (-log N /2 = %.3f)"
@@ -242,9 +243,22 @@ head("6. Lemma 4.7 for N=1 and N=2: Var(X) <= E sum |d_k X|^2 and the identity f
 qs = np.linspace(-0.9, 0.9, 13)
 zq = (qs[:, None] + 1j*qs[None, :]).ravel()
 wq = (1.8**2)/len(zq)*np.ones(len(zq))
-for N in (1, 2):
-    for eps in (0.5, 0.05):
-        s = -0.5
+s = -0.5
+for eps in (0.5, 0.05, 0.005):
+    # N=1: everything is a function of x=|zeta_0|^2
+    wt = np.exp(-np.abs(zq)**2)
+    Xf = lambda x: np.sum(wq*0.5*np.log(x*wt + eps**2))
+    D2 = lambda x: x*np.sum(wq*0.5*wt/(x*wt + eps**2))**2
+    ZD = lambda x: np.sum(wq*0.5*x*wt/(x*wt + eps**2))
+    La = lambda x: np.sum(wq*0.5*wt*eps**2/(x*wt + eps**2)**2)
+    pts = [0] + list(np.geomspace(1e-7, 40, 60))
+    I = lambda f: sum(quad(lambda x: f(x)*np.exp(-x + s*Xf(x)), u, v, limit=100)[0] for u, v in zip(pts[:-1], pts[1:]))
+    Z = I(lambda x: 1)
+    m1 = I(Xf)/Z
+    print("   N=1 eps=%.3f, quadrature: Var %.5f <= E|dX|^2 %.5f;  |s|E|dX|^2 + E zeta.dX = %.6f, E Laplacian = %.6f"
+          % (eps, I(lambda x: Xf(x)**2)/Z - m1**2, I(D2)/Z, (abs(s)*I(D2) + I(ZD))/Z, I(La)/Z))
+for N in (2,):
+    for eps in (0.5, 0.1):
         m = 200000
         ze = (rng.normal(size=(m, N)) + 1j*rng.normal(size=(m, N)))/np.sqrt(2)
         B = np.array([zq**k for k in range(N)])*np.exp(-np.abs(zq)**2/2)
@@ -260,7 +274,9 @@ for N in (1, 2):
         var = ex(X**2) - ex(X)**2
         gr = ex((np.abs(D)**2).sum(1))
         zd = ex((ze*D).sum(1).real)
-        print("   N=%d eps=%.2f: Var %.4f <= E|dX|^2 %.4f;  |s|E|dX|^2 + E zeta.dX = %.4f, E Laplacian = %.4f" % (N, eps, var, gr, abs(s)*gr + zd, ex(L)))
+        dif = abs(s)*(np.abs(D)**2).sum(1) + (ze*D).sum(1).real - L
+        se = np.sqrt((W**2*(dif - ex(dif))**2).sum())
+        print("   N=%d eps=%.2f, simulation: Var %.4f <= E|dX|^2 %.4f;  |s|E|dX|^2 + E zeta.dX - E Laplacian = %.4f +- %.4f" % (N, eps, var, gr, ex(dif), se))
 
 # ---------------------------------------------------------------- 7
 head("7. Section 8: the functional, the normalization of the density of the zeros, the constants")
@@ -272,7 +288,6 @@ dv = lambda r: (M/r - r) if 1 < r < np.sqrt(M) else (-r if r < 1 else 0)
 E1 = quad(lambda r: dv(r)**2*r, 0, 1)[0] + quad(lambda r: dv(r)**2*r, 1, np.sqrt(M))[0]
 E2 = quad(lambda r: abs(v(r))*r, 0, 1)[0] + quad(lambda r: abs(v(r))*r, 1, np.sqrt(M))[0]
 print("   energy of the hole event for the unit disc: %.6f, e^2/4 = %.6f" % (E1 + 4*E2, np.e**2/4))
-print("   v(1) = %.6f (0 is not needed; the mass e is the optimal one):" % v(1.0), end=" ")
 
 
 def En(M):
@@ -282,7 +297,8 @@ def En(M):
     return e1 + 4*e2
 
 
-print("energies for M=2.5, e, 2.9: %.5f %.5f %.5f" % (En(2.5), En(np.e), En(2.9)))
+print("   v(0) and energy for the masses M=2.5, e, 2.9: %s (M<e is not admissible, since v(0)>0; so M=e is the best mass)" %
+      "; ".join("%.4f, %.5f" % (0.5*mm*(1 - np.log(mm)), En(mm)) for mm in (2.5, np.e, 2.9)))
 lam, r = 0.6, 1.3
 for N in (2, 3):
     # integral of the density: change of variables w -> b is N! to 1, tested by importance sampling

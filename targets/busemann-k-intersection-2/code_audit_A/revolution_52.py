@@ -38,9 +38,10 @@ def bodies(s,N):
         a=rng.choice([.2,.6,1.2]); J=rng.integers(1,7); c=rng.normal(size=J)*a/np.arange(1,J+1)
         out.append(np.exp(sum(cc*np.cos(2*(j+1)*np.arccos(t)) for j,cc in enumerate(c))))
     return out
-print("ellipsoids of revolution (all ratios with equality must be 1), then random bodies: maxima")
-for n,k in[(5,2),(7,3),(5,1.8),(5,2.3),(3,1),(3,.75),(6,2.5)]:
-    s=Rev(n,k); e=max(abs(s.quant(rho=((s.t/a)**2+1-s.t**2)**-.5)['A']-1) for a in(.6,.8,1.3,1.7))
-    R=[s.quant(rho=r) for r in bodies(s,400)]
-    B=[q['B'] for q in R if 'B' in q]
-    print(f"(n,k)=({n},{k}) beta={s.beta:3.1f} eig.err {s.cerr:7.1e} | ellipsoids |A-1|<={e:7.1e} | max A={max(q['A'] for q in R):.8f}  max A3={max(q['A3'] for q in R):.8f}  max C={max(q['C'] for q in R):.8f}  max B={max(B) if B else float('nan'):.8f} (I_kK exists: {len(B)}), sign changes: {sum(q['neg'] for q in R)} of 400",flush=True)
+if __name__=='__main__':
+    print("ellipsoids of revolution (all ratios with equality must be 1), then random bodies: maxima")
+    for n,k in[(5,2),(7,3),(5,1.8),(5,2.3),(3,1),(3,.75),(6,2.5)]:
+        s=Rev(n,k); e=max(abs(s.quant(rho=((s.t/a)**2+1-s.t**2)**-.5)['A']-1) for a in(.6,.8,1.3,1.7))
+        R=[s.quant(rho=r) for r in bodies(s,400)]
+        B=[q['B'] for q in R if 'B' in q]
+        print(f"(n,k)=({n},{k}) beta={s.beta:3.1f} eig.err {s.cerr:7.1e} | ellipsoids |A-1|<={e:7.1e} | max A-1={max(q['A'] for q in R)-1:9.2e}  max A3-1={max(q['A3'] for q in R)-1:9.2e}  max C-1={max(q['C'] for q in R)-1:9.2e}  max B-1={max(B)-1 if B else float('nan'):9.2e} (I_kK exists: {len(B)}), sign changes: {sum(q['neg'] for q in R)} of 400",flush=True)

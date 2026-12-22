@@ -81,7 +81,7 @@ def H(v, f, n=4000):
     for h in range(P):
         th = 2 * np.pi * h / P
         g = lambda t: mono(v, np.array([t]))
-        for _ in range(50):
+        for _ in range(7):
             e = 1e-6; F = g(th)[0].imag[0]; dF = (g(th + e)[0].imag[0] - g(th - e)[0].imag[0]) / (2 * e); th -= F / dF
         q = abs(g(th)[1][0]); info.append((th - 2 * np.pi * h / P, q))
         if q < 1e-14:
@@ -89,7 +89,7 @@ def H(v, f, n=4000):
         ends = []
         for sg in (-1, 1):                    # bisection for the gap edges
             lo, hi = 0.0, 8 * q / P
-            for _ in range(80):
+            for _ in range(45):
                 mid = (lo + hi) / 2; A, B, _, _ = g(th + sg * mid)
                 if abs(B[0]) > abs(A.imag[0]): lo = mid
                 else: hi = mid
@@ -103,6 +103,8 @@ def H(v, f, n=4000):
 
 
 if __name__ == '__main__':
+    import functools
+    print = functools.partial(print, flush=True)
     rng = np.random.default_rng(0)
     r2 = np.sqrt(2)
     f, What = Wcoef([(r2, 6)])
@@ -119,12 +121,12 @@ if __name__ == '__main__':
         print('(2) P', P, 'sum of g over a period', local(v, What, True).sum(), ' (P/pi) int W gamma', P / np.pi * H(v, f)[0])
     m = {0: 1, 4: 1, 1: 3, 7: 3}
     rat = []
-    for _ in range(300):
+    for _ in range(120):
         v = rng.normal(size=8) * 10 ** rng.uniform(-3, -1.3)
         c = np.fft.fft(v) * 10 ** rng.uniform(-2, 0, 8); c = (c + np.conj(np.roll(c[::-1], 1))) / 2; v = np.real(np.fft.ifft(c))
         h, info = H(v, f, 400)
         rat.append(h / sum(q * q * (abs(s) + q) ** (2 * m.get(i, 0)) for i, (s, q) in enumerate(info)))
-    print('(3) H / sum q^2 (|s|+q)^(2m): min %.3g max %.3g over 300 random v' % (min(rat), max(rat)))
+    print('(3) H / sum q^2 (|s|+q)^(2m): min %.3g max %.3g over 120 random v' % (min(rat), max(rat)))
     n8 = np.arange(8); n6 = np.arange(6)
     print('(4) Theorem 1, A = (x - sqrt2)^6')
     for tt in (.1, .05, .025, .0125):

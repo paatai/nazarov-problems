@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims (complement to N066 and N063): for R >= 2, 1 <= T <= R^2/log R, -log P{|B_z \ D(a_z,R)| >= e^{-T}} is of order R^4 T^{-3/2} (contains the exponents 4, 8/5, 1 of Nazarov-Sodin-Volberg); and for the sampled version X_z of N_z (one random point per unit square, X_z = number of points in B_z) -log P{X_z >= N} is of order N^{7/5}. The lower bound for X_z uses the target neighbour-tail-lower. Nothing is claimed about N_z itself.
+Time: Tue Dec 22 05:26:17 AM PST 2026
+md5 constructor_A.md: 7f8f379f4f0c817bf736f7080bab99cd
+md5 blind_statements_A.md: 6659d2caa0baaf578940460f0406fd58

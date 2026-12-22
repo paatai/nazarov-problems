@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 86 (69 answered positively or constructively, 17 disproved).
 - **Partially solved in this repository:** 75 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 144 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 145 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -125,7 +125,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N131 | partial | Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle | partial: the sharp exponent is π when one of the two sets is an interval (corollary of Tikhonov–Yuditskii 2020); the conjectured exponent π/2 fails already for two intervals (essentially known: Reznikov 2010). For the same pairs an unrefereed 2026 preprint of … | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) |
 | N132 | partial | Quantitative Zygmund theorem for a union of two spectra | partial: the weak and strong forms are equivalent; a bound depending only on μ(E) for Λ2 ⊂ Λ1 + r uniformly in r (fixed r was known) and for finitely many translates of one Zygmund set, for anchored unions including any two lacunary sequences, and, for every … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) |
 | N133 | partial | Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N | partial: the optimal exponent β* in the quantitative Zygmund theorem still lies in [1, 2]. (a) The power 2 holds without loss: C(E,Λ) ≤ exp(C·R(Λ)²/μ(E)²) with an absolute constant C, for every measurable set E of positive measure and every spectrum Λ with 1 … | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) |
-| N134 | partial | Semi-one-sided uniqueness: removing the logarithm in special cases | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed π (Gaussian example); the logarithm is not needed when the far part of the Fourier … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) |
+| N134 | partial | Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed π (Gaussian example); the logarithm is not needed when the far part of the Fourier … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) |
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: for almost every α the lower and the upper limit of I_λ(α)/log²λ are both equal to 2/π³, where I_λ(α) is the L¹ norm on [0, 1] of the exponential sum with the coefficients {αv} (fractional parts), 0 ≤ v ≤ λ; indeed for every irrational α of … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
@@ -184,7 +184,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N216 | solved | Tails of the free energy of directed polymers in weak disorder | answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the … | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) |
 | N217 | disproved | Monotonicity in p of the consensus time of ℓ^p-energy minimization | answer NO: there is no absolute constant C with E τ_q(ε) ≤ C E τ_p(ε) for all connected graphs, initial profiles, ε > 0 and 1 < p < q < ∞, where τ_p(ε) is the first time at which the asynchronous ℓ^p-energy minimization has oscillation at most ε. Even for p = … | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) |
 | N219 | solved | Endpoint local smoothing for the wave equation, without loss of ε: true for all p > 2d/(d−1), in every dimension d ≥ 2 | solved: the conjecture is true in every dimension d ≥ 2: for all 2d/(d − 1) < p < ∞ the local smoothing estimate for the wave equation on the time interval [1, 2] holds with (d − 1)/2 − d/p derivatives, without loss of ε. For d = 2 this follows from a theorem … | [Radial Fourier multipliers, cone multipliers and endpoint local smoothing in dimensions three and higher](paper/radial-multipliers-decoupling/main.pdf) |
-| N223 | partial | Lebesgue constants of dilates of non-convex sets: the order (ln N)^n for Lipschitz, Hölder and John domains, polyhedra, semialgebraic sets, and all sets with one good exposed boundary point | partial: Nazarov's lower bound c lnⁿ N, in every dimension n, for all large real N and uniformly for all translates of NW, is proved for the following bounded sets W ⊂ ℝⁿ. (1) Sets with an interior corkscrew condition (for all x ∈ W and 0 < s ≤ r₀ the set W ∩ … | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) (in preparation) |
+| N223 | partial | Lebesgue constants of dilates of non-convex sets: the order (ln N)^n for Lipschitz, Hölder and John domains, polyhedra, semialgebraic sets, and all sets with one good exposed boundary point | partial: Nazarov's lower bound c lnⁿ N, in every dimension n, for all large real N and uniformly for all translates of NW, is proved for the following bounded sets W ⊂ ℝⁿ. (1) Sets with an interior corkscrew condition (for all x ∈ W and 0 < s ≤ r₀ the set W ∩ … | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) |
 | N225 | partial | Number of components of level sets of Gaussian fields: exact variance for the random plane wave off the nodal level; at least volume order for every field with a spectral density part | partial (Q2). (A) Random plane wave F (covariance J₀(\|x−y\|)); ν(ℓ) is the mean number of components of {F = ℓ} (or of {F ≥ ℓ}) per unit area. At every level ℓ ≠ 0 with ν′(ℓ) ≠ 0 their number in the disc of radius R has variance ~ (8/3)ℓ²ν′(ℓ)²R³ and is … | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf); [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf) |
 | N228 | solved | Shapiro question on the coefficients [z^n] of f^n for self-maps of the disc | answer YES: for every holomorphic self-map phi of the unit disc that is not a rotation, the push-forward of arc length on E = {\|phi\| = 1} under psi(zeta) = conj(zeta) phi(zeta) is absolutely continuous, hence a Rajchman measure; therefore the k-th diagonal of … | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) |
 | N229 | disproved | Parseval identity for functions with disjoint spectra | negative answer: explicit counterexample on the circle and on the line; paper final | [Parseval's identity for functions with disjoint spectra fails: an answer to a question of F. Nazarov](paper/nazarov-q11/main.pdf) |
@@ -226,7 +226,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/density-zero-spectrum-3/`
 - `targets/dilation-from-dimension-free-2/`
-- `targets/distributional-uncertainty-3/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N134: Semi-one-sided uniqueness: removing the logarithm in special cases
+- `targets/distributional-uncertainty-3/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N134: Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances
 - `targets/endotactic-planar/`
 - `targets/energy-chain-2/`
 - `targets/exponential-sum-zeros-2/`
@@ -258,12 +258,12 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/p-harmonic-relaxation-2/`
 - `targets/pv-cauchy-measures-2/`
 - `targets/random-sparse-zygmund-3/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra
+- `targets/random-sparse-zygmund-4/`
 - `targets/riesz-forms-higher-degree/`
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
 - `targets/saw-maximal-paths-2/`
 - `targets/scalar-to-convex-body/`
-- `targets/semi-one-sided-4/`
 - `targets/separated-bumps/`
 - `targets/sparse-information-loss-2/`
 - `targets/spherical-harmonics-count-upper/`
@@ -279,12 +279,13 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-144 final papers (each passed two independent paper audits), 3066 pages in total.
+145 final papers (each passed two independent paper audits), 3081 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
 | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) | N131 | 7 | final |
 | [Singular integrals with kernel z̄/z^2 on self-similar and Moran sets](paper/ad-regular-zbar-kernel/main.pdf) | N053 | 33 | final |
+| [Lower bounds for almost centered maximal operators that do not decay with the dimension](paper/almost-centered-lower-bounds/main.pdf) | — | 14 | in preparation |
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
@@ -363,7 +364,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
 | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 25 | final |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | N141, N142 | 13 | final |
-| [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 14 | in preparation |
+| [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 15 | final |
 | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) | N162 | 20 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces](paper/local-asymmetry-sharp/main.pdf) | N081 | 21 | final |
 | [The local Tb theorem without buffer: the sharp range of exponents](paper/local-tb-unbuffered/main.pdf) | N049 | 27 | final |
@@ -433,7 +434,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 16 | final |
 | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) | N129 | 16 | final |
 | [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 30 | final |
-| [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | — | 11 | in preparation |
+| [Turán's lemma with small exceptional sets, II: exceptional sets with small neighbourhoods](paper/turan-small-sets-2/main.pdf) | — | 12 | in preparation |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
 | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 42 | final |
 | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) | N166, N228 | 12 | final |

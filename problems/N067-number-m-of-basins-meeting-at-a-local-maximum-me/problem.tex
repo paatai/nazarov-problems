@@ -38,10 +38,10 @@ Section~12.3 ``Statistics of the basins'', paragraph after Question~12.4 (p.~52 
 Vol.~III, 1450--1484; arXiv:1003.4237; DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~2.2.3 ``Comments and questions''
 (p.~14 of the arXiv v1 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (a) answered negatively,
-$\E^0M<8$, while the Palm mean of the number of boundary curves ending at the maximum is exactly $8$; (b) partial:
-$e^{-Cm\log m}\le\P^0\{M\ge m\}\le Ce^{-cm}$ for $m\ge2$, so the exponent is $m^{1+o(1)}$ (new, December 2026); the factor $\log m$ is open; paper final for (a)
-(passed two independent paper audits). See the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: (a) answered negatively,
+$\E^0M<8$, while the Palm mean of the number of boundary curves ending at the maximum is exactly $8$ (paper final, passed two independent paper audits);
+(b) the tail is exponential: $e^{-Cm}\le\P^0\{M\ge m\}\le Ce^{-cm}$ for all $m\ge1$, so $-\log\P^0\{M\ge m\}$ is of order $m$ (new, December 2026).
+See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -99,8 +99,8 @@ its Palm probability and expectation (the law seen from a typical local maximum)
   studied in cosmology as the \emph{connectivity of the cosmic web} (Codis, Pogosyan and Pichon \cite{CPP18}), with simulations of the
   whole distribution.
 \item \emph{Tails (b): nothing is proved in the literature.} Nazarov--Sodin--Volberg suggest that a lower bound can be extracted from perturbations
-  of $z^n-1$, as in their Section~9. No upper bound was found in the literature (searches repeated on 2026-12-21). For our bounds see the section
-  \emph{Our progress}.
+  of $z^n-1$, as in their Section~9. No bound for the tail of $M$ was found in the literature (searches repeated on 2026-12-22). For our bounds see the
+  section \emph{Our progress}.
 \item \emph{Most recent confirmation of openness:} Abreu (2022), Remark~6 quoted above. None of the 11 works citing~\cite{Ab22}
   in OpenAlex (as of 2026-12-06) treats identity (2) or the tails of $M$.
 \end{itemize}
@@ -120,11 +120,13 @@ maxima \cite{Ab22}; this is the identity behind the prediction.
 separatrices end at the same local maximum $m$. Almost surely $M(m)\le\deg(m)-1$ at the maximum of every bridge, i.e.\ some
 basin occupies two of its sectors. Consequently $\E^0M<8$.
 \end{itemize}
-\textbf{Part (b): the exponent is $m^{1+o(1)}$.} There are absolute constants $C,c>0$ such that for every integer $m\ge2$
+\textbf{Part (b): the tail is exponential.} There are absolute constants $C,c>0$ such that for every integer $m\ge1$
 \[
-e^{-Cm\log m}\ \le\ \P^0\{M\ge m\}\ \le\ Ce^{-cm}.
+e^{-Cm}\ \le\ \P^0\{M\ge m\}\ \le\ Ce^{-cm}.
 \]
-Open: the factor $\log m$ in the exponent. (These bounds replace $e^{-Cm^2}$ and $C\exp(-c\sqrt m(\log m)^{3/2})$, proved earlier by the project.)
+So $-\log\P^0\{M\ge m\}$ is of order $m$. This is the order of decay in the sense of \cite[Theorems~1.3, 1.5 and~1.6]{NSV07}, where the lower and the upper
+bound also have different constants in the exponent. The same holds for the area of the set $A(p)$ of the points whose gradient curve starts at the local maximum $p$:
+$e^{-Ca}\le\P^0\{|A(p)|\ge a\}\le Ce^{-ca}$ for all real $a\ge1$.
 \end{quote}
 Mechanism: (A) is proved as in problem N065, by perturbing $f$ along polynomial directions (a Melnikov-type integral shows that
 saddle connections form a null event) followed by mass transport. For (B), the bridge of $g_B(z)=ze^z$ (a saddle near $-0.618$
@@ -150,27 +152,50 @@ are only $e^{O(R)}$ choices for the unit cells in it. For large $R$ this beats t
 
 (4) The Cauchy--Schwarz inequality and a finite second moment of the number of local maxima in a unit square, from \cite[Theorem~1.1]{GS24} applied to $f'-\bar zf$, give the bound for the Palm probability.
 
-\smallskip\noindent\emph{Proof of the lower bound in \textup{(b)}.} \emph{If $p$ is a local maximum and $A(p)$ is the set of points whose gradient curve starts at $p$, then $M(p)\ge\operatorname{area}(A(p))/\pi$.} Indeed, almost every point of $A(p)$ lies in a basin $B(a)$; its gradient
-curve lies in $B(a)$ and starts at $p$, so $p$ is in the closure of $B(a)$. All basins have area $\pi$ \cite[Theorem~1.2]{NSV07}. Now let $R$ be a large integer, $n=R^2$, $d=\sqrt{\log R}$, and
-$F(z)=(n!)^{-1/2}z^ne^{z/R}$. Suppose that $|f/F-1|\le R^{-3}$ on $\{||z|-R|\le d+1\}$. In polar coordinates $\nabla U$ has the radial component $(R^2-r^2)/r+(\cos\theta)/R$ and the angular component $-(\sin\theta)/R$, up to $O(R^{-3})$. So the set
-$S=\{||z|-R|\le d,\ |\arg z|\le\pi-\frac1{10}\}$ is invariant under the flow of $\nabla U$. Every critical point of $U$ in $S$ satisfies $|z|>R$, hence $|(f'/f)'|<1$, and is a nondegenerate local maximum. As $S$ is connected, there is exactly one, $p$, with $|p-R|<\frac12$, and
-$S\subset A(p)\cup\{p\}$. Therefore $M(p)\ge\operatorname{area}(S)/\pi\ge3R\sqrt{\log R}$. The condition on $f$ holds if the coefficients of $z^k/\sqrt{k!}$ in $f$ and in $F$ differ by at most $R^{-80}$ for $|k-n|\le100R\sqrt{\log R}$, and the other ones are not too large; this has
-probability at least $\exp(-CR(\log R)^{3/2})$. With $m\approx3R\sqrt{\log R}$ this is $\exp(-C'm\log m)$. By translation invariance and the Palm formula it bounds $\P^0\{M\ge m\}$ from below. \qed
+\smallskip\noindent\emph{Proof of the lower bound in \textup{(b)} (main ideas).} \emph{If $p$ is a local maximum, then $M(p)\ge|A(p)|/\pi$.} Indeed, almost every point of $A(p)$ lies in
+a basin $B(a)$; its gradient curve lies in $B(a)$ and starts at $p$, so $p$ is in the closure of $B(a)$. All basins have area $\pi$ \cite[Theorem~1.2]{NSV07}. So it suffices to find, with
+probability at least $e^{-Ca}$, a local maximum $p$ at a bounded distance from the origin with $|A(p)|\ge a$. This follows from a deterministic statement.
 
-\smallskip\noindent\emph{Other configurations.} The same lower bound follows from functions $f$ close to $e^{\alpha z^2/2}$, $\alpha=1-L^{-2}$, on the rectangle $|\operatorname{Re}z|\le L$, $|\operatorname{Im}z|\le\sqrt{\log L}$, where
-$\log|e^{\alpha z^2/2}|-\frac12|z|^2$ is strictly concave. The perturbations of $z^m-\rho^m$ suggested in \cite{NSV07} also give a rigorous lower bound, but only $e^{-Cm^2}$ (with $\rho=\frac13\sqrt m$): they place $m$ zeros in a disc where about $m/9$ are expected.
+\begin{quote}
+\emph{There is an absolute constant $C$ such that for every $a\ge1$ there are an entire function $F$ with $\frac1\pi\int|F|^2e^{-|z|^2}\le Ca$, a compact connected set $S=S_1\cup\dots\cup S_r$ of area at least $a$,
+and numbers $\varepsilon_1,\dots,\varepsilon_r\in(0,1)$ with the following property. If $f$ is entire and $|f-F|e^{-|z|^2/2}\le\varepsilon_j$ on the $\frac14$-neighbourhood of $S_j$ for all $j$, then
+$f$ has no zeros in $S$, and $U$ has exactly one critical point $p$ in $S$; it is a local maximum, $|p|\le C$, and $S\setminus\{p\}\subset A(p)$. Moreover, the $\frac14$-neighbourhood of $S_j$ is covered by $q_j$ discs
+of a radius $\varrho_j\ge1$ with $\varrho_j^2\ge\log(1/\varepsilon_j)$ and $\sum_jq_j\varrho_j^4\le Ca$.}
+\end{quote}
 
-\smallskip\noindent\emph{Novelty and credit for (b).} No tail bound for $M$ was found in the literature, including the works citing
-\cite{NSV07} and \cite{Ab22} (screened on 2026-12-06). That a long gradient curve forces the gradient to be small in many separated places, which is unlikely, is the idea of the proof of the long gradient curve theorem
-\cite[Section~6]{NSV07}; new are the use of $e^U$ and of cells of constant size, which allow trees of curves. The function $F$ is a variant of the one in \cite[Section~9.2]{NSV07}, and the probability is estimated as in \cite[Lemma~9.1]{NSV07}. The inequality
-$M(p)\ge\operatorname{area}(A(p))/\pi$ and its use are new as far as we can tell.
+The last condition says that the tolerances $\varepsilon_j$ are affordable. In a disc of radius $\varrho$ with $\varrho^2\ge\log(1/\varepsilon)$ the event $|f|e^{-|z|^2/2}\le\varepsilon$ has probability at least
+$e^{-C\varrho^4}$, because about $\varrho^2$ Taylor coefficients at the centre have to be small; by \v{S}id\'ak's inequality \cite{Sid67} the bounds for the different discs can be multiplied. The passage from
+$0$ to $F$ costs the factor $\exp(-\frac1\pi\int|F|^2e^{-|z|^2})$ (shift of the Gaussian measure).
 
-\smallskip\noindent\emph{Still open:} whether $-\log\P^0\{M\ge m\}$ is of order $m$, of order $m\log m$, or in between.
+\emph{The tree.} A \emph{crest} is a curve along which $U_F=\log|F|-\frac12|z|^2$ is almost constant and across which it decreases like $-(\text{distance})^2$; the model is the real axis for $e^{z^2/2}$. A single crest of
+length $L$ on which $U$ increases towards $p$ needs a slope of order $1/L$. So $f$ has to be prescribed with a precision $L^{-C}$ all along the crest, and this costs a factor $\log L$ in the exponent: one gets only $e^{-Cm\log m}$. Therefore $S$ is a thin
+neighbourhood of a \emph{tree} of crests: side crests branch off a crest, further side crests branch off these, and so on, and along all of them $U_F$ increases towards the root, which is near $p$. Number the generations from the ends of the tree
+to the root by $i=0,\dots,J$, let every crest have $N$ side crests, and let the lengths grow like $\lambda^i$. Since $\lambda<N$, almost the whole length of the tree belongs to the short crests of the first generations, where a bounded precision is enough.
+The price is height. At each branching point $U_F$ rises, on the way to the root, by some $\delta>0$, so $|F|^2e^{-|z|^2}$ is of order $e^{2\delta i}$ on the crests of generation $i$. But there are only $N^{J-i}$ of them, and the total cost
+$\sum_iN^{J-i}\lambda^ie^{2\delta i}$ is of order $N^J$, like the area of $S$, as soon as $e^{2\delta}<N/\lambda$. The tree has to fit into the plane without overlaps; this requires $\lambda\ge\sqrt N$ up to constants.
+
+\emph{The branching points.} There are two proofs with different constructions. In the first one $N$ is large and $\lambda\approx\sqrt N$, so that $N>e^{4\delta}$, and the difficulty is that a crest has to stay monotone although it carries so many side crests: each of them may
+disturb it only by less than $e^{-4\delta}$. A side crest starts with a function whose trace on the main crest is smaller than $e^{-2\delta}$ (the integral of a Gaussian times a polynomial with one zero of high order), and it is multiplied by the phase factor $i$; then its
+effect on $\log|F|$ along the main crest is of second order, that is, smaller than $e^{-4\delta}$. In the second proof the tree is binary, $N=2$ and $\lambda=5/3$. Near a branching point $(\log F)'$ is an explicit combination of functions $\log(1+e^{\omega z+b})$, and the local
+pieces are glued by solving a $\bar\partial$-equation with H\"ormander's $L^2$-estimate. The equation $\Delta U=-2$, which holds off the zeros, is invariant under $U\mapsto w^2U(\cdot/w)$; so the rise $\delta$ can be made as small as one likes by making $S$ thinner.
+
+In both constructions, for $f$ as in the statement, $\nabla U$ points into $S$ at every boundary point of $S$. So $S$ is invariant under the flow of $\nabla U$, every curve of this flow that starts in $S$ converges to a critical point in $S$, and $p$ is the only one. \qed
+
+\smallskip\noindent\emph{Weaker lower bounds.} The function $F(z)=(n!)^{-1/2}z^ne^{z/R}$, $n=R^2$, with the single crest $|z|=R$, gives $e^{-Cm\log m}$; this was the bound of the project before. The perturbations of $z^m-\rho^m$ suggested in \cite{NSV07} also give
+a rigorous lower bound, but only $e^{-Cm^2}$ (with $\rho=\frac13\sqrt m$): they place $m$ zeros in a disc where about $m/9$ are expected.
+
+\smallskip\noindent\emph{Novelty and credit for (b).} No bound for the tail of $M$ was found in the literature, including the works citing
+\cite{NSV07} and \cite{Ab22} (searches of 2026-12-06, 2026-12-21 and 2026-12-22). That a long gradient curve forces the gradient to be small in many separated places, which is unlikely, is the idea of the proof of the long gradient curve theorem
+\cite[Section~6]{NSV07}; new are the use of $e^U$ and of cells of constant size, which allow trees of curves. Single crests, and the way to estimate the probability that $f$ is close to a given function, are in \cite[Section~9]{NSV07}. New as far as we can tell: both bounds in (b), the
+inequality $M(p)\ge|A(p)|/\pi$ and its use, and the trees of crests.
+
+\smallskip\noindent\emph{Not asked, and open:} whether $\frac1m\log\P^0\{M\ge m\}$ has a limit as $m\to\infty$. The constants $C$ and $c$ in (b) are absolute but not explicit, and extremely far from the truth. The exact value of $\E^0M$ is not known either (simulations give about $7.922$).
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit records: \texttt{targets/gef-basins/AUDIT.md} for (a);\\
-\texttt{targets/basin-counts-chains/AUDIT.md} for (b);\\
+\texttt{targets/basin-counts-chains/AUDIT.md} for the upper bound in (b);\\
+\texttt{targets/maxima-tail-exponential/AUDIT.md} for the lower bound in (b);\\
 \texttt{targets/maxima-basin-tails/AUDIT.md} for the earlier bounds in (b).\\
 Paper (part (a)): Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential} (\texttt{paper/gef-basins/main.pdf}, version~1.1, 23~pp.; paper final, passed two independent paper audits).
 
@@ -187,5 +212,7 @@ Probab.\ Theory Related Fields \textbf{190} (2024), 1167--1197; DOI 10.1007/s004
 Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, New Delhi, 2010, 1450--1484; arXiv:1003.4237.
 \bibitem{NSV07} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom.\
 Funct.\ Anal.\ \textbf{17} (2007), no.~3, 887--935; arXiv:math/0510654.
+\bibitem{Sid67} Z.~\v{S}id\'ak, \emph{Rectangular confidence regions for the means of multivariate normal distributions}, J.\ Amer.\ Statist.\
+Assoc.\ \textbf{62} (1967), no.~318, 626--633; DOI 10.1080/01621459.1967.10482935.
 \end{thebibliography}
 \end{document}

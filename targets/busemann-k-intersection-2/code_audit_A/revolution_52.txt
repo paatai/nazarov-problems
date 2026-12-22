@@ -3,3 +3,10 @@ ellipsoids of revolution (all ratios with equality must be 1), then random bodie
 (n,k)=(7,3) beta=1.0 eig.err 1.2e-16 | ellipsoids |A-1|<=4.4e-16 | max A=1.00000000  max A3=0.99999803  max C=1.00000000  max B=1.00000000 (I_kK exists: 203), sign changes: 197 of 400
 (n,k)=(5,1.8) beta=1.4 eig.err 1.7e-16 | ellipsoids |A-1|<=2.2e-16 | max A=1.00000000  max A3=0.99999821  max C=1.00000000  max B=nan (I_kK exists: 0), sign changes: 161 of 400
 (n,k)=(5,2.3) beta=0.4 eig.err 1.3e-11 | ellipsoids |A-1|<=2.2e-16 | max A=1.00000000  max A3=0.99999775  max C=1.00000000  max B=nan (I_kK exists: 0), sign changes: 173 of 400
+(n,k)=(3,1) beta=1.0 eig.err 5.4e-16 | ellipsoids |A-1|<=7.8e-15 | max A=1.00000000  max A3=0.99998668  max C=1.00000000  max B=1.00000000 (I_kK exists: 400), sign changes: 0 of 400
+(n,k)=(3,0.75) beta=1.5 eig.err 5.6e-16 | ellipsoids |A-1|<=3.1e-15 | max A=1.00000000  max A3=0.99998165  max C=1.00000000  max B=nan (I_kK exists: 0), sign changes: 0 of 400
+(n,k)=(6,2.5) beta=1.0 eig.err 1.4e-16 | ellipsoids |A-1|<=4.4e-16 | max A=1.00000000  max A3=0.99999945  max C=1.00000000  max B=1.00000000 (I_kK exists: 187), sign changes: 213 of 400
+
+real	2m30.723s
+user	0m33.402s
+sys	0m0.750s

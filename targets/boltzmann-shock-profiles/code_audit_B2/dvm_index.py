@@ -3,6 +3,7 @@
 # (number of Maxwellians with flux J) = 2 and dim W^u(M_-) = dim W^u(M_+) + 1; checked for xi f' = Q(f,f)/rho + kappa(M[f]-f), kappa = 0.01, and for kappa only (BGK).
 import numpy as np
 from scipy import sparse, optimize
+from scipy.optimize import linprog
 rng=np.random.default_rng(3); m=4
 g=np.arange(-m,m)+0.5; X,Y=np.meshgrid(g,g,indexing='ij'); xi=X.ravel(); eta=Y.ravel(); K=len(xi); Phi=np.stack([np.ones(K),xi,xi**2+eta**2])
 pairs={}
@@ -26,7 +27,7 @@ def index(M,kap,useQ):
     rho=M.sum(); L=((dQ(M)/rho if useQ else 0)+kap*(M[:,None]*(Phi.T@np.linalg.solve((Phi*M)@Phi.T,Phi))-np.eye(K)))/xi[:,None]
     Vt=np.linalg.svd((Phi*xi)@ev)[2]; N=ev@Vt[3:].T; w=np.linalg.eigvals(N.T@L@N).real; return int((w>1e-9).sum()),abs(w).min()
 stat={}
-for t in range(60):
+for t in range(120):
     um=rng.uniform(0.8,3); Tm=10**rng.uniform(-0.7,0.6); al=np.array([0,um/Tm,-1/2/Tm]); al[0]-=np.log(np.exp(al@Phi).sum()); M0=np.exp(al@Phi); J=flux(M0)
     if J[0]<0.05: continue
     F=lambda p:(flux(np.exp(np.clip(p@Phi,-200,200)))-J)/abs(J)
@@ -37,6 +38,8 @@ for t in range(60):
         if s.success and abs(F(s.x)).max()<1e-9 and not any(np.allclose(s.x,r,rtol=1e-4,atol=1e-6) for r in sols): sols.append(s.x)
     Ms=sorted([np.exp(p@Phi) for p in sols],key=lambda M:-np.sum(xi*M*np.log(M)))
     a=tuple(index(M,0.01,True)[0] for M in Ms); b=tuple(index(M,1.0,False)[0] for M in Ms)
-    key=(len(Ms),a[0]-a[1] if len(a)==2 else a,b[0]-b[1] if len(b)==2 else b); stat[key]=stat.get(key,0)+1
-print("(number of Maxwellians with flux J, k_- - k_+ for the collision model, k_- - k_+ for BGK): number of cases"); 
+    # hypothesis (3.1) of the first report: J = sum g_k phi_k with all g_k > 0  (maximise eps with g_k >= eps)
+    r=linprog(np.r_[np.zeros(K),-1],A_eq=np.c_[Phi,np.zeros(3)],b_eq=J,A_ub=np.c_[-np.eye(K),np.ones(K)],b_ub=np.zeros(K),bounds=[(None,None)]*K+[(None,1)])
+    key=("(3.1) holds" if -r.fun>0 else "(3.1) fails",len(Ms),a[0]-a[1] if len(a)==2 else a,b[0]-b[1] if len(b)==2 else b); stat[key]=stat.get(key,0)+1
+print("(hypothesis (3.1), number of Maxwellians with flux J, k_- - k_+ for the collision model, k_- - k_+ for BGK): number of cases"); 
 for k,v in stat.items(): print(k,":",v)

@@ -25,3 +25,16 @@ If gamma has no pole, there is one type, c = 0, sigma = 0: then S' = 0 at points
 ## Open in this plan
 (a) gamma with poles (this contains the line type gamma = pi cot(pi t) - 1/t and non-flat measures with flat limits);
 (b) the rigorous version of S3 and of the saddle point argument.
+
+## 05:40 PT: the pole case (heuristic chain, each arrow still to be proved)
+
+P1. Lattices of equal point masses and periodic rows satisfy (L) (all cells are equivalent). So (L) alone does not force a line; one needs AD-regularity (no isolated cells, accumulation at all scales).
+P2. gamma = G_Gamma/(t P_Gamma) for all closed curves Gamma in Omega; P_Gamma, G_Gamma entire of exponential type. If t_0 is a pole, P_Gamma(t_0) = 0 for ALL Gamma.
+P3. For a critical point p of C and a direction phi: p dominates a curve Gamma for phi iff the two low sectors at p are connected in {Re(e^{i phi}C) < Re(e^{i phi}C(p))}. By planar topology not for phi and phi+pi together. So there are at most two types, with half-circles of directions, and one direction phi_0 where all types change.
+P4. Two types: at phi_0 every critical point should lie on a closed curve Gamma_p on which Re(e^{i phi_0}C) is constant (a "perfect" cell, P_Gamma = nu(Q) e^{tv} W(t)).
+P5. Leaves of rho = Re(e^{i phi_0}C): no regular leaf is closed. In a perfect cell remove the maximal perfect subcells and glue their boundary arcs: C becomes a univalent coordinate onto a vertical strip, the rest of E in this region is one point w, and curves around w have images of unbounded diameter; but osc C = O(1) on a good curve at every scale. Contradiction.
+
+New consequence in the two-type case (independent of P4, P5): N = (g'+c_a)(g'+c_b)/C' is holomorphic on Omega, so the function
+   L(z) = int ((conj z - conj w)/(z-w))^2 dnu(w)   is AFFINE in z, conj z on E, and the kernel conj(z)^2/z^3 is also bounded and reflectionless on nu.
+
+What is needed besides: treatment of nu with flat scaling limits (then gamma = pi cot(pi t) - 1/t after normalization).

@@ -131,7 +131,27 @@ because C > 16M log 2, a_k → ∞ and Λ_k → ∞. This is (6.1). So f = 0, a 
 ## 7. Tests (evidence only)
 
 `code_blind_A/check_T1.py`, output `check_T1.txt`.
-- A. For F a union of 1 or 3 arcs, ν = 0.9 and 0.97, ρ = 0.1 and 0.001, and 12 sets of heads (L = 0, 1, 2), the supremum of |ĥ(N)| under ρ^{−2}∫_F|h|² + ∫_{𝕋∖F}|h|² ≤ 2 was computed from the inverse of a Toeplitz matrix, with the analytic part cut at 14 terms. It never exceeds the bound of T1; the largest quotient is 0.895.
+- A. For F a union of 1 or 3 arcs, ν = 0.9 and 0.97, ρ = 0.1 and 0.001, and 12 sets of heads (L = 0, 1, 2), 96 cases in all, the supremum of |ĥ(N)| under ρ^{−2}∫_F|h|² + ∫_{𝕋∖F}|h|² ≤ 2 was computed from the inverse of a Toeplitz matrix, for h of degree at most N+14. It never exceeds the bound of T1; the largest quotient is 0.895.
 - B. For 20 000 random pairs of a polynomial u and a set of heads: dist·K^r ≥ 1 and dist ≥ the product in Lemma 1.
 
 *Degenerate cases checked by hand:* n = 0; n < r; ρ = 1; ν − r(1−ν) ≤ 0 (the bound is then at least √2 and trivial); θ = 2 (R = 2, not 1, because the inequality in the definition is strict); finite Q; intervals I_i of length 0; t_{k,1} = 0; λ of both signs.
+
+## 8. Literature
+
+The search began at 05:12, after the first version of this file was saved. No text from an older public copy of this repository appeared.
+
+**T4.** The nearest source is B. Jöricke, *Pseudocontinuation and properties of analytic functions on boundary sets of positive measure*, Zap. Nauchn. Sem. LOMI 126 (1983), 88–96; I read the original. Theorem 1 there, for one variable: let Φ(z) = Σ a_k z^{n_k} be analytic in the disc, where n_{k+1} = α_k n_k with *integers* α_k ≥ 2. If Φ coincides on a set of positive measure, in the sense of angular limits, with a function analytic outside the disc, then Φ is analytic in a larger disc. The paper adds that for one variable another proof follows from an argument of H. S. Shapiro (Publ. Ramanujan Inst. 1 (1969), 179–182).
+
+*What this gives for T4.* If q_j divides q_{j+1} for all j, then T4 holds for every set {f = 0} of positive measure. Indeed, let Φ(z) = Σ_j f̂(−q_j)z^{q_j} for |z| < 1 and G(z) = −Σ_{m≥0} f̂(m)z^{−m} for |z| > 1. At \bar z they have equal angular limits for almost all z ∈ {f = 0}. So Φ is analytic in |z| < 1+ε, Φ = G in the annulus by Privalov's theorem, and Φ extends to a bounded entire function. Hence Φ = Φ(0) = 0, G = 0 and f = 0.
+
+*What it does not give.* General ratios q_{j+1}/q_j ≥ θ are not covered. A. B. Aleksandrov, *Lacunary series and pseudocontinuations* (1996; J. Math. Sci. 92 (1998), 3550–3559), says of this method that it was developed "only for some special Hadamard lacunary sets", and that "it is not clear whether this method can be applied to some irregular Hadamard lacunary sets". His own theorem on Λ(1)-sets and the theorems of Douglas–Shapiro–Shields (1970) and Abakumov (1995) assume coincidence almost everywhere on the whole circle.
+
+*Not read.* A. B. Aleksandrov, *Gap series and pseudocontinuations. An arithmetic approach*, St. Petersburg Math. J. 9 (1998), 1–20: the text was not accessible. I read only a review and the theorem quoted in arXiv:0704.2789 (Theorem 2.2). They concern conditions on residue classes, and coincidence on the whole circle or on an arc. A Hadamard sequence can meet every residue class of every modulus infinitely often, so conditions of this kind do not cover all Q in T4. Somebody should look at this paper before the novelty of T4 is stated in print.
+
+**A remark on the measure condition in T4 (not part of the claims).** *If infinitely many integers M divide all but finitely many of the q_j, then T4 holds for every set F = {f = 0} of positive measure.* Proof. Let g(x) = f(x+1/M) − f(x). Then ĝ(m) = (e(m/M)−1)f̂(m), so g has only finitely many negative frequencies. It vanishes on F ∩ (F−1/M), and the measure of this set tends to |F| as M → ∞. So g = 0 for all large M of this kind, that is, f̂(m) = 0 unless M divides m. For m ≠ 0 take such an M > |m|; then f̂(m) = 0. So f is constant, and f = 0. ∎ This is the method of differences of the paper of Jöricke. For example, for q_j = 2^j the threshold R(2)/(R(2)+1) = 2/3 is not needed. So the condition in T4 is not sharp for such Q, and T4 is of interest for the other ones.
+
+**T1, T2.** The condition for r = 1, k_i > 2k_{i−1}, and a constant that does not depend on the number of terms are familiar from Paley's theorem on lacunary coefficients (see Fournier, arXiv:1407.1458, Theorems 1.1 and 3.1). There the L¹ norm on the whole circle is used, and no smallness on a part of the circle appears. The infimum in Lemma 4 is a weighted prediction problem with additional known values. I found no bounds for it that are uniform in the number of these values.
+
+**T3.** Nazarov's one-sided theorem (1993), as quoted in Kulikov–Nazarov–Sodin, arXiv:2306.14013, Section 1.1, has an exceptional set of finite measure. I found no source for lacunary exceptional sets of infinite measure.
+
+**Verdict.** T1, T2, T3: new as far as I can tell. T4: new as far as I can tell for general ratios, with the reservation on the unread paper; for q_j | q_{j+1} it is contained, without the condition on the measure, in Jöricke's theorem.

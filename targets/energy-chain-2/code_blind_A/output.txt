@@ -1,0 +1,36 @@
+Curated by Paata Ivanisvili
+Outputs (22 December 2026), evidence only.
+
+== pair_inequalities.py
+(Q) min 0.0  min of Q/(a^2+b^2) for a^2+b^2 >= 100: 0.5759608130357798
+(P2) eps0=0.3: min Pi2/[(a-b)^2/4+kappa(a-c)^4/8] = 1.0446   min Pi2/A^2 = -1.11e-20
+(P2) eps0=0.1: min Pi2/[(a-b)^2/4+kappa(a-c)^4/8] = 1.6250   min Pi2/A^2 = -1.11e-18
+(P2) eps0=0.03: min Pi2/[(a-b)^2/4+kappa(a-c)^4/8] = 1.8718   min Pi2/A^2 = -1.11e-20
+(P2) eps0=0.01: min Pi2/[(a-b)^2/4+kappa(a-c)^4/8] = 1.9533   min Pi2/A^2 = -1.11e-20
+(P1) delta0=0.1, l = 2^5..2^11: min of Pi1/l^2 for a,b<=l: 0.00e+00;  min of Pi1 for a>=l>=b: 0.00e+00;  largest bad/l^2 with b<=1.4a: 7.45e-03;  max of sum_l bad/(a-b)^2 = 0.130
+(P1) delta0=0.03, l = 2^5..2^11: min of Pi1/l^2 for a,b<=l: 0.00e+00;  min of Pi1 for a>=l>=b: 4.38e-97;  largest bad/l^2 with b<=1.4a: 1.47e-02;  max of sum_l bad/(a-b)^2 = 0.129
+(P1) delta0=0.01, l = 2^5..2^11: min of Pi1/l^2 for a,b<=l: 0.00e+00;  min of Pi1 for a>=l>=b: 1.43e-29;  largest bad/l^2 with b<=1.4a: 1.69e-02;  max of sum_l bad/(a-b)^2 = 0.135
+
+== functional_identity.py
+(1) largest relative error of the formula for J': 4.68e-06
+(2) w = 10: largest value of w*(-2L'/lambda^3-1) = 0.0218
+(2) w = 40: largest value of w*(-2L'/lambda^3-1) = -0.0277
+(2) w = 160: largest value of w*(-2L'/lambda^3-1) = -0.1716
+(3) J - boundary terms along a solution: start 300.23, end 87.97, largest increase between samples -2.96e-02, max u at the end 2.267
+
+== chain_simulation.c
+mode 0 seed 1 T 300 max 1.4007 at j=63 t=33.28
+mode 0 seed 2 T 300 max 1.4007 at j=63 t=33.28
+mode 0 seed 3 T 300 max 1.4007 at j=63 t=33.28
+mode 1 seed 1 T 300 max 1.3996 at j=574 t=8.32
+mode 1 seed 2 T 300 max 1.3831 at j=814 t=4.80
+mode 1 seed 3 T 300 max 1.3989 at j=988 t=7.82
+mode 2 seed 1 T 300 max 1.3050 at j=8 t=189.72
+mode 2 seed 2 T 300 max 1.2659 at j=6 t=92.66
+mode 2 seed 3 T 300 max 1.3183 at j=3 t=2.92
+mode 3 seed 1 T 300 max 1.4020 at j=583 t=14.34
+mode 3 seed 2 T 300 max 1.4021 at j=345 t=10.82
+mode 3 seed 3 T 300 max 1.4018 at j=827 t=10.32
+mode 4 seed 1 T 300 max 1.3884 at j=14 t=8.76
+mode 4 seed 2 T 300 max 1.4006 at j=255 t=152.28
+mode 4 seed 3 T 300 max 1.4005 at j=46 t=24.98

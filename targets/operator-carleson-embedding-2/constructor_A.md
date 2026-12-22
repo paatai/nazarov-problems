@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Target `operator-carleson-embedding-2`, constructor A. Work started 04:06 PT, Tuesday 22 December 2026. Times of the versions: see `MAIN_READY.txt`.
 
-**Status: Theorems 1–5 PROVED. For the problem as posed: PARTIAL (negative answer for three classes of conditions; no packing condition is given).**
+**Status: Theorems 1–5 PROVED. For the problem as posed: PARTIAL. No packing condition is given; it is proved that conditions of three natural classes (tests on small families, for the embedding and for its adjoint; symmetric conditions) cannot characterize the embedding, with the sharp loss in terms of d for each class.**
 
 ## 1. Claims (self-contained)
 
@@ -44,15 +44,19 @@ Consequently: let S be any function on the set of M_d-valued measures with S(μ�
 
 *Which conditions are meant.* S(μ̄) = S(μ) holds for every quantity built from norms, traces, eigenvalues or order relations of real linear combinations and of real noncommutative polynomials of the operators μ(E), and for every quantity that depends only on the family of scalar measures {(μ(·)e,e) : ‖e‖ = 1}: this family is literally the same for μ and for μ̄. S(μ^∨) = S(μ) holds for every quantity defined as a supremum, a sum or a packing constant over a system of sets E ⊂ 𝔻 that is symmetric under z → z̄ (boxes, unions of boxes, tents over open sets, trees, hyperbolic discs) in terms of the operators μ(E) alone.
 
-**Theorem 4 (testing the adjoint operator on boxes, "T(1) conditions").** For a finite M_d-valued measure μ let A(μ) be the least constant with
+**Theorem 4 (tests of the adjoint operator).** For a finite M_d-valued measure μ let J_μ : H²(ℂ^d) → L²(μ) be the embedding, (J_μ^*g)(ζ) = ∫(1−z̄ζ)^{-1}dμ(z)g(z), and let A(μ) be the least constant with
 
-‖ ∫_{Q_I} (1−z̄ζ)^{-1} dμ(z)x ‖²_{H²(H)} ≤ A(μ)·(μ(Q_I)x,x) for all arcs I and x ∈ ℂ^d
+‖J_μ^*(1_{Q_I}x)‖²_{H²(ℂ^d)} ≤ A(μ)·(μ(Q_I)x,x) for all arcs I and x ∈ ℂ^d
 
-(ζ is the variable of the Hardy space; the left side is ‖J_μ^*(1_{Q_I}x)‖² for the embedding J_μ : H²(H) → L²(μ)). Then
+(the usual second test of a T(1) theorem).
 
-c·Int(μ) ≤ A(μ) ≤ C(μ) ≤ C·log(d+1)·A(μ),
+(i) c·Int(μ) ≤ A(μ) ≤ C(μ) ≤ C·log(d+1)·A(μ).
 
-and the factor log(d+1) is sharp: for every d ≥ 2 there is μ with A(μ) ≤ C and C(μ) ≥ c log d. So this test lowers the loss from log² d to log d, but it does not remove it.
+(ii) For every ε ∈ (0,1) there is c_ε > 0, and for every d ≥ 2 there is a finite set Z = Z(d,ε) ⊂ {|z| ≤ 1−e^{−d}}, such that the following holds. Let T be as in Theorem 2(i), and let 𝒢 be a set of functions g : Z → ℂ^d that consists, up to scalar factors and relative errors 1/d, of at most exp(exp(d^{1−ε})) functions (there are functions g_i, at most exp(exp(d^{1−ε})) of them, such that for every g ∈ 𝒢 there are i and c ∈ ℂ with |g−cg_i| ≤ d^{−1}|cg_i| on Z). Then there is an M_d-valued measure μ on Z with
+
+∫(dμ f,f) ≤ 1 for all f ∈ T, ‖J_μ^*g‖² ≤ ∫(dμ g,g) for all g ∈ 𝒢, but C(μ) ≥ c_ε log d.
+
+The functions 1_{Q_I}x form a family 𝒢 of this kind (for large d). So the factor log(d+1) in (i) is sharp; and no small family of direct *and* adjoint test functions loses less than c_ε log d, while the adjoint test on boxes loses at most C log d.
 
 **Theorem 5 (the bidisc).** For a finite positive measure ν on 𝔻² let C₂(ν) = sup{∫|f|²dν : f ∈ H²(𝔻²), ‖f‖ ≤ 1}. For every ε ∈ (0,1) there is c_ε > 0 such that for every D ≥ 2: if T is a subset of the unit ball of L²(𝕋²) (extended separately harmonically to 𝔻²) that can be covered by exp(exp(D^{1−ε})) balls of radius 1 in the metric sup{|f−g| : |z|,|w| ≤ 1−e^{−D}}, then there is a finite positive measure ν on {|z|,|w| ≤ 1−e^{−D}} with
 
@@ -71,10 +75,12 @@ The measures ν on 𝔻² are the special case H = H²(𝔻) (second variable) o
 | Sharpness of the double exponent in Theorem 2 | [proved] (elementary count) |
 | Theorem 3 | [proved]; its qualitative part for dim H = ∞ is known (Rydhe 2017) |
 | Upper bound in (★) for H² | known; proof included (Lemma 0) |
-| Theorem 4 | [proved]; the dyadic analogue of the upper bound follows from Blasco–Pott 2010 with Nazarov–Treil–Volberg and Katz 1997 |
+| Theorem 4(i) | [proved]; the dyadic analogue of the upper bound follows from Blasco–Pott 2010 with Nazarov–Treil–Volberg and Katz 1997 |
+| Theorem 4(ii) | [proved] |
+| Section 3.9 (explicit example for the sharpness in Theorem 4(i)) | [proved]; not needed for the theorems |
 | Theorem 5, Corollary 5A | [proved] |
 | Reflection (z,w) → (z,w̄) in the bidisc: no invariant condition characterizes the Carleson measures of H²(𝔻²) | [conditional on Theorem 1.1 of arXiv:2612.24626, unrefereed] |
-| A condition on μ itself, or a small family of test functions for the adjoint operator beyond boxes, that characterizes the embedding | not found, not excluded |
+| A condition on μ of another type (not symmetric, not a direct or adjoint test on a family fixed in advance) that characterizes the embedding | not found, not excluded |
 
 ## 3. Proofs
 
@@ -274,7 +280,7 @@ For functions with values in N-dimensional subspaces take for 𝒯 the constant 
 
 **Corollary 2B.** Let μ_i be the measure of (i) for T_i = P_{H_i}T; we may add all constants of norm ≤ 1 to T_i (this only requires a slightly smaller ε), so ‖μ_i(𝔻)‖ ≤ 1. Pass to a subsequence with c_εlog²d_i ≥ 4^i and put μ = Σ_i2^{−i}μ_i (μ_i acts on H_i). Then ∫(dμf,f) = Σ_i2^{−i}∫(dμ_iP_{H_i}f,P_{H_i}f) ≤ 1 for f ∈ T, and C(μ) ≥ 2^{−i}4^i for all i. ∎
 
-### 3.6 Proof of Theorem 4
+### 3.6 Proof of Theorem 4(i)
 
 Notation: J_μ : H²(ℂ^d) → L²(μ) is the embedding (defined on polynomials). For a bounded Borel function g the vector J_μ^*g = ∫(1−z̄ζ)^{-1}dμ(z)g(z) satisfies (J_μ^*g,f) = ∫(dμ g,f) for polynomials f. In this section A = A(μ), ι = Int(μ).
 
@@ -332,37 +338,108 @@ by Cauchy–Schwarz and Int(μ̂) ≤ Cι. Hence ∫_{Q_I}|∂M₂x|²dv ≤ C(�
 
 (α) and (β) give (κ(Q_I)x,x) = ∫_{Q_I}|∂Mx|²dv ≤ C(Aι+ι²)|I|. This proves the claim and the upper bound. ∎
 
-**Sharpness.** Let b_q = q^{−1}(1+log q)^{−1/2} (q ≥ 1), let L ≥ C₃d² be an integer (C₃ absolute, large), N_l = L^{2l−2}, n_j = L^{2j−1}, r_l = 1−1/N_l, and let μ be the sum of the measures
+### 3.7 Proof of Theorem 4(ii)
 
-R_l(ζ)*R_l(ζ)dm(ζ) on |z| = r_l, 2 ≤ l ≤ d+1, R_l(ζ) = Σ_{j<l}b_{l−j}ζ^{−n_j}e_j*, and 1·dm on |z| = r_{d+2}.
+**Lemma 8 (averages instead of point values).** Let L ≥ 4, N_l = L^{2l−2}, let 𝒜_l be the partition of 𝕋 into N_l equal arcs, z_J = (1−|J|)ζ_J for J ∈ 𝒜_l with centre ζ_J, and ⟨f⟩_J = |J|^{−1}∫_Jf dm. Then for all f ∈ L²(𝕋;ℂ^d)
 
-*Lower bound for C(μ).* For f₀ = d^{−1/2}Σ_{j≤d}z^{n_j}e_j we get, as in Section 3.3, |R_l(ζ)f₀(r_lζ)| ≥ ¾d^{−1/2}Σ_{q<l}b_q ≥ (3/2)d^{−1/2}((1+log l)^{1/2}−1), and |R_2f₀| ≥ ¾d^{−1/2}. So C(μ) ≥ c log d.
+Σ_{l≥2}Σ_{J∈𝒜_l}|J||f(z_J)−⟨f⟩_J|² ≤ C‖f‖².
 
-*Upper bound for A(μ).* Let S_{ij} = Σ_{l>max(i,j)}b_{l−i}b_{l−j} (sum over all integers l; the finite sums are smaller). For s = |i−j| ≥ 1,
+*Proof.* Let f = Σ_sc_sζ^s and h = 1/N_l. Then f(z_J)−⟨f⟩_J = Σ_sc_sλ_sζ_J^s with λ_s = (1−h)^{|s|}−sin(πsh)/(πsh), and |λ_s| ≤ C min(|s|h,(|s|h)^{−1}). The points ζ_J, J ∈ 𝒜_l, form a coset of the group of the N_l-th roots of unity. By Parseval's identity on this group and the Cauchy–Schwarz inequality,
 
-(13) S_{ij} ≤ b_sΣ_{q≤s}b_q+Σ_{q>s}b_q² ≤ s^{−1}(1+log s)^{−1/2}·2(1+log s)^{1/2}+1/s = 3/|i−j|, and S_{ii} ≤ π²/6.
+Σ_{J∈𝒜_l}|J||Σ_sc_sλ_sζ_J^s|² = Σ_{r mod N_l}|Σ_{s≡r}±c_sλ_s|² ≤ Σ_r(Σ_{s≡r}|λ_s|^{3/2})(Σ_{s≡r}|λ_s|^{1/2}|c_s|²) ≤ CΣ_s|λ_s|^{1/2}|c_s|²,
 
-So by (T2), for every k: the corner (S_{ij})_{i>k≥j} has norm at most 3π, and the matrix (Σ_{l>k}b_{l−i}b_{l−j})_{i,j≤k} = B*B, B = (b_{l−i})_{l>k≥i}, has norm at most π².
+because for s ≡ r mod N_l the numbers sh run through a coset of ℤ, so that Σ_{s≡r}|λ_s|^{3/2} ≤ C. Finally Σ_l min(|s|/N_l,N_l/|s|)^{1/2} ≤ C. ∎
 
-Let I be an arc and |x| = 1. If |I| < 1/N_{d+2}, then μ(Q_I) = 0. Otherwise let k ∈ {0,…,d+1} be such that 1/N_{k+1} ≤ |I|, and |I| < 1/N_k if k ≥ 1. The last circle gives (μ(Q_I)x,x) ≥ |I|. So it is enough to show |∫_{Q_I}(dμf,x)| ≤ C|I|^{1/2} for polynomials f with ‖f‖ ≤ 1. The last circle contributes at most |I|^{1/2}. The other circles in Q_I have l ≥ k+1 and contribute
+**Proposition 9.** Let n = 2^P ≥ 128, L ≥ 2000n², d ≥ 8n⁵log L be integers, let 𝒜_l and z_J be as in Section 3.4 and Z = {z_J : J ∈ 𝒜_l, 2 ≤ l ≤ n}. Let 𝒢 be a set of at most exp(L²) functions g : Z → ℂ^d. Then there is an M_d-valued measure μ = Σ_J|J|A_Jδ_{z_J} on Z, n^{−1}·1 ≤ A_J ≤ 3·1, such that
 
-Σ_{l=max(2,k+1)}^{d+1}Σ_{i,j<l}b_{l−i}b_{l−j}x̄_i∫_Iζ^{n_i−n_j}f_j(r_lζ)dm(ζ).
+(i) |∫(dμf,g)|² ≤ C‖f‖²∫(dμg,g) for all f ∈ L²(𝕋;ℂ^d) and g ∈ 𝒢;
+(ii) C(μ) ≥ c log n.
 
-*Replacing f_j(r_lζ) by f_j(ζ).* Let q_{l,j}(ζ) = Σ_{i<l}b_{l−i}x̄_iζ^{n_i−n_j}, a trigonometric polynomial of degree at most 2n_{l−1}, |q_{l,j}| ≤ 2. Since f_j(r_l·) = P_{r_l}∗f_j, the replacement changes the sum by Σ_{l,j}b_{l−j}∫(P_{r_l}∗(1_Iq_{l,j})−1_Iq_{l,j})f_jdm. With h = 1/N_l: at distance t from the endpoints of I, |P_{r_l}∗1_I−1_I| ≤ min(1,8h/t), so ‖P_{r_l}∗1_I−1_I‖ ≤ Ch^{1/2}; and |q_{l,j}(ζ')−q_{l,j}(ζ)| ≤ C min(1,n_{l−1}t) for points at distance t, so by (T5) and Schur's test ‖P_{r_l}∗(1_Iq_{l,j})−q_{l,j}·P_{r_l}∗1_I‖ ≤ Cn_{l−1}h(1+log(1/(n_{l−1}h)))|I|^{1/2} = CL^{−1}(1+log L)|I|^{1/2}. So the change is at most CΣ_{l≥k+1}(N_l^{−1/2}+L^{−1}(1+log L)|I|^{1/2}) ≤ C|I|^{1/2}, because Σ_{l≥k+1}N_l^{−1/2} ≤ 2N_{k+1}^{−1/2} ≤ 2|I|^{1/2} and dL^{−1}(1+log L) ≤ 1.
+*Consequences of (i).* With f ∈ H²(ℂ^d): ‖J_μ^*g‖² ≤ C∫(dμg,g). If f ∈ L²(𝕋;ℂ^d) and the function z_J ↦ f(z_J) belongs to 𝒢, then (∫(dμf,f))² ≤ C‖f‖²∫(dμf,f), so ∫(dμf,f) ≤ C‖f‖².
 
-*Main term.* It is Σ_{i,j}S^{(k)}_{ij}x̄_ic_{ij} with c_{ij} = ∫_Iζ^{n_i−n_j}f_jdm and S^{(k)}_{ij} = Σ_{max(i,j,k)<l≤d+1}b_{l−i}b_{l−j} ≤ S_{ij}. By (13), Σ_j(S^{(k)}_{ij})² ≤ C for all i.
+**Construction.** Let N_j, n_j, 𝒜_j, u_K, J^{(j)} and the event Ω₀ be as in Section 3.4; (7) holds on Ω₀, and P(Ω₀) ≥ 0.9. For J ∈ 𝒜_l and 0 ≤ p ≤ P−1 let
 
-- i > k. For fixed j the frequencies n_i−n_j, i > k, have gaps at least n_{k+2}−n_{k+1} ≥ n_{k+1} = LN_{k+1} ≥ 1/|I|. By the large sieve inequality in its dual form (Montgomery–Vaughan) Σ_{i>k}|c_{ij}|² ≤ C|I|∫_I|f_j|²dm. By Cauchy–Schwarz, first in j and then in i, this part is at most C(Σ_{i>k}Σ_j|c_{ij}|²)^{1/2} ≤ C|I|^{1/2}.
-- i = k. At most |x_k|(Σ_jS_{kj}²)^{1/2}(Σ_j|c_{kj}|²)^{1/2} ≤ C|I|^{1/2}, since |c_{kj}|² ≤ |I|∫_I|f_j|².
-- i ≤ k−1. On I we have |ζ^{n_i}−ζ_I^{n_i}| ≤ 2πn_{k−1}/N_k = 2π/L. With c_j' = ∫_Iζ^{−n_j}f_jdm, |c_{ij}−ζ_I^{n_i}c_j'| ≤ (2π/L)|I|^{1/2}(∫_I|f_j|²)^{1/2}; the error is at most C‖S‖L^{−1}|I|^{1/2} ≤ C(1+log d)L^{−1}|I|^{1/2}. The main part is Σ_jv_jc_j' with v_j = Σ_{i≤k−1}S^{(k)}_{ij}x̄_iζ_I^{n_i}. For j > k the matrix is dominated by the corner of S, for j ≤ k it is dominated by B*B; so |v| ≤ C, and the main part is at most C(Σ_j|c_j'|²)^{1/2} ≤ C|I|^{1/2}.
+w_p(l) = {j ≥ 1 : 2^p ≤ l−j < 2^{p+1}}, R_J^{(p)} = 2^{−p}Σ_{j∈w_p(l)}ζ_J^{−n_j}u_{J^{(j)}}*, A_J = n^{−1}·1+Σ_{p=0}^{P−1}R_J^{(p)}*R_J^{(p)}.
 
-So ‖J_μ^*(1_{Q_I}x)‖² ≤ C|I| ≤ C(μ(Q_I)x,x), that is, A(μ) ≤ C. ∎
+So every j < l belongs to exactly one w_p(l), namely for p = p(l−j), p(s) = ⌊log₂s⌋. On Ω₀, by Cauchy–Schwarz and (7), Σ_p|R_J^{(p)}y|² ≤ Σ_p2^{−p}Σ_{j∈w_p(l)}|(y,u_{J^{(j)}})|² ≤ 2|y|²; so A_J ≤ 3·1.
 
-### 3.7 Proof of Theorem 5
+**Proof of (ii) (on Ω₀).** Let f₀ and the good arcs be as in Section 3.4, and let J ∈ 𝒜_l be good, 2^{p+1} ≤ l. Then #w_p(l) = 2^p and |R_J^{(p)}| ≤ 2^{−p}(2·2^p)^{1/2} ≤ 2. By the estimates of g_i(z_J) in Section 3.4,
+
+n^{1/2}R_J^{(p)}f₀(z_J) = 2^{−p}Σ_{j∈w_p(l)}Σ_{i<l}ζ_J^{n_i−n_j}(u_{J^{(i)}},u_{J^{(j)}})+O*(½) = 1+O*(2/n)+O*(½),
+
+so |R_J^{(p)}f₀(z_J)|² ≥ 0.2/n. For l ≥ n/2 this holds for p = 0,…,P−2. Hence ∫(dμf₀,f₀) ≥ (n/2)·0.9·(P−1)·0.2/n ≥ 0.09(P−1), ‖f₀‖² ≤ 2, and C(μ) ≥ c log n. ∎
+
+**Proof of (i).** Fix g ∈ 𝒢; g_J = g(z_J). Put γ_J^{(p)} = R_J^{(p)}g_J ∈ ℂ and
+
+‖g‖_μ² = ∫(dμg,g) = Σ_J|J|(Σ_p|γ_J^{(p)}|²+n^{−1}|g_J|²), G² = Σ_J|J||g_J|² ≤ n‖g‖_μ².
+
+*Step 1 (reduction to sequences).* Assume Ω₀. For f ∈ L²(𝕋;ℂ^d), A_J ≤ 3 and Lemma 8 give
+
+|∫(dμf,g)−Σ_J|J|(⟨f⟩_J,A_Jg_J)| ≤ (3Σ_J|J||f(z_J)−⟨f⟩_J|²)^{1/2}‖g‖_μ ≤ C‖f‖‖g‖_μ.
+
+For ζ ∈ 𝕋 let J_l(ζ) be the arc of 𝒜_l that contains ζ. The sum on the left is ∫_𝕋(f,H₀)dm with H₀(ζ) = Σ_{l=2}^nA_{J_l(ζ)}g_{J_l(ζ)}. The contribution of n^{−1}·1 to H₀ has norm at most (n^{−1}G²)^{1/2} ≤ ‖g‖_μ. The rest is Σ_{l,p}2^{−p}Σ_{j∈w_p(l)}ζ_J^{n_j}u_{J^{(j)}}γ_J^{(p)}, J = J_l(ζ). For ζ ∈ J and j < l we have |ζ_J^{n_j}−ζ^{n_j}| ≤ 2πn_{l−1}/N_l = 2π/L; if we replace ζ_J^{n_j} by ζ^{n_j}, the error is at most (9/L)Σ_{l,p}|γ_{J_l(ζ)}^{(p)}|, and its norm is at most (9/L)(nP)^{1/2}‖g‖_μ ≤ ‖g‖_μ. What remains is Σ_jζ^{n_j}u_{J_j(ζ)}h_j(ζ) with
+
+(13) h_j(ζ) = Σ_{l=j+1}^n2^{−p(l−j)}γ_{J_l(ζ)}^{(p(l−j))}, 1 ≤ j < n.
+
+By (7) its norm is at most 2^{1/2}‖h‖, ‖h‖² = ∫_𝕋Σ_j|h_j|²dm. So |∫(dμf,g)| ≤ ‖f‖(C‖g‖_μ+2^{1/2}‖h‖), and it is enough to show ‖h‖ ≤ C‖g‖_μ.
+
+*Step 2 (principal arcs).* For I ∈ 𝒜_k (k is the level of I) let M_I = |I|^{−1}Σ_{J⊂I}|J||g_J|². Let 𝒮 be the smallest set of arcs that contains 𝕋 and, with each I ∈ 𝒮, its children: the maximal arcs I' ⊊ I (of any level) with M_{I'} > 4M_I. The children of I are disjoint and their total length is at most |I|/4. For an arc J let π(J) be the smallest element of 𝒮 that contains J and k(J) its level. If π(K) = I, then M_K ≤ 4M_I. Write γ_J^{(p)} = α_J^{(p)}+β_J^{(p)}, where for J ∈ 𝒜_l
+
+β_J^{(p)} = 2^{−p}Σ_{j∈w_p(l), j≥k(J)+2}ζ_J^{−n_j}(g_J,u_{J^{(j)}})
+
+and α_J^{(p)} is the sum over j ≤ k(J)+1. Then
+
+(14) α_J^{(p)} ≠ 0 only if 2^{p+1} ≥ l−k(J).
+
+All this depends only on g, not on the vectors u_K.
+
+*Step 3 (the vectors of the future).* Let N = Σ_J|J|Σ_p|β_J^{(p)}|². By Cauchy–Schwarz N ≤ Σ_J|J|Σ_{k(J)+2≤j<l}|(g_J,u_{J^{(j)}})|². If k(J)+2 ≤ j < l and K = J^{(j)}, then J ⊊ K ⊊ π(J), hence π(K) = π(J). So
+
+N ≤ Σ_K(Γ_Ku_K,u_K), Γ_K = Σ_{J⊊K, π(J)=π(K)}|J|g_Jg_J*,
+
+the sum over the arcs K whose level is at least k(K)+2. For them
+
+tr Γ_K ≤ |K|M_K ≤ 4|K|M_{π(K)} ≤ 4L^{−4}|π(K)|M_{π(K)} ≤ 4L^{−4}G²,
+
+and Σ_Ktr Γ_K ≤ nG². So E Σ_K(Γ_Ku_K,u_K) ≤ (n/d)G² ≤ n^{−4}G², and (Σ_K(Γ_Ku_K,u_K))^{1/2} is a Lipschitz function of a standard Gaussian vector with λ² = max_K‖Γ_K‖/(2d) ≤ 2L^{−4}G²/d. By (T3) with t = n^{−2}G,
+
+(15) P(N > 4n^{−4}G²) ≤ exp(−dL⁴/(4n⁴)).
+
+*Step 4 (the vectors of the past).* Assume Ω₀ and N ≤ 4n^{−4}G²; then N ≤ 4n^{−3}‖g‖_μ². Let h = h^α+h^β correspond to γ = α+β in (13).
+
+For each p, Σ_j|2^{−p}Σ_{l: p(l−j)=p}β_{J_l}^{(p)}|² ≤ Σ_l|β_{J_l}^{(p)}|² by Cauchy–Schwarz. Summing over p, ‖h^β‖ ≤ P^{1/2}N^{1/2} ≤ ‖g‖_μ.
+
+For I ∈ 𝒮 of level k let h^I_j(ζ) = Σ2^{−p(l−j)}α_{J_l(ζ)}^{(p(l−j))}, the sum over the l > j with π(J_l(ζ)) = I; h^I vanishes outside I, and h^α = Σ_{I∈𝒮}h^I. Let ζ ∈ I and a_l = (Σ_p|α_{J_l(ζ)}^{(p)}|²)^{1/2} if π(J_l(ζ)) = I, a_l = 0 otherwise. Let a term of h_j^I(ζ) be different from 0 and p = p(l−j). Then l−j < 2^{p+1} and, by (14), 0 ≤ l−k ≤ 2^{p+1}; so |j−k| ≤ 2^{p+1} (if j ≤ k, then k−j ≤ l−j; if j > k, then j−k < l−k), and 1+(l−k)+|j−k| ≤ 5·2^p. Hence
+
+|h_j^I(ζ)| ≤ 5Σ_{l≥k}a_l/(1+(l−k)+|j−k|), and by (T2) Σ_j|h_j^I(ζ)|² ≤ 50π²Σ_la_l²,
+
+(16) ‖h^I‖² ≤ CΣ_{J: π(J)=I}|J|Σ_p|α_J^{(p)}|².
+
+It remains to add up the h^I. Let I' ∈ 𝒮, I' ≠ 𝕋. For ζ ∈ I' and I ∈ 𝒮, I ⊋ I', only arcs J_l(ζ) ⊋ I' enter in h^I(ζ), so h^I is constant on I'. Let b_{I'} ∈ ℂ^{n−1} be the constant value of Σ_{I∈𝒮, I⊋I'}h^I on I' (b_𝕋 = 0), I'^+ ∈ 𝒮 the parent of I', and c_{I'} the value of h^{I'^+} on I'. Then b_{I'} = c_{I'}+b_{I'^+}. Let B² = Σ_{I'∈𝒮}|I'||b_{I'}|² and D² = Σ_{I∈𝒮}‖h^I‖². Since the children of I have total length at most |I|/4, B ≤ (Σ|I'||c_{I'}|²)^{1/2}+B/2 ≤ D+B/2, that is, B ≤ 2D. Therefore
+
+‖h^α‖² = Σ_I‖h^I‖²+2ReΣ_{I'}∫_{I'}(b_{I'},h^{I'})dm ≤ D²+2Σ_{I'}|I'|^{1/2}|b_{I'}|‖h^{I'}‖ ≤ D²+2BD ≤ 5D².
+
+By (16), D² ≤ CΣ_J|J|Σ_p|α_J^{(p)}|² ≤ 2C(Σ_J|J|Σ_p|γ_J^{(p)}|²+N) ≤ C‖g‖_μ². So ‖h‖ ≤ C‖g‖_μ.
+
+*Step 5 (union bound).* By (15) the probability that N > 4n^{−4}G² for some g ∈ 𝒢 is at most exp(L²−dL⁴/(4n⁴)) ≤ 0.1. So with probability at least 0.8 all estimates hold for all g ∈ 𝒢. ∎
+
+**Proof of Theorem 4(ii).** Let ε ∈ (0,1), P = ⌊(ε/6)log₂d⌋, n = 2^P, L = ⌈exp(d^{1−ε})⌉. As in Section 3.5, for d ≥ d₀(ε) all hypotheses of Proposition 9 hold and Z ⊂ {|z| ≤ 1−e^{−d}}; Z depends only on d and ε. Let f₁,… be at most exp(exp(d^{1−ε})) elements of T such that every f ∈ T has distance at most 2/d from one of them, and g₁,… the functions in the hypothesis on 𝒢. Apply Proposition 9 to the set of the functions g_i and z_J ↦ f_i(z_J); it has at most 2exp(exp(d^{1−ε})) ≤ exp(L²) elements. We also use Σ_J|J| ≤ n and the crude bound C(μ) ≤ Cn; the latter holds because ∫(dμf,f) ≤ 3Σ_lΣ_{J∈𝒜_l}|J||f(z_J)|² and (T1) applies to each of the measures Σ_{J∈𝒜_l}|J|δ_{z_J}.
+
+For f ∈ T, (∫(dμf,f))^{1/2} ≤ (∫(dμf_i,f_i))^{1/2}+(3n·4/d²)^{1/2} ≤ C. Let g ∈ 𝒢, |g−cg_i| ≤ d^{−1}|cg_i| on Z; by homogeneity let c = 1. Then ‖g−g_i‖_μ² ≤ 3d^{−2}Σ_J|J||g_i(z_J)|² ≤ 3nd^{−2}‖g_i‖_μ², so ½‖g_i‖_μ ≤ ‖g‖_μ, and
+
+‖J_μ^*g‖ ≤ ‖J_μ^*g_i‖+C(μ)^{1/2}‖g−g_i‖_μ ≤ C‖g_i‖_μ+(Cn·3nd^{−2})^{1/2}‖g_i‖_μ ≤ C‖g‖_μ.
+
+If μ is multiplied by t > 0, the quotients ‖J_μ^*g‖²/∫(dμg,g), ∫(dμf,f)/‖f‖² and C(μ) are multiplied by t. Hence a multiple of μ has the required properties, with C(μ) ≥ c log n ≥ c_εlog d. For d < d₀(ε) let Z = {0} and μ = e₁e₁*δ₀. ∎
+
+*The functions 1_{Q_I}x.* The number of sets Z∩Q_I is at most (C#Z)³ ≤ e^{4d}, and up to factors and relative errors 1/d there are at most (Cd)^{2d} vectors x. So 𝒢 = {1_{Q_I}x} satisfies the hypothesis for large d, and Theorem 4(ii) contains the sharpness of the factor log(d+1) in Theorem 4(i).
+
+*Remark.* The measure of Proposition 6 cannot serve here. Its atoms have rank one, and J_μ^* detects it on a function ω(|z|)x with scalar ω: for x = u_𝕋 and ω = l−1 on the level l one has R_Jωx = ζ_J^{−n_1}+O((1+log n)/n), and the pairing of J_μ^*(ωx) with the analytic function z^{−n_1}f₀ gives ‖J_μ^*(ωx)‖² ≥ c log² n∫(dμ ωx,ωx). In Proposition 9 the scales p are kept orthogonal, at the price of log n instead of log² n; by Theorem 4(i) this price is necessary.
+
+### 3.8 Proof of Theorem 5
 
 **Construction.** Let n ≥ 1 and let 𝒱 be the full binary tree of depth n: the root has depth 0, there are 2^k vertices of depth k, the vertices of depth n are the leaves. v ≤ v' means that v = v' or v is an ancestor of v'. Number 𝒱 by 0,1,…,2^{n+1}−2 in two ways, a(·) and b(·): both orders visit a vertex before its descendants; after a vertex, a visits first the left and then the right subtree, b first the right and then the left subtree. Hence
 
-(14) if v < v', then a(v) < a(v') and b(v) < b(v'); if v, v' are incomparable, exactly one of a(v) < a(v'), b(v) < b(v') holds.
+(17) if v < v', then a(v) < a(v') and b(v) < b(v'); if v, v' are incomparable, exactly one of a(v) < a(v'), b(v) < b(v') holds.
 
 Let q ≥ 2^{40n+40} be an integer and let 𝒟_i be the partition of 𝕋 into q^i equal arcs. For v ∈ 𝒱 of depth ≥ 1 a *v-cell* is a rectangle X×Y with X ∈ 𝒟_{a(v)+1}, Y ∈ 𝒟_{b(v)+1}. The v-cells form a partition of 𝕋²; for v < v' the partition into v'-cells is finer. For the root let 𝕋² be the only cell. Let ε_v(Q), depth(v) ≥ 1, Q a v-cell, be independent with P(ε = 0) = P(ε = 1) = ½. For a leaf u let
 
@@ -374,7 +451,7 @@ Let θ = 1/(1000n), h_u = q^{−a(u)−3/2}, h_u' = q^{−b(u)−3/2}, and let I
 
 ν lives on {|z|,|w| ≤ 1−q^{−2^{n+1}}}.
 
-**Lemma 8 (a fixed function).** Let f ∈ L²(𝕋²), ‖f‖ ≤ 1. Then P(∫|f|²dν > 4) ≤ n·exp(−q^{1/16}/(4n²)).
+**Lemma 10 (a fixed function).** Let f ∈ L²(𝕋²), ‖f‖ ≤ 1. Then P(∫|f|²dν > 4) ≤ n·exp(−q^{1/16}/(4n²)).
 
 *Step 1 (influential cells).* Let δ = q^{−1/16}. For a leaf u, v ≤ u and a v-cell Q let A_u(Q) = ∫_{Q∩I_u}|𝒫_uf|²dm₂, and let m(v,Q) = max_{u≥v}A_u(Q). Call (v,Q), depth(v) ≥ 1, influential if m(v,Q) > δ; let 𝒜 be the set of these pairs. If v < v' and Q' ⊂ Q, then m(v',Q') ≤ m(v,Q). So for a leaf u and a u-cell R the influential pairs among (v,Q_v(R)), v ≤ u (Q_v(R) is the v-cell that contains R), form an initial segment of the path; let i(u,R) be their number. Since Σ_QA_u(Q) ≤ ‖𝒫_uf‖² ≤ 1, for each v at most 2^n/δ cells are influential, and #𝒜 ≤ 2^{2n+1}/δ. Let ε_v*(Q) = 1 for influential pairs and ε_v*(Q) = ε_v(Q) for the others, and
 
@@ -396,7 +473,7 @@ The claim gives X² ≤ X+(2^{2n+1}q^{1/16})²·2q^{−1/4} = X+2^{4n+3}q^{−1/
 
 (a) Let v ≤ u, depth(v) ≥ 1, u a leaf, let W be a union of v-cells and let φ ∈ L²(𝕋²) vanish outside I_u∖W. Then ‖1_W𝒫_uφ‖ ≤ η‖φ‖. Indeed, let p' = (x',y') ∈ I_u∖W lie in the v-cell X×Y and let p = (x,y) ∈ W. Then p ∉ X×Y, so |x−x'| ≥ θ|X| or |y−y'| ≥ θ|Y| (normalized distances). By (T5) and Schur's test the norm is at most 4h_u/(θ|X|)+4h_u'/(θ|Y|) ≤ 8q^{−1/2}/θ = η, because h_u ≤ q^{−1/2}|X| and h_u' ≤ q^{−1/2}|Y|. In particular ‖1_{𝕋²∖Q}ψ_α‖ ≤ η for α = (v,Q) (note ‖φ_α‖ ≤ 1).
 
-(b) Let u be a leaf, v' a vertex incomparable with u, Q' = X'×Y' a v'-cell. Then ‖1_{Q'}𝒫_uφ‖ ≤ 2^{1/2}q^{−1/4}‖φ‖ for all φ ∈ L²(𝕋²). By (14) and symmetry let a(u) < a(v'). For fixed y the function 𝒫_uφ(·,y) is the convolution of a Poisson kernel P with 1−|z| = h_u and a function φ^y with ∫‖φ^y‖²dm(y) ≤ ‖φ‖². By (T5), |𝒫_uφ(x,y)|² ≤ (2/h_u)‖φ^y‖², so ‖1_{Q'}𝒫_uφ‖² ≤ (2|X'|/h_u)‖φ‖², and |X'|/h_u = q^{a(u)−a(v')+1/2} ≤ q^{−1/2}.
+(b) Let u be a leaf, v' a vertex incomparable with u, Q' = X'×Y' a v'-cell. Then ‖1_{Q'}𝒫_uφ‖ ≤ 2^{1/2}q^{−1/4}‖φ‖ for all φ ∈ L²(𝕋²). By (17) and symmetry let a(u) < a(v'). For fixed y the function 𝒫_uφ(·,y) is the convolution of a Poisson kernel P with 1−|z| = h_u and a function φ^y with ∫‖φ^y‖²dm(y) ≤ ‖φ‖². By (T5), |𝒫_uφ(x,y)|² ≤ (2/h_u)‖φ^y‖², so ‖1_{Q'}𝒫_uφ‖² ≤ (2|X'|/h_u)‖φ‖², and |X'|/h_u = q^{a(u)−a(v')+1/2} ≤ q^{−1/2}.
 
 Now let α = (v,Q), β = (v',Q'), u = u(α).
 
@@ -416,7 +493,7 @@ P(Y_{k+1}−Y_k ≥ 1/n | ℱ_k) ≤ exp(−2n^{−2}/(2δY_k)) ≤ exp(−1/(4n
 
 So with probability at least 1−n·exp(−q^{1/16}/(4n²)) we have Y_k ≤ 3+k/n for all k ≤ n, and ∫|f|²dν ≤ Y_n ≤ 4. ∎
 
-**Lemma 9 (mass and support).** Let G = ∪_uE^u. With probability at least 0.4: ½ ≤ ν(𝔻²) ≤ 2 and |G| ≤ 8/(n+4). In this case ∫|1_G|²dν ≥ 1/8 (1_G extended harmonically).
+**Lemma 11 (mass and support).** Let G = ∪_uE^u. With probability at least 0.4: ½ ≤ ν(𝔻²) ≤ 2 and |G| ≤ 8/(n+4). In this case ∫|1_G|²dν ≥ 1/8 (1_G extended harmonically).
 
 *Proof.* Mass: ν(𝔻²) = Σ_u|E^u∩I_u| has expectation 2^{−n}Σ_u|I_u| ∈ [1−4nθ,1] ⊂ [0.99,1]. Consider the martingale Z_k = E(ν(𝔻²)|ℱ_k). As in Step 4 (with 1 in the place of f, and all pairs treated as not influential) its increments are sums of independent centred variables c(ε−½) with coefficients c ≤ |Q'| ≤ q^{−4} and with sum of coefficients at most 2^n. By (T4), P(|Z_{k+1}−Z_k| ≥ 1/(4n) | ℱ_k) ≤ 2exp(−q⁴2^{−n}/(8n²)), and the sum over k is less than 0.01.
 
@@ -424,13 +501,13 @@ Support: for a fixed point p the variables ε_v(Q), Q ∋ p the v-cell, depth(v)
 
 Last statement: let p ∈ E^u∩I_u and let R = X×Y be the u-cell of p. Then R ⊂ E^u ⊂ G and, by (T5), 𝒫_u1_G(p) ≥ 𝒫_u1_R(p) ≥ (1−4h_u/(θ|X|))(1−4h_u'/(θ|Y|)) = (1−4000nq^{−1/2})² ≥ ½. So ∫|1_G|²dν ≥ ¼ν(𝔻²) ≥ 1/8. ∎
 
-**Symmetrization.** Let ν_s be the sum of ν and of its image under (z,w) ↦ (z,w̄). Decompose g = 1_G = g₁+g₂+g₃+g₄ according to the signs of the frequencies (s,t): s,t ≥ 0; s,t < 0; s ≥ 0 > t; s < 0 ≤ t. The functions g₁(z,w), \overline{g₂(z,w)}, g₃(z,w̄), \overline{g₄(z,w̄)} belong to H²(𝔻²), so ∫|g_i|²dν ≤ C₂(ν_s)‖g_i‖² for each i, and on the event of Lemma 9
+**Symmetrization.** Let ν_s be the sum of ν and of its image under (z,w) ↦ (z,w̄). Decompose g = 1_G = g₁+g₂+g₃+g₄ according to the signs of the frequencies (s,t): s,t ≥ 0; s,t < 0; s ≥ 0 > t; s < 0 ≤ t. The functions g₁(z,w), \overline{g₂(z,w)}, g₃(z,w̄), \overline{g₄(z,w̄)} belong to H²(𝔻²), so ∫|g_i|²dν ≤ C₂(ν_s)‖g_i‖² for each i, and on the event of Lemma 11
 
 1/8 ≤ ∫|g|²dν ≤ 4Σ_i∫|g_i|²dν ≤ 4C₂(ν_s)|G|, so C₂(ν_s) ≥ (n+4)/256.
 
 (This use of the reflection is due to Chalmoukis and Dayan.)
 
-**Conclusion.** Let ε ∈ (0,1), n = ⌊(ε/4)log₂D⌋, q = ⌊exp(D^{1−ε/2})⌋. For D ≥ D₀(ε) we have n ≥ 1, q ≥ 2^{40n+40}, 2^{n+1}log q ≤ 2D^{1−ε/4} ≤ D, and exp(D^{1−ε})+log(200n) ≤ q^{1/16}/(4n²). Choose f₁,…,f_s ∈ T, s ≤ exp(exp(D^{1−ε})), such that every f ∈ T has distance at most 2 from one of them. By Lemma 8 for the 2s functions f_i(z,w), f_i(z,w̄) the probability that ∫|f_i|²dν_s > 8 for some i is at most 2sn·exp(−q^{1/16}/(4n²)) ≤ 0.01. So there is an outcome for which this does not happen and the event of Lemma 9 holds. For f ∈ T, ∫|f|²dν_s ≤ 2∫|f_i|²dν_s+2·4·ν_s(𝔻²) ≤ 48. The measure ν_s/48 has the properties stated in Theorem 5, with C₂ ≥ (n+4)/(48·256) ≥ c_εlog D. For D < D₀(ε) take the unit mass at 0: ∫|f|²dν = |f(0)|² ≤ ‖f‖², C₂ = 1. ∎
+**Conclusion.** Let ε ∈ (0,1), n = ⌊(ε/4)log₂D⌋, q = ⌊exp(D^{1−ε/2})⌋. For D ≥ D₀(ε) we have n ≥ 1, q ≥ 2^{40n+40}, 2^{n+1}log q ≤ 2D^{1−ε/4} ≤ D, and exp(D^{1−ε})+log(200n) ≤ q^{1/16}/(4n²). Choose f₁,…,f_s ∈ T, s ≤ exp(exp(D^{1−ε})), such that every f ∈ T has distance at most 2 from one of them. By Lemma 10 for the 2s functions f_i(z,w), f_i(z,w̄) the probability that ∫|f_i|²dν_s > 8 for some i is at most 2sn·exp(−q^{1/16}/(4n²)) ≤ 0.01. So there is an outcome for which this does not happen and the event of Lemma 11 holds. For f ∈ T, ∫|f|²dν_s ≤ 2∫|f_i|²dν_s+2·4·ν_s(𝔻²) ≤ 48. The measure ν_s/48 has the properties stated in Theorem 5, with C₂ ≥ (n+4)/(48·256) ≥ c_εlog D. For D < D₀(ε) take the unit mass at 0: ∫|f|²dν = |f(0)|² ≤ ‖f‖², C₂ = 1. ∎
 
 **Corollary 5A.** Apply Theorem 5 to T = {|U|^{−1/2}1_U : U ∈ 𝒰}. If (z,w) ∈ Q_I×Q_J, I×J ⊂ U, then ∫_IP_zdm ≥ c and ∫_JP_wdm ≥ c, because P_z(ζ) ≥ h/(h+2πt)² with h = 1−|z| ≤ |I|, z/|z| ∈ I and t the normalized distance of ζ from z/|z|. So the extension of 1_U is at least c² on S(U), and ν(S(U)) ≤ c^{−4}|U|∫||U|^{−1/2}1_U|²dν ≤ c^{−4}|U|. Multiply ν by c⁴. ∎
 
@@ -438,16 +515,46 @@ Last statement: let p ∈ E^u∩I_u and let R = X×Y be the u-cell of p. Then R 
 
 *Reflections in the bidisc.* By Theorem 1.1 of Limani, Perfekt and Rydhe (arXiv:2612.24626, unrefereed announcement) there is ν with C₂(ν) < ∞ and a separately harmonic u with boundary values in L²(𝕋²) and ∫|u|²dν = ∞. Decompose u = g₁+g₂+g₃+g₄ as above. Since C₂(ν) < ∞, g₁ and g₂ are square integrable, so g₃ or g₄ is not, and the image of ν under (z,w) ↦ (z,w̄) has C₂ = ∞. So, conditional on their theorem, no condition on ν that is invariant under this reflection (for instance a condition on the numbers ν(S(U)) and |U| for a symmetric family of sets U) characterizes the Carleson measures of H²(𝔻²). This is the analogue of Theorem 3.
 
+### 3.9 Appendix: an explicit measure with A(μ) ≤ C and C(μ) ≥ c log d
+
+This section is not needed for the theorems. It gives a second, explicit proof that the factor log(d+1) in Theorem 4(i) is sharp.
+
+Let b_q = q^{−1}(1+log q)^{−1/2} (q ≥ 1), let L ≥ C₃d² be an integer (C₃ absolute, large), N_l = L^{2l−2}, n_j = L^{2j−1}, r_l = 1−1/N_l, and let μ be the sum of the measures
+
+R_l(ζ)*R_l(ζ)dm(ζ) on |z| = r_l, 2 ≤ l ≤ d+1, R_l(ζ) = Σ_{j<l}b_{l−j}ζ^{−n_j}e_j*, and 1·dm on |z| = r_{d+2}.
+
+*Lower bound for C(μ).* For f₀ = d^{−1/2}Σ_{j≤d}z^{n_j}e_j we get, as in Section 3.3, |R_l(ζ)f₀(r_lζ)| ≥ ¾d^{−1/2}Σ_{q<l}b_q ≥ (3/2)d^{−1/2}((1+log l)^{1/2}−1), and |R_2f₀| ≥ ¾d^{−1/2}. So C(μ) ≥ c log d.
+
+*Upper bound for A(μ).* Let S_{ij} = Σ_{l>max(i,j)}b_{l−i}b_{l−j} (sum over all integers l; the finite sums are smaller). For s = |i−j| ≥ 1,
+
+(18) S_{ij} ≤ b_sΣ_{q≤s}b_q+Σ_{q>s}b_q² ≤ s^{−1}(1+log s)^{−1/2}·2(1+log s)^{1/2}+1/s = 3/|i−j|, and S_{ii} ≤ π²/6.
+
+So by (T2), for every k: the corner (S_{ij})_{i>k≥j} has norm at most 3π, and the matrix (Σ_{l>k}b_{l−i}b_{l−j})_{i,j≤k} = B*B, B = (b_{l−i})_{l>k≥i}, has norm at most π².
+
+Let I be an arc and |x| = 1. If |I| < 1/N_{d+2}, then μ(Q_I) = 0. Otherwise let k ∈ {0,…,d+1} be such that 1/N_{k+1} ≤ |I|, and |I| < 1/N_k if k ≥ 1. The last circle gives (μ(Q_I)x,x) ≥ |I|. So it is enough to show |∫_{Q_I}(dμf,x)| ≤ C|I|^{1/2} for polynomials f with ‖f‖ ≤ 1. The last circle contributes at most |I|^{1/2}. The other circles in Q_I have l ≥ k+1 and contribute
+
+Σ_{l=max(2,k+1)}^{d+1}Σ_{i,j<l}b_{l−i}b_{l−j}x̄_i∫_Iζ^{n_i−n_j}f_j(r_lζ)dm(ζ).
+
+*Replacing f_j(r_lζ) by f_j(ζ).* Let q_{l,j}(ζ) = Σ_{i<l}b_{l−i}x̄_iζ^{n_i−n_j}, a trigonometric polynomial of degree at most 2n_{l−1}, |q_{l,j}| ≤ 2. Since f_j(r_l·) = P_{r_l}∗f_j, the replacement changes the sum by Σ_{l,j}b_{l−j}∫(P_{r_l}∗(1_Iq_{l,j})−1_Iq_{l,j})f_jdm. With h = 1/N_l: at distance t from the endpoints of I, |P_{r_l}∗1_I−1_I| ≤ min(1,8h/t), so ‖P_{r_l}∗1_I−1_I‖ ≤ Ch^{1/2}; and |q_{l,j}(ζ')−q_{l,j}(ζ)| ≤ C min(1,n_{l−1}t) for points at distance t, so by (T5) and Schur's test ‖P_{r_l}∗(1_Iq_{l,j})−q_{l,j}·P_{r_l}∗1_I‖ ≤ Cn_{l−1}h(1+log(1/(n_{l−1}h)))|I|^{1/2} = CL^{−1}(1+log L)|I|^{1/2}. So the change is at most CΣ_{l≥k+1}(N_l^{−1/2}+L^{−1}(1+log L)|I|^{1/2}) ≤ C|I|^{1/2}, because Σ_{l≥k+1}N_l^{−1/2} ≤ 2N_{k+1}^{−1/2} ≤ 2|I|^{1/2} and dL^{−1}(1+log L) ≤ 1.
+
+*Main term.* It is Σ_{i,j}S^{(k)}_{ij}x̄_ic_{ij} with c_{ij} = ∫_Iζ^{n_i−n_j}f_jdm and S^{(k)}_{ij} = Σ_{max(i,j,k)<l≤d+1}b_{l−i}b_{l−j} ≤ S_{ij}. By (18), Σ_j(S^{(k)}_{ij})² ≤ C for all i.
+
+- i > k. For fixed j the frequencies n_i−n_j, i > k, have gaps at least n_{k+2}−n_{k+1} ≥ n_{k+1} = LN_{k+1} ≥ 1/|I|. By the large sieve inequality in its dual form (Montgomery–Vaughan) Σ_{i>k}|c_{ij}|² ≤ C|I|∫_I|f_j|²dm. By Cauchy–Schwarz, first in j and then in i, this part is at most C(Σ_{i>k}Σ_j|c_{ij}|²)^{1/2} ≤ C|I|^{1/2}.
+- i = k. At most |x_k|(Σ_jS_{kj}²)^{1/2}(Σ_j|c_{kj}|²)^{1/2} ≤ C|I|^{1/2}, since |c_{kj}|² ≤ |I|∫_I|f_j|².
+- i ≤ k−1. On I we have |ζ^{n_i}−ζ_I^{n_i}| ≤ 2πn_{k−1}/N_k = 2π/L. With c_j' = ∫_Iζ^{−n_j}f_jdm, |c_{ij}−ζ_I^{n_i}c_j'| ≤ (2π/L)|I|^{1/2}(∫_I|f_j|²)^{1/2}; the error is at most C‖S‖L^{−1}|I|^{1/2} ≤ C(1+log d)L^{−1}|I|^{1/2}. The main part is Σ_jv_jc_j' with v_j = Σ_{i≤k−1}S^{(k)}_{ij}x̄_iζ_I^{n_i}. For j > k the matrix is dominated by the corner of S, for j ≤ k it is dominated by B*B; so |v| ≤ C, and the main part is at most C(Σ_j|c_j'|²)^{1/2} ≤ C|I|^{1/2}.
+
+So ‖J_μ^*(1_{Q_I}x)‖² ≤ C|I| ≤ C(μ(Q_I)x,x), that is, A(μ) ≤ C. ∎
+
 ## 4. Bearing on the question, and what remains open
 
 The source starts from Carleson's condition and asks for its analogue for H²(H). Two ways to read this are "a packing condition on μ" and "a test on a natural family of functions". The theorems say the following.
 
 1. *Tests with functions fixed in advance.* Testing on all inner columns times kernels suffices in every dimension (Theorem 1). No substantially smaller family does: below exp(exp(d^{1−ε})) test functions the loss is log² d, as for the reproducing kernels (Theorem 2). In particular unitarily covariant families with few parameters, inner functions of controlled degree, products of one-parameter groups, functions with values in subspaces of small dimension all fail if dim H = ∞.
 2. *Packing conditions.* Every condition that treats μ and its mirror image (or its transpose) alike loses at least c log² d (Theorem 3). Carleson's box condition already achieves C log² d. A characterization must see the orientation of the disc together with the complex structure of H. For symmetric conditions the best one can hope for is a characterization of the embedding of all harmonic functions, L²(𝕋;H) → L²(μ), which is the simultaneous embedding for μ and μ̄.
-3. *Tests of the adjoint on boxes* (the usual second half of a T(1) theorem): the loss is exactly log d (Theorem 4).
+3. *Tests of the adjoint operator* (as in T(1) and two-weight theorems). Boxes times vectors lose exactly log d; and no small family of direct and adjoint test functions does better (Theorem 4). So for tests of the size of the reproducing kernels the answer is complete, up to constants: direct tests lose log² d, direct and adjoint tests together lose log d.
 4. *Bidisc.* The same phenomenon occurs for the Carleson measures of H²(𝔻²): fewer than exp(exp(D^{1−ε})) test functions, or open sets, at the resolution e^{−D} lose at least c_εlog D (Theorem 5).
 
-**Not excluded, and open.** (a) A condition on μ of another type: neither symmetric nor a test of the embedding on a family fixed in advance. In particular we do not know whether a small family of test functions for the *adjoint* operator can characterize the embedding. Boxes times vectors do not (Theorem 4), but the measure of Proposition 6 is detected by J_μ^* on functions ω(|z|)x with scalar ω: for x = u_𝕋 and ω = l−1 on the level l one has R_Jωx = ζ_J^{−n_1}+O((1+log n)/n), and the pairing of J_μ^*(ωx) with the analytic function z^{−n_1}f₀ gives ‖J_μ^*(ωx)‖² ≥ c log² n ∫(dμ ωx,ωx). (b) The sharp loss in Theorem 5, and the question whether testing on all functions with values in N-dimensional subspaces loses at most C(log d/log(N+1))². (c) A real-variable characterization of the harmonic embedding for dim H = ∞.
+**Not excluded, and open.** (a) A condition on μ of another type: not symmetric, and not a direct or adjoint test on a family of functions fixed in advance. For example the test functions may depend on μ in a nonlinear way. (b) In the bidisc Theorem 5 concerns direct tests only. The measure constructed there is detected by the adjoint test on the constant function 1 (the number of surviving branches at a point has mean 1 and second moment of order n; we do not use this). We do not know what adjoint tests on rectangles (or on a small family) lose for scalar measures on 𝔻². (c) The sharp loss in Theorem 5; and the question whether testing on all functions with values in N-dimensional subspaces loses at most C(log d/log(N+1))². (d) A real-variable characterization of the harmonic embedding for dim H = ∞.
 
 The existence criteria on the sheet (a bounded analytic function Ψ, or a bounded φ with a curvature inequality) are not affected: they ask for an auxiliary function and are not of the types 1–3.
 
@@ -458,8 +565,8 @@ The existence criteria on the sheet (a bounded analytic function Ψ, or a bounde
 - *Analytic versus antianalytic embedding.* E. Rydhe, GAFA 27 (2017), 427–451, arXiv:1604.05505, Corollary 1.11: for dim H = ∞ there is a bounded analytic φ for which the analytic embedding of |φ'|²(1−|z|²)dA is bounded and the antianalytic one is not (answer to a question of Nazarov–Treil–Volberg 1997 and Nazarov–Pisier–Treil–Volberg 2002). This is the qualitative part of Theorem 3: KNOWN. The order log² d, the explicit measure and the conclusion on symmetric conditions: NEW AS FAR AS WE CAN TELL.
 - *Theorem 1.* The factorization f = hF is standard; we did not find the statement in print. Elementary; probably known to experts.
 - *Theorem 2.* NEW AS FAR AS WE CAN TELL. We found no statement on the size of a test family for this or a similar embedding.
-- *Theorem 4.* O. Blasco and S. Pott, *Operator-valued dyadic BMO spaces*, J. Operator Theory 63 (2010), 333–347, arXiv:0805.0158, Theorem 2.4: the square of the norm of a dyadic paraproduct is comparable to the multiplier-BMO norm of its sweep plus the square of the strong BMO norm; with the theorem of Nazarov–Treil–Volberg and Katz this gives the dyadic analogue of the upper bound. For H² the upper bound, and the sharpness of log d: NEW AS FAR AS WE CAN TELL.
-- *Theorem 5.* L. Carleson, Mittag-Leffler report 7 (1974) (rectangles do not suffice); S.-Y. A. Chang, Ann. of Math. 109 (1979), 613–620 (open sets); N. Chalmoukis and A. Dayan, J. Geom. Anal. 35 (2025), Paper 319 (reflection argument, failure of rectangles for H²(𝔻²)); A. Limani, K.-M. Perfekt, E. Rydhe, arXiv:2612.24626 (15 December 2026, unrefereed announcement; automated assistance disclosed by the authors): the open set condition is not necessary for H²(𝔻²), and a family of rectangles from a binary tree with two preorders. Our random family uses the same tree and the same two orders, with random instead of explicit digit conditions; credit for this combinatorial device belongs to them. The estimate for a fixed function (Lemma 8) and Theorem 5: NEW AS FAR AS WE CAN TELL.
+- *Theorem 4.* O. Blasco and S. Pott, *Operator-valued dyadic BMO spaces*, J. Operator Theory 63 (2010), 333–347, arXiv:0805.0158, Theorem 2.4: the square of the norm of a dyadic paraproduct is comparable to the multiplier-BMO norm of its sweep plus the square of the strong BMO norm; with the theorem of Nazarov–Treil–Volberg and Katz this gives the dyadic analogue of the upper bound. For H² the upper bound (i): NEW AS FAR AS WE CAN TELL (the potential M replaces the sweep). The sharpness of log d and the optimality among all small families of direct and adjoint tests (ii): NEW AS FAR AS WE CAN TELL. A related dyadic fact is known: S_B, the sweep of B, satisfies ‖S_B‖_{BMO_so} ≤ C log(n+1)‖B‖²_{BMO_so}, with a sharp logarithm (their Theorem 3.6).
+- *Theorem 5.* L. Carleson, Mittag-Leffler report 7 (1974) (rectangles do not suffice); S.-Y. A. Chang, Ann. of Math. 109 (1979), 613–620 (open sets); N. Chalmoukis and A. Dayan, J. Geom. Anal. 35 (2025), Paper 319 (reflection argument, failure of rectangles for H²(𝔻²)); A. Limani, K.-M. Perfekt, E. Rydhe, arXiv:2612.24626 (15 December 2026, unrefereed announcement; automated assistance disclosed by the authors): the open set condition is not necessary for H²(𝔻²), and a family of rectangles from a binary tree with two preorders. Our random family uses the same tree and the same two orders, with random instead of explicit digit conditions; credit for this combinatorial device belongs to them. The estimate for a fixed function (Lemma 10) and Theorem 5: NEW AS FAR AS WE CAN TELL.
 - *Searched* (22 December 2026): arXiv API for "Carleson embedding" (57 records), "operator-valued" with "Carleson", "reproducing kernel thesis", "vector-valued" with "Carleson measure", "Carleson" with "bidisc", "matrix weights" with "Carleson", "operator-valued" with "dyadic BMO"; web searches for characterizations of operator Carleson measures, for tests on inner functions, and for the size of test families. From 2023–2026, besides the papers above: Čolović, arXiv:2406.03106 (two weights, scalar), Dyakonov, arXiv:2609.33242 (scalar Hankel operators), Paparizos–Psaromiligkos, arXiv:2611.29082 (products of trees; Dirichlet space), Domelevo et al., arXiv:2609.39919 (constant e). None of them treats the present question. The papers of Culiuc–Treil (2015), Petermichl–Pott–Reguera (2018), Pott–Stoica (2015), Bickel–Wick (2015) and Domelevo–Petermichl–Škreb (2019) concern matrix weights, with constants that depend on the dimension.
 - Tools: J. B. Garnett, *Bounded Analytic Functions*, for (T1); S. Boucheron, G. Lugosi, P. Massart, *Concentration Inequalities* (2013), Theorem 5.6; H. L. Montgomery, R. C. Vaughan, J. London Math. Soc. 8 (1974), 73–82 (large sieve); V. P. Potapov, AMS Transl. 15 (1960), 131–243.
 
@@ -469,9 +576,10 @@ The existence criteria on the sheet (a bounded analytic function Ψ, or a bounde
 2. Proposition 6, Steps e–f: the functions F are fixed before the vectors u_K are drawn; the variance bound with N_{k+2}/N_{k+1} = L²; the union bound over F and I.
 3. Proposition 6 (ii): the errors in g_i(z_J) = ζ_J^{n_i}u_{J^{(i)}}+O(n/L), and the proportion of good arcs.
 4. Theorem 3: the block decomposition by the frequency p, and the rows l ≤ k.
-5. Theorem 4: the identity (12) and the estimate of ∂M₁x by the adjoint test and Lemma 7; in the example the case i > k of the main term.
-6. Lemma 8: the claim on (ψ_α,ψ_β), in particular the case v < v' ≤ u(α), where the definition of S_α is used; the bound EY* ≤ 3.
-7. The interpretation: Theorem 2 concerns families that are fixed in advance and tests of J_μ; Theorem 3 concerns symmetric conditions. Neither excludes every "condition on μ".
+5. Theorem 4(i): the identity (12) and the estimate of ∂M₁x by the adjoint test and Lemma 7.
+6. Proposition 9: the reduction (13) to sequences; Step 3, where the principal arcs depend on g only and arcs K of level ≥ k(K)+2 have length at most L^{−4}|π(K)|; in Step 4 the inequality 1+(l−k)+|j−k| ≤ 5·2^p, which is where the orthogonality of the scales p is used, and the summation over the principal arcs.
+7. Lemma 10: the claim on (ψ_α,ψ_β), in particular the case v < v' ≤ u(α), where the definition of S_α is used; the bound EY* ≤ 3.
+8. The interpretation: Theorems 2 and 4(ii) concern direct and adjoint tests on families that are fixed in advance; Theorem 3 concerns symmetric conditions. They do not exclude every "condition on μ".
 
 ## 7. Proposed text for the sheet (LaTeX)
 
@@ -494,32 +602,34 @@ $\int(d\mu f,f)\le1$ for all $f\in T_d$ and $C(\mu)\ge c_\varepsilon\log^2d$. So
 the reproducing kernels. (The whole unit ball is covered by $\exp(\exp(Cd))$ such balls.) Examples: all functions
 $h\Theta x$ with scalar $h\in H^2$ and $\Theta$ inner of McMillan degree at most $\exp(d^{1-\varepsilon})$.
 \item[(T3)] \emph{Symmetric conditions.} There is an explicit $M_d$-valued $\mu$ with $C(\mu)\ge c\log^2d$ whose
-transpose $\overline\mu$ (up to a unitary equivalence: whose mirror image under $z\mapsto\bar z$) has
-$C(\overline\mu)\le11$. Hence a condition that does not distinguish $\mu$ from $\overline\mu$ --- for instance one that
+transpose $\overline\mu$ (equivalently, whose mirror image under $z\mapsto\bar z$) has $C(\overline\mu)\le11$. Hence a condition that does not distinguish $\mu$ from $\overline\mu$ --- for instance one that
 depends only on the family of scalar measures $(\mu(\cdot)e,e)$, $\|e\|=1$, or on norms of real combinations and real
 polynomials of the operators $\mu(E)$ --- or that does not distinguish $\mu$ from its mirror image loses at least
 $c\log^2d$, as much as Carleson's condition. For $\dim H=\infty$ the existence of $\mu$ such that $\overline\mu$
 embeds and $\mu$ does not is due to Rydhe \cite{Ry17}.
-\item[(T4)] \emph{Testing the adjoint on boxes.} If
-$\|\int_{Q_I}(1-\bar z\zeta)^{-1}d\mu(z)x\|^2_{H^2(H)}\le A\,(\mu(Q_I)x,x)$ for all arcs $I$ and $x\in H$, then
-$C(\mu)\le C\log(d+1)\,A$, and the factor $\log(d+1)$ is sharp. (A dyadic analogue of the upper bound follows from
-\cite{BP10} and \cite{NTV97}.)
+\item[(T4)] \emph{Tests of the adjoint operator.} Let $J_\mu:H^2(\mathbb C^d)\to L^2(\mu)$ be the embedding,
+$(J_\mu^*g)(\zeta)=\int(1-\bar z\zeta)^{-1}d\mu(z)g(z)$. If $\|J_\mu^*(1_{Q_I}x)\|^2\le A\,(\mu(Q_I)x,x)$ for all arcs $I$ and
+all $x$, then $C(\mu)\le C\log(d+1)\,A$. (A dyadic analogue follows from \cite{BP10} and \cite{NTV97}.) This is optimal among
+all small tests: if $T_d$ is as in (T2) and $\mathcal G_d$ is a family of at most $\exp(\exp(d^{1-\varepsilon}))$ functions on a certain finite set
+$Z\subset\{|z|\le1-e^{-d}\}$ (up to scalar factors and relative errors $1/d$; for example the functions $1_{Q_I}x$), then there is $\mu$ on $Z$ with
+$\int(d\mu f,f)\le1$ on $T_d$ and $\|J_\mu^*g\|^2\le\int(d\mu g,g)$ on $\mathcal G_d$, but $C(\mu)\ge c_\varepsilon\log d$. So small families of direct
+tests lose exactly $\log^2d$, and small families of direct and adjoint tests lose exactly $\log d$, up to constants.
 \item[(T5)] \emph{Bidisc.} In the special case of the Carleson measures of $H^2(\mathbb D^2)$: for every family of at most
 $\exp(\exp(D^{1-\varepsilon}))$ functions in the unit ball of $L^2(\mathbb T^2)$, or of as many open sets $U\subset\mathbb T^2$,
 there is a measure $\nu$ on $\{|z|,|w|\le1-e^{-D}\}$ with $\int|f|^2d\nu\le1$ for these functions
 (respectively $\nu(S(U))\le|U|$ for these sets) that embeds $H^2(\mathbb D^2)$ only with a constant $\ge c_\varepsilon\log D$.
 \end{enumerate}
 
-\noindent The measures in (T2) and (T5) are random: a function that is fixed in advance does not correlate with random
+\noindent The measures in (T2), (T4) and (T5) are random: a function that is fixed in advance does not correlate with random
 vectors (random digit conditions) of later generations, and Hilbert's inequality bounds what it can gain from the earlier ones.
 Proofs: \texttt{targets/operator-carleson-embedding-2}.
 
 \emph{Consequence for the problem.} A characterization by a condition on $\mu$ itself cannot be a packing condition that is
-symmetric under $z\mapsto\bar z$ or under transposition, and it cannot be a test of the embedding on a family of functions
-of the size of the reproducing kernels. Not excluded: tests of the adjoint operator on richer families that depend on $\mu$.
+symmetric under $z\mapsto\bar z$ or under transposition, and it cannot be a test of the embedding or of its adjoint on a family of functions
+of the size of the reproducing kernels that is fixed in advance. Not excluded: conditions of another type, for instance tests on functions that depend on $\mu$.
 % \bibitem{BP10} O. Blasco and S. Pott, Operator-valued dyadic BMO spaces, J. Operator Theory 63 (2010), 333--347; arXiv:0805.0158.
 ```
 
 ## 8. Record
 
-Computations (evidence only, no statement depends on them): the block matrices of Section 3.3 for L = 4 and d = 4, 8, …, 256 give C(μ) = 1.65, 3.46, 6.11, 9.66, 14.1, 19.6, 26.0 as lower bounds and C(μ̄) between 1.5 and 4.7; the matrices of Section 3.6 for d ≤ 1024 give corner norms below 3 and ‖(b_{l−j})‖² ≈ 2 log d.
+Computations (evidence only, no statement depends on them): the block matrices of Section 3.3 for L = 4 and d = 4, 8, …, 256 give C(μ) = 1.65, 3.46, 6.11, 9.66, 14.1, 19.6, 26.0 as lower bounds and C(μ̄) between 1.5 and 4.7; the matrices of Section 3.9 for d ≤ 1024 give corner norms below 3 and ‖(b_{l−j})‖² ≈ 2 log d; for the map γ ↦ h of (13) with n = 2^P, P = 3,…,8, the square of the norm is 2.4, 3.3, 4.2, 5.2, 6.2, 7.2, and under the support condition (14) with a fixed k it is 2.4, 2.9, 3.4, 3.8, 4.1, 4.4.

@@ -54,3 +54,48 @@ Whether |g−o| ≤ c_dR for all convex bodies if d ≥ 3; the pair (g, o) relat
 ## Recorded
 Sheet N121 (stays partial), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 02:45 PT.
 Earlier paper: `paper/centers-mean-width/main.tex`, Section 9, item 4 (line 815), asks how far apart the centroid and the circumcentre can be for d ≥ 3. This is now answered in part. The sentence is a question and is not false; it was not changed.
+
+---
+
+# Supplement A2: Theorem 7, bodies with diam K = 2R (22 December 2026, 05:35 PT)
+
+## Files
+| File | md5 | Remark |
+|---|---|---|
+| `constructor_A2.md` (constructor bc-ccfb61b0, 04:37 PT) | 08497c6555fa6a2cd5a20f4c61019ad2 | before the errata bffb6d4abbdd7bd8f11ca36fda087281 (this version was audited); only the section "Errata after the audit" was added |
+| `blind_statements_A2.md` | 7e16ccb08218201117b1351bfd401736 | statement for the blind reader |
+| `audit_hostile_A2.md` (bc-700d7608) | 7f59c4d60ecb2776f328665c4afbfc85 | verdict 05:02 PT, final 05:23 PT |
+| `blind_reconstruction_A2.md` (bc-86a611db) | 39159b31b6cab34fd919b4ae8c1bd439 | final 05:10 PT |
+
+Programs: `code_A2/two_contacts.py` 7b05dcbf53646db9b5858978ea7a5451, `code_audit_A2/verify_own.cpp` 042e6b532344f2236f5cc64810a8ece5, `code_blind_A2/verify_small_d.py` 2dd2085d46d69dad7f7d4462554b7f4d. The other files in `code_A2/`, `code_audit_A2/`, `code_blind_A2/` are checks and are not needed for the proof.
+
+## Verdict: VERIFIED
+**Theorem 7.** Let d ≥ 3 and let K ⊂ ℝ^d be a convex body that contains two antipodal points of its circumsphere (equivalently diam K = 2R). Then |g−o| < c_dR. The constant c_d is sharp in this class for every d ≥ 3.
+
+* **Hostile audit A2 (05:02 PT): VALID.** No fatal or major issue; three remarks on wording (errata R1–R3). Own program, written from the text before the programs of the constructor were opened, with another scheme and another arithmetic; own proof of the inequality (6.4) for d ≥ 1000 by a table with nine lines.
+* **Blind reconstruction A2, level 1 (05:10 PT): VALID.** No correction of the statement, no hints. The reduction to the plane is the same (half-planes bounded by the line through the two contact points). The rest is different: an extremal problem for the centroid of planar sets, the divergence theorem (only the arc counts), and for d ≥ 100 a change of variables without any computation.
+* **Third reader.** The recorder is the hostile auditor. After my verdict was saved, I read the blind proof line by line, recomputed every constant of its Section 4 and ran its program again; no error found. The two one-variable functions agree: E_d(s)/(d+1) = Λ(s)/((d−1)s) (13 digits, d = 3, 4, 7, 30, 200).
+
+## What depends on a computation
+Only the one-variable inequality for **3 ≤ d ≤ 99** (interval or ball arithmetic).
+
+| Range of d | Proofs or programs |
+|---|---|
+| 3–99 | three programs, written separately: constructor (3–999), auditor (3–3000), blind reader (3–400). The auditor's program uses formulas of the constructor's text, the blind reader's program uses his own formula |
+| 100–999 | blind reader by hand; the programs of the constructor and of the auditor |
+| ≥ 1000 | blind reader by hand; constructor by hand, with (6.4) from interval arithmetic or from the auditor's table |
+
+## Known and new
+* Known: d = 2, without strictness (Dutkevich 1976, Scott 1989; for the diameter Eggleston 1969).
+* New as far as we can tell: Theorem 7 for d ≥ 3. Searches by the auditor (04:52–04:56 PT) and, separately, by the blind reader: nothing for d ≥ 3.
+* The planar inequality |c(Q)| ≤ c_d (weight y^{d−2}, all convex Q between the segment and the half disc) is a step of the proof on the sheet. It is also Proposition 2 of the blind reconstruction. Not claimed as a separate result.
+
+## The proof printed on the sheet
+Steps 1–3 follow the blind reconstruction, Sections 2 and 3, and are complete. Step 4 (d ≥ 100) is a description; the complete text is in `blind_reconstruction_A2.md`, Section 4. The wording of the sheet was written and checked by the recorder.
+
+## Open
+Whether |g−o| ≤ c_dR for all convex bodies, d ≥ 3. A counterexample would have no two antipodal contact points and no half-turn symmetry. The method uses that the two contact points and o lie on a line; it does not extend directly to more contact points.
+
+## Recorded
+Sheet N121 (stays partial; new Theorem D), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 05:40 PT.
+Earlier paper: `paper/centers-mean-width/main.tex`, Section 9, item 4: see above; it is still a question and not false. No other paper is affected.

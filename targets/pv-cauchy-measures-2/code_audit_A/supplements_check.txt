@@ -1,0 +1,9 @@
+S3: K= 3: |E| = 1.3125000000, nu_E(R) = 1.3125000000, max |Cnu_E - 2 sinh(b/2)| = 8.1e-14
+S3: K= 6: |E| = 1.3330078125, nu_E(R) = 1.3330078125, max |Cnu_E - 2 sinh(b/2)| = 8.0e-14
+S3: K=12: |E| = 1.3333332539, nu_E(R) = 1.3333332539, max |Cnu_E - 2 sinh(b/2)| = 8.0e-14
+S3: K=20: |E| = 1.3333333333, nu_E(R) = 1.3333333333, max |Cnu_E - 2 sinh(b/2)| = 8.1e-14
+S2: atom of mass 0.200 at 0; density positive: True; |Cnu - formula| <= 5.4e-14
+    principal value at 1.2: -4.6e-14 (density 0.260)
+    principal value at 1.5: 1.6e-14 (density 0.265)
+    principal value at 1.83: 1.4e-13 (density 0.415)
+    principal value at the atom 0: 0 by symmetry

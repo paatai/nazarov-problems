@@ -1,0 +1,60 @@
+# Curated by Paata Ivanisvili
+"""N118 part 2, blind reconstruction A2: numerical tests (evidence only).
+Zonal even functions on S^(n-1), Gauss-Jacobi nodes in t = <x,e>; Lambda = T_k/T_k1 has the multipliers l_j = (-1)^j prod_{i<j} (2i+k)/(2i+n-k) on H_2j.
+1  second variation: (q-1) l_1^2 = p-1, and -log R(1+eps Y_4)/eps^2 against the formula
+2  tall narrow perturbations (small in L^p, large in L^infty) and smooth ones: R(f) and -log R / |phi|_p^2 after the normalization of the proof (phi orthogonal to H_0 and H_2)
+3  bodies: V_k(K)/V_k(B_K) and d(K) for K = ball with a thin spike or a dent; ellipsoids
+4  C3: |K1 triangle B| against L_K/L_B"""
+import numpy as np
+from scipy.special import eval_gegenbauer, roots_gegenbauer
+from scipy.optimize import minimize, brentq
+rng = np.random.default_rng(1182)
+
+
+class Z:
+    def __init__(s, n, k, M=1600, J=500):
+        s.n, s.k, s.p, s.q = n, k, n / (n - k), n / k; a = (n - 2) / 2; s.t, w = roots_gegenbauer(M, a); s.w = w / w.sum(); P = [np.ones(M)]
+        C = np.array([eval_gegenbauer(2 * j, a, s.t) / eval_gegenbauer(2 * j, a, 1.) for j in range(J)]); s.P = C; s.nn = C ** 2 @ s.w
+        i = np.arange(J - 1); s.l = np.concatenate([[1], np.cumprod(-(2 * i + k) / (2 * i + n - k))])
+    def Lam(s, f): return (s.l * ((s.P * f) @ s.w) / s.nn) @ s.P
+    def norm(s, f, r): return (s.w @ np.abs(f) ** r) ** (1 / r)
+    def R(s, f): return s.norm(s.Lam(f), s.q) / s.norm(f, s.p)
+    def ell(s, c): return (1 - s.t ** 2 + c * s.t ** 2) ** (-(s.n - s.k) / 2)                 # f_E, E = {|x'|^2 + c x_n^2 <= 1}
+
+
+print('1. second variation')
+for n, k in ((3, 1.), (3, .4), (5, 2.), (5, 1.3), (8, 3.), (12, 5.5)):
+    z = Z(n, k, 400, 60); Y = z.P[2]; e = 1e-3; L2 = z.w @ Y ** 2; print('   n=%d k=%.1f: (q-1) l_1^2/(p-1) = %.12f;  -log R/eps^2 = %.6f, formula %.6f' % (n, k, (z.q - 1) * z.l[1] ** 2 / (z.p - 1), -(np.log(z.R(1 + e * Y)) + np.log(z.R(1 - e * Y))) / 2 / e ** 2, .5 * ((z.p - 1) - (z.q - 1) * z.l[2] ** 2) * L2))
+print('2. normalized perturbations: f = a f_E (1 + phi), phi orthogonal to H_0 and H_2 (zonal case: one parameter c of E)')
+for n, k in ((3, 1.), (3, .4), (5, 2.), (5, 1.3), (6, 2.5)):
+    z = Z(n, k); lo = 9; mx = 0; cnt = 0; big = 0
+    for _ in range(1500):
+        typ = rng.integers(3); f = np.ones_like(z.t)
+        if typ == 0: f = f + 10 ** rng.uniform(-2, -.3) * rng.normal(size=5) @ z.P[1:6]
+        else:
+            c0 = rng.uniform(0, 1); wd = 10 ** rng.uniform(-2, -.7); h = 10 ** rng.uniform(-1, 1.3) * rng.choice([-1, 1]); f = f + h * np.exp(-((np.abs(z.t) - c0) / wd) ** 2)
+        # normalization: the function g(t) -> f^B for B = diag(1,..,1,s): evaluate the H_2 moment by the change of variables of the proof
+        def mom(s):
+            A = np.sqrt((1 - z.t ** 2) + (z.t / s) ** 2); return z.w @ (f * A ** -k * (n * (z.t / s / A) ** 2 - 1)) / (n - 1)
+        s = np.geomspace(.3, 3, 41); m = np.array([mom(x) for x in s]); i = np.nonzero(m[:-1] * m[1:] < 0)[0]
+        if len(i) == 0: continue
+        i = i[np.argmin(np.abs(np.log(s[i])))]; s0 = brentq(mom, s[i], s[i + 1]); A = np.sqrt(1 - z.t ** 2 + (z.t / s0) ** 2); al = z.w @ (f * A ** -k)       # mean of f^B times det B
+        ph = f / al * A ** (n - k) - 1; np_ = (z.w @ (A ** -n * np.abs(ph) ** z.p)) ** (1 / z.p)                                       # |phi|_p computed on the original sphere; f_E = A^-(n-k) up to a constant
+        if np_ > .35: continue
+        r = z.R(f); cnt += 1; mx = max(mx, r); lo = min(lo, -np.log(r) / np_ ** 2); big = max(big, np.abs(ph).max())
+    print('   n=%d k=%.1f: %d functions with |phi|_p < .35 (|phi|_inf up to %.1f): max R = %.8f, min -log R/|phi|_p^2 = %.4f' % (n, k, cnt, big, mx, lo))
+print('3. bodies: V_k(K)/V_k(B_K) = R(f_K)^q')
+for n, k in ((3, 1.), (5, 2.)):
+    z = Z(n, k)
+    for name, rho in (('spike', 1 + 1.5 * np.exp(-((1 - np.abs(z.t)) / .02) ** 2)), ('equatorial fin', 1 + .8 * np.exp(-(z.t / .03) ** 2)), ('dent', 1 - .9 * np.exp(-((np.abs(z.t) - .5) / .03) ** 2)), ('ellipsoid 1:2', (1 - z.t ** 2 + z.t ** 2 / 4) ** -.5)):
+        d = min(z.w @ np.abs(rho ** n - a * (1 - z.t ** 2 + c * z.t ** 2) ** (-n / 2)) / (z.w @ rho ** n) for a in np.linspace(.6, 1.6, 101) for c in np.geomspace(.2, 5, 101)); print('   n=%d k=%g %-15s d(K) = %.4f, V_k(K)/V_k(B_K) = %.8f' % (n, k, name, d, z.R(rho ** (n - k)) ** z.q))
+print('4. C3: bodies with M_K = c I: |K tri B_K|/|K| <= 2 sqrt(n^2/(n+2) ((L_K/L_B)^2 - 1))')
+for n in (3, 5):
+    z = Z(n, 1., 400, 30); worst = 0
+    for _ in range(4000):
+        r = np.maximum(1 + 10 ** rng.uniform(-3, 0) * rng.normal(size=4) @ z.P[1:5], .05)
+        m2 = lambda s: z.w @ ((r ** (n + 2) * 1.) * (z.t ** 2 * s ** 2 * (n - 1) - (1 - z.t ** 2)))     # K1 = diag(1,..,1,s) K has M = c I
+        s = brentq(m2, 1e-3, 1e3); v = z.w @ r ** n * s; I2 = n / (n + 2) * z.w @ (r ** (n + 2) * (1 - z.t ** 2 + s ** 2 * z.t ** 2)) * s                # volumes in units of omega_n
+        q = I2 / v ** (1 + 2 / n) / (n / (n + 2)); A = np.sqrt(1 - z.t ** 2 + (z.t / s) ** 2); R0 = v ** (1 / n); sd = z.w @ (np.abs(r ** n - (R0 / np.sqrt(1 - z.t ** 2 + s ** 2 * z.t ** 2)) ** n)) * s / v
+        if q > 1 + 1e-12: worst = max(worst, sd / (2 * np.sqrt(n ** 2 / (n + 2) * (q - 1))))
+    print('   n=%d: largest quotient %.4f (must be <= 1)' % (n, worst))

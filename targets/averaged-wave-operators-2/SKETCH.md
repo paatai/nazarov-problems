@@ -26,3 +26,17 @@ W_N^- = (1/N) sum_{n<=N} U^n X U^{-n} (past), W_N^+ = (1/N) sum_{n<=N} U^{-n} X 
 4. Testing conditions for rank >= 2: not started.
 
 Order of work: 2 (complete characterization), then 3.
+
+## State at 05:0x PT
+Question 2 is solved on paper (proof complete in my notes, being written): for every finite measure mu on the circle the following are
+equivalent: (1) D_N(X) -> 0 weakly for every bounded X on L^2(mu); (2) the same for all X with rank(XU-UX) <= 5;
+(3) mu(B(x,2r))/mu(B(x,r)) -> 1 in mu-measure as r -> 0.
+Construction for (2)=>(3): stages; stage m has a field scale sigma_m and a much smaller jump scale tau_m.
+ k(x,y) = c(y)-c(x)+b(x).(a(y)-a(x)), a, b with three components; jump part b^0(x)a^0(y) with separated supports and amplitudes
+ (tau/mu(K))^{1/2}; h = T1, h' = T^t 1; corrections b^1 = -h/A, a^2 = -h'/B, where A, B are the large fields of the field scale.
+ Only L^2-norms of the corrections are needed (Hilbert-Schmidt bounds for the cross terms), so no removal of bad intervals is necessary.
+ Y_m = T+S+S' tends to 0 strongly together with its transpose when sigma_m, tau_m -> 0; Cotlar-Stein.
+
+Question 3: plan. Self-similar measure with two incommensurable contraction ratios; self-similar finite rank kernel; the jump function
+ E(N) satisfies a renewal equation, so it converges to a constant (no log-periodic oscillation). Antisymmetric X or two mirrored copies
+ give convergence of each average. Boundedness: exact solution of T1 = T^t 1 = 0 by perturbation from the limit of infinitely sparse scales.

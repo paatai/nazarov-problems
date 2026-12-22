@@ -12,3 +12,8 @@ n = 2: |M_2| = 2.981895, |U_2| = 2.819084; n = 3: |M_3|/kappa_3 = 0.879558, |U_3
   n =  20: 0.8557 +- 0.0024 
   n =  50: 0.8630 +- 0.0027 
   n = 100: 0.8615 +- 0.0044 
+  n = 300: 0.8700 +- 0.0048 
+n = 2, t = 0.000: area 2.981895, smallest radius of curvature where phi is not 0: 0.586, width 2: True
+n = 2, t = 0.002: area 2.980902, smallest radius of curvature where phi is not 0: 0.563, width 2: True
+n = 2, t = 0.004: area 2.979877, smallest radius of curvature where phi is not 0: 0.540, width 2: True
+first variation, formula: -0.488356, numerically: -0.488356

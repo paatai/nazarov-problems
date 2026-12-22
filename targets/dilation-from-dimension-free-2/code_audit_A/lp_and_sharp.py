@@ -180,9 +180,11 @@ def sup61(x, B, lo, hi, delta, slopes, ends):
                 if z <= xx:
                     continue
                 s = slopes / (z - y)
-                F = lambda v: np.where(np.abs(slopes) < 1e-9, v - y, np.expm1(s * (v - y)) / np.where(s == 0, 1, s))
+                zero = np.abs(slopes) < 1e-9
+                F = lambda v: np.where(zero, v - y, np.expm1(s * (v - y)) / np.where(zero, 1, s))
                 tot = F(z)
-                b = sum(F(q) - F(p) for p, q in zip(sa, sb))
+                E = np.exp(np.outer(s, sa - y)) * np.expm1(np.outer(s, sb - sa)) / np.where(zero, 1, s)[:, None]
+                b = np.where(zero, float(np.sum(sb - sa)), E.sum(axis=1))
                 best = max(best, float(np.max(b / tot + ((tot - F(xx)) / tot) ** delta)))
     return best
 
@@ -226,7 +228,7 @@ def part5():
     ends = np.concatenate([[0.0], np.geomspace(1e-4, 0.98, 24)])
     u, delta, d1, M = 0.2, 0.5, 0.42, 60
     B, size = make_set(u, d1, M)
-    B = [b for b in B if b[1] - b[0] > 1e-9]
+    B = [b for b in B if b[1] - b[0] > 1e-7]
     for x in (0.05, 0.15, 0.19):
         row = []
         for R in (0.0, 0.1, 0.5, 1.0, 3.0, 10.0):

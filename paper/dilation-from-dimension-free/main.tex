@@ -1,0 +1,142 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={From the dimension-free dilation inequality to the sharp one: what is needed},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\dd}{\,d}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\tK}{\widetilde K}
+\newcommand{\pM}{\textup{(M)}}
+\newcommand{\pP}{\textup{(P)}}
+\newcommand{\pS}{\textup{(S)}}
+\newcommand{\pE}{\textup{(E)}}
+
+\begin{document}
+
+\title[From the dimension-free dilation inequality to the sharp one]{From the dimension-free dilation inequality\\ to the sharp one: what is needed}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 52A40; Secondary 26D15, 52A20, 60E15}
+\keywords{Dilation inequality, convex body, log-concave measure, localization, Brunn--Minkowski inequality, beta distribution}
+
+\begin{abstract}
+Let $A$ be a Borel subset of a convex body $K\subset\R^n$, and let $A_\delta$ be the set of all $x\in A$ such that $A$ has density at least $1-\delta$ on every segment in $K$ that contains $x$. Nazarov, Sodin and Volberg proved the dimension-free inequality $|A|\ge|A_\delta|^\delta|K|^{1-\delta}$. Bobkov and Nazarov proved the sharp inequality $|A|^{1/n}\ge\delta|A_\delta|^{1/n}+(1-\delta)|K|^{1/n}$ and wrote that it is not clear whether one can derive it from the first one, as the Brunn--Minkowski inequality is derived from its multiplicative form. Since both are theorems, the question is which properties of the operation $A\mapsto A_\delta$ one needs besides the first inequality. We show that monotonicity and compatibility with affine maps, restrictions and liftings to higher dimensions are not enough. There is a larger operation with these properties that satisfies the dimension-free inequality for all log-concave measures in all dimensions, but for which no better volume bound holds in any dimension. One further property is enough: points of $A_\delta$ in an interval stay in this set if the interval is prolonged beyond a point of $A_\delta$ from which on everything belongs to $A$, and if the new part is added to $A$. With this property the dimension-free inequality for long intervals gives back the definition of $A_\delta$, by a change of scale, and the sharp inequality follows: at once for $n=1$, and by localization for $n\ge2$. Conversely, an operation with the first properties that satisfies the sharp inequality for $n=1$ is contained in $A\mapsto A_\delta$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{Two dilation inequalities}\label{ss:two}
+Let $K\subset\R^n$ be a nonempty open convex set, $A\subset K$ a Borel set and $0<\delta<1$. We write $|\cdot|$ for Lebesgue measure, both in $\R^n$ and on lines. The \emph{core} of $A$ is the set
+\[
+A_\delta=\bigl\{x\in A:\ |A\cap\Delta|\ge(1-\delta)\,|\Delta|\ \text{for every segment }\Delta\subset K\text{ that contains }x\bigr\}.
+\]
+If $K$ is bounded, then
+\begin{equation}\label{eq:df}
+|A|\ \ge\ |A_\delta|^{\delta}\,|K|^{1-\delta},
+\end{equation}
+and for every $K$ and every log-concave probability measure $\nu$ on $K$
+\begin{equation}\label{eq:lc}
+\nu(A)\ \ge\ \nu(A_\delta)^{\delta}.
+\end{equation}
+Here and below, a measure \emph{on} $K$ is a measure $\nu$ on $\R^n$ with $\nu(\R^n\setminus K)=0$. These inequalities do not depend on the dimension. They are due to Nazarov, Sodin and Volberg \cite{NSV}. Bobkov and Nazarov \cite[Theorem~1.1]{BN} and, independently, Fradelizi \cite[Theorem~1]{Fra} proved the sharp inequality in a fixed dimension: if $K$ is bounded and $A_\delta\ne\varnothing$, then
+\begin{equation}\label{eq:sharp}
+|A|^{1/n}\ \ge\ \delta\,|A_\delta|^{1/n}+(1-\delta)\,|K|^{1/n}.
+\end{equation}
+(They assume $|A_\delta|>0$; for null sets $A_\delta\ne\varnothing$ see Section~\ref{ss:proofE}.) By the inequality between the arithmetic and the geometric mean, \eqref{eq:sharp} implies \eqref{eq:df}. About the converse Bobkov and Nazarov write: ``Although it is not clear whether one can go in the opposit direction, the difference between (1.1) and (1.3) seems to be very similar to that between the Brunn--Minkowski inequality and its log-concave variant'' \cite[pp.~54--55]{BN}. The numbers (1.1) and (1.3) have the same meaning there as here.
+
+For the Brunn--Minkowski inequality the converse is a change of scale. If $|\lambda X+(1-\lambda)Y|\ge|X|^\lambda|Y|^{1-\lambda}$ is known for all $X,Y\subset\R^n$ and $0<\lambda<1$, one applies it to $|X|^{-1/n}X$ and $|Y|^{-1/n}Y$ with $\lambda=|X|^{1/n}/(|X|^{1/n}+|Y|^{1/n})$ and obtains $|X+Y|^{1/n}\ge|X|^{1/n}+|Y|^{1/n}$. Is there a similar way from \eqref{eq:df} or \eqref{eq:lc} to \eqref{eq:sharp}?
+
+Since \eqref{eq:sharp} is a theorem, this question has a content only if we say which properties of the operation $A\mapsto A_\delta$ may be used besides \eqref{eq:df} and \eqref{eq:lc}. We show that the obvious formal properties do not suffice, and that one more property does.
+
+\subsection{All instances of the dimension-free inequality for one set}\label{ss:one}
+Fix $K$ and $A$. The inequality \eqref{eq:lc} says that the pair $D=A_\delta\subset A$ satisfies $\nu(A)\ge\nu(D)^\delta$ for all log-concave probability measures $\nu$ on $K$. Our first result describes what these inequalities give if they are all taken together.
+
+\begin{theorem}\label{thm:pairs}
+Let $0<\delta<1$ and $n\ge1$.
+\begin{enumerate}
+\item[(a)] For all $u\in(0,1)$ and $\eps>0$ there are open sets $D\subset A\subset(0,1)^n$ such that $|D|=u$, $|A|\le u^\delta+\eps$, and
+\begin{equation}\label{eq:pair}
+\nu(A)\ \ge\ \nu(D)^\delta\qquad\text{for every log-concave probability measure $\nu$ on }(0,1)^n.
+\end{equation}
+\item[(b)] For every nonempty bounded open convex set $K\subset\R^n$ and every $\eta>0$ there are open sets $D\subset A\subset K$ such that $|D|>0$, $|A|\le\eta|K|$, and $\nu(A)\ge\nu(D)^\delta$ for every log-concave probability measure $\nu$ on $K$.
+\end{enumerate}
+\end{theorem}
+
+For the normalized volume, \eqref{eq:pair} is $|A|\ge|D|^\delta$. So in every dimension \eqref{eq:df} is the best lower bound for $|A|$ in terms of $|A_\delta|$ and $|K|$ that follows from the inequalities \eqref{eq:lc} for the set $A$, no matter how these inequalities are combined. The inequality \eqref{eq:sharp} with $D$ in place of $A_\delta$ would give $|A|\ge(\delta u^{1/n}+1-\delta)^n$ in (a) and $|A|\ge(1-\delta)^n|K|$ in (b). Liftings to higher dimensions are included: if $\tK\subset\R^N$ is open and convex and $P:\R^N\to\R^n$ is an affine map with $P(\tK)\subset K$, then the inequality for the sets $\tK\cap P^{-1}(D)\subset\tK\cap P^{-1}(A)$ and a log-concave measure $\widetilde\nu$ on $\tK$ is the inequality for $D\subset A$ and the image measure $P_\#\widetilde\nu$, which is log-concave.
+
+\subsection{Core operations}\label{ss:op}
+One can also apply \eqref{eq:df} and \eqref{eq:lc} to other sets that are constructed from $A$. Then one has to know which points belong to the cores of these sets. Therefore we now consider the operation $A\mapsto A_\delta$ as a whole.
+
+\begin{definition}\label{def:op}
+A \emph{core operation} $\flat$ assigns to every $n\ge1$, every nonempty open convex set $K\subset\R^n$ and every Borel set $A\subset K$ a universally measurable set $A^\flat\subset A$, called the $\flat$-core of $A$ in $K$, such that the following holds.
+\begin{enumerate}
+\item[\pM] If $A\subset A'\subset K$, then $A^\flat\subset(A')^\flat$.
+\item[\pP] Let $P:\R^N\to\R^n$ be an affine map, and let $\tK\subset\R^N$ be open and convex with $P(\tK)\subset K$. If $x\in\tK$ and $P(x)\in A^\flat$, then $x$ belongs to the $\flat$-core of $\tK\cap P^{-1}(A)$ in $\tK$.
+\end{enumerate}
+\end{definition}
+
+Property \pP\ contains the invariance under affine bijections, the compatibility with restrictions to open convex subsets of $K$ (take $P(x)=x$) and with sections by lines (take $N=1$), and all liftings to higher dimensions. We consider two more properties of a core operation. In both, $K=(y,z)$ is a bounded open interval, $A\subset K$, $x\in A^\flat$ and $[x,z)\subset A$.
+\begin{enumerate}
+\item[\pS] Under these assumptions, $[x,z)\subset A^\flat$.
+\item[\pE] Under these assumptions, for every $z'>z$ the interval $[x,z')$ is contained in the $\flat$-core of $A\cup[z,z')$ in $(y,z')$.
+\end{enumerate}
+By \pP\ for the map $r\mapsto-r$, the mirror images of these properties hold as well. By restriction to $(y,z)$ we see that \pE\ implies \pS. We call \pE\ the \emph{extension property}. It says that $x$, and all points between $x$ and the new end, are in the core of the prolonged set, however far we prolong the interval beyond $x$. The operation $A\mapsto A_\delta$ is a core operation with the property \pE\ (Lemma~\ref{lem:coreE}).
+
+We say that $\flat$ satisfies \eqref{eq:df}, \eqref{eq:lc} or \eqref{eq:sharp} if the inequality holds with $A^\flat$ in place of $A_\delta$ for all $K$, $A$ and $\nu$ as there. We say that $\flat$ is \emph{contained} in $\natural$ if $A^\flat\subset A^\natural$ for all $K$ and $A$. If $\flat$ is contained in $\natural$ and $\natural$ satisfies one of these inequalities, then so does $\flat$. In the following two theorems $\delta\in(0,1)$ is fixed.
+
+\begin{theorem}[without the extension property]\label{thm:sharpop}
+There is a core operation $\sharp$ with the property \pS\ such that
+\begin{enumerate}
+\item[(i)] $A_\delta\subset A^\sharp$ for all $K$ and $A$, and $\sharp$ satisfies \eqref{eq:lc} in all dimensions;
+\item[(ii)] every core operation that has the property \pS\ and satisfies \eqref{eq:lc} for $n=1$ is contained in $\sharp$;
+\item[(iii)] for all $n\ge1$, $u\in(0,1)$ and $\eps>0$ there is an open set $A\subset(0,1)^n$ with $|A^\sharp|\ge u$ and $|A|\le u^\delta+\eps$, and for every nonempty bounded open convex set $K\subset\R^n$ and every $\eta>0$ there is an open set $A\subset K$ with $|A^\sharp|>0$ and $|A|\le\eta|K|$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[with the extension property]\label{thm:E}
+For a core operation $\flat$ the following are equivalent.
+\begin{enumerate}
+\item[(a)] $\flat$ is contained in a core operation that has the property \pE\ and satisfies \eqref{eq:df} for $n=1$.
+\item[(b)] $\flat$ is contained in $A\mapsto A_\delta$.
+\item[(c)] $\flat$ satisfies \eqref{eq:sharp} for $n=1$.
+\item[(d)] $\flat$ satisfies \eqref{eq:sharp} for all $n\ge1$.
+\end{enumerate}
+In particular, a core operation that has the property \pE\ and satisfies \eqref{eq:df} for $n=1$ satisfies \eqref{eq:sharp} in all dimensions.
+\end{theorem}
+
+By Theorem~\ref{thm:sharpop} the properties \pM, \pP, \pS\ and the inequality \eqref{eq:lc} for all log-concave measures in all dimensions do not imply \eqref{eq:sharp} in any dimension, and no other volume bound that is better than \eqref{eq:df}. An argument that uses only these facts about $A\mapsto A_\delta$ would also apply to $\sharp$. Such an argument may apply \eqref{eq:lc} to any sets, in any dimensions and for any log-concave measures, and it may combine the inequalities in any way; but it may use only \pM, \pP\ and \pS\ to show that a point belongs to a core. By Theorem~\ref{thm:E} the missing property is \pE. So the operation $\sharp$ is the largest one that is compatible with the dimension-free inequality, the operation $A\mapsto A_\delta$ is the largest one that is compatible with the sharp inequality, and the property \pE\ makes the difference.
+
+\subsection{Comments}\label{ss:comments}
+(1) \emph{The change of scale.} The implication (a)$\Rightarrow$(b) is proved as follows. Let $x$ belong to the core of $A$ in an interval, and let $y$ be a point to the left of $x$. We add all points to the right of $x$ to $A$, prolong the interval to the right up to a large length $R$, and apply \eqref{eq:df}. As $R\to\infty$, only the linear term of \eqref{eq:df} remains, and it says that the complement of $A$ has density at most $\delta$ on $[y,x]$. This is the definition of $A_\delta$. So \eqref{eq:df} is used only for long intervals, that is, in dimension one and after a change of scale, as in the case of the Brunn--Minkowski inequality.
+
+(2) \emph{Dimension one and higher dimensions.} From (b) one gets \eqref{eq:sharp} for $n=1$ by adding the inequalities for the gaps of the core. For $n\ge2$ the implication (b)$\Rightarrow$(d) is the theorem of Bobkov and Nazarov. We include a short proof, which follows Fradelizi \cite[Section~4]{Fra}: localization reduces the problem to weighted intervals. We do not know a way from \eqref{eq:df} and \pE\ to \eqref{eq:sharp} for $n\ge2$ that avoids localization, for example by a change of scale in $\R^n$ or in a space of higher dimension. All proofs of \eqref{eq:sharp} for $n\ge2$ that we know use localization or a decomposition into needles; compare \cite{BM} and \cite{DT}.
+
+(3) \emph{What is not covered.} The cores for different values of $\delta$ are related, for instance by $A_{\delta_1}\cap A'_{\delta_2}\subset(A\cap A')_{\delta_1+\delta_2}$. Theorem~\ref{thm:sharpop} says nothing about arguments that use such relations. By Theorem~\ref{thm:E}, every set of properties that implies \eqref{eq:sharp} for $n=1$ must imply that the core is contained in $A_\delta$.
+
+(4) \emph{Other measures.} A probability measure $\mu$ is $\kappa$-concave, $\kappa>0$, if $\mu(\lambda X+(1-\lambda)Y)\ge(\lambda\mu(X)^\kappa+(1-\lambda)\mu(Y)^\kappa)^{1/\kappa}$ whenever $\mu(X)\mu(Y)>0$. For these measures \cite{BN} has the sharp inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$. The uniform measure on $(0,1)$ is $\kappa$-concave for all $\kappa\le1$, and $u^\delta<(\delta u^\kappa+1-\delta)^{1/\kappa}$ for $0<u<1$. So this inequality fails for $\sharp$ for every $\kappa\in(0,1]$, by Theorem~\ref{thm:sharpop}(iii) with $n=1$.
+
+(5) \emph{Earlier work.} The question whether \eqref{eq:sharp} can be derived from \eqref{eq:lc} is studied in \cite{DL}. There it is shown that averages of the inequalities \eqref{eq:lc} for liftings of $A$ give nothing better than \eqref{eq:lc}; the proof is an application of Jensen's inequality. Theorem~\ref{thm:pairs} covers all combinations of these inequalities, and Theorem~\ref{thm:sharpop} also covers applications to other sets. Theorems~\ref{thm:pairs}, \ref{thm:sharpop} and~\ref{thm:E} are new as far as we know, except for the implication (b)$\Rightarrow$(d).
+
+\subsection{Idea of the proof of Theorem~\ref{thm:pairs}}\label{ss:idea}
+Let $n=1$ and $D=(0,u)$. We first look for a function $\alpha$ with values in $[0,1]$ in place of the set $A$, with $\alpha=1$ on $D$. A mean value of intervals $(0,Y)$, where $Y$ is a random variable with values in $(u,1)$, gives such a function, $\alpha(r)=\Pb(Y>r)$. For this function the desired inequality for a density $f$ with $F(x)=\int_0^xf$ is $\E F(Y)\ge F(u)^\delta F(1)^{1-\delta}$. Two facts lead to the right law of $Y$. First, the weighted geometric mean of two numbers is related to their harmonic means: if $T$ has the beta distribution with parameters $\delta$ and $1-\delta$, then $\E[(Ta+(1-T)b)^{-1}]=a^{-\delta}b^{-(1-\delta)}$. Second, for a log-concave function $f$ the function $x/F(x)$ is convex. We then replace $\alpha$ by the indicator function of a set, by dividing $(u,1)$ into short intervals that accumulate at $u$. The general case follows by projection to a line and by localization.

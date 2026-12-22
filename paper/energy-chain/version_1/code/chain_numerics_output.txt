@@ -1,0 +1,35 @@
+== 1. record data (f = 1), sup over sites j <= N-40 and t <= 12 ==
+   N=140 closure=copy dt=2e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   N=140 closure=copy dt=1e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   N=140 closure=zero dt=2e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   N=140 closure=zero dt=1e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   N=220 closure=copy dt=2e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   N=220 closure=copy dt=1e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   N=220 closure=zero dt=2e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   N=220 closure=zero dt=1e-03: sup = 1.4461424 at j = 10, t = 5.1180
+   refined (dt = 1e-6 on [5.11, 5.13]): sup u_10 = 1.4461429 at t = 5.11849
+   refined (dt = 5e-4, then 5e-7):       sup u_10 = 1.4461429 at t = 5.11849
+== 2. steady front (f = 1, zero data), N = 420, T = 150, dt = 1e-3, copy closure ==
+   site  10: max_t u_j = 1.3808996 (at t = 6.762; front speed j/t = 1.4789)
+   site  50: max_t u_j = 1.4006893 (at t = 26.797; front speed j/t = 1.8659)
+   site 100: max_t u_j = 1.4006905 (at t = 51.797; front speed j/t = 1.9306)
+   site 150: max_t u_j = 1.4006905 (at t = 76.797; front speed j/t = 1.9532)
+   site 200: max_t u_j = 1.4006905 (at t = 101.797; front speed j/t = 1.9647)
+   site 250: max_t u_j = 1.4006905 (at t = 126.797; front speed j/t = 1.9717)
+   site 280: max_t u_j = 1.4006905 (at t = 141.797; front speed j/t = 1.9747)
+   global sup over sites <= 280: 1.4006905
+   refined at site 200 (dt = 1e-6 near the peak): 1.4006910 at t = 101.79746
+== 3. truncation artefact (f = 1, zero data, T = 60, dt = 1e-3) ==
+   N=30 closure=copy: u_{N-1}(60) = 1.0000, max_k u_k(60) = 1.0000, max_t e^t W(t)/W(0) = 1.000e+00
+   N=30 closure=zero: u_{N-1}(60) = 9.4406, max_k u_k(60) = 9.4406, max_t e^t W(t)/W(0) = 8.034e+18
+   N=60 closure=copy: u_{N-1}(60) = 1.0000, max_k u_k(60) = 1.0000, max_t e^t W(t)/W(0) = 1.000e+00
+   N=60 closure=zero: u_{N-1}(60) = 7.7071, max_k u_k(60) = 7.7071, max_t e^t W(t)/W(0) = 4.803e+09
+== 4. monotonicity of G = sqrt(1+S) - t and H = Psi - c_* t (copy closure, Psi over j <= N-40) ==
+   record data, f = 1                            max step increment of G = -1.3e-07, of H = -2.5e-04; max S = 1.4854, max Psi = 0.6145, max u = 1.4461
+   zero data, f = 1                              max step increment of G = +3.5e-14, of H = -3.2e-04; max S = 1.2766, max Psi = 0.4866, max u = 1.3949
+   random data in [0,1], bang-bang f             max step increment of G = -2.9e-04, of H = -5.6e-04; max S = 0.0872, max Psi = -0.0957, max u = 1.0427
+   binary data 10100000000010101010, f = 1       max step increment of G = -1.3e-07, of H = -2.5e-04; max S = 1.4840, max Psi = 0.6139, max u = 1.4448
+   data (1,...,1,3,0,...) outside [0,1], f = 1   max step increment of G = -3.9e-06, of H = -3.3e-04; max S = 8.0968, max Psi = 6.0008, max u = 3.0161
+== 5. site-wise margins against 1 + 1.2 sqrt(k+5) (record data and zero data, f = 1, T = 60) ==
+   record data: max_k max_t u_k / (1 + 1.2 sqrt(k+5)) over k < 120 = 0.3636 (at k = 0)
+   zero data: max_k max_t u_k / (1 + 1.2 sqrt(k+5)) over k < 120 = 0.3083 (at k = 1)

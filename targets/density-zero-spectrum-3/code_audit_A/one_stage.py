@@ -1,0 +1,53 @@
+# One stage of Lemma 3 with a cut-off theta that is not 0 (toy parameters; own code, direct sums over the pulses).
+import numpy as np, sys
+def f(u): return np.where(u>0,np.exp(-1/np.where(u>0,u,1)),0.)
+def eta(u): return f(u)/(f(u)+f(1-u))
+def gauss(a,b,n):
+    x,w=np.polynomial.legendre.leggauss(n); return (a+b)/2+(b-a)/2*x,(b-a)/2*w
+s,ws=gauss(-1,1,400); ps=f(1-s*s); ps/=np.sum(ws*ps)
+def psih(u):
+    u=np.asarray(u,float); out=np.empty(u.size); v=u.ravel()
+    for i in range(0,v.size,20000): out[i:i+20000]=np.cos(np.outer(v[i:i+20000],s))@(ws*ps)
+    return out.reshape(u.shape)
+chi=lambda x: eta(1-np.abs(x)); rho=lambda t: eta(2-2*np.abs(t))
+def Phi(x,a,b,u,v): return eta((x-a+v)/(v-u))*eta((b+v-x)/(v-u))
+# G = psi(t/4)/4*(1+0.5cos 2t): support [-4,4]
+Gh=lambda x: psih(4*x)+.25*psih(4*(x-2))+.25*psih(4*(x+2))
+th=lambda x: Phi(x,1.2,2.2,.15,.30)                      # old allowed interval with transition zones of width 0.15
+Om=8; N=2*Om+1
+def run(T,kap,M,A,seed=0):
+    de=T**-.5; Lam=np.ceil(4*N*(1+kap*M)+4*Om+10); w=1/(A*Lam)
+    lam=Lam+kap*np.arange(N); ik=np.arange(N)-Om
+    xq=np.linspace(-1,1,1601)[1:-1]; h=xq[1]-xq[0]
+    pulses=0; tn=[];c=[]
+    for k in range(N):
+        y=ik[k]+xq; gk=Gh(y)*(1-th(y))*chi(xq)/psih(w*y)
+        n=np.arange(-int(lam[k]*T/2/np.pi),int(lam[k]*T/2/np.pi)+1); t=2*np.pi*n/lam[k]
+        g=np.empty(t.size,complex)
+        for i in range(0,t.size,4000): g[i:i+4000]=np.exp(1j*np.outer(t[i:i+4000],y))@gk*h/2/np.pi
+        tn.append(t); c.append(2*np.pi/lam[k]*g*rho(t/T)); pulses+=2*w*np.count_nonzero(np.abs(c[-1])>0)
+    def Fh(x):   # transform of G - sum P_k, by direct summation over all pulses
+        x=np.asarray(x,float); out=Gh(x).astype(complex)
+        for k in range(N):
+            for i in range(0,x.size,200): out[i:i+200]-=psih(w*x[i:i+200])*(np.exp(-1j*np.outer(x[i:i+200],tn[k]))@c[k])
+        return out
+    rng=np.random.default_rng(seed); emax=np.max(np.abs(Gh(np.linspace(-9,9,4001))))
+    xb=np.linspace(-Om,Om,1201); band=np.max(np.abs(Fh(xb)-Gh(xb)*th(xb)))
+    thn=lambda x: Phi(x,1.2,2.2,.30,.45)                 # enlarged cut-off: new error in the old zone
+    old=np.max(np.abs(Fh(xb)*(1-thn(xb)))); wrong=np.max(np.abs(Fh(xb)*(1-th(xb))))
+    cen=lambda k,m: ik[k]+lam[k]*m
+    res=[]
+    for ms in ([1,-1],[M//2,M],[M+1,3*M+1],[20*M,-20*M-3]):  # near and far copies: at the copy, and at distance >= delta/2
+        at=[];off=[]
+        for m in ms:
+            k=rng.integers(0,N,4); 
+            for kk in k:
+                at.append(cen(kk,m)+rng.uniform(-1,1,8)); d=1+de/2+np.concatenate([[0,.02,.1],rng.uniform(0,3,5)]); off.append(cen(kk,m)+d*rng.choice([-1,1],8))
+        at=np.concatenate(at); off=np.concatenate(off)
+        if ms[0]>M: off=np.concatenate([at,off]); at=at[:1]
+        res+= [np.max(np.abs(Fh(at))),np.max(np.abs(Fh(off)))]
+    gap=rng.uniform(Om+2,Lam-Om-2,150); g=np.max(np.abs(Fh(gap)))
+    print(f"T={T:4d} Lam={Lam:.0f} w={w:.1e} |supp|={pulses:.3f} (bound {8*T/np.pi/A*N:.3f}) | band {band/emax:.1e} old zone: enlarged cut-off {old/emax:.1e}, same cut-off {wrong/emax:.1e} | "
+          f"copies m=1: at {res[0]/emax:.1e} off {res[1]/emax:.1e}; m=M/2,M: at {res[2]/emax:.1e} off {res[3]/emax:.1e}; m>M (all points) {res[5]/emax:.1e}; m=20M {res[7]/emax:.1e}; gap {g/emax:.1e}",flush=True)
+if __name__=='__main__':
+    for T in (16,32,64,128): run(T,20,3,12)

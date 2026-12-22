@@ -5,6 +5,7 @@ Level c = 1 (homogeneity).  rho(u) = exp(-kappa(u^2-c^2)/2).
 (P2)  Pi2(a,b) = rho(a)[kappa(a^2 b-c^3)(b-c)+a^2+k(b)] - a b - k(a) >= (a-b)^2/4 + kappa(a-c)^4/8   for kappa max(a,b,c)^2 <= eps0.
 (P1)  the truncated version Pi1 with the cut l, kappa = delta0/l^2: -Pi1 <= bad_l(a,b), and sum over dyadic l of (-Pi1)_+ <= C (a-b)^2."""
 import numpy as np
+np.seterr(all="ignore")
 c = 1.
 def k_low(u, kap): return -c**2+np.expm1(kap*(u*u-c*c)/2)/kap-kap*((u**4-c**4)/2-c*(u**3-c**3)/3-c**3*(u-c))
 def rho(u, kap): return np.exp(-kap*(u*u-c*c)/2)

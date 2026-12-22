@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+(1) theta/pi | max L/scale (x beyond Q) | step (i) | step (ii) | x between 0 and Q: max L/beta
+    0.0000    -0.3069   -4.3e-10   +2.2e-16   -0.8049
+    0.0526    -0.2972   -4.3e-10   +4.4e-16   -0.7967
+    0.1250    -0.2502   -3.4e-10   +4.4e-16   -0.7426
+    0.2000    -0.1545   -1.5e-10   +4.4e-16   -0.6394
+    0.2500    -0.0000   -2.3e-14   +4.4e-16   -0.5691
+    0.2600    +0.0314   +9.9e-06   +4.4e-16   -0.5334
+    0.3000    +0.1545   +1.1e-03   +4.4e-16   -0.4067
+(2) 5000 configurations on polygonal convex arcs of turning up to pi/4: no violated inequality; max log I_1/(1+log(D/Delta)) = 0.669

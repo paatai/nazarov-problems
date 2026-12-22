@@ -47,7 +47,8 @@ version \cite{NRY25}. The question is Problem A25 of Croft--Falconer--Guy \cite[
 the \emph{centroid and an incentre} (the centre of a largest inscribed ball) relative to the directional width, the diameter, the circumradius and the mean
 width; for the width and the diameter the constant is $\frac{d-1}d$. Sharp constants for the distance between an \emph{incentre and the circumcentre} relative to
 the circumradius and the diameter (here the upper bounds are elementary or follow from an inequality of Dekster of 1985). For the \emph{centroid and the circumcentre}, relative to the circumradius, a sharp constant $c_d$ if the body has a half-turn
-symmetry, and the bound $\sqrt{(d-1)/(d+1)}$ for all bodies. Older results: Steiner point versus centroid, width normalization, sharp constant $\frac{d-1}d$ in every
+symmetry or contains two antipodal points of its circumscribed sphere (in the second case one step of the proof is a computation in interval arithmetic for $3\le d<100$), and the bound
+$\sqrt{(d-1)/(d+1)}$ for all bodies. Older results: Steiner point versus centroid, width normalization, sharp constant $\frac{d-1}d$ in every
 dimension; Steiner point versus boundary centroid, $\frac12$ in the plane; mean-width constant $D_d/\gamma_d$ for the two centroids (upper bound conditional for
 $d\ge3$) --- see Section~\ref{sec:own}.
 
@@ -186,6 +187,13 @@ The constant $c_d$ is sharp in \textup{(a)} and in \textup{(b)} for every $d\ge2
 \noindent So the best constant $G_d$ in $|g-o|\le G_dR$ for all convex bodies satisfies $c_d\le G_d\le\sqrt{(d-1)/(d+1)}$; for $d=3$ this is $0.5970<G_3<0.7072$. Moreover
 $G_d=1-\frac{1+o(1)}d$ as $d\to\infty$. For $d=2$ the theorem of Dutkevich and Scott quoted in Section~\ref{sec:prev} says that $G_2=c_2$; it contains (a) and (b) for $d=2$.
 
+\begin{theorem}[two antipodal contact points]\label{t:anti}
+Let $d\ge3$, and let $K\subset\R^d$ be a convex body that contains two antipodal points of the sphere $\partial B(o,R)$; equivalently, $\diam K=2R$. Then $|g-o|<c_dR$. The constant
+$c_d$ is sharp in this class for every $d\ge3$.
+\end{theorem}
+\noindent No symmetry is assumed. For $3\le d<100$ one step of the proof, an inequality for a function of one variable, was checked by a computation in interval arithmetic; for $d\ge100$ it is
+proved by hand.
+
 \smallskip\noindent\emph{Two remarks.} (1) \emph{Dimension three.} One could expect that the extremal figures of the plane have extremal analogues in space. This is not so:
 let $p$, $u$ be orthogonal unit vectors in $\R^3$ and $L_h=\conv(\{p,-p\}\cup\{x\in B(0,1):\ip xu\ge h\})$, $0<h<1$. Then $o=0$, $R=1$, and $|g-o|<0.58$ for every $h$, while
 $c_3>0.59$. The bodies for which we find that $c_d$ is sharp, $d\ge3$, are thin. (2) \emph{Steiner point and incentre.} The Steiner point $s(K)=d\int h_K(u)\,u\,d\sigma(u)$, where $\sigma$ is the
@@ -286,9 +294,60 @@ K_\eps=\{(x,z)\in\R\times\R^{d-1}:\ |z|\le m(x),\ \ip ze\ge|z|\cos\eps\}
 coordinates in $\R^{d-1}$ we see that $|g|\ge c_d\cos\eps$, and $|g|$ is also the distance from $g$ to the line through $(\pm1,0)$. For $d=2$ the figure $F$ attains the constant. The statement on
 $G_d$ for $d\to\infty$ holds because the argument after \eqref{e:cd} in the proof of the lemma, with $\frac9{10}$ replaced by any $\delta>0$, gives $c_d>(d-\delta)/(d+1)$ for all large $d$.
 
-\smallskip\noindent\emph{How it was checked, and what is new.} The three theorems and the two remarks were proved twice, the second time from the statements alone and with different arguments. The proof of the
-lemma printed here combines steps of both proofs, with a shorter argument for \eqref{e:S}. As far as we know the following is new: Theorem~\ref{t:gi} in every dimension, also in the plane; the
-sharpness of the two constants in Theorem~\ref{t:io} for $d\ge3$ (for $d=2$ thin isosceles triangles show it, by Euler's formula); Theorem~\ref{t:go} for $d\ge3$; and the two remarks. The inequality of Minkowski and Radon alone gives the constant $\frac d{d+1}$ in place of
+\smallskip\emph{Theorem~\ref{t:anti}.} The bodies $K_\eps$ above contain $(\pm1,0)$; so $c_d$ cannot be replaced by a smaller constant. For the inequality let $o=0$, $R=1$ and $p,-p\in K$ with $|p|=1$. Put
+$\gamma=c_d$, $\eta=\frac{d+1}d\gamma$, $I=[-1,1]\times\{0\}$, $D_+=\{(x,y):x^2+y^2\le1,\ y\ge0\}$ and $d\mu=y^{d-2}\,dx\,dy$. For a set $Q\subset D_+$ with interior points let $c_\mu(Q)$ be its centroid with
+respect to $\mu$. We consider the planar inequality
+\begin{equation}\label{e:planar}
+|c_\mu(Q)|\le c_d\qquad\text{for all compact convex sets $Q$ with interior points and }I\subset Q\subset D_+ .
+\end{equation}
+
+\emph{Step 1: \eqref{e:planar} implies the theorem.} For unit vectors $v$ and $\omega\perp p$ let $a=\ip pv$, $\beta=\ip\omega v$ and $Q_\omega=\{(x,y):y\ge0,\ xp+y\omega\in K\}$. Then $a^2+\beta^2\le1$ and
+$I\subset Q_\omega\subset D_+$. In polar coordinates in $p^\perp$
+\[
+\int_K(\ip xv-\gamma)\,dx=\int_{\omega\perp p,\,|\omega|=1}\mu(Q_\omega)\bigl(\ip{(a,\beta)}{c_\mu(Q_\omega)}-\gamma\bigr)\,d\omega .
+\]
+For almost all $\omega$ for which $Q_\omega$ has interior points the bracket is negative: the second coordinate of $c_\mu(Q_\omega)$ is positive, and if $|a|<1$, then $a^2+\beta^2=1$ for at most two $\omega$, which is a null set
+because $d\ge3$. So $\ip gv<\gamma$ for every $v$.
+
+\emph{Step 2: the extremal sets.} Let $Q$ be as in \eqref{e:planar}. After a reflection $c_\mu(Q)=|c_\mu(Q)|\,(a,b)$ with $(a,b)=(\cos\theta_0,\sin\theta_0)$, $0<\theta_0\le\frac\pi2$. Put $L(x,y)=ax+by-\gamma$. We have to show
+$\int_QL\,d\mu\le0$. Suppose that this is false. Let $Q^*$ be the set of all points of $D_+$ that do not lie above the highest ray from $(-1,0)$ that meets $Q\cap\{L\ge0\}$ nor, if $a<\gamma$, above the highest such ray from
+$(1,0)$. By convexity $Q^*\cap\{L\le0\}\subset Q$, and $Q\cap\{L\ge0\}\subset Q^*$; so $\int_QL\,d\mu\le\int_{Q^*}L\,d\mu$. If $Q^*$ is a triangle with base $I$ and apex $t$, then $c_\mu(Q^*)=\frac{d-1}{d+1}\,t$, and
+$\frac{d-1}{d+1}<\gamma$ because $d(1-\eta)<\frac9{10}$ (see the proof of the lemma); so $\int_{Q^*}L\,d\mu<0$, a contradiction. Otherwise $Q^*$ is the convex hull $Q(\theta_1,\theta_2)$ of $I$ and an arc
+$\{(\cos\theta,\sin\theta):\theta_1\le\theta\le\theta_2\}$, $0\le\theta_1<\theta_2\le\pi$. Let $V(\theta_1,\theta_2)$ be the integral of $L$ over this set. Integration along the chords from $(1,0)$ and from $(-1,0)$ gives
+\[
+\begin{aligned}
+\partial_1V&=\tfrac1{d(d+1)}(1-\cos\theta_1)\sin^{d-2}\theta_1\,\bigl(d\eta-a-d\cos(\theta_1-\theta_0)\bigr),\\
+\partial_2V&=\tfrac1{d(d+1)}(1+\cos\theta_2)\sin^{d-2}\theta_2\,\bigl(d\cos(\theta_2-\theta_0)-d\eta-a\bigr).
+\end{aligned}
+\]
+If $a\ge d(1-\eta)$, then $\partial_2V\le0$ and $V(\theta_1,\theta_2)\le V(\theta_1,\theta_1)\le0$. Let $a<d(1-\eta)$, $\alpha_1=\arccos(\eta-\frac ad)$ and $\alpha_2=\arccos(\eta+\frac ad)$. The signs of the derivatives show that
+$V\le\max\{0,V^*\}$, where $V^*$ is the value at $\theta_1=\max\{0,\theta_0-\alpha_1\}$, $\theta_2=\theta_0+\alpha_2$. So it is enough that $V^*\le0$.
+
+\emph{Step 3: only the arc counts.} If $a=0$, then $V^*=0$ by \eqref{e:cd}. Let $0<a<d(1-\eta)$. The vector field $y^{d-1}L\cdot(-b,a)$ has the divergence $(d-1)a\,y^{d-2}L$. Its flux through $I$ is zero. Its flux through the chord
+from $(1,0)$ to $(\cos\theta_1,\sin\theta_1)$ is a multiple of $L(1,0)+d\,L(\cos\theta_1,\sin\theta_1)=a-d\eta+d\cos(\theta_1-\theta_0)$, which is zero for $\theta_1=\theta_0-\alpha_1$; the same is true for the other chord. So
+\[
+(d-1)\,a\,V^*=\int_{\theta_1-\theta_0}^{\alpha_2}(b\cos s+a\sin s)^{d-1}(\cos s-\gamma)\sin s\,ds .
+\]
+If $\theta_1=\theta_0-\alpha_1$, put $t=\cos s$ and $\tau=\frac ab$; then $V^*<0$ means that
+\begin{equation}\label{e:star}
+\int_{\eta+a/d}^1\bigl(t+\tau\sqrt{1-t^2}\bigr)^{d-1}(t-\gamma)\,dt<\int_{\eta-a/d}^1\bigl(t-\tau\sqrt{1-t^2}\bigr)^{d-1}(t-\gamma)\,dt .
+\end{equation}
+
+\emph{Step 4: the inequality \eqref{e:star}, $0<a<d(1-\eta)$.} For $3\le d<100$ it was verified by a computation in interval arithmetic. (For $d\ge4$ one has $d(1-\eta)<\gamma$, hence $\theta_1=\theta_0-\alpha_1$. For $d=3$ and $a\ge\gamma$ the
+lower limit in Step~3 is $-\theta_0$; this case is included.) For $d\ge100$ we describe the proof. Put $k=d-1$, $r(t)=\sqrt{1-t^2}$, $W(t)=t^{k-1}(t-\gamma)$ and $m=\int_\eta^1r^3W\,dt\big/\int_\eta^1rW\,dt$. Equation
+\eqref{e:cd} says that $k\int_\eta^1rW\,dt=\frac{\eta^d}{d(d+1)}$. Therefore the function
+\[
+\xi(t)=\frac k{t\,W(t)}\int_t^1\Bigl(\tau-(\tau-a)\frac{r(y)^2}m\Bigr)r(y)\,W(y)\,dy\qquad(\eta\le t\le1)
+\]
+satisfies $\xi(\eta)=\frac ad$, $\xi(1)=0$ and $t+\xi(t)<1$ for $t<1$, and the substitutions $t\mapsto t\pm\xi(t)$ turn both sides of \eqref{e:star} into integrals over $[\eta,1]$. We compare the integrands. With
+$\varphi_\pm(t)=(t\pm\tau r(t))^k(t-\gamma)$ the inequality $\varphi_+(t+\xi)(1+\xi')<\varphi_-(t-\xi)(1-\xi')$ means $-\xi'>\tanh\Theta$, $\Theta=\frac12\log\frac{\varphi_+(t+\xi)}{\varphi_-(t-\xi)}$. Let $z=\frac kt(\xi+\tau r)$; one finds
+$0<z\le1.77$. Up to small errors, $-\xi'$ is $z+\frac\xi{t-\gamma}$ and $\Theta$ is $z+\operatorname{artanh}\frac\xi{t-\gamma}$. Now $\tanh(z+w)\le\tanh z+\tanh w$ for $w\ge0$, and $\tanh z\le z-0.144z^3$ for $0\le z\le1.82$, while all errors together are less than
+$0.05z^3$ if $d\ge100$. This proves \eqref{e:star}. $\square$
+
+\smallskip\noindent\emph{How it was checked, and what is new.} Theorems~\ref{t:gi}, \ref{t:io}, \ref{t:go} and the two remarks were proved twice, the second time from the statements alone and with different arguments. The proof of the
+lemma printed here combines steps of both proofs, with a shorter argument for \eqref{e:S}. Theorem~\ref{t:anti} was proved twice as well, independently and with the same reduction to the plane; the proof given here is the second one, and the first one uses a computation for $3\le d<1000$.
+The computation for $d<100$ was carried out with three programs that were written independently of each other. As far as we know the following is new: Theorem~\ref{t:gi} in every dimension, also in the plane; the
+sharpness of the two constants in Theorem~\ref{t:io} for $d\ge3$ (for $d=2$ thin isosceles triangles show it, by Euler's formula); Theorem~\ref{t:go} for $d\ge3$; Theorem~\ref{t:anti}; and the two remarks. The inequality of Minkowski and Radon alone gives the constant $\frac d{d+1}$ in place of
 $\frac{d-1}d$ in the first inequality of Theorem~\ref{t:gi} and in place of $\sqrt{(d-1)/(d+1)}$ in Theorem~\ref{t:go}(c); so the gain in (c) is only of second order in $\frac1d$.
 
 \subsection*{Older results: the Steiner point and the mean width}
@@ -316,7 +375,8 @@ $d=3$ this gives $2-\frac23\sqrt6$. Unconditionally the sharp constant is of ord
 
 \subsection*{What remains open}
 \begin{itemize}
-\item[(1)] Is $|c(K)-o|\le c_dR$ for every convex body $K\subset\R^d$ if $d\ge3$? By Theorem~\ref{t:go} this is true if $K$ has a half-turn symmetry; in general we only know (a) and (c).
+\item[(1)] Is $|c(K)-o|\le c_dR$ for every convex body $K\subset\R^d$ if $d\ge3$? This is true if $K$ has a half-turn symmetry (Theorem~\ref{t:go}) or
+contains two antipodal points of its circumscribed sphere (Theorem~\ref{t:anti}); in general we only know Theorem~\ref{t:go}(a) and (c).
 \item[(2)] The sharp bounds for the centroid and the circumcentre relative to the diameter, if $d\ge3$, and relative to the mean width.
 \item[(3)] The boundary centroid against the incentre or the circumcentre, and the Steiner point against the circumcentre; the Steiner point against the incentre, except for the directional width in
 dimension $d\ge3$.
@@ -327,7 +387,7 @@ Not treated here: the directional width for the pairs (centroid, circumcentre) a
 
 \medskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\medskip\noindent Audit records: \texttt{targets/centroid-circumcentre/AUDIT.md} (new results),\\
+\medskip\noindent Audit records: \texttt{targets/centroid-circumcentre/AUDIT.md} (new results; the two complete proofs of Theorem~\ref{t:anti} and the programs are in the same folder),
 \texttt{targets/centers-mean-width/AUDIT.md} (older results).
 
 \noindent Paper on the older results: Curated by Paata Ivanisvili, \emph{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width

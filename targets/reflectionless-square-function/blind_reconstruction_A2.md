@@ -252,3 +252,18 @@ $$\int\operatorname{dist}(y,L_i')^2(1+|y|)^{-M-2}\,d\lambda_i\le\delta_i^2\int|h
 As $N_{\lambda_i}(0,1)=1$, the pair $(c_i',L_i')$ shows that $\delta_i^2=\delta_{\lambda_i}(0,1)^2=o(\delta_i^2)$. This is impossible, since $\delta_i>0$. Proposition 3.3 and Theorem A2.1 are proved. $\square$
 
 ---
+
+## 4. Remarks and checks (not part of the claims)
+**4.1. What is used.** In Theorem A2.1 the reflectionless property enters only through (F1), (F3) and (F4), that is, through (3.1) and the finiteness of $h_\kappa(R)$ for $\kappa<\kappa_c$. Proposition 3.3 is a statement about arbitrary finite measures without atoms.
+
+**4.2. Degree 3 is needed.** For the degrees $l\le2$ the linearized equations have more solutions: every harmonic polynomial $h$ on $L$ satisfies them (for $l=2$, $q=u_e$, $A_q(y,r)=\mathrm{const}\cdot\partial_eh(y)$). So a proof of Proposition 3.3 with harmonics of degree $\le2$ alone cannot work in this way. With $l\le3$ only affine functions remain. This was checked in exact arithmetic (`code_blind_A2/check_linear.py`, output `output_check_linear.txt`): for $k=2,3,4$ and polynomials of degree at most $6,5,4$ the solution space for $l\le2$ has the dimension $13,36,55$ of the space of harmonic polynomials, and for $l\le3$ the dimension $k+1$. The program also checks that $\psi_0$ in 2.5 is admissible, and the identities for the exponents in Section 2.
+
+**4.3. A quantitative form of 2.4.** For every nice reflectionless $\mu$ that is 1-nice and every $R>0$ the proof gives $\sum_{\psi\in\Psi}\iint|\int\psi\,d(\chi_R\mu)^{x,r}|^2\frac{dr}r\,d(\chi_R\mu)(x)\le C_\Psi\big(\sup_{t\ge R}t^{-2k/3}\mu(B(0,t))\big)^3$, if $s>\frac43$.
+
+---
+
+## 5. Literature
+Short search at 05:27 PT, after the proofs were on file (05:25 PT). No result came from an older copy of this repository.
+
+* *The question.* For non-integer $s\in(1,d-1)$ it is open whether a non-zero nice reflectionless measure exists: B. Jaye, F. Nazarov (arXiv:1507.08329, Section 1.2), and B. Jaye, F. Nazarov, M. C. Reguera, X. Tolsa (arXiv:1602.02821, Introduction). For $0<s<1$ there is none (L. Prat, X. Tolsa, arXiv:1502.01483), and also for $d-1<s<d$ (Jaye–Nazarov, arXiv:1309.6661). I found no later result for $1<s<d-1$, and no source for Theorems A2.1 and A2.2.
+* *Square functions and flat measures.* Related results are in V. Chousionis, J. Garnett, T. Le, X. Tolsa, *Square functions and uniform rectifiability* (arXiv:1401.3382), X. Tolsa, T. Toro, *Rectifiability via a square function and Preiss' theorem* (arXiv:1402.2799), and J. Azzam, G. David, T. Toro, *Wasserstein distance and the rectifiability of doubling measures* (arXiv:1408.6645). The number $\delta_\nu$ combines a distance to flat measures of this type with a $\beta_2$-number. There the measure is AD-regular, or has positive lower density, or is doubling, and the first two papers use only radial functions, so that they need Preiss' theorem. Here no lower bound for the measure is available, but all spherical harmonics are, and (F6) replaces Preiss' theorem. The one-scale estimate with an absorbed error (Proposition 3.3) I did not find there.

@@ -348,3 +348,12 @@ generation $i$ costs $e^{2\delta i}$ per unit length, but it has length about $(
 proportional to the area if $(2K)^{1/2}>e^{2\delta}$. That $2K>e^{4\delta}$ side crests do not produce new maxima on the main crest is achieved by a
 suitable start function of the side crests and by a phase factor $i$, which makes their effect on the main crest of second order.
 ```
+
+## Errata after the audit (22 December 2026)
+
+Status: verified, see `AUDIT.md`; the line "claimed, audit pending" at the top describes the state of 02:58 PT. The text above is unchanged. The hostile audit asks for three corrections; none affects a claim.
+
+- **F1 (Lemma 5.5(a), twin, x ≥ 2X²).** The estimate e^{y²}e^{X²/4−x²/2X²} ≤ e^{−X²−x²/8X²} fails by 0.0101X² in the exponent for x just above 2X². It is not needed: the bound 5e^{−1.9X²−0.95x²} for the twin follows from Lemmas 4.2(b) and 4.1(h) for all x ≥ 0.49X.
+- **F2 (Section 10).** "X at least several hundred" describes the numerics, not the proof. Lemma 4.3(c), as it is written, needs log X ≥ 182. The constant C of Theorem 1 is absolute, but not explicit and extremely large.
+- **F3 (Section 5.4).** Instead of "up to a factor B with |B|_♭ = const·(the effect of a motion)" read: in the coordinate z_1, |·|_♭ of the sum of the functions of c_1 and its descendants is a constant times |F_{i_1}|_♭.
+- In the text proposed for the sheet (Section 14) the words "third pass; claimed, audit pending" are dropped.

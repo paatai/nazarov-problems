@@ -1,3 +1,5 @@
 s=0.200 R=60 samples=400 EN/R^2=0.06175 dnu/dt=0.03733+-0.00040 Var/R^2=0.25924 Var/R^3=4.321e-03 (+-7%) predicted leading term/R^3=3.297e-03  time 23s
 s=0.200 R=120 samples=300 EN/R^2=0.06344 dnu/dt=0.03856+-0.00024 Var/R^2=0.43626 Var/R^3=3.635e-03 (+-8%) predicted leading term/R^3=3.519e-03  time 72s
 s=0.200 R=240 samples=150 EN/R^2=0.06382 dnu/dt=0.03874+-0.00017 Var/R^2=0.73595 Var/R^3=3.066e-03 (+-12%) predicted leading term/R^3=3.551e-03  time 188s
+s=0.600 R=60 samples=400 EN/R^2=0.10594 dnu/dt=-0.00024+-0.00049 Var/R^2=0.08294 Var/R^3=1.382e-03 (+-7%) predicted leading term/R^3=1.371e-07  time 33s
+s=0.600 R=120 samples=300 EN/R^2=0.10844 dnu/dt=0.00080+-0.00033 Var/R^2=0.09566 Var/R^3=7.972e-04 (+-8%) predicted leading term/R^3=1.512e-06  time 101s

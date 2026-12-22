@@ -14,7 +14,7 @@ def chi(s,a=.25,b=.75):               # smooth, 1 for s<a, 0 for s>b
 def gl(a,b,m,parts=1):
     x,w=np.polynomial.legendre.leggauss(m); E=np.linspace(a,b,parts+1)
     return np.concatenate([(p+q)/2+(q-p)/2*x for p,q in zip(E[:-1],E[1:])]),np.concatenate([(q-p)/2*w for p,q in zip(E[:-1],E[1:])])
-def run(beta,cf,cm,Nt=48,Na=720):
+def run(beta,cf,cm,Nt=32,Na=480):
     k=1-beta/2; tri=lambda c,p,m=lambda j:1.:sum(m(j)*(a*np.cos(2*j*p)+b*np.sin(2*j*p)) for j,(a,b) in enumerate(c))
     f=lambda p:tri(cf,p); w=lambda p:lam(k)*tri(cf,p,lambda j:mult(j,k)); rM=lambda p:np.exp(tri(cm,p))
     P=2*np.pi*np.arange(720)/720; Pg=(np.arange(20000)+.5)*2*np.pi/20000
@@ -23,17 +23,17 @@ def run(beta,cf,cm,Nt=48,Na=720):
     ang=(np.arange(Na)+.5)*2*np.pi/Na; da=2*np.pi/Na
     # region 1: s=x^{1/(2-beta)}, s^{1-beta}ds=dx/(2-beta)
     x,wx=gl(0,.75**(2-beta),24,4); s=x**(1/(2-beta))
-    # region 2: r<1.. : r=y^{1/beta} (r^{1-2k}dr=r^{beta-1}dr=dy/beta); r>R: r=z^{-1/beta}, r^{-1-beta}dr=dz/beta
-    y,wy=gl(0,1,24,16); r1=y**(1/beta); r2=y**(-1/beta)
+    # region 2: r=e^{-u} and r=e^{u}, u in (0,36/beta), dr=r du
+    y,wy=gl(0,36/beta,12,int(60/beta)); r1=np.exp(-y); r2=np.exp(y)
     tot=0
     for t in 2*np.pi*np.arange(Nt)/Nt:
         ex=np.cos(t)+s[:,None]*np.cos(ang); ey=np.sin(t)+s[:,None]*np.sin(ang); W=np.hypot(ex,ey)**(-k)*w(np.arctan2(ey,ex))
         tot+=np.sum(wx[:,None]/(2-beta)*chi(s)[:,None]*((w(t)-W)/s[:,None])**2*rM(ang)**(2+beta))*da
         wa=w(ang)
-        for r,jac in((r1,r1**(2*k)),(r2,r2**(2+beta))):
+        for r,jac in((r1,r1**2),(r2,r2**2)):
             ex=r[:,None]*np.cos(ang)-np.cos(t); ey=r[:,None]*np.sin(ang)-np.sin(t); d=np.hypot(ex,ey)
             W=r[:,None]**(-k)*wa
-            tot+=np.sum(wy[:,None]/beta*jac[:,None]*(1-chi(d))*(w(t)-W)**2*(rM(np.arctan2(ey,ex))/np.maximum(d,1e-9))**(2+beta))*da
+            tot+=np.sum(wy[:,None]*jac[:,None]*(1-chi(d))*(w(t)-W)**2*(rM(np.arctan2(ey,ex))/np.maximum(d,1e-9))**(2+beta))*da
     lhs=tot*2*np.pi/Nt
     print(f"beta={beta:4.2f} k={k:5.3f}  q(W,v_M)={lhs:15.9f}  2 int f^2 psi_M={rhs:15.9f}  ratio-1={lhs/rhs-1:9.2e}",flush=True)
 cf=[(1,0),(.35,-.2),(.1,.3)]; cm=[(0,0),(.25,.1),(-.1,.12)]

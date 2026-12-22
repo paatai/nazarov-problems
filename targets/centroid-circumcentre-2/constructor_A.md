@@ -6,7 +6,7 @@ Problem id: N121. Constructor A. Started 22 December 2026, 02:54 PT.
 
 **Status: PROVED** (complete proofs below; not yet audited).
 * **Theorem 1** settles the pair (Steiner point, boundary centroid) for the directional width in every dimension: the sharp constant is (2d−3)/(2d−2). It answers Problem 6.4 of the project's paper `centers-mean-width` ("the missing lemma") positively.
-* **Theorem 2** is a proof of |⟨c(∂K)−c(K),u⟩| ≤ D_d w_K(u) in every dimension that does not use the unrefereed preprint arXiv:2611.11635. So the sharp constant D_d/γ_d for the mean width (Theorem 3) is unconditional.
+* **Theorem 2** is a complete proof of |⟨c(∂K)−c(K),u⟩| ≤ D_d w_K(u) in every dimension. The result is Theorem 1.1 of the unrefereed preprint arXiv:2611.11635. We wrote the proof before we read the text of the preprint; afterwards we found that the preprint takes the same route (Section 10). So nothing in Theorem 2 is new, but the statement is now checked twice, and the sharp constant D_d/γ_d for the mean width (Theorem 3) does not have to be called conditional.
 * **Not proved:** |g−o| ≤ c_dR for all bodies if d ≥ 3. Section 8 reports what was tried and the numerical evidence for it.
 
 ## 1. Claims
@@ -16,7 +16,7 @@ Problem id: N121. Constructor A. Started 22 December 2026, 02:54 PT.
 >
 > **Theorem 1.** For d ≥ 3, every K and every unit vector u: |⟨s(K)−c(∂K),u⟩| < ((2d−3)/(2d−2))·w_K(u). The constant is optimal for every d ≥ 3.
 >
-> **Theorem 1' (refined form).** Let d ≥ 2, let K have the projection [0,1] on the first axis, and let K_t = {y ∈ R^n: (t,y) ∈ K}. Let T ∈ [0,1] be the smallest number such that for every unit vector ω ∈ R^n the width t ↦ w_{K_t}(ω) is nonincreasing on [T,1]. Then ⟨s(K),e_1⟩ ≤ (1+T)/2 and ⟨c(∂K),e_1⟩ ≥ T/(2(d−1)).
+> **Theorem 1' (refined form).** Let d ≥ 2, let K have the projection [0,1] on the first axis, and let K_t = {y ∈ R^n: (t,y) ∈ K}. Let T ∈ [0,1] be the smallest number such that for every unit vector ω ∈ R^n the width t ↦ w_{K_t}(ω) is nonincreasing on [T,1]. Then ⟨s(K),e_1⟩ ≤ (1+T)/2 and ⟨c(∂K),e_1⟩ ≥ T/(2(d−1)). Moreover, if some width t ↦ w_{K_t}(ω) is nondecreasing on [0,1], then ⟨c(∂K),e_1⟩ ≥ 1/(2(d−1)).
 >
 > **Theorem 2.** For every d ≥ 2, every K and every unit vector u: |⟨c(∂K)−c(K),u⟩| ≤ D_d·w_K(u).
 >
@@ -27,9 +27,9 @@ Problem id: N121. Constructor A. Started 22 December 2026, 02:54 PT.
 | # | Claim | Tag |
 |---|---|---|
 | T1, T1' | Steiner point and boundary centroid | [proved]; the half ⟨s,e_1⟩ ≤ (1+T)/2 and the optimality are known from the paper `centers-mean-width`, short proofs are repeated |
-| T2 | width bound for the two centroids | [proved]; the statement for d ≥ 3 is Theorem 1.1 of arXiv:2611.11635 (unrefereed), for d = 2 Nazarov–Ryabogin–Yaskin 2025; the proof here is independent |
+| T2 | width bound for the two centroids | [proved]; the statement for d ≥ 3 is Theorem 1.1 of arXiv:2611.11635 (unrefereed), for d = 2 Nazarov–Ryabogin–Yaskin 2025; same route as in the preprint, written without its text |
 | T3 | diameter, mean width | [proved]; upper bounds from T2; the optimality is known (arXiv:2611.11635, Section 4; paper `centers-mean-width`, Proposition 7.3) |
-| N | random tests of the two shadow lemmas and of the needle inequality | [numerical], not used |
+| N | random tests of Lemma 2, of ⟨c(∂K),e_1⟩ ≥ 1/(2(d−1)) and of (6.1), d = 3 (`code_A/check_boundary_lemma.py`, `code_A/check_two_centroids.py`); no violation | [numerical], not used |
 | C | \|g−o\| ≤ c_dR for all bodies, d ≥ 3 | conjecture, [numerical] support, Section 8 |
 
 ## 3. The common tool: Cauchy's formula and a shear
@@ -71,9 +71,11 @@ Integrate over t ∈ [0,1]; ∫_0^1t(1−t)^{n−1}dt = 1/(n(n+1)):
 *(4) Sum.* By (4.2), (4.4), (4.3) and n ≥ 1,
  ∫_P(h_1+h_2) ≥ |P|/(n+1)+(|P_1|+n|P_2|)/(n(n+1)) ≥ |P|/(n+1)+|P|/(n(n+1)) = |P|/n. ∎
 
+**Proof of the last sentence of Theorem 1'.** A shear K ↦ K^a translates the sections and does not change their widths. So Lemma 2 holds for all K^a, and Lemma 1 (a) with β = 1/(2n) gives the claim. ∎
+
 **Proof of ⟨c(∂K),e_1⟩ ≥ T/(2(d−1)).** Let T > 0; put β = T/(2n).
 *There is a unit vector ω for which w_{K_t}(ω) is nondecreasing on [0,T].* The functions w_{K_t}(ω) are concave in t and continuous in (t,ω) on [0,1]×S^{n−1} (for t in the open interval by convexity, at the ends by compactness of K). By the minimality of T, for each j there is ω_j such that w_{K_t}(ω_j) is not nonincreasing on [T−1/j,1]. So the smallest maximizer of this concave function is larger than T−1/j, and the function is nondecreasing on [0,T−1/j]. Take a limit point ω of ω_j.
-Let Q = K∩{x_1 ≤ T}. The body T^{-1}Q is normalized, and its section widths in the direction ω are nondecreasing on [0,1]. A shear K ↦ K^a translates the sections and does not change their widths. So Lemma 2 applies to all sheared bodies of T^{-1}Q, and Lemma 1 (a) gives ∫_{∂Q}(x_1−β)dS ≥ 0.
+Let Q = K∩{x_1 ≤ T}. The body T^{-1}Q is normalized, and its section widths in the direction ω are nondecreasing on [0,1]. By the statement just proved, ∫_{∂Q}(x_1−β)dS ≥ 0.
 If T < 1, then up to null sets ∂Q is ∂K∩{x_1 < T} together with {T}×K_T. The part of ∂K above the height T projects along e_1 onto a set that contains K_T, so its area is at least |K_T|. As T ≥ β,
  ∫_{∂K}(x_1−β)dS−∫_{∂Q}(x_1−β)dS ≥ (T−β)(area of ∂K∩{x_1 > T}−|K_T|) ≥ 0.
 So ⟨c(∂K),e_1⟩ ≥ β. For T = 0 the claim is trivial. ∎
@@ -107,7 +109,7 @@ Put 𝒲(f) = ½Var(f)+D·E f, g = 1−h_2, g_A = 1−A. A direct computation sh
 
 *Reduction.* First we pass to a function with a zero. If k = 0 or k' = 0, put ĝ = g; it has a zero at an end point. If k, k' > 0, then g_A > 0 on [0,1]; let θ = min g/g_A ∈ [0,1]. If θ = 1, then g ≥ g_A, so g = g_A, and there is nothing to prove. If θ < 1, then ĝ = (g−θg_A)/(1−θ) is convex, ≥ 0, has the boundary values k, k' and a zero; by convexity 𝒲(g) ≤ θ𝒲(g_A)+(1−θ)𝒲(ĝ), so it is enough to treat ĝ. Let ĝ(s_0) = 0. On [0,s_0] ĝ is convex and nonincreasing from k to 0, so there ĝ(s) = k∫(1−s/σ)_+dν_1(σ) with a probability measure ν_1 on (0,s_0] (if s_0 = 0, then k = 0 and there is no such part); on [s_0,1], ĝ(s) = k'∫((s−σ)/(1−σ))_+dν_2(σ) with ν_2 on [s_0,1). So ĝ is an average (over ν_1⊗ν_2) of the functions kg_1+k'g_2,
  g_1 = (1−s/s_1)_+, g_2 = ((s−s_2)/(1−s_2))_+, 0 < s_1 ≤ s_2 < 1,
-and by convexity it is enough to show F := 𝒲(g_A)−𝒲(kg_1+k'g_2) ≥ 0 for k, k' ∈ [0,1].
+and by convexity it is enough to show F := 𝒲(g_A)−𝒲(kg_1+k'g_2) ≥ 0 for k, k' ∈ [0,1]. (If s_0 = 0 or s_0 = 1, then k = 0 or k' = 0, only one of the two functions occurs, and s_2 = 0 or s_1 = 1 is allowed; this case is covered by Φ_2(k') ≥ 0, Φ_1(k) ≥ 0 below.)
 
 *The function F.* Let γ_i = E g_i, V_i = Var(g_i), Δ_1 = ē−γ_1, Δ_2 = e−γ_2. Since g_1 ≤ 1−s and g_2 ≤ s, Δ_i ≥ 0. Since g_1g_2 = 0, Cov(g_1,g_2) = −γ_1γ_2; and g_A = k(1−s)+k's. So
  F = Φ_1(k)+Φ_2(k')−kk'(V−γ_1γ_2), Φ_1(k) = ½k²(V−V_1)+kDΔ_1, Φ_2(k') = ½k'²(V−V_2)+k'DΔ_2.
@@ -128,7 +130,7 @@ By approximation we may assume that K is a polytope (both centroids are continuo
 The reflection t → 1−t replaces m by 1−m and keeps L. So it is enough to show α−E_Pm ≤ D for α = (∫_PLm)/(∫_PL).
 Suppose α−E_Pm > D. For small ε > 0 and α' = α−ε we have ∫_P(α'−D−m)dy > 0 and ∫_PL(m−α')dy = ε∫_PL > 0.
 *Localization lemma* (L. Lovász, M. Simonovits, Random Structures Algorithms 4 (1993), 359–412, Lemma 2.5): if g_1, g_2 are lower semicontinuous Lebesgue integrable functions on R^n with ∫g_1 > 0 and ∫g_2 > 0, then there are points p, q and an affine function ℓ ≥ 0 on [0,1] such that ∫_0^1ℓ(s)^{n−1}g_i((1−s)p+sq)ds > 0 for i = 1, 2.
-For a continuous function f on the compact set P the function f^+1_{int P}−f^−1_P is lower semicontinuous and equals f1_P almost everywhere. Apply the lemma to the functions made in this way from f_1 = α'−D−m and f_2 = L(m−α') (h_1, h_2 are continuous on P since K is a polytope). The segment [p,q] meets int P, since otherwise both integrals are ≤ 0; and p ≠ q, since f_1 and f_2 are not both positive at the same point. So [p,q]∩P is a nondegenerate segment whose relative interior lies in int P, or it meets int P only outside the support of ℓ, which is impossible for the same reason. Rescale it to [0,1]. We get a needle ϱ ∝ ℓ^{n−1} on which h_1 is convex, h_2 concave, with values in [0,1], and E m < α'−D, E(Lm) > α'E L. Hence Cov(L,m) = E(Lm)−E L·E m > D·E L. This contradicts Lemma 4. (For n = 1 there is nothing to localize: P is an interval and ϱ = 1.) ∎
+For a continuous function f on the compact set P the function f^+1_{int P}−f^−1_P is lower semicontinuous and equals f1_P almost everywhere. Apply the lemma to the functions made in this way from f_1 = α'−D−m and f_2 = L(m−α') (h_1, h_2 are continuous on P since K is a polytope). The segment [p,q] meets int P, since otherwise both integrals are ≤ 0; and p ≠ q, since f_1 and f_2 are not both positive at the same point. So [p,q]∩P is a nondegenerate segment whose relative interior lies in int P; on it the two functions are f_1, f_2, and off P they vanish. ℓ has at most one zero, at an end of [p,q]. Rescale [p,q]∩P to [0,1]. We get a needle ϱ ∝ ℓ^{n−1} on which h_1 is convex, h_2 concave, with values in [0,1], and E m < α'−D, E(Lm) > α'E L. Hence Cov(L,m) = E(Lm)−E L·E m > D·E L. This contradicts Lemma 4. (For n = 1 there is nothing to localize: P is an interval and ϱ = 1.) ∎
 
 ## 7. Proof of Theorem 3
 
@@ -139,22 +141,22 @@ If c(∂K) ≠ c(K), take u in the direction of the difference in Theorem 2 and 
 
 Let o = 0, R = 1, g = c(K), v = g/|g|, γ = |g|; p_j contact points, Σλ_jp_j = 0, λ_j > 0, Σλ_j = 1, N = Σλ_jp_j⊗p_j. N has trace 1 and maps the unit ball into conv{p_j} ⊂ K.
 1. *Certificates.* If ψ ≥ 0 and Ψ are functions on the ball with |Ψ| ≤ ψ and div(ψx−NΨ) ≤ γ_0−⟨x,v⟩, then γ ≤ γ_0. For a single pair (ψ,Ψ) that works for all N the best γ_0 is a cone program. Numerically it is larger than c_d (by about 0.010 for d = 2, 0.007 for d = 3), so this method cannot give the sharp constant.
-2. *Equal tilts.* Every N is a convex combination of matrices e⊗e with |e| = 1 and ⟨e,v⟩² = ⟨Nv,v⟩ =: τ² (rank-one decomposition of N with tr N(v⊗v−τ²I) = 0). So a certificate for each fixed τ suffices. Numerically (d = 2, 3) its value is ≤ c_d for τ ≥ 0.2, and for smaller τ the excess decreases to values that are compatible with 0 or less when the mesh is refined. This supports |g−o| ≤ c_dR for all bodies. We have no analytic certificate.
+2. *Equal tilts.* Every N is a convex combination of matrices e⊗e with |e| = 1 and ⟨e,v⟩² = ⟨Nv,v⟩ =: τ² (rank-one decomposition of N with tr N(v⊗v−τ²I) = 0). So a certificate for each fixed τ suffices. Numerically its value is below c_d for τ ≥ 0.2 (d = 2) and τ ≥ 0.3 (d = 3), and for smaller τ the excess decreases when the mesh is refined (d = 2, τ = 0.1: .0043, .0033, .0019, .0009 on four meshes; the mesh error at τ = 0 is subtracted). This supports |g−o| ≤ c_dR for all bodies. We have no analytic certificate.
 3. *Critical centres.* Projective maps of the ball move o inside conv{p_j}. If o is a point of conv{p_j} at which |g−o| (measured in the corresponding chart) is maximal, then (d+2)E⟨u,X⟩⟨v,X⟩ = (1+(d+1)γ²)⟨u,v⟩ for all u in the span of the contact points (X uniform in K). So the span is orthogonal to (1−γ²)v−(d+2)Σv, Σ the covariance matrix of K. For v orthogonal to the span the known theorem applies. The case v not orthogonal remains.
 
 ## 9. Match with the question
 
 *The sources.* Problem A25 of Croft–Falconer–Guy, as quoted in Nazarov–Ryabogin–Yaskin (NRY25, §1), asks only for one pair: how far apart can c(Ω) and c(∂Ω) be "relative to some natural linear size of Ω". The concluding remarks of NRY25 mention "other pairs of distinguished points and other notions of linear size"; the only other pair that they name is the centroid and the circumcentre (diameter, circumradius; plane). The incentre and the Steiner point are not named there; they come from the restatement on the sheet and from the project.
 *What is settled now.*
-* The question of A25 itself, for the width, the diameter and the mean width, in every dimension, with a proof that does not depend on arXiv:2611.11635 (Theorems 2, 3). The word "conditional" can be removed from the sheet.
+* The question of A25 itself, for the width, the diameter and the mean width, in every dimension, with a proof that is written out here and agrees with the one in arXiv:2611.11635 (Theorems 2, 3). The word "conditional" can be removed from the sheet.
 * The Steiner point and the boundary centroid, directional width, every dimension (Theorem 1).
 *Still open:* (1) |g−o| ≤ c_dR for all bodies, d ≥ 3; (2) the centroid and the circumcentre relative to the diameter for d ≥ 3 and to the mean width; (3) the boundary centroid with the incentre and with the circumcentre. For (3) numerical experiments (d = 2, 3) are compatible with the constant (d−1)/d for |⟨c(∂K)−i,u⟩|/w_K(u); this value is a lower bound (bodies of Theorem 1 of the target `centroid-circumcentre`).
 
 ## 10. Literature and novelty
 
-* S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv:2611.11635 (2026, unrefereed), Theorem 1.1: Theorem 2 and the diameter part of Theorem 3, by localization with the constraint of a surface integral. F. Nazarov, D. Ryabogin, V. Yaskin, Discrete Comput. Geom. 73 (2025), 1016–1036: d = 2. S. Myroshnychenko, K. Tatarko, V. Yaskin, Math. Ann. 390 (2024), 1155–1169: the constant D_d for the centroid of a projection. Our Lemma 3 (c) is the one-dimensional core of the last result.
-* Cauchy's formula (3.1) for the boundary centroid together with the shear that makes every direction vertical: we did not find this argument in the papers above.
-* *Verdict:* Theorem 1 (constant for d ≥ 3): NEW AS FAR AS WE CAN TELL. Theorem 2: KNOWN from an unrefereed preprint for d ≥ 3, new proof. Theorem 3, mean width, d ≥ 3: conditional before, now unconditional.
+* S. Myroshnychenko, D. Ryabogin, K. Tatarko, V. Yaskin, arXiv:2611.11635 (8 November 2026, unrefereed), Theorem 1.1: Theorem 2 and the diameter part of Theorem 3. We read the text on 22 December, after Sections 3–7 were written. Its proof has the same steps: the averaging over all chord directions (our Lemma 1 (b)), an inequality for one shadow (its Proposition 2.1, our (6.1)), the localization lemma, and a one-dimensional inequality for the functional V+2D·A (its Proposition 5.5, twice our 𝒲). We checked its Section 5: it is correct, and its last step (a quadratic polynomial in one parameter with three nonnegative coefficients, Lemma 5.3) is shorter than our four cases of (5.2). F. Nazarov, D. Ryabogin, V. Yaskin, Discrete Comput. Geom. 73 (2025), 1016–1036: d = 2. S. Myroshnychenko, K. Tatarko, V. Yaskin, Math. Ann. 390 (2024), 1155–1169: the constant D_d for the centroid of a projection. Our Lemma 3 (c) is the one-dimensional core of the last result.
+* Lemma 2, the cut at the height T and Theorem 1' are not in these papers; they do not treat the Steiner point. The mean width does not occur in the preprint either.
+* *Verdict:* Theorem 1 (constant for d ≥ 3): NEW AS FAR AS WE CAN TELL. Theorem 2: KNOWN (unrefereed preprint for d ≥ 3), the proof is not new either. Theorem 3, mean width, d ≥ 3: a corollary; it was conditional on the preprint, now it is not.
 
 ## 11. Where an auditor should attack
 
@@ -177,6 +179,6 @@ parallel to $\theta$, and a shear that keeps all heights makes $\theta$ parallel
 satisfy $\int_P(h_1+h_2)\ge|P|/(d-1)$; this follows from a volume estimate for $(1-t)P+t[a',a]$ and from the inequality of Minkowski and Radon. Hence $\langle c(\partial K),u\rangle\ge\frac1{2(d-1)}$.
 
 \textbf{Centroid and boundary centroid: diameter and mean width (every dimension).} $|c(\partial K)-c(K)|\le D_d\,\mathrm{diam}\,K$ and
-$|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\overline w(K)$, both sharp for every $d\ge2$. The first bound is \cite[Theorem~1.1]{MRTY26}. The proof of the project is independent of that preprint: by Cauchy's
-formula and the shear it reduces the inequality to one shadow, and by the localization lemma of Lov\'asz and Simonovits to an inequality on $[0,1]$.
+$|c(\partial K)-c(K)|<\frac{D_d}{\gamma_d}\,\overline w(K)$, both sharp for every $d\ge2$. The first bound is \cite[Theorem~1.1]{MRTY26}. Averaging over all
+directions of chords reduces the inequality to one shadow, and the localization lemma of Lov\'asz and Simonovits reduces it to an inequality on $[0,1]$; the project has checked this proof.
 ```

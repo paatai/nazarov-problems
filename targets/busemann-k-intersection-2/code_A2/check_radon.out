@@ -1,0 +1,5 @@
+ball           chart R=1.148697   harmonics R=1.000000   W(0)=2.0000 W(1)=1.0000 W(5)=0.07692
+ellipsoid q=2  chart R=1.148697   harmonics R=1.000000   W(0)=8.0000 W(1)=6.4000 W(5)=1.10343
+bump a         chart R=1.148581   harmonics R=0.999622   W(0)=2.1461 W(1)=0.9898 W(5)=0.07661
+bump b         chart R=1.146898   harmonics R=0.998434   W(0)=3.3175 W(1)=2.3053 W(5)=0.52312
+wavy           chart R=1.087822   harmonics R=0.944987   W(0)=2.3659 W(1)=1.6308 W(5)=-0.13724

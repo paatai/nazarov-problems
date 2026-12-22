@@ -5,13 +5,12 @@
 import numpy as np, sys, time
 from math import lgamma
 from scipy.optimize import minimize
-n=int(sys.argv[1]); q=int(sys.argv[2]); T=float(sys.argv[3]); rng=np.random.default_rng(int(sys.argv[4]) if len(sys.argv)>4 else 1); N=n-1+q; ML=90
+from scipy.signal import lfilter
+n=int(sys.argv[1]); q=int(sys.argv[2]); T=float(sys.argv[3]); rng=np.random.default_rng(int(sys.argv[4]) if len(sys.argv)>4 else 1); N=n-1+q; ML=70
 def H(x):                                      # H[m,i]=h_{m-i}(x_1..x_{i+1})
     k=len(x); out=np.zeros((ML,k),complex); h=np.zeros(ML,complex); h[0]=1
     for i in range(k):
-        g=np.empty(ML,complex); s=0
-        for m in range(ML): s=h[m]+x[i]*s; g[m]=s
-        h=g; out[i:,i]=h[:ML-i]
+        h=lfilter([1],[1,-x[i]],h); out[i:,i]=h[:ML-i]
     return out
 LF=np.array([lgamma(m+1) for m in range(ML)])
 def resid(x):
@@ -29,10 +28,10 @@ while time.time()-t0<T:
     if mode==2: z[n:]=np.where(rng.random(N)<.5,1,-1)*(1+.05*rng.normal(size=N))*np.exp(.05j*rng.normal(size=N)); z[n:]/=np.maximum(1,abs(z[n:]))
     if mode==3: z=z.real+0j
     if mode>=4:                                # near the example with frequencies = n-th roots of unity: n-1 zeros at 0, the others on a circle
-        z[:n]=np.exp(2j*np.pi*np.arange(n)/n); z[n:]=.02*z[n:]; z[n+n-1:]=np.exp(2j*np.pi*(np.arange(q)+.5*(mode==5))/n); z=z*(1-.05*rng.random()*np.abs(rng.normal(size=n+N)))*np.exp(.05j*rng.normal(size=n+N)); z/=np.maximum(1,abs(z))
+        z[:n]=np.exp(2j*np.pi*np.arange(n)/n); z[n:]=.02*z[n:]; z[n+n-1:]=np.exp(2j*np.pi*(np.arange(q)+.5*(mode==5))/n); s=rng.choice([.003,.02,.1]); z=z*(1-s*np.abs(rng.normal(size=n+N)))*np.exp(1j*s*rng.normal(size=n+N)); z/=np.maximum(1,abs(z))
     if best<9e8 and rng.random()<.35: z=bx+.15*(rng.normal(size=n+N)+1j*rng.normal(size=n+N)); z/=np.maximum(1,abs(z))
-    r0=(best if best<9e8 else 1.6*q+.5*n)*rng.uniform(.8,1.3); x0=np.concatenate([z[:n].real,z[:n].imag,z[n:].real,z[n:].imag,[r0]]); runs+=1
-    try: s=minimize(lambda x:x[-1],x0,jac=lambda x:np.eye(len(x))[-1],constraints=cons,bounds=[(-1,1)]*(2*n+2*N)+[(.05,40)],method='SLSQP',options={'maxiter':160,'ftol':1e-9})
+    r0=(best if best<9e8 else 1.6*q+.5*n)*rng.uniform(.8,1.3) if mode<4 else np.exp((lgamma(2*n)-lgamma(n))/n)*1.02; x0=np.concatenate([z[:n].real,z[:n].imag,z[n:].real,z[n:].imag,[r0]]); runs+=1
+    try: s=minimize(lambda x:x[-1],x0,jac=lambda x:np.eye(len(x))[-1],constraints=cons,bounds=[(-1,1)]*(2*n+2*N)+[(.05,40)],method='SLSQP',options={'maxiter':300,'ftol':1e-9})
     except Exception: continue
     if abs(resid(s.x)).max()<1e-7 and cons[1]['fun'](s.x).min()>-1e-6:
         conv+=1

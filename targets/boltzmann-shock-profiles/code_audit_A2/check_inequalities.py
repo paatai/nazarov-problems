@@ -37,7 +37,7 @@ def part4(T=4000,m=20000):
                 v=pick(n,rng.random()<.7)
                 if v@v>=n*n/2 and abs(v[0])<n/4: break
             while True:
-                w=pick(n,rng.random()<.5); cs=v[1:]@w[1:]/np.linalg.norm(v[1:])/np.linalg.norm(w[1:])
+                w=pick(n,rng.random()<.5); cs=v[1:]@w[1:]/np.linalg.norm(v[1:])/(np.linalg.norm(w[1:])+1e-300)
                 if abs(cs)<=.5: break
             g,c,S,R,tau=geom(v,w,n); t0=min(tau,.5); z=rng.uniform(-t0,t0,m); th=rng.uniform(0,2*math.pi,m); ch=c/np.linalg.norm(c); p=np.array([1.,0,0])-ch[0]*ch; p/=np.linalg.norm(p); k=np.cross(ch,p)
             s=z[:,None]*ch+np.sqrt(1-z*z)[:,None]*(np.cos(th)[:,None]*p+np.sin(th)[:,None]*k); a=c+g/2*s; b=c-g/2*s
@@ -60,8 +60,6 @@ def part5b():
     for _ in range(40):                                                  # Psi'/L for random two-component densities, partners slow: must be <= -c + small
         n=100.; M=3000; sl=rng.normal(size=(M,3))*rng.uniform(.2,1.); fa=np.array([pick(n,True) for _ in range(300)]); ws=np.concatenate([np.full(M,1/M),np.full(300,1e-7/300)]); V=np.concatenate([sl,fa]); keep=abs(V[:,0])>=1/n; V=V[keep]; ws=ws[keep]
         Lam=(ws*(V**2).sum(1)).sum(); B2=16*Lam+1; num=den=0
-        for i in rng.integers(0,len(V),4000):
-            pass
         idx=np.arange(len(V)-300,len(V)); 
         for i in idx[idx<len(V)][:150]:
             j=rng.choice(len(V),60,p=ws/ws.sum())

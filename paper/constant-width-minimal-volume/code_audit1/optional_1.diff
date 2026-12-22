@@ -1,0 +1,29 @@
+--- a/main.tex
++++ b/main.tex
+@@ -657,6 +657,17 @@
+ \]
+ Since $\kappa_{n+1}/\kappa_n=e^{o(n)}$ and $r(M_{n+1})\to r_0$, the effective radius of $K$ is at least $r_0-o(1)$, uniformly in $K$, and $r(U_n)\to r_0$. \qed
+ 
++\begin{remark}\label{rem:notmin}
++\emph{In a fixed dimension $n\ge2$ the body $M_n$ is not even a local minimizer of the volume among the bodies of constant width $2$ that are invariant under all permutations of the coordinates.} Let $h$ be the support function of $M_n$, and let $\mathcal Q$ be the set of all unit vectors with positive coordinates. Since $M_n\subset\sqrt2B^n$ and $\sqrt2u\in M_n$ for $u\in\mathcal Q$, we have $h(x)=\sqrt2\,|x|$ and $h(-x)=(2-\sqrt2)\,|x|$ for all $x$ in the open cone over $\mathcal Q$. Let $\varphi\ge0$ be a smooth function on $\bS^{n-1}$ that is invariant under all permutations of the coordinates, has a compact support contained in $\mathcal Q$ and is not identically $0$. Let
++\[
++f(x)=|x|\Bigl(\varphi\Bigl(\frac x{|x|}\Bigr)-\varphi\Bigl(\frac{-x}{|x|}\Bigr)\Bigr)\quad(x\ne0),\qquad f(0)=0,\qquad h_\eps=h-\eps f .
++\]
++For small $\eps>0$ the function $h_\eps$ is convex. Indeed, in the open cones over $\mathcal Q$ and $-\mathcal Q$ the Hessian of $h$ at $x$ is the projection to $x^\perp$ times $\sqrt2/|x|$ or $(2-\sqrt2)/|x|$, the Hessian of $f$ at $x$ vanishes on $x$ and has a norm of at most $c_\varphi/|x|$, and $f$ vanishes near all other points of $\R^n\setminus\{0\}$. So $h_\eps$ is the support function of a convex body $K_\eps$. It is invariant under all permutations of the coordinates, and it has constant width $2$, because $f$ is odd. The function $f$ is a difference of two support functions, and on $\mathcal Q$ and $-\mathcal Q$ the surface area measure $S$ of $M_n$ is that of the balls with the radii $\sqrt2$ and $2-\sqrt2$. So the first variation of the volume \cite[Section~5.1]{Sch14} is
++\[
++\frac{d}{d\eps}\,|K_\eps|\,\Big|_{\eps=0}=-\int_{\bS^{n-1}}f\,dS=-\Bigl((\sqrt2)^{n-1}-(2-\sqrt2)^{n-1}\Bigr)\int_{\bS^{n-1}}\varphi(u)\,du<0 .
++\]
++\end{remark}
++
+ \section{Open problems}\label{s:open}
+ 
+ (1) \emph{The value of $r_\infty$.} We know $0.7919<r_\infty<0.8908$. By Theorem~\ref{thm:formula} every body $K$ of constant width $2$ with $\Theta(K)<r_0$ would improve the upper bound. By Theorem~\ref{thm:sym} an example with a smaller rate must have fewer symmetries than $M_n$ and $U_n$.
+@@ -665,7 +676,7 @@
+ 
+ (3) \emph{The sphere.} The value of the limit in Theorem~\ref{thm:sphere} is known only for $w=\frac\pi2$ \cite{Rad26}. For bounds see \cite{HPS26}, and \cite{Pul26} for $w=\frac{2\pi}3$ (unrefereed preprint).
+ 
+-(4) \emph{Fixed dimension.} Which bodies have the smallest volume in the two symmetric classes of Theorem~\ref{thm:sym}, if $n$ is fixed? Among the bodies that are invariant under all permutations of the coordinates $M_n$ is not a minimizer already for $n=2$, because the Reuleaux triangles with the axis $x_1=x_2$ belong to this class. In the class with the symmetries of a regular simplex $U_n$ is not a minimizer if $n\ge4$ \cite{Wan26}.
++(4) \emph{Fixed dimension.} Which bodies have the smallest volume in the two symmetric classes of Theorem~\ref{thm:sym}, if $n$ is fixed? The body $M_n$ is not a minimizer in its class if $n\ge2$ (Remark~\ref{rem:notmin}; for $n=2$ the Reuleaux triangles with the axis $x_1=x_2$ belong to this class), and $U_n$ is not a minimizer in its class if $n\ge4$ \cite{Wan26}.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

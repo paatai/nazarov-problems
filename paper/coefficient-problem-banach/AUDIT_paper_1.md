@@ -2,14 +2,15 @@ Curated by Paata Ivanisvili
 
 # First paper audit of `paper/coefficient-problem-banach` (draft 1, 11 pages)
 
-22 December 2026, PT. Work started 04:50, first version 05:35.
+22 December 2026, PT. Work started 04:50, first version saved 05:20, final version 05:28.
 
 | File | md5 | Remark |
 |---|---|---|
 | `main.tex`, audited | `d2abd1ff94f6b992b9758dc53a651364` | 480 lines; this is also the md5 in `STATUS.md`. The task text named `1b44b90d728235bd738328b63de855de`; no file with this md5 was in the folder. The version on disk was audited. |
 | `main.pdf` | `fc9ea172730bfb18fbcbda39d1251852` | the text of a fresh compilation is identical |
 | `code_audit1/fixes.diff` | see the end of the file | all findings below; tested with `patch -p1` |
-| `code_audit1/optional_ball_remark.diff` | see the end of the file | optional addition, on top of `fixes.diff`; needs a second check |
+| `code_audit1/optional_one_element.diff` | see the end of the file | optional addition 1, on top of `fixes.diff`: a stronger form of Theorems 1 and 2; needs a second check |
+| `code_audit1/optional_ball_remark.diff` | see the end of the file | optional addition 2, on top of `fixes.diff`; needs a second check |
 
 The report of the other auditor was not opened.
 
@@ -17,7 +18,7 @@ The report of the other auditor was not opened.
 
 FATAL 0, MAJOR 0, MINOR 6.
 
-Every proof was read line by line and derived again. All statements are correct as they are stated in the body of the paper. The six findings concern the abstract, one missing earlier result and two clarifications. None of them changes a proof.
+Every proof was read line by line and derived again. All statements are correct as they are stated in the body of the paper. The six findings concern the abstract, one missing earlier result and two clarifications. None of them changes a proof. In addition I propose a stronger statement that contains Theorem 1(a) and the second bound of Theorem 2 (optional addition 1 at the end).
 
 ## Findings
 
@@ -94,7 +95,7 @@ Every proof was read line by line and derived again. All statements are correct 
 | Theorem 6, Remark 4.1 | VALID; the constant $\frac12$ in (1.7) for complex $L^1$ was derived again |
 | Proposition 7 and the reduction to $z_j=0$ after it | VALID |
 | Example in Section 1.4 ($\ell^2$ with doubled coordinates, $c=2^{-1/2}$) | VALID |
-| All numbers cited from [LS], [CP], [HI] | agree with the present versions of these papers (Theorem 1.5, Question 1.4, Proposition 3.7; Theorems 1, 5, 8(a), Corollaries 4, 6, Propositions 4.2, 5.1, (1.7), Sections 1.5, 5.4, 8; Corollary 1.5, Lemma 2.2) |
+| All numbers cited from [LS], [CP], [HI] | agree with the present versions of these papers, md5 of `main.tex` `5341fdf6…`, `e8d28f9f…`, `e237bcb6…` (Theorem 1.5, Question 1.4, Proposition 3.7; Theorems 1, 5, 8(a), Corollaries 4, 6, Propositions 4.2, 5.1, (1.7), Sections 1.5, 5.4, 8; Corollary 1.5, Lemma 2.2) |
 
 The parts that `STATUS.md` lists as seldom checked (general $R$ and $\theta$, the first bound of Theorem 2, 3.1(a), Corollary 3 from Theorem 1(a), Section 3.5, Theorem 6 for real scalars, Remark 4.1) were read with special care. No objection.
 
@@ -111,14 +112,45 @@ The parts that `STATUS.md` lists as seldom checked (general $R$ and $\theta$, th
 
 - Read for this audit: Nazarov (archived author's text), Ball 1991 (arXiv), Ball's handbook chapter (author's version, §3.4 and Theorems 11, 12, 15), Lust-Piquard 1997 (last section), Kislyakov 1988 (introduction and Part II, Section 1), MathOverflow 22587, Verreault's survey, second arXiv version (§5.3: only Nazarov's theorem and applications, no word on the two questions, as the paper says), the three companion papers. Not seen: Bang 1951, de Leeuw–Katznelson–Kahane 1977, Kislyakov 1981, Davis–Garling–Tomczak-Jaegermann 1984.
 - Bibliographic data of all published entries agree with Crossref and zbMATH.
-- Searches on 22 December 2026: arXiv (15 queries), DataCite with Zenodo (8), Crossref (3), a public server for preprints of machine-assisted papers (6) and a title index of such papers, zbMATH, web (4). Newer works on plank theorems (2025 and 2026, among them a short proof of Ball's theorem and a paper on strong polarization) and the extension of the theorem of Kahane, Katznelson and de Leeuw to smoothness spaces (J. Anal. Math. 158 (2025)) do not touch the two questions or Ball's question. "As far as we know, the results are new" is justified.
+- Searches on 22 December 2026: arXiv (15 queries), DataCite with Zenodo (8), Crossref (3), a public server for preprints of machine-assisted papers (6) and a title index of such papers, zbMATH, web (5). Newer works on plank theorems (2025 and 2026, among them a short proof of Ball's theorem and a paper on strong polarization) and the extension of the theorem of Kahane, Katznelson and de Leeuw to smoothness spaces (J. Anal. Math. 158 (2025)) do not touch the two questions or Ball's question. "As far as we know, the results are new" is justified.
 - Form: compiles without warnings; all 14 entries of the bibliography are cited; author line, metadata and the one sentence in the Acknowledgments are as required; no internal words.
 
-## Optional addition (needs a second check)
+## Optional addition 1 (needs a second check): one element for all levels
 
-`code_audit1/optional_ball_remark.diff` (to be applied after `fixes.diff`) adds a remark on the other half of Ball's guess, with complete proof.
+`code_audit1/optional_one_element.diff`: a new Section 2.6 (one page) and a few lines after Theorem 2. The proof uses only Proposition 2.4 and Bessel's inequality for $F-F_n$.
+
+**Proposition.** Let $X$, $\{x_j\}$, $c$, $\gamma$ be as in Theorem 1. There are $C$ and $\kappa_1>0$ that depend only on $c$ and $\gamma$ such that for all $a_j\ge0$ with $\sum a_j^2\le1$ and all $z_j$ there is one $F\in X$ with $\|F\|\le C$,
+$$\sum\{a_j^2:\ |z_j+x_j(F)|<\lambda a_j\}\le C\exp(-2\kappa_1\lambda^{-2/\gamma})\quad(0<\lambda\le1),\qquad\sum_{a_j>0}a_j^2\exp\Bigl(\kappa_1\Bigl(\frac{a_j}{|z_j+x_j(F)|}\Bigr)^{2/\gamma}\Bigr)\le C.$$
+
+*Proof in short.* Let $G=\lim F_n$ in Proposition 2.4 (for $e^{-1/2}a_j$). If $|u_j(G)|<\frac12R^{-n}a_j'$, then $|u_j(F_n)|<R^{-n}a_j'$ or $|x_j(G-F_n)|>\frac12R^{-n}a_j'$. The first set has mass at most $\rho_n$ by (2.3). By (1.1) and (2.5) $\sum_j|x_j(G-F_n)|^2\le C_2^2R^{-2n}\rho_n^{2-\theta}$, so the second set has mass at most $4C_2^2\rho_n^{2-\theta}$. Now $R^n\le(\theta^n)^{\gamma/2}$.
+
+Why it is useful:
+
+- It contains Theorem 1(a) (look at one term of the second sum) and the second bound of Theorem 2 with the same $F$ for all $s$ (for $z_j=0$), up to constants.
+- It gives a statement without any loss for all square-summable families: for every $p<\infty$ the sum $\sum_ja_j^2(a_j/|x_j(F)|)^p$ is bounded by a constant that depends only on $c$ and $p$. The conjecture is the case $p=\infty$. For $p=2$, unit vectors in a real Hilbert space and without Bessel's inequality this is the weighted strong polarization inequality (Galicer, Ortega-Moreno, Pinasco, arXiv:2606.02567, June 2026); the diff cites it.
+- Remark 2.7 there: for a given $(a_j)$ the dual condition is needed only for $b_j$ proportional to $a_j$ on finite sets.
+- Remark 2.8 there: for finite $J$, by the separation theorem, there is a random element $F$ of bounded norm that satisfies $|z_j+x_j(F)|\ge\lambda a_j$ for every single $j$ with probability at least $1-C\exp(-\kappa_2\lambda^{-2/\gamma})$, with constants that do not depend on the number of elements of $J$. The dual condition itself says only that a random $F$ in the unit ball has $\mathbb E|x_j(F)|\ge c'a_j$ for every $j$.
+
+I did not find these statements in the literature that I read.
+
+## Optional addition 2 (needs a second check): the other half of Ball's guess
+
+`code_audit1/optional_ball_remark.diff` adds a remark after the proof of Corollary 4, with complete proof.
 
 - If the question is read literally, for every infinite sequence separately, cotype 2 is not necessary. In the $\ell^1$-sum of the spaces $\ell^\infty_n$ no infinite sequence of unit vectors has an upper 2-estimate, so the property holds trivially; but this space has no finite cotype.
 - If the norm of the functional is bounded by a constant for all finite families with $M=2$ and $\sum w_j^2\le1$, then the space has cotype $q$ for every $q>2$ (by the theorem of Maurey and Pisier).
 
-Both facts are elementary. I found neither of them in the literature that I looked at, but I did not search for them systematically.
+Both facts are elementary. I did not search for them systematically.
+
+The two optional diffs are independent of each other; each of them, and both together in either order, apply after `fixes.diff` and compile without warnings.
+
+## Files
+
+| File | md5 |
+|---|---|
+| `main.tex` at the end of the audit | d2abd1ff94f6b992b9758dc53a651364 |
+| `code_audit1/fixes.diff` | 71c89c0a07a12efa8b2c35f9ba21f278 |
+| `code_audit1/optional_one_element.diff` | d329bb9ece1ffc6b90e0902cbe70d470 |
+| `code_audit1/optional_ball_remark.diff` | 4378cf9f33b6e9e41b64bf529ee0f0ec |
+
+`code_audit1/make_fixes.py` writes the three diffs from `main.tex` and checks that every old text occurs exactly once.
