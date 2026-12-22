@@ -219,3 +219,56 @@ If $\#\mathcal Y\le L^{1+\varepsilon_2}$, then $\mathcal E\le C(\#A\,\#\mathcal 
 (ii) Now $L'/3\le|a|\le3L'$, $|\beta|\le L^{\varepsilon_2}$. Put $x_1=P_1-P$, $v_1=Y-P_1$. Then $|Q_L(v_1)|\le CL^{\varepsilon_2}L'$, $Q_L(x_1)=|z_1|^2+2a_1\beta_1-\beta_1^2=O(M_1^2L)$, and $\langle v_1,x_1\rangle_L=a\pi_{\omega_0}(x_1)+O(L^{\varepsilon_2}L)$ with
 $$\pi_{\omega_0}(x_1)=-\tfrac12a_1|\omega_\tau-\omega_0|^2+\langle z_1,\omega_0-\omega_\tau\rangle+\beta_1=O(L\delta^2+M_1L^{1/2}\delta+M_1)=O(M_1K).$$
 Since $M_1K=L^{21\varepsilon_1}\le L^{\varepsilon_2}$ and $M_1^2L\le L^{1+\varepsilon_2}\le L'$, we get $Q_L(Y-P)=O(L^{\varepsilon_2}L')$, and by (7.1) $\mathsf h(P,Y)=O(L^{\varepsilon_2})\le L^{2\varepsilon_2}$. The $y$-component of $Y-P$ is $a\omega_0+a_1\omega_\tau+z_1$ with $|a_1|+|z_1|\le3L\le9L^{-c'}|a|$. Its component orthogonal to $\omega_\tau$ is $\le3\delta|a|+2M_1L^{1/2}\le(3\delta+6M_1L^{-1/2-c'})|a|\le3.1\delta|a|$, its length is $\ge0.99|a|$, and its component along $\omega_\tau$ has the sign of $a$. As $r_Y>r_P$ and $r_Y>r_{P_1}$, $\omega_0(P,Y)$ is the negative of its direction, as for $P_1$. So $|\omega_0(P,Y)-\omega_\tau|\le4\delta$. $\square$
+
+## 8. One radius scale: planks, ladder, deletion
+
+**8.1 Grids and packets.** Fix a radius scale $L\ge L_0$ ($L_0$ is chosen in 9.3; $L_0\ge X_k^2$, $L_0\geq Z_k$) and $S_L=S_{L,j,u}$. Let $w$ be uniformly distributed in $[-L,0)^4$, $\mathcal D^w_H=\mathcal D_H+w$ ($\mathcal D_H$: the dyadic cubes of side $H$ in $\mathbb R^4$, half-open, nested). For $H\le L$ the translate is uniformly distributed modulo $H$, so
+
+(8.1) for $P,P'\in\mathbb R^4$ and $H\le L$ the probability that $P,P'$ lie in different cubes of $\mathcal D_H^w$ is $\le2|P-P'|/H$.
+
+Apply A, Proposition 4.1 to the 1-separated set $S_L-w$ (the radii stay $\ge1$) and the coefficients $a_Pr_P/(2L)$; let $A'^{(i)}_{P-w}$ be the functions obtained and $A_P^{(i)}(\omega,t)=A'^{(i)}_{P-w}(\omega,t-\pi_\omega(w))$. As $\pi_\omega(P)=\pi_\omega(P-w)+\pi_\omega(w)$, translation in $t$ by $\pi_\omega(w)$ shows that (a), (b), (c) of that proposition hold for $S_L$ and $A_P^{(i)}$ with $\mathcal D^w$ in place of $\mathcal D$, with constants independent of $w$. By (c) the functions
+$$G_P=G_P^{(i)}=\frac{a_Pr_P}{2L}\bigl(A_P^{(i-1)}-A_P^{(i)}\bigr)\varphi(t-\pi_\omega(P)),\qquad P\in S_L,\ 1\le i\le k,$$
+are packets at $P$ of order $D_i$, with fixed constants (independent of $w,L$), and $g_P^{(i)}=2LG_P^{(i)}$. By (b)
+
+(8.2) $\sum_{Q\in\mathcal D^w_{X_i}}\|\sum_{P\in S_L\cap Q}G^{(i)}_P\|_{L^2(S\times\mathbb R)}^2\le CU^{3\varepsilon}E\,\#S_L.$
+
+**8.2 The ladder.** Fix $i$. Let $H_J=L$; if $H_j>X_i$ is defined, let $H_{j-1}$ be the least power of two $\ge H_j^{1-\gamma}$ if this number is $>X_i$, and otherwise let $H_{j-1}=X_i$ be the last member; number the sequence so that the last member is $H_0=X_i$. Since $X_i\ge2^B$, $B\ge2/\gamma$, we have
+
+(8.3) $H_j^{1-\gamma}\le H_{j-1}\le H_j/2$, $1\le j\le J$; $H_0=X_i$, $H_J=L$.
+
+Put $K_j=K(H_j)$, $\delta_j=\delta(H_j)=H_j^{\varepsilon_1-1/2}$, $\Theta_j=\Theta(H_j)$. For each $j$ and $\tau\in\Theta_j$ fix a partition of $\mathbb R^4$ into $\tau$-planks of the scale $H_j$ (Section 7), with a translation vector uniformly distributed in the box; all these vectors (for all $i,j,\tau$) and $w$ are independent. $T_\tau(P)$ is the $\tau$-plank containing $P$. $Q_j(P)$ is the cube of $\mathcal D^w_{H_j}$ containing $P$ if $j<J$, and $Q_J(P)=\mathbb R^4$.
+
+*Bad planks.* For $1\le j\le J$, $\tau\in\Theta_j$ and $P\in S_L$ the plank $T_\tau(P)$ is *bad for $P$* if
+
+($\alpha$) the set $T_\tau(P)\cap Q_j(P)\cap S_L$ contains two points of distance $\ge H_j^{1-4\gamma}$,
+
+or if $j=J$ and one of the conditions ($\beta$), ($\gamma$) of Section 9 holds (they depend only on $T_\tau(P)$). This depends only on the set $T_\tau(P)\cap Q_j(P)$, not on $P$ in it. Otherwise it is *good*. Put
+$$\psi_P^{(j)}=\sum_{\tau\in\Theta_j:\,T_\tau(P)\text{ good}}\chi_\tau^2,\qquad\Psi_P^{(j)}=\prod_{l=1}^j\psi_P^{(l)},\qquad\Psi_P=\Psi_P^{(J)},\qquad\Psi_P^{(0)}=1 .$$
+These functions of $\omega$ have values in $[0,1]$. By 5.5, (8.3) and (5.2), $\Psi_P^{(j)}$ has derivatives $O(\delta_j^{-|\alpha|})$, and $\Psi_P^{(j)}G_P$ is a packet at $P$ of order $C\delta_j^{-1}$, $0\le j\le J$ (with $\delta_0^{-1}$ replaced by $D_i$ for $j=0$; note $D_i\le\delta_1^{-1}$), with constants independent of $J,L,w$ and of all translations.
+
+**Lemma 8.1 ($L^2$).** For $0\le j\le J$ let $F_Q^{(j)}=\sum_{P\in S_L\cap Q}\Psi_P^{(j)}G_P$, where $Q\in\mathcal D^w_{H_j}$ if $j<J$, and $Q=\mathbb R^4$ if $j=J$. For every value of the translations
+$$\sum_Q\|F_Q^{(j)}\|_2^2\le\sum_{Q'\in\mathcal D^w_{H_{j-1}}}\|F_{Q'}^{(j-1)}\|_2^2+\mathcal R_j,\qquad 1\le j\le J,$$
+where $\mathcal R_j\ge0$ is a random variable with expectation $\le CH_j^{-\varepsilon_1}\#S_L$.
+
+*Proof.* Write $H=H_j$, $K=K_j$, $\Theta=\Theta_j$, $G'_P=\Psi_P^{(j-1)}G_P$. For fixed $Q$ we have $F_Q^{(j)}=\sum_{\tau\in\Theta}\chi_\tau^2f_\tau$, $f_\tau=\sum_{T\text{ good}}f_T$, $f_T=\sum_{P\in S_L\cap Q\cap T}G'_P$, $T$ running over the $\tau$-planks. By the Cauchy–Schwarz inequality and $\sum\chi_\tau^2=1$, $\|F_Q^{(j)}\|^2\le\sum_\tau\|\chi_\tau f_\tau\|^2$. Next
+
+(8.4) $\|\chi_\tau f_\tau\|^2\le\sum_{T\text{ good}}\|\chi_\tau f_T\|^2+\sum'|\langle\chi_\tau G'_P,\chi_\tau G'_{P'}\rangle|$,
+
+$\sum'$ over the pairs $P,P'\in S_L\cap Q$ with $T_\tau(P)\ne T_\tau(P')$. For a good $T$ split $f_T=\sum_{Q'}f_{T,Q'}$ according to the cubes $Q'\in\mathcal D^w_{H_{j-1}}$. Two points of $S_L\cap Q\cap T$ have distance $<H^{1-4\gamma}$. So
+
+(8.5) $\|\chi_\tau f_T\|^2\le\sum_{Q'}\|\chi_\tau f_{T,Q'}\|^2+\sum''|\langle\chi_\tau G'_P,\chi_\tau G'_{P'}\rangle|$,
+
+$\sum''$ over the pairs $P,P'\in S_L\cap Q\cap T$ with $|P-P'|<H^{1-4\gamma}$ in different cubes $Q'$. Finally, for each $Q'$, with $F_{Q'}=F_{Q'}^{(j-1)}=\sum_{P\in S_L\cap Q'}G'_P$ and adding the bad planks,
+
+(8.6) $\sum_{T\text{ good}}\|\chi_\tau f_{T,Q'}\|^2\le\sum_{T}\|\chi_\tau f_{T,Q'}\|^2\le\|\chi_\tau F_{Q'}\|^2+\sum'|\langle\chi_\tau G'_P,\chi_\tau G'_{P'}\rangle|$,
+
+$\sum'$ over $P,P'\in S_L\cap Q'$ with $T_\tau(P)\ne T_\tau(P')$. (For $j<J$ the $Q'\subset Q$ form a partition of $Q$; for $j=J$ they form a partition of $\mathbb R^4$.) Since $\sum_\tau\|\chi_\tau F_{Q'}\|^2=\|F_{Q'}\|^2$, the asserted inequality holds with
+$$\mathcal R_j=\sum_{P\in S_L}\sum_{P'\in\mathcal A(P)}\sum_{\tau\in\Theta}\mathsf k_\tau(P,P')\bigl(2\cdot\mathbf 1[T_\tau(P)\ne T_\tau(P')]+\mathbf 1[|P-P'|<H^{1-4\gamma},\,Q_{j-1}(P)\ne Q_{j-1}(P')]\bigr),$$
+$\mathcal A(P)=\{P'\in S_L:P'\ne P\}$ if $j=J$, and $\mathcal A(P)=\{P'\in S_L:P'\neq P,|P'-P|\le2H\}$ if $j<J$. ($G'_P$ is a packet of order $\le C\delta^{-1}$, so $|\langle\chi_\tau G'_P,\chi_\tau G'_{P'}\rangle|\le\mathsf k_\tau(P,P')$; here $Q_{j-1}(P)$ denotes the cube of $\mathcal D^w_{H_{j-1}}$.) The numbers $\mathsf k_\tau(P,P')$ are not random. If $P,P'$ interact at $\tau$, then $|((\Delta y)_{\perp\omega_\tau}|\le K^3H^{1/2}$, $|\pi_{\omega_\tau}(\Delta)|\le K^5$, and therefore the probability of $T_\tau(P)\ne T_\tau(P')$ is at most $2K^3H^{1/2}/(M_1H^{1/2})+K^5/M_1\le3K^{-15}$. The pairs which do not interact contribute at most $C\#S_L$ times $H^{-1}$, by Lemma 5.3 (i) as in the proof of (iii). By (8.1), (8.3), for $|P-P'|<H^{1-4\gamma}$ the probability of $Q_{j-1}(P)\ne Q_{j-1}(P')$ is at most $2H^{1-4\gamma}/H^{1-\gamma}=2H^{-3\gamma}$. With Lemma 5.3 (iii) the expectation of $\mathcal R_j$ is at most
+$$C\#S_L\bigl(K^6K^{-15}+H^{-1}+K^6H^{-3\gamma}\bigr)\le CH^{-\varepsilon_1}\#S_L,$$
+since $7\varepsilon_1<3\gamma$ ($\varepsilon_1=\gamma\cdot20/(8\cdot10^4)$). $\square$
+
+**Lemma 8.2 (cost of ($\alpha$)).** For every value of the translations
+$$\sum_{P\in S_L}\sum_{j=1}^J\delta_j^2\,\#\{\tau\in\Theta_j:T_\tau(P)\text{ is bad for $P$ by }(\alpha)\}\le CX_i^{-c/2}\#S_L .$$
+
+*Proof.* Let $H=H_j$ and let $T=T_\tau(P)$ be bad by ($\alpha$): there are $P_1,P_2\in T\cap Q_j(P)\cap S_L$ with $|P_1-P_2|\ge H^{1-4\gamma}$. Then $|P_l-P|\ge\frac12H^{1-4\gamma}\ge H^{1-\eta}$ for $l=1$ or $l=2$ (as $4\gamma<\eta$), and by (7.2) $|((P_l-P)_y)_{\perp\omega_\tau}|\le2M_1H^{1/2}\le H^{1/2+\eta}$, $|\pi_{\omega_\tau}(P_l-P)|\le M_1\le H^\eta$. So $P\sim_\tau P_l$ in the sense of Lemma 6.1, with $\Theta=\Theta_j$ (which is $H^{-1/2}$-separated). If $j<J$ we apply Lemma 6.1 to $A=B=S_L\cap Q$ for each $Q\in\mathcal D^w_{H}$: $A$ has at most $2u\cdot2H\le H^{1+\eta}$ points and satisfies the density hypothesis, by (5.1) and (5.2). If $j=J$, $H=L$, then $|P_l-P|\le4L$ by (7.2), and we apply it to $A=S_L\cap Q$, $B=S_L\cap Q^*$ for the $Q\in\mathcal D^w_L$, where $Q^*$ is the concentric cube of side $9L$; again $\#B\le CuL\le L^{1+\eta}$, and the $Q^*$ have bounded overlap. In all cases $\sum_{P\in S_L}\#\{\tau\in\Theta_j:\dots\}\le CH_j^{1-c}\#S_L$. Multiply by $\delta_j^2=H_j^{2\varepsilon_1-1}$ and sum over $j$: $\sum_jH_j^{-c+2\varepsilon_1}\le CX_i^{-c/2}$ by (8.3). $\square$

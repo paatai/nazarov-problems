@@ -2,6 +2,10 @@ Curated by Paata Ivanisvili
 
 # Sketch (target large-spaces-3, N142 / N141)
 
+STATUS 22 December 2026: main result ready (constructor_A.md, MAIN_READY.txt): N141 and N142 hold up to a logarithm for every Banach space. The exact questions stay open.
+Option (2), N145 with oscillating A(j)/j, was not started.
+Files: IDEA_variational.md (idea of the proof), IDEA_sign_composition.md (attempt at a counterexample to N141, killed: iteration stays bounded).
+
 Notation: K in B_2^m symmetric convex; C-large: every a >= 0, |a|_2 <= 1, has v in C K with |v_j| >= a_j for all j.
 Affine problem for (K,z,a): u with |z_j + u_j| >= a_j for all j.
 

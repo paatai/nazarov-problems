@@ -6,6 +6,7 @@ b(y,z) = |y|^{-n-1}(|y-z|^{1-n}-|z|^{1-n}) + (n-1)K(y).K(y-z),  B = b(y,z)+b(z,y
 3. cones mu = rho^{n-1} d rho x sigma: J = int int_{|y|<1<|z|} D dmu dmu = int int G(theta.theta') dsigma dsigma',
    G(t) = int_0^oo s delta(s,t) ds; the proof of Lemma 6.2(5) gives G = (n-1) k, k = kernel of the potential of the cone.
 4. exact identity (6.3) for the plane P at distance h from x = 0: Q_0(H^n|_P) = 2(n-1) b_n^2, b_n = int (1+|y|^2)^{-(n+1)/2} dy.
+5. int_R B(e^{-s/2}theta, e^{s/2}theta') ds = 2(n-1) theta.theta' (Remark 10.3 of the report).
 Run: nice -n 10 python3 -u kernels.py
 """
 import numpy as np
@@ -80,3 +81,12 @@ for n in (2, 3):
     parts = (2 * pi if n == 2 else 4 * pi) * np.array(parts).reshape(-1, 10).sum(1)
     bn = pi ** (n / 2) * gamma(.5) / gamma((n + 1) / 2)
     print(f"4. n={n}: iterated Q_0(H^n|_P) = {parts.sum():.3f} + tail {parts[-1] / (np.e - 1):.3f},  2(n-1)b^2 = {2 * (n - 1) * bn ** 2:.3f}")
+
+for n in (2, 3, 4, 5, 6):
+    def q(t):
+        def f(s):                                              # closed form of B for p = e^{-s/2}, q = e^{s/2}, symmetric in s
+            r2 = 2 * (np.cosh(s) - t); h = (n + 1) * s / 2
+            return 2 * ((n + 1) * r2 ** ((1 - n) / 2) * np.cosh(h) - 2 * np.cosh(s) - 2 * (n - 1) * r2 ** (-(n + 1) / 2) * np.sinh(s) * np.sinh(h))
+        return gl(f, [0, .1, .3, 1, 2, 4, 7, 11, 15])
+    ts = np.array([-1, -.8, -.4, 0.0, .3, .6, .9])
+    print(f"5. n={n}: max |q(t) - 2(n-1)t| = {max(abs(q(t) - 2 * (n - 1) * t) for t in ts):.1e}")

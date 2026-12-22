@@ -109,6 +109,7 @@ For multiplicatively independent integers p, q ≥ 3 one of them is ≥ 4, so (p
 ## 6. What this means for N190
 
  * *Part (b), for every pair with log b/log a ∉ ℚ.* The question has only two possible answers: no λ ≠ 0 is null, or a dense G_δ of λ is (Corollary 3). To answer it positively for a pair one null λ is enough; to answer it negatively, positive measure for λ in one arbitrarily short interval is enough (Corollary 2).
+ * *Relation to the source.* N ⊂ N_s, because ν^λ is carried by D(λ). For Pisot pairs with log b/log a ∉ ℚ, N_s is a dense G_δ (source, Theorem 4.1); question (b) asks whether the smaller invariant G_δ set N is empty or not, and by Theorem 1 there is nothing in between.
  * *The open question of the sheet* (Pisot pairs with (1/a−2)(1/b−2) > 1 and Λ*(1/a)+Λ*(1/b) ≥ 1) is not decided for any single pair. For such a pair a recurrent set with interior exists only if the answer is "no λ" (Corollary 4).
  * *Part (a), λ = 1.* For independent integers p, q ≥ 3 the recurrent-set method (with a recurrent set whose points are mapped into its interior) cannot work at λ = 1 or at any other λ (Corollary 4); it was the natural candidate for enlarging the set of explicit pairs in (a). For a pair without null λ, on the other hand, positivity on a short interval of λ already gives λ = 1 (Corollary 2).
  * *Not claimed:* anything about λ = 1 for a specific pair; any new explicit pair in (a) or (b).

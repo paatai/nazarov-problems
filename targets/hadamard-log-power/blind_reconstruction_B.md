@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction B (level 2): lacunary series and the power of the logarithm
 
 Statements file: `targets/hadamard-log-power/blind_statements_A.md` (read at 01:02 PT, Tuesday 22 December 2026). At level 1 no other file of the folder was opened. At 03:02 PT, with the case of arbitrary measurable E still open, the level-2 hints `blind_hints.md` were opened (03:02:08 PT); they state three lemmas and the order of the argument, without proofs. So: **level 2**.
-Started 01:02 PT; first version 02:38 PT; final version 04:03 PT.
+Started 01:02 PT; first version 02:38 PT; final version 04:02 PT.
 
 ## Verdict table
 

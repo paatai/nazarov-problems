@@ -2,11 +2,13 @@ Curated by Paata Ivanisvili
 
 # AUDIT_paper_1 — paper/radial-multipliers-decoupling (draft 1)
 
-Audited: `main.tex`, md5 a697081fd1c329b58531625483691d0a (1101 lines, 23 pages), unchanged at the end of the audit. Times (PT, Tuesday 22 December 2026): started 03:32, this version 04:10.
+Audited: `main.tex`, md5 a697081fd1c329b58531625483691d0a (1101 lines, 23 pages), unchanged at the end of the audit. Times (PT, Tuesday 22 December 2026): started 03:32, first version 04:10, this version 04:25.
 
-## Verdict: ACCEPT WITH FIXES — 0 FATAL, 0 MAJOR, 8 MINOR
+## Verdict: ACCEPT WITH FIXES — 0 FATAL, 1 MAJOR (credit, not mathematics), 8 MINOR
 
-Every proof was read line by line and re-derived, including the case d = 3 (Section 6). I found no gap. The eight fixes are matters of wording, two small imprecisions in proofs, one range and one reference. They are in `code_audit1/fixes.diff` (`patch -p1` in the paper folder); all together they compile without warnings (24 pages).
+Every proof was read line by line and re-derived, including the case d = 3 (Section 6). I found no gap.
+**The one MAJOR point (F9):** Sections 3–5 follow two preprints of X. Lai much more closely than "follows the scheme of Lai" says; the statements and proofs of Propositions 3.1 (for p_♯ = p_c), 4.1 and of Section 5.2 are his with minor changes. The source is named with section numbers, so nothing false is claimed, but this should be said plainly before release.
+The eight MINOR fixes are wording, two small imprecisions in proofs, one range and one reference. All fixes are in `code_audit1/fixes.diff` (`patch -p1` in the paper folder); together they compile without warnings (24 pages).
 
 **What this verdict does not cover.** (LS)_d and (RS)_d are taken as hypotheses: I compared their statements with the two preprints, not their proofs. The proofs of the refereed inputs (Bourgain–Demeter; Heo–Nazarov–Seeger) were not re-read either. I did not open `blind_reconstruction_d3_*.md` or `AUDIT_paper_2.md`. The release condition of STATUS.md for d = 3 (second blind reconstruction) is not replaced by this audit.
 
@@ -65,10 +67,10 @@ The journal versions of [HNS1], [HNS2] were not accessible to me; page numbers r
 | Proposition 4.1 | correct | (4.5); mass bound (4.8); pointwise bound (4.9); heavy cubes; identity (4.11): the product of the mask (frequencies ≤ c_1) with φ^♯(·−w) − δ_w has no frequencies in supp φ̂; on cubes of side D² the third coordinate satisfies \|a'\| ≤ √d; powers V^{2ε_1}Aν = V^{2ε_1}E |
 | Proposition 5.1, d ≥ 4 | correct | classes; three ranges of L; the sum over R ≥ X is where d ≥ 4 is used: X^{(3−d)/2}U ≤ 1 |
 | Proposition 5.2* (both exponents) | correct | order of choices δ → k → B → L_0; V < 2μ^{p_♯} ≤ 2μ²; constants independent of μ, U and the set |
-| Theorem 1.5, summation | correct | support estimate Cμ-free with w = U^{δ/d}; (5.4) for n < 0 and n ≥ 0; sum over j by the lacunary values, over n because 1 < p < p_♯ − δ, over U because p < (1−δ)p_♯ |
+| Theorem 1.5, summation | correct | support estimate with w = U^{δ/d}; (5.4) for n < 0 and n ≥ 0; sum over j by the lacunary values, over n because 1 < p < p_♯ − δ, over U because p < (1−δ)p_♯ |
 | Remark 6.1* | correct | \|z\| − l = 𝖤 + O(𝖤²/l), 𝔼 sin(2πρ𝖤) > 0, sum c/l gives log N |
 | Lemma 6.2 | correct | area ≥ σ³/4, height ≥ σ²/4, determinant ≥ σ⁵/8 |
-| Lemma 6.3* | correct | at least H^{0.987} contacts per point; four exact contacts leave two solutions, z = 0 and z = (H/𝗊(z_1))z_1; count n_0⁴ ≤ H^{3.34} against H^{3.94}, a large margin |
+| Lemma 6.3* | correct | at least H^{0.987} contacts for each point of 𝒳_1; four exact contacts leave two solutions, z = 0 and z = (H/𝗊(z_1))z_1; count n_0⁴ ≤ H^{3.34} against H^{3.94}, a large margin |
 | Lemma 6.4* | correct | ε⁴ = H^{−0.0084} against the loss H^{−0.019} |
 | Lemma 6.5* | correct | exact phase (6.7); (6.10); 2κJ ≥ 2·10⁵ makes all tails negligible; e_P = O(H^{−κ+κ/50}) |
 | Lemmas 6.6, 6.7* | correct | factor 1 + 1/H, not a constant; a contested tile gives a pair counted in Lemma 6.3 |
@@ -81,7 +83,7 @@ The journal versions of [HNS1], [HNS2] were not accessible to me; page numbers r
 
 *Independence of d ≥ 4 from Section 6:* confirmed. For d ≥ 4 everything is proved without Section 6, so the fallback in STATUS.md works.
 
-## 5. Issues and fixes (all MINOR)
+## 5. Issues and fixes (F1–F8 MINOR, F9 MAJOR)
 
 | # | Place | Issue | Fix (exact text in the diff) |
 |---|---|---|---|
@@ -93,6 +95,7 @@ The journal versions of [HNS1], [HNS2] were not accessible to me; page numbers r
 | F6 | Section 1.4 | the best earlier local smoothing range for d ≥ 3 (Gan, He, Li, Wu, arXiv:2502.05973, Theorem 1.3) is not mentioned | half a sentence and a bibliography entry |
 | F7 | Section 1.1 | in the quotation from Roos and Seeger a reference number is left out without a mark | "[…]" |
 | F8 | Section 1.4 | "Sph(p,3) for every p > 1" read literally contradicts Theorem 1.1; for the annulus (1.1) is Lai's | "the cases d = 3, p > 1 and d ≥ 4, p ≥ 2(d−1)/(d+1) of Theorem 1.1, the corresponding cases of (1.1) for general m, …" |
+| **F9** | Section 1.5; heading of Proposition 4.1 | credit to Lai too weak, see the verdict and Section 7 | "is due to Lai, and we follow his texts closely (…). In particular, Proposition 3.1 for p_♯ = p_c is [La2, Lemmas 4.2 and 9.1], Proposition 4.1 and its proof are those of [La1, Proposition 5.1] with minor changes, and the level set estimate and the summation in Section 5 are as in [La2, Section 9]. We give complete proofs."; heading "(after [La1, Proposition 5.1])" |
 
 *Remark, no change needed:* for p_* ≤ p < p_c the second statement of Theorem 1.3 needs only (LS)_d by another argument (sheet N159, Theorem 1; claimed also in [Go]). The paper's version is correct but assumes more.
 
@@ -102,9 +105,10 @@ The journal versions of [HNS1], [HNS2] were not accessible to me; page numbers r
 
 ## 7. Credit, literature, novelty
 
-- *Credits to Lai:* compared with Sections 7–10, 12 and 13 of [La1] and the introduction of [La2]. The statement in Section 1.5 is accurate: the change of variables, the deletion operators, the chain of scales, the random translation, the lists and the comparison of groups are Lai's; the counting Lemmas 6.3 and 6.4 replace his Propositions 7.1 and 8.2 and are different. The L²-average form of Proposition 7.1(b) is as in [La1, Lemma 13.1], covered by "Sections 12 and 13".
-- *Other statements compared with the sources:* [GOPSS, Problem 10], [RS, p. 26], [GWZ, footnote 2], [Cl, Theorems 1.2, 1.4], [LRS, Theorem 1.4], [Ki1, Theorem 1.1], [Ki2, Theorem 1.2], [Go], [BGS]: all correct. Journal data of eleven entries confirmed with Crossref; [So] could not be queried (rate limit).
-- *Novelty* (22 December 2026: web, arXiv listing to 17 December, the preprint server of [La1], [La2], [Go]): no other text on Sph(p,d), on (1.1) for general m, on the critical order for the cone or on (1.3) for d ≥ 3 beyond the range of 2011. "New, as far as we know" is justified, with the wording of F8.
+- *Credits to Lai, Sections 3–5 of the paper (F9):* compared with [La1, Sections 4, 5, 11] and [La2, Sections 4, 5 (beginning), 9]. The masks, the removal from coarse to fine scales, the transference (3.5) with the same R = (100Z)^{4d+10}, the scales (4.1), the measure for each direction, the heavy cubes, the strips, identity (4.11), the choice of the scales in Proposition 5.2 and the summation in Section 5.2 are there. New in these sections: decoupling at q_* in place of (LS)_d and (RS)_d, the general exponent p_♯, and the L² step for d ≥ 4 with arbitrary coefficients, whose idea is credited to [HNS1].
+- *Credits to Lai, Section 6:* compared with [La1, Section 9 (first half), Section 10] and the statements of his Propositions 7.1 and 8.2. Section 1.5 is accurate here ("we follow Sections 9 and 10 closely"): the change of variables, the deletion operators, the chain of scales, the random translation, the lists and the comparison of groups are Lai's; the counting Lemmas 6.3 and 6.4 replace his two propositions and are different. The L²-average form of Proposition 7.1(b) is as in [La1, Lemma 13.1], covered by "Sections 12 and 13".
+- *Other statements compared with the sources:* [GOPSS, Problem 10], [RS, p. 26], [GWZ, footnote 2], [Cl, Theorems 1.2, 1.4], [LRS, Theorem 1.4], [Ki1, Theorem 1.1], [Ki2, Theorem 1.2], [Go], [BGS]: all correct. Crossref agrees with the journal data of the twelve published entries, except that it gives no pages for [LRS], no volume for [BD], and issue 1 for [So] (the paper's "no. 2" is the usual one; no change). The texts [GS], [LeS], [Mo] and [So] were not opened.
+- *Novelty* (22 December 2026: two web searches, the 40 most recent hits of an arXiv abstract search, up to 17 December, and a title search on the preprint server of [La1], [La2], [Go]): no other text on Sph(p,d), on (1.1) for general m, on the critical order for the cone or on (1.3) for d ≥ 3 beyond the range of 2011. "New, as far as we know" is justified, with the wording of F8.
 
 ## 8. House style
 

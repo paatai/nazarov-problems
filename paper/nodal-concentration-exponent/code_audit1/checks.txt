@@ -1,0 +1,30 @@
+1. modes of high order, n = 3000
+   r =    1: sum of lambda_k^2 = 1.000000000000 (should be 1), Fourier coefficients against associated Legendre functions: 3.0e-10, lambda_k <= 8^-k for all k >= 9 (k/r = 9.0)
+   r =    3: sum of lambda_k^2 = 1.000000000000 (should be 1), Fourier coefficients against associated Legendre functions: 3.3e-11, lambda_k <= 8^-k for all k >= 30 (k/r = 10.0)
+   r =   10: sum of lambda_k^2 = 1.000000000000 (should be 1), Fourier coefficients against associated Legendre functions: 5.5e-12, lambda_k <= 8^-k for all k >= 106 (k/r = 10.6)
+   r =   30: sum of lambda_k^2 = 1.000000000000 (should be 1), Fourier coefficients against associated Legendre functions: 1.4e-12, lambda_k <= 8^-k for all k >= 322 (k/r = 10.7)
+2. correlation of modes
+   n =   50: sup of n sin|d|^2/(1+|k-l|+|k+l|) = 0.630;  D tau n^(1/2)/K^(9/2): K=1: 13.841, K=2: 2.091, K=5: 0.206
+   n =  200: sup of n sin|d|^2/(1+|k-l|+|k+l|) = 0.635;  D tau n^(1/2)/K^(9/2): K=1: 14.615, K=2: 2.343, K=5: 0.291
+   n =  800: sup of n sin|d|^2/(1+|k-l|+|k+l|) = 0.636;  D tau n^(1/2)/K^(9/2): K=1: 15.005, K=2: 2.470, K=5: 0.333
+3. second-order entropy inequality, K = 1, F = indicator of {a_0^2 > q|a|^2}, q = 0.33 and 0.8 (invariant under rotations about x), s_0 = 0.01
+   n = 50: avg Pi^* Pi check, trace-normalised: |avg - I| = 2.4e-15 (all m)
+      B: |m| >= .95 n  change of the mean divided by eta, for the two F:  b=0.1: eta=0.0001 0.0315 0.0251;  b=0.5: eta=0.0028 0.0337 0.0269;  b=2: eta=0.0268 0.0357 0.0290;  b=10: eta=0.2258 0.0264 0.0238
+      B: |m| <= .1 n   change of the mean divided by eta, for the two F:  b=0.1: eta=0.0003 0.0197 0.0157;  b=0.5: eta=0.0051 0.0217 0.0173;  b=2: eta=0.0491 0.0258 0.0208;  b=10: eta=0.4140 0.0269 0.0232
+      B: random half   change of the mean divided by eta, for the two F:  b=0.1: eta=0.0011 0.0006 0.0005;  b=0.5: eta=0.0229 0.0005 0.0004;  b=2: eta=0.2187 0.0004 0.0003;  b=10: eta=1.8441 0.0001 0.0001
+   n = 200: avg Pi^* Pi check, trace-normalised: |avg - I| = 2.5e-14 (all m)
+      B: |m| >= .95 n  change of the mean divided by eta, for the two F:  b=0.1: eta=0.0001 0.0309 0.0246;  b=0.5: eta=0.0026 0.0334 0.0266;  b=2: eta=0.0247 0.0363 0.0294;  b=10: eta=0.2085 0.0280 0.0252
+      B: |m| <= .1 n   change of the mean divided by eta, for the two F:  b=0.1: eta=0.0002 0.0196 0.0156;  b=0.5: eta=0.0048 0.0215 0.0172;  b=2: eta=0.0461 0.0255 0.0206;  b=10: eta=0.3886 0.0272 0.0234
+      B: random half   change of the mean divided by eta, for the two F:  b=0.1: eta=0.0013 0.0006 0.0005;  b=0.5: eta=0.0256 0.0006 0.0005;  b=2: eta=0.2439 0.0004 0.0003;  b=10: eta=2.0569 0.0001 0.0001
+4. covariance of xi at latitude vt (b = 1), rho = 0.5, pairs y, y'
+   vt = 0.00: limit [n = 100, 400, 1600]: 0.3183 [0.3339, 0.3199, 0.3180]  0.0334 [0.0356, 0.0336, 0.0333]  -0.2100 [-0.2160, -0.2113, -0.2097]  -0.0285 [-0.0315, -0.0269, -0.0289]
+   vt = 0.30: limit [n = 100, 400, 1600]: 0.2586 [0.2607, 0.2574, 0.2587]  0.0250 [0.0242, 0.0243, 0.0250]  -0.1963 [-0.1900, -0.1940, -0.1965]  0.0302 [0.0124, 0.0289, 0.0305]
+   vt = 0.45: limit [n = 100, 400, 1600]: 0.1438 [0.1751, 0.1361, 0.1425]  0.0115 [0.0123, 0.0105, 0.0114]  -0.1313 [-0.1473, -0.1231, -0.1300]  0.0914 [0.1019, 0.0844, 0.0903]
+   vt = 0.70: limit [n = 100, 400, 1600]: 0.0000 [0.0000, 0.0000, 0.0000]  0.0000 [-0.0000, -0.0000, -0.0000]  0.0000 [-0.0000, -0.0000, -0.0000]  0.0000 [0.0000, 0.0000, 0.0000]
+5. Section 6.3: exponents
+   eps = 0.0020: rho = 0.533, dim = 2777658 <= rho^2 n+2 = 2844446, entropy/(A^2 rho n) = 0.465 (claimed <= 1), exponent 2b(dim+log(2a/eps))/(A^2 rho n) = 1.953 (claimed <= 3)
+   eps = 0.0005: rho = 0.133, dim = 177516 <= rho^2 n+2 = 177779, entropy/(A^2 rho n) = 0.491 (claimed <= 1), exponent 2b(dim+log(2a/eps))/(A^2 rho n) = 1.997 (claimed <= 3)
+
+real	1m46.463s
+user	0m22.183s
+sys	0m0.365s
