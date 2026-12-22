@@ -77,7 +77,7 @@ Let $\Delta=\sum_j\partial_j$ and $P_t=e^{-t\Delta}$. Let $\beta_1(s),\dots,\bet
 \]
 the expectation is at most $2s(1-s)\sum_j|u_j|$, so the integral is finite.
 
-\emph{Step 1: reduction} (a formula of \cite{IHV}). Let $|g|\le1$. Since $\partial_j^2=\partial_j$, $\E(f-\E f)g=\E\sum_j\partial_jf\int_0^\infty\partial_jP_tg\,dt$. Let $s=(1-e^{-t})/2$. Then $P_tg(x)=\E g(x\cdot(-1)^{\beta(s)})$ with coordinatewise signs, and changing the sign of $x_j$ replaces $\beta_j$ by $1-\beta_j$. Comparing probabilities one gets
+\emph{Step 1: reduction} (a formula of \cite{IHV}). Let $|g|\le1$. Since $\partial_j^2=\partial_j$, $\E[(f-\E f)g]=\E\sum_j\partial_jf\int_0^\infty\partial_jP_tg\,dt$. Let $s=(1-e^{-t})/2$. Then $P_tg(x)=\E g(x\cdot(-1)^{\beta(s)})$ with coordinatewise signs, and changing the sign of $x_j$ replaces $\beta_j$ by $1-\beta_j$. Comparing probabilities one gets
 \[
 \partial_jP_tg(x)=-\frac{e^{-t}}{2s(1-s)}\,\E\bigl[g(x\cdot(-1)^{\beta(s)})(\beta_j(s)-s)\bigr].
 \]
@@ -113,12 +113,7 @@ By an identity of Hurwitz \cite{Hu} the last sum is $\sum_{A\not\ni i}|A|!\prod_
 \noindent\emph{Why this counts as solved.} Both papers are unrefereed preprints (automated assistance disclosed by the authors). The proof is complete and elementary; it was checked independently twice by this project, line by line, and no gap was found (\texttt{catalog/recheck/second\_check\_N206.md}, with proofs of the identity of Hurwitz and of the statement on unimodal sequences). A public machine-checked formalization of the theorem, by a slightly different route \cite{Tom}, exists; it was rebuilt in the second check, but the status does not rest on it. No objection was found (December 2026); Fu and Gao \cite{FG} quote the result. The status should be revisited if a critique appears. The curator of this collection is a co-author of the source \cite{INV} and of \cite{ILHV,IS,DIRX,IHV}, and is not an author of \cite{Tom} or \cite{HW}.
 
 \smallskip
-\noindent\emph{Remarks.}
-\begin{itemize}
-\item[(i)] By (4), $|\nabla\Delta^{-1}(g-\E g)|\le\sqrt{\pi/2}\,\|g\|_\infty$ at every point, for real $g$. This is the dual form of the inequality; it is used for $1<p<\frac43$ on the sheet of N207.
-\item[(ii)] For fixed $n$ the same method gives a constant $c_n<\sqrt{\pi/2}$ \cite[Theorem~1.1]{Tom}.
-\item[(iii)] Not part of this problem, and open: the sharp constant for complex-valued $f$. It lies between $\sqrt{\pi/2}$ and $\pi^{3/2}/4$ \cite[Remark~5.1]{Tom}; Step~2 uses real coefficients.
-\end{itemize}
+\noindent\emph{Remarks.} (i) By (4), $|\nabla\Delta^{-1}(g-\E g)|\le\sqrt{\pi/2}\,\|g\|_\infty$ at every point, for real $g$. This is the dual form of the inequality. With $\frac\pi2$ in place of $\sqrt{\pi/2}$ it is due to \cite{BELP} and is used on the sheet of N207; the better constant improves the lower bound for $c_p$, $1<p<\frac43$, there. (ii) For fixed $n$ the method gives an explicit constant $c_n<\sqrt{\pi/2}$ \cite[Theorem~1.1]{Tom}. (iii) Not part of this problem, and open: the sharp constant for complex-valued $f$. It lies between $\sqrt{\pi/2}$ and $\pi^{3/2}/4$ \cite[Remark~5.1]{Tom}; Step~2 uses real coefficients.
 
 \section{Our progress}
 No result of our own. The problem was found already solved in the literature \cite{Tom,HW}; the contribution of this project is the two independent checks of the proof.

@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 112, PARTIALLY SOLVED: 45, UNCLEAR: 46, SOLVED: 53 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 153 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -144,7 +144,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
 | P046-Q3 | Uniqueness of rough-data ($L^p$) solutions of the critical fractal Burgers equation | PARTIALLY SOLVED | N170: answered |
 | P047-Q1 | Bernoulli-factory rate (Δ_n)^α for integer α (Zygmund case) | PARTIALLY SOLVED | N185: answered |
 | P049-Q1 | Multidimensional curvature-type criterion for \(L^2\)-boundedness of Riesz transforms | PARTIALLY SOLVED | — |
-| P058-Q1 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | PARTIALLY SOLVED | — |
+| P058-Q1 | Dimension of convolutions of arbitrary self-similar measures (correlation dimension) | PARTIALLY SOLVED | N188: answered (disproved) |
 | P058-Q2 | Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ? | PARTIALLY SOLVED | — |
 | P058-Q3 | Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case | PARTIALLY SOLVED | N190: partial |
 | P061-Q1 | Factor-of-IID chromatic number of regular trees | PARTIALLY SOLVED | — |
@@ -2554,6 +2554,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 152 catalogu
 - Attack assessment: precision=semi (the paper leaves the non-resonance hypothesis implicit); tractability in a 2-day intense effort=low; key difficulty=Shmerkin's L^q inverse theorem iterates convolutions of a single-ratio (homogeneous) structure;
   suggested angle=run Shmerkin's L^q-flattening along a common scale sequence for non-homogeneous IFSs (random-walk scenery), starting with q = 2.
 - 2026-12-21: **answered by this project for the correlation dimension: NO** (sheet N188, `targets/correlation-dimension-nonhomogeneous/AUDIT.md`; hostile audit and blind reconstruction VALID). The identity can fail under the condition of the statement (log|λ_i|/log|λ′_j| ∉ ℚ for some i, j), and also if log|λ_i|/log|λ′_j| ∉ ℚ for all i, j; in both cases already for λ = 1 and normalized Hausdorff measures on strongly separated self-similar sets. For every q > 1 the L^q identity fails for suitable weights. All examples contain an exact relation ∏λ_i^{n_i} = ∏(λ′_j)^{m_j}; for systems without such a relation the question stays open. The literature status stays PARTIALLY SOLVED. Missing above: P. Shmerkin, S. Usuki, "Markov-driven self-similar measures and non-homogeneous slicing", arXiv:2611.00962v1 (31 Oct 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1.1: the L^q identity for all q > 1, all λ ≠ 0 and arbitrary weights, for non-homogeneous systems with the open set condition and a Diophantine condition that excludes all exact relations. So the lines "Status" and "Best known results now" above are superseded for the L^q version. No source states that the identity fails (full texts of 399 arXiv works that cite the source or related papers).
+- Our progress (verified, from `problems.yaml`): N188 — answered (disproved); see [sheet](problems/N188-dimension-of-convolutions-of-arbitrary-self-simi/problem.pdf), `targets/correlation-dimension-nonhomogeneous/AUDIT.md`.
 
 ### P058-Q2: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
 - Statement: For 0 < a, b < 1/2 with log 2/log(1/a) + log 2/log(1/b) > 1 and log b/log a ∉ ℚ, is the convolution μ_a ∗ μ_b (λ = 1) of the Cantor–Lebesgue measures absolutely continuous?
