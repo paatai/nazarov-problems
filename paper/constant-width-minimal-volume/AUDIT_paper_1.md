@@ -99,7 +99,7 @@ This is a complete proof, but it needs a second check before it is used. The com
 | `check_n3.py` | Theorem 1.5(a) for n = 3: the smallest quotient Φ(K)/Φ(M₃) over 300 random bodies is 1.0596 |
 | `check_notmin.py` | the volumes in M1; the first variation in Section 5 for n = 2: difference quotients −0.2278, −0.2215, −0.2184 for ε = 0.02, 0.01, 0.005, predicted limit −0.2153 |
 
-I also looked for a body with Θ(K) < r_0, which would give r_∞ < r_0 by Theorem 1.3. For M_n the quotient Θ(M_n)ⁿ/r_0ⁿ tends to about 1.52, and small changes of M_n that keep the invariance under permutations do not bring it below 1.43 (numerical, not a proof). So nothing is added to Section 7, item (1).
+I also looked for a body with Θ(K) < r_0, which would give r_∞ < r_0 by Theorem 1.3. For M_n the quotient Θ(M_n)ⁿ/r_0ⁿ tends to about 1.52. For small changes of M_n that keep the invariance under permutations the smallest value that I found is 1.38 (numerical, not a proof). So nothing is added to Section 7, item (1).
 
 ## 8. Files
 

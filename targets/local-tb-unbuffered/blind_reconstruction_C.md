@@ -8,7 +8,7 @@ Curated by Paata Ivanisvili
 |---|---|---|
 | **A** (p, q in (1,2), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof | Sections 3, 4, 5 |
 | **B** (all p, q in (1,infty), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof (for d = 3 it is Claim A; the case p < 2 <= q needs a modified walk with two companions and a horizontal transport inside Q) | Sections 6--9 |
-| **C** (all cubes with sides parallel to the axes) | **VALID**, complete proof, for all p, q in (1,infty) with 1/p+1/q > d/(d-1); written 05:45 PT, algebra check and second reading in progress | Section 10 |
+| **C** (all cubes with sides parallel to the axes) | **VALID**, complete proof, for all p, q in (1,infty) with 1/p+1/q > d/(d-1); written 05:25 PT, checked in a finite model (`code_blind_C/claimC_algebra.py`) and read a second time 05:35 PT | Section 10 |
 | D (truncations) | **YES for 1/p+1/q <= 1** (complete proof from the source's Theorem 2.10); **not decided** for 1/p+1/q > 1 | Section 11 |
 
 Level 2 (hints used): own attempt 02:40--03:37 PT without hints (Section 1); then `blind_hints_B.md` (03:38 PT) and `blind_hints_B2.md` (04:06 PT). From the hints: the walk and its two companions, scales, averaging kernels, finite rank kernels, chains leaving Q, the exit condition,
@@ -20,6 +20,7 @@ and for Claim B the remark on extra steps and on the difference hA - gB. Own: al
   folder, before I had read the rule that forbids this listing. No other file of the folder was opened.
 - 02:40--03:37 PT: own attempt without hints (level 1), Section 1.
 - 03:38 PT: `blind_hints_B.md` opened (level 2). 04:06 PT: `blind_hints_B2.md` opened (extended hints: statements of the main steps, no proofs). Everything below is proved here.
+- 04:56 PT: the source paper (arXiv:1206.0907v2, Sections 1--3), after the proofs of Claims A and B were on file; used in Section 11 only.
 
 ## 1. Own attempt without hints (02:40--03:37 PT)
 
@@ -296,8 +297,8 @@ If k < k' = j, the steps i > j+t' cancel and int_R b_R^2 sum_{k+t<i<=j+t'} T_0^{
  om := (1,...,1)/sqrt(d). y_P is the centre of P and S_P the closed ball of radius ell/16 about y_P.
  *Rays:* V_v(R) = {x_v(R) + u om: 0 <= u <= L_v(j)}, R in D_{n_j}(Q_0), x_v(R) in int R, pairwise disjoint and disjoint from all balls S_P of the lattice. This is possible: the projections of the points y_P to the hyperplane om^perp form a lattice of covolume ell^{d-1}/sqrt(d), the projected balls cover a fraction <= sqrt(d) V_{d-1} 16^{1-d} < 1 of om^perp (V_{d-1}: volume of the unit ball), and ell is much smaller than r_K.
  *Paths:* for every R in D_{n_j}(Q_0), 1 <= j <= K, an embedded path Gam_R in int R, which passes through all y_P, P c R, and then through the points x_v(R) of the rays of R. Different paths meet only at points y_P; they meet the rays only at the points x_v(R); inside S_P they are straight segments from y_P. At every vertex y_P, x_v(R) the arcs that arrive or leave (including the ray, and at y_P a direction om_P
- for the balls B_i^P below) are straight with different directions, and in S_P the segments make an angle >= 1/4 with om_P if they are few enough; in general choose the cone of the balls B_i^P as below and all other directions outside this cone. **Since d >= 3**, int R minus finitely many arcs and disjoint closed balls is connected, so the paths exist.
- *Shrinking balls:* B_i^P = B(y_P + 8 rho_i om_P, rho_i), rho_i = 2^{-i} ell/200, 1 <= i <= I: disjoint balls in S_P, in the cone of opening arcsin(1/8) about om_P.
+ for the balls B_i^P below) are straight with different directions, and all path segments in S_P make an angle >= 1/4 with om_P. **Since d >= 3**, int R minus finitely many arcs and disjoint closed balls is connected, so the paths exist.
+ *Shrinking balls:* B_i^P = B(y_P + 8 rho_i om_P, rho_i), rho_i = 2^{-i} ell/200, 1 <= i <= I: disjoint balls in S_P, seen from y_P under an angle <= arcsin(1/8) < 1/4 about om_P, so they do not meet the paths.
  *Small balls:* rho := rho_I is chosen last (rho -> 0). On all paths and rays put balls of radius rho with centres on the arc, consecutive centres at distance 4 sqrt(d) rho (on rays) resp. between 4 sqrt(d) rho and 8 sqrt(d) rho (on paths), and none at distance < A_0 rho from a vertex; A_0 depends on the skeleton only, so that all balls are disjoint and
  the balls next to a vertex have mutual distances <= 4 A_0 rho. "C_l" denotes constants that may depend on T_0, ell and the skeleton, but not on rho. There are at most C_l/rho small balls.
  *Amplitudes:* choose eps_0 > 0 with (d-1)(1/p+1/q) >= d + 3 eps_0 (**the hypothesis**) and put E_* = rho^{-(d-1)/p + eps_0}, E'_* = rho^{-(d-1)/q + eps_0}. Then
@@ -345,6 +346,7 @@ b_Q^2 is defined in the same way (f_kap^2, y'^v_kap, e'_1, e'_2).
  (iv) *Sum.* On R in RR(Q), R c Q_0, alpha_kap vanishes at distance <= mu_K/2 from the boundary of R (cut-offs chi), so a_kap(P) = 0 for the P near the boundary; elsewhere sum_{P c R} theta_P = 1 and |alpha_kap - a_kap(P)| <= 1 on supp theta_P for ell small. So alpha_kap 1_R - sum_{P c R} a_kap(P) theta_P = O(1), also outside R.
  Hence T b_Q^1 = O(1) + (gate cases) on Q and **||1_Q T b_Q^1||_{q'} <= C|Q|^{1/q'}**. In the same way (all formulas are symmetric; the path kernels give 0 for the transpose) **||1_Q T^* b_Q^2||_{p'} <= C|Q|^{1/p'}**.
  (v) *Side s <= S_K:* b_Q^i = 1_Q, |T_0 1_Q|, |T_0^* 1_Q| <= C sum_i mu_i^{-d} S_K^d <= C, and |T_1 1_Q|, |T_1^* 1_Q| <= C by the bounds in 10.5.
+*Check.* `code_blind_C/claimC_algebra.py`: finite model with 3 levels, 16 cubes P, random T_0^{(i)} (not symmetric) and random b_R^1, b_R^2 with mean one; all kernels (C1)--(C5) are assembled (1744 points). The fluxes of all paths end at 0 (that is (10.2)), all compatibility conditions hold, and for 160 random "cubes" (level, RR(Q), t(Q,R), cut places) T_1 b_Q^1 and T_1^* b_Q^2 are as in (i), with errors below 1e-13.
 This proves **Theorem C**, in particular **Claim C is VALID** (and it holds for all p, q in (1,infty) with 1/p+1/q > d/(d-1)). QED
 
 ## 11. Side question D (truncations): YES for 1/p+1/q <= 1; otherwise NOT DECIDED

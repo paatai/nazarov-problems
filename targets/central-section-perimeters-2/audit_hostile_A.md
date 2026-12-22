@@ -14,7 +14,7 @@ Audited file: `constructor_A.md`, md5 5dd7358867eaae64d3d3e33e6ea75544. Tuesday 
 | N115 (Gardner, Problem 7.6, two bodies; Alfonseca–Nazarov–Ryabogin–Yaskin 2023, §7, Problem 4) is answered: NO | **VALID** |
 | Novelty | new as far as I can tell (Section 5) |
 
-Required fixes: none in the proof. Section 4 lists small corrections of wording, which are not needed for the validity.
+Required fixes: none. Section 4 lists short additions (each one or two lines, all specified) and corrections of wording; none of them changes a statement.
 
 *One correction of the task description, not of the file:* in Theorem 1(a) the body K₁ is **not** a body of revolution, and it cannot be one. If K₁ is a body of revolution about ℝe₃, K₂ = UK₁ ≠ K₁ and all perimeters are equal, then the perimeter function is invariant under the rotations about two different axes, so it is constant, and K₁ is a ball by Lemma 4.2 (compare K₁ with a ball) — a contradiction. The file states (a) correctly.
 
@@ -24,11 +24,11 @@ Required fixes: none in the proof. Section 4 lists small corrections of wording,
 
 *Not settled:* (1) one of the bodies is a ball (constant perimeters; N114, Problem 3 of the survey); (2) two convex bodies that are only Hausdorff-close to the ball (in C² near the ball uniqueness holds, by the earlier theorem of this project); (3) the versions in ℝⁿ, n ≥ 4, for intrinsic volumes V_i of k-dimensional central sections, i < k (Question 1 of Ryabogin–Yaskin–Zvavitch), except n = 3, k = 2, i = 1.
 
-*No conflict with known theorems.* Howard–Nazarov–Ryabogin–Zvavitch: both bodies are of revolution (or one is a ball); Lemma 4.2 proves the same for smooth bodies with a common axis. Rusu: infinitesimal statement at the ball. Yaskin: polytopes; uniqueness for polytopes is not stable under approximation. The local uniqueness in C² near the ball: the bodies here are long (in the proof), or have aspect ratio 3 (in the example). The areas of the sections of K₁ and K₂ differ, as they must (Funk).
+*No conflict with known theorems.* Howard–Nazarov–Ryabogin–Zvavitch (unpublished): C¹ star bodies of revolution; the sources report it differently (Yaskin 2010: one of the bodies is a ball; the survey of 2013 and Gardner's update: the problem in the class of C¹ star bodies of revolution). In both readings K₂ of Theorem 1(b) is outside the class. Lemma 4.2 proves the statement for smooth bodies with a common axis. Rusu: infinitesimal statement at the ball. Yaskin: polytopes; uniqueness for polytopes is not stable under approximation. The local uniqueness in C² near the ball: the bodies here are long (in the proof), or have aspect ratio 3 (in the example). The areas of the sections of K₁ and K₂ differ, as they must (Funk).
 
 ## 2. Check of the proof, line by line
 
-I recomputed every formula by hand. Result for each part:
+I recomputed every formula by hand. After that I had the text read by two further critical readers, who saw only the file itself (one: Sections 1–4, 7.3, 9.1, 10; one: Sections 4–9), with their own numerical tests. Both found no error; their remarks are included in Section 4. Result for each part:
 
 * **Section 1.** (1.1), Lemma 1.1: E_y − (E_p)' = −(Γ+Γ_tt)(Γ²+Γ_t²)^{−3/2}: correct. Γ+Γ_tt = D²Γ(θ)[θ',θ']: correct. Part (ii): correct.
 * **Lemma 2.1.** Correct; the extension of ω from {u ⊥ θ} and the expansion in Y_α(u)Y_β(θ) give a convergent series of operators Y_αRY_β.
@@ -39,7 +39,7 @@ I recomputed every formula by hand. Result for each part:
 * **Lemma 4.2.** Correct (Abel operator, Gronwall). It shows also that two bodies of revolution with a common axis and equal perimeters coincide.
 * **Lemma 5.1.** M(0,σ) = σ²N/G³. The identities E[t^{−1/2}] = E[t^{1/2}] = 0 and J_M[t^{−1/2}] = 0 for the two linear terms of K: recomputed (1−2+1; 1−6/5+1/5; 1/5−6/5+1). The Euler operator has the exponents 3/2, 5/2; the solution formula for E[b̃] = h is right, and b̃ = O(t^{3/2}). The contraction has the factor Cσ₁. For σ ≥ σ₁ it is a Volterra equation of the second kind with bounded kernel. The kernel is linear in G'', so L¹ convergence of G'' is enough in (ii).
 * **Lemma 6.1, 6.2.** κ is completely monotone, κ̂ is a Stieltjes function, 1/(λκ̂) is a Stieltjes function: correct ([SSV12, Thms 7.3 and 6.2]). κ̂(0) = 2. (6.1), (6.2) and Lemma 6.2: correct.
-* **Lemma 6.3** (named by the author as weakest). I checked (6.3)–(6.6) term by term. The point is that 𝒜_{τ₀} is applied to a function of σ whose kernel is (1+r)^{−3/2}r^{−1/2} up to an error of relative size ε, with the constants of (H1), (H2) only. The term h₃ contains the unknown b, and enters with the factor M'(σ^{−5/2}L²+σ^{−2}Lτ₀^{−1/2}); after multiplication with σ^{3/2} this is M't₀^{−1}L(t₀)², small for large t₀. The term ∫b e_t is ≤ CεM'σ^{−3/2}. So M ≤ CL(t₀)²+¼(M+t₀)·2 for large t₀ and small ε: closed. M is finite, since b is continuous on [t₀,σ₁], σ₁ < σ_*. The order of choices (t₀ from Z, C₀; then ε₀) is right, and nothing depends on σ_*. **Correct.**
+* **Lemma 6.3** (named by the author as weakest). I checked (6.3)–(6.6) term by term. The point is that 𝒜_{τ₀} is applied to a function of σ whose kernel is (1+r)^{−3/2}r^{−1/2} up to an error of relative size ε, with the constants of (H1), (H2) only. The term h₃ contains the unknown b, and enters with the factor M'(σ^{−5/2}L²+σ^{−2}Lτ₀^{−1/2}); after multiplication with σ^{3/2} this is M't₀^{−1}L(t₀)², small for large t₀. The term ∫b e_t is ≤ CεM'σ^{−3/2}. So M ≤ CL(t₀)²+½(M+t₀) for large t₀ and small ε: closed. M is finite, since b is continuous on [t₀,σ₁], σ₁ < σ_*. The order of choices (t₀ from Z, C₀; then ε₀) is right, and nothing depends on σ_*. **Correct.**
 * **Lemma 6.4.** (6.7) and W' = 6(κ̂'/κ̂)W: correct, W(0+) = 64C_W ≠ 0. If ∫b₀ = ∫b₁ = 0, then b̂_i = O(λL³), b̂_i' = O(L³), so W → 0: contradiction. So exactly one line of solutions has integral 0. This is the heart of the construction, and it is a complete proof.
 * **Section 7.** G_{c,τ} = ν+ϑv for v ≥ Z; tangent sphere; v_c = c(1+O(1/c)). N = 1−c^{−2}∫_0^v sψ > 0, G'' ≥ 0. (H1) uses c^{−2} ≤ C/(1+r) for r ≤ v_c²: correct. (H2) holds with ε = O(1/c), for all r ≥ 0. Smoothing: possible, with both moments restored by bumps inside (0,Z), where ψ_τ is bounded below; the family stays affine in τ. Γ_{c,τ,δ} is the gauge function of a sphere near the axis, so it is smooth at the poles.
 * **Lemma 8.1.** v_c ≥ c/R_c > B: correct. The map 𝖡 sends the section circle to {X₁ = x}, x = B/P, and the latitude v to the latitude at distance B/v from the axis. δn = η/Y, κ = 1/(R_cY), the length elements: correct; w_iY^{−2}√(1−x²) = x^{2i}. The relations are ∫cos^{2i}χ cos4χ dχ = 0, i = 0, 1. Correct.
@@ -68,13 +68,26 @@ I recomputed every formula by hand. Result for each part:
 2. **Sections 6–9** (`own_asymptotics.py`, own discretization of the mode-4 equation). m(A_{(1,0)}) = 0.8767, m(A_{(0,1)}) = 0.3524; v³|a| stays bounded (Lemma 6.3); A_* has one sign change at v ≈ 0.81; ∫v²A_* = −0.8105 (−8/π² = −0.8106 follows from (6.7)). Lemma 8.1: for four test functions and two values of v_♯ the relations i = 0, 1 hold up to 10^{−7}–10^{−16} relative to the integral of the absolute value, i = 2 does not hold (0.2–0.5). Lemma 9.2: for three profiles c²D_i converges to the stated limit with an error ~1/c (c = 10, 20, 40, 80); the determinant is positive for two profiles and negative for the third one.
 3. **Proposition 9.3, end to end** (`own_capsule.py`, `own_capsule_output.txt`). For long bodies with c = 5 the determinant of the two pole conditions vanishes at the profile parameter w = 0.40085. The full mode-4 operator, discretized on the sphere without any condition at the poles, becomes singular at w = 0.40024, 0.40068, 0.40083, 0.40084 for 24, 40, 60, 90 functions.
 
-## 4. Small corrections (not needed for validity)
+## 4. Short additions and corrections (none changes a statement)
 
-1. Section 11.2 says that N114 "is not affected" because the linearization at the ball is injective. Better: "Theorem 1 gives no information on N114". (Injectivity at the ball gives only local statements.)
-2. Section 13: "Known positive cases: C¹ bodies of revolution with constant perimeters": the survey of Ryabogin, Yaskin and Zvavitch and Gardner's update report the result for two C¹ star bodies of revolution. Use their wording and "as reported in".
-3. Section 13 should mention a preprint with a related method: Z. He, "What maximal section perimeters fail to determine" (7 December 2026, doi:10.5281/zenodo.24913750, unrefereed): maximal perimeters over parallel planes, bodies near the ball, a weighted circle transform and a Nash–Moser argument. The question and the bodies are different (those bodies are not symmetric).
-4. Add the remark that (a) follows from (b) (Section 2 above).
-5. The sheet text (Section 15), "Remaining": add the versions in ℝⁿ, n ≥ 4, and the case of convex bodies that are only Hausdorff-close to the ball.
+*Additions to the proof.*
+
+1. Lemma 2.2: the series for A_ω converges in the pseudodifferential operators of order 0, because Y ↦ e^{−iπΛ/2}Ye^{iπΛ/2} is continuous from C^∞ to Ψ⁰, so every seminorm of the term with Y_α is O((1+l_α)^{N}), and c_{αβ} decreases rapidly.
+2. Proposition 3.1, Step 2, continuity of the family of inverses: besides (3.4) one uses the direct estimate ‖(T_ω−T_{ω'})g‖_{k+1/2} ≤ C_kΣ_{i≤k}‖ω−ω'‖_{C^{m₀+k−i}}‖g‖_i, which follows from Lemmas 2.1 and 2.3. (‖f‖_{k+1/2} ≤ ‖f‖_{k+1} for the integer grading.)
+3. Section 10, Steps 2 and 3, "finitely many": the weight (1.2) is holomorphic in s in a complex neighbourhood of [0,1], and in τ near [−τ_*,τ_*] (numerator affine, the base of the power 3/2 a quadratic polynomial, positive on the interval). So the analytic Fredholm theorem applies on a connected neighbourhood of the closed interval.
+4. Section 10, Step 6: an axis of revolution of K₂ contains the centroid, that is the origin.
+5. Lemma 6.3, first line of the proof: if σ_* ≤ t₀, take the supremum over [0,√t₀]∩[0,√σ_*).
+6. Section 9: "c large" includes ϑc < 1, v_c > Z, supp χ₀ ⊂ [0,v_c+1) and supp φ ⊂ [0,B/(v_c+1)).
+7. Section 7.3: "by at most δ in L¹" should be "by O_c(δ) in L¹".
+8. Remark: (a) follows from (b) (end of Section 2 above).
+
+*Wording, numbers, literature.*
+
+9. Section 11.2 says that N114 "is not affected" because the linearization at the ball is injective. Better: "Theorem 1 gives no information on N114" (injectivity at the ball has only local consequences).
+10. Section 12: m(A_{(1,0)}) = 0.8767 (not 0.8762), ∫v²A_* = −0.8106 (not −0.814). Not used in the proof.
+11. Section 13: report the theorem of Howard, Nazarov, Ryabogin and Zvavitch as in Section 1 above, with "as reported in".
+12. Section 13 should mention a preprint with a related method: Z. He, "What maximal section perimeters fail to determine" (7 December 2026, doi:10.5281/zenodo.24913750, unrefereed): largest perimeters over parallel planes, bodies near the ball, a weighted circle transform and a tame right inverse. The question and the bodies are different (those bodies are not symmetric).
+13. Sheet text (Section 15), "Remaining": add the versions in ℝⁿ, n ≥ 4, and convex bodies that are only Hausdorff-close to the ball.
 
 ## 5. Literature
 

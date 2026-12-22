@@ -1,1 +1,0 @@
-cut-robust chain: largest violation (relative) over 60 random chains, all cut positions: 6.9e-15
