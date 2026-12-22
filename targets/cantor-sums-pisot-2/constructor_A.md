@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # N190(b): a zero–one law for the null scalings of C_a + λC_b, and what it says about certificates for Pisot pairs
 
 Problem N190 (F. Nazarov, Y. Peres, P. Shmerkin, arXiv:0905.3850, Section 5). Constructor A, second wave, 22 December 2026.
-Start 00:20 PT, finished 04:55 PT (Pacific time).
+Start 00:20 PT, finished 04:53 PT (Pacific time).
 
 **Status: PARTIAL.** Proved: for every pair 0 < a, b < 1/2 with log b/log a irrational, the set of λ ≠ 0 with Leb(C_a+λC_b) = 0 is either empty or a dense G_δ, and the same holds for the set of λ for which C_a+λC_b has empty interior and for the set of λ for which the natural measure ν^λ is singular (Theorem 1). Consequences: one null λ gives a dense G_δ of null λ; positive measure (or an interval) for λ in one nonempty open set gives it for every λ ≠ 0; and for every pair with one null λ, in particular for all multiplicatively independent integers p, q ≥ 3, no recurrent compact set in the sense of Moreira and Yoccoz exists, so this method cannot give intervals at any λ, including λ = 1 (Corollaries 2–4). Not claimed: a decision of the open case of (b) (Pisot pairs with (1/a−2)(1/b−2) > 1 and Λ*(1/a)+Λ*(1/b) ≥ 1) for any single pair; the numerical experiments of Section 5 prove nothing.
 
