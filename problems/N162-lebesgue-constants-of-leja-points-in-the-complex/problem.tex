@@ -27,7 +27,9 @@
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial.
 % one clause per result; see the comment at the beginning of the section "Our progress"
-(\ref{it:disc})~Polynomial growth of $\Lambda_n$ for all $\tau$-Leja sequences of every compact set between a circle and the closed disc bounded by it, for every
+(\ref{it:smooth})~Polynomial growth of $\Lambda_n$ for the Leja sequences, with any starting point, of every compact set whose outer boundary is a finite union of disjoint
+smooth Jordan curves and arcs, and for $\tau$-Leja sequences on this boundary;
+(\ref{it:disc})~polynomial growth of $\Lambda_n$ for all $\tau$-Leja sequences of every compact set between a circle and the closed disc bounded by it, for every
 $\tau\in(0,1]$ and every starting point, with an exponent that depends only on $\tau$;
 (\ref{it:rate})~$\Lambda_n\le\exp(C\sqrt n\log n)$ for every compact set with a H\"older continuous Green function, in particular for every uniformly perfect $K\subset\C$;
 (\ref{it:most})~for these sets, polynomial bounds for most of the fundamental Lagrange polynomials, which give no new bound for $\Lambda_n$;
@@ -59,7 +61,7 @@ Extend these bounds to compact sets $K\subset\C$: for Leja and $\tau$-quasi Leja
 \begin{itemize}
 \item \emph{Subexponential growth in $\C$ (solved).} Totik \cite{To}: ``It is shown that on a set of positive logarithmic capacity the Lebesgue constants associated with Leja points are subexponential. Actually, the same result is verified for the so-called $\tau$-Leja points introduced by Andrievskii and Nazarov.'' Thus $\Lambda_n^{1/n}\to1$ for every nonpolar compact $K\subset\C$; the theorem gives no rate. For $\tau=1$ and sets with piecewise $C^2$ outer boundary this is due to Taylor and Totik \cite{TT}. The $\tau$-Leja sequences are the pseudo Leja sequences of constant growth $1/\tau$ of Bia{\l}as-Cie{\.z} and Calvi \cite{BCC}; for $\tau<1$ their points may lie inside $K$.
 \item \emph{Polynomial bounds in $\C$} for Leja sequences are known in the literature only for the unit disk: for $\tau=1$ and a starting point on the circle, $\Lambda_n=O(n\log n)$ by Calvi--Phung \cite{CP}, $\Lambda_n\le2n$ by Chkifa \cite{Ch13} (see also \cite{Ch}), and $\Lambda_n\le n$ by Ouna\"ies \cite{Ou}, as conjectured by Calvi and Phung. For other point sets, Calvi and Phung \cite{CP} and Irigoyen \cite[Theorem~1.3 and Corollary~1.4]{Ir} proved polynomial bounds (in \cite{Ir}, $\Lambda_N=O(N^{1+2A/\log2})$) for the images $\Phi(\eta_0),\Phi(\eta_1),\dots$ of a Leja sequence of the closed unit disc started on the circle, where $\partial K$ is an Alper-smooth Jordan curve and $\Phi$ maps the exterior of the disc conformally onto the exterior of $K$; these points are in general not a Leja sequence of $K$.
-\item \emph{The nodal polynomials.} Let $w_n(z)=\prod_{j<n}(z-x_j)$. If the Green function of $K$ is H\"older continuous, as it is for every uniformly perfect $K$ \cite[pp.~562--563]{CT}, then for Leja sequences $\|w_n\|_K\le(\operatorname{cap}K)^n\exp(C\sqrt n\log n)$, and $|w_n|$ has two-sided bounds of the same precision where $g>1/n$ (Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr}, by an equidistribution theorem for points of small discrete energy). On the circle the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$ (Steinerberger \cite{St}).
+\item \emph{The nodal polynomials.} Let $w_n(z)=\prod_{j<n}(z-x_j)$. If the Green function of $K$ is H\"older continuous, as it is for every uniformly perfect $K$ \cite[pp.~562--563]{CT}, then for Leja sequences $\|w_n\|_K\le(\operatorname{cap}K)^n\exp(C\sqrt n\log n)$, and $|w_n|$ has two-sided bounds of the same precision where $g>1/n$ (Pritsker \cite[Theorem~2.2 and Corollary~2.3]{Pr}, by an equidistribution theorem for points of small discrete energy). On the circle the averages of $\log\|w_n\|$ over $n\le N$ are $O(\log N)$ (Steinerberger \cite{St}). On quasiconformal curves and arcs G\"otz \cite{Goe} estimates the discrepancy of Leja points.
 \item \emph{Real line, improved.} Pouchol \cite{Po} (2026) lowers the Key Lemma exponent from $9/8$ to $\gamma^\star\approx0.6304$ and localizes the separation argument, obtaining $\Lambda_n=O(n^{1+\gamma^\star})$ for finite unions of intervals (previously $O(n^{13/4})$). He also proves, for every nonpolar compact $K\subset\C$, $\limsup_{n\to\infty}\Lambda_n\sqrt{W_n(K)/n}\ge1/\sqrt2$, where $W_n(K)$ is the Chebyshev--Widom factor.
 \item \emph{What remains in the literature.} Polynomial growth of $\Lambda_n$ for uniformly perfect $K\subset\C$ that are not contained in a line, other than the disk with $\tau=1$ and a starting point on the circle; an explicit rate for general uniformly perfect $K\subset\C$; a complex substitute for the Key Lemma. For what is proved here see the next section.
 \item \emph{Most recent confirmation of openness.} Pouchol \cite{Po}: ``since our approach is grounded in the estimate \dots\ of [AN] which crucially requires $K\subset\R$, an extension to more general regular compact sets $K\subset\C$ requires significantly new ideas.''
@@ -74,6 +76,14 @@ verified (passed hostile audit and blind reconstruction) --- partial
 \textbf{Results.} Let $K\subset\C$ be compact, $\tau\in(0,1]$, let $(x_j)$ be a $\tau$-Leja sequence of $K$ with an arbitrary starting point $x_0\in K$, and
 $w_m(z)=\prod_{j<m}(z-x_j)$.
 \begin{enumerate}\renewcommand{\theenumi}{\alph{enumi}}\renewcommand{\labelenumi}{\textbf{(\theenumi)}}\setlength{\itemsep}{3pt}
+\item\label{it:smooth} \textbf{Smooth outer boundaries.} \emph{Let the outer boundary $\Gamma$ of $K$, that is, the boundary of the unbounded component of $\C\setminus K$, be a finite union
+of pairwise disjoint $C^\infty$ Jordan curves and $C^\infty$ Jordan arcs (smooth up to the end points), and let $x_j\in\Gamma$ for all $j\ge1$; for $\tau=1$ this is automatic. Then there is
+a constant $C$, depending only on $K$ and $\tau$, such that for all $n\ge1$}
+\[
+\Lambda_n\le Cn^C,\qquad\|w_n\|_K\le Cn^C(\operatorname{cap}K)^n,\qquad|w_n'(x_k)|\ge\frac{(\operatorname{cap}K)^n}{Cn^C}\quad(0\le k<n).
+\]
+Examples are ellipses and other smooth Jordan domains, finite unions of disjoint discs, smooth arcs, and finite unions of intervals and smooth curves. For $K\subset\R$ this is contained in
+\cite{AN}, with better exponents. The dependence on $\tau$ is as follows: $\|w_m\|_K\le(\operatorname{cap}K)^m(en)^{C(K)\log(e/\tau)}$ for $1\le m\le n$.
 \item\label{it:disc} \textbf{Discs, all $\tau$.} \emph{If $\{|z|=1\}\subset K\subset\{|z|\le1\}$, then $\Lambda_n\le n^{C_\tau}$ for all $n\ge2$, where $C_\tau$ depends only on
 $\tau$.} The points $x_j$ may lie in the open disc. For such $K$ we have $G(\delta)=\log(1+2\delta)$, so $\operatorname{diam}(K)\,e^{nG(\delta)}/(\tau\delta)\ge4n/\tau$ for every
 $\delta>0$. Hence for these sets, and by similarity for every compact set between a circle and the closed disc bounded by it, this is, up to the value of the exponent, the bound asked for in
@@ -100,6 +110,31 @@ circle, on arcs, on finite unions of arcs and on all uniformly perfect subsets o
 \item\label{it:key} \textbf{No Key Lemma for separated points of the plane.} \emph{For every $\tau\in(0,1]$, $A\ge0$ and $C>0$ there are points $y_0,\dots,y_q$ of the closed unit disc with mutual distances
 at least $\Delta$ and with $|y_j-y_0|\le D$ for all $j$ such that $I_\tau(y_0,\dots,y_q)>C(D/\Delta)^A$.} So a proof for general $K$ that bounds $I_\tau$, as in \cite{AN}, has to use more than the separation of the nodes.
 \end{enumerate}
+
+\textbf{Proof of (\ref{it:smooth}), main steps} (one curve, $\tau=1$, $x_0\in\Gamma$). Let $\theta\mapsto z(\theta)$ be the parametrization of $\Gamma$ in which the equilibrium measure is
+$d\theta/2\pi$. We write $U_m(\theta)=\log|w_m(z(\theta))|-m\log\operatorname{cap}K$, $M_m=\max U_m\ge0$, $\lambda=\max_{m\le n}M_m$, and regard the nodes as points on the circle of the parameters.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item[(1)] $\log|z(\theta)-z(\varphi)|-\log\operatorname{cap}K=\log|e^{i\theta}-e^{i\varphi}|+k(\theta,\varphi)$ with a smooth kernel $k$ whose mean in each variable is zero. The mean of $U_m$
+is zero, so $\int|U_m|\le C\lambda$. Since the integral operator with the kernel on the left is invertible on functions of mean zero, every smooth function $\psi$ satisfies
+$|\sum_{j<m}\psi(x_j)-m\int\psi\,d\mu|\le C\|\psi\|_{C^2}\lambda$, where $\mu$ is the equilibrium measure. On arcs one works with even functions of $\theta$, as for $[-1,1]$.
+\item[(2)] This replaces the Key Lemma: if $x$ has distance $d>0$ from the nodes, $0<a,b\le1$, $A=2\tan\frac a2$ and $B=2\tan\frac b2$, then
+\[
+\tfrac B{A+B}\,U_m(x-a)+\tfrac A{A+B}\,U_m(x+b)\ \le\ U_m(x)+C\bigl[(\lambda+1)\,ab+\log\tfrac{e}{d}\bigr].
+\]
+As in \cite{AN} one goes down in the index and moves a reference point to $x_j$ whenever $x_j$ is closer to $x$, by a fixed factor, than the reference point on the same side; this is allowed because
+$|w_j|$ is maximal at $x_j$. The singular part of the kernel is controlled by Elementary Inequality~1 of \cite{AN}. In a block of indices without a change, with references at distances $a'$, $b'$, the smooth
+part contributes at most $C(\lambda+1)a'b'$ by (1), because the weights are balanced and the terms of first order cancel; the products $a'b'$ decrease geometrically from block to block.
+\item[(3)] Hence $U_m(x_*)\le U_m(x)+C[(\lambda+1)|x-x_*|+\log\frac ed]$ for $|x-x_*|\le\frac12$. For the means $V_m$ of $U_m$ over arcs of length $r$ (with a smooth weight) this gives
+$|V_m'|\le C(\lambda+1+\frac Lr)$ and $U_m\le V_m+C(r(\lambda+1)+L)$, where $L=1+\log n+\log\frac1r$.
+\item[(4)] Let $\mathcal E_m\ge0$ be the logarithmic energy of $\sum_{j<m}\delta_{x_j}-m\mu$, smoothed at scale $r$. Since $x_m$ is a maximum point of $U_m$, $\mathcal E_{m+1}\le\mathcal E_m-2M_m+2E$ with
+$E=C(r(\lambda+1)+L)$. So the energy grows only when $M_m<E$. In that case $V_m\le E$, and with the Lipschitz bound in (3) one gets $\mathcal E_m\le Cr^{3/4}\lambda^2$, if $\lambda\ge r^{-2}\log(en)$. Therefore
+$\mathcal E_m\le C'r^{3/4}\lambda^2$ for all $m\le n$. The maximum of $V_m$ is at most $C(\mathcal E_m\log\frac e\rho)^{1/2}+C(\rho+r)\lambda$ for every $\rho\in(0,\frac18]$. For small fixed $\rho$ and $r$ this contradicts
+$\lambda\le\max_mV_m+E$. So $\lambda\le C\log(en)$.
+\item[(5)] Since $\int|U_n|\le C\lambda$, there is a point at distance at most $\frac12$ from $x_k$ where $U_n\ge-C\lambda$. So the lower bound for $|w_n'(x_k)|$ follows from (3), with the factor $z-x_k$
+left out on the right side, and from the separation $|x_i-x_k|\ge cn^{-2}$ of the nodes. Then $\|w_n/(z-x_k)\|_K\le Cn^2\|w_n\|_K$ gives the bound for $\Lambda_n$.
+\end{enumerate}
+\emph{Credit.} New as far as we can tell. The change of reference points and Elementary Inequality~1 are from \cite{AN}. New are the balanced weights together with the control of the smooth part by $\lambda$, and the
+energy argument that closes the estimate.
 
 \textbf{Proof of (\ref{it:disc}), main steps.} Let $\mathbb T=\{|z|=1\}$, let $h_x$ be harmonic measure on $\mathbb T$ seen from a point $x$ of the open disc, and let $\|\cdot\|$ be the maximum norm on $\mathbb T$.
 \begin{enumerate}\setlength{\itemsep}{2pt}
@@ -213,19 +248,21 @@ polynomial in $D/\Delta$. The ingredients are classical: the bit-reversal Leja s
 (\cite{CP}; \cite[Theorem~2.2]{Ch}), and the quotient $I_\tau$ of \cite{AN}. A second proof, with golden-ratio rotations on the circles in place of
 binary blocks, works under the Sudler-product hypothesis used above.
 
-\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$. For $K$ as in (\ref{it:rate}) it is equivalent to
-$|w_n'(x_k)|\ge n^{-C}\|w_n\|_K$ for all $n\ge2$ and $k<n$, and it implies $\|w_n\|_K\le c^nn^C$ for $n\ge2$. For general $K$ neither is known, nor is a bound $\Lambda_n\le\exp(C\log^Cn)$. A Key Lemma for mutually separated points is
+\textbf{Still open.} Polynomial growth of $\Lambda_n$ for general uniformly perfect $K\subset\mathbb C$, already if the outer boundary has corners or cusps. For $K$ as in (\ref{it:rate}) it is equivalent to
+$|w_n'(x_k)|\ge n^{-C}\|w_n\|_K$ for all $n\ge2$ and $k<n$, and it implies $\|w_n\|_K\le c^nn^C$ for $n\ge2$. For general $K$ neither is known, nor is a bound $\Lambda_n\le\exp(C\log^Cn)$. For smooth domains other than discs, $\tau$-Leja sequences ($\tau<1$)
+with points inside the outer boundary are open, too. A Key Lemma for mutually separated points is
 proved here on lines and circles and is false on the disc; it is open on two circles and on analytic curves. Restricted to the configurations generated by
 $\tau$-Leja sequences, it is open for $\tau=1$, and for $\tau<1$ with constants depending on $K$; (\ref{it:disc}) does not decide it, because the reference points in its proof are not nodes.
 \end{quote}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit records: \texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:rate}));\\
+\noindent Audit records: \texttt{targets/leja-smooth-curves/AUDIT.md} (result (\ref{it:smooth}));\\
+\texttt{targets/leja-complex-2/AUDIT.md} (results (\ref{it:disc}) and (\ref{it:rate}));\\
 \texttt{targets/leja-complex-3/AUDIT.md} (result (\ref{it:most}));\\
 \texttt{targets/leja-complex/AUDIT.md} and \texttt{paper/leja-complex/} (results (\ref{it:circ}) and (\ref{it:key})).\\
 Paper: Curated by Paata Ivanisvili, \emph{Polynomial Lebesgue constants for Leja points on circles and discs via a M\"obius transfer}
-(\texttt{paper/leja-complex/main.pdf}, 20~pp.; passed four independent paper audits). It was written before (\ref{it:disc}), (\ref{it:rate}) and (\ref{it:most}); Problem~10.4 and the second question
+(\texttt{paper/leja-complex/main.pdf}, 20~pp.; passed four independent paper audits). It was written before (\ref{it:smooth}), (\ref{it:disc}), (\ref{it:rate}) and (\ref{it:most}); Problem~10.4 and the second question
 of Problem~10.5 there are answered (positively) by (\ref{it:disc}) and its proof.
 
 \small
@@ -236,6 +273,7 @@ of Problem~10.5 there are answered (positively) by (\ref{it:disc}) and its proof
 \bibitem{Si} J.~Siciak, \emph{Degree of convergence of some sequences in the conformal mapping theory}, Colloq.\ Math.\ \textbf{16} (1967), 49--59.
 \bibitem{Pr} I.~E.~Pritsker, \emph{Equidistribution of points via energy}, Ark.\ Mat.\ \textbf{49} (2011), 149--173; arXiv:1307.6076.
 \bibitem{St} S.~Steinerberger, \emph{Polynomials with zeros on the unit circle: regularity of Leja sequences}, Mathematika \textbf{67} (2021), 553--568; arXiv:2006.10708.
+\bibitem{Goe} M.~G\"otz, \emph{On the distribution of Leja--G\'orski points}, J.\ Comput.\ Anal.\ Appl.\ \textbf{3} (2001), 223--241.
 \bibitem{CT} L.~Carleson, V.~Totik, \emph{H\"older continuity of Green's functions}, Acta Sci.\ Math.\ (Szeged) \textbf{70} (2004), 557--608.
 \bibitem{To} V.~Totik, \emph{The Lebesgue constants for Leja points are subexponential}, J.\ Approx.\ Theory \textbf{287} (2023), 105863.
 \bibitem{CP} J.-P.~Calvi, V.~M.~Phung, \emph{On the Lebesgue constant of Leja sequences for the unit disk and its applications to multivariate interpolation}, J.\ Approx.\ Theory \textbf{163} (2011), 608--622.

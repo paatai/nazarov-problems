@@ -4043,7 +4043,7 @@ problems:
   - extrapolation constants
   - uncertainty principle
   recorded: '2026-12-06 12:40 PT'
-  recorded_commit: 'aaeca029'
+  recorded_commit: 'b64431d2'
 - id: N130
   slug: one-sided-uncertainty-principle-for-decay-in-dis
   title: One-sided uncertainty principle for decay in distribution
@@ -7362,6 +7362,7 @@ problems:
   - Chebyshev polynomials
   - gap in the middle of an interval
   recorded: '2026-12-22 01:41 PT'
+  recorded_commit: 'b64431d2'
 - id: N235
   slug: uniform-l-bound-for-the-forced-constant-coeffici
   title: Uniform L^∞ bound for the forced constant-coefficient dyadic chain

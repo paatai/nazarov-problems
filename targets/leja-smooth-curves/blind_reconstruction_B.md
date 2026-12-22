@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B (level 2): Leja sequences on compact sets with smooth outer boundary (N162)
 
-Input: `blind_statements_A.md` and `blind_hints_A.md` of this folder and the common rules, nothing else of this project. Both files were opened at 01:17 PT, 22 December 2026, as the task prescribes (level 2); there was no attempt at level 1 before. The lemmas below are those of the hints; every proof is written out here.
+Input: `blind_statements_A.md` and `blind_hints_A.md` of this folder and the common rules, nothing else of this project. Both files were opened at 01:17 PT, 22 December 2026, as the task prescribes (level 2); there was no attempt at level 1 before. The lemmas below are those of the hints; every proof is written out here. Complete text: 01:28 PT; final version after a second reading, with Sections 9 and 10: 01:42 PT.
 
 ## 0. Verdicts
 
@@ -220,7 +220,7 @@ Let φ ∈ C_c^∞((−1,1)) be even, φ ≥ 0, ∫φ = 1, φ_r(t) = r^{−1}φ(
 **Lemma 11.** If 0 ≤ m ≤ n and M_m ≤ E, then 𝓔_m ≤ C_7(E^{3/4}Q^{5/4}+r⁴λ²).
 
 *Proof.* For m = 0, 𝓔_0 = 0. Let m ≥ 1. V_m ≤ M_m ≤ E and ∫V_mdμ̃ = ∫U_mdμ̃ = 0, so ∫|V_m|dx ≤ CE as in (2.3). By Lemma 8(b) V_m is Lipschitz with constant Q. Let v = ‖V_m‖_∞ = |V_m(y)|; then |V_m| ≥ v/2 on an interval of length 2min(v/2Q,π), so min(v²/2Q,πv) ≤ CE. Since r(λ+1)+L ≤ λ+1+L/r, E ≤ (C_6/C_4)Q; so in both cases v ≤ C(EQ)^{1/2}. Hence ‖V_m‖_2² ≤ v∫|V_m|dx ≤ CE^{3/2}Q^{1/2} ≤ CQ², ‖V_m‖_{H¹} ≤ C(‖V_m‖_2+Q) ≤ CQ, and
-  ‖V_m‖²_{H^{1/2}} ≤ ‖V_m‖_2‖V_m‖_{H¹} ≤ CE^{3/4}Q^{5/4}.
+  ‖V_m‖²_{H^{1/2}} ≤ C‖V_m‖_2‖V_m‖_{H¹} ≤ CE^{3/4}Q^{5/4}.
 Let f = φ_r∗σ_m ∈ X_0. By Lemmas 3 and 9, c_0‖f‖²_{H^{−1/2}} ≤ 𝓔_m = −⟨V_m+e_m,f⟩ ≤ C‖V_m+e_m‖_{H^{1/2}}‖f‖_{H^{−1/2}}. So ‖f‖_{H^{−1/2}} ≤ C‖V_m+e_m‖_{H^{1/2}} and 𝓔_m ≤ C‖V_m+e_m‖²_{H^{1/2}} ≤ C(‖V_m‖²_{H^{1/2}}+‖e_m‖²_{C¹}) ≤ C(E^{3/4}Q^{5/4}+r⁴λ²). ∎
 
 **Lemma 12.** For 0 ≤ m ≤ n and 0 < ρ ≤ 1/8, max V_m ≤ C_8[(𝓔_m log(e/ρ))^{1/2}+ρQ+r²λ].
@@ -281,3 +281,29 @@ Since e^{Cℓ(ℓ+log n)} = e^{Cℓ²}n^{Cℓ}, all three items have the form st
 2. In Lemma 6 a node on an arc can have both positions in the critical interval, on different sides of x. Then both references move at once; (3.3) remains true.
 3. For the starting point x_0 ∉ Γ item 2 needs a bound for the harmonic measure that is uniform in x_0 (density ≤ C/|z(x)−x_0|) together with (F3) for the pairs (x_0,x_j); see the proof.
 4. The constants depend on τ as displayed in Section 0.
+
+## 9. Numerical checks (evidence only; `code_blind_B/`, results in `output.txt`)
+
+Sets that are not contained in a line or a circle: an ellipse, a non-convex curve, a parabolic arc, a spiral arc, two hyperbola arcs, a disc and a parabolic arc, two ellipses. The good parameters and the capacity are computed with a spectral method (exact values 3/2 for the ellipse with semi-axes 2, 1 and 2^{−1/2} for the two hyperbola arcs are reproduced).
+
+| Quantity | Result |
+|---|---|
+| Lemma 5 (`lemma5.py`), 10^{−8} ≤ A/B ≤ 10^8 | Φ ≤ 2·10^{−16} outside the critical interval; quotient in (E2) ≤ 0.68 |
+| Lemma 6 (`leja_smooth.py`), left side minus U_m(x), divided by λab+ℓ(1+log(1/d))+D; random x, a, b, also x close to nodes | ≤ 1.6 in all runs |
+| M_n/(1+log n), 8 ≤ n ≤ 512; τ = 1, 0.5, 0.2; x_0 on Γ, in the interior, at distance 10^{−3} and 10^{−4} from Γ | ≤ 0.73 |
+| min_kU_n^{(k)}/(1+log n), same runs | ≥ −0.01 |
+| log Λ_n/log n (Λ_n on a grid), same runs | ≤ 1.06 |
+| Lemmas 3, 8(b), 10 (`energy.py`, n = 200, 0.015 ≤ r ≤ 0.12) | 𝓔_m > 0 for m ≥ 1; (𝓔_{m+1}−𝓔_m+2M_m)/(1+log(1/r)) ≤ 3.3; sup abs(V_m′)/(λ+1+L/r) ≤ 0.49 |
+| Lemma 4, trigonometric ψ on single components | quotient ≤ 0.48 |
+| Lemma 9, worst set (`lemma9_plateau.py`) | sup abs(e_m)/(r²λ) = 4.33 at r = 0.0075; limit r → 0 from Taylor's formula, computed independently: 4.30 |
+
+A first version of `energy.py` with a crude quadrature gave slightly negative values of 𝓔_m; with the exact treatment of the singular part they are positive, as they must be by Lemma 3. The constant in Lemma 9 is large for sets on which the equilibrium density is small somewhere, but it does not grow as r → 0.
+
+## 10. Literature (searched after the proofs were on file, from 01:36 PT on 22 December 2026; only the interfaces of arXiv and Crossref were used)
+
+- *Source.* V. Andrievskii, F. Nazarov (J. Approx. Theory 275 (2022), 105699; arXiv:2111.04607, p. 5): polynomial bounds for uniformly perfect K ⊂ ℝ; "it is unclear how to generalize it to the complex setting. The main obstacle is that the Key Lemma (Lemma 2) fails for complex points and we do not know a good substitute for it."
+- *General K ⊂ ℂ.* R. Taylor, V. Totik, IMA J. Numer. Anal. 30 (2010), 462–486, and V. Totik, J. Approx. Theory 287 (2023), 105863: subexponential growth of Λ_n; no polynomial bound.
+- *Unit disc.* Polynomial, partly sharp bounds: J.-P. Calvi, Phung Van Manh (2011), M. A. Chkifa (J. Approx. Theory 166 (2013), 176–200), A. Irigoyen (arXiv:1411.5527), M. Ounaïes (J. Approx. Theory 213 (2017), 70–77). For compact sets bounded by an Alper-smooth Jordan curve Irigoyen (Theorem 2, Corollary 2) treats the *images of Leja sequences of the disc* under the exterior conformal map; these are not Leja sequences of K.
+- *Most recent.* C. Pouchol, arXiv:2607.01836v2 (25 September 2026): lower bounds for all non-polar K ⊂ ℂ and better exponents for K ⊂ ℝ; at the end: "an extension to more general regular compact sets K ⊂ ℂ requires significantly new ideas."
+
+I found no polynomial bound for the Leja sequences of K themselves when K is not contained in a line or a circle. So Theorem 1 is new as far as I can tell.

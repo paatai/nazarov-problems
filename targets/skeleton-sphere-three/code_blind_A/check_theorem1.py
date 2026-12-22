@@ -1,10 +1,23 @@
 # Curated by Paata Ivanisvili
 # Theorem 1 and Theorem 2: integrate both descending separatrices of every saddle; compare the end
 # points with the two nearest points of A; build the graph G on A (one edge per saddle).
+# usage: gcc -O2 -shared -fPIC -o /tmp/separatrix.so separatrix.c -lm; python3 check_theorem1.py seed N
+import ctypes
 import sys
 from collections import Counter
 import numpy as np
-from common import critical_points, normal_form, separatrix, stereo, random_sphere, chord
+from common import critical_points, normal_form, stereo, random_sphere, chord
+
+lib = ctypes.CDLL("/tmp/separatrix.so")
+lib.endpoint.argtypes = [ctypes.c_double] * 3 + [ctypes.POINTER(ctypes.c_double), ctypes.c_int,
+                                                 ctypes.c_double, ctypes.POINTER(ctypes.c_long)]
+
+
+def end(w, g, d, sign, rtol=1e-10):
+    rr = (ctypes.c_double * 6)(*np.stack([w.real, w.imag], axis=1).ravel())
+    n = ctypes.c_long(0)
+    k = lib.endpoint(g, d.real, d.imag, rr, sign, rtol, ctypes.byref(n))
+    return None if k < 0 else k
 
 seed = int(sys.argv[1]) if len(sys.argv) > 1 else 1
 N = int(sys.argv[2]) if len(sys.argv) > 2 else 400
@@ -64,8 +77,7 @@ for name in names:
         for s in sad:
             w, g, d = normal_form(al, s)
             order = np.argsort([chord(s, x) for x in al])
-            e1, _ = separatrix(w, g, d, +1)
-            e2, _ = separatrix(w, g, d, -1)
+            e1, e2 = end(w, g, d, 1), end(w, g, d, -1)
             sadd += 1
             if e1 is None or e2 is None or {e1, e2} != {order[0], order[1]}:
                 bad += 1

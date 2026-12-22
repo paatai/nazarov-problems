@@ -56,3 +56,4 @@ N=11  A2 0.250 | square functions 3.115 2.589 | T0 testing 9.677 6.395 || sparse
    r=3: 5 cubes, min difference 0.000, cancellation error 2.2e-16
    r=4: 8 cubes, min difference 0.000, cancellation error 1.7e-16
    r=4: 13 cubes, min difference 0.000, cancellation error 1.7e-16
+   r=4: 9 cubes, min difference 0.000, cancellation error 1.1e-16
