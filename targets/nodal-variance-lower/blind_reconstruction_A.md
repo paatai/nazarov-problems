@@ -131,4 +131,35 @@ which holds for all n larger than a constant that depends only on ε.
 
 (ii) For fixed s and c, Var N(f_n) ≥ n²c²(log n)²/(Cs⁸e^{s²}log n) = c′n² log n with c′ = c²/(Cs⁸e^{s²}), for all n ≥ 2 with |D_n(s)| ≥ c log n. ∎
 
-NUMERICS_PLACEHOLDER
+## 7. Special cases, necessity of the hypotheses, sharpness
+
+**Small n and extreme s.** For n = 1 the group SO(3) acts transitively on the unit sphere of ℋ_1, so every invariant functional is constant and both sides of Theorem 1 are 0. For n = 2, u(x) = xᵀAx with tr A = 0, and for almost every u the cone xᵀAx = 0 cuts S² in two ovals; so N(f_2) = 2 almost surely and D_2 ≡ 0. For s → 0, (2.1) gives D_F(s) = O(s⁴), so the factor s⁸ in the denominator does no harm; with T(u) = (4π)^{−1}∫_{S²}H_4(u(x))dσ(x), H_4(y) = y⁴ − 6y² + 3, the limit s → 0 of Theorem 1 for w = Z_s is Var F ≥ Cov(F,T)²/Var T, that is, the variance is at least the variance of the projection to the trispectrum T. For s → ∞ the bound becomes trivial.
+
+**The hypotheses on F are needed.** (a) Homogeneity: F(u) = |u|² is invariant under rotations and under u ↦ −u, Var F(f_n) = 2(2n+1), D_F(s) = s²; the inequality of Theorem 2 is false for it for fixed s and large n. (It has a second-chaos part.) (b) Rotation invariance: F(u) = u(e)²/|u|² for fixed e is homogeneous of degree 0, Var F(f_n) ~ 1/(2n²), but 𝔼F(f_n+Z_s) − 𝔼F(f_n) ~ s²/(2n), and the inequality of Theorem 2 is false for it as well.
+
+**Sharpness (given published results).** For each fixed s the inequality of Theorem 2 is sharp up to C, and Theorem 1 with w = Z_s is even asymptotically an equality for the nodal length L(u) = length{u = 0}, which is an invariant functional.
+
+*Proof.* From e^{−s²/2}cosh(sy) = Σ_j s^{2j}H_{2j}(y)/(2j)! one gets Φ − 1 − Ψ = (s⁴/24)T + R_s with R_s orthogonal to T. By the formula for Hermite polynomials Var T = 24∫_0^1P_n⁴dt, so by Section 5 𝔼R_s² = I_n(s) − (s⁸/24)∫_0^1P_n⁴dt = O_s(1/n²). By D. Marinucci, M. Rossi, I. Wigman, Ann. Inst. Henri Poincaré Probab. Stat. 56 (2020), 374–390, Var L(f_n) = (log n)/32 + O(1) (this is due to I. Wigman, Comm. Math. Phys. 298 (2010), 787–831) and Cov(L,M_n) = (log n)/32 + O(1) for M_n = −¼(n(n+1)/2)^{1/2}(1/24)∫_{S²}H_4(f_n)dσ = −(π/24)(n(n+1)/2)^{1/2}T(f_n). Hence by (2.1)
+
+  D_L(s) = (s⁴/24)Cov(L,T) + O_s((log n)^{1/2}/n) = −(s⁴/(16√2 π))(log n)/n·(1 + O_s((log n)^{−1/2})),
+
+and D_L(s)²/I_n(s) = (1/32)log n·(1 + o_s(1)) = Var L(f_n)·(1 + o_s(1)). ∎
+
+This is a strong test of the constant s⁸/(16π²) in Theorem 2: with a smaller constant Theorem 1 would contradict the published variance of the nodal length.
+
+**The scale log n in Corollary 3(ii) is natural.** The number N^c of critical points is also an invariant functional, Var N^c(f_n) = n²log n/(27π²) + O(n²) (V. Cammarota, I. Wigman, Stochastic Process. Appl. 127 (2017), 3825–3869), and N^c is asymptotically fully correlated with T (V. Cammarota, D. Marinucci, J. Theoret. Probab. 2021, arXiv:1907.05810). The computation above then gives |D_{N^c}(s)| = (s⁴/(12√3 π²) + o_s(1))log n. For the number N of nodal components nothing of this kind is known to me, in agreement with the "not claimed" part of the statements file.
+
+## 8. Numerical checks (no part of the proofs)
+
+- `check_denominator.py`: n²∫_0^1P_n⁴ − (3/(2π²))log n = 0.3398, 0.3936, 0.4024, 0.4036 for n = 10, 10², 10³, 10⁴, so it converges; n²I_n(s) − s⁸log n/(16π²) stays bounded for s = 0.5, 1, 1.5, 2 and 2 ≤ n ≤ 20000; the largest value of I_n(s)n²/(s⁸e^{s²}log n) found for 2 ≤ n ≤ 2000, 0.05 ≤ s ≤ 26 is 0.0206 (< 1/6); max|r_n(θ)|(2n+3) sin θ ≤ 0.34 for 0 ≤ n ≤ 5000 (< 1).
+- `check_theorem1_low_degree.py` (deterministic quadrature): for n = 1 the identity 𝔼(Φ−1−Ψ)² = I(w) holds to 12 digits; for n = 2, F = (tr A³)²/(tr A²)³ and twelve shifts w, zonal and non-zonal, with |w| ≤ 3, D_F(w) computed from the definition and from (2.1) agree to 7 digits or better, 𝔼(Φ−1−Ψ)²/I(w) = 1 up to 3·10^{−6}, and D_F(w)²/(I(w)Var F) ≤ 0.001.
+- `check_nodal_length.py`: D_L(s) from the Kac–Rice formula for 2 ≤ n ≤ 10⁴ and 0.3 ≤ s ≤ 3: D_L(s)²/I_n(s) is always below (1/32)log n; its slope in log n increases to 0.0274 between n = 3000 and n = 10⁴ for s ≤ 1 (limit 1/32 = 0.03125, logarithmically slow).
+MC_PLACEHOLDER
+
+## 9. Literature
+
+- F. Nazarov, M. Sodin, *Fluctuations in the number of nodal domains*, J. Math. Phys. 61 (2020), 123302 (arXiv:2006.07730): Var N(f_n) ≥ n^σ for some σ > 0 and large n; known upper bound n^{4−σ}; predicted size n^{2+o(1)}. Corollary 3 would give much more, but only under a hypothesis on the mean D_n(s) that is not verified. No published bound on D_n(s) was found.
+- Theorem 1 is of the type of the Hammersley–Chapman–Robbins inequality (D. G. Chapman, H. Robbins, Ann. Math. Statist. 22 (1951), 581–586): Var_P F ≥ (𝔼_QF − 𝔼_PF)²/χ²(Q|P). Here Q is the average of the laws of ±g(f + w), and χ²(Q|P) = ∫cosh⟨w,gw⟩dg − 1. The additional point is that homogeneity removes the term ½∫⟨w,gw⟩²dg, which would be of order s⁴/n and would dominate. I did not find this formula in the literature.
+- ∫_0^1P_n(t)⁴dt ~ (3/(2π²))(log n)/n² is Lemma 3.2 of D. Marinucci, I. Wigman, Comm. Math. Phys. 327 (2014), 849–872 (arXiv:1209.1841). It agrees with (3.2), which is proved here with the error term O(1/n²).
+- Lower bounds for fluctuations by Cameron–Martin shifts of the level: D. Beliaev, M. McAuley, S. Muirhead, Prob. Math. Phys. 3 (2022), 105–144 (arXiv:1908.10708), for planar fields. The shifts there are close to constants, which is impossible in ℋ_n, n ≥ 1.
+- Verdict: Theorems 1, 2 and Corollary 3 appear to be new in this form; the proofs are short and use standard tools; for N(f_n) the result is conditional.
