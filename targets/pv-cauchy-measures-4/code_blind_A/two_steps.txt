@@ -6,3 +6,8 @@ Part B: alpha=0.1, nu_0(K_0)=1.  Step 1: 1000 arcs, total mass 0.0622, min mass 
         max|V| on the new arcs (half-length tau=1e-07): 50.59  (does not depend on tau)
 Step 2: coupled system solved (last change 9.1e-09); added mass near K_0 1.60e-03, near the 1000 new arcs 1.86e-03; min weights 3.8e-09, 6.9e-10
         delta=0.0002 (K_0), 0.02*tau (new arcs): max|V| on K_0 3.8e-03; on the new arcs 20.51; nu(K_0)/nu(C)=0.9384; sup_rho|V_rho| of the added measure near K_0 at 3 points 3.1e-02
+        delta=5e-05 (K_0), 0.005*tau (new arcs): max|V| on K_0 9.5e-04; on the new arcs 5.29; nu(K_0)/nu(C)=0.9384; sup_rho|V_rho| of the added measure near K_0 at 3 points 3.1e-02
+
+real	0m45.612s
+user	0m25.001s
+sys	0m3.274s

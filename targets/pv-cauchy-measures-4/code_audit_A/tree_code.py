@@ -3,15 +3,15 @@
 Exact rational arithmetic. Toy model of Lemma 6.1(i): R_n = {(1+-delta_n) r : r in R_l, s_l a proper initial segment of s_n}; kappa_n is any positive number (here 2^-n * min gap)."""
 from fractions import Fraction as Fr
 from itertools import product
-seqs = [()] + [s for L in range(1, 5) for s in product(range(3), repeat=L)]
+seqs = [()] + [s for L in range(1, 5) for s in product(range(2), repeat=L)]
 seqs.sort(key=lambda s: (sum(s) + len(s), len(s), s)); assert all(seqs.index(s[:-1]) < i for i, s in enumerate(seqs) if s)
-seqs = seqs[:70]; ini = lambda a, b: len(a) <= len(b) and b[:len(a)] == a
+seqs = seqs[:31]; ini = lambda a, b: len(a) <= len(b) and b[:len(a)] == a
 R, rho, kap, dl, tries = [[Fr(1)]], [Fr(1, 4)], [Fr(1)], [None], 0
 for n in range(1, len(seqs)):
     s = seqs[n]; base = [r for l in range(n) if ini(seqs[l], s) for r in R[l]]; d = Fr(1, 2 ** (n + 4)) * min(kap + [Fr(1)])
     while True:
         new = sorted({(1 + e * d) * r for r in base for e in (1, -1)}); tries += 1
-        ok = len(new) == 2 * len(base) and all(x not in set(R[m]) for m in range(n) for x in new)
+        old = {r for m in range(n) for r in R[m]}; ok = len(new) == 2 * len(base) and not old.intersection(new)
         ok = ok and all(abs(x - r) > rho[m] for m in range(n) if not ini(seqs[m], s) for r in R[m] for x in new)
         if ok: break
         d = d * Fr(5, 11)

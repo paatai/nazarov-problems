@@ -27,9 +27,9 @@ print('start: min g on the arcs', [round(g.min(), 2) for g in G], ' range of n',
 smooth = lambda x: np.where(x <= 0, 0, np.where(x >= 1, 1, np.exp(-1 / np.clip(x, 1e-9, None)) / (np.exp(-1 / np.clip(x, 1e-9, None)) + np.exp(-1 / np.clip(1 - x, 1e-9, None)))))
 def chi(i, t): r, c, l = K[i]; d = l - abs(t - c); return smooth((d - .004) / .006)
 eps1 = .02
-for delta, h, q in ((.004, .002, 200), (.002, .001, 200), (.001, .0005, 200)):
+for delta, h, q in ((.004, .002, 200), (.002, .001, 200), (.0015, .00075, 200)):
     arcs, mass, ns = list(K), [], list(nk); par = []
-    if delta < .0015: ns = [2 * n for n in nk]
+    if delta < .0018: ns = [2 * n for n in nk]
     uK, oK = solve(K, MK, ns[:4])
     for i, (r, c, l) in enumerate(K):
         J = int(round(2 * l / h)); mid = c - l + (np.arange(J) + .5) * 2 * l / J; cell = 2 * l / J

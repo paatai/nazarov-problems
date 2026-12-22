@@ -15,7 +15,7 @@ def stretch(r, t):
     """log rho of diag(1,...,1,t)K on the grid (axis = last coordinate)."""
     # x = rho(cos s e + sin s f) -> angle s' with tan s' = tan(s)/t;  s = angle in K for the new angle s'
     s_old = np.arctan2(t*np.sin(S), np.cos(S)); base = np.interp(s_old, S, r)
-    return base-0.5*np.log(np.sin(S)**2+(np.cos(S)/t)**2)-0.0 if False else base+np.log(1/np.sqrt(np.sin(S)**2+(np.cos(S)/t)**2))
+    return base-0.5*np.log(np.sin(S)**2+(np.cos(S)/t)**2)
 def isotropic(r, n):
     f = lambda t: mean(np.exp((n+2)*stretch(r, t))*(n*CS**2-1), n)
     t = brentq(f, 0.3, 3.0, xtol=1e-13); return stretch(r, t)
@@ -43,7 +43,7 @@ if __name__ == "__main__":
             ang = np.r_[0, np.sort(rng.uniform(0.05, np.pi/2-0.05, N-1)), np.pi/2]; rows.append((f"inscribed random meridian, {N} pieces", polygon(ang, np.ones(N+1)), 0.9))
         d = np.minimum(S, np.pi-S); e = np.abs(np.pi/2-S)
         for t in (0.5, 0.25, 0.1):
-            rows.append((f"ball with two cones, t={t}", np.where(d < t, -np.log(np.cos(np.minimum(t-d, t))*1.0), 0.0) if t < 1 else None, 0.9))
+            rows.append((f"ball with two cones, t={t}", np.where(d < t, -np.log(np.cos(np.minimum(t-d, t))), 0.0), 0.9))
             rows.append((f"ball without two caps, t={t}", np.where(d < t, np.log(np.cos(t)/np.cos(d)), 0.0), 0.9))
             rows.append((f"ball with a cylindrical belt cut, t={t}", np.where(e < t, np.log(np.cos(t)/np.cos(e)), 0.0), 0.9))
         for name, r, width in rows:

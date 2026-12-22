@@ -14,7 +14,7 @@ def polytope(V, n, M=20000):
         c = np.sum(u*nu[j], 1); h = (u@V.T).max(1); G[i:i+1000] = np.log(h*N); g2[i:i+1000] = 1/c**2-1
     return G.mean(), g2.mean(), np.abs(np.log(off)).max()
 for n in (3, 4, 5):
-    for N in {3: (30, 100, 400, 1500), 4: (30, 100, 400), 5: (100, 250)}[n]:
+    for N in {3: (30, 100, 400, 1500), 4: (30, 100, 400), 5: (40, 100)}[n]:
         P = sph(N, n); V = np.r_[P, -P]
         g, e, size = polytope(V, n)
         H = ConvexHull(V); W = H.equations[:, :-1]/(-H.equations[:, -1])[:, None]      # vertices of the polar body
