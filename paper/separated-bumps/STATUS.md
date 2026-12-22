@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 
 - Title: "The separated bump theorem: a short proof and extensions". 15 pages, `amsart`.
 - Target: `targets/separated-bumps` (problems N020, N021; sources: Nazarov–Reznikov–Volberg, arXiv:1306.2653; Cruz-Uribe–Reznikov–Volberg, Adv. Math. 255 (2014), Conjectures 1 and 2).
-- `main.tex` md5 a7862a1e95da5bbbf2bb79d873d387ab; `main.pdf` md5 c8f6c28a10607900fd10bbf0621ba37e. (Draft 1: `main.tex` b8968efc1a730bcd394b9ee5cbadf7c6.)
+- `main.tex` md5 5aabd6bdb5c04a1f14b0740294e820e6; `main.pdf` md5 e63628d0325048bedbbf3decc0e19364. (Draft 1: `main.tex` b8968efc1a730bcd394b9ee5cbadf7c6.)
 - Reports used: `constructor_A.md` c1b95b68a908ce6ef1d558b813627d87, `audit_hostile_A.md` becdc742b25967b380d0f49ee967856a, `blind_reconstruction_A.md` cb220607b2a994f38af3f341a006fb3d, `constructor_A2.md` c54cd30b39737c1a6d1086a8349626ae (audited version 3ee03e490d83e73cba629ecc74571124), `audit_hostile_A2.md` eb867d221bfc1d348ba49fdeabc42bbf.
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull boxes.
 
@@ -37,7 +37,7 @@ The strong type theorem for all Young functions and all 1 < p < ∞ is **not** n
 ## Changes from draft 1
 - Conventions: cubes with u(Q)v(Q) = 0 are omitted in the suprema of Theorems 1.5 and 1.6 (M1). M2 was already right in draft 1. Normalization at the end of Section 5 (M3). "for n = 1 and T = H" after Theorem 1.4 (M4). The false sentence M5 of the report was not in the paper.
 - Credit: weak type for Young functions (C1); general Φ (C2); X. Cen, arXiv:2611.22097, Lemma 2.3 (C3); Rahm's conjecture only for order zero (C4); the example of Section 5 is a truncated version of the one of Treil and Volberg (C5). The paragraph "What is new" is rewritten, the abstract is adapted.
-- New: Section 7.3; references [2] (Cen) and [6] (He).
+- New: Section 7.3; references [2] (Cen) and [6] (He); one sentence at the end of Section 4.3 (Theorem 1.5 also holds with the L log L form of ρ_Q; compare Remark R3 of the audit).
 
 ## Deviations from the reports, fallback
 Main proof: `constructor_A2.md`, not the two verified proofs. Those are represented by Section 6 (the shorter one). If the blind reconstruction finds a gap in Section 3.5, the paper can be reduced to Sections 2 and 6 and Lemmas 3.2, 3.3 (Theorem 1.1 for Young functions, Corollary 1.3, weak type). The packing inequality (3.7) is proved by counting heights (Lemma 3.3), not with the maximal operator of the sheet. Proposition A and example 5.4 of the first hostile audit, and the auditor's short proof of the testing inequality for Theorem 1.6, are not in the paper.

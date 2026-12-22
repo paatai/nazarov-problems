@@ -974,6 +974,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 03:06 PT'
+  recorded_commit: 'e4c971e3'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -3088,6 +3089,7 @@ problems:
   - variance asymptotics
   - Lebesgue constants
   recorded: '2026-12-22 03:06 PT'
+  recorded_commit: 'e4c971e3'
 - id: N095
   slug: exponential-concentration-of-the-number-of-nodal
   title: Exponential concentration of the number of nodal components
@@ -3175,6 +3177,7 @@ problems:
   - upper bound for the variance
   - regular Gaussian ensembles
   recorded: '2026-12-22 03:06 PT'
+  recorded_commit: 'e4c971e3'
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -7431,6 +7434,7 @@ problems:
   - long-range dependence
   - Kac–Rice formula
   recorded: '2026-12-22 03:06 PT'
+  recorded_commit: 'e4c971e3'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

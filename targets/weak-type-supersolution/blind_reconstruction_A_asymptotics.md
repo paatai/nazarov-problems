@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): leading asymptotics of the weighted weak-type constant (N027, source (b))
 
-**FINAL VERSION, 22 December 2026, @@TIME@@ PT.** Written from `blind_statements_A_asymptotics.md` alone. No other file of the target folder was opened. The proofs were written down (first complete version 02:57 PT) before the literature was searched (03:03–03:05 PT).
+**FINAL VERSION, 22 December 2026, 03:07 PT.** Written from `blind_statements_A_asymptotics.md` alone. No other file of the target folder was opened. The proofs were written down (first complete version 02:57 PT) before the literature was searched (03:03–03:08 PT).
 
 ## 0. Verdicts
 
@@ -279,7 +279,7 @@ A direct computation of the Bellman function for moderate Q was not made. It cou
 
 ## 8. Literature (searched after the proofs were written)
 
-* Order of magnitude, upper bound: A. Lerner, S. Ombrosi, C. Pérez (2009) for singular integrals; A. Osękowski, *Weighted inequalities for martingale transforms and stochastic integrals*, Mathematika (2017), Theorem 1.2, for continuous-path stochastic integrals, with a statement for Haar multipliers; absolute constants, not computed.
+* Order of magnitude, upper bound: A. Lerner, S. Ombrosi, C. Pérez (2009) for singular integrals; A. Osękowski, *Weighted inequalities for martingale transforms and stochastic integrals*, Mathematika 63 (2017), 433–450, Theorem 1.2, for continuous-path stochastic integrals, with a statement for Haar multipliers; absolute constants, not computed.
 * Lower bounds for martingale transforms: F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018), 2089–2109 (arXiv:1612.03958, arXiv:1506.04710): C(Q) ≥ cQ(log Q)^{1/3}; there the Bellman function of five variables and its domain are those of the statement. P. Ivanisvili, A. Volberg, arXiv:1711.10578, Theorem 3.2: ≥ cQ log Q with an absolute c > 0 for a sequence Q → ∞, following A. Lerner, F. Nazarov, S. Ombrosi (Hilbert transform).
 * Searches: web search on the exact constant, the leading asymptotics and best constants for A_1 weights and martingale transforms; arXiv listings. No value of the limit of C(Q)/(Q log Q), and not even its existence, was found. **Literature verdict: new as far as I can tell.** Known are the order Q log Q and the Bellman set-up.
 * No page of this project was opened or appeared in the search results.
