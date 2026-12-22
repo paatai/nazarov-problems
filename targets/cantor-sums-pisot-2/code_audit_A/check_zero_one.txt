@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 A. relations (1), (2), (3) on finite levels (exact): True
 B. g(b lam) <= g(lam) <= 2 g(b lam) and a g(lam/a) <= g(lam) <= 2 a g(lam/a): violations 0 of 60
 C. q=5 lam=3.42885: longest component (11,6): 0.7800 [18 comp., measure 3.3394]; (15,8): 0.1461 [4294 comp., measure 3.3369]; (19,11): 0.1461 [11094 comp., measure 3.3366]; (25,14): 0.1458 [820554 comp., measure 3.3365]

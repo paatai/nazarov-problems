@@ -109,7 +109,7 @@ Theorem~\ref{t:main} follows from a criterion, Theorem~\ref{t:criterion}, which 
 The first phase is studied in Section~\ref{s:first}. The second phase and the criterion are in Section~\ref{s:second}, the proof of the criterion is in Section~\ref{s:proof}. Section~\ref{s:check} contains the two cases $d=7$ and $d=10$, and Section~\ref{s:values} the proofs of Theorem~\ref{t:main} and Corollary~\ref{c:free}.
 
 \subsection{Open questions}
-(1) What is $\chif(T_d)$ for $d=5,8,9,11,12$? In numerical experiments the rule of this paper, also with more rounds and with other parameters, failed for $(d,k)=(8,4)$, $(11,5)$ and $(14,6)$. (2) Is a random $7$-regular graph asymptotically almost surely $4$-colourable? Theorem~\ref{t:main} gives less: since local rules can be applied to random regular graphs, for every $\eps>0$ a random $7$-regular graph on $n$ vertices has asymptotically almost surely a map from its vertices to $[4]$ with at most $\eps n$ monochromatic edges. (3) Is there a proof of Theorem~\ref{t:main} without a computer?
+(1) What is $\chif(T_d)$ for $d=5,8,9,11,12$? In numerical experiments the rule of this paper, also with more rounds and with other parameters, failed for degree $8$ with four colours and for degree $11$ with five colours. (2) Is a random $7$-regular graph asymptotically almost surely $4$-colourable? Theorem~\ref{t:main} gives less: since local rules can be applied to random regular graphs, for every $\eps>0$ a random $7$-regular graph on $n$ vertices has asymptotically almost surely a map from its vertices to $[4]$ with at most $\eps n$ monochromatic edges. (3) Is there a proof of Theorem~\ref{t:main} without a computer?
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -599,7 +599,7 @@ The inequalities (a) and (b) hold for both cases; see Table~\ref{tab:result}. So
 \toprule
 &$(d,q)=(7,3)$&$(d,q)=(10,4)$\\
 \midrule
-number of types with $H_\kappa(1)>0$ (of $401$)&$390$&$393$\\
+number of types with $H_\kappa(1)>0$ (out of $401$)&$390$&$393$\\
 number $K$ of time intervals&$116$&$306$\\
 largest upper bound for a quotient $(M(z,s)v_k)_\kappa/v_{k,\kappa}$ in (a)&$0.9946$&$0.9950$\\
 largest component of the vectors $v_k$&$23.2$&$47.3$\\
@@ -609,7 +609,7 @@ largest component of the vectors $v_k$&$23.2$&$47.3$\\
 
 The numbers close to $1$ in the third line are caused by the choice $\eta=0.995$ in the search for the grid. In floating point computations the spectral radius of $M(x(t),t)$ is at most about $0.945$ for $(7,3)$ and $0.973$ for $(10,4)$. The largest values occur for $t$ near $0.014$; this is the time at which most vertices of $F$ are coloured.
 
-The ancillary files contain: the thresholds (\texttt{thresholds\_7.txt}, \texttt{thresholds\_10.txt}); the program \texttt{phase1.py} for the numbers of the first phase; the grids (\texttt{grid\_7.txt}, \texttt{grid\_10.txt}); the program \texttt{certificate.cpp}, which checks (a) and (b); a second program \texttt{second\_check.py} for the same inequalities; and the outputs of all programs. The second program was written separately. It encloses the numbers of the first phase with a different library for interval arithmetic and computes its own candidates; it takes from the first program only the grids. The first program needs about one minute of computing time.
+The ancillary files contain: the thresholds (\texttt{thresholds\_7.txt}, \texttt{thresholds\_10.txt}); the program \texttt{phase1.py} for the numbers of the first phase; the grids (\texttt{grid\_7.txt}, \texttt{grid\_10.txt}); the program \texttt{certificate.cpp}, which checks (a) and (b); a second program \texttt{second\_check.py} for the same inequalities; and the outputs of all programs. The second program was written separately. It encloses the numbers of the first phase with a different library for interval arithmetic and computes its own candidates; it takes from the first program only the grids. The first program needs about one minute of computing time, the second one a few minutes.
 
 \section{The values}\label{s:values}
 

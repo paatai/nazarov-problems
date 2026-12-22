@@ -8,6 +8,7 @@ E. The arithmetic condition in the last paragraph of the proof of Corollary 4.""
 from fractions import Fraction as Fr
 import numpy as np, itertools, math
 
+print('Curated by Paata Ivanisvili')
 def digits(r,n): return [(1-r)*sum(w*r**j for j,w in enumerate(W)) for W in itertools.product((0,1),repeat=n)]
 # A: left end points; C_a at level n, C_b at level m
 ok=True

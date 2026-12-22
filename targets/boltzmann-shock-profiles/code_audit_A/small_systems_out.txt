@@ -1,5 +1,0 @@
-admissible J: 59 | (number of Maxwellians, sum of indices): count -> {(1, -1): 3, (2, 0): 56}
-admissible J with sum of indices different from 0: 3
-J not admissible: 82 | (number, sum of indices): count -> {(1, -1): 70, (1, 1): 4, (2, 0): 7, (3, -1): 1}
-two Maxwellians: 56 | dim W^u(M-)+dim W^s(M+) different from dim Lambda+1: 0
-one-dimensional manifold: connecting orbit found: 40  not found: 0

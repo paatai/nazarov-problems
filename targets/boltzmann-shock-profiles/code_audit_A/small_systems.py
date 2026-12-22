@@ -9,7 +9,7 @@
 # usage: python3 small_systems.py [number of trials]
 import sys
 import numpy as np
-from scipy.optimize import linprog
+from scipy.optimize import linprog, brentq
 from scipy.integrate import solve_ivp
 from scipy.linalg import null_space
 NTR = int(sys.argv[1]) if len(sys.argv) > 1 else 300
@@ -48,7 +48,29 @@ def rests(xi, en, J, starts=400):
         e = b*xi-k*en; w = np.exp(e-e.max()); r = j/(w@xi); out.append(np.array([np.log(r)-e.max(), b, -k]))
     return out
 
-tot, cnt, wrong, conn, fail, inad, cnti, dimbad, two = 0, {}, 0, 0, 0, 0, {}, 0, 0
+def cold(xi, en, J, R):                      # follow the solutions of the momentum equation in kappa; finds very cold Maxwellians
+    j, P, E = J; A, B = P/j, E/j; n = len(xi); out = list(R); prev = None
+    def val(b, k):
+        e = b*xi-k*en; w = np.exp(e-e.max()); return w@(xi*(xi-A)), w@(xi*(en-B)), w@xi
+    for k in np.geomspace(1e-3, 400, 1200):
+        bs = np.linspace(-1200, 1200, 24001) if k > 5 else np.linspace(-150, 150, 6001)
+        e = bs[:, None]*xi-k*en; w = np.exp(e-e.max(1, keepdims=True)); v = w@(xi*(xi-A)); cur = []
+        for i in np.nonzero(v[1:]*v[:-1] < 0)[0]:
+            b = brentq(lambda b: val(b, k)[0], bs[i], bs[i+1], xtol=1e-13); g = val(b, k)
+            if g[2]*j > 0: cur.append((b, k, g[1]))
+        if prev is not None and len(prev) == len(cur):
+            for (b0, k0, d0), (b1, k1, d1) in zip(prev, cur):
+                if d0*d1 < 0:                   # refine by bisection in kappa along the curve
+                    lo, hi = k0, k1
+                    for _ in range(80):
+                        km = (lo+hi)/2; bm = brentq(lambda b: val(b, km)[0], min(b0, b1)-1, max(b0, b1)+1, xtol=1e-14); dm = val(bm, km)[1]
+                        lo, hi = (km, hi) if dm*d0 > 0 else (lo, km)
+                    e = bm*xi-km*en; w = np.exp(e-e.max()); a = np.array([np.log(j/(w@xi))-e.max(), bm, -km])
+                    if not any(np.hypot(a[1]-q[1], a[2]-q[2]) < 1e-3*(1+np.hypot(a[1], a[2])) for q in out): out.append(a)
+        prev = cur
+    return out
+
+tot, cnt, wrong, conn, fail, inad, cnti, dimbad, two, extra = 0, {}, 0, 0, 0, 0, {}, 0, 0, 0
 for trial in range(NTR):
     n = int(rng.integers(5, 8)); xi = rng.choice([-1, 1], n, p=[.35, .65])*rng.uniform(.3, 3, n)
     if (xi > 0).all() or (xi < 0).all(): continue
@@ -60,6 +82,7 @@ for trial in range(NTR):
     adm = lp.status == 0 and lp.x[-1] > 1e-9
     R = rests(xi, en, J); neg = lambda a: int((np.linalg.eigvalsh((phi.T*(xi*np.exp(phi@a)))@phi) < 0).sum())
     s = sum((-1)**neg(a) for a in R)
+    if adm and s != 0: extra += 1; R = cold(xi, en, J, R); s = sum((-1)**neg(a) for a in R)
     if not adm: inad += 1; cnti[(len(R), s)] = cnti.get((len(R), s), 0)+1; continue
     tot += 1; cnt[(len(R), s)] = cnt.get((len(R), s), 0)+1; wrong += (s != 0)
     if len(R) != 2 or s != 0: continue
@@ -81,7 +104,7 @@ for trial in range(NTR):
         if not ok: print('not found: trial', trial, 'n', n, 'distances', res, 'eigenvalues', np.sort(ev).round(5), file=sys.stderr, flush=True)
         break
 print("admissible J:", tot, "| (number of Maxwellians, sum of indices): count ->", dict(sorted(cnt.items())))
-print("admissible J with sum of indices different from 0:", wrong)
+print("admissible J with sum of indices different from 0:", wrong, "| second search for very cold Maxwellians needed:", extra)
 print("J not admissible:", inad, "| (number, sum of indices): count ->", dict(sorted(cnti.items())))
 print("two Maxwellians:", two, "| dim W^u(M-)+dim W^s(M+) different from dim Lambda+1:", dimbad)
 print("one-dimensional manifold: connecting orbit found:", conn, " not found:", fail)

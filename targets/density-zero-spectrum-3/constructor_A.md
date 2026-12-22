@@ -23,7 +23,7 @@ Since L¹ ∩ L^∞ ⊂ L², F is an example in the sense of the question.
 | L3 | Lemma 3 (one stage) | [proved] |
 | L4 | Lemma 4 (geometry of the copies; uniform density) | [proved] |
 | T1 | Theorem 1 | [proved] |
-| N1 | Numerical illustration of the copy structure and of the uniform smallness of the tails (`code_A/check_encoding.py`) | [numerical] |
+| N1 | Numerical illustrations: copy structure and uniform tails (`code_A/check_encoding.py`); one full stage of Lemma 3 with toy parameters (`code_A/check_stage.py`) | [numerical] |
 | O1 | Indicator version; D*(spec 1_S) < 1 for some 0 < \|S\| < ∞ | [open], not touched |
 
 ## 1. Conventions
@@ -226,7 +226,7 @@ Hence |F̂_1(x_0)| ≥ ¼ for T_1 large. And |F̂(x_0)−F̂_1(x_0)| ≤ Σ_{j�
 
 **Novelty: NEW AS FAR AS WE CAN TELL.** The question appears only in [NO]. None of its 7 citing works (2017–2024) treats uniform density (checked in the first pass, 2026-12-06). The project's literature sweeps of December 2026 (`catalog/recheck/sweep2_E1.md`, `sweep3_F.md`) found nothing. Web searches on 22 December 2026 for the statement and for multi-rate pulse constructions returned only the source and textbook sampling theory. A Zenodo record of 6 December 2026 on uniform density of translational tilings at level zero is about a different question (already classified in `sweep3_F.md`). I did not search the Russian-language literature beyond the references above.
 
-**Numerical illustration (no proof depends on it).** `code_A/check_encoding.py` tests a variant with slowly varying widths, for one piece at rate λ = 40. Between T = 20 and T = 80, the largest value of the transform at distance ≥ ½ from all copies drops from 3·10^{−5} to below 10^{−9}. The bound holds uniformly for the copies m = 1, 10, 100, 1000, 10000.
+**Numerical illustration (no proof depends on it).** `code_A/check_encoding.py` tests a variant with slowly varying widths, for one piece at rate λ = 40. Between T = 20 and T = 80, the largest value of the transform at distance ≥ ½ from all copies drops from 3·10^{−5} to below 10^{−9}. The bound holds uniformly for the copies m = 1, 10, 100, 1000, 10000. `code_A/check_stage.py` runs one full stage of Lemma 3 with toy parameters (11 pieces, rates 300+20k, T = 10, 20, 40, 80). As T grows, the error in the band falls from 2.5·10^{−4} to 2·10^{−10}, relative to max|Ĝ|. The transform at distance ≥ ½ from the copies falls from 10^{−2} to 1.5·10^{−7}. The copies have the predicted shape.
 
 ## 9. Steps an auditor should attack hardest
 

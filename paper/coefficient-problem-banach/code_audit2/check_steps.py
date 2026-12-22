@@ -134,3 +134,26 @@ for n in range(1, 9):
         if abs(t) > n: continue
         l = round(-u * r / t); bad += not (abs(l) <= r and abs(l * t / r + u) < n / r)
 print("6  Proposition 7: violations", bad)
+
+# 7. Example for the optional remark (loss in one stage; X = l^2_d, tree of functionals): Bessel's inequality
+#    and the forcing step: for 1/(2 beta) <= |t| < K some child j has |z_j + xi_j t| <= 1/2.
+for R in (1.0, 1.5, 3.0):
+    beta = (2 + 8 * R ** 3) ** -0.5; K = 40.0; q = (R + .5) / (R - .5)
+    I = 0
+    while q ** (I + 1) < 2 * beta * K: I += 1
+    xi = 2 * beta * (R - .5) * q ** -np.arange(I + 1.)
+    nodes = [(-1, 0.0, 0.0)]; level = [0]
+    for depth in range(2):
+        new = []
+        for p in level:
+            for i in range(I + 1):
+                for sg in (1, -1): nodes.append((p, xi[i], -sg * R)); new.append(len(nodes) - 1)
+        level = new
+        if len(nodes) > 3000: break
+    m = len(nodes); A = np.zeros((m, m))
+    for j, (p, x, z) in enumerate(nodes):
+        A[j, j] = beta
+        if p >= 0: A[j, p] = x
+    t = np.concatenate([np.exp(np.linspace(log(1 / (2 * beta)), log(K * .999999), 20001)) * s for s in (1, -1)])
+    d = np.min([np.minimum(abs(-R + x * t), abs(R + x * t)) for x in xi], axis=0).max()
+    print("7  R =", R, " nodes", m, " |A| =", round(np.linalg.norm(A, 2), 4), " min row norm / beta", round(np.linalg.norm(A, axis=1).min() / beta, 4), " largest min_j |z_j+xi_j t|", round(d, 6))

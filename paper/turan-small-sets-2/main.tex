@@ -347,24 +347,33 @@ Let $M\subset I$ be an interval of positive length such that both components of 
 with an absolute constant $C$. Indeed, it suffices to bound $|P(s)|$ for $s\in M$. Let $w=2|M|$ and $N=65n$, so that $\eps=\frac8{65}$ and $W\subset I$. The points of $A_w(s)$ have distance at least $\frac34w-|M|=\frac12|M|>2\eps w$ from $M$, so \eqref{eq:outer} holds for $X=E$, and Lemma~\ref{lem:window} gives the claim. This is the inequality of \cite{Iv2} for exceptional sets in the middle of $I$; there it is stated with the factor $n$ in place of $n^{1/2}$.
 \end{remark}
 
-\subsection{Proof of Theorem~\ref{thm:nbhd}}
-Let $N=\lceil16nr/\delta\rceil$ and $\eps=8n/N$. Since $\delta\le r$, we have $N\ge16n$ and $\eps\le\frac\delta{2r}$. Let $s$ be the point from Lemma~\ref{lem:ends}.
+\subsection{A local form of Theorem~\ref{thm:nbhd}}
+\begin{proposition}\label{prop:local}
+There is an absolute constant $C$ with the following property. Let $n\ge1$, $P\in\cE_n$, $s\in\R$ and $0<\delta\le\rho$, let $V=[s-\rho,s+\rho]$, and let $X\subset\R$ be measurable with $|X_\delta\cap V|\le\frac\rho{32}$. Then
+\begin{equation}\label{eq:local}
+|P(s)|\ \le\ C\Bigl(\frac{n\rho}\delta\Bigr)^{1/2}e^{C\,n|X\cap V|/\delta}\,\nrm P{V\setminus X}.
+\end{equation}
+\end{proposition}
 
-\emph{Choice of the window.} For $w\in[\frac r2,r]$ let $A_w(s)$ be as in Lemma~\ref{lem:window}. For fixed $y\in\R$, the set of all $w$ with $y\in A_w(s)$ is contained in $[|y-s|,\frac43|y-s|]$; it is empty if $|y-s|>r$. So
-\[
-\int_{r/2}^r|E_\delta\cap A_w(s)|\dd w\le\int_{E_\delta\cap[s-r,s+r]}\frac{|y-s|}3\dd y\le\frac r3|E_\delta|\le\frac{r^2}{96},
-\]
-and there is $w\in[\frac r2,r]$ with $|E_\delta\cap A_w(s)|\le\frac r{48}\le\frac w{24}\le\frac w{16}$. Since $2\eps w\le2\eps r\le\delta$, we have $E_{2\eps w}\subset E_\delta$, and \eqref{eq:outer} holds for $X=E$. The window $W=[s-w,s+w]$ is contained in $I$, because $w\le r$ and $s\in[r,1-r]$.
+\begin{proof}
+Let $N=\lceil16n\rho/\delta\rceil$ and $\eps=8n/N$. Since $\delta\le\rho$, we have $N\ge16n$ and $\eps\le\frac\delta{2\rho}$.
 
-\emph{Conclusion.} By Lemma~\ref{lem:window}, $|P(s)|\le(128N)^{1/2}\beta^{8+16N|E|/w}\nrm P{I\setminus E}$. Since $w\ge\frac r2$, $N\le16nr/\delta+1$ and $|E|\le|E_\delta|\le\frac r{32}$,
+\emph{Choice of the window.} For $w\in[\frac\rho2,\rho]$ let $A_w(s)$ be as in Lemma~\ref{lem:window}; so $A_w(s)\subset V$. For fixed $y\in\R$, the set of all $w$ with $y\in A_w(s)$ is contained in $[|y-s|,\frac43|y-s|]$. So
 \[
-\frac{16N|E|}w\le\frac{32N|E|}r\le\frac{512\,n|E|}\delta+\frac{32|E|}r\le\frac{512\,n|E|}\delta+1 ,
+\int_{\rho/2}^\rho|X_\delta\cap A_w(s)|\dd w\le\int_{X_\delta\cap V}\frac{|y-s|}3\dd y\le\frac\rho3|X_\delta\cap V|\le\frac{\rho^2}{96},
 \]
-and $128N\le128\cdot17\,nr/\delta$, because $nr/\delta\ge1$. With Lemma~\ref{lem:ends},
+and there is $w\in[\frac\rho2,\rho]$ with $|X_\delta\cap A_w(s)|\le\frac\rho{48}\le\frac w{24}\le\frac w{16}$. Since $2\eps w\le2\eps\rho\le\delta$, we have $X_{2\eps w}\subset X_\delta$, and \eqref{eq:outer} holds.
+
+\emph{Conclusion.} The window $W=[s-w,s+w]$ is contained in $V$. By Lemma~\ref{lem:window}, $|P(s)|\le(128N)^{1/2}\beta^{8+16N|X\cap V|/w}\nrm P{V\setminus X}$. Since $w\ge\frac\rho2$, $N\le16n\rho/\delta+1$ and $|X\cap V|\le|X_\delta\cap V|\le\frac\rho{32}$,
 \[
-\nrm PI\le30\,n^2e^{6\sqrt{2r}\,n}\Bigl(\frac{2176\,nr}\delta\Bigr)^{1/2}\beta^{\,9+512n|E|/\delta}\,\nrm P{I\setminus E},
+\frac{16N|X\cap V|}w\le\frac{32N|X\cap V|}\rho\le\frac{512\,n|X\cap V|}\delta+\frac{32|X\cap V|}\rho\le\frac{512\,n|X\cap V|}\delta+1 ,
 \]
-and \eqref{eq:nbhd} follows. \qed
+and $128N\le128\cdot17\,n\rho/\delta$, because $n\rho/\delta\ge1$. So $|P(s)|\le(2176\,n\rho/\delta)^{1/2}\beta^{9+512n|X\cap V|/\delta}\nrm P{V\setminus X}$, and \eqref{eq:local} follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nbhd}]
+Let $s\in[r,1-r]$ be the point from Lemma~\ref{lem:ends}, and let $V=[s-r,s+r]$. Then $V\subset I$ and $|E_\delta\cap V|\le|E_\delta|\le\frac r{32}$. By Proposition~\ref{prop:local} with $\rho=r$ and $X=E$, $|P(s)|\le C(nr/\delta)^{1/2}e^{Cn|E|/\delta}\nrm P{I\setminus E}$, and Lemma~\ref{lem:ends} gives \eqref{eq:nbhd}.
+\end{proof}
 
 \subsection{Proofs of Corollaries~\ref{cor:oneparam} and~\ref{cor:intervals}}
 \begin{proof}[Proof of Corollary~\ref{cor:oneparam}]
@@ -376,7 +385,13 @@ For the second statement, let $x_0\in(0,1)$ be so small that $\omega(x_0)\le\fra
 In the example after Corollary~\ref{cor:oneparam}, take for $\delta(E)$ the number $\delta$ given there. Then $E_{\delta(E)}\subset G_{2\delta(E)}\subset G_{2\psi(|E|)}$ and $|E|/\delta(E)\le\delta(E)^{1/2}\le\psi(|E|)^{1/2}$, so $\omega(x)\le|G_{2\psi(x)}|^{1/2}+\psi(x)^{1/2}$. This tends to $0$ as $x\to0$, because $G$ is compact and the sets $G_{2\delta}$ decrease to $G$ as $\delta\to0$, so that $|G_{2\delta}|\to|G|=0$.
 
 \begin{proof}[Proof of Corollary~\ref{cor:intervals}]
-If $|E|=0$, then $\nrm PI=\nrm P{I\setminus E}$ by continuity. Let $y=m|E|>0$, let $c=2^{-12}$, and suppose that $y\le c$. Put $r=64\,y^{2/3}\le\frac14$ and $\delta=\frac r{128m}\le r$. Then $|E|\le y\le y^{2/3}=\frac r{64}$. The set $E_\delta$ is a union of at most $m$ intervals, each of which is by at most $2\delta$ longer than an interval of $E$; hence $|E_\delta|\le|E|+2m\delta\le\frac r{64}+\frac r{64}=\frac r{32}$. In \eqref{eq:nbhd} we have $6\sqrt{2r}=48\sqrt2\,y^{1/3}$, $\frac{|E|}\delta=\frac{128y}r=2y^{1/3}$ and $(\frac r\delta)^{1/2}=(128m)^{1/2}$, and \eqref{eq:intervals} follows.
+We first show the following. If a measurable set $E\subset I$ is contained in a union of at most $m$ intervals of total length at most $\ell$, where $0<\ell\le2^{-8}$, then
+\begin{equation}\label{eq:cover}
+\nrm PI\ \le\ C\,n^{5/2}m^{1/2}\exp\Bigl\{C\Bigl(\ell^{1/2}+\frac{m|E|}\ell\Bigr)n\Bigr\}\nrm P{I\setminus E}\qquad(P\in\cE_n)
+\end{equation}
+with an absolute constant $C$. Put $r=64\ell\le\frac14$ and $\delta=\frac r{128m}\le r$. The set $E_\delta$ is contained in the union of the $\delta$-neighbourhoods of the $m$ intervals, so $|E_\delta|\le\ell+2m\delta=\frac r{64}+\frac r{64}=\frac r{32}$. In \eqref{eq:nbhd} we have $6\sqrt{2r}=48\sqrt2\,\ell^{1/2}$, $\frac{|E|}\delta=\frac{2m|E|}\ell$ and $(\frac r\delta)^{1/2}=(128m)^{1/2}$, and \eqref{eq:cover} follows.
+
+Now let $E$ be a union of at most $m$ intervals. If $|E|=0$, then $\nrm PI=\nrm P{I\setminus E}$ by continuity. Let $y=m|E|>0$, let $c=2^{-12}$, and suppose that $y\le c$. Then $\ell=y^{2/3}$ satisfies $|E|\le y\le\ell\le2^{-8}$, and \eqref{eq:cover} gives \eqref{eq:intervals}, because $\ell^{1/2}=m|E|/\ell=y^{1/3}$.
 
 For the second statement, let $x_0\in(0,1)$ be so small that $\varphi(t)\le ct$ for $t\ge\frac1{x_0}$. For a pair in the class with $0<|E|<x_0$, the number $m$ of intervals satisfies $m|E|\le\varphi(1/|E|)|E|\le c$ and $m\le|E|^{-1}$. If $|E|\le c_1n^{-7}$, we use Lemma~\ref{lem:tiny}. Otherwise $m^{1/2}\le c_1^{-1/2}n^{7/2}$, and \eqref{eq:intervals} gives \eqref{eq:Q} with $B(x)=C\sup_{0<y\le x}(y\,\varphi(1/y))^{1/3}$, which tends to $0$ as $x\to0$, and $\eps_n=C\log(n+1)$.
 \end{proof}
@@ -389,9 +404,9 @@ Let $n\ge2$, $P\in\cE_n$ with $\Lambda(P)\ge n-1$, let $h=(n-1)/\Lambda(P)\le1$,
 \begin{enumerate}
 \item[(i)] $|P(t)|\le e^{7.2\,\eta^{1/3}(n-1)}\nrm P{I\setminus E}$ for every $t\in I\setminus S$.
 \item[(ii)] $S$ is relatively open in $I$, and $|S|\le\frac{2|E|}\eta$.
-\item[(iii)] $U$ is a union of at most $\frac{8|E|}{\eta^2h}+1$ disjoint open intervals of length at least $\frac{\eta h}2$, and $|U|\le\frac{4|E|}\eta+\frac{\eta h}2$. Consequently, for every $\delta>0$,
+\item[(iii)] $U$ is a union of $q$ disjoint open intervals of length at least $\frac{\eta h}2$, where $q\le\frac{8|E|}{\eta^2h}+1$, and
 \begin{equation}\label{eq:Sdelta}
-|S_\delta|\le\frac{4|E|}\eta+\frac{\eta h}2+2\delta\Bigl(\frac{8|E|}{\eta^2h}+1\Bigr).
+|U|\le\frac{4|E|}\eta+\frac{\eta h}2,\qquad |S_\delta|\le|U|+2\delta q\quad(\delta>0).
 \end{equation}
 \end{enumerate}
 \end{lemma}
@@ -403,7 +418,7 @@ Let $z(t)=\min\{\max\{t,\frac h2\},1-\frac h2\}$ be the centre of $K_t$. The fun
 
 (ii) The function $t\mapsto|E\cap K_t|$ is continuous, so $S$ is relatively open. For $y\in E$, the set $\{t\in I:y\in K_t\}=\{t\in I:|z(t)-y|\le\frac h2\}$ has measure at most $2h$: at most $h$ from the points with $z(t)=t$, and at most $\frac h2$ from each of the intervals $[0,\frac h2)$ and $(1-\frac h2,1]$, on which $z$ is constant. So $\int_I|E\cap K_t|\dd t\le2h|E|$, and $|S|\le2|E|/\eta$ by Chebyshev's inequality.
 
-(iii) In the same way, $S'=\{t\in I:|E\cap K_t|>\frac{\eta h}2\}$ satisfies $|S'|\le4|E|/\eta$. If $t\in S$, $t'\in I$ and $|t'-t|\le\frac{\eta h}4$, then $|E\cap K_{t'}|\ge|E\cap K_t|-|z(t')-z(t)|>\eta h-\frac{\eta h}4$, so $t'\in S'$. Hence $U\cap I\subset S'$, and $|U|\le|S'|+\frac{\eta h}2\le\frac{4|E|}\eta+\frac{\eta h}2$. Every component of the open set $U$ contains an interval $(t-\frac{\eta h}4,t+\frac{\eta h}4)$ with $t\in S$, so its length is at least $\frac{\eta h}2$, and the number of components is at most $|U|/\frac{\eta h}2\le\frac{8|E|}{\eta^2h}+1$. Since $S_\delta\subset U_\delta$, and $U_\delta$ is a union of intervals that are longer than the components of $U$ by at most $2\delta$, \eqref{eq:Sdelta} follows.
+(iii) In the same way, $S'=\{t\in I:|E\cap K_t|>\frac{\eta h}2\}$ satisfies $|S'|\le4|E|/\eta$. If $t\in S$, $t'\in I$ and $|t'-t|\le\frac{\eta h}4$, then $|E\cap K_{t'}|\ge|E\cap K_t|-|z(t')-z(t)|>\eta h-\frac{\eta h}4$, so $t'\in S'$. Hence $U\cap I\subset S'$, and $|U|\le|S'|+\frac{\eta h}2\le\frac{4|E|}\eta+\frac{\eta h}2$. Every component of the open set $U$ contains an interval $(t-\frac{\eta h}4,t+\frac{\eta h}4)$ with $t\in S$, so its length is at least $\frac{\eta h}2$, and the number of components is at most $|U|/\frac{\eta h}2\le\frac{8|E|}{\eta^2h}+1$. Since $S_\delta\subset U_\delta$, and $U_\delta$ is the union of the $\delta$-neighbourhoods of the $q$ components of $U$, we have $|S_\delta|\le|U|+2\delta q$.
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:spread}}
@@ -418,11 +433,11 @@ u\le\max\{|E|^{1/2},(K_*|E|)^{1/3}\}\le16\,|E|^{1/3}\le\tfrac12 .
 \]
 So $\nrm PI\le e^{116|E|^{1/3}n}\nrm P{I\setminus E}$, which is stronger than \eqref{eq:spread}.
 
-\emph{Case 2: $\Lambda(P)>K_*(n-1)$.} Then $h=(n-1)/\Lambda(P)<\min\{1,\frac r{128\eta}\}$. We use $S$ and $U$ from Lemma~\ref{lem:spots}, and put
+\emph{Case 2: $\Lambda(P)>K_*(n-1)$.} Then $h=(n-1)/\Lambda(P)<\min\{1,\frac r{128\eta}\}$. We use $S$, $U$ and $q$ from Lemma~\ref{lem:spots}, and put
 \[
 \delta=\min\Bigl\{\frac r{256},\frac{\eta^2hr}{2048|E|}\Bigr\}.
 \]
-Since $|E|\le r^3$, we have $\frac{4|E|}\eta\le\frac{r^{3/2}}{128}\le\frac r{128}$. Moreover $\frac{\eta h}2\le\frac r{256}$, $\frac{16\delta|E|}{\eta^2h}\le\frac r{128}$ and $2\delta\le\frac r{128}$. So \eqref{eq:Sdelta} gives $|S_\delta|\le\frac{7r}{256}<\frac r{32}$. In particular $S\ne I$. Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, and Lemma~\ref{lem:spots}(i) give
+Since $|E|\le r^3$, we have $\frac{4|E|}\eta\le\frac{r^{3/2}}{128}\le\frac r{128}$. Moreover $\frac{\eta h}2\le\frac r{256}$ and $2\delta q\le\frac{16\delta|E|}{\eta^2h}+2\delta\le\frac r{128}+\frac r{128}$. So \eqref{eq:Sdelta} gives $|S_\delta|\le\frac{7r}{256}<\frac r{32}$. In particular $S\ne I$. Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, and Lemma~\ref{lem:spots}(i) give
 \begin{equation}\label{eq:case2}
 \nrm PI\le C\,n^{5/2}\Bigl(\frac r\delta\Bigr)^{1/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{C|S|}\delta+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}.
 \end{equation}
@@ -442,21 +457,42 @@ Let $c$ be the constant in Theorem~\ref{thm:spread} and $n\ge2$. If $\varphi(n)>
 
 \section{What a family of counterexamples must look like: proof of Theorem~\ref{thm:constraints}}\label{sec:constraints}
 
-Let $C\ge1$ be larger than the constants in Theorems~\ref{thm:nbhd} and~\ref{thm:spread}. We choose, in this order, $\eta\in(0,\frac18]$ with $7.2\,\eta^{1/3}\le\frac{c_0}8$, then $r\in(0,\frac14]$ with $6\sqrt{2r}\le\frac{c_0}8$, then $L\ge1$ with $\frac{2C}{\eta L}\le\frac{c_0}8$, and finally $\kappa\in(0,1)$. Several conditions on $\kappa$ will appear below; each of them holds if $\kappa$ is small enough, depending on $c_0$, $\eta$, $r$ and $L$. Let $n$, $P$ and $E$ be as in the theorem. Since $|E|\le\kappa$, we have $n\ge\kappa^{-1}\log\frac1\kappa$, and $\log\frac1{|E|}\le\kappa n$.
+Let $C\ge1$ be larger than the constants $C$ in Theorems~\ref{thm:nbhd} and~\ref{thm:spread}, Lemma~\ref{lem:tiny} and Proposition~\ref{prop:local}, let $c$ be the constant in Theorem~\ref{thm:spread} and $c_1$ the constant in Lemma~\ref{lem:tiny}. We choose, in this order, $\eta\in(0,\frac18]$ with $7.2\,\eta^{1/3}\le\frac{c_0}8$, then $r\in(0,\frac14]$ with $6\sqrt{2r}\le\frac{c_0}8$, then $L\ge1$ with $\frac{2C}{\eta L}\le\frac{c_0}8$, then $\kappa\in(0,1)$ with
+\begin{equation}\label{eq:kappa}
+\kappa\le c,\qquad\frac\kappa2+C\kappa^{1/12}\le\frac{c_0}4,\qquad L\kappa\le r,\qquad\frac{4\kappa}\eta+\kappa\le\frac r{64},
+\end{equation}
+and finally $n_0\ge2$ such that $30\,Cn^{5/2}\le e^{c_0n/4}$ and $\log\frac1{c_1}+7\log n\le\kappa n$ for all $n\ge n_0$.
 
-\emph{(a)} Suppose that $\tau=\Lambda(P)|E|^2/n<\kappa$. If $\kappa\le c$, Theorem~\ref{thm:spread} and \eqref{eq:counter} give
+Let $n$, $P$ and $E$ be as in the theorem. If $|E|\le c_1n^{-7}$, then Lemma~\ref{lem:tiny} gives $\nrm PI\le Cn^{5/2}\nrm P{I\setminus E}\le e^{c_0n}\nrm P{I\setminus E}$, which contradicts \eqref{eq:counter}. So $|E|>c_1n^{-7}$, and
+\begin{equation}\label{eq:logE}
+\log\frac1{|E|}\le\kappa n .
+\end{equation}
+
+\emph{(a)} Suppose that $\tau=\Lambda(P)|E|^2/n<\kappa$. Since $\kappa\le c$, Theorem~\ref{thm:spread} applies. With \eqref{eq:logE} and $\max\{|E|^{1/6},\tau^{1/12}\}\le\kappa^{1/12}$ it gives
 \[
-c_0n<\log C+\frac52\log n+\frac12\log\frac1{|E|}+C\max\{|E|^{1/6},\tau^{1/12}\}n\le\log C+\frac52\log n+\Bigl(\frac\kappa2+C\kappa^{1/12}\Bigr)n .
+\nrm PI\le C\,n^{5/2}\exp\Bigl\{\Bigl(\frac\kappa2+C\kappa^{1/12}\Bigr)n\Bigr\}\nrm P{I\setminus E}\le e^{\frac12c_0n}\nrm P{I\setminus E},
 \]
-If $\kappa$ is small, the last bracket is at most $\frac{c_0}2$, and $n\ge\kappa^{-1}\log\frac1\kappa$ is so large that $\log C+\frac52\log n\le\frac{c_0}2n$. This is a contradiction. So $\Lambda(P)|E|^2\ge\kappa n$, and $h=\frac{n-1}{\Lambda(P)}<\frac{|E|^2}\kappa\le|E|<1$.
+which contradicts \eqref{eq:counter}. So $\Lambda(P)|E|^2\ge\kappa n$, and $h=\frac{n-1}{\Lambda(P)}<\frac{|E|^2}\kappa\le|E|<1$.
 
-\emph{(b)} Since $\Lambda(P)>n-1$, Lemma~\ref{lem:spots} applies. Suppose that $|S_\delta|\le\frac r{32}$ for some $\delta\in[L|E|,r]$. Then $S\ne I$. By Lemma~\ref{lem:spots}(ii), $\frac{|S|}\delta\le\frac{2|E|}{\eta L|E|}=\frac2{\eta L}$. Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, and Lemma~\ref{lem:spots}(i) give
+\emph{(b)} Since $\Lambda(P)>n-1$, Lemma~\ref{lem:spots} applies. Suppose that $|S_\delta|\le\frac r{32}$ for some $\delta\in[L|E|,r]$. Then $S\ne I$. By Lemma~\ref{lem:spots}(ii), $\frac{|S|}\delta\le\frac{2|E|}{\eta L|E|}=\frac2{\eta L}$, and $\frac r\delta\le\frac1{|E|}$. Theorem~\ref{thm:nbhd}, applied to $P$ and $S$, Lemma~\ref{lem:spots}(i) and \eqref{eq:logE} give
 \[
-\nrm PI\le C\,n^{5/2}\Bigl(\frac r\delta\Bigr)^{1/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{2C}{\eta L}+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}\le C\,n^{5/2}|E|^{-1/2}e^{\frac38c_0n}\nrm P{I\setminus E}.
+\nrm PI\le C\,n^{5/2}|E|^{-1/2}\exp\Bigl\{\Bigl(6\sqrt{2r}+\frac{2C}{\eta L}+7.2\,\eta^{1/3}\Bigr)n\Bigr\}\nrm P{I\setminus E}\le e^{(\frac14+\frac18+\frac38)c_0n}\nrm P{I\setminus E},
 \]
-If $\kappa$ is small, then $Cn^{5/2}|E|^{-1/2}\le Cn^{5/2}e^{\kappa n/2}\le e^{\frac14c_0n}$, which contradicts \eqref{eq:counter}. So $|S_\delta|>\frac r{32}$ for all $\delta\in[L|E|,r]$.
+which contradicts \eqref{eq:counter}. So $|S_\delta|>\frac r{32}$ for all $\delta\in[L|E|,r]$.
 
-\emph{(c)} If $\kappa$ is small, then $\delta=L|E|\le r$, and $\frac{4|E|}\eta+\frac{\eta h}2\le\frac{4\kappa}\eta+\kappa\le\frac r{64}$. By (b) and Lemma~\ref{lem:spots}(iii), the number $q$ of components of $U=S_{\eta h/4}$ satisfies $\frac r{32}<|S_\delta|\le|U|+2\delta q\le\frac r{64}+2L|E|q$. So $q>\frac r{128L|E|}$, and by Lemma~\ref{lem:spots}(iii) every component of $U$ is an open interval of length at least $\frac{\eta h}2$. \qed
+\emph{(c)} By \eqref{eq:kappa}, $\delta=L|E|\le r$ and $\frac{4|E|}\eta+\frac{\eta h}2\le\frac{4\kappa}\eta+\kappa\le\frac r{64}$. By (b) and Lemma~\ref{lem:spots}(iii), the number $q$ of components of $U=S_{\eta h/4}$ satisfies $\frac r{32}<|S_\delta|\le|U|+2\delta q\le\frac r{64}+2L|E|q$. So $q>\frac r{128L|E|}$, and every component of $U$ is an open interval of length at least $\frac{\eta h}2$. \qed
+
+\begin{remark}[the exceptional set near a maximum point]\label{rem:localdust}
+Let $c_0$, $r$, $\kappa$, $L$, $n$, $P$ and $E$ be as in the proof above, and let $s\in[r,1-r]$ be a point with $|P(s)|=\nrm P{[r,1-r]}$. For $0<\rho\le r$ let $V_\rho=[s-\rho,s+\rho]$. Then
+\begin{equation}\label{eq:dust}
+|E_\delta\cap V_\rho|>\frac\rho{32}\qquad\text{for all $\delta$ with}\quad \max\{L|E\cap V_\rho|,e^{-\kappa n}\rho\}\le\delta\le\rho .
+\end{equation}
+So at every scale $\rho\le r$ around $s$, the neighbourhoods of $E$ fill a fixed proportion of $V_\rho$, even if $|E\cap V_\rho|$ is much smaller than $\rho$. Indeed, if \eqref{eq:dust} fails for some $\delta>0$ in this range, then Lemma~\ref{lem:ends} and Proposition~\ref{prop:local} with $X=E$ give
+\[
+\nrm PI\le30\,n^2e^{6\sqrt{2r}\,n}\,C\Bigl(\frac{n\rho}\delta\Bigr)^{1/2}e^{Cn|E\cap V_\rho|/\delta}\nrm P{I\setminus E}\le30\,C\,n^{5/2}\exp\Bigl\{\Bigl(\frac{c_0}8+\frac\kappa2+\frac CL\Bigr)n\Bigr\}\nrm P{I\setminus E},
+\]
+and the right side is at most $e^{\frac34c_0n}\nrm P{I\setminus E}$, which contradicts \eqref{eq:counter}.
+\end{remark}
 
 \section{Where the method stops, and open problems}\label{sec:open}
 
@@ -473,7 +509,7 @@ Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{e
 
 \subsection{Open problems}
 \begin{enumerate}
-\item[(1)] Problem~Q, or equivalently the central estimate \eqref{eq:central}. By Theorem~\ref{thm:constraints}, a family of counterexamples needs $\Lambda(P)|E|^2\ge\kappa n$ and an exceptional set $E$ with at least a constant times $|E|^{-1}$ dense spots, as described there. In particular the question remains open for the quadratic frequencies $\{k(k+1)/2\}$ and for Cantor-type sets $\{\sum_i\eps_i3^i:\eps_i\in\{0,1\}\}$ if $\Lambda(P)|E|^2$ is not much smaller than $n$.
+\item[(1)] Problem~Q, or equivalently the central estimate \eqref{eq:central}. By Theorem~\ref{thm:constraints}, a family of counterexamples needs $\Lambda(P)|E|^2\ge\kappa n$ and exceptional sets $E$ with at least a constant times $|E|^{-1}$ dense spots, as described there. For the quadratic frequencies $\{k(k+1)/2:0\le k<n\}$ and for Cantor-type sets $\{\sum_i\eps_i3^i:\eps_i\in\{0,1\}\}$ of frequencies the question is open for small fixed $|E|$.
 \item[(2)] For unions of $m$ intervals, Corollary~\ref{cor:intervals} has the rate $(m|E|)^{1/3}$, while for one interval the rate is of order $|E|^{1/2}$. Is the rate $O((m|E|)^{1/2})$ possible for all $m$?
 \item[(3)] Is $B(x)=O(\sqrt x)$ possible in Problem~Q, the order given by Chebyshev polynomials?
 \end{enumerate}
@@ -491,6 +527,9 @@ P.~Borwein and T.~Erd\'elyi, \emph{Nikolskii-type inequalities for shift invaria
 
 \bibitem[Er]{Er}
 T.~Erd\'elyi, \emph{Inequalities for exponential sums}, Sb. Math. \textbf{208} (2017), no.~3, 433--464; preprint arXiv:1602.02315.
+
+\bibitem[FY]{FY}
+O.~Friedland and Y.~Yomdin, \emph{An observation on the Tur\'an--Nazarov inequality}, Studia Math. \textbf{218} (2013), no.~1, 27--39.
 
 \bibitem[Hal]{Hal}
 G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure Mathematics, Birkh\"auser, Basel, 1983, 259--269.

@@ -4,3 +4,6 @@
 4  proof of Theorem 1 as a program: violations 0  steps 95  largest n 6
 5  Theorem 6 with shifts, l^1_n: smallest ratio 3.9523596549760933  violations 0
 6  Proposition 7: violations 0
+7  R = 1.0  nodes 43  |A| = 0.7106  min row norm / beta 1.0  largest min_j |z_j+xi_j t| 0.5
+7  R = 1.5  nodes 73  |A| = 0.7258  min row norm / beta 1.0  largest min_j |z_j+xi_j t| 0.5
+7  R = 3.0  nodes 157  |A| = 0.716  min row norm / beta 1.0  largest min_j |z_j+xi_j t| 0.5
