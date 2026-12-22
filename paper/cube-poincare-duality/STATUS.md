@@ -2,20 +2,37 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/cube-poincare-duality
 
-**Status: draft 1, before the paper audits.** The paper cannot become final before the blind reconstruction of
-`targets/cube-poincare-duality/` has passed. The writer did not open any `blind_*` file, `code_blind_A/` or `AUDIT.md`.
+**Status: FINAL** (21 December 2026, 16:27 PT). The paper passed two independent paper audits, both with the verdict ACCEPT WITH FIXES; this version contains
+the fixes of both. The target `targets/cube-poincare-duality/` passed its hostile audit and its blind reconstruction (levels 1 and 2).
 
 - Title: *The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2*. Problems N207 and N205.
-- Written 21 December 2026 (PT). 17 pages, 19 references.
+- 18 pages, 21 references.
 
 | file | md5 |
 |---|---|
-| `main.tex` | `8d922ee8f3515b0ea9e0be4a94f80827` |
-| `main.pdf` | `9096d7c6cd1c7b9ccceb8ea0c613abab` |
+| `main.tex` | `ee3e41d0c9aabb0e2875fb313ef89fb1` |
+| `main.pdf` | `629b7584faa71b2f3a925ca68a99fbfa` |
+| `main.tex` of draft 1, the audited version | `8d922ee8f3515b0ea9e0be4a94f80827` |
 
-Build: pdfTeX 1.40.25 (TeX Live 2023), three runs of `TZ=America/Los_Angeles pdflatex` in a folder under `/tmp`; only `main.pdf` was copied back.
-0 errors, 0 warnings, no undefined references, no overfull or underfull boxes. The PDF contains a time stamp, so its md5 changes with every build.
-Nothing was committed; no git write command was run.
+Build: pdfTeX (TeX Live 2023), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in this folder: 0 errors, 0 warnings, no undefined references,
+no overfull or underfull boxes; auxiliary files removed. The PDF contains a time stamp, so its md5 changes with every build. No git write command was run.
+
+## Paper audits
+
+| audit | file (md5) | verdict | issues |
+|---|---|---|---|
+| 1 | `AUDIT_paper_1.md` (`07b764db1c40270e9067d25d8a7260d7`) | ACCEPT WITH FIXES | FATAL 0, MAJOR 1 (credit), MINOR 7 |
+| 2 | `AUDIT_paper_2.md` (`bbd7dd44b96832f2aaecf793b8ca8859`) | ACCEPT WITH FIXES | FATAL 0, MAJOR 1 (credit), MINOR 8 |
+
+**Applied:** all fixes of both audits: credits to Ben Efraim–Lust-Piquard and Hytönen–Naor (Sections 1.5, 6.3, 7.1) and to Naor–Schechtman; T_{≥2} for the operator T_2; equality in (1.2); the constant of
+Durcik–Ivanisvili–Roos; wording and sources. Also the stronger Proposition 1.3(b), now for c_p and T_p with full proof, and the case q = 4 of the stronger form as a question (Section 9.1).
+
+**Not followed literally:** Fix 7 of audit 1 asked for the folder of the numerical programs in Section 9.2. The paper does not name working files, so it says only that the evidence is floating-point. The programs
+are in `targets/cube-poincare-duality/code_A/`. For the same reason the list of three programs in Section 3.4 was replaced by a description of the checks without file names.
+Where the audits overlap: the credit in Section 1.5 combines both texts; in Lemma 3.3, Step 1, the wording of audit 2 was used; the proof of Proposition 1.3(b) uses no extra letter (audit 2 used κ, which has another meaning).
+
+**Checked for this version:** both credits, INV18 (§§1, 2.2, 3.1, 3.5.1), ILHV, ZY, HW and IV17 (14) in the sources; the two new bibliography entries in Crossref; the program of Appendix A,
+extracted from the final `main.tex`, ends with `[1419, 260, 36]`; floating-point searches for the new (7.1) (n ≤ 4, q = 5, 6, 8, 12) and for the question in Section 9.1 (n ≤ 5, 1850 starts) gave the maximum 1.
 
 ## Sources (read only)
 
@@ -34,7 +51,7 @@ Also read: the sheets of N207 and N205, `n207_sheet.diff`, `n205_sheet.diff`, an
 
 ## Map: numbered statements of the paper and their sources
 
-"new" means: not in the sources in this form; a paper auditor has to check it from scratch.
+"new" means: not in the sources in this form. Both paper audits found every numbered statement correct and every proof complete.
 
 | paper | source | remarks |
 |---|---|---|
@@ -45,7 +62,7 @@ Also read: the sheets of N207 and N205, `n207_sheet.diff`, `n205_sheet.diff`, an
 | Theorem 4 | C, Theorem H (§8) | H: VALID |
 | Corollary 1.2 | C, §6 "Gaussian corollary", with F3 and F4 | H: VALID WITH FIXES, both applied |
 | Proposition 1.3(a) | C, ledger E' and §6; P, Theorem C(a) | H: VALID given P, Theorem C(a) |
-| **Proposition 1.3(b)** and (7.1) | H, §7 item 3 | **added after the audit; needs its own check** (complete proof in §7.2) |
+| Proposition 1.3(b) and (7.1) | H, §7 item 3 (for T_p); the form for c_p: both paper audits | complete proof in §7.2; also verified in `targets/cube-poincare-even-exponents/` (Theorem 2) |
 | Lemma 2.1 | C, (2.1) | stated for Hilbert-valued functions, as used in C, §8 |
 | (3.1)–(3.4) | C, (3.1)–(3.2) | |
 | Table 1, (V1)–(V3), the ten matrices, (3.5) | C, §3.2 | matrices compared by a script with the printed program and by H with C |
@@ -56,23 +73,23 @@ Also read: the sheets of N207 and N205, `n207_sheet.diff`, `n205_sheet.diff`, an
 | Remark 3.4 | (a) H, §4 item 1; (d) C, §9 item 3 | (b) a test for n = 1 and (c) an illustration are new; both checked in exact arithmetic |
 | Lemma 4.1 | C, Lemma 4.1 | stated for (L², L^{q₁}), q₁ > 2, instead of q₁ = 4; see C, §9 item 2, and H, §3 ("Section 9") |
 | Lemma 7.1 | C, Lemma 8.2(b), first part | separated, because Section 7 also uses it |
-| Remark 7.2 | H, §7 item 3 (statement only) | the proof of the comparison with s_{p'}^p is new: **needs its own check** |
+| Remark 7.2 | H, §7 item 3 (statement only); last paragraph: audit 2, Fix 3 | the proof of the comparison with s_{p'}^p is new; checked by both paper audits |
 | Lemma 8.1 | C, Lemma 8.1 | |
 | Lemma 8.2 | C, Lemma 8.2 | uses Lemma 7.1 |
 | Lemma 8.3 | C, Lemma 8.3 | other notation (f_z, b_0) |
 | Lemma 8.4 | C, Lemma 8.4 | |
 | Remark 8.5 | H, §7 item 2 | |
 | Section 6.2 | F3, F5; P, Corollary H | |
-| Section 6.3 | C, §6 "Why the ceiling…"; P, Proposition E | one added sentence: the sharp constant for the martingale field is 1/s_q (INV18, §1) |
-| Section 9.1 | C, §9 item 1 | recomputed exactly |
+| Section 6.3 | C, §6 "Why the ceiling…"; P, Proposition E | added: the sharp constant for the martingale field is 1/s_q (INV18, §1); the average over all orders is credited to Hytönen–Naor, §3, and gives the constant 1/s_q for Tg (audit 2, Fix 1) |
+| Section 9.1 | C, §9 item 1; the question for q = 4: audit 2, Fix 9 | recomputed exactly |
 | Section 9.2, Problem 9.2 | C, §9 item 2; H, §3 ("Section 9") | numerical evidence is marked as such |
 | Problem 9.1 | C, §6 | |
 | Problem 9.3 | C, §9 item 4; H, §7 item 2 | |
 | Appendix A | new | compact version of the computation of `verify_quartic_certificate.py` |
 
-## Fixes of the audit
+## Fixes of the hostile audit of the target
 
-F1 applied (Lemma 3.3, Step 1). F2 applied (§1.2, §9.3: p = 1 is claimed in unrefereed preprints; no "first exact values" claim). F3 applied (§6.2). F4 applied
+F1 applied (Lemma 3.3, Step 1). F2 applied (§1.2: p = 1 is claimed in unrefereed preprints; no "first exact values" claim). F3 applied (§6.2). F4 applied
 with a full density proof (§6.1, Step 2). F5 applied (§1.5, §6.2). F6 applied (§1.5). F7 concerns the sheets only.
 
 ## Deviations from the sources
@@ -82,7 +99,7 @@ with a full density proof (§6.1, Step 2). F5 applied (§1.5, §6.2). F6 applied
 3. The Gaussian corollary is proved first for C_c^∞ functions and then by density, so no uniform integrability is needed.
 4. Added sentences without a source in C or H, all elementary: κ_{4/3} ≥ s_4 = (3−√6)^{1/2} = 0.741… is the old bound at p = 4/3; the Riesz–Thorin theorem does not apply
    directly (§1.5); for p = 2 equality holds exactly for affine f (§5).
-5. Numerical evidence is limited to §9.2, §9.3 and one sentence in §1.3, and is marked as evidence. The dimensions of the runs are given exactly (10, 40, 100, 200 for weight functions).
+5. Numerical evidence is limited to §9.1 (the question for q = 4), §9.2, §9.3 and one sentence in §1.3, and is marked as evidence. The dimensions of the runs are given exactly (10, 40, 100, 200 for weight functions).
 6. Not in the paper: the audit history, the tables of numerics, the sheet texts.
 
 ## Remarks on the sources and on citations
@@ -92,9 +109,9 @@ with a full density proof (§6.1, Step 2). F5 applied (§1.5, §6.2). F6 applied
 - IV20 (Rev. Mat. Iberoam. 36 (2020)): "(12)" is the numbering of the **arXiv** version; the published version was not accessible. The title is "Poincaré inequality 3/2 on the Hamming cube".
 - BELP08: the published author name is "Ben Efraim", without a hyphen.
 - The preprint record 10.5281/zenodo.23524863 now shows the date 28 November 2026 (the sheet of N207 has 21 October 2026).
-- All 18 external references were compared with Crossref, arXiv or DataCite records. The quotations from INV17, INV18, DIR and ZY were compared with the texts.
+- All 20 external references were compared with Crossref, arXiv or DataCite records. The quotations from INV17, INV18, DIR and ZY were compared with the texts.
 
-## Checks made for this draft (scripts in `/tmp`, not part of the repository)
+## Checks made for draft 1 (scripts in `/tmp`, not part of the repository)
 
 - The program of Appendix A was extracted from `main.tex` and, separately, copied from the text of `main.pdf`. Both copies run and end with `[1419, 260, 36]`.
   Thirteen single changes of matrix or table entries were all detected by it.
@@ -103,11 +120,3 @@ with a full density proof (§6.1, Step 2). F5 applied (§1.5, §6.2). F6 applied
 - (3.10) and Remark 3.4(c) were compared with the definitions in exact arithmetic, n ≤ 3; Remark 3.4(b), Table 2, the numbers 792 and 35, and Section 9.1 were recomputed exactly.
 - The constants of Section 8 and of Remark 7.2 were recomputed in floating point.
 - Random tests (n ≤ 7) of Theorems 1, 2, 4, of (7.1), of Proposition 1.3(b) and of Lemma 7.1 found no violation (evidence only).
-
-## What an auditor should check first
-
-1. Lemma 3.3: Table 1 and (V2) against C, §3.2; Step 1 (dependence on region counts only, block 3ooo); the degree bounds in Steps 2 and 3; the finite sets (3.7) and (3.8). Run Appendix A.
-2. The normalization in (3.3), (3.4), (3.10) (factor 1/3, ordered pairs, excluded quadruple), and the sign in the step to (3.11).
-3. **Proposition 1.3(b), (7.1) and Remark 7.2** (added after the audit).
-4. Lemma 4.1 for general q₁ > 2, and the equality case in Theorem 2.
-5. The statements about the literature in §1.2, §1.5, §6.2 and §6.3.

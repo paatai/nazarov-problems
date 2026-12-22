@@ -1,0 +1,161 @@
+--- a/main.tex
++++ b/main.tex
+@@ -45,7 +45,7 @@
+ \keywords{Hamming cube, Poincar\'e inequality, sharp constants, duality, discrete Laplacian, real interpolation, heat semigroup, sum of squares, Gaussian measure, computer-assisted proof}
+ 
+ \begin{abstract}
+-We prove that $\E|f|^p-|\E f|^p\le\E|\nabla f|^p$ for all $p\in[\frac43,2]$, all $n\ge1$ and all real-valued functions $f$ on the Hamming cube $\{-1,1\}^n$ with the uniform probability measure. For $p<2$ equality holds only for constants and for multiples of one coordinate. So for these $p$ the best constants in this inequality, and in the inequality with $\E|f-\E f|^p$ on the left side, are equal to $1$. This answers questions of Ivanisvili, Nazarov and Volberg for these $p$. In particular their lower bound for the best constant, a zero of a confluent hypergeometric function, is not sharp near $p=2$, not even to first order. By duality the inequality follows from the estimate $|\E g|^q+\E|\nabla\Delta^{-1}(g-\E g)|^q\le\E|g|^q$ for $2\le q\le4$, where $\Delta$ is the discrete Laplacian. We obtain this estimate from the cases $q=2$ and $q=4$ by exact real interpolation. For $q=4$ we use the heat semigroup and a sum-of-squares certificate, which consists of ten explicit positive definite rational matrices of size at most $4$ and does not depend on the dimension. The certificate reduces to a polynomial identity in seven variables. A finite computation in exact arithmetic verifies this identity; we include a short program. For functions with values in a Hilbert space and $1.9991\le p\le2$ we give a proof without a computer. We also derive the corresponding inequality in Gauss space for $\frac43\le p\le2$, and we discuss the range $1<p<\frac43$, where the best constants are smaller than $1$ for $p\le1.1122$.
++We prove that $\E|f|^p-|\E f|^p\le\E|\nabla f|^p$ for all $p\in[\frac43,2]$, all $n\ge1$ and all real-valued functions $f$ on the Hamming cube $\{-1,1\}^n$ with the uniform probability measure. For $p<2$ equality holds only for constants and for multiples of one coordinate. So for these $p$ the best constants in this inequality, and in the inequality with $\E|f-\E f|^p$ on the left side, are equal to $1$. This answers questions of Ivanisvili, Nazarov and Volberg for these $p$. In particular their lower bound for the best constant, a zero of a confluent hypergeometric function, is not sharp near $p=2$, not even to first order. By duality the inequality follows from the estimate $|\E g|^q+\E|\nabla\Delta^{-1}(g-\E g)|^q\le\E|g|^q$ for $2\le q\le4$, where $\Delta$ is the discrete Laplacian. We obtain this estimate from the cases $q=2$ and $q=4$ by exact real interpolation. For $q=4$ we use the heat semigroup and a sum-of-squares certificate, which consists of ten explicit positive definite rational matrices of size at most $4$ and does not depend on the dimension. The certificate rests on a polynomial identity in seven variables. A finite computation in exact arithmetic verifies this identity; we include a short program. For functions with values in a Hilbert space and $1.9991\le p\le2$ we give a proof without a computer. We also derive the corresponding inequality in Gauss space for $\frac43\le p\le2$, and we discuss the range $1<p<\frac43$, where the best constants are smaller than $1$ for $p\le1.1122$.
+ \end{abstract}
+ 
+ \maketitle
+@@ -70,11 +70,11 @@
+ For $p=2$ both constants are $1$; this is the classical Poincar\'e inequality. Ivanisvili, Nazarov and Volberg write: ``To the best of our knowledge, the constants $c_p,T_p$ are unknown for $p\in[1,2)$'' \cite[\S3.5.1]{INV18}. We show that both constants are equal to $1$ for $\frac43\le p\le2$, and we find all cases of equality.
+ 
+ \subsection{History}\label{ss:history}
+-An inequality of Talagrand \cite{Tal93} implies $T_p>0$ for every $p\ge1$; see \cite[\S3.5.1]{INV18}. Bobkov and G\"otze \cite{BG99} studied discrete isoperimetric and Poincar\'e-type inequalities for product measures. Ben Efraim and Lust-Piquard \cite{BELP08} proved $\frac2\pi\|f-\E f\|_p\le\|\nabla f\|_p$ for $1\le p\le2$, that is, $T_p\ge(2/\pi)^p$. Ivanisvili, Nazarov and Volberg \cite{INV17,INV18} proved
++An inequality of Talagrand \cite{Tal93} implies $T_p>0$ for $1\le p\le2$, and an inequality of Naor and Schechtman \cite[Theorem~1]{NS} implies $T_p\ge(p-1)^p$ for $1<p\le2$; see \cite[\S3.5.1]{INV18}. Bobkov and G\"otze \cite{BG99} studied discrete isoperimetric and Poincar\'e-type inequalities for product measures. Ben Efraim and Lust-Piquard \cite{BELP08} proved $\frac2\pi\|f-\E f\|_p\le\|\nabla f\|_p$ for $1\le p\le2$, that is, $T_p\ge(2/\pi)^p$. Ivanisvili, Nazarov and Volberg \cite{INV17,INV18} proved
+ \begin{equation}\label{eq:INV}
+ \kappa_p\ge s_{p'}\qquad\Bigl(1<p\le2,\ p'=\tfrac p{p-1}\Bigr),
+ \end{equation}
+-where $s_\alpha$ is the smallest positive zero of the function $x\mapsto{}_1F_1(-\frac\alpha2;\frac12;\frac{x^2}2)$. Here $s_2=1$, and $s_{p'}<1$ for $p<2$ \cite[Lemma~2.5]{Comp}. The constant $s_{p'}$ comes from the sharp square function estimate of Davis \cite{Dav76}. The proof of \eqref{eq:INV} uses a function of two variables that satisfies a two-point inequality. Moreover $2c_p\ge T_p$ for $1<p<2$ \cite[\S3.5.1]{INV18}. In \cite[\S4, p.~1075]{INV17} the authors ask about the sharpness of $s_{p'}$:
++where $s_\alpha$ is the smallest positive zero of the function $x\mapsto{}_1F_1(-\frac\alpha2;\frac12;\frac{x^2}2)$. Here $s_2=1$, and $s_{p'}<1$ for $p<2$; see \cite[Lemma~A.1]{INV18} and \cite[Lemma~2.5]{Comp}. The constant $s_{p'}$ comes from the sharp square function estimate of Davis \cite{Dav76}. The proof of \eqref{eq:INV} uses a function of two variables that satisfies a two-point inequality. Moreover $2c_p\ge T_p$ for $1<p<2$ \cite[\S3.5.1]{INV18}. In \cite[\S4, p.~1075]{INV17} the authors ask about the sharpness of $s_{p'}$:
+ \begin{quote}
+ We definitely know that when $p\to1$, it is not sharp. [\dots] But when $p\to2$ our constant seems to be pretty good.
+ \end{quote}
+@@ -103,6 +103,8 @@
+ $c_p=T_p=\kappa_p=1$ for every $p\in[\frac43,2]$.
+ \end{corollary}
+ 
++For $\frac43\le p<2$, equality holds in \eqref{eq:Tp} with $T_p=1$ if and only if $f=m+cx_j$ for some $m,c\in\R$ and $1\le j\le n$; to see this, apply Theorem~\ref{thm:main} to $f-\E f$.
++
+ Since $s_{p'}<1$ for $p<2$, Corollary~\ref{cor:const} gives $\kappa_p\ne s_{p'}$ and $(1-\kappa_p)/(1-s_{p'})=0$ for $\frac43\le p<2$. So the answers to (Q1) and to (Q2) are negative: the constant $s_{p'}$ is not sharp near $p=2$, not even to first order. For comparison, $1-s_{p'}=\sigma(2-p)+O((2-p)^2)$ with $\sigma=0.2053\ldots$ \cite[Proposition~D]{Comp}. At $p=\frac43$ the bound \eqref{eq:INV} is $\kappa_p\ge s_4=(3-\sqrt6)^{1/2}=0.741\ldots$, while the true value is $1$. Theorem~\ref{thm:main} also gives a positive answer to \cite[Problem~1.10]{Comp}, since one can take $p_n=\frac43$ for every $n$. We do not claim that the endpoint $\frac43$ is optimal; numerical experiments suggest that it is not (Section~\ref{ss:open}).
+ 
+ We prove Theorem~\ref{thm:main} by duality. Let $\Delta=D_1+\dots+D_n$. This operator is invertible on the space of functions of mean zero (Section~\ref{s:prelim}). For $g\colon\Om_n\to\R$ define the vector field
+@@ -139,7 +141,7 @@
+ \end{enumerate}
+ \end{mainthm}
+ 
+-By (b), the best constants in \eqref{eq:cp} and \eqref{eq:Tp} for $H$-valued functions, $H\ne\{0\}$, are equal to $1$ for $1.9991\le p\le2$. This includes complex-valued functions ($H=\C=\R^2$), which Theorem~\ref{thm:main} does not cover. We did not try to optimize the numbers $2.001$ and $1.9991$.
++By (b), the best constants in \eqref{eq:cp} and \eqref{eq:Tp} for $H$-valued functions, $H\ne\{0\}$, are equal to $1$ for $1.9991\le p\le2$. This includes complex-valued functions ($H=\C=\R^2$), which Theorem~\ref{thm:main} does not cover; so the constant $C_p$ of \cite[\S1.5]{DIR} is equal to $1$ for these $p$. We did not try to optimize the numbers $2.001$ and $1.9991$.
+ 
+ Let $\gamma_N$ be the standard Gaussian measure on $\R^N$, and let $W^{1,p}(\gamma_N)$ be the space of all real-valued $u\in W^{1,1}_{\mathrm{loc}}(\R^N)$ with $u,|\nabla u|\in L^p(\gamma_N)$. The central limit theorem gives the following corollary.
+ 
+@@ -154,10 +156,10 @@
+ 
+ \begin{proposition}\label{prop:below}
+ \textup{(a)} $T_p<1$ for $1\le p\le1.1122$.
+-\textup{(b)} $T_p\ge(2/\pi)^{4-3p}$ for $1<p\le\frac43$.
++\textup{(b)} $c_p\ge(2/\pi)^{4-3p}$ for $1<p\le\frac43$.
+ \end{proposition}
+ 
+-Part~(a) is a consequence of a certified computation in \cite{Comp}. It shows that Theorem~\ref{thm:main} does not extend to all $p\in[1,2]$. Let $p_c$ be the infimum of all $p_1\in[1,2]$ such that $c_p=1$ for every $p\in[p_1,2]$. Then $1.1122\le p_c\le\frac43$. The bound in part~(b) is $1$ for $p=\frac43$ and tends to $\frac2\pi$ as $p\to1$; it is larger than the bounds $(2/\pi)^p$ and $s_{p'}^p$ (Remark~\ref{rem:compare}). It follows from Theorem~\ref{thm:quartic} and a uniform bound for $Tg$ by a truncation argument.
++Part~(a) is a consequence of a certified computation in \cite{Comp}. It shows that Theorem~\ref{thm:main} does not extend to all $p\in[1,2]$. Let $p_c$ be the infimum of all $p_1\in[1,2]$ such that $c_p=1$ for every $p\in[p_1,2]$. Then $1.1122\le p_c\le\frac43$. Since $T_p\ge c_p$, the bound in part~(b) holds for $T_p$ too. It is $1$ for $p=\frac43$ and tends to $\frac2\pi$ as $p\to1$; it is larger than the bounds $(2/\pi)^p$ for $T_p$ and $s_{p'}^p$ for $c_p$ (Remark~\ref{rem:compare}). It follows from Theorem~\ref{thm:quartic} and a uniform bound for $Tg$ by a truncation argument.
+ 
+ \subsection{The method}\label{ss:method}
+ \emph{Duality.} For real functions $f,\psi$ on $\Om_n$ we have $\E f\psi=(\E f)(\E\psi)+\E\nabla f\cdot T\psi$ (Lemma~\ref{lem:duality}). We take $\psi=|f|^{p-2}f$ and apply H\"older's inequality. Then \eqref{eq:dual} with $q=p/(p-1)$ gives \eqref{eq:main}, and $\frac43\le p\le2$ corresponds to $2\le q\le4$.
+@@ -171,7 +173,7 @@
+ Hence $e^{-16t}F(P_tg)$ is a non-increasing function of $t$. It tends to $0$ as $t\to\infty$, and so $F(g)\ge0$. The left side of \eqref{eq:flow} is a sum of squares of quadratic expressions in the Fourier coefficients of $g$. The coefficients of these expressions are given by the ten matrices of Section~\ref{ss:certificate}, which do not depend on $n$. To verify this we compare coefficients. By symmetry the comparison reduces to a polynomial identity in the seven numbers that describe the Venn diagram of four sets with empty symmetric difference (Lemma~\ref{lem:identity}).
+ 
+ \subsection{Relation to earlier work}\label{ss:credits}
+-The duality between gradient estimates on the cube and vector fields $h=(h_1,\dots,h_n)$ with $\sum_jD_jh_j=g-\E g$ is not new. For the martingale differences of $g$ it is the method of \cite{INV17,INV18}. For $p=1$ and the field $\int_0^\infty\nabla P_tg\dd t=Tg$ it is used in \cite[\S2]{ILHV}, and \cite[Theorem~2.4]{HW} extends this form to weighted graphs. The bound $|Tg|\le\frac\pi2\|g\|_\infty$ (Lemma~\ref{lem:sup}) is in \cite[\S3]{ILHV}; by duality it implies the inequality of \cite{BELP08} for $p=1$. The closest earlier form of Theorem~\ref{thm:dual} that we know is due to Zhang and Yang \cite[Theorem~2.5]{ZY}: if $q\ge2$ and $g$ is a real or complex function with $\E g=0$, then $\|\,|Tg|\,\|_q\le\frac\pi2\|g\|_q$. They write that ``no assertion is made that $\pi/2$ is optimal''. For real $g$ and $2\le q\le4$, Theorem~\ref{thm:dual} replaces $\frac\pi2$ by the sharp constant $1$. Estimates for the Riesz transforms $\nabla\Delta^{-1/2}$ on the cube, with constants that are not sharp, can be found in \cite{DIPV} and the references there.
++The duality between gradient estimates on the cube and vector fields $h=(h_1,\dots,h_n)$ with $\sum_jD_jh_j=g-\E g$ is not new. For the martingale differences of $g$ it underlies the method of \cite{INV17,INV18}, which is formulated with Bellman functions. For the field $Tg$ it was used by Hyt\"onen and Naor \cite[\S2]{HN} in a study of Pisier's inequality for functions with values in a Banach space. For $p=1$ it is used in \cite[\S2]{ILHV}, where $Tg$ is written as $\int_0^\infty\nabla P_tg\dd t$, and \cite[Theorem~2.4]{HW} extends this form to weighted graphs. The bound $|Tg|\le\frac\pi2\|g\|_\infty$ (Lemma~\ref{lem:sup}) is in \cite[\S3]{ILHV}; by duality it implies the inequality of \cite{BELP08} for $p=1$. Estimates of the form $\|\,|Tg|\,\|_q\le C\|g\|_q$ for $q\ge2$ and $\E g=0$, with a constant $C$ that does not depend on $n$, were known before, but only with $C>1$ for $q>2$. For real $g$ such an estimate is contained in a theorem of Hyt\"onen and Naor \cite[Theorem~2.1]{HN} on Banach-space-valued functions, with a constant from martingale theory. Their averaging argument and the estimate of Davis give $C=1/s_q$ for real $g$ (Section~\ref{ss:ceiling}). Zhang and Yang \cite[Theorem~2.5]{ZY} proved the estimate with $C=\frac\pi2$ for real and complex $g$; they write that ``no assertion is made that $\pi/2$ is optimal''. For real $g$ and $2\le q\le4$, Theorem~\ref{thm:dual} gives the sharp constant $C=1$. Estimates for the Riesz transforms $\nabla\Delta^{-1/2}$ on the cube, with constants that are not sharp, can be found in \cite{DIPV} and the references there.
+ 
+ Lemma~\ref{lem:interp} is a special case of real interpolation with the functional of \cite{Pee70}. We include the short proof because we need the constant $1$ and a vector-valued target. The Riesz--Thorin theorem does not apply directly, because it uses complex scalars and Theorem~\ref{thm:quartic} is available for real-valued functions only. It is standard to look for sum-of-squares certificates by semidefinite programming. As far as we know, the certificate in Section~\ref{ss:certificate} and Theorems~\ref{thm:main}--\ref{thm:hilbert} are new, and so is Corollary~\ref{cor:gauss} for sign-changing functions, except for $p$ close to $2$ \cite[Corollary~H]{Comp}. Before, inequality \eqref{eq:Tp} with the constant $1$ was known for $p=2$, in each fixed dimension for $p$ near $2$ \cite[Theorem~B]{Comp}, and for $\{0,1\}$-valued functions \cite{DIR,DIRX}.
+ 
+@@ -341,7 +343,7 @@
+ \begin{proof}
+ \emph{Step 1: region counts.} Every integer lies in an even number of the four sets. So every element of $A\cup B\cup C\cup D$ lies in exactly two of the sets or in all four. Let $n_{AB}$ be the number of elements that lie in $A$ and in $B$ but not in $C\cup D$; define $n_{CD},n_{AC},n_{BD},n_{AD},n_{BC}$ in the same way, and let $n_4$ be the number of elements of $A\cap B\cap C\cap D$. We claim that both sides of \eqref{eq:identity} depend only on these seven numbers. For the left side this is clear, because $|A|=n_{AB}+n_{AC}+n_{AD}+n_4$, $|A\cap B|=n_{AB}+n_4$, and so on.
+ 
+-On the right side it suffices to consider $K(A,B;C,D)$. Let $U=A\oplus B=C\oplus D$. An element of $A\cap B$ does not lie in $U$, so it lies in both of the sets $C$, $D$ or in neither of them. Hence an entry of type $\bl e$ of an index $I$ with $\by_{\beta,I}(A,B)\ne0$ and $\by_{\beta,I}(C,D)\ne0$ lies in all four sets. An element $i\in U$ lies in exactly one of $A,B$ and in exactly one of $C,D$. So it lies in one of the four regions counted by $n_{AC},n_{AD},n_{BC},n_{BD}$. This region determines the number $\ell(i)$ for both pairs $\{A,B\}$, $\{C,D\}$. For two elements of $U$, their two regions determine whether they are together or apart in each of the two pairs. It follows for all blocks except $\bl{3ooo}$ that the contribution of an index $I$ to \eqref{eq:K} depends only on the regions of its entries. For the block $\bl{3ooo}$ the vectors depend also on the order of the entries $i<j<k$. But all diagonal entries of $G_{\bl{3ooo}}$ are equal, and so are all its off-diagonal entries. So an index that contributes gives $\frac{221}{72}$ if the same element is apart from the other two in both pairs, and $-\frac{108}{72}$ otherwise. This depends only on the regions of the three elements. Finally, in the blocks with $|I|=3$ the entries of equal type are listed in increasing order. We have just seen that the contribution of $I$ does not depend on this order, so we may count the indices of these blocks as sets of elements. The number of such sets, and for the other blocks the number of indices, with prescribed regions depends only on the region counts. This proves the claim.
++On the right side it suffices to consider $K(A,B;C,D)$. Let $U=A\oplus B=C\oplus D$. An element of $A\cap B$ does not lie in $U$, so it lies in both of the sets $C$, $D$ or in neither of them. Hence an entry of type $\bl e$ of an index $I$ with $\by_{\beta,I}(A,B)\ne0$ and $\by_{\beta,I}(C,D)\ne0$ lies in all four sets. An element $i\in U$ lies in exactly one of $A,B$ and in exactly one of $C,D$. So it lies in one of the four regions counted by $n_{AC},n_{AD},n_{BC},n_{BD}$. This region determines the number $\ell(i)$ for both pairs $\{A,B\}$, $\{C,D\}$. For two elements of $U$, their two regions determine whether they are together or apart in each of the two pairs. It follows for all blocks except $\bl{3ooo}$ that the contribution of an index $I$ to \eqref{eq:K} depends only on the region counts and on the regions of its entries. For the block $\bl{3ooo}$ the vectors depend also on the order of the entries $i<j<k$. But all diagonal entries of $G_{\bl{3ooo}}$ are equal, and so are all its off-diagonal entries. So an index that contributes gives $\frac{221}{72}$ if the same element is apart from the other two in both pairs, and $-\frac{108}{72}$ otherwise. This depends only on the regions of the three elements. Finally, in the blocks with $|I|=3$ the entries of equal type are listed in increasing order. We have just seen that the contribution of $I$ does not depend on this order, so we may count the indices of these blocks as sets of elements. The number of such sets, and for the other blocks the number of indices, with prescribed regions depends only on the region counts. This proves the claim.
+ 
+ \emph{Step 2: no empty set.} Let $A,B,C,D$ be non-empty. Then both sides of \eqref{eq:identity} are given by polynomials of total degree at most $5$ in the seven region counts. For the left side this holds because the numbers $s$, $|A|$, $|A\cap B|$ and so on are linear in the region counts. On the right side, group the indices $I$ of a block $\beta$ by the regions of their entries. The number of indices in a group is a polynomial of degree $|I|$ in the region counts. The entries of $\by_{\beta,I}(A,B)$ are polynomials of degree at most $2$ if $|I|\le1$, at most $1$ if $|I|=2$, and $0$ if $|I|=3$. So the total degree is at most
+ \[
+@@ -516,7 +518,7 @@
+ \begin{equation}\label{eq:IV32}
+ \E f^{3/2}-(\E f)^{3/2}\le\tfrac1{\sqrt2}\,\E|\nabla f|^{3/2}\qquad(f\colon\Om_n\to[0,\infty))
+ \end{equation}
+-\cite[(12) in the arXiv version]{IV20}, and for $1<p\le2$ and smooth bounded $u\ge0$ they proved
++\cite[(12) in the arXiv version]{IV20}, see also \cite[(14)]{IV17}, and for $1<p\le2$ and smooth bounded $u\ge0$ they proved
+ \begin{equation}\label{eq:IVgauss}
+ \int u^p\dd\gamma_N-\Bigl(\int u\dd\gamma_N\Bigr)^p\le\bigl(H_k'(R_k)\bigr)^{1-p}\int|\nabla u|^p\dd\gamma_N,\qquad k=\frac1{p-1},
+ \end{equation}
+@@ -533,7 +535,7 @@
+ \[
+ d_j=\E[g\,|\,x_1,\dots,x_j]-\E[g\,|\,x_1,\dots,x_{j-1}]=\sum_{\max S=j}\hat g(S)\chi_S\qquad(1\le j\le n)
+ \]
+-satisfy $D_jd_j=d_j$ and $\sum_jD_jd_j=g-\E g$. Since the operators $D_j$ are self-adjoint, $\E fg=(\E f)(\E g)+\sum_j\E(D_jf)\,d_j$. So the field $d=(d_1,\dots,d_n)$ can replace $Tg$ in the duality argument. But for $\E g=0$ and $q>2$ the sharp constant in $\|\,|d|\,\|_q\le C\|g\|_q$, valid for all $n$, is the constant $1/s_q>1$ of Davis \cite[\S1]{INV18}. So \eqref{eq:dual} is false for $d$ in place of $Tg$. The field $Tg$ is the average of the fields $d$ over all $n!$ orders of the coordinates: in a random order, an element $j\in S$ is the last element of $S$ with probability $1/|S|$, and we obtain \eqref{eq:T}. The averaging gives the factor $1/|S|$, which is smaller than $1$ for all $|S|\ge2$.
++satisfy $D_jd_j=d_j$ and $\sum_jD_jd_j=g-\E g$. Since the operators $D_j$ are self-adjoint, $\E fg=(\E f)(\E g)+\sum_j\E(D_jf)\,d_j$. So the field $d=(d_1,\dots,d_n)$ can replace $Tg$ in the duality argument. But for $\E g=0$ and $q>2$ the sharp constant in $\|\,|d|\,\|_q\le C\|g\|_q$, valid for all $n$, is the constant $1/s_q>1$ of Davis \cite[\S1]{INV18}. So \eqref{eq:dual} is false for $d$ in place of $Tg$. The field $Tg$ is the average of the fields $d$ over all $n!$ orders of the coordinates \cite[\S3]{HN}: in a random order, an element $j\in S$ is the last element of $S$ with probability $1/|S|$, and we obtain \eqref{eq:T}. By convexity, the estimate of Davis for all orders gives $\|\,|Tg|\,\|_q\le s_q^{-1}\|g\|_q$ for $\E g=0$ and $q\ge2$. This argument does not use the gain from the averaging, that is, the factor $1/|S|$, which is smaller than $1$ for all $|S|\ge2$.
+ 
+ \section{The range below \texorpdfstring{$4/3$}{4/3}}\label{s:below}
+ 
+@@ -564,26 +566,30 @@
+ 
+ (b) We first prove that
+ \begin{equation}\label{eq:qabove4}
+-\E|Tg|^q\le\Bigl(\frac\pi2\Bigr)^{q-4}\E|g|^q\qquad(q\ge4,\ g\colon\Om_n\to\R).
++|\E g|^q+\Bigl(\frac2\pi\Bigr)^{q-4}\E|Tg|^q\le\E|g|^q\qquad(q\ge4,\ g\colon\Om_n\to\R).
+ \end{equation}
+-For $q=4$ this follows from Theorem~\ref{thm:quartic}. Let $q>4$ and $\lambda>0$. Put $g_1=\sgn(g)\min(|g|,\lambda)$ and $g_0=g-g_1$, so that $|g_0|=(|g|-\lambda)_+$. By Lemma~\ref{lem:sup}, $|Tg|\le|Tg_0|+|Tg_1|\le|Tg_0|+\frac\pi2\lambda$. By Theorem~\ref{thm:quartic} for $g_0$,
++For $q=4$ this is Theorem~\ref{thm:quartic}. Let $q>4$ and $\lambda>0$. Put $g_1=\sgn(g)\min(|g|,\lambda)$ and $g_0=g-g_1$, so that $|g_0|=(|g|-\lambda)_+$ and $|g_1|\le\lambda$. Then $|\E g|\le|\E g_0|+\lambda$, and $|Tg|\le|Tg_0|+|Tg_1|\le|Tg_0|+\frac\pi2\lambda$ by Lemma~\ref{lem:sup}. By Theorem~\ref{thm:quartic} for $g_0$,
+ \[
+-\E\bigl(|Tg|-\tfrac\pi2\lambda\bigr)_+^4\le\E|Tg_0|^4\le\E g_0^4=\E(|g|-\lambda)_+^4 .
++\bigl(|\E g|-\lambda\bigr)_+^4+\E\bigl(|Tg|-\tfrac\pi2\lambda\bigr)_+^4\le(\E g_0)^4+\E|Tg_0|^4\le\E g_0^4=\E(|g|-\lambda)_+^4 .
+ \]
+ We multiply by $\lambda^{q-5}$ and integrate over $\lambda\in(0,\infty)$. For $t\ge0$ and $c>0$ the substitution $\lambda=t\omega/c$ gives
+ \[
+ \int_0^\infty(t-c\lambda)_+^4\,\lambda^{q-5}\dd\lambda=c^{-(q-4)}\,t^q\int_0^1(1-\omega)^4\omega^{q-5}\dd\omega ,
+ \]
+-and the last integral is finite and positive because $q>4$. With $c=\frac\pi2$ on the left side and $c=1$ on the right side we obtain \eqref{eq:qabove4}.
++and the last integral is finite and positive because $q>4$. With $c=\frac\pi2$ for the second term and $c=1$ for the other two terms we obtain \eqref{eq:qabove4}.
+ 
+-Now let $1<p\le\frac43$ and $q=p/(p-1)\ge4$. Let $f\colon\Om_n\to\R$ with $\E f=0$, not identically $0$, and put $\psi=|f|^{p-2}f$ as before. Then $f\psi=|\psi|^q=|f|^p$. By Lemma~\ref{lem:duality}, H\"older's inequality and \eqref{eq:qabove4},
+-\[
+-\E|f|^p=\E\nabla f\cdot T\psi\le\|\nabla f\|_p\,\|T\psi\|_q\le\Bigl(\frac\pi2\Bigr)^{1-4/q}\|\nabla f\|_p\,\bigl(\E|f|^p\bigr)^{1/q} .
+-\]
+-We divide by $(\E|f|^p)^{1/q}$ and raise the result to the power $p$. Since $p\bigl(1-\frac4q\bigr)=p-4(p-1)=4-3p$, we get $\E|f|^p\le(\pi/2)^{4-3p}\,\E|\nabla f|^p$. For general $f$ we apply this to $f-\E f$.\qed
++Now let $1<p\le\frac43$, $q=p/(p-1)\ge4$ and $\kappa=(2/\pi)^{1-4/q}$. Let $f\colon\Om_n\to\R$ be not identically $0$, and put $\psi=|f|^{p-2}f$ as before. Then $f\psi=|\psi|^q=|f|^p$. As in \eqref{eq:holder}, Lemma~\ref{lem:duality}, H\"older's inequality and \eqref{eq:qabove4} give
++\begin{align*}
++\E|f|^p&=(\E f)(\E\psi)+\E\,(\kappa^{-1}\nabla f)\cdot(\kappa\,T\psi)\\
++&\le\bigl(|\E f|^p+\kappa^{-p}\,\E|\nabla f|^p\bigr)^{1/p}\bigl(|\E\psi|^q+\kappa^q\,\E|T\psi|^q\bigr)^{1/q}
++\le\bigl(|\E f|^p+\kappa^{-p}\,\E|\nabla f|^p\bigr)^{1/p}\bigl(\E|f|^p\bigr)^{1/q} .
++\end{align*}
++We divide by $(\E|f|^p)^{1/q}$ and raise the result to the power $p$. This gives $\kappa^p\bigl(\E|f|^p-|\E f|^p\bigr)\le\E|\nabla f|^p$. Since $p\bigl(1-\frac4q\bigr)=p-4(p-1)=4-3p$, we have $\kappa^p=(2/\pi)^{4-3p}$.\qed
+ 
+ \begin{remark}\label{rem:compare}
+ Let $1<p\le\frac43$. The bound in Proposition~\ref{prop:below}(b) is larger than $(2/\pi)^p$, because $4-3p<p$. It is also larger than $s_{p'}^p$. To see this we use that $s_\alpha$ is decreasing in $\alpha$ \cite[Lemma~A.1]{INV18}. For $\alpha=4$ the hypergeometric function is $1-2x^2+\frac13x^4$, and $s_4=(3-\sqrt6)^{1/2}<0.742$. For $\alpha=6$ it is $1-3x^2+x^4-\frac1{15}x^6$, which is negative at $x=\frac2\pi$; so $s_6<\frac2\pi$. If $p\le\frac65$, then $p'\ge6$ and $s_{p'}^p\le s_6<\frac2\pi<(2/\pi)^{4-3p}$. If $\frac65\le p\le\frac43$, then $p'\ge4$ and $s_{p'}^p\le s_4^{6/5}<0.70<0.83<(2/\pi)^{2/5}\le(2/\pi)^{4-3p}$.
++
++For real-valued $g$ the constant $\frac\pi2$ in Lemma~\ref{lem:sup} is not optimal \cite{ILHV}. The unrefereed preprint \cite[Theorem~2.4 and Corollary~6.1]{HW} claims the optimal constant $\sqrt{\pi/2}$. With this constant the proof of part~(b) would give $c_p\ge(2/\pi)^{(4-3p)/2}$.
+ \end{remark}
+ 
+ \section{Hilbert-space-valued functions near \texorpdfstring{$p=2$}{p=2}: proof of Theorem~\ref{thm:hilbert}}\label{s:hilbert}
+@@ -769,7 +775,7 @@
+ \[
+ \E\bigl(|\E g|^2+|Tg|^2\bigr)^3=\frac{28611750787}{32768000000}=0.8731\ldots>0.8675\ldots=\frac{111045881}{128000000}=\E g^6 .
+ \]
+-For this function inequality \eqref{eq:dual} with $q=6$ holds: its left side is $0.4490\ldots$.
++For this function inequality \eqref{eq:dual} with $q=6$ holds: its left side is $0.4490\ldots$. We do not know whether the stronger form holds for $q=4$. If it does, then Lemma~\ref{lem:interp} and the argument of Section~\ref{s:hilbert} give the first inequality of Theorem~\ref{thm:hilbert}(b) for all real-valued $f$ and all $p\in[\frac43,2]$.
+ 
+ \subsection{What the method needs for \texorpdfstring{$p<4/3$}{p<4/3}}\label{ss:needs}
+ Suppose that \eqref{eq:dual} holds for one exponent $q_1>4$, all $n$ and all real $g$. Then Lemma~\ref{lem:interp} gives \eqref{eq:dual} for all $q\in[2,q_1]$, and the proof of Theorem~\ref{thm:main} gives $c_p=T_p=1$ for $\frac{q_1}{q_1-1}\le p\le2$. The exponents $q_1=6$ and $q_1=8$ would give the ranges $[\frac65,2]$ and $[\frac87,2]$. But \eqref{eq:dual} does not hold for all exponents: by Proposition~\ref{prop:below}(a) it fails for every $q\ge9.92$ (for some $n$ and $g$), because $q/(q-1)\le1.1122$ for these $q$. If $q_1$ is an even integer, then the two sides of \eqref{eq:dual} are polynomials in the Fourier coefficients of $g$, and one can look for a certificate as in Section~\ref{s:quartic}.
+@@ -910,6 +916,9 @@
+ \bibitem{DIRX}
+ P.~Durcik, P.~Ivanisvili, J.~Roos and X.~Xie, \emph{Sharp isoperimetric inequalities on the Hamming cube~II: The critical exponent}, preprint, 2026, arXiv:2602.20462.
+ 
++\bibitem{HN}
++T.~Hyt\"onen and A.~Naor, \emph{Pisier's inequality revisited}, Studia Math. \textbf{215} (2013), no.~3, 221--235; arXiv:1207.5375.
++
+ \bibitem{HW}
+ B.-X.~Han and Y.-H.~Wang, \emph{Fourier positivity and sharp Poincar\'e inequalities on graphs}, preprint, 2026, arXiv:2611.09620.
+ 
+@@ -928,6 +937,9 @@
+ \bibitem{IV20}
+ P.~Ivanisvili and A.~Volberg, \emph{Poincar\'e inequality 3/2 on the Hamming cube}, Rev. Mat. Iberoam. \textbf{36} (2020), no.~1, 79--97; arXiv:1608.04021.
+ 
++\bibitem{NS}
++A.~Naor and G.~Schechtman, \emph{Remarks on non linear type and Pisier's inequality}, J. Reine Angew. Math. \textbf{552} (2002), 213--236.
++
+ \bibitem{Pee70}
+ J.~Peetre, \emph{A new approach in interpolation spaces}, Studia Math. \textbf{34} (1970), no.~1, 23--42.
+ 

@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of search_symmetric.py (floating point, evidence only)
+p=1.33333 n=10: min E|grad f|^p/(E|f|^p-|Ef|^p) over functions of x_1+...+x_n = 1.143397681
+p=1.33333 n=40: min E|grad f|^p/(E|f|^p-|Ef|^p) over functions of x_1+...+x_n = 1.124830192
+p=1.33333 n=100: min E|grad f|^p/(E|f|^p-|Ef|^p) over functions of x_1+...+x_n = 1.118147053
+p=1.33333 n=200: min E|grad f|^p/(E|f|^p-|Ef|^p) over functions of x_1+...+x_n = 1.115268732
+p=1.33333 n=400: min E|grad f|^p/(E|f|^p-|Ef|^p) over functions of x_1+...+x_n = 1.113611107
+p=1.05000 n=400: min E|grad f|^p/(E|f|^p-|Ef|^p) over functions of x_1+...+x_n = 0.962797001

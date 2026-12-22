@@ -1,0 +1,42 @@
+--- a/main.tex
++++ b/main.tex
+@@ -154,7 +154,7 @@
+ 
+ \begin{proposition}\label{prop:below}
+ \textup{(a)} $T_p<1$ for $1\le p\le1.1122$.
+-\textup{(b)} $T_p\ge(2/\pi)^{4-3p}$ for $1<p\le\frac43$.
++\textup{(b)} $T_p\ge c_p\ge(2/\pi)^{4-3p}$ for $1<p\le\frac43$.
+ \end{proposition}
+ 
+ Part~(a) is a consequence of a certified computation in \cite{Comp}. It shows that Theorem~\ref{thm:main} does not extend to all $p\in[1,2]$. Let $p_c$ be the infimum of all $p_1\in[1,2]$ such that $c_p=1$ for every $p\in[p_1,2]$. Then $1.1122\le p_c\le\frac43$. The bound in part~(b) is $1$ for $p=\frac43$ and tends to $\frac2\pi$ as $p\to1$; it is larger than the bounds $(2/\pi)^p$ and $s_{p'}^p$ (Remark~\ref{rem:compare}). It follows from Theorem~\ref{thm:quartic} and a uniform bound for $Tg$ by a truncation argument.
+@@ -564,23 +564,23 @@
+ 
+ (b) We first prove that
+ \begin{equation}\label{eq:qabove4}
+-\E|Tg|^q\le\Bigl(\frac\pi2\Bigr)^{q-4}\E|g|^q\qquad(q\ge4,\ g\colon\Om_n\to\R).
++|\E g|^q+\Bigl(\frac2\pi\Bigr)^{q-4}\E|Tg|^q\le\E|g|^q\qquad(q\ge4,\ g\colon\Om_n\to\R).
+ \end{equation}
+-For $q=4$ this follows from Theorem~\ref{thm:quartic}. Let $q>4$ and $\lambda>0$. Put $g_1=\sgn(g)\min(|g|,\lambda)$ and $g_0=g-g_1$, so that $|g_0|=(|g|-\lambda)_+$. By Lemma~\ref{lem:sup}, $|Tg|\le|Tg_0|+|Tg_1|\le|Tg_0|+\frac\pi2\lambda$. By Theorem~\ref{thm:quartic} for $g_0$,
++For $q=4$ this is Theorem~\ref{thm:quartic}. Let $q>4$ and $\lambda>0$. Put $g_1=\sgn(g)\min(|g|,\lambda)$ and $g_0=g-g_1$, so that $|g_0|=(|g|-\lambda)_+$. By Lemma~\ref{lem:sup}, $|Tg|\le|Tg_0|+|Tg_1|\le|Tg_0|+\frac\pi2\lambda$. Also $|\E g|\le|\E g_0|+\lambda$. By Theorem~\ref{thm:quartic} for $g_0$,
+ \[
+-\E\bigl(|Tg|-\tfrac\pi2\lambda\bigr)_+^4\le\E|Tg_0|^4\le\E g_0^4=\E(|g|-\lambda)_+^4 .
++(|\E g|-\lambda)_+^4+\E\bigl(|Tg|-\tfrac\pi2\lambda\bigr)_+^4\le(\E g_0)^4+\E|Tg_0|^4\le\E g_0^4=\E(|g|-\lambda)_+^4 .
+ \]
+ We multiply by $\lambda^{q-5}$ and integrate over $\lambda\in(0,\infty)$. For $t\ge0$ and $c>0$ the substitution $\lambda=t\omega/c$ gives
+ \[
+ \int_0^\infty(t-c\lambda)_+^4\,\lambda^{q-5}\dd\lambda=c^{-(q-4)}\,t^q\int_0^1(1-\omega)^4\omega^{q-5}\dd\omega ,
+ \]
+-and the last integral is finite and positive because $q>4$. With $c=\frac\pi2$ on the left side and $c=1$ on the right side we obtain \eqref{eq:qabove4}.
++and the last integral is finite and positive because $q>4$. With $c=\frac\pi2$ for $|Tg|$ and $c=1$ for $|\E g|$ and $|g|$ we obtain \eqref{eq:qabove4}.
+ 
+-Now let $1<p\le\frac43$ and $q=p/(p-1)\ge4$. Let $f\colon\Om_n\to\R$ with $\E f=0$, not identically $0$, and put $\psi=|f|^{p-2}f$ as before. Then $f\psi=|\psi|^q=|f|^p$. By Lemma~\ref{lem:duality}, H\"older's inequality and \eqref{eq:qabove4},
++Now let $1<p\le\frac43$ and $q=p/(p-1)\ge4$. Let $f\colon\Om_n\to\R$ be not identically $0$, and put $\psi=|f|^{p-2}f$ as before, so that $f\psi=|\psi|^q=|f|^p$. Let $\varrho=(\frac\pi2)^{1-4/q}$, so that $\varrho^{-q}=(\frac2\pi)^{q-4}$. By Lemma~\ref{lem:duality}, H\"older's inequality as in \eqref{eq:holder} and \eqref{eq:qabove4},
+ \[
+-\E|f|^p=\E\nabla f\cdot T\psi\le\|\nabla f\|_p\,\|T\psi\|_q\le\Bigl(\frac\pi2\Bigr)^{1-4/q}\|\nabla f\|_p\,\bigl(\E|f|^p\bigr)^{1/q} .
++\E|f|^p\le\bigl(|\E f|^p+\varrho^p\,\E|\nabla f|^p\bigr)^{1/p}\bigl(|\E\psi|^q+\varrho^{-q}\,\E|T\psi|^q\bigr)^{1/q}\le\bigl(|\E f|^p+\varrho^p\,\E|\nabla f|^p\bigr)^{1/p}\bigl(\E|f|^p\bigr)^{1/q} .
+ \]
+-We divide by $(\E|f|^p)^{1/q}$ and raise the result to the power $p$. Since $p\bigl(1-\frac4q\bigr)=p-4(p-1)=4-3p$, we get $\E|f|^p\le(\pi/2)^{4-3p}\,\E|\nabla f|^p$. For general $f$ we apply this to $f-\E f$.\qed
++We divide by $(\E|f|^p)^{1/q}$ and raise the result to the power $p$. Since $p\bigl(1-\frac4q\bigr)=p-4(p-1)=4-3p$, we get $\E|f|^p-|\E f|^p\le(\pi/2)^{4-3p}\,\E|\nabla f|^p$, that is, $c_p\ge(2/\pi)^{4-3p}$. By \eqref{eq:trivial}, $T_p\ge c_p$.\qed
+ 
+ \begin{remark}\label{rem:compare}
+ Let $1<p\le\frac43$. The bound in Proposition~\ref{prop:below}(b) is larger than $(2/\pi)^p$, because $4-3p<p$. It is also larger than $s_{p'}^p$. To see this we use that $s_\alpha$ is decreasing in $\alpha$ \cite[Lemma~A.1]{INV18}. For $\alpha=4$ the hypergeometric function is $1-2x^2+\frac13x^4$, and $s_4=(3-\sqrt6)^{1/2}<0.742$. For $\alpha=6$ it is $1-3x^2+x^4-\frac1{15}x^6$, which is negative at $x=\frac2\pi$; so $s_6<\frac2\pi$. If $p\le\frac65$, then $p'\ge6$ and $s_{p'}^p\le s_6<\frac2\pi<(2/\pi)^{4-3p}$. If $\frac65\le p\le\frac43$, then $p'\ge4$ and $s_{p'}^p\le s_4^{6/5}<0.70<0.83<(2/\pi)^{2/5}\le(2/\pi)^{4-3p}$.

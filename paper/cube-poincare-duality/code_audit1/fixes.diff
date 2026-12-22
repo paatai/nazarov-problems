@@ -1,0 +1,137 @@
+--- a/main.tex
++++ b/main.tex
+@@ -70,7 +70,7 @@
+ For $p=2$ both constants are $1$; this is the classical Poincar\'e inequality. Ivanisvili, Nazarov and Volberg write: ``To the best of our knowledge, the constants $c_p,T_p$ are unknown for $p\in[1,2)$'' \cite[\S3.5.1]{INV18}. We show that both constants are equal to $1$ for $\frac43\le p\le2$, and we find all cases of equality.
+ 
+ \subsection{History}\label{ss:history}
+-An inequality of Talagrand \cite{Tal93} implies $T_p>0$ for every $p\ge1$; see \cite[\S3.5.1]{INV18}. Bobkov and G\"otze \cite{BG99} studied discrete isoperimetric and Poincar\'e-type inequalities for product measures. Ben Efraim and Lust-Piquard \cite{BELP08} proved $\frac2\pi\|f-\E f\|_p\le\|\nabla f\|_p$ for $1\le p\le2$, that is, $T_p\ge(2/\pi)^p$. Ivanisvili, Nazarov and Volberg \cite{INV17,INV18} proved
++An inequality of Talagrand \cite{Tal93} implies $T_p>0$ for $1\le p\le2$; see \cite[\S3.5.1]{INV18}. Bobkov and G\"otze \cite{BG99} studied discrete isoperimetric and Poincar\'e-type inequalities for product measures. Ben Efraim and Lust-Piquard \cite{BELP08} proved $\frac2\pi\|f-\E f\|_p\le\|\nabla f\|_p$ for $1\le p\le2$, that is, $T_p\ge(2/\pi)^p$. Ivanisvili, Nazarov and Volberg \cite{INV17,INV18} proved
+ \begin{equation}\label{eq:INV}
+ \kappa_p\ge s_{p'}\qquad\Bigl(1<p\le2,\ p'=\tfrac p{p-1}\Bigr),
+ \end{equation}
+@@ -171,7 +171,7 @@
+ Hence $e^{-16t}F(P_tg)$ is a non-increasing function of $t$. It tends to $0$ as $t\to\infty$, and so $F(g)\ge0$. The left side of \eqref{eq:flow} is a sum of squares of quadratic expressions in the Fourier coefficients of $g$. The coefficients of these expressions are given by the ten matrices of Section~\ref{ss:certificate}, which do not depend on $n$. To verify this we compare coefficients. By symmetry the comparison reduces to a polynomial identity in the seven numbers that describe the Venn diagram of four sets with empty symmetric difference (Lemma~\ref{lem:identity}).
+ 
+ \subsection{Relation to earlier work}\label{ss:credits}
+-The duality between gradient estimates on the cube and vector fields $h=(h_1,\dots,h_n)$ with $\sum_jD_jh_j=g-\E g$ is not new. For the martingale differences of $g$ it is the method of \cite{INV17,INV18}. For $p=1$ and the field $\int_0^\infty\nabla P_tg\dd t=Tg$ it is used in \cite[\S2]{ILHV}, and \cite[Theorem~2.4]{HW} extends this form to weighted graphs. The bound $|Tg|\le\frac\pi2\|g\|_\infty$ (Lemma~\ref{lem:sup}) is in \cite[\S3]{ILHV}; by duality it implies the inequality of \cite{BELP08} for $p=1$. The closest earlier form of Theorem~\ref{thm:dual} that we know is due to Zhang and Yang \cite[Theorem~2.5]{ZY}: if $q\ge2$ and $g$ is a real or complex function with $\E g=0$, then $\|\,|Tg|\,\|_q\le\frac\pi2\|g\|_q$. They write that ``no assertion is made that $\pi/2$ is optimal''. For real $g$ and $2\le q\le4$, Theorem~\ref{thm:dual} replaces $\frac\pi2$ by the sharp constant $1$. Estimates for the Riesz transforms $\nabla\Delta^{-1/2}$ on the cube, with constants that are not sharp, can be found in \cite{DIPV} and the references there.
++The duality between gradient estimates on the cube and vector fields $h=(h_1,\dots,h_n)$ with $\sum_jD_jh_j=g-\E g$ is not new. For the martingale differences of $g$ it corresponds to the method of \cite{INV17,INV18}, a Legendre transform of Bellman functions. For $p=1$ and the field $\int_0^\infty\nabla P_tg\dd t=Tg$ it is used in \cite[\S2]{ILHV}, and \cite[Theorem~2.4]{HW} extends this form to weighted graphs. The closest earlier form of Theorem~\ref{thm:dual} that we know is due to Ben Efraim and Lust-Piquard: in our normalization, the proof of \cite[Theorem~5.1 in the arXiv version]{BELP08} (for $2$-convex spaces and the exponent $\beta=1$) gives $\|\,|Tg|\,\|_q\le\frac\pi2\|g\|_q$ for $2\le q\le\infty$ and all real or complex functions $g$ with $\E g=0$. Proofs without non-commutative methods are in \cite[\S3]{ILHV} for $q=\infty$ (Lemma~\ref{lem:sup}) and in \cite[Theorem~2.5]{ZY} for $2\le q<\infty$. By duality Lemma~\ref{lem:sup} implies the inequality of \cite{BELP08} for $p=1$. For real $g$ and $2\le q\le4$, Theorem~\ref{thm:dual} replaces $\frac\pi2$ by the sharp constant $1$. Estimates for the Riesz transforms $\nabla\Delta^{-1/2}$ on the cube, with constants that are not sharp, can be found in \cite{DIPV} and the references there.
+ 
+ Lemma~\ref{lem:interp} is a special case of real interpolation with the functional of \cite{Pee70}. We include the short proof because we need the constant $1$ and a vector-valued target. The Riesz--Thorin theorem does not apply directly, because it uses complex scalars and Theorem~\ref{thm:quartic} is available for real-valued functions only. It is standard to look for sum-of-squares certificates by semidefinite programming. As far as we know, the certificate in Section~\ref{ss:certificate} and Theorems~\ref{thm:main}--\ref{thm:hilbert} are new, and so is Corollary~\ref{cor:gauss} for sign-changing functions, except for $p$ close to $2$ \cite[Corollary~H]{Comp}. Before, inequality \eqref{eq:Tp} with the constant $1$ was known for $p=2$, in each fixed dimension for $p$ near $2$ \cite[Theorem~B]{Comp}, and for $\{0,1\}$-valued functions \cite{DIR,DIRX}.
+ 
+@@ -341,7 +341,7 @@
+ \begin{proof}
+ \emph{Step 1: region counts.} Every integer lies in an even number of the four sets. So every element of $A\cup B\cup C\cup D$ lies in exactly two of the sets or in all four. Let $n_{AB}$ be the number of elements that lie in $A$ and in $B$ but not in $C\cup D$; define $n_{CD},n_{AC},n_{BD},n_{AD},n_{BC}$ in the same way, and let $n_4$ be the number of elements of $A\cap B\cap C\cap D$. We claim that both sides of \eqref{eq:identity} depend only on these seven numbers. For the left side this is clear, because $|A|=n_{AB}+n_{AC}+n_{AD}+n_4$, $|A\cap B|=n_{AB}+n_4$, and so on.
+ 
+-On the right side it suffices to consider $K(A,B;C,D)$. Let $U=A\oplus B=C\oplus D$. An element of $A\cap B$ does not lie in $U$, so it lies in both of the sets $C$, $D$ or in neither of them. Hence an entry of type $\bl e$ of an index $I$ with $\by_{\beta,I}(A,B)\ne0$ and $\by_{\beta,I}(C,D)\ne0$ lies in all four sets. An element $i\in U$ lies in exactly one of $A,B$ and in exactly one of $C,D$. So it lies in one of the four regions counted by $n_{AC},n_{AD},n_{BC},n_{BD}$. This region determines the number $\ell(i)$ for both pairs $\{A,B\}$, $\{C,D\}$. For two elements of $U$, their two regions determine whether they are together or apart in each of the two pairs. It follows for all blocks except $\bl{3ooo}$ that the contribution of an index $I$ to \eqref{eq:K} depends only on the regions of its entries. For the block $\bl{3ooo}$ the vectors depend also on the order of the entries $i<j<k$. But all diagonal entries of $G_{\bl{3ooo}}$ are equal, and so are all its off-diagonal entries. So an index that contributes gives $\frac{221}{72}$ if the same element is apart from the other two in both pairs, and $-\frac{108}{72}$ otherwise. This depends only on the regions of the three elements. Finally, in the blocks with $|I|=3$ the entries of equal type are listed in increasing order. We have just seen that the contribution of $I$ does not depend on this order, so we may count the indices of these blocks as sets of elements. The number of such sets, and for the other blocks the number of indices, with prescribed regions depends only on the region counts. This proves the claim.
++On the right side it suffices to consider $K(A,B;C,D)$. Let $U=A\oplus B=C\oplus D$. An element of $A\cap B$ does not lie in $U$, so it lies in both of the sets $C$, $D$ or in neither of them. Hence an entry of type $\bl e$ of an index $I$ with $\by_{\beta,I}(A,B)\ne0$ and $\by_{\beta,I}(C,D)\ne0$ lies in all four sets. An element $i\in U$ lies in exactly one of $A,B$ and in exactly one of $C,D$. So it lies in one of the four regions counted by $n_{AC},n_{AD},n_{BC},n_{BD}$. This region determines the number $\ell(i)$ for both pairs $\{A,B\}$, $\{C,D\}$. For two elements of $U$, their two regions determine whether they are together or apart in each of the two pairs. It follows for all blocks except $\bl{3ooo}$ that, for given region counts, the contribution of an index $I$ to \eqref{eq:K} depends only on the regions of its entries. For the block $\bl{3ooo}$ the vectors depend also on the order of the entries $i<j<k$. But all diagonal entries of $G_{\bl{3ooo}}$ are equal, and so are all its off-diagonal entries. So an index that contributes gives $\frac{221}{72}$ if the same element is apart from the other two in both pairs, and $-\frac{108}{72}$ otherwise. This depends only on the regions of the three elements. Finally, in the blocks with $|I|=3$ the entries of equal type are listed in increasing order. We have just seen that the contribution of $I$ does not depend on this order, so we may count the indices of these blocks as sets of elements. The number of such sets, and for the other blocks the number of indices, with prescribed regions depends only on the region counts. This proves the claim.
+ 
+ \emph{Step 2: no empty set.} Let $A,B,C,D$ be non-empty. Then both sides of \eqref{eq:identity} are given by polynomials of total degree at most $5$ in the seven region counts. For the left side this holds because the numbers $s$, $|A|$, $|A\cap B|$ and so on are linear in the region counts. On the right side, group the indices $I$ of a block $\beta$ by the regions of their entries. The number of indices in a group is a polynomial of degree $|I|$ in the region counts. The entries of $\by_{\beta,I}(A,B)$ are polynomials of degree at most $2$ if $|I|\le1$, at most $1$ if $|I|=2$, and $0$ if $|I|=3$. So the total degree is at most
+ \[
+@@ -538,7 +538,7 @@
+ \section{The range below \texorpdfstring{$4/3$}{4/3}}\label{s:below}
+ 
+ \subsection{The bound for \texorpdfstring{$Tg$}{Tg} in the uniform norm}
+-The following lemma is due to \cite[\S3]{ILHV}; we also need it for complex Hilbert spaces.
++The following lemma is due to \cite{BELP08} and, with this proof, to \cite[\S3]{ILHV}; see Section~\ref{ss:credits}. We also need it for complex Hilbert spaces.
+ 
+ \begin{lemma}\label{lem:sup}
+ Let $H$ be a real or complex Hilbert space and $g\colon\Om_n\to H$. Then $\ |Tg(x)|\le\frac\pi2\,\|g\|_\infty$ for all $x\in\Om_n$.
+@@ -633,37 +633,37 @@
+ In both cases $\Gamma(a,b)\ge(1+\frac\delta2)(1-3.4\delta)|b|^2\ge(1-4\delta)|b|^2$.
+ \end{proof}
+ 
+-Let $P_{\ge2}g=\sum_{|S|\ge2}\hat g(S)\chi_S$ and $T_2=\wT P_{\ge2}$. We extend $T_2$ to a complex-linear operator on functions with values in the complexification $H_\C$ of $H$.
++Let $P_{\ge2}g=\sum_{|S|\ge2}\hat g(S)\chi_S$ and $T_{\ge2}=\wT P_{\ge2}$. We extend $T_{\ge2}$ to a complex-linear operator on functions with values in the complexification $H_\C$ of $H$.
+ 
+ \begin{lemma}\label{lem:level2}
+-For $f\colon\Om_n\to H_\C$ we have $\ \E|T_2f|^2\le\frac12\E|f|^2$ and $\ \|T_2f\|_\infty\le(1+\frac\pi2)\|f\|_\infty$.
++For $f\colon\Om_n\to H_\C$ we have $\ \E|T_{\ge2}f|^2\le\frac12\E|f|^2$ and $\ \|T_{\ge2}f\|_\infty\le(1+\frac\pi2)\|f\|_\infty$.
+ \end{lemma}
+ 
+ \begin{proof}
+-By \eqref{eq:T}, $\E|T_2f|^2=\sum_{|S|\ge2}|S|^{-1}|\hat f(S)|^2\le\frac12\E|f|^2$. For the second estimate, note that $T_2f=(0,Tf-(\hat f(\{j\})x_j)_{j\le n})$. Moreover $\sum_j|\hat f(\{j\})|^2\le\E|f|^2\le\|f\|_\infty^2$. So the second estimate follows from Lemma~\ref{lem:sup}.
++By \eqref{eq:T}, $\E|T_{\ge2}f|^2=\sum_{|S|\ge2}|S|^{-1}|\hat f(S)|^2\le\frac12\E|f|^2$. For the second estimate, note that $T_{\ge2}f=(0,Tf-(\hat f(\{j\})x_j)_{j\le n})$. Moreover $\sum_j|\hat f(\{j\})|^2\le\E|f|^2\le\|f\|_\infty^2$. So the second estimate follows from Lemma~\ref{lem:sup}.
+ \end{proof}
+ 
+ \begin{lemma}\label{lem:weighted}
+ Let $C_*=2+\frac\pi2$. For all $\delta>0$, $\alpha\ge0$ and $f\colon\Om_n\to H$,
+ \[
+-\E\max(\alpha,|T_2f|)^\delta|T_2f|^2\le\tfrac12C_*^\delta\,\E\max(\alpha,|f|)^\delta|f|^2 .
++\E\max(\alpha,|T_{\ge2}f|)^\delta|T_{\ge2}f|^2\le\tfrac12C_*^\delta\,\E\max(\alpha,|f|)^\delta|f|^2 .
+ \]
+ \end{lemma}
+ 
+ \begin{proof}
+-By continuity we may assume $\alpha>0$. Let $b=T_2f$; we may assume that $b$ is not identically $0$. Put $\tau=\delta/2$, $W=\max(\alpha,|f|)$, $V=\max(\alpha,|b|)$, and
++By continuity we may assume $\alpha>0$. Let $b=T_{\ge2}f$; we may assume that $b$ is not identically $0$. Put $\tau=\delta/2$, $W=\max(\alpha,|f|)$, $V=\max(\alpha,|b|)$, and
+ \[
+ f_z=W^{\tau-z}f\quad(z\in\C),\qquad\mathcal N=\bigl(\E V^{2\tau}|b|^2\bigr)^{1/2}>0,\qquad b_0=\mathcal N^{-1}V^\tau b .
+ \]
+ Then $f_\tau=f$ and $\E|b_0|^2=1$. If we replace $(f,\alpha)$ by a positive multiple, both sides of the claim are multiplied by the same factor. So we may assume $\E|f_0|^2=\E W^\delta|f|^2=1$. The claim is now $\mathcal N^2\le\frac12C_*^\delta$.
+ 
+-Consider the function $\Theta(z)=\E\bigl[T_2f_z\cdot V^zb_0\bigr]$, where the dot denotes the complex-bilinear extension of the inner product of $H^{1+n}$. It is an entire function of $z$, and it is bounded in the strip $0\le\re z\le1+\tau$, because $W$ and $V$ are bounded above and $W,V\ge\alpha>0$. Moreover $\Theta(\tau)=\mathcal N^{-1}\E\ip b{V^{2\tau}b}=\mathcal N$.
++Consider the function $\Theta(z)=\E\bigl[T_{\ge2}f_z\cdot V^zb_0\bigr]$, where the dot denotes the complex-bilinear extension of the inner product of $H^{1+n}$. It is an entire function of $z$, and it is bounded in the strip $0\le\re z\le1+\tau$, because $W$ and $V$ are bounded above and $W,V\ge\alpha>0$. Moreover $\Theta(\tau)=\mathcal N^{-1}\E\ip b{V^{2\tau}b}=\mathcal N$.
+ 
+ \emph{The line $\re z=0$.} Here $|f_z|=|f_0|$ and $|V^zb_0|=|b_0|$. By Lemma~\ref{lem:level2} and the Cauchy--Schwarz inequality, $|\Theta(z)|\le2^{-1/2}\|f_0\|_2\|b_0\|_2=2^{-1/2}$.
+ 
+ \emph{The line $\re z=1+\tau$.} Here $|f_z|=|f|/W\le1$ and $|f_z|=W^{-1-\tau}|f_0|\le\alpha^{-1-\tau}|f_0|$, so that $\|f_z\|_2\le\alpha^{-1-\tau}$. On the set $\{|b|>\alpha\}$ we have $V=|b|$ and $|V^zb_0|=\mathcal N^{-1}V^{2\tau}|b|^2$, so the integral of $|V^zb_0|$ over this set is at most $\mathcal N$. On the complement we have $V=\alpha$ and $|V^zb_0|=\alpha^{1+\tau}|b_0|$. By Lemma~\ref{lem:level2},
+ \[
+-|\Theta(z)|\le\|T_2f_z\|_\infty\,\mathcal N+\|T_2f_z\|_2\,\alpha^{1+\tau}\|b_0\|_2\le\bigl(1+\tfrac\pi2\bigr)\mathcal N+2^{-1/2} .
++|\Theta(z)|\le\|T_{\ge2}f_z\|_\infty\,\mathcal N+\|T_{\ge2}f_z\|_2\,\alpha^{1+\tau}\|b_0\|_2\le\bigl(1+\tfrac\pi2\bigr)\mathcal N+2^{-1/2} .
+ \]
+ 
+ We apply the three lines theorem at the point $\tau=\theta(1+\tau)$, $\theta=\tau/(1+\tau)$:
+@@ -721,7 +721,7 @@
+ \[
+ L=m_0+\sum_{j=1}^nm_jx_j,\qquad k=g-L=P_{\ge2}g,\qquad s=(\E|L|^2)^{1/2} .
+ \]
+-If $s=0$, then $\wT g=T_2g$, and Lemma~\ref{lem:weighted} with $\alpha=0$ gives $\E|\wT g|^q\le\frac12C_*^\delta\,\E|g|^q\le\E|g|^q$. Let $s>0$. Put $a=\wT L=(m_0,m_1x_1,\dots,m_nx_n)$ and $b=\wT k=T_2k$. The function $|a|$ is constant and equal to $s$. The Walsh expansion of $a$ contains only $\chi_S$ with $|S|\le1$, and that of $b$ only $\chi_S$ with $|S|\ge2$. Hence $\E|a|^{q-2}\ip ab=s^{q-2}\E\ip ab=0$. With the notation of Lemma~\ref{lem:taylor},
++If $s=0$, then $\wT g=T_{\ge2}g$, and Lemma~\ref{lem:weighted} with $\alpha=0$ gives $\E|\wT g|^q\le\frac12C_*^\delta\,\E|g|^q\le\E|g|^q$. Let $s>0$. Put $a=\wT L=(m_0,m_1x_1,\dots,m_nx_n)$ and $b=\wT k=T_{\ge2}k$. The function $|a|$ is constant and equal to $s$. The Walsh expansion of $a$ contains only $\chi_S$ with $|S|\le1$, and that of $b$ only $\chi_S$ with $|S|\ge2$. Hence $\E|a|^{q-2}\ip ab=s^{q-2}\E\ip ab=0$. With the notation of Lemma~\ref{lem:taylor},
+ \begin{equation}\label{eq:twoexp}
+ \E|\wT g|^q=s^q+\E\Gamma(a,b),\qquad\E|g|^q=\E|L|^q+q\,\E|L|^\delta\ip Lk+\E\Gamma(L,k).
+ \end{equation}
+@@ -774,7 +774,7 @@
+ \subsection{What the method needs for \texorpdfstring{$p<4/3$}{p<4/3}}\label{ss:needs}
+ Suppose that \eqref{eq:dual} holds for one exponent $q_1>4$, all $n$ and all real $g$. Then Lemma~\ref{lem:interp} gives \eqref{eq:dual} for all $q\in[2,q_1]$, and the proof of Theorem~\ref{thm:main} gives $c_p=T_p=1$ for $\frac{q_1}{q_1-1}\le p\le2$. The exponents $q_1=6$ and $q_1=8$ would give the ranges $[\frac65,2]$ and $[\frac87,2]$. But \eqref{eq:dual} does not hold for all exponents: by Proposition~\ref{prop:below}(a) it fails for every $q\ge9.92$ (for some $n$ and $g$), because $q/(q-1)\le1.1122$ for these $q$. If $q_1$ is an even integer, then the two sides of \eqref{eq:dual} are polynomials in the Fourier coefficients of $g$, and one can look for a certificate as in Section~\ref{s:quartic}.
+ 
+-There is some numerical evidence, which we do not use in any proof. In gradient searches over all functions on $\Om_n$ with $2\le n\le7$ for $q\in\{4,6,8,9\}$, and over functions of $x_1+\dots+x_n$ with $n\in\{10,40,100,200\}$ for $q\in\{4,6,8\}$, no violation of \eqref{eq:dual} was found. For $q=12$ and $n\in\{40,100,200\}$ there are violations among the functions of $x_1+\dots+x_n$, in agreement with Proposition~\ref{prop:below}(a).
++There is some numerical evidence, which we do not use in any proof (the programs are in the folder \path{code_A/} of Section~\ref{ss:finite}). In gradient searches over all functions on $\Om_n$ with $2\le n\le7$ for $q\in\{4,6,8,9\}$, and over functions of $x_1+\dots+x_n$ with $n\in\{10,40,100,200\}$ for $q\in\{4,6,8\}$, no violation of \eqref{eq:dual} was found. For $q=12$ and $n\in\{40,100,200\}$ there are violations among the functions of $x_1+\dots+x_n$, in agreement with Proposition~\ref{prop:below}(a).
+ 
+ \subsection{Open problems}\label{ss:open}
+ 
+@@ -782,7 +782,7 @@
+ Determine $c_p$ and $T_p$ for $1<p<\frac43$. In particular, determine the number $p_c\in[1.1122,\frac43]$ defined after Proposition~\ref{prop:below}.
+ \end{problem}
+ 
+-The numerical experiments in \cite{Comp} are consistent with $\kappa_p=1$ for all $p\ge1.12$. They suggest that the best constant in the corresponding inequality in Gauss space crosses $1$ at $p_*\approx1.1156$. By the central limit theorem, $c_p$ is at most the best constant in Gauss space. For $p=1$ the value of $c_1=T_1$ is claimed in the unrefereed preprints \cite{HW,Tom}.
++The numerical experiments in \cite{Comp} are consistent with $\kappa_p=1$ for all $p\ge1.12$. They suggest that the best constant in the corresponding inequality in Gauss space crosses $1$ at $p_*\approx1.1156$. By the central limit theorem, $c_p$ is at most the best constant in Gauss space.
+ 
+ \begin{problem}\label{prob:q6}
+ Does \eqref{eq:dual} hold for $q=6$ or for $q=8$, for all $n$ and all $g\colon\Om_n\to\R$?
+@@ -798,7 +798,7 @@
+ 
+ \section{A program for the finite verification}\label{app:program}
+ 
+-The following Python~3 program performs the computation of Section~\ref{ss:finite} in exact arithmetic. The dictionary \texttt{G} contains the matrices $G_\beta$. The function \texttt{phi} returns the non-zero vectors $\by_{\beta,I}(A,B)$ of Table~\ref{tab:vectors} and (V2), \texttt{K} is the function \eqref{eq:K}, and \texttt{left} is the left side of \eqref{eq:identity}. The program prints the pivots of Table~\ref{tab:pivots} and at the end the list \texttt{[1419, 260, 36]}. If one of the checks failed, it would stop with an error message. (The interpreter option \texttt{-O} switches off these checks and must not be used.)
++The following Python~3 program performs the computation of Section~\ref{ss:finite} in exact arithmetic. The dictionary \texttt{G} contains the matrices $G_\beta$. The function \texttt{phi} returns the vectors $\by_{\beta,I}(A,B)$ listed in Table~\ref{tab:vectors} and (V2), \texttt{K} is the function \eqref{eq:K}, and \texttt{left} is the left side of \eqref{eq:identity}. The program prints the pivots of Table~\ref{tab:pivots} and at the end the list \texttt{[1419, 260, 36]}. If one of the checks failed, it would stop with an error message. (The interpreter option \texttt{-O} switches off these checks and must not be used.)
+ 
+ \smallskip
+ {\footnotesize
+@@ -825,7 +825,7 @@
+         A = [[x - r[0]*y/A[0][0] for x, y in zip(r[1:], A[0][1:])] for r in A[1:]]
+     return p
+ 
+-def phi(A, B):                                   # the non-zero vectors y_{beta,I}(A,B)
++def phi(A, B):                                   # the vectors y_{beta,I}(A,B) that are listed
+     a, b, U, V, v = len(A), len(B), sorted(A ^ B), sorted(A & B), {}
+     if a == b == 0: return v
+     if a == 0 or b == 0:
+@@ -884,7 +884,7 @@
+ \begin{thebibliography}{99}
+ 
+ \bibitem{BELP08}
+-L.~Ben Efraim and F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab. Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602.
++L.~Ben Efraim and F.~Lust-Piquard, \emph{Poincar\'e type inequalities on the discrete cube and in the CAR algebra}, Probab. Theory Related Fields \textbf{141} (2008), no.~3--4, 569--602; arXiv:math/0702233.
+ 
+ \bibitem{BG99}
+ S.~G.~Bobkov and F.~G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab. Theory Related Fields \textbf{114} (1999), no.~2, 245--277.
