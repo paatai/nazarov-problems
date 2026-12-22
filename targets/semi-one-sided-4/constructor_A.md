@@ -52,8 +52,9 @@ t_{k,1} ≥ 0 and t_{k,i+1} ≥ θ(t_{k,i}+ℓ_{k,i}) for all i. If for some C >
 
 then f ≡ 0. Here α_f(a) = inf_{|E|≤a}∫_{ℝ∖E}|f|², f̂(ξ) = ∫f(x)e(−ξx)dx, ℝ_− = (−∞,0).
 In particular (Λ_k = κb_k, κ ≥ 1): if a_k, b_k → ∞ and e^{Ca_kb_k}(α_f(a_k)+∫_{ℝ_−∖Σ_k}|f̂|²) → 0 with C > κC*(θ), then f ≡ 0. So Problem Q
-has a positive answer, without the logarithm, whenever the sets that (nearly) attain β_f(b_k) can be taken inside a window
-[−κb_k, 0) and short intervals at θ-lacunary distances, for any number of these intervals.
+has a positive answer, without the logarithm, for functions f such that for these k there are sets Σ_k of this form with
+∫_{ℝ_−∖Σ_k}|f̂|² ≤ Kβ_f(b_k) (K independent of k): the far part of the spectral set may consist of any number of short intervals at
+θ-lacunary distances.
 
 **Corollary 5 (uniqueness).** Let θ > 1 and let Q = {q_1 < q_2 < …} ⊂ ℕ satisfy q_{j+1} ≥ θq_j. Let f ∈ L²(𝕋) with f̂(−m) = 0 for every
 m ≥ 1 with m ∉ Q. If |{x : f(x) = 0}| > R(θ)/(R(θ)+1), then f = 0 a.e.
@@ -148,7 +149,8 @@ and that the J_i are ordered: t_{i+1} ≥ t_i+ℓ_i. Let i_0 be the least i with
 (a) *For i ≥ max(i_0,2): t_i ≥ θ′(t_{i−1}+ℓ_{i−1}).* We have t_i ≥ θ(t_{i−1}+ℓ_{i−1})−(θ−1)|λ|, and this is ≥ θ′(t_{i−1}+ℓ_{i−1})
 if t_{i−1}+ℓ_{i−1} ≥ 2|λ|, because θ−θ′ = (θ−1)/2. This holds for i > i_0, since t_{i−1} ≥ t_{i_0} ≥ θ′W ≥ Λ_k ≥ 2|λ|. If i = i_0 and
 t_{i−1}+ℓ_{i−1} < 2|λ|, then t_i ≥ θ′W ≥ 2θ′|λ| > θ′(t_{i−1}+ℓ_{i−1}), because W ≥ Λ_k ≥ 2|λ|.
-(b) *t_{i_0} ≥ θ′Λ′ (if i_0 < ∞).* If Λ′ = W, this is the definition of i_0. Otherwise Λ′ = t_{i_0−1}+ℓ_{i_0−1}, and (a) applies.
+(b) *t_{i_0} ≥ θ′Λ′ (if i_0 < ∞).* If Λ′ = W, this is the definition of i_0. Otherwise Λ′ = t_{i_0−1}+ℓ_{i_0−1} (the supremum is attained
+at the last interval with i < i_0, because t_i+ℓ_i is non-decreasing), and (a) applies.
 So Σ^far ⊂ (−∞, −Λ′).
 (c) *If ξ < −Λ′ and ξ ∉ Σ^far, then ξ+λ ∈ ℝ_−∖Σ_k.* First, ξ+λ < −W+λ ≤ −Λ_k ≤ 0, so ξ+λ ∈ ℝ_− and ξ+λ ∉ [−Λ_k,0). If ξ+λ ∈ J_{k,i},
 then ξ ∈ J_i; for i < i_0 this contradicts |ξ| > Λ′, for i ≥ i_0 it contradicts ξ ∉ Σ^far. So
@@ -162,7 +164,7 @@ h ∈ H² with ‖h‖ ≤ 1, ∫_F|h|² ≤ ρ² := (5/3)δ_k and h = Σ_{m∈�
 |∫_Eg| ≤ 2(9.6a′)^{1/2}|B̂(L)|. We replace F by a subset of measure ν, and ρ ≤ 1 for large k.
 
 **Step 3 (the head).** Let N = D and {k_1 < … < k_n} = {|m| : m ∈ ℳ}. The coefficients of h below D sit in [D−L, D−1] and at the
-positions D−|m|, and ĥ(D) = B̂(L), because |m| ≥ L+1 for m ∈ ℳ. So h is in Setting (S) with this N and L.
+positions D−|m| < D−L, and ĥ(D) = B̂(L). So h is in Setting (S) with this N and L.
 *Lacunarity.* The length of J_i is at most c(θ)/a_k = 1/(8a′) < 1/(4a′) ≤ ω, so J_i contains at most one point of ωℤ. If k_jω = |m|ω with
 mω ∈ J_i and k_{j+1}ω = |m′|ω with m′ω ∈ J_{i′}, then i < i′ (the intervals are ordered by distance from 0), and by (a)
 k_{j+1}ω ≥ t_{i′} ≥ θ′(t_{i′−1}+ℓ_{i′−1}) ≥ θ′(t_i+ℓ_i) ≥ θ′k_jω. By (b), k_1ω ≥ t_{i_0} ≥ θ′Λ′, so
@@ -194,24 +196,27 @@ with
 Σ_jc_j(δW)^(A+j) = Σ_{m>κ}Ŵ(m)(cδ)^(A+s−m) and Σ_jc_jR_j = Σ_{m≤κ}v̂(m)(cδ)^(A+s−m). By duality in ℓ² there is W with
 (δW)^(A+j) = −R_j for all j and ‖W‖² = sup_c|Σ_jc_jR_j|²/‖(cδ)_{≤A+s−κ−1}‖² ≤ ‖v‖²sup_c‖(cδ)_{[A+s−κ,A+s]}‖²/‖(cδ)_{≤A+s−κ−1}‖². The
 denominators do not vanish, because the coefficient of lowest order of cδ is that of c. Since W ⊥ v, the claim follows. ∎
-For s = 1 this is the step in Theorem 1. **The missing piece (local block lemma):** bound the supremum in Proposition 6 by
-C^s·(P(A+s)/P(A′))^τ with absolute constants C and τ, where A′ is a fixed fraction of A (or find a potential function that gives such a
-bound after summation over the blocks). Together with §3 this would give (L*) for heads that are unions of blocks at lacunary
-distances, and Problem Q for spectral sets that are unions of intervals of arbitrary length at lacunary distances. For s = 1 it is
-trivial (C = τ = 1). For the block next to the target no such estimate is needed: there is only one, and 2.2 bounds its cost by
-2^sρ^{−2(1−ν)}.
-*Heuristic remark (not used).* The supremum compares the growth of cδ for the best c, so a polynomial c of degree s−1 may vanish near
-places where δ has already become large. In a set F that is refined at s far apart places at s different scales the one-step bound may
-therefore count the same growth up to about s times. So a one-step bound with absolute τ is probably false for the block-by-block
-construction, and an amortized argument over many scales will be needed. This is a loss of the construction, not of the exact cost;
-in all computed examples the exact cost stays below P^{1.25} (Section 6).
+For s = 1 this is the step in Theorem 1. **The missing piece.** Treat a head that is a union of blocks B_i = {A_i+1,…,A_i+s_i} at
+lacunary distances block by block with Proposition 6. What is needed is a bound C^{Σs_i}·ρ^{−τ(1−ν)}, with absolute C and τ, for the
+product over i of the suprema. It would follow from a one-step bound (*local block lemma*): the supremum is at most
+C^s(P(A+s)/P(κ′))^τ whenever 0 ≤ κ′ ≤ η(A−κ) and s ≤ A+1, for some absolute C, τ, η > 0; then the telescoping of §3 works with the
+separation A_i−κ_{i−1} ≥ κ_{i−r}/η. For s = 1 it is trivial (C = τ = η = 1). This would give (L*) for heads that are unions of blocks at
+lacunary distances, and Problem Q for spectral sets that are unions of intervals of any lengths at lacunary distances; the restriction
+s ≤ A+1 is harmless there, because |Σ| ≤ b and the window may be taken at least as long as b. The block next to the target needs no such
+bound: its cost is at most 2^sρ^{−2(1−ν)} by 2.2.
+*Heuristic remark (not used).* The supremum uses the best c for each block, and a polynomial c of degree s−1 can vanish near places
+where δ has already become large. In a set F that is refined at s far apart places, one after the other at s different scales, the
+one-step bounds may therefore count the same growth up to about s times. So the local block lemma may be false with an absolute τ, and
+one may need an argument that bounds the product over all blocks directly. This would be a loss of the block-by-block construction,
+not necessarily of the exact cost: in all computed examples (n ≤ 20) the exact cost stays below P^{1.25} (Section 6).
 
 **5.3. Attempts in the opposite direction.** The exact cost of a head is 1/dist(e_0, V), where V is spanned by the vectors
 (δ_k, …, δ_0, 0, …), k in the head. For single terms the costs telescope and are together at most ρ^{−(1−ν)}, so a counterexample to (L*)
 must use interactions between the terms. The two natural candidates, additive resonances (Fibonacci distances) and sets
 𝕋∖F = {Σ_scos(2πk_sx+φ_s) > τ} whose Fourier coefficients at the head frequencies are as large as possible, turned out to be harmless:
-Corollary 3 covers lacunary heads for every F of large measure, and exact computations (Section 6) for heads with several terms per scale show that
-the cost per head term does not grow with the number of scales. I found no counterexample.
+Corollary 3 covers lacunary heads for every F of large measure, and in the exact computations
+for heads with several terms per scale (Section 6, n ≤ 20) the cost per head term did not grow with the number of scales. I found no
+counterexample.
 
 ## 6. Numerics [numerical; not used in the proofs] (`code_A/`)
 All values are computed in ball arithmetic from the exact Gram formula for the least norm of a certificate, for sets F whose

@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 lowest eigenvalue of the mode-4 block (degree <= 90) at a=.12,.15,.2,.25: [-0.013383, -0.00207, 0.017168, 0.036308]
 a_0 = 0.15542059 ; two smallest singular values 4.8e-15, 0.091
 setup 41s, unknowns 156, directions 456

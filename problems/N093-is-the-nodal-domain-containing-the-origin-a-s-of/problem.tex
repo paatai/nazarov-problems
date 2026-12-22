@@ -40,7 +40,9 @@ no.~3, 205--278; arXiv:1507.02017, DOI~10.15407/mag12.03.205; \S1.1.3 ``What can
 for the random plane wave, and more generally for all fields whose law is invariant under the rotation by some angle that is not a multiple of $\pi$ (conditions: no atoms of the spectral measure, sixth moment finite): almost surely, for all rays $r\subset\R^2$ simultaneously, all
 components of $\{x\notin r:F(x)\ne0\}$ are bounded. \emph{In the whole plane} the answer to (a) is yes, and all level lines are bounded, for all fields whose spectral measure lies between two
 positive multiples of the spectral measure of a nonnegative covariance, under mild regularity conditions. The covariance of the field itself may change sign, as for $(b-|x|^2)e^{-|x|^2/2}$,
-$b>2$. If the field has the symmetries of the square and its covariance is $O(|x|^{-\beta})$ with $\beta>4$, then $\P\{\operatorname{vol}(G_0)>t\}\le C't^{-c'}$ with some $c'>0$. In the
+$b>2$. If the field has the symmetries of the square and its covariance is $O(|x|^{-\beta})$ with $\beta>4$, then $\P\{\operatorname{vol}(G_0)>t\}\le C't^{-c'}$ with some $c'>0$.
+For additive fields $g_1(x_1)+g_2(x_2)$ with equal variances and some decay of correlations,
+$\P\{\operatorname{vol}(G_0)>t\}=t^{-\eta/(2-\eta)+o(1)}$ with $\eta=\frac12\bigl(5-\sqrt{13+4\sqrt5}\bigr)$. In the
 whole plane the random plane wave remains open (see Section~\ref{sec:ours}).
 
 \section{Statement}
@@ -386,13 +388,62 @@ correlations that depend on the shape of the rectangle. This may overlap with (2
 is new as far as we can tell. An inequality of the same form, $\P(E_1\cap E_2)\ge(\P(E_1)\P(E_2))^C$, is due to Bollob\'as and Riordan \cite[Lemma~3.1]{BR10} for product measures on products of partially
 ordered sets in which each factor has a greatest element of probability at least $p>0$, with $C=C(p)$; they used it in place of the Harris inequality in a Russo--Seymour--Welsh argument.
 
+\subsection{In the whole plane: tail exponents of additive fields, and lower bounds}\label{sec:tail}
+\begin{quote}
+\textbf{Exact tail exponents for a class of planar fields} (December 2026). Put $\eta=\frac12\bigl(5-\sqrt{13+4\sqrt5}\bigr)=0.15776\ldots$
+\begin{itemize}
+\item[(4)] \emph{Additive fields.} Let $F(x_1,x_2)=g_1(x_1)+g_2(x_2)$, where $g_i=q_i*W_i$ are independent stationary Gaussian processes of
+equal variance, $W_i$ white noise on $\R$, $q_i\in C^3$ and $|q_i^{(j)}(t)|\le C(1+|t|)^{-\beta}$ for $j\le3$ and some $\beta>\frac12$. Then, as $R,t\to\infty$,
+\[
+\P\{\operatorname{diam}(G_0)>R\}=R^{-\eta+o(1)},\qquad\P\{\operatorname{vol}(G_0)>t\}=t^{-\eta/(2-\eta)+o(1)},
+\]
+with $\frac{\eta}{2-\eta}=0.0856\ldots$ Nothing is assumed about the signs of the covariances $K_1,K_2$ of $g_1,g_2$; an example is
+$K_1(s)=K_2(s)=\cos(s)e^{-s^2}$. These fields satisfy $(\rho1)$--$(\rho4)$, but they are degenerate: the spectral measure is carried by two lines,
+and the covariance $K_1(x_1)+K_2(x_2)$ does not tend to $0$ along the coordinate axes. The exponents differ from those of critical Bernoulli
+percolation ($\frac5{48}$ for the diameter, on the triangular lattice).
+\item[(5)] \emph{Lower bounds.} For the random plane wave, $\P\{\operatorname{diam}(G_0)>R\}\ge c_\varepsilon R^{-1-\varepsilon}$ and
+$\P\{\operatorname{vol}(G_0)>t\}\ge c_\varepsilon t^{-1-\varepsilon}$ for every $\varepsilon>0$ and all $R,t\ge1$. These events include the case that $G_0$ is unbounded, which is
+not excluded here. For every centred stationary Gaussian field with $(\rho1)$--$(\rho3)$, $m\ge2$, and all $R\ge1$ the unit ball meets some nodal domain (not
+necessarily $G_0$) of diameter at least $R$ with probability at least $1/(4R)$.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{Proof in brief.}
+\begin{itemize}
+\item \emph{(4), reduction.} Let $F>0$ on $G_0$. The projections of $G_0$ to the axes are found by extending two intervals $I$ and $J$ alternately: $I$ until
+$g_1\le-\max_Jg_2$ at its end points, then $J$ until $g_2\le-\max_Ig_1$ at its end points, and so on. So only extremes matter. We describe a height $u$ by its
+\emph{level} $e^{u^2/2}$. By the Poisson convergence of the high maxima and the deep minima the exploration at every large scale is close to one
+scale-invariant Markov chain. Its state is $(s_u,s_v;U,V)$. Here $U$ and $V$ are the levels of $\max_Ig_1$ and $\max_Jg_2$, and $s_u\le U$, $s_v\le V$ are
+the values that $U$ and $V$ had when $J$ and $I$ were extended last.
+\item \emph{(4), exact solution.} If $I$ is extended, then $U$ becomes $\max(U,U')$, where $\P(U'\le x)=\bigl(\frac{x+s_v}{x+V}\bigr)^2$. Let $w=3-\eta$; so
+$w^2-w=3+\sqrt5$. The function
+\[
+\int_V^\infty\!\!\int_U^\infty\bigl[(U+V')^2(V+U')^2-(s_u+V')^2(s_v+U')^2\bigr](U'+V')^{-w-3}\,dU'\,dV'
+\]
+is harmonic for the chain, homogeneous of degree $\eta$, positive while the exploration is alive and zero when it stops. Optional stopping gives
+survival up to the scale $R$ with probability of order $R^{-\eta}$.
+\item \emph{(4), volume.} With probability $R^{-\eta+o(1)}$ the component of a given point contains a cross of size $R$ centred near this point. Any two such
+crosses with centres in a square of side $R/2$ meet. So a component of this size has area about $R^{2-\eta}$. The upper bound uses the two-point function
+$\P\{x\in G_0\}$.
+\item \emph{(5).} In a square either $\{F>0\}$ joins the left and the right side or $\{F<0\}$ joins the bottom and the top. For the random plane wave narrow
+places of a nodal domain are rare. So a component that crosses a square of side $R$ has area at least $R^{1-\varepsilon}$ with high probability, and stationarity gives the bound for $G_0$.
+\end{itemize}
+
+\noindent\emph{Credit and novelty.} For additive fields Muirhead \cite{Mui22} proved that $G_0$ is bounded and conjectured that the critical exponents differ from
+those of Bernoulli percolation. The exponents in (4) are new as far as we can tell; we know of no other class of smooth planar Gaussian fields for which exact tail exponents are proved. For
+the lattice analogue in one quadrant, Moseman and Winkler \cite{MW08} computed the critical exponent $(3-\sqrt5)/2$ of the percolation probability; their
+order-statistics method, extended to the full plane, gives $\eta$ again. For corner percolation, a discrete form of additive Brownian motion, Pete
+\cite{Pet08} found the exponent $(5-\sqrt{17})/4$; for arbitrary label probabilities the same exponents were obtained by Jandhyala \cite{Jan26} (unrefereed). The
+duality argument in (5) is standard.
+
 \subsection{What remains open}
 \begin{itemize}
 \item Part (a) in the whole plane for planar covariances that change sign and are covered neither by (1) nor by \cite{Mui22}, in particular for the random plane wave. By Theorem~A the question for
 the random plane wave is whether there are unbounded nodal domains in which every path to infinity winds around every point infinitely often in both directions.
 \item A bound $CR^{-c}$ in the second part of Theorem~B, and any rate in the plane cut along a ray.
 \item (a) for the monochromatic wave in moderate dimensions $m\ge3$.
-\item In (b) the exponents, and upper bounds for planar fields outside the class of (2) and the known cases with nonnegative covariance.
+\item In (b): upper bounds for planar fields outside the classes of (2) and (4) and the known cases with nonnegative covariance, in particular any upper bound for the random
+plane wave; the exact exponents for planar fields whose covariance tends to $0$; additive fields with different variances.
 \end{itemize}
 
 \medskip
@@ -403,7 +454,8 @@ the random plane wave is whether there are unbounded nodal domains in which ever
 \begin{itemize}
 \item \texttt{targets/nodal-slit-plane/AUDIT.md} (Theorem~A);
 \item \texttt{targets/nodal-half-plane/AUDIT.md} (Theorem~B; with two complete proofs);
-\item \texttt{targets/nodal-domain-bounded/AUDIT.md} (Section~\ref{sec:bounded}; with two complete proofs of (1) and (2)).
+\item \texttt{targets/nodal-domain-bounded/AUDIT.md} (Section~\ref{sec:bounded}; with two complete proofs of (1) and (2));
+\item \texttt{targets/nodal-domain-tail/AUDIT.md} (Section~\ref{sec:tail}; with two complete proofs of (4) and (5)).
 \end{itemize}
 
 \smallskip
@@ -462,5 +514,11 @@ DOI 10.1215/00127094-2022-0015; arXiv:2011.04618.
 no.~4, 2189--2218; DOI 10.1214/20-AIHP1142; arXiv:1709.08961.
 \bibitem{BR10} B.~Bollob\'as, O.~Riordan, \emph{Percolation on self-dual polygon configurations}, in: An irregular mind, Bolyai Soc.\ Math.\ Stud.\ \textbf{21}, Springer, Berlin, 2010, 131--217;
 DOI 10.1007/978-3-642-14444-8\_3; arXiv:1001.4674.
+\bibitem{MW08} E.~R.~Moseman, P.~Winkler, \emph{On a form of coordinate percolation}, Combin.\ Probab.\ Comput.\ \textbf{17} (2008), no.~6,
+837--845; DOI 10.1017/S0963548308009474.
+\bibitem{Pet08} G.~Pete, \emph{Corner percolation on $\Z^2$ and the square root of $17$}, Ann.\ Probab.\ \textbf{36} (2008), no.~5, 1711--1747;
+DOI 10.1214/07-AOP373.
+\bibitem{Jan26} V.~Jandhyala, \emph{Universal exponents for corner percolation with biased line labels}, Hexagon preprint 2612.02840v1
+(16~December 2026), 10~pp.; unrefereed, automated generation disclosed by the author.
 \end{thebibliography}
 \end{document}

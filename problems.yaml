@@ -837,7 +837,7 @@ problems:
   - zigzag martingales
   - subaffine functions
   recorded: '2026-12-22 01:07 PT'
-  recorded_commit: '2a1cff3e'
+  recorded_commit: '86d6493b'
 - id: N027
   slug: a-bellman-function-for-the-weighted-weak-type-es
   title: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
@@ -949,7 +949,7 @@ problems:
   - mean oscillation
   - logarithmic loss
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: '4b005e44'
+  recorded_commit: '86d6493b'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -2930,7 +2930,7 @@ problems:
   - small nodal components
   - local functionals of Gaussian fields
   recorded: '2026-12-22 03:03 PT'
-  recorded_commit: '26de997c'
+  recorded_commit: '86d6493b'
 - id: N089
   slug: sharp-asymptotic-upper-bound-for-the-number-of-n
   title: Sharp asymptotic upper bound for the number of nodal components of spherical harmonics
@@ -3276,7 +3276,7 @@ problems:
   - upper bound for the variance
   - regular Gaussian ensembles
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: '07583bf0'
+  recorded_commit: '86d6493b'
 - id: N097
   slug: landis-conjecture-sharp-exponential-form-for-rea
   title: Landis' conjecture (sharp exponential form) for real potentials in the plane
@@ -7674,7 +7674,7 @@ problems:
   - long-range dependence
   - Kac–Rice formula
   recorded: '2026-12-22 03:06 PT'
-  recorded_commit: '07583bf0'
+  recorded_commit: '86d6493b'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

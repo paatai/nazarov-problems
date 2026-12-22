@@ -49,11 +49,11 @@ Let δ = d−s, let Φ = Σx_aS_a be a function as in the definition of a dual c
 
 Let (Pos_d) be the condition: ∬B_x(y,z)ρ(y)ρ(z)dydz ≥ 0 for all real ρ ∈ C_c^∞(ℝ^d∖{x}). By translation invariance it does not depend on x. (For B ∈ 𝓑_s the integral converges absolutely: on the support of ρ⊗ρ we have (Mμ)^{−s} ≤ C(1+|y−z|^{−s}), and s < d.) Let B^{(l,τ)} be the kernel of order s with the function cos(τt)P_l(ξ), P_l belonging to ℝ^d. By (1.3), ‖B^{(l,τ)}‖ ≤ C. B^{(1,0)} = T_s.
 
-**Lemma 3.** Let 1 < s < d, let ν be a signed Borel measure on 𝒯 with ∫(Mμ)^{−s}d|ν| < ∞, Λ(B) = ∫B dν for B ∈ 𝓑_s, and Λ_l(τ) = Λ(B^{(l,τ)}). Suppose that Λ_l(τ) ≥ 0 for all l, τ. Let B ∈ 𝓑_s satisfy (Pos_d) and Λ(B) = 0.
+**Lemma 3.** Let 1 < s < d, let (X,λ) be a σ-finite measure space, F : X → 𝒯 and g : X → ℝ measurable with ∫_X(Mμ)^{−s}(F(x))|g(x)|dλ(x) < ∞. For B ∈ 𝓑_s put Λ(B) = ∫_XB(F(x))g(x)dλ(x), and Λ_l(τ) = Λ(B^{(l,τ)}). Suppose that Λ_l(τ) ≥ 0 for all l, τ. Let B ∈ 𝓑_s satisfy (Pos_d) and Λ(B) = 0.
 (a) If B has a representation as in (A3) with functions b_l ≥ 0, then b_l(τ)Λ_l(τ) = 0 for every l and almost every τ.
 (b) If Λ_l(τ) > 0 for all (l,τ) ≠ (1,0), then B = cT_s with a constant c.
 
-*Proof. Step 1: regularization.* Let p = (t,ω), p' = (t',ω') ∈ 𝓜_d. For a function f(t,ξ), even in t, write f(p,p') = f(t−t',ω·ω'). Such kernels are symmetric and invariant under G = ℝ×O(d) and under t → −t; conversely, a kernel on 𝓜_d with these invariances is of this form. In particular the composition of two such kernels is again of this form, hence symmetric; so any two of them commute. Let d(p,p')² = |t−t'|²+|ω−ω'|²; d is a metric, d ≤ D(p,p'), and D ≤ 2d if d ≤ 1. Let θ : [0,∞) → [0,1] be continuous, θ = 1 on [0,½], θ = 0 on [1,∞), and χ_η = c_ηθ(D/η), 0 < η ≤ ¼, where c_η ≤ Cη^{−d} is such that ∫χ_η(p,p')dm(p') = 1. Then χ_η(p,p') = 0 if d(p,p') > η. Put
+*Proof. Step 1: regularization.* Let p = (t,ω), p' = (t',ω') ∈ 𝓜_d. For a function f(t,ξ), even in t, write f(p,p') = f(t−t',ω·ω'). Such kernels are symmetric and invariant under G = ℝ×O(d) and under t → −t; conversely, a kernel on 𝓜_d with these invariances is of this form. In particular the composition of two such kernels is again of this form, hence symmetric; so any two of them commute. Let dist(p,p')² = |t−t'|²+|ω−ω'|²; this is a metric, dist ≤ D(p,p'), and D ≤ 2dist if dist ≤ 1. Let θ : [0,∞) → [0,1] be continuous, θ = 1 on [0,½], θ = 0 on [1,∞), and χ_η = c_ηθ(D/η), 0 < η ≤ ¼, where c_η ≤ Cη^{−d} is such that ∫χ_η(p,p')dm(p') = 1. Then χ_η(p,p') = 0 if dist(p,p') > η. Put
 
  b_η(p,p'') = ∬χ_η(p,p₁)b(p₁,p₂)χ_η(p₂,p'')dm(p₁)dm(p₂).
 
@@ -61,9 +61,9 @@ It is of the form b_η(t−t'',ω·ω'') with a continuous function b_η(t,ξ), 
 
 (2.1) |b_η| ≤ C(1+D^{−s}) with C independent of η, and b_η → b as η → 0 at every (t,ξ) ≠ (0,1).
 
-We have |b(p₁,p₂)| ≤ C(1+d(p₁,p₂)^{−s}). If d(p,p'') ≥ 4η, then d(p₁,p₂) ≥ ½d(p,p'') whenever the integrand does not vanish. If d(p,p'') < 4η, then ∫χ_η(p,p₁)d(p₁,p₂)^{−s}dm(p₁) ≤ Cη^{−d}·Cη^{d−s} ≤ C'd(p,p'')^{−s} for every p₂, because s < d. So |b_η| ≤ C(1+d^{−s}) ≤ C'(1+D^{−s}). The convergence follows from the continuity of b.
+We have |b(p₁,p₂)| ≤ C(1+dist(p₁,p₂)^{−s}). If dist(p,p'') ≥ 4η, then dist(p₁,p₂) ≥ ½dist(p,p'') whenever the integrand does not vanish. If dist(p,p'') < 4η, then ∫χ_η(p,p₁)dist(p₁,p₂)^{−s}dm(p₁) ≤ Cη^{−d}·Cη^{d−s} ≤ C'dist(p,p'')^{−s} for every p₂, because 𝓜_d has dimension d > s. So |b_η| ≤ C(1+dist^{−s}) ≤ C'(1+D^{−s}). The convergence follows from the continuity of b.
 
-*Step 2: positivity.* For real φ ∈ C_c(𝓜_d) we have ∬b(p₁,p₂)φ(p₁)φ(p₂)dm dm ≥ 0. For φ ∈ C_c^∞ this is (Pos_d) with ρ(x+u) = |u|^{s−d}φ(log|u|,û), by (1.2) and du = e^{dt}dt dσ; in general approximate φ uniformly with supports in a fixed compact set (b is locally integrable). With φ = Σ_jc_jχ_η(p_j,·) we get Σ_{j,k}c_jc_kb_η(p_j,p_k) ≥ 0 for real c_j, and, b_η being real and symmetric, also Σc_jc̄_kb_η(p_j,p_k) ≥ 0 for complex c_j. So b_η defines a continuous positive definite function on G, bi-invariant under the stabilizer O(d−1) of e. By Bochner's theorem for this Gelfand pair (spherical functions e^{iτt}P_l(ω·e); for d = 2 this is Bochner's theorem on ℝ×S¹ for functions even in the angle),
+*Step 2: positivity.* For real φ ∈ C_c(𝓜_d) we have ∬b(p₁,p₂)φ(p₁)φ(p₂)dm dm ≥ 0. For φ ∈ C_c^∞ this is (Pos_d) with ρ(x+u) = |u|^{s−d}φ(log|u|,û), by (1.2) and du = e^{dt}dt dσ; in general approximate φ uniformly with supports in a fixed compact set (b is locally integrable). With φ = Σ_jc_jχ_η(p_j,·) we get Σ_{j,k}c_jc_kb_η(p_j,p_k) ≥ 0 for real c_j, and, b_η being real and symmetric, also Σc_jc̄_kb_η(p_j,p_k) ≥ 0 for complex c_j. So b_η defines a continuous positive definite function on G, bi-invariant under the stabilizer O(d−1) of e. By Bochner's theorem for this Gelfand pair (spherical functions e^{iτt}P_l(ω·e); for d ≥ 3 one may as well take SO(d), SO(d−1), because the double cosets are the same; for d = 2 this is Bochner's theorem on the abelian group ℝ×SO(2) for functions even in the angle),
 
 (2.2) b_η(t,ξ) = Σ_{l≥0}∫_ℝcos(τt)P_l(ξ)dβ_l^η(τ), β_l^η ≥ 0, Σ_lβ_l^η(ℝ) = b_η(0,1) < ∞,
 
@@ -73,11 +73,11 @@ with unique even measures β_l^η.
 
 (2.3) ∫χ_η(p,p')e^{−iτt'}Y(ω')dm(p') = χ̂_{η,l}(τ)e^{−iτt}Y(ω) for every spherical harmonic Y of degree l.
 
-So, by the addition theorem, regularizing b_η with χ_{η'} multiplies β_l^η by χ̂_{η',l}². As χ_η and χ_{η'} commute, the result is the same as regularizing b_{η'} with χ_η. By uniqueness
+So, by the addition theorem Σ_mY_{lm}(ω)Y_{lm}(ω') = (dim_l/|S^{d−1}|)P_l(ω·ω'), dim_l = number of the Y_{lm}, regularizing b_η with χ_{η'} multiplies β_l^η by χ̂_{η',l}². As χ_η and χ_{η'} commute, the result is the same as regularizing b_{η'} with χ_η. By uniqueness
 
 (2.4) χ̂_{η',l}²β_l^η = χ̂_{η,l}²β_l^{η'}.
 
-*Step 4.* Let B^η ∈ 𝓑_s be the kernel with the function b_η. By (2.1), (1.3) we have sup_η‖B^η‖ < ∞ and B^η → B pointwise, so Λ(B^η) → Λ(B) = 0. By (2.2) and Fubini's theorem Λ(B^η) = Σ_l∫Λ_ldβ_l^η. Fix η'. By (2.4), since Λ_l ≥ 0 and χ̂² ≤ 1,
+*Step 4.* Let B^η ∈ 𝓑_s be the kernel with the function b_η. By (2.1), (1.3) we have sup_η‖B^η‖ < ∞ and B^η → B pointwise, so Λ(B^η) → Λ(B) = 0 by dominated convergence. In the same way Λ_l(τ) is continuous in τ and bounded, and by (2.2) and Fubini's theorem Λ(B^η) = Σ_l∫Λ_ldβ_l^η. Fix η'. By (2.4), since Λ_l ≥ 0 and χ̂² ≤ 1,
 
  Σ_l∫Λ_lχ̂_{η,l}²dβ_l^{η'} = Σ_l∫Λ_lχ̂_{η',l}²dβ_l^η ≤ Λ(B^η) → 0 (η → 0),
 
@@ -85,15 +85,15 @@ and Fatou's lemma gives Σ_l∫Λ_ldβ_l^{η'} = 0 for every η'.
 
 *(b)* Now β_l^{η'} has no mass outside (l,τ) = (1,0), so b_{η'}(t,ξ) = c(η')ξ. With η' → 0 we get b(t,ξ) = cξ for (t,ξ) ≠ (0,1), that is B = cT_s.
 
-*(a)* For ρ(x+u) = |u|^{s−d}φ(log|u|,û) the inner integral in (A3) is ∫e^{−iτt}Y_{lm}(ω)φ(t,ω)dm. For φ = Σ_jc_jχ_η(p_j,·) it equals χ̂_{η,l}(τ)Σ_jc_je^{−iτt_j}Y_{lm}(ω_j) by (2.3). With the addition theorem Σ_mY_{lm}(ω)Y_{lm}(ω') = (N_l/|S^{d−1}|)P_l(ω·ω'), (A3) becomes
+*(a)* For ρ(x+u) = |u|^{s−d}φ(log|u|,û) the inner integral in (A3) is ∫e^{−iτt}Y_{lm}(ω)φ(t,ω)dm. For φ = Σ_jc_jχ_η(p_j,·) it equals χ̂_{η,l}(τ)Σ_jc_je^{−iτt_j}Y_{lm}(ω_j) by (2.3). With the addition theorem (A3) becomes
 
- Σ_{j,k}c_jc_kb_η(p_j,p_k) = Σ_{j,k}c_jc_kΣ_l(N_l/|S^{d−1}|)∫b_l(τ)χ̂_{η,l}(τ)²cos(τ(t_j−t_k))P_l(ω_j·ω_k)dτ.
+ Σ_{j,k}c_jc_kb_η(p_j,p_k) = Σ_{j,k}c_jc_kΣ_l(dim_l/|S^{d−1}|)∫b_l(τ)χ̂_{η,l}(τ)²cos(τ(t_j−t_k))P_l(ω_j·ω_k)dτ.
 
-One point gives that the total mass is finite, two points give (2.2) with dβ_l^η = (N_l/|S^{d−1}|)b_lχ̂_{η,l}²dτ. By Step 4, b_lχ̂_{η,l}²Λ_l = 0 a.e. for every η; let η → 0. ∎
+One point gives that the total mass is finite, two points give (2.2) with dβ_l^η = (dim_l/|S^{d−1}|)b_lχ̂_{η,l}²dτ. By Step 4, b_lχ̂_{η,l}²Λ_l = 0 a.e. for every η; let η → 0. ∎
 
 ## 3. Proof of Theorem 4
 
-Let Φ be a dual certificate for (s,d), and let ν be the image of the measure ψ(t,ω·e)dm under the map (t,ω) → (e^t,e^{−t},2cosh t−2ω·e). By Lemma 2(a), ∫(Mμ)^{−s}d|ν| < ∞. Here Λ(B) = J_d(BΦ) and Λ_l(τ) = ψ̂_l(τ) ≥ 0. If B ∈ 𝓑_s has (A1), then Λ(B) = c_Bψ̂_1(0) = 0 by Lemma 2(b).
+Let Φ be a dual certificate for (s,d). In Lemma 3 take X = 𝓜_d, dλ = dm, F(t,ω) = (e^t,e^{−t},2cosh t−2ω·e) and g(t,ω) = ψ(t,ω·e); the integrability condition is Lemma 2(a). Then Λ(B) = J_d(BΦ) and Λ_l(τ) = ψ̂_l(τ) ≥ 0. If B ∈ 𝓑_s has (A1), then Λ(B) = c_Bψ̂_1(0) = 0 by Lemma 2(b).
 
 *(i)* Suppose that B has (A1), (A2) and a representation as in (A3) with b_l ≥ 0 and b_l(τ) > 0 for τ ≠ 0. Then B ∈ 𝓑_s, and (Pos_d) holds. By Lemma 3(a), b_lψ̂_l = 0 a.e. for every l. But for some l and τ₀ ≠ 0 we have ψ̂_l(τ₀) > 0, so ψ̂_l > 0 in a neighbourhood of τ₀, where b_l > 0: a contradiction. If (s,d) were positive, (A3) would give such a kernel, since b_l(τ) ≥ c_lτ²(1+|τ|)^{−N_l}. ∎
 
@@ -101,7 +101,7 @@ Let Φ be a dual certificate for (s,d), and let ν be the image of the measure �
 
 ## 4. Averaging; proof of Theorem 5
 
-**Theorem 5 (i).** Suppose that (s,d) is positive. If s = s₀ and d > d₀, then (s₀,d₀) is positive by Theorem 3(i) of the statements A (s₀ < d₀ < d). If s ≥ s₀+1 and d−s ≥ d₀−s₀, put j = s−s₀. Then 1 ≤ j ≤ d−d₀, d₀ < d and s−j = s₀ > 1, so (s₀,d₀) is positive by Theorem 3(ii). This is the contraposition of (i). ∎
+**Theorem 5 (i).** Suppose that (s,d) is positive. If (s,d) = (s₀,d₀), there is nothing to prove. If s = s₀ and d > d₀, then (s₀,d₀) is positive by Theorem 3(i) of the statements A (s₀ < d₀ < d). If s ≥ s₀+1 and d−s ≥ d₀−s₀, put j = s−s₀. Then 1 ≤ j ≤ d−d₀, d₀ < d and s−j = s₀ > 1, so (s₀,d₀) is positive by Theorem 3(ii). This is the contraposition of (i). ∎
 
 **Lemma 4 (restriction).** Let 2 ≤ d' < d, s < d', and let B ∈ 𝓑_s satisfy (Pos_d). Then B satisfies (Pos_{d'}).
 
@@ -119,7 +119,7 @@ On the support |B| ≤ C(1+|y'−z'|^{−s}) uniformly in ε ≤ 1, and this is 
 
 (4.1) G_j is invariant under (a,b) → (b,a), (−a,b), (−a,b−a), because Gr and Lebesgue measure are. Also dG_j(λa,λ'b) = (λλ')^jdG_j(a,b) for λ,λ' > 0.
 
-(4.2) ∬f(|a|,|b|)dG_j = C_{jk}∫_0^∞∫_0^∞f(r,q)r^{j−1}q^{j−1}dr dq for f ≥ 0, with 0 < C_{jk} < ∞. (Polar coordinates; the angular integral has the density (1−ξ²)^{(j−k)/2}(1−ξ²)^{(k−3)/2} = (1−ξ²)^{(j−3)/2}, integrable for j > 1.)
+(4.2) ∬f(|a|,|b|)dG_j = C_{jk}∫_0^∞∫_0^∞f(r,q)r^{j−1}q^{j−1}dr dq for f ≥ 0 and for absolutely integrable f, with 0 < C_{jk} < ∞. (C_{11} = 4. For k ≥ 2 use polar coordinates; the angular integral has the density (1−ξ²)^{(j−k)/2}(1−ξ²)^{(k−3)/2} = (1−ξ²)^{(j−3)/2}, integrable because j > 1.)
 
 (4.3) Let σ > j and |F(a)| ≤ C(1+|a|²)^{−σ/2} (F Borel, complex). Then ∬F(a)\overline{F(b)}dG_j converges absolutely and is ≥ 0. Absolute convergence follows from (4.2). For j = k the integral is |∫F|². For 1 < j < k expand (1−ξ²)^{−(k−j)/2} = Σ_{i≥0}c_iξ^{2i}, c_i ≥ 0: so dG_j = Σ_ic_i|a|^{j−k}|b|^{j−k}(â·b̂)^{2i}da db. All terms are ≥ 0, so one may integrate term by term, and (â·b̂)^{2i} is a sum of products g(a)g(b) of monomials in â, b̂ with positive coefficients.
 
@@ -146,11 +146,11 @@ The same majorant with constants in place of M, μ shows that 𝓐B is continuou
 
 So the cyclic sum of 𝓐B is the average of the cyclic sum of B, that is c∬p_s(P+|a|²,Q+|b|²,R+|a−b|²)dG_j. The same for B = T_s shows that the last integral is κp_{s₀}.
 
-(c) Let E(u,v) = |u|^{−s−iτ}|v|^{−s+iτ}P_l(û·v̂) for u,v ∈ ℝ^d∖{0}; then B^{(l,τ)}(|u|²,|v|²,|u−v|²) = Re E(u,v). Let Ẽ(u',v') = ∬E((u',a),(v',b))dG_j(a,b), u',v' ∈ ℝ^{d₀}∖{0}. By (4.2) this converges absolutely, and it is continuous. By (4.1) Ẽ(λu',λ'v') = λ^{−s₀−iτ}λ'^{−s₀+iτ}Ẽ(u',v'), and Ẽ is O(d₀)-invariant. So Ẽ(u',v') = |u'|^{−s₀−iτ}|v'|^{−s₀+iτ}q(û'·v̂') with a continuous q on [−1,1]; q is real because Ẽ(v',u') = \overline{Ẽ(u',v')}. Taking real parts, 𝓐B^{(l,τ)} has the function cos(τt)q(ξ). By the addition theorem E(u,v) = (|S^{d−1}|/N_l)Σ_mf_m(u)\overline{f_m(v)} with f_m(u) = |u|^{−s−iτ}Y_{lm}(û). So by (4.3) q(ω·ω') is a positive semi-definite kernel on S^{d₀−1}, and by Schoenberg's theorem q = Σ_ic_iP_i^{(d₀)}, c_i ≥ 0, Σc_i = q(1).
+(c) Let E(u,v) = |u|^{−s−iτ}|v|^{−s+iτ}P_l(û·v̂) for u,v ∈ ℝ^d∖{0}; then B^{(l,τ)}(|u|²,|v|²,|u−v|²) = Re E(u,v). Let Ẽ(u',v') = ∬E((u',a),(v',b))dG_j(a,b), u',v' ∈ ℝ^{d₀}∖{0}. By (4.2) this converges absolutely, and it is continuous. By (4.1) Ẽ(λu',λ'v') = λ^{−s₀−iτ}λ'^{−s₀+iτ}Ẽ(u',v'), and Ẽ is O(d₀)-invariant. So Ẽ(u',v') = |u'|^{−s₀−iτ}|v'|^{−s₀+iτ}q(û'·v̂') with a continuous q on [−1,1]; q is real because Ẽ(v',u') = \overline{Ẽ(u',v')}. Taking real parts, 𝓐B^{(l,τ)} has the function cos(τt)q(ξ). By the addition theorem E(u,v) = (|S^{d−1}|/dim_l)Σ_mf_m(u)\overline{f_m(v)} with f_m(u) = |u|^{−s−iτ}Y_{lm}(û). So by (4.3) q(ω·ω') is a positive semi-definite kernel on S^{d₀−1}, and by Schoenberg's theorem q = Σ_ic_iP_i^{(d₀)}, c_i ≥ 0, Σc_i = q(1).
 
 To see c_l > 0, let Y' be a real spherical harmonic of degree l on S^{d₀−1} with ‖Y'‖₂ = 1, and H' the homogeneous harmonic polynomial on ℝ^{d₀} which extends it. By the addition theorem on S^{d₀−1}, c_l is a positive multiple of
 
- ∬q(ω·ω')Y'(ω)Y'(ω')dσ(ω)dσ(ω') = (|S^{d−1}|/N_l)Σ_m∬F_m(a)\overline{F_m(b)}dG_j(a,b), F_m(a) = ∫_{S^{d₀−1}}f_m((ω,a))Y'(ω)dσ(ω).
+ ∬q(ω·ω')Y'(ω)Y'(ω')dσ(ω)dσ(ω') = (|S^{d−1}|/dim_l)Σ_m∬F_m(a)\overline{F_m(b)}dG_j(a,b), F_m(a) = ∫_{S^{d₀−1}}f_m((ω,a))Y'(ω)dσ(ω).
 
 All terms are ≥ 0 by (4.3). H'(u'), as a function of u = (u',a) ∈ ℝ^d, is again a homogeneous harmonic polynomial of degree l, so we may take Y_{l1}(û) = c'H'(u')|u|^{−l}, c' ≠ 0. Then F_1(a) = c'(1+|a|²)^{−(s+l+iτ)/2}, and by (4.2) the first term is c'²C_{jk}|I|² with I = ∫_0^∞(1+r²)^{−(s+l+iτ)/2}r^{j−1}dr = Γ(j/2)Γ((s₀+l+iτ)/2)/(2Γ((s+l+iτ)/2)) ≠ 0. ∎
 
@@ -162,7 +162,7 @@ All terms are ≥ 0 by (4.3). H'(u'), as a function of u = (u',a) ∈ ℝ^d, is 
 
  Λ(B') = J_{d₀}(𝓐B'·Φ₀) = ∫_{𝓜_{d₀}}∬B'(e^t+|a|²,e^{−t}+|b|²,2cosh t−2ω·e+|a−b|²)dG_j(a,b)ψ₀(t,ω·e)dm, B' ∈ 𝓑_s.
 
-This is ∫B'dν with a signed measure ν on 𝒯, and ∫(Mμ)^{−s}d|ν| ≤ C∫_{𝓜_{d₀}}(Mμ)^{−s₀}|ψ₀|dm < ∞ by Lemma 5(a) and Lemma 2(a). By Lemma 5(c)
+This has the form required in Lemma 3, with X = 𝓜_{d₀}×ℝ^k×ℝ^k, dλ = dm dG_j and g = ψ₀(t,ω·e): the integrability condition holds, since the integral of (Mμ)^{−s}|ψ₀| is at most C∫_{𝓜_{d₀}}(Mμ)^{−s₀}|ψ₀|dm < ∞ by Lemma 5(a) and Lemma 2(a). By Lemma 5(c)
 
  Λ_l(τ) = ∫ψ₀(t,ω·e)cos(τt)q_{l,τ}(ω·e)dm = Σ_ic_i(l,τ)ψ̂_{0,i}(τ) ≥ c_l(l,τ)ψ̂_{0,l}(τ),
 
@@ -213,7 +213,7 @@ For the three pairs let Φ = Σ_a(w_a/n_a)S_a, n_a = H_a(1,0) > 0 (an explicit p
 *Proof (computer-assisted, exact integer arithmetic).* By Lemma 7, ψ̂_l(τ) = 𝒫_l(τ)h(l,τ²) with 𝒫_l(τ) > 0 and h(l,t) = Σ_a(w_a/n_a)H_a(l,t) ∈ ℚ[l,t]. So the claim is: h(1,0) = 0, and h(l,t) > 0 for all integers l ≥ 0 and all real t ≥ 0 with (l,t) ≠ (1,0). The program `verify_certificates.py` (Python integers, standard library only) checks the following.
 
 * (V0) The a are admissible and distinct, n_a > 0, and Σw_a = 0. Since h(1,0) = Σ_aw_a, this is h(1,0) = 0.
-* (V1) For each l with 0 ≤ l < L₀ the polynomial h(l,·), multiplied by a common denominator of the numbers 1/n_a, is computed in ℤ[t]. For l ≠ 1 it is positive on [0,∞); for l = 1 the constant coefficient is 0, and h(1,t)/t is positive on [0,∞). Positivity of an integer polynomial p on [0,∞) is decided by Descartes' rule of signs: p(0) > 0; for some k the polynomial p(2^k+2^ky) has no sign change in its coefficients and p(2^k) > 0; and (0,2^k) is bisected until for every subinterval I the polynomial (1+x)^{deg p}p(φ_I(1/(1+x))), φ_I : (0,1) → I affine, has no sign change, the values at the division points being positive. (No sign change means no zero in I.)
+* (V1) For each l with 0 ≤ l < L₀ the polynomial h(l,·), multiplied by a common denominator of the numbers 1/n_a, is computed in ℤ[t]. For l ≠ 1 it is positive on [0,∞); for l = 1 the constant coefficient is 0, and h(1,t)/t is positive on [0,∞). Positivity of an integer polynomial p on [0,∞) is decided by Descartes' rule of signs: p(0) > 0; if p has no negative coefficient, nothing more is needed; otherwise, for some k the polynomial p(2^k+2^ky) has no sign change in its coefficients and p(2^k) > 0; and (0,2^k) is bisected until for every subinterval I the polynomial (1+x)^{deg p}p(φ_I(1/(1+x))), φ_I : (0,1) → I affine, has no sign change, the values at the division points being positive. (No sign change means no zero in I.)
 * (V2) Write h(l,t) = Σ_kp_k(l)t^k. The degree of p_k is ≤ D−2k, D = 2(3m−δ). From the values at l = L₀,…,L₀+D the forward differences Δ^ip_k(L₀) are computed; all of them are ≥ 0, and p_0(L₀) > 0. By Newton's formula p_k(l) = Σ_iΔ^ip_k(L₀)·binom(l−L₀,i) ≥ 0 and p_0(l) ≥ p_0(L₀) > 0 for all integers l ≥ L₀, so h(l,t) > 0 for l ≥ L₀, t ≥ 0.
 
 Result (file `verify_output.txt`): all checks are positive, with L₀ = 320, 320, 400 and D = 54, 30, 98 for s = 31, 61, 101. ∎
@@ -226,12 +226,21 @@ In fact Theorem 5(ii) gives more: in these ranges T_s is, up to a constant facto
 
 ## 7. Checks and remarks
 
-* *Direct test of the definition* (`check_definition.py`, `definition_output.txt`; double precision, evidence only). For the three certificates ψ̂_l(τ) was computed by quadrature directly from the definition for (l,τ) = (0,0), (1,0), (1,0.7), (2,0), (3,2.5), (5,12), (7,20), (12,6), (30,0). It agrees with 𝒫_l(τ)h(l,τ²) up to 10^{−13} of the sum of the absolute values; the values are positive, and 0 for (1,0). So the normalizations in Lemma 6, Lemma 7 and in the program are the right ones. The formula of Lemma 6 was also tested for d = 2, 3, 4, 5 with non-integer exponents.
+* *Direct test of the definition* (`check_definition.py`, `definition_output.txt`; double precision, evidence only). For the three certificates ψ̂_l(τ) was computed by quadrature directly from the definition for (l,τ) = (0,0), (1,0), (1,0.7), (2,0), (3,2.5), (5,12), (7,20), (12,6), (30,0). It agrees with 𝒫_l(τ)h(l,τ²) up to 10^{−13} of the sum of the absolute values; the values are positive, and 0 for (1,0). So the normalizations in Lemma 6, Lemma 7 and in the program are the right ones. The formula of Lemma 6 was also tested for d = 2, 3, 4, 5 with non-integer exponents (20 cases, relative deviation ≤ 10^{−13}).
 * *Averaging.* For d₀ = 3, s₀ = 1.6, k = 2, j = 1.5 the quotient 𝓐T_s/T_{s₀} is constant (four triangles, 7 digits), the Gaussian integrals ∬exp(−x|a|²−y|b|²−z|a−b|²)dG_j are proportional to (xy+yz+zx)^{−j/2} (this shows the invariance (4.1) again), and the coefficients c_i(l,τ) are ≥ 0, with c_l > 0.
-* *How the certificates were found.* A linear program in double precision for the 27, 75, 225 functions S_a with integer exponents, then thinning and rounding. This plays no role in the proof. For (61,97) and (31,91) the positive values of h are at some places only about 10^{−7} of the single terms, so these pairs are close to the limit of this class of Φ; (101,202) has much more room.
+* *Negative test.* If two of the weights are changed (for (61,97) by 300, for (101,202) by 100, for (31,91) by 30000, keeping the sum 0), the program rejects the list.
+* *How the certificates were found.* A linear program in double precision for all functions S_a with integer exponents (75, 27, 225 of them for s = 31, 61, 101), then thinning and rounding. This plays no role in the proof. For (61,97) and (31,91) the positive values of h are at some places only about 10^{−7} of the single terms, so these pairs are close to the limit of this class of Φ; (101,202) has much more room.
 * *Why integers a_j.* All transforms then have the same transcendental factor 𝒫_l(τ), for every parity of s and d. So the infinitely many inequalities become polynomial ones.
-* *Degenerate cases.* T_s itself satisfies all hypotheses of Theorem 4(ii), so the statement is not empty, and it does not satisfy (A2), so there is no conflict between (i) and (ii). In Theorem 5(ii) the condition j ≤ d−d₀ is used for (4.3) (the averaged forms stay positive), and j ≥ 1 for the existence of the measure G_j.
+* *Degenerate cases.* T_s itself satisfies all hypotheses of Theorem 4(ii), so the statement is not empty, and it does not satisfy (A2), so there is no conflict between (i) and (ii). In Theorem 5(ii) the condition j ≤ d−d₀ is used for (4.3) (the averaged forms stay positive), and j ≥ 1 for the existence of the measure G_j; so nothing is said here about real s in (61,62), and nothing is claimed there.
 
-## 8. What was used without proof
+## 8. Literature
 
-Textbook facts: Funk–Hecke formula, addition theorem, Schoenberg's theorem on positive semi-definite zonal functions on spheres, Bochner's theorem for the Gelfand pair (ℝ×O(d),O(d−1)), the mean value property of harmonic functions, Gamma and Beta integrals, dominated convergence and Fatou's lemma, Descartes' rule of signs, Newton's interpolation formula. The black box "Theorem 3 of the statements A" is used only for Theorem 5(i) as it is stated; Theorem 6 does not depend on it.
+Searched only after the proofs had been written down (04:07–04:10 PT, 22 December 2026). No result came from a copy of this repository.
+
+* That p_s changes sign for s > 1, so that there is no identity of Melnikov type, is known: H. Farag, Publ. Mat. 43 (1999) and Pacific J. Math. 196 (2000), for integer dimension; for 0 < s < 1, p_s > 0, see L. Prat, Int. Math. Res. Not. 2004, and J. Mateu, L. Prat, J. Verdera, arXiv:math/0411441. These papers ask for positivity of p_s itself, not for decompositions into positive semi-definite kernels.
+* I found no paper on decompositions of p_s into positive semi-definite kernels at the three vertices, on their uniqueness, or on dual certificates for them. The method is related to linear and semidefinite programming bounds for three-point functions (C. Bachoc, F. Vallentin; H. Cohn, J. Woo, arXiv:1103.0485), which concern configurations on spheres.
+* Seen in the search, not checked, and not used: a preprint of 24 September 2026, "Riesz transforms and uniform rectifiability in higher codimension" (doi:10.83295/x64v-efgw), announces the implication "L² bounded n-Riesz transform ⇒ uniformly rectifiable" for all integers 2 ≤ n ≤ d−2. This does not contradict Theorem 6, which only says that kernels of a certain kind do not exist.
+
+## 9. What was used without proof
+
+Textbook facts: Funk–Hecke formula, addition theorem, Bochner's theorem for the Gelfand pair (ℝ×O(d),O(d−1)) and its compact case, Schoenberg's theorem on positive semi-definite zonal functions on spheres, the mean value property of harmonic functions, Gamma and Beta integrals, dominated convergence and Fatou's lemma, Descartes' rule of signs, Newton's interpolation formula. The black box "Theorem 3 of the statements A" is used only for Theorem 5(i) as it is stated; Theorem 6 does not depend on it.

@@ -4,10 +4,10 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "On the boundedness of nodal domains of planar Gaussian fields". 25 pages, 30 references, `amsart`. 22 December 2026, 04:34 PT.
+- Title: "On the boundedness of nodal domains of planar Gaussian fields". 25 pages, 30 references, `amsart`. 22 December 2026, 04:35 PT.
 - Problem N093 (Nazarov–Sodin 2016, Section 1.1.3), partial. Targets: `nodal-slit-plane`, `nodal-half-plane`, `nodal-domain-bounded`; Appendix A: planar case of `nodal-large-components` (N091).
 - **The random plane wave in the whole plane stays open.** The abstract, Section 1.1 and Section 1.6 say so.
-- Paper audits: `AUDIT_paper_1.md` (md5 4023ca99973eea8aecd3291e41e19e52): fatal 0, major 1 (credit), minor 6. `AUDIT_paper_2.md` (md5 63157f3c232757322920522e9d16727a): fatal 0, major 0, minor 10. Both read draft 1 (24 pages, `main.tex` md5 a59ece1e22700a293384a9b4089f7f00) line by line and found all proofs complete and correct.
+- Paper audits: `AUDIT_paper_1.md` (final version of 04:26 PT, md5 4023ca99973eea8aecd3291e41e19e52): fatal 0, major 1 (credit), minor 6. `AUDIT_paper_2.md` (md5 63157f3c232757322920522e9d16727a): fatal 0, major 0, minor 10. Both read draft 1 (24 pages, `main.tex` md5 a59ece1e22700a293384a9b4089f7f00) line by line and found all proofs complete and correct.
 - Changes against draft 1, with old and new text: `REVISIONS.md`. In short: credits (Köhler-Schindler–Tassion, Beliaev–Muirhead–Wigman, Vernotte, Klausen–Kravitz Corollary 1.3, Alexander Example 1.1, equal variances in Muirhead's Theorem 1.8), scope of two sentences of the abstract, one line each in the proofs of Lemma 6.1 and of Theorem 4, notation in Remark 7.2, three bibliographic data.
 
 | File | md5 |
@@ -74,6 +74,7 @@ Third column: checks before the paper audits. All statements were checked again 
 ## Not in the paper
 
 - `targets/nodal-domain-tail` (exact tail exponents for additive fields with equal variances; lower bounds for the tail) and `targets/nodal-whole-plane` (criteria for the whole plane). When this version was made, neither was recorded on the sheet N093, so the paper does not mention them. A section on the first one is prepared (about nine pages); it would be a new version with new paper audits.
+- **Optional theorem of audit 1** (its Section 6, `code_audit1/optional_1.diff`, md5 d21defbf9640ee0d493f86a63513d99e): box-crossing at all scales and boundedness for fields with (1.1), six moments, no atoms and the symmetries of the square, without decay and without a density near 0; method of Köhler-Schindler and Tassion with Theorem 7. There is one proof and no second check, so it is not used. If it is confirmed, it would replace Lemmas 8.1–8.6 in a new version.
 - The theorem of `nodal-half-plane` for finitely many unbounded domains (contained in Remark 3.6), simulations, the isotropic example of H1, Section 6.
 
 ## Bibliography

@@ -380,3 +380,79 @@ $|(\ell_k(g))|=r$; so different $r$ give different pairs.
 *Step 6. Part (b).* Let $n$ be the largest $j\in4\mathbb N$ with $\sum_i\pi_{i,j}$ odd. In $X=X_n^+$ the blocks are $\mathcal M_0$, which is never singular (Lemma 4.2), $\mathcal M_n$, and $\mathcal M_{mn}$, $m\ge2$, with $\sum_i\pi_{i,mn}$ even. As in Step 5 there is $i$ such that $\det S$ changes sign at $\tau_i$, and Proposition 3.1 gives $\tau$ and small $g\in X_n^+\cap C^\infty$, $g\ne0$, with $\mathrm{per}_{\Gamma_\tau+g}=\mathrm{per}_{\Gamma_\tau}$.
 Let $K_1=K_{\Gamma_\tau}$, a body of revolution, and $K_2=K_{\Gamma_\tau+g}\ne K_1$. Suppose that $K_2$ is a body of revolution about a line $\mathbb Re'$. $K_2$ is invariant under $R_{2\pi/n}$, $n\ge4$. If $e'\ne\pm e_3$, then $R_{2\pi/n}e'\ne\pm e'$ spans a second axis of revolution; the rotations about two different axes generate $SO(3)$, so $K_2$ is a ball. If $e'=\pm e_3$ or $K_2$ is a ball, then $K_1,K_2$ are both
 bodies of revolution about $\mathbb Re_3$ with equal perimeters, and $K_1=K_2$ by Lemma 4.2, a contradiction. $\square$
+
+## 11. Bearing on the question
+
+1. **N115 is settled: the answer is no**, for convex bodies with $C^\infty$ boundary and positive curvature, so also for star bodies and for any class of origin-symmetric bodies in $\mathbb R^3$ that contains these. By (b) the bodies need not even be congruent. This is Question 1 of [RYZ13] for $n=3$, $k=2$, $i=1$. The cases $n\ge4$ of that question are not treated here.
+2. *N114 (one of the bodies is a ball) is not affected.* The linearization at the ball is the Funk transform, which is injective on even functions. The $C^2$-local uniqueness near the ball (Theorem A of `targets/central-section-perimeters`) is consistent with Theorem 1: the bodies of Section 7 are long.
+3. *Positive results that remain.* Origin-symmetric polytopes are determined by the perimeters [Yas10]; two bodies of revolution about the same axis are determined (Lemma 4.2 for smooth positively curved bodies). Theorem 1(b) shows that a body of revolution is not determined among all convex bodies.
+4. *Areas.* The areas of the central sections of $K_1$ and $K_2$ are different, since they determine an origin-symmetric body.
+5. *Where the change of sign comes from.* Lemma 9.2 says that for long bodies with $G=1+c^{-2}q$ near the equator the determinant of the mode-4 block is, up to a nonzero constant and the factor $c^{-4}$, $\int_0^\infty q''A_*dv$. As $\int A_*=0$, both signs occur among convex profiles.
+
+## 12. Numerics (not used in the proofs)
+
+`code_A/identities.py`: formula of Lemma 4.1 against finite differences of perimeters (agreement $10^{-8}$), the orthogonality relations of Lemma 8.1 (moments $10^{-8}$ against $10^{-3}$ for the integral of the absolute value; the next moment $i=2$ is $10^{-4}$), the identities before (5.2).
+`code_A/cylA.py`: the solutions $A_{(1,0)}$, $A_{(0,1)}$ on the infinite cylinder, $\mathsf m=0.8762$ and $0.3523$, and $A_*$.
+`code_A/capsule_det.py`: the determinant $c^4\det(D_iA_k)$ for exact spherical ends, $\psi=(1-w)e^{-v^2}+wv^2e^{-v^2}$; it vanishes at $w=0.609$ for $c=6$, at $w=0.859$ for $c=12$; the limit predicted by Lemma 9.2 is $0.919$.
+`code_A/pair_aspect3.py`: an explicit example far from the asymptotic regime. For
+$$K_1=\Big\{\sqrt{\rho^2+a^2}+\sqrt{z^2/9+a^2}\le a+\sqrt{1+a^2}\Big\}$$
+the lowest eigenvalue of the mode-4 block (normalized by the Funk transform) changes sign at $a_0=0.15542059$. At $a=0.15557837$ a Newton iteration gives $K_2$ with radial function $\rho_{K_1}(1+h)$, $\max|h|=3.2\cdot10^{-3}$, with the modes $4,8,12,16,20$ of sizes $3\cdot10^{-3}$, $9\cdot10^{-5}$, $6\cdot10^{-6}$, $6\cdot10^{-7}$, $7\cdot10^{-8}$.
+The perimeters of the central sections of $K_1$ and $K_2$ (about 8.5 to 12.5) agree up to $4\cdot10^{-9}$ in random directions with an independent quadrature, while the first-order perturbation alone gives differences up to $3\cdot10^{-4}$. The curvature of all sections of $K_2$ stays positive.
+
+## 13. Literature
+
+Verdict: **Theorem 1 is NEW AS FAR AS WE CAN TELL.** The question is listed as open in [Gar06, Problem 7.6], [RYZ13, Question 1], [RY13, §1], [ANRY23, §7, Problem 4], and in Gardner's update of 14 September 2026 [Gar26] ("The problem as stated, in all its versions, is still open"). A web search on 22 December 2026 found no later claim.
+Known positive cases: $C^1$ bodies of revolution with constant perimeters (Howard, Nazarov, Ryabogin, Zvavitch, unpublished, quoted in [RYZ13]); the infinitesimal version at the ball (Rusu, thesis 2008); polytopes [Yas10]. Known counterexamples: without the assumption of symmetry [RY13].
+Known tools used here: weighted Funk transforms as elliptic operators [GS77], [Qui80]; the Nash–Moser theorem [Ham82]; completely monotone Volterra kernels [GLS90], [SSV12]; moment conditions of the Radon transform. The idea to look for a change of sign of a determinant along a family of bodies of revolution, and the asymptotic analysis on long bodies, are new as far as we can tell.
+
+- [ANRY23] M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, Analysis and geometry near the unit ball: proofs, counterexamples, and open questions, in: Harmonic Analysis and Convexity, De Gruyter, 2023, 445–468.
+- [Gar06] R. J. Gardner, Geometric Tomography, 2nd ed., Cambridge Univ. Press, 2006. [Gar26] Corrections and Update, Version 3.0, 14 September 2026.
+- [GLS90] G. Gripenberg, S.-O. Londen, O. Staffans, Volterra Integral and Functional Equations, Cambridge Univ. Press, 1990.
+- [GS77] V. Guillemin, S. Sternberg, Geometric Asymptotics, Amer. Math. Soc., 1977.
+- [Ham82] R. S. Hamilton, The inverse function theorem of Nash and Moser, Bull. Amer. Math. Soc. (N.S.) 7 (1982), 65–222.
+- [Qui80] E. T. Quinto, The dependence of the generalized Radon transform on defining measures, Trans. Amer. Math. Soc. 257 (1980), 331–346.
+- [RY13] D. Ryabogin, V. Yaskin, On counterexamples in questions of unique determination of convex bodies, Proc. Amer. Math. Soc. 141 (2013), 2869–2874.
+- [RYZ13] D. Ryabogin, V. Yaskin, A. Zvavitch, Harmonic analysis and uniqueness questions in convex geometry, in: Recent Advances in Harmonic Analysis and Applications, Springer, 2013, 327–337.
+- [SSV12] R. L. Schilling, R. Song, Z. Vondraček, Bernstein Functions, 2nd ed., De Gruyter, 2012.
+- [Yas10] V. Yaskin, On perimeters of sections of convex polytopes, J. Math. Anal. Appl. 371 (2010), 447–453.
+
+## 14. Steps to attack
+
+1. Lemma 6.3 (uniform decay on the long side): the application of $\mathcal A_{\tau_0}$ to (6.3), the bounds (6.5), (6.6), and that the constants do not depend on $c$ (here $c^{-2}r\le C$ on the long side is used).
+2. Lemma 8.1: the map $\mathsf B$, the factor $Y^{-2}$, and the correspondence $v\mapsto B/v$.
+3. Lemma 9.2: the region near $P=v_c$, $v=v_c$; the interchange $c\to\infty$, $V\to\infty$.
+4. Proposition 9.3: only *necessary* conditions at the pole are used, together with the index 0; check that this is enough for bijectivity.
+5. Section 10, Steps 4–6: the parity argument for the higher modes (nothing is known about their signs), in particular the choice of the largest $n$.
+6. Proposition 3.1: tame estimates (3.4) and the use of the Nash–Moser theorem on $X\cap C^\infty$.
+7. Lemma 5.1 near $\sigma=0$: the cancellations before (5.2) and the inverse of $E$.
+
+## 15. Proposed text for the sheet (LaTeX)
+
+```latex
+\textbf{Problem} (Gardner \cite[Problem 7.6]{Gar06}; \cite[\S7, Problem 4]{ANRY23}). Let $K_1,K_2\subset\mathbb R^3$ be origin-symmetric
+convex bodies such that $K_1\cap u^\perp$ and $K_2\cap u^\perp$ have equal perimeters for every $u\in S^2$. Does it follow that $K_1=K_2$?
+
+\textbf{Answer: no.}
+
+\begin{theorem}
+(a) There are an origin-symmetric convex body $K_1\subset\mathbb R^3$ with $C^\infty$ boundary of positive curvature and a rotation $U$ with
+$K_2:=UK_1\ne K_1$ such that $K_1\cap u^\perp$ and $K_2\cap u^\perp$ have equal perimeters for every $u\in S^2$.
+(b) There are such bodies $K_1,K_2$ for which $K_1$ is a body of revolution and $K_2$ is not.
+\end{theorem}
+
+\textbf{Idea.} Let $\Gamma$ be the gauge function of a body of revolution. The derivative of the perimeter map at $\Gamma$ is, up to sign, the
+weighted Funk transform $T_\Gamma g(u)=\int_{S^2\cap u^\perp}\omega_\Gamma\,g$ with
+$\omega_\Gamma(\theta,\eta)=D^2\Gamma(\theta)[\eta,\eta]\,(\Gamma^2+(d\Gamma\,\eta)^2)^{-3/2}$, an elliptic operator of index $0$ which splits into
+the modes $\cos j\chi$. If the determinant of one block changes sign along a path of bodies of revolution, then
+$\mathrm{per}_{\Gamma+g}=\mathrm{per}_{\Gamma-g}$ has small solutions $g\ne0$ near some body of the path (Lyapunov--Schmidt reduction, the
+Nash--Moser theorem, Brouwer degree). To get a change of sign, take cylinders of length $2c$ with spherical ends whose side is
+$\rho(1+c^{-2}q(z/\rho))=1$, $q''=\psi\ge0$ with compact support. In the mode $j=4$ the equation on the infinite cylinder,
+\[
+\int_0^P\frac{a(v)\,T_4(v/P)}{(1+P^2-v^2)^{3/2}}\,\frac{dv}{\sqrt{P^2-v^2}}=0\qquad(P>0),
+\]
+has a two-dimensional space of solutions, all of them integrable. A solution extends to a smooth perturbation of the long body only if two moment
+conditions hold at the spherical ends; in the limit $c\to\infty$ they become $\int_0^\infty a=0$ and $\int_0^\infty\psi a=0$. The solution $A_*$
+with $\int A_*=0$ takes both signs, so $\int\psi A_*$ can be made positive or negative with $\psi\ge0$, and the determinant changes sign.
+
+\textbf{Remaining.} The case in which one of the bodies is a ball (constant perimeters) is open.
+```
