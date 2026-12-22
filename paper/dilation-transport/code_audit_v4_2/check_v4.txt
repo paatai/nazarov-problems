@@ -1,0 +1,2 @@
+(11.4): cases 1040000 min of left/right = 0.9999999999999996
+Remark 11.6(a): violations 0

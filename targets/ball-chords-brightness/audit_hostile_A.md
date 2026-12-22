@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A: `targets/ball-chords-brightness/constructor_A.md`
 
 Audited file: version 2, md5 5474f02ba8b419a8f3e02fb14b0c1e31 (22 December 2026, 07:10 PT). Version 1, md5 4fb66dbdac9caceb9272611837c5e14c, was read first; Sections 3–7.2 are byte for byte the same in both versions
-(compared by me; md5 of that part 540f21adc42c3115e5f3501c0cff121e). No `blind_*` file was opened. The programs of `code_A/` were read only after my own programs had finished.
+(compared by me; md5 of that part 540f21adc42c3115e5f3501c0cff121e). No `blind_*` file was opened. My verification of (7.2), (7.3) and its first controls were written and run before I opened `code_A/`; my check of Table 1 was written afterwards.
 
 ## 1. Verdicts
 
@@ -20,7 +20,7 @@ Audited file: version 2, md5 5474f02ba8b419a8f3e02fb14b0c1e31 (22 December 2026,
 
 No gap was found and no repair was necessary in the proofs.
 
-## 2. Theorems 1 and 2, line by line (two readings)
+## 2. Theorems 1 and 2, line by line
 
 **Regularity (first point of attack).** Every use of a derivative is justified for a general convex body.
 * Lemma 1(a). $1/\|\theta_0+y\|_K$ is semiconcave; so are $\rho_K$, $\rho_K^2$ (and $\rho_K^k$, needed in 7.4). With (H1), $\rho_K^p=2-\rho_L^p$ is semiconcave and semiconvex, so $C^{1,1}$. This uses only (H1), not (H2).
@@ -63,7 +63,7 @@ with $n\pm1$ instead of $n$ in the last term of $D$ it fails, so the test is sha
 *Case $\frac n2<p<n$*: $\partial_x\Phi>0$ uniformly, because $q$ stays in $[3^{-1/n},1]$ and $2W\ge1-C\varepsilon$; $n(n+1)-\frac{m-1}mn^2=n(1+p)$; the contradiction needs $2p>n$, which is $k>\frac{d-1}2$. For given $d$ there are finitely many $k$, so $\varepsilon$ depends only on $d$.
 
 **Independent confirmation (mine).** I expanded $s_K(n)+s_K(-n)$ to second order at the ball for $\rho_K^p=1+p\psi$, $\psi$ odd, from $\det(\nabla^2h+hI)$, without the lemmas of the file.
-* At a point with $\nabla\psi=0$, $\Delta\psi=n\eta$ the minimum is $n(1+p)\eta^2$, and the mean value over the sphere is at most $n(1+n-p)\eta^2$: the two constants of Theorem 4. The $\varepsilon^2$-coefficients of $f_1$, $f_2$, $\Phi$ agree with this expansion for $(n,p)=(2,1),(2,2),(3,2),(5,3)$.
+* The second-order part of $s_K(n)+s_K(-n)-2$ at a point with $\nabla\psi=0$, $\Delta\psi=n\eta$ is at least $n(1+p)\eta^2$, and its mean value over the sphere is the mean of $n(n-p)\psi^2+|\nabla\psi|^2$ (checked exactly, `prop3_exact.py`), the quantity estimated in (7.5) by $n(1+n-p)\eta^2$: the two constants of Theorem 4. The $\varepsilon^2$-coefficients of $f_1$, $f_2$, $\Phi$ agree with this expansion for $(n,p)=(2,1),(2,2),(3,2),(5,3)$.
 * For $p=n$ the second-order part is exactly the function $D$ of Proposition 3, in every dimension. So Proposition 3 is the second-order form of Theorem 4 for hyperplane sections.
 
 ## 5. Numerical tests with my own code (not part of a proof)
@@ -76,15 +76,19 @@ with $n\pm1$ instead of $n$ in the last term of $D$ it fails, so the test is sha
 ## 6. The question (third point of attack)
 
 [RYZ12, Section 7], read in the authors' version: "We would like to add one more suggested to us by Gardner. **Question 13.** Let $K$ in $\mathbb R^3$ be a convex body containing the origin in its interior. If all one-dimensional central sections of $K$ have constant length and $K$ is of constant brightness, does it follow that $K$ is a ball?"
-So: one point (the origin) for all chords; the point is given, not "some" or "every" point; it is interior; no symmetry and no smoothness is assumed; dimension 3 only. "Brightness" is the area of the projections on planes (defined in the same section). Theorem 1 answers exactly this, and it adds that the centre is the origin.
+So: one point (the origin) for all chords; the point is given, not "some" or "every" point; it is interior; no symmetry and no smoothness is assumed; dimension 3 only. "Constant brightness" means that all projections on planes have the same area (defined in Section 1 of the survey). Theorem 1 answers exactly this, and it adds that the centre is the origin.
 
-**Not checked:** the text of Gardner's book (2nd ed. 2006). I had no lawful access to it: one public search-inside service refused the request, another one answered only with rate-limit errors, and I did not try to go around that. Checked instead: his *Corrections and Update*, version 3.0 (14 September 2026), which has no problem on chords or central sections together with projections.
+**Not checked:** the text of Gardner's book (2nd ed. 2006). I had no access to it: one public search-inside service refused the request, another one answered only with rate-limit errors, and I did not try to go around that. Checked instead: his *Corrections and Update*, version 3.0 (14 September 2026), which has no problem on chords or central sections together with projections.
 The survey gives no problem number of the book. So the sheet should cite the survey, not the book.
 
 ## 7. Novelty and citations (fourth point of attack)
 
-Searches, 22 December 2026: arXiv (constant brightness; equichordal; Nakajima; sections with projections; the authors named in the task), all works citing [RYZ12] (5), Howard 2006 (41), the two papers of Howard and Hug, Hug 2008 and [MM96] in OpenAlex, title and abstract searches from 2006, a repository of preprints without review, the AIM problem list on Fourier methods in convex geometry,
-the 2023 survey of Alfonseca, Nazarov, Ryabogin and Yaskin, web searches. No answer to Question 13, no statement of Theorem 2 or 4, and no form of Proposition 3 was found. The closest papers (arXiv:2010.09864, 2108.12753, 2501.02159, 2605.00299, 2608.29505, 2610.10229) treat other questions.
+Searches, 22 December 2026. (a) arXiv by subject: constant brightness, equichordal, Nakajima, sections together with projections, constant width. (b) arXiv by author: all titles of Howard (19), Hug (76), Ryabogin (24), L. Montejano (51), Morales-Amaya (17); the titles on sections, projections, chords, balls of
+Gardner, Jerónimo-Castro, Makai, Nazarov, Yaskin, Zvavitch. (c) All works that cite [RYZ12] (5), Howard 2006 (41), the two papers of Howard and Hug, Hug 2008 and [MM96], in OpenAlex. (d) A repository of preprints without review, the AIM problem list on Fourier methods in convex geometry, the 2023 survey of Alfonseca, Nazarov, Ryabogin and Yaskin, several web searches.
+(Some OpenAlex requests by author failed because of rate limits; the arXiv lists replace them, so journal papers of these authors without a preprint may be missing.)
+
+No answer to Question 13, no statement of Theorem 2 or 4 and no form of Proposition 3 was found. Closest: arXiv:2308.02956 (v2), Theorem 7: if $p$ is an equichordal point of a strictly convex $K\subset\mathbb R^3$ and the projection of $p$ is an *equichordal point* of every projection of $K$, then $K$ is a body of revolution.
+That is another hypothesis (chords of the projections, not their areas). arXiv:2010.09864, 2108.12753, 2501.02159, 2605.00299, 2608.29505, 2610.10229 treat other questions.
 An automatic summary of one web search says that Theorem 2 is known; the sources it names do not support this: they treat symmetric bodies, or Bonnesen's question with *equal* constants.
 
 Citations opened and correct: [MM96, Theorem 3] ($\mathrm IK$, $\mathrm CK$ centred balls imply $K$ a centred ball, all $d\ge2$, also without $0\in\operatorname{int}K$) and [MM96, Proposition 1] (chordal symmetral and difference body); Howard 2006, Theorem 1.1; Ryabogin–Yaskin 2013, Corollary 2.3 (equal central sections and equal projections, non-congruent bodies).
@@ -108,7 +112,7 @@ sections have the same area is contained in \cite[Theorem~3]{MM96}, because $M_K
 outer normal, $K$ not a ball, and $Q$ the essential supremum of $s/h^2$ over the normals with $h<1$. On $\{\rho<1\}$ one gets $\Delta\log\rho\le2(1-Q^{-1/2})$ for $Q\le9$ (and a similar bound for $Q>9$), and the isoperimetric
 inequality on the sphere bounds the surface area of $K$ from above. At a normal where $Q$ is almost attained, the relation between the curvatures at the two ends of a chord bounds the sum of the values of $s$ at two opposite
 normals, which is constant, from below. The two bounds contradict each other for every $Q>1$; for $Q$ in a compact interval this is an inequality between elementary functions, checked by two independent programs with rigorous rounding.
-\item[(v)] \emph{Higher dimension.} Let $d\ge3$ and $\frac{d-1}2<k\le d-1$. There is $\varepsilon_d>0$ such that a convex body $K$ with $(1-\varepsilon_d)B\subset K\subset(1+\varepsilon_d)B$, with $P_K$ constant and with
+\item[(v)] \emph{Higher dimension.} Let $d\ge3$ and let $k$ be an integer, $\frac{d-1}2<k\le d-1$. There is $\varepsilon_d>0$ such that a convex body $K$ with $(1-\varepsilon_d)B\subset K\subset(1+\varepsilon_d)B$, with $P_K$ constant and with
 $k$-dimensional sections through the origin of constant $k$-volume, is a ball centred at the origin. For $k=d-1$ it is enough, instead of the closeness to $B$, that $K$ contains a ball centred at the origin whose hyperplane
 sections through the origin have at least $4d/(d+1)^2$ times the volume of those of $K$.
 \item[(vi)] \emph{Lemma V without the mean term.} If $\varphi\in C^3(S^{d-1})$ is odd, $d\ge3$, and $\int_{C_u}(\partial_u\varphi)^2$ does not depend on $u$, then $\varphi=0$: the integral is the cosine transform of
@@ -119,7 +123,7 @@ The sentence "Still open: the question itself …, Lemma V" of the sheet must st
 
 ## 10. Limits of this audit
 
-* The proofs were read twice by the same auditor; the blind reconstruction is separate and was not consulted.
+* All proofs were read twice, by one auditor; the blind reconstruction is separate and was not consulted.
 * Not audited, because not claimed: Section 9 (failed attempts), the remark on $d=4,5,6$, `code_A/test_bodies.py` and `code_A/higher_dimension.py` (the latter was read, not checked).
 * Gardner's book: see Section 6.
 

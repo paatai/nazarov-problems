@@ -1,0 +1,11 @@
+Curated by Paata Ivanisvili
+
+Target: neighbour-tail-upper (N066, upper bound for the probability). Constructor A. PARTIAL RESULT.
+Proof complete and re-read by the constructor as a hostile referee: 2026-12-22 07:49 PT
+
+Claim 1. Outside an event of probability <= C exp(-NY) (1 <= Y <= cN): N_z >= N forces 3N/4 boundary saddles s with |B(e) cap D(s,1)| <= pi exp(-2T) for one of the two basins at s, T = c N^{2/3} Y^{-2/3}. For Y = N^{2/5}: T = c N^{2/5}, exceptional probability exp(-N^{7/5}).
+Claim 2. A bound exp(-c m T^g), g in (0,1], for the probability that a basin has m such saddles implies P{N_z >= N} <= exp(-c N^p), p = 1 + 2g/(3+2g).
+Claim 3 (deterministic). The near-connections at these saddles form a tree with at most four children per saddle.
+NOT claimed: any p > 1 for P{N_z >= N}. The upper bound C exp(-cN) is not improved.
+
+md5 of constructor_A.md: cddd06f2b36e25e52decc7aac9283a0f

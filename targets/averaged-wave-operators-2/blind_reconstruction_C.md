@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction of N013, supplement C
 
-- Level 1. Statements: `blind_statements_C.md`, md5 `5497c5da7d2ee6c62980a8943035cf32`. Of the folders `targets/averaged-wave-operators*`, `paper/averaged-wave-operators*` and `paper/almost-intertwiners-singular` I opened only this file and `blind_statements_D.md`. *Disclosure:* a status listing at the start of my work had shown the names of three files in `targets/averaged-wave-operators-2/code_audit_A/`; I did not open them.
-- Time: Tuesday 22 December 2026. Start 07:24 PT; proofs written down at 07:31 PT; literature search afterwards (see the report on supplement D).
+- Level 1. Statements: `blind_statements_C.md`, md5 `5497c5da7d2ee6c62980a8943035cf32`. Of the folders `targets/averaged-wave-operators*`, `paper/averaged-wave-operators*` and `paper/almost-intertwiners-singular` I opened only this file, `blind_statements_D.md` and, from 07:33 PT on, `blind_statements_E.md`. *Disclosure:* a status listing at the start of my work had shown the names of some files in `targets/averaged-wave-operators-2/code_audit_A/`; I did not open them.
+- Time: Tuesday 22 December 2026. Start 07:24 PT; proofs written down at 07:31 PT; literature search afterwards (see Section 7 of the report on supplement D: I found no earlier version of C or C′).
 
 ## Verdict
 

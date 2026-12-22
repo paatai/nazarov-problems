@@ -1,0 +1,47 @@
+Curated by Paata Ivanisvili
+ok  kappa <= b^2                                  margin at eta=0: 0.0000, at eta->1/14: 0.1429
+ok  Y << rho                                      margin at eta=0: 0.2706, at eta->1/14: 0.2063
+ok  rho << l1                                     margin at eta=0: 0.0484, at eta->1/14: 0.0317
+ok  l1 << a2                                      margin at eta=0: 0.1452, at eta->1/14: 0.0476
+ok  l1 << d1                                      margin at eta=0: 0.1595, at eta->1/14: 0.0476
+ok  b << l1^2                                     margin at eta=0: 0.1524, at eta->1/14: 0.0476
+ok  a2 << 1                                       margin at eta=0: 0.0286, at eta->1/14: 0.1429
+ok  (alpha) l1^3 << k^(2eps) R_T^-(1+nu)          margin at eta=0: 0.0031, at eta->1/14: 0.0000
+ok  (beta) a2 << k^(2eps) d_A                     margin at eta=0: 0.0031, at eta->1/14: 0.0000
+ok  lambda: b^2/l1^3 << k^(1/5)                   margin at eta=0: 0.2786, at eta->1/14: 0.0857
+ok  E: rho^2                                      margin at eta=0: 0.1516, at eta->1/14: 0.1587
+ok  E: rho b^2/l1^4                               margin at eta=0: 0.2341, at eta->1/14: 0.0317
+ok  E: b^3/rho^3                                  margin at eta=0: 0.5405, at eta->1/14: 0.3333
+ok  E: kappa/Y                                    margin at eta=0: 0.2143, at eta->1/14: 0.2857
+ok  E: kappa/rho                                  margin at eta=0: 0.4849, at eta->1/14: 0.4921
+ok  E: rho b^2/l1^3                               margin at eta=0: 0.4079, at eta->1/14: 0.2222
+ok  E: kappa vs e2*Y                              margin at eta=0: 0.2143, at eta->1/14: 0.2857
+ok  H: kappa b^2/l1^3                             margin at eta=0: 0.1857, at eta->1/14: 0.0000
+ok  H: kappa b/d1                                 margin at eta=0: 0.1929, at eta->1/14: 0.0000
+ok  H: kappa b                                    margin at eta=0: 0.2071, at eta->1/14: 0.1429
+ok  H: kappa^2/b                                  margin at eta=0: 0.2071, at eta->1/14: 0.2857
+ok  H: kappa^2/Y                                  margin at eta=0: 0.2143, at eta->1/14: 0.2857
+ok  H: kappa b^3/rho^3                            margin at eta=0: 0.5405, at eta->1/14: 0.3333
+ok  H: kappa b^2/l1^2                             margin at eta=0: 0.3595, at eta->1/14: 0.1905
+ok  H: S small y: kappa b e2/Y                    margin at eta=0: 0.0071, at eta->1/14: 0.0000
+ok  H: S: kappa b^2/rho^2                         margin at eta=0: 0.2627, at eta->1/14: 0.1270
+ok  H: S: k^(6/5) b/rho                           margin at eta=0: 0.1849, at eta->1/14: 0.1206
+ok  tail: H << kappa b/Y                          margin at eta=0: 0.2857, at eta->1/14: 0.2857
+ok  monotone tail: kappa b^3/Y^3 << kappa b/Y     margin at eta=0: 0.0143, at eta->1/14: 0.0000
+ok  Gamma: kY*k/Y^2                               margin at eta=0: 0.0476, at eta->1/14: 0.1190
+ok  Gamma: kY b^3/rho^4                           margin at eta=0: 0.6444, at eta->1/14: 0.3730
+ok  Gamma: kY b^2/l1^4                            margin at eta=0: 0.3381, at eta->1/14: 0.0714
+ok  Gamma: kY rho                                 margin at eta=0: 0.2556, at eta->1/14: 0.1984
+ok  P: k^-eps rho Y^3H^2/(kb) << S                margin at eta=0: 0.0429, at eta->1/14: 0.0000
+ok  P: k^-eps e2^2 rho b k Y << S                 margin at eta=0: 0.0571, at eta->1/14: 0.0000
+ok  P: k^-eps e2^2 rho b h0^2 << S R_T (t=0)      margin at eta=0: 0.0643, at eta->1/14: 0.0000
+ok  P: feedback rho k b^2/Y^4 << 1                margin at eta=0: 0.2508, at eta->1/14: 0.3651
+ok  P: R_T^(1/2) << Y^(-7/2)                      margin at eta=0: 1.4750, at eta->1/14: 1.2143
+ok  f: kappa Y << b^2                             margin at eta=0: 0.4929, at eta->1/14: 0.5714
+ok  e: kappa Y^2 << b^3                           margin at eta=0: 0.4857, at eta->1/14: 0.5714
+failed exponent tests: 0
+sigma = 0.5089766225605139  (1-1/sqrt2)*sigma = 0.14907580128254863
+identity error 7.105427357601002e-15  min of right side 8.467658994500745e-12
+D_t p numeric -0.87575760 formula -0.87575760
+D_t p numeric -0.58574485 formula -0.58574485
+D_t p numeric -0.02022347 formula -0.02022347

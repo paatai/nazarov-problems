@@ -366,3 +366,16 @@ $M_-$ to $M_+$.
 
 \emph{What remains.} Uniqueness, regularity, monotonicity and stability of strong profiles; other collision kernels.
 ```
+
+## Errata after the audit
+
+*Added on 22 December 2026, 07:39 PT. The version that was audited and is quoted in the reports has the md5 c901abeb73a17991e7e731b71d69dcaa; nothing above this line was changed.*
+
+Two hostile audits (`audit_hostile_A2.md`, 05:38 PT; `audit_hostile_B2.md`, 05:35 PT) and a complete independent proof (`blind_reconstruction_A3.md`, Section 12.2: the case $\gamma=1$, $b\equiv1$, with Lemma 13 for the energy; 06:35 PT) confirm Theorem 5. No step of the proof changes. The status line at the top ("audit and blind reconstruction pending") is superseded: Theorem 5 is **verified**. A2-W1, ..., B2-F1, ... are the numbers of the two audits.
+
+1. **Meaning of the convergence (B2-F1, A2-W1; Sections 9 and 12).** "$f(x,\cdot)\to M_\pm$ as $x\to\pm\infty$" stands for Theorem 5(c): $\int\psi f\,dv\to\int\psi M_\pm dv$ for $\psi\in C_c(\{\xi\ne0\})$, and convergence in $L^1(\mathbb R^3)$ in measure with respect to $x$. In Section 12 read "for almost every $x$" instead of "$\sup_x$". (With `constructor_A4.md`, Theorem 6, the convergence holds in $L^1((1+|v|^2)dv)$ for every $x\to\pm\infty$, and the bound for every $x$.)
+2. **Positivity and parameters (A2-W2).** Read "$f>0$ almost everywhere". The transverse mean velocity of $M_\pm$ is zero; this is no restriction, because for $j\ne0$ the jump conditions force equal transverse velocities, and a Galilean transformation removes them.
+3. **Lemma 6.4 (B2-F3).** The equality case of the $H$-theorem is needed for functions that are only in $L^1$ with a finite second moment. A complete short proof is in `audit_hostile_B2.md`, 5.4; a second one, by Fourier transform, is Lemma 7.2 of `../boltzmann-shock-profiles-2/constructor_A.md`.
+4. **Proposition 6.3 (optional, B2-O1, B2-O2).** Step 3: add "so $(\rho_k)$ is a Cauchy sequence in measure". Step 2(i): $\int|v|^2\hat f_k\,dv\le C_0P/\rho_k\to0$ gives $\mu=\delta_0$ at once, without Lemma 6.1.
+5. **What remains open (B2-F2, A2-W3, A2-W5).** The list in Sections 9 and 12 is superseded: bounded density, continuity in $x$, strong convergence and local entropy are proved in `constructor_A4.md`, Gaussian bounds in `../boltzmann-shock-profiles-2/constructor_A.md`, smoothness and the exponential rate in `constructor_A5.md`, other kernels in `constructor_A3.md`. Still open: uniqueness, monotonicity, shape and width, stability, explicit rates. The sentence in A2-W3 that the results of Pogan and Zumbrun "do not yet apply" needs the correction in `audit_hostile_A4.md`, W2: for $T_+>2T_-$ (Mach number larger than $1.939$) their hypothesis is false at $-\infty$.
+6. **Credits (literature_A2.md, Section 9).** For the variable $s$: M. Krook, Phys. Rev. 99 (1955) 1896–1897, and C. Cercignani, Transport Theory Statist. Phys. 27 (1998) 257–271. For the alternative "density or Dirac mass" in Lemma 6.1: L. Arkeryd, Banach Center Publ. 66 (2004) 13–27 (stated in words); parts of the proof are known: M. Erbar, J. Eur. Math. Soc. 26 (2024) 4441–4490, Lemma 2.6; S. Mischler, B. Wennberg, Ann. Inst. H. Poincaré C 16 (1999) 467–501, Lemma 2.1. Compactness from the entropy production for the stationary equation: also L. Arkeryd, A. Nouri, Indiana Univ. Math. J. 44 (1995) 815–839.

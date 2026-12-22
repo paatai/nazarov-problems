@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage[T1]{fontenc}
@@ -88,14 +81,14 @@ Moreover, $\|B\|_{L^p(\C;\C)\to L^p(\C;\C)}=p^*-1$ for every $1<p<\infty$.
 \end{itemize}
 
 \smallskip
-\noindent\emph{Why this counts as solved.} The paper \cite{AAB} is an unrefereed preprint by established researchers (automated assistance disclosed by the authors). It contains a complete proof of two pages. This proof was checked independently twice by this project, line by line, for all test functions and all $1<p<\infty$; no gap was found (\texttt{catalog/recheck/second\_check\_N015\_N016.md}, with the omitted details of step~(4) and a numerical search for counterexamples). A public machine-checked formalization of the theorem exists; it was rebuilt in the second check, but the status does not rest on it. No objection to the preprint was found (December 2026). The status should be revisited if a critique appears.
+\noindent\emph{Why this counts as solved.} The paper \cite{AAB} is an unrefereed preprint by established researchers (automated assistance disclosed by the authors). It contains a complete proof of two pages. This proof was checked independently twice by this project, line by line, for all test functions and all $1<p<\infty$; no gap was found (\texttt{catalog/\allowbreak recheck/\allowbreak sweep2\_A.md} and \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_\allowbreak N015\_N016.md}; the second report has the omitted details of steps~(2) and~(4) and a numerical search for counterexamples). A public machine-checked formalization of the theorem exists; it was rebuilt in the second check, but the status does not rest on it. No published objection to the preprint is known (December 2026). An online machine review of version~1 questioned a change of sign in the proof of step~(2); the objection is unfounded (Section~5.2 of the second report). The status should be revisited if a critique appears.
 
 \smallskip
 \noindent\emph{Remarks.}
 \begin{itemize}
 \item[(i)] Step~(2) uses that $u^1$ is a scalar function (maxima with cones). In other dimensions a rank-one convex integrand with the homogeneity of $B_p$ need not be quasiconvex; for every $p\in(1,\infty)$, $p\ne2$, there are examples on $4\times2$ matrices (Cassese \cite[Theorem~1.5]{Ca}). Whether rank-one convexity implies quasiconvexity for $2\times2$ matrices (Morrey's problem) stays open.
 \item[(ii)] \emph{Weak type.} The following consequence is not stated in \cite{AAB}: $\lambda\,|\{|Bh|>\lambda\}|\le2\|h\|_{L^1(\C)}$ for all complex-valued $h\in L^1(\C)$ and $\lambda>0$. It follows from the theorem with $A=0$ and the pointwise bound $L(A)\le2|a_+|-\mathbf 1_{\{|a_-|>1\}}$. This is the argument of \cite{Gu} for real-valued $h$, where the constant $2$ is shown to be sharp.
-\item[(iii)] The result is quoted or used in \cite{MTY}, \cite{BKS}, \cite{MP} and \cite{CCFH}; \cite{MTY} repeats steps (1) and (3) in other notation and quotes step~(2). The authors announce extensions to higher dimensions (differential forms).
+\item[(iii)] The result is quoted or used in \cite{MTY}, \cite{BKS}, \cite{MP} and \cite{CCFH}; \cite{MTY} repeats steps (1) and (3) in other notation and quotes step~(2). Domelevo and Petermichl \cite{DP} deduce from \cite[Theorem~1]{AAB} the Bellman function of $B$ (see the sheet of problem N016). The authors of \cite{AAB} announce extensions to higher dimensions (differential forms).
 \end{itemize}
 
 \section{Our progress}
@@ -115,6 +108,7 @@ No result of our own. The problem was found already solved in the literature \ci
 \bibitem{Gu} A.~Guerra, \emph{Quasiconvexity of the Burkholder function on symmetric matrices}, arXiv:2608.23388 (2026).
 \bibitem{AAB} A.~Agazzi, K.~Astala, R.~Ba\~nuelos, G.~Bruno, G.~Cassese, D.~Faraco, A.~Guerra, M.~Hormozi, B.~Kirchheim, A.~Koski, V.~Kova\v{c}, J.~Kristensen, F.~Pasqualotto, I.~Prause, E.~Saksman, V.~\v{S}ver\'ak, L.~Sz\'ekelyhidi, R.~Tione, A.~Volberg and H.~Yang, \emph{Sharp Higher Integrability Theory, Part~I: The $L^p$-norm of the Beurling--Ahlfors transform}, preprint, arXiv:2609.28311 (version~1, 23~September 2026; version~2, 8~October 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem{Ca} G.~Cassese, \emph{A solution to Morrey's problem in $\R^{2\times m}$}, preprint, arXiv:2608.03488 (2026).
+\bibitem{DP} K.~Domelevo and S.~Petermichl, \emph{The Bellman function of the Beurling--Ahlfors transform}, preprint, arXiv:2612.35448 (21~December 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem{CCFH} J.~C. Cantero, A.~Clop, D.~Faraco and D.~Horas, \emph{Well-posedness of compressible 2D nonlinear transport equations and quasiconformal maps}, arXiv:2611.23073 (2026).
 \bibitem{MP} K.~Moen and C.~P\'erez Moreno, \emph{Pointwise Riesz potential bounds for rough singular integrals}, arXiv:2610.31888 (2026).
 \bibitem{MTY} G.~N. Memana, N.~S. Trudinger and P.-L. Yung, \emph{Fractional elementary symmetric functions and Hessian estimates in the plane}, arXiv:2610.19410 (2026).

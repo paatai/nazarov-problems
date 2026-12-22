@@ -26,8 +26,8 @@
 
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), no.~4, 729--752; arXiv:2203.14862, DOI 10.3934/krm.2022012 \cite{NZ}. Location: end of \S4, p.~17, and \S5 ``Discussion and open problems'', second paragraph, p.~18 of arXiv v1.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \emph{for the BGK model} of the Boltzmann equation, $\xi_1\partial_xf=\nu(\rho,u,T)(\mathcal M[f]-f)$ on $\R\times\R^d$, $d\ge1$, positive shock profiles exist at every Mach number $M>1$. For finite velocity models with the BGK collision term they exist at every amplitude if exactly two Maxwellians have the given fluxes and one of them is nondegenerate, and for the discrete Boltzmann equation under one more explicit condition. For the Boltzmann equation itself (hard spheres, hard cutoff potentials) the problem remains open for strong shocks.
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): no existence theorem for strong shocks of the Boltzmann equation was found in the literature.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved (existence at every Mach number): \emph{for every Mach number $M>1$ the Boltzmann equation of hard spheres, the equation of \cite{NZ}, has a positive shock profile} (Theorem~\ref{thm:hs}). The profile is smooth in $(x,\xi)$, has Gaussian tails in $\xi$ and tends to the two Maxwellians exponentially, together with all its derivatives. Shock profiles exist at every Mach number also for the kernels $|\xi-\xi_*|^\gamma\,b(\cos\theta)$, $0\le\gamma\le1$, with bounded $b$, i.e.\ for hard potentials and Maxwell molecules with Grad's cutoff (Theorem~\ref{thm:cut}; there the convergence to the Maxwellians is proved in a weaker sense). There is no smallness condition. Not proved: uniqueness, monotonicity and stability of strong profiles, a value for the rate of convergence, and any statement for kernels without cutoff.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,20 +51,113 @@ In the framework of \cite{NZ,PZ1}, the profile equation is a degenerate evolutio
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Small amplitude.} Existence of shock profiles for weak shocks: Caflisch--Nicolaenko \cite{CN} (hard cutoff potentials); positivity of profiles, Liu--Yu \cite{LY}; existence and sharp localization in velocity, M\'etivier--Zumbrun \cite{MZ}; existence via center manifolds for degenerate evolution equations, Pogan--Zumbrun \cite{PZ2}. For general discrete velocity models: Bose--Illner--Ukai \cite{BIU}, Bernhoff--Bobylev \cite{BB}. For BGK models: Cuesta--Hittmeir--Schmeiser \cite[\S4]{CHS} (gas dynamics) and \cite{CHS2} (isentropic gas dynamics).
+\item \emph{Small amplitude.} Existence of shock profiles for weak shocks: Nicolaenko--Thurber \cite{NT} (hard spheres), Caflisch--Nicolaenko \cite{CN} (hard cutoff potentials); positivity of profiles for hard spheres, Liu--Yu \cite{LY}, and invariant manifolds of the stationary equation \cite{LY2}; existence and sharp localization in velocity, M\'etivier--Zumbrun \cite{MZ}; existence via center manifolds for degenerate evolution equations, Pogan--Zumbrun \cite{PZ2}. For general discrete velocity models: Bose--Illner--Ukai \cite{BIU}, Bernhoff--Bobylev \cite{BB}. For BGK models: Cuesta--Hittmeir--Schmeiser \cite[\S4]{CHS} (gas dynamics) and \cite{CHS2} (isentropic gas dynamics).
 \item \emph{Extensions, still small amplitude:} non-cutoff hard potentials (Wynter \cite{W}); binary gas mixtures (Duan--Li--Zhang \cite{DLZ}); the Landau equation (Albritton--Bedrossian--Novack \cite{ABN}). Hydrodynamic-limit results toward Riemann solutions with shocks (Choe--Kang--Kim \cite{CKK}) also require small wave strength.
 \item \emph{Model equations, any amplitude.} In the literature we know existence proofs for shocks of arbitrary strength only for simpler kinetic models: some models with few velocities, for which the system can be integrated (Broadwell \cite{Bro}, Gatignol \cite{Gat}, Caflisch \cite{Caf}; in the Broadwell model the profiles are explicit hyperbolic tangents), and kinetic models whose fluid limit is a \emph{scalar} conservation law (Golse \cite{Gol} for the Perthame--Tadmor model, Cuesta--Schmeiser \cite{CS} for BGK models; see the review \cite[\S6]{CHS}). The scalar proofs use a comparison principle, which the Boltzmann equation does not have. For one system, isentropic gas dynamics with $\gamma=3$, Vasseur \cite{Va} proves the existence of profiles of every strength for a kinetic scheme that is discrete in time. The review \cite{CHS} states: ``For systems of nonlinear conservation laws only results for small amplitude shock waves are available.'' For the Boltzmann equation itself Pomeau and Tran \cite{PT} give a formal analysis in the limit of infinite Mach number, not an existence proof.
+\item \emph{Large data on a bounded interval.} The stationary Boltzmann equation on a bounded interval with large boundary data was solved by Arkeryd, Cercignani and Illner \cite{ACI} (measure solutions) and by Arkeryd and Nouri \cite{AN} ($L^1$ solutions, hard and soft forces). On the whole line there are no boundary data, and one has to exclude that the transition between the two states is lost in the limit.
 \item \emph{BGK model of gas dynamics.} Shock profiles have been computed numerically since Liepmann, Narasimha and Chahine \cite{LNC}. Existence is proved for weak shocks \cite[\S4]{CHS}; we found no earlier existence proof for strong shocks. Takahashi and Sakurai \cite{TS} write in 2009 that the existence problem is open for the Boltzmann equation and that ``even for any approximated equation, e.g., BGK model, no satisfactory answer has obtained''. Holway's paper \cite{Hol} on the ``existence of kinetic theory solutions'' concerns the convergence of moment expansions. Khachatryan and Khachatryan \cite{KhKh} study the integral equations of the BGK shock and construct an approximate solution from decoupled scalar equations. Ukai \cite{Uk} solves the stationary BGK equation on a finite interval with large boundary data.
-\item \emph{Tails of profiles} \cite[\S4]{NZ}: combined with \cite{PZ1}, the tail of any (small- or large-amplitude) Boltzmann shock or boundary layer is $C^\infty$ and lies in the $H^1$ stable manifold of \cite{PZ1}. This settles the regularity part highlighted in the first quote, but says nothing about existence at large amplitude; related problems from \S5 of \cite{NZ} are N180 and N181. Both have been answered in this collection (N181 in the negative, for $C^\infty$ nonlinearities), but both remain open for the bilinear model with solutions that are not small, which is the case of large amplitude.
+\item \emph{Tails of profiles} \cite[\S4]{NZ}: combined with \cite{PZ1}, the tail of a (small- or large-amplitude) Boltzmann shock or boundary layer is $C^\infty$ and lies in the $H^1$ stable manifold of \cite{PZ1}. The theorems behind this statement are for solutions that are small in $L^2$ with the weight $\mathcal M_\pm^{-1}$ (up to a power of $1+|\xi|$). For Mach numbers above $1.94$ the upstream tail is not in this space, see the end of the subsection on hard spheres in Section~\ref{sec:our}. The theorems say nothing about existence at large amplitude; related problems from \S5 of \cite{NZ} are N180 and N181. Both have been answered in this collection (N181 in the negative, for $C^\infty$ nonlinearities), but both remain open for the bilinear model with solutions that are not small, which is the case of large amplitude.
 \item \emph{Difficulty.} Large amplitude requires global analysis far from the fluid regime, with no small parameter.
-\item \emph{Most recent confirmation of openness.} An online open-problem database lists ``Hard-sphere Boltzmann shock profiles at arbitrary Mach number'' as open (2026); the 2026 works \cite{DLZ,CKK} treat only small amplitude.
+\item \emph{Openness.} The list \emph{AIM --- Open Applied Problems} \cite{AIM} asks for hard spheres and every Mach number $M>1$: ``Does there exist a nonnegative stationary planar profile $F(z,v)$ [\dots] such that $F(z,\cdot)\to M_\pm$ in $L^1((1+|v|^2)\,dv)$ as $z\to\pm\infty$? Require continuity into this weighted space, locally finite entropy and a distributional solution of the profile equation.'' (Entry 378, listed as open in October 2026.) A problem list of the American Institute of Mathematics \cite[Problem~4.3]{AIMPL} asks for travelling waves of large amplitude for the Boltzmann equation, and whether they show a temperature overshoot. The 2026 works \cite{DLZ,CKK} treat only small amplitude.
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
-verified (passed hostile audit and blind reconstruction) --- partial: existence at every Mach number for the BGK model, and at every amplitude for finite velocity models under explicit conditions. Nothing is proved here about the Boltzmann equation itself, and the problem of this sheet remains open.
+verified (passed hostile audit and blind reconstruction) --- solved: shock profiles exist at every Mach number $M>1$, for hard spheres and for hard cutoff potentials with a bounded angular factor. For hard spheres we also have the regularity and the asymptotics of the profile. The finer structure of strong shocks (uniqueness, shape, stability) remains open.
+
+\subsection*{The Boltzmann equation for hard spheres}
+We write $\xi=(\xi_1,\xi_\perp)\in\R\times\R^2$. Up to a constant factor, which can be absorbed in $x$, the collision operator of hard spheres is
+\[
+Q(f,f)(\xi)=\int_{\R^3}\!\int_{S^2}|\xi-\xi_*|\bigl(f(\eta)f(\eta_*)-f(\xi)f(\xi_*)\bigr)\,d\bar\sigma\,d\xi_*,\qquad
+\begin{aligned}\eta&=\tfrac{\xi+\xi_*}2+\tfrac{|\xi-\xi_*|}2\,\sigma,\\ \eta_*&=\tfrac{\xi+\xi_*}2-\tfrac{|\xi-\xi_*|}2\,\sigma,\end{aligned}
+\]
+where $d\bar\sigma$ is the normalized surface measure on $S^2$. A \emph{mild solution} of
+\begin{equation}\label{eq:B}
+\xi_1\partial_xf=Q(f,f),\qquad x\in\R,\ \xi\in\R^3,
+\end{equation}
+is a measurable function $f\ge0$ such that for almost every $\xi$ the gain and the loss term are locally integrable in $x$, $f(\cdot,\xi)$ is locally absolutely continuous (after a change on a null set), and \eqref{eq:B} holds for almost every $x$. Let $\rho_-,u_-,T_->0$ and $u_-^2>\frac53T_-$ (Mach number larger than $1$), let $(\rho_+,u_+,T_+)$ be the other solution of the jump conditions
+\[
+\rho_+u_+=\rho_-u_-,\quad \rho_+(u_+^2+T_+)=\rho_-(u_-^2+T_-),\quad u_+^2+5T_+=u_-^2+5T_-,
+\]
+and let $\mathcal M_\pm(\xi)=\rho_\pm(2\pi T_\pm)^{-3/2}e^{-|\xi-u_\pm e_1|^2/2T_\pm}$. Put
+\[
+j=\rho_-u_-,\qquad P=\rho_-(u_-^2+T_-),\qquad E=\rho_-u_-(u_-^2+5T_-),\qquad a=P/j=u_-+T_-/u_- .
+\]
+The numbers $j,P,E$ are the fluxes $\int\xi_1(1,\xi_1,|\xi|^2)\mathcal M_\pm\,d\xi$ of mass, momentum and energy. For a solution $f$ let $\rho(x)=\int f(x,\xi)\,d\xi$, and call
+\[
+\frac14\int_\R\iiint|\xi-\xi_*|\,(f'f_*'-ff_*)\log\frac{f'f_*'}{ff_*}\,d\bar\sigma\,d\xi\,d\xi_*\,dx,\qquad f'=f(x,\eta),\ f_*'=f(x,\eta_*),\ f_*=f(x,\xi_*),
+\]
+its total entropy production.
+
+\begin{theorem}\label{thm:hs}
+For every Mach number larger than $1$ the equation \eqref{eq:B} for hard spheres has a solution $f\in C^\infty(\R\times\R^3)$ with $f>0$ and with the following properties.
+\begin{itemize}
+\item[\textup{(a)}] There is an absolute constant $c_0>0$ such that for every $b<b_0:=c_0/a^2$ there is $\delta>0$ with
+\[
+\bigl|\partial_x^i\partial_\xi^\beta\bigl(f(x,\xi)-\mathcal M_\pm(\xi)\bigr)\bigr|\le C_{i,\beta}\,e^{-\delta|x|-b|\xi|^2}\qquad(\pm x\ge0,\ \xi\in\R^3)
+\]
+for all integers $i\ge0$ and all multi-indices $\beta$.
+\item[\textup{(b)}] For every $x$ the function $f(x,\cdot)$ depends on $\xi_\perp$ only through $|\xi_\perp|$, and $\int\xi_1(1,\xi_1,|\xi|^2)f\,d\xi=(j,P,E)$. Moreover
+\[
+\int|\xi|^sf\,d\xi\le C_sPa^{s-2}\ \ (s\ge2),\qquad \int\bigl(e^{b_0|\xi|^2}-1\bigr)f\,d\xi\le C\,\frac{j^2}P,\qquad \frac{j^2}P\le\rho(x)\le R ,
+\]
+where $C_s$ depends only on $s$, $C$ is an absolute constant, and $R$ depends only on $(j,P,E)$.
+\item[\textup{(c)}] The total entropy production is finite.
+\end{itemize}
+\end{theorem}
+\noindent There is no smallness assumption. In particular $f$ is continuous in $x$ with values in $L^1((1+|\xi|^2)\,d\xi)$, tends to $\mathcal M_\pm$ in this space, has locally finite entropy and solves \eqref{eq:B} in the sense of distributions; this is the form of the question in \cite{AIM}. The numbers $\delta$ and $C_{i,\beta}$ come from a compactness argument and are not explicit. (The construction gives $f>0$ almost everywhere. By \eqref{eq:B} and (a) this holds everywhere: if $\xi_1>0$ and $f(x,\xi)=0$, then $f(y,\xi)=0$ for all $y<x$, since the gain term is nonnegative, but $f(y,\xi)\to\mathcal M_-(\xi)>0$ as $y\to-\infty$; the case $\xi_1<0$ is symmetric; and for $\xi_1=0$ the loss term equals the gain term, which is positive.)
+
+The next theorem concerns every profile, however it was obtained.
+
+\begin{theorem}\label{thm:all}
+Let $f$ be a mild solution of \eqref{eq:B} for hard spheres that depends on $\xi_\perp$ only through $|\xi_\perp|$. Suppose that for almost every $x$ its fluxes are $(j,P,E)$ and $\int|\xi|^2f\,d\xi\le C_2P$ with the absolute constant $C_2$ of Theorem~\ref{thm:hs}, that $\rho\in L^1_{loc}(\R)$, that the total entropy production is finite, and that $f$ tends to $\mathcal M_\pm$ as $x\to\pm\infty$ in the following weak sense: $\int\psi f\,d\xi\to\int\psi\mathcal M_\pm\,d\xi$ for every continuous $\psi$ with compact support in $\{\xi_1\ne0\}$, and for every $\varepsilon>0$ the measure of $\{x\in[y,y+1]:\|f(x,\cdot)-\mathcal M_\pm\|_{L^1(\R^3)}>\varepsilon\}$ tends to $0$ as $y\to\pm\infty$. After a change of $f$ on a null set the following holds.
+\begin{itemize}
+\item[\textup{(a)}] For every $x$ the bounds of $\int|\xi|^sf\,d\xi$ and of $\int(e^{b_0|\xi|^2}-1)f\,d\xi$ in Theorem~\ref{thm:hs}\textup{(b)} hold, with constants of the same kind. For almost every $x$ and all $\xi$ we have $\int|\xi-\xi_*|f(x,\xi_*)\,d\xi_*\ge c(1+|\xi|)$, where $c>0$ depends only on $(j,P,E)$.
+\item[\textup{(b)}] If $\rho\in L^2_{loc}(\R)$, then $\rho$ is bounded, and $f$ has all the properties of the solution in Theorem~\ref{thm:hs}.
+\end{itemize}
+\end{theorem}
+\noindent We do not know whether $\rho\in L^2_{loc}(\R)$ holds for all these solutions. It holds for those that we construct. (Theorem~\ref{thm:all} has one proof, which was checked line by line by a second reader; Theorems~\ref{thm:hs} and~\ref{thm:cut} passed both checks named above.)
+
+\emph{Relation to \cite{PZ1,NZ}.} Theorem~\ref{thm:hs}(a) does not follow from the theorems on smoothing and decay in $L^2(\mathcal M_\pm^{-1}d\xi)$. If $T_+>2T_-$, i.e.\ if the Mach number is larger than $\sqrt{(9+4\sqrt6)/5}\approx1.939$, then for the solution $f$ in Theorem~\ref{thm:hs}
+\[
+\int f(x,\xi)^2\,\mathcal M_-(\xi)^{-1}\,d\xi=\infty\qquad\text{for every }x\in\R .
+\]
+Indeed, a particle of the hot gas downstream with $\xi_1\le-\frac12|\xi|$ is scattered at a rate of at most $C(1+|\xi|)$ per unit of time; so it moves a given distance upstream without a collision with a probability that does not tend to $0$ as $|\xi|\to\infty$. For moment expansions this effect was found by Holway, see \cite{Hol}. So the upstream tails of these strong shocks do not lie in the $H^1$ manifold of \cite{PZ1} at $\mathcal M_-$; in this sense the space used there is too small for them.
+
+\subsection*{Hard potentials and Maxwell molecules with cutoff}
+Let $0\le\gamma\le1$, let $b:[-1,1]\to[0,\infty)$ be bounded, measurable and not zero almost everywhere, and replace $|\xi-\xi_*|\,d\bar\sigma$ in $Q$ and in the entropy production by
+\begin{equation}\label{eq:ker}
+|\xi-\xi_*|^\gamma\,b(\cos\theta)\,d\bar\sigma,\qquad\cos\theta=\sigma\cdot\frac{\xi-\xi_*}{|\xi-\xi_*|} .
+\end{equation}
+For kernels of this product form boundedness of $b$ is the cutoff condition of Grad that is used in \cite{CN}. Hard spheres are the case $\gamma=1$, $b\equiv1$; Maxwell molecules are the case $\gamma=0$.
+
+\begin{theorem}\label{thm:cut}
+For every Mach number larger than $1$ the equation \eqref{eq:B} with the kernel \eqref{eq:ker} has a mild solution $f$ on $\R\times\R^3$ with $f>0$ almost everywhere that depends on $\xi_\perp$ only through $|\xi_\perp|$, has the fluxes $(j,P,E)$ for almost every $x$ and finite total entropy production, and tends to $\mathcal M_\pm$ as $x\to\pm\infty$ in the weak sense of Theorem~\ref{thm:all}. We have $\rho\in L^1_{loc}(\R)$, and for almost every $x$
+\[
+\rho(x)\ge\frac{j^2}P,\qquad \int|\xi|^2f\,d\xi\le C\,a^2\rho(x),\qquad \int|\xi|^sf\,d\xi\le C_sPa^{s-2}\ \ (s>2),
+\]
+where $C$ depends only on $\gamma$ and $b$, and $C_s$ only on $s$, $\gamma$ and $b$.
+\end{theorem}
+\noindent As far as we know, for $\gamma<1$ these are the first profiles that are known to be positive, even for weak shocks.
+
+\subsection*{Main ideas}
+\emph{(i) Two facts on hard spheres.} In the variable $s$ with $ds=\rho\,dx$ the equation is $\xi_1\partial_sf=g-\alpha f$, where $\alpha(\xi)$ is the mean of $|\xi-\xi_*|$ over the velocities $\xi_*$ of the gas; so the mean free path is of order one everywhere. By convexity $\alpha(\xi)\ge|\xi_\perp|$. The first component of $\eta$ is uniformly distributed on an interval of length $|\xi-\xi_*|$ (Archimedes). So its density cancels the factor $|\xi-\xi_*|$ of the kernel, and the rate at which particles with $\xi_1$ near a given value are produced is bounded, also at $\xi_1=0$.
+
+\emph{(ii) Energy.} A particle with $|\xi_1|<r|\xi|$ is absorbed after a distance of order $r$, and by (i) collisions give only a fraction $O(r)$ of the energy to such particles. All other particles satisfy $|\xi|^2\le\xi_1^2/r^2$, and $\int\xi_1^2f\,d\xi=P$. So $\int|\xi|^2f\,d\xi\le P/r^2+Cr\sup_s\int|\xi|^2f\,d\xi$, which gives $\int|\xi|^2f\,d\xi\le C_2P$. Moments of order larger than $2$ are absorbed at a rate that controls their own flux, so no energy flux is lost at large velocities.
+
+\emph{(iii) Compactness.} Consider solutions with the given fluxes and with bounded total entropy production. Away from $\xi_1=0$ they have bounded variation in $s$. By lower semicontinuity of the relative entropy, a weak limit of the velocity distributions is a multiple of a Dirac mass or has a density. A region where the density tends to infinity would be cold. The energy flux $E>0$ would have to be carried through it by fast particles, and this would cost an infinite amount of entropy. So no mass concentrates on $\xi_1=0$, no flux is lost, and the limit is a solution.
+
+\emph{(iv) Existence.} The velocities are restricted to $|\xi|\le n$, $|\xi_1|\ge\frac1n$, and a small BGK term is added. These equations have shock profiles by the argument of Theorem~\ref{thm:fin} below, applied to finite systems; nothing is continued from weak shocks. The bounds in (ii) do not depend on $n$. As $n\to\infty$ a profile can break only into finitely many pieces, because each piece costs a fixed amount of entropy. All end states of the pieces are $\mathcal M_-$ or $\mathcal M_+$, and one piece goes from $\mathcal M_-$ to $\mathcal M_+$. A second existence proof was found independently: in the variables $(\xi_1,|\xi|^2)$ all conservation laws are linear, so there is a lattice with exact collisions to which Theorem~\ref{thm:fin} applies directly, and the energy is bounded with the test function $|\xi_1|$, whose flux is at most $P$ and whose production is at least $c\iint|\xi-\xi_*|^2ff_*-C\rho P$.
+
+\emph{(v) Density.} By compactness every position sees a fixed amount of fast particles; so every particle is absorbed at a rate of at least $c_1>0$ per unit of $x$. By (i) at most $C\rho\min(\sup\rho,1/|\xi_1|)$ particles are produced per unit of $x$ and of $\xi_1$. By (iii) short intervals of $x$ contain little mass. So a large maximum of $\rho$ cannot be produced, and $\rho$ is bounded.
+
+\emph{(vi) Smoothness and rate.} By (i) the part $|\xi_1|<r$ of a difference quotient of $f$ in $x$ is at most $Cr$ times the whole, and the part $|\xi_1|\ge r$ is controlled by the equation. This gives all derivatives in $x$, in spite of the degeneracy at $\xi_1=0$. If $f-\mathcal M_+$ did not decay exponentially, one could normalize it near suitable points $x_m\to\infty$ and would get in the limit a nonzero solution of the linearized equation on the whole line with zero fluxes. On the whole line there are no boundary data; therefore such a solution lies in $L^2(\mathcal M_+^{-1}d\xi)$, and the entropy identity shows that it is $0$. Pointwise bounds follow from a closed inequality for $\sup_xf(x,\xi)$, and derivatives in $\xi$ from the smoothing of the gain term.
+
+\emph{(vii) Every profile.} For Theorem~\ref{thm:all} the critical moment is the one of order $3$, which belongs to the constant energy flux. The energy flux of the particles with $|\xi|^2>N$ is almost monotone in $s$, and its limits at $\pm\infty$ are controlled by a functional $\int\xi_1^2\chi(|\xi|^2)f\,d\xi\ge0$ whose derivative is this flux up to small errors. So the flux is $O(N^{-1/4})$ everywhere. After that Povzner's inequality on the whole line gives all moments, and a quadratic recursion for $\int|\xi|^{2k}f\,d\xi/k!$ gives the Gaussian bound. If $\rho$ is large, the entropy production per unit of $s$ is at least $c\log\rho$; with (i) and $\rho\in L^2_{loc}$ this bounds $\rho$.
+
+\emph{(viii) Other kernels.} For $\gamma<1$ a fast particle has a free path of the order $|\xi|^{1-\gamma}$ in the variable $s$, and the estimates above fail. The bounds are proved separately for each shell $\{4^l\le|\xi|<4^{l+1}\}$ of speeds, on windows as long as the free path of the shell, and are then summed over all fast shells. This is why Theorem~\ref{thm:cut} bounds the energy per particle and not the energy density.
 
 \subsection*{The BGK model}
-Let $d\ge1$, $\xi=(\xi_1,\xi')\in\R\times\R^{d-1}$ and $e_1=(1,0)$. For $f=f(\xi)\ge0$ with $0<\int f<\infty$ and finite energy let
+The results of this and of the next subsection were obtained before those on the Boltzmann equation; the argument of Theorem~\ref{thm:fin} is used in both existence proofs above. Let $d\ge1$, $\xi=(\xi_1,\xi')\in\R\times\R^{d-1}$ and $e_1=(1,0)$. For $f=f(\xi)\ge0$ with $0<\int f<\infty$ and finite energy let
 \[
 \rho=\int f\,d\xi,\quad \rho u=\int\xi_1f\,d\xi,\quad d\rho T=\int|\xi-ue_1|^2f\,d\xi,\quad \mathcal M[f](\xi)=\frac{\rho}{(2\pi T)^{d/2}}\,e^{-|\xi-ue_1|^2/2T}.
 \]
@@ -113,33 +206,21 @@ Let $J=\sum_ig_i\varphi_i$ with positive numbers $g_i$. Let exactly two Maxwelli
 \noindent Part (a) is Theorem~\ref{thm:fin} for $\mathcal N=\mathcal M[f]-f$. Here $\mathcal K$ is bounded because $\sum_i\xi_i^2f_i$ is determined by $J$; $\mathcal M[f]$ exists for every $f\in\mathcal K$ because $J$ is a positive combination of the $\varphi_i$; its components are never zero; $h$ decreases by the $H$-theorem; and a nondegenerate Maxwellian is hyperbolic. For (b) one applies Theorem~\ref{thm:fin} to $Q(f)+\kappa(\mathcal M[f]-f)$ and lets $\kappa\to0$; the condition excludes that the limit ends at an equilibrium with a zero component.
 
 \subsection*{Main steps of the proof of Theorem~\ref{thm:bgk}}
-\emph{Reduction.} A change of the variable $x$ reduces the claim to $\nu\equiv1$. The functions $F=\int f\,d\xi'$ and $G=\int|\xi'|^2f\,d\xi'$ satisfy a closed system,
-\[
-\xi_1\partial_xF=M-F,\qquad \xi_1\partial_xG=(d-1)TM-G,\qquad M=\tfrac{\rho}{\sqrt{2\pi T}}\,e^{-(\xi_1-u)^2/2T},
-\]
-and $f$ can be recovered from $\rho,u,T$. Let $j,P,E$ be the fluxes of mass, momentum and energy, so $a=P/j$ and $c_0:=E-P^2/j>0$.
+A change of the variable $x$ reduces the claim to $\nu\equiv1$. The functions $F=\int f\,d\xi'$ and $G=\int|\xi'|^2f\,d\xi'$ satisfy a closed system, and $f$ can be recovered from $\rho,u,T$. Let $j,P,E$ be the fluxes of mass, momentum and energy, so $a=P/j$ and $\Delta:=E-P^2/j>0$. Let $\xi_1$ take only the values of a fine symmetric grid, and replace the Gaussians by discrete ones with exactly the right moments; so the three fluxes are still constant. The states with the given fluxes and $0\le G\le(d-1)\frac{a^2}2F$ form a compact polytope. On it $T<\frac{a^2}2$, because the longitudinal part of the temperature is $u(a-u)\le\frac{a^2}4$; therefore the additional facets are of the kind that Theorem~\ref{thm:fin} allows, and the two discrete Maxwellians are joined by an orbit.
 
-\emph{Discretization.} Let $\xi_1$ take only the values of a fine symmetric grid in $[-N,N]$, and replace the Gaussians by discrete ones with exactly the right moments; so the three fluxes are still constant. Put $\Theta=a^2/2$. The states with the given fluxes and $0\le G\le(d-1)\Theta F$ form a compact polytope. The longitudinal part of the temperature is $\frac1\rho\int(\xi_1-u)^2F=u(a-u)\le\frac{a^2}4$; so $dT\le\frac{a^2}4+(d-1)\Theta<d\,\Theta$ on the whole polytope. Therefore the facets $G=(d-1)\Theta F$ and $G=0$ are of the kind that Theorem~\ref{thm:fin} allows. The bounds below, applied to constant orbits, show that for a fine grid the polytope contains exactly two Maxwellians, that they are hyperbolic, and that they converge to $\mathcal M_\pm$. By Theorem~\ref{thm:fin} they are joined by an orbit.
+The following bounds do not depend on the grid. (i) The momentum flux controls the energy flux of fast particles. (ii) The flux $\int\xi_1|\xi-ue_1|^2f\,d\xi=\Delta+j(u-a)^2$ of energy relative to the mean velocity is at least $\Delta$ for every $x$. Fast particles cannot carry it, so $\rho T\ge c>0$ and $\mathcal M[f]\le C\rho^{(d+2)/2}$; for $F$ this gives $\sup F\le C(\sup\rho)^{3/2}$. (iii) If $R=\sup\rho$ is large, then $\rho\ge cR$ on an interval of length $cR^{-1/2}$. At some point of it the entropy production per particle is at most $CR^{-1/2}$. There the gas is close to a cold Maxwellian, which cannot carry the energy flux. So $\rho\le C$. With these bounds one passes to the limit. The entropy flux of the limit is monotone and not constant, and this identifies the end states. The transverse energy per particle is an average of $(d-1)T$ along backward free flights; this gives $T\le\frac{a^2}4$. A second proof, found independently, bounds the density in another way.
 
-\emph{Bounds that do not depend on the grid.} (i) As $T<\Theta$, the momentum flux $\int\xi_1^2F=P$ controls the energy flux of fast particles. (ii) For every $x$,
-\[
-\int\xi_1\bigl((\xi_1-u)^2F+G\bigr)\,d\xi_1=c_0+j(u-a)^2\ge c_0 .
-\]
-Fast particles cannot carry this flux, so $\rho T\ge c>0$, and hence $M\le C\rho^{3/2}$. (iii) Let $R=\sup\rho$, and let $\rho(x_0)\ge R/2$. By (ii), $F\le\sup M\le CR^{3/2}$, so at most a quarter of the particles at $x_0$ are slower than $cR^{-1/2}$. So $\rho\ge cR$ on an interval of length $cR^{-1/2}$ next to $x_0$. The total entropy production is the difference of the entropy fluxes of the two Maxwellians. So at some point of this interval the entropy production per particle is at most $CR^{-1/2}$. There the gas is close to a Maxwellian with $u\le C/R$ and $T\le C/R$, which cannot carry the energy flux $c_0$ if $R$ is large. So $\rho\le C$.
+\subsection*{Novelty and credits}
+For strong shocks Theorems \ref{thm:hs}, \ref{thm:cut}, \ref{thm:bgk} and \ref{thm:dvm} are new as far as we can tell (searches of 22~December 2026: arXiv, zbMATH, Crossref, OpenAlex, citing works, web), and so is Theorem~\ref{thm:all}. For weak shocks of hard spheres exponential convergence together with all derivatives in $x$, with a weight close to a Maxwellian, is due to M\'etivier and Zumbrun \cite{MZ}; for weak shocks and cutoff kernels see also \cite{DLZ}.
 
-\emph{Limit.} By (i)--(iii) the functions $\rho,u,T$ are bounded in $C^{1/2}(\R)$ and stay in a compact set, uniformly in the grid. We shift the orbits so that $\rho(0)=\frac12(\rho_-+\rho_+)$ and pass to the limit. The limit solves the system with the same fluxes. Its translates converge, as $x\to\pm\infty$, to solutions with constant entropy flux; these are Maxwellians with the fluxes $j,P,E$, that is $\mathcal M_-$ or $\mathcal M_+$. As the entropy flux is monotone and the solution is not constant, it goes from $\mathcal M_-$ to $\mathcal M_+$.
+\emph{Known tools.} The variable $s$: Krook \cite{Kr} for the BGK equation, Cercignani \cite{Ce} and Arkeryd--Nouri \cite{AN} for the Boltzmann equation. Compactness from the entropy production for the stationary equation: Arkeryd--Nouri \cite{AN95,AN}. The alternative ``density or Dirac mass'' in (iii) is stated in words by Arkeryd \cite{Ar}; parts of its proof are in \cite{MW,Er}. Moments: Povzner \cite{Po}, Desvillettes, Mischler--Wennberg \cite{MW}; summation of moments to Gaussian bounds: Bobylev \cite{Bo}, Bobylev--Gamba--Panferov \cite{BGP}. Smoothing of the gain term: Lions \cite{Li}, Wennberg \cite{Wen}, Bouchut--Desvillettes \cite{BD}. Linearized operator: Hilbert, Grad \cite{Gr}; change of the function space by a splitting of the operator: Gualdani--Mischler--Mouhot \cite{GMM}. Equality case of the $H$-theorem: Carleman, Arkeryd, see \cite{CIP}. The index argument in Theorem~\ref{thm:fin} is standard (Wa\.zewski, Conley \cite{Con}); an index was used for a kinetic model with four velocities by Ka\'zmierczak and Piech\'or \cite{KP}, and Golse \cite{GolH} wrote in 2005 that the constructions of weak profiles suggest ``some topological structure'' that ``could ultimately lead to a construction of shock profiles of arbitrary strength''. We did not find in the literature the bound $\int|\xi|^2f\,d\xi\le C\int\xi_1^2f\,d\xi$ at every $x$, the bounds shell by shell, or the computation of the exit set in Theorem~\ref{thm:fin} by visibility from the point~$y$.
 
-\emph{The bound for $T$ in \textup{(c)}.} The transverse energy per particle at $x$ is an average of $(d-1)T$ along backward free flights. So $dT(x)\le\frac{a^2}4+(d-1)\sup T$, and $\sup T\le\frac{a^2}4$.
-
-An independent second proof replaces $\xi_1$ by $\xi_1+\sigma\operatorname{sgn}\xi_1$, $\sigma\to0$, and bounds the density with the identity $\int\xi_1f\log f=\int\xi_1M\,\ell(f/M)+\alpha\cdot J$, where $M=\mathcal M[f]=e^{\alpha\cdot(1,\xi_1,|\xi|^2)}$, $J=\int\xi_1(1,\xi_1,|\xi|^2)f\,d\xi$ and $\ell(r)=r\log r-r+1$: at a cold point the last term is very negative, so the entropy production there must be large.
-
-\subsection*{Novelty and what remains open}
-For strong shocks Theorems \ref{thm:bgk} and \ref{thm:dvm} are new as far as we can tell (searches of 22~December 2026: arXiv, zbMATH, OpenAlex, web). The index argument in Theorem~\ref{thm:fin} is standard; the Conley index was used for a kinetic model with four velocities by Ka\'zmierczak and Piech\'or \cite{KP}. We did not find the computation of the exit set by visibility from the point $y$ in the literature.
-
-\emph{Open.}
+\subsection*{What remains open}
 \begin{itemize}
-\item The problem itself: existence for the Boltzmann equation (hard spheres, hard cutoff potentials) at large Mach number. For finite velocity sets the index argument works for both collision terms (Theorem~\ref{thm:dvm}). For continuous velocities and the Boltzmann collision operator we do not have bounds for the transverse energy $\int|\xi'|^2f\,d\xi$ and for the density of the particles with small $|\xi_1|$ in terms of the fluxes and of the total entropy production. The maximum principle for the temperature and the bound $M\le C\rho^{3/2}$ are special to the BGK model.
-\item For the BGK model: uniqueness, monotonicity and stability of the profiles, and collision frequencies that depend on $\xi$.
+\item \emph{Hard spheres, structure of strong shocks:} uniqueness up to translation; monotonicity of $\rho$ and $u$; whether $T$ exceeds $T_+$ inside the layer (the temperature overshoot of \cite{AIMPL}); the width of the layer; stability for the time-dependent equation; a value for the rate $\delta$; the limit of infinite Mach number. We do not know whether for weak shocks our profile is the one of \cite{CN}.
+\item \emph{The other kernels of Theorem~\ref{thm:cut}:} a bound for $\rho$ that is uniform in $x$, convergence in $L^1$ for every $x\to\pm\infty$, Gaussian tails, smoothness and rates.
+\item \emph{Kernels that are not covered:} unbounded $b$, kernels that are not products, kernels without angular cutoff, soft potentials, the Landau equation. For all of them existence at large amplitude is open.
+\item \emph{BGK model:} uniqueness, monotonicity and stability of the profiles, and collision frequencies that depend on $\xi$.
 \end{itemize}
 Audit records: \texttt{targets/boltzmann-shock-profiles/AUDIT.md}.
 
@@ -148,11 +229,15 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{NZ} F.~Nazarov, K.~Zumbrun, \emph{Instantaneous smoothing and exponential decay of solutions for a degenerate evolution equation with application to Boltzmann's equation}, Kinet.\ Relat.\ Models \textbf{15} (2022), 729--752; arXiv:2203.14862.
+\bibitem{AIM} S.~Brunton, M.~Colbrook, M.~de~Hoop, G.~Stepaniants, A.~Townsend, R.~Ward, \emph{AIM --- Open Applied Problems}, online problem collection, 2026, entry~378 (version of 15~October 2026).
+\bibitem{AIMPL} American Institute of Mathematics, \emph{Problem list: Integro-differential equations in many-particle interacting systems}, \url{http://aimpl.org/manyparticle/}; Problem~4.3 (D.~Wynter).
 \bibitem{BR} G.~Boillat, T.~Ruggeri, \emph{On the shock structure problem for hyperbolic system of balance laws and convex entropy}, Contin.\ Mech.\ Thermodyn.\ \textbf{10} (1998), 285--292.
 \bibitem{PZ1} A.~Pogan, K.~Zumbrun, \emph{Stable manifolds for a class of singular evolution equations and exponential decay of kinetic shocks}, Kinet.\ Relat.\ Models \textbf{12} (2019), 1--36.
 \bibitem{PZ2} A.~Pogan, K.~Zumbrun, \emph{Center manifolds for a class of degenerate evolution equations and existence of small-amplitude kinetic shocks}, J.\ Differential Equations \textbf{264} (2018), 6752--6808; arXiv:1612.05676.
+\bibitem{NT} B.~Nicolaenko, J.~K.~Thurber, \emph{Weak shock and bifurcating solutions of the non-linear Boltzmann equation}, J.\ M\'ecanique \textbf{14} (1975), 305--338.
 \bibitem{CN} R.~E.~Caflisch, B.~Nicolaenko, \emph{Shock profile solutions of the Boltzmann equation}, Comm.\ Math.\ Phys.\ \textbf{86} (1982), 161--194.
 \bibitem{LY} T.-P.~Liu, S.-H.~Yu, \emph{Boltzmann equation: micro-macro decompositions and positivity of shock profiles}, Comm.\ Math.\ Phys.\ \textbf{246} (2004), 133--179.
+\bibitem{LY2} T.-P.~Liu, S.-H.~Yu, \emph{Invariant manifolds for steady Boltzmann flows and applications}, Arch.\ Ration.\ Mech.\ Anal.\ \textbf{209} (2013), 869--997.
 \bibitem{MZ} G.~M\'etivier, K.~Zumbrun, \emph{Existence and sharp localization in velocity of small-amplitude Boltzmann shocks}, Kinet.\ Relat.\ Models \textbf{2} (2009), 667--705.
 \bibitem{Caf} R.~E.~Caflisch, \emph{Navier--Stokes and Boltzmann shock profiles for a model of gas dynamics}, Comm.\ Pure Appl.\ Math.\ \textbf{32} (1979), 521--554.
 \bibitem{Gol} F.~Golse, \emph{Shock profiles for the Perthame--Tadmor kinetic model}, Comm.\ Partial Differential Equations \textbf{23} (1998), 1857--1874.
@@ -163,6 +248,24 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{DLZ} R.~Duan, Z.~Li, Z.~Zhang, \emph{Shock profiles for the cutoff Boltzmann equation of a binary gas mixture}, arXiv:2608.23056 (2026).
 \bibitem{ABN} D.~Albritton, J.~Bedrossian, M.~Novack, \emph{Kinetic shock profiles for the Landau equation}, Ars Inven.\ Anal.\ (2026), Paper No.~1; arXiv:2402.01581.
 \bibitem{CKK} M.~Choe, M.-J.~Kang, C.~Kim, \emph{Hydrodynamic limit of the Boltzmann equation toward generic Riemann solutions with shocks}, arXiv:2605.24392 (2026).
+\bibitem{ACI} L.~Arkeryd, C.~Cercignani, R.~Illner, \emph{Measure solutions of the steady Boltzmann equation in a slab}, Comm.\ Math.\ Phys.\ \textbf{142} (1991), 285--296.
+\bibitem{AN95} L.~Arkeryd, A.~Nouri, \emph{A compactness result related to the stationary Boltzmann equation in a slab, with applications to the existence theory}, Indiana Univ.\ Math.\ J.\ \textbf{44} (1995), 815--839.
+\bibitem{AN} L.~Arkeryd, A.~Nouri, \emph{$L^1$ solutions to the stationary Boltzmann equation in a slab}, Ann.\ Fac.\ Sci.\ Toulouse Math.\ (6) \textbf{9} (2000), 375--413.
+\bibitem{Ar} L.~Arkeryd, \emph{On stationary kinetic systems of Boltzmann type and their fluid limits}, Banach Center Publ.\ \textbf{66} (2004), 13--27.
+\bibitem{Kr} M.~Krook, \emph{Dynamics of rarefied gases}, Phys.\ Rev.\ \textbf{99} (1955), 1896--1897.
+\bibitem{Ce} C.~Cercignani, \emph{Steady solutions of the nonlinear Boltzmann equation}, Transport Theory Statist.\ Phys.\ \textbf{27} (1998), 257--271.
+\bibitem{CIP} C.~Cercignani, R.~Illner, M.~Pulvirenti, \emph{The Mathematical Theory of Dilute Gases}, Springer, New York, 1994.
+\bibitem{Po} A.~Ya.~Povzner, \emph{On the Boltzmann equation in the kinetic theory of gases}, Mat.\ Sb.\ \textbf{58(100)} (1962), 65--86.
+\bibitem{MW} S.~Mischler, B.~Wennberg, \emph{On the spatially homogeneous Boltzmann equation}, Ann.\ Inst.\ H.~Poincar\'e C Anal.\ Non Lin\'eaire \textbf{16} (1999), 467--501.
+\bibitem{Er} M.~Erbar, \emph{A gradient flow approach to the Boltzmann equation}, J.\ Eur.\ Math.\ Soc.\ \textbf{26} (2024), 4441--4490.
+\bibitem{Bo} A.~V.~Bobylev, \emph{Moment inequalities for the Boltzmann equation and applications to spatially homogeneous problems}, J.\ Statist.\ Phys.\ \textbf{88} (1997), 1183--1214.
+\bibitem{BGP} A.~V.~Bobylev, I.~M.~Gamba, V.~A.~Panferov, \emph{Moment inequalities and high-energy tails for Boltzmann equations with inelastic interactions}, J.\ Statist.\ Phys.\ \textbf{116} (2004), 1651--1682.
+\bibitem{Li} P.-L.~Lions, \emph{Compactness in Boltzmann's equation via Fourier integral operators and applications.~I}, J.\ Math.\ Kyoto Univ.\ \textbf{34} (1994), 391--427.
+\bibitem{Wen} B.~Wennberg, \emph{Regularity in the Boltzmann equation and the Radon transform}, Comm.\ Partial Differential Equations \textbf{19} (1994), 2057--2074.
+\bibitem{BD} F.~Bouchut, L.~Desvillettes, \emph{A proof of the smoothing properties of the positive part of Boltzmann's kernel}, Rev.\ Mat.\ Iberoamericana \textbf{14} (1998), 47--61.
+\bibitem{Gr} H.~Grad, \emph{Asymptotic theory of the Boltzmann equation.~II}, in: Rarefied Gas Dynamics (Paris, 1962), Vol.~I, Academic Press, New York, 1963, 26--59.
+\bibitem{GMM} M.~P.~Gualdani, S.~Mischler, C.~Mouhot, \emph{Factorization of non-symmetric operators and exponential $H$-theorem}, M\'em.\ Soc.\ Math.\ Fr.\ (N.S.) \textbf{153} (2017).
+\bibitem{GolH} F.~Golse, \emph{The Boltzmann equation and its hydrodynamic limits}, in: Handbook of Differential Equations: Evolutionary Equations, Vol.~2, Elsevier, 2005, 159--301.
 \bibitem{BGK} P.~L.~Bhatnagar, E.~P.~Gross, M.~Krook, \emph{A model for collision processes in gases. I.\ Small amplitude processes in charged and neutral one-component systems}, Phys.\ Rev.\ \textbf{94} (1954), 511--525.
 \bibitem{Bro} J.~E.~Broadwell, \emph{Shock structure in a simple discrete velocity gas}, Phys.\ Fluids \textbf{7} (1964), 1243--1247.
 \bibitem{Gat} R.~Gatignol, \emph{Kinetic theory for a discrete velocity gas and application to the shock structure}, Phys.\ Fluids \textbf{18} (1975), 153--161.

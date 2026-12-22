@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -35,7 +28,7 @@
 minimality of the unit cube}, Duke Math. J. \textbf{154} (2010), no.~3, 419--430, DOI 10.1215/00127094-2010-042;
 arXiv:0905.0867. Location: \S1 (Introduction), p.~1 of the arXiv version; the main Theorem is on p.~2 \cite{NPRZ10}.\\
 \textbf{Literature status:} SOLVED (preprint): yes, in every dimension, with equality exactly for the linear images of Hanner
-polytopes; \cite[Theorem~1.1]{SM26} (see Section~\ref{sec:prev}).\\
+polytopes; \cite[Theorem~1.1]{SM26}, and in a more general form \cite[Theorem~1.1]{FL26} (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} found already solved in the literature \cite{SM26}; the complete proof was checked independently twice by
 this project.
 
@@ -91,7 +84,7 @@ P(K)\ge\mathcal P(B^n_\infty)+c(n)\delta$ if $\delta=\min_Hd_{BM}(K,H)-1$ is sma
 due to Fradelizi--Hubard--Meyer--Rold\'an-Pensado--Zvavitch \cite{FHMRZ22}. Chen--Li--Xi--Xu \cite{CLXX26a} announce a
 proof of the general (not necessarily symmetric) Mahler conjecture in $\R^3$, with the equality cases, by a ``shadow
 flow'' method, which also gives a new proof of the symmetric three-dimensional case; \cite{CLXX26b} gives another proof of
-the symmetric case $n=3$ by symmetric admissible shadow systems.
+the symmetric case $n=3$ by symmetric admissible shadow systems (now part of version~3 of \cite{CLXX26a}).
 \item \textbf{Openness for $n\ge4$ before the solution.} Gardner's update \cite{Gar26} of September 14, 2026 lists Mahler's problem
 as solved only for $n=3$.
 \end{itemize}
@@ -161,6 +154,17 @@ formalization that accompanies the manuscript, nor on a computation. No objectio
 2026). The status should be revisited if a critique appears.
 
 \medskip
+\noindent\emph{A more general theorem.} Fradelizi and Lin \cite[Theorem~1.1]{FL26} (preprint of December~21, 2026) prove for every origin-symmetric
+convex body $K\subset\R^n$ and every $0\le\tau<1$
+\[
+\int_K\int_{K^*}\frac{d\xi\,dx}{(1-\tau\,x\cdot\xi)^{n+1}}\ \ge\ \frac1{n!}\Bigl(\frac{4\operatorname{artanh}\tau}{\tau}\Bigr)^{n},
+\]
+with equality exactly for the linear images of Hanner polytopes. For $\tau=0$ the right-hand side is $4^n/n!$, and this is the theorem above. Their proof
+of the inequality builds on \cite{SM26}. The equality cases are treated in another way, directly for convex bodies and not through polytopes; the
+theorem of Hansen and Lima is used again. One reader of this project has read the paper and found no gap (it is not refereed; automated assistance
+disclosed by the authors).
+
+\medskip
 \noindent\emph{Remarks.}
 \begin{itemize}
 \item[(i)] \emph{Stability.} The equality cases and Kim's local theorem \cite{Kim14} give, by compactness (as for $n=3$ in
@@ -193,6 +197,8 @@ shadow systems}, arXiv:2605.13795 (2026).
 \bibitem[FHMRZ22]{FHMRZ22} M.~Fradelizi, A.~Hubard, M.~Meyer, E.~Rold\'an-Pensado, A.~Zvavitch, \emph{Equipartitions and
 Mahler volumes of symmetric convex bodies}, Amer. J. Math. \textbf{144} (2022), no.~5, 1201--1219, DOI
 10.1353/ajm.2022.0027.
+\bibitem[FL26]{FL26} M.~Fradelizi, C.~Lin, \emph{On the symmetric Mahler conjecture in Funk geometry}, preprint, arXiv:2612.35348
+(December 21, 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
 (September 14, 2026).
 \bibitem[GM26]{GM26} \emph{The Mahler conjecture for general convex bodies}, manuscript without named human authors, dated

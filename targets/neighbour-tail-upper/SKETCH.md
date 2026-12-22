@@ -23,7 +23,7 @@ For a boundary saddle s_k (one descending separatrix delta(s_k) ends at a) let J
 (A2) Parent s'(k) := the HIGHER one of s'_-(k), s'_+(k). The map k -> (s'(k), which ascending separatrix, which side of it) is INJECTIVE. So K saddles have at least K/4 different parents.
 Proof of (A2). Let k_1, k_2 have the same image, J_{k_1} lower on sigma(s'). Follow the trajectories of the interval (p-(k_2), p+(k_2)) ⊂ B(a) down to J_{k_1}. They all arrive in (p_{k_1}, p+(k_1)) (they cannot meet p_{k_1}, whose trajectory starts at s_{k_1}; continuity can only fail at a point of an ascending separatrix, but the interval is in B(a)). So the trajectory of p-(k_2), which is not in B(a), cannot reach the level u_{k_1}: the saddle s'_-(k_2) is higher than u_{k_1} > U(s'). So s' is not the higher one. Contradiction.
 
-## Part B: rigidity. The real difficulty is the SENSITIVITY of a near-connection (07:xx PT)
+## Part B: rigidity. The real difficulty is the SENSITIVITY of a near-connection (07:21 PT)
 D_k = flux distance on J_k between delta(s_k) and the ascending separatrix of the parent. Along f_e = f(1 + e h), h = psi/f, psi entire: dD_k = Lambda_k(h) = Im int e^{-2r} dh(gamma_k(r)) (r = time on the path). Budget: P >= exp(-NY), Y = N^delta. Then T >= c N^{2/3} Y^{-2/3} is much larger than every power of Y, so losses exp(-Y^C) per saddle are allowed; losses exp(-exp(Y)) are not.
 What fails:
 - (F1) independence of discs of radius sqrt(T): gains only exp(-cN). (The estimate "Y >= T/Y^2" of the older sketch needs the maximum principle below; independence alone does not give it.)
@@ -34,15 +34,22 @@ What may work: SECOND VARIATION. If Lambda_k(h) is tiny for all h, then with V' 
 Then: step 1 (degenerate saddles are rare, separation Y^{C2}), step 2 (non-degenerate saddles, separation Y^{C3}), gain N T / Y^{2 C3} >> N Y for small delta: p = 1 + delta.
 STATUS: idea only. To check: shear term, two portions of the path near the same support line, route beyond the first encounters, continuity of the data.
 
-## Decision (07:4x PT): two theorems
+## Decision (07:25 PT): two theorems
 (B1) ROUTES ARE CHEAP. Most parents s'(k) have depth <= C Y (they are different saddles in few cells). So the drop on the route k is <= 2CY, its length up to time t is <= sqrt(2CY t) << t. A description of the route by its positions at resolution N^{-C} costs C log N sqrt(YT) << T. No tree, no left/right data, no problem with several strands on one ridge.
 (B2) SOFT THEOREM (target 1): -log P{N_z >= N} / N -> infinity. For P >= exp(-AN) with fixed A: every property that holds almost surely and robustly holds, with uniform constants, at all but eps N of the visited cells (its failure has probability p_eta -> 0 per cell, almost independent cells, and p_eta^{eps N} e^{C n} << e^{-AN}). In particular the sensitivity sup_h |Lambda_k(h)| > 0 (Walsh; `paper/gef-basins`, Lemma "walsh") is bounded below at most saddles. The gain is T >= N^{0.6} per saddle, any constant loss per saddle is allowed.
 (B3) POWER (target 2): needs an explicit lower bound exp(-Y^C) for the first or second variation at every saddle with local cost Y. Second variation (exact, if V(+-inf) = 0, V' = e^{-2r} d/dr h(gamma), h = chi + i phi, w = (f'/f)'):
   D'' = 4 int e^{2r}|X|^{-2} [ V_phi V_chi' - V_phi^2 Im(w X^2)/|X|^2 ] dr;  average over h -> e^{it}h: -2 int e^{2r}|X|^{-2}|V|^2 d(arg(V X)).
   Good near a smooth extreme point of the path; open for clusters of zeros or slow turns there.
 
-## Check of (B2) (07:40 PT): NOT a proof as it stands
+## Check of (B2) (07:31 PT): NOT a proof as it stands
 - Correct and useful: global depth bound M = C (sqrt(N) Y)^{2/3} (NSV Thm 4.3) gives length <= sqrt(2 M T) << T / log N for every path up to time T. So routes at resolution N^{-C} cost << T per saddle; no parents are needed for the entropy.
 - Correct: with psi_j = P_{<=m_j}(f h_j), h_j bounded, and a cut-off circle that avoids deep visited points, the influence of saddle j on the path k is <= exp(-2t + small), t = time at which path k comes near s_j, and t >= c R / sqrt(Y) for separation R.
 - GAP: the sensitivity |Lambda_k| must exceed the influences exp(-cR/sqrt(Y)). "Almost sure + budget" gives a lower bound s only if P(sensitivity <= s in a cell) <= exp(-C Y r^2) with r the radius that determines Lambda_k up to s, i.e. r ~ sqrt(Y) log(1/s). A bound of the form s^c is not enough. So (B2) needs a DETERMINISTIC lower bound of the first or second variation, as (B3).
 - For FIXED points z_j in place of saddles the sensitivity is trivial (local translations are unitary, so they preserve the law, and they move the strands but not z_j). For saddles local translations move the saddle and the strand together. This is the exact place where saddles are harder than points.
+
+## Outcome of the search (p > 1 not proved) and what can be proved
+(C1) THEOREM (short, unconditional). For 1 <= Y <= cN, outside an event of probability <= C exp(-NY): if N_z >= N, then at least 3N/4 of the N boundary saddles s_k are T-thin, T = c N^{2/3} Y^{-2/3}: one of the two basins at s_k meets D(s_k,1) in a set of area <= pi exp(-2T).
+     Ingredients: overcrowding (Jensen + NSV Lemma 4.2), depth of long curves (NSV Theorem 4.3), length^2 <= time * drop, area{travel time > t} = pi e^{-2t}.
+     With Y = N^{2/5}: T = c N^{2/5}, exceptional probability exp(-N^{7/5}).
+(C2) REDUCTION. If Psi(N,T) = P{>= N/2 T-thin saddles on one basin near 0} <= exp(-c N T^g), g in (0,1], then P{N_z >= N} <= exp(-c' N^p), p = 1 + 2g/(3+2g). g = 1 gives 7/5; every g > 0 gives p > 1. Independence of distant discs gives only g = 0.
+(C3) Other tries for g > 0 that failed: analytic continuation in the position of a zero that is moved until it captures the path (gives one saddle, loss Y^C, but not the product over many saddles: a slice bound in every variable is weaker than a product bound); strong peak functions at the tips (two strands behind b_k follow the same ridge and close a pocket around the tip).

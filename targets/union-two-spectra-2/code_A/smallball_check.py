@@ -1,7 +1,7 @@
-# Evidence only. (1) Small-ball probabilities P(|f| <= eps) of the quadratic chaos f = sum c_i z_i + sum_{ij in G} d_ij z_i z_j
-# (independent uniform z_i on the circle), G = incidence graph of the projective plane over F_p (C4-free, degree p+1), ||f||_2 = 1:
-# random coefficients, and coefficients pushed towards small values by a crude local search. No trend with p is expected (Theorem B).
-# (2) Clustering obstruction: average degree of G is p+1.
+# Curated by Paata Ivanisvili
+# Evidence only, not used in any proof. Small-ball probabilities P(|f| <= eps) of the quadratic chaos f = sum c_i z_i + sum_{ij in G} d_ij z_i z_j
+# (independent uniform z_i on the circle), G = incidence graph of the projective plane over F_p (no 4-cycle, degree p+1), ||f||_2 = 1:
+# random coefficients, then pushed towards small values by gradient steps on the same sample (which favours small values). Theorem 2 predicts no trend with p.
 import numpy as np, sys
 def plane(p):
     pts = []
@@ -13,7 +13,6 @@ def sb(c, d, E, Z, eps):
 rng = np.random.default_rng(1); eps = (.02, .1, .3); S = 40000
 for p in (2, 3, 5, 7):
     n, E = plane(p); Z = np.exp(2j*np.pi*rng.random((S, n)))
-    codeg = max(np.bincount([a*n+b for a in range(n) for b in range(n) if a != b and len(set(E[E[:, 0] == a, 1]) & set(E[E[:, 0] == b, 1])) > 0 or False], minlength=1)) if n <= 60 else 'n/a'
     best = (0, None)
     for t in range(12):
         c = rng.normal(size=n)+1j*rng.normal(size=n); d = rng.normal(size=len(E))+1j*rng.normal(size=len(E))

@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -82,11 +75,12 @@ Burkholder's inequality $|x|^p-(p-1)^p|y|^p\le p(1-\frac1p)^{p-1}\,b(x,y)$ turns
 \noindent\emph{What is answered and what is not.}
 \begin{itemize}
 \item Answered: Burkholder's function can be composed with $\varphi$ and its second order Riesz transform $B\varphi$ although there is no subordination, and this removes the factor $2$. This was the aim of the question.
-\item Not answered, and not needed for this aim: a proof in which Burkholder's function, or the exact Bellman function of the problem, is composed with the \emph{heat extensions} of $\varphi$ and of $R_1^2\varphi$ or $B\varphi$. The reason given in the source, that the link between the two extensions is of second order, is not affected. The simplest form of such a proof, monotonicity in time, is impossible for the pair $(B\varphi,\varphi)$; see Section~\ref{sec:prog}. The exact Bellman function is not known.
+\item Not answered, and not needed for this aim: a proof in which Burkholder's function, or the exact Bellman function of the problem, is composed with the \emph{heat extensions} of $\varphi$ and of $R_1^2\varphi$ or $B\varphi$. The reason given in the source, that the link between the two extensions is of second order, is not affected. The simplest form of such a proof, monotonicity in time, is impossible for the pair $(B\varphi,\varphi)$; see Section~\ref{sec:prog}.
+\item \emph{The exact Bellman function} was found since then. Domelevo and Petermichl \cite[Theorem~1]{DP} (preprint of 21~December 2026) determine for all $\alpha,\beta\in\C$ and $1<p<\infty$ the supremum of the mean value of $|\beta+B\varphi|^p-(p^*-1)^p|\alpha+\varphi|^p$ over the trigonometric polynomials $\varphi$ of mean zero on the torus. It is the function that Burkholder found for differentially subordinate martingales with the initial values $\alpha$ and $\beta$; for $p>2$ it is $|\beta|^p-(p-1)^p|\alpha|^p$ if $|\beta|\le(p-1)|\alpha|$, and $p(1-\frac1p)^{p-1}\,b(\beta,\alpha)$ otherwise. The proof uses \cite[Theorem~1]{AAB}; heat extensions do not appear.
 \end{itemize}
 
 \smallskip
-\noindent\emph{Why this counts as solved.} The question is methodological and has no fixed formulation; its aim is reached. The paper \cite{AAB} is an unrefereed preprint by established researchers (automated assistance disclosed by the authors). Its proof was checked independently twice by this project, line by line; no gap was found (\texttt{catalog/recheck/second\_check\_N015\_N016.md}). No objection to the preprint was found (December 2026). The status should be revisited if a critique appears.
+\noindent\emph{Why this counts as solved.} The question is methodological and has no fixed formulation; its aim is reached. The paper \cite{AAB} is an unrefereed preprint by established researchers (automated assistance disclosed by the authors). Its proof was checked independently twice by this project, line by line; no gap was found (\texttt{catalog/\allowbreak recheck/\allowbreak sweep2\_A.md} and \texttt{catalog/\allowbreak recheck/\allowbreak second\_check\_\allowbreak N015\_N016.md}). No published objection to the preprint is known (December 2026); an unfounded objection of an online machine review is answered in the second report. The status should be revisited if a critique appears.
 
 \section{Our progress}\label{sec:prog}
 The credit for the solution belongs to the authors of \cite{AAB}. The following remark of this project concerns the heat-extension form of the question.
@@ -152,6 +146,7 @@ The function $W$ is real-analytic, and $W\not\equiv0$ because $U_t$ is not radia
 \bibitem{BJV} A.~Borichev, P.~Janakiraman and A.~Volberg, \emph{Subordination by conformal martingales in $L^p$ and zeros of Laguerre polynomials}, Duke Math.\ J. \textbf{162} (2013), no.~5, 889--924.
 \bibitem{BMS} A.~Baernstein~II and S.~J. Montgomery-Smith, \emph{Some conjectures about integral means of $\partial f$ and $\bar\partial f$}, in: Complex Analysis and Differential Equations (Uppsala, 1997), Acta Univ.\ Upsaliensis Skr.\ Uppsala Univ.\ C Organ.\ Hist.\ \textbf{64}, Uppsala Univ., Uppsala, 1999, 92--109; arXiv:math/9709215.
 \bibitem{BP} G.~Bruno and F.~Pasqualotto, \emph{Quasiconvexity for the Dacorogna--Marcellini energy}, preprint, arXiv:2608.06367 (August 2026; not refereed; automated assistance disclosed by the authors).
+\bibitem{DP} K.~Domelevo and S.~Petermichl, \emph{The Bellman function of the Beurling--Ahlfors transform}, preprint, arXiv:2612.35448 (21~December 2026; not refereed; automated assistance disclosed by the authors).
 \bibitem{Gu} A.~Guerra, \emph{Quasiconvexity of the Burkholder function on symmetric matrices}, preprint, arXiv:2608.23388 (August 2026; not refereed; automated assistance disclosed by the author).
 \bibitem{AAB} A.~Agazzi, K.~Astala, R.~Ba\~nuelos, G.~Bruno, G.~Cassese, D.~Faraco, A.~Guerra, M.~Hormozi, B.~Kirchheim, A.~Koski, V.~Kova\v{c}, J.~Kristensen, F.~Pasqualotto, I.~Prause, E.~Saksman, V.~\v{S}ver\'ak, L.~Sz\'ekelyhidi, R.~Tione, A.~Volberg and H.~Yang, \emph{Sharp Higher Integrability Theory, Part~I: The $L^p$-norm of the Beurling--Ahlfors transform}, preprint, arXiv:2609.28311 (version~1, 23~September 2026; version~2, 8~October 2026; not refereed; automated assistance disclosed by the authors).
 \end{thebibliography}

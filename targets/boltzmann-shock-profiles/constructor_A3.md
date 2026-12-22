@@ -340,3 +340,15 @@ truncation and says that the energy of the shells decays faster than any power o
 \emph{What remains.} Uniqueness, regularity, monotonicity and stability of strong profiles; soft potentials; kernels without
 angular cut-off.
 ```
+
+## Errata after the audit
+
+*Added on 22 December 2026, 07:39 PT. The version that was audited and is quoted in the reports has the md5 7f5aa000f9332ac1f1e448bb27e1e33e; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A3.md`, 06:19 PT) and the blind reconstruction of level 1 (`blind_reconstruction_A3.md`, 06:35 PT; a complete proof of its own) confirm Theorem 7. No step of the proof changes. The status line at the top is superseded: Theorem 7 is **verified**. W1–W5 are the numbers of the audit; all of them concern the wording of Sections 9, 10 and 12.
+
+1. **W1 (which kernels).** Read "$|v-v_*|^\gamma b(\cos\theta)$, $0\le\gamma\le1$, with bounded $b$ (hard potentials and Maxwell molecules with Grad's cut-off)" instead of "hard potentials with angular cut-off". Many authors require only $b\in L^1$; this case is not covered, nor are kernels that are not products (Section 4(B) of the audit is a remark, not a proof).
+2. **W2.** "$f>0$ almost everywhere"; the bounds hold for almost every $x$.
+3. **W3.** "$f(x,\cdot)\to M_\pm$" has the meaning of A2, Theorem 5(c). (Supplement 4(A) of the audit, convergence for every $x$ with the weights $\xi^2(1+|v|^q)$ and $|\xi||v|^2$, has not been checked by a second reader and is not recorded.)
+4. **W4 (what remains open for $\gamma<1$).** A bound of $\rho$ that is uniform in $x$; continuity in $x$ with values in $L^1((1+|v|^2)dv)$ and convergence in this space; Gaussian bounds; smoothness and rates; unbounded $b$; uniqueness, monotonicity, width, stability. It is not shown that for weak shocks the profile is the one of Caflisch and Nicolaenko.
+5. **W5 (literature).** Add T.-P. Liu, S.-H. Yu, Arch. Ration. Mech. Anal. 209 (2013) 869–997, and Problem 4.3 (D. Wynter) of the list "Integro-differential equations in many-particle interacting systems" of the American Institute of Mathematics, which asks for travelling waves of large amplitude without fixing the kernel.

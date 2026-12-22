@@ -1,0 +1,5 @@
+(3.2): min of (J - lower bound)/scale = 4.619e-08  (must be >= 0)
+(3.5): largest relative error 2.3e-11
+(3.6): largest quotient |error|/(|v_*| z^2/(N+z)) = 3.16  (must stay bounded)
+mixture, N=4, M=64: int psi(G-aF)=0.02605, -int xi(phi_N-phi_M)F=-0.19608, difference/(N^-1/4 m_5/2)=0.287
+mixture, N=16, M=1024: int psi(G-aF)=0.01013, -int xi(phi_N-phi_M)F=-0.07130, difference/(N^-1/4 m_5/2)=0.149

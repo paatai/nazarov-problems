@@ -94,3 +94,14 @@ So $\int_{s_1}^{s_2}\int f\log^+f\,dvds\le C(H+|s_2-s_1|)$. Finally $\int f\log^
 3. Lemma 4: the bound $k_N(y)\le N(E_1(z)+\min(1,1/z))$, the order of the choices $\epsilon_1,\delta,r$, and that they do not depend on $n$ and $N$.
 4. Lemma 5(ii): the induction in $B$.
 5. Section 3(d): the lower bound of $D$ by $\int f\log f$, uniformly in $v$.
+
+## Errata after the audit
+
+*Added on 22 December 2026, 07:39 PT. The version that was audited and is quoted in the reports has the md5 7f2f00c56f6e506a2bceca98f9e74e59; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A4.md`, 05:58 PT) and the blind reconstruction of level 1 (`blind_reconstruction_A4.md`, 06:32 PT; other proofs of Lemmas 1–5 and of Theorem 6) confirm Theorem 6. The hypotheses (T1)–(T6) of the blind reconstruction were compared with A2 line by line (`AUDIT.md`, Section "The hypotheses (T1)–(T6)"). No step of the proof changes. A2 is verified, so "conditional on A2" is superseded (W5): Theorem 6 is **verified**. W1–W5 are the numbers of the audit.
+
+1. **W1 (quotation at the top).** The sentence in quotation marks is the text of OP-00577, which imports entry 378. The entry itself says: "Does there exist a nonnegative stationary planar profile $F(z,v)$ satisfying […] such that $F(z,\cdot)\to M_\pm$ in $L^1((1+|v|^2)\,dv)$ as $z\to\pm\infty$? Require continuity into this weighted space, locally finite entropy and a distributional solution of the profile equation." The conditions are the same.
+2. **W2 (Remark 2 in Section 4).** The results of Pogan–Zumbrun (arXiv:1607.03028, Corollary 1.4) and Nazarov–Zumbrun (arXiv:2203.14862, Theorem 1.3) need $f-M_\pm$ in $L^2$ with the weight $M_\pm^{-1}$, which is much more than (c). For $T_+>2T_-$ (Mach number larger than $1.939$) this is false at $-\infty$: the profile is not in $L^2(M_-^{-1}dv)$ at any $x$ (S2 of the audit; checked by both auditors of the paper draft as its Proposition 11.1). Smoothness and exponential convergence are proved in `constructor_A5.md` without this space.
+3. **W3 (constants).** $R_J$, $C_J$ come from a compactness argument (Lemma 1) and are not explicit. To have constants that depend on $J$ and $H$ only, apply Lemma 1 to all regular orbits with $\int D_n\,ds\le H$. (An explicit form $\rho\le C(j^2/P)e^{CH/j}$ is in `../boltzmann-shock-profiles-2/blind_reconstruction_A.md`, 6.1.)
+4. **W4.** Lemma 1(ii): the continuity in $s$ is Step 5 of A2, 6.3. Lemma 4: $r\le1$ is chosen (used in the last term).

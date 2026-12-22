@@ -10,7 +10,7 @@ Curated by Paata Ivanisvili
 
 - Every sheet was read completely (text and PDF, page by page), together with the entry in `problems.yaml`, the abstract, the title, the number of pages and the version of each paper named on it.
 - *Quotations.* 23 sheets were compared with the source by a script (all words of the quotation, with the page) and the formulas by eye: arXiv:math/9711209, 1202.2406, 1306.2653, 1602.05895, 1506.04710, 1701.01907, 1206.0907, math/0410341, math/0510654, 1003.4251, 1003.4237, 1301.0529, and the archived copy of the poster (N023, N024). N002 and N012 were compared with the authors' drafts. All are exact, and the page numbers are right. N036 (Acta Math. 190, pp. 166–167) could not be opened today; it was not compared again.
-- *Bibliographies.* All 261 entries were read; every DOI and arXiv number was compared with Crossref and arXiv (title, authors, volume, pages, year).
+- *Bibliographies.* All 269 entries were read. The 217 entries with a DOI or an arXiv number were compared with Crossref and arXiv (title, authors, volume, pages, year), and the others were looked up in Crossref by title (about half of them are there). No wrong entry except the one on N004.
 - *Form.* First line, author line, disclosure sentence (exactly once on each sheet), no placeholders, no names of companies or products, no overfull or undefined references after the last build.
 
 ## One line per problem
@@ -60,7 +60,7 @@ Files in `/tmp/coord/sheetcheck/` (only `id` and the changed fields; no status, 
 
 1. **N017 (not in my list).** The same co-author is missing: in the bibliography item `AST25` "M. Alexis, E. Sawyer and I. Uriarte-Tuero" should be "M. Alexis, J. L. Luna-Garcia, E. T. Sawyer and I. Uriarte-Tuero" (*The T1 theorem for the Hilbert transform fails when p ≠ 2*, J. Anal. Math. 156 (2025), 27–33; Crossref and arXiv:2301.10046). The index and the papers have the right names.
 2. **N049.** The sheet says that for max(p,q) ≥ 2 test functions on all cubes are not counted, because the proof was checked once. `short_title` does not say "dyadic cubes". Status audit 3 has read this proof as a second reader and left two ready files (`/tmp/coord/status_audit_3/N049.yaml`, `N049_second_reading.yaml`); one of them should be applied.
-3. **First line.** Before this check none of the 237 sheets had the first line `Curated by Paata Ivanisvili`; the sheets outside the three lists still begin with the comment of the template.
+3. **First line of the other sheets.** @@FIRST@@
 
 ## Sheets changed
 

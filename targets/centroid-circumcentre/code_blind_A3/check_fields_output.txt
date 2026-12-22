@@ -1,0 +1,9 @@
+d=3 gamma=0.597 s^2 in [0.2025, 1.0000]: min of (2.1) = 0.001756, min of alpha - |beta| = 0.001737
+d=3 gamma=0.597 s^2 in [0.1000, 0.2025]: min of (2.1) = 0.000658, min of alpha - |beta| = 0.000500
+d=3 gamma=0.597 s^2 in [0.0600, 0.1000]: min of (2.1) = 0.000431, min of alpha - |beta| = 0.000366
+d=3 gamma=0.597 s^2 in [0.0400, 0.0600]: min of (2.1) = 0.000259, min of alpha - |beta| = 0.000242
+d=3 gamma=0.597 s^2 in [0.0280, 0.0400]: min of (2.1) = 0.000162, min of alpha - |beta| = 0.000048
+d=3 gamma=0.601 s^2 in [0.0000, 0.0280]: min of (2.1) = 0.000255, min of alpha - |beta| = 0.000245
+d=4 gamma=0.689 s^2 in [0.2025, 1.0000]: min of (2.1) = 0.000729, min of alpha - |beta| = 0.000874
+d=4 gamma=0.689 s^2 in [0.1000, 0.2025]: min of (2.1) = 0.000410, min of alpha - |beta| = 0.000345
+d=4 gamma=0.696 s^2 in [0.0000, 0.1000]: min of (2.1) = 0.000264, min of alpha - |beta| = 0.000229

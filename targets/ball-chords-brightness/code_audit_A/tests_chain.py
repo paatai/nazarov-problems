@@ -4,9 +4,10 @@
 import numpy as np, sympy as sp
 from flint import arb
 import verify_ineq as V
-from controls import fmin, eta, D
+import contextlib, io
+with contextlib.redirect_stdout(io.StringIO()): from controls import fmin, eta, D      # controls.py prints its own tests when imported
 from scipy.special import gamma
-print('\n==== tests_chain'); rng = np.random.default_rng(7)
+print('Curated by Paata Ivanisvili\n'); rng = np.random.default_rng(7)
 def passes(p, f):                        # the rigorous program with G replaced by 2+f(G-2)
     Q, end, cap = (2.25 if p == 1 else 100/81), 80.0, (4 if p == 1 else 2.62)
     while Q < end:

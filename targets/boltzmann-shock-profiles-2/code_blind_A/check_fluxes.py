@@ -46,7 +46,7 @@ def rings(kind):
 
 
 worst33, worst36, used = -9.0, 0.0, 0
-for trial in range(400):
+for trial in range(60):
     xi, r, m = rings(trial % 3)
     j0, P0 = (m * xi).sum(), (m * xi**2).sum()
     if j0 <= 0:

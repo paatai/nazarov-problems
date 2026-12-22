@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+
+python3 control.py 4 6 ... 38: for every N the numbers of pentagons (angles multiples of 180/N degrees, classes of sides as in Section 4) tested, balanced, with possible side lengths, and left over
+N 4 {'sets': 0, 'geom': 0, 'bal': 0, 'left': 0}
+N 6 {'sets': 19, 'geom': 1, 'bal': 7, 'left': 0}
+N 8 {'sets': 0, 'geom': 0, 'bal': 0, 'left': 0}
+N 10 {'sets': 169, 'geom': 7, 'bal': 35, 'left': 0}
+N 12 {'sets': 57, 'geom': 1, 'bal': 7, 'left': 0}
+N 14 {'sets': 693, 'geom': 12, 'bal': 60, 'left': 0}
+N 16 {'sets': 0, 'geom': 0, 'bal': 0, 'left': 0}
+N 18 {'sets': 1966, 'geom': 24, 'bal': 126, 'left': 0}
+N 20 {'sets': 507, 'geom': 7, 'bal': 35, 'left': 0}
+N 22 {'sets': 4495, 'geom': 31, 'bal': 161, 'left': 0}
+N 24 {'sets': 133, 'geom': 1, 'bal': 7, 'left': 0}
+N 26 {'sets': 8919, 'geom': 43, 'bal': 261, 'left': 0}
+N 28 {'sets': 2079, 'geom': 12, 'bal': 60, 'left': 0}
+N 30 {'sets': 16009, 'geom': 56, 'bal': 310, 'left': 0}
+N 34 {'sets': 26668, 'geom': 74, 'bal': 452, 'left': 0}
+N 36 {'sets': 5898, 'geom': 24, 'bal': 126, 'left': 0}
+N 38 {'sets': 41931, 'geom': 91, 'bal': 519, 'left': 0}

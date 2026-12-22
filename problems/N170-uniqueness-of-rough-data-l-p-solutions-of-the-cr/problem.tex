@@ -24,6 +24,7 @@
 \begin{document}
 \maketitle
 \sloppy
+\enlargethispage{\baselineskip}
 
 \noindent\textbf{Area:} Operator theory and partial differential equations.\\
 \textbf{Source:} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}. Location (arXiv v1): \S1, p.~4; Theorem~5.3 and Remark~2 after it, end of \S5, p.~31.\\
@@ -33,7 +34,7 @@ not specify. \emph{No} in the class of distributional solutions in $C([0,T];L^p)
 solution lying in every $L^p$ gives infinitely many solutions with the same datum. \emph{Yes} among solutions that are classical for $t>0$
 and take the datum in $L^1$; this is a standard $L^1$ contraction argument (first item of Section~\ref{sec:prev}). We also prove uniqueness in the
 one-sided Lipschitz (Oleinik) class, for every $L^p$ datum, and for solutions of small oscillation. Open: distributional solutions that are bounded for $t>0$, and the energy class;
-paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+paper final (passed two independent paper audits); see the section \emph{Our progress}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -68,7 +69,7 @@ The class is not specified in \cite{KNS}. For data $u_0\in H^s$, $s>3/2-2\alpha$
 \item \emph{Uniqueness among solutions that are classical for $t>0$} (a standard argument; we found no paper that states it explicitly for $L^p$ data at the critical order). Let $u,v$ be solutions that are classical on $(0,T]$ and attain $u_0$ in $L^1$ (the solution of Theorem~5.3 is one). Then $w=u-v$ solves $w_t=(\frac{u+v}2w)_x-(-\Delta)^{1/2}w$, and the Kato-type inequality $\int\eta'(w)(-\Delta)^{1/2}w\ge0$ for convex $\eta$ gives $\|w(t)\|_{L^1}\le\|w(s)\|_{L^1}\to0$ as $s\to0^+$. This $L^1$-contraction argument is not of Gronwall type, so it avoids the obstruction of Remark~2.
 \item \emph{Entropy and kinetic theory.} The same uniqueness follows from the theory of entropy solutions of fractal conservation laws: Alibaud \cite{Al} ($L^\infty$ data) and Alibaud--Andreianov--Ou\'edraogo \cite{AAO} (well-posedness of kinetic solutions with $L^1$ data, all dissipation orders in $(0,2)$). These works are on $\R^N$; the periodic adaptation is routine.
 \item \emph{Critical spaces} (strict subspaces of $L^p$): global well-posedness and uniqueness for data in $H^{1/2}$ (Dong--Du--Li \cite{DDL}) and in $\dot B^{1/p}_{p,1}$ (Miao--Wu \cite{MW}).
-\item \emph{Non-uniqueness} of weak (distributional) solutions is known only for dissipation order $\lambda\in(0,1)$ (Alibaud--Andreianov \cite{AA}); the critical order $\lambda=1$ is not covered.
+\item \emph{Non-uniqueness} of weak (distributional) solutions was known only for dissipation order $\lambda\in(0,1)$ (Alibaud--Andreianov \cite{AA}); the critical order $\lambda=1$ is not covered.
 \item \emph{What the literature leaves open.} Unconditional uniqueness among distributional solutions in $C([0,T];L^p)$ at the critical order $\lambda=1$: such a solution need not satisfy entropy inequalities, and it was not known whether the critical dissipation forces it to be smooth for $t>0$. The section \emph{Our progress} shows that it does not, and that uniqueness fails.
 \item \emph{Most recent confirmation of openness.} Kiselev's survey \cite{Ki} (2010), item~2 of the open problems at its end: ``Prove or disprove uniqueness of solutions to Burgers or SQG equation with rough ($L^p$) initial data.'' No later statement was found.
 \end{itemize}

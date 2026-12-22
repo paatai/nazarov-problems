@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+w= 4 lattice True  |v|/w in [1.732, 3.606]  dist(R1,R3..R5)/w = 0.500  Q=R1&R2: 25 sites, R1&S2: 25, (w+1)^2=25, Re Q/w in [0.50,2.00], margins 0.50 0.50
+w= 8 lattice True  |v|/w in [1.732, 3.606]  dist(R1,R3..R5)/w = 0.500  Q=R1&R2: 81 sites, R1&S2: 81, (w+1)^2=81, Re Q/w in [0.50,2.00], margins 0.50 0.50
+w=12 lattice True  |v|/w in [1.732, 3.606]  dist(R1,R3..R5)/w = 0.500  Q=R1&R2: 169 sites, R1&S2: 169, (w+1)^2=169, Re Q/w in [0.50,2.00], margins 0.50 0.50
+w=20 lattice True  |v|/w in [1.732, 3.606]  dist(R1,R3..R5)/w = 0.500  Q=R1&R2: 441 sites, R1&S2: 441, (w+1)^2=441, Re Q/w in [0.50,2.00], margins 0.50 0.50

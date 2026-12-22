@@ -247,6 +247,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Variance of the number of components of level sets of Gaussian fields: volume order for bounded spectral densities, larger orders in general, also for nodal sets of isotropic fields
 - `targets/nodal-small-diameter-components/`
 - `targets/nodal-whole-plane/`
+- `targets/odd-congruent-rectangle/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/operator-carleson-embedding-2/`
 - `targets/p-harmonic-relaxation-2/`
@@ -283,7 +284,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Lower bounds for almost centered maximal operators that do not decay with the dimension](paper/almost-centered-lower-bounds/main.pdf) | N029 | 18 | final |
 | [Almost intertwiners of singular unitary operators and a conjecture of Kapustin](paper/almost-intertwiners-singular/main.pdf) | N013 | 16 | final |
 | [Almost periodicity at the centre from almost periodicity on the circle](paper/almost-periodic-centre/main.pdf) | N231 | 16 | final |
-| [A criterion for Kapustin's conjecture on averaged wave operators](paper/averaged-wave-operators/main.pdf) | — | 28 | in preparation |
+| [A criterion for Kapustin's conjecture on averaged wave operators](paper/averaged-wave-operators/main.pdf) | — | 30 | in preparation |
 | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) | N182 | 21 | final |
 | [On the Bang degree of smooth functions: polynomials, arithmetic operations and changes of variable](paper/bang-degree/main.pdf) | N143, N144, N145 | 18 | final |
 | [Planar convex bodies are not determined by the lengths of their chords tangent to a disc](paper/barker-larman-counterexample/main.pdf) | N116 | 28 | final |
@@ -364,7 +365,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) | N140 | 22 | final |
 | [Periodic and twisted fixed points of the intersection body operator, and its dynamics on convex bodies](paper/intersection-twisted/main.pdf) | N107 | 17 | final |
 | [Invariant random colourings of Cayley graphs can need arbitrarily many colours](paper/invariant-colouring-gap/main.pdf) | N194 | 17 | final |
-| [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf) | — | 22 | in preparation |
+| [A Jacobi counterpart of Simon's higher-order Szeg\H{o} conjecture](paper/jacobi-higher-order-szego/main.pdf) | — | 23 | in preparation |
 | [The exact constants in the Jancovici–Lebowitz–Manificat law for the zeros of the Gaussian entire function](paper/jlm-constants/main.pdf) | N076 | 25 | final |
 | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf) | N141, N142 | 13 | final |
 | [Lebesgue constants of dilates of non-convex sets and a conjecture of Nazarov](paper/lattice-lebesgue/main.pdf) | N223 | 15 | final |
@@ -395,6 +396,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | N096 | 13 | final |
 | [The variance of the number of nodal components of Gaussian ensembles on closed manifolds](paper/nodal-variance-manifolds/main.pdf) | N094 | 32 | final |
+| [The variance of the number of nodal and level components of stationary Gaussian fields](paper/nodal-variance-stationary/main.pdf) | — | 25 | in preparation |
 | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) | N180 | 25 | final |
 | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) | N120 | 14 | final |
 | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) | N130 | 20 | final |

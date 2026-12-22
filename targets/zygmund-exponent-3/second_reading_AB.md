@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second reading of Propositions A and B of `audit_hostile_A.md` (N133)
 
-**STATUS: DRAFT, being completed.** Tuesday 22 December 2026. Object: Sections 4 and 5 of `audit_hostile_A.md`, final version, md5 `2b68a7bd2c524ea073725dbe2b9ee03d`, and the corrections to them in its Section 11. (The text of the two sections, lines 53–112, is the same in the first version, md5 `1f8a520e5ab945861429c50e597fee99`.)
+**FINAL, 07:43 PT**, Tuesday 22 December 2026. Object: Sections 4 and 5 of `audit_hostile_A.md`, final version, md5 `2b68a7bd2c524ea073725dbe2b9ee03d`, and the corrections to them in its Section 11. (The text of the two sections, lines 53–112, is the same in the first version, md5 `1f8a520e5ab945861429c50e597fee99`.)
 
 ## Verdicts
 
@@ -11,7 +11,7 @@ Curated by Paata Ivanisvili
 | **Proposition A** (periodic sets with any number of levels) | **VALID WITH FIXES** (two, both minor; the proof is complete) | (A1) The statement needs "R ≥ 1". (A2) Misprint in the last display of step (2): 16c₀²/c₁ in place of 8c₀²/c₁; already corrected in Section 11. |
 | **Proposition B** (filling of D_ηF) | **VALID** | None in the statement or in the proof. Two sentences in the text before it were wrong or vague; both are corrected in Section 11, and I checked the corrections. |
 
-I proved both statements myself before I opened the proofs (Sections 1 and 2), and then read the proofs line by line (Section 3). My proofs use other arguments. Neither statement is on the sheet N133 or in `paper/zygmund-exponent` (Section 5). Neither changes what is known about β*: 1 ≤ β* ≤ 2.
+I proved both statements myself before I opened the proofs (Sections 1 and 2), and then read the proofs line by line (Section 3). For A my argument is a different one (a tail bound for Gram matrices and a maximal function in place of equally spaced shifts and counting); for B it uses the same facts (F1), (F2) and a median scale, but another gain argument. Neither statement is on the sheet N133 or in `paper/zygmund-exponent` (Section 5). Neither changes what is known about β*: 1 ≤ β* ≤ 2.
 
 Section 2 proves more than Proposition A (**Theorem A⁺**: no condition on Σρ_j, on the arithmetic of Q, or on the shape of the holes). That theorem is mine and has not been read by anybody else; it must not be recorded before a further reader has checked it.
 
@@ -82,7 +82,7 @@ For x near the left cut the positions of x and z satisfy p(x) ≤ 2p(z), p(z) �
 - R < 1 (|Λ| ≤ 1) is elementary: log C(E,Λ) = log(1/|E|), and (iii) for one arc F with |F| = max(1−η/2, e^{−1/β}), where D_ηF = 𝕋, gives A_R ≥ min(η/(2e), 1/(eβ)), which is enough.
 
 **Proposition A (lines 86–107, c₁ = 1/64, c₀ = 2^{−13}): correct, with A1 and A2.**
-- Beginning: |I| ≤ e²μ; n ≥ 8 needs R ≥ 1 (this is A1: for R < 1 the set Λ has at most one element, log C = log(1/μ) > 0, and the right side is ≤ 0 if 2R ≤ μ); Q ≥ 1/ρ_j ≥ n/c₀.
+- Beginning: |I| ≤ e²μ; n ≥ 8 needs R ≥ 1 (this is A1: for R < 1 the set Λ has at most one element, log C = log(1/μ) > 0, and for μ/8 ≤ R ≤ μ/2 the right side is ≤ 0); Q ≥ 1/ρ_j ≥ n/c₀.
 - Batches: at most 1+2n/c₁; c₁Q^b/n ≥ c₁/c₀ = 128, so N ≥ c₁Q^b/(2n); nt ≤ c₁D.
 - Step (1): the points near the right ends of the components of W have measure ≤ c₁(D+2|I|/Q) ≤ c₁μ, the points that jump into a hole of the batch ≤ c₁|W||P_{>s}| ≤ 2c₁μ. So the relation holds with n+1 shifts of E itself; the vector a may depend on t. (5.1) is Cauchy–Schwarz with n+1 terms.
 - Step (2): own hole and first further hole: at most 2.4w_j+n pairs, since w_j ≤ N/16 and Σ1/m ≤ 1+log 4 over [y/N,4y/N). Further holes for j < s: nρ_jN+n²N/D_j. For j = s, b ≥ 2: N ≥ 64Q, at most r_s+gcd(m,Q) bad l in a period, and Σ_{m≤n}gcd(m,Q) ≤ n·#{g ≤ n : g | Q}. Sum of the bad proportions: 4c₁+4c₀+8c₀²+40c₀/c₁+16c₀²/c₁ = 0.3755 < 0.38 (A2 is the last term). For b = 1 there are no bad l.
@@ -94,8 +94,8 @@ For x near the left cut the positions of x and z satisfy p(x) ≤ 2p(z), p(z) �
 
 ## 4. Numerics (`code_second_reading_AB/checks.py`, `output.txt`; evidence only)
 
-- Counting step (2) of A, exact integers, 60 points x for each set of parameters (all l if N/2 ≤ 40000, otherwise 40000 random l): with the hypotheses the smallest proportion of good l is 0.990. With Q far too small (n = 64, Q = 4096) it is 0, so this step does need a condition on Q; Section 2 avoids it by another argument.
-- log C(E,Λ) for periodic sets with up to 60 levels (smallest eigenvalue, 60 digits). For Sidon sets of low frequencies log C − log(1/μ) does not depend on L; this is a weak test, since such functions do not see the fine levels. For 21 frequencies on five scales, comparable with 1/d_j, R = 1, it grows from 0.25 (L = 0) to 0.29 (L = 2) and stays there up to L = 60. This agrees with A but is far from an extremal case, and d₁ ≤ c₀μ, ρ_j ≤ c₀/n do not hold there.
+- Counting step (2) of A, exact integers, 60 points x for each set of parameters (all l if there are at most 40000, otherwise 40000 random l). With all hypotheses for c₀ = 2^{−13} (n = 8, Q = 2^{18}, b = 1, 2, 3; n = 12, Q = 98317; n = 32, Q = 2^{21}) the smallest proportion of good l is 1.000. If only the condition on the divisors of Q fails (n = 8, Q = 2^{16}; n = 32, Q = 2^{18}) it is 0.999; such small n cannot show whether this condition matters for the counting step. If ρ_j ≤ c₀/n fails, a step can stay in the hole that contains x, and the proportion can be 0 (n = 64, Q = 4096).
+- log C(E,Λ) for periodic sets with up to 60 levels (smallest eigenvalue, 60 digits). For Sidon sets of low frequencies log C − log(1/μ) does not depend on L; this is a weak test, since such functions do not see the fine levels. For 13 or 21 frequencies on three or five scales, comparable with 1/d_j, R = 1, it grows from 0.25 (L = 0) to at most 0.29 and, to two digits, does not change from L = 5 to L = 60. This agrees with A but is far from an extremal case, and d₁ ≤ c₀μ, ρ_j ≤ c₀/n do not hold there.
 - Growth step of B: 777 random sets on a circle of 4096 cells, η = 0.9, 0.5, 0.25, 0.1: max(|H∖F|/|F|, |U∖H|/|H|) ≥ 36γ (the proof needs γ). D_ηF was computed on the grid.
 - Section 1: (1) and the gain in (3) hold in all random cases; equality occurs in the gain. Lemma 2.1: the quotient of the two sides is at most 0.17.
 - Theorem A⁺ itself was not tested with its constants; no computer test can reach them.
@@ -103,8 +103,8 @@ For x near the left cut the positions of x and z satisfy p(x) ≤ 2p(z), p(z) �
 ## 5. Novelty
 
 - **Sheet N133** (`problem.tex`, md5 `898be531d21ebf0b0f46501b9bad623e`): neither statement is there. Item (4) has periodic sets with L ≤ n levels only. The new subsection on thin gaps contains the growth lemma, not B; its remark on the θ-closure is a different equivalence, and a trivial one, while D_η does not change much when a small set is added (Section 11 of the audit).
-- **Paper `paper/zygmund-exponent`** (`main.tex`, md5 `b53171a0d4dba47f1c1f6ae4bc58dc6d`): neither statement is there. *For A:* Theorem 5.8 has any L, but costs log(3n²) for each level; Corollary 5.9 has L ≤ n; Remark 5.10(1) says for general L: O((R/μ)log(2R/μ)) + L log(3n²). I confirm the auditor's quotation. So for L ≤ C·R/μ A has the same order as the paper, and it is new when L is larger than any multiple of R/μ. A does not contain Corollary 5.9, because it needs ρ_j ≤ c₀/n in place of ρ ≤ 1/(n+1). *For B:* the nearest statements are Proposition 7.1 and Remark 7.2 (the local form of the doubling inequality), where the larger set is not specified; B names it.
-- The other folders `targets/zygmund*` and `targets/hadamard-log-power`: no statement for any number of levels found by a text search.
+- **Paper `paper/zygmund-exponent`** (`main.tex`, md5 `b53171a0d4dba47f1c1f6ae4bc58dc6d`): neither statement is there. *For A:* Theorem 5.8 has any L, but costs log(3n²) for each level; Corollary 5.9 has L ≤ n; Remark 5.10(1) says for general L: O((R/μ)log(2R/μ)) + L log(3n²). I confirm the auditor's quotation. So for sets covered by both and L ≤ C·R/μ, A gives the same order as the paper; it is new when L is larger than any multiple of R/μ. A does not contain Corollary 5.9, because it needs ρ_j ≤ c₀/n in place of ρ ≤ 1/(n+1). *For B:* the nearest statements are Proposition 7.1 and Remark 7.2 (the local form of the doubling inequality), where the larger set is not specified; B names it.
+- **Earlier targets** (`targets/zygmund*`, `targets/hadamard-log-power`; text search without the `blind_*` files): neither statement is there. `targets/zygmund-exponent/constructor_B.md` has two things that should be credited: its Theorem B9 is the theorem of the paper and already uses that lattice shifts make the finer levels invisible; and the "progression form" in its §3.7 (average the relation over all steps that lead into the known set) is step (3) of the proof of A with an exponential loss in place of a polynomial one. New in A: whole batches of levels are filled at once, at a cost n^C.
 - I did not search the literature; for that see Section 8 of the audit.
 
 ## 6. Recommendation for the record
@@ -117,4 +117,4 @@ For x near the left cut the positions of x and z satisfy p(x) ≤ 2p(z), p(z) �
 
 ## 7. Record (Pacific time, 22 December 2026)
 
-07:05–07:06 headings, the two statements, the definition of D_ηF and the paragraph after it read. 07:13 own proof of B saved, 07:14 own proof of A saved (md5 of that draft `6144ec9b8dc489097dce15505372bc89`); only then lines 53–112 of the audit opened. In that draft Section 2 had the extra hypotheses Σρ_j ≤ 1, one ratio Q and one hole in every cell; the present form of Theorem A⁺ was written after the reading, with the same argument and a better count of the blocks. 07:22 the whole final audit, with Section 11, seen for the first time; `AUDIT.md` after that. No `blind_*` file of this folder was opened. The order for this reading named no code folder; I added `code_second_reading_AB/`. No git command that writes was used.
+07:05–07:06 headings, the two statements, the definition of D_ηF and the paragraph after it read. 07:13 own proof of B saved, 07:14 own proof of A saved (md5 of that draft `6144ec9b8dc489097dce15505372bc89`); only then lines 53–112 of the audit opened. In that draft Section 2 had the extra hypotheses Σρ_j ≤ 1, one ratio Q and one hole in every cell; the present form of Theorem A⁺ was written after the reading, with the same argument and a better count of the blocks. 07:22 the whole final audit, with Section 11, seen for the first time; `AUDIT.md` after that; of `constructor_A.md` only single lines found by a text search. No `blind_*` file of this folder was opened. The order for this reading named no code folder; I added `code_second_reading_AB/`. No git command that writes was used.

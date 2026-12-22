@@ -1,0 +1,1 @@
+k=5 n=7: plane graphs read 32300; with a marked face, up to isomorphism: 0; patterns of flat angles 0; labellings with possible angles 0; also with possible lengths 0; systems 0

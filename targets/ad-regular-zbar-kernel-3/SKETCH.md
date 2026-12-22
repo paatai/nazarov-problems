@@ -107,3 +107,17 @@ Consequences:
 (W2) gamma = 0: kappa = 0, all multilinear periods of {X_t} vanish; same argument => C bounded except near finitely many points => contradiction.
 (W3) gamma with two poles: need all int H_1^a H_2^b dH_2 = 0; then the same argument.
 OPEN: uniformly non-flat, gamma not 0 and with at most one pole.
+
+## MOMENT METHOD (line type gamma = pi cot(pi t) - 1/t). Replaces Wermer; much simpler.
+
+Notation: H_0 = z, H_n = int F^n dz (n != 0), F = e^C; J(n_1..n_k; m) = int_Gamma H_{n_1}...H_{n_k} dH_m. Goal: all J = 0.
+(P) An additive holomorphic period D_Q(s), analytic in s, with |D_Q(s)| <= C s_Q^k |e^{(s+sigma)V_Q}|, k >= 2, for all small cells, vanishes: for s near -sigma the sum over cells is <= C sum s_Q^{k-0} -> 0; then analyticity in s.
+(R) Formal Stokes F^n dz ^ dPhi_s = dz ^ dPhi_{s+n} gives, by induction on k with (P),
+      sum_{B subset S} (-1)^{|B|} int z^{|B|} prod_{j not in B} H_{n_j} dPhi_{s+n_B} = 0   for all s.
+    Residue at s = m (Phi_s has residue m H_m):   m J(S;m) depends only on the total weight N = sum n_j + m:  m J(S;m) = g_N := N int z^k dH_N.
+(E) Exactness of d(H_{m_0}...H_{m_k}):  sum_i J(others; m_i) = 0, so g_N * sum_i 1/m_i = 0 for all nonzero m_i with sum N. Choose sum 1/m_i != 0: g_N = 0.
+=> int_Gamma z^k F^n dz = 0 for all k >= 0, n != 0. So F and 1/F extend holomorphically from Gamma to the inside of Gamma, C = log F extends, nu(inside Gamma) = 0. CONTRADICTION for every cycle Gamma around mass.
+Status: k = 0,1,2 for EVERY AD-regular nu (by continuation from small parameters, two- and three-linear Stokes); all k if E has good curves at all points and scales (uniformly non-flat limit).
+gamma = 0: all kappa vanish; same method with X_t.
+STILL OPEN: (iii) uniformly non-flat, gamma not constant, at most one pole; (iv) all k for general E of line type.
+Periodic rows of line type: only (J_1) and k = 1 are needed: int over a period of (1 - cos 2 Im C) dA = 0 => line. Rigorous and short.

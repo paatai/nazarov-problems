@@ -1,5 +1,5 @@
 Curated by Paata Ivanisvili
-Outputs of the scripts in this folder (paper audit 1); check_cross.py takes about 9 minutes
+Outputs of the scripts in this folder (paper audit 1; draft 1 of the paper); check_cross.py takes about 9 minutes
 
 == check_constants.py
 Sec. 4.7 Step 2: min over [-2,2] of phi5'(x-2)-phi5'(x+2) = 0.02882 (>= 0.028)
@@ -49,3 +49,10 @@ G 24 mu 12000: Lemma 5.7(b) max |eta|/(size (1+|w|^2)) * g_j^2: trunk 0.9571, ch
    100     1.00  800.000   0.0000             1.820    True           1.111              0.483
    100    46.60   17.168   0.0000             1.807    True           1.115              33.408
    100  2171.47    0.368   0.0002             1.638    True           1.215              1567.941
+
+== check_figure.py
+zero on the axis: 1.423 (figure 1.42), saddle: 1.062 (figure 1.06)
+h = 0.07: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.41, 0.64): 0.011
+h = 0.25: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.41, 0.64): 0.007
+h = 0.55: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.42, 0.65): 0.008
+h = 0.95: end (2.37, 2.50) (figure (2.37, 2.50)); distance of the curve from the plotted point (1.42, 0.65): 0.012

@@ -1,0 +1,12 @@
+0e4936b54cc662a291a0adab85306d3a  iv.hpp
+a60eb45fd6ba4de4ed8c0519ef59c021  verify.cpp
+bcde709831eb8f3043be5933183352de  verify2.py
+78c011cba5d7a385478d11d0d0291aeb  direct.cpp
+b51d8ef865aff7215fc5d119d233c936  algebra.py
+8fe22eee28563d318c3ff1a163984d23  brute.cpp
+3ac34acc90a01cd75feb19babc551a1b  envelope.cpp
+8e85f3e69a0b09647b2270b181abf86f  stress.py
+923203482223d46163be8dc4c0c19058  grid.cpp
+7c8a49c7cba6a7a81cd1ff43d15f554b  repair312.cpp
+97f33bad9f4363a6a2ac1fbd1c65565e  libtest.cpp
+9d187c0c499581d68b8a99e098ad6ea1  authors_partition.py

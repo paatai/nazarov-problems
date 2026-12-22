@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `lattice-lebesgue-general-2` (problem N223, n = 2)
 
-22 December 2026, 07:24–07:38 PT. Audited: `constructor_A.md`, md5 8b3ed4a9abb4dc1fe786b1c478387e7a (the same at the end). No `blind_*` file was opened. Own programs: `code_audit_A/` (evidence, not proof). "The sheet" is the sheet N223, "the paper" is `paper/lattice-lebesgue/main.tex` (version 4); their items (ii)–(iv) are used as verified.
+22 December 2026, 07:24–07:42 PT. Audited: `constructor_A.md`, md5 8b3ed4a9abb4dc1fe786b1c478387e7a (the same at the end). No `blind_*` file was opened. Own programs: `code_audit_A/` (evidence, not proof). "The sheet" is the sheet N223, "the paper" is `paper/lattice-lebesgue/main.tex` (version 4); their items (ii)–(iv) are used as verified.
 
 ## 1. Verdicts
 
@@ -38,7 +38,7 @@ Curated by Paata Ivanisvili
 | 2.1–2.4 | correct; 2.2 (i), (ii) tested: true constants 6.79 and 44.0 against 7.2 and 47; Lemma Q: 0.151 against 0.1321 |
 | 3.1–3.6 | correct. The complement of a half-plane is allowed because the windowed full lattice vanishes on the box |
 | Section 4 | correct; Parseval is used for w ∈ ℓ² on an infinite set |
-| (5.1)–(5.4), (i)–(iii) | correct; (7.2)2^{−18} = 2.75·10⁻⁵ ≤ τ²/40 = 3.06·10⁻⁵ |
+| (5.1)–(5.4), (i)–(iii) | correct; 7.2·2^{−18} = 2.75·10⁻⁵ ≤ τ²/40 = 3.06·10⁻⁵ |
 | (5.5)–(5.8), Steps 1–4 | correct; 4000·3.1·3.6 = 44640 ≤ 4.5·10⁴ |
 | Conclusion of (a) | correct: total density ≤ 0.145τ² < τ²/4; constant τ/(32 ln²2) = 2.3·10⁻³ ≥ 10⁻³ |
 | 5.2 | correct; constant 4.4·10⁻³ |
@@ -72,11 +72,11 @@ if c₀ is small. So there is q = q_N ∈ G₀ such that B(q,2r) ⊂ U and B(q,2
 
 *Step 2 (few junk points).* Let J be the set of the k ∈ ℤⁿ with |(k−z)/N−q| < r and (k−z)/N ∈ W△𝔹. They come from C_i with h_i < t, so φ(h_i) ≤ N^{−2}. Let ε = 1/(2A) ≤ ½. The C_i with h_i ≤ N^{−ε} lie in the 2N^{−ε}-neighbourhood of 𝕊 and give at most CN^{n−ε} points. There are at most KN^{εA} = KN^{1/2} others. For each of them NC_i+z lies in the N^{−1}-neighbourhood of a segment of length ≤ N, so it contains at most CN lattice points. Hence |J| ≤ C(N^{n−ε}+N^{3/2}) ≤ CN^{n−ε}.
 
-*Step 3 (window and coset).* Let Q = ⌈N^{1−ε/2n}⌉. As Qⁿ ≥ N^{n−ε/2} > |J| for large N, some class x₀+Qℤⁿ contains no point of J. Multiply the coefficients by the window φ_r of 1(d) of the sheet, centred at z+Nq, and restrict to this class, 1(c). Both do not increase the norm. So ‖ℤⁿ∩(NW+z)‖ ≥ ‖P‖, where P has the coefficients φ_r((m−z₁)/N₁−q) for (m−z₁)/N₁ ∈ 𝔹 and 0 otherwise, N₁ = N/Q ≥ ½N^{ε/2n}, z₁ = (z−x₀)/Q. Here W has been replaced by the exact ball.
+*Step 3 (window and coset).* Let Q = ⌈N^{1−ε/2n}⌉. As Qⁿ ≥ N^{n−ε/2} > |J| for large N, some class x₀+Qℤⁿ contains no point of J. Multiply the coefficients by the window of radius rN of 1(d) of the sheet, centred at z+Nq; write w_r for it (it is called φ_r there), and restrict to this class, 1(c). Both do not increase the norm. So ‖ℤⁿ∩(NW+z)‖ ≥ ‖P‖, where P has the coefficients w_r((m−z₁)/N₁−q) for (m−z₁)/N₁ ∈ 𝔹 and 0 otherwise, N₁ = N/Q ≥ ½N^{ε/2n}, z₁ = (z−x₀)/Q. Here W has been replaced by the exact ball.
 
 *Step 4 (the ball in a small window).* Apply the proof of (iii) (Section 5 of the sheet) with N₁, q, ξ = −q and r₁ = r, λ = N₁^{1/2}. We check how it depends on r. If x+q ∈ 𝔹, then ξ·x > |x|²/2; so h = r²/32 is admissible there. Let V* = T((𝔹−q)∩B(0,r)). Then V*/r is the image under T of the convex set {|x| < 1, 2ξ·x > r|x|²}, which contains B(ξ/2,¼). So it satisfies the horn condition with α = 1 and constants that depend on n only. The lemma on thin sections, applied to V*/r with λr in place of λ, gives (T1) with γ = 1 and C = C(n) for λ^{−1} ≤ δ ≤ r; for r ≤ δ ≤ 1 (T1) is trivial, since there are at most C(λr)^i nodes of level i. The low part of V* contains a ball of radius c(n)r². In the proof of the criterion the radius in (T2) is used only to show that the root is not poor, and for this a radius ≥ C(n)λ^{−σ₁/2} is enough. This holds for large N, because r_N ≥ N^{−o(1)}. So ‖P‖ ≥ c(n)lnⁿλ, and ln λ ≥ (ε/4n)ln N−1. ∎
 
-*Remarks.* (1) With ℝⁿ∖W in place of W (as in (iii)) the same holds for the complement of a ball, and for one side of any C² hypersurface piece with definite second fundamental form. (2) A corner or another exposed point q of power type can serve as the fixed window centre if the cusps near q satisfy h_i ≤ C dist(x_i,q)^a with some a > 0; this contains 6.3. (3) (b) is needed for this method. With about e^{1/h} cusps of length h the lattice points within the distance N/ln N of the scaled sphere can be prescribed for a sequence of N, and the argument gives nothing. (4) `window.py`: for the circle, (C1) with K = 1 and the worst position of all cusps, the junk in the window has at most N^{1.07} points for N ≥ 2¹².
+*Remarks.* (1) With ℝⁿ∖W in place of W (as in (iii)) the same holds for the complement of a ball, and for one side of any C² hypersurface piece with definite second fundamental form. (2) A corner or another exposed point q of power type can serve as the fixed window centre if the cusps near q satisfy h_i ≤ C dist(x_i,q)^a with some a > 0; this contains 6.3. (3) (b) is needed for this method. With about e^{1/h} cusps of length h the lattice points within the distance N/ln N of the scaled sphere can be prescribed for a sequence of N, and the argument gives nothing. (4) `window.py`: for the circle, (C1) with K = 1 and the worst position of all cusps, the junk in the window has at most N^{1.07} points for N ≥ 2¹². `ball_window.py`: Step 4 for n = 2 and an irrational direction; the tree sum of the exact disc in windows of radius 1, 0.2, 0.05 divided by ln²λ increases with λ up to λ = 2¹⁹ (to 0.57, 0.35, 0.18).
 
 ## 6. Optional remarks (mine; sketches)
 

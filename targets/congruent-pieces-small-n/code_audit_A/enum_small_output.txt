@@ -1,0 +1,72 @@
+k=3 n=3: plane graphs read 7; with a marked face, up to isomorphism: 14; patterns of flat angles 4; labellings with possible angles 5; also with possible lengths 4; systems 2
+   3 x angles: (0,0,2)=60 (0,3,0)=360 (1,0,1)=60 (2,0,0)=60  sides: s1=s2
+   1 x angles: (0,3,0)=360 (1,0,1)=60  sides: s1=s2
+k=4 n=3: plane graphs read 7; with a marked face, up to isomorphism: 1; patterns of flat angles 1; labellings with possible angles 10; also with possible lengths 10; systems 6
+   2 x angles: (0,0,0,1)=60 (0,0,1,1)=180 (0,1,0,1)=180 (0,1,2,0)=360 (1,0,0,0)=60 (1,1,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,0,1)=60 (0,0,1,1)=180 (0,2,1,0)=360 (1,0,0,0)=60 (1,0,1,0)=180 (1,1,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,0,2)=180 (0,0,3,0)=360 (0,1,0,1)=180 (0,2,0,0)=180 (1,0,0,0)=60  sides: s1=s4 s2=s3
+   1 x angles: (0,0,1,2)=360 (0,1,0,0)=60 (0,1,1,0)=180 (1,0,0,0)=60 (1,0,0,1)=180 (1,0,1,0)=180  sides: s2=s3 s2=s4 s3=s4
+   2 x angles: (0,0,2,1)=360 (0,1,0,0)=60 (0,1,0,1)=180 (0,1,1,0)=180 (1,0,0,0)=60 (1,0,0,1)=180  sides: s2=s3 s2=s4 s3=s4
+   1 x angles: (0,0,3,0)=360 (0,1,0,1)=180 (1,0,0,0)=60  sides: s2=s3
+k=3 n=4: plane graphs read 34; with a marked face, up to isomorphism: 124; patterns of flat angles 26; labellings with possible angles 220; also with possible lengths 217; systems 56
+   1 x angles: (0,0,1)=60 (0,0,3)=180 (0,1,0)=60 (0,3,0)=180 (1,0,0)=60 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,1)=60 (0,0,3)=180 (0,1,0)=60 (1,0,0)=60 (1,2,0)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,0,1)=60 (0,0,3)=180 (0,1,0)=60 (1,2,0)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,0,1)=60 (0,0,3)=180 (0,1,0)=60 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (0,2,1)=180 (1,0,0)=60 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (1,1,1)=180 (2,1,0)=180  sides:
+   7 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (1,1,1)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   5 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (1,2,0)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   6 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (1,1,1)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (1,2,0)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   6 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (2,0,1)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,0,1)=60 (0,1,0)=60 (0,1,2)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   5 x angles: (0,0,1)=60 (0,1,0)=60 (0,2,1)=180 (1,0,0)=60 (1,0,2)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,1)=60 (0,1,0)=60 (0,2,1)=180 (1,0,0)=60 (1,1,1)=180 (2,0,1)=180  sides:
+   7 x angles: (0,0,1)=60 (0,1,0)=60 (0,2,1)=180 (1,0,0)=60 (1,1,1)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   4 x angles: (0,0,1)=60 (0,1,0)=60 (0,2,1)=180 (1,0,2)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,1)=60 (0,1,0)=60 (0,2,1)=180 (1,1,1)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   4 x angles: (0,0,1)=60 (0,1,0)=60 (0,2,1)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,1)=60 (0,1,0)=60 (0,2,1)=180 (2,0,1)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,1)=60 (0,1,0)=60 (0,3,0)=180 (1,0,0)=60 (1,0,2)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,1)=60 (0,1,0)=60 (0,3,0)=180 (1,0,2)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,1)=60 (0,1,0)=60 (0,3,0)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,1)=60 (0,1,0)=60 (1,0,0)=60 (1,0,2)=180 (1,1,1)=180 (1,2,0)=180  sides:
+   7 x angles: (0,0,1)=60 (0,1,0)=60 (1,0,0)=60 (1,0,2)=180 (1,1,1)=180 (1,2,0)=180  sides: s1=s2 s1=s3 s2=s3
+   4 x angles: (0,0,1)=60 (0,1,0)=60 (1,0,0)=60 (1,1,1)=180  sides: s1=s2 s1=s3 s2=s3
+   10 x angles: (0,0,1)=60 (0,1,0)=60 (1,0,2)=180 (1,1,1)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   6 x angles: (0,0,1)=60 (0,1,0)=60 (1,0,2)=180 (1,2,0)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,1)=60 (0,1,0)=60 (1,0,2)=180 (1,2,0)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   5 x angles: (0,0,1)=60 (0,1,0)=60 (1,1,1)=180 (1,2,0)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   8 x angles: (0,0,1)=60 (0,1,0)=60 (1,1,1)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   4 x angles: (0,0,1)=60 (0,1,0)=60 (1,1,1)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,1)=60 (0,2,0)=180 (2,0,0)=60 (2,0,2)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,0,3)=180 (0,1,0)=60 (0,2,1)=180 (1,0,0)=60 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,0,3)=180 (0,1,0)=60 (0,2,1)=180 (1,0,0)=60 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,0,3)=180 (0,1,0)=60 (0,3,0)=180 (1,0,0)=60 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,3)=180 (0,1,0)=60 (1,0,0)=60 (1,1,1)=180 (1,2,0)=180  sides: s1=s2 s1=s3 s2=s3
+   6 x angles: (0,0,3)=180 (0,1,0)=60 (1,0,0)=60 (1,1,1)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   4 x angles: (0,0,3)=180 (0,1,0)=60 (1,0,0)=60 (1,2,0)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,3)=180 (0,1,0)=60 (1,1,1)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,0,3)=180 (0,1,0)=60 (2,0,1)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,1,0)=60 (0,1,2)=180 (0,2,1)=180 (1,0,0)=60 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (1,0,2)=180 (1,2,0)=180  sides: s1=s2 s1=s3 s2=s3
+   6 x angles: (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (1,0,2)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   4 x angles: (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (1,1,1)=180  sides: s1=s2 s1=s3 s2=s3
+   10 x angles: (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (1,1,1)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+   2 x angles: (0,1,0)=60 (0,1,2)=180 (1,0,0)=60 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,1,0)=60 (0,1,2)=180 (1,0,2)=180 (3,0,0)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,1,0)=60 (0,1,2)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   5 x angles: (0,1,0)=60 (0,2,1)=180 (1,0,0)=60 (1,0,2)=180 (1,1,1)=180  sides: s1=s2 s1=s3 s2=s3
+   6 x angles: (0,1,0)=60 (0,2,1)=180 (1,0,0)=60 (1,0,2)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   1 x angles: (0,1,0)=60 (0,3,0)=180 (1,0,0)=60 (1,0,2)=180  sides: s1=s2 s1=s3 s2=s3
+   8 x angles: (0,1,0)=60 (1,0,0)=60 (1,0,2)=180 (1,1,1)=180  sides: s1=s2 s1=s3 s2=s3
+   4 x angles: (0,1,0)=60 (1,0,0)=60 (1,0,2)=180 (1,2,0)=180  sides: s1=s2 s1=s3 s2=s3
+   9 x angles: (0,1,0)=60 (1,0,2)=180 (1,1,1)=180 (2,0,1)=180  sides: s1=s2 s1=s3 s2=s3
+   3 x angles: (0,1,0)=60 (1,0,2)=180 (2,1,0)=180  sides: s1=s2 s1=s3 s2=s3
+k=3 n=5: plane graphs read 257; with a marked face, up to isomorphism: 1448; patterns of flat angles 215; labellings with possible angles 44; also with possible lengths 2; systems 2
+   1 x angles: (0,0,2)=180 (0,1,0)=60 (1,1,1)=180 (3,0,1)=180  sides: s1=2s2 s1=s3 s3=2s2
+   1 x angles: (0,1,0)=60 (1,0,3)=180 (1,1,1)=180 (2,0,0)=180  sides: s2=2s1 s2=s3 s3=2s1
+k=4 n=5: plane graphs read 257; with a marked face, up to isomorphism: 26; patterns of flat angles 55; labellings with possible angles 332; also with possible lengths 0; systems 0
+k=5 n=5: plane graphs read 257; with a marked face, up to isomorphism: 0; patterns of flat angles 0; labellings with possible angles 0; also with possible lengths 0; systems 0

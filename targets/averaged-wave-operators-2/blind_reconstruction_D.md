@@ -12,7 +12,7 @@ Curated by Paata Ivanisvili
 | D, direct part | **VALID**, complete proof, with $\alpha_j=\frac12\overline{\Phi^*Va_j}$ (Section 3) |
 | D, converse | **VALID**, complete proof (Section 3) |
 | D2 | **VALID**, complete direct proof, without Bessonov's theorem and for every probability measure $\mu$ (Section 4) |
-| Bessonov's theorem ($\operatorname{rank}(XU-UX)\le2$) | **direct proof found**, complete (Section 5) |
+| Bessonov's theorem ($\operatorname{rank}(XU-UX)\le2$) | **direct proof**, complete (Section 5); in substance it is known (Bessonov-Kapustin 2015, see Section 7) |
 
 No correction is necessary.
 
@@ -20,11 +20,13 @@ No correction is necessary.
 
 ## 0. Conventions
 
-$\mu$ is a probability measure on $\mathbb T$; it is singular where this is said. For $\eta\in L^\infty(\mu)$ let $\eta(U)$ be the multiplication by $\eta$. For $E\subset\mathbb T$, $\chi_E$ also denotes $\chi_E(U)$. Trigonometric polynomials are dense in $L^2(\mu)$, so $1$ is a cyclic vector of $U$ and the bounded operators that commute with $U$ are exactly the $\eta(U)$, $\eta\in L^\infty(\mu)$. $\tag{0.1}$
+$\mu$ is a probability measure on $\mathbb T$; it is singular where this is said. For $\eta\in L^\infty(\mu)$ let $\eta(U)$ be the multiplication by $\eta$. For $E\subset\mathbb T$, $\chi_E$ also denotes $\chi_E(U)$.
 
-**Weak limit points.** $\|D_N(X)\|\le2\|X\|$, and the balls of bounded operators on the separable space $L^2(\mu)$ are compact and metrizable in the weak operator topology. Moreover
+**(0.1) Commutant.** Trigonometric polynomials are dense in $L^2(\mu)$, so $1$ is a cyclic vector of $U$ and the bounded operators that commute with $U$ are exactly the $\eta(U)$, $\eta\in L^\infty(\mu)$.
+
+**(0.2) Weak limit points.** $\|D_N(X)\|\le2\|X\|$, and the balls of bounded operators on the separable space $L^2(\mu)$ are compact and metrizable in the weak operator topology. Moreover
 $$\|U\,D_N(X)\,U^{-1}-D_N(X)\|\le\tfrac4N\|X\| ,$$
-because both averages telescope. So every weak limit point of the sequence $D_N(X)$ commutes with $U$, that is, it is $\eta(U)$ with $\eta\in L^\infty(\mu)$; and $D_N(X)\to0$ weakly if and only if $0$ is the only weak limit point. $\tag{0.2}$
+because both averages telescope. So every weak limit point of the sequence $D_N(X)$ commutes with $U$, that is, it is $\eta(U)$ with $\eta\in L^\infty(\mu)$; and $D_N(X)\to0$ weakly if and only if $0$ is the only weak limit point.
 
 **Transposition.** Let $Jf=\bar f$ and $X^t=JX^*J$, that is, $(X^tf,\bar g)=(Xg,\bar f)$. The map $X\mapsto X^t$ is linear and weakly continuous, $(XY)^t=Y^tX^t$, $(X^t)^t=X$,
 $$\eta(U)^t=\eta(U)\quad(\eta\in L^\infty(\mu)),\qquad\bigl((\cdot,a)b\bigr)^t=(\cdot,\bar b)\bar a .\tag{0.3}$$
@@ -95,7 +97,7 @@ For $p=e_{-1}$ all other terms are in $L^2(\mu)$ and $(e_{-1},e_{-1})=1$, so $\b
 
 *Remarks.* 1. For $p=1$ the formula of Statement D says $\sum_jb_j\Phi\alpha_j=0$. For one fixed $j$ this would force $\alpha_j=0$; only the sum vanishes, by Lemma 1.
 2. *Singularity cannot be dropped in the direct part.* Let $\mu$ be the normalized Lebesgue measure and $X=P_+$ the projection onto the span of $e_n$, $n\ge0$. Then $XU-UX=(\cdot,e_{-1})1$ and $X1=1$. A formula $Xp=p+\alpha(V)p$ would give $\Phi\alpha=0$ for $p=1$, so $\alpha=0$ and $X=I$, a contradiction. Here $b\,\bar a=e_1\ne0$.
-3. An equivalent form without $V$: $(Xp)(x)=(X1)(x)p(x)+\sum_jb_j(x)\int\frac{p(y)-p(x)}{e^{iy}-e^{ix}}\,\overline{a_j(y)}\,d\mu(y)$. (Both sides have the same commutator with $U$ on $\mathcal P$ and the same value at $p=1$. This holds for every $\mu$.)
+3. An equivalent form without $V$: $(Xp)(x)=(X1)(x)p(x)+\sum_jb_j(x)\int\frac{p(y)-p(x)}{e^{iy}-e^{ix}}\,\overline{a_j(y)}\,d\mu(y)$. The quotient is extended continuously to $y=x$. (Both sides have the same commutator with $U$ on $\mathcal P$ and the same value at $p=1$. This holds for every $\mu$.)
 
 ## 4. Proof of Statement D2
 
@@ -125,7 +127,7 @@ $$ZU-UZ=\sum_{j=1}^2(\cdot,\overline\gamma a_j)\,\chi b_j=-(\cdot,\overline{\chi
 By (0.3), $C^t=-(\cdot,\overline{\chi b_1})\chi b_2+(\cdot,\overline{\chi b_2})\chi b_1=-C$. Transposing $ZU-UZ=C$ gives $UZ^t-Z^tU=C^t=-C$, that is, $Z^tU-UZ^t=C=ZU-UZ$. So $Z^t-Z$ commutes with $U$, and by (0.1) $Z^t-Z=\phi(U)$ with $\phi\in L^\infty(\mu)$. Transposing once more, $Z-Z^t=\phi(U)^t=\phi(U)$, so $\phi=0$ and $Z^t=Z$.
 By Lemma 0 with $\theta=1$, $D_N(Z)\to0$ weakly. But $D_N(Z)=\chi(U)D_N(X)\gamma(U)$, and along $N_k$ this tends to $(\chi\eta\gamma)(U)=(\chi\eta/c)(U)$. So $\eta=0$ almost everywhere on $E_k$, for every $k$, and therefore on $E$. $\square$
 
-*Remarks.* 1. The case of rank $1$ is contained in the proof: then $b_1\overline{a_1}=0$, so $E$ is a null set, $\mathbb T=F_1\cup F_2$ up to a null set.
+*Remarks.* 1. The case of rank $1$ is contained in the proof: then $b_1\overline{a_1}=0$, so $E$ is a null set and $\mathbb T=F_1\cup F_2$ up to a null set. Point masses are allowed.
 2. Singularity is used only in Lemma 1. It cannot be dropped: for Lebesgue measure and $X=P_+$ the commutator has rank $1$ and $D_N(X)\to-I$.
 3. *Why the proof stops at rank $2$.* For rank $3$ the condition $\sum_{j\le3}b_j\overline{a_j}=0$ leaves a plane of possible vectors $(\overline{a_1},\overline{a_2},\overline{a_3})(x)$, so the commutator need not be antisymmetric up to a factor that depends on $y$. By Theorem A of supplement C the statement is false for rank $3$ and some $\mu$.
 
@@ -134,6 +136,11 @@ By Lemma 0 with $\theta=1$, $D_N(Z)\to0$ weakly. But $D_N(Z)=\chi(U)D_N(X)\gamma
 - *Degenerate cases.* $r=0$: $X$ commutes with $U$ and $Xp=(X1)p$. $\mu$ a point mass: $L^2(\mu)=\mathbb C$, $V=-U$, all commutators vanish. $a_j=0$: $\alpha_j=0$. The $a_j,b_j$ need not be linearly independent.
 - *Numerics* (`code_blind_CD/check_D.py`, output `check_D.txt`): $200$ random measures with $2$ to $8$ atoms (these are singular) and random complex $X$. The $a_j,b_j$ come from the singular value decomposition of $XU-UX$. Largest errors: formula of Statement D with $\alpha_j=\frac12\overline{\Phi^*Va_j}$: $7\cdot10^{-12}$; Lemma 1: $2\cdot10^{-13}$; $\Phi\alpha_j=-\frac12\overline{e_1a_j}$: $7\cdot10^{-13}$; $\alpha(V)^t=U\alpha(V)U^{-1}$: $2\cdot10^{-14}$; (2.2): $10^{-14}$.
 
-## 7. Literature (searched after the proofs were written)
+## 7. Literature (searched from 07:41 PT, after the proofs for C, D and E had been written; it covers all three reports)
 
-To be done.
+- *Bessonov's theorem:* R. V. Bessonov, The past and future wave operators on the singular spectrum, Zap. Nauchn. Sem. POMI 389 (2011), 5-20, arXiv:1106.5203, Theorem 1. It is stated there for two singular unitary operators and a class of summation methods that contains the Cesaro means. The form quoted in Statement D2 is a special case.
+- *Lemma 1 is known:* V. V. Kapustin, On wave operators on the singular spectrum, Zap. Nauchn. Sem. POMI 376 (2010), 48-63, Theorem 6.1 (as quoted in the next two papers; I did not see the original).
+- *The symmetry argument of Section 5 is known in substance:* R. Bessonov, V. Kapustin, Averaged wave operators and complex-symmetric operators, arXiv:1504.03820. By Theorem 6.1 the kernel $k$ of a commutator of rank two satisfies $\gamma(z)k(\xi,z)=-\gamma(\xi)k(z,\xi)$, and they show that this implies $D_N(X)\to0$. They use an identity for matrix elements and Wiener's theorem, for measures without point masses. The proof above compares weak limit points instead. I had written it before I saw this paper.
+- *Formula (2.3)* is, with $f=-\overline{e_1a}$, formula (11) of V. V. Kapustin, Cauchy-type integrals and singular measures, Algebra i Analiz 24 (2012), no. 5, 72-93: $XU-UX=(\cdot,\bar z)f-(\cdot,\bar z\bar f)1$. In that paper $V$ appears as a unitary operator of Clark for the parameter $-1$.
+- *The conjecture* that $D_N(X)\to0$ for all commutators of finite rank is Conjecture 1.2 of Kapustin (2010); the paper of 2015 calls it open for rank three and higher.
+- *Not found:* Statement D for general $r$, Statement D2 for general $r$, and Statements C, C′ and E. This was a short search (three queries on the web, and the texts of the papers above), not a complete one. No result showed text from a copy of this repository.

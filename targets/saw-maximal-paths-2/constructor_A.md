@@ -132,7 +132,7 @@ A merger joins two components, at least one of which is a cycle, to one componen
 *Shape of M = M_{k-1}.* For a maximal interval [u,v] of mergers M contains the *inner* pairs p_{2j}p_{2j+1}, u <= j <= v, and the *outer* pair p_{2u-1}p_{2v+2}. For every i that belongs to no such group, M contains p_{2i-1}p_{2i}. Give the arc A_i the letter S if p_ip_{i+1} in M is an inner pair or a pair of the last kind (joined along A_i), and N otherwise; and the digit 1 if an outer
 pair p_{2u-1}p_{2v+2} passes over it (2u-1 <= i <= 2v+1), 0 otherwise. Then in cyclic order the state changes at each site of P in one of the ways
 (5.1)   S0->N0, N0->S0, N0->N1, N1->N0, N1->S1, S1->N1,
-the arc A_{2k} has state N0 and the arc A_1 has state S0 or N1.
+the arc A_{2k} has state N0 and the arc A_1 has state S0 or N1. (If all j are mergers, p_1p_{2k} is an outer pair; it passes over A_1,...,A_{2k-1}, not along A_{2k}.)
 
 **5.4 The new matching is realised by disjoint paths near the boundary.** The four *corner blocks* are the 6 x 6 squares at the corners of Q. The *side zone* of the left side is {(0,i),(1,i): 6 <= i <= K-7}, similarly for the other sides. In the side zones use: the step {(0,i),(0,i+1)} if it lies on an arc with letter S; the step {(1,i),(1,i+1)} if {(0,i),(0,i+1)} lies on an arc with digit 1; the step {(0,i),(1,i)} if (0,i) in P
 and the state changes there by N0->N1 or N1->N0. The first two rules are also used for the steps between a side zone and a corner block (i = 5 and i = K-7). By (5.1) every site is used by at most one link.
@@ -147,6 +147,8 @@ By (E1)-(E3) the hypotheses of Lemma 5.5 hold at each corner. So all pairs of M 
 
 **5.6 Access.** The step {(0,m),(0,m+1)} lies on A_1, whose state is S0 or N1, in a side zone. If the state is S0, the step {(0,m),(0,m+1)} belongs to s° and (1,m),(1,m+1) do not. If it is N1, the step {(1,m),(1,m+1)} belongs to s°. Remove this step and add the straight segments in the rows m and m+1 from its ends to e_1 and e_2; their sites (t,m),(t,m+1), t <= 5, are not in s°. Now insert r. This gives s^r as in (a).
 The number of sites in Q\D is at most 8K+130+24+10 <= 24K. []
+
+*Test.* `code_A/relink_test.py` carries out the whole construction for random dense self-avoiding paths (backbite moves; up to 33 strands in Q, K = 20 to 26) and checks every property of the lemma: 750 paths, no failure. (Evidence only; the proof does not use it.)
 
 ## 6. The gadget (d = 2)
 

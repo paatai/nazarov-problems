@@ -1,0 +1,15 @@
+random                 n= 6  log q=0.560  length/(2 pi n)=0.763  min over t of the bound/(2 pi n)=0.949  ok
+random                 n= 6  log q=0.598  length/(2 pi n)=0.782  min over t of the bound/(2 pi n)=0.964  ok
+P_n                    n= 6  log q=0.415  length/(2 pi n)=0.686  min over t of the bound/(2 pi n)=0.867  ok
+sin^n cos(n phi)       n= 6  log q=1.646  length/(2 pi n)=0.987  min over t of the bound/(2 pi n)=1.151  ok
+P_n^{n/2} cos(n/2 phi) n= 6  log q=0.737  length/(2 pi n)=0.944  min over t of the bound/(2 pi n)=1.000  ok
+random                 n=14  log q=0.627  length/(2 pi n)=0.728  min over t of the bound/(2 pi n)=0.940  ok
+random                 n=14  log q=0.603  length/(2 pi n)=0.723  min over t of the bound/(2 pi n)=0.932  ok
+P_n                    n=14  log q=0.414  length/(2 pi n)=0.660  min over t of the bound/(2 pi n)=0.832  ok
+sin^n cos(n phi)       n=14  log q=3.906  length/(2 pi n)=0.990  min over t of the bound/(2 pi n)=1.501  ok
+P_n^{n/2} cos(n/2 phi) n=14  log q=0.931  length/(2 pi n)=0.933  min over t of the bound/(2 pi n)=1.005  ok
+random                 n=24  log q=0.629  length/(2 pi n)=0.718  min over t of the bound/(2 pi n)=0.929  ok
+random                 n=24  log q=0.635  length/(2 pi n)=0.724  min over t of the bound/(2 pi n)=0.931  ok
+P_n                    n=24  log q=0.431  length/(2 pi n)=0.641  min over t of the bound/(2 pi n)=0.833  ok
+sin^n cos(n phi)       n=24  log q=6.834  length/(2 pi n)=0.991  min over t of the bound/(2 pi n)=1.978  ok
+P_n^{n/2} cos(n/2 phi) n=24  log q=1.143  length/(2 pi n)=0.922  min over t of the bound/(2 pi n)=1.030  ok

@@ -412,3 +412,14 @@ of mean free paths, and its entropy production is large; this bounds $\rho$. In 
 linear, so the equation has a discretization with exact collisions, for which the two Maxwellians are joined by an orbit
 (a topological argument for finite systems). All bounds are uniform, and compactness follows from the entropy production.
 ```
+
+## Errata after the audit
+
+*Added on 22 December 2026, 07:39 PT. The version that was audited has the md5 6b3b9005842b86e9eec846691e6308a6; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A.md`, 07:09 PT) confirms Theorems 5–7 and Lemma S. The blind reconstruction of level 1 (`blind_reconstruction_A.md`, 07:27 PT) proves Theorems 6 and 7 and Proposition A in another way, and more: (d), (g), the lower bound of ν(f) in (h) for almost every x, and (e) with a constant that depends also on the total entropy production hold for **every** solution as in Theorem 5(a)–(c); all of (d)–(j) hold for every such solution with ρ ∈ L²_loc(ℝ), and then ρ is bounded. No proof changes. F1, W1, W2 are the numbers of the audit.
+
+1. **F1 (Remark 10.2; equation in the sense of distributions on ℝ×ℝ³).** Step 4 of Proposition 7.3 gives the equation on ℝ×{ξ ≠ 0}. Add: "Let Ψ ∈ C_c^∞(ℝ×ℝ³) and test with Ψχ₀(ξ/ε), χ₀ = 0 near 0, χ₀ = 1 for |ξ| ≥ 1. No derivative in ξ occurs, and ξf, Q⁺(f,f), ν(f)f are in L^∞(ℝ;L¹(ℝ³)) by (g), (h); let ε → 0."
+2. **W1 (Section 13).** Read "f > 0 almost everywhere".
+3. **W2 (Section 13).** The constants R₂, R₃, c₉ and C₁₄ depend on (j,P,E), so on the Mach number; only C_s in (d) and c₄, C in (g) do not.
+4. **Remark of the blind reconstruction.** (f) is trivial: E = ∫ξ|v|²f dv ≤ ∫|v|³f dv.

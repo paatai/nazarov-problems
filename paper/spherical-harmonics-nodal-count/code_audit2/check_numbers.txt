@@ -1,0 +1,16 @@
+(1) constants
+  theta_* = 0.0970632485134  arcsin(1/28) = 0.0357218823981  Phi(1/27) = 1.1711619  log 2 = 0.69314718
+  s = 1 excluded: arcsin(1/4) = 0.25268 > theta_*
+  gain for s = 3,5,7,9,11,13: ['0.000257095985', '0.00100832703', '0.00108207226', '0.00101541951', '0.00092640257', '0.000841820987']  best s = 7
+  1/j01 = 0.4158305773  4/j01^2 = 0.69166028  limit of n sin(theta_n): [np.float64(2.269495), np.float64(2.392623), np.float64(2.403621)]
+(2) Theorem 3(b): min over 2 <= n <= 400 of sin(theta_n)(n+1)/2 = 1.203906 (must exceed 1)
+    bounds of Theorem 1 for n = 1..6: [np.float64(1.0), np.float64(2.4495), np.float64(4.7434), np.float64(7.8682), np.float64(11.8233), np.float64(16.6091)]  odd version: [np.float64(1.0), np.float64(2.2247), np.float64(4.1623), np.float64(6.9012), np.float64(10.4587), np.float64(14.8409)]
+(3) Lemma 8.2, amplitude: smallest quotient |p_j|/(alpha_j/nu |sin psi|) = R(pi/2) nu / alpha_j over 1 <= j <= n; must be >= 1. Printed: the minimum over j
+    n =   2: 4.462 at j = 2
+    n =   3: 5.980 at j = 3
+    n =   4: 7.527 at j = 4
+    n =   5: 9.084 at j = 5
+    n =  12: 18.244 at j = 8
+    n =  30: 38.097 at j = 19
+    n =  60: 67.096 at j = 36
+    n =  85: 89.353 at j = 51

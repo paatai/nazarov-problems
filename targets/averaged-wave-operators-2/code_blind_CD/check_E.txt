@@ -1,0 +1,4 @@
+1. pairs tested 640000, violations of the digit formula: 0
+2. I_0..I_4 = [1.098612 0.839101 0.742441 0.709605 0.698634]  I_11 - log 2 = 2.5e-06  decreasing: True
+3. critical pairs 420065, violations 0
+4. largest |(B f,g)| sqrt(L)/(||X|| |f| |g|) = 0.458 (must be <= 1)

@@ -250,3 +250,16 @@ find in the limit a nonzero solution of the linearized equation on the whole lin
 $L^2(M_+^{-1}dv)$, and the entropy identity shows that it vanishes. The function $\sup_xf(x,v)$ satisfies a closed inequality
 that gives pointwise bounds, and the smoothing of the gain term gives the derivatives in $v$.
 ```
+
+## Errata after the audit
+
+*Added on 22 December 2026, 07:39 PT. The version that was audited and is quoted in the reports has the md5 a647a4b5f42e72ae7c30cf7bf1473820; nothing above this line was changed.*
+
+The hostile audit (`audit_hostile_A5.md`, 06:43 PT) and the blind reconstruction of level 1 (`blind_reconstruction_A5.md`, 06:54 PT; other proofs of Propositions 3.1, 4.1, 4.2, 5.2 and Lemma 6.1) confirm Theorem 8. The theorem was stated as conditional on the Gaussian bound (1.1). This bound is Theorem 7(g) of `../boltzmann-shock-profiles-2/constructor_A.md`; it has now passed a hostile audit (07:09 PT) and a blind reconstruction (07:27 PT), so the condition is removed (W1): Theorem 8 is **verified**. F1, F2, W1–W4 are the numbers of the audit.
+
+1. **F1 (proof of Proposition 6.2, (1); a case that is used in (3)).** Add: "For $\beta=0$: by $\mathsf P(0)$ $|\partial_x^iq(x,v)|\le Ce^{-\delta|x|\mathbf 1\{i\ge1\}}\sum_{i_1+i_2=i}Q^+(G_{i_1,0},G_{i_2,0})(v)$, and $Q^+(G,G')\in L^2(\langle v\rangle^kdv)$ for all $k$ by Lemma 5.1, since $|v-v_*|\le\langle v'\rangle+\langle v_*'\rangle$."
+2. **F2 (remark after Theorem 8, polynomial weights).** In Section 5 put $F=\langle v\rangle^kf^*$, $k\ge1$, and use $\langle v\rangle^{k-1}|v-v_*|\le2(\langle v\rangle^2+\langle v_*\rangle^2)^{k/2}\le C_k(\langle v'\rangle^k+\langle v_*'\rangle^k)$; then $F\le C(\mathcal B(F,f^*)+\mathcal B(f^*,F))\le2C\,\mathcal B(F,F)$, which is (5.2). In Section 3 use $\langle v'\rangle\le\langle v\rangle\langle v_*\rangle$. The rest is unchanged.
+3. **W2 (for which solutions).** The construction of $f$ is not used: Theorem 8 holds for every mild solution that is symmetric about the axis, has the fluxes $J$ and satisfies (1.1) and (1.2). By `../boltzmann-shock-profiles-2/blind_reconstruction_A.md`, 6.6, this is the case for every solution as in A2, Theorem 5(a)–(c), whose density is in $L^2_{loc}(\mathbb R)$.
+4. **W3 (Section 8).** For weak shocks only the derivatives in $x$ are known (G. Métivier, K. Zumbrun, Theorem 1.1); we found no statement on derivatives in $v$.
+5. **W4 (what remains open).** Uniqueness, monotonicity, stability, width, explicit rates; smoothness for $\gamma<1$.
+6. *Addition of the blind reconstruction (its 9.1; one proof, not audited separately, not recorded):* one $\delta$ serves all $b<b_0$.

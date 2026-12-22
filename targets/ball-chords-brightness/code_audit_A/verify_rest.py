@@ -5,6 +5,7 @@ from flint import arb, fmpq, fmpq_poly, ctx
 import verify_ineq as V
 ctx.prec = 128
 R = lambda x, y=1: arb(fmpq(x, y)); L = arb(2).log(); pi = arb.pi(); res = []
+print('Curated by Paata Ivanisvili\n')
 def rep(name, ok, info=''): res.append(bool(ok)); print(('ok    ' if ok else 'FAILS ')+name+('   '+info if info else ''))
 def positive_on(poly, lo, hi, n=0):          # exact: polynomial with rational coefficients is > 0 on [lo,hi], by the Bernstein coefficients after subdivision
     d = poly.degree(); t = fmpq_poly([lo, hi-lo]); q = poly(t) if callable(poly) else None; c = [q[i] for i in range(d+1)]

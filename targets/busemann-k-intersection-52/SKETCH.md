@@ -17,3 +17,13 @@ So the conjecture for (n,k) follows if the inverse Fourier transform phi of G(|x
 Equivalent: G(|xi|) is positive definite on R^{n+2}. The Mellin transform of phi is a quotient of Gamma functions.
 First numerical test (07:34 PT, with Phi'(t) = t + t^3): phi is decreasing for (5,2), (7,2), (7,3).
 Limits: for n -> infinity with n/k fixed the positivity fails (log-convexity of the Mellin transform), so this does not give all n at once.
+
+## 07:43 PT: a stronger version, all n and all real 0 < k < n/2 (to be checked line by line)
+Take the Gaussian profile f_K = exp(-pi ||x||_K^2), |K| = |B_2^n|, g = f_K^, kappa = (n-k)/2, c = pi^kappa/Gamma(kappa). On a ray a(r) = g(r theta) put
+  J[a] = c int_0^1 s^{kappa-1} int_0^infty r^{n-1} a(r) a(sqrt(s) r) dr ds
+       + c int_1^infty (x^{kappa-1} - x^{k/2-1})/(x+1) int_0^infty r^{n-1} |a(r)|^{x+1} dr dx.
+* First line: positive definite (Mellin multiplier beta/(beta^2+tau^2/4), beta = (n-2k)/4 > 0). Summed over all rays it is the same for K and for the ball (Plancherel).
+* Second line: weights >= 0 because kappa >= k/2; summed over the rays it is at most the value of the ball (Beckner's sharp Hausdorff-Young, all q = x+1 >= 2).
+* J is convex, and its first variation at G = exp(-pi r^2) is c r^{n-1} int_0^infty x^{kappa-1} e^{-pi x r^2} dx = r^{k-1}. So J[a] >= J[G] + int r^{k-1}(a-G)dr;
+  with dilations: J[a] >= J[G] (|int r^{k-1} a| / int r^{k-1} G)^{n/k}. Integrate over the sphere: this is the conjecture, with equality only for ellipsoids.
+The first idea (polynomial Phi) is then only a second proof for n-k <= 4.

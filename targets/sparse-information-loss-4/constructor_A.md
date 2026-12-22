@@ -206,3 +206,112 @@ and Π_i‖f_i‖²_{L^r(w)} = σ(Q_0)^{2m/r} = 1/ε. Hence ‖A_{𝒮,m}‖ ≥
  ‖Σ_kT_{k,A}(f⃗)‖²_{L²(w)} ≤ CΣ_k‖T_{k,A}(f⃗)‖²_{L²(w)} ≤ CΣ_l2^{−l}∫dx′∫Σ_kΠ_i(e_{k,l}∗g_{i,k})²w dt ≤ Cε^{−(r−1)}∫Π_i‖Γ_i(x′,·)‖²_{L^r(w)}dx′,
 and by Hölder's inequality in x′ (m factors, 2m = r) the last integral is ≤ Π_i‖Γ_i‖²_{L^r(w;ℝⁿ)}. For A = {1,2} the same bound follows directly from (4.1) and Lemma D(b), with Γ_2^+ in place of Γ_2. For fixed t, the Fefferman–Stein and Littlewood–Paley inequalities in L^r(ℝ^{n−1}) give ‖(Σ_k|M′Δ_kf_i|²)^{1/2}‖_{L^r(w)} ≤ C‖f_i‖_{L^r(w)}, and ‖M′M′f_i‖_{L^r(w)} ≤ C‖f_i‖_{L^r(w)}. So N(w) ≤ Cε^{−(r−1)/2} = Cε^{−m+1/2}, and
  ‖A_{𝒮,m}‖ ≥ cε^{−m} ≥ cε^{−1/2}N(w) ≥ cK^{1/(2(2m−1))}N(w). ∎
+
+**5.2 Part (a).** N = N(w). By 1.1 let 𝒮 be finite and ⅛-thin.
+*Step 1: K ≤ CN^{2(m+1)/m}, and N ≥ c.* Let q be a cube and q^* = q−2ℓ(q)e_1. For x ∈ q^* and y_1,…,y_m ∈ q the numerator (x−y_1)_1 of the kernel of R_1^{(1)} is < −ℓ(q), so |R_1^{(1)}(σ1_q,…,σ1_q)| ≥ c⟨σ⟩_q^m on q^*. For x ∈ q, y_2 ∈ q^* and y_i ∈ q (i ≠ 2), (x−y_2)_1 > ℓ(q); so with 1_{q^*} in the second place and σ1_q in the others R_1^{(2)}(σ1_q,1_{q^*},σ1_q,…) ≥ c⟨σ⟩_q^{m−1} on q. (If σ is not bounded, use min(σ,h) and let h → ∞.) As r = 2m, the bounds for the norms give
+ ⟨σ⟩_q^{2m}w(q^*) ≤ CN²σ(q), ⟨σ⟩_q^{2(m−1)}w(q) ≤ CN²σ(q)^{(m−1)/m}w(q^*)^{1/m},
+that is ⟨σ⟩_q^{2m−1}⟨w⟩_{q^*} ≤ CN² and ⟨σ⟩_q^{(2m−1)(m−1)/m}⟨w⟩_q ≤ CN²⟨w⟩_{q^*}^{1/m}. Together ⟨σ⟩_q^{2m−1}⟨w⟩_q ≤ CN^{2+2/m}. Since K ≥ 1, N ≥ c.
+*Step 2: m ≥ 4.* Theorem 1 with all weights equal to w gives ‖A_{𝒮,m}‖ ≤ C‖M‖²_{L^{2m}(w)}‖D^{(2,3)}‖ ≤ CK^{2/(2m−1)}N, because ‖M‖_{L^r(w)} ≤ C[w]_{A_r}^{1/(r−1)} [Buc].
+*Step 3: m = 2, 3* (the argument holds for all m ≥ 2). Let m_σ = max(1,sup_{Q∈𝒟}σ(Q)^{−1}Σ_{R∈𝒮,R⊂Q}σ(R)), and m_w in the same way. We show
+ (i) ‖A_{𝒮,m}‖ ≤ CK^{1/2}(m_σ^{1/2}+m_w^{1/2}); (ii) m_w ≤ CN; (iii) m_σ ≤ CK^{1/(2m−1)}.
+Then K^{1/2}m_w^{1/2} ≤ CK^{1/2}N^{−1/2}N ≤ CK^{1/2−m/(4(m+1))}N = CK^{(m+2)/(4(m+1))}N, and K^{1/2}m_σ^{1/2} ≤ CK^{m/(2m−1)} ≤ CK^{m/(2m−1)−m/(2(m+1))}N = CK^{3m/(2(2m−1)(m+1))}N by Step 1. The larger exponent is 1/3 for m = 2 and 5/16 for m = 3.
+(iii) With E_R from (S2), |R|^{2m} ≤ C|E_R|^{2m} ≤ Cσ(E_R)^{2m−1}w(R) ≤ CK|R|^{2m}(σ(E_R)/σ(R))^{2m−1}.
+(ii) Let E_R = R∖∪{R′ ∈ 𝒮: R′ ⊊ R}; |R∖E_R| ≤ |R|/8. Let G_R, G_R^♭ be the parts of E_R in the right and in the left quarter of R in the direction e_1; they have measure ≥ |R|/8, and (y_1−y_2)_1 ≥ ℓ(R)/2 for y_1 ∈ G_R, y_2 ∈ G_R^♭. For Q ∈ 𝒟 let v_ε = Σ_{R∈𝒮,R⊂Q}ε_R1_{G_R}, u_ε = Σ_{R∈𝒮,R⊂Q}ε_R1_{G_R^♭}. As in Section 2, D^{(1,2)} has the kernel (y_1−y_2)_1/B, hence 𝔼D^{(1,2)}(v_ε,u_ε,1_Q,…,1_Q) = Σ_{R⊂Q}D^{(1,2)}(1_{G_R},1_{G_R^♭},1_Q,…) ≥ cΣ_{R∈𝒮,R⊂Q}1_R. All functions are bounded by 1_Q; so ‖Σ_{R⊂Q}1_R‖_{L²(w)} ≤ CNw(Q)^{m/r} = CNw(Q)^{1/2}, and Σ_{R⊂Q}w(R) ≤ ‖Σ_{R⊂Q}1_R‖_{L²(w)}w(Q)^{1/2} ≤ CNw(Q).
+(i) By duality and Hölder's inequality for sums, Σ_RΠ_i⟨φ_iσ⟩_R⟨ψw⟩_R|R| ≤ Π_i(Σ_R⟨φ_iσ⟩_R^m⟨ψw⟩_R|R|)^{1/m}, it is enough to bound Σ_R⟨φσ⟩_R^m⟨ψw⟩_R|R| for φ, ψ ≥ 0 by C(𝔱_1+𝔱_2)‖φ‖^m_{L^{2m}(σ)}‖ψ‖_{L²(w)}, where
+ 𝔱_1 = sup_Qσ(Q)^{−1/2}‖Σ_{R⊂Q}⟨σ⟩_R^m1_R‖_{L²(w)}, 𝔱_2 = sup_Qw(Q)^{−1/2}‖Σ_{R⊂Q}⟨σ⟩_R^{m−1}⟨w⟩_R1_R‖_{L²(σ)} (R ∈ 𝒮, Q ∈ 𝒟),
+and to show 𝔱_1² ≤ CKm_σ, 𝔱_2² ≤ CKm_w.
+*Testing.* Let ℱ, π, ⟨·⟩^σ and 𝒢, ϖ, ⟨·⟩^w be the principal cubes of (φ,σ) and (ψ,w) as in 3.4. The cubes with ϖ(R) ⊂ π(R) = F: with ψ_F as in 3.4 their sum is ≤ CΣ_F(⟨φ⟩_F^σ)^m∫(Σ_{R⊂F}⟨σ⟩_R^m1_R)ψ_Fdw ≤ C𝔱_1Σ_F(⟨φ⟩_F^σ)^mσ(F)^{1/2}‖ψ_F‖_{L²(w)} ≤ C𝔱_1‖φ‖^m_{L^{2m}(σ)}‖ψ‖_{L²(w)}. The cubes with π(R) ⊊ ϖ(R) = G: let φ_G = sup{⟨φ⟩_F^σ1_F: F ∈ ℱ, ϖ(F) = G}; then ⟨φσ⟩_R ≤ 2⟨σ⟩_Rφ_G on R, and their sum is ≤ CΣ_G⟨ψ⟩_G^w∫(Σ_{R⊂G}⟨σ⟩_R^{m−1}⟨w⟩_R1_R)φ_G^mdσ ≤ C𝔱_2Σ_G⟨ψ⟩_G^ww(G)^{1/2}‖φ_G‖^m_{L^{2m}(σ)} ≤ C𝔱_2‖ψ‖_{L²(w)}‖φ‖^m_{L^{2m}(σ)}.
+*The testing constants.* For a, b > 0, a+b < 1 and R ∈ 𝒟, Σ_{R′∈𝒮,R′⊂R}⟨w⟩_{R′}^a⟨σ⟩_{R′}^b|R′| ≤ C∫_RM(w1_R)^aM(σ1_R)^bdx ≤ C⟨w⟩_R^a⟨σ⟩_R^b|R| (Hölder and Kolmogorov). Choose ½ < θ < m/(2m−1), a = 1−θ, b = m−θ(2m−1); then a+b = m+1−2mθ < 1. Since ⟨w⟩⟨σ⟩^{2m−1} ≤ K,
+ Σ_{R′⊂R}⟨σ⟩_{R′}^m⟨w⟩_{R′}|R′| ≤ K^θΣ_{R′⊂R}⟨w⟩_{R′}^a⟨σ⟩_{R′}^b|R′| ≤ CK^θ⟨w⟩_R^{1−θ}⟨σ⟩_R^{m−θ(2m−1)}|R|. (5.1)
+Now ‖Σ_Rc_R1_R‖²_{L²(ρ)} ≤ 2Σ_Rc_RΣ_{R′⊂R}c_{R′}ρ(R′). For 𝔱_1 (c_R = ⟨σ⟩_R^m, ρ = w) and for 𝔱_2 (c_R = ⟨σ⟩_R^{m−1}⟨w⟩_R, ρ = σ) the inner sum is the left side of (5.1). So
+ ‖Σ_{R⊂Q}⟨σ⟩_R^m1_R‖²_{L²(w)} ≤ CK^θΣ_{R⊂Q}(⟨w⟩_R⟨σ⟩_R^{2m−1})^{1−θ}⟨σ⟩_R|R| ≤ CKΣ_{R⊂Q}σ(R) ≤ CKm_σσ(Q),
+ ‖Σ_{R⊂Q}⟨σ⟩_R^{m−1}⟨w⟩_R1_R‖²_{L²(σ)} ≤ CK^θΣ_{R⊂Q}(⟨w⟩_R⟨σ⟩_R^{2m−1})^{1−θ}⟨w⟩_R|R| ≤ CKm_ww(Q). ∎
+
+## 6. Two weights: proof of Theorem 4
+
+p = 2, p_2 = … = p_m = ∞. For bounded f_2,…,f_m with bounded support, ‖f_i‖_∞ ≤ 1, and an m-linear Calderón–Zygmund operator T with kernel K(x,y,y_2,…,y_m) let T_v h = T(h,f_2,…,f_m), v = (f_2,…,f_m). T_v is a linear operator with the kernel k_v(x,y) = ∫K(x,y,y_2,…,y_m)Πf_i(y_i)dy_2…dy_m. By [GT] ‖T_v‖_{L²→L²} ≤ C_T. Integrating the size and smoothness estimates of K over y_2,…,y_m we get |k_v(x,y)| ≤ C_T|x−y|^{−n} and the corresponding Hölder (Dini) estimates in x and in y. So the T_v are linear Calderón–Zygmund operators with uniformly bounded constants, and ‖T‖_{σ→w} = sup_v‖T_v‖_{L²(σ)→L²(w)}, h = φσ.
+
+**6.1 (a).** [SL1, Theorem 3(a), (b)]: there are strictly positive, locally bounded σ, w and a 3/8-sparse 𝒮 such that A_𝒮(fσ) ∉ L²(w) for some f ∈ L²(σ), while ‖T‖_{σ→w} ≤ C_n(‖T‖_{CZ}+‖T1‖_*) for every linear Calderón–Zygmund operator T; ‖·‖_* is the norm of L^∞ modulo constants. Apply this to T_v; ‖T_v1‖_* ≤ C_T by assumption.
+*T = R_j^{(1)}:* T_v1 = 0 modulo constants. Indeed for fixed x and y_2,…,y_m the (truncated) kernel (x−y)_j|(x−y,x−y_2,…,x−y_m)|^{−mn−1} is odd in x−y, so the principal value of ∫_{B(x,ρ)}k_v(x,y)dy is 0 for all ρ. For a cube P with centre c and x ∈ P, T_v1(x) = T_v1_{2P}(x)+∫_{(2P)^c}(k_v(x,y)−k_v(c,y))dy = lim_{ρ→∞}[p.v.∫_{B(x,ρ)}k_v(x,y)dy−∫_{B(c,ρ)∖2P}k_v(c,y)dy] = 0, because |B(x,ρ)ΔB(c,ρ)|ρ^{−n} → 0 and 2P is symmetric about c. ∎
+
+**6.2 (b).** Let N ≥ 3 and w_0, 𝒮_N, w(x) = w_0(x_2), 𝒮 be as in 4.3, σ = 1/w, Q_0 = [0,1)ⁿ. We know: ‖(R_1^{(i)})_v‖_{σ→w} ≤ CN^{1/2}2^N (i = 1, 2); all cubes of 𝒮 lie in Q_0, and ∫_{Q_0}(A_𝒮(σ1_{Q_0}))²w ≥ cN²4^Nσ(Q_0) (this is the test function used in [SL1, 8.3]); σ(Q_0)w(Q_0) ≤ [w]_{A_2} ≤ C4^N. Let σ^* = aσ1_{Q_0}, w^* = bw1_{Q_0} with ab = N^{−1}4^{−N}. Norms are monotone in both weights and are multiplied by (ab)^{1/2} if (σ,w) is replaced by (aσ,bw). So ‖(R_1^{(i)})_v‖_{σ^*→w^*} ≤ C, ‖A_𝒮‖_{σ^*→w^*} ≥ cN^{1/2}, and σ^*(Q_0)w^*(Q_0) ≤ C/N. For N ≥ N_0 we can choose a, b such that σ^*(Q_0) ≤ 1 and w^*(Q_0) ≤ 1.
+*Gluing.* Let σ^{(k)}, w^{(k)} be the translates of these weights for N = N_0+k to the cubes β_k = 16^ke_1+Q_0, k ≥ 1. [SL1, Lemma 5] (p = 2) gives τ > 0, bounded, such that for all linear operators T with ‖T‖_{L²→L²} ≤ B and |Th(x)|, |T^*h(x)| ≤ B dist(x,β)^{−n}‖h‖_1 for h supported in a cube β,
+ ‖T‖_{Σσ^{(k)}+τ→Σw^{(k)}+τ} ≤ C(1+sup_k‖T‖_{σ^{(k)}→w^{(k)}}).
+The operators (R_1^{(i)})_v satisfy the assumption with one constant B, and their class is invariant under translations. So R_1^{(1)}, R_1^{(2)} are bounded for the pair (Σσ^{(k)}+τ,Σw^{(k)}+τ) of strictly positive, locally bounded weights. The union 𝒮 of the translated families is 8/3-Carleson, and ‖A_𝒮‖ ≥ c(N_0+k)^{1/2} for every k. ∎
+
+**6.3 (c).** Let N be the larger of the two norms. The proof of (B1), (B2) in 3.1 does not use the relation between the weights; for p_1 = p = 2, q = ∞, h = 1 it gives
+ ‖(Σ_{R∈𝒮}⟨φσ⟩_R²1_R)^{1/2}‖_{L²(w)} ≤ CN‖φ‖_{L²(σ)}, ‖(Σ_{R∈𝒮}⟨ψw⟩_R²1_R)^{1/2}‖_{L²(σ)} ≤ CN‖ψ‖_{L²(w)}. (6.1)
+Let 𝒮 be finite and ½-thin. By the testing theorem for positive dyadic operators ([Tre]; [SL1, (8.2)]) and symmetry it is enough to show ‖Σ_{R∈𝒮,R⊂Q}⟨σ⟩_R1_R‖_{L²(w)} ≤ C(1+log₂(A/a))^{1/2}Nσ(Q)^{1/2} for Q ∈ 𝒟. Use 3.2 with c_R = ⟨σ⟩_R, H = 1+⌈log₂(A/a)⌉. By (3.4) and (6.1), φ = 1_Q, the cubes with g(R) < H give ≤ CH^{1/2}Nσ(Q)^{1/2}. For γ ≥ H and Y_γ = Σ_{g(R)=γ}⟨σ⟩_R1_R, as in 3.3,
+ ∫Y_γ²w ≤ 16Σ_{g(R)=γ}⟨σ⟩_R²w(R) ≤ 16AΣ_{g(R)=γ}σ(R) ≤ 32A2^{−γ}Σ_{R⊂Q}σ(R) ≤ 32(A/a)2^{−γ}Σ_{R⊂Q}⟨σ⟩_R²w(R) ≤ C(A/a)2^{−γ}N²σ(Q),
+the last step by (6.1). The sum of the square roots over γ ≥ H is ≤ CNσ(Q)^{1/2}. ∎
+
+## 7. Bearing on the question, and what stays open
+
+The question of Lerner and Nazarov (Section 14 of [LN]: how much information is lost if operators are replaced by A_{𝒮,m}) has, for m ≥ 2, these answers. (1) For the whole class nothing is lost [SL1]. (2) For individual families the answer depends on the number of functions that carry no weight: with two such functions nothing is lost, for all pairs of weights, already for one operator; with one such function and f_1 weighted the loss is exactly the root of a logarithm in the one-weight case and unbounded for two weights; with none a power is lost, also in the class of multiple weights. (3) If the operators are cancellative in the weighted function (T(1,f_2,…,f_m) bounded), the two-weight loss is unbounded for every m, as in the linear case.
+
+**Open.** (O1) m = 2 and *all* bilinear Riesz transforms R_j^{(i)} (or n = 1): is the root of the logarithm needed? For f, g ≥ 0 let M(f,g) = sup_{Q∋x}⟨f⟩_Q⟨g⟩_Q. It is easy to see that sup_𝒮Σ_{R∈𝒮}⟨f⟩_R⟨g⟩_R|R| ≈ ‖M(f,g)‖_{L¹}, and for p_2 = ∞ the norm ‖T‖_{σ→w} is the supremum of ‖T^{*2}(φσ,ψw)‖_{L¹(dx)} over the unit balls of L^p(σ), L^{p′}(w), T^{*2} the adjoint in the second function. So nothing would be lost, for all pairs of weights, if
+ ‖M(f,g)‖_{L¹(ℝⁿ)} ≤ CΣ_{i,j}‖(R_j^{(i)})^{*2}(f,g)‖_{L¹(ℝⁿ)} for all f, g ≥ 0.
+By Theorem 2(b) this is false if only j = 1 is used and n ≥ 2. (O2) The exact exponent in Theorem 3, and Setting II for all R_j^{(i)} together. (O3) Sharpness of the root in Theorem 2 for p_1 ≠ 2 or p_2 < ∞. (O4) Which finite families of m-linear homogeneous operators have the property of Theorem 1.
+
+## 8. Numerical check (not used)
+
+`code_A/one_slot_check.py` (n = 1, m = 2, p = 2, p_2 = ∞, power weights w = |x|^{−1+ε} and the dual weight, ε = 0.4, 0.2, 0.1): the norm of R^{(2)}(·,v) for v = 1 is 1.45, 1.44, 1.46 (the linear operator does not see the weight), for v = −sgn x it is 14.8, 28.1, 54.8, that is, of the order [w]_{A_2} ≈ 1/ε; for the dual weight 12.0, 21.4, 40.1. This agrees with Theorem 2(a).
+
+## 9. Literature
+
+[SL1] `targets/sparse-information-loss/constructor_A.md`: Theorem 1 (whole class), Theorem 3 (two weights, linear), Theorem 5(b) and Section 8.3 (the weight w_0), Theorem 6 (maximal function), Lemma 5 (gluing). [SL2] `targets/sparse-information-loss-2/constructor_A.md`: Lemma 1 (thinning), Corollary 3 (for R_1, n ≥ 2, the loss in L²(w) is exactly [w]^{1/2}).
+[LN] A. K. Lerner, F. Nazarov, *Intuitive dyadic calculus: the basics*, Expo. Math. 37 (2019), 225–265 (Lemma 6.3; Section 14 for the question). [CR] J. M. Conde-Alonso, G. Rey, Math. Ann. 365 (2016), 1111–1135 (pointwise sparse domination, also m-linear). [GT] L. Grafakos, R. H. Torres, *Multilinear Calderón–Zygmund theory*, Adv. Math. 165 (2002), 124–164. [LOPTT] A. K. Lerner, S. Ombrosi, C. Pérez, R. H. Torres, R. Trujillo-González, Adv. Math. 220 (2009), 1222–1264 (multiple weights). [DLP] W. Damián, A. K. Lerner, C. Pérez, J. Fourier Anal. Appl. 21 (2015), 161–181. [LMS] K. Li, K. Moen, W. Sun, J. Fourier Anal. Appl. 20 (2014), 751–765 (the bound max(1,p_i′/p) for multiple weights; here 1). [HL] T. Hytönen, K. Li, Proc. Amer. Math. Soc. 146 (2018), 2497–2507 (mixed bounds; (i) in 5.2 is of this type, with packing constants). [Buc] S. M. Buckley, Trans. Amer. Math. Soc. 340 (1993), 253–272. [Tre] S. Treil, *A remark on two weight estimates for positive dyadic operators*, Abel Symp. 9, Springer 2015, 185–195. [FS] C. Fefferman, E. M. Stein, Amer. J. Math. 93 (1971), 107–115.
+
+| Statement | Verdict |
+|---|---|
+| Theorem 1 | NEW AS FAR AS WE CAN TELL. We found no paper that bounds m-linear sparse operators by one or finitely many given m-linear operators. Domination of sparse operators by averages of *variable* Calderón–Zygmund operators is in [SL1]; the point here is one fixed convolution type operator and free functions. |
+| Theorem 2(a) | NEW AS FAR AS WE CAN TELL; principal cubes, level sets of averages and random signs are standard tools. |
+| Theorem 2(b) | NEW AS FAR AS WE CAN TELL, a consequence of the example in [SL1]. |
+| Theorem 3 | NEW AS FAR AS WE CAN TELL; the weights are the usual power weights, the bound by K is [LMS]. |
+| Theorem 4 | (a) is a corollary of [SL1, Theorem 3]; (b), (c) NEW AS FAR AS WE CAN TELL. |
+
+Search (22 December 2026, arXiv abstracts and Crossref): "multilinear" with "sparse operators"/"lower bound"/"converse"/"necessary", "bilinear Riesz transforms", "multilinear Riesz transforms", "multilinear Muckenhoupt", "sharp weighted" multilinear, "two-weight" bilinear. No paper on this question was found; the search does not cover full texts.
+
+## 10. The steps an auditor should attack first
+
+1. Section 2: that every term in (2.3) is ≥ 0 for *all* x and all y_1, y_4,…; formula (2.3) (the same signs in v_ε and u_ε); (2.4) for p < 1.
+2. 3.1: (B2), the adjoint D^t, the sign of (y_1−y_2)_1, the dual norms.
+3. 3.3: (3.5)–(3.6), the exponents, the case q = ∞, and the exchange (p_1,p,σ,ν) → (p′,p_1′,ν,σ).
+4. 3.4: ⟨h_F⟩_R = ⟨h⟩_R, (3.8), (3.9), Hölder's inequality over F.
+5. Lemma B: the kernel bound near s⃗ = 0; the partition with one or two dominating frequencies; that for |A| = 1 the output has x′-frequency ≈ 2^k.
+6. Proposition C: (4.3)–(4.5), especially the passage from boxes to intervals (a_I) and the count of the 𝒥_h; the type A = {1,2}.
+7. 4.3: that [SL1, 8.3, Theorem 6] give ‖M‖ ≤ C2^N for w_0 and for 1/w_0, and the lower bound cN2^N for the sparse operator.
+8. Lemma D: (4.6), the blocks 𝒦_b, the uniformity in ε; the fine scales.
+9. 5.2: Step 1 (which operator, which functions), (ii) (supports of G_R, G_R^♭), (5.1) and the exponents.
+10. 6.2: the normalization of the masses and the use of the gluing lemma for all v at once.
+
+## 11. Proposed text for the sheet
+
+```latex
+\begin{theorem}[$m$-linear sparse operators]\label{t:mlin}
+Let $R_1^{(i)}$, $1\le i\le m$, be the $m$-linear Riesz transforms with the kernels $(x-y_i)_1\,|(x-y_1,\dots,x-y_m)|^{-mn-1}$, and let $\mathcal S$ be $\Lambda$-Carleson.
+
+$($a$)$ Let $m\ge3$, $0<p<\infty$, $1<p_2,p_3\le\infty$. For all pairs of weights $\sigma,w$ the norm of $(\varphi,f_2,\dots,f_m)\mapsto\mathcal A_{\mathcal S,m}(\varphi\sigma,f_2,\dots,f_m)$ from $L^{p_1}(\sigma)\times L^{p_2}\times\dots\times L^{p_m}$ to $L^p(w)$ is at most $C$ times the norm of the single operator $R_1^{(3)}-R_1^{(2)}$. Nothing is lost.
+
+$($b$)$ Let $m=2$, $1<p<\infty$, $w\in A_p$, and let $N(w)$ be the larger of the norms of $R_1^{(1)}$, $R_1^{(2)}$ from $L^p(w)\times L^\infty$ to $L^p(w)$. Then $\|\mathcal A_{\mathcal S}\|_{L^p(w)}\le C(\log(e+[w]_{A_p}))^{1/2}N(w)$. For $n\ge2$, $p=2$ the power $\frac12$ of the logarithm is sharp. For two weights the loss is unbounded.
+
+$($c$)$ Let all functions carry the weight: $w\in A_{2m}$, norms $L^{2m}(w)\times\dots\times L^{2m}(w)\to L^2(w)$, $N(w)=\max_i\|R_1^{(i)}\|$. The best $\gamma$ in $\|\mathcal A_{\mathcal S,m}\|\le C[w]_{A_{2m}}^{\gamma}N(w)$ satisfies $\frac1{2(2m-1)}\le\gamma\le\gamma_m$ for $n\ge2$, where $\gamma_2=\frac13$, $\gamma_3=\frac5{16}$, $\gamma_m=\frac2{2m-1}$ for $m\ge4$.
+
+$($d$)$ For every $m\ge1$ there are $\sigma,w$ and $\mathcal S$ such that $\mathcal A_{\mathcal S,m}$ is unbounded from $L^2(\sigma)\times L^\infty\times\dots\times L^\infty$ to $L^2(w)$, but all $m$-linear Calder\'on--Zygmund operators $T$ with $T(1,f_2,\dots,f_m)$ bounded modulo constants by $C\prod\|f_i\|_\infty$ are bounded, for instance all $R_j^{(1)}$.
+\end{theorem}
+
+\noindent So for one weighted function and the operators $R_1^{(i)}$, $n\ge2$, $p=2$, the largest loss is $[w]_{A_2}^{1/2}$ for $m=1$, $(\log[w]_{A_2})^{1/2}$ for $m=2$, and a constant for $m\ge3$.
+
+\medskip\noindent\emph{Ideas of the proof.} \emph{$($a$)$.} The kernel of $D=R_1^{(3)}-R_1^{(2)}$ is $(y_2-y_3)_1\,|(x-y_1,\dots,x-y_m)|^{-mn-1}$; its sign does not depend on $x$ and $y_1$. Take disjoint sets $E_R\subset R$ and $G_R\subset R-2\ell(R)e_1$ of measure at least $c|R|$, independent signs $\varepsilon_R$, and
+$v=\sum\varepsilon_R\langle f_2\rangle_R1_{E_R}$, $u=\sum\varepsilon_R\langle f_3\rangle_R1_{G_R}$. The mean value of $D(\varphi\sigma,v,u,f_4,\dots)$ over the signs is $\sum_R\langle f_2\rangle_R\langle f_3\rangle_RD(\varphi\sigma,1_{E_R},1_{G_R},f_4,\dots)\ge c\,\mathcal A_{\mathcal S,m}(\varphi\sigma,f_2,\dots,f_m)$ at every point, and $|v|\le Mf_2$, $|u|\le CMf_3$.
+\emph{$($b$)$.} One free function gives with random signs the square function $(\sum\langle f\rangle_R^21_R)^{1/2}$ instead of the sum, on $L^p(w)$ and on the dual space. In a level set of the averages the cubes that are contained in more than $C\log[w]_{A_p}$ larger ones are negligible; for the others the Cauchy--Schwarz inequality costs the root of the logarithm. For sharpness let $w$ depend on $x_2$ only.
+At frequency $2^k$ in the other variables the operators are averages at the scale $2^{-k}$ in $x_2$, and a bounded function gives only Carleson sequences in $\ell^2$; then the one-dimensional weight of Theorem~\ref{t:one} is an example. \emph{$($c$)$.} $w^{-1/(2m-1)}=|x_2|^{-1+\varepsilon}$; the norms are $\varepsilon^{-m}$ for the sparse operator and at most $C\varepsilon^{-m+1/2}$ for $R_1^{(i)}$.
+\emph{$($d$)$.} For fixed bounded $f_2,\dots,f_m$ the operator $T(\cdot,f_2,\dots,f_m)$ is linear, and Theorem~\ref{t:two} applies. $\square$
+
+\noindent\emph{Credit.} Multilinear Calder\'on--Zygmund operators: Grafakos and Torres \cite{GT02}; multiple weights: Lerner, Ombrosi, P\'erez, Torres and Trujillo-Gonz\'alez \cite{LOPTT}; the bound $[w]_{A_{2m}}$ in (c) without $N(w)$: Li, Moen and Sun \cite{LMS14}. New as far as we can tell: the theorem.
+\emph{Open:} the exponent in (c); whether the logarithm in (b) is needed for all bilinear Riesz transforms together. The last question has a positive answer to ``nothing is lost'' if $\|\sup_{Q\ni x}\langle f\rangle_Q\langle g\rangle_Q\|_{L^1}\le C\sum_{i,j}\|(R_j^{(i)})^{*2}(f,g)\|_{L^1}$ for all $f,g\ge0$, where $*2$ is the adjoint in the second function.
+
+\bibitem{GT02} L.~Grafakos, R.~H. Torres, \emph{Multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{165} (2002), 124--164; DOI 10.1006/aima.2001.2028.
+\bibitem{LOPTT} A.~K. Lerner, S.~Ombrosi, C.~P\'erez, R.~H. Torres, R.~Trujillo-Gonz\'alez, \emph{New maximal functions and multiple weights for the multilinear Calder\'on--Zygmund theory}, Adv.\ Math.\ \textbf{220} (2009), 1222--1264; DOI 10.1016/j.aim.2008.10.014.
+\bibitem{LMS14} K.~Li, K.~Moen, W.~Sun, \emph{The sharp weighted bound for multilinear maximal functions and Calder\'on--Zygmund operators}, J.\ Fourier Anal.\ Appl.\ \textbf{20} (2014), 751--765; DOI 10.1007/s00041-014-9326-5.
+```

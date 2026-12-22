@@ -1,0 +1,81 @@
+d = 3, gamma = 597/1000, s^2 in [81/400, 1/1]
+   alpha > 0                True  (222 boxes)
+   alpha^2 - |beta|^2 > 0   True  (737 boxes)
+   lam1 >= 0                True  (167 boxes)
+   lam2 >= 0                True  (0 boxes)
+   W + base > 0             True  (613 boxes)
+   trace > 0                True  (62 boxes)
+   determinant > 0          True  (2806 boxes)
+   ==> certificate VERIFIED
+d = 3, gamma = 597/1000, s^2 in [1/10, 81/400]
+   alpha > 0                True  (700 boxes)
+   alpha^2 - |beta|^2 > 0   True  (1888 boxes)
+   lam1 >= 0                True  (55 boxes)
+   lam2 >= 0                True  (1045 boxes)
+   W + base > 0             True  (49 boxes)
+   trace > 0                True  (64 boxes)
+   determinant > 0          True  (469 boxes)
+   ==> certificate VERIFIED
+d = 3, gamma = 597/1000, s^2 in [3/50, 1/10]
+   alpha > 0                True  (1352 boxes)
+   alpha^2 - |beta|^2 > 0   True  (2913 boxes)
+   lam1 >= 0                True  (57 boxes)
+   lam2 >= 0                True  (601 boxes)
+   W + base > 0             True  (17 boxes)
+   trace > 0                True  (55 boxes)
+   determinant > 0          True  (733 boxes)
+   ==> certificate VERIFIED
+d = 3, gamma = 597/1000, s^2 in [1/25, 3/50]
+   alpha > 0                True  (2128 boxes)
+   alpha^2 - |beta|^2 > 0   True  (4555 boxes)
+   lam1 >= 0                True  (537 boxes)
+   lam2 >= 0                True  (435 boxes)
+   W + base > 0             True  (18 boxes)
+   trace > 0                True  (101 boxes)
+   determinant > 0          True  (201 boxes)
+   ==> certificate VERIFIED
+d = 3, gamma = 597/1000, s^2 in [7/250, 1/25]
+   alpha > 0                True  (4077 boxes)
+   alpha^2 - |beta|^2 > 0   True  (8395 boxes)
+   lam1 >= 0                True  (1890 boxes)
+   lam2 >= 0                True  (589 boxes)
+   W + base > 0             True  (16 boxes)
+   trace > 0                True  (170 boxes)
+   determinant > 0          True  (259 boxes)
+   ==> certificate VERIFIED
+d = 3, gamma = 601/1000, s^2 in [0/1, 7/250]
+   alpha > 0                True  (1923 boxes)
+   alpha^2 - |beta|^2 > 0   True  (4135 boxes)
+   lam1 >= 0                True  (1 boxes)
+   lam2 >= 0                True  (157 boxes)
+   W + base > 0             True  (15 boxes)
+   trace > 0                True  (60 boxes)
+   determinant > 0          True  (596 boxes)
+   ==> certificate VERIFIED
+d = 4, gamma = 689/1000, s^2 in [81/400, 1/1]
+   alpha > 0                True  (111 boxes)
+   alpha^2 - |beta|^2 > 0   True  (605 boxes)
+   lam1 >= 0                True  (19 boxes)
+   lam2 >= 0                True  (0 boxes)
+   W + base > 0             True  (9 boxes)
+   trace > 0                True  (9 boxes)
+   determinant > 0          True  (34 boxes)
+   ==> certificate VERIFIED
+d = 4, gamma = 689/1000, s^2 in [1/10, 81/400]
+   alpha > 0                True  (825 boxes)
+   alpha^2 - |beta|^2 > 0   True  (2213 boxes)
+   lam1 >= 0                True  (60 boxes)
+   lam2 >= 0                True  (1321 boxes)
+   W + base > 0             True  (1702 boxes)
+   trace > 0                True  (101 boxes)
+   determinant > 0          True  (3745 boxes)
+   ==> certificate VERIFIED
+d = 4, gamma = 696/1000, s^2 in [0/1, 1/10]
+   alpha > 0                True  (1063 boxes)
+   alpha^2 - |beta|^2 > 0   True  (2781 boxes)
+   lam1 >= 0                True  (1 boxes)
+   lam2 >= 0                True  (532 boxes)
+   W + base > 0             True  (35 boxes)
+   trace > 0                True  (32 boxes)
+   determinant > 0          True  (1112 boxes)
+   ==> certificate VERIFIED

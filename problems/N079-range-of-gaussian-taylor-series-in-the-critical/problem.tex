@@ -1,11 +1,4 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -35,8 +28,10 @@
 random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; English transl.\ St.\ Petersburg Math.\ J.\
 \textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529; DOI 10.1090/S1061-0022-2014-01300-3~\cite{NNS14}, Section~1.3 ``The range
 of random Taylor series in the unit disk'', Question~1.4 (p.~4 of the arXiv v1 PDF) and the remark after it (p.~5).\\
-\textbf{Literature status:} SOLVED (preprint): Nishry--Paquette \cite{NP24}, reading ``decaying regularly'' as critical-regular (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} SOLVED (preprint): yes, $F(\mathbb D)=\C$ almost surely; Nishry and Paquette \cite[Theorem~1.4]{NP24}, if ``decaying regularly'' is read as
+in the precise restatement below (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} found already solved in the literature \cite{NP24}; the proof was read by two readers of this project, by one of them with all estimates. No gap was found, only
+slips that are easily repaired. No result of our own.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -65,8 +60,8 @@ yields that, a.s., $F$ is unbounded in $\mathbb D$.
 \subsection*{Precise restatement}
 \begin{question*}
 Let $a_k=k^{-1/2}(\log(k+1))^{-\beta}\omega(\log(k+1))$ with
-$\beta\in[\frac12,1]$ and $\omega\ge0$ slowly varying at infinity, such that $\sum_ka_k^2<\infty$ and $\sum_ka_k/\sqrt k=\infty$.
-Let $\xi_k$ be i.i.d.\ standard complex Gaussian random variables and $F(z)=\sum_{k\ge0}\xi_ka_kz^k$. Is
+$\beta\in[\frac12,1]$ and $\omega>0$ slowly varying at infinity, $k\ge1$ (the term $k=0$ is a constant shift of $F$), such that $\sum_ka_k^2<\infty$ and $\sum_ka_k/\sqrt k=\infty$.
+Let $\xi_k$ be i.i.d.\ standard complex Gaussian random variables and $F(z)=\sum_{k\ge1}\xi_ka_kz^k$. Is
 $F(\mathbb D)=\C$ almost surely?
 \end{question*}
 \noindent The source does not define ``decaying regularly''. We read it as the critical-regular class of \cite[Definition~1.3]{NP24} used above: Nishry, a co-author of the source and of the question, presents \cite[Theorem~1.4]{NP24} as answering it ``with sufficient regularity'', and in his thesis \cite{Ni13} ``very regular'' coefficients are those given by an asymptotic formula, which is what regular variation formalises. Regular-looking sequences outside this class are listed in Section~\ref{sec:prev} under what remains. The question
@@ -91,15 +86,23 @@ $\mathbb C$?''
   critical-regular; Theorem~1.4 states that every unbounded critical-regular GAF satisfies $F(\mathbb D)=\C$ a.s. Remark~1.5
   works under $\sum_mm^{-2\beta}\omega^2(m)<\infty$ and $\sum_mm^{-\beta}\omega(m)=\infty$; comparing dyadic blocks, these are
   the two conditions in (1.1) for this class. The authors write that this ``answers a long-standing open question of
-  J.-P.~Kahane, with sufficient regularity''. Their method encodes $F$ by blocks
-  $X_k=\sum_{2^{L(k-1)}\le n<2^{Lk}}\zeta_na_nz^n$ as an approximate spatial branching random walk.
-\item \emph{Why SOLVED (preprint).} The answer is in an unrefereed arXiv preprint (v1 28 Mar 2024, v2 23 May 2024) by established
-  researchers, one of whom co-authored the source; it was presented in talks in May and October 2024 and is undisputed. No
-  journal version and no citing work were found (December 2026). Two independent literature checks of the project confirmed the
-  match (\texttt{catalog/recheck/C.md} and \texttt{catalog/recheck/second\_check\_N079.md}). The second check traced the endpoint
-  $\beta=\frac12$: Lemma~4.6 and two displayed asymptotics of \cite{NP24} are stated only for $\beta>\frac12$, but the route the
-  proof takes there (the case $\beta<1$) does not use them; it found only harmless slips. For this class, unboundedness is
-  automatic under (1.1), complex $a_k$ reduce to $|a_k|$ by rotation invariance, and the term $k=0$ is a constant shift.
+  J.-P.~Kahane, with sufficient regularity''.
+\item \emph{Outline of the proof} (in our words). Let $X_k$ be the block of the frequencies $2^{L(k-1)}\le n<2^{Lk}$ on the unit circle; its standard deviation $s_k$ is of order
+  $k^{-\beta}\omega(k)$. On an arc of length $2^{-Lk}$ the first $k$ blocks are almost constant, and the next block takes almost independent values at two suitable points of the
+  arc. So the partial sums behave like a spatial branching random walk.
+  (1)~\emph{Homing.} Let $u$ be a target. In each step choose the one of two angles for which the partial sum moves towards $u$. An exponential supermartingale shows: after $n$ blocks the partial
+  sum is within $s_n^{1-\gamma}$ of $u$ on a whole arc of length $2^{-Ln}$, except on an event of probability at most $C\exp(-c\min\{(\sum_{k\le n}s_k)^2,n^{\gamma/4}\})$.
+  (2)~\emph{Covering.} By a second-moment argument with random angles in this arc, with probability at least $1-n^{-R}$ there is a point close to it at which $F$ is within $n^{-4}$ of $u$ and $|F'|$ is
+  large. By a covering lemma of Landau type \cite[Lemma~3.3]{NP24} the image of $F$ then contains a disc of radius $n^{-1-2\beta-\epsilon}$ about $u$.
+  (3)~\emph{All targets.} For $\beta<1$ this is applied to all points of an $n^{-4}$-net of a unit disc. For $\beta=1$ the sum $\sum_{k\le n}s_k$ can tend to infinity very slowly; then the net is built up along the
+  scales $n=m^j$, with about $2^{2^j}$ points in step $j$, each of which starts from a neighbouring point of the step before.
+\item \emph{Why this counts as solved.} \cite{NP24} is an unrefereed preprint (version~1 of 28~March 2024, version~2 of 23~May 2024) by established
+  researchers; A.~Nishry is a co-author of the source. The result was presented in talks in May and October 2024. No journal version, no objection and no citing work
+  were found (December 2026). Two readers of this project read the proof of Theorem~1.4: one with all estimates (\texttt{catalog/recheck/deep\_check\_N079\_A.md}), the other
+  without redoing every constant (\texttt{catalog/recheck/second\_check\_N079.md}). Both found it correct. The first report also lists slips in print, with repairs; for example, the
+  right-hand side of display~(24) has to be $2(s_{m^j})^{1-\gamma}$, and this changes only a constant. At the endpoint $\beta=\frac12$ Lemma~4.6 is not available, and the asymptotics in (16) and (21) are not
+  correct as stated, but the proof does not need them there. For the class of the restatement $F$ is automatically unbounded under (1.1), and complex $a_k$ reduce to $|a_k|$ by rotation
+  invariance. The status should be revisited if a critique appears.
 \item \emph{What remains:} regular-looking sequences outside the critical-regular class, for example
   $a_k=k^{-1/2}(\log k)^{-3/4}(2+\sin\log\log k)$, $k\ge3$ (eventually decreasing, satisfies (1.1), within a factor~$3$ of a
   critical-regular sequence, but $2+\sin\log x$ is not slowly varying); irregular coefficient sequences (Kahane's general dichotomy); and the Rademacher analogue
@@ -109,7 +112,7 @@ $\mathbb C$?''
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+No result of our own. The problem was found already solved in the literature \cite{NP24}; the contribution of this project is the two readings of the proof.
 
 \begin{thebibliography}{99}
 \bibitem{JO83} M.~Jacob and A.~C.~Offord, \emph{The distribution of the values of a random power series in the unit disk},

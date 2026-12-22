@@ -48,4 +48,4 @@ for i in range(1201):
     for k in range(121):
         lq=0. if k==0 else 1e-6*1e21**(k/120); lqs=min(lq,ln); Q=1+lqs; Y=1+ln/Q; p=max(1-math.exp(-lq),1e-12); lY=math.log(Y); D=ln*Y*Y
         ra=max(ra,Y**(t+.001)*(Q+lY)/D); rb=max(rb,Y**2.001*(Q+lY)/D); rc=max(rc,(ln+math.log(1/p))*p/ln)
-kap=3-t-.001; print(f'6. terms of (4.22) divided by (log n)Y^2/p, n up to exp(1e15), all q: (1+R)E_h {ra:.2f} (bound 2+2/(e*kappa)={2+2/(math.e*kap):.1f}), (1+R)4^hA_0 {rb:.3f}, k log(n/p) {rc:.3f}')
+kap=3-t-.001; print(f'6. terms of (4.22) divided by (log n)Y^2/p, n up to exp(1e15), all q: (1+R)E_h {ra:.2f} (<= (2+1/log 2)(1+1/(e*kappa)) = {(2+1/math.log(2))*(1+1/(math.e*kap)):.1f}), (1+R)4^hA_0 {rb:.3f}, k log(n/p) {rc:.3f}')

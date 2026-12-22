@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+N210, second attack. Main proof complete and re-read once as a hostile referee: 07:42 PT, 22 December 2026.
+Claim A: d = 2, finite law with P(max) < p_c^site(Z^2): P(N_n <= 2^{delta n}) <= e^{-delta n} for all large n (N_n = number of maximal self-avoiding paths with n sites). First laws with the full exponential count; includes the fair coin.
+Claim A': same laws; except with probability e^{-delta n}, every maximal path can be changed (same length, same weight) in at least delta n disjoint squares of fixed size.
+Claim B: deterministic re-linking lemma in the plane (Lemma 5.1; finite check of 282 800 corner cases by code_A/corner_routing.py; random test of the whole construction by code_A/relink_test.py).
+Claim C: the same theorem in Z^d, d >= 3, under one deterministic hypothesis (R_d) (re-linking in a cube). Conditional.
+Not covered: P(max) >= p_c^site (statement (Sat)).
+md5 of constructor_A.md: 5247ef067cedffb23f909ff2fe669e4f

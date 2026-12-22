@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+K = [[0, 6, 5, -11], [-255, 0, 220, 35], [-420, 444, 0, -24], [675, -450, -225, 0]]
+row sums [0, 0, 0, 0] column sums [0, 0, 0, 0]
+S = -462
+rank of the derivative of (row sums, column sums): 7

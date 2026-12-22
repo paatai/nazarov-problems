@@ -2,55 +2,135 @@ Curated by Paata Ivanisvili
 
 # AUDIT — target `boltzmann-shock-profiles` (N183: shock profiles at every Mach number; 22 December 2026, PT)
 
-## Files
+**Result: the existence question of N183 is solved.** The Boltzmann equation ξ∂ₓf = Q(f,f) of hard spheres has a shock profile at every Mach number > 1; the profile is smooth in (x,v), has Gaussian tails and converges exponentially with all derivatives. Existence at every Mach number also for |v−v_*|^γ b(cosθ), 0 ≤ γ ≤ 1, b ≥ 0 bounded, b not zero a.e. This file covers the parts A (BGK model, finite systems) and 2–5 of this folder and the second folder `targets/boltzmann-shock-profiles-2/`, whose results are used in part 5.
+
+## Files (md5)
+
+| file | audited version | with "Errata after the audit" |
+|---|---|---|
+| `constructor_A.md` (BGK, finite systems) | b511e44d9949eb1b91339e7752fcdb05 | 64828a200904bbf791d64a00c727ae0e |
+| `constructor_A2.md` (part 2: hard spheres, existence) | c901abeb73a17991e7e731b71d69dcaa | cfbce4b7cc152f64c2ed17209ba4254c |
+| `constructor_A3.md` (part 3: cut-off hard potentials, Maxwell molecules) | 7f5aa000f9332ac1f1e448bb27e1e33e | 3f89320e316f4e086b8511000e00ca0e |
+| `constructor_A4.md` (part 4: density, strong convergence) | 7f2f00c56f6e506a2bceca98f9e74e59 | 36d89fcf06254f335fdc2baf06c2f3cd |
+| `constructor_A5.md` (part 5: smoothness, exponential rate) | a647a4b5f42e72ae7c30cf7bf1473820 | 5c3d53c6babda92bb02176d4b6f75529 |
+| `../boltzmann-shock-profiles-2/constructor_A.md` (second proof; Gaussian tails) | 6b3b9005842b86e9eec846691e6308a6 | 4a82449eecad89f3768375c382912ed0 |
 
 | file | md5 |
 |---|---|
-| `constructor_A.md`, audited version (04:00 PT) | b511e44d9949eb1b91339e7752fcdb05 |
-| `constructor_A.md`, with the section "Errata after the audit" | 64828a200904bbf791d64a00c727ae0e |
 | `audit_hostile_A.md` | 7ea836831363eebb466f2b888bb5d39f |
-| `blind_statements_A.md` | 3a7bcda908002a5618bc4d324437f3c7 |
-| `blind_hints_A.md` (not opened by the blind reconstruction, not needed) | 7668552b281d73a9af1a2b5c9223177f |
+| `audit_hostile_A2.md` | 384460dcd867750ce32aa8b07576b3e8 |
+| `audit_hostile_B2.md` | 24fba681dd878d62ffc2f6399afff927 |
+| `audit_hostile_A3.md` | fd00307084daadffd698832be874fea7 |
+| `audit_hostile_A4.md` | 1abe88ff5d865441368d6e733da6fba0 |
+| `audit_hostile_A5.md` | 0db9a693c80ef0bd43c2e91aa77843e4 |
+| `../boltzmann-shock-profiles-2/audit_hostile_A.md` | 53251ff1807eb81f8f2ae6fcd9750612 |
+| `blind_statements_A.md`, `_A2`, `_A3`, `_A4`, `_A5` | 3a7bcda908002a5618bc4d324437f3c7, c364fdaca58e62d7a8b304ddf9fa529f, af3d55f7cade1cd5eb06f9bafbdfeb57, 21eec9d856b118d2d527a49a0eac4498, ec0b35a964eb238c9fb98bf179e918e1 |
+| `../boltzmann-shock-profiles-2/blind_statements_A.md` | 71662f47c9f2f824bc5416cbae4ce222 |
+| `blind_hints_A.md`, `blind_hints_A2.md` (not opened by the blind reconstructions listed below) | 7668552b281d73a9af1a2b5c9223177f, f9239c1ac03929c0d2f627d18bc1e5aa |
 | `blind_reconstruction_A.md` | c8678e6638b5522f4fbabbc526375a02 |
+| `blind_reconstruction_A3.md` | 939e946c9ad95563a250df9e2744817f |
+| `blind_reconstruction_A4.md` | 01d99bccbec72d1d37024a6fbb21e623 |
+| `blind_reconstruction_A5.md` | aaadf5a3c9906c159165e032856d2648 |
+| `../boltzmann-shock-profiles-2/blind_reconstruction_A.md` (state 07:27 PT; its Section 7, numerical checks, was still empty) | 42d3f073b0d4ba517e970cd54aaa75c3 |
+| `literature_A2.md` | 23a7a881d77b6cde378b843676f0bfda |
 
-`code_A/`, `code_audit_A/`, `code_blind_A/` are evidence only; no proof uses a computation. `SKETCH.md` contains the first plan.
+The folders `code_*` are evidence only; no proof uses a computation. `SKETCH.md` and `MAIN_READY*.txt` contain plans and announcements.
 
 ## Claims
 
-- **Theorem 1 (BGK model).** The equation ξ∂_x f = ν(ρ,u,T)(M[f] − f) on ℝ × ℝ^d, d ≥ 1, ν > 0 continuous, has for every Mach number > 1 a positive shock profile between the two Maxwellians with the same fluxes; Gaussian bounds; entropy flux nonincreasing; ρ ≥ ρ_−u_−/a, 0 < u ≤ a, T ≤ a²/4 with a = u_− + T_−/u_−; f ∈ C^∞ if ν is constant.
+*Part A.*
+- **Theorem 1 (BGK model).** ξ∂ₓf = ν(ρ,u,T)(M[f] − f) on ℝ × ℝ^d, d ≥ 1, ν > 0 continuous, has for every Mach number > 1 a positive shock profile between the two Maxwellians with the same fluxes; Gaussian bounds; entropy flux nonincreasing; ρ ≥ ρ₋u₋/a, 0 < u ≤ a, T ≤ a²/4 with a = u₋ + T₋/u₋; f ∈ C^∞ if ν is constant.
 - **Theorem 2 (finite systems).** ξ_k f_k′ = N_k(f), quasi-positive, with conserved fluxes in a bounded polytope and a Lyapunov function: every hyperbolic rest point is joined to another rest point.
-- **Theorem 3.** Discrete velocities with BGK term: shock profile for every admissible flux J with exactly two Maxwellians, one of them nondegenerate.
-- **Theorem 4.** The same for the discrete Boltzmann equation, if no boundary equilibrium with flux J has an entropy flux between those of the two Maxwellians (condition (E)); a sufficient condition for (E) for all J outside finitely many hyperplanes.
+- **Theorem 3.** Discrete velocities with BGK term: shock profile for every admissible flux J with exactly two Maxwellians, one of them nondegenerate. **Theorem 4.** The same for the discrete Boltzmann equation, if no boundary equilibrium with flux J has an entropy flux between those of the two Maxwellians (condition (E)).
+
+*The Boltzmann equation.* M_± are Maxwellians with the jump conditions, u₋ > 0, u₋² > (5/3)T₋; j, P, E are the fluxes of mass, momentum, energy; a = P/j = u₋ + T₋/u₋.
+- **Part 2, Theorem 5 (hard spheres).** Mild solution f, f > 0 a.e., axisymmetric, such that (a) the fluxes are (j,P,E) for a.e. x; (b) ∫|v|²f ≤ C₀P for a.e. x with an absolute C₀, j²/P ≤ ρ < ∞ a.e., ρ ∈ L¹_loc, finite total entropy production; (c) f(x,·) → M_± weakly on {ξ ≠ 0} and in L¹(ℝ³) in measure with respect to x.
+- **Part 3, Theorem 7 (kernels |v−v_*|^γ b(cosθ), 0 ≤ γ ≤ 1, b ≥ 0 bounded, measurable, not zero a.e.).** The same with, instead of the first bound in (b): ∫_{λ≤|v|<4λ}|v|²f ≤ C₀P for all λ > 0, ∫|v|²f ≤ C₀(P/j)²ρ, ∫|v|^p f ≤ C_p for all p > 2, C₀ = C₀(γ,b).
+- **Part 4, Theorem 6 (hard spheres).** ρ bounded; x ↦ f(x,·) uniformly continuous with values in L¹((1+|v|²)dv), f(x,·) → M_± in this space; ∫∫f|log f| locally finite in x; equation in the mild sense and in the sense of distributions on ℝ×ℝ³. This is entry 378 of "AIM — Open Applied Problems" (= OP-00577).
+- **Second folder, Theorems 5–7 (hard spheres).** Another existence proof (lattice in (ξ,|v|²) with exact collisions); (d) ∫|v|^s f ≤ C_sPa^{s−2}, s ≥ 2; (e) ∫_Iρ ≤ C(1+|I|), ∫ρlog₊(ρ/R₁) ≤ C; (g) ∫(e^{b₀|v|²}−1)f ≤ Cj²/P, b₀ = c₄/a², c₄ and C absolute; (h) ρ ≤ R₂, bounded marginal in ξ, ν(f) ≥ c(1+|v|); (i) f ∈ C^{1/2}(ℝ;L¹), convergence with weight e^{b|v|²}, b < b₀; (j) local entropy.
+- **Part 5, Theorem 8 (hard spheres).** f ∈ C^∞(ℝ×ℝ³), and for every b < b₀ there is δ > 0 with |∂ₓ^i∂_v^β(f−M_±)| ≤ C_{i,β,b}e^{−δ|x|−b|v|²} for ±x ≥ 0 and all i, β.
 
 ## Checks
 
-| Check | Time (PT) | Verdict |
+| Part | Check | Time (PT) | Verdict |
+|---|---|---|---|
+| A | hostile audit A | 04:00–04:55 | Theorems 1–4 VALID, every step derived again; F1–F6, text only |
+| A | blind reconstruction A, level 1 (statements only) | 03:59–04:45 | Theorems 1–4 VALID, own complete proofs |
+| 2 | hostile audit A2 | 05:07–05:38 | Theorem 5 VALID; W1–W5, wording only |
+| 2 | hostile audit B2 | 05:08–05:35 | Theorem 5 VALID; F1–F3 (sense of convergence, open points, reference in Lemma 6.4) |
+| 2 | blind reconstruction, level 1: complete proof in `blind_reconstruction_A3.md`, Section 12.2 (case γ = 1, b ≡ 1 of its Sections 1–11, with Lemma 13 for the energy) | 05:38–06:35 | Theorem 5, S1, S2 VALID |
+| 3 | hostile audit A3 | 05:38–06:19 | Theorem 7 VALID; W1–W5, wording only |
+| 3 | blind reconstruction A3, level 1 | 05:38–06:35 | Theorem 7 VALID, own complete proof |
+| 4 | hostile audit A4 | 05:39–05:58 | Theorem 6 VALID; W1–W5, wording only |
+| 4 | blind reconstruction A4, level 1 | 05:38–06:32 | Lemmas 1–5 and Theorem 6 proved under the hypotheses (T1)–(T6); compared with part 2 below |
+| 5 | hostile audit A5 | 06:26–06:43 | Theorem 8 VALID, conditional on (g); F1, F2 (small additions), W1–W4 |
+| 5 | blind reconstruction A5, level 1 | 06:27–06:54 | Theorem 8 VALID, other proofs of all steps |
+| second folder | hostile audit A | 06:59–07:09 | Theorems 5–7, Lemma S VALID; F1 (one sentence in a remark), W1, W2 |
+| second folder | blind reconstruction A, level 1 | 06:59–07:27 | Theorems 6, 7 and Proposition A PROVED, partly for every solution of Theorem 5 |
+| second folder | paper audits 1 and 2 of draft 1 of `paper/boltzmann-shock-profiles` (same existence proof) | until 06:50 | proofs complete and correct as printed |
+
+The condition in the audit of part 5 is removed: (g) has passed an audit and a blind reconstruction. Two more blind reconstructions of part 2 (level 1) were not finished when this record was written. `blind_reconstruction_B2.md`, first version of 07:44 PT (md5 e069dd0650da7e3c59ce82e02d9186bf): S1, S2, the truncated existence and Theorem 5 are called VALID, with a route of its own (lattice in the variables (ξ,|v_⊥|²), Conley index by raising E, limit); this version is an outline, the detailed proofs are being written. `blind_reconstruction_A2.md` did not exist at 07:45 PT. This record does not count them as checks and does not depend on them.
+
+**The two proofs of Theorem 1 (part A).** Both pass from finite systems (Theorem 2) to continuous velocities and use the maximum principle for the transverse temperature. The bound for the density is different: `constructor_A.md` excludes a dense layer by the entropy production per particle; `blind_reconstruction_A.md` replaces ξ by ξ + σ sgn ξ and uses the identity ∫ξ f log f = ∫ξMℓ(f/M) + α·J.
+
+## The hypotheses (T1)–(T6) of `blind_reconstruction_A4.md`, compared with part 2
+
+I am the recorder and the author of the audits A2 and A4. I compared Section 2 of `blind_reconstruction_A4.md` with `constructor_A2.md` line by line (07:27–07:45 PT).
+
+| Hypothesis | Text of part 2 | Result |
 |---|---|---|
-| Hostile audit A (bc-2f4ea7e2) | 04:00–04:55 | Theorems 1–4 VALID, every step derived again; six fixes F1–F6, text only |
-| Blind reconstruction A, level 1: statements only (bc-fa77bd0e) | 03:59–04:45 | Theorems 1–4 VALID, own complete proofs, no correction |
-| Reading of the second proof by the recorder (= author of the hostile audit), after his verdict was saved | 04:56–05:02 | no gap |
+| (T1) V_n = {\|v\| ≤ n, \|ξ\| ≥ 1/n}; collisions are kept iff v, v_*, v′, v_*′ ∈ V_n; ξ∂_s f = ρ⁻¹Q_n(f,f), f ∈ C¹(ℝ;L¹(V_n)) | 3.3: the same V_n and the same cut-off, b_n = \|v−v_*\|·1{v,v_*,v′,v_*′ ∈ V_n}; (3.7) there is (2.1) of the blind, with τ = x₀. But (E_n) contains in addition the relaxation term κ_n(M_n[f] − f), κ_n = n^{−10}. Regular orbits are Lipschitz in s with values in L^{5/2}(V_n); the right side is continuous in L¹(V_n) and \|ξ\| ≥ 1/n, so f ∈ C¹(ℝ;L¹(V_n)) | **not identical**: one additional term, treated below |
+| (T2) symmetry; f_n → M^n_± in L¹(V_n) | Proposition 7.1: axisymmetric; limits in L²(V_n), V_n bounded | holds |
+| (T3) constant fluxes that converge to (j,P,E) | 3.3: the fluxes are equal to J = (j,P,E) for every n | holds |
+| (T4) ∫D_n ds ≤ H(J) for the collision part | Proposition 7.1 with H = h(M₋) − h(M₊) + 1; the D_n of part 2 is the collision part plus the nonnegative term with κ_n | holds |
+| (T5) ∫\|v\|²f_n dv ≤ C₀P for all s and n ≥ n₀(J) | **Lemma 4.1, word for word**: for every regular orbit of (E_n), n ≥ n₀(J), C₀ absolute | holds |
+| (T6) f is the limit of f_{n_k}(s_k + ·) at least in the sense of distributions on ℝ × {ξ ≠ 0}, and has (a)–(c) of Theorem 5 | 8.3 (narrow convergence for a.e. s; masses on {\|ξ\| ≥ r} are at most P/r²) and Theorem 5 | holds |
 
-**The two proofs of Theorem 1.** Both pass from finite systems (Theorem 2) to continuous velocities, and both use the maximum principle for the transverse temperature. The bound for the density is different.
-1. `constructor_A.md`: discrete Gaussians with exact moments. The flux of energy relative to the mean velocity is ≥ c_0 > 0, so ρT ≥ c and M ≤ Cρ^{3/2}. If R = sup ρ is large, then ρ ≥ cR on an interval of length cR^{−1/2}, and the entropy production per particle at some point there is ≤ CR^{−1/2}. So the gas is close to a cold Maxwellian at this point, which cannot carry the energy flux.
-2. `blind_reconstruction_A.md`: ξ is replaced by ξ + σ sgn ξ. The identity ∫ξ f log f = ∫ξMℓ(f/M) + α·J shows that ∫_Y (1/T) dx ≤ C(√L + |Y|L) for every set Y, L = log(2 + sup ρT^{−1/2}). Near a point where ρT^{−1/2} is almost maximal there is a cold set of length ≥ c√T. Together this bounds sup ρT^{−1/2}.
+*The relaxation term in the blind proof.* With κ = κ_n = n^{−10} the gain becomes G_n + κM_n and the loss rate α_n + κ. We have ∫M_n dv = ρ_n ≤ n²P, ∫|v|²M_n dv = m₂ ≤ C₀P and |v| ≤ n on V_n. I went through all places where the equation is used.
+- *2.1–2.3, 3.1, 3.3, 4.3:* pure statements on the kernel, the entropy production or the fluxes; unchanged (the lower bounds of the loss rate only improve).
+- *2.4 (tails):* κ∫|v|^q(M_n + f_n)dv ≤ 2κn^{q−2}m₂ ≤ Cn^{q−12}P in the inequalities for y′ and z′. So (2.4) holds for 2 < q ≤ 12. The proof of Theorem 6 uses q = 5/2 and q = 3. (The stronger remark "moments of every order" needs a smaller κ_n, for example e^{−n} as in part 3.)
+- *2.5:* one more term ≤ 2κρ_n/r ≤ 2n^{−8}P/r. *3.2:* in (3.2) the additional gain is ≥ 0 and is dropped, κ ≤ 1 goes into C_J.
+- *4.1, 4.2 (density):* with α_n ≥ c₁/X_n, X_n = sup ρ_n, the term κM_n adds to ρ_n(s) at most Cκ(log n)X_n²/c₁ ≤ C(log n)n^{−8}(P/c₁)X_n, which is absorbed for n ≥ n₁(J).
+- *4.4:* at most Cκ(log n)sup_s∫|v|^{p−1}M_n dv → 0 for p = 7/2. *4.5:* the first estimate is trivial for r < 1/n, and for r ≥ 1/n the additional term is ≤ Cκ log n ≤ r; the third one gets the term 2κρ_n.
+- *4.6 (uniform integrability):* for n ≥ n₁(J) M_n[f_n(s,·)] ≤ C_J on V_n. (By Lemmas 4, 5 the moments of f_n(s,·) stay in a compact set, and a limit cannot be a Dirac mass since Ej > P²; so the parameters of M_n stay in a compact set.) With α_n ≥ α₀ the relaxation term contributes at most κC_J/α₀ pointwise. The estimates keep their form.
+- *5.1:* κ(M_n − f_n) → 0 in L¹(dv), uniformly in s; so (5.2) and (5.3) are unchanged.
 
-**Fixes.** F1–F6 are listed in "Errata after the audit" at the end of `constructor_A.md` (F7, the credit for Vasseur 2001, was found later and stands only here and on the sheet): the proof of Theorem 1(b) (direct computation for f instead of the reduced entropy), one hypothesis in the last sentence of Theorem 3, two words in the header, credit for models with few velocities, wording for the sheet, N integer. No step of a proof changes. The sheet uses the corrected wording.
+**Conclusion:** the blind proof of Theorem 6 applies to the truncated equations of part 2 as they are written, with κ_n = n^{−10}. Theorem 6 has passed both checks.
+
+## Statements for every solution
+
+`blind_reconstruction_A.md` of the second folder proves more than was asked. Let f be **any** mild solution for hard spheres with (a)–(c) of Theorem 5 (axisymmetric; fluxes (j,P,E) and ∫|v|²f ≤ C₀P for a.e. x; ρ ∈ L¹_loc; finite total entropy production; convergence (c)).
+1. Without further hypothesis: (d) and (g) for all x with constants of the same kind; ν(f)(x,v) ≥ c(1+|v|) for a.e. x and all v, c = c(j,P,E) > 0; (e), where C₁ depends also on the total entropy production; (f), which is trivial, since E ≤ ∫|v|³f.
+2. If ρ ∈ L²_loc(ℝ), equivalently if ρ is bounded: all of (d)–(j) with constants that depend only on (j,P,E) (and absolute ones where stated); the total entropy production is at most ∫ξM₋log M₋ − ∫ξM₊log M₊. The solutions constructed in part 2 and in the second folder have bounded density. Whether every solution has it is not known.
+3. In case 2 the hypotheses (1.1), (1.2) of part 5 hold, so Theorem 8 holds for f (audit A5, W2; the blind reconstruction A5 also starts from these hypotheses only).
+
+*Status of 1 and 2.* One proof (the blind reconstruction), no separate hostile audit. I read its Sections 1–6 line by line as second reader (07:31–07:45 PT) and derived every estimate again, in particular 1.2(iii), 1.3, 1.4; the concave weights in 3.1; (3.2)–(3.7) and the argument with D ≥ 0 at both ends; 3.4; the recursion (4.1), (4.2) and the induction; 5.2, 5.3; the open set {ρ > K} in 6.1; 6.5. I found no gap. Numerical tests of (3.2), (3.5), (3.6) with random pairs, evidence only: `../boltzmann-shock-profiles-2/code_record/` (no violation; the constant in (3.6) is about 3). The sheet says that this theorem has one proof and one reader. (Remark, mine, not on the sheet: it is enough to assume that ∫|v|²f is bounded in x; Section 2 there then gives the bound C₀P with an absolute C₀.)
+
+## Fixes
+
+All fixes concern wording, references or one-line additions; no step of a proof changes. They are listed in the sections "Errata after the audit" at the end of the constructor files: A: F1–F6 (F7, the credit for Vasseur 2001, stands only here and on the sheet). A2: sense of the convergence, "f > 0 almost everywhere", reference and short proof for the equality case of the H-theorem, open points, credits (Krook, Cercignani, Arkeryd 2004, Erbar, Mischler–Wennberg). A3: scope of the kernels (bounded b, product form), sense of the convergence, open points. A4: quotation, Remark 2, constants. A5: F1 (case β = 0 in Proposition 6.2), F2 (polynomial weights), condition removed. Second folder: F1 (equation on ℝ×ℝ³ in the sense of distributions). The sheet uses the corrected wording.
+
+## Relation to the question
+
+- *Source* (F. Nazarov, K. Zumbrun, arXiv:2203.14862, §4 and §5; read again at 07:29 PT): the equation is ξ₁f_z = Q(f,f) "with hard-sphere collision operator Q"; "[t]he global problem of existence and structure of large-amplitude Boltzmann shocks […] is one of the fundamental open problems in Boltzmann theory"; "[e]xistence of large Boltzmann shocks […] is a major open problem". Existence is answered completely. "Structure" is not a precise question there; Theorems 6 and 8 answer a part of it.
+- *Sheet:* "hard spheres, or more generally hard cutoff potentials". Covered: product kernels with bounded b. Not covered: b only integrable, kernels that are not products.
+- *A sentence of the source that is restricted:* "the tail of any (small- or large-amplitude) Boltzmann shock or boundary layer is C^∞ and lies in the H¹ stable manifold constructed in [8]". The theorems behind it are for solutions that are small in L²(M_±^{−1}dv). For T₊ > 2T₋ (Mach number > √((9+4√6)/5) ≈ 1.939) the profile is not in L²(M₋^{−1}dv) at any x (supplement S2 of `audit_hostile_A4.md`; checked by both paper audits as Proposition 11.1 of draft 1). So the upstream tail does not lie in that manifold; it is smooth and decays exponentially by Theorem 8.
 
 ## Known and new
 
-*Known:* weak shocks for the Boltzmann equation (Caflisch–Nicolaenko 1982, Liu–Yu 2004, Métivier–Zumbrun 2009, Pogan–Zumbrun 2018, and others), for general discrete velocity models (Bose–Illner–Ukai 1998, Bernhoff–Bobylev 2007) and for the BGK model of gas dynamics (Cuesta–Hittmeir–Schmeiser 2009, Section 4). Every amplitude: some models with few velocities (Broadwell 1964, Gatignol 1975, Caflisch 1979), kinetic models of scalar conservation laws (Golse 1998, Cuesta–Schmeiser 2007), and one system: a time-discrete kinetic scheme for isentropic gas dynamics with γ = 3 (Vasseur, SIAM J. Numer. Anal. 38 (2001) 1886–1901; found by the search in `literature_A2.md`, abstract and introduction read by the recorder; also there: bounded problems, compactness, solutions without entropy production are constant). The review of Cuesta, Hittmeir and Schmeiser says: "For systems of nonlinear conservation laws only results for small amplitude shock waves are available." Takahashi and Sakurai (2009) write that the existence problem is open for the Boltzmann equation and that "even for any approximated equation, e.g., BGK model, no satisfactory answer has obtained". Conley index for a kinetic model with four velocities: Kaźmierczak–Piechór 2000, 2002.
-*New as far as we can tell:* Theorem 1 for strong shocks; Theorems 3 and 4 for general models at every amplitude. Theorem 2: the index argument is standard; the computation of the exit set by visibility from the point (g_k/ξ_k) was not found. Searches: Section 5 of the audit, Section 10 of the blind reconstruction.
+*Known:* weak shocks for the Boltzmann equation (Nicolaenko–Thurber 1975, Caflisch–Nicolaenko 1982, Liu–Yu 2004, 2013, Métivier–Zumbrun 2009, Pogan–Zumbrun 2018, and for other kernels Wynter 2024, Duan–Li–Zhang 2026, Albritton–Bedrossian–Novack 2026), for general discrete velocity models (Bose–Illner–Ukai 1998, Bernhoff–Bobylev 2007) and for the BGK model (Cuesta–Hittmeir–Schmeiser 2009). Every amplitude: some models with few velocities (Broadwell 1964, Gatignol 1975, Caflisch 1979), kinetic models of scalar conservation laws (Golse 1998, Cuesta–Schmeiser 2007), one time-discrete kinetic scheme for isentropic gas dynamics with γ = 3 (Vasseur 2001). Large data on bounded intervals: Arkeryd–Cercignani–Illner 1991, Arkeryd–Nouri 1995–2000.
 
-## Relation to N183, and what stays open
+*Known tools:* the variable s (Krook 1955; Cercignani 1998; Arkeryd–Nouri 2000) and compactness from the entropy production (Arkeryd–Nouri 1995, 2000); the alternative "density or Dirac mass" is stated in words by Arkeryd 2004, parts of its proof are in Mischler–Wennberg 1999 and Erbar 2024; Povzner's inequality (Povzner, Desvillettes, Wennberg, Mischler–Wennberg) and the summation of moments (Bobylev 1997, Bobylev–Gamba–Panferov 2004); smoothing of the gain term (Lions 1994, Wennberg 1994, Bouchut–Desvillettes 1998); linearized operator (Hilbert, Grad 1963), splitting L = A + (L−A) (Mouhot, Gualdani–Mischler–Mouhot 2017); equality case of the H-theorem (Carleman, Arkeryd, Cercignani–Illner–Pulvirenti); index arguments (Ważewski, Conley; Kaźmierczak–Piechór 2000, 2002 for a model with four velocities).
 
-The sheet asks for the *Boltzmann* equation (hard spheres, hard cutoff potentials) at every Mach number, and for the structure of the profiles. Part A does **not** answer this. Recorded as partial progress, because the BGK model has the same conservation laws, Maxwellians, jump conditions and an H-theorem, and because Theorem 4 contains finite models with the Boltzmann collision term. The words "for the BGK model" must not be dropped in short descriptions.
+*New as far as we can tell:* Theorems 1, 3, 4 of part A for strong shocks; Theorems 5, 6, 7 and 8 and the theorem for every solution. Not found: the energy bound ∫|v|²f ≤ C∫ξ²f at every x (reservation: Cercignani, Comm. Math. Phys. 197 (1998), could not be opened), the bounds shell by shell for γ < 1, the convergence proof without L²(M^{−1}dv). Searches: `literature_A2.md` (05:08–06:00 PT) and the literature sections of the audits.
 
-Open: existence for the Boltzmann collision operator with continuous velocities (missing: bounds for the transverse energy and for the density of slow particles in terms of the fluxes and the entropy production); uniqueness, monotonicity and stability of the BGK profiles; collision frequencies that depend on v; necessity of (E).
+## What stays open
 
-## Scope of this record
+Hard spheres: uniqueness up to translation, monotonicity, temperature overshoot, width, stability, values for the rate, infinite Mach number; whether ρ ∈ L²_loc for every solution; whether for weak shocks the profile is that of Caflisch–Nicolaenko. Kernels of part 3 with γ < 1 (and γ = 1 with b not constant): uniform bound of ρ, strong convergence for every x, Gaussian tails, smoothness, rates. Not covered at all: unbounded b, kernels that are not products, no cut-off, soft potentials, Landau equation. BGK: uniqueness, monotonicity, stability, collision frequencies that depend on v, necessity of (E).
 
-This record covers `constructor_A.md` only. The later reports `constructor_A2.md` (hard spheres), `constructor_A3.md` (hard cut-off potentials) and `constructor_A4.md` (strong convergence) claim the theorem for the Boltzmann equation itself. They have their own checks and are not covered here. If they are recorded, the sentences "remains open" on the sheet N183 and in the index entry have to be changed.
+*Not recorded* because they have only one check: supplement S1 of `audit_hostile_A4.md` (superseded by Theorem 8); convergence for every x with the weights ξ²(1+|v|^q), γ < 1 (`audit_hostile_A3.md`, 4(A)); kernels that are not products (4(B) there, a remark); one rate δ for all b < b₀ (`blind_reconstruction_A5.md`, 9.1); the Gaussian lower bound and the exact value of the total entropy production (`../boltzmann-shock-profiles-2/optional_lower_bound_and_entropy.tex`).
 
 ## Record
 
-Recorded on the sheet N183 on 22 December 2026, 05:49 PT: literature status unchanged (STILL OPEN), progress of the project partial (before: none).
+- 22 December 2026, 05:49 PT: part A on the sheet N183 (progress partial).
+- 22 December 2026, 07:47 PT: parts 2–5 and the second folder on the sheet N183 (12 pages); progress full, result solved; literature status unchanged (STILL OPEN: no published solution was found). The paper `paper/boltzmann-shock-profiles` is written by others and is not final.

@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
 
 ## Verdict: CORRECT, given the published theorems it quotes. The question is answered affirmatively, in a stronger form.
 
-This is the first complete reading on file. Before it the project had only compared the statement (`catalog/openness/D_convex.md`, 6 December 2026). A second independent reading is still missing.
+This was the first complete reading. Before it the project had only compared the statement (`catalog/openness/D_convex.md`, 6 December 2026). The second reading, made independently at the same time, is `deep_check_N102_B.md`; see the comparison at the end.
 
 **Question (Bobkov–Nazarov, §1, after V. Milman).** Is there a universal C such that every isotropic convex body K of volume one has a direction θ with ‖⟨·,θ⟩‖_{ψ₂(K)} ≤ C?
 
@@ -28,6 +28,10 @@ This is the first complete reading on file. Before it the project had only compa
 | Proposition 3.6 | concavity of f^{1/(n−1)} gives P(X_θ ≥ R/2) ≥ 4^{−n}, so R ≤ 8 (E\|X_θ\|ⁿ)^{1/n}; this covers p > n | correct |
 | Proof of Theorem 1.1 | return from isotropic position by a_i = T v_i; orthogonality; the case c₀n < 1 (bounded dimension) is trivial with constants depending on c₀ | correct |
 
+**An objection that I found.** An online machine review of 12 May 2026 asks whether passing from "most directions" to an orthonormal set spoils the constants. It is unfounded: the paper never uses a set of directions of large measure. Lemma 3.3 holds for *every* subspace of dimension at least βn, with constants that depend only on β, and the vectors are chosen one after the other in orthogonal complements of dimension more than n/10. So every step has the same constants.
+
+**A test of Lemma 3.1 by hand.** For the normalized ℓ₁-ball, ‖⟨X,y⟩‖_p is of order √p |y| + p ‖y‖_∞, so A_p contains the set where |y| ≤ c√n and ‖y‖_∞ ≤ c√(n/p), c large. Its Gaussian measure is about exp(−n e^{−c²n/(2p)}) ≥ e^{−C′p} for all p ≤ n. This agrees with the lemma, also for p close to n.
+
 Order of the constants: c₀ first (for β = 1/10), then C₀ and C′, then ε. There is no circular choice.
 
 ## Inputs that the paper quotes (I did not re-prove them)
@@ -42,3 +46,10 @@ Order of the constants: c₀ first (for β = 1/10), then C₀ and C′, then ε.
 
 - "Most directions" is false in measure (normalized ℓ₁-balls, already in the source); the paper gives at least 9n/10 orthonormal directions. A full orthonormal basis is its Conjecture 4.1.
 - A. Giannopoulos, M. Pafis, N. Tziotziou, *Geometry of the subgaussian body of an isotropic convex body*, arXiv:2608.10241, is refereed: Commun. Contemp. Math., online 22 December 2026, DOI 10.1142/S0219199726501002. It credits Letwin and Mikulincer with the answer. It takes the two decisive statements (its Proposition 2.1 and Lemma 2.2) from the preprint without proof, so it is a second route from the same key estimate, not an independent proof.
+
+## Comparison with the second report (added at 07:48 PT, after both verdicts were saved)
+
+- Same verdict: Theorem 1.1 is correct and answers the question.
+- The second reader found an error that I had passed over. The *remark* after Lemma 3.3 says that for F = ℝⁿ the isotropic constants cancel, so that the slicing theorem is not needed for a single direction. This is false as written: with F = ℝⁿ the displayed bound is c√p, but the proof needs c√p L_K, so L_K ≤ C is used there too. The remark is not used in the proof.
+- The second report proves Proposition 2.4 and the volume bound for B_p ∩ F from published theorems only, without the small-ball theorem and without formula (5.2) of the quoted paper. So the theorem does not rest on a source that is not yet published.
+- It also notes that (5.2) is stated in its source for integers k < n; as said above, the proof uses it only for powers of two.

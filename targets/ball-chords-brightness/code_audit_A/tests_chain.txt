@@ -1,5 +1,5 @@
 Curated by Paata Ivanisvili
-==== tests_chain
+
 (1) p=1, factor 1.000: verified on the whole range
 (1) p=1, factor 1.050: verified on the whole range
 (1) p=1, factor 1.075: not verified, stops at Q=49.33

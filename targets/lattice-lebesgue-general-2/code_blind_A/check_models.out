@@ -1,0 +1,22 @@
+Curated by Paata Ivanisvili
+int beta = 1.000000000000
+L=16: max |direct - formula| = 6.32e-08 (typical size 2.5)
+L=64: max |direct - formula| = 1.34e-07 (typical size 10.2)
+a=4: int_{S_a}|g| = 0.222657, lower bound (1/pi) ln(2cos(pi 2^{-a-1})) = 0.219099, product for d=a: 0.04958
+a=8: int_{S_a}|g| = 0.221902, lower bound (1/pi) ln(2cos(pi 2^{-a-1})) = 0.220630, product for d=a: 0.04924
+a=14: int_{S_a}|g| = 0.221899, lower bound (1/pi) ln(2cos(pi 2^{-a-1})) = 0.220636, product for d=a: 0.04924
+alpha'=0.833: limit I/(2 pi) = 0.16155 (proved lower bound ln(7/6)/pi = 0.04907; claimed 0.035)
+alpha'=1.000: limit I/(2 pi) = 0.19388 (proved lower bound ln(7/6)/pi = 0.04907; claimed 0.035)
+alpha'=1.200: limit I/(2 pi) = 0.16155 (proved lower bound ln(7/6)/pi = 0.04907; claimed 0.035)
+L1=64 L2=64 alpha'=0.833 y0=0.0: int_D|G| = 0.16155   (2s)
+L1=64 L2=64 alpha'=0.833 y0=0.7: int_D|G| = 0.16155   (4s)
+L1=64 L2=64 alpha'=1.000 y0=0.0: int_D|G| = 0.19393   (5s)
+L1=64 L2=64 alpha'=1.000 y0=0.7: int_D|G| = 0.19393   (6s)
+L1=64 L2=64 alpha'=1.200 y0=0.0: int_D|G| = 0.16155   (7s)
+L1=64 L2=64 alpha'=1.200 y0=0.7: int_D|G| = 0.16155   (10s)
+L1=128 L2=32 alpha'=0.833 y0=0.0: int_D|G| = 0.16155   (14s)
+L1=128 L2=32 alpha'=0.833 y0=0.7: int_D|G| = 0.16154   (18s)
+L1=128 L2=32 alpha'=1.000 y0=0.0: int_D|G| = 0.19389   (20s)
+L1=128 L2=32 alpha'=1.000 y0=0.7: int_D|G| = 0.19389   (24s)
+L1=128 L2=32 alpha'=1.200 y0=0.0: int_D|G| = 0.16155   (29s)
+L1=128 L2=32 alpha'=1.200 y0=0.7: int_D|G| = 0.16222   (32s)
