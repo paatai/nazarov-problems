@@ -1,0 +1,12 @@
+a. middle-thirds Cantor measure, level 9 (512 points)
+   scale 3^-1: max ||D_N(S^M)1||_L1 = 1.0471 at (M*scale, N*scale) = (3.0, 3.0)
+   scale 3^-2: max ||D_N(S^M)1||_L1 = 1.0471 at (M*scale, N*scale) = (1.0, 1.0)
+   scale 3^-3: max ||D_N(S^M)1||_L1 = 1.0698 at (M*scale, N*scale) = (3.0, 2.0)
+   scale 3^-4: max ||D_N(S^M)1||_L1 = 1.0897 at (M*scale, N*scale) = (3.0, 2.0)
+   scale 3^-5: max ||D_N(S^M)1||_L1 = 1.1106 at (M*scale, N*scale) = (3.0, 2.0)
+   scale 3^-6: max ||D_N(S^M)1||_L1 = 1.1223 at (M*scale, N*scale) = (3.0, 2.0)
+b. Bernoulli measure x = sum eps_k r_k, r = 1, 0.03, 5e-4
+   scale r_2: max ||D_N(S^M)1||_L1 = 0.7221 at (M*scale, N*scale) = (0.5, 2.0)
+   scale r_3: max ||D_N(S^M)1||_L1 = 0.9314 at (M*scale, N*scale) = (0.5, 2.0)
+c. comparison: a measure satisfying (c) at the tested scale (tight clusters, no pairs at distance ~scale)
+   scale 0.01: max ||D_N(S^M)1||_L1 = 0.0011 at (M*scale, N*scale) = (3.0, 4.0)

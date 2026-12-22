@@ -96,14 +96,16 @@ static double ratio(double t1, double t2, double M, int N, int Ng, double taum, 
     int i0 = N/2; auto wid = [&](int i) { return (I(x[i+1])-I(x[i])).hi()*(1+1e-12); };
     std::vector<double> La((N-i0)*(size_t)Ng, -1.0);
     for (int i = i0; i < N; i++) for (int k = 0; k < Ng; k++) { size_t id = i*(size_t)Ng+k; if (!use[id]) continue; const Cell&o = C[id]; double y = std::min(tt+X[o.j], (I(cap)-I(o.Hml)).hi()); double v = (I(y)/I(o.Hml)).hi(); La[(i-i0)*(size_t)Ng+k] = (I(o.Amu)*I(phi_up(v))-I(o.Bm)).hi(); }
-    auto test = [&](double Z) {
-        double V = inv(sqrtI(one-I(x[i0+1])*I(x[i0+1]))).hi();
+    auto need = [&](int i) { return inv(sqrtI(one-I(x[i+1])*I(x[i+1]))).hi(); };              // 1/sqrt(1-w^2) on the cell i
+    auto test = [&](double Z) {                            // V' linear on each cell: V'(w) = v (1+u (w-x_i));  to check: m (V' L - V'' g^2) <= Z and V' >= 1/sqrt(1-w^2)
+        double v = need(i0);
         for (int i = i0; i < N; i++) {
-            double dw = wid(i), u = 0; for (int rep = 0; rep < 6; rep++) { double Vn = (I(V)*I(std::exp(u*dw)*(1+1e-14))).hi(), T = (I(Z)/(I((double)m)*I(Vn))).lo(), un = 0; for (int k = 0; k < Ng; k++) { double L = La[(i-i0)*(size_t)Ng+k]; if (L <= T) continue; double g2 = C[i*(size_t)Ng+k].g2; if (g2 <= 0) return false; un = mx(un, (L-T)/g2*(1+1e-12)); } if (un <= u) break; u = un*(1+1e-3)+1e-9; if (rep == 5 || !(u*dw < 5)) return false; }
-            if (i+1 < N) { double need = inv(sqrtI(one-I(x[i+2])*I(x[i+2]))).hi(); u = mx(u, std::log(need/V)/dw*(1+1e-12)+1e-12); }
-            // final rigorous check on the cell with this u
-            double Vn = (I(V)*I(std::exp(u*dw)*(1+1e-14))).hi(); for (int k = 0; k < Ng; k++) { double L = La[(i-i0)*(size_t)Ng+k]; if (L <= 0) continue; double q = (I(L)-I(u)*I(C[i*(size_t)Ng+k].g2)).hi(); if (q > 0 && (I((double)m)*I(Vn)*I(q)).hi() > Z) return false; }
-            if (i+1 < N && Vn*(1-1e-13) < inv(sqrtI(one-I(x[i+2])*I(x[i+2]))).hi()*(1-1e-13)) return false; V = Vn;
+            double dw = wid(i), T = Z/(m*v), u = 0; const double*L = &La[(i-i0)*(size_t)Ng]; const Cell*c = &C[i*(size_t)Ng];
+            for (int k = 0; k < Ng; k++) if (L[k] > T) { double e = c[k].g2-dw*L[k]; if (e <= 0) return false; u = mx(u, (L[k]-T)/e*(1+1e-9)); }
+            if (i+1 < N) u = mx(u, (need(i+1)/v-1)/dw*(1+1e-9)+1e-12); if (!(u*dw < 5)) return false;
+            I vI(v), v1 = vI*(I(1.0)+I(u)*(I(x[i+1])-I(x[i]))), V2 = vI*I(u);                      // rigorous part
+            for (int k = 0; k < Ng; k++) if (L[k] > 0 && (I((double)m)*(v1*I(L[k])-V2*I(c[k].g2))).hi() > Z) return false;
+            if (i+1 < N) { v = v1.hi(); if (v1.lo() < need(i+1)) return false; }
         }
         return true; };
     double lo = 0, hi = 1; while (!test(hi)) { hi *= 1.5; if (hi > 1e3) return INFINITY; } for (int k = 0; k < 22; k++) { double z = .5*(lo+hi); if (test(z)) hi = z; else lo = z; }

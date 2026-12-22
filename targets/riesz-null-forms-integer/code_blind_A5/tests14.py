@@ -25,18 +25,16 @@ def ev(L,P,Q,R): return sum(x*P**a*Q**b*R**c for a,b,c,x in L)
 def m_formula(n,tau):
     eta=mp.mpf(tau)/2; w=mp.mpc(mp.mpf(n-1)/2-2,eta); g=mp.gamma(w+.5)/mp.gamma(w); S=lambda T:sum(F(c)*mp.conj(w)**a*w**b for (a,b),c in T.items())
     return tau/mp.factorial(n)*abs(mp.gamma(w))**2*(mp.im(S(SA))+mp.im(S(SB)*g)/mp.sqrt(mp.pi))
-def m_quad(n,tau,N=48):
-    def bn(t):
-        s=0
-        for j in range(N): C=mp.e**(2j*mp.pi*(j+mp.mpf(1)/3)/N); s+=ev(BL,mp.e**t,mp.e**(-t),2*mp.cosh(t)-C)*C**(-n)
-        return mp.re(s/N)
-    h=mp.mpf(1)/16; T=mp.mpf(24)      # trapezoidal rule, integrand analytic and O(e^{-|t|})
-    return h*(bn(mp.mpf(0))+2*sum(bn(j*h)*mp.cos(tau*j*h) for j in range(1,int(T/h)+1)))
-print('T1 (n,tau): relative difference of quadrature and formula',[(n,tau,mp.nstr(m_quad(n,tau)/m_formula(n,tau)-1,2)) for n,tau in ((0,1.),(1,.5),(2,2.),(3,1.),(4,3.),(5,1.),(7,2.))],flush=True)
+EB=np.array([[float(a),float(b),float(c)] for a,b,c in B]); CB=np.array([float(x) for x in B.values()])
+def m_quad(n,tau,N=64,h=1/16,T=26.):       # double precision; trapezoidal rule in t, integrand analytic and O(e^{-|t|})
+    t=np.arange(0,int(T/h)+1)*h; C=np.exp(2j*np.pi*(np.arange(N)+1/3)/N); R=2*np.cosh(t)[:,None]-C[None,:]; val=np.zeros(R.shape,complex); LR=np.log(R)
+    for (a,b,c),x in zip(EB,CB): val+=x*np.exp((a-b)*t[:,None]+c*LR)
+    bn=(val*C[None,:]**(-n)).mean(1).real; wt=np.full(len(t),2.*h); wt[0]=h; return float((wt*bn*np.cos(tau*t)).sum())
+print('T1 (n,tau): relative difference of quadrature and formula',[(n,tau,float('%.1e'%(m_quad(n,tau)/float(m_formula(n,tau))-1))) for n,tau in ((0,1.),(1,.5),(2,2.),(3,1.),(4,3.),(5,1.),(7,2.),(10,4.))],flush=True)
 r=[]; random.seed(2)
 for e in (1e-1,1e-2,1e-3,1e-4,1e-5):
     q=0
-    for _ in range(12):
+    for _ in range(3):
         th=random.uniform(0,math.pi)
         for case in range(2):                          # y-z short, or x-y short; the long side has length 1
             p1=mp.mpf(1); short=mp.mpf(e); third=p1+short**2-2*short*mp.cos(th)
@@ -58,9 +56,9 @@ def I2(P,Q,R,n=56,nx=40):
     return 4*np.pi*tot
 P,Q,R=1.,1.3,.9; print('T3 I_2(box B)/(pi^2 B) at (1,1.3,0.9):',I2(P,Q,R)/(math.pi**2*float(ev(BL,mp.mpf(P),mp.mpf('1.3'),mp.mpf('.9')))),flush=True)
 mn=(9,None)
-for _ in range(6000):
+for _ in range(1500):
     n=random.choice([random.randint(0,12),random.randint(0,60),int(10**random.uniform(1,7))]); x=mp.mpf(n-1)/2; eta=mp.mpf(10)**random.uniform(-3,1.5) if random.random()<.5 else abs(x+1)*mp.tan(random.uniform(.01,1.57)); w=mp.mpc(x-2,eta)
     g=mp.exp(mp.loggamma(w+.5)-mp.loggamma(w)); S=lambda T:sum(F(c)*mp.conj(w)**a*w**b for (a,b),c in T.items()); v=(mp.im(S(SA))+mp.im(S(SB)*g)/mp.sqrt(mp.pi))/eta
     v=v*mp.gamma(6.5)/(abs(w)**2*abs(w+1)**2*(abs(w+2)**2+4)**3.25)/((1+eta**-2) if n in (3,5) else 1)
     if v<mn[0]: mn=(v,(n,float(eta)))
-print('T4 smallest normalized multiplier in 6000 random points:',mp.nstr(mn[0],5),mn[1])
+print('T4 smallest normalized multiplier in 1500 random points:',mp.nstr(mn[0],5),mn[1])

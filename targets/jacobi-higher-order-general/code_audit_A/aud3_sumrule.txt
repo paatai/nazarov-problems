@@ -1,0 +1,12 @@
+m=1: a_0=4.0000000000 (4m=4); Phi_A-Phi(T_m) non-constant part 0.0e+00
+   J(6): eigenvalues outside [-2,2]: 1; spectral side -0.0842121779  coefficient side -0.0842121779  difference 6.4e-14
+   J(6): eigenvalues outside [-2,2]: 2; spectral side 2.9515984099  coefficient side 2.9515984099  difference 3.1e-15
+   J(6): eigenvalues outside [-2,2]: 2; spectral side 16.8719836685  coefficient side 16.8719836685  difference -3.9e-14
+m=2: a_0=8.0000000000 (4m=8); Phi_A-Phi(T_m) non-constant part 3.6e-15
+   J(6): eigenvalues outside [-2,2]: 1; spectral side 3.4210589694  coefficient side 3.4210589694  difference -5.6e-14
+   J(6): eigenvalues outside [-2,2]: 0; spectral side 0.8951316705  coefficient side 0.8951316705  difference 2.1e-13
+   J(6): eigenvalues outside [-2,2]: 0; spectral side 4.0132678976  coefficient side 4.0132678976  difference 1.8e-13
+m=3: a_0=12.0000000000 (4m=12); Phi_A-Phi(T_m) non-constant part 0.0e+00
+   J(6): eigenvalues outside [-2,2]: 2; spectral side 350.0182050575  coefficient side 350.0182050574  difference 3.4e-11
+   J(6): eigenvalues outside [-2,2]: 0; spectral side 3.3379230370  coefficient side 3.3379230371  difference -3.3e-11
+   J(6): eigenvalues outside [-2,2]: 2; spectral side 1022.4777338742  coefficient side 1022.4777338742  difference -2.8e-11
