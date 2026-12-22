@@ -30,7 +30,7 @@ So Claim 2 is a statement of linear algebra: if g₁,…,g_n are isometries, n i
 
 ## 3. Claim 1, step by step
 
-**Only these cases.** Angle sum and number of corners give F = n(q−4)+E and H = n(6−q)−2−2E (derived again; e(v) ≥ 0 because all angles are < 180°). So q ≤ 5. This part does not use that n is odd. Flat pieces: at an inner vertex at most one, on ∂Ω none; at a corner of Ω every piece that contains the point has a corner there.
+**Only these cases.** Angle sum and number of corners give F = n(q−4)+E and H = n(6−q)−2−2E (derived again; e(v) ≥ 0 because all angles are < 180°). So q ≤ 5. This part does not use that n is odd. Pieces that are not edge to edge: if a corner lies in the interior of a side of another piece, this piece takes 180° at the point and the corners there have the sum 180° (a "half vertex"); two such pieces would leave no room for a corner. On ∂Ω there is no such piece, and at a corner of Ω every piece that contains the point has a corner there. So the three kinds of vertices with the sums 90°, 180°, 360° are all that occur.
 
 **q = 3.** One class, one side against two: triangle inequality. **q = 4.** The classes have at least two sides, so 4 or 2+2.
 - One class: all angles pure, impossible at a corner of Ω (½ is not pure).
@@ -69,8 +69,8 @@ Corollary 3: the trapezoids are convex and not rectangles; correct. Corollary 4:
 | T4 | `check_steps.py`: the assertions of Steps 1, 4–7, 9, 10 tested literally, exact fractions, all even N ≤ 56 (45702 sets of angles) | no assertion fails; the sets of Step 10 that occur are those with sevenths and ninths |
 | T5 | `check_section5.py`: Section 5 as a linear programme, even N ≤ 48 (30862 sets) | feasible only with b = d = ½, which the geometry excludes |
 | T6 | `check_geometry.py`: Steps 3 and 8, 400000 random pentagons | both inequalities hold |
-| T7 | `lattice_search.py`: exact cover of rectangles of area ≤ 40 by an odd number of copies of a convex lattice polygon in a 4×4 box (1288 polygons, lattice positions) | 86 covers by rectangles, none by another polygon; 32 cases stopped at the node limit |
-| T8 | `claim2_polydrafters.py`, `claim2_polytans.py`: all simply connected pieces of at most 10 (30-60-90) and 9 (45-45-90) cells, convex or not, rectangles and centrally symmetric hexagons, odd numbers | no violation of Claim 2 or Claim 1; 54 cases stopped at the node limit |
+| T7 | `lattice_search.py`: exact cover of rectangles of area ≤ 40 by an odd number of copies of a convex lattice polygon with 3 to 5 corners in a 4×4 box (1288 polygons, 5255 pairs, lattice positions, all symmetries of the lattice) | 86 covers by rectangles, none by another polygon; 32 cases stopped at the node limit |
+| T8 | `claim2_polydrafters.py`, `claim2_polytans.py`: all simply connected pieces of at most 10 (30-60-90) and 9 (45-45-90, without polyominoes) cells, convex or not; rectangles, for the first grid also centrally symmetric hexagons; odd numbers of copies | no violation of Claim 2 or Claim 1; 54 cases stopped at the node limit |
 
 T8 found one more example with an odd number for Claim 2: a regular hexagon is divided into nine congruent pentagons of the shape in Remark 1.
 
@@ -80,7 +80,7 @@ T8 found one more example with an odd number for Claim 2: a regular hexagon is d
 *Searched (08:17–08:43 PT):* arXiv by title, abstract and author; DataCite (Zenodo, figshare) with descriptions; Crossref, zbMATH, OpenAlex; all papers that cite Rao–Ren–Wang, Yuan–Zamfirescu–Zamfirescu, Maltby or Maldonado–Roldán-Pensado (OpenAlex, Semantic Scholar); two collections of machine-generated manuscripts, one of them by its complete list of titles; Mathematics Stack Exchange and MathOverflow; web searches in English, French, Russian and Chinese. For the name Kwan I found nothing on this subject.
 *Result.* No proof of Claim 1 for quadrilaterals or for all odd n, and nothing like Claim 2, was found. The question is treated as open in December 2026 by Kiss–Lángi–Pejó (prime numbers: only pieces with at least six sides, right trapezoids, 7 and 9 pieces) and in the programme of a working group of the Institut de Mathématiques de Jussieu for 2026/27 ("Pavage du rectangle par des quadrilatères"), whose Conjecture 2 is the case of quadrilaterals in a rectangle, edge to edge.
 *Partial results before:* 3 pieces (Maltby), 5 and the square (YZZ), 7 and 9 in a square, 5 and 7 in a rectangle (MR, by computer), triangles (Monsky), right trapezoids in a square and at least six sides (RRW). Pentagons, for every n: announced by RRW, computer-assisted, "in preparation"; I found no text.
-*Novelty verdict:* **Claims 1 and 2 and Corollary 4 (for p ≥ 7) are new as far as I can tell.** The counting for q ≥ 6 is that of RRW. The group of directions as an invariant is classical; the use of characters of 2-power order modulo the prime over 2 is, as far as I can see, new.
+*Novelty verdict:* **Claims 1 and 2 are new as far as I can tell**, and so is Corollary 4 for p ≥ 11 (for 3, 5, 7 the pieces were known to be rectangles, and the rest is elementary). The counting for q ≥ 6 is that of RRW. The group of directions as an invariant is classical; the use of characters of 2-power order modulo the prime over 2 is, as far as I can see, new.
 
 ## 7. Required fixes (credit and wording)
 
@@ -89,7 +89,7 @@ T8 found one more example with an odd number for Claim 2: a regular hexagon is d
 - **F3 (Section 9).** For triangles of equal area the theorem is Monsky's (1970). Thomas (1968) has it for vertices with rational coordinates with odd denominators.
 - **F4 (Section 11, proposed text).** Say what was known for special shapes, not only for special numbers: triangles; right trapezoids in a square and at least six sides (RRW); pentagons announced by RRW. Give the count for more than five sides to RRW.
 
-Optional: in Section 4 say that the case b ≥ 2 occurs only in Step 1 and Section 5; in Remark 1 mention the nine pentagons in a hexagon.
+Optional: in Remark 1 mention the nine pentagons in a hexagon; in Remark 4 mention that for polyominoes and five pieces a proof was posted on 8 December 2026 (T. B. Hughes, Hexagon preprint 2612.00732, not refereed), so that Danzer's question is open for other non-convex pieces.
 
 ## 8. Accepted wording for a remark on the sheet N230
 

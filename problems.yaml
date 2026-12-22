@@ -3254,7 +3254,7 @@ problems:
   - FKG inequality
   - box-crossing property
   recorded: '2026-12-22 02:54 PT'
-  recorded_commit: 'e02b22db'
+  recorded_commit: 'fb6c0f31'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
