@@ -56,12 +56,13 @@ Let $1\le n<d$ be integers and $R_\mu f(x)=\int\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mu
 \begin{problem*}
 Let $2\le n\le d-1$. Is every non-trivial good $n$-AD-regular measure on $\R^d$ that is reflectionless for the $n$-Riesz transform of the form $c\,\mathcal H^n|_L$ for an $n$-plane $L$ and a constant $c>0$?
 \end{problem*}
-By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for general CZOs), a positive answer would give a new proof of the David--Semmes theorem in codimension~1 and would solve the David--Semmes problem in codimension $>1$ (problem N046).
+By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for general CZOs), a positive answer would give a new proof of the David--Semmes theorem, which is known by other methods: \cite{NToV14} for $n=d-1$ and the preprint \cite{UR26} for $2\le n\le d-2$ (problem N046).
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{$n=1$ (Cauchy transform):} Jaye--Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, by showing that the Cauchy transform of a reflectionless good measure is constant in each component of $\C\setminus\operatorname{supp}\mu$ (\S9 of the arXiv version); this yields a curvature-free proof of the Mattila--Melnikov--Verdera theorem \cite{MMV96}.
-\item \emph{$n\ge2$:} open, \emph{including} the AD-regular codimension-one case $n=d-1$. Although AD-regular measures with bounded $(d-1)$-Riesz transform are uniformly rectifiable \cite{NToV14}, uniform rectifiability does not force flatness of reflectionless measures; for the same reason the unrefereed 2026 David--Semmes claim (N046) does not settle this problem.
+\item \emph{$n\ge2$:} open, \emph{including} the AD-regular codimension-one case $n=d-1$. Good $n$-AD-regular measures are uniformly rectifiable for every $n$ (\cite{NToV14} for $n=d-1$, \cite{UR26} for $2\le n\le d-2$), but uniform rectifiability does not force flatness of reflectionless measures.
+\item \emph{A consequence of \cite{UR26}: flat at infinity implies flat.} Let $1\le n\le d-1$ and let $\mu$ be a non-trivial good $n$-AD-regular reflectionless measure. For $a\in\operatorname{supp}\mu$ put $e(a,r)^2=r^{-n-2}\inf_L\int_{B(a,r)}\operatorname{dist}(x,L)^2\,d\mu(x)$, the infimum over $n$-planes $L$. If $e(a,r)\to0$ as $r\to\infty$ for one $a$, then $\mu=c\,\mathcal H^n|_L$ for an $n$-plane $L$. Proof: by \cite[Theorem~6.4]{UR26} there are arbitrarily small $\delta>0$ such that, for reflectionless $\mu$, the inequality $e(a,r')\le\delta$ for all $r'\ge r$ implies $e(a,r/2)\le\delta$. Starting from a large radius and repeating this, we get $e(a,\cdot)\le\delta$ at all scales, for each such $\delta$. So $e(a,\cdot)=0$ and $\operatorname{supp}\mu$ lies in an $n$-plane. By \cite[Lemma~3.3]{UR26} a reflectionless AD-regular measure in an $n$-plane is a constant multiple of $\mathcal H^n$ on it. The consequence is not stated in \cite{UR26}.
 \item \emph{Special classes, all $n$:} Chen--Liu--Liu \cite{CLL26} (arXiv:2609.32179, September 2026, unrefereed) prove flatness, under polynomial growth and a large-scale lower mass bound, for (i) measures on Lipschitz graphs with finite $\dot H^{1/2}$ energy and an $L^2$-perturbed density, and (ii) measures that are flat outside a compact set.
 \item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite[Question~4.10]{Tol26}: ``Only in the case $n=1$ is the answer to this question known, and it is true, as shown by Jaye and Nazarov''. Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$''. Chen--Liu--Liu \cite{CLL26}: ``That survey records the classification for $n=1$ and lists the case $2\le n\le d-1$ as open, including the AD-regular codimension-one case.''
 \end{itemize}
@@ -110,6 +111,7 @@ constant on $\operatorname{supp}\mu$.
 supports;
 \item $2\le n\le d-2$ for supports whose closed convex hull is an affine subspace of dimension at least $n+1$.
 \end{itemize}
+In both cases only supports that are not flat at infinity remain, by the consequence of \cite{UR26} in Section~\ref{sec:prev}.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -127,6 +129,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{CLL26} L.~Chen, H.~Liu, H.~Liu, \emph{Rigidity of reflectionless Riesz measures and Sobolev estimates for Riesz transforms on Lipschitz graphs}, arXiv:2609.32179 (September 2026), unrefereed.
 \bibitem{Tol25} X.~Tolsa, \emph{New criteria for the rectifiability of Radon measures in terms of Riesz transforms}, arXiv:2512.14534 (v2 February 2026).
 \bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
+\bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw (see problem N046).
 \bibitem{HMT10} S.~Hofmann, M.~Mitrea, M.~Taylor, \emph{Singular integrals and elliptic boundary problems on regular Semmes--Kenig--Toro domains}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2010}, no.~14, 2567--2865.
 \end{thebibliography}
 \end{document}
