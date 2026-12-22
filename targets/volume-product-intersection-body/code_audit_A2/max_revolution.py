@@ -17,10 +17,10 @@ def f(x):
 
 
 best = (0, None)
-for s in (0.05, -0.05, 0.09, -0.07):
+for s in (0.05, 0.09, -0.05):
     x = np.array([0.5 * s * s, s, -2.7 * s * s, 0.6 * s * s, 0, 0, 0])
-    for _ in range(3):
-        o = minimize(f, x, method='Nelder-Mead', options=dict(maxfev=900, adaptive=True, initial_simplex=np.vstack([x, x + 0.01 * np.eye(7) * np.array([1, 1, .5, .3, .2, .1, .1])[:, None]])))
+    for _ in range(2):
+        o = minimize(f, x, method='Nelder-Mead', options=dict(maxfev=700, adaptive=True, initial_simplex=np.vstack([x, x + 0.01 * np.eye(7) * np.array([1, 1, .5, .3, .2, .1, .1])[:, None]])))
         x = o.x
     c = dict(zip(ks, x)); a, b = Zf.both(c)
     print(f"start {s:+.2f}: quotient {b/a:.4f} at D(K) = {a:.4f}, convexity margin {Zf.convex(c):.3f}, c = {np.round(x,4).tolist()}", flush=True)
