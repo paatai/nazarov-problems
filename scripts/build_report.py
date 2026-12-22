@@ -3,6 +3,7 @@
 
 Everything is computed from problems.yaml, paper/<slug>/STATUS.md and targets/<slug>/; rerun after every change.
 """
+import glob
 import importlib.util
 import os
 import re
@@ -47,12 +48,18 @@ def main():
     n_disproved = sum(p.get("result") == "disproved" for p in by_disk["solved"])
 
     targets_verified = {p.get("target") for p in probs if bi.disk(p) in ("solved", "partial") and p.get("target")}
+    # Many problems have several targets; the further ones are named in the audit record of the problem sheet.
+    for p in probs:
+        if bi.disk(p) in ("solved", "partial"):
+            for tex in glob.glob(os.path.join(ROOT, "problems", p["id"] + "-*", "problem.tex")):
+                sheet = open(tex, encoding="utf-8").read().replace("\\_", "_").replace("\\allowbreak", "")
+                targets_verified |= set(re.findall(r"targets/([A-Za-z0-9-]+)", sheet))
     papers = []
     for slug in sorted(os.listdir(os.path.join(ROOT, "paper"))):
         pdf = os.path.join(ROOT, "paper", slug, "main.pdf")
         if not os.path.isdir(os.path.join(ROOT, "paper", slug)) or not os.path.exists(pdf):
             continue
-        ids = [p["id"] for p in probs if slug in (p.get("target"), p.get("paper"))]
+        ids = [p["id"] for p in probs if slug == p.get("target") or slug in bi.paper_slugs(p)]
         papers.append((slug, bi.paper_title(slug) or slug, pages(pdf), is_final(slug), ids))
     finals = [x for x in papers if x[3]]
 
@@ -116,8 +123,7 @@ def main():
     L.append("|---|---|---|---|---|")
     done = sorted(by_disk["solved"] + by_disk["partial"], key=lambda p: p["id"])
     for p in done:
-        info = bi.paper_info(p)
-        paper = f"[{bi.link_label(info[0])}]({info[1]})" + ("" if info[2] else " (in preparation)") if info else "—"
+        paper = "; ".join(f"[{bi.link_label(i[0])}]({i[1]})" + ("" if i[2] else " (in preparation)") for i in bi.paper_infos(p)) or "—"
         L.append(f"| {p['id']} | {p.get('result', '')} | {bi.esc(p.get('short_title') or p.get('title'))} | "
                  f"{bi.esc(first_sentence(p.get('our_status', '')))} | {paper} |")
     L.append("")
@@ -133,9 +139,11 @@ def main():
     L.append("")
     L.append("## 4. What failed, or remains open after an attack")
     L.append("")
-    L.append("These targets were attacked (a locked note and at least one constructor pass) without a verified answer. The attack records, "
-             "including refuted claims and the smallest missing lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). "
-             "In addition, many verified results are partial: the open part of each is stated in its paper and in the table above.")
+    L.append("These targets were attacked (a locked note and at least one constructor pass) without a verified answer. For some of the problems "
+             "named here another target gave a verified result later (Section 2), and `targets/landis-split-potentials/` contains a verified "
+             "remark that does not change the status of N097 and N098. The attack records, including refuted claims and the smallest missing "
+             "lemmas, are in `targets/<slug>/` (`NOTE.md`, `constructor_*.md`, `AUDIT.md`). In addition, many verified results are partial: "
+             "the open part of each is stated in its paper and in the table above.")
     L.append("")
     titles = {p["id"]: p.get("short_title") or p.get("title") for p in probs}
     for slug, ids, status in attacked_open:
