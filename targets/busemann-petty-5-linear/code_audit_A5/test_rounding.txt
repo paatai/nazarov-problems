@@ -1,0 +1,2 @@
+# Curated by Paata Ivanisvili
+n=12: powers -24..46: 28000 intervals, largest relative width at points 1.1e-14; nu_l: 115 values up to l=70000; (P): 1536 boxes, 4608 exact evaluations with gradients; smallest (bound - exact value) at points 1.1e-16; violations: 0

@@ -429,7 +429,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
-| [The number of maximal self-avoiding paths in every dimension](paper/saw-maximal-paths-all-dimensions/main.pdf) | — | 29 | in preparation |
+| [The number of maximal self-avoiding paths in every dimension](paper/saw-maximal-paths-all-dimensions/main.pdf) | — | 30 | in preparation |
 | [On the number of maximal self-avoiding paths](paper/saw-maximal-paths-plane/main.pdf) | N210 | 28 | final |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf) | N115 | 22 | final |

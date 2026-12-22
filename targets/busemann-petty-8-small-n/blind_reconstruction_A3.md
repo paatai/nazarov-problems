@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A3: Problem 8 of Busemann and Petty in ℝ⁶
 
-Input: `blind_statements_A3.md` (md5 975f542dce901d0f6e6e12ff398e7fc3), opened 22 December 2026, 15:20 PT. Work on the statement of Theorem A₆ (which was in the task) began at 15:00 PT. **Level 1:** the hints were not opened; the certificate was verified completely at 15:34 PT. First version of this report: 15:36 PT; final version: — PT.
+Input: `blind_statements_A3.md` (md5 975f542dce901d0f6e6e12ff398e7fc3), opened 22 December 2026, 15:20 PT. Work on the statement of Theorem A₆ (which was in the task) began at 15:00 PT. **Level 1:** the hints were not opened; the certificate was verified completely at 15:34 PT. First version of this report: 15:34 PT; final version: 15:50 PT.
 
 ## 0. Verdicts
 
@@ -11,7 +11,7 @@ Input: `blind_statements_A3.md` (md5 975f542dce901d0f6e6e12ff398e7fc3), opened 2
 | Proposition 3 (master inequality, all n ≥ 3) | **PROVED** (VALID as stated, for Borel functions M, P, γ) | Section 1 |
 | Theorem A₆ (n = 6) | **PROVED** | Sections 2–9; Section 8 is a computation in rigorous arithmetic |
 
-All proofs are complete. Theorem A₆ rests on a certificate of 105 cells with inequalities between explicit functions of one variable. They cover all λ and N, including the neighbourhood of the ball, and they are verified by my own program in ball arithmetic.
+All proofs are complete. Theorem A₆ rests on a certificate of 105 cells with inequalities between explicit functions of one variable. They cover all λ and N, including the neighbourhood of the ball. All of them are certified by my own program in ball arithmetic, and again by a second program with another arithmetic and other methods. No correction of the statements is needed.
 
 *Route.* It is **not** the route suggested by Proposition 3. I use a criterion with the test function 1/h (the L₂ form, known from `targets/busemann-petty-8-dim-n/constructor_A.md`, which I was allowed to read; proof in Section 2): for a solution in isotropic position
 
@@ -137,14 +137,16 @@ Let λ ∈ [λ₁,λ₂], N ∈ [N₁,N₂] as before. Let B₁ ≤ 𝔼F(ρ) by
 **Lemma 9 (computation).** The file `code_blind_A3/certificate6.json` contains
 
 * 44 intervals [λ₁,λ₂] which cover [1,8/3], and for each of them certificates N₋ < 𝔼ρ⁶ < N₊ (with N₁ = 1, N₂ = λ₂^{1/2} in the functions G_i, by Lemma 2(c));
-* 105 cells which cover, for each of these intervals, all N ∈ [max(1,N₋),N₊]: 2 cells of the first kind (they cover 1 ≤ λ ≤ 1.03), 102 cells of the second kind and 1 empty cell(s);
+* 105 cells which cover, for each of these intervals, all N ∈ [max(1,N₋),N₊]: 2 cells of the first kind (they cover 1 ≤ λ ≤ 1.03), 102 cells of the second kind and 1 empty cell;
 * 85 pairs (A_p,l_p), p = 1, 3, 4, 6, 8, 12, 20.
 
-All inequalities in Lemma 3 (for these pairs), (5.1), (6.1), (7.1) with t₀ = ½, all certificates, the signs of the parameters, the conditions on N̂-independent data (centre and radius w₀, η; Σω_j ≤ 1; C large enough near a = 1) and the two covering statements are proved by the program `verify6.py`.
+All inequalities in Lemma 3 (for these pairs), (5.1), (6.1), (7.1) with t₀ = ½, all certificates, the signs of the parameters, Σω_j ≤ 1, the inclusion of the two bounds for 𝔼F in [w₀−η,w₀+η], the size of C near a = 1 (Section 7), and the two covering statements are proved by the program `verify6.py`.
 
-*How it is proved.* On the intervals between the break points x₁, x₂, x_j all functions of x are polynomials with coefficients that are balls (|Y_f| is replaced by Y_f and by −Y_f). P > 0 on [m−r,m+r] follows from c₀ > |c₁|+|c₂|+… for P(m+rt) = Σc_kt^k; otherwise the interval is halved. For the cells of the first kind the double zero at x = 1 is divided out: P(1+u) = Σc_ku^k with c₀ = c₁ = 0 by Section 7. In (5.1) Γ(a,x) is the value at y = x if a⁷(x⁵+x⁷) ≥ 2 on the whole interval, and otherwise it is replaced by Γ₀(a), which is at most its chord in the variable a⁷ (Lemma 1(b)); functions of t are treated with Taylor polynomials of degree 3 and an interval bound of the remainder. β_j is bounded from below by bisection. The arithmetic is ball arithmetic with 200 bits (python-flint); the parameters are read as exact decimal numbers. Number of boxes: about 185000; time about one minute on one core. Output `verify6_output.txt`: ALL VERIFIED.
+*How it is proved.* On the intervals between the break points x₁, x₂, x_j all functions of x are polynomials with coefficients that are balls (|Y_f| is replaced by Y_f and by −Y_f). P > 0 on [m−r,m+r] follows from c₀ > |c₁|+|c₂|+… for P(m+rt) = Σc_kt^k; otherwise the interval is halved. For the cells of the first kind the double zero at x = 1 is divided out: P(1+u) = Σc_ku^k with c₀ = c₁ = 0 by Section 7. In (5.1) Γ(a,x) is the value at y = x if a⁷(x⁵+x⁷) ≥ 2 on the whole interval, and otherwise it is replaced by Γ₀(a), which is at most its chord in the variable a⁷ (Lemma 1(b)); functions of t are treated with Taylor polynomials of degree 3 and an interval bound of the remainder. β_j is bounded from below by bisection. The arithmetic is ball arithmetic with 200 bits (python-flint); the parameters are read as exact decimal numbers. Number of boxes: 74240 + 250761; time about 40 seconds on one core. Output `verify6_output.txt`: ALL VERIFIED.
 
-*How it was found.* `search6.py`, `ball6.py`, `make6.py`: for fixed γ, x₁, x₂, d, ε, ε' the inequality (6.1) with maximal minimum is a second order cone program in k, k₀, d₀, μ, β_i, ω_j; a few steps of a coordinate search improve the other parameters. The whole search takes about 3 minutes. The smallest minimum of 𝓕 is 1.2e-03; the difficult range is 1.03 ≤ λ ≤ 1.13. The table `certificate6_table.txt` lists the intervals.
+*How it was found.* `search6.py`, `ball6.py`, `make6.py`: for fixed γ, x₁, x₂, d, ε, ε' the inequality (6.1) with maximal minimum is a second order cone program in k, k₀, d₀, μ, β_i, ω_j; a few steps of a coordinate search improve the other parameters. The whole search takes about 3 minutes. The search accepts a cell when the minimum of 𝓕 is at least 5·10^{−4}; the smallest minimum in the certificate is 1.2e-03. The range in which the parameters must be chosen with care is 1.03 ≤ λ ≤ 1.13. The table `certificate6_table.txt` lists the intervals.
+
+*Names in the file:* l1, l2, N1, N2 = λ₁, λ₂, N₁, N₂; ki = numbers of the pairs (A_p,l_p) in the table K; Nh = N̂; g = [δ,α,γ]; z, gl = z_i, g_i; x1, ep = x₁, ε; x2, dd, ey = x₂, d, ε'; F = [k,k₀,d₀,μ]; b = β_i; lev, om = x_j, ω_j; w0, hh = w₀, η; cu, cd, cX, cY, cM = the certificates [m₀,m₁,β₁,…,β₁₁] for 𝔼F, −𝔼F, 𝔼X_f, 𝔼|Y_f|, σ{ρ > x_j}; for the first kind C, k, t0 and B₁ = −cd[0]; lo, hi = the certificates for N₋, N₊.
 
 ## 9. End of the proof of Theorem A₆
 
@@ -154,6 +156,24 @@ All inequalities in Lemma 3 (for these pairs), (5.1), (6.1), (7.1) with t₀ = �
 
 *Proof of Theorem A₆.* Let K be as in Theorem A₆. By `blind_statements_A.md`, Proposition 1 (proved in my part A report, Section 1), every linear image TK satisfies the hypothesis with the constant C|det T|^{−5}; the same is true for dilates. Let TK be isotropic and normalised (a dilation does not change isotropy). By Lemma 1(a) TK satisfies V₂/N^{2/3} − 1 ≤ 𝔼Γ(a,h/N^{1/6}); by Theorem B₆ it is the unit ball. So K is an ellipsoid. ∎
 
-## 10. Further checks, literature, disclosures
+## 10. Further checks
 
-This is the first version. A second verification program, negative controls, tests on polytopes and a literature note follow in the final version. The hints, `constructor_A3.md` and `code_A3/` were not opened. `MAIN_READY_A3.txt` was read at 15:20 PT, before I was told to use only the names in it (details in the final version).
+1. *Second verification program* (`verify6.cpp`, output `verify6_cpp_output.txt`, about 10 seconds). It shares no code with `verify6.py` and uses other methods: own interval arithmetic (long double end points, every result moved outward by 2^{−62}|x| + 10^{−4900}), mean value forms with automatic differentiation and bisection; Γ₀ by the mean value form in a with an enclosure of y_*; near x = 1 a lower bound for the second derivative of 𝓕; π, sine, cosine, arccosine and roots from series or bracketing. It proves all inequalities of Lemma 9 and both covering statements again: ALL VERIFIED. Both programs implement the same formulas of this report; they do not check the derivation of these formulas.
+2. *Negative controls* (`negative_control6.py`, output `.txt`): eighteen wrong changes of the certificate (a multiplier, δ, γ, g, Σω_j > 1, one of the a-priori bounds or η a few per cent smaller, a deleted cell, a shortened interval, a moment constant, …) are rejected by both programs; the unchanged certificate is accepted.
+3. *Proposition 3 and Lemma 1(a) on ellipsoids* (`ellipsoids6.py`, output `.txt`; floating point): ellipsoids of revolution with the ratios of axes 0.3 to 3 in ℝ³, ℝ⁴, ℝ⁵, ℝ⁶, ℝ⁸, not in isotropic position, with 60 random pairs P, γ for each and the smallest admissible M. Both inequalities hold; for the ball there is equality.
+4. *Every step on concrete bodies* (`check_bodies6.py`, output `.txt`; floating point, evidence only): 30 polytopes in ℝ⁶ in isotropic position (cube, cross-polytope, root polytope, cones, cylinder, balls with spikes, random polytopes). For each of them the cell with (λ,N) was taken from the certificate and Lemmas 2(b), 2(e), 3, 5, 6, 7, 8, the a-priori bounds and V₂ − N^{2/3} − N^{2/3}𝔼Γ ≥ 𝔼𝓕(ρ) > 0 were tested; all of them hold up to the error of the quadrature (for the cube and the cylinder there is equality in (3λ/8)^{1/2} ≤ ρ). The smallest value of V₂/N^{2/3} − 1 − 𝔼Γ is 0.43.
+5. *Attempt to refute Theorem B₆* (`refute_revolution6.py`, output `.txt`): maximization of 𝔼Γ/(V₂/N^{2/3}−1) over isotropic bodies of revolution with piecewise linear profile, 40 runs from random starts, and small perturbations of the ball. In all these cases 𝔼Γ < 0; the largest quotients are −0.03 in the 40 runs and −0.005 for small dents of the ball (the theorem says < 1). So the true margin seems to be large; the loss is in the reduction to the law of ρ.
+6. *Dimension 7 (nothing is claimed).* A floating-point look at n = 7 with the same functions gives a positive slack for λ = 1.8 and for N well above its minimum, and a negative slack between −0.005 and −0.07 for 1.05 ≤ λ ≤ 1.4 and N near its minimum. So the method does not close for n = 7 in this form.
+
+## 11. Literature
+
+Searched after the proofs had been written down (22 December 2026, 15:38 PT, one query on global results for Problem 8; two queries at 14:06 PT for n = 5). M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, *A solution to the fifth and the eighth Busemann–Petty problems in a small neighborhood of the Euclidean ball*, arXiv:2101.08384 (Adv. Math. 390 (2021)), prove the statement of Theorem A₆ for bodies close to the ball, for all n ≥ 3. I found no global result for n = 6 or for any other n ≥ 3. No public copy of this repository appeared in the results.
+
+## 12. What was used, disclosures
+
+* Black boxes: the Blaschke–Santaló inequality for symmetric bodies, the isoperimetric inequality, the Brunn–Minkowski theorem, Lévy's isoperimetric inequality on the sphere, the spectrum of the Laplacian on S⁵, the Funk–Hecke formula. The Faber–Krahn inequality is not used.
+* *Taken from files which I was allowed to read* (opened at 15:00 PT): the criterion with 1/h (Section 2) from `targets/busemann-petty-8-dim-n/constructor_A.md`; Lemma 3 from `constructor_A2.md`, Lemma 8; the splitting of far values in the part of degree 2 (Lemma 4) from `constructor_A2.md`, Section 6(a); the observation behind Lemma 8, that large values of ρ make h large in a neighbourhood, is mentioned in `constructor_A2.md`, Section 8. All of them are proved here again. Lemma 2(e) and the parabola in Lemma 7 are from my part A2.
+* *Not opened:* `blind_hints_A3.md`, `constructor_A3.md`, `code_A3/`, `SKETCH*.md`, audit files on A3, `/tmp/coord` files. The level is 1.
+* *Disclosure:* `MAIN_READY_A3.txt` was read completely at 15:20 PT, because the first message of the task named it as the place of the md5 values; the instruction to use only the names in it came later. Besides names and md5 values it says that the constructor uses a master inequality with free functions M, P, γ, 55 intervals and 313 cells for 1.003 ≤ λ ≤ 8/3 and a separate region 1 ≤ λ ≤ 1.003. It contains no formula. At that time my route, the lemmas and the search program were fixed, and the search was already running; nothing was taken from this file.
+* The certificate depends on floating-point optimization only for its discovery.
+* Files in `code_blind_A3/`: `search6.py`, `ball6.py`, `make6.py`, `merge6.py` (search), `certificate6.json` (the certificate), `certificate6_table.txt` (overview), `verify6.py`, `verify6_output.txt` (first verification), `to_text6.py`, `verify6.cpp`, `verify6_cpp_output.txt` (second verification), `negative_control6.py`, `ellipsoids6.py`, `check_bodies6.py`, `refute_revolution6.py` with their outputs.

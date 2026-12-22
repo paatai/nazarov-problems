@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+Folder: targets/busemann-petty-5-linear, part A5 (problem N112, Problem 5 of Busemann and Petty). Tuesday 22 December 2026, 15:47 PT. The files listed below are frozen; corrections only in separate files.
+
+Theorem 1''' (COMPUTER-ASSISTED, interval arithmetic). Every origin-symmetric convex body K in R^12 with h_K(u) |K cap u^perp| = const is an ellipsoid. No smoothness, further symmetry or closeness to a ball is assumed.
+
+Proof: Lemma 1 and Propositions 2, 3 of constructor_A3.md, the test for the high degrees of constructor_A4.md, Section 1 (b), and 128 verified certificates that cover all parameters.
+Programs: code_A4/verify4.cpp (frozen, unchanged; 0.953 s CPU time), code_A5/check_cover5.py (code_A2/check_cover.py with one rounding step corrected; about 3 minutes).
+Not claimed: n = 3, n = 4, n >= 13; Problem 8.
+
+md5:
+  8c44184913a7e5593639cd4a8cc2593b  constructor_A5.md
+  0a5eea65fff48f763726d399cffc3e79  code_A5/certs_n12.txt
+  837356a676a09023cb267721f5dd98f4  code_A5/verify_n12.txt
+  93af3f20c4e93195aa047234fe906bb8  code_A5/cover_n12.txt
+  245dbdba09cf13c701c698031e9f95a5  code_A5/check3_n12.txt
+  e9cbb17786e8806014d668d8a010dcaf  blind_statements_A5.md
+  d7e1370e5d442ebc5e5bf2aa80770d16  code_A5/check_cover5.py
+  5723086a9c3c30d2dfbb80a8496ecd47  code_A4/verify4.cpp

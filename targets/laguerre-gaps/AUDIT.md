@@ -61,7 +61,7 @@ Sheet N134: status line (eighth pass), (9)(b), (9)(e) and its proof (the special
 
 ---
 
-# Part A2 (`constructor_A2.md`), ninth pass, recorded 15:34 PT
+# Part A2 (`constructor_A2.md`), ninth pass, recorded 15:50 PT
 
 **Verdict: Theorem 4, Corollary 5 for equal atoms, Theorem 7 and Proposition 9 are VERIFIED (hostile audit; blind reconstruction of level 1; no correction of a statement). The criterion with single distances (second part of Corollary 8) is WITHDRAWN, because its hypothesis (1.2) is false. N134 stays PARTIAL; no new case of the question.**
 
@@ -79,7 +79,7 @@ Notation of `constructor_A2.md`: ‖·‖_a, 𝒯_n(c), C_k(t), G_ii(t), 𝒫, T
 | `ERRATA_A2.md` | 81cf6e45f0da929cb1d6fd2bb28bc343 | F1 (withdrawal), F2 (credit), H1–H3 |
 | `audit_hostile_A2.md` | e02c0864de6d5aab4a9eac552f48e417 | hostile audit, final 14:45 PT; code in `code_audit_A2/` |
 | `blind_statements_A2.md` | 62747b817b5e8b0ddbe46987e2b1b329 | Statements 4, 5, 7, 9; compared with `constructor_A2.md`: the same statements, Corollary 5 only for equal atoms; Corollary 8 is not among them |
-| `blind_reconstruction_A2.md` | 645873e2262fd8f767fab1c1616edc90 | blind reconstruction, level 1; proofs 15:00–15:05 PT, literature 15:07 PT; code in `code_blind_A2/` |
+| `blind_reconstruction_A2.md` | 645873e2262fd8f767fab1c1616edc90 | blind reconstruction, level 1; proofs 15:00–15:05 PT, literature 15:06–15:07 PT; unchanged at 15:50 PT; code in `code_blind_A2/` |
 | `code_record/third_reading_A2.py`, `.txt` | 02b0cdf68d8e56b0c2da3621a1450325, 1425a43db978cde5dfa8d468d3d4effd | third reading |
 
 Corrected notes: `SKETCH.md` (new item 12), `READY_A2.txt` (last line), `FOR_THE_PAPER.md`.

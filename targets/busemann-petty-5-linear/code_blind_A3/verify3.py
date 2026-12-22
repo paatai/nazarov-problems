@@ -22,6 +22,7 @@ def parts(x,rho,D,c,w,on,mv=None):
         for j in range(i,m): row=row+g[j]*iv((Fr(x['A'][i][j])/2+Fr(x['A'][j][i])/2)*(1 if i==j else 2))
         U=U+row*g[i]
     l=x['l']; U=U+(p_(n-1)-1.)*iv(l[0])+b1*iv(l[1])+(p_(n+2)-(1. if w is None else w))*iv(l[2])+((p_(n)-1.)*iv(l[3]) if mv is None else p_(n)*iv(l[3])+mv)
+    if x.get('lc'): U=U+(c-1.)*((p_(n-1)-1.)*iv(x['lc'][0])+b1*iv(x['lc'][1]))
     Bm=x['Bx']; Y=None
     for i in range(m):
         for j in range(i,m):
@@ -129,7 +130,7 @@ def spos(x,r,R):
         s=s-t
     return bool(np.all(s.lo>0))
 def dims(x):
-    n=x['n']; c0,wm=Fr(x['c0'])+EPS,Fr(x['wm'])+EPS; v2=min(c0**n,Fr(float(up(float(wm)**(1/3))))+EPS); assert v2**3>=wm or v2==c0**n; return rlo(n,Fr(1),v2,Fr(1)),Rhi(n,c0,Fr(1),wm),float(up(float(c0)))
+    n=x['n']; c0,wm=Fr(x['c0'])+EPS,Fr(x['wm'])+EPS; v2=min(c0**n,Fr(float(up(float(wm)**(1/3))))+EPS); assert v2**3>=wm or v2==c0**n; w1=Fr(x.get('w1',1)); w1=w1-EPS if w1>1 else w1; return rlo(n,Fr(1),v2,w1),Rhi(n,c0,Fr(1),wm),float(up(float(c0)))
 def verify_strip(x,frac=.02):
     x=prep(x); ok,msg=matrices(x)
     if not ok: return False,msg
@@ -207,13 +208,16 @@ def verify_cornerg(x,x0,D0,s0):
     G,Y=f(H(I(er[ia],er[ia+1]),{0:iv(1.)}),H(I(eD[ib],eD[ib+1]),{1:iv(1.)}),H(I(ec[ic],ec[ic+1]),{2:iv(1.)})); g0=f(H(I(1.),{0:iv(1.)}),H(I(0.),{1:iv(1.)}),H(I(1.),{2:iv(1.)}))[0]
     if not np.all(Y.v.hi<0): return False,'Y near the ball %.2e'%Y.v.hi.max()
     assert g0.v.lo<=0<=g0.v.hi and g0.g[0].lo<=0<=g0.g[0].hi
-    ab=lambda k:float(np.max(np.maximum(np.abs(G.h[k].lo),np.abs(G.h[k].hi)))) if k in G.h else 0.; Hxx=float(np.max(G.h[(0,0)].hi)); a=-float(g0.g[1].hi); l2=float(g0.g[2].hi); eta=float(up(ce-1)); S1,S2,S3,S4,S5=ab((0,2)),ab((0,1)),ab((1,1)),ab((1,2)),max(0.,float(np.max(G.h[(2,2)].hi)))
-    if not(Hxx<0 and a>0 and l2<0): return False,'signs Hxx %.4f a %.5f l2 %.5f'%(Hxx,a,l2)
+    ab=lambda k:float(np.max(np.maximum(np.abs(G.h[k].lo),np.abs(G.h[k].hi)))) if k in G.h else 0.; Hxx=float(np.max(G.h[(0,0)].hi)); a=-float(g0.g[1].hi); l2=float(g0.g[2].hi); eta=float(up(ce-1)); S1,S2,S3,S4=ab((0,2)),ab((0,1)),ab((1,1)),ab((1,2)); Hcc=float(np.max(G.h[(2,2)].hi)); S5=max(0.,Hcc)
+    if not(Hxx<0 and a>0 and l2<=1e-15): return False,'signs Hxx %.4f a %.5f l2 %.5f'%(Hxx,a,l2)
     good=False
-    for fr in np.linspace(.05,.94,60):
-        th1,th2=-Hxx*fr,-Hxx*(.99-fr); q1=l2+(S1*S1*eta/th1+S5*eta+S4*D0)/2; q2=-a+(S2*S2*D0/th2+S3*D0+S4*eta)/2
-        if q1<-1e-6 and q2<-1e-6: good=True; break
-    if not good: return False,'Taylor: Hxx %.4f a %.5f l2 %.5f S %s'%(Hxx,a,l2,np.round([S1,S2,S3,S4,S5],3))
+    for fr in np.linspace(.02,.98,97):   # first test: the quadratic form in (rho-1,c-1) is negative (part 1-fr of Hxx), the rest of Hxx is used for the terms with D
+        if Hcc<0 and S1*S1*1.0000001<(1-fr)*Hxx*Hcc and -a+S2*S2*D0/(-2*fr*Hxx)+S3*D0/2+S4*eta<-1e-7 and x['l'][1]<=0: good=True; break
+    if not good and l2<0:
+     for fr in np.linspace(.05,.94,60):
+         th1,th2=-Hxx*fr,-Hxx*(.99-fr); q1=l2+(S1*S1*eta/th1+S5*eta+S4*D0)/2; q2=-a+(S2*S2*D0/th2+S3*D0+S4*eta)/2
+         if q1<-1e-6 and q2<-1e-6: good=True; break
+    if not good: return False,'Taylor: Hxx %.4f Hcc %.4f a %.5f l2 %.5f S %s'%(Hxx,Hcc,a,l2,np.round([S1,S2,S3,S4,S5],3))
     ok,msg=restg(x,r,R,1.,ce,x0,D0); return ok,msg+', r %.4f R %.4f'%(float(r),float(R))
 def _one(x): s=[]; r=verify_box(x,stat=s); return r[0],r[1],sum(s)
 if __name__=='__main__':

@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+python3 verify6.py certificate6.json
+moment constants (Lemma 3): 85 verified 1s
+intervals of lambda: 44 cover [1,8/3]
+covering of (lambda,N): complete 1s
+record 10 failed 0 5s
+record 20 failed 0 10s
+record 30 failed 0 14s
+record 40 failed 0 19s
+record 50 failed 0 23s
+record 60 failed 0 26s
+record 70 failed 0 29s
+record 80 failed 0 32s
+record 90 failed 0 35s
+record 100 failed 0 38s
+records 0..104 of 105, failed 0, polynomial boxes 74236, other boxes 250761, 40s
+ALL VERIFIED

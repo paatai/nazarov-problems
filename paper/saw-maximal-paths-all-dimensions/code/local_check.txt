@@ -1,0 +1,7 @@
+Lemma 3.1: all rooms have 20 sites, longest passages with 22 sites; their numbers for c = -2, -1, 0: [6, 4, 6]
+Lemma 5.2: phi < phi(y) on N[U] except for y and y+a, 1296 cases
+Lemmas 4.3, 4.4: box (20, 20), all 7496 pairs, cases {'I.1': 6, 'I.2': 7466, 'II.1': 8, 'II.2': 16}: no failure
+Lemmas 4.3, 4.4: box (20, 23), all 8570 pairs, cases {'I.1': 9, 'I.2': 8537, 'II.1': 8, 'II.2': 16}: no failure
+Lemmas 4.3, 4.4: box (40, 40), all 27736 pairs, cases {'I.1': 11, 'I.2': 27701, 'II.1': 8, 'II.2': 16}: no failure
+Lemmas 4.3, 4.4: d = 3, side 20, 6000 random pairs, cases {'I.1': 174, 'I.2': 5609, 'II.1': 87, 'II.2': 130}: no failure
+Lemmas 4.3, 4.4: d = 4, side 20, 1200 random pairs, cases {'I.1': 15, 'I.2': 1172, 'II.1': 5, 'II.2': 8}: no failure

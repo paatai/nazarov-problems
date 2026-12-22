@@ -163,11 +163,11 @@ A further proof for n = 3, 4, 5 is in `../busemann-petty-8-dim-n`; it had not be
 | constructor | `code_A3/p8_n6.py`, `region_n6.py` | search and first check, double precision with margins (region: ball arithmetic) |
 | | `code_A3/verify_n6.py`, `verify_region_n6.py` | numpy interval arithmetic; 368 of 368 records; run again by the auditor |
 | | `code_audit_A3/verify6.cpp`, `region6_check.cpp` | own programs of the audit; everything in interval arithmetic, no tolerance in the covering; 368 of 368 records, region proved |
-| blind reconstruction | `code_blind_A3/verify6.py` | ball arithmetic, 200 bits; ALL VERIFIED |
+| blind reconstruction | `code_blind_A3/verify6.py` | ball arithmetic, 200 bits; 105 of 105 cells, covering complete; read and run again by the recorder |
 
 *Points of wording from the audit* (`constructor_A3.md` is frozen; they are listed here, and the sheet text has them): (1) lower bound of the left side = Dirichlet energy plus E ρ⁵g(ρ), g may be negative; normalised mean; (H) for almost all directions. (2) "λ ≥ 2.4305" → 2.4306. (3) 1+E M−E γ > 0 by Proposition 3. (4) For a proof of the inequalities refer to `code_audit_A3/`. (5) Borel functions; inf instead of min in Lemma 10. (6) r₁ is 0.8 or 0.9 times a lower bound of the radius of the ball of the same volume.
 
-*Third reading.* The recorder (author of the audits A, A2, A3) read the blind reconstruction and checked its Sections 1–7 and 9 step by step; no error. He did not write a program for its certificate. The text on the sheet was written by him.
+*Third reading.* The recorder (author of the audits A, A2, A3) read the blind reconstruction and checked its Sections 1–7 and 9 step by step; no error. He read its program `verify6.py`, too, but did not write an own program for its certificate. The text on the sheet was written by him.
 
 ### 9.3. Known and new
 

@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+n=3: max deviation of the checks (mean a=1, volume, Blaschke-Santalo equality) 4.9e-14; min of (right-left): Proposition 3 -4.44e-16, Lemma 1(a) 1.52e-16
+n=4: max deviation of the checks (mean a=1, volume, Blaschke-Santalo equality) 6.3e-14; min of (right-left): Proposition 3 -6.66e-16, Lemma 1(a) 2.48e-17
+n=5: max deviation of the checks (mean a=1, volume, Blaschke-Santalo equality) 7.4e-14; min of (right-left): Proposition 3 -4.44e-16, Lemma 1(a) 3.55e-17
+n=6: max deviation of the checks (mean a=1, volume, Blaschke-Santalo equality) 8.4e-14; min of (right-left): Proposition 3 -4.44e-16, Lemma 1(a) -1.96e-16
+n=8: max deviation of the checks (mean a=1, volume, Blaschke-Santalo equality) 1.0e-13; min of (right-left): Proposition 3 -2.22e-16, Lemma 1(a) 2.69e-17

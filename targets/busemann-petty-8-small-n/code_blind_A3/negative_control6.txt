@@ -1,0 +1,20 @@
+Curated by Paata Ivanisvili
+unchanged                        verify6.cpp: ALL VERIFIED       verify6.py (this cell): verified in this range
+F: mu + 0.05                     verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+F: all beta_i times 0.9          verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+phi: delta - 1e-4                verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+phi: gamma 1% smaller            verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+g: one step 1e-3 larger          verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+omega: sum above 1               verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+bound of E X_f 2% smaller        verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+bound of E|Y_f| 2% smaller       verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+bound M_j 2% smaller             verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+eta 5% smaller                   verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+ball: k times 3                  verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+ball: C 1% smaller               verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+ball: B_1 larger by 1e-3         verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+empty cell: signs changed        verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+one cell deleted                 verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+N+ of an interval 1e-3 smaller   verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+moment constant A_8 1% smaller   verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED
+last interval ends at 2.6666     verify6.cpp: SOMETHING FAILED   verify6.py (this cell): SOMETHING FAILED

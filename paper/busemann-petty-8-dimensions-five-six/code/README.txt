@@ -19,6 +19,10 @@ Second verification (Python with numpy and mpmath; the inequalities (5.7) and (6
   python3 verify_n6.py p8_n6_certificates.json                            (output: verify_n6.txt)
   python3 verify_region_n6.py                                             (output: verify_region_n6.txt)
 
-Search programs (not needed for the proof; numpy, scipy, mpmath, python-flint):
+Second proof for n = 6 (Section 7.5; Python with python-flint, ball arithmetic with 200 bits):
+
+  python3 second_n6.py second_n6_certificates.json                        (output: second_n6.txt; last line "ALL VERIFIED")
+
+Search programs for the first proof (not needed for the proof; numpy, scipy, mpmath, python-flint):
 
   search_n5.py 5, search_n6.py 6 1.003 2.666666666666667 .0004 records.json, search_region_n6.py

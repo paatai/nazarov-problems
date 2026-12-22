@@ -1,0 +1,34 @@
+Curated by Paata Ivanisvili
+cube                 lam=1.173 N=1.057 r0=1.001 rmax=0.7492 h=1.4 mom=0.9796 D=1.312 EG=-0.3911 V2=1.068 U=0.008085 Gam=0.00101 Levy=0.09529 Xf=0.1142 Yf=0.01174 tail=0.0005352 gap=1.683 EF=0.08451 kind=cell
+cross-polytope       lam=1.12 N=1.035 r0=1.247 rmax=0.8488 h=1.385 mom=0.9801 D=0.5488 EG=-0.4654 V2=0.4241 U=0.003969 Gam=0.001497 Levy=0.1718 Xf=0.06059 Yf=0.009886 tail=0.001028 gap=1.023 EF=0.01526 kind=cell
+double cone/cube     lam=1.153 N=1.049 r0=1.081 rmax=0.802 h=1.265 mom=0.9798 D=1.011 EG=-0.4562 V2=0.8268 U=0.006127 Gam=0.0002206 Levy=0.1391 Xf=0.1146 Yf=0.01129 tail=0.0009916 gap=1.485 EF=0.02927 kind=cell
+double cone          lam=1.059 N=1.018 r0=1.279 rmax=0.7995 h=1.402 mom=0.9791 D=0.3033 EG=-0.2035 V2=0.229 U=0.002128 Gam=0.000173 Levy=0.08102 Xf=0.01981 Yf=0.01027 tail=0.0003422 gap=0.5058 EF=0.007252 kind=cell
+D6 roots             lam=1.062 N=1.02 r0=1.299 rmax=0.6878 h=1.411 mom=0.979 D=0.4466 EG=-0.1638 V2=0.366 U=0.002781 Gam=0.0001046 Levy=0.07572 Xf=0.01981 Yf=0.01027 tail=0.0003422 gap=0.6109 EF=0.007698 kind=cell
+cylinder             lam=1.076 N=1.026 r0=0.9997 rmax=0.6926 h=1.401 mom=0.979 D=0.5447 EG=-0.1702 V2=0.4418 U=0.003205 Gam=6.359e-05 Levy=0.07296 Xf=0.0272 Yf=0.0101 tail=0.0005866 gap=0.7144 EF=0.01265 kind=cell
+ball + spike 1.2     lam=1.051 N=1.016 r0=1.284 rmax=0.7206 h=1.378 mom=0.9789 D=0.2733 EG=-0.1567 V2=0.2059 U=0.002007 Gam=9.213e-05 Levy=0.06538 Xf=0.02529 Yf=0.009633 tail=0.0002014 gap=0.4278 EF=0.006808 kind=cell
+ball + spike 1.5     lam=1.053 N=1.017 r0=1.288 rmax=0.7598 h=1.388 mom=0.979 D=0.2773 EG=-0.1666 V2=0.2106 U=0.00204 Gam=7.191e-05 Levy=0.06979 Xf=0.05893 Yf=0.009909 tail=0.0002014 gap=0.4437 EF=0.005164 kind=cell
+ball + spike 2.0     lam=1.056 N=1.018 r0=1.271 rmax=0.795 h=1.399 mom=0.979 D=0.2898 EG=-0.1861 V2=0.2195 U=0.002131 Gam=5.993e-05 Levy=0.07735 Xf=0.05893 Yf=0.009909 tail=0.0002014 gap=0.4759 EF=0.005604 kind=cell
+ball + 6 spikes      lam=1.087 N=1.026 r0=1.217 rmax=0.8174 h=1.406 mom=0.9796 D=0.3625 EG=-0.3589 V2=0.267 U=0.00295 Gam=0.0005155 Levy=0.1217 Xf=0.05897 Yf=0.008187 tail=0.0005854 gap=0.7247 EF=0.009116 kind=cell
+random 7             lam=1.114 N=1.034 r0=1.208 rmax=0.8283 h=1.41 mom=0.98 D=0.5377 EG=-0.5019 V2=0.4187 U=0.003343 Gam=0.0003565 Levy=0.1599 Xf=0.07905 Yf=0.009787 tail=0.001031 gap=1.051 EF=0.01214 kind=cell
+random 7             lam=1.111 N=1.033 r0=1.22 rmax=0.8129 h=1.405 mom=0.9799 D=0.5247 EG=-0.4684 V2=0.4073 U=0.003559 Gam=0.001092 Levy=0.1531 Xf=0.07905 Yf=0.009879 tail=0.001031 gap=1.003 EF=0.01179 kind=cell
+random 7             lam=1.112 N=1.033 r0=1.229 rmax=0.8839 h=1.382 mom=0.98 D=0.516 EG=-0.466 V2=0.3986 U=0.003406 Gam=0.0009392 Levy=0.1513 Xf=0.0782 Yf=0.009625 tail=0.001031 gap=0.9924 EF=0.01148 kind=cell
+random 7             lam=1.117 N=1.035 r0=1.217 rmax=0.8891 h=1.374 mom=0.9801 D=0.5329 EG=-0.4836 V2=0.4102 U=0.003641 Gam=0.0001206 Levy=0.1669 Xf=0.05974 Yf=0.009827 tail=0.0009971 gap=1.025 EF=0.01473 kind=cell
+random 8             lam=1.112 N=1.033 r0=1.216 rmax=0.8776 h=1.387 mom=0.98 D=0.5143 EG=-0.5001 V2=0.3975 U=0.003395 Gam=0.0003569 Levy=0.1614 Xf=0.07835 Yf=0.009596 tail=0.001031 gap=1.025 EF=0.01144 kind=cell
+random 8             lam=1.117 N=1.035 r0=1.216 rmax=0.8896 h=1.325 mom=0.9801 D=0.5427 EG=-0.5006 V2=0.421 U=0.003494 Gam=0.0001528 Levy=0.1635 Xf=0.05974 Yf=0.009596 tail=0.0009971 gap=1.053 EF=0.01465 kind=cell
+random 8             lam=1.106 N=1.032 r0=1.201 rmax=0.8117 h=1.359 mom=0.9798 D=0.5129 EG=-0.4383 V2=0.3972 U=0.003327 Gam=0.0006155 Levy=0.1397 Xf=0.04196 Yf=0.009483 tail=0.001036 gap=0.9582 EF=0.01319 kind=cell
+random 8             lam=1.101 N=1.031 r0=1.237 rmax=0.8315 h=1.365 mom=0.9798 D=0.4691 EG=-0.421 V2=0.3575 U=0.003311 Gam=0.0006715 Levy=0.1384 Xf=0.04196 Yf=0.009452 tail=0.001036 gap=0.8962 EF=0.012 kind=cell
+random 10            lam=1.102 N=1.031 r0=1.203 rmax=0.8018 h=1.374 mom=0.9798 D=0.4851 EG=-0.4409 V2=0.3724 U=0.003156 Gam=0.0003653 Levy=0.1369 Xf=0.04196 Yf=0.009495 tail=0.001036 gap=0.9325 EF=0.01246 kind=cell
+random 10            lam=1.098 N=1.03 r0=1.209 rmax=0.8077 h=1.371 mom=0.9797 D=0.4687 EG=-0.3992 V2=0.3597 U=0.003314 Gam=0.0007353 Levy=0.1312 Xf=0.04196 Yf=0.009482 tail=0.001036 gap=0.8729 EF=0.01212 kind=cell
+random 10            lam=1.103 N=1.031 r0=1.218 rmax=0.8468 h=1.305 mom=0.9798 D=0.4719 EG=-0.4226 V2=0.3597 U=0.003251 Gam=0.0002773 Levy=0.1352 Xf=0.04193 Yf=0.009366 tail=0.001036 gap=0.9005 EF=0.01232 kind=cell
+random 10            lam=1.094 N=1.029 r0=1.21 rmax=0.8069 h=1.358 mom=0.9796 D=0.4548 EG=-0.393 V2=0.349 U=0.002873 Gam=0.0006188 Levy=0.1209 Xf=0.02769 Yf=0.01112 tail=0.001037 gap=0.8525 EF=0.01146 kind=cell
+random 14            lam=1.087 N=1.027 r0=1.216 rmax=0.8609 h=1.336 mom=0.9795 D=0.4111 EG=-0.3332 V2=0.3134 U=0.003014 Gam=0.000472 Levy=0.1067 Xf=0.0588 Yf=0.008086 tail=0.0005854 gap=0.7482 EF=0.009175 kind=cell
+random 14            lam=1.095 N=1.029 r0=1.212 rmax=0.8495 h=1.357 mom=0.9797 D=0.4468 EG=-0.3866 V2=0.3403 U=0.003277 Gam=0.0003378 Levy=0.1245 Xf=0.02766 Yf=0.01104 tail=0.001037 gap=0.8377 EF=0.01173 kind=cell
+random 14            lam=1.094 N=1.029 r0=1.227 rmax=0.8238 h=1.383 mom=0.9797 D=0.4418 EG=-0.405 V2=0.3365 U=0.003072 Gam=0.00122 Levy=0.1273 Xf=0.02769 Yf=0.01108 tail=0.001037 gap=0.8515 EF=0.01137 kind=cell
+random 14            lam=1.092 N=1.028 r0=1.235 rmax=0.8038 h=1.288 mom=0.9796 D=0.4408 EG=-0.3848 V2=0.3367 U=0.00302 Gam=0.00068 Levy=0.1208 Xf=0.02769 Yf=0.01112 tail=0.001037 gap=0.8298 EF=0.01119 kind=cell
+random 20            lam=1.092 N=1.028 r0=1.18 rmax=0.856 h=1.289 mom=0.9796 D=0.4385 EG=-0.3744 V2=0.3349 U=0.003158 Gam=0.0006152 Levy=0.1178 Xf=0.02757 Yf=0.01096 tail=0.001037 gap=0.8167 EF=0.01125 kind=cell
+random 20            lam=1.083 N=1.025 r0=1.252 rmax=0.8083 h=1.354 mom=0.9795 D=0.3757 EG=-0.3512 V2=0.2836 U=0.002674 Gam=3.28e-05 Levy=0.1097 Xf=0.05897 Yf=0.008184 tail=0.0005854 gap=0.7308 EF=0.008309 kind=cell
+random 20            lam=1.086 N=1.026 r0=1.194 rmax=0.8079 h=1.354 mom=0.9795 D=0.4175 EG=-0.3327 V2=0.3209 U=0.002981 Gam=9.57e-05 Levy=0.1075 Xf=0.05897 Yf=0.008204 tail=0.0005854 gap=0.7544 EF=0.008965 kind=cell
+random 20            lam=1.084 N=1.026 r0=1.213 rmax=0.8404 h=1.367 mom=0.9795 D=0.403 EG=-0.3167 V2=0.308 U=0.002993 Gam=3.455e-05 Levy=0.1028 Xf=0.05897 Yf=0.00816 tail=0.0005854 gap=0.7233 EF=0.008797 kind=cell
+bodies 30; must be >=1: min rho/bound 0.9997, h/bound 1.2650; must be <=1: rho/upper bound 0.8896, moments 0.9801
+must be >=0 (smallest values): V2 2.06e-01, U 2.01e-03, Gam 3.28e-05, Levy 6.54e-02, Xf 1.98e-02, Yf 8.09e-03, tail 2.01e-04, gap 4.28e-01, EF 5.16e-03 ; bodies in cells: 30
+smallest V2/N^(2/3)-1-E Gamma: 0.4299

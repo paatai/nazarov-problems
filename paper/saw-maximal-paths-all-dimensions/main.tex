@@ -28,7 +28,6 @@
 \newcommand{\Nb}{\mathrm{N}}
 \newcommand{\cB}{\mathcal{B}}
 \newcommand{\cC}{\mathcal{C}}
-\newcommand{\cD}{\mathcal{D}}
 \newcommand{\cG}{\mathcal{G}}
 \newcommand{\cH}{\mathcal{H}}
 \newcommand{\cK}{\mathcal{K}}
@@ -39,7 +38,6 @@
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\cU}{\mathcal{U}}
 \newcommand{\cV}{\mathcal{V}}
-\newcommand{\cW}{\mathcal{W}}
 \newcommand{\cX}{\mathcal{X}}
 \newcommand{\bb}{b^{*}}
 \newcommand{\inb}{\partial_{\mathrm{in}}}
@@ -892,13 +890,28 @@ Then $\abs{\cB'\cap P_0}>\frac18\delta_1h_0a_0^{d-1}$.
 \begin{proof}
 The set $P_0$ is the plate $P(e_1,z_0,a_0;1,2h_0)$ with $z_0=v_0-e_1+\lfloor\frac\ell2\rfloor(e_2+\dots+e_d)$. So the level is $\tau(x)=x_1-\xi_1-R$, and the last layer of $\cQ_\xi$ has the level $0$. Then the levels on $P_0$ are $1,\dots,2h_0$, and those on $P_0+2h_0e_1$ are $2h_0+1,\dots,4h_0$. Let $A$ be the set of the possible projections $(x_2,\dots,x_d)$ of the sites of $P_0$. All sites $x$ with $(x_2,\dots,x_d)\in A$ and with a level between $-D_1$ and $0$ belong to $\cQ_\xi$ and are open, and those with the level $-D_1$ belong to $\cS_\xi\subset\cB$, because $R$ is much larger than $\ell$.
 
-Suppose that $\abs{\cB'\cap P_0}\le\frac18\delta_1h_0a_0^{d-1}$. We follow the proof of Lemma~\ref{l:flat} for $P=P_0$, $a=a_0$ and $h=h_0$, with the following changes.
+Suppose that $\abs{\cB'\cap P_0}\le\frac18\delta_1h_0a_0^{d-1}$. We argue as in the proof of Lemma~\ref{l:flat}. The role of the layer $\Lambda_0$ is now played by the set $\{x:\tau(x)=-D_1,\ (x_2,\dots,x_d)\in A\}$. It is contained in $\cS_\xi$, so it contains no site of $\cH$ and no site of $V(r)$. Let $F=F(P_0)$ and $F'=F(P_0+2h_0e_1)$. We assume that $\ell$ is large; so $h_0$ is as large as we want.
 
-\emph{Steps 1 and 2.} There is an integer $t_1$ with $2\le t_1\le\frac{h_0}2$ such that the layer $\Lambda_1=\{x\in P_0:\tau(x)=t_1\}$ contains at most $\frac12\delta_1a_0^{d-1}$ sites of $\cB'$. We take $F=F(P_0)$ disjoint crossings of $P_0$. From each of them we keep only the part that begins with its last site of level $1$, and in front of it we put the vertical segment that consists of the sites with the levels $-D_1,\dots,0$ and the same projection as this site. We get $F$ disjoint open paths, which begin in $\cS_\xi\subset\cB$. So they are contained in $G_*$. The layer $\Lambda_0=\{x:\tau(x)=-D_1,\ (x_2,\dots,x_d)\in A\}$ contains no site of $\cH$, so (e1) is empty. We drop the paths with a site of $\cB'$ in $\Lambda_1$. For the other paths we define $x_j$, $u=x_k$ and the kinds (I) and (II) as before; $x_k$ exists because the first site of the path belongs to $\cB$. For the kind (I) the level of $y$ lies between $-D_1+1$ and $2h_0$, because $\Lambda_0$ contains no site of $\cH$.
+\emph{Step 1: the paths.} There is an integer $t_1$ with $2\le t_1\le\frac{h_0}2$ such that the layer $\Lambda_1=\{x\in P_0:\tau(x)=t_1\}$ contains at most $\frac12\delta_1a_0^{d-1}$ sites of $\cB'$. We take $F$ disjoint crossings of $P_0$. From each of them we keep only the part that begins with its last site of level $1$, and in front of it we put the vertical segment that consists of the sites with the levels $-D_1,\dots,0$ and the same projection as this site. We get $F$ disjoint open paths, which begin in $\cS_\xi$. So they are contained in $G_*$. We drop the at most $\frac12\delta_1a_0^{d-1}$ paths with a site of $\cB'$ in $\Lambda_1$. Let $x_0,\dots,x_q$ be one of the other paths. Let $x_j$ be its first site in $\Lambda_1$, and let $u=x_k$ be its last site in $\cB'$ before $x_j$. It exists, because $x_0\in\cS_\xi\subset\cB$. The sites $x_{k+1},\dots,x_j$ belong to $\cH$. As before Lemma~\ref{l:contact} shows that $u\in\cB$ and that there are two kinds of paths.
+\begin{itemize}
+\item[(I)] There is $k'>k$ such that $y=x_{k'}\in V(r)$, and the sites $x_{k+1},\dots,x_{k'-1}$, if there are any, belong to a live piece $D$ with $u(D)=u$. Then $(u,y)$ is a landing. The level of $y$ lies between $-D_1+1$ and $2h_0$, because the sites of the path with the level $-D_1$ belong to $\cS_\xi$ and not to $V(r)$.
+\item[(II)] All sites $x_{k+1},\dots,x_q$ belong to a live piece $D$ with $u(D)=u$. Then $D$ contains the path $x_j,\dots,x_q$ in $P_0$ from the level $t_1\le\frac{h_0}2$ to the level $2h_0$.
+\end{itemize}
+In the case (I) the site $y$ can lie in the outer layers of $\cQ_\xi$, with a level between $-D_1+1$ and $0$.
 
-\emph{Steps 3 and 4.} These steps concern the part of $P_0$ with levels of at least $\frac{h_0}2$. The sets $X$ lie in $w_0^-$ if $\ell$ is large, so Lemma~\ref{l:well}(2) can be applied. Nothing else changes, and we get landings $(u_i,y_i)$ with \eqref{e:lowerN}, whose sites $y_i$ have projections in $A$ and levels between $-D_1+1$ and $2h_0$.
+\emph{Step 2: the landings.} For different paths of the kind (II) the pieces $D$ are disjoint. As in Step~3 of the proof of Lemma~\ref{l:flat} we drop the at most $C_d\delta_1a_0^{d-1}$ paths for which $D$ meets $S(P_0)$ or has more than $h_0/\delta_1$ sites in $P_0$. For each of the other paths of the kind (II) we get numbers $t_2\in[\frac{h_0}2+1,h_0]$ and $t_3\in[\frac{3h_0}2,2h_0-3]$ such that $D$ has at most $8/\delta_1$ sites in each of the layers $\{t_2-1\le\tau<t_2\}$ and $\{t_3\le\tau<t_3+1\}$ of $P_0$, and a component $X$ of $D\cap\{x\in P_0:t_2\le\tau(x)<t_3\}$ with at least $\frac{h_0}3\ge(\ln\ell)^3$ sites. The levels on $X$ are larger than $\frac{h_0}2>4L_1$, and the other coordinates of the sites of $X$ are far from the boundary of $w_0$. So $X\subset w_0^-$, and we can apply Lemma~\ref{l:well}(2). As before it follows that the set $Y_D$ of the sites of $V(r)$ with a neighbour in $X$ is contained in $P_0$ and has at least
+\[
+m_0=\alpha\Bigl(\frac{h_0}3\Bigr)^{(d-1)/d}-\frac{16}{\delta_1}-1\ge16d
+\]
+elements. By Hall's theorem, as in Step~4 of the proof of Lemma~\ref{l:flat}, we get landings $(u_i,y_i)$, $1\le i\le N$, with different $u_i$ and different $y_i$, such that \eqref{e:lowerN} holds for $a=a_0$. The projections of the sites $y_i$ belong to $A$, and their levels lie between $-D_1+1$ and $2h_0$.
 
-\emph{Steps 5 and 6.} Let $\cC$ be the set of the sites with levels between $-D_1$ and $6h_0$ whose projections belong to the cube with the same centre as $A$ and with the side $a_0-4\sqrt d$. As before $\cC\subset\bb\setminus\inb Q$, $\abs\cC\le\frac14\Lambda$ and $\abs{S(\cC)}\le C_d\delta_1a_0^{d-1}$. We drop the landings with $y_i\notin\cC\setminus S(\cC)$. Let $\Sigma$ be a set of $F(P_0+2h_0e_1)$ open sites that meets all crossings of $P_0+2h_0e_1$. Consider a half-strand $\sigma$ that starts next to $y_i$, its first site $x'$ outside of $\cC$, and the site $x$ before $x'$. If $x'$ has the level $-D_1-1$, then $x\in\cS_\xi$. But $x\in V(r)$, and $\cS_\xi$ contains no site of $V(r)$. So this is impossible. Hence $\sigma$ contains a site of $S(\cC)$ or of $\Sigma$. We get \eqref{e:upperN} and the same contradiction as before.
+\emph{Step 3: the count.} Let $\cC$ be the set of the sites with levels between $-D_1$ and $6h_0$ whose projections belong to the cube with the same centre as $A$ and with the side $a_0-4\sqrt d$. As before $\cC\subset\bb\setminus\inb Q$, $\abs\cC\le\frac14\Lambda$ and $\abs{S(\cC)}\le C_d\delta_1a_0^{d-1}$. We drop the at most $C_d\delta_1a_0^{d-1}$ landings with $y_i\notin\cC\setminus S(\cC)$. Let $\Sigma$ be a set of $F'$ open sites in $P_0+2h_0e_1$ that meets all crossings of $P_0+2h_0e_1$. Every site of $\cC$ with a level between $2h_0+1$ and $4h_0$ belongs to $P_0+2h_0e_1$. Let $\sigma$ be one of the $2N$ half-strands of the remaining landings, and let it start next to $y_i$. By Lemma~\ref{l:half} it contains a site outside of $\cC$. Let $x'$ be the first one, and let $x$ be the site before $x'$; so $x\in V(r)\cap\cC$.
+\begin{itemize}
+\item If the level of $x'$ is $-D_1-1$, then $x$ has the level $-D_1$ and belongs to $\cS_\xi$. This is impossible, because $\cS_\xi$ contains no site of $V(r)$.
+\item If the projection of $x'$ does not belong to the smaller cube, then $x\in S(\cC)$. So $x\ne y_i$, and $\sigma$ contains a site of $S(\cC)$.
+\item If the level of $x'$ is larger than $6h_0$, then the part of $\sigma$ before $x'$ contains a crossing of $P_0+2h_0e_1$, because the level of $y_i$ is at most $2h_0$. So $\sigma$ contains a site of $\Sigma$.
+\end{itemize}
+The half-strands are disjoint. So $2N\le\abs{S(\cC)}+F'\le F+C_d\delta_1a_0^{d-1}$. Together with \eqref{e:lowerN} this gives $F\le2C_0\delta_1a_0^{d-1}\le\frac12c_1a_0^{d-1}$ as in the proof of Lemma~\ref{l:flat}, if $C_0$ is large enough, depending only on $d$. This contradicts the hypothesis $F(P_0)\ge c_1a_0^{d-1}$.
 \end{proof}
 
 \section{Flat pieces of an interface}\label{s:compact}

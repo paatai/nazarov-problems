@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Rigorous verification of certificate6.json (Lemma 12 of the report, R^6) in ball arithmetic (python-flint, 200 bits).
+"""Rigorous verification of certificate6.json (Lemma 9 of the report, R^6) in ball arithmetic (python-flint, 200 bits).
 All functions of x=rho are polynomials on finitely many intervals.  P>0 on [m-r,m+r] is proved by P(m+rt)=c_0+c_1t+..., c_0>|c_1|+|c_2|+...
 The inequalities for the sections (variable t=1-c) and for the moment constants (variable beta) are proved with Taylor polynomials and an interval
 bound of the remainder.  The parameters are read as exact decimal numbers.  usage: python3 verify6.py certificate6.json [first last]"""
@@ -42,7 +42,7 @@ def pos1(f,a,b,wmax=.13,wmin=1e-7):
         if v-u<wmin: return False
         st+=[(u,m),(m,v)]
     return True
-# ---- Lemma 5: moment constants
+# ---- Lemma 3: moment constants
 def Jp(p,b):
     s=b**(p+1)*q(1,p+1); c=1-b; bp=[arb(1)]; cp=[arb(1)]
     for _ in range(p): bp.append(bp[-1]*b); cp.append(cp[-1]*c)
@@ -243,7 +243,7 @@ if __name__=='__main__':
     z=json.load(open(sys.argv[1]),parse_float=Fr); C=z['cells']; a,b=(int(sys.argv[2]),int(sys.argv[3])) if len(sys.argv)>3 else (0,len(C)); t0=time.time(); used={p:set() for p in PS}
     for r in C+z['strips']:
         for p,i in zip(PS,r['ki']): used[p].add(i)
-    tk=check_table(z['K'],used); print('moment constants (Lemma 5):',sum(len(v) for v in used.values()),'verified' if tk else 'FAILED','%.0fs'%(time.time()-t0),flush=True); cov=covering(z); print('covering of (lambda,N):','complete' if cov else 'INCOMPLETE','%.0fs'%(time.time()-t0),flush=True); bad=[]
+    tk=check_table(z['K'],used); print('moment constants (Lemma 3):',sum(len(v) for v in used.values()),'verified' if tk else 'FAILED','%.0fs'%(time.time()-t0),flush=True); cov=covering(z); print('covering of (lambda,N):','complete' if cov else 'INCOMPLETE','%.0fs'%(time.time()-t0),flush=True); bad=[]
     for i in range(a,min(b,len(C))):
         t1=time.time(); g=record(C[i],z['K'])
         if not g: bad.append(i); print('FAILED record',i,C[i]['kind'],float(C[i]['l1']),float(C[i]['N1']),'%.1fs'%(time.time()-t1),flush=True)

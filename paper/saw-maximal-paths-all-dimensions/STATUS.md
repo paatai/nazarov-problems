@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: draft, waiting for the checks
 
-- **Title:** *The number of maximal self-avoiding paths in every dimension*. **Pages:** 29, 24 references, `amsart`. **Draft:** 22 December 2026, 15:43 PT.
+- **Title:** *The number of maximal self-avoiding paths in every dimension*. **Pages:** 30, 22 references, `amsart`. **Draft:** 22 December 2026, 15:45 PT.
 - **Problem:** N210 (the non-directed case of the theorem of Duminil-Copin, Kesten, Nazarov, Peres and Sidoravicius, 2020). If all checks are positive, the problem is solved completely: Theorem 1.1 holds for every d ≥ 2 and every law with finite support.
 - **Companion paper:** `paper/saw-maximal-paths-plane` (cited as [I], final version of 15:10 PT). Used from it: Theorem 1.1 (d = 2, all laws) and Theorem 1.2 (all d, P(max) < p_c). Everything else is proved here or is a named theorem.
 
@@ -17,7 +17,7 @@ Status: draft, waiting for the checks
 | Theorem 2.1 | the one-box property has probability close to 1: d ≥ 3 and p_c ≤ p < 1, or d = 2 and p = p_c |
 | Theorem 4.1 | for p ≤ p_c + κ open paths without good edges are exponentially unlikely, every d ≥ 2 |
 
-## State of the checks (15:43 PT)
+## State of the checks (15:45 PT)
 
 | Part of the paper | Source | First check | Second check |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Status: draft, waiting for the checks
 
 ## Points that a referee should check first
 
-1. Lemma 8.1, Steps 2–6: the two kinds of crossings, the pieces that cross the plate, the count (8.4); Lemma 8.2 (list of changes).
+1. Lemma 8.1, Steps 2–6: the two kinds of crossings, the pieces that cross the plate, the count (8.4); Lemma 8.2.
 2. Section 10.4, Steps 1–5, and Lemma 10.3 (new form).
 3. Section 6.4, 6.5: (6.7), Lemmas 6.8–6.10 (new form).
 4. Lemma 9.1: the order of the limits.
@@ -82,8 +82,8 @@ Compared with the source or with a second source: [GM, Theorem A] (text), [Ti, L
 
 | File | md5 |
 |---|---|
-| `main.tex` | ffd1a05e10194337e092481578ffb075 |
-| `main.pdf` | dd56cefd38081673efb82370d2ea5bd1 (changes with every build) |
+| `main.tex` | 2afef38f39a6989bc49d7f5c14811037 |
+| `main.pdf` | 97d591c7ef354f6ad8e543eac0818ac9 (changes with every build) |
 | `code/local_check.py` | 7743927ec9623a744545fcd17f6cff6a |
 | `targets/saw-maximal-paths-4/constructor_A2.md` | 715ce314a25120b5c0987390402833e8 |
 | `targets/saw-maximal-paths-4/constructor_A3.md` | 4c52391051dd5d65213fe21b9e245a00 |
