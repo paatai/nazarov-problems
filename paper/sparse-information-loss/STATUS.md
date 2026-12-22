@@ -2,9 +2,11 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/sparse-information-loss
 
-Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied), version 1.1: one dated note added on 22 December 2026, 05:59 PT
 
-- **Title:** On the information lost when Calderón–Zygmund operators are replaced by sparse operators. **Pages:** 26, 40 references. **Date:** 22 December 2026, 04:34 PT.
+**The note of version 1.1 rests on `targets/sparse-information-loss-2/`** and on `paper/sparse-loss-one-weight/` (draft 1). Hostile audit there: all statements valid. The blind reconstruction was not finished when the note was added. If it finds an error, the note can be removed in this folder with `patch -R -p1 < note_v1.1.diff` (tested; it restores `main.tex` eaf16e99c44e3de667e6dea1eacea7c2), and `main.pdf` has to be built again.
+
+- **Title:** On the information lost when Calderón–Zygmund operators are replaced by sparse operators. **Pages:** 26, 41 references (40 in the first final version). **Date:** 22 December 2026, 04:34 PT; version 1.1: see above.
 - **Problem:** N028 (Lerner and Nazarov, *Intuitive dyadic calculus: the basics*, Section 14), partial: four precise versions of the question are answered.
 - **Target:** `targets/sparse-information-loss/` (see `AUDIT.md` there).
 - **Paper audits:** `AUDIT_paper_1.md` e23e776917c3d041d25334eb51e10d63 (0 fatal, 0 major, 11 minor); `AUDIT_paper_2.md` dcf6654f987cac5d9ad600ef0b6e114c (0 fatal, 1 major, 15 minor; the major point concerns credit and scope). Both read draft 1 (22 pages, `main.tex` md5 62fd607aba36de1232a82e97d5b93fe9), and both found all proofs complete and correct.
@@ -19,8 +21,10 @@ None in substance. (1) Lemma 1.4 of Aimar, Forzani and Martín-Reyes is replaced
 
 | file | md5 |
 |---|---|
-| `main.tex` | eaf16e99c44e3de667e6dea1eacea7c2 |
-| `main.pdf` | 61c4f0ddc44640c00758775e91753292 (changes with every build) |
+| `main.tex` (version 1.1) | 52533a72406977ed888086f9799b76d8 |
+| `main.pdf` (version 1.1) | 40a7c6fe2b583a08471db3cc27ab6561 (changes with every build) |
+| `note_v1.1.diff` | 40102338f38432bfe09f59e231c0897b |
+| `main.tex` of the first final version | eaf16e99c44e3de667e6dea1eacea7c2 |
 | `code/optional_check.py`, `code/optional_check.txt` | 5eac8d71dfeee62176ae39ba7058baa9, ec854193180b1b4484fbefafa896f39c |
 
 Build: pdfTeX, three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. `code/`: numerical checks in dimension 1 (evidence only, not mentioned in the paper).
@@ -53,4 +57,4 @@ C = `constructor_A.md`, H = `audit_hostile_A.md`, B = `blind_reconstruction_A.md
 
 ## Later work
 
-A new target, `targets/sparse-information-loss-2/`, studies one single operator on one weight in dimension n ≥ 2 (Section 10, item 1). If it is completed, that item, the sentence on Riesz transforms and possibly the abstract have to be revised.
+`paper/sparse-loss-one-weight/` (target `targets/sparse-information-loss-2/`) answers items 1 and 2 of Section 10 in part. The outdated places are listed in `REVISIONS.md`, version 1.1. The abstract is not outdated: it makes no statement about other operators or about Theorem 6 for p ≠ 2.

@@ -1,0 +1,36 @@
+A. formula at k = n/m, n = 2
+   m=3 f=1        int (T_k f)^m = 960.34743842, convolution form = 960.34743842
+   m=3 f=ellipse  int (T_k f)^m = 1639.82503572, convolution form = 1639.82503572
+   m=3 f=exp      int (T_k f)^m = 1659.78572898, convolution form = 1659.78572898
+   m=3 f=signs    int (T_k f)^m = 147.20325580, convolution form = 147.20325580
+   m=4 f=1        int (T_k f)^m = 29857.16721141, convolution form = 29857.16721141
+   m=4 f=ellipse  int (T_k f)^m = 58314.77970979, convolution form = 58314.77970979
+   m=4 f=exp      int (T_k f)^m = 57366.81458199, convolution form = 57366.81458199
+   m=4 f=signs    int (T_k f)^m = 1400.48492867, convolution form = 1400.48492867
+B. chain (3.6), n = 2, |f|_p = 1
+   m=5: 600 functions, violations 0, max Q/Q(1)/(l/l_1)^2k = 0.9999851473, max (l/l_1)^2k = 0.9999738454
+   m=6: 600 functions, violations 0, max Q/Q(1)/(l/l_1)^2k = 0.9999878892, max (l/l_1)^2k = 0.9999719431
+   m=7: 600 functions, violations 0, max Q/Q(1)/(l/l_1)^2k = 0.9999884971, max (l/l_1)^2k = 0.9999647150
+   m=8: 600 functions, violations 0, max Q/Q(1)/(l/l_1)^2k = 0.9999761399, max (l/l_1)^2k = 0.9999199934
+C. Lipschitz constant in k, uniform in w and in the signs
+   n=2 k in [0.3, 0.7]: max difference quotient 1.1252 over 400 pairs (w, s)
+   n=4 k in [0.6, 1.4]: max difference quotient 0.5489 over 400 pairs (w, s)
+   n=6 k in [1.0, 2.0]: max difference quotient 0.2759 over 400 pairs (w, s)
+   n=8 k in [1.5, 2.5]: max difference quotient 0.1997 over 400 pairs (w, s)
+D. C2: R(T(f)) >= R(f)
+   n= 2: 500 functions, min R(T f) - R(f) = 3.91e-06, max = 0.8850
+   n= 3: 500 functions, min R(T f) - R(f) = 3.30e-07, max = 0.8304
+   n= 5: 500 functions, min R(T f) - R(f) = 7.97e-09, max = 0.8415
+   n= 8: 500 functions, min R(T f) - R(f) = 3.20e-09, max = 0.6984
+   n=11: 500 functions, min R(T f) - R(f) = 1.23e-10, max = 0.6312
+E. C1: max of R_k over random bodies, k near n/m
+   n= 4 m=4 (k near 1.000): max R = 0.9999998949
+   n= 4 m=6 (k near 0.667): max R = 0.9999998518
+   n= 5 m=4 (k near 1.250): max R = 0.9999999774
+   n= 5 m=6 (k near 0.833): max R = 0.9999999429
+   n= 6 m=4 (k near 1.500): max R = 0.9999999805
+   n= 6 m=6 (k near 1.000): max R = 0.9999999760
+   n= 8 m=4 (k near 2.000): max R = 0.9999999851
+   n= 8 m=6 (k near 1.333): max R = 0.9999999973
+   n=12 m=4 (k near 3.000): max R = 0.9999999974
+   n=12 m=6 (k near 2.000): max R = 0.9999999998

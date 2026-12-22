@@ -1,0 +1,19 @@
+Curated by Paata Ivanisvili
+
+N161, indicator version. File constructor_A2.md, md5 0138a118dde4b0fed2d68ec6967f732b. FROZEN (additions only in new files).
+This is NOT an answer to the indicator question. It contains two obstructions with complete proofs.
+
+Theorem 1. If B_N in H^1(R), sum of the H^1 norms finite, and |N.lambda^(k)| -> infinity for every N not 0, and
+all functions F_k = sum_N B_N(t) exp(i N.lambda^(k) t) take values in a fixed finite set, then all B_N = 0.
+Consequence: the tree construction (pieces of bounded bandwidth, own free frequency for every piece) never gives an
+indicator function.
+
+Theorem 2. Let 0 < |S| < infinity, Q = {FT of 1_S is not 0}. Let alpha: Q -> R be measurable, alpha(0) = 0,
+alpha(x)+alpha(y) = alpha(x')+alpha(y') whenever x+y = x'+y' in Q. If the integral over Q of
+|x-alpha(x)| |FT 1_S (x)|^2 dx is finite, then alpha(x) = x almost everywhere on Q.
+
+Corollary 3. If the distinct elements of Lambda+Lambda differ by more than 4W and spec 1_S is contained in
+Lambda+[-W,W], |S| finite, then |S| = 0. (Theorem 1 of paper/density-zero-spectrum with a weaker hypothesis.)
+
+What is missing for the full question: NOTE_indicators.md (md5 844afc2ca582961717e39b88f4577f82).
+Proposed blind statements: Theorem 1, Theorem 2 and Corollary 3 exactly as above.

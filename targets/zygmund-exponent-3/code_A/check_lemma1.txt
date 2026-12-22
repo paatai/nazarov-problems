@@ -1,0 +1,2 @@
+19991 thick sets checked (9 closures were the whole circle); min (|G1|/|G|-1)/theta = 0.0901 (claimed >= 1/16 = 0.0625)
+all assertions hold

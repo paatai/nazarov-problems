@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 89 (72 answered positively or constructively, 17 disproved).
 - **Partially solved in this repository:** 73 (the question itself remains open).
 - **Open, with no verified result of this project:** 2 (1 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 152 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 153 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -121,7 +121,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N127 | partial | Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary | partial: direction (ii) of the conjecture (uniform log-integrability with exponent (p−2)/2 implies Λ(p−ε)) is false for every p > 4. For every q > 4 there is a set Λ of positive integers with all differences distinct that satisfies the uniform … | [Small values of functions with lacunary spectrum: two counterexamples](paper/log-integrability-spectra/main.pdf) |
 | N128 | disproved | Havin's question: a function whose spectrum has distinct differences and whose logarithm is not integrable | answer NO: there are a set Λ of integers in which all non-zero differences are distinct and an infinitely differentiable function f ≠ 0 with spectrum in Λ such that the integral of log(1 + 1/\|f\|) diverges. So φ(x) = log(1 + x) is not allowed for all spectra … | [Small values of functions with lacunary spectrum: two counterexamples](paper/log-integrability-spectra/main.pdf) |
 | N129 | partial | Sharp constant in Turán's lemma for exponential sums | partial: the sharp constant 4 in the regime of small frequency spread, lim_{κ→0} A_∞(κ) = 4 for Λ\|I\| ≤ κ(n−1) (new for ratios \|I\|/\|J\| > 2), with the sharp growth rate for each fixed ratio; A_2 = 2 for two terms; the exact Chebyshev–Remez value M_n(r) = … | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) |
-| N130 | partial | One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution | partial. (1) The form with e^(Cab): for f ∈ L²(ℝ), f ≢ 0, let α_f(a) be the infimum of ∫\|f\|² over the negative half-line minus a set of measure at most a, and σ_f(b) = ∫_{−∞}^{−b}\|f̂\|² with f̂(ξ) = ∫f(x)e^{−2πixξ}dx. Then limsup (1/(ab)) log(1/(α_f(a) + … | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) |
+| N130 | partial | One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution | partial. (1) The form with e^(Cab): for f ∈ L²(ℝ), f ≢ 0, let α_f(a) be the infimum of ∫\|f\|² over the negative half-line minus a set of measure at most a, and σ_f(b) = ∫_{−∞}^{−b}\|f̂\|² with f̂(ξ) = ∫f(x)e^{−2πixξ}dx. Then limsup (1/(ab)) log(1/(α_f(a) + … | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf); [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) |
 | N131 | partial | Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle | partial: the sharp exponent is π when one of the two sets is an interval (corollary of Tikhonov–Yuditskii 2020); the conjectured exponent π/2 fails already for two intervals (essentially known: Reznikov 2010). For the same pairs an unrefereed 2026 preprint of … | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) |
 | N132 | partial | Quantitative Zygmund theorem for a union of two spectra | partial: the weak and strong forms are equivalent; a bound depending only on μ(E) for Λ2 ⊂ Λ1 + r uniformly in r (fixed r was known) and for finitely many translates of one Zygmund set, for anchored unions including any two lacunary sequences, and, for every … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf) |
 | N133 | partial | Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N | partial: the optimal exponent β* in the quantitative Zygmund theorem still lies in [1, 2]. (a) The power 2 holds without loss: C(E,Λ) ≤ exp(C·R(Λ)²/μ(E)²) with an absolute constant C, for every measurable set E of positive measure and every spectrum Λ with 1 … | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf) |
@@ -242,6 +242,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/large-components-lower/`
 - `targets/large-spaces-4/`
 - `targets/lattice-lebesgue-general-2/`
+- `targets/leja-complex-4/`
 - `targets/lemma-v-rigidity/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
@@ -278,7 +279,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-152 final papers (each passed two independent paper audits), 3199 pages in total.
+153 final papers (each passed two independent paper audits), 3210 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -338,7 +339,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 32 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
 | [Capacity of sublevel sets of logarithmic potentials in the disc: the sharp order](paper/disc-capacity/main.pdf) | N147 | 14 | final |
-| [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | — | 11 | in preparation |
+| [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | N130 | 11 | final |
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
 | [The number of zeros of an exponential polynomial in a disc](paper/exponential-polynomial-zeros/main.pdf) | — | 8 | in preparation |

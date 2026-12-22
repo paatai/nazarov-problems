@@ -266,3 +266,157 @@ claim gives the first statement. If I is a singleton with active child V, the nu
 the only active child, so V is signed: its contribution is -sigma(c_V) t/2 (level 1) or M_V sigma(c_V) t (level >= 2). The
 other children of I are inactive, so no factor of the term depends on their offsets; M_V depends only on offsets inside V. []
 
+### 4.6 Clusters, and the shift of a cluster
+
+Assume (s_i) and the data of Section 4.5 are fixed, and in addition: a shape with |T| < 2^b and an odd chosen term of the
+root for it. Fix a singleton of this term by a rule that depends only on the shape and the term (Lemma 4.7); let I be its
+vertex, j >= 1 the level of I, V its active child, S = S_{j-1}. Let
+
+    K(h, T, shape, term) = { a in A_h : the T-points lie in [0, S_b) and a has this shape }      (the *class*),
+
+so that, by (4.1) and Lemma 4.1, with D_h(T) = Sum_{a in A_h} w_h(a) (Prod_T x_{a_i} - Prod_T y_{a_i}),
+
+    D_h(T) = 2 Sum_{shapes} Sum_{odd terms} Sum_{a in class} w_h(a) sigma(c_V(a)) Xi(a).            (4.2)
+
+Let m_0 = m_0(j) be an integer with (P1) m_0 >= 2S and m_0 >= 2s, (P2) D_0 := 4k m_0/p <= K S^2/4, (P3) m_0 <= pn/96
+(chosen in Section 4.7). Consider the index set {0, 1, ..., h}, together with h+1 if h < k (s_0 = 0, a_0 = -1). A *cluster*
+is a maximal set of consecutive indices in which consecutive values of s differ by less than m_0. Clusters depend only on
+(s_i), not on a. If some a in the class has w_h(a) > 0, then all indices from the first to the last T-point of V lie in one
+cluster: these junta points lie in V, a word of length S <= m_0/2, and s_{i+1} - s_i <= a_{i+1} - a_i when w_h(a) > 0.
+Call this cluster C (if no a in the class has positive weight, the class sum is 0). Let C' = C minus {h+1}, and
+
+    B = { a in A_h : a_{max C'} - a_{min C'} > D_0 }       (span of the existing points of C; a_0 = -1).
+
+**Lemma 4.8.** Sum_{a in B} w_h(a) <= exp(-k m_0/2).
+
+*Proof.* s_{max C'} - s_{min C'} < k m_0, since C' has at most k+1 elements. With D = floor(D_0) >= D_0 - 1, the event
+a_{max C'} - a_{min C'} > D_0 implies that fewer than k m_0 of the D trials after a_{min C'} succeed. By Chernoff's bound
+P(Bin(D,p) <= Dp - t) <= exp(-t^2/(2Dp)) with Dp >= 4k m_0 - 1 >= 3.5 k m_0 and t = Dp - k m_0 >= (5/7) Dp, the
+probability is at most exp(-(25/98) Dp) <= exp(-k m_0/2). []
+
+**Lemma 4.9.** If a is in the class, a not in B, then 0 is not in C. If moreover h < k and h+1 is in C, then the total weight
+of these a is at most exp(-pn/10) for n >= n_0(q).
+
+*Proof.* V lies in the motif part of I, which is preceded inside I by K S^2 letters; so the T-points of V are >= K S^2 > D_0 + 1,
+and 0 in C would give span > D_0. If h+1 is in C then h is in C' (C is an interval containing h+1 and the indices of V), so
+a_h <= S_b + D_0 <= n/3 + n/24 and n-1-a_h >= n/2; and s_{h+1} - s_h < m_0 <= pn/96. So
+Phi_h(a_h) <= P(Bin(ceil(n/2) - 1, p) <= pn/96) <= exp(-pn/10) for large n, and Sum_a w_h(a) <= sup Phi_h, because the
+products of the nu's sum to at most 1. []
+
+*Main case.* It remains to treat the a in the class, not in B, with C contained in {1, ..., h}. Write C = {i_0, ..., i_1},
+1 <= i_0 <= i_1 <= h, m_1 = s_{i_0} - s_{i_0 - 1} >= m_0 (the left neighbour i_0 - 1 may be the index 0, a_0 = -1). Exactly
+one of the following holds: (R1) i_1 < h, and m_2 = s_{i_1+1} - s_{i_1} >= m_0; (R2) i_1 = h < k, and
+c := s_{h+1} - s_h >= m_0; (R3) i_1 = h = k.
+
+**Lemma 4.10 (shift).** Let a be in the class, not in B, in the main case, with w_h(a) > 0; let e in Z with
+c_V(a) + e in [0, L), and let a^e be obtained from a by adding eS to a_i for every i in C. If w_h(a^e) > 0, then a^e is in
+the class, not in B, c_V(a^e) = c_V(a) + e, and Xi(a^e) = Xi(a).
+
+*Proof.* (i) Inside I the words of scale j-1 are consecutive blocks of length S. The points of C lie within D_0 <= K S^2/4 of
+the T-points of V, which lie in the motif part of I; that part is preceded and followed inside I by K S^2 letters. After the
+translation by eS, the T-points of V lie in the word of scale j-1 with offset c_V + e in [0, L), and the other points of C
+are still within D_0 of them. So all points of C lie in I before and after the translation, each of them keeps its offsets
+at all levels other than j, and its offset at level j increases by e. (ii) The points with indices outside C do not move.
+(iii) As w_h(a) > 0 and w_h(a^e) > 0, consecutive points are at distance at least the corresponding difference of s; between C
+and its neighbours this is >= m_0 >= 2S. So in a and in a^e no word of scale j-1 contains both a point of C and a point
+outside C. (iv) By (i)–(iii) the partition of T into blocks of each level is the same for a and a^e: for levels >= j the
+blocks of all points are unchanged; for levels <= j-1 the points of C are translated together by a multiple of S inside I and
+do not share words of scale j-1 with other points. So a^e has the same shape, and its T-points lie in U_b. (v) In the chosen
+term only offsets occur. The offsets that change are the level-j offsets of points of C, i.e. the offsets c_J of the
+children J of I that contain points of C. Among the children of I only V is active (Lemma 4.7). So Xi(a^e) = Xi(a) and
+sigma(c_V) becomes sigma(c_V + e). (vi) The span of C does not change, so a^e is not in B; the main case depends only on (s_i). []
+
+**Lemma 4.11 (class sum).** Let sigma have vanishing moments of orders 0, ..., s-1 with 1 <= s <= L-1. In the main case,
+
+    | Sum_{a in class, a not in B} w_h(a) sigma(c_V(a)) Xi(a) | <= ||sigma||_1 C(L-2, s-1) (8 C_p S sqrt(s/m_0))^s.
+
+*Proof.* Write a in terms of lambda = (a_i)_{i < i_0} (with a_- := a_{i_0 - 1}), the internal gaps delta = (a_i - a_{i-1})
+for i_0 < i <= i_1, the points rho_+ = (a_i)_{i > i_1}, and z = a_{i_0}. By Lemma 4.1,
+
+    w_h(a) = W_1(lambda) nu_{m_1}(z - a_-) W_2(delta) R(z + Delta) W_3(rho_+),
+
+where Delta = Sum delta_i, W_1(lambda) = Prod_{i < i_0} nu_{s_i - s_{i-1}}(a_i - a_{i-1}),
+W_2(delta) = Prod_{i_0 < i <= i_1} nu_{s_i - s_{i-1}}(delta_i), and: in (R1) R(w) = nu_{m_2}(a_+ - w) with a_+ = a_{i_1+1} and
+W_3 = Prod_{i > i_1+1} nu_{s_i - s_{i-1}}(a_i - a_{i-1}) Phi_h(a_h); in (R2) R = Phi_h, W_3 = 1; in (R3) R = 1, W_3 = 1.
+Sum_lambda W_1 <= 1, Sum_delta W_2 <= 1, and in (R1) the sum of W_3 over (a_i)_{i > i_1+1} is <= 1 for every a_+.
+
+Let i_V be the index of the first T-point of V and delta' = a_{i_V} - z (a function of delta). Write
+a_{i_V} = o_I + c_V S + rho with o_I the first position of the motif part of I, c_V in [0, L) and rho in [0, S) (for j = 1,
+S = 1 and rho = 0). For fixed (lambda, delta, rho_+, I, rho) consider the L configurations with z = z_c := o_I - delta' + cS + rho,
+0 <= c < L. By Lemma 4.10, if one of them with positive weight lies in the class outside B (main case), then so does every one
+of them with positive weight, and Xi takes one value Xi_0 on them. Every a in the class outside B with w_h(a) > 0 arises in
+this way from exactly one tuple and one c. Hence the sum in the lemma is
+
+    Sum_{tuples} W_1 W_2 W_3 Xi_0 Sum_{c=0}^{L-1} sigma_c u(z_c) R~(z_c),    u(w) = nu_{m_1}(w - a_-),  R~(w) = R(w + Delta),
+
+over a set of tuples, with |Xi_0| <= 1. By Lemma 4.5 applied to c -> u(z_c) R~(z_c),
+
+    |Sum_c sigma_c u(z_c) R~(z_c)| <= ||sigma||_1 C(L-2, s-1) Sum_{l=0}^{L-1-s} |Delta_S^s (u R~)(z_l)|.
+
+For fixed (lambda, delta, rho_+) the points z_l = o_I - delta' + lS + rho, over all blocks I of level j, rho in [0, S) and
+l in [0, L), are pairwise different (o_I + lS + rho runs over different letters of U_b). So their contribution is at most
+Sum_{w in Z} |Delta_S^s(u R~)(w)|. By the Leibniz rule Delta_S^s(uv)(w) = Sum_{i=0}^{s} C(s,i) Delta_S^i u(w) Delta_S^{s-i} v(w + iS):
+- (R1): summing also over a_+ (the other coordinates of rho_+ are summed with W_3 <= 1), and using
+  Sum_{a_+} |Delta_S^{s-i} R~(w')| = ||Delta_S^{s-i} nu_{m_2}||_1 for every w', we get at most
+  Sum_i C(s,i) ||Delta_S^i nu_{m_1}||_1 ||Delta_S^{s-i} nu_{m_2}||_1 <= Sum_i C(s,i) B(i, m_1) B(s-i, m_2);
+- (R2): at most Sum_i C(s,i) ||Delta_S^i nu_{m_1}||_1 ||Delta_S^{s-i} Phi_h||_inf <= Sum_i C(s,i) B(i, m_1) B(s-i, c);
+- (R3): at most ||Delta_S^s nu_{m_1}||_1 <= B(s, m_1).
+Here Lemmas 4.2(c) and 4.3 apply because m_1, m_2, c >= m_0 >= 2s. As B(i, m) <= (4 C_p S sqrt(s/m_0))^i for m >= m_0 and
+i <= s, each bound is <= 2^s (4 C_p S sqrt(s/m_0))^s. Summing over lambda and delta with weights W_1, W_2 gives the lemma. []
+
+### 4.7 Choice of the parameters, and the end of the proof
+
+Let n >= n_0(q) and 1 <= k <= log n /(50 log log n). Put
+
+- b = ceil(log_2(k+1)), so 2^b >= k+1 and 2^b - 1 <= 2k;
+- K = floor((n/3)^{1/(2^b-1)}/3), so K >= n^{1/(2^b-1)}/18 >= n^{1/(2k)}/18 >= (log n)^{25}/18;
+- C_8 = 32 sqrt2 e C_p, A = (34 e C_8)^{2/3}, s = floor((pK/k)^{1/3} A^{-1} (log n)^{-2/3}), L = ceil(16 s^2 log_2(4s)),
+  sigma as in Lemma 4.4;
+- m_0(j) = floor(p K S_{j-1}^2/(16k)) for 1 <= j <= b.
+
+*Admissibility* (for n >= n_0(q)). s -> infinity, since pK/k >= p (log n)^{24}/18. L <= 17 s^2 log_2(4s) <= 34 s^2 log n
+<= 34 (pK/k)^{2/3} A^{-2} (log n)^{-1/3} <= K. Hence L <= K S_{j-1}, so S_j <= 3K S_{j-1}^2, S_j <= (3K)^{2^j - 1}, and
+S_b <= (3K)^{2^b-1} <= n/3. (P1): m_0(j) >= pK S_{j-1}^2/(32k) >= 2S_{j-1} and >= 2s, as pK >= 64k and pK/(32k) >= 2s.
+(P2) holds by definition, and (P3) as m_0(j) <= pK S_{b-1}^2/16 <= pS_b/32. Also s <= L-1.
+
+*Error of one class.* By Lemma 4.11, C(L-2, s-1) <= C(L, s) <= (eL/s)^s, ||sigma||_1 <= L and S_{j-1}/sqrt(m_0(j)) <= sqrt(32k/(pK)):
+
+    E := L (8 e C_p L S_{j-1}/sqrt(s m_0(j)))^s <= L (C_8 L sqrt(k/(spK)))^s <= L (17 C_8 s^{3/2} log_2(4s) sqrt(k/(pK)))^s.
+
+With s^{3/2} <= (pK/k)^{1/2} A^{-3/2} (log n)^{-1} and log_2(4s) <= 2 log n, the base is <= 34 C_8 A^{-3/2} = 1/e, so E <= L e^{-s}.
+
+*Assembly.* By (4.2), Lemmas 4.8, 4.9, 4.11, and since |sigma(c_V) Xi| <= 1, for every h <= k and T subset of {1..h} with
+1 <= |T| <= k < 2^b:
+
+    |D_h(T)| <= 2 * 12^{kb} * ( L e^{-s} + exp(-k m_0(1)/2) + exp(-pn/10) ) <= 6 * 12^{kb} L e^{-s},
+
+where 12^{kb} bounds the number of pairs (shape, chosen term) (Section 4.5), and k m_0(1)/2 >= pK/64 >= s, pn/10 >= s. For
+f(Y) = g(Y_{s_1}, ..., Y_{s_k}) write, for each h, g(u, ⊥, ..., ⊥) = Sum_{T subset of {1..h}} g^_h(T) Prod_{i in T} u_i on
+{0,1}^h, with g^_h(T) = Sum_{U subset of T} (-1)^{|T|-|U|} g(1_U, ⊥, ..., ⊥), so |g^_h(T)| <= 2^{|T|}. By Lemma 4.1,
+
+    E f(Y(x)) - E f(Y(y)) = Sum_{h=0}^{k} Sum_{T} g^_h(T) D_h(T),
+
+and T = {} gives D = 0. Hence, as Sum_T 2^{|T|} = 3^h, L <= n and b <= log_2(2k+2),
+
+    |E f(Y(x)) - E f(Y(y))| <= (k+1) 3^k * 6 * 12^{kb} n e^{-s} <= exp(C k log(2k+2) + 2 log n - s)
+
+with an absolute C. Finally s >= c_q k^{-1/3} n^{1/(3(2^b-1))} (log n)^{-2/3} - 1 with c_q = (p/18)^{1/3}/A; this is the
+precise form in Theorem 1. To get exp(-n^{1/(7k)}), put N = n^{1/(42k)} >= (log n)^{50/42}. Then
+n^{1/(3(2^b-1))} >= n^{1/(6k)} = N^7, and c_q k^{-1/3} N^7 (log n)^{-2/3} >= N^6 * c_q N/log n >= 2N^6 for large n, while
+N^6 >= (log n)^7 >= C k log(2k+2) + 2 log n + 2. So the exponent is at most -N^6 = -n^{1/(7k)}. []
+
+### 4.8 Proof of Corollary 2 and of Remark 2'
+
+*Corollary 2.* Let x, y be as in Theorem 1 and tau >= exp(-n^{1/(7k)}). The oracle that answers every query f with
+E f(Y(y)) is admissible for x and for y. So the algorithm behaves identically on x and y and cannot output each of them with
+probability >= 2/3. Hence tau < exp(-n^{1/(7k)}). (a) is k = 2 (admissible for n >= n_0(q)). (b): if
+k <= log n/(50 log log n) and tau = exp(-(log n)^A), then (log n)^A > n^{1/(7k)}, i.e. k > log n/(7A log log n). []
+
+*Remark 2'.* A size-s query is a combination g(w) of the 3^s indicators 1[(Y_{s_1}, ..., Y_{s_s}) = w]. With
+N_T = ceil(9^s tau^{-2}(s log(3n) + 3)) traces, Hoeffding's inequality and a union bound over the at most (3n)^s indicators
+give all their expectations within tau/3^s simultaneously, with probability >= 1 - 2(3n)^s exp(-2 N_T tau^2 9^{-s}) >= 0.99;
+then every size-s query is answered within tau, also adaptively. So a size-s SQ algorithm with tolerance tau gives an
+estimator from N_T traces with success probability >= 0.65. QLB (Theorem 1.1 there, valid for every fixed success
+probability) gives N_T >= n^{c log log n} for every c < 1/(4 log 2) and large n; hence
+tau <= 3^s (s log(3n) + 4)^{1/2} n^{-(c/2) log log n}, which is n^{-omega(1)} for s = 2. This uses the unrefereed QLB. []
+

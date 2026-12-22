@@ -4521,6 +4521,9 @@ problems:
   - label: A. Kulikov, F. Nazarov, M. Sodin, J. Math. Phys. Anal. Geom. 21 (2025); quotes for two half-lines only the qualitative theorem on sets of finite measure
     url: https://doi.org/10.15407/mag21.01.04
     locator: §1.1
+  papers:
+  - one-sided-morgan-distribution
+  - distributional-uncertainty-tail
   target: distributional-uncertainty-2
   progress: partial
   result: partial

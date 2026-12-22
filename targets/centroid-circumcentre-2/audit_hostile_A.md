@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A.md` (N121, second target: Steiner point, centroid, boundary centroid)
 
-22 December 2026, 05:33–06:20 PT. Audited: `constructor_A.md`, md5 17c78dd0124f68d3f95adb0a30f3fb93. Read before: the paper `centers-mean-width` (Sections 1–3, 6–9), sheet N121, `blind_statements_A.md`. No other `blind_*` file was opened. My programs were written from the text before I opened `code_A/`.
+22 December 2026, 05:33–06:00 PT. Audited: `constructor_A.md`, md5 17c78dd0124f68d3f95adb0a30f3fb93. Read before: the paper `centers-mean-width` (Sections 1–3, 6–9), sheet N121, `blind_statements_A.md`. No other `blind_*` file was opened. My programs were written from the text before I opened `code_A/`.
 
 ## 1. Verdict
 
@@ -55,9 +55,9 @@ n = d−1. "Normalized" means that the first coordinate of K has the range [0,1]
 | Lemma 2, n = 1,…,4: 3800 random polytopes, cut at the last peak of a width; local search | n∫(h_1+h_2)/\|P\| ≥ 1 always; n = 1: minimum 1.000000 |
 | Lemma 2 near equality, n = 1,…,4: extremal wedges and small perturbations | wedges: 1 up to 10⁻⁹; perturbed: ≥ 1 |
 | 2(d−1)⟨c(∂K),e_1⟩ ≥ 1, d = 2,…,5: random, local search; wedges with N up to 10⁶, exact formulas, 60 digits (`wedge_exact.py`) | always > 1 for d ≥ 3; wedges: 1.0000010 (d = 3), 1.0000008 (d = 4) for N = 10⁶ |
-| 2(d−1)⟨c(∂K),e_1⟩/T ≥ 1 for bodies with T < 1, d = 3, 4 | see `near_equality.txt` |
+| 2(d−1)⟨c(∂K),e_1⟩/T ≥ 1 for bodies with T < 1 (wedge up to the height T, one point at the height 1), d = 3, 4, local search | minimum 1.0196 and 1.0230 |
 | ⟨s−c(∂K),e_1⟩ < 3/4, d = 3 (exact Steiner points from the angles of the faces): random polytopes, V_N, local search | largest value 0.7489 |
-| (6.1) and Theorem 2, d = 2, 3, 4 | largest \|⟨c(∂K)−c(K),e_1⟩\|: 0.1666647, 0.1835033, 0.1892937, below D_d = 1/6, 0.1835034, 0.1893457 |
+| (6.1) and Theorem 2, d = 2, 3, 4 | largest \|⟨c(∂K)−c(K),e_1⟩\| after local search: 0.1666666, 0.1835034, 0.1892939; D_d = 0.1666667, 0.1835034, 0.1893457. Largest value for one shadow: 0.1665, 0.1730, 0.1420 |
 | Lemma 3; the function F; (5.2) in all four cases (60000 samples, local search) | no negative value |
 | Lemma 4, local search near equality (thin L), d = 2, 3, 4, 8, 22 | \|Cov(L,m)\|/E L−D_d ≤ −3·10⁻⁷ |
 
@@ -101,17 +101,22 @@ Let $d\ge2$. For every convex body $K\subset\R^d$, $|c(\partial K)-c(K)|\le D_d\
 before we read the preprint and follows the same route. So the second inequality does not depend on the preprint any more.
 ```
 
-For d = 2 the constant for the Steiner point and the boundary centroid is 1/2 (older result). The status of N121 stays *partial*.
+For d = 2 the formula (2d−3)/(2d−2) gives 1/2, which is the known sharp constant in the plane (older result, also strict); so the sheet can state one theorem for all d ≥ 2. The status of N121 stays *partial*.
 
 ## 8. Places that change when the result is recorded
 
 * Sheet N121: head ("upper bound conditional for d ≥ 3"), the older results on the pair (Steiner point, boundary centroid) and on the mean width, "What remains open", item (4).
+* *A correction on the sheet and in the index entry.* The sentence "For bodies of revolution the sharp constant is 1/2 in every dimension" stands in the item on the *boundary* centroid. The paper (Theorem 1.3) and the older target (Proposition B4) prove it for the Steiner point and the *centroid*; for the boundary centroid the paper asks the question (Section 9, item 4). Move the sentence, or see Section 9 (b) below.
 * `paper/centers-mean-width/main.tex`: abstract; Theorem 1.2 (ii)–(iv) and the paragraph after it; Theorem 1.4 (ii) and the remarks on (H_d); the last lines of Section 1.6; Section 6.3 (Problem 6.4, Proposition 6.5, Remark 6.6); Proposition 7.4 (a), (b); Section 9, items 1 and 2.
 
-## 9. A remark of the auditor (not in the text, no second reader)
+## 9. Two remarks of the auditor (not in the text, no second reader)
 
-Lemma 1 also gives the exact range of the boundary centroid: w_K(u)/(2d) ≤ ⟨c(∂K),u⟩−min_K⟨x,u⟩ ≤ (1−1/(2d))w_K(u). Indeed h_1 ≥ 0, and {h_2 ≥ t} ⊃ (1−t)P+ty_1 if h_2(y_1) = 1, so ∫_Ph_2 ≥ |P|/d, and Lemma 1 (a) applies with β = 1/(2d). Flat cones {|y| ≤ N(1−t)}, N → ∞, show that 1/(2d) is sharp. This may be known; do not record it without a second check.
+(a) *The exact range of the boundary centroid.* Lemma 1 also gives w_K(u)/(2d) ≤ ⟨c(∂K),u⟩−min_K⟨x,u⟩ ≤ (1−1/(2d))w_K(u). Indeed h_1 ≥ 0, and {h_2 ≥ t} ⊃ (1−t)P+ty_1 if h_2(y_1) = 1, so ∫_Ph_2 ≥ |P|/d, and Lemma 1 (a) applies with β = 1/(2d). Flat cones {|y| ≤ N(1−t)}, N → ∞, show that 1/(2d) is sharp. This may be known.
+
+(b) *Bodies of revolution.* For the Steiner point and the boundary centroid of a body of revolution the sharp constant is 1/2 in every dimension, for every direction. Let K = {|y| ≤ r(t), 0 ≤ t ≤ 1}, r concave, n = d−1, and let r first be nondecreasing. With √(1+r'²) = r'+χ, χ is nondecreasing, because r' is nonincreasing and a ↦ √(1+a²)−a decreases. If κ is the volume of the unit ball of ℝ^n, then
+ κ^{−1}∫_{∂K}(x_1−½)dS = ½(r(1)^n−r(0)^n)+n∫_0^1(t−½)r^{n−1}r'dt+n∫_0^1(t−½)r^{n−1}χdt ≥ ½(r(1)^n−r(0)^n)+½(r(1)^n+r(0)^n)−∫_0^1r^ndt ≥ 0.
+So ⟨c(∂K),e_1⟩ ≥ ½; by the cut at the height T it is ≥ T/2 for every r. With ⟨s(K),e_1⟩ ≤ (1+T)/2 (strict for T > 0; for T = 0 use ⟨c(∂K),e_1⟩ > 0) the difference is < ½. Both points lie on the axis and [0,e_1] ⊂ K, so w_K(u) ≥ |u_1|, and the bound holds for every u. The truncated cones r = N²+Nt show that ½ is sharp. This answers the first question of item 4 in Section 9 of the paper. (`revolution.py`: 200000 random profiles, n ≤ 6, no violation of ⟨c(∂K),e_1⟩ ≥ T/2.)
 
 ## 10. Files
 
-`code_audit_A/`: `polytope_tests.py`, `near_equality.py`, `needle_tests.py`, `lemma4_search.py`, `wedge_exact.py` and their outputs (`.txt`).
+`code_audit_A/`: `polytope_tests.py`, `near_equality.py`, `needle_tests.py`, `lemma4_search.py`, `wedge_exact.py`, `revolution.py` and their outputs (`.txt`).

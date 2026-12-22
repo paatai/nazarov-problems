@@ -2,6 +2,19 @@ Curated by Paata Ivanisvili
 
 # Revisions — paper/sparse-information-loss
 
+## Version 1.1 (22 December 2026, 05:59 PT): a dated note
+
+Before: `main.tex` md5 eaf16e99c44e3de667e6dea1eacea7c2. After: `main.tex` md5 52533a72406977ed888086f9799b76d8, 26 pages, 41 references. The exact change is `note_v1.1.diff`. No theorem, no proof and no open question was rewritten.
+
+| Outdated place | Reason | Change |
+|---|---|---|
+| §10, item 1: "We do not know the largest loss on one weight in A₂ for other single operators, for instance for one Riesz transform in ℝⁿ, n ≥ 2." | for homogeneous smooth kernels the exponent of [w] is known now, ½ for one Riesz transform (`paper/sparse-loss-one-weight`, Theorems 1, 2) | covered by the note at the beginning of §10 |
+| §10, item 2: "We do not know the analogue of Theorem 6 for p ≠ 2." | known now, with sharp exponents (Corollary 3 there) | covered by the same note |
+| §1.4, "All operators": the bound C‖T‖² of Nieraeth, Theorem A, for every non-degenerate T | its proof uses [w]_{A₂} ≤ C‖T‖², which fails for one Riesz transform, n ≥ 2 (Theorem 4 and Section 1.5 there); whether the bound itself holds is not known | reference to the note, which says what is and what is not affected |
+| References | | new entry [SOF] |
+
+The other items of §10 stay as they are. The note depends on the checks of the new target; see `STATUS.md`.
+
 ## Final version (22 December 2026): paper audits 1 and 2 merged
 
 Before (draft 1, the audited text): `main.tex` md5 62fd607aba36de1232a82e97d5b93fe9, 22 pages, 35 references. After: `main.tex` md5 eaf16e99c44e3de667e6dea1eacea7c2, 26 pages, 40 references.

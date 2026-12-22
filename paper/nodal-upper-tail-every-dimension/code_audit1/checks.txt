@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Output of checks.py (evidence only)
+
+1. Lemma 2.1: no violation, largest quotient (left side)/(right side) 0.070; Lemma 2.3: 0.028
+2. (4.5): largest quotient 6.027, bound exp(b^2) = 54.598
+3. case (A): |z^k e^{-z^2/4a}|_H^2 / ((2a)^k k!) is constant for k <= 6, relative deviation 5.4e-13
+4. rational charts: W[Q] o psi_o = wQ and frequencies on the torus, error 4.5e-15; energy of W[Q] outside the degrees [j0-g, j0+g] = [9,21]: 4.3e-27 of the total
+5. (K), l = 0.4, n = 6: 17 points with the same gradient, |L_x(x') - delta| <= 3.2e-15 (relative to sup |L_x|)
+6. case (A): (d, sup|g-l-sigma P|/sigma, |g|^2/d^m): ['(8, 1.0e-10, 0.066)', '(12, 6.6e-19, 0.043)', '(16, 1.2e-25, 0.032)']
+   case (B): (d, integral of the majorant / d^{m/2}), m = 2: ['(8, 46.43)', '(16, 46.43)', '(32, 46.43)', '(64, 46.43)']

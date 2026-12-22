@@ -1,68 +1,94 @@
 # Curated by Paata Ivanisvili
-"""Exact test of (1.2) for the operation # of Theorem 1.3 in dimension one, K=(0,1), A = complement of finitely many closed intervals.
+"""Exact test of (1.2) for the operation # of Theorem 1.3 in dimension one: K=(0,1), B = finite union of closed intervals, A = K minus B.
 
-Condition (5.1) at x (left side): nu(B n [y,x)) + nu([x,z])^delta <= 1 for ALL y<=x<=z and ALL log-concave nu on [y,z].
-Reductions (proved in AUDIT_paper_2.md; no grid in the condition):
- 1. localization (Theorem 2.1): only log-affine nu = c e^{sr} on segments [y,z] containing x;
- 2. for fixed s, y the left side is G(t)=rho(1-t)+t^delta, t=nu([x,z]); G is concave, G(0)<=1, G(1)=1; so G(t0)<=1 implies G<=1 on [0,t0]:
-    the worst z is the end point 1 of K;
- 3. for fixed s, z=1 the worst y is the left end c_i of a component of B (moving y through A helps, through B hurts).
-So x in a component (p,q) of A satisfies the left condition iff x >= x_i(s) for all i with c_i<p and all real s, where
-    int_{x_i(s)}^1 e^{sr} dr = m,  m = [ (M-b) M^{delta-1} ]^{1/delta},  M = int_{c_i}^1 e^{sr} dr,  b = int_{B n [c_i,p]} e^{sr} dr.
-As s -> -infinity, x_i(s) -> c_i + (d_i-c_i)/delta. The supremum over s is computed by bracketing every local maximum and golden section.
-The right condition is the mirror image. Hence A^# n (p,q) is one interval [x_L,x_R] (or empty)."""
-import mpmath as mp, numpy as np, math, sys
-def E(a,b,s):                       # int_a^b e^{s(r-b)} dr / normalized later; here log-safe: returns value of int_a^b e^{sr} dr * e^{-s*ref} with ref chosen by caller
-    return (b-a) if s==0 else (math.exp(s*b)-math.exp(s*a))/s
-def xi(s,i,B,k,delta):              # threshold x_i(s) from components i..k-1 of B (all left of the A-component)
-    c=B[i][0]; ref=c if s<0 else 1.
-    def I(a,b): return (b-a)*math.exp(s*((a+b)/2-ref))*(math.sinh(s*(b-a)/2)/(s*(b-a)/2) if abs(s*(b-a))>1e-6 else 1+(s*(b-a))**2/24) if abs(s*(b-a))<700 else (math.exp(s*(b-ref))-math.exp(s*(a-ref)))/s
-    M=I(c,1.); b=sum(I(*B[j]) for j in range(i,k)); g=M-b          # g = mass of A in (c,1)
-    if s<0:                         # compute g without cancellation: A-part = gaps between the components
-        g=0.; e=B[i][1]
-        for j in range(i+1,k): g+=I(e,B[j][0]); e=B[j][1]
-        g+=I(e,1.)
-    if g<=0: return 1.
-    m=math.exp((math.log(g)+(delta-1)*math.log(M))/delta)
-    # solve int_x^1 e^{s(r-ref)} dr = m
-    if abs(s)<1e-9: return 1-m
-    v=math.exp(s*(1-ref))-s*m       # = e^{s(x-ref)}
-    return ref+math.log(v)/s if v>0 else 1.
-S=np.concatenate([-np.logspace(3.2,-3,260),[0.],np.logspace(-3,3.2,200)])
-def sup_s(f):
-    v=[f(s) for s in S]; best=max(v)
-    for j in range(len(S)):
-        if (j==0 or v[j]>=v[j-1]) and (j==len(S)-1 or v[j]>=v[j+1]) and v[j]>best-2e-2 and 0<j<len(S)-1:
-            a,b=S[j-1],S[j+1]; g=(math.sqrt(5)-1)/2
-            x1,x2=b-g*(b-a),a+g*(b-a); f1,f2=f(x1),f(x2)
-            for _ in range(60):
-                if f1>f2: b,x2,f2=x2,x1,f1; x1=b-g*(b-a); f1=f(x1)
-                else: a,x1,f1=x1,x2,f2; x2=a+g*(b-a); f2=f(x2)
-            best=max(best,f1,f2)
-    return best
-def left_threshold(B,k,p,delta):    # smallest x in the A-component after component k-1 (p = its left end) that satisfies the left condition
-    x=p
-    for i in range(k): x=max(x,B[i][0]+(B[i][1]-B[i][0])/delta,sup_s(lambda s:xi(s,i,B,k,delta)))
-    return x
-def core(B,delta):                  # list of intervals of A^# (exact up to the 1-d optimization in s)
+Condition (5.1) at x: nu(B n [y,x)) + nu([x,z])^delta <= 1 for ALL y<=x<=z in K and ALL log-concave nu on [y,z], and the mirror image.
+Reductions, proved in AUDIT_paper_2.md (there is no grid in the condition):
+ 1. localization: only log-affine nu = c e^{sr} on segments [y,z] containing x;
+ 2. for fixed s,y the left side is G(t)=rho(1-t)+t^delta with t=nu([x,z]); G is concave, G(0)<=1, G(1)=1. So G(t0)<=1 implies G<=1 on [0,t0],
+    and the worst z is the end point 1;
+ 3. for fixed s and z=1 the worst y is the left end c_i of a component [c_i,d_i] of B.
+So a point x of a component (p,q) of A satisfies the left condition iff x >= x_i(s) for all i with c_i<p and all real s, where
+    int_{x_i(s)}^1 e^{sr}dr = (g M^{delta-1})^{1/delta},  M = int_{c_i}^1 e^{sr}dr,  g = int_{A n (c_i,1)', } e^{sr}dr  (A-part of (c_i,p) plus all of (p,1)),
+and x_i(s) -> min(1, c_i+(d_i-c_i)/delta) as s -> -infinity. Hence A^# n (p,q) is one interval. The supremum over s of the explicit smooth
+function x_i(s) is computed by zooming into every local maximum (log domain, no overflow)."""
+import numpy as np, math, sys
+S0=np.concatenate([-np.logspace(5,-4,500),[0.],np.logspace(-4,5,400)])
+def logI(a,b,s,ref):                          # log of int_a^b e^{s(r-ref)} dr, array s, no overflow
+    L=b-a; t=np.abs(s)*L; top=np.where(s<0,a,b)
+    return s*(top-ref)+math.log(L)+np.where(t<1e-5,-t/2,np.log(-np.expm1(-np.maximum(t,1e-300))/np.maximum(t,1e-300)))
+def xi(s,i,B,k,delta):
+    c=B[i][0]; s=np.asarray(s,float); ref=np.where(s<0,c,1.); lM=logI(c,1.,s,ref); g=None; e=B[i][1]
+    for j in range(i+1,k+1):
+        f=B[j][0] if j<k else 1.
+        if f>e: t=logI(e,f,s,ref); g=t if g is None else np.logaddexp(g,t)
+        if j<k: e=B[j][1]
+    lm=(g+(delta-1)*lM)/delta; a=np.abs(s); la=np.log(np.maximum(a,1e-300))
+    neg=c+np.logaddexp(la+lm,s*(1-c))/np.where(s<0,s,-1.); pos=1+np.log1p(-np.minimum(a*np.exp(lm),1-1e-16))/np.where(s>0,s,1.)
+    return np.where(a<1e-9,1-np.exp(lm),np.where(s<0,neg,pos))
+def supmax(f,S=S0,levels=6):                  # sup of a smooth function of s: zoom into every local maximum
+    v=f(S); best=v.max(); arg=S[v.argmax()]
+    J=[j for j in range(1,len(S)-1) if v[j]>=v[j-1] and v[j]>=v[j+1] and v[j]>best-1e-2]
+    for j in J:
+        a,b=S[j-1],S[j+1]
+        for _ in range(levels):
+            T=np.linspace(a,b,41); w=f(T); m=int(w.argmax())
+            if w[m]>best: best=w[m]; arg=T[m]
+            a,b=T[max(m-1,0)],T[min(m+1,40)]
+    return best,arg
+def left_threshold(B,k,p,delta):
+    x=p; info=None
+    for i in range(k):
+        c,d=B[i]; y=min(1.,c+(d-c)/delta)
+        if y>x: x=y; info=(i,-math.inf)
+        y,s=supmax(lambda s:xi(s,i,B,k,delta))
+        if y>x: x=y; info=(i,s)
+    return x,info
+def core(B,delta):
     m=len(B); Bm=[(1-d,1-c) for c,d in reversed(B)]; out=[]
     for k in range(m+1):
         p=B[k-1][1] if k else 0.; q=B[k][0] if k<m else 1.
         if q<=p: continue
-        a=left_threshold(B,k,p,delta); b=1-left_threshold(Bm,m-k,1-q,delta)
-        if b>a: out.append((a,b))
+        a=left_threshold(B,k,p,delta)[0]; b=1-left_threshold(Bm,m-k,1-q,delta)[0]
+        if min(b,q)>max(a,p): out.append((max(a,p),min(b,q)))
     return out
-def mass(L,s): return sum(E(a,b,s) for a,b in L)/E(0,1,s)
-def quotient(B,delta,s):
-    C=core(B,delta); w=mass(C,s) if C else 0.
-    return ((1-mass(B,s))/w**delta if w>0 else math.inf),C
+def mass(L,s):                                # normalized e^{sr}-measure of a union of intervals, array s
+    s=np.asarray(s,float); ref=np.where(s<0,0.,1.); t=logI(0.,1.,s,ref); return sum((np.exp(logI(a,b,s,ref)-t) for a,b in L if b>a),np.zeros_like(s))
+def gaps(B):
+    e=0.; out=[]
+    for c,d in B:
+        if c>e: out.append((e,c))
+        e=d
+    if e<1: out.append((e,1.))
+    return out
+def quotient(B,delta):                        # minimum over all log-affine mu on K of mu(A)/mu(A^#)^delta
+    C=core(B,delta)
+    if not C: return math.inf,0.,C
+    A=gaps(B); q,s=supmax(lambda s:-(mass(A,s)/np.maximum(mass(C,s),1e-300)**delta),S=S0[(np.abs(S0)<2e3)]); return -q,s,C
+def brute_check(B,delta,rng,n=4000):          # points of the computed core against random log-concave nu (concave piecewise linear log-density)
+    C=core(B,delta); worst=-9.; R=np.linspace(0,1,2001); mid=(R[1:]+R[:-1])/2
+    for _ in range(n):
+        a,b=C[rng.integers(len(C))]; x=a+(b-a)*rng.choice([1e-6,1-1e-6,rng.random()]); y=x*(rng.random() if rng.random()<.6 else 0.); z=x+(1-x)*(rng.random() if rng.random()<.6 else 1.)
+        if rng.random()<.5: y=min([c for c,d in B if c<x],default=y,key=lambda c:rng.random())
+        grid=y+(z-y)*R; mids=(grid[1:]+grid[:-1])/2; V=np.zeros_like(mids)
+        for _ in range(rng.integers(1,4)): V=np.minimum(V,-rng.normal()*10**rng.uniform(-1,2)*(mids-rng.uniform(y,z)))
+        w=np.exp(V-V.max()); inB=lambda lo,hi:sum(np.clip(np.minimum(grid[1:],min(d,hi))-np.maximum(grid[:-1],max(c,lo)),0,None) for c,d in B)
+        h=(z-y)/2000; tot=(w*h).sum(); L=np.clip(np.minimum(grid[1:],x)-grid[:-1],0,h)
+        r=(w*(h-L)).sum()/tot; worst=max(worst,(w*inB(y,x)).sum()/tot+r**delta-1,(w*inB(x,z)).sum()/tot+max(1-r,0.)**delta-1)
+    return worst
+def rand_set(rng):
+    m=rng.integers(1,6); pts=np.sort(rng.random(2*m)); sh=10**rng.uniform(-2.5,0); B=[[pts[2*i],pts[2*i]+sh*(pts[2*i+1]-pts[2*i])] for i in range(m)]
+    if rng.random()<.5: B[0][0]=0.
+    if rng.random()<.3: B[-1][1]=1.
+    return [tuple(b) for b in B]
 if __name__=='__main__':
-    rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 7); lo=math.inf; cnt=0
-    for trial in range(int(sys.argv[2]) if len(sys.argv)>2 else 400):
-        m=rng.integers(1,6); delta=rng.uniform(.05,.95); s=rng.choice([0.,rng.normal()*3,rng.normal()*15])
-        pts=np.sort(rng.random(2*m)); sh=rng.uniform(.02,1.)          # shrink B so that the core is often large
-        B=[(pts[2*i],pts[2*i]+sh*(pts[2*i+1]-pts[2*i])) for i in range(m)]
-        q,C=quotient(B,delta,s)
-        if q<math.inf: cnt+=1
-        if q<lo: lo=q; arg=(m,round(delta,3),round(s,3),[(round(a,4),round(b,4)) for a,b in B],[(round(a,4),round(b,4)) for a,b in C])
-    print(f'random sets: {cnt} with nonempty core; smallest quotient mu(A)/mu(A^#)^delta = {lo:.12f} at',arg)
+    seed,N=int(sys.argv[1]),int(sys.argv[2]); rng=np.random.default_rng(seed); lo=math.inf; cnt=0; larger=0
+    for _ in range(N):
+        B=rand_set(rng); delta=rng.uniform(.05,.95); q,s,C=quotient(B,delta)
+        if C: cnt+=1
+        if q<lo: lo=q; best=(delta,s,B,C)
+    print(f'A. {N} random sets, {cnt} with nonempty core: smallest quotient {lo:.10f}; delta={best[0]:.3f}, s={best[1]:.3f}, B={[(round(a,4),round(b,4)) for a,b in best[2]]}, core={[(round(a,4),round(b,4)) for a,b in best[3]]}')
+    w=-9.
+    for _ in range(25):
+        B=rand_set(rng); delta=rng.uniform(.1,.9)
+        if core(B,delta): w=max(w,brute_check(B,delta,rng,400))
+    print(f'B. brute force: largest left side of (5.1) minus 1 at points of the computed cores, random log-concave measures: {w:.2e}')

@@ -8,59 +8,81 @@ Files read: the rules `/tmp/work/RULES_BLIND2.md` and the statements file. Nothi
 
 Disclosure of earlier exposure. In an earlier task today (problem N127) I read notes of other targets that mention N132 in a few lines. Those lines say that the quantitative Zygmund theorem for unions of two Zygmund sets is open, that the union of two quasi-independent sets is an open test case, and give a heuristic about shifts. They contain nothing about Theorem 1 or Propositions 3–4 or their proofs.
 
-## Verdicts (first version)
+## Verdicts
 
 | Claim | Verdict | Basis |
 |---|---|---|
-| Theorem 1 | in progress | Section 1 |
-| Corollary 2 | VALID, given Theorem 1 | Section 2 |
+| Theorem 1 | VALID (level 1) | Section 1, own complete proof, no imported theorem |
+| Corollary 2 | VALID | Section 2, from Theorem 1 |
 | Proposition 3 | VALID | Section 3, own proof |
 | Proposition 4 | VALID | Section 4, own proof from the stated known fact |
 
-## 1. Theorem 1 (level 1 work, 05:09–05:50 PT)
+The hints file `blind_hints_A.md` was not opened: the proof of Theorem 1 was complete at 05:57 PT, before I needed level 2. No correction to the statements is needed.
 
-Fix J, R and m > 1 − 1/J. The case m = 1 is trivial (C = 1), so let m < 1. Choose 1 − 1/J < m′ < m, put η = (1/J − (1 − m′))/2 and c₀ = 1 − J(1 − m′ + η) > 0, and let N = ⌊JR/(4η²)⌋. Replacing Γ_j by Γ′_j = Λ ∩ Γ_j \ (Γ_1 ∪ … ∪ Γ_{j−1}), we may assume that Λ is the disjoint union of the Γ′_j and that R(Γ′_j) ≤ R. Write f = Σ_j f_j with f_j ∈ L²_{Γ′_j}; these pieces are orthogonal.
+## 1. Theorem 1
 
-**Lemma A (few bad directions for large sets).** If μ(E′) ≥ m′, there is a subspace W(E′) ⊂ L²_Λ with dim W ≤ N such that ‖f − P_W f‖² ≤ c₀^{−1}∫_{E′}|f|² for every f ∈ L²_Λ.
+If m = 1 then E has full measure and C(E,Λ) = 1. So let 1 − 1/J < m < 1.
 
-*Proof.* Put S = 𝕋 \ E′, so μ(S) ≤ 1 − m′. For each j, the compression A_j of multiplication by 1_S − μ(S) to L²_{Γ′_j} has ‖A_j‖²_HS ≤ Rμ(S)(1 − μ(S)) ≤ R/4, as in Proposition 3(b). Let V_j be the span of its eigenvectors with |eigenvalue| > η; then dim V_j ≤ R/(4η²). Put V = ⊕_jV_j, so dim V ≤ N.
-- If g ∈ L²_Λ and g ⊥ V, then each piece satisfies g_j ⊥ V_j. Hence ‖1_Sg_j‖² ≤ (μ(S)+η)‖g_j‖², and by Cauchy–Schwarz
-  ‖1_Sg‖² ≤ (Σ_j‖1_Sg_j‖)² ≤ J(μ(S)+η)‖g‖² ≤ (1−c₀)‖g‖², so ∫_{E′}|g|² ≥ c₀‖g‖².
-- Let T be the compression of multiplication by 1_{E′} to L²_Λ, and W its spectral subspace for [0, c₀). If dim W > dim V, some 0 ≠ g ∈ W ∩ V^⊥ would satisfy ⟨Tg,g⟩ < c₀‖g‖², contradicting the first item. So dim W ≤ N.
-- W is T-invariant and ⟨Tg,g⟩ ≥ c₀‖g‖² on W^⊥. So for f = w + g with w ∈ W, g ∈ W^⊥: ∫_{E′}|f|² = ⟨Tw,w⟩ + ⟨Tg,g⟩ ≥ c₀‖g‖². ∎
+**Constants.** They depend on J, R, m only.
+- m′ = (m + 1 − 1/J)/2, so 1 − 1/J < m′ < m.
+- η = (1/J − (1 − m′))/2 > 0 and c₀ = 1 − J(1 − m′ + η) = Jη > 0.
+- N = ⌊JR/(4η²)⌋. Since η ≤ 1/(2J), N ≥ 1.
+- κ ∈ (0,1) with J(κ + (Rκ)^{1/2}) ≤ ½.
+- c = min{(m − m′)/N, m′κ} > 0.
 
-Proposition 3 shows that the Cauchy–Schwarz step is sharp at μ(S) = 1/J.
+**Notation.** Put Γ′_j = Λ ∩ Γ_j \ (Γ_1 ∪ … ∪ Γ_{j−1}). Then Λ is the disjoint union of the Γ′_j, and R(Γ′_j) ≤ R. Every f ∈ L²_Λ is an orthogonal sum f = Σ_jf_j with f_j ∈ L²_{Γ′_j}. ‖·‖ is the norm of L²(𝕋), and E − t = {x : x + t ∈ E}.
 
-**Lemma B (shifts).** For t ∈ ℝ let f_t(x) = f(x+t) and ω_E(t) = μ(E \ (E − t)). Then f_t ∈ L²_Λ, and ω_E(t) → 0 as t → 0 (continuity of translation in L¹). If t_1, …, t_N satisfy Σ_i ω_E(t_i) ≤ m − m′, then E* = E ∩ ⋂_i(E − t_i) has μ(E*) ≥ m′. Moreover ∫_{E*}|f_{t_i}|² ≤ ∫_E|f|², because E* + t_i ⊂ E.
+For measurable S ⊂ 𝕋 let A_j(S) be the compression to L²_{Γ′_j} of multiplication by 1_S − μ(S). In the basis (e_λ) it has zero diagonal and off-diagonal entries 1̂_S(λ − λ′), up to the order of the indices. So
+(1) ‖A_j(S)‖²_HS ≤ R Σ_{r≠0}|1̂_S(r)|² = Rμ(S)(1 − μ(S)).
 
-**Consequence (approximate recurrence).** Let ∫_E|f|² ≤ θ‖f‖² with ‖f‖ = 1, and let h > 0 be so small that Σ_{i≤N} ω_E(ih) ≤ m − m′.
-- By Lemmas A and B, f_0, f_h, …, f_{Nh} all lie within distance (θ/c₀)^{1/2} of the same space W(E*), whose dimension is at most N.
-- So some unit a ∈ ℂ^{N+1} gives ‖Σ_i a_i f_{ih}‖ ≤ ((N+1)θ/c₀)^{1/2} =: ε₁. By translation invariance the same bound holds for Σ_i a_i f_{(k+i)h} for every k ∈ ℤ.
-- In Fourier terms, Σ_λ|f̂(λ)|²|p(e^{2πiλh})|² ≤ ε₁², where p(w) = Σ_i a_i w^i.
-- By the Nazarov–Turán inequality for the N+1 exponentials in p (L² norm 1 on the circle), |p| < δ only on a union of at most N arcs of total length ≤ Aδ^{1/N}. So the spectral measure of f lies, up to ε₁²/δ², on the λ with λh mod 1 in these arcs.
-- Along each orbit k ↦ f(x + kh), f is then an exponential sum with at most N terms, up to errors O(kδ^{1/N} + ε₁/δ) in L²(dx).
+**Step 1 (very large sets).** If μ(E) ≥ 1 − κ, then ∫_E|f|² ≥ ½‖f‖² for f ∈ L²_Λ.
 
-**Spreading lemma (own proof).** Notation: for t ∈ 𝕋 let G_E(t) = μ(E \ ⋂_{i=1}^N (E − it)) and E⁺_n(t) = ⋂_{i=1}^n (E + it). Let μ(E) ≥ m′, f ∈ L²_Λ, ‖f‖ = 1, ∫_E|f|² ≤ θ ≤ 1 and G_E(t) ≤ μ(E) − m′. Then for some 1 ≤ n ≤ N,
-∫_{E ∪ E⁺_n(t)} |f|² ≤ C₁θ^{1/(N+1)}, with C₁ = C₁(N, c₀).
+*Proof.* Let S = 𝕋 \ E. By (1), ∫_S|f_j|² ≤ (μ(S) + ‖A_j(S)‖)‖f_j‖² ≤ (κ + (Rκ)^{1/2})‖f_j‖². By Cauchy–Schwarz, ∫_S|f|² ≤ JΣ_j∫_S|f_j|² ≤ J(κ + (Rκ)^{1/2})‖f‖² ≤ ½‖f‖². ∎
 
-*Proof.* If θ is above a threshold depending only on N and c₀, the bound is trivial for C₁ large (‖f‖ = 1). So let θ be small.
-1. E* = E ∩ ⋂_{i≤N}(E − it) has μ(E*) = μ(E) − G_E(t) ≥ m′. As above, some unit a ∈ ℂ^{N+1} gives Σ_λ|f̂(λ)|²|p(w_λ)|² ≤ ε₁² := (N+1)θ/c₀, where p(w) = Σ_i a_i w^i and w_λ = e^{2πiλt}.
-2. On |w| = 1 one has |p(w)| ≥ 9^{−N} Π_{|ζ_l| ≤ 2} |w − ζ_l|, with ζ_l the roots of p.
-   - For |ζ_l| > 2 the factor |w − ζ_l| lies between |ζ_l|/2 and 3|ζ_l|/2.
-   - Let β be the leading coefficient times Π_{|ζ_l|>2}|ζ_l|. Since max_{|w|=1}|p| ≥ ‖p‖_{L²(circle)} = 1, one gets β ≥ (2/9)^N.
-   (If there are no roots with |ζ_l| ≤ 2, then |p| ≥ 9^{−N} on the circle, which contradicts step 1 for small θ.)
-3. Put δ = ε₁^{N/(N+1)} and s = 9ε₁^{1/(N+1)}. If |p(w_λ)| ≤ δ, then |w_λ − ζ_l| ≤ s for some root with ||ζ_l| − 1| ≤ s, hence |w_λ − u_l| ≤ 2s for u_l = ζ_l/|ζ_l|. Let q(w) = Π_l(w − u_l) over these roots, of degree n ≤ N. It is monic with |q(0)| = 1 and |coefficients| ≤ 2^N. Then |q(w_λ)| ≤ 2^N s if |p(w_λ)| ≤ δ, and the other λ carry mass ≤ ε₁²/δ². Hence Σ_λ|f̂(λ)|²|q(w_λ)|² ≤ 4^N(s² + ε₁²/δ²) ≤ C θ^{1/(N+1)}. (If n = 0 then q = 1 and this contradicts ‖f‖ = 1 for small θ.)
-4. By translation invariance, r := f + Σ_{i<n} q_i f(· − (n−i)t) satisfies ‖r‖² ≤ Cθ^{1/(N+1)}. On E⁺_n(t) all points x − jt, 1 ≤ j ≤ n, lie in E, so ∫_{E⁺_n}|f|² ≤ (N+1)(‖r‖² + N4^Nθ) ≤ C₁′θ^{1/(N+1)}. ∎
+**Step 2 (few bad directions when μ(E′) ≥ m′).** If μ(E′) ≥ m′, there is a subspace W ⊂ L²_Λ with dim W ≤ N and
+‖f − P_Wf‖² ≤ c₀^{−1}∫_{E′}|f|² for all f ∈ L²_Λ.
 
-Since n ≤ N, E⁺_n(t) ⊇ E⁺_N(t). So the measure gain is at least d_E(t) := μ(E⁺_N(t) \ E), the measure of the points just after N consecutive points of E on the t-orbit.
+*Proof.* Let S = 𝕋 \ E′, so μ(S) ≤ 1 − m′. By (1) the compact self-adjoint operator A_j(S) has at most R/(4η²) eigenvalues larger than η. Let V_j be the span of their eigenvectors and V = ⊕_jV_j. Then dim V ≤ JR/(4η²), hence dim V ≤ N.
+- Let g ∈ L²_Λ, g ⊥ V. Then g_j ⊥ V_j for each j, so ∫_S|g_j|² ≤ (μ(S) + η)‖g_j‖², and by Cauchy–Schwarz ∫_S|g|² ≤ J(1 − m′ + η)‖g‖² = (1 − c₀)‖g‖². So ∫_{E′}|g|² ≥ c₀‖g‖².
+- Let T be the compression of multiplication by 1_{E′} to L²_Λ, and W its spectral subspace for [0, c₀). If dim W > dim V, there is 0 ≠ g ∈ W with g ⊥ V. It satisfies ⟨Tg,g⟩ < c₀‖g‖², against the first item. So dim W ≤ N.
+- W and W^⊥ are T-invariant and ⟨Tg,g⟩ ≥ c₀‖g‖² on W^⊥. So ∫_{E′}|f|² = ⟨TP_Wf, P_Wf⟩ + ⟨T(f − P_Wf), f − P_Wf⟩ ≥ c₀‖f − P_Wf‖². ∎
 
-**Lemma S (shift selection; NOT proved).** For N ≥ 1, m > 0, κ ∈ (0, ½) and c₁ > 0 there is c₂ > 0 such that every measurable E with m ≤ μ(E) ≤ 1 − κ has some t ∈ 𝕋 with G_E(t) ≤ c₁ and d_E(t) ≥ c₂.
+**Step 3 (choice of shifts).** Let m ≤ μ(E) ≤ 1 − κ. There are t_0 = 0, t_1, …, t_N ∈ 𝕋 such that the sets E_k = ⋂_{i=0}^{k−1}(E − t_i), 1 ≤ k ≤ N + 1, satisfy
+(2) μ(E_k \ (E − t_k)) = c for 1 ≤ k ≤ N, and μ(E_{N+1}) ≥ m′.
 
-**Theorem 1 follows from Lemma S.**
-- *Large sets.* By Cauchy–Schwarz over the pieces and the bound ‖A_j‖ ≤ ‖A_j‖_HS ≤ (Rμ(S))^{1/2}, μ(S) ≤ κ gives ∫_S|f|² ≤ J(κ + (Rκ)^{1/2})‖f‖² ≤ ½‖f‖² for κ = κ(J,R) small. So sets of measure ≥ 1 − κ have C ≤ 2.
-- *Iteration.* For E with m ≤ μ(E) ≤ 1 − κ and ∫_E|f|² ≤ θ‖f‖², apply Lemma S with c₁ = m − m′ and the spreading lemma. This enlarges E by measure ≥ c₂, while the smallness θ becomes C₁θ^{1/(N+1)}. After at most 1/c₂ steps the set has measure > 1 − κ, so the last smallness is ≥ ½. Hence θ ≥ θ_*(J,R,m) > 0, and F_{R,J}(m) = 1/θ_* works.
+*Proof.* Let t_0, …, t_{k−1} be chosen, 1 ≤ k ≤ N, with μ(E_k) = μ(E) − (k−1)c. This is ≥ m − Nc ≥ m′. Put g(t) = μ(E_k \ (E − t)).
+- g is continuous on 𝕋, by continuity of translation in L¹.
+- g(0) = 0, because E_k ⊂ E − t_0 = E.
+- ∫_𝕋 g dt = μ(E_k)(1 − μ(E)) ≥ m′κ ≥ c, by Fubini.
 
-*On Lemma S.* The map t ↦ G_E(t) is continuous with G_E(0) = 0, and its average over t is ≥ μ(E)(1 − μ(E)). So for small c₁ there are t with G_E(t) = c₁. The difficulty is to find such a t at which a definite part of the exits from E occurs after N consecutive points of E. For intervals, and for sets that look self-similar, this is easy. A counting argument gives d_E(t) ≥ ω_E(Kt) − (K−1)ω_E(t) for K ≥ N; so near-additivity of ω_E at one scale suffices. Sets with structure at many scales at once are the open case. In the limit (Furstenberg–Szemerédi type) one meets sets that are full on one part and periodic, with period prime to t, on another; there a larger shift works.
+So g takes the value c at some t_k, by the intermediate value theorem. Then μ(E_{k+1}) = μ(E_k) − c. After N steps μ(E_{N+1}) = μ(E) − Nc ≥ m′. ∎
+
+**Step 4 (enlargement).** There is C₁ ≥ 1, depending on N and c₀ only, such that the following holds. Let m ≤ μ(E) ≤ 1 − κ, f ∈ L²_Λ, ‖f‖ = 1, and ∫_E|f|² ≤ θ with θ ∈ (0,1]. Then there is a measurable Ẽ ⊃ E with
+μ(Ẽ) = μ(E) + c and ∫_Ẽ|f|² ≤ C₁θ^{1/(N+1)}.
+
+*Proof.* Take t_i and E_k from Step 3, and put f_i(x) = f(x + t_i). Then f_i ∈ L²_Λ, ‖f_i‖ = 1, and
+(3) ∫_{E−t_i}|f_i|² = ∫_E|f|² ≤ θ.
+For each k in 1, …, N the set Ẽ = E ∪ (E_k + t_k) has measure μ(E) + μ(E_k \ (E − t_k)) = μ(E) + c. We must find a k for which f is small on E_k + t_k.
+
+Put ρ = θ^{1/(2(N+1))}, so θ^{1/2} = ρ^{N+1}, and C = (N+1)c₀^{−1/2} + 2. If ρ ≥ 1/(2C), take k = 1; the bound holds as soon as C₁ ≥ 4C². So let ρ < 1/(2C) ≤ ¼.
+- *A linear relation.* Apply Step 2 to E′ = E_{N+1}, which is contained in every E − t_i. By (3), ‖f_i − P_Wf_i‖ ≤ (θ/c₀)^{1/2} for 0 ≤ i ≤ N. The N + 1 vectors P_Wf_i lie in W and dim W ≤ N, so Σ_ia_iP_Wf_i = 0 for some a ∈ ℂ^{N+1} with Σ|a_i|² = 1. Hence ‖Σ_ia_if_i‖ ≤ Σ|a_i|(θ/c₀)^{1/2} ≤ ε₁ := (N+1)^{1/2}c₀^{−1/2}ρ^{N+1}.
+- *The pivot.* Let k be the largest index with |a_k| ≥ (N+1)^{−1/2}ρ^k. It exists, since otherwise Σ|a_i|² < (N+1)^{−1}Σρ^{2i} ≤ 1. For i > k we have |a_i| < (N+1)^{−1/2}ρ^i ≤ ρ^{i−k}|a_k|, so Σ_{i>k}|a_i| ≤ 2ρ|a_k|.
+- *Solving for f_k.* Put b_i = a_i/a_k, so |b_i| ≤ (N+1)^{1/2}ρ^{−N}. Then f_k = −Σ_{i<k}b_if_i + h with ‖h‖ ≤ ε₁/|a_k| + 2ρ ≤ (N+1)c₀^{−1/2}ρ + 2ρ = Cρ.
+- *k ≥ 1.* For k = 0 this would give 1 = ‖f_0‖ ≤ Cρ < ½.
+- *Smallness on E_k.* For i < k we have E_k ⊂ E − t_i, so ‖1_{E_k}f_i‖ ≤ ρ^{N+1} by (3). Therefore ‖1_{E_k}f_k‖ ≤ N(N+1)^{1/2}ρ^{−N}ρ^{N+1} + Cρ = C′ρ with C′ = N(N+1)^{1/2} + C.
+- Hence ∫_{E_k+t_k}|f|² = ∫_{E_k}|f_k|² ≤ C′²ρ² = C′²θ^{1/(N+1)}, and ∫_Ẽ|f|² ≤ θ + C′²θ^{1/(N+1)} ≤ (1 + C′²)θ^{1/(N+1)}.
+
+So C₁ = 1 + 4C² + C′² works. ∎
+
+**Step 5 (conclusion).** Let μ(E) ≥ m, f ∈ L²_Λ, ‖f‖ = 1, and let θ_0 ∈ (0,1] with ∫_E|f|² ≤ θ_0. Put θ_{i+1} = min{1, C₁θ_i^{1/(N+1)}}; then θ_i ≤ θ_{i+1}. Start from E^0 = E and apply Step 4 as long as μ(E^i) ≤ 1 − κ. This gives sets E^i with μ(E^i) = μ(E) + ic and ∫_{E^i}|f|² ≤ θ_i. Since measures are at most 1, the process stops at some i ≤ L := ⌈1/c⌉ with μ(E^i) > 1 − κ. Step 1 gives ½ ≤ θ_i ≤ θ_L.
+
+Now θ_L is a continuous non-decreasing function of θ_0 that tends to 0 with θ_0, and it depends only on N, C₁ and L. So θ_0 ≥ θ_* for some θ_* = θ_*(J,R,m) > 0. As θ_0 was any number in (0,1] with θ_0 ≥ ∫_E|f|², we get ∫_E|f|² ≥ θ_*. So F_{R,J}(m) = 1/θ_* works. ∎
+
+**Remarks.**
+- The hypothesis m > 1 − 1/J enters only in Step 2, through c₀ > 0. The relation behind the loss, the Cauchy–Schwarz step, is sharp for the model spaces of Proposition 3.
+- Connectedness of 𝕋 enters only in Step 3, through the intermediate value theorem.
+- For J = 1 the argument is a self-contained proof of the first known fact on the list. That fact is not used above.
+- My first attempt (05:09–05:50 PT) used shifts in arithmetic progression. It needed an extra statement about the exits of E along progressions, which I could not prove. Choosing the shifts one after another, as in Step 3, makes that statement unnecessary.
 
 ## 2. Corollary 2 from Theorem 1
 

@@ -1,0 +1,10 @@
+two lacunary sets, trial 0: J=2 R=1 mu(E)=0.800 mu(E_N+1)=0.675 >= m'=0.625; dim W=0 <= 128.0; theta=min int_E=4.18e-01; pivot k=5, gain=0.0249 (target 0.0250), int over new part=3.03e-01
+two lacunary sets, trial 1: J=2 R=1 mu(E)=0.800 mu(E_N+1)=0.675 >= m'=0.625; dim W=1 <= 128.0; theta=min int_E=3.28e-01; pivot k=5, gain=0.0250 (target 0.0250), int over new part=2.30e-01
+two lacunary sets, trial 2: J=2 R=1 mu(E)=0.800 mu(E_N+1)=0.675 >= m'=0.625; dim W=0 <= 128.0; theta=min int_E=5.15e-01; pivot k=5, gain=0.0249 (target 0.0250), int over new part=3.97e-01
+two small Sidon-type sets, trial 0: J=2 R=1 mu(E)=0.620 mu(E_N+1)=0.570 >= m'=0.550; dim W=0 <= 800.0; theta=min int_E=7.54e-02; pivot k=6, gain=0.0083 (target 0.0083), int over new part=6.11e-02
+two small Sidon-type sets, trial 1: J=2 R=1 mu(E)=0.620 mu(E_N+1)=0.570 >= m'=0.550; dim W=1 <= 800.0; theta=min int_E=5.45e-02; pivot k=6, gain=0.0083 (target 0.0083), int over new part=4.84e-02
+two small Sidon-type sets, trial 2: J=2 R=1 mu(E)=0.620 mu(E_N+1)=0.570 >= m'=0.550; dim W=0 <= 800.0; theta=min int_E=1.73e-01; pivot k=6, gain=0.0083 (target 0.0083), int over new part=1.41e-01
+J=1, trial 0: J=1 R=4 mu(E)=0.250 mu(E_N+1)=0.150 >= m'=0.100; dim W=3 <= 400.0; theta=min int_E=1.07e-05; pivot k=6, gain=0.0167 (target 0.0167), int over new part=2.33e-05
+J=1, trial 1: J=1 R=4 mu(E)=0.250 mu(E_N+1)=0.150 >= m'=0.100; dim W=3 <= 400.0; theta=min int_E=3.32e-06; pivot k=6, gain=0.0167 (target 0.0167), int over new part=8.77e-06
+J=1, trial 2: J=1 R=4 mu(E)=0.250 mu(E_N+1)=0.150 >= m'=0.100; dim W=3 <= 400.0; theta=min int_E=1.96e-04; pivot k=6, gain=0.0167 (target 0.0167), int over new part=2.17e-04
+all assertions passed

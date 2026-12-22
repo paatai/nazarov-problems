@@ -54,7 +54,7 @@ All bodies in this paper are origin-symmetric star bodies $K\subset\R^n$, $n\ge2
 \[
 |L\cap H|_k=|K\cap H^\perp|_{n-k}\qquad\text{for every $k$-dimensional subspace }H .
 \]
-It is unique, and for $k=1$ it always exists and equals $\frac12IK$, where $IK$ is the intersection body of $K$ \cite[Section~4]{Kol05}. Koldobsky, Paouris and Zymonopoulou \cite[Question~3]{KPZ11} asked whether
+It is unique \cite[Lemma~2.4]{Ivk}. For $k=1$ it always exists and equals $\frac12IK$, where $IK$ is the intersection body of $K$. Koldobsky, Paouris and Zymonopoulou \cite[Question~3]{KPZ11} asked whether
 \begin{equation}\label{eq:conj}
 |I_kK|\le|I_kB_K|
 \end{equation}
@@ -153,7 +153,7 @@ For $(n,k)=(5,2)$ this is the conjecture in a neighbourhood of the ellipsoids. T
 \subsection{Real \texorpdfstring{$k$}{k} near \texorpdfstring{$n/m$}{n/m}, and iteration}\label{ss:part3}
 Theorems~\ref{thm:5} and~\ref{thm:6} are proved in Section~\ref{s:part3}. They are not used in the other parts of the paper.
 
-If $n/k$ is an integer, then $V_k(K)\le V_k(B_K)$ holds for all star bodies $K$, also for real $k$, if the Fourier transform in \eqref{eq:Vk} is nonnegative or if $n/k$ is even \cite[Section~3]{Ivk}. The following theorem gives open intervals of real $k$.
+If $n/k$ is an integer, then $V_k(K)\le V_k(B_K)$ holds for all star bodies $K$, also for real $k$, if the Fourier transform in \eqref{eq:Vk} is nonnegative or if $n/k$ is even; this follows from \cite[Theorem~3.1]{Ivk}. The following theorem gives open intervals of real $k$.
 
 \begin{lthm}{5}\label{thm:5}
 Let $n\ge2$ and let $m\ge4$ be an even integer. There is $\eps>0$ such that for every real $k$ with $|k-\frac nm|\le\eps$ and every origin-symmetric star body $K\subset\R^n$
@@ -196,7 +196,7 @@ Let $\sigma$ be the normalized surface measure on $\sph$ and $\cH_l$ the space o
 \[
 f_{[k]}(x)=|x|^{-n+k}f(x/|x|).
 \]
-For $f\in C^\infty(\sph)$ the Fourier transform of $f_{[k]}$ is a $C^\infty$ function on $\R^n\setminus\{0\}$, homogeneous of degree $-k$ \cite[Section~3.3]{Kol05}, and we denote its restriction to $\sph$ by $T_kf$. On $\cH_{2j}$ the operator $T_k$ is multiplication by $\lambda_km_j$, where
+For $f\in C^\infty(\sph)$ the Fourier transform of $f_{[k]}$ is a $C^\infty$ function on $\R^n\setminus\{0\}$, homogeneous of degree $-k$ \cite[Lemma~2.1]{Ivk}, and we denote its restriction to $\sph$ by $T_kf$. On $\cH_{2j}$ the operator $T_k$ is multiplication by $\lambda_km_j$, where
 \begin{equation}\label{eq:mult}
 \lambda_k=T_k1=\pi^{\frac n2-k}\frac{\Gamma(k/2)}{\Gamma((n-k)/2)}>0,\qquad m_0=1,\quad m_j=m_j(k)=(-1)^j\prod_{i=0}^{j-1}\frac{2i+k}{2i+n-k}.
 \end{equation}
@@ -245,7 +245,10 @@ The minimum over $A$ is attained, because $\int_K|Ax|^\gamma dx\to\infty$ as $\|
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:2}]
-For $n-2k=2$ and $S_K=\int_Kxx^Tdx$ we have $\min_{A\in\SL(n)}\int_K|Ax|^2dx=\min_A\operatorname{tr}(A^TAS_K)=n(\det S_K)^{1/n}$ by the inequality between the arithmetic and the geometric mean. As $|K|=|B_K|$, the right side in Theorem~\ref{thm:2} is $(\det S_K/\det S_{B_K})^{1/n}=(L_K/L_B)^2$. By \eqref{eq:ratio} this is the upper bound, with equality only for centred ellipsoids. The lower bound is \cite[Theorem~1.3]{KPZ11}, with its equality cases.
+Let $n-2k=2$ and $S_K=\int_Kxx^Tdx$. By the inequality between the arithmetic and the geometric mean,
+\[
+\min_{A\in\SL(n)}\int_K|Ax|^2dx=\min_{A\in\SL(n)}\operatorname{tr}(A^TAS_K)=n(\det S_K)^{1/n}.
+\] As $|K|=|B_K|$, the right side in Theorem~\ref{thm:2} is $(\det S_K/\det S_{B_K})^{1/n}=(L_K/L_B)^2$. By \eqref{eq:ratio} this is the upper bound, with equality only for centred ellipsoids. The lower bound is \cite[Theorem~1.3]{KPZ11}, with its equality cases.
 \end{proof}
 
 \section{Proof of Theorem~\ref{thm:1}}\label{s:affine}
@@ -266,7 +269,7 @@ n\omega_n\int_{\sph}f(\theta)^2\int_0^\infty r^{-1-\beta}\,4\sin^2(\pi r\langle\
 Now use Plancherel's formula.
 \end{proof}
 
-For a set $\Gamma$ with $0<|\Gamma|<\infty$ let $\mathcal E_\Gamma(w)=\int_\Gamma\int_{\R^n}|w(x+y)-w(x)|^2dx\,dy\in[0,\infty]$, and for sets of finite measure let $I(A_1,A_2,A_3)=\iint\one_{A_1}(y)\one_{A_2}(x)\one_{A_3}(x+y)\,dx\,dy$. Riesz's inequality \cite{LL01} says that $I(A_1,A_2,A_3)\le I(A_1^*,A_2^*,A_3^*)$.
+For a set $\Gamma$ with $0<|\Gamma|<\infty$ let $\mathcal E_\Gamma(w)=\int_\Gamma\int_{\R^n}|w(x+y)-w(x)|^2dx\,dy\in[0,\infty]$, and for sets of finite measure let $I(A_1,A_2,A_3)=\iint\one_{A_1}(y)\one_{A_2}(x)\one_{A_3}(x+y)\,dx\,dy$. Riesz's inequality \cite[Theorem~3.7]{LL01} says that $I(A_1,A_2,A_3)\le I(A_1^*,A_2^*,A_3^*)$.
 
 \begin{lemma}\label{lem:rearr}
 If $|\{|w|>s\}|<\infty$ for all $s>0$, then $\mathcal E_\Gamma(w)\ge\mathcal E_\Gamma(|w|)\ge\mathcal E_{\Gamma^*}(|w|^*)$. If $\mathcal E_\Gamma(w)=\mathcal E_{\Gamma^*}(|w|^*)<\infty$, then
@@ -398,7 +401,7 @@ All exponents in the error terms are larger than $1$, because $p<2<q$. So $\log 
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:loc}]
-Let $\delta\le\frac18$ and $\dist(f)\le\delta$. Choose $E=\{|Mx|\le1\}$, $M\in\GL(n)$, and $a\in\R$ with $\|f-af_E\|_p\le2\delta\|f\|_p$. Then $a\ne0$. Let $g=(f/a)^{M^{-1}}$. As $f_E=1^M$, we have $g-1=((f-af_E)/a)^{M^{-1}}$, and by \eqref{eq:GL} $\|g-1\|_p=\|f-af_E\|_p/\|af_E\|_p\le\frac{2\delta}{1-2\delta}\le4\delta$. If $4\delta\le\eps_0$ and $4C_0\delta\le\min\{\eps_1,\frac12\}$, Lemma~\ref{lem:normal} gives $g^{A'}=a'(1+\ph)$ with $\|\ph\|_p\le4C_0\delta$; so $f^A=aa'(1+\ph)$ with $A=A'M$. By Lemma~\ref{lem:local}, $\log R(f)=\log R(1+\ph)\le-c_1\int\min\{\ph^2,|\ph|^p\}d\sigma$, which is (b), and $\log R(f)\le-\frac{c_1}2\|\ph\|_p^2$. Also $\dist(f)=\dist(1+\ph)\le\|\ph\|_p/\|1+\ph\|_p\le2\|\ph\|_p$. This gives (a). If $R(f)=1$, then $\ph=0$ and $f$ is a multiple of $1^{A^{-1}}=f_{E'}$. The constants in Lemmas~\ref{lem:Lp}, \ref{lem:normal} and~\ref{lem:local} depend continuously on $k$, in particular through $p$, $q$, $\lambda_k$, $m_1$ and $m_2$; so for $k$ in a compact subset of $(0,n/2)$ the constants can be chosen independently of $k$.
+Let $\delta\le\frac18$ and $\dist(f)\le\delta$. Choose $E=\{|Mx|\le1\}$, $M\in\GL(n)$, and $a\in\R$ with $\|f-af_E\|_p\le2\delta\|f\|_p$. Then $a\ne0$. Let $g=(f/a)^{M^{-1}}$. As $f_E=1^M$, we have $g-1=((f-af_E)/a)^{M^{-1}}$, and by \eqref{eq:GL} $\|g-1\|_p=\|f-af_E\|_p/\|af_E\|_p\le\frac{2\delta}{1-2\delta}\le4\delta$. If $4\delta\le\eps_0$ and $4C_0\delta\le\min\{\eps_1,\frac12\}$, Lemma~\ref{lem:normal} gives $g^{A'}=a'(1+\ph)$ with $\|\ph\|_p\le4C_0\delta$; so $f^A=aa'(1+\ph)$ with $A=M^{-1}A'$. By Lemma~\ref{lem:local}, $\log R(f)=\log R(1+\ph)\le-c_1\int\min\{\ph^2,|\ph|^p\}d\sigma$, which is (b), and $\log R(f)\le-\frac{c_1}2\|\ph\|_p^2$. Also $\dist(f)=\dist(1+\ph)\le\|\ph\|_p/\|1+\ph\|_p\le2\|\ph\|_p$. This gives (a). If $R(f)=1$, then $\ph=0$ and $f$ is a multiple of $1^{A^{-1}}=f_{E'}$. The constants in Lemmas~\ref{lem:Lp}, \ref{lem:normal} and~\ref{lem:local} depend continuously on $k$, in particular through $p$, $q$, $\lambda_k$, $m_1$ and $m_2$; so for $k$ in a compact subset of $(0,n/2)$ the constants can be chosen independently of $k$.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{thm:4}]
@@ -406,9 +409,12 @@ Let $\delta\le\frac18$ and $\dist(f)\le\delta$. Choose $E=\{|Mx|\le1\}$, $M\in\G
 \[
 \frac{|K\triangle E'|}{\omega_n}\le p\|f_K-f_{E'}\|_p\|f_K+f_{E'}\|_p^{p-1}\le3^{p-1}p\,\tau\|f_K\|_p^p=3^{p-1}p\,\tau\,\frac{|K|}{\omega_n}.
 \]
-Letting $\tau\to\dist(f_K)$ we get $d(K)\le C\dist(f_K)$. By Theorem~\ref{thm:loc}(a), $V_k(K)/V_k(B_K)\le\exp(-qc\dist(f_K)^2)\le\exp(-c'd(K)^2)$. If $V_k(K)=V_k(B_K)$, then $f_K=af_E$ with $a>0$, and $K$ is a centred ellipsoid; for ellipsoids there is equality by Section~\ref{ss:linear}.
+Letting $\tau\to\dist(f_K)$ we get $d(K)\le C\dist(f_K)$. By Theorem~\ref{thm:loc}(a),
+\[
+V_k(K)/V_k(B_K)\le\exp(-qc\dist(f_K)^2)\le\exp(-c'd(K)^2).
+\] If $V_k(K)=V_k(B_K)$, then $f_K=af_E$ with $a>0$, and $K$ is a centred ellipsoid; for ellipsoids there is equality by Section~\ref{ss:linear}.
 
-\emph{The exponent.} Let $Y\in\cH_4$, $\|Y\|_2=1$, and let $K_\eps$ be the body with $\rho_{K_\eps}^{n-k}=1+\eps Y$, $\eps>0$ small. By Taylor's formula and \eqref{eq:lower}, \eqref{eq:upper} with $C^\infty$ functions, $\log R(1+\eps Y)=-\frac{\eps^2}2\bigl((p-1)-(q-1)m_2^2\bigr)+O(\eps^3)$. On the other hand, $d(K_\eps)\ge c\eps$. Indeed, let $E=\{\langle Nx,x\rangle\le1\}$ with $N=I+X$ and $\int|\rho_{K_\eps}^n-\rho_E^n|d\sigma\le\eta\eps$. Then $X$ is small for small $\eps$, $\rho_E^n=1-\frac n2\langle X\theta,\theta\rangle+O(|X|^2)$ and $\rho_{K_\eps}^n=1+\frac n{n-k}\eps Y+O(\eps^2)$. The projection onto $\cH_0\oplus\cH_2$ gives $|X|\le C(\eta\eps+\eps^2)$, and the projection onto $\cH_4$ gives $\eta\eps\ge c\eps-C(|X|+\eps^2)$. So $\eta\ge c$ if $\eps$ is small. If (a) held with an exponent $s<2$ in place of $2$, we would have $c\,\eps^s\le C\eps^2$ for all small $\eps$, which is false.
+\emph{The exponent.} Let $Y\in\cH_4$, $\|Y\|_2=1$, and let $K_\eps$ be the body with $\rho_{K_\eps}^{n-k}=1+\eps Y$, $\eps>0$ small. By Taylor's formula, $\log R(1+\eps Y)=-\frac{\eps^2}2\bigl((p-1)-(q-1)m_2^2\bigr)+O(\eps^3)$. On the other hand, $d(K_\eps)\ge c\eps$. Indeed, let $E=\{\langle Nx,x\rangle\le1\}$ with $N=I+X$ and $\int|\rho_{K_\eps}^n-\rho_E^n|d\sigma\le\eta\eps$. Then $X$ is small for small $\eps$, $\rho_E^n=1-\frac n2\langle X\theta,\theta\rangle+O(|X|^2)$ and $\rho_{K_\eps}^n=1+\frac n{n-k}\eps Y+O(\eps^2)$. The projection onto $\cH_0\oplus\cH_2$ gives $|X|\le C(\eta\eps+\eps^2)$, and the projection onto $\cH_4$ gives $\eta\eps\ge c\eps-C(|X|+\eps^2)$. So $\eta\ge c$ if $\eps$ is small. If (a) held with an exponent $s<2$ in place of $2$, we would have $c\,\eps^s\le C\eps^2$ for all small $\eps$, which is false.
 
 (b) Both sides are invariant under $\GL(n)$. So we may assume that $|K|=\omega_n$ and that $\int_Kxx^Tdx$ is a multiple of the identity. Then $L_K^2/L_B^2=\int_K|x|^2dx/\int_B|x|^2dx$ and $\int_B|x|^2dx=\frac{n\omega_n}{n+2}$. Let $m=|K\setminus B|=|B\setminus K|$. We have $\int_K|x|^2-\int_B|x|^2\ge\int_{B\setminus K}(1-|x|^2)dx$, and among all subsets of $B$ of volume $m$ this integral is smallest for the outer shell. With $v=1-|x|^n$ and $(1-v)^{2/n}\le1-\frac{2v}n$ it is at least
 \[
@@ -416,3 +422,168 @@ Letting $\tau\to\dist(f_K)$ we get $d(K)\le C\dist(f_K)$. By Theorem~\ref{thm:lo
 \]
 Hence $L_K^2/L_B^2-1\ge\frac{n+2}{n^2}(m/\omega_n)^2$. As $d(K)\le|K\triangle B|/|K|=2m/\omega_n$, the claim follows.
 \end{proof}
+
+\ifpartthree
+\section{Real \texorpdfstring{$k$}{k} near \texorpdfstring{$n/m$}{n/m}, and iteration}\label{s:part3}
+
+\subsection{Proof of Theorem~\ref{thm:5}}
+For $0<k<n/2$ let $N_k(K)=\|\Lambda_kf_K\|_{n/k}/\|f_K\|_{n/(n-k)}$ with $f_K=\rho_K^{n-k}$; by \eqref{eq:VR}, $V_k(K)/V_k(B_K)=N_k(K)^{n/k}$.
+
+\begin{lemma}\label{lem:lip}
+Let $J\subset(0,n/2)$ be a compact interval. There is $C$ with $|N_k(K)-N_{k'}(K)|\le C|k-k'|$ for all $k,k'\in J$ and all star bodies $K$.
+\end{lemma}
+
+\begin{proof}
+By approximation we may assume that $\rho=\rho_K$ is $C^\infty$, and by homogeneity that $\int\rho^nd\sigma=1$. For complex $z=x+iy$ with $0<x<n/2$ let $T_zg$ be the restriction to $\sph$ of the Fourier transform of $|\cdot|^{-n+z}g(\cdot/|\cdot|)$. This function has the same modulus as for $y=0$. So the proof of Lemma~\ref{lem:Lp} gives $\|T_zg\|_{n/x}\le C_x\|g\|_{n/(n-x)}$, with $C_x$ independent of $y$ and bounded for $x$ in compact subsets of $(0,n/2)$. Let $r>0$ be such that the $r$-neighbourhood of $J$ lies in $(0,n/2)$. For $k\in J$ let $q=n/k$, $u=T_k\rho^{n-k}$, $\chi=|u|^{q-1}\sgn(u)/\|u\|_q^{q-1}$ and $\chi_z=|\chi|^{(n-z)/(n-k)}\sgn(\chi)$. Then $\int u\chi\,d\sigma=\|u\|_q$, and for $x$ in the $r$-neighbourhood of $J$ both $|\rho^{n-z}|^{n/(n-x)}=\rho^n$ and $|\chi_z|^{n/(n-x)}=|\chi|^{n/(n-k)}$ have integral $1$. So $\Phi(z)=\int(T_z\rho^{n-z})\chi_z\,d\sigma$ is analytic and bounded by a constant $C$ in this strip, and by Cauchy's estimate $|\Phi(k)-\Phi(k')|\le C|k-k'|$ for $k'\in J$ with $|k-k'|\le r/2$. Since $\Phi(k)=\|T_k\rho^{n-k}\|_q$ and $|\Phi(k')|\le\|T_{k'}\rho^{n-k'}\|_{n/k'}$, and since $\lambda_k$ is a positive smooth function of $k$, $N_{k'}(K)\ge N_k(K)-C|k-k'|$. Exchange $k$ and $k'$. For $|k-k'|>r/2$ the claim holds because $N_k$ is bounded by Lemma~\ref{lem:Lp}.
+\end{proof}
+
+\begin{lemma}\label{lem:stab}
+Let $m\ge4$ be an even integer and $k_0=n/m$. If star bodies $K_i$ satisfy $N_{k_0}(K_i)\to1$, then $d(K_i)\to0$.
+\end{lemma}
+
+\begin{proof}
+We may assume $|K_i|=|B|$. For a star body $K$ let $F=\|\cdot\|_K^{-n+k_0}$ and $G=g(\|\cdot\|_K)$ with $g(s)=\min\{1,(2-s)_+\}$. By \cite[Lemma~2.3]{Ivk}, integration in polar coordinates, and approximation of $\rho_K$ by $C^\infty$ functions,
+\begin{equation}\label{eq:mform}
+\int_{\sph}(T_{k_0}f_K)^m\,d\sigma=\int_{\sph}f_K\,(F*\dots*F)\,d\sigma=c\int_{\R^n}G\,(F*\dots*F)\,dx,
+\end{equation}
+with $m-1$ factors $F$ and $c$ depending only on $n$ and $m$; the convolution converges because $jk_0<n$ for $j<m$. The layer-cake formula writes the right side as an integral, with a positive continuous weight, over $a\in(0,\infty)^{m-1}$ and $b\in(1,2)$ of
+\[
+Q_K(a,b)=\int\one_{a_1K}(x_1)\cdots\one_{a_{m-1}K}(x_{m-1})\one_{bK}(x_1+\dots+x_{m-1})\,dx_1\cdots dx_{m-1}.
+\]
+By the Brascamp--Lieb--Luttinger inequality $Q_K\le Q_{B_K}$. Since $m$ is even, the left side of \eqref{eq:mform} is $\lambda_{k_0}^mN_{k_0}(K)^m\|f_K\|_p^m$. So $N_{k_0}(K)\le1$ for all $K$, and for $K_i$ the integral of $Q_B-Q_{K_i}$ tends to $0$. After passing to a subsequence, $Q_{K_i}(a,b)\to Q_B(a,b)$ for almost all $(a,b)$. Choose such $(a,b)$ with $a_1,a_2\in(1-\eta,1+\eta)$, $a_3,\dots,a_{m-1}\in(0,\eta)$ and $b\in(1,1+\eta)$, where $\eta$ is small. Let $\psi=\one_{a_1B}*\one_{a_2B}$, $H_i=\one_{bK_i}*\one_{a_3K_i}*\dots*\one_{a_{m-1}K_i}$ and $H$ the same function for $B$. Let $*$ also denote the symmetric decreasing rearrangement of functions. As all sets are symmetric,
+\[
+Q_{K_i}(a,b)=\int_0^\infty\bigl\langle\one_{a_1K_i}*\one_{a_2K_i},\one_{\{H_i>s\}}\bigr\rangle ds\le\int_0^\infty\bigl\langle\psi,\one_{\{H_i>s\}^*}\bigr\rangle ds=\int\psi H_i^*\,dx\le\int\psi H\,dx=Q_B(a,b).
+\]
+The second inequality holds because $\int_{rB}H_i^*=\sup_{|S|=|rB|}\int_SH_i\le\int_{rB}H$ for all $r$, by the Brascamp--Lieb--Luttinger inequality, and because $\psi$ is radially nonincreasing. So both gaps tend to $0$. The second gap is $\int_0^\infty D_i(r)\,(-d\psi(r))$ with $D_i(r)=\int_{rB}(H-H_i^*)\ge0$, and $-\psi'>0$ on $(|a_1-a_2|,a_1+a_2)$. The functions $D_i$ are Lipschitz, uniformly in $i$, so $D_i\to0$ uniformly on compact subsets of this interval, and since $H_i^*$ is radially nonincreasing and $H$ is continuous, $H_i^*\to H$ at every radius in it. For small $\eta$ the interval contains the radii of the balls $\{H>s\}$ for $0<s<\sup H$, and these radii depend continuously and strictly monotonically on $s$. Hence for these $s$ the radius of $\{H_i>s\}^*$ tends to the radius $\varrho(s)$ of $\{H>s\}$. By the first gap, after passing to a subsequence,
+\[
+\bigl\langle\one_{a_1K_i}*\one_{a_2K_i},\one_{\{H_i>s\}}\bigr\rangle\Big/\bigl\langle\psi,\one_{\{H_i>s\}^*}\bigr\rangle\to1
+\]
+for almost every such $s$. The numbers $a_1$, $a_2$ and $\varrho(s)$ satisfy the strict triangle inequalities. So the theorem of Christ on near equality in the Riesz--Sobolev inequality \cite[Theorem~1.1]{Chr15} gives ellipsoids $E_i$ centred at $0$ and vectors $v_i$ with $|K_i\triangle(E_i+v_i)|\to0$. Since $K_i=-K_i$, also $|(E_i+v_i)\triangle(E_i-v_i)|\to0$, hence $|E_i\triangle(E_i+v_i)|\to0$ and $d(K_i)\to0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:5}]
+Let $k_0=n/m$. If the theorem fails, there are $k_i\to k_0$ and star bodies $K_i$, not ellipsoids, with $N_{k_i}(K_i)\ge1$. By Lemma~\ref{lem:lip}, $N_{k_0}(K_i)\ge1-C|k_i-k_0|$, and by the proof of Lemma~\ref{lem:stab}, $N_{k_0}(K_i)\le1$. So $N_{k_0}(K_i)\to1$ and $d(K_i)\to0$. By Theorem~\ref{thm:loc}, whose constants can be chosen uniformly for $k$ near $k_0$, and the estimates in the proof of Theorem~\ref{thm:4}(a), $N_{k_i}(K_i)\le\exp(-c\,d(K_i)^2)$ for large $i$. Hence $d(K_i)=0$, and $K_i$ is an ellipsoid, a contradiction. (If $|K_i\triangle E_j|\to0$ for ellipsoids $E_j$, a limit ellipsoid $E$ agrees with $K_i$ up to a null set, and $\rho_{K_i}$ is continuous.)
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:6}}
+Let $0<k<n/2$ be real, $p=\frac n{n-k}$, $q=\frac nk$. For $f\in L^p(\sph)$, $f\ne0$, let
+\[
+T(f)=|\Lambda f|^{q-2}\Lambda f .
+\]
+If $I_kK$ exists, then $\Lambda f_K$ is a positive multiple of $\rho_{I_kK}^k$, so $T(f_K)$ is a positive multiple of $f_{I_kK}$, because $k(q-1)=n-k$. As $(q-1)p=q$, $T(f)\in L^p(\sph)$. We have $T(af)=\sgn(a)|a|^{q-1}T(f)$, and by \eqref{eq:GL} and since $T(f)$ has degree $-n+k$ as a power of a function of degree $-k$,
+\begin{equation}\label{eq:equi}
+T(f^A)=|\det A|^{1-q}\,T(f)^{A^{-T}}\qquad(A\in\GL(n)).
+\end{equation}
+
+\begin{theorem}\label{thm:iter}
+\begin{enumerate}
+\item[(a)] $R(T(f))\ge R(f)$, and if there is equality, then $T(T(f))$ is a multiple of $f$.
+\item[(b)] There is $\delta_0>0$ such that $\dist(f)\le\delta_0$ implies $\dist(T^j(f))\to0$ and $R(T^j(f))\to1$ as $j\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:6}(a) is Theorem~\ref{thm:iter}(a) for $f=f_K$, by \eqref{eq:VR}. Theorem~\ref{thm:6}(b) follows from Theorem~\ref{thm:iter}(b), since $\dist(f_K)^p\le d(K)$ and $d(K)\le C\dist(f_K)$ for small $\dist(f_K)$ by the proof of Theorem~\ref{thm:4}(a).
+
+\begin{proof}[Proof of Theorem~\ref{thm:iter}]
+(a) $\|T(f)\|_p=\|\Lambda f\|_q^{q-1}$. As $\Lambda$ is self-adjoint, Hölder's inequality gives
+\[
+\|\Lambda f\|_q^q=\int(\Lambda f)\,T(f)\,d\sigma=\int f\,\Lambda T(f)\,d\sigma\le\|f\|_p\,\|\Lambda T(f)\|_q .
+\]
+Divide by $\|f\|_p\|T(f)\|_p$. In the case of equality in Hölder's inequality, $|\Lambda T(f)|^{q-2}\Lambda T(f)=T(T(f))$ is a multiple of $f$.
+
+(b) Let $s=\min\{1,q-2\}>0$; then $1+s\le q-1=q/p$. In this proof $C$ and $c$ depend only on $n$ and $k$.
+
+\emph{Step 1 (expansion).} For real $u$ we have $|T(1+u)-1|\le C(|u|+|u|^{q-1})$, where $T(1+u):=|1+u|^{q-2}(1+u)$, and $T(1+u)=1+(q-1)u+\varrho(u)$ with $|\varrho(u)|\le C(|u|^{1+s}+|u|^{q-1})$. We use $u=\Lambda h$, $\|\Lambda h\|_q\le C\|h\|_p$ and $\||u|^{q-1}\|_p=\|u\|_q^{q-1}$. For $\|h\|_p\le1$ we obtain $\|T(1+h)-1\|_p\le C\|h\|_p$, and
+\[
+\|\varrho(\Lambda h)\|_p\le C\bigl(\|\Lambda h\|_{(1+s)p}^{1+s}+\|\Lambda h\|_q^{q-1}\bigr)\le C\|h\|_p^{1+s},
+\]
+because $(1+s)p\le q$ and $1+s\le q-1$. Applying this twice,
+\begin{equation}\label{eq:T2}
+T^2(1+h)=1+(q-1)^2\Lambda^2h+\varrho_2,\qquad\|\varrho_2\|_p\le C\|h\|_p^{1+s}.
+\end{equation}
+
+\emph{Step 2 (the orbit stays near the ellipsoids).} By \eqref{eq:equi} and Lemma~\ref{lem:normal} (as in the proof of Theorem~\ref{thm:loc}), $\dist(T(f))\le C_2\dist(f)$ if $\dist(f)$ is small. Also $R(1+h)\ge\frac{1-\|\Lambda h\|_q}{1+\|h\|_p}\ge1-C\|h\|_p$, so $\log\frac1{R(f)}\le C_3\dist(f)$ for small $\dist(f)$. Let $\delta$ and $c$ be as in Theorem~\ref{thm:loc}, let $\delta_1\le\delta/C_2$ be small, and let $\delta_0\le\delta_1$ with $C_3\delta_0\le c\delta_1^2$. If $\dist(f)\le\delta_0$, then $\dist(T^j(f))\le\delta_1$ for all $j$: if this holds for $j$, then $\dist(T^{j+1}(f))\le\delta$, and by Theorem~\ref{thm:loc} and (a)
+\[
+c\dist(T^{j+1}(f))^2\le\log\frac1{R(T^{j+1}(f))}\le\log\frac1{R(f)}\le C_3\delta_0\le c\delta_1^2 .
+\]
+
+\emph{Step 3 (almost fixed points).} By (a) and Theorem~\ref{thm:loc} the numbers $R_j=R(T^j(f))$ increase to a limit in $(0,1]$; so $\theta_j=R_j/R_{j+1}\to1$. Let $g_j=T^j(f)/\|T^j(f)\|_p$. By the proof of (a), $\int g_j\,\chi_j\,d\sigma=\theta_j$ with $\chi_j=\Lambda T(g_j)/\|\Lambda T(g_j)\|_q$. Let $w_j=|\chi_j|^{q-2}\chi_j=T^2(g_j)/\|T^2(g_j)\|_p$, so that $\|w_j\|_p=1$ and $\int w_j\chi_jd\sigma=1$. Then $\|\frac{g_j+w_j}2\|_p\ge\frac{1+\theta_j}2\to1$, and by the uniform convexity of $L^p$, $\|g_j-w_j\|_p\to0$.
+
+\emph{Step 4 (normal form).} By Step~2 and Lemma~\ref{lem:normal}, $g_j=a_j(1+h_j)^{A_j}$ with $\|h_j\|_p\le C\delta_1$ and $h_j$ orthogonal to $\cH_0$ and $\cH_2$. By \eqref{eq:equi}, $T^2(g_j)=c_jT^2(1+h_j)^{A_j}$, where $c_j$ has the sign of $a_j$. Since $\|f^A\|_p=|\det A|^{-1/p}\|f\|_p$, Step~3 gives $\mu_j>0$ with $\|(1+h_j)-\mu_jT^2(1+h_j)\|_p\to0$. By \eqref{eq:T2}, $1+h_j-\mu_j(1+(q-1)^2\Lambda^2h_j+\varrho_{2,j})\to0$ in $L^p$. We integrate over $\sph$. As $\int h_j=\int\Lambda^2h_j=0$, we get $\mu_j=1+O(\|h_j\|_p^{1+s})+o(1)$, and therefore
+\begin{equation}\label{eq:almost}
+(1-M)h_j=O(\|h_j\|_p^{1+s})+o(1)\quad\text{in }L^p(\sph),\qquad M=(q-1)^2\Lambda^2 .
+\end{equation}
+
+\emph{Step 5 (conclusion).} The operator $M$ is compact on $L^p(\sph)$: $\Lambda$ maps $L^p$ to $L^2$ and is compact on $L^2$, since $m_j\to0$. Let $Y$ be the closed subspace of $L^p(\sph)$ orthogonal to $\cH_0$ and $\cH_2$, and let $\Pi$ be the projection onto $Y$ along $\cH_0\oplus\cH_2$. It commutes with $M$. If $Mh=h$ and $h\in Y$, then $h\in H^s(\sph)$ for all $s$, as $\Lambda$ gains $\frac n2-k$ derivatives; so $h$ is a sum of components in spaces $\cH_{2j}$ with $(q-1)^2m_j^2=1$. As $(q-1)|m_1|=1$ and $|m_j|<|m_1|$ for $j\ge2$, $h=0$. So $1-M$ is invertible on $Y$. Applying $\Pi$ to \eqref{eq:almost} we get $\|h_j\|_p\le C\|h_j\|_p^{1+s}+o(1)$. If $\delta_1$ is small, $C\|h_j\|_p^s\le\frac12$, and hence $\|h_j\|_p\to0$. So $\dist(T^j(f))=\dist(1+h_j)\to0$ and $R(T^j(f))=R(1+h_j)\to1$.
+\end{proof}
+
+\begin{remark}\label{rem:gap}
+On $\cH_{2j}$, $j\ge1$, the linear part of $T^2$ at $1$ is multiplication by $(q-1)^2m_j^2=(m_j/m_1)^2$. This is $1$ for $\cH_2$, the tangent space of the ellipsoids of fixed volume, and at most $(\frac{2+k}{2+n-k})^2<1$ on the higher harmonics.
+\end{remark}
+
+\begin{remark}
+For $k\ge1$ the conjecture is a sharp endpoint estimate for the Radon transform on $\R^{n-1}$. For a Schwartz function $g$ on $\R^{n-1}$ let $f(\theta)=|\theta_1|^{-n+k}g(\theta'/\theta_1)$, where $\theta=(\theta_1,\theta')$, and let $\mathcal Rg(\omega,s)=\int_{\langle x,\omega\rangle=s}g$ be the Radon transform. By the Fourier slice theorem, $\|T_kf\|_{L^q(\sph)}$ is a constant multiple of $\||\partial_s|^{k-1}\mathcal Rg\|_{L^q(S^{n-2}\times\R)}$ and $\|f\|_{L^p(\sph)}$ of $\|g\|_{L^p(\R^{n-1})}$; here one uses that $kq=n$. The extremal functions become the functions $(1+|x|^2)^{-(n-k)/2}$ and their images under affine maps. For $k=1$ this is the endpoint estimate of Oberlin and Stein \cite{OS82} with the extremal functions found by Christ \cite{Chr11}.
+\end{remark}
+\fi
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begingroup
+\raggedright
+\begin{thebibliography}{APPS24}
+
+\bibitem[APPS24]{APPS24} R.~Adamczak, G.~Paouris, P.~Pivovarov and P.~Simanjuntak, \emph{From intersection bodies to dual centroid bodies: a stochastic approach to isoperimetry}, J. Eur. Math. Soc. (2024), published online first, \href{https://doi.org/10.4171/jems/1570}{doi:10.4171/jems/1570}; arXiv:2211.16263 (theorem numbers of the arXiv version).
+
+\bibitem[Bec93]{Bec93} W.~Beckner, \emph{Sharp Sobolev inequalities on the sphere and the Moser--Trudinger inequality}, Ann. of Math. (2) \textbf{138} (1993), no.~1, 213--242, \href{https://doi.org/10.2307/2946638}{doi:10.2307/2946638}.
+
+\bibitem[Bur96]{Bur96} A.~Burchard, \emph{Cases of equality in the Riesz rearrangement inequality}, Ann. of Math. (2) \textbf{143} (1996), no.~3, 499--527, \href{https://doi.org/10.2307/2118534}{doi:10.2307/2118534}.
+
+\bibitem[Bus53]{Bus53} H.~Busemann, \emph{Volume in terms of concurrent cross-sections}, Pacific J. Math. \textbf{3} (1953), 1--12, \href{https://doi.org/10.2140/pjm.1953.3.1}{doi:10.2140/pjm.1953.3.1}.
+
+\ifpartthree
+\bibitem[Chr11]{Chr11} M.~Christ, \emph{Extremizers of a Radon transform inequality}, in: Advances in Analysis: The Legacy of Elias M. Stein, Princeton Univ. Press, Princeton, 2014, 84--107, \href{https://doi.org/10.1515/9781400848935-006}{doi:10.1515/9781400848935-006}; arXiv:1106.0719.
+\fi
+
+\bibitem[Chr14]{Chr14} M.~Christ, \emph{A sharpened Hausdorff--Young inequality}, unrefereed preprint, arXiv:1406.1210 (2014).
+
+\ifpartthree
+\bibitem[Chr15]{Chr15} M.~Christ, \emph{Near equality in the Riesz--Sobolev inequality in higher dimensions}, unrefereed preprint, arXiv:1506.00157 (2015).
+\fi
+
+\bibitem[FZ22]{FZ22} A.~Figalli and Y.~R.-Y. Zhang, \emph{Sharp gradient stability for the Sobolev inequality}, Duke Math. J. \textbf{171} (2022), no.~12, 2407--2459, \href{https://doi.org/10.1215/00127094-2022-0051}{doi:10.1215/00127094-2022-0051}.
+
+\ifpartthree
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642, \href{https://doi.org/10.1016/j.aim.2010.07.018}{doi:10.1016/j.aim.2010.07.018}; arXiv:1003.4056.
+\fi
+
+\bibitem[FLZ26]{FLZ26} S.~Fan, G.-D. Li and J.~Zhang, \emph{Sharp stability for the affine fractional Sobolev inequality}, unrefereed preprint, arXiv:2605.03732 (2026).
+
+\bibitem[HL24]{HL24} J.~Haddad and M.~Ludwig, \emph{Affine fractional $L^p$ Sobolev inequalities}, Math. Ann. \textbf{388} (2024), no.~1, 1091--1115, \href{https://doi.org/10.1007/s00208-022-02540-3}{doi:10.1007/s00208-022-02540-3}.
+
+\bibitem[Ivk]{Ivk} Curated by Paata Ivanisvili, \emph{Busemann's inequality for $k$-intersection bodies}, companion preprint, 2026.
+
+\bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, RI, 2005, \href{https://doi.org/10.1090/surv/116}{doi:10.1090/surv/116}.
+
+\bibitem[KPZ11]{KPZ11} A.~Koldobsky, G.~Paouris and M.~Zymonopoulou, \emph{Isomorphic properties of intersection bodies}, J. Funct. Anal. \textbf{261} (2011), no.~9, 2697--2716, \href{https://doi.org/10.1016/j.jfa.2011.07.011}{doi:10.1016/j.jfa.2011.07.011}; arXiv:1105.2629 (theorem and question numbers of the arXiv version).
+
+\bibitem[Lan26]{Lan26} D.~Langharst, \emph{Affine fractional Lieb--Thirring inequalities}, unrefereed preprint, arXiv:2612.30263 (2026).
+
+\bibitem[Lie83]{Lie83} E.~H. Lieb, \emph{Sharp constants in the Hardy--Littlewood--Sobolev and related inequalities}, Ann. of Math. (2) \textbf{118} (1983), no.~2, 349--374, \href{https://doi.org/10.2307/2007032}{doi:10.2307/2007032}.
+
+\bibitem[LL01]{LL01} E.~H. Lieb and M.~Loss, \emph{Analysis}, 2nd ed., Grad. Stud. Math. \textbf{14}, Amer. Math. Soc., Providence, RI, 2001.
+
+\bibitem[LZ97]{LZ97} E.~Lutwak and G.~Zhang, \emph{Blaschke--Santal\'o inequalities}, J. Differential Geom. \textbf{47} (1997), no.~1, 1--16, \href{https://doi.org/10.4310/jdg/1214460036}{doi:10.4310/jdg/1214460036}.
+
+\ifpartthree
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, \href{https://doi.org/10.1007/s00222-025-01342-z}{doi:10.1007/s00222-025-01342-z}; arXiv:2408.08171.
+
+\bibitem[OS82]{OS82} D.~M. Oberlin and E.~M. Stein, \emph{Mapping properties of the Radon transform}, Indiana Univ. Math. J. \textbf{31} (1982), no.~5, 641--650, \href{https://doi.org/10.1512/iumj.1982.31.31046}{doi:10.1512/iumj.1982.31.31046}.
+\fi
+
+\bibitem[Yas24]{Yas24} V.~Yaskin, \emph{On a generalization of Busemann's intersection inequality}, J. Funct. Anal. \textbf{287} (2024), no.~8, 110561, \href{https://doi.org/10.1016/j.jfa.2024.110561}{doi:10.1016/j.jfa.2024.110561}; arXiv:2208.03882 (theorem numbers of the arXiv version).
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

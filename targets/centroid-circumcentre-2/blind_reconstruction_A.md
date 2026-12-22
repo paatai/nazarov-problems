@@ -67,9 +67,9 @@ By the symmetries of σ, s_1 = d∫h_K(θ)θ_1dσ = (d/2)∫_{θ_1>0}θ_1Δ(θ)d
 
  (1.2) Δ(θ) ≤ α(s+t+s'+t')+ρ[f(s)+g(t)−f(s')−g(t')].
 
-*Case s+t ≤ 1+T.* Take s' = s, t' = t.
+*Case s+t ≤ 1+T.* Take s' = s, t' = t. Then (1.2) gives Δ(θ) ≤ 2α(s+t) ≤ 2(1+T)α.
 
-*Case s+t > 1+T.* Take s' = 1+T−t and t' = 1+T−s. As s,t ≤ 1, we have s',t' ≥ T; also s' < s and t' < t, and t'−s' = t−s. So s,t,s',t' ∈ [T,1] and s+t+s'+t' = 2(1+T). The bracket in (1.2) is ≤ 0: if δ = t−s ≥ 0, then
+*Case s+t > 1+T.* Take s' = 1+T−t and t' = 1+T−s. As s,t ≤ 1, we have s',t' ≥ T; also s' < s and t' < t, and t'−s' = t−s. So s,t,s',t' ∈ [T,1] and s+t+s'+t' = 2(1+T). It remains to see that the bracket in (1.2) is ≤ 0. If δ = t−s ≥ 0, then
 
  f(s')+g(t')−f(s)−g(t) = [φ_ω(s')−φ_ω(s)]+[(g(s'+δ)−g(s'))−(g(s+δ)−g(s))] ≥ 0,
 
@@ -89,7 +89,7 @@ Both functions are nonincreasing, B ≤ A ≤ |D|, A(0) = |D|, |K_t| = A(t)−B(
 
  (2.1) ∫_0^1(A+B)dt ≥ (τ/N)|D|.
 
-*A segment.* φ(τ) > 0: this is clear for τ < 1, and for τ = 1 we have φ(1) ≥ φ(1/2) > 0. Take p,q ∈ K_τ with ⟨p−q,ω⟩ = φ(τ), I = [q,p], i = (p−q)/|p−q|; so ⟨i,ω⟩ > 0 and |I| = φ(τ)/⟨i,ω⟩. If s ≤ τ, a chord of K_s parallel to i of length L satisfies L⟨i,ω⟩ ≤ φ(s) ≤ φ(τ), so L ≤ |I|. By Fubini's theorem and K_s ⊂ D^s,
+*A segment.* φ(τ) > 0: for τ < 1 the slice K_τ has interior points, and for τ = 1 we have φ(1) ≥ φ(1/2) > 0. Take p,q ∈ K_τ with ⟨p−q,ω⟩ = φ(τ), I = [q,p], i = (p−q)/|p−q|; so ⟨i,ω⟩ > 0 and |I| = φ(τ)/⟨i,ω⟩. If s ≤ τ, a chord of K_s parallel to i of length L satisfies L⟨i,ω⟩ ≤ φ(s) ≤ φ(τ), so L ≤ |I|. By Fubini's theorem and K_s ⊂ D^s,
 
  (2.2) A(s)−B(s) = |K_s| ≤ |I|·|D^s|i^⊥|, 0 ≤ s ≤ τ,
 
@@ -252,7 +252,7 @@ If m is a point mass, the left side is 0, a contradiction. Otherwise m lives on 
 
 *Iteration.* Let Λ_1, Λ_2, … be an enumeration of all subspaces {x_j = r, x_k = r'}, j < k, r,r' ∈ Q. Put P_0 = P. If Λ_i meets int P_{i−1}, let P_i be the half of P_{i−1} given by the bisection with Λ_i; otherwise P_i = P_{i−1}. Let P_∞ = ∩P_i, a nonempty compact convex set. *dim P_∞ ≤ 1:* if dim P_∞ ≥ 2, then for some pair j < k the projection π_{jk}P_∞ to the (x_j,x_k)-plane has interior points; let (r,r') be a rational one and Λ_i = {x_j = r, x_k = r'}. As (r,r') ∈ int π_{jk}P_{i−1} = π_{jk}(int P_{i−1}), Λ_i meets int P_{i−1}. So P_i, and with it P_∞, lies on one side of a hyperplane H ⊃ Λ_i. Such an H is the preimage under π_{jk} of a line through (r,r'). So π_{jk}P_∞ lies on one side of a line through its interior point (r,r'), a contradiction.
 
-*Limit.* Let m be a weak limit point of the uniform probability measures m_i on P_i. Then m lives on P_∞ and ∫F_i dm ≥ 0. If P_∞ is a point, we are done. Let P_∞ = [p,q], L = |q−p| > 0, and let π be the orthogonal projection to the line through p and q, identified with R such that π(p) = 0, π(q) = L. The interval π(P_i) = [α_i,β_i] contains [0,L] and converges to it. By the Brunn–Minkowski inequality π_*m_i has a density ρ_i^{N−1} with ρ_i concave on [α_i,β_i]. If ρ_i attains its supremum at t_i, comparison with the two affine functions on [α_i,t_i] and [t_i,β_i] that vanish at α_i, β_i and equal sup ρ_i at t_i gives 1 = ∫ρ_i^{N−1} ≥ (sup ρ_i)^{N−1}(β_i−α_i)/N. So the ρ_i are uniformly bounded. Bounded concave functions are locally uniformly Lipschitz in (0,L), so a subsequence converges locally uniformly in (0,L) to a concave function ρ ≥ 0. By the uniform bound no mass is lost at the ends, and m = π_*m (on the segment) has the density ρ^{N−1}. ∎
+*Limit.* Let m be a weak limit point of the uniform probability measures m_i on P_i. Then m lives on P_∞ and ∫F_i dm ≥ 0. If P_∞ is a point, we are done. Let P_∞ = [p,q], L = |q−p| > 0, and let π be the orthogonal projection to the line through p and q, identified with R such that π(p) = 0, π(q) = L. The interval π(P_i) = [α_i,β_i] contains [0,L] and converges to it. By the Brunn–Minkowski inequality π_*m_i has a density ρ_i^{N−1} with ρ_i concave on [α_i,β_i]; ρ_i is upper semicontinuous, since P_i is compact. If ρ_i attains its maximum at t_i, comparison with the two affine functions on [α_i,t_i] and [t_i,β_i] that vanish at α_i, β_i and equal sup ρ_i at t_i gives 1 = ∫ρ_i^{N−1} ≥ (sup ρ_i)^{N−1}(β_i−α_i)/N. So the ρ_i are uniformly bounded. Bounded concave functions are locally uniformly Lipschitz in (0,L), so a subsequence converges locally uniformly in (0,L) to a concave function ρ ≥ 0. By the uniform bound no mass is lost at the ends, and m = π_*m (on the segment) has the density ρ^{N−1}. ∎
 
 *Remark.* With the localization lemma in the form of Lovász–Simonovits one gets needles with affine ρ at once, and then Lemma 4.1 is not needed. The version above needs no imported theorem except the Brunn–Minkowski inequality.
 
@@ -262,19 +262,19 @@ If m is a point mass, the left side is 0, a contradiction. Otherwise m lives on 
 
 **The inequalities.** Both right sides are positive, so let c(∂K) ≠ c(K) and let u be the direction of c(∂K)−c(K). By Theorem 2, |c(∂K)−c(K)| = ⟨c(∂K)−c(K),u⟩ ≤ D_dw_K(u) ≤ D_d diam K. There are p,q ∈ K with ⟨p−q,u⟩ = w_K(u) > 0. Let I = [p,q] ⊂ K. Then w̄(I) = γ_d|p−q| ≥ γ_dw_K(u), and w_K ≥ w_I with strict inequality for θ ⊥ p−q (there w_I = 0 < w_K), hence on an open set. So w_K(u) ≤ w̄(I)/γ_d < w̄(K)/γ_d. ∎
 
-**Optimality for every d ≥ 2.** *d = 2.* For the triangle K = {0 ≤ t ≤ 1, 0 ≤ z ≤ εt}, c_1(K) = 2/3, and c_1(∂K) → 1/2 as ε → 0 (two long sides with centroids at t = 1/2, and a side of length ε). So |c(∂K)−c(K)| has a lower limit ≥ 1/6 = D_2.
+**Optimality for every d ≥ 2.** *d = 2.* For the triangle K = {0 ≤ t ≤ 1, 0 ≤ z ≤ εt}, c_1(K) = 2/3, and c_1(∂K) → 1/2 as ε → 0 (two long sides with centroids at t = 1/2, and a side of length ε). So the lower limit of |c(∂K)−c(K)| is at least 1/6 = D_2.
 
 *d ≥ 3.* Let ℓ be a maximizer in the definition of D_d, Q ⊂ R^{d−2} a cube with 0 ∈ Q, ε,δ > 0 small, and
 
  K = {(t,y,z) ∈ R×R^{d−2}×R: 0 ≤ t ≤ 1, y ∈ εℓ(t)Q, 0 ≤ z ≤ εδt}.
 
-K is a convex body. |K_t| is proportional to tℓ(t)^{d−2}, so c_1(K) = I_2(ℓ)/I_1(ℓ). The face in {t = 1} has area O(ε^{d−1}). On the other faces the normal has first component ν_1 = O(ε), and by the coarea formula their area measure, projected to the t-axis, has the density ∫_{∂K_t}(1−ν_1²)^{−1/2}dH^{d−2} = ε^{d−2}(1+O(ε²))·[2|Q|ℓ(t)^{d−2}+δt|∂Q|ℓ(t)^{d−3}]. So as ε → 0, c_1(∂K) tends to the mean of t with respect to the density in brackets, and as δ → 0 this tends to I_1(ℓ)/I_0(ℓ). Hence |c(∂K)−c(K)| ≥ |c_1(∂K)−c_1(K)| comes arbitrarily close to a number ≥ D_d if first ε → 0 and then δ → 0.
+K is a convex body. |K_t| is proportional to tℓ(t)^{d−2}, so c_1(K) = I_2(ℓ)/I_1(ℓ). The face in {t = 1} has area O(ε^{d−1}). On the other faces the normal has first component ν_1 = O(ε), and by the coarea formula their area measure, projected to the t-axis, has the density ∫_{∂K_t}(1−ν_1²)^{−1/2}dH^{d−2} = ε^{d−2}(1+O(ε²))·[2|Q|ℓ(t)^{d−2}+δt|∂Q|ℓ(t)^{d−3}]. So as ε → 0, c_1(∂K) tends to the mean of t with respect to the density in brackets, and as δ → 0 this tends to I_1(ℓ)/I_0(ℓ). Now |c(∂K)−c(K)| ≥ |c_1(∂K)−c_1(K)|, and the right side tends to D_d if first ε → 0 and then δ → 0.
 
 In both cases K converges to the segment [0,e_1] in the Hausdorff metric, so diam K → 1 and w̄(K) → γ_d. Therefore neither D_d in the first inequality nor D_d/γ_d in the second can be replaced by a smaller number. As w_K(e_1) = 1, the constant in Theorem 2 is optimal too. ∎
 
 ## 7. Special cases, and why the statements are not trivial
 
-* **The constants.** For d = 3 normalize I_0 = 1, m = I_1; for affine ℓ then I_2 = m−1/6, with 1/3 ≤ m ≤ 2/3. So I_2/I_1−I_1/I_0 = 1−1/(6m)−m, with maximum 1−√(2/3) at m = 1/√6. This agrees with the statement, as does D_2 = 1/6. For no d is D_d attained trivially: a shift by a point of K gives only the constant 1 in Theorems 1 and 2.
+* **The constants.** For d = 3 normalize I_0 = 1, m = I_1; for affine ℓ then I_2 = m−1/6, with 1/3 ≤ m ≤ 2/3. So I_2/I_1−I_1/I_0 = 1−1/(6m)−m, with maximum 1−√(2/3) at m = 1/√6. This agrees with the statement, as does D_2 = 1/6. The trivial constant in Theorems 1 and 2 is 1 (both points lie in K).
 * **Cylinders** [0,1]×Q: all width functions are constant, T = 0, s_1 = c_1(∂K) = 1/2. The first inequality of Theorem 1' is an equality, the second is trivial, and the last sentence applies (1/2 ≥ 1/(2(d−1)), equality for d = 2).
 * **Cones with vertex at t = 0:** T = 1. **Cones with vertex at t = 1:** T = 0.
 * **The last sentence of Theorem 1'** is stronger than the second inequality: for C_r×[−R/2,R/2] (C_r as in §3) the width in the direction z is constant, all T_ω with ω = ±e_z are 0, and c_1(∂K) → 1/(2(d−1)) as R → ∞, r → ∞. So the constant in the last sentence is optimal for d ≥ 3; for d = 2 cylinders show it.

@@ -1,0 +1,103 @@
+--- a/main.tex
++++ b/main.tex
+@@ -20,7 +20,6 @@
+ 
+ \newcommand{\R}{\mathbb{R}}
+ \newcommand{\CC}{\mathbb{C}}
+-\newcommand{\Z}{\mathbb{Z}}
+ \newcommand{\T}{\mathbb{T}}
+ \newcommand{\cE}{\mathcal{E}}
+ \newcommand{\eps}{\varepsilon}
+@@ -63,18 +62,18 @@
+ for all $n\ge1$, all $P\in\cE_n$ and all measurable $E\subset I$ with $0<|E|<x_0$?
+ \end{problemQ}
+ 
+-The numbers $\eps_n$ must not depend on $P$ or $E$. For a class $\mathcal K$ of pairs $(P,E)$ we say that \emph{Problem~Q holds on $\mathcal K$} if \eqref{eq:Q} holds, with some $x_0$, $B$ and $\eps_n$ as above, for all $n$ and all $(P,E)\in\mathcal K$ with $P\in\cE_n$ and $0<|E|<x_0$.
++The numbers $\eps_n$ must not depend on $P$ or $E$. For a class $\mathcal K$ of pairs $(P,E)$ we say that \emph{Problem~Q holds on $\mathcal K$} if \eqref{eq:Q} holds, with some $x_0$, $B$ and $\eps_n$ as above, for all $n$ and all $(P,E)\in\mathcal K$ with $P\in\cE_n$ and $0<|E|<x_0$. The condition that defines $\mathcal K$ may contain $n$, as in Corollary~\ref{cor:spread}; then \eqref{eq:Q} is claimed for every $n$ and all pairs with $P\in\cE_n$ that satisfy the condition for this $n$.
+ 
+ \subsection{What is known}\label{sec:known}
+ Nazarov's form of Tur\'an's lemma \cite[Theorem~1.5]{Na93} states that
+ \begin{equation}\label{eq:TN}
+ \nrm PI\le\Bigl(\frac{A}{|F|}\Bigr)^{n-1}\nrm PF\qquad(P\in\cE_n,\ F\subset I\text{ measurable},\ |F|>0)
+ \end{equation}
+-with an absolute constant $A$; $A=316$ is admissible. With $F=I\setminus E$ this gives \eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. Limits of sums in $\cE_n$ with frequencies tending to $0$ are polynomials, and Chebyshev polynomials show that every admissible $B$ satisfies $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}\ge2\sqrt x$; see \cite[Theorem~B]{Iv1}.
++with an absolute constant $A$; $A=316$ is admissible. With $F=I\setminus E$ this gives \eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. Every polynomial of degree less than $n$ is a uniform limit on $I$ of sums in $\cE_n$ with frequencies tending to $0$, and Chebyshev polynomials show that every admissible $B$ satisfies $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}\ge2\sqrt x$; see \cite[Theorem~B]{Iv1}.
+ 
+ If $E$ is an interval, then the question has a positive answer with $B(x)$ of order $\sqrt x$. This is contained in an extrapolation theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, which we recall in Theorem~\ref{thm:halasz}. For real frequencies, Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and a recent preprint of Zhang \cite[Theorem~1.1]{Zh} contains another proof. For sums $f(t)=a_0+\sum_{j=1}^na_je^{\lambda_jt}$ with real $a_j$ and real exponents $\lambda_j$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved the two-sided inequality $|f(0)|\le e^{cn|X|}\nrm f{[-1,1]\setminus X}$ for all measurable $X\subset[-1,1]$ with $|X|\le\frac12$, with an absolute constant $c$; their proof uses that the exponents are real. On the unit circle, Nazarov's complete version of Tur\'an's lemma \cite{Na00} states, for trigonometric polynomials with $n$ terms and $L^q$ norms with $q\le2$, a bound whose exponent is linear in the measure of the exceptional set. Friedland and Yomdin \cite{FY} replaced $|F|$ in \eqref{eq:TN} by a quantity that is at least $|F|$ and can be positive for finite sets; the constant $A$ in the base remains. For further literature see \cite[Section~1.6]{Iv1}.
+ 
+-For arbitrary real frequencies, \cite{Iv1} shows among other things that Problem~Q holds on the class of pairs with $\Lambda(P)|E|\le\varphi(n)$ for every fixed $\varphi(n)=o(n)$ (\cite[Corollary~3.2]{Iv1}, a consequence of \cite[Theorem~A]{Iv1}), on classes of sums whose frequencies form a bounded number of polynomial-like clusters or a dense progression of clusters of size $o(n)$, and on the class of pairs for which $E$ is a union of at most $m$ intervals, with $m$ fixed and $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ (\cite[Proposition~10.3]{Iv1}). For exceptional sets in the middle of $I$, a linear rate is known \cite{Iv2}; see Remark~\ref{rem:middle}.
++For real frequencies, \cite{Iv1} shows among other things that Problem~Q holds on the class of pairs with $\Lambda(P)|E|\le\varphi(n)$ for every fixed $\varphi(n)=o(n)$ (\cite[Corollary~3.2(b)]{Iv1}, a consequence of \cite[Theorem~A]{Iv1}), on classes of sums whose frequencies form a bounded number of polynomial-like clusters or a dense progression of clusters of size $o(n)$, and on the class of pairs for which $E$ is a union of at most $m$ intervals, with $m$ fixed and $B(x)=6\sqrt3\,(4x)^{1/(2m)}$ (\cite[Proposition~10.3]{Iv1}). For exceptional sets in the middle of $I$, a linear rate is known \cite{Iv2}; Hal\'asz \cite[p.~260]{Hal} expected it for intervals. See Remark~\ref{rem:middle}.
+ 
+ \subsection{Results}\label{sec:results}
+ The first result removes the ends of the interval from the question. For $\delta>0$ and $E\subset\R$ let
+@@ -156,9 +155,9 @@
+ Let $\varphi\colon\mathbb N\to[0,\infty)$ with $\varphi(n)=o(n)$. Then Problem~Q holds on the class of pairs with $\Lambda(P)|E|^2\le\varphi(n)$, with $B(x)=Cx^{1/6}$ and an absolute constant $C$.
+ \end{corollary}
+ 
+-In \cite[Corollary~3.2]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$. We did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
++In \cite[Corollary~3.2(b)]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$; under this stronger condition the rate there, $B(x)=7.2\sqrt x$, is better. We did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
+ 
+-Finally, Theorems~\ref{thm:nbhd} and~\ref{thm:spread} restrict the exceptional sets in a family of counterexamples. If Problem~Q has a negative answer, then there are $c_0\in(0,1]$, numbers $n_\nu\to\infty$, sums $P_\nu\in\cE_{n_\nu}$ and measurable sets $E_\nu\subset I$ with $0<|E_\nu|\to0$ such that $\nrm{P_\nu}I>e^{c_0n_\nu}\nrm{P_\nu}{I\setminus E_\nu}$ for all $\nu$, and conversely; see \cite[Lemma~1.1]{Iv1}. We call such a sequence a \emph{family of counterexamples with rate $c_0$}. The following theorem applies to all but finitely many of its members.
++Finally, Theorems~\ref{thm:nbhd} and~\ref{thm:spread} restrict the exceptional sets in a family of counterexamples. If Problem~Q has a negative answer, then there are $c_0\in(0,1]$, numbers $n_\nu\to\infty$, sums $P_\nu\in\cE_{n_\nu}$ and measurable sets $E_\nu\subset I$ with $0<|E_\nu|\to0$ such that $\nrm{P_\nu}I>e^{c_0n_\nu}\nrm{P_\nu}{I\setminus E_\nu}$ for all $\nu$, and conversely; see \cite[Lemma~1.1 and Section~12]{Iv1}. We call such a sequence a \emph{family of counterexamples with rate $c_0$}. The following theorem applies to all but finitely many of its members.
+ 
+ \begin{theorem}\label{thm:constraints}
+ For every $c_0\in(0,1]$ there are $\eta\in(0,\frac18]$, $r\in(0,\frac14]$, $\kappa\in(0,1)$, $L\ge1$ and $n_0\ge2$, which depend only on $c_0$, with the following property. Let $n\ge n_0$, $P\in\cE_n$, let $E\subset I$ be measurable with $0<|E|\le\kappa$, and suppose that
+@@ -177,11 +176,11 @@
+ \end{enumerate}
+ \end{theorem}
+ 
+-The set $S$ consists of the points near which $E$ has density larger than $\eta$ at the scale $h$, which is about $n/\Lambda(P)$ and, by (a), much smaller than $|E|$. Points of $S$ in different components of $S_{\eta h/4}$ have distance at least $\frac{\eta h}2$. So, by (b) and (c), in a family of counterexamples with rate $c_0$ the set $E$ must be dense near at least a constant times $|E|^{-1}$ points at mutual distance at least $\frac{\eta h}2$, and these points must be spread over $I$ so widely that all $\delta$-neighbourhoods of $S$ with $L|E|\le\delta\le r$ have measure bounded from below. Remark~\ref{rem:localdust} adds a local statement: around a maximum point of $|P|$ over $[r,1-r]$, the set $E$ itself is spread out in this way at every scale.
++The set $S$ consists of the points near which $E$ has density larger than $\eta$ at the scale $h$, which is about $n/\Lambda(P)$ and, by (a), much smaller than $|E|$. Points of $S$ in different components of $S_{\eta h/4}$ have distance at least $\frac{\eta h}2$. So, by (b) and (c), in a family of counterexamples with rate $c_0$ the set $E$ must be dense near at least a constant times $|E|^{-1}$ points at mutual distance at least $\frac{\eta h}2$, and these points must be spread over $I$ so widely that all $\delta$-neighbourhoods of $S$ with $L|E|\le\delta\le r$ have measure bounded from below. In \cite[Section~12]{Iv1} the corresponding conditions were $\Lambda(P)|E|\ge c\,n$ and a positive density of $E$, at the scale $h$, around a maximum point of $|P|$, with constants that depend on $c_0$. Remark~\ref{rem:localdust} adds a local statement: around a maximum point of $|P|$ over $[r,1-r]$, the set $E$ itself is spread out in this way at every scale.
+ 
+ For quadratic and Cantor-type frequency sets, which are named in \cite[Section~1.5]{Iv1} as open cases, $\Lambda(P)/n$ tends to infinity with $n$. For them Theorem~\ref{thm:spread} covers only the sets with $|E|=o((n/\Lambda(P))^{1/2})$, for example with $|E|=o(n^{-1/2})$ for the frequencies $k(k+1)/2$, $0\le k<n$. For small fixed $|E|$ the question remains open for these frequency sets.
+ 
+-As far as we know, Theorems~\ref{thm:nbhd}, \ref{thm:spread} and~\ref{thm:constraints} and Corollaries~\ref{cor:oneparam}--\ref{cor:spread} are new. Proposition~\ref{prop:central} and Remark~\ref{rem:few} are elementary consequences of the theorem of Hal\'asz. The lattice inequality (Proposition~\ref{prop:lattice}) is from \cite{Iv2}; we include its proof.
++As far as we know, Theorems~\ref{thm:nbhd}, \ref{thm:spread} and~\ref{thm:constraints} and Corollaries~\ref{cor:oneparam}--\ref{cor:spread} are new. Proposition~\ref{prop:central} and Remark~\ref{rem:few} are elementary consequences of the theorem of Hal\'asz. The lattice inequality (Proposition~\ref{prop:lattice}) is from \cite{Iv2}, where it is also combined with a random dilation, for sets in the middle of $I$; we include the proof of the inequality.
+ 
+ \subsection{The ideas of the proofs}\label{sec:ideas}
+ \emph{The ends.} By Hal\'asz's theorem, the maximum of $|P|$ over $I$ exceeds its maximum over $[r,1-r]$ by at most the factor $30n^2e^{6\sqrt{2r}\,n}$. So we may look at a point $s\in[r,1-r]$, which is the centre of a window $[s-w,s+w]\subset I$ of radius $w\le r$.
+@@ -221,7 +220,7 @@
+ \]
+ \end{theorem}
+ 
+-In \cite{Iv1} this is stated for $K=I$; the general case follows by an affine change of variables, which multiplies the spread by $|K|$.
++In \cite{Iv1} this is stated for $K=I$; the general case follows by an affine change of variables, which multiplies the spread by $|K|$; compare \cite[Remark~3.3]{Iv1}.
+ 
+ \begin{theorem}[Erd\'elyi {\cite[Theorem~2.1.3]{Er}}]\label{thm:nik}
+ $\nrm PI\le\frac{\pi n}2\bigl(\int_I|P(t)|^2\dd t\bigr)^{1/2}$ for all $n\ge1$ and $P\in\cE_n$.
+@@ -311,7 +310,7 @@
+ 
+ \subsection{The window estimate}
+ 
+-In this subsection and in \eqref{eq:local} the exponents may be arbitrary complex numbers.
++In this subsection and in \eqref{eq:local} the exponents may be arbitrary complex numbers. That two-sided inequalities of Tur\'an's type need no condition on the exponents was noted by Hal\'asz \cite[p.~260, footnote]{Hal}.
+ 
+ \begin{lemma}\label{lem:window}
+ Let $n\ge1$, let $P(t)=\sum_{k=1}^nc_ke^{\lambda_kt}$ with $c_k,\lambda_k\in\CC$, let $s\in\R$ and $w>0$, and put $W=[s-w,s+w]$ and $A_w(s)=\{y\in\R:\frac34w\le|y-s|\le w\}$. Let $X\subset\R$ be measurable, let $N\ge16n$ be an integer, and let $\eps=8n/N$. If
+@@ -401,7 +400,7 @@
+ \begin{equation}\label{eq:onedelta}
+ \nrm PI\le C\,n^{7/2}\exp\Bigl\{C\Bigl(|E_\delta|^{1/2}+\frac{|E|}\delta\Bigr)n\Bigr\}\nrm P{I\setminus E}
+ \end{equation}
+-with an absolute constant $C$; then \eqref{eq:oneparam} follows. For $y\in E$ the interval $(y-\delta,y+\delta)$ is contained in $E_\delta$; hence $|E_\delta|\ge2\delta$. If $|E_\delta|>\frac1{128}$, then \eqref{eq:onedelta} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge12\,C_0$. Let $|E_\delta|\le\frac1{128}$, and put $r=\max\{32|E_\delta|,\delta\}$. Then $\delta\le r\le\frac14$ and $|E_\delta|\le\frac r{32}$, so Theorem~\ref{thm:nbhd} applies, and $\sqrt r\le\sqrt{32}\,|E_\delta|^{1/2}+\sqrt\delta\le7|E_\delta|^{1/2}$. This gives \eqref{eq:onedelta}. The statement on $\mathcal K$ follows from \eqref{eq:oneparam}, because $\theta(E)\le\omega(|E|)$ for $(P,E)\in\mathcal K$ with $|E|>0$.
++with an absolute constant $C$; then \eqref{eq:oneparam} follows. For $y\in E$ the interval $(y-\delta,y+\delta)$ is contained in $E_\delta$; hence $|E_\delta|\ge2\delta$. If $|E_\delta|>\frac1{128}$, then \eqref{eq:onedelta} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge12\,C_0$. Let $|E_\delta|\le\frac1{128}$, and put $r=32|E_\delta|$. Then $\delta\le r\le\frac14$ and $|E_\delta|=\frac r{32}$, so Theorem~\ref{thm:nbhd} applies, and $6\sqrt{2r}=48\,|E_\delta|^{1/2}$. This gives \eqref{eq:onedelta}. The statement on $\mathcal K$ follows from \eqref{eq:oneparam}, because $\theta(E)\le\omega(|E|)$ for $(P,E)\in\mathcal K$ with $|E|>0$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of \eqref{eq:cover}]
+@@ -419,7 +418,7 @@
+ \begin{equation}\label{eq:few}
+ \nrm PI\ \le\ (30\,n^2)^m\,e^{12m|E|^{1/2}n}\,\nrm P{I\setminus E}\qquad(P\in\cE_n).
+ \end{equation}
+-So for every fixed $m$ Problem~Q holds on the class of these pairs with $B(x)=12m\sqrt x$, the order of the lower bound in Section~\ref{sec:known}. The proof uses only Theorem~\ref{thm:halasz}. Let $E_1,\dots,E_k$, $k\le m$, be the components of $E$. The longest component of $I\setminus E$ has length $g\ge(1-|E|)/(m+1)\ge|E|$. Let $J$ be its closure. If $J\ne I$, then a component $E_j$ of $E$ is adjacent to $J$. The points of $E_j$ have distance at most $|E_j|\le g\le|J|$ from $J$; so Theorem~\ref{thm:halasz} and an affine change of variables give $|P|\le30n^2e^{6n(|E_j|/g)^{1/2}}\nrm PJ$ on $E_j$. We enlarge $J$ by $E_j$ and by the component of $I\setminus E$ behind $E_j$, if there is one, and repeat this step. After $k$ steps $J=I$, and
++So for every fixed $m$ Problem~Q holds on the class of these pairs with $B(x)=12m\sqrt x$, the order of the lower bound in Section~\ref{sec:known}. The proof uses only Theorem~\ref{thm:halasz}. Let $E_1,\dots,E_k$, $k\le m$, be the components of $E$. The longest component of $I\setminus E$ has length $g\ge(1-|E|)/(m+1)\ge|E|$. Let $J$ be its closure. If $J\ne I$, then a component $E_j$ of $E$ is adjacent to $J$. The points of $E_j$ have distance at most $|E_j|\le g\le|J|$ from $J$; so Theorem~\ref{thm:halasz} and an affine change of variables (and continuity, for points at distance $0$) give $|P|\le30n^2e^{6n(|E_j|/g)^{1/2}}\nrm PJ$ on $E_j$. We enlarge $J$ by $E_j$ and by the component of $I\setminus E$ behind $E_j$, if there is one, and repeat this step. After $k$ steps $J=I$, and
+ \[
+ \nrm PI\le(30n^2)^k\exp\Bigl\{6n\sum_{j=1}^k\Bigl(\frac{|E_j|}g\Bigr)^{1/2}\Bigr\}\nrm P{I\setminus E}.
+ \]
+@@ -524,7 +523,7 @@
+ \]
+ For integers $k$ we have $f(k/N)=q$ if $q$ divides $k$, and $f(k/N)=0$ otherwise. So for $J=\{k\le N:q\mid k\}$ the right side of \eqref{eq:lattice} is $0$, while $f(0)=q$. This set $J$ contains $N$. The example does not contradict \eqref{eq:central}: near every point $k/N$ with $q\mid k$, $|f|$ is large on an interval of length comparable to $1/N$.
+ 
+-Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{eq:outer} on the outer part of the window. (Heuristically: if $E$ has density $\theta$ in the outer part of the window, at the scale of the lattice, then for a random dilation $\sigma$ about $8n\theta$ of the outermost lattice points fall into $E$.) By Proposition~\ref{prop:central}, Problem~Q is equivalent to \eqref{eq:central}. For every fixed $\eps\in(0,\frac12]$, Lemma~\ref{lem:window} with $s=0$ and $N=\lceil8n/\eps\rceil$ gives a bound of the form \eqref{eq:central}, with an exponent $O(|X|n/\eps)$ and a factor $O((n/\eps)^{1/2})$, for all $X$ with $|X_{2\eps}\cap A_w(0)|\le\frac w{16}$ for some $w\in[\frac12,1]$. What is missing is \eqref{eq:central} for the sets $X$ whose $\eps$-neighbourhoods fill a fixed fraction of every annulus $\frac34w\le|y|\le w$, $\frac12\le w\le1$, for all $\eps$ that are much larger than $|X|$.
++Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{eq:outer} on the outer part of the window. (Heuristically: if $E$ has density $d$ in the outer part of the window, at the scale of the lattice, then for a random dilation $\sigma$ about $16nd$ of the $2(8n-2)$ outermost lattice points fall into $E$.) By Proposition~\ref{prop:central}, Problem~Q is equivalent to \eqref{eq:central}. For every fixed $\eps\in(0,\frac12]$, Lemma~\ref{lem:window} with $s=0$ and $N=\lceil8n/\eps\rceil$ gives a bound of the form \eqref{eq:central}, with an exponent $O(|X|n/\eps)$ and a factor $O((n/\eps)^{1/2})$, for all $X$ with $|X_{2\eps}\cap A_w(0)|\le\frac w{16}$ for some $w\in[\frac12,1]$. What is missing is \eqref{eq:central} for the sets $X$ whose $\eps$-neighbourhoods fill a fixed fraction of every annulus $\frac34w\le|y|\le w$, $\frac12\le w\le1$, for all $\eps$ that are much larger than $|X|$.
+ 
+ \subsection{Open problems}
+ \begin{enumerate}
