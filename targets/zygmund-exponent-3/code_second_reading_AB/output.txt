@@ -25,3 +25,4 @@
    eta = 0.9: 121 sets (129 more with F_1 = circle at once), smallest max(|H-F|/|F|, |U-H|/|H|) = 208.9 gamma (must be >= 1)
    eta = 0.5: 188 sets (62 more with F_1 = circle at once), smallest max(|H-F|/|F|, |U-H|/|H|) = 36.2 gamma (must be >= 1)
    eta = 0.25: 228 sets (22 more with F_1 = circle at once), smallest max(|H-F|/|F|, |U-H|/|H|) = 67.2 gamma (must be >= 1)
+   eta = 0.1: 240 sets (10 more with F_1 = circle at once), smallest max(|H-F|/|F|, |U-H|/|H|) = 119.4 gamma (must be >= 1)

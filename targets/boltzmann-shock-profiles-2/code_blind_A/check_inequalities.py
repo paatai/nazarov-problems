@@ -34,8 +34,7 @@ meanlog = np.where(small, 2 * theta(A), 2 - np.log1p(2 * B / (1 + A - B)) / b)
 J = meanlog - theta(z) - theta(zs)
 Lam = z**2 / (1 + z) ** 2
 err = 4 * z * zs / (1 + z)
-ok = ~small | True
-print(f"    min {((J - Lam / 3 + err) / (Lam + err))[ok].min():+.3e}")
+print(f"    min {((J - Lam / 3 + err) / (Lam + err)).min():+.3e}")
 near = zs <= np.minimum(z, 1) / 100
 print(f"    min of J/Lam for z_* <= min(z,1)/100: {(J / Lam)[near].min():.4f}  (claimed >= 1/6 = 0.1667)")
 

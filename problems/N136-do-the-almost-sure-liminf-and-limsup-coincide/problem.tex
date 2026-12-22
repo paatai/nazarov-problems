@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -23,7 +24,7 @@
 \sloppy
 
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: Lebesgue constants of two-dimensional Fourier sums over polygons).\\
-\textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''; catalogued also as P008); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. \S2 (``The formulation of the main proposition''), after the Proposition.\\
+\textbf{Source:} F.~L.~Nazarov, A.~N.~Podkorytov, \emph{On the behavior of the Lebesgue constants for two-dimensional Fourier sums over polygons}, Algebra i Analiz \textbf{7} (1995), no.~4, 214--238 (Russian; zbMATH 0846.42009, where it is titled ``\ldots double Fourier sums over rectangles''); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{7} (1996), no.~4, 663--680; no arXiv version \cite{NP}. \S2 (``The formulation of the main proposition''), after the Proposition.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, $\omega=\Omega=2/\pi^3$; indeed
 $I_\lambda(\alpha)/\log^2\lambda\to2/\pi^3$ for every irrational $\alpha$ of irrationality exponent~$2$, and for irrational $\alpha$ the
@@ -56,7 +57,7 @@ Let $\omega$ and $\Omega$ be the almost-everywhere constant values of $\varlimin
 \item \textbf{In the source} \cite[\S2]{NP}. $0<\omega\le\Omega<\infty$, by the doubling argument quoted above, the bound $\varlimsup I_\lambda(\alpha)/\log^2\lambda\le C$ for irrational $\alpha$ (item~2 of the Proposition), and the positivity of $\varliminf$ for non-Liouville $\alpha$ (item~3), which holds for almost every $\alpha$. In the sense of category the behavior is different: for a residual set of $\alpha$ one has $\varliminf=0<c\le\varlimsup$ (items~2--3), and the limit fails whenever $|\alpha-p/q|\le q^{-M}$ for some $M>2$ and infinitely many $p/q$ (item~4).
 \item \textbf{Arbitrary polygons.} \cite[\S6, Proposition~2]{NP} reduces the Lebesgue constants of any polygon to quantities $I'_\lambda(\alpha_j)$, one for each slope, satisfying the same properties; so the metric question for $W_\alpha$ is the model case.
 \item \textbf{Consequence.} A positive answer gives a positive answer to N135 (existence of the limit for some polygon with an irrational slope).
-\item \textbf{Most recent confirmation of openness.} Kolomoitsev--Liflyand \cite{KLi21} (2021), after recalling the Proposition of \cite{NP}: ``even in the simpler case of Theorem C the final answer is still unknown; say, in 4) the intriguing problem is whether the numbers $\omega$ and $\Omega$ are equal or not.'' Kolomoitsev--Lomako \cite{KL18} record only that the asymptotics fail in general for irrational slopes. No later work was found (openness check of 6 December 2026). Best known: $0<\omega\le\Omega<\infty$.
+\item \textbf{Most recent confirmation of openness.} Kolomoitsev--Liflyand \cite{KLi21} (2021), after recalling the Proposition of \cite{NP}: ``even in the simpler case of Theorem C the final answer is still unknown; say, in 4) the intriguing problem is whether the numbers $\omega$ and $\Omega$ are equal or not.'' Kolomoitsev--Lomako \cite{KL18} record only that the asymptotics fail in general for irrational slopes. No later work was found (search of 6 December 2026). Best known: $0<\omega\le\Omega<\infty$.
 \end{itemize}
 
 \section{Our progress}
@@ -86,7 +87,9 @@ arbitrary unimodular phases, under a separation condition that convergents satis
 centre, where it contributes about $\frac4{\pi^2}|w_k|\log(\lambda\rho_k)$, and a weak-type estimate, derived from a periodic form of
 Boole's identity, controls the rest.
 
-Audit record: \texttt{targets/polygon-lebesgue/AUDIT.md}.\\
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/polygon-lebesgue/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with
 irrational slopes} (\texttt{paper/polygon-lebesgue/main.pdf}, 20~pp.; paper final, passed two independent paper audits). The same paper answers N135.
 

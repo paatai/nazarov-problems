@@ -38,6 +38,7 @@ while min(stat[1][5], stat[2][5]) < 400 and tries < 200000:
     st[2] = min(st[2], sK[j]+sL-F.min()); st[3] = min(st[3], h[j]**p+hL**p-2); st[4] = max(st[4], Q); st[5] += 1
     if Q > 9: g = 1-3*q; l = 2*g*(1-q); assert d >= (1+l*np.log(2)+l*l/(2-l))**(-1/g)-1e-9
 for p in (1, 2): print('(2) p=%d: %d bodies, largest Q %.1f;  smallest slack: d-4^-eta %.2e | D_p(eta)-(S/4pi-1) %.2e | s_K(n1)+s_L(n1)-min f_p %.2e | (3.1) at n1 %.2e' % (p, stat[p][5], stat[p][4], *stat[p][:4]))
+print('    (negative values in the last two columns are errors of the grid, which starts at 1e-4 from the poles: with 40 digits all slacks are positive for the same 800 bodies, see lemma6_slack.txt)')
 lam = np.linspace(1e-3, 1.999, 4000); nu = (-1+np.sqrt(1+4*lam))/2; P0 = np.sqrt(np.pi)/(gamma((1-nu)/2)*gamma(1+nu/2)); r = (1+lam*np.log(2)+lam**2/(2-lam))*P0
 print('(3) bound of Lemma 7(b) divided by the sharp value 1/P_nu(0): between %.6f and %.4f' % (r.min(), r.max()))
 n, p, al, et = sp.symbols('n p alpha eta', positive=True); ps, X, H2 = -al, n*et, n*et**2      # at a point with grad psi=0: psi=-alpha, Laplacian n eta, |Hess|^2 >= n eta^2
@@ -45,3 +46,6 @@ E = n*(1-p)/2*ps**2+(1-p)*ps*X+H2+(X**2-H2)/2+(n-1)*ps*X+n*(n-1)/2*ps**2; print(
 eps = sp.symbols('eps', positive=True)
 for N, M in ((2, 1), (2, 2), (3, 2), (5, 3)):                                                 # expansion of Phi of (7.6), resp. f_p(a,1), at x=0
     a = 1-eps*p*0-eps*M*al; b = 2-a; q = 1-eps*et; Ph = q**(-N)*a**sp.Rational(N, M)+b**(N+sp.Rational(N, M))/(2-q*a)**N; print('    n=%d p=%d: eps^2-coefficient of Phi at x=0: %s   against %s' % (N, M, sp.expand(sp.series(Ph, eps, 0, 3).removeO().coeff(eps, 2)), sp.expand((2*E).subs({n: N, p: M}))))
+g_, X_, H_, T_, s_ = sp.symbols('g X H T psi')                                                     # |grad|^2, Laplacian, |Hess|^2, <grad psi, grad X>, psi: second-order part of s_K+s_L, general point, p=n (hyperplane sections)
+chi = lambda p: ((1-p)/2*s_**2+g_/2, (1-p)*(s_*X_+g_)+H_+T_+(n-1)*g_)                                # chi and Laplacian of chi, by Bochner's formula
+c0, c1 = chi(n); print('(5) second-order part of s_K(n)+s_K(-n)-2 for constant central sections, minus D of Proposition 3:', sp.simplify(2*(n*c0+c1+(X_**2-H_)/2+(n-1)*s_*X_+n*(n-1)/2*s_**2)-(2*T_+X_**2+H_+n*g_)))

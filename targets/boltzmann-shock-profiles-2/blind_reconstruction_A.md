@@ -2,26 +2,26 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction (level 1): bounds for shock profiles of the Boltzmann equation, hard spheres, Theorems 6 and 7 and Proposition A (problem N183)
 
-Written from `blind_statements_A.md` (md5 71662f47c9f2f824bc5416cbae4ce222) and the definitions and Theorem 5 in `../boltzmann-shock-profiles/blind_statements_A2.md`. Started Tuesday 22 December 2026, 06:59 PT; this version 07:27 PT. Formulas are in plain text; "QED" ends a proof; f' = f(v'), f_* = f(v_*); sums over +- run over the two signs of xi.
+Written from `blind_statements_A.md` (md5 71662f47c9f2f824bc5416cbae4ce222) and the definitions and Theorem 5 in `../boltzmann-shock-profiles/blind_statements_A2.md`. Started Tuesday 22 December 2026, 06:59 PT; this version 07:31 PT. Formulas are in plain text; "QED" ends a proof; f' = f(v'), f_* = f(v_*); sums over +- run over the two signs of xi.
 
 ## 0. Verdicts
 
-| Claim of `blind_statements_A.md` | Verdict | For which solutions of Theorem 5 | Where |
-|---|---|---|---|
-| Proposition A | PROVED, with the stated constants 8 and 9 | (smooth solutions, as stated) | 2 |
-| Theorem 6 (d) | PROVED, for all x, C_s absolute for fixed s | EVERY solution with (a)-(c) | 3, 4 |
-| Theorem 6 (e) | PROVED; R_1 = absolute constant times j^2/P is possible | every solution, C_1 then depends also on the total entropy production; under (L) only on (j,P,E) | 5.4, 6.5 |
-| Theorem 6 (f) | PROVED, trivial: c_1 = E | every solution | 5.1 |
-| Theorem 7 (g) | PROVED, absolute c_4, C | EVERY solution | 4 |
-| Theorem 7 (h) | PROVED; explicit forms R_2 = C(j^2/P)exp(CH/j) and c_9 >= c j(Ej/P^2-1)^2 for bounded v | third bound: every solution (almost every x); the rest: under (L) | 5.2, 6.1-6.3 |
-| Theorem 7 (i) | PROVED | under (L) | 6.3 |
-| Theorem 7 (j) | PROVED, even sup_x int f|log f|dv < oo | under (L) | 6.4 |
+| Claim of `blind_statements_A.md` | Verdict | Where |
+|---|---|---|
+| Proposition A | VALID, proved with the stated constants 8 and 9 | 2 |
+| Theorem 6 (d) | VALID, for all x, C_s absolute for fixed s | 3 (and 4) |
+| Theorem 6 (e) | VALID; R_1 = absolute constant times j^2/P is possible | 5.4, 6.5 |
+| Theorem 6 (f) | VALID, trivial: c_1 = E | 5.1 |
+| Theorem 7 (g) | VALID, absolute c_4 and C | 4 |
+| Theorem 7 (h) | VALID; explicit forms R_2 = C(j^2/P)exp(CH/j), and int |v-v_*|f dv_* >= c j(Ej/P^2-1)^2 | 5.2, 6.1-6.3 |
+| Theorem 7 (i) | VALID | 6.3 |
+| Theorem 7 (j) | VALID, even sup_x int f|log f|dv < oo | 6.4 |
 
-(L) is the qualitative condition rho in L^2_loc(R). It holds for the solution that is constructed in part 2 (its density is bounded, by Theorem 6 (a) of part A4), so "f can be chosen" is satisfied. For every solution of Theorem 5, (L) is equivalent to boundedness of rho (6.1); I do not know whether it always holds.
+*Stronger result.* Everything is proved for EVERY mild solution that has the properties (a)-(c) of Theorem 5, not only for a suitable choice. Theorem 5 is the only input. In particular the truncated equations, the hypotheses (T1)-(T5) of my report on part A4 and that report itself are not used. As a by-product Theorem 6 of part A4 holds for every solution of Theorem 5 (6.7).
 
-*About the statement file.* It contains no "Lemma S"; its auxiliary statement is Proposition A, which corresponds to the statement S1 of part 2, and I have treated that. No error was found. Two remarks: (f) is trivial, since E = int xi|v|^2f dv <= int |v|^3f dv; and once (h) is known, (e) is trivial with R_1 = R_2, so that (e) has independent content only as a statement before (h) (and it is used in this order here).
+*About the statement file.* It contains no "Lemma S"; its auxiliary statement is Proposition A, which corresponds to the statement S1 of part 2, and I have treated that. No error was found. Two remarks: (f) is trivial, since E = int xi|v|^2f dv <= int |v|^3f dv; and (e) follows from (h) with R_1 = R_2. Here (e) is proved before (h), from the entropy bound, and it is used for (h).
 
-*Structure of the proof.* The bound m_2 <= C_0P gives by the "Povzner" effect with concave weights the moments of order 5/2. The critical moment of order 3 is reached in 3.2: the energy flux of the particles with |v|^2 > N is almost monotone in s, up to an error that becomes integrable if N grows with |s|; its limits at +-oo are controlled by the positivity of the functional D = int xi^2(chi_N-chi_{N(s)})f dv, whose derivative is that flux up to small errors. So this flux is O(N^{-1/4}) everywhere. After that Povzner's inequality on the whole line gives all moments, and a quadratic recursion for m_{2k}/k! gives Gaussian tails, everything with absolute constants. The entropy production controls log rho; dense regions are short intervals in s with moderate density at the end points, and the singular but integrable kernel of the gain term does not allow a large density inside.
+*Structure of the proof.* The bound m_2 <= C_0P gives, by Povzner's inequality for concave weights, the moment of order 5/2. The critical moment of order 3 is reached in 3.2: the energy flux of the particles with |v|^2 > N is monotone in s up to an error that becomes integrable if the level N grows with |s|; its limits at +-oo are controlled by the positivity of the functional int xi^2(chi_N-chi_{N(s)})f dv, whose derivative is minus this flux up to small errors. So this flux is O(N^{-1/4}) everywhere. After that Povzner's inequality on the whole line gives all moments, and a quadratic recursion for m_{2k}/k! gives Gaussian tails, with absolute constants. The entropy production controls log rho (5.3). So every s lies in a short interval at whose end points rho is moderate; on this interval f is equal to the minimal solution of a linear equation with small kernel, because the particle flux is constant, and this bounds rho (6.1).
 
 ## 1. Setting
 
@@ -124,7 +124,7 @@ So B_k := max(X_k,s_k,A_k) (B_1 := max(X_1,A_1)) satisfies B_k <= C_3 sum_{i=1}^
 and int |v-v_*|f(x,v_*)dv_* >= (j^2/P)|v|-j. Together this is the third claim of (h), with an explicit c_9 > 0 that depends only on (j,P,E).
 *Proof* (units a = P = j = 1). Let nu(v) = int |v-v_*|F(v_*)dv_*, u = 1/rho in (0,1], V = v_*-ue_1, q_p = int |V|^pF dv_*. As int V F = 0, nu(v) >= rho|v-ue_1|; so q_1 <= nu(v)+rho|v-ue_1| <= 2nu(v). Expand xi = u+V_1, |v_*|^2 = u^2+2uV_1+|V|^2, and use rho u = 1:
  1 = P = u+int V_1^2F,  E = u^2+uq_2+2u int V_1^2F+int V_1|V|^2F <= u^2+2u(1-u)+q_2+q_3 = 1-(1-u)^2+q_2+q_3.
-So E-1 <= q_2+q_3 <= (q_1q_3)^{1/2}+(q_1q_5)^{1/2} <= Cq_1^{1/2}, since q_3, q_5 <= C by (d) and rho u^p <= 1. Hence nu(v) >= q_1/2 >= c(E-1)^2. The second bound is nu(v) >= rho|v|-1 >= |v|-1. For |v| >= 2 it gives nu >= (1+|v|)/3; for |v| < 2 use (5.1). The proof applies to every x at which the fluxes have the values j, P, E and (d) holds, hence to almost every x; for the solutions of Section 6 it applies to all x, by 6.3. QED
+So E-1 <= q_2+q_3 <= (q_1q_3)^{1/2}+(q_1q_5)^{1/2} <= Cq_1^{1/2}, since q_3, q_5 <= C by (d) and rho u^p <= 1. Hence nu(v) >= q_1/2 >= c(E-1)^2. The second bound is nu(v) >= rho|v|-1 >= |v|-1. For |v| >= 2 it gives nu >= (1+|v|)/3; for |v| < 2 use (5.1). The proof applies to every x at which the fluxes have the values j, P, E, hence to almost every x, and by 6.3 to all x. QED
 
 **5.3 Entropy and large densities.** Let d(s) = (1/(4rho)) int int E_sigma|w|(F'F'_*-FF_*)log(F'F'_*/(FF_*))dv dv_* and H_f = int_R d ds, which is 1/4 of the integral in Theorem 5 (b). There are absolute constants R_1, c_6 > 0 such that for every solution of Theorem 5 and almost every s
  rho(s) >= 2R_1  implies  d(s) >= c_6 log(rho(s)/R_1).   (5.2)
@@ -134,27 +134,31 @@ Let rho = rho(s) >= 2R_1, M = rho/R_1, and suppose d < c_6 log M. If eta_0 in (0
  1 < E <= int |xi||v|^2F dv <= 4r int |xi||v|F dv+4L^2eta_0+L^{-1}int |v|^4F dv <= C(r+L^2eta_0+1/L).
 For a suitable absolute choice of L, r, eta_0 the right side is < 1: contradiction. QED
 
-**5.4 (e).** By (5.2), int_R rho log_+(rho/(2R_1))dx = int_R log_+(rho/(2R_1))ds <= H_f/c_6, and int_I rho dx <= 2eR_1|I|+int_I rho log_+(rho/(2R_1))dx <= 2eR_1|I|+H_f/c_6. This is (e) for every solution of Theorem 5, with an absolute R_1 (in units of j^2/P) and a constant C_1 that depends on (j,P,E) and on H_f. In 6.5 it is shown that H_f <= H(j,P,E) if rho is in L^2_loc(R).
+**5.4 (e).** By (5.2), int_R rho log_+(rho/(2R_1))dx = int_R log_+(rho/(2R_1))ds <= H_f/c_6, and int_I rho dx <= 2eR_1|I|+int_I rho log_+(rho/(2R_1))dx <= 2eR_1|I|+H_f/c_6. This is (e), with an absolute R_1 (in units of j^2/P) and a constant C_1 that depends on H_f. In 6.5 it is shown that H_f <= H(j,P,E).
 
 ## 6. The bound for the density; (h), (i), (j); constants that depend only on (j,P,E)
 
-In this section f is a mild solution as in Theorem 5 with the additional QUALITATIVE property
- (L) rho is in L^2_loc(R,dx), equivalently int_{s_1}^{s_2}rho ds < oo for s_1 < s_2.
-No bound for the integrals is needed. The solution that is constructed in part 2 (the limit of the truncated profiles) has this property, because its density is bounded: Theorem 6 (a) of `blind_statements_A4.md`, proved in my report on part A4 under the hypotheses (T1)-(T5) on the truncated equations that are listed there. This is the only place where that report is used.
+As before f is ANY mild solution with the properties (a)-(c) of Theorem 5, and the units are a = P = j = 1. C_f denotes constants that depend on E and on an upper bound for H_f; by 6.5 they depend only on (j,P,E) in the end.
 
-**6.1 Upper bound for rho.** There are absolute constants c_7, C_7 > 0 with
+**6.1 Upper bound for rho.** There is an absolute constant C_7 with
  rho(s) <= R_2 := C_7e^{C_7H_f}  for all s  (in the original units: rho <= C_7(j^2/P)e^{C_7H_f/j}).   (6.1)
-*Proof.* Let eps in (0,1] be an absolute constant that is fixed below, and K = 2R_1e^{H_f/(c_6eps)}. By (5.2) and 5.4 the set {rho > K} has measure <= eps. For almost every v F(.,v) is continuous, so rho is lower semicontinuous by Fatou's lemma, and {rho > K} is open. Let (s_1,s_2) be one of its components; then s_2-s_1 <= eps, rho(s_1) <= K, rho(s_2) <= K. Duhamel's formula on [s_1,s_2], with the values of F at s_1 (for xi > 0) and at s_2 (for xi < 0), and Lemma 1.4 with theta = 1/100 give for s in (s_1,s_2)
- rho(s) <= 2K+int_{s_1}^{s_2} q(|s-s'|)rho(s')ds',  q(t) = k_theta(t)+k' <= C(1+log_+(1/t))^2;   (6.2)
-here the part |xi'| > theta|v'| is estimated without the exponential. Choose eps with 2 int_0^eps q dt <= 1/4. By (L) rho is in L^1(s_1,s_2). As q is in L^2, two applications of (6.2) show that rho is bounded on (s_1,s_2). So sup rho <= 2K+(1/4)sup rho there, and rho <= 3K. QED
-(The lower bound for the collision frequency is not needed for this estimate.)
+*Proof.* Let q(t) = k_theta(t)+k' with theta = 1/100 (Lemma 1.4); q(t) <= C(1+log_+(1/t))^2. Let eps be an absolute constant with 2 int_0^{4eps}q dt <= 1/4, and K = 2R_1e^{H_f/(c_6eps)}. By (5.2), int_R log_+(rho/(2R_1))ds <= H_f/c_6, so {s: rho(s) > K} has measure <= eps. Call s good if rho(s) <= K and int xi F(s,v)dv = 1; by Theorem 5 (a) the set of the s that are not good has measure <= eps. Let s_0 be arbitrary. There are good s_1 in (s_0-2eps,s_0) and s_2 in (s_0,s_0+2eps). Put I = [s_1,s_2]. We show that rho <= 3K on I.
+*(a) The minimal solution.* Let B(g,F)(v) = int int |v-v_*|g(v')F(v'_*)dsigma dv_*; it is linear and monotone in g, B(F,F) = Q^+(F,F), and int B(g,F)psi dv = int int g(v)F(v_*)|w|E_sigma psi(v')dv dv_*. For g >= 0 on I x R^3 let
+ (Tg)(s,v) = int_{s_1}^s exp(-(1/xi) int_{s'}^s alpha)rho(s')^{-1}B(g,F)(s',v)ds'/xi  if xi > 0,
+and the corresponding integral over [s,s_2] with |xi| if xi < 0. Let F^0(s,v) be exp(-(1/xi) int_{s_1}^s alpha)F(s_1,v) for xi > 0 and the corresponding term with F(s_2,v) for xi < 0. By (1.1) F = F^0+TF on I. Let F_0 = F^0, F_{k+1} = F^0+TF_k. By induction F_k <= F_{k+1} <= F. So F_k increases to a function F_min <= F with F_min = F^0+TF_min. By Lemma 1.4 (alpha >= 0.9|v| in the cone |xi| <= |v|/100; outside the cone the exponential is estimated by 1)
+ int (Tg)(s,v)dv <= int_I q(|s-s'|)rho(s')^{-1} int int g(s',v)F(s',v_*)dv dv_*ds' = int_I q(|s-s'|)(int g(s',v)dv)ds'.
+As int F^0 dv <= rho(s_1)+rho(s_2) <= 2K and int_I q(|s-s'|)ds' <= 1/4, induction gives int F_k(s,v)dv <= 3K for all k and all s in I. So int F_min dv <= 3K on I.
+*(b) F = F_min.* Let g_0 = F-F_min >= 0. Then g_0 = Tg_0. For almost every v F_min(.,v) solves xi d_sF_min = rho^{-1}B(F_min,F)-alpha F_min; both terms on the right have the same integral over v, namely int alpha F_min dv <= int(|v|+C)F_min dv <= C(1+K), which is bounded on I. So int xi F_min(s,v)dv does not depend on s in I. As s_1 and s_2 are good, int xi F(s_1,v)dv = int xi F(s_2,v)dv = 1. Therefore
+ int xi g_0(s_1,v)dv = int xi g_0(s_2,v)dv.
+But g_0(s_1,v) = 0 for xi > 0 and g_0(s_2,v) = 0 for xi < 0, by the definition of F^0. So the left side is <= 0, the right side is >= 0, both are 0, and g_0(s_1,.) = g_0(s_2,.) = 0 almost everywhere. For xi > 0 this gives (Tg_0)(s_2,v) = 0, hence B(g_0,F)(s',v) = 0 for almost all s' in I and almost all v with xi > 0; for xi < 0 use s_1. So Tg_0 = 0, that is g_0 = 0. QED
+(The number flux is essential in (b): without int xi f dv = j for almost every x, a mild solution could have a hidden source of particles at v = 0. No bound for rho, not even local integrability of rho^2, was assumed.)
 
 **6.2 Marginals.** By 5.2 and (6.1) alpha(s,v) >= alpha_0 := c(E-1)^2/R_2 for almost every s and all v. The image of mu_{v,v_*} under v' -> xi' is Lebesgue measure on an interval, so int G(s',xi,v_perp)dv_perp <= rho(s')^{-1} int int FF_* = rho(s') for almost every xi. Integrate (1.2) over v_perp:
  int F(s,xi,v_perp)dv_perp <= R_2 int_0^oo e^{-alpha_0t/|xi|}dt/|xi| = R_2/alpha_0 =: R_3  for all s and almost every xi.   (6.3)
 
 **6.3 Hoelder continuity and convergence (i).** By (6.3) int_{|xi|<r}F dv <= 2rR_3. Since |xi d_sF| <= G+alpha F and int(G+alpha F)dv = 2 int alpha F dv <= 4m_1 <= 4(R_2C_0)^{1/2},
  int |F(s,v)-F(s',v)|dv <= 4rR_3+C(R_2)|s-s'|/r;  with r = |s-s'|^{1/2}: <= C_f|s-s'|^{1/2} for |s-s'| <= 1.   (6.4)
-As |s-s'| <= R_2|x-x'|, f is in C^{1/2}(R;L^1(R^3)) (uniformly). In particular rho is continuous, the fluxes are (j,P,E) for all x (the moments are bounded), and rho >= j^2/P for all x. With 5.2 this completes (h).
+As |s-s'| <= R_2|x-x'|, f is in C^{1/2}(R;L^1(R^3)) (uniformly). In particular rho is continuous, the fluxes are (j,P,E) for all x (the moments are bounded), and rho >= j^2/P for all x. With 5.2, whose proof now applies to all x, this completes (h).
 Let eps > 0. If ||f(x,.)-M_-||_{L^1} > 2eps, then ||f(x',.)-M_-||_{L^1} > eps for |x'-x| <= delta(eps). By Theorem 5 (c) this is impossible for x near -oo. So f(x,.) -> M_- in L^1 as x -> -oo, and in the same way f(x,.) -> M_+ as x -> +oo. By Fatou's lemma M_+- satisfy (g). If b < c_4/a^2 and L >= a, then
  int e^{b|v|^2}|f(x,v)-M_+-(v)|dv <= e^{bL^2}||f(x,.)-M_+-||_{L^1}+e^{-(c_4/a^2-b)L^2} int_{|v|>L}e^{c_4|v|^2/a^2}(f+M_+-)dv,
 and on |v| > a, e^{c_4|v|^2/a^2} <= C(e^{c_4|v|^2/a^2}-1). Let x -> +-oo and then L -> oo. This is (i). QED
@@ -175,14 +179,17 @@ Because mm_* = m'm'_*, F'F'_*-FF_* = P_1-P_0-delta(F'm'_*+m'F'_*-Fm_*-mF_*). The
  int_{s_1}^{s_2}(1/(4rho)) int int E_sigma|w|(P_1-P_0)log(P_1/P_0)dv dv_*ds <= b_delta(s_1)-b_delta(s_2)+C_f(s_2-s_1)delta(1+log(1/delta)).
 The integrand is >= 0. Let delta -> 0 and use Fatou's lemma: int_{s_1}^{s_2}d ds <= h(s_1)-h(s_2), h(s) = int xi(F log F-F)dv. By 6.3, 6.4 and the moment bounds h(s) -> int xi(M_+-log M_+--M_+-)dv as s -> +-oo, and int xi M_+-dv = j. QED
 
-**6.6 Conclusion.** With 6.5 the constants R_2, alpha_0, R_3, C_f in 6.1-6.4 and C_1 in 5.4 depend only on (j,P,E). So every solution as in Theorem 5 with the property (L) satisfies (d)-(j) with constants of the claimed form. By 6.1 (L) is equivalent to rho in L^oo. QED
+**6.6 Conclusion.** By 6.5 the constants R_2, alpha_0, R_3, C_f in 6.1-6.4 and C_1 in 5.4 depend only on (j,P,E). So every mild solution with the properties (a)-(c) of Theorem 5 satisfies (d)-(j), with constants of the claimed form. QED
+
+**6.7 Remark (part A4).** This also gives all assertions of Theorem 6 of `../boltzmann-shock-profiles/blind_statements_A4.md` for every solution of Theorem 5, without any hypothesis on the truncated equations: (a) is (6.1), (d) with s = 7/2, and int_{|xi|<r}f dv <= 2rR_3 (in our units); (b) follows from (6.4) and the moment bounds; (c) is contained in (i); (d) follows from 6.4, from int Q^+-(f,f)dv <= 2rho int |v|f dv, and from the mild form of (1), which can be integrated against test functions because Q^+-(f,f) are integrable on bounded x-intervals.
 
 ## 7. Numerical checks (not part of the proofs)
 
-To be added in the final version.
+`code_blind_A/check_inequalities.py`, output `check_inequalities.txt`: (3.1) for the weight of 3.1; (3.2) for 2*10^6 random pairs, and J/Lam_N >= 0.32 on the sampled pairs with z_* <= min(z,N)/100 (used: 1/6); the identity (3.5) and the bounds chi_N <= 5h, z|chi_N'| <= 3.5h with h = z^{3/2}/(N+z); the identity for v_* = 0 before (3.6) and the error term in (3.6) (observed constant 3.9); the sharp Povzner inequality for k = 2, 3, 5, 10, 20; the identity for E and the inequalities E-1 <= q_2+q_3, nu >= q_1/2 of 5.2 for random discrete densities; the ranges of E, u_+-, T_+- in our units for all Mach numbers. The inequality (2.1) of Proposition A was checked for seven densities in the code of my report on part A4 (`s1_remark.py`). These are samples, not verified bounds.
 
 ## 8. What was used, disclosures
 
-- Used as given: Theorem 5 with (a)-(c) (with f > 0 almost everywhere in 6.5), its constant C_0. From my report on part A4 (`../boltzmann-shock-profiles/blind_reconstruction_A4.md`) only the boundedness of the density of the constructed solution, to see that (L) holds for it; that result rests on the hypotheses (T1)-(T5) about the truncated equations stated there, which had to be compared with part 2. Lemma 1.4 and the lemma in 6.4 are taken from that report, with their proofs. No other theorem is imported.
+- Used as given: Theorem 5, that is, the properties (a)-(c) of the mild solution and the absolute constant C_0 in (b). Lemma 1.4 and the lemma in 6.4 are taken from my own report on part A4 (`../boltzmann-shock-profiles/blind_reconstruction_A4.md`), with their proofs. No other theorem is imported, apart from textbook facts on measure and integration (Fatou, dominated convergence, Jensen, Hoelder, Fubini).
 - Files opened for this task: the rules file for blind work, `blind_statements_A.md` of this folder, and, from the earlier task, `blind_statements_A2.md`, `blind_statements_A4.md` and my own report on part A4. Nothing else in the two target folders was opened or listed, except my own report and code.
+- A first version (07:27 PT) assumed for (h)-(j) in addition that rho is in L^2_loc; the argument in 6.1 (b) removed this assumption.
 - No literature search was made; nothing in the proofs depends on the literature.

@@ -1,0 +1,25 @@
+(1)
+d= 5: f(0.38869)<0 True; f(0.38869-0.00002)>0 True; average degree at beta 1.8208 > 1.820: True
+d= 7: f(0.33944)<0 True; f(0.33944-0.00002)>0 True; average degree at beta 3.4029 > 3.402: True
+d= 8: f(0.32002)<0 True; f(0.32002-0.00002)>0 True; average degree at beta 4.2349 > 4.234: True
+d= 9: f(0.30310)<0 True; f(0.30310-0.00002)>0 True; average degree at beta 5.0857 > 5.085: True
+d=10: f(0.28821)<0 True; f(0.28821-0.00002)>0 True; average degree at beta 5.9509 > 5.950: True
+d=11: f(0.27497)<0 True; f(0.27497-0.00002)>0 True; average degree at beta 6.8282 > 6.828: True
+d=12: f(0.26311)<0 True; f(0.26311-0.00002)>0 True; average degree at beta 7.7153 > 7.715: True
+d=13: f(0.25241)<0 True; f(0.25241-0.00002)>0 True; average degree at beta 8.6108 > 8.610: True
+(2)
+d= 5: published bound 0.379170311 -> average degree > 1.946  (report: 1.820);  McKay 0.38443 -> 1.877
+d= 7: published bound 0.330817015 -> average degree > 3.539  (report: 3.402);  McKay 0.33567 -> 3.463
+d= 8: published bound 0.311922228 -> average degree > 4.373  (report: 4.234)
+d= 9: published bound 0.295519498 -> average degree > 5.224  (report: 5.085)
+d=10: published bound 0.281104954 -> average degree > 6.089  (report: 5.950)
+d=11: published bound 0.268310125 -> average degree > 6.966  (report: 6.828)
+d=12: published bound 0.256855206 -> average degree > 7.852  (report: 7.715)
+d=13: published bound 0.246524237 -> average degree > 8.746  (report: 8.610)
+(3)
+(d,k)=(5,3): largest |c1|/c0 = 0.7970 (at s=0.975), largest ratio for the difference = 0.4969, bound 2sqrt(d-1)/d = 0.8000
+(d,k)=(8,4): largest |c1|/c0 = 0.5980 (at s=0.975), largest ratio for the difference = 0.3315, bound 2sqrt(d-1)/d = 0.6614
+(d,k)=(9,4): largest |c1|/c0 = 0.5980 (at s=0.975), largest ratio for the difference = 0.3315, bound 2sqrt(d-1)/d = 0.6285
+(d,k)=(11,5): largest |c1|/c0 = 0.4693 (at s=0.975), largest ratio for the difference = 0.2488, bound 2sqrt(d-1)/d = 0.5750
+(d,k)=(12,5): largest |c1|/c0 = 0.4693 (at s=0.975), largest ratio for the difference = 0.2488, bound 2sqrt(d-1)/d = 0.5528
+(d,k)=(13,5): largest |c1|/c0 = 0.4693 (at s=0.975), largest ratio for the difference = 0.2488, bound 2sqrt(d-1)/d = 0.5329

@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 95 (76 answered positively or constructively, 19 disproved).
 - **Partially solved in this repository:** 66 (the question itself remains open).
 - **Open, with no verified result of this project:** 1 (0 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 164 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 165 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -272,7 +272,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-164 final papers (each passed two independent paper audits), 3393 pages in total.
+165 final papers (each passed two independent paper audits), 3425 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -391,7 +391,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The upper tail of the number of nodal components of analytic Gaussian fields in every dimension](paper/nodal-upper-tail-every-dimension/main.pdf) | — | 24 | in preparation |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
 | [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | N096 | 13 | final |
-| [The variance of the number of nodal components of Gaussian ensembles on closed manifolds](paper/nodal-variance-manifolds/main.pdf) | — | 32 | in preparation |
+| [The variance of the number of nodal components of Gaussian ensembles on closed manifolds](paper/nodal-variance-manifolds/main.pdf) | — | 32 | final |
 | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) | N180 | 25 | final |
 | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) | N120 | 14 | final |
 | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) | N130 | 20 | final |

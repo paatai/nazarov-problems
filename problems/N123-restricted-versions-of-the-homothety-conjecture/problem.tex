@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Template for one problem of the Nazarov problem collection.
 % Copy to problems/<id>-<slug>/problem.tex and fill in every section.
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
@@ -122,7 +123,7 @@ $\delta\ne\frac12\mathrm{vol}_n(K)$, arbitrarily close to the ball: strictly con
 homothety conjecture, proposed by Sch\"utt and Werner [21], says that if a convex body in $\mathbb R^n$ is homothetic to one
 of its convex bodies of flotation, then it is an ellipsoid. For partial results, the reader is referred to [4], [23],
 [24].'' (There [21], [4], [23], [24] are \cite{SW94}, \cite{ANRSY26}, \cite{Sta06}, \cite{WY11}.) They treat only
-intervals of $\delta$; the openness check (6 December 2026) found no global result for a single $D$ and symmetric $K$; the first one that we know is \cite{Sta26}, of 18 December 2026.
+intervals of $\delta$; our search of 6 December 2026 found no global result for a single $D$ and symmetric $K$; the first one that we know is \cite{Sta26}, of 18 December 2026.
 \end{itemize}
 
 \section{Our progress}
@@ -163,7 +164,7 @@ for countably many $T$. Modulo rotations $SL(2)$ is a plane, and a plane without
 then the second Fourier coefficients of $h_{TK}$ vanish (Green \cite{Gre53}); so $h_{TK}'$ is orthogonal to $1,\cos2\varphi,\sin2\varphi$ and has at least four sign changes on $S$, unless it is $0$. As $T\in G$, it is $0$,
 $TK$ is a disc, and $K$ is an ellipse, a contradiction.
 
-\emph{A second proof} (from the blind reconstruction; no regularity of $K$ is needed). Let $Q$ be any quadratic form on $\R^2$ with the bilinear form $Q(\cdot,\cdot)$. As
+\emph{A second proof} (no regularity of $K$ is needed). Let $Q$ be any quadratic form on $\R^2$ with the bilinear form $Q(\cdot,\cdot)$. As
 $E_\pm=\lambda X\pm\ell e'$, we have $Q(E_+)-Q(E_-)=4\lambda\ell\,Q(X,e')$, and $Q(X,e')$ is, up to a positive factor, the derivative of $Q$ along $\partial K$ at $X$. So $X$ is a
 critical point of $Q$ on $\partial K$ if and only if $Q(E_+)=Q(E_-)$. If $Q$ has only one maximum and one minimum on the closed curve $\partial K/\{\pm1\}$, then for a critical point $X$ the
 points $E_+$ and $E_-$ lie on different monotone arcs, $Q(E_+)-Q(E_-)$ is strictly monotone near $X$, and critical points can neither appear nor merge when $Q$ moves. So the set of these forms $Q$ is
@@ -304,17 +305,17 @@ as far as we can tell.\end{quote}
 
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\subsection*{Earlier passes}
+\subsection*{Earlier results}
 The following results were proved before the first theorem above and are now special cases of it. They are kept because their proofs are quantitative and use different methods.
 
 \begin{quote}
-\textbf{Rigidity as $D\to\frac12$ in the $C^2$ topology (first pass), and local rigidity near ellipses, uniform as $D\to\frac12$ (later passes).} Let $h_K$ and
+\textbf{Rigidity as $D\to\frac12$ in the $C^2$ topology, and local rigidity near ellipses, uniform as $D\to\frac12$.} Let $h_K$ and
 $\rho_K(\varphi)=\max\{t\ge0:\ te(\varphi)\in K\}$ be the support and radial functions of $K$, regarded as functions on $\mathbb T=\R/2\pi\Z$, and
 $\|f\|_{C^m}=\sum_{j\le m}\sup|f^{(j)}|$. Let $B$ be the unit disc; an ellipse centred at the origin is a set $TB$ with $T\in GL(2)$. An
 origin-symmetric convex body $K$ is a \emph{Radon body} if $h_K(\theta)\rho_K(\theta+\frac\pi2)$ is constant. These are the bodies bounded by Radon
 curves, i.e.\ the unit balls of the planar norms in which Birkhoff orthogonality is symmetric \cite{Day47}; besides the ellipses they include the
 affine-regular hexagon and non-elliptic bodies with $C^\infty$ support functions. Every item below is verified (passed hostile audit and blind
-reconstruction): items (1)--(5) in the first pass, items (6)--(8) in the second, items (9)--(11) in the third to the fifth.
+reconstruction).
 \begin{itemize}
 \item[(1)] \emph{Limits are Radon bodies} (known in substance \cite[\S3.3]{Zaw25}). For origin-symmetric $K$ every support line of $K_\delta$
 cuts off area exactly $\delta$ \cite{MR91}, and $K^D=\lambda K$ is equivalent to $\Phi_\lambda(K)\equiv\mathrm{const}$ for an explicit cap-area
@@ -330,42 +331,42 @@ $\lambda_n>0$ with $D_n\to\frac12$, then $K$ is an ellipse.
 ellipse, for instance a non-elliptic Radon body with a $C^2$ support function. There are $\eta,\varepsilon>0$ such that no origin-symmetric convex
 body $K$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ satisfies $h_{AK}\in C^2(\mathbb T)$ and
 $\|h_{AK}-h_{K_0}\|_{C^2}<\eta$ for some $A\in GL(2)$. So no sequence of symmetric solutions with $D\to\frac12$ converges to such a $K_0$ in $C^2$
-modulo $GL(2)$, and the route to counterexamples suggested in the openness check fails in this topology; convergence in a weaker topology is not
+modulo $GL(2)$, and one cannot obtain counterexamples from non-elliptic Radon bodies by continuation in this topology; convergence in a weaker topology is not
 excluded.
 \item[(5)] \emph{Compactness form.} Let $m\ge2$, $\alpha\in(0,1]$, $0<r\le R$ and $M>0$, and let $\mathcal C$ be the class of origin-symmetric convex
 bodies $K$ with $rB\subset K\subset RB$ and $\|h_K\|_{C^{m,\alpha}}\le M$. For every $\eta>0$ there is $\varepsilon>0$ such that every $K\in\mathcal C$
 with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ satisfies $\|h_K-h_E\|_{C^m}<\eta$ for some ellipse $E$ centred at
 the origin.
-\item[(6)] \emph{Uniform local rigidity near ellipses} (second pass). There is an absolute constant $\gamma>0$ such that every origin-symmetric convex
+\item[(6)] \emph{Uniform local rigidity near ellipses.} There is an absolute constant $\gamma>0$ such that every origin-symmetric convex
 body $K$ with $K^D=\lambda K$ for some $D\in(\frac{23}{50},\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^9}<\gamma$ for some $A\in GL(2)$, is an
 ellipse. Normalised form: if $K$ is origin-symmetric, $h_K=1+f$ with $f\in C^9(\mathbb T)$, $\hat f_0=\hat f_{\pm2}=0$ and $\|f\|_{C^9}\le2\cdot10^{-6}$,
 and $K^D=\lambda K$ for some $D\in(0,\frac12)$ and $\lambda\in(0,\frac15]$, then $K=B$. This answers positively, with $m=9$ and $\varepsilon=\frac1{25}$,
-the question of local rigidity near ellipses with a neighbourhood uniform as $D\to\frac12$, which the first pass left open (Problem~6.3 of version~1
+the question of local rigidity near ellipses with a neighbourhood uniform as $D\to\frac12$ (Problem~6.3 of version~1
 of our paper): are there $m\ge2$, $\gamma>0$ and $\varepsilon>0$ such that every origin-symmetric solution with $D\in(\frac12-\varepsilon,\frac12)$ and
 $\|h_{AK}-1\|_{C^m}<\gamma$ for some $A\in GL(2)$ is an ellipse?
-\item[(7)] \emph{Rigidity in $C^{9,\alpha}$-bounded classes} (second pass). Let $\mathcal C$ be a class as in (5) with $m=9$. There is $\varepsilon>0$
+\item[(7)] \emph{Rigidity in $C^{9,\alpha}$-bounded classes.} Let $\mathcal C$ be a class as in (5) with $m=9$. There is $\varepsilon>0$
 such that every $K\in\mathcal C$ with $K^D=\lambda K$ for some $D\in(\frac12-\varepsilon,\frac12)$ and $\lambda>0$ is an ellipse.
-\item[(8)] \emph{A neighbourhood uniform up to $D=\frac12$} (second pass). For every $D_0\in(0,\frac12)$ there is $\gamma(D_0)>0$ such that every
+\item[(8)] \emph{A neighbourhood uniform up to $D=\frac12$.} For every $D_0\in(0,\frac12)$ there is $\gamma(D_0)>0$ such that every
 origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in[D_0,\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^9}<\gamma(D_0)$ for some
 $A\in GL(2)$, is an ellipse. \cite[Theorem~1.1]{ANRSY26} gives this for $D$ in compact subintervals of $(0,\frac12)$ only, and its proof does not give a
 neighbourhood uniform as $D\to\frac12$.
-\item[(9)] \emph{Uniform local rigidity in $C^4$, with explicit constants} (third pass). Every origin-symmetric convex body $K$ with $K^D=\lambda K$
+\item[(9)] \emph{Uniform local rigidity in $C^4$, with explicit constants.} Every origin-symmetric convex body $K$ with $K^D=\lambda K$
 for some $D\in(\frac12-\frac19,\frac12)=(\frac7{18},\frac12)$ and $\lambda>0$, and with $\|h_{AK}-1\|_{C^4}<3.8\cdot10^{-7}$ for some $A\in GL(2)$, is an
 ellipse centred at the origin. Normalised form: if $h_K=1+v$ with $\hat v_0=\hat v_{\pm2}=0$, $\|v\|_{C^4}\le1.37\cdot10^{-4}$ and $K^D=\lambda K$ for some
 $D\in(0,\frac12)$ and $\lambda\in(0,0.4]$, then $K=B$. With $\lambda\le\frac12$ in the normalised form the range becomes $D\in(0.348,\frac12)$, with
 $\gamma=1.95\cdot10^{-7}$. Consequently (6) and (8) hold with $C^4$ in place of $C^9$ (for (8) with \cite[Theorem~1.1]{ANRSY26} as before).
-\item[(10)] \emph{Explicit rigidity in $C^3$ and $C^2$} (fourth pass; incremental). If $K$ is origin-symmetric, $K^D=\lambda K$ with $D\in(\frac7{18},\frac12)$, and
+\item[(10)] \emph{Explicit rigidity in $C^3$ and $C^2$.} If $K$ is origin-symmetric, $K^D=\lambda K$ with $D\in(\frac7{18},\frac12)$, and
 $\|h_{AK}-1\|_{C^3}<3.3\cdot10^{-6}(\frac12-D)$, or $\|h_{AK}-1\|_{C^2}<1.37\cdot10^{-3}(\frac12-D)^2$, for some $A\in GL(2)$, then $K$ is an ellipse. At each fixed $D$ this
 follows qualitatively from the $C^0$ rigidity of \cite{ANRSY26}; new are the explicit sizes. The fourth derivative enters the proof of (9) only through
 two remainder estimates; exact chord identities give them in $C^3$ form with the sharp order $\lambda$ (instead of $\lambda^2$), and an explicit
 second-variation symbol shows that a uniform result below $C^4$ must use the equation at frequencies $\gtrsim1/\lambda$.
-\item[(11)] \emph{Uniform local rigidity in $C^3$} (fifth pass). Every origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in(\frac7{18},\frac12)$
+\item[(11)] \emph{Uniform local rigidity in $C^3$.} Every origin-symmetric convex body $K$ with $K^D=\lambda K$ for some $D\in(\frac7{18},\frac12)$
 and $\|h_{AK}-1\|_{C^3}<1.87\cdot10^{-9}$ for some $A\in GL(2)$ is an ellipse; the neighbourhood does not depend on $D$. The derivative loss of (10) is removed
 by an exact identity for the first variation, $\Phi_\lambda'=\frac12\ell h'+[R(\tau^+)-R(\tau^-)]/(4\lambda)$ with $R=h^2+h'^2$, which gives a tame bound for
 the cubic remainder; the linearisation is inverted on high frequencies with a constant of order $\kappa^{-2}$ (residue classes, Poisson summation, Carlson's inequality).
 \end{itemize}
 
-\emph{Proof in brief.} First pass. For $h_K\in C^2$ with positive radius of curvature, $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit
+\emph{Proof in brief.} Items (1)--(5). For $h_K\in C^2$ with positive radius of curvature, $\Phi_\lambda=\Phi_0+\lambda^2\Psi_2+o(\lambda^2)$, with an explicit
 $\Psi_2$ involving the radius of curvature at the endpoint of the chord through the origin. Let $\psi(\theta)$ be the normal angle of $\partial K$ at
 the point $\rho_K(\theta+\frac\pi2)e(\theta+\frac\pi2)$. Two exact facts drive the proof: $\Phi_0(K)\ge\Phi_0(K)\circ\psi$ for every such body; and on
 a Radon body with $C^2$ support function, $\psi\circ\psi=\mathrm{id}+\pi$, the radius of curvature is positive, and $q=(h_K+h_K'')h_K^3$ satisfies
@@ -375,7 +376,7 @@ $\Psi_2(K_0)=-q_0/(6c_0)$, the second fact forces $q_0\equiv c_0^2$, and $K_0$ i
 curvature and $\psi$ encodes the conjugate point $x^*$ of $x\in\partial K$: the order-$\lambda^2$ obstruction is $k(x)-k(x^*)$, while
 $c^4k(x)k(x^*)=1$ on every Radon body with $C^2$ support function. (3)--(5) follow from (2) by compactness.
 
-Second pass. A linear normalisation, which costs a constant factor in the $C^9$ distance to the disc, gives $h_K=1+f$ with
+Items (6)--(8). A linear normalisation, which costs a constant factor in the $C^9$ distance to the disc, gives $h_K=1+f$ with
 $\hat f_0=\hat f_{\pm2}=0$; for $D\in(\frac{23}{50},\frac12)$ a solution this close to the disc has $\lambda<\frac15$. Taylor's formula in the level of the chord gives the exact
 factorisation $\Phi_\lambda-\Phi_0=\lambda^2\mathcal E_\lambda$, where $\mathcal E_\lambda\to\Psi_2$ as $\lambda\to0$ and $\mathcal E_\lambda$ has
 bounds along the segment $h=1+sf$, $0\le s\le1$, that are uniform in $\lambda\in(0,\frac15]$. For a solution $\Phi_0=c-\lambda^2\mathcal E_\lambda$
@@ -387,20 +388,20 @@ and $m_k/\lambda^2\ge16/\pi^2$ for $|k|\ge6$ and $\lambda\le\frac12$; on the mod
 is uniformly non-degenerate, $m_k\ge\frac{\sqrt3}2-\frac13$. Hence $|\hat f_k|\le1416\,\|f\|_{C^3}^2$ for every $k$, uniformly in
 $\lambda\in(0,\frac15]$, and interpolating $\|f\|_{C^3}$ between this bound and $\|f\|_{C^9}$ (which closes because $9>8$) forces $f=0$. Thus the
 multiplier $m_k$, which is only of order $\lambda^2$ on the modes $k\equiv2\pmod 4$, is never inverted against a remainder that lacks the factor
-$\lambda^2$; this degeneracy is what the first pass could not overcome. (7) follows from
+$\lambda^2$; this degeneracy is the difficulty near $D=\frac12$. (7) follows from
 (6), (5) with $m=9$ and a linear map taking the approximating ellipse to $B$; (8) follows from (6) and \cite[Theorem~1.1]{ANRSY26} on the compact
-interval $[\min\{D_0,\frac{23}{50}\},\frac{23}{50}]$. The blind reconstruction proved (6) and (8) by a different route: exact identities for the body
+interval $[\min\{D_0,\frac{23}{50}\},\frac{23}{50}]$. A second proof of (6) and (8) uses a different route: exact identities for the body
 itself first make the normalised body $O(\gamma\lambda^3)$-close to the disc in $C^2$, and only then is the linearisation at the disc inverted. That
-route needs only $C^5$-closeness. Third pass: an expansion step at $C^4$, $\|f\|_{C^2}\le189.3\,\lambda^2\|f\|_{C^4}$ (constants by interval
+route needs only $C^5$-closeness. Item (9): an expansion step at $C^4$, $\|f\|_{C^2}\le189.3\,\lambda^2\|f\|_{C^4}$ (constants by interval
 arithmetic), and a new linear step that closes from $\|f\|_{C^2}\le0.026\,\lambda^2$ alone, by duality on the degenerate Fourier modes
-$k\equiv2\pmod4$, give (9) without interpolation; the normalisation constant for $C^4$ is at most $357.6$. The blind reconstruction of the third pass
-proved (9) independently, with better constants ($\|v\|_{C^4}\le10^{-2}$ in the normalised form and $\gamma=10^{-4}$; these are not part of the
+$k\equiv2\pmod4$, give (9) without interpolation; the normalisation constant for $C^4$ is at most $357.6$. A second, independent proof of (9)
+gives better constants ($\|v\|_{C^4}\le10^{-2}$ in the normalised form and $\gamma=10^{-4}$; these are not part of the
 verified statement). In this scheme $m=3$ fails: the expansion estimates lose a factor $1/\lambda$ at frequencies near $1/\lambda$.
 
 \emph{Credit.} (1) is known in substance: Zawalski \cite[\S3.3]{Zaw25} identified the limit, and only explicit bounds are added; the cut-off
 property of $K_\delta$ is the planar case of a theorem of Meyer and Reisner \cite{MR91}. The conjugate-diameter properties of Radon curves are
 classical, and the identity $c^4k(x)k(x^*)=1$ follows in one line from Theorems~5.4 and~5.5 of Balestro, Martini and Teixeira \cite{BMT19}, where we
-did not find it stated. (2)--(5) are new as far as we can tell, and so are (6)--(9) (searches of the second-pass hostile audit: works citing
+did not find it stated. (2)--(5) are new as far as we can tell, and so are (6)--(9) (searches: works citing
 \cite{ANRSY26} and works citing those, arXiv and the web; a 2026 survey on flotation by Alfonseca, Ryabogin, Stancu and Yaskin was not accessible to
 us). The multipliers $m_k$ are those of \cite{ANRSY26} in another normalisation; their lower bounds, the affine normalisation and the interpolation are
 elementary. A 2026 manuscript of Rodriguez Marcondes and Stancu \cite{RMS26} treats smooth bodies with positive Gauss curvature and small $\delta$: if
@@ -411,13 +412,13 @@ stay bounded as $\lambda\to0$, whereas the implicit-function route loses a facto
 
 {\raggedright
 Audit record: \texttt{targets/flotation-homothety-revolution/AUDIT.md} (the theorem on bodies of flotation and the theorem on bodies with symmetries; full proofs in \texttt{constructor\_A.md},
-\texttt{blind\_reconstruction\_B.md} and, for part (b) of the second theorem, \texttt{code\_audit\_A/buoyancy\_unconditional.md} and \texttt{blind\_reconstruction\_U.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier passes).\\
+\texttt{blind\_reconstruction\_B.md} and, for part (b) of the second theorem, \texttt{code\_audit\_A/buoyancy\_unconditional.md} and \texttt{blind\_reconstruction\_U.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier results).\\
 Papers: Curated by Paata Ivanisvili, \emph{The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution}
 (\texttt{paper/flotation-homothety-symmetric/main.pdf}, version~1.1, 16~pp.; paper final, passed two independent paper audits; it contains the planar theorem, part (a) of the
 theorem on bodies with symmetries, and the theorem on the body of buoyancy in the plane for bodies with centroid $0$ and homotheties with centre $0$).\\
 Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in $C^3$ and $C^2$ limits
 as the density tends to one half} (\texttt{paper/flotation-homothety/main.pdf}, version~5, 46~pp.; paper final, passed two independent paper audits
-for each of versions~1--5; version~2 contains the second pass, items (6)--(8), version~3 the third pass, item (9), version~4 the fourth pass, item (10), version~5 the fifth pass, item (11)).\par}
+for each of versions~1--5; version~2 contains items (6)--(8), version~3 item (9), version~4 item (10), version~5 item (11)).\par}
 
 \begin{thebibliography}{ANRSY26}
 \bibitem[ANRSY26]{ANRSY26} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, A.~Stancu, V.~Yaskin, \emph{Two results on the

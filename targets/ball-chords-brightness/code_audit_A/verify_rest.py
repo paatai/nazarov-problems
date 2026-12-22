@@ -26,7 +26,7 @@ rep('constants L_1..L_4', all(abs(a-R(b, 10**6)) < R(2, 10**6) for a, b in ((L1,
 rep('coefficients 1.526, 1.562, 1.074', 4*L2+2*L1 < R(1526, 1000) and 8*L3+4*L2 > R(1562, 1000) and R(28, 3)*L4+R(16, 3)*L3 < R(1074, 1000))
 ck = [fmpq(2**k-2) for k in range(40)]; f = 1; ratio = True
 for k in range(4, 39): ratio = ratio and fmpq(2**(k+1)-2, k+1) <= fmpq(2**k-2)      # c_{k+1} <= c_k for c_k = (2^k-2)/k!, k >= 4: the series is alternating with decreasing terms for s <= 1
-rep('(1-e^-s)^2 <= s^2-s^3+7/12 s^4 on [0,1]: terms (2^k-2)/k! decrease from k=4 (k<39; afterwards 2^{k+1}<=k+1)*2^k is trivial', ratio)
+rep('(1-e^-s)^2 <= s^2-s^3+7/12 s^4 on [0,1]: terms (2^k-2)/k! decrease from k=4 on (checked for k<39; clear for larger k)', ratio)
 diff = P([fmpq(1075, 10000), fmpq(1301, 10000), -fmpq(228, 10000)]); rep('difference 0.1075+0.1301e-0.0228e^2 > 0', positive_on(diff, fmpq(0), third) and low-P([fmpq(1526, 1000), -fmpq(1562, 1000), fmpq(1074, 1000)]) == diff)
 # p=2, Q <= 100/81
 a = (-L*4/10).exp(); rep('16^(-1/10) > 3/4', a > R(3, 4), a.str(8, radius=False)); rep('2(2 log 2-1) < 0.773 and 2*0.773 < 3.2', 2*L1 < R(773, 1000))

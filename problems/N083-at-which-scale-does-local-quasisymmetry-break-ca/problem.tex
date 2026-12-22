@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N083 (catalog id P034-Q3).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -33,16 +34,10 @@
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/\allowbreak ajm.2005.0030.
 Section~7.2 ``At which scale does quasisymmetry break?'' (p.~31 of the arXiv v2 PDF). Theorem numbers follow arXiv v2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- question (a): the wavelength is the slowest possible
-scale, that is, a sequence of radii $r_i\in(0,\pi)$ on the round sphere is admissible if and only if $r_i\sqrt{\lambda_i}$ is bounded (third pass;
-the necessity holds on every smooth closed surface); question (b) is answered yes: for every $0<c<j_{0,1}\approx2.4048$ and every large $n$ there is a nonzero spherical harmonic of degree $n$ vanishing at the north pole whose positivity set
-occupies at most a fraction $17/\log n\le35/\log\lambda_n$ of the cap of radius $c/n$ about it; second pass (verified): the same holds on caps of
-radius $c/n$ for every $c>0$, with the fraction at most $8.1k/\log\lambda_n$ when $c<j_{k,1}$, the first positive zero of $J_k$; these thresholds are
-sharp for the star-shaped sign patterns used, and on caps of radius $c_n/n$ with $c_n\to\infty$ slowly the fraction is at most
-$4.04\max(1,\log\log n)/\log n\to0$; third pass (verified): on every smooth closed surface, for large $\lambda$ and discs of radius
-$R\ge\lambda^{-1/2}$ whose concentric half-disc meets the positivity set, the fraction is at least
-$\frac b{\log\lambda}(1+(\log\min(R\sqrt\lambda,\log\lambda))^2)$; paper version~2 final (first and second pass) --- see the section \emph{Our progress}
-below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved. (a) The wavelength is the slowest possible scale: a sequence of radii
+$r_i\in(0,\pi)$ on the round sphere is admissible if and only if $r_i\sqrt{\lambda_i}$ is bounded; the necessity holds on every smooth closed surface. (b) Yes: for every $c>0$ and every large $n$ there is a nonzero spherical harmonic of degree $n$ that vanishes at the
+north pole and whose positivity set occupies at most a fraction $C(c)/\log\lambda_n$ of the cap of radius $c/n$ about it; for $c<j_{0,1}\approx2.4048$ this fraction is at most
+$17/\log n$. Not settled: the exact order of the smallest ratio on discs of radius $K\lambda^{-1/2}$ as a function of $K$ --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -92,10 +87,10 @@ $<(\lambda\log\log\lambda)^{-1/2}$ (footnote on p.~3). The factor $\sqrt{\log\lo
 the ratio is at least of order $1/\log\lambda$ at every scale.
 \item \emph{Fixed radius}: for discs of radius $\ge r$ the ratio is $\ge\mathrm{const}(r)>0$ (Donnelly--Fefferman
 \cite{DF88} with Nadirashvili \cite{Nad91}; real-analytic metrics), so necessarily $r_i\to0$.
-\item \emph{Constraint at wavelength scale} (recorded in the catalog as a consequence of \cite[Thm.~3.2]{NPS}): a ratio
+\item \emph{Constraint at wavelength scale} (a consequence of \cite[Thm.~3.2]{NPS}): a ratio
 $\le C/\log\lambda$ on a disc of radius $\asymp\lambda^{-1/2}$ forces the doubling exponent of the rescaled eigenfunction
 to be $\ge\lambda^{c/\sqrt{\log\log\lambda}}$ (and $\ge\lambda^{c/C}$ by problem N081). This is compatible with the Donnelly--Fefferman bound
-$\beta(D,f_\lambda)\le a\sqrt\lambda$ \cite{DF88}, so no obstruction to (b) is known.
+$\beta(D,f_\lambda)\le a\sqrt\lambda$ \cite{DF88}, so it is no obstruction to (b).
 \item \emph{Random eigenfunctions}: Muirhead--Wigman \cite{MW26} prove that random spherical harmonics are sign-balanced
 at small scales; this is typical, not extremal, behaviour and does not address (a) or (b).
 \item \emph{No construction or obstruction found}: none of the 55 works citing \cite{NPS} (OpenAlex, complete list) and
@@ -106,7 +101,7 @@ lecture \emph{Sign of Laplace eigenfunctions} (MIT, 16~April 2024) names the que
 statement with explicit scales was found; Muirhead--Wigman \cite{MW26} cite the work as ``to appear''. We have not seen it, and we do not know how it is related to (F) and (G) below.
 \item \emph{Most recent confirmation of openness in the literature}: Muirhead--Wigman, arXiv:2604.22567 v2 (May 2026) \cite{MW26}:
 ``Nazarov-Sodin-Polterovich posed the question at what scales the quasi-symmetry persists''.
-\item \emph{Difficulty} (catalog assessment, not a result): at $r\asymp\lambda^{-1/2}$ the Bessel modes
+\item \emph{Difficulty} (a remark, not a result): at $r\asymp\lambda^{-1/2}$ the Bessel modes
 $J_m(\sqrt\lambda\,r)e^{im\theta}$ differ from $r^me^{im\theta}$ by $O(1)$ for small $m$, so the $\exp\exp$ sign pattern
 of the examples would have to survive this distortion.
 \end{itemize}
@@ -136,7 +131,7 @@ at most $r$ around a diameter of the cap.
 \item[(C)] Let $f\in\mathcal H_n$, $f\not\equiv0$, $\vartheta_{n,1}<s\le\pi$ and $\delta\ge0$. If $\operatorname{ratio}(f,B(x,2s))\le\delta$, then
 there is $y\in B(x,s)$ with $f(y)=0$ and $\operatorname{ratio}(f,B(y,s))\le4\delta$.
 \end{itemize}
-\emph{Second pass.}
+\emph{Larger caps.}
 \begin{itemize}
 \item[(D)] Let $k\ge1$ and $0<c<j_{k,1}$. There is $n_0(k,c)$ such that for every $n\ge n_0(k,c)$ and every $r\in(0,c/n]$ there is $u\in\mathcal H_n$,
 depending on $n$ and $r$, with $u\not\equiv0$, $u(\mathbf n)=0$ and $\operatorname{ratio}(u,B(\mathbf n,r))\le4.04k/\log n\le8.1k/\log\lambda_n$; its
@@ -149,7 +144,7 @@ $C/\log\lambda_n$ with a fixed $C$.
 $B(x,c/n)$ lies within distance $w/n$ (in the exponential chart at $x$) of $k$ equally spaced diameters of the cap, then
 $c\le j_{k,1}(1-\frac{c^2}{6n^2})^{-1}+w/\sin\frac\pi{2k}$. In (D), $w\to0$ as $n\to\infty$.
 \end{itemize}
-\emph{Third pass (question (a)).}
+\emph{The slowest scale (question (a)).}
 \begin{itemize}
 \item[(F)] Let $(S,g)$ be a compact connected surface without boundary with a $C^\infty$ metric. There are $\lambda_0\ge3$ and $b>0$, depending only
 on $g$, such that for every $\lambda\ge\lambda_0$, every real eigenfunction $f_\lambda\not\equiv0$ and every metric disc $D$ of radius
@@ -204,7 +199,7 @@ elementary consequence of it. (D) and (D$'$) are new as far as we can tell; the 
 \cite[\S6.1]{NPS}. (E) is a routine consequence of Barta's classical inequality (1937). (F) and (G) are new as far as we can tell; the reduction to
 wavelength discs and the variation of the argument are those of \cite{NPS}, and the credits for the representation $\operatorname{Re}(e^sG)$ are given
 in problem N081. The counting step that gives the square of the logarithm in (F) is known on the square grid: it is the lower bound of order
-$K^2\log K$ for the energy of optimal channel networks of Balister et al.\ \cite[Theorem~4]{BBB18}, and our blind reconstruction uses the same bound for
+$K^2\log K$ for the energy of optimal channel networks of Balister et al.\ \cite[Theorem~4]{BBB18}, and our second proof uses the same bound for
 forests. For one disc this argument cannot give more than the square.
 
 \noindent\emph{Still open:} nothing in questions (a) and (b) as stated. The exact order of the smallest ratio on discs of radius $K\lambda^{-1/2}$,
@@ -214,11 +209,13 @@ as a function of $K$, is not known: for large fixed $K$ and $\lambda\to\infty$ i
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/quasisymmetry-scale/AUDIT.md} (first and second pass) and \texttt{targets/local-asymmetry-sharp/AUDIT.md} (third
-pass; complete proofs in \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S7, and, for the counting step that gives the square in (F), in
+Audit records: \texttt{targets/quasisymmetry-scale/AUDIT.md} (items (A)--(E)) and \texttt{targets/local-asymmetry-sharp/AUDIT.md} (items (F)
+and (G); complete proofs in \texttt{targets/local-asymmetry-sharp/constructor\_A.md}, \S7, and, for the counting step that gives the square in (F), in
 \texttt{targets/local-asymmetry-sharp/audit\_hostile\_B.md}, \S4).\\
 Paper: \emph{Logarithmic sign asymmetry of spherical harmonics at the wavelength scale}, \texttt{paper/quasisymmetry-scale/main.pdf}
-(Curated by Paata Ivanisvili; version~2.1, 28~pp., final, passed two independent paper audits; it covers the first and second pass).\par}
+(Curated by Paata Ivanisvili; version~2.1, 28~pp., final, passed two independent paper audits; it covers items (A)--(E)).\\
+Paper on items (F) and (G): Curated by Paata Ivanisvili, \emph{The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces}
+(\texttt{paper/local-asymmetry-sharp/main.pdf}, version~1.2, 21~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{NPS} F.~Nazarov, L.~Polterovich, M.~Sodin, \emph{Sign and area in nodal geometry of Laplace eigenfunctions},

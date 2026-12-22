@@ -40,3 +40,9 @@ STATUS: idea only. To check: shear term, two portions of the path near the same 
 (B3) POWER (target 2): needs an explicit lower bound exp(-Y^C) for the first or second variation at every saddle with local cost Y. Second variation (exact, if V(+-inf) = 0, V' = e^{-2r} d/dr h(gamma), h = chi + i phi, w = (f'/f)'):
   D'' = 4 int e^{2r}|X|^{-2} [ V_phi V_chi' - V_phi^2 Im(w X^2)/|X|^2 ] dr;  average over h -> e^{it}h: -2 int e^{2r}|X|^{-2}|V|^2 d(arg(V X)).
   Good near a smooth extreme point of the path; open for clusters of zeros or slow turns there.
+
+## Check of (B2) (07:40 PT): NOT a proof as it stands
+- Correct and useful: global depth bound M = C (sqrt(N) Y)^{2/3} (NSV Thm 4.3) gives length <= sqrt(2 M T) << T / log N for every path up to time T. So routes at resolution N^{-C} cost << T per saddle; no parents are needed for the entropy.
+- Correct: with psi_j = P_{<=m_j}(f h_j), h_j bounded, and a cut-off circle that avoids deep visited points, the influence of saddle j on the path k is <= exp(-2t + small), t = time at which path k comes near s_j, and t >= c R / sqrt(Y) for separation R.
+- GAP: the sensitivity |Lambda_k| must exceed the influences exp(-cR/sqrt(Y)). "Almost sure + budget" gives a lower bound s only if P(sensitivity <= s in a cell) <= exp(-C Y r^2) with r the radius that determines Lambda_k up to s, i.e. r ~ sqrt(Y) log(1/s). A bound of the form s^c is not enough. So (B2) needs a DETERMINISTIC lower bound of the first or second variation, as (B3).
+- For FIXED points z_j in place of saddles the sensitivity is trivial (local translations are unitary, so they preserve the law, and they move the strands but not z_j). For saddles local translations move the saddle and the strand together. This is the exact place where saddles are harder than points.

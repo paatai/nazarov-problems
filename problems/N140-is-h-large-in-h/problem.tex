@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -27,7 +28,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: coefficient problems and plank-type arguments).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419; no arXiv version \cite{N97}. Part~5, ``Concluding remarks (written a year later)'', last sentence of the first paragraph.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: under the Bessel inequality (even with real coefficients only) and $\|\psi_j\|_{(H^\infty)^*}\ge\beta$, there is always $F\in H^\infty(\D)$ with $\|F\|_\infty<143\beta^{-4}$ and $|(F,\psi_j)_{H^2}|\ge a_j$ for all $j$, and $F$ can be taken in the disc algebra; second pass (verified): the exponent $4$ can be lowered to $2$, with $\|F\|_\infty\le27.09\beta^{-2}$, also in the disc algebra, so the best constant lies between $1.144\beta^{-1}$ and $27.09\beta^{-2}$; for the real-part form $|\operatorname{Re}(F,\psi_j)_{H^2}|\ge a_j$ the order $\beta^{-2}$ is exact; paper version~2 final --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes. If the Bessel inequality holds (real coefficients suffice) and $\|\psi_j\|_{(H^\infty)^*}\ge\beta$ for all $j$, then for all positive $a_j$ with $\sum_ja_j^2=1$ there is $F\in H^\infty(\D)$, even in the disc algebra, with $|(F,\psi_j)_{H^2}|\ge a_j$ for all $j$ and $\|F\|_\infty\le27.09\,\beta^{-2}$. So the best constant lies between $1.144\,\beta^{-1}$ and $27.09\,\beta^{-2}$ (between $1.144\,\beta^{-1}$ and $7.70\,\beta^{-2}$ by the paper). For the real-part form $|\operatorname{Re}(F,\psi_j)_{H^2}|\ge a_j$ the order $\beta^{-2}$ is exact; the order for the modulus is open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -49,9 +50,9 @@ for all $j$. Is it true that for every positive $(a_j)$ with $\sum_ja_j^2=1$ the
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{The real-variable analogue is solved} \cite{N97}: $L^\infty(T)$ (indeed $L^p(T)$, $2\le p\le\infty$) is large in $L^2(T)$ for every Bessel system with $\int|\psi_j|\ge\beta$ (resp.\ $\|\psi_j\|_q\ge\beta$), with $\|F\|_p\le5\beta^{-2}$, and $C(T)$ is large as well. The proof maximizes Bang's functional over random-sign sums $\sum_j\varepsilon_ja_j\psi_j$ and uses the metric projection of $L^2$ onto the ball $sB_{L^\infty}$, which is explicit (truncation).
-\item \textbf{Obstruction.} For $H^\infty(\D)\subset H^2(\D)$ there is no comparably explicit projection onto the ball, and the source records no partial result for $H^\infty$ (catalog assessment of \cite{N97}).
+\item \textbf{Obstruction.} For $H^\infty(\D)\subset H^2(\D)$ there is no comparably explicit projection onto the ball, and the source records no partial result for $H^\infty$.
 \item \textbf{Related question.} N139 asks the same for $U(\T)$; a weaker statement with a logarithmic loss is proved in \cite[Part~3]{N97}, and the answer is yes (see that sheet). No analogous partial result for $H^\infty$ is known to us. The verified result of this project answers the question for $H^\infty$ affirmatively (see the section \emph{Our progress}).
-\item \textbf{Most recent confirmation of openness.} No work on the coefficient problem in $H^\infty$ for general Bessel systems was found; Verreault's survey \cite{Ver} (\S5.3) discusses \cite{N97} without reporting progress (openness check of 6 December 2026).
+\item \textbf{Most recent confirmation of openness.} No work on the coefficient problem in $H^\infty$ for general Bessel systems was found; Verreault's survey \cite{Ver} (\S5.3) discusses \cite{N97} without reporting progress (search of 6 December 2026).
 \end{itemize}
 
 \section{Our progress}
@@ -83,7 +84,7 @@ $\|F\|_\infty\le\sqrt k\,\beta^{-1}$.
 \end{itemize}
 The proofs give (1)--(3) with $|\operatorname{Re}\langle F,\psi_j\rangle|$ in place of $|\langle F,\psi_j\rangle|$.
 
-\emph{Second pass.} Let $C_*^{\operatorname{Re}}(\beta)$ be the best constant in (1) when $|\operatorname{Re}\langle F,\psi_j\rangle|\ge a_j$ is
+\emph{A better power of $\beta$.} Let $C_*^{\operatorname{Re}}(\beta)$ be the best constant in (1) when $|\operatorname{Re}\langle F,\psi_j\rangle|\ge a_j$ is
 required; thus $C_*(\beta)\le C_*^{\operatorname{Re}}(\beta)$.
 \begin{itemize}
 \item[(6)] Under the hypotheses of (1), for every such family $(a_j)$ there is $F$ in the disc algebra with $\|F\|_\infty\le27.09\,\beta^{-2}$ and
@@ -122,9 +123,11 @@ proofs give the real-part form, an order better than $\beta^{-2}$ would need a d
 same passage (problem N139) also has a positive answer, by a different argument; see that sheet.
 \end{quote}
 
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
 Audit record: \texttt{targets/hinf-large/AUDIT.md}.\\
-Paper: \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, \texttt{paper/hinf-large/main.pdf} (Curated by Paata Ivanisvili; version~2, 22~pp., final, passed two independent paper audits).\par}
+Paper: \emph{On the largeness of $H^\infty$ in $H^2$: an answer to a question of Nazarov}, \texttt{paper/hinf-large/main.pdf} (Curated by Paata Ivanisvili; version~2.1, 22~pp., final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N97} F.~L.~Nazarov, \emph{The Bang solution of the coefficient problem}, Algebra i Analiz \textbf{9} (1997), no.~2, 272--287 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{9} (1998), no.~2, 407--419.
