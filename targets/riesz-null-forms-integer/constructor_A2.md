@@ -27,16 +27,17 @@ Constructor A. Tuesday 22 December 2026, 03:00 PT. New results after the freeze 
 > **Theorem 5 (propagation).** Let (s,d) be a pair with s = s₀ and d ≥ d₀, or with s ≥ s₀+1 (s real) and d−s ≥ d₀−s₀.
 > (i) If (s₀,d₀) is not positive, then (s,d) is not positive. (ii) If (s₀,d₀) has a strict dual certificate, then the rigidity statement of Theorem 4(ii) holds for (s,d).
 >
-> **Theorem 6.** The pairs of Table 3 have strict dual certificates. In particular no pair (s,d) with s ≥ 62 and d−s ≥ 36 is positive, and there is no sequence of positive pairs (s_k,d_k) with s_k → ∞ and d_k−s_k → ∞.
+> **Theorem 6.** The pairs of Table 3 have strict dual certificates. In particular no pair (s,d) with s ≥ 62 and d−s ≥ 36, and no pair with s ≥ 32 and d−s ≥ 60, is positive, and there is no sequence of positive pairs (s_k,d_k) with s_k → ∞ and d_k−s_k → ∞.
 
 **Table 3** (strict dual certificates, verified exactly)
 
 | s₀ | d₀ | d₀−s₀ | number of coefficients | not positive (Theorem 5) |
 |---|---|---|---|---|
+| 31 | 91 | 60 | 48 | s ≥ 32, d−s ≥ 60 |
 | 61 | 97 | 36 | 27 | s ≥ 62, d−s ≥ 36 |
-| 101 | 202 | 101 | 7 | (contained in the first row; the simplest certificate, printed in Section 5) |
+| 101 | 202 | 101 | 7 | (contained in the second row; the simplest certificate, printed in Section 5) |
 
-**What is known now about the set 𝒟 of positive pairs.** 𝒟 is a down-set in the coordinates (s, d−s) (with steps ≥ 1 in s, Theorem 3 of [A]). It contains all pairs with s ≤ 13, or d ≤ 50, or d−s ≤ 3, and the rectangles of Table 2 of [A]; it contains no pair with s ≥ 62 and d−s ≥ 36. So the method gives results for all pairs in which one of the numbers s, d−s is small, and for bounded d; it cannot give them when both are large.
+**What is known now about the set 𝒟 of positive pairs.** 𝒟 is a down-set in the coordinates (s, d−s) (with steps ≥ 1 in s, Theorem 3 of [A]). It contains all pairs with s ≤ 13, or d ≤ 50, or d−s ≤ 3, and the rectangles of Table 2 of [A]; it contains no pair with s ≥ 62 and d−s ≥ 36, and none with s ≥ 32 and d−s ≥ 60. So the method gives results for all pairs in which one of the numbers s, d−s is small, and for bounded d; it cannot give them when both are large.
 
 ---
 
@@ -112,7 +113,7 @@ The output is `code_A2/verify_dual.out`.
  (d) By the proof of Theorem 4(ii) (before the dual certificate is used), there are positive measures ν_l on ℝ with ∬B_0ρρ = Σ_{l,m}(|S^{d−1}|/N(l))∫|ρ̂_{lm}(τ)|²dν_l(τ), ρ̂_{lm}(τ) = ∫|y|^{−s−iτ}Y_{lm}(y/|y|)ρ(y)dy, for ρ ∈ C_c^∞(ℝ^d∖{0}), hence also for bounded ρ with compact support in ℝ^d∖{0}. Apply this to ρ = f g_0 1_{1/N<|t|<N} and keep only the spherical harmonic Y_{lm} = c h(y)/|Y|^l (h is harmonic on ℝ^d). As N → ∞, by Fatou's lemma and (c), ∫|γ_l(τ)|²|∫_0^∞φ(r)r^{d₀−1−s₀−iτ}dr|²dν_l(τ) = 0 with γ_l(τ) ≠ 0 as in Lemma 3.4 of [A].
   If l ≠ 1, this holds for all φ, so ν_l = 0. If l = 1, it holds for all φ with ∫φ(r)r^{d₀−1−s₀}dr = 0, so ν_1 is supported in {0}. As in the proof of Theorem 4(ii) it follows that B = mT and m = c_B. ∎
 
-**4.4. Proof of Theorem 6.** (4.4) for the pairs of Table 3 is verified by the program. Apply Theorem 4(i), or Theorem 5(i). A sequence of pairs with s_k → ∞, d_k−s_k → ∞ has members with s_k ≥ 62, d_k−s_k ≥ 36. ∎
+**4.4. Proof of Theorem 6.** (4.4) for the pairs of Table 3 is verified by the program. Apply Theorem 4(i), or Theorem 5(i). A sequence of pairs with s_k → ∞, d_k−s_k → ∞ has members with s_k ≥ 62, d_k−s_k ≥ 36. (The row (31,91) was added at 03:00 PT.) ∎
 
 ---
 
@@ -133,7 +134,7 @@ P has degree 6, and the verification needs 9 boxes.
 1. *Formula of Lemma 1* [numerical]: direct two-dimensional quadrature of the monomials for (d,δ) = (9,4.7), (12,6.5), l = 0,1,2, τ = 0, 0.7, 2.3 agrees with the Gamma-function formula (relative error 10⁻¹⁴ to 3·10⁻⁶; the larger ones for an exponent close to δ/2, where the integrand decays slowly).
 2. *Identities (3.1), (3.2)* [numerical]: for the kernel of [I] and for the form of order 5 of [A, Prop. 4.1] (c_B = 8) and test functions with three different exponents, (s,d) = (5,9), (5,12): Σ_lN(l)∫b̂_lψ̂_ldτ and 2π|S|c_Bψ̂_1(0) agree up to the truncation error (relative 5·10⁻⁶ to 7·10⁻⁴ with cut-offs l < 1500 and |τ| ≤ 800 or 1500; with smaller cut-offs the difference is larger, and it decreases as expected). This tests the symmetrization, the multipliers of B, and Lemma 1 at the same time.
 3. *Consistency with [A]:* at the positive pairs (15,56), (21,53), (37,53) linear programming on a grid finds no dual certificate of the form 4.1, and at (21,93), where it finds one, linear programming finds no positive form of the type K = 0 of [A] [numerical]. The polynomial P and the direct sum of Gamma functions (2.1) agree to 50 digits at test points for the certificates of Table 3 [numerical].
-4. *What the numerics suggest beyond Theorem 6* [numerical, linear programming on grids]: dual certificates of the form 4.1 exist also for (31,91), (25,97), (21,121), (41,89), and for d−s = 28, 30 at s = 10001; none was found at (21,81), (41,77), (201,225). Exact certificates for further pairs can be added with more computing time.
+4. *What the numerics suggest beyond Theorem 6* [numerical, linear programming on grids]: dual certificates of the form 4.1 exist also for (25,97), (21,121), (41,89), and for d−s = 28, 30 at s = 10001; none was found at (21,81), (41,77), (201,225). Exact certificates for further pairs can be added with more computing time.
 
 ---
 
@@ -160,7 +161,7 @@ P has degree 6, and the verification needs 9 boxes.
 Common to N037, N041, N045, N046, N050, N056:
 
 ```latex
-\smallskip\noindent\emph{Limits of the method.} For large $s$ and large codimension the approach cannot work: if $s\ge62$ and $d-s\ge36$, then the only
+\smallskip\noindent\emph{Limits of the method.} For large $s$ and large codimension the approach cannot work: if $s\ge62$ and $d-s\ge36$, or $s\ge32$ and $d-s\ge60$, then the only
 decomposition $p_s(x,y,z)=B_x(y,z)+B_y(x,z)+B_z(x,y)$ with kernels $B_x$ that are homogeneous, invariant under rotations about $x$, positive semi-definite and of size at most
 $C(|x-y||x-z||y-z|)^{-s}\max(|x-y|,|x-z|,|y-z|)^{s}$ is the trivial one, $B_x(y,z)=K(x-y)\cdot K(x-z)$. This follows from a symmetric function $\Phi$ of the triangle that is
 positive definite in $(y,z)$ for each vertex $x$ and orthogonal to $p_s$; it was found by linear programming and verified in exact arithmetic. For these pairs the problem is open.

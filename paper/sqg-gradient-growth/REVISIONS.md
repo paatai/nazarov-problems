@@ -44,7 +44,7 @@ Reason: the inviscid blow-up problem N169 is solved in the literature; see `cata
 
 md5: `main.tex` c298a207fe5145f01176eb02fbdff34a, `main.pdf` 2edb35d5b32502779cff7c0ab7ba9a42. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
 
-## Version 2 (02:10 PT, 22 December 2026): new main theorem, new text; draft, before the paper audits
+## Version 2 (02:10 PT, 22 December 2026): new main theorem, new text
 
 Reason: the lower bound c(M/log M)^{1/2} for G on the torus and on the plane, verified in `targets/sqg-gradient-growth-2` (see `AUDIT.md` there). The paper is written anew; title and question are unchanged.
 New md5: `main.tex` c0fbe144fc208141b42b19e5fcb8d285, `main.pdf` 6d443a9141cb91d5ea0676576370fc8c, 11 pages.
@@ -77,3 +77,20 @@ Line numbers of `main.tex`, version 1.1.
 
 ### References
 Added: Dabkowski–Kiselev–Silvestre–Vicol, Miao–Xue, Nadirashvili. Removed, because the text that used them is gone: Caffarelli–Vasseur, Constantin–Lai–Sharma–Tseng–Wu, Constantin–Majda–Tabak, Córdoba (1998), Córdoba–Martínez-Zoroa, Kiselev–Nazarov (2010), Wu (1997, 2002), the sheet N169. Kept: the preprint of Silvestre, now only in the survey of known results.
+
+## Version 2, final (03:00 PT, 22 December 2026): fixes of paper audits 3 and 4
+Before: `main.tex` md5 c0fbe144fc208141b42b19e5fcb8d285. After: `main.tex` 077bc4faf5dbc00844b0e69fe63b63f2, `main.pdf` 45e154a8dbbdcb0b66e6dd28ef914bf9, 11 pages. No statement, proof or number changed.
+
+| Finding | Answer | New text |
+|---|---|---|
+| Audit 3, M1: the size of the datum in the construction of Guo and Luo comes from their (3.5), (3.6), which are not named (Section 1.3) | applied; checked in the source | "then (3.5) and (3.6) at the time 0, (3.27) and (3.28) with q = ∞, and (4.12) in [GL] show that also …" |
+| Audit 3, M2: the entry [Sil] does not mention the automated assistance that its author discloses | applied | "preliminary version of 14 December 2026, … (not refereed; automated assistance disclosed by the author)" |
+| Audit 4, 1: "a winding identity without boundary terms" was listed as our addition; in the application in [DEJ, v3] the boundary term of Theorem A.8 vanishes as well (Section 1.3) | applied; checked in the source (the stream function is zero on the boundary there) | "We also use the winding identity [DEJ, v3, Theorem A.8] in a form for the strip itself, without a change of variables (Lemma 3.3)" |
+| Audit 4, 2: Remark 4.3 of Jeong and Kim is stated for the torus; the plane is in their Remark 1.1 (Section 1.3) | applied; checked in the source | "for the torus [JK, Remark 4.3], which can be replaced by the plane [JK, Remark 1.1]" |
+| Audit 4, 3: the winding angle in Lemma 3.3 is counted clockwise (Section 1.4) | applied | "counted clockwise and integrated over …" |
+| Audit 4, 4: the letter a is used for the mean value and for the approximate solution (Section 4) | applied | the mean value is called b |
+| Audit 4, 5: the transport term in (5.3) vanishes only because ∇|∇θ₀|² = 0 at the point (proof of Theorem 3(b)) | applied | "… and ∇|∇θ₀|²(x̄) = 0, (5.3) gives" |
+| Audit 3, optional: a sentence on the rate that the construction of Guo and Luo would give | not used: the auditor did not track all constants | – |
+| Audit 4, optional: G_𝕋(M) = G_ℝ(M) for every M | not used: it needs a second check | – |
+
+The same correction of credit (audit 4, 1) was made on the sheet N165.

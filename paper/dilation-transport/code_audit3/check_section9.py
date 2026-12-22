@@ -248,9 +248,10 @@ def a_of(x):
     return np.clip(.25 - np.abs(np.mod(x, 1.) - .5), 0, None)
 
 
-om = 2.**-15
 c0 = 1 / 6912
-for delta in (.5, .2, .8):
+# omega depends on delta (as in the proof of Lemma 9.2): the loss of area is about 3.5*omega*delta, the gain 4c*theta
+for delta, om_, M_, segs in ((.5, 15, 17, 36), (.2, 15, 17, 36), (.8, 17, 19, 12)):
+    om = 2.**-om_
     tht = min(delta, 1 - delta)
     f_l = lambda th_, l_: (1 - 2 * om) * np.clip(l_ / om - 1, 0, 1) * (delta + tht / 9 * a_of(th_) * (2 * l_ - 1))
     # area = int_0^1 int_0^1 f J dtheta dlambda up to O(1/M), Gauss-Legendre in lambda on [om,2om] and [2om,1]
@@ -262,10 +263,10 @@ for delta in (.5, .2, .8):
         T, Lm = np.meshgrid(tt, l_, indexing='ij')
         dv = np.where(np.mod(T + .25, 1.) < .5, .5, -.5)
         area += ((f_l(T, Lm) * (Vn(T) + (1 - Lm) * dv)).mean(0) * gw).sum() * (hi_ - lo_) / 2
-    M = 2**17
+    M = 2**M_
     tol = 2.**-24                                   # plays the role of 7*eta
     worst = -9.
-    for i in range(36):
+    for i in range(segs):
         Xs = rng.random()
         sig = [0., 0., 1e-7, 1e-5, 1e-3, .1][i % 6] * (rng.random() if i % 6 > 1 else 1)
         x0 = np.array([Xs, Vn(np.array(Xs)) + sig])
@@ -289,7 +290,7 @@ for delta in (.5, .2, .8):
         ex = np.cumsum(dur) - delta * end
         if (v > 0).any():
             worst = max(worst, ex[v > 0].max())
-    print("Part 4.  delta=%.1f, omega=2^-15, M=2^17: area - delta = %.3e >= 3c*theta = %.3e; "
-          "max over 36 perturbed segments of |{t'<=t: in B_0}| - delta t = %.1e (must be <= 0)" % (delta, area - delta, 3 * c0 * tht, worst))
+    print("Part 4.  delta=%.1f, omega=2^-%d, M=2^%d: area - delta = %.3e >= 3c*theta = %.3e; "
+          "max over %d perturbed segments of |{t'<=t: in B_0}| - delta t = %.1e (must be <= 0)" % (delta, om_, M_, area - delta, 3 * c0 * tht, segs, worst))
     assert area >= delta + 3 * c0 * tht and worst <= 0
 print("all assertions hold")

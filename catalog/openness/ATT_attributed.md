@@ -107,7 +107,7 @@ Changes relative to `ATTRIBUTED_INDEX.md` (12 solved, 4 partial, 9 open, 1 claim
     - Leaves updated in this phase hold $\ge v$ and the rest hold $0$; with probability bounded below, both groups have linear size.
     - For $\varepsilon=n^{-1/2}/4<v$, consensus requires a coupon-collector sweep of one group, so $\mathbb E\tau_3(\varepsilon)\ge cn\log n$.
     - The ratio is $\ge c\log n$, so no absolute $C$ exists. The fixed-$\varepsilon$, fixed-$(p_1,p_2)$ and worst-profile versions are untouched.
-  - The boundary question in the same section (P142-Q2) is PARTIALLY SOLVED in G (Gan–Peres–Zuo, up to a $\log n$ factor).
+  - The boundary question in the same section (P142-Q2) is SOLVED (preprint) since 2026-12-22 (Z. He; see its block in G). Before: PARTIALLY SOLVED (Gan–Peres–Zuo, up to a $\log n$ factor).
 - Most recent confirmation of openness: Gan–Peres–Zuo, arXiv:2512.05424 v2 (3 Nov 2026), Question 6.1: "Is it true that for every $1<p_1<p_2$, there exists a constant $C=C_{p_1,p_2}$ such that $T_{p_2}(G,B,\varepsilon)\le CT_{p_1}(G,B,\varepsilon)$…". Gan (Sep 2026) calls his result only a "partial answer".
 - Best known results now: worst-profile comparison $\mathsf T_p\le C_p\log(en/\varepsilon)\mathsf T_2$ for $p\ge2$; worst-case exponents $\beta_p$ non-increasing in $p$. Nothing per instance.
 - Searches done (2026-12-06):

@@ -9,3 +9,8 @@
    random sum 1 -0.9621
    random sum 2 -0.9659
    random sum 3 -0.5861
+   random sum 4 -0.6283
+
+real	2m5.759s
+user	0m21.687s
+sys	0m5.281s

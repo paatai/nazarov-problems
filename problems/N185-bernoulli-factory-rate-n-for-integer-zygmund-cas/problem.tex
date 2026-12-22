@@ -80,8 +80,9 @@ Consequently there is a Bernoulli factory for $f$ with $\P_p(N>n)\le C''\Delta_n
 \item \textbf{Non-integer $\alpha$ (solved in the source).} \cite[Theorem~8]{HNP}: for $\alpha>0$, $\alpha\notin\N$, and $f:[0,1]\to(0,1)$, one has $f\in C^\alpha[0,1]$ if and only if $f$ can be simulated at the rate $(\Delta_n(x))^\alpha$ on $[0,1]$. The sufficiency proof (Sections~4--5 of \cite{HNP}) uses Lorentz-type operators $Q_{n,r}$ built on Taylor expansions of order $r=\lceil\alpha\rceil-1$, and the paper explicitly restricts to $\alpha\notin\N$ there.
 \item \textbf{Necessity in the integer case (proved in the source).} \cite[Theorem~13]{HNP}: if $f:[0,1]\to(0,1)$ admits $g_n,h_n$ with (i), (ii$'$), (iii), (iv) and $h_n-g_n=O(\Delta_n^{r+1})$ uniformly, then $f^{(r)}$ is in the Zygmund class, i.e.\ $f\in C^{(r+1)*}[0,1]$; only the approximation from below is used. The authors note that in their necessity argument the strict inequality $\alpha<r+1$ is used only once, and at $\alpha=r+1$ one loses a factor $\approx\log(1/|x-y|)$, which is why the Zygmund class appears.
 \item \textbf{Uniform-in-$p$ version (unrefereed preprint).} J.~Taylor \cite{Tay} proves: for continuous $f:[0,1]\to(0,1)$ and every $q>0$, some factory has $\sup_p\P_p(N>n)=O(n^{-q})$ if and only if $E_k(f)=O(k^{-2q})$, where $E_k(f)$ is the error of best uniform approximation by polynomials of degree $\le k$; an oblivious factory attains the bound, and the result extends to dice enterprises on simplices. Since $f^{(r)}$ Zygmund implies $E_k(f)=O(k^{-(r+1)})$, this gives the integer case with the \emph{uniform} envelope $\sup_p\P_p(N>n)=O(n^{-\alpha/2})$. This equals $\Delta_n(p)^\alpha$ only for $p$ away from the endpoints; the HNP envelope demands $O(n^{-\alpha})$ at $p\in\{0,1\}$. Taylor himself says that the HNP envelope ``requires faster decay near the endpoints than a uniform power-tail bound''. He also counts only tosses of the input coin, not fair-coin flips.
+\item \textbf{A later manuscript with the same theorem.} Z.~He \cite[Theorem~1]{He} (10~December 2026, unrefereed) states Conjecture~34 for every integer order: if $\alpha\ge1$ is an integer, $f\in{C^\alpha}^*[0,1]$ and $0<f<1$, then there is a factory with $\P_x(N>n)\le C_f\Delta_n(x)^\alpha$ for all $x\in[0,1]$ and $n\ge1$. This is four days later than the proof reported below (6~December 2026). The construction is a different one: it starts from known signed polynomial approximations and controls the Bernstein coefficients of their differences. We did not check it.
 \item \textbf{Most recent confirmation of openness.} J.~Koskela, T.~Karvonen, K.~\L{}atuszy\'nski, D.~Span\`o \cite{KKLS} (arXiv v2, 1 Sep 2026): ``As discussed in [HNP11, Section 7], the natural extension of Theorem~1 to integer $\rho$ should involve generalised Lipschitz spaces \ldots, rather than the more familiar spaces $C^\rho[0,1]$.''
-\item \textbf{What remains open.} Sufficiency with the boundary-adapted envelope: for $\alpha=r+1\in\N$ and $f\in C^{\alpha*}[0,1]$ with values in $[\delta,1-\delta]$, construct consistent Bernstein-positive approximants with $h_n-g_n\le C\Delta_n^{r+1}$ on all of $[0,1]$. The Lorentz-operator/Taylor step of \cite{HNP} fails at integer smoothness, and a replacement must keep both Bernstein positivity and the endpoint accuracy $\Delta_n^{r+1}$.
+\item \textbf{What was open before the work below.} Sufficiency with the boundary-adapted envelope: for $\alpha=r+1\in\N$ and $f\in C^{\alpha*}[0,1]$ with values in $[\delta,1-\delta]$, construct consistent Bernstein-positive approximants with $h_n-g_n\le C\Delta_n^{r+1}$ on all of $[0,1]$. The Lorentz-operator/Taylor step of \cite{HNP} fails at integer smoothness, and a replacement must keep both Bernstein positivity and the endpoint accuracy $\Delta_n^{r+1}$.
 \end{itemize}
 
 \section{Our progress}
@@ -109,7 +110,7 @@ $n\ge1$ and $p\in[0,1]$.
 the existence of such $g_n,h_n$ with $h_n-g_n=O(\Delta_n^\alpha)$ uniformly on $[0,1]$, and simulability at the rate $\Delta_n^\alpha$ with a
 $p$-coin and a fair coin are equivalent.
 
-\noindent\emph{Open:} nothing remains of Conjecture~34 in this reading. The constants of the proof are explicit but far from optimal
+\noindent\emph{What remains open:} nothing of Conjecture~34 in this reading. The constants of the proof are explicit but far from optimal
 (Remark~8.2 of the paper).
 \end{quote}
 Mechanism: at integer smoothness the classical obstruction is a logarithm. The $(r+1)$-st Taylor coefficient of $f$ at the scale $\Delta$ is
@@ -121,7 +122,9 @@ is exact on polynomials of degree at most $r+1$. The families $g_n=f_n-D\,B_n\va
 $\varphi_n$ of \cite{HNP}, are consistent along dyadic degrees; the filling lemma of \cite{HNP} (Lemma~9 there) and a rounding step to
 (ii$'$) give all degrees. Between consecutive degrees consistency fails with any fixed multiple $D$ of the barrier (Remark~7.4).
 
-Audit record: \texttt{targets/bernoulli-factory/AUDIT.md}.\\
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip\noindent Audit record: \texttt{targets/bernoulli-factory/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres}
 (\texttt{paper/bernoulli-factory/main.pdf}, 14~pp.; paper final, passed two independent paper audits).
 
@@ -130,6 +133,7 @@ Paper: Curated by Paata Ivanisvili, \emph{New coins from old at integer smoothne
 \bibitem{NP} S.~Nacu, Y.~Peres, \emph{Fast simulation of new coins from old}, Ann.\ Appl.\ Probab.\ \textbf{15} (2005), no.~1A, 93--115; arXiv:math/0309222.
 \bibitem{DL} R.~A.~DeVore, G.~G.~Lorentz, \emph{Constructive Approximation}, Grundlehren Math.\ Wiss.\ 303, Springer, Berlin, 1993.
 \bibitem{Tay} J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, arXiv:2610.38964 (28 Oct 2026), unrefereed preprint.
+\bibitem{He} Z.~He, \emph{Integer-Zygmund Bernoulli factories with the full endpoint rate}, unrefereed manuscript, version~1.0, 10~December 2026, 8~pp., DOI 10.5281/zenodo.25034628 (the record has been removed from the repository; text at \url{https://worldresearchstate.com/research/papers/WRS-P005917/v/1/}).
 \bibitem{KKLS} J.~Koskela, T.~Karvonen, K.~\L{}atuszy\'nski, D.~Span\`o, \emph{A debiased Bernoulli factory and unbiased estimation of a probability}, arXiv:2510.01941, v2 (1 Sep 2026).
 \end{thebibliography}
 \end{document}

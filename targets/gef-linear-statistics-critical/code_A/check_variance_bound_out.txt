@@ -1,0 +1,3 @@
+effective sample size: 2139
+f = int w psi_eps:  Var = 0.0507   E<Hess^-1 grad,grad> = 0.0613   zero-count bound = 0.2650
+f = log(1+N):       Var = 0.0943   E|dbar f|^2 = 0.1347   (<= 1)

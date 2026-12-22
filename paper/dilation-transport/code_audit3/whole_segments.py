@@ -5,6 +5,9 @@ Part 1  An explicit example with two gaps: uniform measure on (0,1), delta = 1/2
 Part 2  The construction of the proposition in optional_1.diff for the uniform measure, exact rational arithmetic:
         mu(C) = s and mu(A) <= max(s,1-delta) + 5 eps', and (H_T) holds at every point of C.
 Part 3  The same construction for other densities (floating point).
+Part 4  One gap: K=(-c_kappa,0), mu = reflection of nu_kappa (distribution function (1+kappa x)^{1/kappa}), C=[x_0,0),
+        mu(C)=1-m, kappa<1.  With ell(t)=(1-t^kappa)/kappa and e(t)=((1+(1-m)t)^kappa-1)/kappa the supremum of mu(B)/m under
+        (H_T) is delta + int_0^1 min{(1-delta) ell, delta e} (1-kappa) t^{-kappa} dt, while (1-phi(1-m))/m -> delta.
 Run: python3 whole_segments.py"""
 from fractions import Fraction as Q
 from math import exp, log, sqrt, ceil, cos
@@ -163,4 +166,41 @@ for s, delta in ((.7, .5), (.4, .5)):
         print("  s=%.1f delta=%.1f %-26s n=%6d: mu(A) = %.4f (max(s,1-delta) = %.1f, phi_1 = %.3f, phi_0 = %.3f); max of |B n [x,T(x)]|/|T(x)-x| = %.4f <= %.1f"
               % (s, delta, name, n, 1 - beta1 / n * len(bj), max(s, 1 - delta), delta * s + 1 - delta, s**delta, r, delta))
         assert r <= delta
+print("Part 4.  One gap, reflection of nu_kappa, C=[x_0,0), mu(C)=1-m")
+for kap in (.9, .5, .2, 0., -.5, -1., -3.):
+    for delta in (.1, .5, .9):
+        ell = (lambda t: -np.log(t)) if kap == 0 else (lambda t: (1 - t**kap) / kap)
+        phi = (lambda u: u**delta) if kap == 0 else (lambda u: (delta * u**kap + 1 - delta)**(1 / kap))
+        m = .5
+        while True:                                       # the first m = 2^-i for which the supremum beats 1-phi(1-m)
+            e = (lambda t: np.log(1 + (1 - m) * t)) if kap == 0 else (lambda t: ((1 + (1 - m) * t)**kap - 1) / kap)
+            z = (np.arange(200000) + .5) / 200000         # t = z^a makes the integrand bounded
+            a = 1. if kap <= 0 else 1 / (1 - kap)
+            t = z**a
+            sup = delta + (np.minimum((1 - delta) * ell(t), delta * e(t)) * (1 - kap) * t**(-kap) * a * z**(a - 1)).mean()
+            if m * sup > 1.02 * (1 - phi(1 - m)):
+                break
+            m /= 2
+        # an explicit comb, as in Section 7.2 of the paper; lengths in the unit m^kappa, y = distance from x_0
+        tinv = (lambda y: np.exp(-y)) if kap == 0 else (lambda y: np.maximum(1 - kap * y, 0)**(1 / kap))
+        h = lambda y: y + e(tinv(y))
+        t1 = 1e-3 if kap <= 0 else 0.                    # for kappa<=0 the comb stops at the mass coordinate t1
+        Y = 1 / kap if kap > 0 else float(ell(np.array(t1)))
+        lo, hi = 0., Y
+        for _ in range(200):
+            c = (lo + hi) / 2
+            lo, hi = (c, hi) if delta * h(np.array(c)) > c else (lo, c)
+        y0 = lo
+        n = 200000
+        g = t1 + (tinv(np.array(y0)) - t1) * (1 - np.arange(n) / n)**(3 if kap <= 0 else 1)   # points c_j, by their mass coordinate
+        c = ell(g)
+        r = np.maximum(delta * np.diff(h(c)), 0)
+        assert (r <= np.diff(c) + 1e-12).all()
+        massB = (1 - tinv(np.array(y0))) + (tinv(c[1:] - r) - tinv(c[1:])).sum()
+        N1 = y0 + np.cumsum(r)                            # |B' n (0,c_j]|, j>=1; at c_j - r_j the value is N1 - r
+        yy = np.linspace(0, y0, 1000)
+        slack = min((delta - N1 / h(c[1:])).min(), (delta - (N1 - r) / h(c[1:] - r)).min(), (delta - yy / h(yy)).min())
+        print("  kappa=%4.1f delta=%.1f: m=%.5f, sup mu(B)/m = %.4f, comb %.4f, (1-phi(1-m))/m = %.4f; min of delta - N/h = %.1e"
+              % (kap, delta, m, sup, massB, (1 - phi(1 - m)) / m, slack))
+        assert massB * m > 1 - phi(1 - m) and slack > -1e-9 and massB <= sup + 1e-4
 print("all assertions hold")
