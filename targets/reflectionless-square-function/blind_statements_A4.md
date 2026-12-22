@@ -33,7 +33,7 @@ If (P1) holds, then M_l(0) = 0 for every even l.
 
 **Corollary A4.4.** Let 𝒦 = 𝒦_1+𝒦_2, where 𝒦_1 is a symmetric Borel function on R^d×R^d that satisfies (S) in place of 𝒦 and ∬𝒦_1(y,z)ρ(y)ρ(z)dydz >= 0 for all real ρ in C_c^∞(R^d), and 𝒦_2 >= 0; (S) is not assumed for 𝒦_2. Then 𝒦_1 = 𝒦_2 = 0 almost everywhere, and W' = 0.
 
-**Theorem A4.5.** Suppose that σ_1 < 2, that ∬_{R^d×R^d}|𝒦(y,z)||y∧z|^{-θ}dydz < ∞ for all θ in a non-empty open interval I in (d-σ_2,d-σ_1), and that I contains some θ > d-2. If 𝒬_0(ρ) >= 0 for all ρ in C_c^∞(R^d) with ρ >= 0, then W' = 0, and 𝒦 = 0 almost everywhere.
+**Theorem A4.5.** Suppose that ∬_{R^d×R^d}|𝒦(y,z)||y∧z|^{-θ}dydz < ∞ for all θ in a non-empty open interval I in (d-σ_2,d-σ_1), and that I contains some θ > d-2 (so σ_1 < 2). If 𝒬_0(ρ) >= 0 for all ρ in C_c^∞(R^d) with ρ >= 0, then W' = 0, and 𝒦 = 0 almost everywhere.
 
 ## 3. Not claimed
 

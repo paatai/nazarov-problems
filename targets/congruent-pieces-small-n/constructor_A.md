@@ -624,3 +624,14 @@ non-convex or disconnected pieces, in particular whether $7\in S$.
 ```
 
 Bibliography entries to add: none (Beeson and He are already on the sheet); for the tool: R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed., Cambridge University Press 2014, Theorem 7.2.1 (Minkowski's inequality with the equality case; for the plane).
+
+## Errata after the audit (22 December 2026, 11:46 PT; added by the recorder, the text above is unchanged)
+
+Audited version: md5 c4c5ce80d097a78f03227f585fcfa7e2. No statement and no step of a proof changes; all points are credits or wording. Sources: `audit_hostile_A.md`, Section 6 (R1–R4, O1, O2), and for E5 the first audit of the paper `paper/congruent-convex-pieces` (issue M1), compared with the source by the recorder.
+
+- **E1 (Section 11; R1).** The author of question 3922559 on Mathematics Stack Exchange (RavenclawPrefect, November 2020) had noted that convex pieces are polygons, and had proved that no triangle is a union of five convex pentagons with disjoint interiors.
+- **E2 (Section 11; R2).** Z. He, *No equilateral triangle splits into five congruent convex pieces*, 10 December 2026, unrefereed, is now paper WRS-P006018, version 1, in the series World Research State; the Zenodo record (DOI 10.5281/zenodo.25035492) was removed. He settles the complete case n = 5: quadrilaterals by an enumeration, triangles by Theorem 3 of Beeson–Roşu, more sides by the answer of 2020.
+- **E3 (Section 13; R3).** The sentence "every nontrivial integer relation between the side lengths has more than p terms, or that all signs are equal" is not exact: for θ = 30 a relation with exactly p terms is excluded separately (6.3), and case (P2) uses another estimate (8.3). The text in Section 13 is replaced by the one on the sheet N230.
+- **E4 (Sections 2, 13; R4).** For triangular pieces with an angle 60 and values ±1 the identity (2.3) is the "coloring equation" of Beeson (arXiv:1812.07014v4, Theorem 1); his proof is the same argument in this case.
+- **E5 (Sections 2, 11).** The sum of χ(direction)·length over the sides of a polygon, for a multiplicative function χ with χ(−1) = −1, and its additivity for dissections are in M. Laczkovich, *Tilings of convex polygons with congruent triangles*, Discrete Comput. Geom. 48 (2012), 330–372, Section 4, formula (14), where they are used for triangular pieces. So the identity (2.2) for the multipliers of Example A is not new as a tool. The words "homomorphisms of the group of directions as invariants of tilings are classical (Dehn, Hadwiger, Conway–Lagarias)" in Section 11 do not say this clearly enough. New are the use for quadrilaterals and the multipliers that do not come from a homomorphism (6.2).
+- **E6 (optional; O1, O2).** Claims 1–3 hold for arbitrary convex pieces, since these are polygons. Section 5 uses no result of Beeson.

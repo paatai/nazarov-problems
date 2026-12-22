@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-"""Tests of Lemma P of audit_hostile_A.md (all head terms of one scale are removed at once):
+"""Tests of Lemma 8.2 of audit_hostile_A.md (all head terms of one scale are removed at once):
    B in [eta X, X], d=#B, max A <= X, psi=exp(l(H[chi_F]-nu))  ==>  cost_psi(A u B) <= 2 (e(5+2l/d)/eta)^d cost_psi(A).
 Also tested: the explicit competitor v' = truncation of psi^{-1} P(theta)(psi v), P(x)=prod_{b in B}(1-x/b), satisfies all the conditions."""
 import random, sys

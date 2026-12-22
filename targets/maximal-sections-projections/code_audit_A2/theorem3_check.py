@@ -19,14 +19,10 @@ def meridian(B):
 
 
 if __name__ == "__main__":
-    pb = b.Problem(3, 0.42, 0.82, 0.08, 0.40); pb.var_forms(); eps = 0.01
-    from global_solution import solve
-    s = solve(3, 0.97); dh = np.polynomial.chebyshev.chebder(s["c"]); Yc = np.minimum(b.Yg, np.sqrt(s["X"]) * 0.995)
-    dg = (s["A"] / Yc + 2 * Yc * (2 / s["X"]) * np.polynomial.chebyshev.chebval(2 * Yc ** 2 / s["X"] - 1, dh)) * pb.beta; use = b.Yg.ravel() < 0.87
-    c = np.linalg.lstsq(pb.Bs.reshape(-1, pb.Bs.shape[-1])[use], dg.ravel()[use], rcond=1e-4)[0]; c, _ = pb.second_order(c)
-    for _ in range(4):                                               # exact equation, Jacobian of the limit, truncated
+    pb = b.Problem(3, 0.42, 0.82, 0.004, 0.03); pb.var_forms(); eps = 0.01; c, _ = pb.second_order()
+    for _ in range(5):                                               # exact equation; Jacobian of the limit
         B = b.Body(pb, eps, c); r = np.array([(pb.kap1 - B.M(S * S)) / (pb.gam * eps ** 2) for S in pb.Sc]) - 1
-        c = c - np.linalg.lstsq(pb.J, r, rcond=1e-6)[0]
+        c[1:] -= np.linalg.lstsq(pb.J, r, rcond=1e-12)[0]
     B = b.Body(pb, eps, c); R2, zb, zt = meridian(B); print(f"residual of the exact equation for the body used: {np.abs(r).max():.1e}")
     rng = np.random.default_rng(5); e = np.array([0, 0, 0, 1.0]); t, wt = np.polynomial.legendre.leggauss(400)
 

@@ -1,8 +1,8 @@
 # Curated by Paata Ivanisvili
-"""The chain used in Theorem J of audit_hostile_A.md: a near block [1,L], blocks of arbitrary structure inside one scale (step of Lemma P, no gap condition)
+"""The chain used in Theorem J of audit_hostile_A.md: a near block [1,L], blocks of arbitrary structure inside one scale (step of Lemma 8.2, no gap condition)
 and short clusters with x_j - max(previous) - 1 >= x_{j-r} (first bound of Lemma 2.4 and Lemma 2.3), in any order, delta=psi:
    cost(K') <= cost([1,L]) prod_P 2(e(5+2l/d_i)/eta_i)^{d_i} prod_{last min(m,r) short} D([x,x+w])^{1/2},
-and the summed form (P'): prod_P 2(e(5+2l/d_i)/eta)^{d_i} <= (8/(th eta))^n prod (n/d_i)^{d_i} rho^{-th}, th<=1/8, eta=min eta_i."""
+and the summed form (8.1): prod_P 2(e(5+2l/d_i)/eta)^{d_i} <= (8/(th eta))^n prod (n/d_i)^{d_i} rho^{-th}, th<=1/8, eta=min eta_i."""
 import random, sys
 import mpmath as mp
 mp.mp.dps = 50

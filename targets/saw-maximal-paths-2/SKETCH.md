@@ -149,3 +149,14 @@ p = p_c: not covered (closed *-clusters are critical).
 Key points: J = minimiser of T(J) + (kappa_1/K)|Int J (sym. diff.) S| (S a square at depth 2 theta K resp. 5 theta K); macroscopic bulbs and fjords excluded by the shape theorem + Crofton formula for planar norms; then every
 chord with at most 5 open sites has a side with T(arc) <= T(chord). Links = outermost open paths. Access: two disjoint open paths from a top pair {a,b} to an open circuit Omega (degree argument).
 Consequence: with part 1 the conjecture holds in the plane for every finite law with P(max) != p_c^site(Z^2).
+
+## P(max) = p_c in the plane (not proved; ideas of 11:32-11:50 PT, 22 December)
+- mu = lim M_n/n = 1, and by concentration P(some maximal path has more than eps n sites with w < 1) <= e^{-c(eps) n} for every eps > 0. So in most visited boxes of a fixed size a maximal path is open.
+- Part 3 does not work: g = 0, longest traces have density 0 (fractal), the comparison of densities lambda^h < lambda is empty.
+- Better: EXACTLY LOCAL SURGERY. Let s(i..j) be a short segment of s; close its interior sites and all sites near it that are not in s, and join s_i to s_j by a new corridor that is not adjacent to any other site of s and has one symmetric
+  room and at least as many sites as the segment. Every path t' in the new environment uses the corridor completely or not at all; replacing it by the old segment maps t' back. So the longest fillings of the new environment are exactly
+  the two flips of the changed s, and a multi-valued map gives probability e^{-cn} (union bound over the link data at a larger scale K costs only e^{C n log K/K}).
+- So one needs in most boxes that s visits one place where s borders on a large region without sites of s in a non-degenerate way. At p_c open paths of large diameter are sparse, so large s-free squares near s exist. If such a square touches s
+  in the middle of a side, a step of s with a free side exists: done. Open: s-free regions with diagonal sides formed by the tips of hairpins of different strands (then s is locally dense; dense places do not percolate). A finite analysis
+  or a compactness argument seems to be possible.
+- The same surgery works for every p as long as s is not crowded; it is not needed for p > p_c (part 3).

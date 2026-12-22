@@ -292,3 +292,13 @@ Discrete Math. Theor. Comput. Sci. \textbf{22}:1 (2020), no.~21; arXiv:2001.0328
 arXiv:2104.04940.
 \bibitem{Mal} S.\,J.~Maltby, \emph{Trisecting a rectangle}, J. Combin. Theory Ser. A \textbf{66} (1994), 40--52.
 ```
+
+## Errata after the audit (22 December 2026, 11:46 PT; added by the recorder, the text above is unchanged)
+
+Audited version: md5 cb05b766a2ceba3a3733bc6aa6a40927. No statement and no step of a proof changes; all points are credits or wording. Sources: `audit_hostile_A.md`, Section 7 (F1–F4), and for E5 the first audit of the paper `paper/congruent-convex-pieces` (issue M1), compared with the source by the recorder.
+
+- **E1 (Claim 2, Remark 2; F1).** The polygons Ω of Claim 2 are the *balanced* polygons of S. Stein (2000). For triangles of equal area in such polygons the statement is Stein's conjecture. It was proved for centrally symmetric polygons by Monsky (1990), for lattice polygons of odd area by D. Rudenko (arXiv:1206.4591), and in general by D. Krachun (arXiv:2611.20240, 15 November 2026, not refereed). So Remark 2 is contained in Krachun's theorem.
+- **E2 (Section 9; F2).** Maldonado and Roldán-Pensado appeared in Discrete Math. 345 (2022), no. 5, 112800. The general question for rectangles, without convexity, is MathOverflow 11753 (2010). The case of quadrilaterals in a rectangle, edge to edge, is Conjecture 2 in the programme 2026/27 of a working group of the Institut de Mathématiques de Jussieu. G. Kiss, Zs. Lángi and B. Pejó (arXiv:2612.28841, December 2026) treat the question as open.
+- **E3 (Section 9; F3).** For triangles of equal area the theorem is Monsky's (1970); Thomas (1968) has it for vertices whose coordinates are rational numbers with odd denominators.
+- **E4 (Section 11; F4).** The proposed text is replaced by the one on the sheet N230. It says what was known for special shapes: triangles, right trapezoids in a square, at least six sides (Rao, Ren, Wang), and that they announced the case of pentagons.
+- **E5 (Sections 1, 9).** The sum of χ(direction)·length and its additivity are in M. Laczkovich, *Tilings of convex polygons with congruent triangles*, Discrete Comput. Geom. 48 (2012), 330–372, Section 4, formula (14). New here is the argument modulo the prime over 2 for characters whose values are roots of unity of 2-power order.

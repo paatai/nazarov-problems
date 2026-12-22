@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: uncertainty principles for decay in distribution).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717; no arXiv version \cite{N93}. End of Chapter~2, \S2.3 (``The Morgan theorem''), Theorem~2.4 and the remark after it.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- the logarithm is not needed when the large values of $\hat f$ on $\R_-$ lie, up to their $L^2$ tail, in a window of length $O(b)$ (in particular for decreasing pointwise majorants of $|\hat f|$ on $\R_-$) or in boundedly many scales, it can be replaced by $\log\log ab$ when they stay polynomially close to the origin, and Theorem~2.4 holds with every constant $C>64$; no constant $C\le\pi$ can work, and the general question reduces to an explicit Tur\'an-type lemma for $H^2$; second pass (verified): this lemma holds for every pattern of low coefficients when the small set contains an arc or a periodic comb of arcs, so the logarithm is also not needed when the large values of $f$ lie, up to an $L^2$-small error, in boundedly many intervals (in particular for pointwise majorants of $|f|$ decreasing in $|x-x_0|$); third pass (verified): the lemma also holds, for every small set, when the low coefficients lie at distances $k_1<\dots<k_n$ from the top one such that $\gcd(k_{j+1},\dots,k_n)$ never divides $k_j$, in particular for the lacunary pattern $k_j=2^j$; this settles no new case of the question; fourth pass (verified): for small sets of measure close to $1$ the lemma holds for all low coefficients at lacunary distances, with any ratio $\theta>1$, so the logarithm is also not needed when the large values of $\hat f$ on $\R_-$ outside a window lie in short intervals (of length at most $c/a$) at lacunary distances from the origin, in any number of scales; fifth pass (verified): the question would have a positive answer if one explicit inequality for an extremal problem on the circle were true (item~(9) below); a sharp form of this inequality is a conjecture, and no new case of the question is settled by this reduction; sixth pass (verified): for small sets of measure close to $1$ the lemma also holds when the low coefficients form clusters of bounded width at lacunary distances from the top one, with a bound that does not depend on the number of clusters (item~(10) below); the general question remains open; paper final, version~4, items (0)--(8) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -172,17 +172,40 @@ over $\mathbb T$ at every point of the support of $\mu$.
 
 (d) \emph{A sufficient condition.} For $n\ge1$ let $\Psi_n$ be the function on $[1,\infty)$ with
 $\Psi_n(\sum_{q\le n}E_q(t)^2)=(\sum_{q\le n}E_q(t))^2$ for $t\ge0$. Let $|K|=n$, and suppose that for every $M>0$ one of the measures with the largest cost
-among those of mass $M$ satisfies $\max_{\mathbb T}|v_{\mu,K}|^2\le\Psi_n(\|v_{\mu,K}\|_2^2)$. Then the conjecture in (b) holds for this $K$ and all $\mu$. We do not
-know whether this condition is satisfied. The corresponding inequality for all measures,
+among those of mass $M$ satisfies $\max_{\mathbb T}|v_{\mu,K}|^2\le\Psi_n(\|v_{\mu,K}\|_2^2)$. Then the conjecture in (b) holds for this $K$ and all $\mu$. The
+condition $\max_{\mathbb T}|v_{\mu,K}|\le\sum_{q\le n}E_q(M)$ is sufficient, too. We do not know whether these conditions are satisfied. The corresponding inequality for all measures,
 $\int|v_{\mu,K}|^2d\mu\le\mu(\mathbb T)\,\Psi_n(\|v_{\mu,K}\|_2^2)$, is false: if $K=\{3\}$ and $\mu$ has the masses $\frac{21}4$ at $1$ and $\frac{11}4$ at $-1$,
 the left side is $765.67\dots$ and the right side is $761.78\dots$.
 
-\emph{Limits.} No new case of the problem follows from (9).
+(e) \emph{One atom.} Let $\mu$ be a point mass of mass $M$ and $K=\{k_1<\dots<k_n\}$. For $a\ge0$ let $q_0,\dots,q_n$ be the orthonormalization of the Laguerre
+polynomials $L_0,L_{k_1},\dots,L_{k_n}$ in $L^2([a,\infty),e^{-(s-a)}ds)$. If $|q_i(a)|\le1$ for all $i\le n$ and $0\le a\le2M$, then the conjecture in (b) holds for
+$K$ and $\mu$. This bound for the $q_i$ is true for $K=\{1,\dots,n-1,k\}$, $k\ge n$, and open for general $K$; numerically it holds in all tested cases.
+
+(f) \emph{What fails.} Let $n=|K|$ and $S=\sum_{q\le n}E_q(M)$. By (c) the conjecture would follow if $\int|v_{\mu,K}|^2d\mu\le MS^2$ for all $\mu$ of mass $M$ and all $M$; for
+point masses and $K=\{1,\dots,n\}$ this is an equality. But it is false, already for sets $K$ with one element: for $K=\{600\}$, $M=4$ and a certain measure
+with $588$ atoms, $\frac1M\int|v_{\mu,K}|^2d\mu=90.06\dots$ and $S^2=81$. The bound $\max_{\mathbb T}|v_{\mu,K}|\le S$ also fails for some $\mu$. (The conjecture itself holds in
+these examples.) So an argument of this kind has to use special measures, for instance those with the largest cost, as in (d).
+
+\emph{Limits.} No new case of the problem follows from (9). The conjecture in (b) is open, and so is the weaker inequality in (a), for every $\beta$.
+\item[(10)] \emph{Clusters of low coefficients} (sixth pass). Let $h$, $N$ and $\rho$ be as in (4), $\int_F|h|^2\le\rho^2$, $|F|\ge\nu$ with $0<\nu<1$, and let $\theta>1$ and
+$R=R(\theta)$ be as in (8). Suppose that the head is contained in $\{N-k:k\in K_1\cup\dots\cup K_q\}$ with nonempty sets $K_j\subset\{1,\dots,N\}$ such that
+$\min K_{j+1}\ge\theta\max K_j$ for $j<q$.
+
+(a) If $\max K_j-\min K_j\le w$ for all $j$, then $|\hat h(N)|\le\sqrt2\,\rho^{\nu-R(w+1)(1-\nu)}$, with no dependence on the number of clusters or of terms. So the
+inequality in (4) holds for these heads when $|F|>\frac{R(w+1)}{R(w+1)+1}$. Inside a cluster the positions are arbitrary, for example consecutive; for $w=0$ this
+is (8)(a). If all sets $K_j-\min K_j$ are contained in one finite set $W$, then $w+1$ can be replaced by $|W|$.
+
+(b) If $\max K_j-\min K_j>w$ for some of the sets $K_j$, then the bound in (a) holds with an additional factor $2^{\max K_j-\min K_j}\rho^{-3(1-\nu)}$ for each of them.
+
+\emph{Limits.} The exponent in (a) contains the factor $w+1$. A bound that depends only on $\rho$ and tends to $0$ with $\rho$ cannot hold uniformly in $w$ (Section~12 of the
+paper named below); a bound $C^n\rho^\vartheta$ with constants independent of $w$ is not excluded. So (10) does not reach spectral sets with intervals much longer than $1/a$
+in each of many scales.
 \end{itemize}
 The verified statements carry the constants above. The paper (version~4) also proves, outside the verified record but with complete proofs
 checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
 $\sqrt2\,(2e)^n\rho^{1/4}$ for a comb and $\sqrt2\,(e/\ell)^n\rho^{\ell/2}$ for an arc of length $\ell$, and that every $C>128\,q\log(2eq)$ works
-in (6). Item (9) is not in the paper.
+in (6). Items (9) and (10) are not in the paper. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
+for $C\ge\pi^2$ (paper \emph{Sharp constants in one-sided uncertainty principles}, \texttt{paper/distributional-uncertainty-tail/main.pdf}, see N130; proofs checked by two paper audits).
 
 \emph{Proof in brief.} Nazarov's proof periodizes $f\chi_E$ at a random scale of order $1/a$. This gives $h\in H^2$ with $\|h\|_2\le1$, small in
 $L^2(F)$ for a set $F$ with $|F|\ge\frac12$, whose coefficient at some position $N$ is of order $a^{-1/2}\int_Ef$ and whose coefficients below $N$
@@ -323,7 +346,36 @@ c(M)-c(M-h)\le2h\Bigl(\frac1M\int|v|^2d\mu-\|v\|_2^2\Bigr)+o(h)\le h\,g(c(M))+o(
 \]
 Moreover $c$ is continuous, $c(0)=1$, and $c(M)>1$ for $M>0$ by the examples in (b) with $n=1$ and $d\in K$, since the cost does not decrease when $K$ is enlarged. So $\tau=y^{-1}\circ c$ is continuous, $\tau(0)=0$, and
 $\limsup_{h\downarrow0}(\tau(M)-\tau(M-h))/h\le1$ for all $M>0$. Hence $\tau(M)\le M$, that is, $c(M)\le D(M,n)^2$. In the example
-$\delta_\mu=1-5z-\frac72z^2+\frac{325}6z^3+O(z^4)$, $\|v\|_2^2=\frac{107002}{1377}$, $\Psi_1(s)=(1+\sqrt{s-1})^2$ and $\mu(\mathbb T)=8$.
+$\delta_\mu=1-5z-\frac72z^2+\frac{325}6z^3+O(z^4)$, $\|v\|_2^2=\frac{107002}{1377}$, $\Psi_1(s)=(1+\sqrt{s-1})^2$ and $\mu(\mathbb T)=8$. For the second condition put
+$S=\sum_{q\le n}E_q(M)$. Then $y'=2(S^2-y)$ and $c(M)-c(M-h)\le2h(S^2-c(M))+o(h)$, so the upper left derivative of $e^{2M}(c-y)$ is at most $0$, and $c\le y$.
+
+(e) Let $C_k=\sum_{i\le k}\overline{\hat\delta_\mu(k-i)}\,z^i$, so that $\langle v,C_k\rangle$ is the coefficient of $\delta_\mu v$ at $k$, and let $e_0,\dots,e_n$ be the
+orthonormalization of $1,C_{k_1},\dots,C_{k_n}$. Then $v_{\mu,K}=\sum_i\alpha_ie_i$. The conditions determine $\alpha_i=\langle v_{\mu,K},e_i\rangle$, and $\alpha_i$ depends only on $k_1,\dots,k_i$; so
+$\mathrm{cost}_\mu(K)^2=\sum_{i\le n}|\alpha_i|^2$ and $\alpha_0=1$. Let $\mu=M\bar\mu$ and $G_{im}=\int\bar e_ie_m\,d\bar\mu$. Differentiation in $M$ gives
+$\alpha_i'=(G_{ii}-1)\alpha_i+2\sum_{m<i}G_{im}\alpha_m$, with $\alpha_i=0$ for $M=0$, $i\ge1$, while $E_i'=2\sum_{m<i}E_m$. If $G_{ii}\le1$ for all $i\le n$, then
+$|G_{im}|\le1$, and $|\alpha_i|\le E_i$ by induction. Let $\bar\mu$ be the unit mass at $1$ and $a=2M$. Then $\delta_\mu=\exp\frac{-az}{1-z}$, $C_k(1)=L_k(a)$ and
+$\langle C_k,C_l\rangle=\int_a^\infty L_kL_l\,e^{-(s-a)}ds$ (the derivative of $e^{-a}\langle C_k,C_l\rangle$ in $a$ is $-e^{-a}L_k(a)L_l(a)$). So $G_{ii}=|e_i(1)|^2=q_i(a)^2$; other atoms are
+rotations of this case. If $K=\{1,\dots,n-1,k\}$ and $m=k-n$, then $e_i=z^i$ for $i<n$ and $e_n=z^nC_m/\|C_m\|_2$, and we need
+$L_m(a)^2\le T(a):=\int_a^\infty L_m^2e^{-(s-a)}ds$, which is trivial for $m=0$. By Laguerre's equation $e^{-a}\bigl(m(T-L_m^2)-aL_m'^2\bigr)$ has the derivative $(1-a)L_m'^2e^{-a}$; it vanishes at $0$ and tends
+to $0$ at $\infty$, so it is nonnegative. (The numbers in (f) were computed in ball arithmetic.)
+
+\emph{Proof of (10).} We may assume that $|F|=\nu$. Let $\delta$ be as in the proof of (8), $C_k=\sum_{i\le k}\bar\delta_{k-i}z^i$, and let $D(J)$ be the Gram determinant of the $C_k$,
+$k\in J$. For a finite set $A$ of positive integers let $v_A$ be the function of least norm with $v(0)=1$ such that $\delta v$ has the coefficient $0$ at every $k\in A$, that is,
+$\langle v,C_k\rangle=0$; so $\|v_A\|_2^2=D(A)/D(\{0\}\cup A)$. As in (8), $|\hat h(N)|\le\sqrt2\,\rho^\nu\|v_A\|_2$ for $A=K_1\cup\dots\cup K_q$. Since $C_k$ has degree $k$ and leading
+coefficient $1$, $D\ge1$.
+
+(a) As $C_{k+1}=zC_k+\bar\delta_{k+1}$, a shift of all indices by $1$ adds a positive semidefinite matrix to the Gram matrix. So for finite sets $T\subset W$ of nonnegative integers
+both $D(y+T)$ and $D(y+W)/D(y+T)$, the determinant of a Schur complement, are non-decreasing in $y\ge0$. Let $A_j=K_1\cup\dots\cup K_j$, $K_j=x_j+T_j$, $x_j=\min K_j$, and
+$y_j=x_j-\max A_{j-1}-1$ ($y_1=x_1-1$). Then $\|v_{A_j}\|_2^2/\|v_{A_{j-1}}\|_2^2\le D(x_j+T_j)/D(y_j+T_j)$: the left side is the quotient of the Gram determinants of the projections of the
+$C_k$, $k\in K_j$, to the orthogonal complements of $\{C_i:i\in A_{j-1}\}$ and of $\{C_i:i\in\{0\}\cup A_{j-1}\}$; in the first one we omit the projection, and in the second one we
+replace the span by the larger space of all polynomials of degree at most $d=\max A_{j-1}$ ($d=0$ for $j=1$), for which the projection of $C_k$ is $z^{d+1}C_{k-d-1}$. If $T_j\subset W$ for all $j$ and $E(y)=D(y+W)$, this is at most $E(x_j)/E(y_j)$, and
+$y_j\ge x_{j-R}$ for $j>R$, as in (8). So the product of these bounds telescopes, and $1\le E\le\|\delta\|_2^{2|W|}\le\rho^{-2|W|(1-\nu)}$ by Hadamard's inequality.
+
+(b) Let $K_j$ be one of the exceptional sets, $x=\min K_j$, $l=\max K_j-x$ and $v=v_{A_{j-1}}$, a polynomial of degree less than $x$. For $g\in H^2$ let $\Lambda g$ be the Taylor polynomial of
+degree $l$ of $\frac1\delta\sum_{k\ge0}c_{x+k}z^k$, where the $c_k$ are the coefficients of $\delta g$. As $\|\delta\|_\infty=\rho^{-(1-\nu)}$ and $|1/\delta|\le\rho^{-2(1-\nu)}$ for $|z|\le\frac12$, Parseval's identity on
+$|z|=\frac12$ gives $\|\Lambda g\|_2\le\kappa\|g\|_2$, $\kappa=2^l\rho^{-3(1-\nu)}$. For polynomials $p$ of degree at most $l$ we have $\Lambda(z^xp)=p$. So with $p=\Lambda v$ the function $v-z^xp$
+satisfies the conditions at all $k\in A_j$, and $\|v-z^xp\|_2^2=\|v\|_2^2+\|p\|_2^2\le\kappa^2\|v\|_2^2$; for the last step apply the bound for $\Lambda$ to
+$tv+z^xp$, $t=\|p\|_2^2/\|v\|_2^2$, whose image is $(1+t)p$ (if $p=0$, apply it to $z^x$). For the other sets we argue as in (a), and the product telescopes over them.
 
 \emph{Credit.} (1) and its consequences are new as stated but of low novelty: pointwise one-sided analogues are classical (part (B) of Morgan's
 theorem \cite{Mor}, Dzhrbashyan's one-sided theorems \cite[\S2.2]{Hv}, and Demange \cite{Dem}), and the proofs are short modifications of Nazarov's
@@ -337,23 +389,25 @@ weight $\chi_F+\rho^2\chi_{\mathbb T\setminus F}$ it is a prediction problem tha
 prediction theory with missing observations (\cite{Nak}, \cite{Bon}, \cite{PIK}). For (8)(c) see also the known cases in Section~\ref{sec:prev}; for lacunary $Q$ in
 general we found it only for $f$ that vanish on an interval. As to (9), the duality is again the standard one of prediction theory, and the determinant formula in
 (c) is known (\cite{Bon}); the bound for $K=\{1,\dots,n\}$ is the classical majorant principle for the exponential, and also a case of a theorem of Rogosinski on
-subordinate functions \cite{Rog}. The reduction to one inequality for all heads, the conjecture in (b) and the condition in (d) are new as far as we can tell; we did not find
+subordinate functions \cite{Rog}. The reduction to one inequality for all heads, the conjecture in (b) and the statements in (d)--(f) are new as far as we can tell; we did not find
 the inequality for $|a_k|$ in (b) in the literature. For Krzy\.z's conjecture see \cite{MSUV}; a proof of it is contained in the recent preprint \cite{Zha}, which we have not checked.
+(10) is new as far as we can tell, except for clusters with one element; its tools are standard.
 No published improvement of the logarithmic factor is known.
 
 \noindent\emph{Still open:} the problem itself; the missing lemma (4) when $F$ contains neither a comb nor an arc of length bounded below and the
-head is spread over many scales, except for the heads in (7) and, for $|F|$ close to $1$, in (8). The open case that matters for the problem is that of heads with
-several terms in each of many scales. They arise when the far part of the spectral set contains, at many different scales, several short intervals or intervals
-that are much longer than $1/a$. Then the quotients in the proof of (8) no longer cancel, and no bound of the form in (9)(a) is known for the sets $K$ of the distances of such heads from $N$. The conjecture in (9)(b) is open already for sets $K$ with one element. Also open: lacunary heads with a small ratio, such as
+head is spread over many scales, except for the heads in (7) and, for $|F|$ close to $1$, in (8) and (10). The open case that matters for the problem is that of heads with
+many terms in each of many scales. They arise when the far part of the spectral set contains, at many different scales, intervals
+that are much longer than $1/a$, or several short intervals far from each other. For the sets $K$ of the distances of such heads from $N$ the inequality
+$\mathrm{cost}_\mu(K)\le c_0e^{B|K|+A\mu(\mathbb T)}$ in (9)(a) is not known. The conjecture in (9)(b) is open already for sets $K$ with one element, and also for point masses and general $K$. Also open: lacunary heads with a small ratio, such as
 $k_j=\lfloor(3/2)^j\rfloor$, when $\frac12\le|F|\le\frac34$ (no weight continuous on the closed disc helps when the interior of $\mathbb T\setminus F$ is dense, e.g.\ for nowhere dense
-$F$); the best constant in (1), which lies in $[\pi,32]$; Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
+$F$); Nazarov's claim that Theorem~2.4 holds with every constant $C>1$; and the removal of the
 factor $\log\log ab$ in (3).
 \end{quote}
 
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9).\\
+Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10).\\
 Paper: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$.\par}
 
 \begin{thebibliography}{99}

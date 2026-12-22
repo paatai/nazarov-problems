@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+constructor_A2.md, Theorem 3 (N113, eighth Busemann-Petty problem): there is an absolute constant n_0 (not computed) such that for n >= n_0 every origin-symmetric convex body K in R^n whose surface area measure has the density C|K cap u^perp|^{n+1} is an ellipsoid. No smoothness, no closeness to a ball.
+Uses constructor_A.md: Lemmas 1-5, 3.2, Theorem 2 (nb <= C (log n)^4/n), Section 6 Step 2. Scheme of the coordinator, checked and completed.
+Files: constructor_A2.md, blind_statements_A2.md, blind_hints_A2.md.
+Time: Tue Dec 22 11:40:04 AM PST 2026
+md5 of constructor_A2.md: 7ceb5cd33c77326a36a8f3374988b6b3
+md5 of blind_statements_A2.md: f921135e07a16b8e1c092bca7be81b5b
+md5 of blind_hints_A2.md: 844c439f4f8eab011669ad27d404d695
+md5 of constructor_A.md (frozen): cfd4a173b74eff0e8b6d00b7e181d94a

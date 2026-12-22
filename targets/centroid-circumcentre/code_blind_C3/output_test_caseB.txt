@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+d 3 {'timelike': '40 configurations, 97511 directions, violations 0', 'null': '40 configurations, 97309 directions, violations 0', 'null with -w': '40 configurations, 97147 directions, violations 0'}
+d 4 {'timelike': '40 configurations, 72019 directions, violations 0', 'null': '40 configurations, 72041 directions, violations 0', 'null with -w': '40 configurations, 72201 directions, violations 0'}
+d 6 {'timelike': '40 configurations, 24940 directions, violations 0', 'null': '40 configurations, 24440 directions, violations 0', 'null with -w': '40 configurations, 24632 directions, violations 0'}

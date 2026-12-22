@@ -1,0 +1,3 @@
+(60,90,120,150,120) with d < 1.5 e                   (60, 90, 120, 150, 120)    budget 14: ALL BRANCHES DIE (nodes 40)
+(60,90,120,150,120) with d < 2.5 e                   (60, 90, 120, 150, 120)    budget 14: ALL BRANCHES DIE (nodes 40)
+(60,90,120,150,120) with d < 3.5 e                   (60, 90, 120, 150, 120)    budget 14: ALL BRANCHES DIE (nodes 40)

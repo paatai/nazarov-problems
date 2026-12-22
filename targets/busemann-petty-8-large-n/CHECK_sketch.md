@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Check of the sketch "Problem 8 for n ≥ n₀" (/tmp/coord/N113_high_dim_sketch.md)
 
-Checked by the constructor of `busemann-petty-8-large-n`, 22 December 2026, 11:34–11:50 PT. Notation of the sketch. "[A]" = `targets/volume-product-global/constructor_A.md`.
+Checked by the constructor of `busemann-petty-8-large-n`, 22 December 2026, 11:34–11:37 PT. Notation of the sketch. "[A]" = `targets/volume-product-global/constructor_A.md`.
 
 **Verdict: no error found. The sketch is a proof, given Lemmas 1–5 and Steps 2–4 of [A].** I recomputed every line of 0–6 and Lemma 5(a),(b) and the positivity argument of Lemma 3 of [A]. I did **not** check Lemmas 1, 2 and 4 of [A].
 Three places need more than the sketch says (G1–G3 below); the missing lines are given.

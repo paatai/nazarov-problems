@@ -30,3 +30,8 @@ Notation: rho = radial, h = support, phi = log rho, psi = log h, a = log R(rho^2
 10. **New necessary conditions for a solution** (C = h A): (a) I(K°) is contained in (pi^2/C) K, so C^2 |K°| <= pi^2 |K|;
    (b) C <= rho(x) |K|x^perp| for all x (because IK is contained in Pi K). So C <= min_x rho_K(x)|K|x^perp|. With Fei's C >= 3|K|/4:
    **(Z2)** if min_x rho_K(x)|K|x^perp| <= 3|K|/4 for every K = -K in R^3, Problem 5 is solved in R^3. Equality for ellipsoids and for the octahedron. To be tested first.
+11. (Z2) is false: icosahedron 0.785. The relaxed system "IK in lambda K° in Pi K" is almost solved by the dodecahedron (log-margin 0.007), so (10b) alone cannot settle the problem.
+12. **Exact energy identity.** With (rho^2)_2 = 0 a solution satisfies E_w|grad rho^2|^2 = sum_k lambda_k^(-2) k(k+1)|X_k|^2, X = c/h = R(rho^2), lambda_k = P_k(0). Left side: E_w rho^4 t^2 (times 4), t = tan alpha.
+    Convexity (radius of curvature >= 0) gives E_w t^2 <= 2E_u[(sec a - 1) + t^2 sec a], about 3 E_u t^2, equality for caps. So the spectral mean of m_k^(-2) for the energy of log h is <= 3:
+    a solution has at least (large) part of its energy in degrees 4, 6 (8). In the class of bodies with icosahedral symmetry (degrees 6, 10, 12, 16, ...) this leaves 2.56 <= D_phi/D_psi <= 3, energy in degree 6 >= 72 %,
+    and the space of invariant harmonics of degree 6 is one-dimensional. **Plan: a complete proof for icosahedral symmetry** (first result without continuous symmetry); the near-solution of item 4 is in this class.

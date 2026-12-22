@@ -145,3 +145,16 @@ non-decreasing in $y$, and, by Schur complements, $D(y+T)/D(y'+T)\le D(y+W)/D(y'
 $D(x_j+T_j)/D(y_j+T_j)$, where $y_j=x_j-\max K_{j-1}-1$ (and $\max K_0:=0$); for the denominator one projects onto the frequencies above $\max K_{j-1}$. With $W=\{0,\dots,w\}$ and $E(y)=D(y+W)$ this is at most $E(x_j)/E(y_j)$, and $y_j\ge x_{j-R}$ for
 $j>R$. The product telescopes, $E\ge1$, and $E\le\|\psi\|_2^{2(w+1)}\le\rho^{-2(w+1)(1-\nu)}$ by Hadamard's inequality.
 ```
+
+## Errata after the audit
+
+Added by the recorder, 22 December 2026, 11:50 PT. The text above is unchanged (md5 before this section: 000826e7c8e72aac94b7b3f943bedc51). Numbers as in `audit_hostile_A.md`, Section 4. No statement and no proof of Sections 1 and 2 is affected.
+
+- **F1 (Remark 3.3(i)).** The last sentence is not exact: both inequalities in (2.2) lose. Read: "The loss comes from (2.2), where the earlier $C_a$ are ignored in the first inequality and replaced by all polynomials of degree at most $\kappa$ in the second one."
+- **F2 (Section 1, "Relation to earlier results").** "[SOS, Theorem C] allows any structure inside each scale, but only boundedly many scales": the reference is [SOS, Theorem D and Corollary D.2]. Theorem C is about one scale.
+- **F3 (Remark 3.6).** The range $c<\frac1{4R(\eta)}$ can be replaced by $c<\frac1{R(\eta)}$, if the random scale $\omega$ itself is used in both estimates ($|F|\ge1-\omega a_k$, width at most $c/(a_k\omega)$).
+- **F4 (Remark 3.5).** By `audit_hostile_A.md`, Section 8.5(b), the last question has a negative answer for the functions $\psi$ of Corollary 3 (one reader so far).
+- **F5 (Section 1).** "This answers the question at the end of [SOS, Remark 12.1(b)] for blocks of bounded length" is correct. For blocks of arbitrary length the answer is negative by `audit_hostile_A.md`, Section 8.5(a) (one reader so far).
+- **F6 (summary).** "No new case of the question itself except better constants in [SOS, Theorem I]" does not agree with Remark 3.6, which also adds boundedly many long intervals. See `audit_hostile_A.md`, Section 8.3.
+- *Wording.* In Lemmas 2.2 and 2.3, $T$ and $W$ are finite sets of nonnegative integers.
+- *Addition with two independent proofs* (`audit_hostile_A.md`, Section 8.1; `blind_reconstruction_A.md`, Remark A): in Theorem 1, Theorem 4 and Corollaries 2, 3, 5 the number $w+1$ can be replaced by $\#W$ if $K_j-x_j\subset W$ for all (short) clusters, $W$ a finite set of nonnegative integers with $0\in W$.

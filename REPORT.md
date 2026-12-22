@@ -224,7 +224,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/centroid-circumcentre-diameter/`
 - `targets/centroid-circumcentre-diameter-large-d/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
-- `targets/congruent-pieces-small-n/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/distributional-uncertainty-4/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N134: Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances
@@ -242,13 +241,14 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/leja-complex-4/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
+- `targets/maximal-sections-cartan/`
+- `targets/mps-alternating-cosets/`
 - `targets/natural-upper-tail-high-dim/` — N095: Number of nodal components: exponential concentration at the natural speed, in every dimension, for Kostlan, trigonometric and band-limited ensembles and for Bargmann–Fock and other stationary fields
 - `targets/neighbour-tail-order/` — N064: Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−Θ(R^(3/2) (log R)^(1/4))); N066: Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN)
 - `targets/neighbour-tail-upper/` — N066: Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN)
 - `targets/nodal-bilipschitz/` — N082: The NPS quasiconformal factorization map is not uniformly Lipschitz
 - `targets/nodal-concentration-log/` — N087: Exponential concentration of the number of nodal domains of random spherical harmonics: the optimal exponent of ε is 1; N225: Variance of the number of components of level sets of Gaussian fields: volume order for bounded spectral densities, larger orders in general, also for nodal sets of isotropic fields
 - `targets/nodal-small-diameter-components/`
-- `targets/odd-congruent-rectangle/`
 - `targets/one-sided-distribution/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution
 - `targets/p-harmonic-relaxation-2/`
 - `targets/packing-cantor-sums-3/` — N191: Positive packing measure of C_a + C_b for almost every pair and for generic b, also for very Liouville ratios
@@ -263,7 +263,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/salem-lp/` — N232: A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p
 - `targets/saw-maximal-paths-4/`
 - `targets/scalar-to-convex-body/`
-- `targets/semi-one-sided-6/`
 - `targets/semi-one-sided-maximizers/`
 - `targets/separated-bumps/`
 - `targets/sqg-gradient-growth-3/`
@@ -271,7 +270,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sqg-gradient-growth-5/` — N165: Critical SQG equation: for data of size M the gradient can grow by a factor c(M/log M)^{1/2}, on the torus and on the plane
 - `targets/trace-reconstruction-worst-case/`
 - `targets/turan-measurable-holes/` — N133: Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss of ε; the power 1, times log K or log N, for unions of K arcs and for spectra in an interval of length N; N233: Uniform Zygmund-type inequality for random sparse spectra; N234: Turán lemma with exponent B(\|E\|)n, B(0+) = 0, for small exceptional sets: yes for unions of o(1/\|E\|) intervals and for spread o(n/\|E\|²); open in general
-- `targets/two-weight-tests-2/`
 - `targets/u-large-bessel/` — N139: U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Nazarov's duality conjecture for large spaces is true in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general; N142: Finite subsystems decide Nazarov's coefficient problem in every Banach space up to a power of a logarithm, and without loss if the span of the system in X* is 2-uniformly PL-convex; open in general
 - `targets/volume-product-global/`
 - `targets/zygmund-exponent-4/`
@@ -441,6 +439,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Non-uniqueness of rough-data solutions of the critical fractal Burgers equation](paper/rough-burgers/main.pdf) | N170 | 18 | final |
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
+| [Exponentially many maximal self-avoiding paths in the plane](paper/saw-maximal-paths-plane/main.pdf) | — | 19 | in preparation |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf) | N115 | 22 | final |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 32 | final |

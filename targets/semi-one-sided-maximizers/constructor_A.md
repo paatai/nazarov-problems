@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Constructor report A — N134: the extremal cost as an integral over the maximizing measures (semi-one-sided-maximizers)
 
-Tuesday 22 December 2026, PT. Started 10:38; frozen TIME (see MAIN_READY.txt). "[S5, …]" is `targets/semi-one-sided-5/constructor_A.md`
+Tuesday 22 December 2026, PT. Started 10:38; frozen 11:43 (see MAIN_READY.txt). "[S5, …]" is `targets/semi-one-sided-5/constructor_A.md`
 (frozen, md5 66daa992f71c400f6029ebe323692742) and "[S5b, …]" is `constructor_A2.md` in the same folder (frozen, md5
 a0df0bdf77ca7076fa0b05fe0dec267e). The task was item 1 of the coordinator's notes on N134: show that the inequality (Z′) of [S5b] is
 needed only for the measures that maximize the cost for a given head and mass, and look for a bound of max|v| for them.
@@ -75,7 +75,7 @@ shows that the method gives the right form. With |K| in place of N, (ii) would g
 | Lemma 3.1 (first variation as a differential), Lemma 3.2 (Danskin) | [proved] §3 |
 | Theorem 1, Proposition 2, Corollary 3, Proposition 4, Corollary 5 | [proved] §3 |
 | V(μ) ≤ Λ(μ(𝕋),|K|) for maximizers; U(μ) ≤ C(1+(|K|/μ(𝕋))^{1/2}) for maximizers | [open]; numerical evidence §5 |
-| For K = {k} the k-periodic measure is a maximizer, cost² = 1+4M² | [numerical] §5 |
+| For K = {k} the maximal cost² is 1+4M² (value of the k-periodic measure) | [numerical] §5 |
 
 ## 3. Proofs
 
@@ -103,7 +103,8 @@ For x ∈ X_s and η > 0, h(s+η) − h(s) ≥ f(x,s+η) − f(x,s) = η∂_sf(x
 because X_s is compact. Let η_i ↓ 0 and x_i ∈ X_{s+η_i}. By the mean value theorem h(s+η_i) − h(s) ≤ f(x_i,s+η_i) − f(x_i,s) = η_i∂_sf(x_i,s+θ_iη_i) with
 0 ≤ θ_i ≤ 1. A subsequence of (x_i) converges to a point x_0. For every x, f(x_0,s) = lim f(x_i,s+η_i) = lim h(s+η_i) ≥ lim f(x,s+η_i) = f(x,s), so x_0 ∈ X_s, and
 ∂_sf(x_i,s+θ_iη_i) → ∂_sf(x_0,s). So every sequence η_i ↓ 0 has a subsequence along which the quotients have a limsup at most
-max{∂_sf(x,s) : x ∈ X_s}. This proves the formula for h′(s+). The formula for h′(s−) follows by applying it to f(x,−s) near a point s > 0. ∎
+max{∂_sf(x,s) : x ∈ X_s}. This proves the formula for h′(s+). For s > 0 the formula for h′(s−) follows from the first one, applied to the function
+(x,t) ↦ f(x,s−t), 0 ≤ t ≤ s, at t = 0. ∎
 
 *Proof of Theorem 1.* Let X be the set of probability measures on 𝕋 with the weak-∗ topology; it is compact and metrizable. Let
 f(μ̄,M) = Φ(M, Mμ̄̂(1), …, Mμ̄̂(N)), that is, f(μ̄,M) = e^{2M}cost_{Mμ̄}(K)² for M ≥ 0. By Lemma 3.1, f is continuous and
@@ -171,8 +172,9 @@ and therefore ∫(V² − g)w dm ≥ V²∫_{I^c}w dm = (V²/π)cot(πη/2). Sum
       max_𝕋|v_{μ,K}|² ≤ C(1 + (|K|/M)^{1/2})‖v_{μ,K}‖².      (U)
 
   The exponent ½ may be replaced by 1−ε. (U) is a statement about a finite dimensional extremal problem: by Proposition 2, μ is a finite sum of
-  point masses, all of them at points where |v| is maximal. For K = {1,…,n} and one point mass, U = Λ(M,n)²/D(M,n)² ≈ (2n/M)^{1/2} for 1 ≪ M ≪ n. So the form of (U)
-  cannot be improved. A stronger statement is (V): max_𝕋|v| ≤ Λ(M,|K|) for all maximizers; it gives Conjecture X.
+  point masses, all of them at points where |v| is maximal. For K = {1,…,n} point masses are maximizers [S5, Theorem 2], and
+  for them U = Λ(M,n)²/D(M,n)². Numerically this is close to (2n/M)^{1/2} for 1 ≪ M ≪ n (12.70 against 12.65 for M = 5, n = 400), which suggests that the
+  exponent ½ in (U) cannot be lowered. A stronger statement than (U) is (V): max_𝕋|v| ≤ Λ(M,|K|) for all maximizers; it gives Conjecture X.
 - **What the extra information does so far.** First order optimality enters through |v| = V on supp μ and |v| ≤ V elsewhere. Together with Proposition 4 it
   gives (U) with max K in place of |K|. The missing step is to replace the mean frequency f of v by something of the order of |K|. For K = {k} the
   k-periodic measure has k atoms, v = 1 + 2Mz^k (up to a rotation) and f = 4M²k/(1+4M²), but U ≤ 2. So the bound must use the number and the positions of the
@@ -184,13 +186,16 @@ heads {k/q : q | k ∈ K} (for a q-periodic measure cost_μ(K) = cost_{μ′}({k
 (`maxi.py`). A search of this kind finds local maxima; it proves nothing about global ones.
 - *Theorem 1* (`envelope_check.py`): for K = {2,3}, {2,3,5}, {1,4,6} and M = 1 central differences of m_K agree with 2e^{2M}V² to 0.1 % (this is the size of the
   discretization error), and log m_K(1) agrees with 2∫_0^1U_K^+dt computed with 20 steps to 0.005.
-- *Survey* (`survey.py`): SURVEYTEXT
-- For K = {k}, k = 5, 12 and masses between ½ and 8 the maximum found was attained by the k-periodic measure, with cost² = 1+4M² (batch run, not stored; the
-  survey contains k = 6).
+- *Survey* (`survey.py`): 24 heads (10 chosen, 14 random with |K| ≤ 5 and max K ≤ 32) and M = ½, 1, 2, 4, that is 96 cases. At every maximizer found
+  max|v| ≤ Λ(M,|K|), with equality exactly for the heads q·{1,…,n}; U ≤ 1.09(1+(|K|/M)^{1/2}); cost ≤ D(M,|K|); the number of atoms is at most max K. When
+  |v| also reached its maximum outside the support, the search was repeated with more starts; in the final results this does not happen.
+- For the heads {1}, {6}, {23}, {24} the maximum found is cost² = 1+4M², the value of the k-periodic measure (survey).
 - *The measure of [S5b, Section 5, item 3]* with max|v| > Λ is not a maximizer: its cost is 13.29, the maximum for this head and mass is 16.24
   (`counterexample_check.py`). There |v| at the atoms is between 0.19 and 0.98 times max|v|.
-- *A warning.* Weaker searches (few starts, no continuation) stopped at critical points with much larger U: for K = {1,26,28,29}, M = 4 with U = 3.37, and with
-  the better search U = 2.20 at a measure of larger cost. In every case that was examined, U decreased when the cost increased.
+- *A warning.* Weaker searches (few starts, no continuation) stopped at critical points with larger U: for K = {1,26,28,29}, M = 4 with U = 3.37, while a better
+  search found a measure of larger cost with U = 2.20. A first survey (weaker search, 200 cases) had |v| maximal also outside the support in 17 cases; for the six
+  of them with the largest U/(1+(|K|/M)^{1/2}) a better search found a larger cost and a smaller U. (In general a larger cost does not imply a smaller U: for K = {1,4,6}, M = 1, a worse critical point has
+  U = 1.86, the maximizer 2.12.)
 
 ## 6. Failed routes
 - *Fejér smoothing for one head position.* From k δ̂(k) = −2Σ_{q=1}^kqμ̂(q)δ̂(k−q) one gets |δ̂(k)| ≤ 2∫|F_k∗δ_{<k}|dμ with the Fejér kernel F_k and δ_{<k} = Σ_{i<k}δ̂(i)z^i. So
@@ -204,7 +209,7 @@ heads {k/q : q | k ∈ K} (for a q-periodic measure cost_μ(K) = cost_{μ′}({k
 
 ## 7. Literature and credit
 - The question of this report (use the maximizers only) and the formula for the derivative of the maximum come from the coordinator's notes on
-  N134. Lemma 3.2 is Danskin's theorem (J. M. Danskin, SIAM J. Appl. Math. 14 (1966), 641–664); for arbitrary choice sets see P. Milgrom and I. Segal, Econometrica 70
+  N134. Lemma 3.2 is Danskin's theorem (J. M. Danskin, The theory of max-min, with applications, SIAM J. Appl. Math. 14 (1966), no. 4, 641–664); for arbitrary choice sets see P. Milgrom and I. Segal, Econometrica 70
   (2002), 583–601. The statement was compared with an expository note of D. Oyama; the originals were not opened.
 - Proposition 4 is an identity of virial (Pohozaev) type. I found no earlier statement for the prediction problem with missing observations.
 - Searches (22 December 2026, three web searches): extremal prediction error with missing observations and extremal spectral measures; distance
@@ -222,6 +227,7 @@ heads {k/q : q | k ∈ K} (for a q-periodic measure cost_μ(K) = cost_{μ′}({k
 
 ## 9. Proposed sheet text (LaTeX)
 ```latex
+% (9) is the item proposed in semi-one-sided-5
 \item[(10)] \emph{Reduction to maximizing measures} (seventh pass). In the notation of (9), for a finite nonempty $K$ let $m_K(M)$ be the maximum of
 $e^{2M}\mathrm{cost}_\mu(K)^2$ over measures of mass $M$. It is attained, and every maximizer is a sum of at most $\max K$ point masses, placed where $|v|$ is
 maximal ($v$ the minimizer in the definition of the cost). Moreover

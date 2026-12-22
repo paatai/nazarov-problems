@@ -1,0 +1,2 @@
+1200 cases; bound - found: min 0.00073, median 0.01430, 90% 0.09029 at rho0=0.8912 R=1.1306 r*=89.09 lam=0.40 found 1.96336 bound 1.96409
+1200 cases; bound - found: min 0.00067, median 0.01351, 90% 0.09234 at rho0=0.8049 R=1.0496 r*=87.63 lam=0.40 found 1.74774 bound 1.74841

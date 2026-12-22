@@ -1,0 +1,21 @@
+Curated by Paata Ivanisvili
+
+N082, targets/bilipschitz-factorization-2, constructor A. Frozen: Tuesday 22 December 2026, 11:41 PT
+
+md5
+cd8b4744883e2f3075f88d6b8fe317ee  constructor_A.md
+1df14bd3e0d90b3129d7b36cda7e047f  blind_statements_A.md
+b8322b274fdd3854ac50f1ae11f13ccf  blind_hints_A.md
+
+Claims (complete written proofs, no outside check yet)
+1. Theorem 1 (Statement A): inequality (1) of targets/nodal-bilipschitz/NOTE.md is false for every constant; (LIN) has no constant independent of f.
+2. Theorem 2 (Statement B): q smooth, phi > 0 a solution of Lap phi + q phi = 0, not constant in (1/2)D, given BEFORE F. For every L there is a
+   solution F such that (F/phi) o h^{-1} is harmonic for no L-bi-Lipschitz homeomorphism h of (1/2)D.
+3. Corollary 2 (Statement B'): q not identically 0 in (1/2)D. For every L finitely many solutions F_1..F_m exclude every positive solution phi.
+4. Theorem 4 (Statement C): phi chosen after F, |phi - 1| <= C_0|lambda|, q = lambda small: no bound L <= 1 + M|lambda|.
+5. Theorem 3 (Statement D): the boundary structures used for Theorem 2.
+
+Answered: the question of Section 7.1 of the source for the factorization of its Lemma 3.4 (phi = the function of Lemma 3.3, which depends on q
+only): NO. No choice of h is C^1 or Lipschitz with ||dh||, ||dh^{-1}|| <= C(||q||).
+Not answered: (i) one F against all phi (phi chosen after F, the restatement on the sheet) with arbitrary L; the proof of Theorem 2 does not
+extend to it, see the end of Section 10; (ii) one-sided bounds (only ||dh|| or only ||dh^{-1}||).

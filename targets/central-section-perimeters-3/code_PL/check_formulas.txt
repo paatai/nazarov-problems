@@ -1,0 +1,4 @@
+second derivative along d, largest rel. error 1.21e-41 ; first derivative 1.87e-41
+radial moves, smallest second derivative of -I (>=0): 0.0070836
+angular lower bound: smallest difference (>=0): 0
+J convex: smallest second derivative (>=0): 0.069391

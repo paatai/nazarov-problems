@@ -8,4 +8,6 @@ Curated by Paata Ivanisvili
 
 **B.** Total flux: that of $\nabla U$ through a closed curve is $0$, that of $\nabla(F/\varphi)$ is $-\int\nabla\log\varphi^2\cdot\nabla(F/\varphi)$. Put structures from D along the boundary of a small disc. Build $F$ first on the rough domain (harmonic function plus a volume potential), then use the Lax-Malgrange approximation theorem.
 
+**B'.** Compactness: Harnack's inequality for the positive solutions with $\varphi(0)=1$, and closedness of the set of pairs $(\varphi,h)$ with $(F/\varphi)\circ h^{-1}$ harmonic, for fixed $F$.
+
 **C.** Let $\lambda\to0$; rigidity (F. John) turns a $(1+M|\lambda|)$-bi-Lipschitz $h$ into a vector field with bounded strain that solves the linear problem of A with right-hand side $\nabla\varphi_1\cdot\nabla H$, $\Delta\varphi_1=-1$. Use rotated copies of the example of A at finitely many points.

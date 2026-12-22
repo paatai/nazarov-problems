@@ -3,7 +3,8 @@
 # M1: dynamic program on the boundary of R (n nodes, refined) with P as an optional vertex; M2: chain A0, V, E with P in the interior of the edge VE.
 import numpy as np
 from scipy.optimize import minimize_scalar
-def I(z1, s1, z2, s2): return (s1 - s2) / z1 if abs(z2 - z1) < 1e-10 else (s1 * z2 - s2 * z1) / (z2 - z1) * np.log(z2 / z1)
+def I(z1, s1, z2, s2):      # int rho dr/sin r over an edge = (V x V') int_0^1 du/((1-u)z1+u z2); stable for z1 close to z2, also for very small z
+    t = (z2 - z1) / z1; return (s1 * z2 - s2 * z1) * (np.log1p(t) / (z2 - z1) if abs(t) > 1e-9 else (1 - t / 2) / z1)
 def M1(r0, re, t0, te, R, lam, P, n, graded=False, more=(), corners=True):
     th = np.linspace(0, np.pi / 2, n + 1)[1:-1]
     if graded: th = np.r_[th, np.geomspace(2e-5, .2, n), np.arctan2(P[0], P[1]) * (1 + np.geomspace(1e-4, .3, 40)), np.arctan2(P[0], P[1]) * (1 - np.geomspace(1e-4, .9, 40))]; th = th[th < np.pi / 2 - 1e-9]

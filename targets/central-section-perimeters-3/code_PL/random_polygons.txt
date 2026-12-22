@@ -1,0 +1,1 @@
+21934 admissible polygons; smallest a-L = 0.0269 at rho0=1.2105 a=-2.1384; violations 0

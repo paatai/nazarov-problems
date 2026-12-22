@@ -51,5 +51,7 @@ Strengthenings of Theorems A and B found by hostile audit A (its Section 5): the
 ## Open
 p ≠ 2; tests on indicators in A for n ≥ 2 and arbitrary measures; for n ≥ 2 and non-degenerate kernels other than the Riesz vector, whether the local tests on cubes imply the A_2 conditions; degenerate kernels and arbitrary measures (one Riesz transform); an analogue of the Cotlar–Sadosky criterion; a refereed proof of (H).
 
+*Addition, 22 December 2026, 11:47 PT.* The third item is answered: for every non-degenerate kernel and every n the one-tailed A_2 conditions follow from the two local tests on cubes (`targets/two-weight-tests-2/AUDIT.md`, Theorem 1, unconditional). By Theorem 3 there the term A_2^{1/2} in the equivalence of Theorem C can be omitted for Stein elliptic kernels; this equivalence stays conditional on (H).
+
 ## Recorded
 Sheet N017 (partial; literature status PARTIALLY SOLVED), 22 December 2026, 00:05 PT. Addition (R, A⁺, B⁺): 22 December 2026, 01:59 PT; credits corrected 02:08 PT.

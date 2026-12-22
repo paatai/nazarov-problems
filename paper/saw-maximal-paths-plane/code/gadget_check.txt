@@ -1,0 +1,2 @@
+K = 60..419, 500, 777, 1000, 1500: H is a path from e_1 to e_2 in D, rooms as claimed; J >= K^2/50 and |H| >= K^2/6 for K >= 200
+Lemma 6.5: 256 cases, 3 without bump and free turn at o; in these cases 0 or 4 neighbours of o belong to the path

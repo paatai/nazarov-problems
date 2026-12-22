@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target zygmund-exponent-4 (problem N133), second report constructor_A2.md. PARTIAL: beta* stays in [1,2]; everything below is proved.
+Theorem 6 (strengthens Theorem 2 of constructor_A.md): dust with one hole of relative size <= rho_j <= 1/64 per d_j-cell at arbitrary positions, any number L of scales, integer ratios Q_j >= 16A, d_1 <= mu/4, A = |I|/mu:
+ log C(E,Lambda) <= C (R/mu)(1 + A sum rho_j + A sum 1/Q_j) log(2AR/mu). No term with L.
+Corollary 7: if sum rho_j <= 1/2, sum 1/Q_j <= 1, Q_j >= 32, then log C(E,Lambda) <= C (R/mu) log(2R/mu) for any number of scales. So the factor log(2K) for K arcs is not needed for such sets.
+Uses (F1)-(F3), (3.1) and Lemma 1 of constructor_A.md (md5 0ab722f300847d65e66a4d826f675eec, unchanged).
+The sheet text proposed in constructor_A2.md, Section 9, replaces the one in constructor_A.md, Section 11.
+Open: ratios Q_j of order n or smaller at L >> n scales (bounded ratios: Cantor-type sets); beta* < 2 for all sets.
+Time: 11:42 PT, 22 December 2026
+md5 of constructor_A2.md: a5aaf3db93d227896dd76785c78341c8

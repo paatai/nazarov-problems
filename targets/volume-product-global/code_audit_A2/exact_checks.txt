@@ -1,0 +1,5 @@
+(1) False
+(2) violations: 0
+(3) True
+(4) max error 7.9e-31
+(5) decreasing: True  max n^3 E_4 lam_4^2 = 46.44  limit 36

@@ -1,0 +1,13 @@
+(1) n=3  |det d nu| = 0.786025   formula 0.786025
+(1) n=4  |det d nu| = 0.754828   formula 0.754828
+(1) n=6  |det d nu| = 0.195344   formula 0.195344
+(1) n=9  |det d nu| = 7.309956   formula 7.309956
+(2) Lap^2 (1-t^2)^(-1/2) - formula = 0
+    n=20: eigenvalues E_k^2 lambda_k^2 confirmed for k=2..8; sup |K_m| / (n^(2-m/2)(1+(sqrt n t)^m)(1-t^2)^(-5/2)): m=2: 1.56, m=4: 18.59, m=6: 196.89, m=8: 2149.40
+    n=50: eigenvalues E_k^2 lambda_k^2 confirmed for k=2..8; sup |K_m| / (n^(2-m/2)(1+(sqrt n t)^m)(1-t^2)^(-5/2)): m=2: 2.35, m=4: 18.21, m=6: 179.18, m=8: 1955.60
+    n=100: eigenvalues E_k^2 lambda_k^2 confirmed for k=2..8; sup |K_m| / (n^(2-m/2)(1+(sqrt n t)^m)(1-t^2)^(-5/2)): m=2: 2.65, m=4: 18.07, m=6: 173.42, m=8: 1889.36
+    n=200: eigenvalues E_k^2 lambda_k^2 confirmed for k=2..8; sup |K_m| / (n^(2-m/2)(1+(sqrt n t)^m)(1-t^2)^(-5/2)): m=2: 2.79, m=4: 17.98, m=6: 170.32, m=8: 1852.49
+(4) n=7: largest ratio (E_{k+2}lambda_{k+2})/(E_k lambda_k), k>=4: 0.9998
+(4) n=8: largest ratio (E_{k+2}lambda_{k+2})/(E_k lambda_k), k>=4: 0.9995
+(4) n=20: largest ratio (E_{k+2}lambda_{k+2})/(E_k lambda_k), k>=4: 0.9965
+(4) n=300: largest ratio (E_{k+2}lambda_{k+2})/(E_k lambda_k), k>=4: 0.9315

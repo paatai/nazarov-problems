@@ -1,0 +1,16 @@
+(15, 90, 120, 135) p = 5 : pairs (P,R): 845185 ; Im M not identically 0 and all conditions hold: 0
+     of these with P, R not divisible by p: []
+     Im M identically 0: 681 pairs; discriminant totally non-negative: 672 ; of these with P, R not divisible by p: 664
+     discriminant a square in K: 2 ; not divisible by p: []
+(15, 90, 135, 120) p = 5 : pairs (P,R): 845185 ; Im M not identically 0 and all conditions hold: 0
+     of these with P, R not divisible by p: []
+     Im M identically 0: 681 pairs; discriminant totally non-negative: 600 ; of these with P, R not divisible by p: 596
+     discriminant a square in K: 0 ; not divisible by p: []
+(15, 90, 120, 135) p = 7 : pairs (P,R): 9173505 ; Im M not identically 0 and all conditions hold: 0
+     of these with P, R not divisible by p: []
+     Im M identically 0: 2241 pairs; discriminant totally non-negative: 2142 ; of these with P, R not divisible by p: 2136
+     discriminant a square in K: 0 ; not divisible by p: []
+(15, 90, 135, 120) p = 7 : pairs (P,R): 9173505 ; Im M not identically 0 and all conditions hold: 0
+     of these with P, R not divisible by p: []
+     Im M identically 0: 2241 pairs; discriminant totally non-negative: 1734 ; of these with P, R not divisible by p: 1730
+     discriminant a square in K: 0 ; not divisible by p: []

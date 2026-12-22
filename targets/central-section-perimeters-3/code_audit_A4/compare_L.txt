@@ -1,0 +1,11 @@
+rho0 1.000  smallest a(S) found -1.0029  L -1.0337  room 0.0308
+rho0 1.040  smallest a(S) found -1.2167  L -1.2638  room 0.0471
+rho0 1.080  smallest a(S) found -1.4530  L -1.4951  room 0.0421
+rho0 1.100  smallest a(S) found -1.5780  L -1.6088  room 0.0308
+rho0 1.120  smallest a(S) found -1.6921  L -1.7280  room 0.0359
+rho0 1.130  smallest a(S) found -1.7469  L -1.7955  room 0.0486
+rho0 1.140  smallest a(S) found -1.8025  L -1.8631  room 0.0606
+rho0 1.150  smallest a(S) found -1.8591  L -1.9274  room 0.0683
+rho0 1.160  smallest a(S) found -1.9166  L -1.9917  room 0.0751
+rho0 1.180  smallest a(S) found -1.9939  L -2.0873  room 0.0934
+rho0 1.200  smallest a(S) found -2.0817  L -2.1521  room 0.0704

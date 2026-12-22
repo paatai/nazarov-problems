@@ -298,3 +298,13 @@ contradicts the shape of the pieces; if $n=2p$, both are even, a contradiction m
 number field; the equation $L^2=n\cdot\mathrm{area}$ is reduced modulo $p$ and shows that a side of the triangle or a segment inside would have to contain too
 many sides of pieces, or that the shape of the pieces could be varied, which is impossible by the equality case of Minkowski's inequality for mixed areas.
 ```
+
+## Errata after the audit (22 December 2026, 11:46 PT; added by the recorder, the text above is unchanged)
+
+Audited version: md5 41e6600818e8206ccfb0e282da92a7ce. No statement and no step of a proof changes; all points are credits or wording. Source: `audit_hostile_A2.md`, Section 5 (R1–R3, O1, O2).
+
+- **E1 (4.1 and Section 7; R1).** For triangular pieces the case n = 2p follows at once from Laczkovich's list and from Beeson, arXiv:1812.07014v4, Corollary 1 (based on a theorem of J. P. Harries): if the angles are not rational multiples of 180°, then n = m²ab with the sides a, b at the angle 60 or 120, coprime integers ≥ 2. For n = 2p this gives {a,b} = {2,p} and c² = (p∓1)²+3, which is not a square for p ≥ 5. Claim 6(b) for triangles follows in the same way, because 8 divides ab if ab is even. So for triangles Claims 5 and 6(b) are known in substance.
+- **E2 (Section 7; R2).** P. Majer asked on 3 May 2025 (comment at MathOverflow 491729) whether a triangle can be dissected into congruent m-gons with m > 4; according to the reply, for convex pieces neither an example nor a proof of impossibility was known. Claim 4 answers this for the equilateral triangle. For k ≥ 6 a triangle is not a union of convex k-gons, congruent or not: B. Bernheim, Th. Motzkin, Comment. Math. Helv. 22 (1949), 93–102, Theorem 5, with credit to P. Mahlo (1908). It is a union of nine, but not of fewer, convex pentagons (Mathematics Stack Exchange 5083351, 2025). So only the case k = 5 of Claim 4 is new.
+- **E3 (Section 9; R3).** The proposed text is replaced by the one on the sheet N230, which also contains the corrections of the first part.
+- **E4.** The credit to Laczkovich for the additive function (E5 in the errata of `constructor_A.md`) applies here as well.
+- **E5 (optional; O1, O2).** 4.11: in the orders 30,45,165,120 and 30,120,45,165 with all κ_T = 1 the values ζ, resp. −ζ, have no partner; this excludes them faster. 2.4: a full vertex with only one of the corners d, e is impossible because 225 and 195 are not multiples of 30.

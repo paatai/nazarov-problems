@@ -1,0 +1,9 @@
+right arc, |P| close to R: rho0 1.0684 rho_e 0.593 slope bound 1.6248 tilt -0.114 R 1.1451 lambda 1.012 P (0.0544,1.1235) |P| 1.12482
+   V = (0.04911591, 1.134522), |V| = 1.13559, slope of A0V 1.34625; value 2.30623284972
+   boundary chains: scan of one vertex 2.30609009115 ; optimization with up to 4 vertices (double precision) 2.3060900911, angles [] ;  EXCESS 0.0001428
+right arc, |P| close to R: rho0 1.0823 rho_e 0.692 slope bound 1.564 tilt -0.482 R 1.1555 lambda 1.089 P (0.053,1.1325) |P| 1.13374
+   V = (0.04635134, 1.144283), |V| = 1.14522, slope of A0V 1.33725; value 2.35971052312
+   boundary chains: scan of one vertex 2.35959570407 ; optimization with up to 4 vertices (double precision) 2.3595957041, angles [0.00013 0.0006  0.03643 0.03755] ;  EXCESS 0.0001148
+left arc, |P| = beta(R): rho0 0.953 rho_e 0.7103 slope bound 1.3417 tilt -0.366 R 1.2103 lambda 1.195 P (0.0223,0.9746) |P| 0.974855
+   V = (0.02079973, 0.9767252), |V| = 0.976947, slope of A0V 1.14065; value 2.21930158109
+   boundary chains: scan of one vertex 2.21929284131 ; optimization with up to 4 vertices (double precision) 2.2192928413, angles [] ;  EXCESS 8.74e-6

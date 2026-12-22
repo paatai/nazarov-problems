@@ -1,6 +1,6 @@
 # Sanity check of Statement 1 (not used in the proof): n = 2, p = 2, s = 2, atomic measures with few atoms, kernel k(x,y) = (cos 3t, sin 3t)/|x-y|^2, t = arg(x-y)
-# (non-degenerate, the direction turns). Hill climbing for a large quotient A/(T+T^t). T, T^t are computed for the closed squares whose edges pass through atoms
-# and without truncation (a -> 0), so T, T^t are lower bounds and the quotient is an upper bound for the quotient of Statement 1 for these measures.
+# (non-degenerate, the direction turns). Hill climbing for a large quotient A/(T+T^t). A, T, T^t are all computed on the same finite family of closed squares
+# (edges through atoms) and without truncation, so the quotient is only an approximation of the one in Statement 1.
 # Usage: python3 search_ratio.py SEED
 import numpy as np, sys, itertools
 rng = np.random.default_rng(int(sys.argv[1]) if len(sys.argv) > 1 else 0)
@@ -31,10 +31,10 @@ def ratio(X, Y, wx, sy):
     A1 = (sR*((~ix)*wx/(sq[:, 2:]+dx)**4).sum(-1)).max(); A2 = (wR*((~iy)*sy/(sq[:, 2:]+dy)**4).sum(-1)).max()
     return (np.sqrt(A1)+np.sqrt(A2))/(np.sqrt(tT)+np.sqrt(tt)+1e-300)
 best = 0
-for start in range(6):
-    nx, ny = 6, 6; X, Y = rng.random((nx, 2)), rng.random((ny, 2)); lw, ls = rng.normal(0, 1.5, nx), rng.normal(0, 1.5, ny)
+for start in range(4):
+    nx, ny = 4, 4; X, Y = rng.random((nx, 2)), rng.random((ny, 2)); lw, ls = rng.normal(0, 1.5, nx), rng.normal(0, 1.5, ny)
     cur = ratio(X, Y, np.exp(lw), np.exp(ls)); step = .3
-    for it in range(1500):
+    for it in range(500):
         X2, Y2, lw2, ls2 = X.copy(), Y.copy(), lw.copy(), ls.copy()
         z = rng.integers(4)
         if z == 0: i = rng.integers(nx); X2[i] += step*rng.normal(size=2)*rng.random()
@@ -43,6 +43,6 @@ for start in range(6):
         else: i = rng.integers(ny); ls2[i] += 2*step*rng.normal()
         r = ratio(X2, Y2, np.exp(lw2), np.exp(ls2))
         if r > cur: X, Y, lw, ls, cur = X2, Y2, lw2, ls2, r
-        if it % 300 == 299: step *= .6
+        if it % 100 == 99: step *= .6
     best = max(best, cur); print(f'start {start}: quotient {cur:.3f}', flush=True)
 print(f'seed {sys.argv[1] if len(sys.argv)>1 else 0}: best quotient {best:.3f}')

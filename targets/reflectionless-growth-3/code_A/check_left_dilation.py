@@ -1,10 +1,9 @@
 # Curated by Paata Ivanisvili
 """Sanity check of the monotone step for two-sided configurations (no proof uses it).
-Start: a finite configuration in a weak harmonic confinement; block of particles a..N, particle N
-pinned, right exterior frozen, gaps of the left exterior multiplied by S (left exterior attached to
-the block).  The block is kept with the force differences it had at S = 1 replaced by 0-equilibrium
-differences after absorbing the confinement into the frozen right exterior is NOT possible exactly,
-so we first re-solve the block for S = 1 (force differences 0) and then compare S > 1 with S = 1."""
+A block of particles a..N between two exteriors.  Particle N and the right exterior are fixed; the
+left exterior is attached to the block and its gaps are multiplied by S.  For every S the gaps of the
+block are solved so that the force differences inside the block vanish.  Printed: the largest increase
+of g_i(S)/g_i(1) along the block (Lemma 1 and Proposition 3 of constructor_A2.md: it is <= 0)."""
 import numpy as np
 rng = np.random.default_rng(3)
 

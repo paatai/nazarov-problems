@@ -38,12 +38,14 @@
 \url{https://web.archive.org/web/20080828193020/http://www.math.wisc.edu/%7Enazarov/unsolvedbody.html}, problem~2
 (anchor \texttt{\#pr2}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q2.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: every square class is attained: for every
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: (1)~every square class is attained: for every
 $n\ge1$ all but finitely many of the numbers $nj^2$, $j=1,2,\dots$, are admissible, with convex pieces with at most four sides. This follows from
 a conjecture of M.~Reid (2007), which we prove: for every odd $m$, the trapezoid formed by $m$ unit triangles in a row tiles every large equilateral
 triangle whose area is a multiple of $m$, and all large scaled copies of itself. So there are infinitely many non-similar trapezoids, not
-parallelograms, that can be divided into congruent smaller copies of themselves (a question of Heo and Laczkovich, 2025). The set of all admissible $n$ is not
-determined; in particular $n=7$ remains open --- see the section \emph{Our progress} below.
+parallelograms, that can be divided into congruent smaller copies of themselves (a question of Heo and Laczkovich, 2025). (2)~Congruent \emph{convex}
+pieces have at most four sides, for every number $n\ge2$ of pieces, and for a prime $p\ge5$ their number is neither $p$ nor $2p$. So $7,11,13,14,17,19$, the undecided numbers
+up to $20$, are impossible with convex pieces. The set of all admissible $n$ is not determined; in particular $n=7$ remains open, because pieces may be non-convex or
+disconnected --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -82,8 +84,8 @@ triangle whose side is a multiple of $5$ and at least $30$, and its own copy sca
 all sufficiently large scaled copies of itself. Nothing of this was published.
 \item \emph{A report on all straight polyiamonds.} Sicherman's web catalogue \cite{Sic} (revision of 17~December 2026) reports that T.~Chow proved in
 2026, with automated assistance, that for every odd $m$ the straight $m$-iamond tiles \emph{some} equilateral triangle; the question is also listed in
-\cite{Kag}. We found no manuscript. The statement would imply that for every $n$ there is a $j$ with $nj^2\in S$. The theorem below is stronger, and its
-proof is independent of this report. Z.~He \cite{He} (December 2026, unrefereed) counts tilings of trapezoids by straight $m$-iamonds, and leaves the
+\cite{Kag}. We found no manuscript. The statement would imply that for every $n$ there is a $j$ with $nj^2\in S$. Reid's conjecture, which is proved in
+Section~\ref{sec:ours}, is stronger, and the proof there is independent of this report. Z.~He \cite{He} (December 2026, unrefereed) counts tilings of trapezoids by straight $m$-iamonds, and leaves the
 existence for general $m$ open.
 \end{itemize}
 \item \emph{Connected pieces made of grid cells.} A.~Ferudun \cite{OEIS} (29~September 2026) counted by computer the tilings of the triangle
@@ -91,21 +93,28 @@ of side $n$ in the unit triangular grid by $n$ congruent polyiamonds, that is, c
 grid. There are none if $n\equiv2\pmod4$ (a counting argument), and for $n\le32$ they exist only for $n=1,3,4,9,12,16,24,25,27$. In
 particular there are none for $n=7$ and $n=11$.
 \item \emph{Five convex pieces are impossible.} Z.~He \cite{He5} (10~December 2026, unrefereed): an equilateral triangle cannot be divided into $5$
-congruent convex pieces; reflected copies are allowed, and the pieces need not meet edge to edge. This was a question of 2020 \cite{QA5}.
-Triangular pieces are excluded by \cite{BR26}, pieces with five or more sides by counting edges, and quadrilaterals by a finite computation in exact arithmetic.
-We repeated the computation with an independent program for pieces with $3$, $4$ and $5$ sides, with the same result; for six or more sides a
-count of the angles suffices. The number $5$ itself is admissible, because pieces may be disconnected.
+congruent convex pieces; reflected copies are allowed, and the pieces need not meet edge to edge. This was a question of 2020 \cite{QA5}; its author had noted that
+convex pieces are polygons, and had proved in an answer that no triangle is a union of five convex pentagons with disjoint interiors. Triangular pieces are excluded by \cite{BR26},
+and quadrilaterals by a finite computation in exact arithmetic. We repeated the computation with an independent program for pieces with $3$, $4$ and $5$ sides, with the same
+result. The number $5$ itself is admissible, because pieces may be disconnected. For all primes $p\ge5$, and for $2p$, see Section~\ref{sec:ours}.
+\item \emph{Convex pieces with five or more sides.} For $k\ge6$ no triangle is a union of convex $k$-gons with disjoint interiors, congruent or not (P.~Mahlo 1908; B.~Bernheim and
+Th.~Motzkin \cite[Thm.~5]{BM49}). For convex pentagons nine pieces are possible, but not fewer \cite{QA6}. P.~Majer asked in 2025 whether a triangle can be divided into
+\emph{congruent} $m$-gons with $m>4$; according to the reply, for convex pieces neither an example nor a proof of impossibility was known \cite{MO2}. For the equilateral triangle
+and convex pieces it is impossible, see Section~\ref{sec:ours}.
 \item \emph{Results for triangular pieces only} (they do not settle the question for polygonal or disconnected pieces):
 \begin{itemize}
 \item Laczkovich \cite[Thm.~3.3]{Lac}: if $x,y$ are non-zero integers with $x+2y\ne0\ne y+2x$, then for some positive
 integer $k$ the equilateral triangle can be dissected into $|xy(x+2y)(y+2x)|\,k^2$ congruent triangles. The squarefree
 parts of these numbers include $5,6,10,13,14,15,21,30,35,39,\dots$ \cite{QA}.
+\item Laczkovich \cite[Thm.~3.3]{Lac12}: the equilateral triangle can be divided into congruent triangles with given angles (for some number of pieces) if and only if the angles
+are $30^\circ,30^\circ,120^\circ$ or $30^\circ,60^\circ,90^\circ$, or one of them is $60^\circ$ or $120^\circ$ and the sides are commensurable.
 \item Feng, Liu, Pan and Tian \cite{FLPT} recall that an integer $n>3$ is a \emph{tiling number} (the equilateral triangle
 can be dissected into $nk^2$ congruent triangles for some integer $k$) if and only if at least one of the elliptic curves
 $\pm ny^2=x(x-1)(x+3)$ has positive Mordell--Weil rank, and study the curves for squarefree $n\equiv3,7\pmod{24}$.
 \item Beeson \cite{Bee1}: no triangle can be cut into $7$ or into $11$ congruent triangles. Beeson \cite{Bee2} (v4, Nov
 2026; all theorems formalized in a proof assistant): an equilateral triangle cannot be cut into $N$ congruent triangles when $N>3$ is
-prime. Beeson \cite{Bee3} (2026) claimed that no isosceles triangle can be cut into a prime number $N>3$ of congruent triangles,
+prime; and if the angles of the pieces are not rational multiples of $180^\circ$, then $N=m^2ab$ with coprime integers $a,b\ge2$ (Corollary~1 there, based on a theorem of
+J.~P.~Harries). Beeson \cite{Bee3} (2026) claimed that no isosceles triangle can be cut into a prime number $N>3$ of congruent triangles,
 but withdrew the paper on 24~September 2026 (``Lemma 9 is not correct as stated''); the statement is now claimed in an unrefereed
 manuscript of V.~Bonfioli \cite{Bon26}, supported by proof-assistant checks (literature re-check of 21~December 2026). The prime numbers that
 occur for \emph{some} triangle are $2$, $3$ and the primes $\equiv1\pmod4$; a proof was first made public by D.~Paliy \cite{Pal} on 29~September 2026,
@@ -127,15 +136,52 @@ dissections.
 Laczkovich's theorem, some multiples $sk^2$ for each squarefree $s$ listed above), and $7j^2$ for every $j\ge36$: public but unrefereed
 tilings by straight $7$-iamonds (T.~Sirgedas, answer in \cite{QA2}, 2021, a trapezium that stacks to a triangle; C.~Cain, November 2026, every
 triangle whose side is a multiple of $7$ and at least $252$, reported in \cite{Sic}) realize M.~Reid's claim. Cutting each of these
-trapezoids along its axis gives $14j^2\in S$ for $j\ge36$ as well. For all other square classes see the theorem below. Among $n\le20$ the undecided values are
+trapezoids along its axis gives $14j^2\in S$ for $j\ge36$ as well. For all other square classes see the corollary in Section~\ref{sec:ours}. Among $n\le20$ the undecided values are
 $7,11,13,14,17,19$ (tabulation of the known constructions in this project's openness check). The known
-impossibility results concern special pieces only: triangles (primes $N>3$) \cite{Bee2}, five convex pieces \cite{He5}, and pieces made of grid cells
-(\cite{OEIS} and the finite results below). No integer is known to lie outside $S$.
+impossibility results concern special pieces only: triangles (primes $N>3$) \cite{Bee2}, five convex pieces \cite{He5}, convex pieces whose number is $p$ or $2p$ with a prime
+$p\ge5$ (Section~\ref{sec:ours}), and pieces made of grid cells (\cite{OEIS} and the finite results in Section~\ref{sec:ours}). No integer is known to lie outside $S$.
 \end{itemize}
 
-\section{Our progress}
+\section{Our progress}\label{sec:ours}
 verified (passed hostile audit and blind reconstruction) --- partial
 
+\subsection*{Convex pieces}
+\begin{theorem*}[congruent convex pieces]
+(a) An equilateral triangle cannot be divided into congruent convex pieces with five or more sides, for any number of pieces.\\
+(b) Let $p\ge5$ be a prime number. An equilateral triangle cannot be divided into $p$ or into $2p$ congruent convex pieces.\\
+(c) If an equilateral triangle is divided into congruent convex quadrilaterals, then their angles (in degrees, in cyclic order, up to reflection) are
+$(60,\theta,120,180-\theta)$ with $0<\theta\le90$, or $(60,90,90,120)$, or $(60,30,150,120)$, or they form, in some order, one of the sets
+$\{30,90,120,120\}$, $\{20,80,120,140\}$, $\{15,90,120,135\}$, $\{30,45,120,165\}$.\\
+Reflected copies are allowed, and the pieces need not meet edge to edge.
+\end{theorem*}
+\noindent So $7,11,13,14,17,19$, the numbers up to $20$ that are undecided for general pieces, are impossible with convex pieces. For $n\le20$ convex pieces exist
+for $n=1,2,3,4,6,8,9,12,16,18$; they do not exist for $n=5,7,10,11,13,14,17,19$; the numbers $15$ and $20$ are undecided.
+
+\smallskip
+\noindent\emph{Credits.} Finitely many convex pieces are automatically polygons, because any two of them are separated by a line \cite{QA5,He5}. For triangular pieces (b) is due to
+Beeson \cite{Bee2}; for $2p$ it follows at once from Laczkovich's list of the possible triangles \cite{Lac12} and Corollary~1 of \cite{Bee2}. For $5$ pieces (b) was obtained by
+Z.~He \cite{He5}. (The texts \cite{Bee2,He5} are preprints.) For six or more sides (a) is classical \cite{BM49}. The main tool of the proof, the sum of
+$\chi(\text{direction})\cdot\text{length}$ explained below, is a function that Laczkovich \cite[Section~4, formula~(14)]{Lac12} used for triangular pieces. Part (a) for five sides, part (b) for
+quadrilaterals and more than five pieces, and part (c) are new as far as we can tell.
+
+\smallskip
+\noindent\emph{Idea of the proof.} Counting angles shows, for every number $n\ge2$ of pieces, that the pieces have at most five sides, and that their angles in degrees are
+$\{60,120,\theta,180-\theta\}$ or one of nine other sets for quadrilaterals, and $\{60,120,x,y,z\}$ with $x+y+z=360$ or one of two other sets for pentagons. For pentagons the pieces
+near a corner of the triangle are forced, and after at most five pieces a corner with a large angle would lie in the interior of a side of another piece, two angles would not fit, or a
+piece would leave the triangle. Similar arguments at the corners and along the sides of the triangle, together with the sums explained next, leave the list (c). For quadrilaterals let $\chi$ be a homomorphism from the group of directions to the roots of unity with
+$\chi(-1)=-1$ and $\chi(e^{2\pi i/3})=1$. If we add $\chi(\text{direction})\cdot\text{length}$ over the boundaries of all pieces, everything inside cancels, and the sides of the
+triangle give $3L$, where $L$ is the side of the triangle. (For triangular pieces with an angle $60$ and values $\pm1$ this is the coloring equation of Beeson \cite{Bee2}.) For the
+angles $60,\theta,120,180-\theta$ in this order, $\theta\le90$ and $\theta\ne30,60,80,90$, this gives two integers $N_1,N_{-1}$, sums of $n$ signs, with $N_1N_{-1}=3n$. If $n=2p$, both are
+even, which is impossible modulo $4$. If $n=p$, one of them is $p$, so all its signs are equal; then three angles $120$ meet at one inner vertex, all other vertices except the corners
+of the triangle are of two kinds, and the lengths along the segments of the dissection contradict the shape of the pieces. For the remaining special angles the equation $L^2=nA$ is
+used modulo $p$, where $A$ is the area of a piece in units of the equilateral triangle with side $1$. It shows that all pieces have the same value of $\chi$ on corresponding sides (or
+that there are only two kinds of pieces), which contradicts the angles at the vertices or the lengths along the segments; or that each side of the triangle contains at least $p$ sides
+of pieces, which is too much; or that a non-trivial integer relation between the side lengths has too many terms to occur along a segment. In the last case only trivial relations
+occur, so the shape of the pieces could be varied, and this is impossible by the equality case of Minkowski's inequality for mixed areas. Three finite steps (the list of angles of
+pentagons, and norms of algebraic numbers for quadrilaterals with angles that are multiples of $15$ or $20$) were done by exact computation, twice and independently. For $n=5$ and
+$n=7$ a complete enumeration of the combinatorial types gives a second proof.
+
+\subsection*{All square classes}
 \begin{theorem*}[conjecture of M.~Reid]
 Let $m=2k+1\ge3$ be odd, and let $P_m$ be the straight $m$-iamond, that is, the trapezoid with legs $1$, parallel sides $k$, $k+1$ and angles $60^\circ$,
 $120^\circ$. For integers $R,L\ge1$ let $D(R,L)$ be the trapezoid with legs $R$, parallel sides $L$, $L+R$ and the same angles. There are numbers $R_0,L_0,N_0$,
@@ -163,7 +209,7 @@ copies of $P_5$, and that $\lambda P_5$ cannot be tiled for $2\le\lambda\le10$.)
 $m$ and $N$, cut $\lambda P_m$ into $T_\lambda$ and a parallelogram with sides $\lambda$, $k\lambda$. So the result reported in \cite{Sic} would give the same answer.
 
 \medskip
-\noindent\textbf{Proof of the theorem.} Measure areas in unit triangles. The area of $D(R,L)$ is $R(R+2L)$, that of $T_N$ is $N^2$, and that of $P_m$ is $m$; so ``only if'' is clear.
+\noindent\textbf{Proof of Reid's conjecture.} Measure areas in unit triangles. The area of $D(R,L)$ is $R(R+2L)$, that of $T_N$ is $N^2$, and that of $P_m$ is $m$; so ``only if'' is clear.
 
 \smallskip
 \noindent\emph{Step 1: filling rows.} Put the long side of $D(R,L)$ on top and cut it into $R$ rows of unit triangles (cells). We number the cells of row $j$ from left to
@@ -254,9 +300,9 @@ $R(R+2tP)=N^2-(tP)^2$ is divisible by $m$; if $N$ is large, then $tP\ge L_0$. (i
 \noindent\emph{Remarks.} The condition ``large'' cannot be dropped: there are no tilings of $T_N$ by $P_5$ for $N<30$ \cite{MO} and by $P_7$ for $N\le42$. As a check, a computer carried out the
 construction with explicit tiles for $m=3,5,7,9$ (trapezoids with up to $1.7\cdot10^8$ tiles). The lengths of the rows modulo $m$ were used before by T.~Sirgedas \cite{QA2} for $m=7$ in a computer search; he found that
 a tiled trapezoid needs at least $15$ rows. The group $G$ is related to the tile homotopy group of Conway and Lagarias \cite{CL}; such groups usually serve to prove that
-tilings do not exist. The theorem and the corollary are new as far as we can tell; the conjecture is due to Reid.
+tilings do not exist. The proof of the conjecture and the corollary are new as far as we can tell; the conjecture is due to Reid.
 
-\medskip
+\subsection*{Finite results, and a by-product}
 \noindent\textbf{Finite impossibility results for grid-aligned pieces} (earlier, computer-assisted). In the unit triangular grid, call a piece \emph{cell-made} if it is a union of unit cells, and
 \emph{tile-made} if it is a union of the six barycentric $30$-$60$-$90$ triangles into which each cell is cut; in both families the pieces are moved by symmetries of the grid. SAT computations whose
 unsatisfiability certificates were checked by proof checkers give: the triangle of side $7$ cannot be cut into $7$ congruent cell-made pieces, nor into $7$, $14$ or $42$ congruent tile-made pieces (for
@@ -266,14 +312,37 @@ $7$ and $11$ are also contained in the computation of Ferudun \cite{OEIS}; for d
 substance. These are statements about restricted finite families; none of them settles $7\in S$.
 
 \medskip
+\noindent\textbf{A by-product: an odd number of congruent convex pieces in a rectangle.} This does not concern the question above.
+\begin{theorem*}[rectangles]
+If a rectangle is divided into an odd number of congruent convex polygons (reflected copies are allowed, and the pieces need not meet edge to edge), then these polygons are
+rectangles.
+\end{theorem*}
+\noindent For the square this was asked for prime numbers by Yuan, Zamfirescu and Zamfirescu \cite[Problem~4]{YZZ} and conjectured for all odd numbers by Rao, Ren and Wang
+\cite[Conjecture~1]{RRW}, who also asked for rectangles (Question~2 there). Known were $3,5,7,9$ pieces in a square and $3,5,7$ in a rectangle \cite{Mal,YZZ,MR}, triangles \cite{Mon},
+right trapezoids in a square, and pieces with at least six sides \cite{RRW}; that convex pentagons never divide a rectangle was announced in \cite{RRW}. Consequences: a square can be
+divided into $n\ge2$ congruent convex polygons that are not rectangles if and only if $n$ is even; for a prime $p\ge3$ the $p$ parallel strips are the only division of a square into
+$p$ congruent convex pieces. New as far as we can tell.
+
+\smallskip
+\noindent\emph{Idea.} Let $\chi$ be a homomorphism from the group generated by the directions of all sides to the roots of unity of $2$-power order with $\chi(-1)=-1$. The sum of
+$\chi(\text{direction})\cdot\text{length}$ over the boundaries of all pieces (again the function of Laczkovich \cite{Lac12}) is $0$, because opposite sides of the rectangle cancel. It is $P\ell+R\bar\ell$, where $\ell$
+belongs to one piece, and $P,R$ are sums of one root of unity for every direct, respectively reflected, piece. Modulo the prime over $2$ these roots are $1$; so for an odd number of
+pieces $|P|\ne|R|$ and $\ell=0$. Hence, if two sides are called equivalent when their directions differ by $\pm$ a root of unity of odd order, the signed sum of the lengths is $0$ in
+every class. For quadrilaterals this and the right angles of the rectangle leave only rectangles; more than five sides are impossible by counting \cite{RRW}; for pentagons one
+combines it with the parity of the angles.
+
+\medskip
 \noindent\textbf{What remains open.} The set $S$ itself, in particular whether $7\in S$ (among $n\le20$ the undecided values are $7,11,13,14,17,19$), and explicit values of $j_0(n)$; for $n=7$ the
-cases $7j^2$ with $2\le j\le35$. No integer is known to lie outside $S$. For convex pieces $5$ is impossible \cite{He5}, and we know of no
-other excluded value.
+cases $7j^2$ with $2\le j\le35$. No integer is known to lie outside $S$; the theorem on convex pieces does not decide $7\in S$, because pieces may be non-convex or disconnected
+(and $5,10\in S$, although $5$ and $10$ are impossible with convex pieces). For convex pieces the smallest undecided numbers are $15$ and $20$; for them the equation
+$N_1N_{-1}=3n$ above has admissible solutions, $45=5\cdot9$ and $60=6\cdot10$.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 \smallskip
-\noindent Audit records: \texttt{targets/tiling-square-classes/AUDIT.md} (theorem and corollary),\\ \texttt{targets/triangle-dissection/AUDIT.md} (finite results).
+\noindent Audit records: \texttt{targets/congruent-pieces-small-n/AUDIT.md} (convex pieces, with complete proofs in the same folder),\\
+\texttt{targets/tiling-square-classes/AUDIT.md} (Reid's conjecture and the corollary),\\ \texttt{targets/triangle-dissection/AUDIT.md} (finite results),\\
+\texttt{targets/odd-congruent-rectangle/AUDIT.md} (rectangles, with complete proofs in the same folder).
 
 \noindent Paper on the finite results: Curated by Paata Ivanisvili, \emph{Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces},
 10~pages,\\ \texttt{paper/triangle-dissection/main.pdf}.
@@ -290,6 +359,8 @@ no.~1838617 on a public mathematics question-and-answer site (2016), with answer
 question 267095 (2017), \url{https://mathoverflow.net/questions/267095}.
 \bibitem{Lac} M.~Laczkovich, \emph{Tilings of triangles}, Discrete Math.\ \textbf{140} (1995), no.~1--3, 79--94;
 DOI~10.1016/0012-365X(93)E0176-5.
+\bibitem{Lac12} M.~Laczkovich, \emph{Tilings of convex polygons with congruent triangles}, Discrete Comput.\ Geom.\ \textbf{48} (2012), 330--372;
+DOI~10.1007/s00454-012-9404-x.
 \bibitem{FLPT} K.~Feng, Q.~Liu, J.~Pan, Y.~Tian, \emph{Quadratic twists of tiling number elliptic curves},
 arXiv:2405.11132 (2024).
 \bibitem{Bee1} M.~Beeson, \emph{No triangle can be cut into seven congruent triangles}, arXiv:1811.09723 (2018).
@@ -299,7 +370,7 @@ arXiv:2405.11132 (2024).
 of isosceles targets}, unrefereed manuscript, Zenodo (2026), DOI 10.5281/zenodo.23400433.
 \bibitem{Pal} D.~Paliy, \emph{Audit of the prime-count consequence}, note of 29~September 2026 (unrefereed),
 \url{https://github.com/DenisUkranian/erdos-634-tilings/blob/main/docs/prime-case-dependencies.md}.
-\bibitem{BR26} M.~Beeson, G.~Ro\c{s}u, \emph{Tiling a triangle into a prime number of congruent triangles}, arXiv:2607.23453 (July 2026; v4, 10~November 2026).
+\bibitem{BR26} M.~Beeson, G.~Ro\c{s}u, \emph{Tiling a triangle into a prime number of congruent triangles}, arXiv:2607.23453 (July 2026; v4, 10~November 2026); automated assistance disclosed by the authors.
 \bibitem{BLZ} M.~Beeson, M.~Laczkovich, Y.~X.~Zhang, \emph{Solution of Erd\H{o}s Problem 633}, arXiv:2604.03609 (2026).
 \bibitem{Dam} G.~Dam\'asdi, \emph{Unusual tilings}, blog post, 15 May 2025.
 \bibitem{Kv} Kvant, 2025, no.~7, p.~59 (answers to the problems for younger readers; in Russian).
@@ -310,13 +381,24 @@ of isosceles targets}, unrefereed manuscript, Zenodo (2026), DOI 10.5281/zenodo.
 \bibitem{He} Z.~He, \emph{Odd trapezoid tiles: triangular counts and entropy, hexagon tests, and fixed-height thresholds}, unrefereed manuscript, Zenodo (12~December 2026),
 DOI 10.5281/zenodo.25121319.
 \bibitem{He5} Z.~He, \emph{No equilateral triangle splits into five congruent convex pieces}, unrefereed manuscript, version~1.0, 10~December 2026, 7~pp.,
-DOI 10.5281/zenodo.25035492 (the record has been removed from the repository; text at
+DOI 10.5281/zenodo.25035492 (the record has been removed from the repository; now paper WRS-P006018, version~1, in the series \emph{World Research State},
 \url{https://worldresearchstate.com/research/papers/WRS-P006018/v/1/}).
-\bibitem{QA5} Mathematics Stack Exchange, question 3922559, \emph{Can an equilateral triangle be dissected into 5 congruent convex pieces?} (25~November 2020).
+\bibitem{QA5} Mathematics Stack Exchange, question 3922559, \emph{Can an equilateral triangle be dissected into 5 congruent convex pieces?} (25~November 2020), with an answer by its
+author RavenclawPrefect (30~November 2020).
+\bibitem{BM49} B.~Bernheim, Th.~Motzkin, \emph{A criterion for divisibility of $n$-gons into $k$-gons}, Comment.\ Math.\ Helv.\ \textbf{22} (1949), 93--102; DOI~10.1007/BF02568049.
+\bibitem{QA6} Mathematics Stack Exchange, question 5083351, \emph{A triangle cannot be dissected into fewer than 9 convex pentagons. Is there a simple proof of this claim?}
+(July 2025), with answers.
+\bibitem{MO2} MathOverflow, question 491729, \emph{Convex polygons that tile convex polygons with less number of sides} (2025); comments of 3~May 2025 to the answer of RavenclawPrefect.
 \bibitem{CL} J.~H.~Conway, J.~C.~Lagarias, \emph{Tiling with polyominoes and combinatorial group theory}, J.\ Combin.\ Theory Ser.~A \textbf{53} (1990), 183--208.
 \bibitem{LacQ} M.~Laczkovich, \emph{Quadrilateral reptiles}, Beitr.\ Algebra Geom.\ \textbf{64} (2023), 945--967; arXiv:2205.11068.
 \bibitem{HL} J.~Heo, M.~Laczkovich, \emph{Reptile trapezoids}, Beitr.\ Algebra Geom.\ \textbf{66} (2025), 871--889; DOI 10.1007/s13366-024-00771-w.
 \bibitem{Heo} J.~Heo, \emph{Reptile trapezoids}, arXiv:2404.01411v2 (April 2024); preprint version of \cite{HL}.
+\bibitem{YZZ} L.~Yuan, C.~T.~Zamfirescu, T.~I.~Zamfirescu, \emph{Dissecting the square into five congruent parts}, Discrete Math.\ \textbf{339} (2016), no.~1, 288--298;
+DOI~10.1016/j.disc.2015.08.009.
+\bibitem{RRW} H.~Rao, L.~Ren, Y.~Wang, \emph{Dissecting a square into congruent polygons}, Discrete Math.\ Theor.\ Comput.\ Sci.\ \textbf{22}:1 (2020), no.~21; arXiv:2001.03289.
+\bibitem{MR} G.~L.~Maldonado, E.~Rold\'an-Pensado, \emph{Dissecting the square into seven or nine congruent parts}, Discrete Math.\ \textbf{345} (2022), no.~5, 112800; arXiv:2104.04940.
+\bibitem{Mal} S.~J.~Maltby, \emph{Trisecting a rectangle}, J.\ Combin.\ Theory Ser.~A \textbf{66} (1994), 40--52.
+\bibitem{Mon} P.~Monsky, \emph{On dividing a square into triangles}, Amer.\ Math.\ Monthly \textbf{77} (1970), 161--164.
 \bibitem{OEIS} A.~Ferudun, sequence A397706 in the On-Line Encyclopedia of Integer Sequences (29 September 2026),
 \url{https://oeis.org/A397706}.
 \end{thebibliography}

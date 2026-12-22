@@ -23,7 +23,7 @@ Curated by Paata Ivanisvili
 
 Theorem 9 is a correct reduction. The note does not solve N114, and it says so.
 
-**Open when this report was finished:** a rigorous lower bound in (P) (with G1, G3, G4 taken into account) and Lemma M ($\rho_K\ge0.62$), on which the new tables depend.
+**Not covered by this audit:** the new texts and programs for (P), (Q) and Lemma M (`constructor_A4.md`, `PLANAR_LOWER.md`, `PLANAR_UPPER.md` except its Section 2, `Q_CHECK.md`). Section 8 says how the points of this report are treated there.
 
 ## 2. The reduction (Sections 1–5): what was checked
 
@@ -67,8 +67,8 @@ With F1–F3 the proof of Theorem 9 is complete.
 **F4 (Lemma 4).** Correct. For $d=(1,0)$ the second derivative has a sign only if both edges move outwards, which is not stated; but $d=(0,1)$ always works, since $\iint\frac{dA}z$ is linear in vertical displacements. The radial displacement of the errata works as well.
 
 **G1 (the statement about $P$ is false).** If $P$ lies on the edge from $V$ to the *next* vertex $V_+$, the functional is not convex along the line $V_+P$.
-*Example* (`lemma4_counterexample.py`, no grid): $\rho_0=1.0142$, $\rho_e=0.6968$, slope bound $\tan77.7^\circ$, tilt $-0.3$, $R=1.2017$, $\lambda=1.377$, $P=(0.1233,1.0411)$. The arc $A_0,V,E$ with $V=(0.052421,1.169770)$ inside $\mathcal R$ and $P\in VE$ has the value $2.500036$. The best arc with vertices on $\partial\mathcal R\cup\{P\}$ has $2.497238$.
-This slope bound is larger than those of 6.3. With the parameters of 6.3 I found no violation in about $3000$ critical arcs; the closest one was $0.0016$ below. So the numbers are probably not affected, but the proof is.
+*Example* (`lemma4_counterexample.py`, no grid): $\rho_0=1.0142$, $\rho_e=0.6968$, slope bound $\tan77.7^\circ$, tilt $-0.3$, $R=1.2017$, $\lambda=1.377$, $P=(0.1233,1.0411)$. The arc $A_0,V,E$ with $V=(0.052421,1.169770)$ inside $\mathcal R$ and $P\in VE$ has the value $2.500036$. The best arc with vertices on $\partial\mathcal R\cup\{P\}$ has $2.491887$. (This slope bound is larger than those of 6.3.)
+*Within the parameters of 6.3* the statement is false as well, but by very little (`lemma4_inrange_hp.py`, 50 digits): the excess is $1.4\cdot10^{-4}$ for a right arc with $\rho_0=1.0684$, $\rho_e=0.593$, tilt $-0.114$, $R=1.1451$, $\lambda=1.012$, $P=(0.0544,1.1235)$, $V=(0.049116,1.134522)$, and $9\cdot10^{-6}$ for a left arc with $|P|\approx\beta(R)$. The largest excess in about $3000$ critical arcs was $1.5\cdot10^{-4}$ (`lemma4_range.py`). So the numbers are hardly affected, but the proof is. *(Correction: an interim message of 10:54 gave $2.497238$ for the first example and said that there is no violation within the parameters of 6.3. Both were wrong, because of a cancellation error in my formula for very short edges.)*
 
 > **Lemma 4′ (repair by the auditor).** Let $\mathcal R$ be the part of the quadrant in a disc with centre $0$ and in the half planes of the support lines at $A_0$ and $E$. Among the convex polygonal arcs from $A_0$ to $E$ in $\mathcal R$ with at most $k$ vertices that pass above or through $P$, let $\Gamma$ maximize $\Phi=\lambda\cdot\mathrm{length}-\int(\rho-\rho_0)\frac{dr}{\sin r}$. Then the vertices of $\Gamma$ lie on $\partial\mathcal R\cup\{P\}$, with at most one exception: the first vertex $V_1$, if $P$ is an inner point of $V_1V_2$ and $V_2\in\partial\mathcal R\cup\{E\}$. In this case, with the slope angle $a$ of $A_0V_1$ and the normal angle $b$ of $V_1V_2$,
 > $$\lambda\cos a\,\tan\tfrac{a+b}2=1,\qquad\tan a\,\sin(a+b)\ge1 .\tag{E}$$
@@ -108,8 +108,8 @@ G3 and G4 are gaps in the error analysis. They are not evidence that the new low
 ## 6. The new numbers (`PLANAR_INTERFACE.md`), only as far as they touch this note
 
 * *(Q), floating point, own code* (`check_Q2.py`; `certificate_Q.txt` md5 6e63648d5abed33996233a8d17210947, `planar_tables.txt` md5 1ca79f1801ba0df3be96c57dd51009f6, $\mu_*=0.62$, the smaller region): minima $0.0068$, $0.0037$, $0.0051$ over $8100$ points and $360$ directions. They are larger than the lower bounds in `verify_q.out` ($0.0035$, $0.0014$, $0.0048$), as they should be. I did not audit the interval arithmetic.
-* *(P).* No curve that I found lies below the new $L$ if $\mu_*\ge0.62$ is imposed. With $\mu_*=0.56$ the new $L$ is violated ($\rho_0=1.13$: $a=-1.8196$, $L=-1.796$), so **Lemma M is indispensable**.
-* *Lemma M.* The averaging step is correct: $\int_{|y|}^{y_0}\frac{b\,db}{\sqrt{b^2-y^2}}=\sqrt{y_0^2-y^2}$, equality for $\rho\equiv1$, and the identity holds to $10^{-12}$ for a random $\rho$ (`lemma_m_search.py`). The computational part was not audited.
+* *(P).* With $\mu_*=0.62$ imposed, all curves that I found for $1\le\rho_0\le1.2$ lie at least $0.03$ above the new $L$ (`compare_L.txt`). With $\mu_*=0.56$ the new $L$ is violated ($\rho_0=1.13$: $a=-1.8196$, $L=-1.796$), so **Lemma M is indispensable**.
+* *Lemma M.* The averaging step is correct: $\int_{|y|}^{y_0}\frac{b\,db}{\sqrt{b^2-y^2}}=\sqrt{y_0^2-y^2}$, equality for $\rho\equiv1$, and the identity holds to $10^{-12}$ for a random $\rho$ (`lemma_m_search.py`). A direct search over polygons of the class for the smallest value of $\frac12\int\rho_SW/\frac{\pi y_0^2}4-1$ gives, for $y_0=0.66$: $0.064$, $0.010$, $0.0020$, $-0.0072$ at $\mu'=0.58$, $0.61$, $0.6199$, $0.63$. So the claim is plausible up to $0.62$ with very little room, and false at $0.63$. The lower limit $a_{\min}$ in `constructor_A4.md`, 6.2, is right for all tilts numerically (`check_amin.txt`); the text gives a reason only for tilts for which the circle does not cut the corner, and one sentence is missing there. The program was not audited.
 
 ## 7. Novelty and wording
 
@@ -119,6 +119,20 @@ G3 and G4 are gaps in the error analysis. They are not evidence that the new low
 "*A reduction (not a solution).* Suppose $\mathrm{per}_K\equiv2\pi$. Pairing $\mathrm{per}_K$ and $\Delta\mathrm{per}_K$ with $R^{-1}(\rho_K-1)$ and adding identities that hold for every body gives an integral over $S^2$ of an expression that is linear in $1$, $Q$, $\det Q$ ($Q\ge0$ the curvature tensor); its coefficients depend only on $\rho_K$, $|\nabla\log\rho_K|$ and on the integrals $\int(\rho_K-\rho_K(\theta))\,dr/|\sin r|$ over the sections through $\theta$. So a positive answer follows from two bounds for planar convex curves of perimeter $2\pi$ and three inequalities in two real variables. The verification of these is in progress."
 Not acceptable before (P), (Q) and Lemma M have rigorous proofs and a second reader: "N114 is solved".
 
-## 8. Files (`code_audit_A4/`)
+## 8. Status of these points in the current texts
 
-`coeffs.py`, `check_identities.py/.txt` (Sections 1–4); `check_Q.py`, `check_Q2.py/.txt` ((Q), old and new certificate); `upper.py`, `check_tables.py/.txt` (6.2, tables, a priori bound); `search_lower.py`, `counterexample_L.py/.txt` (G2); `lemma4.c`, `lemma4_example.py`, `lemma4_targeted.py`, `lemma4_range.py`, `lemma4_counterexample.py/.txt`, `test_lemma4prime.py/.txt` (G1, Lemma 4′); `kinks.py/.txt` (G3, G4); `lemma_m_search.py/.txt`.
+Seen at 11:41: `constructor_A4.md` (md5 c62f317105299ce8a0deb1254e1749d5), `ERRATA_A4.md` (3e530905ac2683b2b46d6688f678b809), `PLANAR_LOWER.md` (f0bc7a8d6e3573bcac3d3c8ea7d28bca). I read them only for the points of this report; this is not an audit of them.
+
+| Point | Status |
+|---|---|
+| F1 | Theorem 9, Step 3, still argues with upper semicontinuity. This is correct but not needed. |
+| F2, F3 | Done (Theorem 9, Steps 2 and 3). |
+| G1 | Found independently by the author of `PLANAR_LOWER.md`. Its Proposition 2, type (C), is the exceptional arc of Lemma 4′ in other coordinates (a line of slope $1$ through $\pm A_0$). The errata and `constructor_A4.md` now refer to it. |
+| G2 | New tables. |
+| G3, G4 | The new program (circle vertices, admission of an arc for the whole cell, explicit rounding terms) is built in a different way, and the two false statements are no longer used. |
+
+`PLANAR_LOWER.md` still has placeholders for the status, the result of the computation and the checks. So the lower bound in (P) is not proved yet.
+
+## 9. Files (`code_audit_A4/`)
+
+`coeffs.py`, `check_identities.py/.txt` (Sections 1–4); `check_Q.py`, `check_Q2.py/.txt` ((Q), old and new certificate); `upper.py`, `check_tables.py/.txt` (6.2, tables, a priori bound); `search_lower.py`, `counterexample_L.py/.txt`, `compare_L.py/.txt` (G2, new table); `lemma4.c`, `lemma4_example.py`, `lemma4_targeted.py`, `lemma4_range.py`, `lemma4_counterexample.py/.txt`, `lemma4_inrange_hp.py/.txt`, `test_lemma4prime.py/.txt` (G1, Lemma 4′); `kinks.py/.txt` (G3, G4); `lemma_m_search.py/.txt`, `check_amin.py/.txt` (Lemma M).

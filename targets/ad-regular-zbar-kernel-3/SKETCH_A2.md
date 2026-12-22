@@ -109,3 +109,8 @@ L = Re(e^{i phi}C), t = r e^{i phi}, s = -t + O(1), D_l = U cut {L < l}, l below
   I_j(Gamma;zeta,t) = int_Gamma (g+zeta C)^j e^{tC}(g'+zeta C')dz.  d/dzeta I_j = j d/dt I_{j-1} - (j/t) I_{j-1};  I_0 = 0 (law, gamma = 0).  So I_j does not depend on zeta; on a cell of size sigma at x take zeta = conj x: g + conj(x) C has oscillation O(sigma). So I_j(cell) = O(sigma^{j+1} e^{|t||V|}), sum over cells -> 0 for small t, so I_j = 0 for all t.
   Hence int_Gamma C^i g^j dg = 0 for all i, j: the curve (C,g)(Gamma) in C^2 satisfies all moment conditions; Wermer: it bounds an analytic variety inside its polynomial hull; analytic continuation: C is bounded inside or outside Gamma. Contradiction.
   Generic injectivity of (C,g): S = -g'/C' = zbar + u/C' forces two points with the same (C,g) to be close; then the polynomial prod (Y - P') is entire and equals (Y-P)^N on E.
+
+## 14. Late notes (12:00 PT)
+- (Z2) with gamma(N-s)/gamma(N) -> rho_-(s), rho_-(x) -> 0 along the ray: the two unknowns int z^2 dPhi_N and R_2(N) have a non-degenerate 2x2 system, so j = 2 works for every gamma of positive type in the direction phi, not only for exact exponentials.
+- Products Phi_{s1}Phi_{s2}: N dev = (1-kappa_0) gamma(N) u, u/((r1-1)(r2-1)) = (1/2)(sigma_1-sigma_2)(sigma_1-sigma_2+s1-s2), sigma = s/(r-1), r = e^{-bs} (found numerically, exact to 8 digits). So l(phi_1 phi_2) = theta_1 + theta_2 + C [T_1T_2 - s1 s2/4], T = (s/2) coth(bs/2): a rank two form is left undetermined.
+- Counting argument (Euler formula, girth >= 8 in the bipartite graph) fails for infinite supports.

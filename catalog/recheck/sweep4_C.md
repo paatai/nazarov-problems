@@ -39,7 +39,7 @@ No earlier or simultaneous proof, also not of the weaker statement for one map h
 
 ### 2.3 N183 (Boltzmann shock profiles at every Mach number)
 
-- No existence theorem for strong shocks was found. The question is entry 378 of the AIM list of open applied problems (15 October 2026). Its copy OP-00577 in a public problem list still has the status "Open" today.
+- No existence theorem for strong shocks was found. The question is entry 378 of the AIM list of open applied problems (version of 15 October 2026; its own literature check is from 22 September 2026). Its copy OP-00577 in a public problem list still has the status "Open" today.
 - Recent texts on strong shocks are numerical: E. Roohi, arXiv:2612.19447v2 and arXiv:2611.31996 (both on file), and V. Theofilis, DOI 10.21203/rs.3.rs-11882906 (7 December; computations at Mach 2, 4 and 8).
 - New but about other questions: J. Alexopoulos, J. Bärlin, Z. Yang, K. Zumbrun, arXiv:2612.24679 (15 December; stability of discontinuous profiles of relaxation systems); Q. Wang, Z. Li, arXiv:2612.30248 (18 December; strong form of the Cercignani inequality for the homogeneous equation); L. Cui and others, arXiv:2612.27886 (inelastic mixtures near vacuum).
 
@@ -50,7 +50,7 @@ No earlier or simultaneous proof, also not of the weaker statement for one map h
 
 ### 2.5 N125 (zeros of exponential sums in discs)
 
-- No bound (n−1) + Cr for general complex frequencies was found, neither old nor new.
+- No bound (n−1) + Cr for general complex frequencies was found, neither old nor new. The paper of Tijdeman (1971) has 71 citing works in the citation index; one is from June 2026 or later (A. Rainer, arXiv:2610.21725, on file; graphs of quasianalytic functions). The paper of Hayman (1973) has 58, none since June.
 - **A doubt that is settled.** A machine-made summary of a web search stated that Theorem 2 of R. Tijdeman (1971) gives at most n−1 zeros for RΔ ≤ n−2. That would nearly answer the question. It is a misreading of n^(−2): W. K. Hayman, Pacific J. Math. 44 (1973), p. 118, quotes the theorem as "If RΔ ≤ min{n^(−2), (24)^(−2)}, then N_R ≤ n−1" (Theorem A there; I looked at the page), and the introduction of Tijdeman's own paper has the same condition (seen in a text extract). So the disc is very small, and the sheet is right.
 - New but about other questions: J. Chen, DOI 10.5281/zenodo.25432014 (19 December): sums with five terms and arbitrarily many real zeros; the number of zeros is proportional to the largest frequency, in agreement with our bound. Q.-Y. Yao, arXiv:2612.14963, and Z.-T. Wen, Q.-Y. Yao, arXiv:2612.03026: common zeros of two sums.
 
@@ -94,7 +94,7 @@ No earlier or simultaneous proof, also not of the weaker statement for one map h
 
 ## 5. Sources and limits
 
-- **arXiv:** queries as above (interface of export.arxiv.org); all 3,750 postings of 15 to 21 December in 31 categories were searched by patterns in titles and abstracts, and the titles since 20 December were read. The postings of today appear only this evening. The versions of the 174 arXiv papers cited on the 19 sheets were compared: none has a newer version that the sheets miss, apart from the missing version number for arXiv:2501.14707 (Section 3).
+- **arXiv:** queries as above (interface of export.arxiv.org); all 3,750 postings of 15 to 21 December in 31 categories were searched by patterns in titles and abstracts, and the titles since 20 December were read. The postings of today appear only this evening. The 19 sheets cite 174 arXiv papers. For 17 of them the sheets name a version, and in all 17 cases it is the newest one. Of the others, four have a new version since 15 September: arXiv:2305.09582v3 (N165), 2501.14707v2 (N096, N225), 2606.07842v3 (N225) and 2609.26619v2 (N223); I did not compare the texts of these versions.
 - **Hexagon preprint server:** all 806 new or changed texts since the previous sweep (25 subject classes), by patterns; the titles of 21 and 22 December in the main subjects were read.
 - **Zenodo and other repositories:** 58 queries through the interface of DataCite (records since 1 October). Zenodo itself is not accessible from here.
 - **World Research State** (12,382 texts): 34 queries in the full-text index, and the titles of the newest 316 texts.

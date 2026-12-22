@@ -1,0 +1,369 @@
+# Curated by Paata Ivanisvili
+"""Rigorous part of the proof of Theorem A for n = 5 (Problem 8 of Busemann and Petty).  Notation of constructor_A2.md.
+
+The law P of x = rho(w) is known to satisfy, for lam in [la, lb], N = E rho^n in [Na, Nb] (and T = E T_x in [Ta, Tb]):
+   x in [r(la), R(lb)],  E(x^{n-1} - 1) = 0,  E H(x) <= 0 for the functions H of Section 5.
+Statement "E f <= m0" is proved by a certificate  f <= m0 + m1 (x^{n-1}-1) + sum eta_j H_j  on [r, R], eta_j >= 0.
+Multipliers and parameters come from floating point optimisation; every inequality is then proved in ball arithmetic (python-flint).
+"""
+import json
+import math
+import sys
+import time
+import numpy as np
+from flint import arb, arb_series, ctx
+from scipy.optimize import linprog, minimize
+
+ctx.prec = 70
+n = 5
+m = n - 1
+PC = (1, 3, 4, 6, 8, 12, 20, 40)                                                     # cone moments
+PJ = (1, 3, 4, 6)                                                                    # joint moments
+PI = arb.pi()
+up = lambda x: arb(x.upper())
+lo = lambda x: arb(x.lower())
+F_ = lambda x: float(x.mid())
+gam = lambda k: (arb(k) / 2).gamma()
+kap = lambda k: PI ** (arb(k) / 2) / gam(k + 2)
+es = lambda p: gam(p + 1) * gam(n) / (gam(1) * gam(n + p))
+fac = math.factorial
+CP = {p: arb(n + p) / n / es(p) * arb(fac(p) * fac(n)) / fac(n + p) * (arb(n + 1) / 2) ** (arb(p) / 2) for p in PC}
+PHB = kap(n - 1) / kap(n) / arb(n + 2).sqrt()                                         # f_u(0) q for the ball
+MN = kap(n) / kap(n - 1) * arb(n) / arb(2 * (n + 1)).sqrt()
+YMIN = 1 / (arb(12).sqrt() * PHB)                                                     # a s >= YMIN
+L2, L4, D2 = 2 * n, 4 * (n + 2), (n - 1) * (n + 2) // 2
+NU2, NU4 = arb(1) / m ** 2, arb(9) / (m ** 2 * (n + 1) ** 2)
+CNT = [0, 0]
+LOG = []
+
+
+# ---------------------------------------------------------------- positivity of functions of one variable
+def positive(g, a, b):
+    """g > 0 on [a, b]; first order Taylor forms, adaptive bisection"""
+    a, b = arb(a), arb(b); st = [(float(a.lower()), float(b.upper()), 0)]
+    A, B = st[0][0], st[0][1]
+    while st:
+        u, v, d = st.pop(); U = lo(a) if u == A else arb(u); V = up(b) if v == B else arb(v); X = U.union(V); c = arb((u + v) / 2); CNT[0] += 1
+        s = g(arb_series([X, 1], 2))
+        if s[0] > 0 or g(arb_series([c], 1))[0] + s[1] * (X - c) > 0: continue
+        if d > 34: return False
+        w = (u + v) / 2; st.append((u, w, d + 1)); st.append((w, v, d + 1))
+    return True
+
+
+class Poly:
+    """sparse polynomial with ball coefficients"""
+    def __init__(s, d=None): s.d = dict(d or {})
+    def __add__(s, o):
+        r = dict(s.d)
+        for k, v in o.d.items(): r[k] = r.get(k, arb(0)) + v
+        return Poly(r)
+    def __mul__(s, c):
+        if isinstance(c, Poly):
+            r = {}
+            for k, v in s.d.items():
+                for l, w in c.d.items(): r[k + l] = r.get(k + l, arb(0)) + v * w
+            return Poly(r)
+        return Poly({k: v * c for k, v in s.d.items()})
+    __rmul__ = __mul__
+    def __call__(s, x):
+        r = arb_series([0], 2) if isinstance(x, arb_series) else arb(0)
+        for k, v in s.d.items(): r = r + (x ** k * v if k else v)
+        return r
+    def f(s, x):
+        return sum((F_(v) * x ** k for k, v in s.d.items()), 0 * x)
+
+
+one = Poly({0: arb(1)})
+Xp = lambda k, c=1: Poly({k: arb(c)})
+Y = Xp(m) + Xp(0, -1)
+Q = Xp(n + 2) + Xp(0, -1)
+VOL = (Xp(n, m) + Xp(m, -n) + one) * (arb(1) / n)                                      # ((n-1)(x^n-1) - n(x^{n-1}-1))/n
+
+
+# ---------------------------------------------------------------- lower bound for h in terms of a (Lemma 6)
+class Trap:
+    """marginals f0 (1-tau s/H)^{n-1} on [0,H]:  phi = f0 q,  chi = H/q"""
+    def I(s, j, t):                                                                  # int_0^1 x^j (1-t x)^{n-1} dx
+        return sum((arb(math.comb(m, i)) * (-1) ** i * t ** i / (i + j + 1) for i in range(m + 1)), arb(0))
+    def __init__(s, K=1500):
+        s.phi, s.chi = [], []
+        for i in range(K + 1):
+            t = arb(i) / K; a, b = s.I(0, t), s.I(2, t); s.phi.append(up((b / a).sqrt() / (2 * a) / PHB)); s.chi.append(lo((a / b).sqrt()))
+        s.pf = np.array([float(x) for x in s.phi]) * (1 + 1e-13)
+        s.cf = np.array([float(x) for x in s.chi]) * (1 - 1e-13)
+    def low(s, y):
+        """lower bound of h/q if a s >= y (y float); y in units of phi_B"""
+        i = np.searchsorted(s.pf, y, side="right") - 1
+        return np.where(i >= 0, s.cf[np.maximum(i, 0)], math.sqrt(3) * (1 - 1e-13))
+
+
+TR = Trap()
+CACHE = {}
+
+
+def jensen(sl, kh, ahi, alo):
+    """C', g1, g2 with  G~(a, max(kh chi(a sl), 1+xi)) <= C'(a-1)^2 - g1 xi^2/(1+g2 xi)  for a in [alo, ahi], 0 <= xi <= 1.6, and with 0 for xi <= 0.
+    numpy floats with explicit safety margins (all quantities are of size < 1000; relative rounding errors are below 1e-12)"""
+    key = (math.floor(sl * 100) / 100, math.floor(kh * 200) / 200, math.ceil(ahi * 50) / 50, math.floor(alo * 50) / 50)
+    if key in CACHE: return CACHE[key]
+    sl, kh, ahi, alo = key; K = 2400; e = np.linspace(alo, ahi, K + 1); a1, a2 = e[:-1], e[1:]
+    H0 = kh * TR.low(a1 * sl * (1 - 1e-13)) * (1 - 1e-13)
+    pw = lambda x, k: x ** k
+    G = lambda a: sum(j * pw(a, j - 1) for j in range(1, n + 1)) / n                     # G(a) = (a-1)^2 * this (increasing)
+    d2min = np.where((a1 <= 1) & (a2 >= 1), 0.0, np.minimum((a1 - 1) ** 2, (a2 - 1) ** 2)); d2max = np.maximum((a1 - 1) ** 2, (a2 - 1) ** 2)
+
+    def upper(eta):
+        """upper bound of G~(a, eta) on the boxes, eta array (lower bound of h/c)"""
+        big = eta * a1 >= 1 + 1e-12
+        E = np.where(eta >= 1, pw(a1, n + 1), pw(a2, n + 1)) * (1 - eta) + (1 - pw(eta, -n)) / n
+        return np.where(big, E, G(a2) * d2max), big
+    u0, big = upper(H0); near = d2min == 0
+    # C' : on boxes that touch a = 1 use the quotient G(a2)
+    C = max(np.where(big, u0 / np.maximum(d2min, 1e-300), G(a2))[~(big & near)].max(), G(1.0 + 2 * (ahi - alo) / K)) * 1.0005 + 1e-6
+    assert not (big & near & (u0 > 0)).any()
+    # g1, g2 : float fit, then verification on boxes in (a, xi)
+    xs = np.linspace(0.01, 1.6, 160); af = np.linspace(alo, ahi, 1500); Hf = kh * TR.low(af * sl); g = []
+    for x in xs:
+        h = np.maximum(Hf, 1 + x); Gt = np.where(af * h > 1, af ** (n + 1) * (1 - h) + (1 - h ** -n) / n, G(af) * (af - 1) ** 2); g.append((C * (af - 1) ** 2 - Gt).min())
+    g = np.array(g); best = None
+    for g2 in np.linspace(0, 8, 41):
+        g1 = (g * (1 + g2 * xs) / xs ** 2).min(); val = (np.minimum(xs, .6) ** 2 * g1 / (1 + g2 * xs) / xs ** 2).sum()
+        if best is None or val > best[0]: best = (val, g1, g2)
+    g1, g2 = 0.97 * best[1], best[2]
+    xe = np.r_[0, np.geomspace(1e-3, 1.6, 260)]
+    for t in range(6):
+        ok = True
+        for x1, x2 in zip(xe[:-1], xe[1:]):
+            need = g1 * x2 ** 2 / (1 + g2 * x2) * (1 + 1e-12) + 1e-13; U, bg = upper(np.maximum(H0, 1 + x1)); lowb = np.where(bg, C * d2min - U, (C - G(a2)) * d2min)
+            # boxes without the bound h >= rho: there a <= 1/(1+x1) + width, so |a-1| is of size x1
+            if (lowb - need).min() < 0:
+                ok = False; break
+        if ok: break
+        g1 *= 0.9
+    if not ok: g1 = 0.0
+    CACHE[key] = (C, g1, g2); return CACHE[key]
+
+
+# ---------------------------------------------------------------- joint moments (Lemma 8)
+class Joint:
+    """flat-top marginals: k = 1 on [0,b], linear to 0 on [b,1];  y = f(0) q/phi_B,  C_p = (M_p/q^p)/ball"""
+    def I(s, p, b):
+        c = 1 - b
+        return b ** (p + 1) / (p + 1) + c * sum((arb(math.comb(p, j)) * b ** (p - j) * c ** j * arb(fac(j) * fac(m)) / fac(j + n) for j in range(p + 1)), arb(0))
+    def __init__(s):
+        s.ball = {p: es(p) * n / (n + p) * arb(n + 2) ** (arb(p) / 2) for p in PJ}; s.memo = {}
+        s.bf = np.linspace(0, 1, 1201); v = [s.val(arb(float(b))) for b in s.bf]; s.yf = np.array([F_(a[0]) for a in v]); s.cf = {p: np.array([F_(a[1][p]) for a in v]) for p in PJ}
+        s.boxes = [s.val(arb(i / 1600).union(arb((i + 1) / 1600))) for i in range(1600)]
+    def val(s, b):
+        I0, I2 = s.I(0, b), s.I(2, b); q2 = I2 / I0
+        return q2.sqrt() / (2 * I0) / PHB, {p: s.I(p, b) / I0 / q2 ** (arb(p) / 2) / s.ball[p] for p in PJ}
+    def K(s, p, sh):
+        """K_p with E_u C_p(a(u) s) <= K_p (p > 2), >= K_p (p < 2) for all s <= sh"""
+        k = math.ceil(sh * 200) / 200
+        if (p, k) in s.memo: return s.memo[p, k]
+        sg = 1 if p > 2 else -1; y, c = s.yf, sg * s.cf[p]; c0 = np.interp(k, y[::-1], c[::-1]); best = None
+        for l in np.linspace(0, 6 if p < 6 else 14, 1401):
+            A = (c - l * y).max()
+            if best is None or A + l * k < best[0]: best = (A + l * k, A, l)
+        A, l = best[1] + 2e-3, best[2]
+        while not all(sg * C[p] - l * yy < A for yy, C in s.boxes): A += 1e-3
+        s.memo[p, k] = arb(sg * (A + l * k)); return s.memo[p, k]
+
+
+JO = Joint()
+
+
+# ---------------------------------------------------------------- one cell
+class Cell:
+    def __init__(q, la, lb, Na=1.0, Nb=None, grid=520):
+        q.la, q.lb, q.Na = arb(la), arb(lb), arb(Na); q.Nb = arb(Nb) if Nb else up(q.lb.sqrt()); q.r = lo((3 * q.la / (n + 2)).sqrt()); q.R = up((arb(n + 1) * q.lb / 2).sqrt())
+        q.c0 = up(q.Nb ** (arb(1) / n)); a, b = float(q.r), float(q.R)
+        q.x = np.unique(np.r_[a, np.linspace(a, b, grid), np.linspace(max(a, .93), 1.07, 57), 1.0, b]); q.x = q.x[(q.x >= a) & (q.x <= b)]
+        q.w1 = arb(0); q.w1 = q.om(arb(1)); xb = lambda p: q.R ** p; H = [(Xp(n + 2) + Xp(n, 1) * (-q.lb)) * (1 / xb(2)), (Xp(n, 1) * q.la + Xp(n + 2, -1)) * (1 / xb(2)), Xp(n) + one * (-q.Nb), one * q.Na + Xp(n, -1)]
+        for p in PC:
+            H.append(Xp(n + p) * (1 / xb(p)) + Xp(n) * (-up(CP[p] * q.lb ** (arb(p) / 2) / xb(p))) if p > 2 else Xp(n) * lo(CP[p] * q.la ** (arb(p) / 2) / xb(p)) + Xp(n + p) * (-1 / xb(p)))
+        q.sh = up(q.lb.sqrt() / q.Na); q.sl = max(1.0, float(lo(q.la.sqrt() / q.Nb)) * (1 - 1e-13))
+        if q.sh < 1.4:
+            for p in PJ:
+                K = JO.K(p, float(q.sh) * (1 + 1e-13))
+                H.append(Xp(n + p) * (1 / xb(p)) + Xp(n) * (-up(K * q.lb ** (arb(p) / 2) / xb(p))) if p > 2 else Xp(n) * lo(K * q.la ** (arb(p) / 2) / xb(p)) + Xp(n + p) * (-1 / xb(p)))
+        q.H = H; q.Hf = np.array([h.f(q.x) for h in H])
+
+    def om(q, x):
+        r = q.r; z = (x + r).sqrt(); return r.sqrt() * (z ** 3 * 2 / 3 - 2 * r * z) - q.w1
+    def omf(q, x):
+        r = float(q.r); z = np.sqrt(x + r); return math.sqrt(r) * (2 / 3 * z ** 3 - 2 * r * z) - F_(q.w1)
+
+    def lp(q, f, extra=None):
+        A = q.Hf if extra is None else np.vstack([q.Hf, extra]); sc = max(1e-9, abs(f).max())
+        s = linprog(-f / sc, A_ub=A, b_ub=np.zeros(len(A)), A_eq=np.vstack([np.ones_like(q.x), q.x ** m - 1]), b_eq=[1, 0], bounds=(0, None), method="highs")
+        return None if s.status else (-s.fun * sc, -s.eqlin.marginals[1] * sc, np.maximum(-s.ineqlin.marginals, 0) * sc, s.x)
+
+    def cert(q, m0, m1, eta, H, poly=None, lin=None, sq=None, gam_=None, brk=()):
+        """m0 + m1 Y + sum eta H + poly + lin*om + sq*om^2 + gamma > 0 on [r,R]"""
+        P = one * arb(m0) + Y * arb(float(m1))
+        for e, h in zip(eta, H):
+            if e > 0: P = P + h * arb(float(e))
+        if poly: P = P + poly
+        def g(x):
+            s = P(x)
+            if lin or sq:
+                w = q.om(x)
+                if lin: s = s + lin(x) * w
+                if sq is not None: s = s + sq * w * w
+            return s
+        def gg(x):
+            xi = x / q.c0 - 1; return g(x) + gam_[0] * xi * xi / (1 + gam_[1] * xi)
+        pts = [q.r, q.R]
+        if gam_ and q.c0 < q.R: return positive(g, q.r, q.c0) and positive(gg, q.c0, q.R)
+        return positive(g, q.r, q.R)
+
+    def sup(q, poly=None, lin=None, f=None, rel=0.01, ab=1e-7):
+        """upper bound for E(poly + lin*om)"""
+        o = q.lp(f)
+        if o is None: return None
+        for k in range(8):
+            m0 = o[0] + (rel * abs(o[0]) + ab) * 2 ** k
+            if q.cert(m0, o[1], o[2], q.H, poly=(poly * -1 if poly else None), lin=(lin * -1 if lin else None)): return arb(m0)
+        return None
+
+    def nolaw(q, extra=None, H=None):
+        A = q.Hf if extra is None else np.vstack([q.Hf, extra]); H = H or q.H; M = -np.vstack([q.x ** m - 1, 1 - q.x ** m, A]).T
+        s = linprog(np.ones(M.shape[1]), A_ub=M, b_ub=-1.02 * np.ones(len(q.x)), bounds=(0, None), method="highs")
+        return s.status == 0 and q.cert(-1.0, s.x[0] - s.x[1], s.x[2:], H)
+
+    def setup(q):
+        o = q.sup(poly=Xp(n) + one * -1, f=q.x ** n - 1)
+        if o is None: return False
+        q.N1 = min(float(up(1 + o)), float(q.Nb)); ahi = float(up(MN)) * min(1.0, q.N1 / float(lo(q.la.sqrt()))) * (1 + 1e-12); alo = float(lo(YMIN / q.sh)) * (1 - 1e-12)
+        kh = float(lo((q.la / (n + 2)).sqrt() / q.Nb ** (arb(1) / n))) * (1 - 1e-12); q.C, q.g1, q.g2 = jensen(q.sl, kh, ahi, alo)
+        b = q.sup(lin=one * -1, f=-q.omf(q.x)); q.Bw = b
+        xi = np.maximum(q.x / float(q.c0) - 1, 0); q.gf = q.g1 * xi ** 2 / (1 + q.g2 * xi); return b is not None
+
+    def U(q, cq, k2):
+        z = Y + Q * -cq + one * -k2; return Y * Y * NU4 + z * z * (NU2 - NU4)
+
+    # ------------ floating point choice of (c, k, c', k') by cutting planes
+    def choose(q, p, clog, extra=None, iters=12):
+        x = q.x; w = q.omf(x); y = x ** m - 1; Qf = x ** (n + 2) - 1; v = VOL.f(x); C, B, n2, n4 = q.C, F_(q.Bw), F_(NU2), F_(NU4); a1, a2 = clog * (L4 - L2), C * (n2 - n4); W = []; best = (-1e9, p)
+        for _ in range(iters):
+            f = clog * (L4 * (w * w + B * w) - (L4 - L2) * (w - p[0] * Qf - p[1]) ** 2) - C * (n4 * y * y + (n2 - n4) * (y - p[2] * Qf - p[3]) ** 2) + q.gf - v; o = q.lp(-f, extra)
+            if o is None: return None
+            if -o[0] > best[0]: best = (-o[0], list(p))
+            W.append(o[3]); P = np.array(W); M = lambda g: P @ g; c0 = M(clog * L4 * (w * w + B * w) - C * n4 * y * y + q.gf - v); A = [M(g) for g in (w * w, w, w * Qf, Qf, Qf * Qf, y * y, y, y * Qf)]
+            vals = lambda z: c0 - a1 * (A[0] + z[0] ** 2 * A[4] + z[1] ** 2 - 2 * z[0] * A[2] - 2 * z[1] * A[1] + 2 * z[0] * z[1] * A[3]) - a2 * (A[5] + z[2] ** 2 * A[4] + z[3] ** 2 - 2 * z[2] * A[7] - 2 * z[3] * A[6] + 2 * z[2] * z[3] * A[3])
+            s = minimize(lambda z: -1e3 * z[4], np.r_[p, vals(p).min()], constraints=[{"type": "ineq", "fun": lambda z: 1e3 * (vals(z) - z[4])}], method="SLSQP", options=dict(maxiter=150, ftol=1e-10)); p = list(s.x[:4])
+            if s.x[4] - best[0] < 1e-6 + 3e-3 * abs(s.x[4]): break
+        return best
+
+    def main(q, p, Tsplit=(1.0,)):
+        """E F >= m > 0 in the cell; returns (status, smallest m, parameters)"""
+        best = q.choose(p, 0.95)
+        if best is None: return ("nolaw" if q.nolaw() else "fail"), None, p
+        p = best[1]; res = None
+        for rnd in range(2):
+            cq, k2 = arb(p[2]), arb(p[3]); U = q.U(cq, k2); Tx = VOL + U * arb(q.C); top = q.sup(poly=Tx, f=Tx.f(q.x))
+            if top is None: return "fail", None, p
+            if rnd == 0:
+                b = q.choose(p, float(top) / math.expm1(float(top)))
+                if b: p = b[1]
+        T0, small = 0.0, None
+        for i, fr in enumerate(Tsplit):
+            Tb = top * fr; H = q.H + [Tx + one * -Tb] + ([one * T0 + Tx * -1] if i else []); ex = np.array([h.f(q.x) for h in H[len(q.H):]]); clog = lo(Tb / (Tb.exp() - 1)); b = q.choose(p, float(clog), ex); T0 = Tb
+            if b is None:
+                if q.nolaw(ex, H): continue
+                return "fail", None, p
+            if b[0] <= 0: return "neg", b[0], p
+            c, k, cq2, k22 = [arb(t) for t in b[1]]; U2 = q.U(cq2, k22); z = Q * c + one * k; A = z * z * (-clog * (L4 - L2)) + U2 * -arb(q.C) + VOL * -1; B = (z * 2 * (L4 - L2) + one * (L4 * q.Bw)) * clog
+            f = (A.f(q.x) + B.f(q.x) * q.omf(q.x) + float(clog) * L2 * q.omf(q.x) ** 2 + q.gf); o = q.lp(-f, ex); m0 = 0.4 * (-o[0])
+            if m0 <= 0: return "neg", -o[0], p
+            if not q.cert(-m0, o[1], o[2], H, poly=A, lin=B, sq=clog * L2, gam_=(arb(q.g1), arb(q.g2))): return "fail", m0, p
+            small = m0 if small is None else min(small, m0)
+        return "ok", small, p
+
+
+def region_one(l1, x0, s, sj, c, cq, kappa):
+    """1 <= lam <= l1: F(x) >= kappa (x-1)^2, with the energy split at the level x0 (Section 6)"""
+    q = Cell(1.0, l1); assert q.setup(); x0 = arb(x0); s, sj, c, cq = arb(s), arb(sj), arb(c), arb(cq); Q0, Y0, W0 = Q(x0), Y(x0), q.om(x0); xf = float(x0)
+    far = lambda P, P0: q.step(P, P0, xf)
+    BQ, BY, BS = q.farsup(Q, Q0, x0), q.farsup(Y, Y0, x0), q.farsup(None, None, x0)
+    U = q.U(cq, arb(0)); v = q.sup(poly=U, f=U.f(q.x)); top = up(arb(m) / n * arb(q.N1).log() + q.C * v); clog = lo(top / (top.exp() - 1))
+    # Faber-Krahn: cap of S^{n-1} with measure >= BS;  sigma(cap b) = (int_0^b sin^3)/(4/3)
+    cap = lambda b: (2 - 3 * b.cos() + b.cos() ** 3) / 4; b = 0.05
+    while not cap(arb(b)) > BS: b += 0.005
+    LF = lo((arb("3.8317") / b) ** 2 - arb(m * (m - 1)) / 6)
+    # kernel of R^2: c_n (1-t^2)^{-1/2}; sup R^2 yf <= K0 BY + Ymax int (K-K0)_+
+    cn = arb(8) / (3 * PI); Ym = Y(q.R) - Y0; kF = None
+    for i in range(4, 60):
+        b0 = arb(i) / 50; I2 = b0 / 2 - (2 * b0).sin() / 4; I3 = (2 - 3 * b0.cos() + b0.cos() ** 3) / 3; t = cn * (BY / b0.sin() + Ym * arb(3) / 2 * (I2 - I3 / b0.sin())); kF = t if kF is None or float(up(t)) < float(up(kF)) else kF
+    d1 = (q.r / (q.r + 1)).sqrt(); Bw = q.Bw; k1 = (1 + 1 / s) * D2 * BQ; C = arb(q.C); g1, g2 = arb(q.g1), arb(q.g2)
+
+    def near(x):
+        w = q.om(x); W = Y(x) * (d1 / m) - w
+        return clog * (L4 * (w * w - Bw * W) - (L4 - L2) * (1 + s) * (w - c * Q(x)) ** 2) - C * (1 + sj) * (NU4 * Y(x) ** 2 + (NU2 - NU4) * (1 + s) * (Y(x) - cq * Q(x)) ** 2) - VOL(x) - arb(kappa) * (x - 1) ** 2
+
+    def gamma(x):
+        xi = x / q.c0 - 1; return g1 * xi * xi / (1 + g2 * xi)
+
+    def farr(x):
+        w = q.om(x); Qf = Q(x) - Q0; Yf = Y(x) - Y0; W = Y(x) * (d1 / m) - W0
+        return clog * (L4 * (W0 * W0 - Bw * W) - (L4 - L2) * ((1 + s) * (W0 - c * Q0) ** 2 + k1 * c * c * Qf) + LF * (w - W0) ** 2) - C * ((1 + sj) * (NU4 * Y0 ** 2 + (NU2 - NU4) * ((1 + s) * (Y0 - cq * Q0) ** 2 + k1 * cq * cq * Qf)) + (1 + 1 / sj) * kF * Yf) + gamma(x) - VOL(x) - arb(kappa) * (x - 1) ** 2
+    a, b1 = arb("0.97"), arb("1.03"); z = near(arb_series([arb(1), 1], 3)); assert z[0].contains(0) and z[1].contains(0)
+    for i in range(40):
+        X = (a + (b1 - a) * i / 40).union(a + (b1 - a) * (i + 1) / 40); assert near(arb_series([X, 1], 3))[2] > 0
+    assert positive(near, q.r, a) and positive(lambda x: near(x) + (gamma(x) if q.c0 < b1 else 0), b1, x0) and positive(farr, x0, q.R)
+    print("region I: lam in [1, %s]: F >= %s (x-1)^2 on [%.4f, %.4f]; x0 = %s, C' = %.4f, g = (%.3f, %.2f), c_log >= %.4f, E(Q-Q0)+ <= %.5f, E(y-y0)+ <= %.5f, sigma(rho>x0) <= %.6f, Faber-Krahn %.1f, kF %.5f"
+          % (l1, kappa, float(q.r), float(q.R), xf, q.C, q.g1, q.g2, float(clog), float(BQ), float(BY), float(BS), float(LF), float(up(kF))), flush=True)
+
+
+def farsup(q, P, P0, x0):
+    """upper bound for E (P(x)-P0)_+ (P increasing), or for sigma(x > x0) if P is None"""
+    xf = float(x0); f = np.where(q.x > xf, (P.f(q.x) - F_(P0)) if P else 1.0, 0.0); o = q.lp(f)
+    for k in range(9):
+        m0 = o[0] * (1 + .02 * 2 ** k) + 1e-7 * 2 ** k; B = one * arb(m0) + Y * arb(float(o[1]))
+        for e, h in zip(o[2], q.H):
+            if e > 0: B = B + h * arb(float(e))
+        G = B + (P * -1 + one * P0 if P else one * -1)
+        if positive(B, q.r, x0) and positive(G, x0, q.R): return arb(m0)
+    raise ValueError
+
+
+Cell.farsup = farsup
+
+
+def main():
+    t0 = time.time(); print("n = %d, M_n = %s, Y_min = %s" % (n, MN.str(7), YMIN.str(7)), flush=True)
+    l1 = 1.006; region_one(l1, 1.40, 0.13, 0.16, 0.036, 0.30, 0.25)
+    lam, wd, p, tot, small, lmax = l1, 0.002, [.028, -.001, .24, -.002], 0, 9.0, (n + 2) / 3
+    while lam < lmax - 1e-12:
+        lb = min(lam + wd, lmax); base = Cell(lam, lb, 1.0)
+        if base.lp(base.x) is None:
+            if base.nolaw(): print("  lam in [%.5f, %.5f]: no law" % (lam, lb), flush=True); lam = lb; wd = min(.2, wd * 2); continue
+            wd /= 2; continue
+        N1 = base.sup(poly=Xp(n) + one * -1, f=base.x ** n - 1); N1 = float(up(1 + N1)); Nm = -base.lp(-base.x ** n)[0]; ok, cells = True, 0; N = 1.0; step = (N1 - Nm) / (4 if lam < 1.6 else 8); pp = p; mn = 9.0
+        while N < N1 - 1e-12 and ok:
+            Nb = N1 if N1 - N < 1.2 * step else (max(N + step, Nm - 1e-4) if N < Nm - step else N + step); st, dep = None, 0
+            while True:
+                q = Cell(lam, lb, N, Nb)
+                if q.lp(q.x) is None: st = "nolaw" if q.nolaw() else "fail"
+                elif not q.setup(): st = "fail"
+                else:
+                    st, v, p2 = q.main(pp)
+                    if st == "neg" or st == "fail": st, v, p2 = q.main(p2, (0.75, 0.88, 1.0))
+                    if st == "ok": mn = min(mn, v); pp = p2
+                if st in ("ok", "nolaw"): break
+                dep += 1
+                if dep > 3: ok = False; break
+                Nb = (N + Nb) / 2
+            cells += 1; N = Nb
+        if not ok:
+            wd /= 2
+            if wd < 2e-4: print("FAILED at lam = %.5f, N = %.5f: %s" % (lam, N, st)); return
+            continue
+        tot += cells; small = min(small, mn); print("  lam in [%.5f, %.5f]: E rho^5 in [1, %.5f], %d cells, E F >= %.5f   [%.0f s]" % (lam, lb, N1, cells, mn, time.time() - t0), flush=True); lam = lb; wd = min(wd * 1.4, .04)
+    print("ALL VERIFIED for n = %d: 1 <= lam <= %.4f; %d cells, smallest lower bound %.6f; %d intervals, %d Jensen tables, %.0f s" % (n, lmax, tot, small, CNT[0], len(CACHE), time.time() - t0))
+
+
+if __name__ == "__main__":
+    main()

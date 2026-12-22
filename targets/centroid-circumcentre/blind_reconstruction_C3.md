@@ -16,6 +16,8 @@ Curated by Paata Ivanisvili
 - Taken from the hints: the elementary inequality (1), the idea to cut K into cones by an indefinite form (3, 4, 5), the type of the extremal sets (6, 7), the way to fix ρ (8), the variable tan ψ = r₀x (9). All proofs, the reduction in Section 4, the scaling in Section 5 and the code are my own.
 - Theorems 1–4 and 7 of the earlier files are **not** used. The optimality of c_d is proved again in Section 7.
 
+- First complete version 11:34 PT; re-read line by line, final runs with the final code, last change 11:44 PT.
+
 ## 1. Notation
 d ≥ 3, n = d−1, γ = c_d, h = (d+1)γ/d ∈ (0,1), ε = d(1−h), a₀ = arccos h, r = tan a₀ = (1/h²−1)^{1/2}, and
  (1.1) 1+ρ = (1/n − hⁿ(1−√(1−h²))/d)/(1−h).
@@ -108,7 +110,7 @@ The number e = e(μ) is determined by F(0) = 0, that is Φ(e,μ) := b∫₀¹exp
 Code in `code_blind_C3/`: `ballfun.py` (enclosures of F, F′, F″), `verify.py` (the verification). All numbers are balls that contain the exact values. The integrals are computed by the rigorous integration routine of the library, which bounds the error through values on complex neighbourhoods; the integrand returns "not finite" on every ball on which a logarithm, a root or a quotient is not known to be analytic, and the routine then bisects. The three values F, F′, F″/2 come from truncated power series in the increment of q with ball coefficients, so they are valid for all q of a ball.
 
 **6.1. One integer d.** The root h of (1.2) is enclosed by a sign change (the left side of (1.2) minus h^d decreases in h) in an interval of length about 10^{-12}. Then (S1), (S2), (S3), and (S4) for d ≥ 4, are checked. F″ < 0 is checked on a cover of [−0.16,0.16]. On a cover of [q₋,−0.16]∪[0.16,q₊] F < 0 is checked by F(q) ∈ F(m)+F′(m)(q−m)+½F″(ball)(q−m)², m the midpoint, or, near q₋, where x₁ → 0, by direct evaluation; a ball for which the sign is not decided is bisected. For d = 3 the part q < −1/ρ̂ is treated with the lower limit −1.
-*Result: all conditions hold for every integer 3 ≤ d ≤ 1000.* (`output_fixed_3_1000.txt`)
+*Result: all conditions hold for every integer 3 ≤ d ≤ 1000.* (`output_fixed_3_1000.txt`. The upper bounds printed there belong to the coarsest balls on which the sign was decided, since the bisection stops at the first success. So they can be close to 0, and "-0.0000" is a negative number that was rounded for printing. The function itself is not that close to 0: F″(0) ≈ −1, and |F| is about 0.01 or larger for |q| ≥ 0.16.)
 
 **6.2. All d ≥ 125.** The interval 0 ≤ μ ≤ 1/5 is divided into boxes of the length about 0.002. In each box e(μ) is enclosed by the sign change of Φ, for all μ of the box at once. Then the same conditions are checked with the formulas of the uniform form in Section 5, in the scaled form in which they make sense for μ → 0: ρ/μ > 2eμ³ for (S1), (eμ/ρ̂)² < h²/(1+μ³)² for (S3), since s₊ ≤ r/ρ = eμ/ρ̂. L₁ and L₂ are Taylor polynomials of degree 23 with a bound of the remainder and of its first two derivatives, for arguments of modulus < 1/2; φ₂ is enclosed by its alternating series, g₃ by Lemma 5.
 *Result: all conditions hold for every real d ≥ 125.* (101 boxes; `output_boxes_125.txt`. A run with d ≥ 25 also succeeded, 171 boxes, `output_boxes_25.txt`; so 25 ≤ d ≤ 1000 is covered twice.)
@@ -117,8 +119,10 @@ So (S1)–(S3) and (F) hold for every d ≥ 3. With Lemma 4 this gives the hypot
 
 **6.3. Tests (not part of the proof).**
 - `test_formula.py`: 𝔈(s) from (4.5) with 30-digit quadrature and an own root finder, no scaling; 168 values for 11 dimensions between 3 and 10⁶, all inside the balls of the two evaluations.
+- `test_derivative.py`: F′ and F″ by numerical differentiation of the unscaled formula, 50 values for d = 3, 4, 10, 40, 1000, all inside the balls.
 - `second_run.py`: 128 bits, smaller tolerance, split point 0.11 instead of 0.16; d = 3,…,20, 50, 124, 125, 999.
 - `test_planar.py`: the set M₃(β̄,χ_*) reproduces 𝔈(s) up to 4·10^{-5} (planar quadrature), 5400 random admissible sets M for d = 3, 4, 7, 20 give no positive value, and Lemma 2 (i), (ii) holds in 180 random configurations with conv P∩𝒦 ≠ ∅ (about 5·10⁵ directions).
+- `test_caseB.py`: Lemma 2, Case B for d = 3, 4, 6, with w timelike, w null, and w null with −w/|w| ∈ P: 360 configurations, about 5.8·10⁵ directions, no violation of (i) or (ii).
 
 Sample values (floating point): d = 4: h = 0.862052, ρ = 0.843797, ε = 0.55179, s₊ = 0.57168, F″(0) = −1.0741. d = 1000: ρ = 0.090470, ε = 0.09872, s₊ = 0.15348, F″(0) = −1.0194. The margin in (S3) is smallest for d = 3: s₊ = 0.58891, γ = 0.59708.
 
@@ -132,4 +136,4 @@ K_ϑ is convex, because z ↦ |z| is convex and (ξ,y) ∈ M*, 0 ≤ y′ ≤ y 
 2. *Where the constant ρ is used.* It must satisfy 𝔈′(0) = 0, because 𝔈(0) = 0 and s can have both signs. The freedom in the choice of the form 𝔹 is thus used up.
 3. *Steps that an auditor should check first:* Lemma 2, Case B with 𝔹(w,w) = 0; Step 2 of Proposition 3 (the condition must hold for all of M₁ before the map is applied); s < γ in Step 3, which needs (S3); the list of the monotone parts of g in Step 4.
 4. *Literature (searched 11:28–11:33 PT, after the proofs were written down).* The planar case is due to Dutkevich (Mat. Zametki 19 (1976), 161–164) and Scott (Quart. J. Math. 40 (1989), 111–117); Eggleston (Compositio Math. 21 (1969), 125–136) treats the planar distance relative to the diameter. Three searches found no result on the distance of centroid and circumcentre for general convex bodies in dimension d ≥ 3. Verdict: NEW AS FAR AS I CAN TELL, for d ≥ 3. No text from a copy of this repository appeared in the searches.
-5. *Files.* `code_blind_C3/`: `ballfun.py`, `verify.py`, `test_formula.py`, `test_planar.py`, `second_run.py` and the outputs. Run `python3 verify.py fixed 3 1000` (about 4 minutes) and `python3 verify.py boxes 125` (about 2 minutes).
+5. *Files.* `code_blind_C3/`: `ballfun.py`, `verify.py`, `test_formula.py`, `test_derivative.py`, `test_planar.py`, `test_caseB.py`, `second_run.py` and the outputs. Run `python3 verify.py fixed 3 1000` (about 4 minutes) and `python3 verify.py boxes 125` (about 3 minutes); both stop with an error if one condition cannot be decided.

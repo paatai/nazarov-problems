@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+
+MAIN_READY - target semi-one-sided-maximizers (N134, item 1 of the coordinator's notes), 11:43 PT, 22 December 2026. Status: PARTIAL.
+Frozen files (md5):
+  constructor_A.md        294025f1d9096a32c4ebd4f546150f43
+  blind_statements_A.md   b7a68af954c3d9a0072fd20a6dda79c5
+  blind_hints_A.md        68917ff379fef5624fe4f0c3e527d27b
+
+Claims (all proved in constructor_A.md):
+  Theorem 1. For every head K, max over measures of mass M of cost_mu(K)^2 = exp(2 int_0^M (U_K(t) - 1) dt), U_K(t) = the largest value of
+             max|v|^2/|v|_2^2 over the measures that maximize the cost at mass t (exact, by Danskin's envelope theorem).
+  Proposition 2. A maximizer is a sum of at most max K point masses, placed where |v| is maximal; its cost^2 is at least 1 + 4M^2.
+  Corollary 3. Conjecture X for K is equivalent to an integrated inequality for max|v| at maximizers. N134 has an affirmative answer if at
+             maximizers max|v| <= c exp(B|K| + AM) for some constants, or max|v|^2 <= C(1 + (|K|/M)^(1-eps)) |v|_2^2.
+  Proposition 4. For every measure: int |D|(|v|^2) dmu = sum_q q |hat v(q)|^2 (Poisson smoothing).
+  Corollary 5. At maximizers max|v|^2 <= max(2, (2 pi f/M)^(1/2)) |v|_2^2, f the mean frequency of v (f <= max K, so this is not enough).
+Not claimed: any bound at maximizers in terms of |K| and M only, Conjecture X, N134.
+Smallest missing lemma: (U) max|v|^2 <= C(1 + (|K|/M)^(1/2)) |v|_2^2 for all maximizers of mass M. Numerics support it and max|v| <= Lambda(M,|K|).

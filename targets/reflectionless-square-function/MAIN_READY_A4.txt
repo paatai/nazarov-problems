@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
-Target reflectionless-square-function, fourth part (N052(a) for s >= 4/3; also relevant for N047). FROZEN: 11:29 PT, 22 December 2026.
-constructor_A4.md      md5 c8fbdc46236b0ef041a6a35edab4fd09
-blind_statements_A4.md md5 33ffef6206c102f311587f473baea224
+Target reflectionless-square-function, fourth part (N052(a) for s >= 4/3; also relevant for N047). FROZEN: 11:40 PT, 22 December 2026.
+constructor_A4.md      md5 956ed415a93798baf34228778c3875a1
+blind_statements_A4.md md5 6e65ce292c529840e8a1334a00f0f953
 errata_A.md            md5 62acb2355d11f026045f468f52fb24e8  (remarks on constructor_A.md, Section 10.4; no statement or proof of constructor_A.md changes)
 code_A4/: check_sum_rule.py, check_one_dim.py, check_reduction.py (results_obstruction.txt); earlier experiments: homogeneous_lp.py, ray_equation_check.py, stacks_sdp.py (results.txt)
 
@@ -9,6 +9,7 @@ NEGATIVE results about the method, not about the problem. Setting: d >= 3, s > 1
 int Q_x(rho) rho dx = int R^s rho.(K_W*rho) rho dx whose free part (null kernel) has the natural size at small scales.
 Theorem A4.1: if Q_0 >= 0, then Q_0 controls no square function of even degree.
 Theorem A4.2: Q_0 >= 0 only if W' = 0 and the kernel of Q_0 is 0. Corollary A4.4: the same for sums of a positive semidefinite and a non-negative kernel.
+Theorem A4.5: the same if Q_0(rho) >= 0 is only required for rho >= 0 (null kernels of natural size at all scales, s+k1/2 < 2).
 Proposition A4.3: for pure powers the Mellin multipliers of a non-negative form satisfy M_l(0) = 0 for all even l.
 So the proof of N052(a) for s < 4/3 cannot be extended to s >= 4/3+eta_d by a kernel with a scale-dependent exponent and pointwise positivity in x. N052(a) stays open there. The proofs do not use other files.
-Weakest steps for an audit: 3.4 (distributional identity, Lemma 3.2) and 3.7 (removal of the condition at large scales by a limit along an ultrafilter).
+Weakest steps for an audit: 3.4 (distributional identity, Lemma 3.2), 3.7 (removal of the condition at large scales by a limit along an ultrafilter) and 3.9 (restriction to 2-planes, sectors).

@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # N114, constructor_A4.md: rigorous verification of the inequalities (Q0), (Q1), (Q2) on the whole region.
 # Midpoint-radius interval arithmetic in double precision: every number is an array (m,r) with |x-m|<=r, and r contains the rounding errors.
-# usage: python3 verify_q.py certificate_file table_file [h_rho h_X [EU EO]]
+# usage: python3 verify_q.py certificate_file table_file [h_rho h_X [EU EO]]     (U = table + EU, L = table - EO)
 import numpy as np, sys, time
 u=2.0**-53; UP=1+16*u; TINY=1e-290
 class R:
@@ -43,10 +43,13 @@ def tables(fn):
     l=[x for x in open(fn) if x[0]!='#']; T=np.array(l[0].split(),float); A=np.array([x.split() for x in l[1:]],float); return T,A[:,0],A[:,1],A[:,2:]
 EU,EO=.01,.02
 class Cert:
-    """coefficients in the order of Bas(): mu ; h_i ; g_ij (i, then j=1..gj) ; P_ij ; e_ij ; multipliers are polynomials in w=rho-1"""
+    """coefficients: mu ; h_i ; g_ij (i, then j=1..gj) ; P_ij ; e_ij ; the multipliers are polynomials in v and X/(1+X), where v=w=rho-1 or v=y=log(rho).
+    Two formats: a line "# dh gi gj pi pj ei ej: ..." (variable w), or (code_Q2/) a line "y|w dh gj gi pi pj ei ej"."""
     def __init__(s,fn):
-        L=open(fn).read().split('\n'); d=[int(t) for t in L[1].split(':')[1].split()]; x=[float(t) for t in L[2:] if t.strip() and t[0]!='#']
-        dh,gi,gj,pi_,pj,ei,ej=d; k=0; s.d=d; s.x=np.array(x); s.mu=x[0]; k=1; s.h=np.array(x[k:k+dh+1]); k+=dh+1
+        L=open(fn).read().split('\n'); h=[t for t in L if t[:1] in ('y','w')]; s.var='w'
+        if h: t=h[0].split(); s.var=t[0]; dh,gj,gi,pi_,pj,ei,ej=[int(a) for a in t[1:]]
+        else: dh,gi,gj,pi_,pj,ei,ej=[int(t) for t in L[1].split(':')[1].split()]
+        x=[float(t) for t in L if t.strip() and t[0] not in '#yw']; s.x=np.array(x); s.mu=x[0]; k=1; s.h=np.array(x[k:k+dh+1]); k+=dh+1
         s.g=np.array(x[k:k+(gi+1)*gj]).reshape(gi+1,gj); k+=(gi+1)*gj; s.P=np.array(x[k:k+(pi_+1)*(pj+1)]).reshape(pi_+1,pj+1); k+=(pi_+1)*(pj+1); s.e=np.array(x[k:k+(ei+1)*(ej+1)]).reshape(ei+1,ej+1); k+=(ei+1)*(ej+1); assert k==len(x)
         s.gj=gj; s.pj=pj; s.ej=ej
 # ------------------------------------------------------------------ functions of (X,q), q=c^2, with derivatives: Taylor objects T[a][b]=d_X^a d_q^b, a<=2, b<=1
@@ -118,34 +121,54 @@ def basis(X,q,gj):
         f['gp%d'%j]=q*(xi2**j)*iDj; f['g0%d'%j]=ga*D; f['g11%d'%j]=ga*q*(-1.); f['g22%d'%j]=ga*s2*(-1.); f['g12%d'%j]=ga*(-2.)
     f['k1']=q*(C+2.)*iC*i1*i1; f['g0']=iC*i1*2.; f['k2']=q*(C*2.+one)*iC3*i1*i1
     return f
-# ------------------------------------------------------------------ polynomials in rho : exact coefficient arrays are floats, evaluated in interval arithmetic
-from numpy.polynomial import polynomial as Po
-W=np.array([-1.,1.])                 # w=rho-1
-def pw(i): return Po.polypow(W,i)
-def polyw(c): 
-    r=np.zeros(1)
-    for i,a in enumerate(c): r=Po.polyadd(r,a*pw(i))
-    return r
-def dy(c):                           # derivative with respect to y of sum c_i w^i : rho * d/drho
-    return Po.polymul([0.,1.],Po.polyder(polyw(c))) if len(c)>1 else np.zeros(1)
-def peval(p,x,coef_err=1e-13):       # interval Horner; coefficients carry a relative error for their own computation
-    v=R(np.zeros_like(x.m)); 
-    for a in p[::-1]: v=v*x+R(a,abs(a)*coef_err+1e-15)
+# ------------------------------------------------------------------ functions of rho : sums of c rho^a y^b, y=log(rho) (a may be negative)
+class Fn:
+    def __init__(s,c): s.c={k:v for k,v in c.items() if v!=0}
+    def __add__(s,o):
+        c=dict(s.c)
+        for k,v in o.c.items(): c[k]=c.get(k,0.)+v
+        return Fn(c)
+    def __mul__(s,o):
+        if not isinstance(o,Fn): return Fn({k:v*o for k,v in s.c.items()})
+        c={}
+        for (a,b),v in s.c.items():
+            for (a2,b2),v2 in o.c.items(): c[(a+a2,b+b2)]=c.get((a+a2,b+b2),0.)+v*v2
+        return Fn(c)
+    __rmul__=__mul__
+    def __neg__(s): return s*(-1.)
+    def __truediv__(s,x): return s*(1./x)
+    def dy(s):                       # rho d/drho
+        c={}
+        for (a,b),v in s.c.items():
+            if a: c[(a,b)]=c.get((a,b),0.)+a*v
+            if b: c[(a,b-1)]=c.get((a,b-1),0.)+b*v
+        return Fn(c)
+    def d2(s): f=s.dy(); return (f.dy()+(-f))*Fn({(-2,0):1.})         # (d/drho)^2
+def logR(x): m=np.log(x.m); return R(m,(x.r/((x.m-x.r)*(1-8*u))+16*u*np.abs(m)+u)*UP)
+def peval(p,x,coef_err=1e-13):       # interval evaluation; coefficients carry a relative error for their own computation
+    v=R(np.zeros_like(x.m)); y=logR(x); xi=x.inv(); pr={0:R(np.ones_like(x.m))}; py={0:pr[0]}
+    for a in range(1,9): pr[a]=pr[a-1]*x; pr[-a]=pr[1-a]*xi; py[a]=py[a-1]*y
+    for (a,b),c in p.c.items(): v=v+pr[a]*py[b]*R(c,abs(c)*coef_err+1e-15)
     return v
+RHO=Fn({(1,0):1.}); W=Fn({(1,0):1.,(0,0):-1.}); ONE=Fn({(0,0):1.})
+def poly(c,var):
+    r=Fn({}); q=ONE; v=W if var=='w' else Fn({(0,1):1.})
+    for a in c: r=r+q*float(a); q=q*v
+    return r
 def terms(ce):
     """list of (row, polynomial in rho, name of function of (X,q)) for z ; and (row, polynomial, name of function of X) for l"""
-    rho=np.array([0.,1.]); mul=Po.polymul; z=[]; l=[]; h=polyw(ce.h); hp=dy(ce.h); rw=mul(rho,W)
+    rho=RHO; mul=lambda a,b:a*b; z=[]; l=[]; h=poly(ce.h,ce.var); hp=h.dy(); rw=rho*W; lin=lambda a,b:rho*b+ONE*a
     z+=[(0,rho,'a0'),(0,ce.mu*rho,'mu'),(0,hp,'h0p'),(0,h,'h0'),(1,h,'h11'),(2,rho,'a22'),(2,h,'h22'),(3,rho,'b12'),(3,h,'h12'),(4,rho,'ad')]
-    l+=[(0,rw,'m:a0'),(0,ce.mu*rw,'m:mu'),(0,mul(W,hp)/16,'X'),(0,mul(W,h)/16,'4+3X'),(0,.5*mul(rho,[-2.,3.]),'1')]
-    l+=[(1,-.5*rw,'m:k1'),(1,-3/16*mul(W,h),'1'),(2,-.5*rw,'m:k1'),(2,.5*mul(rho,[-3.,4.]),'m:g0'),(2,-rw,'(1+X)m:k2'),(2,rw,'m:a22'),(2,-1/16*mul(W,h),'1')]
+    l+=[(0,rw,'m:a0'),(0,ce.mu*rw,'m:mu'),(0,mul(W,hp)/16,'X'),(0,mul(W,h)/16,'4+3X'),(0,.5*mul(rho,lin(-2.,3.)),'1')]
+    l+=[(1,-.5*rw,'m:k1'),(1,-3/16*mul(W,h),'1'),(2,-.5*rw,'m:k1'),(2,.5*mul(rho,lin(-3.,4.)),'m:g0'),(2,-rw,'(1+X)m:k2'),(2,rw,'m:a22'),(2,-1/16*mul(W,h),'1')]
     for j in range(1,ce.gj+1):
-        g=polyw(ce.g[:,j-1]); gp=dy(ce.g[:,j-1])
+        g=poly(ce.g[:,j-1],ce.var); gp=g.dy()
         z+=[(0,gp,'gp%d'%j),(0,g,'g0%d'%j),(1,g,'g11%d'%j),(2,g,'g22%d'%j),(3,g,'g12%d'%j)]
         l+=[(0,mul(W,gp),'m:gp%d'%j),(0,mul(W,g),'m:g0%d'%j),(1,mul(W,g),'m:g11%d'%j),(2,mul(W,g),'m:g22%d'%j)]
     for j in range(ce.pj+1):
-        F=polyw(ce.P[:,j]); Fy=dy(ce.P[:,j]); l+=[(0,Fy,'X S^%d'%j),(0,F,'PhiA%d'%j),(1,F,'PhiB%d'%j),(2,-F,'S^%d'%j)]
+        F=poly(ce.P[:,j],ce.var); Fy=F.dy(); l+=[(0,Fy,'X S^%d'%j),(0,F,'PhiA%d'%j),(1,F,'PhiB%d'%j),(2,-F,'S^%d'%j)]
     for j in range(ce.ej+1):
-        e=polyw(ce.e[:,j]); ey=dy(ce.e[:,j]); l+=[(1,.5*e,'S^%d'%j),(2,e,'eA%d'%j),(2,.5*ey,'X S^%d'%j),(4,e,'eD%d'%j)]
+        e=poly(ce.e[:,j],ce.var); ey=e.dy(); l+=[(1,.5*e,'S^%d'%j),(2,e,'eA%d'%j),(2,.5*ey,'X S^%d'%j),(4,e,'eD%d'%j)]
     return z,l
 def xfun(name,X,one):
     """functions of X alone: X is R, or a Taylor object"""
@@ -261,8 +284,8 @@ def verify(certfile,tabfile,h_rho=.005,h_X=.01,N=128,NF=1024,NB=90,verbose=True,
         jm=int(np.searchsorted(XN,XM[i])); jm=min(max(jm,1),len(XN)-1)
         A=node(i,jm) if prev is None or prev[1]<jm else prev[0]; C_=node(i+1,max(jm,min(int(np.searchsorted(XN,XM[i+1])) if i+1<len(XM) else jm,len(XN)-1))); prev=(C_,C_[0].shape[0]-1); j=np.arange(jm); hr=(rn[i+1]-rn[i])*(1+1e-14)
         rc=R((rn[i]+rn[i+1])/2,hr/2*(1+1e-12)); Zrr=np.zeros((5,jm));Zxx=np.zeros((5,jm));Lrr=np.zeros((5,jm));Lxx=np.zeros((5,jm))
-        for (r,p,nm) in z: P0=float(peval(p,rc).mag()); P2=float(peval(Po.polyder(p,2),rc).mag()) if len(p)>2 else 0.; Zrr[r]+=P2*S1[nm][j]; Zxx[r]+=P0*S2[nm][j]
-        for (r,p,nm) in l: P0=float(peval(p,rc).mag()); P2=float(peval(Po.polyder(p,2),rc).mag()) if len(p)>2 else 0.; Lrr[r]+=P2*F0[nm][j]; Lxx[r]+=P0*F2[nm][j]
+        for (r,p,nm) in z: P0=float(peval(p,rc).mag()); P2=float(peval(p.d2(),rc).mag()); Zrr[r]+=P2*S1[nm][j]; Zxx[r]+=P0*S2[nm][j]
+        for (r,p,nm) in l: P0=float(peval(p,rc).mag()); P2=float(peval(p.d2(),rc).mag()); Lrr[r]+=P2*F0[nm][j]; Lxx[r]+=P0*F2[nm][j]
         BA,BC=A[3],C_[3]; supB=np.maximum(np.maximum(BA[j].max(1),BA[j+1].max(1)),np.maximum(BC[j].max(1),BC[j+1].max(1)))
         dBr=np.abs(BA[:jm+1]-BC[:jm+1]).max(1); dBx=np.maximum(np.abs(np.diff(BA[:jm+1],axis=0)).max(1),np.abs(np.diff(BC[:jm+1],axis=0)).max(1)); dB=np.maximum(dBr[j],dBr[j+1])+dBx+2e-13
         def cross(r): Ar,Cr=A[4][r][:jm+1],C_[4][r][:jm+1]; dr=nrm(Ar-Cr); dx=np.maximum(nrm(np.diff(Ar,axis=0)),nrm(np.diff(Cr,axis=0))); return np.maximum(dr[j],dr[j+1])+dx

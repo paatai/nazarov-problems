@@ -1,6 +1,6 @@
 general region : rho0 1.0142 rho_e 0.6968 slope bound 4.5864 R 1.2017 lambda 1.3770 P (0.1233, 1.0411) |P| 1.0484
    V = (0.052421, 1.169770), |V| = 1.1709 < R, slope of A0V 2.9677 < bound; value with V: 2.500036
-   best chain with vertices on dR + {P}: continuous optimization 2.497238 (angles [0.     0.     0.0423]), dynamic program 2.491715;  EXCESS 0.002799
+   best chain with vertices on dR + {P}: continuous optimization 2.491887 (angles [7.00e-05 3.02e-03 4.77e-03 3.28e-02]), dynamic program 2.491715;  EXCESS 0.008149
 slope bound of the note : rho0 1.1343 rho_e 0.6431 slope bound 1.7615 R 1.1994 lambda 1.0470 P (0.0517, 1.1763) |P| 1.1774
    V = (0.041710, 1.196171), |V| = 1.1969 < R, slope of A0V 1.4834 < bound; value with V: 2.513612
-   best chain with vertices on dR + {P}: continuous optimization 2.518022 (angles [0. 0. 0.]), dynamic program 2.513325;  EXCESS -0.004410
+   best chain with vertices on dR + {P}: continuous optimization 2.513585 (angles [0.03371]), dynamic program 2.513325;  EXCESS 0.000027

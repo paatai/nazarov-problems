@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+d 3  extremal set: max |quadrature - E(s)| = 3.6e-06;  random admissible sets: 1350, largest value -6.52e-07
+d 4  extremal set: max |quadrature - E(s)| = 9.5e-06;  random admissible sets: 1350, largest value -4.54e-10
+d 7  extremal set: max |quadrature - E(s)| = 1.9e-05;  random admissible sets: 1350, largest value -2.91e-09
+d 20  extremal set: max |quadrature - E(s)| = 3.9e-05;  random admissible sets: 1350, largest value -2.84e-33
+d 3  cone lemma: 60 configurations with conv P meeting the open cone, 217712 directions, violations 0
+d 4  cone lemma: 60 configurations with conv P meeting the open cone, 180007 directions, violations 0
+d 5  cone lemma: 60 configurations with conv P meeting the open cone, 129551 directions, violations 0

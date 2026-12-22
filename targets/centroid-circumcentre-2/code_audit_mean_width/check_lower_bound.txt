@@ -1,0 +1,1 @@
+d=3, 24000 bodies: smallest M(K)-sum lam J: function 1 -0.00000, function 2 0.01260 (r <= 1);  function 1 0.11621, function 2 0.08279 (r > 1); all have to be >= 0

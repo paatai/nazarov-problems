@@ -1,5 +1,7 @@
 # Curated by Paata Ivanisvili
-"""Test of Lemma 4.1 of the paper (the path H with rooms). Evidence only; the proof does not use it."""
+"""Tests of Lemma 4.1 (the path H with rooms) and of Lemma 6.5 (no bump and no free turn) of the paper.
+Evidence only; the proofs do not use them."""
+import itertools
 
 
 def gadget(K):
@@ -44,9 +46,31 @@ def check(K):
     return len(rooms), len(H)
 
 
+def pinwheel():
+    """all choices of the steps at the four neighbours of o=(0,0), where o does not belong to the path"""
+    nb = [(1, 0), (0, 1), (-1, 0), (0, -1)]
+    orth = lambda X, Y: X[0] * Y[0] + X[1] * Y[1] == 0
+    add = lambda X, Y: (X[0] + Y[0], X[1] + Y[1])
+    count = 0
+    for choice in itertools.product(range(4), repeat=4):
+        steps, inside = set(), set()
+        for X, c in zip(nb, choice):
+            if c < 3:                     # X belongs to the path, and the step to neighbour number c is missing
+                inside.add(X)
+                other = [(2 * X[0], 2 * X[1])] + [add(X, Y) for Y in nb if orth(X, Y)]
+                steps |= {(X, other[i]) for i in range(3) if i != c}
+        bump = any(orth(X, Y) and (X, add(X, Y)) in steps and Y not in inside for X in nb for Y in nb)
+        turn = any(orth(X, Y) and (X, add(X, Y)) in steps and (Y, add(X, Y)) in steps for X in nb for Y in nb)
+        if not bump and not turn:
+            count += 1
+            assert len(inside) in (0, 4)
+    return count
+
+
 if __name__ == '__main__':
     for K in list(range(60, 420)) + [500, 777, 1000, 1500]:
         J, h = check(K)
         if K >= 200:
             assert J >= K * K / 50 and h >= K * K / 6
     print('K = 60..419, 500, 777, 1000, 1500: H is a path from e_1 to e_2 in D, rooms as claimed; J >= K^2/50 and |H| >= K^2/6 for K >= 200')
+    print('Lemma 6.5: 256 cases, %d without bump and free turn at o; in these cases 0 or 4 neighbours of o belong to the path' % pinwheel())

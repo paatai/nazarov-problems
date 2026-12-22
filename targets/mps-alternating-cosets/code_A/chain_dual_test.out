@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+k= 2  L=    3: sup over flat b of 2^(k/2)||T_k||_2 = 233.910,  max|T_k| = 345.078   (0s)
+k= 3  L=    7: sup over flat b of 2^(k/2)||T_k||_2 = 1537.570,  max|T_k| = 1690.247   (0s)
+k= 4  L=   15: sup over flat b of 2^(k/2)||T_k||_2 = 4484.577,  max|T_k| = 3544.045   (0s)
+k= 5  L=   31: sup over flat b of 2^(k/2)||T_k||_2 = 9582.738,  max|T_k| = 5793.420   (0s)
+k= 6  L=   63: sup over flat b of 2^(k/2)||T_k||_2 = 7025.686,  max|T_k| = 4749.359   (0s)
+k= 7  L=  127: sup over flat b of 2^(k/2)||T_k||_2 = 6604.015,  max|T_k| = 4668.035   (1s)
+k= 8  L=  255: sup over flat b of 2^(k/2)||T_k||_2 = 6390.950,  max|T_k| = 4516.106   (3s)
+k= 9  L=  511: sup over flat b of 2^(k/2)||T_k||_2 = 6558.136,  max|T_k| = 4622.716   (12s)

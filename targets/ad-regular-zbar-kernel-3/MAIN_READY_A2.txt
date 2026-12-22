@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
 
-N053, third attack, supplement (constructor A2), version 1. Time: 11:27 PT, 22 December 2026.
-md5 of constructor_A2.md: 1279cd65a3b47b59c917a89c8589f78c
+N053, third attack, supplement (constructor A2), version 1, FROZEN. Time: 11:48 PT, 22 December 2026.
+md5 of constructor_A2.md (final): 80b12307061ac5bb59e4bb3801a6d4e0
 
 Claim (complete proof, not yet audited):
 Theorem 6. nu AD-regular, unbounded support, constant densities of all orders. Then gamma is not identically 0; if gamma has no pole, it is a non-constant entire function of exponential type.

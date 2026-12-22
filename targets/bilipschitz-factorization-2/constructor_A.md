@@ -1,24 +1,28 @@
 Curated by Paata Ivanisvili
 
-# N082, second folder, constructor A: a negative answer for every fixed $\varphi$; the uniform linear problem (LIN) is false
+# N082, second folder, constructor A: a negative answer for every $\varphi$ given before $F$; the uniform linear problem (LIN) is false
 
 Tuesday 22 December 2026, PT. Conventions: $\partial_z=\frac12(\partial_x-i\partial_y)$, $dA$ = area, $\fint_0^{2\pi}=\frac1{2\pi}\int_0^{2\pi}$, $\nabla u=2u_{\bar z}$ for real $u$.
 
 ## 0. Status and claims
 
-**Status.** Complete written proofs, read twice by the author as a hostile reader; no outside check yet. No numerics are used (two small sanity checks of formulas, Section 12).
+**Status.** Complete written proofs of Theorems 1-4 and Corollary 2, re-read step by step by the author as a hostile reader; no outside check yet. The proofs use no numerics (two sanity checks of formulas are mentioned in Section 12).
+
+**What is answered.** For the factorization of Nazarov, Polterovich and Sodin (Lemma 3.4, with the function $\varphi$ of Lemma 3.3, which depends on $q$ only) the question of Section 7.1 has a **negative** answer: for every $q\not\equiv0$ in $\frac12\mathbb D$ and every $L$ there is a solution $F$ for which no homeomorphism $h$ with $F=\varphi(U\circ h)$, $U$ harmonic, is $L$-bi-Lipschitz on $\frac12\mathbb D$. So $h$ cannot be chosen $C^1$ or Lipschitz with $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$. The same holds for every other positive solution $\varphi$ that is given before $F$.
+
+**What is not answered.** (i) $\varphi$ chosen after $F$ (the wording of our sheet): only bounds $L\le1+M\|q\|$ are excluded, and no single $\varphi$ serves all $F$. The proof of Theorem 2 does not extend to this version; the reason is in Section 10. (ii) One-sided bounds (only $\|dh\|\le L$ or only $\|dh^{-1}\|\le L$).
 
 | # | Claim | Tag |
 |---|---|---|
 | Theorem 1 | Inequality (1) of `../nodal-bilipschitz/NOTE.md` fails for every constant; hence (LIN) has no solution with a constant independent of $f$ | [proved, Part I] |
-| Theorem 2 | Let $\varphi>0$ be a given nonconstant solution of $\Delta\varphi+q\varphi=0$ (for example the one of NPS, Lemma 3.3, $q\equiv\lambda\ne0$). For every $L$ there is a solution $F$ such that no $h$ with $F=\varphi(U\circ h)$, $U$ harmonic, is $L$-bi-Lipschitz on $\frac12\mathbb D$ | [proved, Part II] |
-| Theorem 3 | Boundary structures can force the flux of $\nabla U$ to be at most the flux of $\nabla u$ up to $\varepsilon$, for all $L$-bi-Lipschitz $h$ with $U\circ h=u$ ($\mathcal N\equiv0$) | [proved, Part II] |
-| Theorem 4 | If $\varphi$ may depend on $F$, $|\varphi-1|\le C_0\|q\|$: no bound $L\le1+M\|q\|$ | [proved, Section 10] |
-| Open | Theorem 2 with $\varphi$ depending on $F$; the one-sided bound (Q2-Lip) for all admissible maps | [open] |
+| Theorem 2 | Given $q$, a positive solution $\varphi$ of $\Delta\varphi+q\varphi=0$, not constant in $\frac12\mathbb D$, and $L$, there is a solution $F$ such that $(F/\varphi)\circ h^{-1}$ is harmonic for no $L$-bi-Lipschitz homeomorphism $h$ of $\frac12\mathbb D$ | [proved, Sections 5-9] |
+| Theorem 3 | Boundary structures force the flux of $\nabla U$ to be at most the flux of $\nabla u$ up to $\varepsilon$, for all $L$-bi-Lipschitz $h$ with $U\circ h=u$ ($\mathcal N\equiv0$) | [proved, Sections 5-8] |
+| Corollary 2 | $q\not\equiv0$ in $\frac12\mathbb D$: finitely many $F_1,\dots,F_m$ such that every positive solution $\varphi$ fails for one of them | [proved, Section 10] |
+| Theorem 4 | $\varphi$ chosen after $F$, $|\varphi-1|\le C_0|\lambda|$, $q\equiv\lambda$ small: no bound $L\le1+M|\lambda|$ | [proved, Section 10] |
+| Remark in Section 10 | a structure for all $|\tau|\le\tau_0$ cannot force less than $c/\log(1/\tau_0)$ | [heuristic, not used] |
+| Open | one $F$ against all $\varphi$ with arbitrary $L$; one-sided bounds | [open] |
 
-So the answer to the question of Nazarov, Polterovich and Sodin (Section 7.1) is **negative** for the function $\varphi$ of their Lemma 3.3: $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$ cannot be achieved by any choice of $h$, already for constant $q$. The earlier result (`../bilipschitz-factorization`) excluded only the map $h$ constructed by NPS.
-
-This also corrects the expectation ("(1) looks TRUE") of the note and of the hints. The one-pole case of (1) is true; harmonic measure of a suitable rough simply connected domain is a counterexample.
+The earlier result (`../bilipschitz-factorization`) excluded only the map $h$ constructed in the source. The present file also corrects the expectation ("(1) looks TRUE") of the note and of the hints: the one-pole case of (1) is true, but harmonic measure of a suitable rough simply connected domain is a counterexample.
 
 ---
 
@@ -112,8 +116,8 @@ $$|\tilde{\mathbf v}(z_1)-\tilde{\mathbf v}(z_2)|\le\int_{h\phi[z_1,z_2]}|\nabla
 So $\tilde{\mathbf v}$ is Lipschitz on $\overline{\mathbb H}$. The **mismatch** is $\mathbf m=\tilde{\mathbf v}-\mathbf v$ on $\mathbb R$; $|\mathbf m'|\le(L^2+1)|F|$ a.e. (The flux of $\nabla u$ through $\phi([x_1,x_2])$, in the direction out of $\Omega$, is $\mathbf v(x_2)-\mathbf v(x_1)$; that of $\nabla U$ through the image is $\tilde{\mathbf v}(x_2)-\tilde{\mathbf v}(x_1)$.)
 
 **Lemma 2 (compactness).** Let $(b_i,F_i)$ be data, uniformly bounded, converging locally uniformly in $\mathbb H$ to $(b,F)$, $\phi_i(0)=0$, and let $h_i$ be responses with $h_i(0)=0$. A subsequence satisfies: $\phi_i\to\phi$ and $h_i\circ\phi_i\to h\circ\phi$ locally uniformly on $\overline{\mathbb H}$, $h$ is a response to $(b,F)$, and $\mathbf m_i-\mathbf m_i(0)\to\mathbf m-\mathbf m(0)$ locally uniformly on $\mathbb R$.
-The same holds if $u_i$ is not harmonic but $|\Delta u_i|\le\epsilon_i\to0$, $\nabla u_i$ is bounded, and $u_i\circ\phi_i\to\mathbf u$ locally uniformly, if $\mathbf v$ is replaced by $\int\operatorname{Im}(2\partial_z(u_i\circ\phi_i))dx$ on $\mathbb R$ and these functions converge.
-*Proof.* $\phi_i$, $h_i\circ\phi_i$, $\mathbf u_i$, $\tilde{\mathbf v}_i$ are uniformly Lipschitz on $\overline{\mathbb H}$, so they converge along a subsequence. The $\phi_i$ have $3$-quasiconformal extensions, so the limit $\phi$ is injective on $\overline{\mathbb H}$. The limit $H$ of $h_i\circ\phi_i$ satisfies $L^{-1}|\phi(z_1)-\phi(z_2)|\le|H(z_1)-H(z_2)|\le L|\phi(z_1)-\phi(z_2)|$, so $h=H\circ\phi^{-1}$ is $L$-bi-Lipschitz; it is open by invariance of domain. On compact subsets of $h(\Omega)$ the functions $U_i=\mathbf u_i\circ(h_i\phi_i)^{-1}$ converge uniformly to $u\circ h^{-1}$, which is therefore harmonic, and the normalized conjugates converge to its conjugate. $\square$
+The same holds, with the same proof, in the following situation. $\phi_i$ is conformal and injective on $\{z\in\overline{\mathbb H}:|z|<\rho_i\}$, $\rho_i\to\infty$; $\phi_i'=e^{b_i}$ with $b_i$ uniformly bounded, $b_i\to b$ locally uniformly in $\mathbb H$, $\sup2y|b'|\le\frac12$; $u_i$ is a function on the image of $\phi_i$ with bounded gradient, $|\Delta u_i|\le\epsilon_i\to0$ and $u_i\circ\phi_i\to\mathbf u$; $h_i$ is $L$-bi-Lipschitz on the image of $\phi_i$, $u_i\circ h_i^{-1}$ is harmonic; $\mathbf v_i=\int\operatorname{Im}(2\partial_z(u_i\circ\phi_i))dx$ on $\mathbb R$, and $\mathbf v_i-\mathbf v_i(0)\to\mathbf v-\mathbf v(0)$ locally uniformly.
+*Proof.* $\phi_i$, $h_i\circ\phi_i$, $\mathbf u_i=u_i\circ\phi_i$, $\tilde{\mathbf v}_i$ are uniformly Lipschitz on bounded subsets of $\overline{\mathbb H}$, so they converge along a subsequence. The limit $\phi$ is a primitive of $e^b$, and $\sup2y|b'|\le\frac12$; so $\phi$ is injective on $\overline{\mathbb H}$ by Becker's criterion. The limit $H$ of $h_i\circ\phi_i$ satisfies $L^{-1}|\phi(z_1)-\phi(z_2)|\le|H(z_1)-H(z_2)|\le L|\phi(z_1)-\phi(z_2)|$, so $h=H\circ\phi^{-1}$ is $L$-bi-Lipschitz; it is open by invariance of domain, and it preserves orientation. Every compact subset of $h(\Omega)$ is contained in $h_i\phi_i(K)$ for a compact $K\subset\mathbb H$ and all large $i$ (degree), and there the functions $U_i=\mathbf u_i\circ(h_i\phi_i)^{-1}$ converge uniformly to $u\circ h^{-1}$, which is therefore harmonic; the normalized conjugates converge to its conjugate. $\square$
 
 **Structures.** $\mathcal S$ is the set of pairs $(b,g)$ of $2\pi$-periodic functions, holomorphic in $\mathbb H$, smooth on $\overline{\mathbb H}$, tending to $0$ as $y\to\infty$ (then they and their derivatives are $O(e^{-y})$), with $\sup2y|b'|<\frac12$. For $F_0\in\mathbb C^*=\mathbb C\setminus\{0\}$ a structure gives the data $(b,F_0e^g)$. For $R\in\mathbb N$ let $A_R(b,g;F_0)$ be the supremum of $\mathbf m(x+2\pi R)-\mathbf m(x)$ over all responses to $(b,F_0e^g)$ and all $x\in\mathbb R$. Then $0\le A_R<\infty$ and $A_{R+R'}\le A_R+A_{R'}$, so
 $$\mathfrak s(b,g;F_0):=\lim_{R\to\infty}\tfrac{A_R}{2\pi R}=\inf_R\tfrac{A_R}{2\pi R},\qquad\mathcal N(F_0):=\inf_{(b,g)\in\mathcal S}\mathfrak s(b,g;F_0).$$
@@ -138,7 +142,7 @@ The arguments lie in $\overline{\mathbb H}$, with imaginary part $Ny+\log N\oper
 *Blow-up.* Let $x_N\in J_k^-+2\pi\mathbb Z$, $z=x_N+\hat z/N$. On $J_k^-$, $i\tau_k$ is real. So, along a subsequence, $b^N(x_N+\frac{\hat z}N)\to b_1(x_*)+b_{(k)}(\hat z+s_*)$, $F_0e^{g^N}(x_N+\frac{\hat z}N)\to F_1(x_*)e^{g_{(k)}(\hat z+s_*)}$ with $x_*\in J_k^-$, $s_*\in\mathbb R$. The rescaled responses $N(h_N(\cdot)-\cdot)$ converge by Lemma 2 to a response to this limit; the constant $b_1(x_*)$ is removed by a similarity in the source and in the image, which does not change $\mathbf m$. Hence, by contradiction: for large $N$ and every interval $[x,x+2\pi R_k/N]\subset J_k^-+2\pi\mathbb Z$, every response to $(b^N,F_0e^{g^N})$ satisfies $\mathbf m(x+\frac{2\pi R_k}N)-\mathbf m(x)\le\frac{2\pi R_k}N(\mathcal N(F_1(x_k))+2\varepsilon')$. Covering intervals by such windows and passing to a limit $h$ gives $\mathbf m'\le\mathcal N(F_1(x_k))+2\varepsilon'$ a.e. on $J_k^-+2\pi\mathbb Z$. Let $\mathfrak M$ be this number on $J_k^-+2\pi\mathbb Z$, and $(L^2+1)|F_1|$ elsewhere. For $\varepsilon'$ small, $\mathfrak M$ has the required properties.
 *The last claims.* $A_R(b^N,g^N;F_0)\ge2\pi R\,\mathfrak s(b^N,g^N;F_0)\ge2\pi R\,\mathcal N(F_0)$; take responses with $\mathbf m(x+2\pi R)-\mathbf m(x)\ge2\pi R\mathcal N(F_0)-\frac1N$, $x\in[0,2\pi]$ (translate by multiples of $2\pi$), and pass to the limit. With $R=1$ this gives $2\pi\mathcal N(F_0)\le\int_0^{2\pi}\mathfrak M\,dx$, and (4) follows as $\varepsilon\to0$. $\square$
 
-**Corollary.** $\mathcal N$ is subharmonic in $\mathbb C^*$: take $b_1=0$, $g_1=\log(1+\kappa e^{iz}/F_0)$, $|\kappa|<|F_0|$, in (4). So $\mathcal N(re^{i\vartheta})=r\,\nu(\vartheta)$ with $\nu''+\nu\ge0$ in the sense of distributions. Hence $\nu+C\vartheta^2$ is locally convex; $\nu$ is locally Lipschitz and for a.e. $\vartheta_0$ twice differentiable. At $F_0=e^{i\vartheta_0}$ for such $\vartheta_0$ there are $\ell\in\mathbb C$ and $K<\infty$ with
+**Corollary 1.** $\mathcal N$ is subharmonic in $\mathbb C^*$: take $b_1=0$, $g_1=\log(1+\kappa e^{iz}/F_0)$, $|\kappa|<|F_0|$, in (4). So $\mathcal N(re^{i\vartheta})=r\,\nu(\vartheta)$ with $\nu''+\nu\ge0$ in the sense of distributions. Hence $\nu+C\vartheta^2$ is locally convex; $\nu$ is locally Lipschitz and for a.e. $\vartheta_0$ twice differentiable. At $F_0=e^{i\vartheta_0}$ for such $\vartheta_0$ there are $\ell\in\mathbb C$ and $K<\infty$ with
 $$\mathcal N(F)\le\mathcal N(F_0)+\operatorname{Re}(\bar\ell(F-F_0))+K|F-F_0|^2\quad(|F-F_0|\le\tfrac12),\qquad\operatorname{Re}(\bar\ell F_0)=\mathcal N(F_0)\ \text{(Euler)}.\tag{5}$$
 
 ## 7. Large scales
@@ -154,7 +158,7 @@ $\partial\Omega=\phi(\mathbb R)$ is a quasicircle through $\infty$ with an absol
 
 ## 8. Proof of Theorem 3
 
-Assume $\mathcal N\not\equiv0$. By continuity and the Corollary there is $F_0=e^{i\vartheta_0}$ with $\varrho:=|\operatorname{Re}F_0|>0$, $\mathfrak n_0:=\mathcal N(F_0)>0$ and (5). We assume $\operatorname{Re}F_0>0$ (otherwise replace $\mathbf W$ by $-\mathbf W$ in 8.2). Put
+Assume $\mathcal N\not\equiv0$. By continuity and Corollary 1 there is $F_0=e^{i\vartheta_0}$ with $\varrho:=|\operatorname{Re}F_0|>0$, $\mathfrak n_0:=\mathcal N(F_0)>0$ and (5). We assume $\operatorname{Re}F_0>0$ (otherwise replace $\mathbf W$ by $-\mathbf W$ in 8.2). Put
 $$\mathbf F_0=F_0+i\mathfrak n_0,\quad\mathfrak r=\tfrac1{\mathbf F_0}=\mathfrak r_1+i\mathfrak r_2,\quad\mathfrak c_2=-i\bar\ell\,\bar{\mathfrak r},\quad\mathfrak c_3=\mathfrak r+i\mathfrak r_1\bar\ell,\quad\hat{\mathfrak c}=\mathfrak c_2/|\mathfrak c_2| .$$
 $\ell\ne0$ because $\operatorname{Re}(\bar\ell F_0)=\mathfrak n_0>0$; so $\mathfrak c_2\ne0$. **From now on $C$ depends on $L,F_0,\ell,K$ only**; it does not depend on $\kappa,a,M,n,(N_k),j$ below.
 
@@ -258,9 +262,9 @@ So for every $H$ there are $\varphi_1$ (in the compact family $\Delta\varphi_1=-
 $$\int f\psi\,dA=r^2e^{-i\beta}\int_\Omega f_0\psi_0dA=r^2e^{-i\beta}\int_{\mathbb D}S\,\overline{\phi'}\,\Psi^t\,dA .$$
 If $N_1$ is large then $P_n\to1$, $S\to e^{-1}$, $\phi'\to1$ uniformly on $\{|z|\le1-\epsilon\}$, and $\int_{1-\epsilon<|z|<1}|S\phi'\Psi|dA\le\Lambda\int_{1-\epsilon<|z|<1}(1-|z|^2)^{-1/4}dA$; so this integral is $r^2e^{-i\beta}\Lambda(\pi e^{-1}+o(1))$. By Runge's theorem there is a harmonic polynomial $H$ for which $2H_z$ is as close as we like to $f$ on all the supports. For the corresponding $\varphi_1$ choose $m$ with $|\nabla\varphi_1(\zeta_m)|\ge\gamma$ and $\beta$ such that $|\operatorname{Re}(\mathbf ge^{-i\beta})|\ge\gamma/\sqrt2$, $\mathbf g=\nabla\varphi_1(\zeta_m)$ as a complex number. As $\nabla\varphi_1\cdot\nabla H=\operatorname{Re}(\nabla\varphi_1\,f)$, $|\int\rho\psi|\ge c\gamma r^2\Lambda-C(r+o(1))r^2\Lambda\ge c'\gamma r^2\Lambda$ for $r$ small (depending on $\gamma,C_0$). By the computation after Theorem 1, $|\int\rho\psi|\le CM\cdot Cr$. So $\Lambda\le CM/(\gamma r)$ with $r,\gamma$ depending on $C_0$ only, which is false for small $a$. $\blacksquare$
 
-**What is open, and why the proof of Theorem 2 does not extend.** Open: whether for every $L$ there is one $F$ such that no pair $(\varphi,h)$, $\varphi>0$ a solution, $h$ $L$-bi-Lipschitz on $\frac12\mathbb D$, satisfies $F=\varphi(U\circ h)$. It is tempting to argue that the contradiction in Step 4 needs only the sign of $\nabla\eta\cdot\nabla u$, so that a structure built for one $\varphi$ works for all $\varphi'$ with $\langle\nabla\log\varphi',\nabla u\rangle\ge c$. This is not so. Let $F^N$ be built for $\varphi$ as in Section 9 and let $\varphi'$ be another positive solution. The data of $u'=F^N/\varphi'$ are, up to $o(1)$ and the harmless positive factor $\varphi/\varphi'$,
+**What is open, and why the proof of Theorem 2 does not extend (an explanation, not a theorem).** Open: whether for every $L$ there is one $F$ such that no pair $(\varphi,h)$, $\varphi>0$ a solution, $h$ $L$-bi-Lipschitz on $\frac12\mathbb D$, satisfies $F=\varphi(U\circ h)$. It is tempting to argue that the contradiction in Step 4 needs only the sign of $\nabla\eta\cdot\nabla u$, so that a structure built for one $\varphi$ works for all $\varphi'$ with $\langle\nabla\log\varphi',\nabla u\rangle\ge c$. This is not so. Let $F^N$ be built for $\varphi$ as in Section 9 and let $\varphi'$ be another positive solution. The data of $u'=F^N/\varphi'$ are, up to $o(1)$ and the harmless positive factor $\varphi/\varphi'$,
 $$F_a(x)e^{g^N}+\tau(x)e^{b^N},\qquad\tau(x)=-ire^{ix}\,u_*(\zeta_0+re^{ix})\;2\partial_\zeta\log(\varphi'/\varphi)(\zeta_0+re^{ix}),\tag{17}$$
-because $\nabla(F/\varphi')=(\nabla F-F\,\nabla\log\varphi')/\varphi'$. Here $|\tau|/|F_a|\approx r|\nabla\log\varphi'-\nabla\log\varphi|$. The mismatch that must be excluded is, relative to $|F_a|$, only of size $\varepsilon\approx r|\nabla\log\varphi'|$. The structures of Section 8 for a mismatch $\varepsilon$ have $\Lambda\gtrsim1/\varepsilon$, so $|e^b|$ is as large as $\exp(c/\varepsilon)$ on a part of the boundary, and there $\tau e^b$ dominates $F_ae^g$ unless $|\nabla\log\varphi'-\nabla\log\varphi|\le\exp(-C/\varepsilon)$. So a disc of radius $r$ catches only an exponentially small ball of functions $\varphi'$.
+because $\nabla(F/\varphi')=(\nabla F-F\,\nabla\log\varphi')/\varphi'$. Here $|\tau|/|F_a|\approx r|\nabla\log\varphi'-\nabla\log\varphi|$. The mismatch that must be excluded is, relative to $|F_a|$, only of size $\varepsilon\approx r|\nabla\log\varphi'|$. The step of Section 8 that improves a mismatch of size $\varepsilon$ needs $\Lambda\gtrsim1/|\nabla\mathcal N|$, which is typically of order $1/\varepsilon$; so $|e^b|$ is as large as $\exp(c/\varepsilon)$ on a part of the boundary, and there $\tau e^b$ dominates $F_ae^g$ unless $|\nabla\log\varphi'-\nabla\log\varphi|\le\exp(-C/\varepsilon)$. So with this proof a disc of radius $r$ catches only an exponentially small ball of functions $\varphi'$.
 * *More discs do not help.* $\nabla\log\varphi'(\zeta_0)$ varies in a set with two real parameters, so about $\exp(C/r)$ disjoint discs of radius $r$ would be needed, and only $Cr^{-2}$ fit. For other simply connected domains: if $\int_A|\nabla\eta||\nabla u|dA\ge\varepsilon\int_{\partial A}|\nabla u|ds$, then Carleman's inequality $\int_A|f|^2dA\le\frac1{4\pi}(\int_{\partial A}|f|ds)^2$ (for $f$ holomorphic; $\nabla u$ is nearly of this form) gives $|A|\ge c\,\varepsilon^2$; so there are at most $C\varepsilon^{-2}$ disjoint ones.
 * *Boundary curves on which $F$ is small do not help.* There $\tau$ is small for all $\varphi'$ at the same time; but the total mismatch is $\oint u\,\partial_\nu\eta\,ds-\int u\,\Delta\eta\,dA$, which is small as well.
 * *[heuristic, not proved]* In the diffusion model behind Section 8 a structure that works for all $|\tau|\le\tau_0|F_0|$ cannot force a mismatch below $c_L|F_0|/\log(1/\tau_0)$. If this is true, then for $\varphi$ chosen after $F$ in general position there is enough room at every scale $r$, since $r\ll1/\log(1/r)$, and the answer to this version of the question may be positive.
@@ -268,7 +272,7 @@ because $\nabla(F/\varphi')=(\nabla F-F\,\nabla\log\varphi')/\varphi'$. Here $|\
 ## 11. Bearing on the sheet N082
 
 * **The question for the factorization of Lemma 3.4 of the source: negative.** There $\varphi$ is the fixed function of Lemma 3.3. For every $q\not\equiv0$ in $\frac12\mathbb D$ (for example $q\equiv\lambda\ne0$, $|\lambda|$ as small as one likes) and every $L$ there is $F$ such that no $h$ with $F=\varphi(U\circ h)$ is $L$-bi-Lipschitz on $\frac12\mathbb D$. So $h$ cannot be chosen $C^1$ or Lipschitz with $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$. The earlier result excluded only the map $h$ constructed in the source.
-* **The restatement of the sheet lets $\varphi$ (any positive solution) depend on $F$. This version stays open.** Proved for it: no single $\varphi$ serves all $F$, not even finitely many suitable $F$ (Corollary 2); no bound $1+M\|q\|$ (Theorem 4).
+* **The restatement of the sheet lets $\varphi$ (any positive solution) depend on $F$. This version stays open.** Proved for it: no single $\varphi$ serves all $F$; finitely many suitable $F$ already exclude every $\varphi$ (Corollary 2); no bound $1+M\|q\|$ (Theorem 4).
 * **One-sided bounds stay open** for all admissible maps ((Q2-Lip): only $\|dh\|\le L$, $h$ quasiconformal; or only $\|dh^{-1}\|\le L$). The proof uses both bounds.
 * No consequence for N081 (settled differently).
 
@@ -278,13 +282,14 @@ because $\nabla(F/\varphi')=(\nabla F-F\,\nabla\log\varphi')/\varphi'$. Here $|\
 |---|---|---|
 | Lemma 1 (Riesz products, relative Bloch bound $5a$) | proved | Fejér's lemma |
 | Theorem 1 | proved | Lemma 1, Becker's univalence criterion, Runge |
-| Lemma 2 (compactness of responses) | proved | Becker's quasiconformal extension |
+| Lemma 2 (compactness of responses) | proved | Becker's criterion |
 | Lemma 3, subharmonicity of $\mathcal N$ | proved | Lemma 2, Vitali |
 | Lemma 4 (large scales) | proved | Lemma 2 |
 | 8.2 ($|\arg\mathfrak F|\le\omega_0<\pi/2$, inequality (7)) | proved | Denjoy-Wolff |
 | Lemma 5 (conjugate function after the change of variable $\mathbf h$) | proved | chain rule for entropy, Pinsker, quasisymmetry |
 | Theorem 3 | proved | all of the above |
-| Theorem 2 | proved | Theorem 3, Mergelyan, Lax-Malgrange |
+| Theorem 2 (local form on $\frac12\mathbb D$) | proved | Theorem 3, Mergelyan, Lax-Malgrange |
+| Corollary 2 | proved | Theorem 2, Harnack |
 | Theorem 4 | proved | Section 3, rigidity theorem of John / Friesecke-James-Müller |
 | Sanity checks: identities (9) (random numbers), Lemma 1(ii),(iii) for three layers, $a=0.5,0.3,0.1$: quotient $\le1.01a$ | numerical, not used | `/tmp` script |
 
@@ -294,21 +299,23 @@ because $\nabla(F/\varphi')=(\nabla F-F\,\nabla\log\varphi')/\varphi'$. Here $|\
 
 * Question: Nazarov, Polterovich, Sodin, Amer. J. Math. 127 (2005), Section 7.1. Earlier part: `targets/bilipschitz-factorization` (the NPS map is not uniformly bi-Lipschitz; structure of all admissible maps).
 * Tools, all classical: Riesz products and singular measures with small Zygmund constant; conformal maps with $\log\phi'$ built from such measures (Duren, Shapiro, Shields, "Singular measures and domains not of Smirnov type", Duke Math. J. 1966); Becker's univalence criterion; Helson-Szegő type weights $|\mathfrak F|$ with $|\arg\mathfrak F|<\pi/2$; Kenig (1980) for conformal maps onto Lipschitz domains; rigidity (F. John 1961; Friesecke, James, Müller 2002).
-* New as far as I can tell (not searched systematically in this session): Theorems 1-4, in particular the subharmonicity of the forced flux mismatch $\mathcal N$ and its improvement by a rough conformal map.
+* New as far as I can tell (not searched systematically in this session): Theorems 1-4 and Corollary 2, in particular the subharmonicity of the forced flux mismatch $\mathcal N$ and its improvement by a rough conformal map.
 
 ## 14. Next steps
 
-1. $\varphi$ depending on $F$: one needs structures whose effect survives an unknown error $\tau(e^{b}-e^{g})$, $|\tau|\le\tau_0$, $\tau_0$ independent of $\varepsilon$; or a way to cover the compact set of all $\varphi$ by disjoint discs.
-2. (Q2-Lip) for all admissible maps.
+1. $\varphi$ chosen after $F$. Decide the heuristic statement of Section 10: is the mismatch that can be forced for all $|\tau|\le\tau_0|F_0|$ at least $c_L|F_0|/\log(1/\tau_0)$? If yes, try to prove a positive theorem with $\varphi$ in general position (average over a two-parameter family of $\varphi$). If no, one $F$ against all $\varphi$ may be possible.
+2. One-sided bounds, in particular (Q2-Lip).
 3. Quantitative version (size of $F$ needed for a given $L$); the present proof is by compactness.
 
 ## 15. LaTeX text for the sheet
 
 ```latex
-\textbf{Our progress:} negative answer for every fixed $\varphi$, audit pending. Let $\varphi>0$ be a nonconstant solution of
-$\Delta\varphi+q\varphi=0$ in $\mathbb D$, for example the function of \cite[Lemma~3.3]{NPS} with $q\equiv\lambda\ne0$. For every
-$L<\infty$ there is a solution $F$ of $\Delta F+qF=0$ such that no homeomorphism $h$ with $F=\varphi\,(U\circ h)$, $U$ harmonic, is
-$L$-bi-Lipschitz on $\frac12\mathbb D$. So the bound $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$ asked for in \cite[\S7.1]{NPS} is impossible.
-If $\varphi$ may depend on $F$ (with $|\varphi-1|\le C_0\|q\|$), a bound of the form $1+M\|q\|$ is impossible; the general case is open,
-and so is the one-sided bound for $dh$. The linearized problem has no solution with a constant independent of $F$.
+\textbf{Our progress:} negative answer for the factorization of \cite[Lemma~3.4]{NPS}, audit pending. Let $\varphi>0$ be a solution of
+$\Delta\varphi+q\varphi=0$ in $\mathbb D$ that is not constant in $\frac12\mathbb D$, for example the function of \cite[Lemma~3.3]{NPS}
+(it depends on $q$ only) for $q\not\equiv0$ in $\frac12\mathbb D$. For every $L<\infty$ there is a solution $F$ of $\Delta F+qF=0$ such
+that no homeomorphism $h$ with $F=\varphi\,(U\circ h)$, $U$ harmonic, is $L$-bi-Lipschitz on $\frac12\mathbb D$. So $h$ cannot be chosen
+$C^1$ or Lipschitz with $\|dh\|,\|dh^{-1}\|\le C(\|q\|)$. If $q\not\equiv0$ in $\frac12\mathbb D$, then for every $L$ there are finitely
+many solutions $F_1,\dots,F_m$ such that every positive solution $\varphi$ fails for one of them. \emph{Still open:} whether $\varphi$,
+chosen after $F$, can give a bi-Lipschitz $h$ with a constant $C(\|q\|)$ (a bound $1+M\|q\|$ is impossible, if $|\varphi-1|\le C_0\|q\|$);
+and one-sided bounds for $dh$. The linearized problem has no solution with a constant independent of $F$.
 ```

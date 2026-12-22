@@ -28,7 +28,9 @@ def run(n,p):
     # phi(v)=min_u psi(u)-log cos(u-v), u in the same half plane (angles)
     phi=np.empty_like(psi)
     for i in range(len(th)):
-        d=np.cos(th-th[i]); g=np.where(d>1e-3,psi-np.log(np.maximum(d,1e-3)),np.inf); phi[i]=g.min()
+        d=np.cos(th-th[i]); g=np.where(d>1e-3,psi-np.log(np.maximum(d,1e-3)),np.inf); j=int(g.argmin()); phi[i]=g[j]
+        if 0<j<len(th)-1 and np.isfinite(g[j-1]+g[j+1]):                     # parabolic refinement of the grid minimum
+            c2=g[j+1]-2*g[j]+g[j-1]; phi[i]=g[j]-(g[j+1]-g[j-1])**2/(8*c2) if c2>0 else g[j]
     de=psi-phi; dpsi=np.gradient(psi,th); dphi=np.gradient(phi,th); I1=((1-np.exp(-de))*w).sum(); I2=(dpsi*dphi*w).sum()
     vp=(np.exp(n*(phi-phi.max()))*w).sum()*(np.exp(-n*(psi-psi.min()))*w).sum()*np.exp(n*(phi.max()-psi.min()))
     return A,ratio,S,Sk,(de*w).sum(),I1,I2,vp,G.min(),G.max()
@@ -39,7 +41,7 @@ def row(n,p):
 head='   n     p      A   cov.ratio   S(direct)   S(eigen)    n^2 S   int(psi-phi) int(1-e^-d)<=int<,>       |M||M°|/kappa^2  n(1-that)  min G max G'
 print('Refinement test for the cylinder, n=40 (grid in theta, grid of the section integral):'); print(head)
 for NTH,NSS in ((4001,1201),(4001,6001),(4001,24001),(8001,24001)): print(' grid',NTH,NSS); row(40,np.inf)
-NTH,NSS=4001,12001
-print('Table, grid',NTH,NSS); print(head)
-for n in (10,20,40,80,160):
-    for p in (1.0,1.5,4.0,np.inf): row(n,p)
+print('Table; theta grid 4001; section grid 12001, for the cylinder (p=inf) finer: 24001 (n<=40), 120001 (n=80)'); print(head)
+NTH=4001
+for n in (10,20,40,80):
+    for p in (1.0,1.5,4.0,np.inf): NSS=12001 if p<np.inf else (24001 if n<=40 else 120001); row(n,p)

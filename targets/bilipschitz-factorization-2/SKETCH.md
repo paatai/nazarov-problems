@@ -35,3 +35,12 @@ Started 06:40 PT, Tuesday 22 December 2026 (constructor A).
   The log-divergence for rough next scales delta(w_1) is removed by throwing away a part of I (Carleson measure selection).
   Then the sum over all generations is <= 2 int dA(w)/|w-z| <= C, which is (1).
 * To do: one-step lemma in detail (zeros of f inside the sawtooth, smooth densities), then the nonlinear step.
+
+## Outcome (22 December 2026, about 11:45 PT)
+* (1) and (LIN) are FALSE with a uniform constant (Theorem 1). The plan of a positive proof in Notes 1 is therefore dead: the gain by a
+  one-step lemma cannot be uniform for rough next scales.
+* Nonlinear: for every phi given before F (in particular phi of Lemma 3.3 of the source) and every L there is F without any L-bi-Lipschitz h
+  (Theorem 2). Finitely many F exclude every phi (Corollary 2).
+* phi chosen after F: tried to deduce it from Theorem 2 (one structure for all phi with the right sign of the flux). FAILS: an error in
+  grad log phi enters the data as tau e^b, |tau| ~ r |error|, the mismatch to be excluded is also ~ r, and |e^b| reaches exp(C/r).
+  Details: constructor_A.md, end of Section 10. Only L <= 1 + M|lambda| is excluded (Theorem 4).

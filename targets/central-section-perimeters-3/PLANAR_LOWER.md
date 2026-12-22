@@ -2,11 +2,15 @@ Curated by Paata Ivanisvili
 
 # N114: the lower planar bound in (P)
 
-22 December 2026. Notation of `PLANAR_INTERFACE.md`, version 2 (11:22 PT). Program: `code_PL/`.
+22 December 2026. Notation of `PLANAR_INTERFACE.md`, version 2 (11:22 PT), and `Q_CHECK.md`, Section 1. Program: `code_PL/`. For $\mu>0$ let $\mathcal S_\mu(\rho_0)$ be the class $\mathcal S(\rho_0)$ of the interface file with $\mu_*=\mu$.
 
-> **Theorem PL.** Let $\mu_*=0.62$, $\rho_0\in[\mu_*,M_*]$ and $S\in\mathcal S(\rho_0)$. Then $a(S)\ge L(\rho_0)$, where $L$ is the function of `PLANAR_INTERFACE.md`: linear interpolation of $L_{\rm table}$ minus $0.02$.
+> **Theorem PL.**
+> (a) $a(S)\ge L_{56}(\rho_0)-0.06$ for all $\rho_0\in[0.56,M_*]$ and $S\in\mathcal S_{0.56}(\rho_0)$, where $L_{56}$ is the linear interpolation of `code_Q2/lower_target_56.txt`.
+> (b) $a(S)\ge L(\rho_0)$ for all $\rho_0\in[0.62,M_*]$ and $S\in\mathcal S_{0.62}(\rho_0)$, where $L$ is the function of `PLANAR_INTERFACE.md` (linear interpolation of $L_{\rm table}$ minus $0.02$).
 
-**Status.** Sections 1 to 5 are a complete proof that Theorem PL follows from a finite computation. The computation was made in double precision with explicit bounds for all discretization errors; the rounding errors are estimated in Section 6. STATUS_LINE
+(a) contains the statement (P-lower) of `Q_CHECK.md` ($L_{56}-0.10$), with a room of $0.04$; it does not need Lemma M. In (a) the inequality for the certificates 56c and 56d is strict with a uniform gap ($0.02$ and $0.04$), as Theorem 9 of the note requires.
+
+**Status.** Sections 1 to 5 are a complete proof that Theorem PL follows from a finite computation. The computation was made in double precision with explicit bounds for all discretization errors; the rounding errors are estimated in Section 6. All cells were accepted: 291 of 291 for (a), 452 of 452 for (b).
 No second reader yet.
 
 The proof does not use Lemma 4 of `NOTE_A4.md`. The last sentence of that lemma (an extra point $P$) is not correct as it stands, see the remark after Proposition 2.
@@ -85,7 +89,7 @@ The last statement of the proposition: every convex arc from $V^*$ to $-A_0$ is 
 
 Let $\mathcal N=\{\varphi_0<\dots<\varphi_{2m}\}\subset(0,\pi)$ be a set of nodes with $\varphi_0=b_1=10^{-4}$, $\varphi_m=\frac\pi2$, $\varphi_{m+1+i}=\varphi_i+\frac\pi2$ and $\varphi_{2m}=\pi-b_1$. It is finer near $0,\frac\pi2,\pi$. Let $\delta_i$ be the larger one of the lengths of the two adjacent intervals.
 
-**4.1 Vertices near the axis.** Remove all circle vertices with an angle in $(0,b_1)$ or $(\pi-b_1,\pi)$. The region becomes smaller, so $-a$ increases. By $(\ast\ast)$ the removed vertices near $A_0$ lie in a box of width $Rb_1$ and height at most $t_mRb_1+\rho_0b_1^2$ at $A_0$; the length decreases at most by $2Rb_1+3t_mRb_1+\rho_0b_1^2$ there, and by $5Rb_1+\rho_0b_1^2$ near $-A_0$. The sum is less than $16\,b_1$. So $F_\lambda$ decreases by at most $16\lambda b_1$. (If $r^*<b_1$, also $V^*$ is removed.)
+**4.1 Vertices near the axis.** Remove all circle vertices with an angle in $(0,b_1)$ or $(\pi-b_1,\pi)$. The region becomes smaller, so $-a$ increases. By $(\ast\ast)$ the removed vertices near $A_0$ lie in a box of width $Rb_1$ and height at most $t_mRb_1+\rho_0b_1^2$ at $A_0$; the length decreases at most by $2Rb_1+3t_mRb_1+\rho_0b_1^2$ there, and by $5Rb_1+\rho_0b_1^2$ near $-A_0$. With $R\le M_*$ and $t_m\le1.92$ ($\mu_*=0.56$) the sum is less than $16\,b_1$. So $F_\lambda$ decreases by at most $16\lambda b_1$. (If $r^*<b_1$, also $V^*$ is removed.)
 
 **4.2 The other angles.** After 4.1 we consider $F_\lambda$ as a function of the angles $r_1<\dots<r_k$ of the circle vertices and of the angle $w$ of $P$; $\beta'$, $R$, $\zeta$ are fixed.
 - *Two adjacent circle vertices.* The chord has the length $R(x-\eta(x))$, $x=r_{j+1}-r_j$, $\eta(x)=x-2\sin\frac x2$. The function $\eta$ is convex, $0\le\eta\le\frac{x^3}{24}$, $\eta''\le\frac12\sin\frac x2$. If $r_j$ and $r_{j+1}$ are in the same or in adjacent node intervals, let $T=0$; otherwise let $T$ be the tangent of $\eta$ at the distance of the midpoints of the two intervals. Then $\eta-T\ge0$. Replace the length by $R(x-T(x))$.
@@ -110,7 +114,7 @@ where the maximum is over all node arcs of the types (A), (B), (C).
 
 **Dynamic program.** The maximum over the node arcs is computed exactly. For circle vertices all edges have the factor $R$, so one table $B(i,j)$ (best chain from node $i$ to node $j$ on the unit circle, for every $\lambda$) serves all cells. With $V^*$ at node $v$ the maximum is the sum of the best chain from $A_0$ to $v$ and of the best continuation: chain to a node $i$, then an admitted edge $(i,j)$ over the angle $w$ (type (A)), or $i\to P\to j$ (type (B)), or $i\to P\to V\to-A_0$ (type (C)), then the best chain from $j$ to $-A_0$.
 
-**Result.** `code_PL/lower.cpp`, `code_PL/run_lower.sh`, input `code_PL/cells.txt` (453 cells of $\rho_0$: width $0.005$ up to $1.1$, $0.001$ up to $1.13$, $0.00025$ up to $M_*$), 32 values of $\lambda$ in $[0.4,4.4]$, cells of $R$ of width at most $0.02$, bisected if necessary. RESULT_LINE
+**Result.** `code_PL/lower.cpp`, `code_PL/run_lower.sh`, input for (a) `cells_56.txt` (291 cells of $\rho_0$, width at most $0.005$ up to $1.1$, $0.001$ up to $1.14$, $0.0005$ up to $M_*$), for (b) `cells.txt` (452 cells, width at most $0.005$, $0.001$, $0.00025$), 32 values of $\lambda$ in $[0.4,4.4]$, cells of $R$ of width at most $0.02$, bisected if necessary. For (a) all 291 cells are accepted; the smallest number in (5.1), left side minus right side, is $0.0010$ (outputs `out56_?.txt`). For (b) all 452 cells are accepted, the smallest number is $0.00001$ (outputs `out_?.txt`; the rounding is already included). About 5 minutes each with 3 or 4 processes.
 
 ## 6. Rounding errors of the machine
 
@@ -119,7 +123,10 @@ All numbers are computed in double precision without reordering of operations (n
 ## 7. Checks (evidence only)
 
 - `check_formulas.py`: the formulas of Lemma 1 for random triples, 40 digits.
-- CHECK_LINES
+- `direct_maximization.py` with `lower_test.cpp`: for 2850 random triples ($\rho_0,R,r^*$) with random $\lambda$, $F_\lambda$ was maximized directly over convex arcs of the class $\mathcal K$ with up to 4 free vertices (random starts and local search). The bound of the program was never exceeded; the smallest difference is $0.0007$, the median $0.014$.
+- `random_polygons.py`: $21\,934$ random admissible symmetric polygons, all vertices and as many other points as $A_0$: $a(S)-L\ge0.027$ for the $L$ of (b).
+- The slack of four cells of $\rho_0$ in double and in extended precision agrees to $10^{-12}$.
+- `Q_CHECK.md` (search over polygons by another reader): $\min_Sa(S)-L_{56}\ge-0.011$.
 
 ## 8. Remarks
 

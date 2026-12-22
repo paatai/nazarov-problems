@@ -1,0 +1,3 @@
+(30,45,120,165) with |ae| > |ec|                     (30, 45, 120, 165)         budget  8: ALL BRANCHES DIE (nodes 24)
+(30,45,120,165) with |ae| < |ec|                     (30, 45, 120, 165)         budget  8: ALL BRANCHES DIE (nodes 6)
+(30,45,120,165) without condition                    (30, 45, 120, 165)         budget  8: alive (nodes 27)

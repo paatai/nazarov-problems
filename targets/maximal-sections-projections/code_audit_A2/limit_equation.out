@@ -22,3 +22,16 @@
 1. log z + z^2 - z^5/3    S=0.30 d=3: |W - int D k'| = 2.2e-11, |BV - W^2 - int D^2 k'| = 9.4e-11, R = 0.7746 <= W sup v = 0.8030
    d=4: |B_d V_d - formula (7.2)| = 2.7e-19
    d=6: |B_d V_d - formula (7.2)| = 3.4e-30
+   d=5: |(1+theta/2)V_5 - A_3[(g-c)^2]| = 4.3e-19; A_3[(g-c)^2] - v^2/4 = 0.8681 >= 0; |B_5 V_5 - formula (7.2)| = 1.7e-10
+1. log z + z^2 - z^5/3    S=0.77 d=3: |W - int D k'| = 4.2e-11, |BV - W^2 - int D^2 k'| = 2.4e-10, R = 1.1924 <= W sup v = 1.3390
+   d=4: |B_d V_d - formula (7.2)| = 1.7e-19
+   d=6: |B_d V_d - formula (7.2)| = 0.0e+00
+   d=5: |(1+theta/2)V_5 - A_3[(g-c)^2]| = 4.3e-19; A_3[(g-c)^2] - v^2/4 = 1.1140 >= 0; |B_5 V_5 - formula (7.2)| = 3.0e-10
+1. cos 3z + 2 log z       S=0.30 d=3: |W - int D k'| = 4.0e-11, |BV - W^2 - int D^2 k'| = 4.0e-11, R = 2.1571 <= W sup v = 2.3974
+   d=4: |B_d V_d - formula (7.2)| = 1.1e-18
+   d=6: |B_d V_d - formula (7.2)| = 3.9e-30
+   d=5: |(1+theta/2)V_5 - A_3[(g-c)^2]| = 3.5e-18; A_3[(g-c)^2] - v^2/4 = 2.9261 >= 0; |B_5 V_5 - formula (7.2)| = 2.0e-10
+1. cos 3z + 2 log z       S=0.77 d=3: |W - int D k'| = 8.5e-12, |BV - W^2 - int D^2 k'| = 2.9e-10, R = 0.8192 <= W sup v = 1.3127
+   d=4: |B_d V_d - formula (7.2)| = 5.7e-20
+   d=6: |B_d V_d - formula (7.2)| = 2.9e-30
+   d=5: |(1+theta/2)V_5 - A_3[(g-c)^2]| = 4.3e-19; A_3[(g-c)^2] - v^2/4 = 1.8625 >= 0; |B_5 V_5 - formula (7.2)| = 2.1e-10
