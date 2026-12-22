@@ -17,3 +17,9 @@ Bodies of revolution that solve the eighth or the fifth Busemann–Petty problem
 
 ## Coordinator's verdict (16:12 PT)
 **VERIFIED** for N113 (items (i) and (ii)) and for N108 (item (ix)); both are recorded as partial. The proof of (i) on the sheet of N113 is the one of the blind reconstruction, checked line by line by the coordinator. The version of the fifth problem (N112) for O(p) × O(q)-invariant bodies *without smoothness* waits for the auditor's addendum; N112 is not changed yet.
+
+## Addendum of the hostile audit (bc-e56e3dc3; 16:20 PT; `audit_hostile_A.md`, md5 05c24e80e6c7c0c1085d33e413abe46a)
+**VALID:** the fifth problem for all O(p) × O(q)-invariant bodies, p + q = n ≥ 3, without any smoothness assumption (Theorem B of the blind reconstruction, checked step by step), and the cylinder part for Π² in every dimension. For q = 1 there are two independent proofs; for p, q ≥ 2 there is one proof without smoothness (blind reconstruction) with this check, and a second one for C² bodies of positive curvature (constructor).
+
+## Coordinator's verdict on N112 (16:25 PT)
+**VERIFIED.** N112, item (viii), is recorded as partial: in every dimension n ≥ 3 every solution of the fifth problem that is a body of revolution, or that is invariant under O(p) × O(q), p + q = n, is an ellipsoid. The coordinator read the proof line by line; the text on the sheet follows it.

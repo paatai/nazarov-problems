@@ -120,3 +120,65 @@ reference, no new overfull box, 5 pages each. The label is "claimed, audit pendi
 ## 8. Not done
 
 Petty's 1955 paper and Busemann's 1949 paper were not opened (both statements are standard and are quoted from later sources). A1 and A2 were found in this audit and have been checked by the auditor only; no text depends on them.
+
+## Addendum: check of the strengthenings in the blind reconstruction (16:08-16:20 PT)
+
+Read: `blind_reconstruction_A.md`, md5 `edc89ce1812eef653e8ccadf9e734339` (the first pass was made on md5 `c823c6ebe29f1470de61fea11edfc49e`; Sections 1, 3 and 4.1-4.2 were read again in the later version). The body of this report was written before I opened that file. New program: `code_audit_A/check_theoremB.py`.
+
+| Statement | Verdict |
+|---|---|
+| 1. Theorem B (Problem 5 for O(p)xO(q)-invariant bodies, all p,q >= 1, p+q >= 3, no smoothness, no curvature assumption) | **VALID** |
+| 2. Theorem C(b) (`Pi^2K = cK`, body of revolution, not strictly convex => circular cylinder, all n >= 3) | **VALID**, and it agrees with A1 |
+
+### A. Theorem B, step by step
+
+Notation of the blind report: `kappa = (x/z)cot phi`, `lambda = x/sin phi`, `mu = z/cos phi`, `g(v) = rho_K^{n-1}` at directions whose R^q-component has squared length v. No step fails and nothing has to be repaired.
+
+* *Assumption p >= 2.* Harmless: (P5) and the group are symmetric in the two factors, and p+q >= 3. It is used twice, both times correctly: in Step 1 (the variable a exists, so `w = |b|^2+c^2s` is not constant) and in Step 2 (exponent (p-1)/2 > 0).
+* *(1.3), Lemma 1.* `X'.N = 0` holds at every point where rho is differentiable, for every outer normal there; so corners of M cause no problem, and only almost every v is used. Outer normals at points of the open quadrant lie in the closed quadrant (reflections). The case of the normal angle `pi/2` (a vertical edge) is allowed in Lemma 1.
+* *Step 1 (edges with normal angle in (0,pi/2)).* `w >= c^2s_1` and `1-w >= c^2(1-s_2)` cancel the factor `c^2`, so the difference quotients are bounded uniformly in (a,b,c), also for n = 3. The preimage of a null set under a nonconstant polynomial on a connected sphere is null (its critical set is null by analyticity). So (3.1) holds at **every** phi in (0,pi/2), `h = C/A` is differentiable
+  there, and M has no such edge. Corners are not excluded and need not be.
+* *Step 2 (kappa near the equator).* (3.2) is right: `u^perp` is a graph over `R^{p-1}xR^q` with Jacobian `1/sin phi`. Only `|y| <= delta` is used for the quantitative decrease, the rest is monotone. `d(h/sin phi)/dphi = -z/sin^2 phi` gives `dH/dtau = mu sin(phi)/2`, hence `mu >= 2c_2` up to `pi/2`. This excludes a conical ridge at the equator. For p = 2 the exponent (p-3)/2 is negative; the mean value estimate still has the right
+  direction because `zeta <= Q^2`. For `phi <= pi/4` monotonicity of z suffices.
+* *Step 3 (kappa near the pole).* The one-sided bound `g' >= -C_2` is the key point, and it is right: for v away from 0 from `tan(psi-phi) <= tan psi`; for small v from `rho cos psi = z = mu cos phi >= mu_0 cos phi`, which uses Step 2 and the uniqueness of the support point; `phi = 0` is excluded for small v. Then `x <= C sin phi`; so there is no facet at the pole, and `0 < sup kappa <= lambda_1/mu_0 < infinity`. There is no circularity: Step 2 does not use Step 3.
+  Vertical edges at the equator are not excluded in advance; I checked that Steps 4 and 5 do not need it.
+* *Step 4.* (3.3) follows from `h'/h = -A'/A` and (1.1). `(mu-lambda)(phi_j) -> 0` uses that lambda is bounded; Steps 1-3 apply to the normalized body because it solves (P5) too.
+* *Step 5a (p,q >= 2).* The Dirichlet density is bounded below on the compact set used, uniformly in s in [0,1]; for fixed `c^2` the change from `|b|^2` to w has Jacobian 1. So `int c^2g' >= c_eps(g(1-eps)-g(eps))` with a constant independent of phi; it does not matter whether the supremum is attained, or where it is approached (pole and equator included). Hence g is constant.
+* *Step 5b (q = 1, p = n-1 >= 2).* (i), (ii), (iii) are complete. (ii): on the circular arc the normal is radial, so kappa = 1 up to the equator. (iii): the mean of `g'` over `(s_j/4,3s_j/4)` tends to 0, so there are normals `phi'_j -> pi/2` with `kappa -> 1`; if there were a vertical edge, `g'` would be bounded below near 0, so this case is consistent. This is a second, shorter proof of Theorem 2 (no logarithms, no Abel equation).
+* *Equality case.* `g` constant means that the normalized body is a centred ball; undoing `diag(I_p,cI_q)` gives an ellipsoid. For n = 2 the average degenerates, as it must (Radon curves).
+* *Numerics.* For polygonal meridians with corners, edges and facets, (1.4), (3.1), (3.2) agree to 4-5 digits for (p,q) = (2,1),(3,1),(2,2),(3,2),(2,3). For `h~ = 1/A_K` the quotient `mu~/h~` stays above 0.16 up to `phi = 1.55` for a double cone, a polygon and a cylinder. For p,q >= 2 one turn `h~ = 1/A_K` maps `[inf kappa, sup kappa]` strictly inside for 240 random bodies, half of them with step-function curvature (factor <= 0.63).
+
+Status of the evidence: for q = 1 there are now two independent proofs (constructor, blind); for p,q >= 2 without smoothness there is one proof (blind) and this check, and for C^2 bodies of positive curvature also the constructor's proof.
+
+*Remark (not asked).* I also checked Theorem A: **VALID**. Its Step 4 (`(z^q)' <= (a^q cos^q phi)'` on `(phi_0,pi/2)`, `(x^p)' <= (a^p sin^p phi)'` on `(0,phi_0)`, with equality at both ends) proves Theorem 1 and Theorem 4(a) at once, without Monge-Ampere regularity and without the maximum principle. So [Caf90] and [GT] are not needed for Problem 8, and A2 is superseded.
+
+### B. Theorem C(b) and Addition A1
+
+The two proofs agree identity by identity, with `(r,H,Q,P,omega)` of the blind report equal to `(d,e,R,Z,kappa)` of A1:
+`r_{Pi N} = 2omega_{n-2}Q_N^{n-2}H_N`, `H_{Pi N} = omega_{n-1}r_N^{n-1}`; for a solution with `r_K > 0`: `c = 2omega_{n-2}omega_{n-1}Q_L^{n-2}r_K^{n-2}` and `cP_K = omega_{n-1}Q_L^{n-1}`, hence `Q_L = 2omega_{n-2}r_K^{n-2}P_K`; and `Q_L = |K|e_1^perp|` is at least the volume of the shadow of the inscribed cylinder, with equality only for the cylinder. The only difference is the case without facet: the blind report shows that it
+does not occur, A1 passes to `Pi K`; both are right. "Not strictly convex" means exactly "facet at the pole or vertical edge" for solutions, because of `K = c^{-1}Pi L` and (4.1) (this is where n >= 3 enters). The converse (cylinders and ellipsoids are solutions) and 4.2(c), `Pi K = TK => Pi^2K = cK` for every n, are also correct.
+**So the classification may be stated for every n >= 3:** the convex bodies of revolution with `Pi^2K = cK`, and those with `Pi K = TK`, are exactly the centred ellipsoids of revolution and the centred circular cylinders. The strictly convex part is Theorem 5 (audited above for all n >= 3). The optional wording in `code_audit_A/n108_text.tex` is correct as it stands.
+
+### C. Replacements in `code_audit_A/n112_text.tex`
+
+(1) In item (viii), replace the last two sentences ("The same monotonicity argument gives: ... is an ellipsoid. (For the same results on Problem~8 see problem N113.)") by
+
+```latex
+The same holds for bodies with two rotational blocks: if $p,q\ge1$, $p+q=n\ge3$, then every solution $K\subset\R^p\times\R^q$ of (1) that is
+invariant under $O(p)\times O(q)$ is an ellipsoid; again no smoothness is assumed. \emph{Proof idea} ($p\ge2$): let $x,z$ be the lengths of the
+$\R^p$- and $\R^q$-components of the boundary point with normal at angle $\phi$ to $\R^q$, and $\varrho_K^{n-1}=g(v)$, $v$ the squared length of the
+$\R^q$-component of the direction. Sections are graphs over $\R^{p-1}\times\R^q$, so (1) gives successively $z\ge c\cos\phi$, $g'\ge-C$,
+$x\le C\sin\phi$; normalise $\sup x/(z\tan\phi)=1$. Then $g'\ge0$, and by (1) $z/\cos\phi-x/\sin\phi$ is a positive multiple of an average of $g'$ over $(0,1)$,
+or over $(0,\sin^2\phi)$ if $q=1$. Near the supremum it tends to $0$, so $g$ is constant (for $q=1$ in two steps).
+(For the same results on Problem~8 see problem N113.)
+```
+
+(2) Replace the line "Still open" by
+
+```latex
+\noindent\emph{Still open:} the problem itself, for bodies that are not linear images of $O(p)\times O(q)$-invariant bodies with $p+q=n$.
+```
+
+(3) Optional, header line: replace "every body of revolution solving (1) is an ellipsoid" by "every body of revolution, and more generally every $O(p)\times O(q)$-invariant body ($p+q=n$), solving (1) is an ellipsoid".
+
+The sheet N112 with (1)-(3) and the sheet N108 with the optional wording were compiled in copies under /tmp: no error, no undefined reference, no new overfull box; the proof idea takes six lines.
