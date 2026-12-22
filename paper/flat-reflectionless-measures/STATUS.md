@@ -29,7 +29,7 @@ Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 ## Deviations from the audits
 
 1. Wording only: in Section 1.5 "need not be subharmonic for the corresponding potential u"; in Lemma 5.1(c) the corrected sentence is split into two.
-2. Not included: the optional Section 8.4 that each audit proposes (`code_audit1/optional_dimension_one.diff`, `code_audit2/optional_dimension_one.diff`): for n = 1 every AD-regular reflectionless measure is flat, in every dimension d ≥ 2. The two proofs are different; both auditors ask for a second check first. Section 1.3 says what is in the literature for n = 1.
+2. Not included: the optional Section 8.4 that each audit proposes (`code_audit1/optional_dimension_one.diff`, `code_audit2/optional_dimension_one.diff`): for n = 1 every AD-regular reflectionless measure is flat, in every dimension d ≥ 2. The two proofs are different; both auditors ask for a second check first. The writer has read the proof of audit 2 line by line (22 December 2026, 02:55 PT): complete and correct; it uses Menger's curvature, Lemma 2.2 and Theorem 3. The statement is not in this version, because the rules of the merge leave optional additions to the coordinator. Section 1.3 says what is in the literature for n = 1.
 
 ## Correspondence
 

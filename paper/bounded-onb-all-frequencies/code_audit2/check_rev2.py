@@ -6,7 +6,8 @@ For several multisets Z on J = (0, 1) or on a long interval:
   (iii) lambda_j' = m_j, and at most two eigenvalues pass a point (Lemma 2.5);
   (iv)  Lemma 2.7: sup d |v|^2 <= 9 + 27 m F(lambda);
   (v)   the averages (1/N) sum_j sup d |v_j|^2 over s in [0, 1].
-Also Proposition 2.9 (weight e^{-2 kappa |x|}).
+Also Proposition 2.9 (weight e^{-2 kappa |x|}) and Proposition 2.10 in the form of
+fixes_rev2.diff (inner product (5/4)<(Id+P)c,c'>, constant 1/5).
 """
 import numpy as np
 
@@ -124,3 +125,35 @@ test("integers on (-1, 2)", [(2 * np.pi * k, 1) for k in range(16)], -1, 2, 80)
 test("lattice on a long interval", [(1.0 * k, 1) for k in range(20)], 0, 8, 80)
 expweight("weight, integers, kappa = 1", [1.0 * k for k in range(14)], 1.0)
 expweight("weight, random, kappa = 0.5", list(np.sort(rng.uniform(0, 30, 14))), 0.5)
+
+
+def bad(mu, M):
+    n = 2 ** mu
+    xi = np.array([float(M) ** k for k in range(1, n + 1)])
+    df = xi[:, None] - xi[None, :]
+    def gram(a, b):
+        with np.errstate(divide="ignore", invalid="ignore"):
+            g = (np.exp(1j * df * b) - np.exp(1j * df * a)) / (1j * df)
+        g[df == 0] = b - a
+        return g
+    h = np.array([[1.0]])
+    for _ in range(mu):
+        h = np.block([[h, h], [h, -h]])
+    P = (np.eye(n) + h / np.sqrt(n)) / 2
+    G = 1.25 * (np.eye(n) + P)
+    lo = np.linalg.eigvalsh(G - gram(0, 1)).min()
+    hi = np.linalg.eigvalsh(gram(-1, 2) - G).min()
+    best = np.inf
+    ev, V = np.linalg.eigh(G)
+    root = V @ np.diag(ev ** -0.5) @ V.T
+    for _ in range(300):
+        q, _r = np.linalg.qr(rng.normal(size=(n, n)) + 1j * rng.normal(size=(n, n)))
+        best = min(best, (np.abs(root @ q).sum(axis=0) / np.sqrt(2)).max())
+    best = min(best, (np.abs(root).sum(axis=0) / np.sqrt(2)).max(), (np.abs(root @ h).sum(axis=0) / np.sqrt(2 * n)).max())
+    print(f"Prop. 2.10, N={n:3d}, M={M}: min eig of (*-L2(I)) = {lo:.4f}, of (L2(3I)-*) = {hi:.4f}; "
+          f"smallest max_j sum_k|U_kj|/sqrt2 found = {best:.4f} >= N^(1/4)/5 = {n ** 0.25 / 5:.4f}")
+
+
+bad(1, 60)
+bad(2, 60)
+bad(3, 60)

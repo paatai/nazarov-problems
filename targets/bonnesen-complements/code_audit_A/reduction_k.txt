@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+(1) one asymmetric body of revolution, k-planes H in R^d;  s = |projection of e onto H^perp|
+  d=4 k=2 random    s=0.8119  M_k direct 3.227729106  low-dim 3.227729106  diff -1.9e-14   P_k direct 3.237235325 low-dim 3.237237698 diff -2.4e-06
+  d=4 k=2 random    s=0.2915  M_k direct 3.346467537  low-dim 3.346467537  diff -1.9e-14   P_k direct 3.348269154 low-dim 3.348268573 diff 5.8e-07
+  d=4 k=2 random    s=0.7505  M_k direct 3.250785450  low-dim 3.250785450  diff -1.9e-14   P_k direct 3.260091284 low-dim 3.260088900 diff 2.4e-06
+  d=4 k=2 e in H    s=0.0000  M_k direct 3.359030135  low-dim 3.359030135  diff -2.0e-14   P_k direct 3.359030135 low-dim 3.359030135 diff -2.8e-14
+  d=4 k=2 H perp e  s=1.0000  M_k direct 3.141592654  low-dim 3.141592654  diff 1.8e-15   P_k direct 3.141592654 low-dim 3.141677383 diff -8.5e-05

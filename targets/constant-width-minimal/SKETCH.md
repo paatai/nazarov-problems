@@ -26,3 +26,15 @@ So Vol K >= (alpha^2+2 alpha beta)^{n/2} up to subexponential factors. Worst cas
 v uniform on the sphere, H(x) = typical value of dist(v, xK) (concentrated, convex in x, H(0)=1, H'(0)=-1), Phi = H+2x = typical max_q |v-xq|.
 b_x = |q|^2 for the farthest point q; Phi^2 = 1+2x+int_0^x (x-y)... (b nondecreasing, b<=2), s_x = |p|^2 for the nearest point p (nonincreasing), s_0=b_0.
 For self-dual cones: b = 2, and conic intrinsic volumes (v_k = v_{n-k}) give at once 0.8207; with the 2^{-n} theorem and Ehrhard's inequality about 0.84.
+
+## 03:05 PT. Theorem 1 (complete proof in outline)
+K of constant width 2, circumcentre 0, so |q|^2 <= 2n/(n+1) < 2 on K, 0 in K. h = 1+f, f odd, p = grad h, p(-u) = p(u)-2u, R(-u) = 2-R(u), 0 <= R <= 2.
+S(u) = alpha u + beta p(u), 0 <= beta <= 1. For q in K: -<u,q> <= 1-f, -2<p,q> <= 4-|p|^2-|q|^2, |p|^2 >= h^2 >= 1+2f. Hence
+|S-q|^2 <= 2 + alpha^2+2 alpha beta+2 alpha+beta+beta^2 - 2(1-beta)(alpha+beta) f(u).
+So S(u) in K for |f(u)| <= eps if alpha^2+2 alpha beta+2 alpha+beta+beta^2 <= 2-O(eps). E = {|f|<=eps} = -E has measure 1-o(1) (h is sqrt2-Lipschitz, f odd).
+Vol K / Vol B >= alpha int_E det(alpha+beta R) >= alpha (alpha^2+2 alpha beta)^{(n-1)/2} sigma(E)  (pair u,-u; (alpha+beta r)(alpha+2beta-beta r) >= alpha^2+2alpha beta).
+=> liminf r_n >= max sqrt(alpha^2+2alpha beta) = 0.7632... > sqrt3-1 (beta = 0 is Schramm; derivative in beta at 0 is positive).
+
+## Improvement (03:10 PT): mixtures of farthest points
+For xi >= 0 let q_xi(v) = argmax over q in K of <q,v>+xi|q|^2/2 (farthest point from -v/xi), b_xi = |q_xi|^2 (nondecreasing in xi).
+S = alpha v + int q_xi d nu(xi), mass beta. With nu = uniform on [0,(1-beta)/alpha] the condition S in K becomes exactly alpha^2+2alpha beta+2beta^2+2alpha <= 2 (the best case |q|^2 = 2, value 0.8207). Jacobian for xi > 0 is the problem (eigenvalues of D q_xi up to 2/H(xi)).

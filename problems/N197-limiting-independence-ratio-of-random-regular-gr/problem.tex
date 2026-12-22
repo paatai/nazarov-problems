@@ -94,7 +94,11 @@ The statement, its match with the question and the deduction of the formula for 
 \alpha^*_3\le0.45078521\quad(r=5),\qquad\text{compared with the one-step bound }0.45085966,
 \]
 and he conjectures $\alpha^*_3=0.45078\ldots$. For $d\ge20$ the equality $\alpha^*_d=\alpha^{(1)}_d$ is conjectured.
-\item \textbf{Lower bounds.} For $d=3$: $\alpha^*_3\ge0.4361$ rigorously (Cs\'oka--Gerencs\'er--Harangi--Vir\'ag \cite{CGHV}); $0.4453$ (Cs\'oka \cite{Cso}), a bound that Harangi's Table~3 marks as not fully rigorous because it requires computer simulation or estimation. B.~Gerencs\'er and V.~Harangi \cite{GH} give explicit lower bounds for every given $d$ by the second moment method and local improvements; they are the best known ones for every $d\ge10$. T.~Correia \cite[Theorem~1]{Cor26} (preprint of 16~December 2026, computer-assisted, unrefereed, automated assistance disclosed by the author; not checked by this project) claims certified lower bounds for $3\le d\le6$, among them $\alpha^*_3\ge0.445464$. By an inequality of J.~Salez \cite[Proposition~1]{Sal} the mean independence ratio of finite random graphs (in the configuration model) is a lower bound for $\alpha^*_d$ up to an explicit error of order $\sqrt{d\log(1+dn)/n}$.
+\item \textbf{Lower bounds.} For $3\le d\le6$, T.~Correia \cite[Theorem~1]{Cor26} (preprint of 16~December 2026, computer-assisted, unrefereed, automated assistance disclosed by the author) proves
+\[
+\alpha^*_3\ge0.445464,\qquad\alpha^*_4\ge0.400880,\qquad\alpha^*_5\ge0.365276,\qquad\alpha^*_6\ge0.336039 .
+\]
+A local algorithm finds independent sets of at least this density in every $d$-regular graph of sufficiently large girth, and hence also in random $d$-regular graphs. It has a fixed number of rounds, and its density is computed in exact integer arithmetic. The proof was read, and the computation was repeated with our own programs, independently twice by this project (records: \texttt{catalog/\allowbreak recheck/\allowbreak sweep3\_D.md} and \texttt{catalog/\allowbreak recheck/\allowbreak second\_reading\_N197\_Correia.md}). Earlier bounds: for $d=3$ the best one with a complete proof was $0.4361$ (Cs\'oka--Gerencs\'er--Harangi--Vir\'ag \cite{CGHV}). Numerical solutions of differential equations gave $0.445327$ for $d=3$ and $0.404073$ for $d=4$ (Cs\'oka \cite{Cso}), and $0.35930$, $0.33296$ for $d=5,6$ (Hoppen--Wormald \cite[Table~8.1]{HW}). Cs\'oka states no proved bound for the numerical error; his value for $d=4$ is larger than the bound above. B.~Gerencs\'er and V.~Harangi \cite{GH} give explicit lower bounds for every given $d$ by the second moment method and local improvements; they are the best known ones for every $d\ge10$. By an inequality of J.~Salez \cite[Proposition~1]{Sal} the mean independence ratio of finite random graphs (in the configuration model) is a lower bound for $\alpha^*_d$ up to an explicit error of order $\sqrt{d\log(1+dn)/n}$.
 \end{itemize}
 
 \subsection*{The solution: the M\'ezard--Parisi formula for every $d\ge3$ (preprint)}
@@ -129,7 +133,7 @@ Let $d\ge3$. Then $\alpha(G_{n,d})/n\to\alpha^*_d$ in $L^1$ and in probability, 
 
 \subsection*{Further questions (not covered by the answer)}
 \begin{itemize}
-\item[(i)] A closed form, or precise certified values, of $\alpha^*_d$ for $3\le d<d_0$. For $d=3$ the established bounds are $0.4361\le\alpha^*_3\le0.45078521$.
+\item[(i)] A closed form, or precise certified values, of $\alpha^*_d$ for $3\le d<d_0$. For $d=3$ the best bounds are $0.445464\le\alpha^*_3\le0.45078521$ (\cite[Theorem~1]{Cor26} and \cite{Har}).
 \item[(ii)] Whether finitely many steps $r$ suffice in (2) for $3\le d\le19$ (for these $d$ the one-step expression~(1) is not sharp).
 \item[(iii)] Whether $\alpha^*_d=\alpha^{(1)}_d$ for $20\le d<d_0$, and an explicit value of $d_0$.
 \end{itemize}
@@ -162,6 +166,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{Har} V.~Harangi, \emph{Improved replica bounds for the independence ratio of random regular graphs}, J.\ Stat.\ Phys.\ \textbf{190} (2023), no.~3, Paper No.~60; arXiv:2204.01353.
 \bibitem{CGHV} E.~Cs\'oka, B.~Gerencs\'er, V.~Harangi, B.~Vir\'ag, \emph{Invariant Gaussian processes and independent sets on regular graphs of large girth}, Random Structures Algorithms \textbf{47} (2015), no.~2, 284--303.
 \bibitem{Cso} E.~Cs\'oka, \emph{Independent sets and cuts in large-girth regular graphs}, arXiv:1602.02747 (2016).
+\bibitem{HW} C.~Hoppen, N.~Wormald, \emph{Local algorithms, regular graphs of large girth, and random regular graphs}, Combinatorica \textbf{38} (2018), no.~3, 619--664; arXiv:1308.0266.
 \bibitem{GH} B.~Gerencs\'er, V.~Harangi, \emph{Revisiting the second moment method for the independence ratio of random regular graphs}, arXiv:2510.12600 (2025; version~4 of 10~December 2026; earlier title: \emph{Boosted second moment method in random regular graphs}).
 \bibitem{Sal} J.~Salez, \emph{The interpolation method for random graphs with prescribed degrees}, Combin.\ Probab.\ Comput.\ \textbf{25} (2016), no.~3, 436--447; arXiv:1404.6647.
 \bibitem{Cor26} T.~Correia, \emph{Certified local algorithms for independent sets and Max-Cut in large-girth regular graphs}, preprint, version~1.0 of 16~December 2026, DOI 10.5281/zenodo.25269244. Not refereed; automated assistance disclosed by the author.

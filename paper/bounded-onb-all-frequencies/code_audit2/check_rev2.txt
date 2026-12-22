@@ -10,3 +10,6 @@ integers on (-1, 2)                N= 16 cond= 1.0e+00 |D*-D-i(Qb-Qa)|=7.1e-16 i
 lattice on a long interval         N= 20 cond= 1.4e+00 |D*-D-i(Qb-Qa)|=3.4e-16 identity/N=1.00000000 max crossings=1 |lambda'-m|=1.0e-08 max sup/(9+27mF)=0.0304 mean sup d|v|^2: s=0 0.633, max over s 0.638; largest sup d|v|^2 0.728
 weight, integers, kappa = 1        N= 14 |D*-D-2i kappa T|=1.2e-15 max |v| e^(-kappa|x|) / (2e kappa^(1/2)) = 0.1335
 weight, random, kappa = 0.5        N= 14 |D*-D-2i kappa T|=2.2e-14 max |v| e^(-kappa|x|) / (2e kappa^(1/2)) = 0.1688
+Prop. 2.10, N=  2, M=60: min eig of (*-L2(I)) = 0.2501, of (L2(3I)-*) = 0.4999; smallest max_j sum_k|U_kj|/sqrt2 found = 0.6309 >= N^(1/4)/5 = 0.2378
+Prop. 2.10, N=  4, M=60: min eig of (*-L2(I)) = 0.2498, of (L2(3I)-*) = 0.4998; smallest max_j sum_k|U_kj|/sqrt2 found = 0.7251 >= N^(1/4)/5 = 0.2828
+Prop. 2.10, N=  8, M=60: min eig of (*-L2(I)) = 0.2498, of (L2(3I)-*) = 0.4998; smallest max_j sum_k|U_kj|/sqrt2 found = 0.8018 >= N^(1/4)/5 = 0.3364

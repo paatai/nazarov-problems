@@ -1,0 +1,15 @@
+--- exact algebra
+Theorem A: sum_{n>=1} x^n(1-2x^{2n}) - 1/2 = 0 ; x^2-3x+1 = 0
+Lemma 3.1: 0
+(5.4), 200 random triangles, R = 1: Cauchy 2.1e-12, K 2.7e-13
+(5.5): max of cos cos cos = 0.124998 (1/8); max over triangles with an angle >= 135 degrees = -0.500023 (<= -1/2)
+dbar C / (pi theta) = 1 ; dbar u + d C = 0
+(1): [dbar(uC)+d(C^2)/2]/theta = pi*U
+(2): [dbar(uC^2)+d(C^3)/3]/theta = 2*pi*U*V - 2*pi**3*theta**2*exp(-4*I*alpha)/3 ; minus (2 pi U V - (2 pi^3/3) theta^2 e^{-4 i alpha}) = 0
+--- rings, principal values by direct quadrature
+max |p.v.| * r at 12 points on rings 0..5: 1.9e-12
+--- the conservation law tested on the two-sided rings with a non-radial test function
+(1) tested, relative: 2.4e-15;  (2) tested: (-0.034645-0j), right side (-0.034645+0j), relative difference 1.1e-12
+--- Theorem B(c) for arbitrary periodic rows: int_P [2 pi u C - (2 pi^3/3) theta^2 e^{-4 i alpha}] dnu = -(2 pi^3/3) D^3, principal values, odd kernels
+graph:          (np.complex128(-45.41385991107915-3.552713678800501e-15j), np.float64(-45.41385991107913))
+closed curves:  (np.complex128(-10.583475773542343-1.7763568394002505e-15j), np.float64(-10.58347577354234))

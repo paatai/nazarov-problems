@@ -33,3 +33,12 @@ ray        extra=None s=4.0 p=1.450 N=  64 #P=   64 L=  256.0 max ratio (fit)=  
 ray        extra=None s=4.0 p=1.450 N= 256 #P=  256 L= 1024.0 max ratio (fit)=  1.260 (fresh)=  1.187
 walk       extra=0.7 s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  0.998 (fresh)=  0.993
 walk       extra=0.7 s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.041 (fresh)=  1.029
+walk       extra=0.7 s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.169 (fresh)=  1.092
+walk       extra=0.7 s=4.0 p=1.450 N=  16 #P=   16 L=   64.0 max ratio (fit)=  1.034 (fresh)=  0.982
+walk       extra=0.7 s=4.0 p=1.450 N=  64 #P=   64 L=  256.0 max ratio (fit)=  1.099 (fresh)=  1.057
+walk       extra=0.7 s=4.0 p=1.450 N= 256 #P=  256 L= 1024.0 max ratio (fit)=  1.228 (fresh)=  0.959
+nullwalk   extra=0.1 s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  1.009 (fresh)=  0.995
+nullwalk   extra=0.1 s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.053 (fresh)=  1.013
+nullwalk   extra=0.1 s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.214 (fresh)=  1.048
+bundle     extra=4 s=1.0 p=1.450 N=  16 #P=   64 L=   16.0 max ratio (fit)=  1.027 (fresh)=  1.020
+bundle     extra=4 s=1.0 p=1.450 N=  64 #P=  256 L=   64.0 max ratio (fit)=  1.078 (fresh)=  0.993

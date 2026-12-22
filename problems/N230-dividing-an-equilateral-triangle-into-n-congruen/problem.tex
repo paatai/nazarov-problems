@@ -90,6 +90,11 @@ existence for general $m$ open.
 of side $n$ in the unit triangular grid by $n$ congruent polyiamonds, that is, connected unions of unit cells, moved by symmetries of the
 grid. There are none if $n\equiv2\pmod4$ (a counting argument), and for $n\le32$ they exist only for $n=1,3,4,9,12,16,24,25,27$. In
 particular there are none for $n=7$ and $n=11$.
+\item \emph{Five convex pieces are impossible.} Z.~He \cite{He5} (10~December 2026, unrefereed): an equilateral triangle cannot be divided into $5$
+congruent convex pieces; reflected copies are allowed, and the pieces need not meet edge to edge. This was a question of 2020 \cite{QA5}.
+Triangular pieces are excluded by \cite{BR26}, pieces with five or more sides by counting edges, and quadrilaterals by a finite computation in exact arithmetic.
+We repeated the computation with an independent program for pieces with $3$, $4$ and $5$ sides, with the same result; for six or more sides a
+count of the angles suffices. The number $5$ itself is admissible, because pieces may be disconnected.
 \item \emph{Results for triangular pieces only} (they do not settle the question for polygonal or disconnected pieces):
 \begin{itemize}
 \item Laczkovich \cite[Thm.~3.3]{Lac}: if $x,y$ are non-zero integers with $x+2y\ne0\ne y+2x$, then for some positive
@@ -102,7 +107,9 @@ $\pm ny^2=x(x-1)(x+3)$ has positive Mordell--Weil rank, and study the curves for
 2026; all theorems formalized in a proof assistant): an equilateral triangle cannot be cut into $N$ congruent triangles when $N>3$ is
 prime. Beeson \cite{Bee3} (2026) claimed that no isosceles triangle can be cut into a prime number $N>3$ of congruent triangles,
 but withdrew the paper on 24~September 2026 (``Lemma 9 is not correct as stated''); the statement is now claimed in an unrefereed
-manuscript of V.~Bonfioli \cite{Bon26}, supported by proof-assistant checks (literature re-check of 21~December 2026). See
+manuscript of V.~Bonfioli \cite{Bon26}, supported by proof-assistant checks (literature re-check of 21~December 2026). The prime numbers that
+occur for \emph{some} triangle are $2$, $3$ and the primes $\equiv1\pmod4$; a proof was first made public by D.~Paliy \cite{Pal} on 29~September 2026,
+and independent proofs are in \cite{Bon26} and in the paper of Beeson and Ro\c{s}u \cite{BR26} (none of these texts is refereed). See
 also Beeson, Laczkovich and Zhang \cite{BLZ} (2026), who classify the triangles that can be tiled only into a square number
 of congruent triangles (Erd\H{o}s Problem~633).
 \end{itemize}
@@ -121,8 +128,9 @@ Laczkovich's theorem, some multiples $sk^2$ for each squarefree $s$ listed above
 tilings by straight $7$-iamonds (T.~Sirgedas, answer in \cite{QA2}, 2021, a trapezium that stacks to a triangle; C.~Cain, November 2026, every
 triangle whose side is a multiple of $7$ and at least $252$, reported in \cite{Sic}) realize M.~Reid's claim. Cutting each of these
 trapezoids along its axis gives $14j^2\in S$ for $j\ge36$ as well. For all other square classes see the theorem below. Among $n\le20$ the undecided values are
-$7,11,13,14,17,19$ (tabulation of the known constructions in this project's openness check). No impossibility result is
-known for polygonal or disconnected pieces; for triangular pieces, primes $N>3$ are impossible \cite{Bee2}.
+$7,11,13,14,17,19$ (tabulation of the known constructions in this project's openness check). The known
+impossibility results concern special pieces only: triangles (primes $N>3$) \cite{Bee2}, five convex pieces \cite{He5}, and pieces made of grid cells
+(\cite{OEIS} and the finite results below). No integer is known to lie outside $S$.
 \end{itemize}
 
 \section{Our progress}
@@ -259,7 +267,8 @@ substance. These are statements about restricted finite families; none of them s
 
 \medskip
 \noindent\textbf{What remains open.} The set $S$ itself, in particular whether $7\in S$ (among $n\le20$ the undecided values are $7,11,13,14,17,19$), and explicit values of $j_0(n)$; for $n=7$ the
-cases $7j^2$ with $2\le j\le35$. No impossibility result is known for general pieces.
+cases $7j^2$ with $2\le j\le35$. No integer is known to lie outside $S$. For convex pieces $5$ is impossible \cite{He5}, and we know of no
+other excluded value.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
@@ -288,6 +297,9 @@ arXiv:2405.11132 (2024).
 \bibitem{Bee3} M.~Beeson, \emph{No prime tiling of an isosceles triangle}, arXiv:2607.19572 (2026); withdrawn (v2, 24 September 2026).
 \bibitem{Bon26} V.~Bonfioli, \emph{Congruent dissections of a triangle: prime counts, the counts up to 400 and a census update, and a family
 of isosceles targets}, unrefereed manuscript, Zenodo (2026), DOI 10.5281/zenodo.23400433.
+\bibitem{Pal} D.~Paliy, \emph{Audit of the prime-count consequence}, note of 29~September 2026 (unrefereed),
+\url{https://github.com/DenisUkranian/erdos-634-tilings/blob/main/docs/prime-case-dependencies.md}.
+\bibitem{BR26} M.~Beeson, G.~Ro\c{s}u, \emph{Tiling a triangle into a prime number of congruent triangles}, arXiv:2607.23453 (July 2026; v4, 10~November 2026).
 \bibitem{BLZ} M.~Beeson, M.~Laczkovich, Y.~X.~Zhang, \emph{Solution of Erd\H{o}s Problem 633}, arXiv:2604.03609 (2026).
 \bibitem{Dam} G.~Dam\'asdi, \emph{Unusual tilings}, blog post, 15 May 2025.
 \bibitem{Kv} Kvant, 2025, no.~7, p.~59 (answers to the problems for younger readers; in Russian).
@@ -297,6 +309,10 @@ of isosceles targets}, unrefereed manuscript, Zenodo (2026), DOI 10.5281/zenodo.
 \bibitem{Kag} P.~Kagey, \emph{Problem 78}, web page, \url{https://peterkagey.com/problems/078/}.
 \bibitem{He} Z.~He, \emph{Odd trapezoid tiles: triangular counts and entropy, hexagon tests, and fixed-height thresholds}, unrefereed manuscript, Zenodo (12~December 2026),
 DOI 10.5281/zenodo.25121319.
+\bibitem{He5} Z.~He, \emph{No equilateral triangle splits into five congruent convex pieces}, unrefereed manuscript, version~1.0, 10~December 2026, 7~pp.,
+DOI 10.5281/zenodo.25035492 (record withdrawn from the repository; text at
+\url{https://worldresearchstate.com/research/papers/WRS-P006018/v/1/}).
+\bibitem{QA5} Mathematics Stack Exchange, question 3922559, \emph{Can an equilateral triangle be dissected into 5 congruent convex pieces?} (25~November 2020).
 \bibitem{CL} J.~H.~Conway, J.~C.~Lagarias, \emph{Tiling with polyominoes and combinatorial group theory}, J.\ Combin.\ Theory Ser.~A \textbf{53} (1990), 183--208.
 \bibitem{LacQ} M.~Laczkovich, \emph{Quadrilateral reptiles}, Beitr.\ Algebra Geom.\ \textbf{64} (2023), 945--967; arXiv:2205.11068.
 \bibitem{HL} J.~Heo, M.~Laczkovich, \emph{Reptile trapezoids}, Beitr.\ Algebra Geom.\ \textbf{66} (2025), 871--889; DOI 10.1007/s13366-024-00771-w.

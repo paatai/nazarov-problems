@@ -1595,6 +1595,8 @@ problems:
   - label: 'Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); implies for every n: flat at infinity ⇒ flat (not stated there)'
     url: https://doi.org/10.83295/x64v-efgw
     locator: Thm 6.4, Lemma 3.3
+  papers:
+  - flat-reflectionless-measures
   target: constant-potential-flat
   progress: partial
   result: partial
@@ -1643,6 +1645,8 @@ problems:
   - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); implies (b) for supports that are flat at infinity (not stated there)
     url: https://doi.org/10.83295/x64v-efgw
     locator: Thm 6.4, Lemma 3.3
+  papers:
+  - flat-reflectionless-measures
   target: constant-potential-flat
   progress: partial
   result: partial
@@ -5268,7 +5272,7 @@ problems:
   year: 2009
   literature_status: SOLVED
   solution_citation: 'Positive answer in every dimension. "Local smoothing for the Euclidean wave equation", manuscript without named human authors, dated 25 October 2026, 59 pp., one version (preprint, unrefereed; automated generation disclosed by the authors; no DOI found; a link is in the bibliography of X. Wang, arXiv:2611.30274), Theorem 1.1: for all d ≥ 2, 2 ≤ q < ∞ and α > max{0, d(1/2 − 1/q) − 1/2} one has ‖e^{it√−Δ}f‖_{L^q(ℝ^d×[1,2])} ≤ C‖f‖_{L^q_α}; for q > 2d/(d−1) this is the conjecture, for every α > α(q). Theorem 1.2: for frequencies |ξ| ~ N and q = 2d/(d−1) the constant is C(log N)^{2/q}. The complete proof (Sections 2–7 and Appendix A) was read line by line, independently, by two readers of this project (2026-12-22; catalog/recheck/second_check_N158.md with second_check_N158_proof.md, and catalog/recheck/deep_check_N158_B.md; the second reader opened the first report only after writing the verdict); no gap found. One textbook theorem (the C^{2,β} estimate up to the boundary for concave elliptic equations) is cited in a local form that its statement does not contain; a short completion is on the sheet. The Dirichlet theorem used in the proof has an independent proof (X.-N. Ma, J. Zhu, arXiv:2611.03214, preprint). The status does not rest on a computation or on the machine-checked formalization that has been reported. No objection was found (22 December 2026), but no specialist has publicly reported a complete check. Not covered: the endpoint α = α(q) (N219). The curator is not an author.'
-  our_status: 'found already solved in the literature (manuscript of 25 October 2026 without named human authors, Theorem 1.1; proof checked independently twice by this project). For every d ≥ 2, every q > 2d/(d−1) and every α > α(q) = d(1/2 − 1/q) − 1/2: (∫_1^2 ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C‖f‖_{L^q_α(ℝ^d)}, and the same on every compact time interval. Before, this was known for d = 2 (Guth–Wang–Zhang), for q ≥ 2(d+1)/(d−1) in every dimension (Bourgain–Demeter), and in a somewhat larger range (preprints of Gan–He–Li–Wu and of X. Wang). No result of our own on the question. Not covered: the endpoint α = α(q) (N219), equations with variable coefficients, and the sharp power of log N on one frequency annulus |ξ| ~ N at q = 2d/(d−1), which lies between 1/q and 2/q. Results for d ≥ 3 on the sheets N157, N159, N160 and N219 that are stated relative to the local smoothing theorem rest on this manuscript'
+  our_status: 'found already solved in the literature (manuscript of 25 October 2026 without named human authors, Theorem 1.1; proof checked independently twice by this project). For every d ≥ 2, every q > 2d/(d−1) and every α > α(q) = d(1/2 − 1/q) − 1/2: (∫_1^2 ‖e^{it√−Δ}f‖_q^q dt)^{1/q} ≤ C‖f‖_{L^q_α(ℝ^d)}, and the same on every compact time interval. Before, this was known for d = 2 (Guth–Wang–Zhang), for q ≥ 2(d+1)/(d−1) in every dimension (Bourgain–Demeter), and in a somewhat larger range (preprints of Gan–He–Li–Wu and of X. Wang); for d = 3 the whole range is also in an older manuscript (dated 24 September 2026, public since 6 October 2026, DOI 10.83295/ty8r-9mmj, not refereed), with a different proof that was not checked by this project. No result of our own on the question. Not covered: the endpoint α = α(q) (N219), equations with variable coefficients, and the sharp power of log N on one frequency annulus |ξ| ~ N at q = 2d/(d−1), which lies between 1/q and 2/q. Results for d ≥ 3 on the sheets N157, N159, N160 and N219 that are stated relative to the local smoothing theorem rest on this manuscript'
   openness_file: catalog/openness/E2_approx_fourier.md
   solution_refs:
   - label: Local smoothing for the Euclidean wave equation, manuscript without named human authors, 25 October 2026 (preprint, unrefereed); the link leads to the exposition by X. Wang (2026), which refers to the manuscript
@@ -5278,6 +5282,9 @@ problems:
     url: https://arxiv.org/abs/2611.03214
     locator: Thm 1.1, Cor. 1.2, Section 6
   status_refs:
+  - label: 'Critical local smoothing for the three-dimensional wave equation, manuscript without named human authors, 24 September 2026, public since 6 October 2026 (preprint, not refereed; not checked by this project): the case d = 3, before the manuscript of 25 October 2026 and with a different proof'
+    url: https://doi.org/10.83295/ty8r-9mmj
+    locator: Theorem 1.1, Corollary 10.6
   - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020); the case d = 2 (sharp cone square function estimate)
     url: https://doi.org/10.4007/annals.2020.192.2.6
     locator: Thms 1.1–1.2

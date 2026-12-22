@@ -38,9 +38,10 @@ Related: the question of Nazarov--Polterovich--Sodin \cite[\S7.4]{NPS} on the po
 catalog id P034-Q4 (problem N084 of this collection).\\
 \textbf{Literature status:} SOLVED (preprint): yes, for every $d>0$. This follows from a theorem of Z.~Wang \cite[Thm.~1.6]{Wang}
 (version~2 of 22~September 2026; unrefereed; automated assistance disclosed by the author) by a short reduction; see Section~\ref{sec:prev}.\\
-\textbf{Our progress:} found already solved in the literature \cite{Wang}; the proof was checked independently twice by this project. We also have a proof of our
-own, by the same scheme, which is verified (passed hostile audit and blind reconstruction) and uses no statement of \cite{Wang}. It includes the exact order: the least
-measure $m_N$ defined below is comparable to $(\log N)^{-2}$ --- see Section~\ref{sec:our}.
+\textbf{Our progress:} found already solved in the literature \cite{Wang}; the proof was checked independently twice by this project. The priority is
+Wang's. This project has two later proofs (21~December 2026), which use no statement of \cite{Wang}: one by the same scheme, verified (passed hostile audit and
+blind reconstruction), and one by a different method. They include the exact order: the least measure $m_N$ defined below is comparable to $(\log N)^{-2}$ ---
+see Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -97,23 +98,24 @@ $u:B'\to\R$ with $u(p)=0$ satisfies
 
 \smallskip\noindent\emph{Answer to the question.} If $P>0$ on $B(0,\frac12)$, then $|\{P>0\}\cap B|\ge\frac\pi6$. Otherwise $P$ has a zero $p$ with
 $|p|<\frac12$. Put $u(y)=P(p+\frac y2)$ for $|y|<1$. On every line through the origin $u$ is a polynomial of degree at most $N$ in one variable, so
-Chebyshev's inequality gives $\sup_{|y|<1}|u|\le(2+\sqrt3)^N\sup_{|y|<1/2}|u|$. Hence $\mathcal N\le N\log_2(2+\sqrt3)<1.9\,N$, and the theorem with $n=3$ gives
+Chebyshev's inequality gives $\sup_{|y|<1}|u|\le(2+\sqrt3)^N\sup_{|y|<1/2}|u|$. Hence $\mathcal N\le N\log_2(2+\sqrt3)<2N$, and the theorem with $n=3$ gives
 \[
-|\{x\in B:\ P(x)>0\}|\ \ge\ \tfrac18\bigl|\{u>0\}\cap B(0,\tfrac12)\bigr|\ \ge\ \frac{c_3}{8\,(\log(1+1.9\,N))^2}\ \ge\ c_d\,N^{-d}
+|\{x\in B:\ P(x)>0\}|\ \ge\ \tfrac18\bigl|\{u>0\}\cap B(0,\tfrac12)\bigr|\ \ge\ \frac{c_3}{8\,(\log(1+2N))^2}\ \ge\ c_d\,N^{-d}
 \]
-for every $d>0$ and all $N\ge1$, where $c_d>0$ depends only on $d$. So the answer is \emph{yes}, and no part of the question remains open. The application to
-polynomials is not mentioned in \cite{Wang}; it is a remark of this project.
+for every $d>0$ and all $N\ge1$, where $c_d>0$ depends only on $d$. So the answer is \emph{yes}, and no part of the question remains open. The question about
+polynomials is not mentioned in \cite{Wang}; this reduction of a few lines is a remark of this project.
 
 \smallskip\noindent\emph{Why this counts as solved.} The preprint \cite{Wang} is not refereed; the author states that he verified all proofs. The proof of
 Theorem~1.6 and of its sharpness was read completely, line by line, by two readers of this project, independently of each other (December 2026). Both found
 the same small discrepancy and no other gap: the estimate \cite[Prop.~5.11]{DF88} is stated in its source for ``a suitable cube'', but it is used in
 \cite{Wang} for other cubes. A change of the base points repairs this. The two reports also contain proofs that avoid this estimate and the other quoted theorems, so
-that Theorem~1.6 rests on textbook facts only. Moreover, Section~\ref{sec:our} describes a verified proof that does not use \cite{Wang}. The observation that the method for nodal volumes also gives
+that Theorem~1.6 rests on textbook facts only. Moreover, Section~\ref{sec:our} describes two proofs that do not use \cite{Wang}. The observation that the method for nodal volumes also gives
 positivity sets is credited in \cite{Wang} to J.~Greilhuber, A.~Logunov and M.~Sodin. No objection was found in the literature (22~December 2026).
 
 \section{Our progress}\label{sec:our}
-The credit for the answer belongs to Z.~Wang \cite{Wang}. The following proof of this project has the same scheme; it is verified (passed hostile audit and
-blind reconstruction) and uses no statement of \cite{Wang}.
+The credit for the answer belongs to Z.~Wang \cite{Wang} (22~September 2026). This project has two later proofs, both of 21~December 2026. The first one is
+verified (passed hostile audit and blind reconstruction). It was written with the outline of \cite{Wang} at hand and has the same scheme, so it is not an independent
+discovery, but it uses no statement of \cite{Wang}. The second one uses a different method and is independent of \cite{Wang}.
 
 \begin{quote}
 \textbf{Answer: yes, for every $d>0$. The measure can be small, but only like a power of $1/\log N$.}
@@ -134,7 +136,7 @@ $u(0)=0$, then
 
 \emph{Reduction.} As in Section~\ref{sec:prev}; for $u(y)=P(p+\frac y2)$ one has $\beta\le N\log(2+\sqrt3)$.
 
-\emph{Proof of $(*)$ in brief.} Constants depend only on $n$. Rescale so that $u$ is harmonic in a ball of radius~$6$ about the origin. The frequency
+\emph{First proof of $(*)$ in brief.} Constants depend only on $n$. Rescale so that $u$ is harmonic in a ball of radius~$6$ about the origin. The frequency
 $\mathcal N(r)$ of $u$ on the sphere $|x|=r$ is nondecreasing. Let $\delta_j$ be the length of the interval of those $r\in[1,2)$ for which
 $2^j\le\mathcal N(r)<2^{j+1}$. At most $C\log(3+\beta)$ of these intervals are not empty, and $\sum_j\delta_j=1$. The layers with
 $2^j\delta_j\le C(1+\log\frac1{\delta_j})$ and $j\ge j_0(n)$ have total width at most $\frac14$. If the layers with $j<j_0$ have total width at least
@@ -159,10 +161,22 @@ $R=\frac1{10}\log N$ the Taylor polynomial of degree $N$ at the origin is so clo
 the tube. Add $\frac14$ and a small homogeneous harmonic polynomial of degree~$N$, and rescale the ball to the unit ball. The result is a harmonic
 polynomial $P$ of degree $N$ with $P(0)>0$ and $|\{P>0\}\cap B|\le C(\log N)^{-2}$.
 
+\emph{Second proof of $(*)$ in brief.} It was written by a reader of this project who knew the statement, but neither the first proof nor the proofs in
+\cite{Wang}. Rescale so that $u$ is harmonic in the ball of radius~$2$. Let $q$ be an integer comparable to $\log(3+\beta)$, and divide $\frac12\le|x|\le1$ into $4q$ shells
+of equal width $\delta=\frac1{8q}$. In at least $3q$ of them the frequency grows at most by the factor~$2$. Let $Q$ be the product of $\delta$ and the frequency in such a
+shell; if it is not large, one passes to smaller balls. Let $x_0$ be a maximum point of $|u|$ on the middle sphere and $F=Q^{-1}\log|u/u(x_0)|$. This function extends to a
+plurisubharmonic function on a complex ball of radius $c\delta$ about~$x_0$. It is at most~$C$ there, $F(x_0)=0$, and $F\le-a<0$ at the real points of this ball whose distance
+to the origin is less than $|x_0|-c'\delta$. Suppose that $\{u>0\}$ fills only a very small part of the real ball. At most points $x$ of this ball we then have $u(x)<0$, and in the ball
+of radius $C\delta/Q$ about~$x$ we have $|u|\le C'|u(x)|$ and mostly $u<0$. So the mean value property gives $\delta|\nabla F(x)|\le\eta$ with a small~$\eta$. Now a
+subharmonic function of one complex variable, with such bounds, is almost constant on a real segment if the modulus of its derivative along the segment is at most $\eta$ outside a set of measure
+$\eta^2$: for some number~$m$ it is at most $m+C\eta$ everywhere and at least $m-C\sqrt\eta$ outside a small set. On a segment through $x_0$ this contradicts $F\le-a$. Hence each
+of the $3q$ shells contains a part of $\{u>0\}$ of volume at least $c\,\delta^n$. Together these parts have volume at least $c\,\delta^{n-1}$, which is~$(*)$. The same reader
+found other examples for the exact order: harmonic polynomials that arise from $|x-p|^{-1}$ when the pole $p$ is moved in small steps along a ray out of the ball.
+
 \emph{Credit.} Estimate $(*)$ and its sharpness for harmonic functions are due to Wang \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2,
-22 September 2026; version~1 treats only the volume of the nodal set). The application to polynomials and their exact order are not mentioned in \cite{Wang}.
-The proof above was written with the outline of \cite{Wang} at hand and has the same scheme, but all steps are proved in full, and no estimate of the
-volume of the nodal set is needed. The question and the planar case, including the
+22 September 2026; version~1 treats only the volume of the nodal set). Polynomials are not mentioned in \cite{Wang}. Ours are
+the reduction from polynomials to $(*)$, which is short, and the exact order for polynomials, which also follows from Wang's examples by cutting their Taylor series. So nothing essential
+is new here except the proofs. In the first proof all steps are proved in full, and no estimate of the volume of the nodal set is needed. The question and the planar case, including the
 function $E$, are due to Nazarov, Polterovich and Sodin \cite{NPS}. Frequency layers were used before by Logunov, Priya and Sartori \cite{LPS}, for $n=2$ already in \cite[\S2]{NPS}, and
 bounded doubling at most points at the scale of the inverse frequency goes back to Donnelly and Fefferman \cite{DF88}.
 
@@ -173,7 +187,7 @@ part~(b).
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}. Checks of the proof in \cite{Wang}:
+\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md} (the second proof is in \texttt{blind\_reconstruction\_A.md}). Checks of the proof in \cite{Wang}:
 \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_\allowbreak N227\_A.md}, \texttt{deep\_check\_\allowbreak N227\_B.md}.
 
 \begin{thebibliography}{99}
