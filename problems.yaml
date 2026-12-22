@@ -4861,7 +4861,7 @@ problems:
   - spectra with few digits
   - graphs without 4-cycles
   recorded: '2026-12-06 17:45 PT'
-  recorded_commit: '59076da3'
+  recorded_commit: '0a17ef03'
 - id: N133
   slug: optimal-exponent-in-the-quantitative-zygmund-the
   title: Optimal exponent β* in the quantitative Zygmund theorem
