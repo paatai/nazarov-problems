@@ -1,0 +1,8 @@
+h=0.050 tau=0.10  d_z w(0)/tau=0.02674  first order 0.01804   psi/tau=0.02685  max w on the graph/tau=2.275
+h=0.050 tau=0.05  d_z w(0)/tau=0.02221  first order 0.01804   psi/tau=0.02225  max w on the graph/tau=2.275
+h=0.050 tau=0.02  d_z w(0)/tau=0.01966  first order 0.01804   psi/tau=0.01967  max w on the graph/tau=2.275
+h=0.050 tau=0.01  d_z w(0)/tau=0.01883  first order 0.01804   psi/tau=0.01884  max w on the graph/tau=2.275
+h=0.025 tau=0.10  d_z w(0)/tau=0.02665  first order 0.01804   psi/tau=0.02676  max w on the graph/tau=2.278
+h=0.025 tau=0.05  d_z w(0)/tau=0.02216  first order 0.01804   psi/tau=0.02220  max w on the graph/tau=2.278
+h=0.025 tau=0.02  d_z w(0)/tau=0.01964  first order 0.01804   psi/tau=0.01965  max w on the graph/tau=2.278
+h=0.025 tau=0.01  d_z w(0)/tau=0.01883  first order 0.01804   psi/tau=0.01883  max w on the graph/tau=2.278

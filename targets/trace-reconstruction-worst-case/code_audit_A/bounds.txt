@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+(a) n = 7, kappa = 4, p = 1/2, delta = 0.1: M = 15831, T = 63372, bound of Theorem 1 2.86e+05 ; 256 runs over all 128 words, 0 errors, largest deviation 0.63 of the allowed one
+(b) max of log P[Bin(m,p) >= k] - (k/4) log p over p in [1e-9,1e-3], k: -1.731 <= 0
+(c) max of log P[Bin(n,p) >= k] + k: -2.927 <= 0
+(d) max of log P[Bin(m,p) >= k] + k: -1.051 <= 0 ; min of k / (lower bound in p): 1.104 >= 1
+(e) Corollary 2, n = 2..47 (kappa from S(k) = 2, 4, 7, 12, 16, 30, 48): largest quotient 0.417 <= 1

@@ -4,17 +4,3 @@ Lemma 2.2: xi=0.13  2 pi xi k^+b^ = 3.1415895  (pi = 3.1415927)
 Lemma 2.2: xi=0.50  2 pi xi k^+b^ = 3.1415804  (pi = 3.1415927)
 Lemma 2.2: xi=1.70  2 pi xi k^+b^ = 3.1415505  (pi = 3.1415927)
    int b = 3.14159247,  b >= 0: True,  k-log(1/s) in [0, log 4]: True
-(A) sigma' = (sup g - pi)/pi = 0.8198, sigma = 0.90; 0 points of Lambda, 1259 jumps of [N] in [-X,X]
-    log|O| by the formula (6.2) minus log|canonical product|: constant -835.614, max deviation from it 8.2e+01;  range of log|O|: -194.9 ... -23.7
-    (6.5): max of log|O| + P_1*u - sum log|x-lambda| = 2.07, while u ranges over 24.4 ... 190.8
-    max of log|O| + Omega = -23.71, max Omega = 14.0
-    spectrum: relative L2 norm of the part of f^ outside [-0.03, sigma+0.03]: 6.4e-01;  part in [sigma-0.1, sigma]: 4.2e-01
-(B) sigma' = (sup g - 0)/pi = 0.4510, sigma = 0.80; 218 points of Lambda, 668 jumps of [N] in [-X,X]
-    log|O| by the formula (6.2) minus log|canonical product|: constant -571.026, max deviation from it 3.3e+01;  range of log|O|: -129.8 ... 0.7
-    (6.5): max of log|O| + P_1*u - sum log|x-lambda| = 1.72, while u ranges over 0.0 ... 128.6
-    spectrum: relative L2 norm of the part of f^ outside [-0.03, sigma+0.03]: 1.4e-01;  part in [sigma-0.1, sigma]: 5.7e-01
-(C) sigma' = (sup g - pi)/pi = 1.2008, sigma = 1.30; 218 points of Lambda, 1611 jumps of [N] in [-X,X]
-    log|O| by the formula (6.2) minus log|canonical product|: constant -638.016, max deviation from it 1.8e+02;  range of log|O|: -370.8 ... -59.8
-    (6.5): max of log|O| + P_1*u - sum log|x-lambda| = 2.64, while u ranges over 60.2 ... 371.5
-    max of log|O| + Omega = -59.85, max Omega = 14.0
-    spectrum: relative L2 norm of the part of f^ outside [-0.03, sigma+0.03]: 4.7e-01;  part in [sigma-0.1, sigma]: 3.9e-01

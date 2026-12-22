@@ -1,0 +1,10 @@
+Adversarial search: largest window excess sum u_k^2 - n and largest inflow excess found by gradient ascent
+excess   n=   1 X=  21 T=   12 restarts=24: best excess 0.7534 (largest u on the way 1.4015, mean data 0.283, mean f 0.803)
+excess   n=   2 X=  22 T=   12 restarts=24: best excess 1.0225 (largest u on the way 1.4023, mean data 0.535, mean f 0.854)
+excess   n=   4 X=  24 T=   12 restarts=24: best excess 0.7802 (largest u on the way 1.4113, mean data 0.370, mean f 0.833)
+excess   n=   8 X=  28 T=   12 restarts=24: best excess 1.1804 (largest u on the way 1.4221, mean data 0.419, mean f 0.775)
+excess   n=  16 X=  36 T=   12 restarts=24: best excess 0.9616 (largest u on the way 1.3964, mean data 0.480, mean f 0.861)
+excess   n=  32 X=  52 T=   12 restarts=24: best excess 0.9596 (largest u on the way 1.3881, mean data 0.579, mean f 0.857)
+excess   n=   1 X=  21 T=   25 restarts=24: best excess 0.4009 (largest u on the way 1.2915, mean data 0.472, mean f 0.309)
+excess   n=   2 X=  22 T=   25 restarts=24: best excess 0.6217 (largest u on the way 1.3110, mean data 0.475, mean f 0.418)
+excess   n=   4 X=  24 T=   25 restarts=24: best excess 0.4854 (largest u on the way 1.3150, mean data 0.457, mean f 0.399)

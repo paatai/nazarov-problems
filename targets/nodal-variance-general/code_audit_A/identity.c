@@ -4,7 +4,8 @@
    on T^2 = R^2/2piZ^2 for f = D^{-1/2} sum_{k in Lambda} (random trigonometric polynomial, Lambda = {|k|^2 <= R2}).
    N = number of components of the zero set; the topology is read off the signs on a triangulated grid.
    j_p = N(f + eps bump at p) - N(f - eps bump at p): the signs in a small disc around p are set to + or -.
-   usage: identity R2 t0 M nA nB seed   (nA samples for the direct side, nB for the formula) */
+   usage: identity R2 t0 M nA nB seed c  (nA samples for the direct side, nB for the formula; samples whose weight without
+   the jumps is w0 < c are kept with probability w0/c and then get the weight c: this changes no mean value) */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
@@ -122,7 +123,7 @@ int main(int ac,char**av){
   /* error of the covariance by a plain estimate */
   double se=sqrt((var*var+cov*cov)/nA)*1.3;
   printf("D=%d K=%d t0=%.3f grid=%d: E N=%.4f Var N=%.4f  direct Cov(N(X),N(X^t0))=%.4f +- %.4f (n=%ld)\n",D,Kmax,t0,M,mu,var,cov,se,nA);fflush(stdout);
-  double w1=0,w2=0,wa=0;double rad=M*0.17/(2*M_PI);
+  double w1=0,w2=0,wa=0,cc=atof(av[7]);long nj=0;double rad=M*0.17/(2*M_PI);
   double Ra[3*(2*MAXK+1)],Rb[3*(2*MAXK+1)];
   for(long n=0;n<nB;n++){
     double t=t0*U(),qx=2*M_PI*U(),qy=2*M_PI*U(),st_=sqrt(1-t*t);
@@ -138,10 +139,13 @@ int main(int ac,char**av){
     for(int d=0;d<D;d++){double a=0,b=0;for(int i=0;i<3;i++){a+=Ra[i*D+d]*z[i]+t*Rb[i*D+d]*z[i+3];b+=t*Ra[i*D+d]*z[i]+Rb[i*D+d]*z[i+3];}c1[d]-=a;c2[d]-=b;}
     double u[3],H[3],h[3];jet(c1,0,0,u,H);jet(c2,qx,qy,u,h);
     double d1=fabs(H[0]*H[2]-H[1]*H[1]),d2=fabs(h[0]*h[2]-h[1]*h[1]);
+    double w0=t0*pow(2*M_PI,4)*Kq*d1*d2/(pow(2*M_PI,3)*sqrt(det)),aw=fabs(w0);
+    wa+=aw;
+    if(aw<cc){if(U()*cc>aw)continue;w0=w0>0?cc:-cc;}
+    nj++;
     int j1=jump(c1,0,0,rad),j2=jump(c2,qx,qy,rad);
-    double w=t0*pow(2*M_PI,4)*Kq*j1*j2*d1*d2/(pow(2*M_PI,3)*sqrt(det));
-    w1+=w;w2+=w*w;wa+=fabs(t0*pow(2*M_PI,4)*Kq*d1*d2/(pow(2*M_PI,3)*sqrt(det)));
+    double w=w0*j1*j2;w1+=w;w2+=w*w;
   }
-  printf("   formula: %.4f +- %.4f (n=%ld);  bound with |K| and |j|<=1: %.3f\n",w1/nB,sqrt((w2/nB-(w1/nB)*(w1/nB))/nB),nB,wa/nB);
+  printf("   formula: %.4f +- %.4f (n=%ld, jumps computed: %ld);  bound with |K| and |j|<=1: %.3f\n",w1/nB,sqrt((w2/nB-(w1/nB)*(w1/nB))/nB),nB,nj,wa/nB);
   return 0;
 }

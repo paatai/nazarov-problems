@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # AD-regular reflectionless measures in codimension at least two, part 2: size of the singular set, and an equivalent form of the open case (N051, N052(b))
 
-Constructor A. Started Tuesday 22 December 2026, 03:21 PT. This version: 04:20 PT. Continuation of `constructor_A.md` (frozen, md5 155356b7b1629b2feb2654d17df8f5ab), cited as [A]; notation, section and equation numbers with [A] refer to that file.
+Constructor A. Started Tuesday 22 December 2026, 03:21 PT. This version: 04:18 PT. Continuation of `constructor_A.md` (frozen, md5 155356b7b1629b2feb2654d17df8f5ab), cited as [A]; notation, section and equation numbers with [A] refer to that file.
 
 **Status: PARTIAL.** The question (flatness of all n-AD-regular reflectionless measures in R^d, 2<=n<=d-2) is still **not** settled. New here, for good pairs (n,d): (Theorem 8) *if μ is not flat, its singular set S has Hausdorff dimension at least n-1+α in every ball centred on S, with α>0 depending only on d,n,c_0,C_0*, and S is large at all large scales; so μ is flat if S is bounded, or if S is close to a set of dimension at most n-1 at a sequence of scales tending to infinity.
 (Theorem 9) the regularity scale of Σ at x is comparable to dist(x,S). (Theorem 10) If a non-flat measure exists, there is one whose singular set contains a line on which the potential is linear with the smallest possible slope, and on S the potential lies above the corresponding linear function; so the open case is equivalent to the exclusion of regular sheets that go below their own boundary in this extremal situation.
@@ -152,7 +152,17 @@ By [A, (7.4)] and v>=0 on S such pieces must occupy a definite proportion of Σ 
 
 # 8. Literature
 
-LITERATURE_PLACEHOLDER
+Searched at about 04:15 PT on 22 December 2026 (two queries for this part, after Sections 3–6 were written; the six queries of [A, Section 11] cover the question itself). No result from a public copy of this repository appeared.
+
+- *Overlap inside the project.* After this file and [A] were written I read the current sheets of N051 and N052. Their Theorem C, found independently by another constructor (`targets/constant-potential-flat/constructor_A2.md`, which I have not read), contains [A, Theorem 5] (affine minorant, cones, C_0/c_0 near 1), the case H^{n-1}(S∩B)<∞ for all balls B of [A, Theorem 6(b)], and the maximum principle on (n+1)-dimensional minimal surfaces with a form of [A, Theorem 2] for sheets on which u is constant.
+  The half-space statement in [A, Theorem 4(ii)] follows from item (4) of the further results on the sheet of N052 together with codimension one. Not on the sheets: [A, Theorem 3], [A, Theorem 4(i)], [A, Theorem 6] in the form with the boundary modulo 2 (so Lipschitz graphs and bi-Lipschitz images of R^n, whose singular sets may be large a priori) and in its local form (a), [A, Theorem 7], and Theorems 8–11 here.
+- *Credit for the maximum principle.* The sheet of N051 refers to Beckenbach–Radó (1933) and Choe (1990) for the subharmonicity of the kernel on minimal surfaces; this should be added to the credit to Harvey–Lawson in [A, Section 11].
+- *Theorem 8.* The number inf over all balls and scales of the covering exponents is the lower dimension of Larman, Proc. London Math. Soc. (3) 17 (1967) 178–192. Fraser, Howroyd, Käenmäki and Yu, arXiv:1808.00707, Theorem 1.1 (read: statement), show that the lower dimension of a compact set is the smallest Hausdorff dimension of its microsets. The proof in Section 3 is the same mechanism, with one more step (the case H^{n-1}<∞ is excluded, so the exponent n-1 itself is not attained).
+  The conclusion for singular sets of reflectionless measures was not found.
+- *Theorem 11.* In codimension one, for solutions of ∇·(σ∇u)=0, equipotential surfaces minimize the area with weight |σ∇u|: Nachman, Tamasan and Timonov, SIAM J. Appl. Math. 70 (2010) (read: Theorem 2.6 in the authors' version), after Bombieri–De Giorgi–Giusti. Theorem 11 is an analogue in higher codimension for chains modulo 2, where no divergence-free field is available. I did not find it.
+- *Theorem 10.* The argument of 5.2–5.4 (steepest descent with the smallest slope gives a line) is an ordinary compactness argument in the style of Ekeland's principle.
+
+**Verdict.** Theorems 8–11: NEW AS FAR AS WE CAN TELL (short search).
 
 # 9. Steps an auditor should attack first
 

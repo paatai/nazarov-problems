@@ -70,7 +70,7 @@ ok = True; p = Fr(2, 7)
 for n in range(1, 7):
     for k in range(1, n + 1):
         pi = sum(math.comb(n, l) * p**l * (1 - p)**(n - l) for l in range(k, n + 1))
-        for x in W(n)[::3]:
+        for x in W(n):
             q = law(x, p)
             for u in W(k):
                 ok &= sum(pr * Fr(N(u, y), math.comb(len(y), k)) for y, pr in q.items() if len(y) >= k) == pi * Fr(N(u, x), math.comb(n, k))

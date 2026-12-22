@@ -42,7 +42,9 @@ Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, for large $n$ only. Let $r_n$ be the
 smallest effective radius of a body of constant width $2$ in $\R^n$ (defined below). Then $r_\infty=\lim_{n\to\infty}r_n$ exists; this is
 the first half of a problem of Schramm (1988). Moreover $0.7919<r_\infty<0.8908$, where the upper bound is known \cite{ABNPR25}.
-Nothing is proved here for a fixed $n\ge4$.
+Among the bodies with the symmetries of a regular simplex, and among the bodies that are invariant under all permutations of the
+coordinates, the exponential rate is exactly $0.89071\ldots$, that of the known examples.
+Nothing is proved here about the volume for a fixed $n\ge4$.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -156,7 +158,8 @@ A.~Prymak which says the same for $U_n$ and every $n\ge4$ \cite[Theorem~A.1]{Wan
 
 \subsection*{What remains open}
 For every $n\ge4$: the value of $m_n(w)$ and the minimizers. For large $n$: the value of $r_\infty=\lim r_n$, which exists and
-satisfies $0.7919<r_\infty<0.8908$ (Section~\ref{sec:our}), and whether $(r_n)$ is decreasing. The proof in \cite{Liu26} is three-dimensional, and nothing is
+satisfies $0.7919<r_\infty<0.8908$ (Section~\ref{sec:our}), and whether $(r_n)$ is decreasing. By Theorem~\ref{thm:sym} an example with a rate
+below $0.89071\ldots$ cannot have the symmetries used so far. The proof in \cite{Liu26} is three-dimensional, and nothing is
 claimed there for $n\ge4$.
 
 \smallskip
@@ -165,7 +168,7 @@ however, the problem remains open to the present day.'' For $n=3$ this was writt
 
 \section{Our progress}\label{sec:our}
 verified (passed hostile audit and blind reconstruction); partial result --- for large $n$ the exponential rate of the minimal volume
-exists, and it is larger than Schramm's lower bound.
+exists, and it is larger than Schramm's lower bound; for bodies with the symmetries of a regular simplex the rate is determined.
 
 \smallskip
 Let $\kappa_n=\mathrm{Vol}(\mathbb B^n)$; so $r_n^n\kappa_n$ is the smallest volume of a body of constant width $2$ in $\R^n$. For such
@@ -239,9 +242,59 @@ $K=\{x\in S^n:\langle x,q\rangle\ge\cos w\text{ for all }q\in K\}$. The points $
 and the proof of Theorem~1 works with the concave function $\min_{q\in K}\langle y,q\rangle-|y|\cos w$ and the Gaussian measure. For $w>\frac\pi2$ one
 passes to the polar body, which has constant width $\pi-w$.
 
+\subsection*{Symmetric bodies: the exact exponential rate}
+For $v\in\R^n$ let $v_+$ and $v_-$ be the vectors of the positive and of the negative parts of the coordinates, $v=v_+-v_-$. The body of
+constant width $2$ in \cite{ABNPR25} is $M_n=\{v\in\R^n:|v_+|^2+(|v_-|+\sqrt2)^2\le4\}$. Its effective radius tends to $r_0=0.89071\ldots$, the
+constant of \cite[Remark~1]{ABNPR25}. The body $U_n$ of \cite{ABPR25} is the projection of $M_{n+1}$ to the hyperplane $\{\sum x_i=0\}$.
+
+Let $\{1,\dots,n\}$ be divided into $k$ blocks of sizes $n_1,\dots,n_k$, and let $G$ be the group of all permutations of the coordinates that
+preserve every block. For $x\in\R^n$ let $\mathrm{gap}_G(x)$ be the product, over all blocks, of the differences of neighbouring numbers in the
+ordered list of the coordinates of $x$ in the block.
+\begin{thm}\label{thm:sym}
+(a) Every $G$-invariant body $K\subset\R^n$ of constant width $2$ satisfies $\max_K\mathrm{gap}_G\ge\max_{M_n}\mathrm{gap}_G$. This holds for every $n$
+and every division into blocks.
+
+(b) If the number of blocks is $k_n$ with $k_n(\log n)/n\to0$, then $\mathrm{Vol}(K)\ge e^{-o(n)}\,\mathrm{Vol}(M_n)$ for these bodies, where $o(n)$ does
+not depend on $K$. So the smallest effective radius in this class tends to $r_0$. This includes the bodies that are invariant under all permutations.
+
+(c) The smallest effective radius of a body of constant width $2$ in $\R^n$ with the symmetries of a regular $n$-simplex tends to $r_0$.
+\end{thm}
+\noindent Arman, Bondarenko, Prymak and Radchenko ask: ``Is $U_n$ the minimizer of the volume among all bodies of constant width in $\mathbb E^n$ having
+symmetries of a regular simplex?'' \cite[Question~1.3]{ABPR25}. For $n=2$ the answer is yes (Reuleaux triangle). According to unrefereed texts it is
+yes for $n=3$ \cite{Sym26} and no for every fixed $n\ge4$ \cite[Theorems~1.1, A.1]{Wan26b}. By (c) the answer is yes on the exponential scale. Danzer conjectured
+that a minimizer among all bodies of constant width has the symmetries of a regular simplex (see \cite[\S1]{ABPR25}); this is false for $n=3$
+\cite{Liu26}. If it were true for infinitely many $n$, then Theorem~1 and (c) would give $r_\infty=r_0$.
+
+\smallskip
+\noindent\emph{Proof of \textup{(a)}.} Let $C$ be the set of all $x$ whose coordinates are strictly increasing in every block, and let
+$E=\log\mathrm{gap}_G$ on $C$, a concave function. Let $X\in K\cap C$ be a point where $E$ is largest on $K\cap C$, $N=\nabla E(X)$ and $w=N/|N|$. (If all blocks have
+size $1$, there is nothing to prove.) Then $X$ is the point of $K$ with outer normal $w$, and $Z=X-2w$ is the point of $K$ with outer normal $-w$. Since $K$ is
+invariant under transpositions inside the blocks, $w$ is nondecreasing and $P=-Z$ is nondecreasing in every block. Let $\bar P$ be $P$ with
+the order reversed in every block. Then $-\bar P\in K$, so $|P-\bar P|\le2$.
+
+If $Q\in C$ and $|Q-Z|\le2$, then $\langle Q-X,w\rangle\le0$, because $X-Z=2w$. Hence $E(Q)\le E(X)$ by concavity. So for a given $y\in M_n\cap C$ it is enough to find
+such a $Q$ with $E(Q)\ge E(y)$. In every block we pair the largest coordinate with the smallest one, the second largest with the second smallest, and so on. Let the pairs
+of $P$ be $a_j\pm s_j$ and those of $y$ be $\alpha_j\pm\sigma_j$, with $s_j,\sigma_j\ge0$; a middle coordinate counts as a pair with $s_j=\sigma_j=0$. Since $P$ is
+nondecreasing, $|a_i-a_j|\le|s_i-s_j|$ within a block. So $a_j=A(s_j)$ with a function $A:\R\to\R$ of Lipschitz constant $1$ (one function for each block). Let
+$Q$ have the pairs $-A(\alpha_j)\pm\sigma_j$. Since $|\alpha_i-\alpha_j|<|\sigma_i-\sigma_j|$ for $i\ne j$, $Q$ is increasing in every block. Two neighbouring pairs of $Q$ give
+two gaps with the product $(\Delta\sigma)^2-(\Delta A)^2\ge(\Delta\sigma)^2-(\Delta\alpha)^2$, and the right side is the product for $y$; the gap inside
+an innermost pair is the same for $Q$ and $y$. So $E(Q)\ge E(y)$. Finally
+\begin{align*}
+|Q-Z|^2=|Q+P|^2&\le\sum_j\bigl(2(s_j+\sigma_j)^2+2(s_j-\alpha_j)^2\bigr)=|y|^2+4\sum_js_j^2+4\sum_js_j(\sigma_j-\alpha_j)\\
+&\le|y|^2+2+2\sqrt2\,|y_-|=|y_+|^2+(|y_-|+\sqrt2)^2\le4 .
+\end{align*}
+Here the sums run over all pairs of all blocks (for a middle coordinate half of the term is taken), $8\sum s_j^2=|P-\bar P|^2\le4$, and $\alpha_j-\sigma_j$ is the
+smaller coordinate of $y$ in the pair. \hfill$\square$
+
+\smallskip
+\noindent\emph{On \textup{(b)} and \textup{(c)}.} Let $\varrho\mathbb B^n\subset K\subset R\,\mathbb B^n$ be convex and $G$-invariant, with $k_n(\log n)/n\to0$. Then
+$\mathrm{Vol}(K)=e^{n+o(n)}\,\prod_bn_b!\;\max_K\mathrm{gap}_G$, uniformly in $K$. For the upper bound, $\langle N,x\rangle\le\langle N,X\rangle$ puts $K\cap C$ into the product of a
+cube of dimension $k_n$ and a simplex. For the lower bound one counts the points whose ordered coordinates are close to those of $X$. With (a) this gives (b). In (c) the bodies lie in the
+hyperplane $\{\sum x_i=0\}$ of $\R^{n+1}$. The gaps do not change if a multiple of $(1,\dots,1)$ is added, so the proof of (a) works there with the comparison body $M_{n+1}$.
+
 \smallskip
 \noindent\emph{Novelty.} All this is new as far as we can tell, except that for $w=\frac\pi2$ Theorem~3 is contained in \cite{Rad26}. The questions are
-Schramm's, and so is the case $\beta=0$ of the proof of Theorem~2.
+Schramm's and those of the authors of \cite{ABPR25}; the case $\beta=0$ of the proof of Theorem~2 is Schramm's, and the extremal bodies in Theorem~\ref{thm:sym} are those of \cite{ABNPR25} and \cite{ABPR25}.
 
 \smallskip
 \noindent\emph{Dimension three.} For $n=3$ the contribution of this project is the two independent checks of the proof in \cite{Liu26}.

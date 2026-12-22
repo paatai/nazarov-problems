@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (target `riesz-null-forms-integer`; N037, N041, N045, N050, N056, also N046)
 
-VERSION: FINAL, @@TIME@@ PT, 22 December 2026 (first version 02:19 PT). Audited: `constructor_A.md` (md5 96d1d9280f082fae825d4fba130ea6fe), `code_A/forms_alldim.json` (sha256 1be7eff6…), `code_A/certificates_fd.json` (sha256 fa54b16f…), `code_A/verify_alldim.py`, `code_A/verify_fd.py`. [I] = `targets/riesz-square-function/constructor_A.md`, which I had read line by line for the record of that target.
+VERSION: FINAL, 04:17 PT, 22 December 2026 (first version 02:19 PT). Audited: `constructor_A.md` (md5 96d1d9280f082fae825d4fba130ea6fe), `code_A/forms_alldim.json` (sha256 1be7eff6…), `code_A/certificates_fd.json` (sha256 fa54b16f…), `code_A/verify_alldim.py`, `code_A/verify_fd.py`. [I] = `targets/riesz-square-function/constructor_A.md`, which I had read line by line for the record of that target.
 No `blind_*` file of this target was opened. Scripts and outputs of this audit: `code_audit_A/`.
 
 ---
@@ -89,7 +89,7 @@ My own earlier search (dimension infinity, a smaller class of test functions T, 
 
 **7.3. What remains undecided for the method.** For d ≥ 51: (a) s ≥ 62 and 3 < d−s < 36; (b) 32 ≤ s < 62 and 3 < d−s < 60; (c) 13 < s < 32 and d−s > 3; in each case minus the rectangles of Section 6 (and minus the pairs s = 31, d ≥ 91 and s = 61, d ≥ 97). These sets are infinite. Numerical indications (linear programmes on grids, not proofs):
 - *Dual side* (`aud7_dual_lp.py`): functions T as in 7.2 seem to exist also for (25,97), (41,89) and for d−s = 28 at s = 201. So the method seems to fail for s ≥ 26, d−s ≥ 72, for s ≥ 42, d−s ≥ 48 and for s ≥ 202, d−s ≥ 28 as well.
-- *Primal side* (dimension infinity, where positivity is hardest; `lead_primal.py`: largest t with m_n(τ) ≥ t·(natural size), exact null space, 300-bit arithmetic, test on 12 342 other points with n ≤ 3·10⁵, τ ≤ 4·10⁵). The bounds (A2) allow all real exponents u, v ∈ {0}∪[½,∞) (for ½ ≤ v < 1 with Σ_uβ(u,v) = 0), not only integers:
+- *Primal side* (dimension infinity, where positivity is hardest; `lead_primal.py`: largest t with m_n(τ) ≥ t·(natural size), exact null space, 300-bit arithmetic, test on about 10⁴ other points). The bounds (A2) allow all real exponents u, v ∈ {0}∪[½,∞) (for ½ ≤ v < 1 with Σ_uβ(u,v) = 0), not only integers:
 
 | s | exponents | K | t on the grid | minimum on the test points |
 |---|---|---|---|---|
@@ -97,8 +97,8 @@ My own earlier search (dimension infinity, a smaller class of test functions T, 
 | 13 | integers | 1 | +0.21 | +0.19 |
 | 13 | half-integers | 0 | +0.38 | +0.36 |
 | 15 | half-integers | 0 | −0.05 | |
-| 15 | half-integers | 1 | −0.008 | −0.009 |
-| 15 | half-integers | 2 | @@S15@@ |
+| 15 | half-integers | 1 | −0.009 | −0.013 |
+| 15 | half-integers | 2 | +0.09 for n ≤ 5·10³ | violated at larger n, τ; not decided |
 | 17 | half-integers | 1 | −0.12 | |
 
 So half-integer exponents enlarge the class of kernels, and s = 15 in all dimensions is a borderline case that I cannot decide numerically. (The values in the first version of this section were wrong: the grid was too coarse near infinity.) In dimension infinity the method therefore seems to end somewhere between s = 13 and s = 25.

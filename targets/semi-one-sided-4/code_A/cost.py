@@ -54,9 +54,12 @@ def psi_minus_nu(comp, Q):
     return beta, s
 
 def delta_series(s, L, Q):
-    ser = acb_series([acb(L) * c for c in s], Q + 1)
-    e = ser.exp()
-    return [e[i] for i in range(Q + 1)]
+    # exp(L*s) mod z^(Q+1); ctx.cap (default 10) bounds the length of every series operation, so it must be raised
+    old = ctx.cap; ctx.cap = max(old, Q + 1)
+    e = acb_series([acb(L) * c for c in s], Q + 1).exp()
+    out = [e[i] for i in range(Q + 1)]
+    ctx.cap = old
+    return out
 
 def cost(delta, K):
     K = sorted(K)

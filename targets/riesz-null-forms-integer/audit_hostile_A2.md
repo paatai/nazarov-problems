@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A2.md` (target `riesz-null-forms-integer`; the three-point method cannot cover all pairs)
 
-VERSION: FINAL, 04:03 PT, 22 December 2026 (first version 03:12 PT). Audited: `constructor_A2.md` (md5 7dfffb7b1eceac96108353e47723d468), `code_A2/certificates_dual.json` (md5 20401bce971a51a179da05790d29e12f), `code_A2/verify_dual.py` (md5 b8a2643716f92cc37bc203e6ced155dc). [A] = `constructor_A.md` of this target (audited in `audit_hostile_A.md`), [I] = `targets/riesz-square-function/constructor_A.md`.
+VERSION: FINAL, 04:17 PT, 22 December 2026 (first version 03:12 PT). Audited: `constructor_A2.md` (md5 7dfffb7b1eceac96108353e47723d468), `code_A2/certificates_dual.json` (md5 20401bce971a51a179da05790d29e12f), `code_A2/verify_dual.py` (md5 b8a2643716f92cc37bc203e6ced155dc). [A] = `constructor_A.md` of this target (audited in `audit_hostile_A.md`), [I] = `targets/riesz-square-function/constructor_A.md`.
 No `blind_*` file of this target was opened. Scripts and outputs of this audit: `code_audit_A/aud4_dual.*`, `aud5_pairing.*`, `aud6_parseval.*`, `aud7_dual_lp.*`.
 
 ---

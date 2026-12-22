@@ -142,3 +142,11 @@ $\alpha_j\pm\sigma_j$ let $Q$ have the pairs $-A(\alpha_j)\pm\sigma_j$. Then $|Q
 maximal product is smallest for $M_n$, in every dimension. Finally the volume of an invariant convex body is $e^{n+o(n)}n!$ times this maximal
 product.
 ```
+
+## 11. Additions after the audit (22 December 2026, 04:16 PT; added by the recorder)
+
+No statement and no proof changes.
+
+1. Section 6 (c), upper bound for U_n: it follows also without a citation. The projection to H changes no gap, so Φ(U_n) = Φ(M_{n+1}), and Lemma 7 for U_n + [−1,1]e/√(n+1) gives r(U_n) → r_0.
+2. Section 7, item 2: Arman, Bondarenko, Prymak and Radchenko (Section 1) also recall a conjecture of Danzer: a minimizer among all bodies of constant width has the symmetry group of a regular simplex. For n = 3 it is false (M. Liu, preprint of 12 December 2026). If it were true for infinitely many n, then Theorem 1 of `constructor_A.md` and Theorem 5 (c) would give r_∞ = r_0.
+3. A second proof of Theorem 5 is in `blind_reconstruction_A_symmetric.md`. It is dual: it works with the reciprocals of the gaps, a concave sequence, and with the support function at one vector; the volume is estimated by the convex hull of one orbit.

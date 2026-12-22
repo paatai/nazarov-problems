@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A, symmetric bodies (level 1): the smallest volume of bodies of constant width with many symmetries
 
-Input: `blind_statements_A_symmetric.md` (md5 6a0a03b31769a6e64ba6649408f62775) and `/tmp/work/RULES_BLIND2.md`; I also know my own report `blind_reconstruction_A.md` and `blind_statements_A.md`. Nothing else of the target folder was opened, no sheet, no git history. Started 22 December 2026, 04:04 PT. First version with all proofs 04:14 PT; the literature search has not begun.
+Input: `blind_statements_A_symmetric.md` (md5 6a0a03b31769a6e64ba6649408f62775) and `/tmp/work/RULES_BLIND2.md`; I also know my own report `blind_reconstruction_A.md` and `blind_statements_A.md`. Nothing else of the target folder was opened, no sheet, no git history. Started 22 December 2026, 04:04 PT. First version with all proofs 04:16 PT; the literature search has not begun.
 
 ## 0. Verdicts
 
@@ -59,7 +59,7 @@ Let $\varphi^\vee=\varphi_1\vee\varphi_2$, $\varphi^\wedge=\varphi_1\wedge\varph
 $$\lambda''_i=\mu(i)\ \ (0\le i\le i_1),\qquad\lambda''_i=\varphi^\wedge(m-i)\ \ (i_1\le i\le m).$$
 Both formulas give $\Lambda$ for $i=i_1$. $\varphi^\wedge$ is concave as the minimum of concave functions; so $\lambda''$ is concave and nondecreasing on $[0,i_1]$, concave and nonincreasing on $[i_1,m]$, hence concave. It is positive for $0<i<m$ and $0$ at the ends.
 
-*(i)* $\prod_{0<i<m}\lambda''_i=\prod_{0<j<i_1}\mu(j)\cdot\Lambda\cdot\prod_{0<j<m-i_1}\varphi^\wedge(j)\ge\prod_{0<j<i_1}\varphi^\vee(j)\varphi^\wedge(j)\cdot\Lambda\cdot\prod_{i_1\le j<m-i_1}\varphi^\wedge(j)$. Here $\varphi^\vee\varphi^\wedge=\varphi_1\varphi_2$. For $i_1\le j<m-i_1$ one of $\varphi_1(j),\varphi_2(j)$ is $\Lambda$ and the other one is $\varphi^\wedge(j)$, so $\varphi^\wedge(j)=\varphi_1(j)\varphi_2(j)/\Lambda$; more precisely, if $i_1=i_0$, the product is $\prod_{0<j<i_0}\varphi_1(j)\cdot\Lambda\cdot\prod_{0<j<m-i_0}\varphi_2(j)=\prod_{0<i<m}\lambda_i$, and the case $i_1=m-i_0$ is the same with $\varphi_1$ and $\varphi_2$ exchanged.
+*(i)* $\prod_{0<i<m}\lambda''_i=\prod_{0<j<i_1}\mu(j)\cdot\Lambda\cdot\prod_{0<j<m-i_1}\varphi^\wedge(j)\ge\prod_{0<j<i_1}\varphi^\vee(j)\varphi^\wedge(j)\cdot\Lambda\cdot\prod_{i_1\le j<m-i_1}\varphi^\wedge(j)$. Here $\varphi^\vee\varphi^\wedge=\varphi_1\varphi_2$. Let $i_1=i_0$. For $i_0\le j<m-i_0$ we have $\varphi_1(j)=\Lambda\ge\varphi_2(j)$, so $\varphi^\wedge(j)=\varphi_2(j)$, and the last expression is $\prod_{0<j<i_0}\varphi_1(j)\cdot\Lambda\cdot\prod_{0<j<m-i_0}\varphi_2(j)=\prod_{0<i<m}\lambda_i$. If $i_1=m-i_0$, exchange $\varphi_1$ and $\varphi_2$.
 
 *(ii)* The differences of $\lambda''$ on $[0,i_1]$ are those of $\mu$, which is constant afterwards; those on $[i_1,m]$ are up to the sign those of $\varphi^\wedge$. By (E1), (E2), (2.1) $\mathsf E(\lambda'')=\mathsf E(\mu)+\mathsf E(\varphi^\wedge)\le\mathsf E(\varphi^\vee)+\mathsf E(\varphi^\wedge)\le\mathsf E(\lambda)$. Sum over the blocks.
 
@@ -83,7 +83,7 @@ For $H=\mathbb R^n$ this is Theorem 5(a).
 
 **Lemma 3.1 (upper bound).** Let $K'$ be a compact convex $G$-invariant subset of $\{|x|\le2\}$ in $\mathbb R^n$. Then $\operatorname{Vol}K'\le4^k\,n^{k/2}\,\prod_bn_b^{n_b}\;\Phi_G(K')$.
 
-*Proof.* If $\Phi_G(K')=0$, then $K'$ has no interior points. Let $\Phi_G(K')>0$. $\operatorname{Vol}K'=\prod_bn_b!\cdot\operatorname{Vol}(K'\cap\mathcal W)$. The coordinates $(x^b_1,u^b_1,\dots,u^b_{n_b-1})_b$ on $\mathcal W$ have the Jacobian $1$; $|x^b_1|\le2$, and by Lemma 1.1 the $u^b_i\ge0$ satisfy $\sum\lambda^b_iu^b_i\le N$. The volume of this simplex is $\frac{N^N}{N!}\prod\frac1{\lambda^b_i}=\frac{N^N}{N!}\Phi_G(K')\le e^N\Phi_G(K')$. With $n_b!\le e\sqrt{n_b}\,(\frac{n_b}e)^{n_b}$ we get $\operatorname{Vol}K'\le4^ke^{n-k}\Phi_G(K')\,e^{k-n}\prod_b\sqrt{n_b}\,n_b^{n_b}$. $\square$
+*Proof.* If $N=0$, then $\operatorname{Vol}K'\le4^n$. Let $N\ge1$. If $\Phi_G(K')=0$, then $K'$ has no interior points. Let $\Phi_G(K')>0$. $\operatorname{Vol}K'=\prod_bn_b!\cdot\operatorname{Vol}(K'\cap\mathcal W)$. The coordinates $(x^b_1,u^b_1,\dots,u^b_{n_b-1})_b$ on $\mathcal W$ have the Jacobian $1$; $|x^b_1|\le2$, and by Lemma 1.1 the $u^b_i\ge0$ satisfy $\sum\lambda^b_iu^b_i\le N$. The volume of this simplex is $\frac{N^N}{N!}\prod\frac1{\lambda^b_i}=\frac{N^N}{N!}\Phi_G(K')\le e^N\Phi_G(K')$. With $n_b!\le e\sqrt{n_b}\,(\frac{n_b}e)^{n_b}$ we get $\operatorname{Vol}K'\le4^ke^{n-k}\Phi_G(K')\,e^{k-n}\prod_b\sqrt{n_b}\,n_b^{n_b}$. $\square$
 
 **Lemma 3.2 (orbits).** There is an absolute constant $C$ with the following property. Let $m\ge2$, let $p$ be a concave function on $\{0,\dots,m\}$ with $p(0)=p(m)=0$ and $p(l)>0$ for $0<l<m$, and let $x_1<\dots<x_m$ with $x_{l+1}-x_l=1/p(l)$. Let $P(x)$ be the convex hull of the points that arise from $x\in\mathbb R^m$ by permutations of the coordinates. Then
 $$\operatorname{Vol}_{m-1}P(x)\ge m^m\prod_{0<l<m}\frac1{p(l)}\;e^{-e(m)},\qquad e(m)=C\,m^{2/3}\log(m+1).$$
@@ -108,7 +108,7 @@ With (3.1) and $\frac{m!}{\sqrt m}\ge(\frac me)^m$ the Lemma follows. $\square$
 $$\operatorname{Vol}K\ge\exp\Big(-C\,k\log(n+1)-\sum_be(n_b)\Big)\prod_bn_b^{n_b}\;\Phi_G(K)$$
 with an absolute constant $C$ and $e(\cdot)$ from Lemma 3.2 ($e(1)=0$).
 
-*Proof.* Let $x\in K\cap\mathcal W$ and $\lambda\in\mathcal L_c$ be as in Lemma 1.1 (if $N=0$, let $x\in K$ be arbitrary). $K$ contains the convex hull of $Gx$, which is the product $P=\prod_bP(x^b)$ (a point in blocks with $n_b=1$). By Lemma 3.2 with $p=\lambda^b$, $\operatorname{Vol}_{n-k}P\ge\prod_bn_b^{n_b}e^{-e(n_b)}\cdot\Phi_G(K)$. $P$ lies in a translate of $F^\perp$, where $F$ is the $k$-dimensional space of the vectors that are constant in every block. By Jung's theorem $K$ is contained in a ball $B(z_0,R)$, $R<\sqrt2$, so $K\supset B(z_0,2-R)\supset B(z_0,\frac12)$. For $y\in P$ and $z\in F$, $|z|\le1$, the point $(1-\frac1n)y+\frac1n(z_0+\frac12z)$ is in $K$. These points form a set of volume $(1-\frac1n)^{n-k}\operatorname{Vol}_{n-k}P\cdot(\frac1{2n})^k\kappa_k$, and $(1-\frac1n)^{n-k}\ge\frac1e$, $\kappa_k\ge k^{-k/2}$. $\square$
+*Proof.* Let $x\in K\cap\mathcal W$ and $\lambda\in\mathcal L_c$ be as in Lemma 1.1 (if $N=0$, let $x\in K$ be arbitrary). $K$ contains the convex hull of $Gx$, which is the product $P=\prod_bP(x^b)$ (a point in blocks with $n_b=1$). By Lemma 3.2 with $p=\lambda^b$, $\operatorname{Vol}_{n-k}P\ge\prod_bn_b^{n_b}e^{-e(n_b)}\cdot\Phi_G(K)$. $P$ lies in a translate of $F^\perp$, where $F$ is the $k$-dimensional space of the vectors that are constant in every block. By Jung's theorem $K$ is contained in a ball $B(z_0,R)$, $R<\sqrt2$. A point whose distance from all points of $K$ is at most $2$ belongs to $K$. (If $z\notin K$, $x$ is the point of $K$ nearest to $z$ and $u=\frac{z-x}{|z-x|}$, then $x-2u\in K$ and $|z-(x-2u)|>2$.) So $K\supset B(z_0,2-R)\supset B(z_0,\frac12)$. For $y\in P$ and $z\in F$, $|z|\le1$, the point $(1-\frac1n)y+\frac1n(z_0+\frac12z)$ is in $K$. These points form a set of volume $(1-\frac1n)^{n-k}\operatorname{Vol}_{n-k}P\cdot(\frac1{2n})^k\kappa_k$, and $(1-\frac1n)^{n-k}\ge\frac1e$, $\kappa_k\ge k^{-k/2}$. $\square$
 
 ---
 

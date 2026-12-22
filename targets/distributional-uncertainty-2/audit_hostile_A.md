@@ -2,7 +2,9 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — distributional-uncertainty-2 (N130, constant in the e^{Cab} form)
 
-Tuesday 22 December 2026, 04:04–04:15 PT. Audited: `constructor_A.md`, md5 57c9ec19964a23bd9e5b9e41e5353d20; statements `blind_statements_A.md`, md5 7d7ff0116990907ebdd95c32e608fcf7. No file of the blind reconstruction was opened before the verdicts were saved.
+Tuesday 22 December 2026, 04:04–04:15 PT. Audited: `constructor_A.md`, md5 57c9ec19964a23bd9e5b9e41e5353d20; statements `blind_statements_A.md`, md5 7d7ff0116990907ebdd95c32e608fcf7. No file of the blind reconstruction was opened before the verdicts were saved (04:15 PT).
+
+Version note. At 04:10 PT the constructor replaced `constructor_A.md` (new md5 a880d71f921c2f89fa46576bc127d8fe). I compared the two versions line by line: Sections 1–4, 7 and 8 are identical; changed are one sentence on an open question in Section 5, the literature section, and a new Section 9 (heuristic remarks on N131, no claim). The verdicts hold for both versions.
 
 ## 1. Verdicts
 

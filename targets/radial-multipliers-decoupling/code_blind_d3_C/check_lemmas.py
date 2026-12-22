@@ -45,16 +45,21 @@ for r in (1e3, 1e4, 1e5):
     print("  r=%7.0f" % r, [(m, round(float(cap_l1(r, m)), 3)) for m in (1, 2, 4, 8) if m / np.sqrt(r) <= 0.13],
           " (delta sqrt r, ratio)", flush=True)
 
-print("Lemma 5.2: V|<G,G'>| for |Delta y| = V + h, h = 0, 0.5, 2; amplitude 1 - bump(|omega-omega_0| sqrt(V)/(2K')); K'=0: no cut")
+def step(z):
+    """smooth, = 0 for z <= 1, = 1 for z >= 2"""
+    f = lambda x: np.where(x > 0, np.exp(-1 / np.maximum(x, 1e-12)), 0.0)
+    return f(z - 1) / (f(z - 1) + f(2 - z))
+
+print("Lemma 5.2: V|<G,G'>| for |Delta y| = V + h, h = 0, 0.5, 2; the amplitude vanishes for |omega-omega_0| <= K' V^{-1/2}; K'=0: no cut")
 rh = np.linspace(0.5, 1.5, 101); dr = rh[1] - rh[0]; chi2 = bump((rh - 1) / 0.5) ** 2
 for V in (1e3, 1e5):
-    for Kp in (0, 1, 2, 4, 8, 16):
+    for Kp in (0, 1, 2, 3, 4, 6, 8):
         out = []
         for h in (0.0, 0.5, 2.0):
             R = V + h
-            x = np.linspace(0, 1500 / V, 60001)      # x = 1 - <omega,omega_0> = |omega-omega_0|^2/2
-            amp = np.ones_like(x) if Kp == 0 else 1 - bump(np.sqrt(2 * x * V) / (2 * Kp))
-            amp = amp * np.where(x < 700 / V, 1.0, bump((x * V - 700) / 800))
+            x = np.linspace(0, 1500 / V, 120001)      # x = 1 - <omega,omega_0> = |omega-omega_0|^2/2
+            amp = np.ones_like(x) if Kp == 0 else step(np.sqrt(2 * x * V) / Kp)
+            amp = amp * (1 - step(x * V / 700))
             tot = sum(c2 * np.trapezoid(amp * np.exp(2j * np.pi * q * (V - R * (1 - x))), dx=x[1] - x[0]) for q, c2 in zip(rh, chi2))
             out.append(float("%.2e" % (V * 2 * np.pi * abs(tot) * dr)))
         print("  V=%7.0f K'=%2d :" % (V, Kp), out, flush=True)

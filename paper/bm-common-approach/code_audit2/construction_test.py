@@ -6,8 +6,9 @@
 # of the proof), u from (1.7), g from Proposition 5.1, |D|u = pi nu - g dx, R' = mu_0 = (|D|u+eta-pi nu_Lambda)/pi, N = R + a_1 x,
 # s = N-[N]-1/2, w = u + pi h s, |O| = e^(-w).
 # Independent check: O must be, up to a constant factor, e^(i pi sigma_1 x) times the canonical product over the points of Lambda and the jumps
-# of [N].  Outside a bounded interval L is constant and g is constant, so the jumps form two arithmetic progressions and the product is
-# evaluated with Gamma functions, without truncation.
+# of [N].  For |t| > X the function L is constant; there the jumps are replaced by two arithmetic progressions of density sigma_1 (Gamma
+# functions) and the integral of the remaining density (g-correction), so the product is not truncated.  Second check: the DFT of f = O E,
+# built from the printed formula for |O|, the sign changes at Lambda and at the jumps, and the factor e^(i pi sigma x).
 import numpy as np
 from scipy.special import gammaln
 from scipy.interpolate import CubicSpline
@@ -36,6 +37,8 @@ bg1 = np.linspace(1, 4, 1501); bs1 = CubicSpline(bg1, b_exact(bg1)); q = np.lins
 def k(s): s = np.abs(s); return np.where(s < 2, kl(np.minimum(s, 2))-np.log(np.maximum(s, 1e-300)), 0.)
 def b(s): s = np.abs(s); return np.where(s <= 1, 0., np.where(s < 4, bs1(np.clip(s, 1, 4)), bs2(1/np.maximum(s, 3.9))/np.maximum(s, 1)**2))
 ss = np.linspace(0, 60, 24001); BI = CubicSpline(ss, np.concatenate([[0], np.cumsum((b(ss[1:])+b(ss[:-1]))/2*np.diff(ss))]))     # int_0^s b
+M3 = np.sum(psi_f(1.5+.5*gM)*(1.5+.5*gM)**3*wM)*.5
+def B1(s): s = np.maximum(s, 1e-12); return np.where(s < 60, BI(np.minimum(s, 60)), np.pi/2-1.5/np.maximum(s, 60)-M3/6/np.maximum(s, 60)**3)     # tail of b: M/s^2 + M^3/(2 s^4) + ...
 
 if __name__ == '__main__':
     print('Curated by Paata Ivanisvili\n')
@@ -68,7 +71,7 @@ if __name__ == '__main__':
             v = np.zeros(len(y))
             for lam, Ll in zip(Lam, LamL): v += b((y-lam)/Ll)/Ll
             if with_dt:
-                v += (b((y[:, None]-xc[None])/Lc[None])/Lc[None]).sum(1)*H; v += 2*BI(60.)-BI(np.minimum((X-y)/L0, 60))-BI(np.minimum((X+y)/L0, 60))
+                v += (b((y[:, None]-xc[None])/Lc[None])/Lc[None]).sum(1)*H; v += np.pi-B1((X-y)/L0)-B1((X+y)/L0)
             return v
         gc = gfun(xc); base = np.pi if with_dt else 0.
         u = CubicSpline(xc, usmooth(xc))(x) if with_dt else np.zeros(n)
@@ -76,10 +79,19 @@ if __name__ == '__main__':
         sigp = (gc.max()-base)/np.pi; eta = np.pi*sigp; assert sig > sigp > 0
         a1 = .5*(sig-sigp); s1 = sigp+a1; dN = np.maximum((base-gc+eta)/np.pi, 0)+a1          # N' = mu_0 + a_1
         edge = -X+H*np.arange(m+1); Ned = np.concatenate([[0], np.cumsum(dN*H)]); Ned += .37-np.interp(0., edge, Ned)
-        J = np.interp(np.arange(np.ceil(Ned[0]), np.floor(Ned[-1])+1), Ned, edge); rho = (dN[0], dN[-1])
+        J = np.interp(np.arange(np.ceil(Ned[0]), np.floor(Ned[-1])+1), Ned, edge); rho = (s1, s1)
         pts = np.concatenate([Lam, J]); lp = np.zeros(n)
         for p_ in pts: lp += np.log(np.abs(x-p_)+1e-300)
-        lp -= gammaln(1+(J[-1]-x)*rho[1])+gammaln(1+(x-J[0])*rho[0])
+        lp -= gammaln(1+(J[-1]-x)*s1)+gammaln(1+(x-J[0])*s1)
+        te = X*np.exp(np.linspace(0, 12, 6001)); tm_ = np.sqrt(te[1:]*te[:-1]); dt_ = np.diff(te)      # density of jumps minus sigma_1 for |t| > X
+        for sd in (1, -1):
+            ex = np.zeros(len(tm_))
+            for lam, Ll in zip(Lam, LamL): ex -= b((sd*tm_-lam)/Ll)/Ll/np.pi
+            if with_dt:
+                q0 = np.pi-(B1((tm_+X)/L0)-B1((tm_-X)/L0))
+                for i0 in range(0, len(tm_), 500): q0[i0:i0+500] += (b((sd*tm_[i0:i0+500, None]-xc[None])/Lc[None])/Lc[None]).sum(1)*H
+                ex += (np.pi-q0)/np.pi
+            xs_ = np.linspace(-X, X, 401); vv = np.array([np.sum(ex*np.log(np.abs(1-y/(sd*tm_)))*dt_) for y in xs_*.999]); lp += CubicSpline(xs_, vv)(x)
         # pi h s, up to a constant: s is piecewise linear with break points at the coarse edges and at the jumps
         bp = np.unique(np.concatenate([edge, J])); Nb = np.interp(bp, edge, Ned); fl = np.floor(.5*(Nb[1:]+Nb[:-1])); a, c = bp[:-1], bp[1:]
         sl, sr = Nb[:-1]-fl-.5, Nb[1:]-fl-.5; mm = (sr-sl)/(c-a); hs = np.zeros(n)
@@ -101,7 +113,7 @@ if __name__ == '__main__':
         for lam in Lam: z = np.abs(x-lam); S += np.where(z < 1, np.log(z+1e-300), 0)
         E = (lw+P1u-S)[I]; print('    (6.5): max of log|O| + P_1*u - sum log|x-lambda| = %.2f, while u ranges over %.1f ... %.1f' % (E.max(), u[I].min(), u[I].max()))
         if Om is not None: O_ = Om(x); print('    max of log|O| + Omega = %.2f, max Omega = %.1f' % ((lw+O_)[I].max(), O_.max()))
-        sgn = (-1.)**k_; ae = (sig-s1)/K; z = np.pi*ae*x; f = sgn*np.exp(lp-lp[I].max())*np.abs(np.sin(z)/z)**K*np.sign(np.sin(z)/z)**K*np.exp(1j*np.pi*sig*x)
+        sgn = (-1.)**k_; ae = (sig-s1)/K; z = np.pi*ae*x; f = sgn*np.exp(lw-lw[I].max())*np.abs(np.sin(z)/z)**K*np.sign(np.sin(z)/z)**K*np.exp(1j*np.pi*sig*x)
         Ff = np.fft.fft(f); xi = np.fft.fftfreq(n, h); out = (xi < -.03) | (xi > sig+.03)
         print('    spectrum: relative L2 norm of the part of f^ outside [-0.03, sigma+0.03]: %.1e;  part in [sigma-0.1, sigma]: %.1e' % (np.sqrt(np.sum(abs(Ff[out])**2)/np.sum(abs(Ff)**2)), np.sqrt(np.sum(abs(Ff[(xi > sig-.1) & (xi <= sig)])**2)/np.sum(abs(Ff)**2))), flush=True)
     se = np.linspace(0, 2, 4001); KIv = np.concatenate([[0], np.cumsum((kl(se[1:])+kl(se[:-1])+4*kl((se[1:]+se[:-1])/2))/6*np.diff(se))])

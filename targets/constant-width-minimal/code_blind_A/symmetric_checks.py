@@ -176,23 +176,55 @@ def test_bodies(blocks, count):
     HV = [np.moveaxis(ev(h, V, True), 2, 0) for h in H]
     lo = phi_M_blocks(blocks)
     res = []
-    for _ in range(count):
+    while len(res) < count:
         c = rng.normal(size=len(gs)) * (rng.random(len(gs)) < rng.uniform(.2, 1))
-        if not c.any():
-            continue
         t = np.abs(np.linalg.eigvalsh(sum(ci * h for ci, h in zip(c, HV)))).max()
-        c = c / (t * 1.01)
+        if t < 1e-6:
+            continue
+        c = c / (t * 1.03)
+        act = [(ci, g) for ci, g in zip(c, G) if ci != 0]
         x = V + sum(ci * g for ci, g in zip(c, GV))
         gap = np.ones(len(x))
         for a, b in zip(idx[:-1], idx[1:]):
             gap = gap * np.prod(np.diff(np.sort(x[:, a:b], axis=1), axis=1), axis=1)
-        res.append(gap.max())
+
+        def f(v):
+            v = v / np.linalg.norm(v)
+            y = v + sum(ci * np.asarray(g(*v), float) for ci, g in act)
+            return -np.prod([np.prod(np.diff(np.sort(y[a:b]))) for a, b in zip(idx[:-1], idx[1:])])
+        res.append(-minimize(f, V[gap.argmax()], method="Nelder-Mead", options=dict(maxiter=600, xatol=1e-7, fatol=1e-10)).fun)
     return lo, min(res), max(res)
 
 
-for blocks, cnt in (([3], 300), ([4], 200), ([2, 2], 200), ([5], 100), ([3, 2], 100)):
+for blocks, cnt in (([3], 60), ([4], 60), ([2, 2], 40), ([5], 25), ([3, 2], 25)):
     lo, a, b = test_bodies(blocks, cnt)
-    print("2. blocks %-7s Phi(M_n)=%.5f; %d random invariant bodies: Phi between %.5f and %.5f (must be >= Phi(M_n); sampled maxima are lower bounds)" % (blocks, lo, cnt, a, b))
+    print("2. blocks %-7s Phi(M_n)=%.5f; %d random invariant bodies: Phi between %.5f and %.5f (must be >= Phi(M_n))" % (blocks, lo, cnt, a, b))
+
+
+def x_M(v):                                     # support point of M_n for a unit vector v
+    P, Q = np.maximum(v, 0), np.maximum(-v, 0)
+    p, q = np.linalg.norm(P), np.linalg.norm(Q)
+    if q < sqrt(.5):
+        return sqrt(2) * P / p
+    return 2 * P - (2 - sqrt(2) / q) * Q
+
+
+print("2b. K = c1 M_n + c2 (-M_n) + c3 B^n, one block: log(Phi(K)/Phi(M_n)) must be >= 0")
+for n in (3, 5, 8, 12):
+    lp, xs = phi_M(n)
+    A, B = np.maximum(xs, 0), np.maximum(-xs, 0)
+    nb = np.linalg.norm(B)
+    nu = (A - (1 + sqrt(2) / nb) * B) / 2 if nb > 1e-6 else A / np.linalg.norm(A)
+    row = []
+    for c1, c2, c3 in ((1, 0, 0), (0, 1, 0), (.99, .01, 0), (.9, .1, 0), (.5, .5, 0), (.95, 0, .05), (.4, .3, .3)):
+        def f(v):
+            v = np.sort(v / np.linalg.norm(v))
+            d = np.diff(c1 * x_M(v) - c2 * x_M(-v) + c3 * v)
+            return -np.log(np.maximum(d, 1e-300)).sum()
+        best = min(minimize(f, st, method="Nelder-Mead", options=dict(maxiter=20000, maxfev=20000, xatol=1e-10, fatol=1e-12, adaptive=True)).fun
+                   for st in (nu, -nu[::-1], np.linspace(-1, 1, n)))
+        row.append("(%g,%g,%g): %.5f" % (c1, c2, c3, -best - lp))
+    print("    n=%d  %s" % (n, "; ".join(row)))
 
 # ---------- 4
 for m in (2000, 20000):

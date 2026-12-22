@@ -145,7 +145,7 @@ So log T_p(n,δ) ≥ log(1−2δ) + κ, and
 
 ## 8. Literature (searched after the proofs were written)
 
-**The imported theorem.** M. Dudík, L. J. Schulman, J. Combin. Theory Ser. A 103 (2003), 337–348. Definition 2: S(k) is the least n for which there are different x, y of length n with N(w,x) = N(w,y) for all w of length at most k; binary words suffice. Theorem 4: S(k) ≤ exp((3+o(1))/(2 log 3) · log² k). This is what the statements quote. The authors also give an explicit bound for k ≥ 5. With it, S(k) ≤ exp(2(log k)²) for all k ≥ 5, so c = 0.3 is possible in Theorem 2(b).
+**The imported theorem.** M. Dudík, L. J. Schulman, J. Combin. Theory Ser. A 103 (2003), 337–348. Definition 2: S(k) is the least n for which there are different x, y of length n with N(w,x) = N(w,y) for all w of length at most k; binary words suffice. Theorem 4: S(k) ≤ exp((3+o(1))/(2 log 3) · log² k). This is what the statements quote. The authors also give the explicit bound S(k) ≤ 1.2 Γ(z) 3^{(3/2)z² − z/2}, z = log₃ k, for k ≥ 5. It implies S(k) ≤ exp(2(log k)²) for all k ≥ 5 (computed for k < 2·10⁵; beyond that Stirling's formula gives log Γ(z) ≤ z²/e). So c = 0.3 is possible in Theorem 2(b).
 
 **What was known.**
 - *Upper bound of Theorem 1.* The method is known: estimate the deck from the traces. A. McGregor, E. Price, S. Vorotnikova (ESA 2014, Section 4) do this for p ≥ c√(log n/n). F. Ban, X. Chen, A. Freilich, R. Servedio, S. Sinha (FOCS 2019, arXiv:1904.05532, Theorem 4) do it for every p: O(k ξ^{−2} p^{−2k}) traces give the normalized k-deck with error ξ. With k = κ(n) and ξ of order 1/C(n,κ) this is the bound of Theorem 1 with p^{−2κ} in place of 1/π ≤ p^{−κ}/(C(n,κ)(1−p)^{n−κ}). Theorem 1 gains the factor 2 in the exponent, because it uses the variance of the estimator.
@@ -164,4 +164,4 @@ Searches: arXiv (trace reconstruction with deck, retention or deletion probabili
 3. **The two problems are equivalent at one value of p, up to a logarithm.** Let κ = κ(n) ≥ 8 and p = κ/(e²n). Then κ − log 3 ≤ log T_p(n,1/3) ≤ C κ log 2n with an absolute constant C. The lower bound is in the proof of Theorem 3(i); the upper bound is the computation in remark 2, with 2np = 2κ/e².
 4. **Known bounds in the form of Theorem 3(i).** An unrefereed preprint (A. Burudgunte, P. Valiant, H. Wang, arXiv:2607.04073) has log T_p(n) ≤ p^{−7/3}(log₂ n)^{O(1)} for all p; a later unrefereed one replaces p^{−7/3} by p^{−1}. By Theorem 3(i) the power p^{−1} corresponds to κ(n) ≤ √n (log n)^{O(1)}. So a power better than p^{−1} would improve the bound for the k-deck problem as well.
 
-FINAL VERSION, 22 December 2026, 04:15 PT.
+FINAL VERSION, 22 December 2026, 04:16 PT.

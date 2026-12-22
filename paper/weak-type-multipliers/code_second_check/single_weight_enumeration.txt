@@ -1,0 +1,20 @@
+sides=2 D=2 N=4 box=[-1,2]^2 weights=40 seed=11, values of <psi>: 1240
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 68 cases, largest ratio-1 = 0.5000
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/4 in 16 cases, largest ratio-1 = 0.2222
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on the lattice 1/48: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 1240 of 1240 cases
+  positive control, both means prescribed, signs on 1/48: signs worse at some start in (0,1)^2 for 12 of 40 weights
+sides=1 D=2 N=4 box=[-1,2]^2 weights=40 seed=12, values of <psi>: 1240
+  signs on the lattice 1/4: worse than multipliers on the lattice 1/4 in 200 cases, largest ratio-1 = 0.6667
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/4 in 83 cases, largest ratio-1 = 0.1667
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/4 in 6 cases, largest ratio-1 = 0.0133
+  signs on the lattice 1/48: worse than multipliers on the lattice 1/4 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 1240 of 1240 cases
+  positive control, both means prescribed, signs on 1/48: signs worse at some start in (0,1)^2 for 30 of 40 weights
+sides=2 D=3 N=2 box=[-1,2]^2 weights=40 seed=13, values of <psi>: 1240
+  signs on the lattice 1/2: worse than multipliers on the lattice 1/2 in 75 cases, largest ratio-1 = 0.4000
+  signs on the lattice 1/12: worse than multipliers on the lattice 1/2 in 0 cases, largest ratio-1 = 0.0000
+  signs on the lattice 1/24: worse than multipliers on the lattice 1/2 in 0 cases, largest ratio-1 = 0.0000
+  signs on at least one of these lattices are as good as multipliers in 1240 of 1240 cases
+  positive control, both means prescribed, signs on 1/24: signs worse at some start in (0,1)^2 for 10 of 40 weights

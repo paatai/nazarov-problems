@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 — "One force, one solution in weak disorder: global solutions of the random Hamilton–Jacobi equation in dimensions three and higher"
 
-22 December 2026; first version 04:00 PT, final version 04:15 PT. Audited file: `main.tex`, 760 lines, 19 pages, md5 88484f9aa789c6062d1587f9d00fdb3f (the same at the start and at the end). The report of the first auditor was not opened.
+22 December 2026; first version 04:00 PT, final version 04:15 PT, Section 5 corrected 04:16 PT (what was and was not opened). Audited file: `main.tex`, 760 lines, 19 pages, md5 88484f9aa789c6062d1587f9d00fdb3f (the same at the start and at the end). The report of the first auditor was not opened.
 
 ## 1. Verdict
 
@@ -58,11 +58,13 @@ Source: Hurth, Khanin, Navarro Lameda, Nazarov, J. Stat. Phys. 190 (2023), Secti
 
 ## 5. Citations
 
-**Opened and compared (statement, numbering, hypotheses):** HKNN (quotation; role of the factorization formula); BCK (Theorem 3.1, pullback attraction); BL19 (Theorem 3.1); BK18 (Conjecture 1; Conjecture 2 (1)–(3); Section 2, "also can be proved" and "real meaning"; Section 3); HKN26 (Theorems 2, 3, class of data, expected extensions, "At present there are only few mathematical results supporting this conjecture"); Li26 (Theorems 3.1, 3.2, 3.5); Ch26 (Theorems 1.2, 1.7, Conjecture 1.16 in Section 1.3); JKKM26 (Theorem 4.3); BLM24 (Theorem 2.3, Remark 4); CCM20 (Theorem 1.3); CNN22 (Section 1.2, Theorem B.1); MSZ16 (Theorems 2.1, 2.2, Corollary 2.3); Dun20 (Theorem 1.1); DGRZ21; Jun25 (Corollary 1.3); JL25 (Theorem 2.1, Corollary 2.8); JunJ (Theorem 1.2, Corollary 1.5); JL26; JL26b (Proposition 1.1, Section 1.4); JN25 (Theorem 1.2); Var06 (Theorem 2.3); LZ19 (Theorem 1.1); Rei13 (Theorem 1.1); RAS26; He26 (Theorem 1; the number 1+2/d does not occur there); He26b (Theorem 1, conditional on existence at the boundary points).
+**Opened and compared (statement, numbering, hypotheses):** HKNN (quotation; role of the factorization formula); BCK (Theorem 3.1, pullback attraction); BL19 (Theorem 3.1); BK18 (Conjecture 1; Conjecture 2 (1)–(3); Section 2, "also can be proved" and "real meaning"; Section 3); HKN26 (Theorems 2, 3, class of data, expected extensions, "At present there are only few mathematical results supporting this conjecture"); Li26 (Theorems 3.1, 3.2, 3.5); Ch26 (Theorems 1.2, 1.7, Conjecture 1.16 in Section 1.3); JKKM26 (Theorem 4.3); BLM24 (Theorem 2.3, Remark 4); CCM20 (Theorem 1.3); CNN22 (Section 1.2, Theorem B.1); MSZ16 (Theorems 2.1, 2.2, Corollary 2.3); Dun20 (Theorem 1.1); Jun25 (Corollary 1.3); JL25 (Theorem 2.1, Corollary 2.8); JunJ (Theorem 1.2, Corollary 1.5); JL26 (Section 1.3); JL26b (Proposition 1.1, Section 1.4); JN25 (Theorem 1.2); Sin (Theorem 2: L² region, |y−x| ≤ A√n); Var06 (Theorem 2.3); LZ19 (Theorem 1.1); Rei13 (Theorem 1.1); He26 (Theorem 1; the number 1+2/d does not occur there); He26b (Theorem 1, conditional on existence at the boundary points).
 
-**Bibliographic data:** all 22 published items agree with Crossref; the titles and numbers of the preprints agree with the files.
+**Abstract and introduction only:** DGRZ21, RAS26, BK07 (each cited in one general sentence).
 
-**Not accessible to me:** Kif (the content agrees with the description in HKN26; the number "Theorem 2.7" is not confirmed), Wid63 (attribution as in LZ19), NL20 (the link leads to the right record), Sin (as quoted in Var06), Nel. No change is needed.
+**Bibliographic data:** all 22 published items agree with Crossref; the paper numbers 61 (MSZ16) and 96 (Rei13), which Crossref does not give, agree with zbMATH. The titles and numbers of the preprints agree with arXiv or with the files.
+
+**Not opened, because the publisher or the repository refused access:** Kif (the content agrees with the description in HKN26; the number "Theorem 2.7" is not confirmed); Wid63 (attribution as in LZ19); Nel (standard theorem); NL20 (the link resolves to the repository of the University of Toronto, but only an access check was shown, so neither the title nor the content is confirmed by me). I propose no change for these four; the writer should confirm the number in Kif and the record of NL20.
 
 ## 6. Novelty
 

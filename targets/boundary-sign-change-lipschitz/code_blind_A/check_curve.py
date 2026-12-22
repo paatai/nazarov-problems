@@ -31,6 +31,6 @@ def run(tau,steps):
         ang=np.unwrap(np.arctan2(nn[inner][:,1],nn[inner][:,0])); out.append(((l1/l0-1)/tau**2,abs(psi).max()/(tau*rho),ang.min(),ang.max(),A[inner].min(),A[inner].max()))
         G=X; L=(L-30*rho)*.5 if k==0 else (L-30*rho)*.35; rho/=K
     return out
-for tau in (.3,.15):
-    for k,(a,b,c0,c1,A0,A1) in enumerate(run(tau,4)):
-        print("tau=%.2f step %d: (length factor - 1)/tau^2 = %.4f   max psi/(tau rho_k)=%.3f   angle of the normal in [%.3f,%.3f]   A_k in [%.2f,%.2f]"%(tau,k,a,b,c0,c1,A0,A1))
+for tau,steps in ((.3,3),(.15,3),(.3,4)):
+    for k,(a,b,c0,c1,A0,A1) in enumerate(run(tau,steps)):
+        print("tau=%.2f step %d: (length factor - 1)/tau^2 = %.4f   max psi/(tau rho_k)=%.3f   angle of the normal in [%.3f,%.3f]   A_k in [%.2f,%.2f]"%(tau,k,a,b,c0,c1,A0,A1),flush=True)

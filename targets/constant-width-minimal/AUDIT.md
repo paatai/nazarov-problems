@@ -41,3 +41,36 @@ The value of r_∞; whether r_n is decreasing (Schramm's Problem 1); the minimum
 Remark 5 of Section 6 of the blind report is a lead for w > π/2 (at w = 2π/3 the value 0.829). It is not proved, and it is weaker than what two unrefereed notes claim for spherical polars: A. R. Pullagurla, Zenodo 24733815 (2 December 2026), 1/1.204 = 0.8305…, and a note curated by A. Prymak (6 October 2026, marked "not verified"), base 1.1664 for Borsuk's problem.
 
 Recorded on the sheet N122 (partial) at 04:01 PT.
+
+---
+
+# Second result: symmetric bodies (22 December 2026, PT)
+
+## Claims (Theorem 5)
+M_n and U_n are the bodies of Arman, Bondarenko, Nazarov, Prymak, Radchenko (2025) and of Arman, Bondarenko, Prymak, Radchenko (2025); r_0 = 0.89071…. G is the group of the permutations of the coordinates inside k given blocks.
+- (a) For every G-invariant body K ⊂ Rⁿ of constant width 2, the largest product of the gaps between neighbouring coordinates (in every block) is at least that of M_n. Every n, every G.
+- (b) If k_n (log n)/n → 0, then Vol K ≥ e^{−o(n)} Vol M_n, uniformly in K. So r_0 is the exact rate in this class.
+- (c) The same rate r_0 for bodies with the symmetries of a regular simplex.
+
+## Files
+| file | md5 |
+|---|---|
+| `constructor_A_symmetric.md`, version read by the auditor (04:02 PT) | 1b48024574c14996c36fb5b28410dbd9 |
+| `constructor_A_symmetric.md`, version of 04:05 PT (two lines without mathematics changed) | b3c0be1e170db1d49ec039e90f866b55 |
+| `constructor_A_symmetric.md`, now, with Section 11 (additions) | 7cd7ed99cd0b3a5d758d3442913024ce |
+| `blind_statements_A_symmetric.md` | 6a0a03b31769a6e64ba6649408f62775 |
+| `audit_hostile_A_symmetric.md` | 8de82b86da4e92534e660e57f293aa71 |
+| `blind_reconstruction_A_symmetric.md`, version of 04:14 PT with all proofs (its literature section comes later) | 9eb5bac2f0bb8b94d89b6122d4247a77 |
+
+## Verdict (04:16 PT): VERIFIED
+- **Hostile audit** (04:04–04:15 PT; verdict saved before the blind report was opened): (a), (b), (c) and Lemma 7 **VALID**, no fix in any proof. Points examined: the comparison point Q need not lie in K, only its distance to one point of K matters; ties in the order of the antipodal point; odd blocks; uniformity in K of the error in the passage from gaps to volume; the passage from the hyperplane to R^{n+1}. Numerical tests agree (`code_audit_A/check_sym_*.py`).
+- **Blind reconstruction** (level 1; 04:04–04:14 PT): (a), (b), (c) **VALID** with own complete proofs. (a) by a dual argument (concave sequence of the reciprocal gaps, support function at one vector, rearrangement); (b), (c) with the convex hull of one orbit. The recorder read these proofs step by step and found no gap.
+
+## Known and new
+- Known: the bodies M_n, U_n and the upper bound; Question 1.3 of the second paper ("Is U_n the minimizer of the volume among all bodies of constant width in Eⁿ having symmetries of a regular simplex?"). Unrefereed texts of 2026: yes for n = 3 (Hexagon 2612.02994), no for every fixed n ≥ 4 (Hexagon 2610.00650).
+- New as far as we can tell: Theorem 5. Searches: Section 6 of the audit.
+
+## Open
+Whether bodies without such symmetries can have a rate below r_0 (only r_∞ ≥ 0.7919… is known); minimizers in a fixed dimension.
+
+Recorded on the sheet N122 (partial) at 04:16 PT.
