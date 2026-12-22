@@ -1,0 +1,32 @@
+== check_lemma22.py
+s=2: 225
+s=3: 84
+s=4: 30
+s=5: 30
+s=6: 12
+without shift, s=2: failures 80 of 80
+== check_lemma23.py
+Lemma 2.3: ok, max |l_n(0)|/(2M) = 0.3716216216216216  max ratio ||g||_A/bound = 0.004986512619561514
+one-sided nodes, M = 7  max|l_n(0)| = 618
+one-sided nodes, M = 14  max|l_n(0)| = 5.04e+06
+one-sided nodes, M = 28  max|l_n(0)| = 6.81e+14
+== check_construction.py
+s=2 p1=7 p2=347 M2=87: ||g||_A=2.814e-5 bound(2.6)=7234.0; log max_{J2}|f2| = -363.3337 <= -2M2+log2 = -173.3069
+s=2 p1=11 p2=1361 M2=340: ||g||_A=3.003e-10 bound(2.6)=5320.0; log max_{J2}|f2| = -1389.022 <= -2M2+log2 = -679.3069
+s=3 p1=7 p2=401 M2=100: ||g||_A=9.757e-11 bound(2.6)=0.02084; log max_{J2}|f2| = -428.4472 <= -2M2+log2 = -199.3069
+== check_sections4_6.py
+Lemma 4.1: max of normalized negative moment = 1.544 (<= 3)
+Lemma 5.1: Dirichlet kernel bound ok
+Lemma 5.2: Sidon property in Z^r and size bound ok
+Theorem 5: max of P/(8||f||_4^4 eps^gamma) on examples = 0.044 (<= 1)
+min (1-|J_0|)/min(1,t^2) = 0.2348 (> 0)
+== check_optional_curve.py
+s=3 n=5 l=1: B_s True (n>s)
+s=3 n=5 l=2: B_s True (n>s)
+s=3 n=7 l=1: B_s True (n>s)
+s=3 n=7 l=2: B_s True (n>s)
+s=4 n=5 l=1: B_s True (n>s)
+s=4 n=7 l=1: B_s True (n>s)
+s=4 n=5 l=2: B_s True (n>s)
+s=5 n=7 l=1: B_s True (n>s)
+s=3 n=3 l=2: B_s False (n<=s, hypothesis violated)

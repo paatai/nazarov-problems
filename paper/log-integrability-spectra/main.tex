@@ -1,0 +1,881 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Small values of functions with lacunary spectrum: two counterexamples},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincor}[theorem]{Corollary}
+\newtheorem{quoted}{Theorem}
+\renewcommand{\thequoted}{\Alph{quoted}}
+\newtheorem{lemma}{Lemma}[section]
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\FF}{\mathbb{F}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\EE}{\mathbf{E}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\spec}{spec}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\re}{Re}
+
+\begin{document}
+
+\title[Small values of functions with lacunary spectrum]{Small values of functions with lacunary spectrum:\\ two counterexamples}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+
+\subjclass[2020]{Primary 42A55; Secondary 43A46, 11B83, 47A16, 60E15}
+\keywords{Lacunary spectrum, logarithmic integral, Zygmund's uniqueness theorem, $\Lambda(p)$-set, $B_s$-set, cyclic vector, bilateral shift, small-ball estimate}
+
+\begin{abstract}
+We study how small a function on the circle can be if its spectrum is a lacunary set of integers. First, we construct a set $\Lambda\subset\mathbb Z$ whose nonzero differences are pairwise distinct and a smooth function $f\not\equiv0$ with spectrum in $\Lambda$ such that $\int\log(1+1/|f|)=\infty$. This gives a negative answer to the second part of a question of Havin; Nazarov published the question in 1992 and answered its first part positively. The function $\log x$ can be replaced by $\log x/\log\log\log x$. As a consequence, a rapidly decreasing sequence supported on such a set $\Lambda$ can be a cyclic vector of the bilateral shift. For every $p>2$ a similar construction gives a $\Lambda(p)$-set $\Lambda$ and a smooth function $f\not\equiv0$ with spectrum in $\Lambda$ such that $\int\log^{(p-2)/2}(1+1/|f|)=\infty$. Second, for every $q>4$ we construct a set $\Lambda$ of positive integers that is not a $\Lambda(q)$-set, although the measure of $\{|f|\le e^{-u}\}$ is at most $Ce^{-c\sqrt u}$ for all $u\ge0$ and all $f$ with spectrum in $\Lambda$ and $L^2$-norm one. So uniform integrability of all powers of $\log(1+1/|f|)$ does not imply the $\Lambda(q)$ property, and one of the two implications in a conjecture that Nazarov attributed to Kislyakov is false for all exponents $p>4$. The main tool for the second example is a small-ball estimate for polynomials on $\mathbb T^r$ whose frequencies are pairwise far apart in the Hamming distance. The estimate depends on the $\Lambda(4)$-constant of the set of frequencies, but not on the dimension $r$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{s:intro}
+
+\subsection{Havin's question}\label{ss:havin}
+Let $\T=\R/2\pi\Z$, let $\mu$ be the normalized Lebesgue measure on $\T$, and for $f\in L^1(\T)$ let
+\[
+\hat f(n)=\int_\T f(x)e^{-inx}\,d\mu(x),\qquad \spec f=\{n\in\Z:\hat f(n)\ne0\}.
+\]
+For $\Lambda\subset\Z$ put
+\[
+R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda\times\Lambda:\lambda-\lambda'=r\}.
+\]
+Zygmund's uniqueness theorem says that if $R(\Lambda)<\infty$, then for every measurable set $E\subset\T$ with $\mu(E)>0$
+\begin{equation}\label{eq:zyg}
+\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2\,d\mu\qquad\text{for all }f\in L^2(\T)\text{ with }\spec f\subset\Lambda,
+\end{equation}
+where $C(E,\Lambda)<\infty$ does not depend on $f$; see \cite[Vol.~I, Chapter~V, Section~6]{Zyg} and \cite[Section~3.4]{N93}. In particular, $f\ne0$ almost everywhere unless $f\equiv0$. We denote by $C(E,\Lambda)$ the least constant in \eqref{eq:zyg}. In 1992 Nazarov \cite[pp.~117--118]{N92} published the following question of V.~P.~Havin on such sets $\Lambda$ (our translation).
+\begin{quote}
+Can one guarantee under the same conditions that $\int_\T\varphi\bigl(\frac1{|f|}\bigr)<+\infty$, where $\varphi$ is some fixed function $\varphi\colon(0,+\infty)\to(0,+\infty)$ and $\lim_{x\to+\infty}\varphi(x)=+\infty$? And could one not take $\varphi(x)=\log(1+x)$, as in the case of analytic functions?
+\end{quote}
+Here $f\in L^2(\T)$, $f\not\equiv0$ and $\spec f\subset\Lambda$. According to \cite{N92}, Havin asked this question when he was working on the book \cite{HJ}. Nazarov gave a positive answer to the first part. He announced it with $\varphi(x)=\log^{1/4-\eps}(1+x)$ in \cite[p.~121]{N92} and proved in \cite[Theorem~3.6, Corollary~3.7]{N93} that for every $\eps>0$
+\begin{equation}\label{eq:naz}
+C(E,\Lambda)\le\exp\Bigl\{\frac{B(\eps,R(\Lambda))}{\mu(E)^{2+\eps}}\Bigr\},\qquad\int_\T\log^{\frac12-\eps}\Bigl(1+\frac1{|f|}\Bigr)d\mu<\infty .
+\end{equation}
+
+We show that the second part has a negative answer. Let $s\ge2$ be an integer. A set $\Lambda\subset\Z$ is a \emph{$B_s$-set} if $\lambda_1+\dots+\lambda_s=\lambda_1'+\dots+\lambda_s'$ with $\lambda_i,\lambda_i'\in\Lambda$ implies that $(\lambda_1',\dots,\lambda_s')$ is a permutation of $(\lambda_1,\dots,\lambda_s)$. The $B_2$-sets are exactly the sets with $R(\Lambda)\le1$, that is, the sets whose nonzero differences are pairwise distinct.
+
+\begin{theorem}\label{thm:havin}
+Let $s\ge2$ be an integer. There are a $B_s$-set $\Lambda\subset\Z$ and a function $f\in C^\infty(\T)$, $f\not\equiv0$, with $\spec f\subset\Lambda$ such that
+\[
+\int_\T\varphi\Bigl(\frac1{|f|}\Bigr)d\mu=\infty
+\]
+for every nondecreasing function $\varphi\colon(0,\infty)\to[0,\infty)$ for which there is $c>0$ such that
+\begin{equation}\label{eq:phi}
+\varphi(x)\ge c\,\frac{(\log x)^{s-1}}{\log\log\log x}\qquad\text{for all sufficiently large }x .
+\end{equation}
+In particular, $\int_\T\log^{s-1}(1+1/|f|)\,d\mu=\infty$.
+\end{theorem}
+
+For $s=2$ we get a set with $R(\Lambda)=1$ and a smooth function $f\not\equiv0$ with spectrum in $\Lambda$ such that $\log|f|\notin L^1(\T)$. This answers the second part of Havin's question. So the function $\varphi(x)=\log^{1/2-\eps}(1+x)$ is allowed in this question for every $\eps>0$, and $\varphi(x)=\log x/\log\log\log x$ (for large $x$) is not.
+
+The set $\Lambda$ in Theorem~\ref{thm:havin} is necessarily unbounded in both directions. If $\Lambda$ is bounded from below or from above and $0\not\equiv f\in L^2(\T)$ has its spectrum in $\Lambda$, then $e^{iNx}f$ or $e^{iNx}\bar f$ belongs to the Hardy space $H^2$ for some integer $N$, and $\log|f|\in L^1(\T)$. This is the case of analytic functions mentioned in the question.
+
+There are positive results under stronger hypotheses. Let $D\Lambda=\{\lambda-\lambda':\lambda,\lambda'\in\Lambda,\ \lambda\neq\lambda'\}$. If $R(\Lambda)<\infty$ and $D\Lambda$ is a $\Lambda(p)$-set for some $p>2$ (the definition is recalled in Section~\ref{ss:kis}), then \eqref{eq:zyg} holds with $C(E,\Lambda)\le\exp\{B\mu(E)^{-4/p-\eps}\}$ for every $\eps>0$, where $B$ depends on $\eps$ and $\Lambda$. Hence $\log^\sigma(1+1/|f|)\in L^1(\T)$ for all $\sigma<p/4$. This is Theorem~2 in an unrefereed preprint of Nazarov \cite{N95}; a published proof (for integers $p$) is contained in \cite[Theorem~4.3]{Sar}. In particular $\log|f|\in L^1(\T)$ if $p>4$, and all powers of $\log(1+1/|f|)$ are integrable if $\Lambda$ has Hadamard gaps. For the set $\Lambda$ that we construct for $s=2$ there is $c>0$ such that $D\Lambda$ contains at least $cN$ elements of $[-N,N]$ for infinitely many $N$. By a theorem of Rudin \cite[Theorem~3.5]{Rud}, such a set $D\Lambda$ is not a $\Lambda(p)$-set for any $p>2$.
+
+\subsection{Cyclic vectors of the bilateral shift}\label{ss:cyclic}
+A vector $a$ is \emph{cyclic} for a bounded operator $S$ if the linear span of $a,Sa,S^2a,\dots$ is dense.
+
+\begin{maincor}\label{cor:cyclic}
+There is a sequence $a=(a_n)_{n\in\Z}$ with $a_n=O(|n|^{-K})$ as $|n|\to\infty$ for every $K$ such that $\{n:a_n\ne0\}$ is a $B_2$-set and $a$ is a cyclic vector of the bilateral shift on $\ell^2(\Z)$ and of its inverse.
+\end{maincor}
+
+Nazarov \cite[Corollary~3]{N95} proved that a sequence $a\in\ell^2(\Z)$ that vanishes outside $\Lambda$ is not cyclic for the bilateral shift if $R(\Lambda)<\infty$ and $D\Lambda$ is a $\Lambda(p)$-set for some $p>4$. Corollary~\ref{cor:cyclic} shows that the hypothesis on $D\Lambda$ cannot be omitted.
+
+\subsection{A conjecture on \texorpdfstring{$\Lambda(p)$}{Lambda(p)}-sets}\label{ss:kis}
+Let $p>2$. A set $\Lambda\subset\Z$ is a \emph{$\Lambda(p)$-set} \cite{Rud} if there is a constant $C$ such that $\|f\|_p\le C\|f\|_2$ for all $f\in L^2(\T)$ with $\spec f\subset\Lambda$. In \cite{N92} these sets are called $S_p$-systems. Let $\lambda_p(\Lambda)\in[1,\infty]$ be the best constant $C$, and put
+\[
+K_p(\Lambda)=\sup\Bigl\{\int_\T\log^{\frac{p-2}2}\Bigl(1+\frac1{|f|}\Bigr)d\mu:\ f\in L^2(\T),\ \|f\|_2=1,\ \spec f\subset\Lambda\Bigr\}.
+\]
+At the end of \cite{N92} Nazarov recalls a theorem of Mandelbrojt \cite{Man} in the following form. For $\Lambda\subset\Z$ and $0<\alpha<1$ the following conditions are equivalent:
+\begin{enumerate}
+\item[(a)] $\#(\Lambda\cap[k-N,k+N])\le C N^\alpha$ for all $k\in\Z$ and all integers $N\ge1$;
+\item[(b)] $\int_J|f|^2\le C|J|^{1-\alpha}\|f\|_2^2$ for all arcs $J\subset\T$ and all $f\in L^2(\T)$ with $\spec f\subset\Lambda$;
+\item[(c)] $\|f\|_2^2\le\exp\{C|J|^{-\alpha/(1-\alpha)}\}\int_J|f|^2$ for all arcs $J\subset\T$ and all $f\in L^2(\T)$ with $\spec f\subset\Lambda$.
+\end{enumerate}
+Nazarov observes that if arcs are replaced by arbitrary sets of positive measure, then (b) becomes almost the definition of a $\Lambda(p)$-set with $p=2/\alpha$, and (c) becomes almost the integrability of $\log^{(1-\alpha)/\alpha}(1+1/|f|)$. This leads him to the following conjecture \cite[p.~122]{N92}, which, as he writes, should apparently be attributed to S.~V.~Kislyakov (our translation).
+\begin{quote}
+\textsc{Conjecture} (cautious version). Let $\Lambda\subset\Z$, $2<p<+\infty$. The following statements are almost equivalent (i.e.\ (b)$_p\Rightarrow{}$(c)$_{p-\eps}$, (c)$_p\Rightarrow{}$(b)$_{p-\eps}$ for every $\eps>0$).
+
+(b)$_p$: $\Lambda$ is an $S_p$-system.
+
+(c)$_p$: $\sup\bigl\{\int_\T\log^{\frac{p-2}2}(1+\frac1{|f|}):f\in L^2(\T),\ \|f\|_{L^2(\T)}=1,\ \spec f\subset\Lambda\bigr\}<+\infty$.
+\end{quote}
+So (b)$_p$ means $\lambda_p(\Lambda)<\infty$ and (c)$_p$ means $K_p(\Lambda)<\infty$. Nazarov adds that, as far as he knows, no implication of the type (b)$_p\Rightarrow{}$(c)$_q$ or (c)$_p\Rightarrow{}$(b)$_q$ is known. We call the first implication part~(i) and the second one part~(ii) of the conjecture.
+
+Our results are negative. The first one concerns the loss of $\eps$ in part~(i).
+
+\begin{theorem}\label{thm:eps}
+Let $p>2$ be a real number. There are a $\Lambda(p)$-set $\Lambda\subset\Z$ and a function $f\in C^\infty(\T)$, $f\not\equiv0$, with $\spec f\subset\Lambda$ such that
+\[
+\int_\T\log^{\frac{p-2}2}\Bigl(1+\frac1{|f|}\Bigr)d\mu=\infty .
+\]
+So \textup{(b)}$_p$ does not imply \textup{(c)}$_p$ for any $p>2$, and the loss of $\eps$ in part~\textup{(i)} of the conjecture cannot be avoided.
+\end{theorem}
+
+For even $p$ this follows from Theorem~\ref{thm:havin} with $s=p/2$, because a $B_s$-set is a $\Lambda(2s)$-set; see \cite[Theorem~4.5(b)]{Rud} and Section~\ref{ss:even}. In this case the proof is elementary, and one function $f$ works for all $\varphi$ as in \eqref{eq:phi}. For other values of $p$ we replace the arithmetic sets in the proof of Theorem~\ref{thm:havin} by random sets and use Bourgain's theorem on $\Lambda(p)$-sets \cite{Bou} in the form of Talagrand \cite{Tal}.
+
+The second result concerns part~(ii).
+
+\begin{theorem}\label{thm:kis}
+Let $q>4$. There is a set $\Lambda$ of positive integers with the following properties.
+\begin{enumerate}
+\item[(a)] There are constants $C,c>0$ such that
+\begin{equation}\label{eq:sqrt}
+\mu\{|f|\le e^{-u}\}\le Ce^{-c\sqrt u}\qquad\text{for all }u\ge0\text{ and all }f\in L^2(\T)\text{ with }\|f\|_2=1,\ \spec f\subset\Lambda .
+\end{equation}
+Consequently $K_p(\Lambda)<\infty$ for every $p>2$.
+\item[(b)] $\Lambda$ is a $B_2$-set. Consequently $R(\Lambda)=1$, and $\|f\|_4\le2^{1/4}\|f\|_2$ for all $f\in L^2(\T)$ with $\spec f\subset\Lambda$.
+\item[(c)] $\Lambda$ is not a $\Lambda(q)$-set.
+\end{enumerate}
+\end{theorem}
+
+So the implication (c)$_p\Rightarrow{}$(b)$_q$ is false for all $p>2$ and $q>4$. If $p>4$, we can take $4<q<p$ and $\eps=p-q$. Hence part~(ii) of the conjecture is false for every $p>4$. The set $\Lambda$ is a $\Lambda(4)$-set by (b), so it gives no information on (c)$_p\Rightarrow{}$(b)$_q$ for $q\le4$. The rate in \eqref{eq:sqrt} is discussed in Remark~\ref{rem:rate}.
+
+\subsection{A small-ball estimate}\label{ss:small}
+Theorem~\ref{thm:kis} is based on an estimate for polynomials in many variables. We identify $\T$ with the unit circle by means of $x\mapsto e^{ix}$. Let $r\ge1$. We write the points of $\T^r$ as $z=(z_1,\dots,z_r)$ with $|z_j|=1$, and we denote by $\PP$ the Haar probability measure on $\T^r$ and by $\EE$ the corresponding expectation. (In Sections~\ref{ss:random}, \ref{s:small}, \ref{s:glue} and~\ref{s:kis} the same letters are also used for auxiliary random variables.) For a finite set $F\subset\Z^r$ we consider the functions
+\begin{equation}\label{eq:poly}
+f(z)=\sum_{m\in F}c_mz^m,\qquad z^m=z_1^{m_1}\cdots z_r^{m_r},\qquad\|f\|_2^2=\sum_{m\in F}|c_m|^2,
+\end{equation}
+and we define $\lambda_p(F)$ and $K_p(F)$ as above, with these functions on $\T^r$. The \emph{Hamming distance} of $m,m'\in\Z^r$ is the number of coordinates in which $m$ and $m'$ differ.
+
+\begin{theorem}\label{thm:small}
+Let $n\ge2$ and $r\ge1$ be integers, let $0<\kappa\le1$, and let $F\subset\{0,\dots,n-1\}^r$ be a nonempty set such that any two distinct points of $F$ have Hamming distance at least $\kappa r$. Put
+\[
+\gamma=\frac{\kappa}{4(n-1)\log3}.
+\]
+Then for every function $f$ of the form \eqref{eq:poly} with $\|f\|_2=1$ and every $0<\eps\le1$
+\[
+\PP(|f|\le\eps)\le8\,\lambda_4(F)^4\,\eps^\gamma .
+\]
+\end{theorem}
+
+\begin{maincor}\label{cor:Kp}
+Under the hypotheses of Theorem~\ref{thm:small}, $K_p(F)\le C\,(1+\log\lambda_4(F))^{\frac{p-2}2}$ for every $p>2$, where $C$ depends only on $p$, $n$ and $\kappa$.
+\end{maincor}
+
+The point is that $\gamma$ does not depend on the dimension $r$. Dimension-free estimates for sublevel sets of polynomials on convex bodies are known, see \cite{CW,NSV}. Their exponents are of the order of $1/\deg f$, and here the degree of $f$ may be as large as $(n-1)r$. For the sets $F$ in Theorem~\ref{thm:small} with fixed $n$ and $\kappa$, Corollary~\ref{cor:Kp} is a strong form of part~(i): a bound for $\lambda_4(F)$ implies a bound for $K_p(F)$ for every $p>2$.
+
+\subsection{Earlier results}\label{ss:earlier}
+\emph{Deep zeros and sparse spectra.} Functions with a sparse spectrum and a deep zero are classical. Mandelbrojt's theorem quoted above limits the depth of the zero in terms of the density of the spectrum; see also Belov \cite{Bel}. The sharpness of theorems of this type goes back to Mandelbrojt and Wiener \cite{MW}. Levin and Livshits \cite[\S1]{LL} constructed, for every proximate order $\rho(t)$ with limit less than $1$, a function $f\not\equiv0$ with $\#(\spec f\cap[-t,t])\sim2t^{\rho(t)}$ which has a zero as deep as their uniqueness theorem allows, up to a constant factor in the exponent. For the density $\#(\spec f\cap[-t,t])=2t^{1/2}+O(1)$ their function satisfies, after a translation, $\int_{|x|<\alpha}|f|\,dx\le e^{-A/\alpha}$ for all small $\alpha>0$, with some $A>0$. By Jensen's inequality,
+\[
+\int_{|x|<\alpha}\log|f|\,dx\le2\alpha\log\Bigl(\frac1{2\alpha}\int_{|x|<\alpha}|f|\,dx\Bigr)\le-A\qquad\text{for all small }\alpha>0,
+\]
+so $\log|f|\notin L^1(\T)$. The spectrum $\Lambda$ of this function satisfies $\#(\Lambda\cap I)\le C|I|^{1/2}$ for all intervals $I$ of length at least $1$, and this is the density bound that follows from $R(\Lambda)<\infty$. So it was known in substance that this density bound is not sufficient for the integrability of $\log|f|$. However, if a set $\Lambda\subset\Z$ satisfies $R(\Lambda)<\infty$, then for no $c>0$ does it have at least $ct^{1/2}$ elements in $[0,t]$ for all large $t$. This follows from an argument of Erd\H os for $B_2$-sets; see \cite[Chapter~II, Theorem~8]{HR}. In Theorem~\ref{thm:havin} the new points are that it suffices to have the critical density at a sparse sequence of scales, that the correction at each of these scales can be made small, and that the $B_s$-property can be kept.
+
+\emph{$B_s$-sets.} The blocks in the proof of Theorem~\ref{thm:havin} are two-sided variants of the sets of Erd\H os and Tur\'an \cite{ET} (for $s=2$) and of Rudin \cite[Section~4.7]{Rud} (for general $s$). From these sets Rudin constructed, for every integer $s\ge2$, a $B_s$-set of nonnegative integers which is not a $\Lambda(2s+\eps)$-set for any $\eps>0$ \cite[Theorem~4.8]{Rud}. Bourgain \cite{Bou} proved that for every $p>2$ there is a $\Lambda(p)$-set which is not a $\Lambda(q)$-set for any $q>p$. Every $\Lambda(p)$-set $\Lambda$, $p>2$, satisfies $\#(\Lambda\cap I)\le C|I|^{2/p}$ for all intervals $I$ of length at least $1$ \cite[Theorem~3.5]{Rud}. This density bound alone is not sufficient for the integrability of $\log^{(p-2)/2}(1+1/|f|)$: for the density $\#(\spec f\cap[-t,t])=2t^{2/p}+O(1)$ the construction of Levin and Livshits gives $\int_{|x|<\alpha}|f|\,dx\le\exp(-A\alpha^{-2/(p-2)})$ for all small $\alpha>0$, and Chebyshev's inequality on the arcs $|x|<\alpha$ yields $\int_\T\log^{(p-2)/2}(1+1/|f|)\,d\mu=\infty$.
+
+\emph{Part~\textup{(i)}.} Mikheev \cite{Mik} proved that \eqref{eq:zyg} holds for $\Lambda(p)$-sets, $p>2$, but his theorem gives no bound for $C(E,\Lambda)$ in terms of $\mu(E)$; see \cite[Section~3.4]{N93}. By \eqref{eq:naz}, $K_p(\Lambda)<\infty$ for $p<3$ if $R(\Lambda)<\infty$. (In \cite[Part~II, Section~2.3]{Nis} the range of the powers of the logarithm that follows from \eqref{eq:naz} is stated as ``every power less than 2''; it should read $\frac12$.) For Fourier series with independent random signs all powers of the logarithm are almost surely integrable \cite{NNS}.
+
+\emph{Part~\textup{(ii)}.} We found no earlier result on (c)$_p\Rightarrow{}$(b)$_q$ for pairs $q<p$. For $2<p<3$ and $q>4$, which is not a case of part~(ii), the failure of this implication follows from known results: the $B_2$-set in \cite[Theorem~4.8]{Rud}, which is not a $\Lambda(q)$-set for any $q>4$, satisfies (c)$_p$ for all $p<3$ by \eqref{eq:naz}. The same set violates (c)$_p$ for every $p>4$ (Section~\ref{ss:prog}), so it says nothing about part~(ii). In the proof of Theorem~\ref{thm:kis} we use the graph of $x\mapsto x^2$ over a finite field $\FF_{n^l}$ with an odd prime $n$, written in coordinates over the prime field. Hajela \cite[Remark~2.1.3, Section~5]{Haj} used it to construct $\Lambda(4)$-sets that are not $\Lambda(4+\eps)$-sets in the group $\Z/n\Z\oplus\Z/n\Z\oplus\cdots$. The lower bound for $\lambda_q$ in Lemma~\ref{lem:box} is Rudin's argument for progressions \cite[Theorem~3.5]{Rud}, applied to boxes; for finite subgroups see \cite[Proposition~3.1]{Haj}.
+
+New as far as we know are Theorems~\ref{thm:havin}, \ref{thm:eps}, \ref{thm:kis} and~\ref{thm:small} with their corollaries, except for the case $2<p<3$, $q>4$ just mentioned. We could not consult the book \cite{HJ}.
+
+\subsection{Ideas of the proofs}\label{ss:ideas}
+\emph{Theorem~\ref{thm:havin}.} We put $f=f_1+\sum_{i\ge2}g_i$. The spectrum of $g_i$ lies in a block $F_i$ which has $2M_i$ elements, distributed evenly on both sides of $0$ in an interval of length comparable to $M_i^s$. The block $F_i$ is used to raise the order of the zero of $f_{i-1}=f_1+g_2+\dots+g_{i-1}$ at $0$ to $2M_i$. If a sum of exponentials has frequencies $O(M_i^s)$, coefficients with a bounded sum of moduli, and a zero of order $2M_i$ at $0$, then it is $O(e^{-2M_i})$ on an arc of length comparable to $M_i^{1-s}$. So every scale contributes at least a constant to $\int\log^{s-1}(1/|f|)$. Two points need a proof. First, the correction $g_i$ has to be small, since otherwise it would destroy what was achieved at the previous scales. We obtain $g_i$ by Lagrange interpolation at the nodes $F_i$. Since the nodes are distributed evenly on both sides of $0$, the values of the Lagrange polynomials at $0$ are at most $2M_i$ in modulus; for nodes on one side of $0$ they can be exponentially large. Second, the union of the blocks has to be a $B_s$-set, although every block surrounds the previous ones. For this reason we shift the blocks so that all elements of $F_i$ lie in a short window modulo the step of $F_i$. In the proof of Theorem~\ref{thm:eps} for general $p$ the blocks are random, with one point in each of $2M_i$ intervals, and the $\Lambda(p)$ property of the union follows from the Littlewood--Paley inequality.
+
+\emph{Theorems~\ref{thm:kis} and~\ref{thm:small}.} The conditions (b)$_q$ and (c)$_p$ are sensitive to different phenomena. The $\Lambda(q)$ property fails if normalized functions take values of size $e^{cr}$ on sets of measure $e^{-c'r}$ with $r\to\infty$ and $qc>c'$. Values of size $e^{-cr}$ on sets of measure $e^{-c'r}$ contribute only $O(r^\sigma e^{-c'r})$ to the integral of $\log^\sigma(1/|f|)$. In one variable the two effects are linked by zeros of high order; for functions of a large number $r$ of variables they are not. In Theorem~\ref{thm:small} the frequencies of $|f|^2-1$ have at least $\kappa r$ nonzero coordinates. Hence, for a suitable choice of $k$ variables, the average of $|f|^2$ over these variables is at least $\frac14$ outside a set of measure at most $2e^{-\kappa k}\lambda_4(F)^4$. In the $k$ chosen variables $f$ is a polynomial of degree less than $n$ in each variable, and its negative moment of a small order costs only a factor $3^k$. We choose $k$ proportional to $\log(1/\eps)$. For the sets obtained from the graph of $x^2$ this gives a uniform small-ball estimate, while $\lambda_q\ge2^r$. We put these sets for $r=2,4,6,\dots$ into one set $\Lambda\subset\Z$ by means of a number system with very large bases. An explicit coupling replaces the exponentials $e^{iQ_lx}$ by independent variables, with a small error.
+
+\subsection{What stays open}\label{ss:open}
+\begin{enumerate}
+\item[(1)] \emph{Powers of the logarithm for $R(\Lambda)<\infty$.} We do not know whether $\int_\T\log^\sigma(1+1/|f|)\,d\mu<\infty$ for $\frac12\le\sigma<1$ whenever $R(\Lambda)<\infty$, $f\in L^2(\T)$, $f\not\equiv0$ and $\spec f\subset\Lambda$. Theorem~\ref{thm:havin} gives no information on this range. More generally, we do not know which functions $\varphi$ between $\log^{1/2-\eps}(1+x)$ and $\log x/\log\log\log x$ are allowed in Havin's question.
+\item[(2)] \emph{Part~\textup{(i)}.} The implication (b)$_p\Rightarrow{}$(c)$_q$ is open for all $2<q<p$.
+\item[(3)] \emph{Part~\textup{(ii)} for $2<p\le4$, and, more generally, the implication \textup{(c)}$_p\Rightarrow{}$\textup{(b)}$_q$ for $2<q\le4$, $q<p$.} We do not know whether (c)$_p$ for some $p>2$ implies the $\Lambda(q)$ property for some $q>2$. In Section~\ref{ss:lowq} we explain the relation to the $\Lambda(2)$-set problem and formulate an estimate that would settle these cases in the negative.
+\item[(4)] \emph{One set for all $q>4$.} The set in Theorem~\ref{thm:kis} depends on $q$. We do not know whether there is one set that satisfies (c)$_p$ for all $p>2$ and is not a $\Lambda(q)$-set for any $q>4$.
+\end{enumerate}
+
+\subsection{Organization}
+Theorem~\ref{thm:havin} is proved in Section~\ref{s:havin}, and Corollary~\ref{cor:cyclic} and Theorem~\ref{thm:eps} in Section~\ref{s:cor}. Section~\ref{s:small} contains the proof of Theorem~\ref{thm:small}, Section~\ref{s:finite} the finite sets with large $\lambda_q$. In Section~\ref{s:glue} we construct the set $\Lambda$ of Theorem~\ref{thm:kis}, and in Section~\ref{s:kis} we prove this theorem. Section~\ref{s:remarks} contains remarks. The two parts, Sections~\ref{s:havin}--\ref{s:cor} and Sections~\ref{s:small}--\ref{s:kis}, can be read independently. Constants $C,c,\dots$ are positive and may change from line to line, unless they are given by a formula.
+
+\section{Proof of Theorem~\ref{thm:havin}}\label{s:havin}
+
+\subsection{Zeros of high order}
+For an absolutely convergent Fourier series $g$ put $\|g\|_A=\sum_n|\hat g(n)|$; then $|g|\le\|g\|_A$. We say that a trigonometric polynomial $g$ has a \emph{zero of order at least $m$ at $0$} if $g^{(j)}(0)=0$ for $0\le j<m$, that is,
+\begin{equation}\label{eq:zero}
+\sum_n\hat g(n)\,n^j=0\qquad(0\le j<m,\ 0^0=1).
+\end{equation}
+
+\begin{lemma}\label{lem:zero}
+Let $g$ be a trigonometric polynomial with $\spec g\subset[-N,N]$, $N>0$, which has a zero of order at least $m\ge1$ at $0$. Then $|g(x)|\le\|g\|_A\,(eN|x|/m)^m$ for all $x\in\R$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:zero}, $g(x)=\sum_n\hat g(n)\bigl(e^{inx}-\sum_{j<m}(inx)^j/j!\bigr)$. For real $u$ we have $|e^{iu}-\sum_{j<m}(iu)^j/j!|\le|u|^m/m!$, and $m!\ge(m/e)^m$.
+\end{proof}
+
+\subsection{The blocks}\label{ss:blocks}
+Fix an integer $s\ge2$. For an odd prime $p$ let $[m]_p\in\{0,\dots,p-1\}$ be the residue of $m\in\Z$ modulo $p$. For a prime $p>s$ put
+\begin{equation}\label{eq:bLh}
+b=8sp,\qquad L=s\,b^{s-1},\qquad h=\tfrac14b^{s-1},
+\end{equation}
+and for integers $a$ with $|a|\le(p-1)/2$ let
+\[
+\rho_a=\sum_{j=2}^s[a^j]_p\,b^{s-j},\qquad \nu_a=La+h+\rho_a,\qquad G(p)=\Bigl\{\nu_a:\ |a|\le\frac{p-1}2\Bigr\}.
+\]
+The numbers $b$, $L$, $h$ are integers. We have $0\le\rho_a\le(p-1)\frac{b^{s-1}-1}{b-1}\le p\,b^{s-2}=\frac{b^{s-1}}{8s}$, and therefore
+\begin{equation}\label{eq:window}
+\tfrac14b^{s-1}\le h+\rho_a\le\tfrac5{16}b^{s-1}\le\tfrac5{32}L .
+\end{equation}
+For $s=2$ we have $\nu_a=32pa+4p+[a^2]_p$; the set of Erd\H os and Tur\'an is $\{2pa+[a^2]_p:0\le a<p\}$.
+
+Every subset of a $B_s$-set is a $B_s$-set, and a $B_s$-set is a $B_t$-set for $2\le t\le s$: add $s-t$ copies of one element to both sides. Of course every set has the corresponding property for $t=1$.
+
+\begin{lemma}\label{lem:Bs}
+Let $D>0$, let $\Lambda'\subset[-D,D]$ be a $B_s$-set of integers or the empty set, and let $p>\max(s,2D)$ be a prime. Then $\Lambda'\cap G(p)=\emptyset$, and $\Lambda'\cup G(p)$ is a $B_s$-set.
+\end{lemma}
+
+\begin{proof}
+If $a\ge0$, then $\nu_a\ge h\ge b/4=2sp>D$. If $a\le-1$, then $\nu_a\le-L+\frac5{16}b^{s-1}<-b^{s-1}<-D$, because $L\ge2b^{s-1}$. This proves the first claim.
+
+Let $x_1+\dots+x_s=y_1+\dots+y_s$ with $x_i,y_i\in\Lambda'\cup G(p)$. Let $i$ of the numbers $x_1,\dots,x_s$ and $i'$ of the numbers $y_1,\dots,y_s$ belong to $G(p)$. After a permutation these are $x_l=\nu_{a_l}$, $l\le i$, and $y_l=\nu_{c_l}$, $l\le i'$. Then
+\begin{equation}\label{eq:sum}
+L\Bigl(\sum_{l\le i}a_l-\sum_{l\le i'}c_l\Bigr)+(i-i')h+\Bigl(\sum_{l\le i}\rho_{a_l}-\sum_{l\le i'}\rho_{c_l}\Bigr)=w ,
+\end{equation}
+where $w$ is the sum of the $y_l$ that belong to $\Lambda'$ minus the sum of the $x_l$ that belong to $\Lambda'$. So $|w|\le2sD<sp=b/8\le\frac18b^{s-1}$. The last bracket in \eqref{eq:sum} is at most $s\cdot\frac{b^{s-1}}{8s}=\frac18b^{s-1}$ in absolute value.
+
+\emph{Case $i\ne i'$.} Then $\frac14b^{s-1}\le|i-i'|h\le\frac s4b^{s-1}=\frac L4$. So the number $(i-i')h+(\sum\rho_{a_l}-\sum\rho_{c_l})-w$ is not zero, and its absolute value is at most $\frac L4+\frac14b^{s-1}<L$. By \eqref{eq:sum} it is a multiple of $L$. This is impossible.
+
+\emph{Case $i=i'$.} If $i=0$, all terms belong to the $B_s$-set $\Lambda'$. Let $i\ge1$. By \eqref{eq:sum}, $L|\sum a_l-\sum c_l|<\frac14b^{s-1}<L$. So $\sum_{l\le i}a_l=\sum_{l\le i}c_l$, and
+\begin{equation}\label{eq:digits}
+\sum_{j=2}^s\Delta_j\,b^{s-j}=w,\qquad\Delta_j=\sum_{l\le i}\bigl([a_l^j]_p-[c_l^j]_p\bigr),\qquad|\Delta_j|\le i(p-1)<sp=\frac b8 .
+\end{equation}
+Let first $i=s$. Then $w=0$. Reducing \eqref{eq:digits} modulo $b$ we get $\Delta_s\equiv0\pmod b$, so $\Delta_s=0$. We divide by $b$ and repeat the argument. This gives $\Delta_j=0$ for $2\le j\le s$. Now let $1\le i\le s-1$. If $s\ge3$, then $b$ divides $w-\Delta_s$ and $|w-\Delta_s|<\frac b4$, so $w=\Delta_s$ and $\sum_{j=2}^{s-1}\Delta_jb^{s-1-j}=0$. As before, $\Delta_j=0$ for $2\le j\le s-1$. If $s=2$, then $i=1$, and we shall only use $\sum a_l=\sum c_l$.
+
+In all cases $\sum_{l\le i}a_l^j\equiv\sum_{l\le i}c_l^j\pmod p$ for $1\le j\le i$. Since $i\le s<p$, Newton's identities show that the elementary symmetric functions of $a_1,\dots,a_i$ and of $c_1,\dots,c_i$ agree modulo $p$. So $\prod_{l\le i}(X-a_l)=\prod_{l\le i}(X-c_l)$ in $\FF_p[X]$, and $(c_l)_{l\le i}$ is a permutation of $(a_l)_{l\le i}$ modulo $p$. As $|a_l|,|c_l|\le\frac{p-1}2$, it is a permutation in $\Z$. Thus the terms $x_l$ and $y_l$ that belong to $G(p)$ agree up to order. The remaining $s-i$ terms on both sides belong to $\Lambda'$ and have equal sums. So they also agree up to order.
+\end{proof}
+
+\subsection{Interpolation at a two-sided set}\label{ss:interp}
+
+\begin{lemma}\label{lem:interp}
+Let $M\ge1$ and $Q\ge2$ be integers, $\mathcal K=\{k\in\Z:k\text{ odd},\ |k|\le2M-1\}$, and
+\[
+F=\{n_k=Qk+r_k:\ k\in\mathcal K\}\qquad\text{with integers }0\le r_k<Q/2 .
+\]
+Let $D>0$ and let $v$ be a trigonometric polynomial with $\spec v\subset[-D,D]$ which has a zero of order at least $m\ge1$ at $0$. Then there is a trigonometric polynomial $g$ with $\spec g\subset F$ such that $v+g$ has a zero of order at least $2M$ at $0$ and
+\begin{equation}\label{eq:gA}
+\|g\|_A\le4M^2\,(DS)^m\,e^{DS}\,\|v\|_A,\qquad S=\sum_{n\in F}\frac1{|n|}\le\frac{5+\log M}Q .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $k,l\in\mathcal K$, $k\ne l$, we have
+\begin{equation}\label{eq:sep}
+Q\bigl(|k|-\tfrac12\bigr)<|n_k|<Q\bigl(|k|+\tfrac12\bigr),\qquad|n_k-n_l|>Q\bigl(|k-l|-\tfrac12\bigr).
+\end{equation}
+So $F$ has $2M$ elements, $0\notin F$, and
+\[
+S\le\frac2Q\sum_{j=1}^M\frac1{2j-\frac32}=\frac1Q\sum_{j=1}^M\frac1{j-\frac34}\le\frac1Q\Bigl(4+\sum_{j=2}^M\frac1{j-1}\Bigr)\le\frac{5+\log M}Q .
+\]
+For $n\in F$ let $\ell_n(t)=\prod_{\nu\in F\setminus\{n\}}\frac{t-\nu}{n-\nu}$ be the Lagrange polynomials of the nodes $F$.
+
+\emph{Claim: $|\ell_n(0)|\le2M$ for all $n\in F$.} Let $n=n_k$. By \eqref{eq:sep},
+\[
+|\ell_n(0)|=\prod_{l\in\mathcal K\setminus\{k\}}\frac{|n_l|}{|n_l-n_k|}\le\prod_{l\in\mathcal K\setminus\{k\}}\frac{|l|+\frac12}{|l-k|-\frac12}.
+\]
+The right side does not change if $k$ is replaced by $-k$, so let $k>0$. The product of the numerators is
+\[
+\frac1{k+\frac12}\Bigl(\prod_{j=1}^M\bigl(2j-\tfrac12\bigr)\Bigr)^2=\frac{4^M}{k+\frac12}\,\frac{\Gamma(M+\frac34)^2}{\Gamma(\frac34)^2}.
+\]
+When $l$ runs over $\mathcal K\setminus\{k\}$, $l-k$ runs over the nonzero even integers from $-2\beta$ to $2\alpha$, where $\alpha=\frac{2M-1-k}2$, $\beta=\frac{2M-1+k}2$. So the product of the denominators is
+\[
+\prod_{j=1}^\alpha\bigl(2j-\tfrac12\bigr)\prod_{j=1}^\beta\bigl(2j-\tfrac12\bigr)=2^{2M-1}\,\frac{\Gamma(\alpha+\frac34)\Gamma(\beta+\frac34)}{\Gamma(\frac34)^2},
+\]
+because $\alpha+\beta=2M-1$. The function $\log\Gamma$ is convex on $(0,\infty)$. Hence $\Gamma(\alpha+\frac34)\Gamma(\beta+\frac34)\ge\Gamma(M+\frac14)^2$ and $\Gamma(M+\frac34)^2\le\Gamma(M+\frac14)\Gamma(M+\frac54)=(M+\frac14)\Gamma(M+\frac14)^2$. Altogether
+\[
+|\ell_n(0)|\le\frac{2\,\Gamma(M+\frac34)^2}{(k+\frac12)\,\Gamma(\alpha+\frac34)\Gamma(\beta+\frac34)}\le\frac{2(M+\frac14)}{k+\frac12}\le\tfrac43\bigl(M+\tfrac14\bigr)\le2M .
+\]
+
+\emph{The polynomial $g$.} Put
+\[
+g(x)=-\sum_{n\in F}\Bigl(\sum_t\hat v(t)\ell_n(t)\Bigr)e^{inx}.
+\]
+For $0\le j<2M$ Lagrange interpolation gives $\sum_{n\in F}n^j\ell_n(t)=t^j$ for all $t$. So $\sum_{n\in F}\hat g(n)n^j=-\sum_t\hat v(t)t^j$, and $v+g$ has a zero of order at least $2M$ at $0$.
+
+Since $0\notin F$, $\ell_n(t)=\ell_n(0)\prod_{\nu\in F\setminus\{n\}}(1-t/\nu)=\ell_n(0)\sum_ja_jt^j$, where $|a_j|$ is at most the $j$th elementary symmetric function of the numbers $1/|\nu|$, $\nu\in F$. Hence $|a_j|\le S^j/j!$. By \eqref{eq:zero} the powers $t^j$ with $j<m$ do not contribute to $\sum_t\hat v(t)\ell_n(t)$, and
+\[
+\Bigl|\sum_t\hat v(t)\ell_n(t)\Bigr|\le|\ell_n(0)|\,\|v\|_A\sum_{j\ge m}\frac{(DS)^j}{j!}\le2M\,\|v\|_A\,(DS)^m\,e^{DS}.
+\]
+Summing over the $2M$ elements of $F$ we obtain \eqref{eq:gA}.
+\end{proof}
+
+\subsection{The construction}\label{ss:constr}
+Let $p_1$ be a prime which is large in terms of $s$. Finitely many conditions on $p_1$ will be stated below. Each of them is satisfied by all sufficiently large primes, and we choose $p_1$ so large that they hold for all primes $p\ge p_1$, in particular for all $p_i$. For $i\ge1$ let $p_{i+1}$ be the least prime with $p_{i+1}\ge p_i^{s+1}$. By Bertrand's postulate
+\begin{equation}\label{eq:growth}
+p_i^{s+1}\le p_{i+1}\le2p_i^{s+1}.
+\end{equation}
+Let $b_i,L_i,h_i$ be the numbers \eqref{eq:bLh} for $p=p_i$, let $M_i=\lfloor\frac{p_i+1}4\rfloor$, and let
+\[
+F_i=\{\nu_a\in G(p_i):\ a\text{ odd},\ |a|\le2M_i-1\},\qquad\Lambda_i=F_1\cup\dots\cup F_i,\qquad\Lambda=\bigcup_{i\ge1}F_i .
+\]
+This makes sense because $2M_i-1\le\frac{p_i-1}2$. By \eqref{eq:window}, $F_i$ is a set as in Lemma~\ref{lem:interp} with $M=M_i$, $Q=L_i$ and $r_a=h_i+\rho_a$. By \eqref{eq:sep}, $F_i\subset(-D_i,D_i)$ with
+\begin{equation}\label{eq:Di}
+D_i=2M_iL_i\le C_sp_i^s,\qquad C_s=s(8s)^{s-1}.
+\end{equation}
+Here we used $2M_i\le\frac{p_i+1}2\le p_i$. We also have $M_i\ge\frac{p_i-1}4$, since $p_i$ is odd. If $p_1>\max(s,2C_s)$, then $p_{i+1}\ge p_i^{s+1}>2D_i$ for all $i$. By Lemma~\ref{lem:Bs}, applied first with $\Lambda'=\emptyset$ and $p=p_1$ and then with $\Lambda'=\Lambda_i$, $D=D_i$ and $p=p_{i+1}$ for $i=1,2,\dots$, every $\Lambda_i$ is a $B_s$-set and the blocks $F_i$ are pairwise disjoint. A relation $\lambda_1+\dots+\lambda_s=\lambda_1'+\dots+\lambda_s'$ in $\Lambda$ involves only finitely many blocks, so $\Lambda$ is a $B_s$-set.
+
+\emph{The first function.} The $2M_1-1$ linear equations $\sum_{n\in F_1}c_nn^j=0$, $0\le j\le2M_1-2$, have a nonzero solution $(c_n)_{n\in F_1}$. So there is a trigonometric polynomial $f_1$ with $\spec f_1\subset F_1$, $\|f_1\|_A=1$, which has a zero of order at least $m_1:=2M_1-1$ at $0$. For $i\ge2$ put $m_i=2M_i$.
+
+\emph{Induction.} We construct trigonometric polynomials $g_i$, $i\ge2$, with $\spec g_i\subset F_i$ such that $f_i=f_1+g_2+\dots+g_i$ has a zero of order at least $m_i$ at $0$ and
+\begin{equation}\label{eq:gi}
+\|g_i\|_A\le e^{-p_{i-1}}.
+\end{equation}
+Let $i\ge2$ and suppose that $g_2,\dots,g_{i-1}$ are constructed. Then $\spec f_{i-1}\subset\Lambda_{i-1}\subset[-D_{i-1},D_{i-1}]$ and $\|f_{i-1}\|_A\le1+\sum_{j\ge1}e^{-p_j}\le2$. We apply Lemma~\ref{lem:interp} with $v=f_{i-1}$, $D=D_{i-1}$, $m=m_{i-1}$ and $F=F_i$. Let $g_i$ be the resulting polynomial. Then $f_i=f_{i-1}+g_i$ has a zero of order at least $m_i$ at $0$, and
+\[
+\|g_i\|_A\le8M_i^2\,(D_{i-1}S_i)^{m_{i-1}}\,e^{D_{i-1}S_i},\qquad S_i\le\frac{5+\log M_i}{L_i}.
+\]
+Since $L_i\ge p_i\ge p_{i-1}^{s+1}$ and $\log M_i\le\log p_i\le\log(2p_{i-1}^{s+1})$, we get from \eqref{eq:Di}
+\[
+D_{i-1}S_i\le C_s\,\frac{6+(s+1)\log p_{i-1}}{p_{i-1}}\le p_{i-1}^{-1/2},
+\]
+if $p_1$ is large enough. Moreover, $M_i\le p_i\le2p_{i-1}^{s+1}$ and $m_{i-1}\ge2M_{i-1}-1\ge\frac{p_{i-1}-3}2\ge\frac{p_{i-1}}3$. Hence
+\[
+\|g_i\|_A\le32e\,p_{i-1}^{2s+2}\,p_{i-1}^{-p_{i-1}/6}\le e^{-p_{i-1}},
+\]
+if $p_1$ is large enough. This is \eqref{eq:gi}, and the induction goes on. All conditions on $p_1$ depend only on $s$.
+
+\emph{The function $f$.} Put $f=f_1+\sum_{i\ge2}g_i$. By \eqref{eq:gi} the series converges absolutely, and $\spec f\subset\Lambda$. The blocks are disjoint, so $\hat f=\hat f_1$ on $F_1$ and $f\not\equiv0$. For every $K\ge0$, by \eqref{eq:gi}, \eqref{eq:Di} and \eqref{eq:growth},
+\[
+\sum_n|n|^K|\hat f(n)|\le D_1^K+\sum_{i\ge2}D_i^K\|g_i\|_A\le D_1^K+\sum_{i\ge2}\bigl(C_s2^sp_{i-1}^{s(s+1)}\bigr)^Ke^{-p_{i-1}}<\infty .
+\]
+So $f\in C^\infty(\T)$.
+
+\subsection{Divergence of the integrals}\label{ss:div}
+Let $i\ge2$ and $J_i=\{x\in\T:|x|\le\frac1{e^2L_i}\}$. The spectrum of $f_i$ lies in $[-D_i,D_i]$, $D_i=2M_iL_i$, and $f_i$ has a zero of order at least $2M_i$ at $0$. By Lemma~\ref{lem:zero}, $|f_i(x)|\le2(eL_i|x|)^{2M_i}\le2e^{-2M_i}$ for $x\in J_i$. By \eqref{eq:gi}, $|f-f_i|\le\sum_{j\ge i}e^{-p_j}\le2e^{-p_i}\le2e^{-2M_i}$. We may assume that $p_1\ge7$; then $M_i\ge2$ and $4\le e^{M_i}$. Hence
+\begin{equation}\label{eq:arc}
+|f|\le4e^{-2M_i}\le e^{-M_i}\qquad\text{on }J_i,\quad i\ge2 .
+\end{equation}
+We have $\mu(J_i)=\frac1{\pi e^2L_i}$ and $L_{i+1}\ge2L_i$. So the sets $J_i\setminus J_{i+1}$, $i\ge2$, are pairwise disjoint, and $\mu(J_i\setminus J_{i+1})\ge\frac12\mu(J_i)$. Moreover, $L_i=s(8sp_i)^{s-1}\le C_s'M_i^{s-1}$. Let $\varphi\ge0$ be nondecreasing. By \eqref{eq:arc},
+\begin{equation}\label{eq:div}
+\int_\T\varphi\Bigl(\frac1{|f|}\Bigr)d\mu\ge\sum_{i\ge2}\varphi(e^{M_i})\,\mu(J_i\setminus J_{i+1})\ge c_s\sum_{i\ge2}\frac{\varphi(e^{M_i})}{M_i^{s-1}},\qquad c_s>0 .
+\end{equation}
+By \eqref{eq:growth}, $\log p_{i+1}\le(s+2)\log p_i$. So $\log M_i\le\log p_i\le(s+2)^i\log p_1$, and $\log\log M_i\le Ci$ for $i\ge2$, where $C$ depends on $s$ and $p_1$ only. If $\varphi$ satisfies \eqref{eq:phi}, then the $i$th term of the last sum is at least $c/\log\log M_i\ge c/(Ci)$ for all large $i$, and the integral is infinite. This completes the proof of Theorem~\ref{thm:havin}.\qed
+
+\begin{remark}\label{rem:diff}
+Let $s=2$. The differences of the $2M_i$ elements of $F_i$ are pairwise distinct and lie in $[-2D_i,2D_i]$, where $D_i\le C_2p_i^2$. So $D\Lambda$ contains at least $2M_i(2M_i-1)\ge cD_i$ elements of $[-2D_i,2D_i]$ for all $i$. This proves the statement on $D\Lambda$ in Section~\ref{ss:havin}.
+\end{remark}
+
+\section{Proofs of Corollary~\ref{cor:cyclic} and Theorem~\ref{thm:eps}}\label{s:cor}
+
+\subsection{Cyclic vectors: proof of Corollary~\ref{cor:cyclic}}
+Let $\Lambda$ and $f$ be as in Theorem~\ref{thm:havin} with $s=2$, and let $a_n=\hat f(n)$. Since $f\in C^\infty(\T)$, $a_n=O(|n|^{-K})$ for every $K$. The set $\{n:a_n\ne0\}$ is a subset of $\Lambda$, so it is a $B_2$-set. The Fourier isomorphism $\ell^2(\Z)\to L^2(\T)$ turns $a$ into $f$ and the shift $(a_n)\mapsto(a_{n-1})$ into the multiplication by $e^{ix}$. We have to show that the linear span of $\{e^{inx}f:n\ge0\}$ is dense in $L^2(\T)$.
+
+The following argument is classical; it works for every $f\in L^2(\T)$ with $f\ne0$ almost everywhere and $\log|f|\notin L^1(\T)$. Let $g\in L^2(\T)$ be orthogonal to all these functions, and let $h=f\bar g\in L^1(\T)$. Then $\int_\T e^{inx}h\,d\mu=0$ for all $n\ge0$, so $h$ belongs to the Hardy space $H^1$. If $h\not\equiv0$, then $\log|h|\in L^1(\T)$; see \cite[Theorems~2.2 and~3.4]{Dur}. In this case $\log|f|\ge\log|h|-\log^+|g|$ almost everywhere, so $\int_\T\log|f|\,d\mu>-\infty$. On the other hand, $\log(1+1/|f|)\le\log2+\log^+(1/|f|)$, so $\int_\T\log^+(1/|f|)\,d\mu=\infty$ by Theorem~\ref{thm:havin}, while $\log^+|f|$ is integrable. This is a contradiction. Hence $h=0$ almost everywhere. By Zygmund's theorem $f\ne0$ almost everywhere, so $g=0$.
+
+For the inverse shift we have to show that the linear span of $\{e^{-inx}f:n\ge0\}$ is dense. Taking complex conjugates, we see that this is the previous statement for $\bar f$, and the argument above applies to $\bar f$, because $\spec\bar f=-\spec f$ is a $B_2$-set and $|\bar f|=|f|$.\qed
+
+\subsection{Even exponents}\label{ss:even}
+Let $p=2s$ with an integer $s\ge2$, and let $\Lambda$, $f$ be as in Theorem~\ref{thm:havin}. Then $\int_\T\log^{s-1}(1+1/|f|)\,d\mu=\infty$ and $s-1=\frac{p-2}2$. It remains to recall why the $B_s$-set $\Lambda$ is a $\Lambda(2s)$-set. Let $h$ be a trigonometric polynomial with $\spec h\subset\Lambda$. For every integer $N$ the sum
+\[
+\widehat{h^s}(N)=\sum_{n_1+\dots+n_s=N}\hat h(n_1)\cdots\hat h(n_s)
+\]
+has at most $s!$ nonzero terms, because the $s$-tuples $(n_1,\dots,n_s)\in\Lambda^s$ with sum $N$ are permutations of one of them. By the Cauchy--Schwarz inequality
+\[
+\|h\|_{2s}^{2s}=\|h^s\|_2^2\le s!\sum_N\ \sum_{n_1+\dots+n_s=N}|\hat h(n_1)|^2\cdots|\hat h(n_s)|^2=s!\,\|h\|_2^{2s}.
+\]
+For general $h\in L^2(\T)$ with $\spec h\subset\Lambda$ we apply this to the Fej\'er means of $h$ and use Fatou's lemma. So $\lambda_{2s}(\Lambda)\le(s!)^{1/(2s)}$. This proves Theorem~\ref{thm:eps} for even $p$. The last statement of the theorem follows, because we may normalize $f$ by $\|f\|_2=1$ (the integral remains infinite, since $\log(1+t/c)\ge c^{-1}\log(1+t)$ for $c\ge1$ and $t\ge0$), and then $K_p(\Lambda)=\infty$.
+
+\subsection{Random blocks}\label{ss:random}
+Let now $p>2$ be arbitrary and put $\tau=\frac{p-2}2$. We use the following theorem on random subsets of orthogonal systems.
+
+\begin{quoted}[Bourgain \cite{Bou}, Talagrand {\cite[(2.7)]{Tal}}]\label{thm:bourgain}
+Let $p>2$. There is a constant $B_p$ with the following property. Let $\phi_1,\dots,\phi_N$ be real functions on $\T$ which are mutually orthogonal in $L^2(\T)$ and satisfy $\|\phi_i\|_\infty\le1$, and let $\xi_1,\dots,\xi_N$ be independent random variables with values in $\{0,1\}$ and mean $N^{2/p-1}$. Then
+\[
+\EE\sup\Bigl\{\Bigl\|\sum_{i=1}^N\xi_ia_i\phi_i\Bigr\|_p:\ a_i\in\R,\ \sum_{i=1}^Na_i^2\le1\Bigr\}\le B_p .
+\]
+\end{quoted}
+
+In this form, for all $p>2$, the theorem is (2.7) in \cite{Tal}, where the norm is even that of the smaller space $L_{p,1}$. We put $\lambda_p(\emptyset)=0$. Clearly $\lambda_p(F)\le\lambda_p(F')$ if $F\subset F'$, and $\lambda_p(F\cup F')\le\lambda_p(F)+\lambda_p(F')$ if $F\cap F'=\emptyset$.
+
+\begin{lemma}\label{lem:random}
+There is a constant $C_p$ such that for every integer $M\ge1$ there are an integer $Q$ with
+\[
+2(2M)^\tau\le Q\le4(2M)^\tau
+\]
+and integers $0\le r_k<Q/2$, $k\in\mathcal K=\{k\in\Z:k\text{ odd},\ |k|\le2M-1\}$, such that $\lambda_p(\{Qk+r_k:k\in\mathcal K\})\le C_p$.
+\end{lemma}
+
+\begin{proof}
+Let $L$ be the least integer with $L\ge(2M)^\tau$ and let $Q=2L$. For $k\in\mathcal K$ let $I_k=\{Qk,Qk+1,\dots,Qk+L-1\}$. The set $A=\bigcup_{k\in\mathcal K}I_k$ has $N=2ML$ elements, and $0\notin A$. Put $\delta=N^{2/p-1}$. Then
+\[
+\delta L=(2M)^{\frac2p-1}L^{\frac2p}\ge(2M)^{\frac2p-1+\frac{2\tau}p}=1,\qquad\text{and hence}\qquad(1-\delta)^L\le e^{-1}<\tfrac12 .
+\]
+Let $S$ be a random subset of $A$ which contains every element of $A$ independently with probability $\delta$.
+
+\emph{The mean of $\lambda_p(S)$.} The sets $A_\pm=\{n\in A:\pm n>0\}$ have $N/2$ elements. The functions $\cos nx$, $n\in A_+$, are mutually orthogonal and bounded by $1$; the same is true for $\sin nx$, $n\in A_+$, and for the two systems that belong to $A_-$. Each of these four systems consists of $N/2$ functions. The mean $\delta=N^{2/p-1}$ is at most $(N/2)^{2/p-1}$, so independent variables with mean $\delta$ can be realized as minorants of independent variables with mean $(N/2)^{2/p-1}$, and the supremum in Theorem~\ref{thm:bourgain} does not decrease if some $\xi_i$ increases. So Theorem~\ref{thm:bourgain} gives the bound $B_p$ for each of the four systems, if the variables $\xi_i$ have mean $\delta$. We split a function with spectrum in $S$ into the parts with positive and with negative frequencies, these into cosines and sines, and the coefficients into real and imaginary parts. We obtain $\EE\lambda_p(S)\le8B_p$.
+
+\emph{One point in every interval.} For $k\in\mathcal K$ let $e_k=1$ if $S\cap I_k\ne\emptyset$, and $e_k=0$ otherwise. Then $\PP(e_k=1)=\vartheta:=1-(1-\delta)^L\ge\frac12$. If $e_k=1$, let $n_k$ be a uniformly distributed random element of $S\cap I_k$. If $e_k=0$, let $n_k$ be a uniformly distributed random element of $I_k$. The distribution of $S\cap I_k$ is invariant under all permutations of $I_k$. So $n_k$ is uniformly distributed on $I_k$ under each of the conditions $e_k=1$ and $e_k=0$, that is, $n_k$ and $e_k$ are independent. Let $\eta_k\in\{0,1\}$ be further independent random variables with $\PP(\eta_k=1)=1/(2\vartheta)$, and let
+\[
+\mathcal K'=\{k\in\mathcal K:e_k\eta_k=1\}.
+\]
+The pairs $(n_k,e_k\eta_k)$, $k\in\mathcal K$, are independent, $n_k$ is independent of $e_k\eta_k$, and $\PP(e_k\eta_k=1)=\frac12$. So the family $(n_k)_{k\in\mathcal K}$ and the set $\mathcal K'$ are independent, and $\mathcal K'$ is uniformly distributed on the subsets of $\mathcal K$. Since $\{n_k:k\in\mathcal K'\}\subset S$, we have $\EE\lambda_p(\{n_k:k\in\mathcal K'\})\le8B_p$. The set $\mathcal K\setminus\mathcal K'$ has the same distribution as $\mathcal K'$ and is also independent of $(n_k)_{k\in\mathcal K}$. So the same bound holds for $\mathcal K\setminus\mathcal K'$, and $\EE\lambda_p(\{n_k:k\in\mathcal K\})\le16B_p$. In particular, $\lambda_p(\{n_k:k\in\mathcal K\})\le16B_p$ for some values of the random variables. We put $r_k=n_k-Qk\in\{0,\dots,L-1\}$.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:eps} for all \texorpdfstring{$p>2$}{p>2}}\label{ss:allp}
+We repeat the construction of Section~\ref{ss:constr} with the blocks of Lemma~\ref{lem:random}. Choose an integer $M_1\ge2$ with $\tau(2M_1-1)>2$, and put $m_1=2M_1-1$. For $i\ge2$ we shall choose integers $M_i>M_{i-1}$ and put $m_i=2M_i$. Let $Q_i$ and $F_i=\{Q_ik+r_k\}$ be the number and the set of Lemma~\ref{lem:random} for $M=M_i$, and let $D_i=2M_iQ_i$. By \eqref{eq:sep}, $F_i\subset\{Q_i/2<|n|<D_i\}$.
+
+As in Section~\ref{ss:constr} there is a trigonometric polynomial $f_1$ with $\spec f_1\subset F_1$ and $\|f_1\|_A=1$ which has a zero of order at least $m_1$ at $0$. Let $i\ge2$, and suppose that $M_1,\dots,M_{i-1}$ are chosen and that $f_{i-1}$ is a trigonometric polynomial with $\spec f_{i-1}\subset[-D_{i-1},D_{i-1}]$ which has a zero of order at least $m_{i-1}$ at $0$. Let $g_i$ be the polynomial which Lemma~\ref{lem:interp} gives for $v=f_{i-1}$, $D=D_{i-1}$, $m=m_{i-1}$ and $F=F_i$. If $M_i\to\infty$ while $f_{i-1}$ is fixed, then \eqref{eq:gA} and the bounds for $Q$ in Lemma~\ref{lem:random} give
+\[
+\|g_i\|_A=O\bigl(M_i^{2-\tau m_{i-1}}(\log M_i)^{m_{i-1}}\bigr),\qquad D_i=O\bigl(M_i^{1+\tau}\bigr).
+\]
+Let $t_i$ be the largest integer $t\ge0$ with $t(1+\tau)<\tau m_{i-1}-2$. It exists, because $\tau m_{i-1}>2$. Then $D_i^{t_i}\|g_i\|_A\to0$ as $M_i\to\infty$. So we can choose $M_i>M_{i-1}$ such that
+\begin{equation}\label{eq:choice}
+Q_i\ge8D_{i-1}\qquad\text{and}\qquad D_i^{t_i}\,\|g_i\|_A\le2^{-i}e^{-2M_{i-1}} .
+\end{equation}
+Put $f_i=f_{i-1}+g_i$. Then $\spec f_i\subset[-D_i,D_i]$, and $f_i$ has a zero of order at least $m_i$ at $0$. This completes the construction. Let $f=f_1+\sum_{i\ge2}g_i$ and $\Lambda=\bigcup_{i\ge1}F_i$.
+
+The blocks $F_i$ are pairwise disjoint, because $Q_i/2\ge4D_{i-1}$. So $f\not\equiv0$. By \eqref{eq:choice}, $\|f_i\|_A\le2$ for all $i$. Since $m_i\to\infty$, also $t_i\to\infty$. So for every $K\ge0$ we have $D_i^K\|g_i\|_A\le2^{-i}$ for all large $i$. Hence $\sum_n|n|^K|\hat f(n)|<\infty$, and $f\in C^\infty(\T)$.
+
+Let $i\ge2$ and $J_i=\{|x|\le\frac1{e^2Q_i}\}$. By Lemma~\ref{lem:zero}, $|f_i(x)|\le2(eQ_i|x|)^{2M_i}\le2e^{-2M_i}$ on $J_i$, and by \eqref{eq:choice} $|f-f_i|\le\sum_{j>i}2^{-j}e^{-2M_{j-1}}\le e^{-2M_i}$. So $|f|\le3e^{-2M_i}\le e^{-M_i}$ on $J_i$. Since $Q_{i+1}\ge2Q_i$ and $Q_i\le4(2M_i)^\tau$,
+\[
+\int_\T\log^\tau\Bigl(1+\frac1{|f|}\Bigr)d\mu\ge\sum_{i\ge2}M_i^\tau\,\mu(J_i\setminus J_{i+1})\ge\sum_{i\ge2}\frac{M_i^\tau}{2\pi e^2Q_i}\ge\sum_{i\ge2}\frac1{8\pi e^22^\tau}=\infty .
+\]
+
+It remains to show that $\Lambda$ is a $\Lambda(p)$-set. For a trigonometric polynomial $h$ put $\Delta_0h=\hat h(0)$ and $\Delta_jh=\sum_{2^{j-1}\le|n|<2^j}\hat h(n)e^{inx}$, $j\ge1$. By the Littlewood--Paley inequality \cite[Vol.~II, Chapter~XV]{Zyg} there is a constant $C$, depending only on $p$, such that
+\begin{equation}\label{eq:LP}
+\|h\|_p\le C\,\Bigl\|\Bigl(\sum_{j\ge0}|\Delta_jh|^2\Bigr)^{1/2}\Bigr\|_p .
+\end{equation}
+Let $\spec h\subset\Lambda$. If $n\in F_i$, $2^{j-1}\le|n|<2^j$, and $n'\in F_{i'}$ with $i'>i$, then $|n'|>\frac12Q_{i'}\ge4D_i>4|n|\ge2^{j+1}$. So for every $j$ the spectrum of $\Delta_jh$ lies in one of the blocks $F_i$, and $\|\Delta_jh\|_p\le C_p\|\Delta_jh\|_2$ by Lemma~\ref{lem:random}. By \eqref{eq:LP} and Minkowski's inequality in $L^{p/2}(\T)$
+\[
+\|h\|_p\le C\Bigl(\sum_{j\ge0}\|\Delta_jh\|_p^2\Bigr)^{1/2}\le CC_p\Bigl(\sum_{j\ge0}\|\Delta_jh\|_2^2\Bigr)^{1/2}=CC_p\,\|h\|_2 .
+\]
+For general $h\in L^2(\T)$ with $\spec h\subset\Lambda$ we use Fej\'er means and Fatou's lemma. This completes the proof of Theorem~\ref{thm:eps}.\qed
+
+\section{The small-ball estimate}\label{s:small}
+
+Throughout this section $n\ge2$ is an integer and $\beta=\frac1{2(n-1)}$. By a polynomial on $\T^k$ with exponents in $\{0,\dots,n-1\}^k$ we mean a function $g(z)=\sum_ag_az^a$, where $a$ runs over $\{0,\dots,n-1\}^k$. For $k=0$ this is a constant. A polynomial $g\not\equiv0$ vanishes only on a set of measure zero; for $k=1$ this is clear, and the general case follows by induction and Fubini's theorem.
+
+\begin{lemma}[one variable]\label{lem:one}
+Let $P(z)=\sum_{a=0}^{n-1}A_az^a\not\equiv0$. Then
+\[
+\int_\T|P|^{-\beta}\,d\mu\le3\Bigl(\sum_a|A_a|^2\Bigr)^{-\beta/2}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $d\le n-1$ be the degree of $P$. If $d=0$, then $|P|=|A_0|$ and there is nothing to prove. Let $d\ge1$ and $P(z)=A_d\prod_{i=1}^d(z-\zeta_i)$, $\zeta_i=|\zeta_i|e^{i\theta_i}$. Put
+\[
+B=|A_d|\prod_{i=1}^d\max(1,|\zeta_i|),\qquad P_i(z)=\frac{z-\zeta_i}{\max(1,|\zeta_i|)},
+\]
+so that $|P|=B\prod_i|P_i|$. Let $|z|=1$. Then $|P_i(z)|\le2$, and therefore $\bigl(\sum|A_a|^2\bigr)^{1/2}=\|P\|_2\le2^dB$. We claim that
+\begin{equation}\label{eq:Pi}
+|P_i(z)|\ge\tfrac12|z-e^{i\theta_i}|.
+\end{equation}
+If $|\zeta_i|\le1$, then $|z-e^{i\theta_i}|\le|z-\zeta_i|+(1-|\zeta_i|)\le2|z-\zeta_i|$. If $\varrho=|\zeta_i|>1$, then $|P_i(z)|=|z/\varrho-e^{i\theta_i}|\ge1-1/\varrho$, and $|z-e^{i\theta_i}|\le(1-1/\varrho)+|z/\varrho-e^{i\theta_i}|\le2|P_i(z)|$. This proves \eqref{eq:Pi}.
+
+By H\"older's inequality with $d$ factors, \eqref{eq:Pi} and rotation invariance,
+\[
+\int_\T\prod_{i=1}^d|P_i|^{-\beta}\,d\mu\le\prod_{i=1}^d\Bigl(\int_\T|P_i|^{-d\beta}\,d\mu\Bigr)^{1/d}\le2^{d\beta}\int_\T|z-1|^{-d\beta}\,d\mu\le2^{d\beta}\Bigl(\int_\T|z-1|^{-1/2}\,d\mu\Bigr)^{2d\beta}.
+\]
+The last step is Jensen's inequality, because $d\beta\le\frac12$. Since $|e^{i\theta}-1|\ge2|\theta|/\pi$ for $|\theta|\le\pi$, the last integral is at most $\frac1\pi\int_0^\pi(2\theta/\pi)^{-1/2}\,d\theta=\sqrt2$. So
+\[
+\int_\T|P|^{-\beta}\,d\mu\le B^{-\beta}\,2^{2d\beta}\le\bigl(2^{-d}\|P\|_2\bigr)^{-\beta}\,2^{2d\beta}=2^{3d\beta}\,\|P\|_2^{-\beta}\le2^{3/2}\,\|P\|_2^{-\beta}. \qedhere
+\]
+\end{proof}
+
+\begin{lemma}[several variables]\label{lem:several}
+Let $k\ge0$ and let $g\not\equiv0$ be a polynomial on $\T^k$ with exponents in $\{0,\dots,n-1\}^k$. Then $\EE|g|^{-\beta}\le3^k\|g\|_2^{-\beta}$.
+\end{lemma}
+
+\begin{proof}
+We use induction on $k$. For $k=0$ there is nothing to prove. Let $k\ge1$ and write $g=\sum_{a=0}^{n-1}z_k^aA_a(z_1,\dots,z_{k-1})$. Let $\sigma_a=\|A_a\|_2$ and $\sigma^2=\sum_a\sigma_a^2=\|g\|_2^2$. For almost every $(z_1,\dots,z_{k-1})$ not all numbers $A_a$ vanish, and by Lemma~\ref{lem:one} the integral of $|g|^{-\beta}$ over $z_k$ is at most $3\bigl(\sum_a|A_a|^2\bigr)^{-\beta/2}$. The function $t\mapsto t^{-\beta/2}$ is convex on $(0,\infty)$. So Jensen's inequality with the weights $\sigma_a^2/\sigma^2$, where only the indices $a$ with $\sigma_a>0$ are used, gives
+\[
+\Bigl(\sum_a|A_a|^2\Bigr)^{-\beta/2}=\sigma^{-\beta}\Bigl(\sum_a\frac{\sigma_a^2}{\sigma^2}\,\frac{|A_a|^2}{\sigma_a^2}\Bigr)^{-\beta/2}\le\sigma^{-\beta}\sum_a\frac{\sigma_a^2}{\sigma^2}\Bigl(\frac{|A_a|}{\sigma_a}\Bigr)^{-\beta}.
+\]
+By the induction hypothesis $\EE(|A_a|/\sigma_a)^{-\beta}\le3^{k-1}$. We integrate over $z_1,\dots,z_{k-1}$ and get $\EE|g|^{-\beta}\le3\cdot3^{k-1}\sigma^{-\beta}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Let $\lambda=\lambda_4(F)\ge1$. If $F$ has one element, then $|f|=1$. Let $F$ have at least two elements. Write
+\[
+|f|^2=\sum_{h\in\Z^r}w_hz^h,\qquad w_h=\sum_{m-m'=h}c_m\overline{c_{m'}} .
+\]
+Then $w_0=\|f\|_2^2=1$ and $\sum_h|w_h|^2=\|f\|_4^4\le\lambda^4$. If $h\ne0$ and $w_h\ne0$, then $h=m-m'$ with distinct $m,m'\in F$, so the set $\supp h=\{j:h_j\ne0\}$ has at least $\kappa r$ elements.
+
+\emph{Averaging over a set of variables.} For $J\subset\{1,\dots,r\}$ write $z=(z_J,z_{J^c})$, and let $V_J(z_{J^c})$ be the mean of $|f|^2$ over $z_J\in\T^J$. For fixed $z_{J^c}$ the function $f$ is a polynomial in $z_J$ with exponents in $\{0,\dots,n-1\}^J$, and its norm in $L^2(\T^J)$ is $V_J(z_{J^c})^{1/2}$. Let $V_J(z_{J^c})>\frac14$. By Chebyshev's inequality and Lemma~\ref{lem:several} the conditional probability of $|f|\le\eps$ satisfies
+\begin{equation}\label{eq:cond}
+\PP_{z_J}(|f|\le\eps)\le\eps^\beta\,\EE_{z_J}|f|^{-\beta}\le3^{|J|}\,\eps^\beta\,V_J^{-\beta/2}\le2\cdot3^{|J|}\,\eps^\beta .
+\end{equation}
+Integration over $z_J$ removes exactly the frequencies $h$ with $J\cap\supp h\ne\emptyset$. So
+\[
+V_J=1+\sum_{h\ne0,\ J\cap\supp h=\emptyset}w_hz^h,\qquad\Var V_J=\sum_{h\ne0,\ J\cap\supp h=\emptyset}|w_h|^2 .
+\]
+
+\emph{A random set of variables.} Let $0\le k\le r$ be an integer and let $J$ be a random subset of $\{1,\dots,r\}$, uniformly distributed on the subsets with $k$ elements. If $S\subset\{1,\dots,r\}$ has $\omega\ge\kappa r$ elements, then
+\[
+\PP(J\cap S=\emptyset)=\prod_{i=0}^{k-1}\frac{\max(r-\omega-i,0)}{r-i}\le\Bigl(1-\frac\omega r\Bigr)^k\le e^{-\kappa k}.
+\]
+So the mean of $\Var V_J$ over $J$ is at most $e^{-\kappa k}\sum_h|w_h|^2\le e^{-\kappa k}\lambda^4$, and there is a set $J$ with $k$ elements such that $\Var V_J\le e^{-\kappa k}\lambda^4$. For this $J$, $\PP(V_J\le\frac14)\le\PP(|V_J-1|\ge\frac34)\le\frac{16}9e^{-\kappa k}\lambda^4$. Together with \eqref{eq:cond} we get
+\begin{equation}\label{eq:twoterms}
+\PP(|f|\le\eps)\le2\lambda^4e^{-\kappa k}+2\cdot3^k\eps^\beta\qquad\text{for every integer }0\le k\le r .
+\end{equation}
+
+\emph{The choice of $k$.} Let $k_0=\frac{\beta}{2\log3}\log\frac1\eps$, so that $3^{k_0}=\eps^{-\beta/2}$. Note that $\gamma=\frac{\kappa\beta}{2\log3}\le\frac\beta2$. If $k_0\le r$, we take $k=\lfloor k_0\rfloor$ in \eqref{eq:twoterms}. Then $3^k\eps^\beta\le\eps^{\beta/2}$ and $e^{-\kappa k}\le e\cdot e^{-\kappa k_0}=e\,\eps^\gamma$. If $k_0>r$, we use \eqref{eq:cond} with $J=\{1,\dots,r\}$. In this case $V_J=1$, and $\PP(|f|\le\eps)\le2\cdot3^r\eps^\beta\le2\eps^{\beta/2}$. In both cases
+\[
+\PP(|f|\le\eps)\le2e\,\lambda^4\eps^\gamma+2\eps^{\beta/2}\le(2e+2)\,\lambda^4\eps^\gamma\le8\lambda^4\eps^\gamma .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:Kp}]
+Let $\sigma=\frac{p-2}2$, $\lambda=\lambda_4(F)$ and $u_0=\gamma^{-1}\log(8\lambda^4)$. If $\|f\|_2=1$, then $\PP(|f|<e^{-u})\le\min(1,e^{-\gamma(u-u_0)})$ for $u\ge0$ by Theorem~\ref{thm:small}. Hence
+\[
+\EE\bigl(\log^+\tfrac1{|f|}\bigr)^\sigma=\int_0^\infty\sigma u^{\sigma-1}\PP(|f|<e^{-u})\,du\le u_0^\sigma+\int_{u_0}^\infty\sigma u^{\sigma-1}e^{-\gamma(u-u_0)}\,du\le C(\sigma,\gamma)(1+u_0)^\sigma .
+\]
+Since $\log(1+1/t)\le\log2+\log^+(1/t)$ for $t>0$, the claim follows.
+\end{proof}
+
+\section{Finite sets with large \texorpdfstring{$\lambda_q$}{lambda q}}\label{s:finite}
+
+\begin{lemma}\label{lem:box}
+Let $n\ge2$, $r\ge1$, $q>2$, and let $\emptyset\ne F\subset\{0,\dots,n-1\}^r$. Put $f_F(z)=\sum_{m\in F}z^m$. Then
+\[
+\|f_F\|_q\ge|F|\,(q\,n^{1/q})^{-r},\qquad\text{and hence}\qquad\lambda_q(F)\ge|F|^{1/2}\,(q\,n^{1/q})^{-r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q'=q/(q-1)$ and $D_n(z)=\sum_{a=0}^{n-1}z^a$. For $|\theta|\le\pi$ we have $|D_n(e^{i\theta})|\le\min(n,\pi/|\theta|)$. So
+\[
+\int_\T|D_n|^{q'}\,d\mu\le\frac1\pi\Bigl(\int_0^{\pi/n}n^{q'}\,d\theta+\int_{\pi/n}^\infty\Bigl(\frac\pi\theta\Bigr)^{q'}d\theta\Bigr)=n^{q'-1}\Bigl(1+\frac1{q'-1}\Bigr)=q\,n^{q'-1},
+\]
+and $\|D_n\|_{q'}\le q^{1/q'}n^{1/q}\le q\,n^{1/q}$. All coefficients of $\Phi(z)=\prod_{j=1}^rD_n(z_j)$ at the frequencies in $\{0,\dots,n-1\}^r$ are equal to $1$. By H\"older's inequality
+\[
+|F|=\EE\bigl(f_F\overline\Phi\bigr)\le\|f_F\|_q\,\|\Phi\|_{q'}=\|f_F\|_q\,\|D_n\|_{q'}^r\le\|f_F\|_q\,(q\,n^{1/q})^r .
+\]
+The second claim follows, because $\|f_F\|_2=|F|^{1/2}$.
+\end{proof}
+
+\begin{lemma}\label{lem:sets}
+Let $q>4$ and $\kappa=\frac14-\frac1q$. Let $n$ be an odd prime with $n^{\kappa/2}\ge2^{3/2}q$. For every even integer $r\ge2$ there is a set $F_r\subset\{0,\dots,n-1\}^r$ with the following properties.
+\begin{enumerate}
+\item[(i)] If $m_1+m_2=m_3+m_4$ with $m_i\in F_r$, then $\{m_1,m_2\}=\{m_3,m_4\}$.
+\item[(ii)] Any two distinct points of $F_r$ have Hamming distance at least $\kappa r$.
+\item[(iii)] $\|f_{F_r}\|_q\ge2^r\,|F_r|^{1/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let $r=2l$ and let $\FF$ be the field with $n^l$ elements. We choose a basis of $\FF$ over $\FF_n=\Z/n\Z$ and identify $\FF$ with $\{0,\dots,n-1\}^l$ by means of the coordinates. Let $G=\{(x,x^2):x\in\FF\}\subset\{0,\dots,n-1\}^r$. If four points of $G$ satisfy $m_1+m_2=m_3+m_4$ in $\Z^r$, then the corresponding elements $x_1,\dots,x_4$ of $\FF$ satisfy $x_1+x_2=x_3+x_4$ and $x_1^2+x_2^2=x_3^2+x_4^2$. Hence $2x_1x_2=2x_3x_4$, and $x_1x_2=x_3x_4$ because $n$ is odd. So $\{x_1,x_2\}$ and $\{x_3,x_4\}$ are the sets of zeros of the same quadratic polynomial, and they coincide. This proves (i) for $G$ and for all its subsets.
+
+Let $F_r$ be a maximal subset of $G$ with the property (ii). By maximality, every point of $G$ has Hamming distance less than $\kappa r$ from some point of $F_r$. A given point has at most $\sum_{i<\kappa r}\binom ri(n-1)^i\le2^rn^{\kappa r}$ points of $\{0,\dots,n-1\}^r$ at distance less than $\kappa r$. Since $|G|=n^{r/2}$, we get $|F_r|\ge n^{r/2}(2n^\kappa)^{-r}$. By Lemma~\ref{lem:box}
+\[
+\frac{\|f_{F_r}\|_q}{|F_r|^{1/2}}\ge|F_r|^{1/2}\,(q\,n^{1/q})^{-r}\ge\bigl(n^{\frac14-\frac\kappa2-\frac1q}\,2^{-1/2}q^{-1}\bigr)^r=\bigl(n^{\kappa/2}\,2^{-1/2}q^{-1}\bigr)^r\ge2^r .\qedhere
+\]
+\end{proof}
+
+Let $F_r$ be as in Lemma~\ref{lem:sets} and let $f$ be a function of the form \eqref{eq:poly} with $F=F_r$. By (i), for every $N\in\Z^r$ at most one unordered pair $\{m,m'\}$ in $F_r$ satisfies $m+m'=N$. So
+\begin{equation}\label{eq:L4}
+\|f\|_4^4=\|f^2\|_2^2=\sum_m|c_m|^4+\sum_{\{m,m'\},\,m\ne m'}|2c_mc_{m'}|^2=2\Bigl(\sum_m|c_m|^2\Bigr)^2-\sum_m|c_m|^4\le2\|f\|_2^4 .
+\end{equation}
+Hence $\lambda_4(F_r)^4\le2$, and Theorem~\ref{thm:small} gives, for all even $r\ge2$,
+\begin{equation}\label{eq:uniform}
+\PP\bigl(|f|\le\eps\|f\|_2\bigr)\le16\,\eps^\gamma\quad(0<\eps\le1,\ \spec f\subset F_r,\ f\not\equiv0),\qquad\gamma=\frac\kappa{4(n-1)\log3}\in(0,1).
+\end{equation}
+We fix $n=n(q)$. Then $\gamma$ depends only on $q$ and not on $r$. So $K_p(F_r)$ is bounded in $r$ for every $p>2$ by Corollary~\ref{cor:Kp}, while $\lambda_q(F_r)\ge2^r$.
+
+\section{One set of integers}\label{s:glue}
+
+\subsection{The set \texorpdfstring{$\Lambda$}{Lambda}}\label{ss:set}
+Fix $q>4$ and let $\kappa$, $n$ and $\gamma$ be as in Section~\ref{s:finite}. For $j\ge1$ let $r_j=2j$ and $E_j=F_{r_j}\subset\{0,\dots,n-1\}^{r_j}$. Put $T_j=|E_1|+\dots+|E_j|$, $T_0=0$, and
+\begin{equation}\label{eq:delta}
+\delta_j=\tfrac12\exp\bigl(-(T_j+j)^2\bigr).
+\end{equation}
+The sequence $\delta_j$ decreases to $0$. We divide the positive integers into consecutive blocks. The $j$th block is $\{l_j,l_j+1,\dots,l_j+r_j\}$, where $l_1=1$ and $l_{j+1}=l_j+r_j+1$. We choose integers $q_l\ge2n$, $l=1,2,\dots$, one after another, and put $Q_1=1$, $Q_{l+1}=q_lQ_l$, and
+\begin{equation}\label{eq:Lambda}
+\Lambda^{(j)}=\Bigl\{Q_{l_j}+\sum_{i=1}^{r_j}h_iQ_{l_j+i}:\ h\in E_j\Bigr\},\qquad\Lambda=\bigcup_{j\ge1}\Lambda^{(j)}\subset\{1,2,\dots\}.
+\end{equation}
+The numbers $q_l$ are chosen so large that
+\begin{align}
+q_l&\ge2^{l+3}\pi n\,|E_j|^{1/2}\,\delta_j^{-1}&&\text{if $l$ belongs to the $j$th block},\label{eq:al}\\
+Q_{l_j}&\ge8\pi\,T_{j-1}^{1/2}\,N_{j-1}\,\delta_j^{-1}&&\text{if }j\ge2,\label{eq:be}
+\end{align}
+where $N_{j-1}$ is the largest element of $\Lambda^{(1)}\cup\dots\cup\Lambda^{(j-1)}$. This is possible: the sets $E_j$ and the numbers $T_j$, $\delta_j$ are fixed in advance, and $N_{j-1}$ depends only on the numbers $Q_l$ with $l<l_j$, so that \eqref{eq:be} is a lower bound for $q_{l_j-1}$.
+
+\emph{Digits.} Every $\lambda\in\Lambda$ is a sum $\sum_ld_lQ_l$ with digits $d_l\in\{0,\dots,n-1\}$: if $\lambda\in\Lambda^{(j)}$ corresponds to $h\in E_j$, then $d_{l_j}=1$, $(d_{l_j+1},\dots,d_{l_j+r_j})=h$, and all other digits are $0$. Since $q_l\ge2n$, a finite sum $\sum_ld_lQ_l$ with integers $0\le d_l\le2n-2$ determines the numbers $d_l$. In particular, different pairs $(j,h)$ give different elements of $\Lambda$. So every $f\in L^2(\T)$ with finite spectrum contained in $\Lambda$ can be written as a finite sum
+\begin{equation}\label{eq:rep}
+f(x)=\sum_jw_jf_j(y^{(j)}),\qquad w_j=z_{l_j},\quad y^{(j)}=(z_{l_j+1},\dots,z_{l_j+r_j}),\quad z_l=e^{iQ_lx},
+\end{equation}
+where $f_j$ is a polynomial on $\T^{r_j}$ with $\spec f_j\subset E_j$, and $\|f\|_2^2=\sum_j\|f_j\|_2^2$.
+
+\subsection{Coupling with independent variables}\label{ss:coupling}
+Let $\theta_1,\theta_2,\dots,U_0,U_1,\dots$ be independent random variables, where $\theta_l$ is uniformly distributed on $\{0,1,\dots,q_l-1\}$ and $U_l$ on $[0,1]$. Put
+\[
+x=2\pi\sum_{l\ge1}\frac{\theta_l}{Q_{l+1}} .
+\]
+The numbers $\theta_l$ are the digits of $x/2\pi$ in the number system with the bases $q_1,q_2,\dots$. So $x$ is uniformly distributed on $[0,2\pi]$, and we regard it as a random point of $\T$ with distribution $\mu$. Fix $j\ge1$ and put
+\[
+\hat x=2\pi\Bigl(\sum_{l<l_j}\frac{\theta_l}{Q_{l+1}}+\frac{U_0}{Q_{l_j}}\Bigr),\qquad\hat z_l=\exp\Bigl(2\pi i\,\frac{\theta_l+U_l}{q_l}\Bigr)\quad(l\ge l_j).
+\]
+
+\begin{lemma}\label{lem:coupling}
+The variable $\hat x$ is uniformly distributed on $[0,2\pi]$, every $\hat z_l$ is uniformly distributed on the unit circle, and $\hat x,\hat z_{l_j},\hat z_{l_j+1},\dots$ are independent. Moreover,
+\[
+|x-\hat x|\le\frac{2\pi}{Q_{l_j}},\qquad|e^{iQ_lx}-\hat z_l|\le\frac{2\pi}{q_l}\quad(l\ge l_j).
+\]
+\end{lemma}
+
+\begin{proof}
+The variables $\hat x,\hat z_{l_j},\hat z_{l_j+1},\dots$ are functions of disjoint groups of the independent variables $\theta_l,U_l$, so they are independent. The variable $(\theta_l+U_l)/q_l$ is uniformly distributed on $[0,1]$. The sum $\sum_{l<l_j}\theta_l/Q_{l+1}$ is uniformly distributed on the set $\{k/Q_{l_j}:0\le k<Q_{l_j}\}$. So $\hat x/2\pi$ is uniformly distributed on $[0,1]$. For $m\ge1$
+\[
+0\le\sum_{l\ge m}\frac{\theta_l}{Q_{l+1}}\le\sum_{l\ge m}\frac{q_l-1}{Q_{l+1}}=\sum_{l\ge m}\Bigl(\frac1{Q_l}-\frac1{Q_{l+1}}\Bigr)=\frac1{Q_m}.
+\]
+With $m=l_j$ we get $|x-\hat x|\le2\pi/Q_{l_j}$. Let $l\ge l_j$. The numbers $Q_l/Q_{k+1}$, $k<l$, are integers. So $Q_lx/2\pi$ is congruent modulo $1$ to
+\[
+\sum_{k\ge l}\theta_k\frac{Q_l}{Q_{k+1}}=\frac{\theta_l+t_l}{q_l},\qquad t_l=Q_{l+1}\sum_{k>l}\frac{\theta_k}{Q_{k+1}}\in[0,1].
+\]
+Hence $|e^{iQ_lx}-\hat z_l|\le2\pi|t_l-U_l|/q_l\le2\pi/q_l$.
+\end{proof}
+
+\begin{lemma}\label{lem:compare}
+Let $f$ be as in \eqref{eq:rep} with $\|f\|_2\le1$, and let $j\ge1$. Let $f_<(x)=\sum_{i<j}w_if_i(y^{(i)})$ as a function of $x\in\T$, and let $f_\ge(z)=\sum_{i\ge j}w_if_i(y^{(i)})$ as a function of the variables $z_l$, $l\ge l_j$, on the unit circle. Then
+\[
+|f(x)-f_<(\hat x)-f_\ge(\hat z)|\le\delta_j
+\]
+for all values of the random variables.
+\end{lemma}
+
+\begin{proof}
+We have $f(x)=f_<(x)+f_\ge((e^{iQ_lx})_{l\ge l_j})$. The function $f_<$ is a trigonometric polynomial with at most $T_{j-1}$ terms, frequencies in $[1,N_{j-1}]$, and coefficients $c_\nu$ with $\sum|c_\nu|^2\le1$. So, by Lemma~\ref{lem:coupling} and \eqref{eq:be},
+\[
+|f_<(x)-f_<(\hat x)|\le\sum_\nu|c_\nu|\,\nu\,|x-\hat x|\le T_{j-1}^{1/2}\,N_{j-1}\,\frac{2\pi}{Q_{l_j}}\le\frac{\delta_j}4 ;
+\]
+for $j=1$ the left side is $0$. A monomial of $w_if_i(y^{(i)})$ is a product of powers of the variables $z_l$ with $l$ in the $i$th block, with exponents at most $n-1$. Since $|e^{iQ_lx}|=|\hat z_l|=1$, it changes by at most $\sum_l(n-1)2\pi/q_l$ if $e^{iQ_lx}$ is replaced by $\hat z_l$, where $l$ runs over the $i$th block. The sum of the absolute values of the coefficients of $f_i$ is at most $|E_i|^{1/2}\|f_i\|_2\le|E_i|^{1/2}$. By \eqref{eq:al} and $\delta_i\le\delta_j$,
+\[
+\bigl|f_\ge((e^{iQ_lx})_l)-f_\ge(\hat z)\bigr|\le\sum_{i\ge j}\ \sum_{l\in\text{block }i}\frac{2\pi n|E_i|^{1/2}}{q_l}\le\sum_{l\ge1}2^{-l-2}\,\delta_j\le\frac{\delta_j}4 .\qedhere
+\]
+\end{proof}
+
+\subsection{Sums of independent blocks}\label{ss:sums}
+
+\begin{lemma}\label{lem:sum}
+Let $A\ge1$ and $0<\gamma\le1$. There is a constant $C=C(A,\gamma)$ with the following property. Let $\zeta_1,\dots,\zeta_N$ be uniformly distributed on the unit circle, let $Y_1,\dots,Y_N$ be complex random variables, and let all these variables be independent. Let $a_k>0$, $\sum_ka_k^2=1$, and
+\begin{equation}\label{eq:hyp}
+\PP(|Y_k|\le\eps a_k)\le A\,\eps^\gamma\qquad(0<\eps\le1,\ 1\le k\le N).
+\end{equation}
+Then $\PP\bigl(|\omega+\sum_k\zeta_kY_k|\le\eps\bigr)\le C\,\eps^{\gamma/4}$ for all $\omega\in\C$ and $0<\eps\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $a=\max_ka_k=a_{k_0}$.
+
+\emph{Case $a\ge\eps^{1/2}$.} We fix all variables except $\zeta_{k_0}$. For $y\ne0$ and $v\in\C$ the set $\{|\zeta|=1:|\zeta y+v|\le\eps\}$ is the intersection of the unit circle with a disc of radius $\varrho=\eps/|y|$. Its normalized measure is at most $\varrho$. This is trivial if $\varrho\ge1$. If $\varrho<1$, the set is empty or an arc of length $\vartheta\le\pi$; its chord $2\sin(\vartheta/2)$ is at most $2\varrho$, so $\vartheta\le\pi\varrho$. If $|Y_{k_0}|>\eps^{1/4}a$, then $\eps/|Y_{k_0}|\le\eps^{1/4}$. By \eqref{eq:hyp} the event $|Y_{k_0}|\le\eps^{1/4}a$ has probability at most $A\eps^{\gamma/4}$. So the probability in question is at most $\eps^{1/4}+A\eps^{\gamma/4}\le(A+1)\eps^{\gamma/4}$.
+
+\emph{Case $a<\eps^{1/2}$.} For $\xi\in\C$ let $\phi_k(\xi)=\EE\exp(i\re(\zeta_kY_k\bar\xi))=\EE J_0(|\xi||Y_k|)$, where
+\[
+J_0(t)=\frac1{2\pi}\int_0^{2\pi}\cos(t\cos\theta)\,d\theta .
+\]
+There is an absolute constant $c_0\in(0,1)$ such that $|J_0(t)|\le1-c_0\min(1,t^2)$ for all $t\ge0$. Indeed, the function $(1-|J_0(t)|)/\min(1,t^2)$ is continuous and positive on $(0,\infty)$, since $|\cos(t\cos\theta)|$ is not identically $1$ for $t>0$; it tends to $\frac14$ as $t\to0$, and to $1$ as $t\to\infty$ by the Riemann--Lebesgue lemma. Choose $\varkappa\in(0,1)$ with $A\varkappa^\gamma\le\frac12$; then $\PP(|Y_k|>\varkappa a_k)\ge\frac12$. So, with $c_1=\frac12c_0\varkappa^2$,
+\[
+|\phi_k(\xi)|\le1-c_0\,\EE\min(1,|\xi|^2|Y_k|^2)\le1-c_1\min(1,|\xi|^2a_k^2)\le\exp\bigl(-c_1a_k^2\min(a^{-2},|\xi|^2)\bigr),
+\]
+because $a_k\le a$. Since $\sum_ka_k^2=1$ and $a^{-2}>\eps^{-1}$, the product $\phi$ of the functions $\phi_k$ satisfies
+\[
+|\phi(\xi)|\le\exp\bigl(-c_1\min(a^{-2},|\xi|^2)\bigr)\le e^{-c_1|\xi|^2}+e^{-c_1/\eps}.
+\]
+For $v\in\C$ we have
+\[
+\one_{\{|v|\le\eps\}}\le\sqrt e\,e^{-|v|^2/(2\eps^2)}=\sqrt e\,\frac{\eps^2}{2\pi}\int_\C e^{-\eps^2|\xi|^2/2}\,e^{i\re(v\bar\xi)}\,d^2\xi ,
+\]
+where $d^2\xi$ is the area measure. We put $v=\omega+\sum_k\zeta_kY_k$ and take expectations:
+\[
+\PP(|v|\le\eps)\le\sqrt e\,\frac{\eps^2}{2\pi}\int_\C e^{-\eps^2|\xi|^2/2}\,|\phi(\xi)|\,d^2\xi\le\sqrt e\Bigl(\frac{\eps^2}{2c_1}+e^{-c_1/\eps}\Bigr)\le C\,\eps^{\gamma/4}.\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:kis}}\label{s:kis}
+
+Let $\Lambda$ be the set \eqref{eq:Lambda}.
+
+\subsection{Proof of \textup{(b)}}
+Let $\lambda_1+\lambda_2=\lambda_3+\lambda_4$ with $\lambda_i\in\Lambda$. The digits of the $\lambda_i$ are at most $n-1$, so the sums of the digits on both sides are at most $2n-2$, and the digit sequences satisfy $d(\lambda_1)+d(\lambda_2)=d(\lambda_3)+d(\lambda_4)$. The digits at the places $l_1,l_2,\dots$ show that the blocks to which $\lambda_1,\lambda_2$ belong are, up to order, the blocks to which $\lambda_3,\lambda_4$ belong. If $\lambda_1$ and $\lambda_2$ belong to different blocks, then the digits in each of these two blocks give $\{\lambda_1,\lambda_2\}=\{\lambda_3,\lambda_4\}$. If all four numbers belong to the $j$th block, then the digits give $h_1+h_2=h_3+h_4$ for the corresponding elements of $E_j$, and Lemma~\ref{lem:sets}(i) shows that $\{\lambda_1,\lambda_2\}=\{\lambda_3,\lambda_4\}$. So $\Lambda$ is a $B_2$-set, and $R(\Lambda)=1$. The inequality $\|f\|_4\le2^{1/4}\|f\|_2$ is proved as in \eqref{eq:L4} if $f$ has finite spectrum; the general case follows by means of the Fej\'er means and Fatou's lemma.\qed
+
+\subsection{Proof of \textup{(c)}}
+Let $f=|E_j|^{-1/2}\sum_{\lambda\in\Lambda^{(j)}}e^{i\lambda x}$. Then $\|f\|_2=1$ and $f_<=0$ in Lemma~\ref{lem:compare}. By Lemmas~\ref{lem:coupling}, \ref{lem:compare} and~\ref{lem:sets}(iii)
+\[
+\|f\|_{L^q(\mu)}\ge|E_j|^{-1/2}\,\|f_{E_j}\|_{L^q(\T^{r_j})}-\delta_j\ge2^{2j}-\tfrac12 .
+\]
+This tends to infinity as $j\to\infty$. So $\Lambda$ is not a $\Lambda(q)$-set.\qed
+
+\subsection{Proof of \textup{(a)}}\label{ss:a}
+We use the following form of Tur\'an's lemma, which is due to Nazarov.
+
+\begin{quoted}[Nazarov {\cite[Theorem~1.4]{N93}}]\label{thm:turan}
+Let $P(x)=\sum_{k=1}^Nc_ke^{i\nu_kx}$ with distinct integers $\nu_1,\dots,\nu_N$, and let $E\subset\T$ be a measurable set with $\mu(E)>0$. Then
+\[
+\sum_{k=1}^N|c_k|\le\Bigl(\frac{14}{\mu(E)}\Bigr)^{N-1}\sup_E|P| .
+\]
+\end{quoted}
+
+\emph{Finite spectrum.} Let first $f$ have finite spectrum, $\|f\|_2=1$. For $u<8$ the bound \eqref{eq:sqrt} holds if $C$ is large enough. Let $u\ge8$. Let $j\ge1$ be the smallest integer with $\delta_j\le e^{-u}$. We write $f$ as in \eqref{eq:rep} and split it into $f_<$ and $f_\ge$ as in Lemma~\ref{lem:compare}. Put $\sigma^2=\sum_{i\ge j}\|f_i\|_2^2$. This is the square of the $L^2$-norm of $f_\ge$, both as a function on $\T$ and as a function of independent variables. Correspondingly $\|f_<\|_2^2=1-\sigma^2$.
+
+\emph{Case I: $\sigma\ge e^{-u/2}$.} By Lemma~\ref{lem:compare}, $|f(x)|\le e^{-u}$ implies $|f_<(\hat x)+f_\ge(\hat z)|\le e^{-u}+\delta_j\le2e^{-u}$. Since $\hat x$ and $\hat z$ are independent,
+\[
+\mu\{|f|\le e^{-u}\}\le\sup_{\omega\in\C}\PP\bigl(|\omega+f_\ge(\hat z)|\le2e^{-u}\bigr).
+\]
+We have $f_\ge(\hat z)=\sum_{i\ge j}\hat w_if_i(\hat y^{(i)})$ with independent uniformly distributed variables. We apply Lemma~\ref{lem:sum} to $\sigma^{-1}f_\ge(\hat z)$ with the variables $\zeta_i=\hat w_i$, $Y_i=\sigma^{-1}f_i(\hat y^{(i)})$ and the numbers $a_i=\sigma^{-1}\|f_i\|_2$, where $i\ge j$ runs over the finitely many indices with $f_i\not\equiv0$. The hypothesis \eqref{eq:hyp} with $A=16$ is \eqref{eq:uniform}. As $2e^{-u}\le e^{-u/2}\le\sigma$, we get
+\[
+\mu\{|f|\le e^{-u}\}\le C\Bigl(\frac{2e^{-u}}\sigma\Bigr)^{\gamma/4}\le2C\,e^{-\gamma u/8}.
+\]
+
+\emph{Case II: $\sigma<e^{-u/2}$.} Then $j\ge2$, since for $j=1$ we have $\sigma=1$. By the choice of $j$, $\delta_{j-1}>e^{-u}$, that is, $(T_{j-1}+j-1)^2<u-\log2$. So the number $N$ of terms of $f_<$ satisfies $N\le T_{j-1}<\sqrt u$. Moreover, $\|f_<\|_2^2=1-\sigma^2\ge\frac12$. By Chebyshev's inequality
+\[
+\mu\{|f-f_<|\ge e^{-u/4}\}\le\sigma^2e^{u/2}\le e^{-u/2}.
+\]
+Outside this set $|f|\le e^{-u}$ implies $|f_<|\le e^{-u}+e^{-u/4}\le2e^{-u/4}$. Let $E=\{|f_<|\le2e^{-u/4}\}$ and suppose that $\mu(E)>0$. By Theorem~\ref{thm:turan}
+\[
+2^{-1/2}\le\|f_<\|_2\le\Bigl(\frac{14}{\mu(E)}\Bigr)^{N-1}\,2e^{-u/4}.
+\]
+For $N=1$ this is false, because $2e^{-u/4}\le2e^{-2}<2^{-1/2}$. For $N\ge2$ put $t=2^{3/2}e^{-u/4}\le2^{3/2}e^{-2}<1$. Since $N-1<\sqrt u$,
+\[
+\mu(E)\le14\,t^{1/(N-1)}\le14\,t^{1/\sqrt u}\le14\cdot2^{\frac3{2\sqrt8}}\,e^{-\sqrt u/4}\le21\,e^{-\sqrt u/4}.
+\]
+So $\mu\{|f|\le e^{-u}\}\le e^{-u/2}+21e^{-\sqrt u/4}$.
+
+In both cases $\mu\{|f|\le e^{-u}\}\le Ce^{-c\sqrt u}$ with constants $C,c>0$ that depend only on $q$.
+
+\emph{General $f$.} Let $f\in L^2(\T)$, $\spec f\subset\Lambda$, $\|f\|_2=1$, and let $S_kf=\sum_{\lambda\in\Lambda^{(1)}\cup\dots\cup\Lambda^{(k)}}\hat f(\lambda)e^{i\lambda x}$. Then $S_kf\to f$ in $L^2(\T)$. For large $k$ we have $\|S_kf\|_2\ge\frac12$, and
+\[
+\mu\{|f|\le e^{-u}\}\le\mu\{|S_kf|\le2e^{-u}\}+\mu\{|f-S_kf|\ge e^{-u}\}\le\mu\Bigl\{\frac{|S_kf|}{\|S_kf\|_2}\le4e^{-u}\Bigr\}+e^{2u}\,\|f-S_kf\|_2^2 .
+\]
+We let $k\to\infty$ and obtain $\mu\{|f|\le e^{-u}\}\le Ce^{-c\sqrt{u-\log4}}\le C'e^{-c\sqrt u}$ for $u\ge\log4$. For $u<\log4$ the bound is trivial if $C'$ is large. This proves \eqref{eq:sqrt}.
+
+\emph{The numbers $K_p(\Lambda)$.} Let $p>2$ and $\sigma=\frac{p-2}2$. By \eqref{eq:sqrt},
+\[
+\int_\T\bigl(\log^+\tfrac1{|f|}\bigr)^\sigma d\mu=\int_0^\infty\sigma u^{\sigma-1}\mu\{|f|<e^{-u}\}\,du\le\int_0^\infty\sigma u^{\sigma-1}Ce^{-c\sqrt u}\,du<\infty,
+\]
+uniformly in $f$, and $\log(1+1/|f|)\le\log2+\log^+(1/|f|)$. So $K_p(\Lambda)<\infty$. This completes the proof of Theorem~\ref{thm:kis}.\qed
+
+\begin{remark}\label{rem:rate}
+The rate in \eqref{eq:sqrt} can be improved, but not to a power of $e^{-u}$. For comparison, if $\Lambda$ has Hadamard gaps, then $C(E,\Lambda)\le\exp\{B\log^{10}(2/\mu(E))\}$ with $B=B(\Lambda)$ by \cite{N95}, and this gives \eqref{eq:sqrt} with $u^{1/10}$ in place of $\sqrt u$.
+
+(1) Let $\psi$ be an increasing concave function on $[0,\infty)$ with $\psi(0)=0$ and $\psi(u)/u\to0$ as $u\to\infty$. Then there is a set $\Lambda$ with the properties (b) and (c) such that $\mu\{|f|\le e^{-u}\}\le Ce^{-\psi(u)}$ for all $u\ge0$ and all $f$ as in \eqref{eq:sqrt}, where $C$ depends on $q$ and $\psi$. For this we replace \eqref{eq:delta} by $\delta_j=\frac12e^{-u_j}$ with an increasing sequence $u_j\ge j$ such that $4T_j\psi(u)\le u$ for all $u\ge u_j$. Such a sequence exists, because the numbers $T_j$ do not depend on the $\delta_j$. Section~\ref{s:glue} and the proofs of (b) and (c) use only that $\delta_j\le\frac12$ and that $\delta_j$ decreases to $0$. In the proof of (a) let again $u\ge8$. Case~I does not change. In Case~II we have $\delta_{j-1}>e^{-u}$, so $u>u_{j-1}$ and $N\le T_{j-1}\le u/(4\psi(u))$. The case $N=1$ is excluded as before. For $N\ge2$ we get $\mu(E)\le14\,t^{1/(N-1)}\le14\,t^{4\psi(u)/u}=14\cdot2^{6\psi(u)/u}e^{-\psi(u)}$, and $\psi(u)/u\le\psi(8)/8$, because $\psi$ is concave and $\psi(0)=0$. The other terms are at most $Ce^{-\gamma u/8}$ and $e^{-u/2}$. They are not larger than $Ce^{-\psi(u)}$, because $\psi(u)/u\to0$. For $u<8$ we take $C\ge e^{\psi(8)}$. In the step from finite to arbitrary spectrum one uses that $\psi(u)-\psi(u-\log4)\le\psi(\log4)$ for $u\ge\log4$.
+
+(2) If $\Lambda$ is infinite, there are no constants $C,c>0$ such that $\mu\{|f|\le e^{-u}\}\le Ce^{-cu}$ for all $u\ge0$ and all $f$ as in \eqref{eq:sqrt}. Indeed, let $m$ be an integer with $cm>1$ and choose $m+1$ elements of $\Lambda$. There is a function $f$ with $\|f\|_2=1$ whose spectrum lies in this set of $m+1$ elements and which has a zero of order at least $m$ at $0$. Then $|f(x)|\le C_f|x|^m$, and $\mu\{|f|\le e^{-u}\}\ge c_fe^{-u/m}$ for all large $u$, where $1/m<c$.
+\end{remark}
+
+\section{Remarks}\label{s:remarks}
+
+\subsection{Progressions and boxes}\label{ss:prog}
+By Rudin's theorem \cite[Theorem~3.5]{Rud}, a $\Lambda(p)$-set $\Lambda$, $p>2$, contains at most $4\lambda_p(\Lambda)^2N^{2/p}$ elements of every arithmetic progression with $N$ terms. The condition (c)$_p$ has the same consequence, up to the constant. This is known in substance, since (c)$_p$ implies condition (c) of Mandelbrojt's theorem with $\alpha=2/p$, up to constants. Here is a direct proof. Let $P$ be a progression with $N$ terms and let $m=\#(\Lambda\cap P)\ge2$. If $f$ is replaced by $e^{iax}f(dx)$ with integers $a$ and $d\ne0$, the distribution of $|f|$ does not change. So we may assume that $P=\{0,\dots,N-1\}$. There is a function $f$ with $\spec f\subset\Lambda\cap P$ and $\|f\|_2=1$ which has a zero of order at least $m-1$ at $0$, and $\|f\|_A\le\sqrt m$. By Lemma~\ref{lem:zero}, $|f(x)|\le\sqrt m\,e^{-(m-1)}$ for $|x|\le\frac{m-1}{e^2N}$. Hence $K_p(\Lambda)\ge c_p(m-1)^{(p-2)/2}\cdot\frac{m-1}N$, and
+\begin{equation}\label{eq:prog}
+\#(\Lambda\cap P)\le C_p\,\bigl(K_p(\Lambda)\,N\bigr)^{2/p}.
+\end{equation}
+For $\#(\Lambda\cap P)\le1$ this is trivial, because $K_p(\Lambda)\ge(\log2)^{(p-2)/2}$ if $\Lambda\ne\emptyset$.
+The $B_2$-set of Rudin \cite[Theorem~4.8]{Rud} contains, for infinitely many $N$, at least $cN^{1/2}$ elements of some progression with $N$ terms. This is the reason why it is not a $\Lambda(q)$-set for any $q>4$. By \eqref{eq:prog} it violates (c)$_p$ for every $p>4$.
+
+The set $\Lambda$ of Theorem~\ref{thm:kis} satisfies $\#(\Lambda\cap P)\le C_\eta|P|^\eta$ for all $\eta>0$ and all progressions $P$, by \eqref{eq:prog} for large $p$. It is not a $\Lambda(q)$-set because it contains too many elements of the boxes $\{Q_{l_j}+\sum_ih_iQ_{l_j+i}:0\le h_i<n\}$, whose dimension $r_j$ tends to infinity. So the integrability of all powers of the logarithm does not control the intersections of $\Lambda$ with such multidimensional progressions, whereas the $\Lambda(q)$ property does, by Lemma~\ref{lem:box}. Parallelepipeds $\{b+\sum_{i\le k}\epsilon_id_i:\epsilon_i\in\{0,1\}\}$ with $2^k$ elements cannot be used to detect this: a $\Lambda(p)$-set, $p>2$, contains no such sets of arbitrarily large dimension $k$, by theorems of Mikheev \cite{Mik,Mih} and Hare \cite[Theorem~1.2]{Hare} (which hold for all $p>0$ with the usual definition), and our set is a $\Lambda(4)$-set.
+
+\subsection{Exponents \texorpdfstring{$2<q\le4$}{2<q<=4}}\label{ss:lowq}
+\emph{The $\Lambda(2)$-set problem.} A set $\Lambda$ is a $\Lambda(2)$-set if $\|f\|_2\le C\|f\|_1$ for all trigonometric polynomials $f$ with $\spec f\subset\Lambda$. If (c)$_p$ holds for some $p>2$, then $\Lambda$ is a $\Lambda(2)$-set. Indeed, by Chebyshev's inequality there is $t>0$, depending only on $p$ and $K_p(\Lambda)$, such that $\mu\{|f|\ge t\|f\|_2\}\ge\frac12$ for all $f$ with $\spec f\subset\Lambda$, and then $\|f\|_1\ge\frac t2\|f\|_2$. It is an open problem whether every $\Lambda(2)$-set is a $\Lambda(q)$-set for some $q>2$; see \cite{Ast}. So a set that satisfies (c)$_p$ for some $p>2$ and is not a $\Lambda(q)$-set for any $q>2$ would solve this problem in the negative.
+
+\emph{What is missing.} The hypothesis on $\lambda_4(F)$ in Theorem~\ref{thm:small} is used only for the estimate of $\Var V_J$ by Parseval's identity. Let $q_0\in(2,4)$ and suppose that the following is true: for all $n\ge2$, $0<\kappa\le1$ and $\lambda<\infty$ there are $A,\gamma>0$ such that
+\begin{equation}\label{eq:ML}
+\PP(|f|\le\eps)\le A\,\eps^\gamma\qquad(0<\eps\le1)
+\end{equation}
+for all $r\ge1$, all $F\subset\{0,\dots,n-1\}^r$ with pairwise Hamming distances at least $\kappa r$ and $\lambda_{q_0}(F)\le\lambda$, and all $f$ with $\spec f\subset F$, $\|f\|_2=1$. Then for every $q>q_0$ there is a set of positive integers that satisfies (c)$_p$ for all $p>2$ and is not a $\Lambda(q)$-set. To see this, apply Bourgain's theorem \cite[Theorem~1]{Bou} to the $n^r$ characters $z^m$, $m\in\{0,\dots,n-1\}^r$. It gives a subset $G$ of $\{0,\dots,n-1\}^r$ with $|G|\ge n^{2r/q_0}$ and $\lambda_{q_0}(G)\le C(q_0)$. As in the proof of Lemma~\ref{lem:sets}, $G$ contains a set $F$ with pairwise Hamming distances at least $\kappa r$ and $|F|\ge|G|(2n^\kappa)^{-r}$. By Lemma~\ref{lem:box}
+\[
+\lambda_q(F)\ge\bigl(n^{\frac1{q_0}-\frac\kappa2-\frac1q}\,2^{-1/2}q^{-1}\bigr)^r .
+\]
+We fix $\kappa$ so small that the exponent of $n$ is positive, and then $n$ so large that the right side is at least $2^r$. With these sets in place of the sets $F_r$ the construction in Section~\ref{s:glue} and the proofs of (a) and (c) in Section~\ref{s:kis} remain valid, because they use only \eqref{eq:ML} and the lower bound for $\|f_{E_j}\|_q$ from Lemma~\ref{lem:box}. We do not know whether \eqref{eq:ML} is true.
+
+\emph{A lower bound.} If (c)$_p\Rightarrow{}$(b)$_q$ is true for some $p>2$ and some $2<q\le4$, then $\lambda_q$ can still be exponentially large in a power of $K_p$. Let $F=\{0,1\}^d$. The function $\prod_{j=1}^d(1+z_j)$ shows that $\lambda_q(F)\ge(\|1+z\|_q/\sqrt2)^d$, and $\|1+z\|_q>\|1+z\|_2=\sqrt2$. By Lemma~\ref{lem:several} with $n=2$, $\PP(|f|\le e^{-u})\le3^de^{-u/2}$ if $\spec f\subset F$ and $\|f\|_2=1$. So $K_p(F)\le C_pd^{(p-2)/2}$, and $\lambda_q(F)\ge\exp\{c\,K_p(F)^{2/(p-2)}\}$ with $c=c(p,q)>0$. (One can replace $F$ by the finite set $\{\sum_jm_jN_j:m\in F\}\subset\Z$; if the integers $N_j$ grow fast enough, this changes $K_p$ and $\lambda_q$ as little as we wish. For $K_p$ one needs that the functions $\log^{(p-2)/2}(1+1/|f|)$ are uniformly integrable. This follows from Theorem~\ref{thm:turan}, because the bound there does not depend on the frequencies.)
+
+\subsection{Powers of the logarithm}
+In the situation of Theorem~\ref{thm:havin} with $s=2$, the estimate \eqref{eq:arc} gives no information on $\int_\T\log^\sigma(1+1/|f|)\,d\mu$ for $\sigma<1$, because $\sum_iM_i^\sigma\mu(J_i)<\infty$. On the arcs $J_i$ the function $f$ is as small as Mandelbrojt's theorem with $\alpha=\frac12$ allows, up to a constant factor in the exponent. If the exponent $2+\eps$ in \eqref{eq:naz} could be replaced by $\beta$, then $\log^\sigma(1+1/|f|)$ would be integrable for all $\sigma<1/\beta$. By \cite[Section~4.3]{N93} the exponent cannot be less than $1$, even for arcs $E$. So if \eqref{eq:naz} holds with $1+\eps$ in place of $2+\eps$ for every $\eps>0$, then the question in item~(1) of Section~\ref{ss:open} has a positive answer.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{99}
+
+\bibitem{Ast}
+S.~V.~Astashkin, \emph{$\Lambda(p)$-spaces}, J. Funct. Anal. \textbf{266} (2014), no.~8, 5174--5198.
+
+\bibitem{Bel}
+A.~S.~Belov, \emph{Quasianalyticity of the sum of a lacunary series}, Mat. Sb. (N.S.) \textbf{99(141)} (1976), no.~3, 433--467 (Russian); English transl., Math. USSR-Sb. \textbf{28} (1976), no.~3, 389--419.
+
+\bibitem{Bou}
+J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math. \textbf{162} (1989), 227--245.
+
+\bibitem{CW}
+A.~Carbery and J.~Wright, \emph{Distributional and $L^q$ norm inequalities for polynomials over convex bodies in $\R^n$}, Math. Res. Lett. \textbf{8} (2001), no.~3, 233--248.
+
+\bibitem{Dur}
+P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Pure and Applied Mathematics \textbf{38}, Academic Press, New York--London, 1970.
+
+\bibitem{ET}
+P.~Erd\H os and P.~Tur\'an, \emph{On a problem of Sidon in additive number theory, and on some related problems}, J. London Math. Soc. \textbf{16} (1941), no.~4, 212--215.
+
+\bibitem{Haj}
+D.~J.~Hajela, \emph{Construction techniques for some thin sets in duals of compact abelian groups}, Ann. Inst. Fourier (Grenoble) \textbf{36} (1986), no.~3, 137--166.
+
+\bibitem{HR}
+H.~Halberstam and K.~F.~Roth, \emph{Sequences}, 2nd ed., Springer-Verlag, New York--Berlin, 1983.
+
+\bibitem{Hare}
+K.~E.~Hare, \emph{Arithmetic properties of thin sets}, Pacific J. Math. \textbf{131} (1988), no.~1, 143--155.
+
+\bibitem{HJ}
+V.~Havin and B.~J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3) \textbf{28}, Springer-Verlag, Berlin, 1994.
+
+\bibitem{LL}
+B.~Levin and M.~Livshits, \emph{Quasi-analytic functions represented by Fourier series}, Mat. Sb. (N.S.) \textbf{9(51)} (1941), no.~3, 693--711 (Russian).
+
+\bibitem{Man}
+S.~Mandelbrojt, \emph{Quasianalytic Classes of Functions}, ONTI, Leningrad--Moscow, 1937 (Russian).
+
+\bibitem{MW}
+S.~Mandelbrojt and N.~Wiener, \emph{Sur les s\'eries de Fourier lacunaires. Th\'eor\`emes directs}, C. R. Acad. Sci. Paris \textbf{203} (1936), 34--36; \emph{S\'eries de Fourier lacunaires. Th\'eor\`emes inverses}, ibid., 233--234.
+
+\bibitem{Mik}
+I.~M.~Mikheev (Miheev), \emph{On lacunary series}, Mat. Sb. (N.S.) \textbf{98(140)} (1975), no.~4, 538--563 (Russian); English transl., Math. USSR-Sb. \textbf{27} (1975), no.~4, 481--502.
+
+\bibitem{Mih}
+I.~M.~Mikheev (Miheev), \emph{Trigonometric series with gaps}, Anal. Math. \textbf{9} (1983), no.~1, 43--55.
+
+\bibitem{N92}
+F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap. Nauchn. Sem. POMI \textbf{201} (1992), 117--123 (Russian); English transl., J. Math. Sci. \textbf{78} (1996), no.~2, 195--198.
+
+\bibitem{N93}
+F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl., St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717.
+
+\bibitem{N95}
+F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unrefereed preprint, 1995; archived copy: \url{https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex}.
+
+\bibitem{NNS}
+F.~Nazarov, A.~Nishry and M.~Sodin, \emph{Log-integrability of Rademacher Fourier series, with applications to random analytic functions}, Algebra i Analiz \textbf{25} (2013), no.~3, 147--184; reprinted in St. Petersburg Math. J. \textbf{25} (2014), no.~3, 467--494; arXiv:1301.0529.
+
+\bibitem{NSV}
+F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for the distribution of the values of polynomials, and the distribution of the zeros of random analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; reprinted in St. Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366; arXiv:math/0108212.
+
+\bibitem{Nis}
+A.~Nishry, \emph{Topics in the value distribution of random analytic functions}, Ph.D. thesis, Tel Aviv University, 2013; arXiv:1310.7542.
+
+\bibitem{Rud}
+W.~Rudin, \emph{Trigonometric series with gaps}, J. Math. Mech. \textbf{9} (1960), no.~2, 203--227.
+
+\bibitem{Sar}
+A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm. Math. Phys. \textbf{402} (2023), no.~2, 1513--1549; arXiv:2101.06985 (numbering of statements as in version~3).
+
+\bibitem{Tal}
+M.~Talagrand, \emph{Sections of smooth convex bodies via majorizing measures}, Acta Math. \textbf{175} (1995), no.~2, 273--300.
+
+\bibitem{Zyg}
+A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, 2nd ed., Cambridge University Press, New York, 1959.
+
+\end{thebibliography}
+
+\end{document}
