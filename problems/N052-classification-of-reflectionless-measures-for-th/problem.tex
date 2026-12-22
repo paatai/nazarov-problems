@@ -38,8 +38,8 @@ Later restated by Tolsa \cite[Question~4.10]{Tol26} and Chen--Liu--Liu \cite{CLL
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result:
 (b) holds in codimension one when the support bounds a uniformly rectifiable domain (for example a Lipschitz graph, or the
-boundary of a two-sided chord-arc or NTA domain with Ahlfors regular boundary); (b) holds in every codimension when the support
-stays within bounded distance of an $n$-plane and projects onto it; and every rotation-invariant reflectionless measure with
+boundary of a two-sided chord-arc or NTA domain with Ahlfors regular boundary) or lies in a half-space; (b) holds in every codimension
+when the support stays within bounded distance of an $n$-plane; and every rotation-invariant reflectionless measure with
 $0<s\le d-1$ is zero --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -107,15 +107,17 @@ An $s$-AD regular measure whose support is such a boundary has the form $h\sigma
 \item[(3)] \emph{Rotation-invariant measures.} If $0<s\le d-1$ and $\mu$ is rotation-invariant, satisfies
 $\mu(B(x,r))\le Cr^s$, and is reflectionless for the $s$-Riesz transform, then $\mu=0$. In particular (a) holds for
 rotation-invariant measures for every non-integer $s\in(0,d-1)$, including the open range $s\in(1,d-1)$.
-\item[(4)] \emph{Supports near a plane, in any codimension.} Let $0<s<d$, and let $\mu\ne0$ be $s$-AD regular and reflectionless for
-the $s$-Riesz transform.
+\item[(4)] \emph{A half-space theorem, in any codimension.} Let $1\le n\le d-1$ be an integer, and let $\mu\ne0$ be $n$-AD regular and
+reflectionless for the $n$-Riesz transform.
 \begin{itemize}
-\item[(a)] Let $e$ be a unit vector. If $\langle x,e\rangle$ is bounded on $\operatorname{supp}\mu$, then it is constant on
-$\operatorname{supp}\mu$. In other words, a support that lies in a slab lies in a hyperplane.
-\item[(b)] Let $s=n$ be an integer. If $\operatorname{supp}\mu$ stays within bounded distance of an affine $n$-plane $L$ and its
-orthogonal projection to $L$ is all of $L$, then $\mu=c\,\mathcal H^n|_{L'}$ for an $n$-plane $L'$ parallel to $L$ and some $c>0$. This
-applies, for example, when $\operatorname{supp}\mu$ is the graph of a bounded continuous function $\R^n\to\R^{d-n}$.
+\item[(a)] Let $e$ be a unit vector. If $\langle x,e\rangle$ is bounded below on $\operatorname{supp}\mu$, then it is constant on
+$\operatorname{supp}\mu$. Consequently, the closed convex hull of $\operatorname{supp}\mu$ is an affine subspace $V$ of $\R^d$.
+\item[(b)] Either $\dim V=n$ and $\mu=c\,\mathcal H^n|_V$ for some $c>0$, or $\dim V\ge n+1$. In particular, $\mu$ is flat if $n=d-1$ and
+$\operatorname{supp}\mu$ lies in a half-space, and for every $n$ it is flat if $\operatorname{supp}\mu$ stays within bounded distance of
+an $n$-plane.
 \end{itemize}
+If only the $e$-component of the reflectionless condition is assumed, the first statement of (a) still holds, for every real $s\in(0,d)$ in
+place of $n$.
 \end{itemize}
 \end{quote}
 
@@ -135,31 +137,56 @@ interaction of pairs of concentric spheres, which has a strict sign:
 \end{itemize}
 If $\mu\ne0$, a suitable $\varphi\ge0$ makes the sum nonzero, a contradiction. For $d=2$ the radial symmetry of the sphere
 field comes from invariance under the reflection in the line through the point, not from rotations.
-\item \emph{Item (4).} Write $J(x,y)=|x-y|^{-s-1}$, $v(x)=\langle x,e\rangle$ and $B_R=B(x_0,R)$ with $x_0\in\operatorname{supp}\mu$. Let
-$\theta_R$ be a cut-off with $\theta_R=1$ on $B_R$, $\theta_R=0$ off $B_{2R}$ and Lipschitz constant $1/R$. Constants $C,c>0$ depend only
-on $s$ and the regularity constants of $\mu$. All integrals are over $\operatorname{supp}\mu$.
+\item \emph{Item (4).} Put $s=n$; the proof of the first statement of (a) works for every real $s\in(0,d)$. Write $J(x,y)=|x-y|^{-s-1}$,
+$v(x)=\langle x,e\rangle$ and $B_R=B(x_0,R)$ with $x_0\in\operatorname{supp}\mu$. Let $\theta_R$ be a cut-off with $\theta_R=1$ on $B_R$,
+$\theta_R=0$ off $B_{2R}$ and Lipschitz constant $1/R$. Constants $C,c>0$ depend only on $s$ and the regularity constants of $\mu$. All
+integrals are over $\operatorname{supp}\mu$.
 \begin{itemize}
-\item \emph{A Dirichlet form.} Since $\langle K(x-y),e\rangle=(v(x)-v(y))J(x,y)$, the $e$-component of
-$\langle R(f\mu),1\rangle_\mu$ is $-\mathcal E(v,f)$, where
-$\mathcal E(v,f)=\frac12\iint(v(x)-v(y))(f(x)-f(y))J(x,y)\,d\mu(x)\,d\mu(y)$. So there is a constant $a$ with
-$\mathcal E(v,f)=a\int f\,d\mu$ for all $f\in\operatorname{Lip}_0$. Since $v$ is bounded, $|\mathcal E(v,\theta_R)|=O(R^{s-1}\log R)$, while
-$\int\theta_R\,d\mu\ge cR^s$. Hence $a=0$, and $v$ is harmonic for the jump form $\mathcal E$, which has order one.
-\item \emph{(a): bounded harmonic functions are constant.} If $v$ is not constant, normalize it to $u=\alpha v+\beta$ with $\inf u=0$ and
-$\sup u=1$ on $\operatorname{supp}\mu$. Let $0<k\le\frac14$, $w=(k-u)_+$ and $z=(u-k)_+$. Then $\mathcal E(u,w\theta_R^2)=0$ gives
+\item \emph{A test at two scales.} Let $0<2r\le R$ and test with $f=\theta_r/\int\theta_r\,d\mu-\theta_R/\int\theta_R\,d\mu$, which has mean
+zero. All contributions to the $e$-component of the pairing $\langle R(f\mu),1\rangle_\mu$ are bounded uniformly in the two radii, except
+one, and this gives
+\begin{equation*}
+\Bigl|\int\bigl(v(x)-v(x_0)\bigr)g_{r,R}(x)\,d\mu(x)\Bigr|\le C,\tag{$*$}
+\end{equation*}
+where $0\le g_{r,R}(x)\le C|x-x_0|^{-s-1}$, $g_{r,R}(x)=0$ unless $4r\le|x-x_0|\le8R$, and $g_{r,R}(x)\ge c|x-x_0|^{-s-1}$ for
+$8r\le|x-x_0|\le4R$.
+\item \emph{A Dirichlet form.} Let $v$ be bounded below on $\operatorname{supp}\mu$; subtract a constant, so that $\inf v=0$ there. By $(*)$
+with $r=1$ and $R\to\infty$, $\int v(x)(1+|x|)^{-s-1}\,d\mu(x)<\infty$. Since $\langle K(x-y),e\rangle=(v(x)-v(y))J(x,y)$, it follows that
+the $e$-component of $\langle R(f\mu),1\rangle_\mu$ is $-\mathcal E(v,f)$ for $f\in\operatorname{Lip}_0$ with $\int f\,d\mu=0$, where
+$\mathcal E(v,f)=\frac12\iint(v(x)-v(y))(f(x)-f(y))J(x,y)\,d\mu(x)\,d\mu(y)$ converges absolutely. So $\mathcal E(v,f)=a\int f\,d\mu$ for all
+$f\in\operatorname{Lip}_0$, with a constant $a$. Testing with $\theta_R$, $R\to\infty$, gives $a=0$: $v\ge0$ is harmonic for the jump form
+$\mathcal E$ of order one.
+\item \emph{(a), $v$ is small on average at many scales.} Let $k>0$, $w=(k-v)_+$ and $z=(v-k)_+$. Then $\mathcal E(v,w\theta_R^2)=0$ gives
 \begin{align*}
 2\iint z(y)\,w(x)\,\theta_R(x)^2J(x,y)\,d\mu\,d\mu
 &\le\iint w(x)w(y)\bigl(\theta_R(x)-\theta_R(y)\bigr)^2J(x,y)\,d\mu\,d\mu\\
 &\le\frac{Ck}R\int_{B_{2R}}w\,d\mu.
 \end{align*}
-If $u\ge\frac12$ on at least half of $B_R$ (in $\mu$-measure), the left side is at least $\frac cR\int_{B_R}w\,d\mu$, so
-$\int_{B_R}w\,d\mu\le C_1k\int_{B_{2R}}w\,d\mu$ with $C_1$ independent of $k$ and $R$. Otherwise the same holds with $1-u$ in place of
-$u$. The two integrals $\int_{B_R}(k-u)_+\,d\mu$ and $\int_{B_R}(u-1+k)_+\,d\mu$ are positive for large $R$, nondecreasing in $R$, and at
-most $CR^s$. Going through $R=2^jR_0$, $j=0,1,\dots$, we get a contradiction as soon as $C_1k<4^{-s}$. So $v$ is constant.
-\item \emph{(b).} By (a), $\operatorname{supp}\mu$ lies in an $n$-plane $L'$ parallel to $L$, and it fills $L'$ because it projects onto
-$L$. So $\mu=h\,\mathcal H^n|_{L'}$ with $h$ bounded above and below. On $L'\cong\R^n$ the reflectionless condition says that
-$\int h\,R_i\phi\,dx=0$ for $i=1,\dots,n$ and all $\phi=fh$ with $f\in\operatorname{Lip}_0$ and $\int\phi\,dx=0$, where $R_1,\dots,R_n$ are the
-Riesz transforms of $\R^n$. Since $h$ is bounded below, these $\phi$ are dense in the Hardy space $H^1(\R^n)$. So $\int h\,R_i\phi\,dx=0$ for all $\phi\in H^1(\R^n)$, and since
-$\sum_iR_i^2=-1$, $h$ is orthogonal to $H^1(\R^n)$, that is, constant.
+So $T(R)\int_{B_R}w\,d\mu\le Ck\int_{B_{2R}}w\,d\mu$, where $T(R)=R\int z(y)(R+|y-x_0|)^{-s-1}\,d\mu(y)$. Since $\int_{B_R}w\,d\mu$ is
+nondecreasing in $R$, positive for $R\ge R_0$ with some $R_0$, and at most $CkR^s$, we get $T(R)\le Ck$ for at least $\frac m2-O(1)$ of the
+scales $R=4^jR_0$, $0\le j<m$, where $O(1)$ does not depend on $m$. At these \emph{good} scales $R\int v(y)(R+|y-x_0|)^{-s-1}\,d\mu(y)\le Ck$. This bounds the average of $v$ over
+$B_{2R}$ and its tail.
+\item \emph{(a), conclusion.} Let $K>0$ and $k=qK$ with $0<q<1$. At good scales the set $\{v>K\}\cap B_{2R}$ has measure at most $CqR^s$. Test
+with $(v-K)_+\theta_R^2$. A Faber--Krahn inequality for $\mathcal E$ (only the jumps out of this small set are counted) and the extra
+positive term, as above, give at good scales
+\[
+\int_{B_R}\Phi(v)\,d\mu\le C\bigl(q^{1/s}+q\bigr)\int_{B_{4R}}\Phi(v)\,d\mu,\qquad\Phi(t)=(t-K)_+^2+qK\,(t-K)_+ ,
+\]
+with $C$ independent of $q$, $K$ and $R$. Since $v(x)\le v(x_0)+|x-x_0|$, iteration over the good scales with a small fixed $q$ and
+$m\to\infty$ gives $\Phi(v)=0$ on $B_{R_0}$ for all large $R_0$, that is, $v\le K$. As $K>0$ is arbitrary, $v=0$ on
+$\operatorname{supp}\mu$. The statement on the convex hull follows by
+separation of convex sets inside the affine hull of $\operatorname{supp}\mu$.
+\item \emph{(b).} An $n$-AD regular measure does not live on a plane of dimension less than $n$, so $\dim V\ge n$. Let $\dim V=n$. If
+$\operatorname{supp}\mu\ne V$, take a ball in $V\setminus\operatorname{supp}\mu$ that touches $\operatorname{supp}\mu$ at a point $x_0$, and
+let $e$ point from its center to $x_0$. Then $v(x)-v(x_0)\ge-C'|x-x_0|^2$ on $\operatorname{supp}\mu$. Since $\mu$ has a bounded density on
+$V$, there is a constant $\lambda>1$ such that $v(x)-v(x_0)\ge c|x-x_0|$ on a set of measure at least $ct^n$ in every shell
+$t\le|x-x_0|<\lambda t$ with small $t$. So, as $r\to0$ with $R$ fixed, the integral in $(*)$ grows at least like $c\log(1/r)$, a
+contradiction. Hence $\operatorname{supp}\mu=V$ and $\mu=h\,\mathcal H^n|_V$ with $h$ bounded above and below. On $V\cong\R^n$ the
+reflectionless condition says that $\int h\,R_i\phi\,dx=0$ for $i=1,\dots,n$ and all $\phi=fh$ with $f\in\operatorname{Lip}_0$ and
+$\int\phi\,dx=0$, where $R_1,\dots,R_n$ are the Riesz transforms of $\R^n$. Since $h$ is bounded above and below, these $\phi$ are dense in
+the Hardy space $H^1(\R^n)$ (if $\psi\in L^2$ has compact support and mean zero, approximate $\psi/h$ in $L^2$ by functions $f$ with
+supports in a fixed ball). So $\int h\,R_i\phi\,dx=0$ for all $\phi\in H^1(\R^n)$, and since $\sum_iR_i^2=-1$, $h$ is orthogonal to $H^1(\R^n)$,
+that is, constant.
 \end{itemize}
 \end{itemize}
 
@@ -187,33 +214,40 @@ finite energy forces $\mu=0$. The new ingredient is the sign of the sphere inter
 $1\le s\le d-1$.
 \item The proofs use the definition of \cite[\S2.3]{JN19}. For $\mu=h\sigma$ as in (1), and more generally for $\Lambda$-good
 measures, it agrees with the definition of \cite{JN13}, because the two pairings agree up to sign by antisymmetry.
-\item Item (4) is new as far as we can tell; for $n=1$ its part (b) is known (Jaye--Nazarov, see \cite{JN14,Tol26}). For $n\ge2$ it gives a
-positive answer to \cite[Question~1.2(b)]{JN19}, and to the Ahlfors regular case of \cite[Question~4.10]{Tol26}, for supports near an
-$n$-plane, also in codimension at least $2$. No $L^2(\mu)$ bound for the Riesz transform is assumed. In codimension one, item (4)
-complements item (1): it needs closeness to a plane, but no domain bounded by the support.
+\item For $n\ge2$ item (4) is new as far as we can tell; for $n=1$ it is contained in the classification of Jaye and Nazarov (see
+\cite{JN14,Tol26}; there an $L^2(\mu)$ bound for the transform is part of the assumptions). For $n\ge2$ it gives a positive answer to
+\cite[Question~1.2(b)]{JN19}, and to the Ahlfors regular case of \cite[Question~4.10]{Tol26}, for the supports named in (b). No $L^2(\mu)$
+bound for the Riesz transform is assumed in item (4).
 \begin{itemize}
 \item Chen, Liu and Liu \cite[Theorem~1.1]{CLL26} show that the support lies in a translate of an $n$-dimensional subspace $P$ if the
 orthogonal energy $\iint|\Pi_{P^\perp}(x-y)|^2|x-y|^{-n-1}\,d\mu(x)\,d\mu(y)$ is finite; they need a lower mass bound only at large scales
 about one point. Their proof also starts from the form $\mathcal E$ and from $a=0$ \cite[\S3]{CLL26}, after \cite[\S10]{JN19}. With finite
 energy, truncations of $v$ itself are test functions that give $\mathcal E(v,v)=0$. In item (4) the energy may be infinite, as it is for
 periodic non-constant graphs, and a Liouville property of $\mathcal E$ takes the place of this step.
-\item That bounded harmonic functions of jump processes of order less than $2$ on Ahlfors regular sets are constant also follows from
-the scale-invariant H\"older estimate of Chen, Kumagai and Wang \cite[Theorem~1.20]{CKW20}; for processes on $d$-sets see already
-\cite{CK03}. The
-direct proof above uses the extra positive term in the Caccioppoli inequality for nonlocal forms, as in \cite{CCV11}.
-\item Part (b) would also follow from Proposition~6.3 and Lemma~3.3 of the unrefereed preprint \cite{UR26} on problem N046, if these are correct; that
-route would give flatness whenever $\operatorname{supp}\mu$ is flat at infinity. The proof above does not use it.
+\item At a contact point the effect of a half-space is known. If the support of an AD regular measure with bounded truncated Riesz
+transforms lies in a half-space and contains a boundary point, then some tangent measure at this point lives on the boundary hyperplane
+(Vihtil\"a \cite[proof of Theorem~5]{Vih96}, for $s$-Riesz transforms); the touching ball in (b) is used in the same way. A test at two
+scales, as in $(*)$, appears at such a point in Cao \cite[\S5.3]{Cao26}, for the Heisenberg group. In (a) there need not be a contact point:
+$\inf v$ need not be attained.
+\item For jump processes on $s$-Ahlfors regular sets with jump kernel comparable to $|x-y|^{-s-\alpha}$, $0<\alpha<2$ (here $\alpha=1$),
+nonnegative harmonic functions are constant also by the elliptic Harnack inequality, a consequence of the parabolic one of Chen, Kumagai and
+Wang \cite[Theorem~1.20]{CKW20}. The direct proof above uses the extra positive term in the Caccioppoli inequality for nonlocal forms, as in
+\cite{CCV11}.
+\item For nonlocal minimal surfaces, a half-space theorem in the spirit of Hoffman and Meeks is due to Cozzi and Thompson
+\cite{CT26}. Item (4) is an analogue for reflectionless measures.
+\item The flatness statements in (b) would also follow from Proposition~6.3 and Lemma~3.3 of the unrefereed preprint \cite{UR26} on problem
+N046, if these are correct; that route would give flatness whenever $\operatorname{supp}\mu$ is flat at infinity. The proof above does not
+use it.
 \end{itemize}
 \end{itemize}
 
 \noindent\emph{What remains.}
 \begin{itemize}
-\item (b) for codimension-one supports that do not bound a UR domain (for example one-sided or non-separating supports) and are not
-covered by item (4);
-\item (b) in codimension at least $2$ for supports that do not stay within bounded distance of an $n$-plane, or that do not project
-onto it;
-\item (a) for general measures with non-integer $s\in(1,d-1)$, that is, for measures without the lower bound $\mu(B(x,r))\ge c_0r^s$ (with it, see
-Section~\ref{sec:prev}).
+\item (b) for codimension-one supports that neither lie in a half-space nor bound a UR domain, for example one-sided or
+non-separating supports;
+\item (b) in codimension at least $2$, when the closed convex hull of the support is an affine subspace of dimension at least $n+1$;
+\item (a), with non-integer $s\in(1,d-1)$, only for measures without a lower mass bound: if $\mu(B(x,r))\ge c_0r^s$ for
+$x\in\operatorname{supp}\mu$ and $r>0$, the answer is yes (Section~\ref{sec:prev}).
 \end{itemize}
 
 The proofs in this section were generated using Grok Bot using Grok Build.
@@ -238,9 +272,10 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{DJ90} G.~David, D.~Jerison, \emph{Lipschitz approximation to hypersurfaces, harmonic measure, and singular integrals}, Indiana Univ.\ Math.\ J.\ \textbf{39} (1990), 831--845.
 \bibitem{KT06} C.~Kenig, T.~Toro, \emph{Free boundary regularity below the continuous threshold: 2-phase problems}, J.\ Reine Angew.\ Math.\ \textbf{596} (2006), 1--44.
 \bibitem{KPT09} C.~Kenig, D.~Preiss, T.~Toro, \emph{Boundary structure and size in terms of interior and exterior harmonic measures in higher dimensions}, J.\ Amer.\ Math.\ Soc.\ \textbf{22} (2009), 771--796.
-\bibitem{CK03} Z.-Q.~Chen, T.~Kumagai, \emph{Heat kernel estimates for stable-like processes on $d$-sets}, Stochastic Process.\ Appl.\ \textbf{108} (2003), no.~1, 27--62.
 \bibitem{CKW20} Z.-Q.~Chen, T.~Kumagai, J.~Wang, \emph{Stability of parabolic Harnack inequalities for symmetric non-local Dirichlet forms}, J.\ Eur.\ Math.\ Soc.\ \textbf{22} (2020), no.~11, 3747--3803; arXiv:1609.07594.
 \bibitem{CCV11} L.~Caffarelli, C.~H.~Chan, A.~Vasseur, \emph{Regularity theory for parabolic nonlinear integral operators}, J.\ Amer.\ Math.\ Soc.\ \textbf{24} (2011), no.~3, 849--869.
+\bibitem{CT26} M.~Cozzi, J.~Thompson, \emph{A half-space theorem for nonlocal minimal surfaces}, arXiv:2604.27628 (April 2026), preprint.
+\bibitem{Cao26} M.~Cao, \emph{The David--Semmes problem in the Heisenberg group}, arXiv:2612.21895 (December 2026), preprint.
 \bibitem{JN18} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators I: general theory}, J.\ Anal.\ Math.\ \textbf{135} (2018), no.~2, 599--638; arXiv:1409.8556.
 \bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804; DOI 10.1090/S0002-9939-96-03522-8.
 \bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw.
