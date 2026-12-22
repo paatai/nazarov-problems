@@ -1,0 +1,2 @@
+s=0.1 n=160: maximum 0.95162 at log eta=-98.13, logit beta=5.73; with 200 digits 0.95162 (completeness of the two expansions: 1.000000000000, 1.000000000000)
+s=0.5 n=160: maximum 0.73332 at log eta=-92.37, logit beta=5.06; with 200 digits 0.73332 (completeness of the two expansions: 1.000000000000, 1.000000000000)

@@ -1,0 +1,16 @@
+1. kappa(n):
+   {1: 1, 2: 2, 3: 2, 4: 3, 5: 3, 6: 3, 7: 4, 8: 4, 9: 4, 10: 4, 11: 4, 12: 5, 13: 5, 14: 5, 15: 5, 16: 6}  kappa(n) > log2 n: True
+2. sum_u N(u,x) N(v,u) = C(n-j,k-j) N(v,x): True
+   E[ 1(|Y|>=k) N(u,Y)/C(|Y|,k) ] = pi N(u,x)/C(n,k): True
+3. 16 exact cases: max of TV/pi = 1.0000 (must be <= 1)
+4. n=3 kappa=2 p=0.30 delta=0.10: T=3536, failures 0 of 3200
+4. n=4 kappa=3 p=0.30 delta=0.10: T=19277, failures 0 of 6400
+4. n=4 kappa=3 p=0.05 delta=0.25: T=2865229, failures 0 of 6400
+4. n=5 kappa=3 p=0.40 delta=0.40: T=24780, failures 0 of 12800
+5. max of e p^(1/4) (1+p^(1/2)) for p <= 1/1000: 0.4987 (must be < 1)
+   Prouhet-Thue-Morse, length 2: equal 1-decks: True; equal 2-decks: False
+   Prouhet-Thue-Morse, length 4: equal 2-decks: True; equal 3-decks: False
+   Prouhet-Thue-Morse, length 8: equal 3-decks: True; equal 4-decks: False
+   Prouhet-Thue-Morse, length 16: equal 4-decks: True; equal 5-decks: False
+   Prouhet-Thue-Morse, length 32: equal 5-decks: True; equal 6-decks: False
+   Prouhet-Thue-Morse, length 64: equal 6-decks: True; equal 7-decks: False

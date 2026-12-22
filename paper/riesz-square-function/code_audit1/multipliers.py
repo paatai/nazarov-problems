@@ -3,7 +3,7 @@
 (1) m_l(zeta) computed from the kernel j(t, u) by quadrature (no Gamma function), compared with -c0 * zeta * K_l(zeta).
 (2) sign of b_l(tau) on grids for good pairs and for pairs that are not good.
 (3) the numbers s_d, the list of integer pairs in Corollary 1.3(d), the closed forms in the proof.
-(4) limits in Lemma 4.5, also for a pair with equality in (1.8).
+(4) limits in Lemma 4.5, also for a pair with equality in (1.6).
 """
 import numpy as np
 from scipy.special import loggamma, digamma, gamma, eval_gegenbauer
@@ -144,7 +144,7 @@ if __name__ == "__main__":
             small = b_norm(l, 1e-4, s, d) / (1 if l == 1 else 1e-8)
             print(f"  s={s} d={d} l={l}: tau Im k_l tau^(d+1-s) at 2000: {b_norm(l,t,s,d)*t**(d+1-s):.6g}, limit {pred:.6g}; small-tau quotient {small:.6g}")
         lim = 2 * gamma((1 + s) / 2) / gamma((d + 1 - s) / 2) / gamma((d + 2) / 2)
-        print(f"    (3.8): b_1(0) pi/c0 = {lim:.8g}, computed at tau=1e-4: {b_norm(1, 1e-4, s, d):.8g}")
+        print(f"    (3.7): b_1(0) pi/c0 = {lim:.8g}, computed at tau=1e-4: {b_norm(1, 1e-4, s, d):.8g}")
     sd = brentq(lambda x: G(x, 12), 3, 6, xtol=1e-15)
     from mpmath import mp, mpf, mpc, gamma as mg, psi, findroot, im
     mp.dps = 40

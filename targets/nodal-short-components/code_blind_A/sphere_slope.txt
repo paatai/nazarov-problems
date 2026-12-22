@@ -1,0 +1,33 @@
+n=50 samples=50 Var(h_n)/(576 n^2 log n)=3.991
+  eta=0.5  E N/(4 pi n^2)=3.223e-04  slope=-2.471e-04(1.3e-04)  slope/density=-0.77(0.40)  corr=-0.26  Var N/n^2=0.0079
+  eta=1.0  E N/(4 pi n^2)=1.109e-03  slope=-5.153e-04(2.6e-04)  slope/density=-0.46(0.24)  corr=-0.27  Var N/n^2=0.0330
+  eta=2.0  E N/(4 pi n^2)=2.364e-03  slope=-1.255e-03(4.2e-04)  slope/density=-0.53(0.18)  corr=-0.39  Var N/n^2=0.0940
+n=50 samples=100 Var(h_n)/(576 n^2 log n)=2.671
+  eta=0.5  E N/(4 pi n^2)=3.243e-04  slope=-2.260e-04(1.0e-04)  slope/density=-0.70(0.32)  corr=-0.21  Var N/n^2=0.0068
+  eta=1.0  E N/(4 pi n^2)=1.139e-03  slope=-5.163e-04(2.4e-04)  slope/density=-0.45(0.21)  corr=-0.21  Var N/n^2=0.0373
+  eta=2.0  E N/(4 pi n^2)=2.420e-03  slope=-1.117e-03(3.7e-04)  slope/density=-0.46(0.15)  corr=-0.29  Var N/n^2=0.0883
+n=50 samples=150 Var(h_n)/(576 n^2 log n)=2.269
+  eta=0.5  E N/(4 pi n^2)=3.272e-04  slope=-3.318e-04(9.3e-05)  slope/density=-1.01(0.29)  corr=-0.28  Var N/n^2=0.0072
+  eta=1.0  E N/(4 pi n^2)=1.144e-03  slope=-7.403e-04(2.0e-04)  slope/density=-0.65(0.18)  corr=-0.28  Var N/n^2=0.0350
+  eta=2.0  E N/(4 pi n^2)=2.439e-03  slope=-1.320e-03(3.1e-04)  slope/density=-0.54(0.13)  corr=-0.32  Var N/n^2=0.0844
+n=50 samples=200 Var(h_n)/(576 n^2 log n)=2.196
+  eta=0.5  E N/(4 pi n^2)=3.259e-04  slope=-3.009e-04(8.5e-05)  slope/density=-0.92(0.26)  corr=-0.24  Var N/n^2=0.0076
+  eta=1.0  E N/(4 pi n^2)=1.142e-03  slope=-7.352e-04(1.8e-04)  slope/density=-0.64(0.15)  corr=-0.28  Var N/n^2=0.0330
+  eta=2.0  E N/(4 pi n^2)=2.445e-03  slope=-1.490e-03(2.8e-04)  slope/density=-0.61(0.11)  corr=-0.35  Var N/n^2=0.0884
+n=50 samples=250 Var(h_n)/(576 n^2 log n)=2.013
+  eta=0.5  E N/(4 pi n^2)=3.213e-04  slope=-2.971e-04(7.7e-05)  slope/density=-0.92(0.24)  corr=-0.24  Var N/n^2=0.0071
+  eta=1.0  E N/(4 pi n^2)=1.139e-03  slope=-7.571e-04(1.6e-04)  slope/density=-0.66(0.14)  corr=-0.29  Var N/n^2=0.0312
+  eta=2.0  E N/(4 pi n^2)=2.429e-03  slope=-1.519e-03(2.5e-04)  slope/density=-0.63(0.10)  corr=-0.36  Var N/n^2=0.0816
+n=50 samples=300 Var(h_n)/(576 n^2 log n)=1.869
+  eta=0.5  E N/(4 pi n^2)=3.280e-04  slope=-3.242e-04(7.4e-05)  slope/density=-0.99(0.23)  corr=-0.25  Var N/n^2=0.0073
+  eta=1.0  E N/(4 pi n^2)=1.147e-03  slope=-7.917e-04(1.5e-04)  slope/density=-0.69(0.13)  corr=-0.29  Var N/n^2=0.0318
+  eta=2.0  E N/(4 pi n^2)=2.434e-03  slope=-1.570e-03(2.4e-04)  slope/density=-0.65(0.10)  corr=-0.35  Var N/n^2=0.0851
+n=50 samples=350 Var(h_n)/(576 n^2 log n)=2.085
+  eta=0.5  E N/(4 pi n^2)=3.308e-04  slope=-3.137e-04(6.6e-05)  slope/density=-0.95(0.20)  corr=-0.25  Var N/n^2=0.0076
+  eta=1.0  E N/(4 pi n^2)=1.146e-03  slope=-7.680e-04(1.3e-04)  slope/density=-0.67(0.11)  corr=-0.30  Var N/n^2=0.0313
+  eta=2.0  E N/(4 pi n^2)=2.438e-03  slope=-1.489e-03(2.1e-04)  slope/density=-0.61(0.09)  corr=-0.35  Var N/n^2=0.0859
+n=50 samples=400 Var(h_n)/(576 n^2 log n)=2.034
+  eta=0.5  E N/(4 pi n^2)=3.290e-04  slope=-3.330e-04(6.4e-05)  slope/density=-1.01(0.19)  corr=-0.25  Var N/n^2=0.0079
+  eta=1.0  E N/(4 pi n^2)=1.144e-03  slope=-7.430e-04(1.3e-04)  slope/density=-0.65(0.11)  corr=-0.28  Var N/n^2=0.0317
+  eta=2.0  E N/(4 pi n^2)=2.431e-03  slope=-1.417e-03(2.0e-04)  slope/density=-0.58(0.08)  corr=-0.33  Var N/n^2=0.0862
+finished

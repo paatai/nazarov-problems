@@ -1,0 +1,11 @@
+Small kappa (outside the range of the lemma, for information):
+kappa=1e3    Lambda=1e1    r1 = 529859.4068 at (7.0375, 22.387)   r2 =  5803.869 at (7.0065, 22.387)
+kappa=1e4    Lambda=1e1.5  r1 =     7.3547 at (1.3673, 1.3677)   r2 =   113.964 at (3.8758, 3.8856)
+kappa=1e5    Lambda=1e2    r1 =     5.7844 at (1.1898, 1.1898)   r2 =   113.030 at (3.8507, 3.8517)
+kappa=1e6    Lambda=1e2.5  r1 =     5.1530 at (1.1024, 1.1024)   r2 =   112.750 at (3.8431, 3.8432)
+kappa=1e8    Lambda=1e3    r1 =     4.8432 at (1.0563, 1.0563)   r2 =   112.663 at (3.8407, 3.8407)
+kappa=1e10   Lambda=1e3.4  r1 =     4.7128 at (1.0352, 1.0352)   r2 =   112.639 at (3.8401, 3.8401)
+Large kappa:
+kappa=1e14   Lambda=1e3.4  r1 =     4.7128 at (1.0352, 1.0352)   r2 =   112.639 at (3.8401, 3.8401)
+kappa=1e20   Lambda=1e3.4  r1 =     4.7128 at (1.0352, 1.0352)   r2 =   112.639 at (3.8401, 3.8401)
+kappa=1e30   Lambda=1e5    r1 =     4.5330 at (1.0055, 1.0055)   r2 =   112.623 at (3.8397, 3.8397)

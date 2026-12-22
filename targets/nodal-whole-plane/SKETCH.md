@@ -18,7 +18,7 @@ No positive association, no decay of correlations, no symmetry except $F\sim-F$.
 Weak positive association for connection events in rectangles (uniform lower bound for $\mathbb P(E_1\cap\dots\cap E_k)$ in terms of $\min\mathbb P(E_i)$) implies (a) for all fields with the symmetries of the square. Neither mixing nor uniqueness is needed, because infinitely many good scales are enough. (For *all* increasing events the property is false for the plane wave: $\int\psi F=0$ if $\hat\psi=0$ on the unit circle.)
 
 ## 3. Kill tests
-**Test model (UST).** Thicken the uniform spanning tree of $\mathbb Z^2$ (colour $+$) and its dual tree (colour $-$), with a uniform random shift. Stationary, mixing, symmetries of the square, colours exchangeable, smooth interface; both colours have one unbounded component. So BAD holds. *Every argument that applies to this model is dead.*
+**Test model (UST).** Thicken the uniform spanning tree of $\mathbb Z^2$ (colour $+$) and its dual tree (colour $-$), with a uniform random shift. Stationary, ergodic (not mixing under all translations), symmetries of the square, colours exchangeable, smooth interface; both colours have one unbounded component. So BAD holds. *Every argument that applies to this model is dead.*
 
 | Idea | Verdict |
 |---|---|

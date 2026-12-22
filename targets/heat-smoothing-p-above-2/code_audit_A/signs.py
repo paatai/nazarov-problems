@@ -1,4 +1,5 @@
-"""Theorem F, no condition on the signs: search for tails f with |f| = prod (1+a_i x_i) that are NOT tensor products of mean-zero blocks.
+"""Theorem F, no condition on the signs: search for tails f with |f| = prod (1+a_i x_i) and arbitrary signs.  Which of the solutions are
+tensor products of mean-zero blocks is tested in classify.py (n = 3: all of them); signs_tree.py has functions that are not.
 
 For n = 3, d = 2 all 128 sign patterns (up to a global sign) are tried; the 4 equations E f = 0, E f x_j = 0 are solved for a in [-1,1]^3 by
 Gauss-Newton from random starts.  For n = 4, d = 2 random and structured sign patterns.  Then the inequality of Theorem F is evaluated.

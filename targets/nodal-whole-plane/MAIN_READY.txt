@@ -8,5 +8,6 @@ E. Random plane wave, unconditional: nodal domains in slit annuli {t <= |x| <= K
 F. Spherical harmonics / projective plane: exactly one antipodally invariant nodal domain (n even) or nodal line (n odd); (a) in terms of f_n.
 G. Triangular lattice, finite range of dependence, bounded conditional probabilities, lattice symmetries, exchangeable colours: box-crossing property and polynomial one-arm bound WITHOUT positive association. (Shows what is missing for the plane wave: independence of unexplored regions.)
 Changes after 03:28 PT: Corollary 7.4, Section 9 (Theorem G), numerical illustration; old Sections 9-13 are now 10-14; A-F unchanged.
-Time: 03:57 PT, 22 December 2026
-md5 of constructor_A.md: 31adc4745baa14764a1bfcb25c4530a0
+04:06 PT: fixes F1-F8 of the audit applied (credits and wording only).
+Time: 04:06 PT, 22 December 2026
+md5 of constructor_A.md: cbb75057e050fb938b335e61aa3503a2

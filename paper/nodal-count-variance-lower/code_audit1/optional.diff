@@ -1,0 +1,52 @@
+--- a/main.tex
++++ b/main.tex
+@@ -129,7 +129,7 @@
+ Let $d\ge2$, and let $F$ be a real centred stationary Gaussian field on $\R^d$ with $C^2$ sample paths, whose spectral measure is not singular with respect to Lebesgue measure. Let $D$ be the open unit ball or the open cube $(-\frac12,\frac12)^d$. For every $\ell\in\R$ and $\star\in\{\mathrm{LS},\mathrm{ES}\}$ there are $c>0$ and $R_0$ such that $\Var N_\star(R,\ell)\ge cR^d$ for all $R\ge R_0$.
+ \end{theorem}
+ 
+-Here the spectral measure may have atoms and a singular part, and no decay of the covariance is assumed. (The variance may be infinite; then the statement is trivial.) The moment condition in Theorem~1 of \cite{Sod16} guarantees that the sample paths are $C^2$. So if a field on $\R^m$, $m\ge2$, satisfies the assumptions of that theorem and its spectral measure is not singular, then the variance of $N(R;F)$ is at least of the order $\vol B(R)$.
++Here the spectral measure may have atoms and a singular part, and no decay of the covariance is assumed. The theorem also holds if $D$ is an ellipsoid or a parallelepiped with centre $0$. In fact, let $T$ be an invertible linear map. The field $x\mapsto F(Tx)$ has $C^2$ sample paths, and its spectral measure is the image of that of $F$ under the transpose of $T$, which is not singular. The components of its level and excursion sets in $RD$ are mapped by $T$ to those of $F$ in $T(RD)$. (The variance may be infinite; then the statement is trivial.) The moment condition in Theorem~1 of \cite{Sod16} guarantees that the sample paths are $C^2$. So if a field on $\R^m$, $m\ge2$, satisfies the assumptions of that theorem and its spectral measure is not singular, then the variance of $N(R;F)$ is at least of the order $\vol B(R)$.
+ 
+ \begin{corollary}\label{c:pos}
+ Let $d\ge2$, and let $F$ satisfy the assumptions of \cite[Theorem~3]{BMM25}. Then the constant $\sigma^2$ in that theorem is positive, for every level and for both counts.
+@@ -139,9 +139,9 @@
+ The assumptions include $C^3$ sample paths and an integrable covariance $K$. Hence the spectral measure has the continuous density $(2\pi)^{-d}\int K(x)\cos(\xi\cdot x)\,dx$. It is not identically zero, because $F\ne0$. So Theorem~\ref{t:ns} applies.
+ \end{proof}
+ 
+-So the answer to Question~1 of \cite{BMM25} is affirmative in all dimensions $d\ge2$. It follows as well that the limit law in the central limit theorem of McAuley \cite[Theorem~2.3]{McA26} is not degenerate, for these two counts.
++So the answer to Question~1 of \cite{BMM25} is affirmative in all dimensions $d\ge2$; for $d=1$ see Remark~\ref{r:one}. It follows as well that the limit law in the central limit theorem of McAuley \cite[Theorem~2.3]{McA26} is not degenerate, for these two counts.
+ 
+-Theorem~\ref{t:ns} also bears on two statements in \cite[Section~2.2]{BMM22} about planar fields whose spectral measure has near the origin a density with a positive lower bound. First, it is conjectured that under further assumptions the variance in $RD$, where $D$ is a rectangle, is asymptotic to a positive constant times $R^2$ at every level \cite[Conjecture~2.21]{BMM22}; for squares and integrable covariances this follows from \cite[Theorem~3]{BMM25} and Corollary~\ref{c:pos}. Second, if the density is $|\xi|^{-\alpha}$ near the origin, $0<\alpha<2$, then the variance is expected to be of the order $R^{2+\alpha}$ at all levels with finitely many exceptions, and it is asked whether at the exceptional levels it is still at least of the order $R^2$ \cite[Conjecture~2.22 and Question~2.23(3)]{BMM22}. By Theorem~\ref{t:ns} this is so for squares.
++Theorem~\ref{t:ns} also bears on two statements in \cite[Section~2.2]{BMM22} about planar fields whose spectral measure has near the origin a density with a positive lower bound. First, it is conjectured that under further assumptions the variance in $RD$, where $D$ is a rectangle, is asymptotic to a positive constant times $R^2$ at every level \cite[Conjecture~2.21]{BMM22}; for integrable covariances this follows (for squares, and then for rectangles by a linear change of the variables) from \cite[Theorem~3]{BMM25} and Corollary~\ref{c:pos}. Second, if the density is $|\xi|^{-\alpha}$ near the origin, $0<\alpha<2$, then the variance is expected to be of the order $R^{2+\alpha}$ at all levels with finitely many exceptions, and it is asked whether at the exceptional levels it is still at least of the order $R^2$ \cite[Conjecture~2.22 and Question~2.23(3)]{BMM22}. By Theorem~\ref{t:ns} this is so.
+ 
+ Some condition on the spectral measure is necessary in Theorem~\ref{t:ns}. If $d=2$ and the spectral measure is carried by the four points $(\pm1,0)$, $(0,\pm1)$, then $F(x)=A_1\cos(x_1+\beta_1)+A_2\cos(x_2+\beta_2)$ with $A_1\ne A_2$ almost surely; in this case all components of $\{F=0\}$ are unbounded curves, and the count at the level $0$ is zero.
+ 
+@@ -586,6 +586,19 @@
+ By Lemmas~\ref{l:admns} and~\ref{l:momns} we can apply Proposition~\ref{p:random}. Fix $\alpha\le\min(\alpha_0,\beta_0)$. Then for all large $R$ the variance of $N(h+\alpha g)$ is at least $c_4\alpha R^d$, and $N(h+\alpha g)$ has the law of $N_\star(R,\ell)$.
+ \end{proof}
+ 
++\begin{remark}\label{r:one}
++In dimension one the constant $\sigma^2$ in \cite[Theorem~3]{BMM25} is positive, too, and this is much easier. Let $d=1$, and let $F$ have $C^3$ sample paths and an integrable covariance function $K$. Almost surely $\{F=\ell\}$ is a discrete set, $N_{\mathrm{LS}}$ is the number of its points in $(-\frac R2,\frac R2)$, and $|N_{\mathrm{LS}}-2N_{\mathrm{ES}}|\le2$. So it suffices to consider $N=N_{\mathrm{LS}}$, and we may assume $\E N^2<\infty$ and, by scaling, $K(0)=1$. Let $\rho$ be the spectral density, $\tau=-K''(0)$, $H_2(s)=s^2-1$ and
++\[
++Z=\int_{-R/2}^{R/2}\bigl((\ell^2-1)H_2(F(x))+H_2(\tau^{-1/2}F'(x))\bigr)\,dx .
++\]
++The Kac--Rice formula for $\E NZ$ and the regression formula, with $F(y)=\ell$ and $F'(y)$ given, yield
++\begin{gather*}
++\E NZ=\varphi(\ell)\Bigl(\frac{2\tau}\pi\Bigr)^{1/2}I_R,\qquad\E Z=0,\qquad\E Z^2=2I_R,\\
++I_R=\int_{-R/2}^{R/2}\!\int_{-R/2}^{R/2}\Bigl((\ell^2-1)^2K(x-y)^2+\frac{2(\ell^2-1)}\tau K'(x-y)^2+\frac1{\tau^2}K''(x-y)^2\Bigr)dx\,dy .
++\end{gather*}
++So $\Var N\ge(\E NZ)^2/\E Z^2=\frac\tau\pi\varphi(\ell)^2I_R$. The function $\rho$ is bounded and $\int\xi^4\rho\,d\xi<\infty$; so $K,K',K''\in L^2(\R)$, and by Plancherel's theorem $\frac1RI_R$ tends to $2\pi\int\rho(\xi)^2(\ell^2-1+\xi^2/\tau)^2d\xi>0$ as $R\to\infty$.
++\end{remark}
++
+ \section{Saddle points with a short loop}\label{s:loop}
+ 
+ A function with $\Delta u=-u$ has no local maximum with a value close to $0$ and a Hessian that is far from singular. For spherical harmonics and plane waves we use saddle points at which a short arc of the nodal set returns to itself. In this section we construct the pattern; $d=2$ and $\ell=0$. For $s>0$ let $\cE_s$ be the real linear span of the functions $\cos(\xi\cdot y)$ and $\sin(\xi\cdot y)$ on $\R^2$ with $|\xi|=s$.
+@@ -651,7 +664,7 @@
+ This contains Theorem~\ref{t:reg}. In case (P) we have $Q_L\le C\int_{|y|\le2L}(1+|y|)^{-1}dy\le CL$, because $J_0(r)^2\le C/(1+r)$; so Theorem~\ref{t:rpw} follows. For Theorem~\ref{t:sph} let $L=(n(n+1))^{1/2}$ and $f_L(x)=f_n(x/L)$. Then $f_L(-x)=(-1)^nf_L(x)$, and $k_L(d)=P_n(\cos\frac dL)$. The function $K_L$ satisfies $\Delta K_L=-K_L$ in each variable, and $|K_L|\le1$. So all its derivatives are bounded uniformly in $L$, by interior elliptic estimates. The bound $|P_n(\cos\theta)|\le(2/(\pi n\sin\theta))^{1/2}$ \cite[Theorem~7.3.3]{Sze75} gives (ii$'$) with $\gamma=\frac12$. Finally $Q_L=4\pi L^2/(2n+1)$. So $(f_L)$ is a symmetric regular ensemble, and $\Var N(f_n)\ge cn$ for large $n$. Almost surely $0$ is a regular value of $f_n$; then $\{f_n=0\}$ consists of disjoint simple closed curves, and the number of nodal domains is $N(f_n)+1$.
+ 
+ \begin{remark}
+-In case (P) the proof uses only \eqref{eq:reg} and that $F$ is isotropic. So for every isotropic centred stationary Gaussian field on $\R^2$ with $\E F(x)^2=1$ and with a covariance function $K(x-y)$ that satisfies \eqref{eq:reg}, the number of components of $\{F=0\}$ in the disc of radius $R$ has variance at least $cR^2/(1+\int_{|x|<2R}K^2)$ for large $R$. If the spectral measure is not singular, Theorem~\ref{t:ns} gives more.
++In case (P) the proof uses only \eqref{eq:reg} and that $F$ is isotropic. So for every isotropic centred stationary Gaussian field on $\R^2$ with $\E F(x)^2=1$ and with a covariance function $K(x-y)$ that satisfies \eqref{eq:reg}, the number of components of $\{F=0\}$ in the disc of radius $R$ has variance at least $cR^2/(1+\int_{|x|<2R}K^2)$ for large $R$. If the spectral measure is not singular, Theorem~\ref{t:ns} gives more. The disc may be replaced by the square $(-L,L)^2$: in the definition of $J$ below, $|p|<L-10/s_0$ is then replaced by $D(p,10/s_0)\subset\X$, and the rest of the proof is the same, because Sections~\ref{s:path} and~\ref{s:main} include squares.
+ \end{remark}
+ 
+ \subsection{Local limits}

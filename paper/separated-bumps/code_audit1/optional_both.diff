@@ -1,0 +1,131 @@
+--- a/main.tex	2026-12-22 12:05:24.319659779 +0000
++++ b/main.tex	2026-12-22 12:05:24.379659798 +0000
+@@ -112,17 +112,17 @@
+ The conclusions of Theorems~\textup{3.1} and~\textup{3.2} of \cite{NRV} hold for every convex increasing function $\Phi$ with $\int_1^\infty dt/\Phi(t)<\infty$. In particular, both theorems remain true if \eqref{eq:eps} is deleted from their hypotheses.
+ \end{corollary}
+ 
+-The conditions \eqref{eq:I} and the dependence on $I_1$ and $I_2$ are optimal in the following sense. We consider the class of growth functions that contains, after a normalization (see the end of Section~\ref{s:sharp}), all Young functions and all functions that come from \eqref{eq:CURV}.
++The conditions \eqref{eq:I} and the dependence on $I_1$ and $I_2$ are optimal in the following sense.
+ 
+ \begin{theorem}\label{thm:sharp}
+-Let $1<p<\infty$, $0<\theta\le1$, and let $\Phi$ be a growth function with $\Phi(1)=1$ for which $\Phi(t)/t^\theta$ is nondecreasing. For every $N<\sup_t\Phi(t)$ there are bounded weights $u,v$ with compact support in $\R$ such that $\int u=1$,
++Let $1<p<\infty$, and let $\Phi$ be a growth function with $\Phi(0)=0$ and $\Phi(1)=1$. For every $N<\infty$ there are bounded weights $u,v$ with compact support in $\R$ such that $\int u=1$,
+ \[
+-\sup_I\|u\|_{\Phi,I}^{p-1}\ave v_I\le C(p,\theta),\qquad\int|Hu|^p\,v\,dx\ge c(p)\Bigl(1+\int_{\{t\ge1\colon\Phi(t)\le N\}}\Bigl(\frac t{\Phi(t)}\Bigr)^{p-1}\frac{dt}t\Bigr),
++\sup_I\|u\|_{\Phi,I}^{p-1}\ave v_I\le1,\qquad\int|Hu|^p\,v\,dx\ge c(p)\Bigl(1+\int_{\{t\ge1\colon\Phi(t)\le N\}}\Bigl(\frac t{\Phi(t)}\Bigr)^{p-1}\frac{dt}t\Bigr),
+ \]
+-where $H$ is the Hilbert transform and $I$ runs through all intervals, and such that $\sup_I\ave u_I\|v\|_{\Psi,I}^{p'-1}\le C(p,\Psi)$ for every growth function $\Psi$ with $\lim_{t\to0}\Psi(t)=0$.
++where $H$ is the Hilbert transform and $I$ runs through all intervals, and such that $\sup_I\ave u_I\|v\|_{\Psi,I}^{p'-1}\le C(p,\Psi)$ for every growth function $\Psi$ with $\lim_{t\to0}\Psi(t)=0$. If $\Phi(1)\ne1$, the same is true without the summand $1$ in the lower bound.
+ \end{theorem}
+ 
+-So if $I_1=\infty$, there is no bound in Theorem~\ref{thm:main}(a) for $n=1$ and $T=H$ that depends only on $K_1$ and $K_2$, and the factor $(1+I_1)^{1/p}$ has the right order. By duality the same is true for $I_2$, in (a) and in (b); see Section~\ref{s:sharp}. The necessity of \eqref{eq:I} is due to Treil and Volberg \cite[Section~9]{TV} (for $p\ne2$ see Remark~9.2 there). They construct a single pair of weights for each $\Phi$, also for conditions in which both weights are bumped. Our weights are a truncated version of theirs. Theorem~\ref{thm:sharp} adds the quantitative form, and functions $\Phi$ that are not equivalent to convex functions.
++The condition $\Phi(0)=0$ is a normalization; see the end of Section~\ref{s:sharp}. So if $I_1=\infty$, there is no bound in Theorem~\ref{thm:main}(a) for $n=1$ and $T=H$ that depends only on $K_1$ and $K_2$, and the factor $(1+I_1)^{1/p}$ has the right order. By duality the same is true for $I_2$, in (a) and in (b); see Section~\ref{s:sharp}. The necessity of \eqref{eq:I} is due to Treil and Volberg \cite[Section~9]{TV} (for $p\ne2$ see Remark~9.2 there). They construct a single pair of weights for each $\Phi$, also for conditions in which both weights are bumped. Our weights are a truncated version of theirs. Theorem~\ref{thm:sharp} adds the quantitative form, and it holds for all growth functions.
+ 
+ \subsection{Two further conditions}\label{ss:further}
+ Theorem~\ref{thm:main} follows from a principle for sparse sums (Proposition~\ref{prop:principle}). We mention two more applications. Let $M$ be the Hardy--Littlewood maximal operator and
+@@ -511,36 +511,41 @@
+ \end{remark}
+ 
+ \section{Optimality: proof of Theorem \ref{thm:sharp}}\label{s:sharp}
+-Let $\Phi^{-1}(y)=\sup\{t\colon\Phi(t)\le y\}$ for $y\ge1$. Then $1\le\Phi^{-1}(y)\le y$ and $\Phi^{-1}(1)=1$, because $\Phi(1)=1$ and $\Phi(t)\ge t$ for $t\ge1$. Since $\Phi(t)/t^\theta$ is nondecreasing, we have $\Phi(t)\le t^\theta$ for $0<t\le1$, so $\Phi(0)=0$, and
+-\begin{equation}\label{eq:doubling}
+-\Phi^{-1}(4y)\le4^{1/\theta}\,\Phi^{-1}(y)\qquad(y\ge1).
+-\end{equation}
+-The following weights are a truncated version of the example in \cite[Section~9]{TV}. Let $m\ge1$ be an integer with $2^m\ge N$, and let $Q_k=[0,2^{-k})$ for $0\le k\le m$. We put
++For $y\ge1$ let $\Phi^{-1}(y)=\sup\{t\ge0\colon\Phi(t)\le y\}$. This function is nondecreasing, and $\Phi^{-1}(y)\le y$, because $\Phi(t)\ge t>y$ for $t>y$. The following weights are a truncated version of the example in \cite[Section~9]{TV}. Let $a=2^{-m}$, where $m\ge2$ is an integer with $2^m\ge4N$, and put
+ \[
+-u=2^m\one_{Q_m},\qquad v=\sum_{k=0}^{m-1}\beta_k\one_{Q_k\setminus Q_{k+1}}+\beta_m\one_{Q_m},\qquad\beta_k=\bigl(2^{-m}\Phi^{-1}(2^{m-k})\bigr)^{p-1}.
++u=\frac1a\one_{[0,a)},\qquad v(x)=\Bigl(a\,\Phi^{-1}\Bigl(\max\Bigl\{1,\frac x{2a}\Bigr\}\Bigr)\Bigr)^{p-1}\quad(0\le x<1),\qquad v=0\ \text{ outside }[0,1).
+ \]
+-The numbers $\beta_k$ are nonincreasing in $k$, so $v$ is nondecreasing on $[0,1)$. Let $I$ be an interval. If $|I\cap Q_m|=0$, then $\ave u_I=\|u\|_{\Phi,I}=0$. Otherwise
++The weight $v$ is bounded. Let $I$ be an interval. If $|I\cap[0,a)|=0$, then $\ave u_I=\|u\|_{\Phi,I}=0$, because $\Phi(0)=0$. Otherwise let $y=|I|/|I\cap[0,a)|\ge1$. Then
+ \[
+-\|u\|_{\Phi,I}=\frac{2^m}{\Phi^{-1}(|I|/|I\cap Q_m|)} .
++\ave u_I=\frac1{ay},\qquad\|u\|_{\Phi,I}=\frac1{a\,\Phi^{-1}(y)},
+ \]
++where the second number is $\infty$ if $\Phi^{-1}(y)=0$. We claim that
++\begin{equation}\label{eq:vsup}
++v\le\bigl(a\,\Phi^{-1}(y)\bigr)^{p-1}\qquad\text{on }I .
++\end{equation}
++Let $x\in I\cap[0,1)$. If $x\ge2a$, then $|I|\ge x-a\ge\frac x2$ and $|I\cap[0,a)|\le a$, so $\frac x{2a}\le y$. Hence $\max\{1,\frac x{2a}\}\le y$ in all cases, and \eqref{eq:vsup} follows, since $\Phi^{-1}$ is nondecreasing.
+ 
+-\emph{The first condition.} If $|I|\le2^{-m}$, then $I\cap[0,1)\subset Q_{m-1}$, so $v\le\beta_{m-1}\le2^{(1-m)(p-1)}$ on $I$, and $\|u\|_{\Phi,I}\le2^m$. If $2^{-k-1}<|I|\le2^{-k}$ with $0\le k<m$, then $I\cap[0,1)\subset Q_{\max(k-1,0)}$, so $v\le(2^{-m}\Phi^{-1}(2^{m-k+1}))^{p-1}$ on $I$, and $\|u\|_{\Phi,I}\le2^m/\Phi^{-1}(2^{m-k-1})$; by \eqref{eq:doubling} $\|u\|_{\Phi,I}^{p-1}\ave v_I\le4^{(p-1)/\theta}$. If $|I|>1$, then $\ave v_I\le\beta_0$ and $\|u\|_{\Phi,I}\le2^m/\Phi^{-1}(2^m)$, so the product is at most $1$.
++\emph{The first condition.} By \eqref{eq:vsup} $\|u\|_{\Phi,I}^{p-1}\ave v_I\le1$. If $\Phi^{-1}(y)=0$, then $v=0$ on $I$, and the product is $0$ by our convention.
+ 
+-\emph{The second condition.} Let $c=\sup\{t\colon\Psi(t)\le1\}>0$. Then $\|v\|_{\Psi,I}\le c^{-1}\|v\|_{L^\infty(I)}$. In the three cases above $\ave u_I$ is at most $2^m$, $2^{k+1}$ and $1$, and $\|v\|_{L^\infty(I)}^{p'-1}$ is at most $2^{1-m}$, $2^{-m}\Phi^{-1}(2^{m-k+1})\le2^{1-k}$ and $2^{-m}\Phi^{-1}(2^m)\le1$. So $\ave u_I\|v\|_{\Psi,I}^{p'-1}\le4c^{-(p'-1)}$.
++\emph{The second condition.} Let $c=\sup\{t\colon\Psi(t)\le1\}>0$. Then $\|v\|_{\Psi,I}\le c^{-1}\|v\|_{L^\infty(I)}$. By \eqref{eq:vsup} $\|v\|_{L^\infty(I)}^{p'-1}\le a\,\Phi^{-1}(y)\le ay$. So $\ave u_I\|v\|_{\Psi,I}^{p'-1}\le c^{-(p'-1)}$.
+ 
+-\emph{The lower bound.} For $x\in Q_k\setminus Q_{k+1}$, $0\le k<m$, $x\ne2^{-m}$, we have $|Hu(x)|=\frac1\pi\int\frac{u(y)}{x-y}dy\ge\frac1{\pi x}>\frac{2^k}\pi$. Let $t_q=\Phi^{-1}(2^q)$, so that $t_0=1$. Then
++\emph{The lower bound.} For $x>a$ we have $|Hu(x)|=\frac1{\pi a}\int_0^a\frac{dz}{x-z}\ge\frac1{\pi x}$. Let $Y=\frac1{2a}$, so that $Y\ge2$ and $Y\ge2N$. With $x=2ay$ we get
++\[
++\int|Hu|^pv\,dx\ge\pi^{-p}\int_{2a}^1x^{-p}\,v(x)\,dx=\pi^{-p}2^{1-p}\int_1^Yy^{-p}\,\Phi^{-1}(y)^{p-1}\,dy .
++\]
++If $\Phi(t)\le y$, then $t\le\Phi^{-1}(y)$. So $\Phi^{-1}(y)^{p-1}\ge(p-1)\int_{\{t\ge1\colon\Phi(t)\le y\}}t^{p-2}dt$, and by Fubini's theorem
+ \[
+-\int|Hu|^pv\,dx\ge c\sum_{k=0}^{m-1}2^{kp}\,\beta_k\,2^{-k-1}=c\sum_{q=1}^m\bigl(2^{-q}t_q\bigr)^{p-1}.
++\int_1^Yy^{-p}\,\Phi^{-1}(y)^{p-1}\,dy\ge(p-1)\int_{\{t\ge1\colon\Phi(t)\le N\}}t^{p-2}\int_{\Phi(t)}^Yy^{-p}\,dy\,dt\ge(1-2^{1-p})\int_{\{t\ge1\colon\Phi(t)\le N\}}\Bigl(\frac t{\Phi(t)}\Bigr)^{p-1}\frac{dt}t ,
+ \]
+-Since $\Phi(t)>2^{q-1}$ for $t>t_{q-1}$, we have $\int_{t_{q-1}}^{t_q}(t/\Phi(t))^{p-1}\frac{dt}t\le C(2^{-q}t_q)^{p-1}$. The term with $q=1$ is at least $2^{1-p}$, because $t_1\ge1$. So the sum is at least $c\,(1+\int_1^{t_m}(t/\Phi(t))^{p-1}\frac{dt}t)$, and $t_m\ge t$ whenever $\Phi(t)\le N$. This proves Theorem~\ref{thm:sharp}.\qed
++because $Y\ge2N\ge2\Phi(t)$ in the inner integral. If $\Phi(1)=1$, then $\Phi^{-1}(y)\ge1$ for $y\ge1$, and the left side is also at least $\int_1^2y^{-p}dy$. This proves Theorem~\ref{thm:sharp}.\qed
+ 
+-\emph{Duality.} In the example $\int u=1$ and $Hu=H(fu)$ with $f=\one_{Q_m}$. So the $p$-th power of the best constant in \eqref{eq:strong} is at least $c\,(1+\int_1^{t_m}(t/\Phi(t))^{p-1}\frac{dt}t)$. For $I_2$ we interchange the roles of $p,u,v$ and $p',v,u$: let $\int v=1$, and let $\int|Hv|^{p'}u\,dx$ be large. If the weak type inequality \eqref{eq:weak} holds with a constant $C=C_w^p$, then
++\emph{Duality.} In the example $\int u=1$ and $Hu=H(fu)$ with $f=\one_{[0,a)}$. So the $p$-th power of the best constant in \eqref{eq:strong} is at least the lower bound in Theorem~\ref{thm:sharp}. For $I_2$ we interchange the roles of $p,u,v$ and $p',v,u$: let $\int v=1$, and let $\int|Hv|^{p'}u\,dx$ be large. If the weak type inequality \eqref{eq:weak} holds with a constant $C=C_w^p$, then
+ \[
+ \Bigl|\int f\,u\,Hv\,dx\Bigr|=\Bigl|\int H(fu)\,v\,dx\Bigr|\le p'\,C_w\,\|f\|_{L^p(u)}\Bigl(\int v\Bigr)^{1/p'}
+ \]
+ for bounded $f$ with compact support, and so $\|Hv\|_{L^{p'}(u)}\le p'C_w$. Hence the power $p-1$ of $1+I_2$ in Theorem~\ref{thm:main}(b), and the power $1/p'$ in (a), cannot be improved.
+ 
+-\emph{Normalization.} Let $\Phi$ be a growth function such that $\Phi(t)/t^\theta$ is nondecreasing for some $\theta\in(0,1]$, and let $\Phi(c)<\infty$ for some $c\ge1$. (If there is no such $c$, then $I_1=0$.) As before $\Phi(0)=0$. The function $\Phi^*(t)=\max\{\Phi(ct)/\Phi(c),t\}$ satisfies the hypotheses of Theorem~\ref{thm:sharp}. For $t\ge1$ we have $\Phi(ct)/\Phi(c)\le\Phi^*(t)\le\Phi(ct)/c$, because $\Phi(ct)\ge ct$ and $\Phi(c)\ge c$. So the integral in \eqref{eq:I} converges for $\Phi$ if and only if it converges for $\Phi^*$. Moreover $\|u\|_{\Phi,I}\le c^{-1}\Phi(c)^{1/\theta}\|u\|_{\Phi^*,I}$. Indeed, let $\mu>\|u\|_{\Phi^*,I}$ and $A=\Phi(c)\ge1$. The mean of $\Phi(cu/\mu)$ over $I$ is at most $A$, and $\Phi(A^{-1/\theta}s)\le A^{-1}\Phi(s)$ for all $s\ge0$; so the mean of $\Phi(A^{-1/\theta}cu/\mu)$ is at most $1$. Hence the examples for $\Phi^*$ show that $I_1<\infty$ is necessary, in the sense explained after Theorem~\ref{thm:sharp}, for every such $\Phi$.
++\emph{The value $\Phi(0)$.} Let $\Phi$ be a growth function with $0<\Phi(0)<1$. Then $\Phi_0=(\Phi-\Phi(0))/(1-\Phi(0))$ defines the same numbers in \eqref{eq:norm}, $\Phi_0(0)=0$, and $\Phi\le\Phi_0\le\Phi/(1-\Phi(0))$ on $[1,\infty)$, because $\Phi\ge1$ there. So the integral in \eqref{eq:I} converges for $\Phi$ if and only if it converges for the growth function $\Phi_0$. Hence the condition $I_1<\infty$ is necessary, in the sense explained after Theorem~\ref{thm:sharp}, for every growth function with $\Phi(0)<1$. If $\Phi(0)\ge1$, the numbers in \eqref{eq:norm} do not change if $\Phi$ is replaced by $\infty$ at all points where $\Phi>1$, so nothing depends on the integral.
+ 
+ \section{Young functions: a shorter argument}\label{s:young}
+ For Young functions the packing inequality \eqref{eq:packing} and a supermartingale property replace the properties (A)--(C), and Section~\ref{ss:crossing} is not needed. The supermartingale property is also an essential point in \cite{Zh}.
+@@ -595,22 +600,40 @@
+ \begin{equation}\label{eq:rahm}
+ \|A_\cS^\gamma(fu)\|_{L^p(v)}\le C\bigl(L_1^{1/p}+L_2^{1/p'}\bigr)\|f\|_{L^p(u)},\qquad\begin{aligned}L_1&=\sup_Q|Q|^{\gamma p/n}\ave u_Q^{p-1}\ave v_Q\,\psi(\ave u_Q),\\L_2&=\sup_Q|Q|^{\gamma p'/n}\ave v_Q^{p'-1}\ave u_Q\,\psi(\ave v_Q),\end{aligned}
+ \end{equation}
+-where $C$ may depend on $\psi$, but not on $\cS$, $u$ and $v$. We show that this is false for every $\gamma\in(0,n)$, if $\psi(t)=(1+|\log_2t|)^{1+\delta}$ with $0<\delta<\min(p,p')-1$. The weights below are of the kind used by Sawano, Sugano and Tanaka \cite{SST} to disprove the analogue for fractional integrals of a conjecture of Muckenhoupt and Wheeden. With a variant of these weights He \cite{He} (unrefereed preprint) showed that separated Orlicz bump conditions do not imply the corresponding bounds for fractional integrals.
++where $C$ may depend on $\psi$, but not on $\cS$, $u$ and $v$. For $0<\gamma<n$ this is false. The right condition on $\psi$ is not $\int_0^\infty\psi^{-1}\frac{dt}t<\infty$.
++
++\begin{proposition}\label{prop:frac}
++Let $0<\gamma<n$ and $q=\min(p,p')$.
++\begin{enumerate}
++\item[(a)] Let $\psi$ be as in Theorem~\textup{\ref{thm:averages}}. If $\int_0^\infty\bigl(\psi(t)^{-1/p}+\psi(t)^{-1/p'}\bigr)\frac{dt}t<\infty$, then \eqref{eq:rahm} holds.
++\item[(b)] Let $\psi(t)=\omega(|\log_2t|)$, where $\omega\colon[0,\infty)\to[1,\infty)$ is nondecreasing and $\omega(2s)\le A\,\omega(s)$ for all $s\ge1$, with a constant $A$. If $\int_0^\infty\psi(t)^{-1/q}\frac{dt}t=\infty$, then \eqref{eq:rahm} is false.
++\end{enumerate}
++\end{proposition}
+ 
+-Let $\beta$ be a power of $2$ with $\beta^\gamma\ge8$ and $\beta^{n-\gamma}\ge2$, and let $X_k=\beta^{(n-\gamma)k}$. Let $P_0=1$ and, for $k\ge1$, let $c_k$ be the smallest integer with $c_k\ge X_k/P_{k-1}$, and $P_k=c_kP_{k-1}$. By induction $X_k\le P_k\le X_k+P_{k-1}\le2X_k$, and so $c_k\le2X_k/X_{k-1}=2\beta^{n-\gamma}\le\frac14\beta^n$. Let $\cX_0=\{[0,1)^n\}$, and let $\cX_k$ consist of $c_k$ of the $\beta^n$ dyadic subcubes of side $\beta^{-k}$ of each cube of $\cX_{k-1}$. For $N\ge1$ let $\cS=\cX_0\cup\dots\cup\cX_N$; this family satisfies \eqref{eq:sparse}. Let $u=v=w$, where $w$ is the multiple of the indicator function of $\bigcup\cX_N$ with $\int w=1$. For $Q\in\cX_k$ we have $w(Q)=1/P_k$ and $|Q|^{\gamma/n}w_Q=X_k/P_k\ge\frac12$. So $A_\cS^\gamma w\ge\frac12N$ on the support of $w$, and the norm on the left side of \eqref{eq:rahm} is at least $\frac12N$ for $f=1$ on $[0,1)^n$, while $\|f\|_{L^p(u)}=1$.
++For instance, \eqref{eq:rahm} is false for $\psi(t)=(1+|\log_2t|)^{1+\delta}$ if $0<\delta\le q-1$. For $p=2$ and $\psi$ as in (b) the condition $\int_0^\infty\psi^{-1/2}\frac{dt}t<\infty$ is necessary and sufficient. Part (a) is the argument of Rahm and Spencer \cite{RS} for $\gamma=0$. The weights in the proof of (b) are of the kind used by Sawano, Sugano and Tanaka \cite{SST} to disprove the analogue for fractional integrals of a conjecture of Muckenhoupt and Wheeden. With a variant of these weights He \cite{He} (unrefereed preprint) showed that separated Orlicz bump conditions do not imply the corresponding bounds for fractional integrals.
+ 
+-Now let $Q$ be a cube of side $\ell$ with $w(Q)>0$, and let $t=|Q|^{\gamma/n}w_Q=\ell^{\gamma-n}w(Q)$. We claim that there is a $y\in(0,1]$ with
++\begin{proof}
++(a) We may assume that $\inf\psi=1$. The proof of Lemma~\ref{lem:testing}(a) also works with the coefficients $|Q|^{\gamma/n}$. So it suffices to estimate, for $R\in\cD$, the sum over the cubes $Q\in\cS_R$. For $i\in\Z$ let $\cC_i$ be the set of all $Q\in\cS_R$ with $2^i\le u_Q<2^{i+1}$. The cubes of $\cC_i$ that contain a given point are nested. Since $\gamma>0$, the sum of the numbers $|Q|^{\gamma/n}u_Q$ over these cubes is at most $C_\gamma$ times the term of the largest one. With $m_i=\sup\{1/\psi(t)\colon2^i\le t<2^{i+1}\}$ we get
+ \[
+-t\le Cy,\qquad|\log_2\ell|\le C(N+|\log_2y|),
++\int_R\Bigl(\sum_{Q\in\cC_i}|Q|^{\gamma/n}u_Q\one_Q\Bigr)^pv\,dx\le C\sum_{Q\in\max\cC_i}|Q|^{\gamma p/n}u_Q^{p-1}v_Q\,u(Q)\le C\,L_1m_i\,u(R).
+ \]
+-where $C$ depends on $n$, $\gamma$ and $\beta$ only. If $\ell\ge1$, let $y=\ell^{\gamma-n}$. If $\beta^{-k-1}\le\ell<\beta^{-k}$ with $0\le k<N$, then $Q$ meets at most $2^n$ cubes of $\cX_k$, so $t\le\beta^{(n-\gamma)(k+1)}2^n/P_k\le C$, and we take $y=1$. If $\ell<\beta^{-N}$, then $w\le\beta^{nN}/P_N$ gives $t\le(\ell\beta^N)^\gamma$, and we take $y=(\ell\beta^N)^\gamma$. Since $w_Q=t\,\ell^{-\gamma}$, we get
++We take the $p$-th roots and sum over $i$. As in the proof of Theorem~\ref{thm:averages}, $\sum_im_i^{1/p}\le C\bigl(1+\int_0^\infty\psi^{-1/p}\frac{dt}t\bigr)$. The dual testing inequality is proved in the same way with $\psi^{-1/p'}$.
++
++(b) We may assume that $\omega(0)=1$ and $A\ge\omega(1)$. Let $\eta_k=\omega(k)^{-1/q}$ for $k\ge0$. This sequence is nonincreasing, $\eta_0=1$, and $\eta_{k-1}\le A^{1/q}\eta_k$ for $k\ge1$, since $k\le2(k-1)$ for $k\ge2$. Let $\beta$ be a power of $2$ with $\beta^\gamma\ge8A^{1/q}$ and $\beta^{n-\gamma}\ge2$, and let $X_k=\beta^{(n-\gamma)k}/\eta_k$. Then $2\le X_k/X_{k-1}\le A^{1/q}\beta^{n-\gamma}$. Let $P_0=1$ and, for $k\ge1$, let $c_k$ be the smallest integer with $c_k\ge X_k/P_{k-1}$, and $P_k=c_kP_{k-1}$. By induction $X_k\le P_k\le X_k+P_{k-1}\le2X_k$, and so $c_k\le2X_k/X_{k-1}\le\frac14\beta^n$. Let $\cX_0=\{[0,1)^n\}$, and let $\cX_k$ consist of $c_k$ of the $\beta^n$ dyadic subcubes of side $\beta^{-k}$ of each cube of $\cX_{k-1}$. For $N\ge1$ let $\cS=\cX_0\cup\dots\cup\cX_N$; this family satisfies \eqref{eq:sparse}. Let $u=v=w$, where $w$ is the multiple of the indicator function of $\bigcup\cX_N$ with $\int w=1$. For $Q\in\cX_k$ we have $w(Q)=1/P_k$ and $|Q|^{\gamma/n}w_Q=\beta^{(n-\gamma)k}/P_k\ge\frac12\eta_k$. So $A_\cS^\gamma w\ge\frac12\sum_{k=0}^N\eta_k$ on the support of $w$. The norm on the left side of \eqref{eq:rahm} is at least as large for $f=1$ on $[0,1)^n$, while $\|f\|_{L^p(u)}=1$. It tends to $\infty$ as $N\to\infty$, because $\sum_k\omega(k)^{-1/q}=\infty$.
++
++We show that $L_1$ and $L_2$ are bounded by a constant that does not depend on $N$. Let $Q$ be a cube of side $\ell$ with $w(Q)>0$, and let $t=|Q|^{\gamma/n}w_Q=\ell^{\gamma-n}w(Q)$. We claim that there are $y\in(0,1]$ and $k\in\{0,\dots,N\}$ with
+ \[
+-\psi(w_Q)\le\bigl(1+|\log_2t|+\gamma|\log_2\ell|\bigr)^{1+\delta}\le C\,N^{1+\delta}(1+|\log_2t|)^{1+\delta}(1+|\log_2y|)^{1+\delta} .
++t\le C\,y\,\eta_k,\qquad|\log_2\ell|\le C(k+1+|\log_2y|),
+ \]
+-As $t\le Cy$ and $y\le1$, the products $t^p\psi(w_Q)$ and $t^{p'}\psi(w_Q)$ are at most $CN^{1+\delta}$, now with $C$ depending also on $p$ and $\delta$. So the right side of \eqref{eq:rahm} is at most $C N^{(1+\delta)/\min(p,p')}$, and this is $o(N)$ as $N\to\infty$.
++where $C$ depends on $n$, $\gamma$ and $\beta$ only. If $\ell\ge1$, let $y=\ell^{\gamma-n}$ and $k=0$. If $\beta^{-k-1}\le\ell<\beta^{-k}$ with $0\le k<N$, then $Q$ meets at most $2^n$ cubes of $\cX_k$, so $t\le\beta^{(n-\gamma)(k+1)}2^n/P_k\le C\eta_k$, and we take $y=1$. If $\ell<\beta^{-N}$, then $w\le\beta^{nN}/P_N$ gives $t\le(\ell\beta^N)^\gamma\eta_N$, and we take $y=(\ell\beta^N)^\gamma$ and $k=N$. Now $w_Q=t\,\ell^{-\gamma}$, so $|\log_2w_Q|\le|\log_2t|+C(k+1+|\log_2y|)$. The doubling property of $\omega$ gives
++\[
++t^q\,\psi(w_Q)\le C\,t^q\bigl(\omega(|\log_2t|)+\omega(k)+\omega(|\log_2y|)\bigr)\le C\bigl(t^q\omega(|\log_2t|)+\eta_k^q\,\omega(k)+y^q\omega(|\log_2y|)\bigr)\le C ,
++\]
++because $\eta_k^q\,\omega(k)=1$, $t\le C$, $y\le1$, and $\omega(s)\le C(1+s)^C$. Since $t\le C$, the same bound holds for $t^p\psi(w_Q)$ and $t^{p'}\psi(w_Q)$, and hence for $L_1$ and $L_2$.
++\end{proof}
+ 
+ \subsection{Open points}
+-For growth functions that do not satisfy the hypothesis of Theorem~\ref{thm:sharp} for any $\theta>0$ we do not know whether the convergence of the integrals \eqref{eq:I} is necessary. We have not considered matrix weights, or estimates from $L^p(u)$ to $L^q(v)$ with $p\ne q$. For fractional sparse operators of positive order and $p=q$ we do not know which integrability condition on $\psi$ is the right one in \eqref{eq:rahm}.
++We have not considered matrix weights, or estimates from $L^p(u)$ to $L^q(v)$ with $p\ne q$. For $p\ne2$ there is a gap between the two parts of Proposition~\ref{prop:frac}.
+ 
+ \subsection*{Acknowledgments}
+ The proofs in this paper were generated using Grok Bot using Grok Build.

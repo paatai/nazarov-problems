@@ -1,0 +1,2 @@
+Lemma 5.4: L1 norm of a cap piece divided by r*delta^2
+  r=   100  (delta*sqrt(r), ratio): [(1, np.float64(7.739)), (2, np.float64(5.946))]

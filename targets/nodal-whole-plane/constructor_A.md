@@ -2,6 +2,7 @@ Curated by Paata Ivanisvili
 
 # N093 (a) in the whole plane: circuits from a four-arm bound, and what is missing for the random plane wave
 
+*Changes at 04:06 PT:* fixes F1–F8 of `audit_hostile_A.md` (credits, wording); no statement has changed its number or content.
 *Changes after the version of 03:28 PT:* new are Corollary 7.4, Section 9 (Theorem G) and the numerical illustration in Section 11; the old Sections 9–13 are now 10–14; the proof of Lemma 3.1 has one clearer sentence. Theorems A–E and Proposition F and their proofs are otherwise unchanged.
 
 Problem: N093 (Nazarov–Sodin 2016, Section 1.1.3), part (a), $m=2$. Target `nodal-whole-plane`. Constructor A. Started 02:25 PT, 22 December 2026.
@@ -77,7 +78,7 @@ connected, there is a Jordan curve in $V$, arbitrarily close to $W$, that surrou
 Hence, using stationarity and $F\sim-F$,
 $$\mathbb P\{A(z;r,R)\text{ is not crossed by }\{F>0\}\}=p(r,R)=\mathbb P\{A(z;r,R)\text{ is not crossed by }\{F<0\}\}.\tag{3.1}$$
 
-*Alternation.* If $q\ge1$ components of $\{F>0\}\cap A$ cross the annulus $A$, then exactly $q$ components of $\{F<0\}\cap A$ cross it and exactly $2q$ components of $Z\cap A$; the crossing components alternate in sign in cyclic order. (Between two neighbouring crossing components of the same sign there is, by the argument of Lemma 3.1 in the topological rectangle between them, a crossing component of the other sign; and neighbouring crossing components of different signs are separated by exactly one
+*Alternation.* Let $q$ components of $\{F>0\}\cap A$ cross the annulus $A$, and let $q\ge2$, or $q=1$ and suppose that $\{F<0\}$ crosses $A$ too. Then exactly $q$ components of $\{F<0\}\cap A$ cross it and exactly $2q$ components of $Z\cap A$; the crossing components alternate in sign in cyclic order. (Between two neighbouring crossing components of the same sign there is, by the argument of Lemma 3.1 in the topological rectangle between them, a crossing component of the other sign; and neighbouring crossing components of different signs are separated by exactly one
 crossing arc of $Z$.) In a topological rectangle, for instance $S_\varphi(t,n)$, the crossing components also alternate in sign, in the order from left to right.
 
 ## 4. Proof of Theorem A
@@ -88,7 +89,7 @@ crossing arc of $Z$.) In a topological rectangle, for instance $S_\varphi(t,n)$,
 
 *Last statement.* If (i) fails, then (iii) fails, i.e. $\limsup_{r\to\infty}\sup_{R>r}p(r,R)=0$. $\square$
 
-*Remark.* No independence of different scales is used. So any lower bound for the probability of circuits along one sequence of scales settles part (a).
+*Remark.* The implication (iii)$\Rightarrow$(i) is the *box lemma* of A. Gandolfi, M. Keane, L. Russo, Ann. Probab. 16 (1988), no. 3, 1147–1157; Muirhead, Rivera and Vanneuville use it in the same way. No independence of different scales is used. So any lower bound for the probability of circuits along one sequence of scales settles part (a).
 
 ## 5. Proofs of Theorem B and Theorem D
 
@@ -119,7 +120,7 @@ ergodic random colouring of the plane with locally finite regular interfaces who
 
 ## 6. Proof of Theorem C
 
-The geometry is that of Tassion (Ann. Probab. 44 (2016), 3385–3398), in the form of `nodal-domain-bounded`, Section 7. New is only the observation that infinitely many good scales are enough, so that neither mixing nor uniqueness is used. We give all steps. Let $\eta(k,q)$ be the constant of (WA). $B_s=[-s,s]^2$; $f_s(\varrho)$ is the probability that $\{F>0\}$ joins the left and the right side of $[0,\varrho s]\times[0,s]$ inside this rectangle. By duality in the square, the
+The geometry is that of Tassion (Ann. Probab. 44 (2016), 3385–3398), in the form of `nodal-domain-bounded`, Section 7. That infinitely many good scales are enough, without mixing, is said by Tassion himself (Remark 3 and the end of Section 2 there); the deterministic geometry is isolated in Proposition 2.16 of Muirhead, Rivera and Vanneuville (proof by Köhler-Schindler), and L. Köhler-Schindler and V. Tassion, Duke Math. J. 172 (2023), no. 4, 809–838, treat all scales without independence. New is only that the qualitative property (WA) can replace positive association. We give all steps. Let $\eta(k,q)$ be the constant of (WA). $B_s=[-s,s]^2$; $f_s(\varrho)$ is the probability that $\{F>0\}$ joins the left and the right side of $[0,\varrho s]\times[0,s]$ inside this rectangle. By duality in the square, the
 symmetry $(x_1,x_2)\mapsto(x_2,x_1)$ and $F\sim-F$
 $$f_s(1)=\tfrac12\qquad(s>0).\tag{6.1}$$
 For $0\le\alpha\le\beta'\le\frac s2$ let $\mathcal H_s(\alpha,\beta')$ be the event that $\{F>0\}\cap B_{s/2}$ has a component that meets the left side of $B_{s/2}$ and $\{\frac s2\}\times[\alpha,\beta']$. Let $\mathcal X_s(\alpha)$ be the event that $\{F>0\}\cap B_{s/2}$ has a component that meets all four segments $\{\pm\frac s2\}\times[\alpha,\frac s2]$, $\{\pm\frac s2\}\times[-\frac s2,-\alpha]$.
@@ -192,7 +193,7 @@ $g_{k'+1,\varphi^+}(T_1,T_2)\ge\frac12-9\delta>9\delta$, and by Lemma 7.1 it is 
 
 For $1\le t<t_0$ let $K=t_0K_0$. A crossing of $S_\varphi(t,Kt)$ contains a crossing of $S_\varphi(t_0,K_0t_0)$. So each of the alternatives for $(t_0,K_0)$ implies the same alternative for $(t,K)$. For $t\ge t_0$ both alternatives remain true if $K_0$ is replaced by $K\ge K_0$.
 
-*Last statement.* Let $\limsup_Ra_4(R,\kappa R)<1$. Choose $R_0$ and $\varepsilon_0>0$ with $a_4(R,\kappa R)\le1-2\varepsilon_0$ for $R\ge R_0$. If four disjoint arcs of $Z$ cross $A(0;t_1,t_2)$ with $t_2\ge\kappa t_1$, then four cross $A(0;t_1,\kappa t_1)$. So for $k=4$, $\varepsilon\le\varepsilon_0$ and $t\ge R_0$ alternative (ii) is impossible, and (i) holds with $K=K(\varepsilon)$. For $1\le t<R_0$ use a crossing of $S_\varphi(R_0,K(\varepsilon)R_0)$ as before. $\square$
+*Last statement.* Let $\limsup_Ra_4(R,\kappa R)<1$; as $a_4(R,\cdot)$ is non-increasing in the outer radius, we may assume $\kappa\ge2$. Choose $R_0$ and $\varepsilon_0>0$ with $a_4(R,\kappa R)\le1-2\varepsilon_0$ for $R\ge R_0$. If four disjoint arcs of $Z$ cross $A(0;t_1,t_2)$ with $t_2\ge\kappa t_1$, then four cross $A(0;t_1,\kappa t_1)$. So for $k=4$, $\varepsilon\le\varepsilon_0$ and $t\ge R_0$ alternative (ii) is impossible, and (i) holds with $K=K(\varepsilon)$. For $1\le t<R_0$ use a crossing of $S_\varphi(R_0,K(\varepsilon)R_0)$ as before. $\square$
 
 **Corollary 7.3 (almost circuits at all scales).** Let $\rho$ be as in Theorem E and $\limsup_Ra_4(R,\kappa R)<1$ for some $\kappa$. For all $\varphi\in(0,\pi)$, $\varepsilon>0$ there is $K$ such that for every $t\ge1$, with probability $\ge1-\varepsilon$, each of the sets $\{F>0\}$ and $\{F<0\}$ contains a path in $S_\varphi(t,Kt)$ from the ray $\arg x=\varphi$ to the ray $\arg x=-\varphi$. (Duality in the rectangle $S_\varphi(t,Kt)$.)
 
@@ -208,7 +209,7 @@ at which many arms are almost certain. We cannot exclude this alternative. 3. Th
 
 ## 8. Proof of Proposition F
 
-(i) Almost surely $0$ is a regular value of $f_n$, $n\ge1$. *Facts on $\mathbb{RP}^2=\mathbb S^2/\pm$.* A two-sided simple closed curve $C$ bounds a closed disc $D_C$, and its other side is a Möbius band. The complement of a one-sided simple closed curve is a disc; so two one-sided curves always meet. For disjoint two-sided $C,C'$ the discs $D_C,D_{C'}$ are disjoint or nested.
+(i) (Known: Eremenko, Jakobson and Nadirashvili 2007, Section 1. We include a proof.) Almost surely $0$ is a regular value of $f_n$, $n\ge1$. *Facts on $\mathbb{RP}^2=\mathbb S^2/\pm$.* A two-sided simple closed curve $C$ bounds a closed disc $D_C$, and its other side is a Möbius band. The complement of a one-sided simple closed curve is a disc; so two one-sided curves always meet. For disjoint two-sided $C,C'$ the discs $D_C,D_{C'}$ are disjoint or nested.
 
 *$n$ even.* $f_n$ is a function $g$ on $\mathbb{RP}^2$. Its zero set is a finite, non-empty union of disjoint smooth circles; they are two-sided because $g$ changes sign across them. Let $D_1,\dots,D_q$ be the maximal discs among the $D_C$. They are disjoint, and $\Omega'=\mathbb{RP}^2\setminus\bigcup D_j$ is connected. It is a component of $\{g\ne0\}$, and it contains a one-sided simple closed curve $\gamma'$. So its preimage $\Omega_n$ in $\mathbb S^2$ is connected and $-\Omega_n=\Omega_n$. Every other component of $\{g\ne0\}$ lies in a
 disc $D_j$; its preimage consists of two components, exchanged by $x\mapsto-x$. The preimage $\gamma$ of $\gamma'$ is a simple closed curve with $-\gamma=\gamma$. Let $U_1,U_2$ be the components of $\mathbb S^2\setminus\gamma$. If $-U_1=U_1$, then $x\mapsto-x$ would have a fixed point in the closed disc $\bar U_1$ (Brouwer). So $-U_1=U_2$, and $\gamma$ separates $p$ from $-p$ for $p\notin\gamma$.
@@ -265,10 +266,10 @@ $\mathbb T$. 3. For smooth Gaussian fields with a covariance of compact support 
 
 ## 10. The test model: what cannot suffice
 
-All facts in this section are quoted from the literature (from memory: Pemantle, Ann. Probab. 19 (1991); Benjamini, Lyons, Peres, Schramm, Ann. Probab. 29 (2001); Kenyon, Acta Math. 185 (2000)). Let $T$ be the uniform spanning tree of $\mathbb Z^2$, $T^*$ the dual tree. Thicken $T$ (colour $+$) and $T^*$ (colour $-$) so that they are separated by one smooth curve, and apply a uniform random translation. This colouring of $\mathbb R^2$ is stationary, mixing, invariant under the symmetries of the square and under the exchange of
+All facts in this section are quoted from the literature (from memory: Pemantle, Ann. Probab. 19 (1991); Benjamini, Lyons, Peres, Schramm, Ann. Probab. 29 (2001); Kenyon, J. Math. Phys. 41 (2000), no. 3, 1338–1363). Let $T$ be the uniform spanning tree of $\mathbb Z^2$, $T^*$ the dual tree. Thicken $T$ (colour $+$) and $T^*$ (colour $-$) so that they are separated by one smooth curve, and apply a uniform random translation. This colouring of $\mathbb R^2$ is stationary and ergodic (under $\mathbb Z^2$ it is mixing), invariant under the symmetries of the square and under the exchange of
 colours; its interface is smooth and locally finite. Both colours have exactly one unbounded component. So (a) fails.
 
-*Consequences.* 1. (a) for the random plane wave cannot follow from stationarity, mixing, symmetry, the exchange of signs, planarity, compactness, and the slit-plane theorem alone; all these properties hold for the test model. 2. In the test model the four-arm exponent is $\frac34<1$ (two disjoint branches; Kenyon's exponent $\frac{k^2-1}4$ for $k=2$). This agrees with Theorem D and shows that the hypothesis of Theorem B is not a technical one. 3. *Finiteness or uniqueness.* The interface between $T$ and $T^*$ is a single
+*Consequences.* 1. (a) for the random plane wave cannot follow from stationarity, ergodicity, symmetry, the exchange of signs, planarity, compactness, and the slit-plane theorem alone; all these properties hold for the test model. 2. In the test model the four-arm exponent is $\frac34<1$ (two disjoint branches; exponent $\frac{k^2-1}4$ for $k$ disjoint branches, Theorems 5.8 and 5.10 of Kenyon's paper, for $k=2$). This agrees with Theorem D and shows that the hypothesis of Theorem B is not a technical one. 3. *Finiteness or uniqueness.* The interface between $T$ and $T^*$ is a single
 bi-infinite curve. If one puts $2j$ parallel strips of alternating colours along it, one gets $j+1$ unbounded components of each colour. So uniqueness cannot follow from the soft properties either. 4. *Projective plane.* A spanning tree $T$ of a graph that is embedded in $\mathbb{RP}^2$ with disc faces, and its dual complement $T^*$, satisfy the alternative of Proposition F: by Euler's formula $T^*$ is connected with exactly one cycle, and this cycle is one-sided. So the exact alternative for $f_n$, $n$ even, gives a circuit at
 the largest scale, but no information on smaller scales.
 
@@ -294,11 +295,12 @@ Ann. Probab. 44 (2016), 3385–3398 (Sections 1–3). F. R. Klausen, N. Kravitz,
 
 Searched on arXiv (22 December 2026): "four-arm" with "Russo-Seymour-Welsh" (0), with FKG and percolation (1, a quantitative Burton–Keane estimate under FKG), "four-arm exponent" (2, models with positive association), RSW with "without FKG" (1, the paper above), "without positive association" with crossing probabilities (0). Nothing similar to Theorems B or E.
 
-- Theorem B: **NEW AS FAR AS WE CAN TELL.** The proof is short; gluing of arms by uniqueness is a standard device where positive association is available, the point here is that it replaces it.
-- Theorem C: the geometry is Tassion's; new is that a weak association of connection events is enough without mixing and without uniqueness.
+- Theorem B: **NEW AS FAR AS WE CAN TELL.** The proof is short. Gluing of crossing clusters by local uniqueness is standard in static renormalization, also without positive association (Á. Pisztora, Probab. Theory Related Fields 104 (1996), 427–466; P. Antal, Á. Pisztora, Ann. Probab. 24 (1996), 1036–1048). The point here is what it gives at the self-dual level.
+- Theorem C: the geometry, and the remark that infinitely many scales suffice without mixing, are Tassion's; with the box lemma, boundedness without mixing and uniqueness was known for positively associated fields. New is that (WA) can replace positive association; for fields with the symmetries of the square this improves Theorem 1 of `nodal-domain-bounded` (no condition on the spectral density near $0$).
 - Theorem E: **NEW AS FAR AS WE CAN TELL.**
 - Theorem G: **NEW AS FAR AS WE CAN TELL**; the symmetric-domain argument and the exploration of extremal crossings are classical for independent percolation. Searches: "k-dependent" with percolation and planar (0), "finite range" with "box-crossing" (0), "dependent percolation" with "self-dual" (0), "box-crossing property" with dependent (2, with positive association).
-- Theorem A, Proposition F: elementary; Theorem A is the observation made in the task.
+- Theorem A: elementary; (iii)$\Rightarrow$(i) is the box lemma of Gandolfi, Keane and Russo (1988).
+- Proposition F (i): **known**, A. Eremenko, D. Jakobson, N. Nadirashvili, Ann. Inst. Fourier 57 (2007), no. 7, 2345–2360, Section 1. (ii) is a reformulation.
 
 ## 13. Steps an auditor should attack hardest
 
@@ -329,5 +331,5 @@ Let $F$ be a centred stationary Gaussian field on $\R^2$ whose spectral measure 
 \item \emph{(9).} If (a) fails, then every disc of radius $R$ is joined to distance $KR$ by a component of $\{F>0\}$ with probability tending to $1$. Take about $2\pi K$ such discs that form a closed chain around the disc $|x|\le R$. If no disc of the chain has four arms, neighbouring arms belong to the same crossing component. So all arms are joined, and there is a closed curve of $\{F>0\}$ around $|x|\le R$. This contradicts the failure of (a), unless four arms occur with probability at least $c/K$.
 \item \emph{(10).} The slit-plane theorem (7) uses the ergodic theorem. Its uniform version uses a zero--one law at finite scales: observables that live at scale $\ell$ have small variance after averaging over a region of size $\beta\gg\ell$, uniformly in $\ell$, and by Ramsey's theorem there are scales at which crossing events are almost invariant under such translations.
 \end{itemize}
-The uniform spanning tree of $\Z^2$ and its dual tree give a colouring of the plane with all the soft properties of the sign of $F$ (stationarity, mixing, symmetries, exchange of the signs) for which the answer to (a) is negative; its four-arm exponent is $\frac34$. So a proof of (a) for the random plane wave needs an additional property of this field.
+The uniform spanning tree of $\Z^2$ and its dual tree give a colouring of the plane with many soft properties of the sign of $F$ (stationarity, ergodicity, symmetries, exchange of the signs) for which the answer to (a) is negative; its four-arm exponent is $\frac34$. So a proof of (a) for the random plane wave needs an additional property of this field.
 ```

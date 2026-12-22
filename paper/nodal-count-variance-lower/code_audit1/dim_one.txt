@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Output of dim_one.py
+l=0.0: E NZ = 10.205 +- 0.097, formula 10.173; E Z^2 = 63.89, formula 63.92; Var N = 4.437 >= 1.619; Var N_ES = 1.236; max |N_LS-2N_ES| = 2
+l=1.0: E NZ = 5.881 +- 0.093, formula 5.977; E Z^2 = 62.15, formula 61.92; Var N = 5.297 >= 0.577; Var N_ES = 1.306; max |N_LS-2N_ES| = 2
+l=1.5: E NZ = 15.080 +- 0.181, formula 15.164; E Z^2 = 294.98, formula 293.47; Var N = 3.788 >= 0.784; Var N_ES = 0.928; max |N_LS-2N_ES| = 2

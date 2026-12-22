@@ -2,8 +2,8 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): linear statistics of zeros of the GEF at the critical scale (problem N078), statements A, B, C, D
 
-Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:43 PT.
-Files read: `blind_statements_A.md` (md5 e32d750f...), `blind_statements_B.md` (dde23dbc...), `blind_statements_C.md` (94c5cbe4...). No other file of the folder was opened and the folder was not listed. The level-2 hints were not opened.
+Started 22 December 2026, 02:02 PT (first attempt lost, restarted 02:47 PT). First version (statements A, B): 03:37 PT. Statements C added: 03:39 PT. Theorem 10 and Corollary 11 (statements D) added: 04:09 PT.
+Files read: `blind_statements_A.md` (md5 e32d750f...), `blind_statements_B.md` (dde23dbc...), `blind_statements_C.md` (94c5cbe4...), `blind_statements_D.md` (d49d31b4..., read at 03:44 PT). No other file of the folder was opened and the folder was not listed. The level-2 hints were not opened.
 
 ## Verdicts
 
@@ -12,12 +12,15 @@ Files read: `blind_statements_A.md` (md5 e32d750f...), `blind_statements_B.md` (
 | A: Theorem 1 (pressure) | **VALID**; also p(s) = sup_L L^{-2}log Z_L(s) for s > 0 | 2.1 |
 | A: Theorem 2 (critical scale) | **VALID** | Section 4 |
 | A: Theorem 3 (spread deviation, linear part) | **VALID** | 4.6 |
-| B: Theorem 4 (critical point -2/pi) | **VALID**; explicit: 1/pi <= p(-2/pi) <= (log 2pi - gamma)/pi; the term gamma/2 in (b) can be dropped | Section 3 |
+| B: Theorem 4 (critical point -2/pi) | **VALID**; the term gamma/2 in (b) can be dropped; **p(-2/pi) = (log 2pi - gamma)/pi** | Sections 3, 7 |
 | B: Corollary 5 | **VALID** | Section 5 |
 | C: Theorem 6 (all bounded h) | **VALID** | (a) Section 4, (b) Section 6 |
 | C: Theorem 7 (Gaussian part) | **VALID** | Section 3 |
 | C: Corollary 8 | **VALID** | Section 6 |
 | C: Corollary 9 (one formula for all t) | **VALID**, given the four quoted results of the project (not re-proved here) | Section 6 |
+| D: Theorem 10 (lower bound for p') | **VALID** | Section 7 |
+| D: Corollary 11 (sharp criterion) | **VALID** | Section 7 |
+| D: Theorem 12, Corollary 13 | in progress | |
 
 ## 1. Tools
 
@@ -230,4 +233,35 @@ By Theorem 2 for h_d, liminf r^{-2}log P(n-bar(r,h) > kappa) >= -J_+^{(d)}(2kapp
 (5) beta = oo (only for M_+ > 0). With c_k = t_k/r_k^3 -> oo, L_k ~ (t_k^2/(2M_+^2r_k^2))log c_k, and R_k = r_k^4J_h(c_k) ~ r_k^4(c_k^2/(2M_+^2))log c_k, the same. QED
 
 **Numerical checks (evidence only, `code_blind_A/`).** `check_inequalities.py`: (I1)-(I3) for 60 random configurations of 3 or 4 linear forms in C^3 (smallest slack 0.030, 0.49, 0.070) and the identity behind (I4). `check_pressure.py`: for N = 4, 8, 16 the quantity (pi N)^{-1}log E exp(s int_{|z|^2<N}(log|F_N^|+gamma/2)) minus its Gamma-function part is convex in s, up to a small linear boundary term that decreases with N. For s = -0.6, N = 16 it is 0.0797, slightly above the asymptotic bound (|s|/2)(log 2pi - 1 - gamma) = 0.0782; this is within the finite-size term O(N^{-1/2}log N) of Section 3 (with the exact S_16 in place of its limit the bound is about 0.09).
+
+## 7. Statements D: Theorem 10 and Corollary 11
+
+Notation: tau = 1 + pi s/2 in (0,1) for -2/pi < s < 0; F_N, D_R, n = N-1, q, Delta, ||q||, omega as in Section 3.
+
+**Lemma 4.** For -2/pi < s < 0 and every disc D, log E exp(s int_D U) <= |D| p(s).
+*Proof.* Put c = |s| and f(E) = Lam(-c1_E) for bounded measurable E. By (I1) with a = c1_{A n B}, b = c1_{A\B}, w = c1_{B\A}: f(A u B) + f(A n B) >= f(A) + f(B). Replacing repeatedly a pair of sets by its union and intersection (the multiplicity function sum_i 1_{A_i} does not change) one gets sum_i f(A_i) <= sum_{j>=1} f(L_j), L_j = {sum_i 1_{A_i} >= j}. Apply this to the translates D+v, v in hZ^2 n [0,M]^2. Their number is >= (M/h)^2, the multiplicity is <= (1+e(h))|D|/h^2 with e(h) -> 0, and every L_j is contained in a square of side M+C, so f(L_j) <= (M+C)^2p(s). Hence (M/h)^2f(D) <= (1+e(h))(|D|/h^2)(M+C)^2p(s). Let M -> oo, h -> 0. QED
+
+**Lemma 5 (the critical ensemble).** Let mu_N be the probability measure on {(z_1,...,z_n): |z_i|^2 <= 4N} with density proportional to |Delta|^2 prod e^{-V(z_i)}, V as in the proof of Theorem 4 (V(w) = |w|^2-N+N log N for |w|^2 <= N, N log|w|^2 for |w|^2 >= N), and S'_N = pi^{-n}(prod_{k=0}^n k!)e^{N^2/2}int_{|z_i|^2<=4N}|Delta|^2 prod e^{-V(z_i)}. For N >= 2:
+ (a) log S'_N >= N log N + N(log 2pi - 1) - C log N; (b) E_{mu_N} log||q||^2 <= N log N - N + C log N; (c) E_{mu_N} log|q^(z)| >= (N log N - N)/2 - C log N for all |z|^2 <= N.
+*Proof.* Let h_k = int_{|w|^2<=4N}|w|^{2k}e^{-V}dA = pi[ e^NN^{-N}int_0^N x^ke^{-x}dx + int_N^{4N}x^{k-N}dx ]. Since x - N log x >= N - N log N, we have
+ (7.1) e^NN^{-N}e^{-x} <= x^{-N} for x >= N, so h_k >= pi e^NN^{-N}int_0^{4N}x^ke^{-x}dx >= pi e^NN^{-N}k!(1-e^{-cN}), 0 <= k <= N-1.
+(a) S'_N = pi^{-n}(prod_{k<=n}k!)e^{N^2/2}n! prod_{k<n}h_k; insert (7.1) and the asymptotics of sum_{k<N}log k! as in Section 3. (b) E prod|z-z_i|^2 = h_n sum_{k=0}^n|z|^{2k}/h_k for this ensemble, and ||q||^2 = pi^{-1}int|q^|^2dA, so E||q||^2 = h_n sum_{k<=n}k!/h_k. As h_n <= pi e^NN^{-N}n!( 1 + N^Ne^{-N}log 4/n! ) <= CN^{1/2}pi e^NN^{-N}n!, E||q||^2 <= CN^{3/2}(N-1)!; use Jensen. (c) The process is determinantal with a rotation-invariant weight; therefore the expectation of sum_i u(z_i) is sum_{k<n}E u(w_k), where w_k has density |w|^{2k}e^{-V(w)}/h_k. The mean of log|z-w| over the arguments of w is log max(|z|,|w|). So with y = |z|^2, x_k = |w_k|^2, E log|q^(z)| = (1/2)sum_{k<n}E log max(y,x_k) - y/2. By (7.1), up to an error e^{-cN} in probability, x_k is stochastically larger than min(G_k,N), G_k a Gamma(k+1) variable. Let T(y) = sum_{k<n}E log max(y,min(G_k,N)), 0 < y <= N. Then T(N) = n log N and T'(y) = y^{-1}sum_{k<n}P(G_k < y) = y^{-1}E min(Poisson(y),n) <= 1, so T(y) >= n log N - (N-y), and E log|q^(z)| >= (n log N - N)/2 - C. QED
+
+**Proposition 3.** p(s) >= (log 2pi - gamma)/pi - C tau(1+log(1/tau)) for -2/pi < s < 0, with an absolute C. Together with Theorem 4(a): **p(-2/pi) = (log 2pi - gamma)/pi.**
+*Proof.* We may assume that tau is small. Let N = ceil(tau^{-6}), R^2 = (1-tau)^2N, X = int_{D_R}U, X_N = int_{D_R}(log|F_N^|+gamma/2).
+*Step 1: E e^{sX_N} <= 4 E e^{sX}.* We follow the proof of Lemma 3. On |z| <= R+6 we have |z|^2 <= (1-tau)N, so T = F-F_N has variance <= e^{-c tau^2N} <= e^{-cN^{2/3}}. Take B = N^{3/5}. The exceptional events have probability <= exp(-cB^2/log B) <= exp(-cN^{6/5}/log N), and outside them |X-X_N| <= 1, because log(1/eta)/B >= cN^{1/15}. Let q = (1-tau/2)/(1-tau), 1/q' = 1-1/q >= tau/2 >= N^{-1/6}/4. By superadditivity for the field F_N ((I1) holds for every Gaussian field) and E(log|F_N^|+gamma/2) <= 0, E e^{qsX_N} is at most the same expectation with D_{N^{1/2}} in place of D_R, and this is <= e^{CN} by the explicit bound in the proof of Theorem 4(a) (there with beta/N = 1-tau/2). By Hoelder the part of E e^{sX_N} over the exceptional events is <= e^{CN}exp(-cN^{6/5-1/6}/log N) <= 1 <= E e^{sX}.
+*Step 2: lower bound for E e^{sX_N}.* Let 2 beta = |s| pi R^2 = 2(1-tau)R^2 and K = N - beta; then tau N <= K <= 3 tau N. As in Section 3 (radial part; integration over a)
+ E exp( s int_{D_R}log|F_N^| ) = [Gamma(K)/Gamma(N)] pi^{-n}(prod_{k=0}^n k!) int_{C^n}|Delta|^2||q||^{-2K}exp( s int_{D_R}log|q^|dA )dA(z_1)...dA(z_n).
+The measure rho = (2K)^{-1}[ (2/pi)1_{D(0,N^{1/2})} - |s|1_{D_R} ]dA is a probability measure on |z|^2 <= N: it is >= 0, and its mass is (2N-2beta)/2K = 1. So s int_{D_R}log|q^| = -(2/pi)int_{|z|^2<N}log|q^| + 2K int log|q^|d rho. Restrict the integral to |z_i|^2 <= 4N; as in Section 3, (2/pi)int_{|z|^2<N}log|q^| = sum V(z_i) - N^2/2. Hence by Jensen and Lemma 5
+ E exp( s int_{D_R}log|F_N^| ) >= [Gamma(K)/Gamma(N)] S'_N exp( -K E_{mu_N}( log||q||^2 - 2 int log|q^|d rho ) ) >= [Gamma(K)/Gamma(N)] S'_N N^{-CK}.
+With log Gamma(K) >= K log K - K - C log N and s(gamma/2)pi R^2 = -(1-tau)R^2 gamma >= -gamma N,
+ log E e^{sX_N} >= -N log N + N + N log N + N(log 2pi - 1) - gamma N - CK log N = N(log 2pi - gamma) - C'K log N.
+*Step 3.* By Lemma 4 and Step 1, pi R^2p(s) >= log E e^{sX} >= log E e^{sX_N} - log 4. Since R^2 <= N, K <= 3 tau N and log N <= C(1+log(1/tau)), the claim follows (if the right side of the claim is negative there is nothing to prove). Let tau -> 0 for the last statement. QED
+
+**Theorem 10.** p'_+-(s) >= -C(1+log(1/(1+pi s/2))) for -2/pi < s < 0. **VALID.**
+*Proof.* p is convex and finite at -2/pi, so p'_+(s) >= p'_-(s) >= ( p(s) - p(-2/pi) )/( s + 2/pi ) >= -C'(1+log(1/tau)) by Proposition 3, as s+2/pi = 2 tau/pi. QED
+
+**Corollary 11.** Let (A) hold, u = 1+g/A_+ >= 0, theta* = 4/A_+. By monotone convergence (4.6) kappa_c = (1/2pi)int g m_{theta*}^- dA, where g m_{theta*}^- = lim g m_theta^- >= 0. On {g >= -A_+/2} this limit is integrable (it is bounded for g <= 0 and O(g log(2+g)) for g > 0). On {g < -A_+/2} we have |g| in [A_+/2,A_+], and by Theorems 7 and 10, applied at theta g/2pi, 1+theta g/4 >= u, and in the limit theta -> theta*,
+ (1/2)log(1/u) <= |m_{theta*}^-| <= C(1+log(1/u)), log(1/u) = log( A_+/(A_+ + g) ).
+So kappa_c < oo iff int_{g<-A_+/2}log(A_+/(A_+ + g))dA < oo. The statements on J_+ are Theorem 3(a) and Corollary 8(a) (if kappa_c = oo, J_+'(kappa) < theta* for all kappa). If |{-g >= A_+-x}| <= Cx^alpha for small x, the integral is <= C + C int_0^{x_0}x^{alpha-1}dx < oo. Let h in C^2_0 and let -g be real-analytic near the compact set K = {-g = A_+}, |K| = 0. Near each point of K the function A_+ + g is real-analytic, non-negative and not identically 0, and for such functions |{A_+ + g <= x} n W| <= C_Wx^alpha with some alpha > 0 on a neighbourhood W (local integrability of a negative power of a non-zero real-analytic function). Cover K by finitely many W; outside, A_+ + g is bounded below. QED
 

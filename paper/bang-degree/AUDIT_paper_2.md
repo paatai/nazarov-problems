@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2 of `paper/bang-degree` (draft 1)
 
-First version 22 December 2026, 03:58 PT; final version @TIME@ PT. Audited file: `main.tex`, md5 25cb1e3b4424744bcee4ff489ff06f37 (18 pages; compiles without warnings). It did not change during the audit. The files of auditor 1 were not opened.
+First version 22 December 2026, 03:58 PT; final version 04:05 PT. Audited file: `main.tex`, md5 25cb1e3b4424744bcee4ff489ff06f37 (18 pages; compiles without warnings). It did not change during the audit. The files of auditor 1 were not opened.
 
 ## 1. Verdict
 
@@ -36,14 +36,14 @@ I read the paper first, before the sheets and the audit records of the targets, 
 - *Theorem 1.1 for an interior maximum.* Case B is the critical part. log n! ≥ n log n − n + 1 holds for n ≥ 1, with equality for n = 1; this gives the term l−1 in (3.4), and l−1 < K is what makes the count work. (3.5) for n ≤ K: fewer than nz terms, each at most u_n. (3.5) for n > K: Y < K − (1−z)n ≤ K, 1−θ ≤ log y. If n+k < K or n+k > N, the last step of the proof still holds. If K = 0 and n > K, the case is void.
 - *Remark 5.2* (cancelling zeros), *Remark 5.5* (two functions), *Remark 6.1* (‖P‖_G = 1).
 - *Theorem 1.6(2), (3)* with the new constants; *Theorem 1.9(3)* with (7.1); *Theorem 1.10* by Lemmas 8.1 and 8.2; *Lemma 8.1*; *Theorem 1.12(3)* with the constant 79 (it is needed for p = 0, and 79/1600 < 1/20).
-- *Section 1.4(1), (2)*: both points in the printed proofs of the source are described correctly; I compared them with pp. 66–67 and 71 of the journal version. The four examples are right.
+- *Section 1.4(1), (2)*: both points in the printed proofs of the source are described correctly; I compared them with pp. 66–67 and 71–72 of the journal version. The four examples are right.
 - *End of Section 9:* the four cases cover all p; in the second case at least 0.95J indices are available if p < J/20. A test with J_1 = 2000, R_1 = 1 and 3 gives N′ ≤ 58(N+1) for all p < L_1.
 
 ## 3. Issues (all MINOR)
 
 The full old and new texts are in `code_audit2/fixes.diff`; every old text occurs exactly once.
 
-1. **Abstract.** "If M_j/j! is supermultiplicative, a linear bound holds in some such class if and only if A(j)/j is bounded" is false for φ(x) = x and 1−x, where a linear bound always holds. New: "For other φ, if …". The abstract also had 1921 characters; it now has 1920, the limit of the preprint server.
+1. **Abstract.** "If M_j/j! is supermultiplicative, a linear bound holds in some such class if and only if A(j)/j is bounded" is false for φ(x) = x and 1−x, where a linear bound always holds. New: "For other φ, if …". The abstract also had 1921 characters; it now has 1920, the limit on arXiv.
 2. **Section 1.2.** Theorem 1.6(1), (2) does not assume 𝔫_f < ∞, and then N(e^{−(𝔫_f+1)}) is not defined. Add: "If 𝔫_f = ∞, we read e^{−𝔫_f} as 0, and we put N_A^{(θ)}(0) = ∞."
 3. **After Theorem 1.2.** "Theorem 1.2 is [NSV, Theorem B] up to the form of the constants": add "for regular weights".
 4. **Theorem 1.3.** The maximum can be +∞ if A is not quasianalytic. Say so.
@@ -102,6 +102,6 @@ The patch replaces Theorem 1.2 by (O1) and (O2), removes the regularity from The
 
 ## 8. Files
 
-- `code_audit2/fixes.diff` (md5 @FIX@): apply with `patch -p1` in the paper folder. Tested on a copy: it applies, compiles in three runs without warnings, 19 pages (three references move to page 19).
-- `code_audit2/optional.diff` (md5 @OPT@): apply after `fixes.diff`. Tested in the same way.
+- `code_audit2/fixes.diff` (md5 `e7c7311a8e8003268bce9d8020b7d484`): apply with `patch -p1` in the paper folder. Tested on a copy: it applies, compiles in three runs without warnings, 19 pages (three references move to page 19).
+- `code_audit2/optional.diff` (md5 `d41918dc58765c47e875c8de9bceba8b`): apply after `fixes.diff`. Tested in the same way.
 - Tests, floating point, evidence only: `check_section3.py`, `check_sections5_9.py`, `check_example9.py`, `check_optional.py`, with outputs in `.txt` files.

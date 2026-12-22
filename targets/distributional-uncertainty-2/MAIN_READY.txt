@@ -1,7 +1,7 @@
 Curated by Paata Ivanisvili
 
-N130 (main problem of this run). Main proof complete and re-read as a hostile referee: 04:01 PT, 2026-12-22.
-constructor_A.md md5 57c9ec19964a23bd9e5b9e41e5353d20
+N130 (main problem of this run). Main proof complete and re-read as a hostile referee: 04:01 PT, 2026-12-22; literature section and open questions updated 04:09 PT.
+constructor_A.md md5 a880d71f921c2f89fa46576bc127d8fe
 
 Claims:
 1. For every f != 0 in L^2(R): limsup_{a,b->inf} (1/(ab)) log(1/(alpha_f(a)+sigma_f(b))) <= 4 pi^2, where alpha_f(a) is the best L^2 tail of f on R_- after removing a set of measure a and sigma_f(b) is the mass of f^ on (-inf,-b); same with f and f^ exchanged.

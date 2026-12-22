@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Solved in this repository:** 81 (65 answered positively or constructively, 16 disproved).
 - **Partially solved in this repository:** 80 (the question itself remains open).
 - **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 126 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 127 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -129,7 +129,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: for almost every α the lower and the upper limit of I_λ(α)/log²λ are both equal to 2/π³, where I_λ(α) is the L¹ norm on [0, 1] of the exponential sum with the coefficients {αv} (fractional parts), 0 ≤ v ≤ λ; indeed for every irrational α of … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
-| N138 | partial | McGehee–Pigno–Smith inequality for 1-separated real frequencies on an interval of length 1: true for coefficients in a half-plane, and for sets locally sparser than ℤ; open in general | partial: the inequality holds at Δ = 1 in two large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies λ_1 < … < λ_N (no separation), every interval: ∫_{−L/2}^{L/2} \|Σ a_j e^{2πiλ_j t}\| dt ≥ c₀ L Σ Re(ω̄a_j)/j if \|ω\| = 1 and all … | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) |
+| N138 | partial | McGehee–Pigno–Smith inequality, 1-separated frequencies, interval of length 1: true for coefficients in a half-plane, sets locally sparser than ℤ, one coset with short interruptions; open in general | partial: the inequality holds at Δ = 1 in three large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies (no separation), every interval: ∫_{−L/2}^{L/2} \|Σ a_j e^{2πiλ_j t}\| dt ≥ c₀ L Σ Re(ω̄a_j)/j if \|ω\| = 1 and all Re(ω̄a_j) ≥ 0. In … | [On a question of Nazarov about the McGehee–Pigno–Smith inequality at the critical length](paper/mps-inequality/main.pdf) |
 | N139 | solved | U(𝕋) solves the coefficient problem for every Bessel system with ∫\|ψ_j\| ≥ β; so does every space that approximates bounded functions in L² at a power cost | solved: yes. For every finite or countable system of real functions ψ_j ∈ L²(𝕋) with ‖Σ c_jψ_j‖₂ ≤ (Σ c_j²)^(1/2) for all finitely supported real (c_j) and ∫\|ψ_j\| ≥ β > 0 for all j, and for all a_j ≥ 0 with Σ a_j² ≤ 1, there is a real function F with … | [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) |
 | N140 | solved | H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems) | answer YES: H^infinity of the disc is large in H^2, with a uniform constant. If psi_j in H^2 satisfy the Bessel inequality with constant 1 (for real coefficients, which is weaker than the complex condition) and each psi_j has norm at least beta as a … | [On the largeness of H^∞ in H^2: an answer to a question of Nazarov](paper/hinf-large/main.pdf) |
 | N141 | partial | Nazarov's duality conjecture for large spaces holds if the span of the system in X* is 2-uniformly PL-convex (complex scalars) or embeds in L¹ (real scalars); open in general | partial: for Banach spaces the duality characterisation is equivalent to a finite-dimensional core plus N142 (so a counterexample to N142 would disprove it); the core holds for unconditional bodies, ellipsoids and L^p-images; the normed-space reading is … | [On two questions of Nazarov about large spaces in the coefficient problem](paper/large-spaces/main.pdf); [Large spaces and the coefficient problem for uniformly convergent Fourier series](paper/coefficient-problem-u/main.pdf) |
@@ -260,6 +260,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/scalar-to-convex-body/`
 - `targets/semi-one-sided-4/`
 - `targets/separated-bumps/`
+- `targets/sparse-information-loss-2/`
 - `targets/sqg-dissipative-blowup/`
 - `targets/sqg-gradient-growth-3/`
 - `targets/trace-reconstruction-worst-case/`
@@ -269,7 +270,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-126 final papers (each passed two independent paper audits), 2685 pages in total.
+127 final papers (each passed two independent paper audits), 2702 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -296,7 +297,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A negative answer to Bonnesen's question on maximal sections and projections](paper/bonnesen-counterexample/main.pdf) | — | 19 | in preparation |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 16 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
-| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 21 | in preparation |
+| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 22 | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | N187 | 22 | final |
@@ -380,7 +381,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) | N216 | 16 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) | N084, N227 | 17 | final |
 | [Fixed points of the projection body operator in ℝ^3: finitely many atoms, bodies of revolution and a scalar equation](paper/projection-body-fixed-points/main.pdf) | N108 | 41 | final |
-| [Fixed points of the projection body operator in dimension three that are not strictly convex](paper/projection-body-fixed-points-3d/main.pdf) | N108 | 12 | in preparation |
+| [Fixed points of the projection body operator in dimension three that are not strictly convex](paper/projection-body-fixed-points-3d/main.pdf) | N108 | 17 | final |
 | [Logarithmic sign asymmetry of spherical harmonics at the wavelength scale](paper/quasisymmetry-scale/main.pdf) | N083 | 28 | final |
 | [An improved exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-exponent/main.pdf) | N080 | 48 | final |
 | [The sharp exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-fourier-exponent-two/main.pdf) | N080 | 10 | final |
@@ -404,7 +405,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) | N181 | 26 | final |
 | [On the information lost when Calderón–Zygmund operators are replaced by sparse operators](paper/sparse-information-loss/main.pdf) | N028 | 22 | in preparation |
 | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) | N031 | 23 | final |
-| [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 42 | in preparation |
+| [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 44 | in preparation |
 | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) | N089 | 23 | final |
 | [Lower bounds for gradient growth in the critical surface quasi-geostrophic equation](paper/sqg-gradient-growth/main.pdf) | N165 | 11 | final |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |

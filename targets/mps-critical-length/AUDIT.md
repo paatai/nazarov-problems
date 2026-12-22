@@ -14,6 +14,10 @@ Problem N138 (P007-Q1): is Δ = 1 allowed in Nazarov's extension of the McGehee�
 
 Consequences for **all complex coefficients**: (B1) Δ = 1 is allowed for all 1-separated sets with at most θR_0 points in every interval of length R_0 (θ < 1, R_0 fixed; constant c(R_0, θ)); (B2) the same for the union of such a set and K lattice runs (constant c(R_0, θ, K)); (B3) every length L > D⁺(Λ) for finite subsets of a separated set Λ. Checks, files and fixes: section "Second result" below.
 
+## Third verdict (22 December 2026, 04:08 PT): VERIFIED — Theorem C and the criterion behind it; N138 stays PARTIAL (stronger)
+
+**Theorem C** (Corollary 14 of `constructor_A4.md`). For every integer K ≥ 0 there is c(K) > 0: if λ_1 < … < λ_N are 1-separated and, for some θ ∈ ℝ, among any K+1 consecutive λ_j at least one lies in θ+ℤ, then ∫_{−1/2}^{1/2}|Σa_je^{2πiλ_jt}|dt ≥ c(K)Σ|a_j|/j for **all** a ∈ ℂ^N. The number and the lengths of the runs in θ+ℤ are arbitrary. Criterion behind it: Theorem 13 (a strictly increasing map m of the other frequencies into free points of θ+ℤ with bounded displacements, bounded partial sums of the displacements, and one more free point near each of them). Checks and files: section "Third result" below.
+
 ## The question as printed, and what is settled
 
 F. L. Nazarov, Algebra i Analiz 7 (1995), no. 2, p. 107 (Russian original; the page image was read):
@@ -28,6 +32,7 @@ Last sentence: "Unfortunately, we do not know whether one can take Δ = 1." The 
 | inequality (1) at Δ = 1 for all a_j ∈ ℂ with arguments in an arc of length 2α < π | **settled: yes**, constant c_0 cos α; separation is not needed; the same on every interval [-L/2, L/2], constant c_0 L cos α |
 | in particular a_j = 1 (Littlewood's case): ∫_{-1/2}^{1/2}\|Σe^{2πiλ_jt}\|dt ≥ c_0 log N | **settled: yes** |
 | inequality (1) at Δ = 1 for all a_j ∈ ℂ, 1-separated sets with at most θR_0 points in every interval of length R_0, also together with K lattice runs | **settled: yes**, constant c(R_0, θ, K) (Theorem B) |
+| inequality (1) at Δ = 1 for all a_j ∈ ℂ, 1-separated sets in which any K+1 consecutive elements meet one fixed coset θ+ℤ | **settled: yes**, constant c(K) (Theorem C) |
 | inequality (1) at Δ = 1 for all a_j ∈ ℂ and all 1-separated sets | **open**; equivalent to the case of real a_j of both signs (Proposition 6 of `constructor_A2.md`) |
 
 Status **partial**, because (1) is stated for arbitrary a_j ∈ ℂ and the parenthesis asks for Δ = 1 in (1) as it stands. The source names no special case; the sentence "In particular, is ∫|Σe^{2πiλ_jt}|dt ≥ c log N" stood only in the restatement on our sheet and is now marked as ours.
@@ -77,9 +82,22 @@ F1–F5, F7: applied on the sheet; listed as errata at the end of `constructor_A
 
 **Known and new.** Known: the dual function (McGehee–Pigno–Smith, Nazarov); density < length of the interval gives the L² bound (Kahane 1957, Théorème 4); every length if the gaps tend to infinity, with a constant from a compactness argument (Jaming–Kellay–Saba–Wang). New as far as we can tell: exactly biorthogonal, spectrally localized functions in place of the cutoff; Theorem B, (B1)–(B3); the exponent 3 in place of 15/2 (7+η) as Δ ↓ 1. The step is short and may be known to specialists. Both readers searched independently. Not seen in full: C. Saba's thesis (Bordeaux 2024; abstract only, it mentions no density condition).
 
+## Third result: Theorem C and the criterion
+
+**Files (md5).** `constructor_A4.md` `f4eebe4dd6f988dcd1339a1b99f41c3f` (03:30 PT; audited version, unchanged). `blind_statements_A4.md` `f7ba5d03184b732ab1615db27615fe4c`. `audit_hostile_A4.md` `7344875e52a26cda123ec999056609ac`, code `code_audit_A4/`. `blind_reconstruction_A4.md` `7874b5281211c97fd3dfdb14a4e3411d`, code `code_blind_A4/`.
+
+**Checks.**
+1. *Hostile audit A4* (03:34–03:53 PT): Theorem 13 (R9), Corollary 14 (R8), Corollary 15 VALID, no required fix. Attacked: existence of the map m next to long full runs (1-separation leaves |B|+1 free lattice points at every block B of other frequencies), uniformity when a frequency comes close to the coset, the use of the bounded partial sums, the extra free point, numerics on hard sets, comparison with the failure of the L² bound at the critical length, consistency with `paper/mps-inequality`.
+2. *Blind reconstruction A4, level 1* (statements only; proof found before 03:57 PT, first version 04:02 PT, final 04:07 PT): R8 and R9 VALID. Complete proofs of both, by a different mechanism: the factors of the McGehee–Pigno–Smith product get additional bumps near t = ±1/2 that damp the leak of the lower blocks, and what is left is corrected through the coefficients of the biorthogonal functions by a fixed point argument (Brouwer). The biorthogonal functions are products of the same type, estimated on the lines Im ξ = ±1. For Corollary 14 whole blocks are rounded up or down. The proof gives slightly more: the inequality holds whenever functions with the bounds of its Lemma 1 exist.
+3. *Recorder*, who is also the hostile auditor: the audit was closed and its md5 taken (03:53 PT) before the blind report was opened; the blind proofs were then read line by line: correct. The proof printed on the sheet follows the constructor's text.
+
+**Fixes.** None required. Added on the sheet: the reference to Avdonin's theorem (averaged displacements, L² theory) and the remark that these sets satisfy a lower L² bound on the interval of length 1 itself.
+
+**Known and new.** Known: the dual function for integers (McGehee–Pigno–Smith); generating functions of the type (2.3) in the theory of exponential Riesz bases (Kadec, Avdonin, Pavlov). New as far as we can tell: Theorem C and the criterion; the cancellation of the leakage of the lattice part by functions that vanish on the lattice part and at ±1/2.
+
 ## What stays open
 
-C(1) > 0 for all 1-separated sets and arbitrary complex coefficients; equivalently, for real coefficients of both signs. By Theorem B a negative answer needs sets that contain, for every M and δ > 0, M consecutive gaps < 1+δ, and that are not the union of a set as in (B1) with fixed R_0, θ and boundedly many lattice runs. A family of sums with ∫_I|f|/Σ|a_j|/j → 0 needs coefficients whose arguments fill arcs of length → π or more (Theorem A) and frequency sets with unboundedly many fast changes of the fractional parts (paper, Corollary I).
+C(1) > 0 for all 1-separated sets and arbitrary complex coefficients; equivalently, for real coefficients of both signs. By Theorem B a negative answer needs sets that contain, for every M and δ > 0, M consecutive gaps < 1+δ, and that are not the union of a set as in (B1) with fixed R_0, θ and boundedly many lattice runs. By Theorem C such sets must also contain, for every K and every θ ∈ ℝ, K consecutive elements outside θ+ℤ. The dyadic chains with alternating cosets (Question 9.2 of the paper) are not covered. A family of sums with ∫_I|f|/Σ|a_j|/j → 0 needs coefficients whose arguments fill arcs of length → π or more (Theorem A) and frequency sets with unboundedly many fast changes of the fractional parts (paper, Corollary I).
 
 ## Sentences that become outdated (not changed)
 
@@ -88,3 +106,4 @@ C(1) > 0 for all 1-separated sets and arbitrary complex coefficients; equivalent
 - `catalog/openness/E1_uncertainty.md`: l. 328 ("for T = 1 and real frequencies, nothing"), l. 339; a dated line was added at the end of the block. `catalog/papers/P007.md`: l. 18 (the bracket "In particular …" is not in the source and is answered), l. 20.
 - Sheets N132, N133: nothing.
 - *After Theorem B:* `paper/mps-inequality/main.tex` ll. 959 ff. (discussion of Question 9.4) is incomplete: in (a), sets in ℤ ∪ (ℤ+θ) whose runs have bounded length are covered by (B1), also together with boundedly many long runs; in (b), sets in which every M consecutive gaps contain one gap ≥ 1+δ are covered. "Sets with long runs and many junctions are covered by neither" stays true. Question 9.2 (dyadic chains) stays open.
+- *After Theorem C:* `paper/mps-inequality/main.tex` ll. 959 ff.: "sets with long runs and many junctions are covered by neither" is no longer true for sets in ℤ ∪ (ℤ+θ) whose runs in one of the two cosets have bounded length; they are covered by Theorem C, with any number of long runs in the other coset. ll. 929–933 (Question 9.1): for such sets the constant does not depend on the number of runs.

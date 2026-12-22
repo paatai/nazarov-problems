@@ -16,7 +16,6 @@
 \emergencystretch=1.5em
 
 \newcommand{\R}{\mathbb{R}}
-\newcommand{\Q}{\mathbb{Q}}
 \newcommand{\PP}{\mathbb{P}}
 \newcommand{\EE}{\mathbb{E}}
 \newcommand{\bS}{\mathbb{S}}
@@ -25,7 +24,6 @@
 \newcommand{\cF}{\mathcal{F}}
 \newcommand{\GL}{\mathrm{GL}}
 \newcommand{\OO}{\mathrm{O}}
-\newcommand{\eps}{\varepsilon}
 \newcommand{\ph}{\varphi}
 \newcommand{\Ent}{H}
 \DeclareMathOperator{\supp}{supp}
@@ -34,13 +32,13 @@
 
 \title[Fixed points of the projection body operator]{Fixed points of the projection body operator\\ in dimension three that are not strictly convex}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Draft 1, 22 December 2026}
+\date{Version 1.0, 22 December 2026}
 
 \subjclass[2020]{Primary 52A20; Secondary 52A15, 52C35, 60D05, 94A17}
 \keywords{Projection body, zonoid, fixed point, prism, surface area measure, cone-volume measure, random triangle, Shannon entropy, de Bruijn--Erd\H{o}s theorem}
 
 \begin{abstract}
-Let $\Pi K$ be the projection body of a convex body $K$. Fish, Nazarov, Ryabogin and Zvavitch pointed out that the description of all fixed points of $\Pi$, up to linear maps, is open. We show that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ is either a linear image of a prism $C\times[-1,1]$, where $C=-C$ is a planar convex body, or strictly convex and smooth. In the second case $\Pi K$ is strictly convex and smooth, too, and the surface area measures of $K$ and $\Pi K$ vanish on every great circle and have full support. The result applies to all $K\subset\R^3$ with $\Pi K=TK$, $T\in\GL(3)$. For polytopes this is a theorem of Weil; here nothing is assumed about the faces of $K$. The proof compares two random triangles in the projective plane, in which vertices and sides have the same laws, namely the normalised cone-volume measures of $K$ and $\Pi K$. One of the two inequalities that we use is an entropy analogue of the theorem of de Bruijn and Erd\H{o}s on the number of lines determined by $n$ points. For the equation $\Pi K=TK$ we also give a normal form in all dimensions. It remains open whether every strictly convex solution in $\R^3$ is an ellipsoid.
+Let $\Pi K$ be the projection body of a convex body $K$. Fish, Nazarov, Ryabogin and Zvavitch pointed out that the description of all fixed points of $\Pi$, up to linear maps, is open. We show that every convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ is either a linear image of a prism $C\times[-1,1]$, where $C=-C$ is a planar convex body, or strictly convex and smooth. In the second case $\Pi K$ is strictly convex and smooth, too, and the surface area measures of $K$ and $\Pi K$ vanish on every great circle and have full support. The result applies to all $K\subset\R^3$ with $\Pi K=TK$, $T\in\GL(3)$. For polytopes this is a theorem of Weil; here nothing is assumed about the faces of $K$. The proof compares two random triangles in the projective plane. A vertex has the same law in both of them, and so has a side; these two laws are the normalised cone-volume measures of $K$ and $\Pi K$. One of the two inequalities that we use is an entropy analogue of the theorem of de Bruijn and Erd\H{o}s on the number of lines determined by $n$ points. For the equation $\Pi K=TK$ we also give a normal form in all dimensions. Moreover, we show that the iterates $\Pi^mK$ converge to the ball in the Banach--Mazur distance for every convex body $K\subset\R^3$ that is close to an ellipsoid in this distance; so every solution that is close to an ellipsoid is an ellipsoid, without any assumption of regularity. It remains open whether every strictly convex solution in $\R^3$ is an ellipsoid.
 \end{abstract}
 
 \maketitle
@@ -60,7 +58,7 @@ So it is natural to study the fixed points of $\Pi$ modulo linear maps, that is,
 \begin{equation}\label{eq:FP}
 \Pi K=TK\qquad\text{for some }T\in\GL(d).
 \end{equation}
-In their paper on the intersection body operator, Fish, Nazarov, Ryabogin and Zvavitch write \cite[p.~2631]{FNRZ11}, where [W] is our \cite{Wei71}:
+In their paper on the intersection body operator, Fish, Nazarov, Ryabogin and Zvavitch write \cite[Section~1]{FNRZ11}, where [W] is our \cite{Wei71}:
 \begin{quote}
 We also note that a similar question for projection bodies [\dots] is much better understood. It is quite easy to observe that the projection body of a cube is again (a dilation of) a cube. W.~Weil (see [W]) described the polytopes that are stable under the projection body operation. Still the general question of the description of all fixed points remains open.
 \end{quote}
@@ -68,7 +66,9 @@ A closely related question is to describe all convex bodies with
 \begin{equation}\label{eq:P2}
 \Pi^2K=cK\qquad\text{for some }c>0 .
 \end{equation}
-Equation \eqref{eq:FP} implies \eqref{eq:P2} with $c=|\det T|$; see Lemma~\ref{lem:FP}. By an inequality of Schneider \cite{Sch87}, \cite[pp.~570--571]{Sch14}, the ratio $|\Pi K|\,|K|^{1-d}$ does not increase when $K$ is replaced by $\Pi K$, and it stays the same if and only if $\Pi^2K$ is homothetic to $K$. So all minimisers of this ratio, which by a conjecture of Petty are the ellipsoids, satisfy \eqref{eq:P2} after a translation. Weil asked for the solutions of \eqref{eq:P2} in \cite[Problem~1.44]{AIM}, and Milman, Shabelman and Yehudayoff write that it is ``very interesting to classify'' them \cite[Section~9.2]{MSY25}. For $d=2$ one has $\Pi^2K=4K$ for every $K=-K$; so the question starts in dimension $d=3$, which is the subject of this paper.
+Equation \eqref{eq:FP} implies \eqref{eq:P2} with $c=|\det T|$; see Lemma~\ref{lem:FP}. By an inequality of Schneider \cite{Sch87}, \cite[pp.~570--571]{Sch14}, the ratio $|\Pi K|\,|K|^{1-d}$ does not increase when $K$ is replaced by $\Pi K$, and it stays the same if and only if $\Pi^2K$ is homothetic to $K$. So all minimisers of this ratio satisfy \eqref{eq:P2} after a translation; for $d\ge3$ Petty conjectured that the minimisers are the ellipsoids.
+
+Already in 1988 Bourgain and Lindenstrauss \cite[Section~1]{BL88} asked for which finite-dimensional normed spaces $X$, with unit ball $K$, the space with the unit ball $\Pi K$ is isometric to $X$; for symmetric bodies this is \eqref{eq:FP}. Weil asked for the solutions of \eqref{eq:P2} in \cite[Problem~1.44]{AIM} (for the same question in a survey of Lutwak and in the book of Gardner see \cite[Section~1]{Iva18}), and Milman, Shabelman and Yehudayoff write that it is ``very interesting to classify'' them \cite[Section~9.2]{MSY25}. For $d=2$ one has $\Pi^2K=4K$ for every $K=-K$; so the question starts in dimension $d=3$, which is the subject of this paper.
 
 \subsection{Results}
 A \emph{prism} is a set $A(C\times[-1,1])$ with $A\in\GL(3)$ and a convex body $C\subset\R^2$, $C=-C$. Every prism $K$ satisfies $\Pi^2K=8|K|K$; see Section~\ref{sec:facts}. A convex body is \emph{strictly convex} if its boundary contains no segment, and \emph{smooth} if it has exactly one outer unit normal at every boundary point.
@@ -96,7 +96,7 @@ Let $w_1,w_2,\dots$ be finitely or countably many pairwise non-parallel unit vec
 with equality if and only if all vectors $w_j$ except one lie in one plane.
 \end{theorem}
 
-We regard the $w_j$ as points of the projective plane and the planes spanned by two of them as lines. De Bruijn and Erd\H{o}s \cite{dBE48} proved that $n$ points that are not all on one line determine at least $n$ lines, and that in the real projective plane equality holds only if $n-1$ of the points are on one line. In Theorem~\ref{thm:entropy} the numbers of points and lines are replaced by the entropies of a random vertex and of a random side of a triangle.
+We regard the $w_j$ as points of the projective plane and the planes spanned by two of them as lines. De Bruijn and Erd\H{o}s \cite{dBE48} proved that $n$ points that are not all on one line determine at least $n$ lines, and that in the real projective plane equality holds only if $n-1$ of the points are on one line. In Theorem~\ref{thm:entropy} the numbers of points and lines are replaced by the entropies of a random vertex and of a random side of a triangle. Weil's proof for polytopes is based on a count of this kind; see Section~\ref{sec:known}.
 
 For the equation $\Pi K=TK$ there is a normal form.
 
@@ -117,26 +117,49 @@ Let $K\subset\R^3$ be a convex body with $\Pi K=TK$ for some $T\in\GL(3)$, and s
 \end{enumerate}
 \end{maincorollary}
 
+The last two results apply to strictly convex solutions, too. For a convex body $K\subset\R^3$ with the origin in its interior let $\bar V_K$ be the normalised cone-volume measure, $d\bar V_K=h_K\,dS_K/(3|K|)$.
+
+\begin{theorem}\label{thm:compare}
+Let $K,N\subset\R^3$ be convex bodies with $\Pi^2K=c_KK$ and $\Pi^2N=c_NN$, $c_K,c_N>0$. Then
+\[
+\int\log\frac{h_N}{h_K}\,d\bar V_K\ge\frac13\log\frac{c_N}{c_K}.
+\]
+If $K$ is not a prism, equality holds only if $N$ is a dilate of $K$.
+\end{theorem}
+
+The \emph{Banach--Mazur distance} of $K$ to the ball is the infimum of all $t\ge1$ such that $E\subset K\subset x+t(E-x)$ for an ellipsoid $E$ with centre $x$.
+
+\begin{theorem}\label{thm:near}
+There is $\varepsilon_0>0$ such that the following holds for every convex body $K\subset\R^3$ whose Banach--Mazur distance to the ball is at most $1+\varepsilon_0$.
+\begin{enumerate}
+\item[(a)] The Banach--Mazur distance of $\Pi^mK$ to the ball tends to $1$ as $m\to\infty$; its logarithm is at most $Cq^m$ with constants $C$ and $q<1$.
+\item[(b)] If $\Pi^2K=cK$ for some $c>0$, then $K$ is an ellipsoid with centre at the origin.
+\item[(c)] $|\Pi K|\ge\frac{3\pi^2}4|K|^2$, with equality only if $K$ is an ellipsoid.
+\end{enumerate}
+\end{theorem}
+
 \subsection{Known results}\label{sec:known}
-\emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $K\subset\R^d$ is homothetic to $\Pi^2K$ if and only if it is a linear image of a cartesian product of segments and centrally symmetric polygons (as stated in \cite[Section~1]{SZ17}). For $d=3$ these are the prisms over polygons, so Theorem~\ref{thm:main} is known for polytopes.
+\emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $K\subset\R^d$ is homothetic to $\Pi^2K$ if and only if it is, up to a translation, a linear image of a cartesian product of segments and centrally symmetric polygons (as stated in \cite[Section~1]{SZ17}). For $d=3$ these are the prisms over polygons, so Theorem~\ref{thm:main} is known for polytopes. According to Bourgain and Lindenstrauss \cite[Section~1]{BL88}, Weil counts faces: a zonotope with $m$ pairwise non-parallel summands has at least $2m$ facets, and the case of equality is settled by results on arrangements of points and hyperplanes in projective space. They remark that this method does not extend to general convex bodies. For $d=3$ the count is the theorem of de Bruijn and Erd\H{o}s, with the directions of the summands as points and the pairs of opposite facets as lines. We replace it by inequalities for random triangles, which make sense for all measures.
 
 \emph{Finitely many atoms.} For $\Pi K=TK$ in $\R^3$ the conclusion that $K$ is a prism or strictly convex was proved in \cite[Theorem~A]{Iv1} under the assumption that $S_{\Pi K}$ has finitely many atoms, that is, $\Pi K$ has finitely many two-dimensional faces. That proof used computer-generated certificates for the insolvability of polynomial systems. Theorem~\ref{thm:main} contains Theorems A, A$'$ and B of \cite{Iv1}.
 
-\emph{The constant.} Every solution of \eqref{eq:P2} is a zonoid. Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for $d=3$, with $c=8|K|$ only for prisms. So $c<8|K|$ in case (b). As $c=|\Pi K|/|K|$ by \eqref{eq:D}, Petty's conjectured inequality, which is proved for $d=3$ in the unrefereed preprint \cite{CFLXX26}, would give $c\ge\frac{3\pi^2}4|K|$, with equality only for ellipsoids.
+\emph{The constant.} Every solution of \eqref{eq:P2} is a zonoid. Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for $d=3$, with $c=8|K|$ only for prisms. So $c<8|K|$ in case (b). As $c=|\Pi K|/|K|$ by \eqref{eq:D}, Petty's conjectured inequality would give $c\ge\frac{3\pi^2}4|K|$, with equality only for ellipsoids; for $d=3$ a proof of this inequality is given in the unrefereed preprint \cite{CFLXX26}, which we have not checked.
 
-\emph{Bodies of revolution, and bodies near the ball.} For every $d\ge3$ the bodies of revolution that satisfy \eqref{eq:P2} are exactly the ellipsoids of revolution and the circular cylinders with centre at the origin \cite[Theorem~3]{Iv2}. Near the ball, in suitable norms of the curvature function or of the support function, ellipsoids are the only solutions, by theorems of Saroglou and Zvavitch \cite{SZ17} and of Ivaki \cite{Iva18}; for related Minkowski valuations see \cite{OMS21}.
+\emph{Bodies of revolution, and bodies near the ball.} For every $d\ge3$ the bodies of revolution that satisfy \eqref{eq:P2} are exactly the ellipsoids of revolution and the circular cylinders with centre at the origin \cite[Theorem~3]{Iv2}. For all $d\ge3$ Saroglou and Zvavitch \cite[Theorems~1.1 and 1.3]{SZ17} proved that the iterates converge to the ball, and that $|\Pi K|\,|K|^{1-d}$ is minimal only for ellipsoids, among the bodies for which the surface area measure of a linear image has a density that is uniformly close to a constant. Ivaki \cite{Iva18} proved part~(b) of Theorem~\ref{thm:near}, for all $d\ge3$, if the support function of a linear image is close to $1$ in $C^2$; for related Minkowski valuations see \cite{OMS21}. In \cite{SZ17} it is explained why closeness in the Banach--Mazur distance is not sufficient for the method used there. For the intersection body operator and star bodies it is sufficient, by the theorem of Fish, Nazarov, Ryabogin and Zvavitch \cite{FNRZ11}. Our proof of Theorem~\ref{thm:near} follows the scheme of \cite{FNRZ11,SZ17}; what is new is an estimate for the nonlinear part of $\Pi$ at the ball that holds for all convex bodies (Proposition~\ref{prop:G}). The inequality in~(c) is that of Petty.
 
-\emph{Intersection bodies.} For the intersection body operator $I$ and $d\ge3$, the equation $I^2K=cK$ holds only for ellipsoids \cite{MSY25}; for related operators see the unrefereed preprint \cite{LT26}. Nothing corresponds to the prisms there.
+\emph{Logarithmic Minkowski inequalities.} For every zonoid $K\subset\R^3$, so in particular for every solution of \eqref{eq:P2}, and every convex body $N=-N$ van Handel \cite[Corollary~1.6]{vH23} proved $\int\log\frac{h_N}{h_K}\,d\bar V_K\ge\frac13\log\frac{|N|}{|K|}$; the cases of equality are in \cite{Xi23}. So for two solutions there are two bounds, and that of Theorem~\ref{thm:compare} is the better one if $c_N/|N|>c_K/|K|$, for example if $N$ is a prism and $K$ is not. The method of averaging an inequality for projections over the generating measure of a zonoid is also used in \cite{vH23,Xi23}.
 
-As far as we know, Theorem~\ref{thm:main} and Corollaries \ref{cor:FP} and \ref{cor:rot} are new. Theorem~\ref{thm:entropy} and Proposition~\ref{prop:normal} are elementary; we have not found them in the literature.
+\emph{Intersection bodies and polar projection bodies.} For the intersection body operator $I$ and $d\ge3$, the star bodies with $I^2K=cK$ are exactly the ellipsoids with centre at the origin \cite{MSY25}; for related operators see the unrefereed preprint \cite{LT26}. The unrefereed preprint \cite{Che26} has the same result for the operator $K\mapsto(\Pi K)^\circ$, where $\circ$ denotes the polar body; for the equation $\Pi K=cK^\circ$ see also the unrefereed preprint \cite{Zha26}. Nothing corresponds to the prisms there.
 
-\subsection{Idea of the proof}
+As far as we know, Theorem~\ref{thm:main}, Corollaries \ref{cor:FP} and \ref{cor:rot}, Theorem~\ref{thm:compare} and parts (a) and (b) of Theorem~\ref{thm:near} are new. Theorem~\ref{thm:entropy} and Proposition~\ref{prop:normal} are elementary; we have not found them in the literature.
+
+\subsection{\texorpdfstring{Idea of the proof of Theorem~\ref{thm:main}}{Idea of the proof of Theorem 1}}
 Let $M$ and $N$ be the surface area measures of $K$ and $\Pi K$, considered as measures on the set of points and on the set of lines of the projective plane: a unit vector $v$ stands for the point $\pm v$, and a unit vector $n$ for the line $n^\perp$. The equation $\Pi^2K=cK$ says that $N=\Phi(M)$ and $c^2M=\Phi(N)$, where $\Phi(M)$ is the image of the measure $|v\times w|\,dM(v)\,dM(w)$ under the map that sends two points to the line through them. Choose the three vertices of a triangle at random, with density proportional to $|\det(v_1,v_2,v_3)|$ with respect to $M^3$, and choose the three sides of another triangle at random, with density proportional to $|\det(n_1,n_2,n_3)|$ with respect to $N^3$. The equation implies that a vertex has the same law in both triangles, and so has a side (Lemma~\ref{lem:laws}). Hence every inequality which says that ``sides are more complicated than vertices'', and which holds for all measures $M$, must be an equality for a solution, because it can be applied to $M$ and to $N$.
 
-We use two such inequalities. In the first one (Section~\ref{sec:types}) a point has the value $0$ if it is an atom of $M$, the value $1$ if it is not an atom but lies on a line that carries a positive non-atomic mass, and the value $2$ otherwise. The sum of the values of the sides of a random triangle is at least the sum of the values of its vertices. The case of equality leaves three possibilities: $K$ is a prism, or $M$ and $N$ are purely atomic, or $M$ and $N$ charge no line and no point. The second inequality is Theorem~\ref{thm:entropy}. It shows that in the purely atomic case $K$ is a prism (Section~\ref{sec:atomic}); there we have to prove first that the entropies are finite, which is not obvious if there are infinitely many atoms. In the last case the supports of $M$ and $N$ are closed under joining points and intersecting lines, hence they are everything, and strict convexity and smoothness follow (Section~\ref{sec:nocharge}).
+We use two such inequalities. In the first one (Section~\ref{sec:types}) a point has the value $0$ if it is an atom of $M$, the value $1$ if it is not an atom but lies on a line that carries a positive non-atomic mass, and the value $2$ otherwise; later this number is called the type of the point. The sum of the values of the sides of a random triangle is at least the sum of the values of its vertices. The case of equality leaves three possibilities: $K$ is a prism, or $M$ and $N$ are purely atomic, or $M$ and $N$ charge no line and no point. The second inequality is Theorem~\ref{thm:entropy}. It shows that in the purely atomic case $K$ is a prism (Section~\ref{sec:atomic}); there we have to prove first that the entropies are finite, which is not obvious if there are infinitely many atoms. In the last case the supports of $M$ and $N$ are closed under joining points and intersecting lines, hence they are everything, and strict convexity and smoothness follow (Section~\ref{sec:nocharge}).
 
 \subsection{What stays open}
-By Theorem~\ref{thm:main}, the description of the fixed points in $\R^3$ is reduced to the question whether every strictly convex solution of \eqref{eq:P2} is an ellipsoid. This is known only for bodies of revolution and near the ball. Our inequalities say nothing in this case: all points have the same value, and there are no atoms. In dimension $d\ge4$ the solutions are known only among polytopes, among bodies of revolution and near the ball. The proof of Theorem~\ref{thm:main} uses the duality between points and lines of the projective plane. Note also that by the formula $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$, with $\Pi[-a,a]=[-1,1]$ in dimension one, products of solutions of \eqref{eq:FP} are again solutions; so for $d\ge4$ there are more solutions that are not strictly convex.
+By Theorem~\ref{thm:main}, the solutions of \eqref{eq:P2} in $\R^3$ that remain to be described are strictly convex and smooth. The question is whether all of them are ellipsoids. For \eqref{eq:FP} this is what is left of \cite[Conjecture~1.3]{Iv1} in dimension three; Brauner and Ortega-Moreno \cite[Section~1]{BO25} mention the conjecture that ellipsoids are the only smooth fixed points of $\Pi^2$. The answer is known only for bodies of revolution and for bodies close to an ellipsoid (Theorem~\ref{thm:near}). The two inequalities for random triangles say nothing in this case: all points have the same value, and there are no atoms. In dimension $d\ge4$ the solutions are known only among polytopes, among bodies of revolution and near the ball. The proof of Theorem~\ref{thm:main} uses the duality between points and lines of the projective plane. Note also that by the formula $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$, with $\Pi[-a,a]=[-1,1]$ in dimension one, products of solutions of \eqref{eq:FP} are again solutions; so for $d\ge4$ there are solutions that are neither strictly convex nor linear images of products of segments and planar bodies, for instance $B\times[-1,1]\subset\R^4$ with the unit ball $B\subset\R^3$.
 
 \section{Points, lines and two random triangles}\label{sec:prelim}
 
@@ -156,7 +179,7 @@ The last two follow from $(x\times y)\times(x\times z)=\det(x,y,z)\,x$ and $n\ti
 All measures are finite Borel measures. A set of points is \emph{degenerate} if it is contained in $\ell\cup\{x\}$ for some line $\ell$ and some point $x$, and a measure on $\cP$ is degenerate if it is concentrated on a degenerate set. Dually, a measure on $\cP^*$ is degenerate if it is concentrated on $x^*\cup\{\ell\}$ for some $x$ and $\ell$.
 
 \subsection{Facts from convex geometry}\label{sec:facts}
-The following facts are standard; see \cite{Sch14}, in particular Sections 1.7, 4.2, 7.2, 8.1 and 8.2 there.
+The following facts are standard; see \cite{Sch14}, in particular Sections 1.7, 4.2, 5.3, 7.2, 8.1, 8.2 and 10.9 there.
 \begin{enumerate}
 \item[(F1)] If $K_i\to K$ in the Hausdorff metric and $K$ has interior points, then $S_{K_i}\to S_K$ weakly.
 \item[(F2)] (Minkowski) Let $d\ge2$. If an even measure $\rho$ on $\bS^{d-1}$ is not concentrated on a great subsphere, then there is exactly one convex body $C=-C\subset\R^d$ with $S_C=\rho$.
@@ -172,7 +195,7 @@ The following facts are standard; see \cite{Sch14}, in particular Sections 1.7, 
 Applying this twice we get $\Pi^2(C\times[-1,1])=16|C|\,(C\times[-1,1])$. By \eqref{eq:affine}, $\Pi^2(AK)=|\det A|A\,\Pi^2K$ in $\R^3$. Hence $\Pi^2K=8|K|K$ for every prism $K$.
 
 \subsection{The surface area measure of a zonoid}
-For a measure $\mu$ on $\cP$ let $\Phi(\mu)$ be the measure on $\cP^*$ that is the image of the measure $|x\times y|\,d\mu(x)\,d\mu(y)$ on $\{(x,y)\in\cP^2:x\ne y\}$ under the map $(x,y)\mapsto x\vee y$. For a measure $\nu$ on $\cP^*$ the measure $\Phi(\nu)$ on $\cP$ is defined in the same way, with $\wedge$.
+For a measure $\mu$ on $\cP$ let $\Phi(\mu)$ be the measure on $\cP^*$ that is the image of the measure $|x\times y|\,d\mu(x)\,d\mu(y)$ on $\{(x,y)\in\cP^2:x\ne y\}$ under the map $(x,y)\mapsto x\vee y$. For a measure $\nu$ on $\cP^*$ the measure $\Phi(\nu)$ on $\cP$ is defined in the same way, with $\wedge$. The following formula is known in all dimensions; see \cite[Section~5.3]{Sch14}. We include the short proof.
 
 \begin{lemma}\label{lem:zonoid}
 Let $\mu$ be a measure on $\cP$ that is not concentrated on a line, and let $Z$ be the convex body with $h_Z(u)=\frac12\int|u\cdot v|\,d\mu(v)$. Then the image of $S_Z$ under $\bS^2\to\cP^*$ is $\Phi(\mu)$.
@@ -193,7 +216,7 @@ Since $h_K$ and $h_{\Pi K}$ are even, they are functions on $\cP$ and $\cP^*$. W
 \[
 dm=\frac{h_K\,dM}{3|K|},\qquad dm'=\frac{h_{\Pi K}\,dN}{3|\Pi K|}.
 \]
-These are the normalised \emph{cone-volume measures} of $K$ and $\Pi K$ (see \cite{BLYZ13}). As $h_K$ and $h_{\Pi K}$ are bounded from above and below by positive constants, $m$ and $M$ have the same null sets and the same atoms, and so have $m'$ and $N$. By \eqref{eq:det} and \eqref{eq:system},
+These are the images of $\bar V_K$ and $\bar V_{\Pi K}$, the normalised \emph{cone-volume measures} of $K$ and $\Pi K$ (see \cite{BLYZ13}). As $h_K$ and $h_{\Pi K}$ are bounded from above and below by positive constants, $m$ and $M$ have the same null sets and the same atoms, and so have $m'$ and $N$. By \eqref{eq:det} and \eqref{eq:system},
 \begin{equation}\label{eq:D}
 D:=\iiint|\det(x,y,z)|\,dM^3=\iint|z\cdot\ell|\,dN(\ell)\,dM(z)=2\int h_{\Pi K}\,dN=2c\int h_K\,dM ,
 \end{equation}
@@ -250,7 +273,7 @@ Let $M'$ be the restriction of $M$ to the complement of the set of its atoms. A 
 \item $d(x)=1$ if $x$ is not an atom and lies on a charged line;
 \item $d(x)=2$ otherwise.
 \end{itemize}
-The type $d(\ell)\in\{0,1,2\}$ of a line $\ell$ is defined in the same way from $N$: atoms of $N$ have the type $0$, lines that are not atoms and lie in a \emph{charged pencil}, that is, in a pencil $z^*$ with $N'(z^*)>0$, have the type $1$, and all other lines have the type $2$. We note two facts.
+Let $N'$ be the restriction of $N$ to the complement of the set of its atoms. The type $d(\ell)\in\{0,1,2\}$ of a line $\ell$ is defined in the same way from $N$: atoms of $N$ have the type $0$, lines that are not atoms and lie in a \emph{charged pencil}, that is, in a pencil $z^*$ with $N'(z^*)>0$, have the type $1$, and all other lines have the type $2$. We note two facts.
 
 (3.a) \emph{For every line $k$ the set of the points of type $2$ on $k$ is an $M$-null set.} If $k$ is charged, there are no such points, and otherwise $M'(k)=0$.
 
@@ -317,9 +340,9 @@ If $K$ is not a prism, then either $M$ and $N$ are both purely atomic, or $S_K$ 
 \begin{proof}
 By Lemma~\ref{lem:T} and Lemma~\ref{lem:laws},
 \[
-0\le\EE\,\mathcal T(X,Y,Z)=3\Bigl(\int d\,dm'-\int d\,dm\Bigr).
+0\le\EE\,\mathcal T(X,Y,Z)=3\Bigl(\int d(\ell)\,dm'(\ell)-\int d(x)\,dm(x)\Bigr).
 \]
-Since $c^2M=\Phi(N)$, and $c^2M$ and $M$ define the same types, Lemmas \ref{lem:table} and \ref{lem:T} hold for lines in place of points. So for the triple $(A,B,C)$ we get $0\le3(\int d\,dm-\int d\,dm')$. Hence both expectations are $0$, and $\mathcal T(X,Y,Z)=0$ almost surely; the same holds for the dual expression in $A,B,C$.
+Since $c^2M=\Phi(N)$, and $c^2M$ and $M$ define the same types, Lemmas \ref{lem:table} and \ref{lem:T} hold for lines in place of points. So for the triple $(A,B,C)$ we get $0\le3\bigl(\int d(x)\,dm(x)-\int d(\ell)\,dm'(\ell)\bigr)$. Hence both expectations are $0$, and $\mathcal T(X,Y,Z)=0$ almost surely; the same holds for the dual expression in $A,B,C$.
 
 \emph{There are no charged lines and no charged pencils.} Suppose that $\ell$ is a charged line. By the second part of Lemma~\ref{lem:T},
 \[
@@ -331,6 +354,8 @@ So for $M\times M$-almost every pair $(y,z)$ of points outside $\ell$ we have $\
 \end{proof}
 
 \section{Closed configurations}
+
+The next lemma is known in substance. The points that one obtains from four points in general position by joining and intersecting form a projective plane over the rational numbers, a \emph{M\"obius net}, which is dense in the real projective plane \cite[Lemma~1]{HS96}. For finite sets in the affine plane see \cite{IR04} and \cite[Corollary~1.4]{HR06}. We give a short proof for our situation. The body $K$ plays no role in this section and in the next one.
 
 \begin{lemma}\label{lem:dense}
 Let $P\subset\cP$ and $\cL\subset\cP^*$ be such that $x\vee y\in\cL$ for all $x\ne y$ in $P$ and $\ell\wedge k\in P$ for all $\ell\ne k$ in $\cL$. If $P$ is not degenerate, then $P$ is dense in $\cP$ and $\cL$ is dense in $\cP^*$.
@@ -350,7 +375,7 @@ By (b) and (a), $P$ contains all points of the chart with dyadic coordinates. So
 
 \section{The entropy inequality}\label{sec:entropy}
 
-In this section we prove Theorem~\ref{thm:entropy}. We identify the index $j$ with the point $\pm w_j$ and write $P\subset\cP$ for the set of these points. So $X,Y,Z$ are random points of $P$ which almost surely are not on one line, and $XY=X\vee Y$. As the $w_j$ do not lie in one plane, $\PP(X=x)>0$ for every $x\in P$. The law of $(X,Y,Z)$ is invariant under permutations. We use the following standard facts on discrete random variables with finite entropies \cite[Chapter~2]{CT06}: $\Ent(\xi,\eta)=\Ent(\xi)+\Ent(\eta\,|\,\xi)$; and the conditional mutual information $I(\xi;\eta\,|\,\zeta)=\Ent(\xi\,|\,\zeta)-\Ent(\xi\,|\,\zeta,\eta)$ is non-negative, and it is $0$ if and only if $\xi$ and $\eta$ are independent for given $\zeta$.
+In this section we prove Theorem~\ref{thm:entropy}, and $\PP$ and $(X,Y,Z)$ have the meaning of that theorem. We identify the index $j$ with the point $\pm w_j$ and write $P\subset\cP$ for the set of these points. So $X,Y,Z$ are random points of $P$ which almost surely are not on one line, and $XY=X\vee Y$. As the $w_j$ do not lie in one plane, $\PP(X=x)>0$ for every $x\in P$. The law of $(X,Y,Z)$ is invariant under permutations. We use the following standard facts on discrete random variables with finite entropies \cite[Chapter~2]{CT06}: $\Ent(\xi,\eta)=\Ent(\xi)+\Ent(\eta\,|\,\xi)$; and the conditional mutual information $I(\xi;\eta\,|\,\zeta)=\Ent(\xi\,|\,\zeta)-\Ent(\xi\,|\,\zeta,\eta)$ is non-negative, and it is $0$ if and only if $\xi$ and $\eta$ are independent for given $\zeta$.
 
 If $y\ne z$ and $\ell=y\vee z$, then by \eqref{eq:det}
 \[
@@ -400,7 +425,7 @@ If $\Ent(X)=\infty$, then $\Ent(XY)=\infty$, because $X=XY\wedge XZ$ and therefo
 \end{remark}
 
 \begin{remark}\label{rem:cone}
-Let $\mu=\sum_jb_j\delta_{\pm w_j}$ and let $Z_\mu$ be the zonoid with $h_{Z_\mu}(u)=\frac12\int|u\cdot v|\,d\mu(v)$. The proof of Lemma~\ref{lem:laws} shows that for all $b_j$ and $w_j$ as in Theorem~\ref{thm:entropy} the law of the side $XY$ is the normalised cone-volume measure of $Z_\mu$, and that $\PP(X=j)$ is proportional to $b_j\,|Z_\mu|w_j^\perp|$. So Theorem~\ref{thm:entropy} compares the volume distribution of the cones over the pairs of opposite faces of $Z_\mu$ with a distribution on its segment summands, and equality holds exactly for prisms.
+Let $\mu=\sum_jb_j\delta_{\pm w_j}$ and let $Z_\mu$ be the zonoid with $h_{Z_\mu}(u)=\frac12\int|u\cdot v|\,d\mu(v)$. The proof of Lemma~\ref{lem:laws} shows that for all $b_j$ and $w_j$ as in Theorem~\ref{thm:entropy} the law of the side $XY$ is the normalised cone-volume measure of $Z_\mu$, and that $\PP(X=j)$ is proportional to $b_j\,|Z_\mu|w_j^\perp|$. So Theorem~\ref{thm:entropy} compares the volume distribution of the cones over the pairs of opposite faces of $Z_\mu$ with a distribution on its segment summands. If the entropies are finite, equality holds exactly for prisms.
 \end{remark}
 
 \begin{remark}\label{rem:weights}
@@ -429,7 +454,7 @@ For $n\ge1$ let $t_n(s)=\min(s,n)$ and
 \[
 A(n)=\sum_{x\in P}m(\{x\})\,t_n(\alpha(x)),\qquad B(n)=\sum_{\ell\in\cL}m'(\{\ell\})\,t_n(\gamma(\ell)).
 \]
-Both are at most $n$. We show that they are bounded. The letter $C$ denotes constants that do not depend on $n$; its value may change. Note that $t_n$ is non-decreasing, $t_n(s)\le s$ and $t_n(s+s')\le t_n(s)+t_n(s')$ for $s,s'\ge0$. By \eqref{eq:atoms} and its dual,
+Both are at most $n$. We show that they are bounded. The letter $C$ denotes constants that do not depend on $n$; its value may change. We write $\EE$ and $\EE^*$ for the expectations with respect to $\PP$ and $\PP^*$, and $\EE[\xi;F]=\EE[1_F\,\xi]$ for an event $F$. Note that $t_n$ is non-decreasing, $t_n(s)\le s$ and $t_n(s+s')\le t_n(s)+t_n(s')$ for $s,s'\ge0$. By \eqref{eq:atoms} and its dual,
 \begin{equation}\label{eq:ag}
 \gamma(x\vee y)\le\alpha(x)+\alpha(y)+\log\frac1{|x\times y|}+C,\qquad\alpha(\ell\wedge k)\le\gamma(\ell)+\gamma(k)+\log\frac1{|\ell\times k|}+C
 \end{equation}
@@ -555,6 +580,126 @@ Let $\ph=\pi k/n$ with coprime integers $k$ and $n\ge1$. The powers of $R_{2\ph}
 
 The prisms $K'=C\times[-t,t]$ with $4t^2=|C|$, which are excluded in the corollary, also satisfy (ii), with $n=2$: by Section~\ref{sec:facts}, $\Pi K'=4t\,R_{\pi/2}K'$ with the axis $\R e_3$, and $R_\pi K'=K'$.
 
+\section{All solutions: comparison, and bodies close to an ellipsoid}\label{sec:all}
+
+In this section $K$ is not fixed any more, and $L$, $M$, $N$ denote convex bodies. The proof of Theorem~\ref{thm:near} does not use Theorem~\ref{thm:main}. For a convex body $K\subset\R^3$ and a unit vector $v$ let $K_v=K|v^\perp$. The support function of the planar convex body $K_v$ is the restriction of $h_K$ to the circle $\bS^2\cap v^\perp$, its length measure $S_{K_v}$ is a measure on this circle, and $|K_v|=h_{\Pi K}(v)$. We use mixed volumes $V(\cdot,\cdot,\cdot)$, mixed areas $V_2(\cdot,\cdot)$ and mixed area measures $S(K,M)$ in the normalisation $3V(K,M,N)=\int h_N\,dS(K,M)$, $2V_2(C,D)=\int h_D\,dS_C$. Polarisation of $|K+s[0,v]|=|K|+s|K_v|$ gives
+\begin{equation}\label{eq:mixed}
+3V(K,M,[0,v])=V_2(K_v,M_v)\qquad(|v|=1).
+\end{equation}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:compare}}{Proof of Theorem 6}}
+For a planar convex body $C$ with the origin in its interior let $d\bar V_C=h_C\,dS_C/(2|C|)$.
+
+\begin{lemma}\label{lem:average}
+Let $\Pi^2K=cK$ and $L=\Pi K$. Then $\bar V_K=\int\bar V_{K_v}\,d\bar V_L(v)$.
+\end{lemma}
+
+\begin{proof}
+By (F4), $\Pi L=cK$ has the support function $\int h_{[-v/2,v/2]}\,dS_L(v)$. So for every convex body $M$, \eqref{eq:mixed} and the linearity and translation invariance of mixed volumes give
+\[
+c\int h_M\,dS_K=3V(K,M,\Pi L)=\int V_2(K_v,M_v)\,dS_L(v)=\frac12\int\Bigl(\int h_M\,dS_{K_v}\Bigr)dS_L(v).
+\]
+Differences of support functions are dense in $C(\bS^2)$, so $h_M$ can be replaced by any continuous function. For $\ph h_K$ with $\ph\in C(\bS^2)$ we have $h_K\,dS_{K_v}=2|K_v|\,d\bar V_{K_v}=2h_L(v)\,d\bar V_{K_v}$ on $v^\perp$, and therefore $3c|K|\int\ph\,d\bar V_K=3|L|\int(\int\ph\,d\bar V_{K_v})\,d\bar V_L(v)$. By \eqref{eq:D}, $|L|=c|K|$.
+\end{proof}
+
+Let $L=\Pi K$, $M=\Pi N$, $\ph=\log(h_N/h_K)$ and $\psi=\log(h_M/h_L)$. All these bodies are symmetric about the origin. By the logarithmic Minkowski inequality in the plane \cite[Theorem~1.4]{BLYZ12},
+\begin{equation}\label{eq:planar}
+\int\ph\,d\bar V_{K_v}\ge\tfrac12\log\frac{|N_v|}{|K_v|}=\tfrac12\psi(v)\qquad(|v|=1),
+\end{equation}
+with equality only if $K_v$ and $N_v$ are dilates or parallelograms with parallel sides. Lemma~\ref{lem:average} gives $\int\ph\,d\bar V_K\ge\frac12\int\psi\,d\bar V_L$. The body $L$ satisfies $\Pi^2L=c_K^2L$, and $\Pi L=c_KK$ has the cone-volume measure $\bar V_K$. So the same argument for $L$ and $M$ gives
+\[
+\int\psi\,d\bar V_L\ge\frac12\int\log\frac{h_{\Pi M}}{h_{\Pi L}}\,d\bar V_K=\frac12\log\frac{c_N}{c_K}+\frac12\int\ph\,d\bar V_K .
+\]
+Together, $\int\ph\,d\bar V_K\ge\frac14\log\frac{c_N}{c_K}+\frac14\int\ph\,d\bar V_K$, which is the inequality of the theorem.
+
+Let equality hold and let $K$ be not a prism. Then equality holds in \eqref{eq:planar} for $\bar V_L$-almost every $v$. By Theorem~\ref{thm:main}, $K$ is strictly convex and $S_L$ has full support. So $K_v$ is strictly convex for every $v$, because a segment in the boundary of $K_v$ would be the image of a face of $K$ that is not a point, and for a dense set of vectors $v$ the body $N_v$ is a dilate of $K_v$, that is, $h_N=t(v)h_K$ on $v^\perp$. As two great circles meet, $t(v)$ does not depend on $v$. These circles cover a dense set, so $N$ is a dilate of $K$ by continuity. \qed
+
+\subsection{\texorpdfstring{The nonlinear part of $\Pi$ at the ball}{The nonlinear part of the operator at the ball}}
+Let $B$ be the unit ball, $\sigma$ the area measure of $\bS^2$, $\|\cdot\|$ the norm of $L^2(\bS^2,\sigma)$, $\nabla$ and $\Delta$ the gradient and the Laplacian of $\bS^2$, and $\mathcal R F(X)=\frac1{2\pi}\int_{X^\perp\cap\bS^2}F\,d\theta$, where $\theta$ is the arc length on the great circle. The component of degree $k$ in the expansion of a function or measure $F$ in spherical harmonics is $F_k$, and $\|F\|_{H^s}^2=\sum_k(1+k)^{2s}\|F_k\|^2$. The letter $C$ denotes absolute constants, which may change. By the Funk--Hecke formula $(\mathcal RF)_k=P_k(0)F_k$ with the Legendre polynomials $P_k$, and the transform $F\mapsto\frac12\int|X\cdot v|\,dF(v)$ multiplies the harmonics of even degree $k$ by $-2\pi P_k(0)/((k-1)(k+2))=O((1+k)^{-5/2})$ and those of odd degree by $0$.
+
+Let $N=-N$ be a convex body with $(1-\eta)B\subset N\subset(1+\eta)B$, where $0<\eta\le\eta_0$ and $\eta_0$ is a small absolute constant. Put $h=h_N$ on $\bS^2$ and $f=h-1$. For almost every $u$, $x(u)=h(u)u+\nabla h(u)$ is the boundary point of $N$ with the outer normal $u$. So $h^2+|\nabla h|^2\le(1+\eta)^2$, and $|\nabla h|\le2\sqrt\eta$ almost everywhere.
+
+\begin{lemma}\label{lem:angle}
+For almost every $\omega\in\bS^2$ let $\rho(\omega)\omega$ be the boundary point of $N$ in the direction $\omega$, $n(\omega)$ its outer unit normal, and $g(\omega)\in[0,\frac\pi2)$ the angle between $\omega$ and $n(\omega)$. Then $g\le3\sqrt\eta$, $\|g\|\le5\|\nabla h\|$ and $0\le\int(h-\rho)\,d\sigma\le C\|\nabla h\|^2$.
+\end{lemma}
+
+\begin{proof}
+We have $\rho\cos g=h(n(\omega))$, so $\cos g\ge\frac{1-\eta}{1+\eta}$ and $g\le3\sqrt\eta$. Let $A$ be the area of $\partial N$. (i) As $\rho^2/\cos g$ is the density of the area in radial coordinates and $1/\cos g\ge1+\frac12g^2$, we have $A\ge\int\rho^2\,d\sigma+\frac12(1-\eta)^2\|g\|^2$. (ii) By (F4), $\int|N_X|\,d\sigma(X)=\pi A$, and $|N_X|=\frac12\int_{X^\perp\cap\bS^2}(h^2-(\partial_\theta h)^2)\,d\theta$. The average of $(\partial_\theta h)^2$ over all great circles through a point is $\frac12|\nabla h|^2$; so $A=\int h^2\,d\sigma-\frac12\|\nabla h\|^2$. (iii) From $\rho\cos g=h(n(\omega))\ge x(\omega)\cdot n(\omega)\ge h\cos g-|\nabla h|\sin g$ we get $0\le h-\rho\le|\nabla h|\tan g$. Hence
+\[
+\tfrac12(1-\eta)^2\|g\|^2+\tfrac12\|\nabla h\|^2\le\int(h^2-\rho^2)\,d\sigma\le2(1+\eta)\int(h-\rho)\,d\sigma\le2(1+C\eta)\|\nabla h\|\,\|g\| .
+\]
+This gives $\|g\|\le5\|\nabla h\|$ if $\eta_0$ is small, and then the last claim.
+\end{proof}
+
+\begin{lemma}\label{lem:hajlasz}
+For every finite sum $\ph$ of spherical harmonics there is $\Phi\ge0$ with $\|\Phi\|\le C\|\ph\|_{H^{5/4}}$ and $|\ph(x)-\ph(y)|\le|x-y|\,\Phi(x)$ for all $x,y\in\bS^2$. Moreover $\max|\ph|\le C\|\ph\|_{H^{5/4}}$.
+\end{lemma}
+
+\begin{proof}
+For $0<b<2$ the integral of $|x-z|^{-b}$ over $\{z\in\bS^2:|x-z|<s\}$ is at most $C_bs^{2-b}$. By the Funk--Hecke formula the kernel $|x-z|^{-3/4}$ multiplies the harmonics of degree $k$ by $\gamma_k=2^{5/4}\pi\,\frac{\Gamma(5/8)}{\Gamma(3/8)}\,\frac{\Gamma(k+3/8)}{\Gamma(k+13/8)}$, which is comparable to $(1+k)^{-5/4}$. So $\ph(x)=\int|x-z|^{-3/4}\psi(z)\,d\sigma(z)$ with $\|\psi\|\le C\|\ph\|_{H^{5/4}}$, and the bound for $\max|\ph|$ follows from the Cauchy--Schwarz inequality. Let $r=|x-y|>0$. If $|x-z|\ge2r$, then $|y-z|\ge\frac12|x-z|$ and $\bigl||x-z|^{-3/4}-|y-z|^{-3/4}\bigr|\le Cr|x-z|^{-7/4}$. If $|x-z|<2r$, then $|x-z|^{-3/4}\le2r|x-z|^{-7/4}$ and $|y-z|<3r$, and
+\[
+\int_{|x-z|<2r}\frac{|\psi(z)|\,d\sigma(z)}{|y-z|^{3/4}}\le\Bigl(\int_{|y-z|<3r}\frac{d\sigma(z)}{|y-z|^{3/2}}\Bigr)^{\!\frac12}\Bigl(\int_{|x-z|<2r}|\psi|^2d\sigma\Bigr)^{\!\frac12}\le Cr^{\frac14}r^{\frac34}\Bigl(\int\frac{|\psi(z)|^2d\sigma(z)}{|x-z|^{3/2}}\Bigr)^{\!\frac12}.
+\]
+So the first claim holds with $\Phi(x)=C\int|x-z|^{-7/4}|\psi(z)|\,d\sigma(z)+C\bigl(\int|x-z|^{-3/2}|\psi(z)|^2\,d\sigma(z)\bigr)^{1/2}$, and $\|\Phi\|\le C\|\psi\|$ by the Cauchy--Schwarz inequality and Fubini's theorem.
+\end{proof}
+
+\begin{proposition}\label{prop:G}
+Let the mean of $h_N$ over $\bS^2$ be $1$. Then $\pi^{-1}h_{\Pi N}=1+2\mathcal Rf+G$ with $\|G\|\le3\sqrt\eta\,\|\nabla f\|$ and $\|\nabla G\|\le C\eta^{1/10}\|\nabla f\|$.
+\end{proposition}
+
+\begin{proof}
+Since $\pi^{-1}h_{\Pi N}(X)=\pi^{-1}|N_X|=\frac1{2\pi}\int_{X^\perp\cap\bS^2}(h^2-(\partial_\theta h)^2)\,d\theta$, the first claim holds with
+\[
+G(X)=\frac1{2\pi}\int_{X^\perp\cap\bS^2}\bigl(f^2-(\partial_\theta f)^2\bigr)\,d\theta .
+\]
+As $f$ has mean $0$, $\|f\|\le\|\nabla f\|$. So $\|G\|\le\|\mathcal R(f^2)\|+\|\mathcal R(|\nabla f|^2)\|\le\eta\|f\|+2\sqrt\eta\,\|\nabla f\|\le3\sqrt\eta\,\|\nabla f\|$.
+
+\emph{$G$ as a cosine transform.} Let $\mu=S_N-2S(N,B)+\sigma$, an even finite signed measure. By \eqref{eq:mixed}, $\int|X\cdot v|\,dS(N,B)(v)=3V(N,B,[-X,X])=2V_2(N_X,B_X)=\int_{X^\perp\cap\bS^2}h\,d\theta=2\pi(1+\mathcal Rf(X))$. Together with $h_{\Pi N}=\pi(1+2\mathcal Rf+G)$ and $\frac12\int|X\cdot v|\,d\sigma(v)=\pi$ this gives $\frac12\int|X\cdot v|\,d\mu(v)=\pi G(X)$. So $\|G_k\|\le C(1+k)^{-5/2}\|\mu_k\|$ for all $k$.
+
+\emph{Claim: $|\int\ph\,d\mu|\le C\|\nabla f\|\,\|\ph\|_{H^{5/4}}$ for every finite sum $\ph$ of spherical harmonics.} The function $\ph$ is a difference of two support functions of class $C^2$, and $2S(M,B)=(\Delta h_M+2h_M)\sigma$ if $h_M$ is of class $C^2$. By the symmetry of mixed volumes, $2\int\ph\,dS(N,B)=\int h(\Delta\ph+2\ph)\,d\sigma=2\int\ph\,d\sigma+\int f(\Delta\ph+2\ph)\,d\sigma$. Hence
+\[
+\int\ph\,d\mu=\Bigl(\int\ph\,dS_N-\int\ph\,d\sigma\Bigr)+\int\nabla f\cdot\nabla\ph\,d\sigma-2\int f\ph\,d\sigma ,
+\]
+and the last two terms are at most $3\|\nabla f\|\|\ph\|_{H^1}$ in modulus. The measure $S_N$ is the image of $\frac{\rho^2}{\cos g}\,\sigma$ under $\omega\mapsto n(\omega)$. So the difference in brackets is
+\[
+\int\bigl(\ph(n(\omega))-\ph(\omega)\bigr)\,d\sigma(\omega)+\int\ph(n(\omega))\Bigl(\frac{\rho^2}{\cos g}-1\Bigr)d\sigma(\omega).
+\]
+As $|n(\omega)-\omega|\le g(\omega)$, the first integral is at most $\int g\,\Phi\,d\sigma\le\|g\|\|\Phi\|\le C\|\nabla f\|\|\ph\|_{H^{5/4}}$ by Lemmas \ref{lem:angle} and \ref{lem:hajlasz}. In the second one $|\frac{\rho^2}{\cos g}-1|\le3|\rho-1|+g^2$, and $\int|\rho-1|\,d\sigma\le\int(h-\rho)\,d\sigma+\int|f|\,d\sigma\le C\|\nabla f\|$ and $\|g\|^2\le C\|\nabla f\|$ by Lemma~\ref{lem:angle}. So it is at most $C\max|\ph|\,\|\nabla f\|\le C\|\nabla f\|\|\ph\|_{H^{5/4}}$. This proves the claim.
+
+\emph{Conclusion.} For $\ph=\sum_{k\le j}(1+k)^{-5/2}\mu_k$ we have $\int\ph\,d\mu=\|\ph\|_{H^{5/4}}^2$. So the claim gives $\sum_k(1+k)^{-5/2}\|\mu_k\|^2\le C\|\nabla f\|^2$, and therefore $\|G\|_{H^{5/4}}\le C\|\nabla f\|$. By H\"older's inequality $\|\nabla G\|^2\le\|G\|_{H^1}^2\le\|G\|^{2/5}\,\|G\|_{H^{5/4}}^{8/5}\le C\eta^{1/5}\|\nabla f\|^2$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:near}}{Proof of Theorem 7}}
+We say that $N=-N$ is in \emph{normal form} if $\int h_N(u)\,u\otimes u\,d\sigma(u)=\frac{4\pi}3I$. This means that $h_N$ has the mean $1$ and no component of degree $2$.
+
+\begin{lemma}\label{lem:normalform}
+There are $\eta_1>0$ and $C$ such that for every convex body $N=-N$ with $\|h_N-1\|_\infty\le\eta_1$ there is a symmetric matrix $A$ with $|A|\le C|\int(h_N(u)-1)\,u\otimes u\,d\sigma(u)|$ for which $\widehat N=(I+A)N$ is in normal form. Moreover, $\|\nabla h_{\widehat N}\|\le(1+C|A|)\|\nabla h_N\|+C|A|$ and $\|h_{\widehat N}-h_N\|_\infty\le C|A|$.
+\end{lemma}
+
+\begin{proof}
+For $|A|\le\frac12$ let $\Psi_N(A)=\int h_N((I+A)u)\,u\otimes u\,d\sigma(u)$; here $h_N((I+A)u)=h_{(I+A)N}(u)$. The substitution $z=(I+A)u/|(I+A)u|$, $w=(I+A)^{-1}z$ gives $\Psi_N(A)=|\det(I+A)|^{-1}\int h_N(z)|w|^{-6}\,w\otimes w\,d\sigma(z)$. So $\Psi_N$ is a smooth function of $A$, and $\|\Psi_N-\Psi_B\|_{C^2}\le C\|h_N-1\|_\infty$. The derivative of $\Psi_B$ at $0$ is $A\mapsto\int(Au\cdot u)\,u\otimes u\,d\sigma=\frac{4\pi}{15}((\operatorname{tr}A)I+2A)$, an invertible map of the space of symmetric matrices. By the inverse function theorem the equation $\Psi_N(A)=\frac{4\pi}3I$ has a solution with $|A|\le C|\Psi_N(0)-\frac{4\pi}3I|$ if $\eta_1$ is small. For the last claims write $h_{\widehat N}(u)=|Tu|\,h_N(Tu/|Tu|)$ with $T=I+A$, and note that $h_N$ is Lipschitz, and that $|Tu|-1$ and $Tu/|Tu|-u$ and their first derivatives with respect to $u\in\bS^2$ are $O(|A|)$.
+\end{proof}
+
+\begin{lemma}\label{lem:step}
+There is $\eta_2>0$ such that for every $N$ in normal form with $\|h_N-1\|_\infty\le\eta_2$ the normal form $N^+$ of $\pi^{-1}\Pi N$ given by Lemma~\ref{lem:normalform} exists and satisfies $\|\nabla h_{N^+}\|\le\frac45\|\nabla h_N\|$.
+\end{lemma}
+
+\begin{proof}
+Let $\eta=\|h_N-1\|_\infty$ and $N'=\pi^{-1}\Pi N$. Since $\Pi$ is monotone and $\Pi(rB)=\pi r^2B$, $(1-\eta)^2B\subset N'\subset(1+\eta)^2B$, and Lemma~\ref{lem:normalform} applies to $N'$. By Proposition~\ref{prop:G}, $h_{N'}=1+2\mathcal Rf+G$. As $f$ has no components of degree $0$ and $2$, neither has $\mathcal Rf$. So $\int(h_{N'}(u)-1)\,u\otimes u\,d\sigma(u)=\int G(u)\,u\otimes u\,d\sigma(u)$, and the matrix $A$ of Lemma~\ref{lem:normalform} satisfies $|A|\le C\|G\|\le C\sqrt\eta\,\|\nabla f\|$. The component of $2\mathcal Rf$ of even degree $k\ge4$ is $2P_k(0)f_k$, and $|2P_k(0)|\le2P_4(0)=\frac34$. So $\|\nabla h_{N'}\|\le(\frac34+C\eta^{1/10})\|\nabla f\|$, and $\|\nabla h_{N^+}\|\le(\frac34+C\eta^{1/10})\|\nabla f\|\le\frac45\|\nabla f\|$ if $\eta_2$ is small.
+\end{proof}
+
+We also note that
+\begin{equation}\label{eq:sup}
+\|h_N-1\|_\infty\le C_1\|\nabla h_N\|^{1/2}\qquad\text{if }N=-N\subset2B\text{ and }h_N\text{ has the mean }1 .
+\end{equation}
+Indeed $h_N-1$ has a Lipschitz constant at most $2$. If $|h_N-1|=a$ at a point, where $a$ is the maximum, then $|h_N-1|\ge\frac a2$ on a disc of area at least $ca^2$ about this point, and $\|\nabla h_N\|^2\ge\|h_N-1\|^2\ge ca^4$.
+
+\emph{Proof of }(a). We may take $\eta_2$ so small that $N^+\subset2B$ in Lemma~\ref{lem:step}. Let $e_0=(\eta_2/C_1)^2$. An affine map changes $\Pi^mK$, $m\ge1$, only by a linear map, by \eqref{eq:affine}. So we may assume $B\subset K\subset tB$ with $t\le1+2\varepsilon_0$. Then $B\subset\pi^{-1}\Pi K\subset t^2B$. Let $N_1$ be the normal form of $\pi^{-1}\Pi K$. As $|\nabla h|\le2\sqrt\eta$ for a body between $(1-\eta)B$ and $(1+\eta)B$, Lemma~\ref{lem:normalform} gives $\|h_{N_1}-1\|_\infty\le C\varepsilon_0\le\eta_2$ and $\|\nabla h_{N_1}\|\le C\sqrt{\varepsilon_0}\le e_0$ if $\varepsilon_0$ is small. Let $N_{j+1}=(N_j)^+$. By induction, Lemma~\ref{lem:step} and \eqref{eq:sup} give $\|\nabla h_{N_j}\|\le(\frac45)^{j-1}e_0$ and $\|h_{N_j}-1\|_\infty\le C_1\|\nabla h_{N_j}\|^{1/2}\le\eta_2(\frac45)^{(j-1)/2}$ for all $j\ge1$. Since $N_j$ is a linear image of $\Pi^jK$, this proves (a) with $q=(\frac45)^{1/2}$.
+
+\emph{Proof of }(b). If $\Pi^2K=cK$, then $K=-K$, and all $\Pi^{2m}K$ are dilates of $K$. So by (a) the Banach--Mazur distance of $K$ to the ball is $1$. By compactness $K$ is an ellipsoid, and its centre is the origin.
+
+\emph{Proof of }(c). The functional $\Lambda(K)=|\Pi K|/|K|^2$ is continuous and invariant under affine maps, and $\Lambda(B)=\frac{3\pi^2}4$. By the inequality in the proof of Lemma~\ref{lem:FP}, which holds for all convex bodies, $\Lambda(\Pi K)\le\Lambda(K)$, with equality only if $\Pi^2K=aK+y$ with $a>0$. By (a), $\Lambda(\Pi^mK)\to\Lambda(B)$, so $\Lambda(K)\ge\Lambda(B)$. In the same way $\Lambda(\Pi K)\ge\Lambda(B)$. So if $\Lambda(K)=\Lambda(B)$, then $\Lambda(\Pi K)=\Lambda(K)$, and $\Pi^2K=aK+y$. Then all $\Pi^{2m}K$ are homothetic to $K$, and $K$ is an ellipsoid as in the proof of (b).\qed
+
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
@@ -562,15 +707,29 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[AIM]{AIM} American Institute of Mathematics, \emph{Fourier analytic methods in convex geometry}, problem list, \url{http://aimpl.org/fourierconvex/}.
 
+\bibitem[BL88]{BL88} J.~Bourgain and J.~Lindenstrauss, \emph{Projection bodies}, in: Geometric Aspects of Functional Analysis (1986/87), Lecture Notes in Math. \textbf{1317}, Springer, Berlin, 1988, 250--270.
+
+\bibitem[BLYZ12]{BLYZ12} K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang and G.~Zhang, \emph{The log-Brunn--Minkowski inequality}, Adv. Math. \textbf{231} (2012), no.~3--4, 1974--1997.
+
 \bibitem[BLYZ13]{BLYZ13} K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang and G.~Zhang, \emph{The logarithmic Minkowski problem}, J. Amer. Math. Soc. \textbf{26} (2013), no.~3, 831--852.
 
+\bibitem[BO25]{BO25} L.~Brauner and O.~Ortega-Moreno, \emph{Fixed points of mean section operators}, Trans. Amer. Math. Soc. \textbf{378} (2025), no.~1, 159--199; arXiv:2302.11973.
+
 \bibitem[CFLXX26]{CFLXX26} S.~Chen, Y.~Feng, Y.~Li, D.~Xi and L.~Xu, \emph{Petty's conjectured projection inequality in dimension three}, preprint, 2026, \url{https://doi.org/10.5281/zenodo.21828435}.
+
+\bibitem[Che26]{Che26} S.~Chen, \emph{Fixed points of the polar projection body operator and its square}, preprint, hexagon:2611.00401, 2026; \url{https://hexagonmath.org/2611.00401}.
 
 \bibitem[CT06]{CT06} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley-Interscience, Hoboken, NJ, 2006.
 
 \bibitem[dBE48]{dBE48} N.~G.~de Bruijn and P.~Erd\H{o}s, \emph{On a combinatorial problem}, Indag. Math. \textbf{10} (1948), 421--423.
 
 \bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642; arXiv:1003.4056.
+
+\bibitem[HR06]{HR06} C.~J.~Hillar and D.~L.~Rhea, \emph{A result about the density of iterated line intersections in the plane}, Comput. Geom. \textbf{33} (2006), no.~3, 106--114; arXiv:math/0507472. The number of the corollary refers to the arXiv version.
+
+\bibitem[HS96]{HS96} H.~Havlicek and K.~Svozil, \emph{Density conditions for quantum propositions}, J. Math. Phys. \textbf{37} (1996), no.~11, 5337--5341.
+
+\bibitem[IR04]{IR04} D.~Ismailescu and R.~Radoi\v{c}i\'c, \emph{A dense planar point set from iterated line intersections}, Comput. Geom. \textbf{27} (2004), no.~3, 257--267.
 
 \bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}, preprint, 2026.
 
@@ -592,7 +751,13 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630; arXiv:1511.03381.
 
+\bibitem[vH23]{vH23} R.~van~Handel, \emph{The local logarithmic Brunn--Minkowski inequality for zonoids}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math. \textbf{2327}, Springer, Cham, 2023, 355--379; arXiv:2202.09429.
+
 \bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel) \textbf{22} (1971), 664--672.
+
+\bibitem[Xi23]{Xi23} D.~Xi, \emph{The reverse-log-Brunn--Minkowski inequality}, preprint, 2023, arXiv:2307.04266.
+
+\bibitem[Zha26]{Zha26} Y.~Zhang, \emph{A solution to Petty's polar projection problem}, preprint, 2026, arXiv:2611.17926.
 
 \end{thebibliography}
 

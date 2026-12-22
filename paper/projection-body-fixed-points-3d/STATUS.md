@@ -2,16 +2,21 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/projection-body-fixed-points-3d
 
-**Status: draft 1, before the paper audits.** 22 December 2026, 03:02 PT.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: "Fixed points of the projection body operator in dimension three that are not strictly convex". 12 pages, `amsart`, 17 references. Problem N108.
-- Target: `targets/projection-body-fixed-points-3d` (hostile audit and blind reconstruction positive, recorded 22 December 2026, 02:51 PT).
-- `main.tex` md5 a1dae529247aef72b727e0b7f407fc6f; `main.pdf` md5 43b65371a65f57dede68a9201fd60a00.
+Version 1.0, 22 December 2026, 04:08 PT. Problem N108.
+
+- Title: "Fixed points of the projection body operator in dimension three that are not strictly convex". 17 pages, `amsart`, 27 references.
+- `main.tex` md5 735987715a01ad5b02cf05317bdf0503; `main.pdf` md5 81c95a2814c1d66ed4d3c101f9bba46f.
+- Paper audits of draft 1 (md5 a1dae529247aef72b727e0b7f407fc6f): `AUDIT_paper_1.md` md5 b70ad533131a2da497a2fb25d2b8de85 (fatal 0, major 1 on credit, minor 8); `AUDIT_paper_2.md` md5 c1db19dac201da785f6c7c7f4cc393da (fatal 0, major 0, minor 10). Every fix is applied; no statement and no proof of draft 1 was changed. List in `REVISIONS.md`.
+- **Section 9 with Theorems 6 and 7 was added at the merge, on the instruction of the coordinator. The two paper auditors have not seen it.** Both theorems have a hostile audit and a blind reconstruction (target, ninth pass), and the printed proofs are taken from the blind reconstruction A2; see the table below.
+- Deviations from the audits: none in substance. In two places where both audits touch the same text it was merged (first sentence of Section 5; Section 1.5). The two optional additions are not included, because they have no second check (purely atomic solutions in all dimensions; Theorem 3 contains the theorem of de Bruijn and Erdős).
+- Target: `targets/projection-body-fixed-points-3d` (hostile audit and blind reconstruction positive; recorded 22 December 2026, 02:51 PT and, for Theorems 6 and 7, 04:01 PT).
 - Compilation: three runs of pdflatex; no errors, warnings, undefined references, overfull boxes. No computation is used in the paper, so there is no `code/`.
-- The result is not in `paper/projection-body-fixed-points` (version 4, 41 pages, final; cited as [Iv1]) and not in `paper/busemann-petty-revolution` (final; cited as [Iv2]). A separate short paper was chosen because the new proof uses nothing from [Iv1].
+- The results are not in `paper/projection-body-fixed-points` (version 4, 41 pages, final; cited as [Iv1]) and not in `paper/busemann-petty-revolution` (final; cited as [Iv2]).
 
 ## Sources (md5)
-C = `constructor_A.md`: audited version b3102e54ab2de36213786b4329c0e18b, with errata 62de1462aa3b837be863fee351dd3071. B = `blind_reconstruction_A.md`: 2da8a04fa1310c116f0ec6da7093cb07. H = `audit_hostile_A.md`: ba2d876fccac17c3f6092512b1ca7789.
+C = `constructor_A.md`: audited version b3102e54ab2de36213786b4329c0e18b, with errata 62de1462aa3b837be863fee351dd3071. B = `blind_reconstruction_A.md`: 2da8a04fa1310c116f0ec6da7093cb07. H = `audit_hostile_A.md`: ba2d876fccac17c3f6092512b1ca7789. For Section 9: C2 = `constructor_A2.md`: audited version b80a6ba7149e64e5901569279de4a7ab, with errata bc0bfbdb48d0136e9603986eee9572ab. B2 = `blind_reconstruction_A2.md`: ead88063c31445fbd0cfc32f04d41be0. H2 = `audit_hostile_A2.md`: 7505ee861d9045d001a671b54127b89a.
 
 ## Statements, checks, printed proofs
 "Checked twice": hostile audit of the constructor's proof, and an independent proof in the blind reconstruction, which the recorder recomputed completely.
@@ -23,11 +28,13 @@ C = `constructor_A.md`: audited version b3102e54ab2de36213786b4329c0e18b, with e
 | Theorem 3 | twice | B (identity with the conditional mutual information, also in H; case of equality without the Sylvester–Gallai theorem) |
 | Proposition 4 | twice | C (polar decomposition; B has another proof with geometric means of matrices) |
 | Corollary 5 | twice; uses Theorem 3 of [Iv2] | B |
-| "Every prism satisfies Π²K = 8\|K\|K" (Section 2.2) | C, B; the constant is also Saroglou's | short computation, tested numerically |
-| Remark 5.1 (infinite entropy) | B; recomputed by the recorder | one line |
-| Remark 5.2 (cone-volume measure for arbitrary weights) | H, tested on 400 random zonotopes; no second reader | reference to the proof of Lemma 2.2 |
-| Remark 5.3 (rational points and lines), remark on polytopes in Section 6 | B; recomputed by the recorder | one line each |
-| Last paragraph of Section 8 (prisms satisfy (ii) with n = 2) | C, H | one line |
+| "Every prism satisfies Π²K = 8\|K\|K" (Section 2.2) | C, B, both paper audits; the constant is also Saroglou's | short computation, tested numerically |
+| Theorem 6 (Section 9.1) | twice (H2, B2) | B2, Section 3 |
+| Theorem 7 (Sections 9.2, 9.3) | twice (H2, B2) | B2, Sections 4–6, shortened; this proof of the main estimate (Proposition 9.4) differs from that of C2 and was recomputed completely by the hostile auditor |
+| Remark 5.1 (infinite entropy) | B; recomputed by the recorder; both paper audits | one line |
+| Remark 5.2 (cone-volume measure for arbitrary weights) | H, tested on 400 random zonotopes; both paper audits | reference to the proof of Lemma 2.2 |
+| Remark 5.3 (rational points and lines), remark on polytopes in Section 6 | B; recomputed by the recorder; both paper audits | one line each |
+| Last paragraph of Section 8 (prisms satisfy (ii) with n = 2) | C, H, both paper audits | one line |
 
 ## Deviations from the reports
 1. Names: the values 0, 1, 2 are called types, as in B; the two random triangles are introduced before the types. The cone-volume measures m, m' are normalised explicitly, D = 6|ΠK| = 6c|K|.
@@ -40,13 +47,14 @@ C = `constructor_A.md`: audited version b3102e54ab2de36213786b4329c0e18b, with e
 3. Lemma 6.2: the constants do not depend on n; the sets 𝓕 and G and the number δ are chosen before n; Step 4, the three disjoint events and the gain on U'; Step 5, in which only the first half of Step 4 is used in the dual form.
 4. Section 5.2, necessity: (5.4) and its three applications.
 5. Lemma 2.3, the body K_{s,t}.
+6. Section 9: the claim in the proof of Proposition 9.4. The value of Φ is taken only at ω, so the distribution of the normals n(ω), which may be singular, does no harm; Lemma 9.2 bounds the angle g in L² by the gradient of the support function.
 
 ## Literature
-Opened: [Sar15], [SZ17], [MSY25] (Section 9.2), [CFLXX26] (introduction), arXiv version of [FNRZ11] (the quotation; the page number 2631 of the journal version is taken from the sheet N108), [AIM] (Problem 1.44), abstracts of [LT26] and [Iva18], introduction of [OMS21]. Not seen: [Wei71] (cited through [SZ17]), [dBE48] (statement as in the standard references), [Sch87] (through [Sar15], [OMS21] and [Sch14]).
-Data checked in Crossref or DataCite: [BLYZ13], [CFLXX26], [FNRZ11], [Iva18], [LT26], [MSY25], [OMS21], [Sar15], [Sch87], [SZ17], [Wei71]; [CT06] (publisher's DOI). Theorem numbers of [Sch14] are avoided except for the pages 570–571, which are quoted as in [MSY25].
+Opened by the writer or by a paper auditor: [Sar15], [SZ17], [MSY25] (Section 9.2, Theorem 1.1), [CFLXX26] (introduction), arXiv version of [FNRZ11] (the quotation), [AIM] (Problem 1.44), [dBE48], [LT26], [Iva18], [OMS21] (abstract and main theorem), [BL88] (Section 1, in a transcription of the preprint), [BO25] (Section 1), [HS96], [IR04], [HR06] (the statements quoted); for [Che26] and [Zha26] see `AUDIT_paper_2.md`, m7, and [Iv2]; for Section 9 [BLYZ12] (Theorem 1.4), [vH23] (Corollary 1.6), [Xi23] (Section 4.3). Not opened: [Wei71] (cited through [SZ17] and [BL88]), [Sch87] (through [Sar15], [OMS21] and [Sch14]), [CT06], [BLYZ13]; of [Sch14] only the table of contents and secondary sources.
+Unrefereed preprints: [CFLXX26] (its proof was not checked by us; Theorem 7 (c) is the local case, with an independent proof), [Che26], [LT26], [Zha26], and the two papers [Iv1], [Iv2] of this project.
 
 ## Numerical tests by the writer (evidence, not in the paper)
-Constants D = 6|ΠK| = 6c|K|, Φ(N) = c²M and c = 8|K| for a random oblique prism; the inequality of Lemma 3.2 by an enumeration of 1142 cases; Proposition 4 step by step for 200 random oblique prisms (errors below 10⁻⁹); Theorem 3 and formula (5.3) for 400 random configurations.
+Constants D = 6|ΠK| = 6c|K|, Φ(N) = c²M and c = 8|K| for a random oblique prism; the inequality of Lemma 3.2 by an enumeration of 1142 cases; Proposition 4 step by step for 200 random oblique prisms (errors below 10⁻⁹); Theorem 3 and formula (5.3) for 400 random configurations. Tests of the two paper auditors: `code_audit1/`, `code_audit2/`. Tests for Section 9: `code_audit_A2/` and `code_blind_A2/` in the target folder.
 
 ## Open points
-Whether every strictly convex solution in ℝ³ is an ellipsoid; dimension d ≥ 4.
+Whether every strictly convex solution in ℝ³ is an ellipsoid; dimension d ≥ 4. Without a second check, not in the paper: `code_audit1/optional_all_dimensions.diff`.

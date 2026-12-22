@@ -87,7 +87,7 @@ The bound of UB1 (α = 1, β = 3 + ε for every ε > 0) gives κ(n) ≤ C_ε √
 **Lemma 3 (properties of κ).**
 (a) If 𝒞 ⊆ {0,1}^n has at least two elements, there are different x, y ∈ 𝒞 with x ≈_{κ−1} y, κ = κ(𝒞).
 (b) If two different words of length ℓ ≤ m satisfy x ≈_k y, then κ(m) ≥ k + 1.
-(c) κ(m) ≥ log₂ m for m ≥ 1, and κ(m) ≥ 2 for m ≥ 2.
+(c) κ(m) ≥ log₂ m for m ≥ 1, and κ(m) ≥ 2 for m ≥ 2. (The Thue–Morse example is due to Manvel, Meyerowitz, Schwenk, Smith and Stockmeyer 1991; the short proof is included.)
 
 *Proof.* (a) If κ = 1, take any two different elements: the 0-deck is constant. If κ ≥ 2, then by minimality there are different x, y ∈ 𝒞 with equal (κ−1)-decks; κ − 1 ≤ n − 1, so Lemma 1 gives x ≈_{κ−1} y. (b) By Lemma 2, x0^{m−ℓ} and y0^{m−ℓ} are different words of length m with x0^{m−ℓ} ≈_k y0^{m−ℓ}. If k ≥ m, taking u = x0^{m−ℓ} gives a contradiction; so k < m, and the two words have equal k-decks, hence also equal j-decks for every 1 ≤ j ≤ k. So no j ≤ k is admissible in the definition of κ(m), and κ(m) ≥ k + 1. (c) Let x_0 = 0, y_0 = 1, x_{k+1} = x_k y_k, y_{k+1} = y_k x_k (Thue–Morse words of length 2^k). They are different, since x_k begins with 0 and y_k with 1. Claim: x_k ≈_k y_k. For k = 0 this is clear. If it holds for k, let |w| ≤ k + 1. By Lemma 2, N(w, x_k y_k) = Σ N(w′,x_k) N(w″,y_k). If |w′|, |w″| ≤ k, the term equals N(w′,y_k) N(w″,x_k), the corresponding term for y_k x_k. If |w| = k + 1, the two remaining terms, with w′ or w″ empty, have the sum N(w,x_k) + N(w,y_k), which is symmetric in x_k and y_k. So N(w, x_k y_k) = N(w, y_k x_k), and the claim holds for k + 1. By (b), κ(m) ≥ k + 1 whenever 2^k ≤ m. So κ(m) ≥ ⌊log₂ m⌋ + 1 ≥ log₂ m, and κ(m) ≥ 2 for m ≥ 2. ∎
 
@@ -217,7 +217,7 @@ The task text says that the lower bound is a power of n and that the gap between
 - The full-text index of worldresearchstate.com (12,382 texts, 93,134 pages), 13 queries; the index was tested on a known text.
 - Seven web searches (trace reconstruction with small retention or decks; the deck problem) and Crossref for the bibliographic data.
 
-**Read in part or in full.** Dudík–Schulman 2003 (definitions, Theorem 4, Sections 1–4); arXiv:2211.03292v1, Sections 1 and 3.2–3.3; arXiv:1904.05532v1, Section 2.1 and Theorem 4; arXiv:1904.09618, the part on decks; McGregor–Price–Vorotnikova 2014, introduction; arXiv:2610.41110v1, introduction and Section 4; slides of Z. Chase (July 2022) on decks and trace reconstruction; sheet N203 with the records of QLB and UB1. Theorem 4 of Dudík and Schulman is quoted, not checked line by line.
+**Read in part or in full.** Manvel–Meyerowitz–Schwenk–Smith–Stockmeyer 1991 (as quoted by Dudík–Schulman and in a thesis on words of 2008, for κ(n) ≥ log₂ n); Dudík–Schulman 2003 (definitions, Theorem 4, Sections 1–4); arXiv:2211.03292v1, Sections 1 and 3.2–3.3; arXiv:1904.05532v1, Section 2.1 and Theorem 4; arXiv:1904.09618, the part on decks; McGregor–Price–Vorotnikova 2014, introduction; arXiv:2610.41110v1, introduction and Section 4; slides of Z. Chase (July 2022) on decks and trace reconstruction; sheet N203 with the records of QLB and UB1. Theorem 4 of Dudík and Schulman is quoted, not checked line by line.
 
 **Verdicts.**
 
@@ -273,7 +273,7 @@ Their traces have the same law up to length $\kappa-1$, so the total variation d
 This gives the lower bound in (1). For the upper bound one uses only the traces of length at least $\kappa$. Given its
 length, a trace is a uniformly random subsequence, so the normalized $\kappa$-deck of such a trace has the normalized
 $\kappa$-deck of $x$ as its mean. For (2) one takes a pair of words of length about $p^{-1/2}$ and appends zeros; the
-Thue--Morse words give $\kappa(m)\ge\log_2m$, and \cite{DS03} gives the second bound. For (3) one takes $p=\kappa(n)/(e^2n)$
+Thue--Morse words give $\kappa(m)\ge\log_2m$ \cite{MMSSS91}, and \cite{DS03} gives the second bound. For (3) one takes $p=\kappa(n)/(e^2n)$
 in (1), where $\pi\le e^{-\kappa(n)}$.
 
 \smallskip
@@ -287,6 +287,7 @@ follow also from \cite{QLB}; for $p=n^{-a}$ they are smaller than those in (2).
 for $p=n^{-a}$ with $0<a<1$; the order of $\kappa(n)$.
 
 % bibliography
+\bibitem{MMSSS91} B.~Manvel, A.~Meyerowitz, A.~Schwenk, K.~Smith, P.~Stockmeyer, \emph{Reconstruction of sequences}, Discrete Math.\ \textbf{94} (1991), no.~3, 209--219.
 \bibitem{DS03} M.~Dud\'{\i}k, L.~J.~Schulman, \emph{Reconstruction from subsequences}, J.\ Combin.\ Theory Ser.~A \textbf{103} (2003), no.~2, 337--348.
 \bibitem{KR97} I.~Krasikov, Y.~Roditty, \emph{On a reconstruction problem for sequences}, J.\ Combin.\ Theory Ser.~A \textbf{77} (1997), no.~2, 344--348.
 \bibitem{CDLSS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, S.~Sinha, \emph{Approximate trace reconstruction from a single trace}, Proc.\ ACM-SIAM Symposium on Discrete Algorithms (SODA 2023), 605--637; arXiv:2211.03292.

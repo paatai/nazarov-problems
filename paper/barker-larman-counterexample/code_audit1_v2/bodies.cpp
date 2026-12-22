@@ -36,20 +36,27 @@ C operator/(const C&a,const C&b){R d=b.x*b.x+b.y*b.y;return C((a.x*b.x+a.y*b.y)/
 R Atan2(const R&y,const R&x){R r;mpfr_atan2(r.v,y.v,x.v,MPFR_RNDN);return r;}
 C operator+(const C&a,const C&b){return C(a.x+b.x,a.y+b.y);} C operator-(const C&a,const C&b){return C(a.x-b.x,a.y-b.y);} C operator*(const R&a,const C&b){return C(a*b.x,a*b.y);}
 C Clog(const C&a){return C(Log(a.x*a.x+a.y*a.y)/R(2),Atan2(a.y,a.x));} C Ccosh(const C&a){return C(Cosh(a.x)*Cos(a.y),Sinh(a.x)*Sin(a.y));}
+C Cexp(const C&a){R m=Exp(a.x);return C(m*Cos(a.y),m*Sin(a.y));} C Csin(const C&a){return C(Sin(a.x)*Cosh(a.y),Cos(a.x)*Sinh(a.y));} C Ccos(const C&a){return C(Cos(a.x)*Cosh(a.y),-(Sin(a.x)*Sinh(a.y)));}
+C Catan(const C&z){C r=Clog(C(R(1)-z.y,z.x)/C(R(1)+z.y,-z.x));return C(r.y/R(2),-r.x/R(2));}
 C Cgd(const C&u){ R m=Exp(u.x); C E(m*Cos(u.y),m*Sin(u.y)); C r=Clog(C(R(1)-E.y,E.x)/C(R(1)+E.y,-E.x)); return C(r.y-PI/R(2),-r.x);}   // 2 arctan e^u - pi/2 = -i log((1+iE)/(1-iE)) - pi/2
 void legendre(int n,vector<R>&x,vector<R>&w){ x.clear();w.clear();
   for(int i=1;i<=n;i++){R z=Cos(PI*R(i-0.25)/R(n+0.5)),dp; for(int it=0;it<9;it++){R p0=1,p1=z;for(int k=2;k<=n;k++){R p2=(R(2*k-1)*z*p1-R(k-1)*p0)/R(k);p0=p1;p1=p2;}
      dp=R(n)*(z*p1-p0)/(z*z-R(1)); z=z-p1/dp;} x.push_back((R(1)+z)/R(2)); w.push_back(R(1)/((R(1)-z*z)*dp*dp));}}
-struct Problem{ int N,K,Q; R beta,kappa,nc,tb,cb,lam,c0,vk1,gap,H[2],xc[2]; vector<R> t,wt; vector<vector<R>> b; vector<C> sq[2]; vector<vector<C>> bas[2]; vector<C> nodA,nodS; bool zero;
+struct Problem{ int N,K,Q; R beta,kappa,nc,tb,cb,lam,c0,vk1,gap,H[2],xc[2]; vector<R> t,wt; vector<vector<R>> b; vector<C> sq[2]; vector<vector<C>> bas[2]; vector<C> nodA,nodS; bool zero; vector<C> pole[2]; R re0[2];
   Problem(int N_,int p,const char*kap,const char*eta0,const char*xi1,int K_,int Q_=30):N(N_),K(K_),Q(Q_){
     beta=PI*R(p)/R(N); kappa=R(kap); cb=Cos(beta); tb=Tan(beta); nc=R(N)*cb*cb; lam=Exp(kappa); R sh=Sinh(kappa/R(2)); c0=R(2)*sh*sh; vk1=R(4)/R(3)*tb/R(N);
     // time of family i: x = u/kappa + sg_i (vk1/2) gd(u), u = log tan(theta/2); arcs: u near xi1 - i eta0 (family 1) and - i eta0 (family 2)
     R se=Sin(R(eta0)),A0=Atanh(se),A1=Atanh(se/Cosh(R(xi1))); gap=vk1*(A0-A1)/R(2); H[0]=R(eta0)/kappa+vk1*A1/R(2); H[1]=R(eta0)/kappa-vk1*A0/R(2);
     legendre(Q,t,wt); b.assign(2,vector<R>(K));
-    for(int i=0;i<2;i++){ bas[i].resize(K); R hs=(i?-vk1:vk1)/R(2),re0=i?R(0):Ctime(C(R(xi1),-R(eta0)),0).x; for(int j=0;j<Q;j++){ R re=re0+t[j]; C p(re,-H[i]),u=kappa*p; for(int it=0;it<260;it++)u=kappa*(p-hs*Cgd(u));
-        C ch=Ccosh(u); C s=C(R(1),R(0))/(ch*ch); sq[i].push_back(s);
+    zero=true; xc[0]=center(0);xc[1]=center(1);
+    // poles c = S_i(p), p = xc_i + re_i + t - i H_i, where S_i is the exact unstable curve of the family i for w0 (complex time)
+    for(int i=0;i<2;i++){ bas[i].resize(K); re0[i]=i?R(0):Ctime(C(R(xi1),-R(eta0)),0).x; for(int j=0;j<Q;j++){ R re=re0[i]+t[j]; C cc=Sc(C(xc[i]+re,-H[i]),i),sn=Csin(cc),s=sn*sn; pole[i].push_back(cc); sq[i].push_back(s);
         for(int k=0;k<K;k++){ R f=R(2)*PI*R(k+1)*re; C am(-(Cos(f)*wt[j]/(R(2)*PI)),-(Sin(f)*wt[j]/(R(2)*PI))); bas[i][k].push_back(am/s);} } }
     update(); }
+  C Ce(const C&t,int f){ C r=(R(f?-1:1)/R(N))*t; C v=nc*(Csin(r)/(cb*Ccos(C(beta,R(0))+r))); return f?R(-1)*v:v;}
+  C Cei(const C&y,int f){ C r=(R(f?-1:1)/nc)*y; C v=R(N)*Catan(r/(C(R(1)+tb*tb,R(0))+tb*r)); return f?R(-1)*v:v;}
+  C Sc(const C&x,int f){ int n0=int(22*2.302585/kappa.d())+max(0,int(floor(x.x.d()))); C sig=R(2)*Cexp(kappa*(x-C(R(n0),R(0)))),b=sig,p=Ce(sig-(R(1)/lam)*sig,f); for(int n=0;n<n0;n++){p=p+c0*Csin(R(2)*b); b=b+Cei(p,f);} return b;}
+  C tau(const C&c,int f){ C u=C(Clog(Csin(R(0.5)*c)/Ccos(R(0.5)*c))),x=Ctime(u,f)+C(xc[f],R(0)); R h=P10(-12); for(int it=0;it<7;it++){C g=Sc(x,f)-c,d=(R(1)/h)*(Sc(x+C(h,R(0)),f)-Sc(x,f)); x=x-g/d;} return x;}
   C Ctime(const C&u,int i){return (R(1)/kappa)*u+((i?-vk1:vk1)/R(2))*Cgd(u);}
   void update(){ nodA.clear();nodS.clear();zero=true; for(int i=0;i<2;i++)for(int j=0;j<Q;j++){C a;for(int k=0;k<K;k++){a.x+=bas[i][k][j].x*b[i][k];a.y+=bas[i][k][j].y*b[i][k];if(!mpfr_zero_p(b[i][k].v))zero=false;}nodA.push_back(a);nodS.push_back(sq[i][j]);}}
   static R polesum(const vector<C>&a,const vector<C>&s,const R&X){ R r,d,q,n; for(size_t j=0;j<a.size();j++){ mpfr_sub(d.v,X.v,s[j].x.v,MPFR_RNDN);           // Re( a/(X-s) )
@@ -71,16 +78,15 @@ struct Problem{ int N,K,Q; R beta,kappa,nc,tb,cb,lam,c0,vk1,gap,H[2],xc[2]; vect
   double mismatch(int f,int m,vector<R>&sn,vector<R>&cs){ xc[f]=center(f); vector<R> M; double mx=0;
     for(int j=0;j<m;j++){R x=xc[f]+R(j)/R(m); vector<R> o=orbit(x,f,1); R Y=solve(PI-o[1],R(2)*xc[f]-x,f); vector<R> q=orbit(Y,f,0); M.push_back((e(o[2]-o[1],f)-e(q[1]-q[0],f))*dS(x,f)); mx=max(mx,fabs(M.back().d()));}
     sn.assign(K,R(0));cs.assign(K,R(0)); for(int k=0;k<K;k++)for(int j=0;j<m;j++){sn[k]+=M[j]*Sin(R(2)*PI*R((k+1)*j)/R(m))*R(2)/R(m);cs[k]+=M[j]*Cos(R(2)*PI*R(k*j)/R(m))*R(2)/R(m);} return mx;}
-  // sine coefficients of P_l[zb_{ik}](x)=sum_n zb(S(x+n))S'(x+n) for the approximate closed curve S of family l (inverse of the time above); trapezoidal rule with step 1/m
-  void response(int f,int m,vector<vector<R>>&rows){ int L=int(24*2.302585/kappa.d()); rows.assign(K,vector<R>(2*K)); R hs=(f?-vk1:vk1)/R(2);
-    for(int j=1;j<=L*m;j++){ R x=R(j)/R(m),u=kappa*x; for(int it=0;it<8;it++){R th=R(2)*Atan(Exp(u)),g=u/kappa+hs*(th-PI/R(2))-x; u=u-g/(R(1)/kappa+hs*Sin(th));} R th=R(2)*Atan(Exp(u)),d=R(1)/(R(1)/(kappa*Sin(th))+hs);
-      for(int i=0;i<2;i++)for(int k=0;k<K;k++){ R v=zb(i,k,th)*d; for(int q=0;q<K;q++)rows[q][i*K+k]+=R(4)*v*Sin(R(2)*PI*R((q+1)*j)/R(m))/R(m);}}}
+  // residue formula (Step 1 of the proof of Lemma 11.4): the q-th sine coefficient of P_l[zb_{ik}] is -2 Im sum_j wt_j i e^{2 pi i k re_j} e^{-2 pi i q (tau_l(c_ij)-xc_l)}
+  void response(int f,vector<vector<R>>&rows){ rows.assign(K,vector<R>(2*K)); for(int i=0;i<2;i++)for(int j=0;j<Q;j++){ C ta=tau(pole[i][j],f)-C(xc[f],R(0)); if(i!=f&&(j==0||j==Q-1))printf("  pole of arc %d at time %.3f %+.3f i has time %.3f %+.3f i in the family %d\n",i+1,(re0[i]+t[j]).d(),-H[i].d(),ta.x.d(),ta.y.d(),f+1);
+      for(int k=0;k<K;k++)for(int q=0;q<K;q++){ C v=C(R(0),wt[j])*Cexp(C(R(2)*PI*R(q+1)*ta.y,R(2)*PI*(R(k+1)*(re0[i]+t[j])-R(q+1)*ta.x))); rows[q][i*K+k]+=R(-2)*v.y; }}}
 };
 vector<R> linsolve(vector<vector<R>> A,vector<R> y){int n=y.size();for(int c=0;c<n;c++){int p=c;for(int r=c+1;r<n;r++)if(Abs(A[r][c])>Abs(A[p][c]))p=r;swap(A[c],A[p]);swap(y[c],y[p]);for(int r=c+1;r<n;r++){R g=A[r][c]/A[c][c];for(int k=c;k<n;k++)A[r][k]=A[r][k]-g*A[c][k];y[r]=y[r]-g*y[c];}}
   vector<R> x(n);for(int r=n-1;r>=0;r--){R s=y[r];for(int k=r+1;k<n;k++)s=s-A[r][k]*x[k];x[r]=s/A[r][r];}return x;}
 // Quasi-Newton iteration: the matrix of Lemma 11.4 (computed once with the approximate curves), then Broyden updates
 void newton(Problem&P,int its,int m){ int K=P.K,n=2*K; vector<vector<R>> J; vector<R> sc,Fo,dx; for(int f=0;f<2;f++)for(int q=0;q<K;q++)sc.push_back(-(Exp(R(2)*PI*R(q+1)*P.H[f])/R(2)));  // theory: response of (i,k) is -2 exp(-2 pi k H_i) sin 2 pi k(x-xc)
-  for(int f=0;f<2;f++){vector<vector<R>> r;P.response(f,m,r);for(auto&v:r)J.push_back(v);} for(int r=0;r<n;r++)for(int c=0;c<n;c++)J[r][c]=J[r][c]*sc[r];
+  for(int f=0;f<2;f++){vector<vector<R>> r;P.response(f,r);for(auto&v:r)J.push_back(v);} for(int r=0;r<n;r++)for(int c=0;c<n;c++)J[r][c]=J[r][c]*sc[r];
   printf("scaled matrix (Lemma 11.4: identity + small). Diagonal:");for(int r=0;r<n;r++)printf(" %.4f",J[r][r].d());double s=0,o=0,row=0;for(int r=0;r<n;r++){double z=0;for(int c=0;c<n;c++)if(r!=c){double v=fabs(J[r][c].d());z+=v;if(r/K==c/K)s=max(s,v);else o=max(o,v);}row=max(row,z+fabs(J[r][r].d()-1));}
   printf("\n  largest off-diagonal entry: same family %.3e, other family %.3e; norm of (matrix - identity) %.3e\n",s,o,row); fflush(stdout);
   for(int it=0;it<its;it++){ vector<R> sn[2],cs[2],F; double a=P.mismatch(0,m,sn[0],cs[0]),b=P.mismatch(1,m,sn[1],cs[1]); int used=0;

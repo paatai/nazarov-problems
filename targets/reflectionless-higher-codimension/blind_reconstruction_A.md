@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A of `targets/reflectionless-higher-codimension`, level 1
 
-Statements file: `blind_statements_A.md`, md5 `8ec464d61303c1550ce2b56650b7b4de`. Tuesday 22 December 2026, start 03:23 PT. In this folder I opened only that file. I did not open the hints file, the other files and folders that the task forbids, or the git history. All proofs are my own; from outside I use only the black boxes (BB1)–(BB4) as they are stated there. Programs: `code_blind_A/`.
+Statements file: `blind_statements_A.md`, md5 `8ec464d61303c1550ce2b56650b7b4de`. Tuesday 22 December 2026, start 03:23 PT. In this folder I opened only that file. I did not open the hints file, the other files and folders that the task forbids, or the git history. The proofs of the claims are my own; from outside I use only the black boxes (BB1)–(BB4) as they are stated there. Programs: `code_blind_A/`.
 
 ## 0. Verdicts
 
@@ -13,11 +13,11 @@ Statements file: `blind_statements_A.md`, md5 `8ec464d61303c1550ce2b56650b7b4de`
 | Theorem 2, with (i), (ii) | **VALID**, complete proof | Section 3 |
 | Theorem 3, with (i), (ii) | **VALID**, complete proof (uses BB2) | Section 4 |
 | Theorem 4 (i), (ii), also for general $d$ | **VALID**, complete proof (uses BB1, BB2) | Section 5 |
-| Theorem 5, with (i), (ii), (iii) | **VALID**, complete proof (uses BB3; (iii) also BB2) | Section 6 |
-| Theorem 6, with (a), (b), (c) | **VALID**, complete proof | Section 7 |
+| Theorem 5, with (i), (ii), (iii) | **VALID**, complete proof (uses BB3; (iii) also BB2); a lower bound $u(y)\ge l\cdot y-C$ on $\Sigma$ is already enough | Section 6, 10.1 |
+| Theorem 6, with (a), (b), (c) | **VALID**, complete proof; the first statement ($\mu(S)=H^n(S)=0$, porosity) holds for **all** pairs $2\le n\le d-1$ | Section 7, 7.4 |
 | Theorem 7 (a), (b) | **VALID**, complete proof; the last constant can be taken to be $1$ | Section 8 |
 
-No correction of the statements is necessary. I did not need the hints.
+No correction of the statements is necessary. I did not need the hints. Possible strengthenings that come out of the proofs: 7.4 and Section 10. Literature: Section 11.
 
 **Main ideas.** *Theorem 2:* let $T$ be a mass-minimizing $(n+1)$-chain modulo 2 with $\partial T=[A]+Y$. A mollification $u_\varepsilon$ of $u$ is subharmonic on $T$. The first variation of $T$ bounds $\int_T\operatorname{tr}_TD^2u_\varepsilon$ by $L\,M(Y)+o(1)$, and the corner of $u$ along $\mathrm{Reg}$ bounds it from below by $c\,H^n(A)$. *Theorem 5:* insert $\nu=\chi\mu$ with a logarithmic cut-off $\chi$ into (BB3). For reflectionless $\mu$ this gives the *exact* inequality $\int_\Sigma(u(y)-u(x)-l\cdot(y-x))\,|y-x|^{-n-1}d\mu(y)\le0$ if the integrand is nonnegative; the boundary terms at the scales $0$ and $\infty$ vanish because the blow-ups and blow-downs are cones. *Theorem 6:* the slices of $[\Sigma]$ by the level sets of $u$ vanish, so the level sets of $u$ are cycles; by Theorem 2 there are only finitely many of them, $u$ attains its minimum on $\Sigma$, and Theorem 5 applies.
 
@@ -261,6 +261,13 @@ If $\tau_1,\dots,\tau_k$ are different such values and $y_i\in A_{\tau_i}$, then
 
 (a) follows from (7.3) and (7.4). (b) If $\partial[\Sigma]$ has finite mass in every ball, $S=\emptyset$ by (7.3), so $\partial[\Sigma]=0$ and $\mu$ is flat by Lemma 7.1. If $S=\emptyset$, $\partial[\Sigma]=0$. If $H^{n-1}(S\cap B)<\infty$ for all balls, use (7.4). If every $x\in\Sigma$ has a relatively open neighbourhood $f(G)$ in $\Sigma$, $G\subset\mathbb R^n$ open, $f$ bi-Lipschitz, then near $x$ $[\Sigma]=f_\#[G']$ with a ball $G'\Subset G$ about $f^{-1}(x)$, and $\partial f_\#[G']=f_\#\partial[G']$ is supported in $f(\partial G')\not\ni x$. So $\partial[\Sigma]=0$. This contains the case $\Sigma=f(\mathbb R^n)$. (c) If $\mu$ is not flat, $S\ne\emptyset$ by (b); the rest is (a). $\square$
 
+### 7.4 The first statement of Theorem 6 holds for all pairs
+**Proposition 7.2.** Let $2\le n\le d-1$, good or not, and $\mu\in\mathcal R$. Then $\mathrm{Reg}$ is dense in $\Sigma$, $S$ is porous in $\Sigma$ with $\lambda=\lambda(d,n,c_0,C_0)>0$, and $\mu(S)=H^n(S)=0$.
+
+*Proof.* Suppose that $\Sigma\cap B(x,\delta)\subset S$ for some $x\in\Sigma$, $\delta>0$. By Remark 1.4(ii) every blow-up $\nu$ of $\mu$ at $x$ satisfies $S(\nu)=\operatorname{supp}\nu$. So the class $\mathcal X$ of all $\nu\in\mathcal R$ with $0\in\operatorname{supp}\nu$ and $S(\nu)=\operatorname{supp}\nu$ is not empty; and if $\nu\in\mathcal X$, $a\in\operatorname{supp}\nu$, then all blow-ups of $\nu$ at $a$ are in $\mathcal X$. Choose $\nu\in\mathcal X$ and a linear space $P\supset\operatorname{supp}\nu$ such that $k=\dim P$ is as small as possible. By AD-regularity $k\ge n$, and $\operatorname{supp}\nu=P$ is possible only for $k=n$. In this case $\nu$ is flat by (BB2), a contradiction to $S(\nu)\ne\emptyset$. So there is $p\in P\setminus\operatorname{supp}\nu$. Let $a\in\operatorname{supp}\nu$ be a nearest point, $\varrho=|p-a|$, $e=(p-a)/\varrho\in P$. The ball $B(a+\varrho e,\varrho)$ does not meet $\operatorname{supp}\nu$. The argument of Section 5(i), which uses only (BB2), shows that every blow-up of $\nu$ at $a$ is supported in $e^\perp$, hence in $P\cap e^\perp$. It belongs to $\mathcal X$, and $\dim(P\cap e^\perp)=k-1$, a contradiction. So $\mathrm{Reg}$ is dense. The rest follows as in 7.1. $\square$
+
+So for all pairs $[\Sigma]$ is defined, (7.1) holds, and Theorem 2 holds for all bounded Borel sets $A\subset\Sigma$. If 7.1 is replaced by Proposition 7.2, goodness is used in Sections 7 and 8 only through Theorem 5 with $l=0$ (and its consequence that local minima of $u|_\Sigma$ are regular). *So Theorems 6 and 7 hold for every pair $(n,d)$ for which the following is true: if $\mu\in\mathrm{Refl}(d,n,c_0,C_0)$ and $u|_\Sigma$ attains its minimum, then $\mu$ is flat.*
+
 ---
 
 ## 8. Theorem 7
@@ -285,3 +292,28 @@ Let $x\in S$, $r>0$, and $C$ the component of $S$ that contains $x$. The $1$-Lip
 1. $B(y,z)=b(y,z)+b(z,y)$ is the kernel of (BB3) for $x=0$ (random points, $n=2,\dots,5$, relative error $3\cdot10^{-16}$), and the decay estimate of 6.1 holds.
 2. Lemma 6.2(5) says that for every cone $\rho^{n-1}d\rho\otimes\sigma$ the scale-invariant term is $J=(n-1)\int(U_{in}+U_{out})\,d\sigma$. For the kernels this means $\int_0^\infty s\,D(e^{-s/2}\theta,e^{s/2}\theta')\,ds=(n-1)k(\theta\cdot\theta')$, where $k$ is the kernel of $U_{in}+U_{out}$. For $n=2,\dots,6$ and 7 values of $\theta\cdot\theta'$ the two sides agree up to $8\cdot10^{-5}$ (the truncation error).
 3. The exact identity (6.3) for $\mu=H^n|_P$, $x\notin P$, $f\to1$, says $\int(\int B_x(y,z)\,d\mu(z))d\mu(y)=2(n-1)b^2$, because $u(y)-u(x)=-b\operatorname{dist}(x,P)$ on $P$. Quadrature gives $78.96$ for $n=2$ (exact: $8\pi^2=78.957$) and $389.65$ for $n=3$ (exact: $389.636$).
+4. The kernel identity in 10.2 holds up to $10^{-5}$ for $n=2,\dots,6$.
+
+---
+
+## 10. Remarks (not part of the claims)
+**10.1. A robust form of Theorem 5.** *Let $(n,d)$ be good. For every $\Lambda$ there is $\epsilon=\epsilon(\Lambda,d,n,c_0,C_0)>0$ such that $\mu\in\mathcal R$ is flat if there are $x\in\Sigma$ and $|l|\le\Lambda$ with $u(y)\ge u(x)+l\cdot(y-x)-\epsilon|y-x|$ for all $y\in\Sigma$. Consequently $\mu$ is flat if $u(y)-l\cdot y$ is bounded from below on $\Sigma$ for one $l\in\mathbb R^d$; for example, if $u$ is bounded from below on $\Sigma$.*
+Proof. Otherwise there are $\mu_j\in\mathcal R$, not flat, with $x_j=0$, $|l_j|\le\Lambda$, $\epsilon_j\to0$. By (BB2) there are $R_j$ with $E_{\mu_j}(0,R_j)\ge\frac12\epsilon(d,n,c_0,C_0)$. The hypothesis is invariant under scaling, so we may take $R_j=1$. For a limit $\mu$ Theorem 5 applies, $\mu$ is flat, and $E_{\mu_j}(0,1)\to0$, a contradiction. For the second statement let $\epsilon=\epsilon(|l|)$. The function $u(y)-l\cdot y+\epsilon|y|$ tends to $\infty$ on $\Sigma$ for $|y|\to\infty$, so it attains its minimum over $\Sigma$ at a point $x$, and $u(y)\ge u(x)+l\cdot(y-x)-\epsilon(|y|-|x|)$ on $\Sigma$. $\square$
+
+**10.2. Cones, all pairs $2\le n\le d-1$.** *Let $\mu=\rho^{n-1}d\rho\otimes\sigma\in\mathcal R$, $0\in\Sigma$. Then $\int_{S^{d-1}}(u(\theta)-u(0))\,d\sigma(\theta)=0$. So if $u\ge u(0)$ on $\Sigma$, then $u$ is constant on $\Sigma$.*
+Proof. As $V(0,\delta)$ is bounded, $\int\theta\,d\sigma=0$. $\sigma$ has no atoms, because $n\ge2$. For $\theta\ne\theta'$ in $S^{d-1}$
+$$\int_{\mathbb R}B(e^{-s/2}\theta,e^{s/2}\theta')\,ds=2\int_0^\infty b(\theta,\rho\theta')\rho^{n-1}d\rho=2(n-1)\,\theta\cdot\theta'.\tag{10.1}$$
+The first equation follows from the homogeneity of $b$. For the second let $U(y)=\int_0^1[\Phi(y-\rho\theta')-\Phi(-\rho\theta')]\rho^{n-1}d\rho+\int_1^\infty[\Phi(y-\rho\theta')-\Phi(-\rho\theta')-y\cdot K(-\rho\theta')]\rho^{n-1}d\rho$. The substitution $\rho\to\lambda\rho$ gives $U(\lambda y)=\lambda U(y)+\lambda\log\lambda\;y\cdot\theta'$, so $y\cdot\nabla U(y)-U(y)=y\cdot\theta'$; by (6.1) the integral of $b$ is $(n-1)(\theta\cdot\nabla U(\theta)-U(\theta))$. Now take $f=\chi_M^2$ in the proof of Lemma 6.1 (which does not use (BB3)). By (10.1) $\iint f(y)B\,d\mu d\mu=2(n-1)\big|\int\theta d\sigma\big|^2\int g_M\,dt=0$. As $J(t)$ is constant, $\mathcal J(f)=J\int g_M'dt=0$. So $0=\int f|y|^{-n-1}(u-u(0))\,d\mu=\int g_M\,dt\int(u(\theta)-u(0))\,d\sigma$. $\square$
+
+**10.3.** The last constant in Theorem 7(b) is $1$. In Theorem 4 the constants of $\mu$ and of the measures in $\mathbb R^{d-1}$ are the same, so only $\mathrm{Refl}(d-1,n,c_0,C_0)$ with the given $c_0,C_0$ is needed.
+
+---
+
+## 11. Literature
+Search from 03:57 to 04:03 PT, after all proofs above (Sections 1–8) were on file. No result came from an older copy of this repository. 7.4 and Section 10 were added after this search; for 7.4 see the third item.
+
+* *The question.* B. Jaye and F. Nazarov (arXiv:1309.6661, Question 1.2; part II, arXiv:1507.08329) ask whether all AD-regular reflectionless measures for the $n$-Riesz transform are flat. X. Tolsa's survey for the congress of 2026 (arXiv:2607.16457, Question 4.10) lists this as open for $2\le n\le d-1$. I found no later paper with a full answer.
+* *Partial results.* L. Chen, H. Liu and H. Liu, arXiv:2609.32179 (26 September 2026), prove flatness of a reflectionless measure (upper growth, lower bound at large scales about one point, all pairs) in two cases: a Lipschitz graph with finite $\dot H^{1/2}$ energy and an $L^2$ perturbation of a constant density (Theorem 1.2), and a measure that is flat outside a compact set (Theorem 1.3). For AD-regular measures the second case follows from (BB2), and for good pairs the first one is a special case of Theorem 6(b), which needs neither the energy nor the density condition. **This paper must be quoted next to Theorem 6(b).**
+* *Uniform rectifiability.* The preprint "Riesz transforms and uniform rectifiability in higher codimension" (24 September 2026, doi 10.83295/x64v-efgw) claims the David–Semmes theorem for $2\le n\le d-2$. I did not check it. It says explicitly that it does not use a classification of reflectionless measures, and I see no way to deduce flatness from it. If it is correct, it implies, with the $T(1)$ theorem and the $\varepsilon$-regularity in (BB2), that $S$ is porous and $H^n(S)=0$ for all pairs. But this part is elementary: the proof of 7.4 (exterior ball, then descent of the dimension of the containing space) is the method of Lemma 2.4 of this preprint, which goes back to Section 10 of the paper of Nazarov, Tolsa and Volberg on codimension one (Acta Math. 213 (2014)). If the target is motivated by the implication "flatness of all reflectionless measures gives the David–Semmes theorem in higher codimension", this sentence should be reworded.
+* *Equality in the monotonicity formula* (Section 4): Caffarelli–Karp–Shahgholian (Ann. of Math. 151 (2000)); Petrosyan–Shahgholian–Uraltseva, Theorem 2.9; for the Friedland–Hayman inequality with its equality case, Caffarelli–Salsa, Chapter 12.
+* I found no source for Theorems 1–3 and 5–7. Verdict: they appear to be new.

@@ -1,0 +1,1 @@
+solutions of grad phi = xi: 18; max |L_x(x')-delta| = 3.93e-12; |det D^2 phi| from 2.19e+01 to 4.28e+04

@@ -1,0 +1,23 @@
+Curated by Paata Ivanisvili
+
+N186 (Holtz-Nazarov-Peres: which f can be simulated with E_p N^alpha < infinity?). Slug bernoulli-factory-moments-2. Constructor A.
+Main proof complete and re-read as a hostile referee: 22 December 2026, 04:09 PT.
+constructor_A.md: md5 9119fd8d710ef3ae6e020f95f2bda513
+
+Claims (all marked [proved] in constructor_A.md):
+
+Theorem 1. Every alpha > 0, every continuous f:[0,1]->(0,1), (U) and (P): f has the property if and only if
+  (1) at 0 and 1: sum_n n^alpha omega_e(1/n) < infinity (alpha < 1), omega_e(delta) = O(delta) (alpha >= 1), n dyadic; and
+  (2) for every scale m and point y with m y(1-y) >= 1 the coarser scales n can be ranked (rank pi(n) in {1,2,3,...}, one-to-one) such that
+      sup_p (for (P): for every p in (0,1)) sum_n n^alpha U_n(p) < infinity over dyadic n with n p(1-p) >= 1,
+      U_n(p) = sup of the local approximation errors b_m(f;y), m >= n, |arcsin sqrt y - arcsin sqrt p| <= (log(4+pi(n))/n)^(1/2).
+  Equivalent: a majorant C P_p(T > n) of b_n(f;p) with a regular rule T and finite sums; and a form with funnels of width s(n), sum_n exp(-s(n)^2) <= 1/4.
+Theorem 2. Bounded atomic sums with polynomial tails of order 2 alpha (so also with Gaussian tails) do not imply (P). In substance known (Long, Theorem 2.5 and
+  Proposition 2.7; project's paper factory-moments, Remark 7.10); new: short proof, sharp form for (P).
+Corollaries. A: only the numbers b_n(f;p) and the end points matter. B: natural ranking (iterated-logarithm windows) is sufficient, every alpha.
+  C: windows H n^(-1/2) are necessary. D: Peano expansion of order 2 alpha; f^(d-1) locally Lipschitz for d = 2 alpha integer, (U). E: atoms with iterated logarithm.
+  F: one sequence of bumps: exact answer sum K_k^(-2 alpha) < infinity; B, E and the weighted local sums are not necessary.
+
+Credit: the first complete characterization (inert majorants, every alpha) is in catalog/recheck/deep_check_N186_B.md, final version 03:33 PT, Section 5.
+  Section 6 of constructor_A.md is taken from there. Section 7 (end points) was found independently. The criterion (2) is new.
+Literature: open in the literature (search 22 December 2026, 03:26 PT).

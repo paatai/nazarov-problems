@@ -63,6 +63,9 @@ Not to be confused: for the intersection body operator I²K = cK holds only for 
 
 Recorded on the sheet N108 on 22 December 2026, 02:51 PT.
 
+## Paper
+`paper/projection-body-fixed-points-3d` (17 pages, final 22 December 2026, 04:08 PT; both paper audits: ACCEPT WITH FIXES, all fixes applied). It contains claims 1–5 and, in Section 9, claims 6–8. Section 9 was added after the paper audits; its proofs are those of `blind_reconstruction_A2.md`.
+
 ## Outdated sentences in earlier papers (not changed)
 - `paper/projection-body-fixed-points/main.tex` (version 4, final; md5 9046125e33ae3f4c7325e7234eddb5d8): the conjecture for ℝ³ in the introduction (line 110) is now proved for all solutions that are not strictly convex, also for Π²K = cK; Section "Open problems": "Finitely many atoms", last sentence (line 1338); "Infinitely many atoms" (line 1340) is settled; "The converse" (line 1342): for d = 3 only strictly convex bodies are left; "The classification" (line 1344) is still right.
 - `paper/busemann-petty-revolution/main.tex` (final; md5 606da20d2cf222de473c9ebcf82819ae), line 128: "The description of all convex bodies that satisfy (PΠ) is open as well. In particular, we do not know whether every strictly convex solution of (PΠ) is an ellipsoid." Still right; for n = 3 the strictly convex case is now all that is left.

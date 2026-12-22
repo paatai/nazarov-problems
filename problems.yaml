@@ -4643,7 +4643,7 @@ problems:
   year: 1995
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the inequality holds at Δ = 1 in two large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies λ_1 < … < λ_N (no separation), every interval: ∫_{−L/2}^{L/2} |Σ a_j e^{2πiλ_j t}| dt ≥ c₀ L Σ Re(ω̄a_j)/j if |ω| = 1 and all Re(ω̄a_j) ≥ 0. In particular ∫_{−1/2}^{1/2} |Σ_{j≤N} e^{2πiλ_j t}| dt ≥ c₀ log N (Littlewood''s case a_j = 1), and this order is exact. (B) All complex coefficients, if the 1-separated frequencies are locally sparser than the integers: at most θR₀ of them in every interval of length R₀, with fixed θ < 1 and R₀ (for instance one gap ≥ 1 + δ among any M consecutive gaps). The same holds for the union of such a set and K runs of consecutive frequencies in one coset of ℤ. The constant depends only on θ, R₀ and K. (B) follows from a general theorem: a lower L² bound for the exponentials on a shorter interval implies ∫ |Σ a_j e^{2πiλ_j t}| dt ≥ c Σ|a_j|/j on the given interval. So Nazarov''s inequality holds on every interval longer than the upper uniform density of the (separated) frequencies. Both proofs (complete on the sheet) use the dual function of McGehee, Pigno and Smith in Nazarov''s form, (A) with a cutoff with nonnegative Fourier transform, (B) with functions biorthogonal to the exponentials. New as far as we can tell; (B) may be known to specialists. The result is partial because the question is asked for all 1-separated sets and all complex coefficients. In this generality it remains open; it is equivalent to the case of real coefficients of both signs (checked by the hostile audit only). Earlier results for all coefficients (paper, version 3): two blocks, each in one coset of ℤ (constant 1/313.5); k runs (1/(260.1k)); fractional parts that vary at most logarithmically in the rank. A negative answer needs sets with unboundedly many fast changes of the fractional parts and, for all M and δ > 0, with M consecutive gaps below 1 + δ.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the inequality holds at Δ = 1 in three large cases. (A) Coefficients in a common half-plane, arbitrary real frequencies (no separation), every interval: ∫_{−L/2}^{L/2} |Σ a_j e^{2πiλ_j t}| dt ≥ c₀ L Σ Re(ω̄a_j)/j if |ω| = 1 and all Re(ω̄a_j) ≥ 0. In particular ∫_{−1/2}^{1/2} |Σ_{j≤N} e^{2πiλ_j t}| dt ≥ c₀ log N (Littlewood''s case a_j = 1), and this order is exact. (B) All complex coefficients, if the 1-separated frequencies are locally sparser than the integers: at most θR₀ of them in every interval of length R₀, with fixed θ < 1 and R₀; also for the union of such a set and K runs of consecutive frequencies in one coset of ℤ. The constant depends on θ, R₀ and K. (C) All complex coefficients, if the frequencies are 1-separated and among any K + 1 consecutive ones at least one lies in a fixed coset of ℤ. The constant depends on K only, not on the number or lengths of the runs. (B) follows from a general theorem: a lower L² bound for the exponentials on a shorter interval implies the L¹ inequality with the weights 1/j on the given one. So every interval longer than the upper uniform density of the frequencies is allowed. The proofs (on the sheet) use the dual function of McGehee, Pigno and Smith in Nazarov''s form, with a new cutoff in (A) and functions biorthogonal to the exponentials in (B), (C). New as far as we can tell; (B) may be known to specialists. The result is partial because the question is asked for all 1-separated sets and all complex coefficients. In this generality it remains open; it is equivalent to the case of real coefficients of both signs (checked by the hostile audit only). Earlier (paper, version 3): two blocks, k runs in arbitrary cosets, slowly varying fractional parts. A negative answer needs sets that contain, for all M, K, δ > 0 and θ, M consecutive gaps below 1 + δ and K consecutive frequencies outside θ + ℤ.'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: F. L. Nazarov, Algebra i Analiz 7 (1995), no. 2, 106–120 (Russian original); the question is on p. 107
@@ -4672,7 +4672,7 @@ problems:
   target: mps-critical-length
   progress: partial
   result: partial
-  short_title: 'McGehee–Pigno–Smith inequality for 1-separated real frequencies on an interval of length 1: true for coefficients in a half-plane, and for sets locally sparser than ℤ; open in general'
+  short_title: 'McGehee–Pigno–Smith inequality, 1-separated frequencies, interval of length 1: true for coefficients in a half-plane, sets locally sparser than ℤ, one coset with short interruptions; open in general'
   keywords:
   - exponential sums
   - Littlewood conjecture
@@ -4686,8 +4686,7 @@ problems:
   - sharp constants
   - upper uniform density
   - Riesz sequences of exponentials
-  recorded: '2026-12-22 03:33 PT'
-  recorded_commit: '55a525c4'
+  recorded: '2026-12-22 04:10 PT'
 - id: N139
   slug: is-u-large-for-bessel-systems-with-j
   title: Is U(𝕋) large for Bessel systems with ∫|ψ_j| ≥ β?

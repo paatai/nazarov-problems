@@ -83,3 +83,11 @@ Proof. X = maximizer on K, N = grad E(X), w = N/|N| normal at X, sum w_i = 0, w 
  Gaps: paired products (d sigma)^2-(dA)^2 >= (d sigma)^2-(d alpha)^2, so E(Q) >= E(y).
  |P+Q|^2 = 2 sum (s+sigma)^2 + (A(s)-A(alpha))^2 <= 2 sum (s+sigma)^2+(s-alpha)^2 = |y|^2+4|s|^2+4 sum s(-y_lo) <= |y_+|^2+(|y_-|+sqrt2)^2 <= 4.  QED
  Volume: Vol K = e^{n+o(n)} n! Phi(K), uniformly in K. So Vol K >= e^{-o(n)} Vol M_n: 0.89071... is the exact rate among S_n-invariant bodies; same for the symmetries of a regular simplex (U_n).
+
+## 04:06 PT. State at the end
+- Written: constructor_A.md (limit exists, >= 0.7919, sphere, formula), constructor_A_symmetric.md (exact rate 0.89071... for permutation-invariant and simplex-symmetric bodies).
+- Correction made at 04:02 PT: a draft remark said that for n = 3 the simplex-symmetric minimizer is slightly smaller than U_3. Wrong: it is U_3 (Hexagon 2612.02994, Theorem 1). For every fixed n >= 4, U_n is not a local minimizer.
+- In constructor_A.md, Section 9, the search period should read 02:25-03:17 PT (the file was already announced with its checksum, so it was not changed).
+- Matrix analogue (conjugation-invariant bodies, positive semidefinite cone): rate about 0.912, no better upper bound.
+- Not solved: the value of the limit without symmetry. Natural guess: 0.89071... Missing: a replacement for the reversal (rev Z in K), which is the only place where the symmetry enters essentially.
+- Conjecture left open: for a self-dual cone C in R^n with conic intrinsic volumes v_k, sum v_k x^k >= ((1+x)/2)^n for 0 <= x <= 1 (true for n <= 4; x = 0 is the 2^{-n} theorem).

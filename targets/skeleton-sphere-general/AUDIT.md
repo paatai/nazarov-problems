@@ -24,7 +24,7 @@ Added during the checks (Section 4 below): 5 holds for every N ≥ 13, and for a
 | `blind_reconstruction_A.md` | 9246a39cd7cd1f3cf59a89f2a22e9f74 (state of 03:06 PT, before Section 13 was added: 249072efc72176b5040d4bc968505885) | 22 Dec, 03:17 |
 | `audit_hostile_A.md` | 50de0a2d240be0bb1e57555a0f9b0ae7; with the addendum (Section 10, a numerical correction) 82de871468d7bd06c9ee03f169fcad47 | 22 Dec, 03:23; addendum 03:39 |
 | `second_check_cacti.md` (check of Section 12 of the blind reconstruction) | ab5d0aeaf0ac32861bae179c58a43455 | 22 Dec, 03:43 |
-| `blind_statements_B.md` (statements of that section, for a blind reconstruction) | a54ff4aa179853b6044279bc74520433 | 22 Dec, 03:43 |
+| `blind_statements_B.md` (statements of that section, for a blind reconstruction) | c9b5c5f84774df638c4fc6b2cd5d6cc9 (first version, 03:43 PT: a54ff4aa179853b6044279bc74520433; there the condition on ε in Claim 2 was too weak) | 22 Dec, 04:06 |
 
 `code_A/`, `code_audit_A/`, `code_blind_A/`: floating point, evidence only.
 

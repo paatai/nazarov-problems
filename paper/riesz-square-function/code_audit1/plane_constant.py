@@ -4,7 +4,7 @@ Let P be an n-plane through 0 in R^d, s = n = 2, nu = H^2|_P. The number
     c = int int_{|y|>1, |z|>1, |y-z|<=1} [B_0(y,z) - 2(s-1) K(y).K(z)] dy dz      (right side of (5.3) per unit area, delta = 1)
 is a two-point integral in the plane; it does not see the dimension d. By (5.3), (5.5) and the antisymmetry of K on P it is equal to
     sum_{l even} sum_m | int_{S^1} Y_lm |^2  int b_l(tau) / tau^2 dtau ,
-where b_l is the multiplier (1.4) for R^d and Y_lm are spherical harmonics on S^{d-1}. So the sum must not depend on d.
+where b_l is the multiplier (1.3) for R^d and Y_lm are spherical harmonics on S^{d-1}. So the sum must not depend on d.
 c > 0 also shows that the error in Proposition 5.1 does not tend to 0 for surface measures (sentence before Proposition 6.5).
 """
 import numpy as np

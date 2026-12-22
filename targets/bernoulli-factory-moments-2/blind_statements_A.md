@@ -20,31 +20,36 @@ Fix $\alpha>0$.
 **End points.** $\omega_e(\delta)=\sup\{\lvert f(x)-f(e)\rvert:x\in[0,1],\lvert x-e\rvert\le\delta\}$, $e\in\{0,1\}$. Condition $(\partial)$: for $e=0$ and $e=1$,
 $$\sum_{n\in\mathbb D}n^\alpha\omega_e(1/n)<\infty\ \text{ if }\alpha<1,\qquad\sup_{0<\delta\le1}\omega_e(\delta)/\delta<\infty\ \text{ if }\alpha\ge1 .$$
 
-**Systems of widths.** A family of positive numbers $s_{m,y}(n)$, for $(m,y)\in\mathcal Q$ and $n\in\mathbb D$ with $1/v(y)\le n\le m$, such that $\sum_{n\in\mathbb D,1/v(y)\le n\le m}\exp(-s_{m,y}(n)^2)\le\frac14$ for every $(m,y)\in\mathcal Q$. For $c>0$ and $(n,p)\in\mathcal Q$ put
+**Systems of widths.** A family of positive numbers $s_{m,y}(n)$, for $(m,y)\in\mathcal Q$ and $n\in\mathbb D$ with $1/v(y)\le n\le m$, such that $\sum_{n\in\mathbb D,1/v(y)\le n\le m}\exp(-s_{m,y}(n)^2)\le\frac14$ for every $(m,y)\in\mathcal Q$. Fix $c>0$. For $(n,p)\in\mathcal Q$ put
 $$W_n(p)=\sup\bigl\{b_m(f;y):(m,y)\in\mathcal Q,\ m\ge n,\ nv(y)\ge1,\ \lvert\vartheta(y)-\vartheta(p)\rvert\le c\,s_{m,y}(n)\,n^{-1/2}\bigr\}.$$
+
+**Rankings of the scales.** For $(m,y)\in\mathcal Q$ let $\pi_{m,y}$ be a one-to-one map of $\{n\in\mathbb D:1/v(y)\le n\le m\}$ into $\{1,2,3,\dots\}$. For $(n,p)\in\mathcal Q$ put
+$$U_n(p)=\sup\Bigl\{b_m(f;y):(m,y)\in\mathcal Q,\ m\ge n,\ nv(y)\ge1,\ \lvert\vartheta(y)-\vartheta(p)\rvert\le c\Bigl(\frac{\log(4+\pi_{m,y}(n))}n\Bigr)^{1/2}\Bigr\}.$$
 
 **Regular rules.** A rule $T$, finite $\mathbf P_p$-a.s. for every $p\in(0,1)$, is *regular* if $M_n(p)=\mathbf P_p(T>n)$ satisfies: there are $\gamma,c_1>0$ with $M_1(p)\ge c_1$ and $M_n(p)\le2^\gamma M_{2n}(p)$ for all $n\in\mathbb D$, $p\in[0,1]$; and for every $A\ge1$ there is $C_A$ with $M_n(x)\le C_AM_n(p)$ whenever $n\in\mathbb D$, $x,p\in[0,1]$, $\lvert x-p\rvert\le A\Delta_n(p)$.
 
 ## Theorem 1
 
-Let $\alpha>0$, let $q\ge0$ be an integer with $q+1>2\alpha$, and let $f:[0,1]\to(0,1)$ be continuous.
+Let $\alpha>0$, let $q\ge0$ be an integer with $q+1>2\alpha$, let $c>0$ be fixed (for instance $c=1$), and let $f:[0,1]\to(0,1)$ be continuous.
 
 **Uniform version.** The following are equivalent:
 
 1. $f$ has (U);
 2. $(\partial)$ holds, and there are a regular rule $T$ and $C<\infty$ with $b_n(f;p)\le C\mathbf P_p(T>n)$ for all $(n,p)\in\mathcal Q$ and $\sup_{0<p<1}\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha\mathbf P_p(T>n)<\infty$;
-3. $(\partial)$ holds, and there are $c>0$ and a system of widths with $\sup_{0<p<1}\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha W_n(p)<\infty$.
+3. $(\partial)$ holds, and there is a system of widths with $\sup_{0<p<1}\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha W_n(p)<\infty$;
+4. $(\partial)$ holds, and there are rankings $\pi_{m,y}$, one for each $(m,y)\in\mathcal Q$, with $\sup_{0<p<1}\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha U_n(p)<\infty$.
 
 **Pointwise version.** The following are equivalent:
 
 1. $f$ has (P);
 2. $(\partial)$ holds, and there are a regular rule $T$ and $C<\infty$ with $b_n(f;p)\le C\mathbf P_p(T>n)$ for all $(n,p)\in\mathcal Q$ and $\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha\mathbf P_p(T>n)<\infty$ for every $p\in(0,1)$;
-3. $(\partial)$ holds, and there are $c>0$ and a system of widths with $\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha W_n(p)<\infty$ for every $p\in(0,1)$.
+3. $(\partial)$ holds, and there is a system of widths with $\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha W_n(p)<\infty$ for every $p\in(0,1)$;
+4. $(\partial)$ holds, and there are rankings $\pi_{m,y}$, one for each $(m,y)\in\mathcal Q$, with $\sum_{n\in\mathbb D,nv(p)\ge1}n^\alpha U_n(p)<\infty$ for every $p\in(0,1)$.
 
 ## Theorem 2
 
-Let $\alpha>0$, $\psi\in C^\infty(\mathbb R)$, $0\le\psi\le1$, $\psi(0)=1$, $\operatorname{supp}\psi\subset(-1,1)$. There are $x_i\in[\frac14,\frac34]$, $w_i>0$ $(i\in\mathbb N)$ such that the functions $a_i(x)=\psi((x-x_i)/w_i)$ have pairwise disjoint supports, $f=\frac12+\sum_iw_i^{2\alpha}a_i$ is continuous with values in $[\frac12,\frac34]$,
-$$\sup_{x\in[0,1]}\sum_i\Bigl(1+\frac{\lvert x-x_i\rvert}{w_i}\Bigr)^{-2\alpha}<\infty,$$
+Let $\alpha>0$, $\psi\in C^\infty(\mathbb R)$, $0\le\psi\le1$, $\psi(0)=1$, $\operatorname{supp}\psi\subset(-1,1)$, and let $\omega:[0,\infty)\to[1,\infty)$ be nondecreasing with $\omega(u)=o(u^\alpha)$ as $u\to\infty$. There are $x_i\in[\frac14,\frac34]$, $w_i>0$ $(i\in\mathbb N)$ such that the functions $a_i(x)=\psi((x-x_i)/w_i)$ have pairwise disjoint supports, $f=\frac12+\sum_iw_i^{2\alpha}a_i$ is continuous with values in $[\frac12,\frac34]$,
+$$\sup_{x\in[0,1]}\sum_iD_i(x)^{-2\alpha}\,\omega\bigl(\log(1+\log D_i(x))\bigr)<\infty,\qquad D_i(x)=1+\frac{\lvert x-x_i\rvert}{w_i},$$
 and $f$ does not have (P) (and therefore not (U)).
 
 ## Corollaries
@@ -57,10 +62,16 @@ Then $f$ has (U). If the sum is finite for every $p\in(0,1)$, then $f$ has (P).
 
 **C.** Let $q+1>2\alpha$. If $f$ has (U), then for every $H\ge1$
 $$\sup_{0<p<1}\ \sum_{n\in\mathbb D,\,nv(p)\ge1}n^\alpha\sup\{b_m(f;y):(m,y)\in\mathcal Q,m\ge n,\lvert\vartheta(y)-\vartheta(p)\rvert\le Hn^{-1/2}\}<\infty .$$
-If $f$ has (P), the sum is finite for every $p\in(0,1)$.
+If $f$ has (P), the sum is finite for every $p\in(0,1)$. The functions $f$ of Theorem 2 satisfy the first condition for every $H\ge1$.
 
 **D.** If $f$ has (P), then for every $p\in(0,1)$ there is a polynomial $P_p$ of degree at most $2\alpha$ with $f(x)=P_p(x)+o(\lvert x-p\rvert^{2\alpha})$ as $x\to p$. If $f$ has (U) and $d=2\alpha\in\mathbb N$, then $f\in C^{d-1}(0,1)$ and $f^{(d-1)}$ is locally Lipschitz on $(0,1)$; there is an $f$ with (U) that is not in $C^d(0,1)$.
 
 **E.** Let $q+1>2\alpha$, $\delta>0$, $a_Q\in C^{q+1}(\mathbb R)$ supported in $[x_Q-n(Q)^{-1/2},x_Q+n(Q)^{-1/2}]\subset[\delta,1-\delta]$, $n(Q)\ge1$, $\lvert a_Q^{(j)}\rvert\le n(Q)^{j/2}$ for $0\le j\le q+1$ ($Q$ in a countable index set), and let $f=c_0+\sum_Qc_Qa_Q$ converge uniformly on $[0,1]$ with values in $(0,1)$. Put $D_Q(p)=1+\sqrt{n(Q)}\lvert p-x_Q\rvert$. If
 $$\sup_{0<p<1}\sum_Qn(Q)^\alpha\lvert c_Q\rvert D_Q(p)^{-2\alpha}\bigl(\log(5+\log_2D_Q(p))\bigr)^\alpha<\infty,$$
 then $f$ has (U). If the sum is finite for every $p\in(0,1)$, then $f$ has (P). In particular, $\sup_{0<p<1}\sum_Qn(Q)^\alpha\lvert c_Q\rvert D_Q(p)^{-s}<\infty$ for some $s<2\alpha$ implies (U).
+
+**F.** Let $2\le r_0<r_1<\dots$ be integers, $d_k=2^{-r_k}$, $K_k\ge8$, $w_k=d_k/K_k$, $0<\varepsilon\le\frac14$, $\psi$ as in Theorem 2, and $f=\frac12+\varepsilon\sum_{k\ge0}w_k^{2\alpha}\psi\bigl((x-\frac12-d_k)/w_k\bigr)$.
+
+- If $\sum_kK_k^{-2\alpha}<\infty$, then $f$ has (U). If $\sum_kK_k^{-2\alpha}=\infty$, then $f$ does not have (P).
+- If $K_k$ is nondecreasing, then the condition of Corollary B, for any $c>0$, and the condition of Corollary E (with the bumps as atoms) hold only if $\sum_kK_k^{-2\alpha}(\log(5+\log K_k))^\alpha<\infty$.
+- If $r_{k+1}\ge r_k+\log_2K_k$, then $\sup_p\sum_{n\in\mathbb D}n^\alpha\sup_{0\le y\le1}b_n(f;y)(1+\sqrt n\,\lvert\vartheta(p)-\vartheta(y)\rvert)^{-2\alpha}<\infty$ holds only if $\sum_kK_k^{-2\alpha}\log K_k<\infty$.

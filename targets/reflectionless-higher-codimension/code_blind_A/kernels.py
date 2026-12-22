@@ -6,7 +6,7 @@ b(y,z) = |y|^{-n-1}(|y-z|^{1-n}-|z|^{1-n}) + (n-1)K(y).K(y-z),  B = b(y,z)+b(z,y
 3. cones mu = rho^{n-1} d rho x sigma: J = int int_{|y|<1<|z|} D dmu dmu = int int G(theta.theta') dsigma dsigma',
    G(t) = int_0^oo s delta(s,t) ds; the proof of Lemma 6.2(5) gives G = (n-1) k, k = kernel of the potential of the cone.
 4. exact identity (6.3) for the plane P at distance h from x = 0: Q_0(H^n|_P) = 2(n-1) b_n^2, b_n = int (1+|y|^2)^{-(n+1)/2} dy.
-5. int_R B(e^{-s/2}theta, e^{s/2}theta') ds = 2(n-1) theta.theta' (Remark 10.3 of the report).
+5. int_R B(e^{-s/2}theta, e^{s/2}theta') ds = 2(n-1) theta.theta' ((10.1) in Remark 10.2 of the report).
 Run: nice -n 10 python3 -u kernels.py
 """
 import numpy as np

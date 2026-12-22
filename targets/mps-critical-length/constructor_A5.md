@@ -1,12 +1,13 @@
 Curated by Paata Ivanisvili
 
-# N138 at the critical length, fifth report: one lattice coset with short or sparse defect blocks
+# N138 at the critical length, fifth report: one lattice coset, short or sparse defect blocks, and boundedly many long runs in other cosets
 
-- Problem N138, target mps-critical-length. Uses Theorem 13 of `constructor_A4.md` (md5 f4eebe4dd6f988dcd1339a1b99f41c3f) and nothing else.
-- Written 22 December 2026, times in the last line of this header. **Status: PARTIAL for N138. Theorem 16 and Corollary 17 proved [own check
-  only, not audited].** It contains Corollary 14 of constructor_A4.md and, for length 1, the second statement of Corollary 10 of
+- Problem N138, target mps-critical-length. Uses Theorem 13 of `constructor_A4.md` (md5 f4eebe4dd6f988dcd1339a1b99f41c3f) and its proof;
+  Theorem 18 also uses Corollary E of the paper (lattice runs are protected, constant 260.1) and Ingham's max|a_j| ≤ 2∫_I|f|.
+- Written 22 December 2026, times in the last line of this header. **Status: PARTIAL for N138. Theorems 16, 18 and Corollaries 17, 19 proved
+  [own check only, not audited].** It contains Corollary 14 of constructor_A4.md and, for length 1, Corollaries 10 and 12 of
   constructor_A3.md (now without Kahane's theorem).
-- Time: written 03:45 PT, 22 December 2026.
+- Time: Theorem 16 written 03:45 PT, Theorem 18 added 04:10 PT, re-read 04:15 PT, 22 December 2026.
 
 Notation as in constructor_A4.md: e(x) = e^{2πix}, I = [-1/2, 1/2], f = Σ_ja_je(λ_j·), {β} = β - ⌊β⌋.
 
@@ -27,6 +28,17 @@ any K consecutive gaps of the block.
 
 *Proof.* If for some θ no such K+1 elements exist, Theorem 16 gives ∫_I|f| ≥ c(K, η)Σ|a_j|/j; take ρ₀ < c(K, η). In a stretch of span < K+η
 every gap is < 1+η, because all gaps are ≥ 1. ∎
+
+> **Theorem 18 (plus boundedly many long runs in other cosets).** For K, K' ∈ N and 0 < η ≤ 1 there is c(K, K', η) > 0 with the following
+> property. Let Λ be finite and 1-separated, θ ∈ R, and Λ = Λ₀ ∪ R' (disjoint), where R' is a union of at most K' lattice runs of Λ (sets
+> of consecutive elements of Λ in one coset of Z) that do not meet θ+Z, and suppose that any K+1 consecutive elements of Λ₀, none of
+> which lies in θ+Z, span at least K+η. Then ∫_{-1/2}^{1/2}|Σ_ja_je(λ_jt)|dt ≥ c(K, K', η) Σ_j|a_j|/j for all a ∈ C^N.
+>
+> **Corollary 19.** For all K, K' ∈ N and 0 < η ≤ 1 there is ρ₀ > 0 such that for every 1-separated Λ which admits a ≠ 0 with
+> ∫_I|f| ≤ ρ₀Σ|a_j|/j the following holds: for every θ ∈ R and every union R' of at most K' lattice runs of Λ outside θ+Z, the set Λ∖R'
+> contains K+1 consecutive elements outside θ+Z with span < K+η. (Contrapositive of Theorem 18.)
+
+Theorem 18 contains Theorem 16 (R' = ∅) and Corollary 12 of constructor_A3.md (θ chosen with Λ₀∩(θ+Z) = ∅).
 
 ## 2. Proof of Theorem 16
 
@@ -59,23 +71,68 @@ R and outside m(S) (as m(S)∩H_B = m(B)), and |σ-β| ≤ ρ.
 
 So Theorem 13 applies with K₁ = 1, K₂ = K⌈1/η⌉+2, K₃ = (K+1)(K+4)/η, and these depend on K and η only. ∎
 
-## 3. Remarks
+## 3. Proof of Theorem 18
+
+**3.1 The dual function.** Translate so that θ = 0; then R'∩Z = ∅. Let R = Λ₀∩Z, S = Λ₀∖Z, and let r denote the rank in Λ. By Section 2
+applied to Λ₀, (M1)–(M3) hold for S and R with K₁, K₂, K₃ depending on K, η only. The proof of Theorem 13 (constructor_A4.md, Section 2) works for
+Λ₀ with the ranks of Λ: ranks enter only through |R_q|, |S_q| ≤ 2^q and λ-λ' ≥ r(λ)-r(λ') for λ > λ' in Λ. So we have
+F = F_R - F_{b'} + F_{b''} with |F| ≤ M and |F^♯(λ) - ū_λ/r(λ)| ≤ 1/(2r(λ)) for λ ∈ Λ₀. Here M and the parameters ε, η', η'' depend on K, η only;
+C below denotes such constants. We now estimate F^♯(y) for y ∈ R', with 2^q ≤ r(y) < 2^{q+1} and d_y := dist(y, R) ≥ 1.
+
+**3.2 The lattice part.**  |F_R^♯(y)| ≤ C(1 + log⁺(r(y)/d_y))/r(y).                                                                     (3.1)
+Write F_R = ΣU_l, U_l = f_lG_l, as in constructor_A4.md, Section 2.3. The blocks l ≤ q-2 contribute at most 2e/(π2^qε): this part of the proof of
+(2.6) there is pointwise and holds for every non-integer y ∈ Λ. For l ≥ q-1, U_l^♯(y) = Ĝ_l(0)f_l^♯(y) + Σ_{s≥1}Ĝ_l(s)f_l^♯(y+s), and by (2.1)
+there the second part is ≤ ‖G_l-1‖√2‖f_l‖ ≤ √2κε2^{-l}. The first part is at most Σ_{n∈R_l}1/(πr(n)|y-n|), and we sum over n ∈ R with
+r(n) ≥ 2^{q-1} ≥ r(y)/4. For |n-y| ≤ r(y), 1/r(n) ≤ 4/r(y), and the integers at distances between d_y and r(y) give
+Σ1/|y-n| ≤ 2(1+log⁺(r(y)/d_y)). For n > y+r(y), put j = r(n)-r(y) ≥ 1; then |n-y| ≥ max(j, r(y)) and r(n) ≥ max(j, r(y)), so these n give at most
+Σ_{j≤r(y)}r(y)^{-2} + Σ_{j>r(y)}j^{-2} ≤ 2/r(y). For n < y-r(y) there are at most r(y) terms, each ≤ 4/r(y)². This proves (3.1).
+
+**3.3 The defect part.** By (2.8) of constructor_A4.md with y in place of λ, the terms with s ≥ 1 of F_{b'}^♯(y) and F_{b''}^♯(y) are ≤ C/r(y), as
+in the proof of Lemma 2.2 there (it uses only y ∈ Λ, (2.1) for the points y+s, and Lemma 2.1(ii)). The terms with s = 0 are at most
+C₁Σ_{λ∈S}|b_λ|(1+(y-λ)²)^{-1}. For b'' (|b''_λ| = 1/r(λ)) this is ≤ C/r(y): if r(λ) ≥ r(y)/2 use 1/r(λ) ≤ 2/r(y); if r(λ) < r(y)/2, then
+y-λ ≥ r(y)-r(λ) ≥ r(y)/2, and these λ give at most 4r(y)^{-2}(1+log r(y)) ≤ 4/r(y). For b' = (t_λ) it is
+E_y := C₁Σ_{λ∈S}|t_λ|(1+(y-λ)²)^{-1}. So
+  |F^♯(y)| ≤ C(1+log⁺(r(y)/d_y))/r(y) + E_y   (y ∈ R').                                                                              (3.2)
+
+**3.4 Sums over one run.** Let B' = {y_0 < … < y_L} be one of the lattice runs in R'. Its elements are consecutive in Λ, so r(y_j) = r_0+j, and
+all points of Λ₀ lie outside [y_0, y_L]. *(a)* Σ_{y∈B'}E_y ≤ C. For λ ∈ S let D_λ ≥ 1 be its distance to [y_0, y_L]; then
+Σ_{y∈B'}(1+(y-λ)²)^{-1} ≤ 2/D_λ, and by (2.6) of constructor_A4.md and Σ_{λ∈S}D_λ^{-2} ≤ π²/3 (S is 1-separated),
+Σ_{y∈B'}E_y ≤ 2C₁Σ_q(Σ_{λ∈S_q}|t_λ|²)^{1/2}(Σ_{λ∈S}D_λ^{-2})^{1/2} ≤ CΣ_q2^{-q/2} ≤ C.
+*(b)* Σ_{y∈B'}log⁺(r(y)/d_y)/r(y) ≤ C. Here d_{y_j} ≥ max(1, min(j, L-j)). For j ≤ L/2: the terms 1 ≤ j ≤ r_0 are ≤ r_0^{-1}log(2r_0/j), with sum
+≤ 1+log 2; the term j = 0 is ≤ 1; for j > r_0, log(1+r_0/j)/(r_0+j) ≤ r_0/j², with sum ≤ 1. For j > L/2 put i = L-j and ρ = r_0+L/2 ≥ i; then
+ρ ≤ r(y_j) ≤ 2ρ, the terms are ≤ ρ^{-1}log(2ρ/max(1, i)), and their sum over 0 ≤ i ≤ ρ is ≤ ρ^{-1}(log 2ρ + ρ(1+log 2)) ≤ C.
+
+**3.5 Conclusion.** Let f = Σa_je(λ_j·) and A = ∫_I|f|. By Ingham max_j|a_j| ≤ 2A, and by Corollary E of the paper Σ_{y∈R'}|a_y|/r(y) ≤ 260.1K'A.
+Hence, by (3.2) and 3.4, Σ_{y∈R'}|a_y||F^♯(y)| ≤ C·260.1K'A + 2A·K'·C ≤ CK'A, and
+  ½Σ_{λ∈Λ₀}|a_λ|/r(λ) ≤ ReΣ_{λ∈Λ₀}a_λF^♯(λ) ≤ |∫_IfF| + Σ_{y∈R'}|a_y||F^♯(y)| ≤ (M + CK')A.
+Together with Σ_{y∈R'}|a_y|/r(y) ≤ 260.1K'A this proves the theorem. ∎
+
+*Remark.* Of R' only two properties are used: R' is a union of K' sets of consecutive elements of Λ that do not meet θ+Z, and each of
+them satisfies Σ_{y∈B'}|a_y|/r(y) ≤ C_P∫_I|f| for all a. By Corollary I of the paper the slowly drifting runs of that corollary have the
+second property (constant 272.68), so they may be used in place of lattice runs if they contain no element of θ+Z.
+
+## 4. Remarks
 1. Theorem 16 contains the results for length 1 of constructor_A3.md (Corollary 10, both statements) and of constructor_A4.md
 (Corollary 14) in one statement, and its proof does not use Kahane's theorem. For the first statement of Corollary 10 (at most θR_0
 points in every closed interval of length R_0) take K = ⌊θR_0⌋ and η = min{1, R_0 - ⌊θR_0⌋} > 0: K+1 points never lie in an interval of
-length < R_0, so any K+1 consecutive elements span at least R_0 ≥ K+η; choose θ (the coset) with Λ∩(θ+Z) = ∅. For lengths T ≠ 1, for the density condition D⁺ < T and for explicit constants, constructor_A3.md is still needed.
+length < R_0, so any K+1 consecutive elements span at least R_0 ≥ K+η; choose θ (the coset) with Λ∩(θ+Z) = ∅.
+For lengths T ≠ 1, for the density condition D⁺ < T and for explicit constants, constructor_A3.md is still needed.
 2. The remaining open case of N138 (Corollary 17) is exactly the situation in which the functions of Theorem 13 degenerate: long
 stretches in at least two cosets, almost consecutive. For the dyadic chains with cosets Z and ½+Z the ℓ² bounds of Theorem 13 are critical
 (constructor_A4.md, Section 4).
 
-## 4. Numerics [numerical, evidence only]
+## 5. Numerics [numerical, evidence only]
 `code_A/combined_dual_check.py` runs the matching algorithm and the dual function of Theorem 13 (ε = 0.05, four phase patterns).
 Example 1: six integer runs of lengths 10–60, separated by blocks of 25 elements with gap pattern 1, 1, 3/2 and irregular fractional
 parts and by single defects (N = 396, |S| = 156): max|D| = 2.8, distance to a spare ≤ 5.8, errors r|F^♯-target| ≤ 0.079, sup|F| ≤ 6.5; without the
 correction F_{b'} the error is 2.29. Example 2: no lattice part, gap pattern 1, 1, 1, 1.35 (density 0.92, N = 91): max|D| = 5.0, errors ≤ 0.078,
 sup|F| ≤ 5.1. The proof needs errors ≤ 1/2.
+`code_A/extra_runs_check.py` (Theorem 18): five integer runs, sparse defect blocks and three long runs in the cosets 0.3, 0.65 and 0.5
+(N = 450; F is built for Λ₀ only): errors on Λ₀ ≤ 0.085, sup|F| ≤ 5.5, and r(y)|F^♯(y)| ≤ 2.0 at all points y of the three extra runs.
 
-## 5. Steps an auditor should attack hardest
+## 6. Steps an auditor should attack hardest
 1. (M2), upper bound: the counting of increments ⌊β_t⌋ - ⌊β_{t-1}⌋ over G steps, and the behaviour of D at block boundaries.
 2. (M3), Case 1: the count of elements β' whose image falls in [β, β+ρ].
 3. That Theorem 13 is used only through (M1)–(M3) (constants depend on K₁, K₂, K₃ only).
+4. Theorem 18: that the proof of Theorem 13 may use the ranks of Λ for the subset Λ₀; the pointwise bound (3.1); and (a), (b) in 3.4
+   (they are the place where the number of runs K' enters).

@@ -1,0 +1,5 @@
+sheet            n=3721, pairs 24: max of LHS/RHS for delta/rho = 1, 0.1, 1e-3, 1e-6: [1.262, 1.262, 1.262, 1.262]
+line+sheet       n=3181, pairs 75: max of LHS/RHS for delta/rho = 1, 0.1, 1e-3, 1e-6: [1.264, 1.263, 1.263, 1.263]
+random fractal 1 n=3125, pairs 33: max of LHS/RHS for delta/rho = 1, 0.1, 1e-3, 1e-6: [0.103, 0.103, 0.103, 0.103]
+random fractal 2 n=3125, pairs 12: max of LHS/RHS for delta/rho = 1, 0.1, 1e-3, 1e-6: [0.078, 0.079, 0.079, 0.079]
+random fractal 3 n=3125, pairs 14: max of LHS/RHS for delta/rho = 1, 0.1, 1e-3, 1e-6: [0.002, 0.002, 0.002, 0.002]

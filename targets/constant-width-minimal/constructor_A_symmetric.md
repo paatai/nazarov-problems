@@ -24,6 +24,7 @@ Constructor A. Problem N122 (Blaschke–Lebesgue problem, n ≥ 3), item (4), sy
 | Theorem 5 (a) | [proved] Section 4 |
 | Lemma 7 (volume and gaps) | [proved] Section 5 |
 | Theorem 5 (b), (c) | [proved] Section 6; uses from the literature only that M_n has constant width 2 and the bound limsup r(M_n) ≤ 0.89071… |
+| checks by computer: `code_A/check_symmetric.py` (the vector Q for 8000 random data; Theorem 5 (a) for nine bodies in R^3) | not part of the proofs |
 | the same for bodies of symmetric matrices invariant under conjugation, with the cone of positive semidefinite matrices in place of the orthant (rate about 0.912) | [remark, proof only indicated] Section 7 |
 
 ## 3. Facts used
@@ -113,7 +114,7 @@ Let K' = K + [−1,1]e/√(n+1) ⊂ R^{n+1}. This is an S_{n+1}-invariant convex
 - H. Wang, Hexagon 2610.00650v2 and 2612.03774v1; note curated by A. Prymak, Hexagon 2612.02994v1 (all unrefereed, 2026): dimensions 3 and 4, simplex symmetry, and the failure of local minimality of U_n for every n ≥ 4. No asymptotic statement for n → ∞.
 - A. Hall, A. Prymak, C. Sujsuntinukul, arXiv:2606.30960v2: upper bounds on the sphere by the analogous construction; optimality is not discussed.
 
-Searched on 22 December 2026, 02:25–04:10 PT (see `constructor_A.md`, Section 9; in addition one web search on symmetric bodies and the status pages "Blaschke–Lebesgue problem in higher dimensions", "spherical Blaschke–Lebesgue problem" and "Arman–Bondarenko–Prymak–Radchenko question" of the server aixiv.online, which list no asymptotic result except the known bounds). **Verdict: NEW AS FAR AS WE CAN TELL.** The extremal bodies are due to the authors named above.
+Searched on 22 December 2026, 02:25–04:03 PT (see `constructor_A.md`, Section 9; in addition one web search on symmetric bodies and the status pages "Blaschke–Lebesgue problem in higher dimensions", "spherical Blaschke–Lebesgue problem" and "Arman–Bondarenko–Prymak–Radchenko question" of the server aixiv.online, which list no asymptotic result except the known bounds). **Verdict: NEW AS FAR AS WE CAN TELL.** The extremal bodies are due to the authors named above.
 
 ## 9. What an auditor should attack first
 

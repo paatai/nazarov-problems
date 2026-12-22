@@ -1,17 +1,11 @@
---- a/main.tex	2026-12-22 12:04:01.491636990 +0000
-+++ b/main.tex	2026-12-22 12:04:01.491636990 +0000
-@@ -210,7 +210,7 @@
- \]
- \end{theorem}
+--- a/main.tex	2026-12-22 12:06:45.403687926 +0000
++++ b/main.tex	2026-12-22 12:06:45.403687926 +0000
+@@ -212,3 +212,3 @@
  
--So for the weights in Theorem~\ref{t:two}(d) the maximal function is bounded in both directions, and the unboundedness of the sparse operator is not caused by it. For one operator Theorem~\ref{t:max} is false; see Section~\ref{ss:known}.
-+So for the weights in Theorem~\ref{t:two}(d) the maximal function is bounded in both directions, and the unboundedness of the sparse operator is not caused by it. Theorems~\ref{t:one} and~\ref{t:max} have analogues for all exponents $1<p<\infty$; see Theorem~\ref{t:lp}. For one operator Theorem~\ref{t:max} is false; see Section~\ref{ss:known}.
+-So for the weights in Theorem~\ref{t:two}(d) the maximal function is bounded in both directions, and the unboundedness of the sparse operator is not caused by it. For the Hilbert transform alone in place of $\cK_0$ Theorem~\ref{t:max} is false, even if $\sigma=w^{-1}$; see Theorem~\ref{t:H}(b).
++So for the weights in Theorem~\ref{t:two}(d) the maximal function is bounded in both directions, and the unboundedness of the sparse operator is not caused by it. Theorems~\ref{t:one} and~\ref{t:max} have analogues for all exponents $1<p<\infty$; see Theorem~\ref{t:lp}. For the Hilbert transform alone in place of $\cK_0$ Theorem~\ref{t:max} is false, even if $\sigma=w^{-1}$; see Theorem~\ref{t:H}(b).
  
- \emph{One operator.} For a single operator more than a logarithm can be lost. Let $Hf(x)=\mathrm{p.v.}\int\frac{f(y)}{x-y}\,dy$.
- 
-@@ -746,6 +746,77 @@
- \subsection{Theorem~\ref{t:one}(a) for the class \texorpdfstring{$\cK_0$}{K0}}
- Along a decreasing chain of cubes of $\cF_\sigma(R)$ the averages of $\sigma$ grow at least by the factor $2$. So $\sum_{F\in\cF_\sigma(R)}\av\sigma F^2\one_F\le\frac43(M(\sigma\one_R))^2$ on $R$, and Lemma~\ref{l:maxtest} gives the first inequality in \eqref{e:princ} with $\cN=C_n\cN_1$. The operators that were used in this section, namely the averages in Lemma~\ref{l:shift} and the operators $T_k$ in Theorem~\ref{t:size}(a) for one cube, are self-adjoint and have bounded kernels, so their norms from $L^2(w)$ to $L^2(\sigma)$ are at most $C_n\cN_1$. So the second inequality in \eqref{e:princ} follows by symmetry, and Lemma~\ref{l:sort} completes the proof of Theorem~\ref{t:one}(a). \qed
+@@ -748,2 +748,73 @@
  
 +\subsection{Other exponents}\label{ss:lp}
 +Let $1<p<\infty$ and $p'=p/(p-1)$. If $w$ is a weight and $\sigma=w^{1-p'}$, then $\|T\|_{p;\sigma\to w}$ is the norm of $T$ on $L^p(w)$; let $[w]_{A_p}=\sup_Q\av\sigma Q^{p-1}\av wQ$. In this subsection $C$ denotes constants that depend only on $n$ and $p$.
@@ -85,14 +79,8 @@
 +\end{proof}
 +
  \section{The Hilbert transform alone}\label{s:H}
- 
- In this section $n=1$, $Hf(x)=\mathrm{p.v.}\int\frac{f(y)}{x-y}dy$, $\sigma=w^{-1}$, and $C$ denotes absolute constants.
-@@ -914,7 +985,7 @@
- 
- \begin{enumerate}
- \item[1.] \emph{Other single operators.} Theorem~\ref{t:H} concerns the Hilbert transform. We do not know the largest loss on one weight for other single operators, for instance for one Riesz transform in $\R^n$, $n\ge2$, and for $p\ne2$. For two weights and one operator the loss can be infinite \cite{RS}.
+@@ -916,3 +987,3 @@
+ \item[1.] \emph{Other single operators.} Theorem~\ref{t:H} concerns the Hilbert transform. We do not know the largest loss on one weight for other single operators, for instance for one Riesz transform in $\R^n$, $n\ge2$, and for $p\ne2$. For two weights the loss can be infinite for every single operator in $\cK_0$, by Theorem~\ref{t:two}; for the Hilbert transform and two measures see also \cite{RS}.
 -\item[2.] \emph{The exponent $p$.} The two-weight results hold for $1<p<\infty$: this is Theorem~\ref{t:two}(e), and \eqref{e:dom} gives the upper bound in Theorem~\ref{t:size}(a) for all norms $\|\cdot\|_{p;\sigma\to w}$ and for weak type norms. We do not know the analogues of Theorems~\ref{t:one} and~\ref{t:H} for $p\ne2$.
 +\item[2.] \emph{The exponent $p$.} The two-weight results hold for $1<p<\infty$: this is Theorem~\ref{t:two}(e), and \eqref{e:dom} gives the upper bound in Theorem~\ref{t:size}(a) for all norms $\|\cdot\|_{p;\sigma\to w}$ and for weak type norms. The analogues of Theorems~\ref{t:one} and~\ref{t:max} are in Theorem~\ref{t:lp}. We do not know the analogue of Theorem~\ref{t:H} for $p\ne2$.
  \item[3.] \emph{The class $\cK_0$.} We do not know a description of the pairs of weights for which all operators in $\cK_0$ are bounded, nor a family of positive operators that is equivalent to $\cK_0$ in two-weight inequalities. For all martingale transforms on the line see \cite{NTV99}.
- \item[4.] \emph{Fixed moduli of continuity.} In Theorem~\ref{t:size}(c) the exponents $\delta r$ and $C(\Lambda)\delta r$ are different. The exact exponential rate is open.
- \item[5.] \emph{Families that depend on the function.} We compare operators with the supremum over all sparse families, or with one given family. The pointwise bound allows a family that depends on $f$. So it contains more information than the uniform bounds for all $\cA_\cS$, and we do not measure this difference.

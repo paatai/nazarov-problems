@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: `constructor_A.md` (N213, heat smoothing conjecture, real functions, p > 2)
 
-Audited file: `constructor_A.md`, md5 cb1ba6763e1a3de1908dad1b553edf84. Audit: 22 December 2026, 03:31–@@TIME@@ PT. No `blind_*` file was opened before this verdict was saved.
+Audited file: `constructor_A.md`, md5 cb1ba6763e1a3de1908dad1b553edf84. Audit: 22 December 2026, 03:31–04:06 PT. No `blind_*` file was opened before this verdict was saved.
 
 ## 1. Verdict
 
@@ -24,7 +24,7 @@ No gap was found in a proof. The conjecture stays open for every p > 2; the stat
 
 - **F1 (overstatement in (d)).** "So the conjecture cannot be proved by exact real interpolation between L² and L^∞ on tails" does not follow. K-closedness is a *sufficient* condition for (T_d∩L², T_d∩L^∞)_{θ,p} = T_d∩L^p with uniform constants; it is not a necessary one for a fixed θ. Theorem C refutes K-closedness only. (I tried to turn the example of Theorem C, by duality, into a counterexample for a fixed exponent: on the dual side the interpolation norm and the quotient norm of the truncated function G·1_{Z>zD} have the same exponential order, so this gives nothing.) Replace the sentence by: "So K-closedness, the usual sufficient condition for real interpolation on a pair of subspaces, is not available for tails."
 - **F2 (meaning of (b)).** Theorems F and B bound E|f|^{p−2}f·Nf, and hence ‖Nf‖_p, **for the given f**. The modulus of e^{−tN}f is in general not a product, so no decay ‖e^{−tN}f‖_p ≤ e^{−cdt}‖f‖_p for all t follows, in contrast to [HMO, Theorem 1.3] for {−1,0,1}-valued functions. Say this on the sheet, and avoid "linear rate" without explanation.
-- **F3 (numerical claim in (a)).** "numerically with C = 1" should say what was tested: the ratio stayed below 1 for all R with n ≤ 6 and for symmetric families with n ≤ 160. A useful addition: no constant C < 1−2/p is possible, because (ED_{2/p}) gives (C1) with c = 4(p−1)/(p²(1+C)), and c ≤ 2/p by [Cor26, Theorem 5].
+- **F3 (numerical claim in (a)).** "numerically with C = 1" should say what was tested: a local maximization over all R for n ≤ 6 and one family of symmetric R for n ≤ 160 (Section 5); the ratio stayed below 1. This is not a verification for all R with n ≤ 6. A useful addition: no constant C < 1−2/p is possible, because (ED_{2/p}) gives (C1) with c = 4(p−1)/(p²(1+C)), and c ≤ 2/p by [Cor26, Theorem 5].
 
 Optional: in (ML_p) say that k ≥ 1 is a real number (the proof of (ML_p) ⟹ (HS_p) uses k = max(1,𝓔)); with integers only the constants change.
 
@@ -49,9 +49,9 @@ Optional: in (ML_p) say that k ≥ 1 is a real number (the proof of (ML_p) ⟹ (
 ## 5. Tests (`code_audit_A/`, own code; evidence only)
 
 - `audit_tests.py`: Theorem E and (3.3) for 400 random tails (n ≤ 7, p from 2.2 to 40; sparse spectra, integer coefficients with many zeros, restrictions to subcubes): minimum of E HNH+𝔇_{2/p}(|H|)−d is −2·10^{−14}. Lemma 5.1: identities (b), (c) up to 7·10^{−15}. Theorems F and B and (5.1) for tensor products of blocks with random signs, and for different products of this kind on the leaves of trees of depth 1, 2: no violation. Theorem C(b) by exact sums for D ≤ 4000: at most 0.51 of the bound.
-- `signs.py` (no condition on the signs): for n = 3, d = 2 all 128 sign patterns, and for n = 4 1500 patterns; the equations E f = E f x_j = 0 were solved for |f| = ∏(1+a_ix_i). 2383 different solutions with a non-constant modulus, most of them not tensor products. Theorem F holds with much room: in all cases E|f|^{p−2}f·Nf ≥ d·E|f|^p up to rounding, also for d = 1 after minimization (n = 2, 3; p = 3, 6, 12). So for product moduli the true constant may be 1; I have no proof.
-- `symmetric_ed.py`, `high_precision.py` (stress test of (ED_s) with C = 1): @@ED@@ **Warning:** in double precision the same program shows ratios up to 4.8 for n = 160; with 120 and with 200 digits the values at these points are 0.937 and 0.292. Larger n must not be tested in double precision.
-- `code_A/check_inequalities.py` was run again: same output.
+- Theorem F without a condition on the signs. `signs.py`: the equations E f = E f x_j = 0 (d = 2) were solved for |f| = ∏(1+a_ix_i), for all 128 sign patterns if n = 3 and for 1500 patterns if n = 4; 2383 different solutions with a non-constant modulus. `classify.py`: for n = 3 all of them are tensor products of two mean-zero functions, so this is a weak test; in a larger run for n = 4 (10005 solutions) 235 are not. On the 2383 solutions and on these 235 we have E|f|^{p−2}f·Nf ≥ d·E|f|^p up to rounding; the same for d = 1 (only E f = 0 is required) after minimization over a, for all sign patterns (n = 2, 3; p = 3, 6, 12). `signs_tree.py`: modulus a product on the two leaves of a tree of depth 1, d = 2, n = 4, 5; here 1392 of the solutions are not tensor products. The smallest quotient E|f|^{p−2}f·Nf/E|f|^p after minimization is 1.99, 1.95, 1.84, 1.73 for p = 2.5, 4, 8, 16; Theorem F gives 0.46, 0.30, 0.14, 0.07. No violation.
+- Stress test of (ED_s) with C = 1. `search_all_R.py`, local maximization of 𝔇_s(R)/E RNR over all R > 0 with |log R| ≤ 7: for n = 6 the largest values are 0.868, 0.669, 0.350, 0.100 for s = 0.1, ¼, ½, ¾; for n ≤ 5 they are smaller (recomputed with 60 digits). `symmetric_ed.py`: all symmetric R, n = 16: 0.733, 0.452, 0.166 for s = ¼, ½, ¾. Family R² = 1−η+η∏(1+βx_i), maximum over η, β for n = 10, 20, 40, 80, 160: 0.873, 0.898, 0.920, 0.937, 0.952 for s = 0.1 and 0.373, 0.463, 0.562, 0.654, 0.733 for s = ½ (n = 80, 160 confirmed with 120 and 200 digits, `high_precision.py`, `max160.py`). All values are below 1, but they increase with n and may tend to 1. So C = 1 has no margin, and these tests do not decide whether it is correct. **Warning:** in double precision `symmetric_ed.py` shows ratios up to 4.8 for n = 160; at these points the true values are 0.937 and 0.292. Larger n must not be tested in double precision.
+- The three programs in `code_A/` were run again: same output.
 
 ## 6. Literature and novelty
 
@@ -68,8 +68,8 @@ $\mathfrak D_s(R)=\sum_{j=0}^{n-1}\operatorname{dist}_{L^2}(R,R^s\mathcal P_j)^2
 \textbf{(a)} If $f$ is a tail function of level $d$ and $H=\operatorname{sgn}(f)|f|^{p/2}$, then
 $\E H\Delta H+\mathfrak D_{2/p}(|H|)\ge d\,\E H^2$. So (C1) for $p$ follows, with $c=\frac{4(p-1)}{p^2(1+C)}$, from the inequality
 $\mathfrak D_{2/p}(R)\le C\,\E R\Delta R$ for all $n$ and all $R\ge0$, in which the signs of $f$ play no role. This inequality is open. It holds with
-$C=(1-\frac2p)^2$ for products $R=\prod R_i(x_i)$. No constant $C<1-\frac2p$ is possible in general, by \cite[Theorem~5]{Cort26}; in numerical tests
-$C=1$ was sufficient (all $R$ for $n\le6$, symmetric families for $n\le160$).
+$C=(1-\frac2p)^2$ for products $R=\prod R_i(x_i)$. No constant $C<1-\frac2p$ is possible in general, by \cite[Theorem~5]{Cort26}; in numerical
+tests (a local search over all $R$ for $n\le6$, and one family of symmetric $R$ for $n\le160$) the quotient of the two sides stayed below $1$.
 \textbf{(b)} If $f$ is a tail function of level $d$ and $|f(x)|=\prod_iu_i(x_i)$, with arbitrary signs of $f$, then
 $\|\Delta f\|_p\ge\frac{2(p-1)}{p^2-2p+2}\,d\,\|f\|_p$. The same holds with the additional factor $1-\frac32\delta$ if $|f|$ is a product on every leaf of a
 decision tree of depth at most $\delta d$, $\delta<\frac23$. (This concerns $f$ itself; the modulus of $e^{-t\Delta}f$ need not be a product, so no decay

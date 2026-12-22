@@ -1,0 +1,7 @@
+min of omega_z(R_- minus E) - (1/pi)arctan(y/(a+x)) over 100000 random cases: 7.327e-09 (must be >= 0 up to rounding)
+Gaussian: A= 1  sup F=8.18891 at a=1.00 b=1.00   (2 pi=6.28319)
+Gaussian: A= 2  sup F=6.92069 at a=2.00 b=2.00   (2 pi=6.28319)
+Gaussian: A= 4  sup F=6.48500 at a=4.00 b=4.00   (2 pi=6.28319)
+Gaussian: A= 8  sup F=6.34441 at a=8.00 b=8.00   (2 pi=6.28319)
+Gaussian: A=16  sup F=6.30120 at a=16.00 b=16.00   (2 pi=6.28319)
+Gaussian: A=32  sup F=6.28836 at a=32.00 b=32.00   (2 pi=6.28319)

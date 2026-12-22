@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A4 (level 1): R8 and R9, McGehee–Pigno–Smith inequality on an interval of length exactly 1
 
-Read: `blind_statements_A4.md` (md5 f7ba5d03184b732ab1615db27615fe4c) and the rules. Nothing else in `targets/mps-critical-length/` or `targets/mps-*`, not the sheet N138, not `paper/mps-inequality`, no git history. Times: 22 December 2026, PT; task received 03:34, proof found 03:50, first version 04:02, final version: in preparation. The proofs were written before any search in the literature.
+Read: `blind_statements_A4.md` (md5 f7ba5d03184b732ab1615db27615fe4c) and the rules. Nothing else in `targets/mps-critical-length/` or `targets/mps-*`, not the sheet N138, not `paper/mps-inequality`, no git history. Times: 22 December 2026, PT; task received 03:34, proof found before 03:57, first version 04:02, final version 04:07. The proofs were written before any search in the literature.
 
 ## 0. Verdicts
 
@@ -162,8 +162,23 @@ So the hypotheses of R9 hold with K₁ = 1, K₂ = K₃ = max(1,K₀), whatever 
 
 ## 8. Tests
 
-(in preparation)
+*Special cases.* S = ∅: the construction is that of McGehee, Pigno and Smith (with the additional bumps ζ_j, which do no harm). Λ = S is allowed in R9; then f_k^R = 0. For K₀ = 0, R8 is the theorem of McGehee, Pigno and Smith. The statements are not trivially true: for one exceptional frequency a perturbation of rank one suffices, but its constant gets worse with the number of the exceptions.
+
+*Attempts to refute R8* (`code_blind_A4/refute_R8.py`, `refute_R8_extremal.py`, outputs in the `.txt` files). The quotient ∫|f|/Σ|a_j|/j was minimised over the coefficients (for fixed signs of the a_j this is a convex problem; the signs are updated; several starts, among them the least eigenvectors of the Gram matrix on the length 1).
+- One exceptional frequency between two runs of length L ≤ 80: 0.456–0.466 for L = 80, against 0.456 for 160 consecutive integers.
+- Periodic exceptions after runs of length 1, 2, 4, 8, groups of up to three exceptions, random sets with up to three neighbouring exceptions, N ≤ 179: the quotients are between 0.33 and 0.63. The smallest value 0.330 (N = 95) belongs to Λ = {0, 1.5, 3, 4.5, …}. In all families they decrease slowly with N, like those of the integers.
+- Exceptions pushed to the right on one side and to the left on the other side (the pattern of j+sgn(j)/4, for which the lower bound in L² is lost on the length 1): the least eigenvalue of the Gram matrix stays ≥ 0.6, and the quotients are of the size of those for integers.
+So there is no sign of a counterexample.
+
+*Tests of the proof* (`check_proof.py`, `check_proof.txt`).
+- Lemma 1 for random sets with K₀ = 1, 2, 4 and the choice of m in Section 7: Φ_λ vanishes on the rest of Λ (≤ 10^{−7}); sup|Φ_λ(x)|(1+|x−λ|)² ≤ 4.1, 9.0, 21.6; |φ_λ(½−s)|/(s log(e/s)) ≤ 5.2.
+- (F2) for a function M_ρ: both sides agree up to the truncation of the series (10^{−5}).
+- The whole construction for four random sets with 250 frequencies, 28–64 of them exceptional, with small blocks and parameters far from those of Section 5: the iteration y → Ψ(y) converges; F̂ has the prescribed values on S up to 10^{−15} and relative errors ≤ 0.45 on R; ‖F‖_∞ ≤ 2.7; the numbers 2^k‖y‖_{(k)} are ≤ 1.04.
 
 ## 9. Literature
 
-(not searched yet)
+Searched 22 December 2026, 04:02–04:06 PT, after the first version with all proofs was saved: three web searches; two queries of the arXiv listing gave no answer. No result came from a copy of this repository.
+- *Integers:* O. C. McGehee, L. Pigno, B. Smith, Ann. of Math. 113 (1981). *Real 1-separated frequencies, interval of length T > 1:* F. Nazarov, *On a proof of the Littlewood conjecture by McGehee, Pigno and Smith*, Algebra i Analiz 7 (1995), no. 2, 106–120 (as quoted in the next papers).
+- *Length exactly 1:* open in general. P. Jaming, K. Kellay, C. Saba, *The Littlewood problem and non-harmonic Fourier series*, Math. Ann. 389 (2024), 1939–1961, arXiv:2303.10919, Section 1: "the question of the validity of this result when T = 1 is open"; P. Jaming, C. Saba, arXiv:2311.17714, Question 2, the same. arXiv:2409.07093 (gaps that tend to infinity: every T > 0, the constant depends on the sequence) does not contain R8 or R9.
+- arXiv:2610.31956 (October 2026) studies the frequencies n±δ on the length 1 in L² only.
+R8 and R9 were not found: **new as far as I can tell**. The local functions of Lemma 1 are canonical products as in the theory of sine-type functions (Levin, Golovin); the device with the bumps ζ_j near t = ±½ was not found in the papers above, but I did not read them completely.

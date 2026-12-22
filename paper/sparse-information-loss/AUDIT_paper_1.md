@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Paper audit 1: `paper/sparse-information-loss`
 
 *On the information lost when Calderón–Zygmund operators are replaced by sparse operators*, draft 1, 22 pages, problem N028 (partial).
-Audited file: `main.tex`, md5 `62fd607aba36de1232a82e97d5b93fe9` at the start (03:24 PT) and at the end (03:53 PT), 22 December 2026.
+Audited file: `main.tex`, md5 `62fd607aba36de1232a82e97d5b93fe9` at the start (03:24 PT) and at the end (04:07 PT), 22 December 2026.
 The other auditor's files were not opened.
 
 ## Verdict: ACCEPT WITH FIXES
@@ -12,7 +12,7 @@ The other auditor's files were not opened.
 
 ## 1. Proofs
 
-Every proof was read line by line as if it were new; Sections 4 to 6, 8 and 9 were read twice.
+Every proof was read line by line as if it were new, and all of them a second time after the check of the literature.
 
 | statement | result |
 |---|---|
@@ -43,7 +43,7 @@ Section 1.1 quotes the question verbatim (compared with arXiv:1508.05639, beginn
 
 | no. | place | issue |
 |---|---|---|
-| M1 | abstract, (1) | The equivalence needs condition (M3). Without it the statement is false as written (take Φ = 0 or ∞ according to whether g lies below a fixed function). Add "quasi-subadditively". |
+| M1 | abstract, (1) | The equivalence needs condition (M3). Without it the statement is false as written: let Φ(f;g) = 0 if |{g>α}| ≤ ‖f‖₁/α for all α>0, and Φ = ∞ otherwise. This depends only on |f| and monotonically on g, and it holds for all normalized operators by (3.3), but not for the sparse operator of two nested cubes Q′ ⊂ Q (take f = 1_{Q′}). Add "quasi-subadditively". |
 | M2 | Section 1.2 | The cited sparse bounds assume that ω is subadditive; the paper assumes only that ω is nondecreasing. Harmless: a subadditive majorant with comparable Dini integral exists. |
 | M3 | Section 1.3, "One weight" | The A₂ theorem is used for kernels with a Dini modulus; [Hyt12] treats Hölder moduli. Add [Lac17, HRT]; sharpness is [Pet07]. |
 | M4 | after Theorem 5 | "For one operator Theorem 5 is false; see Section 1.4": the example there consists of two measures, not weights. Theorem 6 (b) of the paper gives weights, even σ = w^{-1}. |
@@ -57,9 +57,9 @@ Section 1.1 quotes the question verbatim (compared with arXiv:1508.05639, beginn
 
 ## 4. Citations
 
-*Opened in this audit, claim confirmed:* [LN] (quotation, Definition 2.1, Theorem 3.1, Lemmas 6.3 and 6.6, Section 8, Theorem 13.2 with 3^n families and the constant 14·3^n), [RS] Theorem 1.9 and Section 6, [LSU12] Section 10, [Nie] Theorems 1.2 and A, [FHF] Section 2.3 and Remark 2.3, [HM], [Kak22] Proposition 1.8, [HP13] Theorem 1.3 and (1.5), [Li26] Theorem 1.2, [Ler26], [DiP26], [CLR], [Cen26], [DP26] Theorem 1, [NPTV], [DPTV] Theorem 1.1, [BCMP] (which also quotes the theorem of [NTV99]), [Lac13] Theorem D, [Lac17], [HRT], [Ler16], [Tre15] Theorem 2.1, [Tsu14] (author's version).
+*Opened in this audit, claim confirmed:* [LN] (quotation, Definition 2.1, Theorem 3.1, Lemmas 6.3 and 6.6, Section 8, Theorem 13.2 with 3^n families and the constant 14·3^n), [RS] Theorem 1.9 and Section 6, [LSU12] Section 10, [Nie] Theorems 1.2 and A, [FHF] Section 2.3 and Remark 2.3, [HM], [Kak22] Proposition 1.8, [HP13] Theorem 1.3 and (1.5), [Li26] Theorem 1.2, [Ler26], [DiP26], [CLR], [Cen26], [DP26] Theorem 1, [NPTV], [DPTV] Theorem 1.1, [BCMP] (which also quotes the theorem of [NTV99]), [Lac13] Theorem D, [Lac17], [HRT], [Ler16] Theorem 3.1, [LSU09] Theorem 1.11, [Tre15] Theorem 2.1, [Tsu14] (author's version).
 
-*Not opened:* [Fuj78] (not accessible; the inequality with 2Q is confirmed by [Tsu14]), [Rut16] (abstract only; M5 and M6 use only what the abstract says), the journal version of [Tsu14] (the number 2.7 is taken from the publisher's text as shown by a search engine, and agrees with a count of the numbered items). For [BB18], [Ler13b], [DJ84], [FS72], [Saw82], [LSU09], [Hyt12], [Ler13a], [Pet07] I rely on later papers and on general knowledge.
+*Not opened:* [Fuj78] (not accessible; the inequality with 2Q is confirmed by [Tsu14]), [Rut16] (abstract only; M5 and M6 use only what the abstract says), the journal version of [Tsu14] (the number 2.7 is taken from the publisher's text as shown by a search engine, and agrees with a count of the numbered items). For [BB18], [Ler13b], [DJ84], [FS72], [Saw82], [Hyt12], [Ler13a], [Pet07] I rely on later papers and on general knowledge.
 
 *Bibliographic data* of all journal references were compared with Crossref and zbMATH; only the entries in M11 had to be changed.
 
@@ -74,11 +74,16 @@ Author line and pdfauthor as required, disclosure sentence exactly once, no name
 ## 7. Own numerical checks (evidence only)
 
 - `hilbert_norm.py`: weight of Theorem 6 (b), N = 1,…,5. [w]/N² between 15 and 23, the discretised norm of H divided by N between 12 and 17 and decreasing in N, ‖𝒜_𝒮(σ1)‖²/(N³σ([0,1))) between 5.2 and 3.3 (the paper proves ≥ 1).
-- `lambda_growth.py`: exact Carleson constants for the family in Section 8 below, and brute-force check of the side ratios and numbers of children for n = 1.
+- `lambda_growth.py`: exact Carleson constants for the family in `optional_lambda.diff`, and brute-force check of the side ratios and numbers of children for n = 1.
+- `lp_lemmas.py`: random tests of the two elementary inequalities in `optional_exponents.diff` and of the A_p constant of its weight.
 
 ## 8. Optional statements (not part of the fixes; they need a second check before use)
 
-**`optional_lambda.diff`** (Section 10, item 4; independent of `fixes.diff`, applies before or after it, compiled without warnings). The exponent C(Λ)δr in Theorem 3 (c) must grow linearly in Λ, as in the paper's upper bound: for all k ≥ 1, r ≥ 4 there is a (4/3)(k+1)-Carleson family with (i) for r+3 and (ii) for n(r+3), and weights with ‖T‖ ≤ 1 for all T ∈ 𝒦_δ and ‖𝒜_𝒮‖ ≥ c(n,δ)2^{δkr}. In the same way C(n,Λ) ≥ c_nΛ in Theorem 3 (a). The proof (one paragraph in the diff) adds k−1 intermediate cubes above every marked cube of 𝒮_{N,kr}. The exact rate stays open.
+Both diffs are to be applied after `fixes.diff`, in any order; all combinations were compiled without warnings. Their proofs were checked only by me.
+
+**`optional_exponents.diff`** answers one half of open item 2 in Section 10. New Section 8.4 with Theorem 7: *Theorems 4 and 5 hold for all 1 < p < ∞.* That is, ‖M(fσ)‖_{L^p(w)} ≤ C sup_{𝒦₀}‖T‖_{p;σ→w}‖f‖_{L^p(σ)}; if a ≤ ⟨σ⟩_Q^{p−1}⟨w⟩_Q ≤ A on a Λ-Carleson family 𝒮, then ‖𝒜_𝒮‖_{p;σ→w} ≤ CΛ(1+log₂(A/a)) times the supremum over the martingale transforms, or over 𝒦₀; in particular the loss on L^p(w), w ∈ A_p, is at most of order 1+log[w]_{A_p}, and the logarithm is attained for every p. The proof takes two pages: Khintchine's inequality replaces the orthogonality of random signs, an elementary lemma on sums of a_Q1_Q in L^p replaces the square, and the L^p testing theorem of [LSU09, Tre15] is used. What to check first: (8.5) (the exponent 2−p < 1 and the weak type inequality; for p > 2 the roles of σ and w are exchanged) and the admissibility of the weight in (c). The analogue of Theorem 6 for p ≠ 2 stays open.
+
+**`optional_lambda.diff`** (Section 10, item 4). The exponent C(Λ)δr in Theorem 3 (c) must grow linearly in Λ, as in the paper's upper bound: for all k ≥ 1, r ≥ 4 there is a (4/3)(k+1)-Carleson family with (i) for r+3 and (ii) for n(r+3), and weights with ‖T‖ ≤ 1 for all T ∈ 𝒦_δ and ‖𝒜_𝒮‖ ≥ c(n,δ)2^{δkr}. In the same way C(n,Λ) ≥ c_nΛ in Theorem 3 (a). The proof (one paragraph) adds k−1 intermediate cubes above every marked cube of 𝒮_{N,kr}. The exact rate stays open.
 
 ## 9. Files
 
@@ -89,7 +94,10 @@ Author line and pdfauthor as required, disclosure sentence exactly once, no name
 | `hilbert_norm.py` | 9502f93a27c686888b2d1e79a601b131 |
 | `lambda_growth.out` | ef33866202e5ff86deec7d4dca5a77d2 |
 | `lambda_growth.py` | 80f012289ecaa4d744c3e070e5c596c7 |
-| `optional_lambda.diff` | e6c0cab7fd9a14166b43cd0fab92bba2 |
+| `lp_lemmas.out` | 75accf771c1bf8a7482a23060137eb67 |
+| `lp_lemmas.py` | ec883f54044adbbbb0bbfbde6a97866d |
+| `optional_exponents.diff` | b3b2ec4c7c92e5ec850b4c5bede7b264 |
+| `optional_lambda.diff` | 7662f18186fed6d159a7a389bc2436a8 |
 
 ## Appendix: exact replacements in `fixes.diff`
 

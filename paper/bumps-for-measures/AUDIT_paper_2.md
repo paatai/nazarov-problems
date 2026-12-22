@@ -2,102 +2,127 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/bumps-for-measures` (problem N019), draft 1
 
-Final version, 22 December 2026, 03:57 PT (first version 03:55 PT). Audited: `main.tex` md5 `0defab31ca602c30a0960071da03ed80` (unchanged at the end of the audit), `main.pdf` md5 `aa2fa58ca255d966ca89b72a02d7e532`, 18 pages. The other auditor's files were not opened. `main.tex` was not changed.
+Final version, 22 December 2026, 04:09 PT. Audited: `main.tex` md5 `0defab31ca602c30a0960071da03ed80`, `main.pdf` md5 `aa2fa58ca255d966ca89b72a02d7e532`, 18 pages; both files are unchanged at the end of the audit. I did not open the files of the other auditor, and I did not change `main.tex`.
 
 ## Verdict: ACCEPT WITH FIXES
 
-FATAL 0, MAJOR 2, MINOR 10. Every numbered statement is correct as printed, and every proof is complete. This includes Sections 7 and 8, the example of Section 6.3 with densities, the last paragraph of Example 6.1 and Remark 3.2, which only the writer had checked. Both MAJOR findings are about the description of the literature; each is repaired by one or two sentences.
+FATAL 0, MAJOR 2, MINOR 12. Every theorem, proposition, lemma, corollary, remark and example is correct as printed, and every proof is complete. Both MAJOR findings concern the description of the literature. Each is repaired by one or two sentences.
 
-- **MAJOR 1 (abstract, C1).** "The known bump conditions use Orlicz norms of densities, and they make no sense for singular measures" is false. The conditions of Rahm–Spencer and Lerner with ψ(⟨μ⟩_Q) are known bump conditions without densities, and Rahm says that such results "apply to general measures"; the paper itself says so in Section 1.4. Replace "known" by "classical".
-- **MAJOR 2 (Section 1.4, C2).** Missing: J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079 (19 December 2026, unrefereed), Theorem 1.1. For all pairs of Radon measures, common atoms included, the vector of the Riesz transforms is bounded in L² if and only if the two testing conditions on cubes hold. The paragraphs "General measures" and "Doubling measures" describe the state before this preprint ("If μ and ν are doubling, more is known").
+- **MAJOR 1 (abstract; C1).** "The known bump conditions use Orlicz norms of densities, and they make no sense for singular measures" is false. The conditions with ψ(⟨μ⟩_Q) of Rahm–Spencer and Lerner are known bump conditions and use no densities, and Rahm says that his results "apply to general measures". The paper says this itself in Section 1.4. Replace "known" by "classical".
+- **MAJOR 2 (Section 1.4; C2a–C2d).** Missing: J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079 (19 December 2026, unrefereed). By its Theorem 1.1 the vector of the Riesz transforms is bounded from L²(μ) to L²(ν) if and only if the two testing conditions on cubes hold, for all pairs of Radon measures, also with common atoms. The paragraphs "General measures" and "Doubling measures" and the remark on common atoms describe the state before this preprint.
 
-`code_audit2/fixes.diff` (md5 `b293c682196e2ffb342be2cb94cc866a`, use `patch -p1`) contains all fixes. It was applied to the frozen file and compiled three times: no errors, no warnings, no undefined references, no overfull or underfull boxes, 18 pages.
+`code_audit2/fixes.diff` (md5 `b293c682196e2ffb342be2cb94cc866a`, `patch -p1`) contains all fixes (20 replacements). Tested on a copy of the audited file, three runs: no errors, no warnings, no undefined references, no overfull or underfull boxes, 18 pages. No fix changes a statement or a proof.
 
 ## 1. Does the paper answer the question of the source?
 
-Yes, in the sense of the restatement on the sheet N019. I compared the quotation with p. 22 of arXiv:1202.2406; it is exact. The source asks "how one can bump general measures?" and does not say what a bump is; the paper states this. Condition (1.8) is defined for all pairs of locally finite measures, implies the A₂ condition, gives the boundedness of T_μ for every Calderón–Zygmund operator T (smooth truncations, uniformly, as in the source), and is satisfied by all densities that satisfy the Orlicz condition (1.2). The sheet asks for a condition that "reduces to" an Orlicz bump for densities; the paper correctly claims only that (1.8) *contains* (1.2). Condition (1.4) has the first three properties and is simpler, but does not contain (1.2) (Example 6.1). The paper claims nothing beyond its theorems, except for the wording in W7.
+Yes, in the sense of the restatement on the sheet N019. The quotation agrees word for word with p. 22 of arXiv:1202.2406 (Section 5.2). The source asks "how one can bump general measures?" and fixes no notion of bump; the paper says so. Condition (1.8) of the paper is defined for all pairs of locally finite measures, implies the A₂ condition, and gives the boundedness of T_μ for every Calderón–Zygmund operator T, in the sense of the source (smooth truncations, uniformly). It holds for all densities with the Orlicz condition (1.2). The sheet asks for a condition that "reduces to" an Orlicz bump for densities. The paper claims less, and correctly: (1.8) *contains* (1.2). Condition (1.4) has the first three properties and is simpler, but does not contain (1.2) (Example 6.1).
+
+The claims agree with the sheet. Sections 7 and 8 go beyond it. Proposition 7.1(b) also answers a second question of the source for bumps by averages; the paper does not say so (C3).
 
 ## 2. Proofs
 
-I read all proofs line by line and derived every estimate again. "Correct" means: statement correct as printed, all hypotheses there, proof complete.
+I read all proofs line by line, twice, and checked every estimate. "Correct" means: the statement is correct as printed and the proof is complete.
+
+**Statements that had not been checked twice before.** According to `STATUS.md` these are (1.5), Lemma 2.2, Lemma 2.5 for p ≠ 2, Remark 3.2, Theorem 1.4(a) for all ν with ν({0}) = 0, Section 6.3, Examples 6.1 and 6.3, Remark 6.4, all of Section 7 and all of Section 8. **For each of them: proof complete and correct.** For Remark 7.4 this holds under the assumption that the theorem of Pavlov, which it quotes, is true.
 
 | Statement | Result, and what I checked in particular |
 |---|---|
-| (1.5), equivalence with (1.4) | correct; all four sign cases of \|log a\|+\|log b\| ≤ \|log ab\| + 2 log⁺max |
-| Lemma 2.1 | correct; the shifted lattice is nested, and distance ≥ 2^(−k)/3 ≥ h |
-| Lemmas 2.2, 2.3 | correct; a point of U lies in m cubes strictly inside Q (m−1 between, and the cube itself) |
-| (2.2), Lemma 2.4 | correct |
-| Lemma 2.5 (testing, 1 < p < ∞) | correct; every stopping cube has one parent, the sets E′_R are disjoint, h_R is constant on the children, Σ‖g_R‖^p′ ≤ 1+2(p′)^p |
-| Lemma 3.1 | correct; kernel bound with 2^(n+3)‖χ′‖C_K t, uniform continuity, comparison of K_δ with the kernel of φ_δ∗T(φ_δ∗·), Schur's test |
-| Theorem 1.3 (Section 3) | correct; duality step, regularization with the grid, Q ⊂ Q^♯ ⊂ R_Q in both cases, constants 18ⁿ/η, three generations for the small cubes, Lemma 2.2. The constant does not depend on p |
-| Remark 3.2 | correct. For Theorem 1.3 of Rahm with order 0 and arbitrary measures I checked the claim independently, by the method of Proposition 7.3. His Theorem 1.2 is void for singular measures (W8) |
-| Theorem 1.1(a) (Section 4) | correct; at most 2.9X_m+2 ≤ 5X_m values of i, 80 = 2·2·20, 2^(1/(1+ε)) ≤ 2 |
-| Lemmas 5.1, 5.2, 5.3 | correct; no doubling condition is used |
-| Theorem 1.2 | correct |
-| Theorem 1.4(a)–(d), Theorem 1.1(b) | correct; also for all ν with ν({0}) = 0. In (b) ψ takes each value 1/θ_k exactly n times on the powers of 2 |
-| Section 6.3 (singular measures; densities) | correct; the density of ν is not in L log L, and Φ(t) ≥ ct log t |
+| (1.5) and its equivalence with (1.4) | correct; all sign cases of \|log a\| + \|log b\| ≤ \|log ab\| + 2 log⁺max{a,b} |
+| Lemma 2.1 | correct; the shifted intervals are nested; endpoints of the two kinds have distance ≥ 2^(−k)/3 ≥ h |
+| Lemmas 2.2, 2.3, 2.4, (2.1), (2.2) | correct; in 2.2 a point of U lies in m cubes strictly inside Q (at least m−1 between, and the cube of the class itself) |
+| Lemma 2.5 (all 1 < p < ∞) | correct; a stopping cube has one parent, the sets E′_R are disjoint, h_R is constant on the cubes of ch(R), and ch(R) ⊂ 𝓕₁ gives Σ‖g_R‖^p′ ≤ 1 + 2(p′)^p |
+| Lemma 3.1 | correct; the kernel estimate with 2^(n+3)‖χ′‖_∞C_K t, uniform continuity, comparison of K_δ with the kernel of φ_δ∗T(φ_δ∗·), Schur's test |
+| Theorem 1.3 | correct; the duality step, the regularization, Q ⊂ Q^♯ ⊂ R_Q in both cases, the constant 18ⁿ/η, at most three generations in [3κ, 18κ); the constant does not depend on p |
+| Remark 3.2 | correct; see W8 for the theorem on entropy bumps |
+| Theorem 1.1(a) | correct; at most 2.9X_m + 2 ≤ 5X_m values of i, constants 20, 80, 160 |
+| Lemmas 5.1, 5.2, 5.3, Theorem 1.2 | correct; no doubling condition is used |
+| Theorem 1.4(a)–(d), Theorem 1.1(b) | correct; in (b) each value 1/θ_k is taken at exactly n powers of 2 |
+| Section 6.3 | correct; singular measures (all cases of X and Y) and densities (v is not in L log L; Φ(t) ≥ ct log t) |
 | Examples 6.1–6.3 | correct, also the last paragraph of 6.1 |
 | Remark 6.4 | correct, if "dilation" means the image of the measure under x ↦ tx (W4) |
-| **Proposition 7.3** | correct. i(F) increases strictly along the principal cubes, so Σ_(F∋x) m_(i(F)−j) ≤ 2H_ψ; within a class ⟨μ⟩_Q varies by < 2 and ⟨ν⟩_Q by < 2^p; the estimate of the sum by ρ_i; ν(N_F ≥ q) ≤ 2^(p+1−q)ν(P); the factor 2^(1−j)⟨μ⟩_F ≤ 4⟨μ⟩_P. This proves (6.4) of Lerner's paper, with the constant C(p)H_ψ, for all measures |
-| **Proposition 7.1(a), (b)** | correct. (b): a^(p−1)bψ(a) ≤ M implies b^r a ≤ M^r/ψ(a) because r ≥ 1 and ψ ≥ 1; the three cases for ψ̃; Σ1/ψ̃(2^k) < ∞ |
-| **Proposition 7.2** | correct in both directions |
-| **Remark 7.4** | correct, if the preprint of Pavlov is. I read his Sections 3 and 4: the bump condition is used only through his (23), for cubes of the sparse family, and the second weight only through its masses on these cubes |
-| **Proposition 8.1, Corollary 8.2** | correct; ‖T_S‖ ≤ C(n), kernel bounds by summing over generations, gluing Σ2^(−j)T_(S_j), Fatou's lemma. In the corollary the reference to 8.1 is missing (W5) |
-| Cantor measure (Section 8.1) | correct; Σ over the generations of ω is 9/5 each, so N₂ = ∞ for every choice of the points |
-| Proposition 8.3 | correct; random splitting, 1 + 1 + 4 = 6 |
-| Section 8.3 (1) | correct for the three conditions; the necessary condition needs "without common atoms" (W6) |
+| Proposition 7.3 | correct. i(F) increases strictly along the chain of principal cubes, so Σ_(F∋x) m_(i(F)−j) ≤ 2H_ψ. Inside a class ⟨μ⟩_Q varies by a factor < 2 and ⟨ν⟩_Q by a factor < 2^p. The two cases for N_F and Hölder's inequality with the weights ρ_i. ν(P ∩ {N_F ≥ q}) ≤ 2^(p+1−q)ν(P). 2^(1−j)⟨μ⟩_F ≤ 4⟨μ⟩_P. The sum over j and s converges. This proves the inequality (6.4) that Lerner conjectured, for all measures |
+| Proposition 7.1(a), (b) | correct. In (b): a^(p−1)b ≤ M/ψ(a) gives b^r a ≤ M^r/ψ(a), because r ≥ 1 and ψ ≥ 1; the monotonicity of ψ̃, the convergence of Σ1/ψ̃(2^k), and the four cases for b^r a ψ̃(b) ≤ M^r |
+| Proposition 7.2 | correct in both directions |
+| Remark 7.4 | correct, given Theorem 1.2 of Pavlov (unrefereed). In his proof the bump condition enters only through (23), for cubes of the sparse family, and the second weight only through its masses on these cubes |
+| Proposition 8.1 | correct; C_(T_S) ≤ C(n) (L² bound with the maximal operator, kernel bounds by summation over the generations), gluing with Σ2^(−j)T_(S_j), Fatou's lemma; the diagonal has measure 0 because there are no common atoms |
+| Corollary 8.2 | correct; the proof does not mention that it uses Proposition 8.1 (W5) |
+| Cantor measure (Section 8.1) | correct; σ(I) = (9/5)(2/9)^k, the product of the averages is 9/5, every generation contributes 9/5, so N₂ = ∞ for every choice of the points z_I |
+| Proposition 8.3 and the sentence after it | correct; 1 + 1 + 4 = 6 |
+| Section 8.3 (1) | correct; the last claim needs "without common atoms" (W6) |
 
-Numerical sanity check (evidence only): `check_prop73.py`, `check_prop73.txt`. On random finite trees with extremal ν the quotient of the two sides of (7.3), without C(p), stays below 0.16 for p ≤ 2, below 0.5 for p = 3 and below 3 for p = 4; 200,000 samples of the inequality for ψ̃ show no violation.
+**The six points of `STATUS.md`, "What a referee should check first".** 1. Proposition 7.1(b): ψ̃ and (7.6) are correct, and I did not find the statement in the literature (Section 5). 2. Proposition 7.3: correct. 3. Proposition 7.2: correct; it can be extended to all p (Section 7). 4. Proposition 8.1: correct. 5. Section 3.3: correct. 6. Section 1.4: two corrections are necessary (C1, C2), and some credits can be more precise (C3, C4, M3, M4, W2, W7, W8).
+
+*Numerical check (evidence only).* `check_prop73.py`, `check_prop73.txt`: random finite trees, ν as large as the condition allows. The quotient of the left side of (7.3) and H_ψM₁μ(R) was at most 0.16 for p = 1.1, 1.5 and 2, 0.41 for p = 3 and 2.8 for p = 4. For ψ̃ there was no violation in 200,000 samples.
 
 ## 3. Findings
 
-Exact old and new texts are in the appendix; the labels are those of the appendix.
+The exact old and new texts are in the appendix, under the labels in brackets.
 
-**MAJOR**: C1 and C2 (C2a–C2d), see above.
+**FATAL:** none. **MAJOR:** C1; C2 (C2a, C2b, C2c, C2d). See above.
 
 **MINOR**
-1. **C3 (credit, Section 7).** The source has a second question, in §5.1: "can one 'bump' only one weight to get the two weight estimate?" Proposition 7.1(b) answers it for bumps by the averages and p = 2 (yes), and the example after it answers it for Orlicz bumps (no). The paper does not say so. I added this, an example with two densities (1 on [0,1)ⁿ and (1+|x|)ⁿ), and the companion paper that has the negative answer for weights.
-2. **C4 (credit, Section 1.4).** Zhou's last section also outlines the case without the doubling condition.
-3. **W1.** "but it is not sufficient": refer to Theorem 1.1(b), which proves it.
-4. **W2.** Wu's theorem shows that the *estimate* fails with the sum Λ_Q(μ)+Λ_Q(ν); say so.
-5. **W3.** All numbers of external theorems are those of the arXiv versions; say it once for all papers.
-6. **W4 (Remark 6.4).** For densities one usually dilates by w(x/t), and then the averages, and so the bumps, are invariant. The remark is right for images of measures; define them.
-7. **W5 (Corollary 8.2).** The converse uses Proposition 8.1; the proof does not mention it.
-8. **W6 (Section 8.3 (1)).** "a pair without common atoms".
-9. **W7 ("What is new").** "the bounds for T_μ and measures with a singular part" is too broad; it is the sufficiency of bumps by the averages.
-10. **W8 (Remark 3.2).** Entropy bumps are infinite for measures with a singular part, so Theorem 1.2 of Rahm says nothing for them.
+1. **C3 (Section 7; C3a–C3c).** The source also asks (Section 5.1): "can one 'bump' only one weight to get the two weight estimate?" For p = 2 and bumps by the averages Proposition 7.1(b) says yes. For Orlicz bumps the answer is no, by the example that follows it. I added this, an example with two densities (1 on [0,1)ⁿ and (1+|x|)ⁿ), and a reference to the companion paper that contains the negative answer for weights.
+2. **C4 (Section 1.4).** Zhou also outlines the case without the doubling condition (his Section 8, and his abstract).
+3. **M3 (Section 1.4; in C2a).** The post on MathOverflow itself points out that the factorization leads to many bump conditions. Say so.
+4. **M4 (Section 8.2; in C2c).** Liaw and Treil also treat common atoms (their Section 3.3). Add the reference.
+5. **W1 (Section 1.1).** "but it is not sufficient" has no reference; Theorem 1.1(b) proves it.
+6. **W2 (Section 1.4).** Wu proves that no estimate with a constant independent of the weights is possible. So what fails with the sum Λ_Q(μ) + Λ_Q(ν) is the *estimate* in Theorem 1.2(a). Say this.
+7. **W3 (W3, W3b, W3c).** The numbers of theorems in other papers are those of the arXiv versions. This is said for two papers only; say it once for all.
+8. **W4 (Remark 6.4; W4a, W4b).** Define the dilation of a measure. For densities one often uses w(x/t), and then the averages do not change.
+9. **W5 (Corollary 8.2).** The converse needs Proposition 8.1; mention it in the proof.
+10. **W6 (Section 8.3 (1)).** Add "without common atoms".
+11. **W7 ("What is new").** "the bounds for T_μ and measures with a singular part" is too broad, because of the T1 theorems. New is the sufficiency of bumps by the averages.
+12. **W8 (Remark 3.2).** Theorem 1.2 of Rahm is about entropy bumps. These are infinite for measures with a singular part, so for them only his Theorem 1.3 says something.
 
-No fix changes a statement or a proof.
+## 4. Citations
 
-## 4. Citations, checked in the originals
+*Opened, and the quoted statements compared with the original* (arXiv versions; Pavlov: the version of 20 December 2026): NRTV (Theorem 1.2, §§5.1, 5.2); Liaw–Treil (Proposition 2.12, Theorems 3.4, 5.1, §3.3); Lerner 2013 (abstract, Theorems 1.1–1.3); Lerner 2016 (Theorem 3.1); Lerner 2022 (Propositions 3.1–3.3, Theorem 4.1, §§5, 6, (6.4)); Rahm–Spencer (Theorem 1.2); Rahm (Section 1, Theorems 1.2, 1.3, Section 2, Conjecture 2.1); Li (Theorem 5.5, Remark 5.7); Cruz-Uribe–Reznikov–Volberg (Conjecture 1); Nazarov–Reznikov–Volberg (condition (5) and the conjecture after it); Lacey 2016 (Theorem D); Treil–Volberg 2016 (abstract, Section 1); Lacey–Spencer (abstract, Section 1); Wu (Theorem 1.5); Zhou (abstract, Section 8); Pavlov (Theorem 1.2 and its proof); Hänninen–Hytönen–Li (Theorem 1.2); Lacey–Sawyer–Uriarte-Tuero (§§1, 10); Lacey–Wick (Theorem 1.4, Proposition 1.8); Alexis–Sawyer–Uriarte-Tuero, version 5 (Theorem 2); Alexis–Luna-Garcia–Sawyer–Uriarte-Tuero, version 6 (§7.3); Kakaroumpas–Treil (Theorem 1.4); Hytönen (abstract); the post on MathOverflow. All quotations and numbers are right. The attributions are right, apart from the findings above. In particular:
+- For densities Theorem 1.1(a) follows from Lerner's Theorem 4.1, as the paper says.
+- (6.4) is his conjecture. He says that Theorem 4.1 proves it for the cubes with average > 1; the paper describes this correctly.
+- Proposition 7.1(a) for sparse operators is Rahm's Conjecture 2.1 with α = 0.
+- The papers of Rahm–Spencer, Lerner and Rahm cite NRTV, but do not mention its question on general measures, as the paper says.
 
-Opened (arXiv versions, and the preprint of Pavlov): NRTV (§§1, 5.1, 5.2), Liaw–Treil (Proposition 2.12, §3.3, Theorems 3.4, 5.1), Lerner 2016 (definitions, Theorem 3.1), Lerner 2022 (complete), Rahm–Spencer (complete), Rahm (complete), Li (Theorem 5.5, Remark 5.7), Cruz-Uribe–Reznikov–Volberg (Conjectures 1, 2), Nazarov–Reznikov–Volberg (§1.2), Lacey 2016 (Theorem D), Treil–Volberg (Section 1), Wu (Theorem 1.5), Zhou (abstract, Sections 1 and 8), Pavlov (complete), Hänninen–Hytönen–Li (Theorem 1.2), Hytönen (abstract), Lacey–Sawyer–Uriarte-Tuero (§1, §10), Lacey–Wick (Theorem 1.4), Alexis–Sawyer–Uriarte-Tuero v5 (Theorem 2), Alexis–Luna-Garcia–Sawyer–Uriarte-Tuero v6 (§7.3), Kakaroumpas–Treil (Theorem 1.4), the MathOverflow post. All quotations, numbers and attributions are right, apart from the findings above. In particular: Theorem 1.1(a) for densities follows from Lerner's Theorem 4.1 (ν₂(t) ≤ C(1+|log t|)^(1+ε)); (6.4) is his conjecture; Rahm's Conjecture 2.1 with order 0 is Proposition 7.1(a) for sparse operators; the pair of densities in Section 6.3 is in Rahm's Section 2; the measures of Lacey, Sawyer and Uriarte-Tuero have the weights (2/9)^k, and the Hilbert transform is bounded for one choice of the points and unbounded for another.
+*Checked by title or abstract only* (they are quoted without a theorem number): Lacey–Sawyer–Shen–Uriarte-Tuero, Lacey 2014, Lacey–Sawyer–Uriarte-Tuero 2009, Nazarov–Treil–Volberg 2010, Treil 2015. *Not opened, bibliographic data only:* Nazarov–Treil–Volberg 1999, Pérez, Zygmund (that Chapter V, §7 treats Riesz products is from memory).
 
-All bibliographic data with a DOI agree with the registries (Crossref, DataCite). Zygmund's book was not opened; Chapter V, §7 of the second edition is the section on Riesz products.
+The data of all references with a DOI agree with Crossref or DataCite. For Lacey–Spencer the registry has no page numbers.
 
 ## 5. Novelty
 
-Searched on 22 December 2026: arXiv (14 queries on bumps, two-weight inequalities and general measures; all postings of November and December 2026 in twelve categories, locally), Crossref, zbMATH, HAL, DataCite (Zenodo and other repositories, 8 queries), the works citing Lerner 2022, Rahm–Spencer and the source, the servers hexagonmath.org and aixiv.online (complete lists), and the catalogue of the author Z. He of World Research State (all titles and all descriptions; the site itself has no search function). I found no bump condition for T_μ with singular measures, no one-sided condition by averages, no exact condition as in Proposition 7.2, and no proof of Lerner's inequality (6.4). Two titles of Z. He on separated bumps concern fractional operators. So "new as far as we know" is justified for the list in "What is new", with the wording of W7. The inequality of Proposition 7.3 was conjectured by Lerner; the paper says so.
+Searches on 22 December 2026:
+- arXiv, 14 queries (bumps, two-weight inequalities, general or singular measures, sparse operators), and all postings of November and December 2026 in a local list; DataCite, 8 queries (Zenodo and other repositories; Zenodo itself was not contacted); HAL, 5; zbMATH, 6; Crossref, 4.
+- The works that cite the source (34), Rahm–Spencer (11), Lerner 2022 (9), Li (38) and Rahm (3), according to a citation index.
+- Lists of the servers hexagonmath.org and aixiv.online.
+- World Research State: its texts by Z. He, by titles and descriptions in our local catalogue. The site has no search function.
+
+I found no bump condition for T_μ that covers singular measures, no one-sided condition by averages as in Proposition 7.1(b), no exact condition as in Proposition 7.2, and no proof of Lerner's inequality (6.4). Nearest: two notes of Z. He of 4 December 2026 on separated bumps for fractional operators, and the T1 theorem of MAJOR 2, which is a characterization by testing and not a bump condition. So "as far as we know, the following is new" is justified, with the wording of W7.
+
+*Note for the coordination of the two papers.* The draft `paper/separated-bumps` proves the inequality of Proposition 7.3 for weights by another method and lists it as new. The present paper cites it. That draft does not cite the present paper; one sentence there would be useful.
 
 ## 6. House style
 
-Author line and pdfauthor are exactly "Curated by Paata Ivanisvili"; PDF creator and producer are empty. The Acknowledgments contain exactly the prescribed sentence, once. No other product, company, model or assistant is named; no e-mail address. No internal jargon. The writing is clear and short. In the draft the last page has a single reference; after the fixes it has five.
+In order. The author line and the PDF author are exactly "Curated by Paata Ivanisvili"; PDF creator and producer are empty. The Acknowledgments consist of the prescribed sentence, which occurs exactly once. No other product, company, model or assistant is named, and there is no e-mail address. No internal jargon. The text is clear and short. In the draft the last page contains a single reference; after the fixes it contains five.
 
-## 7. Optional extension: open point (2) can be answered
+## 7. Optional extension: open point (2) has an answer
 
-`code_audit2/optional_1.diff` (md5 `a1da05a1eccd05b2ed165bd539215721`; applies to the frozen file and also after `fixes.diff`; compiled, no warnings) extends Proposition 7.2 to all exponents. **It needs a second check before it is used.**
+`code_audit2/optional_1.diff` (md5 `a1da05a1eccd05b2ed165bd539215721`) extends Proposition 7.2 to all exponents and deletes open point (2). It applies after `fixes.diff` and also to the audited file; compiled without warnings. **It needs a second check before it is used.**
 
-*Statement.* Let 1 < p < ∞, q = max{1, p−1}, and let θ ≥ 1 be nondecreasing. All T_μ are bounded from L^p(μ) to L^p(ν) for all pairs with sup_Q ⟨μ⟩_Q^(p−1)⟨ν⟩_Q θ(max{⟨μ⟩_Q, ⟨ν⟩_Q}) < ∞ if and only if ∫₁^∞ dt/(t θ(t)^(1/q)) < ∞.
+*Statement.* Let 1 < p < ∞, q = max{1, p−1}, and let θ ≥ 1 be nondecreasing. The following are equivalent: (i) ∫₁^∞ dt/(t θ(t)^(1/q)) < ∞; (ii) for all μ, ν with sup_Q ⟨μ⟩_Q^(p−1)⟨ν⟩_Q θ(max{⟨μ⟩_Q, ⟨ν⟩_Q}) < ∞ all T_μ are bounded from L^p(μ) to L^p(ν).
 
-*Proof (complete text in the diff).* For p > 2 take the power 1/(p−1) = p′−1 of the condition and pass to the adjoint. For p ≤ 2 put ψ = θ on (1,∞) and ψ(t) = min{θ(t^(−s)), t^(−s)} on (0,1], s = (p−1)/2; then a^(p−1)bψ(a) ≤ max{M,1}, and Proposition 7.1(b) applies. Conversely take μ = δ₀ and ν = Σ_k 2^(−knp) θ(2^(kn))^(−1) δ at 2^(−k)e₁: the condition holds with the constant 2, but the first Riesz transform is unbounded. The diff also has a remark: for p < 2 the finiteness of M₂ alone is not sufficient.
+*Idea of the proof (complete in the diff).* If p > 2, the power 1/(p−1) = p′−1 of the condition is the condition for the adjoint, for p′ and θ^(1/(p−1)). Let p ≤ 2. Put ψ = θ on (1,∞) and ψ(t) = min{θ(t^(−s)), t^(−s)} on (0,1], s = (p−1)/2. Then ⟨μ⟩^(p−1)⟨ν⟩ψ(⟨μ⟩) is bounded, and Proposition 7.1(b) applies. If (i) fails, take μ = δ₀ and the sum ν of the point masses 2^(−knp)/θ(2^(kn)) at 2^(−k)e₁: the condition holds with the constant 2, but the first Riesz transform is unbounded.
 
-**Recommendation.** The writer asks whether Proposition 7.2 and the case p = 2 of Proposition 7.1(b) should become the main result. I confirm both statements. They are stronger than Theorem 1.1, and I suggest to state them as a theorem in Section 1.3 and to mention them in the abstract; the sheet N019 could be supplemented in the same way.
+The diff also contains a remark: for p < 2 the finiteness of M₂ alone is not sufficient. So in Proposition 7.1(b) it matters which of the two measures is bumped.
 
-## 8. Limits
+## 8. Recommendation
 
-I did not verify Pavlov's preprint in full; it is used only in Remark 7.4. The theorems of Lerner (2016) and the testing theorems are published; Lemma 2.5 is proved in the paper.
+`STATUS.md` proposes to make Proposition 7.2 and the case p = 2 of Proposition 7.1(b) the main result if both audits confirm Section 7. I confirm it. Both statements are stronger than Theorem 1.1, and I suggest to state them as a theorem in Section 1.3 and in the abstract, and to supplement the sheet N019 in the same way.
 
-## Appendix: exact replacements (every old text occurs once in the frozen `main.tex`)
+## 9. Limits
+
+The proofs of the quoted theorems were not checked. The main results use only one of them: Lerner's sparse domination theorem (2016, published). Pavlov's preprint is used only in Remark 7.4.
+
+## Appendix: exact replacements
+
+Every old text occurs exactly once in the audited `main.tex`.
 
 **C1**
 

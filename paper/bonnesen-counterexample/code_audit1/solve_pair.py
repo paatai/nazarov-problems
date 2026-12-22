@@ -9,7 +9,7 @@ sig = b * (-1 + 12 / 5 - 15 / 11) + (6 / 5 - 30 / 11 + 140 / 93); kap = 0.5 * si
 de = [L]
 while kap / (de[-1] / 2) < 8: de.append(de[-1] / 2)
 r = kap / de[-1]
-while r < 30: r += 8; de.append(rd(kap / r))
+while r < 62: r += 8; de.append(rd(kap / r))
 de = de[::-1]; S = Setup(y0, [y0 + v for v in de], n, nq); K = S.K; print('kappa', kap, ' panels', K, flush=True)
 if len(sys.argv) > 8: B1 = Body(S, [float(v) for v in sys.argv[8:12]]); mu = lam = np.nan
 else: B1, mu, lam = first_body(S, eps, b, False)
@@ -27,15 +27,17 @@ PM = np.zeros((K * n, K * N1))
 for k in range(K):
     PM[k * n:(k + 1) * n, k * N1:(k + 1) * N1] = IL[:, 1:]
     if k: PM[k * n:(k + 1) * n, k * N1 - 1] += IL[:, 0]
-z = (S.mid[:, None] + S.hw[:, None] * lx[None, 1:]).ravel(); z[-1] = 1.0; x = np.minimum(x_of_z(B1, z), 1.0); x[-1] = 1.0; tau1, s1 = section(B1, x, True); nr = norm_row(S) @ PM; print('S(K_1) done', round(time.time() - t0), 's', flush=True)
-dr = np.repeat(np.array(de[1:]), N1); om = np.exp(-kap / dr); rs = 1 / (om * np.minimum(1, dr ** 2 / kap) ** 1.5) / np.maximum(1 - x, 1e-3) ** 0.5        # scaling, constant on the panels
-U = DD(np.zeros(K * N1)); B2 = B1; c = None; tau2, s2 = tau1, s1
-for it in range(9):
-    res = s2 - s1; J = jac(B2, x, tau2, B2) @ PM; A = J * rs[:, None]; A[-1] = nr; A = A * om; rhs = -res.h * rs; rhs[-1] = 1.0 if c is None else c - float((nr * U.h).sum() + (nr * U.l).sum())
-    w = np.linalg.solve(A, rhs) * om
-    if c is None: c = amp / np.max(np.abs(w)); w = w * c; print('  condition number', np.linalg.cond(A), ' kernel: zeta on the panels', [float('%.2g' % np.max(np.abs(v))) for v in w.reshape(K, N1)], flush=True)
+# equations at 2n points of every panel (least squares): square collocation is unstable for this smoothing operator
+cz = -np.cos(np.pi * (np.arange(2 * n) + 0.5) / (2 * n)); z = (S.mid[:, None] + S.hw[:, None] * cz[None, :]).ravel(); x = x_of_z(B1, z); tau1, s1 = section(B1, x, True); nr = norm_row(S) @ PM; print('S(K_1) done', round(time.time() - t0), 's', flush=True)
+scal = lambda d: np.exp(-kap / d) * np.minimum(1, d ** 2 / kap) ** 1.5
+om = np.exp(-kap / np.repeat(np.array(de[1:]), N1)); rs = 1 / np.sqrt(scal(np.repeat(np.array(de[1:]), 2 * n))) / np.maximum(1 - x, 1e-3) ** 0.5        # scaling, constant on the panels; rows only with the square root of the local size, since zeta = 0 below the first panel is an error of relative size 1 there
+U = DD(np.zeros(K * N1)); B2 = B1; c = None; tau2, s2 = tau1, s1; W0 = 100.0
+for it in range(12):
+    res = s2 - s1; J = jac(B2, x, tau2, B2) @ PM; A = np.vstack([J * rs[:, None], W0 * nr[None]]) * om; rhs = np.r_[-res.h * rs, W0 * (1.0 if c is None else c - float((nr * U.h).sum() + (nr * U.l).sum()))]
+    w, _, rk, sv = np.linalg.lstsq(A, rhs, rcond=1e-16); w = w * om
+    if c is None: c = amp / np.max(np.abs(w)); w = w * c; print('  singular values', sv[0], sv[-1], ' kernel: max |J w|', np.max(np.abs(J @ w)), ' zeta on the panels', [float('%.2g' % np.max(np.abs(v))) for v in w.reshape(K, N1)], flush=True)
     U = U + DD(w); zc = coefL(U); B2 = Body(S, B1.h, zc); tau2, s2 = section(B2, x, True); r = np.max(np.abs((s2 - s1).h))
-    print(f'it {it}: max|zeta| {np.max(np.abs(U.h)):.6g}, change {np.max(np.abs(w)):.3g}, max |S_2-S_1| at the nodes {r:.3g}  [{time.time()-t0:.0f} s]', flush=True)
+    print(f'it {it}: max|zeta| {np.max(np.abs(U.h)):.6g}, change {np.max(np.abs(w)):.3g}, max |S_2-S_1| at the {len(x)} points {r:.3g}  [{time.time()-t0:.0f} s]', flush=True)
     np.savez(out, y0=y0, edges=S.e, h=B1.h, zh=zc.h, zl=zc.l, eps=eps, mu=mu, lam=lam, b=b, c=c, n=n, nq=nq)
-    if r < 3e-29 or (it > 3 and r > 0.3 * rp): break
+    if (it == 0 and os.environ.get('ONE')) or r < 3e-29 or not np.isfinite(r) or (it > 3 and r > 0.5 * rp): break
     rp = r

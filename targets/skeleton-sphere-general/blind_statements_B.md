@@ -26,7 +26,7 @@ f(𝒞) is the number of its bounded faces. (Examples: a single point; every pla
 
 **Claim 1.** Let 𝒞 be a plane cactus with empty cycles with N ≥ 2 vertices. There is an MS configuration of N points (all weights 1) whose zero graph is equivalent to 𝒞. It has exactly 1+f(𝒞) local maxima. Moreover 0 ≤ f(𝒞) ≤ (N−1)/2, and every integer in this range occurs for some 𝒞; so for every integer f with 0 ≤ f ≤ (N−1)/2 the set T_N contains a graph with exactly 1+f vertices.
 
-**Claim 2 (points can be replaced by cacti).** Let (a_j,n_j), 1 ≤ j ≤ k, be an MS weighted configuration with M_0 local maxima and zero graph G_0. For every j with n_j ≥ 2 let 𝒞_j be a plane cactus with empty cycles with n_j vertices. Let ε > 0, and let D_j be the disc of radius ε around a_j; ε is so small that these discs are disjoint. Then there is an MS configuration A of N points (all weights 1) such that:
+**Claim 2 (points can be replaced by cacti).** Let (a_j,n_j), 1 ≤ j ≤ k, be an MS weighted configuration with M_0 local maxima and zero graph G_0. For every j with n_j ≥ 2 let 𝒞_j be a plane cactus with empty cycles with n_j vertices. Let ε > 0, and let D_j be the closed disc of radius ε around a_j. Let ε be so small that these discs are disjoint, that they contain no critical point of U, and that every trajectory which meets a circle ∂D_j crosses it there from outside to inside. (This is true for all small ε. So an edge of G_0 meets D_j only if it ends at a_j, and then it enters D_j once for every such end.) Then there is an MS configuration A of N points (all weights 1) such that:
 
 (a) A consists of the points a_j with n_j = 1 and, for every j with n_j ≥ 2, of n_j points in D_j;
 (b) A has exactly M_0 + Σ_{n_j≥2} f(𝒞_j) local maxima;

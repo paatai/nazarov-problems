@@ -1,0 +1,14 @@
+Curated by Paata Ivanisvili
+
+N122, second result (symmetric bodies). Proof complete, re-read as a hostile referee. 04:05 PT, 22 December 2026
+
+Claims (M_n = body of Arman, Bondarenko, Nazarov, Prymak, Radchenko; r_0 = 0.89071...):
+5(a) For every G-invariant body K of constant width 2 in R^n, G = permutations inside blocks of coordinates, the maximal product of consecutive
+     gaps of the ordered coordinates (in each block) is at least that of M_n. Every n, every G.
+5(b) If the number of blocks is o(n/log n), then Vol K >= e^{-o(n)} Vol M_n for all such K. So r_0 is the exact exponential rate in this class.
+5(c) The same for bodies with the symmetries of a regular simplex, with U_n in place of M_n (Question 1.3 of Arman, Bondarenko, Prymak, Radchenko:
+     no for every fixed n >= 4 by unrefereed texts of 2026; yes on the exponential scale).
+Not claimed: minimality of M_n or U_n in a fixed dimension; anything without symmetry.
+
+md5 constructor_A_symmetric.md        b3c0be1e170db1d49ec039e90f866b55
+md5 blind_statements_A_symmetric.md   6a0a03b31769a6e64ba6649408f62775

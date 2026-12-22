@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+Output of pattern_check.py
+conditions on w_1: 20 points of the lattice, max. error 1.0e-11, rank 23 of 23
+loop pattern w = w_0+eta w_1: count for w-0.01J, w+0.01J: 1 2  (rule (ii): +1)
+the same for -w:              count for -w-0.01J, -w+0.01J: 2 1  (rule (iii): -1)
+random perturbations: change +1 in 200 of 200 cases
+maximum, level sets: count below/above: 0 1

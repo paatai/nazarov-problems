@@ -4,7 +4,7 @@ For fixed unimodular s the problem  min ||f||_1  subject to  Re sum conj(s_j) a_
 reweighted least squares; then s := a/|a| and repeat (q decreases). Several starts. Evidence only."""
 import numpy as np, sys, time
 rng = np.random.default_rng(138)
-def quotient(lam, starts=(), its=60, outer=5, over=6):
+def quotient(lam, starts=(), its=25, outer=3, over=5):
     lam = np.asarray(lam, float); lam = lam - np.round((lam[0] + lam[-1]) / 2); N = len(lam); j = np.arange(1, N + 1)
     M = int(over * (lam[-1] - lam[0] + 4)); t = (np.arange(M) + .5) / M - .5; E = np.exp(2j * np.pi * np.outer(t, lam))
     best = (9, None)

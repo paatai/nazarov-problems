@@ -2,22 +2,32 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction d3-C: Hypothesis Sph(p,3) with arbitrary coefficients (N159(b), N160, N219)
 
-Started 01:51 PT, Tuesday 22 December 2026. Early version (skeleton), saved while working.
+Started 01:51 PT, Tuesday 22 December 2026. Level 1 version saved at 03:00 PT; hints opened at 03:01 PT; first complete proof saved at 04:06 PT.
 
-## 0. Verdicts (preliminary)
+## 0. Verdicts
 
 | Claim | Verdict | Where |
 |---|---|---|
-| D3(a): Sph(p,3), 1 ≤ p < 4/3, arbitrary h | NOT RECONSTRUCTED so far (work in progress) | – |
-| D3(b): weak type of the cone multiplier, 1 < p < 4/3 | depends on (a) | – |
-| D3(c): endpoint local smoothing, 4 < q < ∞ | depends on (a) (in the form with the gain 2^{-εℓ}) | – |
-| D3(d): the ranges p < 3/2, q > 3 under (LS)_3, (RS)_3 | depends on the conditional version of (a) | – |
+| (DI)$_p$: $\|\sum c_PF_P\|_p^p\le C_p\sum|c_P|^pr_P^2$ for all finite 1-separated $\mathcal P\subset\mathbb R^3\times[1,\infty)$, all $c_P$, $1<p<4/3$ | VALID, proved (level 2) | Sections 5–10, Theorem 10.1 |
+| D3(a): Sph($p$,3) for $1\le p<4/3$ and arbitrary $h$ | VALID, proved from (DI)$_p$ and A, Section 9 | Section 10 |
+| D3(b): $(1-\lvert\xi\rvert^2/\tau^2)_+^\lambda$ of weak type $(p,p)$ on $\mathbb R^4$, $1<p<4/3$, $\lambda=3(\frac1p-\frac12)-\frac12$ | VALID, from (a) and [HNS2, Corollary 1.3] | Section 10 |
+| D3(c): endpoint local smoothing, $4<q<\infty$, $\sigma=3(\frac12-\frac1q)-\frac12$ | VALID, from Theorem 10.1 (with the gain $u_0^{-\kappa_p}$) and B, Section 12 | Section 10 |
+| D3(d): $p<3/2$, $q>3$ under (LS)$_3$, (RS)$_3$ | VALID as a conditional statement | Section 11 |
+| The $L^2$ bound of A, Lemma 8.1 / B, Proposition 7.2 for arbitrary sets, $d=3$ | FALSE (level 1); replaced by $L^1$ small $+$ $L^2$ | Section 4; Proposition 5.1 |
+
+A = `constructor_A.md`, B = `constructor_B.md`. Both are used as black boxes, as allowed; the places are listed in Section 13.
+
+**The idea in five lines.** The removed part $G_i$ of the constructors' decomposition is not small enough in $L^2$ because spheres which are almost internally tangent add up near the common normal direction. I delete from each sphere $P$ small caps around such directions. The deletion is made in phase space, for whole planks of parameters, along a ladder of distance scales $H_j$ from $X_i$ to $L$, and once more for tangencies between different radius scales. After it the $L^2$ norm is controlled by the $L^2$ norms over cubes of side $X_i$ (Section 8) and the scalar products of different radius scales are negligible (Section 9). What is deleted is small in $L^1$, because on average a sphere has near-tangencies in at most the proportion $H^{-1/200}$ of all directions; this is an incidence lemma for the light cone in $\mathbb R^4$, proved by counting quadruples in two ways (Section 6), with a simpler second moment argument for very different radii (Section 7).
 
 ## 1. Reading and disclosures
 
-Read: the common rules file, `blind_statements_d3.md`, `blind_statements_A.md`, `blind_statements_B.md`, `constructor_A.md`, `constructor_B.md`. No other file of the target folder was opened. The git status shown at the start of this session listed names of other files of the folder (among them a `blind_reconstruction_d3_B.md` and a file in `code_blind_d3_B/`); none of them was opened.
+Read: the common rules file, `blind_statements_d3.md`, `blind_statements_A.md`, `blind_statements_B.md`, `constructor_A.md`, `constructor_B.md`, and from 03:01 PT on `blind_hints_d3.md` (level 2). No other file of the target folder was opened. The git status shown at the start of this session listed names of other files of the folder (among them a `blind_reconstruction_d3_B.md` and a file in `code_blind_d3_B/`), and a listing of `/tmp` at 02:10 PT showed names of folders of other work; none of these was opened. The hints say in substance: (1) the $L^2$ estimate is false for arbitrary sets, a part must be given up which is small in $L^1$ with a power gain; (2) on average over $P$ the contacts at distance $\ge H^{1-4\gamma}$ occupy at most the proportion $H^{-c}$ of the directions, to be proved by counting quadruples of partners; (3) the deletion can be made cell by cell in phase space along a ladder $H_{j-1}\approx H_j^{1-\gamma}$. All proofs in Sections 5–11 (statements of the lemmas, planks, cutoffs, exponents, the treatment of different radius scales) were worked out here from these three sentences.
 
-**Levels.** Sections 2–4 are the level 1 result (state of 03:00 PT, saved before any hint was read). `blind_hints_d3.md` was opened at 03:01 PT, Tuesday 22 December 2026; Sections 5 ff. are level 2.
+**Levels.** Sections 2–4 are the level 1 result (state of 03:00 PT, saved before any hint was read; since then only the wording of the proof of Proposition 2.1 (c) and two notations were changed). `blind_hints_d3.md` was opened at 03:01 PT, Tuesday 22 December 2026; Sections 5 ff. are level 2.
+
+---
+
+# Level 1 (state of 03:00 PT)
 
 ## 2. Reductions: everything follows from one discrete inequality
 
@@ -25,7 +35,7 @@ Read: the common rules file, `blind_statements_d3.md`, `blind_statements_A.md`, 
 
 **Proposition 2.1.** (i) If (DI)$_p$ holds for all $1<p<4/3$, then D3(a), (b), (c) hold. (ii) If (DI)$_p$ holds for all $1<p<3/2$, then the three statements of D3(d) hold.
 
-*Proof.* (a) For $p=1$: $\|\psi*\sigma_r\|_1\le Cr^2$. For $1<p<4/3$ the proofs of Lemma 9.1 and Theorem S in `constructor_A.md` (Section 9) use Theorem D only for the 1-separated sets $\{(z+w-n/a_1,n'+\tau)\}$ with arbitrary coefficients; with (DI)$_p$ in place of Theorem D they give Sph(p,3) for arbitrary $h$ (the product structure was used there only because Theorem D needs it for $d=3$). The double integral converges absolutely at every point (Hölder, $p'>2d/(d-1)$; see erratum F2 there). (b) [HNS2, Corollary 1.3] holds for $d\ge2$: if Sph($p_1$,3) holds for some $p_1>1$, then $\rho_\lambda(D)$ maps $L^p(\mathbb R^4)$ to $L^{p,\infty}(\mathbb R^4)$ for $1<p<p_1$, $\lambda=3(\frac1p-\frac12)-\frac12$. Given $p<4/3$ take $p_1\in(p,4/3)$. (c) Lemma 12.1 in `constructor_A.md` holds for $d=3$: its proof interpolates Sph($p_2$,3), $p_2\in(p,4/3)$, with the bound (10.3) there, which holds for $d\ge2$; so for $h(y,r)$ constant on the dyadic cubes of side $2^\ell$, $r\ge2^\ell$, one has the inequality of Sph(p,3) with the gain $2^{-\varepsilon\ell}$. With it, the proof of Theorem 5 in `constructor_B.md` (Section 12; it uses only Lemma 12.1 there, i.e. Proposition 9.1(a), and standard facts) gives (c) for $q=p'$, $4<q<\infty$, $\sigma=3(\frac12-\frac1q)-\frac12$. (ii) is the same with 3/2, 3 in place of 4/3, 4. $\square$
+*Proof.* (a) For $p=1$: $\|\psi*\sigma_r\|_1\le Cr^2$. For $1<p<4/3$ the proofs of Lemma 9.1 and Theorem S in `constructor_A.md` (Section 9) use Theorem D only for the 1-separated sets $\{(z+w-n/a_1,n'+\tau)\}$ with arbitrary coefficients; with (DI)$_p$ in place of Theorem D they give Sph(p,3) for arbitrary $h$ (the product structure was used there only because Theorem D needs it for $d=3$). The double integral converges absolutely at every point (Hölder, $p'>2d/(d-1)$; see erratum F2 there). (b) [HNS2, Corollary 1.3] holds for $d\ge2$: if Sph($p_1$,3) holds for some $p_1>1$, then $\rho_\lambda(D)$ maps $L^p(\mathbb R^4)$ to $L^{p,\infty}(\mathbb R^4)$ for $1<p<p_1$, $\lambda=3(\frac1p-\frac12)-\frac12$. Given $p<4/3$ take $p_1\in(p,4/3)$. (c) Lemma 12.1 in `constructor_A.md` holds for $d=3$: its proof interpolates Sph($p_2$,3), $p_2\in(p,4/3)$, with the bound (10.3) there, which holds for $d\ge2$; so for $h(y,r)$ constant on the dyadic cubes of side $2^\ell$, $r\ge2^\ell$, one has the inequality of Sph(p,3) with the gain $2^{-\varepsilon\ell}$. With it, the proof of Theorem 5 in `constructor_B.md` (Section 12; it uses only Lemma 12.1 there, i.e. Proposition 9.1(a), and standard facts) gives (c) for $q=p'$, $4<q<\infty$, $\sigma=3(\frac12-\frac1q)-\frac12$. (In (10.3) of A the function $\psi$ has compact support; this suffices, because a multiplier $\chi^\sharp\in C_c^\infty(\mathbb R^3\setminus0)$ can be written as $(\chi^\sharp/\hat\psi)\hat\psi$ with such a radial $\psi$, $\hat\psi\ne0$ on $\operatorname{supp}\chi^\sharp$. A proof of (c) without this interpolation is given in Section 10.) (ii) is the same with 3/2, 3 in place of 4/3, 4. $\square$
 
 So D3 is equivalent, as far as these methods go, to (DI)$_p$ for arbitrary separated sets in $\mathbb R^3\times[1,\infty)$. For product sets with product coefficients (DI)$_p$ is Theorem D(II) of `constructor_A.md`.
 
@@ -43,14 +53,14 @@ The following shows more than the remark in Section 12.4 of A (which concerns th
 (a) every ball of radius $H\in[1,L]$ contains at most $1+2H/s$ of the $P_k$; so $\mathcal S=\{P_k\}\subset\mathbb R^3\times[L,2L)$ has density $u=1$;
 (b) for every $\theta\in\Theta_D$, every $H\ge H_0$ (the $H_0\ge100$ of the construction) and every ball $\mathcal B$ of radius $H$ in the coordinates $L_{D,\theta}$, the measure $\nu_\theta$ of the first step of Proposition 5.1 of B (scale $D_1=D$, $Z_0=1$, $a_P=1$) satisfies $\nu_\theta(\mathcal B)\le EH$. Hence no index is dense, the first mask is $m_1=0$, and the first removed part is the whole sum $\sum_kF_{P_k}$;
 (c) $\|\sum_{k=1}^NF_{P_k}\|_2^2\ge cL^2N\big(1+D^{-2}\log N\big)$.
-So if $D=D_1=U^{M}$ and $\log N\ge C_0U^{2M+\delta}E$, then $\|G_1\|_2^2>U^\delta EM$ for this set ($M\le CNL^2$), for every constant in the $L^2$ bound that depends on $\delta$ only.
+So if $D=D_1=U^{m_0}$ and $\log N\ge C_0U^{2m_0+\delta}E$, then $\|G_1\|_2^2>U^\delta EM$ for this set ($M\le CNL^2$), for every constant in the $L^2$ bound that depends on $\delta$ only.
 
 *Proof.* Put $w_k=\sum_{j\le k}\xi_j$, $\xi_j$ independent and uniform on the circle $\{|\xi|=\sigma\sqrt s\}$ in $\theta_0^\perp$. (a), (b) hold for every realization; (c) will hold on average.
 (a) $|P_k-P_j|\ge|k-j|s$.
 (b) Let $V=(k-j)s>0$, $\delta=w_k-w_j$; $|\delta|\le\sigma V/\sqrt s\le V/8$ if $C'$ is large. With $g=\langle\theta_0,\theta\rangle$ the components of $L_{D,\theta}(P_k-P_j)$ are $b=V(1+g)+\langle\delta,\theta\rangle$, $a=(Vg+\langle\delta,\theta\rangle)/D^2$. If $g\ge-\frac12$ then $b\ge V/4$; if $g<-\frac12$ then $|a|\ge V/(4D^2)$. So $|L_{D,\theta}(P_k-P_j)|\ge V/(4D^2)$ always, and a ball of radius $H$ contains at most $1+8HD^2/s$ of the points $L_{D,\theta}P_k$. Each unit cube contains at most one $P_k$, so the masses are $\alpha_{\mathcal C,n}\le C(1+|n|)^{-9}$, and $\nu_\theta(\mathcal B)\le\sum_{j\ge0}C(2^jH)^{-8}\#\{k:|L_{D,\theta}P_k-x|\le2^{j+2}H\}+C\#\{k:|L_{D,\theta}P_k-x|\le2H\}\le C(1+HD^2/s)\le CH/C'+C\le EH$ for $H\ge H_0$, if $C'$ and $H_0$ are large.
 (c) For $P=P_j$, $P'=P_k$, $j<k$, the isometry (2.3)–(2.4) of A and Archimedes' theorem give, with $k_\chi(v)=\int|\chi(\rho)|^2e(\rho v)d\rho$ and $\mathcal K(v)=\int_{-\infty}^vk_\chi$,
 $$\langle F_{P_j},F_{P_k}\rangle=r_jr_k\int_{S^2}k_\chi(V+\langle\Delta y,\omega\rangle)d\omega=\frac{2\pi r_jr_k}{|\Delta y|}\big[\mathcal K(V+|\Delta y|)-\mathcal K(V-|\Delta y|)\big].$$
-Here $\Delta y=Vs_*\theta_0+\delta$ with $s_*=1$, $|\Delta y|=V+\mathsf h$, $\mathsf h=|\delta|^2/(V+|\Delta y|)$. As $\int k_\chi=|\chi(0)|^2=0$ and $\mathrm{Re}\,k_\chi$ is even, $\mathcal K(V+|\Delta y|)=O(V^{-10})$ and $\mathrm{Re}\,\mathcal K(-\mathsf h)=-J(\mathsf h)$, $J(\mathsf h)=\int_0^{\mathsf h}\mathrm{Re}\,k_\chi=\int|\chi(\rho)|^2\frac{\sin(2\pi\rho\mathsf h)}{2\pi\rho}d\rho$. So
+Here $\Delta y=V\theta_0+\delta$, $|\Delta y|=V+\mathsf h$, $\mathsf h=|\delta|^2/(V+|\Delta y|)$. As $\int k_\chi=|\chi(0)|^2=0$ and $\mathrm{Re}\,k_\chi$ is even, $\mathcal K(V+|\Delta y|)=O(V^{-10})$ and $\mathrm{Re}\,\mathcal K(-\mathsf h)=-J(\mathsf h)$, $J(\mathsf h)=\int_0^{\mathsf h}\mathrm{Re}\,k_\chi=\int|\chi(\rho)|^2\frac{\sin(2\pi\rho\mathsf h)}{2\pi\rho}d\rho$. So
 $$\mathrm{Re}\langle F_{P_j},F_{P_k}\rangle=\frac{2\pi r_jr_k}{|\Delta y|}\big(J(\mathsf h)+O(V^{-10})\big).$$
 $J$ is bounded and Lipschitz, and $J(v)\ge c_1v$ for $0\le v\le v_1$ (supp χ ⊂ (c₀,C₀)). With $m=k-j$, $\mathsf h=\frac{\sigma^2}2X_m(1+O(\sigma^2/s))$, $X_m=|\sum_{i\le m}\xi_i/|\xi_i||^2/m$, $\mathbf EX_m=1$ and $\mathbf P(X_m>t)\le4e^{-t/4}$ for all $m\ge1$. Hence $\mathbf EJ(\mathsf h)\ge\frac{c_1\sigma^2}4-C e^{-c/\sigma^2}\ge c_2>0$ for all $m\ge1$, if $\sigma$ is a small absolute constant. Therefore
 $$\mathbf E\Big\|\sum_kF_{P_k}\Big\|_2^2\ge\sum_k\|F_{P_k}\|_2^2+2\sum_{j<k}\frac{2\pi r_jr_k}{|\Delta y|}\big(c_2-O((k-j)^{-10}s^{-10})\big)\ge cL^2N+c'L^2\sum_{j<k}\frac1{(k-j)s}\ge cL^2N\Big(1+\frac{\log N}{C'D^2}\Big),$$
@@ -68,7 +78,7 @@ where $\|F_P\|_2^2=4\pi r^2\int|\chi|^2$. Choose a realization which is at least
 
 ## 5. Set-up, exponents, packets
 
-**5.1 What has to be proved.** Notation of `constructor_A.md` (quoted as A) with $d=3$, $s=1$, $q=4$, $p_*=4/3$, $\kappa=1/2$; $e(x)=e^{2\pi ix}$, $S=S^2$, $\pi_\omega(P)=r+\langle y,\omega\rangle$ for $P=(y,r)$. Let $\mathcal P\subset\mathbb R^3\times[1,\infty)$ be an arbitrary finite 1-separated set and $\Gamma(P)=|c_P|$. For $j\in\mathbb Z$, $u\in\{1,2,4,\dots\}$ let $S_L=S_{L,j,u}$, $W_L$, $M_L=L^2W_L$, $M=\sum_LM_L$ be as in A, 5.1. These definitions and (5.1)–(5.4) of A do not use any product structure; I use
+**5.1 What has to be proved.** Notation of `constructor_A.md` (quoted as A) with $d=3$, $s=1$, $q=4$, $p_*=4/3$, $\kappa=1/2$; $e(x)=e^{2\pi ix}$, $S=S^2$, $\pi_\omega(P)=r+\langle y,\omega\rangle$ for $P=(y,r)$. Let $\mathcal P\subset\mathbb R^3\times[1,\infty)$ be an arbitrary finite 1-separated set, $\Gamma:\mathcal P\to(0,\infty)$ arbitrary and $|c_P|\le\Gamma(P)$ (for (DI)$_p$: $\Gamma=|c|$). For $j\in\mathbb Z$, $u\in\{1,2,4,\dots\}$ let $S_L=S_{L,j,u}$, $W_L$, $M_L=L^2W_L$, $M=\sum_LM_L$ be as in A, 5.1. These definitions and (5.1)–(5.4) of A do not use any product structure; I use
 
 (5.1) if a ball of radius $R\in[1,L]$ meets $S_L$, it contains at most $2uR$ points of $S_L$; for $R\ge L$: $\#\{(y,r)\in S_L:|y-y_0|\le R\}\le CuL(R/L)^3$; $\#S_L\le W_L$.
 
@@ -318,12 +328,46 @@ Sum over $t\ge L_0\ge U\ge u$ and over $P$: the second sum is $\le C\sum_LL^2\#S
 $$\|G_i^{\rm del}\|_1\le C\sum_{L\ge L_0}L^2\sum_{P\in S_L}\sum_{j=1}^J\delta_j^2\#\{\tau\in\Theta_j:T_\tau(P)\text{ bad for }P\}\le C\bigl(X_i^{-c/2}+L_0^{-\varepsilon_2/8}\bigr)M .$$
 Since $X_i\ge U^B$, $L_0\ge U^{2B}$ and $B\ge10/\varepsilon_1$, this is $\le CU^{-1}M$. $\square$
 
-## 10. (DI)$_p$ for $1<p<4/3$ and D3(a)–(c)
+## 10. The discrete inequality for $1<p<4/3$ and D3(a), (b), (c)
 
-**Theorem 10.1.** (DI)$_p$ holds for every finite 1-separated $\mathcal P\subset\mathbb R^3\times[1,\infty)$, all $c_P\in\mathbb C$ and $1<p<4/3$.
+**Theorem 10.1.** Let $1<p<4/3$. There are $\kappa_p>0$ and $C$, depending on $p,\chi$, with the following property. Let $\mathcal P\subset\mathbb R^3\times[1,\infty)$ be finite and 1-separated, $\Gamma:\mathcal P\to(0,\infty)$, $|c_P|\le\Gamma(P)$, $u_0\ge1$, and suppose that every $P\in E^i_L$ lies in a ball $\mathbf B$ of radius $\in[1,L]$ with $\#(\mathbf B\cap\bigcup_{|i'-i|\le3}E_L^{i'})\ge u_0\operatorname{rad}(\mathbf B)$, where $E_L^i=\{P\in\mathcal P:L\le r_P<2L,\ 2^i\le\Gamma(P)<2^{i+1}\}$. Then
+$$\Bigl\|\sum_{P\in\mathcal P}c_PF_P\Bigr\|_{L^p(\mathbb R^3)}\le Cu_0^{-\kappa_p}\Bigl(\sum_{P\in\mathcal P}\Gamma(P)^pr_P^2\Bigr)^{1/p}.$$
+For $u_0=1$ the condition is void (take $\operatorname{rad}\mathbf B=1$); with $\Gamma=|c|$ on the set where $c_P\neq0$ this is (DI)$_p$ for arbitrary finite 1-separated sets.
 
-*Proof.* I follow A, Section 8, with $d=3$, $\Gamma(P)=|c_P|$ and arbitrary $\mathcal P$. In A, Proposition 8.3, (8.2) is proved with (5.3) of A and Lemma 2.2 of A only; it holds here. For (8.3) let $\lambda\ge\Lambda=(2u)^{1/p_*}$, $U$ the least power of two $\ge\lambda^{p_*}$, $E=\lambda^{2-p_*}$, $\varepsilon=\delta/100$ and $k$ as there; then $2u\le U$ and $1\le E\le U$. Take $B$, $L_0\le U^{C_9}$ and the functions $A_P^{(i)}$ from Proposition 5.1. The part of $G$ with $L<L_0$ is treated as in A (Lemma 3.3 there, for arbitrary 1-separated sets, $d=3$). $\|G_0\|_1\le CU^\varepsilon(m_k+U^{-\kappa})M$ by A, Lemma 8.2; its proof uses A, Proposition 4.1 (a), (c) and Lemma 2.4 and is not affected by the translation of the grid. For $1\le i\le k$, by Chebyshev's inequality, Proposition 5.1 and (8.4) of A ($\lambda^{-2}E=\lambda^{-p_*}$)
-$$|\{|G_i|\ge\tfrac{\lambda}{k+3}\}|\le\frac{C\|G_i^{\rm del}\|_1}{\lambda}+\frac{C\|G_i^\flat\|_2^2}{\lambda^2}\le C\lambda^{-1}U^{-1}M+C\lambda^{-2}U^{3\varepsilon}EM\le CU^{3\varepsilon}\lambda^{-p_*}M,$$
-because $U\ge\lambda^{p_*}$ and $\lambda\ge1$. So A, Proposition 8.3 holds for $d=3$ and arbitrary $\mathcal P$, and the summation in A, 8.3 (which uses only that proposition and (5.4) of A) gives $\|\sum c_PF_P\|_p^p\le C\sum|c_P|^pr_P^2$. $\square$
+*Proof.* I follow A, Section 8, with $d=3$ and arbitrary $\mathcal P$. In A, Proposition 8.3, the estimate (8.2) is proved with (5.3) and Lemma 2.2 of A only; it holds here. For (8.3) let $\lambda\ge\Lambda=(2u)^{1/p_*}$, $U$ the least power of two $\ge\lambda^{p_*}$, $E=\lambda^{2-p_*}$, $\varepsilon$ (a hundredth of the $\delta$ of A, 8.2) and $k$ as there; then $2u\le U$, $1\le E\le U$. Take $B$, $L_0\le U^{C_9}$ and the functions $A_P^{(i)}$ from Proposition 5.1. The part of $G$ with $L<L_0$ is treated as in A (by Lemma 3.3 there, which holds for arbitrary 1-separated sets and $d=3$). Further $\|G_0\|_1\le CU^\varepsilon(m_k+U^{-\kappa})M$ by the proof of A, Lemma 8.2, which uses A, Proposition 4.1 (a), (c) and Lemma 2.4 and is not affected by the translation of the grid. For $1\le i\le k$, by Chebyshev's inequality, Proposition 5.1 and $\lambda^{-2}E=\lambda^{-p_*}$,
+$$\Bigl|\Bigl\{|G_i|\ge\frac{\lambda}{k+3}\Bigr\}\Bigr|\le\frac{C\|G_i^{\rm del}\|_1}{\lambda}+\frac{C\|G_i^\flat\|_2^2}{\lambda^2}\le\frac{CM}{\lambda U}+\frac{CU^{3\varepsilon}EM}{\lambda^2}\le CU^{3\varepsilon}\lambda^{-p_*}M,$$
+because $U\ge\lambda^{p_*}$ and $\lambda\ge1$. So A, Proposition 8.3 holds for $d=3$ and arbitrary $\mathcal P$. The summation in A, 8.3 uses only this proposition and (5.4) of A. It gives, for each $u$, $\|\sum_j2^jG_{j,u}\|_p\le Cu^{1/p_*-(1-\delta)/p}(\sum\Gamma(P)^pr_P^2)^{1/p}$ with a negative exponent $-\kappa_p$ of $u$. By hypothesis $S_{L,j,u}=\emptyset$ for $2u\le u_0$. Sum over the other $u$. $\square$
 
-**Corollary 10.2.** D3(a), (b), (c) hold (Proposition 2.1 (i)).
+**D3(a).** For $p=1$: $\|\psi*\sigma_r\|_1\le Cr^2$. Let $1<p<4/3$. Theorem 10.1 with $u_0=1$ is A, Theorem D for $d=3$ without product structure. In A, Section 9, Theorem D is applied (proof of Lemma 9.1) for fixed $n,w,\tau$ to the 1-separated sets $\{(z+w-n/a_1,n'+\tau)\}$ and to the coefficients $h(z+w,n'+\tau)c^\pm_n(n'+\tau)$; this is the only place where the form of $h$ matters. So Lemma 9.1 and the proof of Theorem S there hold for $d=3$ and arbitrary $h$. (Absolute convergence and general $h$: erratum F2 in A.) $\square$
+
+**D3(b).** Heo–Nazarov–Seeger [HNS2, Corollary 1.3], as quoted in A, 12.2: for $d\ge2$, if Hypothesis Sph($p_1,d$) holds for some $p_1>1$, then for $1<p<p_1$ and $\lambda=d(\frac1p-\frac12)-\frac12$ the multiplier $\rho_\lambda=(1-|\xi|^2/\tau^2)_+^\lambda$ maps $L^p(\mathbb R^{d+1})$ to $L^{p,\infty}(\mathbb R^{d+1})$. Given $p\in(1,4/3)$ take $p_1\in(p,4/3)$ and use (a). (Their $\psi=\psi_\circ*\psi_\circ$ is radial with a zero of high order of $\hat\psi$ at 0, so (a) applies to it.) $\square$
+
+**D3(c).** Let $1<p<4/3$, $q=p'$. The proof of Theorem 5 in `constructor_B.md` (Section 12 there) is valid for $d=3$ as soon as Proposition 9.1 there is known for arbitrary $h$; the latter rests on Corollary 8.3, and this on Theorem 8.2 there. In these three proofs the assumption of product structure for $d=3$ is used only because Theorem 8.2 was available only under it: Corollary 8.3 needs that the set $\{\mathsf b>0\}$ is admissible, Proposition 9.1 that $\mathsf b$ is. So it suffices to have Theorem 8.2 of `constructor_B.md` for $d=3$ and arbitrary $\mathcal P$, $\mathsf b=\Gamma$. This is Theorem 10.1, except that there $F_P$ is replaced by $\check\chi*\sigma_r(\cdot-y)$. By (9.2) of A, for $P=(y,r)$, $r\ge1$,
+$$(\check\chi*\sigma_r)(\cdot-y)=\sum_\pm\sum_{n\in\mathbb Z^3}c_n^\pm(r)F^\pm_{(y-n/a_1,r)},\qquad|c_n^\pm(r)|\le C_N(1+|n|)^{-N},$$
+where $F^-$ is the function $F$ of A for a cutoff $\tilde\chi\in C_c^\infty((0,\infty))$ with $\tilde\chi(|\cdot|)=1$ on $\operatorname{supp}\chi$, and $F^+$ its complex conjugate. For fixed $n$ the points $(y-n/a_1,r)$ form a translate of $\mathcal P$; the coefficients are at most $C_N(1+|n|)^{-N}\Gamma(P)$; and the density condition is invariant under translations in $y$. So Theorem 10.1 for $F^\pm$ and summation over $n$ give it for $\check\chi*\sigma_r$. Hence Theorem 8.2, Corollary 8.3, Proposition 9.1, Lemma 12.1 and Theorem 5 of `constructor_B.md` hold for $d=3$ without structural assumption, for $p_\sharp=4/3$. Theorem 5 is
+$$\Bigl(\int_1^2\|e^{it\sqrt{-\Delta}}f\|_{L^q(\mathbb R^3)}^qdt\Bigr)^{1/q}\le C\|(I-\Delta)^{\alpha/2}f\|_{L^q(\mathbb R^3)},\qquad\alpha=1-\tfrac3q=3\bigl(\tfrac12-\tfrac1q\bigr)-\tfrac12,\quad4<q<\infty.\qquad\square$$
+(This replaces the interpolation used in Proposition 2.1 (c).)
+
+## 11. The conditional range $1<p<3/2$: D3(d)
+
+Assume (LS)$_3$ and (RS)$_3$ of `constructor_B.md` (quoted as B). Now $q=3$, $p_*=q'=3/2$, $\kappa=1/(q-2)=1$; again $(2-p_*)\kappa=p_*-1$.
+
+**Theorem 11.1.** Under (LS)$_3$ and (RS)$_3$, Theorem 10.1 holds for $1<p<3/2$.
+
+*Proof.* The changes are the following.
+
+(1) *One range of radii.* For finite 1-separated $\mathcal Q\subset\mathbb R^3\times[L,2L)$: $\|\sum_{P\in\mathcal Q}a_PF_P\|_{3/2}\le C_\varepsilon L^\varepsilon(L^2\sum|a_P|^{3/2})^{2/3}$. This is B, Proposition 4.2, (S$_{q_c}$), for the smoothing $\check\chi*\sigma_r$. For $F_P$ it is the same proof (Step 6 in B, Section 4): the adjoint of $(a_P)\mapsto\sum a_PF_P$ is $g\mapsto r\,e^{\pm2\pi ir|D|}m(D)g(y)$ with $m(\xi)=|\xi|^{-1}\chi(|\xi|)$, up to conjugations; this is one of the terms treated there.
+
+(2) *The local decomposition.* For each $L\ge L_0$ apply B, Proposition 5.1 with $q=3$ (allowed by B, Proposition 4.2), $\varsigma=\kappa=1$, the profile $\varphi$ ($\hat\varphi=\chi\in C_c^\infty((c_0,C_0))$), a parameter $\varepsilon$ in place of $\delta$, and the integer $B$ of 5.2, to the set $S_L-w$ and the coefficients $a_Pr_P/(2L)$. It gives amplitudes $\mathbf b_i(P,\omega)\in[0,1]$ with $\mathbf b_0=1$, $|\partial_\omega^\alpha\mathbf b_i|\le CD_i^{|\alpha|}$, and numbers $D_i=(UZ_{i-1})^{M}$, $X_i=K_d(UD_i)^B$, $Z_i=K_dD_i^2K_dX_i$. Put
+$$G_P^{(i)}=\frac{a_Pr_P}{2L}\bigl(\mathbf b_{i-1}-\mathbf b_i\bigr)(P,\omega)\varphi(t-\pi_\omega(P))\quad(1\le i\le k),\qquad G_P^{(0)}=\frac{a_Pr_P}{2L}\mathbf b_k(P,\omega)\varphi(t-\pi_\omega(P)).$$
+As in 8.1 a translation in $t$ by $\pi_\omega(w)$ shows that (5.1), (5.2) of B hold with the grids $\mathcal D^w$: with $\mu_k=E^{-\kappa(1-(2/3)^k)}$,
+$$\sum_{Q\in\mathcal D^w_{Z_k}}\Bigl\|\sum_{P\in S_L\cap Q}G_P^{(0)}\Bigr\|_{L^1(S\times\mathbb R)}\le CU^\varepsilon\mu_k\#S_L,\qquad\sum_{Q\in\mathcal D^w_{X_i}}\Bigl\|\sum_{P\in S_L\cap Q}G_P^{(i)}\Bigr\|_{L^2(S\times\mathbb R)}^2\le CU^\varepsilon E\#S_L .$$
+The second inequality is (8.2). The $G^{(i)}_P$, $i\ge1$, are packets at $P$ of order $D_i$ with fixed constants.
+
+(3) *Sections 5–9 apply without change.* They use only: the $G_P^{(i)}$ are packets of order $D_i$; (8.2); (5.1); and (5.2), i.e. $X_i\ge(UD_i)^B$, $2u\le U$. None of the statements there involves $q$. So Proposition 5.1 holds for $G_i=\sum_{L\ge L_0}\sum_{P\in S_L}\mathcal V[2LG_P^{(i)}]$, $1\le i\le k$, with $L_0\le U^{C_9}$, $C_9=C_9(k)$.
+
+(4) *The part $G_0$.* A, Lemma 2.4 applies to $\sum_{P\in S_L\cap Q}G_P^{(0)}$, $Q\in\mathcal D^w_{Z_k}$, because $|\partial_\omega^\alpha\mathbf b_k|\le CD_k^{|\alpha|}$ and $D_k\le Z_k$. As in A, Lemma 8.2, $\|G_0\|_1\le C(U^\varepsilon\mu_k+L_0^{-1/2})M\le CU^{\varepsilon}(\mu_k+U^{-\kappa})M$.
+
+(5) *Conclusion.* The proof of Theorem 10.1 now works word for word with $p_*=3/2$, $E=\lambda^{1/2}$, $\lambda^{-1}E^{-1}=\lambda^{-3/2}=\lambda^{-2}E$; the small radii $L<L_0$ are treated with (1). $\square$
+
+**D3(d).** With Theorem 11.1 in place of Theorem 10.1 the deductions of (a), (b), (c) in Section 10 give: Sph($p$,3) for $1\le p<3/2$; the weak type bound for $1<p<3/2$ ([HNS2, Corollary 1.3] with $p_1\in(p,3/2)$); and local smoothing with $\sigma=1-3/q$ for $q=p'$, $3<q<\infty$ (`constructor_B.md`, Section 12, with $p_\sharp=3/2$; $\alpha=1-3/q>0$). $\square$
