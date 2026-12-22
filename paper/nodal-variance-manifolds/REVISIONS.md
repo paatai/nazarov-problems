@@ -5,11 +5,11 @@ Curated by Paata Ivanisvili
 | Version | `main.tex` | Remark |
 |---|---|---|
 | draft 1 | e56711e62a6feaad9b203b918933a06c | 31 pages (22 December 2026, 06:56 PT); read completely by both paper auditors |
-| **final** | 9dc514f4613ae37faff16b9b33882f60 | 32 pages (22 December 2026, 07:31 PT) |
+| **final** | 9dc514f4613ae37faff16b9b33882f60 | 32 pages (22 December 2026, 07:32 PT) |
 
 ## Changes against draft 1
 
-A1 = `AUDIT_paper_1.md` (F1–F8), A2 = `AUDIT_paper_2.md` (F1–F11). These are all changes. No theorem, no proof step and no constant in a theorem changed; Lemma 2.3 got the hypothesis that its proof uses.
+A1 = `AUDIT_paper_1.md` (F1–F8), A2 = `AUDIT_paper_2.md` (F1–F11). These are all changes. No theorem and no constant in a theorem changed. Three auxiliary points were made precise: the last statement of Lemma 2.3 got the hypothesis that its proof uses, the range of c₃ in (T4) was extended, and the application of Lemma 2.3 in the proof of Proposition 6.4 was explained.
 
 | Place | Change | Source | Text used |
 |---|---|---|---|

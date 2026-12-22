@@ -3259,6 +3259,7 @@ problems:
     locator: Thms 1.15, 1.16
   papers:
   - nodal-count-variance-lower
+  - nodal-variance-manifolds
   target: nodal-variance-general
   progress: full
   result: solved

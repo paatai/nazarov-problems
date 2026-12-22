@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *The variance of the number of nodal components of Gaussian ensembles on closed manifolds*. 32 pages, 40 references, `amsart`. Draft 1 written 22 December 2026, 06:10–06:56 PT (md5 e56711e62a6feaad9b203b918933a06c, 31 pages); final version 07:31 PT. All changes: `REVISIONS.md`.
+- Title: *The variance of the number of nodal components of Gaussian ensembles on closed manifolds*. 32 pages, 40 references, `amsart`. Draft 1 written 22 December 2026, 06:10–06:56 PT (md5 e56711e62a6feaad9b203b918933a06c, 31 pages); final version 07:32 PT. All changes: `REVISIONS.md`.
 - Problem N094 (Nazarov and Sodin 2016, §1.5.2), recorded on 22 December 2026 as solved in the sense of the source. Target `targets/nodal-variance-general` (`AUDIT.md`, part N094).
 - Companion papers, cited and not repeated: `paper/nodal-count-variance-lower` = [IvL] (Lemmas 2.2–2.4 and Theorem 4 are used), `paper/nodal-count-variance-upper` = [IvU] and `paper/nodal-variance` = [IvS] (only for comparison on the sphere S²).
 - The sheet N094 links this paper.
