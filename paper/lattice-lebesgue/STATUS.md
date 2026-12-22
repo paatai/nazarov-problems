@@ -1,3 +1,11 @@
+## Version 3.1 (01:02 PT, 22 December 2026): one conditional result added to the known results; the paper stays FINAL
+
+A. E. Alsalem (arXiv:2612.03970v1, 2 December 2026, unrefereed), Theorem 3.15, states an inverse theorem for Littlewood's problem. If it is correct, L_N(W)/ln N tends to infinity for every bounded W in R^n, n >= 2, that contains a ball; the derivation is written out on the sheet N223. The item "Exponent one" of the known results says so; one reference added.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 3.1".
+Not changed: three sentences on quasi-periodic protrusions (lines 1061, 1064 and 1449 of version 3, named in `catalog/recheck/paper_credit_updates_C.md`, Section 5, item 3), which the later target `quasiperiodic-halos` makes outdated.
+39 pages. `main.tex` md5 `b4b4c3fa6074e8289d5b61509f14d5fe`, `main.pdf` md5 `5d6b467a6a9862eb7fd94cd4b4531d8a`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 3, the text before: `main.tex` md5 `26ea66f456d9e83f76e481d5bd8f2d88`, `main.pdf` md5 `f68877e5445a36eb2890a18cfa0c299e`; its record follows. The paper stays FINAL.
+
 # Status — paper/lattice-lebesgue
 
 ## FINAL (version 3; 2026-12-09 05:26 PT). Version 3, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v3.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v3.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 26ea66f456d9e83f76e481d5bd8f2d88, `main.pdf` md5 f68877e5445a36eb2890a18cfa0c299e, 39 pp. History: Version 3: draft (awaiting two paper audits)

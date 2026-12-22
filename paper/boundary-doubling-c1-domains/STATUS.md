@@ -10,10 +10,10 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` | 9c19e8b1e14a7433a1e3460624b8aea0 |
-| `main.pdf` | 034e687b24cd90a1623b6e62b1b132ec |
+| `main.tex` | 6f7f62bf68118b79cb04641b54b60770 |
+| `main.pdf` | 8fc321b93efa215621317839594289f0 |
 | `targets/lipschitz-cone-nodal-count/constructor_A.md` | a2762fb7e256bba8d4102bc55e63f142 |
-| `targets/boundary-doubling-modulus/constructor_A.md` | e48ab780fdd3fdcc7481fa2e42a1c506 |
+| `targets/boundary-doubling-modulus/constructor_A.md` | abb15fa3b56afed4377c9df06dea3ca3 |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no overfull boxes. Auxiliary files removed.
 

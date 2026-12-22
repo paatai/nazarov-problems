@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+
+READY: targets/boundary-doubling-modulus (complement to N099)
+Time: Tuesday 22 December 2026, 00:59 PT
+Claims: (1) in a C^1 domain the boundary doubling index at p is either bounded or larger than c/omega(128r)-C at all small scales r (the qualitative dichotomy is known, Kriventsov-Li; the rate is new); (2) the index is bounded for moduli with limsup omega(r)log(1/r) small, so the Dini condition is not necessary; (3) no crossing of half-integers when slope times degree is small, uniformly in the degree.
+Status: constructor's proof, read once line by line by a second reader (no error found, minor corrections made); hostile audit and blind reconstruction still to be done.
+constructor_A.md      md5 abb15fa3b56afed4377c9df06dea3ca3
+blind_statements_A.md md5 955023058c3ee03f525045ac5df187a2
+Weakest step: constructor_A.md, section 3, Step 3 (resolvent estimate uniform in the degree).

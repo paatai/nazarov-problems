@@ -79,3 +79,25 @@ Auditor 2 confirmed revision 1; auditor 1 failed it on one phrase (§1.3, l. 139
 - "If $F_0\ne0$ and the real functions" → "If $F_0$ is nonzero and band-limited, the real functions".
 No other change. Clean build, 22 pp.
 
+## Version 2.1 (01:02 PT, 22 December 2026): one item added to the known results (regular spectra); the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N161.
+
+1. Section 1.2 (Known results), new last item of the list. Old: "For instance, no example has its spectrum in $\{0,\pm k_1,\pm k_2,\dots\}+[-W,W]$ when $\inf_j k_{j+1}/k_j>1$.
+\end{enumerate}" New: "For instance, no example has its spectrum in $\{0,\pm k_1,\pm k_2,\dots\}+[-W,W]$ when $\inf_j k_{j+1}/k_j>1$.
+\item \emph{Regular spectra.} Let $\varphi$ be a continuous increasing function on $[0,\infty)$ with $\varphi(0)=0$ and $\sum_n\varphi(n)/n^2<\infty$, and let $Q\subset\R$ be such that for all $N>1$, $t\in\R$ and $1\le\ell\le N$ the set $Q\cap[t-N,t+N]$ is covered by $\varphi(N/\ell)$ intervals of length $\ell$. Jaye and Mitkovski \cite[Theorem~1.6]{JM}, extending a theorem of Bourgain and Dyatlov \cite{BD}, proved that $\|f\|_2\le C\|f\|_{L^2(E_\sigma)}$ for every $f\in L^2(\R)$ with $\spec f\subset Q$, if $E_\sigma$ is the $\sigma$-neighbourhood, $\sigma>0$, of a set $E$ whose measure in every interval of length $1$ is at least $\gamma>0$; here $C$ depends on $\varphi$, $\sigma$ and $\gamma$. Hence, after a dilation, a nonzero $F\in L^2(\R)$ with $\spec F\subset Q$ cannot vanish on intervals of a fixed length at bounded distances from each other.
+\end{enumerate}"
+2. Bibliography, new entry [BD]. Old: "\bibitem[Be]{Be}" New: "\bibitem[BD]{BD}
+J. Bourgain and S. Dyatlov, \emph{Spectral gaps without the pressure condition}, Ann. of Math. (2) \textbf{187} (2018), no.~3, 825--867. \doi{10.4007/annals.2018.187.3.5}
+
+\bibitem[Be]{Be}"
+3. Bibliography, new entry [JM]. Old: "\bibitem[Ka]{Ka}" New: "\bibitem[JM]{JM}
+B. Jaye and M. Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~16, 12148--12179. \doi{10.1093/imrn/rnab075}. (Theorem number of arXiv:1808.02149v4.)
+
+\bibitem[Ka]{Ka}"
+4. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+5. Version line "Version 2.1, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` 9fc41f27f3705028423f866943501732, `main.pdf` 12bf664004504738c28e53d3ccb5a7a2. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

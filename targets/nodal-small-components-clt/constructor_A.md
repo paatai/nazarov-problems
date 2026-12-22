@@ -113,7 +113,7 @@ the sum over all closed nodal curves $\gamma$ of $u$ with $\operatorname{diam}\g
 
 **Lemma 4.2.** (a) For $z\in X$ and an orthonormal frame at $z$, $f(z),\partial_1f(z),\partial_2f(z)$ are independent, centred Gaussian with variances $1,\frac12,\frac12$. (b) Let $a,b\in X$ with $3\le d(a,b)\le\rho+2$, and let $\partial_\perp$ be the derivative orthogonal to the geodesic through $a,b$. The vector $(f(a),f(b),\partial_\perp f(a),\partial_\perp f(b))$ has a density bounded by $C_\rho$ (if $n_0(\rho)$ is large).
 
-*Proof.* (a) $P_n'(1)=\nu^2/2$ gives $K(z,z')=1-\frac{d(z,z')^2}4+O(d^4)$, and $f(z)$ is independent of $\nabla f(z)$ by isotropy. (b) By reflection in the geodesic, $(f(a),f(b))$ and $(\partial_\perp f(a),\partial_\perp f(b))$ are independent. With $s=d(a,b)$ the correlation coefficients of the two pairs are $\kappa(s)=P_n(\cos\frac s\nu)$ and, by the proof of (3.3), $2\nu^{-2}P_n'(\cos\frac s\nu)=\frac{2\lambda_1(s)}{\nu\sin(s/\nu)}$. As $n\to\infty$ they converge to $J_0(s)$ and $2J_1(s)/s$, uniformly on $[3,\rho+2]$ (Lemma 6.2(a) below, or the Mehler–Heine formula). For $s>0$ both limits are of modulus $<1$, since $J_0(s)=\int e^{is\cos\vartheta}\frac{d\vartheta}{2\pi}$ and $2J_1(s)/s=\int e^{is\cos\vartheta}2\sin^2\vartheta\frac{d\vartheta}{2\pi}$. $\square$
+*Proof.* (a) $P_n'(1)=\nu^2/2$ gives $K(z,z')=1-\frac{d(z,z')^2}4+O(d^4)$, and $f(z)$ is independent of $\nabla f(z)$ by isotropy. (b) By reflection in the geodesic, $(f(a),f(b))$ and $(\partial_\perp f(a),\partial_\perp f(b))$ are independent. With $s=d(a,b)$ the correlation coefficients of the two pairs are $\kappa(s)=P_n(\cos\frac s\nu)$ and, by the proof of (3.3), $2\nu^{-2}P_n'(\cos\frac s\nu)=\frac{2\lambda_1(s)}{\nu\sin(s/\nu)}$. As $n\to\infty$ they converge to $J_0(s)$ and $2J_1(s)/s$, uniformly on $[3,\rho+2]$ (by (6.2) below, whose proof uses only Section 3, or by the Mehler–Heine formula). For $s>0$ both limits are of modulus $<1$, since $J_0(s)=\int e^{is\cos\vartheta}\frac{d\vartheta}{2\pi}$ and $2J_1(s)/s=\int e^{is\cos\vartheta}2\sin^2\vartheta\frac{d\vartheta}{2\pi}$. $\square$
 
 **Lemma 4.3 (stability).** Let $v$ be a deterministic solution with $\|v\|_{C^2(B)}\le1$, let $F=f+v$, and let $u'$ be another random solution on the same probability space. Then for every $\varepsilon\in(0,1)$
 $$\mathbb E|\psi_x(F)-\psi_x(u')|\le C_\rho\Big(\mathbb P\big(\|F-u'\|_{C^2(B)}>\varepsilon\big)+\varepsilon^{1/5}\Big).$$
@@ -227,3 +227,63 @@ $$N_\rho(f_n)-\mathbb EN_\rho(f_n)=J_4N+\sum_{q\ge6}J_qN=b^{(n)}h_n+R_n',\qquad\
 $$\operatorname{Var}N_\rho(f_n)=\|J_4N\|^2+\sum_{q\ge6}\|J_qN\|^2=576\,(b^{(n)})^2n^2\log n+O_\rho(n^2).$$
 By Lemmas 6.1, 6.2 and 7.1, $|b^{(n)}-b_\rho|\,\|h_n\|_2\le C_\rho n^{-1/20}\,n\sqrt{\log n}\le C_\rho n$, and $|(b^{(n)})^2-b_\rho^2|\,n^2\log n\le C_\rho n^2$. This proves (b) and (c) for $n\ge n_0(\rho)$; for smaller $n$ all quantities are bounded, since $N_\rho(f_n)\le n^2$ by Courant's theorem.
 (d) Let $b_\rho\ne0$, $\mathsf s=\sqrt{\operatorname{Var}N_\rho(f_n)}$. By (b), $\|(N_\rho-\mathbb EN_\rho)-b_\rho h_n\|_2\le Cn$ and so $|\mathsf s-|b_\rho|\|h_n\|_2|\le Cn$. Since $\|h_n\|_2\ge cn\sqrt{\log n}$, the normalized variable differs from $\operatorname{sgn}(b_\rho)h_n/\|h_n\|_2$ by at most $C/\sqrt{\log n}$ in $L^2$. Now use Lemma 7.1. The correlation with $h_n$ is $\operatorname{sgn}b_\rho+O(1/\sqrt{\log n})$. $\square$
+
+---
+
+## 9. Remarks (not part of the claims)
+
+**9.1. Is $b_\rho\ne0$? [numerical]** Monte Carlo for random spherical harmonics (`code_A/small_components_mc.py`; a component of small diameter is counted as the outer boundary of a nodal domain of the same diameter; 20 grid points per wavelength; outputs `code_A/mc_n20.txt`, `code_A/mc_n40.txt`): regression coefficient of $N_\rho(f_n)$ on $h_n$, with standard error.
+
+| $\rho$ | 5.2 | 5.5 | 6 | 7 | 10 | 16 | 40 | all components |
+|---|---|---|---|---|---|---|---|---|
+| $n=20$, 4000 samples, $\times10^{-4}$ | $-0.29\pm0.08$ | $-2.6\pm0.4$ | $-8.2\pm0.7$ | $-12.3\pm1.0$ | $-12.3\pm1.0$ | $-11.6\pm1.1$ | $-10.8\pm1.1$ | $-10.3\pm1.1$ |
+| $n=40$, 1500 samples, $\times10^{-4}$ | $-0.36\pm0.13$ | $-2.6\pm0.6$ | $-10.4\pm1.3$ | $-16.1\pm1.9$ | $-16.5\pm2.0$ | $-16.1\pm2.0$ | $-15.3\pm2.1$ | $-14.9\pm2.1$ |
+
+At finite $n$ the regression coefficient differs from $b_\rho$ by $O(1/\log n)$, and the values still grow with $n$ in modulus (the heuristic value for all components is about $-3.4\cdot10^{-3}$, from `catalog/recheck/sweep2_C2.md`, L2: $16\kappa^2\approx0.0066=576b^2$). All values are negative. So one should expect $b_\rho<0$ for all $\rho>2j$, that is, variance of order exactly $n^2\log n$. This is not proved here.
+
+**9.2. If $b_\rho=0$ for some $\rho$.** Then $\operatorname{Var}N_\rho(f_n)=O(n^2)$ by Theorem 1(c); the lower bound $cn^2$ of `targets/nodal-variance-lower/constructor_A3.md` (Theorem C there, under review) would give the exact order $n^2$. The limit law would then be different: at the scale $n$ the fourth chaos is dominated by the squares of the quadratic functionals $\int_{\mathbb S^2}(f_n^2-1)Y$ with spherical harmonics $Y$ of *bounded* even degree $\ge2$, which are asymptotically Gaussian, so a limit of the type $\sum\beta_i(Z_i^2-1)+\text{(independent Gaussian)}$ is to be expected. In this heuristic picture a local count cannot have both a variance of exact order $n^2$ and Gaussian fluctuations, unless all $\beta_i$ vanish.
+
+**9.3. All components.** $N(f_n)=\lim_{\rho\to\infty}N_\rho(f_n)$, but the constants above depend on $\rho$: large components are functionals of long range. The theorem shows what one has to expect for $N(f_n)$: variance $576\,b_\infty^2n^2\log n$ with $b_\infty=\lim b_\rho$, if this limit exists and is not $0$, and Gaussian fluctuations. So in the Bogomolny–Schmit prediction the form $\operatorname{Var}N(f_n)\sim bn^2$ should be off by a factor $\log n$, while the Gaussian law should be right. Neither is proved for $N(f_n)$.
+
+**9.4. Other counts.** Proposition 5.1 applies to every bounded (or $L^2$) rotation invariant local statistic that is stable in the sense of Corollary 4.4, for instance to $\sum_\gamma\chi(n\operatorname{diam}\gamma)$ with a bounded Lipschitz function $\chi$ of compact support, to the number of components of bounded diameter with a prescribed number of holes, or to counts restricted by the enclosed area.
+
+## 10. Match with the sheet, literature, novelty
+
+*N088* asks for $\operatorname{Var}N(f_n)\sim bn^2$ and for the asymptotic normality of the number $N(f_n)$ of all nodal components. Theorem 1 answers the analogous questions for the number of components of diameter at most $\rho/n$, for every fixed $\rho$: the variance is $576b_\rho^2n^2\log n+O(n^2)$, and the fluctuations are Gaussian if $b_\rho\ne0$. The original question stays open.
+
+*What is known.* (i) D. Marinucci and I. Wigman (Comm. Math. Phys. 327 (2014) 849–872, arXiv:1209.1841): variance and central limit theorem for $\int H_q(f_n)$, with the order $n^{-2}\log n$ for $q=4$. (ii) The logarithm and the dominance of the fourth chaos for the nodal length (I. Wigman, Comm. Math. Phys. 298 (2010) 787–831; D. Marinucci, M. Rossi, I. Wigman, Ann. Inst. H. Poincaré Probab. Stat. 56 (2020) 374–390) and for the number of critical points (V. Cammarota, I. Wigman, Stochastic Process. Appl. 127 (2017) 3825–3869). (iii) L. Gass, arXiv:2501.07356v3: variance asymptotics and central limit theorems for functionals $\int F(X(v))dv$ of a *finite-dimensional* stationary Gaussian field $X$ (a random wave with finitely many derivatives); no component counts (the full text contains no statement on connected components). (iv) The vanishing of the second chaos for invariant functionals: L. Gass, D. Marinucci, G. Peccati, F. Pistolato, M. Stecconi, arXiv:2512.17076. (v) For component counts: `targets/nodal-variance-lower/constructor_A3.md` (this project, under review), $cn^2\le\operatorname{Var}N_\rho(f_n)\le Cn^2(\log n)^5$; the present note was written after reading it, and Section 4 follows its Sections 3–5 with a different weight. For stationary fields with integrable correlations there are the results of Beliaev, McAuley and Muirhead (Ann. Probab. 52 (2024) 882–922), which do not cover random waves.
+
+*New as far as we can tell:* the exact variance asymptotics and the central limit theorem for a count of nodal components of random spherical harmonics (Theorem 1); the telescoping over the number of modes, which removes the logarithms that come from a truncation at $\log n$ modes; Lemmas 3.2–3.3, the uniform asymptotics for the correlations of modes by the recurrences (3.2). The central limit theorem for $h_n$ and the general picture (fourth chaos, logarithm) are not new. *Searches* (22 December 2026): the full texts of (i) and (iii); the searches recorded in `catalog/recheck/sweep2_C2.md` for N088 (variance and limit theorems for nodal counts, Betti numbers and excursion sets of random waves), 21 December 2026.
+
+## 11. Steps an auditor should attack hardest
+
+1. Lemma 3.2: the recurrences (3.2) and the values (3.3) (checked numerically for $n=9$, error $10^{-13}$), and the induction in Lemma 3.3(b), in particular near the antipode.
+2. Proposition 5.1(b), Step 2: the replacement of $t$ by $\varpi$ for *all* $k,l$, with the error $D^{-3}$, and the count $\frac1{4!}\cdot\frac6{16}\cdot24^2=9$.
+3. The constant $576$: $4\pi\cdot9\cdot\frac{16}\pi$. For $\psi=H_4(f(x))$ it has to agree with the known $\operatorname{Var}\int_XH_4=24\iint P_n^4$.
+4. Lemma 4.3: the probability of event (3) (sharp cut-off of the diameter), and the bijection of the curves.
+5. Lemma 6.2: the coefficient $\frac38$, the vanishing of the $T^2$ term, and the interchange of $T\to0$ with $m\to\infty$.
+6. The use of $\epsilon_K$ in Corollary 4.4: $f_{\le K}$ must be a spherical harmonic of the same degree (it is, on the sphere).
+
+## 12. Proposed text for the sheet N088
+
+```latex
+\begin{quote}
+\textbf{Partial result (components of bounded size).} Let $f_n$ be the random spherical harmonic and, for fixed $\rho>2j$
+($j$ the first zero of $J_0$), let $N_\rho(f_n)$ be the number of nodal components of diameter at most $\rho/n$. Let
+$h_n=n(n+1)\int_{\mathbb S^2}(f_n^4-6f_n^2+3)\,d\sigma$, and let $\nu_\rho(T)$ be the mean number per unit area of the components of
+diameter at most $\rho$ of the zero set of $g(y)+T\cos(y_1+\varphi)$, where $g$ is the random plane wave (covariance $J_0$) and
+$\varphi$ is an independent uniform phase. Then $b_\rho=\frac83\lim_{T\to0}T^{-4}(\nu_\rho(T)-\nu_\rho(0))$ exists,
+\[
+N_\rho(f_n)=\mathbb E N_\rho(f_n)+b_\rho h_n+R_n,\quad \mathbb E R_n^2\le C_\rho n^2,\qquad
+\operatorname{Var}N_\rho(f_n)=576\,b_\rho^2\,n^2\log n+O_\rho(n^2),
+\]
+and if $b_\rho\ne0$, then $N_\rho(f_n)$ is asymptotically normal, with Wasserstein distance $O((\log n)^{-1/2})$.
+Monte Carlo ($n=20,40$) gives $b_\rho<0$ for all tested $\rho$; $b_\rho\neq0$ is not proved.
+\end{quote}
+\noindent So for the components of bounded size the variance is of order $n^2\log n$, not $n^2$ (if $b_\rho\ne0$), and the
+fluctuations are Gaussian. \emph{Mechanism:} the count is an integral of a bounded local functional; conditioned on the modes
+of order at most $K$ at a point, its chaos component of order $q$ has correlations at most $(CK/\sqrt D)^q$ at distance $D/n$,
+and the dependence on higher modes is exponentially small. The chaoses of order $\ge6$ give $O(n^2)$, those of order $2$ and of
+odd order vanish by invariance, and the fourth one is $b_\rho h_n+O(n)$. \emph{Open:} the number of all components, for which
+large components have to be controlled.
+```

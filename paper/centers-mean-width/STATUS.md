@@ -1,3 +1,10 @@
+## Version 1.1 (00:57 PT, 22 December 2026): one credit added (Dutkevich, 1976); the paper stays FINAL
+
+The sharp planar bound for the distance between the centroid and the circumcentre in terms of the circumradius was proved by Yu. G. Dutkevich in 1976 (Theorem 1), before Scott (1989). The introduction, after the quotation from Myroshnychenko, Ryabogin, Tatarko and Yaskin, and item 4 of the open problems now say so. One reference added; the later references are renumbered.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+18 pages. `main.tex` md5 `99afa3cab0278987a15696838fe83eb1`, `main.pdf` md5 `45cade5eb66dfd5b483b0d519b48fdeb`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `9533aa7797033bf5b4ed049f94cb81bc`, `main.pdf` md5 `d36da2c1c73c5c8b0f3c8ac5d0af05c8`; its record follows. The paper stays FINAL.
+
 # Status — paper/centers-mean-width
 
 - Target: centers-mean-width (catalogue P139-Q3; problem N121,

@@ -48,6 +48,7 @@
 
 \title[The planar Barker--Larman problem]{The planar Barker--Larman problem: rigidity near odd discs and rigorous near-counterexamples}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 \subjclass[2020]{Primary 52A10; Secondary 37E10, 52A40, 65G20}
 \keywords{Convex bodies, non-central sections, Barker--Larman problem, Poncelet map, circle homeomorphisms, rotation number, computer-assisted proof, ball arithmetic}
 
@@ -66,7 +67,7 @@ For a convex body $K\subset\R^2$ and $e\in S^1$ let $\ell_K(e)$ be the length of
 
 We do not know the answer to any of these questions even in a small neighborhood of the unit ball.
 \end{quote}
-Here [BL] is the paper \cite{BL01} of Barker and Larman, who posed the question in every dimension, for sections by hyperplanes tangent to a ball contained in the interiors of both bodies (see \cite[\S1]{FRSY26} and \cite[\S1]{HR26}). The problem is open: Fish, Ryabogin, Sun and Yaskin write in October 2026 that it ``remains open even in the plane'' \cite[\S1]{FRSY26}, and Haddad and Ryabogin that ``despite its simple formulation this problem remains open in general'' \cite[\S1]{HR26}.
+Here [BL] is the paper \cite{BL01} of Barker and Larman, who posed the question in every dimension, for sections by hyperplanes tangent to a ball contained in the interiors of both bodies (see \cite[\S1]{FRSY26} and \cite[\S1]{HR26}). When the first version of this paper was written (8~December 2026) the problem was open: Fish, Ryabogin, Sun and Yaskin write in October 2026 that it ``remains open even in the plane'' \cite[\S1]{FRSY26}, and Haddad and Ryabogin that ``despite its simple formulation this problem remains open in general'' \cite[\S1]{HR26}. A preprint of Haddad \cite{Had26b} of 19~December 2026 gives a negative answer in dimension~$4$ (see the last item of Section~\ref{subsec:previous}).
 
 Throughout, $B$ is the closed unit disc, $\cK$ is the set of convex bodies $K\subset\R^2$ with $B\subset\intr K$, and $R_\alpha$ is the rotation by the angle $\alpha$ about the origin. The question asks whether $K\mapsto\ell_K$ is injective on $\cK$.
 
@@ -77,7 +78,7 @@ Throughout, $B$ is the closed unit disc, $\cK$ is the set of convex bodies $K\su
 \item \emph{Variants} \cite[Theorems~2, 4 and~5]{BL01} (see also \cite[\S1]{HR26} and \cite[\S\S1, 6]{FRSY26}). In dimension~$2$ the bodies coincide if the chords agree on all lines at distance between $1-\eps$ and $1$ from the origin; a similar result holds in odd dimensions; for sections by planes of codimension larger than~$1$ the problem has a positive answer.
 \item \emph{Special classes.} Polytopes in $\R^n$ are determined by their non-central sections \cite{Yas11}. In $\R^2$ the answer is positive if the chord condition holds for two discs, neither contained in the other \cite{YZ17}. A polygon is determined by the lengths of its sections by lines supporting a piecewise-analytic hedgehog in its interior \cite{Mat26}.
 \item \emph{Many distances.} Let $K,L\subset\R^n$, $n\ge2$, contain the origin in their interiors, and let $a$ be the radius of the largest disc or ball centred at the origin and contained in $K\cap L$. If $\operatorname{vol}_{n-1}(K\cap\{x\cdot\theta=t\})=\operatorname{vol}_{n-1}(L\cap\{x\cdot\theta=t\})$ for all $\theta\in S^{n-1}$ and all $t$ in an infinite set $T\subset(-a,a)$ with an accumulation point in $(-a,a)$, then $K=L$ \cite[Theorem~6.2]{FRSY26}; this answers a question of Barker and Larman, who had proved it in odd dimensions.
-\item \emph{Higher dimensions.} A symmetric convex body of revolution in $\R^4$ containing $B^4$ whose sections by hyperplanes tangent to $B^4$ have constant area $A$ is a ball, provided an arithmetic condition on $A$ holds \cite{HR26}. Haddad \cite{Had26} constructs approximate counterexamples in $\R^4$ to the version in which one body is a ball: symmetric convex bodies of revolution, far from balls, whose sections by hyperplanes tangent to $B^4$ have nearly constant volume; the convergence of his construction is left open in \cite{Had26}. An unrefereed 2026 preprint claims an exact counterexample in $\R^3$ to the same version. In the plane this version has a positive answer by the first item, so these constructions have no planar analogue.
+\item \emph{Higher dimensions.} A symmetric convex body of revolution in $\R^4$ containing $B^4$ whose sections by hyperplanes tangent to $B^4$ have constant area $A$ is a ball, provided an arithmetic condition on $A$ holds \cite{HR26}. Haddad \cite{Had26} constructs approximate counterexamples in $\R^4$ to the version in which one body is a ball: symmetric convex bodies of revolution, far from balls, whose sections by hyperplanes tangent to $B^4$ have nearly constant volume; the convergence of his construction is left open in \cite{Had26}. In a later unrefereed preprint \cite[Theorem~1.1]{Had26b} he gives, with a computer-assisted proof, an exact counterexample to this version in $\R^4$: a symmetric convex body of revolution that is not a ball and whose sections by hyperplanes tangent to $B^4$ all have the same volume. An unrefereed 2026 preprint claims an exact counterexample in $\R^3$ to the same version. In the plane this version has a positive answer by the first item, so these constructions have no planar analogue.
 \end{itemize}
 We are not aware of previous numerical or validated work on the planar problem.
 
@@ -187,7 +188,7 @@ $u(\theta)+\tan a\,v(\theta)=\sec a\,(\cos a\cos\theta+\sin a\sin\theta,\ \cos a
 Write $S^1=\R/2\pi\Z$. For an orientation-preserving homeomorphism $f$ of $S^1$ with a lift $\hat f:\R\to\R$ we use the following classical facts \cite[Chapter~11]{KH95}.
 \begin{enumerate}
 \item[(R1)] The limit $\lim_{k\to\infty}(\hat f^k(x)-x)/(2\pi k)$ exists and does not depend on $x$; modulo~$1$ it does not depend on the lift, and it defines $\rot(f)\in\R/\Z$. Moreover $\rot(f^k)=k\rot(f)$.
-\item[(R2)] $f$ has a periodic point if and only if $\rot(f)\in\Q/\Z$. If $\rot(f)=p/N$ in lowest terms, then $\Fix(f^N)\ne\emptyset$ and every periodic point of $f$ has least period exactly $N$.
+\item[(R2)] $f$ has a periodic point if\enlargethispage{\baselineskip} and only if $\rot(f)\in\Q/\Z$. If $\rot(f)=p/N$ in lowest terms, then $\Fix(f^N)\ne\emptyset$ and every periodic point of $f$ has least period exactly $N$.
 \item[(R3)] If $\rot(f)\notin\Q/\Z$, then $f$ has exactly one invariant Borel probability measure.
 \end{enumerate}
 
@@ -540,7 +541,7 @@ The following observations are not used anywhere. The defects of Theorem~\ref{th
 \end{enumerate}
 
 \subsection*{Acknowledgment}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begingroup\raggedright
 \begin{thebibliography}{FRSY26}
@@ -549,6 +550,7 @@ This work was done with Grok Bot and Cursor agents.
 \bibitem[FLINT]{FLINT} The FLINT team, \emph{FLINT: Fast Library for Number Theory}, version 3.6.0, \url{https://flintlib.org}; Python bindings python-flint, version 0.9.0.
 \bibitem[FRSY26]{FRSY26} A.~Fish, D.~Ryabogin, W.~R.~Sun and V.~Yaskin, \emph{On determination of convex bodies by their section functions}, preprint, arXiv:2610.10229 (2026).
 \bibitem[Had26]{Had26} J.~Haddad, \emph{An approximate counterexample to the Barker--Larman problem in dimension~$4$}, preprint, arXiv:2609.10257 (2026).
+\bibitem[Had26b]{Had26b} J.~Haddad, \emph{A convex counterexample to the Barker--Larman problem in dimension~$4$}, preprint, arXiv:2612.32525 (2026).
 \bibitem[Ham82]{Ham82} R.~S.~Hamilton, \emph{The inverse function theorem of Nash and Moser}, Bull. Amer. Math. Soc. (N.S.) \textbf{7} (1982), 65--222. DOI 10.1090/S0273-0979-1982-15004-2.
 \bibitem[HR26]{HR26} J.~Haddad and D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, preprint, arXiv:2605.00299 (2026).
 \bibitem[Joh17]{Joh17} F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292. DOI 10.1109/TC.2017.2690633.

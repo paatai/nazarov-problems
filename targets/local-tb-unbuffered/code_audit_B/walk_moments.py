@@ -12,8 +12,9 @@ Section 5.1: at the entrance of a one-sided visit with G = xi/Lam:  side 1: q' =
 All start states are covered: any point of a run (q_0 runs through an interval; by convexity the end points suffice), any j, any |A_0| <= 1,
 and, in 5.1, any number of remaining extra steps.
 """
-import sys
+import warnings
 import numpy as np
+warnings.filterwarnings('ignore')                                        # overflow in v/w for w ~ 0 is harmless (arcsinh(inf) = inf)
 
 # ---------------------------------------------------------------- (1) brute force from the definition, small N
 def brute(N, nu, s, state, g, A, eps=1e-12):
@@ -165,11 +166,11 @@ if __name__ == "__main__":
     print("  control s=2.0, nu=8 (must grow):", {N: float("%.3g" % (Sym(N, 8, 2.0).sup()[0]/2.0**20)) for N in (10, 20, 40, 80, 160)})
     print("  control s=2.1, nu=8 (must grow):", {N: float("%.3g" % (Sym(N, 8, 2.1).sup()[0]/2.0**21)) for N in (10, 20, 40, 80, 160)}, flush=True)
     print("5.1: sup over all start states: (side 1, L^p ; side 2, L^q), normalized by r^p, r^q")
-    for p, q, k1, k2, nu in ((1.1, 2.5, 4, 2, 40), (1.5, 2.0, 2, 6, 40), (1.2, 3.0, 5, 3, 60)):
+    for p, q, k1, k2, nu in ((1.1, 2.5, 4, 2, 40), (1.5, 2.0, 2, 6, 40), (1.2, 3.0, 5, 3, 60)):          # the plateau starts at N > nu+2
         e1, e2 = k1*(1-p)+k2*(2-p)-p/2, k1+k2*(2-q)-q/2
         out = {}
-        for N in (10, 20, 40, 80):
-            a, b = Mixed(N, nu, p, q, k1, k2).sup(); out[N] = (float("%.3g" % (a/2.0**((nu+2)*p))), float("%.3g" % (b/2.0**((nu+2)*q))))
+        for N in (60, 120, 240):
+            a, b = Mixed(N, nu, p, q, k1, k2).sup(); out[N] = (float("%.4g" % (a/2.0**((nu+2)*p))), float("%.4g" % (b/2.0**((nu+2)*q))))
         print(f"  p={p} q={q} k1={k1} k2={k2} nu={nu} exponents (5.1): {e1:.2f}, {e2:.2f}:", out, flush=True)
     for name, k1, k2 in (("only symmetric visits, side 2 must grow", 0, 4), ("only one-sided visits, side 1 must grow", 4, 0)):
         out = {}

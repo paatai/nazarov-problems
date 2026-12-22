@@ -240,3 +240,20 @@ and on the case l = 1 (Voorhoeve's 1/8 via [vdP]); Theorem D's header ("already 
 acknowledgment "This work was done with ..." replaced by "The proofs in this paper were generated using Grok Bot using Grok Build."; new
 references [vdP], [Wa]. Three pdflatex passes: no warnings, no over/underfull boxes, no '??'; 15 pp.; metadata unchanged.
 main.tex md5 dda2da7f64b0e5f6027cceb9a2517049 (784 lines), main.pdf md5 74a3245bdf32edc581c8cff693c456d4.
+
+## Version 1.2 (01:03 PT, 22 December 2026): a statement on matrix integrals that would settle Problem 1 is cited; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N125; `targets/hciz-stable-nonvanishing/NOTE.md` (the same gap, found independently).
+
+1. Section 1.2 (Known results), last paragraph, last sentence. Old: "We found no solution of Problem~1 in the literature, and it remains open." New: "A statement on matrix integrals would settle Problem~1. Novak \cite[Theorem~1.2]{Nov} (preprint) states that for some $\eps>0$ and all $n$ the integral $\Phi_\Lambda(x)$ of Theorem~E below does not vanish if $|\lambda_k|\le1$ and $|x_j|\le\eps n$. By Theorem~E, no $p\in\cE_n$ would then have $n$ zeros in a closed disc of radius $\eps n$; with Tijdeman's bound $3(n-1)+4r$ for $r>\eps n$ this gives (P$'$). The estimates for the proof are given there for Taylor coefficients of order at most $n$; we could not complete the step to orders up to a multiple of $n^2$ \cite[\S4.7]{Nov}. We found no solution of Problem~1 in the literature, and it remains open."
+2. Bibliography (layout only: more lines on page 15). Old: "\bibitem[KY]{KY}" New: "\enlargethispage{4\baselineskip}
+\bibitem[KY]{KY}"
+3. Bibliography, new entry [No]. Old: "\bibitem[RS]{RS}" New: "\bibitem[No]{Nov}
+J.~Novak, \emph{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, preprint, arXiv:2203.10746 (2022).
+
+\bibitem[RS]{RS}"
+4. Version line "Version 1.2, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` 09299c083aba5d1eeb46cd8ead09336a, `main.pdf` ce96a5b9e867836ffdd219b588f21893. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

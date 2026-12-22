@@ -3,10 +3,10 @@ Curated by Paata Ivanisvili
 # N027 (b), second part: the exact leading asymptotics C(Q) = (4/(8−e)+o(1)) Q log Q
 
 **Problem:** N027, source (b) (arXiv:1612.03958, §3.2: "to find the function 𝐁 … and then to find the constant we are interested in: C(Q)").
-**Times (PT):** idea and numerics 21 December 2026, 23:55; both proofs 22 December, 00:35; this version 00:55.
+**Times (PT):** idea and numerics 21 December 2026, 23:55; both proofs 22 December, 00:35; this version 01:05.
 **Relation to the first part:** this file supplements `constructor_A.md` (explicit supersolution of the sharp order, finished and unchanged). From there only Step 8 (from a supersolution to the weak-type bound) and the a priori bound C(Q) = O(Q log Q) are used.
 
-**Status: PROVED.** With θ\* = 4/(8−e) = 0.757329… we prove lim_{Q→∞} C(Q)/(Q log Q) = θ\*, for one-sided and for two-sided level sets and for multipliers ε_J = ±1 as well as |ε_J| ≤ 1. For every θ > θ\* there is an *explicit* supersolution that gives C(Q) ≤ θ Q log Q + C_θ Q for large Q; for θ < θ\* there is none. So the constant in C(Q) ≍ Q log Q, for which only 1/432 ≤ liminf was known, is determined.
+**Status: PROVED.** With θ\* = 4/(8−e) = 0.757329… we prove lim_{Q→∞} C(Q)/(Q log Q) = θ\*, for one-sided and for two-sided level sets and for multipliers ε_J = ±1 as well as |ε_J| ≤ 1. For every θ > θ\* there is an *explicit* supersolution that gives C(Q) ≤ θ Q log Q + C_θ Q for large Q; for θ < θ\* there is none. So the constant in C(Q) ≍ Q log Q is determined; before, only liminf ≥ 1/432 was known from below.
 **Not claimed:** the exact function 𝐁_Q or the exact number C(Q) for a given Q (still open); a rate of convergence; anything about C_θ as θ → θ\*; non-dyadic operators.
 
 ---
@@ -37,7 +37,8 @@ As in `constructor_A.md` let D_Q = {V = (F,f,λ,w,m) ∈ ℝ⁵: m > 0, F ≥ |f
 | Theorem A, lower bound for C_±(Q), C^{(2)}_±(Q) | [proved] §3 and C_± = C (Theorem 2 of `targets/weak-type-multipliers/constructor_A.md`) |
 | Theorem A, upper bound (all four constants), Theorem B | [proved] §4 |
 | one-step inequality for B_1 on 3·10⁷ random and adversarial splittings, four choices of θ (0.77–0.95), Q = 10⁸, 10¹⁴, 10⁶⁰, parameters chosen by the rules (P0)–(P5): no violation; violations appear when θ < θ\* or when a condition is dropped | [numerical], `code_A/asymptotics_checks.py`, `.log` |
-| growth rate in the limit problem on a lattice: 0.4976 without jumps over w = Qm (theory 1/2); with dyadic jumps 0.787, 0.779, 0.775, 0.769, … decreasing (theory 0.7573) | [numerical], `code_A/reduced_lattice.c`, `.log` |
+| growth rate (per unit of the logarithm of the range of |φ|) in the limit problem on a lattice, σ ∈ ℤ/16: without jumps over w = Qm 0.497–0.498 (theory 1/2); with dyadic jumps 0.819, 0.787, 0.779, 0.775, 0.768 for ranges up to 64, 128, 256, 512, 1024, decreasing (theory 0.7573) | [numerical], `code_A/reduced_lattice.c`, `.log` |
+| Lemma 4 as a linear program on grids σ ∈ ℤ/K: smallest feasible θ = 0.7547, 0.7567, 0.7572, 0.7573, 0.7573 for K = 8, 16, 32, 64, 128; without (5): 0.4894, 0.4974, 0.4993, 0.4998, 0.5000 | [numerical], `code_A/limit_problem_lp.py`, `.log` |
 | exact 𝐁_Q and C(Q) for fixed Q | open, not claimed |
 
 **Idea.** Let K = C(Q), let w = Qmσ, and look at the exact function at the scale |φ| ≈ e^{−L}, 1 ≪ L ≪ log Q. Up to small errors it is Qm[σα(ψ)+|φ|(G(σ)+θL+const)] with α ≈ |ψ|: a function that grows like the logarithm of the scale. The number θ is the growth rate: K/Q must pay for log Q scales, so K ≈ θ Q log Q. The function |φ|(G(σ)−θ log|φ|)+σ|ψ| is concave along steps with |dψ| = |dφ| if and only if **e^{(G(σ)+σ)/θ} and e^{(G(σ)−σ)/θ} are concave** in σ ∈ (0,1). A jump over the boundary w = Qm raises m; the most profitable one brings φ to 0 and gives the condition **2N(σ) ≥ N(σ′) for σ′ < σ, N = e^{(G−σ)/θ}**. These three conditions can be satisfied if and only if θ ≥ 4/(8−e). The lower bound makes this precise by averaging the exact function over ψ and over all scales; the upper bound uses the extremal G to write down a supersolution.
@@ -248,14 +249,14 @@ As C(Q), C_±(Q), C^{(2)}_±(Q) ≤ C^{(2)}(Q), the limsup of all four ratios is
 
 ## 6. What this means for the sheet, and what stays open
 
-* Source (b) asks for 𝐁_Q "and then to find the constant we are interested in: C(Q)". Known before: cQ log Q ≤ C(Q) ≤ C′Q log Q, with liminf C(Q)/(Q log Q) ≥ 1/432 (Osękowski 2021, Theorem 1.1, for ±1 multipliers and one-sided level sets). Now the leading term is exact: C(Q) = (4/(8−e)+o(1))Q log Q, and Theorem B gives explicit supersolutions of asymptotically sharp size.
+* Source (b) asks for 𝐁_Q "and then to find the constant we are interested in: C(Q)". Known before: cQ log Q ≤ C(Q) ≤ C′Q log Q, with liminf C(Q)/(Q log Q) ≥ 1/432 (Osękowski 2021, Theorem 1.1, for ±1 multipliers and one-sided level sets). Theorem A gives the exact value of this limit. Now the leading term is exact: C(Q) = (4/(8−e)+o(1))Q log Q, and Theorem B gives explicit supersolutions of asymptotically sharp size.
 * **Open:** 𝐁_Q itself, the Monge–Ampère boundary value problem, and C(Q) for fixed Q.
 * This is a statement about the sharp value asked for in the source; it is not an improvement of a constant in a non-sharp estimate.
 
 ## 7. Literature
 
 **Read:** arXiv:1506.04710v1, arXiv:1612.03958v1, and the published version Anal. PDE 11 (2018), 2089–2109; A. Osękowski, *Explicit counterexamples to the weak Muckenhoupt–Wheeden conjecture*, Math. Z. 298 (2021), 1727–1734 (author's version: Theorem 1.1, "liminf_{c→∞}φ(c)/(c log c) ≥ 1/432"); A. Osękowski, Mathematika 63 (2017), 433–450; P. Ivanisvili, A. Volberg, arXiv:1711.10578; A. K. Lerner, F. Nazarov, S. Ombrosi, *On the sharp upper bound related to the weak Muckenhoupt–Wheeden conjecture*, Anal. PDE 13 (2020) (order of growth only).
-**Searched (21–22 December 2026):** the citation lists of the two sources and of Osękowski 2017, 2021 (see `constructor_A.md`, §5); arXiv abstracts: "martingale transform" & "best constant" (1, unrelated), "A_1" & "weak-type" & "sharp constant" (0), "weighted weak-type" & asymptotic (0), Muckenhoupt & "weak-type" & "optimal constant" (0), "martingale transforms" & "A_1 weights" (1, L² bounds); web (2 queries). All results concern the order Q log Q; no sharp constant and no asymptotic formula was found.
+**Searched (21–22 December 2026):** the citation lists of the two sources and of Osękowski 2017, 2021 (see `constructor_A.md`, §5); arXiv abstracts: "martingale transform" & "best constant" (1, unrelated), "A_1" & "weak-type" & "sharp constant" (0), "weighted weak-type" & asymptotic (0), Muckenhoupt & "weak-type" & "optimal constant" (0), "martingale transforms" & "A_1 weights" (1, L² bounds); web (4 queries). All results concern the order Q log Q; no sharp constant and no asymptotic formula was found.
 **Verdict.** Theorems A and B: NEW AS FAR AS WE CAN TELL.
 **Credit for the method.** Bellman functions with the variable m = inf w and the reduction to a concavity problem: Nazarov–Reznikov–Vasyunin–Volberg. Supersolutions min{w,·} and homogenization: Burkholder's method. New here: the averaging of the exact Bellman function over ψ and over the logarithmic scale, the linearization e^{(G±σ)/θ}, and the resulting supersolution.
 

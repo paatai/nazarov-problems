@@ -2,9 +2,12 @@ Curated by Paata Ivanisvili
 
 # Separated bumps, second part: arbitrary growth functions, entropy bumps, bumps that depend on the averages
 
-Target `separated-bumps` (extension of N020; written 22 December 2026, PT). **Status: new, checked only by its author (the recorder of N020). Not on the sheets. Needs a hostile audit and a blind reconstruction (`blind_statements_A2.md`).**
+Target `separated-bumps` (extension of N020; written 22 December 2026, PT). **Status: checked only by its author (the recorder of N020). Not on the sheets. Needs a hostile audit and a blind reconstruction (`blind_statements_A2.md`).**
 
-What it settles: the two points that the sheet N020 lists as "not settled here". (i) Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg (Adv. Math. 255 (2014)) for *arbitrary* Young functions; also in the form of Lerner (Proc. AMS 150 (2022), (6.3)). (ii) The dependence of the constants on Φ: linear in the integral, and this is optimal. In addition: separated entropy bumps with the first power of the penalty for all 1 < p < ∞ (Zhou, arXiv:2610.35949, Theorem 2.6, has p = 2), and Lerner's conjecture (6.4) on bumps ψ(⟨u⟩_Q).
+> **Credit (added 22 December, 01:00 PT; the first version of this file called all of it new, which was wrong).** M. Pavlov, *Entropy Packing and the Separated Orlicz Bump Conjecture* (Zenodo, version 1.0, public since 20 December 2026, unrefereed, DOI 10.5281/zenodo.25449018) proves the strong type part (a) of Corollary A′ for all Young functions, with a constant that is linear in the integral (his Theorem 1.2), **by the same main idea**: the Shannon entropy of the distribution of ⌊log₂u⌋ with respect to u dx on principal cubes. He has priority for this result and for this idea. This file was written before his preprint was known to its author (saved 00:23 PT, preprint opened 00:52 PT). The two proofs differ in the decomposition: he fixes level, rank and ratio class and restarts the alphabet; here the classes are formed by the size of u_Q^{p−1}v_Q, and the entropy enters only through the Carleson constant of the crossing cubes.
+> **Not in his preprint:** part (b) (weak type; Conjecture 2 of Cruz-Uribe–Reznikov–Volberg), general nondecreasing Φ, the optimality of the constant (Section 4), Theorem B (entropy bumps, first power, p ≠ 2), Theorem C (Lerner's (6.4); it is also Conjecture 2.1 of R. Rahm, Anal. Math. 49 (2023), for p = q). For these parts no earlier proof was found (arXiv, OpenAlex, Zenodo, DataCite, web, 22 December 2026).
+
+What it contains: the two points that the first version of the sheet N020 listed as "not settled here". (i) Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg (Adv. Math. 255 (2014)) for *arbitrary* Young functions; also in the form of Lerner (Proc. AMS 150 (2022), (6.3)). (ii) The dependence of the constants on Φ: linear in the integral, and this is optimal. In addition: separated entropy bumps with the first power of the penalty for all 1 < p < ∞ (Zhou, arXiv:2610.35949, Theorem 2.6, has p = 2), and Lerner's conjecture (6.4) on bumps ψ(⟨u⟩_Q).
 
 ## 0. Statements
 
@@ -132,7 +135,7 @@ For convex Φ (more generally, if Φ(t)/t is comparable with a nondecreasing fun
 
 *Evidence* (`code_A2/`, results in `code_A2/results.txt`; no part of a proof). `check_label_principle.py`: true ‖·‖_{Φ,Q} for staircase functions Φ (Φ(t)/t far from monotone), random trees, worst admissible v; (A), (6) and the partition into classes are asserted. No crossing cubes occur there, because the constants 2^{−7}, 1/32 are generous. `crossing_test.py`: prescribed label sets with (B), (C), κ_Q defined by (A); crossing cubes occur (about 0.3 %), no violation of Lemma 3. Nested crossing cubes are rare in random trees. The order of the bound in Lemma 3 is right: if every crossing cube takes 1/1000 of the mass of its principal cube and one label set out of 1000, then G generations of crossing cubes with total mass ≈ G·u(R) need 1000^G labels.
 
-*Only if both checks of this file are positive*, change on the sheet N020:
+*Only if both checks of this file are positive*, change on the sheet N020 (with the credit to Pavlov given above):
 - in the theorem: "let Φ_1, Φ_2: [0,∞) → [0,∞] be nondecreasing with (I)" (no convexity; ‖·‖_{Φ,Q} by the same formula), and the bound with (1+I_i)K_i after the normalization Φ_i(t) ≥ t for t ≥ 1;
 - under "What remains open": delete (i) and (ii). Text: "Conjectures 1 and 2 of [CURV] are true for all Young functions. The constant is C(n,p,T)·((1+I_1)K_1)^{1/p} + …, and the dependence on I_1, I_2 is optimal."
 - in the remark on earlier proofs: "For general Φ the supermartingale property fails; it is replaced by an entropy estimate."

@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -34,7 +35,9 @@
 \textbf{Source:} A.~Arman, A.~Bondarenko, F.~Nazarov, A.~Prymak, D.~Radchenko, \emph{Small volume bodies of constant
 width}, Int. Math. Res. Not. IMRN \textbf{2025}, no.~4, rnaf020, DOI 10.1093/imrn/rnaf020, arXiv:2405.18501; \S1
 (Introduction), p.~1 of the arXiv version~2 \cite{ABNPR25}.\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
+\textbf{Literature status:} PARTIALLY SOLVED: the case $n=3$, Meissner's conjecture, is solved \cite{Liu26} (preprint; the
+proof was checked independently twice by this project). For every $n\ge4$ the problem is open (see
+Section~\ref{sec:prev}).\\
 \textbf{Our progress:} No progress yet.
 
 \section{Statement}
@@ -57,41 +60,91 @@ For $n\ge3$, determine $m_n(w)$ and the minimizers. For $n=3$ this is Meissner's
 Meissner tetrahedra, of volume
 $\frac{\pi}{12}\bigl(8-3\sqrt3\arccos\frac13\bigr)w^3=0.419860045965\ldots w^3$.
 \end{problem*}
-For $n=2$ the minimizer is the Reuleaux triangle (Blaschke--Lebesgue theorem).
+For $n=2$ the minimizer is the Reuleaux triangle (Blaschke--Lebesgue theorem). A \emph{Meissner tetrahedron} of width one is
+obtained from the intersection of the four unit balls centred at the vertices of a regular tetrahedron of side one: from each
+of the three pairs of opposite edges one edge is rounded and the other one is kept. The three edges that are kept meet at a
+vertex or bound a face. This gives two bodies up to congruence, and they have the same volume.
 
 \section{Previous results}\label{sec:prev}
+\subsection*{The case $n=3$: Meissner's conjecture is true}
+\begin{theorem*}[M.~Liu {\cite[Theorem~1.1]{Liu26}}, preprint of 12~December 2026]
+Every convex body $K\subset\R^3$ of constant width $w>0$ satisfies
+\[
+\mathrm{Vol}(K)\;\ge\;\frac{\pi}{12}\Bigl(8-3\sqrt3\,\arccos\frac13\Bigr)w^3 .
+\]
+Equality holds precisely when $w^{-1}K$ is congruent to one of the two Meissner tetrahedra of width one.
+\end{theorem*}
+\noindent So $m_3(w)$ and all minimizers are known. No regularity or symmetry of $K$ is assumed. In the proof it is shown that
+every minimizer of width one contains four points at pairwise distance one \cite[Theorem~1.2]{Liu26}.
+
+\smallskip
+\noindent\emph{Idea of the proof.} Let $w=1$. By Blaschke's identity the volume is $\frac12A-\frac\pi3$, where $A$ is the
+surface area. So one can minimize $A$.
 \begin{itemize}
-\item \textbf{Lower bounds in $\R^3$.} Chakerian \cite{Cha66}: $\mathrm{Vol}(K)\ge\frac\pi3(3\sqrt6-7)w^3=0.364916\ldots
+\item \emph{Comparison of opposite boundary patches.} Suppose that $K$ contains points $p_\pm,q_\pm$ with $|p_i-q_j|=1$ for all
+four choices of signs. Then the support function of $K$ and its gradient are known on the boundary of a spherical rectangle of
+directions, and on the opposite rectangle. The support function inside may be changed, as long as the width stays constant. The
+total area of the two boundary patches is least exactly when a circular arc in $\partial K$ joins the ends of the shorter of the
+two segments $p_-p_+$, $q_-q_+$ (of either one, if the lengths are equal). If $K$ contains the vertices of a regular tetrahedron
+of side one, there are three such pairs of rectangles. The $2^3$ choices give the two Meissner tetrahedra and no other body.
+\item \emph{A measure on the diameters.} Let $K$ be a minimizer. Move every boundary point $p$ by all vectors of a small convex set
+$\varepsilon W(p)$, rescale the result to diameter at most one, and complete it to a body of width one. Its volume is at least that
+of $K$. This gives a positive symmetric measure of total mass $2\pi-A$ on the pairs of points of $K$ at distance one, with an
+inequality for every continuous family of convex sets $W(p)$.
+\item \emph{Counting.} Since $A$ is at most the area of the Meissner tetrahedra, this measure gives more than a certain multiple
+of the solid angle to three or four of the vertices of $K$ (the points with a normal cone of positive solid angle). If $K$ contains
+no regular tetrahedron of side one, only three patterns of unit distances between these vertices are possible, possibly with
+one further vertex. Each pattern is excluded by estimates for the measure.
+\end{itemize}
+
+\noindent\emph{Status of the proof.} The manuscript is a preprint (version~1, not refereed); automated assistance is disclosed by
+the author. It contains a complete human-readable proof. Its numerical statements are finitely many comparisons of explicit
+constants. Two readers of this project read the proof line by line, independently of each other, and recomputed all estimates;
+they found no gap (records: \texttt{catalog/\allowbreak recheck/\allowbreak deep\_check\_N122\_A.md} and
+\texttt{deep\_check\_N122\_B.md}). No objection was found (22~December 2026). The status should be revisited if a critique appears.
+
+\subsection*{Earlier results for $n=3$}
+\begin{itemize}
+\item \textbf{Lower bounds}, now contained in the theorem. Chakerian \cite{Cha66}: $\mathrm{Vol}(K)\ge\frac\pi3(3\sqrt6-7)w^3=0.364916\ldots
 w^3$. Nishioka \cite{Nis27}: $\mathrm{Vol}(K)\ge\frac{4\pi}{33}w^3=0.380799\ldots w^3$ (support function, spherical
 harmonics and Bochner's formula). An unpublished manuscript (August 2026), cited in \cite{Jia26}, announces the certified
 bound $0.411040473721188\ldots w^3$. Jiang \cite[Theorem~1.1]{Jia26}: $\mathrm{Vol}(K)\ge\frac{1651}{4000}w^3=0.41275\,w^3$,
-with an analytic proof and no computer-assisted certificate. Hence
-$0.41275\le m_3(w)/w^3\le0.419860045965\ldots$
-\item \textbf{Structure of minimizers.} Partial structural results in $\R^3$ (the restricted problem for bodies of
-revolution, regularity of the smooth parts of minimizers, Meissner polyhedra) are surveyed in \cite[\S1]{Jia26}. In all
-dimensions, Duan--Zhang \cite{DZ26} prove a necessary condition: for almost every antipodal pair of points of a volume
-minimizer, one point is non-regular and at the other the minimal principal curvature equals $1/w$; they conjecture that
-iterating the dimension-raising construction of Lachand-Robert and Oudet, starting from a segment, yields minimizers in
-all dimensions.
+with an analytic proof.
+\item \textbf{Structure.} Partial results (the restricted problem for bodies of revolution, regularity of the smooth parts of
+minimizers, Meissner polyhedra) are surveyed in \cite[\S1]{Jia26}.
+\item \textbf{Bodies with the rotations of a regular tetrahedron.} In an unrefereed note \cite{Sym26} (16~December 2026; automated
+assistance disclosed; not checked by this project) the minimizer in this smaller class is determined. Its volume is
+$0.420434\ldots w^3$, larger than $m_3(w)$. This agrees with the theorem, since a Meissner tetrahedron has only the
+rotations of order three about one axis.
+\end{itemize}
+
+\subsection*{All dimensions}
+\begin{itemize}
+\item \textbf{Structure of minimizers.} Duan--Zhang \cite{DZ26} prove a necessary condition: for almost every antipodal pair of
+points of a volume minimizer, one point is non-regular and at the other the minimal principal curvature equals $1/w$. They
+conjecture that iterating the dimension-raising construction of Lachand-Robert and Oudet, starting from a segment, yields
+minimizers in all dimensions.
 \item \textbf{High dimensions.} Schramm \cite{Sch88}: $r_n\ge\sqrt{3+\frac2{n+1}}-1$. Arman--Bondarenko--Nazarov--Prymak--Radchenko
 \cite{ABNPR25}: for all sufficiently large $n$ there is a body of constant width $2$ with volume $<0.9^n\,\mathrm{Vol}(\mathbb
 B^n)$; more precisely $r_n\le\frac12(n+1)^{1/n}s$, where $\frac12s=0.89071\ldots$ is the least positive root of
 $8x^6-76x^4+54x^2+1=0$; consequently there is $\varepsilon>0$ with $r_n\le1-\varepsilon$ for all $n\ge2$, answering
-Schramm's question. Thus $\sqrt3-1\le\liminf r_n\le\limsup r_n\le0.89071\ldots$; the openness check found no improvement
-of Schramm's lower bound.
-\item \textbf{Solution for $n=3$: claimed, unrefereed (why UNCLEAR).} M.~Liu \cite{Liu26} (preprint, 12~December 2026, 61~pp.; automated
-assistance disclosed by the author), Theorem~1.1:
-every convex body $K\subset\R^3$ of constant width $w$ has $\mathrm{Vol}(K)\ge\frac\pi{12}\bigl(8-3\sqrt3\arccos\frac13\bigr)w^3$, with
-equality exactly for the two Meissner bodies, i.e.\ Meissner's conjecture. We know of no independent check (21~December 2026),
-so it is not counted as a solution. Further unrefereed items of November and December 2026, also with automated assistance disclosed, claim the local minimality of the Meissner bodies, the minimizer among
-tetrahedrally symmetric bodies, and non-sharp bounds for $n=4$. For $n\ge4$ nothing beyond the bounds above is claimed.
-\item \textbf{Most recent confirmation of openness} (for $n=3$ before the claim above; for $n\ge4$ still current): Jiang \cite[\S1]{Jia26} (2026): ``The theorem does not identify a
-minimizer and does not prove the Meissner conjecture.'' Nishioka \cite{Nis27} (abstract): ``the corresponding
-three-dimensional problem remains open and is also known as Meissner's conjecture.''
+Schramm's question. The openness check found no improvement of Schramm's lower bound.
+\item \textbf{Dimension $4$.} An unrefereed, computer-assisted preprint \cite{Wan26} (December 2026; automated assistance disclosed;
+not checked by this project) states $0.206553<m_4(1)<0.221836$. The upper bound comes from a body with the symmetries of a regular
+simplex.
 \end{itemize}
 
+\subsection*{What remains open}
+For every $n\ge4$: the value of $m_n(w)$ and the minimizers. For large $n$ only
+$\sqrt3-1\le\liminf r_n\le\limsup r_n\le0.89071\ldots$ is known. The proof in \cite{Liu26} is three-dimensional, and nothing is
+claimed there for $n\ge4$.
+
+\smallskip
+\noindent\emph{Most recent confirmation of openness.} Duan--Zhang \cite[\S1]{DZ26} (October 2026): ``For dimensions $n\geq 3$,
+however, the problem remains open to the present day.'' For $n=3$ this was written before \cite{Liu26}; for $n\ge4$ it is current.
+
 \section{Our progress}
-No progress yet.
+No progress yet. (For $n=3$ the contribution of this project is the two independent checks of the proof in \cite{Liu26}.)
 
 \begin{thebibliography}{ABNPR25}
 \bibitem[ABNPR25]{ABNPR25} A.~Arman, A.~Bondarenko, F.~Nazarov, A.~Prymak, D.~Radchenko, \emph{Small volume bodies of
@@ -107,8 +160,8 @@ Applications, Birkh\"auser, Basel, 1983, 49--96.
 Berlin, 2007.
 \bibitem[Jia26]{Jia26} Y.~Jiang, \emph{A $0.41275$ lower bound for the three-dimensional Blaschke--Lebesgue problem},
 arXiv:2610.13964 (2026).
-\bibitem[Liu26]{Liu26} M.~Liu, \emph{The minimum volume of a body of constant width in three dimensions}, preprint (2026),
-Zenodo, DOI 10.5281/zenodo.25122121; unrefereed.
+\bibitem[Liu26]{Liu26} M.~Liu, \emph{The minimum volume of a body of constant width in three dimensions}, preprint, version~1
+(12~December 2026), Zenodo, DOI 10.5281/zenodo.25122121; unrefereed.
 \bibitem[MMO19]{MMO19} H.~Martini, L.~Montejano, D.~Oliveros, \emph{Bodies of Constant Width. An Introduction to Convex
 Geometry with Applications}, Birkh\"auser/Springer, Cham, 2019.
 \bibitem[Nis27]{Nis27} A.~Nishioka, \emph{An improved lower bound for the three-dimensional Blaschke--Lebesgue problem from
@@ -116,5 +169,9 @@ spectral and dual perspectives}, J. Math. Anal. Appl. \textbf{566} (2027), no.~1
 arXiv:2606.01754.
 \bibitem[Sch88]{Sch88} O.~Schramm, \emph{On the volume of sets having constant width}, Israel J. Math. \textbf{63} (1988),
 178--182.
+\bibitem[Sym26]{Sym26} \emph{The minimum volume of a body of constant width with tetrahedral symmetry}, note curated by A.~Prymak,
+Hexagon preprint 2612.02994v1 (16~December 2026); unrefereed.
+\bibitem[Wan26]{Wan26} H.~Wang, \emph{Volume bounds and simplex symmetry in the four-dimensional Blaschke--Lebesgue problem},
+Hexagon preprint 2612.03774v1 (December 2026); unrefereed.
 \end{thebibliography}
 \end{document}

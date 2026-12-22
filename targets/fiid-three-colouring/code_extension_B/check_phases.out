@@ -10,3 +10,9 @@
 real	0m16.008s
 user	0m4.360s
 sys	0m0.008s
+(d,k)=(4,3): 2 phases, 362 steps, 5 types, length 181/100: h >= 0.04432, z_T >= 0.0068852, S(end) = d exp(-2s) = 0.10713, B(end) <= -0.0043975, l1 error <= 5.1e-43
+   CONFIRMED
+(d,k)=(5,4): 3 phases, 288 steps, 10 types, length 36/25: h >= 0.20108, z_T >= 0.0042425, S(end) = d exp(-2s) = 0.28067, B(end) <= -0.0099828, l1 error <= 9.3e-40
+   CONFIRMED
+(d,k)=(6,4): 4 phases, 366 steps, 12 types, length 183/100: h >= 0.09539, z_T >= 0.0048069, S(end) = d exp(-2s) = 0.15440, B(end) <= -0.0066689, l1 error <= 5.1e-38
+   CONFIRMED

@@ -1,6 +1,6 @@
-#!/bin/bash
 # Curated by Paata Ivanisvili
-# Hostile audit A, N116: final tables of the stage experiments (one process at a time).
+# Hostile audit A, N116: final tables of the stage experiments (one process at a time).  Run with: bash run_all.sh
+# Compile first: mkdir -p /tmp/auditA; g++ -O2 -std=gnu++17 -fext-numeric-literals -o /tmp/auditA/d1 d1_stages.cpp -lquadmath
 cd "$(dirname "$0")"; X=/tmp/auditA; export PANELS=100 NODES=32
 B="nice -n 10 $X/d1"
 { echo "Curated by Paata Ivanisvili"; for a in "0.15 1 0.05" "0.15 -1 0.04" "0.12 1 0.03" "0.12 -1 0.03"; do $B $a 3 6 0.4 1 1 1 1 1 1 1; echo; done; } > d1_single.txt

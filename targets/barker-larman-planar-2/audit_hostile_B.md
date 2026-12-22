@@ -5,7 +5,7 @@ Curated by Paata Ivanisvili
 **Object:** `constructor_A.md`, md5 b2d8467c4b6ea5c035b554d7821a1a6d (checked before and after reading). Not opened: every `blind_*` file, `audit_hostile_A.md`, `code_audit_A/`.
 **Time:** started 21 December 2026, 22:47 PT. **Code:** `code_audit_B/` (own code, ball arithmetic rounded to midpoints, one process at low priority).
 
-STATUS: FINISHED, 22 December 2026, 01:05 PT.
+STATUS: FINISHED, 22 December 2026, 00:57 PT.
 
 ## 0. Verdicts
 
@@ -230,5 +230,7 @@ None for the proof. Editorial:
 
 * **E1.** Remark after Lemma 7: "the factor Δ^{−4} from four derivatives" should read "from two derivatives (each costs Δ^{−2} in the norm (4.1), see (G2))". The introduction has it right ("a loss of two derivatives").
 * **E2.** Section 14 and Section 11, "Still open": add pairs close to the unit disc itself, see Section 8.
+
+The numerical correction in `constructor_A2.md` (item 1) is right.
 
 Optional: add the stable-manifold argument of Section 5; mention that c_E in (6.2) is a normalisation and that p = 7 is enough, see (10), (11).

@@ -1,0 +1,53 @@
+Curated by Paata Ivanisvili
+Part 1. theta* = 0.7573293140767846
+  theta=0.7: max second difference of p exp(+s/theta): 3.3e-19 (>0 only by rounding)
+  theta=0.7: max second difference of p exp(-s/theta): 4.7e-20 (>0 only by rounding)
+  theta=0.8: max second difference of p exp(+s/theta): 3.3e-19 (>0 only by rounding)
+  theta=0.8: max second difference of p exp(-s/theta): 5.4e-20 (>0 only by rounding)
+  theta=0.95: max second difference of p exp(+s/theta): 3.8e-19 (>0 only by rounding)
+  theta=0.95: max second difference of p exp(-s/theta): 6.1e-20 (>0 only by rounding)
+  theta-theta*=-1e-06: max n(s')/n(s) - 2 = +5.131e-06   closed form +5.131e-06
+  theta-theta*=+0e+00: max n(s')/n(s) - 2 = -8.203e-13   closed form -2.168e-19
+  theta-theta*=+1e-06: max n(s')/n(s) - 2 = -5.131e-06   closed form -5.131e-06
+Part 2. Supersolution; conditions satisfied: no violation expected
+  theta=0.95 theta'=0.85 eps1=0.04 tau=0.05 om0=0.2 Q=1e+08: (P1) slack 1.6e-02, (P2) mu=0.144, G_max=1.61, eta=1.4e-02, x0=4.6e-05, kappa1=3.2e+03, C2=6.7e+06; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1388479; of these sigma_+>1+om0: 600860, 1<sigma_+<=1+om0: 231936); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.95 theta'=0.85 eps1=0.04 tau=0.05 om0=0.2 Q=1e+14: (P1) slack 1.6e-02, (P2) mu=0.144, G_max=1.61, eta=1.4e-02, x0=4.6e-05, kappa1=3.2e+03, C2=6.7e+06; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1568046; of these sigma_+>1+om0: 638284, 1<sigma_+<=1+om0: 245002); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.95 theta'=0.85 eps1=0.04 tau=0.05 om0=0.2 Q=1e+60: (P1) slack 1.6e-02, (P2) mu=0.144, G_max=1.61, eta=1.4e-02, x0=4.6e-05, kappa1=3.2e+03, C2=6.7e+06; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1698044; of these sigma_+>1+om0: 670352, 1<sigma_+<=1+om0: 259360); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.9 theta'=0.83 eps1=0.035 tau=0.05 om0=0.1 Q=1e+08: (P1) slack 3.6e-04, (P2) mu=0.091, G_max=1.55, eta=8.9e-03, x0=3.3e-05, kappa1=1.0e+04, C2=1.7e+07; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1336001; of these sigma_+>1+om0: 671625, 1<sigma_+<=1+om0: 148019); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.9 theta'=0.83 eps1=0.035 tau=0.05 om0=0.1 Q=1e+14: (P1) slack 3.6e-04, (P2) mu=0.091, G_max=1.55, eta=8.9e-03, x0=3.3e-05, kappa1=1.0e+04, C2=1.7e+07; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1563677; of these sigma_+>1+om0: 723412, 1<sigma_+<=1+om0: 160552); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.9 theta'=0.83 eps1=0.035 tau=0.05 om0=0.1 Q=1e+60: (P1) slack 3.6e-04, (P2) mu=0.091, G_max=1.55, eta=8.9e-03, x0=3.3e-05, kappa1=1.0e+04, C2=1.7e+07; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1700292; of these sigma_+>1+om0: 761820, 1<sigma_+<=1+om0: 168749); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.8 theta'=0.775 eps1=0.012 tau=0.02 om0=0.05 Q=1e+08: (P1) slack 4.4e-03, (P2) mu=0.015, G_max=2.08, eta=1.1e-03, x0=3.6e-06, kappa1=1.8e+05, C2=2.9e+08; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 771598; of these sigma_+>1+om0: 416824, 1<sigma_+<=1+om0: 60269); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.8 theta'=0.775 eps1=0.012 tau=0.02 om0=0.05 Q=1e+14: (P1) slack 4.4e-03, (P2) mu=0.015, G_max=2.08, eta=1.1e-03, x0=3.6e-06, kappa1=1.8e+05, C2=2.9e+08; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1544860; of these sigma_+>1+om0: 773156, 1<sigma_+<=1+om0: 112755); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.8 theta'=0.775 eps1=0.012 tau=0.02 om0=0.05 Q=1e+60: (P1) slack 4.4e-03, (P2) mu=0.015, G_max=2.08, eta=1.1e-03, x0=3.6e-06, kappa1=1.8e+05, C2=2.9e+08; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1707125; of these sigma_+>1+om0: 817839, 1<sigma_+<=1+om0: 119215); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.77 theta'=0.763 eps1=0.004 tau=0.005 om0=0.02 Q=1e+08: (P1) slack 3.1e-04, (P2) mu=0.006, G_max=3.08, eta=3.9e-04, x0=3.8e-07, kappa1=1.6e+06, C2=6.4e+09; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 508426; of these sigma_+>1+om0: 298801, 1<sigma_+<=1+om0: 29567); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.77 theta'=0.763 eps1=0.004 tau=0.005 om0=0.02 Q=1e+14: (P1) slack 3.1e-04, (P2) mu=0.006, G_max=3.08, eta=3.9e-04, x0=3.8e-07, kappa1=1.6e+06, C2=6.4e+09; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1514869; of these sigma_+>1+om0: 804090, 1<sigma_+<=1+om0: 78209); original variables: 500000 splittings, violations 0, negative values 0
+  theta=0.77 theta'=0.763 eps1=0.004 tau=0.005 om0=0.02 Q=1e+60: (P1) slack 3.1e-04, (P2) mu=0.006, G_max=3.08, eta=3.9e-04, x0=3.8e-07, kappa1=1.6e+06, C2=6.4e+09; conditions hold: True
+    (C0)-(C3) hold: True; reduced form: 2000000 splittings, violations 0 (B_1<w: 1707181; of these sigma_+>1+om0: 855368, 1<sigma_+<=1+om0: 83400); original variables: 500000 splittings, violations 0, negative values 0
+Part 2b. Mutations: violations expected
+  theta<theta*
+  theta=0.74 theta'=0.73 eps1=0.004 tau=0.02 om0=0.05 Q=1e+60: (P1) slack 3.3e-03, (P2) mu=-0.083, G_max=1.92, eta=8.1e-04, x0=3.7e-07, kappa1=2.4e+05, C2=2.6e+09; conditions hold: False
+    violations 1062 of 2000000
+  theta<theta*
+  theta=0.7 theta'=0.69 eps1=0.004 tau=0.02 om0=0.05 Q=1e+60: (P1) slack 3.6e-03, (P2) mu=-0.178, G_max=1.77, eta=8.5e-04, x0=3.5e-07, kappa1=2.2e+05, C2=2.6e+09; conditions hold: False
+    violations 1795 of 2000000
+  profile violates (P1)
+  theta=0.8 theta'=0.9 eps1=0.012 tau=0.02 om0=0.05 Q=1e+60: (P1) slack -1.3e-01, (P2) mu=0.143, G_max=2.55, eta=1.4e-02, x0=3.6e-06, kappa1=1.6e+04, C2=2.9e+08; conditions hold: False
+    violations 320 of 2000000
+  C2 too small
+  theta=0.9 theta'=0.83 eps1=0.035 tau=0.05 om0=0.1 Q=1e+14: (P1) slack 3.6e-04, (P2) mu=0.091, G_max=1.55, eta=8.9e-03, x0=3.3e-05, kappa1=1.0e+04, C2=1.8e+00; conditions hold: False
+    violations 32348 of 2000000
+
+real	4m14.431s
+user	1m10.302s
+sys	0m10.483s

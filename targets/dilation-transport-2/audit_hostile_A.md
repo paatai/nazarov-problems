@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md`: the Knothe map and the Brenier map in dimension at least two (N105)
 
-Audited file: `targets/dilation-transport-2/constructor_A.md`, md5 `329c37156c1a0f1fa22194b15d56dd92` (as in `MAIN_READY.txt`), read completely, twice. Rules: second-run rules for hostile audits. No `blind_*` file of this target was opened. Started 21 December 2026, 23:50 PT; report of 22 December 2026 (final time at the end). Role: hostile auditor.
+Audited file: `targets/dilation-transport-2/constructor_A.md`, md5 `329c37156c1a0f1fa22194b15d56dd92` (as in `MAIN_READY.txt`), read completely, twice. Rules: second-run rules for hostile audits. No `blind_*` file of this target was opened. Started 21 December 2026, about 23:50 PT; finished 22 December 2026 (time at the end). Role: hostile auditor.
 
 Labels such as "(3.2)" or "§5.3" refer to the audited file; "the paper" is `paper/dilation-transport/main.tex` (version 2).
 
@@ -99,7 +99,7 @@ Everything below was derived again by hand. The numerical inequalities of §§4,
 ## 5. Is the statement trivial, or in conflict with known theorems?
 
 - *With the theorem of Bobkov and Nazarov*: no conflict. The set C of the examples is not contained in A_δ. One sees the violated segments: a segment that starts on ∂C where a = 0 and crosses the layer obliquely, by half a wave length, passes through the part 2λ−1 < 0 where a is small and through the part 2λ−1 > 0 where a is close to 1; the mean density on it is larger than δ. It is not a transport segment.
-- *With Theorem R in dimension one*: no conflict. On one ray r_1 = r_0 for the uniform measure and there is no gain.
+- *With Theorem R in dimension one*: no conflict. For the uniform measure the density along the only ray is constant and there is no gain. For a κ-concave measure it can grow along the gap only by a factor 1 + O(1−μ(C)), so the gain is of second order, like the difference between 1−φ(1−h) and δh.
 - *With Proposition K2*: no conflict; hypothesis (b) fails where r_1 < r_0.
 - *With the product cases*: no conflict; there h is constant and the gain vanishes.
 - *Trivial examples* (vertical rays and variable fibre masses) do not exist: if T_1 is the identity, then all fibres of C have the same mass and Theorem R on each fibre gives the sharp bound. The effect needs the slant of the rays.
@@ -109,11 +109,20 @@ Everything below was derived again by hand. The numerical inequalities of §§4,
 1. *Knothe, N = 1000, α = 1/40.* The formula for T_1 agrees with quadrature to 3·10^{−14}. ∫_U a(2λ−1)dy/η = 6.43·10^{−4} by direct integration in Cartesian coordinates, equal to the value of (3.3) (needed: 5.0·10^{−4}). The largest value of ∫_0^{t′}β − δt′ over random segments and all t′ is at most 1.2·10^{−15} for δ = 0.05, 0.5, 0.95.
 2. *Brenier, N = 100, α = 1/40.* DS is symmetric to 1.1·10^{−10} and det DS·σ² = 1 to 2.2·10^{−10}; ‖DT−I‖ ≤ 0.0291; |U|/π = 1−s = 0.0197040; gain/(1−s) = 1.57·10^{−3} (needed: 5.0·10^{−4}); the constraint is violated by at most 1.6·10^{−15} for δ = 0.05, 0.5, 0.95; observed k: 0.029 and 0.019.
 3. *The set of Lemma B itself* (stripes, Knothe example, N = 1000, δ = 0.5, ω = 0.05, τ = η/2000 and η/20000): on 400 segments for T, and for the maps of the compact cores with j = 10^5 and 10^7, |{t ≤ t′: γ(t) ∈ B}| − δt′ ≤ −0.0249 whenever the segment meets B. |B| agrees with ∫b to 1.3·10^{−5}.
-4. *End to end* (an explicit set B that violates the sharp inequality): RESULTS TO BE INSERTED.
+4. *End to end: explicit sets that violate the sharp inequality.* For the Knothe example I built the striped set B = {y ∈ U : {−y_2/τ} < b(y)} with a small cut-off ω (10^4 to 3·10^4 stripes in the layer). On 200 to 500 random segments per case (many of them starting on ∂C or very close to it), and for all t′, I computed the maximum of |{t ≤ t′: γ(t) ∈ B}| − δt′; it must be ≤ 0. Then I compared |B|/(1−μ(C)) with (1−φ_{κ,δ}(μ(C)))/(1−μ(C)), which the sharp inequality would not allow it to exceed.
+
+| α, N, δ, ω | maximum, map T | maximum, map of the compact core, j = 10^8 | \|B\|/(1−μ(C)) | bound for κ = 1/2, 0, −1 |
+|---|---|---|---|---|
+| 0.1, 1000, 0.5, 2·10^{−4} | −1.0·10^{−4} | −1.0·10^{−4} | 0.500433 | 0.500063, 0.500125, 0.500250 |
+| 0.1, 1000, 0.2, 2·10^{−4} | −4.0·10^{−5} | −3.9·10^{−5} | 0.200168 | 0.200040, 0.200080, 0.200160 |
+| 0.1, 1000, 0.8, 4·10^{−5} | −3.0·10^{−5} | −2.9·10^{−5} | 0.800182 | 0.800040, 0.800080, 0.800160 |
+| 0.025, 4000, 0.5, 5·10^{−5} | −2.5·10^{−5} | −2.0·10^{−5} | 0.500107 | 0.500016, 0.500031, 0.500063 |
+
+   The condition holds on every tested segment, and the measure of B exceeds the bound in every case. The measure was computed with two different quadratures (difference at most 5·10^{−7}).
 
 ## 7. Novelty
 
-*Searched on 22 December 2026:* the works citing Bobkov–Nazarov 2007 in two citation indexes (20 and 9 entries), the works citing Bobkov 2007 (73 entries), Tsuji 2021 and 2024; six arXiv queries and two web searches on dilation inequalities, transference plans, Knothe and Brenier maps. The main citation index of the project's earlier searches refused access (rate limit), and the citation list of Fradelizi 2009 could not be retrieved; both were searched in the earlier passes. *Found:* proofs of the sharp inequality by localization or needles (Bobkov–Nazarov, Fradelizi, Klartag, Tsuji), weaker forms by triangular maps (Bobkov), and transport proofs of other inequalities. Nobody studies which plans carry enough information. The sentence of the source was compared with the original paper.
+*Searched on 22 December 2026:* the works citing Bobkov–Nazarov 2007 in two citation indexes (20 and 9 entries), the works citing Bobkov 2007 (73 entries), Tsuji 2021 and 2024; six arXiv queries and two web searches on dilation inequalities, transference plans, Knothe and Brenier maps. The main citation index of the project's earlier searches refused access (rate limit), and the citation list of Fradelizi 2009 could not be retrieved; both were searched in the earlier passes. *Found:* proofs of the sharp inequality by localization or needles (Bobkov–Nazarov, Fradelizi, Klartag, Tsuji), weaker forms by triangular maps (Bobkov), and transport proofs of other inequalities. None of these works studies which plans carry enough information. The sentence of the source was compared with the original paper.
 
 *Verdict.* Theorems 1, 2 and Corollary 3, and the device behind them (a perturbation εa(θ)(2λ−1) of the constant density, correlated with ripples of the boundary): **new as far as we can tell**. The parametrization of the planar solutions of det D²ψ = const by holomorphic functions is classical, as the file says. §7 is known in substance (Klartag, Tsuji), with the one-dimensional Theorem R of this project on each needle.
 
@@ -125,7 +134,7 @@ Everything below was derived again by hand. The numerical inequalities of §§4,
 - **F2** (§5.3). Give the reason for |e^{ip}−1| ≤ 3·1.05η: since E = V(x) − v(θ_1), the equation reads e^{iθ} − e^{iθ_1} = (1−λ)v(θ) − v(θ_1) + uV(x), and each of the three terms is at most 1.05η.
 - **F3** (§0, §1, §12). Where the paper's problems are answered, write "for every κ ≤ 1/n". "For every κ ≤ 1" is correct only for the inequality between the numbers μ(A) and φ_{κ,δ}(μ(C)) in Corollary 3.
 - **F4** (§9). Add the consequence for the third open problem of the paper (§2.3 above).
-- **F5** (§0, §9, §12). (a) Do not call the plan for |x−y| "suitable" without the qualification: κ ≤ 1/n, smooth positive density, finite first moment, known in substance, a localization argument. (b) Replace "with transport segments alone it is impossible" by "the condition on the transport segments alone is not enough". (c) c_δ = c·min(δ,1−δ) with c absolute; the constant in O(·) depends on κ and δ. (d) Remove "(eighteenth pass)". (e) Say that the Knothe map is taken in the coordinates of the cube. (f) List as open also other plans, not only other segments.
+- **F5** (§0, §9, §12). (a) Do not call the plan for |x−y| "suitable" without the qualification: κ ≤ 1/n, smooth positive density, finite first moment, known in substance, a localization argument; and define the map needle by needle for one fixed guiding function, as the audit of the second pass required. (b) Replace "with transport segments alone it is impossible" by "the condition on the transport segments alone is not enough". (c) c_δ = c·min(δ,1−δ) with c absolute; the constant in O(·) depends on κ and δ. (d) Remove "(eighteenth pass)". (e) Say that the Knothe map is taken in the coordinates of the cube. (f) List as open also other plans, not only other segments.
 - **F6** (optional, §1 or §6). Add that C_N is the closure of its interior, so the continuous representative is unique.
 
 ### 8.2 Wording that I accept for the sheet
@@ -145,9 +154,10 @@ $\mu(C)$ arbitrarily close to $1$ and
 if $K=(0,1)^n$ and $T$ is the Knothe map, and also if $K$ is a disc (for $n\ge3$: a disc times a cube) and $T$ is the Brenier map. The inequality
 $\mu(A)\ge\varphi(\mu(C))$ would give $1-\mu(A)\le\delta(1-\mu(C))+O_{\kappa,\delta}\bigl((1-\mu(C))^2\bigr)$. So (iv) does not extend to these two
 maps; the hypothesis in (iv) that the density increases along the boundary rays of a planar Knothe plan cannot be dropped, even if the condition is
-imposed at all points of $C$; and the obstruction (ii) also holds for the Knothe map of the uniform measure on a cube. For the map that is optimal for
-the cost $|x-y|$ and monotone along its rays, the condition on the initial pieces is sufficient in every dimension (for smooth positive densities);
-this is the needle decomposition argument mentioned in (iv), and it is known in substance \cite{Kla17,Tsu21}.
+imposed at all points of $C$; and the obstruction (ii) also holds for the Knothe map of the uniform measure on a cube. In contrast, for the map that is
+built needle by needle from an optimal transport for the cost $|x-y|$ and is monotone on each needle, the condition on the initial pieces is
+sufficient in every dimension (if $\mu$ has a smooth positive density and a finite first moment); this is the needle decomposition argument mentioned
+in (iv), which is known in substance \cite{Kla17,Tsu21}.
 \emph{Idea of the examples:} $C$ is the complement of a thin layer of thickness about $\eta$, and the boundary of $C$ has ripples of wave length
 about $\eta$. The constant density $\delta$ on the layer satisfies the condition, with equality on the segments that start on $\partial C$ and with
 slack on the others. One adds $\varepsilon a(\theta)(2\lambda-1)$, where $\lambda\in(0,1)$ is the time on the segment that starts at the boundary point
@@ -183,4 +193,6 @@ In the head of the sheet, replace "$n\ge2$ by transport remains open (except a c
 
 ## 9. Limits of this audit
 
-I did not check again Theorem R and Proposition K2 (verified in the second pass), nor Klartag's theorem behind §7. The conclusions on Theorems 1, 2 and Corollary 3 do not depend on them.
+I did not check again Theorem R and Proposition K2 (verified in the second pass), nor Klartag's theorem behind §7. The conclusions on Theorems 1, 2 and Corollary 3 do not depend on them. The numerical checks are evidence only; the verdicts rest on the line-by-line check of §4. My scripts are short and are not stored in the repository.
+
+Report finished on 22 December 2026, 01:01 PT.

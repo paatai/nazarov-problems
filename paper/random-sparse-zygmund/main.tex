@@ -42,6 +42,7 @@
 
 \title[Random sparse spectra]{On Nazarov's question about polynomials with random sparse spectrum}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.1, 22 December 2026}
 
 \subjclass[2020]{Primary 42A05; Secondary 42A55, 42A61, 60C05}
 \keywords{Random sets of integers, uncertainty principle, Tur\'an's lemma, Zygmund's theorem, $\Lambda(q)$ sets, arithmetic progressions}
@@ -199,7 +200,7 @@ Let $2<q<2/p$ and $r=q/(q-2)$; then $r>2$. There is a constant $K(q)$, depending
 \end{itemize}
 \end{theorem}
 
-Part (a) holds at a fixed confidence level $1-\eta$, with a range of sets depending on $\eta$: Bourgain's theorem is a bound in expectation, and this is all we use. This is what $Q(0.99)$ requires. In part (b) the final bound does not depend on $\eta$, and the probability tends to one. For a single fixed set, Theorem~\ref{thm:fixed} and Corollary~\ref{cor:poly} below improve part~(b) and do not use Bourgain's theorem.
+Part (a) holds at a fixed confidence level $1-\eta$, with a range of sets depending on $\eta$: Bourgain's theorem is a bound in expectation, and this is all we use. This is what $Q(0.99)$ requires. A recent unrefereed preprint of Burstein, Iosevich and Krause \cite[Corollary~1.2]{BIK} contains a stronger form of Bourgain's theorem: for every $B>0$ a uniformly random subset of $[n]$ with $\lceil n^{2/q}\rceil$ elements has a $\Lambda_q$-constant at most $C_{q,B}$ with probability at least $1-n^{-B}$. As $p<2/q$, the set $A_n$ can be realized as a random subset of such a set, so $\Lambda_q(A_n)\le C_{q,B}$ with at least the same probability. In part (b) the final bound does not depend on $\eta$, and the probability tends to one. For a single fixed set, Theorem~\ref{thm:fixed} and Corollary~\ref{cor:poly} below improve part~(b) and do not use Bourgain's theorem.
 
 The last result extends Theorem~\ref{thm:many} to more arcs, at a fixed confidence level, by applying \eqref{eq:zygmund} to short blocks of frequencies.
 
@@ -1002,9 +1003,12 @@ Question~\ref{q:main} remains open; this paper settles it neither way. For $\fra
 By Theorem~\ref{thm:reduction} only unions of at most $n-1$ arcs matter. Let $\eta\in(0,1)$ and let $\Omega'_n$ be the event in the proof of Theorem~\ref{thm:windows}, of probability at least $1-\eta$ for large $n$. On $\Omega'_n$ our results cover, for every $m\in(0,1]$, the periodizations of measure at least $m$ of unions of at most $\kappa'_\eta(m,n)$ arcs, where $\kappa'_\eta(m,n)\ge a_\eta(m)n^{2(1-p)-\eps}$ for large $n$ (Theorem~\ref{thm:windows}), the sets of measure $m$ that are close in measure to periodizations of unions of at most $\kappa'_\eta(m/2,n)$ arcs (Proposition~\ref{prop:structured}(b)), and the sets of measure close to one (Theorem~\ref{thm:bourgain}(a) with $\eta/2$ in place of $\eta$, since $\Lambda_q(A_n)\le C_q(\eta/2)$ on $\Omega'_n$). On the intersection of $\Omega'_n$ with the event of Theorem~\ref{thm:bohr}(a), of probability at least $1-2\eta-o(1)$, they also cover the sets of $\mathcal G_K(k)$ with $k\le\kappa_{K,\eta}(m,n)$, and the sets that are close in $L^2$ to $[0,1]$-valued functions with spectrum in a progression $S_L(D)$ with $D\in\Z^K$ and $L\le W_n$ (Corollary~\ref{cor:shape}). In particular, the test family of the sets $\{x\in\T:(D_1x,D_2x)\in B\}$ with a box $B\subset\T^2$, whose Fourier coefficients are concentrated on the small combinations of $D_1$ and $D_2$, is settled: Corollary~\ref{cor:bohr} gives the positive answer for it at every confidence level below one and for all $D_1,D_2$, and Corollary~\ref{cor:poly}(c) gives it with probability tending to one for $|D_1|,|D_2|\le n$. The remaining sets have measure $m$ and are unions of $k$ arcs with $\kappa'_\eta(m,n)<k\le n-1$; they must depend on $A_n$ (Theorem~\ref{thm:fixed}) and be far from Bohr structure of bounded rank (Corollary~\ref{cor:shape}). They form the first family for which we cannot decide whether the constants are bounded; the sublevel sets of Remark~\ref{rem:pseudo} suggest, heuristically, why bounds for the norm of a remainder do not suffice for them. Finally, by Corollary~\ref{cor:ML}, a positive answer would follow from the bad-subspace bound \eqref{eq:rank} for unstructured sets at a confidence level above $0.99$, and by Proposition~\ref{prop:BS}(b) a bound of this kind at level $0.99$ is necessary.
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{JLOV}
+
+\bibitem[BIK]{BIK}
+W.~Burstein, A.~Iosevich and B.~Krause, \emph{Bourgain's $\Lambda(p)$ selection theorem: a greedy proof with polynomial failure bounds}, preprint, arXiv:2609.12566 (2026).
 
 \bibitem[Bo]{Bo}
 J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math. \textbf{162} (1989), 227--245.

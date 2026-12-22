@@ -1,0 +1,13 @@
+Curated by Paata Ivanisvili
+N191 packing-cantor-sums-2, constructor A: main report ready.
+Time: 2026-12-22 01:00 PT
+md5 constructor_A.md: 3ff10af84f16cfad5332bc40cf098f41
+Status: PARTIAL (question not settled; no explicit pair decided).
+Claims:
+1. Theorem 1: for all a,b<1/2 with s=d_a+d_b<=1 and all lambda>0, P^s restricted to C_a+lambda C_b equals Theta_*^s(nu^lambda,.)^{-1} nu^lambda
+   (nu^lambda = law of x+lambda y), density <= 4^{1+s} lambda^{d_b}.
+2. Corollary 2: P^s(C_a+C_b)=0 iff the overlap multiplicity M_n(p) tends to infinity for mu_a x mu_b-almost every p (typical points decide).
+3. Theorem 3 (irrational ratio, s<1): P^s(C_a+lambda C_b)=F* lambda^{d_b}, F*>0, and the lower density of nu^lambda is a.e. constant, for a.e. lambda;
+   the set of bad lambda is null, invariant under a^i b^j, and empty or dense.
+4. Theorem 4: for every a, P^{d_a+d_b}(C_a+C_b)>0 for comeager many b with d_a+d_b<1.
+5. Corollary 5: for every a, comeager many b have irrational very Liouville ratio, unbounded correlation ratio sup_n a^{-ns}C_nu(a^n), and P^s>0.

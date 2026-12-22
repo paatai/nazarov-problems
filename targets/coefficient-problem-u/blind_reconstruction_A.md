@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Blind reconstruction A (level 1): the coefficient problem for U(𝕋) and general Bessel systems
 
 Target `coefficient-problem-u` (problem N139). Written from `blind_statements_A.md` (md5 9111085b7c80be41265f61f663bcbe73) alone.
-**Version 1 (first complete version), 22 December 2026.**
+**Version 3, 22 December 2026.** Main sections: 2 (the construction) and 3 (Theorem 1).
 
 ## 0. Verdicts
 
@@ -14,7 +14,9 @@ Target `coefficient-problem-u` (problem N139). Written from `blind_statements_A.
 | Theorem 2 (general spaces with (A_θ), θ < 1) | **VALID**, complete proof, C(β,θ) = C2^{8θ/(1−θ)}β^{−3−θ} | Section 5 |
 | Complex version of both | **VALID**, same proof | Section 6 |
 
-No correction of the statements is needed. Theorem 2 is even true for every θ > 0 (Section 7).
+No correction of the statements is needed. **Additions with complete proofs, not part of the claims:**
+* Section 7: Theorem 2 is true for every θ > 0, with the constant C(θ)β^{−3−3θ}, and even if Aδ^{−θ} in (A_θ) is replaced by A exp(bδ^{−a}) with some b ≥ 0 and 0 < a < 2/3.
+* Section 8: if Aδ^{−θ} is replaced by an arbitrary finite function of δ, the conclusion holds for all sequences with Σ_ja_j^p ≤ 1, for every fixed p < 2. The hypothesis is then equivalent to the dual condition ‖ψ‖_{X*} ≥ γ(β) > 0 for all ψ with ‖ψ‖_2 ≤ 1, ‖ψ‖_1 ≥ β, which is also necessary.
 
 **Idea in one paragraph.** For L^∞ one maximizes Σ_ja_j|(H,ψ_j)| − ½‖H‖_2² over the ball |H| ≤ λ_0; at a maximum point no (H,ψ_j) can be small, because a small bounded perturbation ±P in the direction of ψ_j would increase the functional. If the bounded function H is
 replaced by a function of the smaller space, there is an error E in L². It is harmless for large a_j, but it destroys the inequality for a_j ≪ ‖E‖_2. The repair: put the error into the functional as a fixed shift, add a small quadratic penalty that ties the new maximum point to
@@ -125,6 +127,171 @@ Since ρ^{1−θ} = 1/16, the bracket is at most 1/2. So Σ_k‖𝒢_k(h_k)‖_X
 Sections 1 and 2 are written for 𝕂 = ℂ as well: (1.1) uses (B) for complex families, (1.3) holds for complex numbers, 𝓗_k is defined with the complex modulus and is a closed bounded convex set of the (real) Hilbert space L²(T,μ;ℂ), and P is a complex multiple of \overline{ψ_j}/|ψ_j|. Sections 3 and 5 then apply word for word, with complex h and without the
 passage to real parts; the black box is a statement on complex functions f ∈ L^∞(𝕋), and (A_θ) is now assumed for complex f. ∎
 
-## 7. Addition
+## 7. Addition: Theorem 2 without the condition θ < 1
 
-(to be completed)
+The condition θ < 1 was used only because (2.2) estimates ‖h_k‖² by the first power of ‖E_k‖. The bracket in (2.2) is a second difference of A, and at H_{k−1} no index is bad. This gives an estimate of ‖h_k‖ by ‖E_k‖ itself.
+
+**Theorem 2⁺.** Let A ≥ 1, b ≥ 0, 0 < a < 2/3, and let ω(δ) ≤ A exp(bδ^{−a}) for 0 < δ ≤ 1/2. Let X be as in Theorem 2, with (A_θ) replaced by
+
+(A_ω)  for every f with ‖f‖_∞ ≤ 1 and every δ ∈ (0,1/2] there is g ∈ X with ‖f − g‖_2 ≤ δ and ‖g‖_X ≤ ω(δ).
+
+Then for all systems with (B), (N_β) and all a_j ≥ 0 with Σa_j² ≤ 1 there is F ∈ X with |(F,ψ_j)| ≥ a_j for all j and ‖F‖_X ≤ C(β,a,b)A. If ω(δ) = Aδ^{−θ} with any θ > 0, then ‖F‖_X ≤ C(θ)β^{−3−3θ}A. (Real and complex case.)
+
+**(7.1)** For x, y, e ∈ 𝕂, x ≠ 0, the number D = |x+y+e| − |x+y| − |x+e| + |x| satisfies |D| ≤ 8|y||e|/|x|.
+
+*Proof.* Clearly |D| ≤ 2min(|y|,|e|). If |x| ≤ 2(|y|+|e|), then |D| ≤ 2min(|y|,|e|)·2(|y|+|e|)/|x| ≤ 8|y||e|/|x|. If |x| > 2(|y|+|e|), then |x+sy+te| ≥ |x|/2 for s, t ∈ [0,1]. The second derivative of z ↦ |z| at z ≠ 0 is a quadratic form on ℝ² of norm 1/|z|, and D is the integral of its values on the pair (y,e) at the points x+sy+te
+over (s,t) ∈ [0,1]². So |D| ≤ 2|y||e|/|x|. ∎
+
+*Proof of Theorem 2⁺.* We may assume a_j > 0. Fix τ ∈ (0,1/2] with (3/2+2τ)a < 1, and let c_1 = (2Σ_{k≥1}k^{−1−τ})^{−1}, c_2 = (Σ_{k≥0}(k+1)^{−1−2τ})^{−1/2} ≤ 1. Put
+
+    r_k = 2^{−k},   t_k = c_2(k+1)^{−1/2−τ},   λ_k = 160r_k/(βt_k)   (k ≥ 0),
+    κ_k = c_1k^{−1−τ},   ε_k = β²κ_kr_k/160   (k ≥ 1).
+
+So Σ_{k≥1}κ_k = 1/2, Σ_{k≥0}t_k² = 1, t_k ≤ 1, λ_0 ≥ 160/β, and λ_k is non-increasing, because ½·2^{1/2+τ} ≤ 1. We use the construction from the proof of Proposition A, word for word, with these numbers, where 𝒢_k(h) ∈ X is given by (A_ω): for |h| ≤ λ_k,
+
+    ‖h − 𝒢_k(h)‖ ≤ ε_{k+1},   ‖𝒢_k(h)‖_X ≤ λ_kω(δ_k),   δ_k = ε_{k+1}/λ_k = (c_1c_2/51200)β³(k+1)^{−3/2−2τ} < 1/2.
+
+Let x_j^{(k)} = (S_k + H_k,ψ_j). We prove by induction on k ≥ 0:
+
+(a) ‖h_k‖ ≤ r_k;  (b) if a_j ≤ 2λ_k/β, then |x_j^{(k)}| ≥ (β²/16)a_j;  (c) |x_j^{(k)}| ≥ (β²/20)a_j for all j ∈ J.
+
+*(a).* For k = 0 see Step 1 in Section 2. Let k ≥ 1. The first inequality in (2.2) reads κ_k‖h_k‖² ≤ Σ_ja_jD_j, where D_j is the number D in (7.1) for x = x_j^{(k−1)}, y = (h_k,ψ_j), e = (E_k,ψ_j); indeed S_{k−1}+H_k = (S_{k−1}+H_{k−1})+h_k. By (c) for k−1, a_j/|x_j^{(k−1)}| ≤ 20β^{−2}. So (7.1), the Cauchy–Schwarz inequality and (1.1) give
+
+    κ_k‖h_k‖² ≤ 160β^{−2}Σ_j|(h_k,ψ_j)||(E_k,ψ_j)| ≤ 160β^{−2}‖h_k‖‖E_k‖ ≤ 160β^{−2}ε_k‖h_k‖ = κ_kr_k‖h_k‖.
+
+*(b).* By (a), ‖H_k − H_{i−1}‖ ≤ Σ_{l≥i}r_l = 2r_i for 0 ≤ i ≤ k. So the set E = {|H_k − H_{i−1}| ≤ λ_i/2, 0 ≤ i ≤ k} satisfies μ(T∖E) ≤ Σ_i16r_i²/λ_i² = (β²/1600)Σ_it_i² < β²/4. The rest of Step 2 in Section 2 applies without change, since Σκ_k = 1/2.
+
+*(c).* If a_j ≤ 2λ_k/β, this is (b). Otherwise let i ≤ k be the least index with a_j > 2λ_i/β. Since a_j ≤ 1 ≤ 2λ_0/β, we have i ≥ 1 and a_j ≤ 2λ_{i−1}/β, so |x_j^{(i−1)}| ≥ (β²/16)a_j by (b) for i−1. Moreover ε_l ≤ r_l/320, so
+
+    |x_j^{(k)} − x_j^{(i−1)}| ≤ Σ_{l=i}^k(‖E_l‖ + ‖h_l‖) ≤ 3r_i = 3βt_iλ_i/160 < (3/320)β²a_j < (β²/80)a_j,
+
+and (c) follows. This completes the induction.
+
+As in Section 2, F = Σg_k converges in L² and |(F,ψ_j)| ≥ (β²/20)a_j for all j. Finally Σ_k‖g_k‖_X ≤ Σ_kλ_kω(δ_k), and here λ_k ≤ C_τβ^{−1}2^{−k}(k+1)^{1/2+τ} and ω(δ_k) ≤ A exp(bC_τβ^{−3a}(k+1)^{(3/2+2τ)a}). The exponent of k+1 is less than 1, so the sum is at most C(β,a,b)A. If ω(δ) = Aδ^{−θ}, take τ = 1/4; then
+λ_kω(δ_k) ≤ C(θ)Aβ^{−1−3θ}2^{−k}(k+1)^{3/4+2θ}, and the sum is at most C(θ)Aβ^{−1−3θ}. Multiply F by 20β^{−2}. ∎
+
+**Remarks.**
+1. *Which spaces are covered.* Theorem 1 of Kislyakov's paper gives (A_ω) with ω(δ) = C(1+log(1/δ)) for every Banach space X ⊂ L², ‖f‖_2 ≤ ‖f‖_X, that satisfies his axioms A1 and A2 on a probability space, for example (his Corollary 1) for the bounded functions on a cube whose convolutions with finitely many Calderón–Zygmund kernels are bounded.
+   So all these spaces are large as well, with the bound C_Xβ^{−3}log(2/β) (Section 3 with X in place of U(𝕋)).
+2. *The condition (A_ω) for some finite function ω is a dual condition.* Let ‖ψ‖_{X*} = sup{|(g,ψ)| : ‖g‖_X ≤ 1}. Then (A_ω) holds for some finite ω if and only if for every β > 0 there is γ(β) > 0 with ‖ψ‖_{X*} ≥ γ(β) whenever ‖ψ‖_2 ≤ 1 and ‖ψ‖_1 ≥ β. (⇒: ‖ψ‖_1 ≤ ω(β/2)‖ψ‖_{X*} + β/2. ⇐: γ(δ)^{−1}‖ψ‖_{X*} + δ‖ψ‖_2 ≥ ‖ψ‖_1 for all ψ ∈ L²,
+   so by the Hahn–Banach theorem the unit ball of L^∞ lies in the closure of γ(δ)^{−1}B_X + δB_{L²}.) This dual condition is necessary for a uniform version of Theorem 2 (take one function ψ and a_1 = 1).
+3. *Limits of the method.* The two series Σκ_k < ∞ (the penalties must not change the quadratic term by more than a constant factor) and Σt_k² < ∞ (the sets where a constraint is active must have small total measure) force δ_k to decrease like k^{−3/2−}. I do not know whether Theorem 2⁺ holds for every finite function ω; for ℓ^p-sequences with p < 2 see Section 8.
+
+## 8. Second addition: arbitrary approximation functions, ℓ^p-sequences with p < 2
+
+**Theorem 3.** Let X be a Banach space that is a linear subspace of L² with ‖f‖_2 ≤ ‖f‖_X. The following are equivalent.
+
+(i) For every β ∈ (0,1] there is γ(β) > 0 with ‖ψ‖_{X*} ≥ γ(β) for all ψ ∈ L² with ‖ψ‖_2 ≤ 1 and ‖ψ‖_1 ≥ β.
+(ii) (A_ω) holds for some finite non-increasing function ω: (0,1/2] → [1,∞).
+(iii) For every β ∈ (0,1] and every p ∈ (0,2) there is C < ∞ such that for all systems with (B), (N_β) and all a_j ≥ 0 with Σ_ja_j^p ≤ 1 there is F ∈ X with |(F,ψ_j)| ≥ a_j for all j and ‖F‖_X ≤ C.
+
+(i) ⇔ (ii) is Remark 2 of Section 7. (iii) ⇒ (i): take one function ψ and a_1 = 1. We prove (ii) ⇒ (iii). The idea: Proposition A is used in blocks of n steps with constant parameters; at the beginning of each block all old penalties and constraints are dropped. This is possible for a bounded potential in place of |·|, but every
+restart lowers the guaranteed level of the small indices by the factor β²/80. If n is large, the scale decreases by the factor 2^{−n} in a block, and the loss is a small power of a_j.
+
+**The potential.** For z ∈ 𝕂 let φ(z) = |z| − χ(z), where χ(z) = 0 for |z| ≤ 1/2, χ(z) = (|z| − 1/2)² for 1/2 ≤ |z| ≤ 1 and χ(z) = |z| − 3/4 for |z| ≥ 1. Then 0 ≤ φ ≤ 3/4 and φ(z) = 3/4 for |z| ≥ 1. The function χ is of class C¹. Its second derivative (which exists for |z| ≠ 1/2, 1) has the eigenvalues χ''(r) and χ'(r)/r, r = |z|, in the radial and in the
+tangential direction, and both lie in [0,2]. Hence
+
+(8.1)  |χ(z+v) + χ(z−v) − 2χ(z)| ≤ 2|v|²,   |χ(z+v+w) − χ(z+v) − χ(z+w) + χ(z)| ≤ 2|v||w|.
+
+Fix an integer n ≥ 400 and put q = β²2^{−n}/(400n).
+
+**Lemma 8.2 (one block).** Let b_j > 0, Σ_jb_j² ≤ 1, 0 < η ≤ 1, and let G ∈ X satisfy Σ{b_j² : |(G,ψ_j)| < b_j} ≤ η². Then there is G' ∈ X with ‖G' − G‖_X ≤ C_1η, ‖G' − G‖_2 ≤ 5η and, for b_j' = (β²/80)b_j,
+
+    Σ{b_j'² : |(G',ψ_j)| < b_j'} ≤ (qη)².
+
+Here C_1 depends only on β, n and ω.
+
+*Proof.* Let Â(F) = Σ_jb_j²φ((F,ψ_j)/b_j). The terms are weakly continuous and bounded by b_j², so Â is weakly continuous on L². Let κ = 1/(2n), Λ = 8√n/β and
+
+    r_k = 2^{1−k}η, λ_k = Λr_k (k ≥ 0),   ε_k = β²r_k/(800n) (k ≥ 1).
+
+Let S_0 = G and H_{−1} = 0. For k = 0,1,…,n−1 let 𝓗_k = {H : |H − H_{i−1}| ≤ λ_i, 0 ≤ i ≤ k}, let H_k be a maximum point on 𝓗_k of
+
+    Φ_k(H) = Â(S_k + H) − ½‖H‖² − κΣ_{i=1}^k‖H − H_{i−1}‖²,
+
+let h_k = H_k − H_{k−1}, choose g_k ∈ X with ‖g_k − h_k‖ ≤ ε_{k+1} by (A_ω), and put E_{k+1} = g_k − h_k, S_{k+1} = S_k + E_{k+1}. Since δ := ε_{k+1}/λ_k = β³/(12800n^{3/2}) does not depend on k, we have ‖g_k‖_X ≤ λ_kω(δ). Let G' = S_n + H_{n−1} = G + Σ_{k<n}g_k. Then
+‖G' − G‖_X ≤ ω(δ)Λ·4η =: C_1η.
+
+Let x_j^{(k)} = (S_k + H_k,ψ_j) for k ≥ 0 and x_j^{(−1)} = (G,ψ_j). We prove for k = 0,…,n−1:
+
+(a) ‖h_k‖ ≤ r_k;  (b) if b_j ≤ 4λ_k/β, then |x_j^{(k)}| ≥ (β²/32)b_j;  (c) |x_j^{(k)}| ≥ (β²/40)b_j for all j.
+
+*(a), k = 0.* Φ_0(H_0) ≥ Φ_0(0) gives ½‖h_0‖² ≤ Â(G+H_0) − Â(G) ≤ Σ_jb_j²(3/4 − φ((G,ψ_j)/b_j)) ≤ (3/4)η², since only the indices with |(G,ψ_j)| < b_j contribute. So ‖h_0‖ ≤ 2η = r_0.
+
+*(a), k ≥ 1.* As in (2.2), with v = S_{k−1} + H_{k−1},
+
+    κ‖h_k‖² ≤ Â(v+h_k+E_k) − Â(v+h_k) − Â(v+E_k) + Â(v).
+
+The right side is a sum over j of b_j² times a second difference of φ = |·| − χ. With y_j = (h_k,ψ_j), e_j = (E_k,ψ_j), (7.1), (8.1) and (c) for k−1, the term with index j is at most (8b_j/|x_j^{(k−1)}| + 2)|y_j||e_j| ≤ (320β^{−2}+2)|y_j||e_j| ≤ 400β^{−2}|y_j||e_j|. So κ‖h_k‖² ≤ 400β^{−2}‖h_k‖ε_k, that is, ‖h_k‖ ≤ 800nβ^{−2}ε_k = r_k.
+
+*(b).* We have ‖H_k − H_{i−1}‖ ≤ Σ_{l≥i}r_l = 2r_i, so E = {|H_k − H_{i−1}| ≤ λ_i/2, 0 ≤ i ≤ k} satisfies μ(T∖E) ≤ Σ_{i<n}16r_i²/λ_i² = 16n/Λ² = β²/4, and ∫_E|ψ_j| ≥ β/2. Let P = (β/8)b_jσ_j1_E with σ_j as in Section 2. Then |P| ≤ λ_k/2 and H_k ± P ∈ 𝓗_k. Let y_i = (P,ψ_i). The maximum property, 2κk ≤ 1,
+(1.3) and (8.1) give
+
+    2b_j(|y_j| − |x_j|) − 2Σ_i|y_i|² ≤ Σ_ib_i²[φ((x_i+y_i)/b_i) + φ((x_i−y_i)/b_i) − 2φ(x_i/b_i)] ≤ (1+2κk)‖P‖² ≤ 2‖P‖²,   where x_i = x_i^{(k)}.
+
+So b_j(|y_j| − |x_j^{(k)}|) ≤ 2‖P‖² ≤ (β²/32)b_j², and |y_j| ≥ (β²/16)b_j. This proves (b).
+
+*(c).* If b_j ≤ 4λ_k/β, use (b). Otherwise let i ≤ k be the least index with b_j > 4λ_i/β. If i ≥ 1, then |x_j^{(i−1)}| ≥ (β²/32)b_j by (b). If i = 0, then b_j > 8Λη/β > η, so |(G,ψ_j)| ≥ b_j by the hypothesis on G, that is, |x_j^{(−1)}| ≥ b_j. The change from step i−1 to step k is at most Σ_{l≥i}(1+1/800)r_l ≤ 3r_i = 3λ_i/Λ < 3βb_j/(4Λ) =
+3β²b_j/(32√n) ≤ (3/640)β²b_j < (1/32 − 1/40)β²b_j. This proves (c).
+
+*Conclusion.* ‖G' − G‖_2 ≤ Σ_{k<n}(‖h_k‖ + ε_{k+1}) ≤ (1+1/800)·4η ≤ 5η. If |(G',ψ_j)| < b_j', then, since G' = S_{n−1} + H_{n−1} + E_n and by (c) for k = n−1, |(E_n,ψ_j)| ≥ (β²/40)b_j − b_j' = b_j'. So the sum in question is at most Σ_j|(E_n,ψ_j)|² ≤ ε_n² = (qη)². ∎
+
+**Proof of (ii) ⇒ (iii).** Let a_j > 0 and Σa_j^p ≤ 1. Let N_0 = 5n2^n and ς = log(80/β²)/log N_0, and fix n ≥ 400 so large that ς ≤ min(1, 2/p − 1). Put b_j = a_j^{p/2}, so Σb_j² ≤ 1. Start with G_0 = 0, η_0 = 1 and apply Lemma 8.2 repeatedly. This gives G_m ∈ X, m ≥ 0, such that for b_j^{(m)} = (β²/80)^mb_j
+
+    Σ{(b_j^{(m)})² : |(G_m,ψ_j)| < b_j^{(m)}} ≤ q^{2m},   ‖G_{m+1} − G_m‖_X ≤ C_1q^m,   ‖G_{m+1} − G_m‖_2 ≤ 5q^m.
+
+Since q ≤ 1/2, G_m converges in X to a function F with ‖F‖_X ≤ 2C_1, and ‖F − G_m‖_2 ≤ 10q^m. Fix j. Since β²/(80q) = N_0, the condition b_j^{(m)} ≥ 20q^m means N_0^mb_j ≥ 20. Let m be the least integer m ≥ 0 with this property. Then b_j^{(m)} > q^m, hence |(G_m,ψ_j)| ≥ b_j^{(m)}, and
+|(F,ψ_j)| ≥ b_j^{(m)} − 10q^m ≥ ½b_j^{(m)} = ½(β²/80)^mb_j. If m ≥ 1, then N_0^{m−1}b_j < 20, so (β²/80)^m = N_0^{−ςm} ≥ (b_j/(20N_0))^ς ≥ (β²/1600)b_j^ς; for m = 0 this is trivial. Altogether
+
+    |(F,ψ_j)| ≥ (β²/3200)b_j^{1+ς} ≥ (β²/3200)b_j^{2/p} = (β²/3200)a_j,
+
+because b_j ≤ 1 and 1+ς ≤ 2/p. The function 3200β^{−2}F has the required properties. ∎
+
+## 9. The black boxes
+
+Both were compared with the sources.
+* Kislyakov, Studia Math. 113 (1995), Theorem 4 (p. 183, scan of the journal): "For every F ∈ L^∞(𝕋) with ‖F‖_∞ ≤ 1 and every 0 < ε ≤ 1 there exists a function G ∈ U^∞ with the following properties: |G| + |F−G| = |F|; m{F ≠ G} ≤ ε‖F‖_1; ‖G‖_{U^∞} ≤ const(1+log ε^{−1})." The norm is the one in the statements file.
+* Nazarov 1997, end of Section 3 (author's TeX file): "If ‖f‖_{L^∞(𝕋)} ≤ 1, then for every δ ∈ (0,1/2), say, there exists g ∈ U(𝕋) such that ‖f−g‖_{L²(𝕋)} ≤ δ while ‖g‖_{U(𝕋)} ≤ C log(1/δ)."
+* The second follows from the first: take ε = δ²/4, so ‖F − G‖_2² ≤ m{F ≠ G} ≤ δ²/4, because |F−G| ≤ |F| ≤ 1. The Fejér means G∗K_N are trigonometric polynomials with ‖G∗K_N‖_U ≤ ‖G‖_U (the norm is invariant under rotations and K_N ≥ 0, ∫K_N dm = 1), and G∗K_N → G in L². So g = G∗K_N for large N has the required properties.
+
+Only the second form is used, and only in Section 3. The theorem of Nazarov on L^∞ and C(𝕋) is not used; Step 2 for k = 0 is a version of his argument (functional Φ_B in Section 3 of his paper).
+
+## 10. Special cases and tests
+
+* *One function, a_1 = 1.* The claim is ‖ψ‖_{X*} ≥ c(β), which is the trivial necessary condition.
+* *X = L^∞, 𝒢_k(h) = h.* Then E_k = 0, (2.2) gives h_k = 0 for k ≥ 1, and the construction stops after one step, with ‖F‖_∞ ≤ Cβ^{−3}. This is Nazarov's proof (he has β^{−3} for this argument and β^{−2} with another functional).
+* *All ψ_j equal up to factors, or linearly dependent.* Allowed by (B); the proof does not use independence.
+* *Infinitely many j.* No limit over finite subsystems is taken. The functional contains all indices from the beginning, and every index is "small" for finitely many steps only.
+* *Unbounded ψ_j.* The functions Σ±a_jψ_j may be unbounded at every step; this is why the constraints |H − H_{i−1}| ≤ λ_i are needed, and why old constraints must be kept (otherwise H_k ∈ 𝓗_{k−1} fails and (2.2) breaks down).
+* *Where the claim is not trivial.* An approximation of the L^∞ solution with one error E ≠ 0 leaves infinitely many bad indices in general, and the norm of a one-step approximation with error ≪ min a_j is unbounded. The repair in Section 2 costs only a convergent series.
+
+`code_blind_A/scheme_exact.py` runs the construction with exact maximum points (enumeration of all sign patterns) for 300 random systems with up to 10 functions, 10 steps and adversarial errors, and once more with small balls, where the constraints are active on up to 97% of T. No violation of Steps 1–3; the inequalities that express maximality hold up to rounding.
+`second_difference.py`: the largest value found for the quotient in (7.1) is 2. No proof depends on these tests.
+
+## 11. Points that a checker should look at first
+
+1. (2.2): both comparisons are admissible (H_{k−1} ∈ 𝓗_k and H_k ∈ 𝓗_{k−1}), and the quadratic terms cancel.
+2. Step 2: P vanishes where one of the k+1 constraints is more than half used; |P| ≤ λ_k/2 needs a_j ≤ 2λ_k/β and λ_i ≥ λ_k for i ≤ k.
+3. Step 3: once a_j > 2λ_k/β, the total later change of (S_k+H_k,ψ_j) is at most β²a_j/100.
+4. Section 3: the logarithm: λ_k/ε_{k+1} = 2^{4k+13}/β.
+
+## 12. Literature
+
+The search was made after the proofs in Sections 1–8 had been written down (22 December 2026, from 01:01 PT on; web searches, OpenAlex, Math-Net.Ru, the text of the sources below).
+
+*Known before.*
+* de Leeuw, Katznelson, Kahane 1977: C(𝕋) is large for the trigonometric system. Kislyakov 1981 (quoted in his paper in Ann. Inst. Fourier 38 (1988)): the same for U(𝕋), even with the additional condition f̂(n) = 0 for n < 0.
+* Nazarov 1997, introduction: U(𝕋) is known to be large for orthonormal systems with sup_j‖ψ_j‖_∞ < ∞; the general method needs, for instance, a bound of the ψ_j in L²log^{2+δ}L.
+* Nazarov 1997, end of Section 3: under (B) and (N_β) there is F ∈ U(𝕋) with |(F,ψ_j)| ≥ a_j if Σa_j²|log a_j|^γ < ∞ for some γ > 2. He writes that he first thought he could prove that U(𝕋) is large, then found a mistake, and in the concluding remarks that the question is open.
+* The same paper contains the conjecture that X is large with respect to {ψ_j} if and only if there is c > 0 such that for all b_j > 0 with Σb_j² = 1 some f ∈ X with ‖f‖_X = 1 has Σb_j|(f,ψ_j)| ≥ c; he believes that it is false in general.
+* K. Ball 1991 (plank theorem for symmetric bodies): every Banach space, functionals of norm 1, and Σa_j < 1. F. Lust-Piquard 1997: spaces of matrices.
+
+*Later work.* The only citing paper listed in OpenAlex (coded apertures, 2019) and the survey of plank theorems arXiv:2203.05540 (version of October 2025, Section 5.3) use or quote only the theorem for L^p. I found no paper that treats U(𝕋) under (B) and (N_β), and no theorem like Theorems 2, 2⁺ or 3.
+
+*Verdict.* Theorem 1 answers the question that Nazarov left open in 1997, and it is new as far as I can tell; so are Theorem 2 and the additions. The ingredients are known: Bang's argument in the form of Nazarov, the correction theorem of Kislyakov, and, for the choice of the penalties, the idea of smooth variational principles (Borwein–Preiss).
+
+## 13. Files opened
+
+In the repository only `blind_statements_A.md`. Outside: the scan of Kislyakov's paper and the author's TeX file of Nazarov's paper (web archive copies, in /tmp), opened at 00:47–00:50 PT, after version 1 of this report (Sections 0–6) had been saved at 00:43 PT.
+
+*Disclosure.* At about 01:02 PT, after Sections 1–8 had been written, one web search (on the conjecture about large spaces) returned a snippet from the public copy of this repository: two rows of its problem table, on N140 and N141. The page was not opened and the search was not continued. The snippet says nothing about N139, and nothing in this report was changed because of it.

@@ -109,3 +109,15 @@ The deduction now cites Lemmas 2.1 and 2.2 together with (1.3).
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (01:02 PT, 22 December 2026): acknowledgment and version line only; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 4.
+
+1. First page (layout only). Old: "\maketitle" New: "\maketitle\enlargethispage{\baselineskip}"
+2. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+3. Version line "Version 1.1, 22 December 2026" on the first page.
+
+No theorem, proof, number or other sentence changed.
+
+md5: `main.tex` 3d1a3ef06ba27a691d44846d00846462, `main.pdf` a7640c79e4fcde6bf1a4dfe2744b6364. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

@@ -1,8 +1,8 @@
 Curated by Paata Ivanisvili
 
-# Second reading of A3 and A4 of `audit_hostile_A.md`, and a closed bound for all d
+# Second reading of A3 and A4 of `audit_hostile_A.md`; a closed bound for all d; limits of the method; notes on T_5
 
-Reader B (author of `blind_reconstruction_A.md`). Times are Pacific time, 21–22 December 2026. Files read: `audit_hostile_A.md`, `constructor_A.md`, `extension.py`, the outputs `*.out` of the code folders, and the phase list `extension_phases.json`.
+Reader B (author of `blind_reconstruction_A.md`). Times are Pacific time, 21–22 December 2026. Files read: `audit_hostile_A.md`, `constructor_A.md`, `extension.py`, the outputs `extension.out`, `certificate.out`, `certificate_audit.out`, and the phase list `extension_phases.json`.
 Own programs: `code_extension_B/` (nothing imported from the other code folders).
 
 ## 0. Verdicts
@@ -14,7 +14,8 @@ Own programs: `code_extension_B/` (nothing imported from the other code folders)
 | Consequence χ_IID(T_d) ∈ {4,5} for 7 ≤ d ≤ 9 and χ_IID(T_d) ∈ {5,6} for 10 ≤ d ≤ 13 | **VALID**. For d ≤ 12 the upper bounds have a second, independent proof (Theorem A, one phase, (H) for (9,5) and (12,6)); only d = 13 needs the certificate for (13,6) and Proposition 7 |
 | Which theorem turns the certificate into colourings | **Proposition 7 of `constructor_A.md`** (with fix F3), not Theorem A; details in Section 3 |
 | New: two more certificates, (16,7) and (20,8) (Section 2) | **PROVED** (same program): χ_IID(T_d) ≤ 7 for d ≤ 16 and ≤ 8 for d ≤ 20 |
-| New: limits of the method (Section 7) | **Theorem C**: condition (H) of Proposition 7 fails for (5,3), (7,4), (10,5), (14,6) and more pairs, for every list of phases and every type-dependent activation. So Proposition 7 gives k-colourings exactly for d ≤ 4, 6, 9, 13 (k = 3, 4, 5, 6) |
+| New: limits of the method (Section 6) | **Theorem C**: condition (H) of Proposition 7 fails for (5,3), (7,4), (10,5), (14,6) and more pairs, for every list of phases and every type-dependent activation. So Proposition 7 gives k-colourings exactly for d ≤ 4, 6, 9, 13 (k = 3, 4, 5, 6) |
+| χ_IID(T_5) | undecided (3 or 4); notes in Section 7 |
 | New: a closed bound for all d (Section 4) | **Theorem B:** χ_IID(T_d) ≤ k for every k ≥ 3 and every d ≤ k ln k + 1. So χ_IID(T_d) ≤ (1+o(1)) d/ln d |
 
 **Distance from the first moment bound:** the first moment bound of Theorem 2 forbids k colours only for d ≥ 2k ln k − ln k (to first order). So the closed bound loses a factor tending to 2 in k. This factor cannot be removed on the side of the construction: by Rahman–Virág, χ_IID(T_d) ≥ (1−o(1)) d/ln d, so Theorem B is asymptotically optimal and it is the first moment bound that is off by the factor 2 (Section 5).
@@ -56,7 +57,7 @@ This is Lemma 3 of `blind_reconstruction_A.md`: attach one rooted copy of the tr
 | (9,5) | 89 | 429 | 25 | 2.145 | 0.09177 | 0.000311 | 0.12334 | −0.000360 | 2·10^{−33} |
 | (13,6) | 114 | 496 | 47 | 2.48 | 0.02523 | 0.000310 | 0.09117 | −0.000609 | 5·10^{−30} |
 
-All values agree with `code_audit_A/extension.out`. Both certificates are **confirmed**.
+All values agree with `code_audit_A/extension.out`. Both certificates are **confirmed**. The same program also confirms the constructor's certificates for (4,3), (5,4) and (6,4) (`phases_constructor.json`, same values as in both earlier checks).
 
 **Two further certificates (mine).** A phase search with the same priority rule (smallest list first, then most uncoloured neighbours; `phases_B.json`), checked with the same program, gives (H) for (16,7) (204 phases, length 2.565, h ≥ 0.0777, z_T ≥ 9·10^{−6}, B(end) ≤ −0.00058) and for (20,8) (182 phases, length 2.745, h ≥ 0.0277, z_T ≥ 9·10^{−6}, B(end) ≤ −0.00032). By Proposition 7 and Lemma 1.1, χ_IID(T_d) ≤ 7 for d ≤ 16 and χ_IID(T_d) ≤ 8 for d ≤ 20. With Theorem 2: χ_IID(T_d) ∈ {6,7} for d = 15, 16 and χ_IID(T_20) ∈ {7,8}.
 
@@ -149,25 +150,25 @@ For 3/2 ≤ λ ≤ 16 this is checked in exact rational arithmetic on cells of l
 
 *Small d.* Theorem B gives exactly the values of k_A for d ≤ 11; for larger d it is sometimes one larger. The one-phase rule is not the best possible of its kind: (13,6), (16,7) and (20,8) have certificates with type-dependent phases (Section 2), while k_A(13) = 7, k_A(16) = 8 and k_A(20) = 9.
 
-## 7. Limits of the method: Theorem C
+## 6. Limits of the method: Theorem C
 
 In one step of the constructor's scheme every type t may be activated with its own probability εp_t (Lemma 6 of `constructor_A.md`). In the time s of its Section 8 this gives, for the types with a_t ≥ 1 (activating vertices without uncoloured neighbours changes neither S, h nor B),
 
-(7.1)  z′ = Ez − h(z)·Σ_t w_t e_t/a_t, w_t = p_t a_t z_t / Σ_r p_r a_r z_r ≥ 0, Σ_t w_t = 1.
+(6.1)  z′ = Ez − h(z)·Σ_t w_t e_t/a_t, w_t = p_t a_t z_t / Σ_r p_r a_r z_r ≥ 0, Σ_t w_t = 1.
 
-Condition (H) of Proposition 7 is the case where w is concentrated on one type in each phase; the one-phase rule of Theorem A is the case p ≡ 1 (w_t = a_t z_t/S). In every case S(z(s)) = d·e^{−2s}, because S(Ez) = −2S(z) + h(z) and Σ_t w_t S(e_t)/a_t = 1.
+Condition (H) of Proposition 7 is the case where w is concentrated on one type in each phase; the one-phase rule of Theorem A is the case p ≡ 1 (w_t = a_t z_t/S); along this path 1 − h/S equals m(x) = x g′(x)/g(x) at x = e^{−s} (checked numerically to 10^{−11}), so its condition (H) says that h > 0 for all s > 0. In every case S(z(s)) = d·e^{−2s}, because S(Ez) = −2S(z) + h(z) and Σ_t w_t S(e_t)/a_t = 1.
 
-**Theorem C.** Let (d,k) be a pair of the table below. Let w_t(s) ≥ 0 be measurable with Σ_t w_t(s) = 1, and let z solve (7.1) with z(0) = e_{(d,k)}. If h(z(r)) ≥ 0 for 0 ≤ r ≤ s, then s < s₁(d,k) and B(z(s)) ≥ c(d,k)·S(z(s)) > 0. In particular (H) fails for (d,k) for every list of phases, also when several types are activated in the same step with any type-dependent probabilities; and the one-phase condition of Theorem A fails.
+**Theorem C.** Let (d,k) be a pair of the table below. Let w_t(s) ≥ 0 be measurable with Σ_t w_t(s) = 1, and let z solve (6.1) with z(0) = e_{(d,k)}. If h(z(r)) ≥ 0 for 0 ≤ r ≤ s, then s < s₁(d,k) and B(z(s)) ≥ c(d,k)·S(z(s)) > 0. In particular (H) fails for (d,k) for every list of phases, also when several types are activated in the same step with any type-dependent probabilities; and the one-phase condition of Theorem A fails.
 
 | (d,k) | (5,3) | (7,4) | (8,4) | (9,4) | (10,5) | (11,5) | (12,5) | (13,5) | (14,5) |
 |---|---|---|---|---|---|---|---|---|---|
 | s₁ | 0.247 | 0.733 | 0.398 | 0.274 | 0.918 | 0.555 | 0.419 | 0.336 | 0.279 |
-| c | 2.280 | 1.617 | 3.468 | 4.886 | 1.001 | 3.301 | 4.995 | 6.481 | 7.851 |
+| c | 2.27 | 1.61 | 3.46 | 4.88 | 1.00 | 3.30 | 4.99 | 6.48 | 7.85 |
 
 | (d,k) | (14,6) | (15,6) | (16,6) | (17,6) | (18,6) | (19,6) | (19,7) |
 |---|---|---|---|---|---|---|---|
-| s₁ | 0.765 | 0.580 | 0.476 | 0.404 | @S18 | @S19 | 0.648 |
-| c | 1.313 | 3.474 | 5.281 | 6.909 | @C18 | @C19 | 2.084 |
+| s₁ | 0.765 | 0.580 | 0.476 | 0.404 | 0.352 | 0.310 | 0.648 |
+| c | 1.31 | 3.47 | 5.28 | 6.90 | 8.39 | 9.81 | 2.08 |
 
 *Proof.* Let G(τ) = h^T e^{Eτ} and L(τ) = B^T e^{Eτ} (row vectors with components G_t, L_t), K(τ) = max_t max(−G_t(τ)/a_t, 0) and Λ(τ) = max_t max(L_t(τ)/a_t, 0). Write η(r) = h(z(r)) and suppose η ≥ 0 on [0,s]. By the variation of constants formula
 
@@ -177,12 +178,36 @@ Let φ be the continuous solution of the linear Volterra equation φ = G_{(d,k)}
 
   B(z(s)) = L_{(d,k)}(s) − ∫_0^s η(r) Σ_t w_t(r) L_t(s−r)/a_t dr ≥ L_{(d,k)}(s) − ∫_0^s φ^+(r) Λ(s−r) dr =: b(s).
 
-`limits.py` proves φ < 0 at s₁ and b(s) ≥ c·S(s) on [0,s₁]. G_t and L_t are polynomials in x = e^{−τ} with rational coefficients (E lowers a and is diagonal otherwise), computed exactly; on intervals of length 1/1000 (1/2000 for (5,3)) their suprema are bounded by Bernstein coefficients in exact arithmetic, and the Volterra equation and the integral for b by sums of these suprema, rounded outwards. A floating-point test with random controls (`t5_notes/control_test.py`) found no violation of η ≤ φ or B ≥ b. ∎
+`limits.py` proves φ < 0 at s₁ and b(s) ≥ c·S(s) on [0,s₁]. G_t and L_t are polynomials in x = e^{−τ} with rational coefficients (E lowers a and is diagonal otherwise), computed exactly; on intervals of length 1/1000 their suprema are bounded by Bernstein coefficients in exact arithmetic, and the Volterra equation and the integral for b by sums of these suprema, rounded outwards. (s₁ is a multiple of 1/1000; the values of c are rounded down.) A floating-point test with 400 random controls for each of (5,3), (7,4), (10,5) (`t5_notes/control_test.py`) found no violation of η ≤ φ or B ≥ b beyond the discretisation error, and controls that keep h ≥ 0 up to s = 0.246 for (5,3) and 0.730 for (7,4): the bound s₁ is nearly sharp. ∎
 
 **Consequence: the exact range of the method.** By the certificates for (4,3), (6,4), (9,5), (13,6), by Theorem C, and by Theorem 2 (no k-colourings at all for d ≥ 6, 10, 15, 20 and k = 3, 4, 5, 6), the largest d for which (H) holds for (d,k) is exactly 4, 6, 9, 13 for k = 3, 4, 5, 6. So Proposition 7, with any number of phases and any type-dependent activation, gives FIID k-colourings of T_d exactly for d ≤ 4, 6, 9, 13 (k = 3, 4, 5, 6). It cannot decide χ_IID(T_5), χ_IID(T_7), χ_IID(T_10) or χ_IID(T_14).
 
 What Theorem C does not cover: activation or colour choices that depend on the neighbours of the activated vertex, or colours that are not used symmetrically.
 
-## 6. Files and limits
+## 7. Notes on χ_IID(T_5) (information; no theorem)
 
-`code_extension_B/`: `check_phases.py` (Section 2), `closed_bound.py` (4.3), `closed_bound_large_k.py` (4.4 (c)), `table.py` (Section 5), `cross_check.py` (exact checks of the reformulation 4.1 against g − xg′ computed as a polynomial, of (∗) at the points j/400 for 3 ≤ k ≤ 40, and of Lemma 4.1 on grids), with outputs `*.out`. Theorem B is new in this file and has been checked only by its author; it should be read by a second person before use. Theorem B depends on Theorem A of `blind_reconstruction_A.md`, which has not been audited by anyone else yet (the audit of Theorem 1 concerns `constructor_A.md`).
+χ_IID(T_5) ∈ {3,4} remains undecided. Neither direction is within reach of the methods that I tried.
+
+**Algorithms.**
+- By Theorem C the greedy method with forced colours cannot 3-colour T_5, whatever the activation probabilities are: the chains of forced colourings become critical at s ≈ 0.25, long before the uncoloured part breaks into finite components (B/S ≥ 2.27 then, and B/S < 0 is needed).
+- Using the colours in an unequal way helps, but not enough. In a numerical search over piecewise constant controls with three separate colours (`t5_notes/asym.cpp`), the best value of B/S reached before the forced chains become critical is 1.16; it is reached by a first phase with one colour only (a random greedy independent set). Choosing at each step the vertex and colour with the smallest forced chain among 10 or 100 random candidates is worse than a random choice on random 5-regular graphs (`t5_notes/smart_greedy.cpp`).
+- Simulated annealing on a random 5-regular graph with 10⁵ vertices leaves 0.032, 0.013, 0.0052 monochromatic edges per vertex after 10², 10³, 10⁴ sweeps (`t5_notes/anneal.cpp`). This is consistent with *approximate* FIID 3-colourings of T_5, but it proves nothing, and it says nothing about exact ones.
+
+**Why it is hard: criticality.** Let the *free* 3-colouring of T_5 be the invariant process in which each vertex has a colour different from its parent, chosen uniformly among the two possible ones. It is a Markov chain on the tree with second eigenvalue −1/2, and (d−1)·(1/2)² = 1: 3-colouring T_5 is exactly at the Kesten–Stigum point. For the Ising model the analogous question seems to be open: Nam, Sly and Zhang (arXiv:2012.09484) construct a factor of IID beyond the uniqueness regime only for tanh β ≤ c(d−1)^{−1/2} with a small absolute constant c, not up to the critical value (d−1)^{−1/2}. If the free 3-colouring of T_5 is an FIID process, then χ_IID(T_5) = 3.
+
+**Obstructions.** The free 3-colouring of T_5 satisfies every necessary condition for FIID processes that I know and tested:
+- the edge–vertex inequality (d/2)H(edge) ≥ (d−1)H(vertex), with margin ln 3 − (5/2)ln(3/2) = 0.0849 (this is also the first moment exponent). For tree-indexed Markov chains its blow-ups and the star–edge inequality are equivalent to it;
+- the inequalities of Backhausz–Gerencsér–Harangi for pairs at distance k, for i neighbours of a vertex, for paths with four vertices (margin 0.042), and H(S_k) ≥ (d−1)^k H(vertex) for the sphere S_k: exactly for k = 1, 2, by Monte Carlo for 3 ≤ k ≤ 6 (ratio 1.029 for k = 1 and about 1.0325 for k ≥ 2; `t5_notes/hsk_mc.py`);
+- the correlation bound of Backhausz–Szegedy–Virág: the colour correlation at distance k is 2^{−k} = (d−1)^{−k/2} in absolute value.
+So no argument that uses only these conditions can exclude FIID 3-colourings of T_5. The simplest overlap argument (overlap gap property) also gives nothing: the first moment exponent of pairs of 3-colourings with P(equal colours) = α is ≥ 0.0849 for all 1/3 ≤ α ≤ 1 on the symmetric line (`t5_notes/pair_ogp.py`), and for many copies coupled through a random set of revealed vertices of the free colouring the conditional exponent was positive at all densities tested (`t5_notes/revealed.py`).
+
+**Small facts about FIID 3-colourings of T_5 (all elementary).**
+- *Colour densities.* The edge law of an invariant proper 3-colouring is determined by its colour densities: μ_ij = (1−2p_k)/2 for {i,j,k} = {1,2,3}. So the edge–vertex inequality is a condition on (p₁,p₂,p₃) only, and it forces every density into about [0.248, 0.406] (computed numerically).
+- *Infinite 2-coloured components.* For a pair {i,j} let D_ij be the expected number of neighbours of colour in {i,j} of a vertex with colour in {i,j}. Each edge lies in exactly one pair and each vertex in two pairs, so the averages of D_ij over the three pairs, weighted with the densities p_i+p_j, sum to 5 with total weight 2; hence D_ij ≥ 5/2 for some pair. In finite trees the average degree is < 2, so in this pair the components are not all finite, and the FIID process 2-colours infinite components. This is no contradiction: the FIID 5-colourings of T_9 (Section 2) have a pair with D_ij ≥ 9/4.
+- *A sufficient condition.* If T_5 has an FIID independent set I such that all components of T_5 − I are finite, then χ_IID(T_5) = 3 (colour I with 3 and the finite trees with 1 and 2). Such a set needs density > 3/8, because the expected degree inside finite components is < 2. The edge–vertex inequality allows FIID independent sets of T_5 only up to density 0.3887. So such a set would have to be almost extremal.
+
+**What would be needed.** Positive: an FIID construction of the free 3-colouring at its critical point, or a construction whose forced chains are not controlled by the greedy method. Negative: a necessary condition for FIID processes that fails at the Kesten–Stigum point; none is known to me.
+
+## 8. Files and limits
+
+`code_extension_B/`: `check_phases.py` (Section 2), `closed_bound.py` (4.3), `closed_bound_large_k.py` (4.4 (c)), `table.py` (Section 5), `limits.py` (Theorem C), `cross_check.py` (exact checks of the reformulation 4.1 against g − xg′ computed as a polynomial, of (∗) at the points j/400 for 3 ≤ k ≤ 40, and of Lemma 4.1 on grids), with outputs `*.out`; `phases_B.json`, `phases_constructor.json` (phase lists); `t5_notes/` (numerics for Section 7, with outputs). Theorem B is new in this file and has been checked only by its author; it should be read by a second person before use. Theorem B depends on Theorem A of `blind_reconstruction_A.md`, which has not been audited by anyone else yet (the audit of Theorem 1 concerns `constructor_A.md`). Theorem C is also new and unaudited; its computation uses exact arithmetic, but the program has been checked by its author only. Section 7 contains information, not theorems. Resource note: one test (`control_test.py`, first run) used several threads of a linear algebra library for about two minutes by mistake; everything else ran as a single process with low priority.

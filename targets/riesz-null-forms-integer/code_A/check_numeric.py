@@ -3,8 +3,10 @@
 
 (A) multipliers of the forms of forms_alldim.json in dimension d, three ways:
     direct quadrature of the kernel; the Gamma formula (2.9); the series (2.8) over the coefficients of C^n;
-(B) descent: the kernel I_j B' for s'=13, j=7 (so s=6) is computed by a three-dimensional integral; its vertex sum is compared with p_6, and its multipliers in
-    dimension d=12 (a pair for which the original kernel is not positive) are computed by quadrature and compared with sum_n A_{l,n} sum_k w_{n,k} m'_{n+2k}.
+    (the kernel is integrated by parts in t and evaluated in the form (2.3), which avoids cancellations near the collision y=z);
+(B) descent: the kernel I_j B' for s'=9, j=3 (so s=6) and j=2.5 (s=6.5) is computed by a three-dimensional integral; its vertex sum is compared with p_s, and its
+    multipliers in dimension d=12 (pairs for which the kernel of the first paper is not positive) are computed by quadrature and compared with the series
+    sum_n A_{l,n} sum_k w_{n,k} m'_{n+2k}, see Remark 3.6.
 usage: python3 check_numeric.py
 """
 import json
@@ -58,6 +60,25 @@ def quad(K, d, ls, taus, n=24):
         bl = om * (val * g) @ wh
         for tau in taus:
             out[l, tau] = 2 * np.sum(wt * bl * np.cos(tau * t))
+    return out
+
+
+def quad_parts(d_, d, ls, taus):
+    """the same integral as 2 [M_l(T) cos(tau T) + tau int_0^T M_l sin(tau t) dt], M = L at PQ=1 in the form (2.3)"""
+    H = d_["H"]
+    Ws = [[(tuple(m), float(Fr(c))) for m, c in W] for W in d_["W"]]
+    t, wt, h, wh = panels(24)
+    t = np.r_[t, 14.0]
+    T, TH = np.meshgrid(t, h, indexing="ij")
+    P, Q, R = np.exp(T), np.exp(-T), 4 * np.sinh(T / 2) ** 2 + 4 * np.sin(TH / 2) ** 2
+    X = -4 * np.sin(TH) ** 2 / R
+    M = 2 * np.sinh(T) * R ** (1 - H) * sum(X ** k * sum(v * P ** a * Q ** b * R ** c for (a, b, c), v in W) for k, W in enumerate(Ws))
+    la, out = (d - 2) / 2, {}
+    om = 2 * np.pi ** ((d - 1) / 2) / math.gamma((d - 1) / 2)
+    for l in ls:
+        Ml = om * (M * eval_gegenbauer(l, la, np.cos(TH)) / eval_gegenbauer(l, la, 1.0) * np.sin(TH) ** (d - 2)) @ wh
+        for tau in taus:
+            out[l, tau] = 2 * (Ml[-1] * np.cos(tau * 14.0) + tau * np.sum(wt * Ml[:-1] * np.sin(tau * t[:-1])))
     return out
 
 
@@ -133,16 +154,17 @@ if __name__ == "__main__":
     print("Output of check_numeric.py (floating point; not used in the proofs)")
     for s, d in ((5, 9), (7, 14), (9, 13), (11, 16), (13, 17)):
         H, K, beta, B, p = load(s)
-        q = quad(lambda P, Q, R: ev(B, P, Q, R), d, (0, 1, 2, 5), (0.6, 4.0))
+        q = quad_parts(DATA[str(s)], d, (0, 1, 2, 5), (0.6, 4.0))
         for (l, tau), v in q.items():
             print("(A) s=%d d=%d l=%d tau=%.1f: quadrature %.7e, Gamma formula %.7e, series %.7e" % (s, d, l, tau, v, gamma_formula(beta, d, l, tau), series(H, K, p, d, l, tau)), flush=True)
-    H, K, beta, B, p = load(13)
-    j, s, d = 7, 6, 12
-    Kj = lift(B, j)
-    c = 24 * np.pi ** j * math.gamma((s + 1) / 2) ** 2 / math.gamma(7) ** 2
-    for a, b, g in ((1.0, 1.4, 0.8), (1.0, 2.9, 1.2), (0.3, 1.0, 1.7)):
-        S = Kj(np.array(a), np.array(b), np.array(g)) + Kj(np.array(a), np.array(g), np.array(b)) + Kj(np.array(b), np.array(g), np.array(a))
-        print("(B) vertex sum of I_7 B' / (c p_6) = %.9f" % (float(S) / (c * ps(s, a, b, g))), flush=True)
-    q = quad(Kj, d, (0, 1, 2), (0.6, 3.0), n=8)
-    for (l, tau), v in q.items():
-        print("(B) s=6 d=12 l=%d tau=%.1f: quadrature %.6e, formula %.6e" % (l, tau, v, descended(H, K, p, 13, j, d, l, tau)), flush=True)
+    H, K, beta, B, p = load(9)
+    for j in (3, 2.5):
+        s, d = 9 - j, 12
+        Kj = lift(B, j, 40, 24)
+        c = 16 * np.pi ** j * math.gamma((s + 1) / 2) ** 2 / math.gamma(5) ** 2
+        for a, b, g in ((1.0, 1.4, 0.8), (1.0, 2.9, 1.2), (0.3, 1.0, 1.7)):
+            S = Kj(np.array(a), np.array(b), np.array(g)) + Kj(np.array(a), np.array(g), np.array(b)) + Kj(np.array(b), np.array(g), np.array(a))
+            print("(B) s'=9 j=%.1f s=%.1f: vertex sum / (c p_s) = %.9f" % (j, s, float(S) / (c * ps(s, a, b, g))), flush=True)
+        q = quad(lift(B, j, 20, 10), d, (0, 1, 2), (0.6, 3.0), n=5)
+        for (l, tau), v in q.items():
+            print("(B) s=%.1f d=12 l=%d tau=%.1f: quadrature %.4e, series %.6e" % (s, l, tau, v, descended(H, K, p, 9, j, d, l, tau)), flush=True)

@@ -93,21 +93,21 @@ The next results show that the Dini condition, which is known to be sufficient, 
 where $\omega:(0,2]\to(0,\infty)$ is nondecreasing and $\omega(0+)=0$, and $h\in C(\overline\Omega)$, $h\not\equiv0$, is harmonic in $\Omega$ with $h=0$ on $\partial\Omega\cap B_1$.
 
 \begin{theorem}\label{thm:dich}
-There are $c_2>0$ and $C_2<\infty$ depending only on $d$, and $\rho_0\in(0,\frac1{256}]$ depending only on $L$ and $\omega$, such that for every $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$ the following holds. If $N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, then $N_h(p,\rho)\le2N_h(p,r)+C_2$ for all $0<\rho\le r$.
+There are $c_2>0$ and $C_2<\infty$ depending only on $d$, and $\rho_0\in(0,\frac1{256}]$ depending only on $L$ and $\omega$, such that for every $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$ the following holds. If $N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, then $N_h(p,\rho)\le N_h(p,r)+C_2$ for all $0<\rho\le r$.
 \end{theorem}
 
-Hence at each boundary point $p\in\partial\Omega\cap B_{1/4}$ either $N_h(p,\cdot)$ is bounded, or $N_h(p,r)>\frac{c_2}{\omega(128r)}-C_2$ for all $0<r\le\rho_0$, so that $N_h(p,r)\to\infty$ with a definite rate. Combined with the growth bound of \cite{LMNN} this gives a condition for uniform boundedness.
+Hence at each boundary point $p\in\partial\Omega\cap B_{1/4}$ either $N_h(p,\cdot)$ is bounded, or $N_h(p,r)>\frac{c_2}{\omega(128r)}-C_2$ for all $0<r\le\rho_0$. That $N_h(p,\cdot)$ is bounded or tends to infinity is due to Kriventsov and Li \cite{KL}; new here are the rate and the bound at all smaller scales. Combined with the growth bound of \cite{LMNN} they give a condition for uniform boundedness.
 
 \begin{theorem}\label{thm:bdd}
-There is an absolute constant $C$ such that, if
+There is an absolute constant $C_*$ such that, if
 \begin{equation}\label{eq:cond}
-\lim_{r\to0}\omega(r)\exp\Bigl(C\int_r^1\omega(t)\,\frac{dt}t\Bigr)=0,
+\liminf_{r\to0}\,\omega(r)\exp\Bigl(C_*\int_r^1\omega(t)\,\frac{dt}t\Bigr)=0,
 \end{equation}
 then $\sup\{N_h(p,r):p\in\partial\Omega\cap B_{1/4},\ 0<r<\frac1{16}\}\le\Phi(M(h))<\infty$, where $M(h)$ is the supremum of $N_h(p,r)$ over $p\in\partial\Omega\cap B_{1/4}$ and $\frac{\rho_0}2\le r<\frac1{16}$, and the function $\Phi$ depends only on $d$, $L$ and $\omega$.
 \end{theorem}
 
 \begin{corollary}\label{cor:log}
-The conclusion of Theorem~\textup{\ref{thm:bdd}} holds if $\limsup_{r\to0}\omega(r)\log\frac1r<\frac1C$. Then $h$ vanishes to finite order at every point of $\partial\Omega\cap B_{1/4}$.
+The conclusion of Theorem~\textup{\ref{thm:bdd}} holds if $\limsup_{r\to0}\omega(r)\log\frac1r<\frac1{C_*}$. Then $h$ vanishes to finite order at every point of $\partial\Omega\cap B_{1/4}$.
 \end{corollary}
 
 For example, $\omega(r)=c/\log(1/r)$ with small $c>0$ and $\omega(r)=1/(\log(1/r)\log\log(1/r))$, for small $r$, are admissible, although $\int_0\omega(t)\,dt/t=\infty$. As far as we know, Theorems~\ref{thm:main}--\ref{thm:bdd} are new.
@@ -475,22 +475,22 @@ and $\frac{\log2+2v}{\log2-v}\le1+7v$.
 A function that is homogeneous of degree $n$ in a half-space has the doubling index $(2n+d)\log2$. For $k\ge1$ let $\mu_k=(2k+1+d)\log2$, the value for the degree $k+\frac12$.
 
 \begin{lemma}\label{l:nocross}
-There is $c_1=c_1(d)\in(0,1)$ with the following property. Let $r_0>0$, let $D$ be $\tau$-flat in $B(p,64r_0)$ and let $u\in C(\overline D)$, $u\not\equiv0$, be harmonic in $D$ with $u=0$ on $\partial D\cap B(p,64r_0)$. If $k\ge1$ is an integer, $\tau(1+\mu_k)\le c_1$ and $N_u(p,r_0)\le\mu_k-1$, then $N_u(p,2^{-i}r_0)\le\mu_k$ for all integers $i\ge0$.
+There is $c_1=c_1(d)\in(0,1)$ with the following property. Let $r_0>0$, let $D$ be $\tau$-flat in $B(p,64r_0)$ and let $u\in C(\overline D)$, $u\not\equiv0$, be harmonic in $D$ with $u=0$ on $\partial D\cap B(p,64r_0)$. If $k\ge1$ is an integer, $\tau(1+\mu_k)\le c_1$ and $N_u(p,r_0)\le\mu_k-\frac12$, then $N_u(p,2^{-i}r_0)\le\mu_k$ for all integers $i\ge0$.
 \end{lemma}
 \begin{proof}
-Let $\ell_0\ge3$ be an integer, to be chosen depending only on $d$; then $c_1$ will be chosen small, depending on $d$ and $\ell_0$. By $C$ we denote constants depending only on $d$, and by $C'$ constants depending on $d$ and $\ell_0$. We may assume $\tau>0$. Write $\mu=\mu_k$, $\kappa=k+\frac12$, $\lambda=\mu/\log2=2\kappa+d$, $N(r)=N_u(p,r)$ and $H(r)=H_u(p,r)$. Suppose that the lemma fails and let $i\ge1$ be minimal with $N(2^{-i}r_0)>\mu$. By Lemma~\ref{l:one}, $N(2^{-j}r_0)\le(1+C_1\tau)N(2^{-j+1}r_0)$ for $j\ge1$.
+Let $\ell_0\ge3$ be an absolute integer, to be chosen in Step~4; then $c_1\le\frac1{216d}$ will be chosen small, depending on $d$ and $\ell_0$. By $C'$ we denote constants depending on $d$ and $\ell_0$. We may assume $\tau>0$. As $1+\mu_k>4$, we have $\tau<\frac1{128}$, so Lemmas~\ref{l:conv} and~\ref{l:one} apply. Write $\mu=\mu_k$, $\kappa=k+\frac12$, $\lambda=\mu/\log2=2\kappa+d$, $N(r)=N_u(p,r)$ and $H(r)=H_u(p,r)$. Suppose that the lemma fails and let $i\ge1$ be minimal with $N(2^{-i}r_0)>\mu$. By Lemma~\ref{l:one}, $N(2^{-j}r_0)\le(1+C_1\tau)N(2^{-j+1}r_0)$ for $j\ge1$.
 
-\emph{Step 1: many scales.} If $i\le\ell_0+3$, then $N(2^{-i}r_0)\le e^{C_1(\ell_0+3)\tau}(\mu-1)\le\mu-1+2C_1(\ell_0+3)\tau\mu\le\mu$ for small $c_1$. So $i\ge\ell_0+4$. Let $\rho=2^{-i}r_0$. For $1\le l\le\ell_0+3$ we have $N(2^l\rho)\le\mu$, because $i$ is minimal, and $N(2^l\rho)\ge(1+C_1\tau)^{-l}N(\rho)\ge\mu-C'c_1$. Also $\mu<N(\rho)\le(1+C_1\tau)\mu$. Hence
+\emph{Step 1: many scales.} If $i\le\ell_0+3$, then $N(2^{-i}r_0)\le e^{C_1(\ell_0+3)\tau}(\mu-\frac12)\le\mu-\frac12+2C_1(\ell_0+3)\tau\mu\le\mu$ for small $c_1$. So $i\ge\ell_0+4$. Let $\rho=2^{-i}r_0$. As $i$ is minimal,
 \begin{equation}\label{eq:near}
-|N(2^l\rho)-\mu|\le C'c_1\qquad(0\le l\le\ell_0+3).
+N(\rho)>\mu,\qquad N(2^l\rho)\le\mu\quad(1\le l\le\ell_0+3).
 \end{equation}
 We rescale so that $\rho=1$ and $p=0$. Then $D$ is $\tau$-flat in $B_{2^{\ell_0+7}}$.
 
 \emph{Step 2: $H$ is nearly a power.} We apply Lemma~\ref{l:conv} with $R_1=2^{\ell_0+5}$. Let $G(t)=\log H_u(x_1,e^t)$ and $a=|x_1|=2^{\ell_0+7}\tau$. Then $a\mu\le C'c_1$ and $B(x_1,r-a)\subset B_r\subset B(x_1,r+a)$ for $r>a$. By \eqref{eq:near},
 \[
-G(\log(2^{\ell_0+4}-a))-G(\log(2^{\ell_0+3}+a))\le N(2^{\ell_0+3})\le\mu+C'c_1,\qquad G(\log(2+a))-G(\log(1-a))\ge N(1)\ge\mu .
+G(\log(2^{\ell_0+4}-a))-G(\log(2^{\ell_0+3}+a))\le N(2^{\ell_0+3})\le\mu,\qquad G(\log(2+a))-G(\log(1-a))\ge N(1)>\mu .
 \]
-The lengths of the two intervals of $t$ differ from $\log2$ by at most $3a$. So the mean slope of $G$ is at most $\lambda+C'c_1$ on the first one and at least $\lambda-C'c_1$ on the second one. By convexity all one-sided derivatives of $G$ on $[\log3,\log2^{\ell_0+3}]$ differ from $\lambda$ by at most $C'c_1$. Put $g_0=G(\log4)-\lambda\log4$. For $4\le r\le2^{\ell_0+2}$ the number $H(r)$ lies between $H_u(x_1,r-a)$ and $H_u(x_1,r+a)$. So
+The first interval of $t$ has length at least $\log2-a$ and the second one at most $\log2+2a$, if $a\le\frac1{100}$. So the mean slope of $G$ is at most $\lambda(1+3a)\le\lambda+C'c_1$ on the first one and at least $\lambda(1-3a)\ge\lambda-C'c_1$ on the second one. By convexity all one-sided derivatives of $G$ on $[\log3,\log2^{\ell_0+3}]$ differ from $\lambda$ by at most $C'c_1$. Put $g_0=G(\log4)-\lambda\log4$. For $4\le r\le2^{\ell_0+2}$ the number $H(r)$ lies between $H_u(x_1,r-a)$ and $H_u(x_1,r+a)$. So
 \begin{equation}\label{eq:pow}
 |\log H(r)-g_0-\lambda\log r|\le C'c_1\qquad(4\le r\le2^{\ell_0+2}).
 \end{equation}
@@ -503,22 +503,22 @@ Let $\tilde H(r)=\int_{\HH\cap B_r}\tilde u^2$. Since $H(r/(1+\tau))\le\tilde H(
 \tilde H(r)=e^{g_0}r^\lambda(1+\varepsilon(r)),\qquad|\varepsilon(r)|\le C'c_1\qquad(5\le r\le2^{\ell_0+1}).
 \end{equation}
 
-\emph{Step 3: an estimate uniform in $k$.} Let $\Sph_+=\Sph^{d-1}\cap\HH$ and $U(t,\omega)=e^{-\kappa t}\tilde u(e^t\omega)$. All norms in this step are norms in $L^2(\R\times\Sph_+,dt\,d\omega)$. Let $\phi\in C_c^\infty((\log5,\log2^{\ell_0+1}))$. We claim that for $c_1\le c(d)$
+\emph{Step 3: an estimate uniform in $k$.} Let $\Sph_+=\Sph^{d-1}\cap\HH$, with points $\zeta$, and $U(t,\zeta)=e^{-\kappa t}\tilde u(e^t\zeta)$. All norms in this step are norms in $L^2(\R\times\Sph_+,dt\,d\zeta)$. Let $\phi\in C_c^\infty((\log5,\log2^{\ell_0+1}))$. We claim that
 \begin{equation}\label{eq:res}
 \|\phi U\|^2\le400\bigl(\|\phi'U\|^2+\|\phi''U\|^2\bigr).
 \end{equation}
-By \eqref{eq:flateq}, $\Delta\tilde u=\dv F$ with $F=-(A-I)\nabla\tilde u$. Write $F(e^t\omega)=e^{(\kappa-1)t}(\Phi_r(t,\omega)\omega+\Phi_\omega(t,\omega))$ with $\Phi_\omega\perp\omega$. Then
+By \eqref{eq:flateq}, $\Delta\tilde u=\dv F$ with $F=-(A-I)\nabla\tilde u$. Write $F(e^t\zeta)=e^{(\kappa-1)t}(\Phi_r(t,\zeta)\zeta+\Phi_\zeta(t,\zeta))$ with $\Phi_\zeta\perp\zeta$. Then
 \begin{equation}\label{eq:Phi}
-|\Phi|:=(\Phi_r^2+|\Phi_\omega|^2)^{1/2}\le3\tau\,e^{(1-\kappa)t}|\nabla\tilde u(e^t\omega)| .
+|\Phi|:=(\Phi_r^2+|\Phi_\zeta|^2)^{1/2}\le3\tau\,e^{(1-\kappa)t}|\nabla\tilde u(e^t\zeta)| .
 \end{equation}
-In polar coordinates the equation reads $\cL U=(\partial_t+\kappa+d-2)\Phi_r+\dv_\omega\Phi_\omega$ with $\cL=(\partial_t+\kappa)^2+(d-2)(\partial_t+\kappa)+\Delta_\omega$. Since $2\phi'U_t=\partial_t(2\phi'U)-2\phi''U$,
+In polar coordinates the equation reads $\cL U=(\partial_t+\kappa+d-2)\Phi_r+\dv_\zeta\Phi_\zeta$ with $\cL=(\partial_t+\kappa)^2+(d-2)(\partial_t+\kappa)+\Delta_\zeta$. Since $2\phi'U_t=\partial_t(2\phi'U)-2\phi''U$,
 \begin{equation}\label{eq:LphiU}
 \begin{aligned}
-\cL(\phi U)={}&(\partial_t+\kappa+d-2)(\phi\Phi_r)-\phi'\Phi_r+\dv_\omega(\phi\Phi_\omega)\\
+\cL(\phi U)={}&(\partial_t+\kappa+d-2)(\phi\Phi_r)-\phi'\Phi_r+\dv_\zeta(\phi\Phi_\zeta)\\
 &+\partial_t(2\phi'U)-\phi''U+(2\kappa+d-2)\phi'U .
 \end{aligned}
 \end{equation}
-Let $(Y_j)$ be an orthonormal basis of $L^2(\Sph_+)$ consisting of Dirichlet eigenfunctions. These are spherical harmonics odd in $y_d$, of degree $n=n_j\in\{1,2,\dots\}$, and $-\Delta_\omega Y_j=n(n+d-2)Y_j$. We take the Fourier transform in $t$ and the component along $Y_j$. Then $\cL$ becomes the multiplication by
+This is understood weakly: $\phi U\in H^1_0(\R\times\Sph_+)$ and $\phi\Phi\in L^2$ have compact support in $t$, and the test functions vanish on $\R\times\partial\Sph_+$, so there are no boundary terms. Let $(Y_j)$ be an orthonormal basis of $L^2(\Sph_+)$ consisting of Dirichlet eigenfunctions. These are spherical harmonics odd in $y_d$, of degree $n=n_j\in\{1,2,\dots\}$, and $-\Delta_\zeta Y_j=n(n+d-2)Y_j$. We test \eqref{eq:LphiU} with $e^{-i\xi t}Y_j(\zeta)$. Then $\cL$ becomes the multiplication by
 \[
 (i\xi+\kappa)^2+(d-2)(i\xi+\kappa)-n(n+d-2)=(i\xi+\kappa-n)(i\xi+\kappa+n+d-2).
 \]
@@ -526,19 +526,19 @@ As $\kappa\in\frac12+\Z$, the modulus $K$ of this number satisfies $K\ge\max(\fr
 \[
 \frac{|i\xi+\kappa+d-2|}K\le4,\quad\frac{\sqrt{n(n+d-2)}}K\le2,\quad\frac{|\xi|}K\le\frac1q<\frac12,\quad\frac1K\le\frac2q<1,\quad\frac{2\kappa+d-2}K\le4 .
 \]
-The vector fields $\nabla_\omega Y_j/\sqrt{n_j(n_j+d-2)}$ are orthonormal. So the components of $\dv_\omega(\phi\Phi_\omega)$, divided by $\sqrt{n_j(n_j+d-2)}$, have square sum at most $\int|\phi\Phi_\omega|^2d\omega$. By Plancherel's theorem \eqref{eq:LphiU} gives
+The vector fields $\nabla_\zeta Y_j/\sqrt{n_j(n_j+d-2)}$ are orthonormal. So the components of $\dv_\zeta(\phi\Phi_\zeta)$, divided by $\sqrt{n_j(n_j+d-2)}$, have square sum at most $\int|\phi\Phi_\zeta|^2d\zeta$. By Plancherel's theorem \eqref{eq:LphiU} gives
 \begin{equation}\label{eq:sum}
-\|\phi U\|\le4\|\phi\Phi_r\|+2\|\phi\Phi_\omega\|+\|\phi'\Phi_r\|+6\|\phi'U\|+\|\phi''U\| .
+\|\phi U\|\le4\|\phi\Phi_r\|+2\|\phi\Phi_\zeta\|+\|\phi'\Phi_r\|+6\|\phi'U\|+\|\phi''U\| .
 \end{equation}
-Let $\eta$ be a Lipschitz function with compact support in $(\log5,\log2^{\ell_0+1})$. We test \eqref{eq:flateq} with $\psi^2\tilde u$, where $\psi(y)=\eta(\log|y|)\,|y|^{(2-d)/2-\kappa}$. As $\frac12I\le A\le\frac32I$, we get $\int\psi^2|\nabla\tilde u|^2\le36\int\tilde u^2|\nabla\psi|^2$, and $|\nabla\psi|\le|y|^{-d/2-\kappa}(|\eta'|+(\kappa+\frac d2)|\eta|)$. In the variables $t$, $\omega$ this says that
+Let $\eta$ be a Lipschitz function with compact support in $(\log5,\log2^{\ell_0+1})$. We test \eqref{eq:flateq} with $\psi^2\tilde u$, where $\psi(y)=\eta(\log|y|)\,|y|^{(2-d)/2-\kappa}$. As $\frac12I\le A\le\frac32I$, we get $\int\psi^2|\nabla\tilde u|^2\le36\int\tilde u^2|\nabla\psi|^2$, and $|\nabla\psi|\le|y|^{-d/2-\kappa}(|\eta'|+(\kappa+\frac d2)|\eta|)$. In the variables $t$, $\zeta$ this says that
 \[
 \|\eta\,e^{(1-\kappa)t}\nabla\tilde u\|\le6(\kappa+d)\bigl(\|\eta U\|+\|\eta'U\|\bigr).
 \]
-By \eqref{eq:Phi}, $\|\eta\Phi\|\le18\tau(\kappa+d)(\|\eta U\|+\|\eta'U\|)$, and $\tau(\kappa+d)\le d\,\tau(1+\mu)\le d\,c_1$. We use this for $\eta=\phi$ and $\eta=\phi'$ in \eqref{eq:sum}. If $18d\,c_1\le\frac1{12}$, the terms with $\Phi$ can be absorbed and $\|\phi U\|\le14\|\phi'U\|+3\|\phi''U\|$. This implies \eqref{eq:res}.
+By \eqref{eq:Phi}, $\|\eta\Phi\|\le18\tau(\kappa+d)(\|\eta U\|+\|\eta'U\|)$, and $\tau(\kappa+d)\le d\,\tau(1+\mu)\le d\,c_1$. We use this for $\eta=\phi$ and $\eta=\phi'$ in \eqref{eq:sum}. As $18d\,c_1\le\frac1{12}$, the terms with $\Phi$ can be absorbed and $\|\phi U\|\le14\|\phi'U\|+3\|\phi''U\|$. This implies \eqref{eq:res}.
 
-\emph{Step 4: contradiction.} Let $q\ge0$ be a $C^1$ function with compact support in $(\log5,\log2^{\ell_0+1})$. As $U^2\,dt\,d\omega=\tilde u^2|y|^{-\lambda}\,dy$, \eqref{eq:pow2} and an integration by parts give
+\emph{Step 4: contradiction.} Let $q\ge0$ be a $C^1$ function with compact support in $(\log5,\log2^{\ell_0+1})$. As $U^2\,dt\,d\zeta=\tilde u^2|y|^{-\lambda}\,dy$, \eqref{eq:pow2} and an integration by parts give
 \[
-\int q\int_{\Sph_+}U^2\,d\omega\,dt=\int(\lambda q-q')\,e^{-\lambda t}\tilde H(e^t)\,dt=e^{g_0}\Bigl[\lambda\int q\,dt+\int(\lambda q-q')\,\varepsilon(e^t)\,dt\Bigr].
+\int q\int_{\Sph_+}U^2\,d\zeta\,dt=\int(\lambda q-q')\,e^{-\lambda t}\tilde H(e^t)\,dt=e^{g_0}\Bigl[\lambda\int q\,dt+\int(\lambda q-q')\,\varepsilon(e^t)\,dt\Bigr].
 \]
 Fix $0\ne\phi_0\in C_c^\infty((0,1))$ and let $\phi(t)=\phi_0((t-\log5)/\ell)$ with $\ell=\log(2^{\ell_0+1}/5)$. If $c_1$ is small, depending on $\ell_0$ and $\phi_0$, then, since $\lambda\ge1$,
 \begin{gather*}
@@ -549,20 +549,24 @@ Together with \eqref{eq:res} this is false if $\ell$ is larger than an absolute 
 \end{proof}
 
 \subsection{Proof of Theorem~\ref{thm:dich}}
-Let $c_1$ be the constant of Lemma~\ref{l:nocross}, decreased so that $C_1c_1\le1$. Put $c_2=\frac{c_1}4$ and $C_2=d+7$. Let $N=N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, i.e.\ $2\bar\tau(r)(N+d+7)\le c_1$. Let $\frac r2<\rho'\le r$. By the monotonicity of $H_h(p,\cdot)$ and Lemma~\ref{l:one},
+Let $c_1$ be the constant of Lemma~\ref{l:nocross}, $c_2=\frac{c_1}4$ and $C_2=d+7$. Write $H=H_h(p,\cdot)$, $N=N_h(p,r)$ and $\bar\tau=\bar\tau(r)$. Assume $N\le\frac{c_2}{\omega(128r)}-C_2$, i.e.\ $2\bar\tau(N+d+7)\le c_1$.
+
+First we show that $N_h(p,\rho')\le N+1$ for $\frac r2\le\rho'\le r$. Let $\alpha=\log\frac r{\rho'}$ and take $R_1=8r$ in Lemma~\ref{l:conv}, $G(t)=\log H_h(x_1,e^t)$, $a=|x_1-p|=vr$, $v=32\bar\tau\le\frac14$. We have
 \[
-N_h(p,\rho')\le\log\frac{H_h(p,2r)}{H_h(p,r/2)}=N_h(p,r)+N_h(p,\tfrac r2)\le(2+C_1\bar\tau(r))N\le2N+1 .
+N_h(p,\rho')-N=\log\frac{H(r)}{H(\rho')}-\log\frac{H(2r)}{H(2\rho')} .
 \]
-Let $k\ge1$ be the smallest integer with $\mu_k\ge2N+2$. As $\mu_{k+1}-\mu_k=2\log2$ and $\mu_1<d+3$, we have $\mu_k\le2N+d+4$. So $\bar\tau(\rho')(1+\mu_k)\le\bar\tau(r)(2N+d+5)\le c_1$ and $N_h(p,\rho')\le\mu_k-1$. By Lemma~\ref{l:nocross} with $r_0=\rho'$, $N_h(p,2^{-i}\rho')\le\mu_k\le2N+C_2$ for all $i\ge0$. Every $\rho\in(0,r]$ has the form $2^{-i}\rho'$ with $\frac r2<\rho'\le r$. \qed
+Let $\sigma$ be the mean slope of $G$ on $[\log(\rho'-a),\log(r+a)]$, an interval of length at most $\alpha+4v$. The first logarithm is at most $\sigma(\alpha+4v)$. To the right of $\log(r+a)$ the slopes of $G$ are at least $\sigma$. As $2\rho'\ge r$, the second logarithm is at least $\sigma\log\frac{2r-a}{2\rho'+a}\ge\sigma(\alpha-2v)$ if $2r-a>2\rho'+a$; otherwise $\alpha\le2v$, and it is at least $0\ge\sigma(\alpha-2v)$. In the same way $N\ge\sigma\log\frac{2-v}{1+v}\ge\frac\sigma3$. So $N_h(p,\rho')\le N+6v\sigma\le N+576\bar\tau N\le N+288c_1\le N+1$.
+
+Let $k\ge1$ be the smallest integer with $\mu_k\ge N+\frac32$. As $\mu_{k+1}-\mu_k=2\log2<\frac32$ and $\mu_1<d+3$, we have $\mu_k\le N+d+3$. So $\bar\tau(1+\mu_k)\le c_1$ and $N_h(p,\rho')\le\mu_k-\frac12$ for $\frac r2<\rho'\le r$. By Lemma~\ref{l:nocross} with $r_0=\rho'$ and $\tau=\bar\tau$, $N_h(p,2^{-i}\rho')\le\mu_k\le N+C_2$ for all $i\ge0$. Every $\rho\in(0,r]$ has the form $2^{-i}\rho'$ with $\frac r2<\rho'\le r$. \qed
 
 \subsection{Proof of Theorem~\ref{thm:bdd} and Corollary~\ref{cor:log}}
-Let $C=2C_1/\log2$ and $M=M(h)$. As $N_h$ is continuous on the compact set $\overline{\partial\Omega\cap B_{1/4}}\times[\frac{\rho_0}2,\frac1{16}]$, $M<\infty$. For $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$ let $J\ge0$ be the integer with $2^Jr\in(\frac{\rho_0}2,\rho_0]$. We use Lemma~\ref{l:one} at the scales $2^jr$, $0\le j<J$. Since $\bar\tau(2^jr)\log2\le\int_{2^jr}^{2^{j+1}r}\bar\tau(t)\frac{dt}t$,
+Let $C_*=2C_1/\log2$ and $M=M(h)$. As $N_h$ is continuous on the compact set $\overline{\partial\Omega\cap B_{1/4}}\times[\frac{\rho_0}2,\frac1{16}]$, $M<\infty$. For $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$ let $J\ge0$ be the integer with $2^Jr\in(\frac{\rho_0}2,\rho_0]$. We use Lemma~\ref{l:one} at the scales $2^jr$, $0\le j<J$. Since $\bar\tau(2^jr)\log2\le\int_{2^jr}^{2^{j+1}r}\bar\tau(t)\frac{dt}t$,
 \begin{equation}\label{eq:growth}
-N_h(p,r)\le M\exp\Bigl(C_1\sum_{j<J}\bar\tau(2^jr)\Bigr)\le M\,\cE(r),\qquad\cE(r)=\exp\Bigl(C\int_{128r}^1\omega(t)\frac{dt}t\Bigr).
+N_h(p,r)\le M\exp\Bigl(C_1\sum_{j<J}\bar\tau(2^jr)\Bigr)\le M\,\cE(r),\qquad\cE(r)=\exp\Bigl(C_*\int_{128r}^1\omega(t)\frac{dt}t\Bigr).
 \end{equation}
-By \eqref{eq:cond} there is $r_1\in(0,\rho_0]$, depending only on $d,L,\omega$ and $M$, with $\omega(128r_1)(M\cE(r_1)+C_2)\le c_2$. By \eqref{eq:growth}, $N_h(p,r_1)\le\frac{c_2}{\omega(128r_1)}-C_2$ for all $p\in\partial\Omega\cap B_{1/4}$. So Theorem~\ref{thm:dich} gives $N_h(p,\rho)\le2M\cE(r_1)+C_2$ for $\rho\le r_1$. For $r_1\le\rho\le\rho_0$ we use \eqref{eq:growth} and for $\frac{\rho_0}2\le\rho<\frac1{16}$ the definition of $M$. This proves Theorem~\ref{thm:bdd}.
+By \eqref{eq:cond} there is $r_1\in(0,\rho_0]$, depending only on $d,L,\omega$ and $M$, with $\omega(128r_1)(M\cE(r_1)+C_2)\le c_2$. By \eqref{eq:growth}, $N_h(p,r_1)\le\frac{c_2}{\omega(128r_1)}-C_2$ for all $p\in\partial\Omega\cap B_{1/4}$. So Theorem~\ref{thm:dich} gives $N_h(p,\rho)\le M\cE(r_1)+C_2$ for $\rho\le r_1$. For $r_1\le\rho\le\rho_0$ we use \eqref{eq:growth} and for $\frac{\rho_0}2\le\rho<\frac1{16}$ the definition of $M$. This proves Theorem~\ref{thm:bdd}.
 
-If $\omega(r)\le\frac{c'}{\log(1/r)}$ for small $r$ with $Cc'<1$, then $\int_r^1\omega(t)\frac{dt}t\le K+c'\log\log\frac1r$, so $\omega(r)\exp(C\int_r^1\omega\frac{dt}t)\le c'e^{CK}(\log\frac1r)^{Cc'-1}\to0$. If $N_h(p,\cdot)\le S$, then $H_h(p,2^{-j}r)\ge e^{-jS}H_h(p,r)$, so $h$ vanishes to finite order at $p$. This proves Corollary~\ref{cor:log}. \qed
+If $\omega(r)\le\frac{c'}{\log(1/r)}$ for small $r$ with $C_*c'<1$, then $\int_r^1\omega(t)\frac{dt}t\le K+c'\log\log\frac1r$, so $\omega(r)\exp(C_*\int_r^1\omega\frac{dt}t)\le c'e^{C_*K}(\log\frac1r)^{C_*c'-1}\to0$. If $N_h(p,\cdot)\le S$, then $H_h(p,2^{-j}r)\ge e^{-jS}H_h(p,r)$, so $h$ vanishes to finite order at $p$. This proves Corollary~\ref{cor:log}. \qed
 
 \section{Remarks}
 

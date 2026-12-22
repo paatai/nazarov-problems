@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.1 (01:01 PT, 22 December 2026): a credit to A. Stancu; the novelty statement is restricted; the paper stays FINAL
+
+A. Stancu, *The homothety conjecture for centrally symmetric bodies of revolution*, arXiv:2612.31613v1 (18 December 2026, unrefereed), Theorem 1, proves the statement on bodies of flotation, for one delta and without regularity assumptions, for origin-symmetric convex bodies of revolution in R^n, n >= 3, and for origin-symmetric planar convex bodies with an axis of symmetry. This is the case p = 1 of Theorem 1.3 and a part of Theorem 1.1. Our proof was found on 21 December 2026, independently and by a different method. Not contained there: planar symmetric bodies without an axis of symmetry, the bodies of Theorem 1.3 with p, q >= 2, and the theorems on the body of buoyancy. The sentence on novelty at the end of Section 1.2 and the first paragraph of Section 1.3 say so; one reference added.
+No theorem, proof or number changed. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Checked: Theorem 1 of the preprint and the outline of its proof were read; the proof was not checked line by line.
+16 pages. `main.tex` md5 `81a71c8d02bb1a9b80316a97c8a54efb`, `main.pdf` md5 `5e5e84f32dc35d1ffaf115aa3f33b7a0`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `0acfb7c5ef81f3118a9b1ba2219b6b68`, `main.pdf` md5 `0635bdae15ae0080bb543e320b5885f5`; its record follows. The paper stays FINAL.
+
 # STATUS: `paper/flotation-homothety-symmetric`
 
 **Title:** The homothety conjecture for symmetric planar convex bodies and symmetric bodies of revolution

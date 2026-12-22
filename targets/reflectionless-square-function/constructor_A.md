@@ -57,7 +57,8 @@ For κ=0 this is the identity of `targets/riesz-square-function`. There the posi
 | Theorem 1, Theorem 2 | [proved] | Proposition 6.3 |
 | Theorem 3 | [proved] | Theorem 1, [EN18, Lemma 2.2], a Cotlar type inequality, [JN18, Lemma 8.4] |
 | Proposition 5.4 fails at κ_c=2(k-s) for an integer k in (s,s+1) (10.1); k-planes are reflectionless in the sense of [JN18] (10.2) | [proved] | [JN18, Section 4] (definition) |
-| The plane lemma (10.2), hence N052(a) for s in [4/3,2) | [conditional on the plane lemma, which is open] | – |
+| N052(a) for s in [4/3,2) (10.2) | [conditional on the plane lemma, which is open] | – |
+| Proposition 10.1: N052(a) for s in [4/3,3/2) | [conditional on the positivity statement (RP), which is open] | – |
 | multiplier formula and its sign, numerical check | [numerical] | `code_A/check_multiplier_kappa.py` |
 
 ---
@@ -180,7 +181,7 @@ If μ is 1-nice, then θ_ν<=min(1,m r^{-s}), Φ<=m, H_κ(ε)<∞, m<=(2R)^s. J_
 
 where C_κ depends on d,s,κ_1 and also on κ.
 
-For η=1, (b) says |J^0| <= C{(H_κ(ε)mR^{-κ})^{1/2}+mR^{-κ}}, because mR^{-s}<=2^s. (b) uses only this for Theorem 1; the parameter η and (c) are needed for the exponents of Theorem 2.
+For η=1, (b) says |J^0| <= C{(H_κ(ε)mR^{-κ})^{1/2}+mR^{-κ}}, because mR^{-s}<=2^s. Theorem 1 uses only this case; the parameter η and (c) are needed for the exponents of Theorem 2.
 
 **4.1. Facts from [JN18].** Let μ be a non-trivial 1-nice reflectionless measure (if μ=0 there is nothing to prove). Here K=K_s, α=1. For δ>0 let K_δ(v)=K_s(v)(|v|/max(|v|,δ))^{s+1}; so |K_δ(v)|<=min(|v|^{-s},δ^{-s}), K_δ is odd, and
 |K_δ(u)-K_δ(v)|<=C|u-v||u|^{-s-1} if |u-v|<=|u|/2. Let S_δ=-T̄_{μ,δ}(1) with the function T̄_{μ,δ}(1) of [JN18, Definition 3.4]. Then S_δ is a continuous R^d-valued function on R^d and
@@ -387,7 +388,7 @@ By Proposition 6.3(a), h_κ(4^JR)<=C(4^JR)^{s-κ}, so the first term tends to 0 
 
 **7.3. Question 10.4.** For 1<s<4/3 there is no non-zero μ. For s>=4/3, (a) gives an exponent larger than s/2 if and only if 4k>s(3s+3-2k), that is 3s^2+(3-2k)s-4k<0. For k=2 this is s<(1+√97)/6; for k=3, s<(1+√17)/2; for k=4, s<(5+√217)/6; for k>=5 there is no such s in (k-1,k), because at s=k-1 the left side is k^2-5k>=0 and it is increasing in s there. (b) gives an exponent larger than s/2 along a sequence of radii for every s, because 2k/3>s/2.
 
-**7.4. Remark (what was used).** In 7.1 only the upper bound μ(B(0,R))=O(R^s) at infinity enters at the end. For 1<s<4/3 a stronger statement is true: a nice measure with μ(B(0,R_j))=o(R_j^κ) for some R_j->∞ and some κ<2(⌈s⌉-s), reflectionless, is zero, for all non-integer s with (P).
+**7.4. Remark (what was used).** In 7.1 only the upper bound μ(B(0,R))=O(R^s) at infinity enters at the end. In the same way, for every non-integer s with (P), a nice reflectionless measure with μ(B(0,R_j))=o(R_j^κ) for some R_j->∞ and some κ<2(⌈s⌉-s) is zero.
 
 ---
 
@@ -422,20 +423,20 @@ So ν is a non-zero nice reflectionless measure, in contradiction to Theorem 1. 
 |---|---|---|---|
 | N052(a) | s non-integer, μ reflectionless with μ(B(x,r))<=r^s; is μ=0? | yes for 1<s<4/3 and every d>=3 (Theorem 1) | non-integer s in [4/3,d-1) |
 | N052(b), N051 | integer s, AD-regular reflectionless measures flat? | nothing (see 10.3) | everything recorded on the sheets |
-| N055 | μ != 0 reflectionless for 1<s<d-1; is μ(B(0,R))>=R^{s/2+ε} for large R? | yes for s in (1,4/3) (there is no such μ), and yes for s in [4/3,8/5), (2,12/5), and (3,16/5) with 5<=d<=11 (Theorem 2). For all non-integer s with (P), so for all non-integer s if d<=11: μ(B(0,R))>=cR^κ for every κ<κ*=min{2,2(⌈s⌉-s)} | the other s; the strong form ε=s/2 |
+| N055 | μ != 0 reflectionless for 1<s<d-1; is μ(B(0,R))>=R^{s/2+ε} for all large R? | yes for 1<s<1.808 (for s<4/3 there is no such μ), 2<s<2.561, and 3<s<3.288 if d<=11 (Theorem 2(a)). Along a sequence of radii: yes for every non-integer s with (P), so for every non-integer s if d<=11, with every exponent below 2⌈s⌉/3 (Theorem 2(b)). Also μ(B(x,r))=o(r^t) for μ-a.e. x and all t<⌈s⌉ (Theorem 2(c)) | all large R for the other non-integer s; integer s; the strong form ε=s/2 |
 | N047 | sup_{R^d}|R^sμ|<=C sup_{supp μ}|R^sμ| for ρ>=0 continuous, 1<=s<d-1 | yes for 1<s<4/3, every d>=3 (Theorem 3) | s=1 and s in [4/3,d-1) |
 
 *Remarks.*
 1. Theorem 1 holds for every nice reflectionless measure in the sense of [JN19]. In [JN13] and [PT15] reflectionless measures are also assumed to have a bounded operator R^s_μ; such measures are nice if they have no atoms (David), so they are included.
 2. For the first open case d=3, 1<s<2 of N052(a) and of N047 the part 1<s<4/3 is settled.
 3. By [JN19, Proposition 3.2], Theorem 1 gives a power Wolff-energy bound (N041) for 1<s<4/3 with some exponent p. This is weaker than the bound with p=2 of `targets/riesz-square-function`.
-4. For integer s the argument cannot start: Step 3 of Section 6 begins at arbitrarily small κ>0, and at κ=0 the condition (NI) fails, because the flat measure H^s|_L is reflectionless and s-homogeneous about each of its points.
+4. For integer s the argument cannot start: the induction in Lemma 6.2 begins at arbitrarily small κ>0, and at κ=0 the condition (NI) fails, because the flat measure H^s|_L is reflectionless and s-homogeneous about each of its points.
 
 ---
 
 # 10. The obstruction for 4/3<=s
 
-**10.1. Where the method stops.** Proposition 6.1 holds for κ_1<κ*=min{2,2(⌈s⌉-s)}, and Theorem 1 needs κ_1>s.
+**10.1. Where the method stops.** Proposition 6.3 holds for κ<2(⌈s⌉-s), and Theorem 1 needs κ>s.
 - *κ<2.* For κ>=2 the subtraction of w(x) in Q_x no longer makes the Mellin integral converge: the strip s'-1<σ<s' of 3.2 requires κ<2. For κ->2 the argument a_0=(κ/2-1)/2 of the l=0 multiplier tends to a pole of Γ.
 - *σ=s+κ/2 an integer k.* Let s<k<s+1 and κ_c=2(k-s), so σ=k at κ=κ_c. On a k-plane L all square functions with the moment condition of 5.2 for κ_c vanish: V^ψ_r(H^k|_L)(x)=r^{k-s}∫_0^∞φ(t)t^{k-1}dt∫_{L∩S}Y=0 for x in L.
   *Proposition 5.4 is false at κ_c, for every choice of N.* Take s in (1,2), k=2, ν=π^{-1}H^2|_{L∩B(0,1)}; then θ_ν<=1. For x in B(0,1/2), r<=1/2: θ_ν(x,r)=r^{2-s}, so θ_ν^2r^{-κ_c}=1 and H_{κ_c}(ε)>=(1/4)log(1/(2ε))->∞. The right side of 5.4 stays bounded: V^ψ_rν vanishes at distance >=Cr from the edge of the disc,
@@ -443,7 +444,7 @@ So ν is a non-zero nice reflectionless measure, in contradiction to Theorem 1. 
   The same example shows that for every fixed N the constant C in 5.4 is at least c_N/|κ-κ_c| for κ close to κ_c (the integral ∫_εr^{κ_c-κ}dr/r gives the factor 1/|κ-κ_c| on the left; on the right V^ψ_rν=O(|κ-κ_c|r^{2-s}) away from the edge).
 - For 1<s<2 the only integer in (s,s+1) is 2, and κ_c=2(2-s) is larger than s exactly when s<4/3. This is the range of Theorem 1.
 
-**10.2. The smallest missing step.** Suppose that Proposition 6.1 were true for some κ>κ_c=2(k-s). Then a nice reflectionless μ could not dominate c'H^k|_{L∩B(x_0,ϱ)} with c'>0, because then θ_{χ_Rμ}(x,r)>=c''r^{k-s} for x in L∩B(x_0,ϱ/2), r<=ϱ/2, and ∫_0r^{2(k-s)-κ}dr/r=∞.
+**10.2. The smallest missing step.** Suppose that Proposition 6.3(a) were true for some κ>κ_c=2(k-s). Then a nice reflectionless μ could not dominate c'H^k|_{L∩B(x_0,ϱ)} with c'>0, because then θ_{χ_Rμ}(x,r)>=c''r^{k-s} for x in L∩B(x_0,ϱ/2), r<=ϱ/2, and ∫_0r^{2(k-s)-κ}dr/r=∞.
 So an extension of Theorem 1 to s>=4/3 by this route must use the reflectionless property in the lower bound (Section 5, where it is not used), to control the scales at which μ looks like a k-plane with small density. The smallest missing lemma is:
 *(plane lemma, 4/3<=s<2)* there are κ_1>s, ε_0>0 and C such that for every κ in (0,κ_1], every nice reflectionless μ and 0<ε<=R, the pairs (x,r), r>=ε, for which μ(x+r.)/μ(B(x,r)) is ε_0-close to a multiple of H^2 on a 2-plane contribute to H_κ(ε) at most (1/2)H_κ(ε)+C(ε^{-κ}∫_0^∞Φω_κ(r/ε)dr/r+mR^{-κ}).
 For the other good pairs the compactness argument of 5.3 works for every κ in (0,2), uniformly for κ in compact subsets of (0,2) (a limit that is σ-homogeneous about each of its points, σ in (1,3), is an atom or a multiple of H^2 on a 2-plane). With the plane lemma, Sections 6 and 7 give N052(a) for s in [4/3,2). (If d=3 and s>=3/2, then s+κ_1>d is needed, and Theorem 4 has to be used for s'<d+1. For smooth densities this is possible: w is C^1, the multiplier β_l(ξ) grows at most like |ξ|^{s'-d}, and the bounds (4.1) hold for K_{s'}*φ_ε=∇(|.|^{1-s'}*φ_ε)/(1-s').)
@@ -456,7 +457,20 @@ Fix y_0 in L. For y in supp f, |ψ_{N,y}(x)-ψ_{N,y_0}(x)|<=C/N, and this differ
 **10.4. Ideas that were tried and failed.**
 - *Mixtures of exponents* J=Σc_jJ_{κ_j}: each form has its own Mellin centre σ_j=s+κ_j/2, and the corresponding weights r^{-κ_j} differ, so the null measures of one form are not controlled by the other at small scales.
 - *Negative κ* (exponents s-κ' and s, 0<κ'<2): then (NI) asks for no integer in [s-κ'/2,s], but the scheme only gives ∫∫θ_ν^2r^{κ'}(dr/r)dν<=CmR^{κ'}, which already follows from θ_ν<=1.
-- *Adding other zero-sum terms* (v_b(y)-v_b(x))|x-y|^{-(2σ-b)} to Q_x so that 2-planes become null and the form stays positive: a linear program over the multipliers (scripts not kept) gave no solution for most κ>κ_c, only near κ_c or with very large coefficients. [numerical, inconclusive]
+- *Adding other zero-sum terms* (v_b(y)-v_b(x))|x-y|^{-(2σ-b)} to Q_x so that 2-planes become null and the form stays positive: a linear program over the multipliers (`lp_flat_null.py`) gave no solution for most κ>κ_c, only near κ_c or with very large coefficients. [numerical, inconclusive]
+- *Positive forms that vanish on all 2-planes.* More generally one can look for forms Q'_x>=0 with ∫Q'_xdν=∫Q_xdν which vanish for every 2-plane through x; for the multipliers M_l of Q'_x this means M_l>=0 on the real line and M_l(i(σ-2))=0 for all even l. For d=3 linear programs with general three-point kernels gave no such form (the scripts are not kept); a form that seemed to work violated the second condition for large l. [numerical, inconclusive]
+
+**10.5. A sufficient condition (conditional).** Let d>=3, 4/3<=s<3/2, κ_c=2(2-s) and κ in (s,3-s); so κ_c<=s<κ and s'=s+κ<3. For a finite measure ν, x in supp ν and r>0 let D_ν(x,r) be the infimum over c>=0 and affine 2-planes L of sup_f|∫f dλ-c∫_Lf dH^2|, where λ(F)=r^{-s}ν(x+rF) and f runs over the 1-Lipschitz functions supported in B(0,1). Let J^0(κ,ε;ν)=(1/2)∬K_s(a-b).[F(a)-F(b)]dν(a)dν(b), F=K_{s'}*φ_ε*φ_ε*ν, as in 4.2.
+
+(RP) *there is c_0>0 with liminf_{ε->0}J^0(κ,ε;ν) >= c_0∫∫_0^∞D_ν(x,r)^2r^{-κ}(dr/r)dν(x) for all finite ν with compact support, θ_ν<=1 and ∫∫_0^∞θ_ν^2r^{-κ'}(dr/r)dν<∞ for every κ'<κ_c.*
+
+*Proposition 10.1 (conditional).* If (RP) holds for s and some κ in (s,3-s), then every nice reflectionless measure for the s-Riesz transform in R^d is zero.
+Proof. Let μ be 1-nice and reflectionless, ν=χ_Rμ. (4.4), (4.5), θ_μ<=1 and (F1) hold for this κ, and as in 4.4 |J^0|<=(C/R)∫dν(x)∫_ε^{16R}θ_ν(x,r)r^{1-κ}L(r)dr/r. Choose κ'<κ_c with κ<1+κ'/2; this is possible because κ<3-s=1+κ_c/2. By the Cauchy–Schwarz inequality and Proposition 6.3(a) for κ',
+|J^0|<=(C/R)(CmR^{-κ'})^{1/2}(m∫_0^{16R}r^{2-2κ+κ'}L(r)^2dr/r)^{1/2}<=CmR^{-κ}, uniformly in ε. So (RP) gives ∫∫_0^∞D_ν^2r^{-κ}(dr/r)dν<=CmR^{-κ}<=CR^{s-κ}->0 as R->∞. For fixed (x,r), D_ν(x,r)=D_μ(x,r) if R is large. Hence D_μ(x,r)=0 for μ-almost every x and almost every r>0, and μ=cH^2|_L for some plane L; μ is nice only if c=0. QED
+
+*On (RP).* For a plane, ν=H^2|_L, the integrand of J^0 vanishes identically, because F=0 on L. In R^3 the form J^0 was minimized numerically over non-negative densities, starting from discs, wavy discs, discs of varying density, random densities and crossing discs (`check_regularized_positivity.py`, (s,κ)=(1.4,1.5) and (1.6,1.7)); all values were positive. [numerical]
+For κ=κ_c+2δ with small δ>0, (RP) should follow from Theorem 4 by perturbation: Q_x is the difference of the form with the multiplier (ξ^2+δ^2)β_l(ξ)/ξ^2, which vanishes at ξ=iδ=i(σ-2) and therefore controls square functions that vanish on all 2-planes through x, and of δ^2 times the form with the multiplier β_l(ξ)/ξ^2, which is comparable to ∫(ν(B(x,r))r^{-2})^2r^{-2δ}dr/r.
+The self-energies of planes at scale ε cancel, and ∫(ν(B(x,r))r^{-2})^2dν(x) should change from r to 2r only by a quadratic function of the distance to planes, so that the second form costs only O(δ)∫∫D_ν^2r^{-κ}(dr/r)dν. This would give N052(a) for 1<s<4/3+η(d) with some η(d)>0. [sketch; the proof is not written, nothing is claimed]
 
 ---
 
@@ -467,7 +481,7 @@ Fix y_0 in L. For y in supp f, |ψ_{N,y}(x)-ψ_{N,y_0}(x)|<=C/N, and this differ
 
 **Verdicts.**
 - Theorem 1 (N052(a), 1<s<4/3): NEW AS FAR AS WE CAN TELL. Known: s in (0,1) [PT15]; s in (d-1,d) [JN19, Proposition 3.3]; AD-regular measures for all non-integer s (Vihtilä 1996, recorded on the sheet).
-- Theorem 2 (growth): NEW AS FAR AS WE CAN TELL. The best previous lower bound known to us is the one of the project (sheet N055), exponent b<(s-1)/(s+3) for all large R; for 1<s<8/5 the new exponent is larger.
+- Theorem 2 (growth and dimension): NEW AS FAR AS WE CAN TELL. The best previous lower bounds known to us are those of the project (sheet N055, `targets/reflectionless-growth`): exponents below min{(s-1)/2,1/s} along a sequence of radii, and below (s-1)/(s+3) (s<=2) for all large R; both are smaller than s/2. The new exponents are larger for every non-integer s with (P), since 2k/(3s+3-2k)>2k/(k+3)>(s-1)/(s+3).
 - Theorem 3 (N047, 1<s<4/3): NEW AS FAR AS WE CAN TELL. The argument is Eiderman–Nazarov's; only Theorem 1 is new.
 - Theorem 4 (cubic identity): NEW AS FAR AS WE CAN TELL. The case κ=0 is the identity of `targets/riesz-square-function`; for s=d-1, κ=0 it is an integrated form of the Weiss monotonicity formula.
 
@@ -477,13 +491,14 @@ Fix y_0 in L. For y in supp f, |ψ_{N,y}(x)-ψ_{N,y_0}(x)|<=C/N, and this differ
 
 # 12. The steps an auditor should attack hardest
 
-1. **4.3, (4.5) and the use of [JN18]**: the regularity of V_δ=R^s_δ(χ_Rμ)-χ_RS_δ uniformly in δ, in particular the second bullet over |y-x|<2ϱ, where the bounded functions S_δ of [JN18, Lemma 7.1] replace a missing cancellation. If (4.5) failed, everything would fail.
+1. **4.3, (4.5) and the use of [JN18]**: the regularity of V_δ=R^s_δ(χ_Rμ)-χ_RS_δ uniformly in δ, in particular the part over |y-x|<2ϱ, where the functions S_δ and S_ϱ of [JN18] replace a missing cancellation and the two terms with S_δ(z) cancel. If (4.5) failed, everything would fail.
 2. **4.2 (i)**: the Schur test with the exponent a_κ=1+κ/2-2λ>κ. It is essential that the error at the small-scale end decays with an exponent larger than κ; otherwise the induction in Section 6 fails.
-3. **6, Step 2**: the contradiction from integrating (6.1) against ε^{γ-1}dε; and that C_0 is uniform as κ->0 (so that the first step κ=γ_0/2 is possible).
+3. **Lemma 6.2**: the contradiction from integrating (6.1) against ε^{γ-1}dε; and that C_0 is uniform as κ->0 (so that the first step κ=γ_0/2 is possible).
 4. **5.3**: the exclusion of an atom by (iii), and that (NI) is used on the closed interval [0,κ_1].
 5. **3.2**: the continuation of (3.3) across Re θ=s'-1 for l=0 (the subtraction of w(x)), and the formula (3.2).
 6. **3.3**: positivity of θ_l for l=0, κ near 0 (a_0 near -1/2).
-7. **7.2**: κ_1 must satisfy both s<κ_1 and κ_1<2(2-s); (NI) must hold on [0,κ_1].
+7. **7.1**: κ_1 must satisfy both s<κ_1 and κ_1<2(2-s); (NI) must hold on [0,κ_1].
+8. For Theorem 2(b) only: **4.5 (i)** (S_T->0 as T->∞ under slow growth), the use of Hardy's inequalities in 4.5 (ii), and the iteration in 7.2(b).
 
 ---
 
@@ -491,6 +506,8 @@ Fix y_0 in L. For y in supp f, |ψ_{N,y}(x)-ψ_{N,y_0}(x)|<=C/N, and this differ
 
 - `check_multiplier_kappa.py`: for d=3, (s,κ)=(1.2,0.3),(1.2,1.3),(1.5,0.8),(1.5,1.4) and l=0,1,2,3, the form Q_0 of a density h(τ)Y_l, computed directly by one-dimensional integrals, agrees with the spectral formula of Theorem 4(b) with a relative difference about 10^{-4} (discretization error). On a grid 1.02<=s<=3, 0<=κ<2, s+κ<d+1, d in {2,...,40}, l<=7, 10^{-4}<=ξ<=60, arg k_l lies in (0,π).
 - `check_radial_positivity.py`: minimization of J_κ(ρ) over non-negative radial densities in R^3, for (s,κ)=(1.2,0.5),(1.2,1.2),(1.5,1.0),(1.5,1.45),(1.8,1.15): all minima are positive, as Theorem 4 predicts.
+- `check_positivity_d11.py`: g(11)=0.10480559... in (3.5a); min(θ_l,π-θ_l)>0 on a grid for M,N>2, d<=11; the inequality used for case M,N>2 in 3.4.
+- `check_regularized_positivity.py`, `lp_flat_null.py`: experiments for Section 10 (not used in any proof).
 
 ---
 
@@ -506,9 +523,11 @@ The label must be "claimed, audit pending" until the audit and the blind reconst
 \begin{itemize}
 \item[(5)] \emph{Theorem.} Let $d\ge3$ and $1<s<\frac43$. If $\mu$ is a measure on $\R^d$ with $\mu(B(x,r))\le Cr^s$ for all
 $x\in\R^d$, $r>0$, that is reflectionless for the $s$-Riesz transform, then $\mu=0$. So the answer to Question~1.2(a) is yes for these $s$.
-\item[(6)] \emph{Growth.} Let $s\in(1,d-1)$ be not an integer, with $s\le3$, or $s\ge d-3$, or $d\le11$, and let
-$\kappa^*=\min\{2,2(\lceil s\rceil-s)\}$. If $\mu\ne0$ is reflectionless for the $s$-Riesz transform and
-$\mu(B(x,r))\le Cr^s$, then $\liminf_{R\to\infty}R^{-\kappa}\mu(B(0,R))>0$ for every $\kappa<\kappa^*$ (see problem N055).
+\item[(6)] \emph{Growth and dimension.} Let $s\in[\frac43,d-1)$ be not an integer, with $s\le3$, or $s\ge d-3$, or $d\le11$, and let
+$k=\lceil s\rceil$. If $\mu\ne0$ is reflectionless for the $s$-Riesz transform and $\mu(B(x,r))\le Cr^s$, then
+$\liminf_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\frac{2k}{3s+3-2k}$ and
+$\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\frac{2k}3$ (see problem N055). Moreover $\mu(B(x,r))=o(r^t)$ as $r\to0$ for
+$\mu$-almost every $x$ and every $t<k$.
 \end{itemize}
 
 \noindent\emph{Proof in brief.}
@@ -533,7 +552,8 @@ It is positive for all $l$ and $\xi\ne0$ if $s\le3$, or $s+\kappa\ge d-3$, or $d
 $\Phi(r)=\int(\nu(B(x,r))/r^s)^2d\nu(x)$. By the bounds of Jaye and Nazarov for the regularized transforms of
 reflectionless measures \cite[Lemma~7.1]{JN18}, the left side of the identity for $\nu*\varphi_\varepsilon$ is only a
 boundary term, bounded by $C\varepsilon^{-\kappa}\int_0^\infty\Phi(r)\omega(r/\varepsilon)\frac{dr}r$ (with
-$\omega(t)=\min(t,t^{-a})$, $a>\kappa$) plus $C\bigl(\nu(\R^d)R^{-\kappa}\int_\varepsilon^\infty\Phi(r)r^{-\kappa}\frac{dr}r\bigr)^{1/2}$.
+$\omega(t)=\min(t,t^{-a})$, $a>\kappa$) plus $C\bigl(\nu(\R^d)R^{-\kappa}\int_\varepsilon^\infty\Phi(r)r^{-\kappa}\frac{dr}r\bigr)^{1/2}$
+plus $C\nu(\R^d)R^{-\kappa}$; sharper forms of the last two terms hold if $\nu(\R^d)$ is much smaller than $R^s$.
 \item \emph{A lower bound by compactness.} If $s+t/2$ is not an integer for $0\le t\le\kappa$, the positive forms $Q_x$ control
 $\int_\varepsilon^\infty\Phi(r)r^{-\kappa}\frac{dr}r$, up to the first error term. The reason is that a measure for which
 the corresponding square functions vanish is $\sigma$-homogeneous about each point of its support, hence a point mass or a multiple of
@@ -543,8 +563,9 @@ starting near $\kappa=0$ with the trivial bound $\Phi\le\nu(\R^d)$, one obtains
 \[
 \iint_0^\infty\Bigl(\frac{\nu(B(x,r))}{r^s}\Bigr)^2\frac{dr}{r^{1+\kappa}}\,d\nu(x)\le CR^{-\kappa}\mu(B(0,2R))
 \]
-for all $\kappa<\min\{2,2(\lceil s\rceil-s)\}$. If $\mu\ne0$, the left side is bounded below as $R\to\infty$; this gives~(6). For
-$1<s<\frac43$ one may take $\kappa>s$, and then the right side is $O(R^{s-\kappa})\to0$, a contradiction; this gives~(5).
+for all $\kappa<2(\lceil s\rceil-s)$. If $\mu\ne0$, the left side is bounded below as $R\to\infty$. For $1<s<\frac43$ one may take
+$\kappa>s$, and then the right side is $O(R^{s-\kappa})\to0$, a contradiction; this gives~(5). With the sharper boundary terms one gets
+the exponents of~(6), and the finiteness of the left side gives the last statement of~(6).
 \end{itemize}
 
 \noindent\emph{Novelty and credit.} As far as we can tell (5) and (6) are new. The trilinear identity for $\kappa=0$ is the
@@ -562,12 +583,14 @@ scales at which a reflectionless measure looks like a $2$-plane with small densi
 
 ```latex
 \begin{quote}
-\textbf{Claimed, audit pending: a positive answer to Question~10.4 for $1<s<\frac85$, for $2<s<\frac{12}5$, and for
-$3<s<\frac{16}5$ if $d\le11$.} For $1<s<\frac43$ there is no non-zero nice reflectionless measure (problem N052, item~(5)). For
-the other $s$, item~(6) of problem N052 gives $\mu(B(0,R))\ge cR^\kappa$ for all large $R$ and every
-$\kappa<\kappa^*=\min\{2,2(\lceil s\rceil-s)\}$, and $\kappa^*>\frac s2$ exactly for the ranges above. If $d\le11$, this lower bound
-holds for every non-integer $s\in(1,d-1)$.
-The strong form $\varepsilon=\frac s2$ remains open.
+\textbf{Claimed, audit pending: a positive answer to Question~10.4 for $1<s<\frac{1+\sqrt{97}}6\approx1.808$, for
+$2<s<\frac{1+\sqrt{17}}2\approx2.561$, and for $3<s<\frac{5+\sqrt{217}}6\approx3.288$ if $d\le11$; and, along a sequence of radii, for
+every non-integer $s$ if $s\le3$, or $s\ge d-3$, or $d\le11$.} For $1<s<\frac43$ there is no non-zero nice reflectionless measure
+(problem N052, item~(5)). For the other non-integer $s$ with this restriction and $k=\lceil s\rceil$, item~(6) of problem N052 gives
+$\mu(B(0,R))\ge R^g$ for all large $R$ and every $g<\frac{2k}{3s+3-2k}$, which exceeds $\frac s2$ in the ranges above, and
+$\limsup_{R\to\infty}R^{-g}\mu(B(0,R))=\infty$ for every $g<\frac{2k}3$, where always $\frac{2k}3>\frac s2$. For $d=3$ and
+$\frac43\le s<2$ the two exponents are $\frac4{3s-1}$ and $\frac43$.
+Open: all large $R$ for the other non-integer $s$, integer $s$, and the strong form $\varepsilon=\frac s2$.
 \end{quote}
 ```
 

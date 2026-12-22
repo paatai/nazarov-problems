@@ -45,6 +45,7 @@
 
 \title[Zeros of exponential sums in discs]{Zeros of exponential sums in discs:\\ partial results on a problem of Nazarov}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.2, 22 December 2026}
 
 \subjclass[2020]{Primary 30C15; Secondary 30D15, 42A05, 15B52, 60B20}
 \keywords{exponential sums, zeros, disconjugacy, Tur\'an's lemma, Harish-Chandra--Itzykson--Zuber integral, concentration of measure}
@@ -113,7 +114,7 @@ We list the bounds for $N_p(D(z_0,r))$, $p\in\cE_n$, that we found in the litera
 \item Langer's lemma \cite{La}, \cite[Lemma~1.3]{Na2} (real frequencies): for collinear spectra, (P$'$) holds with $\delta=\pi/2$, and this is sharp (Corollary~\ref{cor:collinear}, Example~\ref{ex:collinear}).
 \item The case $l=1$. Hayman \cite[Theorem~7]{Ha}: a quasi-polynomial $\sum_\nu P_\nu(z)e^{\omega_\nu z}$ with $\sum_\nu(\deg P_\nu+1)=n$ has at most $n-1$ zeros in $|z-z_0|<\Delta^{-1}\max\{0.025,\,0.15n^{-1/2}\}$, where $\Delta=\max_\nu|\omega_\nu|$. Hence the case $l=1$ of Problem~1 holds with $\delta=0.025$, despite the remark in \cite{Na1}. Van der Poorten \cite[p.~29]{vdP} reports that Voorhoeve showed, using an idea of Hayman, that for $n>4$ there are at most $n-1$ zeros in discs of radius $1/(8\Delta)$, which gives $\delta=1/8$ for $l=1$ and $n>4$; we read this from a poor scan and did not see Voorhoeve's original. Tijdeman's earlier result \cite[Theorem~2]{Ti}, as quoted in \cite[Theorem~A]{Ha}, gives $\delta\asymp n^{-2}$ for $l=1$. Rahman and Stankiewicz \cite{RS} improved several constants of \cite{Ha} by a factor of about $\sqrt2$. They do not discuss Theorem~7 of \cite{Ha}, but their Theorem~6$'$ has the same hypotheses as \cite[Theorem~6]{Ha}, with $e\sqrt{10}$ in place of $e\sqrt{20}$, and their Lemma~A$'$ \cite[(1.5)]{RS} sharpens the coefficient bound of \cite[Lemma~1]{Ha} that Hayman uses on p.~129 of \cite{Ha} by the factor $2^{-k/2}$ in the $k$-th coefficient ($k\ge2$). With both refinements, Hayman's deduction of the constant $0.025$ from his Theorem~6 \cite[pp.~129--130]{Ha} gives $(\sqrt5-1)/(4e\sqrt5)>0.0508$ in place of $(\sqrt5-1)/(8e\sqrt5)\approx0.0254$. So the case $l=1$ holds with $\delta=0.0508$. We did not find a further improvement of Theorem~7 of \cite{Ha}.
 \end{itemize}
-For each fixed $n$, (P) holds with some $\delta_n>0$; for instance, Theorem~2 of \cite{KY} gives $\delta_n\asymp n^{-1/2}$. So Problem~1 is a question about uniformity in $n$. Khovanskii and Yakovenko \cite[\S3.4]{KY} remark that it is not clear whether the Chebyshev excess (the maximal number of zeros in a fixed domain minus $n-1$, for frequencies in a fixed compact set) increases to infinity as $n\to\infty$. A bound uniform in $n$ for this excess is necessary for (P). A recent unrefereed preprint \cite{Fr} counts zeros in discs with unspecified absolute factors in front of $n$; such bounds do not bear on Problem~1. We found no solution of Problem~1 in the literature, and it remains open.
+For each fixed $n$, (P) holds with some $\delta_n>0$; for instance, Theorem~2 of \cite{KY} gives $\delta_n\asymp n^{-1/2}$. So Problem~1 is a question about uniformity in $n$. Khovanskii and Yakovenko \cite[\S3.4]{KY} remark that it is not clear whether the Chebyshev excess (the maximal number of zeros in a fixed domain minus $n-1$, for frequencies in a fixed compact set) increases to infinity as $n\to\infty$. A bound uniform in $n$ for this excess is necessary for (P). A recent unrefereed preprint \cite{Fr} counts zeros in discs with unspecified absolute factors in front of $n$; such bounds do not bear on Problem~1. A statement on matrix integrals would settle Problem~1. Novak \cite[Theorem~1.2]{Nov} (preprint) states that for some $\eps>0$ and all $n$ the integral $\Phi_\Lambda(x)$ of Theorem~E below does not vanish if $|\lambda_k|\le1$ and $|x_j|\le\eps n$. By Theorem~E, no $p\in\cE_n$ would then have $n$ zeros in a closed disc of radius $\eps n$; with Tijdeman's bound $3(n-1)+4r$ for $r>\eps n$ this gives (P$'$). The estimates for the proof are given there for Taylor coefficients of order at most $n$; we could not complete the step to orders up to a multiple of $n^2$ \cite[\S4.7]{Nov}. We found no solution of Problem~1 in the literature, and it remains open.
 
 \subsection{Results}
 Our results concern three regimes: discs of radius $O(1)$ that contain $n$ zeros, configurations in which $n-1$ zeros are concentrated, and discs of radius $r\ge\eps n$. For a multiset $x=(x_1,\dots,x_n)$ of points of $\CC$ let
@@ -734,6 +735,7 @@ Harish-Chandra, \emph{Differential operators on a semisimple Lie algebra}, Amer.
 \bibitem[IZ]{IZ}
 C.~Itzykson and J.-B.~Zuber, \emph{The planar approximation. II}, J. Math. Phys. \textbf{21} (1980), no.~3, 411--421.
 
+\enlargethispage{4\baselineskip}
 \bibitem[KY]{KY}
 A.~Khovanskii and S.~Yakovenko, \emph{Generalized Rolle theorem in $\mathbb R^n$ and $\mathbb C$}, J. Dynam. Control Systems \textbf{2} (1996), no.~1, 103--123.
 
@@ -757,6 +759,9 @@ F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier and Zygmund}, 
 
 \bibitem[Na2]{Na2}
 F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl. in St. Petersburg Math. J. \textbf{5} (1994), no.~4, 663--717. Quoted from the English AMS-\TeX{} file \texttt{paper.tex} (dated 28 December 1992) posted on the author's web page, Michigan State University; archived copy of 22 March 2023: \url{https://web.archive.org/web/20230322034253/https://users.math.msu.edu/users/fedja/Published/paper.tex}. Numbering and line numbers refer to this file.
+
+\bibitem[No]{Nov}
+J.~Novak, \emph{Topological expansion of oscillatory BGW and HCIZ integrals at strong coupling}, preprint, arXiv:2203.10746 (2022).
 
 \bibitem[RS]{RS}
 Q.~I.~Rahman and J.~Stankiewicz, \emph{Differential inequalities and local valency}, Pacific J. Math. \textbf{54} (1974), no.~2, 165--181.

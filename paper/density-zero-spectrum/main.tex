@@ -44,6 +44,7 @@
 
 \title[Spectra on separated skeletons]{Spectra on separated skeletons and a question of Nazarov and Olevskii}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.1, 22 December 2026}
 
 \subjclass[2020]{Primary 42A38; Secondary 42A55, 43A25, 42A63, 11J71, 11K06}
 \keywords{uncertainty principle, support of finite measure, spectrum, uniform density, indicator function, Riesz product, periodization, IP-set, Pisot number}
@@ -91,6 +92,7 @@ for all $f\in L^2(\R)$ and all sets $E,\Sigma$ of finite measure.
 \sup_j|\Sigma_j|<\infty\qquad\text{and}\qquad H(\Sigma)=\sup_{t\in\R}\Bigl|\bigcup_{j'\ne j''}\bigl(\Sigma_{j'}\cap(\Sigma_{j''}+t)\bigr)\Bigr|<\infty;
 \]
 this is condition (3.4) of \cite{Na}. Then $\|f\|_2^2\le C\int_{\R\setminus E}|f|^2$ for every $f\in L^2(\R)$ with $\spec f\subset\Sigma$ and every set $E$ of finite measure, with $C$ depending only on $|E|$ and on the two bounds. Nazarov shows that (3.4) holds when $\sup_k|\Sigma\cap I_k|<\infty$, where $I_0=[-1,1)$, $I_k=[2^{k-1},2^k)$ and $I_{-k}=[-2^k,-2^{k-1})$ for $k\ge1$; every such $\Sigma$ has $\Dstar(\Sigma)=0$. Condition (3.4) also holds for $\Sigma=\Lambda+[-W,W]$, with the pieces $\lambda+[-W,W]$ and $H(\Sigma)\le2W$, if $|(\lambda_1-\lambda_1')-(\lambda_2-\lambda_2')|>4W$ whenever $(\lambda_1,\lambda_1')\ne(\lambda_2,\lambda_2')$ with $\lambda_1\ne\lambda_1'$ and $\lambda_2\ne\lambda_2'$ in $\Lambda$: then for each $t$ at most one such pair $(\lambda,\lambda')$ has $|\lambda-\lambda'-t|\le2W$. No example has its spectrum in a set satisfying (3.4). For instance, no example has its spectrum in $\{0,\pm k_1,\pm k_2,\dots\}+[-W,W]$ when $\inf_j k_{j+1}/k_j>1$.
+\item \emph{Regular spectra.} Let $\varphi$ be a continuous increasing function on $[0,\infty)$ with $\varphi(0)=0$ and $\sum_n\varphi(n)/n^2<\infty$, and let $Q\subset\R$ be such that for all $N>1$, $t\in\R$ and $1\le\ell\le N$ the set $Q\cap[t-N,t+N]$ is covered by $\varphi(N/\ell)$ intervals of length $\ell$. Jaye and Mitkovski \cite[Theorem~1.6]{JM}, extending a theorem of Bourgain and Dyatlov \cite{BD}, proved that $\|f\|_2\le C\|f\|_{L^2(E_\sigma)}$ for every $f\in L^2(\R)$ with $\spec f\subset Q$, if $E_\sigma$ is the $\sigma$-neighbourhood, $\sigma>0$, of a set $E$ whose measure in every interval of length $1$ is at least $\gamma>0$; here $C$ depends on $\varphi$, $\sigma$ and $\gamma$. Hence, after a dilation, a nonzero $F\in L^2(\R)$ with $\spec F\subset Q$ cannot vanish on intervals of a fixed length at bounded distances from each other.
 \end{enumerate}
 The theorems of Logvinenko and Sereda \cite{LS} and Kovrijkine \cite{Ko} concern spectra contained in a bounded set, and do not apply here. Background on the uncertainty principle can be found in \cite{HJ}.
 
@@ -820,7 +822,7 @@ Is there a measurable set $S$ with $0<|S|<\infty$ such that $\Dstar(\spec\one_S)
 \end{problem}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{SVW}
 
@@ -829,6 +831,9 @@ W.~O. Amrein and A.~M. Berthier, \emph{On support properties of $L^p$-functions 
 
 \bibitem[AO]{AO}
 T. Amit and A. Olevskii, \emph{On the annihilation of thin sets}, preprint (2017), \href{https://arxiv.org/abs/1711.04131}{arXiv:1711.04131}.
+
+\bibitem[BD]{BD}
+J. Bourgain and S. Dyatlov, \emph{Spectral gaps without the pressure condition}, Ann. of Math. (2) \textbf{187} (2018), no.~3, 825--867. \doi{10.4007/annals.2018.187.3.5}
 
 \bibitem[Be]{Be}
 M. Benedicks, \emph{On Fourier transforms of functions supported on sets of finite Lebesgue measure}, J. Math. Anal. Appl. \textbf{106} (1985), no.~1, 180--183. \doi{10.1016/0022-247X(85)90140-4}
@@ -847,6 +852,9 @@ P. Erd\H{o}s and S.~J. Taylor, \emph{On the set of points of convergence of a la
 
 \bibitem[HJ]{HJ}
 V. Havin and B. J\"oricke, \emph{The Uncertainty Principle in Harmonic Analysis}, Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~28, Springer, Berlin, 1994. \doi{10.1007/978-3-642-78377-7}
+
+\bibitem[JM]{JM}
+B. Jaye and M. Mitkovski, \emph{Quantitative uniqueness properties for $L^2$ functions with fast decaying, or sparsely supported, Fourier transform}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~16, 12148--12179. \doi{10.1093/imrn/rnab075}. (Theorem number of arXiv:1808.02149v4.)
 
 \bibitem[Ka]{Ka}
 P.~P. Kargaev, \emph{The Fourier transform of the characteristic function of a set, vanishing on an interval}, Mat. Sb. (N.S.) \textbf{117(159)} (1982), no.~3, 397--411 (Russian); English transl., Math. USSR-Sb. \textbf{45} (1983), no.~3, 397--410. \doi{10.1070/SM1983v045n03ABEH001014}

@@ -1,3 +1,4 @@
+Curated by Paata Ivanisvili
 n=40 samples=1500 time=471s  Var h/(n^2)=3495.5  576 log n=2124.8
    rho     mean/n^2   Var/n^2     b_rho(+-se)              corr     resid var/n^2
      5.2    0.00036    0.00072  -0.000036 +- 0.000013   -0.079    0.00072

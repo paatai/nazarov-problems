@@ -13,3 +13,8 @@ Printed:  old = sup|E'| and new = sup|bar E'| over one period, ratio = new/old, 
 
 N= 6 p=1 sigma=+1 delta=0.02 zeta=0.004  : old 4.34e-26 new 1.002e-27 ratio 0.0231 ratio/zeta 5.774 | |new-(-L')|/new 5.12e-12 | (ii)/old 1.06e-30 | leaving 8.05e-57
 N= 6 p=1 sigma=+1 delta=0.02 zeta=0.001  : old 4.34e-26 new 2.516e-28 ratio 0.005796 ratio/zeta 5.796 | |new-(-L')|/new 1.33e-9 | (ii)/old 1.76e-30 | leaving 4.68e-57 | wrong sign: ratio 2.002
+N= 6 p=1 sigma=-1 delta=0.02 zeta=0.004  : old 4.34e-26 new 1.012e-27 ratio 0.02331 ratio/zeta 5.827 | |new-(-L')|/new 5.33e-12 | (ii)/old 3.17e-30 | leaving 3.19e-57
+N= 6 p=1 sigma=-1 delta=0.02 zeta=0.001  : old 4.34e-26 new 2.521e-28 ratio 0.00581 ratio/zeta 5.81 | |new-(-L')|/new 1.35e-9 | (ii)/old 7.05e-31 | leaving 7.37e-57
+N= 8 p=3 sigma=+1 delta=0.02 zeta=0.004  : old 4.34e-26 new 4.103e-27 ratio 0.09455 ratio/zeta 23.64 | |new-(-L')|/new 2.69e-13 | (ii)/old 2.2e-30 | leaving 1.66e-56
+N= 8 p=3 sigma=+1 delta=0.02 zeta=0.001  : old 4.34e-26 new 1.048e-27 ratio 0.02414 ratio/zeta 24.14 | |new-(-L')|/new 7.49e-11 | (ii)/old 2.75e-30 | leaving 1.76e-56 | wrong sign: ratio 2.01
+N= 8 p=3 sigma=-1 delta=0.02 zeta=0.004  : old 4.34e-26 new 4.259e-27 ratio 0.09814 ratio/zeta 24.53 | |new-(-L')|/new 3.16e-13 | (ii)/old 2.48e-30 | leaving 7.89e-57

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+Target: weak-type-supersolution (N027, source (b)), second part: leading asymptotics of C(Q). Supplements constructor_A.md, which is unchanged.
+Report: constructor_A_asymptotics.md, md5 69f516365f5bb4d43129460ea7f4b7e5
+Statements brief: blind_statements_A_asymptotics.md, md5 0370071b7d392cc40f414907330ff364
+Status (constructor's own check only, not audited): PROVED
+  Theorem A: lim C(Q)/(Q log Q) = 4/(8-e) = 0.757329... as Q -> infinity, for one- and two-sided level sets, for epsilon_J = +-1 and for |epsilon_J| <= 1.
+  Theorem B: for every theta > 4/(8-e) an explicit supersolution with B <= (theta Q log Q + C_theta Q) F/lambda for Q >= Q_theta; none for theta < 4/(8-e).
+Not claimed: the exact Bellman function, C(Q) for a fixed Q, a rate of convergence.
+Code: code_A/asymptotics_checks.py, code_A/limit_problem_lp.py, code_A/reduced_lattice.c (with logs); numerical checks only, not part of the proofs.
+Time: 22 December 2026, 01:03 PT

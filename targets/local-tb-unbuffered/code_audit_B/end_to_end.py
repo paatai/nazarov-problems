@@ -14,8 +14,8 @@ U4, ONE = np.array([1., -1, 1, -1]), np.ones(4)
 
 class Block:
     """accumulates link kernels of Lemma C as sparse blocks"""
-    def __init__(self, n, W): self.n, self.W, self.r, self.c, self.v, self.big = n, W, [], [], [], 0.0
-    def lemmaC(self, idx, F, H, be, bh, vol, checkb=True):
+    def __init__(self, n, W): self.n, self.W, self.r, self.c, self.v, self.big, self.neck = n, W, [], [], [], 0.0, 0.0
+    def lemmaC(self, idx, F, H, be, bh, vol, neck=False):
         w = self.W[idx]; ip = lambda f, g: np.sum(w*f*g)
         def duals(F):
             G = np.array([[ip(a, b) for b in F] for a in F]); s = np.sqrt(np.diag(G)); I = np.linalg.inv(G/np.outer(s, s))
@@ -24,7 +24,9 @@ class Block:
         assert np.allclose(C1, C2, atol=1e-7*(1+abs(C1).max()), rtol=1e-7), ("compatibility", C1, C2)
         N1, N2 = duals(F), duals(H)
         K = sum(np.outer(b, a) for b, a in zip(be, N1))+sum(np.outer(a, b) for a, b in zip(N2, bh))-sum(C1[a, b]*np.outer(N2[b], N1[a]) for a in range(len(F)) for b in range(len(H)))
-        self.big = max(self.big, abs(K).max()*vol); k = len(idx)
+        sz = abs(K).max()*vol; k = len(idx)
+        if neck: self.neck = max(self.neck, sz)
+        else: self.big = max(self.big, sz)
         self.r.append(np.repeat(idx, k)); self.c.append(np.tile(idx, k)); self.v.append(K.ravel())
     def matrix(self): return sp.csr_matrix((np.concatenate(self.v), (np.concatenate(self.r), np.concatenate(self.c))), shape=(self.n, self.n))
 
@@ -87,7 +89,7 @@ def partA(N, nu, d, p, q, J, eps=.01, kappa=.05):
             if i in rev and QP[rev[i]][l] != (0, 0):
                 g, A = QP[rev[i]][l]; o = np.concatenate([U4 if k == i+1 else 0*ONE for k in range(nb)])
                 F.append(f((g*e[0]+A*e[1])*th[i+1])); H.append(f((g*h[0]+A*h[1])*th[i+1])); b1.append(f(g*wt*o/ip(o, h[1]))); b2.append(f(g*wt*o/ip(o, e[1])))
-            B.lemmaC(idx, F, H, b1, b2, vol[i]*wt)
+            B.lemmaC(idx, F, H, b1, b2, vol[i]*wt, neck=i > J+1)
     K1 = B.matrix(); Lf = [np.arange(l*npt, l*npt+4*(J+2)) for l in range(len(leaves))]
     under = {v: [] for v in range(len(nodes))}
     for l, (_, anc) in enumerate(leaves):
@@ -110,7 +112,7 @@ def partA(N, nu, d, p, q, J, eps=.01, kappa=.05):
     f = np.random.default_rng(0).normal(size=n)
     sw = np.sqrt(W); f = sw*f
     for _ in range(60): g = sw*T(f/sw); f = sw*Ts(g/sw); nr = np.linalg.norm(f); f /= nr
-    return dict(leaves=len(leaves), cubes=len(nodes), T_on_Q=round(r1, 2), Tstar_on_Q=round(r2, 2), T_outside_Q=float("%.2g" % out), bp=round(np1, 2), bq=round(np2, 2), kernel=float("%.3g" % B.big), norm=round(nr**.5, 2))
+    return f"leaves {len(leaves)}, cubes {len(nodes)}: |T b| {r1:.2f}, |T*b'| {r2:.2f} on Q; {out:.1e} outside Q; {np1:.2f}, {np2:.2f}; kernels: shells {B.big:.3g}, necklaces {B.neck:.3g}; norm {nr**.5:.1f}"
 
 # ---------------------------------------------------------------------------------------------------------------- Part B
 def treeB(N, nu, k1, k2):
@@ -213,9 +215,9 @@ def partB(N, nu, k1, k2, d, p, q, k, eps=.004):
     return dict(leaves=nl, cubes=len(Q), points=n, mean_g_h="%.0e" % e0, T0_b="%.0e" % e1, mean_N="%.0e" % e2, links="%.0e" % e3, kernel=float("%.3g" % Bk.big))
 
 if __name__ == "__main__":
-    print("Part A: |T b_Q| and |T* b_Q| on Q (max over ALL cubes Q of the tree), outside Q, avg|b|^p, avg|b'|^q, sup|K_i| rho_i^d, ||T||")
-    for N, nu, d, p, q, J in ((1, 1, 3, 1.2, 1.25, 6), (1, 1, 3, 1.2, 1.25, 14), (2, 1, 3, 1.2, 1.25, 6), (2, 1, 3, 1.2, 1.25, 14), (2, 2, 3, 1.2, 1.25, 10), (2, 1, 3, 1.4, 1.45, 6), (2, 1, 3, 1.4, 1.45, 14)):
+    print("Part A: |T b_Q| and |T* b_Q'| on Q (max over ALL cubes Q of the tree); |T b_Q| outside Q; avg|b_Q|^p, avg|b_Q'|^q; sup|K_i| rho_i^d; ||T||")
+    for N, nu, d, p, q, J in ((1, 1, 3, 1.2, 1.25, 6), (2, 1, 3, 1.2, 1.25, 6), (2, 1, 3, 1.2, 1.25, 30), (2, 2, 3, 1.2, 1.25, 14), (2, 1, 3, 1.4, 1.45, 6), (2, 1, 3, 1.4, 1.45, 30)):
         print(f"  N={N} nu={nu} d={d} p={p} q={q} J={J} (d-1)(1/p+1/q)-d={(d-1)*(1/p+1/q)-d:+.2f}:", partA(N, nu, d, p, q, J), flush=True)
     print("Part B: errors of mean one, of T_0 b = A and T_0* b' = B, of the zero mean of N_Q, of the links (all cubes at once); sup|K| rho^d")
-    for N, nu, k1, k2, d, p, q, k in ((3, 1, 1, 1, 4, 1.05, 2.2, 20), (3, 1, 1, 1, 4, 1.05, 2.2, 60), (3, 2, 1, 1, 4, 1.05, 2.2, 60), (4, 1, 2, 0, 4, 1.05, 2.2, 60) if False else (3, 3, 1, 1, 5, 1.1, 2.5, 60)):
+    for N, nu, k1, k2, d, p, q, k in ((3, 1, 1, 1, 4, 1.05, 2.2, 20), (3, 1, 1, 1, 4, 1.05, 2.2, 60), (3, 2, 1, 1, 4, 1.05, 2.2, 60), (3, 3, 1, 1, 5, 1.1, 2.5, 60)):
         print(f"  N={N} nu={nu} k1={k1} k2={k2} d={d} p={p} q={q} rho0=2^-{k}:", partB(N, nu, k1, k2, d, p, q, k), flush=True)

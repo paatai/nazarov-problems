@@ -576,9 +576,12 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the one-sided (separated) bump conjecture is true for every convex increasing Φ with ∫^∞ dt/Φ(t) < ∞, in every dimension; no doubling condition and no other regularity of Φ is needed. The theorem belongs to Y. Zhou (arXiv:2610.35949v2, unrefereed preprint of 8 November 2026), who proves it for doubling Φ with Φ(t)/(t log t) increasing for large t and states and outlines it for all Φ and for 1 < p < ∞. New here, as far as we can tell: the first complete proof for all Φ and all p, and the weak type (p,p) inequality from one of the two conditions. Statement: let 1 < p < ∞, ∫^∞ (t/Φ₁(t))^(p−1) dt/t < ∞ and ∫^∞ (t/Φ₂(t))^(p′−1) dt/t < ∞ (for p = 2: ∫^∞ dt/Φᵢ(t) < ∞). If sup_Q ‖u‖_(Φ₁,Q)^(p−1)⟨v⟩_Q and sup_Q ⟨u⟩_Q‖v‖_(Φ₂,Q)^(p′−1) are finite, then ‖T(fu)‖_(L^p(v)) ≤ C‖f‖_(L^p(u)) for every Calderón–Zygmund operator T; the second condition alone gives ‖T(fu)‖_(L^(p,∞)(v)) ≤ C‖f‖_(L^p(u)). A proof of about one page and a half is on the sheet (sparse domination, principal cubes, and one property of the ratio ‖u‖_(Φ,Q)/⟨u⟩_Q). Not covered: the version of Cruz-Uribe, Reznikov and Volberg with an arbitrary Young function A applied to u^(1/p′), unless A(t^(1/p′)) is equivalent to a convex function for large t (true for all log and loglog bumps). Open: the best dependence of the constants on Φ₁ and Φ₂'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — the one-sided (separated) bump conjecture is true for every convex increasing Φ with ∫^∞ dt/Φ(t) < ∞, in every dimension; no doubling condition and no other regularity of Φ is needed. This project is not the first: the first complete proof, for all Young functions and all 1 < p < ∞, is due to M. Pavlov (Zenodo, version 1.0, public since 20 December 2026, unrefereed; proof read line by line once by this project, no gap; a second independent reading is pending), and Y. Zhou (arXiv:2610.35949v2, November 2026, unrefereed) proved it before for a class of doubling Φ and outlined the general case. The sheet contains an independent, shorter proof of 21 December 2026, found without knowledge of Pavlov''s preprint, and the weak type (p,p) inequality from one of the two bump conditions, which is not in these preprints and is new as far as we can tell. Nothing in the conjecture remains open'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
+  - label: M. Pavlov, Zenodo preprint, version 1.0 (public since 20 December 2026; unrefereed) — first complete proof, all Young functions and all 1 < p < ∞
+    url: https://doi.org/10.5281/zenodo.25449018
+    locator: Thm 1.1, Thm 1.2
   - label: Y. Zhou, arXiv:2610.35949v2 (8 Nov 2026; unrefereed; automated assistance disclosed by the author) — complete proof for p = 2 and doubling Φ with Φ(t)/(t log t) increasing; all Φ and all p stated and outlined; proof of the first case checked twice by this project
     url: https://arxiv.org/abs/2610.35949
     locator: Thm 2.5, Remark 7.2, §8
@@ -608,8 +611,7 @@ problems:
   - testing conditions
   - principal cubes
   - entropy bumps
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  recorded: '2026-12-22 01:03 PT'
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -621,9 +623,12 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the restriction ∫^∞ ε(t) dt/t < ∞ in Theorem 3.1 of Nazarov, Reznikov and Volberg can be removed. Theorem 3.1 remains true if this condition is deleted and all other hypotheses are kept; the auxiliary functions Φ₀ and ε and the regularity of Φ can be deleted, too: it is enough that Φ is convex and increasing with ∫^∞ dt/Φ(t) < ∞ and that the two one-sided bump conditions hold. The same is true for their Theorem 3.2 (weak type (2,2) from one condition). The theorem belongs to Y. Zhou (arXiv:2610.35949v2, unrefereed preprint of 8 November 2026), who proves the strong type bound for doubling Φ with Φ(t)/(t log t) increasing for large t and states and outlines it for all Φ; the complete proof for all Φ, and the weak type bound for all Φ, are from this project (sheet N020) and new as far as we can tell. The restriction did exclude cases: for Φ(t) = t log t (log log t)^(1+σ) the hypotheses of Theorem 3.1 can be satisfied only for σ > 1. The condition ∫^∞ dt/Φ(t) < ∞ itself cannot be weakened (Treil–Volberg 2016). The proof uses stopping cubes; the Bellman function that the source proposes for this purpose does not exist (N022). Nothing in the question remains open'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — the restriction ∫^∞ ε(t) dt/t < ∞ in Theorem 3.1 of Nazarov, Reznikov and Volberg can be removed. Theorem 3.1 remains true if this condition is deleted and all other hypotheses are kept; Φ₀, ε and the regularity of Φ can be deleted, too: it is enough that Φ is convex and increasing with ∫^∞ dt/Φ(t) < ∞ and that the two one-sided bump conditions hold. For this strong type statement this project is not the first: it follows from the theorem of M. Pavlov (Zenodo, version 1.0, public since 20 December 2026, unrefereed; proof read line by line once by this project, no gap; a second independent reading is pending); Y. Zhou (arXiv:2610.35949v2, November 2026, unrefereed) proved it before for a class of doubling Φ. An independent proof is on the sheet N020. Theorem 3.2 (weak type (2,2) from one condition) is also true without the restriction; this is new as far as we can tell. The restriction did exclude cases: for Φ(t) = t log t (log log t)^(1+σ) the hypotheses of Theorem 3.1 can be satisfied only for σ > 1. The condition ∫^∞ dt/Φ(t) < ∞ itself cannot be weakened (Treil–Volberg 2016). Nothing in the question remains open'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
+  - label: M. Pavlov, Zenodo preprint, version 1.0 (public since 20 December 2026; unrefereed) — first complete proof, all Young functions and all 1 < p < ∞
+    url: https://doi.org/10.5281/zenodo.25449018
+    locator: Thm 1.1, Thm 1.2
   - label: Y. Zhou, arXiv:2610.35949v2 (8 Nov 2026; unrefereed; automated assistance disclosed by the author) — complete proof without the ε-condition for doubling Φ with Φ(t)/(t log t) increasing; all Φ stated and outlined
     url: https://arxiv.org/abs/2610.35949
     locator: Thm 2.5, Remark 7.2, §8
@@ -646,8 +651,7 @@ problems:
   - weak type inequalities
   - sparse operators
   - Bellman functions
-  recorded: '2026-12-22 00:07 PT'
-  recorded_commit: 'd66f0307'
+  recorded: '2026-12-22 01:03 PT'
 - id: N022
   slug: does-the-bellman-function-b-with-properties-27-e
   title: does the Bellman function B with properties (27) exist?

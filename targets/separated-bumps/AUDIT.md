@@ -4,15 +4,17 @@ Curated by Paata Ivanisvili
 
 **Questions.** F. Nazarov, A. Reznikov, A. Volberg, arXiv:1306.2653v4. N020 (Section 1.2): if Φ is convex and increasing with ∫^∞dt/Φ(t) < ∞, do the two one-sided conditions sup ‖u‖_{Φ,Q}⟨v⟩_Q < ∞ and sup ⟨u⟩_Q‖v‖_{Φ,Q} < ∞ imply ‖T(fu)‖_{L²(v)} ≤ C‖f‖_{L²(u)} for every Calderón–Zygmund operator T? N021 (Section 3): can the restriction ∫^∞ε(t)dt/t < ∞ in their Theorem 3.1 be removed?
 
-## Verdict (22 December 2026, 00:02 PT): VERIFIED — both problems are solved, the answers are yes
+> **CORRECTION (22 December 2026, 01:00 PT).** The first version of this file said that the first complete proof for all Φ and all p is ours. This is wrong. M. Pavlov, *Entropy Packing and the Separated Orlicz Bump Conjecture* (Zenodo, version 1.0, public since 20 December 2026, unrefereed, DOI 10.5281/zenodo.25449018), Theorem 1.1, proves it for all Young functions and all 1 < p < ∞, one day before `constructor_A.md` was finished. His proof was read line by line once, no gap: `catalog/recheck/deep_check_N020_N021_A.md`. After a second independent check N020 and N021 are SOLVED (preprint) in the literature. The mathematics below is not affected; the credit is corrected. Cause: the literature searches of the first check and of the hostile audit did not cover Zenodo. The same wrong statement stands in `audit_hostile_A.md` (Sections 0, 5.3 and 9); that report is final and was not edited.
+
+## Verdict (22 December 2026, 00:02 PT): VERIFIED — the answers to both questions are yes
 Both checks have passed. Final form of the result (sheet N020, Theorem): for 1 < p < ∞ and convex Φ_1, Φ_2 with ∫^∞(t/Φ_1)^{p−1}dt/t < ∞ and ∫^∞(t/Φ_2)^{p′−1}dt/t < ∞, the two separated conditions give the strong type (p,p) bound for every Calderón–Zygmund operator (Theorems 1 and 2 of `constructor_A.md`), and the second condition alone gives the weak type (p,p) bound (Theorem 3).
 
-**Whose theorem it is.** The theorem and the first proof belong to Y. Zhou, arXiv:2610.35949v2 (8 November 2026, unrefereed). Complete proof there: p = 2, doubling Φ with Φ(t)/(t log t) increasing for large t (Theorem 2.5, Remark 7.2). Stated and outlined there: all Φ, all p (Section 8). Not there: a weak type statement.
+**Whose theorem it is.** The first complete proof is due to M. Pavlov (20 December 2026, see above). The theorem for a class of doubling Φ, p = 2, and an outline of the general case are due to Y. Zhou, arXiv:2610.35949v2 (8 November 2026, unrefereed). Complete proof there: p = 2, doubling Φ with Φ(t)/(t log t) increasing for large t (Theorem 2.5, Remark 7.2). Stated and outlined there: all Φ, all p (Section 8). Not there: a weak type statement.
 
 ## Files
 | File | md5 | Remark |
 |---|---|---|
-| `constructor_A.md` | 921c8fd713edf7754d0ffd481501bc64 (audited); f17cf494e10df373e8ad7779308276c4 (now) | since the audit only Section 15, "Errata after the audit", was added |
+| `constructor_A.md` | 921c8fd713edf7754d0ffd481501bc64 (audited); c1b95b68a908ce6ef1d558b813627d87 (now) | since the audit only Section 15, "Errata after the audit", was added |
 | `blind_statements_A.md` | 4e00fd225c99c499cb1ab2647706c7f2 | statements given to the blind reconstruction (Theorems 1–3) |
 | `audit_hostile_A.md` | becdc742b25967b380d0f49ee967856a | 23:44 PT, 21 December |
 | `blind_reconstruction_A.md` | cb220607b2a994f38af3f341a006fb3d | 23:13 PT, 21 December |
@@ -40,11 +42,12 @@ F1–F5 of `audit_hostile_A.md`, Section 1: applied on the sheets and listed as 
 
 ## Known and new
 - Known: log bumps and loglog bumps with a large exponent (Cruz-Uribe–Reznikov–Volberg 2014); separated entropy bumps with the square of the penalty (Treil–Volberg 2016); bounds with an additional penalty (Lacey 2016, Lacey–Spencer 2015, K. Li 2017, Rahm–Spencer 2018, Lerner 2022); the source under its ε-condition. The theorem for p = 2 and a class of doubling Φ: Zhou 2026, with the first power of the entropy penalty.
-- New as far as we can tell: the first complete proof for all Φ and all 1 < p < ∞; the weak type bound from one condition for all Φ; the short proof.
+- All Young functions, all 1 < p < ∞, strong type: Pavlov, 20 December 2026.
+- New as far as we can tell: the weak type bound from one condition for all Φ; the short proof.
 - False: K. Li's strengthening of the conjecture (Wu, arXiv:2612.24322, 15 December 2026, unrefereed).
 
 ## What stays open
-Nothing in N020 and N021. Related: (i) bumps ‖u^{1/p′}‖_{A,Q} with a Young function A for which A(t^{1/p′}) is not equivalent to a convex function (Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg in full generality); (ii) the best dependence of the constants on Φ.
+Nothing in N020 and N021. The bumps ‖u^{1/p′}‖_{A,Q} with a general Young function A (Conjecture 1 of Cruz-Uribe–Reznikov–Volberg in full generality) are also settled by Pavlov's theorem.
 
 ## Outdated sentences elsewhere (not changed)
 - `problems/N018-*/problem.tex`: lines 72–73 ("open in the refereed literature; an unrefereed 2026 preprint claims a proof for a class of Φ").
@@ -54,9 +57,9 @@ Nothing in N020 and N021. Related: (i) bumps ‖u^{1/p′}‖_{A,Q} with a Young
 - Generated or older lists: `OPEN_STATUS.md`, `REPORT.md` (line 189), `README.md`, `catalog/papers/P087.md` (P087-Q1, Q2: assessments of 6 December).
 
 ## Extension, NOT YET VERIFIED (22 December 2026, 00:25 PT)
-`constructor_A2.md` (md5 30f3b097226ca25be29c3d98ad9ca34f), statements for a blind reconstruction in `blind_statements_A2.md` (md5 0002c6036851663700709e9e8c68ca33). It claims: (1) the theorem for every nondecreasing function Φ with the same integral condition, hence Conjectures 1 and 2 of Cruz-Uribe–Reznikov–Volberg for all Young functions (point (i) above); (2) constants that are linear in the integral, and this is optimal (point (ii) above); (3) separated entropy bumps with the first power of the penalty for all 1 < p < ∞; (4) Lerner's conjecture (6.4) on bumps that depend on the averages. All of this follows from one principle for sparse sums, whose new part is an entropy estimate (Lemma 3 there). **Read only by its author, who is the recorder.** It is not on the sheets and not in the index. It needs a hostile audit and a blind reconstruction.
+`constructor_A2.md` (md5 3ee03e490d83e73cba629ecc74571124), statements for a blind reconstruction in `blind_statements_A2.md` (md5 0002c6036851663700709e9e8c68ca33). **Its strong type part for Young functions and its main idea (entropy of ⌊log₂u⌋) are in Pavlov's preprint, which has priority**; the file was written before that preprint was known. It claims: (1) the theorem for every nondecreasing function Φ with the same integral condition, with the weak type bound (Conjecture 2 of Cruz-Uribe–Reznikov–Volberg for all Young functions); (2) constants that are linear in the integral (for the strong type also in Pavlov's preprint), and this is optimal; (3) separated entropy bumps with the first power of the penalty for all 1 < p < ∞; (4) Lerner's conjecture (6.4) on bumps that depend on the averages (also Rahm, Anal. Math. 49 (2023), Conjecture 2.1, for p = q). All of this follows from one principle for sparse sums, whose new part is an entropy estimate (Lemma 3 there). **Read only by its author, who is the recorder.** It is not on the sheets and not in the index. It needs a hostile audit and a blind reconstruction.
 
 The paper draft `paper/separated-bumps/main.tex` contains this extension with complete proofs, and in its Section 6 the verified proof for Young functions. See its STATUS.md.
 
 ## Recorded
-Sheets N020 and N021 (solved), 22 December 2026, 00:02 PT. A paper is in preparation: `paper/separated-bumps/`.
+Sheets N020 and N021, 22 December 2026, 00:02 PT; credit and status text corrected at 01:00 PT. Paper draft: `paper/separated-bumps/`.

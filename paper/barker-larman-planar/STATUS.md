@@ -1,3 +1,10 @@
+## Version 1.1 (01:03 PT, 22 December 2026): the exact counterexample in dimension 4 is cited; the paper stays FINAL
+
+J. Haddad, *A convex counterexample to the Barker-Larman problem in dimension 4*, arXiv:2612.32525v1 (19 December 2026, unrefereed, computer-assisted), Theorem 1.1, gives an exact counterexample in R^4 in which one body is a ball. Section 1.1 and the last item of Section 1.2 say so; the sentence "The problem is open" in Section 1.1 now refers to the date of the first version. One reference added.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+14 pages. `main.tex` md5 `20c5612a575655a631b4902b1f6a4963`, `main.pdf` md5 `171196f54647aaf1c095bf7fba371f9c`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `cdf6d9ce3069251b363ef6e4fdf99d07`, `main.pdf` md5 `805227a83ba791cc14f51b66c2f0260e`; its record follows. The paper stays FINAL.
+
 # Status — paper/barker-larman-planar
 
 **Status: FINAL** (2026-12-08 18:00 PT). Passed two independent paper audits (both PASS WITH FIXES on revision 0); both auditors confirmed revision 1 with PASS (`AUDIT_paper_1.md` and `AUDIT_paper_2.md`, sections "Confirmation round (revision 1)"): `main.tex` md5 cdf6d9ce3069251b363ef6e4fdf99d07, `main.pdf` md5 805227a83ba791cc14f51b66c2f0260e, 14 pp., commit de9887a4. (History: revision 1 was awaiting confirmation by both paper auditors.)

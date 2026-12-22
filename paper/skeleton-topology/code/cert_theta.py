@@ -1,5 +1,5 @@
 """Computer-assisted certification of the configuration Theta for the explicit real polynomial g of degree 199 whose
-coefficients are the binary64 numbers in g125_coeffs.txt: the facts (C1)-(C6) of Proposition 8.3 of the paper, which
+coefficients are the binary64 numbers in g125_coeffs.txt: the facts (C1)-(C6) of Proposition 9.3 of the paper, which
 give Theorem 1.11.  Numerical steps (float64) only *propose* objects (centres, cone axes, tubes); every claim used in
 the proof is checked with Arb ball arithmetic through ballg.py, or with exact rational arithmetic on binary64 data.
 Part 2 (region W, exclusion of zeros and critical points, the segment test) is cert_theta_W.py, run in the same process.

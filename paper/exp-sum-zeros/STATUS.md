@@ -1,3 +1,10 @@
+## Version 1.2 (01:03 PT, 22 December 2026): a statement on matrix integrals that would settle Problem 1 is cited; the paper stays FINAL
+
+By Theorem E, a theorem stated by J. Novak (arXiv:2203.10746v1, 2022, Theorem 1.2: the HCIZ integral has no zeros in a complex neighbourhood of 0 of the natural size, uniformly in n) would give a positive answer to Problem 1. Its proof is written there for Taylor coefficients of order at most n; the extension to orders up to a constant times n^2 (Section 4.7 there) is described as a mechanism, and we could not complete it. So Problem 1 is still called open. The last paragraph of the subsection on known results says so; one reference added. (Version 1.1 is the credit correction of 20 December 2026.)
+No theorem, proof or number changed. The version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+15 pages. `main.tex` md5 `09299c083aba5d1eeb46cd8ead09336a`, `main.pdf` md5 `ce96a5b9e867836ffdd219b588f21893`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1.1, the text before: `main.tex` md5 `dda2da7f64b0e5f6027cceb9a2517049`, `main.pdf` md5 `74a3245bdf32edc581c8cff693c456d4`; its record follows. The paper stays FINAL.
+
 # Status — paper/exp-sum-zeros
 
 - Target: exp-sum-zeros (P004-Q1; problem N125). Nazarov's Problem 1 from *On the theorems of Turán, Amrein–Berthier and

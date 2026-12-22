@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 **Object:** `targets/barker-larman-planar-2/constructor_A.md` (md5 b2d8467c4b6ea5c035b554d7821a1a6d) with `constructor_A2.md` (md5 6ad562e085db7346d10df98df710efd4).
 **Claim:** uniqueness in the planar Barker–Larman problem fails: near the disc of radius √2 there is a centrally symmetric C^∞ convex body K with positive curvature, K ≠ Rot K (rotation by π/2), with ℓ_K = ℓ_{Rot K} on all tangent lines of the unit circle.
-**Working time:** 21 December 2026, 22:50 PT to 22 December 2026 (see the end of the file). Of the `blind_*` files only `blind_statements_A.md` was read. The other hostile audit was not read.
+**Working time:** 21 December 2026, 22:50 PT to 22 December 2026, 01:05 PT. Of the `blind_*` files only `blind_statements_A.md` was read. The other hostile audit was not read.
 
 ## 1. Verdicts
 
@@ -51,7 +51,7 @@ I looked for a fatal error in every step named in the task and found none. The p
 
 ## 3. Attempts to break the claim
 
-1. *Zero mode.* A non-zero flux through the separatrix would make the correction impossible (b̂ would not have compact support). By exactness the flux is zero; numerically E(x+1+η) − E(x) + J vanishes up to 10⁻³⁶.
+1. *Zero mode.* A non-zero flux through the separatrix would make the correction impossible (b̂ would not have compact support). By exactness the flux is zero; numerically E(x+1+η) − E(x) + J vanishes up to 10⁻³⁶ for δ ≤ 0.2, and with relative accuracy 10⁻¹⁵ even for δ = 0.35 (4.4).
 2. *Equal kinetic functions.* If K₊ = K₋ then a₁ = 0 and (6.2) breaks down, as it must. The proof really uses a₁ ≠ 0.
 3. *Wrong phase.* If the datum E is moved by a non-integer amount in (6.2) the deviation doubles instead of decreasing (`d2_crosscheck.txt`). The integer shift 5 in (6.2) is essential and right.
 4. *Smallness.* If e is not small compared with powers of κζ the scheme diverges (last run of `d1_multi.txt`). Lemma 7 has the hypothesis e ≤ cΛ^{−p}, and Lemma 8 verifies it at all stages, because e₀ is smaller than every power of δ.
@@ -68,7 +68,7 @@ Own code in `code_audit_A/` (C++ in 113-bit arithmetic, Python), written before 
 
 **4.3 Gevrey calculus** (`a2_gevrey.py`). The combinatorial inequality for all partitions of k ≤ 26; (G1)–(G4), (G3') on random functions in the extremal case of the hypotheses: ratios up to 0.998, never above 1.
 
-**4.4 Splitting of the true separatrix** (`c1_split.cpp`). sup|rY'|·e^{π²/κ} lies between 1.0·10³ and 1.7·10³ (type +) and between 4.5 and 13 (type −) for δ from 0.35 to 0.15. For δ = 0.15: 7.58·10⁻¹² and 2.07·10⁻¹⁴, as in the claim.
+**4.4 Splitting of the true separatrix** (`c1_split.cpp`). sup|rY'|·e^{π²/κ} lies between 1.0·10³ and 1.7·10³ (type +) and between 4.5 and 13 (type −) for δ from 0.35 to 0.15. For δ = 0.15: 7.58·10⁻¹² and 2.07·10⁻¹⁴, as in the claim. For δ ≥ 0.3, type +, the entries of `c1_split.txt` for the residual of 𝖶(ii) are large or undefined. I checked the reason (`c2_exactness.cpp`): there the leaving curve folds over the window and is not a graph; parametrised by its orbits it satisfies the exactness relation there too. This does not concern small δ.
 
 **4.5 Linear part of one stage** (`d0_linear.cpp`). sup|E_new + c_E|/ζ_b for E = cos 2πx + 0.3 sin 2πx, e^{−κX} = 0.005 (types + and − agree in the digits shown):
 
@@ -91,11 +91,11 @@ It converges as δ → 0. A hidden factor κ^{−1} would make it grow by the fa
 | 0.1, +; **5, 10, 0.2** | 1.4e−19 | 3.1e−21 | 1.2e−23 | 7.9e−27 | 3.2e−30 | | | |
 | 0.1, −; **5, 10, 0.2** | 1.6e−22 | 4.5e−24 | 2.0e−26 | 1.7e−29 | 8.5e−33 | | | |
 
-In the first stages the factor is 4.6 to 5.7 times ζ_b (ζ_b = e^{−κx} at the correction). The relative zero mode of E is 10⁻⁷ to 10⁻¹⁵ as long as rounding does not matter. In the second row the relative displacement ν of (6.3) stays near 10⁻³ and the quadratic term takes over; at δ = 0.15 this datum is not small enough for the hypothesis e ≤ cΛ^{−p}. At δ = 0.12 the same loop goes through. This is the threshold behaviour that Lemma 8 excludes for small δ.
+The factor of the first stage is 4.6 to 4.9 times ζ_b, of the second stage 5.0 to 6.2 times ζ_b (ζ_b = e^{−κx} at the correction). The relative zero mode of E is 10⁻⁷ to 10⁻¹⁵ as long as rounding does not matter. In the second row the relative displacement ν of (6.3) stays near 10⁻³ and the quadratic term takes over; at δ = 0.15 this datum is not small enough for the hypothesis e ≤ cΛ^{−p}. At δ = 0.12 the same loop goes through. This is the threshold behaviour that Lemma 8 excludes for small δ.
 
 At first the fourth stage stalled; this was the resolution of my interpolation (`d1_resolution.txt`): with 60 and with 120 panels the same reduction is obtained.
 
-**4.7 One f, both loops, final body** (`e1_body.cpp`). f carries corrections on both sides of P. The map F_f itself is iterated from ζ ≈ 5·10⁻⁵ near P. Inside the corrections the leaving curves are displaced (relative size up to 3·10⁻⁷), after them they agree with the unperturbed ones up to 10⁻³³. Then K is assembled and its chords are measured geometrically (δ = 0.12, where sup|R − R(·−π/2)| = 0.239 and ℓ_K varies by 5·10⁻³):
+**4.7 One f, both loops, final body** (`e1_body.cpp`). f carries corrections on both sides of P. The map F_f itself is iterated from ζ ≈ 5·10⁻⁵ near P. Inside the corrections the leaving curves are displaced (relative size up to 2·10⁻⁷), after them they agree with the unperturbed ones up to 10⁻³³. Then K is assembled and its chords are measured geometrically (δ = 0.12, where sup|R − R(·−π/2)| = 0.239 and ℓ_K varies by 5·10⁻³):
 
 | stages on each side | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
@@ -148,7 +148,7 @@ Let N ≥ 4 be even, p odd, 1 ≤ p < N/2, β = πp/N, ω = 2π/N, T = tan β.
 >
 > **Corollary.** For every r ≥ 1, k ≥ 2 and ε > 0 there are two different centrally symmetric convex bodies K₁, K₂ with C^∞ boundaries of positive curvature, B ⊂ int K_i, ‖ρ_{K_i} − r‖_{C^k} < ε and ℓ_{K₁} = ℓ_{K₂}; K₂ is a rotation of K₁.
 
-For N = 4, p = 1 this is Theorem 1. If 4 | N then K = −K. If N ≡ 2 (mod 4) then K* = −K. For N = 6 this gives a body K ≠ −K near the disc of radius 2/√3, with symmetry of order three, whose two tangent chords in every direction have equal lengths.
+**Status: proof below written by the auditor, tested numerically, not independently checked.** For N = 4, p = 1 this is Theorem 1. If 4 | N then K = −K. If N ≡ 2 (mod 4) then K* = −K. For N = 6 this gives a body K ≠ −K near the disc of radius 2/√3, with symmetry of order three, whose two tangent chords in every direction have equal lengths.
 
 *Proof of Theorem E.*
 *Step 1 (geometry).* Let R > 0 have period 2ω and be close to T in C². As in Section 1.1 of the claim, x(u) = (1+iR(u))e^{iu} is a closed regular curve (2π is a multiple of 2ω) with positive curvature and total curvature 2π; it bounds a strictly convex body K_R with e^{2iω}K_R = K_R. The rotation e^{2iω} is not the identity, so the centroid of K_R is 0, an interior point; since |x(u)| > 1, B ⊂ int K_R. Formula (1.2) holds: ℓ_{K_R}(v) = R(v) + R(θ), θ + 2arctan R(θ) = v. Put g(S) = 2arctan S − 2β and D[R](u) = R(θ) − R(u), θ + g(R(θ)) = u. Take v = u + 2β = u + pω. As p − 1 is even, R(u+pω) = R(u+ω), so
@@ -157,14 +157,14 @@ For R* = R(·−ω) = R(·+ω) we have K_{R*} = e^{iω}K_R and ℓ_{K_{R*}}(u+2�
 *Step 2 (scaling).* Put c = 2/N, σ = c·sec²β, u = 2cũ, S = T + σq, f(u) = σf̃(ũ). Then f̃ has period π/2 and F_f becomes (ũ,q) ↦ (ũ − k₊(q+f̃(ũ)), q+f̃(ũ)), k₊(q) = g(T+σq)/(2c). Its inverse function is
 K₊(t) = [tan(β+ct) − tan β]/σ = c^{−1}tan(ct)/(1 − T tan(ct)), K₊(0) = 0, K₊'(0) = 1, K₊''(0) = 2cT = (4/N)tan(πp/N) > 0.
 K₊ is analytic for |t| < (π/4)(N−2p), and (π/4)(N−2p) ≥ π/2; k₊ is analytic for |q| < (N/2)cos β, and (N/2)cos β ≥ 1. Put K₋(t) = −K₊(−t). For N = 4, p = 1 these are the functions of the claim, with q = S−1.
-*Step 3 (dynamics).* Sections 2–9 of the claim use K_± only through these properties: K_±, k_± are analytic near 0; K_±(0) = 0, K_±'(0) = 1; K₋(t) = −K₊(−t); K₊''(0) ≠ 0. The last one is used only in (3.9): now c_ς = ςK₊''(0)(1−λ)(1+λ)/(2(1+λ+λ²)) and 𝔞(0) → (2/3)ςK₊''(0). So Proposition 3 holds with f₀ = −δ²sin 4ũ and with constants that depend on (p,N) instead of absolute constants. It gives f̃ ∈ C^∞ with period π/2 and an invariant graph q = Q(ũ), Q ∈ C^∞ with period π, Q > 0 on (0,π/2), Q < 0 on (π/2,π), ‖Q‖_{C^k} ≤ C_kδ for small δ.
+*Step 3 (dynamics).* Sections 2–9 of the claim use K_± only through these properties: K_±, k_± are analytic near 0; K_±(0) = 0, K_±'(0) = 1; K₋(t) = −K₊(−t); K₊''(0) ≠ 0. Where they enter, for the checker: (2.3), (2.5), (2.7), (3.6), Lemma 10(a), (9.3): K₋(t) = −K₊(−t). Lemma 4: analyticity, K_±'(0) = 1, and K₊ − K₋ is even and O(t²). Lemma 5: analyticity of K, k. Lemma 6: nothing special. Lemma 7: only through Lemma 5, (5.1) and (3.9). Lemma 9: k_ς(δP) = δP + O(δ²) is a function of P alone (exactness). Lemma 10: K_±'(0) = 1. Section 9: (3.6) and (9.3). The property K₊''(0) ≠ 0 is used only in (3.9): now c_ς = ςK₊''(0)(1−λ)(1+λ)/(2(1+λ+λ²)) and 𝔞(0) → (2/3)ςK₊''(0). So Proposition 3 holds with f₀ = −δ²sin 4ũ and with constants that depend on (p,N) instead of absolute constants. It gives f̃ ∈ C^∞ with period π/2 and an invariant graph q = Q(ũ), Q ∈ C^∞ with period π, Q > 0 on (0,π/2), Q < 0 on (π/2,π), ‖Q‖_{C^k} ≤ C_kδ for small δ.
 *Step 4.* R(u) = T + σQ(u/(2c)) has period 2cπ = 2ω, and its graph is invariant under F_f, where f has period cπ = ω. As δ → 0, R → T in C^k, so ρ_{K_R} → (1+T²)^{1/2} = sec β in C^k as in Section 9.5. By Step 1 (3) holds. R(ω/2) > T > R(3ω/2), so R ≠ R* and (4) holds. ∎
 
 *Proof of the Corollary.* The numbers p/2^m, p odd, m ≥ 2, are dense in (0,1/2), so the radii sec(πp/N) with N = 2^m are dense in (1,∞); for these N the body K is centrally symmetric. Choose one with |sec β − r| < ε/2 and apply Theorem E with ε' < min(ε/2, sec β − 1). ∎
 
 *Consistency.* ∂K and ∂K* meet exactly in the N points with u ∈ ωℤ. This is the minimum allowed by item (1) of the sheet. It also agrees with item (2) there: near a disc sec(πp₀/q)B, q odd, the pairs of the Corollary have N → ∞ boundary intersections as ε → 0.
 
-*Numerical evidence.* Stages (`d1_other_discs.txt`) for the discs sec(π/6), sec(π/8), sec(3π/8), sec(π/10), sec(π/40), sec(9π/20): the same decay; in the first stages the factor is 4.6 to 4.8 times K₊''(0)ζ_b for all these discs, as (3.8) and (6.9) predict. Final bodies (`e1_body.txt`), 4 stages on each side:
+*Numerical evidence.* Stages (`d1_other_discs.txt`) for the discs sec(π/6), sec(π/8), sec(3π/8), sec(π/10), sec(π/40), sec(9π/20): the same decay; the factor of the first stage is 4.6 to 4.8 times K₊''(0)ζ_b for all these discs, as (3.8) and (6.9) predict. Final bodies (`e1_body.txt`), 4 stages on each side:
 
 | disc | radius | sup abs(ℓ_K(v+ω) − ℓ_K(v)) | sup abs(R − R*) |
 |---|---|---|---|
@@ -173,6 +173,8 @@ K₊ is analytic for |t| < (π/4)(N−2p), and (π/4)(N−2p) ≥ π/2; k₊ is 
 | sec(π/12) | 1.0353 | 9.3·10⁻²⁶ | 0.043 |
 | sec(3π/10) | 1.7013 | 1.2·10⁻²¹ | 0.138 |
 | N = 12, p = 3 | 1.4142 | 6.3·10⁻²³ | 0.080 |
+| sec(5π/16) | 1.7999 | 1.3·10⁻²² | 0.097 |
+| sec(21π/64) (near the odd disc of radius 2) | 1.9451 | 1.2·10⁻²⁵ | 0.028 |
 
 ## 9. Accepted wording for the sheet
 
@@ -204,4 +206,4 @@ their interiors and with equal tangent chords. This answers Problem~5 of \cite{A
 
 ## 10. Files
 
-`code_audit_A/`: `dyn.hpp` (library), `a1_theorem2.py`, `a2_gevrey.py`, `a3_section8.py`, `b1_signs.cpp`, `c1_split.cpp`, `d0_linear.cpp`, `d1_stages.cpp`, `d2_crosscheck.cpp`, `e1_body.cpp`, `run_all.sh` and the outputs `*.txt`. Compile with `g++ -O2 -std=gnu++17 -fext-numeric-literals … -lquadmath`.
+`code_audit_A/`: `dyn.hpp` (library), `a1_theorem2.py`, `a2_gevrey.py`, `a3_section8.py`, `b1_signs.cpp`, `c1_split.cpp`, `c2_exactness.cpp`, `d0_linear.cpp`, `d1_stages.cpp`, `d2_crosscheck.cpp`, `e1_body.cpp`, `run_all.sh` and the outputs `*.txt`. Compile with `g++ -O2 -std=gnu++17 -fext-numeric-literals … -lquadmath`.

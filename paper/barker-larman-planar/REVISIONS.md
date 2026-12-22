@@ -367,3 +367,20 @@ It is also compatible with an obstruction below the levels reached.
 - The author line (`\author`, l. 50, and `pdfauthor`, l. 6) and the acknowledgment (l. 543) are unchanged. A search of
   `main.tex`, the PDF text, this file and `STATUS.md` for company, lab and product names and for e-mail addresses finds
   only the required acknowledgment line.
+
+## Version 1.1 (01:03 PT, 22 December 2026): the exact counterexample in dimension 4 is cited; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N116.
+
+1. Section 1.1, after the quotation. Old: "The problem is open: Fish, Ryabogin, Sun and Yaskin write" New: "When the first version of this paper was written (8~December 2026) the problem was open: Fish, Ryabogin, Sun and Yaskin write"
+2. Section 1.1, same paragraph, end. Inserted: "A preprint of Haddad \cite{Had26b} of 19~December 2026 gives a negative answer in dimension~$4$ (see the last item of Section~\ref{subsec:previous})."
+3. Section 1.2, item "Higher dimensions". Inserted: "In a later unrefereed preprint \cite[Theorem~1.1]{Had26b} he gives, with a computer-assisted proof, an exact counterexample to this version in $\R^4$: a symmetric convex body of revolution that is not a ball and whose sections by hyperplanes tangent to $B^4$ all have the same volume."
+4. Section 2, item (R2) (layout only: one more line on page 5). Old: "$f$ has a periodic point if and only if" New: "$f$ has a periodic point if\enlargethispage{\baselineskip} and only if"
+5. Bibliography, new entry [Had26b]. Old: "\bibitem[Ham82]{Ham82}" New: "\bibitem[Had26b]{Had26b} J.~Haddad, \emph{A convex counterexample to the Barker--Larman problem in dimension~$4$}, preprint, arXiv:2612.32525 (2026).
+\bibitem[Ham82]{Ham82}"
+6. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+7. Version line "Version 1.1, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` 20c5612a575655a631b4902b1f6a4963, `main.pdf` 171196f54647aaf1c095bf7fba371f9c. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

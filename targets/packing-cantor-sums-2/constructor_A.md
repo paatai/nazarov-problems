@@ -5,22 +5,23 @@ Curated by Paata Ivanisvili
 Packing measure of $C_a+C_b$: an exact density formula, reduction of the question to typical points, a scaling law for
 almost every dilation, and Baire genericity of positivity (including Liouville ratios).
 
-Started 2026-12-21 22:24 PT. Version 1: see the end of the file for the time.
+Started 2026-12-21 22:24 PT. Version 1: time at the end of the file.
 
 **Status: PARTIAL.** The question itself (is $P^{d_a+d_b}(C_a+C_b)>0$ for every pair with $d_a+d_b<1$ and
 $\log b/\log a\notin\mathbb Q$) is **not** settled, and no explicit pair is decided. What is proved:
 
-- **Theorem 1** (every pair, every dilation, no condition on the ratio): $P^s\llcorner(C_a+\lambda C_b)$ is absolutely
-  continuous with respect to the natural measure $\nu^\lambda$, with density exactly $1/\Theta^s_*(\nu^\lambda,\cdot)$, bounded by an
-  absolute constant. Hence the question is equivalent to a statement about $\nu$-**typical** points only: $P^s(C_a+C_b)=0$ if and
-  only if the lower $s$-density of $\mu_a*\mu_b$ is infinite at almost every point, i.e. the overlap multiplicity tends to infinity
-  at almost every point. (This is the analogue, for sums, of a theorem of Peres–Simon–Solomyak on self-similar sets; it is the
-  step that makes an Orponen-type construction, which controls only typical points, conceivable for $C_a+C_b$.)
-- **Theorem 2** (irrational ratio, $s<1$): for Lebesgue-a.e. $\lambda>0$, $P^s(C_a+\lambda C_b)=F^*\lambda^{d_b}$ with one constant
+- **Theorem 1 and Corollary 2** (every pair, every dilation $\lambda$, no condition on the ratio): the packing measure of
+  $C_a+\lambda C_b$ is absolutely continuous with respect to the natural measure $\nu^\lambda$, with density exactly
+  $1/\Theta^s_*(\nu^\lambda,\cdot)$, at most $4^{1+s}\lambda^{d_b}$. Hence the question is equivalent to a statement about
+  $\nu$-**typical** points only: $P^s(C_a+C_b)=0$ if and only if the lower $s$-density of $\mu_a*\mu_b$ is infinite at almost every
+  point, i.e. the overlap multiplicity tends to infinity at almost every point. (This is the analogue, for sums, of a theorem of
+  Peres–Simon–Solomyak on self-similar sets; it is the step that makes an Orponen-type construction, which controls only typical
+  points, conceivable for $C_a+C_b$.)
+- **Theorem 3** (irrational ratio, $s<1$): for Lebesgue-a.e. $\lambda>0$, $P^s(C_a+\lambda C_b)=F^*\lambda^{d_b}$ with one constant
   $F^*=F^*(a,b)>0$, and the lower density of $\nu^\lambda$ is almost everywhere **constant**, equal to $\lambda^{-d_b}/F^*$.
-- **Theorem 3** (Baire category): for every $a$, the set of $b$ with $P^{d_a+d_b}(C_a+C_b)>0$ is comeager in
+- **Theorem 4** (Baire category): for every $a$, the set of $b$ with $P^{d_a+d_b}(C_a+C_b)>0$ is comeager in
   $\{b:d_a+d_b<1\}$. So together with the known almost-everywhere statement, exceptional $b$ form a set that is both Lebesgue null
-  and meager. **Corollary 4:** for every $a$ there are comeager many $b$ with irrational, very Liouville ratio for which the
+  and meager. **Corollary 5:** for every $a$ there are comeager many $b$ with irrational, very Liouville ratio for which the
   correlation ratio $r^{-s}C_\nu(r)$ is unbounded and nevertheless $P^s(C_a+C_b)>0$.
 
 Not claimed: positivity for any explicitly given pair; positivity for every irrational ratio or for a Diophantine class;
@@ -60,11 +61,9 @@ is comeager in $(0,b^*(a))$ (it contains a dense $G_\delta$); it also has full L
 
 **Corollary 5 (Liouville ratios).** For every $a\in(0,\frac12)$ there is a comeager (in particular dense and nonempty) set of
 $b\in(0,b^*(a))$ such that, with $\alpha=\log a/\log b$: $\alpha\notin\mathbb Q$,
-$\limsup_{q\to\infty}q^{-1}\log(1/\|q\alpha\|)=\infty$, $\sup_nn$-scale correlation ratio is unbounded,
-$\sup_{n}a^{-ns}C_\nu(a^n)=\infty$, and $P^{d_a+d_b}(C_a+C_b)>0$. Here $C_\nu(r)=(\nu\times\nu)\{|z-z'|\le r\}$.
-
-(Numbering: in the status paragraph these are called Theorems 1, 2, 3 and Corollary 4; below they are Theorem 1, Corollary 2,
-Theorem 3, Theorem 4, Corollary 5.)
+$\limsup_{q\to\infty}q^{-1}\log(1/\|q\alpha\|)=\infty$, the correlation ratio is unbounded along $r=a^n$, that is,
+$\sup_{n}a^{-ns}C_\nu(a^n)=\infty$ with $\nu=\mu_a*\mu_b$ and $C_\nu(r)=(\nu\times\nu)\{|z-z'|\le r\}$, and nevertheless
+$P^{d_a+d_b}(C_a+C_b)>0$.
 
 ---
 
@@ -89,15 +88,15 @@ For a word $u\in\{0,1\}^n$ put $x_u=(1-a)\sum_{i<n}u_ia^i$ (left endpoint of the
 $y_v=(1-b)\sum_{k<m}v_kb^k$ for $v\in\{0,1\}^m$. Write $f_i(x)=ax+i(1-a)$, $i\in\{0,1\}$, and $\tau_t(x)=x+t$.
 Since $a^{d_a}=b^{d_b}=\frac12$: $2^{-n}=(a^n)^{d_a}$ and $2^{-m}=(b^m)^{d_b}$.
 
-(D1) *Density, upper half* (paper `packing-cantor-sums`, Lemma 3.1, proved there; Mattila Thm 6.11): if $\mu$ is a finite Borel measure,
+(D1) *Density, upper half* (Lemma 2.3 of `paper/packing-cantor-sums/main.tex`, proved there; Mattila Thm 6.11): if $\mu$ is a finite Borel measure,
 $F$ a set and $\Theta^s_*(\mu,x)<L$ for all $x\in F$, then $\mu^*(F)\le L\,P^s(F)$.
 
 (D2) *Density, lower half* (Mattila Thm 6.11): if $\mu$ is a finite Borel measure, $F$ is Borel and $\Theta^s_*(\mu,x)>L$ for all
 $x\in F$, then $\mu(F)\ge L\,P^s(F)$. *Proof.* Let $U\supset F$ be open. For $k\ge1$ let $F_k$ be the set of $x\in F$ with
-$\operatorname{dist}(x,\mathbb R\setminus U)>1/k$ and $\mu(B(x,r))\ge L(2r)^s$ for all $0<2r\le1/k$. Then $F_k\uparrow F$. Every
+$\operatorname{dist}(x,\mathbb R\setminus U)>1/k$ and $\mu(B(x,r))\ge L(2r)^s$ for all $0<2r\le1/k$. Then $F_k\uparrow F$, and the $F_k$ are Borel ($x\mapsto\mu(B(x,r))$ is upper semicontinuous for closed balls). Every
 disjoint family of balls $B(x_i,r_i)$ with $x_i\in F_k$ and $2r_i\le1/k$ lies in $U$, so
-$\sum_i(2r_i)^s\le L^{-1}\sum_i\mu(B(x_i,r_i))\le L^{-1}\mu(U)$; hence $P^s(F_k)\le P^s_0(F_k)\le L^{-1}\mu(U)$. Since $P^s$ is a Borel
-regular outer measure, $P^s(F)=\lim_kP^s(F_k)\le L^{-1}\mu(U)$; take the infimum over $U$ (outer regularity of $\mu$). ∎
+$\sum_i(2r_i)^s\le L^{-1}\sum_i\mu(B(x_i,r_i))\le L^{-1}\mu(U)$; hence $P^s(F_k)\le P^s_0(F_k)\le L^{-1}\mu(U)$. Since $P^s$ is a measure on Borel
+sets, $P^s(F)=\lim_kP^s(F_k)\le L^{-1}\mu(U)$; take the infimum over $U$ (outer regularity of $\mu$). ∎
 
 (D3) *Differentiation* (Mattila Thm 2.12): if $\pi,\mu$ are finite Borel measures on $\mathbb R$ and $\pi\ll\mu$ with density $f$,
 then $\pi(B(z,r))/\mu(B(z,r))\to f(z)$ as $r\to0$ for $\mu$-a.e. $z$.
@@ -105,7 +104,7 @@ then $\pi(B(z,r))/\mu(B(z,r))\to f(z)$ as $r\to0$ for $\mu$-a.e. $z$.
 (D4) $P^s$ is an outer measure for which Borel sets are measurable, and $P^s(g(F))=\rho^sP^s(F)$ for a similarity $g$ of ratio $\rho$.
 
 (D5) For a finite Borel measure $\mu$ the function $\Theta^s_*(\mu,\cdot)$ is Borel, and the lower limit may be taken over rational
-$r$, because $r\mapsto\mu(B(x,r))$ is right-continuous (closed balls). (paper, proof of Lemma 3.5)
+$r$, because $r\mapsto\mu(B(x,r))$ is right-continuous (closed balls); see the proof of Lemma 4.4 of the paper.
 
 **Lemma 1.1 (uniform finiteness).** For all $\lambda>0$, $P^s(K_\lambda)\le P^s_0(K_\lambda)\le4^{1+s}\lambda^{d_b}$.
 
@@ -183,11 +182,12 @@ $f(z)\Theta^s_*(\nu^\lambda,z)=1$ for $\nu^\lambda$-a.e. $z\in\{f>0\}$. (c) For 
 (D1), $\nu^\lambda(G)\le L\,P^s(G)=L\int_Gf\,d\nu^\lambda=0$. So $\Theta^s_*(\nu^\lambda,\cdot)=\infty$ $\nu^\lambda$-a.e. on $\{f=0\}$. Hence
 $f=1/\Theta^s_*(\nu^\lambda,\cdot)$ $\nu^\lambda$-a.e., which is Theorem 1. The bound on $1/\Theta^s_*$ is $f\le4^{1+s}\lambda^{d_b}$. ∎
 
-(The statement is trivially true when $P^s(K_\lambda)=0$, e.g. for rational ratios.)
+(When $P^s(K_\lambda)=0$, e.g. for rational ratios, the formula says $\Theta^s_*(\nu^\lambda,\cdot)=\infty$ $\nu^\lambda$-a.e.; this also
+follows from (D1) alone.)
 
 **Corollary 2.** By Theorem 1 with $\lambda=1$, $P^s(C_a+C_b)=0$ iff $\Theta^s_*(\nu,z)=\infty$ for $\nu$-a.e. $z$, i.e. iff
 $\Theta^s_*(\nu,\Pi p)=\infty$ for $\eta$-a.e. $p$. So it suffices to show that for every $p$:
-$\Theta^s_*(\nu,\Pi p)<\infty\iff\liminf_nM_n(p)<\infty$. By (4.1) of the first target (paper, (3.4)):
+$\Theta^s_*(\nu,\Pi p)<\infty\iff\liminf_nM_n(p)<\infty$. By (4.3) of the paper (first target, `constructor_A.md` (4.1)):
 $\nu(B(\Pi p,a^n))\le a^{ns}M_n(p)$ and $\nu(B(\Pi p,3a^n))\ge\frac12a^{ns}M_n(p)$. If $M_{n_i}(p)\le L$ for $n_i\to\infty$, then
 $\nu(B(\Pi p,a^{n_i}))/(2a^{n_i})^s\le2^{-s}L$, so $\Theta^s_*(\nu,\Pi p)\le2^{-s}L$. Conversely, if $\nu(B(\Pi p,r_i))\le Lr_i^s$ with
 $r_i\to0$, choose $n_i$ with $3a^{n_i}\le r_i<3a^{n_i-1}$; then
@@ -203,8 +203,8 @@ $(\lambda,p,p')$; reverse Fatou), hence Borel; by (D5), $\Theta^s_*(\nu^\lambda,
 
 **Step 2: $F=F^*$ a.e.** Put $\tilde F(u)=F(e^u)$. By Lemma 2.1, $\tilde F(u)\le\tilde F(u+\ell_a)$ and $\tilde F(u)\le\tilde F(u-\ell_b)$, so
 $\tilde F(u)\le\tilde F(u+t)$ for all $t$ in the semigroup $S=\{i\ell_a-j\ell_b:i,j\ge0\}$, which is dense in $\mathbb R$ since
-$\ell_a/\ell_b\notin\mathbb Q$ (for every $\epsilon$ there are $i,j\ge1$ with $0<|i\ell_a-j\ell_b|<\epsilon$ of either sign, by Dirichlet and
-the fact that $S$ contains positive and negative elements; multiples of these fill $\mathbb R$ up to $\epsilon$). Let $c\in\mathbb R$ and
+$\ell_a/\ell_b\notin\mathbb Q$: the numbers $i\ell_a$ mod $\ell_b$, $i\ge1$, are dense in $[0,\ell_b)$, so for every $\epsilon>0$ the set
+$S$ contains elements $t_1\in(0,\epsilon)$ and $t_2\in(-\epsilon,0)$, and their nonnegative multiples are $\epsilon$-dense in $\mathbb R$. Let $c\in\mathbb R$ and
 $A=\{u:\tilde F(u)>c\}$; so $A+t\subset A$ for $t\in S$. Suppose $A$ and its complement $A'$ both have positive measure. Let
 $u_1$ be a density point of $A$, $u_0$ a density point of $A'$, and let $\theta\in(0,\frac14)$. For small $\epsilon$,
 $|A\cap B(u_1,\epsilon)|\ge(1-\theta)2\epsilon$ and $|A'\cap B(u_0,\epsilon)|\ge(1-\theta)2\epsilon$. Choose $t\in S$ with
@@ -222,7 +222,7 @@ contribution is at most $\sum_{k:b^k\ge r}2^{-k}\frac{2r}{(1-2b)b^k}\mathbb P(a^
 =Cr\sum_{b^k\ge r}(b^k)^{s-1}\le C'r^s$, because $s<1$. If $|B|<r$, then $|A|\le(\lambda_1+1)r$; since $J,K$ are independent, this has
 probability $\le C r^{d_a}r^{d_b}=Cr^s$. So $\int_{\lambda_0}^{\lambda_1}r^{-s}C_{\nu^\lambda}(r)d\lambda\le C''$ for $0<r\le1$; Fatou along
 $r=2^{-i}$ (the integrand is upper semicontinuous in $\lambda$, hence Borel) gives $\liminf_{r\to0}r^{-s}C_{\nu^\lambda}(r)<\infty$ for a.e.
-$\lambda\in[\lambda_0,\lambda_1]$, and Lemma 3.3(i) of the paper gives $P^s(K_\lambda)>0$ for these $\lambda$. So $F^*>0$.
+$\lambda\in[\lambda_0,\lambda_1]$, and Lemma 4.1(i) of the paper gives $P^s(K_\lambda)>0$ for these $\lambda$. So $F^*>0$.
 
 **Step 4: conclusion.** The set $\{\lambda:F(\lambda g)\ne F^*\text{ for some }g=e^t,\ t\in S\}$ is a countable union of null sets (dilations
 preserve null sets), so for a.e. $\lambda$ we have $F(\lambda)=F(\lambda_N)=F^*$ for all $N$, for any word $w$ in §2. Then (3.1) reads
@@ -240,7 +240,7 @@ question N191 asks whether $1\in\mathcal B$ is impossible; Theorem 3 does not de
 
 ## 5. Proof of Theorem 4 and Corollary 5 (Baire category)
 
-Setting of the paper's §5 (first target, `constructor_A.md` §5): fix $a$ and a compact interval $I=[b_1,b_2]\subset(0,b^*(a))$; so
+Setting of the paper's §5: fix $a$ and a compact interval $I=[b_1,b_2]\subset(0,b^*(a))$; so
 $\sigma_+=d_a+d_{b_2}<1$. Put $c_1=1-2b_2$, fix an integer $m\ge4/c_1$, and for $b\in I$ let $\nu_b=\mu_a*(\mu_b\circ S_{b^m}^{-1})$, the natural
 measure on $C_a+b^mC_b\subset C_a+C_b$; $s(b)=d_a+d_b$, $d_+=d_{b_2}$. With the difference variables ($A$ independent of $b$;
 $B_b=b^Kh_b$, $1-2b\le|h_b|\le1$, $\mathbb P(K=k)=2^{-k-1}$): $C_{\nu_b}(r)=\mathbb P(|A+b^mB_b|\le r)$. Put
@@ -253,11 +253,11 @@ $$\frac1{|J|}\int_JG_r(b)\,db\le C_7\qquad\text{for }0<r\le r_J .$$
 
 *Proof.* As in the paper, split according to $|A|<2r$ or $|A|\ge2r$.
 *Part 1.* For each $b\in I$, $\mathbb P(|A|<2r,|A+b^mB_b|\le r)\le\mathbb P(|A|<2r)\mathbb P(|b^mB_b|<3r)$, and the paper's bounds
-(F1)–(F2) give $r^{-s(b)}\mathbb P(\cdots)\le\frac{6}{(1-2a)c_1b_1^m}$; so this part contributes at most $C|J|$ to $\int_J$.
-*Part 2.* Fix $\varepsilon$ with $|A|\ge2r$ and $k\ge0$; put $\Lambda=\log(1/|A|)\ge0$. By Lemma 5.2 of the first target, for every
+(F1)–(F2) give $r^{-s(b)}\mathbb P(\cdots)\le\frac{6}{(1-2a)c_1b_1^m}$ (paper, §5.3, part $\Phi_1$); so this part contributes at most $C|J|$ to $\int_J$.
+*Part 2.* Fix $\varepsilon$ with $|A|\ge2r$ and $k\ge0$; put $\Lambda=\log(1/|A|)\ge0$. By Lemma 5.4 of the paper, for every
 $\varepsilon'$ with $K=k$ the set $S=\{b\in I:|A+b^mB_b|\le r\}$ is an interval of length $\le\frac{4r}{c_1(m+k)|A|}$ contained in
 $T_k(A)=\{b\in I:\frac12|A|\le b^{m+k}\le\frac{3|A|}{2c_1}\}$, and for $b\in T_k(A)$,
-$2^{-k}r^{-s(b)}\le r^{-d_a}(C_2|A|/r)^{d_+}$ with $C_2=3/(2c_1b_1^m)$ (first target, §5.3). Hence the contribution of this $\varepsilon$ is at most
+$2^{-k}r^{-s(b)}\le r^{-d_a}(C_2|A|/r)^{d_+}$ with $C_2=3/(2c_1b_1^m)$ (paper, §5.3). Hence the contribution of this $\varepsilon$ is at most
 $$\tfrac12r^{-d_a}\Bigl(\frac{C_2|A|}r\Bigr)^{d_+}\sum_{k:\,T_k(A)\cap J\ne\emptyset}\min\Bigl(|J|,\frac{4r}{c_1(m+k)|A|}\Bigr).\tag{5.1}$$
 If $b\in T_k(A)\cap J$, then $(m+k)\log\frac1b\in[\Lambda-\log C_3,\Lambda+\log2]$, $C_3=\frac3{2c_1}$. Since
 $\beta\mapsto1/\log(1/\beta)$ is Lipschitz on $I$ (constant $\le1/(b_1\log^22)$), the number of admissible $k$ is at most
@@ -267,7 +267,7 @@ $C r^{-d_a}(r/|A|)^{1-d_+}\le C\,r^{1-\sigma_+}e^{(1-d_+)/|J|}$.
 (β) If $\Lambda|J|>1$: the sum is at most $C\Lambda|J|\cdot\frac{Cr}{\Lambda|A|}=C|J|\frac r{|A|}$, and (5.1) is at most
 $C|J|\,r^{-d_a}(r/|A|)^{1-d_+}$.
 Average over $\varepsilon$. In (α) the bound tends to $0$ as $r\to0$ with $J$ fixed, since $\sigma_+<1$; so it is $\le|J|$ for $r\le r_J$.
-In (β) use the paper's estimate $\mathbb E[(r/|A|)^{1-d_+};|A|\ge2r]\le\frac{r^{d_a}}{2(1-2a)(1-a^{1-\sigma_+})}$ (first target, §5.3, last display).
+In (β) use the paper's estimate $\mathbb E[(r/|A|)^{1-d_+};|A|\ge2r]\le\frac{r^{d_a}}{2(1-2a)(1-a^{1-\sigma_+})}$ (paper, §5.3, before (5.6)).
 Altogether $\int_JG_r\,db\le C_7|J|$ for $r\le r_J$. ∎
 
 *Proof of Theorem 4.* For fixed $r$, $b\mapsto C_{\nu_b}(r)=\mathbb P(|A+b^mB_b|\le r)$ is upper semicontinuous on $I$: for every pair of
@@ -276,7 +276,7 @@ continuous and positive, $G_r$ is upper semicontinuous, so $\{b\in\operatorname{
 $$U_k=\bigcup_{0<r<1/k}\{b\in\operatorname{int}I:\ G_r(b)<C_7+1\}.$$
 $U_k$ is open. It is dense in $\operatorname{int}I$: given an open interval $J\subset I$, choose $r<\min(1/k,r_J)$; by Lemma 5.1 the
 average of $G_r$ over $J$ is at most $C_7$, so $G_r(b)\le C_7$ for some $b\in J$. By Baire's theorem $\bigcap_kU_k$ is a dense
-$G_\delta$ in $\operatorname{int}I$. For $b\in\bigcap_kU_k$, $\liminf_{r\to0}r^{-s(b)}C_{\nu_b}(r)\le C_7+1$, so Lemma 3.3(i) of the paper
+$G_\delta$ in $\operatorname{int}I$. For $b\in\bigcap_kU_k$, $\liminf_{r\to0}r^{-s(b)}C_{\nu_b}(r)\le C_7+1$, so Lemma 4.1(i) of the paper
 gives $P^{s(b)}(C_a+b^mC_b)>0$, hence $P^{s(b)}(C_a+C_b)>0$. Covering $(0,b^*(a))$ by countably many such $\operatorname{int}I$ (with
 $m=m(I)$), the complement of $\mathcal G_a$ is meager in each of them, hence meager in $(0,b^*(a))$. ∎
 
@@ -284,7 +284,7 @@ $m=m(I)$), the complement of $\mathcal G_a$ is meager in each of them, hence mea
 rationals with denominator $\ge Q$, so it is dense; hence $V=\{\alpha\notin\mathbb Q:\limsup_qq^{-1}\log(1/\|q\alpha\|)=\infty\}$ contains a
 dense $G_\delta$ of $\mathbb R$. The map $b\mapsto\alpha=\log a/\log b$ is a homeomorphism of $(0,b^*(a))$ onto an open interval, so
 $\{b:\log a/\log b\in V\}$ is comeager; so is $\mathcal G_a$ (Theorem 4), hence their intersection. For $b$ in it,
-Proposition 6.4 of the first target (verified; it needs $\alpha\notin\mathbb Q$) gives $\sup_na^{-ns}C_\nu(a^n)=\infty$. ∎
+Proposition 6.4 of the paper (verified; it needs $\alpha\notin\mathbb Q$) gives $\sup_na^{-ns}C_\nu(a^n)=\infty$. ∎
 
 ## 6. How this bears on the question; what stays open
 
@@ -293,20 +293,24 @@ Proposition 6.4 of the first target (verified; it needs $\alpha\notin\mathbb Q$)
    infinity at $\eta$-a.e. point — at every scale. Theorem 4 and Corollary 5 show that such pairs, if they exist, are exceptional
    in both senses (null and meager), and that a very Liouville ratio does not suffice, although it makes the correlation ratio
    unbounded: for comeager many very Liouville ratios the packing measure is positive.
-2. *Why the known mechanisms do not give a zero* [heuristic, not claimed]. For $\alpha\approx p/q$ the rational overlap
-   $1-a^q\approx1-b^p$ multiplies the multiplicity by $\exp(\gamma\min(n,\log_{1/a}(q q'/n)))$, $\gamma\approx2^{1-p-q}/q$, $q'$ the next denominator;
-   the corner arithmetic progressions of Prop. 6.4 give at most $\approx\frac1q\log_{1/a}\frac{qq'}n$ alive near-coincidences at level $n$. Both
-   vanish for $n\approx qq'$, and the next denominator $q'$ contributes only from $n\approx q'2^{p'+q'}$ on. So every such mechanism leaves
-   gaps of scales, while Corollary 2 requires all scales. More generally a near-coincidence with lifetime $L$ needs the phase
-   $\{j\alpha\}$ to precision $a^L$; tuning the parameters to create one fixes them to that precision, and the next one can then be
-   created only after $\gtrsim a^{-L}$ levels. This suggests that the answer to N191 is positive for every irrational ratio.
+2. *Why the known mechanisms do not give a zero* [heuristic, not claimed]. Let $\alpha\approx p/q$ and let $q'$ be the next
+   denominator, so $\|q\alpha\|\approx1/q'$. At level $n$ the approximate rational overlap $1-a^q\approx1-b^p$ multiplies the typical
+   multiplicity by at most about $\exp(\gamma\min(n,\log_{1/a}\frac{qq'}n))$, $\gamma\approx2^{1-p-q}/q$, and the corner progressions of
+   Proposition 6.4 give about $\frac1q\log_{1/a}\frac{qq'}n$ simultaneous near-coincidences; both are $O(1)$ once
+   $n\ge qq'a^{Mq}$ for a large constant $M$. The same mechanisms for $q'$ give multiplicity $\ge M$ only for $n\ge Mq'$ (corner)
+   and $n\ge q'2^{p'+q'}$ (overlap). Since $qa^{Mq}<M$, the range $[qq'a^{Mq},Mq']$ is nonempty for every $q$; so on infinitely many
+   ranges of scales neither mechanism forces growth, while Corollary 2 requires growth at every scale. More generally, a
+   near-coincidence with lifetime $L$ needs the phase $\{j\alpha\}$ to precision $a^L$; tuning $(a,b)$ to create one fixes the
+   parameters to that precision, and the next tuned one can then occur only about $a^{-L}$ levels later. This suggests, but does not
+   prove, that the answer to N191 is positive for every irrational ratio.
 3. **Goal (1), a given pair.** By Corollary 2, positivity for a given irrational pair is equivalent to: with positive
-   $\eta$-probability, $M_n(p)$ is bounded along a sequence of $n$. The sufficient condition $\limsup_n\eta\{M_n\le L\}>0$ (first
-   target, Lemma 4.2) depends, for fixed $n$, only on $n$ and the phase $\{n\alpha\}$, so it is a statement about one orbit of the
-   rotation; for a.e. starting phase (a.e. dilation $\lambda$) it holds by Theorem 3. The obstruction for the orbit of $0$ is the same as
-   in B and C of the first target: near-relations with long lifetimes (heavy points $\omega_{u,v}$ of all depths) accumulate at
-   every phase, so the probability of bounded multiplicity is not a lower semicontinuous function of the phase, and minimality of
-   the rotation cannot be used.
+   $\eta$-probability, $M_n(p)$ is bounded along a sequence of $n$ (depending on $p$). A sufficient condition (paper, Lemma 4.4) is
+   $\limsup_n\eta\{M_n\le L\}>0$ for some $L$. For the sum $C_a+\lambda C_b$ the law of $M_n$ depends on $\lambda$ only through the
+   phase $\log\lambda/\ell_b+n\alpha$ mod $1$ (and on $n$), so positivity for $\lambda=1$ is a statement about one orbit of the rotation by
+   $\alpha$, while for almost every starting phase the sufficient condition holds (Step 3 of the proof of Theorem 3 and Markov's
+   inequality). The passage from almost every phase to the phase $0$ is blocked at the same place as in constructors B and C of
+   the first target: near-relations with arbitrarily long lifetimes occur at phases arbitrarily close to any given phase, so no
+   semicontinuity in the phase is available, and minimality of the rotation cannot be used.
 4. **Smallest open statement for a given irrational pair:** $\eta\{p:\liminf_nM_n(p)<\infty\}>0$. For the golden pair
    $a=\frac18$, $b=8^{-(1+\sqrt5)/2}$ this is open.
 
@@ -374,3 +378,6 @@ Orponen \cite{Orp}; (9) and (10) are new as far as we can tell, and short conseq
 \noindent\emph{Still open:} positivity for any explicitly given irrational pair with $s<1$, and whether an irrational pair with
 $\mathcal P^{d_a+d_b}(C_a+C_b)=0$ exists; by (8) the latter means infinite overlap multiplicity at almost every point at every scale.
 \end{quote}
+
+---
+Version 1, 2026-12-22 01:00 PT.

@@ -249,3 +249,23 @@ This was checked on the scan of [Ge, p. 1]. The derivation uses m ≥ 0.
 
 `check_prop_H.py` and `check_theorem_B.py` are unchanged. `check_prop_H.py` was re-run and reproduces its output byte for
 byte; `check_constants.py` and `certify_counterexamples.py` reproduce their new outputs byte for byte.
+
+## Version 1.1 (00:57 PT, 22 December 2026): earlier bounds for ratios close to 1 are credited; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N129.
+
+1. Section on novelty and related work, third sentence. Old: "the classical growth rate $2r^r/(r-1)^{r-1}$ and the rate $\rho(r)^4$ that follows from \cite{Zh} (see below) both exceed $\rho(r)$." New: "the classical growth rate $2r^r/(r-1)^{r-1}$ and the rates that follow from \cite{Hal,LR,Zh} (see below) all exceed $\rho(r)$."
+2. Same section, after the sentences on Zhang's preprint. Inserted: "Bounds of this kind are older. Hal\'asz \cite[Theorem~1]{Hal} proved in 1983 that $M_n(r)\le30\,n^2e^{6n\sqrt{r-1}}$ for $1<r\le2$, and asked whether the Chebyshev polynomials, which give $2$ in place of $6$, furnish the best possible constant; Lorch and Russell \cite[Corollary~2.1]{LR} improved the growth rate to $e^{3.3\sqrt{r-1}}$."
+3. Section on open questions, remark on a fixed ratio. Old: "For arbitrary real frequencies the best bound we know is $\min\{\rho(r)^4,\,2r^r/(r-1)^{r-1}\}$, by \cite{Zh} and Appendix~\ref{app:turan}." New: "For $r$ close to $1$ this is, in essence, a question of Hal\'asz \cite[p.~259]{Hal}. For arbitrary real frequencies the best bound we know is $\min\{e^{3.3\sqrt{r-1}},\,2r^r/(r-1)^{r-1}\}$, by \cite{LR} and Appendix~\ref{app:turan}; the first term is the smaller one only for $r<1.1$."
+4. Bibliography, new entry [Hal]. Old: "\bibitem[Iv]{Iv} Curated" New: "\bibitem[Hal]{Hal} G.~Hal\'asz, \emph{On the first and second main theorem in Tur\'an's theory of power sums}, in: Studies in Pure Mathematics, Birkh\"auser, Basel, 1983, 259--269.
+
+\bibitem[Iv]{Iv} Curated"
+5. Bibliography, new entry [LR]. Old: "\bibitem[Ma]{Ma} E.~Makai" New: "\bibitem[LR]{LR} L.~Lorch and D.~Russell, \emph{On some contributions of Hal\'asz to the Tur\'an power-sum theory, II}, in: Constructive Theory of Functions (Varna, 1987), Sofia, 1988, 297--304.
+
+\bibitem[Ma]{Ma} E.~Makai"
+6. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+7. Version line "Version 1.1, 22 December 2026" on the first page.
+
+No theorem and no proof changed. The only changed formula is the best known bound in the remark on a fixed ratio, which became smaller.
+
+md5: `main.tex` 9b0484d97b9c3f9f556adbac3721a044, `main.pdf` cff74cfa95dc53c7f36268048bafd736. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

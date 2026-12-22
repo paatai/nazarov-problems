@@ -354,3 +354,14 @@ Reason: the bound with the exponent 3/2 is proved on the problem sheet N064; see
 9. Version line "Version 2.1, 22 December 2026" on the first page.
 
 md5: `main.tex` 5d03a52ef1cda1dde27bce5a13a30aba, `main.pdf` a35427bc5a03c7b254ffaf128b18e514. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 3 (22 December 2026, 01:02 PT): new version with the exact order; draft, before the paper audits
+
+Reason: the order of decay of P{ℓ_z > R} is determined, −log P{ℓ_z > R} ≍ R^{3/2}(log R)^{1/4} (`targets/gradient-curve-tail-3/AUDIT.md`).
+
+- New: title, abstract, Section 1 (Theorem 1.1, Corollary 1.3, Proposition 1.6, related work, ideas), Lemma 3.3 with the proof of Proposition 1.6, Section 4 (the upper bound for the probability), seven references.
+- Kept: Section 2, the proofs of Theorem B and Proposition C (now Theorem 1.4 and Proposition 1.5), and the proof of Theorem D (now Theorem 1.2, Section 5).
+- Removed: Theorem A and the depth of the sink, the simulations, the section "The remaining gap", five remarks.
+- `code/check_spiral.py`: new numbers of the lemmas, without the part for the removed remark; same values.
+
+Details, sources and the list of points to check first: `STATUS.md`. The former `STATUS.md` is now `STATUS_versions_1_2.md`.

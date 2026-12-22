@@ -43,6 +43,7 @@
 
 \title[Lebesgue constants of dilates of non-convex sets]{Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 3.1, 22 December 2026}
 
 \subjclass[2020]{Primary 42B08; Secondary 42A05, 42B05, 11P21}
 \keywords{Lebesgue constants, multiple Fourier series, Littlewood problem, McGehee--Pigno--Smith inequality, lattice points, non-convex sets}
@@ -86,7 +87,7 @@ We read ``the only assumption'' literally: $W$ is not assumed to be closed, open
 \item \emph{Polyhedra and polygons.} Liflyand \cite[\S6.1, (6.1)]{Li} states that $C_1\ln^nN\le L_N(E)\le C_2\ln^nN$ for each polyhedron $E\subset\R^n$, that this was proved by Belinsky \cite{Be}, and that nothing new was added in later publications. For finite unions of non-overlapping convex polyhedra with integer vertices that contain the origin in their interior, the two-sided bound of order $\ln^nN$ holds in every dimension; Travaglini \cite[Theorem~1]{Tr} attributes it to Podkorytov \cite{Po} and gives another proof, in which the lower bound comes from Yudin's argument localised at a vertex. Travaglini also remarks \cite[p.~110]{Tr} that for \emph{partially polygonal} planar sets (compact sets that are the closure of an open set, contain the origin in their interior, have boundary of finite upper Minkowski measure and agree with an angle on some disc) the Lebesgue constants range from $\log^2N$ to $N^{1/2}$, referring to the proof of his Theorem~1; no proof of the lower bound is written there. For every polygon $W\subset\R^2$, convex or not, Nazarov and Podkorytov \cite[\S0, item 1)]{NP} recall the bounds $c(W)\ln^2\lambda\le L_\lambda(W)\le C(W)\ln^2\lambda$ for large $\lambda$. Skopina's asymptotics for parallelepipeds and simplices are described in \cite[\S6]{Li}.
 \item \emph{Curved boundaries.} For the ball, $L_N\asymp N^{(n-1)/2}$ \cite[Theorem~1.1]{Li}. More generally, if the boundary of a domain $B$ contains a piece of smoothness $[(n+2)/2]$ with a point at which all principal curvatures are nonzero, then $L_N(B)\ge C_BN^{(n-1)/2}$ for large $N$ \cite[Theorem~1.3]{Li}; Liflyand, Ramm and Zaslavsky \cite{LRZ} (see \cite[Theorem~4.2]{Li}) need only smoothness greater than $\max\{1,(n-1)/2\}$ on a piece of the boundary where the principal curvatures do not vanish. These hypotheses are local, and $B$ need not be convex. Podkorytov constructed planar convex sets with $L_N\asymp\ln^pN$ for prescribed $p>2$ \cite[Theorem~6.1]{Li}.
 \item \emph{One-sided supersets.} Kolomoitsev and Lomako \cite[Theorem~4.2]{KL} prove $L(P)\gtrsim\prod_j\ln(n_j+1)$ for bounded convex polyhedra $P$ with $[0,n_1]\times\dots\times[0,n_d]\subset P\subset[0,\infty)^d$, by the polydisc Hardy inequality; their proof does not use convexity (Remark~\ref{rem:onesided}).
-\item \emph{Exponent one.} The bound $L_N(W)\ge c\ln N$ for every bounded $W$ containing a ball follows at once from the one-dimensional theorem; see Corollary~\ref{cor:trivial}.
+\item \emph{Exponent one.} The bound $L_N(W)\ge c\ln N$ for every bounded $W$ containing a ball follows at once from the one-dimensional theorem; see Corollary~\ref{cor:trivial}. For $n\ge2$ an inverse theorem for Littlewood's problem that Alsalem states in an unrefereed preprint \cite[Theorem~3.15]{Als} would give more. Applied to the integers $k_1+Mk_2$, where $k$ runs over the lattice points of a planar section of $NW$ and $M$ is large, it implies $L_N(W)/\ln N\to\infty$ for every such $W$.
 \item \emph{Multidimensional structure.} Petridis \cite{Pe} and Hanson \cite{Ha} proved lower bounds for $\|A\|$, $A\subset\Z^d$, in terms of the structure of $A$. Hanson's fibre inequality \cite[Theorem~1.2]{Ha} (Theorem~\ref{thm:hanson} below) is our main tool.
 \end{itemize}
 
@@ -1480,12 +1481,15 @@ Find an analogue of Theorem~\ref{thm:fat} for $n\ge3$, for example for bounded $
 \end{problem}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{DEKL17}
 
 \bibitem[AD09]{AD}
 J.~M. Ash and L.~De~Carli, \emph{Growth of $L^p$ Lebesgue constants for convex polyhedra and other regions}, Trans. Amer. Math. Soc. \textbf{361} (2009), no.~8, 4215--4232. \href{https://doi.org/10.1090/S0002-9947-09-04627-3}{doi:10.1090/S0002-9947-09-04627-3}.
+
+\bibitem[Als26]{Als}
+A.~E. Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures}, unrefereed preprint, arXiv:2612.03970v1 (2026).
 
 \bibitem[Be77]{Be}
 E.~S. Belinsky, \emph{Behavior of the Lebesgue constants of certain methods of summation of multiple Fourier series}, in: Metric Questions of the Theory of Functions and Mappings, Naukova Dumka, Kiev, 1977, 19--39 (Russian). Cited after \cite[\S6.1]{Li}.

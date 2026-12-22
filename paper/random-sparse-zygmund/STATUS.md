@@ -1,3 +1,10 @@
+## Version 2.1 (01:01 PT, 22 December 2026): one remark after Theorem 1.9 (Bourgain's theorem with polynomial failure probability); the paper stays FINAL
+
+W. Burstein, A. Iosevich and B. Krause (arXiv:2609.12566v1, 11 September 2026, unrefereed), Corollary 1.2, prove Bourgain's theorem with failure probability n^(-B) and a constant that depends only on q and B. As A_n can be realised as a subset of the random set considered there, part (a) of Theorem 1.9 holds with that probability. The remark after the theorem says so; one reference added.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+26 pages. `main.tex` md5 `65f1483906fec255dc90bc58a9fd45d9`, `main.pdf` md5 `d029bdafa41d7e8cb6e550ecf1c9ab17`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 2, the text before: `main.tex` md5 `a8e7b7198083b6a264476e87476889e6`, `main.pdf` md5 `b51e79079ea050b060debd3da695bcd9`; its record follows. The paper stays FINAL.
+
 # Status — paper/random-sparse-zygmund
 
 ## FINAL (version 2; 2026-12-09 04:58 PT). Version 2, revision 1 passed both paper audits: audit 1 (`AUDIT_paper_1_v2.md`) PASS WITH FIXES → confirmation PASS; audit 2 (`AUDIT_paper_2_v2.md`) PASS WITH FIXES → confirmation PASS. `main.tex` md5 a8e7b7198083b6a264476e87476889e6, `main.pdf` md5 b51e79079ea050b060debd3da695bcd9, 26 pp. History: Version 2: draft (awaiting two paper audits)

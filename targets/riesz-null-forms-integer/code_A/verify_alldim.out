@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+Output of verify_alldim.py (exact rational arithmetic)
+s= 5: vertex sum = 8 p_s; structure with K=0; Pi > 0 for n<1 (each n separately) and for all real x >= 0 (coefficients): OK
+s= 7: vertex sum = 12 p_s; structure with K=0; Pi > 0 for n<2 (each n separately) and for all real x >= 1/2 (coefficients): OK
+s= 9: vertex sum = 16 p_s; structure with K=0; Pi > 0 for n<1 (each n separately) and for all real x >= 0 (discriminant): OK
+s=11: vertex sum = 20 p_s; structure with K=0; Pi > 0 for n<2 (each n separately) and for all real x >= 1/2 (discriminant): OK
+s=13: vertex sum = 24 p_s; structure with K=1; Pi > 0 for n<5 (each n separately) and for all real x >= 2 (sos): OK
+ALL CHECKS PASSED

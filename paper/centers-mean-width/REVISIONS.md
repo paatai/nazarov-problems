@@ -17,3 +17,20 @@ Source before the round saved as /tmp/cmw_before_rev.tex (md5 303a5e5b47353d2ece
 
 Not applied (optional): audit 1 O4 (κ → a in the proof of Theorem C), O5, O6–O8; audit 2 O6–O9. Build: three pdflatex passes, 0 warnings,
 no over/underfull boxes; 18 pp.; metadata unchanged.
+
+## Version 1.1 (00:57 PT, 22 December 2026): one credit added (Dutkevich, 1976); the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N121.
+
+1. Introduction, after the quotation. Old: "Here [E] and [S] are the papers \cite{Eg} of Eggleston and \cite{Sc} of Scott." New: "Here [E] and [S] are the papers \cite{Eg} of Eggleston and \cite{Sc} of Scott; the bound in terms of the circumradius had been proved earlier by Dutkevich \cite[Theorem~1]{Dut}."
+2. Section on open problems, item 4. Old: "(the planar case is due to Eggleston \cite{Eg} and Scott \cite{Sc})" New: "(the planar case is due to Eggleston \cite{Eg} for the diameter and to Dutkevich \cite{Dut} for the circumradius; see also Scott \cite{Sc})"
+3. Bibliography, new entry. Old: "\bibitem{Eg}" New: "\bibitem{Dut}
+Yu.~G. Dutkevich, \emph{Deviation of the centroid of a convex figure from the center of the circumscribed disk}, Mat. Zametki \textbf{19} (1976), no.~2, 161--164 (Russian); English transl., Math. Notes \textbf{19} (1976), no.~2, 97--99.
+
+\bibitem{Eg}"
+4. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+5. Version line "Version 1.1, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` 99afa3cab0278987a15696838fe83eb1, `main.pdf` 45cade5eb66dfd5b483b0d519b48fdeb. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

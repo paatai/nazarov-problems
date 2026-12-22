@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1), target weak-type-supersolution (N027)
 
-Only the statements file of this target and the common rules were read. Started 21 December 2026, 23:35 PT. The proofs below were written
+Read for this task: the statements files of this target and of weak-type-multipliers, and the common rules. Started 21 December 2026, 23:35 PT. The proofs below were written
 before any literature search.
 
 ## 0. Verdicts
@@ -134,8 +134,8 @@ The code of items 2 and 3 is not stored in the repository, since no code folder 
 * [NRVV] F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018), 2089–2109, arXiv:1612.03958: Bellman function of the weighted problem and the lower bound
   cQ(log Q)^{1/3} (Theorem 1.1). A lemma on supersolutions is stated for the unweighted problem (Lemma 2.2). No explicit supersolution for Q > 1 was found there.
 * P. Ivanisvili, A. Volberg, arXiv:1711.10578, Theorem 3.2: for some martingale transforms and weights with [w]_{A_1} → ∞ the weak norm is ≥ c[w]_{A_1} log[w]_{A_1}. The analogous
-  result for the Hilbert transform is Theorem 1.1 of A. K. Lerner, F. Nazarov, S. Ombrosi, Anal. PDE 13 (2020), 1939–1954, arXiv:1710.07700. So the order Q log(1+Q) of K(Q)
-  cannot be improved, and a supersolution of smaller order is impossible.
+  result for the Hilbert transform is Theorem 1.1 of A. K. Lerner, F. Nazarov, S. Ombrosi, Anal. PDE 13 (2020), 1939–1954, arXiv:1710.07700. So in Corollary 2,
+  and hence in (iii) for functions with (i) and (ii), the constant cannot be o(Q log Q) as Q → ∞.
 
 **Verdict:** the estimate of Corollary 2 is known, as the statements file says. An explicit function with the properties of Theorem 1 was not found in these sources, nor in arXiv title
 and abstract searches. No result from a web copy of this repository appeared.

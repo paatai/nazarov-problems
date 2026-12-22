@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+JUMP=0 Ks=16 N=32 k_crit=2.0135
+JUMP=0 Ks=16 N=64 k_crit=2.3582  slope=0.4972
+JUMP=0 Ks=16 N=128 k_crit=2.7029  slope=0.4972
+JUMP=0 Ks=16 N=256 k_crit=3.0478  slope=0.4976
+JUMP=0 Ks=16 N=512 k_crit=3.3927  slope=0.4976
+JUMP=1 Ks=16 N=32 k_crit=3.6481
+JUMP=1 Ks=16 N=64 k_crit=4.2159  slope=0.8192
+JUMP=1 Ks=16 N=128 k_crit=4.7615  slope=0.7871
+JUMP=1 Ks=16 N=256 k_crit=5.3012  slope=0.7787
+JUMP=1 Ks=16 N=512 k_crit=5.8382  slope=0.7748
+JUMP=1 Ks=16 N=1024 k_crit=6.3708  slope=0.7684

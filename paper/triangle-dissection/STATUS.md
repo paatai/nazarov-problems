@@ -1,3 +1,10 @@
+## Version 1.1 (01:01 PT, 22 December 2026): one credit added (Ferudun, OEIS A397706); the paper stays FINAL
+
+For connected pieces, parts (a) and (c) of Theorem A are contained in an earlier computation of A. Ferudun (sequence A397706 in the On-Line Encyclopedia of Integer Sequences, 29 September 2026), which counts the tilings of the triangle of side n by n congruent polyiamonds moved by symmetries of the grid; there are none for n = 7 and n = 11. For disconnected cell-made pieces and for tile-made pieces nothing earlier is known to us. The paragraph on credits and novelty says so; one reference added.
+No theorem, proof or number changed. The acknowledgment is the sentence prescribed for new versions, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+10 pages. `main.tex` md5 `d9dcbc7230cb5cc8b6f72803004cb328`, `main.pdf` md5 `e3bf0682412872b2c174098c316c5438`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+Version 1, the text before: `main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`, `main.pdf` md5 `32b87c7b0a862d0ac9a7a5212833b228`; its record follows. The paper stays FINAL.
+
 # **FINAL (version 1; 2026-12-10 13:13 UTC)**: both paper audits confirmed revision 1 (PASS, PASS); `main.tex` md5 `03d44e00d34b89d14b3d333c8c6bd9fc`,
 # `main.pdf` md5 `32b87c7b0a862d0ac9a7a5212833b228`, 10 pages; main.pdf committed. Paper 98.
 

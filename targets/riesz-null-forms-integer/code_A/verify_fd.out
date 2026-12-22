@@ -1,0 +1,17 @@
+Curated by Paata Ivanisvili
+Output of verify_fd.py (exact rational arithmetic)
+s=15, d=56: vertex sum = 28 p_s; P > 0 for all l >= 0, e >= 0 (l0=4, k=12, c=1/20; 19 coefficients beta): OK
+s=17, d=56: vertex sum = 32 p_s; P > 0 for all l >= 0, e >= 0 (l0=5, k=24, c=1/20; 25 coefficients beta): OK
+s=19, d=56: vertex sum = 36 p_s; P > 0 for all l >= 0, e >= 0 (l0=6, k=40, c=1/20; 30 coefficients beta): OK
+s=21, d=53: vertex sum = 40 p_s; P > 0 for all l >= 0, e >= 0 (l0=6, k=40, c=1/20; 35 coefficients beta): OK
+s=23, d=53: vertex sum = 44 p_s; P > 0 for all l >= 0, e >= 0 (l0=6, k=40, c=1/20; 42 coefficients beta): OK
+s=25, d=53: vertex sum = 48 p_s; P > 0 for all l >= 0, e >= 0 (l0=6, k=40, c=1/20; 49 coefficients beta): OK
+s=27, d=53: vertex sum = 52 p_s; P > 0 for all l >= 0, e >= 0 (l0=5, k=32, c=1/20; 55 coefficients beta): OK
+s=29, d=53: vertex sum = 56 p_s; P > 0 for all l >= 0, e >= 0 (l0=5, k=24, c=1/20; 64 coefficients beta): OK
+s=31, d=53: vertex sum = 60 p_s; P > 0 for all l >= 0, e >= 0 (l0=4, k=18, c=1/20; 72 coefficients beta): OK
+s=33, d=53: vertex sum = 64 p_s; P > 0 for all l >= 0, e >= 0 (l0=4, k=12, c=1/20; 80 coefficients beta): OK
+s=35, d=53: vertex sum = 68 p_s; P > 0 for all l >= 0, e >= 0 (l0=3, k=4, c=1/20; 90 coefficients beta): OK
+s=37, d=53: vertex sum = 72 p_s; P > 0 for all l >= 0, e >= 0 (l0=3, k=0, c=1; 100 coefficients beta): OK
+s=43, d=57: vertex sum = 84 p_s; P > 0 for all l >= 0, e >= 0 (l0=3, k=0, c=1; 132 coefficients beta): OK
+s=49, d=57: vertex sum = 96 p_s; P > 0 for all l >= 0, e >= 0 (l0=3, k=0, c=1; 169 coefficients beta): OK
+ALL 14 CERTIFICATES VERIFIED

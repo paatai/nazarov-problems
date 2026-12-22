@@ -122,3 +122,18 @@ Merged the required fixes of `AUDIT_paper_1_v3.md` (R1–R6) and `AUDIT_paper_2_
 - §10.4 and §11.4: audit 2 R1(a), R1(b): 'when C ≥ 2' / 'for C ≥ 2 ... (Corollary cor:frames)'.
 No other change. Clean build, 39 pp.
 
+## Version 3.1 (01:02 PT, 22 December 2026): one conditional result added to the known results; the paper stays FINAL
+
+Reason: message of the coordinator of 22 December 2026, item 3; `catalog/recheck/sheet_update_geometry.md`, sheet N223.
+
+1. Section 1.2 (Known results), item "Exponent one". Inserted: "For $n\ge2$ an inverse theorem for Littlewood's problem that Alsalem states in an unrefereed preprint \cite[Theorem~3.15]{Als} would give more. Applied to the integers $k_1+Mk_2$, where $k$ runs over the lattice points of a planar section of $NW$ and $M$ is large, it implies $L_N(W)/\ln N\to\infty$ for every such $W$."
+2. Bibliography, new entry [Als26]. Old: "\bibitem[Be77]{Be}" New: "\bibitem[Als26]{Als}
+A.~E. Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures}, unrefereed preprint, arXiv:2612.03970v1 (2026).
+
+\bibitem[Be77]{Be}"
+3. Acknowledgments. Old: "This work was done with ..." New: "The proofs in this paper were generated using Grok Bot using Grok Build."
+4. Version line "Version 3.1, 22 December 2026" on the first page.
+
+No theorem, proof or number changed.
+
+md5: `main.tex` b4b4c3fa6074e8289d5b61509f14d5fe, `main.pdf` 5d6b467a6a9862eb7fd94cd4b4531d8a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

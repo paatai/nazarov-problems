@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1), target weak-type-multipliers (N026)
 
-Only the statements file of this target and the common rules were read. Started 21 December 2026, 23:35 PT. The proofs below were written
+Read for this task: the statements files of this target and of weak-type-supersolution, and the common rules. Started 21 December 2026, 23:35 PT. The proofs below were written
 before any literature search.
 
 ## 0. Verdicts
@@ -173,8 +173,9 @@ bounded walk). The scaling (S1) avoids this: the end points are λ_iP_+ and μ_i
 5. *Check of the whole construction.* The proof of Theorem 1 was implemented literally (dyadic halving with n steps in (S3), η in (S5), small K in (S4)), for random
 w (lognormal), φ (Gaussian), ε_J (uniform in [−1,1]), y < 0. The mean of φ̃, the signs ε̃_J ∈ {−1,1} and the inclusion of the pairs (⟨w̃⟩_J, min_J w̃) in the pairs of w
 were checked in every case. One generation, 40 data: the cost never increased, and the largest loss of reward was 2.6·10^{-2}, 1.6·10^{-3}, 9.8·10^{-5} for n = 8, 14, 20.
-Two generations, 12 data, n = 6: no increase of the cost and no loss of reward. The code is not stored in the repository, since no code folder was
-named for this task. These checks are not part of the proof.
+Two generations, 6 data outside the win region with ⟨w1_{ψ≥0}⟩ between 0.1⟨w⟩ and 0.9⟨w⟩: again no increase of the cost, and the largest loss of reward, divided by
+⟨w⟩, was 0.158, 0.045, 0.012 for n = 4, 6, 8. The code is not stored in the repository, since no code folder was named for this task. These checks are not part
+of the proof.
 6. *A property which is false.* For a fixed tree of the weight the value function is in general not convex in x_2 (seen numerically for weights with four values), so a
 proof by convexity in ε for fixed φ does not work for a fixed w. Convexity along rays, which is (S1), is what is needed.
 

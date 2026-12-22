@@ -9,9 +9,9 @@ Constructor A. Started 23:44 PT, 21 December 2026. Time and md5 of the final ver
 1. *The class as a whole: nothing is lost.* For every inequality that depends only on $|f|$ and monotonically on $|Tf|$ (two weights, weak type, modular, $m$-linear, arbitrary measures), uniform validity for all normalized Calderón–Zygmund operators and uniform validity for all sparse operators are the same thing (Theorems 1, 1').
 2. *What is lost is the cancellation $T1$, $T^*1$, and it is really lost.* There is one pair of weights for which all operators with $T1\in L^\infty$ (so the Hilbert, Riesz, Beurling transforms, all convolution operators, all operators with $T1=T^*1=0$) are bounded with one constant, and a sparse operator is unbounded (Theorems 2, 3). Sparse forms with mean oscillations in both entries do not repair this (Proposition 4).
 3. *How much.* In the two-weight $L^2$ inequality the loss for a sparse family is at most $C(1+r)$, if consecutive cubes of the family have ratio of sides at most $2^r$, or if each cube has at most $2^r$ children in the family; the order $r$ is sharp (Theorem 4).
-4. *One weight.* No loss in the power of the $A_2$ characteristic is known; for an individual weight the loss is at most $C(1+\log[w]_{A_2})$ in the dyadic model, and the logarithm is really lost, even against all operators with $T1=T^*1=0$ (Theorem 5).
+4. *One weight.* It is known that nothing is lost in the power of the $A_2$ characteristic; for an individual weight the loss against the operators with $T1=T^*1=0$ is at most $C(1+\log[w]_{A_2})$, and there are weights for which the logarithm is really lost (Theorem 5). A by-product: if all operators with $T1=T^*1=0$ are bounded in a two-weight $L^2$ inequality, then so is the maximal function (Theorem 6); for the Hilbert transform alone this is false.
 
-**Not claimed.** The strong type two-weight case of Theorem 1 is in print (Lacey, see Section 11), without proof of one direction; pointwise sparse domination and the other cited theorems are not ours. The upper bound in Theorem 5 is proved only for the dyadic model. We do not characterize the pairs of weights for which the class $T1=T^*1=0$ is bounded, and we do not identify a family of positive operators equivalent to this class.
+**Not claimed.** The strong type two-weight case of Theorem 1 is in print (Lacey, see Section 11), without proof of one direction; pointwise sparse domination and the other cited theorems are not ours. We do not characterize the pairs of weights for which the class $T1=T^*1=0$ is bounded, and we do not identify a family of positive operators equivalent to this class.
 
 ---
 
@@ -33,9 +33,9 @@ $CZ_m^+(\rho)\subset CZ_m(\rho)$: the operators with $K\ge0$, $K\in C^\infty$ of
 
 **The linear class with cancellation.** $T$ is a bounded linear operator on $L^2(\mathbb R^n)$ with kernel $K$: $Th(x)=\int K(x,y)h(y)dy$ for a.e. $x\notin\operatorname{supp}h$, $|K(x,y)|\le C_K|x-y|^{-n}$, and
 $$|K(x,y)-K(x',y)|\le\frac{\omega(|x-x'|/|x-y|)}{|x-y|^n}\ \Big(|x-x'|\le\tfrac12|x-y|\Big),\qquad|K(x,y)-K(x,y')|\le\frac{\omega(|y-y'|/|x-y|)}{|x-y|^n}\ \Big(|y-y'|\le\tfrac12|x-y|\Big),$$
-$\omega$ nondecreasing on $(0,1]$. Put $⦀T⦀=\|T\|_{L^2\to L^2}+C_K+\int_0^1\omega(t)\frac{dt}t$ (infimum over admissible $C_K,\omega$). This is the quantity that controls pointwise sparse domination: $|Tf|\le C_n⦀T⦀\mathcal A_{\mathcal S}|f|$ [L17, HRT, Ler16]. For a cube $P$ and $x\in P$ let $T1(x)=T\mathbf 1_{2P}(x)+\int_{(2P)^c}(K(x,y)-K(c_P,y))dy$; another cube changes this by a constant, so $T1$ is a function on $\mathbb R^n$ modulo constants. $\|T1\|_*$ is its $L^\infty$ norm modulo constants. $T$ is *cancellative* if $T1=T^*1=0$ modulo constants, and
-$$\mathcal K_0=\{T:\ ⦀T⦀\le1,\ T1=T^*1=0\}.$$
-Constant multiples of the Hilbert, Riesz and Beurling transforms and of all convolution operators with $⦀T⦀<\infty$ are in $\mathcal K_0$ (if $T$ commutes with translations, then $T1(\cdot+h)-T1$ is constant for every $h$, so $T1$ is an affine function in $BMO$, hence a constant).
+$\omega$ nondecreasing on $(0,1]$. Put $\|T\|_{CZ}=\|T\|_{L^2\to L^2}+C_K+\int_0^1\omega(t)\frac{dt}t$ (infimum over admissible $C_K,\omega$). This is the quantity that controls pointwise sparse domination: $|Tf|\le C_n\|T\|_{CZ}\mathcal A_{\mathcal S}|f|$ [L17, HRT, Ler16]. For a cube $P$ and $x\in P$ let $T1(x)=T\mathbf 1_{2P}(x)+\int_{(2P)^c}(K(x,y)-K(c_P,y))dy$; another cube changes this by a constant, so $T1$ is a function on $\mathbb R^n$ modulo constants. $\|T1\|_*$ is its $L^\infty$ norm modulo constants. $T$ is *cancellative* if $T1=T^*1=0$ modulo constants, and
+$$\mathcal K_0=\{T:\ \|T\|_{CZ}\le1,\ T1=T^*1=0\}.$$
+Constant multiples of the Hilbert, Riesz and Beurling transforms and of all convolution operators with $\|T\|_{CZ}<\infty$ are in $\mathcal K_0$ (if $T$ commutes with translations, then $T1(\cdot+h)-T1$ is constant for every $h$, so $T1$ is an affine function in $BMO$, hence a constant).
 
 **Haar multipliers.** $\mathcal M=\mathcal M_{\mathcal D}$ is the class of the operators $T_\varepsilon h=\sum_{I\in\mathcal D}\sum_{\eta}\varepsilon_{I,\eta}(h,h_I^\eta)h_I^\eta$, where $h_I^\eta$ ($2^n-1$ for each $I$) are the Haar functions and $|\varepsilon_{I,\eta}|\le1$ (martingale transforms).
 
@@ -78,9 +78,9 @@ So in passing from cancellative operators to sparse operators one adds exactly t
 > **Theorem 2 (dyadic).** The statements (a), (b), (d), (e) of Theorem 3 hold, with the same weights and the same sparse family, for all martingale transforms $T_\varepsilon\in\mathcal M_{\mathcal D_0}$ in place of the operators $T$.
 >
 > **Theorem 3 (continuous).** There are strictly positive, locally bounded weights $\sigma,w$ on $\mathbb R^n$ and a $\frac38$-sparse family $\mathcal S\subset\mathcal D_0$ such that:
-> (a) $\|T\|_{\sigma\to w}\le C_n(⦀T⦀+\|T1\|_*)$ for every $T$; in particular all $T\in\mathcal K_0$ are bounded with one constant;
+> (a) $\|T\|_{\sigma\to w}\le C_n(\|T\|_{CZ}+\|T1\|_*)$ for every $T$; in particular all $T\in\mathcal K_0$ are bounded with one constant;
 > (b) $\mathcal A_{\mathcal S}(f\sigma)\notin L^2(w)$ for some $f\ge0$ in $L^2(\sigma)$;
-> (c) there is $T$ with $⦀T⦀<\infty$, $T^*1=0$ (and $T1\in BMO$) for which $\|T\|_{\sigma\to w}=\infty$.
+> (c) there is $T$ with $\|T\|_{CZ}<\infty$, $T^*1=0$ (and $T1\in BMO$) for which $\|T\|_{\sigma\to w}=\infty$.
 > (d) There are also strictly positive, locally bounded $\sigma_2,w_2$ with $\|T\|_{\sigma_2\to w_2}\le C_n$ and $\|T\|_{w_2\to\sigma_2}\le C_n$ for all $T\in\mathcal K_0$, while $f\mapsto\mathcal A_{\mathcal S}(f\sigma_2)$ is not bounded even from $L^2(\sigma_2)$ to $L^{2,\infty}(w_2)$, and $f\mapsto\mathcal A_{\mathcal S}(fw_2)$ is not bounded from $L^2(w_2)$ to $L^{2,\infty}(\sigma_2)$.
 > (e) For every $1<p<\infty$ there are strictly positive, locally bounded $\sigma,w$ with $\sup_{T\in\mathcal K_0}\|T\|_{p;\sigma\to w}<\infty$ and $\|\mathcal A_{\mathcal S}\|_{p;\sigma\to w}=\infty$.
 
@@ -92,17 +92,21 @@ For operators with $T1,T^*1\in L^\infty$ there are finer sparse bounds, in which
 > **Theorem 4 (how much is lost).** Let $\mathcal S$ be a $\Lambda$-Carleson family in a dyadic lattice and let $r\ge1$ be an integer such that
 > (i) every non-maximal $Q\in\mathcal S$ satisfies $\ell_{\hat Q}\le2^r\ell_Q$, where $\hat Q$ is the smallest cube of $\mathcal S$ that strictly contains $Q$; or
 > (ii) every $Q\in\mathcal S$ has at most $2^r$ children in $\mathcal S$ (maximal cubes of $\mathcal S$ strictly inside $Q$).
-> Then for all weights $\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C(n,\Lambda)(1+r)\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w}$. More precisely, if $\mathcal S$ is finite, there are $M=M(\Lambda)$ operators $T_k$ with $⦀T_k⦀\le C(n,\Lambda)(1+r)$, $T_k1=T_k^*1=0$, and sets $E_k$ with
+> Then for all weights $\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C(n,\Lambda)(1+r)\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w}$. More precisely, if $\mathcal S$ is finite, there are $M=M(\Lambda)$ operators $T_k$ with $\|T_k\|_{CZ}\le C(n,\Lambda)(1+r)$, $T_k1=T_k^*1=0$, and sets $E_k$ with
 > $$\mathcal A_{\mathcal S}h\le\sum_{k=1}^M\mathbf 1_{E_k}T_k(\mathbf 1_{E_k}h)\quad\text{pointwise, for all }0\le h\in L^1_{loc}.$$
 > The order $1+r$ is sharp in both cases: for every $N\ge3$ there are a $\frac38$-sparse family with (i) for $r=N+2$ and (ii) for $r=nN$, and bounded weights $\sigma,w$ with $\|T\|_{\sigma\to w}\le C_n$ for all $T\in\mathcal K_0$ and $\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\ge c_nN$.
 
-> **Theorem 5 (one weight).** (a) Let $\mathcal S\subset\mathcal D$ be $\Lambda$-Carleson, $\sigma,w$ weights, $A=\sup_{Q\in\mathcal D}\langle\sigma\rangle_Q\langle w\rangle_Q<\infty$ and $a=\inf_{Q\in\mathcal S}\langle\sigma\rangle_Q\langle w\rangle_Q>0$. Then
-> $$\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C_n\Lambda\,(1+\log_2(A/a))\sup_{T\in\mathcal M_{\mathcal D}}\|T\|_{\sigma\to w}.$$
-> In particular $\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C_n\Lambda(1+\log_2[w]_{A_2^{\mathcal D}})\sup_{T\in\mathcal M_{\mathcal D}}\|T\|_{L^2(w)}$ for every $w\in A_2^{\mathcal D}$.
+> **Theorem 5 (one weight).** (a) Let $\mathcal S\subset\mathcal D$ be $\Lambda$-Carleson, $\sigma,w$ weights, $A=\sup_Q\langle\sigma\rangle_Q\langle w\rangle_Q<\infty$ (all cubes $Q$) and $a=\inf_{Q\in\mathcal S}\langle\sigma\rangle_Q\langle w\rangle_Q>0$. Then
+> $$\|\mathcal A_{\mathcal S}\|_{\sigma\to w}\le C_n\Lambda\,(1+\log_2(A/a))\,\min\Big\{\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w},\ \sup_{T\in\mathcal M_{\mathcal D}}\|T\|_{\sigma\to w}\Big\}.$$
+> In particular $\|\mathcal A_{\mathcal S}\|_{L^2(w)}\le C_n\Lambda(1+\log_2[w]_{A_2})\sup_{T\in\mathcal K_0}\|T\|_{L^2(w)}$ for every $w\in A_2$. (For $\mathcal M_{\mathcal D}$ it is enough to take the supremum in $A$, or in $[w]_{A_2}$, over $Q\in\mathcal D$.)
 > (b) For every $N\ge3$ there are a weight $w$ on $\mathbb R^n$, bounded and bounded away from $0$, and a $\frac38$-sparse family $\mathcal S\subset\mathcal D_0$ such that $c_n4^{nN}\le[w]_{A_2}\le C_n4^{nN}$ (supremum over all cubes),
-> $$\|T\|_{L^2(w)}\le C_n(⦀T⦀+\|T1\|_*)\,2^{nN}\ \text{ for all }T,\qquad\sup_{T\in\mathcal M_{\mathcal D_0}}\|T\|_{L^2(w)}\le C_n2^{nN},\qquad\|\mathcal A_{\mathcal S}\|_{L^2(w)}\ge c_nN\,2^{nN}.$$
+> $$\|T\|_{L^2(w)}\le C_n(\|T\|_{CZ}+\|T1\|_*)\,2^{nN}\ \text{ for all }T,\qquad\sup_{T\in\mathcal M_{\mathcal D_0}}\|T\|_{L^2(w)}\le C_n2^{nN},\qquad\|\mathcal A_{\mathcal S}\|_{L^2(w)}\ge c_nN\,2^{nN}.$$
 
-So for individual weights in the dyadic model the largest loss for $[w]_{A_2}\le Q$ is of the exact order $\log Q$, and the weights in (b) show the loss of $\log[w]_{A_2}$ also against all operators of $\mathcal K_0$, whose norms are here of the smallest possible order $[w]_{A_2}^{1/2}$ (Theorem 4 with $\mathcal S=\{Q\}$ gives $\langle w\rangle_Q\langle w^{-1}\rangle_Q\le C_n\sup_{\mathcal K_0}\|T\|^2_{L^2(w)}$ for every cube $Q$).
+So for individual weights with $[w]_{A_2}\le Q$ the largest loss is of the exact order $\log Q$, both against $\mathcal K_0$ and against martingale transforms. For the weights in (b) the operators of $\mathcal K_0$ have norms of the smallest possible order $[w]_{A_2}^{1/2}$ (Theorem 4 with $\mathcal S=\{Q\}$ gives $\langle w\rangle_Q\langle w^{-1}\rangle_Q\le C_n\sup_{\mathcal K_0}\|T\|^2_{L^2(w)}$ for every cube $Q$).
+
+> **Theorem 6 (the maximal function).** For all weights $\sigma,w$ the norm of $f\mapsto M(f\sigma)$ from $L^2(\sigma)$ to $L^2(w)$ is at most $C_n\sup_{T\in\mathcal K_0}\|T\|_{\sigma\to w}$.
+
+So for the pairs of Theorem 3 the maximal function is bounded in both directions, $L^2(\sigma)\to L^2(w)$ and $L^2(w)\to L^2(\sigma)$, and the unboundedness of the sparse operator has nothing to do with it. For one operator Theorem 6 fails: there are pairs for which $H$ is bounded and $M$ is not [RS, LSU12].
 
 ## 2. Claim ledger
 
@@ -116,11 +120,10 @@ So for individual weights in the dyadic model the largest loss for $[w]_{A_2}\le
 | 6 | Theorem 3 (a)–(e), Theorem 2 | [proved] ((e): $L^p$ boundedness of $T$ is quoted) | 6.1–6.5 |
 | 6' | Proposition 4 | [proved] | 6.6 |
 | 7 | Theorem 4 | [proved] | 7 |
-| 8 | Theorem 5 (a) | [proved], given the testing theorem for positive dyadic operators | 8.1 |
-| 9 | Theorem 5 (b) | [proved] | 8.2 |
-| 10 | $M(\cdot\,\sigma):L^2(\sigma)\to L^2(w)$ is bounded for the pair of Theorem 3 | [proved] (remark, not used) | 9.3 |
-| 11 | In dimension 1 the Hilbert transform of $\sigma_N$ on $P_N$ stays bounded for $N\le9$, two levels | [numerical], sanity check only, `code_A/` | 9.4 |
-| 12 | Continuous version of Theorem 5 (a) | not proved | 10 |
+| 8 | Theorem 5 (a) | [proved], given the testing theorem for positive dyadic operators | 8.1, 8.2 |
+| 9 | Theorem 5 (b) | [proved] | 8.3 |
+| 10 | Theorem 6 | [proved], given Sawyer's theorem for the maximal function | 8.1 |
+| 11 | In dimension 1 the Hilbert transform of $\sigma_N$ on $P_N$ stays bounded for $N\le9$, two levels | [numerical], sanity check only, `code_A/` | 9.3 |
 
 ## 3. The class as a whole
 
@@ -205,7 +208,7 @@ Since $\|\mathbf 1_{Q_0}\|_{L^2(\sigma_N)}=1$, $\|\mathcal A_{\mathcal S_N}\|_{\
 
 ### 5.1. Three lemmas
 
-In this section $T$ is an operator with $⦀T⦀\le1$. We put $\tilde\omega(t)=\omega(\min(t,\frac12))$; only these values of $\omega$ are used, and $\omega(\frac12)\log2\le\int_{1/2}^1\omega\frac{dt}t\le1$. We use that $\int k(z-y)|h(y)|dy\le\|k\|_1Mh(z)$ for nonincreasing functions $k$ of $|\cdot|$.
+In this section $T$ is an operator with $\|T\|_{CZ}\le1$. We put $\tilde\omega(t)=\omega(\min(t,\frac12))$; only these values of $\omega$ are used, and $\omega(\frac12)\log2\le\int_{1/2}^1\omega\frac{dt}t\le1$. We use that $\int k(z-y)|h(y)|dy\le\|k\|_1Mh(z)$ for nonincreasing functions $k$ of $|\cdot|$.
 
 **Lemma 2.** Let also $\|T1\|_*\le1$. For a cube $P$ and $0<\theta<\frac12$: $|T\mathbf 1_P|\le C(n,\theta)$ a.e. on $\{x\in P:\operatorname{dist}(x,P^c)\ge\theta\ell_P\}$.
 
@@ -228,7 +231,7 @@ So in the proofs below $T$ may be replaced by $T_\varepsilon\in\mathcal M_{\math
 
 ### 5.2. The concentrated weight
 
-**Proposition 2.** Let $\sigma$ be admissible with the constant $C_0$, $⦀T⦀\le1$, $\|T1\|_*\le1$. Then $\|T\|^2_{\sigma\to w_N}\le C_nC_0$. The same holds for $T\in\mathcal M_{\mathcal D_0}$.
+**Proposition 2.** Let $\sigma$ be admissible with the constant $C_0$, $\|T\|_{CZ}\le1$, $\|T1\|_*\le1$. Then $\|T\|^2_{\sigma\to w_N}\le C_nC_0$. The same holds for $T\in\mathcal M_{\mathcal D_0}$.
 
 *Proof.* Let $f\in L_0^\infty$; then $f\sigma\in L^2$ has bounded support. Fix $P=P^{(j)}\in\mathcal P_j$, $j<K$, with the ancestors $P^{(i)}\in\mathcal P_i$ and the cells $G^{(i)}\in\mathcal G(P^{(i)})$, $P^{(i+1)}=(G^{(i)})^\circ$, $0\le i<j$. Then $\mathbb R^n=sh(P^{(0)})\cup P^{(0)}$ and $P^{(i)}=(P^{(i)}\setminus G^{(i)})\cup sh(P^{(i+1)})\cup P^{(i+1)}$, so
 $$f\sigma=f\sigma\mathbf 1_{C(P)}+f\sigma\mathbf 1_{P^*}+f\sigma\mathbf 1_{sh(P)}+\sum_{i<j}\big(f\sigma\mathbf 1_{P^{(i)}\setminus G^{(i)}}+f\sigma\mathbf 1_{sh(P^{(i)})}\big).\tag{5.1}$$
@@ -268,7 +271,7 @@ This finishes the proof for $T$. For $T_\varepsilon\in\mathcal M_{\mathcal D_0}$
 
 ### 5.3. The spread weight
 
-**Proposition 3.** Let $v_N=a^{-j}$ on $Z_P$, $P\in\mathcal P_j$, $0\le j\le K$, and $v_N=1$ on $\mathbb R^n\setminus Q_0$. Let $\sigma$ be admissible with the constant $C_0$ and $⦀T⦀\le1$ (no condition on $T1$). Then $\|T\|^2_{\sigma\to v_N}\le C_nC_0K$. The same holds for $T\in\mathcal M_{\mathcal D_0}$.
+**Proposition 3.** Let $v_N=a^{-j}$ on $Z_P$, $P\in\mathcal P_j$, $0\le j\le K$, and $v_N=1$ on $\mathbb R^n\setminus Q_0$. Let $\sigma$ be admissible with the constant $C_0$ and $\|T\|_{CZ}\le1$ (no condition on $T1$). Then $\|T\|^2_{\sigma\to v_N}\le C_nC_0K$. The same holds for $T\in\mathcal M_{\mathcal D_0}$.
 
 *Proof.* **Step 1.** *Let $\mathcal R\subset\mathcal P_l$ and $E=\mathbb R^n\setminus\bigcup\mathcal R$. Then*
 $$\int_E\Big|T\Big(\sum_{R\in\mathcal R}f\sigma\mathbf 1_R\Big)\Big|^2dx\le C_nC_0a^l\sum_{R\in\mathcal R}\int_R|f|^2d\sigma.\tag{5.7}$$
@@ -276,7 +279,7 @@ The parts $f\sigma\mathbf 1_{Z_R}$ satisfy this by (S1) and the $L^2(dx)$ bound;
 $$|Tg(x)|\le|T\tilde g(x)|+\sum_{G:\operatorname{dist}(x,G)<s}|m_G||T\mathbf 1_G(x)|+C_nMF(x),$$
 and the $L^2(dx)$ norm squared of the right side is at most $C_n\sum_{\mathcal G}|m|_G^2|G|\le C_n\sum_{\mathcal G}\frac{\sigma(G^\circ)}{|G|}\int_{G^\circ}|f|^2d\sigma\le C_nC_0a^l\sum_{\mathcal R}\int_R|f|^2d\sigma$.
 
-**Step 2.** Let $P\in\mathcal P_j$, $x\in Z_P$. In (5.1) the first two terms are $f\sigma\mathbf 1_P$. By (S1) for $f\sigma\mathbf 1_{Z_P}$ and by (5.7) with $\mathcal R=\{G^\circ:G\in\mathcal G(P)\}\subset\mathcal P_{j+1}$, $\int_{Z_P}|T(f\sigma\mathbf 1_P)|^2\le C_nC_0a^j\int_P|f|^2d\sigma$. Also $\int|T(f\sigma\mathbf 1_{sh(P)})|^2\le\|V_P\|_2^2\le C_0a^j\int_{sh(P)}|f|^2d\sigma$. The other terms are bounded by $C_n\sum_{i<j}\delta_{G^{(i)}}$ on $P$, by (5.4). With (5.6) and (5.3)
+**Step 2.** Let $P\in\mathcal P_j$, $j\le K$, $x\in Z_P$. We use (5.1) with $f\sigma\mathbf 1_P$ in place of the first two terms. By (S1) for $f\sigma\mathbf 1_{Z_P}$ and (if $j<K$) by (5.7) with $\mathcal R=\{G^\circ:G\in\mathcal G(P)\}\subset\mathcal P_{j+1}$, $\int_{Z_P}|T(f\sigma\mathbf 1_P)|^2\le C_nC_0a^j\int_P|f|^2d\sigma$. Also $\int|T(f\sigma\mathbf 1_{sh(P)})|^2\le\|V_P\|_2^2\le C_0a^j\int_{sh(P)}|f|^2d\sigma$. The other terms are bounded by $C_n\sum_{i<j}\delta_{G^{(i)}}$ on $P$, by (5.4). With (5.6) and (5.3)
 $$\int_{Q_0}|T(f\sigma)|^2v_N\le C_nC_0\sum_{j\le K}\sum_{P\in\mathcal P_j}X_P+C_n\sum_{i<K}\sum_{R\in\mathcal P_i}C_0X_R\le C_nC_0K\|f\|^2_{L^2(\sigma)}.$$
 **Step 3.** On $\mathbb R^n\setminus Q_0$: $\int_{Q_0^c}|T(f\sigma)|^2\le2\int_{Q_0^c}|f|^2\sigma^2+2\int_{Q_0^c}|T(f\sigma\mathbf 1_{Q_0})|^2\le C_nC_0\|f\|^2_{L^2(\sigma)}$ by (S0) and (5.7) with $\mathcal R=\{Q_0\}$, $l=0$. For $T_\varepsilon$ use (L3), (L4). $\square$
 
@@ -296,18 +299,18 @@ $\tau\to\tau$: $\int|T(f\tau)|^p\tau\le B^p\int|f|^p\tau^p\le B^p\int|f|^p\tau$.
 $\sigma\to\tau$: on $U_k$ (these sets are disjoint) $\int_{U_k}|T(f_k\sigma)|^p\tau\le B^p\sup_{U_k}\tau\,\|\sigma^{(k)}\|_\infty^{p-1}\int|f_k|^pd\sigma\le B^p\int|f_k|^pd\sigma$; and by (6.1) $\sum_{k:x\notin U_k}|T(f_k\sigma)(x)|\le BC_n\|f\|_{L^p(\sigma)}$, which is in $L^p(\tau)$, since $\int\tau\le1$.
 $\tau\to w$: $\|T\|_{p;\tau\to w}=\|T^*\|_{p';w\to\tau}$ is the previous case for $T^*,p',w$. $\square$
 
-Operators with $⦀T⦀\le1$ satisfy the assumptions with $B=C(n,p)$ (for $p=2$ trivially; for $p\ne2$ by the classical Calderón–Zygmund theorem). So do Haar multipliers for $\mathcal D_0$: if $h$ is supported in $\beta$ and $(h,h_I^\eta)h_I^\eta(x)\ne0$, then $I$ contains $x$ and meets $\beta$, so $\ell_I\ge\operatorname{dist}(x,\beta)$, and $\sum_I(2^n-1)|I|^{-1}\|h\|_1\le2^{n+1}\operatorname{dist}(x,\beta)^{-n}\|h\|_1$; boundedness on $L^p$ is Burkholder's theorem.
+Operators with $\|T\|_{CZ}\le1$ satisfy the assumptions with $B=C(n,p)$ (for $p=2$ trivially; for $p\ne2$ by the classical Calderón–Zygmund theorem). So do Haar multipliers for $\mathcal D_0$: if $h$ is supported in $\beta$ and $(h,h_I^\eta)h_I^\eta(x)\ne0$, then $I$ contains $x$ and meets $\beta$, so $\ell_I\ge\operatorname{dist}(x,\beta)$, and $\sum_I(2^n-1)|I|^{-1}\|h\|_1\le2^{n+1}\operatorname{dist}(x,\beta)^{-n}\|h\|_1$; boundedness on $L^p$ is Burkholder's theorem.
 
 ### 6.2. (a), (b)
 
-Let $\sigma^{(k)},w^{(k)}$ be the translates of $\sigma_{k+2},w_{k+2}$ (Section 4 with $N=k+2$) to $\beta_k$, $\tau$ as in Lemma 5, and take the weights $\sigma+\tau$, $w+\tau$. Let $\mathcal S=\bigcup_k(16^ke_1+\mathcal S_{k+2})$; it consists of cubes of $\mathcal D_0$ and is $\frac38$-sparse. By Proposition 2 and Lemma 5 (with $p=2$, applied to $T/(⦀T⦀+\|T1\|_*)$; both classes are invariant under translations) we get (a). Let $f=\sum_kk^{-1}\mathbf 1_{\beta_k}$. Then $\int f^2(\sigma+\tau)\le2\sum k^{-2}<\infty$, and by (4.5) $\int(\mathcal A_{\mathcal S}(f(\sigma+\tau)))^2(w+\tau)\ge\sum_kk^{-2}c_n^2(k+3)^2=\infty$. This is (b). The weights are locally bounded and strictly positive. For Haar multipliers the same proof works (Theorem 2 (a), (b)).
+Let $\sigma^{(k)},w^{(k)}$ be the translates of $\sigma_{k+2},w_{k+2}$ (Section 4 with $N=k+2$) to $\beta_k$, $\tau$ as in Lemma 5, and take the weights $\sigma+\tau$, $w+\tau$. Let $\mathcal S=\bigcup_k(16^ke_1+\mathcal S_{k+2})$; it consists of cubes of $\mathcal D_0$ and is $\frac38$-sparse. By Proposition 2 and Lemma 5 (with $p=2$, applied to $T/(\|T\|_{CZ}+\|T1\|_*)$; both classes are invariant under translations) we get (a). Let $f=\sum_kk^{-1}\mathbf 1_{\beta_k}$. Then $\int f^2(\sigma+\tau)\le2\sum k^{-2}<\infty$, and by (4.5) $\int(\mathcal A_{\mathcal S}(f(\sigma+\tau)))^2(w+\tau)\ge\sum_kk^{-2}c_n^2(k+3)^2=\infty$. This is (b). The weights are locally bounded and strictly positive. For Haar multipliers the same proof works (Theorem 2 (a), (b)).
 
 ### 6.3. (c)
 
 *One block.* Let $2\le i\le N-1$. Then $2P_i\subset P$, and $2P_i$ is a union of dyadic cubes of side $\ell_{P_i}/2\ge s(P)$. Let $\varphi_{P,i}=\varphi_{P_i}$ ($\mathbf 1_{P_i}\le\varphi_{P_i}\le\mathbf 1_{2P_i}$, Section 3.1), and let $\psi_{P,i}\in C_c^\infty(2P_i)$ satisfy $\psi_{P,i}=1$ on $P_{i+1}$, $\int\psi_{P,i}=0$, $|\psi_{P,i}|\le C_n$, $|\nabla\psi_{P,i}|\le C_n/\ell_{P_i}$. Put
 $$T^{(N)}f=\sum_{j<K}\sum_{P\in\mathcal P_j}\sum_{i=2}^{N-1}\frac1{|P_i|}\Big(\int f\varphi_{P,i}\Big)\psi_{P,i}.$$
-As in Lemma 1 and Section 3.4 ($\mathcal S_N$ is $\frac83$-Carleson), $⦀T^{(N)}⦀\le C_n$. Since $\int\psi_{P,i}=0$, $(T^{(N)})^*1=0$. Let $x\in P_N$, $P=P^{(j)}$. In $T^{(N)}\sigma_N(x)$ only $P^{(l)}$, $l\le j$, matter. The terms with $l=j$ give at least $(N-2)a^j$, since $\psi_{P,i}(x)=1$ and $\int\sigma_N\varphi_{P,i}\ge\sigma_N(P_i)=a^j|P_i|$. For $l<j$ a term does not vanish only if $x\in2P^{(l)}_i$, that is $G^{(l)}\subset2P_i^{(l)}$, and it is at most $C_n|P_i^{(l)}|^{-1}\sigma_N(2P_i^{(l)})\le C_na^l$ by (4.3). So the terms with $l<j$ give at most $C_n\sum_{l<j}a^ln_{G^{(l)}}$, where $n_G=\#\{i:2\le i\le N-1,G\subset2R_i\}$ for $G\in\mathcal G(R)$. We have $\sum_{G\in\mathcal G(R)}n_G^2|G|\le\sum_{i,i'}|2R_{\max(i,i')}|\le C_n|R|$. By (5.6) with $\delta_G=a^in_G$ for $G\in\mathcal G(R)$, $R\in\mathcal P_i$, the squared $L^2(w_N)$ norm of $\sum_{l<j}a^ln_{G^{(l)}}$ is at most $K^{-1}\sum_{i<K}\sum_{R\in\mathcal P_i}a^{-i}a^{2i}C_n|R|\le C_nK^{-1}\sum_{i<K}a^i\sum_{\mathcal P_i}|R|\le C_n$. Together with the computation in (4.5), $\|T^{(N)}\sigma_N\|_{L^2(w_N)}\ge c_n(N-2)-C_n$, while $\|\mathbf 1_{Q_0}\|_{L^2(\sigma_N)}=1$.
-*Gluing.* Let $T$ be the sum over $k$ of the translates of $T^{(k+2)}$ to $\beta_k$. All bumps for $\beta_k$ are supported in $\beta_k$, and the union of the families is $\frac83$-Carleson, so $⦀T⦀\le C_n$, $T^*1=0$, and by (1.1) $\|T\|_{\sigma+\tau\to w+\tau}\ge\sup_k\|T^{(k+2)}\|_{\sigma_{k+2}\to w_{k+2}}=\infty$.
+As in Lemma 1 and Section 3.4 ($\mathcal S_N$ is $\frac83$-Carleson), $\|T^{(N)}\|_{CZ}\le C_n$. Since $\int\psi_{P,i}=0$, $(T^{(N)})^*1=0$. Let $x\in P_N$, $P=P^{(j)}$. In $T^{(N)}\sigma_N(x)$ only $P^{(l)}$, $l\le j$, matter. The terms with $l=j$ give at least $(N-2)a^j$, since $\psi_{P,i}(x)=1$ and $\int\sigma_N\varphi_{P,i}\ge\sigma_N(P_i)=a^j|P_i|$. For $l<j$ a term does not vanish only if $x\in2P^{(l)}_i$, that is $G^{(l)}\subset2P_i^{(l)}$, and it is at most $C_n|P_i^{(l)}|^{-1}\sigma_N(2P_i^{(l)})\le C_na^l$ by (4.3). So the terms with $l<j$ give at most $C_n\sum_{l<j}a^ln_{G^{(l)}}$, where $n_G=\#\{i:2\le i\le N-1,G\subset2R_i\}$ for $G\in\mathcal G(R)$. We have $\sum_{G\in\mathcal G(R)}n_G^2|G|\le\sum_{i,i'}|2R_{\max(i,i')}|\le C_n|R|$. By (5.6) with $\delta_G=a^in_G$ for $G\in\mathcal G(R)$, $R\in\mathcal P_i$, the squared $L^2(w_N)$ norm of $\sum_{l<j}a^ln_{G^{(l)}}$ is at most $K^{-1}\sum_{i<K}\sum_{R\in\mathcal P_i}a^{-i}a^{2i}C_n|R|\le C_nK^{-1}\sum_{i<K}a^i\sum_{\mathcal P_i}|R|\le C_n$. Together with the computation in (4.5), $\|T^{(N)}\sigma_N\|_{L^2(w_N)}\ge c_n(N-2)-C_n$, while $\|\mathbf 1_{Q_0}\|_{L^2(\sigma_N)}=1$.
+*Gluing.* Let $T$ be the sum over $k$ of the translates of $T^{(k+2)}$ to $\beta_k$. All bumps for $\beta_k$ are supported in $\beta_k$, and the union of the families is $\frac83$-Carleson, so $\|T\|_{CZ}\le C_n$, $T^*1=0$, and by (1.1) $\|T\|_{\sigma+\tau\to w+\tau}\ge\sup_k\|T^{(k+2)}\|_{\sigma_{k+2}\to w_{k+2}}=\infty$.
 
 ### 6.4. (d)
 
@@ -319,10 +322,10 @@ Since $\int_EF\,du\le2u(E)^{1/2}\|F\|_{L^{2,\infty}(u)}$ and $\sigma_N(Q_0)=1$, 
 
 *$p>2$.* We use $\sigma_N$ and $w_{N,p}=a^{-j(p-1)}$ on $P_N$, $P\in\mathcal P_j$, $j<K$, $w_{N,p}=0$ elsewhere; again $w_{N,p}\le1$. *Lower bound:* $\int(\mathcal A_{\mathcal S_N}\sigma_N)^pw_{N,p}\ge(N+1)^p\sum_{j<K}\sum_{\mathcal P_j}a^{jp-j(p-1)}|P_N|\ge c_n(N+1)^p$, as in (4.5). *Upper bound:* the proof of Proposition 2 works with the following changes ($\sigma=\sigma_N$, $h_P=a^j$, $C_0=1$, $V_{Q_0}=0$). $T$ and $M$ are bounded on $L^p(dx)$. Step 1: $a^{-j(p-1)}\int_{C(P)}|f|^pa^{jp}dx=\int_{C(P)}|f|^pd\sigma$. Step 2: (5.2) becomes $\sum_P\|D_Pf\|^p_{L^p(\sigma)}\le2^p\|f\|^p_{L^p(\sigma)}$; this is the interpolation of the linear map $f\mapsto(D_Pf)_P$, $L^p(\sigma)\to\ell^p(L^p(\sigma))$, between $p=2$ (Bessel) and $p=\infty$ ($|D_Pf|\le2\|f\|_\infty$); and $a^{-j(p-1)}h_P^p|G|=\sigma(G)$, $a^{-j(p-1)}h_P^p|P_N|\le2\sigma(P^*)/K$. Step 3: with $p$-th powers in the definition of $\delta_G$, $\sum_G|m|_G^p|G|\le\sum_G(\sigma(G)/|G|)^{p-1}\int_G|f|^pd\sigma$, so $\sum_{\mathcal G(R)}\delta_G^p|G|\le C(n,p)a^{i(p-1)}\int_{R\cup sh(R)}|f|^pd\sigma$; (5.5) is proved with Hölder's inequality. Step 4: by Hölder's inequality $(\sum_{i<j}\delta_{G^{(i)}})^p\le(\sum_{i<j}a^{ip'/2})^{p/p'}\sum_{i<j}a^{-ip/2}\delta_{G^{(i)}}^p\le a^{jp/2}\sum_{i<j}a^{-ip/2}\delta^p_{G^{(i)}}$, and the coefficient of $\delta_G^p$ in $\sum_j\sum_Pa^{-j(p-1)}|P|(\sum_{i<j}\delta_{G^{(i)}})^p$ is at most
 $$a^{-ip/2}\sum_{j>i}a^{-j(p-1)+jp/2}a^{i-j}|G|=a^{-ip/2+i}|G|\sum_{j>i}a^{-jp/2}\le a^{-i(p-1)}|G|.$$
-So $\|T\|_{p;\sigma_N\to w_{N,p}}\le C(n,p)$ for $⦀T⦀,\|T1\|_*\le1$. Gluing with Lemma 5 as in 6.2 (with $f=\sum k^{-1}\mathbf 1_{\beta_k}\in L^p$).
+So $\|T\|_{p;\sigma_N\to w_{N,p}}\le C(n,p)$ for $\|T\|_{CZ},\|T1\|_*\le1$. Gluing with Lemma 5 as in 6.2 (with $f=\sum k^{-1}\mathbf 1_{\beta_k}\in L^p$).
 *$p<2$.* If $(\sigma',w')$ is the pair for $p'>2$, take $\sigma=w'$, $w=\sigma'$. Then $\|T\|_{p;\sigma\to w}=\|T^*\|_{p';\sigma'\to w'}$ is bounded for $T\in\mathcal K_0$, and $\mathcal A_{\mathcal S}$ is self-adjoint. For $p=2$ see (a), (b). For Haar multipliers the same proof works. $\square$
 
-*Remark (weights on the unit cube).* The class $⦀T⦀\le1$ is invariant under dilations, and the norms $\|T\|_{\sigma\to w}$ of the blocks do not change if a block is dilated to a dyadic cube $\beta$ of side $r_k$. If $\beta_k\subset[\frac54 2^{-k},\frac32 2^{-k})^n$, $r_k=4^{-k-2}$, then $\operatorname{dist}(\beta_k,\beta_l)\ge2^{-k-1}$ for $k<l$, and the squares of the cross terms are bounded by $\sum_{k\ne l}\operatorname{dist}(\beta_k,\beta_l)^{-2n}|\beta_k||\beta_l|<\infty$. So for $p=2$ one can also have $\sigma\in L^1([0,1)^n)$, $0\le w\le1$ on the unit cube; $\sigma$ is then unbounded near $0$, and $\|T\|_{\sigma\to w}$ is defined with functions $f\in L_0^\infty$ supported in finitely many blocks.
+*Remark (weights on the unit cube).* The class $\|T\|_{CZ}\le1$ is invariant under dilations, and the norms $\|T\|_{\sigma\to w}$ of the blocks do not change if a block is dilated to a dyadic cube $\beta$ of side $r_k$. If $\beta_k\subset[\frac54 2^{-k},\frac32 2^{-k})^n$, $r_k=4^{-k-2}$, then $\operatorname{dist}(\beta_k,\beta_l)\ge2^{-k-1}$ for $k<l$, and the squares of the cross terms are bounded by $\sum_{k\ne l}\operatorname{dist}(\beta_k,\beta_l)^{-2n}|\beta_k||\beta_l|<\infty$. So for $p=2$ one can also have $\sigma\in L^1([0,1)^n)$, $0\le w\le1$ on the unit cube; $\sigma$ is then unbounded near $0$, and $\|T\|_{\sigma\to w}$ is defined with functions $f\in L_0^\infty$ supported in finitely many blocks.
 
 ### 6.6. Proof of Proposition 4
 
@@ -332,7 +335,7 @@ since $\mathcal A_{\mathcal S'}\sigma_N\ge(N-1)a^j$ on $P_N$ (computation in (4.
 
 ## 7. Proof of Theorem 4
 
-**Lemma 6 (hiding the negative part in the holes).** Let $\mathcal S'\subset\mathcal D$ be a finite $\Lambda$-Carleson family and $q\ge0$ an integer. For $Q\in\mathcal S'$ let $\mathcal H_Q$ be the set of the dyadic subcubes $g$ of $Q$ of side $2^{-q}\ell_Q$ that do not meet any $Q'\in\mathcal S'$, $Q'\subsetneq Q$, and suppose that $\sum_{g\in\mathcal H_Q}|g|\ge\frac12|Q|$. Then there are operators $T_1,T_2,T_3$ with $T_k1=T_k^*1=0$, $⦀T_k⦀\le C(n,\Lambda)(1+q)$, and sets $E_1,E_2,E_3$ such that $\mathcal A_{\mathcal S'}h\le\sum_{k=1}^3\mathbf 1_{E_k}T_k(\mathbf 1_{E_k}h)$ everywhere for $0\le h\in L^1_{loc}$.
+**Lemma 6 (hiding the negative part in the holes).** Let $\mathcal S'\subset\mathcal D$ be a finite $\Lambda$-Carleson family and $q\ge0$ an integer. For $Q\in\mathcal S'$ let $\mathcal H_Q$ be the set of the dyadic subcubes $g$ of $Q$ of side $2^{-q}\ell_Q$ that do not meet any $Q'\in\mathcal S'$, $Q'\subsetneq Q$, and suppose that $\sum_{g\in\mathcal H_Q}|g|\ge\frac12|Q|$. Then there are operators $T_1,T_2,T_3$ with $T_k1=T_k^*1=0$, $\|T_k\|_{CZ}\le C(n,\Lambda)(1+q)$, and sets $E_1,E_2,E_3$ such that $\mathcal A_{\mathcal S'}h\le\sum_{k=1}^3\mathbf 1_{E_k}T_k(\mathbf 1_{E_k}h)$ everywhere for $0\le h\in L^1_{loc}$.
 
 *Proof.* In every $g\in\mathcal H_Q$ choose three different dyadic subcubes $g^1,g^2,g^3$ of side $\ell_g/4$ (there are $4^n\ge4$). Let $\zeta\in C_c^\infty((-\frac12,\frac12)^n)$, $0\le\zeta\le1$, $z=\int\zeta>0$, $\zeta_{g^k}(x)=\zeta((x-c_{g^k})/\ell_{g^k})$, and
 $$\varphi_Q^k=\varphi_Q-\lambda_Q\sum_{g\in\mathcal H_Q}\zeta_{g^k},\qquad\lambda_Q=\frac{\int\varphi_Q}{z\sum_{g\in\mathcal H_Q}|g^k|}\le\frac{2^n|Q|}{z4^{-n}\frac12|Q|}=C_n .$$
@@ -383,7 +386,7 @@ and $w=1/\sigma$.
 **$\sigma$ is admissible with $C_0=3^n+3$.** (S0), (S1) are clear. By self-similarity $\sigma(P)/|P|=:H_j$ depends only on $j$, $P\in\mathcal P_j$, and all cells $G\in\mathcal G(P)$ have the average $h_j=(1-\frac1a)a^jK^{-1}+a^{-1}H_{j+1}$. We have $H_K=a^K$ and $H_j\le3^nK^{-1}a^j+a^jK^{-1}+a^{-1}H_{j+1}$, so $a^{-j}H_j\le(3^n+1)\frac{K-j}K+1\le3^n+2$ and $h_j\le(3^n+3)a^j$. Also $\sigma(C(P))\ge(3^n-\frac12)a^j|P|/K$, so $y_j=a^{-j}H_j$ satisfies $y_j\ge(1-\frac{3^n}K)y_{j+1}+\frac{3^n-1/2}K$, $y_K=1$; by induction $y_j\ge1-\frac12 3^{-n}\ge\frac56$. So
 $$\tfrac56a^j\le H_j\le(3^n+2)a^j,\qquad\tfrac56a^j\le h_j\le(3^n+3)a^j.\tag{8.3}$$
 
-**Upper bound for $T$.** $w=K^2a^{-j}=K^2w_N$ on $P_N^+$; on the rest of $Z_P$ we have $w\le Ka^{-j}=Kv_N$ (for $j=K$: $w=a^{-K}$), and $w=K=Kv_N$ off $Q_0$. So $w\le K^2w_N+Kv_N$. By (1.1) and Propositions 2, 3, for $⦀T⦀\le1$, $\|T1\|_*\le1$, and for $T\in\mathcal M_{\mathcal D_0}$:
+**Upper bound for $T$.** $w=K^2a^{-j}=K^2w_N$ on $P_N^+$; on the rest of $Z_P$ we have $w\le Ka^{-j}=Kv_N$ (for $j=K$: $w=a^{-K}$), and $w=K=Kv_N$ off $Q_0$. So $w\le K^2w_N+Kv_N$. By (1.1) and Propositions 2, 3, for $\|T\|_{CZ}\le1$, $\|T1\|_*\le1$, and for $T\in\mathcal M_{\mathcal D_0}$:
 $$\|T\|_{L^2(w)}=\|T\|_{\sigma\to w}\le K\|T\|_{\sigma\to w_N}+K^{1/2}\|T\|_{\sigma\to v_N}\le C_nK .$$
 
 **Lower bound for $\mathcal A_{\mathcal S_N}$.** Each $P_i$, $i\le N$, is a union of cells of $\mathcal G^+(P)$, and each of them has $\sigma$-average at least $\frac12a^j$ (cells of $\mathcal G(P)$ by (8.3); $P_N$ because $\sigma=a^j$ on $P_N\setminus P_N^+$). So $\mathcal A_{\mathcal S_N}(\sigma\mathbf 1_{Q_0})\ge\frac12(N+1)a^j$ on $P_N$, and as in (4.5)

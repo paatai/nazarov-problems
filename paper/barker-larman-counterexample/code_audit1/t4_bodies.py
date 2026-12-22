@@ -19,31 +19,30 @@ t00 = time.time()
 
 
 class Cheb:
-    """Chebyshev interpolation of a function on [a,b] and its primitive that vanishes at a"""
+    """Chebyshev interpolation on [a,b] of a function given by its values at the nodes, and its primitive that vanishes at a"""
 
-    def __init__(self, f, a, b, M):
-        self.a, self.b = a, b
-        th = [pi * (k + mpf(1) / 2) / M for k in range(M)]
-        fv = [f((a + b) / 2 + (b - a) / 2 * cos(t)) for t in th]
+    def __init__(self, fv, a, b):
+        self.a, self.b, M = a, b, len(fv)
+        tab = [cos(pi * k / (2 * M)) for k in range(4 * M)]
         self.vals = fv
-        c = []
-        for j in range(M):
-            c.append(2 * sum(fv[k] * cos(j * th[k]) for k in range(M)) / M)
+        c = [2 * sum(fv[k] * tab[(j * (2 * k + 1)) % (4 * M)] for k in range(M)) / M for j in range(M)]
         c[0] /= 2
-        # primitive
         C = [mpf(0)] * (M + 1)
         for j in range(M):
             if j == 0:
                 C[1] += c[0]
             elif j == 1:
                 C[2] += c[1] / 4
-                C[0] += c[1] / 4
             else:
-                C[j + 1] += c[j] / (2 * (j + 1)) if j + 1 <= M else 0
+                C[j + 1] += c[j] / (2 * (j + 1))
                 C[j - 1] -= c[j] / (2 * (j - 1))
         self.c, self.C = c, [v * (b - a) / 2 for v in C]
         self.off = mpf(0)
         self.off = self.prim(a)
+
+    @staticmethod
+    def nodes(a, b, M):
+        return [(a + b) / 2 + (b - a) / 2 * cos(pi * (2 * k + 1) / (2 * M)) for k in range(M)]
 
     def _ev(self, c, x):
         t = (2 * x - self.a - self.b) / (self.b - self.a)
@@ -54,6 +53,15 @@ class Cheb:
 
     def __call__(self, x):
         return self._ev(self.c, x)
+
+    def deriv(self, x):
+        if not hasattr(self, 'd'):
+            M, d = len(self.c), [mpf(0)] * (len(self.c) + 2)
+            for j in range(M - 1, 0, -1):
+                d[j - 1] = d[j + 1] + 2 * j * self.c[j]
+            d[0] /= 2
+            self.d = [v * 2 / (self.b - self.a) for v in d[:M]]
+        return self._ev(self.d, x)
 
     def prim(self, x):
         return self._ev(self.C, x) - self.off
@@ -96,22 +104,41 @@ class Loop:
             fb = F(b)
         return b
 
-    def at_position(self, xb):
-        T = self.solve(lambda T: D.pos(self.s, self.point(T)[0]) - xb, xb + self.T0)
-        y, q = self.point(T)
-        return q - D.W(self.s, xb)
-
-    def close(self, J, M=90):
+    def close(self, J, M=320):
+        # the points of the arriving curve at the Chebyshev nodes of the first window; they are advanced by 10 steps per window.
+        # (Their positions differ from the nodes of the next window by less than 1e-9, which is irrelevant for the choice of b.)
+        s = self.s
+        st = []
+        for x in Cheb.nodes(X0, X0 + 3, M):
+            T = self.solve(lambda T: D.pos(s, self.point(T)[0]) - x, x + self.T0)
+            st.append(self.point(T))
         for j in range(J + 1):
             X = X0 + 10 * j
-            ch = Cheb(lambda x: self.at_position(x) * D.dY(self.s, x), X, X + 3, M)
-            e = max(abs(v) for v in ch.vals)
-            mean = ch.prim(X + mpf('1.7')) - ch.prim(X + mpf('0.7'))
-            tail = max(abs(v) for v in ch.c[-4:]) / max(abs(v) for v in ch.c)
-            print('  s=%+d  window %d at zeta*N/4=%s : sup|E\'| = %s   |int over a period| / sup = %s   (interpolation tail %s)  [%.0fs]' % (
-                self.s, j, nstr(exp(-kap * X) * N / 4, 3), nstr(e, 4), nstr(abs(mean) / e, 2), nstr(tail, 1), time.time() - t00), flush=True)
+            nod = Cheb.nodes(X, X + 3, M)
+            co = [self.S.coords(y, q) for (y, q) in st]
+            xi = Cheb([c[0] - t for c, t in zip(co, nod)], X, X + 3)
+            dE = [r * D.dY(s, x) for (x, r) in co]                                   # E' at the position x
+            ch = Cheb([v * (1 + xi.deriv(t)) for v, t in zip(dE, nod)], X, X + 3)    # dE/dt, x = t + xi(t)
+
+            def pot(x):
+                t = x
+                for _ in range(200):
+                    t1 = x - xi(t)
+                    if abs(t1 - t) < mpf(10) ** -36:
+                        break
+                    t = t1
+                return ch.prim(t)
+            e = max(abs(v) for v in dE)
+            mean = pot(X + mpf('1.7')) - pot(X + mpf('0.7'))
+            tail = max(abs(v) for v in ch.c[-6:]) / max(abs(v) for v in ch.c)
+            print('  s=%+d  window %d at zeta*N/4=%s : sup|E\'| = %s   |int over a period|/sup = %s   (interpolation tail %s, sup|xi| %s)  [%.0fs]' % (
+                s, j, nstr(exp(-kap * X) * N / 4, 3), nstr(e, 4), nstr(abs(mean) / e, 2), nstr(tail, 1), nstr(max(abs(v) for v in xi.vals), 1), time.time() - t00), flush=True)
             if j < J:
-                self.S.add_correction(X, ch.prim, nq=300)
+                a, b = X + mpf('0.75'), X + mpf('2.25')
+                Es = Cheb([pot(x) for x in Cheb.nodes(a, b, 240)], a, b)
+                self.S.add_correction(X, Es, nq=400)
+                for _ in range(10):
+                    st = [self.S.step(y, q) for (y, q) in st]
 
     def w(self, y, other):
         """w_s(y); near per the leaving curve of the other side, formula (10.3)"""
@@ -120,7 +147,7 @@ class Loop:
             t = D.pos(self.s, v)                     # time of type s = -(-s) at the other end
             return other.S.wt(other.S.Mt(t))
         # find T with first coordinate y
-        T = self.solve(lambda T: self.point(T)[0] - y, self.guess(y))
+        T = self.solve(lambda T: self.point(T)[0] - y, D.pos(self.s, y) + self.T0 if y < z0 else self.guess(y))
         return self.point(T)[1]
 
     def guess(self, y):

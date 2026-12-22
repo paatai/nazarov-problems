@@ -14,12 +14,12 @@ $N_h(x_0,r)\le A\exp\bigl(C\int_r^{1}\omega(Ct)\,dt/t\bigr)$.
 
 ## Claims
 
-**Theorem 1 (dichotomy).** There are $c_2=c_2(d)>0$, $C_2=C_2(d)<\infty$ and $\rho_0=\rho_0(d,L,\omega)\in(0,\frac1{256}]$ such that, for all $\Omega,h$ as above, every $p\in\partial\Omega\cap B_{1/4}$ and every $r\in(0,\rho_0]$:
-$$\text{if}\quad N_h(p,r)\le\frac{c_2}{\omega(128\,r)}-C_2,\quad\text{then}\quad N_h(p,\rho)\le2N_h(p,r)+C_2\ \text{ for all }\rho\in(0,r].$$
-Consequently, for each $p$, either $\sup_{0<r\le\rho_0}N_h(p,r)<\infty$, or $N_h(p,r)>\dfrac{c_2}{\omega(128\,r)}-C_2$ for every $r\in(0,\rho_0]$; in the second case $N_h(p,r)\to\infty$ as $r\to0$.
+**Theorem 1 (dichotomy).** There are $c_2=c_2(d)>0$, $C_2=C_2(d)<\infty$ and $\rho_0=\rho_0(L,\omega)\in(0,\frac1{256}]$ such that, for all $\Omega,h$ as above, every $p\in\partial\Omega\cap B_{1/4}$ and every $r\in(0,\rho_0]$:
+$$\text{if}\quad N_h(p,r)\le\frac{c_2}{\omega(128\,r)}-C_2,\quad\text{then}\quad N_h(p,\rho)\le N_h(p,r)+C_2\ \text{ for all }\rho\in(0,r].$$
+Consequently, for each $p$, either $\sup_{0<r\le\rho_0}N_h(p,r)<\infty$, or $N_h(p,r)>\dfrac{c_2}{\omega(128\,r)}-C_2$ for every $r\in(0,\rho_0]$; in the second case $N_h(p,r)\to\infty$ as $r\to0$. (That $N_h(p,\cdot)$ is bounded or tends to infinity is known: D. Kriventsov, Z. Li, Rev. Mat. Iberoam. 41 (2025), Theorem 1.3. The claim is the rate and the bound at all smaller scales.)
 
-**Theorem 2.** There is a constant $C$ such that, if (1) holds and
-$$\lim_{r\to0}\ \omega(r)\,\exp\Bigl(C\int_r^1\omega(t)\,\frac{dt}t\Bigr)=0,\tag{2}$$
+**Theorem 2.** There is an absolute constant $C_*$ such that, if (1) holds and
+$$\liminf_{r\to0}\ \omega(r)\,\exp\Bigl(C_*\int_r^1\omega(t)\,\frac{dt}t\Bigr)=0,\tag{2}$$
 then $S(h)<\infty$ for every $h$ as above. More precisely, there is a function $\Phi:[0,\infty)\to[0,\infty)$, depending only on $d,L,\omega$, such that $S(h)\le\Phi(M(h))$, where
 $M(h)=\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap B_{1/4},\ \frac{\rho_0}2\le r<\frac1{16}\}<\infty$.
 
@@ -30,7 +30,7 @@ all domains with a given modulus of continuity of the normal. Under the conditio
 
 **Lemma 4 (no crossing of half-integers).** There is $c_1=c_1(d)\in(0,1)$ with the following property. Let $D\subset\mathbb R^d$ be a domain, $p\in\partial D$, $r_0>0$, $0\le\tau<1$, and suppose that in some orthonormal frame centred at $p$, $D\cap B(p,64r_0)=\{y\in B(p,64r_0):y_d>g(y')\}$ with $g(0)=0$ and
 $\operatorname{Lip}(g)\le\tau$. Let $u\in C(\overline D)$, $u\not\equiv0$, be harmonic in $D$, $u=0$ on $\partial D\cap B(p,64r_0)$. Let $k\ge1$ be an integer and $\mu_k=(2k+1+d)\log2$ (the doubling index of a function that is homogeneous of degree $k+\frac12$). If
-$$\tau(1+\mu_k)\le c_1\quad\text{and}\quad N_u(p,r_0)\le\mu_k-1,$$
+$$\tau(1+\mu_k)\le c_1\quad\text{and}\quad N_u(p,r_0)\le\mu_k-\tfrac12,$$
 then $N_u(p,2^{-i}r_0)\le\mu_k$ for every integer $i\ge0$.
 
 ## What may be used without proof

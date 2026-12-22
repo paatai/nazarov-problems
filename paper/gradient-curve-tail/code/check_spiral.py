@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Checks of the numerical constants of Section 6 (Theorem D), in 40-digit arithmetic.
+# Curated by Paata Ivanisvili
+"""Checks of the numerical constants of Section 5 (Theorem 1.2), in 40-digit arithmetic.
 
-  Part A  Lemma 6.3:       the conditions (C1)-(C13) at L = 1e12 (the table after Lemma 6.3) and on a grid up to 1e300.
-  Part B  Sections 6.3-6.5: one-dimensional constants.
-  Part C  Lemmas 6.6, 6.8 and Theorem 6.10: the arithmetic, at the worst values allowed by (C1)-(C13).
-  Part D  Remark 6.12:     the end of the arm.
-  Part E  Lemma 6.11 and the proof of Theorem D.
-  Part F  Evidence only:   the identity of Lemma 6.7 and the drift of F at L = 1e12, by quadrature on a window.
-  Part G  Evidence only:   the Stirling bound (6.6) on a grid.
+  Part A  Lemma 5.3:       the conditions (C1)-(C13) at L = 1e12 (the table after Lemma 5.3) and on a grid up to 1e300.
+  Part B  Sections 5.3-5.5: one-dimensional constants.
+  Part C  Lemmas 5.6, 5.8 and Theorem 5.10: the arithmetic, at the worst values allowed by (C1)-(C13).
+  Part D  Lemma 5.11 and the proof of Theorem 1.2.
+  Part E  Evidence only:   the identity of Lemma 5.7 and the drift of F at L = 1e12, by quadrature on a window.
+  Part F  Evidence only:   the Stirling bound (5.6) on a grid.
 
 Run as:  nice -n 10 python3 check_spiral.py > check_spiral.txt
 """
@@ -64,7 +64,7 @@ def conditions(P):
 
 
 def part_a():
-    print("Part A (Lemma 6.3: the conditions (C1)-(C13))")
+    print("Part A (Lemma 5.3: the conditions (C1)-(C13))")
     P = params(M(10) ** 12)
     for k in ['g', 'b', 'rin', 'rout', 'v', 'th_in', 'th_out', 'kb', 'kpb', 'eps2', 'eps1', 'g1', 'Larm']:
         print(f"  {k:6s} = {mp.nstr(P[k], 12)}")
@@ -72,7 +72,7 @@ def part_a():
     print(f"  log(60 eta (rho_out+4.5)) = {mp.nstr(mp.log(60 * P['eta'] * (P['rout'] + 4.5)), 8)},  "
           f"log S2bar = {mp.nstr(mp.log(P['S2']), 8)}")
     print(f"  L - pi sqrt(L)/g = {mp.nstr(P['L'] - pi * mp.sqrt(P['L']) / P['g'], 16)} <= L_arm <= L")
-    print("  values at L = 1e12 (the table after Lemma 6.3):")
+    print("  values at L = 1e12 (the table after Lemma 5.3):")
     for name, val, ok in conditions(P):
         print(f"    {name:46s} {mp.nstr(val, 6):>14s}  {'OK' if ok else 'FAIL'}")
     exps = [12 + M('0.002') * i for i in range(1001)] + [14 + M('0.05') * i for i in range(1, 5721)]
@@ -82,7 +82,7 @@ def part_a():
         for name, val, ok in conditions(Q):
             allok &= bool(ok)
     print(f"  all conditions hold on the grid L = 10^12 ... 10^300 ({len(exps)} points): {allok}")
-    # the monotone quantities of the proof of Lemma 6.3, as functions of x = log L
+    # the monotone quantities of the proof of Lemma 5.3, as functions of x = log L
     print("  the monotone quantities of the proof, at x = log L = 27.63, 30, 50, 100, 690:")
     for x in [mp.log(M(10) ** 12), 30, 50, 100, 690]:
         x = M(x)
@@ -112,10 +112,10 @@ def part_b():
     print(f"  2 sqrt(pi)/10 = {mp.nstr(2 * mp.sqrt(pi) / 10, 10)} (<= 0.36);  e^(0.01+sqrt(pi)/10+1/8) = "
           f"{mp.nstr(e ** (M('0.01') + mp.sqrt(pi) / 10 + M(1) / 8), 10)} (<= 1.367);  2.01*1.367 = {mp.nstr(M('2.01') * M('1.367'), 8)}")
     i8 = mp.quad(lambda t: (1 + t) ** 2 * e ** (-8 * t), [0, mp.inf])
-    print(f"  Lemma 6.5(c): int_0^oo (1+w)^2 e^(-8w) dw = {mp.nstr(i8, 10)} (<= 0.161);  2.75*90*int = {mp.nstr(M('2.75') * 90 * i8, 6)}"
+    print(f"  Lemma 5.5(c): int_0^oo (1+w)^2 e^(-8w) dw = {mp.nstr(i8, 10)} (<= 0.161);  2.75*90*int = {mp.nstr(M('2.75') * 90 * i8, 6)}"
           f" (<= 39.9);  (165 + 2.734/g^2) at g = 10: {mp.nstr(165 + M('2.734') / 100, 6)} (<= 170)")
-    print(f"  Lemma 6.4(c): (2/pi) sqrt(0.85) (2/1.005) = {mp.nstr(2 / pi * mp.sqrt(M('0.85')) * 2 / M('1.005'), 10)} (>= 1)")
-    print(f"  Lemma 6.4(d): 2 (pi/3) 1.005 1.5 = {mp.nstr(2 * pi / 3 * M('1.005') * M('1.5'), 8)} (<= 3.2);  9 pi = {mp.nstr(9 * pi, 8)} (<= 30);"
+    print(f"  Lemma 5.4(c): (2/pi) sqrt(0.85) (2/1.005) = {mp.nstr(2 / pi * mp.sqrt(M('0.85')) * 2 / M('1.005'), 10)} (>= 1)")
+    print(f"  Lemma 5.4(d): 2 (pi/3) 1.005 1.5 = {mp.nstr(2 * pi / 3 * M('1.005') * M('1.5'), 8)} (<= 3.2);  9 pi = {mp.nstr(9 * pi, 8)} (<= 30);"
           f"  3.2 R (2R/g + 1.17) = 6.4 R^2/g + {mp.nstr(M('3.2') * M('1.17'), 6)} R <= 30 R (R/g + 1)")
     G = lambda t: (1 + t) ** 2 * e ** (M('0.36') * t - t * t / 2)
     tm = mp.findroot(lambda t: 2 / (1 + t) + M('0.36') - t, 1.2)
@@ -138,7 +138,7 @@ def part_b():
 
 
 def part_c(C1, Cchi):
-    print("\nPart C (Lemmas 6.6, 6.8 and Theorem 6.10, worst case under (C1)-(C13))")
+    print("\nPart C (Lemmas 5.6, 5.8 and Theorem 5.10, worst case under (C1)-(C13))")
     kb, vmax = M('0.002'), M('0.01')
     dJ = M('1.4') * kb + vmax / 20 + M('1e-40')
     J0lo = mp.sqrt(2 * pi) * e ** (-M(1) / 8)
@@ -168,28 +168,7 @@ def part_c(C1, Cchi):
 
 
 def part_d():
-    print("\nPart D (Remark 6.12: s_a = C fixed, z = p(C))")
-    vmax = M('0.01')
-    Jlo = mp.quad(lambda s: e ** (-vmax * s - s * s / 2), [0, mp.inf])
-    Jhi = mp.sqrt(2 * pi) * e ** (vmax ** 2 / 2)
-    print(f"  J^tr = int_(-C)^oo e^(-v s - s^2/2) ds in [{mp.nstr(Jlo, 8)}, {mp.nstr(Jhi, 8)}] for C >= 0, 0 < v <= 0.01")
-    om = M('0.0034') / Jlo
-    re = e ** (-M('0.01')) * mp.cos(M('0.01') + mp.asin(om)) / (1 + om) / Jhi
-    print(f"  |J - J^tr| <= 0.0034, |omega| <= {mp.nstr(om, 6)}, |J| >= {mp.nstr(Jlo - M('0.0034'), 6)} (>= 1.23)")
-    print(f"  Re(e^(vC+Theta(-C))/J) >= {mp.nstr(re, 8)} e^(-C^2/2) (>= 0.389)")
-    rest = (M('4.12') / M('51.2') + M(1) / 20) / M('1.23')
-    print(f"  (4.12/51.2 + 1/20)/1.23 = {mp.nstr(rest, 6)} (<= 0.107): model drift <= 1.107 v - 0.389 e^(-C^2/2)")
-    xi = e ** (M('0.02')) * e ** (-M(1) / 2) / M('1.23') + rest * vmax
-    print(f"  |Xi| <= e^0.02 e^(-1/2)/1.23 + 0.107 v <= {mp.nstr(xi, 6)}, |grad U_F(p(C))| = |v + Xi| <= {mp.nstr(xi + vmax, 6)} (<= 0.52)")
-    pert = M('1.22') / (M('1.23') - M('1.22') * vmax / 20)
-    print(f"  perturbation <= 1.22 eps_h/1.2294 = {mp.nstr(pert, 6)} eps_h <= {mp.nstr(pert / 20, 6)} v;  with the bound 1.79 instead of 1:"
-          f" {mp.nstr(M('1.79') * pert, 6)} eps_h <= {mp.nstr(M('1.79') * pert / 20, 6)} v")
-    print(f"  drift of f at p(C) <= (1.107 + 0.05) v - 0.389 e^(-C^2/2) <= 1.22 v - 0.389 e^(-C^2/2)"
-          f"  (with the bound 1.79: (1.107 + 0.089) v <= 1.22 v)")
-
-
-def part_e():
-    print("\nPart E (Lemma 6.11 and the proof of Theorem D)")
+    print("\nPart D (Lemma 5.11 and the proof of Theorem 1.2)")
     print(f"  4.004/pi = {mp.nstr(M('4.004') / pi, 8)} (<= 1.28)")
     P = params(M(10) ** 12)
     g, L, rout = P['g'], P['L'], P['rout']
@@ -226,12 +205,10 @@ def part_e():
     lead = 4 * (6 + 1 / pi) * M('1.0064') * (1 + M('2.2e-6'))
     print(f"  4(6+1/pi) = {mp.nstr(4 * (6 + 1 / pi), 10)};  4(6+1/pi) 1.0064 (1+2.2e-6) = {mp.nstr(lead, 10)} (<= 25.436);"
           f"  25.436 (1+1.2e-4) = {mp.nstr(M('25.436') * (1 + M('1.2e-4')), 8)} (<= 25.44)")
-    Cs = 26 * R0 ** M('1.5') * mp.log(R0) ** M('0.25') / (2 ** M('1.5') * mp.log(2) ** M('0.25'))
-    print(f"  constant for 2 <= R < 5e11: 26 R0^1.5 (log R0)^0.25 / (2^1.5 (log 2)^0.25) = {mp.nstr(Cs, 6)} (<= 1e19)")
 
 
-def part_f():
-    print("\nPart F (evidence only: the identity of Lemma 6.7 and the drift of F, L = 1e12, window |s-s0| <= 30)")
+def part_e():
+    print("\nPart E (evidence only: the identity of Lemma 5.7 and the drift of F, L = 1e12, window |s-s0| <= 30)")
     mp.mp.dps = 50
     P = params(M(10) ** 12)
     b, v, Fp, th_out = P['b'], P['v'], P['Fp'], P['th_out']
@@ -298,8 +275,8 @@ def part_f():
     mp.mp.dps = 40
 
 
-def part_g():
-    print("\nPart G (evidence only: |e_k(z)| e^(-r^2/2) <= e^(-gamma(u) u^2), u = sqrt(k) - r)")
+def part_f():
+    print("\nPart F (evidence only: |e_k(z)| e^(-r^2/2) <= e^(-gamma(u) u^2), u = sqrt(k) - r)")
     worst = -mp.inf
     for k in list(range(0, 60)) + [100, 400, 1000, 10 ** 4, 10 ** 6]:
         for j in range(0, 401):
@@ -318,4 +295,3 @@ if __name__ == '__main__':
     part_d()
     part_e()
     part_f()
-    part_g()

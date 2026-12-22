@@ -1,25 +1,21 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=0.9in]{geometry}
-\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={Tails of the length of the gradient curve to the sink for the Gaussian entire function potential},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={The length of the gradient curve to the sink for the Gaussian entire function: exact order of the tail},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 \ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=-1\fi
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{lemma}[theorem]{Lemma}
-\newtheorem*{thmone}{Theorem A}
-\newtheorem*{thmtwo}{Theorem B}
-\newtheorem*{propthree}{Proposition C}
-\newtheorem*{thmfour}{Theorem D}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
 
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 \newcommand{\eps}{\varepsilon}
@@ -29,11 +25,12 @@
 \newcommand{\cG}{\mathcal{G}}
 \newcommand{\one}{\mathbf{1}}
 \newcommand{\ip}[2]{\langle #1,#2\rangle}
-\newcommand{\Dep}{\operatorname{Dep}}
-\newcommand{\Cone}{\mathrm{C}}
 \DeclareMathOperator{\re}{Re}
 \DeclareMathOperator{\im}{Im}
 \DeclareMathOperator{\Crit}{Crit}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\len}{length}
 \renewcommand{\Re}{\re}
 \renewcommand{\Im}{\im}
 \newcommand{\cE}{\mathcal{E}}
@@ -41,6 +38,10 @@
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\cK}{\mathcal{K}}
 \newcommand{\cD}{\mathcal{D}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cS}{\mathcal{S}}
+\newcommand{\sQ}{\mathsf{Q}}
 \newcommand{\rin}{\rho_{\rm in}}
 \newcommand{\rout}{\rho_{\rm out}}
 \newcommand{\thin}{\theta_{\rm in}}
@@ -53,21 +54,17 @@
 
 \begin{document}
 
-\title[Length of the gradient curve to the sink]{Tails of the length of the gradient curve to the sink for the Gaussian entire function potential}
+\title[Length of the gradient curve to the sink]{The length of the gradient curve to the sink for the Gaussian entire function: exact order of the tail}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 2.1, 22 December 2026}
+\date{Version 3, 22 December 2026}
 
-\subjclass[2020]{Primary 60G55, 30B20; Secondary 37C10, 60F10, 60G60}
-\keywords{Gaussian entire function, gradient flow, travel time, Palm measure, mass transport, large deviations}
+\subjclass[2020]{Primary 60G55, 30B20; Secondary 30D05, 37C10, 60F10, 60G60}
+\keywords{Gaussian entire function, gradient flow, gravitational allocation, large deviations, rational approximation, attracting fixed points, travel time, mass transport}
 
 \begin{abstract}
-Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg proved that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$, and asked for the order of decay of $\P\{\ell_z>R\}$, where $\ell_z$ is the length of the gradient curve from $z$ to the zero $a_z$ at which it terminates. We prove that
-\[
-4R-4\log R-\log(1.5\cdot10^6)\ \le\ -\log\P\{\ell_z>R\}\ \le\ CR^{3/2}(\log R)^{1/4}\qquad(R\ge2),
-\]
-with an absolute constant $C$, and with $C=26$ for $R\ge5\cdot10^{11}$. By their theorem on the distance to the sink, $-\log\P\{|z-a_z|>R\}$ is of order $R^{8/5}$, so long gradient curves are much more likely than long displacements.
-The lower bound combines three facts. The travel time $\tau_z$ from $z$ to $a_z$ is exponential with mean $\frac12$, as stated by Nazarov, Sodin and Volberg. The travel time from the origin is independent of the landscape $U(a_0+\cdot)$ seen from its sink. The depth of the sink, measured on a small disc on which the gradient deviates from the radial direction by an angle of at most $\pi/3$, has a tail at most $14620\,e^{-2K}$ under the Palm law of the zeros. By the Cauchy--Schwarz inequality, $\ell_0-1$ is at most the square root of the travel time times the drop of $U$ before the disc. A long travel time and a deep sink are independent costs that must occur together, and the cheapest way to pay for them costs $\min_{x>0}(2x+2R^2/x)=4R$.
-For the upper bound we pin finitely many Taylor coefficients of $f$, and bound the others, so that $U$ has a crest along an Archimedean spiral of length about $2R$, with turns about $2\sqrt{\log R}$ apart and a small drift along the crest. A flux argument of Nazarov, Sodin and Volberg, extended to curved strips, then shows that the gradient curves from a set of positive area follow almost the whole spiral. We also show that $\E\ell_z=\pi/4$. The methods of this paper do not show that $-\log\P\{\ell_z>R\}$ grows faster than linearly. The lower bound $cR^{3/2}/\log R$ for large $R$ has been proved since, so that $-\log\P\{\ell_z>R\}=R^{3/2+o(1)}$ (see the note in Section~\ref{sec:gap}).
+Let $f$ be the Gaussian entire function and $U=\log|f|-\frac12|z|^2$. Nazarov, Sodin and Volberg proved that the basins of the zeros of $f$ under the gradient flow of $U$ partition the plane into cells of area $\pi$, and asked for the order of decay of $\P\{\ell_z>R\}$, where $\ell_z$ is the length of the gradient curve from $z$ to the zero $a_z$ at which it terminates. We prove that $-\log\P\{\ell_z>R\}$ is of exact order $R^{3/2}(\log R)^{1/4}$ as $R\to\infty$. By their theorem on the distance to the sink, $-\log\P\{|z-a_z|>R\}$ is of order $R^{8/5}$, so long gradient curves are much more likely than long displacements.
+The upper bound for $\P\{\ell_z>R\}$ rests on a packing inequality. Unless the travel time is unusually large, a gradient curve of length $R$ has an arc of length comparable to $R$ on which $U$ is very negative and $|\nabla U|$ is mostly at most a negative power of $R$. We show that the area of the $C\sqrt{\log R}$-neighbourhood of this arc plus the number of zeros in it is at least of order $R\sqrt{\log R}$. For this we approximate $f'/f$ in discs of radius $\sqrt{\log R}$ by rational functions, perturb them slightly, and count the attracting fixed points of the complex conjugates of the perturbed functions with Fatou's theorem, as Khavinson and Neumann did in another context.
+For the lower bound we pin finitely many Taylor coefficients of $f$ so that $U$ has a crest along an Archimedean spiral of length about $2R$ with turns about $2\sqrt{\log R}$ apart, and we extend a flux argument of Nazarov, Sodin and Volberg to curved strips. We also show that the travel time from $z$ to $a_z$, which is exponential with mean $\frac12$, is independent of the potential seen from the sink, and that $\E\ell_z=\pi/4$.
 \end{abstract}
 
 \maketitle
@@ -89,7 +86,7 @@ ce^{-CR^{8/5}}\le\P\{|z-a_z|>R\}\le Ce^{-cR^{8/5}}\qquad(R\ge1).
 \end{equation}
 See also the survey \cite{NS10}.
 
-Section~12.2 of \cite{NSV07}, entitled ``Length of the gradient curve and the travel time'', is on pages 49--50 of arXiv:math/0510654v3. We quote it in full; Question~12.2 is the question that we address.
+Section~12.2 of \cite{NSV07}, entitled ``Length of the gradient curve and the travel time'', is on pages 49--50 of arXiv:math/0510654v3. We quote it in full; Question~12.2 is the question that we answer.
 
 \begin{quote}\small
 Given $z$, consider the gradient curve $\Gamma_z$ that passes through the point $z$. Let $\ell_z$ be the length of the part of the curve $\Gamma_z$ that starts at $z$ and terminates at $a_z$.
@@ -111,38 +108,42 @@ The laws of $\ell_z$ and $\tau_z$ do not depend on $z$ (Section~\ref{sec:prelim}
 
 \subsection{Results}
 
-\begin{thmone}
-For every $z\in\C$ and every $R\ge1$,
+\begin{theorem}\label{thm:main}
+There are absolute constants $c>0$ and $R_0$ such that for all $z\in\C$ and $R\ge R_0$
 \[
-\P\{\ell_z>R\}\le C R^4e^{-4R},\qquad C=1.5\cdot10^6 .
+\exp\big(-26\,R^{3/2}(\log R)^{1/4}\big)\ \le\ \P\{\ell_z>R\}\ \le\ \exp\big(-c\,R^{3/2}(\log R)^{1/4}\big).
 \]
-\end{thmone}
+\end{theorem}
 
-\begin{thmfour}
+Thus $\Lambda(R)$ is of exact order $R^{3/2}(\log R)^{1/4}$. The first inequality holds in the following explicit form.
+
+\begin{theorem}\label{thm:lower}
 For every $z\in\C$ and every $R\ge5\cdot10^{11}$,
 \[
 \P\{\ell_z>R\}\ \ge\ \exp\big(-26\,R^{3/2}(\log R)^{1/4}\big).
 \]
 Moreover, $\limsup_{R\to\infty}\Lambda(R)/\big(R^{3/2}(\log R)^{1/4}\big)\le4(6+\frac1\pi)<25.28$.
-\end{thmfour}
+\end{theorem}
 
-\begin{corollary}\label{cor:window}
-For $R\ge2$,
+The next statement answers Question~12.2 in the form in which \eqref{eq:nsv-distance} is stated.
+
+\begin{corollary}\label{cor:order}
+Let $\phi(R)=R^{3/2}(\log(R+1))^{1/4}$. There are absolute constants $c,C>0$ such that
 \[
-4R-4\log R-\log(1.5\cdot10^6)\ \le\ \Lambda(R)\ \le\ C_0R^{3/2}(\log R)^{1/4},\qquad C_0=10^{19}.
+ce^{-C\phi(R)}\le\P\{\ell_z>R\}\le Ce^{-c\phi(R)}\qquad(z\in\C,\ R\ge1).
 \]
 Moreover, $\P\{\ell_z>R\}/\P\{|z-a_z|>R\}\to\infty$ as $R\to\infty$.
 \end{corollary}
 
 \begin{proof}
-The lower bound is Theorem~A. Let $R_1=5\cdot10^{11}$. By Theorem~D, $\Lambda(R)\le26R^{3/2}(\log R)^{1/4}$ for $R\ge R_1$. Since $\Lambda$ is nondecreasing, for $2\le R<R_1$ we get $\Lambda(R)\le\Lambda(R_1)\le26R_1^{3/2}(\log R_1)^{1/4}\le C_0\,2^{3/2}(\log2)^{1/4}\le C_0R^{3/2}(\log R)^{1/4}$, because $26R_1^{3/2}(\log R_1)^{1/4}/(2^{3/2}(\log2)^{1/4})\le8.2\cdot10^{18}$ (\texttt{code/check\_spiral.py}). Finally, by the upper bound in \eqref{eq:nsv-distance} and Theorem~D, with the constants $c,C$ of \eqref{eq:nsv-distance}, the ratio is at least $C^{-1}\exp\big(cR^{8/5}-26R^{3/2}(\log R)^{1/4}\big)$ for $R\ge R_1$.
+For $R\ge\max(R_0,2)$ the first statement follows from Theorem~\ref{thm:main}, since $\log R\le\log(R+1)\le2\log R$. For smaller $R$ it holds with other constants, because $\P\{\ell_z>R\}$ is nonincreasing in $R$ and positive. By the upper bound in \eqref{eq:nsv-distance} and Theorem~\ref{thm:main}, with the constants $c,C$ of \eqref{eq:nsv-distance}, the ratio is at least $C^{-1}\exp\big(cR^{8/5}-26R^{3/2}(\log R)^{1/4}\big)$ for $R\ge R_0$.
 \end{proof}
 
-Thus, by the results of this paper, $\Lambda(R)$ grows at least linearly and at most like $R^{3/2}(\log R)^{1/4}$. It has been proved since that $\Lambda(R)\ge cR^{3/2}/\log R$ for large $R$ \cite{N064}, so that $\Lambda(R)=R^{3/2+o(1)}$; see the note in Section~\ref{sec:gap}. A curve is at least as long as the distance between its endpoints, so $\ell_z\ge|z-a_z|$, and the lower bound in \eqref{eq:nsv-distance} gives only $\Lambda(R)\le CR^{8/5}$. By Corollary~\ref{cor:window}, the tail of $\ell_z$ is much heavier than that of $|z-a_z|$. The long gradient curves of Theorem~D wind: they follow an Archimedean spiral of length about $2R$ that lies in a disc of radius of order $(R\sqrt{\log R})^{1/2}$.
+For comparison, the diameter of the basin of $z$ exceeds $R$ with probability $\exp(-\Theta(R(\log R)^{3/2}))$ \cite[Theorem~1.3]{NSV07}. A curve is at least as long as the distance between its endpoints, so $\ell_z\ge|z-a_z|$, but \eqref{eq:nsv-distance} gives only $\Lambda(R)\le CR^{8/5}$. The long gradient curves of Theorem~\ref{thm:lower} wind: they follow an Archimedean spiral of length about $2R$ that lies in a disc of radius of order $(R\sqrt{\log R})^{1/2}$. We do not know whether $\Lambda(R)/(R^{3/2}(\log R)^{1/4})$ has a limit, and we have not tried to find good constants.
 
-The proof of Theorem~A rests on a property of the travel time. Let $a_0$ be the zero whose basin contains the origin and $\tau_0$ the travel time from $0$ to $a_0$. For $w\in\C$ put $T_wf(z)=f(z+w)e^{-z\bar w-|w|^2/2}$. Then $U_{T_wf}(z)=U_f(z+w)$, so $T_{a_0}f$ describes, up to a unimodular constant factor, the landscape $U(a_0+\cdot)$ seen from the sink. A function $\varphi$ on the space $H$ of entire functions is \emph{phase invariant} if $\varphi(cg)=\varphi(g)$ whenever $|c|=1$.
+The proof of the upper bound in Theorem~\ref{thm:main} uses the law of the travel time. Let $a_0$ be the zero whose basin contains the origin and $\tau_0$ the travel time from $0$ to $a_0$. For $w\in\C$ put $T_wf(z)=f(z+w)e^{-z\bar w-|w|^2/2}$. Then $U_{T_wf}(z)=U_f(z+w)$, so $T_{a_0}f$ describes, up to a unimodular constant factor, the landscape $U(a_0+\cdot)$ seen from the sink. A function $\varphi$ on the space $H$ of entire functions is \emph{phase invariant} if $\varphi(cg)=\varphi(g)$ whenever $|c|=1$.
 
-\begin{thmtwo}
+\begin{theorem}\label{thm:time}
 \begin{itemize}
 \item[(a)] For every $z\in\C$ and $t\ge0$, $\P\{\tau_z>t\}=e^{-2t}$.
 \item[(b)] For every Borel phase-invariant function $\varphi:H\to[0,\infty]$ and every $t\ge0$,
@@ -151,31 +152,40 @@ The proof of Theorem~A rests on a property of the travel time. Let $a_0$ be the 
 \]
 Equivalently, $\tau_0$ is independent of the $\sigma$-algebra generated by the random variables $\varphi(T_{a_0}f)$, $\varphi$ Borel and phase invariant. In particular, $\tau_0$ is independent of the values $U(a_0+w)$, $w\in\C$, of the potential seen from the sink.
 \end{itemize}
-\end{thmtwo}
+\end{theorem}
 
-\begin{propthree}
+\begin{proposition}\label{prop:mean}
 For every $z\in\C$, $\E\ell_z=\pi/4$ and $\E\tau_z=\frac12$.
-\end{propthree}
+\end{proposition}
 
-\emph{Novelty and related work.} Theorem~B(a) is stated in \cite[\S12.2]{NSV07}, quoted above, with a reference to the area identity $\frac{dA}{dt}=-2A$ of \cite[\S8.1]{NSV07}. The same Liouville computation gives the exponential law of the travel time in gravitational allocation \cite[\S4]{CPPR10a}, \cite[Lemma~4.2]{CPPR10b}, \cite[Lemma~12]{HPZ21}. We include a proof because Theorem~B(b) is proved in the same way. Theorem~B(b) does not seem to have been stated before; it is a short consequence of the Liouville identity in each basin (Lemma~\ref{lem:liouville}) and the mass transport principle, in the spirit of \cite[Lemma~12 and identity~(1.8)]{HPZ21}, and it is what makes the exponent $4$ in Theorem~A possible. The mechanism of the proof of Theorem~A, a bound for the travel time combined with the Cauchy--Schwarz inequality along the curve, is that of the length and area estimate \cite[Proposition~8.2]{NSV07} and of the upper bounds in \cite[\S4]{CPPR10b}; see the comparison after Lemma~\ref{lem:terminal}. Proposition~C is the planar analogue of the identity \cite[(1.8)]{HPZ21}, which equates the mean flow length with a multiple of the mean force for gravitational allocation on the sphere, and of the computation behind \cite[Proposition~6]{HPZ21}, where the bound $\sqrt\pi/4$ for the mean allocation distance to the zeros of the spherical Gaussian polynomial at unit density is obtained in this way. After rescaling to unit density, our value $\pi/4$ becomes $\sqrt\pi/4$. Theorems~A and~D are new as far as we can tell: we found no bound on the tail of $\ell_z$ in \cite{NSV07}, in the survey \cite{NS10}, or in the works citing \cite{NSV07} that we examined, apart from the bound $\Lambda(R)\le CR^{8/5}$ that follows from $\ell_z\ge|z-a_z|$ and \eqref{eq:nsv-distance}. The proof of Theorem~D follows the proof of the lower bound in \eqref{eq:nsv-distance} in \cite[\S9.2]{NSV07}. There, the potential of the function $z^ne^{zR^{\delta-1}-R^\delta}/\sqrt{n!}$, with $n=R^2$ and $\delta=\frac25$, has a crest along the circle $|z|=R$ with a drift of size about $R^{\delta-1}$ along it, a lower bound for the probability that $f$ is a small perturbation of this function is obtained by pinning Taylor coefficients \cite[Lemma~9.5]{NSV07}, and a flux argument \cite[Lemma~9.3]{NSV07} bounds from below the area of the set of points whose gradient curves follow the crest. Our tentacle lemma (Lemma~\ref{lem:tentacle}) is this flux argument, extended to curved strips. The new ingredients are the spiral crest, the model function built from coherent states along it, and the estimates that keep the crest under the pinning (Theorem~\ref{thm:rs}). The companion papers \cite{Iva,Iva2} treat Questions~12.3 and~12.4 of \cite{NSV07}, on the number of neighbouring basins; we use the measurability results, the mass transport principle and the identification of the law seen from the sink with the Palm law from \cite{Iva}.
+The constant $c$ in Theorem~\ref{thm:main} is not explicit. The following bound is much weaker for large $R$, but it is explicit, and its proof is short.
 
-\subsection{Ideas of the proofs}
-All three results rest on a deterministic fact (Lemma~\ref{lem:liouville}). In each basin $B(a)$, the set of points whose travel time exceeds $t$ has area exactly $\pi e^{-2t}$, whatever the shape of the basin, because the time-$t$ map of the flow maps it onto $B(a)\setminus\{a\}$ with Jacobian $e^{2t}$. A mass transport argument, in which each zero $a$ sends mass $\varphi(T_af)\,dz$ to the points $z\in B(a)$ with $\tau_z>t$, turns this into Theorem~B(b). In fact, given the landscape seen from the sink, the origin is a uniform point of the basin of the sink, which has area $\pi$ (Remark~\ref{rem:uniform}), and the travel time from a uniform point of any basin is exponential with mean $\frac12$.
+\begin{proposition}\label{prop:explicit}
+For every $z\in\C$ and $R\ge1$, $\P\{\ell_z>R\}\le5\cdot10^4\,R^3e^{-4R}$.
+\end{proposition}
 
-For Theorem~A we use the Cauchy--Schwarz inequality along a gradient curve. Since $\frac{d}{d\tau}U(Z)=-|\nabla U(Z)|^2$ and the speed is $|\nabla U(Z)|$, the squared length of an arc is at most its duration times the drop of $U$ along it (Lemma~\ref{lem:cs}). The drop of $U$ along the curve from $0$ is infinite, because $U=-\infty$ at the sink. We therefore stop when the curve reaches the closed disc $\bar D(a_0,\rho(a_0))$, where $\rho(a_0)\le\frac12$ is the largest dyadic radius such that on this disc the gradient deviates from the radial direction by an angle of at most $\pi/3$. The rest of the curve has length at most $1$, and $U\ge-\Dep(a_0)$ on the boundary circle, so that
+\subsection{Related work}
+Theorem~\ref{thm:main} is new as far as we know: we found no bound for the tail of $\ell_z$ in \cite{NSV07}, in the survey \cite{NS10}, or in the works citing \cite{NSV07} that we examined, apart from the bound $\Lambda(R)\le CR^{8/5}$ just mentioned.
+
+\emph{Upper bound.} The first step of the proof, a bound for the travel time combined with the Cauchy--Schwarz inequality along the curve, is that of the length and area estimate \cite[Proposition~8.2]{NSV07} and of the upper bounds in \cite[\S4]{CPPR10b}; Proposition~\ref{prop:explicit} uses only this step and Lemma~\ref{lem:low}. In the proof of the upper bound in \eqref{eq:nsv-distance}, the part of the curve on which $U$ is very negative is treated by an estimate for curves of large diameter \cite[Theorem~4.3]{NSV07}. A gradient curve can have a long arc of small diameter in a deep sublevel set of $U$, so here an estimate in terms of the length is needed; this is the packing inequality (Proposition~\ref{prop:packing}). D'Acunto and Kurdyka \cite{DK21} bound the length of a gradient curve of a polynomial of degree $d$ in a ball by the radius times a constant that depends on $d$ and on the dimension. Proposition~\ref{prop:packing} is a different kind of statement: it uses that $U$ is almost critical along the arc, and by Theorem~\ref{thm:lower} its dependence on $\log R$ cannot be improved. The idea to bound the number of attracting fixed points of $z\mapsto\overline{S(z)}$, $S$ rational, by Fatou's theorem is due to Khavinson and \'Swi\c{a}tek \cite{KS03} for polynomials and to Khavinson and Neumann \cite{KN06} for rational functions. In \cite{KN06} it is a main step in the proof that $S(z)=\bar z$ has at most $5d-5$ solutions if $S$ has degree $d>1$.
+
+\emph{Lower bound.} The proof of Theorem~\ref{thm:lower} follows the proof of the lower bound in \eqref{eq:nsv-distance} in \cite[\S9.2]{NSV07}. There, the potential of the function $z^ne^{zR^{\delta-1}-R^\delta}/\sqrt{n!}$, with $n=R^2$ and $\delta=\frac25$, has a crest along the circle $|z|=R$ with a drift of size about $R^{\delta-1}$ along it, a lower bound for the probability that $f$ is a small perturbation of this function is obtained by pinning Taylor coefficients \cite[Lemma~9.5]{NSV07}, and a flux argument \cite[Lemma~9.3]{NSV07} bounds from below the area of the set of points whose gradient curves follow the crest. Our tentacle lemma (Lemma~\ref{lem:tentacle}) is this flux argument, extended to curved strips. The new ingredients are the spiral crest, the model function built from coherent states along it, and the estimates that keep the crest under the pinning (Theorem~\ref{thm:rs}).
+
+\emph{Travel time.} Theorem~\ref{thm:time}(a) is stated in \cite[\S12.2]{NSV07}, quoted above, with a reference to the area identity $\frac{dA}{dt}=-2A$ of \cite[\S8.1]{NSV07}. The same Liouville computation gives the exponential law of the travel time in gravitational allocation \cite[\S4]{CPPR10a}, \cite[Lemma~4.2]{CPPR10b}, \cite[Lemma~12]{HPZ21}. We include a proof because Theorem~\ref{thm:time}(b) and Lemma~\ref{lem:push}, which we use in the proof of Theorem~\ref{thm:main}, are proved in the same way. Theorem~\ref{thm:time}(b) does not seem to have been stated before; it is a short consequence of the Liouville identity in each basin (Lemma~\ref{lem:liouville}) and the mass transport principle, in the spirit of \cite[Lemma~12 and identity~(1.8)]{HPZ21}. Proposition~\ref{prop:mean} is the planar analogue of the identity \cite[(1.8)]{HPZ21}, which equates the mean flow length with a multiple of the mean force for gravitational allocation on the sphere, and of the computation behind \cite[Proposition~6]{HPZ21}, where the bound $\sqrt\pi/4$ for the mean allocation distance to the zeros of the spherical Gaussian polynomial at unit density is obtained in this way. After rescaling to unit density, our value $\pi/4$ becomes $\sqrt\pi/4$. The companion papers \cite{Iva,Iva2} treat Questions~12.3 and~12.4 of \cite{NSV07}, on the number of neighbouring basins; we use the measurability results, the mass transport principle and the identification of the law seen from the sink with the Palm law from \cite{Iva}.
+
+\subsection{Ideas of the proofs}\label{sec:ideas}
+\emph{Three costs.} The following heuristic argument predicts the order of $\Lambda(R)$. Let $\ell_0>R$ and let $K>0$. Since $\frac d{d\tau}U(Z)=-|\nabla U(Z)|^2$ and the speed is $|\nabla U(Z)|$, the squared length of an arc of a gradient curve is at most its duration times the drop of $U$ along it (Lemma~\ref{lem:cs}). So if the part of the curve from $0$ on which $U>-K$ is longer than $R/5$, then $\tau_0$ is at least of order $R^2/K$, which has probability $e^{-cR^2/K}$ by Theorem~\ref{thm:time}(a). Otherwise the curve has an arc of length at least $R/2$ in $\{U\le-K\}$. To keep $U\le-K$ on a region of area $A$ costs about $KA$. If different passes of the arc cannot be closer to each other than $b$, then $A$ is at least of order $bR$. Together this gives
 \[
-\ell_0\le\sqrt{\tau_0\,\big(U(0)+\Dep(a_0)\big)_+}+1
+\Lambda(R)\gtrsim\min_K\max\big(R^2/K,\ KbR\big)=R^{3/2}b^{1/2},\qquad K=(R/b)^{1/2}.
 \]
-(Lemma~\ref{lem:terminal}). Here $U(0)=\log|\xi_0|$ has a doubly exponential tail and $\tau_0$ is exponential with mean $\frac12$. For the depth we use the Palm law: by a Kac--Rice computation and the identification of the law seen from $a_0$ with the Palm law \cite{Iva}, $T_{a_0}f$ has the law of $\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$ with $|\xi_1|^2$ size-biased (Corollary~\ref{cor:sink}). A deep sink forces $|\xi_1|^2\lesssim e^{-K}$, an event of size-biased probability $\lesssim e^{-2K}$ (Lemma~\ref{lem:deptail}). Conversely, a second zero within distance of order $e^{-K/2}$ of the sink makes the sink deep, and this shows that the order $e^{-2K}$ is attained (Lemma~\ref{lem:deplower}). A union bound over the three events $\{\tau_0$ large$\}$, $\{U(0)$ large$\}$ and $\{\Dep(a_0)$ large$\}$ gives the exponent $2$ (Proposition~\ref{prop:warmup}). The exponent $4$ uses Theorem~B(b): $\tau_0$ is independent of $\Dep(a_0)$, so that, by Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}, up to polynomial factors and for large $R$,
-\[
-\P\{\tau_0\Dep(a_0)>R^2\}\approx\sup_{K>0}e^{-2R^2/K}e^{-2K}=e^{-4R}.
-\]
-A long travel time and a deep sink are independent costs that must occur together; the best split of $R^2$ between them costs $4R$. By Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}, the event that the proof cannot exclude has probability $e^{-4R+O(\log R)}$, so this route gives no better exponent (Remark~\ref{rem:limit}).
+How small can $b$ be? Along the arc $U$ drops by about $K$, so $|\nabla U|$ is about $K/R$, a negative power of $R$, on most of the arc. Hence $U$ has an almost horizontal crest along the arc. Two such crests at distance $b$ are separated by zeros. If the mean distance of neighbouring zeros between them is $b'$, then $bb'\approx\pi$, because $\Delta U=-2$ off the zeros, and the zeros modulate $U$ on the crests by about $e^{-\pi b/b'}=e^{-b^2}$. This has to be at most a negative power of $R$, so $b$ is at least of order $\sqrt{\log R}$, and $\Lambda(R)$ is at least of order $R^{3/2}(\log R)^{1/4}$. The spiral of Theorem~\ref{thm:lower} has turns at this distance.
 
-For Theorem~D we fix a large parameter $L$ and build a deterministic entire function $F$ whose potential has a crest along an Archimedean spiral $p$ of length about $L$, with turns $g=2\sqrt{\log L}$ apart, descending along the crest with slope $v=(gL)^{-1/2}$. The function $F=\int e^{-vs+i\psi(s)}k_{p(s)}\,ds$ is a superposition of the coherent states $k_q(z)=e^{z\bar q-|q|^2/2}$ along the spiral, with a phase $\psi$ that makes the contributions of nearby points of the arm add up coherently, so that $|F(z)|e^{-|z|^2/2}\approx\sqrt{2\pi}\,e^{-vs-y^2}$ at the point at arclength $s$ and signed distance $y$ from the arm (Lemma~\ref{lem:size}). The curvature of the arm is about $1/|p(s)|$, which is at least about $\sqrt\pi\,v$ and reaches $L^{-1/4}$ at the inner end. An integration by parts around the centre of the osculating circle (Lemma~\ref{lem:identity}) shows that only the derivative of the curvature, at most of order $(\log L)^{1/2}L^{-3/4}$, perturbs the drift, while neighbouring turns contribute $e^{-g^2/2+O(g)}=L^{-2+o(1)}$ (Lemma~\ref{lem:modeldrift}). Pinning the Taylor coefficients $\xi_k$ with $k\lesssim L\sqrt{\log L}$ near those of $F$ keeps the crest (Theorem~\ref{thm:rs}) and costs about $(\sqrt g/\pi)L^{3/2}$ (Lemma~\ref{lem:cost}). The flux argument then gives a set of area at least $e^{-6L/v}/8$ of points whose gradient curves follow the arm (Lemma~\ref{lem:tentacle}). The total cost is $(6+\frac1\pi)\sqrt g\,L^{3/2}(1+o(1))$, and the choice $L\approx2R$ gives Theorem~D. The value of $v$ makes the cost $6L/v$ of the flux argument and the cost $vgL^2/\pi$ of the pinning of the same order $\sqrt g\,L^{3/2}$.
+\emph{The upper bound.} Section~\ref{sec:upper} makes this argument rigorous without any assumption on the arrangement of the zeros. In a disc $D$ of radius $\sqrt{\log R}$ the function $f'/f$ is, up to an error $R^{-50}$, a rational function $h_q$ of degree at most $N+C\log R$, where $N$ is the number of zeros of $f$ near $D$ (Lemma~\ref{lem:rational}). On most of the arc $|(f'/f)'|$ lies between $\frac9{11}$ and $\frac{11}9$ (Lemma~\ref{lem:one}), so that the Hessian of $U$ has one eigenvalue below $-\frac95$ and one of modulus less than $\frac14$: $U$ has a crest there. We add to $U$ a multiple, larger than the variation of $U$ along the arc in $D$ but still a negative power of $R$, of the real part of $\cos(\omega e^{-i\theta}z)$, where $\omega$ is a small multiple of $\sqrt{\log R}$. In $D$ this function is at most a small power of $R$, and its Taylor polynomial of degree $O(\log R)$ is a good approximation. So the degree of $f'/f$ grows by $O(\log R)$ only, but the potential now has about $\omega$ local maxima per unit length of the arc. At a local maximum $z_*$ the perturbed function $S$ satisfies $S(z_*)=\bar z_*$ and $|S'(z_*)|<1$, that is, $z_*$ is an attracting fixed point of $z\mapsto\overline{S(z)}$. By Fatou's theorem each of them attracts a critical point of $S$ (Lemma~\ref{lem:fatou}). Hence $\omega$ times the length of the arc in $D$ is at most $C(N+\log R)$, and the area plus the number of zeros near the arc is at least $cR\sqrt{\log R}$ (Proposition~\ref{prop:packing}). Zeros and area are treated alike, because a cluster of zeros forces many Taylor coefficients of $f$ to be small: keeping $U\le-K$ along the arc costs $K$ times the sum of the area and of the number of zeros near it (Proposition~\ref{prop:cost}).
+
+\emph{The lower bound.} In Section~\ref{sec:spiral} we fix a large parameter $L$ and build a deterministic entire function $F$ whose potential has a crest along an Archimedean spiral $p$ of length about $L$, with turns $g=2\sqrt{\log L}$ apart, descending along the crest with slope $v=(gL)^{-1/2}$. The function $F=\int e^{-vs+i\psi(s)}k_{p(s)}\,ds$ is a superposition of the coherent states $k_q(z)=e^{z\bar q-|q|^2/2}$ along the spiral, with a phase $\psi$ that makes the contributions of nearby points of the arm add up coherently, so that $|F(z)|e^{-|z|^2/2}\approx\sqrt{2\pi}\,e^{-vs-y^2}$ at the point at arclength $s$ and signed distance $y$ from the arm (Lemma~\ref{lem:size}). The curvature of the arm is about $1/|p(s)|$, which is at least about $\sqrt\pi\,v$ and reaches $L^{-1/4}$ at the inner end. An integration by parts around the centre of the osculating circle (Lemma~\ref{lem:identity}) shows that only the derivative of the curvature, at most of order $(\log L)^{1/2}L^{-3/4}$, perturbs the drift, while neighbouring turns contribute $e^{-g^2/2+O(g)}=L^{-2+o(1)}$ (Lemma~\ref{lem:modeldrift}). Pinning the Taylor coefficients $\xi_k$ with $k\lesssim L\sqrt{\log L}$ near those of $F$ keeps the crest (Theorem~\ref{thm:rs}) and costs about $(\sqrt g/\pi)L^{3/2}$ (Lemma~\ref{lem:cost}). The flux argument then gives a set of area at least $e^{-6L/v}/8$ of points whose gradient curves follow the arm (Lemma~\ref{lem:tentacle}). The total cost is $(6+\frac1\pi)\sqrt g\,L^{3/2}(1+o(1))$, and the choice $L\approx2R$ gives Theorem~\ref{thm:lower}.
 
 \subsection{Organization}
-Section~\ref{sec:prelim} collects notation and results from \cite{NSV07} and \cite{Iva}. Section~\ref{sec:time} proves Theorem~B and Proposition~C, Section~\ref{sec:depth} contains the estimates for the depth of the sink, and Section~\ref{sec:proof} proves Theorem~A. Section~\ref{sec:spiral} proves Theorem~D. Section~\ref{sec:numerics} reports numerical evidence, which is not used in the proofs, and Section~\ref{sec:gap} discusses the gap in Corollary~\ref{cor:window}. Numbers of theorems, lemmas, sections and equations in \cite{NSV07}, \cite{CPPR10a}, \cite{CPPR10b}, \cite{HPZ21} and \cite{HP05} refer to the arXiv versions math/0510654v3, math/0611886v2, 0903.4647v1, 1704.08238v2 and math/0306402v4.
+Section~\ref{sec:prelim} collects notation and results from \cite{NSV07} and \cite{Iva}. Section~\ref{sec:time} proves Theorem~\ref{thm:time} and Propositions~\ref{prop:mean} and~\ref{prop:explicit}. Section~\ref{sec:upper} proves the upper bound and Section~\ref{sec:spiral} the lower bound for $\P\{\ell_z>R\}$; they are independent of each other, and each has its own notation. Numbers of theorems, lemmas, sections and equations in \cite{NSV07}, \cite{CPPR10a}, \cite{CPPR10b} and \cite{HPZ21} refer to the arXiv versions math/0510654v3, math/0611886v2, 0903.4647v1 and 1704.08238v2.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -193,7 +203,21 @@ The basin $B(a)$ of a simple zero $a$ is the set consisting of $a$ and of the po
 \[
 \ell_z=\int_0^{\tau_z}|\nabla U(Z_z(\tau))|\,d\tau
 \]
-be the length of the gradient curve from $z$ to $a$; it is finite by Lemma~\ref{lem:terminal}(iv) below. A critical point is a constant gradient curve, so $B^*(a)\cap\Crit(f)=\varnothing$.
+be the length of the gradient curve from $z$ to $a$. It is finite: since $a$ is a simple zero, $\nabla U(w)\,\overline{(w-a)}\to1$ as $w\to a$, so near $a$ the distance $|Z_z-a|$ decreases at a rate of at least $\frac12|\nabla U(Z_z)|$. A critical point is a constant gradient curve, so $B^*(a)\cap\Crit(f)=\varnothing$.
+
+\begin{lemma}\label{lem:cs}
+Let $f\in H\setminus\{0\}$, and let $Z:[\tau_1,\tau_2]\to\C\setminus\cZ_f$ be a piece of a gradient curve of length $\lambda$. Then
+\[
+\lambda^2\le(\tau_2-\tau_1)\,\big(U(Z(\tau_1))-U(Z(\tau_2))\big).
+\]
+\end{lemma}
+
+This is the Cauchy--Schwarz step in the proof of the length and area estimate \cite[Proposition~8.2]{NSV07}; see also \cite[Lemma~4.1]{CPPR10b}.
+
+\begin{proof}
+By \eqref{eq:flow} and the Cauchy--Schwarz inequality,
+$\lambda=\int_{\tau_1}^{\tau_2}|\nabla U(Z)|\,d\tau\le(\tau_2-\tau_1)^{1/2}\big(\int_{\tau_1}^{\tau_2}|\nabla U(Z)|^2d\tau\big)^{1/2}=(\tau_2-\tau_1)^{1/2}\big(U(Z(\tau_1))-U(Z(\tau_2))\big)^{1/2}$.
+\end{proof}
 
 \subsection{Almost sure properties}
 Following \cite[\S6.2]{Iva}, let $\cP$ be the set of $f\in H\setminus\{0\}$ such that
@@ -201,7 +225,7 @@ Following \cite[\S6.2]{Iva}, let $\cP$ be the set of $f\in H\setminus\{0\}$ such
 \item[(P1)] every gradient curve is bounded, in both time directions; all critical points are nondegenerate and $\Crit(f)$ has no accumulation point in $\C$; all zeros are simple; and there is no gradient curve that starts and terminates at saddle points \cite[Proposition~4.1]{Iva};
 \item[(P2)] every basin is bounded by finitely many smooth gradient curves and has area $\pi$, and $\C=\bigcup_{a\in\cZ_f}B(a)$ up to a Lebesgue null set \cite[Theorem~1.2]{NSV07}.
 \end{itemize}
-The set $\cP$ is invariant under every $T_w$ and under multiplication by unimodular constants, and it contains a Borel set of full $\gamma$-measure \cite[\S6.2]{Iva}. Apart from the results of \cite{Iva} quoted below, we use only that the zeros are simple, that gradient curves are bounded in backward time, and (P2). Through \cite{Iva}, the fact that $\cP$ has full measure rests on \cite[Theorems~1.2 and~1.4 and Lemma~7.2]{NSV07}; Theorem~1.5 of \cite{NSV07}, quoted in \eqref{eq:nsv-distance}, is used only for the comparison in Corollary~\ref{cor:window}.
+The set $\cP$ is invariant under every $T_w$ and under multiplication by unimodular constants, and it contains a Borel set of full $\gamma$-measure \cite[\S6.2]{Iva}. Apart from the results of \cite{Iva} quoted below, we use only that the zeros are simple, that gradient curves are bounded in backward time, and (P2). Through \cite{Iva}, the fact that $\cP$ has full measure rests on \cite[Theorems~1.2 and~1.4 and Lemma~7.2]{NSV07}; Theorem~1.5 of \cite{NSV07}, quoted in \eqref{eq:nsv-distance}, is used only for the comparison in Corollary~\ref{cor:order}.
 
 For $f\in\cP$ let $\cB_f=\bigcup_{a\in\cZ_f}B^*(a)$, a disjoint union. By (P2), $m_2(\C\setminus\cB_f)=0$. For each fixed $z$, almost surely $z\in\cB_f$: indeed $\P\{f(z)=0\}=0$, and almost surely $z$ lies in a basin, by (P2), Fubini's theorem and translation invariance \cite[(N2)]{Iva}.
 
@@ -263,7 +287,7 @@ The set $E_t(a)$ is the intersection of the open set $B^*(a)$ with the open set 
 and the change of variables $w=\Phi^t(z)$ gives \eqref{eq:liouville}. For $h\equiv1$, (P2) gives $m_2(E_t(a))=e^{-2t}m_2(B^*(a))=\pi e^{-2t}$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~B]
+\begin{proof}[Proof of Theorem~\ref{thm:time}]
 Fix a Borel phase-invariant $\varphi\ge0$ and $t\ge0$. For $f\in\cP$ define a measure on $\C\times\C$ by
 \[
 \mu_f(E)=\int_{\cB_f}\one\{\tau_z>t\}\,\one_E(a_z,z)\,\varphi(T_{a_z}f)\,dz .
@@ -296,15 +320,15 @@ For $f\in\cP$ let
 \[
 \nu_f(E)=\int_{\cB_f}\one\{\tau_z>t\}\,\one_E(z,\Phi^t(z))\,g(T_{\Phi^t(z)}f)\,dz .
 \]
-As in the proof of Theorem~B, $f\mapsto\nu_f(B_1\times B_2)$ is measurable, now also by Lemma~\ref{lem:meas}(a), and $\nu_f$ is covariant, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-k}T_kf=cT_{\Phi^t_f(z)}f$. By Lemma~\ref{lem:liouville} and $m_2(\C\setminus\cB_f)=0$,
+As in the proof of Theorem~\ref{thm:time}, $f\mapsto\nu_f(B_1\times B_2)$ is measurable, now also by Lemma~\ref{lem:meas}(a), and $\nu_f$ is covariant, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-k}T_kf=cT_{\Phi^t_f(z)}f$. By Lemma~\ref{lem:liouville} and $m_2(\C\setminus\cB_f)=0$,
 \[
 \nu_f(\C\times Q)=\sum_{a\in\cZ_f}\int_{E_t(a)}\one_Q(\Phi^t(z))\,g(T_{\Phi^t(z)}f)\,dz=e^{-2t}\int_Qg(T_wf)\,dw,
 \]
 whose expectation is $e^{-2t}\E g(f)$, because $T_w$ preserves $\gamma$. For fixed $z$, the integrand of $\nu_f(Q\times\C)=\int_Q\one\{z\in\cB_f,\ \tau_z>t\}\,g(T_{\Phi^t(z)}f)\,dz$ equals $G(T_zf)$, where $G(h)=\one\{0\in\cB_h,\ \tau_0(h)>t\}\,g(T_{\Phi^t_h(0)}h)$, by \eqref{eq:cov} and $T_{\Phi^t_f(z)-z}T_zf=cT_{\Phi^t_f(z)}f$. Hence $\E\nu_f(Q\times\C)$ is the left-hand side of \eqref{eq:push}, and Lemma~\ref{lem:mtp} completes the proof.
 \end{proof}
 
-\begin{proof}[Proof of Proposition~C]
-By Theorem~B(a), $\E\tau_z=\int_0^\infty e^{-2t}\,dt=\frac12$. The function $g(h)=|h'(0)/h(0)|$ (with $g(h)=\infty$ if $h(0)=0$) is Borel and phase invariant. For $f(w)\ne0$ we have $(T_wf)(0)=f(w)e^{-|w|^2/2}$ and $(T_wf)'(0)=(f'(w)-\bar wf(w))e^{-|w|^2/2}$, so
+\begin{proof}[Proof of Proposition~\ref{prop:mean}]
+By Theorem~\ref{thm:time}(a), $\E\tau_z=\int_0^\infty e^{-2t}\,dt=\frac12$. The function $g(h)=|h'(0)/h(0)|$ (with $g(h)=\infty$ if $h(0)=0$) is Borel and phase invariant. For $f(w)\ne0$ we have $(T_wf)(0)=f(w)e^{-|w|^2/2}$ and $(T_wf)'(0)=(f'(w)-\bar wf(w))e^{-|w|^2/2}$, so
 \[
 \frac{(T_wf)'(0)}{(T_wf)(0)}=\frac{f'(w)}{f(w)}-\bar w=\overline{\nabla U_f(w)},\qquad g(T_wf)=|\nabla U_f(w)| .
 \]
@@ -315,273 +339,433 @@ On the event $\{0\in\cB_f\}$ the function $(t,f)\mapsto\one\{t<\tau_0\}|\nabla U
 For a standard complex Gaussian $\xi$, $|\xi|^2$ is exponential with mean $1$, so $\E|\xi|=\Gamma(\frac32)=\frac{\sqrt\pi}2$ and $\E|\xi|^{-1}=\Gamma(\frac12)=\sqrt\pi$. Hence $\E\ell_0=\pi/4$, and $\E\ell_z=\E\ell_0$ by \eqref{eq:cov}.
 \end{proof}
 
-\begin{remark}\label{rem:time}
-Theorem~B does not depend on the areas of the basins. Lemma~\ref{lem:push} with $g\equiv1$ is another proof of Theorem~B(a), and it uses only that almost every point lies in a basin. In the proof of Theorem~B, \eqref{eq:liouville} with $h\equiv1$ gives $m_2(E_t(a))=e^{-2t}m_2(B(a))$, hence
+\begin{lemma}\label{lem:low}
+For $s\ge0$ let $\lambda_s$ be the length of the part of the gradient curve from $0$ to $a_0$ on which $U\le-s$. Then for $s,t\ge0$
 \[
-\E\big[\varphi(T_{a_0}f)\,\one\{\tau_0>t\}\big]=e^{-2t}\,\E\sum_{a\in\cZ_f\cap Q}\varphi(T_af)\,m_2(B(a))\qquad(t\ge0)
-\]
-without using the areas or Proposition~\ref{prop:palm}, and the case $t=0$ identifies the last expectation with $\E\varphi(T_{a_0}f)$; compare \cite[Lemma~14]{HP05}. The equal areas enter through Proposition~\ref{prop:palm}, which identifies the law of $T_{a_0}f$ with the Palm law; we use it in Corollary~\ref{cor:sink} and in Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}.
-\end{remark}
-
-\begin{remark}\label{rem:uniform}
-The same argument gives more. Let $F:H\times\C\to[0,\infty]$ be Borel with $F(cg,x)=F(g,x)$ for $|c|=1$, and for $g\in\cP$ let $B_g(0)$ be the basin of $0$ for $g$, empty if $g(0)\ne0$. Lemma~\ref{lem:mtp}, applied as in the proof of Theorem~B to $\mu_f(E)=\int_{\cB_f}\one_E(a_z,z)\,F(T_{a_z}f,z-a_z)\,dz$, gives the first identity in
-\[
-\E F(T_{a_0}f,-a_0)=\E\sum_{a\in\cZ_f\cap Q}\int_{B_{T_af}(0)}F(T_af,x)\,dx=\frac1\pi\,\E\int_{B_{T_{a_0}f}(0)}F(T_{a_0}f,x)\,dx,
-\]
-and the second is Proposition~\ref{prop:palm}. For $F(g,x)=\varphi(g)$ the first identity is Proposition~\ref{prop:palm} itself. Since $B_{T_{a_0}f}(0)=B(a_0)-a_0$ has area $\pi$, the second identity says that, given $T_{a_0}f$ up to a unimodular factor, the point $-a_0$ is uniformly distributed on $B(a_0)-a_0$. As $\tau_0(f)=\tau_{-a_0}(T_{a_0}f)$, the choice $F(g,x)=\varphi(g)\one\{x\in\cB_g,\ \tau_x(g)>t\}$ and Lemma~\ref{lem:liouville} give Theorem~B(b) again. For balanced allocations of stationary point processes, the analogue of the first identity is \cite[Lemma~14]{HP05}, from which \cite[Theorem~13]{HP05} follows.
-\end{remark}
-
-\section{The depth of the sink}\label{sec:depth}
-
-\subsection{Length, time and the drop of the potential}
-
-\begin{lemma}\label{lem:cs}
-Let $f\in H\setminus\{0\}$, and let $Z:[\tau_1,\tau_2]\to\C\setminus\cZ_f$ be a piece of a gradient curve of length $\lambda$. Then
-\[
-\lambda^2\le(\tau_2-\tau_1)\,\big(U(Z(\tau_1))-U(Z(\tau_2))\big).
+\P\{\lambda_s>1\}\le8e^{-2s},\qquad\P\{\tau_0>t+1,\ \lambda_s>1\}\le8e^{-2s-2t}.
 \]
 \end{lemma}
 
-This is the Cauchy--Schwarz step in the proof of the length and area estimate \cite[Proposition~8.2]{NSV07}; see also \cite[Lemma~4.1]{CPPR10b}.
+So a long travel time and a long arc at depth $s$ are costs that multiply.
 
 \begin{proof}
-By \eqref{eq:flow} and the Cauchy--Schwarz inequality,
-$\lambda=\int_{\tau_1}^{\tau_2}|\nabla U(Z)|\,d\tau\le(\tau_2-\tau_1)^{1/2}\big(\int_{\tau_1}^{\tau_2}|\nabla U(Z)|^2d\tau\big)^{1/2}=(\tau_2-\tau_1)^{1/2}\big(U(Z(\tau_1))-U(Z(\tau_2))\big)^{1/2}$.
+Let $\vartheta_s$ be the time that the curve spends in $\{U\le-s\}$. Since $U$ decreases along the curve, it is in this set during the time interval $[\tau_0-\vartheta_s,\tau_0)$. The function $g(G)=\one\{|G(0)|\le e^{-s}\}$ on $H$ is Borel and phase invariant, and $g(T_wf)=\one\{U(w)\le-s\}$. So by Lemma~\ref{lem:push}, for $u\ge0$,
+\[
+\P\{\tau_0>u,\ U(Z_0(u))\le-s\}=e^{-2u}\,\P\{|\xi_0|\le e^{-s}\}\le e^{-2u-2s}.
+\]
+We integrate over $u\ge t$. By Tonelli's theorem the expected length of the interval $[\max(t,\tau_0-\vartheta_s),\tau_0)$, taken as $0$ if $\tau_0\le t$, is at most $\frac12e^{-2t-2s}$. If $\tau_0>t+x$ and $\vartheta_s>x$, this length exceeds $x$. By Markov's inequality,
+\begin{equation}\label{eq:joint}
+\P\{\tau_0>t+x,\ \vartheta_s>x\}\le\frac1{2x}\,e^{-2t-2s}\qquad(x>0,\ s,t\ge0).
+\end{equation}
+Let $x_i=c_0^2(1+i)^{-4}$ with $c_0=6/\pi^2$, so that $\sum_{i\ge0}x_i^{1/2}=1$. By Lemma~\ref{lem:cs} the arc of the curve on which $-s-i-1<U\le-s-i$ has length at most $\vartheta_{s+i}^{1/2}$. So if $\lambda_s>1$, then $\vartheta_{s+i}>x_i$ for some $i\ge0$. As $x_i\le1$, \eqref{eq:joint} gives
+\[
+\P\{\tau_0>t+1,\ \lambda_s>1\}\le\sum_{i\ge0}\P\{\tau_0>t+x_i,\ \vartheta_{s+i}>x_i\}\le\sum_{i\ge0}\frac{(1+i)^4}{2c_0^2}\,e^{-2t-2s-2i}\le8e^{-2s-2t}.
+\]
+The first inequality of the lemma follows in the same way with $t=0$, because $\vartheta_{s+i}>x_i$ implies $\tau_0>x_i$.
 \end{proof}
 
-\subsection{Cone radius and depth}\label{sec:cone}
-Let $a$ be a simple zero of $f\in H$. For $\rho>0$ we say that the \emph{cone condition} $\Cone(a,\rho)$ holds if for every $z\in\bar D(a,\rho)\setminus\{a\}$ we have $f(z)\ne0$ and
-\begin{equation}\label{eq:cone}
-\ip{\nabla U(z)}{z-a}\ \ge\ \tfrac12\,|\nabla U(z)|\,|z-a|\ >\ 0 ,
-\end{equation}
-that is, $\nabla U(z)\ne0$ and the angle between $\nabla U(z)$ and $z-a$ is at most $\pi/3$. If $\Cone(a,\rho)$ holds, then $\Cone(a,\rho')$ holds for $0<\rho'<\rho$. The \emph{cone radius} and the \emph{depth} of $a$ are
-\begin{equation}\label{eq:rhodep}
-\rho(a)=\max\{2^{-j}:\ j\ge1,\ \Cone(a,2^{-j})\text{ holds}\}\quad(\max\varnothing=0),\qquad \Dep(a)=-\min_{|z-a|=\rho(a)}U(z).
-\end{equation}
-By Lemma~\ref{lem:terminal}(i) below, $\rho(a)\in(0,\frac12]$, so $\Dep(a)$ is a well-defined real number. Both quantities are deterministic functionals of $U_f$.
-
-Write $f(z)=(z-a)h(z)$ with $h(a)\ne0$. On $\C\setminus\cZ_f$,
-\begin{equation}\label{eq:e}
-\nabla U(z)\,\overline{(z-a)}=1+e(z),\qquad e(z)=\Big(\overline{\frac{h'(z)}{h(z)}}-z\Big)\overline{(z-a)},
-\end{equation}
-so that $\ip{\nabla U(z)}{z-a}=\Re(1+e(z))$ and $|\nabla U(z)|\,|z-a|=|1+e(z)|$. Consequently,
-\begin{equation}\label{eq:quarter}
-|e(z)|\le\tfrac14\quad\Longrightarrow\quad\Re(1+e(z))\ge\tfrac34>\tfrac58\ge\tfrac12|1+e(z)|\quad\Longrightarrow\quad\eqref{eq:cone}\text{ holds at }z .
-\end{equation}
-
-\begin{lemma}\label{lem:terminal}
-Let $a$ be a simple zero of $f\in H$ and $\rho=\rho(a)$.
-\begin{itemize}
-\item[(i)] $\rho>0$.
-\item[(ii)] If a gradient curve $Z$ meets $\bar D(a,\rho)\setminus\{a\}$ at time $\tau_1$, then it stays in $\bar D(a,\rho)$ for $\tau\ge\tau_1$, terminates at $a$, and its length after time $\tau_1$ is at most $2|Z(\tau_1)-a|\le2\rho\le1$.
-\item[(iii)] For each $\theta$, the function $r\mapsto U(a+re^{i\theta})$ is strictly increasing on $(0,\rho]$.
-\item[(iv)] For every $z\in B^*(a)$,
+\begin{proof}[Proof of Proposition~\ref{prop:explicit}]
+By \eqref{eq:cov} we may take $z=0$. For $1\le R\le2$ the right-hand side is larger than $1$. Let $R\ge2$, $r=R-1$ and $M=\log R$. We have $\P\{U(0)>M\}=\P\{|\xi_0|>R\}=e^{-R^2}$. Suppose that $\ell_0>R$ and $U(0)\le M$, and let $k\ge0$ be the least integer with $\lambda_k\le1$; it exists because $\ell_0<\infty$. The part of the curve on which $U>-k$ is longer than $r$, so $r^2<\tau_0(M+k)$ by Lemma~\ref{lem:cs}. If $k\ge1$, then also $\lambda_{k-1}>1$. For given $k$ this has probability at most $8e^4\exp\big(-2k-\frac{2r^2}{M+k}\big)$: for $k=0$ by Theorem~\ref{thm:time}(a), and for $k\ge1$ by Lemma~\ref{lem:low} with $s=k-1$, where we use the second inequality with $t=\frac{r^2}{M+k}-1$ if this number is not negative, and the first inequality otherwise. Put $u_k=M+k$. Since $2u+\frac{2r^2}u=4r+\frac{2(u-r)^2}u$,
 \[
-\ell_z\le\sqrt{\tau_z\,\big(U(z)+\Dep(a)\big)_+}+1 .
+\P\{\ell_0>R\}\le e^{-R^2}+8e^4R^2e^{-4r}\sum_{k\ge0}\exp\Big(-\frac{2(u_k-r)^2}{u_k}\Big)\le e^{-R^2}+16e^8R^3e^{-4R}.
 \]
+Here we used that at most $2r+1-M$ of the $u_k$ are at most $2r$, while the terms with $u_k>2r$ are at most $e^{-u_k/2}$ and have sum less than $1$; so the sum over $k$ is at most $2R$. As $e^{-R^2}\le e^4e^{-4R}$ and $16e^8+e^4<5\cdot10^4$, the proposition follows.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+In this section we prove the second inequality in Theorem~\ref{thm:main}. By \eqref{eq:cov} we may take $z=0$, and we discard the null event that $f\notin\cP$ or $0\notin\cB_f$. We write $C,c>0$ for absolute constants that may change from line to line. We assume that $R$ is larger than a suitable absolute constant and put $\cL=\log R$,
+\begin{equation}\label{eq:K}
+K=R^{1/2}\cL^{-1/4},\qquad K_j=2^jK\quad(j\ge0),\qquad T=\frac{R^2}{64K}=\tfrac1{64}R^{3/2}\cL^{1/4},\qquad r=\cL^{1/2}.
+\end{equation}
+Zeros are counted with multiplicity, $\nu(E)$ is the number of zeros of $f$ in $E$, and $h=f'/f$, so that $\nabla U=\overline h-z$ off $\cZ_f$. For a curve parametrised by arclength, the length of a subset is the measure of the set of its parameters.
+
+\subsection{The good event and the choice of a level}\label{sec:level}
+For $\lambda\in\C$ write $T_\lambda f(\zeta)=\sum_{k\ge0}\xi_k(\lambda)\zeta^k/\sqrt{k!}$. For fixed $\lambda$ the $\xi_k(\lambda)$ are independent standard complex Gaussians, because $T_\lambda$ preserves $\gamma$, and
+\begin{equation}\label{eq:Ulambda}
+U(\lambda+\zeta)=\log|T_\lambda f(\zeta)|-\tfrac12|\zeta|^2,\qquad U(\lambda)=\log|\xi_0(\lambda)| .
+\end{equation}
+Let $\cA_0$ be the event that $|\xi_k(\lambda)|\le R(k+1)$ for all $k\ge0$ and $|\xi_0(\lambda)|\ge e^{-R^2}$, for all $\lambda\in\Z[i]\cap D(0,2R)$. As $\P\{|\xi|>s\}=e^{-s^2}$ and $\P\{|\xi|<s\}\le s^2$ for a standard complex Gaussian $\xi$, $\P(\cA_0^c)\le CR^2e^{-R^2}$. On $\cA_0$, by the Cauchy--Schwarz inequality,
+\begin{equation}\label{eq:growth}
+\max_{|\zeta|\le t}|T_\lambda f(\zeta)|\le CR(1+t)^4e^{t^2/2}\ \ (t\ge0),\qquad|T_\lambda f(0)|\ge e^{-R^2}\qquad(\lambda\in\Z[i]\cap D(0,2R)),
+\end{equation}
+and $U(0)=\log|\xi_0(0)|\le\cL$.
+
+Let $\cA$ be the event that $\cA_0$ holds, $\tau_0\le T$, and the part of the curve from $0$ on which $U\le-R^2$ has length at most $1$. By Theorem~\ref{thm:time}(a) and Lemma~\ref{lem:low},
+\begin{equation}\label{eq:exceptional}
+\P(\cA^c)\le\exp\big(-\tfrac1{32}R^{3/2}\cL^{1/4}\big)+CR^2e^{-R^2}.
+\end{equation}
+
+Suppose that $\cA$ occurs and that $\ell_0>R$. Let $\Gamma$ be the initial arc of length $R$ of the gradient curve from $0$. It lies in $\bar D(0,R)$ and contains neither zeros of $f$ nor critical points of $U$, and $U$ decreases strictly along it. By Lemma~\ref{lem:cs} the part of $\Gamma$ on which $U>-K$ has length at most $(T(\cL+K))^{1/2}\le(2TK)^{1/2}=R/\sqrt{32}<R/5$. The part on which $U\le-R^2$ has length at most $1$. The arcs
+\[
+\Gamma_j=\{z\in\Gamma:-2K_j<U(z)\le-K_j\},\qquad0\le j\le3\cL,
+\]
+cover the rest of $\Gamma$, because $2^{3\cL}K>R^2$. So their total length is at least $\frac34R$, and since $\sum_{j\ge0}\frac14(1+j)^{-2}<\frac34$, there is $j\le3\cL$ such that
+\begin{equation}\label{eq:lj}
+\ell_j:=\len(\Gamma_j)\ \ge\ \frac R{4(1+j)^2}.
+\end{equation}
+
+\emph{In Sections~\textup{\ref{sec:strip}--\ref{sec:packing}} we suppose that $\cA$ occurs and $\ell_0>R$, and we fix $j\le3\cL$ with \eqref{eq:lj}.} We shall prove lower bounds for the area plus the number of zeros near $\Gamma_j$. These sections are deterministic, and the constants $C,c$ do not depend on $f$ or $j$.
+
+\subsection{Where the Hessian is almost constant}\label{sec:strip}
+For $w\in\C$ let $M(w)$ be the symmetric real $2\times2$ matrix of the quadratic form $\zeta\mapsto\Re(w\zeta^2)$ on $\C=\R^2$. It is linear in $w$ over $\R$, and it has the eigenvalues $\pm|w|$. Since $\log|f(z+\zeta)|=\log|f(z)|+\Re(h(z)\zeta+\frac12h'(z)\zeta^2)+O(|\zeta|^3)$ off $\cZ_f$,
+\begin{equation}\label{eq:hessian}
+D^2U(z)=M(h'(z))-I\ \text{ has the eigenvalues }-1\pm|h'(z)|,\qquad\|D^2U(z)-D^2U(z')\|=|h'(z)-h'(z')| .
+\end{equation}
+So one of the eigenvalues, $-1-|h'(z)|$, is as large in modulus as the norm of $D^2U(z)$. Hence, where $h'$ is almost constant, $U$ is concave in one direction, at a rate comparable to $\|D^2U\|$, and the set where $|\nabla U|$ is small is contained in a thin strip.
+
+\begin{lemma}\label{lem:strip}
+Let $D_0$ be a disc of radius $\varrho$ that contains no zero of $f$. Suppose that, in some orthonormal coordinates $(x,y)$ and with some $A\ge1$,
+\begin{equation}\label{eq:strip}
+\partial_{yy}U\le-\tfrac34A,\qquad|\partial_{xy}U|\le\tfrac14A,\qquad\|D^2U\|\le\tfrac54A\qquad\text{in }D_0 .
+\end{equation}
+Let $\Gamma'$ be an arc of a gradient curve of $U$ and let $\delta>0$.
+\begin{itemize}
+\item[(a)] If $I$ is an interval of length $l$, then the part of $\Gamma'\cap D_0$ with $x\in I$ and $\frac\delta2<|\nabla U|\le\delta$ has length at most $32(l+\delta/A)$.
+\item[(b)] The part of $\Gamma'\cap D_0$ with $\frac\delta2<|\nabla U|\le\delta$ has length at most $96\varrho$.
+\end{itemize}
+If $p\in D_0$ and $|h'(z)-h'(p)|\le\frac14(1+|h'(p)|)$ for $z\in D_0$, then \eqref{eq:strip} holds with $A=1+|h'(p)|$ in coordinates in which $D^2U(p)$ is diagonal and $(0,1)$ is an eigenvector for the eigenvalue $-A$.
+\end{lemma}
+
+\begin{proof}
+The last statement follows from \eqref{eq:hessian}. Let $W=\{z\in D_0:|\nabla U(z)|\le\delta\}$. We claim that
+\[
+|U(p)-U(p')|\le16\delta^2/A\quad\text{for }p=(x,y),\ p'=(x',y')\in W\text{ with }|x-x'|\le\delta/A .
+\]
+Let $y'\ge y$. One of the points $(x,y')$, $(x',y)$ lies in $D_0$: if the coordinates are measured from the centre of $D_0$, it is $(x,y')$ if $|x|\le|x'|$ and $(x',y)$ otherwise. Going from $p$ to $p'$ through this point along two segments in $D_0$, we get $-2\delta\le\partial_yU(p')-\partial_yU(p)\le\frac14\delta-\frac34A(y'-y)$. So $y'-y\le3\delta/A$ and $|p-p'|\le\sqrt{10}\,\delta/A$. On the segment from $p$ to $p'$ we have $|\nabla U|\le\delta+\frac54\sqrt{10}\,\delta\le5\delta$, and the claim follows because $5\sqrt{10}\le16$.
+
+Let $E$ be any subset of $\Gamma'$ on which $\frac\delta2<|\nabla U|\le\delta$, let $Z$ be the parametrisation of $\Gamma'$ by the time of the flow, and let $\Theta=\{\tau:Z(\tau)\in E\}$. We may assume that $\Gamma'$ is not a single point. Then $U\circ Z$ is strictly decreasing with derivative $-|\nabla U(Z)|^2$, so
+\begin{equation}\label{eq:levels}
+\len(E)=\int_\Theta|\nabla U(Z)|\,d\tau\le\frac2\delta\int_\Theta|\nabla U(Z)|^2\,d\tau=\frac2\delta\,\big|U(E)\big|,
+\end{equation}
+where $|U(E)|$ is the Lebesgue measure of $U(E)\subset\R$. (a) Cover $I$ by at most $lA/\delta+1$ intervals of length $\delta/A$. By the claim, $U$ maps the set of the points of $W$ with $x\in I$ onto a set of measure at most $(lA/\delta+1)\cdot16\delta^2/A=16\delta(l+\delta/A)$, and (a) follows from \eqref{eq:levels}. (b) If $\delta\le A\varrho$, we use (a) with $l=2\varrho$. If $\delta>A\varrho$ and $W\ne\varnothing$, then $|\nabla U|\le\delta+\frac54A\cdot2\varrho\le\frac72\delta$ in $D_0$, so $U$ oscillates by at most $7\varrho\delta$ in $D_0$, and \eqref{eq:levels} gives the bound $14\varrho$.
+\end{proof}
+
+The number of times that the curve visits $D_0$ does not enter, because it takes every value of $U$ at most once.
+
+\subsection{Approximation by rational functions}\label{sec:rational}
+For $q\in\Z[i]$ with $|q|\le R+r$ let $N_q=\nu(D(q,16r))$, and let $P_q$ be the monic polynomial of degree $N_q$ whose zeros are the zeros of $f$ in $D(q,16r)$.
+
+\begin{lemma}\label{lem:rational}
+We have $N_q\le CR^2$, and there are a polynomial $G_q$ of degree at most $100\cL$ and a real constant $c_q$ such that, with
+\[
+h_q=\frac{P_q'}{P_q}+G_q,\qquad U_q(z)=\log|P_q(z)|+\Re\int_q^zG_q(w)\,dw+c_q-\tfrac12|z|^2,
+\]
+in $D(q,3r)\setminus\cZ_f$
+\begin{equation}\label{eq:rational}
+|h-h_q|+|h'-h_q'|+|U-U_q|\le R^{-50},\qquad|G_q|+|G_q'|\le R^3 .
+\end{equation}
+If the rational function $h_q'$ is not constant, it has at most $4N_q+100\cL$ zeros and poles in $\C$, counted with multiplicity.
+\end{lemma}
+
+\begin{proof}
+Let $g=T_qf$, so that $h(q+\zeta)=g'(\zeta)/g(\zeta)+\bar q$. By \eqref{eq:growth} and Jensen's formula, $N_q\log2$ is at most the maximum of $\log|g|$ on $|\zeta|=32r$ minus $\log|g(0)|$, hence at most $CR^2$. Similarly $\int_0^{2\pi}\big|\log|g(16re^{i\theta})|\big|\,d\theta\le CR^2$, because $\log^+|g|\le C\cL$ on $|\zeta|=16r$ and the mean of $\log|g|$ on this circle is at least $\log|g(0)|\ge-R^2$. The Poisson--Jensen formula in $D(0,16r)$, differentiated, reads
+\[
+\frac{g'(\zeta)}{g(\zeta)}=\sum_{|a|<16r}\frac1{\zeta-a}+G(\zeta),\qquad G(\zeta)=\sum_{|a|<16r}\frac{\bar a}{256r^2-\bar a\zeta}+\frac1{2\pi}\int_0^{2\pi}\frac{32re^{i\theta}\log|g(16re^{i\theta})|}{(16re^{i\theta}-\zeta)^2}\,d\theta,
+\]
+where $a$ runs over the zeros of $g$. So $G$ is holomorphic in $D(0,16r)$, and $|G|\le CR^2$ in $D(0,8r)$. Let $G_q(q+\zeta)$ be the sum of $\bar q$ and the Taylor polynomial of $G$ at $0$ of degree $\lfloor100\cL\rfloor$. By Cauchy's inequalities $|G(\zeta)+\bar q-G_q(q+\zeta)|\le CR^2\,2^{-100\cL}\le R^{-60}$ for $|\zeta|\le4r$, since $2^{-100\cL}\le R^{-69}$, and then the same bound holds for the derivative if $|\zeta|\le3r$. This gives the bounds for $h-h_q$, $h'-h_q'$, $G_q$ and $G_q'$. For every $c_q$ the function $U-U_q$ extends smoothly to $D(q,3r)$ with $|\nabla(U-U_q)|=|h-h_q|\le R^{-60}$, and we choose $c_q$ so that it vanishes at $q$. Finally, $h_q'=(P_q''P_q-P_q'^2+G_q'P_q^2)/P_q^2$, and the numerator has degree at most $2N_q+100\cL$.
+\end{proof}
+
+By the definition, $\nabla U_q=\overline{h_q}-z$ and $D^2U_q=M(h_q')-I$ off the zeros of $P_q$.
+
+\begin{lemma}\label{lem:energy}
+Suppose that $h_q'$ is not constant. For $m\in\R$ let $\psi_m=\max(m-2,\min(m+2,\log|h_q'|))$. Then
+\[
+\int_{D(q,2r)}|\nabla\psi_m|^2\,dm_2\le C(N_q+\cL).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $b_1,\dots,b_n$ be the zeros and poles of $h_q'$, repeated according to multiplicity, and put $\epsilon_i=1$ if $b_i$ is a zero and $\epsilon_i=-1$ if it is a pole; so $n\le4N_q+100\cL$. Then $|\nabla\log|h_q'||=|\sum_i\epsilon_i(z-b_i)^{-1}|$, and since $\int_{D(q,3r)}|z-b|^{-1}dm_2(z)\le6\pi r$ for every $b\in\C$, $\int_{D(q,3r)}|\nabla\log|h_q'||\,dm_2\le6\pi rn$. Let $0\le\chi\le1$ be a cutoff function with $\chi=1$ on $D(q,2r)$, with support in $D(q,3r)$, and with $|\nabla\chi|\le2/r$. Almost everywhere $\nabla\psi_m$ is either $\nabla\log|h_q'|$ or $0$; moreover $|\psi_m-m|\le2$, and $\psi_m$ is constant near each $b_i$. Integrating by parts, we get
+\[
+\int\chi|\nabla\psi_m|^2=\int\chi\,\nabla\psi_m\cdot\nabla\log|h_q'|=-2\pi\sum_i\epsilon_i\,\chi(b_i)(\psi_m(b_i)-m)-\int(\psi_m-m)\,\nabla\chi\cdot\nabla\log|h_q'|\le4\pi n+\frac4r\,6\pi rn .\qedhere
+\]
+\end{proof}
+
+\subsection{Discs on which \texorpdfstring{$h'$}{h'} is almost constant}\label{sec:slow}
+Let $\kappa=\frac1{200}$. For $p\in D(q,r)\setminus\cZ_f$ let $\varrho_q(p)$ be the supremum of all $\varrho\in(0,r/16]$ such that
+\begin{equation}\label{eq:slow}
+f\text{ has no zero in }D(p,\varrho)\quad\text{and}\quad|h_q'(z)-h_q'(p)|\le\kappa(1+|h_q'(p)|)\ \text{ for }z\in D(p,\varrho).
+\end{equation}
+Then $\varrho_q(p)>0$, and \eqref{eq:slow} holds for $\varrho=\varrho_q(p)$. By \eqref{eq:rational}, for large $R$,
+\begin{equation}\label{eq:slow2}
+|h'(z)-h'(p)|\le2\kappa(1+|h'(p)|)=\tfrac1{100}(1+|h'(p)|)\qquad(z\in D(p,\varrho_q(p))).
+\end{equation}
+
+By Lemma~\ref{lem:strip} a bound for the sum of the radii of such discs gives a bound for the length of the curve. The next lemma counts the discs of a given size. It matters for the exact order that there is no logarithm in part~(b).
+
+\begin{lemma}\label{lem:count}
+Let $p_i\in D(q,r)\setminus\cZ_f$ be finitely or infinitely many points such that the discs $D(p_i,\varrho_i/16)$, $\varrho_i=\varrho_q(p_i)$, are disjoint. Let $0<t\le r/16$.
+\begin{itemize}
+\item[(a)] At most $C(\cL+\log\frac rt)(N_q+\cL)$ of the $\varrho_i$ lie in $(\frac t2,t]$.
+\item[(b)] At most $C(N_q+\cL)$ of the $i$ satisfy $\varrho_i\in(\frac t2,t]$, $\varrho_i<r/16$ and $\big|\log|h_q'(p_i)|\big|\le\frac12$.
 \end{itemize}
 \end{lemma}
 
 \begin{proof}
-(i) Choose $r_0\in(0,1]$ with $h\ne0$ on $\bar D(a,r_0)$ and put $K=\sup_{\bar D(a,r_0)}|h'/h-\bar z|$. For $\rho'\le\min(r_0,\frac1{4K})$ and $z\in\bar D(a,\rho')\setminus\{a\}$ we have $f(z)\ne0$ and $|e(z)|\le K\rho'\le\frac14$, so $\Cone(a,\rho')$ holds by \eqref{eq:quarter}. Hence $\Cone(a,2^{-j})$ holds for all large $j$.
+At most $C$ of the $\varrho_i$ are equal to $r/16$, because the discs are disjoint and lie in $D(q,2r)$. If $h_q'$ is constant, then $f$ has no zero in $D(q,16r)$ and $\varrho_i=r/16$ for all $i$. So let $h_q'$ be nonconstant and consider $p=p_i$ with $\varrho=\varrho_i\in(\frac t2,t]$ and $\varrho<r/16$, so that $D(p,8\varrho)\subset D(q,2r)$. Let $m_0$ be an integer with $2e^{1-m_0}\le\kappa$, and let $\eta_0>0$ be a small absolute constant. We claim the following.
 
-(ii) Along a gradient curve, whenever $Z\in\bar D(a,\rho)\setminus\{a\}$, \eqref{eq:cone} and \eqref{eq:flow} give
-\begin{equation}\label{eq:radial}
-\frac{d}{d\tau}|Z-a|=-\frac{\ip{\nabla U(Z)}{Z-a}}{|Z-a|}\le-\tfrac12|\nabla U(Z)|=-\tfrac12|\dot Z|<0 .
+\emph{If $h_q'$ has neither zeros nor poles in $D(p,8\varrho)$, then $\int_{D(p,8\varrho)}|\nabla\psi_m|^2\,dm_2\ge\eta_0$ for an integer $m$ with $-m_0\le m\le C(\cL+\log\frac rt)$, and with $m=0$ if $|\log|h_q'(p)||\le\frac12$.}
+
+In this case $u=\log|h_q'|$ is harmonic in $D(p,8\varrho)$, and $f$ has no zeros there, because the zeros of $f$ in $D(q,16r)$ are poles of $h_q'$. If $u(p)\ge-m_0$, let $m$ be an integer with $|u(p)-m|\le\frac12$, and $m=0$ if $|u(p)|\le\frac12$; otherwise let $m=-m_0$. Every zero of $P_q$ has distance at least $8\varrho\ge4t$ from $p$, so $|h_q'(p)|\le N_q/(4t)^2+R^3$, and $m\le C(\cL+\log\frac rt)$. Suppose that the integral is less than $\eta_0$. In polar coordinates at $p$, $|\nabla\psi_m|^2\ge s^{-2}|\partial_\theta\psi_m|^2$, so there is $s\in(4\varrho,8\varrho)$ with $\int_0^{2\pi}|\partial_\theta\psi_m(p+se^{i\theta})|^2d\theta\le\eta_0/\log2$. Hence the oscillation of $\psi_m$ on the circle $|z-p|=s$ is at most $\eta_1:=(2\pi\eta_0/\log2)^{1/2}\le\frac12$.
+
+Let first $u(p)\ge-m_0$. If $\psi_m$ took the value $m+2$ on the circle, then $u\ge m+\frac32$ on the circle and $u(p)\ge m+\frac32$, a contradiction. In the same way $\psi_m$ does not take the value $m-2$. So $u=\psi_m$ on the circle, and $|u-u(p)|\le\eta_1$ in $D(p,4\varrho)$ by the maximum principle. The branch of $\log(h_q'/h_q'(p))$ that vanishes at $p$ has a real part of modulus at most $\eta_1$ in $D(p,4\varrho)$, so by the Borel--Carath\'eodory inequality its modulus is at most $2\eta_1$ in $D(p,2\varrho)$, and $|h_q'-h_q'(p)|\le(e^{2\eta_1}-1)|h_q'(p)|\le\kappa|h_q'(p)|$ there if $\eta_0$ is small enough. Let now $u(p)<-m_0=m$. If $\psi_m\ge m+1$ at a point of the circle, then $u\ge\psi_m\ge m+\frac12$ on the circle and $u(p)\ge m+\frac12$, a contradiction. So $u<m+1$ on the circle, hence $|h_q'|\le e^{1-m_0}$ in $D(p,4\varrho)$, and $|h_q'-h_q'(p)|\le2e^{1-m_0}\le\kappa$ there. In both cases \eqref{eq:slow} holds with $\min(2\varrho,r/16)$ in place of $\varrho$, which contradicts the definition of $\varrho_q(p)=\varrho$. This proves the claim.
+
+As the discs $D(p_i,\varrho_i/16)$ are disjoint, the discs $D(p_i,8\varrho_i)$ with $\varrho_i\in(\frac t2,t]$ cover every point at most $C$ times. So at most $C(4N_q+100\cL)$ of them contain a zero or a pole of $h_q'$, and for every $m$, by Lemma~\ref{lem:energy}, at most $C(N_q+\cL)/\eta_0$ of them satisfy $\int_{D(p_i,8\varrho_i)}|\nabla\psi_m|^2dm_2\ge\eta_0$. With the claim this gives (a) and (b).
+\end{proof}
+
+Let $E\subset D(q,r)\setminus\cZ_f$. By Vitali's covering lemma \cite[Theorem~2.1]{Mat95}, applied to the closed discs $\bar D(p,\varrho_q(p)/16)$, $p\in E$, there are countably many points $p_i\in E$ such that, with $\varrho_i=\varrho_q(p_i)$,
+\begin{equation}\label{eq:vitali}
+\text{the discs }D(p_i,\varrho_i/16)\text{ are disjoint, and the discs }D(p_i,\varrho_i/3)\text{ cover }E .
 \end{equation}
-Let $\tau^*=\sup\{\tau\in[\tau_1,\tau_+):Z([\tau_1,\tau])\subset\bar D(a,\rho)\}$ and suppose that $\tau^*<\tau_+$. If $\tau^*>\tau_1$, then $Z([\tau_1,\tau^*])\subset\bar D(a,\rho)$, and by \eqref{eq:radial} $|Z(\tau^*)-a|<|Z(\tau_1)-a|\le\rho$, so $Z$ stays in the disc for a while after $\tau^*$. If $\tau^*=\tau_1$, then \eqref{eq:radial} at $\tau_1$ shows that $|Z-a|<\rho$ for a while after $\tau_1$. Both contradict the definition of $\tau^*$, so $Z$ stays in $\bar D(a,\rho)$, and by \eqref{eq:radial} its length after $\tau_1$ is $\int_{\tau_1}^{\tau_+}|\dot Z|\,d\tau\le2\int_{\tau_1}^{\tau_+}\big(-\frac{d}{d\tau}|Z-a|\big)d\tau\le2|Z(\tau_1)-a|$. Let $L=\lim_{\tau\uparrow\tau_+}|Z(\tau)-a|$. If $L>0$, then $Z$ stays in the compact annulus $\{L\le|w-a|\le\rho\}\subset\C\setminus\cZ_f$, on which $|\nabla U|\ge c>0$ by \eqref{eq:cone}. Then $\tau_+=\infty$ by \cite[Lemma~2.1(b)]{Iva}, while $|Z(\tau)-a|\le\rho-\frac c2(\tau-\tau_1)$ by \eqref{eq:radial}, which is absurd. So $L=0$, and $Z$ terminates at $a$.
-
-(iii) For $z=a+re^{i\theta}$ with $0<r\le\rho$, $\partial_rU(z)=\ip{\nabla U(z)}{e^{i\theta}}=\ip{\nabla U(z)}{z-a}/r>0$.
-
-(iv) If $z\in\bar D(a,\rho)$, then $\ell_z\le1$ by (ii). Otherwise, let $\tau_1$ be the first time at which $Z_z$ meets $\bar D(a,\rho)$; it exists because $Z_z(\tau)\to a$. The point $q=Z_z(\tau_1)$ satisfies $|q-a|=\rho$, so $U(q)\ge-\Dep(a)$. Since $U$ decreases along the curve, $0\le U(z)-U(q)\le U(z)+\Dep(a)$, and by Lemma~\ref{lem:cs} the length of $Z_z([0,\tau_1])$ is at most $\sqrt{\tau_1(U(z)-U(q))}\le\sqrt{\tau_z(U(z)+\Dep(a))}$. By (ii), the rest of the curve has length at most $1$.
-\end{proof}
-
-\emph{Comparison with \cite{NSV07} and \cite{CPPR10b}.} Combined with Theorem~B(a), Lemma~\ref{lem:terminal}(iv) is a probabilistic form of the length and area estimate \cite[Proposition~8.2]{NSV07}, which combines the area identity of \cite[\S8.1]{NSV07} with the Cauchy--Schwarz step of Lemma~\ref{lem:cs}. The same combination, of the exponential law of the travel time \cite[Lemma~4.2]{CPPR10b} with \cite[Lemma~4.1]{CPPR10b}, gives the upper bounds in \cite[\S4]{CPPR10b}. In \cite[\S8.2]{NSV07} the drop of $U$ along a curve is controlled by stopping the curve at the level $U=-R^\delta$, by excluding the event that $U>R^\delta$ somewhere in a large disc, and, for the part of the curve below that level, by the estimate \cite[Theorem~4.3]{NSV07} for curves of large diameter on which $U$ is very negative. Here the curve is stopped on the boundary of the cone disc of the sink, and the drop is controlled by $U(0)$ and $\Dep(a_0)$. The new ingredients are the depth estimates of this section and the independence in Theorem~B(b).
-
-\begin{lemma}\label{lem:depmeas}
-There are Borel phase-invariant functions $\hat\rho:H\to[0,\infty)$ and $\hat D:H\to\R$ such that $\hat\rho(g)=\rho_g(0)$ and $\hat D(g)=\Dep_g(0)$ for every $g\in H$ with $g(0)=0\ne g'(0)$. If $a$ is a simple zero of $f\in H$, then $\rho_f(a)=\hat\rho(T_af)$ and $\Dep_f(a)=\hat D(T_af)$.
-\end{lemma}
-
-\begin{proof}
-The space $H_0=\{g\in H:g(0)=0\}$ is closed, and $g\mapsto\psi_g=g/z$ is continuous from $H_0$ to $H$, by the maximum principle on discs centred at $0$. Let $g\in H_0$ with $\psi_g(0)=g'(0)\ne0$. With $a=0$ and $h=\psi=\psi_g$, \eqref{eq:e} reads $\nabla U_g(z)\bar z=1+e(z)$ with $e(z)=\overline{z\psi'(z)/\psi(z)}-|z|^2$, which extends continuously to $z=0$ with $e(0)=0$. Hence $\Cone(0,\rho)$ holds if and only if $\psi\ne0$ on $\bar D(0,\rho)$, $1+e\ne0$ on $\bar D(0,\rho)$, and $\Re(1+e)\ge\frac12|1+e|$ on $\bar D(0,\rho)$. The first two conditions define an open subset of $H_0$, on which $e$ is jointly continuous in $(z,g)$, and the third condition defines a relatively closed subset of it. So $\{g:\Cone(0,2^{-j})\}$ is Borel for every $j$, and so is $\hat\rho(g)=\max\{2^{-j}:j\ge1,\ \Cone(0,2^{-j})\}$ (put $\hat\rho=0$ if there is no such $j$, if $g\notin H_0$ or if $g'(0)=0$). Each map $g\mapsto\min_{|z|=2^{-j}}U_g(z)\in[-\infty,\infty)$ is continuous on the open set of $g$ without zeros on the circle $|z|=2^{-j}$ and equals $-\infty$ on its complement, so $\hat D(g)=-\sum_{j\ge1}\one\{\hat\rho(g)=2^{-j}\}\min_{|z|=2^{-j}}U_g(z)$, with $0\cdot(-\infty)=0$, is Borel. It is real valued, because $\Cone(0,2^{-j})$ excludes zeros of $g$ on the circle $|z|=2^{-j}$. Both functions depend only on $U_g$, hence are phase invariant. If $f(a)=0\ne f'(a)$, then $(T_af)(0)=0$, $(T_af)'(0)=f'(a)e^{-|a|^2/2}\ne0$ and $U_{T_af}=U_f(\cdot+a)$, so $\Cone_f(a,\rho)$ holds if and only if $\Cone_{T_af}(0,\rho)$ holds.
-\end{proof}
-
-\subsection{The Palm law of the zeros}
-
-\begin{lemma}\label{lem:kacrice}
-Let $f^{(0)}(z)=\sum_{k\ge1}\xi_kz^k/\sqrt{k!}$. For every Borel function $\varphi:H\to[0,\infty]$,
-\[
-\E\sum_{a\in\cZ_f\cap Q}\varphi(T_af)=\frac1\pi\,\E\big[|\xi_1|^2\varphi(f^{(0)})\big].
-\]
-\end{lemma}
-
-This is a Kac--Rice formula. For bounded continuous $\varphi$ it is an instance of the weighted Rice formula \cite[Theorem~6.4]{AW09}, which allows weights that depend on an auxiliary Gaussian field, here $Y^t=T_tf$; Step~4 below then extends it to Borel $\varphi$. We include a short self-contained proof for completeness and to fix the normalisation.
-
-\begin{proof}
-\emph{Step 1: $\varphi$ bounded and continuous, pathwise limit.} Almost surely all zeros of $f$ are simple and none lies on $\partial Q$, since $\E\#(\cZ_f\cap\partial Q)=0$. For $\eps>0$ let
-\[
-I_\eps(f)=\int_Q\frac1{\pi\eps^2}\,\one\{|f(w)|e^{-|w|^2/2}<\eps\}\,|f'(w)|^2e^{-|w|^2}\varphi(T_wf)\,dw .
-\]
-Around each of the finitely many zeros $a_i\in Q$ choose disjoint closed discs $D_i$ in the interior of $Q$ on which $f$ is injective. On the compact set $\bar Q\setminus\bigcup_i\operatorname{int}D_i$ the function $|f(w)|e^{-|w|^2/2}$ is bounded below by a positive constant, so the indicator vanishes there for small $\eps$. On $D_i$ the set $S_\eps=\{w\in D_i:|f(w)|<\eps e^{|w|^2/2}\}$ shrinks to $a_i$ as $\eps\to0$. By the change of variables $y=f(w)$, whose Jacobian is $|f'(w)|^2$,
-\[
-\int_{S_\eps}|f'(w)|^2e^{-|w|^2}\varphi(T_wf)\,dw=\int_{f(S_\eps)}e^{-|w(y)|^2}\varphi(T_{w(y)}f)\,dy ,
-\]
-where $w(y)=(f|_{D_i})^{-1}(y)$. Since $w\mapsto T_wf$ is continuous and $\varphi$ is continuous, the integrand tends to $e^{-|a_i|^2}\varphi(T_{a_i}f)$ uniformly on $f(S_\eps)$, and $m_2(f(S_\eps))=\pi\eps^2e^{|a_i|^2}(1+o(1))$ because $f(S_\eps)=\{y:|y|<\eps e^{|w(y)|^2/2}\}$ for small $\eps$. So the contribution of $D_i$ to $I_\eps$ tends to $\varphi(T_{a_i}f)$, and $I_\eps\to I:=\sum_{a\in\cZ_f\cap Q}\varphi(T_af)$ almost surely.
-
-\emph{Step 2: expectations.} For fixed $w$ put $g=T_wf$, which has the law of $f$. Then $|f(w)|e^{-|w|^2/2}=|g(0)|$ and $f'(w)e^{-|w|^2/2}=g'(0)+\bar wg(0)$. Writing $g=\xi_0+f^{(0)}$ in law, Tonelli's theorem gives
-\[
-\E I_\eps=\int_Q\frac1{\pi\eps^2}\,\E\big[\one\{|\xi_0|<\eps\}\,|\xi_1+\bar w\xi_0|^2\,\varphi(\xi_0+f^{(0)})\big]\,dw .
-\]
-Since $\xi_0$ is independent of $f^{(0)}$ with density $\pi^{-1}e^{-|u|^2}$, and $|\xi_1+\bar wu|^2\le2|\xi_1|^2+2|w|^2|u|^2$, dominated convergence gives $\E I_\eps\to\frac1\pi\E[|\xi_1|^2\varphi(f^{(0)})]$.
-
-\emph{Step 3: uniform integrability.} For $\varphi\equiv1$ write $J_\eps$ for $I_\eps$. By Steps 1 and 2, $J_\eps\to\#(\cZ_f\cap Q)$ almost surely and $\E J_\eps\to\frac1\pi=\E\#(\cZ_f\cap Q)$, so $J_\eps\to\#(\cZ_f\cap Q)$ in $L^1$ by Scheff\'e's lemma, and $\{J_{\eps_n}\}$ is uniformly integrable for every sequence $\eps_n\to0$. Since $0\le I_\eps\le\|\varphi\|_\infty J_\eps$ and $I_\eps\to I$ almost surely, $\E I_\eps\to\E I$. This proves the formula for bounded continuous $\varphi\ge0$.
-
-\emph{Step 4: Borel $\varphi$.} The maps $A\mapsto\E\sum_{a\in\cZ_f\cap Q}\one_A(T_af)$, which is a measure by \cite[Lemma~6.1(b)]{Iva}, and $A\mapsto\frac1\pi\E[|\xi_1|^2\one_A(f^{(0)})]$ are finite Borel measures on the metrisable space $H$ that agree on bounded continuous functions. Hence they are equal, and monotone convergence extends the formula to Borel $\varphi\ge0$.
-\end{proof}
-
-\begin{corollary}\label{cor:sink}
-For every Borel phase-invariant $\varphi:H\to[0,\infty]$,
-\[
-\E\varphi(T_{a_0}f)=\E\big[|\xi_1|^2\varphi(f^{(0)})\big].
-\]
-Thus $T_{a_0}f$ has the law of $f^{(0)}$ in which $\xi_1$ is replaced by a random variable whose squared modulus has density $ue^{-u}$ on $(0,\infty)$ and whose argument is uniform and independent of it. In particular, $|(T_{a_0}f)'(0)|^2=|f'(a_0)|^2e^{-|a_0|^2}$ has density $ue^{-u}$.
-\end{corollary}
-
-\begin{proof}
-The identity follows from Proposition~\ref{prop:palm} and Lemma~\ref{lem:kacrice}. Both laws in the second statement are invariant under $g\mapsto cg$, $|c|=1$: for $T_{a_0}f$ because $cf$ has the law of $f$, $a_0(cf)=a_0(f)$ and $T_{a_0}(cf)=cT_{a_0}f$, and for the size-biased model because its coefficients are independent and have rotation-invariant laws. Two phase-invariant Borel probability measures $\mu,\nu$ on $H$ that agree on phase-invariant Borel functions are equal: for Borel $A\subset H$, the function $\varphi_A(g)=\frac1{2\pi}\int_0^{2\pi}\one_A(e^{i\theta}g)\,d\theta$ is Borel by Tonelli's theorem and phase invariant, and $\mu(A)=\int\varphi_A\,d\mu=\int\varphi_A\,d\nu=\nu(A)$. For the last statement take $\varphi(h)=\one\{|h'(0)|^2\in A\}$ and note that $(T_{a_0}f)'(0)=f'(a_0)e^{-|a_0|^2/2}$.
-\end{proof}
-
-\subsection{The tail of the depth}
-
-\begin{lemma}\label{lem:deptail}
-For every $K\ge0$,
-\[
-\P\{\Dep(a_0)>K\}\le C_1e^{-2K},\qquad C_1=14620 .
-\]
-\end{lemma}
-
-\begin{proof}
-By Lemma~\ref{lem:depmeas}, $\Dep(a_0)=\hat D(T_{a_0}f)$ almost surely, with $\hat D$ Borel and phase invariant, so Corollary~\ref{cor:sink} gives $\P\{\Dep(a_0)>K\}=\E[|\xi_1|^2\one\{\Dep_g(0)>K\}]$ for $g=f^{(0)}$. Write $g(z)=z\psi(z)$ with $\psi(z)=\xi_1+\sum_{k\ge2}\xi_kz^{k-1}/\sqrt{k!}$, and put
-\[
-s=|\xi_1|,\qquad B=\sum_{k\ge2}|\xi_k|\,\frac{(k-1)2^{2-k}}{\sqrt{k!}}\ \ge\ \sup_{|z|\le1/2}|\psi'(z)| .
-\]
-Then $B$ is independent of $\xi_1$, and almost surely $s>0$ and $B<\infty$. Let $\rho_*=\min\big(\frac1{2\sqrt2},\frac s{16B}\big)$. For $0<|z|\le\rho_*$ we have $|\psi(z)|\ge s-|z|B\ge\frac s2$, so $g(z)\ne0$, and by \eqref{eq:e} with $a=0$ and $h=\psi$,
-\[
-|e(z)|\le|z|\frac{|\psi'(z)|}{|\psi(z)|}+|z|^2\le\frac{2\rho_*B}s+\rho_*^2\le\frac18+\frac18=\frac14 .
-\]
-By \eqref{eq:quarter}, $\Cone(0,\rho)$ holds for every $\rho\le\rho_*$. Some dyadic radius $2^{-j}$ with $j\ge1$ lies in $[\rho_*/2,\rho_*]$, so $\rho(0)\ge\rho_1:=\rho_*/2$. By Lemma~\ref{lem:terminal}(iii) and $U(z)=\log|z|+\log|\psi(z)|-\frac12|z|^2$,
-\[
-\min_{|z|=\rho(0)}U\ \ge\ \min_{|z|=\rho_1}U\ \ge\ \log\frac{\rho_1s}2-\frac{\rho_1^2}2\ \ge\ \log\frac{\rho_*s}4-\frac1{16},
-\]
-and therefore
-\[
-\Dep(0)\le\log\frac4{\rho_*s}+\frac1{16}=\log\max\Big(\frac{8\sqrt2}s,\frac{64B}{s^2}\Big)+\frac1{16}.
-\]
-If $\Dep(0)>K$, then $8\sqrt2/s>e^{K-1/16}$ or $64B/s^2>e^{K-1/16}$, that is,
-\[
-s^2<X:=\max\big(128e^{1/8}e^{-2K},\ 64e^{1/16}Be^{-K}\big).
-\]
-Since $|\xi_1|^2$ is exponential with mean $1$, $\E[|\xi_1|^2\one\{|\xi_1|^2<x\}]=\int_0^xue^{-u}\,du\le x^2/2$. As $X$ is a function of $B$, which is independent of $\xi_1$,
-\[
-\E\big[|\xi_1|^2\one\{\Dep(0)>K\}\big]\le\tfrac12\E X^2\le\tfrac12\big(128^2e^{1/4}e^{-4K}+64^2e^{1/8}e^{-2K}\,\E B^2\big).
-\]
-By Minkowski's inequality and $\E|\xi_k|^2=1$, $(\E B^2)^{1/2}\le\sum_{k\ge2}(k-1)2^{2-k}/\sqrt{k!}\le1.32905$, so $\E B^2\le1.7664$. For $K\ge0$ the bound is at most $\frac12(21037.5+8198.6)e^{-2K}\le14620e^{-2K}$.
-\end{proof}
-
-The order $e^{-2K}$ is attained: the sink is deep when a second zero lies at distance of order $e^{-K/2}$ from it.
-
-\begin{lemma}\label{lem:deplower}
-For every $K\ge9$,
-\[
-\P\{\Dep(a_0)>K\}\ge\frac{e^{-2K}}{600}.
-\]
-\end{lemma}
-
-\begin{proof}
-As in the proof of Lemma~\ref{lem:deptail}, $\P\{\Dep(a_0)>K\}=\E[|\xi_1|^2\one\{\Dep_g(0)>K\}]$ for $g=f^{(0)}$. Put $s=|\xi_1|$ and $T=\sum_{k\ge3}|\xi_k|/\sqrt{k!}$, and suppose that
-\[
-0<s\le\tfrac1{250},\qquad|\xi_2|\ge1,\qquad T\le10 .
-\]
-Let $r=2\sqrt2\,s/|\xi_2|$, so that $r\le2\sqrt2\,s<1$, and $p(z)=\xi_1z+\xi_2z^2/\sqrt2$. On the circle $|z|=r$ we have $|\xi_2|r^2/\sqrt2=2sr$, hence $|p(z)|\ge2sr-sr=sr$, while
-\[
-|g(z)-p(z)|\le Tr^3\le10r^3<sr ,
-\]
-because $10r^2\le80s^2<s$. By Rouch\'e's theorem, $g$ has as many zeros in $D(0,r)$ as $p$, namely two, since the zeros of $p$ are $0$ and $-\sqrt2\,\xi_1/\xi_2$, of modulus $r/2$. As $g'(0)=\xi_1\ne0$, the zero $0$ of $g$ is simple, so $g$ has a zero $a_1$ with $0<|a_1|<r$. The cone condition $\Cone(0,\rho)$ fails for $\rho\ge|a_1|$, so $\rho_g(0)<|a_1|<r$. For $|z|\le r$, using $|\xi_2|r^2=8s^2/|\xi_2|\le8s^2$ and $Tr^3\le10(2\sqrt2\,s)^3=160\sqrt2\,s^3\le s^2$, we get
-\[
-|g(z)|\le sr+\frac{|\xi_2|r^2}{\sqrt2}+Tr^3\le\big(2\sqrt2+4\sqrt2+1\big)s^2<10s^2 .
-\]
-So $U_g<\log(10s^2)$ on the circle $|z|=\rho_g(0)$, and $\Dep_g(0)>\log\frac1{10s^2}$.
-
-Let $K\ge9$ and $x=e^{-K}/10$. If $s^2<x$, then $s^2<e^{-9}/10<250^{-2}$, so $s\le\frac1{250}$, and $\Dep_g(0)>K$ whenever moreover $|\xi_2|\ge1$ and $T\le10$. The variables $\xi_1$, $\xi_2$ and $T$ are independent, $|\xi_1|^2$ is exponential with mean $1$, $\P\{|\xi_2|\ge1\}=e^{-1}$, and $\P\{T\le10\}\ge1-\E T/10$ with $\E T=\frac{\sqrt\pi}2\sum_{k\ge3}1/\sqrt{k!}\le0.676$. Since $\int_0^xue^{-u}\,du\ge e^{-x}x^2/2$ and $e^{-x}\ge0.9999$,
-\[
-\P\{\Dep(a_0)>K\}\ \ge\ \frac{e^{-x}x^2}2\,e^{-1}\,(1-0.0676)\ \ge\ \frac{e^{-2K}}{200}\cdot0.342\ \ge\ \frac{e^{-2K}}{600}. \qedhere
-\]
-\end{proof}
-
-On the event in the proof, the second zero $a_1$ lies within distance $r\le2\sqrt2\,s<e^{-K/2}$ of the sink. Together, Lemmas~\ref{lem:deptail} and~\ref{lem:deplower} give $\big|\log\P\{\Dep(a_0)>K\}+2K\big|\le\log14620$ for $K\ge9$.
-
-\section{Proof of Theorem A}\label{sec:proof}
-
-Let $D=\Dep(a_0)$ and work on the almost sure event $\{f\in\cP,\ 0\in\cB_f\}$. Lemma~\ref{lem:terminal}(iv) with $z=0$ and $a=a_0$ gives
-\begin{equation}\label{eq:basic}
-\ell_0\le\sqrt{\tau_0\,\big(U(0)+D\big)_+}+1 ,
+We call $(p_i)$ a \emph{Vitali family} of $E$. By \eqref{eq:slow2} and Lemma~\ref{lem:strip}(b), for every $\delta'>0$ and every arc $\Gamma'$ of a gradient curve with $E\subset\Gamma'$,
+\begin{equation}\label{eq:length}
+\len\{z\in E:\tfrac12\delta'<|\nabla U(z)|\le\delta'\}\ \le\ 32\sum_i\varrho_i .
 \end{equation}
-and $U(0)=\log|\xi_0|$ satisfies
-\begin{equation}\label{eq:U0}
-\P\{U(0)>M\}=\P\{|\xi_0|^2>e^{2M}\}=\exp(-e^{2M})\qquad(M\in\R).
-\end{equation}
-By \eqref{eq:cov} it suffices to consider $z=0$. We first prove a weaker bound by a union bound.
 
-\begin{proposition}\label{prop:warmup}
-For every $z\in\C$ and $R\ge1$, $\P\{\ell_z>R\}\le C'Re^{-2R}$ with $C'=e^2(C_1+2)\le1.1\cdot10^5$.
+\begin{lemma}\label{lem:crude}
+Let $\Gamma'$ be an arc of a gradient curve and $0<s\le r/16$. The set of all $z\in\Gamma'\cap D(q,r)$ with $|\nabla U(z)|\ge R^{-3}$ and $\varrho_q(z)\le s$ has length at most $Cs\,(\cL+\log\frac rs)^2(N_q+\cL)$.
+\end{lemma}
+
+\begin{proof}
+Let $(p_i)$ be a Vitali family of this set $E$. Since $f$ has no zeros in $D(p_i,\varrho_i)$, \eqref{eq:rational} gives $|\nabla U|\le|h_q|+|z|+1\le2N_q/\varrho_i+CR^3$ in $D(p_i,\varrho_i/3)$. So $E\cap D(p_i,\varrho_i/3)$ is covered by at most $C(\cL+\log\frac r{\varrho_i})$ of the sets $\{\frac12\delta'<|\nabla U|\le\delta'\}$, $\delta'=2^kR^{-3}$, $k\ge0$, and by Lemma~\ref{lem:strip}(b) its length is at most $C(\cL+\log\frac r{\varrho_i})\varrho_i$. By Lemma~\ref{lem:count}(a) the sum over the $i$ with $\varrho_i\in(2^{-k-1}s,2^{-k}s]$ is at most $C2^{-k}s(\cL+\log\frac rs+k)^2(N_q+\cL)$. Sum over $k\ge0$.
+\end{proof}
+
+\subsection{Area and zeros near an arc}\label{sec:mu}
+For $\lambda\in\Z[i]$ let $\Box_\lambda=\lambda+[-\frac12,\frac12)^2$. For $E\subset\C$ put
+\begin{equation}\label{eq:star}
+\mu(E)=m_2(E)+\nu(E),\qquad E^*=\bigcup\{\Box_\lambda:\lambda\in\Z[i],\ \dist(\lambda,E)<32r\}.
+\end{equation}
+So $\mu(E^*)$ is the area plus the number of zeros of $f$ in a neighbourhood of $E$ of width about $32\sqrt{\log R}$. Fix a set $\sQ\subset\Z[i]$ such that the discs $D(q,r)$, $q\in\sQ$, cover $\bar D(0,R)$, each of them meets $\bar D(0,R)$, and every point lies in at most $C$ of the discs $D(q,16r)$; for example, take all points $q$ of $\lfloor r/2\rfloor\,\Z[i]$ such that $D(q,r)$ meets $\bar D(0,R)$. Then $|q|\le R+r$ for $q\in\sQ$. If $D(q,r)$ meets an arc $\Gamma'$, then $D(q,16r)\subset(\Gamma')^*$, because every point of $D(q,16r)$ lies in a cell $\Box_\lambda$ with $\dist(\lambda,\Gamma')<1+17r<32r$. Hence
+\begin{equation}\label{eq:sumq}
+\sum_{q\in\sQ:\,D(q,r)\cap\Gamma'\ne\varnothing}(N_q+\cL)\ \le\sum_{q\in\sQ:\,D(q,r)\cap\Gamma'\ne\varnothing}\mu(D(q,16r))\ \le\ C\mu((\Gamma')^*).
+\end{equation}
+
+The part of $\Gamma_j$ on which $|\nabla U|<R^{-3}$ has length at most $R^{-3}\tau_0\le1$. So Lemma~\ref{lem:crude} with $s=r/16$, summed over $q$, and \eqref{eq:sumq} give $\ell_j-1\le C\cL^{5/2}\mu(\Gamma_j^*)$. By \eqref{eq:lj} and $j\le3\cL$ we get
+\begin{equation}\label{eq:crude}
+\mu(\Gamma_j^*)\ \ge\ R\,\cL^{-5}.
+\end{equation}
+
+\subsection{Typical points of the arc}\label{sec:typical}
+From here to the end of Section~\ref{sec:packing} we assume that $2^j\le\cL^{10}$; so $1+j\le C\log\cL$. We prove a stronger form of \eqref{eq:crude} in this case.
+
+Let $\gamma:[0,\ell_j]\to\C$ be the parametrisation of the closure of $\Gamma_j$ by arclength. The drop of $U$ along $\gamma$ is at most $K_j$ and the travel time is at most $T$, that is, $\int_0^{\ell_j}|\nabla U(\gamma)|\,ds\le K_j$ and $\int_0^{\ell_j}|\nabla U(\gamma)|^{-1}ds\le T$. Let
+\begin{equation}\label{eq:delta}
+\delta=\frac{192K_j}{\ell_j},\qquad a=\frac{\ell_j}{192T},
+\end{equation}
+and let $\cS$ be the set of all $s\in(0,\ell_j)$ such that for every $l>0$
+\begin{equation}\label{eq:maximal}
+\int_{[s-l,s+l]\cap[0,\ell_j]}|\nabla U(\gamma)|\,d\sigma\le2\delta l,\qquad\int_{[s-l,s+l]\cap[0,\ell_j]}|\nabla U(\gamma)|^{-1}d\sigma\le\frac{2l}a .
+\end{equation}
+By the weak type $(1,1)$ inequality for the centred Hardy--Littlewood maximal function on $\R$, which holds with the constant $3$ by Vitali's covering lemma, the complement of $\cS$ in $[0,\ell_j]$ has measure at most $3K_j/\delta+3Ta=\ell_j/32$. Moreover $a\le|\nabla U(\gamma(s))|\le\delta$ for $s\in\cS$. By \eqref{eq:K}, \eqref{eq:lj} and $2^j\le\cL^{10}$,
+\begin{equation}\label{eq:sizes}
+R^{-1}\le a\le\delta\le R^{-2/5},\qquad\delta/a=192^2K_jT/\ell_j^2\le C2^j(1+j)^4 ,
+\end{equation}
+so the interval $[a/8,8\delta]$ is covered by at most $C(1+j)$ of the intervals $(\frac12\delta',\delta']$, $\delta'=2^{3-k}\delta$, $k\ge0$.
+
+Consider the $s\in\cS$ such that $\varrho_q(\gamma(s))\le\delta^{1/2}$ for some $q\in\sQ$ with $\gamma(s)\in D(q,r)$. By Lemma~\ref{lem:crude}, \eqref{eq:sizes} and \eqref{eq:sumq} the set of these $s$ has measure at most $C\delta^{1/2}\cL^2\mu(\Gamma_j^*)\le R^{-1/6}\mu(\Gamma_j^*)$. We suppose for the moment that
+\begin{equation}\label{eq:notmany}
+\mu(\Gamma_j^*)\le R^{1/10}\ell_j .
+\end{equation}
+Then this measure is at most $\ell_j/100$. Let $\cS'$ be the set of the other points $s\in\cS$. So $|\cS'|\ge\frac12\ell_j$, and
+\begin{equation}\label{eq:rho-large}
+\varrho_q(\gamma(s))>\delta^{1/2}\qquad\text{for all }s\in\cS'\text{ and all }q\in\sQ\text{ with }\gamma(s)\in D(q,r).
+\end{equation}
+
+\begin{lemma}\label{lem:one}
+If $s\in\cS'$ and $p=\gamma(s)$, then $\frac9{11}<|h'(p)|<\frac{11}9$.
+\end{lemma}
+
+\begin{proof}
+Let $A=1+|h'(p)|$, and suppose that $\big||h'(p)|-1\big|\ge A/10$. Then both eigenvalues of $D^2U(p)$ have modulus at least $A/10$, and $\|D^2U(z)-D^2U(p)\|\le A/100$ for $z\in D(p,\delta^{1/2})$ by \eqref{eq:slow2} and \eqref{eq:rho-large}. So $|\nabla U(z)-\nabla U(z')|\ge\frac A{12}|z-z'|$ for $z,z'\in D(p,\delta^{1/2})$. Let $l=3\cdot10^4\delta$, which is less than $\delta^{1/2}$ and $\ell_j/2$, and let $\gamma'$ be an arc of $\gamma$ of length $l$ that starts or ends at $p$. For $\delta'>0$ let $W'$ be the set of all $z\in\bar D(p,l)$ with $|\nabla U(z)|\le\delta'$. It has diameter at most $24\delta'/A$, and on the segments between its points $|\nabla U|\le\delta'+1.01A\cdot24\delta'/A\le26\delta'$. So $U(W')$ lies in an interval of length $624\delta'^2/A$, and by \eqref{eq:levels} the part of $\gamma'$ with $\frac12\delta'<|\nabla U|\le\delta'$ has length at most $1248\delta'$. Summing over $\delta'=2^{3-k}\delta$, $k\ge0$, we see that the part of $\gamma'$ with $|\nabla U|\le8\delta$ has length at most $2\cdot10^4\delta$. By \eqref{eq:maximal} the part with $|\nabla U|>8\delta$ has length at most $l/4$. So $l\le\frac l4+2\cdot10^4\delta$, a contradiction. Hence $\big||h'(p)|-1\big|<\frac1{10}(1+|h'(p)|)$, which is the assertion.
+\end{proof}
+
+For $q\in\sQ$ let $E_q=\{\gamma(s):s\in\cS'\}\cap D(q,r)$, let $(p_i)$ be a Vitali family of $E_q$, and let $\varrho_i=\varrho_q(p_i)$. By \eqref{eq:length} and \eqref{eq:sizes},
+\begin{equation}\label{eq:Eq}
+|\{s\in\cS':\gamma(s)\in D(q,r)\}|\le C(1+j)\sum_i\varrho_i .
+\end{equation}
+We split this sum. Let
+\begin{equation}\label{eq:omega}
+\omega=\tfrac1{100}\cL^{1/2},\qquad\varrho_*=\frac{C_1(1+j)}\omega,
+\end{equation}
+where $C_1\ge1$ is an absolute constant that will be chosen in the proof of Lemma~\ref{lem:smooth}. Then $\varrho_*<r/16$ for large $R$. By Lemma~\ref{lem:one} and \eqref{eq:rational}, $\big|\log|h_q'(p_i)|\big|\le\frac12$ for all $i$. So Lemma~\ref{lem:count}(b), applied with $t=2^{-k}\varrho_*$, $k\ge0$, gives
+\begin{equation}\label{eq:rough}
+\sum_{i:\,\varrho_i\le\varrho_*}\varrho_i\ \le\ C\varrho_*(N_q+\cL)\ \le\ C(1+j)\,\cL^{-1/2}(N_q+\cL).
+\end{equation}
+
+\subsection{Local maxima and Fatou's theorem}\label{sec:fatou}
+It remains to bound the sum over the large discs. Here the arc creates local maxima of a perturbed potential, and their number is bounded by the following lemma.
+
+\begin{lemma}[Fatou; Khavinson and Neumann {\cite[Proposition~1]{KN06}}]\label{lem:fatou}
+Let $S$ be a rational function of degree $d\ge2$. Then at most $2d-2$ points $z\in\C$ satisfy $S(z)=\bar z$ and $|S'(z)|<1$.
+\end{lemma}
+
+\begin{proof}
+Let $\sigma(z)=\overline{S(z)}$, a map of the Riemann sphere into itself. Then $Q=\sigma\circ\sigma$ is a rational function of degree $d^2\ge2$. If $z$ is as in the lemma, then $\sigma(z)=z$, $Q(z)=z$ and $Q'(z)=|S'(z)|^2<1$. So $z$ is an attracting fixed point of $Q$. Let $\cB(z)$ be its immediate basin, that is, the component that contains $z$ of the open set of all points whose iterates under $Q$ converge to $z$. By a theorem of Fatou \cite[Theorem~8.6]{Mil06}, \cite[Theorem~III.2.2]{CG93}, $\cB(z)$ contains a critical point $w$ of $Q$. Since $\sigma$ commutes with $Q$ and fixes $z$, $\sigma(\cB(z))\subset\cB(z)$. By the chain rule $w$ or $\sigma(w)$ is a critical point of $S$. So $\cB(z)$ contains a critical point of $S$. The immediate basins of different attracting fixed points are disjoint, and $S$ has at most $2d-2$ critical points on the sphere.
+\end{proof}
+
+\begin{lemma}\label{lem:smooth}
+If the absolute constant $C_1$ in \eqref{eq:omega} is large enough, then
+\[
+\sum_{i:\,\varrho_i>\varrho_*}\varrho_i\ \le\ C(1+j)\,\cL^{-1/2}(N_q+\cL).
+\]
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: coordinates.} Let $p=p_i=\gamma(s)$, $s\in\cS'$, with $\varrho=\varrho_i>\varrho_*$, and put $b=\varrho/32$. Let $(x,y)$ be orthonormal coordinates with origin $p$ in which $D^2U_q(p)$ is diagonal and $(0,1)$ is an eigenvector for the eigenvalue $-1-|h_q'(p)|$. By Lemma~\ref{lem:one}, \eqref{eq:rational} and \eqref{eq:slow},
+\begin{equation}\label{eq:model-hess}
+-2.3\le\partial_{yy}U_q\le-1.75,\qquad|\partial_{xy}U_q|\le0.03,\qquad\|D^2U_q\|\le2.3\qquad\text{in }D(p,\varrho).
+\end{equation}
+The square $X\times Y$ with $X=Y=[-b,b]$ lies in $D(p,\varrho/16)$. We have $|\nabla U_q(p)|\le2\delta$, and $\delta\le R^{-2/5}$ is much smaller than $b\ge\frac1{32}\cL^{-1/2}$. So for $x\in X$ the function $\partial_yU_q(x,\cdot)$ is decreasing on $Y$, it is at least $b$ at $-b$ and at most $-b$ at $b$. Let $g(x)$ be its zero and $\bar u(x)=U_q(x,g(x))=\max_{y\in Y}U_q(x,y)$. Then $|g'|\le0.02$ and
+\begin{equation}\label{eq:ridge}
+U_q(x,y)\le\bar u(x)-0.87\,(y-g(x))^2\qquad(x\in X,\ y\in Y).
+\end{equation}
+
+\emph{Step 2: the arc.} Let $\gamma_p$ be an arc of $\gamma$ of length $b$ that starts or ends at $p$; it exists because $b<\ell_j/2$, and it lies in $X\times Y$. By \eqref{eq:maximal} and \eqref{eq:rational}, $|U_q-U_q(p)|\le2\delta b+2R^{-50}\le\delta\varrho$ on $\gamma_p$. Let $I\subset X$ be the projection of $\gamma_p$ to the $x$-axis, an interval. Then
+\begin{equation}\label{eq:below}
+\bar u(x)\ge U_q(p)-\delta\varrho\qquad(x\in I).
+\end{equation}
+By \eqref{eq:maximal} the parts of $\gamma_p$ on which $|\nabla U|>8\delta$ and on which $|\nabla U|<a/8$ have length at most $b/4$ each. By \eqref{eq:model-hess} and \eqref{eq:rational}, \eqref{eq:strip} holds in $D(p,\varrho)$ with $A=2$, and Lemma~\ref{lem:strip}(a), applied to $C(1+j)$ values $\delta'\le8\delta$, shows that the rest of $\gamma_p$ has length at most $C(1+j)(|I|+\delta)$. So $\frac b2\le C(1+j)(|I|+\delta)$, and, as $(1+j)\delta$ is much smaller than $b$,
+\begin{equation}\label{eq:I}
+|I|\ge\frac{c_1\varrho}{1+j}
+\end{equation}
+with an absolute constant $c_1>0$. Let $M=C_2(1+j)$, where the absolute constant $C_2$ will be chosen below. We call $x\in I$ \emph{fine} if $\gamma_p$ contains a point $z_x$ with first coordinate $x$ and $|\nabla U(z_x)|\le M\delta$. The set of the other points of $I$ is contained in the projection of $\{z\in\gamma_p:|\nabla U(z)|>M\delta\}$, so by \eqref{eq:maximal} its measure is at most $2b/M=\varrho/(16M)$. If $x$ is fine, then $|\partial_yU_q(z_x)|\le2M\delta$, and \eqref{eq:model-hess} gives $\bar u(x)\le U_q(z_x)+(2M\delta)^2/3.5$. Hence
+\begin{equation}\label{eq:above}
+\bar u(x)\le U_q(p)+\delta\varrho+2M^2\delta^2\qquad(x\in I\text{ fine}).
+\end{equation}
+
+\emph{Step 3: the perturbation.} For $\theta\in\{0,\frac\pi2\}$ let $V_\theta$ be the Taylor polynomial at $q$ of degree $m_1$ of the function $\cos(\omega e^{-i\theta}(z-q))$, where $m_1$ is an even integer in $[200\cL,201\cL]$. In $D(q,2r)$ this function is at most $e^{2\omega r}=R^{1/50}$ in modulus. Its Taylor coefficient of order $k$ is at most $\omega^k/k!$, and $(2\omega r)^k/k!\le(e\cL/50k)^k\le e^{-8k}$ for $k\ge200\cL$; so $V_\theta$, $V_\theta'$ and $V_\theta''$ differ from this function and its derivatives by at most $R^{-100}$ in $D(q,2r)$, and $|V_\theta'|+|V_\theta''|\le R^{1/40}$ there. Let
+\[
+\eps=\delta^{1/2},\qquad U_\theta=U_q+\eps\Re V_\theta+\Re(\bar\beta(z-q)),\qquad h_\theta=h_q+\eps V_\theta'+\bar\beta,
+\]
+with $\beta\in\C$, $|\beta|\le R^{-100}$. Then $\nabla U_\theta=\overline{h_\theta}-z$. By Sard's theorem, applied to $\nabla(U_q+\eps\Re V_\theta)$, we can choose $\beta$ such that for both values of $\theta$ all critical points of $U_\theta$ are nondegenerate. The functions $U_\theta$ do not depend on $i$, and the estimates in Step~4 hold for all $i$ with $\varrho_i>\varrho_*$. The finite poles of the rational function $h_\theta$ are simple and lie at the zeros of $P_q$, and its polynomial part has degree $m_1-1>\deg G_q$, because $m_1$ is even. So
+\begin{equation}\label{eq:degree}
+2\le\deg h_\theta\le N_q+201\cL .
+\end{equation}
+
+\emph{Step 4: local maxima.} Let $p$, $\varrho$, $b$ and the coordinates be as in Step~1, and choose $\theta\in\{0,\frac\pi2\}$ such that the angle between the $x$-axis and the direction $e^{i\theta}$ has a cosine of modulus at least $1/\sqrt2$. We show that
+\begin{equation}\label{eq:manymax}
+U_\theta\text{ has at least }\tfrac1{50}\omega|I|\ \ge\ \frac{c\,\omega\varrho}{1+j}\ \text{ local maxima in }D(p,\varrho/16).
+\end{equation}
+At the point $z=(x,g(x))$ put $x'=\Re(e^{-i\theta}(z-q))$ and $y'=\Im(e^{-i\theta}(z-q))$. Since $|g'|\le0.02$, $0.68\le|dx'/dx|\le1.01$. We have $\Re\cos(\omega e^{-i\theta}(z-q))=\cos(\omega x')\cosh(\omega y')$. Call a maximal interval of points $x\in I$ with $\cos(\omega x')\le-\frac12$ a \emph{trough}. A trough that does not contain an end point of $I$ has length at least $2/\omega$, and between two neighbouring troughs there is a point with $\cos(\omega x')=1$. There are at least $\frac1{10}\omega|I|-4$ troughs that do not contain an end point of $I$. At most $\frac{\varrho}{16M}\cdot\frac\omega2$ of them contain no fine point, and by \eqref{eq:I} this number is at most $\omega|I|/(32c_1C_2)$. By \eqref{eq:I} and $\varrho>\varrho_*$ also $\omega|I|\ge c_1C_1$. So we can choose first $C_2$ and then $C_1$ such that there are at least $\frac1{50}\omega|I|$ disjoint pairs of neighbouring troughs that contain fine points.
+
+Let $x_1<x_2$ be fine points in the two troughs of such a pair, and let $x_0\in(x_1,x_2)$ be a point with $\cos(\omega x')=1$. For $x\in\{x_1,x_2\}$ and all $y\in Y$, by \eqref{eq:ridge}, \eqref{eq:above} and since $-0.87t^2+Bt\le B^2$ for real $t$ and $B$,
+\[
+U_\theta(x,y)\le\bar u(x)-0.87(y-g(x))^2-\frac\eps2+\eps R^{1/40}|y-g(x)|+R^{-90}\le U_q(p)+\delta\varrho+2M^2\delta^2-\frac\eps2+\eps^2R^{1/20}+R^{-90},
+\]
+while $U_\theta(x_0,g(x_0))\ge U_q(p)-\delta\varrho+\eps-R^{-90}$ by \eqref{eq:below}. Since $\eps^2=\delta$ and $R^{-1}\le\delta\le R^{-2/5}$, the terms $\delta\varrho$, $M^2\delta^2$, $\eps^2R^{1/20}$ and $R^{-90}$ are all smaller than $\eps/10$, so $U_\theta$ is smaller on the sides $x=x_1$ and $x=x_2$ of the rectangle $[x_1,x_2]\times Y$ than at $(x_0,g(x_0))$. On the sides $y=\pm b$ the derivative $\partial_yU_\theta$ has the sign of $\mp1$, because $|\partial_yU_q|\ge b$ and $\eps R^{1/40}+R^{-100}<b$. So the maximum of $U_\theta$ over the rectangle, in which $f$ has no zeros, is attained at an interior point. This is a local maximum of $U_\theta$ in $D(p,\varrho/16)$. Disjoint pairs of troughs give different local maxima, and \eqref{eq:manymax} follows with \eqref{eq:I}.
+
+\emph{Step 5: conclusion.} At a local maximum $z$ of $U_\theta$ we have $h_\theta(z)=\bar z$, and the Hessian $M(h_\theta'(z))-I$ is negative semidefinite and nondegenerate, so $-1+|h_\theta'(z)|<0$. By Lemma~\ref{lem:fatou} and \eqref{eq:degree}, $U_\theta$ has at most $2(N_q+201\cL)$ local maxima in $\C$. The discs $D(p_i,\varrho_i/16)$ are disjoint. So the sum of the lower bounds in \eqref{eq:manymax} over all $i$ with $\varrho_i>\varrho_*$ for which we have chosen the same $\theta$ is at most $2N_q+402\cL$. Adding the two values of $\theta$, we get the lemma.
+\end{proof}
+
+\subsection{The packing inequality}\label{sec:packing}
+
+\begin{proposition}\label{prop:packing}
+Suppose that $\cA$ occurs, $\ell_0>R$, and $j$ satisfies \eqref{eq:lj} and $2^j\le\cL^{10}$. Then
+\[
+\mu(\Gamma_j^*)\ \ge\ \frac{c\,\sqrt{\log R}}{(1+j)^2}\,\len(\Gamma_j).
+\]
 \end{proposition}
 
 \begin{proof}
-Let $S\ge2$, $K_1=\log S$, and let $x>0$ solve $x^2+xK_1=S^2$. Then $2x=\sqrt{K_1^2+4S^2}-K_1\ge2S-K_1$, that is, $x\ge S-\frac12\log S$. If $\ell_0>S+1$, then by \eqref{eq:basic} $U(0)+D>0$ and $\tau_0(U(0)+D)>S^2=x(x+K_1)$, so that $\tau_0>x$, or $U(0)>K_1$, or $D>x$. By Theorem~B(a), $\P\{\tau_0>x\}=e^{-2x}\le Se^{-2S}$; by \eqref{eq:U0}, $\P\{U(0)>K_1\}=e^{-S^2}\le Se^{-2S}$; and by Lemma~\ref{lem:deptail}, $\P\{D>x\}\le C_1e^{-2x}\le C_1Se^{-2S}$. Hence $\P\{\ell_0>S+1\}\le(C_1+2)Se^{-2S}$ for $S\ge2$. With $S=R-1$ this gives $\P\{\ell_0>R\}\le C'Re^{-2R}$ for $R\ge3$, and for $1\le R<3$ the right-hand side exceeds $3C'e^{-6}>1$.
+If \eqref{eq:notmany} is false, this is clear for large $R$. If \eqref{eq:notmany} is true, then \eqref{eq:Eq}, \eqref{eq:rough} and Lemma~\ref{lem:smooth} give $|\{s\in\cS':\gamma(s)\in D(q,r)\}|\le C(1+j)^2\cL^{-1/2}(N_q+\cL)$ for all $q\in\sQ$. The discs $D(q,r)$ cover $\gamma$. We sum over all $q\in\sQ$ for which $D(q,r)$ meets $\Gamma_j$ and use \eqref{eq:sumq}: $\frac12\ell_j\le|\cS'|\le C(1+j)^2\cL^{-1/2}\mu(\Gamma_j^*)$.
 \end{proof}
 
-\begin{proof}[Proof of Theorem~A]
-Let $R\ge3$, $r=R-1$ and $M=\log R$. If $\ell_0>R$, then by \eqref{eq:basic} $U(0)+D>0$ and $\tau_0(U(0)+D)>r^2$. If moreover $U(0)\le M$, then $M+D>0$ and $\tau_0(M+D)>r^2$. Hence, up to a null set,
-\begin{equation}\label{eq:incl}
-\{\ell_0>R\}\subset\{U(0)>M\}\cup\{M+D>0,\ \tau_0(M+D)>r^2\}.
-\end{equation}
-Let $h(K)=\exp(-2r^2/(M+K))$ for $K>-M$ and $h(K)=0$ for $K\le-M$. By Lemma~\ref{lem:depmeas}, $D=\hat D(T_{a_0}f)$ almost surely, with $\hat D$ Borel, phase invariant and real valued. Hence $D$ is measurable with respect to the $\sigma$-algebra in Theorem~B(b), and by Theorem~B the variable $\tau_0$ is exponential with mean $\frac12$ and independent of $D$. Therefore
+The proposition uses no information on the position of the zeros. The factor $\sqrt{\log R}$ cannot be replaced by $\psi(R)\sqrt{\log R}$ with $\psi(R)\to\infty$: we may assume that $\psi(R)\le\log R$, and with such an inequality for $K=(R/(\psi(R)\sqrt{\log R}))^{1/2}$ in \eqref{eq:K}, the proof in Section~\ref{sec:end} would give an upper bound for $\P\{\ell_0>R\}$ that contradicts Theorem~\ref{thm:lower}.
+
+\subsection{The cost of depth}\label{sec:cost-depth}
+The following lemma controls Taylor coefficients at several centres.
+
+\begin{lemma}\label{lem:gauss}
+Let $x_1,\dots,x_n\in\C$, let $k_1,\dots,k_n\ge1$ be integers with $|x_i-x_{i'}|\ge12(\sqrt{k_i}+\sqrt{k_{i'}})$ for $i\ne i'$, and let $\epsilon_i>0$. Then
 \[
-\P\{M+D>0,\ \tau_0(M+D)>r^2\}=\E\big[\one\{M+D>0\}\,e^{-2r^2/(M+D)}\big]=\E h(D).
+\P\big\{|\xi_l(x_i)|\le\epsilon_i\ \text{ for }0\le l<k_i,\ 1\le i\le n\big\}\le\prod_{i=1}^n(2\epsilon_i^2)^{k_i}.
 \]
-The function $h$ is nondecreasing, continuous on $\R$ and continuously differentiable on $(-M,\infty)$, with $h(K)=\int_{-M}^K h'(u)\,du$ for $K>-M$. By Tonelli's theorem,
+\end{lemma}
+
+\begin{proof}
+The $\xi_l(x_i)$ with $l<k_i$ are $m=\sum_ik_i$ jointly Gaussian variables. For $i\ne i'$ and $d=x_i-x_{i'}$, since $\E f(u)\overline{f(v)}=e^{u\bar v}$,
 \[
-\E h(D)=\int_{-M}^\infty h'(K)\,\P\{D>K\}\,dK\le h(0)+C_1\int_0^\infty h'(K)e^{-2K}\,dK ,
+\big|\E\,T_{x_i}f(\zeta)\,\overline{T_{x_{i'}}f(\zeta')}\big|=e^{-|d|^2/2}\big|\exp(\zeta\bar\zeta'-\zeta\bar d+\bar\zeta'd)\big| .
 \]
-where we used $\P\{D>K\}\le1$ on $(-M,0)$ and Lemma~\ref{lem:deptail} on $(0,\infty)$. With $u=M+K$, and since $\frac{2r^2}u+2u\ge4r$ for $u>0$,
-\[
-\int_0^\infty h'(K)e^{-2K}\,dK=e^{2M}\int_M^\infty\frac{2r^2}{u^2}\exp\Big(-\frac{2r^2}u-2u\Big)\,du\le e^{2M}e^{-4r}\int_M^\infty\frac{2r^2}{u^2}\,du=e^{2M}e^{-4r}\frac{2r^2}M .
-\]
-Together with \eqref{eq:incl}, \eqref{eq:U0} and $h(0)=e^{-2r^2/M}$, this gives, for $R\ge3$,
-\begin{equation}\label{eq:final}
-\P\{\ell_0>R\}\le e^{-R^2}+\exp\Big(-\frac{2(R-1)^2}{\log R}\Big)+\frac{2e^4C_1}{\log R}\,R^2(R-1)^2e^{-4R}.
-\end{equation}
-For $R\ge3$ the last term is at most $\frac{2e^4C_1}{\log3}R^4e^{-4R}\le1.4532\cdot10^6\,R^4e^{-4R}$, and the sum of the first two terms is at most $1.64\,R^4e^{-4R}$. Indeed, the function $(e^{-R^2}+e^{-2(R-1)^2/\log R})e^{4R}R^{-4}$ has value $1.6301$ at $R=3$ (\texttt{code/check\_constants.py}) and is decreasing on $[3,\infty)$: the derivative of $-R^2+4R-4\log R$ is $-2R+4-4/R<0$, and the derivative of $-2(R-1)^2/\log R+4R-4\log R$ is negative because it equals
-\[
--\frac{2(R-1)}{R\log R}\Big(2R-\frac{R-1}{\log R}-2\log R\Big)\quad\text{and}\quad 2R-\frac{R-1}{\log R}\ge R+1>2\log R .
-\] So $\P\{\ell_0>R\}\le1.5\cdot10^6R^4e^{-4R}$ for $R\ge3$. Since $R^4e^{-4R}$ decreases on $[1,\infty)$, for $1\le R<3$ the bound exceeds $1.5\cdot10^6\cdot81e^{-12}>746$, and there is nothing to prove. Finally, $\P\{\ell_z>R\}=\P\{\ell_0>R\}$ by \eqref{eq:cov}.
+By Cauchy's inequalities on $|\zeta|=\sqrt{k_i}$, $|\zeta'|=\sqrt{k_{i'}}$, and because $\sqrt{l!}\,k^{-l/2}\le1$ for $l\le k$, the covariance of $\xi_l(x_i)$ and $\xi_{l'}(x_{i'})$, $l<k_i$, $l'<k_{i'}$, is at most $\exp\big(\sqrt{k_ik_{i'}}+(\sqrt{k_i}+\sqrt{k_{i'}})|d|-\frac12|d|^2\big)\le e^{-|d|^2/4}$ in modulus. If $|y-x_{i'}|\le6\sqrt{k_{i'}}$, then $|y-x_i|\le\frac32|d|$. Hence $k_{i'}e^{-|d|^2/4}\le\frac1{36\pi}\int_{D(x_{i'},6\sqrt{k_{i'}})}e^{-|y-x_i|^2/9}dm_2(y)$. For fixed $i$ these discs, $i'\ne i$, are disjoint, so the off-diagonal entries in a row of the covariance matrix have sum at most $\frac1{36\pi}\int_\C e^{-|y|^2/9}dm_2(y)=\frac14$. The diagonal entries are $1$. By Gershgorin's theorem the determinant is at least $(3/4)^m$, so the density of the vector is at most $(4/3)^m\pi^{-m}$, and the probability is at most $(4/3)^m\prod_i\epsilon_i^{2k_i}$.
 \end{proof}
 
-\begin{remark}[The exponent $4$ is the limit of this route]\label{rem:limit}
-The inclusion \eqref{eq:incl} uses only $\tau_0$, $U(0)$ and $D$. A long travel time $\tau_0>x$ costs $e^{-2x}$, a deep sink $D>K$ costs between $e^{-2K}/600$ and $C_1e^{-2K}$ (Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}), the two events are independent by Theorem~B(b), and the second event in \eqref{eq:incl} essentially requires $xK\ge R^2$; the cheapest split costs $\min_{x>0}(2x+2R^2/x)=4R$. Precisely, let $R\ge13$, so that $K=r-M\ge9$. Since $h$ is nondecreasing and $h(r-M)=e^{-2r}$, Lemma~\ref{lem:deplower} gives
+By an \emph{arc} we mean a continuous image of a compact interval.
+
+\begin{proposition}\label{prop:cost}
+There are absolute constants $C_0,c>0$ such that for $\Delta,S\ge C_0\cL^2$ and large $R$ the following event is contained in an event of probability at most $\exp(-cS\min(\Delta,S))$: $\cA_0$ occurs, and there is an arc $E\subset\bar D(0,R)$ with $U\le-\Delta$ on $E$ and $\mu(E^*)\ge S$.
+\end{proposition}
+
+\begin{proof}
+Let $w=32r$, so $w^2=1024\cL$. We assume that $C_0$ is large, that $\cA_0$ occurs and that $E$ is an arc as in the proposition. Let $\Delta_0=\min(\Delta,S)$.
+
+\emph{Depth.} Let $x\in\Z[i]\cap D(0,2R)$, let $\varrho\ge1$ with $400\varrho^2\le\Delta$, and suppose that $E$ meets $D(x,\varrho)$ but $E\not\subset D(x,3\varrho)$. Then
+\begin{equation}\label{eq:depth}
+|T_xf|\le e^{-\Delta/10}\qquad\text{in }D(0,\varrho/2).
+\end{equation}
+Indeed, $E-x$ contains an arc $E'$ in $\{\varrho\le|\zeta|\le3\varrho\}$ that joins the two boundary circles. Its capacity is at least $\frac14\diam E'\ge\frac\varrho2$ \cite[Theorem~5.3.2]{Ran95}. Let $\sigma$ be its equilibrium measure and $v(\zeta)=\int\log\big|\frac{36\varrho^2-\zeta\bar w'}{6\varrho(\zeta-w')}\big|\,d\sigma(w')$, a Green potential in $D(0,6\varrho)$. For $|\zeta|\le3\varrho$, by Frostman's theorem \cite[Theorem~3.3.4]{Ran95}, $v(\zeta)\le\log\frac{45\varrho}6+\log\frac2\varrho=\log15<2.71$, and so $v<2.71$ in $D(0,6\varrho)$ by the maximum principle. For $|\zeta|\le\frac\varrho2$ and $|w'|\ge\varrho$, $|w'|\le3\varrho$, the logarithm is at least $\log\frac{1+1/24}{1/12+1/2}>0.57$, so $v(\zeta)>0.57$. On $E'$, $\log|T_xf|=U(x+\zeta)+\frac12|\zeta|^2\le-B$ with $B=\Delta-\frac92\varrho^2>0$. Let $M'\ge1$ be an upper bound for $|T_xf|$ in $D(0,6\varrho)$. The function $\log|T_xf|-\log M'+(B+\log M')v/2.71$ is subharmonic in $D(0,6\varrho)\setminus E'$ with upper limits at most $0$ at the boundary. So for $|\zeta|\le\frac\varrho2$
 \[
-\E h(D)\ \ge\ h(K)\,\P\{D>K\}\ \ge\ e^{-2r}\,\frac{e^{-2(r-M)}}{600}\ =\ \frac{e^4}{600}\,R^2e^{-4R}.
+\log|T_xf(\zeta)|\le\log M'-\tfrac15(B+\log M')\le-\tfrac15\Delta+\varrho^2+\log M' .
 \]
-So the second event in \eqref{eq:incl} has probability at least $\frac{e^4}{600}R^2e^{-4R}$, and no estimate of the probability of the right-hand side of \eqref{eq:incl} can give a better exponent than $4$. The union bound of Proposition~\ref{prop:warmup} treats a long travel time and a deep sink as alternatives rather than as independent costs that must occur together, and therefore gives only the exponent $2$.
+By \eqref{eq:growth} we can take $\log M'\le18\varrho^2+4\log(1+6\varrho)+2\cL$, and since $\varrho^2\le\Delta/400$ and $\cL\le\Delta/(C_0\cL)$, \eqref{eq:depth} follows.
+
+\emph{Two cases.} Let $V=\{\lambda\in\Z[i]:\dist(\lambda,E)<w\}$, so that $E^*$ is the union of the cells $\Box_\lambda$, $\lambda\in V$. We have $V\subset D(0,2R)$. Call $\lambda,\lambda'\in\Z[i]$ adjacent if $0<|\lambda-\lambda'|<2$; then every $\lambda$ has $8$ neighbours. The set $V$ is connected in this graph, because $E$ is connected and the points of $\Z[i]$ in a disc of radius $w$ form a connected set. Let $\theta_0=67$, $V_c=\{\lambda\in V:\nu(\Box_\lambda)\ge16\theta_0\}$ and $m_0=\lceil S/(2+32\theta_0)\rceil$. If $|V|<m_0$, then $\sum_{\lambda\in V\setminus V_c}(1+\nu(\Box_\lambda))\le S/2$, so $\sum_{\lambda\in V_c}(1+\nu(\Box_\lambda))\ge S/2$ and $\sum_{\lambda\in V_c}\nu(\Box_\lambda)\ge S/4$.
+
+\emph{Case 1: $|V|\ge m_0$.} If $E\subset D(\lambda,3w)$ for some $\lambda\in V$, then $|V|\le C\cL<m_0$. So $E\not\subset D(\lambda,3w)$, and \eqref{eq:depth} with $x=\lambda$ and $\varrho=w$ gives $|\xi_0(\lambda)|=|T_\lambda f(0)|\le e^{-\Delta/10}$ for all $\lambda\in V$. $V$ contains a connected set $V_1$ of $m_0$ points. There are at most $CR^2\,64^{m_0}$ connected sets of $m_0$ points of $\Z[i]\cap D(0,2R)$. One of the classes modulo $24\Z[i]$ contains at least $m_0/576$ points of $V_1$, and their mutual distances are at least $24$. By Lemma~\ref{lem:gauss} with all $k_i=1$, the probability that this case occurs is at most $CR^2\,64^{m_0}(2e^{-\Delta/5})^{m_0/576}\le e^{-c\Delta S}$.
+
+\emph{Case 2: $|V|<m_0$.} For $x\in V_c$ let $\varrho(x)$ be the supremum of all $\varrho\ge4$ with $\nu(\bar D(x,\varrho))\ge\theta_0\varrho^2$. The value $4$ is admissible, since $\Box_x\subset\bar D(x,4)$ and $\nu(\Box_x)\ge16\theta_0$. By Jensen's formula and \eqref{eq:growth}, $\nu(\bar D(x,\varrho))\le\frac{e^2}2\varrho^2+4\log(1+e\varrho)+2\cL+R^2<\theta_0\varrho^2$ for $\varrho\ge R$. So $4\le\varrho(x)<R$, and
+\begin{equation}\label{eq:clusters}
+\nu(\bar D(x,\varrho(x)))\ge\theta_0\varrho(x)^2,\qquad\nu(\bar D(x,\varrho))<\theta_0\varrho^2\quad(\varrho>\varrho(x)).
+\end{equation}
+Going through the points of $V_c$ in the order of decreasing $\varrho(x)$, we select $x_1,\dots,x_n\in V_c$ such that, with $\varrho_i=\varrho(x_i)$, the discs $D(x_i,3\varrho_i)$ are disjoint and every $D(x,3\varrho(x))$, $x\in V_c$, meets a $D(x_i,3\varrho_i)$ with $\varrho_i\ge\varrho(x)$. Then $\Box_x\subset D(x_i,7\varrho_i)$, so $S/4\le\sum_i\nu(D(x_i,7\varrho_i))\le C\sum_i\varrho_i^2$. With $k_i=\lfloor\varrho_i^2/16\rfloor\ge\varrho_i^2/32$ we get
+\begin{equation}\label{eq:config}
+\sum_ik_i\ge cS,\qquad|x_i-x_{i'}|\ge3(\varrho_i+\varrho_{i'})\ge12(\sqrt{k_i}+\sqrt{k_{i'}})\quad(i\ne i').
+\end{equation}
+We show that for every $i$ one of the following two statements holds:
+\begin{equation}\label{eq:types}
+\begin{gathered}
+(1)\ \ |\xi_l(x_i)|\le e^{-\Delta/10}\ \text{ for }0\le l<k_i;\\
+(2)\ \ k_i\ge c\Delta_0\ \text{ and }\ |\xi_l(x_i)|\le e^{-4\theta_0k_i}\ \text{ for }0\le l<k_i .
+\end{gathered}
+\end{equation}
+Let $\varrho_i'=\max(\varrho_i,w)$. Suppose first that $E\not\subset D(x_i,3\varrho_i')$ and $400\varrho_i'^2\le\Delta$. As $E$ meets $D(x_i,w)$, \eqref{eq:depth} with $\varrho=\varrho_i'$ gives $|T_{x_i}f|\le e^{-\Delta/10}$ in $D(0,\varrho_i/2)$. By Cauchy's inequalities $|\xi_l(x_i)|\le\sqrt{l!}\,(\varrho_i/2)^{-l}e^{-\Delta/10}$, and $\sqrt{l!}\le k_i^{l/2}\le(\varrho_i/4)^l$ for $l<k_i$. So (1) holds.
+
+Suppose now that $400\varrho_i'^2>\Delta$ or $E\subset D(x_i,3\varrho_i')$. In the first case $\varrho_i'>w$, because $400w^2\le C_0\cL^2\le\Delta$ for large $R$; so $\varrho_i=\varrho_i'$ and $\varrho_i^2>\Delta/400$. In the second case $E^*\subset D(x_i,5\varrho_i')$, so $S\le\mu(E^*)\le C\varrho_i'^2$ by \eqref{eq:clusters}. As $S\ge C_0\cL^2$, this excludes $\varrho_i'=w$; so $\varrho_i=\varrho_i'$ and $\varrho_i^2\ge cS$. In both cases $k_i\ge\varrho_i^2/32\ge c\Delta_0$. Let $n_i=\nu(\bar D(x_i,\varrho_i))\ge\theta_0\varrho_i^2$. Divide $T_{x_i}f$ by the Blaschke factors of $D(0,3e\varrho_i)$ that belong to its zeros in $\bar D(0,\varrho_i)$. In $\bar D(0,\varrho_i)$ each factor has modulus at most $6e/(9e^2-1)<e^{-1}$. So by the maximum principle and \eqref{eq:growth}, in $\bar D(0,\varrho_i)$
+\[
+|T_{x_i}f|\le CR(1+3e\varrho_i)^4\exp\big(\tfrac92e^2\varrho_i^2-n_i\big)\le CR^5e^{-n_i/2}\le e^{-n_i/4},
+\]
+because $9e^2<\theta_0$, $\varrho_i<R$, and $n_i\ge c\Delta_0\ge cC_0\cL^2$. As before, $|\xi_l(x_i)|\le\sqrt{l!}\,\varrho_i^{-l}e^{-n_i/4}\le e^{-n_i/4}\le e^{-4\theta_0k_i}$ for $l<k_i$. So (2) holds.
+
+For given points $x_i\in\Z[i]\cap D(0,2R)$ and integers $1\le k_i\le R^2$ with \eqref{eq:config}, and for a given choice of (1) or (2) for each $i$, Lemma~\ref{lem:gauss} bounds the probability of \eqref{eq:types} by a product over $i$ of factors $(2e^{-\Delta/5})^{k_i}$ or $(2e^{-8\theta_0k_i})^{k_i}$, where $k_i\ge c\Delta_0$ in the second case. So each factor is at most $e^{-2c'k_i\Delta_0}$, and the product is at most $e^{-cS\Delta_0}\prod_ie^{-c'k_i\Delta_0}$. We sum over all finite sets of triples consisting of a point $x_i$, an integer $k_i$ and one of the two alternatives. The probability that Case~2 occurs is at most
+\[
+e^{-cS\Delta_0}\sum_{n\ge0}\frac1{n!}\Big(CR^2\sum_{k\ge1}e^{-c'k\Delta_0}\Big)^n\le2e^{-cS\Delta_0},
+\]
+since $\Delta_0\ge C_0\cL^2$.
+\end{proof}
+
+\subsection{Proof of the upper bound}\label{sec:end}
+Suppose that $\cA$ occurs and $\ell_0>R$, and let $j\le3\cL$ satisfy \eqref{eq:lj}. The closure of $\Gamma_j$ is an arc in $\bar D(0,R)$ on which $U\le-K_j$, and $K_j\ge K\ge C_0\cL^2$. If $2^j>\cL^{10}$, then $\mu(\Gamma_j^*)\ge S_j:=R\cL^{-5}$ by \eqref{eq:crude}, and
+\[
+S_j\min(K_j,S_j)\ge\min\big(R^{3/2}\cL^{5-1/4},\,R^2\cL^{-10}\big)\ge R^{3/2}\cL .
+\]
+If $2^j\le\cL^{10}$, then by Proposition~\ref{prop:packing} and \eqref{eq:lj} $\mu(\Gamma_j^*)\ge S_j:=cR\cL^{1/2}(1+j)^{-4}$. Here $S_j\ge K_j$, and
+\[
+S_jK_j=c\,2^j(1+j)^{-4}\,R^{3/2}\cL^{1/4}\ge c\,R^{3/2}\cL^{1/4}.
+\]
+In both cases $S_j\ge C_0\cL^2$. So $f$ belongs, for some $j\le3\cL$, to the event of Proposition~\ref{prop:cost} with $\Delta=K_j$ and $S=S_j$. With \eqref{eq:exceptional} we obtain
+\[
+\P\{\ell_0>R\}\le\P(\cA^c)+(3\cL+1)\exp\big(-cR^{3/2}\cL^{1/4}\big)\le\exp\big(-c'R^{3/2}(\log R)^{1/4}\big)
+\]
+for large $R$. Together with Theorem~\ref{thm:lower}, which is proved in Section~\ref{sec:spiral}, this proves Theorem~\ref{thm:main}.\qed
+
+\begin{remark}\label{rem:second}
+The upper bound has a second proof, with the same balance of costs, which we only sketch. In a disc of radius $s\le\sqrt{\log R}$ with at most $c\log R$ zeros nearby one perturbs $h_q$ by a small multiple of $((z-z^*)/2s)^m$, where $m$ is of order $\log R$ and $z^*$ is a suitable point near the disc, and one counts all solutions of $S(z)=\bar z$ for the perturbed function $S$. By \cite[Theorem~1]{KN06} there are at most $5d-5$ of them if $S$ has degree $d>1$. The argument principle gives one solution for each half-turn of a certain phase along the arc, and a flux argument based on $\operatorname{div}\nabla U=-2$ shows that the slow part of the arc does not run twice along the same crest. So the length of the slow part in the disc is $O(s)$. The cost of the depth is measured by the smoothed potential $V=\frac12\log\sum_k2^{-k}|\xi_k(z)|^2\ge U$. If the same sum with $(2/3)^k$ in place of $2^{-k}$ is at most $e^{2b}$ in a large disc, $b=2\log R$, then $(b-V)^{1/2}$ is a Lipschitz function with constant $1$ there, and the Poisson--Jensen formula, integrated along the slow part of the arc, bounds the integral of $b-V$ over a neighbourhood of the arc from below by $cKR\sqrt{\log R}$.
 \end{remark}
 
-\begin{remark}\label{rem:constants}
-We have not tried to optimise the constant or the polynomial factor in Theorem~A. The constants in Lemmas~\ref{lem:deptail} and~\ref{lem:deplower} are far from optimal: the simulations of Section~\ref{sec:numerics} give $e^{2K}\P\{D>K\}\approx5$ for $2\le K\le6$ and suggest that $\P\{D>K\}\le6e^{-2K}$. The bound of Theorem~A is trivial for $R\le5$. At the values of $R$ accessible to simulation, the empirical tail of $\ell_0$ lies far below this bound; its logarithm decreases faster than linearly there (Table~\ref{tab:tails}).
-\end{remark}
+\section{Winding gradient curves: the lower bound}\label{sec:spiral}
 
-\section{Winding gradient curves: proof of Theorem D}\label{sec:spiral}
-
-The proof follows the proof of the lower bound in \eqref{eq:nsv-distance} in \cite[\S9.2]{NSV07}, with the circle replaced by an Archimedean spiral. Section~\ref{sec:tentacle} extends the flux argument of \cite[Lemma~9.3]{NSV07} to curved strips. Section~\ref{sec:construction} defines the spiral, a model function $F$ whose potential has a crest along it, and a pinning event $\cE$ for the Taylor coefficients of $f$. Sections~\ref{sec:geometry}--\ref{sec:rs} show that on $\cE$ the potential of $f$ keeps the crest, Section~\ref{sec:cost} bounds $\P\{f\in\cE\}$ from below, and Section~\ref{sec:proofD} proves Theorem~D.
+The proof follows the proof of the lower bound in \eqref{eq:nsv-distance} in \cite[\S9.2]{NSV07}, with the circle replaced by an Archimedean spiral. Section~\ref{sec:tentacle} extends the flux argument of \cite[Lemma~9.3]{NSV07} to curved strips. Section~\ref{sec:construction} defines the spiral, a model function $F$ whose potential has a crest along it, and a pinning event $\cE$ for the Taylor coefficients of $f$. Sections~\ref{sec:geometry}--\ref{sec:rs} show that on $\cE$ the potential of $f$ keeps the crest, Section~\ref{sec:cost} bounds $\P\{f\in\cE\}$ from below, and Section~\ref{sec:proofD} proves Theorem~\ref{thm:lower}.
 
 \subsection{The tentacle lemma}\label{sec:tentacle}
 Let $f\in H\setminus\{0\}$, $U=U_f$ and $X=-\nabla U$ on $\C\setminus\cZ_f$, with local flow $\Phi^\tau$, as in Section~\ref{sec:prelim}. Let $p$ be a $C^2$ curve, parametrised by arclength on an open interval $I_0\subset\R$, with unit tangent $t=p'$, unit normal $n=it$ and signed curvature $\kappa$, so that $t'=\kappa n$ and $n'=-\kappa t$. Let $s_a<s_b$ be points of $I_0$ with $s_b\ge s_a+1$, and let $\kappa_0,\omega,v>0$ with $|\kappa|\le\kappa_0$ on $[s_a,s_b]$ and $\kappa_0\omega\le\frac12$. Put
@@ -674,7 +858,7 @@ The phase $\psi$ is chosen so that $\psi'(s)=\Im\big(\overline{p(s)}\,p'(s)\big)
 \begin{equation}\label{eq:event}
 \cE=\big\{f\in H:\ |\xi_k(f)-c_k|\le\eta_k\ (k\le K_0),\quad|\xi_k(f)|\le1+\log k\ (k>K_0)\big\},
 \end{equation}
-a closed subset of $H$. Finally, $s_a=2g$, $s_b=\Larm-2g$ and $\omega=\frac12$.
+a closed subset of $H$. Finally, $s_a=2g$, $s_b=\Larm-2g$ and $\omega=\frac12$. The strip $S$ stays away from the ends of the arm, because the amplitude $e^{-vs}$ in \eqref{eq:model} is cut off abruptly there.
 
 We use the constants
 \[
@@ -948,7 +1132,7 @@ The $\xi_k(f)$ are independent; for a standard complex Gaussian $\xi$, $\P\{|\xi
 and $(K_0+1)\cdot4\log L\le1.001\rout^2\cdot4\log L\le1.28\,gL\log L$ by (C13). Finally, $\sum_{k\le K_0}(|c_k|+\eta_k)^2\le2\sum_k|c_k|^2+2(K_0+1)\max_{k\le K_0}\eta_k^2\le5.06L+1$, because for $k\le K_0$, $-\cD(\sqrt k)\le\frac{v\pi}g\big((\rout+\frac32g)^2-\rout^2\big)=3\sqrt\pi\big(1+\frac{3g}{4\rout}\big)\le5.32$ by (C12).
 \end{proof}
 
-\subsection{Proof of Theorem D}\label{sec:proofD}
+\subsection{Proof of Theorem~\texorpdfstring{\ref{thm:lower}}{1.2}}\label{sec:proofD}
 Let $L\ge10^{12}$, and let $p$, $s_a=2g$, $s_b=\Larm-2g$, $\kappa_0=\kb$, $\omega=\frac12$, $v$ and $\cE$ be as in Section~\ref{sec:construction}. By Theorem~\ref{thm:rs}, every $f\in\cE$ satisfies (T1)--(T3), $s_b\ge s_a+1$, and $S\subset D(0,r)$ with $r=\rout+1$; the set $\cE$ is closed. By Proposition~\ref{prop:tentacle}, with $\lambda(L)=\frac12(s_b-s_a-1)=\frac12(\Larm-4g-1)$,
 \[
 \P\{\ell_z\ge\lambda(L)\}\ \ge\ \P\{f\in\cE\}\,\frac1{8\pi r^2}\,e^{-6(s_b-s_a)/v}\qquad(z\in\C).
@@ -961,94 +1145,19 @@ Now let $R\ge5\cdot10^{11}$ and $L=2R+2\sqrt R$, so that $L\ge10^{12}$. By Lemma
 \[
 4\Big(6+\frac1\pi\Big)\cdot1.0064\cdot(1+2.2\cdot10^{-6})\,R^{3/2}(\log R)^{1/4}\le25.436\,R^{3/2}(\log R)^{1/4}.
 \]
-For $L\ge10^{12}$ the other terms of $B(L)$ are at most $1.2\cdot10^{-4}$ times the first. Hence $\Lambda(R)\le25.44R^{3/2}(\log R)^{1/4}\le26R^{3/2}(\log R)^{1/4}$; this is the first claim of Theorem~D, as $\Lambda(R)=-\log\P\{\ell_z>R\}$ for every $z$. As $R\to\infty$, $\log L/\log R\to1$ and $L/(2R)\to1$, and the other terms of $B(L)$ are $o(L^{3/2})$, so the $\limsup$ in Theorem~D is at most $4(6+\frac1\pi)$. The numerical steps were checked in $40$-digit arithmetic, together with the ratio $B(L)/(R^{3/2}(\log R)^{1/4})$ on a grid of $R$ from $5\cdot10^{11}$ to $10^{300}$, whose maximum is $25.435$, at $R=5\cdot10^{11}$ (\texttt{code/check\_spiral.py}). \qed
-
-\begin{remark}[The naive spiral lemma]\label{rem:naive}
-The strip of Theorem~\ref{thm:rs} stops at distance $\sigma_c=2g$ from the ends of the arm. A naive version would take $s_a=C$ and $s_b=\Larm-C$ with an absolute constant $C$, for the same model function \eqref{eq:model}, whose amplitude $e^{-vs}$ is cut off abruptly at the ends of the arm. This version fails: for fixed $C\ge1$ and all $L\ge L_1(C)$, every $f\in\cE$ satisfies
-\[
-\ip{-\nabla U_f(p(C))}{t(C)}\le1.22\,v-0.389\,e^{-C^2/2}<0 .
-\]
-Indeed, choose $L_1(C)\ge10^{12}$ so that $C<\sigma_c$, $vC\le0.01$, $\kb C^3\le0.06$ and $v<0.3e^{-C^2/2}$ for $L\ge L_1(C)$, and take $s_0=C$ and $y=0$ in Lemma~\ref{lem:identity}, so that $R_*/(R_*+y)=1$. The boundary term $-e^{\vartheta(0)}$ of $Y$ is no longer small: $e^{\vartheta(0)}/F^\flat(z)=e^{vC+\Theta(-C)}/J$, where $\Theta(-C)=-\frac12C^2+\zeta$ with $|\zeta|\le0.01$ by Lemma~\ref{lem:local}(a), and where $J$ differs by at most $0.0034$ from $\int_{-C}^\infty e^{-v\sigma-\sigma^2/2}d\sigma\in[1.243,2.507]$, as in the proof of Lemma~\ref{lem:size}. Hence $|J|\ge1.23$ and $\Re\big(e^{vC+\Theta(-C)}/J\big)\ge0.389e^{-C^2/2}$. As in the proof of Lemma~\ref{lem:modeldrift}, the other terms of $\Xi$ are at most $(4.12\kbp+\bar\Omega)/1.23\le0.107v$, so $\ip{-\nabla U_F(p(C))}{t(C)}=v+\Re\Xi\le1.107v-0.389e^{-C^2/2}$. Moreover, at $y=0$ the proof of Lemma~\ref{lem:identity} gives $-\nabla U_F(p(C))=(v+\overline\Xi)\,t(C)$, so all components of $\nabla U_F(p(C))$ are bounded by $|v+\Xi|\le1.107v+e^{0.02-C^2/2}/1.23\le0.52$. With $|F^\flat(p(C))|\ge1.23e^{-vC}$, the perturbation bound in the proof of Theorem~\ref{thm:rs} changes the drift by at most $1.22\eps_h/1.229\le0.05v$, which gives the claim. For an amplitude that rises smoothly from $0$ over a fixed length at the ends of the arm, the boundary term disappears. The limit of a straight crest, and numerical experiments not reported here, suggest that the drift at a fixed distance from the end is then still negative, by an amount that does not depend on $L$, but we have not proved this. Starting the strip at distance $2g$ from the ends of the arm avoids the problem, at the price of $O(g/v)$ in the exponent.
-\end{remark}
+For $L\ge10^{12}$ the other terms of $B(L)$ are at most $1.2\cdot10^{-4}$ times the first. Hence $\Lambda(R)\le25.44R^{3/2}(\log R)^{1/4}\le26R^{3/2}(\log R)^{1/4}$; this is the first claim of Theorem~\ref{thm:lower}, as $\Lambda(R)=-\log\P\{\ell_z>R\}$ for every $z$. As $R\to\infty$, $\log L/\log R\to1$ and $L/(2R)\to1$, and the other terms of $B(L)$ are $o(L^{3/2})$, so the $\limsup$ in Theorem~\ref{thm:lower} is at most $4(6+\frac1\pi)$. The numerical steps were checked in $40$-digit arithmetic, together with the ratio $B(L)/(R^{3/2}(\log R)^{1/4})$ on a grid of $R$ from $5\cdot10^{11}$ to $10^{300}$, whose maximum is $25.435$, at $R=5\cdot10^{11}$ (\texttt{code/check\_spiral.py}). \qed
 
 \begin{remark}\label{rem:spiral-constants}
-We have not tried to optimise the constants in Theorem~D. The factor $6$ in the exponent and the factor $\frac12$ in the length bound of Lemma~\ref{lem:tentacle} come from the crude bounds in (T3) and $\kappa_0\omega\le\frac12$; with the bounds of Theorem~\ref{thm:rs} the same argument would give at most $2.23$ and at least $0.999$ instead. The following heuristic discussion is not used anywhere. The exponent $\frac32$ seems to be the limit of this construction: following the arm takes time about $L/v$, which costs about $2L/v$ by Theorem~B(a), and keeping a crest of length $L$ at depths up to $vL$ costs about $vgL^2/\pi$; the product of the two costs does not depend on $v$, so their sum is at least of order $\sqrt g\,L^{3/2}$. The factor $(\log R)^{1/4}$ comes from the distance $g$ between the turns, which must grow with $L$: neighbouring turns perturb the drift by about $e^{-g^2/2+O(g)}$, which must be smaller than $v$.
+We have not tried to optimise the constants in Theorem~\ref{thm:lower}. The following heuristic explanation of the order is not used anywhere. Following the arm takes time about $L/v$, which costs about $2L/v$ by Theorem~\ref{thm:time}(a), and keeping a crest of length $L$ at depths up to $vL$ costs about $vgL^2/\pi$. The product of the two costs does not depend on $v$, so their sum is at least of order $\sqrt g\,L^{3/2}$. The distance $g$ between the turns must grow with $L$, because neighbouring turns perturb the drift by about $e^{-g^2/2+O(g)}$, which must be smaller than $v$. By Section~\ref{sec:upper} no other arrangement gives a better order.
 \end{remark}
-
-\section{Numerical evidence}\label{sec:numerics}
-
-The simulations in this section are not used in the proofs. The script \texttt{code/sim\_flow.py} samples the GEF with $201$ coefficients and integrates the gradient curve from $0$ by an adaptive Dormand--Prince $5(4)$ method with relative tolerance $10^{-9}$, in the parameter $\sigma$ with $d\sigma=(1+|\nabla U|)\,d\tau$, until $|f/f'|<10^{-6}$. It then refines the sink by Newton's method and adds the remainders $|Z-a_0|^2/2$ to the travel time and $|Z-a_0|$ to the length. It computes $\rho(a_0)$ by testing the cone condition \eqref{eq:cone} on a polar grid of $8\times48$ points, together with the argument principle on the circle, and $\Dep(a_0)$ from $128$ points on the circle refined by golden-section search. Independently, it samples the Palm model of Corollary~\ref{cor:sink} and computes $\rho(0)$ and $\Dep(0)$. These are grid approximations: the test can accept $\Cone(a_0,\rho)$ when \eqref{eq:cone} fails between grid points. On the first $10^6$ Palm samples, a test on $32\times256$ points (\texttt{code/check\_grid.py}) gives a cone radius half as large in $0.19\%$ of the samples, with a depth larger by $0.35$ on average there, and changes the empirical values of $\P\{\Dep(0)>K\}$, $0\le K\le7$, by less than $0.3\%$. The computed radius and depth are still Borel phase-invariant functions of $T_{a_0}f$, computed by the same routine for the curves and for the Palm model, so the comparisons below are not affected. At a point $z$ the series is truncated at degree $\min(200,30+\lfloor|z|^2+12|z|\rfloor)$; if $|\xi_k|\le6$ for $k\le400$ and $|\xi_k|\le k$ for $k>400$, which fails with probability below $10^{-13}$, the truncation error is below $10^{-16}e^{|z|^2/2}$ for $|z|\le7.5$ (\texttt{code/check\_constants.py}), while all curves stayed in the disc $|z|\le3.25$. The method reproduces the explicit flow of $f(z)=z$ to within $4\cdot10^{-10}$. We used $8\cdot10^6$ curves and $8\cdot10^6$ Palm samples; all curves reached a sink, and the full output is in \texttt{code/sim\_flow.txt}.
-
-\emph{Travel time and mean length.} The sample mean and variance of $\tau_0$ are $0.50011\pm0.00018$ and $0.25015$, against $\frac12$ and $\frac14$. The Kolmogorov--Smirnov test against the exponential law with mean $\frac12$ gives $p=0.53$, and for $t=0.25,0.5,1,1.5,\dots,3.5$ the empirical value of $\P\{\tau_0>t\}$ differs from $e^{-2t}$ by less than half a standard error. The sample mean of $\ell_0$ is $0.78546\pm0.00013$, against $\pi/4=0.78540$.
-
-\emph{Independence.} The variables $\Dep(a_0)$, $\rho(a_0)$ and $|(T_{a_0}f)'(0)|^2$ are phase-invariant functions of $T_{a_0}f$. Their sample correlation coefficients with $\tau_0$ are at most $2\cdot10^{-4}$ in absolute value, and chi-square tests of independence on $5\times5$ quantile bins give $p=0.65$ for the pair $(\tau_0,\Dep(a_0))$ and $p=0.25$ for $(\tau_0,|(T_{a_0}f)'(0)|^2)$. On the event $\{\Dep(a_0)>3\}$ ($111380$ curves) the law of $\tau_0$ is still consistent with the exponential law with mean $\frac12$ ($p=0.41$). By contrast, $U(0)=\log|\xi_0|$, which is not a function of $T_{a_0}f$, has correlation $0.55$ with $\tau_0$. The probability of the second event in \eqref{eq:incl}, computed directly, agrees with $\E h(D)$ computed from the empirical law of $D$ to within one standard error for $R=2,3,4$. The inequality \eqref{eq:basic} held for every curve.
-
-\emph{Law at the sink.} By Corollary~\ref{cor:sink}, $|(T_{a_0}f)'(0)|^2$ has density $ue^{-u}$. Its sample mean and variance are $1.99992$ and $2.00026$, against $2$ and $2$, and the Kolmogorov--Smirnov test gives $p=0.85$. By Lemma~\ref{lem:depmeas} and Corollary~\ref{cor:sink}, $\Dep(a_0)$ has the law of $\Dep(0)$ in the Palm model. The two-sample Kolmogorov--Smirnov test between the $8\cdot10^6$ values of each gives $p=0.56$. The cone radii agree as well: the grid test gives $\rho(a_0)=\frac12$ for $68.9\%$ of the curves and $\rho(a_0)\ge\frac14$ for $98.0\%$, with the same percentages in the Palm model, and the smallest observed value is $2^{-7}$. The finer test gives $\rho(0)=\frac12$ for $68.8\%$ of the first $10^6$ Palm samples.
-
-\emph{Tails.} Table~\ref{tab:tails} lists the empirical tails of $\ell_0$, $|a_0|$ and $\Dep(a_0)$. In this range $-\log\P\{\ell_0>R\}$ grows faster than linearly, from $1.3$ at $R=1$ to $12.0$ at $R=3$, and the ratio $\P\{\ell_0>R\}/\P\{|a_0|>R\}$ grows from $1.2$ at $R=1$ to $5.4$ at $R=2.5$. These values of $R$ are far too small to indicate the order of $\Lambda(R)$; the construction of Section~\ref{sec:spiral} uses $R\ge5\cdot10^{11}$. The values of $e^{2K}\P\{\Dep(0)>K\}$ lie between $3.2$ and $5.6$ for $1\le K\le7$. This agrees with Lemmas~\ref{lem:deptail} and~\ref{lem:deplower}, by which the tail is of exact order $e^{-2K}$; the constant is much smaller than $C_1$ and much larger than $\frac1{600}$.
-
-\begin{table}[ht]
-\centering
-\small
-\begin{tabular}{ccc}
-\hline
-$R$ & $\P\{\ell_0>R\}$ & $\P\{|a_0|>R\}$\\
-\hline
-$0.5$ & $7.60\cdot10^{-1}$ & $7.54\cdot10^{-1}$\\
-$1.0$ & $2.68\cdot10^{-1}$ & $2.23\cdot10^{-1}$\\
-$1.5$ & $3.91\cdot10^{-2}$ & $1.77\cdot10^{-2}$\\
-$2.0$ & $3.12\cdot10^{-3}$ & $8.79\cdot10^{-4}$\\
-$2.5$ & $1.70\cdot10^{-4}$ & $3.18\cdot10^{-5}$\\
-$3.0$ & $5.88\cdot10^{-6}$ & $3.75\cdot10^{-7}$\\
-$3.5$ & $1.25\cdot10^{-7}$ & $0$\\
-\hline
-\end{tabular}
-\qquad
-\begin{tabular}{cccc}
-\hline
-$K$ & $\P\{\Dep(a_0)>K\}$ & $\P\{\Dep(0)>K\}$ & $e^{2K}\P\{\Dep(0)>K\}$\\
-\hline
-$1$ & $4.37\cdot10^{-1}$ & $4.37\cdot10^{-1}$ & $3.23$\\
-$2$ & $9.48\cdot10^{-2}$ & $9.46\cdot10^{-2}$ & $5.16$\\
-$3$ & $1.39\cdot10^{-2}$ & $1.38\cdot10^{-2}$ & $5.57$\\
-$4$ & $1.70\cdot10^{-3}$ & $1.69\cdot10^{-3}$ & $5.04$\\
-$5$ & $2.36\cdot10^{-4}$ & $2.30\cdot10^{-4}$ & $5.07$\\
-$6$ & $3.26\cdot10^{-5}$ & $3.33\cdot10^{-5}$ & $5.41$\\
-$7$ & $4.13\cdot10^{-6}$ & $3.63\cdot10^{-6}$ & $4.36$\\
-\hline
-\end{tabular}
-\caption{Left: tails of $\ell_0$ and $|a_0|$ from $8\cdot10^6$ gradient curves from the origin. Right: tail of $\Dep(a_0)$ from the same curves, and tail of $\Dep(0)$ from $8\cdot10^6$ samples of the Palm model. The entries $5.88\cdot10^{-6}$, $3.75\cdot10^{-7}$ and $1.25\cdot10^{-7}$ come from $47$, $3$ and $1$ curves, and the entries for $K=7$ from $33$ and $29$ samples. Full output in \texttt{code/sim\_flow.txt}.}\label{tab:tails}
-\end{table}
-
-\section{The remaining gap}\label{sec:gap}
-
-Corollary~\ref{cor:window} leaves the window
-\[
-4R-4\log R-\log(1.5\cdot10^6)\ \le\ \Lambda(R)\ \le\ C_0R^{3/2}(\log R)^{1/4}\qquad(R\ge2),
-\]
-and the methods of this paper give no superlinear lower bound for $\Lambda$.
-
-\emph{Note added in version 2.1 (December 2026).} Such a bound has been proved since. There are absolute constants $c>0$ and $R_0$ with
-\[
-\P\{\ell_z>R\}\le\exp\Bigl(-\frac{c\,R^{3/2}}{\log R}\Bigr)\qquad(z\in\C,\ R\ge R_0)
-\]
-\cite{N064}. Together with Theorem~D this gives $\Lambda(R)=R^{3/2+o(1)}$, the order predicted at the end of this section. These two bounds do not determine the power of $\log R$; for the present state of this question see \cite{N064}. The rest of this section is the text of version~2, apart from the sentences that refer to \cite{N064} or to this note.
-
-\emph{Where the method stops.} The proof of Theorem~A uses only the travel time, the value $U(0)$ and the depth of the sink. By Remark~\ref{rem:limit}, which rests on Lemma~\ref{lem:deplower}, the events that \eqref{eq:incl} cannot exclude have probability $e^{-4R+O(\log R)}$. To prove that $\Lambda(R)$ grows faster than linearly, one has to use more of the geometry of the curve: a long gradient curve needs either a large drop of $U$ spread along it, or a long arc in a region where $U$ is very negative. The curves of Theorem~D have both features: $U$ decreases along them at the rate $v=(gL)^{-1/2}$ per unit length, down to about $-(R/\sqrt{\log R})^{1/2}$, and their travel time is of order $L/v$.
-
-\emph{What seems to be needed for the lower side.} In the proof of the upper bound in \eqref{eq:nsv-distance} \cite[\S8.2]{NSV07}, the gradient curve through $z$ is cut at the level $U=-R^\delta$. The part above this level is controlled by the length and area estimate \cite[Proposition~8.2]{NSV07}, which is a statement about lengths and applies equally to $\ell_z$; it costs $e^{-cR^{2-\delta}}$. The part below this level is controlled by \cite[Theorem~4.3]{NSV07}: for large $\rho$ and $\log^2\rho\le M\le\rho^2$, the probability that some curve $\gamma\subset D(0,\rho^4)$ with $\operatorname{diam}\gamma\ge\beta\rho$ satisfies $\max_\gamma U<-M$ is at most $e^{-c\rho M^{3/2}}$, which costs $e^{-cR^{1+3\delta/2}}$ here. The choice $\delta=\frac25$ balances the two costs and gives the exponent $\frac85$. Theorem~4.3 of \cite{NSV07} is a statement about diameters, and a gradient curve can have a long arc of small diameter in a deep sublevel set; the curves of Theorem~D do. A length version for gradient curves, with the bound $e^{-c\rho M^\alpha}$ for the probability that some gradient curve in $D(0,\rho^4)$ has an arc of length at least $\beta\rho$ in $\{U<-M\}$, would give by the same balancing $\Lambda(R)\ge cR^\kappa$ with $\kappa=\frac{1+2\alpha}{1+\alpha}>1$. We have not checked the details of such a reduction. By Section~\ref{sec:spiral}, such an estimate can hold only with $\alpha\le1$. Indeed, let $f\in\cE$. By Lemmas~\ref{lem:size} and~\ref{lem:remainder}, $|f^\flat|\le2.52e^{-vs}$ at the points $\Psi(s,y)$ of $S$, so $U_f<1-\frac13\sqrt{L/g}$ on $\Psi([\Larm/2,s_b]\times[-\frac12,\frac12])$, and by the proof of Lemma~\ref{lem:tentacle} the gradient curves from the points of $\cT\cap S_a$, a set of positive area, cross this part of $S$ along arcs of length at least $\frac12(s_b-\Larm/2)\ge L/5$. By Lemma~\ref{lem:cost}, $\P\{f\in\cE\}\ge\exp(-\frac{\sqrt g}\pi L^{3/2}(1+o(1)))$, while with $\rho=L/(5\beta)$ and $M=\frac13\sqrt{L/g}-1$ the length version would bound this probability by $\exp(-c'L^{1+\alpha/2}g^{-\alpha/2})$, which is smaller for large $L$ if $\alpha>1$. For $\alpha=1$ the balancing gives $\kappa=\frac32$, the exponent of Theorem~D. Estimates for lengths rather than diameters are also needed in \cite[\S7]{Iva2}: a length version of the long gradient curve theorem of \cite{NSV07} is one of the two estimates identified there as missing for the tails of the number of neighbouring basins (estimate~(M2) there).
-
-\emph{The expected order.} The following heuristic argument predicts $\Lambda(R)=R^{3/2+o(1)}$, which is now a theorem \cite{N064}. Let $\ell_z>2R$, let $T$ be the travel time, and let $M>0$. The event $T\ge R^2/(2M)$ has probability $e^{-R^2/M}$ by Theorem~B(a). If $T<R^2/(2M)$ and $U(z)\le M$, then by Lemma~\ref{lem:cs} the part of the curve on which $U\ge-M$ has length less than $R$, so the curve has an arc of length at least $R$ in $\{U\le-M\}$. If the turns of one gradient curve in a deep sublevel set cannot be packed at mutual distances much smaller than $1$, such an arc forces a region of area at least of order $R$ in which $U\le-M$; and if keeping $U\le-M$ on a region costs about $M$ times its area, as in the count of Taylor coefficients behind Lemma~\ref{lem:cost}, this costs at least of order $RM$. Together these would give $\Lambda(2R)\gtrsim\min_M\max(R^2/M,RM)=R^{3/2}$, which matches Theorem~D up to the factor $(\log R)^{1/4}$. We prove neither the packing statement nor the large deviation bound for regions of large area; the proof in \cite{N064} is based on the same balance and replaces both by estimates that lose powers of $\log R$.
-
-\emph{Open problems.} Version~2 asked whether $\Lambda(R)/R\to\infty$, that is, whether the tail of $\ell_z$ is lighter than every exponential, and whether $\Lambda(R)=R^{3/2+o(1)}$. By the bound in the note above both answers are positive. It also asked whether the factor $(\log R)^{1/4}$ in Theorem~D is needed; the bound in the note does not answer this.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{CPPR10b}
 
-\bibitem[AW09]{AW09}
-J.-M. Aza\"is and M. Wschebor, \emph{Level sets and extrema of random processes and fields}, Hoboken, NJ, 2009.
+\bibitem[CG93]{CG93}
+L. Carleson and T.~W. Gamelin, \emph{Complex dynamics}, Universitext, New York, 1993.
 
 \bibitem[CPPR10a]{CPPR10a}
 S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Gravitational allocation to Poisson points}, Ann. of Math. (2) \textbf{172} (2010), no.~1, 617--671, arXiv:math/0611886.
@@ -1056,11 +1165,11 @@ S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Gravitational allocation t
 \bibitem[CPPR10b]{CPPR10b}
 S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Phase transitions in gravitational allocation}, Geom. Funct. Anal. \textbf{20} (2010), no.~4, 870--917, arXiv:0903.4647.
 
+\bibitem[DK21]{DK21}
+D. D'Acunto and K. Kurdyka, \emph{Bounding the length of gradient trajectories}, Ann. Polon. Math. \textbf{127} (2021), no.~1--2, 13--50.
+
 \bibitem[HKPV09]{HKPV09}
 J.~B. Hough, M. Krishnapur, Y. Peres and B. Vir\'ag, \emph{Zeros of Gaussian analytic functions and determinantal point processes}, Univ. Lecture Ser., vol.~51, Amer. Math. Soc., Providence, RI, 2009.
-
-\bibitem[HP05]{HP05}
-A.~E. Holroyd and Y. Peres, \emph{Extra heads and invariant allocations}, Ann. Probab. \textbf{33} (2005), no.~1, 31--52, arXiv:math/0306402.
 
 \bibitem[HPZ21]{HPZ21}
 N. Holden, Y. Peres and A. Zhai, \emph{Gravitational allocation for uniform points on the sphere}, Ann. Probab. \textbf{49} (2021), no.~1, 287--321, arXiv:1704.08238.
@@ -1071,14 +1180,26 @@ Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of t
 \bibitem[Iva2]{Iva2}
 Curated by Paata Ivanisvili, \emph{Tails of the number of neighbouring basins for the gradient flow of the Gaussian entire function potential}, companion preprint, 2026.
 
-\bibitem[N064]{N064}
-Curated by Paata Ivanisvili, \emph{Tail of the length of the gradient curve to the sink}, problem sheet N064 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+\bibitem[KN06]{KN06}
+D. Khavinson and G. Neumann, \emph{On the number of zeros of certain rational harmonic functions}, Proc. Amer. Math. Soc. \textbf{134} (2006), no.~4, 1077--1085, arXiv:math/0401188.
+
+\bibitem[KS03]{KS03}
+D. Khavinson and G. \'Swi\c{a}tek, \emph{On the number of zeros of certain harmonic polynomials}, Proc. Amer. Math. Soc. \textbf{131} (2003), no.~2, 409--414.
+
+\bibitem[Mat95]{Mat95}
+P. Mattila, \emph{Geometry of sets and measures in Euclidean spaces}, Cambridge Stud. Adv. Math., vol.~44, Cambridge, 1995.
+
+\bibitem[Mil06]{Mil06}
+J. Milnor, \emph{Dynamics in one complex variable}, third edition, Ann. of Math. Stud., vol.~160, Princeton, NJ, 2006.
 
 \bibitem[NS10]{NS10}
 F. Nazarov and M. Sodin, \emph{Random complex zeroes and random nodal lines}, Proceedings of the International Congress of Mathematicians (Hyderabad, 2010), Vol.~III, New Delhi, 2010, 1450--1484.
 
 \bibitem[NSV07]{NSV07}
 F. Nazarov, M. Sodin and A. Volberg, \emph{Transportation to random zeroes by the gradient flow}, Geom. Funct. Anal. \textbf{17} (2007), no.~3, 887--935, arXiv:math/0510654.
+
+\bibitem[Ran95]{Ran95}
+T. Ransford, \emph{Potential theory in the complex plane}, London Math. Soc. Stud. Texts, vol.~28, Cambridge, 1995.
 
 \bibitem[ST04]{ST04}
 M. Sodin and B. Tsirelson, \emph{Random complex zeroes. I. Asymptotic normality}, Israel J. Math. \textbf{144} (2004), 125--149.
