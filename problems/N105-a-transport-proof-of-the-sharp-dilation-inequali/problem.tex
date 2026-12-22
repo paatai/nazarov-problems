@@ -108,8 +108,8 @@ are \cite{Bob03,Bob07,BN07,Fra09}.) In the same paper, Remark~4.2: ``we can comp
 subsequent arguments in this paper with Remark 3.8(4) and the decreasing rearrangement used in [25] and [6]'' (Theorem~1.1
 there is Klartag's theorem; [25] is \cite{NSV02}). We found no paper of the years 2022--2026 that gives a transport proof, and none that studies which
 transport maps carry enough information for one (searches of December 2026).
-\item \textbf{Best known in the literature:} the sharp inequality (1.5) holds for all $-\infty<\kappa\le1$ (localization and
-rearrangement); transport arguments give only non-sharp forms.
+\item \textbf{Best known in the literature:} the sharp inequality (1.5) holds for all $-\infty<\kappa\le1$ (localization, also with needles from
+$L^1$ transport, and rearrangement); transport arguments without needles give only non-sharp forms.
 \end{itemize}
 
 \section{Our progress}\label{sec:own}
@@ -138,16 +138,17 @@ Let $n\ge2$, $-\infty<\kappa\le1$, let $\mu$ be a $\kappa$-concave probability m
 $1$-Lipschitz function $u$ with $|x-T(x)|=u(x)-u(T(x))$ for almost every $x\in C$, such that for all $\delta\in(0,1)$ and all Borel sets $A\supset C$ condition \eqref{e:I} implies
 $\mu(A)\ge\varphi(\mu(C))$. If $\int|x|\,d\mu<\infty$, then $T$ is optimal for the cost $|x-y|$ (Monge's problem).
 \end{theorem}
-Here $\mu$ need not have a density; $K$ is the relative interior of the support of $\mu$. A smooth density or a finite first moment is not needed. So \eqref{e:I} is sufficient for Monge's map,
-and by Theorem~\ref{t:two} it is not sufficient for the Knothe map and the Brenier map. With $C\subset A_\delta$ this gives (1.5) in every dimension from the segments of one transference plan.
+Here $\mu$ need not have a density; $K$ is the relative interior of the support of $\mu$. A smooth density or a finite first moment is not needed. With $C\subset A_\delta$ the theorem gives (1.5) in
+every dimension from the segments of one transference plan.
 
 \emph{The map is determined by $\mu$ and $C$.} A \emph{transport ray} of $u$ is a maximal set $J\subset K$ with $|u(x)-u(y)|=|x-y|$ for all $x,y\in J$; it is a segment, possibly unbounded, or a
-point. The map $T$ of the theorem is nondecreasing on almost every transport ray, in the order given by $u$. If $\mu$ has a density and $\mu(C)<1$, then $u$ is unique on $K$ up to an additive
-constant, and $T$ is unique up to null sets among the maps with this monotonicity, with $T_\#\mu_C=\mu$, and with $|x-T(x)|=u(x)-u(T(x))$ almost everywhere on $C$ for a $1$-Lipschitz function $u$.
+point. The map $T$ of the theorem is nondecreasing on almost every transport ray, in the order given by $u$. Suppose that $\mu$ has a density and $\mu(C)<1$, and let $\widetilde T$ be a map with
+$\widetilde T_\#\mu_C=\mu$ and $\widetilde u$ a $1$-Lipschitz function with $|x-\widetilde T(x)|=\widetilde u(x)-\widetilde u(\widetilde T(x))$ for almost every $x\in C$. Then $\widetilde u-u$ is constant on $K$; and
+if $\widetilde T$ is nondecreasing on almost every transport ray, then $\widetilde T=T$ almost everywhere on $C$.
 
 \emph{Idea of the proof.} $T$ moves the mass along the transport rays of $u$ and is monotone on each ray. By Klartag's theorem \cite[Theorem~1.4]{Kla17}, applied to the Lebesgue measure on $K$, and
 H\"older's inequality for the density of $\mu$, the conditional measures of $\mu$ on the rays are again $\kappa$-concave. Mass balance shows that $C$ has the same proportion $\mu(C)$ on almost every
-ray and, if $\mu(C)<1$, that the rays that are points carry no mass. Theorem~\ref{t:one} on each ray gives the result. Without a first moment, $u$ is a limit of potentials for the restrictions of $\mu$
+ray and, if $\mu(C)<1$, that the rays that are points carry no mass. Theorem~\ref{t:one}, which holds for all Borel sets $C$, gives the result on each ray, and one integrates. Without a first moment, $u$ is a limit of potentials for the restrictions of $\mu$
 to large balls.
 
 \emph{Credit and novelty.} So this is at the same time a localization argument. The sharp inequality, also on manifolds, was stated with these needles by Klartag \cite[\S5.3, (2)]{Kla17}, following a
@@ -155,8 +156,8 @@ suggestion of Bobkov, and it was derived by Tsuji \cite[Remark~4.2]{Tsu21}; the 
 maps that are monotone on them, are classical tools for Monge's problem \cite{EG99,TW01,CFM02,FM02,Amb03}. For densities with compact support the uniqueness of $T$ is a theorem of Feldman and McCann
 \cite[Theorem~1.2]{FM02}, and with a finite first moment the uniqueness of $u$ is due to Klartag \cite[Corollary~4.7]{Kla17}. New as far as we can tell is the statement about one map, that is, that
 condition \eqref{e:I} for one transference plan is sufficient, for every $n$, every $\kappa\le1$ and every Borel set $C$. It comes from Theorem~\ref{t:one}; the step from dimension one to dimension $n$ is
-standard. The uniqueness without a moment condition is a small addition. Theorem~\ref{t:three} and the uniqueness were proved twice, independently; the second proof also contains a proof of the
-decomposition of the Lebesgue measure along the rays.
+standard, and the uniqueness without a moment condition is a small addition. All this was proved twice, independently; the second proof also proves the decomposition of the Lebesgue measure
+along the rays.
 
 \subsection*{Dimension at least two: the Knothe map and the Brenier map}
 \begin{theorem}\label{t:two}
@@ -213,7 +214,7 @@ $\R$, $\kappa\le1$, that is not a point mass, let $\delta,s\in(0,1)$ and $\varep
 $|A\cap[x,T(x)]|\ge(1-\delta)|x-T(x)|$ for every $x\in C$, but $\mu(A)<\max\{s,1-\delta\}+\varepsilon$. So for $\mu(C)\ge1-\delta$ this information gives nothing better than the trivial bound $\mu(A)\ge\mu(C)$. In
 the examples $K\setminus C$ consists of many small gaps, and $T$ moves most points of $C$ across many of them; so only the average density of $K\setminus A$ on long segments is controlled. For $\kappa=0$ and
 $\mu(dx)=e^x\,dx$ on $(-\infty,0)$ one gap is enough: for every $\delta$ there are $m\in(0,1)$ and $A\supset C=[\log m,0)$ with this property and $\mu(A)<\mu(C)^\delta$. By Theorem~\ref{t:two} whole
-segments do not suffice for the uniform measure on a cube either, for every $n\ge2$ and $\kappa\le\frac1n$. New as far as we can tell.
+segments do not suffice for the Knothe map and the Brenier map of the uniform measure on a cube either, for every $n\ge2$ and $\kappa\le\frac1n$. New as far as we can tell.
 \item[(c)] \emph{Knothe maps in the plane.} Let $n=2$, let $\mu$ have a continuous positive density on $K$, and let $C=\{x\in K:x_2\ge h(x_1)\}$, where $h$ is locally Lipschitz and every vertical
 section of $K$ meets $C$ and $K\setminus C$. Suppose that the segments from the boundary points $(x_1,h(x_1))$ to their images do not cross and fill $K\setminus C$ up to a null set, and that on every vertical line the time parameter of the segments decreases with the height $x_2$. If the density of $\mu$ in the coordinates $(x_1,\text{time})$ given by these
 segments is nondecreasing in time, then \eqref{e:I} for the boundary points alone gives $\mu(A)\ge\varphi(\mu(C))$. By Theorem~\ref{t:two} (first proof) the last hypothesis cannot be dropped, even if \eqref{e:I} is required for all points of $C$.
@@ -235,7 +236,9 @@ Paper: Curated by Paata Ivanisvili, \emph{A transport proof of the one-dimension
 transference plans} (\texttt{paper/dilation-transport/main.pdf}, version~3, 32~pp.; paper final, passed two independent paper audits). It contains all results of this section and their proofs, except
 Theorem~\ref{t:three} and the uniqueness; Remark~8.12 there has the argument for smooth densities with a finite first moment.
 
-\begin{thebibliography}{NSV02}
+\begin{thebibliography}{CFM02}
+\bibitem[Amb03]{Amb03} L.~Ambrosio, \emph{Lecture notes on optimal transport problems}, in: Mathematical Aspects of Evolving Interfaces, Lecture Notes in Math. \textbf{1812}, Springer, Berlin, 2003,
+1--52, DOI 10.1007/978-3-540-39189-0\_1.
 \bibitem[BN07]{BN07} S.~G.~Bobkov, F.~L.~Nazarov, \emph{Sharp dilation-type inequalities with fixed parameter of
 convexity}, Zap. Nauchn. Sem. POMI \textbf{351} (2007), 54--78; English transl. J. Math. Sci. (N.Y.) \textbf{152}
 (2008), no.~6, 826--839, DOI 10.1007/s10958-008-9100-9.
@@ -250,6 +253,12 @@ tails}, Electron. J. Probab. \textbf{12} (2007), 1072--1100.
 \bibitem[Bou91]{Bou91} J.~Bourgain, \emph{On the distribution of polynomials on high dimensional convex sets}, in:
 Geometric Aspects of Functional Analysis (1989--90), Lecture Notes in Math. \textbf{1469}, Springer, Berlin, 1991,
 127--137.
+\bibitem[CFM02]{CFM02} L.~A.~Caffarelli, M.~Feldman, R.~J.~McCann, \emph{Constructing optimal maps for Monge's transport problem as a limit of strictly convex costs}, J. Amer. Math. Soc.
+\textbf{15} (2002), no.~1, 1--26, DOI 10.1090/S0894-0347-01-00376-9.
+\bibitem[EG99]{EG99} L.~C.~Evans, W.~Gangbo, \emph{Differential equations methods for the Monge--Kantorovich mass transfer problem}, Mem. Amer. Math. Soc. \textbf{137} (1999), no.~653,
+DOI 10.1090/memo/0653.
+\bibitem[FM02]{FM02} M.~Feldman, R.~J.~McCann, \emph{Uniqueness and transport density in Monge's mass transportation problem}, Calc. Var. Partial Differential Equations \textbf{15} (2002), no.~1,
+81--113, DOI 10.1007/s005260100119.
 \bibitem[Fra09]{Fra09} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets
 and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090, DOI 10.1214/EJP.v14-695.
 \bibitem[Kla17]{Kla17} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc.
@@ -266,5 +275,6 @@ analytic functions}, Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; Engli
 manifolds}, Anal. Geom. Metr. Spaces \textbf{9} (2021), 219--253, DOI 10.1515/agms-2020-0128; arXiv:2104.04705.
 \bibitem[Tsu24]{Tsu24} H.~Tsuji, \emph{Analytic aspects of the dilation inequality for symmetric convex sets in
 Euclidean spaces}, Electron. J. Probab. \textbf{29} (2024), DOI 10.1214/24-EJP1122; arXiv:2305.07268.
+\bibitem[TW01]{TW01} N.~S.~Trudinger, X.-J.~Wang, \emph{On the Monge mass transfer problem}, Calc. Var. Partial Differential Equations \textbf{13} (2001), no.~1, 19--31, DOI 10.1007/PL00009922.
 \end{thebibliography}
 \end{document}

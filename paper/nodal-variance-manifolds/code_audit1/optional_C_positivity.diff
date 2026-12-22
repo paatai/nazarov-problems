@@ -1,0 +1,85 @@
+--- a/main.tex
++++ b/main.tex
+@@ -220,7 +220,7 @@
+ \subsection{Idea of the proofs}\label{ss:idea}
+ Let $f=f_L$, let $f'$ be an independent copy, and for $0<t<1$ let $N_t(f)=\E[N(\sqrt tf+\sqrt{1-t}f')|f]$. By the chaos expansion $\Var N(f)=\int_0^1t^{-1}\E\|DN_t(f)\|^2dt$, where $D$ is the gradient with values in $\cH_L$. If a function is moved in a direction $h$, then $N$ changes only when a singular zero occurs, i.e.\ a common zero of the function and its gradient, and each time by at most $1$. By the Kac--Rice formula $|\la DN_t(f),h\ra|\le\sqrt t\int_X|h|\,\vr\,dV_L$, where $\vr(p)$ is the density, given $f$, of singular zeros at $p$. Divide $X$ into cells of size $1/L$. The Cauchy--Schwarz inequality and \eqref{eq:bessel} give $\|DN_t(f)\|^2\le C\,t\,B_L\sum_Q(\int_Q\vr\,dV_L)^2$. So only pairs of points in the same cell remain, and the correlations between distant points enter through $B_L$. This proves Theorem~\ref{t:upper}.
+ 
+-For Theorem~\ref{t:clt} we need the gradient itself. It is $\int_XK_L(p,\cdot)\,\Theta(p)\,dV_L(p)$ up to a factor, where $\Theta(p)$ is a conditional mean of the change of $N$ when the value at a singular zero at $p$ passes $0$. By Proposition~\ref{p:LU} this change is, with a probability close to $1$, determined by the field in a ball of radius $R/L$. So $\Theta(p)$ can be approximated in $L^2$ by a smooth function of finitely many values of $f$ near $p$. This function is odd, because the change of $N$ is an odd function of the field. By the Poincar\'e inequality on the Gaussian space and \eqref{eq:bessel} the approximations at distant points are nearly orthogonal, and (H3) is enough to neglect distant pairs. Near pairs are treated with the local limits. The central limit theorem follows by Stein's method on the Gaussian space \cite{NPR09,NP12}.
++For Theorem~\ref{t:clt} we need the gradient itself. It is $\int_XK_L(p,\cdot)\,\Theta(p)\,dV_L(p)$ up to a factor, where $\Theta(p)$ is a conditional mean of the change of $N$ when the value at a singular zero at $p$ passes $0$. By Proposition~\ref{p:LU} this change is, with a probability close to $1$, determined by the field in a ball of radius $R/L$. So $\Theta(p)$ can be approximated in $L^2$ by a smooth function of finitely many values of $f$ near $p$. This function is odd, because the change of $N$ is an odd function of the field. By the Poincar\'e inequality on the Gaussian space and \eqref{eq:bessel} the approximations at distant points are nearly orthogonal, and (H3) is enough to neglect distant pairs. Near pairs are treated with the local limits. If the limiting variance were $0$, the mean number of components of a local limit in a large cube would not change under shifts of the field by functions with spectrum in the set $O_p$ of (H4); but a plane wave with a large amplitude in a cube destroys most components in this cube. The central limit theorem follows by Stein's method on the Gaussian space \cite{NPR09,NP12}.
+ 
+ For Theorem~\ref{t:lower} we use $\Var N\ge\Cov(N,Y)^2/\Var Y$ with $Y=\int_X\Phi_p\,dV_L(p)$, where $\Phi_p$ is a local functional that is concentrated on fields with a critical point near $p$ at which the passage of the critical value through $0$ changes the number of components. As a function of the critical value it is an odd wavelet with many vanishing moments; so $\E\Phi_p\Phi_q$ is at most a high power of the correlations of the field near $p$ and near $q$.
+ 
+@@ -725,15 +725,61 @@
+ \[
+ \limsup_{S\to\infty}S^{-m}\,\E\Bigl\|D(N_S)_t(g)-\sqrt t\int_{\Lambda_S}k(x-\cdot)\,\tilde\Theta^F_g(x)\,dx\Bigr\|^2\le C_t\,\eps .
+ \]
+-By stationarity $S^{-m}\E\|\int_{\Lambda_S}k(x-\cdot)\tilde\Theta_g^F(x)dx\|^2=S^{-m}\iint_{\Lambda_S\times\Lambda_S}k_p(x-y)\alpha_p(x-y)\,dx\,dy\to\int k_p\alpha_pdx$, since $k_p\alpha_p\in L^1(\R^m)$. For the given field $F$ we can find such an approximation for every $\eps>0$. Hence $\cI^F(t)$ exists and satisfies the last claim, and the formula for $\sigma^2(F)$ follows from \eqref{eq:var} by dominated convergence. By \cite[Theorem~4]{IvL} there is $c>0$ with $\Var N_S(F)\ge cS^m$ for large $S$, because the spectral measure of $F$ is not singular. So $\sigma^2(F)>0$.
++By stationarity $S^{-m}\E\|\int_{\Lambda_S}k(x-\cdot)\tilde\Theta_g^F(x)dx\|^2=S^{-m}\iint_{\Lambda_S\times\Lambda_S}k_p(x-y)\alpha_p(x-y)\,dx\,dy\to\int k_p\alpha_pdx$, since $k_p\alpha_p\in L^1(\R^m)$. For the given field $F$ we can find such an approximation for every $\eps>0$. Hence $\cI^F(t)$ exists and satisfies the last claim, and the formula for $\sigma^2(F)$ follows from \eqref{eq:var} by dominated convergence. That $\sigma^2(F)>0$ follows from Proposition~\ref{p:posF}, which is proved next.
++\end{proof}
++
++\begin{proposition}[positivity]\label{p:posF}
++$\cI^F(t)>0$ for every $t\in(0,1)$.
++\end{proposition}
++
++\begin{proof}
++Let $\mu$ be the spectral measure of $F$ and $\mu\ge\eps_0\one_Od\xi$; we may assume $O=-O$. Let $g$ have the law of $F$. Suppose that $\cI^F(t)=0$ for some $t$.
++
++\emph{Step 1: the derivative of the count in a large cube.} By Proposition~\ref{p:LU2} and the last statement of Lemma~\ref{l:local} there is almost surely a number $j_\infty(\hat F)$ such that $\hat F=\hat F_p$ is good on $\bar B_R$ with $j(\hat F;\bar B_R)=j_\infty(\hat F)$ for all large $R\in\N$. Let $\Theta_g^\infty(x)$ be defined as $\Theta_g^F(x)$, with $j_\infty(G(x+\cdot))$ in place of $j_R(G(x+\cdot),0)$. This is a stationary process, and by \eqref{eq:mom} for $F$ $\E|\Theta_g^\infty(x)-\Theta_g^F(x)|^2\le\E\vr_g^\bad(x)^2\to0$ as $R\to\infty$. Let $h\in\cH_F$ be a Schwartz function and $h_y=h(\cdot-y)$. For $y\in\Lambda_{S/2}$ the function $h_y$ is small on and outside $\partial\Lambda_S$. So \eqref{eq:cube}, with $R$ large and then $S$ large, and \eqref{eq:mom} give
++\begin{equation}\label{eq:Dlim}
++\sup_{y\in\Lambda_{S/2}}\E\Bigl|D_{h_y}(N_S)_t(g)-\sqrt t\int_{\R^m}h_y\,\Theta_g^\infty\,dx\Bigr|^2\to0\qquad(S\to\infty).
++\end{equation}
++By stationarity $\mathsf m(h):=t\,\E|\int h_y\Theta_g^\infty\,dx|^2$ does not depend on $y$.
++
++\emph{Step 2: $\mathsf m(h)=0$ if $h(x)=\int e^{ix\cdot\xi}\hat h(\xi)\,d\xi$ is real and $\hat h\in C_c^\infty(O)$.} The elements of $\cH_F$ are the functions $v(q)=\int e^{iq\cdot\xi}a(\xi)\,d\mu(\xi)$ with $a\in L^2(\mu)$, $a(-\xi)=\overline{a(\xi)}$, and $\|v\|=\|a\|_{L^2(\mu)}$. As $\one_Od\xi\le\eps_0^{-1}\mu$, $h_y$ is of this form, with $a(\xi)\,d\mu=e^{-iy\cdot\xi}\hat h(\xi)\,d\xi$. So $\la v,h_y\ra=\int_Oa(\xi)\,\overline{\hat h(\xi)}\,e^{iy\cdot\xi}d\xi$ for every $v\in\cH_F$, and by Plancherel's theorem
++\[
++\int_{\R^m}\la v,h_y\ra^2\,dy=(2\pi)^m\int_O|a|^2|\hat h|^2\,d\xi\le C_h\int|a|^2\,d\mu=C_h\|v\|^2 .
++\]
++With $v=D(N_S)_t(g)$ we get $S^{-m}\int_{\Lambda_{S/2}}\E|D_{h_y}(N_S)_t(g)|^2dy\le C_hS^{-m}\E\|D(N_S)_t(g)\|^2\to C_h\,\cI^F(t)=0$. By \eqref{eq:Dlim} the left side tends to $2^{-m}\mathsf m(h)$.
++
++\emph{Step 3: a shift by such a function $h$ does not change the mean count in the limit.} The field $\sqrt t\,(g+h)+\sqrt{1-t}\,F'$ has the law of $F+\sqrt t\,h$. So
++\[
++\E N_S(F+\sqrt t\,h)-\E N_S(F)=\E\bigl[(N_S)_t(g+h)-(N_S)_t(g)\bigr]=\int_0^1\E\bigl[D_h(N_S)_t(g+\eta h)\bigr]\,d\eta .
++\]
++The law of $g+\eta h$ has a density with respect to the law of $g$ with the second moment $e^{\eta^2\|h\|^2}$. So the modulus of the right side is at most $e^{\|h\|^2/2}(\E|D_h(N_S)_t(g)|^2)^{1/2}$, which tends to $e^{\|h\|^2/2}\mathsf m(h)^{1/2}=0$ as $S\to\infty$, by \eqref{eq:Dlim}.
++
++\emph{Step 4: a shift that destroys many components.} We construct a function $h$ as in Step~2 and $c>0$ with $\E N_S(F+h)-\E N_S(F)\le-c$ for all large $S$. This contradicts Step~3 for $h/\sqrt t$. Let $\xi_0\in O\setminus\{0\}$, let $\eta_0$ be a real Schwartz function with $\int\eta_0\,dx=1$ whose Fourier transform is supported in a small ball about $0$, and for $A_0,M\ge1$ let
++\[
++h(x)=A_0\,(\one_{\Lambda_M}*\eta_0)(x)\,\cos(\xi_0\cdot x).
++\]
++For every $n$ the derivatives of order at most $3$ of $h-A_0\cos(\xi_0\cdot x)$ at $x\in\Lambda_M$ are at most $C_nA_0(1+\dist(x,\partial\Lambda_M))^{-n}$, and those of $h$ at $x\notin\Lambda_M$ are at most $C_nA_0(1+\dist(x,\Lambda_M))^{-n}$. We take $n=m+1$ and a number $l\ge1$, depending on $A_0$, such that these bounds are at most $1$ at the distance $l$. Let $\Lambda'=\Lambda_{M-2l}$, $\Lambda''=\Lambda_{M+2l}$, and let $N'(u)$ be the number of the components of $Z(u)$ contained in $\Lambda'$. In the following $C,c_2>0$ do not depend on $A_0$ and $M$, and $C_{A_0}$ does not depend on $M$.
++
++(i) Let $e$ be a unit vector orthogonal to $\xi_0$. On a component of $Z(F+h)$ contained in $\Lambda'$ the function $e\cdot x$ has a maximum. There $F+h=0$ and $\partial_w(F+h)=0$ for all $w\perp e$; these are $m$ equations. Up to errors of at most $C$ the mean values of $F+h$ and $\partial_{\xi_0}(F+h)$ at $x\in\Lambda'$ are $A_0\cos(\xi_0\cdot x)$ and $-A_0|\xi_0|^2\sin(\xi_0\cdot x)$. So the density at $0$ of this Gaussian vector is at most $Ce^{-cA_0^2}$, and by Lemma~\ref{l:bul} and the Kac--Rice formula $\E N'(F+h)\le C(1+A_0)^me^{-cA_0^2}M^m$.
++
++(ii) The space $\cH_F$ is dense in $C^1(\bar B_1)$ (see Section~\ref{ss:tameb}). So with positive probability $F$ has a nodal component in $B_1$, and by stationarity $\E N'(F)\ge c_2(M-2l)^m$ if $M-2l\ge2$.
++
++(iii) Let $\beta$ be a smooth function with $0\le\beta\le1$ and derivatives of order at most $3$ bounded by $C$, $\beta=1$ on $\Lambda_M$ and $\beta=0$ outside $\Lambda''$, and let $h_1=\beta h$. Along the segment from $F+h_1$ to $F+h$ the number $N_S$ changes only at events, as in the proof of Proposition~\ref{p:const}, each time by at most $1$. So by the Kac--Rice formula, for large $S$,
++\[
++\E|N_S(F+h)-N_S(F+h_1)|\le C_{A_0}\Bigl(\int_{\R^m\setminus\Lambda_M}|h|\,dx+\sum_\Sigma\int_\Sigma|h|\,d\Sigma\Bigr)\le C_{A_0}M^{m-1}.
++\]
++The functions $F+h_1$ and $F$ coincide outside $\Lambda''$. So their zero sets have the same components that do not meet $\Lambda''$. A component that meets $\Lambda''$ is contained in $\Lambda'$, or it meets $\Lambda''\setminus\Lambda'$, which is covered by $C_{A_0}M^{m-1}$ balls of radius $r_0$. As in Lemma~\ref{l:crit} the mean number of the components of $Z(F)$ and of $Z(F+h_1)$ that meet such a ball is at most $C_{A_0}$. Since $h_1=h$ on $\Lambda_M$, we get
++\[
++\E N_S(F+h)-\E N_S(F)\le\E N'(F+h)-\E N'(F)+C_{A_0}M^{m-1}\le C(1+A_0)^me^{-cA_0^2}M^m+C_{A_0}M^{m-1}-c_2(M-2l)^m .
++\]
++Choose first $A_0$ and then $M$ large. Then the right side is negative, and it does not depend on $S$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of the formula for $\sigma^2$ in Theorem~\ref{t:clt}]
+-Let $0<t<1$, $\eps>0$. By Lemmas~\ref{l:approx}(a) and~\ref{l:near} $|\cI(t)^{1/2}-\|\mathsf a\|_{L^2(X)}|\le\eps^{1/2}$ with $\mathsf a(p)=(t\int k_p\alpha_pdx)^{1/2}$ on $\bigcup X_i$ and $\mathsf a(p)=0$ elsewhere. Let $\mathsf b(p)=\cI^{F_p}(t)^{1/2}$. By Proposition~\ref{p:const} $|\mathsf a-\mathsf b|\le C_t\,\eps^{1/2}$ on $\bigcup X_i$, $\mathsf b\le C_t$, and the rest of $X$ has measure at most $\eps$. So $|\cI(t)^{1/2}-\|\mathsf b\|_{L^2(X)}|\le C_t\eps^{1/2}$ for every $\eps>0$, i.e.\ $\cI(t)=\int_X\cI^{F_p}(t)\,d\vol(p)$. Multiply by $t^{-1}$ and integrate over $t$. We get $\sigma^2=\int_X\sigma^2(F_p)\,d\vol(p)$, which is positive because $\sigma^2(F_p)>0$ for almost every $p$. (See Remark~\ref{r:pos} for another proof of $\sigma^2>0$.)
++Let $0<t<1$, $\eps>0$. By Lemmas~\ref{l:approx}(a) and~\ref{l:near} $|\cI(t)^{1/2}-\|\mathsf a\|_{L^2(X)}|\le\eps^{1/2}$ with $\mathsf a(p)=(t\int k_p\alpha_pdx)^{1/2}$ on $\bigcup X_i$ and $\mathsf a(p)=0$ elsewhere. Let $\mathsf b(p)=\cI^{F_p}(t)^{1/2}$. By Proposition~\ref{p:const} $|\mathsf a-\mathsf b|\le C_t\,\eps^{1/2}$ on $\bigcup X_i$, $\mathsf b\le C_t$, and the rest of $X$ has measure at most $\eps$. So $|\cI(t)^{1/2}-\|\mathsf b\|_{L^2(X)}|\le C_t\eps^{1/2}$ for every $\eps>0$, i.e.\ $\cI(t)=\int_X\cI^{F_p}(t)\,d\vol(p)$. Multiply by $t^{-1}$ and integrate over $t$. We get $\sigma^2=\int_X\sigma^2(F_p)\,d\vol(p)$, which is positive because $\sigma^2(F_p)>0$ for almost every $p$.
+ \end{proof}
+ 
+ \begin{remark}\label{r:stat}
+-Of the field $F$ we used in the proof of Proposition~\ref{p:const} only that it has $C^3$ paths, that $B_F<\infty$, and that its spectral measure is at least $\eps_0\one_Od\xi$ with $\eps_0>0$ and a non-empty open set $O$; the inequalities in (H2) follow from this as in Lemma~\ref{l:criteria}(a). So for every stationary field $F$ with these properties $S^{-m}\Var N_S(F)$ converges to a positive constant. The covariance function need not be integrable; an example is the field with the spectral density $\one_{\{|\xi|\le1\}}$.
++Of the field $F$ we used in the proofs of Propositions~\ref{p:const} and~\ref{p:posF} only that it has $C^3$ paths, that $B_F<\infty$, and that its spectral measure is at least $\eps_0\one_Od\xi$ with $\eps_0>0$ and a non-empty open set $O$; the inequalities in (H2) follow from this as in Lemma~\ref{l:criteria}(a). So for every stationary field $F$ with these properties $S^{-m}\Var N_S(F)$ converges to a positive constant. The covariance function need not be integrable; an example is the field with the spectral density $\one_{\{|\xi|\le1\}}$.
+ \end{remark}
+ 
+ \subsection{The central limit theorem}
+@@ -1087,7 +1133,7 @@
+ \end{proof}
+ 
+ \begin{remark}\label{r:pos}
+-Let (H1)$_4$, (H2), (H4) hold, let $B_L$ be bounded, and suppose that $|K_L(p,q)|$ is small, uniformly in $p$ and $q$, if $d_L(p,q)$ and $L$ are large. Then $\Var N(f_L)\ge cL^m$ for large $L$, and by Proposition~\ref{p:cltB} $N(f_L)$ is asymptotically normal. For the proof note that the variance function $K_L(p,p)$ is bounded below and bounded in $C^4$ in the scale $1/L$, and near almost every $p$ it converges to $k_p(0)$; so we may assume that $f_L$ is normalized. Then $\kappa_L\le CL^{-m}$ by \eqref{eq:tail}. For almost every $p$ the reproducing kernel space of $F_p$ is dense in $C^1$ on compact sets (see Section~\ref{ss:tameb}); so $F_p$ has with positive probability a nodal component in $B_1$, and (i) of Theorem~\ref{t:lower} holds. By interpolation the derivatives of $K_L(p,q)$ of order at most $1$ in each variable are also small if $d_L(p,q)$ and $L$ are large. For $r\le|x|\le b$ the matrix $\Cov(U_L(p),U_L(E_p(x)))$ converges for almost every $p$ to $\Cov(U_{F_p}(0),U_{F_p}(x))$, uniformly in $x$ up to the choice of the frame at $E_p(x)$, and the limit is bounded below by Lemma~\ref{l:limits}(a). So (ii) holds as well, and Theorem~\ref{t:lower} applies. If also (H3) holds, this is a second proof of $\sigma^2>0$ in Theorem~\ref{t:clt} for such ensembles, which does not use \cite[Theorem~4]{IvL}.
++Let (H1)$_4$, (H2), (H4) hold, let $B_L$ be bounded, and suppose that $|K_L(p,q)|$ is small, uniformly in $p$ and $q$, if $d_L(p,q)$ and $L$ are large. Then $\Var N(f_L)\ge cL^m$ for large $L$, and by Proposition~\ref{p:cltB} $N(f_L)$ is asymptotically normal. For the proof note that the variance function $K_L(p,p)$ is bounded below and bounded in $C^4$ in the scale $1/L$, and near almost every $p$ it converges to $k_p(0)$; so we may assume that $f_L$ is normalized. Then $\kappa_L\le CL^{-m}$ by \eqref{eq:tail}. For almost every $p$ the reproducing kernel space of $F_p$ is dense in $C^1$ on compact sets (see Section~\ref{ss:tameb}); so $F_p$ has with positive probability a nodal component in $B_1$, and (i) of Theorem~\ref{t:lower} holds. By interpolation the derivatives of $K_L(p,q)$ of order at most $1$ in each variable are also small if $d_L(p,q)$ and $L$ are large. For $r\le|x|\le b$ the matrix $\Cov(U_L(p),U_L(E_p(x)))$ converges for almost every $p$ to $\Cov(U_{F_p}(0),U_{F_p}(x))$, uniformly in $x$ up to the choice of the frame at $E_p(x)$, and the limit is bounded below by Lemma~\ref{l:limits}(a). So (ii) holds as well, and Theorem~\ref{t:lower} applies.
+ \end{remark}
+ 
+ \section{Ensembles with a concentrated spectrum}\label{s:conc}

@@ -3,3 +3,4 @@ e^(2 eta)-1)/sqrt2 = 0.21610 <= 0.217 ; 0.217 e^(e^eta) = 0.68030 < 0.69 ; 1/e =
 Lemma 4.2: 40000 pairs, max of |x-y|/max-1 and |x-y|/|x|-0.217: -0.0000 <= 0 ; Lemma 4.3: 346621 triples, max of log(left/right) = -8.93e-14 <= 0
 Section 4.3: 4000 sequences; max of E log Pi - log(4 T^3.76): -0.000 <= 0 ; max of S - 1 - 15 log(D/Delta): 0.000 <= 0
 I_tau (exact minimum over all switching choices): max of log I - log of the bound (1.5): -0.738 <= 0 ; log I - (E log Pi - (1+S) log tau): 0.000 <= 0
+local search, |x| >= |Q|: turning pi/4: max log(left/right) = 3.55e-15 <= 0 ; turning 0.27 pi: 0.0001 (> 0: the lemma fails, as the remark in the paper says)

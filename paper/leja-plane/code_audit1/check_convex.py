@@ -84,3 +84,18 @@ for _ in range(4000):
         I = I_tau(x, tau); m3 = max(m3, I-(math.log(4/tau**2)+(8+15*math.log(1/tau))*LD)); m4 = max(m4, I-(E-(1+S)*math.log(tau)))
 print('Section 4.3: %d sequences; max of E log Pi - log(4 T^3.76): %.3f <= 0 ; max of S - 1 - 15 log(D/Delta): %.3f <= 0' % (cnt, m1, m2))
 print('I_tau (exact minimum over all switching choices): max of log I - log of the bound (1.5): %.3f <= 0 ; log I - (E log Pi - (1+S) log tau): %.3f <= 0' % (m3, m4))
+
+# (e) worst case of Lemma 4.3 by local search: P = -p e^{i f}, Q = q e^{i g}, x = Q + d e^{i h}, f <= g <= h <= f + turn, |x| >= |Q|
+def worst_ratio(turn, it=60000):
+    best = -9; par = None
+    for k in range(it):
+        if par is None or rng.random() < .3: p, q, d = 10**rng.uniform(-3, 3, 3); f = 0.; g, h = np.sort(rng.uniform(0, turn, 2))
+        else:
+            p, q, d, g, h = par; s = 10**rng.uniform(-4, 0); p, q, d = p*math.exp(s*rng.normal()), q*math.exp(s*rng.normal()), d*math.exp(s*rng.normal())
+            g = min(max(g+s*rng.normal(), 0), turn); h = min(max(h+s*rng.normal(), g), turn)
+        P, Q = -p+0j, q*np.exp(1j*g); x = Q+d*np.exp(1j*h)
+        if abs(x) < abs(Q): continue
+        al = q/(p+q); v = al*math.log(abs(x-P))+(1-al)*math.log(abs(x-Q))-math.log(abs(x))
+        if v > best: best, par = v, (p, q, d, g, h)
+    return best
+print('local search, |x| >= |Q|: turning pi/4: max log(left/right) = %.2e <= 0 ; turning 0.27 pi: %.4f (> 0: the lemma fails, as the remark in the paper says)' % (worst_ratio(math.pi/4), worst_ratio(.27*math.pi)))

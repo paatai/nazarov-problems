@@ -1,0 +1,27 @@
+Curated by Paata Ivanisvili
+disc, tau = 0.5, n =    8: max over 12 sequences of log Lambda_n/log n = 1.54, of log ||w_n|| = 2.08
+disc, tau = 0.5, n =   16: max over 12 sequences of log Lambda_n/log n = 1.29, of log ||w_n|| = 2.45
+disc, tau = 0.5, n =   32: max over 12 sequences of log Lambda_n/log n = 1.23, of log ||w_n|| = 3.10
+disc, tau = 0.5, n =   64: max over 12 sequences of log Lambda_n/log n = 1.11, of log ||w_n|| = 3.39
+disc, tau = 0.5, n =  128: max over 12 sequences of log Lambda_n/log n = 1.05, of log ||w_n|| = 3.77
+disc, tau = 0.5, n =  256: max over 12 sequences of log Lambda_n/log n = 1.01, of log ||w_n|| = 3.94
+disc, tau = 0.1, n =    8: max over 12 sequences of log Lambda_n/log n = 2.42, of log ||w_n|| = 2.54
+disc, tau = 0.1, n =   16: max over 12 sequences of log Lambda_n/log n = 2.04, of log ||w_n|| = 3.12
+disc, tau = 0.1, n =   32: max over 12 sequences of log Lambda_n/log n = 2.19, of log ||w_n|| = 4.40
+disc, tau = 0.1, n =   64: max over 12 sequences of log Lambda_n/log n = 1.78, of log ||w_n|| = 4.48
+disc, tau = 0.1, n =  128: max over 12 sequences of log Lambda_n/log n = 1.74, of log ||w_n|| = 5.08
+disc, tau = 0.1, n =  256: max over 12 sequences of log Lambda_n/log n = 1.56, of log ||w_n|| = 5.66
+square, tau = 1.0, n =    8: log Lambda_n/log n = 0.39, beta_n = 0.84, beta_n/log^2 n = 0.195
+square, tau = 1.0, n =   16: log Lambda_n/log n = 0.46, beta_n = 1.02, beta_n/log^2 n = 0.133
+square, tau = 1.0, n =   32: log Lambda_n/log n = 0.67, beta_n = 1.96, beta_n/log^2 n = 0.163
+square, tau = 1.0, n =   64: log Lambda_n/log n = 0.65, beta_n = 2.47, beta_n/log^2 n = 0.143
+square, tau = 1.0, n =  128: log Lambda_n/log n = 0.66, beta_n = 2.86, beta_n/log^2 n = 0.121
+square, tau = 1.0, n =  256: log Lambda_n/log n = 0.63, beta_n = 3.19, beta_n/log^2 n = 0.104
+square, tau = 1.0, n =  512: log Lambda_n/log n = 0.71, beta_n = 3.88, beta_n/log^2 n = 0.100
+square, tau = 0.5, n =    8: log Lambda_n/log n = 0.69, beta_n = 1.33, beta_n/log^2 n = 0.307
+square, tau = 0.5, n =   16: log Lambda_n/log n = 0.84, beta_n = 1.79, beta_n/log^2 n = 0.233
+square, tau = 0.5, n =   32: log Lambda_n/log n = 0.83, beta_n = 2.47, beta_n/log^2 n = 0.205
+square, tau = 0.5, n =   64: log Lambda_n/log n = 0.86, beta_n = 2.99, beta_n/log^2 n = 0.173
+square, tau = 0.5, n =  128: log Lambda_n/log n = 0.73, beta_n = 2.80, beta_n/log^2 n = 0.119
+square, tau = 0.5, n =  256: log Lambda_n/log n = 0.82, beta_n = 3.82, beta_n/log^2 n = 0.124
+square, tau = 0.5, n =  512: log Lambda_n/log n = 0.82, beta_n = 4.10, beta_n/log^2 n = 0.105

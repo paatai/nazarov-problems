@@ -14,11 +14,11 @@ def dK(W, grid):
     A = np.abs(W)
     f = lambda b: (A @ np.abs(b)).max() / np.linalg.norm(b)
     vals = [f(b) for b in grid]
-    best = min(vals)
+    best, arg = min(vals), grid[int(np.argmin(vals))]
     for i in np.argsort(vals)[:12]:
         r = minimize(lambda b: f(b), grid[i] + 1e-9, method='Nelder-Mead', options=dict(xatol=1e-9, fatol=1e-11, maxiter=4000))
-        best = min(best, r.fun)
-    return best
+        if r.fun < best: best, arg = r.fun, np.abs(r.x) / np.linalg.norm(r.x)
+    return best, arg
 
 def lam(W, a):
     m = len(a); out = np.inf
@@ -29,7 +29,9 @@ def lam(W, a):
         out = min(out, -r.fun if r.status == 0 else np.inf)
     return out
 
-def LK(W, grid):
+def LK(W, grid, b0):
+    # lambda(b0) >= 1/d for the minimizing b0, so b0 belongs to the grid
+    grid = grid + [b0]
     vals = [(lam(W, a), i) for i, a in enumerate(grid)]
     best, i = max(vals)
     a = grid[i]
@@ -51,7 +53,7 @@ for m, kb, ka in ((2, 60, 60), (3, 14, 10), (4, 7, 5)):
                 w = (b + e) * rng.choice([-1, 1], size=m)
                 W.append(w / max(1, np.linalg.norm(w)))
             W = np.array(W)
-            d, L = dK(W, simplex_dirs(m, 2 * kb)), LK(W, ga)
+            d, b0 = dK(W, simplex_dirs(m, 2 * kb)); L = LK(W, ga, b0)
             rec.append((d, L))
         d, L = min(r[0] for r in rec), max(r[1] for r in rec)
         ok = all(r[1] >= 1 / r[0] - 1e-6 and r[0] <= 1 + 1e-9 and r[1] >= 1 - 1e-6 for r in rec)

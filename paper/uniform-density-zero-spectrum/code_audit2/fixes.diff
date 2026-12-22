@@ -1,0 +1,70 @@
+--- a/main.tex	2026-12-22 15:13:22.504089903 +0000
++++ b/main.tex	2026-12-22 15:13:22.512089907 +0000
+@@ -83,7 +83,7 @@
+ If $f$ is real-valued, then $F$ can be chosen real-valued.
+ \end{theorem}
+ 
+-Let $f\ne0$ have compact support and let $\delta<|\{f\ne0\}|$. Then the function $F$ in Theorem~\ref{thm:omega} is not zero and vanishes off a set of finite measure. By the theorem of Benedicks $|\spec F|=\infty$, so in this case $\omega$ cannot be bounded, and the order of growth in \eqref{eq:omega} is the best possible.
++Let $f\ne0$ have compact support and let $\delta<|\{f\ne0\}|$. Then the function $F$ in Theorem~\ref{thm:omega} is not zero and vanishes off a set of finite measure. By the theorem of Benedicks $|\spec F|=\infty$. So in this case the left side of \eqref{eq:omega} with $x=0$ tends to infinity, and the condition $\omega(R)\to\infty$ is necessary.
+ 
+ Condition (iii) means that the low frequencies of $f$ are removed. In general this is possible only if $F$ is large on the exceptional set. If (iii) is dropped, then $F$ can be chosen uniformly close to $f$ in Theorem~\ref{thm:omega}, and also in Theorem~\ref{thm:main} if $f$ is continuous and has compact support (Proposition~\ref{prop:close}).
+ 
+@@ -96,7 +96,7 @@
+ \end{equation}
+ with positive constants $C_f$ and $c_f$, and let $\delta>0$ and $a>0$. There are a Schwartz function $F$ that satisfies \textup{(i)} and \textup{(iii)} of Theorem~\textup{\ref{thm:main}} and a constant $C$ such that
+ \[
+-|\spec F\cap(x-R,x+R)|\le C(\log R)^C\qquad\text{for all }x\in\R\text{ and all }R\ge2 .
++|\spec F\cap(x-R,x+R)|\le C(\log R)^C\qquad\text{for all }x\in\R\text{ and all }R\ge3 .
+ \]
+ If $f$ is real-valued, then $F$ can be chosen real-valued.
+ 
+@@ -112,7 +112,7 @@
+ \end{equation}
+ where $k_n$ grows fast. The spectrum of $F_n$ is contained in the union of $\spec F_{n-1}$ and of the translates by $\pm k_n$ of an interval that contains $\spec F_{n-1}+\spec F_{n-1}$. The lengths of these intervals tend to infinity. So the set in which the spectrum is placed has density zero, but its uniform density is one. Kislyakov \cite{Ki2} and Kislyakov and Perstneva \cite{KP} showed that a given set of finite measure can be changed on a set of small measure in such a way that the spectrum of the new indicator function is contained in $K\cup\bigcup_k(I_k\cup(-I_k))$, where $K$ is compact and $I_k$ are given disjoint intervals with $|I_k|\to\infty$. Such a set also has uniform density one.
+ 
+-\emph{Correction theorems.} Theorem~\ref{thm:main} is a correction theorem: a function is changed on a set of small measure, and the new function has better Fourier analytic properties. The first theorem of this kind is due to Men'shov; see the survey of Olevskii \cite[\S1]{Ol}. In Men'shov's method the function is divided into pieces, and each piece is changed on a small set in such a way that its spectrum moves to a part of the frequency axis of its own. Our construction is based on the same principle. Arutyunyan \cite{Ar} proved that the spectrum of the corrected function can be placed in any symmetric set of integers that contains arbitrarily long intervals. Kislyakov \cite{Ki1} proved a theorem of this kind on locally compact abelian groups of finite dimension; see also Ivanishvili and Kislyakov \cite{IK} for compact groups, \cite{Ki3} for $\R^n$, and \cite{KP}. In these theorems the new function has a uniformly convergent Fourier series or integral, which we do not claim in Theorem~\ref{thm:main}. On the other hand, the sets that contain the spectrum contain translates of all compact sets, so on the line their uniform density is one.
++\emph{Correction theorems.} Theorem~\ref{thm:main} is a correction theorem: a function is changed on a set of small measure, and the new function has better Fourier analytic properties. The first theorem of this kind is due to Men'shov; see the survey of Olevskii \cite[\S1]{Ol}. In Men'shov's method the function is divided into pieces, and each piece is changed on a small set in such a way that its spectrum moves to a part of the frequency axis of its own. Our construction is based on the same principle. Arutyunyan \cite{Ar} proved that the spectrum of the corrected function can be placed in any symmetric set of integers that contains arbitrarily long intervals. Kislyakov \cite{Ki1} proved a theorem of this kind on locally compact abelian groups of finite dimension; see also Ivanishvili and Kislyakov \cite{IK} for compact groups, \cite{Ki3} for $\R^n$, and \cite{KP}. In these theorems the new function has a uniformly convergent Fourier series or integral, or at least uniformly bounded partial Fourier integrals \cite{KP}; we claim nothing of this kind in Theorem~\ref{thm:main}. On the other hand, the sets that contain the spectrum contain translates of all compact sets, so on the line their uniform density is one.
+ 
+ Much sparser sets are known for almost everywhere convergent series and for approximation in $L^p$ with $p<1$. For every sequence $\eps(n)\to0$ Kozma and Olevskii \cite[Theorem~1]{KO} constructed a symmetric set of integers $\{\dots<\lambda(n)<\lambda(n+1)<\dots\}$ with $\lambda(n+1)/\lambda(n)>1+\eps(n)$ for $n\ge1$ such that every measurable function on the circle is the sum of an almost everywhere convergent trigonometric series with these frequencies. Aleksandrov \cite[Theorem~5.12]{Al} proved the following for $0<p<1$. Let $\Omega\subset\R$ be an open set such that every point outside $\Omega$ has a neighbourhood $U$ with $U+ka\subset\Omega$ for some $a\ne0$ and all integers $k\ne0$. Then the functions in $L^1(\R)\cap L^p(\R)$ whose Fourier transforms have compact supports in $\Omega$ are dense in $L^p(\R)$. In his proof a function is divided into pieces with short spectra, and each piece has its own number $a$; this is close to the first step of our construction. Convergence in $L^p$ with $p<1$ gives no control of Fourier transforms, and the theorem does not produce functions in $L^2(\R)$ that vanish exactly off a set of finite measure. The new point in our proof is that the remainder is divided again and again into pieces of the same bandwidth, with absolutely summable sizes that do not depend on the frequencies.
+ 
+@@ -127,7 +127,7 @@
+ Is there a set $S\subset\R$ with $0<|S|<\infty$ such that $\Dstar(\spec\one_S)=0$?
+ \end{problem}
+ 
+-We do not even know a set $S$ with $0<|S|<\infty$ and $\Dstar(\spec\one_S)<1$; see \cite[Problem~3]{Iv}. In Section~\ref{s:indicator} we prove two results in the negative direction. The first one, Proposition~\ref{prop:free}, concerns constructions with the two main features of our proofs: the function is a sum of pieces of bounded bandwidth, and the frequencies of the pieces can be chosen freely after all other data. Such a construction cannot give indicator functions for all large frequencies, even if the series converges only in $L^2(\R)$. The second result is a rigidity property of the spectrum.
++We do not even know a set $S$ with $0<|S|<\infty$ and $\Dstar(\spec\one_S)<1$; see \cite[Problem~2]{Iv}. In Section~\ref{s:indicator} we prove two results in the negative direction. The first one, Proposition~\ref{prop:free}, concerns constructions with the two main features of our proofs: the function is a sum of pieces of bounded bandwidth, and the frequencies of the pieces can be chosen freely after all other data. Such a construction cannot give indicator functions for all large frequencies, even if the series converges only in $L^2(\R)$. The second result is a rigidity property of the spectrum.
+ 
+ \begin{theorem}\label{thm:rigid}
+ Let $S\subset\R$ be a set with $0<|S|<\infty$, and let $Q=\{x\in\R:\wh{\one_S}(x)\ne0\}$. Let $\alpha:Q\to\R$ be a measurable function such that $\alpha(0)=0$ and
+@@ -141,7 +141,7 @@
+ then $\alpha(x)=x$ for every $x\in Q$.
+ \end{theorem}
+ 
+-The set $Q$ is open and contains $0$, since $\wh{\one_S}$ is continuous and $\wh{\one_S}(0)=|S|$. In additive combinatorics a map with the property \eqref{eq:additive} is called a Freiman homomorphism of order $2$. For $\alpha=0$ the theorem says that $\int|x|\,|\wh{\one_S}(x)|^2\dd x=\infty$; this is the known fact that a function in the Sobolev space $H^{1/2}$ with values in $\{0,1\}$ is constant \cite[Theorem~B.1]{BBM}. The first step of the proof is a variant of a result of Jaming and Kolountzakis \cite[Proposition~2.7]{JK} on functions with the same triple correlation; see Remark~\ref{rem:rigid}(c). An immediate consequence (Corollary~\ref{cor:skeleton}) is that $\one_S$ cannot have its spectrum in $\Lambda+[-W,W]$ if any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. This is Theorem~1 of \cite{Iv}, where the same is assumed for the set $\Lambda\cup(\Lambda+\Lambda)$; the two forms are equivalent, but the proof given here is shorter.
++The set $Q$ is open and contains $0$, since $\wh{\one_S}$ is continuous and $\wh{\one_S}(0)=|S|$. In additive combinatorics a map with the property \eqref{eq:additive} is called a Freiman homomorphism of order $2$. For $\alpha=0$ the theorem says that $\int|x|\,|\wh{\one_S}(x)|^2\dd x=\infty$; this is the known fact that a function in the Sobolev space $H^{1/2}$ with values in $\{0,1\}$ is constant \cite[Theorem~B.1]{BBM}. The first step of the proof is a variant of a result of Jaming and Kolountzakis \cite[Proposition~2.7]{JK} on functions with the same triple correlation; see Remark~\ref{rem:rigid}(c). An immediate consequence (Corollary~\ref{cor:skeleton}) is that $\one_S$ cannot have its spectrum in $\Lambda+[-W,W]$ if any two distinct elements of $\Lambda+\Lambda$ differ by more than $4W$. This is Theorem~1 of \cite{Iv}, where the same is assumed for the set $\Lambda\cup(\Lambda+\Lambda)$; the two forms are equivalent. Indeed, if $|S|>0$, then $\Lambda$ has exactly one element $\lambda_0$ in $[-W,W]$, and since the spectrum is symmetric, it lies also in $(\Lambda-\lambda_0)+[-W,W]$. The proof given here is shorter.
+ 
+ \subsection{The idea of the construction}\label{ss:idea}
+ The main step is to correct a function $g$ whose spectrum lies in an interval of length $2\pi$, for instance the constant function $1$. Let $V\ge0$ be a trigonometric polynomial with mean value $1$ that is concentrated near $0$ modulo $2\pi$. For large $\lambda$ the function $g(t)V(\lambda t)$ is tiny off a set that has small measure in every bounded interval. We write $V(x)=1+\sum_{k\ne0}v_ke^{ikx}$ and obtain
+@@ -526,7 +526,7 @@
+ \[
+ F=\sum_{n\ge1}\sum_{l=0}^{D_n-1}f_{n,l}\,\Psi_{n,l}.
+ \]
+-By \eqref{eq:Psi}, \eqref{eq:weight} and \eqref{eq:fn} we have $|f_{n,l}\Psi_{n,l}|\le C\,4^{-n}(1+|t|)^{-2}$ for $n\ge2$. The two functions with $n=1$ are at most $C_1(1+|t|)^{-2}$ with a constant $C_1$ that does not depend on the frequencies. As there are $2^n$ functions with the first index $n$, the series converges uniformly and in $L^1(\R)$, and $F\in C_0(\R)\cap L^1(\R)$. All functions $\Psi_{n,l}$ are equal to $1$ off a set of measure at most $\sum_nD_n\delta_n=\delta/2$, and there
++By \eqref{eq:Psi}, \eqref{eq:weight} and \eqref{eq:fn} we have $|f_{n,l}\Psi_{n,l}|\le C\,4^{-n}(1+|t|)^{-2}$ for $n\ge2$. The two functions with $n=1$ are at most $C_g(1+|t|)^{-2}$ with a constant $C_g$ that does not depend on the frequencies. As there are $2^n$ functions with the first index $n$, the series converges uniformly and in $L^1(\R)$, and $F\in C_0(\R)\cap L^1(\R)$. All functions $\Psi_{n,l}$ are equal to $1$ off a set of measure at most $\sum_nD_n\delta_n=\delta/2$, and there
+ \[
+ F=\sum_{n\ge1}\sum_{l=0}^{D_n-1}f_{n,l}=\sum_{n\ge1}f_n=g .
+ \]
+@@ -651,11 +651,11 @@
+ \]
+ By \eqref{eq:Ssum} the sum of the right sides over all $p\in\cP$ is at most $C_{d,A}(1+|t|)^{-A}$, with another constant. So $\sum_pB_p$ is a Schwartz function, and $F=f-\sum_pB_p$ is one too.
+ 
+-\emph{Counting.} Let $R\ge2$ and $S=(2\log(2R))^2$, and let $i$ be the number of elements $p\in\cP$ with $S_p\le S$. Then $\rho_{i+1}>2R$, and $n_i\le CS^{43+67}$ by Lemma~\ref{lem:S} and \eqref{eq:KS}. By \eqref{eq:count}
++\emph{Counting.} Let $R\ge3$ and $S=(2\log(2R))^2$, and let $i$ be the number of elements $p\in\cP$ with $S_p\le S$. Then $\rho_{i+1}>2R$, and $n_i\le CS^{43+67}$ by Lemma~\ref{lem:S} and \eqref{eq:KS}. By \eqref{eq:count}
+ \[
+ |Q\cap(x-R,x+R)|\le2\pi(n_i+2)\le C(\log R)^{220}\qquad(x\in\R).
+ \]
+-We have made no attempt to find a good exponent. If $f$ is real-valued, we take $\Re F$ in the place of $F$, as in Section~\ref{s:proofs}. This proves part (a).
++Since $\log R>1$, this is the assertion, with a larger constant $C$. We have made no attempt to find a good exponent. If $f$ is real-valued, we take $\Re F$ in the place of $F$, as in Section~\ref{s:proofs}. This proves part (a).
+ 
+ \subsection{Proof of part (b)}\label{ss:smoothb}
+ Let $S=\{F\ne0\}$, and let $\Sigma_R=\spec F\cap(-R,R)$ for $R>0$. By a theorem of Nazarov \cite{Na} there is an absolute constant $C_N$ such that

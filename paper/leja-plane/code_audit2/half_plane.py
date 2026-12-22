@@ -1,8 +1,8 @@
 # Curated by Paata Ivanisvili
 # Paper audit 2 of leja-plane, Section 5.
 #  (1) (F1)-(F6) for Phi_{a,b} on dense random samples, critical ranges included;
-#  (2) Lemma 5.5 (kept nodes): sum over a dense hyperbolic net, for ratios a/b between 2^-14 and 2^14;
-#  (3) Lemma 5.6: angles of the target intervals;  Lemma 5.7: costs of the events against log R + log 9;
+#  (2) Lemma 5.4 (kept nodes): sum over a dense hyperbolic net, for ratios a/b between 2^-14 and 2^14;
+#  (3) Lemma 5.5: angles of the target intervals;  Lemma 5.6: costs of the events against log R + log 9;
 #  (4) the whole switching procedure for tau-Leja sequences of the closed disc with nodes in the open disc.
 import numpy as np
 np.seterr(divide='ignore')
@@ -60,7 +60,7 @@ def angles(N=1_000_000):
     s2 = np.abs(ang(z, 1/8, 5*z.real/4)).min(); rr = np.abs(ang(z, 1/8, 1.05)).min()
     t = rng.uniform(np.pi/3, 2*np.pi/3, N); z = np.exp(1j*t); u = np.abs(ang(z, 1/8, 1/2)).min()
     t = rng.uniform(np.pi/3, np.pi-1e-4, N); z = np.exp(1j*t); s3 = np.abs(ang(z, -4, -1/8)).min()
-    print('Lemma 5.6: smallest angles (S2) %.4f (>0.4), (R) %.4f (>0.4), (U) %.4f (>0.19), (S3),(S4) %.4f (>0.6); pi/100 = %.4f' % (s2, rr, u, s3, np.pi/100))
+    print('Lemma 5.5: smallest angles (S2) %.4f (>0.4), (R) %.4f (>0.4), (U) %.4f (>0.19), (S3),(S4) %.4f (>0.6); pi/100 = %.4f' % (s2, rr, u, s3, np.pi/100))
 
 # ---------- tau-Leja sequences of the closed disc and the full switching procedure
 Tgrid = np.exp(2j*np.pi*(np.arange(20000)+.5)/20000)
@@ -139,10 +139,10 @@ def procedure(x, tau, y0, k):
 
 if __name__ == '__main__':
     lemma_F()
-    print('Lemma 5.5, net with spacing 1/2: sum of the positive parts of Phi for a/b = 2^k')
+    print('Lemma 5.4, net with spacing 1/2: sum of the positive parts of Phi for a/b = 2^k')
     print('  ', ', '.join('%d: %.1f' % (k, kept_sum(2.**k, 1.)) for k in range(-14, 15, 2)))
     angles()
-    print('switching procedure: tau, n, nodes in D, max E/log(4n/d), max sum of kept positive costs/(E+1), max(cost-log R) (<= log 9 = %.3f), max log(||w_n||/|P(y0)|)/log(4n/d), missing targets' % np.log(9))
+    print('switching procedure: tau, n, nodes in D, max E/log(4n/d), max sum of kept positive costs/(E+1), max(cost-log R) in Lemma 5.6 (<= log 9 = %.3f), max log(||w_n||/|P(y0)|)/log(4n/d), missing targets' % np.log(9))
     for tau in (1., .9, .5, .1, .01):
         for n in (20, 80, 240):
             res = []; inn = 0

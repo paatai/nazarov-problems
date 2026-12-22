@@ -32,7 +32,7 @@ $$J_{N,z}=\{k\in\mathbb Z^2:\ \tfrac{k-z}N\in Q_0\cap(W\triangle\Omega)\}.$$
 $$\int_{D_{a,d}}\Bigl\lvert\sum_{k\in S}w_{a,d}(k-v)e(k\cdot t)\Bigr\rvert\,dt\ \ge\ 0.035 .$$
 
 **Theorem X (robust localization).** Let $R\subset\mathbb Z^2$ be finite and $P$ a finite set of pairs $(a,d)$ with $a,d\ge14$. For every $(a,d)\in P$ let $v_{a,d}\in\mathbb Z^2$ and let $S_{a,d}$ be a quadrant or a matched edge at $v_{a,d}$ for $(a,d)$. Then
-$$\lVert R\rVert\ \ge\ \frac14\sum_{(a,d)\in P}\Bigl[0.017-\delta_{a,d}\bigl(R\triangle S_{a,d},v_{a,d}\bigr)^{1/2}\Bigr]_+ .$$
+$$\lVert R\rVert\ \ge\ \frac14\sum_{(a,d)\in P}\Bigl[\tau(S_{a,d})-\delta_{a,d}\bigl(R\triangle S_{a,d},v_{a,d}\bigr)^{1/2}\Bigr]_+,\qquad\tau(\text{quadrant})=0.017,\quad\tau(\text{matched edge})=0.035 .$$
 For quadrants alone this is Theorem B of `lattice-lebesgue/constructor_B.md` (verified). The matched edges are new. So $\lVert R\rVert\ge c\,\varepsilon\ln^2N$ whenever for $\ge\varepsilon\ln^2N$ pairs, at some place that may depend on the pair, $R$ looks like a corner or like a straight edge with the slope $\asymp2^{d-a}$ of the box, up to a small weighted density.
 
 **Theorem Y (one boundary piece, with junk).** Let $W\subset\mathbb R^2$ be bounded, $p_0\in\mathbb R^2$ and $0<r_0\le1$. In each of the following two cases $W$ satisfies (N) with the absolute constant $c_*=10^{-3}$.
@@ -131,7 +131,142 @@ $$\int_{D_{a,d}}\lvert T\rvert\ \ge\ \cos\Bigl(\frac\pi{4L_2}\Bigr)I(\kappa)-\fr
 
 # 4. Proof of Theorem X
 
-Apply Theorem A to $f=1_R$ with the given centres $v_{a,d}$ for $(a,d)\in P$ and arbitrary centres for the other pairs, and omit the latter. Let $(a,d)\in P$, $v=v_{a,d}$, $S=S_{a,d}$, $w=w_{a,d}(\cdot-v)$. As $w\in\ell^1$, $\sum_{k\in R}w(k)e(k\cdot t)=\sum_{k\in S}w(k)e(k\cdot t)+\sum_{k\in R\triangle S}\pm w(k)e(k\cdot t)$. The integral over $D_{a,d}$ of the modulus of the first sum is at least $0.017$, by 2.3 for a quadrant and by Lemma E for a matched edge. By the Cauchy–Schwarz inequality and Parseval's identity the integral over $D_{a,d}$ of the modulus of the second one is at most
+Apply Theorem A to $f=1_R$ with the given centres $v_{a,d}$ for $(a,d)\in P$ and arbitrary centres for the other pairs, and omit the latter. Let $(a,d)\in P$, $v=v_{a,d}$, $S=S_{a,d}$, $w=w_{a,d}(\cdot-v)$. As $w\in\ell^1$, $\sum_{k\in R}w(k)e(k\cdot t)=\sum_{k\in S}w(k)e(k\cdot t)+\sum_{k\in R\triangle S}\pm w(k)e(k\cdot t)$. The integral over $D_{a,d}$ of the modulus of the first sum is at least $\tau(S)$, by 2.3 for a quadrant and by Lemma E for a matched edge. By the Cauchy–Schwarz inequality and Parseval's identity the integral over $D_{a,d}$ of the modulus of the second one is at most
 $$\lvert D_{a,d}\rvert^{1/2}\Bigl(\sum_{k\in R\triangle S}w(k)^2\Bigr)^{1/2}=\delta_{a,d}(R\triangle S,v)^{1/2}.\qquad\blacksquare$$
 
-@@PART3@@
+# 5. Proof of Theorem Y
+
+**5.0 Conventions.** Fix $z\in\mathbb R^2$ and a large real $N$; "for large $N$" means for $N\ge N_0$, where $N_0$ depends on $W$ (through $p_0,r_0$, in (a) on $\lambda,\Lambda$, and on the functions $s,L$ of the hypothesis) but not on $z$. Let $R=\mathbb Z^2\cap(NW+z)$, $Q=NQ_0+z$ and $\Omega_N=\mathbb Z^2\cap(N\Omega+z)$. Inside $Q$ the sets $R$ and $\Omega_N$ differ exactly in $J:=J_{N,z}$. Weighted densities are subadditive, so for every $S\subset\mathbb Z^2$ and $v\in\mathbb Z^2$
+$$\delta(R\triangle S,v)\le\delta(J,v)+\delta\bigl((\Omega_N\triangle S)\cap Q,v\bigr)+\delta(\mathbb Z^2\setminus Q,v),\qquad\delta=\delta_{a,d}.\tag{5.1}$$
+
+## 5.1 Case (a)
+
+The reflection $(\xi,\eta)\mapsto(\xi,-\eta)$ of the plane and of $\mathbb Z^2$ changes neither norms nor hypotheses, and it replaces $g$ by $-g$. So let $g''\ge\lambda>0$. Then $\lambda\xi\le g'(\xi)\le\Lambda\xi$ for $0\le\xi\le r_0$. Put $\tau=0.035$.
+
+**Constants.** They are chosen in this order: $\varepsilon=\tau^2\lambda/(10^6\Lambda)$; then $s$ and $L$ from (H$_a$) for this $\varepsilon$, where we may decrease $s$ so that $s\le\min\{\frac{r_0}{64},\frac1{64\Lambda}\}$; $\theta\in(0,1)$ so small that
+$$14.4A\bigl(\tfrac{2\theta}{r_0}\bigr)^3,\ \ 23.5\Lambda\theta,\ \ 7.2A(2.4\Lambda\theta)^3\ \le\ \tfrac{\tau^2}{40},\qquad(2950\Lambda^2\theta)^2\le\tfrac\varepsilon{288};\tag{5.2}$$
+an integer $d_0\ge18$ with $2^{d_0}\ge L$ and $2^{d_0}\ge400\Lambda^2\theta$ (so $7.2\cdot2^{-d_0}\le\frac{\tau^2}{40}$); an integer $j_0$ with $\frac65\,2^{-j_0}\le\lambda s$. Let $X=\lfloor\log_2(\theta N)\rfloor$. We use the pairs
+$$(a,d)\ \text{ with }\ d\ge d_0,\ \ j:=a-d\ge j_0,\ \ d+2j\le X .\tag{5.3}$$
+So $L_1=2^jL_2\ge L_2$, $L_1=2^{d+j}\le\theta N2^{-j}$, and $2^{-j}\ge2^{(d_0-X)/2}\ge2^{d_0/2}(\theta N)^{-1/2}$.
+
+**Positions.** Fix a pair (5.3). There are $0<\xi_-<\xi_+\le s$ with $g'(\xi_-)=\frac562^{-j}$, $g'(\xi_+)=\frac652^{-j}$, and
+$$\xi_-\ge\frac{5\cdot2^{-j}}{6\Lambda},\qquad\xi_+\le\frac{6\cdot2^{-j}}{5\lambda},\qquad\xi_+-\xi_-\ge\frac{11\cdot2^{-j}}{30\Lambda}.\tag{5.4}$$
+For $k_1\in\mathbb Z$ let $\xi(k_1)=\frac{k_1-z_1}N-p_{0,1}$, and let $\mathcal A(k_1)=z_2+N(p_{0,2}+g(\xi(k_1)))$ be the height of the scaled arc above the column $k_1$, for $\lvert\xi(k_1)\rvert\le r_0$. Let $V=\{v_1\in\mathbb Z:\xi_-\le\xi(v_1)\le\xi_+\}$; for large $N$, $\lvert V\rvert\ge\frac{11}{30\Lambda}2^{-j}N-1\ge\frac{2^{-j}N}{3\Lambda}$.
+For $v_1\in V$ let $v=(v_1,\lfloor\mathcal A(v_1)+\frac12\rfloor)$, $\alpha=g'(\xi(v_1))\in[\frac56,\frac65]\,2^{-j}=[\frac56,\frac65]\frac{L_2}{L_1}$, and let $S_v$ be the half-plane $\{k_2\ge\mathcal A(v_1)+\alpha(k_1-v_1)\}$ (above the tangent) if $\Omega$ lies above the arc, and its complement if $\Omega$ lies below. $S_v$ is a matched edge at $v$ for $(a,d)$.
+
+**The parts of (5.1) that do not depend on the junk near $v$.** Let $u=k_1-v_1$. By 2.2, $w_{a,d}(k-v)^2\le m(u/L_1)\,m((k_2-v_2)/L_2)$.
+
+*(i) Outside $Q$.* As $\lvert\xi(v_1)\rvert\le s\le\frac{r_0}{64}$ and $0\le g(\xi(v_1))\le\frac\Lambda2s^2\le\frac{r_0}{64}$, every $k\notin Q$ has $\max_i\lvert k_i-v_i\rvert\ge T:=\frac{r_0N}2$ for large $N$. By 2.2 (i), (iii), $\delta(\mathbb Z^2\setminus Q,v)\le7.2A\,(L_1^3+L_2^3)T^{-3}\le14.4A(2\theta/r_0)^3\le\frac{\tau^2}{40}$.
+
+*(ii) Curvature.* In a column $k_1$ with $\lvert\xi(k_1)\rvert\le r_0$ the set $\Omega_N\triangle S_v$ consists of integers between $\mathcal A(k_1)$ and $\mathcal A(v_1)+\alpha u$. By Taylor's formula their number is at most $\frac{\Lambda u^2}{2N}+1$. By 2.2 (i), (ii)
+$$\delta\bigl((\Omega_N\triangle S_v)\cap Q,v\bigr)\le\frac1{L_1L_2}\sum_um\Bigl(\frac u{L_1}\Bigr)\Bigl(\frac{\Lambda u^2}{2N}+1\Bigr)\le23.5\,\frac{\Lambda L_1^2}{NL_2}+\frac{7.2}{L_2}\le23.5\Lambda\theta+7.2\cdot2^{-d_0}\le\frac{\tau^2}{20},$$
+since $L_1^2/(NL_2)=2^jL_1/N\le\theta$.
+
+*(iii) Junk far away in the horizontal direction.* Let $U=\frac{5\cdot2^{-j}N}{12\Lambda}$. The $k$ with $\lvert u\rvert\ge U$ have together a density at most $\frac1{L_1L_2}AL_1^4U^{-3}\cdot7.2L_2=7.2A(L_1/U)^3\le7.2A(2.4\Lambda\theta)^3\le\frac{\tau^2}{40}$.
+
+**Junk near $v$, on average over the positions.** For $v_1\in V$ let $J'(v_1)=\{k\in J:\lvert k_1-v_1\rvert<U\}$. *We show*
+$$\frac1{\lvert V\rvert}\sum_{v_1\in V}\delta\bigl(J'(v_1),v\bigr)\le4.5\cdot10^4\,\frac\Lambda\lambda\,\varepsilon .\tag{5.5}$$
+
+*Step 1.* Let $k\in\mathbb Z^2$ and $v_1\in V$ with $\lvert k_1-v_1\rvert<U$. Write $\xi_k=\xi(k_1)$ and $d_k=k_2-\mathcal A(k_1)$. By (5.4) $U/N\le\frac12\xi_-$, so $\xi_k\in(\frac12\xi_-,2\xi_+)$. Between $\xi_k$ and $\xi(v_1)$ the slope $g'$ differs from $\alpha=g'(\xi(v_1))$ by at most $\Lambda U/N=\frac5{12}2^{-j}\le\frac\alpha2$. Hence
+$$\lvert\mathcal A(k_1)-\mathcal A(v_1)\rvert\le\tfrac32\cdot\tfrac65\,2^{-j}\lvert k_1-v_1\rvert=1.8\,\tfrac{L_2}{L_1}\,\lvert k_1-v_1\rvert .\tag{5.6}$$
+Moreover $k_2-v_2=d_k+\mathcal A(k_1)-\mathcal A(v_1)+r$ with $\lvert r\rvert\le\frac12$. For $v_1,v_1+1\in V$, by convexity,
+$$\mathcal A(v_1+1)-\mathcal A(v_1)\ge g'(\xi(v_1))\ge\tfrac56\,\tfrac{L_2}{L_1}.\tag{5.7}$$
+
+*Step 2. For every $k\in\mathbb Z^2$*
+$$\sum_{v_1\in V,\ \lvert k_1-v_1\rvert<U}m\Bigl(\frac{k_1-v_1}{L_1}\Bigr)m\Bigl(\frac{k_2-v_2}{L_2}\Bigr)\le4000\,L_1\,\min\Bigl\{1,\Bigl(\frac{L_2}{\lvert d_k\rvert}\Bigr)^3\Bigr\}.\tag{5.8}$$
+If $\lvert d_k\rvert\le8L_2$, the left side is at most $7.2L_1\le\frac{4000}{512}L_1$. Let $\lvert d_k\rvert>8L_2$. (A) The $v_1$ with $\lvert\mathcal A(k_1)-\mathcal A(v_1)\rvert\ge\frac12\lvert d_k\rvert$ have $\lvert k_1-v_1\rvert\ge\frac{\lvert d_k\rvert L_1}{3.6L_2}\ge2.2L_1$ by (5.6); by 2.2 (iii) they contribute at most $46.7A\,L_1(L_2/\lvert d_k\rvert)^3\le1970\,L_1(L_2/\lvert d_k\rvert)^3$. (B) For the other $v_1$ let $y(v_1)=d_k+\mathcal A(k_1)-\mathcal A(v_1)$. Then $\lvert y(v_1)\rvert\ge\frac12\lvert d_k\rvert>4L_2$ and $\lvert k_2-v_2\rvert\ge0.99\lvert y(v_1)\rvert$, so $m((k_2-v_2)/L_2)\le1.05AL_2^4y(v_1)^{-4}$. By (5.7) the numbers $y(v_1)$ are strictly decreasing in $v_1$, and consecutive ones differ by at least $\gamma=\frac{5L_2}{6L_1}$. So the sum over (B) is at most
+$$2.1AL_2^4\Bigl[\bigl(\tfrac{\lvert d_k\rvert}2\bigr)^{-4}+\frac1\gamma\int_{\lvert d_k\rvert/2}^\infty y^{-4}dy\Bigr]=2.1AL_2^4\lvert d_k\rvert^{-3}\Bigl[\frac{16}{\lvert d_k\rvert}+3.2\,\frac{L_1}{L_2}\Bigr]\le460\,L_1\Bigl(\frac{L_2}{\lvert d_k\rvert}\Bigr)^3,$$
+as $\frac{16}{\lvert d_k\rvert}\le\frac2{L_2}\le2\frac{L_1}{L_2}$. This proves (5.8).
+
+*Step 3.* *Let $\Sigma=\sum_{k\in J,\ \xi_k\in(\frac12\xi_-,2\xi_+)}\min\{1,(L_2/\lvert d_k\rvert)^3\}$. Then $\Sigma\le3.1\,\varepsilon N L_2\,\xi_+$.*
+Let $x_i=\frac14\xi_+64^{-i}$, $i=0,\dots,i_1$, where $i_1$ is the least $i$ with $x_i\le4\xi_-$. The intervals $[\frac18x_i,8x_i]$ cover $(\frac12\xi_-,2\xi_+]$. We have $x_i\le s$, and $x_i\ge\frac1{16}\xi_-\ge\frac{5\cdot2^{-j}}{96\Lambda}\ge N^{-1/2}$ by the choice of $d_0$. If $\xi_k\in[\frac18x_i,8x_i]$ and $\lvert d_k\rvert\le hN$, then $\frac{k-z}N\in B(x_i,h)$. Since $\min\{1,(L_2/\lvert d_k\rvert)^3\}\le\sum_{m\ge0}8^{-m}1[\lvert d_k\rvert\le2^{m+3}L_2]$,
+$$\Sigma\le\sum_i\sum_{m\ge0}8^{-m}\,\#\bigl\{k\in J:\tfrac{k-z}N\in B(x_i,h_m)\bigr\},\qquad h_m=\frac{2^{m+3}L_2}N\ge\frac LN .$$
+If $h_m\le x_i^2$, (H$_a$) bounds the count by $\varepsilon N^2x_ih_m=2^{m+3}\varepsilon Nx_iL_2$; these $m$ contribute at most $11\,\varepsilon Nx_iL_2$. If $h_m>x_i^2$, the scaled band contains at most $(8x_iN+1)(2h_mN+1)\le27x_ih_mN^2$ lattice points; if $m_i$ is the least such $m$, these $m$ contribute at most $288\,x_iNL_2\,4^{-m_i}$, and $4^{-m_i}\le(8L_2/(x_i^2N))^2\le(2950\Lambda^2\theta)^2\le\frac\varepsilon{288}$, because $L_2\le\theta4^{-j}N$ and $x_i\ge\frac{5\cdot2^{-j}}{96\Lambda}$. Altogether $\Sigma\le12\varepsilon NL_2\sum_ix_i\le12\varepsilon NL_2\cdot\frac{\xi_+}4\cdot\frac{64}{63}$. ∎
+
+*Step 4.* By (5.8) and Step 3, $\sum_{v_1\in V}\sum_{k\in J'(v_1)}w_{a,d}(k-v)^2\le4000L_1\Sigma\le1.24\cdot10^4\,\varepsilon L_1L_2N\xi_+$. Divide by $\lvert V\rvert L_1L_2$ and use $\lvert V\rvert\ge\frac{2^{-j}N}{3\Lambda}$, $\xi_+\le\frac{6\cdot2^{-j}}{5\lambda}$. This is (5.5).
+
+**Conclusion of case (a).** By the choice of $\varepsilon$ the right side of (5.5) is at most $\frac{\tau^2}{20}$. So for every pair (5.3) there is $v_1\in V$ with $\delta(J'(v_1),v)\le\frac{\tau^2}{20}$, and by (5.1), (i)–(iii), $\delta(R\triangle S_v,v)\le\frac{\tau^2}{40}+\frac{\tau^2}{20}+\frac{\tau^2}{40}+\frac{\tau^2}{20}<\frac{\tau^2}4$. By Theorem X with the constant $\tau$ for matched edges, every pair (5.3) contributes at least $\frac14\cdot\frac\tau2$. With $M=X-d_0-2j_0$ the number of the pairs is $\sum_{0\le i\le M/2}(M-2i+1)\ge\frac{M^2}4$. Hence
+$$\lVert R\rVert\ \ge\ \frac\tau{32}\,(\log_2N-O(1))^2\ \ge\ 10^{-3}\ln^2N\qquad\text{for large }N .\qquad\blacksquare$$
+
+## 5.2 Case (b)
+
+Let $\tau=0.017$, $\varepsilon=\tau^2/200$, and let $s,L$ be from (H$_b$). Let $\theta\in(0,1)$ with $14.4A(3\theta/s)^3\le\frac{\tau^2}{16}$. Let $v=(\lceil Np_{0,1}+z_1\rceil,\lceil Np_{0,2}+z_2\rceil)$ and $S=\{k:k_1\ge v_1,k_2\ge v_2\}$. Then $S\cap Q=\Omega_N$: a lattice point $k\in Q$ belongs to $\Omega_N$ if and only if $k_i\ge Np_{0,i}+z_i$ for both $i$. So the middle term of (5.1) is $0$. We use all pairs $(a,d)$ with $L\ln^2N\le2^a,2^d\le\theta N$ and $a,d\ge14$.
+Let $T=sN-2$. Every $k\notin Q$, and every $k\in J$ with $\max_i\lvert k_i-v_i\rvert\ge T$, has $\max_i\lvert k_i-v_i\rvert\ge T\ge\frac{sN}3$, for large $N$. As in (i) above, these $k$ have together a density at most $14.4A(3\theta/s)^3\le\frac{\tau^2}{16}$.
+For the $k\in J$ with $\max_i\lvert k_i-v_i\rvert<T$ use the layer-cake formula. For $0<\sigma<1$ the set $\{u:m(u/L)>\sigma\}$ is the interval $\lvert u\rvert<\ell_L(\sigma):=L(A/\sigma)^{1/4}$, and $\ell_L(\sigma)\ge2.5L$. For $\sigma_1,\sigma_2\in(0,1)$ put $\ell_i=\min\{\ell_{L_i}(\sigma_i),T\}$. The points $k\in J$ with $\lvert k_i-v_i\rvert<\ell_i$ satisfy $\lvert(\frac{k-z}N-p_0)_i\rvert\le(\ell_i+1)/N$, and $L\ln^2N\le\ell_i+1\le sN$; so by (H$_b$) their number is at most $\varepsilon(\ell_1+1)(\ell_2+1)$. Since $\int_0^1(\ell_L(\sigma)+1)\,d\sigma\le\frac12\bigl(\sum_um(u/L)+1\bigr)+1\le4L$, integration over $\sigma_1,\sigma_2$ gives
+$$\delta\bigl(\{k\in J:\max_i\lvert k_i-v_i\rvert<T\},v\bigr)\le\frac1{L_1L_2}\,\varepsilon\cdot4L_1\cdot4L_2=16\varepsilon\le\frac{\tau^2}{12}.$$
+So $\delta(R\triangle S,v)<\frac{\tau^2}4$, and every pair contributes at least $\frac14\cdot\frac\tau2$ in Theorem X. The number of pairs is at least $(\log_2N-O(\log\log N))^2$, so $\lVert R\rVert\ge\frac\tau8(\log_2N)^2(1-o(1))\ge10^{-3}\ln^2N$ for large $N$. ∎
+
+**5.3 Other lattice directions.** If $U\in GL_2(\mathbb Z)$, then $\lVert U(R)\rVert=\lVert R\rVert$ and $U(\mathbb Z^2\cap(NW+z))=\mathbb Z^2\cap(NUW+Uz)$. A rational direction can be mapped to the horizontal one, so (a) applies to every $C^2$ arc with non-zero curvature that contains a point with a rational tangent direction, with the hypothesis read in the new coordinates; every such arc has infinitely many of these points. For (b) let the corner have sides along linearly independent $e,f\in\mathbb Z^2$, and let $M$ be the matrix with the columns $e,f$. Restriction to a coset $x+M\mathbb Z^2$ does not increase the norm (sheet, 1(c)), and $\{m:x+Mm\in NW+z\}=\mathbb Z^2\cap(NM^{-1}W+M^{-1}(z-x))$. The corner of $M^{-1}W$ is a quadrant.
+
+---
+
+# 6. Corollary Z: exponentially thin cusps
+
+## 6.1 The hypothesis (H$_a$) for the disc
+
+Let $p_0=(0,1)$, $r_0=\frac12$, $g(\xi)=(1-\xi^2)^{1/2}-1$; so $g''=-(1-\xi^2)^{-3/2}\in[-1.54,-1]$ on $[-\frac12,\frac12]$. Let $\Omega$ be the part of $Q_0=[-\frac12,\frac12]\times[\frac12,\frac32]$ below the arc, that is, $\Omega=D\cap Q_0$. In $Q_0$ the set $W$ coincides with $W_0$, and
+$$W_0\triangle D\ \subset\ \bigcup_iC_i^\square,\qquad C_i^\square=\{(\xi,\eta):\lvert\xi-x_i\rvert\le\varphi(h_i),\ \lvert\eta-Y_i\rvert\le h_i\},$$
+because $\varphi$ is increasing. *Claim: (H$_a$) holds.* Let $\varepsilon\in(0,1)$, $N^{-1/2}\le x\le s$, $\frac LN\le h\le x^2$, with $s$ and $L$ to be chosen. We bound the number $n_*$ of the $k\in J$ with $\frac{k-z}N\in B(x,h)$.
+
+*Which cusps count.* By (C2) $\varphi(h_i)\le\varphi(\lvert x_i\rvert)\le e^{-4}\lvert x_i\rvert\le\frac{\lvert x_i\rvert}{50}$. So $C_i^\square$ meets $B(x,h)$ only if $x_i\in I_x:=[\frac x9,9x]$. For such $i$, $N(C_i^\square\cap B(x,h))+z$ has at most $2N\varphi(h_i)+1$ lattice columns, with at most $2N\min\{h,h_i\}+1$ points in each.
+
+*Tiny cusps* ($h_i<\frac1N$). For $(\xi,\eta)\in C_i^\square$ we have $\lvert\eta-1-g(\xi)\rvert\le h_i+\lvert g(\xi)-g(x_i)\rvert\le h_i+\varphi(h_i)<\frac2N$. So all lattice points of all tiny cusps in $B(x,h)$ lie within the vertical distance $2$ of the scaled arc: at most $5(8xN+1)\le45xN$ points.
+
+*The other cusps.* Let $2^{-l-1}<h_i\le2^{-l}$, $l\ge6$; then $\varphi(h_i)\le2^{-l}e^{-2^l}$. By (C2) $h_i\le x_i\le9x$, so $2^l>\frac1{18x}$; and $2^{-l}>\frac1N$. By (C1) at most $K(18x2^l+l+2)$ of these cusps have $x_i\in I_x$. As $2N\min\{h,h_i\}+1\le3N\min\{h,2^{-l}\}$,
+$$n_*\le45xN+\sum_{l:\,1/(18x)<2^l<N}K(18x2^l+l+2)\bigl(2N2^{-l}e^{-2^l}+1\bigr)\,3N\min\{h,2^{-l}\}.$$
+The product of $18x2^l$ and $2N2^{-l}e^{-2^l}$ contributes at most $108KxhN^2\sum_{2^l>1/(18x)}e^{-2^l}\le216KxhN^2e^{-1/(18x)}$. The product of $18x2^l$ and $1$ contributes at most $54KxN\sum_l2^l\min\{h,2^{-l}\}\le54KxN(2+\log_2(hN))$. The product of $l+2$ and $2N2^{-l}e^{-2^l}$ contributes at most $6KhN^2\sum_l(l+2)2^{-l}e^{-2^l}\le12KhN^2e^{-1/(18x)}$, since $(l+2)2^{-l}\le1$. The product of $l+2$ and $1$ contributes at most $3KNh(\log_2(4N))^2$. Therefore
+$$\frac{n_*}{N^2xh}\le\frac{45}{hN}+216Ke^{-1/(18x)}+\frac{54K(2+\log_2(hN))}{hN}+\frac{12Ke^{-1/(18x)}}x+\frac{3K(\log_2(4N))^2}{Nx}.$$
+The second and the fourth terms tend to $0$ as $x\to0$; choose $s\le\frac1{128}$ so that together they are at most $\frac\varepsilon2$ for $x\le s$. Since $hN\ge L$ and $Nx\ge N^{1/2}$, the other three terms are at most $\frac\varepsilon2$ if $L$ is large and $N\ge L$. This is (H$_a$). By Theorem Y(a), $W$ satisfies (N) with the constant $c_*$. ∎
+
+*Example of data.* The cusps of length $2^{-l}$ at the points $(m+\theta_l)2^{-l}$ with $2^{-l}\le\lvert x\rvert<\frac14$ satisfy (C2). In an interval $I'$ at most $\sum_{2^l\le1/s}(\lvert I'\rvert2^l+1)\le\frac{2\lvert I'\rvert}s+\log_2\frac2s$ of them have length $\ge s$. So (C1) holds with $K=2$.
+
+## 6.2 Why the earlier results do not cover this example
+
+Take in 6.1 cusps attached at a dense set of points of the whole circle, with lengths that tend to $0$ slowly, in such a way that every direction is dominated by the tip of an outward cusp (for instance $h_i\ge\frac1{\log(1/\delta_i)}$ for a suitable sequence of angular distances $\delta_i$), and similarly inwards. Then every exposed point of $\overline W$, and of the closure of $\mathbb R^2\setminus W$ in the sense of item (iii) of the sheet, is the tip of an exponentially thin cusp or a limit of such tips. Near them the thin sections are not rare, so items (ii), (iii) of the sheet do not apply. The junk $W\triangle D$ has positive area, so it has far more than $N^{2-\varepsilon}$ lattice points, and item (iv) does not apply. $W$ is not semialgebraic, and its boundary does not consist of finitely many arcs. The disc has no corners, so Theorem B of `lattice-lebesgue` does not apply either. (This discussion is not used anywhere.)
+
+## 6.3 The corner version
+
+*Let $\Omega$ be the unit square, and attach vertical exponentially thin cusps to its lower side at the points $x_i\in(0,\frac14)$, and horizontal ones to its left side at the heights $y_i\in(0,\frac14)$, inwards or outwards, with lengths $h_i\le\frac1{64}$, such that $h_i\le x_i$, respectively $h_i\le y_i$, and (C1) hold. Every bounded $W$ that coincides with this set in the square $[-\frac12,\frac12]^2$ satisfies (N) with the constant $c_*$.* Proof: apply Theorem Y(b) at $p_0=(0,0)$. The count of 6.1 for the cusps on the lower side in a rectangle $\lvert\xi\rvert\le\ell_1$, $\lvert\eta\rvert\le\ell_2$ (cusps with $x_i\le1.02\ell_1$, hence $h_i\le1.02\ell_1$) gives, divided by $N^2\ell_1\ell_2$, at most a constant times
+$$\frac1{\ell_1N}+\frac1{\ell_2N}+Ke^{-1/(2\ell_1)}+\frac{K(1+\log_2(\ell_2N))}{\ell_2N}+\frac{Ke^{-1/(2\ell_1)}}{\ell_1}+\frac{K(\log_2(4N))^2}{\ell_1N}.$$
+This is small for $\ell_1,\ell_2\le s$ small and $\ell_1N,\ell_2N\ge L\ln^2N$ with $L$ large. The cusps on the left side are symmetric. ∎ (The lattice part of Theorem Y(b) is Theorem B of `lattice-lebesgue`; what is new here is only the verification for cusps at all scales.)
+
+---
+
+# 7. Why the general case is out of reach, and what a counterexample has to look like now
+
+## 7.1 Fibres and cosets alone do not give more than $\ln N$ [failed]
+
+I tried to prove $\lVert R\rVert/\ln N\to\infty$ for every $R$ with $Q_N\subset R\subset[-CN,CN]^2$ (at present this is known only under an unrefereed inverse theorem, see the sheet). Suppose $\lVert R\rVert\le K\ln N$. In direction $e_1$ let the junk columns to the left of $Q_N$ be ordered from the left. Restrict to the cosets $\mathbb Z\times(r+q\mathbb Z)$, $q\le N^{1/2}$. Hanson's fibre inequality for the coset shows that at least $\sigma N$ junk columns, $\sigma=\sigma(K,C)$, meet every residue class $r$ mod $q$. For a chain of moduli $q_i=N^{i\delta}$, $i\le\frac1{2\delta}$, let $F_i$ be the set of the columns that meet a fixed proportion of the classes mod $q_i$. Then $F_0\supset F_1\supset\dots$ and $\lvert F_i\rvert\ge\frac\sigma2N$. At a level with $\lvert F_i\rvert\ge(1-\eta)\lvert F_{i-1}\rvert$ the coset mod $q_{i-1}$ contributes about $\delta\ln N\cdot\ln\frac1\eta$ to the fibre sum. But such a level exists only if $\eta\gtrsim\delta$ (there are $\frac1{2\delta}$ levels, and the sizes can shrink geometrically). So the best gain is about $\delta\ln\frac1\delta\cdot\ln N=O(\ln N)$. The method cannot see that many different levels are active in different cosets, because norms of different cosets do not add. I see no way around this without new information on one-dimensional sets of norm $O(\log N)$.
+
+## 7.2 What Theorem X says about a counterexample
+
+Let $R_N$ be sets with $Q_N\subset R_N\subset[-CN,CN]^2$ and $\lVert R_N\rVert=o(\ln^2N)$. By Theorem X, for every fixed $U\in GL_2(\mathbb Z)$ and all but $o(\ln^2N)$ of the pairs $(a,d)$, $UR_N$ is nowhere close, in weighted density, to a quadrant or to a straight edge with the slope $\asymp2^{d-a}$. For a set $NW$ this means: near every $C^2$ boundary arc with non-zero curvature that contains a point with a rational tangent, and near every corner with rational sides, there must be junk of positive density, in thin bands along the arc respectively in rectangles at the corner, at most pairs of scales. Exponentially thin cusps never have positive density at small scales. So the "model case" of the sheet is not the hard case. The hard case is junk of positive density at all scales near every such place, for example quasi-periodic halos with several frequencies, or fractal sets that are neither John domains nor thin.
+
+## 7.3 The smallest missing statement
+
+By Fact F of `lattice-lebesgue`, fractional functions $f$ with $1_{Q_N}\le f\le1_{[-CN,CN]^2}$ can have norm $O(1)$. So a proof has to use that $R$ is a set, and not only through $L^2$ norms on frequency boxes. In Theorem X this happens only through the exact models. The smallest missing statement that I can formulate is still the one from the third round of `lattice-lebesgue` (ML-B for sets of norm $\le A\ln^2N$, with frames and frequency centres that depend on the set), or a direct lower bound for perturbations of a quadrant by a set of positive density at every scale. Here I have no idea that would settle it. I consider the general case out of reach at present.
+
+---
+
+# 8. Literature and credit
+
+- Conjecture: F. Nazarov, in E. R. Liflyand, Online J. Anal. Comb. 1 (2006), #5, Section 4.2.
+- Multiscale localization: Theorem A, Lemma Q, Lemma W and Theorem B (quadrants) are from `targets/lattice-lebesgue/constructor_B.md` (verified; version 3 of the paper). New here: matched edges (Lemma E), Theorem X with edges, the averaging over the arc and Theorem Y, Corollary Z.
+- Localization at a vertex of a polygon: G. Travaglini, Colloq. Math. 65 (1993), 103–116. Curved boundary pieces without junk give power growth: E. Liflyand, A. G. Ramm, A. I. Zaslavsky, J. Fourier Anal. Appl. 2 (1996), 287–301. Neither gives a bound that is stable under junk of positive density.
+- Items (ii)–(iv) of the sheet: `targets/quasiperiodic-halos/` (verified).
+- Novelty: searches of this day (02:20 and 03:26 PT, recorded in the sheet's openness block and in `quasiperiodic-halos/AUDIT.md`) found no lower bound of order $\ln^nN$ for non-convex sets beyond these. New as far as I can tell: Lemma E, Theorem X with edges, Theorem Y, Corollary Z.
+
+# 9. Where an auditor should attack
+
+1. **Lemma E**: (3.3) and the claim that the lattice structure of a slanted edge costs only $O(1)$ per column (3.1), so $O(1/L_2)$ on the box.
+2. **5.1, Step 2**: the bound (5.8), in particular case (B) with the monotone sequence $y(v_1)$, and the use of (5.7) for all $v_1\in V$.
+3. **5.1, Step 3**: the covering by bands, the use of (H$_a$) only for $h_m\le x_i^2$ and $x_i\ge N^{-1/2}$, and the trivial count otherwise.
+4. **Order of constants** in 5.1: $\varepsilon$ depends on $\lambda,\Lambda$ only; $s,L$ on $\varepsilon$; $\theta$ on all of these; $d_0$ on $\theta$; $j_0$ on $s$.
+5. **6.1**: the count for cusps of all scales, in particular the terms from the logarithm in (C1).
+6. **5.0**: inside $Q$, $R\triangle\Omega_N=J_{N,z}$; outside $Q$ nothing is assumed.
+
+# 10. Proposed text for the sheet
+
+```latex
+\item[(x)] \emph{One boundary piece is enough, up to thin junk ($n=2$).} Let $W\subset\R^2$ be bounded. Suppose that near one point $p_0$ the set $W$ agrees with one side of a $C^2$ arc with non-zero curvature that has a rational tangent direction at $p_0$, or with a corner with rational sides, up to junk whose density in thin bands along the arc (respectively in rectangles at the corner) tends to $0$ at small scales, uniformly in $N$ and in the translation. Then $W$ satisfies (N) with an absolute constant. Away from $p_0$ the set $W$ may be arbitrary, and $p_0$ need not be an exposed point. In particular (N) holds for a disc with exponentially thin cusps, inwards and outwards, attached at a dense set of points of the circle and at all scales, if near one point with a rational tangent direction the lengths of the cusps are at most their distances from that point. So thin cusps are never an obstruction; a counterexample needs junk of positive density at most scales near every such arc and corner. \emph{Method:} the frequency boxes $\{\|t_1\|\asymp2^{-a},\|t_2\|\asymp2^{-b}\}$ of the multiscale localization also see a straight edge of slope $\asymp2^{b-a}$; a curved arc has all slopes near a point with rational tangent, and the position on the arc can be averaged so that thin junk costs little.
+```

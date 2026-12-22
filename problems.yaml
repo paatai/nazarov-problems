@@ -3681,34 +3681,36 @@ problems:
   year: 2008
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: answered for n = 1; for n ≥ 2 the two classical transport maps carry too little information. (1) n = 1, the case singled out by the source: the sharp dilation inequality of Bobkov and Nazarov, for every κ-concave probability measure μ (κ ≤ 1), follows from one transference plan, the increasing map T from the normalized restriction of μ to C onto μ. About the set A ⊃ C one uses only its density, at least 1 − δ, on every initial piece of every segment from x ∈ C to T(x). The density on whole segments, used in earlier transport proofs, never suffices: for μ(C) ≥ 1 − δ it gives only μ(A) ≥ μ(C). (2) n ≥ 2: for the Knothe map and for the Brenier map the density on all initial pieces does not imply the inequality. For every δ in (0,1) there are compact sets C in the cube (0,1)ⁿ with μ(C) arbitrarily close to 1, and sets A ⊃ C with this density and 1 − μ(A) ≥ (δ + c·min(δ, 1 − δ))(1 − μ(C)), c > 0 absolute, whereas the sharp inequality would give at most δ(1 − μ(C)) up to terms of second order. Here μ is uniform, so this holds for κ ≤ 1/n; for the Brenier map also on the disc and disc times cube. A Knothe map in the plane works if the density increases along the segments from the boundary of C, a hypothesis that cannot be dropped. New as far as we can tell. Open: whether the sharp inequality has a transport proof for n ≥ 2, through these maps with more information on A or other maps. All this is in the paper (version 3)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the sharp dilation inequality of Bobkov and Nazarov follows from the density of A (at least 1 − δ) on the initial pieces of the segments [x,T(x)] of one transference plan T from the normalized restriction of μ to C onto μ, in dimension one from the increasing map and in every dimension n ≥ 2 from Monge''s map for the cost |x−y| (all κ-concave probability measures μ, κ ≤ 1, and all Borel sets C; no smoothness, no first moment). So the literal question has a positive answer in every dimension. For n ≥ 2, however, the proof is a localization argument along the transport rays of this map, the method with which the source contrasts transference plans: the rays are the needles of Klartag, who stated the inequality on manifolds with these needles in 2017 (following a suggestion of Bobkov), and Tsuji derived it from them in 2021. New as far as we can tell is the statement about one map; it comes from our theorem in dimension one. For the Knothe map and the Brenier map the same information does not suffice: there are counterexamples with the uniform measure on a cube for every n ≥ 2, every δ in (0,1) and every κ ≤ 1/n. Open: a proof for n ≥ 2 by a transference plan without a decomposition into needles. The paper (version 3) contains the results on dimension one and on the Knothe and Brenier maps; the theorem on Monge''s map is newer.'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: S. G. Bobkov, Electron. J. Probab. 12 (2007), 1072–1100; weaker dilation inequalities for κ-concave measures by the Knothe map
     url: https://doi.org/10.1214/EJP.v12-440
     locator: Theorem 4.1, p. 1080
-  - label: B. Klartag, Mem. Amer. Math. Soc. 249 (2017), no. 1180; needle decomposition from L¹ optimal transport, the route to the sharp inequality in all dimensions by localization
+  - label: B. Klartag, Mem. Amer. Math. Soc. 249 (2017), no. 1180; needle decomposition from L¹ optimal transport, and the sharp inequality on manifolds stated with these needles
     url: https://doi.org/10.1090/memo/1180
-    locator: Theorems 1.2 and 1.5; p. 65
+    locator: Theorem 1.4; Section 5.3, inequality (2)
   - label: H. Tsuji, Anal. Geom. Metr. Spaces 9 (2021), 219–253; sharp dilation inequalities on weighted Riemannian manifolds by needles
     url: https://doi.org/10.1515/agms-2020-0128
     locator: Section 1; Remark 4.2
   papers:
   - dilation-transport
-  target: dilation-transport-2
+  target: dilation-needle-plan
   progress: partial
   result: partial
-  short_title: 'Sharp dilation inequality for κ-concave measures by optimal transport: possible in dimension one; for n ≥ 2 the segments of the Knothe map or the Brenier map alone carry too little information'
+  short_title: 'Sharp dilation inequality for κ-concave measures from one transport map: the increasing map for n = 1, Monge''s map (by needles) for n ≥ 2; the Knothe and Brenier maps carry too little information'
   keywords:
   - dilation inequalities
   - κ-concave measures
   - optimal transport
+  - Monge's problem
+  - transport rays
   - Knothe map
   - Brenier map
   - transference plans
-  - monotone rearrangement
   - needle decomposition
-  - log-concave measures
+  - localization
+  - monotone rearrangement
   - counterexamples
   recorded: '2026-12-22 03:44 PT'
   recorded_commit: '4f0751b7'
@@ -4022,22 +4024,35 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an origin-symmetric body whose radial function is C^2-close to a constant (|∇ρ|, |∇²ρ| ≤ 0.1 min ρ) and whose central sections all have the same perimeter is a ball, via an integration by parts along great circles and a half-derivative smoothing estimate for the X-ray transform on the unit tangent bundle; every convex body of revolution (no smoothness) with constant section perimeters is a ball; without convexity the answer is negative: non-convex Lipschitz star bodies of revolution arbitrarily close to the ball have constant section perimeters (new as far as we can tell); open: the Hausdorff-local problem for convex bodies and the global question; paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: an origin-symmetric convex body in ℝ³ that is close to a ball in the Hausdorff distance and all of whose central sections have the same perimeter is a ball. More exactly, there is an absolute constant ε₀ > 0 (not explicit) such that this holds for every K with (1−ε₀)rB ⊂ K ⊂ (1+ε₀)rB for some r > 0; no smoothness is assumed. This answers the local form of the question, which the survey asks explicitly ("We do not know the answer to any of these questions even in a small neighborhood of the unit ball"; closeness is measured there in the Hausdorff distance). The global question, for bodies that are not close to a ball, is open. The result is the case K₁ = tB of a stability theorem for two bodies: if K₁ is C²-close to the unit ball and K₂ is an origin-symmetric convex body close to it in the Hausdorff distance, then the L² norm of ρ₁−ρ₂ and the H^(1/2) norm of the difference of the perimeter functions are comparable, so equal perimeters imply K₁ = K₂. Idea: the quadratic term of the equation is not small in this topology; at small scales the equation becomes the Monge–Ampère equation det D²Φ = 1 for a convex function Φ on the plane, and a blow-up argument with maximal functions gives the small constant that is needed. Earlier results: every convex body of revolution (no smoothness) with constant section perimeters is a ball (C¹ star bodies of revolution: Howard, Nazarov, Ryabogin, Zvavitch); explicit constants for radial functions with |∇ρ|, |∇²ρ| ≤ 0.1 min ρ; without convexity the local statement is false (Lipschitz star bodies of revolution arbitrarily close to the ball; paper on the earlier results final). New as far as we can tell; convexity was combined with the maximal function near the ball before by Alfonseca, Nazarov, Ryabogin and Yaskin (2021)'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: 'A. Rusu, thesis, University of South Carolina (2008) — the infinitesimal version: analytic one-parameter families of star bodies that start at the ball'
     url: https://people.math.sc.edu/howard/Theses/rusu.pdf
     locator: Thm 7, Problem 8
-  target: central-section-perimeters
+  - label: R. J. Gardner, Geometric Tomography, Corrections and Update, Version 3.0 (14 September 2026) — lists the problem as open
+    url: https://faculty.gardner.wwu.edu/Update%20Version%203_0.pdf
+    locator: report on Problem 7.6
+  - label: M. A. Alfonseca, F. Nazarov, D. Ryabogin, V. Yaskin, Adv. Math. 390 (2021) — local theorems near the ball for the fifth and the eighth problem of Busemann and Petty (convexity and the maximal function)
+    url: https://arxiv.org/abs/2101.08384
+    locator: Section 6
+  papers:
+  - central-section-perimeters
+  target: central-section-perimeters-3
   progress: partial
   result: partial
-  short_title: Constant perimeters of central sections - rigidity in C^2 near the ball, bodies of revolution, non-convex examples
+  short_title: A symmetric convex body in ℝ³ close to a ball (Hausdorff distance) whose central sections all have the same perimeter is a ball (local form of Gardner's Problem 7.6); far from the ball open
   keywords:
   - convex bodies
   - central sections
   - perimeter
-  - X-ray transform
+  - geometric tomography
   - local rigidity
+  - stability
+  - Monge–Ampère equation
+  - blow-up
+  - maximal function
+  - X-ray transform
   - bodies of revolution
   recorded: '2026-12-09 07:29 PT'
   recorded_commit: 'aaeca029'
@@ -4052,7 +4067,7 @@ problems:
   year: 2023
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: the question of Gardner (Geometric Tomography, Problem 7.6, for two bodies) and of Alfonseca, Nazarov, Ryabogin and Yaskin (2023, Problem 4) has the answer NO: the perimeters of the central sections do not determine an origin-symmetric convex body in ℝ³. There are origin-symmetric convex bodies K₁, K₂ with C^∞ boundaries of positive curvature such that K₁ ∩ u^⊥ and K₂ ∩ u^⊥ have equal perimeters for every unit vector u, K₁ is a body of revolution, and K₂ is not; so they are not even congruent. There are also such pairs with K₂ = UK₁ ≠ K₁ for a rotation U. In both cases there are uncountably many pairs, arbitrarily close to each other in C^m for every m. Idea: written with the gauge function, the linearization of the perimeter map is a Funk transform with a positive weight and splits into the modes cos jχ for a body of revolution; for long bodies with spherical ends the determinant of the mode 4 changes its sign when the side is bent in a suitable way, and a bifurcation argument (theorem of Nash and Moser, Brouwer degree) gives the second body. A second, independent proof uses long ellipsoids of revolution and needs only the implicit function theorem in Banach spaces. A numerical pair with aspect ratio 3 and relative distance 10⁻³ has equal perimeters up to 6·10⁻¹⁴. New as far as we can tell. Earlier result: uniqueness holds for bodies that are C²-close to the ball (radial functions with |∇ρ|, |∇²ρ| ≤ 0.1 min ρ; paper final). Open: whether constant perimeters force a ball (N114); convex bodies that are close to the ball only in the Hausdorff metric; the analogous questions in ℝⁿ, n ≥ 4, for other intrinsic volumes.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — disproved: the question of Gardner (Geometric Tomography, Problem 7.6, for two bodies) and of Alfonseca, Nazarov, Ryabogin and Yaskin (2023, Problem 4) has the answer NO: the perimeters of the central sections do not determine an origin-symmetric convex body in ℝ³. There are origin-symmetric convex bodies K₁, K₂ with C^∞ boundaries of positive curvature such that K₁ ∩ u^⊥ and K₂ ∩ u^⊥ have equal perimeters for every unit vector u, K₁ is a body of revolution, and K₂ is not; so they are not even congruent. There are also such pairs with K₂ = UK₁ ≠ K₁ for a rotation U. In both cases there are uncountably many pairs, arbitrarily close to each other in C^m for every m. Idea: written with the gauge function, the linearization of the perimeter map is a Funk transform with a positive weight and splits into the modes cos jχ for a body of revolution; for long bodies with spherical ends the determinant of the mode 4 changes its sign when the side is bent in a suitable way, and a bifurcation argument (theorem of Nash and Moser, Brouwer degree) gives the second body. A second, independent proof uses long ellipsoids of revolution and needs only the implicit function theorem in Banach spaces. A numerical pair with aspect ratio 3 and relative distance 10⁻³ has equal perimeters up to 6·10⁻¹⁴. New as far as we can tell. Near the ball, however, uniqueness holds if one of the two bodies is C²-close to the ball and the other one is close to it in the Hausdorff metric, with a stability estimate (N114; for two bodies with |∇ρ|, |∇²ρ| ≤ 0.1 min ρ with explicit constants, paper final). Open: whether constant perimeters force a ball if the body is not close to a ball (N114); two convex bodies that are both close to the ball in the Hausdorff metric only; the analogous questions in ℝⁿ, n ≥ 4, for other intrinsic volumes.'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: A. Rusu, thesis, University of South Carolina (2008) — the infinitesimal version when one of the bodies is the ball

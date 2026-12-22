@@ -24,7 +24,7 @@ class Dual:
         lo, hi = np.full(n, np.log(1e-280)), np.log(gap / 2)
         for _ in range(75):
             th = np.exp((lo + hi) / 2)[:, None]; D = np.where(left[:, None], -s.DX - th, -s.DX[R] + th); f = F(D)
-            up = np.where(left, f < 0, f > 0); lo = np.where(up, (lo + hi) / 2, lo); hi = np.where(up, hi, (lo * 0 + (lo + hi) / 2) if False else np.where(up, hi, np.log(th[:, 0])))
+            up = np.where(left, f < 0, f > 0); mid = np.log(th[:, 0]); lo = np.where(up, mid, lo); hi = np.where(up, hi, mid)
         th = np.exp((lo + hi) / 2)[:, None]; s.D = np.where(left[:, None], -s.DX - th, -s.DX[R] + th)       # D[w,k] = x_k - w
         s.nu = 1 / (s.m[None, :] / np.sin(s.D / 2) ** 2).sum(1)
         i, j = np.meshgrid(np.arange(n), np.arange(n), indexing="ij"); a = np.minimum(i, j); l = np.minimum(a + 1, n - 1)
@@ -37,7 +37,7 @@ class Dual:
         with np.errstate(divide="ignore", invalid="ignore"): r = 1j * np.exp(-1j * t / 2) / (2 * np.sin(t / 2))
         return np.where(t == 0, 0, r)
 
-    def T(s, al, be): return 1j * np.sqrt(np.outer(s.nu, s.nu)) * np.outer(be, al) * s.inv(-s.W.T)       # rows z, columns w; z - w = W[z,w]
+    def T(s, al, be): return 1j * np.sqrt(np.outer(s.nu, s.nu)) * np.outer(be, al) * s.inv(s.W)          # rows z, columns w; z - w = W[z,w]
     def X(s, T): return s.Phs.conj().T @ T @ s.Phs
 
     def comm(s, X): t = s.DX; x = np.array([float(a) for a in s.x]); return X * (-2j * np.sin(t / 2) * np.exp(1j * (x[:, None] + x[None, :]) / 2))
@@ -53,7 +53,6 @@ class Dual:
     def G(s, x, r): u = np.exp(1j * (np.array([float(a - x) for a in s.x]))); z = 1 - r; return (s.m * (u + z) / (u - z)).sum()
 
 
-Dual.T = lambda s, al, be: 1j * np.sqrt(np.outer(s.nu, s.nu)) * np.outer(be, al) * Dual.inv(s.W)
 sv = lambda A: np.linalg.svd(A, compute_uv=False)
 
 
@@ -155,14 +154,15 @@ def part2(rng):
 
 
 def part3(rng):
-    print("Part 3. several scales: x = sum lambda_m p(omega_m), digits 0,1,2, random masses; stages m = 2..M")
-    for M, ratio, sigma in ((4, 1e-2, 0.0), (5, 1e-2, 0.0), (5, 1e-2, 1.0), (5, 3e-3, 1.5)):
+    print("Part 3. several scales: x = sum lambda_m p(omega_m), dg digits, random masses; stages m = 2..M. A stage uses only arcs away from the atoms of nu used before,")
+    print("        so in these small models the mass of the arcs decreases with m; the ratio to that mass must stay bounded below, the norms bounded above.")
+    for dg, M, ratio, sigma in ((3, 5, 1e-2, 0.0), (3, 5, 1e-2, 1.0), (4, 4, 1e-2, 0.0), (4, 4, 3e-3, 0.7), (7, 3, 1e-3, 0.0), (7, 3, 1e-3, 1.0)):
         cells = [(mp.mpf(-1), 1.0)]; levels = []; lam = mp.mpf(1)
         for l in range(1, M + 1):
             new = []; levels.append([(c, mu, float(lam)) for c, mu in cells])
             for c, mu in cells:
-                q = np.exp(sigma * rng.normal(size=3)); q /= q.sum()
-                for p, w in zip((0.0, 0.37, 0.9), q): new.append((c + lam * mp.mpf(p + 0.05 * rng.random()), mu * w))
+                q = np.exp(sigma * rng.normal(size=dg)); q /= q.sum()
+                for i, w in enumerate(q): new.append((c + lam * mp.mpf((i + 0.4 * rng.random()) / dg), mu * w))
             cells = new; lam *= mp.mpf(ratio)
         d = Dual([c for c, _ in cells], [mu for _, mu in cells]); al, be, used, Ns = np.zeros(d.n), np.zeros(d.n), np.zeros(d.n, bool), []
         for l in range(1, M):
@@ -177,10 +177,10 @@ def part3(rng):
                 if all(abs(float(q["x"] - p["x"])) > 10 * (q["r"] + p["r"]) for p in fam): fam.append(q)
             a, b = sum(q["al"] for q in fam), sum(q["be"] for q in fam); al = al + a; be = be + b; used |= (a > 0) | (b > 0); Ns.append((int(1 / s), sum(q["mu"] for q in fam), sv(d.T(a, b))[0]))
         T = d.T(al, be); X = d.X(T); q = sv(d.comm(X))
-        print(f"  M={M} ratio={ratio} sigma={sigma}: atoms {d.n}, ||T||={sv(T)[0]:.2f}, ||X||={sv(X)[0]:.2f}, sing. values of XU-UX " + " ".join(f"{v:.1e}" for v in q[:5]))
+        print(f"  dg={dg} M={M} ratio={ratio} sigma={sigma}: atoms {d.n}, ||T||={sv(T)[0]:.2f}, ||X||={sv(X)[0]:.2f}, sing. values of XU-UX " + " ".join(f"{v:.1e}" for v in q[:5]))
         for N, mass, nr in Ns:
             f = 2 / N * (d.Pi(al, be, d.P2(N)) + d.Pi(al, be, d.P2(N + 1)) - d.Pi(al, be, d.P2(1)))
-            print(f"     N={N:.1e}: mass of the arcs {mass:.2f}, norm of the stage {nr:.2f}, -Im(D_N(X)1,1) = {-d.DN(X, N).imag:.4f} (formula of Lemma 3 (c): {f:.4f})")
+            print(f"     N={N:.1e}: mass of the arcs {mass:.2f}, norm of the stage {nr:.2f}, -Im(D_N(X)1,1) = {-d.DN(X, N).imag:.4f} (Lemma 3 (c): {f:.4f}), ratio to the mass {f / mass if mass else float('nan'):.3f}")
 
 
 if __name__ == "__main__":
