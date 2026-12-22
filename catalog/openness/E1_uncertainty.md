@@ -161,6 +161,7 @@
   - WebSearch "sharp constant Turan lemma exponential sums 4e" (5, paraphrased); "Turan-Nazarov inequality optimal constant" (5, paraphrased).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=medium for the asymptotic interval constant (low for measurable sets); key difficulty=the power-sum method falls short of the Chebyshev extremal (2e against 4), and complex exponentials lack the Chebyshev-system structure behind Remez's proof;
   suggested angle=numerically maximise sup_I|p|/sup_J|p| over frequencies and coefficients for small n to see whether exponential sums can beat T_{n−1}; if they cannot, try a proof via Langer's lemma (real zero counts) and interpolation at the zeros.
+- **Update 2026-12-22 (01:41 PT):** for ratios r = |I|/|J| ≤ 2 the best exponent found in print is that of L. Lorch and D. Russell (Varna 1987; Sofia 1988, 297–304), Corollary 2.1: sup_I|p| ≤ Cn·e^(3.3n√(r−1))·sup_J|p|. Halász (1983), Theorem 1, has 30n²·e^(6n√(r−1)). This says nothing about A_∞. Status unchanged: STILL OPEN.
 
 ### P004-Q6 / P005-Q6: One-sided uncertainty principle for decay in distribution
 - Statement: Suppose f and f̂ are both small only on ℝ_−, in the sense of decreasing majorants in distribution there: e.g. decay like e^{−Bx^p} and e^{−B′x^{p′}} with B^{1/p}B′^{1/p′} large, or tails Φ, Ψ with liminf_{a,b→∞} e^{Cab}(∫_a^∞Φ² + ∫_b^∞Ψ²) = 0. Must f ≡ 0?

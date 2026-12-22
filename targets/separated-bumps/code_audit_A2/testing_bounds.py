@@ -19,27 +19,31 @@ def growth(kind):
     if kind == "power": f = lambda t: np.where(t > 1, t ** 1.2, t)
     if kind == "stairs": f = lambda t: np.where(t > 1, 2.0 ** (4 * np.ceil(L(t) / 4 - 1e-12)) * (1 + 4 * np.ceil(L(t) / 4 - 1e-12)) ** 1.5, 0.0)
     if kind == "bigsteps":                        # Phi constant on long intervals, t/Phi far from monotone
-        ed = np.cumsum([0, 1, 2, 4, 8, 16, 32, 64]).astype(float)
+        ed = np.cumsum([0] + [2.0 ** j for j in range(14)])
         def f(t):
             x = L(t); k = np.clip(np.searchsorted(ed, x - 1e-12), 0, len(ed) - 1)
             return np.where(t > 1, 2.0 ** ed[k] * (1 + k) ** 2.0, 0.0)
     return f
-def integral(Phi, p):
-    x = np.linspace(0, 120, 240001)[1:]; t = 2.0 ** x
-    return float(np.sum((t / Phi(t)) ** (p - 1)) * (x[1] - x[0]) * math.log(2))
+def integral(Phi, p, x1):
+    """int_1^T (t/Phi)^(p-1) dt/t, T = 2^x1. For t <= T only: Phi may be replaced by infinity on (T,infty) if u/lambda_Q <= T,
+    without changing any norm. (For p = 1.4 the full integral is infinite for 'loglog' and 'stairs'.)"""
+    if x1 <= 0: return 0.0
+    m = max(2000, int(200 * x1)); x = (np.arange(m) + 0.5) * x1 / m
+    return float(np.mean(np.exp((p - 1) * math.log(2) * (x - np.log2(Phi(2.0 ** x))))) * x1 * math.log(2))
 def run(p, seed, trials, depth):
     rng = np.random.default_rng(seed); res = {}
     for kind in ("loglog", "power", "stairs", "bigsteps"):
-        Phi = growth(kind); I = integral(Phi, p) if p > 1 else 0; best = 0
+        Phi = growth(kind); best = (0, 0)
         for _ in range(trials):
             par = dict(kmax=2, thin=rng.random(), keep=[rng.uniform(0.5, 1), 1.0], spread=rng.choice([0.0, 1.0, 5.0]))
             R = build(rng, 1.0, 1.0, depth, par); N = nodes(R)
-            c = {}
+            c = {}; x1 = 0.0
             for q in N:
                 lam = lux(steps(q), q.vol, Phi); assert q.uQ <= 2 * lam * (1 + 1e-9)
                 c[q] = lam ** (-(p - 1))            # K_1 = 1
-            val, _ = best_v(R, c, p); best = max(best, val / R.mass)
-        res[kind] = (best, best / (1 + I))
+                x1 = max(x1, math.log2(max(h for _, h in steps(q)) / lam))
+            val, _ = best_v(R, c, p); val /= R.mass; best = (max(best[0], val), max(best[1], val / (1 + integral(Phi, p, x1))))
+        res[kind] = best
     for a in (0.2, 1.0):                           # Theorem B, alpha(t) = (1+log t)^(1+a)
         al = lambda t: (1 + math.log(t)) ** (1 + a); Ca = 1 + 1 / a; best = 0
         for _ in range(trials):

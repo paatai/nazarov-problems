@@ -114,3 +114,7 @@ G. Halász (Studies in Pure Mathematics, Birkhäuser, 1983, 259–269) can be us
 - Not verified by a second person, therefore not on the sheet: the better rate (30n²)^m exp(6n√(m(m+1)x/(1−x))) for unions of at most m intervals
   (same report, Section 8, improvement 1).
 - Sheet N234: item (vi), md5 of `problem.tex` ba25c1c005abbbe0616a93e65bd4f212. **N234 stays PARTIAL.** The paper (version 2) is corrected separately.
+
+## Later additions (01:41 PT, 22 December 2026)
+- The paper is corrected: version 2.1 of `paper/turan-small-sets/` states Propositions 10.2 and 10.3 without a hypothesis (10.2 (i) for δ ≤ 1/2, (ii) for δ ≤ 1/3). A second reading of the printed Section 10.2 is in `paper/turan-small-sets/READING_10_2.md`.
+- Sheet N234, item (vii): a linear rate for all measurable E in the middle of I, from the inequality across a gap in the middle (`targets/halasz-gap-inequality/AUDIT.md`). N234 stays PARTIAL.

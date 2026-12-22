@@ -287,4 +287,4 @@ $\sum_n(-1)^n\hat\varphi(n)=\varphi(\frac12)=0$.
 ```
 
 Bibliography additions (checked): A.~Bonami, Sz.~Gy.~R\'ev\'esz, \emph{Failure of Wiener's property for positive definite periodic functions},
-C.~R.~Math.\ Acad.\ Sci.\ Paris \textbf{346} (2008), 39--44, arXiv:0711.0676 (journal data to be confirmed before use).
+C.~R.~Math.\ Acad.\ Sci.\ Paris \textbf{346} (2008), no.~1--2, 39--44, DOI 10.1016/j.crma.2007.11.013, arXiv:0711.0676.

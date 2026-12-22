@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 22 December 2026. Statements: `blind_statements_A.md`, read at 01:01 PT. First version at 01:32 PT, before the literature search (01:37–01:39 PT); this final version at @END@ PT.
 
-**Disclosure.** The command that opened the statements file also listed the target folder, before I had read the rule against this. I saw file names, sizes and times (`constructor_A.md`, `constructor_A2.md`, `code_A`), nothing else. No other file of the folder was opened. All proofs below were found and written before any search in the literature.
+**Disclosure.** The command that opened the statements file also listed the target folder, before I had read the rule against this. I saw file names, sizes and times (`constructor_A.md`, `constructor_A2.md`, `code_A`), nothing else. No other file of the folder was opened. All proofs below were found and written before any search in the literature, except Section 5.1, which was written after the search because the question treated there comes from [IJN].
 
 ## Verdict table
 
@@ -225,7 +225,7 @@ for ρ_0 < ρ < D_0+1, and e(D_0+1) = 0. So e = 0, g is constant on the cone |a�
 
 ## 8. Checks
 
-*Special cases.* n = 1: Theorem 1 is trivial (each component is a ball that touches the complement), and the proof gives this measure. U a ball, a square, a punctured disc: see the formulas in Section 2. U = R^n∖{0}, n ≥ 2: d = |x| is unbounded, ν = 0, and the identity fails; so the hypothesis sup_U d < ∞ (here: U bounded) cannot be dropped completely. U a half-space: d is unbounded, but the identity holds; for y = (0,…,0,1) both sides are (n−1)|B_1^{n−1}|∫_{1/2}^∞ s^{−n}(2s−1)^{(n−1)/2} ds = σ_n.
+*Special cases.* n = 1: Theorem 1 is trivial (each component is a ball that touches the complement), and the proof gives this measure. U a ball, a square, a punctured disc: see the formulas in Section 2. U = R^n∖{0}, n ≥ 2: d = |x| is unbounded, ν = 0, and the identity fails; so the hypothesis sup_U d < ∞ (here: U bounded) cannot be dropped completely. U a half-space {x_n > 0}: d is unbounded, but the identity holds; for y = (0,…,0,1), and by scaling and translation for all y, ν(Ω_y) = (n−1)|B^{n−1}|∫_{1/2}^∞ s^{−n}(2s−1)^{(n−1)/2} ds = σ_n, where |B^{n−1}| is the volume of the unit ball of R^{n−1}.
 
 *Numerics* (`code_blind_A/`, one process, `nice -n 10`; evidence only, not used in the proofs).
 - `check_thm1.py`: ν(Ω_y)/σ_n for random finite sets F in dimensions 2, 3, 4, 5: exactly 1.00000 in dimension 2, and 1 within the statistical error (0.002) in dimensions 3–5. Square, unit ball (n = 2, 3, 5) and punctured disc with the explicit measures: 1 up to the quadrature error (at most 0.0006 for the square near its boundary, 10^{−6} for the others).
@@ -235,7 +235,7 @@ for ρ_0 < ρ < D_0+1, and e(D_0+1) = 0. So e = 0, g is constant on the cone |a�
 
 ## 9. Literature
 
-Searched 01:37–01:39 PT, after the proofs had been written down: web search, the arXiv interface (nine queries, newest first) and a second preprint server. No text from a copy of this repository appeared.
+Searched 01:37–01:39 PT, after the proofs had been written down: web search (eight queries), the arXiv interface (nine queries, newest first) and the listing of classical analysis on a second preprint server. No text from a copy of this repository appeared.
 
 - **n = 1.** A. K. Lerner, *Some remarks on the Fefferman–Stein inequality*, J. Anal. Math. 112 (2010), Section 4: ||Mf||_p ≥ (p/(p−1))^{1/p}||f||_p on R, by the rising sun lemma. (Read on the author's page.)
 - **All n, not sharp for balls.** [IJN] P. Ivanisvili, B. Jaye, F. Nazarov, *Lower bounds for uncentered maximal functions in any dimension*, Int. Math. Res. Not. 2017, no. 8, 2464–2479, arXiv:1602.05895. Theorem 1: for every centrally symmetric convex body some constant A(p,n) > 1; the proof for the uncentered operator gives (1+1/((p−1)B(n)))^{1/p} with the Besicovitch constant B(n), and "we do not know what the true dependence should be". Corollary 1: the constant (p/(p−1))^{1/p} for the family of all parallelepipeds with parallel sides; the question whether it is the best possible is asked there (see Section 5.1).

@@ -1,32 +1,35 @@
 # Curated by Paata Ivanisvili
-# Theorem A on long chains Q_0 > Q_1 > ... (halving, full mass, one or two heights of u): the quotient of testing_bounds.py must saturate.
+# Theorem A on long chains Q_0 > Q_1 > ... > Q_n, |Q_k| = 2^-k, with one or two heights of u: the worst v is known exactly (greedy LP).
+# Prints int(sum u_Q 1_Q)^p v / ((1+I(T)) K_1 u(R)), I(T) = int_1^T, T = max u/lambda_Q; must stay bounded as n grows.
 import sys, numpy as np
 sys.setrecursionlimit(20000)
 from trees import *; from testing_bounds import growth, integral, lux
-def chain(n, heights, split):
-    """u = sum of heights[j] on nested sets; cube k has volume 2^-k; the mass of the lowest heights leaves at generation split"""
-    root = None; prev = None
-    H1, H2 = heights; vol = [2.0 ** -k for k in range(n + 1)]
+def chain(n, H1, H2, split, th):
+    """mass th of height H1 leaves the chain at generation split, mass 1-th of height H2 sits in the last cube"""
+    top = None; prev = None
     for k in range(n + 1):
-        q = Node(); q.vol = vol[k]; q.kids = []; q.parent = prev; q.depth = n - k; q.x = None; q.atoms = []
-        rem = vol[k] - (vol[k + 1] if k < n else 0.0)
-        if k == split: q.atoms.append((min(rem, 1 / H1), min(H1, 1 / rem))); rem -= min(rem, 1 / H1)
-        if k == n: q.atoms.append((min(rem, 1 / H2), min(H2, 1 / rem))); rem -= min(rem, 1 / H2)
+        q = Node(); q.vol = 2.0 ** -k; q.kids = []; q.parent = prev; q.depth = n - k; q.x = None; q.atoms = []
+        rem = q.vol - (2.0 ** -(k + 1) if k < n else 0.0)
+        if k == split and th > 0: a = min(rem / 2, th / H1); q.atoms.append((a, th / a)); rem -= a
+        if k == n: a = min(rem, (1 - th) / H2); q.atoms.append((a, (1 - th) / a)); rem -= a
         if rem > 0: q.atoms.append((rem, 0.0))
-        if prev is not None: prev.kids.append(q)
-        else: root = q
+        if prev is None: top = q
+        else: prev.kids.append(q)
         prev = q
-    def fin(q):
-        for c in q.kids: fin(c)
-        q.mass = sum(a * b for a, b in q.atoms) + sum(c.mass for c in q.kids); q.uQ = q.mass / q.vol
-    fin(root); return root
-for p in (2.0, 1.4, 3.0):
-    for kind in ("loglog", "power", "stairs", "bigsteps"):
-        Phi = growth(kind); I = integral(Phi, p); out = []
-        for n in (10, 25, 50, 100, 200, 400):
-            best = 0
-            for H1, H2, sp in ((2.0 ** (n + 1), 2.0 ** (n + 2), n // 2), (2.0 ** (n // 2 + 1), 2.0 ** (n + 5), n // 2), (2.0 ** (n + 9), 2.0 ** (n + 1), n // 3)):
-                R = chain(n, (H1, H2), sp); c = {q: lux(steps(q), q.vol, Phi) ** (-(p - 1)) for q in nodes(R)}
-                best = max(best, best_v(R, c, p)[0] / R.mass / (1 + I))
-            out.append("n=%d %.3f" % (n, best))
-        print("p=%.1f %-9s I=%.2f : %s" % (p, kind, I, ", ".join(out)), flush=True)
+    while prev is not None:
+        prev.mass = sum(a * b for a, b in prev.atoms) + sum(c.mass for c in prev.kids); prev.uQ = prev.mass / prev.vol; prev = prev.parent
+    return top
+if __name__ == "__main__":
+    for p in (2.0, 1.4, 3.0):
+        for kind in ("loglog", "power", "stairs", "bigsteps"):
+            Phi = growth(kind); out = []
+            for n in (12, 25, 50, 100, 200, 400):
+                if p * n > 850: continue
+                best = 0
+                for e1, e2, sp, th in ((1, 1, 0, 0.0), (1, 2, n // 2, 0.5), (n // 2, 5, n // 2, 0.5), (9 - n // 3, 1, n // 3, 0.9), (0, 20, 2 * n // 3, 0.1)):
+                    R = chain(n, 2.0 ** (n + e1), 2.0 ** (n + e2), sp, th); c = {}; x1 = 0.0
+                    for q in nodes(R):
+                        st = steps(q); lam = lux(st, q.vol, Phi); c[q] = lam ** (-(p - 1)); x1 = max(x1, np.log2(max(h for _, h in st) / lam))
+                    best = max(best, best_v(R, c, p)[0] / R.mass / (1 + integral(Phi, p, x1)))
+                out.append("n=%d %.2f" % (n, best))
+            print("p=%.1f %-9s: %s" % (p, kind, ", ".join(out)), flush=True)

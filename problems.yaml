@@ -2798,6 +2798,7 @@ problems:
   - tortuosity of random curves
   - isotropy
   recorded: '2026-12-22 01:40 PT'
+  recorded_commit: '4939d739'
 - id: N092
   slug: nodal-components-of-high-energy-eigenfunctions-o
   title: Nodal components of high-energy eigenfunctions on a perturbed sphere

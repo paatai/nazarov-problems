@@ -18,3 +18,24 @@ N= 7  A2 0.250 | square functions 3.077 2.253 | T0 testing 9.576 6.116 || sparse
 N= 8  A2 0.250 | square functions 3.097 2.360 | T0 testing 9.630 6.199 || sparse testing 14.28 (dual 1.66), /(N+1)^2: 0.176
 N= 9  A2 0.250 | square functions 3.107 2.468 | T0 testing 9.657 6.309 || sparse testing 17.45 (dual 1.74), /(N+1)^2: 0.174
 N=10  A2 0.250 | square functions 3.112 2.528 | T0 testing 9.670 6.366 || sparse testing 20.91 (dual 1.80), /(N+1)^2: 0.173
+N=11  A2 0.250 | square functions 3.115 2.589 | T0 testing 9.677 6.395 || sparse testing 24.67 (dual 1.85), /(N+1)^2: 0.171
+
+== hilbert_check.py
+(A) pair (sigma_N, w_N); the chain has N+1 cubes
+  J=1 N= 3: norm of H  2.172   quadratic mean of |H sigma|/a^j on P_N  0.901   (sparse sum 4; 8 pieces)
+  J=1 N= 4: norm of H  2.229   quadratic mean of |H sigma|/a^j on P_N  1.072   (sparse sum 5; 16 pieces)
+  J=1 N= 5: norm of H  2.260   quadratic mean of |H sigma|/a^j on P_N  1.166   (sparse sum 6; 32 pieces)
+  J=1 N= 6: norm of H  2.277   quadratic mean of |H sigma|/a^j on P_N  1.215   (sparse sum 7; 64 pieces)
+  J=1 N= 7: norm of H  2.285   quadratic mean of |H sigma|/a^j on P_N  1.240   (sparse sum 8; 128 pieces)
+  J=1 N= 8: norm of H  2.289   quadratic mean of |H sigma|/a^j on P_N  1.253   (sparse sum 9; 256 pieces)
+  J=1 N= 9: norm of H  2.292   quadratic mean of |H sigma|/a^j on P_N  1.260   (sparse sum 10; 512 pieces)
+  J=1 N=10: norm of H  2.293   quadratic mean of |H sigma|/a^j on P_N  1.263   (sparse sum 11; 1024 pieces)
+  J=2 N= 3: norm of H  2.226   quadratic mean of |H sigma|/a^j on P_N  0.895   (sparse sum 4; 43 pieces)
+  J=2 N= 4: norm of H  2.282   quadratic mean of |H sigma|/a^j on P_N  1.072   (sparse sum 5; 211 pieces)
+  J=2 N= 5: norm of H  2.303   quadratic mean of |H sigma|/a^j on P_N  1.169   (sparse sum 6; 931 pieces)
+  J=2 N= 6: norm of H  2.309   quadratic mean of |H sigma|/a^j on P_N  1.219   (sparse sum 7; 3907 pieces)
+(B) modified pair, chain of m cubes, ratio of consecutive cubes at most 2^(r+2)
+  J=1 r=3 m=  8: norm of H  2.111   quadratic mean of |H sigma|/a^j on E_P  1.316   (sparse sum >= 8; 54 pieces)
+  J=1 r=4 m= 16: norm of H  2.113   quadratic mean of |H sigma|/a^j on E_P  1.338   (sparse sum >= 16; 234 pieces)
+  J=1 r=5 m= 32: norm of H  2.112   quadratic mean of |H sigma|/a^j on E_P  1.344   (sparse sum >= 32; 978 pieces)
+  J=2 r=3 m=  8: norm of H  2.123   quadratic mean of |H sigma|/a^j on E_P  1.324   (sparse sum >= 8; 2810 pieces)
