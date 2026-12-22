@@ -339,3 +339,14 @@ values $u(0,t')$ at later times. (3) and (4) follow from the same uniform estima
 \noindent\emph{What remains.} Larger $\beta$ (the $L^2$ region and the rest of weak disorder) for a fixed realisation; forcing that is
 correlated in time or not Gaussian; the lattice. For $t\to\infty$ statement (4) is false for some $\Psi=o(|x|)$ (see above).
 ```
+
+## Errata after the audit (21 December 2026, 23:55 PT)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction found no error in a proof. The following corrections concern the text around the theorems.
+
+- **F1.** Section 5, Remark (1) ("In (d) the answer is probably no …") is withdrawn: it argues with the normalised functions 𝒢_v, but only the quotients 𝒢_v(y,t)/𝒢_v(0,t) enter Theorem 2; its exponent is also wrong (for |Ψ| ~ |x|^σ the velocity at time t is of order t^{−(1−σ)/(2−σ)}). Item (d) reads: "(d) whether in Theorem 2 one β works for all σ < 1; in this proof the dependence comes from the union bound."
+- **F2.** Section 5, last row of the table: attraction in probability as t → ∞ for all Ψ = o(|x|) holds for β ≤ β₀(d,φ) and φ of any sign. It follows from Theorem 1(v): by stationarity of the noise (u(·,t)/u(0,t), 𝒢_b(·,t)/𝒢_b(0,t)) for data at time 0 has the same law as (u_t(·,0)/u_t(0,0), 𝒢_b(·,0)/𝒢_b(0,0)) for the same data at time −t. The counterexample to almost sure convergence is proved for φ ≥ 0.
+- **F3.** Section 5, "So for small coupling and this class of forcing nothing of the question remains open." reads: "So for this class of forcing and small coupling all readings of the question are answered; for almost sure attraction as t → ∞ the bound on β may depend on σ."
+- **F4.** Section 1: "PROVED" refers to the class of forcings named there. The source states the conjecture without naming a class of forcings.
+- **F5.** Section 6, row on Theorem 1(iii): add that [Ch26, Section 1] formulates a Martin representation of the invariant measures of the linear equation as a conjecture (annealed form, general spaces), and that for d = 1 at temperature zero (directed landscape) eternal solutions are classified by F. Rassoul-Agha and M. Sweeney, arXiv:2605.21366.
+- **F6.** Section 8: the environment `theorem*` is not defined on the sheet; the first line must name the class of forcings; in item (4) β₀(d,φ,σ) depends on σ in this proof. The text on the sheet replaces Section 8.

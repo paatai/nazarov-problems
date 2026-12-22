@@ -1,0 +1,5 @@
+unit ball                      8 int_K h_PiT = 8.00000000 (via D^2H) 8.00000000 (via projections)   8-I = -0.00000000   remainder = 0.00000000   min fibre term 7.0e-39   solvability defect 2.0e-17
+ellipsoid                      8 int_K h_PiT = 8.00000000 (via D^2H) 8.00000000 (via projections)   8-I = -0.00000000   remainder = 0.00000000   min fibre term 2.8e-37   solvability defect 2.6e-12
+quartic body                   8 int_K h_PiT = 7.97161091 (via D^2H) 7.97161085 (via projections)   8-I = 0.02838915   remainder = 0.02838910   min fibre term 1.2e-08   solvability defect 1.9e-11
+sum of two ellipsoidal norms   8 int_K h_PiT = 7.95248362 (via D^2H) 7.95246187 (via projections)   8-I = 0.04753813   remainder = 0.04751230   min fibre term 9.6e-06   solvability defect 1.6e-13
+l_4 ball                       8 int_K h_PiT = 7.91679293 (via D^2H) 7.91679385 (via projections)   8-I = 0.08320615   remainder = 0.08320810   min fibre term 8.0e-12   solvability defect 1.1e-09

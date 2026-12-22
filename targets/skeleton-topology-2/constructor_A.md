@@ -197,3 +197,17 @@ positive probability.
 
 \emph{Still open:} a complete description of the finite configurations that occur.
 ```
+
+## 14. Errata after the audit (22 December 2026)
+
+No theorem and no step of a proof changes. The numbers F1–F7 refer to `audit_hostile_A.md`, §2. The text above is unchanged (md5 2edb8324ee63c6ec35be81d88c0f107d).
+
+- **F1 (reading; §§10, 13).** The answer "yes" to Question 12.5 is for finite parts whose faces are known, that is, for a finite set of basins with the graph formed by their boundaries; equivalently for the degrees of the vertices. In this reading every admissible configuration whose graph has a vertex of degree one is excluded almost surely. For finite subgraphs without this information Theorem 2 excludes nothing, and in fact nothing is excluded: every finite plane multigraph occurs (`audit_hostile_A.md`, §7, checked in `check_additions_B.md`). This settles the reading that §10 (caveat) and `constructor_A2.md` leave open.
+- **F2 (credit; §§8, 11).** Maxima of degree two between two saddles had been found in the project before: `targets/gef-basins/killer.md`, §1.2 (g_δ(z) = (z²+1)exp(−(½+δ)z²+z⁴), with a sketch of a proof), `targets/gef-basins/computation.md`, §6.4 (numerics), and the certified double edge of `paper/gef-basins`, Theorem B(i). Theorem 4 is the first complete analytic proof.
+- **F3 (§9, item 1).** For "φ_n equal for odd n ≤ N, 0 otherwise" one has T = 0. Correct example: φ_n = 1 for all n ≤ N, where |T|/2S = 1−1/N.
+- **F4 (§13).** Replace "the polynomial (z−1)∏_j(z−β_j)(1−β̄_jz), for which the circle |z| = 1 is invariant under the flow" by "the polynomial g(w) = P(w/R), P(z) = (z−1)∏_{j≤n}(z−β_j)(1−β̄_jz), R² = n+½, for which the circle |w| = R is invariant under the flow". "Approximates every entire function" means: uniformly on compact sets.
+- **F5 (§6, proof of Lemma 5).** h_f is zero-free on D(a,3δ); this is needed because D(a_f,2δ) is not contained in D̄(a,2δ).
+- **F6 (§10, "Natural conjecture").** To be read as a question.
+- **F7 (§§4, 11).** [NSV], §12.3, asserts (A2) in passing ("since almost surely each saddle point is connected with two sinks"), without proof. "The leading term of the mean first passage time" should read "the leading non-constant term". Literature to be cited for the Neumann problem with a sink on the boundary: D. S. Grebenkov, Phys. Rev. Lett. 117 (2016), 260201 (exact formula in terms of the conformal map; critical points are not discussed).
+
+*Shorter proofs found by the two readers* (used on the sheet): the identity 2S−Re(s_0T) = Σ_{m≥1}(m−½)|b_m−b_{m−1}|², b_n = s_0ⁿφ_n, b_0 = 0, in place of Lemma 2 (`blind_reconstruction_A.md`, §1.3; `audit_hostile_A.md`, §5.1); it also shows that V decreases strictly along every hyperbolic geodesic that ends at the sink, and |∇V| ≥ ½·(conformal radius). Explicit equidistributed zeros in place of the quadrature argument in §7(b) (`blind_reconstruction_A.md`, §5.2).

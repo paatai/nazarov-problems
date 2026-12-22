@@ -75,9 +75,9 @@ Notation of the manuscript: n = space dimension, d = n−1, p_c = 2n/(n−1), h 
 
 ## 5. Numerical tests (evidence only; own programs)
 
-* *Conserved current:* n = 2, 3, 4, four random modes, 50 digits: relative column divergence < 2·10^{−28}, |(∂Φ)χ| < 10^{−49}.
+* *Conserved current:* n = 2, 3, 4, four random modes, 50 digits: relative column divergence < 2·10^{−28} (difference quotients with step 10^{−14}), |(∂Φ)χ| < 10^{−50}.
 * *Cofactor divergence:* symbolic, m = 2, 3, three slots, random polynomials of degree ≤ 4: identically zero.
-* *Both identities behind Prop. 4.2, with moving fibres:* n = 2, w₀ = 1/2, a/10 replaced by 3/10, λ = 3, z = (T,τ) = (0.4;0.8,0.5), an arbitrary v = ρr with ρ depending on all nine real variables (no equation is imposed; the identities do not need one), three waves with ξ = (0,3), (1,3), (−1,4). Laplacian in z by an eighth order difference scheme, fibre integrals by Gauss and trapezoidal rules. (ii): Δ_zE_z(v) = −952.17317, λ^{−1}∫det H(B₀+v) = −952.17350, relative difference 3·10^{−7}. (i): Δ_z∫(−v)A_{TT} = 23.5263630, boundary term minus ∫A:H(v) = 16.8947795+6.6315862 = 23.5263657, relative difference 2·10^{−7}. So there is no missing wall term.
+* *Both identities behind Prop. 4.2, with moving fibres:* n = 2, w₀ = 1/2, a/10 replaced by 3/10, λ = 3, z = (T,τ) = (0.4;0.8,0.5), an arbitrary v = ρr with ρ depending on all nine real variables (no equation is imposed; the identities do not need one), three waves with ξ = (0,3), (1,3), (−1,4). Laplacian in z by an eighth order difference scheme, fibre integrals by Gauss and trapezoidal rules (840 000 nodes). (ii): Δ_zE_z(v) = −952.173828, λ^{−1}∫det H(B₀+v) = −952.173833, relative difference 5·10^{−9}. (i): Δ_z∫(−v)A_{TT} = 23.52636492, boundary term minus ∫A:H(v) = 16.89477873+6.63158614 = 23.52636486, relative difference 3·10^{−9}. (With 508 000 nodes the differences are 3·10^{−7} and 2·10^{−7}, for two difference steps; so they come from the quadrature and decrease.) So there is no missing wall term.
 
 ## 6. Places where I added a sentence (no gap)
 
@@ -127,3 +127,6 @@ Human accounts: X. Wang, expository paper, arXiv:2611.30274v2 (24 November 2026)
 ```
 
 (The first line presupposes that the other reader of this round agrees.)
+
+---
+Last revision: 00:05 PT, December 22, 2026 (numbers of Section 5, equation numbers).

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N091 (large nodal components): sketch of ideas
 
-Started 22:47 PT, 21 December 2026. First version 23:40 PT. Main problem of this task: **N091** (upper bound for the mean number
+Started 22:47 PT, 21 December 2026. First version 23:33 PT. Main problem of this task: **N091** (upper bound for the mean number
 of large components). Second problem: N093 (folder `nodal-domain-tail`).
 
 Notation: wavelength = 1 in the plane (random plane wave F, covariance J_0(|x-y|)), 1/n on the sphere. nu_R = density of nodal

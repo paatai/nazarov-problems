@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Claims (N013, item (c)): every bounded X with compact K = XU_1 - U_2X is, up to a factor, the overlap J_2^*J_1 of reducing subspaces of two unitary operators W_1, W_2 whose difference has the same rank and lies in the same Schatten classes as K (singular if U_1, U_2 are singular and K is trace class). For K = BA^* of finite rank r: there is X with norm <= 1 iff there is an analytic r x r matrix function F with Re F >= P[M_A], 4 Re F^{-1} >= P[M_B]. Canonical form through Clark pairs; matrix A_2 and multiplicity bounds; counterexamples to Kapustin's conjecture with X = I.
+Time: Tue Dec 22 12:01:49 AM PST 2026
+md5 of constructor_A.md: 726c8017fdecf4002d0a8dd0760f6063
+md5 of blind_statements_A.md: a1fecdd81bcaa923d2ab22c7371660d5

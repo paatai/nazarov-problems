@@ -449,3 +449,17 @@ $\delta/\lambda\approx n^2D^{\theta_p}$. (3) For $c_t=(f_t-F)_+$ a weighted sum 
 
 \emph{Still open:} graph-dependent two-sided bounds for $p\ne2$; the dependence of the constants on $p$.
 ```
+
+---
+
+## Errata after the audit (21 December 2026, 23:55 PT)
+
+Required by `audit_hostile_A.md`; no proof is affected. The text above is unchanged.
+
+1. *Theorem 5 (Section 1).* The range 0 < ε ≤ 1/2 has to be added. For p ≥ 2 the statement is false for ε close to 1: on the path of Section 12(b) with f₀ = 1_I the sweep v_n, …, v_1 leaves the value 1 at v_n.
+2. *Section 15, table, first row.* "The range used in all theorems of the source" is wrong. Correct: 0 < ε ≤ 1/2 is the range of the theorems of the source for 1 < p < ∞ (Theorems 1.2(b), 1.9(b)); Theorem 1.3(a) (p = ∞) is stated for 0 < ε < 1 with log(2/ε), and Theorem 1.7 gives no range.
+3. *Section 18.* "Finite connected graph" means "finite connected *simple* graph", as in the source. For multigraphs the bounds are false.
+4. *Section 18.* "The upper bounds also hold for updates in an arbitrary order" is to be replaced by the statement of Theorem 5: the bound counts sweeps, that is, consecutive blocks of updates that contain every inner vertex.
+5. *Sections 1, 15, 18, sharpness for 1 < p < 2.* This is now Theorem 7 of `constructor_A2.md`. A lower bound of the same form, with the number of all vertices, was proved earlier by Gan, Peres and Zuo (arXiv:2512.05424v2, Theorem 4.8, unrefereed).
+6. *Section 18, consensus.* For p = 2 the bound without log n was known (Elboim–Peres–Peretz, Theorem 2.1(b)).
+7. *Section 1, "C_p blows up as …".* This is a statement about the constants that the proof produces; they also grow as p → ∞. Nothing is known about the best constants.

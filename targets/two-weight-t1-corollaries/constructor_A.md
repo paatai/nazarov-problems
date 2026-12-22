@@ -237,3 +237,15 @@ non-degenerate kernels.
 \item \emph{Open.} $p\ne2$; indicator tests for non-degenerate kernels other than the Riesz vector in $\mathbb R^n$, $n\ge2$; degenerate kernels; a Cotlar--Sadosky criterion.
 ```
 Bibliography: [LSVW] J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079v1 (2026), preprint.
+
+## 15. Errata after the audit (22 December 2026)
+No statement and no argument of Sections 1–10 changes. Corrections of wording and credits (hostile audit A, Sections 6, 8 and 12; blind reconstruction A, Section 10):
+- E1. Sections 2, 11, 13: the proof of (H) has now been re-derived by two readers of this project (`catalog/recheck/sweep2_A.md`, block N017; `catalog/recheck/second_check_N017.md`, complete check of the whole preprint); no gap was found. The source is still an unrefereed preprint, so A, B, C remain conditional on (H).
+- E2. Section 1, (H): the proof in the preprint uses only dyadic cubes with null boundary, so tests on closed cubes suffice. For d = n, t ≡ 0 the space 𝒫(Q) of the preprint is the space of all real polynomials of degree ≤ n, and its 𝒜_2 is the quantity of Section 1.
+- E3. Sections 12, 14 (corrigendum): the version of 2022/2023 (arXiv:2111.06277v4, Theorem 1; J. Funct. Anal. 285 (2023), 110139) is Theorem C for smooth kernels. An error was found in its Lemma 4. In the corrected version (arXiv:2111.06277v5, Theorem 2, Corollary 4, Remark 8; corrigendum J. Funct. Anal. 287 (2024), 110531) one of the two cube tests is replaced by tests on all measurable subsets of cubes, or by the weak-type (2,2) inequality. Theorem C (p = 2) was also stated in arXiv:2308.15739v1–v2 (Theorem 1) and restricted to the vector of Riesz transforms from v3 on.
+- E4. Section 8 (D1): known in substance. E. T. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, arXiv:1310.4484v3, Remark 1: σ, w on the x-axis of the plane, second Riesz transform zero.
+- E5. Section 7 (Prop. 7.3) and the necessity of A_2 for Stein elliptic kernels are known in substance: E. T. Sawyer, arXiv:1907.10734v2, Theorem 3; arXiv:2111.06277v4, Lemma 10 (independent of the erroneous Lemma 4). For n = 1 the reduction to indicators with the normalization sup_Q|p|·σ(Q)^{1/2} is Lemma 2 of arXiv:1907.10734; Prop. 6.1 has the stronger normalization ‖p1_Q‖_{L²(σ)}, which (H) needs.
+- E6. Section 14, item *Limits*: "for arbitrary measures … can only be expected for non-degenerate kernels" (for doubling measures one elliptic direction is enough, by C).
+- E7. Section 12: two manuscripts cited in the preprint as submitted (two-weight Cauchy integrals on Lipschitz graphs; rank-one Dunkl–Riesz transforms) are not public; an overlap with special cases of B cannot be excluded.
+- E8. Section 9: a simpler example, with one kernel and one pair of measures for all d and all orders of smoothness, is in Section 7 of `blind_reconstruction_A.md`.
+- E9. In Theorem A the term 𝒜_2 is redundant: Step 1 of the proof of Prop. 5.1 uses N only through the full test on 1_Q, so 𝒜_2 ≤ C(B_0+B_0^t) and N ∼ B_n+B_n^t (remark of the auditor, hostile audit A, Section 5; not yet checked by a second reader).

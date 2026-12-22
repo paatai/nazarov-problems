@@ -1,0 +1,13 @@
+--- a/main.tex
++++ b/main.tex
+@@ -675,6 +675,10 @@
+ For one fixed $V$ our method does not give $D(\varphi_j)=o(\lambda_j)$ along a subsequence of density one. If $E$ is close to the maximum of $\bar V$, then in general there is a set of points $x$ of positive measure for which $C_x$ does not meet $\{\bar V=E\}$. Near such points the eigenfunctions are small, and we have no better bound for the number of nodal domains than the general bound by the area. For the potentials in Theorem~\ref{t:main} this happens only for a small portion of the values $E$. Condition \eqref{eq:T} is needed because otherwise the limit measure $\nu$ is not unique, and the ratio of the two amplitudes is not determined by $\bar V$ and $E$.
+ \end{remark}
+ 
++\begin{remark}[The right-hand side in Theorem~\ref{t:criterion}]\label{r:positive}
++If \eqref{eq:T} holds, then $\sph\setminus\cG(b,E)$ has positive measure. So there is no sequence of eigenfunctions for which Theorem~\ref{t:criterion} gives $D(\varphi)=o(\lambda)$. To prove this, suppose that almost every $C_x$ meets $\{b=E\}$ in exactly four points. Since $C_x=-C_x$, almost every $C_x$ meets $\Gamma$ in exactly two points. By Crofton's formula $4\,\mathrm{length}(\Gamma)=\int_{\sph}\#(C_x\cap\Gamma)\,d\sigma(x)=8\pi$, so $\Gamma$ has length $2\pi$. Let $p,p'$ divide $\Gamma$ into two arcs of length $\pi$. Let $y\in\Gamma$, $s=\dist(y,p)$ and $s'=\dist(y,p')$. Then $s+s'\le\pi$. Since $\Gamma\cap(-\Gamma)=\emptyset$, we have $p'\ne-p$ and $|s-s'|\le\dist(p,p')<\pi$. Hence $y\cdot(p+p')=\cos s+\cos s'\ge0$, with equality only if $s+s'=\pi$. In the case of equality the arc of $\Gamma$ from $p$ to $p'$ through $y$ consists of two geodesic segments. As $\Gamma$ is smooth, this arc is one geodesic of length $\pi$, and $p'=-p$, a contradiction. So $\Gamma$ lies in the open hemisphere $\{y\cdot(p+p')>0\}$, and $C_x$ does not meet $\Gamma$ if $x$ is close to $(p+p')/|p+p'|$. This contradicts our assumption.
++\end{remark}
++
+ \begin{remark}[Quadratic potentials]\label{r:quadratic}
+ For $\eps=0$ the mean of $V_\eps$ is $b_0$, and the restriction of $b_0$ to $C_x$ has the form $A+B\cos(2\theta-2\theta_0)$. So the slopes at the four points are equal in modulus, $\cG(b_0,E)$ is empty for every $E$, and Theorem~\ref{t:criterion} gives nothing. In this case the variables separate in sphero-conal coordinates, and the nodal lines of the separated eigenfunctions cross each other. So terms of higher degree are essential in Theorem~\ref{t:explicit}.
+ \end{remark}

@@ -24,7 +24,7 @@ int main(int argc, char** argv) {
       for (int i = 1; i < 60; i++) { R t = b.lo + (b.hi - b.lo) * i / 60; R v = fabsq(pos(-s, A.Ninv(t)) - (t - 1)); if (v > nu) nu = v; }
       T = T0; T.advance(A, gap); T.measure(s);
       R zb = expq(-kap * (T0.X + D + 1.5Q));
-      printf("place %d pass %d  zeta_b=%s  sup|bhat'|=%s  sup|nu|=%s  -> next window: sup|E'|=%s  osc(E)/2=%s  factor=%s  factor/zeta_b=%s\n", j + 1, k + 1, S(zb, 2).c_str(), S(mb, 2).c_str(), S(nu, 2).c_str(), S(T.supEp, 3).c_str(), S(T.supE, 3).c_str(), S(T.supE / prev, 2).c_str(), S(T.supE / prev / zb, 2).c_str());
+      printf("place %d pass %d  zeta_b=%s  sup|bhat'|=%s  sup|nu|=%s  -> next window: sup|E'|=%s  osc(E)/2=%s  factor=%s  factor/zeta_b=%s  flux/osc=%s\n", j + 1, k + 1, S(zb, 2).c_str(), S(mb, 2).c_str(), S(nu, 2).c_str(), S(T.supEp, 3).c_str(), S(T.supE, 3).c_str(), S(T.supE / prev, 2).c_str(), S(T.supE / prev / zb, 2).c_str(), S(fabsq(T.Ex(T.X + 1.2Q) - T.Ex(T.X + 0.2Q)) / T.supE, 1).c_str());
       fflush(stdout); prev = T.supE;
       if (k + 1 < np) {                        // transport the new potential back to the same place by a translation
         Fun F = T.Ex; R sh = T.X - T0.X; E = Fun::build(T0.X, T0.X1 - 0.02Q, P, m, [&](R x) { return F(x + sh > F.b ? F.b : x + sh); }); }

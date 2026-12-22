@@ -13,6 +13,7 @@ Scope: 23 candidate IDs from P009, P011, P013, P018, P024, P032, P043, P077, P08
 
 - 2026-12-21: P032-Q1 and P032-Q2 are now SOLVED (preprint); see the last lines of their blocks. The table gives the counts of 2026-12-06.
 - 2026-12-21: P077-Q3 is now PARTIALLY SOLVED, and answered by this project in the form of the restatement; see the last line of its block.
+- 2026-12-22: P087-Q1 and P087-Q2 are now PARTIALLY SOLVED (preprint), and solved completely by this project; see the last lines of their blocks.
 
 The UNCLEAR entries (2026-12-06) are of two kinds:
 - Claimed solved by AI-assisted unrefereed preprints (do not attack): P032-Q1, P087-Q1, P087-Q2.
@@ -323,6 +324,7 @@ WebSearch (5 results per query):
 - Best known results now: complete for H with p = 2. Doubling measures: vector Riesz transforms (p = 2), quadratic T1 (p ≠ 2), partial results for general CZOs. For p ≠ 2 the scalar testing characterization fails.
 - Searches done: OpenAlex "two weight inequality Riesz transforms characterization general measures open problem" (2195), "Two weight inequalities for Riesz transforms: uniformly full dimension weights" (3739), "energy conditions are not necessary Riesz transform two weight" (3262), "T1 theorem for the Riesz transforms fails p not 2 Alexis Sawyer Uriarte-Tuero" (4), "Sawyer Wick quadratic T1 doubling measures two weight" (8), "Energy counterexamples in two weight Calderón-Zygmund theory" (225); citing works of P077 (36); source of 2308.15739 grepped. 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=famous problem (Riesz transforms with general measures); suggested angle=none for a short effort.
+- 2026-12-22: status word unchanged (PARTIALLY SOLVED). **New: the vector of Riesz transforms, p = 2, arbitrary measures (preprint).** J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079v1 (19 December 2026, unrefereed; automated assistance disclosed by the authors), Theorem 1.1: the two tests on indicators of cubes characterize boundedness. Complete proof read by two readers, no gap (`catalog/recheck/sweep2_A.md`, `catalog/recheck/second_check_N017.md`). *Correction to the evidence above:* the T1 theorem for smooth CZOs and doubling weights of J. Funct. Anal. 285 (2023) 110139 was weakened by a corrigendum, J. Funct. Anal. 287 (2024), 110531 (arXiv:2111.06277v5). *This project (partial, p = 2; conditional on Theorem 3.1 of the preprint):* A₂ and tests characterize boundedness for all smooth kernels with |k(x,y)| ≥ c|x−y|^(−n) (tests on polynomials; for n = 1 on intervals), and for doubling measures and Stein elliptic kernels (tests on cubes). Unconditional: A₂ is not necessary if a homogeneous kernel vanishes in some direction; tests alone do not suffice for general smooth kernels. `targets/two-weight-t1-corollaries/AUDIT.md`. Open: p ≠ 2, degenerate kernels with arbitrary measures, tests on indicators for elliptic kernels other than the Riesz vector in ℝⁿ, n ≥ 2, a Cotlar–Sadosky criterion.
 
 ### P077-Q2: can one bump only one weight?
 - Statement: Is there a Young function Φ (for example with ∫^∞ dt/Φ < ∞) such that sup_I ⟨w⟩_I ‖v‖_{L^Φ(I)} < ∞ implies that M_{v^{1/2}} T M_{w^{1/2}} is bounded on L² for every CZO T?
@@ -354,7 +356,7 @@ WebSearch (5 results per query):
 
 ### P087-Q1: the one-sided (separated) bump conjecture
 - Statement: If Φ is a Young function with ∫^∞ dt/Φ(t) < ∞, and for all cubes ‖u‖_{L^Φ(Q)}⟨v⟩_Q ≤ C and ⟨u⟩_Q‖v‖_{L^Φ(Q)} ≤ C, is every CZO bounded in the sense ‖T(fu)‖_{L²(v)} ≤ C‖f‖_{L²(u)}?
-- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint: Y. Zhou, "The Separated Orlicz Bump Theorem in L²", arXiv:2610.35949, v1 2026-10-24, v2 2026-11-08).
+- Status: PARTIALLY SOLVED (preprint), since 2026-12-22, and solved completely by this project; see the last line of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint: Y. Zhou, "The Separated Orlicz Bump Theorem in L²", arXiv:2610.35949, v1 2026-10-24, v2 2026-11-08).
 - Evidence:
   - The claim:
     - Theorem 2.5: for positive operators given by Carleson sequences on a filtered probability space (including all sparse operators), with doubling Young functions Φ_1, Φ_2 satisfying ∫^∞ dt/Φ_i < ∞ and Φ_i(t)/(t log t) eventually increasing, the two separated conditions imply the L² two-weight bound.
@@ -379,15 +381,17 @@ WebSearch (5 results per query):
   - WebSearch "separated bump conjecture Calderón-Zygmund operators proof 2026" (5);
   - sources of 2610.35949, 2611.22097 and 1112.0676 read. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=refereeing the claim, not solving; suggested angle=none.
+- 2026-12-22: UNCLEAR → **PARTIALLY SOLVED in the literature (preprint); solved completely by this project** (sheet N020, `targets/separated-bumps/AUDIT.md`; hostile audit and blind reconstruction VALID). Y. Zhou, arXiv:2610.35949v2 (8 Nov 2026; unrefereed; automated assistance disclosed by the author), Theorem 2.5 and Remark 7.2: p = 2, doubling Φ with ∫^∞ dt/Φ < ∞ and Φ(t)/(t log t) increasing for large t; complete proof read line by line by two readers, no gap (`catalog/recheck/sweep2_A.md`, block N020; `targets/separated-bumps/audit_hostile_A.md`, Section 5). For all Φ and all 1 < p < ∞ the preprint states and outlines the result (Section 8); the first complete proof is this project's, together with the weak type (p,p) bound from one of the two conditions. The theorem is Zhou's. Corrections to this block: the separated entropy theorem of Treil and Volberg is Theorem 2.6 of arXiv:1408.0385; a strengthening proposed by K. Li, Collect. Math. 68 (2017), Conjecture 5.1, is false (Y. Wu, arXiv:2612.24322, 15 Dec 2026, unrefereed). Open: bumps by a Young function A applied to u^{1/p′} when A(t^{1/p′}) is not equivalent to a convex function; best dependence of the constants on Φ.
 
 ### P087-Q2: can the ε-integrability restriction in Theorem 3.1 be removed?
 - Statement: Does the conclusion of P087 Theorem 3.1 hold without the condition ∫^∞ ε(t)/t dt < ∞, i.e. for every Φ with ∫^∞ dt/Φ < ∞ (regular bumps), or is the condition needed?
-- Status: UNCLEAR (claimed resolved: the conclusion holds without the restriction, by arXiv:2610.35949 as in P087-Q1; same policy).
+- Status: PARTIALLY SOLVED (preprint), since 2026-12-22, and solved completely by this project; see the last line of this block. Earlier: UNCLEAR (claimed resolved: the conclusion holds without the restriction, by arXiv:2610.35949 as in P087-Q1; same policy).
 - Evidence: see P087-Q1. The claimed proof uses principal sequences and a good-λ argument, not P087's Bellman function. It therefore says nothing about whether P087's own construction can avoid the restriction (that is P087-Q3).
 - Most recent confirmation of openness: as for P087-Q1 (Lerner 2022).
 - Best known results now: as for P087-Q1.
 - Searches done: as for P087-Q1. 2026-12-06.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=as for P087-Q1; suggested angle=none.
+- 2026-12-22: UNCLEAR → **PARTIALLY SOLVED in the literature (preprint, as for P087-Q1); solved completely by this project: the restriction can be removed** (sheet N021, `targets/separated-bumps/AUDIT.md`). The conclusions of Theorems 3.1 and 3.2 of P087 hold for every convex increasing Φ with ∫^∞ dt/Φ < ∞; Φ_0, ε and the regularity of Φ are not needed. The condition did exclude cases: for Φ(t) = t log t (log log t)^{1+σ} the hypotheses of Theorem 3.1 can be satisfied only for σ > 1. Nothing in the question remains open.
 
 ### P087-Q3: does the Bellman function B with properties (27) exist?
 - Statement: Fix δ, δ1 > 0 small, P > 1 and c > 0. Is there a locally concave B(u,v,L,A) on Ω̂ = {0 ≤ A ≤ 1; u,v,L ≥ 0; uv ≤ δ; L ≤ P√(uv)} with 0 ≤ B ≤ u, B'_A ≥ 0, B'_A ≥ c·uL where uv ≤ L ≤ P√(uv), and uv·B'_L ≥ −δ1·uL?

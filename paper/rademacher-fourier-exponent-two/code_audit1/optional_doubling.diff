@@ -1,0 +1,11 @@
+--- a/main.tex
++++ b/main.tex
+@@ -614,7 +614,7 @@
+ Theorem~\ref{t:main} answers the following questions from \cite{Iva}. Let $D_*(\nu)$ be the best constant in $\|f\|^2\le D_*(\nu)\int_E|f-b|^2\,d\mu$ for all $f$ and $b$ as in Theorem~\ref{t:main} and all $E$ with $\mu(E)\ge\nu$.
+ \begin{enumerate}
+ \item[(1)] \emph{Is $\log D_*(\nu)=O(\log^2\frac2\nu)$?} Yes. By Theorem~\ref{t:log}(b) this is the exact order of $\log D_*(\nu)$ as $\nu\to0$.
+-\item[(2)] \emph{Is there a doubling inequality $D_*(\nu)\le\exp(A_0\log^2\frac2\nu)\,D_*(\min\{(1+c)\nu,\frac9{10}\})$?} Yes, by~(1), since $D_*\ge1$.
++\item[(2)] \emph{Is there a doubling inequality $D_*(\nu)\le\exp(A_0\log^2\frac2\nu)\,D_*(\min\{(1+c)\nu,\frac9{10}\})$?} Yes, by~(1), since $D_*\ge1$. Proposition~\ref{p:step} gives more: there is $A_0$ such that $D_*(\nu)\le(\frac2\nu)^{A_0}D_*(\nu')$ for $0<\nu<\frac9{10}$, where $\nu'=\min\{(1+c_1)\nu,\frac9{10}\}$. Indeed, let $\|f\|=1$ and $\mu(E)\ge\nu$. If $\mu(E)\ge\nu'$, then $1\le D_*(\nu')\int_E|f-b|^2\,d\mu$ by definition. Otherwise we apply Proposition~\ref{p:step} to $E$, where $L\le\log\frac2\nu$. In case~(i) $1\le(\frac2\nu)^{C_5}\int_E|f-b|^2\,d\mu$. In case~(ii) $\mu(U)\ge(1+c_1)\nu\ge\nu'$, so $1\le D_*(\nu')\int_U|f-b|^2\,d\mu\le D_*(\nu')(\frac2\nu)^{C_5}\int_E|f-b|^2\,d\mu$. As $D_*\ge1$, we may take $A_0=C_5$.
+ \item[(3)] \emph{Does the inequality with the power $2$, known for product sets, extend to the twisted sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable $\phi\colon\Omega\to\T$?} Yes, because there is no condition on $E$ in Theorem~\ref{t:main}. The measure of this set is $\PP(\Omega_1)|G|$. The integral $\int_{G+t}|f(\omega,\theta)|^2\,d\theta$ is a continuous function of $t$. So we can choose $\phi(\omega)$ measurably, with rational values, such that this integral is almost minimal for $t=\phi(\omega)$, and we find that
+ \[
+ \int_{\Omega_1}\inf_{t\in\T}\int_{G+t}|f(\omega,\theta)|^2\,d\theta\,d\PP(\omega)\ge\exp\Bigl(-C\log^2\frac2{\PP(\Omega_1)|G|}\Bigr)\|f\|^2 .

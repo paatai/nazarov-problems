@@ -1,0 +1,9 @@
+n  J  cluster   ||R||^2     data error   sup||Theta||   min over all cluster points of (1-|w|^2)^3 <Psi'*Psi' v,v>/<N_j v,v>   (proof gives >= 1/132)
+1  3  4        1.580e-01   2.3e-15      1.000000       0.0646
+2  4  5        1.363e+00   3.5e-15      1.000000       0.0656
+3  5  6        1.677e+00   2.7e-15      1.000000       0.0580
+2  6  8        2.721e+00   6.4e-15      1.000000       0.0621
+
+real	0m5.691s
+user	0m1.317s
+sys	0m0.028s

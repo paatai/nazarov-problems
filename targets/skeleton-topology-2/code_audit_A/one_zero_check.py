@@ -75,3 +75,30 @@ for k in range(d-2, -1, -1): A[:, k] = phi[k]+zg*A[:, k+1]
 for i in range(0, M, B): mn = min(mn, np.abs(A[i:i+B]@zp.T).min())
 err = Lip*2*np.pi/M*1.0001; print("univalence of Phi/lam: min |(Phi(z)-Phi(w))/(z-w)| on a %dx%d grid = %.5f, Lipschitz error %.5f: %s" % (M, M, mn, err, "univalent on the closed disc" if mn > err else "NOT DECIDED")); ok = ok and mn > err
 print("VERIFIED: loop saddle with exactly one zero in the bulb" if ok else "NOT VERIFIED")
+# ---- direct evaluation from g itself (no use of the formulas for q and c_m), and the critical points in the bulb
+lam = float(np.sqrt(float(Fr(int(lam2.p), int(lam2.q))))); ph = lam*phi; yy = yr/D; b = 1j*yy
+cP = np.concatenate([[0], ph])[::-1]; cP1 = np.polyder(cP); cP2 = np.polyder(cP1)
+T = np.array([np.sum((2*np.arange(1, d-m+1)+m)*ph[m:]*np.conj(ph[:d-m])) for m in range(1, d)]); cH = np.concatenate([[0], T/np.arange(1, d)])[::-1]; cH1 = np.polyder(cH); cH2 = np.polyder(cH1)
+def field(t):
+    t = np.asarray(t, complex); P1 = np.polyval(cP1, t); P2 = np.polyval(cP2, t); z = np.polyval(cP, t)
+    A = 1/(t-1)+np.polyval(cH1, t)+1/(t-b)-np.conj(b)/(1-np.conj(b)*t); A1 = -1/(t-1)**2+np.polyval(cH2, t)-1/(t-b)**2-(np.conj(b)/(1-np.conj(b)*t))**2
+    return np.conj(A/P1)-z, (A1*P1-A*P2)/P1**3, P1
+th = np.linspace(1e-3, 2*np.pi-1e-3, 400001); tt = np.exp(1j*th); gr, w_, P1 = field(tt); nrm = tt*P1/np.abs(P1); tau = 1j*nrm; tg = (gr*np.conj(tau)).real
+sc = np.nonzero(np.diff(np.sign(tg)))[0]
+print("direct evaluation: max |normal derivative|/max |tangential derivative| on the boundary %.1e; sign changes of the tangential derivative at theta =" % (np.abs((gr*np.conj(nrm)).real).max()/np.abs(tg).max()), np.round(th[sc], 5))
+s0 = np.exp(1j*th[sc[0]]); g0, w0, p0 = field(np.array([s0])); nn = s0*p0[0]/abs(p0[0]); print("   at s: |w| = %.6f, second derivatives of U: normal %.6f, tangential %.6f; |Phi(beta)-a| = %.4f" % (abs(w0[0]), (w0[0]*nn**2).real-1, -(w0[0]*nn**2).real-1, abs(np.polyval(cP, b)-np.polyval(cP, 1.0))))
+pts = []
+for r in np.linspace(.03, .995, 60):
+    for a in np.linspace(0, 2*np.pi, 72, endpoint=False):
+        x = r*np.exp(1j*a)
+        for _ in range(60):
+            g, w, p = field(np.array([x])); F = np.conj(g[0]); Fz = w[0]*p[0]; Fb = -np.conj(p[0]); Dd = abs(Fz)**2-abs(Fb)**2      # conj(grad U) = L - conj z
+            if Dd == 0 or not np.isfinite(Dd): x = 9; break
+            dx = (-F*np.conj(Fz)+np.conj(F)*Fb)/Dd
+            if abs(dx) > .05: dx *= .05/abs(dx)
+            x = x+dx
+            if abs(x) > 1.02: x = 9; break
+            if abs(dx) < 1e-13: break
+        if abs(x) < 1-1e-9 and abs(dx) < 1e-10 and all(abs(x-q) > 1e-6 for q in pts): pts.append(x)
+print("critical points of U in the bulb: %d maxima, %d saddles (index count: equal numbers for one zero)" % (sum(abs(field(np.array([q]))[1][0]) < 1 for q in pts), sum(abs(field(np.array([q]))[1][0]) > 1 for q in pts)))
+for q in pts: print("   zeta = %s, |w| = %.4f" % (np.round(q, 5), abs(field(np.array([q]))[1][0])))

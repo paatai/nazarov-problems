@@ -3,7 +3,9 @@
 # of the audited text, no orbit computation), in high precision.  Question: do the losses of derivatives of ALL stages together stay
 # controlled by zeta_j -> 0?  Printed: the factor sup|E_{j+1}'|/sup|E_j'|, the same divided by zeta at the place of the correction,
 # and the amplitude-weighted mean frequency (it must grow only polynomially in j, while zeta_j decays geometrically).
-# usage: linear_chain.py delta zeta0 stages c M bits
+# With GEV=1 (last argument) also the Gevrey norm of (4.1) is followed, through its majorant sum |C_k| 2 pi k I_0(2 rho sqrt(2 pi k)) for E',
+# with the shrinking radii (7.1), rho_*=0.2: printed is C_j = ||E_{j+1}'||_{rho_{j+1}} Delta_j^4/(zeta_j ||E_j'||_{rho_j}), which by (6.1) must be bounded.
+# usage: linear_chain.py delta zeta0 stages c M bits [GEV]
 import sys, math
 from flint import arb, acb, acb_poly, ctx
 from local import Local, m
@@ -24,6 +26,13 @@ def coef(E):
 X = arb(int(-math.log(z0)/fl(kap)) + 1)
 E = [m((2*pi*i/M).sin()) for i in range(M)]; tot = 0.0; prev = None
 print('delta=%s c=%+d kappa=%.4f, start zeta=%.3e, %d nodes, %d bits, stages 10 units apart' % (d, c, fl(kap), fl((-kap*X).exp()), M, BITS))
+GEV = len(sys.argv) > 7
+def I0(x):   # modified Bessel function by its series
+    q = m(x*x/4); t = arb(1); r = arb(1); n = 1
+    while fl(t) > 1e-20*fl(r): t = m(t*q/(n*n)); r += t; n += 1
+    return m(r)
+def gev(C, rho): return sum(((m(q.real)**2 + m(q.imag)**2).sqrt()*2*pi*k*I0(2*arb(rho)*(2*pi*k).sqrt()) for k, q in enumerate(C) if k), zero)
+RS = 0.2; rad = RS; Dl = lambda j: RS/8*fl(kap)/(1 + fl(kap)*j)**2; gprev = None
 def supd(C): 
     P = acb_poly([q*acb(0, 2*pi*k) for k, q in enumerate(C)]); return max(abs(fl(P(acb(0, 2*pi*i/M).exp()).real)) for i in range(M))
 for j in range(NST):
@@ -49,4 +58,7 @@ for j in range(NST):
     mk = sum(k*a for k, a in enumerate(am))/sum(am); tail = max(am[-M//20:])/max(am)
     zb = fl((-kap*(X + 6)).exp()); fac = dn/ds; tot += math.log10(fac)
     print('stage %2d zeta_b=%.2e  factor %.3e  factor/zeta_b=%8.2f  mean frequency after %7.2f  relative tail %.1e  log10(total factor)=%.2f' % (j, zb, fac, fac/zb, mk, tail, tot), flush=True)
+    if GEV:
+        g0 = gev(C, rad); r1 = rad - Dl(j); g1 = gev(C2, r1); z = fl((-kap*X).exp()); D4 = Dl(j)**4
+        print('          radius %.4f -> %.4f, Delta=%.2e: norm factor %.3e, norm factor/zeta_j %.2f, C_j=%.3e' % (rad, r1, Dl(j), fl(g1/g0), fl(g1/g0)/z, fl(g1/g0)/z*D4), flush=True); rad = r1
     s = max(abs(fl(e)) for e in En); E = [m(e/arb(s)) for e in En]; prev = dn/s; X += 10

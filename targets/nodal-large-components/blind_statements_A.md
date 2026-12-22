@@ -35,4 +35,7 @@ $$\mathbb E\,M_R^2\le C\,R^{2-2c}.$$
 (c) for every $c'<c$, almost surely: for every unbounded component $\Gamma$ of $Z$ (if there is one) and every $x\in\Gamma$ there is $R_0$ such that for all $R\ge R_0$ each
 arc of $\Gamma$ that starts at $x$ and ends at its first point at distance $R$ from $x$ has length at least $R^{1+c'}$.
 
-No positivity of the covariance is assumed, and nothing is claimed about lower bounds or about the value of $c$.
+**Proposition 4.** Let $n\ge1$, $0<r<r'<\pi/2$, and let $\pi_+(r,r')$ be the probability that some component of $\{f_n>0\}\cap\{y\in\mathbb S^2:r\le d(x,y)\le r'\}$ meets both boundary circles. The mean number of nodal components of $f_n$ with diameter in $[r,2r']$ is at least
+$c_0r'^{-2}(1-2\pi_+(r,r'))$ with an absolute $c_0>0$.
+
+No positivity of the covariance is assumed. Nothing is claimed about unconditional lower bounds or about the value of $c$.

@@ -1,0 +1,6 @@
+(d,k)=(5,3): for every activation strategy h >= 0 fails before s_1 = 0.247, and B >= 2.280 S > 0 as long as h >= 0 (step 1/2000)
+(d,k)=(7,4): for every activation strategy h >= 0 fails before s_1 = 0.733, and B >= 1.617 S > 0 as long as h >= 0 (step 1/1000)
+(d,k)=(8,4): for every activation strategy h >= 0 fails before s_1 = 0.398, and B >= 3.468 S > 0 as long as h >= 0 (step 1/1000)
+(d,k)=(9,4): for every activation strategy h >= 0 fails before s_1 = 0.274, and B >= 4.886 S > 0 as long as h >= 0 (step 1/1000)
+(d,k)=(10,5): for every activation strategy h >= 0 fails before s_1 = 0.918, and B >= 1.001 S > 0 as long as h >= 0 (step 1/1000)
+(d,k)=(14,6): for every activation strategy h >= 0 fails before s_1 = 0.765, and B >= 1.313 S > 0 as long as h >= 0 (step 1/1000)

@@ -1,0 +1,12 @@
+degree of Phi: 42 ; y = 0.865521 ; lam^2 = 1.000000051
+denominator 1+y^2-2y Im z positive: True
+q = N(t)/(positive), degree of N: 85, leading coefficient positive: True, number of real zeros: 1
+   zero at t = [1.9633779878921338454e-6 +/- 3.17e-26]
+   at s: theta - pi = -0.000004, |Phi'(s)|^2 = [0.012070718 +/- 3.92e-10], q'(s) = [-0.026213417 +/- 2.74e-10], v_rr(s) = [0.0020719805 +/- 1.07e-11]
+univalence of Phi/lam: min |(Phi(z)-Phi(w))/(z-w)| on a 12000x12000 grid = 0.04993, Lipschitz error 0.04733: univalent on the closed disc
+VERIFIED: loop saddle with exactly one zero in the bulb
+direct evaluation: max |normal derivative|/max |tangential derivative| on the boundary 4.7e-14; sign changes of the tangential derivative at theta = [3.14158]
+   at s: |w| = 1.171669, second derivatives of U: normal 0.171668, tangential -2.171668; |Phi(beta)-a| = 2.2457
+critical points of U in the bulb: 1 maxima, 1 saddles (index count: equal numbers for one zero)
+   zeta = (-0.99282+2e-05j), |w| = 0.8675
+   zeta = (0.3769+0.50876j), |w| = 1.2454

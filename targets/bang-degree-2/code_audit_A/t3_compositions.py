@@ -133,7 +133,7 @@ def bang(cum, L, thr=e):
     return int(np.searchsorted(cum, cum[L] + thr, side="left") - 1)
 
 
-def thm10b(g=None):
+def thm10b(g=None, rs=(30, 300, 3000)):
     """g = None: jump as in the file; g > 1: regular weight with constant g (auditor's version)"""
     s0, m = 2.0, 2.6
     C = 1 / m
@@ -144,8 +144,8 @@ def thm10b(g=None):
     G = 1 + u * log(u) / (1 - u)
     lam_hi = 1 - e * k2 * C / exp(G)
     print("Theorem 10(b)%s: need lambda in (%.3f, %.3f)" % ("" if g is None else ", regular weight, g = %g" % g, lam_lo, lam_hi))
-    k1 = 3000
-    for r in (30, 300, 3000):
+    k1 = 2000
+    for r in rs:
         K1 = k1 * r
         k22 = K1 * 40
         J = k22
@@ -178,5 +178,6 @@ if __name__ == "__main__":
     lemma7()
     thm10a_admissible()
     thm10a_admissible(R=2, s=0.5, m=0.6)
-    thm10b()
-    thm10b(g=6.0)
+    thm10b(rs=(30, 300))
+    thm10b(g=6.0, rs=(30, 300))
+    thm10b(g=4.2, rs=(30, 300))

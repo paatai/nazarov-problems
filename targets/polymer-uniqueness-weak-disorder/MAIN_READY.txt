@@ -12,3 +12,15 @@ Theorem 5 (phi >= 0, whole L^2 region beta^2 < beta^2_{L^2}): all assertions of 
 Theorem 6: (a) the same conclusions for every beta for which (W1) bounded p-th moments, p > 1, (W2) factorization in L^1 with a polynomial rate, (W3) negative moments hold; (b) (W1)-(W3) hold in the L^2 region. [proved]
 md5 of constructor_A2.md: 4af7a80ea285b92c0f114df952868405
 md5 of blind_statements_A2.md: c27380fad3234deb12c580f957e96661
+
+Third part (strongest result: the whole weak disorder phase). Proof complete: 23:58 PT, Monday 21 December 2026.
+Theorem 7: p*(beta) >= 1+2/d whenever the partition functions are uniformly integrable, and > 1+2/d for beta < beta_c (continuous model). [proved]
+Theorem 8: (W1)-(W3) hold for every beta < beta_c (phi >= 0). [proved]
+Theorem 9: all assertions (0)-(vii) of Theorem 5 (second part) hold for every beta < beta_c. [proved, by Theorem 8 and Theorem 6(a)]
+md5 of constructor_A3.md: 1fd373a2508a717f1d87fad0b6ae8c42
+md5 of blind_statements_A3.md: cdfabbcca8318048dc224530400238d5
+
+Fourth part (lattice Z^d, semidiscrete stochastic heat equation, whole L^2 region beta^2 G < 1). Proof complete: 00:05 PT, Tuesday 22 December 2026.
+Theorem 10: existence, uniqueness for every fixed realisation, classification, almost sure pullback attraction and almost sure t -> infinity attraction (|Psi| <= A(1+|x|)^sigma, sigma < 1), for all b in R^d at once. [proved; uses Theorem D of A and Section 4.2 of A2]
+md5 of constructor_A4.md: 15148269bd346e1e5a4cb717be70ba7f
+md5 of blind_statements_A4.md: 5038d283fe0557dd2356feb6e83c9925

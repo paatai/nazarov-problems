@@ -1,0 +1,20 @@
+--- a/main.tex	2026-12-22 07:47:29.283295261 +0000
++++ b/main.tex	2026-12-22 07:47:29.283295261 +0000
+@@ -829,7 +829,7 @@
+ \begin{thebibliography}{Ho60}
+ 
+ \bibitem[An]{An}
+-\emph{Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion}, manuscript without named authors, not refereed, 25~November 2026, \url{https://github.com/LUOLINGc325/EDGE-Public}.
++\emph{Finite moments of nonadaptive Bernoulli factories: an exact approximation criterion}, manuscript without named authors, not refereed, 25~November 2026, \href{https://github.com/LUOLINGc325/EDGE-Public}{public repository \texttt{LUOLINGc325/EDGE-Public}}.
+ 
+ \bibitem[Be]{Be}
+ R.~H.~Berk, \emph{Locally most powerful sequential tests}, Ann. Statist. \textbf{3} (1975), no.~2, 373--381, \href{https://doi.org/10.1214/aos/1176343063}{doi:10.1214/aos/1176343063}.
+@@ -883,7 +883,7 @@
+ J.~Taylor, \emph{Dice enterprises and polynomial approximation: uniform query tails}, unrefereed preprint, arXiv:2610.38964, 2026.
+ 
+ \bibitem[TT]{TT}
+-Public archive of machine-checked proofs \texttt{trureturing}, file \texttt{BernoulliCommonEndpointCharge.lean} (first committed on 12~October 2026), not refereed, \url{https://github.com/the-omega-institute/trureturing}.
++Public archive of machine-checked proofs \texttt{trureturing}, file \texttt{BernoulliCommonEndpointCharge.lean} (first committed on 12~October 2026), not refereed, \href{https://github.com/the-omega-institute/trureturing}{public repository \texttt{the-omega-institute/trureturing}}.
+ 
+ \end{thebibliography}
+ 

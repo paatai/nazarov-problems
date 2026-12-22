@@ -5,7 +5,8 @@ All data are rational and exact; only log is enclosed by ball arithmetic (128 bi
 enclosure of D = B1(V) - (B1(V_+)+B1(V_-))/2.  Result classes:
    pos   the enclosure is positive (inequality certified, strict)
    zero  equality for a structural reason, decided exactly: B1 = w at all three points, or B1 = G at all three points, f,
-         lambda, m do not change and either w does not change or lambda = 1 (then G is affine along the segment)
+         lambda, m do not change and either w does not change or lambda = 1 (then G is affine along the segment), or f = 0,
+         lambda = 1 at all three points (then G = K F)
    open  the enclosure contains 0 and none of the above (listed; none is expected)
    neg   the enclosure is negative (inequality violated)
 Splittings of type 1: random points of a tensor grid in weights/minima, f, lambda, multiplier eps in {0,+-1/2,+-1}, F; the grid
@@ -96,7 +97,7 @@ def classify(fun, Vp, Vm, cnt, br, opens, wst):
         k = 'pos'
     elif D < 0:
         k = 'neg'
-    elif key == 'GGG' and fp == fm and lp == lm and mp == mm and (wp == wm or lp == 1):
+    elif key == 'GGG' and fp == fm and lp == lm and ((mp == mm and (wp == wm or lp == 1)) or (fp == 0 and lp == 1)):
         k = 'zero'
     else:
         k = 'open'

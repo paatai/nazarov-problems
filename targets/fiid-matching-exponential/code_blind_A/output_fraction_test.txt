@@ -1,0 +1,72 @@
+== BS(1,2) mod (2^4-1), S={a,t}^+-: 60 vertices, degree 4, odd walk length 5
+   w = 1/d: min odd cut 1.0000
+   uncovered 2, |J|=  7, eta=0.02: min x_e = +0.2280, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.369
+   uncovered 2, |J|=  7, eta=0.05: min x_e = +0.1966, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.355
+   uncovered 2, |J|=  7, eta=0.10: min x_e = +0.1485, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.332
+   uncovered 2, |J|=  7, eta=0.20: min x_e = +0.0659, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.294
+   uncovered 2, |J|=  7, eta=0.40: min x_e = -0.0574, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.236
+   uncovered 6, |J|= 14, eta=0.02: min x_e = +0.2279, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.382
+   uncovered 6, |J|= 14, eta=0.05: min x_e = +0.1963, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.374
+   uncovered 6, |J|= 14, eta=0.10: min x_e = +0.1475, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.360
+   uncovered 6, |J|= 14, eta=0.20: min x_e = +0.0625, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.336
+   uncovered 6, |J|= 14, eta=0.40: min x_e = -0.0665, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.296
+== BS(1,2) mod (2^6-1), S={a,t}^+-: 378 vertices, degree 4, odd walk length 5
+   w = 1/d: min odd cut 1.0000
+   uncovered 2, |J|=  9, eta=0.02: min x_e = +0.2100, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.350
+   uncovered 2, |J|=  9, eta=0.05: min x_e = +0.1585, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.316
+   uncovered 2, |J|=  9, eta=0.10: min x_e = +0.0916, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.267
+   uncovered 2, |J|=  9, eta=0.20: min x_e = +0.0094, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.195
+   uncovered 2, |J|=  9, eta=0.40: min x_e = -0.1221, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.112
+   uncovered 6, |J|= 26, eta=0.02: min x_e = +0.2167, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.361
+   uncovered 6, |J|= 26, eta=0.05: min x_e = +0.1726, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.340
+   uncovered 6, |J|= 26, eta=0.10: min x_e = +0.1128, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.307
+   uncovered 6, |J|= 26, eta=0.20: min x_e = +0.0291, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.255
+   uncovered 6, |J|= 26, eta=0.40: min x_e = -0.1213, max|x(dv)-1| = 3.3e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.183
+== Sol lattice mod 4, order of t: 3: 48 vertices, degree 6, odd walk length 5
+   w = 1/d: min odd cut 1.0000
+   uncovered 2, |J|=  3, eta=0.02: min x_e = +0.1520, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.410
+   uncovered 2, |J|=  3, eta=0.05: min x_e = +0.1315, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.396
+   uncovered 2, |J|=  3, eta=0.10: min x_e = +0.1006, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.373
+   uncovered 2, |J|=  3, eta=0.20: min x_e = +0.0499, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.333
+   uncovered 2, |J|=  3, eta=0.40: min x_e = -0.0256, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.269
+   uncovered 4, |J|=  9, eta=0.02: min x_e = +0.1519, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.418
+   uncovered 4, |J|=  9, eta=0.05: min x_e = +0.1305, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.409
+   uncovered 4, |J|=  9, eta=0.10: min x_e = +0.0968, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.396
+   uncovered 4, |J|=  9, eta=0.20: min x_e = +0.0362, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.371
+   uncovered 4, |J|=  9, eta=0.40: min x_e = -0.0625, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.329
+== Sol lattice mod 5, order of t: 10: 250 vertices, degree 6, odd walk length 5
+   w = 1/d: min odd cut 1.0000
+   uncovered 2, |J|= 10, eta=0.02: min x_e = +0.1440, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.403
+   uncovered 2, |J|= 10, eta=0.05: min x_e = +0.1125, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.383
+   uncovered 2, |J|= 10, eta=0.10: min x_e = +0.0661, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.352
+   uncovered 2, |J|= 10, eta=0.20: min x_e = -0.0075, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.299
+   uncovered 2, |J|= 10, eta=0.40: min x_e = -0.0993, max|x(dv)-1| = 3.3e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.220
+   uncovered 6, |J|= 16, eta=0.02: min x_e = +0.1438, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.406
+   uncovered 6, |J|= 16, eta=0.05: min x_e = +0.1112, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.389
+   uncovered 6, |J|= 16, eta=0.10: min x_e = +0.0609, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.362
+   uncovered 6, |J|= 16, eta=0.20: min x_e = -0.0256, max|x(dv)-1| = 3.3e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.316
+   uncovered 6, |J|= 16, eta=0.40: min x_e = -0.1546, max|x(dv)-1| = 3.3e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.245
+== triangular torus N=18: 324 vertices, degree 6, odd walk length 3
+   w = 1/d: min odd cut 1.0000
+   uncovered 2, |J|= 16, eta=0.02: min x_e = +0.1363, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.389
+   uncovered 2, |J|= 16, eta=0.05: min x_e = +0.1003, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.352
+   uncovered 2, |J|= 16, eta=0.10: min x_e = +0.0591, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.300
+   uncovered 2, |J|= 16, eta=0.20: min x_e = +0.0184, max|x(dv)-1| = 3.3e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.226
+   uncovered 2, |J|= 16, eta=0.40: min x_e = -0.0350, max|x(dv)-1| = 4.4e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.143
+   uncovered 6, |J|= 19, eta=0.02: min x_e = +0.1389, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.395
+   uncovered 6, |J|= 19, eta=0.05: min x_e = +0.1048, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.363
+   uncovered 6, |J|= 19, eta=0.10: min x_e = +0.0635, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.319
+   uncovered 6, |J|= 19, eta=0.20: min x_e = +0.0189, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.251
+   uncovered 6, |J|= 19, eta=0.40: min x_e = -0.0419, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.171
+== NEGATIVE CONTROL cylinder C_60 x K_3: 180 vertices, degree 4, odd walk length 3
+   w = 1/d: min odd cut 1.0000
+   uncovered 2, |J|= 42, eta=0.02: min x_e = +0.2024, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.362
+   uncovered 2, |J|= 42, eta=0.05: min x_e = +0.1469, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.344
+   uncovered 2, |J|= 42, eta=0.10: min x_e = +0.0850, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.318
+   uncovered 2, |J|= 42, eta=0.20: min x_e = +0.0266, max|x(dv)-1| = 2.2e-16, min odd cut = 0.792489 (|S|=87), mass outside M / n = 0.280
+   uncovered 2, |J|= 42, eta=0.40: min x_e = -0.0051, max|x(dv)-1| = 2.2e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.234
+   uncovered 6, |J|= 46, eta=0.02: min x_e = +0.2005, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.365
+   uncovered 6, |J|= 46, eta=0.05: min x_e = +0.1437, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.347
+   uncovered 6, |J|= 46, eta=0.10: min x_e = +0.0818, max|x(dv)-1| = 2.2e-16, min odd cut = 1.000000 (|S|=1), mass outside M / n = 0.322
+   uncovered 6, |J|= 46, eta=0.20: min x_e = +0.0139, max|x(dv)-1| = 1.1e-16, min odd cut = 0.792489 (|S|=81), mass outside M / n = 0.285
+   uncovered 6, |J|= 46, eta=0.40: min x_e = -0.0816, max|x(dv)-1| = 1.1e-16, min odd cut = -1.000000 (|S|=0), mass outside M / n = 0.240

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+constructor_A3.md is final (statement: blind_statements_C.md).
+Claim (Theorem 9): for every N there is one weight w_N, depending only on N, with e^{-2} 1_I <= w_N <= 1_{3I}, such that for EVERY
+multiset of N real frequencies H(Xi) has an orthonormal basis in L^2(w_N) bounded on I by C(1+log(1+log N))^4. This is the first form
+(a weight) of the question on the sheet up to a double logarithm. Not claimed: a constant independent of N for a weight.
+(For a general inner product there is no loss, see constructor_A2.md, Theorem 5.)
+Time: 00:05 PT, 22 December 2026
+md5 of constructor_A3.md: 7a198a087fa26c591d9c6aeedb9b3358
+md5 of blind_statements_C.md: d169aebcad2fad29b363069b3eea84c5

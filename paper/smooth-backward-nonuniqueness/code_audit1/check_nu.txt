@@ -1,0 +1,12 @@
+l^1.2                (a) integral/exact=1.000000  (b) 4000 samples, max log(lhs/rhs)=-0.711
+      kappa=0.1  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=10.662  (ii) nu([2,v])/sqrt v at 3 growing v: 1.78e+04 1.71e+06 1.14e+09
+      kappa=0.9  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=8.312  (ii) nu([2,v])/sqrt v at 3 growing v: 1.97e+03 5.5e+04 1.4e+07
+l^2, cut to l^1.5    (a) integral/exact=1.000000  (b) 4000 samples, max log(lhs/rhs)=-0.717
+      kappa=0.1  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=10.353  (ii) nu([2,v])/sqrt v at 3 growing v: 1.99e+04 9.77e+05 6.9e+07
+      kappa=0.9  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=8.203  (ii) nu([2,v])/sqrt v at 3 growing v: 1.75e+03 2.33e+04 8.52e+05
+l(1+log(l)/4)^2      (a) integral/exact=1.000000  (b) 4000 samples, max log(lhs/rhs)=-0.716
+      kappa=0.1  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=10.398  (ii) nu([2,v])/sqrt v at 3 growing v: 1.72e+04 1.08e+06 6.43e+08
+      kappa=0.9  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=8.217  (ii) nu([2,v])/sqrt v at 3 growing v: 1.63e+03 3.16e+04 7.94e+06
+steps                (a) integral/exact=1.000000  (b) 4000 samples, max log(lhs/rhs)=-0.701
+      kappa=0.1  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=10.672  (ii) nu([2,v])/sqrt v at 3 growing v: 1.8e+04 1.53e+06 2.29e+08
+      kappa=0.9  (i) bound ok: True  (iii) min V(r)L(sqrt r)/r^1.5=8.425  (ii) nu([2,v])/sqrt v at 3 growing v: 2.29e+03 4.52e+04 2.83e+06

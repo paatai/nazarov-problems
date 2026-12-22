@@ -1,0 +1,24 @@
+ellipse w+0.6/w            r=1/8: max E_m=11.054 (E_m>=0: True)  C_6 needed 0.418  |V'|/(lam+1+L/r)<=0.631  |V'|/(lam+1)<=7.821  max V/(..)<=0.422
+ellipse w+0.6/w            r=1/32: max E_m=46.183 (E_m>=0: True)  C_6 needed 0.371  |V'|/(lam+1+L/r)<=0.456  |V'|/(lam+1)<=30.584  max V/(..)<=0.182
+      Lemma 6, m=32: constant needed 0.767
+      Lemma 6, m=255: constant needed 0.726
+ellipse w+0.95/w           r=1/8: max E_m=10.198 (E_m>=0: True)  C_6 needed 0.467  |V'|/(lam+1+L/r)<=0.884  |V'|/(lam+1)<=10.108  max V/(..)<=0.417
+ellipse w+0.95/w           r=1/32: max E_m=43.782 (E_m>=0: True)  C_6 needed 0.457  |V'|/(lam+1+L/r)<=0.500  |V'|/(lam+1)<=30.734  max V/(..)<=0.204
+      Lemma 6, m=32: constant needed 0.756
+      Lemma 6, m=255: constant needed 0.698
+arc |phi|<=2.4             r=1/8: max E_m=8.386 (E_m>=0: True)  C_6 needed 0.494  |V'|/(lam+1+L/r)<=1.247  |V'|/(lam+1)<=18.661  max V/(..)<=0.466
+arc |phi|<=2.4             r=1/32: max E_m=27.740 (E_m>=0: True)  C_6 needed 0.489  |V'|/(lam+1+L/r)<=0.913  |V'|/(lam+1)<=74.856  max V/(..)<=0.199
+      Lemma 6, m=32: constant needed 1.494
+      Lemma 6, m=255: constant needed 0.750
+segment [-2,2]             r=1/8: max E_m=10.587 (E_m>=0: True)  C_6 needed 0.547  |V'|/(lam+1+L/r)<=1.228  |V'|/(lam+1)<=13.911  max V/(..)<=0.547
+segment [-2,2]             r=1/32: max E_m=28.204 (E_m>=0: True)  C_6 needed 0.538  |V'|/(lam+1+L/r)<=0.909  |V'|/(lam+1)<=55.352  max V/(..)<=0.231
+      Lemma 6, m=32: constant needed 1.487
+      Lemma 6, m=255: constant needed 1.191
+segment+circle             r=1/8: max E_m=22.055 (E_m>=0: True)  C_6 needed 0.559  |V'|/(lam+1+L/r)<=1.245  |V'|/(lam+1)<=18.829  max V/(..)<=0.433
+segment+circle             r=1/32: max E_m=77.169 (E_m>=0: True)  C_6 needed 0.546  |V'|/(lam+1+L/r)<=0.913  |V'|/(lam+1)<=75.692  max V/(..)<=0.173
+      Lemma 6, m=32: constant needed 1.615
+      Lemma 6, m=255: constant needed 1.385
+
+real	1m9.630s
+user	0m8.611s
+sys	0m0.843s

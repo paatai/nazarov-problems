@@ -127,3 +127,24 @@ $\exp(-\sum_k(2s-r^2\psi(k/r^2))_++O(M\log s))$. For the lower bound one Taylor 
 
 \emph{Still open:} $\alpha=1$.
 ```
+
+---
+
+## Errata after the audit
+Added 21 December 2026, 23:54 PT, by the recorder. The text above is unchanged; no step of a proof is changed. Numbers 1–7 as in `audit_hostile_A.md`, Section 7.
+
+**1 (Sections 1, 10, 12; Theorem 2 is not new).** The tail version at α = 2 is in print: S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019) 3–62, arXiv:1609.00084. The upper bound in their Theorem 6 is proved for the events {n(r) ≤ pr²}, p < 1, and {n(r) ≥ pr²}, p > 1 (Section 4.4, (4.13); for p > 1 the details are left to the reader), and Section 7.3 uses log P{n(r) ≤ pr²} ≥ −Z_pr⁴ + O(r² log² r). No uniformity in p is needed. Section 7 above is a second proof.
+
+**2 (Theorem 2 and Section 12; simplification).** Z_{1+δ} < Z_{1−δ} for 0 < δ ≤ 1, because ψ(1−δ) − ψ(1+δ) = −∫_0^δ log(1−u²)du > 0 and Z_p is an increasing function of ψ(p). So L(2,δ) = −Z_{1+δ} for every δ > 0; the minimum and the case distinction at δ = 1 can be dropped.
+
+**3 (Section 10, novelty).** New as far as we can tell is only the range 1 < α ≤ 4/3: the upper bound for the probability with the constant 2/3, hence the limit, and a written proof of the lower bound, which Ghosh and Nishry announced for all 1 < α < 2. For 4/3 < α < 2 the constant is theirs (point probabilities, stated without a written proof).
+
+**4 (Sections 5 and 10, credit).** The estimate of Lemma 3 (a negative moment of the values at equidistant points, with exponent close to 2, and a circulant covariance matrix) is a variant of the method of J. Buckley, A. Nishry, R. Peled, M. Sodin, Probab. Theory Related Fields 171 (2018) 377–430, arXiv:1602.03076, Section 2.1 and Lemmas 10 and 15; there, too, the number of points is adapted to the problem.
+
+**5 (Section 9).** α = ½ is not open: L(½,δ) = log P{|N(0,1)| > δ/√c_1} by the central limit theorem (Nazarov–Sodin, ICM 2010, Corollary 1.2) and Var n(r) ~ c_1r. Only α = 1 is open.
+
+**6 (Section 9, α = 1).** For zeros of the Gaussian entire function no explicit value is known or conjectured at α = 1. For the Ginibre ensemble the rate function at α = 1 is explicit: Jancovici–Lebowitz–Manificat 1993, (2.9a)–(2.9b); M. Fenzl, G. Lambert, IMRN 2022, no. 10, 7420–7494, Proposition 1.2.
+
+**7 (minor).** Section 12: the error term is O(M(1+log s)). Section 8, item 7: with a finer grid in M the last two ratios are 1.03 and 1.01.
+
+**8 (addition of the recorder; Section 10).** For 1 < α < 2 the order r^(3α−2) of −log P was known, without r^(±ε): the proof in F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008), Section 3, ends with P ≤ exp(−cr^(3α−2)), c > 0 unspecified, and Krishnapur (2006), Theorem 4, has the lower bound exp(−γ³r^(3α−2)(1+o(1))) for the excess γr^α.

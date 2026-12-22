@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Second independent check: two-weight T1 theorem for the vector Riesz transform (N017)
 
-Started Monday 21 December 2026, 21:58 PT. Sections 1–6 were written before the first check (`catalog/recheck/sweep2_A.md`, block N017) was read; Section 8 compares.
+Started Monday 21 December 2026, 21:58 PT; final version Tuesday 22 December 2026, 00:01 PT. The verdict and Sections 1–5 were written before the first check (`catalog/recheck/sweep2_A.md`, block N017) was read; Section 8 compares.
 
 ## 1. Verdict
 
@@ -107,7 +107,7 @@ Scripts in `targets/two-weight-t1-corollaries/code_audit_A/` (one process).
 - `part1_checks.py`: Lemma 2.1, Step 1, in the exact form √M(Q) ≤ n^{n/2}·(tests on Q)·ℓ^n (largest ratio 0.55, 0.43, 0.23 for n = 1, 2, 3); (3.11) on random strongly non-doubling trees (largest value 0.52, bound 3); the identity (3.13) and the exponent in (3.8) (rounding errors only); (6.8) (largest sup_A|q|/inf_A|q| 1.41); the inequality with the normal vector before (7.3) (no violation); (8.2) (largest quotient 3.9).
 - `core_socp.py`: the abstract inequality behind (3.3) for n = 1 (hypotheses: (3.8), (3.6) and D(Q)w°(Q) ≤ 1; unknowns: all a_{P,Q} and f), maximized by alternating cone programs. Tree depth 1, …, 8: the largest norm found is 1.24, 1.37, 1.48, 1.56, 1.62, 1.67, 1.71, 1.75 for the uniform measure, about the same for five other families (at most 1.74 at depth 8), and 1.53, 1.60, 1.63, 1.67 at depth 3, 4, 5, 6 for measures found by hill climbing. The increments decrease; no sign of a logarithmic growth that a missing Carleson estimate would give.
 - `t1_search.py 2`: vector Riesz transform, n = 2, atomic measures on Cantor dusts with 4, 16, 32 points per measure (also with all atoms common), masses optimized by gradient ascent: 𝔑/(T_0+T_0^*) ≤ 0.99, no growth with the number of levels.
-- `t1_search.py 1`, `4`: Theorem 3.1 combined with the reduction for n = 1 (see `audit_hostile_A.md`), five elliptic and four degenerate kernels, up to 40+32 atoms: the quotient N/(𝒜_2+tests) stays below 0.55.
+- `t1_search.py 1`, `4`: Theorem 3.1 combined with the reduction for n = 1 (see `audit_hostile_A.md`), five elliptic and four degenerate kernels on the line, up to 80+64 atoms: the quotient N/(𝒜_2+tests) is at most 0.56 and does not grow with the number of levels.
 
 ## 7. Gaps and repairs
 

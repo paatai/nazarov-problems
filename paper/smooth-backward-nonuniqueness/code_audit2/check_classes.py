@@ -49,21 +49,50 @@ class Kernel:
     def V(self, r):
         return -r ** 2 * mp.diff(self.dOmega, r)
 
+    def saddle(self, tau, y, r0):
+        """critical point of lam*tau + i sqrt(lam) y - Omega(lam) near r0 (Newton); this is r0 (1 + w_*) of the paper."""
+        lam = mp.mpc(r0)
+        for _ in range(60):
+            f = tau + 1j * y / (2 * mp.sqrt(lam)) - self.dOmega(lam)
+            df = -1j * y / (4 * mp.power(lam, mp.mpf(3) / 2)) - mp.diff(self.dOmega, lam, h=abs(lam) * mp.mpf(10) ** (-15))
+            step = f / df
+            lam -= step
+            if abs(step) < abs(lam) * mp.mpf(10) ** (-30):
+                break
+        return lam
+
     def logW(self, tau, y, r0, V0, delta=None):
-        """log W up to the common real factor; contour r0 + i sigma e^{i delta sgn sigma}, sigma = r0 V0^{-1/2} s."""
+        """log W(tau,y); contour lam0 + i sigma e^{i delta sgn sigma} through the critical point lam0."""
         delta = mp.pi / 8 if delta is None else delta
-        ref = r0 * tau + 1j * mp.sqrt(r0) * y - self.Omega(r0)
+        lam0 = self.saddle(tau, y, r0)
+        ref = lam0 * tau + 1j * mp.sqrt(lam0) * y - self.Omega(lam0)
         h = r0 / mp.sqrt(V0)
         tot = mp.mpc(0)
         for sg in (1, -1):
             w = 1j * mp.exp(1j * delta * sg)
-
-            def f(s):
-                lam = r0 + sg * s * h * w
-                return mp.exp(lam * tau + 1j * mp.sqrt(lam) * y - self.Omega(lam) - ref) * w
-
-            tot += mp.quad(f, [0, 2, 5, 9, 14, 20, 28], maxdegree=5)
+            for s, wt in zip(NODES, WEIGHTS):                        # Gauss-Legendre on [0, 15]
+                lam = lam0 + sg * s * h * w
+                tot += wt * w * mp.exp(lam * tau + 1j * mp.sqrt(lam) * y - self.Omega(lam) - ref)
         return ref + mp.log(tot * h / (2j * mp.pi))
+
+
+def gauss_legendre(n, b):
+    """nodes and weights on [0, b] in multiple precision (Newton from the double precision nodes)."""
+    xs, ws = [], []
+    for x0 in np.polynomial.legendre.leggauss(n)[0]:
+        x = mp.mpf(float(x0))
+        for _ in range(4):
+            p0, p1 = mp.mpf(1), x
+            for k in range(2, n + 1):
+                p0, p1 = p1, ((2 * k - 1) * x * p1 - (k - 1) * p0) / k
+            dp = n * (x * p1 - p0) / (x * x - 1)
+            x -= p1 / dp
+        xs.append((x + 1) * b / 2)
+        ws.append(b / ((1 - x * x) * dp * dp))
+    return xs, ws
+
+
+NODES, WEIGHTS = gauss_legendre(60, mp.mpf(15))
 
 
 def part_A():
@@ -79,12 +108,12 @@ def part_A():
         # A0: other contour; PDE by differences
         y = mp.mpc("1.3", "0.4")
         a, b = K.logW(tau0, y, r0, V0), K.logW(tau0, y, r0, V0, delta=mp.pi / 12)
-        ht, hy = mp.mpf(10) ** (-8) * tau0 * mp.sqrt(V0) / V0, mp.mpf(10) ** (-8) / mp.sqrt(r0)
+        ht, hy = mp.mpf(10) ** (-9) / r0, mp.mpf(10) ** (-9) / mp.sqrt(r0)
         w0 = a
         R = lambda t_, y_: mp.exp(K.logW(t_, y_, r0, V0) - w0)
         wt = (R(tau0 + ht, y) - R(tau0 - ht, y)) / (2 * ht)
         wyy = (R(tau0, y + hy) - 2 + R(tau0, y - hy)) / hy ** 2
-        print(f"A0  |log W(contour pi/8) - log W(contour pi/12)| = {mp.nstr(abs(mp.exp(a - b) - 1), 3)};"
+        print(f"A0  |W(contour pi/8)/W(contour pi/12) - 1| = {mp.nstr(abs(mp.exp(a - b) - 1), 3)};"
               f"   |W_tau + W_yy|/|W_tau| = {mp.nstr(abs(wt + wyy) / abs(wt), 3)}")
         worst = mp.mpf(0)
         for _ in range(14):
@@ -123,7 +152,7 @@ def part_B():
     n = 4_000_000
     l = np.arange(1, n + 1, dtype=float)
     lgam = np.cumsum(np.log(l))
-    print("\nB   sequence   kappa   min of V(r)L(sqrt r)/r^{3/2}   max over l,r of the quotient in B2 (log, must be <= 0)")
+    print("\nB   sequence   kappa   min of V(r)L(sqrt r)/r^{3/2} (>= 1)   max over l, r of log(quotient in B2)   and of its l-th part, r >= 100 (<= 0)")
     for name, lam in sequences(n):
         assert np.all(np.diff(lam / l) >= -1e-12)
         lam = np.minimum(lam, lam[0] * l ** 1.5)                     # normalization (4.8)
@@ -141,7 +170,7 @@ def part_B():
                 return np.exp((v + logM[k - 1]) / k)                 # k log mu - log M_k = v
 
             sig_max = 6 * om_bp[-1] / kappa / 40
-            worst1, worst2 = np.inf, -np.inf
+            worst1, worst2, worst3 = np.inf, -np.inf, -np.inf
             for r in np.exp(np.linspace(math.log(2), 2 * math.log(sig_max) - 1, 40)):
                 u = np.exp(np.linspace(math.log(2.0), math.log(max(r * 1e4, 1e4)), 60001))
                 um = np.minimum(u, 2 * sig_max ** 2)                 # beyond the table: density bounded below by the last L
@@ -152,7 +181,9 @@ def part_B():
                 worst1 = min(worst1, V * Lr / r ** 1.5)
                 q = lgam + l * math.log(Lr / math.sqrt(r)) - kappa * math.sqrt(r) / 6 - l * (math.log(2) + kappa / 6) - logM
                 worst2 = max(worst2, float(q.max()))
-            print(f"    {name:10s} {kappa:5.2f} {worst1:22.3f} {worst2:42.4f}")
+                if r >= 100:
+                    worst3 = max(worst3, float((q / l).max()))
+            print(f"    {name:10s} {kappa:5.2f} {worst1:22.3f} {worst2:42.4f} {worst3:30.4f}")
 
 
 if __name__ == "__main__":

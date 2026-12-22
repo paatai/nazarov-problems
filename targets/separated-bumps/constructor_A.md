@@ -278,3 +278,21 @@ stops when $\rho$ has dropped by a factor $2$, and each drop is paid for by the 
 convex increasing $\Phi$ with $\int_1^\infty dt/\Phi(t)<\infty$; see N020.
 ```
 Bibliography: [Zh] Y. Zhou, *The Separated Orlicz Bump Theorem in L²*, arXiv:2610.35949v2 (2026), preprint.
+
+## 15. Errata after the audit (21 December 2026; wording, credits and references; no proof is changed)
+
+The hostile audit (`audit_hostile_A.md`, 23:44 PT) and the blind reconstruction of level 1 (`blind_reconstruction_A.md`, 23:13 PT) found Theorems 1-3 correct as stated, with complete proofs. The following texts replace or complete the places named in them.
+
+**F1 (Header, "What is added here", and 12.2).** Weights with zeros and Young functions vanishing near 0 are not an addition: Zhou sets ρ_n = 1 where u_n = 0 (his Section 3), and his Section 8 treats every finite Young function normalized by Φ(1) = 1. Read: "What is added here: a complete proof, in the dyadic setting, of what is only outlined there (all Φ for p = 2; 1 < p < ∞); cubes on which ‖u‖_{Φ,Q} = ∞; the testing theorem for all p with proof; Theorem 3."
+
+**F2 (12.1).** Cruz-Uribe-Reznikov-Volberg: log bumps are Theorems 1.2 (strong type) and 1.3 (weak type); loglog bumps with sufficiently large exponent are Theorems 1.4 and 1.5 (numbering of arXiv:1112.0676); by their Remark 4, for p = 2 this is Φ(t) = t log t (loglog t)^{1+δ} with δ > 1.
+
+**F3 (12.1, 12.4: literature to be added).** K. Li, Collect. Math. 68 (2017), 129-144 (arXiv:1511.07250), Conjecture 5.1: a strengthening of the separated bump conjecture. Y. Wu, arXiv:2612.24322 (15 December 2026, unrefereed): this strengthening is false; the paper quotes Zhou. X. Cen, arXiv:2611.22097 (17 November 2026, unrefereed): quotes and uses Zhou's Theorem 2.6. S. Kakaroumpas, Trans. Amer. Math. Soc. 375 (2022), 3003-3037.
+
+**F4 (Section 14).** The proposed text is replaced by the text on the sheets N020 and N021.
+
+**F5 (Section 11, "What stays open", (i)).** Whether the Bellman function scheme of the source can avoid the ε-condition is problem N022, and it is settled in this project: a function B with the properties (27) of the source does not exist (`targets/bellman-bump/AUDIT.md`).
+
+**Optional remark (Section 9).** The case 0 < Φ(0) < 1 is the case Φ(0) < 1: the same formula works for negative values of Φ(0).
+
+**Complement (blind reconstruction, Lemma B and Section 2.5; read line by line by the author of the audit).** There is a shorter proof of Proposition 6.5 without the good-λ inequality and without the potential G: with the superadditivity of Lemma 4.1(a), the cubes Q on which ρ_Q has dropped by a factor 2 below its value on their principal cube form, for each fixed level of ⟨u⟩_Q^{p−1}⟨v⟩_Q, a family with a Carleson packing with respect to u dx and an absolute constant. This is the proof on the sheet N020.

@@ -1,0 +1,18 @@
+Curated by Paata Ivanisvili
+Output of the scripts of this folder (21-22 December 2026)
+
+check_section8.py: all formulas of Section 8 (g_k, V_0 for p=2, (8.4), slope formula of Lemma 8.2, coefficients of Lemma 8.6): errors <= 1e-15, slope formula 3e-6 (finite differences).
+
+check_amplitudes.py n 4  (V_0 with mean b_4; eigenfunctions of Pi_n V_0 Pi_n; fit by two plane waves on discs of radius 9/n; measured / predicted amplitudes a_1, a_2, 12 points near each x0)
+ n=120: 0.989-1.010 and 0.988-1.006 (spread 0.003-0.02), residual of the fit 0.05-0.12     [two rows with larger spread, up to 0.13: x0 near a caustic]
+ n=300: 0.999-1.002 and 0.998-1.002 (spread 0.001-0.02), residual of the fit 0.02-0.05     [one row 0.97, spread 0.09: x0 near a caustic]
+ predicted ratios a_1/a_2 between 0.73 and 1.42.
+
+independent_count.py (own grid and own treatment of exact crossings) against ../code/count_nodal_domains.py, p=10
+ n=60,  40 points per wavelength, every 6th function (21): means 0.0306 / 0.0305, 5 counts differ, by at most 4
+ n=60,  64 points per wavelength, every 12th function (11): all counts equal
+ n=120, 40 points per wavelength, every 16th function (16): means 0.0105 / 0.0106, 4 counts differ, by at most 8
+ full run of ../code/count_nodal_domains.py for n=60, p=10: mean 0.0402, max 0.0656, as printed in the paper
+
+unresolved_area.py (share of the sphere, by area, with |psi| <= 1e-10 max|psi|), p=10, the functions used in Remark 9.5
+ n=60: 0.0000;  n=120: 0.0007 (max 0.0014);  n=240: 0.0135 (max 0.085, 8 of 29 functions above 0.01)

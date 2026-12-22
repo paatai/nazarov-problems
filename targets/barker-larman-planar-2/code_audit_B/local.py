@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # Audit B, independent code: local objects near the hyperbolic fixed point P=(0,1) of
 #   F_f(u,S)=(u-g(S+f(u)), S+f(u)),  g(S)=2 arctan S - pi/2,  f0(u)=-delta^2 sin 4u.
-# Everything is a power series, computed with ball arithmetic (python-flint) and then rounded to midpoints.
+# Everything is a power series, computed with ball arithmetic and then rounded to midpoints.
 from flint import arb, acb, arb_poly, acb_poly, arb_series, ctx
 import math
 

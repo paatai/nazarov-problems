@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): global solutions of the stochastic heat equation, d ≥ 3, small coupling
 
-Written 21–22 December 2026, Pacific time. Read for this work: the common rules file and `blind_statements_A.md` of this target; no other file of the target folder. No literature search was made before the proofs below were on file.
+Written 21–22 December 2026, Pacific time. Read for this work: the common rules file and `blind_statements_A.md` of this target; no other file of the target folder. The proofs (Sections 1–9) were on file at 23:46 PT on 21 December; the literature search was made afterwards (Section 11).
 
 ## 0. Verdicts
 
@@ -57,18 +57,18 @@ For (1.3) put β' := β√(2(1+q)), F := F_{β'}[X] ≥ 0. E F = 1, and by Höld
 Let k(u) := min(R(0),‖R‖₁(2πu)^{−d/2}) for u > 0. If ξ is Gaussian with covariance uI, then Ê|R|(ξ−a) ≤ k(u) for all a. Put
   C₁ := 3∫₀^∞min(R(0),‖R‖₁(πu)^{−d/2})du < ∞ (this is the place where d ≥ 3 is used), κ₀ := 1/(4C₁) (if φ ≠ 0).
 
-A random path X with 𝓗_r := σ(X_{r'} : r' ≤ r) is *admissible* if L_X := {r : X_r ≠ †} is deterministic and for all −∞ ≤ r₀ < r, r ∈ L_X, the conditional law of X_r given 𝓗_{r₀} (𝓗_{−∞} trivial) is Gaussian with covariance ς²(r₀,r)I, ς deterministic, and ∫_{L_X∩(r₀,∞)}k(ς²(r₀,r))dr ≤ C₁ for all r₀.
+A random path X is *admissible* if L_X := {r : X_r ≠ †} is deterministic and X is adapted to a filtration (𝓗_r)_{r∈ℝ} (𝓗_{−∞} trivial) such that for all −∞ ≤ r₀ < r, r ∈ L_X, the conditional law of X_r given 𝓗_{r₀} is Gaussian with covariance ς²(r₀,r)I, ς deterministic, and ∫_{L_X∩(r₀,∞)}k(ς²(r₀,r))dr ≤ C₁ for all r₀.
 
 The following paths are admissible:
 - (P1) the Brownian bridge from (x,s) to (y,t);
 - (P2) X_r = x+v(r−s)+B_{r−s} on [s,s+τ] (forward motion with drift v from (x,s));
 - (P3) X_r = y−v(t−r)+B_{t−r} on [t−τ,t] (backward motion with drift v from (y,t));
 - (P4) two independent pieces: (P2) on [s,s+τ] and (P3) on [t−τ,t], s+τ < t−τ, † between;
-- (P5) each of these, replaced by † on a Borel set J of times; notation X^J.
+- (P5) each of these, replaced by † on a Borel set J of times; notation X^J (with the filtration of X; L_X only becomes smaller).
 
-Indeed ς²(r₀,r) = r−r₀ for (P2) and s ≤ r₀. For (P1) and for (P3) with r₀ in the life time, X_r is conditionally a bridge, ς² = (r−r₀)(e−r)/(e−r₀) ≥ ½min(r−r₀,e−r), e = t. For (P3) and r₀ before the life time, ς² = t−r. So in each case the integral is at most 2∫₀^∞min(R(0),‖R‖₁(πu)^{−d/2})du, and for (P4) one adds at most one more such integral (one piece free, the other one pinned at one end only, or r₀ in the last piece).
+Indeed, take the natural filtration of X. For (P2), ς² = r−max(r₀,s). For (P1), and for (P3) with r₀ in the life time, X is conditionally a bridge from its position at the time r₁ := max(r₀,s) (r₁ := r₀ for (P3)) to (y,t), so ς² = (r−r₁)(t−r)/(t−r₁) ≥ ½min(r−r₁,t−r). For (P3) and r₀ before the life time, ς² = t−r. Let J₁ := ∫₀^∞min(R(0),‖R‖₁(πu)^{−d/2})du, C₁ = 3J₁. For (P1)–(P3) the integral is ≤ 2J₁. For (P4) it is ≤ 2J₁ if r₀ is in the last piece, and otherwise ≤ J₁ (first piece, free) + J₁ (last piece, independent of the first one, ς² = t−r).
 
-**Lemma 2.1.** Let X be admissible, X' a random path independent of X, J ⊂ ℝ Borel, 0 ≤ κ ≤ κ₀. Then Ê e^{κH(X,X')} ≤ 2 and Ê[e^{κH_J(X,X')}−1] ≤ 2κÊH_J(X,X').
+**Lemma 2.1.** Let X be admissible, X' a random path independent of X (and of its filtration), J ⊂ ℝ Borel, 0 ≤ κ ≤ κ₀. Then Ê e^{κH(X,X')} ≤ 2 and Ê[e^{κH_J(X,X')}−1] ≤ 2κÊH_J(X,X').
 
 *Proof.* Ê[H_J^n] = n!∫_{r₁<…<r_n, r_i∈J}Ê∏_i|R|(X_{r_i}−X'_{r_i})dr. Condition on 𝓗_{r_{n−1}} and on X'. As X' is independent of X, the conditional expectation of the last factor is ≤ k(ς²(r_{n−1},r_n)), and the integral over r_n is ≤ C₁. Repeating this for r_{n−1},…,r₂ we get Ê[H_J^n] ≤ n!C₁^{n−1}Ê[H_J]; also ÊH ≤ C₁ (r₀ = −∞). Hence Ê[e^{κH_J}−1] ≤ κÊ[H_J]Σ_{n≥0}(κC₁)^n ≤ (4/3)κÊH_J and Ê e^{κH} ≤ 1+(4/3)κC₁ ≤ 2. ∎
 
@@ -84,7 +84,7 @@ The constants C do not depend on q, β, nor on the points, times and drifts, unl
 *Proof.* (1.2), (1.3) and Lemma 2.1, as (q−1)β² ≤ κ₀ and 2(1+q)β² ≤ κ₀. ∎
 
 **Lemma 3.2.** Let X be admissible and let X' be an independent copy.
-(i) (Cutting.) ‖F_β[X]−F_β[X^J]‖_q ≤ C(ÊH_J(X,X'))^{1/4}. If Leb(J) ≤ 1, also ‖F_β[X]−F_β[X^J]‖_q ≤ C Leb(J)^{1/2}.
+(i) (Cutting.) ‖F_β[X]−F_β[X^J]‖_q ≤ C(ÊH_J(X,X'))^{1/4}. If Leb(J) ≤ 1, also ‖F_β[X]−F_β[X^J]‖_q ≤ C Leb(J)^{1/2}. (Only J∩L_X matters.)
 (ii) (Densities.) If the law of a random path Y has a density ℓ(X) with respect to the law of X, then ‖F_β[Y]−F_β[X]‖_q ≤ 2‖ℓ−1‖_{L²}.
 (iii) Let g be the density of N(m,σ²I) with respect to N(m',σ'²I) on ℝ^d, |σ²/σ'²−1| ≤ ½ and |m−m'| ≤ σ'. Then the L²(N(m',σ'²I))-norm of g−1 is at most C(|m−m'|/σ'+|σ²/σ'²−1|).
 
@@ -95,12 +95,12 @@ By Cauchy–Schwarz, (e^a−1)² ≤ e^{2a}−1 for a ≥ 0 and Lemma 2.1 this i
 **Half-infinite paths.** For τ > 0 let A_v^τ(x,s) := F_β[X] for X of type (P2) on [s,s+τ] and M_v^τ(y,t) := F_β[X] for X of type (P3) on [t−τ,t].
 
 **Lemma 3.3.** (i) For τ' > τ ≥ 1: ‖M_v^{τ'}(y,t)−M_v^τ(y,t)‖_q ≤ Cτ^{−1/8}. So M_v(y,t) := lim_{τ→∞}M_v^τ(y,t) exists in L^q, ‖M_v−M_v^τ‖_q ≤ Cτ^{−1/8}, ‖M_v(y,t)‖_q ≤ √2, ‖M_v(y,t)^{−1}‖_q ≤ 2, M_v(y,t) > 0 a.s.
-(ii) For z = (v,y,t), z' = (v',y',t') with |z−z'| ≤ √(2d+1): ‖M_v(y,t)−M_{v'}(y',t')‖_q ≤ C⟨v⟩^{1/4}|z−z'|^{1/8}.
+(ii) For all z = (v,y,t), z' = (v',y',t'): ‖M_v(y,t)−M_{v'}(y',t')‖_q ≤ C⟨v⟩^{1/4}|z−z'|^{1/8}.
 (iii) The same holds for A_v(x,s) := lim_{τ→∞}A_v^τ(x,s).
 
 *Proof.* (i) Cut J = [t−τ',t−τ). There X_r has variance t−r, so ÊH_J ≤ ∫_τ^∞‖R‖₁(2πu)^{−d/2}du ≤ Cτ^{−(d−2)/2} ≤ Cτ^{−1/2}, and 3.2(i) applies. The bounds for the limit follow from Lemma 3.1 and Fatou's lemma.
 
-(ii) *Change of (y,t).* Let δ := |y−y'|+⟨v⟩|t−t'| ≤ 1/64 and r := δ^{1/2} ≤ 1/8. Then |t−t'| ≤ r². Let a₀ < t−2 be a common starting time and let X, Y be the paths (P3) on [a₀,t], [a₀,t'] for (y,t), (y',t') and drift v. Put t₀ := min(t,t')−r, J := (t₀,∞). By 3.2(i) cutting J costs C r^{1/2} for each of them. On [a₀,t₀] both paths are backward motions with drift v from their positions at time t₀, which have the laws N(m,σ²I), m = y−v(t−t₀), σ² = t−t₀, and N(m',σ'²I), m' = y'−v(t'−t₀), σ'² = t'−t₀. So the density of X^J with respect to Y^J is g(Y_{t₀}) with g as in 3.2(iii). Here |m−m'| ≤ δ = r², σ' ≥ r^{1/2}, |σ²/σ'²−1| = |t−t'|/(t'−t₀) ≤ r. By 3.2(ii),(iii) the F_β of X^J and Y^J differ by at most Cr in L^q. Let a₀ → −∞: ‖M_v(y,t)−M_v(y',t')‖_q ≤ C r^{1/2} = Cδ^{1/4}. For δ > 1/64 this holds trivially by (i).
+(ii) *Change of (y,t).* Let δ := |y−y'|+⟨v⟩|t−t'| ≤ 1/64 and r := δ^{1/2} ≤ 1/8. Then |t−t'| ≤ r². Let a₀ < t−2 be a common starting time and let X, Y be the paths (P3) on [a₀,t], [a₀,t'] for (y,t), (y',t') and drift v. Put t₀ := min(t,t')−r, J := (t₀,max(t,t')], Leb(J) ≤ 2r. By 3.2(i) cutting J costs C r^{1/2} for each of them. On [a₀,t₀] both paths are backward motions with drift v from their positions at time t₀, which have the laws N(m,σ²I), m = y−v(t−t₀), σ² = t−t₀, and N(m',σ'²I), m' = y'−v(t'−t₀), σ'² = t'−t₀. So the density of X^J with respect to Y^J is g(Y_{t₀}) with g as in 3.2(iii). Here |m−m'| ≤ δ = r², σ' ≥ r^{1/2}, |σ²/σ'²−1| = |t−t'|/(t'−t₀) ≤ r. By 3.2(ii),(iii) the F_β of X^J and Y^J differ by at most Cr in L^q. Let a₀ → −∞: ‖M_v(y,t)−M_v(y',t')‖_q ≤ C r^{1/2} = Cδ^{1/4}. For δ > 1/64 this holds trivially by (i).
 *Change of v.* Let 0 < |v−v'| ≤ 1 and τ := 1/|v−v'|. The law of (P3) on [t−τ,t] with drift v has the density ℓ = exp(−(v−v')·B_τ−½|v−v'|²τ) with respect to the one with drift v', and ‖ℓ−1‖²_{L²} = e^{|v−v'|²τ}−1 ≤ 2|v−v'|. By 3.2(ii) and (i), ‖M_v(y,t)−M_{v'}(y,t)‖_q ≤ C|v−v'|^{1/2}+2Cτ^{−1/8} ≤ C|v−v'|^{1/8}. Combine both; for |z−z'| ≥ 1 the claim is trivial. (iii) Reverse the time. ∎
 
 **Lemma 3.4.** Let v := (y−x)/(t−s).
@@ -108,7 +108,7 @@ By Cauchy–Schwarz, (e^a−1)² ≤ e^{2a}−1 for a ≥ 0 and Lemma 2.1 this i
 (ii) Let 0 < T₀ ≤ 1, t−s ≥ T₀, t'−s' ≥ T₀, δ₀ := |x−x'|+|s−s'|+|y−y'|+|t−t'|. Then ‖𝒵^{y,t}_{x,s}−𝒵^{y',t'}_{x',s'}‖_q ≤ C(T₀)(⟨v⟩δ₀)^{1/4}.
 (iii) (Factorization.) Let in addition 4(1+2q)β² ≤ κ₀. If T := t−s ≥ 4, then ‖𝒵^{y,t}_{x,s}−A_v(x,s)M_v(y,t)‖_q ≤ CT^{−1/16}.
 
-*Proof.* (i) is Lemma 3.1. (ii) Suppose first (x',s') = (x,s), and let δ := |y−y'|+⟨v⟩|t−t'| ≤ T₀²/64, r := δ^{1/2} ≤ T₀/8, t₀ := min(t,t')−r, J := (t₀,∞). Cutting J costs C r^{1/2} for both bridges X, Y (to (y,t), (y',t')). On [s,t₀] both are bridges from (x,s) to their positions at time t₀, which are N(m,σ²I) and N(m',σ'²I) with
+*Proof.* (i) is Lemma 3.1. (ii) Suppose first (x',s') = (x,s), and let δ := |y−y'|+⟨v⟩|t−t'| ≤ T₀²/64, r := δ^{1/2} ≤ T₀/8, t₀ := min(t,t')−r, J := (t₀,max(t,t')], Leb(J) ≤ 2r. Cutting J costs C r^{1/2} for both bridges X, Y (to (y,t), (y',t')). On [s,t₀] both are bridges from (x,s) to their positions at time t₀, which are N(m,σ²I) and N(m',σ'²I) with
   m = y−v(t−t₀), σ² = (t−t₀)(t₀−s)/(t−s), m' = y'−v'(t'−t₀), σ'² = (t'−t₀)(t₀−s)/(t'−s), v' = (y'−x)/(t'−s).
 One computes v−v' = [v(t'−t)+(y−y')]/(t'−s), so |v−v'| ≤ δ/T₀; m−m' = (y−y')−v(t−t')−(v−v')(t'−t₀), so |m−m'| ≤ δ+(δ/T₀)2r ≤ 2δ. As |t−t'| ≤ δ = r², t'−t₀ ∈ [r,2r] and t₀−s ≥ T₀−2r ≥ 6r, we have (t₀−s)/(t'−s) ≥ ½, σ'² ≥ r/2 and |σ²/σ'²−1| = |(t−t₀)(t'−s)/((t'−t₀)(t−s))−1| ≤ 3|t−t'|/r ≤ 3r ≤ ½. Thus 3.2(ii),(iii) give a difference ≤ C(δ/r^{1/2}+r) ≤ Cr after cutting, and in total ≤ Cr^{1/2} = Cδ^{1/4}. For δ > T₀²/64 the bound is trivial with C(T₀). The change of (x,s) is the same after reversing the time. In general go from (x,s,y,t) to (x,s,y',t') and then to (x',s',y',t'); if δ₀ ≤ T₀/2 the intermediate bridge has length ≥ T₀/2 and its drift v'' satisfies ⟨v''⟩ ≤ C(T₀)⟨v⟩; if δ₀ > T₀/2 the claim is trivial.
 
@@ -121,9 +121,9 @@ One computes v−v' = [v(t'−t)+(y−y')]/(t'−s), so |v−v'| ≤ δ/T₀; m�
 
 In the coordinates z = (x,s,y,T), t = s+T, v = v(z) = (y−x)/T let Err(z) := 𝒵^{y,s+T}_{x,s}−A_{v(z)}(x,s)M_{v(z)}(y,s+T). If 4(1+2q)β² ≤ κ₀, then for T, T' ≥ 4 and |z−z'| ≤ √(2d+2)
 
-  (3.1) ‖Err(z)‖_q ≤ CT^{−1/16}, ‖Err(z)−Err(z')‖_q ≤ C⟨z⟩|z−z'|^{1/8}.
+  (3.1) ‖Err(z)‖_q ≤ CT^{−1/16}, ‖Err(z)−Err(z')‖_q ≤ C⟨z⟩^{1/2}|z−z'|^{1/8}.
 
-For the second bound: |v(z)−v(z')| ≤ ⟨z⟩|z−z'|. If this is ≤ 1, use Lemma 3.4(ii), Lemma 3.3(ii),(iii) in L^{2q} and Hölder's inequality; otherwise ⟨z⟩|z−z'| > 1 and the bound is trivial.
+For the second bound note ⟨v(z)⟩ ≤ ⟨z⟩ and |v(z)−v(z')| ≤ |(y−x)−(y'−x')|/T'+|y−x||T−T'|/(TT') ≤ ⟨z⟩|z−z'|. If ⟨z⟩|z−z'| > 1, the bound is trivial by 3.1 and 3.3(i). Otherwise 3.4(ii) with T₀ = 1 bounds the increment of 𝒵 by C(⟨z⟩|z−z'|)^{1/4}, and 3.3(ii),(iii) in L^{2q} with Hölder's inequality bound the increment of the product by C⟨z⟩^{1/4}(3⟨z⟩|z−z'|)^{1/8}.
 
 ## 4. Almost sure bounds for all parameters
 
@@ -142,7 +142,7 @@ For the second bound: |v(z)−v(z')| ≤ ⟨z⟩|z−z'|. If this is ≤ 1, use 
 *Proof.* Let q ≥ 2 be at least q₁(m,1/8,ε/2) for m = 2d+1 and m = 2d+2, and define β(ε) by 4(1+6q)β(ε)² = κ₀. Then the results of Section 3 hold in L^q and L^{3q}. Apply Lemma 4.1 with θ = 1/8 and ε/2 instead of ε to the following fields.
 (1) 𝒵 and 1/𝒵 in the coordinates (x,s,y,T), t = s+T, on D_j = ℝ^{2d+1}×[1/j,∞), with w(z) = ⟨z⟩^{1/4} and L = L_j: by 3.4(i),(ii), as ⟨v⟩ ≤ C_j⟨z⟩, and ‖1/F−1/F'‖_q ≤ ‖1/F‖_{3q}‖1/F'‖_{3q}‖F−F'‖_{3q}. The product of the continuous versions of 𝒵 and 1/𝒵 is 1 at all rational points, hence everywhere, so 𝒵 > 0. This gives (B1), as ⟨(x,s,y,T)⟩ ≤ 2⟨(x,s,y,t)⟩.
 (2) M_v(y,t), 1/M_v(y,t), A_v(x,s), 1/A_v(x,s) on ℝ^{2d+1} with w = ⟨v⟩^{1/4}: Lemma 3.3. This gives positivity, (B2) and (B3).
-(3) T^{1/32}Err(z) on ℝ^{2d+1}×[4,∞), with w(z) = ⟨z⟩: by (3.1) the L^q-norm is ≤ CT^{1/32−1/16} ≤ C, and the increments are ≤ C T^{1/32}⟨z⟩^{1/2}|z−z'|^{1/8}+C|z−z'| ≤ C⟨z⟩|z−z'|^{1/8}, where we used that the proof of (3.1) gives the factor ⟨z⟩^{1/2} instead of ⟨z⟩. (In detail: 3.4(ii) contributes ⟨v⟩^{1/4}, and 3.3(ii) contributes ⟨v⟩^{1/4}(3⟨z⟩|z−z'|)^{1/8}.) The field formed with the continuous versions of 𝒵, A, M is a continuous version. The first bound of Lemma 4.1 is (B4). ∎
+(3) T^{1/32}Err(z) on ℝ^{2d+1}×[4,∞), with w(z) = ⟨z⟩: by (3.1) the L^q-norm is ≤ CT^{1/32−1/16} ≤ C, and the increments are ≤ C T^{1/32}⟨z⟩^{1/2}|z−z'|^{1/8}+C|T−T'| ≤ C⟨z⟩|z−z'|^{1/8} for |z−z'| ≤ √(2d+2). The field formed with the continuous versions of 𝒵, A, M is a continuous version. The first bound of Lemma 4.1 is (B4). ∎
 
 **Constants.** Let ε₀ := 1/1000 and β₀ := β(ε₀). From now on 0 ≤ β ≤ β₀, and Z, 𝒵, A, M denote the continuous versions, Z^{y,t}_{x,s} = p_{t−s}(y−x)𝒵^{y,t}_{x,s}. Put
   𝒢_v(y,t) := e^{−v·y+½|v|²t}M_v(y,t).
@@ -159,7 +159,7 @@ Let s < t and a₀ < s. Given its position x at time s, the backward motion with
 **Lemma 5.1 (ratio).** Let y₁, y₂ ∈ ℝ^d, t₁, t₂ ∈ ℝ, s ≤ −S, V := x/s, |V| ≤ |s|^{1/10}, v_i := (y_i−x)/(t_i−s). Then, uniformly for (y_i,t_i) in a compact set and all such x,
   𝒵^{y₁,t₁}_{x,s}/𝒵^{y₂,t₂}_{x,s} = (M_{v₁}(y₁,t₁)/M_{v₂}(y₂,t₂))(1+o(1)), s → −∞, and v_i = V+O(⟨V⟩/|s|).
 
-*Proof.* v_i−V = (y_i−x)/(t_i−s)+x/(−s)·1 … explicitly v_i−x/s = (y_is−xt_i)/(s(t_i−s)) = O(⟨V⟩/|s|). We have |x| ≤ |s|^{11/10}. By (B4) the error of 𝒵^{y_i,t_i}_{x,s} ≈ A_{v_i}(x,s)M_{v_i}(y_i,t_i) is ≤ C|s|^{−1/32+1.1ε₀}, and by (B2) A_{v_i}(x,s)^{−1} ≤ C|s|^{1.1ε₀}, M_{v_i}(y_i,t_i)^{−1} ≤ C|s|^{ε₀}. So the relative error is ≤ C|s|^{−1/32+4ε₀} → 0. By (B3), |A_{v₁}(x,s)−A_{v₂}(x,s)|/A_{v₂}(x,s) ≤ C⟨V⟩^{1/4}|s|^{3ε₀}(⟨V⟩/|s|)^{1/16} ≤ C|s|^{1/40−9/160+3ε₀} = C|s|^{−1/32+3ε₀} → 0. ∎
+*Proof.* v_i−V = (y_i−x)/(t_i−s)−x/s = (y_is−xt_i)/(s(t_i−s)) = O(⟨V⟩/|s|), because |x| = |V||s|. In particular |v₁−v₂| ≤ 1 for |s| large. We have |x| ≤ |s|^{11/10}. By (B4) the error of 𝒵^{y_i,t_i}_{x,s} ≈ A_{v_i}(x,s)M_{v_i}(y_i,t_i) is ≤ C|s|^{−1/32+1.1ε₀}, and by (B2) A_{v_i}(x,s)^{−1} ≤ C|s|^{1.1ε₀}, M_{v_i}(y_i,t_i)^{−1} ≤ C|s|^{ε₀}. So the relative error is ≤ C|s|^{−1/32+4ε₀} → 0. By (B3), |A_{v₁}(x,s)−A_{v₂}(x,s)|/A_{v₂}(x,s) ≤ C⟨V⟩^{1/4}|s|^{3ε₀}(⟨V⟩/|s|)^{1/16} ≤ C|s|^{1/40−9/160+3ε₀} = C|s|^{−1/32+3ε₀} → 0. ∎
 
 **Proof of (ii).** Let v, (y,t) be in compact sets, s → −∞ and x/s−v → 0. With T = t−s,
   p_{t−s}(y−x)/p_{−s}(x) = (−s/(t−s))^{d/2}exp(−|y−x|²/(2(t−s))+|x|²/(2|s|)) → e^{−v·y+½|v|²t}
@@ -177,11 +177,11 @@ for s ≤ −S, as (t₁−s)(t₂−s) ≤ 2s²; the prefactor is bounded. It r
 
 *Proof.* e^{−v·x+½|v|²s}p_{t−s}(y−x) = e^{−v·y+½|v|²t}p_{t−s}(x−y+v(t−s)). By (B1), (B2) the integral is ≤ C∫_{|x−vs|>η|s|}⟨(x,s)⟩^{2ε₀}p_{t−s}(x−vs−(y−vt))dx, a Gaussian tail at distance ≥ η|s|−C for the variance t−s. ∎
 
-**Proof of (iii). Existence.** Let u be a positive solution on (−∞,t₀) and fix t₁ < t₀. For s < t₁ let π_s(dx) := u(x,s)Z^{0,t₁}_{x,s}dx, a measure of mass u(0,t₁), and let λ_s be its image under x ↦ x/s. For t < t₀ and s < min(t,t₁)
+**Proof of (iii). Existence.** Let u be a positive solution on (−∞,t₀) and fix t₁ < t₀. For s < t₁ let π_s(dx) := u(x,s)Z^{0,t₁}_{x,s}dx, a measure of mass u(0,t₁), and let λ_s be its image under x ↦ x/s (s < 0). For t < t₀ and s < min(t,t₁,0)
   (6.1) u(y,t) = ∫Ψ_s(v;y,t)λ_s(dv), Ψ_s(v;y,t) := Z^{y,t}_{vs,s}/Z^{0,t₁}_{vs,s}.
 By (ii) (applied to (y,t) and to (0,t₁)), Ψ_s(v;y,t) → Ψ(v;y,t) := 𝒢_v(y,t)/𝒢_v(0,t₁) locally uniformly in v. Given (y,t), t < t₀, choose t₂ with max(t,t₁) < t₂ < t₀. By Lemma 6.1, for s ≤ −S and K > 0
   (6.2) ∫_{|v|≥K}Ψ_s(v;y,t)λ_s(dv) = ∫_{|x/s|≥K}(Z^{y,t}_{x,s}/Z^{0,t₂}_{x,s})u(x,s)Z^{0,t₂}_{x,s}dx ≤ Ce^{−cK²}u(0,t₂).
-For (y,t) = (0,t₁) this says that the family (λ_s)_{s≤−S} is tight. So there are s_k → −∞ and a finite measure λ with λ_{s_k} → λ weakly. For χ_K ∈ C_c(ℝ^d), 1_{|v|≤K} ≤ χ_K ≤ 1, we get ∫χ_KΨ_{s_k}(·;y,t)dλ_{s_k} → ∫χ_KΨ(·;y,t)dλ, and by (6.2) the rest in (6.1) is ≤ Ce^{−cK²}u(0,t₂). Let K → ∞: u(y,t) = ∫Ψ(v;y,t)λ(dv) for every (y,t) with t < t₀, with the same λ. Put μ(dv) := λ(dv)/𝒢_v(0,t₁).
+For (y,t) = (0,t₁) this says that the family (λ_s)_{s≤−S} is tight. So there are s_k → −∞ and a finite measure λ with λ_{s_k} → λ weakly. For χ_K ∈ C_c(ℝ^d), 1_{|v|≤K} ≤ χ_K ≤ 1, increasing in K, we get ∫χ_KΨ_{s_k}(·;y,t)dλ_{s_k} → ∫χ_KΨ(·;y,t)dλ, and by (6.2) the rest in (6.1) is ≤ Ce^{−cK²}u(0,t₂). Let K → ∞: u(y,t) = ∫Ψ(v;y,t)λ(dv) for every (y,t) with t < t₀, with the same λ. Put μ(dv) := λ(dv)/𝒢_v(0,t₁).
 
 **Uniqueness.** Let μ be a Borel measure with u = ∫𝒢_vμ(dv) on ℝ^d×(−∞,t₀) and let h be a bounded continuous function on ℝ^d. By Tonelli's theorem
   ∫h(x/s)u(x,s)Z^{0,t₁}_{x,s}dx = ∫μ(dv)∫h(x/s)𝒢_v(x,s)Z^{0,t₁}_{x,s}dx.
@@ -242,12 +242,21 @@ that is, Q = ∫P^vϱ(dv).
 3. **Where d ≥ 3 and small β enter.** d ≥ 3: only C₁ < ∞. Small β: only the moments of order ±6q in Section 3 with q = q(d,ε). For (iii)–(v) one needs ε₀ small but fixed; for Theorem 2 one needs ε < (1−σ)/128, since M_{v_y}(y,t) has to be compared with M_b(y,t) at a slope distance T^{−(1−σ)/4} while M_b(y,t) may be as small as T^{−ε}. This explains why β₀(σ) depends on σ in the statement.
 4. **No regularity of φ** is used (R is only bounded and integrable), and φ may change its sign.
 5. **"Nothing is assumed about the dependence of u on ω"**: from Section 5 on ω is fixed, so solutions that use the noise in an anticipating way are included.
-6. **Non-triviality.** Without the lower bound in (6.2) (that is, without the comparison with a later time t₂ < t₀) mass of λ_s could escape to |v| = ∞; the definition of a solution on an interval that is open at t₀ prevents this for every t₁ < t₀.
+6. **Role of the open interval (−∞,t₀).** The tightness bound (6.2) uses that u is finite at a later time t₂ ∈ (t₁,t₀). Finiteness at the time t₁ alone would not exclude that mass of λ_s escapes to |v| = ∞. As the interval is open at t₀, such a t₂ exists for every t₁ < t₀.
 
 ## 10. Imported facts
 
-Gaussian logarithmic Sobolev inequality (L. Gross); Kolmogorov's continuity criterion for processes on a cube in ℝ^m, in the form E[sup_{z≠z'}(|F(z)−F(z')|/|z−z'|^α)^q] ≤ C(m,q,θ,α)L^q if ‖F(z)−F(z')‖_q ≤ L|z−z'|^θ, α < θ−m/q (D. Revuz, M. Yor, *Continuous Martingales and Brownian Motion*, Theorem I.2.1); Kolmogorov's extension theorem; elementary facts on Brownian motion, bridges and Gaussian measures. Everything else is proved above.
+Gaussian logarithmic Sobolev inequality Ent_γ(h²) ≤ 2∫|∇h|²dγ for smooth h with ∫(h²+|∇h|²)dγ < ∞ (L. Gross, Amer. J. Math. 97 (1975) 1061–1083; the constant was compared with the survey note "More than fifteen proofs of the logarithmic Sobolev inequality" by M. Ledoux); Kolmogorov's continuity criterion for processes on a cube in ℝ^m, in the form E[sup_{z≠z'}(|F(z)−F(z')|/|z−z'|^α)^q] ≤ C(m,q,θ,α)L^q if ‖F(z)−F(z')‖_q ≤ L|z−z'|^θ, α < θ−m/q (D. Revuz, M. Yor, *Continuous Martingales and Brownian Motion*, Theorem I.2.1); Kolmogorov's extension theorem; elementary facts on Brownian motion, bridges and Gaussian measures. Everything else is proved above.
 
-## 11. Literature
+## 11. Literature and disclosures
 
-(To be completed after the proofs are on file.)
+*Search on 21 December 2026, 23:49–23:50 PT, after the proofs were on file.* No result or text from a copy of this repository appeared.
+
+- Y. Bakhtin, K. Khanin, Nonlinearity 31 (2018) R93, arXiv version, Conjecture 1: for every b there is a unique time-stationary (modulo time-dependent constants) global solution of slope b, for general forcing and every d. Theorem 1(iv) proves the uniqueness statement for the quadratic Hamiltonian, d ≥ 3 and small coupling, without stationarity and for all b at once. Theorem 1(v) is the corresponding pullback attraction.
+- T. Hurth, K. Khanin, B. Navarro Lameda, *On global solutions to the semidiscrete stochastic heat equation* (arXiv:2605.23222): the closest result. Space ℤ^d, d ≥ 3, β small, slope 0. Uniqueness in the class of solutions that are stationary in time and satisfy ln Z(y,0) = o(|y|^{1−ε}) for some ε > 0; attraction as t → ∞ in probability for initial data with |ln f| ≤ c|x|^{1−ε}. Continuous space and general slopes are announced there as future work. The present statements are stronger: continuous space, almost sure, all slopes simultaneously, no stationarity, no growth condition in (iii).
+- Y. Kifer, Probab. Theory Relat. Fields 108 (1997) 29–65: continuous space, d ≥ 3, small coupling; attraction to the space-time stationary solution for L²-stationary initial conditions, hence uniqueness in a weaker sense (quoted after arXiv:2605.23222; the original was not checked). Bakhtin and Khanin also mention that the weak disorder case of their conjecture for fixed b can be proved.
+- Factorization formulas: Ya. Sinai (1995) and Y. Kifer (1997) on the diffusive scale; T. Hurth, K. Khanin, B. Navarro Lameda, F. Nazarov (J. Stat. Phys. 190 (2023) 165, arXiv:2107.12738, lattice) and T. Hurth, K. Khanin, B. Navarro Lameda (arXiv:2605.09377, semidiscrete) for |x−y| < (t−s)^σ; S. Junk (arXiv:2307.05097) beyond the L²-phase. Lemma 3.4(iii) is uniform in x, y because the slope v is built into A_v and M_v.
+- L. Li, *Global solutions for continuous-time Burgers equations and infinite-volume polymer measures* (arXiv:2611.08355): the same type of noise in continuous space; uniqueness of global solutions and of one-sided polymers for given slope in dimension one, existence only in higher dimensions.
+- A. Dunlap, Y. Gu, L. Ryzhik, O. Zeitouni (Arch. Ration. Mech. Anal. 2021): existence of stationary solutions for d ≥ 3 and noise smooth in time.
+
+Verdict: I found no publication that contains Theorem 1 (iii), (iv), Theorem 2 or Corollary 3 in the stated generality. The tools (hypercontractivity, second moments, factorization) are standard for weak disorder.

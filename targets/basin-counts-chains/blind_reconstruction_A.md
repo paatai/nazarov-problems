@@ -82,7 +82,7 @@ Let $R\ge60$ be a multiple of 12. For $J\in\mathbb Z^2$ let $\mathbf Q_J=R(J+[0,
 
 **Lemma 7 (deterministic).** Let $R\ge216V\lambda/s$. Let $z\in\overline{\mathbf Q_J}$, $o\notin\mathbf T_J$, and suppose that there are a point $q$ and gradient arcs from $z$ to $q$ and from $q$ to $o$. Then $J$ is bad.
 
-*Proof.* Write $\nu(\cdot)=\|\cdot-C_J\|_\infty$. If $\nu(q)>R$, the arc from $z$ to $q$ joins $\{\nu\le\frac R2\}$ to $\{\nu>R\}$; put $\rho_0=\frac R2$. If $\nu(q)\le R$, the arc from $q$ to $o$ joins $\{\nu\le R\}$ to $\{\nu>\frac{3R}2\}$; put $\rho_0=R$. Parametrize the arc in question by a continuous injective map $\beta:[0,1]\to\mathbb C$ such that $\beta((0,1))$ is a piece of a gradient curve. By continuity there are $0\le a<a'<b'<b\le1$ with $\nu(\beta(a))=\rho_0$, $\nu(\beta(b))=\rho_0+\frac R2$, $\rho_0\le\nu\circ\beta\le\rho_0+\frac R2$ on $[a,b]$, and $\nu(\beta(a'))=\rho_0+\frac R6$, $\nu(\beta(b'))=\rho_0+\frac R3$, $\rho_0+\frac R6\le\nu\circ\beta\le\rho_0+\frac R3$ on $[a',b']$. Let $\beta''=\beta([a',b'])$. This is a compact piece of a gradient curve, since $0<a'<b'<1$. All cells that meet $\beta''$ are cells of $\mathbf T_J$, because $\rho_0+\frac R3+1\le\frac{3R}2$.
+*Proof.* Write $\nu(\cdot)=\|\cdot-C_J\|_\infty$. If $\nu(q)>R$, the arc from $z$ to $q$ joins $\{\nu\le\frac R2\}$ to $\{\nu>R\}$; put $\rho_0=\frac R2$. If $\nu(q)\le R$, the arc from $q$ to $o$ joins $\{\nu\le R\}$ to $\{\nu>\frac{3R}2\}$; put $\rho_0=R$. Parametrize the arc in question by a continuous injective map $\beta:[0,1]\to\mathbb C$ such that $\beta((0,1))$ is a piece of a gradient curve. Let $b$ be the first time with $\nu(\beta(b))=\rho_0+\frac R2$ and $a<b$ the last time before $b$ with $\nu(\beta(a))=\rho_0$. Let $b'\in(a,b)$ be the first time after $a$ with $\nu(\beta(b'))=\rho_0+\frac R3$ and $a'\in(a,b')$ the last time before $b'$ with $\nu(\beta(a'))=\rho_0+\frac R6$. So $\rho_0\le\nu\circ\beta\le\rho_0+\frac R2$ on $[a,b]$ and $\rho_0+\frac R6\le\nu\circ\beta\le\rho_0+\frac R3$ on $[a',b']$. Let $\beta''=\beta([a',b'])$. This is a compact piece of a gradient curve, since $0<a'<b'<1$. All cells that meet $\beta''$ are cells of $\mathbf T_J$, because $\rho_0+\frac R3+1\le\frac{3R}2$.
 
 Assume that (B1) fails. $U$ is monotone along $\beta$. Let $z_2$ be the end of $\beta''$ with the smaller value of $U$. If $U(z_2)\le-V$, then the part of $\beta([a,b])$ beyond $z_2$ (from $b'$ to $b$ or from $a'$ back to $a$) lies in $\{U\le-V\}$, starts at $z_2$ and reaches a point at $\|\cdot\|_\infty$-distance at least $\frac R6\ge10$ from $z_2$. So it contains a path in $3Q_j\cap\{U\le-V\}$ from $\overline{Q_j}$ to $\partial(3Q_j)$, where $Q_j\ni z_2$. By Lemma 5(b) the cell $j$ is wild, a contradiction. Hence $U>-V$ on $\beta''$. Also $U\le V/4$ there. So $U$ changes along $\beta''$ by at most $2V$.
 
@@ -94,7 +94,7 @@ Let $\mathcal V$ be the set of cells that meet $\beta''$. It is connected by (4)
 If $|S_1|\ge|S'|/2$: choose a wild cell for each $J\in S_1$; by the union bound and Lemma 6(b) the probability is at most $(9R^2C_6R^{-3})^{|S_1|}=(9C_6/R)^{|S_1|}$.
 If $|S_2|\ge|S'|/2$: for each $J\in S_2$ choose $\mathcal V_J$ (first a cell, then by (3) one of at most $64^m$ sets of size $m$) and in it a subset of at least $m/2$ cells which are not good (at most $2^m$ choices). All these cells are different for different $J$, so Lemma 6(a) applied to their union gives at most
 $$\prod_{J\in S_2}\ \sum_{m\ge R/6}9R^2\,64^m\,2^m\,q^{m/2}=\Big(\sum_{m\ge R/6}9R^2\,4^{-m}\Big)^{|S_2|}\le(12R^24^{-R/6})^{|S_2|}.$$
-Both bases tend to $0$ as $R\to\infty$. So the probability is at most $\big(2\varepsilon(R)^{1/2}\big)^{|S|/9}$ with $\varepsilon(R)\to0$. $\square$
+Let $\varepsilon(R)$ be the larger of the two bases; $\varepsilon(R)\to0$ as $R\to\infty$. If $2\varepsilon(R)^{1/2}\le1$, the probability is at most $2^{|S'|}\varepsilon(R)^{|S'|/2}\le\big(2\varepsilon(R)^{1/2}\big)^{|S|/9}$. Take $R$ so large that $(2\varepsilon(R)^{1/2})^{1/9}\le\delta$. $\square$
 
 ## 4. Proof of Theorem 3
 
@@ -107,14 +107,14 @@ $$\mathbb E\prod_{j\in T'}\max\Big(1,\frac1{|\xi_0(c_j)|}\Big)\le\sum_{T''\subse
 
 *Proof of Theorem 3.* Fix $\lambda,s,V,R$ from Lemma 8 with $\delta=2^{-9}$; these are now absolute constants. Let $K$ be a set as in the definition of $\mathcal K_N$, let $\mathcal C$ be the set of cells that meet $K$ and $\mathcal D$ the set of $J$ with $\mathbf Q_J\cap K\ne\emptyset$. Both are finite and connected by (4). $\mathcal D$ contains $0$, as $[0,1]^2\subset\mathbf Q_0$; $\mathcal C$ contains one of the four cells that meet $[0,1]^2$; and $|\mathcal C|\le R^2|\mathcal D|$.
 
-*Many cells.* Let $J\in\mathcal D$ with $o\notin\mathbf T_J$, and $z\in K\cap\mathbf Q_J$. By (K3) and Lemma 7 the block $J$ is bad. The point $o$ lies in at most 16 of the sets $\mathbf T_J$. So $\mathcal D$ is a connected set of blocks that contains $0$, and all but at most 16 of its elements are bad. By (3) and Lemma 8, for $m_0\ge1$,
+*Many cells.* Let $J\in\mathcal D$ with $o\notin\mathbf T_J$, and $z\in K\cap\mathbf Q_J$. By (K3) and Lemma 7 the block $J$ is bad. The point $o$ lies in at most 16 of the sets $\mathbf T_J$. So $\mathcal D$ is a connected set of blocks that contains $0$, and all but at most 16 of its elements are bad. By (3) and Lemma 8, for $m_0\ge1$ (the last factor is $\ge1$ for $m\le16$),
 $$\mathbb P^*\{\exists K:\ |\mathcal D|\ge m_0\}\le\sum_{m\ge m_0}64^m2^m\,2^{-9(m-16)}=2^{144}\sum_{m\ge m_0}4^{-m}\le C4^{-m_0}. \tag{5}$$
 
 *Few cells, many zeros.* We have $N\le\sum_{j\in\mathcal C}n_j$. By (3) and Lemma 9 the probability that there is a connected set $\mathcal C$ of at most $c_1N$ cells which contains one of four given cells and has $\sum_{\mathcal C}n_j\ge N$ is at most $\sum_{1\le m\le c_1N}4\cdot64^mC_9^me^{-c_9N}\le Ce^{-c_9N/2}$, if $c_1$ is small enough.
 
 On $\mathcal K_N$ either $|\mathcal C|\le c_1N$ and the second event occurs, or $|\mathcal D|\ge c_1N/R^2$. So $\mathbb P^*(\mathcal K_N)\le Ce^{-c_9N/2}+C4^{-c_1N/R^2}$. $\square$
 
-*Remarks.* (i) (5) is a stronger statement: the number of unit squares that meet a set $K$ with (K1), (K3) has an exponential tail, zeros or not. (ii) The number 2 of arcs in (K3) can be replaced by any fixed number $k$ (divide the annulus into $k$ annuli). (iii) The arcs need not be contained in $K$; this was not used.
+*Remarks.* (i) (5) is a stronger statement: the number of unit squares that meet a set $K$ with (K1), (K3) has an exponential tail, zeros or not. (ii) The number 2 of arcs in (K3) can be replaced by any fixed number $k$ (divide the annulus into $k$ annuli); it cannot be unbounded, see 7.1. (iii) The arcs need not be contained in $K$; this was not used. (iv) Up to the logarithm (5) is sharp: on the event $\mathcal E_L$ of Section 6 a set $K$ with (K1), (K3) meets about $L\sqrt{\log L}$ cells.
 
 ## 5. Theorem 1 and the upper bound in Theorem 2
 
@@ -125,7 +125,7 @@ $$\mathbf P^0\{M\ge m\}\le3\pi\,\mathbb E[X\mathbf 1_G]\le3\pi(\mathbb EX^2)^{1/
 
 ## 6. Proposition 4 and the lower bound in Theorem 2
 
-**Proposition 4.** Let $z\in A(p)\cap B(a)$. The gradient curve of $z$ starts at $p$, terminates at $a$ and lies in $B(a)$; hence $p\in\overline{B(a)}$. So, up to a null set, $A(p)$ is contained in the union of the $M(p)$ basins whose closure contains $p$. Each has area $\pi$. $\square$
+**Proposition 4** ($|\cdot|$ is outer measure; if $M(p)=\infty$ there is nothing to prove)**.** Let $z\in A(p)\cap B(a)$. The gradient curve of $z$ starts at $p$, terminates at $a$ and lies in $B(a)$; hence $p\in\overline{B(a)}$. So, up to a null set, $A(p)$ is contained in the union of the $M(p)$ basins whose closure contains $p$. Each has area $\pi$. $\square$
 
 **Lower bound.** Let $L$ be large, $r=\sqrt{\log L}\ge2$, $D=[-L,L]\times[-r,r]$, $\Omega=[-\frac L2,\frac L2]\times[-\frac r2,\frac r2]$, $\alpha=1-L^{-2}$ and $h(\zeta)=e^{\alpha\zeta^2/2}$. Let $w_0=\frac{1+i}2$ and
 $$\mathcal E_L=\{|f_{w_0}(\zeta)-h(\zeta)|e^{-|\zeta|^2/2}\le L^{-5}\ \text{ for all }\zeta\in D\}.$$
@@ -149,6 +149,25 @@ $$\mathbb P\{(6)\ \forall i\}\ge\Big[\big(\tfrac{\varepsilon'}3\big)^{2(K+1)}\cd
 
 *Step 3.* For $m\ge m_0$ let $L=8m/\sqrt{\log m}$. Then $\frac12\log m\le\log L\le2\log m$, so $L\sqrt{\log L}\ge\pi m$ and $L(\log L)^{3/2}\le Cm\log m$. By Fact 3 the hypotheses of Proposition 4 hold almost surely, so on $\mathcal E_L$ a.s. $M(p)\ge|A(p)|/\pi\ge m$ for some local maximum $p\in[0,1)^2$. Hence $\mathbf P^0\{M\ge m\}\ge3\pi\,\mathbb P(\mathcal E_L)\ge e^{-Cm\log m}$. For $2\le m<m_0$ use $\mathbf P^0\{M\ge m\}\ge\mathbf P^0\{M\ge m_0\}>0$ and enlarge $C$. $\square$
 
-## 7. Status
+## 7. Checks
 
-First complete version. Still to do: check the quoted sources, tests, literature.
+**7.1 Special and degenerate cases.**
+* *The hypothesis (K3) is needed.* Without it take a large square: $\mathbb P^*=1$ for every $N$. If a finite but unbounded number of arcs is allowed, the probability is again 1: a generic path between two zeros crosses finitely many boundary curves, so any two basins are joined by a finite sequence of neighbours, and neighbours are joined through a saddle (Fact 4). So the bounded number of arcs is the point of the statement, and it is used exactly once, in Lemma 7.
+* *$f=e^{\alpha z^2/2}$, $0<\alpha<1$.* No zeros, $A(0)=\mathbb C\setminus\{0\}$: a set $K$ with (K1), (K3) can meet any number of cells without a zero. Therefore Section 4 counts cells first and zeros afterwards. For $\alpha=1$ the maximum degenerates to the real line and $|A(p)|=0$ for each $p$; so $\alpha<1$ is necessary in Section 6, and $1-\alpha=L^{-2}$ is the size for which $U$ is still $O(\log L)$ on the strip.
+* *$f=z^m-c$.* The maximum at $0$ (for $m\ge3$) has $M=m$ by symmetry, in agreement with Proposition 4.
+* *Degenerate events.* Lemmas 5 and 7 and Proposition 4 hold for each fixed $f$. Multiple zeros, degenerate critical points, arcs that end at a zero or at a critical point are allowed in Theorem 3: $\beta''$ in Lemma 7 is always a compact piece in the interior of a gradient curve.
+* *Constants.* Order of choice: $q=2^{-18}\to\lambda\to s\to\delta=2^{-9}\to R$, $V=\frac3{c_6}\log R\to c_1$. No constant depends on $N$, $K$ or $m$.
+
+**7.2 Numerical test** (small; it is not used in the proofs). Six samples of $f$ (degree 170, $|z|\le8.5$; statistics in $|z|<5$; saddles joined to zeros and maxima by integration of the flow): intensities times $\pi$: zeros $0.99$, saddles $1.31$ (expected $\frac43$), local maxima $0.31$ (expected $\frac13$); $N$ between 1 and 4 with mean $2.61$; $M$ between 3 and 15 with mean $8.7$. For $f=e^{\alpha z^2/2}+\epsilon\cdot$(sample) with $\alpha=0.97$ and $\epsilon=0.02$, $0.002$ there is exactly one local maximum $p$ on the ridge ($|x|<6$), $M(p)=41$ and $44$, and $|A(p)\cap\{|z|<7.6\}|/\pi=28$ and $33$, as Proposition 4 requires.
+
+## 8. Sources and literature
+
+*Checked in the source.* [NSV] (arXiv:math/0510654v3): Lemmas 2.4–2.6 and 3.1, Theorem 1.2 (basins bounded by finitely many gradient curves, area $\pi$, covering up to measure 0) as quoted. The long gradient curve theorem (Theorem 1.4) is not used here. Gass–Stecconi (arXiv:2305.17586v2), Theorem 1.1: if $G:\mathcal U\subset\mathbb R^d\to\mathbb R^d$ is a Gaussian field with $C^p$ paths and $(\partial^\alpha G(x))_{|\alpha|\le p-1}$ is nondegenerate for every $x$, then $\mathbb E\,\#(\{G=0\}\cap K)^p<\infty$ for compact $K$. For $d=p=2$, $G=f'-\bar zf$: in the coordinates of Fact 1 the values $G,\partial_zG,\partial_{\bar z}G$ at $w$ are, up to an invertible linear map, $\xi_1(w),\sqrt2\,\xi_2(w),-\xi_0(w)$, which are independent. So the hypothesis holds, and Fact 6 follows. Šidák's inequality: Z. Šidák, *Rectangular confidence regions for the means of multivariate normal distributions*, J. Amer. Statist. Assoc. 62 (1967), 626–633. Short proof: for a symmetric convex set $A$ and a centred Gaussian vector write $X=X_1v+Y$ with $Y$ independent of $X_1$; by Anderson's inequality $t\mapsto\mathbb P\{tv+Y\in A\}$ is even and nonincreasing in $|t|$, so by Chebyshev's association inequality $\mathbb P\{X\in A,|X_1|\le a\}\ge\mathbb P\{X\in A\}\,\mathbb P\{|X_1|\le a\}$; iterate.
+
+*Literature (searched after the proofs had been saved at 23:46 PT).* [NSV] ask for the order of decay of $\mathbb P\{N_z>N\}$ (Question 12.4) and mention the tail of $M$ without a statement. Searches on the preprint server and on the web found no published result with an exponential bound for $N_z$ or $M$, or with a statement like Theorem 3. For the gravitational allocation of Poisson points only diameters and volumes of cells are treated in the papers that I saw (Chatterjee–Peled–Peres–Romik, Ann. of Math. 172 (2010) and Geom. Funct. Anal. 20 (2010)). A preprint of December 9, 2026 on the mean $\mathbb EN_z$ says that it asserts nothing about tails.
+
+## 9. Disclosures
+
+* The first command of this task printed the rules and, in the same output, a listing of the target folder; I saw file names only. I opened no file there except the statements file. I did not open the companion paper, the sheets, the constructor's text or its code.
+* On Monday, December 21, 2026, about 23:58 PT, after the complete proofs had been saved, the third web search returned, as its first result, an excerpt of the progress log of the public web copy of this repository. I stopped the web search, did not open the result and deleted the local copy that the search tool had stored. The excerpt named earlier results of the project on related questions (among them an upper bound for the tail of $N_0$ with exponent $\sqrt N(\log N)^{3/2}$); it contained no part of a proof and nothing about the statements of this task. Nothing in Sections 1–6 was changed after it except the wording of the proof of Lemma 7 (choice of the times $a,a',b',b$), the end of the proof of Lemma 8 (choice of $R$), the parentheses before (5) and in Proposition 4, and remarks (ii)–(iv) of Section 4. The first two web searches and the searches on the preprint server showed nothing from this repository.
+* The scripts of 7.2 are in /tmp only.

@@ -429,18 +429,42 @@ problems:
   year: 2007
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, only for p = 2. Conditional on Theorem 3.1 of the unrefereed preprint of Li, Shen, Volberg and Wick (arXiv:2612.32079, December 2026), whose proof was checked twice here: (a) for every smooth kernel on ℝⁿ with |k(x,y)| ≥ c|x−y|^(−n), for example the Beurling–Ahlfors kernel, and arbitrary measures σ, w, boundedness from L²(σ) to L²(w) is equivalent to the one-tailed A₂ conditions together with tests on polynomials of degree at most n times indicators of cubes; (b) for n = 1 and every such kernel, tests on indicators of intervals are enough (known before for the Hilbert transform and for gradient elliptic kernels); (c) for doubling measures and every smooth kernel that is elliptic in the sense of Stein, for example a single Riesz transform, boundedness is equivalent to the classical A₂ condition together with tests on indicators of cubes (announced in 2023 by Alexis, Sawyer and Uriarte-Tuero, but weakened by their corrigendum of 2024). Unconditional: A₂ is necessary in (a) and (b); the reductions to tests on indicators in (b) and (c); if a homogeneous kernel on ℝⁿ, n ≥ 2, vanishes in some direction, then A₂ is not necessary (known in substance for one Riesz transform); and there are a smooth kernel, bounded on L²(dx), and a pair of measures for which all tests on polynomials are finite although the operator is unbounded (A₂ fails there). New as far as we can tell: (a), (b) and the last example. For the vector of Riesz transforms and arbitrary measures the same preprint shows that the two tests on indicators characterize boundedness. Open: p ≠ 2; tests on indicators in (a) for n ≥ 2; degenerate kernels and arbitrary measures; an analogue of the Cotlar–Sadosky criterion for other operators'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
   - label: M. Lacey, E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, Duke Math. J. 163 (2014); Hilbert transform, p = 2 solved
     url: https://doi.org/10.1215/00127094-2826690
     locator: Thm 1.2; proof completed in Part II (M. Lacey, same issue)
+  - label: 'J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, preprint (19 December 2026, unrefereed); vector of Riesz transforms, p = 2, arbitrary measures: the two tests on indicators of cubes characterize boundedness; for all smooth kernels a bound by A₂ and tests on polynomials'
+    url: https://arxiv.org/abs/2612.32079
+    locator: Thms 1.1, 3.1
   - label: M. Lacey, B. Wick, arXiv preprint (2013, rev. 2016); Riesz transforms with uniformly full-dimensional weights
     url: https://arxiv.org/abs/1312.6163
     locator: Thm 1.4
+  - label: E. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, Int. Math. Res. Not. IMRN 2021; T1 theorem on the line for gradient elliptic kernels; the energy condition is not necessary in general
+    url: https://doi.org/10.1093/imrn/rnz269
+    locator: Thms 3, 4, 5
+  - label: 'M. Alexis, E. Sawyer, I. Uriarte-Tuero, J. Funct. Anal. 287 (2024), corrigendum to J. Funct. Anal. 285 (2023), 110139; doubling measures and general smooth kernels: the T1 theorem announced there is weakened'
+    url: https://doi.org/10.1016/j.jfa.2024.110531
+    locator: corrected version arXiv:2111.06277v5, Thm 2, Cor. 4
   - label: 'M. Alexis, J. L. Luna-Garcia, E. Sawyer, I. Uriarte-Tuero, J. Lond. Math. Soc. 113 (2026); doubling measures: quadratic T1, scalar T1 fails for p ≠ 2'
     url: https://doi.org/10.1112/jlms.70385
     locator: Thms 1, 4
+  target: two-weight-t1-corollaries
+  progress: partial
+  result: partial
+  short_title: 'Two-weight L² bounds for singular integrals: characterization by A₂ and tests for all elliptic kernels on the line and for doubling measures (conditional on a preprint of 2026)'
+  keywords:
+  - two-weight inequalities
+  - T1 theorem
+  - testing conditions
+  - Muckenhoupt condition
+  - Riesz transforms
+  - Beurling–Ahlfors transform
+  - elliptic Calderón–Zygmund kernels
+  - doubling measures
+  - polynomial testing
+  recorded: '2026-12-22 00:07 PT'
 - id: N018
   slug: can-one-bump-only-one-weight
   title: can one bump only one weight?
@@ -525,20 +549,41 @@ problems:
   source: Nazarov–Reznikov–Volberg, Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators, Preprint, arXiv:1306.2653 [math.CA] (2013), arXiv:1306.2653
   source_short: Nazarov–Reznikov–Volberg
   year: 2013
-  literature_status: UNCLEAR
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the one-sided (separated) bump conjecture is true for every convex increasing Φ with ∫^∞ dt/Φ(t) < ∞, in every dimension; no doubling condition and no other regularity of Φ is needed. The theorem belongs to Y. Zhou (arXiv:2610.35949v2, unrefereed preprint of 8 November 2026), who proves it for doubling Φ with Φ(t)/(t log t) increasing for large t and states and outlines it for all Φ and for 1 < p < ∞. New here, as far as we can tell: the first complete proof for all Φ and all p, and the weak type (p,p) inequality from one of the two conditions. Statement: let 1 < p < ∞, ∫^∞ (t/Φ₁(t))^(p−1) dt/t < ∞ and ∫^∞ (t/Φ₂(t))^(p′−1) dt/t < ∞ (for p = 2: ∫^∞ dt/Φᵢ(t) < ∞). If sup_Q ‖u‖_(Φ₁,Q)^(p−1)⟨v⟩_Q and sup_Q ⟨u⟩_Q‖v‖_(Φ₂,Q)^(p′−1) are finite, then ‖T(fu)‖_(L^p(v)) ≤ C‖f‖_(L^p(u)) for every Calderón–Zygmund operator T; the second condition alone gives ‖T(fu)‖_(L^(p,∞)(v)) ≤ C‖f‖_(L^p(u)). A proof of about one page and a half is on the sheet (sparse domination, principal cubes, and one property of the ratio ‖u‖_(Φ,Q)/⟨u⟩_Q). Not covered: the version of Cruz-Uribe, Reznikov and Volberg with an arbitrary Young function A applied to u^(1/p′), unless A(t^(1/p′)) is equivalent to a convex function for large t (true for all log and loglog bumps). Open: the best dependence of the constants on Φ₁ and Φ₂'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
-  - label: Y. Zhou, unrefereed 2026 preprint; claims a solution
+  - label: Y. Zhou, arXiv:2610.35949v2 (8 Nov 2026; unrefereed; automated assistance disclosed by the author) — complete proof for p = 2 and doubling Φ with Φ(t)/(t log t) increasing; all Φ and all p stated and outlined; proof of the first case checked twice by this project
     url: https://arxiv.org/abs/2610.35949
     locator: Thm 2.5, Remark 7.2, §8
-  - label: A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open
-    url: https://doi.org/10.1090/proc/15712
-    locator: §5, bounds (5.1)–(5.2)
-  - label: S. Treil, A. Volberg, Adv. Math. 301 (2016); separated entropy bumps with penalty α² (the claim lowers it to α)
+  - label: S. Treil, A. Volberg, Adv. Math. 301 (2016) — separated entropy bumps with the square of the penalty; ∫^∞ dt/Φ < ∞ cannot be weakened
     url: https://doi.org/10.1016/j.aim.2016.06.021
-    locator: Thm 2.5
+    locator: Thm 2.6 and Section 9 of the arXiv version
+  - label: A. K. Lerner, Proc. Amer. Math. Soc. 150 (2022) — best refereed bounds; states that the conjecture is open
+    url: https://doi.org/10.1090/proc/15712
+    locator: §6.3
+  - label: D. Cruz-Uribe, A. Reznikov, A. Volberg, Adv. Math. 255 (2014) — log bumps, and loglog bumps with a large exponent
+    url: https://doi.org/10.1016/j.aim.2014.01.016
+    locator: Thms 1.2–1.5
+  - label: Y. Wu, arXiv:2612.24322 (15 Dec 2026; unrefereed) — a strengthening proposed by K. Li (2017) is false
+    url: https://arxiv.org/abs/2612.24322
+    locator: Thm 1.5
+  target: separated-bumps
+  progress: full
+  result: solved
+  short_title: 'Separated bump theorem: two one-sided Orlicz bump conditions imply the two-weight bound for every Calderón–Zygmund operator, for all Young functions Φ with ∫^∞ dt/Φ(t) < ∞'
+  keywords:
+  - two-weight inequalities
+  - separated bump conjecture
+  - Orlicz norms
+  - Calderón–Zygmund operators
+  - sparse operators
+  - weak type inequalities
+  - testing conditions
+  - principal cubes
+  - entropy bumps
+  recorded: '2026-12-22 00:07 PT'
 - id: N021
   slug: can-the-integrability-restriction-in-theorem-3-1
   title: can the ε-integrability restriction in Theorem 3.1 be removed?
@@ -548,17 +593,34 @@ problems:
   source: Nazarov–Reznikov–Volberg, Bellman approach to the one-sided bumping for weighted estimates of Calderón--Zygmund operators, Preprint, arXiv:1306.2653 [math.CA] (2013), arXiv:1306.2653
   source_short: Nazarov–Reznikov–Volberg
   year: 2013
-  literature_status: UNCLEAR
+  literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the restriction ∫^∞ ε(t) dt/t < ∞ in Theorem 3.1 of Nazarov, Reznikov and Volberg can be removed. Theorem 3.1 remains true if this condition is deleted and all other hypotheses are kept; the auxiliary functions Φ₀ and ε and the regularity of Φ can be deleted, too: it is enough that Φ is convex and increasing with ∫^∞ dt/Φ(t) < ∞ and that the two one-sided bump conditions hold. The same is true for their Theorem 3.2 (weak type (2,2) from one condition). The theorem belongs to Y. Zhou (arXiv:2610.35949v2, unrefereed preprint of 8 November 2026), who proves the strong type bound for doubling Φ with Φ(t)/(t log t) increasing for large t and states and outlines it for all Φ; the complete proof for all Φ, and the weak type bound for all Φ, are from this project (sheet N020) and new as far as we can tell. The restriction did exclude cases: for Φ(t) = t log t (log log t)^(1+σ) the hypotheses of Theorem 3.1 can be satisfied only for σ > 1. The condition ∫^∞ dt/Φ(t) < ∞ itself cannot be weakened (Treil–Volberg 2016). The proof uses stopping cubes; the Bellman function that the source proposes for this purpose does not exist (N022). Nothing in the question remains open'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
-  - label: Y. Zhou, unrefereed 2026 preprint; claims the conclusion without the ε-restriction
+  - label: Y. Zhou, arXiv:2610.35949v2 (8 Nov 2026; unrefereed; automated assistance disclosed by the author) — complete proof without the ε-condition for doubling Φ with Φ(t)/(t log t) increasing; all Φ stated and outlined
     url: https://arxiv.org/abs/2610.35949
     locator: Thm 2.5, Remark 7.2, §8
-  - label: A. Lerner, Proc. Amer. Math. Soc. 150 (2022); best refereed bounds, states the conjecture open
+  - label: S. Treil, A. Volberg, Adv. Math. 301 (2016) — the condition ∫^∞ dt/Φ < ∞ cannot be weakened
+    url: https://doi.org/10.1016/j.aim.2016.06.021
+    locator: Section 9 of the arXiv version
+  - label: A. K. Lerner, Proc. Amer. Math. Soc. 150 (2022) — best refereed bounds; states that the separated bump conjecture is open
     url: https://doi.org/10.1090/proc/15712
-    locator: §5, bounds (5.1)–(5.2)
+    locator: §6.3
+  target: separated-bumps
+  progress: full
+  result: solved
+  short_title: 'The ε-condition in the one-sided bump theorem of Nazarov, Reznikov and Volberg can be removed: convexity of Φ and ∫^∞ dt/Φ(t) < ∞ suffice'
+  keywords:
+  - two-weight inequalities
+  - separated bump conjecture
+  - one-sided bump conditions
+  - Orlicz norms
+  - Calderón–Zygmund operators
+  - weak type inequalities
+  - sparse operators
+  - Bellman functions
+  recorded: '2026-12-22 00:07 PT'
 - id: N022
   slug: does-the-bellman-function-b-with-properties-27-e
   title: does the Bellman function B with properties (27) exist?
@@ -1350,28 +1412,34 @@ problems:
   year: 2013
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, recorded from N052: for n = d−1, a good (d−1)-AD-regular reflectionless measure whose support bounds a UR domain (e.g. a Lipschitz graph, the boundary of a two-sided chord-arc or NTA domain with AR boundary) is c·H^{d−1} on a hyperplane; for every n with 1 ≤ n ≤ d−1, the closed convex hull of the support of an n-AD-regular reflectionless measure is an affine subspace V, and either dim V = n and the measure is c·H^n on V, or dim V ≥ n+1. So it is flat if n = d−1 and the support lies in a half-space, and for every n if the support stays within bounded distance of an n-plane. Open: for n = d−1 supports that neither lie in a half-space nor bound a UR domain; for 2 ≤ n ≤ d−2 supports whose convex hull has dimension at least n+1'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer is yes for n = d − 1, for every d ≥ 3. Every (d − 1)-AD-regular measure on ℝᵈ that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; the L²(μ) bound in the definition of a good measure is not needed. This answers Question 1.2(b) of Jaye and Nazarov (2019) for s = d − 1 and the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1; by Proposition 3.1 of Jaye and Nazarov (2019) it gives another proof of the theorem of Nazarov, Tolsa and Volberg. For every 1 ≤ n < d an n-AD-regular reflectionless measure is c·ℋⁿ on an n-plane as soon as one of its blow-downs is close to an n-plane. Proof: flatness improves from each scale to the next smaller one (divide the heights over a plane by the flatness; the limit solves (−Δ)^(1/2) f = const and is affine). In codimension one the potential u of μ is c + |h| with h harmonic near flat places, and points where |∇u| is almost maximal lead to flatness at all large scales. The first statement is new for d ≥ 3 as far as we can tell; the mechanism of the second one is also in the unrefereed preprint of 2026 that solves problem N046. The David–Semmes theorem (N046) does not settle the problem: it gives uniform rectifiability of these measures, not flatness. Flatness of all of them implies that theorem; no argument in the other direction is known. Open: 2 ≤ n ≤ d − 2, for measures without a blow-down close to an n-plane'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
-  - label: L. Chen, H. Liu, H. Liu, arXiv preprint (2026); two special classes, all n
+  - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists the classification as open for 2 ≤ n ≤ d − 1, also for Ahlfors regular measures
+    url: https://doi.org/10.1137/25M1804054
+    locator: Question 4.10
+  - label: L. Chen, H. Liu, H. Liu, arXiv preprint (2026); special classes, all n
     url: https://arxiv.org/abs/2609.32179
-    locator: Thms 1.2–1.3
-  - label: 'Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); its Theorem 6.4 implies: flat at infinity ⇒ flat (derivation on the sheet)'
+    locator: Thms 1.1–1.3
+  - label: 'Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); implies for every n: flat at infinity ⇒ flat (not stated there)'
     url: https://doi.org/10.83295/x64v-efgw
     locator: Thm 6.4, Lemma 3.3
-  target: reflectionless-liouville
+  target: constant-potential-flat
   progress: partial
   result: partial
-  short_title: Flatness of AD-regular reflectionless measures (n-Riesz transform)
+  short_title: AD-regular reflectionless measures for the n-Riesz transform are flat if n = d − 1, and for every n if one blow-down is close to an n-plane
   keywords:
   - reflectionless measures
   - Riesz transform
-  - half-space theorem
-  - uniform rectifiability
-  - UR domains
-  - two-phase gluing
-  recorded: '2026-12-21 17:45 PT'
-  recorded_commit: '2f709f55'
+  - Ahlfors–David regular measures
+  - flat measures
+  - codimension one
+  - improvement of flatness
+  - stationary harmonic functions
+  - fractional Laplacian
+  - blow-downs
+  - David–Semmes problem
+  recorded: '2026-12-22 00:07 PT'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1385,35 +1453,41 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: (b) in codimension one when the support bounds a UR domain (μ = hσ with 0 < h ≤ C reflectionless ⇒ half-space, h constant; Lipschitz graphs, two-sided chord-arc and NTA domains with AR boundary). A half-space theorem in every codimension: if a linear function is bounded below on the support of an n-AD-regular reflectionless measure, n an integer, then it is constant there; so the closed convex hull of the support is an affine subspace V, and either dim V = n and the measure is a constant multiple of H^n on V, or dim V ≥ n+1. In particular the measure is flat if n = d−1 and the support lies in a half-space, and for every n if the support stays within bounded distance of an n-plane; new for n ≥ 2 as far as we can tell. Every rotation-invariant reflectionless measure with 0 < s ≤ d−1 is zero (new for 1 ≤ s ≤ d−1). For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: in (b), codimension-one supports that neither lie in a half-space nor bound a UR domain, and higher codimension when the convex hull has dimension at least n+1; (a) for measures without a lower mass bound, s ∈ (1, d−1)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer to (b) is yes for s = d − 1. Every (d − 1)-AD-regular measure on ℝᵈ, d ≥ 2, that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; new for d ≥ 3 as far as we can tell. It also answers the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1. For every integer 1 ≤ s < d the answer to (b) is yes for measures with one blow-down close to an s-plane (the mechanism is also in the unrefereed preprint of 2026 that solves problem N046). The David–Semmes theorem (N046) gives uniform rectifiability of the measures in (b), not flatness; (b) implies that theorem, and no argument in the other direction is known. A related statement without a lower mass bound: if a Lipschitz function u satisfies Δu = ω_d μ ≠ 0 and div(2∇u⊗∇u − |∇u|²I) = 0 on ℝᵈ and attains its infimum over the support of μ, then μ is flat (known in substance if u is constant on the support, by Tavares and Terracini). Earlier results that stay on the sheet: if the support bounds a UR domain and μ = hσ with 0 < h ≤ C is reflectionless, then μ is flat, also for densities h without a positive lower bound; every rotation-invariant reflectionless measure with 0 < s ≤ d − 1 is zero (new for 1 ≤ s ≤ d − 1); for every integer n the closed convex hull of the support of an n-AD-regular reflectionless measure is an affine subspace. For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: (b) for integers 2 ≤ s ≤ d − 2, for measures without a blow-down close to an s-plane; (a) for s ∈ (1, d − 1), for measures without a lower mass bound; Question 4.10 for measures without a lower mass bound, for all 2 ≤ n ≤ d − 1'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
+  - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists (b) as open for 2 ≤ n ≤ d − 1, also for Ahlfors regular measures
+    url: https://doi.org/10.1137/25M1804054
+    locator: Question 4.10
   - label: L. Prat, X. Tolsa, Ann. Acad. Sci. Fenn. Math. 40 (2015); (a) for 0 < s < 1
     url: https://doi.org/10.5186/aasfm.2015.4055
     locator: Thm 1.1
   - label: B. Jaye, F. Nazarov, Lecture Notes in Math. 2116 (2014); (b) for s = 1
     url: https://doi.org/10.1007/978-3-319-09477-9_15
     locator: Prop. 8.5
-  - label: L. Chen, H. Liu, H. Liu, arXiv preprint (2026); (b) in two special classes
+  - label: L. Chen, H. Liu, H. Liu, arXiv preprint (2026); (b) in special classes
     url: https://arxiv.org/abs/2609.32179
-    locator: Thms 1.2–1.3
-  - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); (b) for supports that are flat at infinity (derivation on the sheet of N051)
+    locator: Thms 1.1–1.3
+  - label: Riesz transforms and uniform rectifiability in higher codimension, preprint (2026); implies (b) for supports that are flat at infinity (not stated there)
     url: https://doi.org/10.83295/x64v-efgw
     locator: Thm 6.4, Lemma 3.3
-  target: reflectionless-liouville
+  target: constant-potential-flat
   progress: partial
   result: partial
-  short_title: Rigidity of reflectionless measures for the s-Riesz transform
+  short_title: 'Reflectionless measures for the s-Riesz transform: AD-regular ones with s = d − 1 are multiples of the surface measure of a hyperplane'
   keywords:
   - reflectionless measures
   - Riesz transform
+  - Ahlfors–David regular measures
+  - flat measures
+  - improvement of flatness
+  - stationary harmonic functions
   - half-space theorem
   - UR domains
   - two-phase gluing
   - rotation-invariant measures
   - Newton's shell theorem
-  recorded: '2026-12-21 17:45 PT'
-  recorded_commit: '2f709f55'
+  recorded: '2026-12-22 00:07 PT'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -2054,31 +2128,45 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exact constant −δ²/(2c_1) for α ∈ (1/2,1) (Gaussian moderate deviations); paper final'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the limit is known for every α in [1/2, 2] except α = 1. Let n(r) be the number of zeros of the Gaussian entire function in the disc of radius r and L(α,δ) = lim r^(−φ(α)) log P{|n(r) − r²| > δr^α}, where φ(α) = 2α − 1 for 1/2 ≤ α ≤ 1 and φ(α) = 3α − 2 for 1 ≤ α ≤ 2. For 1 < α < 2 and every δ > 0, L(α,δ) = −(2/3)δ³, and the excess and the deficiency of zeros have the same limit (second pass, December 2026). This is new as far as we can tell for 1 < α ≤ 4/3, where only the order r^(3α−2) was known (Krishnapur; Nazarov, Sodin and Volberg); for 4/3 < α < 2 the constant is due to Ghosh and Nishry, who stated it without a written proof for the probabilities P{n(r) = m}. For 1/2 < α < 1, L(α,δ) = −δ²/(2c₁) with c₁ = ζ(3/2)/(4√π) (first pass; paper final). For α = 2, L(2,δ) = −Z_(1+δ) for every δ > 0, where Z_p = ∫(ψ(p) − ψ(x))₊ dx, ψ(x) = x log x − x + 1, are the constants of Ghosh and Nishry; this is contained in their paper of 2019, whose upper bound is proved for the events n(r) ≤ pr² and n(r) ≥ pr²; here is a second proof. For α = 1/2 the limit is given by the central limit theorem. Method for 1 < α ≤ 2: Jensen''s formula; a negative moment of the values at only about r^α equidistant points of the circle (a variant of the method of Buckley, Nishry, Peled and Sodin); one dominant Taylor coefficient for the lower bound. It covers all deviations t with t/(r√(log r)) → ∞ and t = O(r²). Open: α = 1, the case of a classical large deviations principle: existence and value of the limit. For the Ginibre ensemble the rate function at α = 1 is explicit'
+  openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019); case α = 2 (constants Z_p; the upper bound is proved for the tail events)
+    url: https://doi.org/10.1002/cpa.21800
+    locator: Thm 6 and Section 4.4 (arXiv version)
+  - label: S. Ghosh, A. Nishry, Constr. Approx. 48 (2018); α ∈ (4/3, 2), point probabilities, stated without a written proof
+    url: https://doi.org/10.1007/s00365-018-9418-6
+    locator: Thm 5.2
+  - label: F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008); exponents, and the order r^(3α−2) of the upper bound for 1 < α < 2
+    url: https://doi.org/10.1007/s00220-008-0646-7
+    locator: Thm 1 and Section 3
+  - label: M. Krishnapur, J. Stat. Phys. 124 (2006); lower bound of the order r^(3α−2) for 1 < α < 2, and the constant for α > 2
+    url: https://doi.org/10.1007/s10955-006-9159-y
+    locator: Thms 3 and 4
+  - label: M. Fenzl, G. Lambert, Int. Math. Res. Not. IMRN 2022, no. 10; the rate function at α = 1 for the Ginibre ensemble (not for the zeros of the Gaussian entire function)
+    url: https://doi.org/10.1093/imrn/rnaa341
+    locator: Prop. 1.2
+  - label: J. Buckley, A. Nishry, R. Peled, M. Sodin, Probab. Theory Related Fields 171 (2018); method of the negative moment at equidistant points
+    url: https://doi.org/10.1007/s00440-017-0782-0
+    locator: Section 2.1, Lemmas 10 and 15
+  papers:
+  - jlm-constants
+  target: jlm-constants-2
   progress: partial
   result: partial
-  short_title: Exact constants in the Jancovici–Lebowitz–Manificat law
+  short_title: 'Exact constants in the Jancovici–Lebowitz–Manificat law for zeros of the Gaussian entire function: known for all α in [1/2, 2] except α = 1 (new: −(2/3)δ³ for 1 < α ≤ 4/3)'
   keywords:
   - Gaussian entire function
   - random zeros
   - Jancovici–Lebowitz–Manificat law
+  - large deviations
   - moderate deviations
   - charge fluctuations
   - exact constants
-  openness_file: catalog/openness/C1_random_zeros.md
-  target: jlm-constants
-  status_refs:
-  - label: S. Ghosh, A. Nishry, Comm. Pure Appl. Math. 72 (2019); case α = 2 (constants Z_p)
-    url: https://doi.org/10.1002/cpa.21800
-    locator: Thm 6
-  - label: S. Ghosh, A. Nishry, Constr. Approx. 48 (2018); α ∈ (4/3, 2), point probabilities
-    url: https://doi.org/10.1007/s00365-018-9418-6
-    locator: Thm 5.2
-  - label: F. Nazarov, M. Sodin, A. Volberg, Comm. Math. Phys. 284 (2008); exponents only (up to r^{±ε})
-    url: https://doi.org/10.1007/s00220-008-0646-7
-    locator: Thm 1
-  recorded: 2026-12-06 01:15 PT
-  recorded_commit: 7e43e67
+  - overcrowding
+  - negative moments
+  - circulant covariance matrix
+  recorded: '2026-12-22 00:07 PT'
 - id: N077
   slug: tsirelson-s-moderate-deviations-under-the-natura
   title: Tsirelson's moderate deviations under the natural condition $t/r\to0$
@@ -5554,7 +5642,7 @@ problems:
   year: 2009
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every Cayley graph of each of the 17 wallpaper groups has an FIID perfect matching; for the one-ended, amenable, non-abelian group p3 this answers Bowen–Kun–Sabok Question 1.5 (new as far as we can tell). Every Cayley graph of an infinite group surjecting onto (Z/2)^2 has one (a short consequence of Bowen–Kun–Sabok Thm 1.4); hence for infinite nilpotent groups every Cayley graph has one unless the group is Z ⋉ (finite of odd order), when none does. Contracting the cosets of a finite subgroup of odd order (not necessarily normal) gives further examples, such as the lamplighters B ≀ Z with B ≠ 1 of odd order (new as far as we can tell). Every Cayley graph whose generating set contains two finite subgroups generating an infinite group has one; this settles the kagome lattice (a short consequence of one-ended FIID spanning forests). For the tricosm and hexacosm groups (the two closed flat 3-manifold groups not covered otherwise), every generating set whose odd elements generate a subgroup of infinite index, such as t^±1, e_1^±1, has Borel perfect matchings for every free Borel action (new as far as we can tell; verified first for the standard generators and some further sets, then, verified later, for all such sets: one-step phase switches, helical columns, Gallai''s lemma); with Bowen–Kun–Sabok Thm 1.4 for the remaining generating sets, every Cayley graph of each of the 10 closed flat 3-manifold groups has an FIID perfect matching. The same holds for every group Z^n ⋊_ρ Z with ρ of finite order and det(I − ρ) odd (exactly the mapping tori of finite order with a single homomorphism onto Z/2, such as the companion matrices of the cyclotomic polynomials Φ_5 and Φ_12 for n = 4): a generating set containing an element of t-exponent ±1 and an even element outside its cyclic group, or an odd element and a translation, has Borel perfect matchings for every free Borel action, for example {t^±1, e^±1} with e a cyclic vector of ρ (new as far as we can tell for n >= 4; cosets are switched in groups of four, since pairs do not suffice). For two-ended groups the question is settled: a Cayley graph has an FIID perfect matching iff the group is not Z ⋉ (finite of odd order), whatever the generating set; the slabs of Z ⋉ Δ have perfect matchings for all large lengths iff |Δ| is even and some generator has even level (Gallai–Edmonds on slabs; new as far as we can tell for non-abelian groups with non-bipartite Cayley graphs), and then every free Borel action has a Borel perfect matching. Open: Question 1.5 in general, e.g. BS(1,2) with generators a^±1, t^±1; Borel perfect matchings for the tricosm and hexacosm groups when every generator is odd, e.g. t^±1, (e_1 t)^±1'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: for an infinite finitely generated group Γ and every finite symmetric generating set S, the Cayley graph Cay(Γ,S) has an FIID perfect matching (a perfect matching that is an equivariant function of i.i.d. labels) if and only if Γ is not of the form ℤ ⋉ Δ with Δ a finite normal subgroup of odd order. So the usual Cayley graph of ℤ is not the only exception, but every Cayley graph of every one-ended group has an FIID perfect matching; this answers Question 1.5 of Bowen, Kun and Sabok. Main new step: every hyperfinite p.m.p. graphing whose components are isomorphic to one one-ended, non-bipartite, vertex-transitive graph has a measurable perfect matching, whatever the growth of the graph. New as far as we can tell: the non-bipartite Cayley graphs of amenable groups that are not abelian. Known before: non-amenable groups (Csóka–Lippner), bipartite graphs (Bowen–Kun–Sabok), abelian groups (Weilacher). A different question, open in general, is the existence of Borel perfect matchings, defined at every point, for free Borel actions; verified special cases stay on the sheet: all two-ended groups other than ℤ ⋉ (odd order), many generating sets of the tricosm and hexacosm groups, and mapping tori ℤⁿ ⋊_ρ ℤ with ρ of finite order and det(I − ρ) odd'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: E. Csóka, G. Lippner, Groups Geom. Dyn. 11 (2017); every non-amenable Cayley graph has an FIID perfect matching
@@ -5566,27 +5654,25 @@ problems:
   - label: F. Weilacher, Israel J. Math. 263 (2024); every Cayley graph of a finitely generated abelian group of free rank at least 2 has a Borel (hence FIID) perfect matching, for every generating set
     url: https://doi.org/10.1007/s11856-024-2640-y
     locator: Thm 2, Prop. 1
-  target: fiid-matchings
-  progress: partial
-  result: partial
-  short_title: FIID perfect matchings for every Cayley graph of the 17 wallpaper groups, of the 10 closed flat 3-manifold groups, of every group with a (Z/2)^2 quotient, and of every two-ended group other than Z ⋉ (odd); Borel matchings for the standard generators of finite-order mapping tori with det(I − ρ) odd
+  - label: G. Kun, arXiv:2106.02013 (preprint); asks for which groups every free p.m.p. ergodic action has measurable perfect matchings
+    url: https://arxiv.org/abs/2106.02013
+    locator: Question 5.1
+  target: fiid-matching-exponential
+  progress: full
+  result: solved
+  short_title: A Cayley graph of an infinite group Γ has a factor-of-iid perfect matching if and only if Γ is not ℤ ⋉ (finite group of odd order)
   keywords:
   - factor of iid
   - perfect matchings
   - Cayley graphs
   - amenable groups
-  - one-ended spanning forests
-  - wallpaper groups
-  - kagome lattice
-  - nilpotent groups
-  - lamplighter groups
+  - one-ended groups
+  - hyperfinite graphings
+  - matching polytope
+  - measurable combinatorics
   - two-ended groups
-  - Gallai–Edmonds decomposition
   - Borel matchings
-  - mapping tori
-  - flat 3-manifold groups
-  recorded: '2026-12-21 10:27 PT'
-  recorded_commit: 90897b68
+  recorded: '2026-12-22 00:07 PT'
 - id: N197
   slug: limiting-independence-ratio-of-random-regular-gr
   title: Limiting independence ratio of random regular graphs
@@ -6089,7 +6175,7 @@ problems:
   year: 2021
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture holds in continuous space for Gaussian forcing that is white in time and mollified in space, d ≥ 3, in the whole L² region of the coupling, for each fixed average velocity b, with convergence in probability. Every solution with initial data b·x + o(|x|) approaches one global solution up to an additive constant, with a power rate for data b·x + O(|x|^σ), σ < 1. This global solution (its existence was known) is unique up to an additive constant among the global solutions that do not anticipate the noise and are b·x + o(|x|) at one time. In the rest of the weak-disorder region the statements follow from a local limit theorem at zero displacement, which is known in the L² region. New as far as we can tell; the strategy is that of Navarro Lameda (thesis, 2020) and of Hurth, Khanin and Navarro Lameda (2026 preprint), who treat b = 0 and small coupling in a semi-discrete model. For some data of sublinear growth almost sure attraction as t → ∞ fails, so convergence in probability is the right notion for the whole class. Open: almost sure versions for data given in the remote past, all b at once, forcing correlated in time, lattice models with b ≠ 0, weak disorder outside the L² region'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture is proved in full for small coupling when the forcing is Gaussian, white in time and mollified in space by a bounded kernel of compact support, d ≥ 3. On one event of probability one, for all average velocities b at once and for every fixed realization of the noise, the random Hamilton–Jacobi equation has exactly one global solution Φ_b with Φ_b(x,t₁) = b·x + o(|x|) at one time t₁, up to an additive constant, also among solutions that anticipate the noise; all positive global solutions of the stochastic heat equation are mixtures of the functions exp(−Φ_b). Solutions with data b·x + Ψ(x), Ψ(x) = o(|x|), at time −T converge to it almost surely as T → ∞. As t → ∞, solutions with such data at time 0 approach each other in probability, and almost surely if |Ψ(x)| ≤ A(1+|x|)^σ, σ < 1, and the coupling is small depending on σ; for merely sublinear Ψ almost sure convergence as t → ∞ can fail. For every end point and velocity there is exactly one polymer that is infinite in one direction. In the whole L² region of the coupling (kernel ≥ 0), attraction in probability, with a power rate for σ < 1, and uniqueness among solutions that do not anticipate the noise are proved for each fixed b; in the rest of weak disorder they follow from a local limit theorem at zero displacement. New as far as we can tell; the strategy (factorization of partition functions) is that of Navarro Lameda (thesis, 2020) and of Hurth, Khanin and Navarro Lameda (2026 preprint), who treat ℤ^d, b = 0, small coupling and convergence in probability. Open: forcing that is correlated in time or not Gaussian, almost sure statements for larger coupling, weak disorder outside the L² region, lattice models with b ≠ 0'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
   - label: 'B. Navarro Lameda, Ph.D. thesis, University of Toronto (June 2020); semi-discrete model, slope 0, small β: attraction in probability and uniqueness of global solutions'
@@ -6098,10 +6184,10 @@ problems:
   - label: T. Hurth, K. Khanin, B. Navarro Lameda, arXiv:2605.23222 (2026 preprint); the same results in a later version
     url: https://arxiv.org/abs/2605.23222
     locator: Thms 2–3
-  target: global-solutions-she
+  target: polymer-uniqueness-weak-disorder
   progress: partial
   result: partial
-  short_title: Global solutions of the stochastic heat equation in d ≥ 3 - attraction and uniqueness for every average velocity, in the L² region
+  short_title: 'One force, one solution: for small Gaussian white-in-time forcing in d ≥ 3 the random Hamilton–Jacobi equation has, almost surely, exactly one global solution for every average velocity'
   keywords:
   - directed polymers
   - stochastic heat equation
@@ -6109,8 +6195,10 @@ problems:
   - weak disorder
   - one force one solution
   - global solutions
-  recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '20496663'
+  - Martin boundary
+  - pullback attraction
+  - hypercontractivity
+  recorded: '2026-12-22 00:07 PT'
 - id: N215
   slug: factorization-formula-in-the-fully-continuous-se
   title: Factorization formula in the fully continuous setting
@@ -6217,25 +6305,30 @@ problems:
   year: 2025
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: p = 2 bound 2n⁴⌈log₂(1/ε)⌉ with no |B| dependence and no log n; same 2n³⌈log₂(1/ε)⌉ for every p when interior vertices have degree ≤ 2; on the p ≥ 3 extremal family E τ ≍ n³ log(1/ε), so the conjectured form is sharp in n and ε; reduction to a per-scale lemma. interior-only bound C_p n³D^{θ_p} log(2n/ε) for p ≥ 2, uniform in |B|; constant data: log n → log D; at p = 2 also 4n³D⌈log₂(1/ε)⌉, removing the logarithm asked about in Gan–Peres–Zuo Remark 5.6. Conjecture open; paper final'
-  progress: partial
-  result: partial
-  short_title: Convergence time to the p-harmonic extension with boundary
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: the conjecture is true. For every p > 2 (and p = 2) there is C_p such that E τ*_p(ε) ≤ C_p n^{β_p} log(1/ε), β_p = max{3, 2p/(p−1)}, for all finite connected simple graphs with n inner vertices, all boundary sets, all f₀ with values in [0,1] and all ε ∈ (0,1/2]; more precisely with n³D^{θ_p} in place of n^{β_p}, where θ_p = max{(3−p)/(p−1), 0} and D is the maximum of 1 and the average degree among the inner vertices. The order n^{β_p} log(1/ε) is attained jointly in n and ε for every p ≥ 2. For 1 < p < 2 the worst-case order is n^{2p/(p−1)} ε^{−(2−p)/(p−1)}, with n the number of inner vertices. So the worst-case order over all graphs with n inner vertices is known for every 1 < p < ∞, for the random and for the cyclic order of the updates. For p = 2 and every graph, E τ*_2(ε) ≤ Cn(t_B log(1/ε) + log n), t_B the maximal expected hitting time of B by simple random walk, and for fixed ε the maximum over f₀ is of the exact order n(t_B + log n). Without boundary the factor log n in the bound of Amir, Nazarov and Peres can be removed (p = 2: Elboim, Peres and Peretz). Known before: C_p N^{β_p} log(N/ε) for p ≥ 2 and the order for 1 < p < 2, with N the number of all vertices (Gan, Peres and Zuo, unrefereed). New as far as we can tell: the conjecture for p > 2, the count of inner vertices only for p < 2, the joint lower bound for p ≥ 2, the bound for p = 2 and every graph, arbitrary order of the updates, consensus without log n for p ≠ 2. Open: bounds in terms of the given graph for p ≠ 2; the dependence of the constants on p'
+  openness_file: catalog/openness/G_prob_comb.md
+  status_refs:
+  - label: C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); proves the conjectured bound with log(n/ε) instead of log(1/ε) and n = number of all vertices
+    url: https://arxiv.org/abs/2512.05424
+    locator: Theorems 1.2, 4.8
+  papers:
+  - lp-boundary
+  target: p-harmonic-relaxation-2
+  progress: full
+  result: solved
+  short_title: 'Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)'
   keywords:
   - p-harmonic functions
   - ℓ^p-relaxation
+  - graph p-Laplacian
   - graphs with boundary
   - convergence time
   - asynchronous updates
-  - Dirichlet problem
-  openness_file: catalog/openness/G_prob_comb.md
-  target: lp-boundary
-  status_refs:
-  - label: C. Gan, Y. Peres, J. Zuo, arXiv:2512.05424 (unrefereed preprint, v2 2026); proves the conjectured bound up to a log n factor (n = all vertices)
-    url: https://arxiv.org/abs/2512.05424
-    locator: Thm 1.2
-  recorded: 2026-12-06 04:33 PT
-  recorded_commit: 416597a
+  - Gauss–Seidel iteration
+  - DeGroot dynamics
+  - hitting times
+  - effective resistance
+  recorded: '2026-12-22 00:07 PT'
 - id: N219
   slug: endpoint-0-local-smoothing-for-the-wave-equation
   title: Endpoint ($\varepsilon=0$) local smoothing for the wave equation
@@ -6323,7 +6416,7 @@ problems:
   year: ''
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n implies dimension n−1; in the plane c ln² N holds whenever W has a fat extreme point in a lattice direction, or one clean corner or convex cap anywhere (by localization) — e.g. sets star-shaped with respect to a disc, Lipschitz domains, the square with four exponentially thin cusps, and all sets bounded by finitely many regular C² arcs (polygons and curved boundaries were known); a multiscale perturbation theorem shows that corners survive sparse protrusions, and quasi-periodic protrusions with a concave profile are harmless; third round: the paper''s missing lemma ML-B has a negative answer (the diamond and all doubly Lipschitz sets, and random halos), and the lattice statement holds uniformly for unions of boundedly many convex sets and, with an absolute constant, for rectilinear sets with boundedly many cuts (new in this uniformity); open: the planar lattice statement for protrusions of positive density near every corner at almost all scales'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n implies dimension n−1; in the plane c ln² N holds whenever W has a fat extreme point in a lattice direction, or one clean corner or convex cap anywhere (by localization) — e.g. sets star-shaped with respect to a disc, Lipschitz domains, the square with four exponentially thin cusps, and all sets bounded by finitely many regular C² arcs (polygons and curved boundaries were known); a multiscale perturbation theorem shows that corners survive sparse protrusions, and quasi-periodic protrusions with a concave profile are harmless; third round: the paper''s missing lemma ML-B has a negative answer (the diamond and all doubly Lipschitz sets, and random halos), and the lattice statement holds uniformly for unions of boundedly many convex sets and, with an absolute constant, for rectilinear sets with boundedly many cuts (new in this uniformity); December 2026: for every Lipschitz function F: ℝ² → [0,1] with compact support that equals 1 on a disc, and every θ ∈ ℝ² with dist(lθ, ℤ²) ≥ c₀l^(−s) for all integers l ≥ 1, the sets {k ∈ ℤ² : {k·θ} < F(k/N)} (where {x} is the fractional part of x) have Lebesgue constant at least c ln² N for large N, and c depends only on s; so quasi-periodic protrusions with a Lipschitz profile, concave or not, are harmless too (new as far as we can tell); open: the conjecture itself, already in the plane, for example the planar lattice statement for protrusions of positive density near every corner at almost all scales that are not quasi-periodic in this sense'
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
   - label: A. E. Alsalem, arXiv preprint (2026, unrefereed; automated assistance disclosed by the author) — an inverse theorem for Littlewood’s problem; if it is correct, the Lebesgue constants grow faster than ln N for every bounded set in ℝⁿ, n ≥ 2, that contains a ball
@@ -6341,8 +6434,8 @@ problems:
   - Wiener norm
   - McGehee–Pigno–Smith inequality
   - non-convex domains
-  recorded: '2026-12-07 06:52 PT'
-  recorded_commit: 'aaeca029'
+  - quasi-periodic sets
+  recorded: '2026-12-22 00:07 PT'
 - id: N224
   slug: weak-type-lipschitz-estimate-for-operator-functi
   title: Weak-type Lipschitz estimate for operator functions (Nazarov–Peller conjecture)

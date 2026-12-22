@@ -34,7 +34,7 @@ where $T_m$ is the Chebyshev polynomial of degree $m$. Hence the exponent $C_1na
 
 ## Black boxes
 
-Any theorem published in a refereed journal or a standard monograph may be used, with an exact citation and a check of its hypotheses; for instance Turán-type lemmas for exponential sums or trigonometric polynomials (on arcs or on measurable subsets of the circle), Remez-type inequalities, Nikolskii-type inequalities, and standard facts about Chebyshev polynomials.
+Any theorem published in a refereed journal or a standard monograph may be used, with an exact citation and a check of its hypotheses; for instance the Turán-, Remez- and Nikolskii-type inequalities of the literature.
 
 ## Not claimed
 

@@ -1,11 +1,3 @@
-% Template for one problem of the Nazarov problem collection.
-% Copy to problems/<id>-<slug>/problem.tex and fill in every section.
-% Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
-%   verified (passed hostile audit and blind reconstruction)
-%   claimed, audit pending
-%   conditional on X
-%   gap found
-%   No progress yet.
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
@@ -15,6 +7,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -28,11 +21,12 @@
 
 \begin{document}
 \maketitle
+\sloppy
 
 \noindent\textbf{Area:} Weighted inequalities, Bellman functions and dyadic analysis.\\
 \textbf{Source:} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653 [math.CA] (v4). Location: \S1.2 ``History of the question'', p.~2, displays (1), (4), (5); also the Abstract, p.~1 (arXiv PDF).\\
-\textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: the conjecture is true for every convex increasing $\Phi$ with $\int_1^\infty dt/\Phi(t)<\infty$, in every dimension. The theorem belongs to Y.~Zhou \cite{Zh} (unrefereed preprint, 2026), who proves it for a class of doubling $\Phi$ and states and outlines it for all $\Phi$; the first complete proof for all $\Phi$ is given here. The same is proved for all $1<p<\infty$ with two Young functions, and one of the two bump conditions alone gives the weak type $(p,p)$ inequality. See Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -66,26 +60,124 @@ then every Calder\'on--Zygmund operator $T$ satisfies $\|T(fu)\|_{L^2(v)}\le C\|
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
-\item \emph{Refereed partial results.} Cruz-Uribe, Reznikov and Volberg \cite{CURV}: true for all $1<p<\infty$ for log bumps and for loglog bumps with large exponent; for $p=2$, in the normalization above, $\Phi(t)=t\log^{1+\sigma}t$, $\sigma>0$, and $\Phi(t)=t\log t\,(\log\log t)^{1+\sigma}$ with $\sigma$ sufficiently large (as listed in \cite{NRV}, \S4). The source \cite{NRV}, Theorem~3.1: true when $\Phi$ satisfies additional $\varepsilon$-conditions (see problem N021), a slight extension of \cite{CURV}; Theorem~3.2: weak type from the single condition $\langle u\rangle_I\|v\|_{L^\Phi_I}\le C$. Lacey \cite{La16}: extension to $p\neq2$ and more general bumps (separated estimates with an additional penalty). Treil and Volberg \cite{TV}: separated entropy bumps suffice, with the \emph{square} $\alpha^2$ of the entropy penalty; removing the square would give the conjecture for sufficiently regular $\Phi$ (as noted in \cite{Zh}, \S1). Further sufficient conditions: Lacey and Spencer \cite{LS}, Rahm and Spencer \cite{RS}, Lerner \cite{Le22} (improved bounds).
-\item \emph{The claim (why UNCLEAR).} Y.~Zhou \cite{Zh} (unrefereed; v1 2026-10-24, v2 2026-11-08; the paper carries an AI-use disclosure). Theorem~2.5: for positive operators given by Carleson sequences on a filtered probability space (including all sparse operators), with \emph{doubling} Young functions $\Phi_1,\Phi_2$ such that $\int^\infty dt/\Phi_i(t)<\infty$ and $\Phi_i(t)/(t\log t)$ is increasing for large $t$, the two separated conditions imply the $L^2$ two-weight bound. Remark~7.2 transfers this to all CZOs (and maximal truncations) through Lerner's domination theorem \cite{Le13}. Section~8 only outlines the removal of the doubling and monotonicity assumptions. The core is a separated entropy bump theorem with the \emph{first} power of the penalty. Cen \cite{Ce} cites it as a theorem. By the collection's policy, a claim resting only on an AI-assisted unrefereed preprint is not counted as a solution (the openness check read \S\S3--7 and found no gap; this is not a referee report).
-\item \emph{Most recent confirmation of openness:} Lerner \cite{Le22} (2022): ``This conjecture is still open. In the particular case when $A(t) = t^p/\log^{1+\varepsilon}(e+t)$ it was confirmed in [2, 5, 6]; in general, (5.1) and (5.2) represent the currently best known bounds towards this conjecture.'' No refereed paper after 2022 changes this.
+\item \emph{Published partial results.} Cruz-Uribe, Reznikov and Volberg \cite[Theorems~1.2, 1.4 and Remark~4]{CURV}: true for all $1<p<\infty$ for log bumps and for loglog bumps with a large exponent; for $p=2$, in the normalization above, $\Phi(t)=t\log^{1+\sigma}t$ with $\sigma>0$, and $\Phi(t)=t\log t\,(\log\log t)^{1+\sigma}$ with $\sigma>1$. Lacey \cite{La16}: $p\neq2$ and more general bumps, with an additional penalty in the condition. Treil and Volberg \cite{TV}: separated entropy bumps suffice, with the \emph{square} $\alpha^2$ of the entropy penalty; without the square this would give the conjecture for sufficiently regular $\Phi$, but they were ``inclined to think'' that the square is essential (\S1 of the arXiv version). Further sufficient conditions, each with some loss: Lacey and Spencer \cite{LS}, Li \cite{Li}, Rahm and Spencer \cite{RS}, Lerner \cite{Le22}, who wrote in 2022: ``This conjecture is still open.''
+\item \emph{The source} (a preprint). Theorem~3.1 of \cite{NRV}: true when $\Phi$ satisfies additional $\varepsilon$-conditions (problem N021). Theorem~3.2: under the same conditions $\sup_I\langle u\rangle_I\|v\|_{L^\Phi_I}<\infty$ alone gives the weak type inequality. For log bumps this was known \cite{CUP}, and for loglog bumps with a large exponent it is in \cite[Theorem~1.5]{CURV}.
+\item \emph{Zhou's theorem.} Y.~Zhou \cite{Zh} (version~2 of 8 November 2026; unrefereed preprint; automated assistance disclosed by the author) proves the conjecture for doubling $\Phi$ with $\int^\infty dt/\Phi(t)<\infty$ for which $\Phi(t)/(t\log t)$ is increasing for large $t$ (Theorem~2.5 for positive dyadic operators, Remark~7.2 for Calder\'on--Zygmund operators; two different Young functions are allowed). The core is a separated entropy bump theorem with the first power of the penalty (Theorem~2.6). In \S8 he states the result for all $\Phi$ with $\int^\infty dt/\Phi(t)<\infty$, and for all $1<p<\infty$ under the corresponding condition, and outlines the proof. We checked his proof for the first class line by line, twice and independently, and found no gap (two small imprecisions are easily repaired); the outline is correct as well. A complete proof for general $\Phi$ is not in the preprint; therefore the literature status is ``partially solved''. The preprint is quoted in \cite{Ce} and \cite{Wu}.
+\item \emph{A stronger statement is false.} Li \cite[Conjecture~5.1]{Li} asked whether the Orlicz norm in the condition can be replaced by a certain smaller quotient of norms. Wu \cite{Wu} (unrefereed preprint, 15 December 2026) shows that it cannot.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+\begin{theorem*}
+Let $1<p<\infty$, $p'=p/(p-1)$, and let $\Phi_1,\Phi_2\colon[0,\infty)\to[0,\infty)$ be convex with $\Phi_i(0)=0$, $\Phi_i\not\equiv0$ and
+\begin{equation}\tag{I}\label{eq:I}
+\int^\infty\Bigl(\frac{t}{\Phi_1(t)}\Bigr)^{p-1}\frac{dt}t<\infty,\qquad\int^\infty\Bigl(\frac{t}{\Phi_2(t)}\Bigr)^{p'-1}\frac{dt}t<\infty .
+\end{equation}
+Let $u,v\ge0$ be locally integrable on $\R^n$, and let $T$ be a Calder\'on--Zygmund operator on $\R^n$: bounded on $L^2(\R^n)$, with a kernel that satisfies the standard size and smoothness conditions (a Dini modulus of continuity suffices); on $L^1$ it is defined by its weak type $(1,1)$ bound.
+\begin{itemize}
+\item[\textup{(a)}] If $K_1=\sup_Q\|u\|_{L^{\Phi_1}_Q}^{p-1}\langle v\rangle_Q$ and $K_2=\sup_Q\langle u\rangle_Q\|v\|_{L^{\Phi_2}_Q}^{p'-1}$ are finite, where $Q$ runs through all cubes and $\infty\cdot0=0$, then
+\[
+\|T(fu)\|_{L^p(v)}\le C\bigl(K_1^{1/p}+K_2^{1/p'}\bigr)\|f\|_{L^p(u)}\qquad\text{for all bounded $f$ with compact support.}
+\]
+\item[\textup{(b)}] If only $K_2$ is finite, then $\lambda^p\,v\bigl(\{|T(fu)|>\lambda\}\bigr)\le CK_2^{p-1}\int|f|^pu\,dx$ for these $f$ and all $\lambda>0$.
+\end{itemize}
+The constant $C$ depends only on $n$, $p$, $T$, $\Phi_1$, $\Phi_2$, and in \textup{(b)} not on $\Phi_1$.
+\end{theorem*}
+
+For $p=2$ condition \eqref{eq:I} is $\int^\infty dt/\Phi_i(t)<\infty$, and (a) with $\Phi_1=\Phi_2=\Phi$ is the conjecture (the normalization $\Phi(0)=0$ is no restriction). No doubling condition and no other regularity of $\Phi$ is assumed. In (b) only one weight is bumped; under this hypothesis alone the strong type inequality is false in general, already for $p=2$ (problem N018).
+
+\smallskip\noindent\emph{Credit.} Part (a) is a theorem of Y.~Zhou \cite{Zh}: he proves it for $p=2$ and the class of $\Phi_i$ described in Section~\ref{sec:prev}, states it for all $\Phi_i$ and $p$ as above, and outlines the proof. The decisive point in his argument, that the ratio $\kappa_Q$ below is a supermartingale with respect to $u\,dx$, is also used here. New, as far as we can tell: the first complete proof for all $\Phi_i$ with \eqref{eq:I} and all $1<p<\infty$, and part (b) in this generality. There are two complete proofs, found independently. One follows Zhou's outline (a good-$\lambda$ inequality and a concave function of $\kappa_Q$). The other one needs neither; it is given now in a shortened form.
+
+\subsection*{Proof}
+We write $u_Q=\langle u\rangle_Q$, $v_Q=\langle v\rangle_Q$, $u(E)=\int_Eu$. The letter $C$ denotes constants that depend only on the data named in the theorem.
+
+\smallskip
+\emph{Step 1: reduction to one estimate for dyadic sums.} By Lerner's pointwise domination \cite[Theorem~3.1]{Le16} there is a family $S$ of cubes that contain disjoint sets $E_Q\subset Q$ with $|E_Q|\ge c_n|Q|$, such that $|T(fu)|\le C\sum_{Q\in S}\langle|f|u\rangle_Q1_Q$ almost everywhere. Every cube lies in a cube of comparable size of one of $3^n$ dyadic lattices \cite[Remark~3.2]{LN}, and a Carleson family of dyadic cubes is a finite union of families with Carleson constant at most $\frac32$ \cite[Lemma~6.6]{LN}. So we may assume that $S$ is contained in one dyadic lattice and that for every $Q\in S$ the cubes of $S$ strictly inside $Q$ cover at most half of $Q$. By monotone convergence we may assume that $S$ is finite. By the testing theorems of Lacey, Sawyer and Uriarte-Tuero \cite[Theorems~1.8 and~1.11]{LSUT} for such sums (see also Treil \cite{Tr} for (a)), (a) follows from
+\begin{equation}\tag{T}\label{eq:T}
+\int_R\Bigl(\sum_{Q\in S,\,Q\subset R}u_Q1_Q\Bigr)^pv\,dx\le CK_1\,u(R)\qquad\text{for all dyadic cubes }R
+\end{equation}
+and from the same inequality with $(p,K_1,\Phi_1,u,v)$ replaced by $(p',K_2,\Phi_2,v,u)$, while (b) follows from the second inequality alone. By symmetry it is enough to prove \eqref{eq:T}. Dividing $v$ by a number larger than $K_1$ we may assume that $\|u\|_{L^\Phi_Q}^{p-1}v_Q\le1$ for all $Q$, where $\Phi=\Phi_1$. Replacing $\Phi(t)$ by $\Phi(ct)$ we may assume $\Phi(1)\ge1$. Fix $R$, and let $S_R$ be the set of all $Q\in S$ with $Q\subset R$ and $u(Q)v(Q)>0$; the other cubes do not contribute to \eqref{eq:T}.
+
+\smallskip
+\emph{Step 2: the ratio $\kappa_Q$.} For dyadic cubes $Q$ with $u(Q)v(Q)>0$ put
+\[
+A_Q=\inf_{\lambda>0}\lambda\Bigl(1+\frac1{|Q|}\int_Q\Phi\Bigl(\frac u\lambda\Bigr)dx\Bigr),\qquad\kappa_Q=\frac{A_Q}{u_Q},\qquad a_Q=\tfrac12\bigl(u_Q^{p-1}v_Q\bigr)^{1/(p-1)} .
+\]
+Then $\|u\|_{L^\Phi_Q}\le A_Q\le2\|u\|_{L^\Phi_Q}<\infty$ by convexity, and $A_Q\ge u_Q$, because $1+\Phi(s)\ge s$ for all $s\ge0$. Hence
+\begin{equation}\tag{1}\label{eq:1}
+1\le\kappa_Q\le1/a_Q,\qquad u_Q^p\,v(Q)=(2a_Q)^{p-1}u(Q).
+\end{equation}
+If $Q_1,Q_2,\dots$ are disjoint subcubes of $Q$, we use the same $\lambda$ in all of them, and get
+\begin{equation}\tag{2}\label{eq:2}
+\sum_iu(Q_i)\kappa_{Q_i}=\sum_i|Q_i|A_{Q_i}\le|Q|A_Q=u(Q)\kappa_Q .
+\end{equation}
+The third property is the usual packing estimate
+\begin{equation}\tag{3}\label{eq:3}
+\sum_{Q\in S_R}\kappa_Q^{-(p-1)}u(Q)\le C\,u(R).
+\end{equation}
+To prove it let $\Psi$ be the Young function complementary to $t\mapsto\Phi(t^{p'})$. By H\"older's inequality $u_Q\le2\|u^{1/p}\|_{L^\Psi_Q}\|u\|_{L^\Phi_Q}^{1/p'}$, so $\kappa_Q^{-(p-1)}u(Q)\le2^p|Q|\,\|u^{1/p}\|_{L^\Psi_Q}^p$. By \eqref{eq:I}, $\int_1^\infty\Psi(s)s^{-p-1}ds<\infty$; hence the dyadic maximal function $M_\Psi h(x)=\sup_{Q\ni x}\|h\|_{L^\Psi_Q}$ is bounded on $L^p$ (P\'erez \cite{Pe}). The sets $Q\setminus\bigcup\{Q'\in S:Q'\subsetneq Q\}$, $Q\in S$, are disjoint and have measure at least $|Q|/2$. So the sum in \eqref{eq:3} is at most $2^{p+1}\int M_\Psi(u^{1/p}1_R)^p\le C\,u(R)$. (No doubling is needed: with $t(s)=\sup\{t:\Phi(t^{p'})\le st\}$ we have $\Psi(s)\le s\,t(s)$ and $\int_1^\infty t(s)s^{-p}ds\le C\int_0^\infty\min\{1,t/\Phi(t^{p'})\}^{p-1}dt<\infty$; and $|\{M_\Psi h>\lambda\}|\le2\int_{\{h>c\lambda\}}\Psi(h/\lambda)$ if $\Psi(c)\le\frac12$, which is integrated against $\lambda^{p-1}d\lambda$.)
+
+\smallskip
+\emph{Step 3: principal cubes and classes.} Let $\mathcal F\subset S_R$ contain the maximal cubes of $S_R$ and, with every $F\in\mathcal F$, the maximal cubes $Q\in S_R$ with $Q\subsetneq F$ and $u_Q>2u_F$. For $Q\in S_R$ let $\pi(Q)$ be the smallest cube of $\mathcal F$ that contains $Q$. Then $u_Q\le2u_{\pi(Q)}$, and $u_{F'}>2u_F$ if $F'\subsetneq F$ are in $\mathcal F$. For $Q\in S_R$ and $F=\pi(Q)$ let $j,l,k\ge0$ be the integers with
+\[
+2^{-j}u_F<u_Q\le2^{1-j}u_F,\qquad2^{-l-1}<a_Q\le2^{-l},\qquad2^k\le\kappa_F<2^{k+1} .
+\]
+By \eqref{eq:1}, $\kappa_Q<2^{l+1}$. We split $S_R$ into the \emph{regular} classes $\mathcal R_{j,s}$ (given $j\ge0$ and $l-k=s\ge-1$) and the \emph{crossing} classes $\mathcal X_{j,l}$ (given $j,l\ge0$, and $k\ge l+2$). For a class $\mathcal C$ and $F\in\mathcal F$ let $\mathcal C_F=\{Q\in\mathcal C:\pi(Q)=F\}$, let $\max\mathcal C_F$ be the set of its maximal cubes, and put $E(\mathcal C)=\sum_F\sum_{Q\in\max\mathcal C_F}u_Q^p\,v(Q)$.
+
+\smallskip
+\emph{Step 4: one class.} \emph{We have $\int\bigl(\sum_{Q\in\mathcal C}u_Q1_Q\bigr)^pv\,dx\le C\,E(\mathcal C)$.} Let $N_F=\sum_{Q\in\mathcal C_F}1_Q$. Fix a point, and let $F_0\supsetneq\dots\supsetneq F_m$ be the cubes $F$ with $N_F\ge1$ there. With $\delta_i=2^{-(m-i)/2}$ we have $u_{F_i}\le\delta_i^2u_{F_m}$, hence $u_{F_i}N_{F_i}\le\delta_i(u_{F_m}+u_{F_i}N_{F_i}^2)$, and by H\"older's inequality $(\sum_Fu_FN_F)^p\le C\sum_Fu_F^pN_F^{2p}$. If $Q$ runs through $\mathcal C_F$, the numbers $a_Q$ and $u_Q$ vary by a factor at most $2$; so $v_Q=(2a_Q/u_Q)^{p-1}$ varies by a factor at most $4^{p-1}$. Since the cubes of $\mathcal C_F$ of generation $r$ (inside a maximal one, $Q_0$) cover at most $2^{1-r}|Q_0|$, it follows that $v(\{N_F\ge r\})\le C2^{-r}\sum_{Q\in\max\mathcal C_F}v(Q)$, and so $\int N_F^{2p}v\le C\sum_{Q\in\max\mathcal C_F}v(Q)$. As $2^{-j}u_F<u_Q\le2^{1-j}u_F$ on $\mathcal C_F$, the claim follows.
+
+\smallskip
+\emph{Step 5: no return.} \emph{For fixed $j,l$ let $\mathcal G$ be the union of the sets $\max\mathcal C_F$, $\mathcal C=\mathcal X_{j,l}$, $F\in\mathcal F$. Then $\sum_{Q\in\mathcal G}u(Q)\le2u(R)$.} Let $Q,Q'\in\mathcal G$, $Q'\subsetneq Q$, $F=\pi(Q)$, $F'=\pi(Q')$. We claim that $F'\subsetneq Q$. Indeed $F'\subset F$, since $Q'\subset F$; and $F'\ne F$, since the cubes of $\max\mathcal C_F$ are disjoint. If $F'$ were not strictly inside $Q$, then $Q\subset F'\subsetneq F$, against $F=\pi(Q)$. Moreover $\kappa_{F'}\ge2^{l+2}$, while $\kappa_Q<2^{l+1}$. So by \eqref{eq:2} the maximal cubes $F'$ that arise in this way have total mass $\sum u(F')\le2^{-l-2}\sum u(F')\kappa_{F'}\le2^{-l-2}u(Q)\kappa_Q<\frac12u(Q)$. Thus for every $Q\in\mathcal G$ the cubes of $\mathcal G$ strictly inside $Q$ cover at most half of the mass $u(Q)$. Summing over the generations of $\mathcal G$ we get the claim.
+
+\smallskip
+\emph{Step 6: summation.} \emph{Regular classes:} $a_Q\le2^{-l}=2^{-k-s}\le2^{1-s}/\kappa_F$, and $\sum_{Q\in\max\mathcal C_F}u(Q)\le2^{1-j}u(F)$. So by \eqref{eq:1} and \eqref{eq:3}
+\[
+E(\mathcal R_{j,s})\le C\,2^{-j-(p-1)s}\sum_{F\in\mathcal F}\kappa_F^{-(p-1)}u(F)\le C\,2^{-j-(p-1)s}u(R).
+\]
+\emph{Crossing classes:} by \eqref{eq:1}, $a_Q\le2^{-l}$ and Step~5, $E(\mathcal X_{j,l})\le C2^{-(p-1)l}u(R)$. On the other hand, $\sum_{Q\in\max\mathcal C_F}u_Q^pv(Q)\le2^{(1-j)p}u_F^pv(F)\le C2^{-jp}\kappa_F^{-(p-1)}u(F)$, so $E(\mathcal X_{j,l})\le C2^{-jp}u(R)$ by \eqref{eq:3}. Hence $E(\mathcal X_{j,l})\le C2^{-(p-1)l/2-jp/2}u(R)$. By Minkowski's inequality in $L^p(v)$ and Step~4,
+\[
+\Bigl\|\sum_{Q\in S_R}u_Q1_Q\Bigr\|_{L^p(v)}\le C\,u(R)^{1/p}\Bigl(\sum_{j\ge0,\,s\ge-1}2^{-(j+(p-1)s)/p}+\sum_{j,l\ge0}2^{-(p-1)l/(2p)-j/2}\Bigr)\le C\,u(R)^{1/p} .
+\]
+\noindent This is \eqref{eq:T}.\hfill$\square$
+
+\subsection*{Remarks}
+\emph{Where earlier proofs lost a factor.} Most earlier proofs use analogues of \eqref{eq:1} and \eqref{eq:3}, estimate the parts of the sum on which $\kappa_Q$ has a given size, and add these estimates; this costs a power of the logarithm of $\kappa_Q$, or an additional penalty in the condition. The additional information, in Zhou's proof and here, is \eqref{eq:2}: mass on which $\kappa$ has become small cannot return to large values of $\kappa$, except for a small part. The quotients considered by Li \cite{Li} satisfy the analogue of \eqref{eq:3} but not that of \eqref{eq:2}, and for them the corresponding estimate is false \cite{Wu}.
+
+\emph{The integrability condition} \eqref{eq:I} cannot be weakened. If one of the integrals diverges, there are weights on $\R$ that satisfy both bump conditions, whatever the other Young function is, and for which the Hilbert transform is unbounded (Treil and Volberg \cite[Section~9]{TV}).
+
+\subsection*{What remains open}
+Nothing in the conjecture. The following related points are not settled here.
+\begin{itemize}
+\item[(i)] Conjectures~1 and~2 of \cite{CURV} are formulated with an arbitrary Young function $A$, applied to the power $u^{1/p'}$ of the weight, whose complementary function satisfies the condition $B_p$ of P\'erez (and similarly for $v$). The theorem covers them if $A(t^{1/p'})/t$ is comparable with a nondecreasing function for large $t$, for example for all log and loglog bumps. For other $A$ we do not know the answer.
+\item[(ii)] The best dependence of the constant $C$ on $\Phi_1$ and $\Phi_2$.
+\end{itemize}
+The method of the source cannot give the conjecture in the way suggested there: the Bellman function that would be needed does not exist (problem N022).
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit records: \texttt{targets/separated-bumps/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{NRV} F.~Nazarov, A.~Reznikov and A.~Volberg, \emph{Bellman approach to the one-sided bumping for weighted estimates of Calder\'on--Zygmund operators}, preprint (2013), arXiv:1306.2653.
+\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, unrefereed preprint (24 October 2026; version~2 of 8 November 2026), arXiv:2610.35949.
 \bibitem{NRTV13} F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406.
+\bibitem{CUP} D.~Cruz-Uribe and C.~P\'erez, \emph{Sharp two-weight, weak-type norm inequalities for singular integral operators}, Math.\ Res.\ Lett.\ \textbf{6} (1999), no.~4, 417--427; DOI 10.4310/MRL.1999.v6.n4.a4.
 \bibitem{CURV} D.~Cruz-Uribe, A.~Reznikov and A.~Volberg, \emph{Logarithmic bump conditions and the two-weight boundedness of Calder\'on--Zygmund operators}, Adv.\ Math.\ \textbf{255} (2014), 706--729; DOI 10.1016/j.aim.2014.01.016; arXiv:1112.0676.
 \bibitem{La16} M.~T. Lacey, \emph{On the separated bumps conjecture for Calder\'on--Zygmund operators}, Hokkaido Math.\ J. \textbf{45} (2016), no.~2, 223--242; DOI 10.14492/hokmj/1470139402.
-\bibitem{TV} S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv.\ Math.\ \textbf{301} (2016), 499--548; DOI 10.1016/j.aim.2016.06.021.
+\bibitem{TV} S.~Treil and A.~Volberg, \emph{Entropy conditions in two weight inequalities for singular integral operators}, Adv.\ Math.\ \textbf{301} (2016), 499--548; DOI 10.1016/j.aim.2016.06.021; arXiv:1408.0385.
 \bibitem{LS} M.~T. Lacey and S.~Spencer, \emph{On entropy bumps for Calder\'on--Zygmund operators}, Concr.\ Oper.\ \textbf{2} (2015), 47--52; DOI 10.1515/conop-2015-0003.
+\bibitem{Li} K.~Li, \emph{Two weight inequalities for bilinear forms}, Collect.\ Math.\ \textbf{68} (2017), no.~1, 129--144; DOI 10.1007/s13348-016-0182-2; arXiv:1511.07250.
 \bibitem{RS} R.~Rahm and S.~Spencer, \emph{Entropy bumps and another sufficient condition for the two-weight boundedness of sparse operators}, Israel J. Math.\ \textbf{223} (2018), no.~1, 197--204; DOI 10.1007/s11856-017-1613-9.
 \bibitem{Le22} A.~K. Lerner, \emph{On separated bump conditions for Calder\'on--Zygmund operators}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{150} (2022), no.~3, 1197--1208; DOI 10.1090/proc/15712; arXiv:2008.05866.
 \bibitem{Le13} A.~K. Lerner, \emph{On an estimate of Calder\'on--Zygmund operators by dyadic positive operators}, J. Anal.\ Math.\ \textbf{121} (2013), 141--161.
 \bibitem{LeA2} A.~K. Lerner, \emph{A simple proof of the $A_2$ conjecture}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2013}, no.~14, 3159--3170.
-\bibitem{Zh} Y.~Zhou, \emph{The Separated Orlicz Bump Theorem in $L^2$}, preprint (2026), arXiv:2610.35949.
-\bibitem{Ce} X.~Cen, \emph{A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calder\'on--Zygmund operators}, preprint (2026), arXiv:2611.22097.
+\bibitem{Le16} A.~K. Lerner, \emph{On pointwise estimates involving sparse operators}, New York J. Math.\ \textbf{22} (2016), 341--349; arXiv:1512.07247.
+\bibitem{LN} A.~K. Lerner and F.~Nazarov, \emph{Intuitive dyadic calculus: the basics}, Expo.\ Math.\ \textbf{37} (2019), no.~3, 225--265; DOI 10.1016/j.exmath.2018.01.001; arXiv:1508.05639.
+\bibitem{LSUT} M.~T. Lacey, E.~T. Sawyer and I.~Uriarte-Tuero, \emph{Two weight inequalities for discrete positive operators}, preprint (2009), arXiv:0911.3437.
+\bibitem{Tr} S.~Treil, \emph{A remark on two weight estimates for positive dyadic operators}, in: Operator-related function theory and time-frequency analysis, Abel Symp.\ \textbf{9}, Springer, 2015, 185--195; DOI 10.1007/978-3-319-08557-9\_8; arXiv:1201.1455.
+\bibitem{Pe} C.~P\'erez, \emph{On sufficient conditions for the boundedness of the Hardy--Littlewood maximal operator between weighted $L^p$-spaces with different weights}, Proc.\ London Math.\ Soc.\ (3) \textbf{71} (1995), no.~1, 135--157; DOI 10.1112/plms/s3-71.1.135.
+\bibitem{Ce} X.~Cen, \emph{A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calder\'on--Zygmund operators}, unrefereed preprint (2026), arXiv:2611.22097.
+\bibitem{Wu} Y.~Wu, \emph{Sharp logarithmic thresholds in two-weight quotient estimates}, unrefereed preprint (2026), arXiv:2612.24322.
 \end{thebibliography}
 \end{document}

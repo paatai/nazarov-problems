@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -33,10 +34,10 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Israel Seminar (GAFA) 2011--2013, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229, DOI~10.1007/978-3-319-09477-9\_15; arXiv:1307.1156; \S1 Introduction, p.~1, together with Proposition~8.5 of the arXiv version \cite{JN14}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result, recorded from problem
-N052: the case $n=d-1$ when the support bounds a uniformly rectifiable domain (for example a Lipschitz graph, or the boundary
-of a two-sided chord-arc domain) or lies in a half-space, and every $n$ when the support stays within bounded distance of an
-$n$-plane --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the answer is yes for $n=d-1$, for every $d\ge3$. Every
+$(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for the $(d-1)$-Riesz transform is $c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant
+$c>0$; the $L^2(\mu)$ bound in the definition of a good measure is not needed. For $2\le n\le d-2$ the answer is yes if one blow-down of $\mu$ is close to an
+$n$-plane; without this assumption the case $2\le n\le d-2$ is open --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -56,67 +57,93 @@ Let $1\le n<d$ be integers and $R_\mu f(x)=\int\frac{x-y}{|x-y|^{n+1}}f(y)\,d\mu
 \begin{problem*}
 Let $2\le n\le d-1$. Is every non-trivial good $n$-AD-regular measure on $\R^d$ that is reflectionless for the $n$-Riesz transform of the form $c\,\mathcal H^n|_L$ for an $n$-plane $L$ and a constant $c>0$?
 \end{problem*}
-By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for general CZOs), a positive answer would give a new proof of the David--Semmes theorem, which is known by other methods: \cite{NToV14} for $n=d-1$ and the preprint \cite{UR26} for $2\le n\le d-2$ (problem N046).
+\noindent Measures of this form are called \emph{flat}.
+
+By the blow-up scheme of \cite{JN14} (and \cite[Proposition~3.1]{JN19} for general CZOs), a positive answer for some $n$ gives a new proof of the David--Semmes theorem for this $n$. The theorem is known by other methods: \cite{NToV14} for $n=d-1$ and the preprint \cite{UR26} for $2\le n\le d-2$ (problem N046). It is not known to imply a positive answer to the problem; see Section~\ref{sec:prev}.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{$n=1$ (Cauchy transform):} Jaye--Nazarov \cite[Proposition~8.5 of the arXiv version]{JN14}, by showing that the Cauchy transform of a reflectionless good measure is constant in each component of $\C\setminus\operatorname{supp}\mu$ (\S9 of the arXiv version); this yields a curvature-free proof of the Mattila--Melnikov--Verdera theorem \cite{MMV96}.
-\item \emph{$n\ge2$:} open, \emph{including} the AD-regular codimension-one case $n=d-1$. Good $n$-AD-regular measures are uniformly rectifiable for every $n$ (\cite{NToV14} for $n=d-1$, \cite{UR26} for $2\le n\le d-2$), but uniform rectifiability does not force flatness of reflectionless measures.
-\item \emph{A consequence of \cite{UR26}: flat at infinity implies flat.} Let $1\le n\le d-1$ and let $\mu$ be a non-trivial good $n$-AD-regular reflectionless measure. For $a\in\operatorname{supp}\mu$ put $e(a,r)^2=r^{-n-2}\inf_L\int_{B(a,r)}\operatorname{dist}(x,L)^2\,d\mu(x)$, the infimum over $n$-planes $L$. If $e(a,r)\to0$ as $r\to\infty$ for one $a$, then $\mu=c\,\mathcal H^n|_L$ for an $n$-plane $L$. Proof: by \cite[Theorem~6.4]{UR26} there are arbitrarily small $\delta>0$ such that, for reflectionless $\mu$, the inequality $e(a,r')\le\delta$ for all $r'\ge r$ implies $e(a,r/2)\le\delta$. Starting from a large radius and repeating this, we get $e(a,\cdot)\le\delta$ at all scales, for each such $\delta$. So $e(a,\cdot)=0$ and $\operatorname{supp}\mu$ lies in an $n$-plane. By \cite[Lemma~3.3]{UR26} a reflectionless AD-regular measure in an $n$-plane is a constant multiple of $\mathcal H^n$ on it. The consequence is not stated in \cite{UR26}.
-\item \emph{Special classes, all $n$:} Chen--Liu--Liu \cite{CLL26} (arXiv:2609.32179, September 2026, unrefereed) prove flatness, under polynomial growth and a large-scale lower mass bound, for (i) measures on Lipschitz graphs with finite $\dot H^{1/2}$ energy and an $L^2$-perturbed density, and (ii) measures that are flat outside a compact set.
-\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite[Question~4.10]{Tol26}: ``Only in the case $n=1$ is the answer to this question known, and it is true, as shown by Jaye and Nazarov''. Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$''. Chen--Liu--Liu \cite{CLL26}: ``That survey records the classification for $n=1$ and lists the case $2\le n\le d-1$ as open, including the AD-regular codimension-one case.''
+\item \emph{$n\ge2$:} open in the literature, \emph{including} the AD-regular codimension-one case $n=d-1$. That case is settled in the section \emph{Our progress} below.
+\item \emph{What the David--Semmes theorem gives for reflectionless measures, and what it does not give.} Let $2\le n\le d-1$, and let $\mu$ be $n$-AD-regular and reflectionless. Its truncated Riesz transforms are bounded uniformly \cite[Lemma~7.1 of the arXiv version]{JN18}, so by the $T(1)$ theorem $R_\mu$ is bounded on $L^2(\mu)$. By \cite{NToV14} ($n=d-1$) and \cite{UR26} ($2\le n\le d-2$) $\mu$ is therefore uniformly rectifiable. So at $\mu$-almost every point all tangent measures of $\mu$ are flat, and for every $\varepsilon>0$ every ball $B(x,R)$ with $x\in\operatorname{supp}\mu$ contains a ball $B(y,r)$, $y\in\operatorname{supp}\mu$, $r\ge c(\varepsilon)R$, in which $\operatorname{supp}\mu$ is $\varepsilon r$-close to an $n$-plane \cite{DS93}.
+
+It does not follow that $\mu$ is flat. The centre $y$ depends on $R$ and may run to infinity with $R$, and a uniformly rectifiable set need not be close to an $n$-plane at large scales around a fixed point: consider the cone over a smooth compact $(n-1)$-dimensional submanifold of the unit sphere that is not a great sphere. (This shows only that uniform rectifiability alone is not enough.) Compactness does not help either: the blow-downs of $\mu$ at a fixed point are again AD-regular, reflectionless and uniformly rectifiable, and nothing in this argument makes them flat. So the implication is known in one direction only. If all $n$-AD-regular reflectionless measures are flat, then the David--Semmes theorem holds for this $n$ \cite[Proposition~3.1]{JN19}; no argument is known that derives flatness from the David--Semmes theorem. By Theorem~\ref{thm:B} below it would be enough to know that $\mu$ is close to $n$-planes at arbitrarily large scales around one fixed point.
+\item \emph{A consequence of the preprint \cite{UR26}.} For $a\in\operatorname{supp}\mu$ and $r>0$ put
+\[
+e(a,r)=\Bigl(\inf_P\ r^{-n-2}\int_{B(a,r)}\operatorname{dist}(x,P)^2\,d\mu(x)\Bigr)^{1/2},
+\]
+the infimum over affine $n$-planes $P$. By \cite[Theorem~6.4 and Lemma~3.3]{UR26}, for every $n$, an $n$-AD-regular reflectionless measure with $e(a,r)\to0$ as $r\to\infty$ for one $a$ is flat. This is not stated in \cite{UR26}. It is contained in Theorem~\ref{thm:B} below, which has an independent proof.
+\item \emph{Special classes, all $n$:} Chen--Liu--Liu \cite{CLL26} (arXiv:2609.32179, September 2026, unrefereed) prove flatness, under polynomial growth and a large-scale lower mass bound, for (i) measures on Lipschitz graphs with finite $\dot H^{1/2}$ energy and an $L^2$-perturbed density, and (ii) measures that are flat outside a compact set. For AD-regular measures both statements are contained in Theorem~\ref{thm:B} below: in both cases $e(a,r)\to0$ as $r\to\infty$.
+\item \emph{Most recent confirmation of openness:} Tolsa, ICM 2026 \cite[Question~4.10]{Tol26}: ``Only in the case $n=1$ is the answer to this question known, and it is true, as shown by Jaye and Nazarov''. Tolsa \cite{Tol25}: ``It is not known if they are all $n$-flat even in the $n$-Ahlfors regular case with $n=d-1$''. Chen--Liu--Liu \cite{CLL26}: ``That survey records the classification for $n=1$ and lists the case $2\le n\le d-1$ as open, including the AD-regular codimension-one case.'' (For AD-regular measures with $n=d-1$ see Theorem~\ref{thm:A} below.)
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result, recorded from problem N052.
+verified (passed hostile audit and blind reconstruction) --- partial result: the answer is yes for $n=d-1$. For $2\le n\le d-2$ it is yes for measures with one blow-down close to an $n$-plane, and open in general.
 
-\begin{quote}
-\textbf{Partial result; the problem remains open.}
+\medskip\noindent In this section \emph{$n$-AD-regular} means only that $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in\operatorname{supp}\mu$ and $r>0$, with constants $0<c_0\le C_0$. No $L^2(\mu)$ bound is assumed. For such a measure $\mu$ and a compactly supported Lipschitz function $\varphi$ with $\int\varphi\,d\mu=0$ we use the pairing of \cite[\S2.3]{JN19},
+\[
+\langle R_\mu(\varphi),1\rangle_\mu=\lim_{N\to\infty}\frac12\iint_{|x|,|y|<N}\frac{x-y}{|x-y|^{n+1}}\,\bigl(\varphi(y)-\varphi(x)\bigr)\,d\mu(x)\,d\mu(y).
+\]
+The integrals converge absolutely and the limit exists. For good measures this is the pairing used above.
 
-Let $d\ge3$ and $n=d-1$. Let $\mu$ be a non-trivial good $(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for
-the $(d-1)$-Riesz transform. Suppose $\operatorname{supp}\mu=\partial\Omega$ for a UR domain $\Omega$: a nonempty open set
-with uniformly rectifiable boundary and $\mathcal H^{d-1}(\partial\Omega\setminus\partial_*\Omega)=0$
-\cite[Definition~3.1.7]{HMT10}. Then $\Omega$ is an open half-space and $\mu=c\,\mathcal H^{d-1}|_{\partial\Omega}$.
+\begin{theorem}[codimension one]\label{thm:A}
+Let $d\ge2$, and let $\mu$ be a $(d-1)$-AD-regular measure on $\R^d$ that is reflectionless for the $(d-1)$-Riesz transform. Then $\mu=c\,\mathcal H^{d-1}|_L$ for a hyperplane $L$ and a constant $c>0$.
+\end{theorem}
+\noindent So the answer is yes for $n=d-1$, for every $d\ge3$. For $d=2$ the theorem is contained in \cite[Proposition~8.5 of the arXiv version]{JN14}. By \cite[Proposition~3.1]{JN19} the theorem gives another proof of the theorem of Nazarov, Tolsa and Volberg \cite{NToV14}, which is not used in the proof below.
 
-This covers supports that are Lipschitz graphs, boundaries of two-sided chord-arc domains, and boundaries of two-sided
-corkscrew (for example NTA) domains with Ahlfors regular boundary, the corkscrew condition holding at all scales.
-\end{quote}
+\begin{theorem}[one flat blow-down is enough, every $n$]\label{thm:B}
+Let $1\le n<d$ be integers and $0<c_0\le C_0$. There is $\varepsilon=\varepsilon(d,n,c_0,C_0)>0$ with the following property. Let $\mu$ be reflectionless for the $n$-Riesz transform, and let $c_0r^n\le\mu(B(x,r))\le C_0r^n$ for all $x\in\operatorname{supp}\mu$ and all $r>0$. If
+\[
+\liminf_{R\to\infty}\ \inf_P\ R^{-n-2}\int_{B(x_0,R)}\operatorname{dist}(y,P)^2\,d\mu(y)<\varepsilon
+\]
+for one $x_0\in\operatorname{supp}\mu$ \textup{(}infimum over affine $n$-planes $P$\textup{)}, then $\mu=c\,\mathcal H^n|_L$ for an $n$-plane $L$ and a constant $c>0$.
+\end{theorem}
+\noindent A blow-down of $\mu$ is a weak limit of the measures $R_i^{-n}\mu(x_0+R_i\,\cdot\,)$ with $R_i\to\infty$. So it is enough that one blow-down is close to an $n$-plane.
 
-\noindent\emph{Proof in brief.}
+\medskip\noindent\emph{Outline of the proofs.} For fixed constants $c_0,C_0$ the class of $n$-AD-regular reflectionless measures is invariant under rigid motions and under the rescalings $\mu\mapsto r^{-n}\mu(x+r\,\cdot\,)$. It is compact for weak convergence as long as the supports meet a fixed ball. All constants depend only on $d,n,c_0,C_0$. The number $e(x,r)$ is as in Section~\ref{sec:prev}; so the hypothesis of Theorem~\ref{thm:B} is $\liminf_{R\to\infty}e(x_0,R)^2<\varepsilon$.
+\begin{enumerate}
+\item \emph{An equation for the heights.} Let $\omega$ be a unit vector and $v(x)=\langle\omega,x\rangle$. The $\omega$-component of the kernel is $(v(x)-v(y))|x-y|^{-n-1}$. So the reflectionless condition says that every such $v$ solves
+\[
+\mathrm{p.v.}\int\frac{v(x)-v(y)}{|x-y|^{n+1}}\,d\mu(y)=\mathrm{const}\qquad\text{on }\operatorname{supp}\mu,
+\]
+in a weak sense (test functions with integral zero) and renormalized at infinity.
+\item \emph{Points touched by a ball.} Let a ball $B(z,\rho)$ in the complement of $\operatorname{supp}\mu$ touch $\operatorname{supp}\mu$ at $x_0$, and let $\omega=(x_0-z)/\rho$. Then $\langle\omega,y-x_0\rangle\ge-|y-x_0|^2/(2\rho)$ on the support. The truncated Riesz transforms are bounded at points of the support, so $\int_{B(x_0,\rho)}|\langle\omega,y-x_0\rangle|\,|y-x_0|^{-n-1}\,d\mu(y)<\infty$, and all tangent measures at $x_0$ live on the hyperplane $\omega^\perp$.
+
+Consequence: if the support lies in an $n$-plane $L$, then $\mu=c\,\mathcal H^n|_L$. Indeed, if $\operatorname{supp}\mu\ne L$, then some tangent measure lives on an $(n-1)$-plane, which is impossible for an $n$-AD-regular measure. So $\operatorname{supp}\mu=L$, and the density is constant by a Liouville theorem.
+\item \emph{Flatness improves at smaller scales.} There is $s_0>0$ such that, if $0<s\le s_0$ and $e(x_0,2^kr)\le2^{k/2}s$ for all integers $k\ge0$, then $e(x_0,2^{-j}r)\le2^{-j/2}s$ for all integers $j\ge0$. It is enough to treat $j=1$ and $r=1$. If this fails, there are measures $\mu_i$ of the class and numbers $s_i\to0$ that violate it. A subsequence converges to a measure on an $n$-plane, which is $c\,\mathcal H^n$ by step~2. Divide the heights of $\operatorname{supp}\mu_i$ over its best plane at the scale $1$ by $s_i$, and call the result $V$. Testing the equation of step~1 with the heights themselves (times a cut-off, minus a mean value) bounds the energy $\iint|V(x)-V(y)|^2|x-y|^{-n-1}\,d\mu_i(x)\,d\mu_i(y)$ on every ball. So the functions $V$ converge strongly in $L^2$ to a function $f$ on $\R^n$ with $(-\Delta)^{1/2}f=\mathrm{const}$ and $\int_{|x|<R}|f|^2\,dx\le CR^{n+3}$ for $R\ge1$. Such an $f$ is affine. If one tilts the plane by $s_if$, the flatness of $\mu_i$ at the scale $\frac12$ becomes $o(s_i)$, a contradiction.
+\item \emph{Theorem~\ref{thm:B}.} Always $e(x_0,r)\le C_0^{1/2}$. So if $e(x_0,R_i)^2<\varepsilon$, then the hypothesis of step~3 holds with $s=s_0$ and $r=cR_i$; at the scales above $R_i$ the growing factor $2^{k/2}$ makes it trivial. Let $R_i\to\infty$. Then $e(x_0,r)\le C(r/R_i)^{1/2}\to0$ for every fixed $r$. So $\operatorname{supp}\mu$ lies in an $n$-plane, and step~2 applies.
+\item \emph{The potential.} From now on $n=d-1$. Let $\omega_d=\mathcal H^{d-1}(S^{d-1})$. There is a Lipschitz function $u$ on $\R^d$, unique up to an additive constant, with
+\begin{equation*}
+\Delta u=\omega_d\,\mu,\qquad\operatorname{div}\bigl(2\nabla u\otimes\nabla u-|\nabla u|^2I\bigr)=0\qquad\text{in }\R^d.\tag{$*$}
+\end{equation*}
+Here $\nabla u$ is the Riesz transform of $\mu$, renormalized at infinity, minus its constant value on $\operatorname{supp}\mu$. The second equation is another form of the reflectionless condition. If $d=2$, it says that $(\partial_1u-i\,\partial_2u)^2$ is holomorphic in the plane; this function is bounded, hence constant, and Theorem~\ref{thm:A} follows at once. (This is the resolvent identity of \cite[Lemma~9.2 of the arXiv version]{JN14} in other words.) For $d\ge3$ the substitute is that $|\nabla u|^2$ is subharmonic off $\operatorname{supp}\mu$.
+\item \emph{Regular points.} If the hypothesis of step~3 holds at $x_0\in\operatorname{supp}\mu$ with a small $s$, then in $B(x_0,cr)$ the support is a graph over a hyperplane, and $u=u(x_0)+|h|$ with a harmonic function $h$ such that $\operatorname{supp}\mu=\{h=0\}$ there. Indeed, by step~3 all blow-ups of $\mu$ at points of the support near $x_0$ are flat. So $u$ is constant along the graph, and the two sides contribute equally to $\Delta u$. Hence $u-u(x_0)$ on one side and $u(x_0)-u$ on the other side form one harmonic function. By step~2, every point of the support that is touched by a ball of the complement is regular in this sense.
+\item \emph{If the maximal slope is attained, then $\mu$ is flat.} Let $M=\sup|\nabla u|$ over the complement of $\operatorname{supp}\mu$, and suppose that $|\nabla u(z)|=M$ at a point $z$ of a component $O$ of the complement. By the maximum principle $|\nabla u|^2$ is constant in $O$, so $u$ is affine in $O$. Let $x_0$ be a point of the support nearest to a point $z'\in O$. It is touched by a ball of the complement with centre $z'$, so step~6 applies, and by unique continuation the function $h$ of $x_0$ is affine. So near $x_0$ the support is a piece of a hyperplane orthogonal to $\nabla u|_O$, and $x_0-z'$ is a negative multiple of $\nabla u|_O$. This holds for all $z'\in O$, so $O$ is a half-space. On the other side of its boundary the slope is $M$ too, and the same argument applies. So $u(x)=c+M|\langle x,\omega\rangle-a|$ with a unit vector $\omega$, and $\mu$ is flat.
+\item \emph{Theorem~\ref{thm:A}.} Suppose that $\mu$ is not flat. Choose points $x_k$ off the support with $|\nabla u(x_k)|\to M$, at distance $t_k$ from the support. By step~7 and compactness, for every fixed $A$ the function $u$ is $o(t_k)$-close on $B(x_k,At_k)$ to functions of the form $c+M|\langle x,\omega\rangle-a|$. Fix a small number $t>0$, and let $q_k$ be the largest radius such that for all $q\in[2t_k,q_k]$ the function $u$ is $tq$-close on $B(x_k,q)$ to a function of this form. If $q_k=\infty$ for some $k$, then the support is close to a hyperplane at all large scales, and $\mu$ is flat by Theorem~\ref{thm:B}. So $q_k<\infty$, and $q_k/t_k\to\infty$. Rescale $B(x_k,q_k)$ to the unit ball. By step~6, in a ball of a fixed size around the centre $u$ is now $\mathrm{const}+|h_k|$ with $h_k$ harmonic, $|\nabla h_k|\le M$, and $|\nabla h_k|\to M$ at the centre. By the maximum principle for $|\nabla h|^2$ the limit of a subsequence attains its maximal slope, so it is flat by step~7. Hence the closeness on the unit ball tends to $0$, although it equals $t$ by the choice of $q_k$. This is a contradiction.
+\end{enumerate}
+A second, independent proof of Theorem~\ref{thm:A} replaces step~7 by the strong maximum principle on a larger set: $|\nabla u|^2$ extends across the regular points as a subharmonic function, and the other points of the support form a closed set of $\mathcal H^{d-1}$-measure zero, whose complement is connected.
+
+\medskip\noindent\emph{Novelty and credit.}
 \begin{itemize}
-\item $\mu$ and $\sigma=\mathcal H^{d-1}|_{\partial\Omega}$ are Ahlfors regular with the same support, so $\mu=h\sigma$ with
-$h$ bounded above and below.
-\item For such measures the reflectionless condition used here agrees with the definition of \cite[\S2.3]{JN19}, because the
-two pairings agree up to sign by antisymmetry.
-\item The claim is then item~(1) of the progress section of problem N052. It is proved there by a two-phase gluing argument
-for the renormalized Riesz transform, in the style of Kenig--Toro and Kenig--Preiss--Toro, followed by Liouville's theorem
-and the characterization of half-spaces among UR domains by a constant normal.
+\item Theorem~\ref{thm:A} is new for $d\ge3$ as far as we can tell. It answers \cite[Question~1.2(b)]{JN19} for $s=d-1$, and the Ahlfors regular case of \cite[Question~4.10]{Tol26} for $n=d-1$.
+\item The statement of Theorem~\ref{thm:B} is new as far as we can tell, but its mechanism is not. For reflectionless measures, step~3 is in essence \cite[Proposition~6.3 and Theorem~6.4]{UR26} (unrefereed; there for measures whose Riesz transform has small oscillation), and the consequence in step~2 is \cite[Lemma~3.3]{UR26}. The proofs outlined here are self-contained. The growing factor $2^{k/2}$ at large scales is a device from the regularity theory of nonlocal minimal surfaces \cite{CRS10}.
+\item Step~2 is a version of an argument of Vihtil\"a \cite[proof of Theorem~5]{Vih96}.
+\item In the terminology of \cite{Rod16}, $(*)$ says that $u$ is a stationary harmonic function whose Laplacian is the measure $\omega_d\mu$. In the plane, the form $u=c\pm|h|$ near points of the support with nonzero slope is due to Rodiac \cite[Theorem~1.1]{Rod16}. The case that $u$ is constant on $\operatorname{supp}\mu$ belongs to the class of functions studied by Tavares and Terracini \cite{TT12}.
 \end{itemize}
-The N052 sheet has the full statement and credits, and the results on rotation-invariant measures. For $d=2$ the
-corresponding statement is contained in \cite[Proposition~8.5 of the arXiv version]{JN14}.
 
-\medskip\noindent\emph{A half-space theorem, for every $n$} (item~(4) of the progress section of problem N052). Let $1\le n\le d-1$ and let
-$\mu$ be a non-trivial $n$-AD-regular measure on $\R^d$ that is reflectionless for the $n$-Riesz transform. Then the closed convex hull of
-$\operatorname{supp}\mu$ is an affine subspace $V$ of $\R^d$, and either $\dim V=n$ and $\mu=c\,\mathcal H^n|_V$ with $c>0$, or
-$\dim V\ge n+1$. In particular, $\mu$ is of the form $c\,\mathcal H^n|_L$ for an $n$-plane $L$ if $n=d-1$ and $\operatorname{supp}\mu$ lies
-in a half-space, and, for every $n$, if $\operatorname{supp}\mu$ stays within bounded distance of an $n$-plane. The $L^2(\mu)$ bound in the
-definition of a good measure is not needed. The proof first shows that $\int v(x)(1+|x|)^{-n-1}\,d\mu(x)<\infty$ for every affine
-function $v$ that is nonnegative on $\operatorname{supp}\mu$. Then the reflectionless condition gives
-$\iint(v(x)-v(y))(f(x)-f(y))|x-y|^{-n-1}\,d\mu(x)\,d\mu(y)=0$ for all compactly supported Lipschitz $f$, and this forces such a $v$ to be
-constant on $\operatorname{supp}\mu$.
-
-\noindent\emph{What remains.}
+\medskip\noindent\emph{Earlier results of this project.}
 \begin{itemize}
-\item $n=d-1$ for supports that do not lie in a half-space and do not bound a UR domain, for example one-sided or non-separating
-supports;
-\item $2\le n\le d-2$ for supports whose closed convex hull is an affine subspace of dimension at least $n+1$.
+\item \emph{A half-space theorem} (item~(4) of the progress section of problem N052; for $n\ge2$ new as far as we can tell). Let $1\le n\le d-1$, and let $\mu$ be $n$-AD-regular and reflectionless for the $n$-Riesz transform. Then the closed convex hull of $\operatorname{supp}\mu$ is an affine subspace $V$ of $\R^d$, and either $\dim V=n$ and $\mu=c\,\mathcal H^n|_V$ with $c>0$, or $\dim V\ge n+1$. For $n=d-1$ this is contained in Theorem~\ref{thm:A}.
+\item For $n=d-1$, flatness was first proved under the assumption that the support bounds a uniformly rectifiable domain (item~(1) of the progress section of problem N052). For AD-regular measures this is contained in Theorem~\ref{thm:A}.
 \end{itemize}
-In both cases only supports that are not flat at infinity remain, by the consequence of \cite{UR26} in Section~\ref{sec:prev}.
 
+\medskip\noindent\emph{What remains open.} The case $2\le n\le d-2$ (so $d\ge4$), for measures without a blow-down close to an $n$-plane: for such a measure the lower limit in Theorem~\ref{thm:B} is at least $\varepsilon$ at every point of the support. Missing is an argument that produces one blow-down close to an $n$-plane. In codimension one it comes from the subharmonicity of $|\nabla u|^2$; for $n\le d-2$ the potential $|x|^{1-n}$ of the kernel is not harmonic. Measures with $\mu(B(x,r))\le C_0r^n$ but without a lower bound are not covered for any $n\ge2$; see problem N052.
+
+\medskip
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit records: \texttt{targets/reflectionless-codim-one/AUDIT.md} and
-\texttt{targets/reflectionless-liouville/AUDIT.md} (hostile audits and blind reconstructions, December 2026).
+{\raggedright\noindent Audit records: \texttt{targets/constant-potential-flat/AUDIT.md} (Theorems~\ref{thm:A} and~\ref{thm:B}), \texttt{targets/reflectionless-liouville/AUDIT.md} and
+\texttt{targets/reflectionless-codim-one/AUDIT.md} (earlier results); hostile audits and blind reconstructions, December 2026.\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{JN14} B.~Jaye, F.~Nazarov, \emph{Reflectionless measures and the Mattila--Melnikov--Verdera uniform rectifiability theorem}, in: Geometric Aspects of Functional Analysis, Lecture Notes in Math.\ \textbf{2116}, Springer, Cham, 2014, 199--229; arXiv:1307.1156.
@@ -130,6 +157,9 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 \bibitem{Tol25} X.~Tolsa, \emph{New criteria for the rectifiability of Radon measures in terms of Riesz transforms}, arXiv:2512.14534 (v2 February 2026).
 \bibitem{Tol26} X.~Tolsa, \emph{Interactions between quantitative rectifiability, singular integrals, and boundary value problems for harmonic functions}, Proc.\ Int.\ Congr.\ Math.\ 2026, Vol.~2, 313--340. DOI~10.1137/25M1804054; arXiv:2607.16457.
 \bibitem{UR26} \emph{Riesz transforms and uniform rectifiability in higher codimension}, unrefereed preprint dated 24 September 2026, released 6 October 2026, DOI~10.83295/x64v-efgw (see problem N046).
-\bibitem{HMT10} S.~Hofmann, M.~Mitrea, M.~Taylor, \emph{Singular integrals and elliptic boundary problems on regular Semmes--Kenig--Toro domains}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2010}, no.~14, 2567--2865.
+\bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804.
+\bibitem{CRS10} L.~Caffarelli, J.-M.~Roquejoffre, O.~Savin, \emph{Nonlocal minimal surfaces}, Comm.\ Pure Appl.\ Math.\ \textbf{63} (2010), no.~9, 1111--1144.
+\bibitem{TT12} H.~Tavares, S.~Terracini, \emph{Regularity of the nodal set of segregated critical configurations under a weak reflection law}, Calc.\ Var.\ Partial Differential Equations \textbf{45} (2012), no.~3--4, 273--317; arXiv:1002.3822.
+\bibitem{Rod16} R.~Rodiac, \emph{Regularity properties of stationary harmonic functions whose Laplacian is a Radon measure}, SIAM J.\ Math.\ Anal.\ \textbf{48} (2016), no.~4, 2495--2531; arXiv:1504.07457.
 \end{thebibliography}
 \end{document}

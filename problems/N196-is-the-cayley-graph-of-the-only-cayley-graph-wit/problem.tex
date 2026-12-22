@@ -23,21 +23,15 @@
 \sloppy
 
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: factors of i.i.d.\ processes on Cayley graphs; measurable perfect matchings).\\
-\textbf{Source:} (1) R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}, Section~1, second paragraph (p.~2 of arXiv v3). (2) Grouped twin: the same question as attributed to Lyons--Nazarov by M.~Bowen, G.~Kun, M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, arXiv:2106.01988 \cite{BKS}, Section~1, Question~1.5; it is also Question~13.5 of the Kechris--Marks survey \cite{KM} (as cited in \cite{BKS}).\\
+\textbf{Source:} (1) R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}, Section~1, second paragraph (p.~2 of arXiv v3). (2) Grouped twin: the same question as attributed to Lyons--Nazarov by M.~Bowen, G.~Kun, M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, arXiv:2106.01988 \cite{BKS}, Section~1, Question~1.5; it is also Question~13.5 of the Kechris--Marks survey \cite{KM} (as cited in \cite{BKS}; Problem~14.5 in the version of October 2020).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- every Cayley graph of each of the $17$
-wallpaper groups admits an FIID perfect matching; for the group $p3$ (one-ended, amenable, not abelian) this answers Question~1.5 of \cite{BKS}
-(new as far as we can tell). Every Cayley graph of an infinite group that surjects onto $(\Z/2)^2$ admits one, which answers the question
-completely for nilpotent groups. Every Cayley graph whose generating set contains two finite subgroups that generate an infinite group admits
-one; this settles the kagome lattice and the triangular lattice over $\langle a,b,c\mid a^3=b^3=c^3=abc=1\rangle$, the two examples listed as
-open below, and gives one-ended amenable examples that are not virtually nilpotent (a short consequence of known one-ended spanning-forest
-results). Contracting the cosets of a finite subgroup of odd order gives further examples, such as lamplighter groups with lamps of odd order.
-Every Cayley graph of each of the $10$ closed flat $3$-manifold groups admits an FIID perfect matching; for the tricosm
-and hexacosm groups, the two not covered otherwise, this was not found in the literature, and the Schreier graphs of
-their free Borel actions have Borel perfect matchings whenever the odd elements of the generating set generate a
-subgroup of infinite index (for instance for the standard generators $\{t^{\pm1},e_1^{\pm1}\}$). For two-ended groups the question is settled: a Cayley graph of a two-ended group has an FIID perfect matching
-if and only if the group is not $\Z\ltimes\Delta$ with $\Delta$ finite of odd order, whatever the generating set (new as far as we can tell
-for non-abelian groups with non-bipartite Cayley graphs). Question~1.5 remains open in general --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: a Cayley graph of an infinite finitely generated
+group $\Gamma$ has an FIID perfect matching if and only if $\Gamma$ is not of the form $\Z\ltimes\Delta$ with $\Delta$ a finite normal
+subgroup of odd order; the generating set does not matter. So the usual Cayley graph of $\Z$ is not the only exception, but every Cayley graph
+of every one-ended group has an FIID perfect matching, which answers Question~1.5 of \cite{BKS}. The part that was open, non-bipartite Cayley
+graphs of amenable groups, is new as far as we can tell, except for abelian groups \cite{Wei}; non-amenable groups are due to \cite{CL} and
+bipartite graphs to \cite{BKS}. Whether there are \emph{Borel} perfect matchings, defined at every point, is a different question; we have only
+special cases --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -67,283 +61,155 @@ For which $(\Gamma,S)$ does an FIID perfect matching exist? In particular: (a) i
 \item \textbf{Non-amenable groups: solved.} E.~Cs\'oka and G.~Lippner \cite{CL}: every Cayley graph of a non-amenable group admits an FIID perfect matching.
 \item \textbf{Bipartite Cayley graphs: solved.} Bowen--Kun--Sabok \cite[Theorem~1.4]{BKS}: a bipartite Cayley graph admits an FIID perfect matching if and only if $\Gamma$ is not of the form $\Z\ltimes\Delta$ with $\Delta$ a finite normal subgroup of odd order. Bipartite Cayley graphs of $\Z\times C_3$ are therefore further exceptions, so question (a) read literally has a negative answer; the two-ended groups are the source of all bipartite exceptions.
 \item \textbf{Abelian groups: solved, for every generating set.} F.~Weilacher \cite[Theorem~2]{Wei}: if $\Gamma$ is a finitely generated abelian group of free rank at least~$2$, then for every finite symmetric generating set $S$ the Schreier graph of the free part of the Bernoulli shift has Borel edge-chromatic number $|S|$; each colour class is a Borel perfect matching, so every Cayley graph of $\Gamma$ admits an FIID perfect matching (for instance the triangular lattice and the king's graph, as Cayley graphs of $\Z^2$). Borel perfect matchings also exist for $\Z\times\Delta$ with $|\Delta|$ even, while for $|\Delta|$ odd no Cayley graph of $\Z\times\Delta$ has a Baire-measurable perfect matching \cite[Proposition~1]{Wei}. The parity argument behind the last statement (the number of matching edges across a cut between consecutive layers changes parity from one layer to the next) also rules out FIID perfect matchings, because the Bernoulli shift is mixing; \cite[\S6]{BHT} use the same argument. So question (a) has a negative answer for non-bipartite graphs as well, e.g.\ $\mathrm{Cay}(\Z,\{\pm1,\pm2\})$.
-\item \textbf{Most recent confirmation of openness.} Question~1.5 of \cite{BKS} (quoted above). A recheck in December 2026 of the works citing \cite{BKS} (19 since 2025, and all 26 citers listed by OpenAlex on 20 December 2026) found none that answers it. The nearest are:
+\item \textbf{Most recent confirmation of openness.} Question~1.5 of \cite{BKS} (quoted above) and Problem~14.5 of \cite{KM} (version of
+October 2020): ``For which infinite, amenable marked groups $(\Gamma,S)$ does the graph $G_\infty(\Gamma,S)$ admit a Borel perfect matching almost
+everywhere (with respect to the usual product measure)?'' G.~Kun \cite[Question~5.1]{Kun} asks which finitely generated groups have a measurable
+perfect matching in the Schreier graph of every free ergodic p.m.p.\ action, for every finite symmetric generating set. Searches up to 21~December
+2026 (the works citing \cite{BKS}, keyword searches, new submissions) found no answer to these questions. The nearest works are:
 \begin{itemize}
+\item A.~Kastner and C.~Lyons \cite{KL}: Baire measurable perfect matchings for non-amenable vertex-transitive graphs, bipartite or not;
 \item Kun--T\'oth \cite{KT} and Bernshteyn--Bowen--Weilacher \cite{BBW}, which do not change the Cayley-graph question;
 \item S.~Murray \cite{Mur}, who proves only the linear relaxation: Borel \emph{fractional} perfect matchings exist on quasi-transitive amenable Borel graphs admitting fractional perfect matchings;
 \item Bowen--Gir\~ao--Jard\'on-S\'anchez--Terlov \cite{BGJT}, who construct FIID one-ended spanning trees in one-ended hyperfinite graphs but do not apply them to matchings.
 \end{itemize}
-\item \textbf{What remains open.} Non-bipartite Cayley graphs of amenable non-abelian groups, in particular one-ended ones (Question~1.5); even virtually abelian groups are not covered. A simple example: the kagome lattice, which is the Cayley graph of the wallpaper group $\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$ (virtually $\Z^2$) with generators $a^{\pm1},b^{\pm1}$. Every symmetric subset of these generators generates either the whole group or a group of order at most~$3$, so no proper sub-Cayley graph can carry a perfect matching. Another example is the triangular lattice viewed as a Cayley graph of $\langle a,b,c\mid a^3=b^3=c^3=abc=1\rangle$. Bencs, Hru\v{s}kov\'a and T\'oth \cite{BHT} construct FIID Schreier decorations of the kagome lattice but no perfect matching. A route from fractional perfect matchings or from one-ended spanning trees to integral FIID perfect matchings would settle such cases. (Both examples, and every Cayley graph of every wallpaper group, are settled in the section \emph{Our progress} below.)
+\item \textbf{What is open in the literature.} Non-bipartite Cayley graphs of amenable groups that are not abelian, in particular one-ended ones
+(Question~1.5), even for virtually abelian groups. A simple example is the kagome lattice, the Cayley graph of the wallpaper group
+$\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$ with generators $a^{\pm1},b^{\pm1}$; \cite{BHT} construct FIID Schreier decorations of it but no perfect
+matching. All these cases are settled in the section \emph{Our progress}.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result.
+verified (passed hostile audit and blind reconstruction) --- solved.
+
+\smallskip\noindent\emph{Definitions.} $\mathrm{Cay}(\Gamma,S)$ has the edges $\{g,gs\}$, $s\in S$. For a set $S$ of vertices of a graph, $\partial S$ is the set of
+edges with exactly one end in $S$; for a function $w$ on the edges, $w(\partial S)$ is the sum of $w$ over $\partial S$. A graph is \emph{one-ended} if it is infinite,
+connected and locally finite, and if it has exactly one infinite component after the removal of any finite set of vertices. A \emph{p.m.p.\ graphing} is a
+Borel graph with bounded degrees on a standard probability space such that every Borel bijection between Borel sets that moves points inside their components
+preserves the measure. It is \emph{hyperfinite} if for every $\kappa>0$ the space can be divided in a Borel way into finite pieces, each contained in a component,
+such that the points with a neighbour in another piece have total measure at most $\kappa$. Free p.m.p.\ actions of amenable groups give hyperfinite graphings, by
+the theorem of Ornstein and Weiss.
 
 \begin{quote}
-\textbf{Answer (partial): every Cayley graph of each of the $17$ wallpaper groups admits an FIID perfect matching; for the group $p3$ this
-answers Question~1.5 of \cite{BKS}. So does every Cayley graph of an infinite group that surjects onto $(\Z/2)^2$, and every Cayley graph whose
-generating set contains two finite subgroups that generate an infinite group, in particular the kagome lattice; every Cayley graph of each of the $10$ closed flat $3$-manifold groups admits one; and Borel, hence FIID, perfect
-matchings exist for the Cayley graphs of every group
-$\Z^n\rtimes_\rho\Z$ with $\rho$ of finite order and $\det(I-\rho)$ odd, with generators $\{t^{\pm1},e^{\pm1}\}$ for a cyclic vector $e$ of
-$\rho$. A Cayley graph of a two-ended
-group admits an FIID perfect matching if and only if the group is not $\Z\ltimes\Delta$ with $|\Delta|$ odd.} Let $p3=\langle a,b\mid a^3=b^3=(ab)^3=1\rangle$, the group of orientation-preserving symmetries of the regular
-triangular tiling; it is virtually $\Z^2$, one-ended, amenable and not abelian, and it is isomorphic to $\langle a,b,c\mid
-a^3=b^3=c^3=abc=1\rangle$.
-\begin{itemize}
-\item[(1)] \emph{Two finite subgroups.} Let $\Gamma$ be finitely generated and let $A,B\le\Gamma$ be finite subgroups such that $\langle A\cup
-B\rangle$ is infinite. Then every Cayley graph $\mathrm{Cay}(\Gamma,S)$ with $S\supseteq(A\cup B)\setminus\{1\}$ has an FIID perfect matching. In
-particular this holds for the kagome lattice $\mathrm{Cay}(p3,\{a^{\pm1},b^{\pm1}\})$, for the triangular lattice
-$\mathrm{Cay}(p3,\{a^{\pm1},b^{\pm1},c^{\pm1}\})$ with $c=(ab)^{-1}$, and, for every infinite group $\Gamma$ generated by two elements $a,t$ of order
-$3$, for every $S\supseteq\{a^{\pm1},t^{\pm1}\}$. Examples of the last kind that are amenable, one-ended and not virtually nilpotent are the
-Fabrykowski--Gupta group, of intermediate growth \cite{FG,BP}, and the Gupta--Sidki $3$-group, an infinite torsion group that is amenable
-\cite{GS,BKN}. (If $|A|$ or $|B|$ is even, $S$ contains an involution $s$ and $\{\{g,gs\}\}$ is an invariant perfect matching; the case of interest
-is $|A|$ and $|B|$ odd.)
-\item[(2)] \emph{Every Cayley graph of $p3$.} For every finite symmetric generating set $S$ of $p3$, the graph $\mathrm{Cay}(p3,S)$ has an FIID
-perfect matching. By (1), by \cite[Theorem~2]{Wei} applied to $\Z^2$, and by gluing over cosets of subgroups generated by subsets of $S$, only
-one family remains: $S$ consists of $a^{\pm1}$ for a single rotation $a$ of order $3$ together with translations that are all parallel. This
-family reduces to the ``triangles plus lines'' graph $\mathrm{Cay}(\langle a,t\rangle,\{a^{\pm1},t^{\pm1}\})$, $t$ a translation, which has an FIID
-perfect matching.
-\item[(3)] \emph{Two-ended groups.} Every two-ended finitely generated group $\Gamma$ has a finite normal subgroup $\Delta$ with
-$\Gamma/\Delta\cong\Z$ or $\Gamma/\Delta\cong D_\infty$. If $\Gamma/\Delta\cong\Z$ and $|\Delta|$ is odd, no Cayley graph of $\Gamma$ has an FIID
-perfect matching; if $\Gamma/\Delta\cong D_\infty$, every Cayley graph of $\Gamma$ has one. If $\Gamma/\Delta\cong\Z$ and the subgraphs induced on
-$\ell$ consecutive layers have perfect matchings for a set of values $\ell$ with greatest common divisor $1$, then the Cayley graph has an FIID
-perfect matching. This settles, for example, $\mathrm{Cay}(\Z\times A_4,\{(1,c),(-1,c^{-1}),(0,c'),(0,c'^{-1})\})$ with the $3$-cycles $c=(0\,1\,2)$
-and $c'=(1\,2\,3)$, where $\ell=2$ and $\ell=3$ work and no earlier result applies.
-\item[(4)] \emph{Groups with a $(\Z/2)^2$ quotient, odd finite subgroups, and all wallpaper groups.}
-(a) If an infinite finitely generated group $\Gamma$ surjects onto $(\Z/2)^2$ (that is,
-$\dim_{\mathbb{F}_2}H_1(\Gamma;\mathbb{F}_2)\ge2$), then every Cayley graph of $\Gamma$ has an FIID perfect matching. Hence,
-for an infinite finitely generated nilpotent group $\Gamma$, every Cayley graph has one unless $\Gamma\cong\Z\ltimes\Delta$
-with $|\Delta|$ odd, in which case none has. Every Cayley graph of each of the following has one: $BS(1,n)$ for odd
-$n\neq1$; $13$ of the $17$ wallpaper groups; and $8$ of the $10$ closed flat $3$-manifold groups (all but the tricosm and hexacosm groups, which are settled
-by (8)(c)).
-(b) Let $K=\langle T\rangle$ be infinite, amenable and not virtually cyclic, let $A\le K$ be a finite subgroup of odd order
-generated by $T\cap A$ (not necessarily normal), and let $f\colon K\to\Z/2$ be a homomorphism with $f\equiv1$ on
-$T\setminus A$. Then $\mathrm{Cay}(K,T)$, and hence every $\mathrm{Cay}(\Gamma,S)$ with $S\supseteq T$, has an FIID
-perfect matching. Examples: $\mathrm{Cay}(\langle r,g\rangle,\{r^{\pm1},g^{\pm1}\})$ for a rotation $r$ of order $3$ and a
-glide reflection $g$ in $p31m$ or $p3m1$; and the lamplighters $B\wr\Z$ with $B\neq1$ of odd order and generators
-$S_B\cup\{t^{\pm1}\}$, for instance $\Z/3\wr\Z$ with $\{a^{\pm1},t^{\pm1}\}$, which is non-bipartite and has
-$\dim H_1(\,\cdot\,;\mathbb{F}_2)=1$.
-(c) Every Cayley graph of every one of the $17$ wallpaper groups has an FIID perfect matching.
-\item[(5)] \emph{The tricosm and hexacosm groups.} Let $\Gamma=\Z^2\rtimes_\rho\Z$ with $(v,n)(w,m)=(v+\rho^nw,n+m)$, where
-$\rho=\bigl(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\bigr)$ (order $3$, the tricosm group) or
-$\rho=\bigl(\begin{smallmatrix}1&-1\\1&0\end{smallmatrix}\bigr)$ (order $6$, the hexacosm group); these are the two closed flat
-$3$-manifold groups left open by (4)(a). Let $t=(0,1)$, $e_1=((1,0),0)$ and $h(v,n)=n$; call $g$ \emph{odd} or \emph{even} according to the
-parity of $h(g)$, and call the elements $(v,0)$, $v\ne0$, \emph{translations}. Say that $S$ is \emph{Borel-matchable} if for every free Borel
-action of $\Gamma$ the Schreier graph with edges $\{x,s\cdot x\}$, $s\in S$, has a Borel perfect matching; then $\mathrm{Cay}(\Gamma,S)$ has an
-FIID perfect matching (apply this to the free part of the Bernoulli shift).
-(a) In both groups, $S=\{t^{\pm1},e_1^{\pm1}\}$ is Borel-matchable.
-(b) In both groups, $S$ is Borel-matchable if it contains an odd element and a translation, or an element $a$ with $h(a)=\pm1$ and an even
-element outside $\langle a\rangle$, or $t^{\pm2}$. In the tricosm group, every $S$ containing an element of $t$-exponent $\pm2$ is
-Borel-matchable; in the hexacosm group, every $S$ containing an element $(w,2)$ with $w\in(I+\rho)\Z^2$ is.
-(c) If the odd elements of $S$ generate a subgroup of finite index (for example, if every element of $S$ is odd), then $\mathrm{Cay}(\Gamma,S)$
-has an FIID perfect matching.
-(d) A generating set is covered neither by the first two conditions in (b) nor by (c) if and only if it contains no translation and no
-element of $t$-exponent $\pm1$, and its odd elements generate a subgroup of infinite index. Every such set is Borel-matchable, by (8)(c); this includes $\{(e_1t^3)^{\pm1},(t^4)^{\pm1}\}$ in the tricosm group and
-$\{(e_1t^3)^{\pm1},(e_1t^2)^{\pm1}\}$ in the hexacosm group, to which no other statement of (5) applies.
-\item[(6)] \emph{Two-ended groups: the slab criterion holds.} Let $\Delta$ be a finite normal subgroup of $\Gamma$ with $\Gamma/\Delta\cong\Z$,
-with quotient map $\pi$, let $S$ be a finite symmetric generating set, and let $P$ be the set of $\ell\ge1$ for which the slab $\pi^{-1}([1,\ell])$
-of $\mathrm{Cay}(\Gamma,S)$ has a perfect matching.
-(a) If $\langle S\cap\Delta\rangle$ has even order, then $P=\{1,2,3,\dots\}$.
-(b) If $|\Delta|$ is even and $\pi(s)$ is even for some $s\in S$ (in particular, if $|\Delta|$ is even and $\mathrm{Cay}(\Gamma,S)$ is not
-bipartite), then $P$ contains every integer $\ell\ge\ell^*$, for an explicit $\ell^*$.
-(c) If $|\Delta|$ is odd, or $\pi(s)$ is odd for every $s\in S$, then $P$ contains no odd number.
-So the greatest common divisor of $P$ is $1$ if and only if $|\Delta|$ is even and some $\pi(s)$ is even.
-(d) If $\pi(S)\subseteq\{-1,0,1\}$ and $S\cap\Delta\neq\varnothing$, then for odd $\ell$ the slab has a perfect matching if and only if each of
-its connected components has an even number of vertices.
-(e) Consequently, a Cayley graph of a two-ended group $\Gamma$ has an FIID perfect matching if and only if $\Gamma$ has no finite normal subgroup
-of odd order with quotient $\Z$; the answer does not depend on the generating set. When $\Gamma$ has no such subgroup, the Schreier graph of
-every free Borel action of $\Gamma$ has a Borel perfect matching.
-\item[(7)] \emph{Finite-order mapping tori with $\det(I-\rho)$ odd.} Let $\rho\in\mathrm{GL}_n(\Z)$, $n\ge2$, have finite
-order $k\ge2$ and $\det(I-\rho)$ odd, and let $\Gamma=\Z^n\rtimes_\rho\Z$, with $t$, $h$, odd and even elements,
-translations and Borel-matchability as in (5). For $\rho$ of finite order these are exactly the groups
-$\Z^n\rtimes_\rho\Z$ with $\dim_{\mathbb{F}_2}H_1(\Gamma;\mathbb{F}_2)=1$, which (4)(a) leaves open; $\rho$ has no real
-eigenvalue, so $n$ is even. Examples: the companion matrices of $\Phi_5$, $\Phi_{10}$, $\Phi_{12}$ ($n=4$) and of
-$\Phi_7$, $\Phi_9$ ($n=6$), block sums such as $\Phi_3\oplus\Phi_6$, and for $n=2$ the tricosm and hexacosm groups of (5).
-(a) $S$ is Borel-matchable if it contains an element $a$ with $h(a)=\pm1$ and an even element outside $\langle a\rangle$
-(for instance a translation), or an odd element and a translation. In particular $\{t^{\pm1},e^{\pm1}\}$ is a
-Borel-matchable generating set whenever $e$ is a cyclic vector of $\rho$ (for a companion matrix, $e=e_1$).
-(b) If the odd elements of $S$ generate a subgroup that is not cyclic (for example, one of finite index), then
-$\mathrm{Cay}(\Gamma,S)$ has an FIID perfect matching; this is (4)(b) with $T=S_{\mathrm{odd}}$, since $\Gamma$ is
-torsion-free.
-(c) A generating set is covered by neither (a) nor (b) if and only if it contains no translation and no element of
-$t$-exponent $\pm1$, and its odd elements generate an infinite cyclic subgroup. Such a set may still be covered through a
-subset $T\subseteq S$: a non-cyclic subgroup $\langle T\rangle$ has
-$\dim_{\mathbb{F}_2}H_1(\langle T\rangle;\mathbb{F}_2)\ge2$ or is again a group as in (7), and then a tricosm or hexacosm
-group if its translations have rank $2$; and (4)(a), (4)(b), (a), (5)(b) and (8), applied to $\langle T\rangle$ (for (5)(b) and (8) through an isomorphism that
-maps translations to translations), pass to $S$. For instance, for $\Phi_3\oplus\Phi_6$ (companion blocks in
-this order, $e_3$ the first basis vector of the second block), $\{(e_1t^3)^{\pm1},(t^4)^{\pm1},(e_3t^4)^{\pm1}\}$ is
-covered by (4)(b) with $T=\{(t^4)^{\pm1},(e_3t^4)^{\pm1}\}$ and $f=h/4\bmod2$. For $n\ge4$ and every cyclic vector $e$ of $\rho$, the set $\{(et^3)^{\pm1},(et^4)^{\pm1}\}$ is covered by nothing above
-(for $n=2$ it is covered by (8)). For $\Phi_3\oplus\Phi_6$, where $\Gamma$ is not generated by two elements because
-$\Z^4$ is not a cyclic $\Z[\rho]$-module, the generating set $\{(t^5)^{\pm1},(e_3t^6)^{\pm1},(e_1t^8)^{\pm1}\}$ is
-Borel-matchable through each of its three two-element subsets, by (8).
-\item[(8)] \emph{The tricosm and hexacosm groups: every generating set.} Let $\Gamma$, $t$, $e_1$, $h$, odd and even
-elements, translations and Borel-matchability be as in (5), and let $S_{\mathrm{odd}}$ be the set of odd elements of
-$S$.
-(a) In the hexacosm group, every $S$ containing an element $(w,2)$ with
-$w\notin(I+\rho)\Z^2=\{(x,y):x+y\equiv0\pmod 3\}$ is Borel-matchable. Hence, with (5)(b), in both groups every $S$
-containing an element of $t$-exponent $\pm2$ is Borel-matchable; for example $\{(e_1t^3)^{\pm1},(e_1t^2)^{\pm1}\}$ in
-the hexacosm group.
-(b) In both groups, $S$ is Borel-matchable if it contains an element $c$ with $h(c)=\pm2m$, $3\nmid m$, and an odd
-element that does not commute with $c$, or if it contains an element of $t$-exponent $\pm4$; for example
-$\{(e_1t^3)^{\pm1},(t^4)^{\pm1}\}$ in the tricosm group. In the tricosm group, $S$ is Borel-matchable if it contains an
-odd element $a$ with $3\nmid h(a)$ and an even element that does not commute with $a$, or a central odd element $a$
-such that $a$ and the even elements of $S$ generate a subgroup of finite index. In the hexacosm group, $S$ is
-Borel-matchable if it contains $t^q$ for some odd $q$ and an element of $t$-exponent in $6\Z\setminus\{0\}$ that is not
-central.
-(c) In both groups, for every finite symmetric generating set $S$ the graph $\mathrm{Cay}(\Gamma,S)$ has an FIID
-perfect matching, and $S$ is Borel-matchable whenever $\langle S_{\mathrm{odd}}\rangle$ has infinite index in $\Gamma$;
-in particular every generating set described in (5)(d) is Borel-matchable. With (4)(a), every Cayley graph of each of
-the $10$ closed flat $3$-manifold groups has an FIID perfect matching.
-\end{itemize}
+\textbf{Theorem 1.} Let $\Gamma$ be an infinite finitely generated group and $S\not\ni1$ a finite symmetric generating set. Then $\mathrm{Cay}(\Gamma,S)$ has an
+FIID perfect matching if and only if $\Gamma$ is not of the form $\Z\ltimes\Delta$ with $\Delta$ a finite normal subgroup of odd order.
 
-\emph{Proof in brief.} (1): the left cosets of $A$ and of $B$ are cliques of $\mathrm{Cay}(\Gamma,S)$, and they form the bipartite coset graph $H$
-of $\Gamma_0=\langle A\cup B\rangle$. A perfect matching is obtained by choosing some edges of $H$ (each matches two elements across an $A$-coset and
-a $B$-coset) so that every clique keeps an even number of unmatched elements, which are then matched inside the clique; this is a $T$-join
-problem on $H$ for an explicit invariant set $T$. Since $\Gamma_0$ is infinite and $H$ grows faster than linearly, $H$ carries an FIID spanning
-forest of one-ended trees \cite{Tim19,BGJT,CGMT}, and the edges from a vertex to its parent whose subtree contains an odd number of points of $T$ form
-an FIID $T$-join; the constructor also gives a self-contained proof of this step. Gluing over the left cosets of $\Gamma_0$ gives the matching of
-$\mathrm{Cay}(\Gamma,S)$. (2): write the vertices of the triangles-plus-lines graph as the three corners of each point of a triangular lattice
-$\Lambda$; its perfect matchings correspond to sets of edges of $\Lambda$ in which every point has degree $1$ or $3$ and every point of degree $3$
-uses one edge from each of the three direction classes. The kagome matching of (1), for the rotation $b=at$, gives an FIID edge set with all degrees
-in $\{1,3\}$. Local moves on triangles of $\Lambda$, which never increase a degree and destroy a bad point permanently, make every point of degree
-$3$ Y-shaped; each edge changes only finitely often, so the limit is an FIID factor. The blind reconstruction gives a second proof: every finite
-connected set of lattice points of even size carries such an edge set, and the nested tilings of \cite[Proposition~5.2]{BKS}, with one leftover point
-passed from each tile to its parent, split the lattice measurably into such sets. (3): when $|\Delta|$ is odd, the parity of the number of matching
-edges between consecutive layers alternates, which contradicts mixing of the Bernoulli shift; for $D_\infty$ there is an invariant involution to
-match along; the slab criterion is a standard flexibility argument.
-(4): for (a), choose $s,t\in S$ whose images in $\mathrm{Hom}(\Gamma,\Z/2)^*$ are independent. If one of them has finite
-order, that order is even and one matches along it. Otherwise $\mathrm{Cay}(\langle s,t\rangle,\{s^{\pm1},t^{\pm1}\})$ is
-bipartite. Moreover $\langle s,t\rangle$ has four homomorphisms to $\Z/2$, while $\Z\ltimes(\text{odd})$ has two, so
-\cite[Theorem~1.4]{BKS} and the coset lift apply. For nilpotent groups: if $\dim H_1(\Gamma;\mathbb{F}_2)\le1$, the group is
-virtually cyclic; a virtually cyclic nilpotent group whose torsion subgroup has even order surjects onto $(\Z/2)^2$; and the
-odd case is (3). For (b), contract the left cosets of $A$: the coset graph is vertex-transitive, bipartite via $f$ and
-one-ended. Realise it as a graphing on a Borel transversal of the $A$-orbits of the Bernoulli shift; \cite[Corollary~1.2]{BKS}
-gives a measurable perfect matching of it. Each coset minus one point has a perfect matching, because a connected
-vertex-transitive graph of odd order is factor-critical \cite[Theorem~5.5.24]{LP}. For (c), (a) covers $13$ groups, and in
-$p6$ every generating set contains a rotation of even order. $p3$ is (2). In $p3m1$ and $p31m$ a case analysis reduces every
-$S$ to one of: a reflection; (1), via two rotations with different centres; (2), via a rotation and a translation; (b), via a
-rotation and a glide; or two glides with different reflection parts, which span a subgraph that is bipartite via
-orientation, so \cite[Theorem~1.4]{BKS} and the coset lift apply.
-(5): free Borel actions of these groups have Borel asymptotic separation index at most $1$ \cite[Theorems~1.3 and~4.8(a)]{CJMST}, so
-finitely many local modifications can be glued as in \cite{Wei}. For an element $a\in S$ of infinite order, match each coset of $\langle a\rangle$
-in pairs of consecutive points, in one of two phases. Pair up the cosets; a second generator provides one edge between paired cosets below
-a finite set and one above it, which switches the phase between them, and these switches are glued along the separation. For (a) and the
-first two clauses of (b), $a$ is $t$ or the odd element and the second generator is $e_1$, the translation or the even element. For $t^{\pm2}$,
-four phases on the cosets of $\langle t^2\rangle$ are switched by bounded gadgets that pass through the odd cosets. The automorphisms that fix
-$\Z^2$ and send $t$ to $(u,1)$ map $t^2$ to $((I+\rho)u,2)$, which gives the last statements of (b). (c) is \cite[Theorem~1.4]{BKS} for the
-subgroup generated by the odd elements, whose Cayley graph is bipartite, with the coset lift. Our blind reconstruction proved (a)--(d)
-independently, with its own perfect-matching version of Weilacher's gluing lemma and its own switches and gadgets.
-(6): apply the Gallai--Edmonds structure theorem \cite[Theorem~3.2.1]{LP} to a slab without a perfect matching. $\Delta$ acts transitively on
-each level $\pi^{-1}(n)$, so the three Gallai--Edmonds sets are unions of levels. Each odd component of the deficient part lies over a set $J$ of
-levels that is connected in the level graph $\mathrm{Cay}(\Z,\pm\pi(S))$ and has $h_J|J|$ vertices, where $h_J$ is the odd order of a subgroup of
-$\Delta$. An exact double count over the edges of the level graph bounds the number of exceptional levels; a splitting argument excludes long
-runs of levels in the third Gallai--Edmonds set; and a long run of the remaining levels would properly $2$-colour the level graph on a long
-interval, which an even value of $\pi$ on $S$ forbids. (c) is parity, and (d) follows from the same count. (e) combines (b) with (3), with
-\cite[Theorem~1.4]{BKS} when every $\pi(s)$ is odd (then $\mathrm{Cay}(\Gamma,S)$ is bipartite), and with the structure theorem for two-ended
-groups. The Borel version uses Borel marker sets \cite[Proposition~4.2]{KST} with gaps of length at least $\ell^*$, and \cite[Lemma~9.1(ii)]{BKS}
-in the bipartite case; the hostile audit checked the proof of that lemma line by line. The blind reconstruction proved (a)--(e) independently at
-level~2, i.e.\ from the statements of the key lemmas without their proofs, after a level-1 attempt had left one case of (b) open; like the
-constructor, it cites \cite[Lemma~9.1(ii)]{BKS} in the bipartite case.
-(7): as in (5), with one change. Let $a\in S$ with $h(a)=1$ and let $b\in S\setminus\langle a\rangle$ be even,
-$b=(U,0)a^{h(b)}$; then $(v,0)a^j\cdot b=(v+\rho^jU,0)a^{j+h(b)}$. Since $\rho$ has no real eigenvalue, $U$ and $\rho U$
-are linearly independent, and the cosets $(v,0)\langle a\rangle$ are taken in groups of four,
-$v\in c+\{0,U,\rho U,U+\rho U\}$. At positions $j\in k\Z$ two $b$-edges match the four cosets of a group in two pairs, and
-at positions in $1+k\Z$ in the two other pairs. All four holes of such a gadget have the parity of $j$, because $h(b)$ is
-even, so the gadgets at a position $j\in k\Z$ and at $j+1$ have opposite parities, and every window of $k+1+|h(b)|$
-positions contains both. Each gadget switches the phase of all four cosets at once, and the gluing of (5) goes through
-with groups in place of pairs. Pairs of cosets with switch edges, as in (5), do not suffice in general: for the companion
-matrix of $\Phi_{12}$ and $S=\{t^{\pm1},e^{\pm1}\}$, for every $e$, all edges between two cosets of $\langle t\rangle$ lie
-at heights of one parity. An odd element and a translation are handled in the same way, with groups of two or four
-cosets. (b) is (4)(b) with $T=S_{\mathrm{odd}}$: a torsion-free virtually cyclic group is cyclic. (c): if
-$K=\langle T\rangle$ has $h(K)=d\Z$, $d>0$, put $M=K\cap\Z^n$ and let $\sigma$ be the action of $\rho^d$ on $M$; then
-$\dim_{\mathbb{F}_2}H_1(K;\mathbb{F}_2)=1+\mathrm{rank}\,M-\mathrm{rank}_{\mathbb{F}_2}(\sigma-I)$ (if $h(K)=0$, $K$ is free
-abelian of rank $\ge2$). If this is $1$ and $\mathrm{rank}\,M=2$, $\sigma$ has characteristic polynomial $\Phi_3$ or
-$\Phi_6$, and $K$ is a tricosm or hexacosm group because $\Z[\zeta_3]$ has class number $1$. The example for
-$\Phi_3\oplus\Phi_6$ generates: $g=(e_3t^6)t^{-5}=(e_3,1)$ and $g^5t^{-5}=(-\rho^5e_3,0)$ give the second block, then $t$
-and $e_1$. Its three two-element subsets generate a hexacosm group, with relative $t$-exponents $5,6$, and two tricosm groups,
-with relative $t$-exponents $5,8$ and $3,4$; in each of these subgroups the subset is a generating set of the kind
-described in (5)(d), so (8)(c) applies to it.
-Our blind reconstruction proved (a), (b) and the description of the uncovered class in (c) independently, (a) with its own
-toggle, transition and gluing lemmas and blocks of four cosets; the example for $\Phi_3\oplus\Phi_6$ in (c) comes from the hostile audit.
-(8): as in (5), with three changes. First, the phases are switched one step at a time: for a family of rung matchings
-$P_r$, $r\in\Z/q$, with $L_kP_r=P_{r+h(k)}$, it suffices to switch from $P_r$ to $P_{r\pm1}$ inside a bounded
-neighborhood of an arbitrary finite set; consecutive switches are spliced, and the resulting local modifications are
-glued along the Borel partitions of \cite{CJMST} as in (5). Second, the columns may be helical: for $c=(w,2m)$ with
-$3\nmid m$, $c^3=t^{6m}$ is central, so every element of $\Gamma$ acts on the cosets of $\langle c\rangle$ with offsets
-of period $3$. For (a), the switches between adjacent phases pair the columns of one type at displacement
-$\Delta=(I+\rho)A_0-w$, where $(A_0,1)=ac^{-(h(a)-1)/2}$ for an odd $a\in S$, and $\Delta\notin(I+\rho)\Z^2$ when
-$w\notin(I+\rho)\Z^2$. For the first statement of (b), the $4m$ phases of $c$-rungs are switched along the closed route
-$a^L$, $L=2m/\gcd(2m,h(a))$, through the other column types; its displacement can be made non-zero if and only if
-$ac\neq ca$. If every odd element of $S$ commutes with an element $c$ of $t$-exponent $4$, then $c$ is the fourth power
-of an element $(u,1)$, an automorphism that fixes $\Z^2$ maps $t^4$ to $c$, and the displacement comes from an even
-element of $S$, along routes made of that element and odd powers of $t$. Third, the column generator may be odd. In
-the tricosm group an odd $a$ with $a^3$ central gives two phases, switched by a pairing of the $a$-columns by even
-elements of $S$; when $a$ is central, the pairing comes from a perfect matching of a finite connected Cayley graph of
-even order, which exists by Gallai's lemma \cite[Theorem~3.1.13]{LP} (see also \cite[Exercise~3.2.5]{LP}). In the
-hexacosm group an odd $a=(u,q)$ is conjugate to $t^q$ by a translation when $3\nmid q$ or $u\in2\Z^2$, and for a
-non-central $b=(w,6k)\in S$ the $2q$ phases of $t^q$-rungs are switched by the routes $b^L$, from height $0$, and
-$b^{-L}$, from height $3q$, $L=q/\gcd(q,6k)$, with hops of three positions on the other column types; the two
-orientations of a switch use different bridging columns. For (c): if $\langle S_{\mathrm{odd}}\rangle$ has finite index,
-(5)(c) applies. Otherwise $S$ is covered by the first two conditions of (5)(b), or it is a generating set of the kind
-described in (5)(d); such a set satisfies, in the tricosm group, the first condition of (b) or one of the two
-conditions of (b) for the tricosm group, and in the hexacosm group the first condition of (b) or, after conjugation by
-a translation, the condition of (b) for the hexacosm group.
-Two blind reconstructions proved (8) independently: the first, from the statements alone, proved (a) and the first
-sentence of (b); the second, given the statements of the intermediate lemmas, proved the rest of (b) and (c).
+\textbf{Theorem 2.} Let $G$ be a vertex-transitive graph that is one-ended and not bipartite. Then every hyperfinite p.m.p.\ graphing almost all of whose
+components are isomorphic to $G$ has a measurable perfect matching.
 
-\emph{Credit.} (2) is new as far as we can tell: no measurable or FIID perfect matching of a non-bipartite Cayley graph of $p3$ with generators of
-odd order was found in the literature (\cite{BHT} construct FIID Schreier decorations of the kagome lattice and discuss these lattices as open,
-and \cite[Theorem~1]{Wei} assumes that no generator has odd order). (1) was not found in print as stated, but it is a short consequence of the
-one-ended FIID spanning forests of Tim\'ar \cite{Tim19}, Bowen--Gir\~ao--Jard\'on-S\'anchez--Terlov \cite[Corollary~1.3]{BGJT} and
-Conley--Gaboriau--Marks--Tucker-Drob \cite[Corollary~2.13]{CGMT}; for non-amenable $\Gamma$ it is covered by Cs\'oka--Lippner \cite{CL}. In (3) the
-two-ended dichotomy is known in substance (\cite[Lemma~9.1(i) and the proof of Proposition~9.7]{BKS}, whose argument does not use bipartiteness;
-\cite[Proposition~1]{Wei}); the slab criterion is standard, and the example is new. In (4), (a) was not found in print as stated, but it is
-a short consequence of \cite[Theorem~1.4]{BKS}; its abelian case is contained in \cite[Theorem~2]{Wei}, and the nilpotent dichotomy is new as
-stated, from standard ingredients. (b) and (c) are new as far as we can tell (\cite[Corollaries~1--2]{Wei} pass to quotients by finite
-\emph{normal} subgroups, for edge colorings). The flat-manifold homology in (a) is computed from the presentations of \cite[Table~6]{CR}.
-In (5), (a), (b) and (d) are new as far as we can tell: the Cayley graphs in (a) are not bipartite ($e_1$ lies in the kernel of the only
-homomorphism of $\Gamma$ onto $\Z/2$), so \cite[Theorem~1.4]{BKS} does not apply, and \cite[Theorem~2]{Wei} concerns abelian groups; (c) is a
-direct consequence of \cite[Theorem~1.4]{BKS}. The method combines Weilacher's gluing \cite{Wei} with the asymptotic separation index of
-\cite{CJMST}. The question of \cite[Problem~4]{Wei} on edge colorings is not settled by (5).
-(6)(a)--(d) and the FIID statement of (e) are new as far as we can tell for non-abelian $\Gamma$ with $\mathrm{Cay}(\Gamma,S)$ not bipartite. Known before:
-the bipartite case \cite[Theorem~1.4 and Lemma~9.1(ii)]{BKS}; the abelian case, for every generating set \cite[Theorem~2]{Wei}; generating sets
-whose part in $\Delta$ has a Cayley graph of class~$1$ \cite[Corollary~2]{Wei}; and the cases of (3). Grebík and Rozhoň \cite{GR} show that for
-local problems on oriented lines, Borel, measurable and FIID solvability coincide and are decidable instance by instance. So, given the FIID
-statement of (e), its Borel statement also follows from their theorem. They give no criterion in terms of $\Gamma$ and $S$. The example
-$\Z\times A_4$ of (3) is a case of (6)(b).
-In (7), (a) is new as far as we can tell for $n\ge4$ (searches of December 2026: arXiv keyword searches, the works citing
-\cite{BKS}, \cite{Wei} and \cite{CJMST}); for $n=2$ it is (5)(a) and the first two clauses of (5)(b). (b) is the case
-$T=S_{\mathrm{odd}}$ of (4)(b), hence a direct consequence of \cite[Theorem~1.4]{BKS}. The method is that of (5), with groups of four cosets in place of pairs.
-(8)(a), (8)(b) and the Borel statement of (8)(c) were not found in the literature (searches of December 2026: arXiv
-keyword searches and the works citing \cite{CJMST}, together with the searches of the works citing \cite{BKS} and
-\cite{Wei} recorded for (7)). The FIID statement of (8)(c) is new in the same sense for generating sets whose odd elements
-generate a subgroup of infinite index; for the other generating sets it is (5)(c), a direct consequence of
-\cite[Theorem~1.4]{BKS}. For these two one-ended groups, (8)(c) answers Question~1.5 of \cite{BKS}. Gallai's lemma is
-classical \cite[Theorem~3.1.13]{LP}. The question of \cite[Problem~4]{Wei} on edge colorings is not settled by (8).
-
-\noindent\emph{Still open:} Question~1.5 of \cite{BKS} in general, that is, for one-ended amenable groups and generating
-sets not covered by (1), (2), (4), (5), (7), (8), the abelian case \cite{Wei} or the bipartite case \cite{BKS}; the
-smallest uncovered examples include $BS(1,2)$ with generators $\{a^{\pm1},t^{\pm1}\}$ and the examples in (7)(c). For
-the groups of (7) with $n\ge4$, the uncovered generating sets are those to which none of (4)(a), (4)(b), (7)(a) and (8)
-applies, either to $S$ or to the subgroup generated by a subset of $S$; for $n\ge4$ the analogues of the $t^{\pm2}$ and
-exponent-$\pm2$ statements of (5)(b) are also open. In the tricosm and hexacosm groups every Cayley graph has an FIID
-perfect matching, by (8)(c), but Borel-matchability is open for the generating sets whose odd elements generate a
-subgroup of finite index and to which no Borel statement of (5) or (8) applies, for example $\{t^{\pm1},(e_1t)^{\pm1}\}$.
-(Two-ended groups are settled by (6).)
+\textbf{Theorem 3.} Let $\mathcal G$ be a hyperfinite p.m.p.\ graphing whose components are almost surely one-ended. Suppose that there are $c\in(0,1)$, $L\in\N$
+and a Borel function $w\ge c$ on the edges such that in almost every component $w(\partial\{x\})=1$ for every vertex $x$, $w(\partial S)\ge1+c$ for every
+finite set $S$ of odd size $|S|\ge3$, and every vertex lies on a closed walk of odd length at most $L$. Then $\mathcal G$ has a measurable perfect matching.
 \end{quote}
 
-The proofs in this section were generated using Grok Bot using Grok Build.
+\noindent\emph{Answers.} (a) No: the exceptions are exactly the Cayley graphs, for all generating sets, of the groups $\Z\ltimes\Delta$ with $|\Delta|$ odd. (b) Yes. The
+answers are the same if the i.i.d.\ labels are given to the edges, as \cite{LN} allow, because each of the two labelings is a factor of the other. Theorem~1 also
+answers Problem~14.5 of \cite{KM}.
 
-{\raggedright
-Audit record: \texttt{targets/fiid-matchings/AUDIT.md} (constructor B, hostile audit B and blind reconstruction B; constructor C, hostile
-audit C and blind reconstruction C; item (5): constructor D, hostile audit D and blind reconstruction D; item (6): constructor E, hostile
-audit E and blind reconstruction E at levels 1 and 2); item (7): \texttt{targets/fiid-mapping-tori/AUDIT.md} (constructor A, hostile
-audit A and blind reconstruction A); items (5)(d) and (8): \texttt{targets/fiid-o2/AUDIT.md} (constructor A, hostile audit A and blind reconstructions A and B).\par}
+\smallskip\noindent\emph{Free actions and automorphisms.} Let $\Gamma$ be infinite, finitely generated and amenable. Then the Schreier graph of every free p.m.p.\ action of
+$\Gamma$ has a measurable perfect matching, for every $S$, if and only if $\Gamma$ is not of the form $\Z\ltimes\Delta$ with $|\Delta|$ odd (Theorem~2,
+\cite[Corollary~1.2]{BKS} for bipartite graphs, and (B) below for groups with two ends). This is the amenable case of \cite[Question~5.1]{Kun}. Moreover, every amenable
+one-ended vertex-transitive graph $G$ has a perfect matching that is an $\mathrm{Aut}(G)$-equivariant factor of i.i.d.\ labels: the labels define a hyperfinite p.m.p.\
+graphing with components isomorphic to $G$, to which Theorem~2 or, for bipartite $G$, \cite[Corollary~1.2]{BKS} applies.
+
+\smallskip\noindent\emph{How Theorem~1 follows.} If $\Gamma$ is not amenable, use \cite[Theorem~1.1]{CL}. Let $\Gamma$ be amenable; then it has one or two ends. If it has one end,
+use Theorem~2 for the graphing of the Bernoulli shift, or \cite[Theorem~1.4]{BKS} if $\mathrm{Cay}(\Gamma,S)$ is bipartite. If it has two ends, there is a finite normal
+subgroup $\Delta$ such that $\Gamma/\Delta$ is $\Z$ or the infinite dihedral group \cite[Theorem~5.12]{SW}. In the dihedral case some $s\in S$ has finite even order, and one matches
+along the cosets of $\langle s\rangle$, which are single edges or even cycles. If $\Gamma/\Delta\cong\Z$ and $|\Delta|$ is odd, the number of matching edges across
+a cut between consecutive levels changes parity from one level to the next, which contradicts the mixing of the Bernoulli shift. The case
+$\Gamma/\Delta\cong\Z$, $|\Delta|$ even, is treated below.
+
+\smallskip\noindent\emph{Proof of Theorem~2 in brief.} Let $d\ge3$ be the degree of $G$. Either every vertex lies in exactly one $d$-clique and has exactly one edge that leaves
+it, and then these edges form a perfect matching, or $|\partial S|\ge d+1$ for all finite $S$ with $|S|\ge2$ \cite[Lemma~2.6]{CL}. Let $M$ be a matching with unmatched set $U$ and let
+$t=\max(\delta,1-\mathrm{dist}(\cdot,U)/R)$ with a small $\delta$ and a large $R$. The vertex sums of $(1-t)1_M+t/d$ are $1$ on $U$ and differ from $1$ by at most
+$1/R$ elsewhere; alternating weights along odd cycles correct them, with an error $O(1/R)$ on every edge. The resulting function $z$ satisfies
+$z(\partial S)\ge1$ for every finite set $S$ of odd size. This is clear if $|S|=1$ or $|\partial S|\ge2d/\delta$, and it is enough to consider connected $S$. The other connected sets have bounded
+diameter, because $G$ has one end; so $t$ is nearly constant on $\partial S$, and $z(\partial S)$ is at least about $(1-t)|M\cap\partial S|+t(1+\frac1d)$, where
+either $|M\cap\partial S|\ge1$, or $S$ meets $U$ and $t\approx1$. By the matching polytope theorem \cite{Edm}, applied on the finite pieces of a hyperfinite
+partition, $z$ is an average of matchings that are close to $M$ on average and leave only points near the boundaries of the pieces unmatched. So for every
+$\varepsilon>0$ there is $\nu>0$ such that a matching whose unmatched set has measure at most $\nu$ can be changed on a set of measure at most $\varepsilon$ into a matching with
+an arbitrarily small unmatched set. Iterating with $\varepsilon_n=2^{-n}$ and using the Borel--Cantelli lemma gives a measurable perfect matching. For Theorem~3
+the distance is replaced by one that is adapted to the small cuts: every edge lies in only finitely many sets $\partial S$ of bounded size for which $S$ and its complement are
+connected. A second proof, found in the independent check, uses instead of the distance to $U$ the distance to a sparse set of edges that joins the points of $U$ in pairs.
+
+\smallskip\noindent\emph{Two ends, $|\Delta|$ even, in brief.} Call the image of $g$ in $\Z$ its height. If $\mathrm{Cay}(\Gamma,S)$ is not bipartite, a slab of $\ell$ consecutive levels has a perfect
+matching for all large $\ell$. Otherwise, by Tutte's theorem, the removal of a set $A$ from the slab leaves at least $|A|+2$ components of odd size. Each of
+them has at least $d$ boundary edges. So, with a bounded number of exceptions, all edges at $A$ lead to such components and these components have exactly $d$
+boundary edges; then they are single points, unless the $d$-cliques give a perfect matching. If there were no exception in a large ball around a point of
+$A$, this ball would be bipartite, which is impossible. So $A$ avoids a long part of the slab, and this part lies in one component. Every finite set
+has as many ascending as descending boundary edges; counting ascending edges below this part and descending edges above it shows that there are at most
+$|A|+1$ odd components, a contradiction. If the graph is bipartite, the same count with Hall's theorem works for long slabs with equally many points of both
+colours; if the levels are monochromatic, use slabs that contain only half of their first and half of their last level. Cutting at random heights with large gaps gives an FIID
+perfect matching.
+
+\smallskip\noindent\emph{Subexponential growth.} If $G$ has subexponential growth, there is also a different, local proof of Theorem~2: by the Gallai--Edmonds theorem
+\cite[Theorem~3.2.1]{LP}, in a finite piece of $G$ with a maximum matching the possible positions of an unmatched point spread until they come close to the
+boundary of the piece. So two unmatched points can be removed by a change inside a tube of constant width around a path that joins them. One-ended vertex-transitive graphs grow at least
+quadratically, and therefore treating the pairs at distance at most $2^n$ for $n=1,2,\dots$ has summable cost.
+
+\smallskip\noindent\emph{Credit.} Theorems~2 and~3, and Theorem~1 for non-bipartite Cayley graphs of amenable groups, are new as far as we can tell (searches of December
+2026). Known before: Theorem~1 for non-amenable groups \cite{CL}, for bipartite graphs \cite{BKS} and for abelian groups \cite[Theorem~2]{Wei}, and that no Cayley graph of
+$\Z\ltimes\Delta$, $|\Delta|$ odd, has an FIID perfect matching (\cite[Proposition~1]{Wei}, \cite[Theorem~1.4]{BKS}). If $S$ contains an element of finite even order, the
+matching is immediate. The dichotomy for edge cuts is \cite[Lemma~2.6, Corollary~2.7]{CL}; making a matching perfect by successive changes of summable measure is the method of
+\cite{LN,CL}; rounding in the matching polytope of a graphing was used in \cite{BKS} for bipartite graphs. \cite{BKS} is a preprint; its proof in the one-ended regular case,
+which is the case used here, was checked and is reproduced in the project files.
+
+\smallskip\noindent\emph{What remains open.} Nothing in the question as asked. Related questions: Borel perfect matchings, at every point, for the free Borel actions of one-ended
+amenable groups beyond the cases in (B); non-bipartite hyperfinite graphings without the uniform conditions of Theorem~3; bounds for the tail of the
+matching; the non-amenable case of \cite[Question~5.1]{Kun}.
+
+\subsection*{Earlier results of the project}
+The following results were proved before Theorem~1, by other and more explicit methods. Their FIID statements are contained in Theorem~1. The statements on
+Borel perfect matchings are not.
+
+\smallskip\noindent\textbf{(A) FIID matchings.} (1) If $A,B\le\Gamma$ are finite subgroups that generate an infinite group and $S\supseteq(A\cup B)\setminus\{1\}$, a perfect matching of
+$\mathrm{Cay}(\Gamma,S)$ is obtained from an FIID spanning forest of one-ended trees \cite{Tim19,BGJT,CGMT} of the graph of cosets of $A$ and $B$ by a parity rule. This
+covers the kagome lattice and the triangular lattice as a Cayley graph of $\langle a,b,c\mid a^3=b^3=c^3=abc=1\rangle$. (2) If $K=\langle T\rangle$ is infinite, amenable and not virtually
+cyclic, $A\le K$ is a finite subgroup of odd order generated by $T\cap A$, and some homomorphism $f\colon K\to\Z/2$ is $1$ on $T\setminus A$, then
+contracting the cosets of $A$ reduces $\mathrm{Cay}(K,T)$ to a bipartite graphing, to which \cite[Corollary~1.2]{BKS} applies; an example is $\Z/3\wr\Z$ with the
+generators $a^{\pm1},t^{\pm1}$. (3) By (1), (2), \cite[Theorem~1.4]{BKS}, \cite[Theorem~2]{Wei} and local constructions, all Cayley graphs of the $17$ wallpaper groups, of the
+$10$ closed flat $3$-manifold groups, of all infinite groups that surject onto $(\Z/2)^2$, and of all infinite nilpotent groups other than $\Z\ltimes\Delta$ with $|\Delta|$
+odd had been settled before Theorem~1.
+
+\smallskip\noindent\textbf{(B) Borel matchings.} Call $S$ \emph{Borel-matchable} if for every free Borel action of $\Gamma$ the Schreier graph with edges $\{x,s\cdot x\}$, $s\in S$, has a
+Borel perfect matching.
+\begin{itemize}
+\item[(1)] \emph{Two ends.} Let $\Delta$ be a finite normal subgroup of $\Gamma$ with $\Gamma/\Delta\cong\Z$, with quotient map $\pi$, let $S$ be a finite symmetric generating
+set, and let $P$ be the set of $\ell\ge1$ for which the slab $\pi^{-1}([1,\ell])$ of $\mathrm{Cay}(\Gamma,S)$ has a perfect matching.
+If $\langle S\cap\Delta\rangle$ has even order, then $P=\{1,2,3,\dots\}$. If $|\Delta|$ is even and $\pi(s)$ is even for some $s\in S$, then $P$ contains all large integers.
+If $|\Delta|$ is odd, or $\pi(s)$ is odd for every $s\in S$, then $P$ contains no odd number. If $\pi(S)\subseteq\{-1,0,1\}$ and $S\cap\Delta\neq\varnothing$, then for odd $\ell$ the
+slab has a perfect matching if and only if each of its connected components has an even number of vertices.
+Consequently, if a two-ended group is not of the form $\Z\ltimes\Delta$ with $|\Delta|$ odd, then every finite symmetric generating set is Borel-matchable.
+\item[(2)] \emph{The tricosm and hexacosm groups.} Let $\Gamma=\Z^2\rtimes_\rho\Z$ with $(v,n)(w,m)=(v+\rho^nw,n+m)$, where
+$\rho=\bigl(\begin{smallmatrix}0&-1\\1&-1\end{smallmatrix}\bigr)$ (order $3$, tricosm) or $\rho=\bigl(\begin{smallmatrix}1&-1\\1&0\end{smallmatrix}\bigr)$ (order $6$,
+hexacosm). Let $t=(0,1)$, $e_1=((1,0),0)$ and $h(v,n)=n$; call $g$ \emph{odd} or \emph{even} according to the parity of $h(g)$, and call the elements $(v,0)$, $v\ne0$, translations. In both
+groups $S$ is Borel-matchable whenever its odd elements generate a subgroup of infinite index, for instance for $S=\{t^{\pm1},e_1^{\pm1}\}$. In both groups $S$ is also Borel-matchable if it contains one
+of the following: an odd element and a translation; an element $a$ with $h(a)=\pm1$ and an even element outside $\langle a\rangle$; an element of
+$t$-exponent $\pm2$ or $\pm4$; an element $c$ with $h(c)=\pm2m$, $3\nmid m$, and an odd element that does not commute with $c$. In the tricosm group $S$ is Borel-matchable if it contains an odd
+element $a$ with $3\nmid h(a)$ and an even element that does not commute with $a$, or a central odd element $a$ such that $a$ and the even elements of $S$ generate a
+subgroup of finite index. In the hexacosm group $S$ is Borel-matchable if it contains $t^q$ for some odd $q$ and an element of $t$-exponent in $6\Z\setminus\{0\}$ that is not central.
+\item[(3)] \emph{Finite-order mapping tori.} Let $\rho\in\mathrm{GL}_n(\Z)$, $n\ge2$, have finite order at least $2$ and $\det(I-\rho)$ odd, and let $\Gamma=\Z^n\rtimes_\rho\Z$ with the notation of (2).
+Then $S$ is Borel-matchable if it contains an element $a$ with $h(a)=\pm1$ and an even element outside $\langle a\rangle$, or an odd element and a translation. In particular
+$\{t^{\pm1},e^{\pm1}\}$ is a Borel-matchable generating set whenever $e$ is a cyclic vector of $\rho$. Examples are the companion matrices of $\Phi_5$, $\Phi_{10}$, $\Phi_{12}$ ($n=4$) and of $\Phi_7$, $\Phi_9$ ($n=6$).
+\end{itemize}
+\emph{Methods.} (1): the Gallai--Edmonds sets of a slab are unions of levels, and an exact count of edges in the level graph shows that a long slab without a
+perfect matching would make the graph bipartite; in the bipartite case \cite[Lemma~9.1(ii)]{BKS} is used, and the short argument above gives a second proof. (2), (3): free Borel actions of these groups have
+Borel asymptotic separation index at most $1$ \cite[Theorems~1.3 and~4.8(a)]{CJMST}, so finitely many local modifications can be glued as in \cite{Wei}. For an element $a\in S$ of infinite order the
+cosets of $\langle a\rangle$ are matched in pairs of consecutive points, in one of several phases; the other elements of $S$ provide gadgets that switch the phase between
+pairs or groups of four cosets inside a bounded set. \emph{Credit.} The statements on Borel matchings are new as far as we can tell for graphs that are not bipartite and groups that are not abelian; the
+gluing method is that of \cite{Wei} and \cite{CJMST}. For two-ended groups the Borel statement also follows from the FIID one by a theorem of Greb\'ik and Rozho\v{n} \cite{GR}. In
+(2), Borel-matchability is open for the generating sets whose odd elements generate a subgroup of finite index and that are not in the list, for example
+$\{t^{\pm1},(e_1t)^{\pm1}\}$. The question of \cite[Problem~4]{Wei} on edge colorings is not settled here.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+{\raggedright\smallskip\noindent
+Audit records: \texttt{targets/fiid-matching-exponential/AUDIT.md} (Theorems 1--3), \texttt{targets/fiid-matching-subexponential/AUDIT.md} (subexponential growth),
+\texttt{targets/fiid-matchings/AUDIT.md}, \texttt{targets/fiid-mapping-tori/AUDIT.md} and \texttt{targets/fiid-o2/AUDIT.md} (earlier results).\par}
 
 \begin{thebibliography}{99}
 \bibitem{LN} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
 \bibitem{BKS} M.~Bowen, G.~Kun, M.~Sabok, \emph{Perfect matchings in hyperfinite graphings}, arXiv:2106.01988 (2021).
-\bibitem{KM} A.~S.~Kechris, A.~S.~Marks, \emph{Descriptive graph combinatorics}, survey (2016 version cited in \cite{BKS}; updated 2020).
+\bibitem{KM} A.~S.~Kechris, A.~S.~Marks, \emph{Descriptive graph combinatorics}, survey (2016 version cited in \cite{BKS}; version of October 9, 2020).
 \bibitem{Tim} \'A.~Tim\'ar, \emph{Invariant matchings of exponential tail on coin flips in $\Z^d$}, preprint (2009); arXiv:0909.1090.
 \bibitem{Wei} F.~Weilacher, \emph{Borel edge colorings for finite-dimensional groups}, Israel J.\ Math.\ \textbf{263} (2024), 737--780; arXiv:2104.14646.
 \bibitem{BHT} F.~Bencs, A.~Hru\v{s}kov\'a, L.~M.~T\'oth, \emph{Factor-of-iid Schreier decorations of lattices in Euclidean spaces}, Discrete Math.\ \textbf{347} (2024), no.~9, 114056; arXiv:2101.12577.
@@ -354,16 +220,14 @@ audit A and blind reconstruction A); items (5)(d) and (8): \texttt{targets/fiid-
 \bibitem{BGJT} M.~Bowen, A.~Gir\~ao, H.~Jard\'on-S\'anchez, G.~Terlov, \emph{Measurable one-ended spanning trees}, arXiv:2509.15000 (2025).
 \bibitem{Tim19} \'A.~Tim\'ar, \emph{One-ended spanning trees in amenable unimodular graphs}, Electron.\ Commun.\ Probab.\ \textbf{24} (2019), paper no.~72; arXiv:1805.10690.
 \bibitem{CGMT} C.~T.~Conley, D.~Gaboriau, A.~S.~Marks, R.~D.~Tucker-Drob, \emph{One-ended spanning subforests and treeability of groups}, arXiv:2104.07431.
-\bibitem{FG} J.~Fabrykowski, N.~Gupta, \emph{On groups with sub-exponential growth functions}, J.\ Indian Math.\ Soc.\ \textbf{49} (1985), 249--256; II, \textbf{56} (1991), 217--228.
-\bibitem{BP} L.~Bartholdi, F.~Pochon, \emph{On growth and torsion of groups}, Groups Geom.\ Dyn.\ \textbf{3} (2009), 525--539.
-\bibitem{GS} N.~Gupta, S.~Sidki, \emph{On the Burnside problem for periodic groups}, Math.\ Z.\ \textbf{182} (1983), 385--388.
-\bibitem{BKN} L.~Bartholdi, V.~A.~Kaimanovich, V.~V.~Nekrashevych, \emph{On amenability of automata groups}, Duke Math.\ J.\ \textbf{154} (2010), 575--598.
 \bibitem{LP} L.~Lov\'asz, M.~D.~Plummer, \emph{Matching Theory}, Ann.\ Discrete Math.\ \textbf{29}, North-Holland, 1986.
-\bibitem{CR} J.~H.~Conway, J.~P.~Rossetti, \emph{Describing the platycosms}, arXiv:math/0311476 (2003).
 \bibitem{CJMST} C.~T.~Conley, S.~C.~Jackson, A.~S.~Marks, B.~M.~Seward, R.~D.~Tucker-Drob, \emph{Borel asymptotic dimension and hyperfinite
 equivalence relations}, arXiv:2009.06721.
 \bibitem{GR} J.~Greb\'ik, V.~Rozho\v{n}, \emph{Classification of local problems on paths from the perspective of descriptive combinatorics},
 arXiv:2103.14112.
-\bibitem{KST} A.~S.~Kechris, S.~Solecki, S.~Todorcevic, \emph{Borel chromatic numbers}, Adv.\ Math.\ \textbf{141} (1999), 1--44.
+\bibitem{Edm} J.~Edmonds, \emph{Maximum matching and a polyhedron with $0,1$-vertices}, J.\ Res.\ Nat.\ Bur.\ Standards Sect.\ B \textbf{69B} (1965), 125--130.
+\bibitem{Kun} G.~Kun, \emph{The measurable Hall theorem fails for treeings}, arXiv:2106.02013.
+\bibitem{KL} A.~Kastner, C.~Lyons, \emph{Baire measurable matchings in non-amenable graphs}, arXiv:2310.20047.
+\bibitem{SW} P.~Scott, T.~Wall, \emph{Topological methods in group theory}, in: Homological Group Theory, London Math.\ Soc.\ Lecture Note Ser.\ \textbf{36}, Cambridge Univ.\ Press, 1979, 137--203.
 \end{thebibliography}
 \end{document}

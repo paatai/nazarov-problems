@@ -1,8 +1,22 @@
 type 1  Q=1        n=40000  {'pos': 11652, 'zero': 28348, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.481e-10   branches (V,V+,V-): {'www': 28111, 'GGG': 4748, 'wGw': 3270, 'wwG': 3103, 'wGG': 352, 'GGw': 227, 'GwG': 189}
 type 2  Q=1        n=40000  {'pos': 32534, 'zero': 7466, 'open': 0, 'neg': 0}  smallest nonzero D/w = 2.132e-09   branches (V,V+,V-): {'GGG': 26072, 'www': 7466, 'wGG': 4098, 'wGw': 812, 'wwG': 809, 'GGw': 374, 'GwG': 369}
-type 1  Q=5/4      n=40000  {'pos': 11453, 'zero': 28546, 'open': 1, 'neg': 0}  smallest nonzero D/w = 1.720e-10   branches (V,V+,V-): {'www': 28463, 'GGG': 4403, 'wGw': 3208, 'wwG': 3075, 'wGG': 333, 'GwG': 264, 'GGw': 254}
-   open case: ((0, 0, 1, 47/40, 1), (0, 0, 1, 5/4, 1), (0, 0, 1, 11/10, 11/10), 'GGG')
+type 1  Q=5/4      n=40000  {'pos': 11453, 'zero': 28547, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.720e-10   branches (V,V+,V-): {'www': 28463, 'GGG': 4403, 'wGw': 3208, 'wwG': 3075, 'wGG': 333, 'GwG': 264, 'GGw': 254}
 type 2  Q=5/4      n=40000  {'pos': 29940, 'zero': 10060, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.302e-09   branches (V,V+,V-): {'GGG': 23608, 'www': 10060, 'wGG': 3680, 'wGw': 1000, 'wwG': 934, 'GGw': 364, 'GwG': 354}
 type 1  Q=2        n=40000  {'pos': 9780, 'zero': 30220, 'open': 0, 'neg': 0}  smallest nonzero D/w = 4.745e-10   branches (V,V+,V-): {'www': 30165, 'GGG': 3232, 'wwG': 2810, 'wGw': 2786, 'GwG': 404, 'GGw': 310, 'wGG': 293}
 type 2  Q=2        n=40000  {'pos': 25861, 'zero': 14139, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.051e-09   branches (V,V+,V-): {'GGG': 20098, 'www': 14139, 'wGG': 2212, 'wGw': 1369, 'wwG': 1367, 'GGw': 427, 'GwG': 388}
-type 1  Q=7/2      n=40000  {'pos': 8673, 'zero': 31326, 'open': 1, 'neg': 0}  smallest nonzero D/w = 2.412e-10   branches (V,V+,V-): {'www': 31296, 'wGw': 2653, 'GGG': 2600, 'wwG': 2539, 'GwG': 386, 'GGw': 359, 'wGG': 167}
+type 1  Q=7/2      n=40000  {'pos': 8673, 'zero': 31327, 'open': 0, 'neg': 0}  smallest nonzero D/w = 2.412e-10   branches (V,V+,V-): {'www': 31296, 'wGw': 2653, 'GGG': 2600, 'wwG': 2539, 'GwG': 386, 'GGw': 359, 'wGG': 167}
+type 2  Q=7/2      n=40000  {'pos': 22288, 'zero': 17712, 'open': 0, 'neg': 0}  smallest nonzero D/w = 9.338e-10   branches (V,V+,V-): {'www': 17712, 'GGG': 16552, 'wwG': 1623, 'wGw': 1579, 'wGG': 1403, 'GGw': 566, 'GwG': 565}
+type 1  Q=10       n=40000  {'pos': 7385, 'zero': 32615, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.629e-10   branches (V,V+,V-): {'www': 32575, 'GGG': 2182, 'wwG': 2105, 'wGw': 1975, 'GwG': 602, 'GGw': 499, 'wGG': 62}
+type 2  Q=10       n=40000  {'pos': 17627, 'zero': 22373, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.008e-09   branches (V,V+,V-): {'www': 22373, 'GGG': 11981, 'wwG': 1710, 'wGw': 1664, 'GGw': 943, 'GwG': 867, 'wGG': 462}
+type 1  Q=100      n=40000  {'pos': 6825, 'zero': 33175, 'open': 0, 'neg': 0}  smallest nonzero D/w = 3.393e-10   branches (V,V+,V-): {'www': 33136, 'GGG': 1874, 'wwG': 1847, 'wGw': 1759, 'GwG': 761, 'GGw': 602, 'wGG': 21}
+type 2  Q=100      n=40000  {'pos': 14486, 'zero': 25514, 'open': 0, 'neg': 0}  smallest nonzero D/w = 2.068e-09   branches (V,V+,V-): {'www': 25514, 'GGG': 7168, 'GwG': 1952, 'GGw': 1930, 'wwG': 1733, 'wGw': 1673, 'wGG': 30}
+type 1  Q=10000    n=40000  {'pos': 6931, 'zero': 33069, 'open': 0, 'neg': 0}  smallest nonzero D/w = 5.125e-11   branches (V,V+,V-): {'www': 33026, 'wwG': 1879, 'GGG': 1760, 'wGw': 1703, 'GwG': 979, 'GGw': 637, 'wGG': 16}
+type 2  Q=10000    n=40000  {'pos': 13526, 'zero': 26474, 'open': 0, 'neg': 0}  smallest nonzero D/w = 4.993e-09   branches (V,V+,V-): {'www': 26474, 'GwG': 3926, 'GGw': 3891, 'GGG': 2402, 'wwG': 1664, 'wGw': 1641, 'wGG': 2}
+type 1  Q=1000000  n=40000  {'pos': 7517, 'zero': 32483, 'open': 0, 'neg': 0}  smallest nonzero D/w = 1.282e-13   branches (V,V+,V-): {'www': 32440, 'GGG': 2158, 'wGw': 1838, 'wwG': 1795, 'GwG': 1021, 'GGw': 687, 'wGG': 61}
+type 2  Q=1000000  n=40000  {'pos': 14188, 'zero': 25812, 'open': 0, 'neg': 0}  smallest nonzero D/w = 2.970e-09   branches (V,V+,V-): {'www': 25812, 'GGw': 4549, 'GwG': 4509, 'wwG': 1840, 'wGw': 1744, 'GGG': 1546}
+violations or undecided cases: 0
+mutations (a correct test must find violations):
+   entropy constant 18 (K changed accordingly), extra factor of K: None -> 2908 violations
+   entropy constant 10 (K changed accordingly), extra factor of K: None -> 9378 violations
+   entropy constant 42 (K changed accordingly), extra factor of K: 1/10 -> 4793 violations
+ALL CHECKS PASSED

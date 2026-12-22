@@ -1,0 +1,4 @@
+Curated by Paata Ivanisvili
+cert_m3.txt: m=3, triangle of side 9: 27 straight polyiamonds, every cell covered exactly once
+cert_m5.txt: m=5, triangle of side 180: 6480 straight polyiamonds, every cell covered exactly once
+cert_m7.txt: m=7, triangle of side 1071: 163863 straight polyiamonds, every cell covered exactly once

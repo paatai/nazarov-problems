@@ -4,14 +4,14 @@ Curated by Paata Ivanisvili
 
 Problem N049: Hofmann's local Tb problem without buffering (Hytönen–Nazarov, Adv. Math. 372 (2020), 107306; "HN" below, numbers of arXiv version 2).
 
-## Verdict (21 December 2026, 23:43 PT): VERIFIED — partial
+## Verdict (22 December 2026, 00:03 PT): VERIFIED — partial
 Solved for `d = 1` and `d = 2` (all `p, q ∈ (1,∞)`); for `d >= 3` in the range `1/p + 1/q <= d/(d-1)`. In these cases unbuffered accretive systems for `T` and `T*` imply that `T` is bounded on `L^2(R^d)`.
 
 | Statement | Hostile audit A | Blind reconstruction A |
 |---|---|---|
 | Theorem for `K` bounded qualitatively (`constructor_A2.md`, Theorem 1; contains Proposition B of `constructor_A.md`) | VALID, given HN Theorem 2.13 | VALID, own complete proof, given HN Theorem 2.10; the range `d/(d-1)` was found independently |
 | The same for truncations `T_δ`, uniformly in `δ` | VALID, given HN Theorem 2.13 | not covered (his statement has a bounded kernel) |
-| Proposition 4 (for `d >= 3`, `1/p + 1/q > d/(d-1)` no cut-off satisfies the estimate of Lemma 3) | VALID; a limit of the method, not a counterexample | no verdict yet |
+| Proposition 4 (for `d >= 3`, `1/p + 1/q > d/(d-1)` no cut-off satisfies the estimate of Lemma 3) | VALID; a limit of the method, not a counterexample | no explicit verdict (version 2 of the file does not mention it) |
 | Lemma 3, Proposition 2 (Cotlar inequality without buffer) | VALID | not used in his proof |
 | Proposition B'' (first version of `constructor_A.md`: `T` bounded a priori, unbounded kernel) | INVALID as proved | – (withdrawn by the constructor, not recorded) |
 
@@ -25,7 +25,7 @@ Proposition 4 is therefore **not** on the sheet. The second reader was asked for
 | `constructor_A2.md` | 007022e6a748b0c914a58fe91845d3ba | audited version 44f37eac111d98bb48ba23791712e2b5; then only the section "Errata after the audit" was added |
 | `audit_hostile_A.md` | 03d97d99536834e0e3c827c2f67aed86 | finished 21 December 2026, 23:17 PT; code in `code_audit_A/` |
 | `blind_statements_A.md` | 50b44ad6daad877acf38352183a87c35 | level 1: statement for `1/p + 1/q <= 1 + 1/d`, and the question whether this condition can be weakened |
-| `blind_reconstruction_A.md` | c756378ddd94ab85de0d2bee1c990e35 | version of 21 December 2026, 21:58 PT |
+| `blind_reconstruction_A.md` | a16bb52de756f337530b37fe40411faf | version 2 (file of 21 December 2026, 23:57 PT); version 1 (21:58 PT) had md5 c756378ddd94ab85de0d2bee1c990e35. Sections 1–3 are the same in both |
 
 `code_A/` and `code_audit_A/` are evidence only; no statement depends on them.
 
@@ -54,7 +54,15 @@ Proposition 4 is therefore **not** on the sheet. The second reader was asked for
 - The qualitative boundedness of the kernel cannot simply be dropped from the proofs: for `1/p + 1/q > 1` the duality `∫ β Tf = ∫ f T*β` can fail (examples in `audit_hostile_A.md`, Section 3, and in `constructor_A.md`, Section 4). Hofmann's formulation also assumes a bounded kernel.
 
 ## Open
-`d >= 3` and `1/p + 1/q > d/(d-1)`.
+`d >= 3` and `1/p + 1/q > d/(d-1)`. The verified results say nothing about this range.
+
+## New claim, NOT recorded: claimed, audit pending
+Version 2 of `blind_reconstruction_A.md` (22 December 2026; file written 21 December, 23:57 PT) contains a new Theorem 3: *for `d >= 3`, `p, q ∈ (1,2)` and `1/p + 1/q > d/(d-1)` the theorem without buffer is false.* There are kernels in `C_c^∞` with uniform Calderón–Zygmund constants and uniform unbuffered systems, but with arbitrarily large norms. If this is right, then
+- for `d = 3` the problem is settled: the answer is yes if and only if `1/p + 1/q <= 3/2` (beyond this line both exponents are smaller than 2);
+- for `d >= 4` only the case `max(p,q) >= 2`, `1/p + 1/q > d/(d-1)` stays open;
+- the paragraph "Limit of the method" (Proposition 4) loses its interest for `p, q < 2`.
+
+State of the checks: one reading by the author of the hostile audit (Sections 4.1–4.5, line by line; 22 December 2026, 00:03 PT): no gap found. This is **one** check. A formal hostile audit and a second independent check are needed before anything of it goes on the sheet. Sections 1–3 of the file, on which the record rests, are the same in both versions.
 
 ## Recorded
 Sheet N049 (`problem.tex`, `problem.pdf`), status partial; one line in `catalog/openness/B_riesz.md` (P085-Q1).

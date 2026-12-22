@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A — target `skeleton-topology-2` (problem N068)
 
-Fifth version, Monday 21 December 2026, 23:50 PT. Final except for §6.5 (Monte Carlo) and the verified instance with one zero in §6.3.
+FINAL version, Tuesday 22 December 2026, 00:01 PT.
 Object: `constructor_A.md`, md5 2edb8324ee63c6ec35be81d88c0f107d, and `constructor_A2.md`, md5 4e0a785bd746db824cff2a4cd15385fc. No `blind_reconstruction_*` and no `code_blind_*` was read. Code of this audit: `code_audit_A/` (own programs, nothing taken from the earlier Monte Carlo study).
 
 ## 1. Verdicts
@@ -20,7 +20,7 @@ Object: `constructor_A.md`, md5 2edb8324ee63c6ec35be81d88c0f107d, and `construct
 
 There is no gap in a proof. The errors are one false side remark (F3), one formula in the proposed sheet text (F4), and wording. Theorems 3 and 4, which had no other check so far, were re-derived line by line and also confirmed on explicit examples by independent programs (§6).
 
-Additions of this audit, all of them **not yet checked by anybody else**: a sum-of-squares form of Theorem 1 (§5.1); a necessary condition on the zeros in a bulb (§5.3); bulbs with exactly 1, 2 and 4 zeros (§6.3); and **the answer in the unmarked reading: there is no restriction at all** (§7).
+Additions of this audit, all of them **not yet checked by anybody else**: a sum-of-squares form of Theorem 1 (§5.1); a necessary condition on the zeros in a bulb (§5.3); bulbs with exactly 1, 2 and 4 zeros, so that Theorem 2(a) is sharp (§6.3); and **the answer in the unmarked reading: there is no restriction at all** (§7).
 
 ## 2. Required fixes (all minor, fully specified)
 
@@ -34,7 +34,7 @@ Additions of this audit, all of them **not yet checked by anybody else**: a sum-
 
 **F5 (Lemma 5, one word).** h_f must be zero-free on D(a,3δ), not only on D̄(a,2δ), because D(a_f,2δ) is not contained in D̄(a,2δ). True for the δ chosen there.
 
-**F6 (the "natural conjecture").** "Natural conjecture: exactly those without a vertex of degree one" (§10) is a guess; on the sheet it should appear, if at all, as a question. What supports it: bulbs with exactly one, two, three and four zeros exist (§6.3), so configurations such as Figure 1(c) of the earlier paper are not excluded by the obvious second candidate for a restriction. (My interim message of 23:20 PT said that no bulb with exactly one zero had been found; the search was too coarse, and that remark is withdrawn.)
+**F6 (the "natural conjecture").** "Natural conjecture: exactly those without a vertex of degree one" (§10) is a guess; on the sheet it should appear as a question. The obvious candidate for a second restriction, a larger lower bound for the number of zeros in a bulb, is ruled out: exactly one zero is possible (§6.3). (My interim message of 23:20 PT said that a search had found no bulb with exactly one zero; that search was too coarse, and the remark is withdrawn.)
 
 **F7 (attributions, wording).** (A2) is not only absent as a theorem from [NSV]: §12.3 there asserts it in passing ("since almost surely each saddle point is connected with two sinks") without proof. In §11 of the report, "the leading term of the mean first passage time has no interior critical point" should read "the leading non-constant term" (the leading term is the constant log(1/ε)). Add to the literature list the items marked * in §9.
 
@@ -117,8 +117,8 @@ entire function approximates every entire function uniformly on compact sets wit
 
 \emph{Credit.} The configuration for degree two is that of the double edge in \cite{Iva1}, two saddles with a maximum between them.
 
-\emph{Still open:} a complete description of the configurations that occur; for instance, how many zeros the bulb of a loop saddle must
-contain (at least one by the theorem).
+\emph{Still open:} a complete description of the configurations that occur; in particular, whether every admissible
+configuration without a vertex of degree one occurs.
 ```
 In the itemised list, (iv) becomes unconditional (the hot-spot property holds for every pair in the class), and the paragraph "Still open" and the sentence on Conjecture 1.10 must be deleted or replaced by the text above.
 
@@ -173,14 +173,32 @@ See 5.1. Largest |T|/2S for sequences of length d: 0.530, 0.885, 0.9913, 0.99965
 - *The report's polynomial.* For r = 0.975, ρ = 0.985 and n = 500, 1000, …, 8000 the circle is invariant to 10^{−12}, q > 0 on (0,π), ∂_r²u(−1) > 0, and q'(π)/n → −c(r) = −2.222 (−2.2404 at n = 8000), as predicted. n = 200 is too small for these parameters; n = 300 works with ρ = 0.98.
 - *Verified instance.* For the 300 explicit zeros in `beta300.txt` the two inequalities q > 0 on (0,π) and −q'(π) = 868.85 > 2n+1 = 601 are verified with Lipschitz bounds and an a-priori rounding error bound (529 steps). Since the invariance of the circle is an exact identity for every symmetric set {β_j}, this proves Theorem 3(b) for n = 300 without the asymptotic argument.
 - *Tracing without using the invariance:* both descending separatrices of the saddle end at the zero 1 and enclose exactly the 300 zeros β_j. In extended precision the loop survives when all 601 zeros are moved by up to 10^{−11} and the polynomial is multiplied by a random exponential of that size (Lemma 5).
-- **Few zeros (addition).** The construction is not tied to a disc. Let Φ(ζ) = Σ_{j≤d}φ_jζ^j have real coefficients and be univalent on 𝔻̄, S = Σjφ_j² = n+½, let {β_1,…,β_n} ⊂ 𝔻 be symmetric, T_m = Σ_b(2b+m)φ_{b+m}φ_b, G_0(ζ) = (ζ−1)∏_j(ζ−β_j)(1−β̄_jζ)·exp(Σ_{m≥1}T_mζ^m/m) and g = G_0∘Φ^{−1}. On |ζ| = 1, Re(ζG_0'/G_0) = n+½+Re ΣT_mζ^m = Re(ζΦ'Φ̄), so U_g has zero normal derivative on ∂Φ(𝔻) (Φ(ζ) = Rζ is the report's case). If q := ∂_θ(U_g∘Φ)(e^{iθ}) > 0 on (0,π) and −q'(π) > 2Φ'(−1)², then Φ(−1) is a loop saddle at Φ(1) with bulb Φ(𝔻), which contains exactly n zeros. g is holomorphic near the closed bulb; by Runge's theorem and the (local) proof of Lemma 5 the same holds for entire functions, hence with positive probability for the GEF. With x = cos θ, q/sin θ is a rational function of x. For explicit rational data the conditions are verified in exact arithmetic (Sturm sequence; univalence by a grid with a Lipschitz bound) for **n = 2** (`bulb2.json`) and n = 4 (`bulb4.json`); n = 3 was found numerically. **So a bulb can contain exactly two zeros.** (These loops are extremely unstable: for n = 2 a deviation from the boundary is amplified by about e^{2000} along it. Positive probability, but hopeless in a simulation.)
-- **Exactly one zero (addition).** For symmetric bulbs this is impossible (5.3). In general it is possible, but only for complicated bulbs: a semidefinite relaxation (`one_zero_sdp.py`; |Φ'|² replaced by sums of squares, optimum attained at rank one) gives max ∂_r²U(s) = −0.117, −0.045 for conformal maps of degree 10, 14, and the maximum becomes positive at degree 28. For example, for degree 34 and angle 0.6·2π at a there is a univalent Φ with ∂_r²U(s) = 0.0045 > 0 and all sign conditions satisfied (numerics; a verified instance with angle π is in preparation).
+- **Few zeros (addition).** The construction is not tied to a disc. Let Φ(ζ) = Σ_{j≤d}φ_jζ^j be univalent on 𝔻̄, S = Σj|φ_j|² = n+½, β_1,…,β_n ∈ 𝔻, T_m = Σ_b(2b+m)φ_{b+m}φ̄_b, G_0(ζ) = (ζ−1)∏_j(ζ−β_j)(1−β̄_jζ)·exp(Σ_{m≥1}T_mζ^m/m) and g = G_0∘Φ^{−1}. On |ζ| = 1, Re(ζG_0'/G_0) = n+½+Re ΣT_mζ^m = Re(ζΦ'Φ̄), so U_g has zero normal derivative on ∂Φ(𝔻) (Φ(ζ) = Rζ is the report's case). Suppose that q := ∂_θ(U_g∘Φ)(e^{iθ}) has exactly one zero σ in (0,2π), is positive before it and negative after it, and −q'(σ) > 2|Φ'(e^{iσ})|². Then Φ(e^{iσ}) is a loop saddle at the simple zero Φ(1) with bulb Φ(𝔻), which contains exactly n zeros. g is holomorphic near the closed bulb; by Runge's theorem and the (local) proof of Lemma 5 the same holds for entire functions, hence with positive probability for the GEF. In t = cot(θ/2), q is a rational function with coefficients that are rational in the data. For explicit rational data the conditions are verified in exact arithmetic (number of real zeros by Sturm sequences or isolation of roots, the inequality at σ in ball arithmetic; univalence by a grid with a Lipschitz bound):
+  - **n = 1** (`one_zero_check.py`, `bulb1.txt`; degree 42, complex coefficients; ∂_r²U(s) = 0.00207 > 0);
+  - n = 2 (`small_bulb.py`, `bulb2.json`; degree 14, real coefficients) and n = 4 (`bulb4.json`; degree 10). n = 3 was found numerically.
+
+  **So Theorem 2(a) is sharp: a bulb can contain exactly one zero.** In the example with n = 1 the bulb contains one maximum and one saddle, so inside the bulb the skeleton is a loop around one basin, attached to the isthmus: the inner part of Figure 1(c) of the earlier paper. For symmetric bulbs one zero is impossible (5.3); this is why low-degree and symmetric searches fail (a semidefinite relaxation, `one_zero_sdp.py`, gives a negative global maximum of ∂_r²U(s) for degrees 10 and 14). All these loops are extremely unstable (for n = 2 a deviation from the boundary is amplified by about e^{2000} along it): positive probability, but hopeless in a simulation.
 
 ### 6.4. Degree two (`models.c`)
 g_δ for δ = 0.003, …, 0.03: 0 is a maximum of degree exactly two, with saddles ±iy_δ (for example y_δ = 0.27319 for δ = 0.02) whose separatrices end at ±√2; for δ ≥ 0.04 the degree is 6. For f = g_{0.02}+η·(GEF sample), 40 samples each: degree two in 40, 40, 40, 37 cases for η = 10^{−5}, 10^{−4}, 10^{−3}, 3·10^{−3} (in the other three cases the maximum has disappeared). No maximum of degree one in any run.
 
 ### 6.5. Monte Carlo for the GEF (`sim.c`)
-(running; first 600 samples: 180 159 saddles, no loop saddle; 21 932 maxima, none of degree ≤ 2)
+Own code: local Taylor expansions of f, all critical points and zeros found by subdivision and checked by winding numbers in every unit cell, separatrices by an embedded Runge–Kutta 5(4) scheme. 1000 samples, saddles in |z| < 15, maxima in |z| < 10.5:
+
+| | this run | theory / earlier study |
+|---|---|---|
+| saddles per zero | 1.3344 | 4/3 |
+| saddles (loop saddles) | 300 209 (**0**) | earlier study: 0 of 2 506 802 |
+| zero-free bulbs | **0** | 0 (Theorem 2) |
+| maxima in the window | 36 669 | |
+| maxima of degree 0, 1 | **0, 0** | 0, 0 (Theorem 2) |
+| maxima of degree 2 | 0 | positive density (Theorem 4); earlier study: about 10^{−6} per saddle |
+| maxima of degree 3, 4, 5, 6, 7, 8 | 1456, 2869, 4129, 4881, 4947, 4454 | |
+| mean degree; mean number of saddles per basin | 8.005; 2.6665 | 8; 8/3 |
+| loops of K among the edges | 1.95 % | earlier study: 1.95 % |
+| double edges | 0 | earlier study: 2 of 2 506 802 |
+
+One descending separatrix of 600 418 was not resolved; no unit cell failed the winding number test. So the run agrees with Theorem 2; isthmuses (Theorem 3) and vertices of degree two (Theorem 4) are too rare to be seen, as expected from §6.3. In 250 further samples 523 loops of K were examined (`pendant.c`): 507 enclose one zero, 16 enclose two, none has a vertex inside.
 
 ## 7. Supplement: in the unmarked reading there is no restriction
 
@@ -252,7 +270,7 @@ So {m_v}∪{s_e' and its ascending branches} is a plane graph Γ_η in a compact
 | 160, 162 | Theorem 1.8(a), (c) | **empty**: no zero-free bulb exists |
 | 161 | Theorem 1.8(b) "If every pair in the class 𝒟 … has the hot-spot property" | hypothesis always true: state it without the hypothesis |
 | 166 | "it asks that no such V has a critical point in D" | now a theorem |
-| 206 | caption (c): "it occurs only if K has an isthmus" | true; K has isthmuses with positive probability; whether this configuration (a bulb with exactly one zero) occurs is open |
+| 206 | caption (c): "it occurs only if K has an isthmus" | true; K has isthmuses with positive probability; whether this whole configuration occurs is not known, but its inner part (a loop attached to an isthmus, a bulb with exactly one zero) does (§6.3) |
 | 217 | "All configurations that we can realise have no cut edges, and this suggests the following." | outdated; delete |
 | 220 | Conjecture 1.10: "… and almost surely K has no isthmus" | **false** (Theorem 3); only the first half remains a conjecture |
 | 223 | "If Conjecture 1.10 holds, then the absence of cut edges is the only non-trivial almost sure restriction" | void: hypothesis false; a different restriction exists |
@@ -275,4 +293,4 @@ Unchanged: Theorems 1.4–1.6, 1.11, Proposition 1.9, Corollary 1.12, Sections 2
 
 ## 11. Files
 
-`code_audit_A/`: `formula_check.py`, `domains_fd.py` (Theorem 1); `isthmus_poly.py`, `cert_isthmus.c`, `beta300.txt`, `isthmus_trace.c`, `isthmus_trace_ld.c`, `small_bulb.py`, `bulb4.json` (Theorem 3); `models.c` (Theorem 4 and the example of `constructor_A2.md`); `sim.c` (Monte Carlo), `pendant.c`; `ridge_demo.c` (§7). The outputs are in the `.out` files.
+`code_audit_A/` (each program has its `.out` file): `formula_check.py`, `domains_fd.py` (Theorem 1); `isthmus_poly.py`, `cert_isthmus.c` with `beta300.txt`, `isthmus_trace.c`, `isthmus_trace_ld.c` (Theorem 3); `one_zero_check.py` with `bulb1.txt`, `small_bulb.py` with `bulb2.json`, `bulb4.json`, `one_zero_sdp.py`, `one_zero_refine.py` (bulbs with few zeros); `models.c` (Theorem 4 and the second example of `constructor_A2.md`); `sim.c`, `pendant.c` (Monte Carlo); `ridge_demo.c` (§7).

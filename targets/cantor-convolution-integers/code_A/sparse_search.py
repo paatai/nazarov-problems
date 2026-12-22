@@ -52,8 +52,8 @@ for K in range(1, KMAX + 1):
                 if v > best[0]:
                     best = (v, n)
     flag = "exact max over [3^K/2,3^K*3/2]" if best[0] > thr else "below threshold"
-    print("K=%2d  n~3^K  max F3F4 = %.3e at n=%d  (bal.ternary nz=%d)  %s  (%.0fs)" %
-          (K, best[0], best[1], sum(1 for _ in range(1)), flag, time.time() - t0), flush=True)
+    print("K=%2d  n~3^K  max F3F4 = %.3e at n=%d  %s  (%.0fs)" %
+          (K, best[0], best[1], flag, time.time() - t0), flush=True)
     best_overall.append((best[0], best[1], K))
 best_overall.sort(reverse=True)
 print("top 10:", [(f"{v:.2e}", n, K) for v, n, K in best_overall[:10]])

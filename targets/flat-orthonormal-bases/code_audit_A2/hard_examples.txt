@@ -82,3 +82,32 @@ time 626 s
 5 clusters of 8 at distance 5 n J=[0,12] N= 40 groups= 1 sizes=[40] | sum diam/(N/eps)=4.00 (<=10) |R-E| a/(pi N)=0.81 (<=1) | A1=1.001 A2=1.001 err=1e-265
 5 clusters of 8 at distance 6 n J=[0,1]  N= 40 groups= 5 sizes=[8, 8, 8, 8, 8] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=0.957 A2=0.965 err=0e+00
 5 clusters of 8 at distance 6 n J=[0,12] N= 40 groups= 5 sizes=[8, 8, 8, 8, 8] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=1.001 A2=1.001 err=1e-270
+5 clusters of 8 at distance 8 n J=[0,1]  N= 40 groups= 5 sizes=[8, 8, 8, 8, 8] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.69 (<=1) | A1=0.958 A2=0.963 err=0e+00
+5 clusters of 8 at distance 8 n J=[0,12] N= 40 groups= 5 sizes=[8, 8, 8, 8, 8] | sum diam/(N/eps)=0.00 (<=10) |R-E| a/(pi N)=0.69 (<=1) | A1=1.001 A2=1.001 err=7e-266
+time 428 s
+random N=12 mean gap 3 J=[0,1]           N= 12 groups= 1 sizes=[12] | sum diam/(N/eps)=2.26 (<=10) |R-E| a/(pi N)=0.68 (<=1) | A1=0.998 A2=0.998 err=3e-179
+random N=12 mean gap 3 J=[0,12]          N= 12 groups= 1 sizes=[12] | sum diam/(N/eps)=2.26 (<=10) |R-E| a/(pi N)=0.68 (<=1) | A1=1.000 A2=1.000 err=2e-193
+random N=12 mean gap 6 J=[0,1]           N= 12 groups= 4 sizes=[7, 1, 1, 3] | sum diam/(N/eps)=2.74 (<=10) |R-E| a/(pi N)=0.77 (<=1) | A1=0.788 A2=0.791 err=3e-201
+random N=12 mean gap 6 J=[0,12]          N= 12 groups= 4 sizes=[7, 1, 1, 3] | sum diam/(N/eps)=2.74 (<=10) |R-E| a/(pi N)=0.77 (<=1) | A1=0.991 A2=0.991 err=4e-200
+random N=12 mean gap 12 J=[0,1]          N= 12 groups= 5 sizes=[5, 2, 2, 2, 1] | sum diam/(N/eps)=2.14 (<=10) |R-E| a/(pi N)=0.73 (<=1) | A1=0.790 A2=0.791 err=2e-201
+random N=12 mean gap 12 J=[0,12]         N= 12 groups= 5 sizes=[5, 2, 2, 2, 1] | sum diam/(N/eps)=2.14 (<=10) |R-E| a/(pi N)=0.73 (<=1) | A1=0.978 A2=0.978 err=3e-200
+random N=24 mean gap 3 J=[0,1]           N= 24 groups= 1 sizes=[24] | sum diam/(N/eps)=2.87 (<=10) |R-E| a/(pi N)=0.70 (<=1) | A1=0.991 A2=0.991 err=2e-271
+random N=24 mean gap 3 J=[0,12]          N= 24 groups= 1 sizes=[24] | sum diam/(N/eps)=2.87 (<=10) |R-E| a/(pi N)=0.70 (<=1) | A1=1.000 A2=1.000 err=4e-285
+random N=24 mean gap 6 J=[0,1]           N= 24 groups= 4 sizes=[13, 3, 1, 7] | sum diam/(N/eps)=3.20 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=0.991 A2=0.991 err=2e-278
+random N=24 mean gap 6 J=[0,12]          N= 24 groups= 4 sizes=[13, 3, 1, 7] | sum diam/(N/eps)=3.20 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=0.999 A2=0.999 err=1e-285
+random N=24 mean gap 12 J=[0,1]          N= 24 groups=14 sizes=[1, 2, 1, 1, 2, ...] | sum diam/(N/eps)=1.50 (<=10) |R-E| a/(pi N)=0.71 (<=1) | A1=0.711 A2=0.711 err=7e-287
+random N=24 mean gap 12 J=[0,12]         N= 24 groups=14 sizes=[1, 2, 1, 1, 2, ...] | sum diam/(N/eps)=1.50 (<=10) |R-E| a/(pi N)=0.71 (<=1) | A1=0.978 A2=0.978 err=4e-287
+random N=40 mean gap 3 J=[0,1]           N= 40 groups= 1 sizes=[40] | sum diam/(N/eps)=2.87 (<=10) |R-E| a/(pi N)=0.69 (<=1) | A1=1.000 A2=1.000 err=0e+00
+random N=40 mean gap 3 J=[0,12]          N= 40 groups= 1 sizes=[40] | sum diam/(N/eps)=2.87 (<=10) |R-E| a/(pi N)=0.69 (<=1) | A1=1.001 A2=1.001 err=0e+00
+random N=40 mean gap 6 J=[0,1]           N= 40 groups= 3 sizes=[8, 6, 26] | sum diam/(N/eps)=4.73 (<=10) |R-E| a/(pi N)=0.90 (<=1) | A1=0.945 A2=0.945 err=0e+00
+random N=40 mean gap 6 J=[0,12]          N= 40 groups= 3 sizes=[8, 6, 26] | sum diam/(N/eps)=4.73 (<=10) |R-E| a/(pi N)=0.90 (<=1) | A1=0.999 A2=0.999 err=0e+00
+random N=40 mean gap 12 J=[0,1]          N= 40 groups=18 sizes=[1, 1, 2, 1, 2, ...] | sum diam/(N/eps)=1.99 (<=10) |R-E| a/(pi N)=0.72 (<=1) | A1=0.868 A2=0.869 err=0e+00
+random N=40 mean gap 12 J=[0,12]         N= 40 groups=18 sizes=[1, 1, 2, 1, 2, ...] | sum diam/(N/eps)=1.99 (<=10) |R-E| a/(pi N)=0.72 (<=1) | A1=0.990 A2=0.990 err=0e+00
+time 571 s
+tiny and huge gaps J=[0,1]               N= 13 groups= 5 sizes=[7, 3, 1, 1, 1] | sum diam/(N/eps)=0.69 (<=10) |R-E| a/(pi N)=0.67 (<=1) | A1=0.898 A2=0.898 err=1e-21
+tiny and huge gaps J=[0,12]              N= 13 groups= 5 sizes=[7, 3, 1, 1, 1] | sum diam/(N/eps)=0.69 (<=10) |R-E| a/(pi N)=0.67 (<=1) | A1=1.000 A2=1.000 err=4e-53
+cluster 12 next to single points J=[0,1] N= 20 groups= 2 sizes=[19, 1] | sum diam/(N/eps)=3.55 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=0.996 A2=0.996 err=2e-237
+cluster 12 next to single points J=[0,12] N= 20 groups= 2 sizes=[19, 1] | sum diam/(N/eps)=3.55 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=1.001 A2=1.001 err=8e-169
+cluster 20 next to single points J=[0,1] N= 30 groups= 1 sizes=[30] | sum diam/(N/eps)=3.62 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=1.000 A2=1.000 err=3e-276
+cluster 20 next to single points J=[0,12] N= 30 groups= 1 sizes=[30] | sum diam/(N/eps)=3.62 (<=10) |R-E| a/(pi N)=0.79 (<=1) | A1=1.001 A2=1.001 err=3e-144
+time 51 s

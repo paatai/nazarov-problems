@@ -104,26 +104,29 @@ def logQ(w, N, tk, tau, n, epsk, al, Gam, kb):
     return LF + LL - np.log(abs(T(w))), LS
 
 
-if __name__ == '__main__':
-    kb = 9
-    print('eps, theta, delta0, K, c =', eps, theta, delta0, K, c, '  sum T0 =', T0.sum(), ' T(0..3) =', [round(T(float(j)).real, 4) for j in range(4)])
-    for Gam0 in (1e7, 1e8):
+def run(d0, KK, cc, gammas, kb=9):
+    global delta0, K, c
+    delta0, K, c = d0, KK, cc
+    print('eps = %g, delta = %g, K = %g, c = %.2e' % (eps, delta0, K, c))
+    grid = np.unique(np.concatenate([np.linspace(-0.5, 0.5, 41), np.linspace(-4 * delta0, 4 * delta0, 129)]))
+    for Gam0 in gammas:
         N0 = Gam0 / T(0.0)
         dat = setup(N0, kb)
         Gam = dat[-1]
-        worstQ, worstS = -np.inf, -np.inf
-        wq = ws = None
-        xs = []
+        worstQ, worstS, wq, ws = -np.inf, -np.inf, None, None
         for m in range(0, 6):
-            for r in np.concatenate([np.linspace(-0.5, 0.5, 41), np.linspace(-0.08, 0.08, 161), np.linspace(-0.004, 0.004, 41)]):
-                xs.append(m + r)
-        for x in xs:
-            m = max(int(np.floor(x + 0.5)), 0)
-            for y in (-c, -c / 2, 0.0, c / 2, c):
-                lq, ls = logQ(complex(x, y), *dat, kb)
-                if lq / Gam[m] > worstQ:
-                    worstQ, wq = lq / Gam[m], (x, y)
-                if ls / Gam[m] > worstS:
-                    worstS, ws = ls / Gam[m], (x, y)
-        print('Gamma_0 = %.0e: sup log||Q||/Gamma_m = %.3e at w = %s;  sup log|S-1|/Gamma_m = %.3e at w = %s' % (Gam0, worstQ, wq, worstS, ws))
-    print('predicted order of the exponent: -0.15*eps*delta0 =', -0.15 * eps * delta0)
+            for xi in grid:
+                for y in (-c, -c / 2, 0.0, c / 2, c):
+                    lq, ls = logQ(complex(m + xi, y), *dat, kb)
+                    if lq / Gam[m] > worstQ:
+                        worstQ, wq = lq / Gam[m], (round(float(m + xi), 5), y)
+                    if ls / Gam[m] > worstS:
+                        worstS, ws = ls / Gam[m], (round(float(m + xi), 5), y)
+        print('  Gamma_0 = %.0e: sup log||Q||/Gamma_m = %.3e at w = %s;  sup log|S-1|/Gamma_m = %.3e at w = %s' % (Gam0, worstQ, wq, worstS, ws))
+    print('  bound in the report: -0.09*eps*delta = %.3e' % (-0.09 * eps * delta0))
+
+
+if __name__ == '__main__':
+    print('sum of T_k^0 =', T0.sum(), ' T(0..3) =', [round(float(T(float(j)).real), 4) for j in range(4)])
+    run(0.02, 2.0e4, 3.0e-5, (1e7, 1e8))                                   # milder parameters
+    run(1 / 250, 1.0e5, np.sqrt(eps / 250 / (40 * 1.0e5)), (1e8, 1e9))     # the parameters of the report

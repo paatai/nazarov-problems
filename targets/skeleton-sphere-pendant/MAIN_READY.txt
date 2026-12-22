@@ -1,0 +1,7 @@
+Curated by Paata Ivanisvili
+
+N069, target skeleton-sphere-pendant. Claims: (1) for nonconstant meromorphic psi in the disc with spherical area (with multiplicity) at most half of the sphere, |int (1/eta + conj eta) rho dA| < 2 int rho dA, rho = |psi'|^2/(1+|psi|^2)^2 (false without a bound on the area); (2) on a simply connected domain of the sphere of area at most 2 pi the Neumann problem Delta V = -k with one point sink on the boundary has no interior critical point; (3) for every Morse-Smale configuration of N >= 2 points on the sphere every vertex of the skeleton has degree at least two, and both sides of every loop saddle contain a point of the configuration; (4) for N = 3 the two maps with a pendant edge are excluded: only the figure-eight, the theta graph and the digon with a loop remain, and no skeleton has an isthmus.
+Status: proved by the constructor, awaiting hostile audit and blind reconstruction.
+Time: Mon Dec 21 11:51:27 PM PST 2026
+md5 constructor_A.md: 6bef601cbe4a9daa7493ab7825fb6d67
+md5 blind_statements_A.md: df4d8286223862ccc42595697151f1e8

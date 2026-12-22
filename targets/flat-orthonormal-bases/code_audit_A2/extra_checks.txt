@@ -1,0 +1,20 @@
+K= 8.0 n= 4  cos(angle in L2(3I)) = 0.2034   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 0.9979
+K= 8.0 n= 8  cos(angle in L2(3I)) = 0.3496   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0007
+K= 8.0 n=12  cos(angle in L2(3I)) = 0.4866   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0010
+K= 8.0 n=16  cos(angle in L2(3I)) = 0.6294   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0013
+K= 8.0 n=24  cos(angle in L2(3I)) = 0.8105   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0015
+K=16.0 n= 4  cos(angle in L2(3I)) = 0.1025   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 0.9970
+K=16.0 n= 8  cos(angle in L2(3I)) = 0.1779   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0007
+K=16.0 n=12  cos(angle in L2(3I)) = 0.2558   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0010
+K=16.0 n=16  cos(angle in L2(3I)) = 0.3433   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0012
+K=16.0 n=24  cos(angle in L2(3I)) = 0.4854   sup (|v1|^2+|v2|^2 on I_1)/(|v1+v2|^2 on 3I) = 1.0015
+time 75 s
+0, 2^i (mult 2^i/2), i<=3, N= 8: cut everywhere A1=8.49 A2=0.949 | recipe: 1 group(s), A1=0.981 A2=0.981
+0, 2^i (mult 2^i/2), i<=4, N=16: cut everywhere A1=5.71e+03 A2=1.05 | recipe: 1 group(s), A1=1.000 A2=1.000
+0, 2^i (mult 2^i/2), i<=5, N=32: cut everywhere A1=2.37e+09 A2=1.12 | recipe: 1 group(s), A1=1.001 A2=1.001
+0, 2^i (mult 2^i/2), i<=6, N=64: cut everywhere A1=4.31e+20 A2=1.16 | recipe: 1 group(s), A1=1.001 A2=1.001
+0, 2^i (mult 2^i/3), i<=3, N= 6: cut everywhere A1=0.681 A2=0.897 | recipe: 1 group(s), A1=0.980 A2=0.980
+0, 2^i (mult 2^i/3), i<=4, N=11: cut everywhere A1=0.927 A2=0.911 | recipe: 1 group(s), A1=0.993 A2=0.993
+0, 2^i (mult 2^i/3), i<=5, N=22: cut everywhere A1=0.999 A2=0.998 | recipe: 1 group(s), A1=1.000 A2=1.000
+0, 2^i (mult 2^i/3), i<=6, N=43: cut everywhere A1=1.2 A2=1 | recipe: 1 group(s), A1=1.001 A2=1.001
+time 128 s

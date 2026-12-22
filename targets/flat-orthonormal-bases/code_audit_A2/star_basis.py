@@ -17,7 +17,7 @@ def group_basis(Xi, al, be, grid, bits):
             L[i][j] = acb(L[i][j].real.mid(), L[i][j].imag.mid())
     vals = []
     for x, m in Xi:
-        for r in range(m): vals.append([(acb(0, 1)*acb(arb(x))*acb(arb(s)-0.5)).exp()*(acb(arb(s)-0.5)**r)*acb(arb(2)**r/arb(r).fac() if False else 1) for s in grid])
+        for r in range(m): vals.append([(acb(0, 1)*acb(arb(x))*acb(arb(s)-0.5)).exp()*(acb(arb(s)-0.5)**r) for s in grid])
     # same scaling of the monomials as in gram(): t^r * prod_{q=1..r} 2/q
     idx = 0
     for x, m in Xi:

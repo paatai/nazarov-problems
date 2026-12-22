@@ -22,6 +22,9 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
+% RANGE OF THE THEOREM. If it is proved for more pairs (s,d), change these two lines (and the definition of good pairs).
+\newcommand{\provedrange}{if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is the root of an explicit equation ($s_{12}=5.35\dots$, $s_{13}=4.58\dots$)}
+\newcommand{\openrange}{$d\ge12$ and $s_d<s<d-s_d$}
 
 \title{N041. Mateu--Prat--Verdera conjecture for non-integer $s$}
 \author{Curated by Paata Ivanisvili}
@@ -42,10 +45,8 @@
 \item[(6)] B.~Jaye, F.~Nazarov, X.~Tolsa, \emph{The measures with an associated square function operator bounded in $L^2$}, Adv.\ Math.\ \textbf{339} (2018), 60--112, DOI~10.1016/j.aim.2018.09.025; arXiv:1612.04754; \S1.1, p.~4 \cite{JNT18}.
 \item[(7)] B.~Jaye, F.~Nazarov, M.~C.~Reguera, X.~Tolsa, \emph{The Riesz transform of codimension smaller than one and the Wolff energy}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{266} (2020), no.~1293, DOI~10.1090/memo/1293; arXiv:1602.02821; \S1, p.~3 \cite{JNRT20}.
 \end{itemize}
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); modest partial result --- the conjectured Wolff energy bound holds, also for $s\in(1,d-1)$, for balanced
-measures on Cantor-type sets in which every cell has many well-spread children; the conjecture remains open --- see the section
-\emph{Our progress} below.
+\textbf{Literature status:} STILL OPEN for $s\in(1,d-1)\setminus\Z$ (see Section~\ref{sec:prev}).\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the conjecture is proved for all non-integer $s$ \provedrange.} In particular it is answered completely for $d\le11$, and in every dimension for $\min(s,d-s)\le3$. It remains open only for \openrange. An earlier result for every $s\in(0,d)$ concerns measures on Cantor-type sets with large branching. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,7 +70,7 @@ For compact $E\subset\R^d$ let $\gamma_{s,+}(E)=\sup\{\|\mu\|:\mu\ge0,\ \operato
 \begin{conjecture*}[Mateu--Prat--Verdera]
 Let $s\in(0,d)\setminus\Z$. If $\mu$ is non-atomic and $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mathcal W(\mu,Q)\le C\mu(Q)$ for every cube $Q$, with $C$ depending on $d$, $s$ and the operator norm. Equivalently (capacity form), $\gamma_{s,+}(E)\le C(d,s)\,C_{\frac23(d-s),\frac32}(E)$ for all compact $E\subset\R^d$.
 \end{conjecture*}
-The open case is $d\ge3$, $s\in(1,d-1)\setminus\Z$, which is exactly the range of (5)--(7); (1), (2), (4) are stated for all non-integer $s$ (resp.\ $s>1$), and (3) for $s\in(d-1,d)$ ``and conjecturally all non-integer $s$''.
+The case that is open in the literature is $d\ge3$, $s\in(1,d-1)\setminus\Z$, which is exactly the range of (5)--(7); (1), (2), (4) are stated for all non-integer $s$ (resp.\ $s>1$), and (3) for $s\in(d-1,d)$ ``and conjecturally all non-integer $s$''.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}[itemsep=1pt]
@@ -79,100 +80,78 @@ The open case is $d\ge3$, $s\in(1,d-1)\setminus\Z$, which is exactly the range o
 \item \emph{Larger operator classes, all non-integer $s$:} all $s$-dimensional CZOs with antisymmetric kernels bounded $\Leftrightarrow$ Wolff condition \cite{JN16}; all Mattila--Preiss-type SIOs, or the associated square function, bounded $\Leftrightarrow$ Wolff condition \cite{JNT18}.
 \item \emph{Special supports:} arbitrary measures on uniformly disconnected sets, $s\in(d-1,d)$ (Reguera--Tolsa \cite{RT16}); natural measures
 on symmetric Cantor sets, all $s\in(0,d)$ (Mateu--Tolsa \cite{MT04}, Tolsa \cite{Tol11}, Eiderman--Volberg \cite{EV11}).
-\item \emph{$s\in(1,d-1)\setminus\Z$:} only Vihtil\"a's qualitative theorem \cite{Vih96} (unboundedness if the lower $s$-density is positive $\mu$-a.e.) is known; even the qualitative ENV-type statement is open (problem N045).
+\item \emph{$s\in(1,d-1)\setminus\Z$:} in the literature only Vihtil\"a's qualitative theorem \cite{Vih96} is known (unboundedness if the lower $s$-density is positive $\mu$-a.e.); even the qualitative ENV-type statement is open there (problem N045). For the result of this project see Section~\ref{sec:prog}.
 \item \emph{Most recent confirmation of openness:} the quotes of \cite{JNRT20} (2020) and \cite{JN16} above. No 2021--2026 paper revisits the conjecture; Tolsa's ICM 2026 survey does not discuss non-integer $s$ (openness check, 2026-12-06).
 \end{itemize}
 
-\section{Our progress}
-\textbf{Modest partial result; the conjecture remains open.} We prove the conjectured bound for a special class of measures: balanced
-measures on Cantor-type sets in which every cell has many well-spread children. The positions of the children and the masses are otherwise
-arbitrary. The proof works for every $s\in(0,d)$, integer or not, but the result is new only for $1<s<d-1$; outside this range it is
-contained in known theorems (see below).
+\section{Our progress}\label{sec:prog}
+\textbf{The conjecture holds for all non-integer $s$ \provedrange.} It was known for $0<s<1$ and for $d-1<s<d$ (Section~\ref{sec:prev}). It remains open for \openrange.
 
-\smallskip\noindent\emph{The class.} Let $n_0\ge2$ and $0<c_1\le1$. A compact set $E\subset\R^d$ with $\operatorname{diam}E>0$ has an
-\emph{$(n_0,c_1)$-branching structure} if there is a family of compact subsets of $E$, called \emph{cells}, which consists of $E$ and its
-iterated children, where every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its
-\emph{children}), $n=n(P)\ge n_0$, with
+\smallskip\noindent\emph{Good pairs.} Let $1<s<d$ and $\Psi=\Gamma'/\Gamma$. We call $(s,d)$ \emph{good} if
+\[\Psi\bigl(\tfrac s2\bigr)+\Psi\bigl(\tfrac{d-s}2\bigr)\le\Psi\bigl(\tfrac32\bigr)+\Psi\bigl(\tfrac{d+1}2\bigr).\tag{G}\]
+Since $\Psi$ is increasing, every pair with $\min(s,d-s)\le3$ is good. For fixed $d$ the left side is largest at $s=\frac d2$, and at $s=\frac d2$ the difference of the two sides is monotone in $d$. For $d=11$ the inequality at $s=\frac{11}2$ reads $4\log2-\pi+\frac{199}{420}\ge0$, which is true; for $d=12$ it fails at $s=6$. So all $s\in(1,d)$ are good if $d\le11$. If $d\ge12$, then $(s,d)$ is good if and only if $\min(s,d-s)\le s_d$, where $s_d\in(3,\frac d2)$ is the point of equality in (G): $s_{12}=5.354\dots$, $s_{13}=4.584\dots$, $s_{14}=4.276\dots$, and $s_d$ decreases to $3$ as $d\to\infty$.
+
+\smallskip\noindent For $\varepsilon>0$ let $R^s_\varepsilon\mu(x)=\int_{|x-y|>\varepsilon}\frac{x-y}{|x-y|^{s+1}}\,d\mu(y)$, and let $\|R^s_\mu\|$ be the supremum of the norms on $L^2(\mu)$ of the truncations $f\mapsto R^s_\varepsilon(f\mu)$.
+\begin{quote}
+\textbf{Theorem.} Let $(s,d)$ be good and $s\notin\Z$. The constants $C$ depend only on $d$ and $s$.\\
+(a) If $\mu$ is a finite measure with $\mu(B(x,r))\le\Lambda r^s$ for all balls, then
+$\int W^\mu\,d\mu\le C\bigl(\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\bigr)$.\\
+(b) If $\mu$ is non-atomic and $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mathcal W(\mu,Q)\le C\|R^s_\mu\|^2\mu(Q)$ for every cube $Q$.\\
+(c) $\gamma_{s,+}(E)\le C\,C_{\frac23(d-s),\frac32}(E)$ for every compact $E\subset\R^d$. Moreover, for finite $\mu$, $\|R^s\mu\|_{L^\infty(\R^d)}\le1$ implies $\int W^\mu d\mu\le C\mu(\R^d)$.
+\end{quote}
+So for good pairs all seven formulations (1)--(7) are answered positively. Together with the known converse estimates: for non-atomic $\mu$ the operator $R^s_\mu$ is bounded on $L^2(\mu)$ if and only if the Wolff energy condition holds, and $\gamma_{s,+}\asymp C_{\frac23(d-s),\frac32}$.
+
+\subsection*{Proof in brief}
+\noindent\emph{1. An identity.} For three points put $p=|x-y|$, $q=|x-z|$, $r=|y-z|$, $K(u)=u|u|^{-s-1}$, and
+\[B_x(y,z)=p^{-s-1}(r^{1-s}-q^{1-s})+q^{-s-1}(r^{1-s}-p^{1-s})+(s-1)\bigl[K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)\bigr].\]
+The first two terms change their signs if $x,y$, respectively $x,z$, are exchanged. Hence, if $\mu$ has a bounded density with compact support, then for every $1<s<d$
+\[\int|R^s\mu|^2d\mu=\frac1{2(s-1)}\int\Bigl(\iint B_x(y,z)\,d\mu(y)\,d\mu(z)\Bigr)d\mu(x).\tag{I}\]
+
+\smallskip\noindent\emph{2. Diagonalization.} For fixed $x$ the kernel $B_x$ is homogeneous and invariant under rotations about $x$. So the inner form is diagonal in the Mellin transform in $|y-x|$ and in an orthonormal basis of spherical harmonics $Y_{lm}$ of degree $l$ on $S^{d-1}$. The classical formula for Riesz potentials of $|z|^{-b}Y_{lm}(z/|z|)$ gives
+\begin{gather*}
+\iint B_x\,d\mu\,d\mu=\sum_{l,m}\int_{\R}b_l(\tau)\Bigl|\int|y-x|^{-s-i\tau}Y_{lm}\bigl(\tfrac{y-x}{|y-x|}\bigr)d\mu(y)\Bigr|^2d\tau,\\
+b_l(\tau)=\frac{\pi^{\frac d2-1}\Gamma(\frac{d+1-s}2)}{\Gamma(\frac{s-1}2)}\;\tau\,\operatorname{Im}\frac{\Gamma(\frac{l+s+i\tau}2)\,\Gamma(\frac{l-1-i\tau}2)}{\Gamma(\frac{l+d-s-i\tau}2)\,\Gamma(\frac{l+d+1+i\tau}2)} .
+\end{gather*}
+
+\smallskip\noindent\emph{3. The sign.} \emph{All $b_l$ are non-negative if and only if} (G) \emph{holds.} So for good pairs $\int|R^s\mu|^2d\mu$ is a sum of non-negative square functions. To see this, let $\tau>0$ and let $A(a)=\operatorname{Im}\log\Gamma(a+\frac{i\tau}2)$, $a\in\R$, with the branch of $\log\Gamma$ that is real on $(0,\infty)$. Then $A'(a)=\sum_{n\ge0}\frac{\tau/2}{(a+n)^2+\tau^2/4}>0$. The last fraction has the argument $\theta_l=A(\frac{l+s}2)+A(\frac{l+d-s}2)-A(\frac{l-1}2)-A(\frac{l+d+1}2)$. The formula for $A'$ gives $\theta_l>0$, and $A(a+1)=A(a)+\arg(a+\frac{i\tau}2)$ gives $\theta_l<\pi$ if
+\[A\bigl(\tfrac{s+l}2\bigr)+A\bigl(\tfrac{d-s+l}2\bigr)<A\bigl(\tfrac{3+l}2\bigr)+A\bigl(\tfrac{d+1+l}2\bigr);\]
+The quotient $A'(u+\frac l2)/\Psi'(u)$ increases with $u>0$. Therefore this inequality, for all $l\ge0$ and $\tau>0$, follows from (G), which is its limit for $l=0$, $\tau\to0$. Conversely, if (G) fails, then $\theta_0$ is slightly larger than $\pi$ for small $\tau$, so $b_0(\tau)<0$.
+
+This is no contradiction to the fact that for $s>1$ the pointwise symmetrization of the kernel changes sign (\cite{MPV05}; for integer $s$ also Farag \cite{Far99}, in every $L^k$ norm): only the quadratic form in $(y,z)$ is non-negative.
+
+\smallskip\noindent\emph{4. Measures.} For a finite measure $\mu$ with $\mu(B(x,r))\le\Lambda r^s$ let $Q_{x,\delta}(\mu)=\iint_{p,q>\delta}B_x\,d\mu\,d\mu$. The antisymmetry on $\{p,q,r>\delta\}$ and the growth of $\mu$ on the rest give
+\[\Bigl|\int Q_{x,\delta}(\mu)\,d\mu(x)-2(s-1)\int|R^s_\delta\mu|^2d\mu\Bigr|\le C\Lambda^2\mu(\R^d),\]
+and for good pairs $Q_{x,\delta}(\mu)\ge0$ is a sum of squares with the same $b_l$. Since $b_l$ decays only polynomially, it follows that
+\[\int\!\!\int_0^\infty\Bigl|r^{-s}\!\int\psi\bigl(\tfrac{y-x}r\bigr)d\mu(y)\Bigr|^2\frac{dr}r\,d\mu(x)\le C(\psi)\Bigl(\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr)\tag{S}\]
+for $\psi(u)=\varphi(|u|)Y(u/|u|)$, $\varphi\in C_c^\infty(0,\infty)$, $Y$ a spherical harmonic of degree $l$, with $\int\varphi(t)t^{s-1}dt=0$ if $l\ne1$ (and also $\int\varphi(t)t^{s-1}\log t\,dt=0$ if $l=0$ and equality holds in (G)).
+
+\smallskip\noindent\emph{5. Rigidity.} A measure for which all these square functions vanish is homogeneous of degree $s$ about every point of its support. The dilation by $\lambda$ about $y$, followed by the dilation by $\lambda^{-1}$ about $y'$, is the translation by $(1-\lambda^{-1})(y'-y)$. So the measure is a point mass or a multiple of $\mathcal H^k$ on a $k$-plane with $k=s$; the latter is impossible for $s\notin\Z$.
+
+\smallskip\noindent\emph{6. Compactness.} Hence the square functions are bounded below near every ball whose density is almost maximal among the balls above and below it. The other balls are absorbed as in \cite{JN19,JNRT20}. This gives (a). A second proof of (a) uses (S) for $\psi(u)=u\varphi(|u|)$ and \cite[Theorem~3.1]{JNT18}. Part (b) follows from (a) for $\mu|_Q$, because boundedness implies $\mu(B(x,r))\le2^s\|R^s_\mu\|r^s$ (test with $x-x_0$). For (c), $\|R^s\mu\|_\infty\le1$ gives growth and bounded truncations; then use (a) and Wolff's inequality.
+
+\smallskip\noindent\emph{Remark.} Let $1<s<d$, and let $\mu$ be a finite measure with $\mu(B(x,r))\le\Lambda r^s$ for all balls and $\int W^\mu d\mu<\infty$. Then (I) holds for $\mu$ without error term, with $\lim_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu$ on the left side. For good pairs and $s\notin\Z$ the assumption $\int W^\mu d\mu<\infty$ can be replaced by $\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu<\infty$, because of (a).
+
+\smallskip\noindent\emph{Novelty and credit.} We found no earlier decomposition of $\int|R^s\mu|^2d\mu$ into non-negative terms for $s>1$; the theorem is new for $1<s<d-1$ as far as we can tell. For $s=d-1$ the identity is an integrated form of Weiss' monotonicity formula \cite{Wei99}. The positivity of quadratic forms with Riesz transforms about a fixed centre, proved with the Mellin transform and spherical harmonics, goes back to Balodis and C\'ordoba \cite{BC07}, for a different form. The symmetrization of $\int|R^s\mu|^2d\mu$ is due to Melnikov and Verdera and, for $0<s<1$, to \cite{MPV05}; the passage from square functions to energies follows David--Semmes, Mattila--Preiss and \cite{JNT18}. The failure of positivity in high dimensions is similar to that of the weighted positivity of $(-\Delta)^\lambda$ (Maz'ya; Eilertsen \cite{Eil00}).
+
+\smallskip\noindent\emph{What remains.} The non-integer $s$ with \openrange. For them the form $B_x$ is not non-negative, even on smooth non-negative densities. This limits the method and is no evidence against the conjecture.
+
+\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md}.
+
+\subsection*{An earlier result for every $s\in(0,d)$: Cantor-type sets with large branching}
+For good pairs the following theorem is contained in the one above. It holds for all $0<s<d$, integer or not, so it also covers pairs that remain open. Let $0<c_1\le1$, $n_0\ge2$. A compact set $E\subset\R^d$ with $\operatorname{diam}E>0$ has an \emph{$(n_0,c_1)$-branching structure} if it is built from compact \emph{cells}: $E$ is a cell, and every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its \emph{children}), $n=n(P)\ge n_0$, with
 \[
 \operatorname{dist}(P_i,P_j)\ge c_1n^{-1/d}\operatorname{diam}P\quad(i\ne j),\qquad
 \operatorname{diam}P_i\le\tfrac{c_1}2\,n^{-1/d}\operatorname{diam}P .
 \]
-The number $n(P)$ may change from cell to cell and need not be bounded. A finite Borel measure $\mu$ on $E$ is \emph{$A$-balanced}
-($A\ge1$) if $\mu(P_i)\le A\,\mu(P)/n(P)$ for every child $P_i$ of every cell $P$ with $\operatorname{diam}P>0$.
-
+The positions of the children are otherwise arbitrary, and $n(P)$ may change from cell to cell. A finite Borel measure $\mu$ on $E$ is \emph{$A$-balanced} if $\mu(P_i)\le A\,\mu(P)/n(P)$ for every child $P_i$ of every cell $P$ with $\operatorname{diam}P>0$.
 \begin{quote}
-\textbf{Theorem.} Let $0<s<d$, $A\ge1$ and $0<c_1\le1$. There are $n_0$ and $C$, depending only on $d,s,A,c_1$, with the following
-property. Let $E$ have an $(n_0,c_1)$-branching structure, and let $\mu$ be a finite non-atomic $A$-balanced measure on $E$ such that
-$R^s_\mu$ is bounded on $L^2(\mu)$, with norm $\|R^s_\mu\|$ (the supremum of the norms of the truncations). Then
-\[
-\mathcal W(\mu,Q)\le C\|R^s_\mu\|^2\mu(Q)\quad\text{for every cube }Q.
-\]
-Moreover, $\mu(B(x,r))=o(r^s)$ as $r\to0$ for $\mu$-a.e.\ $x$,
-and if $\mathcal H^s(\operatorname{supp}\mu)<\infty$, then $\mu=0$.
+\textbf{Theorem.} Let $0<s<d$, $A\ge1$ and $0<c_1\le1$. There are $n_0$ and $C$, depending only on $d,s,A,c_1$, such that $\mathcal W(\mu,Q)\le C\|R^s_\mu\|^2\mu(Q)$ for every cube $Q$, whenever $\mu$ is a finite non-atomic $A$-balanced measure on a set $E$ with an $(n_0,c_1)$-branching structure and $R^s_\mu$ is bounded on $L^2(\mu)$.
 \end{quote}
-The displayed inequality is the bound of the conjecture. Since the Wolff energy condition is sufficient for every $s\in(0,d)$, $R^s_\mu$ is
-bounded on $L^2(\mu)$ if and only if $\mathcal W(\mu,Q)\le C\mu(Q)$ for all cubes $Q$, for these measures.
-
-\noindent For integer $s$ the conjectured bound fails, for example, for surface measure on an $s$-plane. Such measures are not in the class: a
-balanced measure is spread in all $d$ directions inside every cell.
-
-\smallskip\noindent\emph{Examples.} Divide a cube of side $\ell$ into $m^d$ equal cubes, put a cube of side $\lambda\ell$,
-$\lambda\le1/(16\sqrt d\,m)$, anywhere in the concentric half-size cube of each of them (independently for all cubes of all generations), and repeat this inside the new cubes, with parameters $m_k\ge2$ and $\lambda_k$ in
-step $k$. The limit set $E$ has a branching structure with $c_1=1/(2\sqrt d)$ and $n=m_k^d$, and the measure $\mu$ that gives equal mass to the
-cubes of each generation is $1$-balanced. If $\lambda_{2j-1}=(j/m_{2j-1}^d)^{1/s}$ and $\lambda_{2j}=(jm_{2j}^d)^{-1/s}$, where $m_k$ is large
-enough depending on $k$, then $0<\mathcal H^s(E)<\infty$, $\mu$ is comparable to $\mathcal H^s|_E$, and its lower $s$-density is zero at every
-point of $E$, so that Vihtil\"a's theorem does not apply. If $\lambda_k=((k+1)/(km_k^d))^{1/s}$, again with $m_k$ large, then $R^s_\mu$ is
-bounded on $L^2(\mu)$.
-
-\smallskip\noindent\emph{Proof in brief.} Put $D(P)=\mu(P)/(\operatorname{diam}P)^s$. For $x$ in the child $P(x)$ of $P$ let
-$T_P(x)=\int_{P\setminus P(x)}\frac{x-y}{|x-y|^{s+1}}\,d\mu(y)$, and let $T_P=0$ outside $P$.
-\begin{itemize}[nosep,leftmargin=1.5em]
-\item \emph{Truncations.} The truncation of $R^s\mu$ at the level $t$ differs from the sum of $T_P$ over the cells with
-$\operatorname{diam}P>t$ by at most $C\sup_PD(P)$, and $D(P)\le C\|R^s_\mu\|$ by a theorem of David on the growth of $\mu$.
-\item \emph{Growth inside a cell.} Because of the gaps and of the balance condition, $\mu$ has $d$-dimensional growth inside $P$ down to the
-scale $n^{-1/d}\operatorname{diam}P$ of the gaps. Hence $|T_P|\le CD(P)$. The children are not larger than the gaps, and $s<d$; so $T_P$
-oscillates on each child by at most $\omega(n(P))D(P)$, where $\omega(n)\to0$ as $n\to\infty$.
-\item \emph{Different cells.} By antisymmetry $\int_QT_Q\,d\mu=0$. So for a cell $Q\subset P$ that lies $j\ge1$ generations below $P$,
-\[
-\Bigl|\int\langle T_P,T_Q\rangle\,d\mu\Bigr|\le C2^{-j}\omega(n(P))D(P)D(Q)\mu(Q),
-\]
-and the sum over all pairs is at most $C\sup_{n\ge n_0}\omega(n)\sum_PD(P)^2\mu(P)$.
-\item \emph{One cell.} By the growth inside $P$, slabs of width $w\operatorname{diam}P$ contain at most a quarter of the mass of $P$ if $w$
-is a small constant and $n(P)\ge n_1$. So a hyperplane divides $P$ into two parts, and each part has a quarter of the mass of $P$ at distance at least
-$\frac w2\operatorname{diam}P$ from the hyperplane. By antisymmetry, the integral over one part of the normal component of $T_P$
-contains only the interaction with the other part, which has a constant sign. This gives
-$\|T_P\|_{L^2(\mu)}^2\ge\kappa D(P)^2\mu(P)$ with $\kappa$ depending only on $d,A,c_1$. (Compare \cite[Lemma~3.7]{GPT06}.) A second proof tests $T_P$
-against $x-x_P$, $x_P\in P$: by symmetrization the integral of $T_P\cdot(x-x_P)$ is $\frac12\iint|x-y|^{1-s}\,d\mu\,d\mu$ over the pairs in different children.
-\item For $n_0$ large the interactions between different cells are absorbed, and $\sum_{P'\subset P}D(P')^2\mu(P')\le C\|R^s_\mu\|^2\mu(P)$ for
-every cell $P$. This sum controls the Wolff energy of the cells; a stopping-time argument (Carleson embedding) gives the bound for all cubes.
-\end{itemize}
-\noindent Full proofs: \texttt{targets/riesz-wolff-separated/constructor\_A.md}, \texttt{audit\_hostile\_A.md} (Section~5) and \texttt{blind\_reconstruction\_A.md}.
-
-\smallskip\noindent\emph{Novelty and credit.} For $s\in(0,1)$ and $s\in(d-1,d)$ the bound is known for all measures
-\cite{MPV05,JNRT20}. For $s=1$ and $s=d-1$ it follows for our class from the theory of general measures, by Menger curvature and by
-\cite[Theorem~1.2]{DT26}, because in every cell a balanced measure is far from all lines and hyperplanes. For $1<s<d-1$, estimates of
-$\|R^s\mu\|_{L^2(\mu)}$ from below by the densities of the cells were known for natural measures on symmetric Cantor sets: Mateu--Tolsa
-\cite{MT04} (non-increasing densities), Tolsa \cite{Tol11}, Eiderman--Volberg \cite{EV11}; for randomly displaced cubes such an estimate
-holds with positive probability \cite[\S8 of the arXiv version]{ENV10}. Irregular positions were treated by Garnett--Prat--Tolsa \cite{GPT06} for $s=d-1$
-(bilipschitz images of symmetric sets, natural measure, non-increasing densities), and arbitrary measures on uniformly disconnected sets by
-Reguera--Tolsa \cite{RT16} for $d-1<s<d$. For $1<s<d-1$ we found no result for arbitrary positions of the children or for unequal masses, and in
-this range the theorem is new as far as we can tell. (Tolsa \cite[\S6]{Tol11} asked about Cantor sets with different ratios in the same
-generation, and noted that the homogeneity of the set is essential in his proof.) The method is not new. The almost orthogonality of different generations goes back to \cite{MT04}; that it holds with a small constant, for every $s<d$,
-when the cells are much smaller than the gaps is \cite[Lemma~4.2]{EV11} for symmetric sets; extremal points are used in \cite{GPT06}. What we
-add is that many well-spread children suffice for this, and that the bound for one cell needs no symmetry. The growth of $\mu$ is due to David
-\cite[Part~III, Proposition~1.4]{Dav91}.
-
-\smallskip\noindent\emph{What remains.} The class is special: inside a cell the measure looks $d$-dimensional down to the scale of the gaps,
-and therefore the generations decouple. The difficulties of the general problem for $1<s<d-1$, the lack of a maximum principle and of a
-classification of reflectionless measures, do not appear. For non-integer $s\in(1,d-1)$ the following remain open: sets with few children
-per cell (already the non-homogeneous corner Cantor sets of \cite[\S6]{Tol11}); measures that concentrate on few children; the capacity form of
-the conjecture for the sets $E$ of our class, because the measures in the definition of $\gamma_{s,+}(E)$ need not be balanced; and general
-measures.
+\noindent\emph{Idea.} Inside a cell such a measure looks $d$-dimensional down to the scale of the gaps. If every cell has many children, then the contributions of different cells to $R^s\mu$ are almost orthogonal in $L^2(\mu)$. By antisymmetry and a separating hyperplane the contribution of one cell $P$ has norm at least $c\,\mu(P)^{3/2}(\operatorname{diam}P)^{-s}$. The sum of the squares controls the Wolff energy. For integer $s$ the bound fails for general measures, for example on an $s$-plane, but balanced measures are far from planes.
+\emph{Credit.} The scheme is that of Mateu--Tolsa \cite{MT04}, Tolsa \cite{Tol11} and Eiderman--Volberg \cite{EV11} for natural measures on symmetric Cantor sets; see also Garnett--Prat--Tolsa \cite{GPT06} ($s=d-1$) and \cite{RT16} ($d-1<s<d$). New are the arbitrary positions of the children and the unequal masses. Audit records: \texttt{targets/riesz-wolff-separated/AUDIT.md}.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
-
-\noindent Audit record: \texttt{targets/riesz-wolff-separated/AUDIT.md}.
 
 {\small
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
@@ -192,8 +171,10 @@ measures.
 \bibitem{Vih96} M.~Vihtil\"a, \emph{The boundedness of Riesz $s$-transforms of measures in $\R^n$}, Proc.\ Amer.\ Math.\ Soc.\ \textbf{124} (1996), no.~12, 3797--3804.
 \bibitem{MT04} J.~Mateu, X.~Tolsa, \emph{Riesz transforms and harmonic $\mathrm{Lip}_1$-capacity in Cantor sets}, Proc.\ London Math.\ Soc.\ (3) \textbf{89} (2004), no.~3, 676--696. DOI~10.1112/S0024611504014790.
 \bibitem{GPT06} J.~Garnett, L.~Prat, X.~Tolsa, \emph{Lipschitz harmonic capacity and bilipschitz images of Cantor sets}, Math.\ Res.\ Lett.\ \textbf{13} (2006), no.~6, 865--884. DOI~10.4310/MRL.2006.v13.n6.a3.
-\bibitem{DT26} D.~Dabrowski, X.~Tolsa, \emph{The measures with $L^2$-bounded Riesz transform and the Painlev\'e problem}, Mem.\ Amer.\ Math.\ Soc.\ \textbf{321} (2026), no.~1634. DOI~10.1090/memo/1634; arXiv:2402.08615.
-\bibitem{Dav91} G.~David, \emph{Wavelets and singular integrals on curves and surfaces}, Lecture Notes in Math.\ \textbf{1465}, Springer, 1991. DOI~10.1007/BFb0091544.
+\bibitem{Far99} H.~M.~Farag, \emph{The Riesz kernels do not give rise to higher dimensional analogues of the Menger--Melnikov curvature}, Publ.\ Mat.\ \textbf{43} (1999), no.~1, 251--260. DOI~10.5565/publmat\_43199\_11.
+\bibitem{Wei99} G.~S.~Weiss, \emph{Partial regularity for a minimum problem with free boundary}, J.\ Geom.\ Anal.\ \textbf{9} (1999), no.~2, 317--326. DOI~10.1007/BF02921941.
+\bibitem{BC07} P.~Balodis, A.~C\'ordoba, \emph{An inequality for Riesz transforms implying blow-up for some nonlinear and nonlocal transport equations}, Adv.\ Math.\ \textbf{214} (2007), no.~1, 1--39. DOI~10.1016/j.aim.2006.07.021.
+\bibitem{Eil00} S.~Eilertsen, \emph{On weighted positivity and the Wiener regularity of a boundary point for the fractional Laplacian}, Ark.\ Mat.\ \textbf{38} (2000), no.~1, 53--75. DOI~10.1007/BF02384490.
 \end{thebibliography}
 }
 \end{document}

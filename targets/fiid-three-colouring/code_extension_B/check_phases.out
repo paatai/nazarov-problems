@@ -2,3 +2,11 @@
    CONFIRMED
 (d,k)=(13,6): 114 phases, 496 steps, 47 types, length 62/25: h >= 0.02523, z_T >= 0.0003104, S(end) = d exp(-2s) = 0.09117, B(end) <= -0.0006092, l1 error <= 4.7e-30
    CONFIRMED
+(d,k)=(16,7): 204 phases, 513 steps, 71 types, length 513/200: h >= 0.07773, z_T >= 0.0000093, S(end) = d exp(-2s) = 0.09466, B(end) <= -0.0005883, l1 error <= 6.0e-28
+   CONFIRMED
+(d,k)=(20,8): 182 phases, 549 steps, 106 types, length 549/200: h >= 0.02775, z_T >= 0.0000093, S(end) = d exp(-2s) = 0.08256, B(end) <= -0.0003241, l1 error <= 1.3e-25
+   CONFIRMED
+
+real	0m16.008s
+user	0m4.360s
+sys	0m0.008s

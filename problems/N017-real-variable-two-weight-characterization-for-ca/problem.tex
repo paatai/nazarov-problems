@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem{theorem}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -34,8 +35,14 @@
 \textbf{Source:} (two sources, the same problem)\\
 (a) F.~Nazarov, S.~Treil and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math.\ Res.\ Lett.\ \textbf{15} (2008), no.~3, 583--597; DOI 10.4310/MRL.2008.v15.n3.a16; arXiv:math/0702758. Location: \S0 ``Introduction'', p.~1, including footnote~1 (arXiv PDF).\\
 (b) F.~Nazarov, A.~Reznikov, S.~Treil and A.~Volberg, \emph{A Bellman function proof of the $L^2$ bump conjecture}, J. Anal.\ Math.\ \textbf{121} (2013), 255--277; DOI 10.1007/s11854-013-0035-9; arXiv:1202.2406. Location: \S1.1 ``Preliminaries'', p.~1 (arXiv PDF).\\
-\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}). For $p=2$: the Hilbert transform, and, by a preprint of December 2026, the vector of Riesz
+transforms with arbitrary measures.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial, only for $p=2$. \emph{Conditional on Theorem~3.1 of the unrefereed preprint
+\cite{LSVW}, whose proof was checked twice for this sheet:} boundedness is characterized by $A_2$ and testing conditions (a) for every smooth kernel with
+$|k(x,y)|\ge c|x-y|^{-n}$, with tests on polynomials of degree at most $n$ times indicators of cubes; (b) for $n=1$ and every such kernel, with tests on indicators of intervals;
+(c) for doubling measures and every smooth kernel that is elliptic in the sense of Stein, with tests on indicators of cubes. \emph{Unconditional:} $A_2$ is necessary in
+(a) and (b); the reductions to indicators in (b) and (c); if a homogeneous kernel vanishes in some direction (for example one Riesz transform), then $A_2$ is not necessary;
+and for general smooth kernels all tests together do not suffice without $A_2$.
 
 \fussy
 \section{Statement}
@@ -64,16 +71,127 @@ Let $T$ be a Calder\'on--Zygmund operator on $\R^n$ (the Hilbert transform, the 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \emph{In the sources.} For dyadic models (individual Haar multipliers, Haar shifts, band operators, well-localized operators for general measures) the Sawyer-type testing conditions are necessary and sufficient \cite{NTV08}. The joint $A_p$ condition is necessary but not sufficient, and bumped $A_2$ conditions are sufficient for all CZOs when $p=2$ \cite{NRTV13}.
-\item \emph{Hilbert transform, $p=2$: solved.} Boundedness of $H(\cdot\,\sigma):L^2(\sigma)\to L^2(w)$ is characterized by the Poisson-$A_2$ condition and the two testing conditions: Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L}, and Hyt\"onen \cite{Hy} (general measures, common point masses allowed).
-\item \emph{Riesz transforms and general CZOs, $p=2$.} Lacey and Wick \cite{LW} treat vector Riesz transforms for weights of uniformly full dimension (doubling-type measures). Alexis, Sawyer and Uriarte-Tuero \cite{AST23} prove a partial $T1$ theorem for general smooth CZOs with doubling weights. Sawyer, Shen and Uriarte-Tuero \cite{SSU} show that the energy condition is not necessary for some CZOs.
-\item \emph{$p\neq2$.} The scalar $T1$ (testing) theorem fails for the Hilbert transform \cite{AST25}, and for Riesz transforms with pairs of doubling measures \cite{AST26}; the latter paper proves a \emph{quadratic} $T1$ theorem for vector Riesz transforms and doubling measures, improving Sawyer and Wick \cite{SW}.
+\item \emph{Hilbert transform, $p=2$: solved.} Boundedness of $H(\cdot\,\sigma):L^2(\sigma)\to L^2(w)$ is characterized by the Poisson-$A_2$ condition and the two testing conditions: Lacey, Sawyer, Shen and Uriarte-Tuero \cite{LSSUT}, Lacey \cite{L}, and Hyt\"onen \cite{Hy} (general measures, common point masses allowed). The two testing conditions alone suffice, because they imply the $A_2$ condition (Sawyer \cite{S26}, preprint, with a joint result with Wick).
+\item \emph{Vector of Riesz transforms, $p=2$: solved (preprint).} Li, Shen, Volberg and Wick \cite[Theorem~1.1]{LSVW}: for every $n\ge1$ and all positive Radon measures $\sigma,w$ on $\R^n$ (common point masses allowed), the truncations of the operator with kernel $(x-y)/|x-y|^{n+1}$ are uniformly bounded from $L^2(\sigma)$ to $L^2(w)$ if and only if the two testing conditions on indicators of cubes hold; the norm is comparable with the two testing constants, and the one-tailed $A_2$ conditions follow from the tests. No energy, doubling or dimension hypothesis is needed. The proof uses wavelets with $n+1$ vanishing moments, tests on polynomials, and an induction on the dimension of semialgebraic sets; for $n=1$ it is a new proof for the Hilbert transform. The preprint is of 19 December 2026 and not refereed (automated assistance disclosed by the authors); its complete proof was read by two readers for this sheet, both of whom re-derived all estimates for Theorem~3.1 there, and one of them also those of the remaining sections; no gap was found. Earlier results: weights of uniformly full dimension, which include doubling measures (Lacey and Wick \cite{LW}); one measure on a $C^{1,\mathrm{Dini}}$ curve \cite{LSSW}.
+\item \emph{General kernels, $p=2$.} Theorem~3.1 of \cite{LSVW} bounds the norm for every smooth kernel by the one-tailed $A_2$ constants and tests on polynomials of degree at most $n$ times indicators of cubes; the consequences for kernels other than the Riesz transforms are not stated there (see Section~\ref{sec:our}). On the line, Sawyer, Shen and Uriarte-Tuero \cite[Theorem~5]{SSU} proved the $T1$ theorem for kernels that are elliptic and gradient elliptic, and showed that the energy condition is not necessary for some elliptic kernels, nor for the Riesz transforms when $n\ge2$. A $T1$ theorem for all smooth CZOs and doubling measures was announced by Alexis, Sawyer and Uriarte-Tuero \cite{AST23}, but it was weakened by a corrigendum \cite{AST24}: one of the two tests on cubes is replaced by tests on all measurable subsets of cubes, or by the weak-type $(2,2)$ inequality.
+\item \emph{$p\neq2$.} The scalar $T1$ (testing) theorem fails for the Hilbert transform \cite{AST25}, and for a Riesz transform with pairs of doubling measures \cite{AST26}; the latter paper proves a \emph{quadratic} $T1$ theorem for vector Riesz transforms and doubling measures, improving Sawyer and Wick \cite{SW}.
 \item \emph{Cotlar--Sadosky analogue:} no analogue for other CZOs was found.
-\item \emph{What remains (why PARTIALLY SOLVED).} Complete for $H$ with $p=2$. Open: Riesz transforms (and general CZOs) with general measures for $p=2$; a characterization for $p\neq2$ beyond quadratic testing for doubling measures; a Cotlar--Sadosky-type criterion beyond $H$.
-\item \emph{Most recent confirmation of openness:} Alexis--Sawyer--Uriarte-Tuero \cite{AST26} (2026): ``In the case that $\sigma$ and $\omega$ are doubling measures, this result was extended to vector Riesz transforms in [LaWi], and partial progress towards a $T1$ theorem for Calder\'on-Zygmund operators was made in [SaShUr7, AlSaUr].''
+\item \emph{What remains (why PARTIALLY SOLVED).} For $p=2$ the question is answered for the Hilbert transform and, by a preprint, for the vector of Riesz transforms. For general measures the literature has no characterization for other CZOs on $\R^n$, $n\ge2$ (a single Riesz transform, the Beurling--Ahlfors transform), and on the line none for elliptic kernels that are not gradient elliptic; there is none for $p\neq2$ beyond quadratic testing for doubling measures, and no Cotlar--Sadosky-type criterion beyond $H$.
+\item \emph{Most recent confirmation of openness} (general kernels, $p=2$): in the corrected version of \cite{AST23} (see \cite{AST24}; February 2024) the authors write that ``there is no known counterexample to the general $T1$ conjecture, yet the conjecture has only been shown to hold for the Hilbert transform \dots\ and certain perturbations''.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- partial, $p=2$. Theorem~\ref{t:cond} is conditional on Theorem~3.1 of the unrefereed preprint \cite{LSVW}; Theorem~\ref{t:uncond} is
+unconditional.
+
+\smallskip
+\noindent\emph{Notation.} Let $\sigma,w$ be positive locally finite Borel measures on $\R^n$; common point masses are allowed. Cubes $Q$ are closed, with sides parallel to the axes,
+side length $\ell(Q)$ and centre $c_Q$. Let $\mathcal K(C_0)$ be the set of the kernels $k:\{x\ne y\}\to\R^m$ (complex kernels: $m=2$) whose derivatives in $x$ and in $y$ up to
+order $n+1$ are continuous and satisfy $|D_x^jk(x,y)|+|D_y^jk(x,y)|\le C_0|x-y|^{-n-j}$, $0\le j\le n+1$. We call $k$ \emph{non-degenerate} if $|k(x,y)|\ge c_0|x-y|^{-n}$ for all
+$x\ne y$, and \emph{Stein elliptic} if there is a unit vector $e$ with $|k(x,x+re)|\ge c_0r^{-n}$ for all $x\in\R^n$, $r>0$; here $c_0>0$. Fix a nondecreasing
+$\chi\in C^\infty([0,\infty))$ with $\chi=0$ on $[0,1]$ and $\chi=1$ on $[2,\infty)$. For $0<a<b<\infty$ let $k_{a,b}(x,y)=\chi(|x-y|/a)\,\chi(b/|x-y|)\,k(x,y)$, $k_{a,b}(x,x)=0$, and
+\[
+T_{a,b}f(x)=\int k_{a,b}(x,y)f(y)\,d\sigma(y),\qquad T'_{a,b}g(y)=\int k_{a,b}(x,y)g(x)\,dw(x).
+\]
+The quantity of interest is $N=\sup_{0<a<b<\infty}\|T_{a,b}\|_{L^2(\sigma)\to L^2(w)}$.
+Let $A_2=\sup_Q\sigma(Q)w(Q)|Q|^{-2}$, and let $\mathcal A$ be the sum of the two one-tailed constants
+\[
+\sup_Q\Bigl(w(Q)\int_{\R^n\setminus Q}\frac{d\sigma(y)}{(\ell(Q)+|y-c_Q|)^{2n}}\Bigr)^{1/2},\qquad
+\sup_Q\Bigl(\sigma(Q)\int_{\R^n\setminus Q}\frac{dw(x)}{(\ell(Q)+|x-c_Q|)^{2n}}\Bigr)^{1/2}.
+\]
+The \emph{tests on indicators} are measured by
+\[
+\mathcal T=\sup_{a,b,Q}\frac{\|\mathbf 1_QT_{a,b}\mathbf 1_Q\|_{L^2(w)}}{\sigma(Q)^{1/2}}+\sup_{a,b,Q}\frac{\|\mathbf 1_QT'_{a,b}\mathbf 1_Q\|_{L^2(\sigma)}}{w(Q)^{1/2}},
+\]
+and the \emph{tests on polynomials} by
+\[
+\mathcal B_d=\sup_{a,b,Q,p}\frac{\|T_{a,b}(p\mathbf 1_Q)\|_{L^2(w)}}{\|p\mathbf 1_Q\|_{L^2(\sigma)}}+\sup_{a,b,Q,p}\frac{\|T'_{a,b}(p\mathbf 1_Q)\|_{L^2(\sigma)}}{\|p\mathbf 1_Q\|_{L^2(w)}},
+\]
+where $p$ runs through the real polynomials on $\R^n$ of degree at most $d$ (always with nonzero denominators). A measure $\sigma\ne0$ is \emph{doubling} if
+$\sigma(2Q)\le C_d\,\sigma(Q)$ for all $Q$. We write $X\sim Y$ if $C^{-1}X\le Y\le CX$ in $[0,\infty]$.
+
+\smallskip
+\noindent\emph{The hypothesis.} Theorem~3.1 of \cite{LSVW}, applied to the components of $k_{a,b}$, gives the following statement.
+\begin{quote}
+(H)\quad There is $C=C(n,m,C_0,\chi)$ such that $\|T_{a,b}\|_{L^2(\sigma)\to L^2(w)}\le C(\mathcal A+\mathcal B_n)$ for all $k\in\mathcal K(C_0)$, all $\sigma,w$ and all $0<a<b<\infty$;
+in $\mathcal B_n$ only the tests for the same $a,b$ are needed.
+\end{quote}
+
+\begin{theorem}[conditional on (H); $p=2$]\label{t:cond}
+Let $k\in\mathcal K(C_0)$.
+\begin{itemize}
+\item[(a)] If $k$ is non-degenerate, then $N\sim\mathcal A+\mathcal B_n$ for all $\sigma,w$; the constant depends on $n,m,C_0,c_0,\chi$. This covers the kernels
+$\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$ with $\Omega\in C^{n+1}(S^{n-1};\R^m)$ without zeros, for example the Beurling--Ahlfors kernel $-\frac1{\pi(x-y)^2}$ on $\C=\R^2$.
+\item[(b)] If $n=1$ and $k$ is non-degenerate, then $N\sim\mathcal A+\mathcal T$ for all $\sigma,w$; the constant depends on $m,C_0,c_0,\chi$. So for every non-degenerate kernel on
+the line the one-tailed $A_2$ conditions and the two tests on indicators of intervals characterize boundedness.
+\item[(c)] If $\sigma,w$ are doubling, then $N\le C(A_2^{1/2}+\mathcal T)$ with $C=C(n,m,C_0,C_d,\chi)$. If in addition $k$ is Stein elliptic (for example one Riesz transform, an
+iterated Riesz transform, or the Beurling--Ahlfors transform), then $N\sim A_2^{1/2}+\mathcal T$; the constant depends also on $c_0$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}[unconditional]\label{t:uncond}
+Nothing in this theorem depends on (H).
+\begin{itemize}
+\item[(i)] If $k\in\mathcal K(C_0)$ is non-degenerate, then $\mathcal A\le C(n,m,C_0,c_0)\,N$ for all $\sigma,w$.
+\item[(ii)] If $n=1$ and $k$ is measurable with $|k(x,y)|\le C_0|x-y|^{-1}$, then $\mathcal B_1\le C(C_0)(\mathcal A+\mathcal T)$ for all $\sigma,w$.
+\item[(iii)] Let $n\ge2$, let $\Omega:S^{n-1}\to\R^m$ be a Lipschitz function with $\Omega(\theta_0)=0$ for some $\theta_0$, and $k(x,y)=\Omega(\frac{x-y}{|x-y|})|x-y|^{-n}$. Then there are $\sigma,w$
+with densities bounded on bounded sets such that $N<\infty$, but $A_2=\mathcal A=\infty$. This covers every single Riesz transform and every real-valued Lipschitz $\Omega$ with mean zero.
+\item[(iv)] There are a real $k\in C^\infty(\R^n\times\R^n)$, supported in $\{\frac32\le|x-y|\le\frac52\}$, with bounded derivatives of every order and bounded on $L^2(dx)$, and
+$\sigma,w$ with densities bounded on bounded sets, such that $\mathcal B_d<\infty$ for every $d$ (hence $\mathcal T<\infty$), but $N=\infty$. In this example $\mathcal A=\infty$.
+\end{itemize}
+\end{theorem}
+\noindent By (iii) and (iv), for a general kernel and arbitrary measures neither ``$A_2$ and tests'' nor ``tests'' can be a characterization. So for arbitrary measures the question should be asked for
+non-degenerate kernels.
+
+\smallskip
+\noindent\emph{Proofs in brief.} \emph{Preliminaries.} Let $M(Q)=(w\times\sigma)\{(x,y)\in Q\times Q:x\ne y\}$. Then (1) $M(Q)\le C\mathcal A^2\ell(Q)^{2n}$. To see this, sort the pairs $x\ne y$ by the smallest
+dyadic subcube $P$ that contains both points; the subcubes are taken in a cube of side $2\ell(Q)$ in general position, so that their boundaries are null sets. They lie in different children $P_1,P_2$ of $P$, and $w(P_1)\sigma(P_2)\le C\mathcal A^2\ell(P)^{2n}$; there are $2^{jn}$ cubes $P$ of side
+$2^{-j}\ell(Q)$. By (1) and the Cauchy--Schwarz inequality, (2) the operator with kernel $\rho^{-n}\mathbf 1_{\{0<|x-y|\le\rho\}}$ has norm at most $C\mathcal A$ from $L^2(\sigma)$ to $L^2(w)$. So
+$\|T_{a,b}\|<\infty$ for fixed $a,b$ if $\mathcal A<\infty$. For $n=1$ we also need (3): for $z\in\R$ the kernel $\max(|x-z|,|y-z|)^{-1}\mathbf 1_{\{x\ne y\}}$ defines an operator with norm at most $C\mathcal A$; this is a
+Hardy inequality.
+
+(i) Let $\Lambda=\Lambda(n,C_0,c_0)$ be large. If $|x-c_Q|\ge\Lambda\ell(Q)$, then $k(x,\cdot)$ is almost constant on $Q$, so $|T_{a,b}\mathbf 1_Q(x)|\ge\frac{c_0}2\sigma(Q)|x-c_Q|^{-n}$ for small $a$ and large $b$. Hence
+$\sigma(Q)\int_{|x-c_Q|\ge\Lambda\ell(Q)}|x-c_Q|^{-2n}dw(x)\le CN^2$. Every pair $x\ne y$ in a cube $Q'$ lies in $J_1\times J_2$ with two dyadic subcubes of side $\ell_j=2^{-j}\ell(Q')$ whose distance is comparable with
+$\Lambda\ell_j$; the last inequality for $J_2$ gives $\sigma(J_2)w(J_1)\le CN^2\ell_j^{2n}$, and for each $j$ there are at most $C2^{jn}$ such pairs of cubes. So $M(Q')\le CN^2\ell(Q')^{2n}$, and the two estimates together give one
+half of (i). The other half follows by transposition. Now (H) gives (a).
+
+(ii) Let $p$ be affine, $I=[\alpha,\beta]$, let $Z$ consist of $\alpha$, $\beta$ and the zero of $p$, $s(x)=\mathrm{dist}(x,Z)$, $\theta=\frac1{100}$. The part of the kernel with $|x-y|\ge\theta s(x)$ is at most $C\sum_{z\in Z}\max(|x-z|,|y-z|)^{-1}$,
+and (3) applies. The part with $|x-y|<\theta s(x)$, $y\in I$, vanishes for $x\notin I$. The points $x\in I$ with $2^l\le s(x)<2^{l+1}$ in an interval of length $\theta2^l$ see only points $y$ of the concentric interval
+$J\subset I$ of length $8\theta2^l$. On $J$ the values of $|p|$ differ by a factor of at most $2$, and $|p(y)-p(x)|\le|p(x)||x-y|/|J|$. So up to terms that are controlled by (1), this part is $p(x)T_{a,b}\mathbf 1_J(x)$, and the test on $J$
+bounds it by $C(\mathcal A+\mathcal T)\|p\mathbf 1_J\|_{L^2(\sigma)}$. The intervals $J$ have bounded overlap. This proves (ii), and with (i) and (H) we get (b).
+
+(c) For doubling measures $\mathcal A\le CA_2^{1/2}$, $\sigma\{y\in Q:\mathrm{dist}(y,\partial Q)\le\delta\ell(Q)\}\le C\delta^\eta\sigma(Q)$, and $\sup_Q|p|^2\sigma(Q)\le C\int_Q|p|^2d\sigma$ if $\deg p\le n$. The first two facts give
+$\|T_{a,b}\mathbf 1_Q\|_{L^2(w)}\le(\mathcal T+C_\delta\mathcal A+C\delta^{\eta/2}\|T_{a,b}\|)\sigma(Q)^{1/2}$. Replace $p$ on $Q$ by constants on $2^{jn}$ equal subcubes; the error is at most $C2^{-j}\sup_Q|p|$. If we choose first $j$ and then $\delta$, we obtain
+$\|T_{a,b}(p\mathbf 1_Q)\|_{L^2(w)}\le\{C_\varepsilon(\mathcal A+\mathcal T)+\varepsilon\|T_{a,b}\|\}\|p\mathbf 1_Q\|_{L^2(\sigma)}$ for every $\varepsilon>0$, and the same for $T'_{a,b}$. We insert this into (H) for fixed $a,b$ and absorb the last term, which is finite. If $k$ is Stein elliptic, we test on
+$Q+\Lambda\ell(Q)e$ and use doubling.
+
+(iii) Let $R_j=4n4^j$, $u_j=R_j^{n+1/2}$, let $Q_j$ be unit cubes that are very far apart, $w=\sum_ju_j\mathbf 1_{Q_j}dx$, $\sigma=\sum_ju_j\mathbf 1_{Q_j-R_j\theta_0}dx$. On $Q_j\times(Q_j-R_j\theta_0)$ we have $|k|\le CR_j^{-n-1}$, so this block has norm
+at most $CR_j^{-1/2}$, while $w(Q_j)\sigma(Q_j-R_j\theta_0)R_j^{-2n}=R_j$.
+
+(iv) Let $\lambda_j=2^j$, $u_j=\lambda_j^{j+1/2}$, $z_j=100je_1$, $E=[-h,h]^n$ with $h=\frac1{4\sqrt n}$, and let $\psi\ge0$, $\psi\not\equiv0$, be a smooth function with compact support in the interior of $E$. Put
+\[
+k(x,y)=\sum_j\lambda_j^{-j}\sin(\lambda_jx_1)\,\psi(x-z_j)\,\sin(\lambda_jy_1)\,\psi(y-z_j-2e_1)
+\]
+and $w=\sum_ju_j\mathbf 1_{z_j+E}\,dx$, $\sigma=\sum_ju_j\mathbf 1_{z_j+2e_1+E}\,dx$.
+For $a=\frac14$, $b=8$ the $j$th block has norm at least $c\lambda_j^{1/2}$ (take $f=\sin(\lambda_jy_1)\psi(y-z_j-2e_1)$). Let $p$ be a polynomial of degree at most $d$, let $G=Q\cap(z_j+2e_1+E)$, and let $r$ be the length of the first side of the box $G$. If we integrate
+by parts in $y_1$ and use Markov's inequality, we see that $T_{a,b}(p\mathbf 1_G)$ gains the factor $C_d\min(1,\frac1{\lambda_jr})$ over the trivial bound, uniformly in $a,b$. Since $|G|\le r$, this gives a gain of $C_d\lambda_j^{-1/2}$ relative to the norm of the block
+in $L^2$, so the tests are bounded; the roles of $x$ and $y$ can be exchanged, so this holds for $T'_{a,b}$ too. Finally, $\mathcal A\ge c\,\sup_ju_j=\infty$.
+
+\smallskip
+\noindent\emph{Credits and novelty.} (H), and with it the main difficulty, is due to Li, Shen, Volberg and Wick; the argument for (ii) is theirs for the Hilbert transform \cite[Section~10]{LSVW}. Part (c) is the theorem announced in \cite{AST23}; it is not known without (H),
+see \cite{AST24}. For doubling measures the passage from polynomials to indicators and the necessity of $A_2$ for Stein elliptic kernels were known (Sawyer \cite[Theorem~3]{S19}; \cite[Lemma~10 of arXiv version~4]{AST23}), and (c) for the vector of Riesz transforms is due to
+Lacey and Wick \cite{LW}. Part (b) was known for the Hilbert transform and for gradient elliptic kernels \cite[Theorem~5]{SSU}; for the remaining elliptic kernels Sawyer, Shen and Uriarte-Tuero wrote in the introduction of \cite{SSU} that without gradient ellipticity ``either the $T1$ theorem fails, or its proof requires a completely new idea''. For the necessity of $A_2$ in the presence of common point masses, for vectors of kernels that are elliptic in every direction, see \cite{SSU16}. That $A_2$ is not necessary for one Riesz transform was noted, with measures on a line, in \cite[Remark~1]{SSU14}. The rest, in particular (a), (b), (iv) and
+the conditional proof of (c), is new as far as we can tell.
+
+\smallskip
+\noindent\emph{What remains open.} $p\ne2$, beyond the quadratic tests for doubling measures; for $n\ge2$ and arbitrary measures, whether tests on indicators suffice in (a) (they do for the vector of Riesz transforms); arbitrary measures and degenerate kernels, for example one Riesz transform; an
+analogue of the Cotlar--Sadosky criterion for other operators. Theorem~\ref{t:cond} depends on a preprint that is not refereed.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+\noindent Audit records: \texttt{targets/two-weight-t1-corollaries/AUDIT.md}
 
 \begin{thebibliography}{99}
 \bibitem{NTV08} F.~Nazarov, S.~Treil and A.~Volberg, \emph{Two weight inequalities for individual Haar multipliers and other well localized operators}, Math.\ Res.\ Lett.\ \textbf{15} (2008), no.~3, 583--597; DOI 10.4310/MRL.2008.v15.n3.a16; arXiv:math/0702758.
@@ -83,10 +201,17 @@ No progress yet.
 \bibitem{L} M.~Lacey, \emph{Two-weight inequality for the Hilbert transform: a real variable characterization, II}, Duke Math.\ J. \textbf{163} (2014), 2821--2840; DOI 10.1215/00127094-2826799; arXiv:1301.4663.
 \bibitem{Hy} T.~Hyt\"onen, \emph{The two-weight inequality for the Hilbert transform with general measures}, Proc.\ Lond.\ Math.\ Soc.\ \textbf{117} (2018), 483--526; DOI 10.1112/plms.12136; arXiv:1312.0843.
 \bibitem{LW} M.~Lacey and B.~Wick, \emph{Two weight inequalities for Riesz transforms: uniformly full dimension weights}, arXiv:1312.6163.
-\bibitem{AST23} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{A $T1$ theorem for general smooth Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II}, J. Funct.\ Anal.\ \textbf{285} (2023), 110139; DOI 10.1016/j.jfa.2023.110139.
-\bibitem{SSU} E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Energy counterexamples in two weight Calder\'on--Zygmund theory}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2021}, 16273ff.; DOI 10.1093/imrn/rnz269.
+\bibitem{LSVW} J.~Li, C.-Y. Shen, A.~Volberg and B.~D.~Wick, \emph{Two-weight $T1$ theorem for the Riesz transform}, preprint (19 December 2026), arXiv:2612.32079v1.
+\bibitem{LSSW} J.~Li, C.-Y. Shen, E.~T. Sawyer and B.~D. Wick, \emph{Two-weight $T1$ theorem for fractional Riesz transforms: one measure supported on a $C^{1,\mathrm{Dini}}$ curve}, preprint (2026), arXiv:2610.16123.
+\bibitem{S26} E.~T. Sawyer, \emph{An optimal reprise of the NTV conjecture for the Hilbert transform}, preprint, arXiv:2302.13920v14 (2026).
+\bibitem{S19} E.~T. Sawyer, \emph{$T1$ testing implies $Tp$ polynomial testing: optimal cancellation conditions for CZO's}, preprint (2019), arXiv:1907.10734.
+\bibitem{AST23} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{A $T1$ theorem for general smooth Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II}, J. Funct.\ Anal.\ \textbf{285} (2023), no.~11, 110139; DOI 10.1016/j.jfa.2023.110139; arXiv:2111.06277v4.
+\bibitem{AST24} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{Corrigendum to ``A $T1$ theorem for general Calder\'on--Zygmund operators with doubling weights, and optimal cancellation conditions, II''}, J. Funct.\ Anal.\ \textbf{287} (2024), no.~8, 110531; DOI 10.1016/j.jfa.2024.110531; corrected version: \emph{A weak to strong type $T1$ theorem for general smooth Calder\'on--Zygmund operators with doubling weights, II}, arXiv:2111.06277v5.
+\bibitem{SSU} E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{Energy counterexamples in two weight Calder\'on--Zygmund theory}, Int.\ Math.\ Res.\ Not.\ IMRN \textbf{2021}, no.~21, 16273--16358; DOI 10.1093/imrn/rnz269 (contains arXiv:1607.06071v3).
+\bibitem{SSU14} E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{A geometric condition, necessity of energy, and two weight boundedness of fractional Riesz transforms}, preprint (2014), arXiv:1310.4484v3.
+\bibitem{SSU16} E.~Sawyer, C.-Y. Shen and I.~Uriarte-Tuero, \emph{A two weight theorem for $\alpha$-fractional singular integrals with an energy side condition, quasicube testing and common point masses}, preprint (2016), arXiv:1505.07816v3.
 \bibitem{AST25} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{The $T1$ theorem for the Hilbert transform fails when $p\neq2$}, J. Anal.\ Math.\ \textbf{156} (2025), 27--33; DOI 10.1007/s11854-025-0373-4; arXiv:2301.10046.
-\bibitem{AST26} M.~Alexis, E.~Sawyer and I.~Uriarte-Tuero, \emph{The scalar $T1$ theorem for pairs of doubling measures fails for Riesz transforms when $p$ not $2$}, J. Lond.\ Math.\ Soc.\ \textbf{113} (2026); DOI 10.1112/jlms.70385; arXiv:2308.15739.
+\bibitem{AST26} M.~Alexis, J.~L. Luna-Garcia, E.~Sawyer and I.~Uriarte-Tuero, \emph{The scalar $T1$ theorem for pairs of doubling measures fails for Riesz transforms when $p$ not $2$}, J. Lond.\ Math.\ Soc.\ (2) \textbf{113} (2026), no.~1, e70385; DOI 10.1112/jlms.70385; arXiv:2308.15739.
 \bibitem{SW} E.~T. Sawyer and B.~D. Wick, \emph{Two weight $L^p$ inequalities for $\lambda$ fractional vector Riesz transforms and doubling measures}, J. Geom.\ Anal.\ \textbf{35} (2025), 44.
 \end{thebibliography}
 \end{document}

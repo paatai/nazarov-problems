@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Reconstruction of the statements of target `large-spaces-2` (problems N139, N141, N142)
 
-Statements: `blind_statements_A.md`. First version saved on 21 December 2026 (Pacific time); see the end for the times.
+Statements: `blind_statements_A.md`. All times Pacific. Proofs of all statements on file: 21 December 2026, 23:42. Literature search after that (Section 9). Numerical checks: Section 10.
 
 ## 0. This reconstruction is not blind
 
@@ -11,7 +11,7 @@ Level 1 was asked for. I do not meet it, for the following reasons.
 - Earlier on the same day I worked on the sheets N139, N141, N142 and read the blocks on these problems in `catalog/recheck/sweep2_E2.md`. They contain the statement and a short proof of Theorem 1 (I re-derived that proof then), and statements with derivations close to Theorems 2, 3 and 5. A convolution proof of Theorem 4 on the sheet N142 was written by me. I also saw some lines of `paper/large-spaces/main.tex`.
 - Today I listed the target folder once by mistake (names and sizes of the files). I opened only `blind_statements_A.md`; I did not open `constructor_A.md`, `SKETCH.md` or `MAIN_READY.txt`, and I did not go back to the sheets, the sweep report or the paper.
 
-The proofs below were written from the statements file, without looking at those texts. They are complete and can be checked on their own. So the report is an independent check of the proofs, not a blind reconstruction. The proof of Theorem 1 is the one I knew. The proofs of Theorems 4, 5 and 6 go through one lemma (Section 5) and differ from the proof that I had put on the sheet.
+The proofs below were written from the statements file, without looking at those texts. They are complete and can be checked on their own. So the report is an independent check of the proofs, not a blind reconstruction. The coordinator was told this before the proofs were written down. The proof of Theorem 1 is the one I knew. The proofs of Theorems 4, 5 and 6 go through one lemma (Section 5) and differ from the proof that I had put on the sheet.
 
 ## 1. Verdicts
 
@@ -69,13 +69,14 @@ Subtract R², divide by 2τ and let τ → 0: R y*(h) ≥ s‖h‖² ≥ sa_j²�
 
 **Proof of Corollary 1.** Every y* with ‖y*‖ ≤ 1 is Jf with ‖f‖_X ≤ C_0. So |y*(Σc_jx_j)| = |(f,Σc_jψ_j)| ≤ ‖f‖₂‖c‖ ≤ C_0‖c‖, that is, M = C_0 is admissible. By (D) with b concentrated at the index j there is f with ‖f‖_X ≤ 1 and |(f,ψ_j)| ≥ c; as ‖Jf‖ ≤ C_0 and (Jf)(x_j) = (f,ψ_j), ‖x_j‖ ≥ c/C_0 =: β. For given (a_j) take y* from Theorem 1 and F = (2M/(kβ²))J⁻¹y*. Then |(F,ψ_j)| ≥ a_j and ‖F‖_X ≤ C_0·2M/(kβ²) = 2C_0⁴/(kc²). ∎
 
-*Check.* L¹(m) is 2-uniformly PL-convex with k = ½: for numbers, (1/2π)∫|p+e^{it}q|dt ≥ (|p|²+½|q|²)^{1/2} (by homogeneity p = 1, q = r ≥ 0; the mean is 1 + r²/4 + … with non-negative coefficients for r ≤ 1, and for r ≥ 1 it is ≥ r + 1/(4r); compare the squares), and then ∫(|z|²+½|h|²)^{1/2} ≥ (‖z‖₁²+½‖h‖₁²)^{1/2}. So Theorem 1 with Y = L¹(m), x_j = ψ_j, M = 1 gives: L^∞ is 4β⁻²-large if ∫|ψ_j| ≥ β. This agrees with Nazarov's theorem (constant of order β⁻²).
+*Check.* L¹(m) is 2-uniformly PL-convex with k = ½: for numbers, (1/2π)∫|p+e^{it}q|dt ≥ (|p|²+½|q|²)^{1/2} (by homogeneity p = 1, q = r ≥ 0; the mean is 1 + r²/4 + … with non-negative coefficients for r ≤ 1, and for r ≥ 1 it is ≥ r + 1/(4r); compare the squares). Integrate over the space and use Jensen's inequality in t and the triangle inequality for the integral of the ℝ²-valued function (|z|,|h|/√2):
+((1/2π)∫‖z+e^{it}h‖₁²dt)^{1/2} ≥ (1/2π)∫‖z+e^{it}h‖₁dt ≥ ∫(|z|²+½|h|²)^{1/2}dm ≥ (‖z‖₁²+½‖h‖₁²)^{1/2}. So Theorem 1 with Y = L¹(m), x_j = ψ_j, M = 1 gives: L^∞ is 4β⁻²-large if ∫|ψ_j| ≥ β. This agrees with Nazarov's theorem (constant of order β⁻²).
 
 ## 4. Theorems 2 and 3
 
 ### 4.1. Theorem 2
 
-Let a_j ≥ 0, Σa_j² ≤ 1. We construct index sets J_1 ⊃ J_2 ⊃ … and F_0 = 0, F_1, F_2, … ∈ X. Let J_1 = {j : a_j > 0} and A_n = (Σ_{j∈J_n}a_j²)^{1/2}. If A_n = 0, stop. Otherwise the hypothesis with J = J_n, b_j = a_j/A_n on J_n gives f ∈ X_{J_n}, ‖f‖_X ≤ 1, with v_j = (f,ψ_j), Σ_{J_n}a_j|v_j| ≥ cA_n.
+Let a_j ≥ 0, Σa_j² ≤ 1. We construct index sets J_1 ⊃ J_2 ⊃ … and F_0 = 0, F_1, F_2, … ∈ X. Let J_1 = {j : a_j > 0} and A_n = (Σ_{j∈J_n}a_j²)^{1/2}. If A_n = 0, stop and put F = F_{n−1}. Otherwise the hypothesis with J = J_n, b_j = a_j/A_n on J_n gives f ∈ X_{J_n}, ‖f‖_X ≤ 1, with v_j = (f,ψ_j), Σ_{J_n}a_j|v_j| ≥ cA_n.
 Let G = {j ∈ J_n : |v_j| ≥ (c/2)a_j/A_n}. Then Σ_{J_n∖G}a_j|v_j| ≤ (c/2)A_n, so (c/2)A_n ≤ Σ_Ga_j|v_j| ≤ (Σ_Ga_j²)^{1/2}‖f‖₂ by (F1), that is, Σ_Ga_j² ≥ c²A_n²/4.
 Put τ = 2A_n/c, r_j = (F_{n−1},ψ_j). For j ∈ G we have |τv_j| ≥ a_j. For θ uniform on [0,2π], P(|r_j+e^{iθ}τv_j| ≥ |τv_j|) ≥ ½, because |r+e^{iθ}w|² − |w|² = |r|² + 2|r||w|cos(θ+θ₀) ≥ 0 if cos(θ+θ₀) ≥ 0. Taking the mean over θ we find θ such that the set
 G_n = {j ∈ J_n : |r_j + e^{iθ}τv_j| ≥ a_j}
@@ -104,7 +105,7 @@ This is stronger than the statement, because log(2/s) ≥ log 2.
 Let K = 32C₂/s, N_l = ⌈K2^l⌉, τ_l = 2^{−l}/c' and F = Σ_{l=−2}^Lτ_lΣ_{i≤N_l}e^{iθ_{l,i}}f_{l,i} with independent f_{l,i} of law λ and independent uniform phases. Then ‖F‖_X ≤ Σ_lτ_lN_l ≤ (1/c')Σ_l(K+2^{−l}) ≤ (K(L+3)+8)/c' ≤ C₃c⁻¹s⁻¹log(2/(cs)), because L+3 ≤ log₂(16B).
 Let j ∉ S_0. If V_j(f_{l,i}) > 2^l, then |τ_l(f_{l,i},ψ_j)| = 2^{−l}V_ja_j > a_j. The number n_j of the pairs (l,i) with this property is a sum of independent 0–1 variables with mean Σ_lN_lq_{l,j} ≥ KΣ_l2^lq_{l,j} ≥ K/8. By (F4) (with the remaining terms and r_j in the role of u) and (F3), P(|r_j+(F,ψ_j)| < a_j) ≤ 2C₂·8/K = s/2. The rest is as in 4.2. ∎
 
-**Theorem 2⁺.** Under the hypothesis of Theorem 2, X is C-large with C = C₄c⁻¹log(2/c). (By the remark that C-large implies (D) with 1/C, this is optimal up to the logarithm.)
+**Theorem 2⁺.** Under the hypothesis of Theorem 2, X is C-large with C = C₄c⁻¹log(2/c). (The order c⁻¹ cannot be improved: for a system with one element ψ and c = sup{|(f,ψ)| : ‖f‖_X ≤ 1}, the best constant is C = 1/c.)
 
 *Proof.* As in 4.1 with J_1 = {a_j > 0}, F_0 = 0. If A_n > 0, choose a finite J' ⊂ J_n with Σ_{J_n∖J'}a_j² ≤ A_n²/8. The closed subspace X_{J'} satisfies (D) with constant c for (ψ_j)_{j∈J'}. Theorem 3⁺ for X_{J'}, the numbers a_j/‖a_{J'}‖, s = ⅛ and r_j = (F_{n−1},ψ_j)/‖a_{J'}‖ gives H ∈ X_{J'} with ‖H‖_X ≤ C₃·8c⁻¹log(16/c)A_n such that |(F_{n−1}+H,ψ_j)| ≥ a_j for all j ∈ J' outside a set S with Σ_Sa_j² ≤ A_n²/8. Put F_n = F_{n−1}+H, J_{n+1} = (J_n∖J') ∪ S. Then A_{n+1} ≤ A_n/2, and the values at the indices of J'∖S are not changed later. The norms add up to at most 16C₃c⁻¹log(16/c). ∎
 
@@ -172,11 +173,30 @@ The remark after Theorem 7 follows from Theorem 5 (for real systems) and Theorem
 
 ## 8. Remarks on the statements
 
-1. The fact quoted from Nazarov (if every (a_j) has some F, then X is C-large for some C) is not used above. It has a short proof: if for every n some a^n, ‖a^n‖ ≤ 1, is not dominated by any F with ‖F‖_X ≤ 4ⁿ, take F for a_j = sup_n2^{−n}a_j^n (then Σa_j² ≤ ⅓); 2ⁿF dominates a^n, so 2ⁿ‖F‖_X > 4ⁿ for all n, which is impossible.
+1. The fact quoted from Nazarov (if every (a_j) has some F, then X is C-large for some C) is not used above. His short proof, for completeness: if for every n some a^n, ‖a^n‖ ≤ 1, is not dominated by any F with ‖F‖_X ≤ 4ⁿ, take F for a_j = sup_n2^{−n}a_j^n (then Σa_j² ≤ ⅓); 2ⁿF dominates a^n, so 2ⁿ‖F‖_X > 4ⁿ for all n, which is impossible.
 2. Cohen's factorization theorem and Kolmogorov's theorem are not needed: k is written down explicitly as a sum of de la Vallée-Poussin kernels.
 3. Theorem 5 needs the hypothesis only for finite systems that are close to the given one in the sense of Proposition K. For a single system in a general homogeneous space the step from "finitely large" to "large" is thereby reduced to the stability of finite largeness under small perturbations ‖Σc_j(φ_j−ψ_j)‖₂ ≤ ε‖c‖. This stability is not obvious, since a perturbation that is small in ℓ² may be large at single small coordinates; it is clear when the perturbation is diagonal (Theorem 4).
 4. (D) is stable under such perturbations (proof of Theorem 6), and so is a lower bound for ∫|ψ_j| (proof of Theorem 5). This is the common reason for the two theorems.
 
-## 9. Literature
+5. *Consistency check for Theorem 5.* Let X = C(𝕋). For a finite Bessel system with ∫|ψ_j| ≥ β and given a_j, Theorem 1 with Y = L¹(𝕋) gives F ∈ L^∞, ‖F‖_∞ ≤ 4β⁻², with |(F,ψ_j)| ≥ a_j; the Fejér means of (1+δ)F have norm ≤ (1+δ)4β⁻² and, if their order is large, still satisfy the finitely many inequalities. So C(𝕋) is C-large for finite systems with every C > 4β⁻², and by Theorem 5 (with β' < β close to β) it is C-large with every C > 4β⁻² for all countable systems with ∫|ψ_j| ≥ β. This is Nazarov's theorem for C(𝕋) (1997, Part 3), so Theorem 5 is consistent with what is known. For U(𝕋) the bound for finite systems is the open point.
 
-To be done after this version is on file.
+## 9. Literature (searched after the proofs were on file)
+
+*Disclosure.* Between 23:54 and 23:55 a web search for works on Nazarov's paper returned, among other results, a page of the public copy of this repository; the result list showed its status lines for N139, N140 and N142 (older results, no proofs, nothing on the present statements). I stopped that query and did not open the page. The proofs in Sections 2–7 were on file at 23:42 and have not been changed since, except for the Jensen step written out in the check in Section 3, the words “and put F = F_{n−1}” in 4.1 and the example after Theorem 2⁺.
+
+| Statement | Found | Verdict |
+|---|---|---|
+| Theorem 1 | Y = L¹(m): F. Nazarov, Algebra i Analiz 9 (1997), no. 2, 272–287, Part 2 (real scalars, constant (3π/2)β⁻² for M = 1). Y = L¹(M,τ), τ a finite trace: F. Lust-Piquard, J. Funct. Anal. 149 (1997), 352–376, Theorem 5. Both choose signs that maximize a functional (Bang's method). | general Y: not found |
+| Theorem 1' | Hilbert space: Bang's lemma. Equal weights a_j = n^{−1/2}, unit vectors with an ℓ^∞ lower estimate, Y* of type 2: W. B. Johnson, answer to MathOverflow question 22587. An L_p plank theorem for equal weights is in the survey of W. Verreault, arXiv:2203.05540, Theorem 4.16. Neither contains Theorem 1'. | not found |
+| Theorems 2, 3 | Iteration over exceptional sets is the method of de Leeuw, Katznelson and Kahane (C. R. Acad. Sci. Paris 285 (1977)), described by Nazarov in Part 1 and by S. Kislyakov, Ann. Inst. Fourier 38 (1988), no. 2, 147–183, "Theorem on massiveness"; there a suitable sign sum is split as G + H with ‖G‖_X ≤ t and ‖H‖₂ small. | not found in this form |
+| Theorem 4 | For X = C(𝕋) the passage from L^∞ to C(𝕋) by convolution with an L¹ function with slowly decreasing coefficients is standard (compare Lust-Piquard, Theorem 3(d), for matrix-valued functions). | known in substance |
+| Theorems 5–7 | Nazarov (Part 3) writes that it is not known whether it is enough to check the finite subsystems of a given system with a uniform estimate. This is a different (harder) statement. | not found |
+
+*Range of Theorem 1.* By W. J. Davis, D. J. H. Garling, N. Tomczak-Jaegermann, J. Funct. Anal. 55 (1984), 110–150, the dual of every C*-algebra is 2-uniformly PL-convex (Haagerup), and a complex Banach lattice of cotype 2 has an equivalent 2-uniformly PL-convex lattice norm; L¹/H¹₀ has cotype 2 (Bourgain) and has no uniformly PL-convex renorming (Pisier). I take these facts from the zbMATH review of the paper and from arXiv:1704.02033, Section 12; I did not read the 1984 paper. If ‖·‖ ≤ ‖·‖' ≤ A‖·‖ and Theorem 1 holds for ‖·‖', it holds for ‖·‖ with the constant kβ²/(2A²M). So Theorem 1 gives a positive answer, for complex lattices of cotype 2 and for duals of C*-algebras, to the question of K. Ball for which spaces Y Nazarov's theorem holds (Handbook of the Geometry of Banach Spaces I (2001), Section 3.4; I know this question from earlier work and did not read it again now). It does not apply to L¹/H¹₀, so it does not settle the case of all spaces of cotype 2.
+
+## 10. Numerical checks (evidence only; temporary scripts outside the repository)
+
+- Theorem 1 for Y = L¹ of finite probability spaces, 400 random systems, phases found by coordinate ascent: |y*(x_j)| was always at least 4 times the bound. The value 4 is what one function gives: |y*(x)| = β against β²/(4M), M ≥ β.
+- Theorem 1' for real ℓ_p, 1.05 ≤ p ≤ 2, s = p−1, 3000 random systems, with R in place of M: the smallest quotient was 1.000, so the constant cannot be improved in this form.
+- (F4): n·P(|u+Σw_ie^{iθ_i}| < 1) ≤ 1.02 in all cases tried (n ≤ 100).
+- Lemma K2 on systems in which every function has a large part of its mass at much higher frequencies: orthonormal, 20000 functions, three blocks: ‖Σc_j(φ_j−ψ_j)‖₂ ≤ 0.20‖c‖, 0.11‖c‖, 0.06‖c‖ for ε = 1, ½, ¼, and Σa_j²/t_j² = 1.14, 1.05, 1.01. Random non-orthogonal Bessel systems, 150 functions, four blocks: 0.11 and 0.06 for ε = 1, ½.

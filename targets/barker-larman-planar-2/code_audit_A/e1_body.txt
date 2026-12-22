@@ -86,3 +86,13 @@ lower loop: F_f iterated from zeta=6.4e-05 near P.  largest relative displacemen
    v=2.622182e+00  ell_K(v)=5.358984322912e-01  ell_K(v+w)-ell_K(v)=1.54e-33  R(v)-R(v-w)=-1.08e-03
 RESULT over 48 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 9.29e-26 ; sup|R(v)-R(v-w)| = 4.266e-02  (w = 2 pi/N) ; variation of ell_K itself 7.72e-05
 
+disc of radius sec(3 pi/12) = 1.41421e+00
+upper loop: F_f iterated from zeta=6.1e-05 near P.  largest relative displacement of the leaving curve inside the corrections 2.88e-08, after them 8.9e-34 ; arrival: sup|r Y'| before the corrections 5.90e-17, after them 2.41e-27
+lower loop: F_f iterated from zeta=6.6e-05 near P.  largest relative displacement of the leaving curve inside the corrections 3.08e-09, after them 1.6e-33 ; arrival: sup|r Y'| before the corrections 4.54e-16, after them 1.32e-26
+RESULT over 36 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 6.31e-23 ; sup|R(v)-R(v-w)| = 7.955e-02  (w = 2 pi/N) ; variation of ell_K itself 5.38e-04
+
+disc of radius sec(3 pi/10) = 1.70130e+00
+upper loop: F_f iterated from zeta=5.9e-05 near P.  largest relative displacement of the leaving curve inside the corrections 5.72e-08, after them 1.9e-33 ; arrival: sup|r Y'| before the corrections 2.82e-17, after them 9.03e-27
+lower loop: F_f iterated from zeta=6.8e-05 near P.  largest relative displacement of the leaving curve inside the corrections 1.31e-09, after them 7.0e-34 ; arrival: sup|r Y'| before the corrections 8.44e-16, after them 1.88e-25
+RESULT over 36 tangent lines: sup|ell_K(v+w)-ell_K(v)| = 1.20e-21 ; sup|R(v)-R(v-w)| = 1.382e-01  (w = 2 pi/N) ; variation of ell_K itself 1.54e-03
+

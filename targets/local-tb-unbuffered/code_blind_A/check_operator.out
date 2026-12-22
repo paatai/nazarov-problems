@@ -1,0 +1,15 @@
+N=4 leaves=5 nodes=9 total prob=1.000000000000
+max relative error |T_0 b_Q - A_Q|, |avg b_Q - 1| : 8.45884209238216e-16
+||T_0||_{2->2} = 8.490,  L = 16
+antisymmetric pairing  int_Q (b_R T b_Q - b_Q T b_R) for R=root, Q=first child, T global:
+   <T b_Q, b_R> - <b_Q, T b_R> = 0.000e+00
+N=7 leaves=19 nodes=37 total prob=1.000000000000
+max relative error |T_0 b_Q - A_Q|, |avg b_Q - 1| : 5.148568931632764e-15
+||T_0||_{2->2} = 69.508,  L = 128
+antisymmetric pairing  int_Q (b_R T b_Q - b_Q T b_R) for R=root, Q=first child, T global:
+   <T b_Q, b_R> - <b_Q, T b_R> = 0.000e+00
+N=10 leaves=85 nodes=169 total prob=1.000000000000
+max relative error |T_0 b_Q - A_Q|, |avg b_Q - 1| : 5.1485689316327505e-15
+||T_0||_{2->2} = 557.304,  L = 1024
+antisymmetric pairing  int_Q (b_R T b_Q - b_Q T b_R) for R=root, Q=first child, T global:
+   <T b_Q, b_R> - <b_Q, T b_R> = 0.000e+00

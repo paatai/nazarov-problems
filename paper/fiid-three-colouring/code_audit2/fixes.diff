@@ -1,0 +1,67 @@
+--- a/main.tex
++++ b/main.tex
+@@ -59,12 +59,12 @@
+ Does $F_2$ have a measurable $3$-coloring?
+ \end{quote}
+-For the shift of $F_2$ on $\{0,1\}^{F_2}$ the same question is Problem~1.1 of the list \cite{AIM}, with the remark ``It is either $3$ or $4$''. Kechris and Marks \cite[Problem~6.61]{KM} ask for the measurable chromatic number of the shift of $F_n$ for all $n$.
++For the shift of $F_2$ on $\{0,1\}^{F_2}$ the same question is Problem~1.1 of the list \cite{AIM}, with the remark ``It is either $3$ or $4$''. Kechris and Marks \cite[Problem~6.61]{KM} ask for the measurable chromatic number of the shift of $F_n$, and for its approximate version, for all $n$.
+ 
+ \subsection{What was known}\label{ss:known}
+-\emph{Large degree.} Rahman and Vir\'ag \cite[Theorem~2.1]{RV} proved that an FIID independent set in $T_d$ has density at most $(1+o(1))\frac{\log d}d$. Hence $\chif(T_d)\ge(1-o(1))\frac d{\log d}$; this improves a bound of Lyons and Nazarov \cite[Section~5]{LN} by a factor two. Bernshteyn \cite[Theorem~1.1]{Ber} proved $\chiG(T_d)\le(1+o(1))\frac d{\log d}$, and the same bound for much more general actions. For $\Gamma=F_n$ these bounds give $\chi^{F_n}_{\mathrm{FIID}}(T_{2n})=(2+o(1))\frac n{\log n}$; see \cite[Section~3]{Ber2}.
++\emph{Large degree.} Rahman and Vir\'ag \cite[Theorem~2.1]{RV} proved that an FIID independent set in $T_d$ has density at most $(1+o(1))\frac{\log d}d$. Hence $\chif(T_d)\ge(1-o(1))\frac d{\log d}$; this improves a bound of Lyons and Nazarov \cite[Section~5]{LN} by a factor two. Bernshteyn \cite[Theorem~1.1]{Ber} proved $\chiG(T_d)\le(1+o(1))\frac d{\log d}$, and the same bound for much more general actions. Later he proved this bound for the measurable chromatic number, with respect to any probability measure, of every Borel graph of maximum degree $d$ without cycles of length at most four \cite[Theorem~3.9]{Ber3}. One can apply this to the graph whose vertices are the copies of $T_d$ with a root and with pairwise different labels, up to isomorphism, and whose edges move the root to a neighbour. This gives $\chif(T_d)\le(1+o(1))\frac d{\log d}$, and so $\chif(T_d)=(1+o(1))\frac d{\log d}$. For $\Gamma=F_n$ these bounds give $\chi^{F_n}_{\mathrm{FIID}}(T_{2n})=(2+o(1))\frac n{\log n}$; see \cite[Section~3]{Ber2}.
+ 
+ \emph{Small degree.} Conley, Marks and Tucker-Drob \cite[Corollary~5.4]{CMT} proved that $d$ colours suffice for every $d\ge3$. So $\chif(T_3)=3$ and $\chif(T_4)\in\{3,4\}$. Thornton \cite[Theorems~1.1, 1.2 and~2.18]{Th} found $\Aut(T_4)$-FIID $4$-colourings in which the fourth colour has arbitrarily small probability, and $\Aut(T_6)$-FIID $5$-colourings in which the fifth colour has arbitrarily small probability. So $\chif(T_6)\le5$, and there are approximate colourings of $T_4$ with $3$ colours and of $T_6$ with $4$ colours. An approximate colouring need not be close to an exact one: the $2$-regular tree has approximate FIID $2$-colourings, but no exact one.
+ 
+-\emph{Random regular graphs.} Molloy and Reed proved that a random $d$-regular graph is asymptotically almost surely not $k$-colourable if $k(1-1/k)^{d/2}<1$; a proof is given in \cite[Theorem~1.3]{SW2}. Shi and Wormald \cite{SW1,SW2} proved that the chromatic number of a random $d$-regular graph is asymptotically almost surely $3$ for $d=4$, $4$ for $d=6$, $3$ or $4$ for $d=5$, $4$ or $5$ for $7\le d\le9$, and $5$ or $6$ for $d=10$. They used a greedy algorithm with forced colours and differential equations; such an algorithm was used before by Achlioptas and Moore \cite{AM} for random graphs of average degree four. Thornton's proof is based on the same algorithm.
++\emph{Random regular graphs.} Molloy and Reed proved that a random $d$-regular graph is asymptotically almost surely not $k$-colourable if $k(1-1/k)^{d/2}<1$; a proof is given in \cite[Theorem~1.3]{SW2}. Shi and Wormald \cite{SW1,SW2} proved that the chromatic number of a random $d$-regular graph is asymptotically almost surely $3$ for $d=4$, $4$ for $d=6$, $3$ or $4$ for $d=5$, $4$ or $5$ for $7\le d\le9$, and $5$ or $6$ for $d=10$. They used a greedy algorithm with forced colours and differential equations. Such algorithms were used before for random graphs of a given average degree $c$. Achlioptas and Molloy \cite{AMo} proved that an algorithm of this kind finds a $k$-colouring asymptotically almost surely if $c\le k\log k-\frac32k$, and that for large $k$ it fails if $c\ge(1+\eps)k\log k$. Achlioptas and Moore \cite{AM} treated the case $c=4$, $k=3$. Thornton's proof is based on the argument of \cite{AM}.
+ 
+ \emph{Lower bounds for factors.} Local rules can be applied to random regular graphs. So bounds like the one of Molloy and Reed carry over to FIID colourings. For three colours and $d=6$ this was done directly on the tree by Aronesty in an unrefereed preprint \cite[Section~1]{Aro}, with an entropy inequality for FIID processes \cite{BGH}; see Remark~\ref{r:entropy}.
+@@ -91,5 +91,5 @@
+ \end{theorem}
+ 
+-The least integer $k$ with $k\log k\ge d-1$ is $(1+o(1))\frac d{\log d}$. So Theorem~\ref{t:all} gives the asymptotically optimal upper bound, with the full symmetry group $\Aut(T_d)$. For the groups $\Gamma$ this asymptotic bound is due to Bernshteyn. For small degrees we obtain the following values.
++The least integer $k$ with $k\log k\ge d-1$ is $(1+o(1))\frac d{\log d}$. So Theorem~\ref{t:all} contains the asymptotically optimal upper bound, which is due to Bernshteyn (see Section~\ref{ss:known}), in an explicit form for every $d$. The number $k\log k$ plays the same role for a greedy algorithm on random graphs \cite{AMo}. For small degrees we obtain the following values.
+ 
+ \begin{theorem}\label{t:small}
+@@ -137,5 +137,5 @@
+ 
+ \subsection{Open questions}
+-(1) Is $\chif(T_5)$ equal to $3$ or to $4$? For $(d,k)=(5,3)$ the inequality \eqref{eq:lower} holds. But \eqref{eq:H} does not hold, and the rule of Section~\ref{ss:rule} has no limit in the sense described above (Remark~\ref{r:sharp}). (2) Which of the two values is right for $7\le d\le12$? One can let the order of the vertices depend on the number of the available colours, as in \cite{SW1,SW2,Th}. This leads to systems of differential equations in place of the single equation \eqref{eq:closed}; we do not pursue this here. (3) The colourings of Theorem~\ref{t:criterion} are not finitary if $d\ge k$ (Remark~\ref{r:finitary}): the colour of a vertex is not determined by the labels in any finite ball. We do not know whether $T_4$ has a finitary $\Aut(T_4)$-FIID $3$-colouring. (4) Does every free probability measure preserving action of $F_2$ have a measurable proper $3$-colouring almost everywhere? By \cite{CMT} four colours suffice.
++(1) Is $\chif(T_5)$ equal to $3$ or to $4$? For $(d,k)=(5,3)$ the inequality \eqref{eq:lower} holds. But \eqref{eq:H} does not hold, and the rule of Section~\ref{ss:rule} has no limit in the sense described above (Remark~\ref{r:sharp}). (2) Which of the two values is right for $7\le d\le12$? One can let the order of the vertices depend on the number of the available colours, as in \cite{SW1,SW2,Th}. This leads to systems of differential equations in place of the single equation \eqref{eq:closed}; we do not pursue this here. (3) The colourings of Theorem~\ref{t:criterion} are not finitary if $d\ge k$ (Remark~\ref{r:finitary}): the colour of a vertex is not determined by the labels in any finite ball. We do not know whether $T_4$ has a finitary $\Aut(T_4)$-FIID $3$-colouring. (4) Does every free probability measure preserving action of $F_2$ have a measurable proper $3$-colouring almost everywhere? By \cite{CMT} four colours suffice. Thornton \cite[Section~4]{Th} mentions questions of the types (3) and (4).
+ 
+ \subsection*{Acknowledgments}
+@@ -317,9 +317,9 @@
+ 
+ \begin{remark}\label{r:sharp}
+-For the rule of Section~\ref{ss:rule} condition \eqref{eq:H} is almost necessary. If $xg'(x)>g(x)$ for some $x\in(0,1)$, then the conclusion of Corollary~\ref{c:stable} is false. Suppose that it is true. Let $Z$ be the final value of the sequence $Z_n(u,v)$ for one directed edge, and let $F(t)=\P(\tim(Z)>t)$. By (M1) the time of $Z$ is one of the numbers $U_w$. So $\P(\tim(Z)=t)=0$ for every $t$, the function $F$ is continuous on $[0,1)$, and $x_n(t)\to F(t)$. Moreover $F(0)=1$, and $F(t)\le1-t$ because $\tim(Z)\le U_v$. Hence $F$ takes every value in $(0,1]$. If $y\in[0,1]$ is a solution of $y=(1-t)g(y)$, then $y\le x_n(t)$ for all $n$ by induction in \eqref{eq:xn}, since $g$ is nondecreasing. So $F(t)$ is the largest solution. Let $R(x)=x/g(x)$. Then $R(F(t))=1-t$, and $R(x)\ne1-t$ for $F(t)<x\le1$. Since $R(1)=1$ and $R$ is continuous, $R(x)>1-t=R(F(t))$ for $F(t)<x\le1$ and $t>0$. As $F$ takes every value in $(0,1]$, the function $R$ is strictly increasing on $(0,1]$. So $R'\ge0$, that is, $xg'\le g$ on $(0,1]$, a contradiction. (Simulations on random $5$-regular graphs with $k=3$ suggest that in this case one chain of forced colourings contains a positive proportion of all vertices.)
++For the rule of Section~\ref{ss:rule} condition \eqref{eq:H} is almost necessary. If $xg'(x)>g(x)$ for some $x\in(0,1)$, then the conclusion of Corollary~\ref{c:stable} is false. Suppose that it is true. Let $Z$ be the final value of the sequence $Z_n(u,v)$ for one directed edge, and let $F(t)=\P(\tim(Z)>t)$. By (M1) the time of $Z$ is one of the numbers $U_w$. So $\P(\tim(Z)=t)=0$ for every $t$, the function $F$ is continuous on $[0,1)$, and $x_n(t)\to F(t)$. Moreover $F(0)=1$, and $F(t)\le1-t$ because $\tim(Z)\le U_v$. Hence $F$ takes every value in $(0,1]$. If $y\in[0,1]$ is a solution of $y=(1-t)g(y)$, then $y\le x_n(t)$ for all $n$ by induction in \eqref{eq:xn}, since $g$ is nondecreasing. So $F(t)$ is the largest solution. Let $R(x)=x/g(x)$. Then $R(F(t))=1-t$, and $R(x)\ne1-t$ for $F(t)<x\le1$. Since $R(1)=1$ and $R$ is continuous, $R(x)>1-t=R(F(t))$ for $F(t)<x\le1$ and $t>0$. As $F$ takes every value in $(0,1]$, the function $R$ is strictly increasing on $(0,1]$. So $R'\ge0$, that is, $xg'\le g$ on $(0,1]$, a contradiction. (In simulations of the rule with $k=3$ on random $5$-regular graphs with $2\cdot10^5$ and $10^6$ vertices one chain of forced colourings contained more than $70\%$ of all vertices.)
+ \end{remark}
+ 
+ \begin{remark}\label{r:finitary}
+-Let $d\ge k$. The colouring $\ph$ is not finitary. More precisely, let $o\in V$, let $r\ge0$ and let $B$ be the ball of radius $r$ around $o$. For almost every choice of the labels in $B$ every colour $c\in[k]$ has positive conditional probability at $o$.
++Suppose that \eqref{eq:H} holds and that $d\ge k$. The colouring $\ph$ is not finitary. More precisely, let $o\in V$, let $r\ge0$ and let $B$ be the ball of radius $r$ around $o$. For almost every choice of the labels in $B$ every colour $c\in[k]$ has positive conditional probability at $o$.
+ 
+ To see this, let $m>0$ be the smallest of the times $U_v$, $v\in B$, and let $W$ be the set of the vertices at distance $r+1$ from $o$. Every vertex of $B$ has at least $d-1\ge k-1$ neighbours that are farther away from $o$. So there is a map $h\colon B\cup W\to[k]$ with $h(o)=c$ such that for every $v\in B$ the neighbours of $v$ that are farther away from $o$ show exactly the $k-1$ colours different from $h(v)$. Let $0<t<m$. Consider the event that for all $w\in W$ we have $U_w<t$, $\pi_w(1)=h(w)$, and $\tim(Z(w,w'))>t$ for the neighbours $w'$ of $w$ outside $B$. By (M2) this event depends only on labels outside $B$. It has positive probability, because these conditions are independent and $\P(\tim(Z(w,w'))>t)=\lim_nx_n(t)=x(t)>0$. Suppose that it occurs. For $w\in W$ and its neighbour $v\in B$ we have $Z(v,w)=(U_w,h(w))$ by \eqref{eq:Z}, and $U_w<t$. By induction on the distance from $o$, starting with the largest distance, every $v\in B\setminus\{o\}$ is forced: if $u$ is the neighbour of $v$ on the path to $o$, then $Z(u,v)$ has the colour $h(v)$ and a time less than $t$, since $U_v\ge m>t$. In the same way \eqref{eq:phi} gives $\ph(\omega)_o=h(o)=c$.
+@@ -437,5 +437,5 @@
+ \theta=\Bigl(1-\frac3k\Bigr)k^{-4/(k-4)}\qquad\text{and}\qquad z=\theta k\,e^{-m/k}.
+ \]
+-Then \eqref{eq:ratio} gives $\P(J_m=3)\ge\frac z3\P(J_m=2)$ and $\P(J_m=4)\ge\frac z4\P(J_m=3)$. Hence
++For $j=2,3$ we have $k-j\ge k-3$ and $\frac{j+1}{k-j-1}\le\frac4{k-4}$. So \eqref{eq:ratio} gives $\P(J_m=3)\ge\frac z3\P(J_m=2)$ and $\P(J_m=4)\ge\frac z4\P(J_m=3)$. Hence
+ \[
+ \P(J_m\ge2)\ge\Bigl(1+\frac z3+\frac{z^2}{12}\Bigr)\P(J_m=2).
+@@ -532,4 +532,7 @@
+ \begin{thebibliography}{99}
+ 
++\bibitem{AMo}
++D.~Achlioptas and M.~Molloy, \emph{The analysis of a list-coloring algorithm on a random graph}, Proceedings of the 38th Annual Symposium on Foundations of Computer Science, IEEE, 1997, 204--212.
++
+ \bibitem{AM}
+ D.~Achlioptas and C.~Moore, \emph{Almost all graphs with average degree $4$ are $3$-colorable}, J. Comput. System Sci. \textbf{67} (2003), no.~2, 441--471.
+@@ -553,4 +556,7 @@
+ A.~Bernshteyn, \emph{Borel fractional colorings of Schreier graphs}, Ann. H. Lebesgue \textbf{5} (2022), 1151--1160; arXiv:2105.11557.
+ 
++\bibitem{Ber3}
++A.~Bernshteyn, \emph{Distributed algorithms, the Lov\'asz Local Lemma, and descriptive combinatorics}, Invent. Math. \textbf{233} (2023), no.~2, 495--542; arXiv:2004.04905.
++
+ \bibitem{Bow}
+ L.~Bowen, \emph{Weak isomorphisms between Bernoulli shifts}, Israel J. Math. \textbf{183} (2011), no.~1, 93--102; arXiv:0812.2718.

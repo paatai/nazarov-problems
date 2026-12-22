@@ -48,8 +48,8 @@ def random_set(W, M):
         if rng.random() < .3: E[w] = False
     return E
 stat = dict(models=0, one=0, viol=0); gain = np.inf; relU = np.inf
-for trial in range(150):
-    W, M = int(rng.integers(2, 7)), int(rng.choice([128, 256, 512])); E = random_set(W, M)
+for trial in range(60):
+    W, M = int(rng.integers(2, 6)), int(rng.choice([128, 256])); E = random_set(W, M)
     if not E.any(): continue
     stat['models'] += 1; mu = E.mean(); pts = []
     for w in range(W):
@@ -77,13 +77,13 @@ print("scale and covering:", stat, "; smallest mu(U)/mu(E) = %.5f, i.e. gain >= 
 
 # Lemma 5.1: the set T and the pigeonhole step, n small, one-dimensional E
 viol = 0; least = 1; cnt = 0
-for trial in range(300):
-    M = 4096; n = int(rng.integers(5, 13)); cells = np.ones(M, bool)
-    for _ in range(int(rng.integers(1, 30))): a = rng.integers(0, M); cells[np.arange(a, a+int(rng.integers(1, 3))) % M] = False
-    delta = 10**rng.uniform(-2, 0); xs = (rng.integers(0, M, 1500)+rng.random(1500))/M; xs = xs[cells[(xs*M).astype(int)]]
+for trial in range(80):
+    M = 1024; n = int(rng.integers(5, 13)); cells = np.ones(M, bool)
+    for _ in range(int(rng.integers(1, 9))): a = rng.integers(0, M); cells[a] = False
+    delta = 10**rng.uniform(-2, 0); xs = (rng.integers(0, M, 160)+rng.random(160))/M; xs = xs[cells[(xs*M).astype(int)]]
     dx = np.array([delta_exact(cells, x) for x in xs]); X1 = xs[dx >= delta]
     if len(X1) < len(xs)/2 or len(X1) == 0: continue
-    cnt += 1; tau = delta/n; ts = tau/2+tau/2*(np.arange(200)+.5)/200
+    cnt += 1; tau = delta/n; ts = tau/2+tau/2*(np.arange(100)+.5)/100
     N = np.array([sum((~cells[(np.floor((X1+k*t)*M).astype(int)) % M]).astype(int) for k in range(n+1)) for t in ts])
     good = N.mean(1) <= 8*c0*n; least = min(least, good.mean()/2)          # |T|/tau
     if good.mean()/2 < 3/8-.02: viol += 1

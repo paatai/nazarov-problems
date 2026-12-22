@@ -15,6 +15,7 @@
 \newtheorem*{problem*}{Problem}
 \newtheorem*{conjecture*}{Conjecture}
 \newtheorem*{question*}{Question}
+\newtheorem*{theorem*}{Theorem}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -36,7 +37,12 @@
 DOI 10.1142/9789814324359\_0106~\cite{NS10}, Section~1.4.3 ``Comments and questions'', last paragraph (p.~8 of the arXiv v1
 PDF).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (range $\frac12<\alpha<1$); paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: the limit
+$L(\alpha,\delta)=\lim_{r\to\infty}r^{-\phi(\alpha)}\log\P\{|n(r)-r^2|>\delta r^\alpha\}$ exists and is known for every $\alpha\in[\frac12,2]$ except $\alpha=1$. For
+$1<\alpha<2$ it is $-\frac23\delta^3$, and both one-sided limits have the same value (December 2026; new for $1<\alpha\le\frac43$). For $\frac12<\alpha<1$ it is
+$-\delta^2/(2c_1)$ with $c_1=\zeta(3/2)/(4\sqrt\pi)$ (earlier result of this project). For $\alpha=2$ it is $-Z_{1+\delta}$ for every $\delta>0$, with the constants $Z_p$ of
+Ghosh and Nishry; this is contained in their paper~\cite{GN19}. Open: $\alpha=1$. Paper on the range $\frac12<\alpha<1$: final (passed two independent paper audits). See
+Section~\ref{sec:our}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -69,64 +75,174 @@ $\phi(\alpha)=3\alpha-2$ for $1\le\alpha\le2$ (and $\phi(\alpha)=2\alpha$ for $\
 For every $\alpha\in(\frac12,2]$ and $\delta>0$, prove that the limit
 $L(\alpha,\delta)=\lim_{r\to\infty}r^{-\phi(\alpha)}\log\P\{|n(r)-r^2|>\delta r^\alpha\}$ exists, and compute it.
 \end{problem*}
+\noindent The value $\alpha=1$ belongs to the question: here $\phi(1)=1$, and the source lists this case separately (``The point $\alpha=1$ corresponds to the classical large
+deviations principle'', \cite[Section~1.4.3]{NS10}). At the endpoint $\alpha=\frac12$, where $\phi(\frac12)=0$, the limit is given by the central limit theorem
+(Section~\ref{sec:prev}).
 
 \section{Previous results}\label{sec:prev}
+Theorem and section numbers for \cite{GN18,GN19,Kr06,NSV08} are those of the arXiv versions.
 \begin{itemize}
-\item \emph{Exponents} \cite[Theorem~1.3]{NS10}: the JLM law above. Moderate range $\frac12<\alpha<1$: Nazarov--Sodin--Volberg
-  \cite{NSV08}; range $1<\alpha<2$: lower bound by Krishnapur~\cite{Kr06}, upper bound in~\cite{NSV08}; $\alpha=2$:
-  Sodin--Tsirelson~\cite{ST05}. The law was derived (non-rigorously, except for the Ginibre process) for the one-component plasma
-  by Jancovici, Lebowitz and Manificat~\cite{JLM93}. For $\alpha>2$ the constant is known: $\log\P\{n(r)>r^\alpha\}
-  =-(\frac12\alpha-1+o(1))r^{2\alpha}\log r$ \cite{Kr06}.
-\item \emph{$\alpha=2$: solved for point probabilities.} Hole probability: $\log\P\{n(r)=0\}=-\frac{e^2}{4}r^4+O(r^{18/5})$
-  (Nishry~\cite{Ni10}).\footnote{The ICM survey \cite[Section~1.4.3]{NS10} prints the constant as $3e^2/4$; this is a misprint,
-  the correct value is $e^2/4$.} Ghosh--Nishry \cite[Theorem~6]{GN19}: for fixed $p\in[0,\infty)\setminus\{1\}$,
+\item \emph{Exponents} \cite[Theorem~1.3]{NS10}: the JLM law above. The moderate range $\frac12<\alpha<1$ is due to Nazarov, Sodin and Volberg~\cite{NSV08}, the case
+  $\alpha=2$ to Sodin and Tsirelson~\cite{ST05}. For $1<\alpha<2$ the proofs give the order $r^{3\alpha-2}$ of $-\log\P$, without $\epsilon$ in the exponent:
+  $\P\{n(r)\ge r^2+\gamma r^\alpha\}\ge\exp(-\gamma^3r^{3\alpha-2}(1+o(1)))$ for $\gamma>0$ (Krishnapur \cite[Theorem~4]{Kr06}), and
+  $\P\{|n(r)-r^2|>r^\alpha\}\le\exp(-cr^{3\alpha-2})$ with an unspecified $c>0$ \cite[Section~3]{NSV08}. The law was derived (non-rigorously, except for the Ginibre
+  process) for the one-component plasma by Jancovici, Lebowitz and Manificat~\cite{JLM93}. For $\alpha>2$ the constant is known, with another normalization:
+  $\log\P\{n(r)\ge r^2+\gamma r^\alpha\}=-(\frac\alpha2-1+o(1))\gamma^2r^{2\alpha}\log r$ \cite[Theorem~3]{Kr06}.
+\item \emph{$\alpha=\frac12$.} The number $n(r)$ is asymptotically normal \cite[Corollary~1.2]{NS10} and $\operatorname{Var}n(r)\sim c_1r$ \cite{FH99}. So the limit exists and
+  equals $\log\P\{|\xi|>\delta/\sqrt{c_1}\}$, where $\xi$ is a standard Gaussian random variable.
+\item \emph{$\alpha=2$.} Hole probability: $\log\P\{n(r)=0\}=-\frac{e^2}{4}r^4+O(r^{18/5})$ (Nishry~\cite{Ni10}).\footnote{The ICM survey \cite[Section~1.4.3]{NS10} prints
+  the constant as $3e^2/4$, as in the first arXiv version of~\cite{Ni10}. The second version has the correct value $e^2/4$.} Ghosh and Nishry \cite[Theorem~6]{GN19}: for
+  fixed $p\in[0,\infty)\setminus\{1\}$,
   \[
   \P\{n(r)=\lfloor pr^2\rfloor\}=\exp\bigl(-Z_pr^4+O(r^2\log^2r)\bigr),\qquad Z_p=\Bigl|\int_p^{q(p)}x\log x\,dx\Bigr|,
   \]
   where for $p\in(0,1)\cup(1,e)$, $q\ne p$ solves $p(\log p-1)=q(\log q-1)$, and $q=e$ for $p=0$, $q=0$ for $p\ge e$. Explicitly
   \cite[Remark~4]{GN19}, $Z_p=\bigl|\frac14[q^2(2\log q-1)-p^2(2\log p-1)]\bigr|$ for $p\in(0,e)\setminus\{1\}$ and
-  $Z_p=\frac14p^2(2\log p-1)$ for $p\ge e$; $Z_0=\frac{e^2}4$. If the error term is locally uniform in $p$, this gives
-  $L(2,\delta)=-\min(Z_{1-\delta},Z_{1+\delta})$ for $0<\delta<1$ and $L(2,\delta)=-Z_{1+\delta}$ for $\delta\ge1$ (deduction
-  of the project's openness check; not stated in this form in the literature).
-\item \emph{$\frac43<\alpha<2$: point probabilities.} Ghosh--Nishry \cite[Theorem~5.2]{GN18}: for fixed $b\ne0$ and
-  $a\in(\frac43,2)$, $\P\{n(R)=R^2+bR^a\}=\exp\bigl(-\frac{2|b|^3}{3}R^{3a-2}(1+o(1))\bigr)$. This suggests
-  $L(\alpha,\delta)=-\frac23\delta^3$; the tail version needs uniformity in $b$.
-\item \emph{$1<\alpha\le\frac43$: lower bound only.} ``The lower bound in the above asymptotics can, in fact, be shown to hold for
-  $a\in(1,2)$, and it is plausible that the results hold in this range.'' \cite[Section~5]{GN18}.
-\item \emph{$\frac12<\alpha\le1$: exponents only} \cite{NSV08}. Even in the Jancovici--Lebowitz--Manificat prediction for
-  Coulomb systems the constant at $\alpha=1$ is missing: ``It seems that no such expression is known for $a=1$''
-  \cite[Remark~5.1]{GN18}. A Gaussian moderate deviation principle would give $L(\alpha,\delta)=-\delta^2/(2c_1)$ for
-  $\frac12<\alpha<1$ (heuristic value recorded in the project's openness check; not proved).
-\item \emph{What remains:} existence and value of $L(\alpha,\delta)$ for $\frac12<\alpha\le\frac43$ (with only the lower bound
-  $-\frac23\delta^3$ on $(1,\frac43]$), and the tail versions (uniformity in $b$, resp.\ $p$) for $\frac43<\alpha\le2$.
-\item \emph{Most recent confirmation of openness:} the Ghosh--Nishry survey (2018) quoted above. Later JLM-type results concern
-  other models, e.g.\ the hierarchical Coulomb gas (Nishry--Yakir~\cite{NY25}); no later GEF result was found (OpenAlex, arXiv
-  and web searches, 2026-12-06).
+  $Z_p=\frac14p^2(2\log p-1)$ for $p\ge e$; $Z_0=\frac{e^2}4$. The upper bound is proved there for the events $\{n(r)\le pr^2\}$, $p<1$, and $\{n(r)\ge pr^2\}$, $p>1$
+  (\cite[Section~4.4]{GN19}; for $p>1$ the details are left to the reader). So $\log\P\{n(r)\le pr^2\}=-(Z_p+o(1))r^4$ for $p<1$, the same holds for $\{n(r)\ge pr^2\}$ and
+  $p>1$, and the limit $L(2,\delta)$ follows by continuity of $Z_p$. It is $-Z_{1+\delta}$ for every $\delta>0$, see Section~\ref{sec:our}. This answer to the question is not
+  stated in~\cite{GN19}.
+\item \emph{$\frac43<\alpha<2$.} For fixed $b\ne0$, $\P\{n(r)=\lfloor r^2+br^\alpha\rfloor\}=\exp\bigl(-\frac{2|b|^3}{3}r^{3\alpha-2}(1+o(1))\bigr)$
+  (Ghosh and Nishry \cite[Theorem~5.2]{GN18}, \cite[(8.1)]{GN19}; stated without a written proof). The tail version is not stated.
+\item \emph{$1<\alpha\le\frac43$.} Only the order $r^{3\alpha-2}$. ``The lower bound in the above asymptotics can, in fact, be shown to hold for
+  $a\in(1,2)$, and it is plausible that the results hold in this range.'' \cite[Section~5]{GN18}; similarly \cite[Section~8.2]{GN19}.
+\item \emph{$\alpha=1$.} For the zeros of $F$ only the exponent is known \cite{NSV08}, and no explicit value of the limit has been conjectured. For the Ginibre process the
+  rate function at $\alpha=1$ is explicit: \cite[(2.9a)--(2.9b)]{JLM93}, proved by Fenzl and Lambert \cite[Proposition~1.2]{FL22}.
+\item \emph{What remained before our work:} the existence and the value of $L(\alpha,\delta)$ for $\frac12<\alpha\le\frac43$, and the tail version for
+  $\frac43<\alpha<2$.
+\item \emph{Most recent confirmation of openness:} the two papers of Ghosh and Nishry quoted above (2018, 2019). Later results of this type concern other models, e.g.\ the
+  hierarchical Coulomb gas (Nishry and Yakir~\cite{NY25}). No later result on the zeros of $F$ was found (searches of 2026-12-06, repeated on 2026-12-21).
 \end{itemize}
 
-\section{Our progress}
-verified (passed hostile audit and blind reconstruction) --- partial result (range $\frac12<\alpha<1$).
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- partial result. The state of the question, by $\alpha$:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lll@{}}
+\hline
+$\alpha$ & $L(\alpha,\delta)$ & source\\ \hline
+$\frac12$ & $\log\P\{|\xi|>\delta/\sqrt{c_1}\}$, $\xi$ standard normal & known: central limit theorem \cite{NS10,FH99}\\
+$(\frac12,1)$ & $-\delta^2/(2c_1)$ & new: first pass, below\\
+$1$ & not known & \textbf{open}\\
+$(1,\frac43]$ & $-\frac23\delta^3$ & new: second pass, below\\
+$(\frac43,2)$ & $-\frac23\delta^3$ & constant known from \cite{GN19,GN18}; proof below\\
+$2$ & $-Z_{1+\delta}$ & known: contained in \cite{GN19}; second proof below\\ \hline
+\end{tabular}
+\end{center}
 
+\subsection*{The range $1<\alpha<2$ (second pass, December 2026)}
+Put $\psi(x)=x\log x-x+1$ for $x>0$ and $\psi(0)=1$. Then $\psi'=\log$, and $p$ and $q(p)$ are the endpoints of the interval $\{x\ge0:\psi(x)<\psi(p)\}$. Integration by parts gives
+\[
+Z_p=\int_0^\infty\bigl(\psi(p)-\psi(x)\bigr)_+\,dx\qquad(p\ge0,\ p\ne1).
+\]
+So $Z_p$ is a continuous and strictly increasing function of $\psi(p)$, and $Z_{1+\varepsilon}=\frac23|\varepsilon|^3(1+O(\varepsilon))$ as $\varepsilon\to0$.
+\begin{theorem*}
+Let $1<\alpha<2$ and $\delta>0$. Then
+\[
+\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2>\delta r^\alpha\}}{r^{3\alpha-2}}=\lim_{r\to\infty}\frac{\log\P\{n(r)-r^2<-\delta r^\alpha\}}{r^{3\alpha-2}}=-\tfrac23\,\delta^3 ,
+\]
+so $L(\alpha,\delta)=-\frac23\delta^3$. More precisely, for $1<\alpha\le2$ and $\delta>0$ \textup{(}and $\delta<1$ for the lower sign if $\alpha=2$\textup{)},
+\[
+\log\P\{\pm(n(r)-r^2)>\delta r^\alpha\}=-r^4Z_{1\pm\delta r^{\alpha-2}}+O(r^\alpha\log r)\qquad(r\to\infty).
+\]
+\end{theorem*}
+\noindent\emph{Proof.} Let $R=r^2$, $\lambda_k=e^{-R}R^k/k!$, so $\sum_k\lambda_k=1$, and let $A_t$ be the mean of $\log|F|-\frac12t^2$ over the circle $|z|=t$. By Stirling's
+formula $-\log\lambda_k=R\psi(k/R)+\frac12\log(2\pi k)+O(1)$ for $k\ge1$, and $-\log\lambda_0=R$. For $S>0$ let $W_S$ be the set of all integers $k\ge0$ with $R\psi(k/R)\le S$;
+these are consecutive integers, since $\psi$ is convex. Let $m=R\pm\delta r^\alpha+O(1)$ be a real number, $m>0$, and $Q=R\psi(m/R)$. As $\psi(1+x)$ is comparable to $x^2$ for bounded
+$x$, $Q$ is of order $r^{2\alpha-2}$, and for each $C$ the set $W_{Q+C\log r}$ has $O(r^\alpha)$ elements; both the latter and $Q/\log r\to\infty$ use $\alpha>1$. Moreover
+\begin{equation*}
+\sum_{k\ge0}\bigl(Q-R\psi(k/R)\bigr)_+=R^2Z_{m/R}+O(Q),\tag{1}
+\end{equation*}
+because the sum is $R^2$ times a Riemann sum, with mesh $1/R$, of a function that increases up to $x=1$, decreases afterwards, and is bounded by $Q/R$.
+
+(i) \emph{Jensen's formula.} Let $E=\{n(r)\ge m\}$ if $m>R$, $E=\{n(r)\le m\}$ if $m<R$, and $\rho=\sqrt m$. On $E$ the disc $\{|z|<t\}$ contains at least $m$ zeros for
+$r\le t\le\rho$, respectively at most $m$ zeros for $\rho\le t\le r$. In both cases Jensen's formula for the radii $r$ and $\rho$ gives $A_r\le A_\rho-\frac12Q$. Moreover
+$\P\{A_\rho\ge3\log r\}\le e^{1-r^6/2}$: by Jensen's inequality and Parseval's identity $2A_\rho\le\log\sum_ka_k|\zeta_k|^2$ with $a_k=e^{-m}m^k/k!$, and
+$\E\exp(\frac12\sum_ka_k|\zeta_k|^2)=\prod_k(1-\frac12a_k)^{-1}\le e$, so Chebyshev's inequality at the level $r^6$ applies. Hence
+\begin{equation*}
+\P(E)\le e^{1-r^6/2}+\P\{A_r\le-s\},\qquad s=\tfrac12Q-3\log r.\tag{2}
+\end{equation*}
+
+(ii) \emph{A negative moment at $M$ equidistant points.} Let $s\ge1$, let $W$ be a set of $M$ consecutive integers $k\ge0$, $\tau=2-\frac1s$, and $G_j=e^{-R/2}F(re^{2\pi ij/M})$ for
+$0\le j<M$. Now $A_r$ is an average, over the rotations of the circle, of means over $M$ equidistant points. The exponential function is convex and the law of $F$ is invariant under
+rotations, so $\E e^{-\tau MA_r}\le\E\prod_j|G_j|^{-\tau}$. The covariance matrix $\Gamma$ of $(G_j)$ is circulant; its diagonal entries are $1$ and its eigenvalues are
+$M\sum_{k\equiv l\,(\mathrm{mod}\,M)}\lambda_k$, $0\le l<M$. As $W$ meets every residue class once, $\det\Gamma\ge\prod_{k\in W}M\lambda_k$. We expand
+$\prod_j(|G_j|^{-\tau}\mathbf 1_{\{|G_j|\le1\}}+1)$ over the sets $J$ of indices. The density of $(G_j)_{j\in J}$ is at most $(\pi^{|J|}\det\Gamma_J)^{-1}$, where $\Gamma_J$ is the
+submatrix of $\Gamma$ with these indices; $\det\Gamma\le\det\Gamma_J$ by the inequalities of Fischer and Hadamard; and $\int_{|w|\le1}|w|^{-\tau}\,dA(w)=2\pi s$. So
+$\E\prod_j|G_j|^{-\tau}\le(1+2s)^M/\det\Gamma$, and by Chebyshev's inequality
+\begin{equation*}
+\P\{A_r\le-s\}\le e^{-2Ms+M}(1+2s)^M\prod_{k\in W}(M\lambda_k)^{-1}.\tag{3}
+\end{equation*}
+
+(iii) \emph{Upper bound for the probabilities.} Take $s$ from \textup{(2)} and $W=W_{2s}$ in \textup{(3)}. Then $M=O(r^\alpha)$, and $M\ge r$ for large $r$, because $\psi(1+x)\le x^2$ for $x\ge0$. As
+$k=O(r^2)$ on $W$, we have $\frac12\log(2\pi k)\le\log M+C$ and $-\log(M\lambda_k)\le R\psi(k/R)+C$ there. Therefore
+\[
+\log\P\{A_r\le-s\}\le-\sum_{k\ge0}\bigl(2s-R\psi(k/R)\bigr)_++CM(1+\log s)=-R^2Z_{m/R}+O(r^\alpha\log r),
+\]
+by \textup{(1)} and $2s=Q-6\log r$. With $m=R\pm\delta r^\alpha$ and \textup{(2)} this proves the upper bounds; the first term in \textup{(2)} is negligible, since $R^2Z_{m/R}=O(r^4)$.
+
+(iv) \emph{Lower bound for the probabilities.} Let $m$ be the integer $\lfloor R+\delta r^\alpha\rfloor+1$, respectively $\lceil R-\delta r^\alpha\rceil-1$. Suppose that $|\zeta_m|\ge1$ and
+$|\zeta_k|\sqrt{\lambda_k}\le\sqrt{\lambda_m}/(4(k-m)^2)$ for all $k\ne m$. As $\frac14\cdot2\cdot\frac{\pi^2}6<1$, the $m$-th term of the series of $F$ dominates the sum of all the
+others on $|z|=r$, and $n(r)=m$ by Rouch\'e's theorem. The probability of this event is $e^{-1}\prod_{k\ne m}(1-e^{-t_k^2})$ with $t_k^2=\lambda_m/(16(k-m)^4\lambda_k)$. By Stirling's
+formula $\log(1/t_k^2)\le Q-R\psi(k/R)+C\log r$ for $k\le C'r^2$, and $t_k^2\ge e^{k/2}$ for $k>C'r^2$, if $C'$ is large. So the $k$ with $t_k^2\ge r$ contribute $O(1)$ to
+$-\log\P$. The other $k$ lie in $W_{Q+(C+1)\log r}$ and contribute at most $(Q-R\psi(k/R))_++C\log r+1$ each. By \textup{(1)}, $-\log\P\le R^2Z_{m/R}+O(r^\alpha\log r)$, and
+replacing $m/R$ by $1\pm\delta r^{\alpha-2}$ changes $R^2Z_{m/R}$ by $O(r^\alpha)$.
+
+(v) \emph{Conclusion.} For $\alpha<2$, $r^4Z_{1\pm\delta r^{\alpha-2}}=(\frac23\delta^3+o(1))\,r^{3\alpha-2}$, and $r^\alpha\log r=o(r^{3\alpha-2})$ because $\alpha>1$. The two-sided probability lies
+between the larger one-sided probability and twice this probability. \qed
+
+\smallskip\noindent\emph{Remarks.} The number of sample points is about $2\delta r^\alpha$, which is the number of Taylor coefficients that have to be small. An argument with about $r^2$ points would
+have an error of order $r^2\log r$, which is small compared with $r^{3\alpha-2}$ only for $\alpha>\frac43$. The proof also gives
+$\P\{n(r)=\lfloor r^2+br^\alpha\rfloor\}=\exp(-(\frac23|b|^3+o(1))r^{3\alpha-2})$ for all $b\ne0$ and $1<\alpha<2$. Finally, it works for every scale $t=t_r$ with
+$t/(r\sqrt{\log r})\to\infty$ and $t=O(r^2)$: then $\log\P\{\pm(n(r)-r^2)>t\}=-r^4Z_{1\pm t/r^2}+O(t\log r)$ (for the lower sign let $t/r^2$ stay below a constant less than $1$), and for
+$t=o(r^2)$ this is $-(\frac23+o(1))\,t^3/r^2$.
+
+\subsection*{The case $\alpha=2$}
+\emph{For every $\delta>0$, $L(2,\delta)=-Z_{1+\delta}$.} For $0<\delta<1$ the theorem gives $L(2,\delta)=-\min(Z_{1-\delta},Z_{1+\delta})$, and
+\[
+\psi(1-\delta)-\psi(1+\delta)=-\int_0^\delta\log(1-u^2)\,du>0 ,
+\]
+so $Z_{1+\delta}<Z_{1-\delta}$: for large $r$ an excess of zeros is more likely than a deficiency of the same size. For $\delta\ge1$ the event $\{n(r)-r^2<-\delta r^2\}$ is empty. The two tails are
+contained in~\cite{GN19}, see Section~\ref{sec:prev}; the proof above is a second proof.
+
+\subsection*{The range $\frac12<\alpha<1$ (first pass)}
 \begin{quote}
 \textbf{Theorem.} Let $n(R)$ be the number of zeros of the Gaussian entire function in $\{|z|<R\}$. Then $\operatorname{Var}n(R)=c_1R+O(1)$ with
-$c_1=\zeta(3/2)/(4\sqrt\pi)$, and for every scale $t_R$ with $t_R/\sqrt R\to\infty$ and $t_R(\log R)^{15}/R\to0$,
+$c_1=\zeta(3/2)/(4\sqrt\pi)$, and for every scale $t_R$ with $t_R/\sqrt R\to\infty$ and $t_R(\log R)^{15}/R\to0$, and every $x>0$,
 \[
-\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2>zt_R\}=\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2<-zt_R\}=-\frac{z^2}{2c_1}.
+\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2>xt_R\}=\lim_{R\to\infty}\frac{R}{t_R^2}\log\mathbb P\{n(R)-R^2<-xt_R\}=-\frac{x^2}{2c_1}.
 \]
 In particular, for $\frac12<\alpha<1$ and $\delta>0$,
-$\lim_{R\to\infty}R^{1-2\alpha}\log\mathbb P\{|n(R)-R^2|>\delta R^\alpha\}=-\frac{\delta^2}{2c_1}=-\frac{2\sqrt\pi}{\zeta(3/2)}\delta^2$:
-the exact constant in the Jancovici--Lebowitz--Manificat law on this range.
+$L(\alpha,\delta)=-\frac{\delta^2}{2c_1}=-\frac{2\sqrt\pi}{\zeta(3/2)}\delta^2$.
 \end{quote}
 Method: reduction of $n(R)$ to increments of the argument along arcs of the circle, a decoupling lemma (blocks of polylogarithmic length
-separated by short gaps, extending Nazarov--Sodin--Volberg's Lemma 12 via their almost-independence lemmas), and the G\"artner--Ellis
-theorem. The variance constant is classical (Forrester--Honner; Shiffman--Zelditch; Kiro--Nishry). Open: $\alpha=1$ and $1<\alpha\le\frac43$.
+separated by short gaps, extending Lemma~12 of Nazarov, Sodin and Volberg~\cite{NSV08} via their almost-independence lemmas), and the G\"artner--Ellis
+theorem. The variance constant is classical (Forrester--Honner; Shiffman--Zelditch; Kiro--Nishry).
 
-Audit record: \texttt{targets/jlm-constants/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Gaussian moderate deviations for the number of zeros
-of the Gaussian entire function} (\texttt{paper/jlm-constants/main.pdf}, 16~pp.; paper final, passed two independent paper audits).
+\smallskip\noindent\emph{Credit.} The constant $\frac23$ was found by Ghosh and Nishry, who also announced the lower bound for all $1<\alpha<2$. New as far as we can tell: for
+$1<\alpha\le\frac43$ the upper bound for the probability with this constant, and hence the existence of the limit; and the result for $\frac12<\alpha<1$. Jensen's formula and a dominant Taylor coefficient are
+the tools of \cite{ST05,Kr06,Ni10,GN19}. The estimate in (ii), by negative moments at equidistant points with a circulant covariance matrix, is a variant of the method of Buckley, Nishry, Peled and
+Sodin for hole probabilities in the unit disc \cite[Section~2.1, Lemmas~10 and~15]{BNPS18}. The new step is the choice of only about $r^\alpha$ points.
+
+\smallskip\noindent\emph{Still open:} $\alpha=1$, that is, the existence and the value of $\lim_{r\to\infty}r^{-1}\log\P\{|n(r)-r^2|>\delta r\}$. In the proof above the main term and the error would
+have the orders $r$ and $r\log r$. More generally, the asymptotics is not known for deviations between $r(\log r)^{-15}$ and $r(\log r)^{1/2}$. One expects that $L(1,\delta)$ behaves like $-\delta^2/(2c_1)$ for small $\delta$ and like $-\frac23\delta^3$ for large $\delta$; this is not proved.
+
+\smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\smallskip
+{\raggedright\noindent
+Audit records: \texttt{targets/jlm-constants-2/AUDIT.md} ($1<\alpha\le2$); \texttt{targets/jlm-constants/AUDIT.md} ($\frac12<\alpha<1$).\\
+Paper on the range $\frac12<\alpha<1$: Curated by Paata Ivanisvili, \emph{Gaussian moderate deviations for the number of zeros
+of the Gaussian entire function} (\texttt{paper/jlm-constants/main.pdf}, 16~pp.; passed two independent paper audits). Its remarks on the range $1<\alpha<2$ are superseded by the
+theorem above.\par}
 
 \begin{thebibliography}{99}
+\bibitem{BNPS18} J.~Buckley, A.~Nishry, R.~Peled and M.~Sodin, \emph{Hole probability for zeroes of Gaussian Taylor series with finite radii of convergence},
+Probab.\ Theory Related Fields \textbf{171} (2018), no.~1--2, 377--430; DOI 10.1007/s00440-017-0782-0; arXiv:1602.03076.
 \bibitem{FH99} P.~J.~Forrester and G.~Honner, \emph{Exact statistical properties of the zeros of complex random polynomials},
 J.\ Phys.\ A \textbf{32} (1999), 2961--2981.
+\bibitem{FL22} M.~Fenzl and G.~Lambert, \emph{Precise deviations for disk counting statistics of invariant determinantal processes}, Int.\ Math.\ Res.\ Not.\ IMRN
+\textbf{2022}, no.~10, 7420--7494; DOI 10.1093/imrn/rnaa341; arXiv:2003.07776.
 \bibitem{GN18} S.~Ghosh and A.~Nishry, \emph{Point processes, hole events, and large deviations: random complex zeros and Coulomb
 gases}, Constr.\ Approx.\ \textbf{48} (2018), 101--136; arXiv:1810.03268.
 \bibitem{GN19} S.~Ghosh and A.~Nishry, \emph{Gaussian complex zeros on the hole event: the emergence of a forbidden region},
@@ -140,7 +256,7 @@ Congress of Mathematicians (Hyderabad, 2010), Vol.~III, Hindustan Book Agency, N
 \bibitem{NSV08} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The Jancovici--Lebowitz--Manificat law for large fluctuations of random
 complex zeroes}, Comm.\ Math.\ Phys.\ \textbf{284} (2008), 833--865; arXiv:0707.3863.
 \bibitem{Ni10} A.~Nishry, \emph{Asymptotics of the hole probability for zeros of random entire functions}, Int.\ Math.\ Res.\
-Not.\ IMRN (2010); arXiv:0903.4970.
+Not.\ IMRN \textbf{2010}, no.~15, 2925--2946; arXiv:0903.4970 (version~2 of 2016 corrects the constant).
 \bibitem{NY25} A.~Nishry and O.~Yakir, \emph{Large charge fluctuations in the hierarchical Coulomb gas}, Probab.\ Math.\ Phys.\
 \textbf{6} (2025), no.~4, 1245--1290; DOI 10.2140/pmp.2025.6.1245.
 \bibitem{ST05} M.~Sodin and B.~Tsirelson, \emph{Random complex zeroes. III. Decay of the hole probability}, Israel J.\ Math.\

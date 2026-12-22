@@ -273,3 +273,14 @@ measure $O(2^{-n})$; by the Borel--Cantelli lemma the matchings converge.
 \emph{Still open:} one-ended amenable groups of exponential growth, e.g.\ $BS(1,2)$ with generators $a^{\pm1},t^{\pm1}$.
 ```
 Bibliography data used: E. Csóka, G. Lippner, *Invariant random matchings in Cayley graphs*, Groups Geom. Dyn. 11 (2017) 211–243, arXiv:1211.2374; M. Bowen, G. Kun, M. Sabok, arXiv:2106.01988; A. S. Kechris, S. Solecki, S. Todorcevic, *Borel chromatic numbers*, Adv. Math. 141 (1999) 1–44; L. Lovász, M. D. Plummer, *Matching Theory*, North-Holland 1986; M. DeVos, B. Mohar, arXiv:1110.4885; W. Imrich, N. Seifter, Discrete Math. 73 (1989) 111–117.
+
+## Errata after the audit (21 December 2026, 23:58 PT)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found no mathematical error. The following corrections concern references and wording; the text above is otherwise unchanged.
+
+1. **Lemma 2, Section 10, bibliography.** The journal version is E. Csóka, G. Lippner, *Invariant random perfect matchings in Cayley graphs*, Groups Geom. Dyn. 11 (2017), no. 1, 211–243, Lemma 2.6 and Corollary 2.7 (= Lemma 2.5 and Corollary 2.6 of arXiv:1211.2374v1).
+2. **Section 8, item 3.** Replace "In the proof this corresponds to X_j = 0" by: "In the proof, step (4) fails for the points deep inside I_j, and X_j counts only the edges at the outer boundary of I_{j+1}; so I_j may grow like the balls of G."
+3. **Section 9, "Open".** The list of examples is superseded: one-ended amenable groups of exponential growth are settled in `targets/fiid-matching-exponential`.
+4. **Section 10.** Question 5.1 of Kun asks for which groups every free p.m.p. ergodic action and every generating set gives a measurable perfect matching; it does not restate the problem.
+5. **Corollary 2, last sentence.** By Bowen–Kun–Sabok, Proposition 9.7, it also holds when Cay(Γ,S) is bipartite.
+6. **Section 12 (sheet text).** Not used as proposed: Theorem 1 is contained in Theorem 1 of `targets/fiid-matching-exponential`, because a p.m.p. graphing whose components are isomorphic to an amenable vertex-transitive graph is hyperfinite (blind reconstruction of that target, remark at the end of Section 10). The sheet mentions the different proof.

@@ -1,0 +1,96 @@
+--- a/main.tex
++++ b/main.tex
+@@ -196,5 +196,5 @@
+ 
+ \subsection{The law of the messages}
+-We write $\tim(Z)$ for the time of a signal $Z$ and put $\tim(\none)=\infty$. The recursion \eqref{eq:Zn} is the same for all directed edges. So the law of the pair $(Z_n(u,v),Z_{n+1}(u,v))$ does not depend on $(u,v)$. For $0\le t<1$ let
++We write $\tim(Z)$ for the time of a signal $Z$ and put $\tim(\none)=\infty$. The recursion \eqref{eq:Zn} is the same for all directed edges. So the law of the pair $(Z_n(u,v),Z_{n+1}(u,v))$ does not depend on $(u,v)$. For $0\le t\le1$ let
+ \[
+ x_n(t)=\P\bigl(\tim(Z_n(u,v))>t\bigr).
+@@ -210,35 +210,35 @@
+ 
+ \begin{lemma}\label{l:law}
+-Suppose that \eqref{eq:H} holds, and let $0<T<1$.
++Suppose that \eqref{eq:H} holds.
+ \begin{itemize}
+-\item[(a)] For every $t\in[0,T]$ the equation $x=(1-t)g(x)$ has exactly one solution $x(t)$ in $[0,1]$. It is positive, and $x_n\to x$ uniformly on $[0,T]$.
+-\item[(b)] There are $M<1$ and $n_0$ such that $(1-t)g'(x_n(t))\le M$ for all $t\in[0,T]$ and $n\ge n_0$.
+-\item[(c)] There is $L\ge1$ such that $|x_n(t)-x_n(s)|\le L|t-s|$ for all $n\ge0$ and $s,t\in[0,T]$.
++\item[(a)] For every $t\in[0,1]$ the equation $x=(1-t)g(x)$ has exactly one solution $x(t)$ in $[0,1]$. It is positive for $t<1$, and $x_n\to x$ uniformly on $[0,1]$.
++\item[(b)] There are $M<1$ and $n_0$ such that $(1-t)g'(x_n(t))\le M$ for all $t\in[0,1]$ and $n\ge n_0$.
++\item[(c)] There is $L\ge1$ such that $|x_n(t)-x_n(s)|\le L|t-s|$ for all $n\ge0$ and $s,t\in[0,1]$.
+ \end{itemize}
+ \end{lemma}
+ 
+ \begin{proof}
+-(a) By Lemma~\ref{l:g}, $g>0$ on $[0,1]$. The function $R(x)=x/g(x)$ has the derivative $(g-xg')/g^2$, which is positive on $(0,1]$ by \eqref{eq:H}, and $R(0)=0$, $R(1)=1$. So $R$ is an increasing homeomorphism of $[0,1]$. The unique solution is $x(t)=R^{-1}(1-t)$. It is continuous in $t$, and positive for $t<1$. Since $g$ is nondecreasing and $x_1\le1=x_0$, induction in \eqref{eq:xn} gives $x_n\le x_{n-1}$ for all $n\ge1$. Since $x_0\ge x(t)$, induction also gives $x_n(t)\ge x(t)$. So $x_n(t)$ decreases to a solution of the equation, that is, to $x(t)$. The functions $x_n$ and $x$ are continuous on $[0,T]$. By Dini's theorem the convergence is uniform.
++(a) By Lemma~\ref{l:g}, $g>0$ on $[0,1]$. The function $R(x)=x/g(x)$ has the derivative $(g-xg')/g^2$, which is positive on $(0,1]$ by \eqref{eq:H}, and $R(0)=0$, $R(1)=1$. So $R$ is an increasing homeomorphism of $[0,1]$. The unique solution is $x(t)=R^{-1}(1-t)$. It is continuous in $t$, and positive for $t<1$. Since $g$ is nondecreasing and $x_1\le1=x_0$, induction in \eqref{eq:xn} gives $x_n\le x_{n-1}$ for all $n\ge1$. Since $x_0\ge x(t)$, induction also gives $x_n(t)\ge x(t)$. So $x_n(t)$ decreases to a solution of the equation, that is, to $x(t)$. The functions $x_n$ and $x$ are continuous on $[0,1]$. By Dini's theorem the convergence is uniform.
+ 
+-(b) By (a) the functions $(1-t)g'(x_n(t))$ converge uniformly on $[0,T]$ to $(1-t)g'(x(t))=x(t)g'(x(t))/g(x(t))$. By \eqref{eq:H} this limit is smaller than $1$ at every $t\in[0,T]$. It is continuous, so its maximum on $[0,T]$ is smaller than $1$.
++(b) By (a) the functions $(1-t)g'(x_n(t))$ converge uniformly on $[0,1]$ to $(1-t)g'(x(t))=x(t)g'(x(t))/g(x(t))$. This limit is smaller than $1$ at every $t\in[0,1]$: for $t<1$ by \eqref{eq:H}, and for $t=1$ because $x(1)=0$. It is continuous, so its maximum on $[0,1]$ is smaller than $1$.
+ 
+-(c) By \eqref{eq:xn}, $x_n$ is a polynomial in $t$. Let $\lambda_n$ be the maximum of $|x_n'|$ on $[0,T]$. We have $x_n'=-g(x_{n-1})+(1-t)g'(x_{n-1})x_{n-1}'$. So $\lambda_n\le1+M\lambda_{n-1}$ for $n>n_0$, and the sequence $\lambda_n$ is bounded.
++(c) By \eqref{eq:xn}, $x_n$ is a polynomial in $t$. Let $\lambda_n$ be the maximum of $|x_n'|$ on $[0,1]$. We have $x_n'=-g(x_{n-1})+(1-t)g'(x_{n-1})x_{n-1}'$. So $\lambda_n\le1+M\lambda_{n-1}$ for $n>n_0$, and the sequence $\lambda_n$ is bounded.
+ \end{proof}
+ 
+ \subsection{Convergence of the messages}
+-For $0\le t<1$ and $n\ge0$ let
++For $0\le t\le1$ and $n\ge0$ let
+ \begin{equation}\label{eq:rho}
+ \rho_n(t)=\E\bigl[\one\{\tim(Z)\le t,\,Z\ne Z'\}+\one\{\tim(Z')\le t,\,Z\ne Z'\}\bigr],\qquad Z=Z_n(u,v),\ Z'=Z_{n+1}(u,v).
+ \end{equation}
+-This does not depend on $(u,v)$. It is nondecreasing in $t$, and $\rho_n(0)=0$.
++This does not depend on $(u,v)$. It is nondecreasing in $t$, and $\rho_n(0)=0$. For $n\ge1$ both messages are signals with times smaller than $1$, so $\rho_n(1)=2\,\P(Z_n(u,v)\ne Z_{n+1}(u,v))$.
+ 
+ \begin{lemma}\label{l:conv}
+-Suppose that \eqref{eq:H} holds. Then $\sum_n\rho_n(T)<\infty$ for every $T<1$.
++Suppose that \eqref{eq:H} holds. Then there are $C$ and $q<1$ such that $\P(Z_n(u,v)\ne Z_{n+1}(u,v))\le Cq^n$ for all $n\ge0$ and all directed edges $(u,v)$.
+ \end{lemma}
+ 
+ \begin{proof}
+-Let $0<T<1$, and let $M$, $n_0$ and $L$ be as in Lemma~\ref{l:law}.
++Let $M$, $n_0$ and $L$ be as in Lemma~\ref{l:law}.
+ 
+-\emph{Step 1: a recursive inequality.} Let $M_n$ be the maximum of $(1-s)g'(x_j(s))$ over $s\in[0,T]$ and $j\in\{n-1,n\}$, and let $K_1=2(d-1)(1+(d-2)L)$ and $K_2=(d-1)(d-2)$. We claim that for $n\ge1$ and $t\in[0,T]$
++\emph{Step 1: a recursive inequality.} Let $M_n$ be the maximum of $(1-s)g'(x_j(s))$ over $s\in[0,1]$ and $j\in\{n-1,n\}$, and let $K_1=2(d-1)(1+(d-2)L)$ and $K_2=(d-1)(d-2)$. We claim that for $n\ge1$ and $t\in[0,1]$
+ \begin{equation}\label{eq:rec}
+ \rho_n(t)\le M_n\,\rho_{n-1}(t)+K_1\int_0^t\rho_{n-1}(s)\,ds+K_2\,\rho_{n-1}(t)^2 .
+@@ -273,5 +273,5 @@
+ \emph{Case 2: $D_i\le t$ for at least two $i$.} The probability of this is at most $\binom{d-1}2\rho_{n-1}(t)^2$, and $X\le2$. This gives the third term in \eqref{eq:rec}, and \eqref{eq:rec} is proved.
+ 
+-\emph{Step 2: conclusion.} Put $q=\frac{1+M}2$, $\lambda=\frac{4K_1}{1-M}$ and $\eta=\frac{1-M}{4K_2}$. We claim: if $t\in[0,T]$ and $\rho_n(t)\le\eta$ for all large $n$, then $\rho_n(t)\to0$ exponentially fast. Let $\|\rho_n\|=\sup_{0\le s\le t}e^{-\lambda s}\rho_n(s)$. For all large $n$ we have $M_n\le M$, and $\rho_{n-1}(s)\le\rho_{n-1}(t)\le\eta$ for $s\le t$. So \eqref{eq:rec} gives, for $0\le s\le t$,
++\emph{Step 2: conclusion.} Put $q=\frac{1+M}2$, $\lambda=\frac{4K_1}{1-M}$ and $\eta=\frac{1-M}{4K_2}$. We claim: if $t\in[0,1]$ and $\rho_n(t)\le\eta$ for all large $n$, then $\rho_n(t)\le Cq^n$ for all $n$, with some constant $C$. Let $\|\rho_n\|=\sup_{0\le s\le t}e^{-\lambda s}\rho_n(s)$. For all large $n$ we have $M_n\le M$, and $\rho_{n-1}(s)\le\rho_{n-1}(t)\le\eta$ for $s\le t$. So \eqref{eq:rec} gives, for $0\le s\le t$,
+ \[
+ e^{-\lambda s}\rho_n(s)\le M\|\rho_{n-1}\|+K_1\int_0^se^{-\lambda(s-r)}dr\,\|\rho_{n-1}\|+K_2\eta\|\rho_{n-1}\|\le\Bigl(M+\frac{K_1}\lambda+K_2\eta\Bigr)\|\rho_{n-1}\|=q\,\|\rho_{n-1}\| .
+@@ -279,9 +279,9 @@
+ Hence $\|\rho_n\|\le q\|\rho_{n-1}\|$ for all large $n$, and the claim follows.
+ 
+-Let $h=\eta/(4L)$. Suppose that $\rho_n(t)\to0$ for some $t\in[0,T]$, and let $t'=\min(t+h,T)$. By Lemma~\ref{l:law}(c)
++Let $h=\eta/(4L)$. Suppose that $\rho_n(t)\to0$ for some $t\in[0,1]$, and let $t'=\min(t+h,1)$. By Lemma~\ref{l:law}(c)
+ \[
+ \rho_n(t')\le\rho_n(t)+\bigl(x_n(t)-x_n(t')\bigr)+\bigl(x_{n+1}(t)-x_{n+1}(t')\bigr)\le\rho_n(t)+2Lh=\rho_n(t)+\frac\eta2\le\eta
+ \]
+-for all large $n$. So $\rho_n(t')\to0$ exponentially fast. We start with $t=0$, where $\rho_n(0)=0$, and reach $T$ after finitely many steps.
++for all large $n$. So $\rho_n(t')\le Cq^n$ for all $n$, with some constant $C$. We start with $t=0$, where $\rho_n(0)=0$, and reach $t=1$ after finitely many steps. Since $\rho_n(1)=2\,\P(Z_n(u,v)\ne Z_{n+1}(u,v))$ for $n\ge1$, this proves the lemma.
+ \end{proof}
+ 
+@@ -291,5 +291,5 @@
+ 
+ \begin{proof}
+-Let $T_j=1-\frac1j$, $j\ge2$. By Lemma~\ref{l:conv} and the Borel--Cantelli lemma, almost surely for all $(u,v)$ and all $j$ there are only finitely many $n$ with $\tim(Z_n(u,v))\le T_j$ and $Z_n(u,v)\ne Z_{n+1}(u,v)$. By (M1) we have $\tim(Z_n(u,v))\le U_v<1$ for all $n\ge1$. We choose $j$ with $T_j\ge U_v$.
++By Lemma~\ref{l:conv} and the Borel--Cantelli lemma, almost surely for every $(u,v)$ there are only finitely many $n$ with $Z_n(u,v)\ne Z_{n+1}(u,v)$.
+ \end{proof}
+ 
+@@ -314,4 +314,12 @@
+ \end{proof}
+ 
++\begin{remark}\label{r:speed}
++The convergence is exponentially fast. Suppose that \eqref{eq:H} holds, and for $n\ge0$ let $\ph_n(\omega)_v$ be the colour of the signal $\Psi(U_v,\pi_v;\{Z_n(v,w):w\sim v\})$. By (M2) it depends only on the labels of the vertices at distance at most $n$ from $v$. If $Z_m(v,w)=Z_{m+1}(v,w)$ for all $m\ge n$ and all $w\sim v$, then $\ph_n(\omega)_v=\ph(\omega)_v$. So with $C$ and $q$ from Lemma~\ref{l:conv}
++\[
++\P\bigl(\ph_n(\omega)_v\ne\ph(\omega)_v\bigr)\le\sum_{w\sim v}\,\sum_{m\ge n}\P\bigl(Z_m(v,w)\ne Z_{m+1}(v,w)\bigr)\le C'q^n,\qquad C'=\frac{dC}{1-q}.
++\]
++Hence $\P(\ph_n(\omega)_u=\ph_n(\omega)_v)\le2C'q^n$ for every edge $uv$. Now let $\mathcal G$ be a finite $d$-regular graph whose girth is larger than $2n+2$. The vertices at distance at most $n$ from an edge of $\mathcal G$ span a tree. So we can use $\ph_n$ on $\mathcal G$ with independent uniform labels, and we see that $\mathcal G$ has a colouring with $k$ colours for which the proportion of the edges with two ends of the same colour is at most $2C'q^n$.
++\end{remark}
++
+ If we replace $\pi_v$ by $\rho\pi_v$ for all $v$, with a fixed $\rho\in S_k$, then $\ph(\omega)$ is replaced by $\rho\circ\ph(\omega)$, by (R3). So the law of the colouring $\ph$ is invariant under permutations of the colours. In particular every colour has the density $\frac1k$.
+ 

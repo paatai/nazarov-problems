@@ -1,0 +1,28 @@
+depth 1, number of random trees 100, seed 1: max over the lattice of G^pm - G^eps, relative to the mean of w
+  N   12: 2.441e-16 (tree 50), N*max = 0.0000, min of the difference -1.1e-16; control with |eps|>1 allowed: smallest gain 3.557e-02
+  N   24: 3.021e-16 (tree 59), N*max = 0.0000, min of the difference -3.3e-16; control with |eps|>1 allowed: smallest gain 3.557e-02
+  N   48: 4.503e-16 (tree 31), N*max = 0.0000, min of the difference -8.9e-16
+depth 2, number of random trees 60, seed 1: max over the lattice of G^pm - G^eps, relative to the mean of w
+  N   12: 1.096e-16 (tree 36), N*max = 0.0000, min of the difference -1.1e-16; control with |eps|>1 allowed: smallest gain 1.915e-02
+  N   24: 4.190e-04 (tree 51), N*max = 0.0101, min of the difference -1.1e-16; control with |eps|>1 allowed: smallest gain 1.915e-02
+  N   48: 3.575e-04 (tree 51), N*max = 0.0172, min of the difference -3.3e-16
+depth 2, only tree 17, seed 1: max over the lattice of G^pm - G^eps, relative to the mean of w
+  weights and T: 1.415211 0.433111* 0.431497 1.012349
+  N   16: 1.349e-16 (tree 17), N*max = 0.0000, min of the difference -2.8e-17; control with |eps|>1 allowed: smallest gain 6.578e-02
+  N   24: 2.756e-04 (tree 17), N*max = 0.0066, min of the difference -2.8e-17; control with |eps|>1 allowed: smallest gain 6.578e-02
+  N   32: 3.217e-04 (tree 17), N*max = 0.0103, min of the difference -5.6e-17
+  N   48: 2.351e-04 (tree 17), N*max = 0.0113, min of the difference -3.5e-18
+  N   64: 1.800e-04 (tree 17), N*max = 0.0115, min of the difference -6.9e-18
+  N   96: 1.213e-04 (tree 17), N*max = 0.0116, min of the difference -5.6e-17
+depth 3, number of random trees 20, seed 3: max over the lattice of G^pm - G^eps, relative to the mean of w
+  N   12: 6.062e-17 (tree 6), N*max = 0.0000, min of the difference -2.8e-17; control with |eps|>1 allowed: smallest gain 6.021e-02
+  N   24: 5.637e-16 (tree 7), N*max = 0.0000, min of the difference -1.1e-16; control with |eps|>1 allowed: smallest gain 6.021e-02
+  N   36: 7.603e-04 (tree 1), N*max = 0.0274, min of the difference -5.6e-17
+depth 3, only tree 1, seed 3: max over the lattice of G^pm - G^eps, relative to the mean of w
+  weights and T: 3.763945* 0.565539* 1.341642 0.804284 1.381128 0.402059* 1.256347 0.352563
+  N   24: 2.250e-17 (tree 1), N*max = 0.0000, min of the difference -2.8e-17; control with |eps|>1 allowed: smallest gain 7.769e-02
+  N   36: 7.603e-04 (tree 1), N*max = 0.0274, min of the difference -5.6e-17
+  N   48: 6.787e-04 (tree 1), N*max = 0.0326, min of the difference -8.3e-17
+  N   60: 5.767e-04 (tree 1), N*max = 0.0346, min of the difference -3.5e-17
+  N   72: 4.965e-04 (tree 1), N*max = 0.0357, min of the difference -2.8e-17
+  N   96: 3.853e-04 (tree 1), N*max = 0.0370, min of the difference -2.8e-17

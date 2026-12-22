@@ -1,0 +1,11 @@
+--- a/main.tex	2026-12-22 08:04:47.900645268 +0000
++++ b/main.tex	2026-12-22 08:04:47.900645268 +0000
+@@ -614,7 +614,7 @@
+ Theorem~\ref{t:main} answers the following questions from \cite{Iva}. Let $D(\nu)$ be the best constant in $\|f\|^2\le D(\nu)\int_E|f-b|^2\,d\mu$ for all $f$ and $b$ as in Theorem~\ref{t:main} and all $E$ with $\mu(E)\ge\nu$.
+ \begin{enumerate}
+ \item[(1)] \emph{Is $\log D(\nu)=O(\log^2\frac2\nu)$?} Yes. By Theorem~\ref{t:log}(b) this is the exact order of $\log D(\nu)$ as $\nu\to0$.
+-\item[(2)] \emph{Is there a doubling inequality $D(\nu)\le\exp(A_0\log^2\frac2\nu)\,D(\min\{(1+c)\nu,\frac9{10}\})$?} Yes, since $D\ge1$.
++\item[(2)] \emph{Is there a doubling inequality $D(\nu)\le\exp(A_0\log^2\frac2\nu)\,D(\min\{(1+c)\nu,\frac9{10}\})$?} Yes, since $D\ge1$. Proposition~\ref{p:step} gives even $D(\nu)\le(\frac2\nu)^{A_1}\,D(\min\{2\nu,\frac9{10}\})$ with an absolute constant $A_1$. To see this let $\nu\le\frac9{10}$, $\nu'=\min\{2\nu,\frac9{10}\}$, $\|f\|=1$ and $\mu(E)\ge\nu$. Starting with $E$, we apply Proposition~\ref{p:step} until (i) holds or the measure of the set is at least $\nu'$. This takes at most $k_0=\lceil\log2/\log(1+c_1)\rceil$ enlargements, and each of them multiplies the integral of $|f-b|^2$ by at most $(\frac2\nu)^{C_5}$. So $1\le(\frac2\nu)^{(k_0+1)C_5}\int_E|f-b|^2\,d\mu$ in the first case and $1\le D(\nu')(\frac2\nu)^{k_0C_5}\int_E|f-b|^2\,d\mu$ in the second.
+ \item[(3)] \emph{Does the inequality with the power $2$, known for product sets, extend to the twisted sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable $\phi\colon\Omega\to\T$?} Yes, because there is no condition on $E$ in Theorem~\ref{t:main}. The measure of this set is $\PP(\Omega_1)|G|$. If $\phi(\omega)$ is chosen such that $\int_{G+\phi(\omega)}|f(\omega,\theta)|^2\,d\theta$ is almost minimal, we find that
+ \[
+ \int_{\Omega_1}\inf_{t\in\T}\int_{G+t}|f(\omega,\theta)|^2\,d\theta\,d\PP(\omega)\ge\exp\Bigl(-C\log^2\frac2{\PP(\Omega_1)|G|}\Bigr)\|f\|^2 .

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `constructor_A.md` (problem N017)
 
-Audited file: `targets/two-weight-t1-corollaries/constructor_A.md`, md5 6c73b4d44b38070c2fdf6f414520ef4d (checked, agrees), and `code_A/`. No file `blind_*` was read. Started Monday 21 December 2026, 21:58 PT. The companion report on the source of (H) is `catalog/recheck/second_check_N017.md`.
+Audited file: `targets/two-weight-t1-corollaries/constructor_A.md`, md5 6c73b4d44b38070c2fdf6f414520ef4d (checked, agrees), and `code_A/`. No file `blind_*` was read. Started Monday 21 December 2026, 21:58 PT; final version Tuesday 22 December 2026, 00:01 PT. The companion report on the source of (H) is `catalog/recheck/second_check_N017.md`.
 
 ## 1. Verdicts
 
@@ -155,3 +155,26 @@ degenerate kernels and arbitrary measures; a Cotlar--Sadosky type criterion.
 ```
 This wording replaces Section 14 of `constructor_A.md`. If A⁺ and B⁺ are confirmed by a second reader, (a) and (b) may be shortened: "(a) … the tests on p1_Q, deg p ≤ n, alone are necessary and sufficient (the A_2 conditions follow). (b) For n = 1 and all such kernels the two local tests on indicators of intervals alone are necessary and sufficient."
 Bibliography: [LSVW] J. Li, C.-Y. Shen, A. Volberg, B. D. Wick, *Two-weight T1 theorem for the Riesz transform*, arXiv:2612.32079v1 (2026), preprint. Add the corrigendum: M. Alexis, E. Sawyer, I. Uriarte-Tuero, J. Funct. Anal. 287 (2024), no. 8, 110531.
+
+## 10. Numerics (evidence only)
+
+- `code_A/check_signs.py` was run again: same output; the maximum of (test ratio)·q^{1/3}(log q)^{−1/2} lies between 0.48 and 0.80, as stated in Section 10 of `constructor_A.md`.
+- `code_A/check_line.py`: run again with one process and 4 seconds per search: largest values 0.45, 0.63, 0.61 for B_1/(𝒜_2+𝒯) and 0.34, 0.41, 0.38 for N/(𝒜_2+𝒯+𝒯^t); this agrees with the stated 0.49, 0.64, 0.62 and 0.36, 0.43, 0.41 of a longer search. No growth with the number of atoms.
+- `code_audit_A/t1_search.py` (own code, gradient ascent over the masses; atomic measures on Cantor-type point sets with 1–5 (in two cases 6) levels, a quarter of the points common to both measures, up to 80+64 atoms; suprema over all intervals spanned by pairs of points, no truncation):
+  - mode 1, N/(𝒜_2+𝒯+𝒯^t) for non-degenerate kernels, levels 1, …, 5: 1/(x−y): 0.37–0.43; 1/|x−y|: 0.37–0.41; (1+0.95 sin(6.3 log|x−y|))/(x−y): 0.43–0.54; a kernel with different sizes on the two sides: 0.33–0.54; a non-convolution kernel: 0.47–0.51. No growth with the level. (The optimizer finds larger values than the random search of `check_line.py`; the statement there about "largest values found" is about that search only.)
+  - mode 4, the same quotient for *degenerate* kernels (this tests (H) together with Proposition 6.1): sin(6 log|x−y|)/(x−y): 0.33–0.41; kernels with random signs at all scales (a multi-scale version of D2): 0.35–0.56 at levels 1–5 and at most 0.52 at level 6.
+  - mode 3, the strengthening B⁺: N/(𝒯+𝒯^t) ≤ 1.20 and 𝒜_2/(𝒯+𝒯^t) ≤ 2 for kernels with |k| = |x−y|^{−1} (also for an R²-valued kernel whose direction turns with log|x−y|: 1.8–2.0); for kernels with a smaller constant c_0 the second quotient is of order 1/c_0, as it must be (two atoms).
+  - mode 2, Theorem 1.1 of the preprint, n = 2: 𝔑/(T_0+T_0^*) ≤ 0.99 for 4, 16, 32 atoms per measure.
+
+## 11. Files written
+
+`targets/two-weight-t1-corollaries/audit_hostile_A.md`, `targets/two-weight-t1-corollaries/code_audit_A/` (`part1_checks.py`, `core_socp.py`, `t1_search.py`), `catalog/recheck/second_check_N017.md`.
+
+## 12. Addendum, 22 December 2026, 00:10 PT (after Sections 1–11 were final and the blind reconstruction had been opened)
+
+`blind_reconstruction_A.md` (level 1) proves A, B, C, D1, D2 by other arguments and has the same verdicts. No contradiction. Points that change credits, not verdicts (sources checked by me):
+1. *D1 is known in substance.* E. T. Sawyer, C.-Y. Shen, I. Uriarte-Tuero, arXiv:1310.4484v3, Remark 1: for σ, w on the x-axis of the plane the second Riesz transform is the zero operator, so boundedness of one Riesz transform does not imply the A_2 condition. New in D1 is only the form (locally bounded densities, every Lipschitz Ω with a zero). This replaces the sentence on D1 in Section 6.
+2. *Prop. 6.1 and Prop. 7.3 have predecessors.* E. T. Sawyer, arXiv:1907.10734v2, Lemma 2 (n = 1) and Theorem 3 (all n, with a small multiple of the norm): tests on indicators control tests on polynomials with the normalization sup_Q|p|·σ(Q)^{1/2}. For doubling measures this normalization is equivalent to ‖p1_Q‖_{L²(σ)}, so Prop. 7.3 is known in substance; for arbitrary measures it is weaker, and Prop. 6.1 is needed.
+3. *Necessity of A_2 for Stein elliptic kernels and doubling measures:* Lemma 10 of arXiv:2111.06277v4 (its proof does not use the erroneous Lemma 4).
+4. The one point that the blind reconstruction could not check (the meaning of 𝒫(Q) and of 𝒜_2 in Theorem 3.1 of the preprint for d = n, t ≡ 0) is checked in Section 2 above.
+5. The example for D2 in the blind reconstruction, k(x,y) = Σ_jλ_j^{−j}sin(λ_jx_1)ψ(x−z_j)sin(λ_jy_1)ψ(y−z_j−2e_1), is simpler and gives one kernel, with all derivatives bounded, and one pair of measures for all degrees d. I checked its proof: integration by parts in y_1 on the box Q∩F_j, and |Q∩F_j| ≤ r_1 for short sides. I recommend it for the sheet.

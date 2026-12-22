@@ -97,16 +97,17 @@ static R stepw = 0.2Q;
 inline R Theta(R t) { if (t <= -stepw) return 0; if (t >= stepw) return 1; R u = (t + stepw) / (2 * stepw); R e = 1 / u - 1 / (1 - u); if (e > 11000) return 0; if (e < -11000) return 1; return 1 / (1 + expq(e)); }
 inline R chi(R t) { return Theta(t) - Theta(t - 1); }
 
-// one correction: bhat'(s) = chi(s-D-X-1) (E(s-D)+cE)/a1(s-1)
+// one correction: bhat'(s) = chi(s-D-X-off) (E(s-D)+cE)/a1(s-1); D must be an integer (E is 1-periodic to first order); off = 1 in the claim
+static R off = 1;
 struct Bump {
   R X, D, cE, lo, hi; Fun E, inva; int s;
   void make(int sgn, R X_, R D_, const Fun& E_) {
-    s = sgn; X = X_; D = D_; E = E_; lo = X + D + 1 - stepw; hi = X + D + 2 + stepw;
+    s = sgn; X = X_; D = D_; E = E_; lo = X + D + off - stepw; hi = X + D + off + 1 + stepw;
     inva = Fun::build(lo, hi, 2, 40, [&](R t) { return 1 / a1(s, t - 1); });
     int N = 3000; R n0 = 0, n1 = 0, h = (hi - lo) / N;      // trapezoidal rule, smooth compactly supported integrand
-    for (int i = 1; i < N; i++) { R t = lo + h * i, c = chi(t - D - X - 1) * inva(t); n0 += c * E(t - D); n1 += c; }
+    for (int i = 1; i < N; i++) { R t = lo + h * i, c = chi(t - D - X - off) * inva(t); n0 += c * E(t - D); n1 += c; }
     cE = -n0 / n1; }
-  R operator()(R t) const { if (t <= lo || t >= hi) return 0; return chi(t - D - X - 1) * (E(t - D) + cE) * inva(t); }
+  R operator()(R t) const { if (t <= lo || t >= hi) return 0; return chi(t - D - X - off) * (E(t - D) + cE) * inva(t); }
 };
 
 // one side of the fixed point: arriving curves have type s, leaving curves type -s

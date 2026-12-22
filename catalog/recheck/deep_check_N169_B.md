@@ -9,7 +9,7 @@ additions of one or two lines, not corrections. The proof is human-readable and 
 (Riesz transforms on $L^p$, commutator estimates in $H^m$, min-max principle, Arzela-Ascoli, Schauder-Tychonoff).
 
 *Independence.* Started Monday, 21 December 2026, 22:35 PT; first version saved 22:56 PT; the verdict and Sections 1-10 were on file at 23:34 PT.
-Reading A was opened at 23:35 PT, after that; the sweep files and `targets/` were not opened. Section 11 and the sentences marked (*) were added after the comparison.
+Reading A was opened at 23:35 PT, after that; the sweep files and `targets/` were not opened. Section 11 and the items marked (*) were added after the comparison; last change 22 December 2026, 00:10 PT.
 
 ## 1. Citation and versions
 
@@ -145,6 +145,7 @@ $C\|\nabla\theta\|_\infty\log(1/r_j)+o(1)$, so $\|\nabla\theta\|_\infty\ge cH_j/
 
 1. **The fixed point map (5.3).** It must be defined and continuous for inputs that satisfy none of the estimates. The projections do this. At the fixed point one has to show, in the right order, that they do nothing: $V_0^o$ first (this uses only the mass of $P_{j-1}$ and the crude Lemma 4.2, not $W$), then $q_j\approx W$, then the matrix. I checked that no estimate of step $j$ uses later strips except through $0\le v\le1$ and (5.3).
 2. **Prop. 10.2, margin $L^{-1}$.** The exponents $(12,22)$ are chosen for this step; the product of the two costs with $r_0^2$ is $L^{4-a/2}$, $a=12$, times logarithms. Using the worse cost twice would fail for every $a$. The absence of first order coupling inside $\mathcal T$ is exact (translation invariance), and the remainder $L^{-28}$ is available since $Z_p-rZ_1=O(L^{-32})$, $1/Q$ and $1/d$ are smaller than every power of $L^{-1}$.
+   (*) The margin is in fact larger: from $\mathcal T$ one reaches at first order only $|k|\le\mu$ and $||k|-2|\le\mu$, where the costs are $S\lvert\log\mu\rvert$ and $1/h$, so the loop is at most $r_0^2L^{24.5}L^{12.5}=L^{-7}$.
 3. **The turning point (9.2-9.4) uniformly in $k$.** For small $k$ the form $\mathcal K$ degenerates like $\kappa^2\ell_\kappa$. The cancellation (9.13) shows that the moving basis costs only $\eta+b_e+b_o$, whose integral is $O(\log Q)$. I derived it and tested it numerically.
 4. **Fast waves against slow fields.** $V_0=O(D^{-9/10})$ is far larger than $e^{-\alpha L}$. It is harmless only because it is Gevrey at scale $d$: its content at unit frequencies is below $e^{-\mathcal M'}$. The slow response is solved separately (Lemma 12.1), and every remaining source on $\mathcal I$ carries the weight $\omega$ or $e^{-c_1L}$, $\alpha<c_1/4$.
 5. **Comparison over a time with Gronwall factor $\exp(TQ^{700})$.** Works only because $W$ solves the equation with the *actual* far field of $q_j$ and of the later strips, with error $e^{-2\mathcal M}$, and because the kernel range $d=D/(100\mathcal M)$ allows $\mathcal M$ steps.
@@ -158,7 +159,8 @@ $C\|\nabla\theta\|_\infty\log(1/r_j)+o(1)$, so $\|\nabla\theta\|_\infty\ge cH_j/
 | (7.13), (7.15), (7.17) | constants $\le1.0$; $\sigma/(\kappa^2\log\frac1\kappa)=.5046$ at $\kappa=10^{-4}$, limit $.5177$ |
 | (9.8), (9.11), (9.13) along paths $(\kappa,B)(s)$ | identities hold up to the finite difference error; $\ell_\kappa/\mathfrak b\in[1.48,1.80]$ at the crossing for $0\le B\le20$ |
 | Passage through the crossing, five choices of $(k,Ql^{11},B)$ | the solution that is purely growing at $s_-$ is not larger anywhere before $s_-$; its growth is $\exp(\int\sigma)$ up to a factor $\le1.8$; misalignment at the end $.1$-$1.3\%$ |
-| Costs (10.9), $\mu$ from $.1$ to $.00625$ | local exponents at most $1.75$ on both sets, below $2$ on $\mathcal T$ and compatible with $\frac32$ and a logarithm on $\mathcal O$ |
+| Costs (10.9), $\mu$ from $.1$ to $.00625$, $S=1/h$ (no logarithm) | local exponents at most $1.75$ on both sets, below $2$ on $\mathcal T$ and compatible with $\frac32$ and a logarithm on $\mathcal O$ |
+| (*) Influence of the wave on the neighbouring frequencies: eigenvalues of $\mathcal F'(rZ_1+r^2Z_2)$ on the spaces $k\in\theta+\mathbb Z$ (torus profile, $\mu=.05$, $\theta=.003,.02,.05$, $r\le.004$; $\theta=.1$, $r=.001$) | all growth rates change by $c\,r^2$ only, $c\le.6$ near $\lvert k\rvert=1$ and $c\le9$ for the slowest modes; no new growing mode. This is the absence of first order coupling used in (10.10) |
 | Torus shear, $a=.15,.10,.05$ | $\alpha_c=.513,.324,.154\to0$; slope of the least eigenvalue $-.252,-.267,-.294\to-1/3$ |
 | (6.5) at a non-flat graph with exterior field | agrees with finite differences to $2\cdot10^{-7}$; $\mathcal Q_Z$ is quadratic |
 | Lemma 8.1 on the torus, $\mu=.03$, $r=.0015$ | residual$/r$ for $n=1,2,3$: $1.5\cdot10^{-3}$, $2.1\cdot10^{-5}$, $3.8\cdot10^{-7}$; scaling in $r$ as predicted; $\mu^2\sup\lvert Z_3\rvert$ bounded; source of degree 2 only in harmonic 2, of degree 3 only in 1 and 3 |
@@ -169,8 +171,8 @@ These tests support single steps. They are not used as arguments.
 ## 9. Provenance and reception
 
 - Manuscript with one named contributor who claims no credit for the ideas (Section 1.3); automated assistance disclosed by the author. The preprint server records the text as produced primarily with automated assistance and human understanding of "some parts".
-- The author also published a machine-checked formalization. It was **not** used here. I looked only at its comments for hints on deviations from the text; two of them concern points 1 and 2 of Section 6.
-- Searches on 21 December 2026 (web search in four phrasings; arXiv listings for "quasi-geostrophic" in December 2026 and for SQG singularities; page and version history on the preprint server; issue list of the public code repository, empty): no later version, erratum, withdrawal, objection, or published human check. Two public tracking pages list the result as claimed and not reviewed; one online encyclopedia entry states it as proved. The citation index was not reachable (daily limit).
+- The author also published a machine-checked formalization. It was **not** used here. I looked only at its comments, for hints on deviations from the text. Two of them led me to write down points 1 and 2 of Section 6; both facts are proved there by hand, and I had used them in my own derivation.
+- Searches on 21 December 2026 (web search in four phrasings; arXiv listings for "quasi-geostrophic" in December 2026 and for SQG singularities; page and version history on the preprint server; issue list of the public code repository, empty): no later version, erratum, withdrawal, objection, or published human check. (*) Two public tracking pages list the result as claimed and not reviewed; one online encyclopedia entry states it as proved. The citation index was not reachable (daily limit).
 
 ## 10. Proposed text for the sheet
 
