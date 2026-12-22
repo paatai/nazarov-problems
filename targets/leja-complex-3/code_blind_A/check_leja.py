@@ -13,7 +13,8 @@ points, the one farthest from a fixed target y: this tries to build a spike of l
 Columns: rat = max_{n>=100} M_n/log n;  s31 = min_n (rhs(3.1) - M_n);  win = max over s, j >= 2 of
 avg(M_s..M_{s+j-1}) - M_s - kappa_j  (Lemma 2: <= 0);  E1 = max_{n>=2} |u_n(z0)|/log^2 n at one point z0 off K;
 E2 = max_{n>=2} |sum_{j<n} x_j - n int t dmu|/log^2 n;  an = max of a_n;  s41, sF1 = smallest slack in (4.1) and in F.1
-over n = 2, 5, 20, 60, 150;  sD = min over these n and all k of  log n^{1/b} e^A ||w_n|| - log||w_{n,k}||  (Lemma 4).
+over n = 2, 5, 20, 60, 150;  sD = min over these n and all k of  log n^{1/b} e^A ||w_n|| - log||w_{n,k}||  (Lemma 4);
+low = min over these n of  a_n - [(1-1/n)(M_n - log(1/tau)) - 2 S_n/n]  (lower bound (4.2): >= 0 up to grid error).
 
 Run:  OPENBLAS_NUM_THREADS=1 nice -n 10 python3 check_leja.py [N]
 """
@@ -110,16 +111,17 @@ def main():
             l2 = np.log(ns[1:]) ** 2
             u = np.abs(np.cumsum(np.log(np.abs(z0 - x[:N]))) - ns * (g0 + lc))
             s = np.abs(np.cumsum(x[:N]))                                       # int t dmu = 0 for all these sets
-            an, s41, sF1, sD = 0.0, np.inf, np.inf, np.inf
+            an, s41, sF1, sD, low = 0.0, np.inf, np.inf, np.inf, np.inf
             for n in (2, 5, 20, 60, 150):
-                a, lam, q = lagrange(z[::8], x, n)
+                a, lam, q = lagrange(np.append(z[::8], x[n]), x, n)
+                low = min(low, a - (1 - 1 / n) * (M[n] - math.log(1 / tau)) + 2 * M[:n].sum() / n)
                 an = max(an, a)
                 s41 = min(s41, M[n] - 2 * M[1:n].sum() / n + lc + A + math.log(n) / b + 2 * math.log(1 / tau) - a)
                 sF1 = min(sF1, math.log(1 + lam) + math.log(D) + A + math.log(n) / b - M[n])
                 sD = min(sD, A + math.log(n) / b - q)
             print(f"{name:10s} {kind:9s} tau={tau:4.2f} | rat={np.max(M[100:] / np.log(ns[99:])):5.2f} s31={s31:5.2f} "
                   f"win={window_defect(M, kap):6.2f} E1={np.max(u[1:] / l2):5.2f} E2={np.max(s[1:] / l2):5.2f} | "
-                  f"an={an:5.2f} s41={s41:5.2f} sF1={sF1:5.2f} sD={sD:5.2f}", flush=True)
+                  f"an={an:5.2f} s41={s41:5.2f} sF1={sF1:5.2f} sD={sD:5.2f} low={low:5.2f}", flush=True)
 
 
 if __name__ == "__main__":

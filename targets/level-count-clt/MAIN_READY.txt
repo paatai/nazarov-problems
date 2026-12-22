@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Target: N225 Q2, random plane wave g at the levels l != 0 (and o(R^3) at l = 0), number of components of {g = l} or {g >= l} in the disc of radius R (or R Omega, Omega convex).
+Theorem 1: the mean density nu is C^1 off 0; N(R,l) - E N(R,l) = -(l/2) nu'(l) int (g^2-1) + o_{L2}(R^{3/2}); Var N(R,l)/R^3 -> (8/3) l^2 nu'(l)^2 for the disc;
+asymptotic normality if l nu'(l) != 0; joint limit for several levels with one normal variable; Var N(R,0) = o(R^3).
+It proves Conjecture 2.22 of Beliaev-McAuley-Muirhead (2022) for the plane wave up to the finiteness of the exceptional set, and answers their Questions 2.24 and 2.25 off that set.
+Uses: Theorem 1.3 of Muirhead-Rivera-Vanneuville (2023). Not claimed: order at the exceptional levels, rates, finiteness of the exceptional set.
+Time: Tuesday 22 December 2026, 01:21 PT
+md5 of constructor_A.md: fc31c18348da9b2bc235ded221273866
+md5 of blind_statements_A.md: ea1e1c4914cdf7cf06f7399ca6d69a85

@@ -591,7 +591,7 @@ required statement that every check is rigorous.
 
 # Version 3 (22 December 2026, PT): new version
 
-Version 2 is in the git history: `git show b80cef96:paper/skeleton-topology/main.tex` (md5 dfc8bf41a9472a4df3626cd78c689622, 33 pp.). Version 3 has 43 pp.
+Version 2 is in the git history: `git show b80cef96:paper/skeleton-topology/main.tex` (md5 dfc8bf41a9472a4df3626cd78c689622, 33 pp.). Version 3 has 44 pp.
 Reason: Question 12.5 of Nazarov, Sodin and Volberg, which version 2 left open, is answered, and the second half of Conjecture 1.10 of version 2 (no isthmuses)
 is false. Sources and checksums: `STATUS.md`.
 

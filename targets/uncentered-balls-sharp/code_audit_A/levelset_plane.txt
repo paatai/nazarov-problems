@@ -1,1 +1,3 @@
 (A) smallest value of t|{M mu > t}| / mu(R^2) over 24 measures and all resolved levels: 2.044 (Theorem 2: >= 1)
+(B) largest value of lambda|{A phi > lambda}| / int phi over 300 random cases with point masses: 0.498 (Theorem A2.1: <= 1)
+(C) phi = 1 on a bounded U: A_U phi = 1 on U, ratio = lambda for every lambda < 1, so the constant is at least 1 for every body K

@@ -2,24 +2,67 @@ Curated by Paata Ivanisvili
 
 # Paper status: factory-moments (P047-Q2, problem N186)
 
-**Version 2 (23:26 PT, 21 December 2026). Status: draft of version 2, before the paper audits.** Version 1 passed two paper audits; its record follows below.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- 21 pages. `main.tex` md5 `d5a2bc6d09c96952235fed7fdb9b2325` (890 lines), `main.pdf` md5 `d3e46b59a597ba0cd254d6058dc5ecec`.
-- Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
-- Reason: Conjecture D of version 1 is false in both directions (C. D. Long, Hexagon 2612.01357v1, Theorems 2.2 and 2.5), the four open problems of version 1 are answered in the same preprint, and older literature on sequential tests was not cited.
-- Unchanged: Theorems A and B, Proposition C, Corollary C1, Propositions 7.1 and 7.2, all their proofs, and Section 6.
-- Exact old and new text: `REVISIONS.md`, section "Version 2", and `catalog/recheck/paper_credit_updates_B.md`.
+Version 2, 25 pages, final at 01:22 PT, 22 December 2026. The record of version 1 (18 pages, final on 8 December 2026) follows below.
 
-| New or changed statement | Source | Verification |
+| File | md5 |
+|---|---|
+| `main.tex` (1034 lines) | 6bff08f852b01ee5894a64b21b8918cf |
+| `main.pdf` (25 pages) | 2516d4e142ce20f4b60c6bfc59f4d7e2 |
+| `AUDIT_paper_1_v2.md` (fatal 0, major 0, minor 5) | d0b6444de89410447e2cd87cf75c7dc4 |
+| `AUDIT_paper_2_v2.md` (fatal 0, major 0, minor 8) | d74a8b416464d26b31e454f4298ea61a |
+
+- Audited draft of version 2: `main.tex` md5 `d5a2bc6d09c96952235fed7fdb9b2325` (890 lines), `main.pdf` md5 `d3e46b59a597ba0cd254d6058dc5ecec`, 21 pages.
+- Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. No git command that writes was run.
+- Applied: audit 1, F1–F5; audit 2, fixes 1–8 (`code_audit2_v2/fixes.diff`) and the optional part (`code_audit2_v2/optional.diff`, new Section 7.4). Exact texts: the two diffs and `REVISIONS.md`, section "Version 2, final".
+- Unchanged since version 1: Theorems A and B, Proposition C, Corollary C1, Propositions 7.1 and 7.2, all their proofs, and Section 6.
+- The merged text was read once from beginning to end by the writer. Section 7.4 and the sentences that refer to it were not part of the draft that both paper auditors read.
+
+## The new results of Section 7.4 and their two checks
+
+Lemma 7.7, Theorem 7.6, Remark 7.8, Proposition 7.9 and Remark 7.10 were found and proved by paper auditor 2 (first check). The second check is mine (the writer of version 2, at the merge): I read all proofs line by line and derived every step again. They are complete and correct. No other person or process has checked them.
+
+| Statement | Second check |
+|---|---|
+| Lemma 7.7 (tail bound for the distance d) | correct: Hoeffding, Theorem 1 and Section 6 (without replacement), concavity of the logarithm, 2 log cos d ≤ −d² |
+| Theorem 7.6(a): (L^κ) with κ < 2α implies (U), pointwise version for (P) | correct: the three properties (7.2); margin ϑ in (7.3), because √π/4 ≤ 1/2; consistency from Lemma 2.10 with μ = 2q+2; coefficients in [0,1] for large degrees; Lemma 2.4; the last double sum has the exponent σ > 0. The case κ = 0 is included |
+| Theorem 7.6(b): for κ > 2α, (L^κ) is equivalent to (L) | correct: (7.4) with the factor 9, then the sum over i |
+| Text after Theorem 7.6 (converse at a point for κ > 2α) | correct: [Lon, Theorem 2.1] and the last part of the proof of [Lon, Proposition 2.4] |
+| Remark 7.8 (Theorem B(a) for all ε ≤ 1/4; the cusp away from 1/2) | correct |
+| Proposition 7.9 (cost of a bump, with an iterated logarithm) | correct: product of the factors 1/(1−2k^(−2)), k ≥ 3, equal to 2.3046… < 3; (7.5), because 2ζ²·64 = 10.98… ≥ 2; (S1), (S2); transition degree 2n = N_b; sum over i; Ω is decreasing |
+| Remark 7.10 (the weight Ω is optimal) | correct; it changes the charges in the proof of [Lon, Theorem 2.5], which I compared step by step |
+
+Numerical tests, no violation: `code_audit2_v2/check_optional.py`, `code_audit2_v2/check_optional_e2e.py` (first check) and, written independently, `code_merge_v2/check_new_results.py` (second check).
+
+## Deviations from the audits
+
+1. Audit 1, F3, and audit 2, fix 3 (online notes [Oc]) differ. I read the current version of the notes: it is dated 16 December 2026, still lists the question, and refers to [An] and to the first version of this paper. So the text of audit 2 is used.
+2. Audit 1, F5 (no names of products), and audit 2, fixes 3 and 5, are combined: [An], [TT] and [Oc] print the name of the repository or of the notes, and the addresses are links. [An] names the folder and links it.
+3. Audit 1 confirms the credit to Robbins and Siegmund as it was; audit 2, fix 2, is more precise (a sketch, for normal observations) and is used.
+4. Small changes in the optional part, none of them in a statement of a theorem, lemma or proposition:
+   - proof of Proposition 7.9: the widths c_i are called ν_i, because c_0 is a constant of Section 4.1;
+   - end of Remark 7.10: the new charges must also be used in the rule that ends the paths of the tree and in the summability condition on its nodes;
+   - after Theorem 7.6: "we do not know what happens for κ = 2α" became "we do not know whether the condition with κ = 2α is sufficient" (see the last section of this record);
+   - Introduction, Remark 7.5 and the text before Proposition 7.9: "exact cost" became "bound", with the optimality only "in general", as Remark 7.10 proves it;
+   - Section 7.5: the relation of Theorem 7.6 to (L) is stated exactly; one sentence each in "Sequential tests", "Scope" and Remark 4.3 points to Section 7.4.
+
+## Other new statements of version 2
+
+| Statement | Source | Verification |
 |---|---|---|
-| Section 1, "Sequential tests": Hoeffding 1960, Abraham 1969 / Berk 1975, Farrell 1964, Robbins–Siegmund 1974, Le Cam 1955 | the papers; Hoeffding through Simons 1967, (1.4), Abraham through Berk | statements read at the source; (1.6) has a two-line proof in the text |
-| Proposition 5.5: every algorithm for the cusp has E N^α = ∞ at 1/2, 0 < α < 1 | `targets/factory-moments/constructor_B.md`, Theorem 3 and Corollary 7, special case of a symmetric two-point measure | the general statement passed hostile audit B and blind reconstruction B (20 December); the text of the proof is new; numerical test of the inequality on 400 random algorithms: no violation |
-| Proposition 7.3: (U) does not imply (L) for α ≥ 1 | Long, Theorem 2.2; one example for all α ≥ 1 in place of two | complete proof in the text, by the writer of version 2; numerical check for α = 1, 1.5, 2, 2.7; not audited |
-| Theorem 7.4: (L) does not imply (U), all α > 0 | Long, Theorem 2.5 | cited; proof checked by the second sweep (two readers) and again by the writer |
-| Quotations of Long, Theorems 1.1, 2.1, Propositions 1.2, 2.3, 2.4, 2.8, Sections 2.4 and 2.5 | the preprint | proofs checked by the writer, no gap found; Proposition 2.7 is not used and was not checked |
+| Section 1, "Sequential tests": Hoeffding 1960, Abraham 1969 / Berk 1975, Bhandari–Bose 1990, Farrell 1964, Robbins–Siegmund 1974, Le Cam 1955 | the papers; Hoeffding through Simons 1967, (1.4), Abraham through Berk; Bhandari–Bose from a scan, the correction of 1993 not seen | statements read at the source; (1.6) has a short proof in the text; both paper audits agree |
+| Proposition 5.5: every algorithm for the cusp has E N^α = ∞ at 1/2, 0 < α < 1 | `targets/factory-moments/constructor_B.md`, Theorem 3 and Corollary 7, special case | general statement: hostile audit B and blind reconstruction B; this proof: both paper audits, complete and correct |
+| Proposition 7.3: (U) does not imply (L) for α ≥ 1 | Long, Theorem 2.2; one example for all α ≥ 1 in place of two | both paper audits, complete and correct |
+| Theorem 7.4: (L) does not imply (U), all α > 0 | Long, Theorem 2.5 | quoted; proof in the preprint checked line by line by both paper auditors, by the writer and by two earlier readers |
+| Quotations of Long, Theorems 1.1, 2.1, Propositions 1.2, 2.3, 2.4, 2.7, 2.8, Sections 2.4 and 2.5 | the preprint | proofs checked by both paper auditors and the writer (Proposition 2.7: auditor 2 and the writer), no gap found |
 | Section 1, Novelty: archive [TT] (12 October 2026) and manuscript [An] (25 November 2026) | the archive's theorem `bernoulli_logarithmic_common_endpoint_charge`; Theorem M of the manuscript | statements read; the archive was not compiled |
 
-**What a referee should check first:** the proof of Proposition 7.3 (scaling limit and the step from the free auxiliary variable to the model with one fair toss per round, by Proposition 2.5(a)); the proof of Proposition 5.5; the wording of the credits in Section 1.
+## Not in the paper: one more fact, with one check only
+
+For every α > 0 and 0 ≤ κ ≤ 2α the condition (L^κ) is **not necessary** for (U). Together with Theorems 7.4 and 7.6(b) this means that (L^κ) characterizes (U) for no κ ≥ 0. It follows from Proposition 7.9; I found it at the merge, and nobody else has checked it, so it stays out of version 2.
+
+Proof. S_κ decreases in κ, so let κ = 2α. Let s_j = (j log² j)^(1/(2α)) for j ≥ j_1, let δ_j be powers of 2 with δ_{j_1} ≤ 1/8 and δ_{j+1} ≤ 2^(−10) δ_j/s_j, and put ξ_j = 1/2 + δ_j, w_j = δ_j/s_j, a_j = ε w_j^(2α), f = 1/2 + Σ a_j ψ((x−ξ_j)/w_j). At most one j has |p−ξ_j| < δ_j/4. For the others Ω(|p−ξ_j|/w_j) ≤ C s_j^(−2α)(1 + log(1 + log(1 + s_j)))^α, which is summable. So M is bounded, and for small ε the function f satisfies (U) by Proposition 7.9. Now let n be a power of 2 with δ_j^(−2) ≤ n ≤ w_j^(−2)/25. The interval |y−ξ_j| ≤ Δ_n(ξ_j) contains the support of the j-th bump, has at least twice its length and meets no other bump, so e_n(f;ξ_j) ≥ c a_j, and e_n^(2α)(f;1/2) ≥ c a_j (√n δ_j)^(−2α), because d(1/2,ξ_j) ≤ 2δ_j. Hence every such n contributes at least cε s_j^(−2α) to S_(2α)(f;1/2). There are at least c log s_j of them, and the ranges for different j are disjoint. Since Σ s_j^(−2α) log s_j ≥ c Σ 1/(j log j) = ∞, the sum S_(2α)(f;1/2) is infinite.
 
 # Record of version 1 (8 December 2026)
 

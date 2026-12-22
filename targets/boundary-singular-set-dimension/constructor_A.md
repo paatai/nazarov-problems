@@ -97,3 +97,72 @@ $$\langle[S,A]g,g\rangle\ge8\beta n^3\int|\nabla\phi|^2g^2-4n\int bg\,Sg-Cn\|g\|
 Here $4n|\int bg\,Sg|\le\frac14\|Sg\|^2+Cn^2\|g\|^2$. Since $2n|\nabla\phi|g_\nu=Ag-n(\Delta\phi)g$, we have $n|g_\nu|\le C(|Ag|+n|g|)$ and
 $$Cn\int|g_\nu||\nabla g|\le\tfrac12\|Ag\|^2+C\|\nabla g\|^2+Cn^2\|g\|^2,\qquad C\|\nabla g\|^2=C\Bigl(n^2\int|\nabla\phi|^2g^2-\int g\,Sg\Bigr)\le\tfrac14\|Sg\|^2+Cn^2\|g\|^2 .$$
 Altogether $\|Sg+Ag\|^2\ge8\beta m_0^2n^3\|g\|^2-Cn^2\|g\|^2\ge4\beta m_0^2n^3\|g\|^2$ for $n\ge n_1$. $\square$
+
+## 4. Proposition 4 for large index
+
+**Proposition 4.1.** Let $c\in(0,1]$. There are $R=2^J\ge16$, $\eta\in(0,\frac14)$, $\tau_0>0$ and $N_0<\infty$, depending only on $d$ and $c$, such that the conclusion of Proposition 4 holds for $N\ge N_0$.
+
+*Proof.* **4.0. Parameters.** Put
+$$\kappa=\frac{c^2}{576},\qquad\kappa'=\frac\kappa8 .$$
+Let $\rho\ge10$ be a large number depending on $c,d$; it has to satisfy
+$$\rho\ge\frac{500}{c},\qquad\rho^2\ge\frac{2000}{\kappa'},\qquad\rho\ge\rho_1(c,d)\ \text{ (used in (4.8))}.\tag{4.1}$$
+Then we fix, in this order: $\sigma_0=\frac1{(3d+8)\rho^2}$; $t=\frac{\sigma_0}5$; $R=2^J\ge8\rho$ with $\frac{16}R\le\frac{\sigma_0}{10}$; $\eta\in(0,\frac14)$ and $a_0\in(0,\frac18)$ with $2(2\eta+10a_0)\log R\le\frac{\sigma_0}{10}$ and $a_0\le\frac{\sigma_0}5$; $\tau_0=\frac{a_0}{16R}$. Finally $N_0$ is chosen large. $C_\rho$ denotes constants depending on $c,d$ (and so on $\rho,t,R$). Let $D,u,N,E$ be as in Proposition 4 with these parameters, $N\ge N_0$, $n=\frac N{2\log2}$, $a=16R\tau_0=a_0$ and $x_w=w+ae_d$ for $w\in E$.
+
+Suppose that the conclusion fails for some $q\in E$. We move the origin to $q$, keeping the directions of the frame. So $q=0$, near the points considered $D$ is $\{y_d>g(y')\}$ with $g(0)=0$, $\operatorname{Lip}g\le\tau_0$, $|w|<2$ and $|w_d|\le2\tau_0$ for $w\in E$, and
+$$\text{for every unit vector }\xi\in\mathbb R^{d-1}\text{ there is }w\in E\text{ with }\xi\cdot w'>c.\tag{4.2}$$
+
+**4.1. All points of $E$ give the same power.** Every $w\in E$ satisfies (1.3) with $\varepsilon_1=2\eta+10a$. Since $B(x_w,R-2)\subset B(x_0,R)$,
+$$\log H(x_w,R)\le\log H(x_w,R-2)+2n(1+\varepsilon_1)\log\frac R{R-2}\le\log H(x_0,R)+\frac{16n}R ,$$
+and the same with $w$ and $0$ exchanged ($H=H_u$). Let $A=\log H(x_0,R)-2n\log R$. By (1.3), for all $w\in E$ and $3\le s\le R$,
+$$|\log H(x_w,s)-A-2n\log s|\le2n\varepsilon_1\log R+\frac{16n}R\le\frac{\sigma_0}5n .\tag{4.3}$$
+
+**4.2. Pointwise bounds.** Let $x\in D$, $w\in E$ and $4\le|x-w|\le\frac R2$. As $B(x,t)\subset B(x_w,|x-w|+a+t)$, (1.1) and (4.3) give
+$$\log|u(x)|\le\tfrac A2+n\log|x-w|+n\Bigl(\frac{a+t}{|x-w|}+\frac{\sigma_0}{10}\Bigr)+\tfrac12\log\frac{C_d}{t^d}.$$
+On the other hand, the maximum of $u^2$ on $\overline{B(x_0,\rho)\cap D}$ is at least $H(x_0,\rho)/|B_\rho|$. So for $N_0$ large we have, with $\sigma=\sigma_0$,
+$$\log|u(x)|\le\tfrac A2+n\log|x-w|+\sigma n\qquad(x\in D,\ w\in E,\ 4\le|x-w|\le\tfrac R2),\tag{4.4}$$
+and there is a point $x_*\in D$ with $|x_*-x_0|\le\rho$ and
+$$\log|u(x_*)|\ge\tfrac A2+n\log\rho-\sigma n.\tag{4.5}$$
+
+**4.3. Position of $x_*$.** $|x_*|\le\rho+a$. If $|x_*|<4$, then (1.1) and (4.3) with $s=6$ give $\log|u(x_*)|\le\frac A2+n\log6+\sigma n$, which contradicts (4.5) since $\rho\ge10$. So $|x_*|\ge4$, and (4.4) with $w=0$ gives $|x_*|\ge\rho e^{-2\sigma}$. Then $|x_*-w|\ge4$ for $w\in E$, and (4.4), (4.5) give $|x_*-w|\ge\rho e^{-2\sigma}$ for all $w\in E$. Hence
+$$\rho^2(1-4\sigma)\le|x_*-w|^2=|x_*|^2-2x_*\cdot w+|w|^2\le(\rho+a)^2-2x_*'\cdot w'+4\tau_0(\rho+a)+4 ,$$
+and $2x_*'\cdot w'\le4+4\sigma\rho^2+2a\rho+a^2+4\tau_0(\rho+a)\le5$. If $x_*'\ne0$, we use (4.2) with $\xi=x_*'/|x_*'|$ and get
+$$|x_*'|\le\frac3c .\tag{4.6}$$
+Let $X=(x_*)_d$. Since $|x_*|\ge\rho e^{-2\sigma}$ and $\frac3c\le\frac\rho{100}$, $|X|\ge0.9\rho$; and $X>g(x_*')\ge-\tau_0\frac3c$. So $0.9\rho\le X\le1.1\rho$.
+
+**4.4. An upper bound near $x_*$.** Let
+$$\mathcal R=\Bigl\{x:|x'|\le\frac{24}c,\ |x_d-X|\le\frac\rho{10}\Bigr\},\qquad\mathcal R_0=\Bigl\{x:|x'|\le\frac{12}c,\ |x_d-X|\le\frac\rho{20}\Bigr\}.$$
+$x_*\in\mathcal R_0$. For $x$ in the $1$-neighbourhood of $\mathcal R$ we have $0.7\rho\le|x|\le1.25\rho$, $x_d\ge0.7\rho$, so $x\in D$ and $4\le|x-w|\le\frac R2$ for $w\in E$. If $x'\ne0$ choose $w\in E$ with $x'\cdot w'>c|x'|$. Then $|x-w|^2\le|x|^2-2c|x'|+4\tau_0|x|+4\le|x|^2-2c|x'|+5$. Using also $w=0$ we get
+$$\log|u(x)|\le\tfrac A2+\tfrac n2\log\bigl(|x|^2-(2c|x'|-5)_+\bigr)+\sigma n\qquad(\operatorname{dist}(x,\mathcal R)\le1).\tag{4.7}$$
+
+**4.5. The weight.** Let
+$$\phi(x)=\log|x|-\kappa\frac{|x'|^2}{\rho^2}+\kappa'\frac{(x_d-X)^2}{\rho^2}.$$
+In the variable $\hat x=x/\rho$ this is $\log\rho+\hat\phi(\hat x)$, $\hat\phi(\hat x)=\log|\hat x|-\kappa|\hat x'|^2+\kappa'(\hat x_d-\hat X)^2$, with $\hat X=X/\rho\in[0.9,1.1]$, considered for $|\hat x'|\le\frac{25}{c\rho}\le\frac1{20}$ and $|\hat x_d-\hat X|\le\frac18$.
+
+*Claim: if $\rho\ge\rho_1(c,d)$, then $\hat\phi$ satisfies (3.1) there with $2\beta=\kappa$, and $\|\hat\phi\|_{C^4}\le M_0(d)$, $|\nabla\hat\phi|\ge\frac12$.*$\hfill(4.8)$
+
+Let $\epsilon=\frac{25}{c\rho}$. The gradient $\nabla\hat\phi=\frac{\hat x}{|\hat x|^2}-2\kappa\hat x'+2\kappa'(\hat x_d-\hat X)e_d$ has horizontal part $O(\epsilon)$ and vertical part $\ge\frac12$. So $\nu=e_d+O(\epsilon)$ and $|\xi_d|=O(\epsilon)$ for unit vectors $\xi\perp\nu$. Moreover $\hat\phi''=|\hat x|^{-2}(I-2e\otimes e)-2\kappa I'+2\kappa'e_d\otimes e_d$ with $e=\hat x/|\hat x|=e_d+O(\epsilon)$, $I'=I-e_d\otimes e_d$. So
+$$\hat\phi''(\nu,\nu)\le-|\hat x|^{-2}+2\kappa'+C\epsilon^2,\qquad\hat\phi''(\xi,\xi)\le|\hat x|^{-2}-2\kappa+C\epsilon^2 ,$$
+and the sum is $\le-2\kappa+\frac\kappa4+2C\epsilon^2\le-\kappa$ if $\epsilon$ is small, depending on $\kappa$. This is the condition $\rho\ge\rho_1(c,d)$.
+
+**4.6. Comparison on $\mathcal R\setminus\mathcal R_0$.** Let $\Psi(x)=\frac12\log(|x|^2-(2c|x'|-5)_+)$, the function in (4.7). *Claim:*
+$$\Psi-\phi\le-\frac4{\rho^2}\qquad\text{on }\mathcal R\setminus\mathcal R_0.\tag{4.9}$$
+If $\frac{12}c\le|x'|\le\frac{24}c$, then $2c|x'|-5\ge19$ and $|x|^2\le1.6\rho^2$, so $\Psi(x)\le\log|x|-\frac{19}{2|x|^2}\le\log|x|-\frac5{\rho^2}$, while $\log|x|-\phi(x)\le\kappa\frac{|x'|^2}{\rho^2}\le\frac1{\rho^2}$. If $\frac\rho{20}\le|x_d-X|\le\frac\rho{10}$ and $|x'|\le\frac{24}c$, then $\Psi(x)-\phi(x)\le\log|x|-\phi(x)\le\frac1{\rho^2}-\frac{\kappa'}{400}$, and $\frac{\kappa'}{400}\ge\frac5{\rho^2}$ by (4.1).
+
+In the $1$-neighbourhood of $\mathcal R$ we have $|\nabla\Psi|\le\frac4\rho$. So (4.7), (4.9) and the interior estimate $|\nabla u(x)|\le\frac{C_d}t\sup_{B(x,t)}|u|$ give, since $\frac{4t}\rho\le\sigma$,
+$$|u(x)|+|\nabla u(x)|\le C_\rho\,e^{\frac A2+n\phi(x)}\,e^{n(2\sigma-\frac4{\rho^2})}\qquad(x\in\mathcal R\setminus\mathcal R_0).\tag{4.10}$$
+
+**4.7. Contradiction.** Let $\chi$ be a smooth function with compact support in the interior of $\mathcal R$, $\chi=1$ on $\mathcal R_0$, $0\le\chi\le1$, $|\nabla\chi|+|D^2\chi|\le C_\rho$. As $u$ is harmonic, $\Delta(\chi u)=2\nabla\chi\cdot\nabla u+u\Delta\chi$ is supported in $\mathcal R\setminus\mathcal R_0$, and by (4.10)
+$$\int|\Delta(\chi u)|^2e^{-2n\phi}\le C_\rho\,e^A\,e^{n(4\sigma-\frac8{\rho^2})}.\tag{4.11}$$
+On the other hand, by (4.7) and $\frac{a+2t}\rho\le\sigma$ we have $|u|\le e^{\frac A2}\rho^ne^{2\sigma n}$ in $B(x_*,2t)$, so $|\nabla u|\le\frac{C_d}te^{\frac A2}\rho^ne^{2\sigma n}$ in $B(x_*,t)$. With (4.5) we get $|u|\ge\frac12e^{\frac A2}\rho^ne^{-\sigma n}$ in $B(x_*,r_*)$, $r_*=c_dte^{-3\sigma n}$. This ball lies in $\mathcal R_0$, and there $\phi\le\log(\rho+a+t)+\kappa'\frac{t^2}{\rho^2}\le\log\rho+\sigma$. Therefore
+$$\int(\chi u)^2e^{-2n\phi}\ge C_\rho^{-1}r_*^d\,e^Ae^{-2\sigma n}e^{-2\sigma n}\ge C_\rho^{-1}e^Ae^{-(3d+4)\sigma n}.\tag{4.12}$$
+Lemma 3.1 in the variable $\hat x$, for $w=\chi u$ (the change of variables costs powers of $\rho$), and (4.11), (4.12) give
+$$n^3\le C_\rho\exp\Bigl(n\Bigl((3d+8)\sigma-\frac8{\rho^2}\Bigr)\Bigr)=C_\rho\,e^{-7n/\rho^2}\qquad\text{if }n\ge n_1 .$$
+This is false if $n$ is larger than a number depending only on $c$ and $d$. So for a suitable $N_0(c,d)$ the assumption (4.2) is impossible. $\square$
+
+## 5. Proof of Proposition 4
+
+Let $R_1,\eta_1,\tau_1',N_0$ be the parameters of Proposition 4.1 for the given $c$. If $R\ge R_1$ is a larger power of $2$, $\eta\le\eta_1/4$ and $\tau_0$ is small depending on $R$, then the hypotheses of Proposition 4 with $R,\eta,\tau_0$ imply those with $R_1,\eta_1,\tau_1'$, because $N_u(w,R_1)\le(1+C_1\tau_0)^{\log_2(R/R_1)}N_u(w,R)$ by Lemma 1.3. So it is enough to find parameters for $\lambda_0\le N\le N_0$ and then to take a common choice.
+
+Suppose that this is impossible. Then there are $R_i=2^{J_i}\to\infty$, $\eta_i\to0$, $\tau_i\to0$ with $R_i\tau_i\to0$, domains $D_i$ that are $\tau_i$-flat in $B(p_i,64R_i)$, admissible $u_i$, numbers $N_i\in[\lambda_0,N_0]$, sets $E_i$ and points $q_i\in E_i$ such that for every unit $\xi\in\mathbb R^{d-1}$ there is $w\in E_i$ with $\xi\cdot(w'-q_i')>c$. We may assume $q_i=0$, that the frame of flatness is the standard one, $H_{u_i}(0,1)=1$, $N_i\to N_*\in[\lambda_0,N_0]$ and $\overline{E_i}\to E_*$ in the Hausdorff metric, $E_*\subset\{y_d=0\}\cap\overline{B_2}$ compact. By Lemma 1.3 and (1.2), for $0\le j\le J_i$, $N_{u_i}(w,2^j)\le(1+C_1\tau_i)^{J_i}(1+\eta_i)N_i\le2N_0$ for large $i$. So $H_{u_i}(0,2^j)\le e^{2N_0j}$, and as in the proof of Lemma 2.2 a subsequence converges uniformly on compact subsets of $\mathbb R^d$ to a function $v$, harmonic in $\{y_d>0\}$, zero in $\{y_d\le0\}$, $H_v(0,1)=1$. By Lemma 1.4, for every $w\in E_*$ and $3\le s_1\le s_2$,
+$$\log\frac{H_v(w,s_2)}{H_v(w,s_1)}=\frac{N_*}{\log2}\log\frac{s_2}{s_1}.\tag{5.1}$$
+So the odd extension of $v$ is a harmonic function of polynomial growth, i.e. a polynomial. Expand it at $w\in E_*$ in homogeneous harmonic polynomials of $y-w$, odd in $y_d$: $H_v(w,s)=\sum_{j=1}^mb_js^{2j+d}$, $b_j\ge0$, $b_m>0$. By (5.1) this is a constant times $s^{N_*/\log2}$ for $s\ge3$, so only $b_m\ne0$ and $N_*=(2m+d)\log2$. Hence $v$ is homogeneous of degree $m$ about every point $w\in E_*$, and $m\ge2$ because $N_*\ge\lambda_0>(2+d)\log2$. By Euler's identity $(y-w)\cdot\nabla v=mv$ for all $w\in E_*$, so $(w-\tilde w)\cdot\nabla v=0$ for $w,\tilde w\in E_*$. If the vectors $w'$, $w\in E_*$ (note $0\in E_*$), spanned $\mathbb R^{d-1}$, then $v$ would depend only on $y_d$, so $v=\alpha y_d$ and $m=1$, a contradiction. So there is a unit vector $\xi\in\mathbb R^{d-1}$ with $\xi\cdot w'=0$ for all $w\in E_*$, and then $\xi\cdot w'\le c$ for all $w\in E_i$ if $i$ is large: a contradiction. $\square$

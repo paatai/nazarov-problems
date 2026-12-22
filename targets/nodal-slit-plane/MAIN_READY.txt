@@ -4,7 +4,8 @@ F isotropic centred stationary Gaussian on R^2, 6 spectral moments, no spectral 
 1. A.s. every path to infinity contained in {F != 0} or in {F = 0} winds around every point infinitely often in both directions (limsup of the argument = +infinity, liminf = -infinity).
 2. A.s., simultaneously for all rays r, all components of {x not in r: F(x) != 0} and all level lines in R^2 minus r are bounded. In particular this holds simultaneously for all half-planes.
 3. Random spherical harmonics on the sphere cut along a great-circle arc: the nodal domain next to the tip of the cut has diameter O(1/n) in probability.
+4. The conclusions 1 and 2 also hold for fields with only the symmetries of the square (rotation by pi/2 or 2pi/3 and a reflection) if a.s. at most one component of {F > 0} is unbounded, e.g. if the spectral density is bounded below near 0 (Severo).
 Stronger than Theorem 1 of nodal-half-plane for fields invariant under all rotations; different proof, self-contained.
 Not claimed: boundedness in the whole plane.
-Time: 01:17 PT, 22 December 2026
-md5 of constructor_A.md: 9e3bb3d5091f66b52eed68349e1ec486
+Time: 01:21 PT, 22 December 2026
+md5 of constructor_A.md: 59f342a78ae7696647882df6cbbaf218

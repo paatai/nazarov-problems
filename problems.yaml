@@ -5646,6 +5646,7 @@ problems:
     locator: Problem 27
   papers:
   - smooth-backward-uniqueness
+  - smooth-backward-nonuniqueness
   target: smooth-backward-nonuniqueness
   progress: full
   result: disproved

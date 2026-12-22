@@ -2,6 +2,72 @@ Curated by Paata Ivanisvili
 
 # Audit 1 of `paper/barker-larman-counterexample` (draft 2)
 
-EARLY SAVE, December 22, 2026, 00:36 PT. Audited file: `main.tex`, md5 cb33d1031f1ee5b1569c01d0ace60dc4 (914 lines, 20 pages).
+Audited file: `main.tex`, md5 cb33d1031f1ee5b1569c01d0ace60dc4 (914 lines, 20 pages); the same at the start and at the end of the audit. December 22, 2026, 00:30–STAMP PT.
 
-State: first complete reading done with general parameters `β = πp/N`; no gap found so far in Sections 2–10. In progress: independent numerical tests for general `(N,p)`, literature, diff that promotes Remark 11.1.
+**Verdict: ACCEPT WITH FIXES. FATAL 0, MAJOR 0, MINOR 5.** All proofs are complete and correct with the general parameters `β = πp/N`, `N ≥ 4` even, `p` coprime to `N`. **Remark 11.1 can be promoted to the main theorem.** The exact statement is in Section 1, the tested change in `code_audit1/fixes.diff`.
+
+| Part (general `N, p`) | Result |
+|---|---|
+| Lemma 2.1 (curve, positive curvature, chord formula) | correct |
+| Lemma 2.2 (reduction for period `2π/N`), Theorem 2 | correct; `p` odd is used and holds because `N` is even |
+| (3.1)–(3.6), types, time reversal (3.8)–(3.10), potentials (3.11) | correct |
+| Lemma 4.1, (4.2), Lemma 4.2 (drift, limit `⅔ tan β`, no zeros) | correct |
+| Section 5 (Gevrey calculus) | correct |
+| Section 6 (Lemmas 6.1, 6.2, window condition) | correct |
+| Proposition 7.1 (one correction) | correct; one inaccuracy in the wording of (c), M1 |
+| Proposition 8.1 (infinitely many corrections) | correct |
+| Section 9 (Lemmas 9.1, 9.2, Proposition 9.3) | correct for every `N` |
+| Section 10 (both loops, gluing, size of `R − tan β`), Theorem 1 | correct |
+| Remark 11.1 with (i) all radii `r_0 ≥ 1`, (ii) symmetry, number `N` of common boundary points | correct |
+
+## 1. The statement that I accept as main theorem
+
+**Theorem 1.** Let `N ≥ 4` be an even integer, let `1 ≤ p < N/2` be coprime to `N`, and put `β = πp/N`. Let Rot be the rotation of the plane by the angle `2π/N` about the origin. For every integer `k ≥ 2` and every `ε > 0` there is a convex body `K ⊂ ℝ²` with: (1) `∂K` is a `C^∞` curve with positive curvature, and `Rot²K = K`; if `N` is divisible by 4, then `K = −K`;
+(2) `‖ρ_K − sec β‖_{C^k} < ε` and `B ⊂ int K`; (3) `ℓ_K(θ+2π/N) = ℓ_K(θ)` for all `θ`, that is, `ℓ_K = ℓ_{Rot K}`; (4) `Rot K ≠ K`.
+
+**Corollary 1.** Let `r ≥ 1`. For every `k ≥ 2` and `ε > 0` there are convex bodies `K_1 ≠ K_2` with `ℓ_{K_1} = ℓ_{K_2}`, `K_i = −K_i`, `C^∞` boundaries of positive curvature, `B ⊂ int K_i` and `‖ρ_{K_i} − r‖_{C^k} < ε`; `K_2` is a rotation of `K_1`. (`N = 2^m ≥ 4`, `p < N/2` odd: the numbers `p/N` are dense in `(0,½)`, the radii `sec(πp/N)` are dense in `(1,∞)`, and `r = 1` is a limit.)
+
+The case `N = 4`, `p = 1` is the present Theorem 1. For `r = 1` the corollary answers Problem 5 of [ANRY23] also in the local form in which it is stated there ("even in a small neighborhood of the unit ball"). This is a good reason for the promotion. The order of the choices is `(N,p)` first, then `δ`; the constants may blow up as `p/N → 0` or `p/N → ½` (the drift is proportional to `tan β`, and `Γ_±` has radius of convergence `π−2β`), and this does no harm.
+
+`fixes.diff` contains M1–M5 and the promotion: new Theorem 1, Corollary 1, Theorem 2 for all `(N,p)` (its proof is the present proof of Lemma 2.2, so the lemma disappears), general proof of Theorem 1 at the end of Section 10, abstract, Section 1.2–1.4, conventions, Section 11 reduced to three remarks. Figures and Section 1.4 keep the case `N = 4`, which is announced there.
+`minor_only.diff` contains only M1–M5, for the case that you want to keep the present form. Both were tested: `patch -p1` in a copy of the folder, three runs of pdflatex, 20 pages, no warnings, no overfull or underfull boxes, no undefined references.
+
+## 2. Proof check
+
+I re-derived every formula with general `N, p`. Points that deserve a word:
+
+1. **Lemma 2.1.** `x' = e^{iu}(−R+i(1+R'))`, `ω' = (R'(1+R')−RR'')/(R²+(1+R')²)`. For `|R−tan β|,|R'|,|R''| ≤ η` small the curvature `(1+ω')/|x'|` is positive, the total curvature is `2π`, so the curve is simple and convex. `ρ = (1+R²)^{1/2} > 1` gives `B ⊂ int K` without a condition on `ε`.
+2. **Lemma 2.2.** `ℓ(u+2β) = R(u)+R(u+2β)+D[R](u)`. The difference uses that `4β = 2pϖ` is a period of `R` (period `2ϖ`), and the equivalence uses that `2β = pϖ` with `p` odd. Correct also for `N ≡ 2 (mod 4)`; `R` is `2π`-periodic because `N/2` is an integer. Checked from the geometry for ten pairs `(N,p)` (test 1).
+3. **Standard form.** `Γ_±'(0) = 1`, `Γ_±''(0) = ±tan β`, `λ+λ^{−1}−2 = 4δ² = φ_0'(0)`, `φ_0(ϖ−y) = −φ_0(y)`; (3.6) holds for both signs, `f_0` gives `φ_0` in both cases. Time reversal changes `σ` to `−σ`; decreasing curves of type `σ` arrive (`q < 0`), those of type `−σ` leave (`q > 0`).
+4. **Lemma 4.1.** `d_k = μ_k²−λ^{k−1}(1−λ)² = (1−λ^{k−1})(1−λ^{k+1})`. The right-hand side of (4.3) contains only coefficients of lower order, `μ_k/d_k ≤ 2/κ`, so the map is a contraction in `ν`, uniformly in `δ`. The bound `|𝒴_+−𝒴_−| ≤ Cκ|ζ|²` is correct: `D_1−D_0` has the coefficients `μ_k²c_k`. `c_σ = σ tan β (1−λ)(1+λ)/(2(1+λ+λ²))`.
+5. **Drift.** `α = (1−λ)ζ𝔞(ζ)`, `𝔞(0) = 2c_σ/κ → ⅔σ tan β ≠ 0` because `0 < β < π/2`. So `|𝔞| ≥ ¼ tan β` and `Re(σ𝔞) > 0` for `|ζ| ≤ c_1`, `c_1` depending on the disc. This is the only place where `Γ_σ''(0) ≠ 0` is used.
+6. **Gevrey calculus.** (a)–(f) and Lemma 5.2 are correct, including the combinatorial inequality `m!∏i!^{m_i} ≤ k!` in (c) and the fixed point argument in (d).
+7. **Proposition 7.1.** (7.1) and the shift: `Σ_i[b̂(ψ(x+i)+1)−b̂(ψ(x+i))] = −Σ_i[b̂(ψ(x+i)+1+α(x+i))−b̂(ψ(x+i)+1)]`, main term `−Σα(x+i)b̂'(x+i+1)`; with `i = n'+4`, `s = x+n'` the factor `α(s+4)` cancels. The factor `α ≈ κζ` against `b̂' ≈ e/(κζ)` gives `‖𝖫‖ ≤ CζΔ^{−2}e`, so *there is no negative power of `κ` in the linear term*, except through `Δ` (test 3).
+   `E(x+1)−E(x)` is quadratic in `e` exactly because (ii) of the window condition has no constant; this comes from `∫_0^ϖφ_0 = 0` through Lemma 9.2(d), for every `N`. The support counts (`2 ≤ i ≤ 7`, `n' ∈ {−1,0,1}`, `n ∈ {8,…,13}`, `V_1 = 0` beyond `X+7.3`) are right. `b` has compact support, so `V_1` in (7.4) has compact support and the leaving curve is not changed further out.
+8. **Proposition 8.1.** `Σ_jΔ_j ≤ ϱ_*/4`. With `A_0 = 8a+10`, `a' = a+1`: `Λ_j^{a'}e_j ≤ Cδ²(δe^{12a'κ})^j`; `ζ_jΔ_j^{−4} ≤ Cδ²e^{−2κj}` (here `ζ_0 ≤ δ^6` pays for `Δ^{−4} ≈ κ^{−4}`); `e' ≤ δe^{−2κj}e_j = e_{j+1}`. The functions do not depend on `e_0`, as needed in 10.4.
+9. **Section 9 for general `N`.** `h_0−4/N² = ½(Q²−𝔰²)` with `𝔰 = (4/N)sin(Ny/2)`, `τ' = −1/𝔰`, `0 < 𝔰 ≤ 4/N ≤ 1`. (9.7): in the base `|Im τ| ≤ 2c_3` holds because the last term is real for real `ζ`, so its imaginary part is `O(|ζ||arg ζ|)`; the order of the constants `ε_1`, `c_3`, `c_4` is right. `τ(ϖ−¾ε_1) = τ_0−0.144+…` and `τ(ε_1/4) = τ_3−3.91+…` lie in `(τ_4,τ_5)`. (c) uses `H_A(0,0) = H_A(z_*)`, the period of `H_A` in `y`.
+   Proposition 9.3: with `ē ≤ δ^{30}` all exponents in the induction are right (`7, 14, 15, 17, 18`; `t_0 ≥ δ³`).
+10. **Section 10.** (10.2) and (10.3) are right for both signs. The curve near `(ϖ,0)` belongs to the corrections of the side `−σ`, and for `v ≥ 3δ^6` it is the unperturbed curve; so the first window at `(0,0)` is not influenced. Gluing: at `u = 0` both sides are the analytic function `w^0_+(−u)` plus flat terms; at `u = ϖ` both sides are `(w^0_++φ_0)(u−ϖ)` plus flat terms. The second argument (stable and unstable manifold) is also correct.
+11. **Theorem 1 and Remark 11.1.** `R(ϖ/2) > tan β > R(3ϖ/2)` gives `Rot K ≠ K`. `Rot²K = K`; `K = −K` if `4 | N`; `Rot K = −K` if `N ≡ 2 (mod 4)`. `∂K ∩ ∂Rot K` consists of the `N` points with `u ∈ ϖℤ`.
+
+## 3. Issues (all MINOR; exact replacements in the diffs)
+
+| | Place | Issue | Fix |
+|---|---|---|---|
+| M1 | Prop. 7.1(c) | "The points in (b)" have `x ∈ [X+0.3,X+2.7]`, but Step 6 proves the independence of `(n,x)` only for `x ∈ I_0' = [X+0.4,X+2.6]` (these points already cover the window, and the proof of Prop. 8.1 needs no more) | restrict (c) to the points that start in `[X+0.4,X+2.6]` |
+| M2 | Section 3.3 | decreasing curves are defined "on an interval of small positive numbers", but Lemma 9.2 uses the notion on `[ε_1/4,ϖ)` | "a small `C¹` function on an interval in `(0,∞)`" |
+| M3 | (4.3) | full stop before "where" | comma |
+| M4 | Section 1.3 | results of [BL01] are quoted without place, one of them through [HR26]; I compared them with the full text: Theorem 1 (constant chords), Theorem 2 (chords near the unit circle), Theorem 4 (subspaces of dimension `j ≤ n−2`), Lemma 2 (number of vertices, method of C. A. Rogers). [BL01] also remarks that the planar conjecture is a question about several invariant circles of one map; this should be credited | places added, one sentence added |
+| M5 | Section 1.3 | an unrefereed manuscript of October 12, 2026 (reference 10 of [Che26]) treats all dimensions `n ≥ 4`, before [Had26b] | one neutral sentence |
+
+Optional: for an inner body `L` that is not a disc there are non-circular planar bodies all of whose chords tangent to `L` have the same length (D. Ryabogin, arXiv:2010.09864, with Wegner's examples; J. Jerónimo-Castro, F. G. Jimenez-Lopez, E. Morales-Amaya, Discrete Comput. Geom. 2023, arXiv:2108.12753). This is a different question, but a reader may ask.
+
+## 4. Numerical tests (`code_audit1/`, evidence only; written independently of all other code of the project)
+
+STATUS_NUMERICS
+
+## 5. Credit, literature, style
+
+* Read in the source: [BL01] (Conjecture 2, Theorems 1, 2, 4, Lemma 2), [ANRY23, §7] (Problem 5 and the sentence after it are quoted correctly), [FRSY26, §1] ("remains open even in the plane"), [BT19, §5] (two links, disjoint strips `I^a, I^b`, map `(x,y) ↦ (x,y+ψ(x))`: described correctly), abstracts of [HR26], [Had26a], [Had26b], [Che26], [YZ17]. Bibliographic data of the other entries agree with Crossref.
+* Search for the planar problem (web, arXiv, October–December 2026): no other solution found. "As far as we know, Theorem 1 is new" is justified.
+* Author line, pdfauthor, Acknowledgments sentence: exact. No other tools, companies, e-mail addresses. Abstract and introduction claim nothing beyond the theorems. The text compiles without warnings.

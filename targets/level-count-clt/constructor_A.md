@@ -197,9 +197,18 @@ By Proposition 7.4, $\frac12\sum_{L\le L_1}s_L(\ell)\to c_\star(\ell)$. This and
 
 **9.3. Universality class.** L. Gass, G. Peccati, M. Stecconi (arXiv:2606.07842v3, December 2026) show that many local observables of the random plane wave (squared field, critical points, geometry of level and excursion sets at non-zero levels), after centering and normalization, converge as random distributions to one fractional Gaussian field. By Theorem 1(b), applied to all convex $\Omega$ at once, the component counts at the levels with $\nu_\star'(\ell)\ne0$ behave in the same way at the scale $R^{3/2}$, although they are not local.
 
+**9.4. Numerical check [numerical].** Monte Carlo for excursion sets in the disc of radius $R=40$, 600 samples (`code_A/level_counts_mc.py`, output `code_A/mc_R40.txt`): slope of the regression of $N_{ES}(R,\ell)$ on $\int_{B_R}(g^2-1)$, and the prediction $c_{ES}(\ell)=-\frac\ell2\nu_{ES}'(\ell)$ with $\nu'_{ES}$ from finite differences of the simulated mean density:
+
+| $\ell$ | $0$ | $0.25$ | $0.5$ | $0.75$ | $1$ | $1.5$ | $2$ |
+|---|---|---|---|---|---|---|---|
+| slope, $\times10^{-3}$ | $0.1\pm0.2$ | $-2.5\pm0.3$ | $-4.4\pm0.3$ | $-3.6\pm0.2$ | $0.1\pm0.2$ | $9.2\pm0.3$ | $12.4\pm0.2$ |
+| $-\frac\ell2\nu_{ES}'(\ell)$, $\times10^{-3}$ | $0$ | $-2.7$ | $-5.1$ | $-4.2$ | $-0.8$ | $8.6$ | $12.2$ |
+
+The variance of $\int_{B_R}(g^2-1)$ divided by $R^3$ was $10.4$ (limit $\frac{32}3=10.67$). The correlation of the count with this integral was $0.93$ at $\ell=2$ and $0.02$ at $\ell=0$ and near $\ell=1$, where $\nu_{ES}'$ almost vanishes. This supports the sign and the constants; it is not used in the proof.
+
 ## 10. Match with the sheet, literature, novelty
 
-*N225, Question 2* asks for the asymptotics of the variance of the number of components of the zero set; the sheet also treats the levels $\ell\ne0$ of the random plane wave, where it records $cR^3\le\operatorname{Var}\le C_\gamma R^{10/3+\gamma}$ and asks for the order. Theorem 1 gives the exact asymptotics for every $\ell\neq0$ with $\nu_\star'(\ell)\ne0$, and $o(R^3)$ at the remaining levels. It also removes from the list of open points on the sheet the upper tail question only in the $L^2$ sense: no exponential concentration is claimed.
+*N225, Question 2* asks for the asymptotics of the variance of the number of components of the zero set; the sheet also treats the levels $\ell\ne0$ of the random plane wave, where it records $cR^3\le\operatorname{Var}\le C_\gamma R^{10/3+\gamma}$ and asks for the order. Theorem 1 gives the exact asymptotics for every $\ell\neq0$ with $\nu_\star'(\ell)\ne0$, and $o(R^3)$ at the remaining levels. No exponential concentration is claimed; the question on the sheet about the upper tail at speed $R$ stays open.
 
 *Comparison with the questions in* D. Beliaev, M. McAuley, S. Muirhead, *Fluctuations of the number of excursion sets of planar Gaussian fields*, Probab. Math. Phys. 3 (2022) 105–144, arXiv:1908.10708. (Conjecture 2.22, last sentence) for the random plane wave there should be a finite set $\mathcal L$ of levels such that $\operatorname{Var}N(R,\ell)\sim c_{var}(\ell)\,\mathrm{Area}^{3/2}R^3$ with $c_{var}(\ell)>0$ for $\ell\notin\mathcal L$, and $\operatorname{Var}\ll R^3$ for $\ell\in\mathcal L$: true with $\mathcal L=\{0\}\cup\{\ell\ne0:\nu_\star'(\ell)=0\}$; finiteness of $\mathcal L$ is not proved here. The constant depends on the shape of the domain, through $\mathcal I(\Omega)$. (Question 2.23(2)) $\mathcal L$ is exactly the set of critical points of the density together with $0$. (Question 2.24) $c_{var}(\ell)$ is proportional to $(\ell\nu_\star'(\ell))^2$: yes. (Question 2.25) asymptotic normality: yes for $\ell\notin\mathcal L$. (Question 2.26) the order at level $0$: only $o(R^3)$ is shown.
 

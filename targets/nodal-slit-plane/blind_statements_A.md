@@ -17,4 +17,7 @@ More generally, almost surely, simultaneously for all injective paths to infinit
 **Corollary 3.** Let $f_n$ be the random spherical harmonic of degree $n$ on $\mathbb S^2$ (centred Gaussian, covariance $P_n(\cos d(x,y))$). Let $\sigma\subset\mathbb S^2$ be a great-circle arc of length $l\in(0,\pi)$ with endpoint $p$, and $q_n\notin\sigma$ the point at distance $1/n$ from $p$ on the great circle that contains $\sigma$. Let $D_n$ be the diameter of the component of $\{x\in\mathbb S^2\setminus\sigma:f_n(x)\ne0\}$ that contains $q_n$.
 Then $\lim_{R\to\infty}\limsup_{n\to\infty}\mathbb P\{D_n\ge R/n\}=0$.
 
+**Theorem 4.** Let $F$ be a real centred stationary Gaussian field on $\mathbb R^2$ (not necessarily isotropic) with $\int|\omega|^6d\rho<\infty$ whose spectral measure $\rho$ has no atoms. Assume that the law of $F$ is invariant under the rotation by $\pi/2$ or by $2\pi/3$ and under the reflection in some line, and that almost surely at most one component of $\{F>0\}$ is unbounded. Then the conclusions of Theorems 1 and 2 hold.
+(The last assumption is satisfied if $\int|\omega|^8d\rho<\infty$ and $\rho\ge c\,d\omega$ near $0$ with some $c>0$: F. Severo, IMRN 2024, no. 11, 9002–9009.)
+
 External results that may be used: standard facts on Gaussian fields (Bulinskaya's lemma, Rice's formula, Maruyama's criterion for ergodicity), plane topology, elementary percolation theory on amenable graphs.

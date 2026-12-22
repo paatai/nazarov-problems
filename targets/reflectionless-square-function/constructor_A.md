@@ -4,12 +4,15 @@ Curated by Paata Ivanisvili
 
 Constructor A. Started Monday 21 December 2026, 21:04 PT.
 
-**Status: PARTIAL (complete proofs for the ranges stated).**
-Proved: for 1<s<4/3 and every d>=3 the only nice reflectionless measure for the s-Riesz transform in R^d is 0. This answers Question 1.2(a) of Jaye–Nazarov 2019 (N052(a)) for these s, answers Question 10.4 (N055) for them, and gives the
-maximum principle of Eiderman–Nazarov (N047) for these s. The value 4/3 is not a barrier: by a separate argument (Section 7B) the same holds for 1<s<4/3+η_d with some η_d>0, which is not explicit. For other non-integer s in (1,d-1) with s<=3, or s>=d-3, or d<=11, power lower bounds for the growth of non-zero reflectionless measures μ are proved: along a sequence of radii with every exponent below 2⌈s⌉/3, which is larger than s/2; and for all large radii with an exponent that is larger than s/2 for s in [4/3,1.808), (2,2.561) and (3,3.288). So Question 10.4 (N055) is answered also for the latter s. Moreover μ vanishes on sets of dimension less than ⌈s⌉.
-**Not claimed:** N052(a) for non-integer s in [4/3+η_d,d-1); anything for integer s. The precise obstruction is described in Section 10.
+**Status: PARTIAL (complete proofs for the ranges stated).** Proved for the s-Riesz transform in R^d, d>=3 ("nice" means μ(B(x,r))<=Λr^s for all balls):
+1. *N052(a).* For 1<s<4/3 the only nice reflectionless measure is 0 (Theorem 1). By a separate argument the same holds for s=4/3 and for 4/3<s<4/3+η_d with some η_d>0 that is not explicit (Theorem 5, Section 7B). This answers Question 1.2(a) of Jaye–Nazarov 2019 for these s.
+2. *N047.* The maximum principle of Eiderman–Nazarov holds for the same s (Theorems 3 and 5).
+3. *N055 (Question 10.4 of Jaye–Nazarov 2019).* For non-integer s in (1,d-1) with s<=3, or s>=d-3, or d<=11: every non-zero nice reflectionless μ satisfies μ(B(0,R))>=R^g for all large R and every g<2k/(3s+3-2k), k=⌈s⌉, and along a sequence of radii for every g<2k/3. The first exponent is larger than s/2 for s<1.808, 2<s<2.561 and 3<s<3.288, the second one always. So Question 10.4 has a positive answer for these s, and a positive answer along a sequence of radii for all non-integer s as above (Theorem 2).
+
+**Not claimed:** N052(a) for non-integer s in [4/3+η_d,d-1); anything for integer s. The obstruction is described in Section 10.
 **Dependence:** the proofs do not use the results of `targets/riesz-square-function`. The technique is the same (a quadratic form about each point, diagonalized by the Mellin transform and spherical harmonics), but the identity is new.
-From the literature we use only the general theory of reflectionless measures in Jaye–Nazarov 2018 (Lemma 7.1, formulas (3.16), (3.18), (4.1), Lemma 5.2, Lemma 8.4), and for N047 two lemmas of Eiderman–Nazarov 2018.
+From the literature we use only the general theory of reflectionless measures in Jaye–Nazarov 2018 (Lemma 7.1, formulas (3.16), (3.18), (4.1), Lemmas 5.2, 8.2, 8.4), and for N047 two lemmas of Eiderman–Nazarov 2018.
+**Structure:** Theorem 1 needs Sections 3–6 and 7.1. Theorem 2 adds 4.5 and 7.2. Theorem 5 adds Section 7B. Each addition can be checked, or dropped, independently.
 
 ---
 
@@ -42,10 +45,10 @@ By (b), for every non-integer s with (P) the lower bound holds with an exponent 
     k_l(ξ)=Γ((l+σ+iξ)/2)Γ((l-1+κ/2-iξ)/2) / [Γ((l+d-σ-iξ)/2)Γ((l+d+1-κ/2+iξ)/2)].
 (c) If s<=3, or s+κ>=d-3, or d<=11, then β_l(ξ)>0 for all l>=0 and ξ != 0; so Q_x(ρ)>=0 for every x.
 
+For κ=0 this is the identity of `targets/riesz-square-function`. There the positivity for 3<s<d-3 needs a condition on (s,d), which holds for all s if d<=11.
+
 **Theorem 5 (the endpoint s=4/3 and values beyond it).** Let d>=3. (a) There is η_d>0 such that the conclusion of Theorem 1, and therefore the maximum principle of Theorem 3, holds for 1<s<4/3+η_d. In particular it holds for s=4/3. (η_d comes from a compactness argument and is not explicit.)
 (b) Let 1<s<2, let μ be a 1-nice reflectionless measure for the s-Riesz transform and ν=χ_Rμ (χ_R is a cut-off, 1 on B(0,R), 0 off B(0,2R)). Then ∫∫_0^∞δ_ν(x,r)^2(dr/r)dν(x)<=C(d,s)R^{-2(2-s)}μ(B(0,2R)), where δ_ν(x,r) (Section 7B) measures the distance between r^{-2}ν(x+r.) and the multiples of H^2 on 2-planes through 0. In particular δ_μ(x,r)->0 as r->0 for μ-almost every x.
-
-For κ=0 this is the identity of `targets/riesz-square-function`. There the positivity for 3<s<d-3 needs a condition on (s,d), which holds for all s if d<=11.
 
 ---
 
@@ -59,7 +62,8 @@ For κ=0 this is the identity of `targets/riesz-square-function`. There the posi
 | Lemmas 6.1, 6.2, Proposition 6.3 (main estimate) | [proved] | the above |
 | Theorem 1, Theorem 2 | [proved] | Proposition 6.3 |
 | Theorem 3 | [proved] | Theorem 1, [EN18, Lemma 2.2], a Cotlar type inequality, [JN18, Lemma 8.4] |
-| Lemmas A, B, C (coercivity with respect to 2-planes) | [proved] | nothing |
+| Lemmas A, B (coercivity with respect to 2-planes) | [proved] | nothing |
+| Lemma C | [proved] | Lemmas A, B, Sections 3–6 |
 | Theorem 5 | [proved] | Lemmas A–C, Theorem 1, [JN18, proofs of Lemmas 8.2 and 8.4] |
 | Proposition 5.4 fails at κ_c=2(k-s) for an integer k in (s,s+1) (10.1); k-planes are reflectionless in the sense of [JN18] (10.2) | [proved] | [JN18, Section 4] (definition) |
 | N052(a) for all s in [4/3,2) (10.2) | [conditional on the plane lemma, which is open] | – |

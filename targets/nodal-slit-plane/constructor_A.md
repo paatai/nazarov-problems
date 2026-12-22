@@ -26,6 +26,9 @@ $Z(F)=\{F=0\}$. A *path to infinity* is a continuous $\gamma:[0,\infty)\to\mathb
 
 > **Corollary 3.** Let $f_n$ be the random spherical harmonic of degree $n$ (covariance $P_n(\cos d(x,y))$), $\sigma\subset\mathbb S^2$ a great-circle arc of length $l\in(0,\pi)$ with endpoint $p$, $q_n\notin\sigma$ the point at distance $\frac1n$ from $p$ on the great circle that contains $\sigma$, and $D_n$ the diameter of the component of $\{x\in\mathbb S^2\setminus\sigma:f_n(x)\ne0\}$ that contains $q_n$. Then $\lim_{R\to\infty}\limsup_{n\to\infty}\mathbb P\{D_n\ge R/n\}=0$.
 
+> **Theorem 4 (finite symmetry, uniqueness).** Let $F$ be a real centred stationary Gaussian field on $\mathbb R^2$ with $\int|\omega|^6d\rho<\infty$ whose spectral measure $\rho$ has no atoms. Assume that the law of $F$ is invariant under the rotation by $\pi/2$ or by $2\pi/3$ and under the reflection in some line, and that almost surely at most one component of $\{F>0\}$ is unbounded. Then the conclusions of Theorems 1 and 2 hold.
+> The last assumption is satisfied if $\int|\omega|^8d\rho<\infty$ and $\rho\ge c\,d\omega$ near $0$, $c>0$ (Severo). So the conclusions hold for all such fields with the symmetries of the square.
+
 Without the cut $\sigma$ the statement of Corollary 3 is equivalent to a positive answer to part (a) for the random plane wave, which is open.
 
 ## 2. Claim ledger
@@ -34,6 +37,7 @@ Without the cut $\sigma$ the statement of Corollary 3 is equivalent to a positiv
 |---|---|
 | Theorem 1 | [proved], Sections 3–6; self-contained |
 | Theorem 2, Corollary 3 | [proved], Section 7 |
+| Theorem 4 | [proved], 6.6; the example uses Severo's uniqueness theorem (IMRN 2024, Theorem 1.1) |
 | boundedness in the whole plane for the random plane wave | open, not claimed |
 
 ## 3. Preliminaries
@@ -122,6 +126,10 @@ $$S^+(E)=+\infty,\qquad S^-(E)=-\infty\qquad\text{for every end }E\text{ of ever
 Let $\gamma\subset\mathbb R^2\setminus Z(F)$. Then $\mathbb R^2\setminus Z(F)$ has an unbounded component, and by Lemma 3.2 there is $L\in\mathcal L$. Let $E$ be an end of $L$. Choose $R$ so that $L$ and $\gamma$ meet $\{|x|<R\}$; replace $E$ by its tail at $R$, and $\gamma$ by its part after its last point on $S_R$. Let $\tilde\gamma$ be a lift of $\gamma$ to $\mathcal H$; it starts at some $(R,\vartheta_1)$ and does not meet the lifts of $E$. Choose lifts $\tilde E$, $\tilde E'$ of $E$ that start to the left and to the right of $(R,\vartheta_1)$.
 By Lemma 5.1 $S^+(\tilde\gamma)\ge S^+(\tilde E)=+\infty$ and $S^-(\tilde\gamma)\le S^-(\tilde E')=-\infty$. With 6.1 this proves Theorem 1. $\square$
 
+**6.6 Proof of Theorem 4.** $\rho$ is not carried by a line through $0$: if it were, by the rotation symmetry it would be carried by the intersection of two different lines through $0$, i.e. by $\{0\}$, but it has no atoms. So $(F(0),\nabla F(0))$ is non-degenerate, and 3.1, Lemma 3.1 and Lemma 3.2 hold; the translations are ergodic. As $-F\sim F$, also $\{F<0\}$ has at most one unbounded component. Each $L\in\mathcal L$ has an unbounded component of $\{F>0\}$ on one side and an unbounded component of $\{F<0\}$ on the other. If $L,L'\in\mathcal L$ were different, there
+would be three components of $\mathbb R^2\setminus(L\cup L')$; each of them contains an unbounded component of $\mathbb R^2\setminus Z(F)$, so there would be at least three of these. So $\#\mathcal L\le1$, and there are at most two ends. (Lemma 4.1 is not needed.) By (6.2) for one line, $S^+$ is finite for both ends, or $+\infty$ for both, or $-\infty$ for both. $\mathcal S$ is a translation-invariant random set with at most two elements. By ergodicity it is almost surely equal to a deterministic set. This set is invariant under a rotation of order
+$3$ or $4$, so if it is not empty, it has at least three elements. Hence $\mathcal S=\varnothing$ almost surely, and the same for $S^-$. Now 6.4 (with the given reflection) and 6.5 prove (6.3) and the conclusion of Theorem 1. The proof of Theorem 2 in Section 7 applies without change. $\square$
+
 ## 7. Proofs of Theorem 2 and Corollary 3
 
 *Rays.* Almost surely $Z(F)$ has finitely many points on $S_R$ for all $R\in\mathbb N$, and the event of Theorem 1 holds. Let $r=\{x+se:s\ge0\}$ and suppose that $V$ is an unbounded component of $\mathbb R^2\setminus(Z(F)\cup r)$. For $R\in\mathbb N$ with $V\cap\{|x|<R\}\ne\varnothing$ every component of $V\setminus\{|x|\le R\}$ has in its closure one of the finitely many components of $S_R\setminus(Z(F)\cup r)$; so there are finitely many, and one of them is unbounded. By a diagonal argument there is a decreasing sequence of unbounded
@@ -153,7 +161,7 @@ Electron. Commun. Probab. 14 (2009), arXiv:1011.2872. At most two ends: R. M. Bu
 
 Searched on arXiv (22 December 2026): "slit plane" and percolation (1, first-passage percolation), winding and "infinite cluster(s)" (2 and 1, critical percolation), "spiral" and "infinite clusters" (0), winding and "nodal lines" (33, solid state physics), "half-plane" and nodal and Gaussian (0), "random plane wave" and unbounded (0), "without FKG" (4). Nothing similar.
 
-- Theorems 1 and 2: **NEW AS FAR AS WE CAN TELL.** The principle that an ergodic isotropic model has no distinguished direction is standard; its application to upper limits of arguments of ends, the comparison lemma, and the treatment of infinitely many ends by the order seem to be new.
+- Theorems 1, 2 and 4: **NEW AS FAR AS WE CAN TELL.** The principle that an ergodic isotropic model has no distinguished direction is standard; its application to upper limits of arguments of ends, the comparison lemma, and the treatment of infinitely many ends by the order seem to be new.
 
 ## 10. Steps an auditor should attack hardest
 
@@ -167,7 +175,7 @@ Searched on arXiv (22 December 2026): "slit plane" and percolation (1, first-pas
 
 ## 11. Proposed text for the sheet
 
-(If this is accepted, item (5) of `nodal-half-plane` can be reduced to fields without full rotation symmetry.)
+(If this is accepted, item (5) of `nodal-half-plane` can be reduced to the fields that are not covered here: no reflection symmetry or no rotation symmetry, or symmetries of the square without uniqueness.)
 
 ```latex
 \begin{quote}
@@ -178,6 +186,7 @@ Let $F$ be an isotropic centred stationary Gaussian field on $\R^2$ whose spectr
 \item[(7)] Almost surely every path to infinity on which $F$ does not vanish winds around every point infinitely often in both directions: the upper and the lower limit of its argument are $+\infty$ and $-\infty$. The same holds for unbounded nodal lines.
 \item[(8)] Almost surely, for all rays $r\subset\R^2$ simultaneously, all connected components of $\{x\notin r:F(x)\ne0\}$ and all level lines of $F$ in $\R^2\setminus r$ are bounded.
 \end{itemize}
+For fields that have only the symmetries of the square, (7) and (8) hold if $\rho$ has eight moments, no atoms, and a density bounded below by a positive constant near $0$.
 \end{quote}
 
 \noindent\emph{Proof in brief.}

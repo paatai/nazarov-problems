@@ -2,6 +2,65 @@ Curated by Paata Ivanisvili
 
 # Revisions: factory-moments (P047-Q2, problem N186)
 
+## Version 2, final (01:22 PT, 22 December 2026): fixes of both paper audits, sufficient local condition
+
+- Audited draft: `main.tex` md5 `d5a2bc6d09c96952235fed7fdb9b2325`, `main.pdf` md5 `d3e46b59a597ba0cd254d6058dc5ecec`, 21 pages (next section of this file).
+- Final: `main.tex` md5 `6bff08f852b01ee5894a64b21b8918cf` (1034 lines), `main.pdf` md5 `2516d4e142ce20f4b60c6bfc59f4d7e2`, 25 pages.
+- First step: `code_audit2_v2/fixes.diff` (audit 2, fixes 1–8), then `code_audit2_v2/optional.diff` (new Section 7.4: Theorem 7.6, Lemma 7.7, Remark 7.8, Proposition 7.9, Remark 7.10; the old Section 7.4 is now 7.5; the sentences of the abstract, of Section 1, of Remark 7.5 and of Section 7.5 that refer to it), both unchanged, with `patch -p1`.
+- Second step: the following exact replacements in the result (A1 = audit 1, A2 = audit 2). The reasons are in `STATUS.md`, section "Deviations from the audits".
+
+1. date.
+   - Old: "\date{Version 2, 21 December 2026}"
+   - New: "\date{Version 2, 22 December 2026}"
+2. A1-F1.
+   - Old: "the condition is not necessary for $\alpha\ge1$, for which we give a short proof, and it is not sufficient for any $\alpha>0$."
+   - New: "the condition is necessary for $0<\alpha<1$, but not for $\alpha\ge1$ (we give a short proof of the second statement), and it is not sufficient for any $\alpha>0$."
+3. A1-F2.
+   - Old: "(For non-integral $\alpha$ the function $g(p)=p^\alpha$ would also do; this is the example in \cite{Lon}.)"
+   - New: "(The proof follows \cite{Lon}. For integral $\alpha$ this is the example given there; for non-integral $\alpha$ the example there is the simpler function $g(p)=p^\alpha$. We use one formula for all $\alpha\ge1$.)"
+4. A1-F4.
+   - Old: "the proof given here is different and uses only the convexity of the exponential function."
+   - New: "the proof given here is different and uses only the elementary bounds $1\le\cosh u\le e^{u^2/2}$."
+5. A1-F5 with A2-5.
+   - Old: "25~November 2026, folder \url{papers/nonadaptive-bernoulli-moment-characterization} of \url{https://github.com/LUOLINGc325/EDGE-Public}."
+   - New: "25~November 2026, folder \href{https://github.com/LUOLINGc325/EDGE-Public/tree/main/papers/nonadaptive-bernoulli-moment-characterization}{\nolinkurl{papers/nonadaptive-bernoulli-moment-characterization}} of the \href{https://github.com/LUOLINGc325/EDGE-Public}{public repository \texttt{LUOLINGc325/EDGE-Public}}."
+6. A1-F5.
+   - Old: "not refereed, \url{https://github.com/the-omega-institute/trureturing}."
+   - New: "not refereed, \href{https://github.com/the-omega-institute/trureturing}{public repository \texttt{the-omega-institute/trureturing}}."
+7. A1-F5 with A2-3.
+   - Old: "online notes, version of 16 December 2026, \url{https://peteroupc.github.io/bernreq.html}."
+   - New: "\href{https://peteroupc.github.io/bernreq.html}{online notes}, version of 16 December 2026."
+8. intro, cost of a bump.
+   - Old: "We also determine the cost of a single bump up to constants; it contains an iterated logarithm (Proposition~\ref{prop:cost} and Remark~\ref{rem:opt})."
+   - New: "Finally, we bound the cost of a single bump by a quantity that contains an iterated logarithm (Proposition~\ref{prop:cost}); by the proof of Theorem~\ref{thm:notsuff}, a bound of smaller order is not possible in general (Remark~\ref{rem:opt})."
+9. sequential tests.
+   - Old: "Theorems~\ref{thm:A} and~\ref{thm:B} provide factories with bounded moments for certain $f$, and the works above contain no sufficient condition of this kind."
+   - New: "Theorems~\ref{thm:A}, \ref{thm:B} and~\ref{thm:suff} provide factories with bounded moments for certain $f$, and the works above contain no sufficient condition of this kind."
+10. scope.
+   - Old: "The simplest one, \Lcond, is not correct either (Section~\ref{sec:false})."
+   - New: "The simplest one, \Lcond, is not correct either (Section~\ref{sec:false}); a slightly stronger condition of this kind is sufficient (Section~\ref{sec:suff})."
+11. Remark on the cost.
+   - Old: "By Proposition~\ref{prop:cost} a cost of order $\eps(w/\delta)^{2\alpha}(\log\log(\delta/w))^\alpha$ is enough, and by Remark~\ref{rem:opt} this order is optimal."
+   - New: "By Proposition~\ref{prop:cost} a cost of order $\eps(w/\delta)^{2\alpha}(\log\log(\delta/w))^\alpha$ is enough, and by Remark~\ref{rem:opt} a cost of smaller order is not enough in general."
+12. before Prop. cost.
+   - Old: "The next proposition gives the exact cost of a bump. It improves Lemma~\ref{lem:B1}"
+   - New: "The next proposition bounds the cost of a bump; by Remark~\ref{rem:opt} the bound has the right order. The proof improves Lemma~\ref{lem:B1}"
+13. widths renamed.
+   - Old: "c_i"
+   - New: "\nu_i (proof of Proposition 7.9)"
+14. Remark opt.
+   - Old: "the ratio of the two factors tends to infinity with $L$, and the rest of the proof is not affected."
+   - New: "the ratio of the two factors tends to infinity with $L$. The rest of the proof is unchanged if the new charges are used also in the rule that ends the paths of the tree and in the summability condition on its nodes."
+15. critical exponent.
+   - Old: "In this sense $\kappa=2\alpha$ is the critical exponent; we do not know what happens for $\kappa=2\alpha$."
+   - New: "In this sense $\kappa=2\alpha$ is the critical exponent; we do not know whether the condition with $\kappa=2\alpha$ is sufficient."
+16. Remark on heights.
+   - Old: "where the local condition of Section~\ref{sec:D} charges only $(w/\delta)^{2\alpha}$ (Remark~\ref{rem:caution})."
+   - New: "where the local condition of Section~\ref{sec:D} charges only $(w/\delta)^{2\alpha}$ (Remark~\ref{rem:caution}). Proposition~\ref{prop:cost} gives a smaller price, by profiles whose heights stay bounded."
+17. open, two conditions.
+   - Old: "The sufficient condition of Theorem~\ref{thm:suff}(a) and, for $0<\alpha<1$, the necessary condition \Lcond{} both have the form \LKcond, with $\kappa<2\alpha$ and with $\kappa>2\alpha$."
+   - New: "By Theorem~\ref{thm:suff}, \LKcond{} is sufficient for \Ucond{} if $\kappa<2\alpha$; if $\kappa>2\alpha$, it is equivalent to \Lcond, which is necessary for $0<\alpha<1$ but not sufficient."
+
 ## Version 2 (23:26 PT, 21 December 2026): Conjecture D withdrawn, open problems answered, credits
 
 - Version 1, revision 1: `main.tex` md5 `9ea6c89d47e929bfbb3892bbfb89e915` (788 lines), 18 pages (commit 83e3b1e2).

@@ -2,10 +2,10 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/skeleton-topology
 
-**Status: new version (version 3), draft, waiting for two paper audits.** 22 December 2026, 01:19 PT.
+**Status: new version (version 3), draft, waiting for two paper audits.** 22 December 2026, 01:22 PT.
 
-- Title: "On the topology of the skeleton of the gradient flow of the Gaussian entire function potential", 43 pp. Problem N068 (Nazarov, Sodin and Volberg, Question 12.5).
-- `main.tex` md5 6e613849c16ca47641c98bbf3a6ab9f3, `main.pdf` md5 fa5741047c2ece1950b00ecd1566332d. Four pdflatex runs; no errors, warnings, undefined references, overfull or underfull boxes; no auxiliary files here.
+- Title: "On the topology of the skeleton of the gradient flow of the Gaussian entire function potential", 44 pp. Problem N068 (Nazarov, Sodin and Volberg, Question 12.5).
+- `main.tex` md5 1e87f2c32cccc4dfd86e42ea29f9a6e8, `main.pdf` md5 18b55b669d3b7f746ea98f3b1d2bd04a. Four pdflatex runs; no errors, warnings, undefined references, overfull or underfull boxes; no auxiliary files here.
 - Version 2 (33 pp., `main.tex` md5 dfc8bf41a9472a4df3626cd78c689622) passed two paper audits: `git show b80cef96:paper/skeleton-topology/main.tex`; its status file is `STATUS_v2.md`. The files `AUDIT_paper_*` and
   `code_audit*_v2/` belong to versions 1 and 2. What changed, with a table of old and new numbers: `REVISIONS.md`, last section.
 
@@ -50,7 +50,7 @@ connections" stands there because the supplement for all N without this conditio
 `targets/skeleton-configurations/`: `constructor_A.md` 5c8e9b16431bf6731cf4dd942e459446, `audit_hostile_A.md` e4d5a49b4ecffe2a4ce78dba014e59d3, `blind_reconstruction_A.md` 06e50d264f642d3370acb4054b30b8f7, `AUDIT.md`
 efd3e8118dd259b5469d028383a780c1, `PAPER_SNIPPET.md` ebd227664348fa745053d0fc6b9d7813 (its points are in the paper; the printed proof is the third one, not the recommended one, because it is the shortest).
 `targets/skeleton-sphere-pendant/`: `constructor_A.md` 6bef601cbe4a9daa7493ab7825fb6d67, `audit_hostile_A.md` b82557e5005749d4048f43a6cc60f7d5, `blind_reconstruction_A.md` 24b093d9a27ba4d870fab521ddaa92b8.
-All fixes that the audits require for these statements are in the text: the reading of the question, credit for degree two ([Iva1, §11]), "need not be induced", "at least k zeros", the references [JJT91] and [AGM01].
+All fixes that the audits require for these statements are in the text: the reading of the question, credit for degree two ([Iva1, §§8, 11]), "need not be induced", "at least k zeros", the references [JJT91] and [AGM01].
 
 ## 5. Literature
 Statements compared with the source for this version: [JJT91, Theorems A and B], [AGM01, Proposition 2], [Kap52, Theorems 1 and 2], [Iva1] (all numbers against its version 1.1). [Pom92]: theorem numbers as in the blind
