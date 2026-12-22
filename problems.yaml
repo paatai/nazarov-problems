@@ -239,6 +239,11 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A1_bellman.md
+  status_refs:
+  - label: N. Chalmoukis, A. Dayan, J. Geom. Anal. 35 (2025) — no characterization is known of the Carleson measures of H² of the bidisc, a scalar special case of the problem
+    url: https://doi.org/10.1007/s12220-025-02155-5
+  - label: D. Rydhe, Geom. Funct. Anal. 27 (2017) — operator Carleson embeddings and Hankel operators; concrete characterizations called notoriously hard
+    url: https://doi.org/10.1007/s00039-017-0400-4
 - id: N011
   slug: solve-the-bellman-equation-for-the-two-weight-in
   title: solve the Bellman equation for the two-weight inequality (3.1)
@@ -300,20 +305,30 @@ problems:
   year: 2002
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin''s conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and of U_2^(−n) X U_1^n are asymptotically equal in the weak operator topology. For rank ≤ 2 this is a theorem of Bessonov. We construct a singular continuous measure μ on the circle and a bounded X on L²(μ) with XU − UX of rank 3 for which the difference of the two averages has the limit −64/(15π) along a subsequence, for one pair of vectors; direct sums give every rank ≥ 3. There are also a singular measure μ whose Fourier coefficients tend to zero and, for every r ≥ 3, an X with rank(XU − UX) = r for which the averages for the future converge weakly to zero while those for the past do not converge. So one averaged wave operator can exist without the other, and a stronger version of the conjecture for Rajchman measures (Bessonov–Kapustin) is false as well. New as far as we can tell. Open: a description of the operators X with rank(XU_1 − U_2X) ≥ 2; whether every singular continuous measure admits such an X of rank 3'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question is open-ended. The precise conjecture that was later made about it is false for every rank ≥ 3. Kapustin''s conjecture: if U_1, U_2 are singular unitary operators and XU_1 − U_2X has finite rank, then the averages of U_2^n X U_1^(−n) and of U_2^(−n) X U_1^n are asymptotically equal in the weak operator topology. For rank ≤ 2 this is a theorem of Bessonov. We construct a singular continuous measure μ on the circle and a bounded X on L²(μ) with XU − UX of rank 3 for which the difference of the two averages has the limit −64/(15π) along a subsequence, for one pair of vectors; direct sums give every rank ≥ 3. There are also a singular measure μ whose Fourier coefficients tend to zero and, for every r ≥ 3, an X with rank(XU − UX) = r for which the averages for the future converge weakly to zero while those for the past do not converge. So one averaged wave operator can exist without the other, and a stronger version of the conjecture for Rajchman measures (Bessonov–Kapustin) is false as well. New as far as we can tell. Open: a description of the operators X with rank(XU_1 − U_2X) ≥ 2 that goes beyond the boundedness criterion of Kapustin (2015); whether every singular continuous measure admits such an X of rank 3'
   openness_file: catalog/openness/A1_bellman.md
   status_refs:
-  - label: 'V. Kapustin, Zap. Nauchn. Sem. POMI 376 (2010); rank one, and the conjecture on averaged wave operators'
+  - label: 'A. Poltoratski, Pacific J. Math. 194 (2000); rank one: a unitary Z exists for cyclic singular unitary operators whose spectrum is the whole circle'
+    url: https://doi.org/10.2140/pjm.2000.194.175
+    locator: Thm 1
+  - label: 'M. F. Gamal'', Studia Math. 251 (2020); rank one: the operators as multipliers between model spaces'
+    url: https://doi.org/10.4064/sm180114-19-11
+    locator: Thms 3.5, 3.6
+  - label: V. Kapustin, Zap. Nauchn. Sem. POMI 376 (2010); rank one, and the conjecture on averaged wave operators
     url: https://doi.org/10.1007/s10958-010-0193-6
-  - label: 'R. Bessonov, Zap. Nauchn. Sem. POMI 389 (2011); proves the conjecture for rank at most 2'
+  - label: R. Bessonov, Zap. Nauchn. Sem. POMI 389 (2011); proves the conjecture for rank at most 2
     url: https://arxiv.org/abs/1106.5203
-  - label: 'R. Bessonov, V. Kapustin, Complex Anal. Oper. Theory 10 (2016); the conjecture for a symmetric class of commutators, rank 3 and higher open'
+  - label: R. Bessonov, V. Kapustin, Complex Anal. Oper. Theory 10 (2016); the conjecture for a symmetric class of commutators, rank 3 and higher open
     url: https://arxiv.org/abs/1504.03820
-  papers: [almost-intertwiners-singular]
+  - label: V. Kapustin, Publ. Inst. Math. (Beograd) 97 (2015); criterion for the existence of X with a given commutator, for every finite rank
+    url: https://doi.org/10.2298/PIM140205001K
+    locator: Thm 1.1
+  papers:
+  - almost-intertwiners-singular
   target: singular-almost-intertwiners
   progress: partial
   result: partial
-  short_title: 'Operators that almost intertwine singular unitary operators - Kapustin''s conjecture on averaged wave operators fails for every rank ≥ 3'
+  short_title: Operators that almost intertwine singular unitary operators - Kapustin's conjecture on averaged wave operators fails for every rank ≥ 3
   keywords:
   - singular unitary operators
   - finite rank commutators
@@ -658,6 +673,9 @@ problems:
     locator: §2.6, Cor. 2.7
   - label: A. Reznikov, A. Volberg, Trends in Mathematics (Birkhäuser, 2019); exact coincidence, unweighted case
     url: https://doi.org/10.1007/978-3-030-14640-5_11
+  - label: A. Osękowski, Mathematika 63 (2017); the upper bound Q log Q by explicit Bellman functions, directly for all multipliers with values in [−1, 1]
+    url: https://doi.org/10.1112/S0025579316000322
+    locator: Thm 5.3
 - id: N027
   slug: a-bellman-function-for-the-weighted-weak-type-es
   title: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\))
@@ -672,6 +690,13 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/A2_weights.md
+  status_refs:
+  - label: A. Osękowski, Mathematika 63 (2017); the bound Q log Q proved by explicit Bellman functions (via L^p bounds and extrapolation, not by one function for the weak-type problem)
+    url: https://doi.org/10.1112/S0025579316000322
+    locator: Thm 5.3
+  - label: F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018); properties of the Bellman function, which is not found
+    url: https://doi.org/10.2140/apde.2018.11.2089
+    locator: §§3.1–3.2
 - id: N028
   slug: what-information-is-lost-when-calder-n-zygmund-o
   title: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?
@@ -695,6 +720,12 @@ problems:
   - label: 'K. Domelevo, S. Petermichl, arXiv preprint (2026); 2×2 matrix weights: sharp order Q(1+log Q)^{1/2}, below the convex-body Q^{3/2}'
     url: https://arxiv.org/abs/2611.29784
     locator: Thms 1–2
+  - label: 'P. Honzík, A. K. Lerner, arXiv preprint (December 2026, unrefereed); rough homogeneous kernels: sharp power 3/2 of the A₂ characteristic, while sparse forms can give only the power 2'
+    url: https://arxiv.org/abs/2612.32143
+    locator: Thm 1; §7
+  - label: S. Kakaroumpas, Trans. Amer. Math. Soc. 375 (2022); two-weight bounds for all sparse square functions do not imply that H is bounded
+    url: https://doi.org/10.1090/tran/8524
+    locator: Prop. 1.8
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -809,6 +840,15 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper''s computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final'
+  openness_file: catalog/openness/A2_weights.md
+  status_refs:
+  - label: S. G. Bobkov, F. Götze, C. Houdré, Bernoulli 7 (2001); the Bellman inequality for Φ on [√3, ∞), used for constant weights
+    url: https://doi.org/10.2307/3318495
+    locator: proof of Thm 4.2
+  - label: V. Bentkus, D. Dzindzalieta, Bernoulli 21 (2015); the best constant for constant weights, which is smaller than c
+    url: https://doi.org/10.3150/14-BEJ603
+    locator: Thm 1.1
+  target: cww-constant
   progress: partial
   result: partial
   short_title: Exact constant in the Chang–Wilson–Wolff Bellman function
@@ -819,10 +859,8 @@ problems:
   - dyadic martingales
   - computer-assisted bounds
   - sharp constants
-  openness_file: catalog/openness/A2_weights.md
-  target: cww-constant
-  recorded: 2026-12-06 04:14 PT
-  recorded_commit: bdf1f9c
+  recorded: '2026-12-06 04:14 PT'
+  recorded_commit: 'bdf1f9c'
 - id: N034
   slug: what-is-b-on-1-3
   title: what is \(\mathbb B\) on \((1,\sqrt3)\)?
@@ -835,6 +873,15 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: 𝔹 is not of the form αΦ+β on any subinterval of (0,√3) (so √3 is the least threshold for 𝔹 = cΦ) and 𝔹/Φ is strictly increasing there; explicit W with W ≤ 𝔹 ≤ W((1−2⁻²¹)·), i.e. 𝔹 known within 3.7·10⁻⁷ on ℝ (upper half conditional on the paper''s computer-assisted identity); structure (long jumps, bridge cascades) numerical; paper final'
+  openness_file: catalog/openness/A2_weights.md
+  status_refs:
+  - label: S. G. Bobkov, F. Götze, C. Houdré, Bernoulli 7 (2001); the Bellman inequality for Φ on [√3, ∞), used for constant weights
+    url: https://doi.org/10.2307/3318495
+    locator: proof of Thm 4.2
+  - label: V. Bentkus, D. Dzindzalieta, Bernoulli 21 (2015); the best constant for constant weights, which is smaller than c
+    url: https://doi.org/10.3150/14-BEJ603
+    locator: Thm 1.1
+  target: cww-constant
   progress: partial
   result: partial
   short_title: The Chang–Wilson–Wolff Bellman function on (1, √3)
@@ -845,10 +892,8 @@ problems:
   - dyadic martingales
   - explicit sub- and supersolutions
   - threshold
-  openness_file: catalog/openness/A2_weights.md
-  target: cww-constant
-  recorded: 2026-12-06 04:14 PT
-  recorded_commit: bdf1f9c
+  recorded: '2026-12-06 04:14 PT'
+  recorded_commit: 'bdf1f9c'
 - id: N035
   slug: principal-values-for-general-czos-on-nonhomogene
   title: Principal values for general CZOs on nonhomogeneous spaces
@@ -1305,6 +1350,12 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): no self-similar set answers the question. For every self-similar set generated by similarities with the strong separation condition and similarity dimension 1, not contained in a line, the singular integral with kernel z-bar/z^2 is unbounded on L^2 of every AD-regular measure supported on the set, whatever the linear parts of the maps (homotheties, rotations by any angles, reflections); the same holds for every non-zero kernel in the span of z-bar/z^2, its conjugate, 1/z and 1/z-bar, so for every Chunaev-Mateu-Tolsa kernel k_t, including the open window. The proof turns a bounded field into an exact identity between two infinite cones (cone measures, bianalytic continuation, the identity d-bar^2 K = -pi d delta), and for irrational rotations uses a twisted Livsic step (new as far as we can tell). Huovinen''s AD-regular example for k_(-1) is not self-similar. Third pass: beyond self-similarity — for every Moran set built from finitely many uniformly strongly separated patterns of similarities with ratio sums 1 (any linear parts, any sequence of patterns, no recurrence assumed), the singular integral with kernel z-bar/z^2 is unbounded on L^2 of every AD-regular measure on the set; for every kernel of the span the same holds for Moran sets whose pattern sequence has a periodic point in its orbit closure and for almost every random Moran set; and (at the level of a detailed independent outline) the results extend to self-similar and Moran sets with touching cells (open set condition), where the operator is bounded exactly when the set lies in a line (new as far as we can tell). Open: the question itself, i.e. AD-regular sets with non-uniform separation (Huovinen-type sets with unbounded pattern sizes), and the whole span of kernels on Moran sets'
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: P. Mattila, Rectifiability; a survey, London Math. Soc. Lecture Note Ser. 483 (2023); the known example is not AD-regular
+    url: https://arxiv.org/abs/2112.00540
+  - label: V. Chousionis, S. Li, L. Zhang, arXiv preprint (2026); an AD-regular example for a non-negative kernel in the Heisenberg group; the Euclidean case called much harder
+    url: https://arxiv.org/abs/2605.17680
+    locator: Thm 1.6
   target: ad-regular-zbar-kernel
   progress: partial
   result: partial
@@ -1318,8 +1369,8 @@ problems:
   - Livsic theorem
   - Calderon-Zygmund kernels
   - Jaye-Nazarov kernel
-  recorded: 2026-12-08 21:47 PT
-  recorded_commit: f4a0da0
+  recorded: '2026-12-08 21:47 PT'
+  recorded_commit: 'f4a0da0'
 - id: N054
   slug: measures-in-c-whose-principal-value-cauchy-trans
   title: Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure
@@ -1333,10 +1384,18 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every finite complex measure ν, the points of zero linear density at which the principal-value Cauchy transform of ν exists and equals a given holomorphic function form a ν-null set, with no curvature or maximal-function hypothesis; so every complex solution is carried by a set of σ-finite length (no solution has dimension greater than one, which answers a question of Melnikov, Poltoratski and Volberg). Every finite positive measure without atoms whose principal-value Cauchy transform vanishes almost everywhere is carried by countably many rectifiable curves and is absolutely continuous with respect to arc length; the same holds for complex measures of finite upper linear density almost everywhere. Positive solutions without atoms are exactly the rectifiable measures whose potential has opposite one-sided gradients almost everywhere. Also: all complex solutions with a finite exceptional set. Main tools: a lower bound for the integral of log|C(ν)| dν for smooth positive ν, in the spirit of Carleson and Jones–Wolff, and a localized Radó theorem: if f is continuous and its ∂̄-derivative is a measure, then this measure does not charge the zero set of f. New as far as we can tell, except for the part of the measure that is absolutely continuous with respect to area. Open: complex solutions without atoms whose upper linear density is infinite, and an intrinsic description of the rectifiable solutions'
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: M. Melnikov, A. Poltoratski, A. Volberg, Publ. Mat. 52 (2008); non-trivial examples and a uniqueness theorem
+    url: https://doi.org/10.5565/PUBLMAT_52208_03
+  - label: W. Van Assche (ed.), list of open problems of a workshop of 2008; the positive solutions with critical measures as conjectured description (Martínez-Finkelshtein, Rakhmanov)
+    url: https://wis.kuleuven.be/analyse/members/walter/jatopen-problems.pdf
+    locator: Problem 5.1
+  - label: A. Koide, preprint of December 2026 (unrefereed); announces a counterexample to that conjecture
+    url: https://doi.org/10.6084/m9.figshare.35233315
   target: cauchy-pv-zero-density
   progress: partial
   result: partial
-  short_title: 'Principal-value Cauchy transform - complex measures vanish at zero linear density, and positive solutions are rectifiable'
+  short_title: Principal-value Cauchy transform - complex measures vanish at zero linear density, and positive solutions are rectifiable
   keywords:
   - Cauchy transform
   - principal value
@@ -1419,6 +1478,10 @@ problems:
   solution_citation: ''
   our_status: No progress yet.
   openness_file: catalog/openness/B_riesz.md
+  status_refs:
+  - label: B. Jaye, T. Wang, arXiv preprint (June 2026); the usual square function without AD-regularity implies rectifiability for weakly flat supports, by a geometric construction
+    url: https://arxiv.org/abs/2606.24461
+    locator: Thms A, D
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures
@@ -1632,6 +1695,12 @@ problems:
   literature_status: STILL OPEN
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−½N² log N − 4N²) ≤ P(N_0 ≥ N) ≤ C exp(−c√N (log N)^{3/2}) (lower bound via a robust flower configuration; upper bound via the NSV long-gradient-curve theorem); exact order open; paper final'
+  openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); density of saddle points; the identity for the mean of N_z is left open, no tail bound
+    url: https://doi.org/10.1007/s00041-022-09979-7
+    locator: Thm 1; Remark 6
+  target: basin-tails
   progress: partial
   result: partial
   short_title: Tails of the number of neighbouring basins
@@ -1642,10 +1711,8 @@ problems:
   - random zeros
   - tail estimates
   - large deviations
-  openness_file: catalog/openness/C1_random_zeros.md
-  target: basin-tails
-  recorded: 2026-12-06 08:03 PT
-  recorded_commit: f712092
+  recorded: '2026-12-06 08:03 PT'
+  recorded_commit: 'f712092'
 - id: N067
   slug: number-m-of-basins-meeting-at-a-local-maximum-me
   title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
@@ -1658,7 +1725,16 @@ problems:
   year: 2005
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — (a) Palm E deg = 8 but E M < 8 (expected value 8 fails), paper final; (b) two-sided tail bounds exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (upper bound from the area-π basins and the long-gradient-curve theorem of Nazarov–Sodin–Volberg, with the Palm conversion via Gass–Stecconi; lower bound from a robust perturbed star z^N − R^N with R ≍ √N); the order of decay is open'
+  our_status: verified (passed hostile audit and blind reconstruction) — (a) Palm E deg = 8 but E M < 8 (expected value 8 fails), paper final; (b) two-sided tail bounds exp(−Cm²) ≤ P⁰{M > m} ≤ C exp(−c√m (log m)^{3/2}) for m ≥ 2 (upper bound from the area-π basins and the long-gradient-curve theorem of Nazarov–Sodin–Volberg, with the Palm conversion via Gass–Stecconi; lower bound from a robust perturbed star z^N − R^N with R ≍ √N); the order of decay is open
+  openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
+    url: https://doi.org/10.1007/s00041-022-09979-7
+    locator: Thm 1; Remark 6
+  - label: S. Codis, D. Pogosyan, C. Pichon, Mon. Not. R. Astron. Soc. 479 (2018); the same count for real Gaussian fields in the plane (mean 4), distribution simulated
+    url: https://doi.org/10.1093/mnras/sty1643
+    locator: §3.1.2
+  target: gef-basins
   progress: partial
   result: partial
   short_title: 'Basins meeting at a local maximum: mean 8 and tails'
@@ -1669,14 +1745,8 @@ problems:
   - basins of attraction
   - Palm measure
   - random zeros
-  openness_file: catalog/openness/C1_random_zeros.md
-  target: gef-basins
-  status_refs:
-  - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); saddle and maximum densities; leaves the mean-8 identity open
-    url: https://doi.org/10.1007/s00041-022-09979-7
-    locator: Thm 1; Remark 6
   recorded: '2026-12-21 01:57 PT'
-  recorded_commit: a863d12a
+  recorded_commit: 'a863d12a'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -1721,6 +1791,12 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: every skeleton is connected with N disc faces of equal area, S = N + M − 2 saddles, and an isthmus exactly at loop saddles; critical points are the fixed points of an anti-holomorphic rational map, so there are at most 2N − 4 maxima and 5N − 10 critical points in total (sharp for N = 3, 4, 6, 12; partly known for N = 3, 4); for N = 1, 2 the realized skeletons are determined, and for N = 3 the figure-eight and the theta both occur with positive probability; second pass (verified): for N = 3 almost every configuration is Morse–Smale (the no-persistent-saddle-connection lemma holds), the dumbbell never occurs, so the realized skeletons lie within five candidate maps, and one maximum forces the figure-eight; open: whether only the figure-eight and the theta occur for N = 3 (reduced to the absence of saddle connections on an explicit connected parameter region; supported by sampling), and N ≥ 4'
   openness_file: catalog/openness/C1_random_zeros.md
+  status_refs:
+  - label: N. A. Tyurin, Izv. Math. 87 (2023); the same graph as Weinstein skeleton of the sphere minus N points; the theta graph for N = 3, stated for generic sections (it holds only for a part of the configurations)
+    url: https://doi.org/10.4213/im9374e
+    locator: §4, Example
+  - label: N. A. Tyurin, Russian Math. Surveys 80 (2025); survey, the cases N = 2 and N = 3
+    url: https://doi.org/10.4213/rm10219e
   target: sphere-skeletons
   progress: partial
   result: partial
@@ -1733,8 +1809,8 @@ problems:
   - anti-holomorphic dynamics
   - Morse–Smale flows
   - embedded graphs
-  recorded: 2026-12-07 11:07 PT
-  recorded_commit: 4643c8f
+  recorded: '2026-12-07 11:07 PT'
+  recorded_commit: '4643c8f'
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
@@ -2057,6 +2133,10 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest, negative for the natural construction): the quasiconformal map constructed by Nazarov, Polterovich and Sodin is not uniformly bi-Lipschitz on the half disc, already for constant potentials q, so no bound depending only on the norm of q holds for that map (new as far as we can tell). Also: every admissible map has a forced Beltrami phase and only its amplitude is free; exact models (one critical point of any order, plane waves) are uniformly bi-Lipschitz; a residue formula shows that the first-order term of the distortion is unbounded (it grows like log N for N zeros on a ring with a gap). Second pass: the local scale factor of the NPS map is bounded below uniformly in the number of zeros, without any derivative bound, so the one-sided Lipschitz bound fails for the NPS map as well (new as far as we can tell). Open: whether some other admissible map is uniformly bi-Lipschitz (or one-sided Lipschitz). The sqrt(log log lambda) loss, the motivation for the question, has since been removed without such a map (N081)'
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: G. Alessandrini, R. Magnanini, SIAM J. Math. Anal. 25 (1994); the factorization u = U∘h with h quasiconformal for all bounded measurable coefficients, no Lipschitz bound
+    url: https://doi.org/10.1137/S0036141093249080
+    locator: Thm 2.1
   target: bilipschitz-factorization
   progress: partial
   result: partial
@@ -2069,8 +2149,8 @@ problems:
   - nodal sets
   - Beurling transform
   - factorization
-  recorded: 2026-12-08 12:34 PT
-  recorded_commit: a316000
+  recorded: '2026-12-08 12:34 PT'
+  recorded_commit: 'a316000'
 - id: N083
   slug: at-which-scale-does-local-quasisymmetry-break-ca
   title: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?
@@ -2114,7 +2194,7 @@ problems:
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: part (a) is answered, and part (b) for real-analytic metrics. (a) For a harmonic function u in a ball of R^n, n ≥ 3, with u(0) = 0 and doubling exponent β the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. (b) On a compact real-analytic Riemannian manifold of dimension n ≥ 3, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least the fraction a(log λ)^(1−n) of D; the order is sharp on the round sphere. The best earlier bound for (b) was λ^(−(n−1)/2) (Mangoubi, smooth metrics). The bound for harmonic functions and its sharpness were claimed first in the unrefereed 2026 preprint of Z. Wang, which has priority; our proof follows the same scheme and does not use it. The theorem on eigenfunctions is new as far as we can tell. Open: smooth metrics that are not real-analytic'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
-  - label: Z. Wang, unrefereed 2026 preprint; claims Φ_n(β) ≍ (log β)^{1−n}
+  - label: Z. Wang, unrefereed 2026 preprint (automated assistance disclosed by the author); claims Φ_n(β) ≍ (log β)^{1−n}
     url: https://arxiv.org/abs/2609.11444
     locator: Thm 1.6
   - label: 'D. Mangoubi, Comm. Partial Differential Equations 33 (2008); eigenfunctions: ratio ≳ λ^{−(n−1)/2}'
@@ -2123,7 +2203,7 @@ problems:
   target: positivity-volume-analytic
   progress: partial
   result: partial
-  short_title: 'The positivity set of harmonic functions and eigenfunctions in dimension n ≥ 3 - the sharp bound (log)^(1−n), for real-analytic metrics'
+  short_title: The positivity set of harmonic functions and eigenfunctions in dimension n ≥ 3 - the sharp bound (log)^(1−n), for real-analytic metrics
   keywords:
   - harmonic functions
   - doubling exponent
@@ -2168,12 +2248,15 @@ problems:
   our_status: No progress yet.
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
-  - label: unrefereed AI-generated 2026 preprint (organizational author), Sharp nodal length on smooth surfaces; claims Yau's upper bound on every closed smooth surface
+  - label: manuscript without named human authors, 6 October 2026 (unrefereed; automated assistance disclosed); claims Yau's upper bound on every closed smooth surface
     url: https://doi.org/10.83295/hjra-nn68
     locator: Thm 1.1
-  - label: unrefereed AI-generated 2026 preprints (same source); claim counterexamples to Yau's upper bound in every dimension n ≥ 3
+  - label: manuscripts from the same source, 6 October 2026 (unrefereed; automated assistance disclosed); claim counterexamples to Yau's upper bound in every dimension n ≥ 3
     url: https://doi.org/10.83295/duty-da3s
-    locator: Thms 1.1-1.2 (dimensions 3, 4); DOI 10.83295/pfjx-26d3 (dimension 5 and higher)
+    locator: Thms 1.1–1.2 (dimensions 3, 4); DOI 10.83295/pfjx-26d3 (dimension 5 and higher)
+  - label: G. Xie, C. Zhang, arXiv preprint (2026); the analogous bound for Steklov eigenfunctions on smooth surfaces, a different theorem; the introduction relies on the claimed counterexamples
+    url: https://arxiv.org/abs/2610.28391
+    locator: Thm 1.1
 - id: N087
   slug: improve-c-15-in-the-exponential-concentration-of
   title: Improve $c(\varepsilon)\gtrsim\varepsilon^{15}$ in the exponential concentration of $N(f_n)/n^2$
@@ -2233,9 +2316,15 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that resolves the crossings in the band, plus an exponentially small separable harmonic of order n/28 that draws extra ovals in the polar caps); for every such n >= 2128 this beats (n/2)(n/2+1), so there are nonsingular harmonics of degree 2k with more than k^2+k+1 nodal domains (e.g. degree 2268: at least 1,287,577 > 1,287,091), which disproves the conjecture in Leydold''s 1993 thesis that k^2+k+1 is the maximum for nonsingular harmonics of even degree (new as far as we can tell). Also: near every separable harmonic P_n^m(cos theta) cos(m phi), every harmonic in a small neighbourhood has at most m(n-m+1) nodal components, so small perturbations of separable harmonics cannot
-    beat 1/4; the maximum is attained by nonsingular harmonics (folklore). Open: the value of the limsup; no upper bound below 0.691 for components'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that resolves the crossings in the band, plus an exponentially small separable harmonic of order n/28 that draws extra ovals in the polar caps); for every such n >= 2128 this beats (n/2)(n/2+1), so there are nonsingular harmonics of degree 2k with more than k^2+k+1 nodal domains (e.g. degree 2268: at least 1,287,577 > 1,287,091), which disproves the conjecture in Leydold''s 1993 thesis that k^2+k+1 is the maximum for nonsingular harmonics of even degree (new as far as we can tell). Also: near every separable harmonic P_n^m(cos theta) cos(m phi), every harmonic in a small neighbourhood has at most m(n-m+1) nodal components, so small perturbations of separable harmonics cannot beat 1/4; the maximum is attained by nonsingular harmonics (folklore). Open: the value of the limsup; no upper bound below 0.691 for components'
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: V. N. Karpushkin, Russian Math. Surveys 57 (2002); upper bound n² − 2n + 4 (n even), (n − 1)² + 4 (n odd) for the number of nodal domains
+    url: https://doi.org/10.1070/RM2002v057n06ABEH000584
+    locator: Corollary
+  - label: P. Bérard, B. Helffer, Monatsh. Math. 180 (2016); limsup at most 1/2 for nodal domains stated as an open conjecture
+    url: https://doi.org/10.1007/s00605-015-0788-6
+    locator: §5, Conj. 2
   target: spherical-harmonic-components
   progress: partial
   result: partial
@@ -2249,8 +2338,8 @@ problems:
   - nonsingular nodal sets
   - perturbation
   - two-scale construction
-  recorded: 2026-12-08 12:31 PT
-  recorded_commit: c550f67
+  recorded: '2026-12-08 12:31 PT'
+  recorded_commit: 'c550f67'
 - id: N090
   slug: upper-excursion-sets-f-n-have-no-macroscopic-com
   title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
@@ -2342,9 +2431,19 @@ problems:
     locator: Thms 1.1, 1.7
   - label: 'K. S. Alexander, Ann. Probab. 24 (1996) — m = 2, nonnegative covariance: level lines are bounded a.s.'
     url: https://doi.org/10.1214/aop/1041903201
+    locator: Thm 3.4; Thm 3.10 (alternative for general planar fields)
   - label: 'V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)'
     url: https://doi.org/10.1007/s10240-017-0093-0
     locator: Thm 1.3, Cor. 1.4
+  - label: 'A. Rivera, preprint (2021) — monochromatic waves in all sufficiently high dimensions: an unbounded nodal component exists'
+    url: https://hal.science/hal-03320870
+    locator: Thm 1.2, Cor. 1.3
+  - label: 'S. Muirhead, Theory Probab. Math. Statist. 106 (2022) — additive fields, covariance may change sign: bounded for m = 2, unbounded for m ≥ 3'
+    url: https://doi.org/10.1090/tpms/1169
+    locator: Thms 1.2, 1.5
+  - label: 'V. Dewan, S. Muirhead, Probab. Theory Related Fields 185 (2023) — m = 2, positive correlations: lower bound for the tail (one-arm exponent at most 1/3)'
+    url: https://doi.org/10.1007/s00440-022-01176-3
+    locator: Thm 1.2, Cor. 1.9
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
@@ -2357,9 +2456,23 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for Kostlan''s ensemble on S^m, lim n^{−m/2} Var N(f_n) = 2|S^m| σ²_BF(m) for every m ≥ 2, where σ²_BF(m) > 0 is the Bargmann–Fock constant of Beliaev–McAuley–Muirhead and McAuley, so Var N ≍ L^m (the natural guess) with an asymptotic formula; the same for nodal domains (= N + 1 a.s.), and for Kostlan''s hypersurfaces of RP^m the limit is vol(RP^m) σ²_BF(m) (m = 2 along all n; m ≥ 3 along odd n, where N(S^m) = 2N(RP^m) − 1 a.s.). The limit localizes the jumps of N at the two singular points, with an antipodal factor 2, and transfers Severo''s uniqueness of the unbounded component to conditioned Bargmann–Fock fields; new as far as we can tell (McAuley anticipated limit theorems on manifolds). Before it, the order: c_m n^{m/2} ≤ Var N(f_n) ≤ C_m n^{m/2} (upper bound for every n ≥ 1 with an effective C_m; lower bound for n ≥ n_0(m) with ineffective constants). The upper bound is the spherical counterpart of the Euclidean bound of Beliaev–McAuley–Muirhead; the lower bound splits the field into about n^{m/2} independent kernel bumps and shows that one large bump kills at least one component on average (the mechanism of their positivity proof). Before, only upper bounds of order n^m up to logarithms were derivable, and no lower bound was stated (for m = 2 a small power n^σ is probably within reach of Nazarov–Sodin 2020). For random trigonometric polynomials on T^m, m >= 2: Var N(f_L) <= C_m L^m (1 + log L)^m for the Nazarov–Sodin ensemble (degree <= L in each variable) and <= C_m L^((3m−1)/2) for the ball cutoff |k| <= L, from Var N <= C_m L^m (1 + L^m ||K_L||_1); before, only o(L^(2m)) was derivable. Lower bound: Var N(f_L) >= c_m L^m for both cutoffs, every m >= 2 (ineffective constants; new as far as we can tell, as no lower bound of any power of L was known for T^m), so L^m <~ Var N <~ L^m (log L)^m for the cube; the same lower bound holds for nodal domains, since N <= V <= N + 1 a.s. on T^m. Two independent proofs: blinking ovals at near-zero local minima with a one-bump theorem that needs no decay of correlations, and large band-limited bumps. For random real algebraic hypersurfaces of any real projective manifold of dimension m >= 2 (Kostlan''s hypersurfaces of RP^m included): Var N_d ≍ d^{m/2} ≍ E N_d (upper bound for all d, lower bound for d >= d_0, ineffective constants), and the same for nodal domains; both Kostlan proofs carry over with Bergman-kernel asymptotics (Dai–Liu–Ma, Ma–Marinescu) and a two-point non-degeneracy of the rescaled Bergman kernel uniform down to the diagonal; new as far as we can tell (only the expectation, by Gayet–Welschinger, and the variance of the volume, by Letendre, were known). Also (verified later): for the band-limited ensembles f_T = sum over alpha^2 T^2 <= mu_j <= T^2 of xi_j phi_j of -Delta_g + V on every closed Riemannian manifold of dimension m >= 2 (0 <= alpha < 1; Sarnak–Wigman''s ensembles when V = 0), Var N(f_T) >= c T^m for T >= T_0 (ineffective constants), and the same for nodal domains (Omega - 1 <= N <= Omega - 1 + b_1(M; Q)); the one-bump theorem of the trigonometric lower bound applied on (M, (4T)^2 g), with kernel inputs from the heat kernel expansion and finite propagation speed (of local Weyl law type, known in substance for V = 0); new as far as we can tell for the volume order on a general closed manifold and for any power of T outside the round S^2. Also (verified later): on every real projective manifold of dimension m ≥ 2, lim d^{−m/2} Var N_d = vol_g(RX) σ²_BF(m), with g the metric defined by the curvature of L, and the same for nodal domains; for the double cover of RX by the unit vectors of RL the limit is 4 vol_g(RX) σ²_BF(m); for Kostlan''s hypersurfaces of RP^m the limit ½|S^m| σ²_BF(m) holds along all n for every m ≥ 2, and the number of self-antipodal components on S^m has variance o(n^{m/2}); the proof of the Kostlan limit is run on RX with an integral over the base point (one singular point per crossing; near-diagonal expansion and exponential decay of the Bergman kernel); new as far as we can tell (for m = 1 known: Dalmao, Letendre–Puchol, Ancona–Letendre). Also (verified later): for the same band-limited ensembles on every closed manifold, Var N(f_T) ≤ C T^m (1 + T^m ∬|K̃_T|) with K̃_T the normalized kernel, and sup_x ∫|K_T(x,y)| dV(y) ≤ C T^{(m−1)/2}, so ∬|K̃_T| ≤ C T^{−(m+1)/2} and Var N(f_T) ≤ C T^{(3m−1)/2} (the first power saving over the trivial T^{2m}; first recorded as T^{3m/2}, with this exponent only on round spheres and flat tori); the same for nodal domains; the pivotal-identity route of the trigonometric upper bound with a truncation min(N, k) in place of an almost-sure bound, full two-point rank and frame-free two-point bounds uniform in T; the Euclidean counterpart of the first bound is Beliaev–McAuley–Muirhead''s Theorem 4, the Lebesgue-constant bound is classical (Hörmander 1968–69, stated by Seeger 1991; proved here by finite propagation speed after Sogge 2002); the variance bound is new as far as we can tell on closed manifolds. Open: a CLT for Kostlan and on real algebraic manifolds; spherical harmonics; the log factor (cube) and the gap to L^m (ball) for the trigonometric ensembles; the order of Var N for band-limited ensembles (between T^m and T^{(3m−1)/2}) and monochromatic windows'
+  openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: 'D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d'
+    url: https://doi.org/10.1214/23-AOP1672
+    locator: Thms 1.2–1.3
+  - label: D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025) — covariance formula; variance asymptotic to σ²R^d
+    url: https://doi.org/10.1214/23-AIHP1430
+    locator: Thm 3, Cor. 2
+  - label: 'F. Nazarov, M. Sodin, J. Math. Phys. 61 (2020) — random spherical harmonics: variance at least a power of the degree (lower bound only)'
+    url: https://doi.org/10.1063/5.0018588
+    locator: Theorem (§1)
+  - label: 'M. Ancona, L. Gass, T. Letendre, M. Stecconi, arXiv preprint (2025) — Kostlan polynomials: moments and CLT for the volume of the zero set, a local functional (no component counts)'
+    url: https://arxiv.org/abs/2501.10226
+    locator: Thms 1.15, 1.16
+  target: kostlan-variance
   progress: partial
   result: partial
-  target: kostlan-variance
   short_title: Variance of the number of nodal components — asymptotic formula for Kostlan's ensemble and on every real projective manifold; lower bound of volume order for the trigonometric ensembles, sharp up to logarithms for the cube cutoff; power-saving upper bound for band-limited ensembles
   keywords:
   - nodal components
@@ -2377,18 +2490,7 @@ problems:
   - variance asymptotics
   - Lebesgue constants
   recorded: '2026-12-21 12:36 PT'
-  recorded_commit: 294bb15b
-  openness_file: catalog/openness/C2_nodal.md
-  status_refs:
-  - label: 'D. Beliaev, M. McAuley, S. Muirhead, Ann. Probab. 52 (2024) — Euclidean short-range fields: CLT, variance of order R^d'
-    url: https://doi.org/10.1214/23-AOP1672
-    locator: Thms 1.2–1.3
-  - label: D. Beliaev, M. McAuley, S. Muirhead, Ann. Inst. Henri Poincaré Probab. Stat. 61 (2025) — covariance formula; variance asymptotic to σ²R^d
-    url: https://doi.org/10.1214/23-AIHP1430
-    locator: Thm 3, Cor. 2
-  - label: 'F. Nazarov, M. Sodin, J. Math. Phys. 61 (2020) — random spherical harmonics: variance at least a power of the degree (lower bound only)'
-    url: https://doi.org/10.1063/5.0018588
-    locator: Theorem (§1)
+  recorded_commit: '294bb15b'
 - id: N095
   slug: exponential-concentration-of-the-number-of-nodal
   title: Exponential concentration of the number of nodal components
@@ -2412,11 +2514,17 @@ problems:
   - label: 'M. E. Lakshmi Priya, Ann. Inst. Henri Poincaré Probab. Stat. 62 (2026) — planar monochromatic waves: concentration at rate e^{−cR} on growing balls, sharp in R'
     url: https://doi.org/10.1214/25-AIHP1574
     locator: 'Thm 1.6 (sharpness: Thm 1.8)'
-  papers: [nodal-concentration-bf, nodal-upper-tail-plane, nodal-upper-tail-ensembles]
+  - label: A. Hegde, arXiv preprint (December 2026) — probability of no critical point in a ball; for monochromatic waves in ℝ^m at least exp(−C R^{m−1} log R)
+    url: https://arxiv.org/abs/2612.12353
+    locator: Thm 1.3, Example 1.6
+  papers:
+  - nodal-concentration-bf
+  - nodal-upper-tail-plane
+  - nodal-upper-tail-ensembles
   target: nodal-concentration-bf
   progress: partial
   result: partial
-  short_title: 'Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan''s ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold'
+  short_title: Nodal component count — exponential concentration at the natural speed in dimension two (Bargmann–Fock and a class of planar analytic fields at every level, Kostlan's ensemble on S^2, trigonometric and band-limited ensembles on T^2 and S^2) and in every dimension for C^2 fields with a power-law spectral density; in every dimension the lower tail at the natural speed and the upper tail at speed R^2; lower tail for every real algebraic ensemble and for band-limited ensembles on every closed manifold
   keywords:
   - nodal components
   - Gaussian random fields
@@ -2546,11 +2654,15 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane (conformal method, folklore-level); moreover conical almost monotonicity holds: for small bi-Lipschitz perturbations of arbitrary (possibly nonconvex) Lipschitz graph cones the doubling index at the vertex is almost monotone with constants depending only on the Lipschitz constant, hence it stays bounded at points that are Dini-conical at all scales, and it is uniformly bounded for stratified uniformly Dini-conical domains, e.g. C^{1,Dini} perturbations of polyhedral cones in any dimension, cones twisting at a Dini rate, and cones in R^3 over curvilinear polygons (new as far as we can tell, modest). Recovered with explicit constants: vertex monotonicity for exact cones (classical), polytopes
-    (known: Cai and Zhuge 2024) and C^{1,Dini} domains (known). Third pass: at the vertex of a log-spiral cone the doubling index is bounded unless the harmonic function vanishes to infinite order (a Mellin–Floquet expansion along the spiral group), and infinite-order vanishing is impossible when the twist is moderate, |β| m_X < 1, so the doubling index is bounded at moderately twisted log-spiral vertices for every Lipschitz constant; a gauge change extends the range (for one profile, every |β| ≤ 1.15, computer-assisted), and exact modes show that the doubling index at a spiral vertex need not be eventually monotone (statements new as far as we can tell; methods of Agmon–Nirenberg and Kondratev type). Open: general Lipschitz, even C^1, domains in dimension d at least 3, and log-spiral vertices with large twist'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the boundary doubling index is bounded at every boundary point of a Lipschitz graph cone whose lateral boundary is Dini-flat, in every dimension and for every Lipschitz constant, and for every Lipschitz domain in the plane (conformal method, folklore-level); moreover conical almost monotonicity holds: for small bi-Lipschitz perturbations of arbitrary (possibly nonconvex) Lipschitz graph cones the doubling index at the vertex is almost monotone with constants depending only on the Lipschitz constant, hence it stays bounded at points that are Dini-conical at all scales, and it is uniformly bounded for stratified uniformly Dini-conical domains, e.g. C^{1,Dini} perturbations of polyhedral cones in any dimension, cones twisting at a Dini rate, and cones in R^3 over curvilinear polygons (new as far as we can tell, modest). Recovered with explicit constants: vertex monotonicity for exact cones (classical), polytopes (known: Cai and Zhuge 2024) and C^{1,Dini} domains (known). Third pass: at the vertex of a log-spiral cone the doubling index is bounded unless the harmonic function vanishes to infinite order (a Mellin–Floquet expansion along the spiral group), and infinite-order vanishing is impossible when the twist is moderate, |β| m_X < 1, so the doubling index is bounded at moderately twisted log-spiral vertices for every Lipschitz constant; a gauge change extends the range (for one profile, every |β| ≤ 1.15, computer-assisted), and exact modes show that the doubling index at a spiral vertex need not be eventually monotone (statements new as far as we can tell; methods of Agmon–Nirenberg and Kondratev type). Open: general Lipschitz, even C^1, domains in dimension d at least 3, and log-spiral vertices with large twist'
   openness_file: catalog/openness/C2_nodal.md
+  status_refs:
+  - label: D. Kriventsov, Z. Li, Rev. Mat. Iberoam. 41 (2025) — at conical boundary points the doubling index has a limit, possibly infinite
+    url: https://doi.org/10.4171/RMI/1513
+    locator: Thm 1.3
+  - label: J. Zhu, J. Zhuge, Adv. Math. 502 (2026) — almost monotonicity of the doubling index in quasiconvex Lipschitz domains; “no obvious evidence” for more general domains
+    url: https://doi.org/10.1016/j.aim.2026.111150
   target: boundary-doubling-lipschitz
-  paper: boundary-doubling-cones
   progress: partial
   result: partial
   short_title: Boundary doubling index at conical points - Dini-flat cones and stratified Dini-conical domains
@@ -2562,8 +2674,9 @@ problems:
   - conical points
   - frequency function
   - Dini condition
-  recorded: 2026-12-08 12:10 PT
-  recorded_commit: e2cc818
+  recorded: '2026-12-08 12:10 PT'
+  recorded_commit: 'e2cc818'
+  paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic
   title: Boundary uniqueness conjecture (Lin) for harmonic functions in Lipschitz domains
@@ -2576,20 +2689,6 @@ problems:
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial, modest (an observation derived from Tolsa''s local theorem): Lin''s conjecture holds whenever σ(U ∩ K_τ0) = 0, where K_τ0 is the set of boundary points near which ∂Ω is not a Lipschitz graph of slope at most τ0(d) in any frame; hence for every Lipschitz constant when near U the boundary is C¹ off a closed null set (including non-convex polyhedra), quasiconvex (Cai''s theorem by another route), a difference of convex graphs plus a C¹ graph (e.g. exteriors of convex bodies), or a finite max or min of C¹ graphs. Open when σ(U ∩ K_τ0) > 0'
-  progress: partial
-  result: partial
-  target: lin-boundary-uniqueness
-  short_title: Lin's boundary uniqueness conjecture in Lipschitz domains
-  keywords:
-  - boundary unique continuation
-  - harmonic functions
-  - Lipschitz domains
-  - Lin's conjecture
-  - Tolsa's theorem
-  - polyhedral domains
-  - quasiconvex domains
-  recorded: '2026-12-20 21:03 PT'
-  recorded_commit: ab8e599a
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: X. Tolsa, Comm. Pure Appl. Math. 76 (2023) — C¹ domains and Lipschitz domains with small constant
@@ -2601,6 +2700,22 @@ problems:
   - label: S. Vita, Bull. Lond. Math. Soc. 58 (2026) — planar chord-arc domains (hence planar Lipschitz domains)
     url: https://doi.org/10.1112/blms.70356
     locator: Thm 1.2
+  - label: L. Escauriaza, Current Developments in Mathematics 1997 — the conjecture under the name “modified Bers conjecture”; known for graphs of a convex plus a C^{1,α} function
+    url: https://doi.org/10.4310/cdm.1997.v1997.n1.a14
+  target: lin-boundary-uniqueness
+  progress: partial
+  result: partial
+  short_title: Lin's boundary uniqueness conjecture in Lipschitz domains
+  keywords:
+  - boundary unique continuation
+  - harmonic functions
+  - Lipschitz domains
+  - Lin's conjecture
+  - Tolsa's theorem
+  - polyhedral domains
+  - quasiconvex domains
+  recorded: '2026-12-20 21:03 PT'
+  recorded_commit: 'ab8e599a'
 - id: N101
   slug: reinhardt-s-problem-the-smoothed-octagon-is-the
   title: Reinhardt's problem (the smoothed octagon is the worst packer)
@@ -5529,10 +5644,6 @@ problems:
   solution_citation: ''
   our_status: 'verified (passed hostile audit and blind reconstruction) — partial: a weak form of the conjecture for a class of laws. In d = 2, for every finite law whose top value has probability at least 0.99, there are at least 2^(c sqrt(n)/log n) maximal self-avoiding walks of n steps, except with probability exp(-3c sqrt(n)/log n), where c depends on the law (the conjecture asks for 2^(delta n) with failure probability exp(-delta n)). In this regime exponentially many open walks exist, with exponentially small failure probability, whenever the origin is connected to distance n/136 through sites of top value; only near-longest walks in large finite enclosed clusters remain. Also verified: the steps of Duminil-Copin–Kesten–Nazarov–Peres–Sidoravicius that do not use directedness carry over to self-avoiding walks; in every dimension, for every law whose top value percolates, the question is equivalent to a large-deviation statement (Sat) for open self-avoiding walks in supercritical site percolation; and three obstructions (exponentially many walks with no free turn, failure of the original local surgery, a tree no-go). A conditional assembly was withdrawn after both audits found a counterexample to one of its hypotheses. New as far as we can tell (modest). Open: the exponential count, i.e. (Sat) for confined clusters'
   openness_file: catalog/openness/G_prob_comb.md
-  status_refs:
-  - label: 'A. Jacquet, Electron. J. Probab. 28 (2023); the analogue for first-passage percolation: every optimal path crosses a linear number of copies of a pattern, except with exponentially small probability, hence exponentially many optimal paths at an atom'
-    url: https://doi.org/10.1214/23-EJP1058
-    locator: Theorem 1.4
   target: saw-maximal-paths
   progress: partial
   result: partial

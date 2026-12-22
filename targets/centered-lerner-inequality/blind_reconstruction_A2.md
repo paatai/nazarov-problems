@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2 (level 1): critical exponents of the centered maximal function
 
-Monday 21 December 2026, PT. First draft (verdicts and route) saved 22:27, final version @@T@@.
+Monday 21 December 2026, PT. First draft (verdicts and route) saved 22:27, final version 22:58.
 **Level of the reconstruction: 1** (hypotheses and conclusions only). Inputs: `blind_statements_A2.md`, `blind_statements_A.md`, my own first part `blind_reconstruction_A.md` (quoted as [I]), published literature.
 
 ## 0. Verdicts
@@ -15,7 +15,7 @@ Monday 21 December 2026, PT. First draft (verdicts and route) saved 22:27, final
 | Theorem 4 | **VALID**, for every n ≥ 20000 as stated | Section 8 |
 | Proposition 5 | **VALID** | Section 3 |
 
-No statement needs a correction or an additional hypothesis. Theorem 4 does need n large: numerically its inequality (n−1)/(n−3) < q_0(K) seems to hold for n ≥ 13 and to fail for n ≤ 11 (Section 10, B and E; not proved).
+No statement needs a correction or an additional hypothesis. Some lower bound on n seems to be necessary in Theorem 4: numerically (n−1)/(n−3) < q_0(K) holds for n ≥ 13 and fails for n ≤ 11 (Section 10, B and E; not proved).
 Theorem 4 does not depend on the two harder parts of Theorem 3(b) (Harnack inequality, improved local estimate); see 9.4.
 
 **Route.**
@@ -314,7 +314,7 @@ This proves p_0(K) ≤ (n−1)/(n−3) < q_0(K). For (n−1)/(n−3) ≤ p < q_0
 *Proof.* The upper bound is in 5.6 (trivial for ‖x‖_K ≤ 2). For the lower bound let R ≥ 8. v_K(λx) ≥ v_{λK}(λx) = v_K(x) for 0 < λ < 1, so by Proposition 5.1 v_K ≤ C_4a_K(R/2) ≤ C′a_K(R) outside (R/4)K, C′ = C_4/a_K(2) (use (4.1)). Let C_6 = max(C′,4ⁿC_1), g = v_K on RK and
 g = min(v_K,C_6a_K(R)v_{RK}) off RK. Then A_rg ≤ g: this is clear at points where g = v_K. If x ∉ RK and g(x) = C_6a_K(R)v_{RK}(x), it suffices that the average of v_K over V = (x+rK)∩RK is ≤ C_6a_K(R), because then A_rg(x) ≤ C_6a_K(R)A_rv_{RK}(x) ≤ g(x). If V∩(R/4)K = ∅ this holds by the
 choice of C′. Otherwise take y ∈ V, ‖y‖_K ≤ R/4; then r > 3R/4, and with μ = R/(4r), y+μ(x−y)+(R/4)K = (1−μ)y+μ(x+rK) ⊂ x+rK lies in (3R/4)K. So |V| ≥ 4^{−n}|RK| and the average is ≤ 4ⁿavg_{RK}v_K ≤ 4ⁿC_1a_K(R). By (CP) v_K ≤ g, so v_K(x) ≤ C_6a_K(R)v_K(x/R) off RK and
-a_K(RS) ≤ C_6a_K(R)a_K(S) for S > 1. Iterating, −log a_K(R) − log C_6 ≤ α log R, i.e. a_K(R) ≥ C_6^{−1}R^{−α}. ∎
+a_K(RS) ≤ C_6a_K(R)a_K(S) for S > 1. Iterating, −log a_K(R) − log C_6 ≤ α log R, i.e. a_K(R) ≥ C_6^{−1}R^{−α} for R ≥ 8. For R ≤ 8, a_K(R) ≥ a_K(8) ≥ c(n) by Lemma 4.3 and 4.4. Finally v_K(x) ≥ a_K(max(1,‖x‖_K)). ∎
 
 **9.2 The cylinder.** min(1,|y|^{3−n}) is a supersolution for K = B^{n−1}×[−1,1] and is ≥ 1_K, so v_K(y,t) ≤ min(1,|y|^{3−n}) and α(K) ≥ n−3. Together with Theorem 4:
 
@@ -332,7 +332,7 @@ information, as it should. For balls K_1, K_2 of dimensions d, m ≥ 3: (d+m)/(d
 ## 10. Numerics (floating point, sanity only; `code_blind_A2/checks2.py`)
 
 * A. Section 8 with the exact laws of ζ and λ, n = 20000, 50000, 400000: both laws have mass 1.000000. Smallest gain on G 1.2416 (used 1.2). Π(0 ≤ λ ≤ ½) = 0.2685 (used 0.24). min over x̂ of Π(z ∈ G, 0 ≤ λ ≤ ½) = 0.0351 (used 0.0124). Combined factor 1.0085; needed at n = 20000: 1.00106.
-* B, E. Numerical estimate of c*(n) = n−2−α(K) for the cylinder, by value iteration for functions |y|^{−(n−2)+c}Ψ(√n t/|y|); (8.1) is c*(n) > 2/(n−1). c* ≈ 0.244 in the limit n → ∞ and for n = 20000, 0.24 (n = 1000), 0.23 (100), 0.21 (30), 0.197 (20), 0.19 (15), 0.182 (12), 0.178 (11), 0.173 (10), 0.158 (8). Needed: 0.0001 (20000), 0.069 (30), 0.143 (15), 0.182 (12), 0.200 (11), 0.222 (10).
+* B, E. Numerical estimate of c*(n) = n−2−α(K) for the cylinder, by value iteration for functions |y|^{−(n−2)+c}Ψ(√n t/|y|); (8.1) is c*(n) > 2/(n−1). c* ≈ 0.244 in the limit n → ∞ and for n = 20000, 0.240 (n = 1000), 0.229 (100), 0.209 (30), 0.197 (20), 0.192 (16), 0.188 (14), 0.184 (13), 0.182 (12), 0.178 (11), 0.173 (10). Needed: 0.0001 (20000), 0.069 (30), 0.105 (20), 0.133 (16), 0.154 (14), 0.167 (13), 0.182 (12), 0.200 (11), 0.222 (10).
   So the inequality in Theorem 4 seems to be true for n ≥ 13, borderline at n = 12, and false for n ≤ 11. Some lower bound on n is needed, but 20000 is far from optimal. (Discretized, no error bounds; E uses a wider grid and also radii with q ≥ 1.)
 * C. Theorem 3(c) in ℝ³: for the cube A_rh−h is positive at (1,1,1)/√3 and negative at e_1 for r = 0.1, 0.2, 0.3; for the cross-polytope the signs are reversed, as predicted by the sign of μ_4−3μ_{22}.
 * D. The laws of ζ and λ in Section 8 and the formula for A_rh agree with direct quadrature for n = 6 and n = 9 to 8 digits.
@@ -351,4 +351,5 @@ information, as it should. For balls K_1, K_2 of dimensions d, m ≥ 3: (d+m)/(d
   On the relation of p_0 and q_0 it only remarks that absence of fixed points does not imply Lerner's inequality. I found no published statement of Theorem 1, Propositions 2 and 5, Theorems 3(a), (b) or 4 (searches for the first part, and arXiv listings on 21 December 2026).
 * Lemma 5.4 is of the type used for fully nonlinear and nonlocal equations and for dynamic programming equations with bounded measurable increments (for example Arroyo–Blanc–Parviainen, arXiv:2109.01027 and arXiv:2207.01655; only abstracts and introductions were seen). It is proved here in full and nothing is imported from there.
 * Imported theorems: Brunn–Minkowski (through [I, Lemma 6.2]), the Vitali covering lemma, Fekete's lemma (proved in one line in 4.4), minimum principles for superharmonic functions.
-* Files opened in the repository: `blind_statements_A2.md`, `blind_reconstruction_A.md`, my own report and code. No other file or folder was opened, listed or searched; no git command was used. One general web search was made in this part (on discrete dynamic programming equations); it returned nothing from this project.
+* Files of the repository opened in this part: `blind_statements_A2.md`, `blind_reconstruction_A.md`, my own report and code. No other file or folder was opened, listed or searched; no git command was used. One general web search was made in this part (on discrete dynamic programming equations); it returned nothing from this project.
+  The disclosure in [I, Section 9] (three lines of a progress log on another problem, seen in a web search for the first part) contains nothing about the present statements.

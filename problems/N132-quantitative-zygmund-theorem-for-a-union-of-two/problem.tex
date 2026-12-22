@@ -58,7 +58,7 @@ Let $R\ge1$ and $\Lambda=\Lambda_1\cup\Lambda_2\subset\Z$ with $R(\Lambda_1),R(\
 \item \textbf{Qualitative finiteness for the union.} Expanding $|f|^2$ shows $\|f\|_4^4\le(1+R)\|f\|_2^4$ when $\operatorname{spec}f\subset\Lambda_i$, so $\Lambda_1\cup\Lambda_2$ is a $\Lambda(4)$-set with constant depending only on $R$. By H\"older's inequality $\int_E|f|^2\le\mu(E)^{1/2}\|f\|_4^2$, so Mikheev's theorem \cite{Mik} (as quoted in \cite[\S3.4]{N93}) gives $C(E,\Lambda)<\infty$ for every $E$ with $\mu(E)>0$, without any bound in terms of $\mu(E)$.
 \item \textbf{Why the known proofs fail.} The union need not satisfy (3.1): for $\Lambda_2=\Lambda_1+1$ the difference $1$ has infinitely many representations (remark in the project's openness check). The cross differences $\Lambda_1-\Lambda_2$ can have unbounded multiplicity, which breaks the argument based on $|f|^2$ used in \cite{N93,N95,Sar}.
 \item \textbf{Relation to other problems.} The question is the simplest test case of the ``quantitative Mikheev'' direction of N127 (Kislyakov-type conjecture), since $\Lambda$ is a $\Lambda(4)$-set.
-\item \textbf{Most recent confirmation of openness.} No later work on unions of Zygmund spectra was found; the latest related result, Sartori (Comm.\ Math.\ Phys.\ 2023) \cite{Sar}, again assumes $R(\Lambda)<\infty$ (openness check of 6 December 2026). Neither the strong nor the weak form is known.
+\item \textbf{Most recent confirmation of openness.} No later work on unions of Zygmund spectra was found (searches of December 2026). The latest related results assume more: Sartori \cite{Sar} (2023) again needs $R(\Lambda)<\infty$, and Saucedo and Tikhonov \cite[Theorem~1.4]{ST} (2026), who prove a Logvinenko--Sereda theorem on $\R$ for functions with spectrum in $\bigcup_k[\lambda_k,\lambda_k+1]$, $\lambda_k>0$, impose a condition on the differences $\lambda_k-\lambda_l$ that is stronger than Zygmund's. Neither the strong nor the weak form of the question is known.
 \end{itemize}
 
 \section{Our progress}
@@ -109,6 +109,8 @@ for finite unions of lacunary sequences (smoothing of $\chi_E$ and removal of fi
 
 \emph{Second pass.} (vii) \emph{Reduction} (Lemma D): the test case below is equivalent to the uniform inequality for all unions of one Sidon set and one set with $R\le2$ (pad with far-away, geometrically spaced points); with $R(B)\le1$ it is equivalent to the case of two Sidon sets. (viii) \emph{Arbitrary texture below the scale of $\Lambda$} (Proposition F): if $F_1$ is a union of $k_1$ arcs, $H$ is any measurable set, $D_1\mid D_2$ and $D_2\ge2\operatorname{diam}\Lambda$, then $C(E,\Lambda_1\cup\Lambda_2)$ is bounded in terms of $k_1$, $R$ and $\mu(E)$ for $E=\{D_1x\in F_1\}\cap\{D_2x\in H\}$; such sets need not have bounded arc complexity. (ix) \emph{The constants are small} (computer-assisted): unions in the test case contain arithmetic progressions of at most $9$ terms, and the best constant at $\mu(E)=\frac14$ is at most $2.2\cdot10^{-15}$. All three are new as far as we can tell; (viii) is elementary.
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 Audit record: \texttt{targets/zygmund-union/AUDIT.md} (first and second pass).\\
 Paper: Curated by Paata Ivanisvili, \emph{On Nazarov's question about unions of two Zygmund spectra} (\texttt{paper/zygmund-union/main.pdf}, 22~pp.,
 version~2 with the second pass, items (vii)--(ix); paper final, passed two independent paper audits).
@@ -117,6 +119,7 @@ version~2 with the second pass, items (vii)--(ix); paper final, passed two indep
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
 \bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
+\bibitem{ST} M.~Saucedo, S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J.\ Geom.\ Anal.\ \textbf{36} (2026), no.~9, Paper No.~308, DOI 10.1007/s12220-026-02555-1; arXiv:2603.21950.
 \bibitem{Mik} I.~M.~Mikheev, \emph{On series with gaps}, Mat.\ Sb.\ \textbf{98} (1975), no.~4, 538--563 (Russian).
 \bibitem{Zyg} A.~Zygmund, \emph{Trigonometric Series}, Vols.~I, II, Cambridge University Press, 1959.
 \end{thebibliography}

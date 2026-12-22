@@ -47,8 +47,8 @@ for name in ('random', 'cube', 'plate'):
         E = np.zeros((n, n, n)); E[Q] = q
         d = q.mean()
         u, row = E, []
-        for N in range(1, 25):
+        for N in range(1, 81):
             u = M(u, radii)
-            if N in (1, 4, 12, 24):
+            if N in (1, 8, 24, 80):
                 row.append('N=%d: %.3f' % (N, u[Q].min() / d**(1 / 3)))
         print('%-6s density %.5f  min_Q M^N 1_E / density^(1/3):  %s' % (name, d, '  '.join(row)))

@@ -50,7 +50,7 @@ The source shows $1\le\beta^*\le2$. Determine $\beta^*$; in particular, is $\bet
 \item \textbf{Lower bound $\beta^*\ge1$.} Mandelbrojt's theorem \cite{Man}, as stated in \cite[\S4.3]{N93}: for $0<\sigma<1$, ``at most $\mathrm{const}\,N^\sigma$ elements of $\Lambda$ among every $N$ successive integers'' is equivalent to $\|f\|_2^2\le\exp\{\mathrm{const}\,|\mathfrak L|^{-\sigma/(1-\sigma)}\}\int_{\mathfrak L}|f|^2d\mu$ for arcs $\mathfrak L$. The random set $\{n:\xi_n=1\}$ with independent $\P(\xi_n=1)=n^{-1/2-\varepsilon}$ satisfies (3.1) and $\operatorname{card}(\Lambda\cap[0,N])\ge cN^{1/2-\varepsilon}$, which gives the lower bound $\exp\{B/\mu(E)^{1-\varepsilon}\}$ on arcs \cite[\S4.3]{N93}.
 \item \textbf{Subclasses.} Nazarov's unpublished 1995 preprint \cite{N95}: if $R(\Lambda)<\infty$ and $D\Lambda=\{\lambda-\lambda'\}$ is a $\Lambda(p)$-set, the exponent is $4/p+\varepsilon$ (the author notes that the power $-4/p-\varepsilon$ ``cannot be replaced by $-1/(2p-1)+\varepsilon$''); for Hadamard gaps $C(E,\Lambda)\le\exp\{B\log^{10}(2/\mu(E))\}$, where ``the power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$''. Sartori \cite{Sar} gives a refereed proof of the bound $\exp(C/\mu(E)^{4/p+\varepsilon})$ under the hypothesis on $D\Lambda$ (Theorem~4.3 and Appendix~A of arXiv v3, integer $p>2$).
 \item \textbf{Best known results now.} $1\le\beta^*\le2$ for the whole Zygmund class; $\beta\le4/p+\varepsilon$ when $D\Lambda$ is a $\Lambda(p)$-set; $\log^{10}$ for Hadamard gaps. No improvement of $\beta^*\le2$ was found.
-\item \textbf{Most recent confirmation of openness.} No paper states the problem; the latest related result (Sartori 2023) concerns a subclass only (openness check of 6 December 2026).
+\item \textbf{Most recent confirmation of openness.} No other paper states the problem (searches of December 2026). The latest related results concern subclasses: Sartori \cite{Sar} (2023), see above, and Saucedo and Tikhonov \cite[Theorem~1.4]{ST} (2026), who prove a Logvinenko--Sereda theorem on $\R$ for functions with spectrum in $\bigcup_k[\lambda_k,\lambda_k+1]$, $\lambda_k>0$, under a condition stronger than Zygmund's and without a stated dependence of the constant on the measure.
 \end{itemize}
 
 \section{Our progress}
@@ -102,6 +102,8 @@ phenomenon for concentration operators.
 periodicity (``multi-scale dust''), for which a bound $\log C(E,\Lambda)=o(n^2)$ is necessary for $\beta^*<2$; and whether $\beta^*>1$.
 \end{quote}
 
+The proofs in this section were generated using Grok Bot using Grok Build.
+
 {\raggedright
 Audit record: \texttt{targets/zygmund-exponent/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's quantitative Zygmund theorem} (\texttt{paper/zygmund-exponent/main.pdf}, 18~pp.; paper final, passed two independent paper audits).\par}
@@ -110,6 +112,7 @@ Paper: Curated by Paata Ivanisvili, \emph{On the optimal exponent in Nazarov's q
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
 \bibitem{N95} F.~L.~Nazarov, \emph{Summability of large powers of logarithm of classic lacunary series and its simplest consequences}, unpublished preprint (1995), available on the author's preprint page.
 \bibitem{Sar} A.~Sartori, \emph{Asymptotic nodal length and log-integrability of toral eigenfunctions}, Comm.\ Math.\ Phys.\ \textbf{402} (2023), no.~2, 1513--1549, DOI 10.1007/s00220-023-04752-3; arXiv:2101.06985.
+\bibitem{ST} M.~Saucedo, S.~Tikhonov, \emph{A Logvinenko--Sereda theorem for lacunary spectra}, J.\ Geom.\ Anal.\ \textbf{36} (2026), no.~9, Paper No.~308, DOI 10.1007/s12220-026-02555-1; arXiv:2603.21950.
 \bibitem{Man} S.~Mandelbrojt, \emph{Quasianalytic classes of functions}, GIITL, Moscow--Leningrad, 1937 (Russian).
 \end{thebibliography}
 \end{document}

@@ -106,7 +106,7 @@ If `d = 1`, then `e = 1`, `ω <= 1`, and the sum is at most `2CL∫F`. If `d >= 
 
 Let `σ = 1/p + 1/q`. If `σ > 1`, put `p_1 = p`, `q_1 = q`. If `σ <= 1`, choose `p_1 ∈ (1,p]`, `q_1 ∈ (1,q]` with `1 < 1/p_1 + 1/q_1 < d/(d-1)`. Lemma 3 will be applied with the exponents `p_1, q_1`.
 
-Fix `x_0 ∈ Q` and `ε > 0`. If `ε >= diam Q`, then `T_ε b(x_0) = 0`. Let `ε < diam Q`, and let `R ∈ D` be the cube with `x_0 ∈ R` and `ε/8 < diam R <= ε/4`. Then `ℓ(R) < ℓ(Q)`, so `R ⊂ Q`. Also `3R ⊂ B(x_0, ε/2)`, because `diam(R) + diam(R) <= ε/2`.
+Fix `x_0 ∈ Q` and `ε > 0`. If `ε >= diam Q`, then `T_ε b(x_0) = 0`. Let `ε < diam Q`, and let `R ∈ D` be the cube with `x_0 ∈ R` and `ε/8 < diam R <= ε/4`. Then `ℓ(R) < ℓ(Q)`, so `R ⊂ Q`. Every point of `3R` has distance at most `2 diam R <= ε/2` from `x_0`.
 
 **Step 1.** For every `x ∈ R`
 
@@ -197,11 +197,11 @@ the flow uses at most a fraction `CΛ2^{-k_0A}` of the capacity.   (12)
 - *What was known.* Sub-duality `1/p + 1/q <= 1`: Auscher–Yang, Auscher–Routin. Beyond duality without buffer: Martikainen–Mourgoglou–Tolsa (antisymmetric kernels) and Merlo–Mourgoglou–Puliatti (general kernels), for `p, q ∈ (1,2]` and `1/p + 1/q < 1 + 1/(d max{p,q})`. Merlo–Mourgoglou–Puliatti describe this as solving Hofmann's problem "in `R` for `p,q ∈ (1,2]`".
 - *What is new.* For `d = 1`: pairs with `max{p,q} > 2` and `1/p + 1/q > 1` (for `p, q <= 2` the range agrees with theirs; the proof is new and works with one dyadic grid). For `d = 2`: everything outside `p, q <= 2`, `1/p + 1/q < 1 + 1/(2 max{p,q})`; for example all `p = q` in `(1, 3/2]`. For `d >= 3`: the known range is strictly inside `1/p + 1/q <= d/(d-1)`, because `1/(d max{p,q}) < 1/d < 1/(d-1)`.
 - *Part 1.* Proposition B (range `1 + 1/d`) is contained in Theorem 1, since `d/(d-1) = 1 + 1/(d-1) > 1 + 1/d`. Its proof is shorter and uses the buffered theorem [HN, Theorem 2.10] instead of [HN, Theorem 2.13].
-- *What stays open:* `d >= 3` and `1/p + 1/q > d/(d-1)` (for example `p = q <= 2(d-1)/d`, so `p = q <= 4/3` for `d = 3`). By Proposition 4 the present method stops exactly there.
+- *What stays open:* `d >= 3` and `1/p + 1/q > d/(d-1)` (for `p = q` this means `p < 2(d-1)/d`, so `p < 4/3` for `d = 3`). By Proposition 4 the present method stops exactly there.
 
 ## 6. Literature
 
-*Read:* as in Part 1, Section 6 (Hytönen–Nazarov, Martikainen–Mourgoglou–Tolsa, Merlo–Mourgoglou–Puliatti v1 and v2, Auscher–Routin, Auscher–Yang, Hofmann, Hytönen–Martikainen, Lacey–Vähäkangas, Lacey–Martikainen, and others). *Additional searches for Part 2:* web searches for the removal of the buffer in dimension two, for a Cotlar inequality without buffer beyond duality, and for the exponent `d/(d-1)` in local Tb theorems. No paper with the statement of Theorem 1, Proposition 2 or Lemma 3 was found. The withdrawn preprint Lacey–Vähäkangas, arXiv:1206.2861, claimed the unbuffered statement for all exponents; it was withdrawn because of "a casual use of the classical Cotlar inequality", which is exactly the point where Proposition 2 is needed.
+*Read:* as in Part 1, Section 6 (Hytönen–Nazarov, Martikainen–Mourgoglou–Tolsa, Merlo–Mourgoglou–Puliatti v2, Auscher–Routin, Auscher–Yang, Hofmann, Hytönen–Martikainen, Lacey–Vähäkangas, Lacey–Martikainen, and others). *Additional searches for Part 2:* web searches for the removal of the buffer in dimension two, for a Cotlar inequality without buffer beyond duality, and for the exponent `d/(d-1)` in local Tb theorems. No paper with the statement of Theorem 1, Proposition 2 or Lemma 3 was found. The withdrawn preprint Lacey–Vähäkangas, arXiv:1206.2861, claimed the unbuffered statement for all exponents; it was withdrawn because of "a casual use of the classical Cotlar inequality", which is exactly the point where Proposition 2 is needed.
 
 *Relation to earlier methods.* Martikainen–Mourgoglou–Tolsa also prove a Cotlar inequality without buffer, by choosing the cube with a small boundary for `|b_Q|^p`; the test functions must then exist for all cubes, and the cube is chosen for `b_Q` only. Here the cube is fixed (one dyadic grid) and the cut-off inside it is adapted to *both* test functions. The distance with free travel through the bad cubes is, as far as we know, new in this context.
 

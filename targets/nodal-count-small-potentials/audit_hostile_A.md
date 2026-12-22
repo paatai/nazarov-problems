@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: nodal domains of eigenfunctions of −Δ+V on the round sphere (N092, reading (ii), small potentials)
 
-Audited file: `constructor_A.md`, md5 ee921ffc85f9fb4c0fa217471ccc6c5e (as in `MAIN_READY.txt`). Work: Monday 21 December 2026, from 21:46 PT. Also read: `blind_statements_A.md` (statements only, named in my task), the N092 sheet, block N092 of `catalog/recheck/sweep2_C2.md`, `catalog/recheck/second_check_N092.md`. Not opened: `blind_reconstruction_*`, `code_blind_*`. My code: `code_audit_A/`, output in `code_audit_A/results.txt`.
+Audited file: `constructor_A.md`, md5 ee921ffc85f9fb4c0fa217471ccc6c5e (as in `MAIN_READY.txt`). Work: Monday 21 December 2026, 21:46–22:58 PT. This is the completed version; the version delivered at 22:32 PT (md5 fc4e23b36c36bb722f30b177d257d1a9) had a placeholder for the table in Section 4. Other changes since then: the condition δ < a in Section 0 and in wording (B), one attribution in Section 1, the grid range in Section 4, the numbers in F3, the bullet at the end of Section 8. Verdicts and Section 6 are unchanged. Also read: `blind_statements_A.md` (statements only, named in my task), the N092 sheet, block N092 of `catalog/recheck/sweep2_C2.md`, `catalog/recheck/second_check_N092.md`. Not opened: `blind_reconstruction_*`, `code_blind_*`. My code: `code_audit_A/`, output in `code_audit_A/results.txt`.
 
 ## 0. Verdicts
 
@@ -22,7 +22,7 @@ I found no gap in the proofs. I tried to break every step; the list of attacks i
 
 Two results of this audit that change the text:
 1. *The reading.* The authors of the source repeated the question later, more precisely. In 2020 it reads "Do they (or at least some portion of them) behave similarly to random spherical harmonics?". Corollary 2 answers "do they" for potentials; it does **not** answer "some portion", because the proportion c in Theorem 1 is only positive (and tiny in the proof).
-2. *A stronger theorem (mine, Section 6).* Theorem A applied to a better potential gives the proportion 1−δ instead of c: for every δ > 0 there is an open cone of small potentials for which at least (1−δ)(2n+1) eigenvalues of the n-th cluster have only eigenfunctions with at most δn² nodal domains. So at most a δ-portion of the eigenfunctions can have the random-wave count. The proof is half a page and needs no parameter ε. It needs its own second check.
+2. *A stronger theorem (mine, Section 6).* Theorem A applied to a better potential gives the proportion 1−δ instead of c: for every δ > 0 there is an open cone of small potentials for which at least (1−δ)(2n+1) eigenvalues of the n-th cluster have only eigenfunctions with at most δn² nodal domains. So, for δ < a, at most a δ-portion of the eigenfunctions can have the random-wave count. The proof is half a page and needs no parameter ε. It needs its own second check.
 
 ## 1. The question and the reading (attack 1)
 
@@ -39,7 +39,7 @@ So individual eigenfunctions are meant. For a uniformly random index j ≤ J, "N
 
 **Is Corollary 2 an answer?** Yes for the potential variant of reading (ii), and the answer is negative: the law fails for all V in a non-empty open cone, so it cannot hold for generic small V. It also fails with positive probability for a random V whose law has full support in C², and this probability does not depend on the size of V, because 𝒱 is a cone. The limits, which must be stated on the sheet:
 - V is smooth and fixed while λ → ∞. Potentials that are rough, or whose law changes with n (oscillation on the scale of the wavelength), are not covered.
-- "At least some portion of them" is not decided by Corollary 2 for the count N. (For the distribution in phase space it is decided, and known: if the average of V over great circles is not constant, every semiclassical measure lives on a level set of the average, so no sequence of eigenfunctions behaves like random spherical harmonics: Macià–Rivière 2016; Remark 9.2 of the file.)
+- "At least some portion of them" is not decided by Corollary 2 for the count N. (For the distribution in phase space it is decided, and known in substance: if the average of V over great circles is not constant, every semiclassical measure lives on a level set of the average, so no sequence of eigenfunctions is equidistributed. This follows from the averaging method of Weinstein and Guillemin; it is proved in Prop. 4.5(1) of the file. Macià–Rivière 2016 prove the invariance under the averaged flow, not this statement; Remark 9.2 of the file should say so.)
 - Question 8 (limsup N = ∞) is not decided. The theorem is an upper bound.
 - Metrics are not covered.
 
@@ -93,9 +93,25 @@ I recomputed every formula. Remarks only where something could go wrong.
 
 ## 4. Numerics (attack 5)
 
-Own code, independent of `constructor_A.md`: matrices of x₁, x₂, x₃ on spherical harmonics, −Δ+tV on the degrees n−L,…,n+L (L = 0 is the compression Π_nVΠ_n, the limit t → 0), eigenfunctions on a grid with 36–80 points per wavelength, labels of both signs, and at every grid cell with alternating corners the sign of the function at the saddle point (exact crossings on symmetry planes are recognised and not connected). Calibration: Gaussian spherical harmonics give D/n² = 0.066 (n = 40) and 0.060 (n = 80).
+Own code, independent of `constructor_A.md`: matrices of x₁, x₂, x₃ on spherical harmonics, −Δ+tV on the degrees n−L,…,n+L (L = 0 is the compression Π_nVΠ_n, the limit t → 0), eigenfunctions on a grid with 28–80 points per wavelength, labels of both signs, and at every grid cell with alternating corners the sign of the function at the saddle point (exact crossings on symmetry planes are recognised and not connected). Calibration: Gaussian spherical harmonics give D/n² = 0.066 (n = 40) and 0.060 (n = 80).
 
-NUMERICS_TABLE
+Mean of D/n² (domains on which |φ| > 10⁻¹⁰ max|φ| somewhere; for the potentials without symmetry all domains). V_ε is taken with d = (0,1,2); "window" means shifts between 0.02 and 0.10–0.15 above the saddle value of the average.
+
+| Potential | Operator, eigenfunctions | n = 40 | n = 80 | n = 160 | n = 320 |
+|---|---|---|---|---|---|
+| none: Gaussian spherical harmonics (comparison) | | 0.066 | 0.060 | | |
+| V_ε, ε = −2 | compression, window | 0.063 | 0.031 | 0.0171 | 0.0083 |
+| the same | −Δ+tV, t = 1 (n = 40, 80), t = 5 (n = 40), window | 0.063; 0.064 | 0.031 | | |
+| V_ε+0.1W, ε = −2, W a random polynomial of degree ≤ 4 with sup|W| = 1, no symmetry | −Δ+V, window | 0.019 | 0.0071 | 0.0024 | |
+| the same with ε = −1, other W | −Δ+V, window | 0.015 | 0.0064 | 0.0029 | |
+| V_ε+0.05W, ε = 0.5, other W | −Δ+V, window | 0.015 | 0.0063 | | |
+| ε = 0 (separable; exact crossings) | compression, 3–30 % of the way from the saddle to the maximum of the average | 0.302 | 0.289 | 0.282 | |
+| ε = −0.1 / 0.3 / 1 | the same | 0.057 / 0.050 / 0.065 | 0.037 / 0.025 / 0.020 | 0.012 / 0.013 / 0.009 | |
+| V₂ of Section 6 | compression, whole cluster | 0.060 (max 0.098) | 0.024 (max 0.044) | | |
+| V₄ of Section 6 | compression (for n = 40 also −Δ+V, same values), whole cluster | 0.060 (max 0.098) | 0.024 (max 0.049) | | |
+| V₈ of Section 6 | compression, whole cluster | 0.060 (max 0.098) | 0.023 (max 0.037) | 0.0089 (max 0.0141; 17 functions) | |
+
+For ε ≠ 0 the count grows like n or more slowly, for ε = 0 like n². At n = 40 the mean is still about the random-wave value for potentials that are even in each coordinate; from n = 80 on it is far below. For n = 80 whole clusters were sampled at every second eigenfunction: for V₈ the largest value in the sample is 0.037, against 0.060 for random harmonics. For eigenfunctions that are odd in two coordinates I checked the count by counting only in one quarter of the sphere, where there are no exact crossings (`check_quarter.py`): the same numbers.
 
 *Amplitude law (6.2)*, from local fits with the covectors computed from V̄ only: |a_i|²/ρ_i = 1.016 ± 0.048 (n = 80, 12 points), 1.003 ± 0.020 (n = 120, full operator, potential without symmetries); the ratio |a₁|²/|a₂|² agrees with the prediction within 1–2 %.
 
@@ -139,7 +155,7 @@ The values at φ = ψ and φ = −ψ differ by exactly **4(1−μ²)x₁x₃/|x�
 
 - **F1 (credit).** Section 11 and the sheet text: replace "in particular the mechanism 'two waves of different amplitude have no closed nodal curves' used to refute …" by "the elementary fact that a sum of two non-parallel plane waves with different amplitudes has no closed nodal line is known (Kurlberg–Wigman 2018, Lemma 6.1); its use for individual eigenfunctions is new as far as we can tell". Add Kurlberg–Wigman to the credit paragraph and to the bibliography of the sheet. Say in Section 5 that Lemma 5.2 is Macià–Rivière 2016, Prop. 4.2, up to the weights.
 - **F2 (reading).** Section 10 and the sheet: add the later versions of the question (2016 lectures, Question 8; 2020 slides, Question 4) and the list of what is not decided (Section 1 above).
-- **F3 (Remark 9.4).** The counts "0.034–0.050 (n = 40), 0.017–0.026 (n = 80), 0.027–0.034 (n = 160, not resolved)" are too low for eigenfunctions that are odd in a coordinate (exact crossings on the coordinate planes were joined by the grid) and unresolved at n = 160. Correct values for shifts in (0.02,0.15) above the saddle value: 0.034–0.083 (n = 40), 0.017–0.041 (n = 80), 0.017–0.018 (n = 160, eight functions), about 0.006–0.011 (n = 320, four functions). At n = 40 the mean equals the random-wave value; the collapse is visible only from n = 80 on. Say so, or delete the remark.
+- **F3 (Remark 9.4).** The counts "0.034–0.050 (n = 40), 0.017–0.026 (n = 80), 0.027–0.034 (n = 160, not resolved)" are too low for eigenfunctions that are odd in a coordinate (exact crossings on the coordinate planes were joined by the grid) and unresolved at n = 160. Correct values for shifts in (0.02,0.15) above the saddle value: 0.034–0.083 (n = 40), 0.017–0.041 (n = 80), mean 0.0171 and maximum 0.0177 (n = 160, 8 functions), mean 0.0083 and maximum 0.0105 (n = 320, 4 functions). At n = 40 the mean equals the random-wave value; the collapse is visible only from n = 80 on. Say so, or delete the remark.
 - **F4 (sheet, existing text).** The bullet "Reading (ii), open … Nothing unconditional is known, for perturbed spheres or for any other surface" is not correct: for the flat torus there are unconditional asymptotics for individual eigenfunctions (J. Bourgain, Israel J. Math. 201 (2014), 611–630; J. Buckley, I. Wigman, Ann. Henri Poincaré 17 (2016), 3027–3062). Replacement in Section 8.
 - **F5 (notation).** ψ₁ denotes two different cut-offs: in Prop. 6.2 it must be 1 near the supports of the kernels, that is, near supp ψ₁ of Cor. 6.3. Rename one of them.
 - **F6 (recommended).** Use Theorem B as the main theorem after a second check, and keep Theorem 1 as the example with an explicit potential of degree 4; add the uniformity in t.
@@ -169,9 +185,10 @@ outside this cone; $\limsup N(\varphi_j)=\infty$ \cite[Question~8]{Sod16}. Readi
 For every $\delta\in(0,1)$ there is a non-empty $C^2$-open cone $\mathcal V_\delta\subset C^\infty(\mathbb S^2)$ of potentials such that for
 $V\in\mathcal V_\delta$ and $n\ge n_0(V)$ at least $(1-\delta)(2n+1)$ of the $2n+1$ eigenvalues of $-\Delta+V$ near $n(n+1)$ are such that
 every real eigenfunction has at most $\delta n^2$ nodal domains. So for these arbitrarily small potentials a randomly chosen eigenfunction
-has, with probability at least $1-\delta-o(1)$, at most $\delta\lambda$ nodal components, and at most a $\delta$-portion of the
+has, with probability at least $1-\delta-o(1)$, at most $\delta\lambda$ nodal components, and for $\delta<a$ at most a $\delta$-portion of the
 eigenfunctions can have the random-wave count $a\lambda$.
 ```
+The complete text for this case is in `sheet_wording_B.md`.
 
 The paragraphs "Proof in brief" and "Credit" of the proposed text are acceptable with F1. Replacement for the bullet "Reading (ii), open":
 
@@ -179,8 +196,9 @@ The paragraphs "Proof in brief" and "Credit" of the proposed text are acceptable
 \item \emph{Reading (ii)}: this is a quantitative form of Berry's random wave conjecture for individual eigenfunctions. Conditional
 results: \cite{Ing21,RS22}. Unconditional asymptotics for individual eigenfunctions are known only for special eigenfunctions of the flat
 torus \cite{Bou14,BuW16}. For metrics of revolution and zonal potentials reading (ii) fails trivially (connected nodal sets), so a
-genericity assumption is needed. For $-\Delta+V$ on the round sphere, if the mean of $V$ over great circles is not constant, no sequence of
-eigenfunctions is equidistributed in phase space \cite{MR16}. For perturbations of the round metric reading (ii) is open.
+genericity assumption is needed. For $-\Delta+V$ on the round sphere the averaging method \cite{Wei77,Gui81} shows: if the mean of $V$ over
+great circles is not constant, no sequence of eigenfunctions is equidistributed in phase space (see also \cite{MR16}). For perturbations of the
+round metric reading (ii) is open.
 ```
 
 Bibliography entries checked: P. Kurlberg, I. Wigman, Adv. Math. 330 (2018), 516–552, DOI 10.1016/j.aim.2018.03.026; M. Sodin, Lectures on random nodal portraits, Proc. Sympos. Pure Math. 91 (2016), 395–422; M. Sodin, Nodal sets of random spherical harmonics, slides, Les Diablerets, February 2020 (joint work with F. Nazarov); J. Bourgain, Israel J. Math. 201 (2014), 611–630, DOI 10.1007/s11856-014-1037-z; J. Buckley, I. Wigman, Ann. Henri Poincaré 17 (2016), 3027–3062, DOI 10.1007/s00023-016-0476-7; F. Macià, G. Rivière, Comm. Math. Phys. 345 (2016), 1019–1054; S. Eswarathasan, T. Kolokolnikov, IMA J. Appl. Math. 87 (2022), 20–49, DOI 10.1093/imamat/hxab045; J. Jung, S. Zelditch, Ann. Inst. Fourier 70 (2020), 971–1027, DOI 10.5802/aif.3329.

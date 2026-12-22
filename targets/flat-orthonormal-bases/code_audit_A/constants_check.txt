@@ -33,4 +33,8 @@ ok   d^2(Lambda+N/d)/N <= 3K+3, K=10 12.75
 ok   d^2(Lambda+N/d)/N <= 3K+3, K=1000 1126.5
 ok   (7.2): 5/2 <= 3
 ok   128/5*c1*C_B = 1/5 for c1 = 1/(128 C_B)
+ok   second proof: 4*S*B'*2^{-g} <= 1/2 for g=ceil(log2(8 S B'))
+ok   second proof: (e c0/0.99)^{0.495} <= e^{-5.4} -5.4400251
+ok   second proof: exp(-1/2) > exp(-4.6)+exp(-5.4)
+ok   Ball-Prodromou covers Lemma 4.2 (real case) for 1<=B'<=23: 2B' <= 8 log(16B') (concave difference) 47.264664
 ALL OK

@@ -44,7 +44,7 @@ Let $0<\lambda<\frac13$, $\gamma\in\R$ with $\gamma/\pi\notin\Q$, and $b\in\R^2\
 \[
 f_1(z)=\lambda R_\gamma z,\qquad f_2(z)=\lambda R_{-\gamma}z+b
 \]
-with weights $\frac12,\frac12$. The system is strongly separated, and $D_q(\mu)=\dimH\mu=s:=\log2/\log(1/\lambda)<1$ for every $q>1$. Let $e_0$ be a unit vector orthogonal to $(\lambda R_\gamma-1)b$.
+with weights $\frac12,\frac12$. The system is strongly separated, and $D_q(\mu)=\dimH\mu=s:=\log2/\log(1/\lambda)<1$ for every $q>1$. Let $e_0$ be a unit vector orthogonal to $(\lambda R_\gamma-1)b$; equivalently, $e_0$ is orthogonal to the line through the fixed points of $f_1$ and $f_2$.
 \begin{enumerate}
 \item[(a)] For every $q>1$ and all $e=R_{k\gamma}e_0$, $k\in\Z$,
 \begin{equation}\label{eq:planarbound}
@@ -52,11 +52,11 @@ D_q^+(\Pi_e\mu)\le d_q:=\frac{\log(2^q-1)}{2(q-1)\log(1/\lambda)}<s=\min(D_q(\mu
 \end{equation}
 These directions are dense, and they do not depend on $q$.
 \item[(b)] There is a dense $G_\delta$ set of unit vectors $e$ such that $D_q^-(\Pi_e\mu)\le d_q$ for all $q>1$.
-\item[(c)] Let $\lambda\le\frac1{10}$ and $b$ be fixed. Then for Lebesgue almost every $\gamma$ we have $D(\Pi_e\mu)=d_2=\log3/(2\log(1/\lambda))$ for all $e=R_{k\gamma}e_0$, $k\in\Z$.
+\item[(c)] Let $\lambda\le\frac1{40}$ and $b$ be fixed. Then for Lebesgue almost every $\gamma$ we have $D(\Pi_e\mu)=d_2=\log3/(2\log(1/\lambda))$ for all $e=R_{k\gamma}e_0$, $k\in\Z$.
 \end{enumerate}
 \end{theorem}
 
-As $q\to1$ the number $d_q$ tends to $s$, and as $q\to\infty$ it tends to $s/2$. For $\lambda=\frac14$ we have $s=\frac12$ and $d_2=0.396\ldots$. By \cite[Theorem~1.6]{HS}, $\dimH\Pi_e\mu=s$ for every $e$. For $1<q\le2$ we have $D_q(\Pi_e\mu)=s$ for almost every $e$ \cite[Theorem~3.1]{Sh15}. So for these $q$ the exceptional directions form a null set, but this set is dense, and for $D_q^-$ it is residual. An unrefereed preprint of Shmerkin and Usuki \cite[Theorem~1.5]{SU} proves $D_q(\Pi_e\mu)=\min(D_q(\mu),1)$ for all $q>1$ and all $e$ under the open set condition and a Diophantine condition on the rotation angles. This condition excludes the relation $\gamma+(-\gamma)=0$ of our example. So for planar measures at least some relations $\sum_in_i\gamma_i\in2\pi\Z$ between the rotation angles $\gamma_i$ of the maps, with integers $n_i\ge0$ that are not all zero, must be excluded.
+As $q\to1$ the number $d_q$ tends to $s$, and as $q\to\infty$ it tends to $s/2$. For $\lambda=\frac14$ we have $s=\frac12$ and $d_2=0.396\ldots$. We have not tried to find the best condition on $\lambda$ in (c). By \cite[Theorem~1.6]{HS}, $\dimH\Pi_e\mu=s$ for every $e$. For $1<q\le2$ we have $D_q(\Pi_e\mu)=s$ for almost every $e$ \cite[Theorem~3.1]{Sh15}. So for these $q$ the exceptional directions form a null set, but this set is dense, and for $D_q^-$ it is residual. An unrefereed preprint of Shmerkin and Usuki \cite[Theorem~1.5]{SU} proves $D_q(\Pi_e\mu)=\min(D_q(\mu),1)$ for all $q>1$ and all $e$ under the open set condition and a Diophantine condition on the rotation angles. This condition excludes the relation $\gamma+(-\gamma)=0$ of our example. So for planar measures at least some relations $\sum_in_i\gamma_i\in2\pi\Z$ between the rotation angles $\gamma_i$ of the maps, with integers $n_i\ge0$ that are not all zero, must be excluded.
 %%% END BLOCK 1
 
 \bigskip
@@ -99,7 +99,7 @@ D_q^\pm(\Pi_{R_{k\gamma}e}\mu)=D_q^\pm(\Pi_e\mu)\qquad(|e|=1,\ k\in\Z,\ q>1).
 \[
 z_2=\frac b{1-\lambda e^{-i\gamma}}=-\frac{(\lambda e^{i\gamma}-1)\,b}{|1-\lambda e^{i\gamma}|^2} ,
 \]
-so $e_0$ is orthogonal to $z_2$. Let $\sigma$ be the reflection in the line $\{z:|z|=|z-z_2|\}$. This line is parallel to $e_0$, hence $\Pi_{e_0}\circ\sigma=\Pi_{e_0}$. The map $\sigma f_1\sigma$ has the contraction ratio $\lambda$ and the rotation $R_{-\gamma}$, and it fixes $\sigma(0)=z_2$. So $\sigma f_1\sigma=f_2$, and therefore $\sigma f_w\sigma=f_{\bar w}$ for every word $w$, where $\bar w$ is the word $w$ with the letters $1$ and $2$ exchanged. If $S(w)=0$, then by \eqref{eq:planarword} we have $\Pi_{e_0}\circ f_w=h_w\circ\Pi_{e_0}$ with $h_w(x)=\lambda^{|w|}x+\Pi_{e_0}(f_w(0))$, and
+so $z_2$ is a real multiple of $(\lambda R_\gamma-1)b$, and $e_0$ is orthogonal to $z_2$. The fixed point of $f_1$ is $0$. Let $\sigma$ be the reflection in the line $\{z:|z|=|z-z_2|\}$. This line is parallel to $e_0$, hence $\Pi_{e_0}\circ\sigma=\Pi_{e_0}$. The map $\sigma f_1\sigma$ has the contraction ratio $\lambda$ and the rotation $R_{-\gamma}$, and it fixes $\sigma(0)=z_2$. So $\sigma f_1\sigma=f_2$, and therefore $\sigma f_w\sigma=f_{\bar w}$ for every word $w$, where $\bar w$ is the word $w$ with the letters $1$ and $2$ exchanged. If $S(w)=0$, then by \eqref{eq:planarword} we have $\Pi_{e_0}\circ f_w=h_w\circ\Pi_{e_0}$ with $h_w(x)=\lambda^{|w|}x+\Pi_{e_0}(f_w(0))$, and
 \[
 h_{\bar w}\circ\Pi_{e_0}=\Pi_{e_0}\circ\sigma f_w\sigma=\Pi_{e_0}\circ f_w\sigma=h_w\circ\Pi_{e_0}\circ\sigma=h_w\circ\Pi_{e_0} .
 \]
@@ -144,15 +144,15 @@ As $v_1=2$ and $v'_1=1$, we have $X(v)-X(v')=1+\sum_{j\ge2}\lambda^{j-1}c_j(\gam
 \[
 G(\gamma)=\operatorname{Im}\Bigl(\lambda e^{i(k-1)\gamma}+\bigl(\lambda e^{i(k-1)\gamma}-e^{ik\gamma}\bigr)\sum_{j\ge2}\lambda^{j-1}c_j(\gamma)\Bigr).
 \]
-All frequencies in the term with index $j$ have absolute value at most $k+j-1\le jk$. Since $\lambda\le\frac1{10}$,
+All frequencies in the term with index $j$ have absolute value at most $k+j-1\le jk$, and $\sum_{j\ge2}j\lambda^{j-1}=(1-\lambda)^{-2}-1$. Since $\lambda\le\frac1{40}$, it follows that
 \[
-|G|\le\lambda+\frac{2(1+\lambda)\lambda}{1-\lambda}\le\frac{31}{90}<0.35,\qquad|G'|\le k\Bigl(\lambda+2(1+\lambda)\sum_{j\ge2}j\lambda^{j-1}\Bigr)\le\frac{499}{810}\,k<0.62\,k .
+|G|\le\lambda+\frac{2(1+\lambda)\lambda}{1-\lambda}<0.08,\qquad|G'|\le k\bigl(\lambda+2(1+\lambda)((1-\lambda)^{-2}-1)\bigr)<0.14\,k .
 \]
-Let $0<\eps\le\frac1{20}$. If $|F(\gamma)|\le\eps$, then $|\sin k\gamma|<0.4$. The set $\{\gamma:|\sin k\gamma|<0.4\}$ consists of $2k$ arcs of the circle $\R/2\pi\Z$. On each of these arcs $\cos k\gamma$ has constant sign and $|\cos k\gamma|>0.91$, so $|F'|\ge(0.91-0.62)k>k/4$ and $F$ is strictly monotone. Therefore $|F|\le\eps$ holds only on an interval of length at most $8\eps/k$ in each arc. Hence the set of all $\gamma\in[0,2\pi)$ with $|F(\gamma)|\le\eps$ has measure at most $16\eps$. For $\eps>\frac1{20}$ its measure is at most $2\pi<126\eps$.
+Let $0<\eps\le\frac1{50}$. If $|F(\gamma)|\le\eps$, then $|\sin k\gamma|<0.1$. The set $\{\gamma:|\sin k\gamma|<0.1\}$ consists of $2k$ arcs of the circle $\R/2\pi\Z$. On each of these arcs $\cos k\gamma$ has constant sign and $|\cos k\gamma|>0.99$, so $|F'|\ge(0.99-0.14)k>k/2$ and $F$ is strictly monotone. Therefore $|F|\le\eps$ holds only on an interval of length at most $4\eps/k$ in each arc. Hence the set of all $\gamma\in[0,2\pi)$ with $|F(\gamma)|\le\eps$ has measure at most $8\eps$. For $\eps>\frac1{50}$ its measure is at most $2\pi<315\eps$.
 
 The number $N$ does not depend on $\gamma$. If $N=n$ and $|Y(\omega)-Y(\omega')|\le r$, then $|F(\gamma)|\le2r\lambda^{-n}$ by \eqref{eq:transversal}. By Fubini's theorem and \eqref{eq:meetlength}, for $0<r\le1$,
 \[
-\int_0^{2\pi}I_2(\Pi_{e_0}\mu,r)\,d\gamma\le\sum_{n\ge1}\mathbf P(N=n)\min(2\pi,252\,r\lambda^{-n})\le2016\sum_{n\ge1}\lambda^{d_2n}\min(1,r\lambda^{-n})\le C\,r^{d_2},
+\int_0^{2\pi}I_2(\Pi_{e_0}\mu,r)\,d\gamma\le\sum_{n\ge1}\mathbf P(N=n)\min(2\pi,630\,r\lambda^{-n})\le5040\sum_{n\ge1}\lambda^{d_2n}\min(1,r\lambda^{-n})\le C\,r^{d_2},
 \]
 where $C$ depends only on $\lambda$. For the last inequality consider the $n$ with $\lambda^n\ge r$ and those with $\lambda^n<r$; both sums are geometric, since $0<d_2<1$. So the set of all $\gamma\in[0,2\pi)$ with $I_2(\Pi_{e_0}\mu,2^{-m})>m^22^{-d_2m}$ has measure at most $C/m^2$. By the Borel--Cantelli lemma, for almost every $\gamma$ we have $I_2(\Pi_{e_0}\mu,2^{-m})\le m^22^{-d_2m}$ for all large $m$, and therefore $D_-(\Pi_{e_0}\mu)\ge d_2$.\qed
 %%% END BLOCK 3

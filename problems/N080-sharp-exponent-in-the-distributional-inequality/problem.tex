@@ -98,7 +98,7 @@ small probability in $\Omega$. The source does not conjecture a value of $\kappa
   is true).'' Theorem~5 there is \cite[Theorem~2.1]{NNS14}, and ``constant'' means the power of the logarithm; the thesis calls the power $6$ ``(probably) not
   the best possible''.
 \item \emph{An older form of the question.} For a fixed spectrum with Hadamard gaps and $f\in L^2(\mathbb T)$ without random signs, Nazarov proved in an
-  unpublished preprint \cite{N95} that $\int_{\mathbb T}|f|^2\,dm\le\exp(B\log^{10}\frac2{m(E)})\int_E|f|^2\,dm$, and wrote: ``The power 10 isn't, of course, the
+  unpublished preprint \cite{N95} that $\int_{\mathbb T}|f|^2\,dm\le\exp(B\log^{10}\frac2{m(E)})\int_E|f|^2\,dm$ with $B$ depending on the spectrum, and wrote: ``The power 10 isn't, of course, the
   best possible one, but it cannot be replaced by any number less than~2 even for arcs~$E$.'' The results below do not cover this case.
 \item \emph{Later work still uses exponent $6$:} Nazarov--Nishry--Sodin \cite[Lemma~1]{NNS16} ($(Cp)^{6p}$ and the tail
   $C\exp(-c\lambda^{1/6})$); Do--Nguyen--Vu \cite{DNV18}; Li--Wang--Yao--Ye \cite{LWYY24} (error terms with $\log^6$); Kawada \cite[Theorem~3.4]{Ka26};
@@ -156,7 +156,7 @@ $z=\sum a_k$ and the Cauchy--Schwarz inequality give
 \end{equation}
 
 \emph{Step 3 ($2n+1$ frequencies).} Suppose that Step~2 applies to all $t\in(0,\tau)$, and let $\varepsilon^2>e^{3n}I(E)$. Let $q_t(\zeta)=\sum_{k\in J}a_k\zeta^k$ be the polynomial, of degree at most
-$n$, that belongs to $t$; because of the strict inequality we may take its coefficients piecewise constant in $t$. Let $f=\sum_m\alpha_m\xi_me(m\theta)$,
+$n$, that belongs to $t$; since $t\mapsto f_t$ is continuous and $\|\sum a_kf_{kt}\|<\varepsilon$ is a strict inequality, we may take its coefficients piecewise constant in $t$. Let $f=\sum_m\alpha_m\xi_me(m\theta)$,
 $w(m)=|\alpha_m|^2$ and $\vartheta(m)=\min(1,\tau|m|)$. By \eqref{eq:relation}, $\sum_mw(m)|q_t(e(tm))|^2<\varepsilon^2$ for $0<t<\tau$. \emph{We claim that there is a set $\Lambda$ of $2n+1$ integers with}
 \begin{equation}\label{eq:spectrum}
 \sum_{m\in\Z}w(m)\prod_{\lambda\in\Lambda}\vartheta(m-\lambda)^2\le C^n\varepsilon^2 .
@@ -169,7 +169,7 @@ $|e(tz)-e(tz')|=2|\sin\pi t(z-z')|$ and $\vartheta\le1$, we get $1\le C^n\sum_{z
 \begin{equation}\label{eq:average}
 1\le C^n\sum_{z\in Z}\frac{\rho(z)^2}{\Theta_z^2}\,,\qquad\sum_mw(m)\rho(m)^2\le\varepsilon^2 .
 \end{equation}
-For finite $Y\subset\Z$ let $G(Y)=\prod_{y\in Y}w(y)\prod_{\{y,y'\}\subset Y}\vartheta(y-y')^2$, so that $G(Z)=w(z)\Theta_z^2\,G(Z\setminus\{z\})$ for $z\in Z$, and let $D_r=\sum_{|Y|=r}G(Y)$. We multiply the
+For finite $Y\subset\Z$ let $G(Y)=\prod_{y\in Y}w(y)\prod_{\{y,y'\}\subset Y}\vartheta(y-y')^2$, so that $G(Z)=w(z)\Theta_z^2\,G(Z\setminus\{z\})$ for $z\in Z$, and let $D_r=\sum_{|Y|=r}G(Y)$; this is finite because $\sum_mw(m)=\|f\|^2$. We multiply the
 first part of \eqref{eq:average} by $G(Z)$ and sum over all $Z$ with $N$ elements; this gives $D_N\le C^n\varepsilon^2D_{N-1}$. On the other hand, $ND_N=\sum_{|Y|=N-1}G(Y)F(Y)$, where $F(Y)$ is the left-hand side of
 \eqref{eq:spectrum} with $\Lambda=Y$. So $F(Y)\le ND_N/D_{N-1}\le C^n\varepsilon^2$ for some $Y$ with $2n+1$ elements. (If $D_{N-1}=0$, then $w$ has at most $2n$ non-zero values, and the claim is trivial.)
 
@@ -224,21 +224,23 @@ in $\theta$ gives the local approximation. Both proofs use only the Hanson--Wrig
 \smallskip\noindent\textbf{Credits.} The scheme (small shifts, functions whose small shifts are almost linearly dependent, local approximation by exponential polynomials, intervals in which the set is dense or sparse, iteration) is that of
 Nazarov \cite[Chapter~III]{Na93} and Nazarov--Nishry--Sodin \cite{NNS14}, where $n\asymp\log^2\frac2{\mu(E)}$, all $n+1$ shifts are used, $n$ frequencies are allowed, and the losses are $(Cn)^{4n}$ in \eqref{eq:spectrum} and $M^{2n}$ in \eqref{eq:spread}. The
 example for the lower bound is theirs. New, as far as we can tell, are: the bound $O(\log\frac2{\mu(E')})$ for $\dim W$ in Step~1 (an earlier result of this project; it is sharp up to the constant); the relation between a part of the shifts together with the count of the possible parts
-(Step~2); the approximate spectrum of $2n+1$ frequencies with the loss $C^n$ (Step~3); the factor $e^M$ in place of $M^n$ (Step~4); and the proportional count in Step~6. Every step now costs $e^{O(L)}$ and gains a constant factor in measure, which gives $L\cdot L$.
+(Step~2); the approximate spectrum of $2n+1$ frequencies with the loss $C^n$ (Step~3); the factor $e^M$ in place of $M^n$ (Step~4); and the proportional count in Step~6. A constant factor in measure is now gained at the cost $e^{O(L)}$, and $O(L)$ such factors are needed; hence the power $2$.
 
-\smallskip\noindent\textbf{Earlier results of this project} (verified). Before the Theorem we had proved \eqref{eq:main} with $\log^4\frac2{\mu(E)}$ and then with $\log^3\frac2{\mu(E)}\max\{1,\log\log\frac2{\mu(E)}\}$ in the exponent, and with exponent $2$ for special
-classes: sets whose sections consist of long or of few arcs, product sets, threshold sets, and all sets for functions with short spectrum. These results are contained in the Theorem, except for two bounds that are better than \eqref{eq:main} if one of their two factors is small. For $f$ and
-$b$ as in (1):
+\smallskip\noindent\textbf{Earlier results of this project} (verified). Before the Theorem we had proved \eqref{eq:main} with $\log^4\frac2{\mu(E)}$ and then with $\log^3\frac2{\mu(E)}\max\{1,\log\log\frac2{\mu(E)}\}$ in the exponent, and with $\log^2\frac2{\mu(E)}$ for special
+classes: sets whose sections consist of long or of few arcs, product sets, threshold sets, and all sets for functions with short spectrum. All this is contained in the Theorem, except for some bounds in which one of the two factors $\log\frac2{\mu(E)}$ is replaced by a
+quantity that may be much smaller. For $f$, $b$ and $E$ as in (1) we have $\int_Q|f|^2\,d\mu\le e^\Phi\int_E|f-b|^2\,d\mu$ with
 \begin{itemize}
-\item[(a)] if $E=\Omega_1\times G$ with $p=\mathcal P(\Omega_1)>0$ and $g=m(G)>0$, then $\int_Q|f|^2\,d\mu\le\exp(C\log\frac2p\,\log\frac2g)\int_E|f-b|^2\,d\mu$;
-\item[(b)] if the sections $E_\omega$ depend on at most $s$ of the signs, then $\int_Q|f|^2\,d\mu\le\exp(C(s+1)\log\frac2{\mu(E)})\int_E|f-b|^2\,d\mu$.
+\item[(a)] $\Phi=C\log\frac2p\,\log\frac2g$, if $E=\Omega_1\times G$ with $p=\mathcal P(\Omega_1)$ and $g=m(G)$;
+\item[(b)] $\Phi=C(s+1)\log\frac2{\mu(E)}$, if the sections $E_\omega$ depend only on $s$ fixed signs $\xi_j$, $j\in J$; for $b=0$ it is enough that, for almost every $\theta$, the set $\{\omega:(\omega,\theta)\in E\}$ depends on at most $s$ signs, which may vary with $\theta$;
+\item[(c)] $\Phi=CN\log\frac2{\mu(E)}$, if $f$ has at most $N$ non-zero coefficients.
 \end{itemize}
-The proof of (a) uses a Tur\'an-type lemma for the distance from an exponential curve to a subspace: if $x(\theta)=(\alpha_ie(\lambda_i\theta))_i\in\ell^2$ and $V$ is a subspace of dimension $d$, then
+The proof of (a) uses a Tur\'an-type lemma for the distance from an exponential curve to a subspace: if $x(\theta)=(\beta_ie(\lambda_i\theta))_i\in\ell^2$ and $V$ is a subspace of dimension $d$, then
 $\int_G\operatorname{dist}(x,V)^2\,dm\ge(m(G)/A)^{2d+1}\int_{\mathbb T}\operatorname{dist}(x,V)^2\,dm$ for every measurable $G\subset\mathbb T$; the exponent does not depend on the number of frequencies.
 
 \smallskip\noindent\textbf{What remains open.} The Problem itself is settled. Not settled are: (i) the variant in which an event of small probability is discarded (last sentence of the quotation; a sample question is \cite[Problem~17]{Ni13}) --- the sets $E_N$ of the example live
 on events of probability $2^{-2N-1}$ and say nothing about it; (ii) the bilinear bound (a) for twisted product sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable $\phi\colon\Omega\to\mathbb T$, for which
-\eqref{eq:main} gives $\exp(C\log^2\frac2{pg})$. The value of the constant $C$ in \eqref{eq:main} is not part of the Problem, and we have not studied it.
+\eqref{eq:main} gives $\Phi=C\log^2\frac2{pg}$. (If the spectrum of $f$ lies in $N$ consecutive integers, we have the bilinear bound with $\log\frac2p+\log(N+1)$ in place of $\log\frac2p$.) The value of the constant $C$ in \eqref{eq:main} is not part of the Problem, and we have not
+studied it.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 

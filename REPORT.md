@@ -235,6 +235,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/separated-bumps/`
 - `targets/skeleton-topology-2/`
 - `targets/sqg-gradient-growth-2/`
+- `targets/tiling-square-classes/`
 - `targets/two-weight-t1-corollaries/`
 - `targets/u-large-bessel/` — N139: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
 - `targets/weak-type-multipliers/`

@@ -6,3 +6,5 @@ k=7: n = floor(k ln k) = 13, verified for d = n+1 = 14 with 5 points
 k=8: n = floor(k ln k) = 16, verified for d = n+1 = 17 with 4 points
 k=500: n = floor(k ln k) = 3107, verified for d = n+1 = 3108 with 5 points
 k=1000: n = floor(k ln k) = 6907, verified for d = n+1 = 6908 with 5 points
+k=1500: n = floor(k ln k) = 10969, verified for d = n+1 = 10970 with 5 points
+k=2000: n = floor(k ln k) = 15201, verified for d = n+1 = 15202 with 5 points

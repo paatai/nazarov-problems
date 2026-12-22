@@ -115,3 +115,22 @@ $u_t=(b\partial_x)^2u+qu$. $u(t,0)=W(t_*-t,0)\ne0$ for $t<t_*$. $\square$
 *Numerical check* (`code_A/check_scalar_equation.py`, $\theta=\frac34$, $\kappa=0.3$, 60 digits): relative residual of the equation at ten points, among them points of $\mathsf S$ and $\pi-\mathsf S$ with $|qu|$ up to $1.1\,|(b\partial_x)^2u|$: at most $10^{-31}$; $\max_x|q|=1.3\cdot10^{-4},\ 1.4\cdot10^{-16},\ 2.2\cdot10^{-31}$ at $\tau=0.07,0.05,0.04$.
 
 *Remark.* This settles item 4 of the list V.2 of `constructor_A2.md` (a single scalar equation with complex coefficients): backward uniqueness can fail there too.
+
+## VIII.1 Addition (21 December 2026, 22:55 PT; not audited): $u$ has no zeros at all for $t<t_*$
+
+> **Theorem 14.** In Theorem 13 one has $u(t,x)\ne0$ for all $x\in\mathbb T$ and $0\le t<t_*$, for every class $C\{M\}$ as in Theorem 12. So $q=\frac{u_t-(b\partial_x)^2u}u$ on the whole circle.
+
+(For the elementary example with $\theta=\frac12$ this is the optional remark of `audit_explicit_example.md`; the function $u$ there is the same as here, because $\mathsf y(-x)=-\overline{\mathsf y(x)}$.)
+
+*Step 1: (VII.2) without the additive constant.* With the notation of VII.1, (VII.4) reads $W(\tau,y)=\frac{r_0}{2\pi\mathrm i\sqrt{\mathsf N_0}}e^{r_0\tau_0-\Omega(r_0)+\mathsf N_0\mathsf V(\xi,z)}\mathsf J(\xi,z)$ with $1\le|\mathsf J|\le4$ for $|\xi|+|z|\le\varpi_0$ and $\mathsf N_0\ge\mathsf N_*$ (absolute constants). For fixed $\xi$, $\mathsf J$ is holomorphic in $z$, since
+$W$ is entire in $y$ and $\mathsf V$ is holomorphic. So $\log|\mathsf J(\xi,\cdot)|$ is harmonic with values in $[0,\log4]$, its gradient is at most an absolute constant $C$ for $|\xi|,|z|\le\frac{\varpi_0}4$, and $\bigl|\log|\mathsf J(\xi,z)|-\log|\mathsf J(\xi,z')|\bigr|\le C|z-z'|=\frac C{\mathsf N_0}\sqrt{r_0}|y-y'|$. Hence for $0<\eta\le\frac{\varpi_0}4$,
+$|\tau-\tau_0|\le\eta\mathsf N_0/r_0$, $|y|,|y'|\le\mathcal R$ and $r_0\ge r_*(n,\eta,\mathcal R)$
+$$\Bigl|\log\frac{|W(\tau,y)|}{|W(\tau,y')|}+\sqrt{r_0}\operatorname{Im}(y-y')\Bigr|\le5\eta\sqrt{r_0}\,|y-y'| .$$
+*Step 2.* For $\frac\pi2\le|x|\le\frac{5\pi}6$, $s=|x|-\frac\pi2$, $x^\flat\equiv\pi-x$: $\operatorname{Im}(\mathsf y(x)-\mathsf y(x^\flat))=2\kappa\sin s\ge\frac{4\kappa}\pi s$ and $|\mathsf y(x)-\mathsf y(x^\flat)|\le4s$. With $\eta\le\frac\kappa{80}$ this gives $|W(\tau,\mathsf y(x))|\le e^{-\kappa\sqrt{r_0}\,s}|W(\tau,\mathsf y(x^\flat))|$.
+*Step 3.* $u=\zeta(x)W(\tau,\mathsf y(x))+\zeta(x^\flat)W(\tau,\mathsf y(x^\flat))$ and $u(t,\pi-x)=u(t,x)$, so let $|x|\ge\frac\pi2$; then $\zeta(x^\flat)=1$. If $|x|=\frac\pi2$, then $x^\flat=x$ and $u=2W\ne0$. If $\frac\pi2<|x|<\frac{5\pi}6$, the first term is smaller than the second in modulus. If $|x|\ge\frac{5\pi}6$, the first term is $0$. $\square$
+
+*Numerical check* (`code_A/check_nonvanishing.py`, $dn=du/\log^2u$ discretized, contour through the critical point, $r_0=10^8,10^{10}$, $\kappa=0.9,0.3$): the left side of the estimate in Step 1 divided by $\sqrt{r_0}|y-y'|(|\xi|+\max|z|)$ is at most $0.28$; $\log\bigl|\frac{W(\mathsf y(x))}{W(\mathsf y(x^\flat))}\bigr|/(\sqrt{r_0}s)\le-1.47$ and $-0.47$, also for $s=10^{-4}$;
+$|u|$ is at least $0.70$ times the larger of the two terms on the whole circle.
+
+The statements that are not covered by `blind_statements_A.md` and `blind_statements_A2.md` are in `blind_statements_A3.md`.
+
