@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/centroid-circumcentre-3/constructor_A.md` (N121; Theorems 1, 2, 3, Proposition 4)
 
-File audited: md5 7314ff625bcba3144b23208711109015. Tuesday 22 December 2026, start 10:10 PT, first version 10:16 PT, **FINAL 10:31 PT**. No `blind_*` file of the target was opened (I saw their names in folder listings). Programs: `code_audit_A/`.
+File audited: md5 7314ff625bcba3144b23208711109015. Tuesday 22 December 2026, start 10:10 PT, first version 10:16 PT, **FINAL 10:32 PT**. No `blind_*` file of the target was opened (I saw their names in folder listings). Programs: `code_audit_A/`.
 
 ## 1. Verdicts
 
@@ -59,7 +59,7 @@ Part 4 also settles the directional width for (boundary centroid, circumcentre) 
 
 ## 5. Literature and novelty
 
-Checked in the sources: arXiv:2401.03593, Proposition 2 (|K| ≤ r|∂K|); Durocher–Kirkpatrick 2006 (abstract: 1.1153 and 4/π, as quoted); arXiv:2305.15646 and 2611.11635 (centroid and boundary centroid only). Searches on arXiv, Crossref and the web (10:20–10:29 PT) for the pairs of this file: nothing. For d = 2 the best constant for (centroid, circumcentre) and the diameter is known: H. G. Eggleston, Compositio Math. 21 (1969), 125–136 (0.2140… = c_2/2); it is on the sheet, and Proposition 4 does not contradict it.
+Checked in the sources: arXiv:2401.03593, Proposition 2 (|K| ≤ r|∂K|); Durocher–Kirkpatrick 2006 (abstract: 1.1153 and 4/π, as quoted); arXiv:2305.15646 and 2611.11635 (centroid and boundary centroid only). Searches on arXiv, Crossref and the web (10:20–10:29 PT) for the pairs of this file: nothing. For d = 2 the best constant for (centroid, circumcentre) and the diameter is known: H. G. Eggleston, Compositio Math. 21 (1969), 125–136 (about 0.214; c_2/2 = 0.21394 by my computation); it is on the sheet, and Proposition 4 does not contradict it.
 *Verdict:* Theorems 1–3 and Proposition 4 (ii), (iii): new as far as I can tell; (i) is immediate from Jung's theorem. Theorem 1 and Theorem 3 (b), (c) were found twice in this project, with different proofs.
 
 ## 6. Optional remarks (no fix required)
@@ -70,4 +70,4 @@ Checked in the sources: arXiv:2401.03593, Proposition 2 (|K| ≤ r|∂K|); Duroc
 
 ## 7. Accepted wording for the sheet
 
-The LaTeX text of Section 10 is correct as it stands, including the short proof of the first theorem. For the diameter I accept: "Let Δ_d = sup|g−o|/diam K. Then Δ_d < 1/√2, Δ_d → 1/√2, and Δ_d > c_d/2 for every d ≥ 5; the value of Δ_d is open for every d ≥ 3 (for d = 2 it is c_2/2, Eggleston)." Still open for these pairs after this file and parts 3–5: the Steiner point against the incentre relative to the diameter and the circumradius, d ≥ 3; the Steiner point against the circumcentre relative to the mean width, and to the diameter and the circumradius for d ≥ 3; the boundary centroid against the circumcentre, except for the directional width.
+The LaTeX text of Section 10 is correct as it stands, including the short proof of the first theorem. For the diameter I accept: "Let Δ_d = sup|g−o|/diam K. Then Δ_d < 1/√2, Δ_d → 1/√2, and Δ_d > c_d/2 for every d ≥ 5; the value of Δ_d is open for every d ≥ 3 (for d = 2 it is known: Eggleston, about 0.214)." Still open for these pairs after this file and parts 3–5: the Steiner point against the incentre relative to the diameter and the circumradius, d ≥ 3; the Steiner point against the circumcentre relative to the mean width, and to the diameter and the circumradius for d ≥ 3; the boundary centroid against the circumcentre, except for the directional width.

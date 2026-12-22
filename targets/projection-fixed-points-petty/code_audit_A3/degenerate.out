@@ -1,0 +1,6 @@
+delta 1.00: kappa(C_delta) 0.2917 | inf for C_delta + hexagon 1.6684 | inf for C_delta + C_delta 1.6684
+delta 0.30: kappa(C_delta) 0.1479 | inf for C_delta + hexagon 1.4827 | inf for C_delta + C_delta 1.3176
+delta 0.10: kappa(C_delta) 0.0614 | inf for C_delta + hexagon 1.3710 | inf for C_delta + C_delta 1.1266
+delta 0.03: kappa(C_delta) 0.0202 | inf for C_delta + hexagon 1.3177 | inf for C_delta + C_delta 1.0407
+delta 0.01: kappa(C_delta) 0.0069 | inf for C_delta + hexagon 1.3006 | inf for C_delta + C_delta 1.0139
+kappa(hexagon) 0.2917

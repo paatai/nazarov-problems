@@ -1,0 +1,5 @@
+dev <= 3.000:  3 runs, smallest 1-minTheta/maxTheta = 0.7190 (dev=0.5987, max Theta=5.58e+03, n=12); other runs: [np.float64(0.777), np.float64(0.79)]
+dev <= 0.300:  3 runs, smallest 1-minTheta/maxTheta = 0.7198 (dev=0.0390, max Theta=7.87e-02, n=9); other runs: [np.float64(0.817), np.float64(0.921)]
+dev <= 0.100:  3 runs, smallest 1-minTheta/maxTheta = 0.6138 (dev=0.0997, max Theta=2.43e+01, n=12); other runs: [np.float64(0.668), np.float64(0.877)]
+dev <= 0.030:  3 runs, smallest 1-minTheta/maxTheta = 0.7322 (dev=0.0168, max Theta=5.37e+00, n=12); other runs: [np.float64(0.766), np.float64(0.91)]
+dev <= 0.010:  3 runs, smallest 1-minTheta/maxTheta = 0.8427 (dev=0.0060, max Theta=5.12e-02, n=9); other runs: [np.float64(0.983), np.float64(0.992)]

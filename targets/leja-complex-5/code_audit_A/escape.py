@@ -25,5 +25,6 @@ def run(name, P, m, tau, rule, G=12000, seed=2):
             for K in (2, 4, 8, 16, 32, 64):
                 w = [esc(X[m-q:], y, K*l, dl) for y in Y if np.abs(X-y).min() > 1e-7 for l in [ell(P, y, q, h)] if K*l <= diam]; r.append("%d: %.3f" % (K, max(w)) if w else "")
             print("%-9s m=%d tau %.1f %-4s h=%d q=%3d | K: max escape probability  %s" % (name, m, tau, rule, h, q, "  ".join(x for x in r if x)), flush=True)
-for name, P in (("square", square(12000)), ("rhombus", star(2, .97, 12000)), ("letter T", tee(.6, 12000))):
+if __name__ == "__main__":
+  for name, P in (("square", square(12000)), ("rhombus", star(2, .97, 12000)), ("letter T", tee(.6, 12000))):
     for m, tau, rule in ((800, 1.0, 'max'), (400, .1, 'left')): run(name, P, m, tau, rule)

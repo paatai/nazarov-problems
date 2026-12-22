@@ -18,10 +18,10 @@ def run(eps,law,mass):
     xi=np.array([x0[k] if ty[k]!=3 or A(abs(P[k,2]))<=B(abs(P[k,2])) else x1[k] for k in range(len(P))])
     D=np.einsum('ia,jb,kc,abc->ijk',P,P,P,E3); Dd=np.einsum('ia,jb,kc,abc->ijk',xi,P,P,E3)+np.einsum('ia,jb,kc,abc->ijk',P,xi,P,E3)+np.einsum('ia,jb,kc,abc->ijk',P,P,xi,E3)
     pr=lambda A,B: np.stack([np.einsum('jkl,iab->ijklab',A,B),-np.einsum('ikl,jab->ijklab',A,B),np.einsum('ijl,kab->ijklab',A,B),-np.einsum('ijk,lab->ijklab',A,B)])
-    q=pr(D,D); q[np.abs(q)<1e-15]=0; qd=pr(Dd,D)+pr(D,Dd); m=m4(q); mp=np.where(m>0,np.where(np.abs(q)<=m*(1+1e-9),np.sign(q)*qd,np.inf).min(0),0); sh=lambda u,a: u.reshape([-1 if a==b else 1 for b in range(6)])
+    q=pr(D,D); q[np.abs(q)<1e-19]=0; qd=pr(Dd,D)+pr(D,Dd); m=m4(q); mp=np.where(m>0,np.where(np.abs(q)<=m*(1+1e-9),np.sign(q)*qd,np.inf).min(0),0); sh=lambda u,a: u.reshape([-1 if a==b else 1 for b in range(6)])
     wt=1.
     for a in range(6): wt=wt*sh(w,a)
     R=sum(sh(rho,a) for a in range(6)); W=(m*wt).sum(); Wd=((mp+m*R)*wt).sum(); s2=((r==1)&(ty==0))*1.; s3=((r==2)&(ty==0))*1.; C=(m*wt*(sh(s2,4)*sh(s3,5)+sh(s3,4)*sh(s2,5))).sum(); return Wd/W,(Wd-C)/W,C/W,W
-for eps in (1e-4,1e-5):
+for eps in (1e-4,3e-5):
     for law,mass in (('gauss',0),('gauss',1),('two',1),('scales',1),('coinc',1),('gauss',10)):
         X=np.array([run(eps,law,mass) for _ in range(12)]); print("eps=%.0e %-6s large mass %2d*eps: W'/W from %.3f to %.3f;  (W'-int_(2,3) m)/W >= %+.4f;  share of the regions (2,3): %.3f to %.3f"%(eps,law,mass,X[:,0].min(),X[:,0].max(),X[:,1].min(),X[:,2].min(),X[:,2].max()),flush=True)

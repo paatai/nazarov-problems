@@ -93,3 +93,11 @@ L = Re(e^{i phi}C), t = r e^{i phi}, s = -t + O(1), D_l = U cut {L < l}, l below
    kappa_3 = t(gamma(t)-gamma(N)) - t s2/(s1+t) (gamma(s2)-gamma(N)) - t s1/(s2+t) (gamma(s1)-gamma(N)).
    rho(s) is determined by the diagonal s1 = s2 = s up to R_2.  dev(s1,s2) = kappa_3 - [diagonal corrections] = O(1/N), not 0.
  Leading order: with phi_s = Phi_s/(1-e^{bs}):  l(1) = 0, l(phi_s) = const, l(phi_{s1} phi_{s2}) = theta(s1)+theta(s2) + C_oo u_1(s1,s2), l(f) = sum alpha_i f(q_i).
+
+## 11. RIGOROUS STEP found (10:50 PT): gamma entire => gamma of exponential type and NOT a polynomial (in particular gamma = 0 is impossible)
+ B_Gamma(w) = int_Gamma dz/(w-C), B^g_Gamma(w) = int_Gamma g'dz/(w-C); for polynomial gamma: B^g = -gamma(-d/dw) B near infinity, a LOCAL relation, so it persists under analytic continuation along every path.
+ Pinching: continue w to a critical value C(p). ISOLATION: one can choose the cycle Gamma = boundary of a small cell and the path such that exactly one branch z_+ at p comes from inside Gamma, all the other branches (at p and at the other critical points over C(p)) from outside. Reason: two different branches of C^{-1} cannot stay close to each other along all paths (else h(z) = z on E, h = id).
+ Then B_Gamma = regular -+ 2 pi i z_+'(w), B^g = regular -+ 2 pi i g'(z_+) z_+'(w).
+ deg gamma >= 1: the singularity of gamma(-d/dw) z_+' is too strong: contradiction.  gamma = 0: g(z_+(w)) is analytic at C(p), so S = -g'/C' is holomorphic at p, for every p; S = zbar + O(d), entire, affine: E in a line. Contradiction.
+## 12. For transcendental gamma the relation B^g = -mu_gamma * B is nonlocal (carrier = indicator diagram [0,b]); isolation has to be done for a moving SEGMENT of length b. This is the remaining gap in a clean form.
+ Moments: exact identities (Z) give sum alpha_i q_i^j = 0 for j = 0,1,2 on every loop in the directions of fast growth, so at least 4 critical points with exactly the same critical value on every minimal loop (at every cell and scale).

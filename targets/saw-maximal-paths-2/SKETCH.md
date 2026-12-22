@@ -136,3 +136,11 @@ Same scheme as part 2, but the re-linking lemma is replaced by a topological one
 - lambda^h < lambda: gadget in the deep interior of a K_0-box, the layer near Gamma stays as it is (no condition on corners). lambda > 0 by a contour of a tree of good M-blocks.
 - Conclusion as in part 2, Section 7.
 p = p_c: not covered (closed *-clusters are critical).
+
+### Structure of part 3 (all p > p_c, plane), state of the design
+- Curves ("nooses") that meet the lattice drawing only in sites; T = number of open sites on the curve. Property (NV) of a disc D with boundary curve J: every chord of D with at most 5 open sites has a side whose arc of J has
+  at most as many open sites as the chord. Obtained by cutting off (inside version) or filling in (outside version) as long as (NV) fails; T decreases, so the process stops. The shape theorem for T (first passage metric with
+  passage time 1 for open and 0 for closed sites, positive time constant for p > p_c) shows that nothing macroscopic is cut off, so J stays near the boundary of the box.
+- Linking lemma: in a disc with (NV) all ports can be linked by disjoint open paths near J so that the outside pieces form one path. Outermost paths; a common site would give a chord with fewer open sites than ports.
+- z = longest trace in the box, joined to one cycle by the linking lemma for the outside of a slightly smaller curve J'. Two disjoint open paths join it to the links of s.
+- Then: a path with |s cap Q| < m(Q) - eps K^2 can be improved in Q (the end pays). Remaining steps as in part 2 (lambda^h < lambda, counting).

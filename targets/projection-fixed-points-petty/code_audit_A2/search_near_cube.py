@@ -6,6 +6,14 @@ import numpy as np, itertools, sys, time
 rng=np.random.default_rng(int(sys.argv[1]) if len(sys.argv)>1 else 0)
 def grid(k): i=np.arange(k)+.5; z=1-i/k; ph=np.pi*(1+5**.5)*i; s=np.sqrt(1-z*z); return np.c_[s*np.cos(ph),s*np.sin(ph),z]
 X0=np.vstack([grid(90),[v for v in itertools.product([-1,0,1],repeat=3) if v>(0,0,0)]]).astype(float); X0/=np.linalg.norm(X0,axis=1)[:,None]
+def fine():                                     # directions near the coordinate planes and near the axes, on the scales 10^-1, ..., 10^-5: generic grids do not see them
+    R=[]; g=np.random.default_rng(99)
+    for i in range(3):
+        for s in range(1,6):
+            for _ in range(8): t=g.uniform(0,2*np.pi); x=np.insert([np.cos(t),np.sin(t)],i,10.**-s*g.uniform(.3,3)*g.choice([-1,1])); R.append(x)
+            for u in range(s,6): R.append(np.insert(np.array([10.**-s,10.**-u])*g.uniform(.3,3,2)*g.choice([-1,1],2),i,1)); R.append(np.insert(np.array([10.**-u,10.**-s])*g.uniform(.3,3,2)*g.choice([-1,1],2),i,1))
+    R=np.array(R); return R/np.linalg.norm(R,axis=1)[:,None]
+if len(sys.argv)>3: X0=np.vstack([X0,fine()])
 def theta(V,X=X0):
     n=len(V); C=np.array(list(itertools.combinations(range(n),4))); a,b,c,d=(V[C[:,k]] for k in range(4)); det=lambda p,q,r: np.einsum('ij,ij->i',p,np.cross(q,r)); P=X@V.T
     q=np.stack([det(b,c,d)*P[:,C[:,0]],-det(a,c,d)*P[:,C[:,1]],det(a,b,d)*P[:,C[:,2]],-det(a,b,c)*P[:,C[:,3]]]); pos=(q>0).sum(0); m=np.where((pos==2)&((q<0).sum(0)==2),np.abs(q).min(0),0)
@@ -25,7 +33,7 @@ def es(reg,lim,T):
     return best
 if __name__=='__main__':
     tot=float(sys.argv[2]) if len(sys.argv)>2 else 60
-    for lim in (3.,.3,.1,.03,.01,.003):
+    for lim in ((3.,.3,.1,.03,.01,.003) if len(sys.argv)<4 else (3.,.3,.1,.03,.01)):
         res=[]; t0=time.time()
         while time.time()-t0<tot:
             n=int(rng.choice([9,12,14])); reg=np.sort(np.r_[0,1,2,rng.integers(0,3,n-3)]); b,p=es(reg,lim,tot/3); res.append((f(p,reg,lim,True),n))

@@ -1,0 +1,63 @@
+OK   81*(4pi/3)^2 = 144 pi^2
+OK   (3|K|/C)^3 * 3|K^o| with |K||K^o|=(4pi/3)^2 is 144 pi^2 |K|^2/C^3
+OK   Theorem B <=> V^3 a3^4 >= q3^2 a4^3
+OK   g is a density on [-H,H]
+OK   (b) second moment H^2/10
+OK   (d) g has mass 1
+OK   (d) second moment 9/(40 f0^2)
+OK   (c) uniform density: 1/(12 f0^2)
+OK   chi'' = (3/4) X^(-1/2)(5X-1)
+OK   lower factor of 1+t is b*theta
+OK   upper factor of 1+t is sqrt(2)*theta
+OK   max of (1-b theta)(sqrt2 theta-1)
+OK   omega'^2 = r/(r+x)
+OK   omega(x)-omega(1)=(x-1)S(x)
+OK   Lemma 3 identity (divided by sqrt r)
+OK   x^5-1=(x-1)P
+OK   dd/dS = 12 S + (7/6) P
+OK   E(1+t)^4, E(1+t)^3 expansions
+OK   a-(4/3)b = 2t^2+(8/3)t^3+t^4
+OK   derivative of (6+4t+t^2)/(3+t) is (t^2+6t+6)/(3+t)^2
+OK   x^3-(3/2)x^2+1/2=(x-1)^2(x+1/2)
+OK   P_2(0)=-1/2, P_4(0)=3/8, |P_{k+2}(0)|=(k+1)/(k+2)|P_k(0)|
+OK   k=2: 2 and 2; k=4: 9 and 9/8
+--- numerical constants, outward rounding
+OK   lambda: [1.45699875,1.45699875] <= 1.4571
+OK   r: [0.93498623,0.93498623] <= 0.9351
+OK   rho max: [1.70704349,1.70704349] <= 1.7072
+OK   rho max against the end of the table: [1.70704349,1.70704349] <= 1.71
+OK   rho min: [0.77459667,0.77459667] >= 0.77
+OK   c0+c1x equals sqrt at 2: c0+2c1-sqrt2+1e-12: [0.00000000,0.00000000] >= 0
+OK   c1/c0: [0.91287093,0.91287093] <= 1.0
+OK   E rho: [0.95734435,0.95734435] >= 0.9573
+OK   e: [0.08531129,0.08531129] <= 0.0854
+OK   t min: [-0.39141938,-0.39141938] >= -0.3915
+OK   Et^2: [0.06293707,0.06293707] <= 0.063
+OK   coefficient in -E W: [0.45226614,0.45226614] <= 0.453
+OK   20*0.453^2*0.0854: [0.35049697,0.35049697] <= 0.36
+OK   a: [0.49319091,0.49319091] <= 0.5
+OK   last bracket in Lemma 4: [0.11791596,0.11791596] >= 0.0
+OK   (6+4t+t^2)/(3+t) at t=-0.4: [1.75384615,1.75384615] >= 1.75
+OK   2+(8/3)t+t^2 at sqrt2-1: [3.27614237,3.27614237] <= 3.28
+OK   4.96*0.0854: [0.42358400,0.42358400] <= 0.4237
+OK   log 1.6: [0.47000363,0.47000363] >= 0.47
+OK   log(1.6)/0.6: [0.78333938,0.78333938] >= 0.78
+
+F >= 0.29 : certified; boxes, smallest lower bound, largest upper bound of k: (35, 0.3076313033964379, 4.954375332271817)
+F >= 0.6 : certified; boxes, smallest lower bound, largest upper bound of k: (80, 0.6003328204548514, 4.954375332271817)
+F >= 0.8 : certified; boxes, smallest lower bound, largest upper bound of k: (387, 0.8001538585165878, 4.943521174540539)
+F >= 0.83 : certified; boxes, smallest lower bound, largest upper bound of k: (1017, 0.8300013627905328, 4.943521174540539)
+[0.77,0.90] s>=0.670254 m<=0.538131 q<=1.371506 0.78d>=3.56509 k<=3.27326 diff>=0.29183 row of the text OK
+[0.90,1.00] s>=0.660675 m<=0.490046 q<=1.317483 0.78d>=3.90609 k<=3.46770 diff>=0.43838 row of the text OK
+[1.00,1.10] s>=0.651621 m<=0.443288 q<=1.266667 0.78d>=4.19729 k<=3.67637 diff>=0.52092 row of the text OK
+[1.10,1.20] s>=0.643041 m<=0.388662 q<=1.182483 0.78d>=4.52027 k<=3.86741 diff>=0.65286 row of the text OK
+[1.20,1.30] s>=0.634890 m<=0.324823 q<=1.059733 0.78d>=4.85516 k<=4.04290 diff>=0.81226 row of the text OK
+[1.30,1.40] s>=0.627130 m<=0.250334 q<=0.892817 0.78d>=5.17023 k<=4.20943 diff>=0.96080 row of the text OK
+[1.40,1.45] s>=0.623386 m<=0.167320 q<=0.625733 0.78d>=5.47581 k<=4.20912 diff>=1.26669 row of the text OK
+[1.45,1.50] s>=0.624481 m<=0.123580 q<=0.496395 0.78d>=5.63607 k<=4.30454 diff>=1.33152 row of the text OK
+[1.50,1.55] s>=0.627350 m<=0.077871 q<=0.352083 0.78d>=5.79264 k<=4.41042 diff>=1.38223 row of the text OK
+[1.55,1.60] s>=0.630082 m<=0.028652 q<=0.191936 0.78d>=5.90348 k<=4.53127 diff>=1.37221 row of the text OK
+[1.60,1.65] s>=0.632686 m<=0.087174 q<=0.279439 0.78d>=5.88076 k<=4.70047 diff>=1.18029 row of the text OK
+[1.65,1.68] s>=0.636492 m<=0.122257 q<=0.384996 0.78d>=5.87589 k<=4.81939 diff>=1.05650 row of the text OK
+[1.68,1.71] s>=0.637913 m<=0.161448 q<=0.517445 0.78d>=5.78272 k<=4.95685 diff>=0.82587 row of the text OK
+all 13 rows of the text confirmed: True ; intervals cover [0.77,1.71] without gaps: True

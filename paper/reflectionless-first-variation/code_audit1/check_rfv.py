@@ -24,27 +24,33 @@ print("   pairs of (1.6) with n != 4:", [p for p in new if p[0] != 4],
       "without gap:", [p[1] for p in new if p[0] == 4] == list(range(16, D+1)))
 
 # ---------------------------------------------------------------- 2. formula (8.3) against direct quadrature of the kernel (1.8)
-def kern(t, u, s, al, be):
+GX, GW = np.polynomial.legendre.leggauss(16)
+
+def panels(br):
+    br = np.asarray(br); h = np.diff(br)/2; m = (br[1:]+br[:-1])/2
+    return (m[:, None]+h[:, None]*GX).ravel(), (h[:, None]*GW).ravel()
+
+def kern(t, th, s, al, be):
     y, z = math.exp(t/2), math.exp(-t/2)
-    r = math.sqrt(max((y-z)**2+2*(1-u), 1e-300))
-    Kyz = u                                   # K(y).K(z) = y.z/(|y||z|)^{s+1}, |y||z| = 1
+    u = np.cos(th)                             # K(y).K(z) = y.z/(|y||z|)^{s+1}, |y||z| = 1
+    r = np.sqrt((2*math.sinh(t/2))**2+4*np.sin(th/2)**2)
     dif = (y*y-u)/(y*r)**(s+1)-(u-z*z)/(z*r)**(s+1)
     Phi = lambda a: -a**(1-s)/(s-1)
-    return al*dif+(al+be)*Kyz+be*((Phi(r)-Phi(z))/y**(s+1)+(Phi(r)-Phi(y))/z**(s+1))
+    return al*dif+(al+be)*u+be*((Phi(r)-Phi(z))/y**(s+1)+(Phi(r)-Phi(y))/z**(s+1))
 
 def kl(t, l, s, d, al, be):
     lam = (d-2)/2
     area = 2*math.pi**((d-1)/2)/gamma((d-1)/2)
-    f = lambda th: kern(t, math.cos(th), s, al, be)*eval_gegenbauer(l, lam, math.cos(th))/eval_gegenbauer(l, lam, 1.0)*math.sin(th)**(d-2)
-    pts = sorted({min(abs(t), 3.0), min(5*abs(t), 3.0), min(25*abs(t), 3.0)})
-    return area*quad(f, 0, math.pi, points=pts, limit=400, epsabs=1e-11, epsrel=1e-10)[0]
+    br = [0.0]; q = t/4
+    while q < 1.5: br.append(q); q *= 2
+    th, w = panels(br+[2.0, 2.6, math.pi])
+    f = kern(t, th, s, al, be)*eval_gegenbauer(l, lam, np.cos(th))/eval_gegenbauer(l, lam, 1.0)*np.sin(th)**(d-2)
+    return area*float(np.dot(w, f))
 
 def b_direct(tau, l, s, d, al, be):
-    f = lambda t: kl(t, l, s, d, al, be)*math.cos(tau*t)
-    v = 0.0
-    for a, b in [(1e-7, 1e-3), (1e-3, 0.05), (0.05, 1), (1, 6), (6, 40)]:
-        v += quad(f, a, b, limit=200, epsabs=1e-9, epsrel=1e-8)[0]
-    return v/math.pi
+    br = [1e-7*3**k for k in range(14)]+[0.8, 1.3, 2, 3, 4, 6, 8, 11, 14, 18]
+    t, w = panels(br)
+    return float(sum(wi*kl(ti, l, s, d, al, be)*math.cos(tau*ti) for ti, wi in zip(t, w)))/math.pi
 
 mp.dps = 30
 def b_formula(tau, l, s, d, al, be):

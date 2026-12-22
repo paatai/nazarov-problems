@@ -1,0 +1,10 @@
+(b) balls of R^3 with polygonal meridian, equal facets of half size s
+   s=0.0982: D(K)/s^2 = 0.4996, log(C2/C1)/s^2 = 1.2614, D(IK)/D(K) = 0.0634
+   s=0.0491: D(K)/s^2 = 0.4999, log(C2/C1)/s^2 = 1.2566, D(IK)/D(K) = 0.0303
+   s=0.0245: D(K)/s^2 = 0.5000, log(C2/C1)/s^2 = 1.2224, D(IK)/D(K) = 0.0148
+   s=0.0123: D(K)/s^2 = 0.5000, log(C2/C1)/s^2 = 1.1957, D(IK)/D(K) = 0.0073
+    smooth bodies log h = t P_4 (R^3)
+   t=0.04: D(K)/t^2 = 2.2613, log(C2/C1)/t: (i) 2.5374, (ii) 34.4492
+   t=0.02: D(K)/t^2 = 2.2965, log(C2/C1)/t: (i) 2.5175, (ii) 31.6814
+   t=0.01: D(K)/t^2 = 2.3147, log(C2/C1)/t: (i) 2.5072, (ii) 30.7180
+   t=0.005: D(K)/t^2 = 2.3240, log(C2/C1)/t: (i) 2.5019, (ii) 30.3144

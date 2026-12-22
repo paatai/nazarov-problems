@@ -1,0 +1,8 @@
+Lemma 4: errors of a, b at eps = 1e-20
+  v=0.2 z=3.0: 1.85e-18 2.96e-17
+  v=0.5 z=1.7: 2.84e-19 1.44e-18
+  v=0.7 z=0.4: 8.73e-21 1.22e-20
+  v=0.9 z=0.8: 1.1e-19 5.18e-19
+ODE of Section 4 for z_C^2 (should be 0): 0
+T^2 - k*b^2*(1+b^2)/(1-b^2)^2 (should be 0): [0, 0]
+v^2*T^2 - z_0^2 for k=1, b^2=1-v^2 (should be 0): 0

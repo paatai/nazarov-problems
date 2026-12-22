@@ -1,4 +1,6 @@
-"""Numerical check of the construction in blind_reconstruction_A.md (Claim 1, d = 4).
+"""Curated by Paata Ivanisvili
+
+Numerical check of the construction in blind_reconstruction_A.md (Claim 1, d = 4).
 
 Builds the profile of a body of revolution from the invariant curve of the map F,
 solves the two scalar conditions for (C, lambda), and then computes P_K and M_K
@@ -118,6 +120,13 @@ if __name__ == "__main__":
     print("eps", eps, "R", R)
     (C, lam), res = solve()
     print("C, lambda", C, lam, "residual/eps^2", res)
+
+    def g0(l):
+        # limit function g(0, lambda) of Section 6 for the cut-offs of this file
+        D = lambda x: (3*x*x*zC(x, 0.0)*chi1(x) + l*bump(x))**2/(9*x*x*(1 - x*x)**1.5)
+        I = quad(lambda x: float(D(x))/x**3, r1, 0.98, limit=400)[0]
+        return 2*I - 2*np.sqrt(1 - r1*r1)/r1**2
+    print("limit values: C = 0, lambda_* =", brentq(g0, 0, 20))
     b = Body(C, lam)
     rr, Xp, Xm = b.x_table()
     print("max |r_+ - v|, |r_- - v|:", np.abs(b.rp - b.v).max(), np.abs(b.rm - b.v).max())

@@ -211,3 +211,18 @@ Bibliography: [NRZ13] F. Nazarov, D. Ryabogin, A. Zvavitch, *Non-uniqueness of c
 ## 12. Code
 
 `code_A/example_r4.py` (output `example_r4.out`): the numerical example of Section 7, about 7 seconds. `code_A/check_expansions.py` (output `check_expansions.out`): symbolic check of Lemma 4 and numerical check of the limits (6.3), about 5 seconds.
+
+---
+
+# Errata after the audit (22 December 2026; appended by the recorder, the text above is unchanged)
+
+The hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`) found all claims VALID. No proof changes. The audit required E1–E5.
+
+* **E1 (title and first paragraph; relation to the question).** The statement about almost all directions concerns hyperplane sections in $\mathbb R^4$ only. $\mathbb R^3$, the main case of Bonnesen's question, is not covered. The bodies are bodies of revolution, and by the mirror argument no body of revolution satisfies both conditions for all directions. So the theorem is not a step towards a counterexample.
+* **E2 (Section 8, (2), last sentence).** "So a proof of uniqueness has to use every direction" is false as it stands: by continuity a dense set of directions is as good as all. Correct is: in $\mathbb R^4$ uniqueness cannot be proved from the directions of a set $\{a_0\le|\langle u,e\rangle|\le a_1\}$ alone.
+* **E3 (Section 9, credit).** Bodies of revolution in $\mathbb R^4$ were treated before by differentiating the volume of the sections, which gives a pointwise relation between the two ends of a section, and by studying a dynamical system: J. Haddad, D. Ryabogin, *On convex bodies with constant non-central sections*, arXiv:2605.00299 (2026), for sections tangent to a ball (rotations of a circle). New here is the pair of involutions for the two conditions of this problem and the use of invariant curves of a map close to the identity.
+* **E4 (Lemma 1, last sentence).** "If $\omega\to0$ in $C^\infty$" means: with supports in a fixed compact subset of $(0,\frac\pi2)$. This holds in the proof of Theorem 1 (supports of $\chi_1$ and $\eta$).
+* **E5 (Section 8).** Apart from E2 nothing in Section 8 has been checked by a second reader. It is not used on the sheet.
+* **E6 (stronger quantifier, from the proof).** The proof works for every small $\varepsilon$. So for given $e,a_0,a_1,\mathcal W$ there is $\delta>0$ such that for **every** $c_1\in(\kappa_3-\delta,\kappa_3)$ there is a body as in Theorem 1. The sheet states it in this form.
+* **E7 (Section 7).** The value $-0.000256$ at the angle $0.01$ in `example_r4.out` is an error of quadrature, because $M_K\le P_K$. The two other programs give $0$ there.
+* **E8 (Section 11).** The text on the sheet is the one accepted by the audit, not the proposal of Section 11.

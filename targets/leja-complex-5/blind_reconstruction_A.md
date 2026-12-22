@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction, level 1, of `blind_statements_A.md` (target `leja-complex-5`, N162)
 
-Statements file: md5 5200b134581061c3194ded44f1ce4edd. Tuesday 22 December 2026, started 10:08 PT, first version 10:29 PT, final version TIMEFINAL PT.
+Statements file: md5 5200b134581061c3194ded44f1ce4edd. Tuesday 22 December 2026, started 10:08 PT, first version 10:29 PT, final version 10:32 PT.
 Opened: the statements file, the rules, the sheet N162, `paper/leja-plane/main.tex`. Nothing else in the target folder. No hints were used. The proofs were written before any search in the literature (Section 10).
 
 ## 1. Verdicts
@@ -178,6 +178,7 @@ For r₁ < r ≤ d, μ(D(a,r)) ≥ μ(D(a,r₁)) ≥ const > 0 by the two cases.
 5. *Special cases.* For the circle, a segment and smooth Jordan curves (U) and (D) hold, and stronger results are known (sheet N162). For the square the theorem goes beyond the results on the sheet (exp(C√n·log n)).
 
 **Numerical check** (`code_blind_A/check_inequalities.py`, floating point, not used in the proofs). Leja sequences (τ = 1) on the boundary of a square, n ≤ 200, δ = 10⁻⁹, harmonic measure of the discs by the capacitance matrix. In all 12 runs h_n(z_0) ≤ Σ_jp_j ≤ Σ_jG_j(x_j), where p_j is the exact cost in (3.3); the first inequality is nearly sharp (for instance 19.90 ≤ 20.42). The ℓ² bound of (d) holds, and the identity in the proof of Lemma 3 holds to 9 digits.
+For τ = 0.5, 0.1, 0.01 (`check_tau.py`, random τ-Leja sequences with nodes near the threshold, n = 150) h_n(z_0) ≤ Σ_jp_j+log(1/τ)Σ_jq_j holds in all 18 runs. The second term is needed: h_n(z_0) > Σ_jp_j in 7 of the 12 runs with τ ≤ 0.1.
 A second script (`lebesgue_square.py`) gives Λ_n for the boundary of the square, for three starting points and n ≤ 800: for example Λ_100 ≈ 28, Λ_400 ≈ 71, Λ_800 ≈ 94 (start in the midpoint of a side), and Λ_n ≤ n in all cases computed. This is far below the bound of Theorem A and suggests polynomial growth.
 
 ## 10. Literature (searched after Sections 2–9 were written, from 10:29 PT)
@@ -191,4 +192,4 @@ So Theorem A and Corollary B are new as far as this short search can tell. No re
 
 ## 11. Files
 
-`code_blind_A/check_inequalities.py`, `check_inequalities.txt`: floating-point check of (3.1)–(3.3) and of the identity in Lemma 3 on the boundary of a square. `code_blind_A/lebesgue_square.py`, `lebesgue_square.txt`: values of Λ_n. Evidence only; the proofs use no computation.
+`code_blind_A/check_inequalities.py`, `check_inequalities.txt`: floating-point check of (3.1)–(3.3) and of the identity in Lemma 3 on the boundary of a square. `code_blind_A/check_tau.py`, `check_tau.txt`: the same for τ < 1, with the costs of the changes. `code_blind_A/lebesgue_square.py`, `lebesgue_square.txt`: values of Λ_n. Evidence only; the proofs use no computation.

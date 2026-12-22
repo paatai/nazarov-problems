@@ -39,10 +39,11 @@ for d, J in ((.02, 24), (.01, 60), (.005, 120)):
     ed = np.linspace(-cut, cut, J + 1); mid = (ed[1:] + ed[:-1]) / 2; h = ed[1] - ed[0]
     m = .5 / np.pi * h
     for sign in (1, -1):
-        arcs = [(1., 0., al)] + [(1 + sign * d, c, h / 200) for c in mid]
+      for q in ((200, 20000) if sign > 0 else (200,)):
+        arcs = [(1., 0., al)] + [(1 + sign * d, c, h / q) for c in mid]
         res = solve(arcs, [1 - J * m] + [m] * J, 160, 4)
         th, n, g = res[0]
         core = abs(th) < cut - 2 * d
         nl = max(abs(r[1]).max() for r in res[1:]); rel = max((abs(r[1]) / np.pi / r[2]).max() for r in res[1:])
-        print(f'd={d}, {"outside" if sign > 0 else "inside "}: n on the core of K0 in [{n[core].min():+.4f}, {n[core].max():+.4f}], max |n| on K0 {abs(n).max():.3f}; '
+        print(f'd={d}, l=h/{q}, {"outside" if sign > 0 else "inside "}: n on the core of K0 in [{n[core].min():+.4f}, {n[core].max():+.4f}], max |n| on K0 {abs(n).max():.3f}; '
               f'on L: max |n| {nl:.2f}, max |n|/(pi g) {rel:.4f}; min g/g0 on K0 {np.min(g / np.interp(th[::-1], base[0][::-1], base[2][::-1])[::-1]):.3f}')

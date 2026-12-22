@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 square    n=100 tau 1.0 max  | D1 1.00 D2 1.08 D0 2.73 | H0 7.5 (log(1/sep) = 4.4)
 square    n=400 tau 1.0 max  | D1 1.39 D2 1.25 D0 3.88 | H0 9.7 (log(1/sep) = 6.7)
 square    n=400 tau 0.5 rand | D1 1.52 D2 1.17 D0 4.06 | H0 10.7 (log(1/sep) = 6.7)

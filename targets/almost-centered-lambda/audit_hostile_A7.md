@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A7 — N029, question (b), balls in ℝⁿ, n ≥ 3, the endpoint p = n/(n−2), all f
 
-Tuesday 22 December 2026, 10:08 PT to @TIME@ PT.
+Tuesday 22 December 2026, 10:08 PT to 10:41 PT.
 Audited file: `constructor_A7.md`, md5 49e4e871a1845f16c71b81de3a4d41d0, the same at the start and at the end. Also read: `constructor_A5.md` (the only input; Theorem 1 was derived again), `NOTE_endpoint.md`, `MAIN_READY_A7.txt`. No `blind_*` file on part 7 was opened. (I was also the auditor of parts 5 and 6, and I have read the blind reconstruction of part 6.)
 
 ## 1. Verdict
@@ -67,7 +67,7 @@ q = p−1 = 2/(n−2), so (n−2)q = 2 and (n−2)p = n. These two identities ar
 
 1. *Superharmonicity, Riesz potentials at the endpoint.* f is never assumed superharmonic, and no potential of −Δf is used. The potentials are those of the occupation measures of the walks, with bounded densities and compact supports.
 2. *Integrability at infinity.* f ∈ C_c after the reduction; φ(x,r) ≤ Cr^{−2}‖f‖₁ is used only to see that **d** is finite and that the radii are bounded. No constant depends on ‖f‖₁. The final inequality passes to L^p by density.
-3. *Infinitely many peaks.* The number of chains is finite for f ∈ C_c and η > 0, but unbounded; all sums over chains are estimated by G or absorbed, with constants independent of their number. Peaks with small flux are never charged individually (this was the obstruction for n ≥ 5): they are bounded by their parent through (5.4), which is linear in the fluxes and uses only q > 0.
+3. *Infinitely many peaks.* The number of chains is finite for f ∈ C_c and η > 0, but unbounded; all sums over chains are estimated by G or absorbed, with constants independent of their number. Peaks with small flux are never charged individually (this was the obstruction for n ≥ 5): they are bounded by their parent through (5.4). This follows from the peaks inequality, which is linear in f, and needs only q > 0.
 4. *Packing.* (4.1) and (5.1) are Vitali arguments at one level; (5.3) is a bounded overlap argument. No Carleson type sum over all scales remains.
 5. *Constants independent of f.* Checked above; r_*, sup **d** and the number of chains do not enter.
 6. *λ near 1.* Monotonicity in λ; λ₀ = λ₀(n).
@@ -77,13 +77,39 @@ q = p−1 = 2/(n−2), so (n−2)q = 2 and (n−2)p = n. These two identities ar
 
 ## 4. Numerics (evidence only; `code_audit_A7/`)
 
-@NUMERICS@
+J(f) = (‖M_λf‖_p^p − ‖f‖_p^p)/‖f‖_p^p, p = n/(n−2). If the Theorem were false, min J/λ would tend to 0 with λ in some class of functions.
+
+**(a) All radial functions** (`radial_minimize_n.py`; f = |x|^{2−n}φ(log|x|), subgradient descent from up to six starts for each λ, with one or several bumps; exact weights for the means over balls):
+
+| min J/λ found | λ = 0.2 | 0.1 | 0.05 | 0.02 | 0.01 |
+|---|---|---|---|---|---|
+| n = 3 | 0.53 | 0.51 | 0.57 | 0.62 | 0.69 |
+| n = 4 | 1.89 | 2.01 | 2.17 | 2.29 | 2.39 |
+| n = 5 | 3.72 | 3.57 | 3.61 | 3.81 | 3.88 |
+
+For |x|^{2−n} itself J/λ tends to n, as it should. The row n = 3 agrees with the audit of part 6. The method is local; the values are upper bounds for the minimum.
+
+**(b) Two peaks, n = 4, 5** (`two_peaks.py`, five parameters: growth of the flux before and after the two peaks merge, core, cut-off, ratio of the fluxes; `two_peaks_fine.py` evaluates the best configurations on a finer grid). Values on the fine grid, in brackets one of the two peaks alone:
+
+| J/λ | λ = 0.2 | 0.1 | 0.05 | 0.025 |
+|---|---|---|---|---|
+| n = 4 | 2.79 (2.79) | 2.58 (2.66) | 2.92 (2.88) | 2.99 (2.95) |
+| n = 5 | 4.86 (4.85) | 4.69 (4.70) | 4.60 (4.36) | 4.49 (4.48) |
+
+On the coarse grid of the search the minima are 1.6 to 2.4 (n = 4) and 2.9 to 3.6 (n = 5); there the sharp cut-off is not resolved and J is underestimated. In both cases two peaks do not do much better than one, and nothing tends to 0. Control: two superharmonic peaks, λ = 0: relative gain 4·10⁻⁵ or less.
+
+**(c) Many peaks** (`many_peaks.py`; Monte Carlo; 30 random clusters of clusters with up to 27 peaks for each n and λ, compared with one peak with the same parameters): n = 4: min J/λ = 2.5 for λ = 0.1 and 0.05; n = 5: 3.7 and 3.9 (statistical error 0.2 to 0.3). The median of the ratio to one peak is 1.0. This is the situation which was the obstruction for n ≥ 5 in the method of part 6.
+
+**(d) Lemmas 2 and 3 with g ≠ 0** (`lemmas_with_errors.py`; the constructor tested g = 0; radial f, λ = 0, random functions and local search). Lemma 2: the largest ratio of the left side to the right side without C is, for ε = 0.5, 0.2, 0.07: 0.8, 0.6, 0.5 (n = 3); 2.2, 1.8, 1.8 (n = 4); 9.5, 6.8, 7.7 (n = 5). So it does not grow for ε → 0. Lemma 3: the smallest ratio stays above 0.11 for Λ = 1, 3, 10.
+*Note.* A first run gave a ratio of 321 for n = 4, ε = 0.07. The cause was a quadrature error of 5·10⁻⁵ in the weights of very small balls, which is multiplied by δ^{−2}. With exactly normalized weights it disappeared (largest value 1.8 after the local search). All results in this section were computed with exact weights.
+
+**(e) Constants** (`constants_check.py`): 3600 instances of the inequalities between the constants, for n from 3 to 20 and extreme values of C_G, C₆, c_*, C_*: the choice in the stated order satisfies all of them.
 
 ## 5. Literature and novelty
 
 Searches of 22 December 2026: five queries to arXiv (maximal operator with critical exponent and fixed points; lower bounds for the centred operator; almost centred; quantitative Liouville theorems for superharmonic functions; maximal function and superharmonic) and three web searches. Relevant hits:
 - Korry, Collect. Math. 52 (2001): M₀ has a non-constant fixed point in L^p(ℝⁿ) if and only if n ≥ 3 and p > n/(n−2). At p = n/(n−2) this is only qualitative.
-- The source (arXiv:1602.05895): dependence on λ "essentially qualitative". It is still the only paper on arXiv with "almost centered" in the abstract.
+- The source (arXiv:1602.05895): dependence on λ "essentially qualitative". It is still the only hit on arXiv for "almost centered" together with "maximal" in the abstract.
 - Zbarsky (arXiv:1908.08487), Ivanisvili–Zbarsky, other lower bounds (arXiv:1908.08425, 2601.19272): nothing at p = n/(n−2), no order in λ.
 - arXiv:2610.10247 (October 2026): norms from above.
 - L^q-Liouville property for superharmonic functions, sharp exponent n/(n−2) (for example arXiv:2412.15420): qualitative.

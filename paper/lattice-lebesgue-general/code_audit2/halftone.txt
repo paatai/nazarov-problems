@@ -1,0 +1,8 @@
+Phi in [0,1]: True  =1 on [r,t-r]: True  =0 on [t+r,1-r]: True  strictly between elsewhere (share): 0.968
+n=1: |theta_0|_A = 1.616
+  M1=8: |theta_1|_A = 4.831, |S_1|/|S_0| = 0.151; theta_2 with M2 = 16 M1, 64 M1: [np.float64(9.733), np.float64(13.42)]
+  M1=32: |theta_1|_A = 5.748, |S_1|/|S_0| = 0.155; theta_2 with M2 = 16 M1, 64 M1: [np.float64(14.648), np.float64(20.157)]
+  M1=128: |theta_1|_A = 5.910, |S_1|/|S_0| = 0.155; theta_2 with M2 = 16 M1, 64 M1: [np.float64(19.225), np.float64(20.233)]
+n=2, step 1 (M=2): nonempty sections are symmetric intervals containing [-1,1]: True; components of E_i: 2, of E_i and its reflection together: 1
+n=2, step 2 (M=5): nonempty sections are symmetric intervals containing [-1,1]: True; components of E_i: 2, of E_i and its reflection together: 1
+n=2, step 3 (M=11): nonempty sections are symmetric intervals containing [-1,1]: True; components of E_i: 2, of E_i and its reflection together: 1

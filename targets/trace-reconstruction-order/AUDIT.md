@@ -79,3 +79,6 @@ Both are by the hostile auditor and were not checked by anybody else. They are n
 
 ## What stays open
 The order of log T(n) between c(log n) log log n and C_q(log n)³; the right accuracy for statistics of k ≥ 2 letters; the least k for which statistics of k letters suffice with accuracy exp(−(log n)^A), between c_A log n/log log n and C(log n)².
+
+## Paper (22 December 2026, 10:40 PT)
+`paper/trace-reconstruction-few-letters` (final) contains part 1 with a new proof by induction on the scales. Both paper audits checked it line by line. It also contains addition 1 above (lengths of the traces, adaptive reading; Remark 5 and Section 6 there), with a proof that is different from the one in `audit_hostile_A.md`, Section 8. So addition 1 is now checked, and the sheet mentions it together with the paper. Addition 2 is unchanged: not checked, not on the sheet. Credits that were missing in "Known and new": Holenstein et al. 2008, Section 3.2, and Grigorescu–Sudan–Zhu 2022, Theorems 2 and 4 (single letters, sign patterns with vanishing moments); Dudík–Schulman 2003, Lemma 11 (nested words for the deck problem).

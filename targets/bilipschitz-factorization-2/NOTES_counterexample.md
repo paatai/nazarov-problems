@@ -56,3 +56,10 @@ Strategies = periodic pairs (b, g): phi' = e^b (sup 2y|b'| < 1/2), F = F_0 e^g. 
   off-diagonal terms summed with Gamma_{k-1} bounded.
 * Errors e(x) (n below its upper bound) are O(kappa^2) in L^1(dx), and O(kappa^{1+d}) in L^1(p dx) by A_{2-d}(Helson-Szego: |arg FF| <= pi/2 - c).
 * Large scales: near-extremal responses converge after rescaling to affine maps, FF = const.
+
+## Final shape of the nonlinear theorem (saved during the work)
+Theorem 2: q smooth, phi > 0 a FIXED nonconstant solution of Lap phi + q phi = 0. For every L there is F such that no h that is L-bi-Lipschitz on
+(1/2)D satisfies F = phi (U o h), U harmonic. (phi chosen before F; phi depending on F is not covered: the structure has to be built for phi,
+tolerance problem.)
+(H) details: D_k = S_k - S_{k-1}, coarse intervals 2 pi m/N_k, fine 2 pi/(m N_k), m = M/a, n = 40/a^2; errors: M sqrt(Ent) + M^{-1/2}.
+Re FF > 0 and |arg FF| <= arctan(slope): W(H) is the domain above a Lipschitz graph, invariant under translations in a cone (Denjoy-Wolff at infinity).

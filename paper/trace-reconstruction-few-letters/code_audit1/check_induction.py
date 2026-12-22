@@ -2,7 +2,7 @@
 # (A) Lemma 3.2, "At most one word contains many places": for random weights mu on increasing vectors a and random g, the identity/inequality chain
 #     D_A(z+,z-) = sum of steps,  and after replacing the signs c' != c by +:  sigma_c E_c.  Here the induction hypothesis is replaced by its exact content:
 #     we choose g that does not see the sign of a word W_j when fewer than 2^j letters lie in it (then eps_j = 0) and test  D_A(z+,z-) = sum sigma_c E_c.
-# (B) the motion (3.13) on random configurations;  (C) (4.3): Moebius decomposition;  (D) (6.1): rho_{m+1} = n iff length = m and xi_n = 1, and the 2^k leaves.
+# (B) the motion (3.9) on random configurations;  (C) (4.3): Moebius decomposition;  (D) (6.1): rho_{m+1} = n iff length = m and xi_n = 1, and the 2^k leaves.
 import itertools, random
 from fractions import Fraction as Fr
 random.seed(7)

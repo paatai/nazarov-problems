@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 99 (81 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 63 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 182 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 183 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -172,7 +172,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N190 | partial | Sums C_a + λC_b of two Cantor sets: measure zero for a dense set of λ for infinitely many pairs of Pisot numbers 1/a, 1/b, not both integers; an explicit pair beyond Newhouse's thickness condition | partial result on part (b): the answer depends on the pair of Pisot numbers. For a Pisot number θ with minimal polynomial P let Λ(θ) be the sum of the absolute values of the Laurent coefficients of 1/P on the unit circle (Λ(N) = 1/(N − 1) for integers). If … | [Sums and convolutions of two central Cantor sets](paper/cantor-sums/main.pdf) |
 | N191 | partial | Positive packing measure of C_a + C_b for almost every pair and for generic b, also for very Liouville ratios | partial: for every a and almost every b with d_a + d_b < 1 (hence for almost every pair), the sum C_a + C_b has positive packing measure in its dimension (the subcopy C_a + b^m C_b moves transversally in b for every digit sequence; new as far as we can tell, … | — |
 | N196 | solved | A Cayley graph of an infinite group Γ has a factor-of-iid perfect matching if and only if Γ is not ℤ ⋉ (finite group of odd order) | solved: for an infinite finitely generated group Γ and every finite symmetric generating set S, the Cayley graph Cay(Γ,S) has an FIID perfect matching (a perfect matching that is an equivariant function of i.i.d. labels) if and only if Γ is not of the form ℤ … | [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) |
-| N203 | partial | Trace reconstruction: no bounded function of k letters of the trace separates all pairs of words by more than exp(−n^{1/(7k)}); order of the number of traces open | partial: lower bounds for a restricted class of estimators; nothing new on the order of T(n), the number of traces needed, for all estimators. For every fixed deletion probability q in (0,1), all large n and all 1 ≤ k ≤ log n/(100 log log n) there are two … | — |
+| N203 | partial | Trace reconstruction: no bounded function of k letters of the trace separates all pairs of words by more than exp(−n^{1/(7k)}); order of the number of traces open | partial: lower bounds for a restricted class of estimators; nothing new on the order of T(n), the number of traces needed, for all estimators. For every fixed deletion probability q in (0,1), all large n and all 1 ≤ k ≤ log n/(100 log log n) there are two … | [Lower bounds for trace reconstruction from few letters of each trace](paper/trace-reconstruction-few-letters/main.pdf) |
 | N204 | solved | Improved Beckner inequalities on the Hamming cube for p ∈ (1,2) | answer YES (strong reading): the Gaussian function M_p satisfies the cube two-point inequality, so E M_p(f,\|∇f\|) ≤ (E f)^p on the Hamming cube for all p ∈ (1,2); paper final | [Improved Beckner inequalities on the Hamming cube for all exponents between 1 and 2](paper/beckner-cube/main.pdf) |
 | N205 | solved | The constant s_p' in the L^p Poincaré inequality on the cube is not sharp for any p in (1, 2); the sharp constant is 1 for 4/3 ≤ p ≤ 2, in every dimension | solved: the answer to the authors' question is no. For every p in [4/3, 2], every dimension n and every real f on the cube, E\|f\|^p − \|E f\|^p ≤ E\|∇f\|^p, with equality for p < 2 only for constants and multiples of a coordinate function. So the sharp constant is … | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf); [On the sharp constant in the L^p Poincaré inequality on the Hamming cube and in Gauss space for 1<p<2](paper/poincare-cube-lp/main.pdf) |
 | N207 | partial | Best constants c_p, T_p in the L^p Poincaré inequality on the discrete cube: 1 for 4/3 ≤ p ≤ 2; between (2/π)^((4−3p)/2) and 1 for 1 < p < 4/3 | partial: c_p = T_p = 1 for every p in [4/3, 2]; for these p, every dimension n and every real f on the cube, E\|f\|^p − \|E f\|^p ≤ E\|∇f\|^p, with equality for p < 2 only for constants and multiples of a coordinate function. For 1 ≤ p ≤ 4/3, every n and every real … | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf) |
@@ -236,7 +236,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/leja-complex-5/`
 - `targets/local-asymmetry-smooth/` — N084: The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp
 - `targets/lp-boundary/` — N218: Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε)
-- `targets/maximal-sections-projections/`
 - `targets/natural-upper-tail-high-dim/` — N095: Number of nodal components: exponential concentration at the natural speed, in every dimension, for Kostlan, trigonometric and band-limited ensembles and for Bargmann–Fock and other stationary fields
 - `targets/neighbour-tail-order/` — N064: Length of the gradient curve from a point to its zero (Gaussian entire function): the tail is exp(−Θ(R^(3/2) (log R)^(1/4))); N066: Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN)
 - `targets/neighbour-tail-upper/` — N066: Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN)
@@ -256,7 +255,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/salem-lp/` — N232: A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p
 - `targets/saw-maximal-paths-4/`
 - `targets/scalar-to-convex-body/`
-- `targets/semi-one-sided-5/`
 - `targets/semi-one-sided-6/`
 - `targets/separated-bumps/`
 - `targets/sqg-gradient-growth-3/`
@@ -272,7 +270,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-182 final papers (each passed two independent paper audits), 3861 pages in total.
+183 final papers (each passed two independent paper audits), 3873 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -449,7 +447,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [From a square function to singular integrals: a direct proof for kernels of dimension at most one](paper/square-function-direct/main.pdf) | N058 | 15 | final |
 | [Square functions, Riesz transforms and all odd kernels of dimension greater than one](paper/square-function-riesz-all-odd-kernels/main.pdf) | N058 | 30 | final |
 | [Sublevel sets of logarithmic potentials on an interval: the sharp order](paper/sublevel-logarithmic-potentials/main.pdf) | N146 | 12 | final |
-| [Lower bounds for trace reconstruction from few letters of each trace](paper/trace-reconstruction-few-letters/main.pdf) | — | 11 | in preparation |
+| [Lower bounds for trace reconstruction from few letters of each trace](paper/trace-reconstruction-few-letters/main.pdf) | N203 | 12 | final |
 | [Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces](paper/triangle-dissection/main.pdf) | — | 10 | final |
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 16 | final |
 | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) | N129 | 16 | final |

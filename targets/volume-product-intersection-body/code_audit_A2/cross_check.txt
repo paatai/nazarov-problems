@@ -1,0 +1,4 @@
+smooth program: D(K) = 0.04777, D(IK) = 0.02861, quotient 0.5989, convexity margin 0.085
+polygon program, 60 tangents: D(K) = 0.04867, D(IK) = 0.02135, quotient 0.4386
+polygon program, 120 tangents: D(K) = 0.04874, D(IK) = 0.02140, quotient 0.4390
+polygon program, 240 tangents: D(K) = 0.04876, D(IK) = 0.02140, quotient 0.4390

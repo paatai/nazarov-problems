@@ -8,9 +8,12 @@ from exact_r4 import Sum, polygon
 from nonlinear import ratio
 
 rng = np.random.default_rng(5); eta = 1e-3
-for name, k1, k2, irr, dup in (('regular 3 lines + parallelogram', 3, 2, 0, False), ('irregular 3 lines + parallelogram', 3, 2, 1, False), ('regular 3+3 lines', 3, 3, 0, False), ('irregular 3+3 lines', 3, 3, 1, False), ('two parallelograms', 2, 2, 0, False)):
+CASES = (('regular 3 lines + parallelogram', 3, 2, 0, False), ('irregular 3 lines + parallelogram', 3, 2, 1, False), ('regular 3+3 lines', 3, 3, 0, False), ('irregular 3+3 lines', 3, 3, 1, False), ('two parallelograms', 2, 2, 0, False))
+if len(sys.argv) > 1: CASES = [c for c in CASES if sys.argv[1] in c[0]]
+for name, k1, k2, irr, dup in CASES:
     L = Sum([polygon(k1, irr), polygon(k2, irr)]); n = len(L.A); off = np.zeros((n, 4), bool); off[:k1, 2:] = True; off[k1:, :2] = True; nt = off.sum()
     for kind in ('tilts', 'extra vector', 'both'):
+        if kind == 'tilts' and k1 == k2 == 2: continue   # four independent generators: every tilt is a linear map, F(K) = 0
         def K(x):
             A = L.A.copy(); i = 0
             if kind != 'extra vector': A[off] += eta*x[:nt]; i = nt

@@ -46,7 +46,8 @@ chords through the point have the same length and all its projections have the s
 $3\le d\le6$, is a ball if all its hyperplane sections through the point have the same volume and all its projections have the same volume; for $d\ge7$ this is proved under an
 additional condition. It follows that a counterexample to the question of this sheet in $\R^3$ has no interior point through which all chords have the same length. (2)~No body with a mirror hyperplane, in
 particular no body of revolution, is a counterexample. (3)~Near the ball the problem reduces at second order to one quadratic equation, with rigidity for support functions of
-bounded degree. See the section \emph{Our progress} below.
+bounded degree. (4)~In $\R^4$ there are convex bodies, not balls, with constant projections whose maximal sections have one and the same smaller volume for all directions outside a set of
+arbitrarily small measure. They are bodies of revolution, so by (2) this cannot hold for all directions. Nothing of this kind is proved for $\R^3$. See the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -198,15 +199,27 @@ component of $V_\varphi$ is $\beta_L$ times that of $\varphi_L^2$, with $\beta_L
 constant only for $\varphi\in H_1$. Consequences: for every $L$ there is $\varepsilon_L>0$ such that a convex body in $\R^3$ whose support function lies
 in $\bigoplus_{k\le L}H_k$, within $\varepsilon_L$ of $1$, with $M_K$ and $P_K$ constant, is a ball; and smooth families of solutions through the ball whose
 leading term is a spherical polynomial are flat, real-analytic ones consisting of balls.
+\item[(iv)] \emph{Almost all directions, in dimension four.} Let $e\in S^3$, $0<a_0<a_1<1$, $c_2=\frac{4\pi}3$, and let $\mathcal W$ be a neighbourhood of $1$ in $C^\infty(S^3)$. For every $c_1<c_2$ that is close enough
+to $c_2$ there is a convex body of revolution $K\subset\R^4$ with the axis $\R e$, not a ball, whose support function belongs to $\mathcal W$, such that
+\[P_K(u)=c_2\ \text{ for all }u\in S^3,\qquad M_K(u)=c_1\ \text{ for all }u\in S^3\text{ with }a_0\le|\langle u,e\rangle|\le a_1 .\]
+The measure of the set of the other directions tends to $0$ if $a_0\to0$ and $a_1\to1$. The set cannot be empty: for every body of revolution $M_K(u)=P_K(u)$ if $u=\pm e$ or $u\perp e$. So these bodies are not counterexamples,
+and by (i) no body of revolution is one. In $\R^d$, $d\ge4$, there are bodies of revolution, not balls, and constants $c_1<c_2$ such that all projections on three-dimensional subspaces $H$ have the volume $c_2$, and the
+largest section parallel to $H$ has the volume $c_1$ if $a_0\le\sin\angle(e,H)\le a_1$. For plane sections in $\R^3$, the main case of the question, and for hyperplane sections in $\R^d$, $d\ge5$, we have no such result.
+
+\emph{Idea of the proof.} Let $\phi$ be the angle between the outer normal and the axis, and $y$ the distance from the axis. In $\R^4$ the largest sections join boundary points at the same height $y$ \cite[Theorem~3]{NRZ13}. So
+$M_K=c_1$ on a range of directions is a relation between the normals of the right and of the left arc of the meridian at equal $y$, and $P_K=c_2$ is the relation $y_{\mathrm{right}}^3+y_{\mathrm{left}}^3=2\sin^3\phi$ for the
+normals with the angles $\phi$ and $\pi-\phi$. Together they say that the left arc is invariant under an explicit map of the plane, which is close to the identity near the ball. Such a map has smooth invariant curves near the
+integral curves of a vector field, and two free parameters settle two remaining scalar conditions. (Section problems for bodies of revolution in $\R^4$ were turned into dynamical systems before by Haddad and
+Ryabogin \cite{HR26}.) A second reader, who knew only the statement, found a complete proof with the same reduction and a different construction of the invariant curves.
 \end{itemize}
 
 \noindent\emph{Credits for Part~B.} That $M_K\equiv P_K$ pointwise forces a ball is known in substance (the inclusion of the cross-section body in the
 projection body, due to Petty and Martini, reduces it to the case of equal constants). The mirror-symmetry argument is elementary and may be
-folklore; it is not stated in the sources. The other statements are new as far as we can tell.
+folklore; it is not stated in the sources. The other statements are new as far as we can tell (for (iv): searches of 22 December 2026).
 
 \subsection*{What remains open}
 \noindent\emph{Still open:} the question itself, also near the ball for general smooth bodies. The smallest missing step is
-\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically).
+\emph{Lemma V}: if $\varphi\in C^\infty(S^2)$ is odd and $V_\varphi$ is constant, then $\varphi\in H_1$ (no solution up to degree 19 was found numerically). It is also open whether (iv) has an analogue for plane sections in $\R^3$.
 
 \noindent In Part~A it remains open whether the additional condition in (A2) is necessary for $d\ge21$ (for $7\le d\le20$ it is not needed, by the paper on Part~A named below), and whether (A3) holds for $k<d-1$ without closeness to a ball.
 For $d\ge4$ the theorems say nothing about chords, nor about sections of dimension $k<\frac{d-1}2$.
@@ -214,11 +227,11 @@ For $d\ge4$ the theorems say nothing about chords, nor about sections of dimensi
 The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B).\\
+Audit records: \texttt{targets/ball-chords-brightness/AUDIT.md} (Part~A), \texttt{targets/bonnesen-constant-sections/AUDIT.md} (Part~B, (i)--(iii)), \texttt{targets/maximal-sections-projections/AUDIT.md} (Part~B, (iv); two complete proofs are in the same folder).\\
 Paper on Part~A: Curated by Paata Ivanisvili, \emph{Convex bodies with constant projections and constant sections or chords through a point}
 (\texttt{paper/ball-chords-brightness/main.pdf}, 17~pp.; paper final, passed two independent paper audits). It contains (A1)--(A4) with complete proofs and two additions, each checked by two readers but not by the
 full procedure behind (A1)--(A4): (A2) without the additional condition for $7\le d\le20$, where the last step is a short computation in interval arithmetic, and (A3) for $k=\frac{d-1}2$.\\
-Paper on Part~B: Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}
+Paper on Part~B, (i)--(iii): Curated by Paata Ivanisvili, \emph{Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball}
 (\texttt{paper/bonnesen-sections/main.pdf}, 16~pp.; paper final, passed two independent paper audits).\par}
 
 \begin{thebibliography}{ANRY23}
@@ -238,6 +251,7 @@ Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[He26]{He26} Z.~He, \emph{What maximal section perimeters fail to determine}, unrefereed manuscript, version~1.0, 7~December 2026, DOI
 10.5281/zenodo.24913750 (the record has been removed from the repository; text at
 \url{https://worldresearchstate.com/research/papers/WRS-P004127/v/1/}).
+\bibitem[HR26]{HR26} J.~Haddad, D.~Ryabogin, \emph{On convex bodies with constant non-central sections}, preprint, 2026, arXiv:2605.00299.
 \bibitem[How06]{How06} R.~Howard, \emph{Convex bodies of constant width and constant brightness}, Adv. Math. \textbf{204} (2006), 241--261, DOI
 10.1016/j.aim.2005.05.015.
 \bibitem[Kle69]{Kle69} V.~Klee, \emph{Is a body spherical if its HA-measurements are constant?}, Amer. Math. Monthly

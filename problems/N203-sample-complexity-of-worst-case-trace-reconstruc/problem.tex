@@ -197,9 +197,14 @@ in products of at most $k$ indicator functions; the coefficients are at most $2^
 \end{itemize}
 
 \noindent\emph{Credits.} For $k=1$ a stronger bound, $\exp(-cn^{1/3})$, is known \cite{NP,DOS}. For up to $n^{1/5-o(1)}$ \emph{consecutive} letters the
-bound $\exp(-n^{1/5-o(1)})$ is known \cite[Theorem~6]{CDLS}. For arbitrary places and $k\ge2$ the theorem is new as far as we can tell. The lower bound of
-\cite{QLB} implies, for fixed $k$, that the accuracy in (b) must be below $n^{-c\log\log n}$. The cancellation along a tree of scales is modelled on
-\cite{QLB}; here the deletions themselves produce the random shifts, and \cite{QLB} is not used.
+bound $\exp(-n^{1/5-o(1)})$ is known \cite[Theorem~6]{CDLS}. For arbitrary places and $k\ge2$ the theorem is new as far as we can tell. By
+\cite[Theorem~1.2]{QLB} there are, for every $A>0$ and all large $n$, two words of length $n$ whose traces have laws at total variation distance at most
+$n^{-A}$. So the accuracy in (b) must be below every negative power of $n$ for functions of any number of letters, and this already contains the goal of
+\cite{CDLS}; for fixed $k$ the lower bound of \cite{QLB} even gives $n^{-c\log\log n}$. The cancellation along a tree of scales is modelled on \cite{QLB};
+here the deletions themselves produce the random shifts, and \cite{QLB} is not used. For single letters, sign patterns with vanishing moments were combined
+with the smoothing by the deletions already by Holenstein, Mitzenmacher, Panigrahy and Wieder \cite[Section~3.2]{HMPW}; see also
+\cite[Theorem~4]{GSZ}. Nested words for which the number of controlled letters is doubled in each step are known from the deck problem
+\cite[Lemma~11]{DS03}.
 
 \smallskip
 \noindent\emph{On the method of \cite{QLB}.} One step of \cite{QLB}, with the parameter $b$, passes from words of length about $N^{2^{-b}}$ to words of
@@ -258,6 +263,9 @@ since $\P[\mathrm{Bin}(m,p)\ge k]\le\binom mkp^k\le(emp/k)^k$. For $m=n$ this co
 \noindent Audit records: \texttt{targets/\allowbreak trace-reconstruction-order/\allowbreak AUDIT.md} (statistics of few letters; the method of \cite{QLB}),
 \texttt{targets/\allowbreak trace-reconstruction-worst-case/\allowbreak AUDIT.md} (small retention probability).
 
+\smallskip
+\noindent Paper: Curated by Paata Ivanisvili, \emph{Lower bounds for trace reconstruction from few letters of each trace} (\texttt{paper/\allowbreak trace-reconstruction-few-letters/\allowbreak main.pdf}, 12~pp.; paper final, passed two independent paper audits). It contains a complete proof of the theorem on statistics of few letters. For fixed $k$ it has a better exponent: for $k=2$ and $k=3$ the bounds in (1) and (2) hold with $\exp(-n^{1/9-o(1)})$. It also extends (1) to estimators that know the length of each trace and choose the places of the $k$ letters one after another.
+
 \section{What remains open}\label{sec:open}
 \begin{itemize}
 \item \emph{The order of growth of $T(n)$.} For fixed $q,\delta\in(0,1)$, every $c<\frac1{4\log2}$ and all large~$n$,
@@ -286,6 +294,7 @@ $\exp(-(\log n)^A)$ for some fixed $A$: it lies between $c_A\log n/\log\log n$ a
 \bibitem{Gre} B.~Green, \emph{100 open problems}, \url{https://people.maths.ox.ac.uk/greenbj/papers/open-problems.pdf} (version of 2026), Problem~92.
 \bibitem{CDLS} X.~Chen, A.~De, C.~H.~Lee, R.~A.~Servedio, \emph{Trace reconstruction from local statistical queries}, Approximation, Randomization, and Combinatorial Optimization (APPROX/RANDOM 2024), LIPIcs \textbf{317}, 52:1--52:24, DOI 10.4230/LIPIcs.APPROX/RANDOM.2024.52; arXiv:2407.11177.
 \bibitem{CGLSZ} K.~Cheng, E.~Grigorescu, X.~Li, M.~Sudan, M.~Zhu, \emph{On $k$-mer-based and maximum likelihood estimation algorithms for trace reconstruction}, IEEE Trans.\ Inform.\ Theory \textbf{71} (2025), no.~4, 2591--2603; arXiv:2308.14993 (theorem number of the arXiv version).
+\bibitem{GSZ} E.~Grigorescu, M.~Sudan, M.~Zhu, \emph{Limitations of mean-based algorithms for trace reconstruction at small edit distance}, IEEE Trans.\ Inform.\ Theory \textbf{68} (2022), no.~10, 6790--6801; arXiv:2011.13737 (theorem number of the arXiv version).
 \bibitem{DS03} M.~Dud\'{\i}k, L.~J.~Schulman, \emph{Reconstruction from subsequences}, J.\ Combin.\ Theory Ser.~A \textbf{103} (2003), no.~2, 337--348.
 \bibitem{KR97} I.~Krasikov, Y.~Roditty, \emph{On a reconstruction problem for sequences}, J.\ Combin.\ Theory Ser.~A \textbf{77} (1997), no.~2, 344--348.
 \bibitem{MMSSS91} B.~Manvel, A.~Meyerowitz, A.~Schwenk, K.~Smith, P.~Stockmeyer, \emph{Reconstruction of sequences}, Discrete Math.\ \textbf{94} (1991), no.~3, 209--219.

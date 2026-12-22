@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 square    m=800 tau 1.0 max  h=1 q= 16 | K: max escape probability  2: 0.992  4: 0.974  8: 0.929  16: 0.859
 square    m=800 tau 1.0 max  h=1 q= 64 | K: max escape probability  2: 0.988  4: 0.957  8: 0.907  16: 0.826  32: 0.732  64: 0.615
 square    m=800 tau 1.0 max  h=1 q=256 | K: max escape probability  2: 0.998  4: 0.959  8: 0.907  16: 0.836  32: 0.739  64: 0.619

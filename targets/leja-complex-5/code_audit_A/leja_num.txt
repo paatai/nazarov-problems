@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 square                 start     0 tau 1.0 max  | n=25 M 2.06 A 0.56 (0.87) logLam 2.34 sep 1.1e-01 | n=50 M 2.51 A 0.35 (0.88) logLam 3.01 sep 3.6e-02 | n=100 M 2.72 A 0.41 (1.03) logLam 3.31 sep 1.2e-02 | n=200 M 2.73 A -0.79 (1.03) logLam 3.52 sep 3.4e-03 | n=400 M 3.32 A -0.36 (1.25) logLam 4.17 sep 1.2e-03
 square                 start  3000 tau 1.0 max  | n=25 M 2.06 A 0.56 (0.70) logLam 2.34 sep 1.1e-01 | n=50 M 2.51 A 0.35 (0.88) logLam 3.01 sep 3.6e-02 | n=100 M 2.72 A 0.41 (1.03) logLam 3.31 sep 1.2e-02 | n=200 M 2.73 A -0.79 (1.03) logLam 3.52 sep 3.4e-03 | n=400 M 3.32 A -0.36 (1.25) logLam 4.17 sep 1.2e-03
 square                 start  3137 tau 1.0 max  | n=25 M 2.03 A 0.30 (0.65) logLam 2.24 sep 9.9e-02 | n=50 M 1.95 A -0.13 (0.75) logLam 2.57 sep 3.4e-02 | n=100 M 2.80 A 0.22 (1.25) logLam 3.19 sep 1.2e-02 | n=200 M 3.30 A 0.34 (1.25) logLam 3.83 sep 3.5e-03 | n=400 M 3.69 A 0.05 (1.25) logLam 4.39 sep 1.3e-03

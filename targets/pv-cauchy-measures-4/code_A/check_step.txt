@@ -1,0 +1,12 @@
+Curated by Paata Ivanisvili
+Output of check_step.py, 22 December 2026
+K0 alone: n in [0.5000, 0.5000] (expected 1/2), max n/(pi g) = 0.050
+d=0.02, l=h/200, outside: n on the core of K0 in [+0.1462, +0.1462], max |n| on K0 0.472; on L: max |n| 10.78, max |n|/(pi g) 0.3387; min g/g0 on K0 0.840
+d=0.02, l=h/20000, outside: n on the core of K0 in [+0.1462, +0.1462], max |n| on K0 0.472; on L: max |n| 10.78, max |n|/(pi g) 0.0034; min g/g0 on K0 0.840
+d=0.02, l=h/200, inside : n on the core of K0 in [+0.8512, +0.8512], max |n| on K0 0.851; on L: max |n| 9.77, max |n|/(pi g) 0.3069; min g/g0 on K0 0.840
+d=0.01, l=h/200, outside: n on the core of K0 in [+0.0523, +0.0843], max |n| on K0 0.471; on L: max |n| 12.41, max |n|/(pi g) 0.3898; min g/g0 on K0 0.840
+d=0.01, l=h/20000, outside: n on the core of K0 in [+0.0523, +0.0843], max |n| on K0 0.471; on L: max |n| 12.41, max |n|/(pi g) 0.0039; min g/g0 on K0 0.840
+d=0.01, l=h/200, inside : n on the core of K0 in [+0.9149, +0.9472], max |n| on K0 0.947; on L: max |n| 11.40, max |n|/(pi g) 0.3582; min g/g0 on K0 0.840
+d=0.005, l=h/200, outside: n on the core of K0 in [+0.0198, +0.0747], max |n| on K0 0.465; on L: max |n| 16.34, max |n|/(pi g) 0.5132; min g/g0 on K0 0.840
+d=0.005, l=h/20000, outside: n on the core of K0 in [+0.0198, +0.0747], max |n| on K0 0.465; on L: max |n| 16.33, max |n|/(pi g) 0.0051; min g/g0 on K0 0.840
+d=0.005, l=h/200, inside : n on the core of K0 in [+0.9250, +0.9801], max |n| on K0 0.980; on L: max |n| 15.33, max |n|/(pi g) 0.4817; min g/g0 on K0 0.840

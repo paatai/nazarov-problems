@@ -1,0 +1,11 @@
+snowflake polygon with 768 edges, |W| = 0.6827, |V| = 1.0160
+N = 1e6, H = 63095, lam = 15.85: S = S'' for 20 of 20 pairs; largest difference 0; C = 0.93; mean number of m near the boundary 0.00; difference only there: True; mean #S'' = 255.1 (lam^2 |V| = 255.2)
+N = 1e7, H = 398107, lam = 25.12: S = S'' for 20 of 20 pairs; largest difference 0; C = 1.29; mean number of m near the boundary 0.05; difference only there: True; mean #S'' = 643.0 (lam^2 |V| = 641.1)
+N = 1e8, H = 2511886, lam = 39.81: S = S'' for 20 of 20 pairs; largest difference 0; C = 0.84; mean number of m near the boundary 0.00; difference only there: True; mean #S'' = 1610.7 (lam^2 |V| = 1610.3)
+N = 1e9, H = 15848931, lam = 63.10: S = S'' for 20 of 20 pairs; largest difference 0; C = 0.57; mean number of m near the boundary 0.00; difference only there: True; mean #S'' = 4044.2 (lam^2 |V| = 4044.9)
+N = 1e10, H = 100000000, lam = 100.00: S = S'' for 20 of 20 pairs; largest difference 0; C = 0.81; mean number of m near the boundary 0.00; difference only there: True; mean #S'' = 10161.4 (lam^2 |V| = 10160.3)
+N = 1e11, H = 630957344, lam = 158.49: S = S'' for 20 of 20 pairs; largest difference 0; C = 1.06; mean number of m near the boundary 0.00; difference only there: True; mean #S'' = 25521.8 (lam^2 |V| = 25521.6)
+
+real	14m19.682s
+user	26m36.229s
+sys	0m33.931s

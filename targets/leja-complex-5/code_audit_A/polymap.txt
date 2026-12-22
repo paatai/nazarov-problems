@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 square: closing error 3.8e-16, side 1.6944261696, exact side/cap 1.6944261696
 star 4 0.9 closing error 2.3e-16 vertices [0.    +0.j     1.2036+0.j     1.5755-1.1447j 1.5755+0.0589j
  2.7202+0.4308j 1.5166+0.4308j 1.1447+1.5755j 1.1447+0.3719j]

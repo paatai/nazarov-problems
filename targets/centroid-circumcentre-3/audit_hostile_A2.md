@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A of `targets/centroid-circumcentre-3/constructor_A2.md` (N121; Theorem 5, Proposition 6)
 
-File audited: md5 d1b580681a92a4bb545fad06889c0859. Tuesday 22 December 2026, start 10:10 PT, first version 10:16 PT, **FINAL 10:31 PT**. No `blind_*` file of the target was opened (I saw their names in folder listings). Programs: `code_audit_A/`.
+File audited: md5 d1b580681a92a4bb545fad06889c0859. Tuesday 22 December 2026, start 10:10 PT, first version 10:16 PT, **FINAL 10:32 PT**. No `blind_*` file of the target was opened (I saw their names in folder listings). Programs: `code_audit_A/`.
 
 ## 1. Verdicts
 

@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 square     m= 60 tau 1.0 max  L_-=11.7 L_+=44.8 | (a) max error 4.8e-15, M-V(y) in [-2.7,4.7], sum gamma_j <= 100.9 | (b) max 0.00<=1 | (c) 1.06>=1, 0.61<=1 | (d) min 2.00>=1 | (e) sum gamma^2/(4L_+^2) <= 0.097, gamma_0/L_+ <= 0.01, Robin fall/(2L_+) <= 0.26
 square     m= 60 tau 0.3 near L_-=14.1 L_+=51.8 | (a) max error 6.2e-15, M-V(y) in [-1.1,6.7], sum gamma_j <= 117.5 | (b) max 0.14<=1 | (c) 1.06>=1, 0.61<=1 | (d) min 2.00>=1 | (e) sum gamma^2/(4L_+^2) <= 0.101, gamma_0/L_+ <= 0.03, Robin fall/(2L_+) <= 0.27
 square     m=120 tau 1.0 max  L_-=12.9 L_+=49.5 | (a) max error 6.2e-15, M-V(y) in [-5.1,4.5], sum gamma_j <= 125.9 | (b) max 0.00<=1 | (c) 1.05>=1, 0.62<=1 | (d) min 2.00>=1 | (e) sum gamma^2/(4L_+^2) <= 0.103, gamma_0/L_+ <= 0.06, Robin fall/(2L_+) <= 0.27

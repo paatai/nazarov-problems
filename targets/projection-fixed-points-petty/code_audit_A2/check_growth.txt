@@ -10,3 +10,11 @@ scales  eps=3e-03: 8-P(K) from 7.5e-10 to 9.3e-08; r=(8-P(Pi K))/(8-P(K)) from 8
 large   eps=3e-02: 8-P(K) from 3.1e-05 to 9.4e-05; r=(8-P(Pi K))/(8-P(K)) from 3.1931 to 6.0971
 large   eps=1e-02: 8-P(K) from 5.0e-06 to 2.7e-05; r=(8-P(Pi K))/(8-P(K)) from 2.2775 to 5.7017
 large   eps=3e-03: 8-P(K) from 8.5e-08 to 3.6e-07; r=(8-P(Pi K))/(8-P(K)) from 2.3965 to 9.5490
+control of the second formula: 0.00e+00
+two steps, equal  eps=1e-02: 8-P = 5.191e-05, 7.206e-04, 9.468e-04; quotients 13.882, 1.314
+two steps, equal  eps=1e-03: 8-P = 1.095e-07, 2.003e-06, 2.638e-06; quotients 18.294, 1.317
+two steps, scales eps=1e-02: 8-P = 2.007e-09, 1.835e-07, 2.453e-07; quotients 91.452, 1.337
+two steps, scales eps=1e-02: 8-P = 7.036e-08, 3.034e-06, 4.264e-06; quotients 43.121, 1.406
+two steps, chain  eps=1e-02: 8-P = 4.305e-07, 5.382e-05, 7.006e-05; quotients 125.012, 1.302
+two steps, chain  eps=3e-03: 8-P = 1.126e-08, 4.962e-06, 6.447e-06; quotients 440.746, 1.299
+29 bodies Pi K0 with 15 generators near the cube, 8-P from 1e-09 to 7e-03: quotient (8-P(Pi^2K0))/(8-P(Pi K0)): smallest 1.052 (mixed, 8-P=3.4e-06), median 1.325

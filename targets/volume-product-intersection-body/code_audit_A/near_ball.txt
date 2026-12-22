@@ -1,0 +1,51 @@
+degree 4, cubic
+   sup of rho^5-1 0.001 sign +1: L=6.8711e-08 J=8.5898e-09 L/J=7.9992 convex
+   sup of rho^5-1 0.050 sign +1: L=1.7015e-04 J=2.1378e-05 L/J=7.9593 convex
+   sup of rho^5-1 0.100 sign +1: L=6.7472e-04 J=8.5186e-05 L/J=7.9206 convex
+   sup of rho^5-1 0.200 sign +1: L=2.6605e-03 J=3.3896e-04 L/J=7.8489 convex
+   sup of rho^5-1 0.300 sign +1: L=5.9239e-03 J=7.6100e-04 L/J=7.7844 convex
+   sup of rho^5-1 0.400 sign +1: L=1.0462e-02 J=1.3540e-03 L/J=7.7266 convex
+   sup of rho^5-1 0.500 sign +1: L=1.6302e-02 J=2.1239e-03 L/J=7.6754 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.600 sign +1: L=2.3503e-02 J=3.0800e-03 L/J=7.6308 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.001 sign -1: L=6.8740e-08 J=8.5916e-09 L/J=8.0008 convex
+   sup of rho^5-1 0.050 sign -1: L=1.7368e-04 J=2.1594e-05 L/J=8.0429 convex
+   sup of rho^5-1 0.100 sign -1: L=7.0309e-04 J=8.6927e-05 L/J=8.0883 convex
+   sup of rho^5-1 0.200 sign -1: L=2.8910e-03 J=3.5313e-04 L/J=8.1868 convex
+   sup of rho^5-1 0.300 sign -1: L=6.7229e-03 J=8.1020e-04 L/J=8.2978 convex
+   sup of rho^5-1 0.400 sign -1: L=1.2431e-02 J=1.4756e-03 L/J=8.4242 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.500 sign -1: L=2.0355e-02 J=2.3750e-03 L/J=8.5709 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.600 sign -1: L=3.1016e-02 J=3.5466e-03 L/J=8.7451 NOT convex (inequality tested only for the star body)
+degree 4, zonal
+   sup of rho^5-1 0.001 sign +1: L=4.0085e-08 J=5.0109e-09 L/J=7.9995 convex
+   sup of rho^5-1 0.050 sign +1: L=9.9599e-05 J=1.2491e-05 L/J=7.9736 convex
+   sup of rho^5-1 0.100 sign +1: L=3.9617e-04 J=4.9844e-05 L/J=7.9482 convex
+   sup of rho^5-1 0.200 sign +1: L=1.5699e-03 J=1.9873e-04 L/J=7.8998 convex
+   sup of rho^5-1 0.300 sign +1: L=3.5076e-03 J=4.4659e-04 L/J=7.8542 convex
+   sup of rho^5-1 0.400 sign +1: L=6.2057e-03 J=7.9448e-04 L/J=7.8110 convex
+   sup of rho^5-1 0.500 sign +1: L=9.6696e-03 J=1.2445e-03 L/J=7.7699 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.600 sign +1: L=1.3914e-02 J=1.7999e-03 L/J=7.7307 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.001 sign -1: L=4.0095e-08 J=5.0116e-09 L/J=8.0005 convex
+   sup of rho^5-1 0.050 sign -1: L=1.0092e-04 J=1.2572e-05 L/J=8.0274 convex
+   sup of rho^5-1 0.100 sign -1: L=4.0681e-04 J=5.0498e-05 L/J=8.0560 convex
+   sup of rho^5-1 0.200 sign -1: L=1.6564e-03 J=2.0406e-04 L/J=8.1173 convex
+   sup of rho^5-1 0.300 sign -1: L=3.8076e-03 J=4.6517e-04 L/J=8.1853 convex
+   sup of rho^5-1 0.400 sign -1: L=6.9454e-03 J=8.4061e-04 L/J=8.2624 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.500 sign -1: L=1.1194e-02 J=1.3403e-03 L/J=8.3519 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.600 sign -1: L=1.6743e-02 J=1.9792e-03 L/J=8.4593 NOT convex (inequality tested only for the star body)
+degree 6, cubic
+   sup of rho^5-1 0.001 sign +1: L=1.5615e-07 J=6.0996e-09 L/J=25.6000 convex
+   sup of rho^5-1 0.050 sign +1: L=3.9091e-04 J=1.5271e-05 L/J=25.5990 convex
+   sup of rho^5-1 0.100 sign +1: L=1.5669e-03 J=6.1225e-05 L/J=25.5934 convex
+   sup of rho^5-1 0.200 sign +1: L=6.3080e-03 J=2.4672e-04 L/J=25.5676 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.300 sign +1: L=1.4327e-02 J=5.6137e-04 L/J=25.5218 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.400 sign +1: L=2.5795e-02 J=1.0134e-03 L/J=25.4552 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.500 sign +1: L=4.0969e-02 J=1.6150e-03 L/J=25.3671 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.600 sign +1: L=6.0226e-02 J=2.3845e-03 L/J=25.2574 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.001 sign -1: L=1.5614e-07 J=6.0994e-09 L/J=25.6000 convex
+   sup of rho^5-1 0.050 sign -1: L=3.9011e-04 J=1.5241e-05 L/J=25.5964 convex
+   sup of rho^5-1 0.100 sign -1: L=1.5606e-03 J=6.0987e-05 L/J=25.5885 convex
+   sup of rho^5-1 0.200 sign -1: L=6.2576e-03 J=2.4482e-04 L/J=25.5596 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.300 sign -1: L=1.4160e-02 J=5.5499e-04 L/J=25.5143 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.400 sign -1: L=2.5411e-02 J=9.9833e-04 L/J=25.4534 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.500 sign -1: L=4.0250e-02 J=1.5860e-03 L/J=25.3781 NOT convex (inequality tested only for the star body)
+   sup of rho^5-1 0.600 sign -1: L=5.9069e-02 J=2.3356e-03 L/J=25.2904 NOT convex (inequality tested only for the star body)

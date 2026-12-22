@@ -1,0 +1,121 @@
+--- a/main.tex
++++ b/main.tex
+@@ -47,7 +47,7 @@
+ \keywords{Reflectionless measure, Riesz transform, Ahlfors--David regular measure, flat measure, first variation, stationary varifold, monotonicity formula, singular set, conical measure}
+ 
+ \begin{abstract}
+-A measure $\mu$ on $\R^d$ is reflectionless for the $n$-dimensional Riesz transform if, in a weak and renormalized sense, the Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether every $n$-dimensional Ahlfors--David regular reflectionless measure is flat, that is, a constant multiple of the Hausdorff measure on an $n$-plane. The answer is yes for $n=1$ and for $n=d-1$, and the question is open for $2\le n\le d-2$. We study the support $\Sigma$ of such a measure as a generalized surface. For all $2\le n<d$ we prove that $\mu$ is flat if the $n$-dimensional Hausdorff measure on $\Sigma$ is a stationary varifold, and also if this holds only for a part of $\Sigma$ of positive measure on which the potential of $\mu$ is constant. In general, the first variation of $\Sigma$ in a ball of radius $r$ centred at a singular point has total variation at least $cr^{n-1}$. If the first variation has locally finite total variation, then the singular set has $(n-1)$-dimensional Hausdorff measure zero, and the first variation has no mass on it. Consequently $\mu$ is flat if $\Sigma$ is a locally finite union of $n$-dimensional convex polyhedra, or a closed $C^2$ submanifold whose mean curvature belongs to $L^n$. We also show for $n=4$ and all $d$, and for some other pairs $(n,d)$, that the support of a conical reflectionless measure that is not flat can be singular only at the vertex.
++A measure $\mu$ on $\R^d$ is reflectionless for the $n$-dimensional Riesz transform if, in a weak and renormalized sense, the Riesz transform of $\mu$ is constant on the support of $\mu$. Jaye and Nazarov asked whether every $n$-dimensional Ahlfors--David regular reflectionless measure is flat, that is, a constant multiple of the Hausdorff measure on an $n$-plane. The answer is yes for $n=1$ and for $n=d-1$, and the question is open for $2\le n\le d-2$. We study the support $\Sigma$ of such a measure as a generalized surface. For all $2\le n<d$ we prove that $\mu$ is flat if the $n$-dimensional Hausdorff measure on $\Sigma$ is a stationary varifold, and also if this holds only for a part of $\Sigma$ of positive measure. In general, the first variation of $\Sigma$ in a ball of radius $r$ centred at a singular point has total variation at least $cr^{n-1}$. If the first variation has locally finite total variation, then the singular set has $(n-1)$-dimensional Hausdorff measure zero, and the first variation has no mass on it. Consequently $\mu$ is flat if $\Sigma$ is a locally finite union of $n$-dimensional convex polyhedra, or a closed $C^2$ submanifold whose mean curvature belongs to $L^n$. We also show for $n=4$ and all $d$, and for some other pairs $(n,d)$, that the support of a conical reflectionless measure that is not flat can be singular only at the vertex.
+ \end{abstract}
+ 
+ \maketitle
+@@ -110,19 +110,19 @@
+ Since $\mu$ and $\cH^n$ are comparable on $\Sigma$, one can take $V=\mu$ in the following theorems.
+ 
+ \begin{theorem}[stationary supports]\label{th:stat}
+-Let $2\le n<d$, and let $\mu\in\cR(d,n,c_0,C_0)$ have the support $\Sigma$, the singular set $S$ and the potential $u$.
++Let $2\le n<d$, and let $\mu\in\cR(d,n,c_0,C_0)$ have the support $\Sigma$ and the singular set $S$.
+ \begin{enumerate}
+-\item[(a)] Let $G\subset\Sigma\setminus S$ be a Borel set with $\cH^n(G)>0$ on which $u$ is constant. If $\varpi\cH^n\rest G$ is stationary for some weight $\varpi$ on $G$, then $\mu$ is flat.
+-\item[(b)] If $\varpi\cH^n\rest\Sigma$ is stationary for some weight $\varpi$ on $\Sigma$, then $\mu$ is flat.
++\item[(a)] Let $G\subset\Sigma$ be a Borel set with $\cH^n(G)>0$. If $\varpi\cH^n\rest G$ is stationary for some weight $\varpi$ on $G$, then $\mu$ is flat.
++\item[(b)] In particular, if $\varpi\cH^n\rest\Sigma$ is stationary for some weight $\varpi$ on $\Sigma$, then $\mu$ is flat.
+ \item[(c)] There is $c_*>0$, depending only on $d,n,c_0,C_0,c_1,C_1$, such that
+ \[
+ |\delta(\varpi\cH^n\rest\Sigma)|(B(x,r))\ge c_*\,r^{n-1}\qquad\text{for all }x\in S,\ r>0\text{ and all weights }\varpi:\Sigma\to[c_1,C_1].
+ \]
+-\item[(d)] If $R^{1-n}\,|\delta(\varpi\cH^n\rest\Sigma)|(B(0,R))\to0$ as $R\to\infty$ for some weight $\varpi$ on $\Sigma$, then $\mu$ is flat.
++\item[(d)] If $\liminf_{R\to\infty}R^{1-n}\,|\delta(\varpi\cH^n\rest\Sigma)|(B(0,R))<c_*$ for some weight $\varpi:\Sigma\to[c_1,C_1]$, with the number $c_*$ of \textup{(c)}, then $\mu$ is flat.
+ \end{enumerate}
+ \end{theorem}
+ 
+-In (a) nothing is assumed about the rest of $\Sigma$. By (c) the first variation near a singular point is, at every scale, at least of the order of the boundary of an $n$-dimensional surface.
++In (a) nothing is assumed about the rest of $\Sigma$. By (c) the first variation near a singular point is, at every scale, at least of the order of the boundary of an $n$-dimensional surface. By (d) the same is true at large scales for every measure in $\cR$ that is not flat, also if it has no singular points.
+ 
+ \begin{theorem}[finite first variation]\label{th:finite}
+ Let $2\le n<d$, $\mu\in\cR(d,n,c_0,C_0)$, let $\varpi$ be a weight on $\Sigma$ and $V=\varpi\cH^n\rest\Sigma$. If $U\subset\R^d$ is open and $|\delta V|(U)<\infty$, then $|\delta V|(S\cap U)=0$ and $\cH^{n-1}(S\cap U)=0$.
+@@ -211,13 +211,13 @@
+ The tools are classical: Green's formula, the first variation and the monotonicity formula for varifolds, and compactness \cite{All72}. That $\Phi(\cdot-y)$ is subharmonic on $(n+1)$-dimensional minimal surfaces is well known \cite[Lemma~2]{Cho90}. In \cite{HC} this was used on area-minimizing surfaces that are bounded by pieces of $\Sigma$; here we use it on the product of $\Sigma$ with a half-line. Blow-ups at typical points of the boundary part of a first variation were studied by De~Masi \cite{DeM21} for varifolds with a free boundary. There the boundary lies in a given hypersurface; in the proof of Theorem~\ref{th:finite} an antisymmetry takes the place of this condition. Theorem~\ref{th:cone} combines the dimension reduction of Federer \cite{Fed70} with \cite[Theorem~3(i)]{HC}. Theorem~\ref{th:kernels} is a computation with a classical formula for Riesz potentials, and it is of interest for the method only.
+ 
+ \subsection{Idea of the proofs}\label{ss:idea}
+-\emph{Theorem~\ref{th:stat}\textup{(a)}.} We regard $\mu$ as a measure on $\R^{d+1}$ and denote its potential there by $\ut(x,s)$, $x\in\R^d$, $s\in\R$. Let $u=\tau$ on $G$. On $G\times(0,\infty)$ the function $f=\ut-\tau$ is positive and at most $\Lambda s$. The trace of $D^2f(x,s)$ on $T_x\oplus\R$ is
++\emph{Theorem~\ref{th:stat}\textup{(a)}, if $u$ is constant on $G$.} We regard $\mu$ as a measure on $\R^{d+1}$ and denote its potential there by $\ut(x,s)$, $x\in\R^d$, $s\in\R$. Let $u=\tau$ on $G$. On $G\times(0,\infty)$ the function $f=\ut-\tau$ is positive and at most $\Lambda s$. The trace of $D^2f(x,s)$ on $T_x\oplus\R$ is
+ \[
+ D(x,s)=(n+1)\int\frac{|(x-y)_{T_x^\perp}|^2}{(|x-y|^2+s^2)^{(n+3)/2}}\,d\mu(y)\ge0 .
+ \]
+ It is small only if $\Sigma$ is close to the plane $x+T_x$ in the scales comparable to $s$. The function $\phi(x,s)=s(|x|^2+s^2)^{-(n+1)/2}$ is positive, vanishes for $s=0$, and the corresponding trace of $D^2\phi$ is nonpositive. If $\varpi\cH^n\rest G$ is stationary, then Green's formula for $f$ and $\phi$ holds on $G\times(0,\infty)$ without a contribution of the edge of $G$, and it bounds $\iint\phi D$ by a constant. This integral is invariant under dilations. So its part at large scales is small, and a blow-down of $\mu$ is contained in an $n$-plane. By \cite[Theorem~3]{Flat} this is enough.
+ 
+-\emph{Parts \textup{(b)--(d)}.} The gradient of $\ut(\cdot,\eps)$ tends to $0$ on $\Sigma\setminus S$ as $\eps\to0$. If we insert the fields $\theta(\ut(\cdot,\eps))Z$ into the first variation, we see that with $\varpi\cH^n\rest\Sigma$ also its restrictions to the level sets of $u$ are stationary. This gives (b), and (c) and (d) follow by compactness.
++\emph{Parts \textup{(a)--(d)}.} The gradient of $\ut(\cdot,\eps)$ tends to $0$ on $\Sigma\setminus S$ as $\eps\to0$. If we insert the fields $\theta(\ut(\cdot,\eps))Z$ into the first variation, we see that with $\varpi\cH^n\rest G$ also its restrictions to the level sets of $u$ are stationary. Since $u$ has at most countably many values on $\Sigma\setminus S$, one of these level sets has positive measure. This gives (a) and (b), and (c) and (d) follow by compactness.
+ 
+ \emph{Theorem~\ref{th:finite}.} Suppose that $|\delta V|$ has mass on $S$. At a typical point we find a blow-up whose first variation is $e\lambda$ with a constant unit vector $e$ and a measure $\lambda$ that is carried by the singular set and satisfies $\lambda(B(y,r))\approx r^{n-1}$. In the monotonicity formula with centre $y$ the first variation enters through the integral of $(x-y)\cdot e$ with respect to $\lambda$. This is antisymmetric in $x$ and $y$. So it cancels, up to a boundary term, if we integrate over $y$ with respect to $\lambda$. After a second blow-up the support is a cone with respect to every singular point, and it follows that it is a finite union of half-planes with a common edge. Since the truncated Riesz transforms at a point of the edge are bounded, a positive combination of the directions of the half-planes vanishes. By \eqref{eq:halfplane} this gives a stationary weight, and the blow-up is flat by Theorem~\ref{th:stat}(b), a contradiction.
+ 
+@@ -341,9 +341,9 @@
+ Let $F\in C_c(\R^d\times\Gr)$ and $\eta>0$, and let $A\subset\R^d$ be a compact set with $F(x,\cdot)=0$ for $x\notin A$. Since $\mu(S(\mu))=0$, the compact set $S(\mu)\cap A$ has a bounded open neighbourhood $\cN$ with $\mu(\overline\cN)<\eta$. Then $V(\cN)\le C\eta$ and $V_j(\cN)\le C\mu_j(\overline\cN)\le C\eta$ for large $j$. The compact set $(\Sigma\cap A)\setminus\cN$ is covered by finitely many of the balls above, and by (P2) $\Sigma_j\cap A$ is contained in the union of $\cN$ and these balls for large $j$. With a partition of unity we get $\limsup_j|\int F\,dV_j-\int F\,dV|\le C\eta\sup|F|$.
+ \end{proof}
+ 
+-\section{Level pieces: proof of Theorem \texorpdfstring{\ref{th:stat}(a)}{1(a)}}\label{s:level}
++\section{Level pieces}\label{s:level}
+ 
+-Let $G\subset\Sigma\setminus S$ be a Borel set with $\cH^n(G)>0$ and $u=\tau$ on $G$, let $\varpi$ be a weight on $G$, and suppose that $V=\varpi\cH^n\rest G$ is stationary.
++In this section we prove Theorem~\ref{th:stat}(a) for sets on which the potential is constant. Let $G\subset\Sigma\setminus S$ be a Borel set with $\cH^n(G)>0$ and $u=\tau$ on $G$, let $\varpi$ be a weight on $G$, and suppose that $V=\varpi\cH^n\rest G$ is stationary.
+ 
+ \subsection{Green's formula}\label{ss:green}
+ For $X=(x,s)\in\R^d\times(0,\infty)$ let
+@@ -405,15 +405,15 @@
+ \[
+ \int\frac{|(x-y)_{T^\perp}|^2}{(|x-y|^2+s^2)^{(n+3)/2}}\,d\nu(y)=0 .
+ \]
+-Hence $\supp\nu\subset x+T$. By (P4) $\nu$ is flat, and since $\nu$ is a blow-down of $\mu$, also $\mu$ is flat. This proves Theorem~\ref{th:stat}(a). \qed
++Hence $\supp\nu\subset x+T$. By (P4) $\nu$ is flat, and since $\nu$ is a blow-down of $\mu$, also $\mu$ is flat. This proves Theorem~\ref{th:stat}(a) for the sets $G\subset\Sigma\setminus S$ on which $u$ is constant. \qed
+ 
+ \begin{remark}
+ The measure $V$ lives only on $G$, but the function $D$ contains all of $\mu$. Therefore a part of $\Sigma$ of positive measure is enough. Lemma~\ref{le:green} does not need that $0$ belongs to $G$; only \eqref{eq:Vlower} uses the choice of the origin.
+ \end{remark}
+ 
+-\section{Proof of Theorem \texorpdfstring{\ref{th:stat}(b)--(d)}{1(b)-(d)}}\label{s:bcd}
++\section{Proof of Theorem \texorpdfstring{\ref{th:stat}}{1}}\label{s:bcd}
+ 
+-(b) Let $V=\varpi\cH^n\rest\Sigma$ be stationary, $Z\in C_c^1(\R^d;\R^d)$, $\theta\in C^1(\R)$ and $u_\eps=\ut(\cdot,\eps)$, $\eps>0$. The function $u_\eps$ is smooth, so
++(a) Let $V=\varpi\cH^n\rest G$ be stationary, where $G\subset\Sigma$ is a Borel set with $\cH^n(G)>0$. Since $\cH^n(S)=0$, we may assume that $G\subset\Sigma\setminus S$. Let $Z\in C_c^1(\R^d;\R^d)$, $\theta\in C^1(\R)$ and $u_\eps=\ut(\cdot,\eps)$, $\eps>0$. The function $u_\eps$ is smooth, so
+ \[
+ 0=\delta V\bigl(\theta(u_\eps)Z\bigr)=\int\theta(u_\eps)\dv_\Sigma Z\,dV+\int\theta'(u_\eps)\,(\nabla u_\eps)_{T_x}\cdot Z\,dV .
+ \]
+@@ -421,11 +421,17 @@
+ \[
+ \int\theta(u)\dv_\Sigma Z\,dV=0\qquad\text{for all }\theta\in C^1(\R).
+ \]
+-So the image under $u$ of the finite signed measure $(\dv_\Sigma Z)V$ is zero, and the equation holds for all bounded Borel functions $\theta$. Let $x\in\Sigma\setminus S$, $\tau=u(x)$ and $G=\{y\in\Sigma\setminus S:u(y)=\tau\}$. Since $u$ is locally constant on $\Sigma\setminus S$, the set $G$ is relatively open in $\Sigma$, and $\cH^n(G)>0$. With $\theta=\mathbf 1_{\{\tau\}}$ we see that $\varpi\cH^n\rest G$ is stationary. By part (a) $\mu$ is flat.
++So the image under $u$ of the finite signed measure $(\dv_\Sigma Z)V$ is zero, and the equation holds for all bounded Borel functions $\theta$. The $C^1$ manifold $\Sigma\setminus S$ has at most countably many components, and $u$ is constant on each of them. So there is $\tau\in\R$ for which $G_\tau=\{x\in G:u(x)=\tau\}$ has positive $\cH^n$-measure. With $\theta=\mathbf 1_{\{\tau\}}$ we see that $\varpi\cH^n\rest G_\tau$ is stationary. By Section~\ref{s:level} $\mu$ is flat.
++
++(b) is the case $G=\Sigma$ of (a).
+ 
+ (c) Suppose that there is no such $c_*$. By \eqref{eq:scalevar} there are measures $\mu_j\in\cR$ with $0\in S(\mu_j)$ and weights $\varpi_j:\Sigma_j\to[c_1,C_1]$ such that $|\delta V_j|(B_1)\to0$ for $V_j=\varpi_j\cH^n\rest\Sigma_j$. By (P2) and Lemma~\ref{le:varcompact} we may assume that $\mu_j\to\mu$ in $\cR$ and $V_j\to V=\varpi\cH^n\rest\Sigma$ as varifolds. Then $|\delta V|(B_1)=0$, and $0\in S(\mu)$ by (P7). Let $\nu$ be a blow-up of $\mu$ at $0$, $\mu_{0,r_i}\to\nu$. By Lemma~\ref{le:varcompact}, for a subsequence $V_{0,r_i}$ converges to $V_\nu=\varpi_\nu\cH^n\rest\supp\nu$ with a weight $\varpi_\nu$, and by \eqref{eq:scalevar} $|\delta V_\nu|(B_R)\le\liminf_ir_i^{1-n}|\delta V|(B_{r_iR})=0$ for every $R>0$. So $V_\nu$ is stationary, and $\nu$ is flat by (b). Hence all blow-ups of $\mu$ at $0$ are flat, and $0\notin S(\mu)$ by (P7), a contradiction.
+ 
+-(d) The hypothesis does not depend on the origin, so let $0\in\Sigma$. Let $\nu$ be a blow-down of $\mu$ at $0$, $\mu_{0,R_j}\to\nu$ with $R_j\to\infty$. By Lemma~\ref{le:varcompact}, for a subsequence $V_{0,R_j}\to V_\nu=\varpi_\nu\cH^n\rest\supp\nu$ with a weight $\varpi_\nu$, and by \eqref{eq:scalevar} $|\delta V_\nu|(B_\varrho)\le\liminf_jR_j^{1-n}|\delta V|(B_{\varrho R_j})=0$ for every $\varrho>0$. So $\nu$ is flat by (b), and $\mu$ is flat by (P4). This completes the proof of Theorem~\ref{th:stat}. \qed
++(d) Let $V=\varpi\cH^n\rest\Sigma$. Since $B(a,R)\subset B(0,R+|a|)$, the lower limit in (d) does not increase if $B(0,R)$ is replaced by $B(a,R)$ with a point $a\in\Sigma$. So we may assume that $0\in\Sigma$. Suppose that $\mu$ is not flat. Let $R_j\to\infty$ be a sequence along which the lower limit is attained. By (P2) and Lemma~\ref{le:varcompact} we may assume that $\mu_{0,R_j}\to\nu$ in $\cR$ and $V_{0,R_j}\to V_\nu=\varpi_\nu\cH^n\rest\supp\nu$ with a weight $\varpi_\nu:\supp\nu\to[c_1,C_1]$. By a diagonal argument every blow-up of $\nu$ at $0$ is a blow-down of $\mu$, so it is not flat by (P4). Hence $0\in S(\nu)$ by (P7). By (c) and \eqref{eq:scalevar}
++\[
++c_*\le|\delta V_\nu|(B_1)\le\lim_{j\to\infty}|\delta V_{0,R_j}|(B_1)=\liminf_{R\to\infty}R^{1-n}|\delta V|(B_R).
++\]
++This contradicts the hypothesis. The proof of Theorem~\ref{th:stat} is complete. \qed
+ 
+ \section{Finite first variation: proof of Theorem \texorpdfstring{\ref{th:finite}}{2}}\label{s:finite}
+ 
+@@ -582,7 +588,7 @@
+ In the following remarks $2\le n<d$ is arbitrary and $\mu\in\cR$.
+ 
+ \begin{remark}[$C^2$ submanifolds]\label{re:C2}
+-Let $\Sigma$ be a closed $n$-dimensional $C^2$ submanifold of $\R^d$ (closed as a set, without boundary) with mean curvature vector $h$. Then $S=\emptyset$ and $\delta(\cH^n\rest\Sigma)(Z)=-\int_\Sigma h\cdot Z\,d\cH^n$. If $h\in L^n(\cH^n\rest\Sigma)$, then $\mu$ is flat by Corollary~\ref{co:curv}.
++Let $\Sigma$ be a closed $n$-dimensional $C^2$ submanifold of $\R^d$ (closed as a set, without boundary) with mean curvature vector $h$. Then $S=\emptyset$ and $\delta(\cH^n\rest\Sigma)(Z)=-\int_\Sigma h\cdot Z\,d\cH^n$. If $h\in L^n(\cH^n\rest\Sigma)$, then $\mu$ is flat by Corollary~\ref{co:curv}. By Theorem~\ref{th:stat}(d) it is also enough that $\limsup_{|x|\to\infty}|x||h(x)|$, $x\in\Sigma$, is smaller than a positive constant that depends only on $d,n,c_0,C_0$, because $\int_{B_R}|x|^{-1}\,d\cH^n\rest\Sigma\le CR^{n-1}$ by (P1) and $n\ge2$.
+ \end{remark}
+ 
+ \begin{remark}[polyhedra]\label{re:poly}
+@@ -594,7 +600,7 @@
+ \begin{remark}[one minimal piece]\label{re:piece}
+ Let $G$ be a connected component of $\Sigma\setminus S$ that is a $C^2$ submanifold with mean curvature $0$ and satisfies $\cH^{n-1}(\overline G\setminus G)=0$. Then $\mu$ is flat. This applies if $G$ is closed in $\R^d$. It also shows that a conical $\mu$ is flat if $\Sigma\setminus\{0\}$ is a minimal submanifold of class $C^2$. Indeed, if $S=\emptyset$, then $\mu$ is flat by (P7), because it is equal to its blow-ups at $0$. If $S=\{0\}$, then $\overline G\setminus G\subset\{0\}$ for every component $G$ of $\Sigma\setminus S$, and $n-1\ge1$.
+ 
+-For the proof we show that $\cH^n\rest G$ is stationary; since $u$ is constant on $G$, Theorem~\ref{th:stat}(a) applies. The set $G$ is relatively closed in $\Sigma\setminus S$. So $\overline G\setminus G=\overline G\cap S$ is closed. Let $Z\in C_c^1(\R^d;\R^d)$ and $\eps>0$. The compact set $(\overline G\setminus G)\cap\supp Z$ is covered by finitely many balls $B(x_i,r_i)$ with $r_i<\eps$ and $\sum_ir_i^{n-1}<\eps$. Let $\eta_1\in C^\infty(\R)$ with $0\le\eta_1\le1$, $\eta_1=0$ on $(-\infty,1]$ and $\eta_1=1$ on $[2,\infty)$, and let $\chi(x)=\prod_i\eta_1(|x-x_i|/r_i)$. The support of $\chi Z$ meets $\overline G$ in a compact subset of $G$. So $\int_G\dv_\Sigma(\chi Z)\,d\cH^n=0$, because $G$ is minimal. By (P1)
++For the proof we show that $\cH^n\rest G$ is stationary; then Theorem~\ref{th:stat}(a) applies. The set $G$ is relatively closed in $\Sigma\setminus S$. So $\overline G\setminus G=\overline G\cap S$ is closed. Let $Z\in C_c^1(\R^d;\R^d)$ and $\eps>0$. The compact set $(\overline G\setminus G)\cap\supp Z$ is covered by finitely many balls $B(x_i,r_i)$ with $r_i<\eps$ and $\sum_ir_i^{n-1}<\eps$. Let $\eta_1\in C^\infty(\R)$ with $0\le\eta_1\le1$, $\eta_1=0$ on $(-\infty,1]$ and $\eta_1=1$ on $[2,\infty)$, and let $\chi(x)=\prod_i\eta_1(|x-x_i|/r_i)$. The support of $\chi Z$ meets $\overline G$ in a compact subset of $G$. So $\int_G\dv_\Sigma(\chi Z)\,d\cH^n=0$, because $G$ is minimal. By (P1)
+ \[
+ \Bigl|\int_G\dv_\Sigma\bigl((1-\chi)Z\bigr)\,d\cH^n\Bigr|\le C_Z\sum_i\bigl(1+r_i^{-1}\bigr)\cH^n\bigl(\Sigma\cap B(x_i,2r_i)\bigr)\le C_Z\sum_i\bigl(r_i^n+r_i^{n-1}\bigr)\le C_Z\,\eps .
+ \]

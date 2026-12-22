@@ -1,0 +1,13 @@
+seed 2: 60 random polytopes with all 16 checks; L/J from 9.882 to 40.172; violations []
+1500 random polytopes (inequality only): min L/J 9.696, min of L-J 0.02645
+  climb 0: L/J 8.991 L 0.10086 J 0.01122 vertices 40
+  climb 1: L/J 9.388 L 0.10865 J 0.01157 vertices 72
+  climb 2: L/J 9.007 L 0.09280 J 0.01030 vertices 72
+  climb 3: L/J 9.120 L 0.09467 J 0.01038 vertices 50
+  climb 4: L/J 9.095 L 0.10185 J 0.01120 vertices 72
+  climb 5: L/J 9.363 L 0.10606 J 0.01133 vertices 118
+  climb 6: L/J 8.929 L 0.09974 J 0.01117 vertices 42
+  climb 7: L/J 9.337 L 0.10245 J 0.01097 vertices 42
+  climb 8: L/J 9.715 L 0.11404 J 0.01174 vertices 56
+  climb 9: L/J 8.919 L 0.09908 J 0.01111 vertices 76
+smallest L/J found by the search: 8.918938922090568

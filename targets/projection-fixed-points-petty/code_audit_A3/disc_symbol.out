@@ -1,0 +1,4 @@
+symbol/c_L: s=0: 4.0000, minimum on (-0.9,1.9): 3.3408 at s=0.500
+G/(c_L Phi): tau=-8: 3.9992 tau=-2: 3.6446 tau=-1: 3.2137 tau=0: 2.3481 tau=1: 3.2124 tau=2: 3.6436 tau=8: 3.9994
+tau=-1: from the definition 3.2165
+tau=0: from the definition 2.3511

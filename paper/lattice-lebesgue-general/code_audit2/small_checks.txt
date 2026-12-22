@@ -1,0 +1,6 @@
+(3.1): smallest quotient of the two sides for 60 sets: 3.280 (must be >= 1)
+Lemma 2.1(2): worst sum of 1/min(j,J+1-j) without m' columns < 2 ln((J+1)/(m'+3)): 0 cases, all J <= 300 and integers m'
+   for m' = 2.05 the step r+1 <= (m'+3)/2 of the proof reads 3 <= 2.525
+(5.3): X = 60: pairs 100, (X-14-28)^2/4 = 81
+(5.3): X = 120: pairs 1600, (X-14-28)^2/4 = 1521
+(5.3): X = 240: pairs 10000, (X-14-28)^2/4 = 9801
