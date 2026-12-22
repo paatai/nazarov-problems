@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+L=8 p=0.60 trials=30: two ends can be joined in 30; mean number of strands 72, mean share of open sites on strands 0.75
+L=12 p=0.60 trials=19: two ends can be joined in 19; mean number of strands 178, mean share of open sites on strands 0.73
+L=16 p=0.60 trials=12: two ends can be joined in 12; mean number of strands 332, mean share of open sites on strands 0.70
+L=12 p=0.45 trials=20: two ends can be joined in 20; mean number of strands 124, mean share of open sites on strands 0.60
+L=16 p=0.45 trials=12: two ends can be joined in 12; mean number of strands 226, mean share of open sites on strands 0.55
+L=20 p=0.45 trials=6: two ends can be joined in 6; mean number of strands 359, mean share of open sites on strands 0.53
+L=24 p=0.40 trials=5: two ends can be joined in 5; mean number of strands 457, mean share of open sites on strands 0.43
+L=24 p=0.60 trials=6: two ends can be joined in 6; mean number of strands 780, mean share of open sites on strands 0.68

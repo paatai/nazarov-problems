@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Verification of the examples in Proposition 8.1 of the paper (inequalities that fail) in ball arithmetic (python-flint, Arb).
+# Verification of the examples in Proposition 1.4 of the paper (inequalities that fail) in ball arithmetic (python-flint, Arb).
 # Every quantity is computed from the definitions: hat mu(q) = int conj(zeta)^q dmu, delta = exp(-2 sum hat mu(q) z^q), the minimizer v of |v| with
 # v(0) = 1 and (delta v)^(k) = 0 for k in K, then |v|^2, |v(zeta)|, int |v|^2 dmu, and Psi_n, Lambda(M,n), D(M,n) from exp(2Mz/(1-z)) = sum E_q z^q.
 # (a) is also checked, and (d) is checked, in exact rational arithmetic. The ball inequalities are certified, since the balls separate. Run: python3 verify_examples.py

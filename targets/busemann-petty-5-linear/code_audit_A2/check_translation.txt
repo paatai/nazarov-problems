@@ -1,0 +1,4 @@
+# Curated by Paata Ivanisvili
+n=6 (A2 type), 1484 points (0 with theta_2 > 0): largest relative difference V2: 1.9e-09, V1: 1.0e-08
+n=7 (A2 type), 1588 points (0 with theta_2 > 0): largest relative difference V2: 1.2e-09, V1: 1.1e-09
+n=5 (A3 type), 1795 points (7 with theta_2 > 0): largest relative difference V2: 1.8e-09, V1: 3.3e-09

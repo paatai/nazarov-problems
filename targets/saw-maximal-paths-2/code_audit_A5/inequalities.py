@@ -55,3 +55,12 @@ check("J >= M/5", all(mpf(4 * M - 29) / 19 >= mpf(M) / 5 for M in range(150, 500
 check("6.3: 1/20 < 1/16 and 24/400 < 1/16", mpf(1) / 20 < mpf(1) / 16 and mpf(24) / 400 < mpf(1) / 16)
 check("6.3: 1 - 1/8 - 1/16 - 1/16 = 3/4 and (3/4)/17^d > 1/(2*17^d)", 1 - mpf(1) / 8 - mpf(2) / 16 == mpf(3) / 4)
 print("all inequalities hold:", ok)
+
+# Report A5, Section 4: explicit p_1(d) = 1 - 80^(-25)/(2d+1). With t = ((2d+1)(1-p))^(1/25) = 1/80 the bound is t^25 + sum_{l>=4} l^2 8^l t^(l-1).
+t = mpf(1) / 80
+S = t ** 25 + sum(mpf(l) ** 2 * mpf(8) ** l * t ** (l - 1) for l in range(4, 400))
+print("Section 4 of the report: probability that no path of full sites exists <=", mp.nstr(S, 5))
+check("bound < 1/2", S < mpf(1) / 2)
+# comparison with q_0(d) of saw-maximal-paths-4, Lemma 6.1 (D_1 >= 4): log q_0 <= -17^d (d + 2 + d log 3) < log(80^(-25)/(2d+1)) for d = 2,...,60
+check("q_0(d) < 1 - p_1(d)", all(-mpf(17) ** e * (e + 2 + e * log(mpf(3))) < -25 * log(mpf(80)) - log(mpf(2 * e + 1)) for e in range(2, 61)))
+print("all checks, with the report's Section 4:", ok)

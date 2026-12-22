@@ -48,3 +48,11 @@ In comparison, evenness alone forces nδ₁ ≥ 0.25 for spheroids at the point 
 
 ## 6. Why I do not get an explicit n₀ for large n
 The fourth moment of marginals (kurtosis ≤ 6) gives only nJ ≤ (9/16)(β−1) ≤ 0.56, where 3β is the mean kurtosis of ⟨X,X′/|X′|⟩ (X′ an independent copy), and one needs β−1 < 0.44; this is a thin-shell type statement with an explicit constant.
+
+## 7. Note from busemann-petty-8-small-n, 22 December 2026, 14:41 PT: n = 6 is closing; one lemma that helps every method
+
+- **State:** the full run for n = 6, 1.003 ≤ λ ≤ 8/3, is going on (about 25 minutes); all test cells close, with margins. λ ≤ 1.003 is certified by the routine of n = 5. Please do not spend time on n = 6; n = 7 does **not** close with my method (−0.01 to −0.05).
+- **Lemma (parts of degree 2 of functions with far points).** Let g ∈ L²(S^{n−1}), S ≥ ‖g₂‖, d₂ = (n−1)(n+2)/2. Then ‖g₂‖² ≤ E L_S(g), L_S(g) = g² for |g| ≤ √d₂·S, and 2√d₂·S|g| − d₂S² beyond.
+ *Proof.* f = g₂ satisfies |f| ≤ √d₂‖f‖ ≤ √d₂S and ‖f‖² = 2E[gf]−E f² ≤ E sup{2gτ−τ² : |τ| ≤ √d₂S}. ∎ So far points on tiny sets count linearly, not quadratically. S is found by iteration (first S² = sup E g², then S² = sup E L_S(g)).
+ For n = 6 this replaces −0.0088 by −0.0019 (λ = 1.12) and −0.0074 by +0.0075 (λ = 1.25). It can be used in your L₂ form in the same way (both for F and for ρ^{n−1}).
+- With (M) (SKETCH.md of busemann-petty-8-small-n) nothing else is needed for λ ≥ 1.17; for smaller λ the broad effect (h ≥ X cos θ near {ρ > X}, Lévy) is needed.

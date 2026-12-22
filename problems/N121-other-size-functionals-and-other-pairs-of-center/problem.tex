@@ -47,7 +47,7 @@ version \cite{NRY25}. The question is Problem A25 of Croft--Falconer--Guy \cite[
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial. We study the ten pairs formed from five centres (centroid, boundary centroid, Steiner point,
 incentre, circumcentre) and four sizes (width in a fixed direction, diameter, mean width, circumradius). For the \emph{directional width} the sharp constants are determined for all ten pairs in every dimension $d\ge2$. For all four sizes and every $d$ they are determined for
 the pairs (centroid, incentre), (boundary centroid, incentre), (incentre, circumcentre) and (centroid, boundary centroid); for the last pair the width and the diameter are due to \cite{NRY25} and \cite{MRTY26}. For the \emph{centroid and the circumcentre} we have the sharp constant relative to the circumradius in every dimension $d\ge3$ (for $d=2$ it is due to Dutkevich and Scott; one
-step of our proof is a rigorous computation) and relative to the mean width in every dimension $d\ge4$, and an asymptotic formula for the constant relative to the diameter as $d\to\infty$. For the \emph{Steiner point} against the incentre and the circumcentre the plane is settled except for one entry. The table in Section~\ref{sec:own} gives all constants, the optimal bodies, and what is open.
+step of our proof is a rigorous computation) and relative to the mean width in every dimension $d\ge4$. Relative to the diameter we have it for $d=3$ (for $d=2$ it is due to Eggleston; the last step of our proof is again a rigorous computation), and an asymptotic formula as $d\to\infty$. For the \emph{Steiner point} against the incentre and the circumcentre the plane is settled except for one entry. The table in Section~\ref{sec:own} gives all constants, the optimal bodies, and what is open.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -151,8 +151,8 @@ $c(\partial K)$, $i$&$\frac{d-1}d$&$\frac{d-1}d$&$\frac{d-1}{d\,\gamma_d}$&$\fra
 &\multicolumn{4}{l|}{\footnotesize strict; optimal: thin cones E1}\\\hline
 $i$, $o$&\two{$\frac12$ if $d=2$}{$1$ if $d\ge3$}&$\sqrt{\frac{d-1}{2d}}$&$\frac1{2\gamma_d}$&$1$\\
 &\multicolumn{4}{l|}{\footnotesize strict, but equality occurs for the width if $d=2$; optimal: E2}\\\hline
-$c(K)$, $o$&$\frac{d-1}d$&\two{$\frac12c_2$ if $d=2$}{open if $d\ge3$}&\two{$\frac{d-1}{2(d+1)\gamma_d}$ if $d\ge4$}{open if $d\le3$}&$c_d$\\
-&\multicolumn{4}{l|}{\footnotesize strict, but equality occurs for $\diam K$ and $R$ if $d=2$; optimal: E3 (width), E4 ($\overline w$), E5 ($R$)}\\\hline
+$c(K)$, $o$&$\frac{d-1}d$&\two{$\frac12c_d$ if $d\le3$}{open if $d\ge4$}&\two{$\frac{d-1}{2(d+1)\gamma_d}$ if $d\ge4$}{open if $d\le3$}&$c_d$\\
+&\multicolumn{4}{l|}{\footnotesize strict, except for $\diam K$ and $R$ if $d=2$; optimal: E3 (width), E4 ($\overline w$), E5 ($\diam K$, $R$)}\\\hline
 $c(\partial K)$, $o$&$\frac{2d-3}{2d-2}$&open&open&open\\
 &\multicolumn{4}{l|}{\footnotesize strict; optimal: E3}\\\hline
 $s(K)$, $c(K)$&$\frac{d-1}d$&open&open&open\\
@@ -193,10 +193,10 @@ Let $K\subset\R^d$ be a convex body, and let $\Delta_d$ be the supremum of $|g-o
 \item[(b)] If $d\ge4$, then $|g-o|<\frac{d-1}{2(d+1)\gamma_d}\,\overline w(K)$. The constant is sharp also in the class of bodies with $\diam K=2R$. For $d=2$ this inequality is false for some bodies with $\diam K=2R$.
 \item[(c)] $\displaystyle\Delta_d=\frac1{\sqrt2}\Bigl(1-\frac4d\Bigr)+O(d^{-3/2})$ as $d\to\infty$. For every $d\ge2$ we have $\frac12c_d\le\Delta_d\le\sqrt{d/(2d+2)}\,c_d$; moreover $\Delta_d>\frac1{\sqrt2}\cdot\frac{d-1}{d+3}$ if $d\ge3$, and $\Delta_d>\frac12\cdot\frac{d-2}{d-1}>\frac12c_d$ if $d\ge5$.
 \item[(d)] Let $K_d\subset\R^d$ be convex bodies with $|g-o|\ge\frac1{\sqrt2}\bigl(1-\frac{4+o(1)}d\bigr)\diam K_d$ as $d\to\infty$. Then $\diam K_d=\sqrt2\,\bigl(1+\frac{1+o(1)}d\bigr)R$, and every set of contact points of $K_d$ with $o$ in its convex hull has at least $\bigl(\frac12-o(1)\bigr)d$ elements.
-% PLACE (diameter, d = 3)
+\item[(e)] If $d=3$, then $|g-o|<\frac12c_3\diam K$. So $\Delta_3=\frac12c_3=0.29854\ldots$; this is the analogue in space of Eggleston's theorem $\Delta_2=\frac12c_2$.
 \end{itemize}
 \end{theorem}
-\noindent So $c_d$ is the best constant for the circumradius in every dimension $d\ge2$; $c_d=1-\frac{1+o(1)}d$ as $d\to\infty$. The last step of the proof of (a) is a rigorous computation. Without a computer we can prove that $(d+1)^2|g-o|^2+2R\,|g-o|\le(d^2-1)R^2$ for every $K$ and every $d\ge2$, in particular $|g-o|<\sqrt{(d-1)/(d+1)}\,R$, and that $|g-o|\le c_dR$ if $K$ is
+\noindent So $c_d$ is the best constant for the circumradius in every dimension $d\ge2$; $c_d=1-\frac{1+o(1)}d$ as $d\to\infty$. The last steps of the proofs of (a) and (e) are rigorous computations. Without a computer we can prove that $(d+1)^2|g-o|^2+2R\,|g-o|\le(d^2-1)R^2$ for every $K$ and every $d\ge2$, in particular $|g-o|<\sqrt{(d-1)/(d+1)}\,R$, and that $|g-o|\le c_dR$ if $K$ is
 invariant under a half-turn or if $\diam K=2R$ and $d\ge100$. For $d=3$ the convex hulls of a cap of the ball and two antipodal points, which are extremal in the plane, are not extremal: they satisfy $|g-o|<0.58R$.
 
 \begin{theorem}[three further inequalities]\label{t:more}
@@ -274,6 +274,29 @@ $\frac{d-n}{d-n+1}\bigl(\frac{n+1}{n+2}\bigr)^{1/2}$; take $n\approx\frac d2$, o
 points satisfy $\ip{p_i}{p_j}\ge-\delta$; this implies that no eigenvalue of $N=\sum\lambda_j\,p_j\otimes p_j$ is greater than $\delta$, and hence $\tau\ge\mathbb E(w+b)$ with $b(x)^2=\sum\lambda_j\ip{x-g}{p_j}^2$. The divergence theorem for suitable vector fields $\psi_j(x)(x-p_j)$ gives $\mathbb E(w+b)\ge\frac4{d+2}$ up to $O(d^{-3/2})$.
 (A few contact points, of small total weight, have to be treated separately.)
 
+\smallskip\emph{Centroid and circumcentre, diameter, $d=3$.} Let $o=0$, $R=1$, $D=\diam K$, $v=g/|g|$, and suppose that $|g|\ge\frac12c_3D$; then $D<2$ by (a). Let $-av$, $a\ge0$, be the last point of the ray $\{-tv:t\ge0\}$ in the convex hull of the contact points. It is a convex combination of three contact points $p_1,p_2,p_3$, and up to
+isometries $(p_1,p_2,p_3,v)$ depends on five parameters. We know that $D\ge|p_i-p_j|$, $D^2\ge\frac83$ (Jung) and, by \eqref{e:tool}, $4|g|\le3\min\{1,D+\ip{p_i}v\}+\ip{p_i}v$.
+
+\emph{Sections through a chord.} Let $p,q$ be two of the three points and $\rho=\frac12|p-q|$. Move $\frac12(p+q)$ to the origin and divide by $\rho$. Then $K$ becomes a body $K'$ that contains $\pm e$, $e=(p-q)/(2\rho)$, and the image $z=-(p+q)/(2\rho)$ of $o$; $z\perp e$ and $|x-z|^2\le1+|z|^2$ on $K'$. For a unit vector $\omega\perp e$ let
+$K_\omega=\{(x,r):r\ge0,\,xe+r\omega\in K'\}$ and $f(\omega)=\int_{K_\omega}r\,dx\,dr$. The planar convex set $K_\omega$ lies between the chord $[-1,1]\times\{0\}$ and an arc of a circle, $x^2+r^2\le1+2\kappa r$ with $\kappa=\ip z\omega$. Let $M(\omega)$ be the largest value that $\ip{xe+r\omega}v$ can have at the centroid, for the density $r$, of such a set. Then
+\[
+\int f(\omega)\,E(\omega)\,d\omega\ge0,\qquad E(\omega)=M(\omega)-\ip zv-\frac{c_3D}{2\rho}.
+\]
+
+\emph{The planar problem.} The value $M(\omega)$ belongs to the convex hull of the chord and one arc of the circle, so it is an explicit function; $M(\omega)\le c_3+0.7\max\{\kappa,0\}$ if $\kappa\le0.15$. Hence the set $W=\{E\ge0\}$ contains only directions $\omega$ near the projection of $v$, or it is empty.
+
+\emph{The sections are coupled.} By a theorem of K.~Ball \cite{Bal88} the set $G=\{r\omega:0\le r^2\le f(\omega)\}$ is convex. As $K_\omega$ contains the triangle with the base $[-1,1]\times\{0\}$ and any given point of $K_\omega$ as apex, $G$ contains $\frac1{\sqrt3}$ times the projection of $K'$ to $e^\perp$. Let $A\in G$ be the point that comes in this way from $o$ or from the third
+contact point, let $\Phi(\omega)$ be the largest possible value of $f(\omega)$, and $\theta^2=\sup_Wf/\Phi$. Then $f\le\theta^2\Phi$ on $W$. On the other hand $G$ contains, up to an arbitrarily small error, $\theta T$ for a triangle $T$ with the vertices $0$, $A$ and $\Phi(\omega_*)^{1/2}\omega_*$, $\omega_*\in W$; so $f\ge\theta^2\varrho_T^2$ outside $W$, where $\varrho_T$ is the radial function of $T$. Therefore the assumption is false if
+\begin{equation}\label{e:PN}
+\int_W\Phi\,E\,d\omega<\inf_{\omega_*\in W}\int_{W^c}\varrho_T^2\,|E|\,d\omega .
+\end{equation}
+
+\emph{The end.} First let $0<b=|z|=|p+q|/|p-q|\le0.15$ and $\ip qv\le\ip pq\ip pv$, and replace $D$ by $2\rho$ in the definition of $E$. Then $\ip zv\ge-b^2$, and $W$ is empty or \eqref{e:PN} holds: for $b\le0.01$ the left side is at most $1.26\,b^3$ and the right side at least $0.049\,b^2$; for $0.01\le b\le0.15$ this was verified by a rigorous
+computation. So for every unit vector $v$ and all contact points $p,q$ with $|p+q|\le0.15\,|p-q|$ and $\ip qv\le\ip pq\ip pv$ we have $\ip gv<\frac12c_3|p-q|$ (for $q=-p$ by (a)). The set of all $(p_1,p_2,p_3,v)$ is covered by about ten million boxes. For each box interval arithmetic shows that the restrictions on $D$, $|g|$, $p_i$ and $v$ given above cannot hold, or
+that the inequality just proved applies to one of the pairs, or that for one of the three chords $W$ is empty or \eqref{e:PN} holds.
+
+A second proof does not need Ball's theorem. It uses also the sections of $K$ by the half-planes bounded by the line $\R v$, which contain $g$ and a point of the triangle $p_1p_2p_3$, and the inequality \eqref{e:gt}. Its last step, too, is a covering of the five-dimensional set.
+
 \smallskip\emph{The two centroids.} Our proof of the bound with $D_d$ was written before we read \cite{MRTY26} and turned out to follow the same route: chords in all directions, as for Theorem~\ref{t:more}(c) below, and then the localization lemma of Lov\'asz and Simonovits \cite[Lemma~2.1]{KLS95}, which leaves an
 inequality on $[0,1]$. The bound by $\overline w(K)$ follows because $K$ contains a segment of length $\diam K$.
 
@@ -284,13 +307,12 @@ $\int_0^\pi h_K(-\theta)\sin t\,dt\ge\cos\tau+\frac\pi2\sin^2\tau\ge1$. So $|s(K
 $k(\beta)$ of $h_K$ over the $\theta$ with angle $\beta$ to $e$ is such that $k(\beta)/\cos\beta$ does not decrease on $[0,\frac\pi2)$; there the weight changes its sign once, from $-$ to $+$, and its integral against $\cos\beta$ is zero.
 
 \subsection*{How it was checked}
-Every statement of Theorems~\ref{t:tab}--\ref{t:more} that is not quoted from the literature was checked twice: one reader went through the proof line by line and tested the statement with own programs, and another reader, who knew only the statement, found a proof. In one case, Theorem~\ref{t:go}(a) for $d\ge4$, the second reader was also given an outline of the steps, but wrote all
-proofs and the program anew. (Only the entries $2D_d$ and, for $i$ and $o$, $1/(2\gamma_d)$ were not treated separately; they are immediate consequences.) For Theorem~\ref{t:go}(a) there is a further proof if $3\le d\le9$, by another author and with another method, and a third one if $d=3$. The results on $c(\partial K)$ and $i$, on $s(K)$ and $o$, and Theorem~\ref{t:go}(b) for bodies with $\diam K=2R$ were
-also found by two authors independently. A rigorous computation (interval arithmetic) is a part of the proofs only for Theorem~\ref{t:go}(a), where three independent programs were used, and for Theorem~\ref{t:go}(b) if $d=4,5,6$, where each of the two proofs has its own programs. The bound $\Delta_d\le\sqrt{d/(2d+2)}\,c_d$ uses Theorem~\ref{t:go}(a).
+Every statement of Theorems~\ref{t:tab}--\ref{t:more} that is not quoted from the literature was checked twice: one reader went through the proof line by line and tested the statement with own programs, and another reader, who knew only the statement, found a proof. In two cases the second reader had also seen an outline of the steps. For Theorem~\ref{t:go}(a), $d\ge4$, all proofs and the program were nevertheless written anew; for Theorem~\ref{t:go}(e) the second reader found a different proof, the second one mentioned above. (Only the entries $2D_d$ and, for $i$ and $o$, $1/(2\gamma_d)$ were not treated separately; they are immediate consequences.) For Theorem~\ref{t:go}(a) there is a further proof if $3\le d\le9$, by another author and with another method, and a third one if $d=3$. The results on $c(\partial K)$ and $i$, on $s(K)$ and $o$, and Theorem~\ref{t:go}(b) for bodies with $\diam K=2R$ were
+also found by two authors independently. A rigorous computation (interval arithmetic) is a part of the proofs only for Theorem~\ref{t:go}(a), where three independent programs were used, for Theorem~\ref{t:go}(b) if $d=4,5,6$, where each of the two proofs has its own programs, and for Theorem~\ref{t:go}(e). There the first reader repeated the whole covering with a second program; the covering of the second proof is partly done in machine numbers, with an estimate of the rounding errors. The bound $\Delta_d\le\sqrt{d/(2d+2)}\,c_d$ uses Theorem~\ref{t:go}(a).
 
 \subsection*{What remains open}
 \begin{itemize}
-\item[(1)] \emph{Centroid and circumcentre.} The value of $\Delta_d$ (diameter) for every fixed $d\ge3$; for $d\ge5$ the number $\frac12c_d$ is not the answer. The mean width for $d=2$, where the constant is larger than $\frac\pi{12}$, and for $d=3$, where it lies between $\frac12$ and $c_3$ (bodies E4; Theorem~\ref{t:go}(a) and Linhart's inequality).
+\item[(1)] \emph{Centroid and circumcentre.} The value of $\Delta_d$ (diameter) for every fixed $d\ge4$. For $d=4$ we do not know whether it is $\frac12c_4$; for $d\ge5$ the number $\frac12c_d$ is not the answer. The mean width for $d=2$, where the constant is larger than $\frac\pi{12}$, and for $d=3$, where it lies between $\frac12$ and $c_3$ (bodies E4; Theorem~\ref{t:go}(a) and Linhart's inequality).
 \item[(2)] \emph{Boundary centroid and circumcentre}, relative to the diameter, the mean width and the circumradius. The best constant for $R$ is at most $1-\frac1{2d}$ (use Theorem~\ref{t:more}(a) for a lowest point $p$ and $|K|<|\partial K|\,(h_K(u)-\ip{c(\partial K)}u)$), and at least $c_{d-1}$ if $d\ge3$ (thin cylinders).
 \item[(3)] \emph{Steiner point}: against the two centroids relative to the diameter, the mean width and the circumradius; against an incentre or the circumcentre relative to the diameter and the circumradius if $d\ge3$; against the circumcentre relative to the mean width. For the mean width Theorem~\ref{t:more}(b) gives the upper bound $\frac1{2\gamma_d}$ in all cases.
 \end{itemize}
@@ -302,15 +324,17 @@ also found by two authors independently. A rigorous computation (interval arithm
 \texttt{targets/centroid-circumcentre-2/AUDIT.md} (boundary centroid, widths with the circumcentre, Theorems~\ref{t:go}(b), \ref{t:more}(a), (c)),\\
 \texttt{targets/centroid-circumcentre-3/AUDIT.md} (Steiner point, Theorem~\ref{t:more}(b)),\\
 \texttt{targets/centroid-circumcentre-diameter-large-d/AUDIT.md} (Theorem~\ref{t:go}(c), (d)),\\
+\texttt{targets/centroid-circumcentre-diameter/AUDIT.md} (Theorem~\ref{t:go}(e)),\\
 \texttt{targets/centers-mean-width/AUDIT.md} (Steiner point and centroid, bodies of revolution).
 
 \noindent Paper on the older results: Curated by Paata Ivanisvili, \emph{The Steiner point, the centroid and the boundary centroid of a convex body: sharp width
 bounds} (\texttt{paper/centers-mean-width/main.pdf}, 19~pp.; paper final, passed two independent paper audits; Version~1.2 has an added note on Theorem~\ref{t:more}(c) and on the first row of the table, which was not part of the audits).
 
-\noindent Paper on Theorems~\ref{t:tab}--\ref{t:more}: Curated by Paata Ivanisvili, \emph{Sharp bounds for the distances between five centres of a convex body} (\texttt{paper/centres-of-convex-bodies/main.pdf}, 26~pp.; paper final, passed two independent paper audits). It contains Theorem~\ref{t:tab} (the first row of the table and the row $s(K)$, $c(K)$ are quoted), Theorem~\ref{t:go} without the statement on half-turns, and Theorem~\ref{t:more}(a), (b), all with complete proofs, and two additions, each checked by two readers: Sz.-Nagy's bound for $c(\partial K)$ holds, and is sharp, in every dimension; and for $s(K)$, $i$ and $R$ the best constant is at least $1.1153\ldots$ if $d\ge3$, not $1$ as in the plane.
+\noindent Paper on Theorems~\ref{t:tab}--\ref{t:more}: Curated by Paata Ivanisvili, \emph{Sharp bounds for the distances between five centres of a convex body} (\texttt{paper/centres-of-convex-bodies/main.pdf}, 26~pp.; paper final, passed two independent paper audits). It contains Theorem~\ref{t:tab} (the first row of the table and the row $s(K)$, $c(K)$ are quoted), Theorem~\ref{t:go} without the statement on half-turns and without (e) (this case, also in the table, is only mentioned in a remark), and Theorem~\ref{t:more}(a), (b), all with complete proofs, and two additions, each checked by two readers: Sz.-Nagy's bound for $c(\partial K)$ holds, and is sharp, in every dimension; and for $s(K)$, $i$ and $R$ the best constant is at least $1.1153\ldots$ if $d\ge3$, not $1$ as in the plane.
 
 \small
 \begin{thebibliography}{MRTY26}
+\bibitem[Bal88]{Bal88} K.~Ball, \emph{Logarithmically concave functions and sections of convex sets in $\R^n$}, Studia Math. \textbf{88} (1988), no.~1, 69--84, DOI 10.4064/sm-88-1-69-84.
 \bibitem[BCP97]{BCP97} M.~Baronti, E.~Casini, P.~L.~Papini, \emph{Centroids, centers, medians: what is the difference?},
 Geom. Dedicata \textbf{68} (1997), 157--168, DOI 10.1023/A:1004934900506.
 \bibitem[BGR25]{BGR25} R.~Brandenberg, B.~Gonz\'alez Merino, M.~Runge, \emph{A complete system of inequalities for the diameter, in-, and

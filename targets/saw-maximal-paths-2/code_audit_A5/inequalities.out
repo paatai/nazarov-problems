@@ -1,2 +1,4 @@
 all conditions 'd large' hold from about d = 54453 on; the interval for p is empty for log d < 200
 all inequalities hold: True
+Section 4 of the report: probability that no path of full sites exists <= 0.15133
+all checks, with the report's Section 4: True

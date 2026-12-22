@@ -1,7 +1,7 @@
 // Curated by Paata Ivanisvili
 // Statement 1: exclusion of all configurations of three contact points (report, Section 5).  Boxes (s1,s2,s3,D12,D23), D31 = 2 pi - D12 - D23.
 // Rounding: the planar table is computed with iv.h.  Everything else uses machine numbers of size <= 10 in at most a few hundred operations per
-// quantity, so every rounding error is below 1e-11; all decisions are made with the safety distance SL = 1e-9.
+// quantity, so every rounding error in a compared quantity is below 1e-10 (see the report, end of Section 5); all decisions are made with the safety distance SL = 1e-9.
 #include "iv.h"
 #include <cstring>
 #include <cstdint>

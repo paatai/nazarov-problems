@@ -81,7 +81,7 @@ int main(int argc, char **argv) {
         vector<char> open(n); for (int i = 0; i < n; ++i) open[i] = un(g) < p;
         vector<pair<int, int>> L; vector<char> taken(n, 0); int links = 1 + g() % 2;
         for (int l = 0; l < links; ++l) {
-            int z = g() % n; if ((!open[z] && !plant) || taken[z]) continue; int a = z, len = g() % (plant ? plant : 14), dir = g() % (2 * d); taken[z] = 1; if (plant) open[z] = 1;
+            int z = g() % n; if ((!open[z] && !plant) || taken[z]) continue; int a = z, len = g() % (plant ? plant : 14), dir = plant ? g() % (2 * d) : 0; taken[z] = 1; if (plant) open[z] = 1;
             for (int k = 0; k < len; ++k) { if (plant) { int x[3]; co(z, x); if (g() % 4 == 0) dir = g() % (2 * d); x[dir / 2] += dir % 2 ? 1 : -1; if (x[dir / 2] < 0 || x[dir / 2] >= S[dir / 2] || taken[id(x)]) { dir = g() % (2 * d); continue; } z = id(x); taken[z] = 1; open[z] = 1; continue; } VI c; for (int w : nb[z]) if (open[w] && !taken[w]) c.push_back(w); if (c.empty()) break; z = c[g() % c.size()]; taken[z] = 1; }
             L.push_back({a, z});
         }

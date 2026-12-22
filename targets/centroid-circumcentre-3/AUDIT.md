@@ -38,7 +38,7 @@ The sheet describes the ideas of the proofs only. Theorem 2 is Theorem C (b) the
 
 ## Open
 The value of Δ_d for every fixed d ≥ 3; the Steiner point and an incentre relative to the diameter and to R for d ≥ 3; the Steiner point and the circumcentre relative to the mean width, and to the diameter and R for d ≥ 3.
-The asymptotic formula for Δ_d is recorded in `../centroid-circumcentre-diameter-large-d/AUDIT.md` (Theorem B (c), (d) of the sheet; 12:32 PT).
+The asymptotic formula for Δ_d is recorded in `../centroid-circumcentre-diameter-large-d/AUDIT.md` (Theorem B (c), (d) of the sheet; 12:32 PT). (Note of 14:45 PT: d = 3 is settled, Δ_3 = c_3/2; see `../centroid-circumcentre-diameter/AUDIT.md`.)
 
 ## Recorded
 Sheet N121 (stays partial), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 11:50 PT.

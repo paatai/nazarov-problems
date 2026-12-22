@@ -256,3 +256,16 @@ the sector is larger than the gain inside. This is an inequality in five paramet
 ```
 In "What remains open", item (2): "The sharp bounds for the centroid and the circumcentre relative to the diameter, if d ≥ 4 (for d ≥ 5 the constant is larger than c_d/2) …".
 Bibliography: `\bibitem[Bal88]{Ball88} K.~Ball, \emph{Logarithmically concave functions and sections of convex sets in $\R^n$}, Studia Math. \textbf{88} (1988), no.~1, 69--84, DOI 10.4064/sm-88-1-69-84.`
+
+## 15. Errata after the audit
+
+(Added by the recorder on 22 December 2026, 14:45 PT. Nothing above this line was changed; the audited version has the md5 bdc951b2437c5c40af7e0ec666cbd58f. F1, F2: numbers of the fixes in `audit_hostile_A.md`.)
+
+1. **Lemma 3, a missing hypothesis (F1).** Add to the hypotheses: *4g_0 − sin ϑ ≥ 3κ cos ϑ*. In the proof replace the sentence on the intervals J'' ⊃ J' by: "The sets of φ ∈ [−φ_m,φ_m] where these expressions are positive are {cos(φ−ϑ) > x} with x = ((4g_0 ± sin ϑ)/3 − κ cos ϑ)/R, since ⟨X(φ),n⟩ = κ cos ϑ + R cos(φ−ϑ). By hypothesis x ≥ 0, so arccos x ≤ π/2. As 0 ≤ ϑ ≤ π/2 and φ_m < π, the components of this set around ϑ ± 2π do not meet [−φ_m,φ_m]. So the sets are intervals J'' ⊃ J'."
+   The hypothesis holds wherever Lemma 3 is used: at all 327691 nodes of the table x ≥ 0.285 for g_0 = U_ij (`code_audit_A/check_table.py`); in (S) and in Section S1 of the supplement 4g_0 − sin ϑ ≥ 4c_3 − 0.43 > 1.9 and 3κ ≤ 0.1.
+2. **Section 9, the comparison P < N (F2).** Replace the end of the paragraph "What is rigorous" ("and the rounding errors of these sums … are much smaller") by: "The sums P and N are computed with rounding to nearest. The smallest denominator of 1/ϱ in a successful comparison is 0.0036 in part A and 0.00094 in part B. So the relative rounding errors of P and N are below 10^{−11}, and the margin 10^{−9} is sufficient." (The two numbers come from a complete rerun of both parts with an instrumented copy of `cover.cpp`.) Moreover a second program, `code_audit_A/indep.cpp` and `indep_A.cpp`, with directed rounding in every operation and without the inequality (S), settles all boxes of both parts.
+3. **Section 9, number of boxes.** The 19702837 boxes of part B include the boxes that were bisected. The covering itself consists of the 9851419 settled boxes.
+4. **Section 9, "Independent checks (not used)".** 0.52 is not the largest value of P/N outside the range of Lemma A: at the regular triangle with v orthogonal to its plane P/N = 0.59 (`code_audit_A/check_regular.py`).
+5. **Section 5, table.** U_ij exceeds the true value by 10^{−7} at most nodes and by at most 9·10^{−6}. At the 10066 nodes with κ < 0 where J' lies to the right of the arc, φ_1 does not exist and the number V has no meaning; the bound follows from the first alternative of Lemma 3.
+6. **`cover.cpp`, line 91.** The comment should cite (3.2), not (6.2). (The file was not changed.)
+7. **References to the sheet.** The sheet was rewritten on the same day. Theorem `t:anti` is no longer on it; the planar inequality M̂(0,ϑ) ≤ c_3 is proved in `../centroid-circumcentre/constructor_A2.md` (proof of Theorem 7), and for d = 3 again in Section S1 of the supplement. The bodies of Section 8 are the bodies E5 of the sheet. Theorem 1 is Theorem B (e) of the sheet; the text proposed in Section 14 was not used word for word.

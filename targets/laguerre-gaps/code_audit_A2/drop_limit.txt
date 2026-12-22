@@ -1,0 +1,9 @@
+Gamma'=1.8 |F|=0.40 a0=0.47 l=0.5: trivial bound (G'-1)l=0.40; drop for s->inf 0.40 (eigenvalue 1.1e-04, part of |p|^2 on I 1.8e-04); s=10,1e2,1e3,1e4,1e6: -0.27 -0.27 -0.12 0.37 0.40
+Gamma'=1.8 |F|=0.40 a0=0.47 l=1.0: trivial bound (G'-1)l=0.80; drop for s->inf 0.80 (eigenvalue 1.1e-04, part of |p|^2 on I 1.8e-04); s=10,1e2,1e3,1e4,1e6: -0.53 -0.53 -0.34 0.69 0.80
+Gamma'=1.8 |F|=0.40 a0=0.47 l=2.0: trivial bound (G'-1)l=1.60; drop for s->inf 1.60 (eigenvalue 2.1e-05, part of |p|^2 on I 3.5e-05); s=10,1e2,1e3,1e4,1e6: -1.07 -1.07 -1.02 0.13 1.60
+Gamma'=3.5 |F|=0.15 a0=0.56 l=0.5: trivial bound (G'-1)l=1.25; drop for s->inf 1.25 (eigenvalue 2.0e-04, part of |p|^2 on I 2.3e-04); s=10,1e2,1e3,1e4,1e6: -0.22 -0.22 0.07 1.16 1.25
+Gamma'=3.5 |F|=0.15 a0=0.56 l=1.0: trivial bound (G'-1)l=2.50; drop for s->inf 2.51 (eigenvalue 3.1e-05, part of |p|^2 on I 3.6e-05); s=10,1e2,1e3,1e4,1e6: -0.44 -0.44 -0.38 0.87 2.51
+Gamma'=3.5 |F|=0.15 a0=0.56 l=2.0: trivial bound (G'-1)l=5.00; drop for s->inf 5.01 (eigenvalue 7.8e-08, part of |p|^2 on I 9.2e-08); s=10,1e2,1e3,1e4,1e6: -0.89 -0.89 -0.88 -0.86 2.12
+Gamma'=7.0 |F|=0.08 a0=0.48 l=0.5: trivial bound (G'-1)l=3.00; drop for s->inf 3.01 (eigenvalue 7.7e-06, part of |p|^2 on I 8.4e-06); s=10,1e2,1e3,1e4,1e6: -0.26 -0.26 -0.25 0.33 2.99
+Gamma'=7.0 |F|=0.08 a0=0.48 l=1.0: trivial bound (G'-1)l=6.00; drop for s->inf 6.02 (eigenvalue 6.8e-09, part of |p|^2 on I 7.4e-09); s=10,1e2,1e3,1e4,1e6: -0.52 -0.52 -0.52 -0.52 1.12
+Gamma'=7.0 |F|=0.08 a0=0.48 l=2.0: trivial bound (G'-1)l=12.00; drop for s->inf 8.71 (eigenvalue 6.8e-09, part of |p|^2 on I 7.4e-09); s=10,1e2,1e3,1e4,1e6: -1.04 -1.04 -1.04 -1.04 0.60

@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+(1) multipliers Table 1  rho in [0.751,1.276], max X 0.57, min eigenvalue of Q -1.41: left 1.6953343750 right 1.6953343749  difference 6.0e-12
+(1) multipliers Table 1  rho in [0.779,1.336], max X 0.41, min eigenvalue of Q -0.31: left 1.9965035590 right 1.9965035590  difference -1.7e-11
+(1) multipliers random   rho in [0.751,1.276], max X 0.57, min eigenvalue of Q -1.41: left 1.5526981021 right 1.5526981021  difference 1.9e-11
+(1) multipliers random   rho in [0.779,1.336], max X 0.41, min eigenvalue of Q -0.31: left 1.8024096567 right 1.8024096567  difference -1.8e-11
+(2) 1500 random (rho,v): smallest L_0/X 0.0110, L_1/X 0.0200, L_2/X 0.0154; smallest (L[A]-2^-9 X)/(X(1+tr Q+det Q)) 0.0109

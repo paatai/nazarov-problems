@@ -68,7 +68,7 @@ $\beta_f(b)=\inf\{\int_{\R_-\setminus\Sigma}|\hat f|^2:\Sigma\subset\R_-,\ |\Sig
 functions, and the problem is equivalent to asking whether $\liminf_{a,b\to\infty}e^{Cab}(\alpha_f(a)+\beta_f(b))=0$ forces $f\equiv0$.
 \begin{itemize}
 \item[(0)] \emph{Gaussian threshold.} For $f(x)=e^{-\pi x^2}$, $\liminf_{a,b\to\infty}e^{\pi ab}(\alpha_f(a)+\beta_f(b))=0$; so every admissible
-constant is larger than $\pi$, also in (1) below.
+constant is larger than $\pi$, also in (1) below. (By now a better bound is known: it is at least $\pi^2$, see the remark after item (12).)
 \item[(1)] \emph{The near window.} If $\liminf_{a,\Lambda\to\infty}e^{Ca\Lambda}(\Phi_a^2+\tau(\Lambda))=0$ for some $C>48\log2$ ($\approx33.3$), then
 $f\equiv0$. Consequently, if $\Psi\colon(0,\infty)\to[0,\infty]$ is decreasing with $|\hat f(\xi)|\le\Psi(|\xi|)$ for almost every $\xi<0$ and
 $\liminf_{a,b\to\infty}e^{Cab}(\Phi_a^2+\Psi_b^2)=0$ for some $C>48\log2$, then $f\equiv0$: for pointwise majorants of $\hat f$ the logarithm can be
@@ -157,7 +157,9 @@ are the point masses). For $K=\{k\}$ the conjecture says that
 |a_k|^2\le4\Bigl(\log\frac1{|a_0|}\Bigr)^2\sum_{i<k}|a_i|^2
 \]
 for all analytic functions $\sum a_iz^i$ without zeros in $\mathbb D$ that are bounded by $1$; the functions $\exp((z^k-1)/(z^k+1))$, which are extremal in
-Krzy\.z's conjecture $|a_k|\le2/e$ for the same class, give equality. Numerical searches found no violation of the conjecture.
+Krzy\.z's conjecture $|a_k|\le2/e$ for the same class, give equality. If $|a_0|$ is close to $1$, depending on $k$, the stronger inequality
+$|a_k|\le2|a_0|\log\frac1{|a_0|}$ is known: Peretz (1992) proved it for $\log\frac1{|a_0|}\le t_k$ with some $t_k>0$, and Stupin \cite{Stu} for $\log\frac1{|a_0|}\le\frac2{k-1}$; for Peretz's theorem and larger explicit ranges see \cite{Stu2}.
+So the conjecture is known for $K=\{k\}$ and $\mu(\mathbb T)\le\frac2{k-1}$. Numerical searches found no violation of the conjecture.
 
 (c) \emph{Structure of the cost.} Write $\hat\delta_\mu(q)$ for the Taylor coefficients of $\delta_\mu$, and let
 $B_{jk}=\sum_{i=0}^{\min(j,k)}\hat\delta_\mu(j-i)\overline{\hat\delta_\mu(k-i)}$ for $j,k\ge0$, $B[J]=(B_{jk})_{j,k\in J}$ and $K+i=\{k+i:k\in K\}$. If
@@ -246,8 +248,8 @@ increases.
 The verified statements carry the constants above. The paper (version~4) also proves, outside the verified record but with complete proofs
 checked by both paper audits, that $48\log2$ can be lowered to $32$ in (1) and $64$ to $16$ in (2), that (5) holds with the bounds
 $\sqrt2\,(2e)^n\rho^{1/4}$ for a comb and $\sqrt2\,(e/\ell)^n\rho^{\ell/2}$ for an arc of length $\ell$, and that every $C>128\,q\log(2eq)$ works
-in (6). Items (9)--(12) are not in the paper. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
-for $C\ge\pi^2$ (paper \emph{Sharp constants in one-sided uncertainty principles}, \texttt{paper/distributional-uncertainty-tail/main.pdf}, see N130; proofs checked by two paper audits).
+in (6). Items (9)--(11) are in the second paper named below, (12) is not. The best constants in the first statement of (1), and in (6) for $q=1$, are known by now: these statements hold exactly
+for $C\ge\pi^2$ (paper \emph{Sharp constants in one-sided uncertainty principles}, \texttt{paper/distributional-uncertainty-tail/main.pdf}, see N130; proofs checked by two paper audits). By Corollary~4(iv) of the same paper every admissible constant in the problem itself is at least $\pi^2$.
 
 \emph{Proof in brief.} Nazarov's proof periodizes $f\chi_E$ at a random scale of order $1/a$. This gives $h\in H^2$ with $\|h\|_2\le1$, small in
 $L^2(F)$ for a set $F$ with $|F|\ge\frac12$, whose coefficient at some position $N$ is of order $a^{-1/2}\int_Ef$ and whose coefficients below $N$
@@ -544,11 +546,11 @@ weight $\chi_F+\rho^2\chi_{\mathbb T\setminus F}$ it is a prediction problem tha
 prediction theory with missing observations (\cite{Nak}, \cite{Bon}, \cite{PIK}). For (8)(c) see also the known cases in Section~\ref{sec:prev}; for lacunary $Q$ in
 general we found it only for $f$ that vanish on an interval. As to (9), the duality is again the standard one of prediction theory, and the determinant formula in
 (c) is known (\cite{Bon}); the bound for $K=\{1,\dots,n\}$ is the classical majorant principle for the exponential, and also a case of a theorem of Rogosinski on
-subordinate functions \cite{Rog}. The reduction to one inequality for all heads, the conjecture in (b) and the statements in (d)--(f) are new as far as we can tell; we did not find
-the inequality for $|a_k|$ in (b) in the literature. For Krzy\.z's conjecture see \cite{MSUV}; a proof of it is contained in the recent preprint \cite{Zha}, which we have not checked.
+subordinate functions \cite{Rog}. The reduction to one inequality for all heads, the conjecture in (b) and the statements in (d)--(f) are new as far as we can tell; the inequality for $|a_k|$ in (b) is known if $|a_0|$ is close to $1$
+(see there), and otherwise we did not find it in the literature. For Krzy\.z's conjecture see \cite{MSUV}; a proof of it is contained in the recent preprint \cite{Zha}, which we have not checked.
 (10) is new as far as we can tell, except for clusters with one element; its tools are standard. (11)(a) is an application of Danskin's theorem \cite{Dan}. In the language of
 robust prediction theory the measures with the largest cost are least favourable spectral measures (compare Franke \cite{Fra}); for the $n$-th coefficient of zero-free bounded functions extremal measures with at most $n$ atoms are due to
-Hummel, Scheinberg and Zalcman \cite{HSZ}. The formulas in (11)(a) and (c) and the condition in (d) are new as far as we can tell.
+Hummel, Scheinberg and Zalcman \cite{HSZ}, and for general holomorphic functionals of finitely many coefficients see \cite{ILV}. The formulas in (11)(a) and (c) and the condition in (d) are new as far as we can tell.
 (12) is new as far as we can tell; (12.5) is of the type of Nicholson's formula for Bessel functions, and equivalent product formulas for Whittaker functions are known (Erd\'elyi 1938; compare Volkmer \cite{Vol}).
 No published improvement of the logarithmic factor is known.
 
@@ -566,7 +568,7 @@ factor $\log\log ab$ in (3).
 
 {\raggedright
 Audit records: \texttt{targets/semi-one-sided/AUDIT.md} for (0)--(6), \texttt{targets/semi-one-sided-2/AUDIT.md} for (7), \texttt{targets/semi-one-sided-4/AUDIT.md} for (8), \texttt{targets/semi-one-sided-5/AUDIT.md} for (9), \texttt{targets/semi-one-sided-6/AUDIT.md} for (10), \texttt{targets/semi-one-sided-maximizers/AUDIT.md} for (11), \texttt{targets/laguerre-gaps/AUDIT.md} for (12).\\
-Paper: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$.\par}
+Papers: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided/main.pdf}, version~4, 32~pp.; paper final, passed two independent paper audits). It contains (0)--(8), and two extensions of (8): the uniqueness theorem in (c) holds for every set of positive measure, and for $k_j=\lfloor(3/2)^j\rfloor$ the inequality in (4) holds already when $|F|>\frac34$. Curated by Paata Ivanisvili, \emph{An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem} (\texttt{paper/semi-one-sided-extremal/main.pdf}, 14~pp.; paper final, passed two independent paper audits). It contains (9)--(11).\par}
 
 \begin{thebibliography}{99}
 \bibitem{N93} F.~L.~Nazarov, \emph{Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type}, Algebra i Analiz \textbf{5} (1993), no.~4, 3--66 (Russian); English transl.\ St.\ Petersburg Math.\ J.\ \textbf{5} (1994), no.~4, 663--717.
@@ -588,5 +590,8 @@ Paper: Curated by Paata Ivanisvili, \emph{On the logarithmic factor in Nazarov's
 \bibitem{Fra} J.~Franke, \emph{Minimax-robust prediction of discrete time series}, Z.\ Wahrsch.\ Verw.\ Gebiete \textbf{68} (1985), no.~3, 337--364, DOI 10.1007/BF00532645.
 \bibitem{HSZ} J.~A.~Hummel, S.~Scheinberg, L.~Zalcman, \emph{A coefficient problem for bounded nonvanishing functions}, J.\ Anal.\ Math.\ \textbf{31} (1977), 169--190, DOI 10.1007/BF02813302.
 \bibitem{Vol} H.~Volkmer, \emph{The modulus of Whittaker functions}, preprint, 2016, arXiv:1608.04780.
+\bibitem{ILV} S.~M.~Instanes, A.~Llinares, D.~Vukoti\'c, \emph{On extremal problems related to the Krzy\.z conjecture}, unrefereed preprint, arXiv:2610.23817, version~2 (October 2026).
+\bibitem{Stu} D.~L.~Stupin, \emph{The sharp estimates of all initial Taylor coefficients in the Krzy\.z's problem}, in: Application of Functional Analysis in Approximation Theory, Tver, 2010, 52--60; arXiv:1104.3984.
+\bibitem{Stu2} D.~L.~Stupin, \emph{A new method of estimation of moduli of initial Taylor coefficients on the class of bounded non-vanishing functions}, Russian Universities Reports. Mathematics \textbf{29} (2024), no.~145, 98--120 (Russian), DOI 10.20310/2686-9667-2024-29-145-98-120.
 \end{thebibliography}
 \end{document}

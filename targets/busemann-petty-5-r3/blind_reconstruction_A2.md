@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A2: Theorems E, F, Proposition F′ (`blind_statements_A2.md`) and Theorem G with its Corollary (`blind_statements_A3.md`)
 
-22 December 2026, times in PT. Start 14:18; all proofs were found by 14:35, without the hints.
+22 December 2026, times in PT. Start 14:18. First version with all proofs 14:30, without the hints; tests and literature search after that; final version 14:42. The proofs did not change after the first version, except for wording.
 
 ## 0. Verdicts
 
@@ -26,7 +26,7 @@ No correction of the statements is needed. ε_n in Theorem G is not computed.
 
 ## 1. Conventions
 
-S = S^{n−1}, σ the normalized measure, E = E_σ. K is a convex body with 0 in its interior, φ = log ρ, ψ = log h, d = ψ − φ ≥ 0. For almost every u let x(u) = h(u)u + ∇h(u), R = |x(u)| = (h²+|∇h|²)^{1/2}; for almost every θ let u(θ) be the outer normal at ρ(θ)θ. Since ρ(θ)θ − (component along θ) …, the normal is u(θ) = (θ−∇φ(θ))/(1+|∇φ(θ)|²)^{1/2}. Hence
+S = S^{n−1}, σ the normalized measure, E = E_σ. K is a convex body with 0 in its interior, φ = log ρ, ψ = log h, d = ψ − φ ≥ 0. For almost every u let x(u) = h(u)u + ∇h(u), R = |x(u)| = (h²+|∇h|²)^{1/2}; for almost every θ let u(θ) be the outer normal at ρ(θ)θ. The gradient at θ of the gauge function y ↦ |y|/ρ(y/|y|) is ρ(θ)^{−1}(θ−∇φ(θ)), so u(θ) = (θ−∇φ(θ))/(1+|∇φ(θ)|²)^{1/2}. In the same way x(u) = h(u)(u+∇ψ(u)). Hence
 
 (1.1) |∇φ(θ)| = tan∠(θ,u(θ)), |∇ψ(u)| = tan∠(x(u),u), R/h = (1+|∇ψ|²)^{1/2}, ψ(u(θ)) = φ(θ) − ½log(1+|∇φ(θ)|²).
 
@@ -105,11 +105,11 @@ The left side of E(a) is E[|∇Y|²/(4Y²)] ≥ (4y₊²)^{−1}Σu_k. Multiply 
 
 Numerically m₄ > 0.041, m₆ > 0.048, m₈ > 0.025, m₁₀ > 0.021 (interval arithmetic, `check_constants.py`), and m_k ≥ m₁₀ for even k ≥ 12, because |λ_k| ≤ |λ₁₀|. So all u_k are 0, Y is constant, and K is a ball. ∎
 
-*Remark.* With β = 0.5, γ = 0.8, μ = 0.14 all m_k are positive for κ = 0.00515. Bernstein's inequality is not needed.
+*Remark.* With β = 0.5, γ = 0.8, μ = 0.14 all m_k are positive for κ = 0.00515, so F′ holds with e^{0.00515}. Bernstein's inequality is not needed.
 
 ## 4. Theorem F
 
-The hypothesis and the conclusion are invariant under linear maps (|TK∩v^⊥| = |det T||T^{−t}…| in the usual homogeneous form: h_{TK}(ξ) = h_K(Tᵗξ), and |TK∩ξ^⊥|/|ξ| = |det T|·|K∩(Tᵗξ)^⊥|/|Tᵗξ|). So let Q = B: B ⊂ K ⊂ (1+ε)B, ε = 0.001. Put ε′ = ((1+ε)²−1)/2 = 0.0010005 and δ₀ = 0.0018.
+The hypothesis and the conclusion are invariant under linear maps: h_{TK}(ξ) = h_K(Tᵗξ) for the homogeneous extension of h, and |TK∩ξ^⊥|/|ξ| = |det T|·|K∩(Tᵗξ)^⊥|/|Tᵗξ|. So let Q = B: B ⊂ K ⊂ (1+ε)B, ε = 0.001. Put ε′ = ((1+ε)²−1)/2 = 0.0010005 and δ₀ = 0.0018.
 
 **Lemma 2.** There is a symmetric S with tr S = 0 and (largest eigenvalue) − (smallest eigenvalue) < δ₀ such that for T = e^S the function ρ_{TK}² has no part of degree 2.
 
@@ -121,7 +121,7 @@ Since p+p′ varies by a factor of at most e^{2δ₀}, and E(θ₁²−θ₃²)�
 
 As e^{a₃}B ⊂ TB ⊂ TK ⊂ (1+ε)TB ⊂ (1+ε)e^{a₁}B, max ρ_{TK}/min ρ_{TK} ≤ (1+ε)e^{δ₀} < e^{0.0010+0.0018} < e^{0.00295}. By Proposition F′ TK is a ball, and K is an ellipsoid. ∎
 
-*Remark.* With ε = 0.0019, δ₀ = 0.0031 the same argument and κ = 0.00515 work. Brouwer's theorem is not needed.
+*Remark.* With ε = 0.0019, δ₀ = 0.0031 the same argument works together with κ = 0.00515, so F holds with 1.0019 in place of 1.001. Brouwer's theorem is not needed.
 
 ## 5. Theorem G and the Corollary
 
@@ -168,7 +168,7 @@ Let f = Σ_{k≤N}φ_k; its derivatives up to the third order are ≤ C_Nη. For
 (B) *Points between θ and u(θ).* For s ≥ 0 let y_s = ρ(θ)θ+su(θ), ζ_s = y_s/|y_s|, α_s = ∠(y_s,u(θ)), t_s = tan α_s. Then ⟨y_s,u⟩ = h(u)+s, and the part of y_s orthogonal to u does not depend on s. So t_s = h(u)t/(h(u)+s) ≤ 2t/(1+s), and |dζ_s/ds| = sin α_s/|y_s| ≤ 4t/(1+s)².
 *The distribution of ζ_s has a density ≤ C(1+s)^{n−1} with respect to σ.* For y_s ∈ ∂(K+sB), and ρ(θ)θ is the point of K nearest to y_s. The nearest point map is a contraction. So the set of the points ρ(θ)θ with ζ_s(θ) ∈ D has an (n−1)-dimensional measure of at most that of {y ∈ ∂(K+sB): y/|y| ∈ D}. The radial projections of ∂K and of ∂(K+sB) change the measure by factors that are bounded by C and by C(1+s)^{n−1}, because these bodies are close to balls with the radii 1 and 1+s.
 
-(C) *From ζ_s to u.* Let s > 0. For almost every θ g is differentiable at ζ = ζ_s, by (B). Let u = cos α ζ+sin α e, α = α_s. As h_M = e^{−g} is convex and homogeneous of degree 1, h_M(u) ≥ h_M(ζ)(cos α−sin α⟨∇g(ζ),e⟩). So g(u)−g(ζ) ≤ −log cos α−log(1−t_s⟨∇g(ζ),e⟩) ≤ ½t_s²+t_s⟨∇g(ζ),e⟩+Cηt_s². And P(u)−P(ζ) ≥ t_s⟨∇P(ζ),e⟩−C_Nηt_s². The difference is
+(C) *From ζ_s to u.* Let s > 0. For almost every θ g is differentiable at ζ = ζ_s, by (B). Let u = cos α ζ+sin α e with a unit vector e ⊥ ζ, α = α_s. As h_M = e^{−g} is convex and homogeneous of degree 1, h_M(u) ≥ h_M(ζ)(cos α−sin α⟨∇g(ζ),e⟩). So, by −log cos α = ½log(1+t_s²), −log(1−z) ≤ z+z² for |z| ≤ ½ and |∇g|² ≤ Cη, g(u)−g(ζ) ≤ −log cos α−log(1−t_s⟨∇g(ζ),e⟩) ≤ ½t_s²+t_s⟨∇g(ζ),e⟩+Cηt_s². By Taylor's formula P(u)−P(ζ) ≥ t_s⟨∇P(ζ),e⟩−C_Nηt_s². The difference is
 
  q(u)−q(ζ_s) ≤ ½t_s²+|∇q(ζ_s)|t_s+C_Nηt_s².
 
@@ -194,10 +194,21 @@ Finally (ρ^{n−1})₂ = 0 means (n−1)φ₂ = −F₂ with F from 5.3, so ‖
 **5.8. The Corollary.** If A_K is constant, then w is constant and there is equality in Theorem G. If dν = F(A_K)dν₀ with F ≥ 0 nondecreasing, then E_ν0F(e^w) = 1, and by Chebyshev's inequality for the two nondecreasing functions F(e^w) and w of w, E_νw = E_ν0[F(e^w)w] ≥ E_ν0[F(e^w)]·E_ν0w = E_ν0w. With Theorem G there is equality, and K is an ellipsoid. ∎
 (The case dS_K = c·vol(K∩u^⊥)^{n+1}du of Problem 8 is F(a) = c′a^{n+1}, since dν = h dS_K/(n|K|) and dν₀ = h^{−n}du/(n|K°|).)
 
-## 6. Tests (evidence only)
+## 6. Tests (evidence only, `code_blind_A2/`)
 
-`code_blind_A2/check_identities.py`: the two pointwise identities of Lemma 1, symbolically; (I1), (I2) for three smooth bodies by quadrature (agreement to 14 digits); 2.3 for b = 0.5, 0.2, 0.05. `check_constants.py`: 3.2–3.4 and the numbers of Lemma 2 in interval arithmetic.
+- `check_identities.py`: the two pointwise identities behind Lemma 1, symbolically; (I1), (I2) for three smooth bodies by quadrature (agreement to 14 digits); the equality in 2.3 for b = 0.5, 0.2, 0.05.
+- `check_constants.py`: 3.2–3.4, the numbers of Lemma 2, and the two remarks on 0.00515 and 1.0019, in interval arithmetic.
+- `check_bodies.py`: ten origin-symmetric polytopes in ℝ³ (random ones with 24 to 600 vertices, octahedron, cube, icosahedron, a fine polytope with two vertices moved out). Theorem E (a) held for all 60 random L in each case and five multiples of each. E log(h/ρ)/E|∇log h|² was between 0.32 and 0.55, E log(h/ρ)/E|∇log ρ|² between 0.40 and 0.99. (E_ν0w−E_νw)/E|∇log ρ|² was between 0.77 and 1.25, also for the bodies that are far from ellipsoids. So nothing contradicts Theorem G, and the tests do not show whether closeness is needed.
 
-## 7. Literature
+## 7. Literature (searched 14:38–14:40, after the first version was on file; seven arXiv queries, three web searches; no result came from a copy of this repository)
 
-To be done after this version.
+- *Theorem F.* The local theorem without a constant: Alfonseca, Nazarov, Ryabogin, Yaskin, arXiv:2101.08384 (for the paper named in Section 0 I had read its Sections 1 and 2; nothing from it is used here). A note of 4 December 2026 (doi:10.5281/zenodo.24842078, unrefereed, abstract) has an L² stability bound near the ball in the C² class "with a non-effective radius". I found no explicit neighbourhood.
+- *Theorem E.* No source found. The cost log(1/⟨x,y⟩) and the relation between log h and log ρ are those of the transport problem on the sphere (Kolesnikov, arXiv:1807.07002, and the literature there); (b) does not occur there as far as I can see.
+- *Theorem G.* No source found. With M = (IK)° one has w = log(h_K/h_M)+const, and ν is the normalized cone-volume measure of K. So the upper bound E_νw ≤ n^{−1}log(|K|/|M|)+const is the log-Minkowski inequality, which is known near ellipsoids (Kolesnikov–Milman; Chen–Huang–Li; see arXiv:2002.12239). By Jensen's inequality E_ν0w ≤ n^{−1}log(|IK|/|K°|)+const. These two bounds do not give Theorem G, because the second one has the wrong direction.
+- *Verdict:* E (both identities), F with a constant, and G are new as far as this short search can tell.
+
+## 8. Remarks
+
+1. *Where the hypotheses enter.* E: only convexity (Q ≥ 0), and n = 3 in the two divergence identities. F′: the equation enters through h = c/X and 3.1. G: convexity of K in (1.1), 5.5 and the nearest point map; convexity of (IK)° (Busemann) in 5.6 (C); n ≥ 3 in c₆ > 0 and in μ_k → 0.
+2. *The weak point of a direct expansion in G* is the term E[g(u(θ))p(θ)]: for a polytope u(θ) takes finitely many values, and g has only (n−2)/2 derivatives more than φ in L². The one-sided bound in (C), used from the point ζ_s and not from θ, costs only ½t_s² ≤ 2|∇φ|²/(1+s)². With s = 0 it would cost ½|∇φ|², and then the quadratic form is not positive for n = 3 and n = 4 in degree 6.
+3. *Constants.* All steps of the proof of Theorem G are effective, but I did not compute ε_n.

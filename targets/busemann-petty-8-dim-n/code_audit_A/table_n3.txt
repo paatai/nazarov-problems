@@ -1,0 +1,5 @@
+# Curated by Paata Ivanisvili
+table with C = 6.995, 6.542, 6.241 and 1 - B1 = 0.01467, 0.01902, 0.01553, eps = 2: n = 3: ALL PROVED
+interval 1: accepted up to eps = 7.3
+interval 2: accepted up to eps = 6.0
+interval 3: accepted up to eps = 4.6

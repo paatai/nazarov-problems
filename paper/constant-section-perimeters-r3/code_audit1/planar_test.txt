@@ -1,0 +1,6 @@
+# Curated by Paata Ivanisvili
+(a) 60000 polygons: smallest value of the upper bound minus A: 0.01273
+(b) 26208 of them satisfy (5.4), (5.5): smallest A - table: 0.0186
+(c) smallest value of the lower bound of the ratio in Step 2: 2.000000
+(d) rho0: table, best upper bound for a_0 = 0: 0.6: 0.211, 1.086; 0.8: -0.284, 0.726; 1.0: -1.119, 0.053; 1.1: -1.669, -0.426; 1.2: -2.164, -1.032 ; rhombus: -1.002801
+    table at the points of the direct minimization (minimal a found in code_check_PL1/minimize.txt, minus table): 0.58: 0.762, 0.60: 0.720, 0.64: 0.687, 0.70: 0.633, 0.76: 0.552, 0.82: 0.458, 0.88: 0.355, 0.94: 0.236, 1.00: 0.116, 1.06: 0.104, 1.10: 0.091, 1.14: 0.056, 1.14: 0.048, 1.16: 0.071, 1.18: 0.087, 1.20: 0.083

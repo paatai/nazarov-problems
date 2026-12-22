@@ -1,0 +1,25 @@
+/agent/repos/nazarov-problems/targets/laguerre-gaps/code_audit_A2/drop_one_missing.py:12: RuntimeWarning: overflow encountered in exp
+  x = np.clip((np.pi*r1-np.abs(th))/(np.pi*(r1-r0)), 1e-12, 1-1e-12); return 1/(1+np.exp(1/x-1/(1-x)))
+(1) Gamma'=1.8 |F|=0.45 a0=0.18 l=1: s=7.7e+01, log(dist_s/dist_{s+l})=0.22; trivial bound (Gamma'-1)l=0.80
+(1) Gamma'=1.8 |F|=0.45 a0=0.18 l=2: s=1.1e+03, log(dist_s/dist_{s+l})=1.04; trivial bound (Gamma'-1)l=1.60
+(1) Gamma'=1.8 |F|=0.45 a0=0.18 l=4: s=2.1e+05, log(dist_s/dist_{s+l})=2.58; trivial bound (Gamma'-1)l=3.20
+(1) Gamma'=1.8 |F|=0.45 a0=0.18 l=8: s=7.9e+09, log(dist_s/dist_{s+l})=5.83; trivial bound (Gamma'-1)l=6.40
+(1) Gamma'=3.2 |F|=0.25 a0=0.14 l=1: s=7.2e+05, log(dist_s/dist_{s+l})=1.39; trivial bound (Gamma'-1)l=2.20
+(1) Gamma'=3.2 |F|=0.25 a0=0.14 l=2: s=3.3e+11, log(dist_s/dist_{s+l})=3.65; trivial bound (Gamma'-1)l=4.40
+(1) Gamma'=3.2 |F|=0.25 a0=0.14 l=4: s=6.9e+22, log(dist_s/dist_{s+l})=6.85; trivial bound (Gamma'-1)l=8.80
+(1) Gamma'=3.2 |F|=0.25 a0=0.14 l=8: s=3.1e+45, log(dist_s/dist_{s+l})=15.66; trivial bound (Gamma'-1)l=17.60
+(1) Gamma'=6.0 |F|=0.13 a0=0.14 l=1: s=3.1e+24, log(dist_s/dist_{s+l})=2.92; trivial bound (Gamma'-1)l=5.00
+(1) Gamma'=6.0 |F|=0.13 a0=0.14 l=2: s=1.7e+49, log(dist_s/dist_{s+l})=7.91; trivial bound (Gamma'-1)l=10.00
+(1) Gamma'=6.0 |F|=0.13 a0=0.14 l=4: s=5.4e+98, log(dist_s/dist_{s+l})=17.89; trivial bound (Gamma'-1)l=20.00
+/agent/repos/nazarov-problems/targets/laguerre-gaps/code_audit_A2/drop_one_missing.py:16: RuntimeWarning: overflow encountered in scalar multiply
+  Z = th0*G*(1-chi)*h*np.exp(u*H); c = cf(Z); t = s+u; h0 = th0*G*np.exp(np.mean(np.log(np.abs(h)))); return 1+t*t*abs(h0-c[0])**2/(np.mean(np.exp(2*t*(a-1)-2*s*(G-1)))+t*t*np.sum(np.abs(c[fr < 0])**2))
+/agent/repos/nazarov-problems/targets/laguerre-gaps/code_audit_A2/drop_one_missing.py:16: RuntimeWarning: invalid value encountered in scalar multiply
+  Z = th0*G*(1-chi)*h*np.exp(u*H); c = cf(Z); t = s+u; h0 = th0*G*np.exp(np.mean(np.log(np.abs(h)))); return 1+t*t*abs(h0-c[0])**2/(np.mean(np.exp(2*t*(a-1)-2*s*(G-1)))+t*t*np.sum(np.abs(c[fr < 0])**2))
+(1) Gamma'=6.0 |F|=0.13 a0=0.14 l=8: s=5.2e+197, log(dist_s/dist_{s+l})=nan; trivial bound (Gamma'-1)l=40.00
+(2) density between 0.14 and 3.84, l=0.4, s=60: log(dist_s/dist_{s+l}): limit 0.1596; m=2000,4000,8000: 0.1596 0.1596 0.1596; dist_s=1.83
+(2) density between 0.14 and 3.84, l=0.6, s=150: log(dist_s/dist_{s+l}): limit 0.3942; m=2000,4000,8000: 0.3915 0.3942 0.3942; dist_s=2.14
+(2) density between 0.14 and 3.84, l=0.8, s=150: log(dist_s/dist_{s+l}): limit 0.5714; m=2000,4000,8000: 0.5692 0.5714 0.5714; dist_s=2.14
+
+real	0m0.592s
+user	0m0.536s
+sys	0m0.044s

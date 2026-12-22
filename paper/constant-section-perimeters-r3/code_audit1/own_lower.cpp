@@ -1,11 +1,10 @@
 // Curated by Paata Ivanisvili
-// Paper audit 1: second proof of the table of Proposition 5.3, by the other reduction (polygons with vertices on the circle |V| = R = max rho and, if necessary,
-// one more vertex) and in ball arithmetic.  This is the program of targets/central-section-perimeters-3/code_check_PL1, with rho >= 0.577 and the table
-// ../anc/lower_table.txt as target (E = 0).  The proof of the reduction is in ../../../targets/central-section-perimeters-3/check_planar_lower_1.md, Sections 2 and 3.
-// All elementary functions and all geometric data: ball arithmetic (Arb, FLINT 3), 128 bits, converted to upper or lower bounds in double.
-// The maxima over arcs (sums of such bounds) are computed in double precision with the rounding mode "upward".
-// g++ -O2 -std=c++17 -frounding-math -fno-fast-math -o pl_check pl_check.cpp -lflint -lm
-// ./pl_check E  dphi  drho  dbeta  part nparts  [verbose rho_min rho_max dumpfile b1]
+// Paper audit 1: second proof of the table of Proposition 5.3, by another reduction (convex arcs with vertices on the circle |V| = R = max rho and at most two more
+// vertices) and in ball arithmetic (Arb, 128 bits; maxima over sums of doubles with upward rounding).  This is the program
+// targets/central-section-perimeters-3/code_check_PL1/pl_refine.cpp with rho >= 0.577 and with ../anc/lower_table.txt as target; the proof of the reduction is in
+// targets/central-section-perimeters-3/check_planar_lower_1.md, Sections 2 and 3.  Only cells that meet a box of the file `boxin' are treated; cells that are not
+// accepted are written to `boxout', and a finer run treats them.  See run_own_lower.sh.
+// ./own_lower 0 dphi drho dbeta part nparts verbose rho_min rho_max b1 dR boxin|- boxout
 #include <cstdio>
 #include <cstdlib>
 #include <cmath>
@@ -63,7 +62,9 @@ static A Lt(double a, double b, double x) { size_t i = 0; while (i+2 < T0.size()
 
 int main(int argc, char **argv) {
   if (argc < 7) return 1; double E = atof(argv[1]), dphi = atof(argv[2]), drho = atof(argv[3]), dbeta = atof(argv[4]); int part = atoi(argv[5]), nparts = atoi(argv[6]);
-  bool verbose = argc > 7 && atoi(argv[7]) > 0; double rlo = argc > 8 ? atof(argv[8]) : 0, rhi = argc > 9 ? atof(argv[9]) : 9; FILE *dump = argc > 10 && argv[10][0] != '-' ? fopen(argv[10], "w") : nullptr; if (argc > 11) B1 = atof(argv[11]);   // dump: all lambda are tried, the best bound of every cell is written (for test_curves.cpp)
+  bool verbose = argc > 7 && atoi(argv[7]) > 0; double rlo = argc > 8 ? atof(argv[8]) : 0, rhi = argc > 9 ? atof(argv[9]) : 9; FILE *dump = nullptr; B1 = atof(argv[10]); double dRmax = atof(argv[11]); FILE *bo = fopen(argv[13], "w");
+  struct Box { double v[6]; }; vector<Box> bx; bool filt = argv[12][0] != '-'; if (filt) { FILE *g = fopen(argv[12], "r"); Box b; while (fscanf(g, "%lf %lf %lf %lf %lf %lf", &b.v[0], &b.v[1], &b.v[2], &b.v[3], &b.v[4], &b.v[5]) == 6) bx.push_back(b); fclose(g); }
+  auto meets = [&](double a0, double a1, double b0, double b1, double c0, double c1) { if (!filt) return true; for (auto &b : bx) if (a0 < b.v[1] && a1 > b.v[0] && b0 < b.v[3] && b1 > b.v[2] && c0 < b.v[5] && c1 > b.v[4]) return true; return false; };
   PI = Pi(); HPI = PI/A(2); MSTAR = Sqrt(PI*PI/A(4)-A(1));
   { FILE *g = fopen("../anc/lower_table.txt", "r"); char ln[600]; double e = 0; while (fgets(ln, 600, g)) if (ln[0] != '#') { double a, b, c, l, k; if (sscanf(ln, "%lf %lf %lf %lf %lf", &a, &b, &c, &l, &k) == 5) { if (!T0.empty() && a != e) { printf("gap\n"); return 1; } T0.push_back(a); Tc.push_back(c); Tl.push_back(l); Tk.push_back(k); e = b; } } T0.push_back(e); fclose(g); }
   { vector<double> q{B1}; const double hp = 1.5707963; while (true) { double x = q.back(), st = min(dphi, 0.15*x); st = min(st, max(0.25*dphi, 0.12*(hp-x))); if (x+1.4*st > hp) break; q.push_back(x+st); }
@@ -80,13 +81,13 @@ int main(int argc, char **argv) {
   fesetround(FE_TONEAREST);
   vector<double> RH; /* breakpoints of rho0; they contain the nodes of the table */ { for (size_t i = 0; i+1 < T0.size(); i++) { int k = ceil((T0[i+1]-T0[i])/drho-1e-9); for (int j = 0; j < k; j++) RH.push_back(T0[i]+(T0[i+1]-T0[i])*j/k); } RH.push_back(T0.back()); }
   // cells of R: beta' constant = MU for small R, then steps of about dbeta in beta
-  vector<double> RC{1.0}; double Rm = up(MSTAR); { double R = 1.0, st = 0.02; while (R < Rm) { double b0 = max(MU, betaLo(R)), R1 = min(R+st, Rm); for (double x : RH) if (x >= rlo-0.02 && x <= rhi+0.02 && x > R && x < R1) { R1 = x; break; } while (R1-R > 2e-5 && max(MU, betaLo(min(R1, lo(MSTAR))))-b0 > dbeta) R1 = R+0.7*(R1-R); R = R1; RC.push_back(R); } }
+  vector<double> RC{1.0}; double Rm = up(MSTAR); { double R = 1.0, st = dRmax; while (R < Rm) { double b0 = max(MU, betaLo(R)), R1 = min(R+st, Rm); for (double x : RH) if (x >= rlo-0.02 && x <= rhi+0.02 && x > R && x < R1) { R1 = x; break; } while (R1-R > 2e-5 && max(MU, betaLo(min(R1, lo(MSTAR))))-b0 > dbeta) R1 = R+0.7*(R1-R); R = R1; RC.push_back(R); } }
   if (part == 0) printf("# E %.3f nodes %d (largest gap %.5f) lambda %d R-cells %zu rho-cells %zu, last rho %.7f >= M_* : %d\n", E, N+1, dmaxUp, nl, RC.size()-1, RH.size()-1, RH.back(), (int)arb_gt(A(RH.back()).v, MSTAR.v));
   long cells = 0, empty = 0, voids = 0, bad = 0; double worst = INFINITY; double piLo = lo(PI);
-  for (size_t rc = 0; rc+1 < RC.size(); rc++) { if ((int)(rc%nparts) != part || RC[rc+1] <= rlo) continue; double Rw[2] = {RC[rc], RC[rc+1]}; double be = max(MU, betaLo(Rw[0])); A BE(be), RA[2] = {A(Rw[0]), A(Rw[1])};
+  for (size_t rc = 0; rc+1 < RC.size(); rc++) { if ((int)(rc%nparts) != part || RC[rc+1] <= rlo) continue; double Rw[2] = {RC[rc], RC[rc+1]}; if (!meets(rlo, rhi, Rw[0], Rw[1], -1, 9)) continue; double be = max(MU, betaLo(Rw[0])); A BE(be), RA[2] = {A(Rw[0]), A(Rw[1])};
     // geometry at P for every cell a of r* (a = -1: [0,b1])
     int na = mid+1; struct G { bool usable; int pHi, qLo; vector<int> qA, qB; vector<double> lUP[2][2], iUP[2][2], lPV[2][2], iPV[2][2], cUP, cPU; double da2, sw2, cw2; A w[2]; V2 P[2]; }; vector<G> g(na);
-    for (int a = -1; a < mid; a++) { G &h = g[a+1]; A r0 = a < 0 ? A(0) : ph[a], r1 = ph[a+1]; h.w[0] = r0+HPI; h.w[1] = r1+HPI; h.usable = lo(PI-h.w[1]) > 0.02; if (!h.usable) continue;
+    for (int a = -1; a < mid; a++) { G &h = g[a+1]; A r0 = a < 0 ? A(0) : ph[a], r1 = ph[a+1]; h.usable = false; if (!meets(rlo, rhi, Rw[0], Rw[1], lo(r0), up(r1))) continue; h.w[0] = r0+HPI; h.w[1] = r1+HPI; h.usable = lo(PI-h.w[1]) > 0.02; if (!h.usable) continue;
       for (int e = 0; e < 2; e++) h.P[e] = pt(BE, h.w[e]);
       A d = r1-r0; h.da2 = up(d*d/A(8)); A sw = Sin(h.w[1]); h.sw2 = up(A(1)/(sw*sw)); h.cw2 = up(-Cos(h.w[1])); double cw1 = lo(-Cos(h.w[0]));
       h.pHi = -1; h.qLo = N+1; for (int p = 0; p <= N; p++) { if (!provedLess(h.w[1], phl(p))) h.pHi = p; if (h.qLo > N && !provedLess(phr(p), h.w[0])) h.qLo = p; }
@@ -102,7 +103,7 @@ int main(int argc, char **argv) {
       for (int e = 0; e < 2; e++) for (int k = 0; k < 2; k++) { h.lUP[e][k].assign(N+1, INFINITY); h.iUP[e][k].assign(N+1, 0); h.lPV[e][k] = h.lUP[e][k]; h.iPV[e][k] = h.iUP[e][k];
         for (int p = from; p <= h.pHi; p++) { fin(h.cUP[p]); fin(h.cPU[p]); V2 U{RA[k]*sn[p], RA[k]*cs[p]}; h.lUP[e][k][p] = fin(up(dist(U, h.P[e]))); h.iUP[e][k][p] = fin(lo(edgeI(U, h.P[e]))); }
         for (int q = h.qLo; q <= N; q++) { V2 V{RA[k]*sn[q], RA[k]*cs[q]}; h.lPV[e][k][q] = fin(up(dist(h.P[e], V))); h.iPV[e][k][q] = fin(lo(edgeI(h.P[e], V))); } } }
-    for (size_t ro = 0; ro+1 < RH.size(); ro++) { double r0w[2] = {RH[ro], RH[ro+1]}; if (r0w[0] >= Rw[1] || r0w[1] <= rlo || r0w[0] >= rhi) continue; A R0[2] = {A(r0w[0]), A(r0w[1])};
+    for (size_t ro = 0; ro+1 < RH.size(); ro++) { double r0w[2] = {RH[ro], RH[ro+1]}; if (r0w[0] >= Rw[1] || r0w[1] <= rlo || r0w[0] >= rhi) continue; if (!meets(r0w[0], r0w[1], Rw[0], Rw[1], -1, 9)) continue; A R0[2] = {A(r0w[0]), A(r0w[1])};
       A tm = Sqrt(R0[1]*R0[1]/(A(MU)*A(MU))-A(1)); 
       vector<double> lF[2][2], gF[2][2]; vector<double> cF(N+1, 0), cE(N+1, 0); vector<char> okF(N+1, 1), okE(N+1, 1);
       for (int p = 0; p <= N; p++) { okF[p] = !provedLess(R0[1], RA[0]*(Cos(phr(p))-tm*Sin(phr(p)))); okE[p] = !provedLess(R0[1], RA[0]*(-Cos(phl(p))-Sin(phl(p)))); }
@@ -120,7 +121,7 @@ int main(int argc, char **argv) {
         for (int v = 0; v <= N; v++) { double b = -INFINITY; for (int p = 0; p <= v; p++) b = max(b, h1[p]+Rw[k]*B[l][ix(p, v)]); S[v] = b; b = -INFINITY; for (int p = v; p <= N; p++) b = max(b, h2[p]+Rw[k]*B[l][ix(v, p)]); W[v] = b; } }
       fesetround(FE_TONEAREST);
       int lg = nl/2;
-      for (int a = -1; a < mid; a++) { G &h = g[a+1]; A q0 = a < 0 ? A(0) : ph[a], q1 = ph[a+1];
+      for (int a = -1; a < mid; a++) { G &h = g[a+1]; A q0 = a < 0 ? A(0) : ph[a], q1 = ph[a+1]; if (!meets(r0w[0], r0w[1], Rw[0], Rw[1], lo(q0), up(q1))) continue;
         // empty cells: (**) for V*, and (d)
         if (provedLess(R0[1], RA[0]*(Cos(q1)-tm*Sin(q1)))) { empty++; continue; }
         { A m1 = Sin(q0)/BE+Cos(q0)/RA[0], m2 = Sin(q1)/BE+Cos(q1)/RA[0]; A dd = q1-q0; A sup = A(max(up(m1), up(m2)))/(A(1)-dd*dd/A(8)); if (provedLess(sup, A(1)/R0[1])) { empty++; continue; } }
@@ -166,5 +167,5 @@ int main(int argc, char **argv) {
             double tot = F+la*cLen+la*cAx+tar[i]+(-la)*piLo; sl = min(sl, -tot); }                  // tot <= 0 is needed
           if (sl > best) { best = sl; bl = l; noimp = 0; } else noimp++; } }                // (lambda*pi - F is concave in lambda)
         fesetround(FE_TONEAREST); if (dump) fprintf(dump, "%.17g %.17g %.17g %.17g %.17g %.17g %.6f %.4f\n", r0w[0], r0w[1], Rw[0], Rw[1], a < 0 ? 0.0 : lo(ph[a]), up(ph[a+1]), best, bl < 0 ? 0 : LAM[bl]); if (bl >= 0) lg = bl; worst = min(worst, best); if (!useP) voids++;
-        if (!(best >= 0)) { bad++; if (verbose || bad < 40 || !(best > -1e9)) printf("FAIL rho [%.5f,%.5f] R [%.5f,%.5f] be %.4f a %d r* %.4f slack %.5f lam %.3f useP %d\n", r0w[0], r0w[1], Rw[0], Rw[1], be, a, a < 0 ? 0 : arf_get_d(arb_midref(ph[a].v), ARF_RND_NEAR), best, bl < 0 ? 0 : LAM[bl], (int)useP); } } } }
-  printf("part %d/%d: cells %ld (P not used in %ld), empty %ld, not accepted %ld, smallest slack among the first accepted lambda %.6f\n", part, nparts, cells, voids, empty, bad, worst); return bad ? 2 : 0; }
+        if (!(best >= 1e-9)) { bad++; fprintf(bo, "%.17g %.17g %.17g %.17g %.17g %.17g\n", r0w[0], r0w[1], Rw[0], Rw[1], lo(q0), up(q1)); if (verbose || bad < 40 || !(best > -1e9)) printf("FAIL rho [%.5f,%.5f] R [%.5f,%.5f] be %.4f a %d r* %.4f slack %.5f lam %.3f useP %d\n", r0w[0], r0w[1], Rw[0], Rw[1], be, a, a < 0 ? 0 : arf_get_d(arb_midref(ph[a].v), ARF_RND_NEAR), best, bl < 0 ? 0 : LAM[bl], (int)useP); } } } }
+  printf("part %d/%d: cells %ld (P not used in %ld), empty %ld, not accepted %ld, smallest slack among the first accepted lambda %.6f\n", part, nparts, cells, voids, empty, bad, worst); fclose(bo); return bad ? 2 : 0; }

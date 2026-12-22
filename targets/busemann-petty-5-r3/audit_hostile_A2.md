@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A2 of `busemann-petty-5-r3/constructor_A2.md` (N112, ℝ³: energy inequalities for convex bodies; explicit neighbourhood for Problem 5)
 
-Audited file: `constructor_A2.md`, md5 052d65a8f1f750fc8ab90f44599e4aad. Start 14:18 PT, 22 December 2026. Own programs: `code_audit_A2/`. Read besides: `NOTE_I.md`, `code_A2/`, and for the comparison `volume-product-global/constructor_A4.md`, `constructor_A5.md` and their hostile audits. No `blind_*` file of this target was opened. The audit of `constructor_A3.md` is in `audit_hostile_A3.md`.
+Audited file: `constructor_A2.md`, md5 052d65a8f1f750fc8ab90f44599e4aad. Start 14:18 PT, 22 December 2026. **Final version, 14:38 PT.** Own programs: `code_audit_A2/`. Read besides: `NOTE_I.md`, `code_A2/`, and for the comparison `volume-product-global/constructor_A4.md`, `constructor_A5.md` and their hostile audits. No `blind_*` file of this target was opened. The audit of `constructor_A3.md` is in `audit_hostile_A3.md`.
 
 ## 1. Verdicts
 

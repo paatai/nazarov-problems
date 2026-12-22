@@ -1,0 +1,12 @@
+polytope with  8 vertices: K 0.349780 (grid 100), 0.349893 (grid 300)
+    TK, condition number of T    2.2: grids 100, 200, 400: 0.350387 0.349928 0.349892
+    TK, condition number of T    3.0: grids 100, 200, 400: 0.349665 0.349916 0.349925
+    TK, condition number of T    3.5: grids 100, 200, 400: 0.349972 0.349903 0.349891
+polytope with 16 vertices: K 0.199220 (grid 100), 0.199218 (grid 300)
+    TK, condition number of T  227.9: grids 100, 200, 400: 0.139958 0.298380 0.231228
+    TK, condition number of T    3.8: grids 100, 200, 400: 0.198821 0.199275 0.199234
+    TK, condition number of T    1.8: grids 100, 200, 400: 0.199247 0.199218 0.199220
+polytope with 40 vertices: K 0.077222 (grid 100), 0.077220 (grid 300)
+    TK, condition number of T    3.2: grids 100, 200, 400: 0.077230 0.077222 0.077219
+    TK, condition number of T   68.4: grids 100, 200, 400: 0.082756 0.059513 0.077613
+    TK, condition number of T    5.3: grids 100, 200, 400: 0.077242 0.077217 0.077222

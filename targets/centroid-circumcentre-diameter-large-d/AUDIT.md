@@ -32,7 +32,7 @@ Known: Jung's theorem; the planar case (Eggleston 1969: G_2 = c_2/2); Brunn–Mi
 Theorem 1 is Theorem B (c), Theorem 2 is Theorem B (d). The sheet describes the ideas of the proofs; the complete proofs are here.
 
 ## Open
-The value of G_d for every fixed d ≥ 3. The best error term in (b).
+The value of G_d for every fixed d ≥ 3. The best error term in (b). (Note of 14:45 PT: d = 3 is settled, G_3 = c_3/2; see `../centroid-circumcentre-diameter/AUDIT.md`.)
 
 ## Recorded
 Sheet N121 (stays partial), the index entry, `catalog/openness/D_convex.md` (last line of P139-Q3), log and progress entries, at 12:32 PT.

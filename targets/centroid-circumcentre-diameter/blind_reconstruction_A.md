@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A: the centroid and the circumcentre relative to the diameter in dimension three (N121)
 
-**State of this file: final version, 22 December 2026, 14:30 PT** (first version: 13:54 PT). Statements: `blind_statements_A.md`, md5 7b58a0f445aec8f18b983f1952d9e62d.
+**State of this file: final version, 22 December 2026, 14:36 PT** (first version: 13:54 PT). Statements: `blind_statements_A.md`, md5 7b58a0f445aec8f18b983f1952d9e62d.
 
 | statement | verdict | level |
 |---|---|---|
@@ -117,12 +117,12 @@ So the assumption `|g| >= (c_3/2)D` is impossible, and with the sharpness in Sec
 ## 6. Tests (evidence only)
 1. *`check_random.py`.* (i) 1500 random triples with `t >= 0`, for each 12 random convex bodies `K` in the ball that contain `p_1, p_2, p_3, 0` and `(0,0,ζ)`, `ζ >= c`: always `∫_K(x_v-c)dx <= S`; the smallest difference is 0.0039. (ii) 3000 random planar sections: the centroid is never higher than the table value `P(x,β)`; the smallest difference is 0.0094. (iii) A random search for bodies with a large quotient `|g-o|/diam K` finds 0.2865, less than `c_3/2 = 0.2985`.
 2. *Rounding.* The main program was repeated with the decision margin `10^{-6}` in place of `10^{-9}` and with the other safety distances `10^{-11}`, `10^{-12}` multiplied by `10^4` (the margins of `S` and of `|p_i-p_j|` were not changed): again all boxes are excluded, the deepest level is again 4, and the counts change by less than 9 percent at every level (`main3_large_margins.txt`; source: `sed -e 's/SL=1e-9/SL=1e-6/' -e 's/1e-12/1e-8/g' -e 's/1e-11/1e-7/g' main3.cpp`). So the decision margin has a reserve of a factor of at least `10^3`.
-3. *Balance in Statement 2* (numerical): for `h/l = 0.2` and `v = τ` the gain is about 0.0022 and the loss 0.0165; for `h/l = 0.15` 0.0009 and 0.0128. So the rigorous bounds in Section 4 are far from sharp.
-4. *Margin in Statement 1* (numerical search): over all configurations that Statement 2 with 0.2 does not exclude, the better one of the criteria (A), (B) holds with a margin of at least 0.012. The critical configurations have `D` close to 2 and the third contact point about 22° from one of two almost antipodal points.
+3. *Balance in Statement 2* (`check_balance.py`, for `v = τ`): for `h/l = 0.2` the gain is about 0.0022, its bound `Pos` in (4.4) 0.0045, and `Neg` 0.0165; for `h/l = 0.15` the three numbers are 0.0009, 0.0018 and 0.0128. So (4.4) holds there with a large reserve.
+4. *Margin in Statement 1* (2400 local searches in machine numbers): over the configurations that (C) and Statement 2 with 0.2 do not exclude, the smallest margin found for the better one of the criteria (A) (without `T_-`) and (B) is 0.0108. The critical configurations have `D` close to 2 and the third contact point about 23° from one of two almost antipodal points. So the margin is small, but large compared with all rounding errors.
 5. *Dimension:* for `d >= 5` the analogue of Statement 1 is false (sheet). The proof uses `d = 3` in (1.2), in the weight `r dr` and in all numbers.
 
 ## 7. Literature
 No new search was made for this report. My search of this morning for the same pair of centres (11:15–11:20 PT; web, arXiv, works citing the planar papers of Eggleston 1969 and Scott 1989) found no result relative to the diameter in dimension `d >= 3`. So both statements are new as far as I can tell.
 
 ## 8. Files
-`code_blind_A/iv.h` (interval arithmetic), `planar.cpp`, `planar.txt` (Lemma 4 and Section 4), `main3.cpp`, `main3.txt` (Proposition 6), `main3_large_margins.txt` (Test 2), `check_random.py`, `check_random.txt`. Running times on one core: 2 s and 73 s.
+`code_blind_A/iv.h` (interval arithmetic), `planar.cpp`, `planar.txt` (Lemma 4 and Section 4), `main3.cpp`, `main3.txt` (Proposition 6), `main3_large_margins.txt` (Test 2), `check_random.py`, `check_random.txt`, `check_balance.py`, `check_balance.txt` (Section 6). Running times on one core: 2 s and 73 s.

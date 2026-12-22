@@ -11,7 +11,7 @@ This report summarizes a research hunt (December 6–11 and 20–22, 2026) for s
 - **Solved in this repository:** 100 (82 answered positively or constructively, 18 disproved).
 - **Partially solved in this repository:** 62 (the question itself remains open).
 - **Open, with no verified result of this project:** 0 (0 still open in the literature, 0 partially solved by others, 0 of unclear status).
-- **Papers:** 197 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Papers:** 198 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -124,7 +124,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N131 | partial | Exponent in the Amrein–Berthier–Nazarov uncertainty inequality: the printed value π/2 is false; π is right if one set is an interval or a union of few, far apart intervals; open for two general sets | partial: the printed inequality (exponent π/2) is false, by the classical asymptotics for two intervals (essentially known: Reznikov 2010); the open question is whether the exponent π is right for all sets E, Σ of finite measure. What is proved here is the … | [On the exponent in the Amrein–Berthier–Nazarov uncertainty inequality](paper/abn-constant/main.pdf) |
 | N132 | partial | Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets | partial: for two spectra the answer is yes for all sets E of measure larger than 1/2. Let R(Γ) be the largest number of representations of a nonzero integer as a difference of two elements of Γ, and let C(E,Λ) be the best constant in ‖f‖² ≤ C(E,Λ)∫_E\|f\|² for … | [On Nazarov's question about unions of two Zygmund spectra](paper/zygmund-union/main.pdf); [Zygmund's inequality for unions of spectra: large sets, and sums with few digits](paper/zygmund-union-large-sets/main.pdf) |
 | N133 | partial | Quantitative Zygmund theorem: the power 2 of 1/\|E\| holds without loss; the power 1, up to one logarithm, for unions of K arcs, bounded spectra, and arcs with small holes at any number of scales | partial: the optimal exponent β* in the quantitative Zygmund theorem still lies in [1, 2]. (a) The power 2 holds without loss: C(E,Λ) ≤ exp(C·R(Λ)²/μ(E)²) with an absolute constant C, for every measurable set E of positive measure and every spectrum Λ with 1 … | [On the optimal exponent in Nazarov's quantitative Zygmund theorem](paper/zygmund-exponent/main.pdf); [The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps](paper/rademacher-fourier-exponent-two/main.pdf); [The quantitative Zygmund theorem for sets with holes at many scales](paper/zygmund-dust-sets/main.pdf) |
-| N134 | partial | Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed π (Gaussian example); the logarithm is not needed when the far part of the Fourier … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) |
+| N134 | partial | Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances | partial: the question (can the factor log(ab) in the exponent of Nazarov's semi-one-sided uniqueness theorem be removed?) remains open, but: any admissible constant must exceed π (Gaussian example); the logarithm is not needed when the far part of the Fourier … | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf); [An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided-extremal/main.pdf) |
 | N135 | solved | Lebesgue constants of polygonal Fourier sums with an irrational slope | answer YES: for the triangle W_α with α of irrationality exponent 2 (e.g. the golden ratio), L_λ(W_α)/log²λ → 8/π³ (the irrational side counts twice); equivalently lim I_λ(α)/log²λ = 2/π³, and for irrational α this limit exists iff the exponent is 2; polygons … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N136 | solved | Almost-sure liminf and limsup of I_λ(α)/log²λ coincide | answer YES: for almost every α the lower and the upper limit of I_λ(α)/log²λ are both equal to 2/π³, where I_λ(α) is the L¹ norm on [0, 1] of the exponential sum with the coefficients {αv} (fractional parts), 0 ≤ v ≤ λ; indeed for every irrational α of … | [On two questions of Nazarov and Podkorytov on Lebesgue constants of polygons with irrational slopes](paper/polygon-lebesgue/main.pdf) |
 | N137 | solved | Discrete versus continuous Lebesgue constants for convex domains | answer NO: let L_λ be the Lebesgue constant of the partial sums over the integer points of λW, that is, the L¹ norm of their Dirichlet kernel over the square [−1/2, 1/2]², and let L̃_λ be the L¹ norm over the same square of the Fourier transform of the … | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) |
@@ -217,7 +217,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/busemann-petty-8-dim-n/` — N113: The eighth Busemann-Petty problem (partial): the answer is yes for n = 3, 4, 5 and all n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 6 ≤ n < n₀
 - `targets/busemann-petty-8-large-n/` — N113: The eighth Busemann-Petty problem (partial): the answer is yes for n = 3, 4, 5 and all n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 6 ≤ n < n₀
 - `targets/cauchy-pv-zero-density/`
-- `targets/centroid-circumcentre-diameter/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N233: Zygmund-type inequality for random sparse spectra: holds for many classes of sets E; for few terms equivalent to a deterministic small-ball estimate on tori; open in general
@@ -252,6 +251,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/random-spectra-flat/` — N127: Λ(p)-sets and uniform log-integrability: conjecture disproved as printed for p > 4 (log-integrability does not imply Λ(p−ε)); the implication from Λ(p)-sets to log-integrability is open for all p; N132: Quantitative Zygmund theorem for a union of two spectra: the constant depends only on the measure of E if this measure is larger than 1/2; open for smaller sets; N233: Zygmund-type inequality for random sparse spectra: holds for many classes of sets E; for few terms equivalent to a deterministic small-ball estimate on tori; open in general
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p
+- `targets/saw-maximal-paths-5/`
 - `targets/scalar-to-convex-body/`
 - `targets/separated-bumps/`
 - `targets/sqg-gradient-growth-5/` — N165: Critical SQG equation: for data of size M the gradient can grow by a factor M^α for every α < 2/3, on the torus and on the plane
@@ -261,7 +261,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-197 final papers (each passed two independent paper audits), 4167 pages in total.
+198 final papers (each passed two independent paper audits), 4181 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -433,7 +433,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
 | [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf) | N115 | 22 | final |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 32 | final |
-| [An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided-extremal/main.pdf) | — | 14 | in preparation |
+| [An extremal problem for functions without zeros and Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided-extremal/main.pdf) | N134 | 14 | final |
 | [The separated bump theorem: a short proof and extensions](paper/separated-bumps/main.pdf) | N020, N021 | 15 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 45 | final |
 | [On the coarse equidistribution of the argument of entire functions of small order](paper/small-order-argument/main.pdf) | N061 | 13 | final |

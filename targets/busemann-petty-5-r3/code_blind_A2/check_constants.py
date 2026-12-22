@@ -22,20 +22,6 @@ def run(kappa,beta,gam,mu,verbose=False):
     if verbose: print('kappa',kappa,'P',P,'C1',C1,'Ec',Ec); print('  margins for k=4,6,8,10:',[mp.nstr(mpf(x),6) for x in ok])
     return min(ok)
 print('0.00295:',run('0.00295','0.75','0.6','0.1',True)>0)
-best=0
-for kk in range(295,520,5):
-    good=False
-    for b in range(50,96,3):
-        for gg in (4,5,6,7,8,10):
-            for mm in range(0,30,2):
-                if run(str(kk/1e5),str(b/100),str(gg/10),str(mm/100))>0: good=True; arg=(b,gg,mm); break
-            if good: break
-        if good: break
-    if good: best=kk/1e5; par=arg
-    else: break
-print('largest kappa on the grid for which this proof works:',best,'(beta, gamma, mu) =',(par[0]/100,par[1]/10,par[2]/100))
 # position lemma: (pi/10)(1-exp(-2 d))exp(-2 d) > ((1+eps)^2-1)/2 with eps=0.001, d=0.0018, and log(1.001)+0.0018 < 0.00295
 d=iv.mpf('0.0018'); e=iv.mpf('0.001'); print('position:',(iv.pi/10*(1-iv.exp(-2*d))*iv.exp(-2*d)).a>(((1+e)**2-1)/2).b,(iv.log(1+e)+d).b<iv.mpf('0.00295').a)
-for ee in ('0.0011','0.0012','0.0013','0.0014','0.0015'):
-    e=iv.mpf(ee); 
-    print(ee,[dd for dd in ('0.0018','0.0020','0.0022','0.0024','0.0026','0.0028') if (iv.pi/10*(1-iv.exp(-2*iv.mpf(dd)))*iv.exp(-2*iv.mpf(dd))).a>(((1+e)**2-1)/2).b][:1])
+e=iv.mpf('0.0019'); d=iv.mpf('0.0031'); print('remarks: kappa = 0.00515:',run('0.00515','0.5','0.8','0.14',True)>0,' eps = 0.0019, d = 0.0031:',(iv.pi/10*(1-iv.exp(-2*d))*iv.exp(-2*d)).a>(((1+e)**2-1)/2).b,(iv.log(1+e)+d).b<iv.mpf('0.00515').a)
