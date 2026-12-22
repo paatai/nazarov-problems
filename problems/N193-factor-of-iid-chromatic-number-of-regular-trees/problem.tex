@@ -25,7 +25,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: factors of i.i.d.\ processes on Cayley graphs; measurable graph colourings).\\
 \textbf{Source:} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092, DOI 10.1016/j.ejc.2011.03.008 \cite{LN}. Section~5 ``Open Questions'', first paragraph (p.~14 of arXiv v3).\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: $\chi_{\mathrm{IID}}(T_4)=3$ and $\chi_{\mathrm{IID}}(T_6)=4$, and $\chi_{\mathrm{IID}}(T_5)\in\{3,4\}$. In particular the Bernoulli shift of the free group $F_2$ has measurable chromatic number~$3$; this answers \cite[Problem~4.1]{Th}. The exact values for $d=5$ and $d\ge7$ remain open (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -51,13 +51,48 @@ Determine $\chi_{\mathrm{IID}}(T_d)$: exactly for each $d\ge3$, or at least asym
 \chi_{\mathrm{IID}}(T_d)=(1+o(1))\,\frac{d}{\ln d}\qquad(d\to\infty).
 \]
 Bernshteyn \cite{Ber22} records the same conclusion for the free-group shift graph $G_n$ of degree $2n$: its measurable chromatic number is $(2+o(1))\,n/\ln n$, which closes the factor-$2$ gap in Kechris--Marks \cite[Problem~6.61]{KM}.
-\item \textbf{Small degrees.} C.~Conley, A.~Marks, R.~Tucker-Drob \cite{CMT}: a measurable Brooks theorem, $\chi_\mu\le d$ for $d\ge3$; hence $\chi_{\mathrm{IID}}(T_3)=3$ and $\chi_{\mathrm{IID}}(T_4)\le4$. R.~Thornton \cite{Th}: FIID $4$-colourings of $T_4$ that use the fourth colour with probability at most $\varepsilon$ (any $\varepsilon>0$), and FIID $5$-colourings of $T_6$.
-\item \textbf{Most recent confirmation of openness.} Thornton \cite[Problem~4.1]{Th} (2024): ``Does F2 have a measurable 3-coloring?'' (that is, is $\chi_{\mathrm{IID}}(T_4)=3$?). The 2026 papers on FIID colourings, Hsu--Sium--Thornton \cite{HST} and Weilacher \cite{Wei}, do not address it (checked December 2026).
-\item \textbf{What remains open.} The asymptotic question is solved. Exact values for small $d$ are open: $\chi_{\mathrm{IID}}(T_3)=3$, but only $\chi_{\mathrm{IID}}(T_4)\in\{3,4\}$ and $\chi_{\mathrm{IID}}(T_6)\le5$ are known, and the general exact value of $\chi_{\mathrm{IID}}(T_d)$, i.e.\ the lower-order terms in $(1+o(1))d/\ln d$, is unknown.
+\item \textbf{Small degrees, upper bounds.} C.~Conley, A.~Marks, R.~Tucker-Drob \cite{CMT}: a measurable Brooks theorem, $\chi_\mu\le d$ for $d\ge3$; hence $\chi_{\mathrm{IID}}(T_3)=3$ and $\chi_{\mathrm{IID}}(T_4)\le4$. R.~Thornton \cite{Th}: FIID $4$-colourings of $T_4$ that use the fourth colour with probability at most $\varepsilon$ (any $\varepsilon>0$), and FIID $5$-colourings of $T_6$ that use the fifth colour with probability at most $\varepsilon$.
+\item \textbf{Small degrees, lower bounds.} M.~Molloy and B.~Reed: if $k(1-1/k)^{d/2}<1$, then a random $d$-regular graph is asymptotically almost surely not $k$-colourable (stated and proved in \cite[Theorem~1.3]{SW2}). FIID processes can be emulated on random regular graphs, so inequalities of this kind carry over to FIID colourings. For three colours and $d=6$ (hence for all $d\ge6$) E.~Aronesty \cite[Section~1]{Aro} (unrefereed preprint, December 2026) excludes FIID colourings directly, with the inequality $\frac d2H(\mathrm{edge})\ge(d-1)H(\mathrm{vertex})$ for the entropies of an FIID process on $T_d$ \cite[inequality~(1)]{BGH}.
+\item \textbf{Random regular graphs.} L.~Shi and N.~Wormald \cite{SW1,SW2}: asymptotically almost surely the chromatic number of a random $d$-regular graph is $3$ for $d=4$, $4$ for $d=6$, $3$ or $4$ for $d=5$, $4$ or $5$ for $d=7,8,9$, and $5$ or $6$ for $d=10$. These are statements on finite graphs; they do not give exact FIID colourings of $T_d$.
+\item \textbf{Openness in the literature.} Thornton \cite[Problem~4.1]{Th} (2024): ``Does F2 have a measurable 3-coloring?'' As his introduction explains, this asks for the measurable chromatic number of the Bernoulli shift of $F_2$, equivalently whether $T_4$ has an $F_2$-equivariant FIID proper $3$-colouring. For the shift on $2^{F_2}$ with the coin-flip measure the same question is Problem~1.1 of the problem list \cite{AIM} (``It is either 3 or 4''). No answer was found in the literature (checked December 2026; the papers \cite{HST}, \cite{Wei}, \cite{Aro} of 2026 do not address it). It is answered in the section \emph{Our progress}.
+\item \textbf{What was known.} The asymptotic question is solved. Of the exact values for small $d$ the literature contains $\chi_{\mathrm{IID}}(T_3)=3$, $\chi_{\mathrm{IID}}(T_4)\in\{3,4\}$ and, with the lower bound above, $\chi_{\mathrm{IID}}(T_6)\in\{4,5\}$. The general exact value of $\chi_{\mathrm{IID}}(T_d)$, i.e.\ the lower-order terms in $(1+o(1))d/\ln d$, is unknown.
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction); partial result --- the exact values for $d=4$ and $d=6$.
+
+\smallskip\noindent\emph{Notation.} In this section $\chi_{\mathrm{IID}}(T_d)$ belongs to factors that are equivariant under the full automorphism group $\mathrm{Aut}(T_d)$. Let $\Gamma$ be any group that acts simply transitively on the vertices of $T_d$ (for instance $F_{d/2}$ if $d$ is even), and let $\chi^\Gamma_{\mathrm{IID}}(T_d)\le\chi_{\mathrm{IID}}(T_d)$ be the number for $\Gamma$-equivariant factors. We say that $T_d$ has \emph{approximate} $\Gamma$-FIID proper $k$-colourings if for every $\delta>0$ there is a measurable $\Gamma$-equivariant map $\phi:[0,1]^V\to\{1,\dots,k\}^V$ with $\P(\phi(\omega)_u=\phi(\omega)_v)<\delta$ for every edge $uv$.
+
+\begin{quote}
+\begin{itemize}
+\item[(1)] \emph{Exact values for $d=4$ and $d=6$.} $\chi_{\mathrm{IID}}(T_4)=\chi^\Gamma_{\mathrm{IID}}(T_4)=3$ and $\chi_{\mathrm{IID}}(T_6)=\chi^\Gamma_{\mathrm{IID}}(T_6)=4$. Moreover $\chi_{\mathrm{IID}}(T_5)\in\{3,4\}$ and $\chi^\Gamma_{\mathrm{IID}}(T_5)\in\{3,4\}$.
+\item[(2)] \emph{Lower bounds used (known in substance).} If $T_d$ has $\Gamma$-FIID proper $k$-colourings, or only approximate ones, then $k(1-1/k)^{d/2}\ge1$. Hence $\chi^\Gamma_{\mathrm{IID}}(T_d)\ge3$ for $d\ge3$, $\ge4$ for $d\ge6$, $\ge5$ for $d\ge10$ and $\ge6$ for $d\ge15$.
+\end{itemize}
+\end{quote}
+
+\noindent\emph{Measurable colourings of free groups.} Thornton's Problem~4.1 asks whether the Schreier graph of the Bernoulli shift $F_2\curvearrowright[0,1]^{F_2}$, with respect to the two free generators, has a measurable proper $3$-colouring almost everywhere. By (1) the answer is yes. Indeed, let $\phi$ be the colouring of $T_4$, regarded as the Cayley graph of $F_2$, and let $e$ be the identity of $F_2$. Then $c(\omega)=\phi(\omega)_e$ satisfies $c(s\omega)=\phi(\omega)_{s^{-1}}\ne c(\omega)$ for every generator $s$ and almost every $\omega$. So the measurable chromatic number of the Bernoulli shift is $3$ for $F_2$, and by (1) it is $4$ for $F_3$. Problem~1.1 of \cite{AIM} asks for the $\mu$-measurable chromatic number of the Schreier graph of the free part of the shift $F_2\curvearrowright2^{F_2}$, where $\mu$ is the coin-flip measure. By a theorem of L.~Bowen \cite[Theorem~1.1]{Bow} there is an equivariant measure-preserving map $\pi$ from $2^{F_2}$ to $[0,1]^{F_2}$. The colouring $c\circ\pi$ is proper almost everywhere, so this number is $3$ as well. (All these statements concern colourings defined almost everywhere. A Borel colouring of the whole free part needs $5$ colours \cite{Mar}.)
+
+\smallskip\noindent\emph{Proof in brief.} \emph{Upper bounds in} (1). Give every vertex $v$ of $T_d$ an independent uniform time $U_v\in[0,1]$ and an independent, uniformly random order of the $k$ colours. At time $U_v$, if $v$ has no colour yet, $v$ takes the first colour in its order that none of its coloured neighbours has. Then every uncoloured vertex whose neighbours show $k-1$ different colours takes the last colour, and this is repeated until there is no such vertex. In a tree a chain of forced colourings reaches each vertex through one neighbour only. So no uncoloured vertex ever sees all $k$ colours, and no conflict arises. For $0\le x\le1$ let $g(x)$ be the probability that $d-1$ independent neighbours show at most $k-2$ different colours, if each of them is uncoloured with probability $x$ and otherwise has a uniformly random colour. Seen from a neighbour that is not coloured yet, a vertex is uncoloured at time $t$ with a probability $x(t)$ that satisfies
+\[
+x=(1-t)\,g(x).
+\]
+If $x\,g'(x)<g(x)$ for $0<x\le1$, then the chains of forced colourings are subcritical at every time $t<1$. In this case the outcome at a vertex, computed from the labels in a ball around it, does not change any more when the ball is large. The limit is an $\mathrm{Aut}(T_d)$-equivariant function of the labels, and it is a proper colouring without exceptions, because every vertex is coloured at its own time $U_v<1$ at the latest. The condition is a polynomial inequality:
+\begin{align*}
+(d,k)=(4,3):&\quad 9(g-xg')=1-12x^2+20x^3=\tfrac9{25}+20\bigl(x-\tfrac25\bigr)^2\bigl(x+\tfrac15\bigr),\\
+(d,k)=(5,4):&\quad 32(g-xg')=11-18x^2+120x^3-81x^4,\\
+(d,k)=(6,4):&\quad 128(g-xg')=23-150x^2+60x^3+855x^4-660x^5,
+\end{align*}
+and the right-hand sides are positive on $[0,1]$. In a second proof small random sets of uncoloured vertices of a prescribed type (number of uncoloured neighbours, number of available colours) are treated in many small steps. The densities of the types then follow the differential equation of Shi--Wormald and Thornton, and a finite certificate in exact arithmetic shows that the uncoloured components become finite while the chains of forced colourings are still subcritical.
+
+\emph{Lower bounds} (2). For an FIID process on $T_d$ one has $\frac d2H(\mathrm{edge})\ge(d-1)H(\mathrm{vertex})$. So the mutual information of the colours at the two ends of an edge is at most $\frac2d\log k$, and for a proper $k$-colouring it is at least $\log\frac k{k-1}$. For the groups $\Gamma$ and for approximate colourings the bound follows from a count of the $k$-colourings with few monochromatic edges of a random graph that is generated by random permutations and random fixed-point-free involutions.
+
+\smallskip\noindent\emph{Credit.} The greedy rule with forced colours was used by Achlioptas and Moore \cite{AM} and by Shi and Wormald \cite{SW1,SW2} for random graphs, and by Thornton \cite{Th} for $T_d$. In Thornton's version all chosen vertices of a round are coloured at the same time; this leaves a small set of errors, and he obtains approximate $3$-colourings of $T_4$ and approximate $4$-colourings of $T_6$. New as far as we can tell: the vertices are treated one after the other in the order of independent random times; this makes no errors, and it is well defined on the infinite tree. Hence the exact colourings in (1). The bound (2) is the first moment bound of Molloy and Reed \cite[Theorem~1.3]{SW2} in the setting of factors; for $3$-colourings and $d\ge6$ it is in \cite{Aro}. The entropy inequality is implicit in work of Bowen, a special case is due to Rahman and Vir\'ag, and a full proof was given by Backhausz and Szegedy; see \cite[Section~1.1]{BGH}.
+
+\smallskip\noindent\emph{Still open:} whether $\chi_{\mathrm{IID}}(T_5)$ is $3$ or $4$, and the exact values for $d\ge7$. (Asymptotically $\chi_{\mathrm{IID}}(T_d)=(1+o(1))\,d/\ln d$ is known, by the theorems of Bernshteyn and of Rahman and Vir\'ag quoted in Section~\ref{sec:prev}.)
+
+The proofs in this section were generated using Grok Bot using Grok Build.
+
+Audit records: \texttt{targets/fiid-three-colouring/AUDIT.md}
 
 \begin{thebibliography}{99}
 \bibitem{LN} R.~Lyons, F.~Nazarov, \emph{Perfect matchings as IID factors on non-amenable groups}, European J.\ Combin.\ \textbf{32} (2011), no.~7, 1115--1125; arXiv:0911.0092.
@@ -71,5 +106,13 @@ No progress yet.
 \bibitem{Th} R.~Thornton, \emph{Factor of iid colorings of trees}, arXiv:2402.02575 (2024).
 \bibitem{HST} J.~Hsu, D.~Sium, R.~Thornton, \emph{FIID coloring random maps}, arXiv:2609.33890 (2026).
 \bibitem{Wei} F.~Weilacher, \emph{Borel homomorphisms from forests to Kneser graphs}, arXiv:2601.19045 (2026).
+\bibitem{Aro} E.~Aronesty, \emph{Dependence range in invariant three-colourings of regular trees}, arXiv:2612.08173 (4 December 2026; unrefereed).
+\bibitem{SW1} L.~Shi, N.~Wormald, \emph{Colouring random $4$-regular graphs}, Combin.\ Probab.\ Comput.\ \textbf{16} (2007), no.~2, 309--344; DOI 10.1017/S0963548306007693.
+\bibitem{SW2} L.~Shi, N.~Wormald, \emph{Colouring random regular graphs}, Combin.\ Probab.\ Comput.\ \textbf{16} (2007), no.~3, 459--494; DOI 10.1017/S0963548306007954.
+\bibitem{BGH} \'A.~Backhausz, B.~Gerencs\'er, V.~Harangi, \emph{Entropy inequalities for factors of IID}, Groups Geom.\ Dyn.\ \textbf{13} (2019), no.~2, 389--414; arXiv:1706.04937.
+\bibitem{AM} D.~Achlioptas, C.~Moore, \emph{Almost all graphs with average degree $4$ are $3$-colorable}, J.\ Comput.\ System Sci.\ \textbf{67} (2003), no.~2, 441--471.
+\bibitem{Bow} L.~Bowen, \emph{Weak isomorphisms between Bernoulli shifts}, Israel J.\ Math.\ \textbf{183} (2011), 93--102; arXiv:0812.2718.
+\bibitem{Mar} A.~S.~Marks, \emph{A determinacy approach to Borel combinatorics}, J.\ Amer.\ Math.\ Soc.\ \textbf{29} (2016), no.~2, 579--600; arXiv:1304.3830.
+\bibitem{AIM} \emph{Descriptive graph theory}, problem list of a workshop, American Institute of Mathematics, \url{http://aimpl.org/descriptgraph}, Problem~1.1.
 \end{thebibliography}
 \end{document}

@@ -15,7 +15,7 @@ Monday 21 December 2026, PT. First draft (verdicts and route) saved 22:27, final
 | Theorem 4 | **VALID**, for every n ≥ 20000 as stated | Section 8 |
 | Proposition 5 | **VALID** | Section 3 |
 
-No statement needs a correction or an additional hypothesis. Some lower bound on n seems to be necessary in Theorem 4: numerically (n−1)/(n−3) < q_0(K) holds for n ≥ 13 and fails for n ≤ 11 (Section 10, B and E; not proved).
+No statement needs a correction or an additional hypothesis. Some lower bound on n seems to be necessary in Theorem 4: numerically (n−1)/(n−3) < q_0(K) holds for all tested n ≥ 13 and fails for all tested n ≤ 11 (Section 10, B and E; not proved).
 Theorem 4 does not depend on the two harder parts of Theorem 3(b) (Harnack inequality, improved local estimate); see 9.4.
 
 **Route.**
@@ -333,7 +333,7 @@ information, as it should. For balls K_1, K_2 of dimensions d, m ≥ 3: (d+m)/(d
 
 * A. Section 8 with the exact laws of ζ and λ, n = 20000, 50000, 400000: both laws have mass 1.000000. Smallest gain on G 1.2416 (used 1.2). Π(0 ≤ λ ≤ ½) = 0.2685 (used 0.24). min over x̂ of Π(z ∈ G, 0 ≤ λ ≤ ½) = 0.0351 (used 0.0124). Combined factor 1.0085; needed at n = 20000: 1.00106.
 * B, E. Numerical estimate of c*(n) = n−2−α(K) for the cylinder, by value iteration for functions |y|^{−(n−2)+c}Ψ(√n t/|y|); (8.1) is c*(n) > 2/(n−1). c* ≈ 0.244 in the limit n → ∞ and for n = 20000, 0.240 (n = 1000), 0.229 (100), 0.209 (30), 0.197 (20), 0.192 (16), 0.188 (14), 0.184 (13), 0.182 (12), 0.178 (11), 0.173 (10). Needed: 0.0001 (20000), 0.069 (30), 0.105 (20), 0.133 (16), 0.154 (14), 0.167 (13), 0.182 (12), 0.200 (11), 0.222 (10).
-  So the inequality in Theorem 4 seems to be true for n ≥ 13, borderline at n = 12, and false for n ≤ 11. Some lower bound on n is needed, but 20000 is far from optimal. (Discretized, no error bounds; E uses a wider grid and also radii with q ≥ 1.)
+  So the inequality in Theorem 4 seems to be true for n ≥ 13, borderline at n = 12, and false for n ≤ 11 (tested downwards at n = 11, 10, 8, 6). Some lower bound on n is needed, but 20000 is far from optimal. (Discretized, no error bounds; E uses a wider grid and also radii with q ≥ 1.)
 * C. Theorem 3(c) in ℝ³: for the cube A_rh−h is positive at (1,1,1)/√3 and negative at e_1 for r = 0.1, 0.2, 0.3; for the cross-polytope the signs are reversed, as predicted by the sign of μ_4−3μ_{22}.
 * D. The laws of ζ and λ in Section 8 and the formula for A_rh agree with direct quadrature for n = 6 and n = 9 to 8 digits.
 

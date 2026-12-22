@@ -101,8 +101,8 @@ def test_A(ns=(20000, 50000, 400000)):
         mn = min(best)
         need = (2 * n) ** (2 / (n - 1)) - 1
         print("  n=%d: mass(ball law)=%.6f, P(|z|>0.1|y|)=%.2e, gains on D (theta=.6...8): %s" % (n, mass, tail, " ".join("%.4f" % v for v in out)))
-        print("     mass(sphere law)=%.6f, P(0<=lam<=.5)=%.4f (used .24), min_c Pi(D, lam in [0,.5])=%.4f at c=%.3f (used .0125), all lam: %.4f" % (tot, pl, mn[0], mn[2], min(b2[1] for b2 in best)))
-        print("     needed relative gain (2n)^{2/(n-1)}-1 = %.5f, proved .0025, with the numbers of this run %.4f" % (need, (min(out) - 1) * mn[0]))
+        print("     mass(sphere law)=%.6f, P(0<=lam<=.5)=%.4f (used .24), min_c Pi(D, lam in [0,.5])=%.4f at c=%.3f (used .0124), all lam: %.4f" % (tot, pl, mn[0], mn[2], min(b2[1] for b2 in best)))
+        print("     needed relative gain (2n)^{2/(n-1)}-1 = %.5f, proved .00248, with the numbers of this run %.4f" % (need, (min(out) - 1) * mn[0]))
 
 
 # ---------- value iteration ----------

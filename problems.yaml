@@ -338,7 +338,7 @@ problems:
   - Cauchy transform
   - almost intertwining
   recorded: '2026-12-21 17:48 PT'
-  recorded_commit: 'c7808a14'
+  recorded_commit: '731647a8'
 - id: N014
   slug: the-ntv-conjecture-for-the-two-weight-hilbert-tr
   title: the NTV conjecture for the two-weight Hilbert transform (background)
@@ -860,7 +860,7 @@ problems:
   - computer-assisted bounds
   - sharp constants
   recorded: '2026-12-06 04:14 PT'
-  recorded_commit: 'bdf1f9c'
+  recorded_commit: '731647a8'
 - id: N034
   slug: what-is-b-on-1-3
   title: what is \(\mathbb B\) on \((1,\sqrt3)\)?
@@ -893,7 +893,7 @@ problems:
   - explicit sub- and supersolutions
   - threshold
   recorded: '2026-12-06 04:14 PT'
-  recorded_commit: 'bdf1f9c'
+  recorded_commit: '731647a8'
 - id: N035
   slug: principal-values-for-general-czos-on-nonhomogene
   title: Principal values for general CZOs on nonhomogeneous spaces
@@ -1370,7 +1370,7 @@ problems:
   - Calderon-Zygmund kernels
   - Jaye-Nazarov kernel
   recorded: '2026-12-08 21:47 PT'
-  recorded_commit: 'f4a0da0'
+  recorded_commit: '731647a8'
 - id: N054
   slug: measures-in-c-whose-principal-value-cauchy-trans
   title: Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure
@@ -1406,7 +1406,7 @@ problems:
   - critical measures
   - S-property
   recorded: '2026-12-21 16:38 PT'
-  recorded_commit: '812b7680'
+  recorded_commit: '731647a8'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
@@ -1712,7 +1712,7 @@ problems:
   - tail estimates
   - large deviations
   recorded: '2026-12-06 08:03 PT'
-  recorded_commit: 'f712092'
+  recorded_commit: '731647a8'
 - id: N067
   slug: number-m-of-basins-meeting-at-a-local-maximum-me
   title: 'Number $M$ of basins meeting at a local maximum: mean $8$ and tails'
@@ -1746,7 +1746,7 @@ problems:
   - Palm measure
   - random zeros
   recorded: '2026-12-21 01:57 PT'
-  recorded_commit: 'a863d12a'
+  recorded_commit: '731647a8'
 - id: N068
   slug: almost-sure-topological-restrictions-on-finite-p
   title: Almost-sure topological restrictions on finite parts of the skeleton
@@ -1810,7 +1810,7 @@ problems:
   - Morse–Smale flows
   - embedded graphs
   recorded: '2026-12-07 11:07 PT'
-  recorded_commit: '4643c8f'
+  recorded_commit: '731647a8'
 - id: N070
   slug: asymptotic-normality-of-n-r-h-for-every-h-c-1-0
   title: Asymptotic normality of $n(R,h)$ for every $h\in C^1_0$
@@ -2150,7 +2150,7 @@ problems:
   - Beurling transform
   - factorization
   recorded: '2026-12-08 12:34 PT'
-  recorded_commit: 'a316000'
+  recorded_commit: '731647a8'
 - id: N083
   slug: at-which-scale-does-local-quasisymmetry-break-ca
   title: At which scale does local quasisymmetry break? Can the $1/\log\lambda$ asymmetry occur at wavelength scale?
@@ -2213,7 +2213,7 @@ problems:
   - real-analytic metrics
   - frequency function
   recorded: '2026-12-21 16:12 PT'
-  recorded_commit: '2c199678'
+  recorded_commit: '731647a8'
 - id: N085
   slug: sharp-exponent-k-in-the-local-courant-donnelly-f
   title: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
@@ -2339,7 +2339,7 @@ problems:
   - perturbation
   - two-scale construction
   recorded: '2026-12-08 12:31 PT'
-  recorded_commit: 'c550f67'
+  recorded_commit: '731647a8'
 - id: N090
   slug: upper-excursion-sets-f-n-have-no-macroscopic-com
   title: Upper excursion sets $\{f_n>\varepsilon\}$ have no macroscopic components
@@ -2490,7 +2490,7 @@ problems:
   - variance asymptotics
   - Lebesgue constants
   recorded: '2026-12-21 12:36 PT'
-  recorded_commit: '294bb15b'
+  recorded_commit: '731647a8'
 - id: N095
   slug: exponential-concentration-of-the-number-of-nodal
   title: Exponential concentration of the number of nodal components
@@ -2546,7 +2546,7 @@ problems:
   - real algebraic curves
   - spectral measures
   recorded: '2026-12-21 17:50 PT'
-  recorded_commit: '0f63d7a8'
+  recorded_commit: '731647a8'
 - id: N096
   slug: order-of-growth-of-var-n-f-n-bogomolny-schmit-n
   title: 'Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny–Schmit: $n^{2\pm\epsilon}$)'
@@ -2675,7 +2675,7 @@ problems:
   - frequency function
   - Dini condition
   recorded: '2026-12-08 12:10 PT'
-  recorded_commit: 'e2cc818'
+  recorded_commit: '731647a8'
   paper: boundary-doubling-cones
 - id: N100
   slug: boundary-uniqueness-conjecture-lin-for-harmonic
@@ -2715,7 +2715,7 @@ problems:
   - polyhedral domains
   - quasiconvex domains
   recorded: '2026-12-20 21:03 PT'
-  recorded_commit: 'ab8e599a'
+  recorded_commit: '731647a8'
 - id: N101
   slug: reinhardt-s-problem-the-smoothed-octagon-is-the
   title: Reinhardt's problem (the smoothed octagon is the worst packer)
@@ -5657,7 +5657,7 @@ problems:
   - large deviations
   - Peierls argument
   recorded: '2026-12-21 22:49 PT'
-  recorded_commit: '20496663'
+  recorded_commit: '731647a8'
 - id: N211
   slug: countable-value-sets-and-unbounded-weights
   title: Countable value sets and unbounded weights
