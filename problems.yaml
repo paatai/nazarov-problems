@@ -826,6 +826,7 @@ problems:
   - Monge–Ampère equation
   - entropy
   recorded: '2026-12-22 00:52 PT'
+  recorded_commit: '671643b4'
 - id: N028
   slug: what-information-is-lost-when-calder-n-zygmund-o
   title: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?
@@ -4856,6 +4857,7 @@ problems:
   - sharp maximal function
   - square function estimate
   recorded: '2026-12-22 00:52 PT'
+  recorded_commit: '671643b4'
 - id: N160
   slug: range-of-validity-of-hypothesis-sph-p-d
   title: Range of validity of Hypothesis Sph(p, d)
@@ -4902,6 +4904,7 @@ problems:
   - density decomposition
   - almost orthogonality
   recorded: '2026-12-22 00:52 PT'
+  recorded_commit: '671643b4'
 - id: N161
   slug: spectrum-of-uniform-density-zero-for-a-function
   title: Spectrum of uniform density zero for a function supported on a set of finite measure
@@ -6679,6 +6682,7 @@ problems:
   - Triebel–Lizorkin spaces
   - atomic decomposition
   recorded: '2026-12-22 00:52 PT'
+  recorded_commit: '671643b4'
 - id: N220
   slug: measurable-chromatic-number-of-the-free-group-sh
   title: Measurable chromatic number of the free-group shift graph
