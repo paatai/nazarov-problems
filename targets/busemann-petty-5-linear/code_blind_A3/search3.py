@@ -50,7 +50,7 @@ def near(n,pw,c0,wm,c1=None,W=(1,1,.3,1.),NR=46,NH=11,tj=(.84,.88,.92),wt=WT,sol
     x['l'][2]=max(0.,x['l'][2]); x['l'][3]=max(0.,x['l'][3])
     if c1 is not None: x['c1']=c1
     return x
-def near3(n,pw,c0,wm,c1=None,w1=1.,W=(.5,.5,.3,.5),NR=36,NH=10,tj=(.84,.88,.92,.95),wt=None,mm=3e-4,nbx=(.0031,.0011),a0=2e-3,bmax=1.,nc=3):
+def near3(n,pw,c0,wm,c1=None,w1=1.,W=(.5,.5,.3,.5),NR=36,NH=10,tj=(.84,.88,.92,.95),wt=None,mm=3e-4,nbx=(.0031,.0011),a0=2e-3,bmax=1.,nc=3,kap=.15):
     """one-sided certificate with gamma<0, a free sigma>=0 (constant near the ball) and multipliers l1(c)=l1+l1'(c-1), l2(c)=l2+l2'(c-1)"""
     wt=wt or [(1,1),(-(n-2),1),(-int(1.6*n),1),(1,2),(-n,2),(1,3)]
     m=len(pw); v2=min(c0**n,wm**(1/3)); r=rlo(n,1.,v2,w1); R=Rhi(n,c0,1.,wm); P=[]; cor=c1 is None; ca=1. if cor else c1
@@ -69,6 +69,9 @@ def near3(n,pw,c0,wm,c1=None,w1=1.,W=(.5,.5,.3,.5),NR=36,NH=10,tj=(.84,.88,.92,.
     if cor:
         ii=np.where(nb)[0]; cons+=[sg[ii]==s0,tau[ii]==0,l[1]<=0]
         cons.append((n-1)*sum(wj[i] for i,(a,ka) in enumerate(wt) if ka==1)-l[1]-s0<=-a0)     # derivative in D at the ball
+        de=1e-3; xx=np.array([1+de,1-de,1.,1.,1.,1+de,1-de]); cc=np.array([1.,1.,1+de,1-de,1.,1+de,1-de]); b_,D_,g_,dg_,G_,DG_,_=forms(n,pw,xx,xx,cc,None); L_=np.stack([xx**(n-1)-1,b_-1,xx**(n+2)-1,xx**n-1],1)
+        v=(G_@Av+((b_-1)[:,None]*g_)@d+be*(b_-1)**2+L_@l+(L_[:,:2]*(cc-1)[:,None])@lc)/de**2      # second differences in (rho,c) at the ball, D=0
+        Fxx=(v[0]+v[1]-2*v[4])/2; Fcc=(v[2]+v[3]-2*v[4])/2; Fxc=(v[5]+v[6]-2*v[4])/2-Fxx-Fcc; F=cp.bmat([[Fxx,Fxc/2],[Fxc/2,Fcc]]); cons.append(F+kap*np.eye(2)<<0)
     cons+=lmi(n,pw,A,B,d,e,be,ga,True); cons+=[cp.norm(cp.hstack([Av,d,l,lc/4]),'inf')<=1,cp.abs(be)<=bmax]; pr=cp.Problem(cp.Maximize(t),cons)
     try: pr.solve(solver='CLARABEL')
     except Exception: return None

@@ -31,3 +31,5 @@ Calculus of the Bang degree, and its behaviour under real-analytic changes of va
 
 ## Record
 Recorded on the sheets N144 and N145 (both: solved in the natural reading) at 00:20 PT, 22 December 2026.
+
+**Note (22 December 2026, 15:52 PT).** The list "Open" is outdated for N144: products with absolute constants in every class were settled later (`paper/bang-degree/SECOND_CHECK_optional.md`; derived again in forward audit 9), and so were quotients with cancelling zeros if A(j)/j is nondecreasing (Remark 5.2 of the paper). Still open: constants; quotients in classes not closed under division.

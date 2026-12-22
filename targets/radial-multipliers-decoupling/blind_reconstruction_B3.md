@@ -9,15 +9,15 @@ Curated by Paata Ivanisvili
 | **6** (all $d\ge2$, assuming (LS)$_d$) | **PROVED at level 1** | (LS)$_d$ and standard facts | Section 2 |
 | **2 from 1** ($d\ge3$, $1<p<p_\sharp$, both versions of $p_\sharp$) | **PROVED at level 1** | Theorem 1 and standard facts | Section 3 |
 | **5** ($d\ge4$, $p_\sharp=p_c$) | **PROVED at level 1** | Theorem 3 and standard facts | Section 4 |
-| **4** ($d\ge4$, $p_\sharp=p_c$) | **PROVED at level 1** | Theorem 3 and the allowed black box [HNS2, Corollary 1.3] | Section 5 |
+| **4** ($d\ge4$, $p_\sharp=p_c$) | **PROVED at level 1** | Theorem 3 and the allowed black box [HNS2, Corollary 1.3]; second proof without the black box | Sections 5, 6 |
 
-FIRST VERSION, 15:48 PT, 22 December 2026: all proofs complete; check of the source [HNS2] and of the literature still to come.
+First version with complete proofs (Sections 1–5) saved at 15:48 PT, 22 December 2026; then check of the source [HNS2], Lemma 5.2, Section 6 and the literature. Final version FINALTIME PT. There is no unproved step. No correction of the statements is needed; one remark on the normalization of $\mathrm{Sph}$ is in 5.1.
 
-**Level 1.** Statements file: `blind_statements_B.md`, md5 e87fd72cb632e810904c5dc721e0f3a7; only the first half (lines 1–35) was opened, at 15:39 PT. Level 2 was not opened. Also read: the rules and `blind_reconstruction_A.md` (Sections 0–6, 8–11 and the beginning of 11b).
+**Level 1.** Statements file: `blind_statements_B.md`, md5 e87fd72cb632e810904c5dc721e0f3a7; only the first half (lines 1–35) was opened, at 15:39 PT. Level 2 was not opened. Also read: the rules and `blind_reconstruction_A.md` (Sections 0–6, 8–11 and the beginning of 11b). None of the forbidden files was opened, and no sheet.
 
 **What comes from `blind_reconstruction_A.md`.** The proof of Lemma 3.2 below is that of its Lemma 16, and Section 3.5 is its Step 5; both are written out here again. Everything else is different: the sum over the dyadic frequencies is done with the sharp function of Fefferman and Stein, in place of a stopping time decomposition and in place of the published reduction in Section 10 of Heo, Nazarov and Seeger (Acta Math.). Theorem 6 does not occur there.
 
-**Route.** *Theorem 6.* The dual form of (LS)$_d$, applied for each fixed time $t$ to $G(y,u)=c(u)F(y,t-u)$ and then integrated in $t$, gives the norm $R^\varepsilon$ on $L^{p_c}$ for the part of the multiplier at distance $\sim1/R$ from the cone and at frequency $\sim1$. Interpolate with $L^1$. The sum over the dyadic frequencies costs only a factor $\log R$ (sharp function). *Theorem 2.* On $L^q$, $q=p'>2$, estimate the sharp function of $T_mf$. The kernels are split at the radius of the ball: the inner parts are local and are treated in $L^2$, the outer parts have a gain $L^{-\delta}$, which comes from interpolation of Theorem 1 with an $L^1$ estimate. *Theorem 5.* The same argument with half-waves in place of kernels. *Theorem 4.* Theorem 3 and [HNS2, Corollary 1.3].
+**Route.** *Theorem 6.* The dual form of (LS)$_d$, applied for each fixed time $t$ to $G(y,u)=c(u)F(y,t-u)$ and then integrated in $t$, gives the norm $R^\varepsilon$ on $L^{p_c}$ for the part of the multiplier at distance $\sim1/R$ from the cone and at frequency $\sim1$. Interpolate with $L^1$. The sum over the dyadic frequencies costs only a factor $\log R$ (sharp function). *Theorem 2.* On $L^q$, $q=p'>2$, estimate the sharp function of $T_mf$. The kernels are split at the radius of the ball: the inner parts are local and are treated in $L^2$, the outer parts have a gain $L^{-\delta}$, which comes from interpolation of Theorem 1 with an $L^1$ estimate. *Theorem 5.* The same argument with half-waves in place of kernels. *Theorem 4.* Theorem 3 and [HNS2, Corollary 1.3]; or again the sharp function argument, now on $L^{q,1}$ and with real interpolation.
 
 ## 1. Conventions and standard facts
 
@@ -38,11 +38,11 @@ If $B\ni x$ is a ball with radius in $[s,2s)$, then $(⨍_B|G|^2)^{1/2}\le C\mat
 **(F5)** (Half-waves) Let $E_r=e^{2\pi ir|D|}$ on $\mathbb R^d$, $r\in\mathbb R$, and let $\chi\in C_c^\infty(\mathbb R^d\setminus0)$ be radial. The kernel $e_r$ of $E_r\chi(D)$ is radial, and
 $$|e_r(x)|\le C_N|r|^{-\frac{d-1}2}(1+||x|-|r||)^{-N}\ \ (|r|\ge1),\qquad|e_r(x)|\le C_N(1+|x|)^{-N}\ \ (|r|\le1). \tag{1.1}$$
 Hence $\|E_r\chi(D)\|_{L^s\to L^s}\le\|e_r\|_1\le C(1+|r|)^{\frac{d-1}2}$ for all $r\in\mathbb R$, $1\le s\le\infty$.
-*Proof.* The second estimate is clear ($N$ integrations by parts for the parts of the integral over dyadic... the symbol $e^{2\pi ir|\xi|}\chi(\xi)$ is smooth with bounded derivatives, uniformly in $|r|\le1$). Let $r\ge1$; the case $r\le-1$ follows by complex conjugation. If $|x|<r/2$, then the $\xi$-gradient $x+r\xi/|\xi|$ of the phase $\langle x,\xi\rangle+r|\xi|$ has length $\ge r/2$, and integration by parts gives $O(r^{-N})$. If $|x|\ge r/2$, use polar coordinates and $\int_{S^{d-1}}e^{2\pi is\langle\omega,\nu\rangle}d\omega=s^{-\frac{d-1}2}\sum_\pm e^{\pm2\pi is}a_\pm(s)$, $|a^{(j)}_\pm(s)|\le C_js^{-j}$ for $s\ge c>0$ (Bessel asymptotics): $e_r(x)=|x|^{-\frac{d-1}2}\sum_\pm\int\chi(\varrho)\varrho^{\frac{d-1}2}a_\pm(\varrho|x|)e^{2\pi i\varrho(r\pm|x|)}d\varrho$; integrate by parts in $\varrho$. $\square$
+*Proof.* For $|r|\le1$ the symbol $e^{2\pi ir|\xi|}\chi(\xi)$ is in $C_c^\infty$ with derivatives bounded uniformly in $r$; this gives the second estimate. Let $r\ge1$; the case $r\le-1$ follows by complex conjugation. If $|x|<r/2$, then the $\xi$-gradient $x+r\xi/|\xi|$ of the phase $\langle x,\xi\rangle+r|\xi|$ has length $\ge r/2$, and integration by parts gives $O(r^{-N})$. If $|x|\ge r/2$, use polar coordinates and $\int_{S^{d-1}}e^{2\pi is\langle\omega,\nu\rangle}d\omega=s^{-\frac{d-1}2}\sum_\pm e^{\pm2\pi is}a_\pm(s)$, $|a^{(j)}_\pm(s)|\le C_js^{-j}$ for $s\ge c>0$ (Bessel asymptotics): $e_r(x)=|x|^{-\frac{d-1}2}\sum_\pm\int\chi(\varrho)\varrho^{\frac{d-1}2}a_\pm(\varrho|x|)e^{2\pi i\varrho(r\pm|x|)}d\varrho$; integrate by parts in $\varrho$. $\square$
 
 **(F6)** $|\hat\sigma_r(\xi)|\le Cr^{d-1}(1+r|\xi|)^{-\frac{d-1}2}$.
 
-**(F7)** (Complex interpolation) The Riesz–Thorin theorem, also for bilinear maps and for the spaces $L^p(\Omega;\mathfrak H)$ with values in a Hilbert space $\mathfrak H$, where the measure and $\mathfrak H$ do not depend on $p$.
+**(F7)** (Complex interpolation) The Riesz–Thorin theorem, also for bilinear maps and for the spaces $L^p(\Omega;\mathfrak H)$ with values in a Hilbert space $\mathfrak H$, where the measure and $\mathfrak H$ do not depend on $p$. (Only for Section 6: real interpolation, $(L^{p_0}(\Omega;\mathfrak H),L^{p_1}(\Omega;\mathfrak H))_{\theta,r}=L^{p,r}(\Omega;\mathfrak H)$, $\frac1p=\frac{1-\theta}{p_0}+\frac\theta{p_1}$, with the operator norm $\le M_0^{1-\theta}M_1^\theta$.)
 
 ## 2. Theorem 6
 
@@ -179,13 +179,15 @@ $$\Big\|\int_R^{2R}E_r\chi_0(D)H(\cdot,r)\,dr\Big\|_p\le CL^{-\delta}R^{(d-1)(\f
 $$\|E_r\chi_0(D)h\|_1\le C(r^{d-1}L)^{\frac12}\|h\|_2 . \tag{4.5}$$
 Let $x_W$ be the centre of $W$, and let $\mathcal A_0$ be the set where $||x-x_W|-r|\le4dL$, and $\mathcal A_i$, $i\ge1$, the set where $2^{i-1}4dL<||x-x_W|-r|\le2^i4dL$. As $L\le R\le r$, $|\mathcal A_0|\le Cr^{d-1}L$, and by Cauchy–Schwarz and Plancherel $\int_{\mathcal A_0}|E_r\chi_0(D)h|$ is bounded by the right side of (4.5). For $x\in\mathcal A_i$, $i\ge1$, and $y\in W$ we have $||x-y|-r|\ge2^iL$; by (F5) $|E_r\chi_0(D)h(x)|\le C_Nr^{-\frac{d-1}2}(2^iL)^{-N}\|h\|_1\le C_Nr^{-\frac{d-1}2}(2^iL)^{-N}L^{\frac d2}\|h\|_2$. Since $|\mathcal A_i|\le C r^{d-1}(2^iL)^d$, the integral over $\mathcal A_i$ is at most $C2^{-i}r^{\frac{d-1}2}\|h\|_2$ if $N\ge2d+1$. This proves (4.5). As $\|h\|_2=|W|^{\frac12}(⨍_W|h|^2)^{\frac12}$ and $|W|=L^d$, the right side of (4.5) is $Cr^{\frac{d-1}2}L^{-\frac{d-1}2}|W|(⨍_W|h|^2)^{\frac12}$. Summation over $W$ and integration in $r$ give (4.4) for the exponent $1$ with $\delta=\frac{d-1}2$. *Interpolation* (F7) of these two estimates gives (4.4): the exponent of $R$ is affine in $\frac1p$, and $\delta=(1-\theta)\frac{d-1}2$ with $\frac1p=1-\theta+\frac\theta s$. $\square$
 
-**4.3. Proof of Theorem 5.** By density we may assume that $f\in\mathcal S$ and that $\hat f$ has compact support. Let $P_k=\phi(2^{-k}|D|)$ and $P_{\le0}=\sum_{k\le0}P_k$. We show
-$$\Big(\int_1^2\|E_tf\|_q^q\,dt\Big)^{1/q}\le C\|P_{\le0}f\|_{q}^{*}+C\Big(\sum_{k\ge1}2^{k\alpha q}\|P_kf\|_q^q\Big)^{1/q}, \tag{4.6}$$
-where $\|P_{\le0}f\|_q^*$ is the supremum over $t\in[1,2]$ of $\|E_tP_{\le0}f\|_q$.
+**4.3. Proof of Theorem 5.** By density we may assume that $f\in\mathcal S$ and that $\hat f$ has compact support. Let $P_k=\phi(2^{-k}|D|)$, $P_{\le0}=\sum_{k\le0}P_k$ and $u(\cdot,t)=\sum_{k\ge1}E_tP_kf$ (a finite sum). So $E_tf=E_tP_{\le0}f+u(\cdot,t)$.
 
-*The right side of (4.6) is at most $C\|(I-\Delta)^{\alpha/2}f\|_q$.* For $k\le0$ and $t\in[1,2]$ the function $(e^{2\pi it2^k|\xi|}-1)\phi(|\xi|)$ has derivatives $O(2^k)$; so the kernel of $(E_t-1)P_k$ has $L^1$ norm $\le C2^k$. The multiplier of $P_{\le0}$ is in $C_c^\infty$. So $E_tP_{\le0}=P_{\le0}+\sum_{k\le0}(E_t-1)P_k$ is bounded on $L^q$, uniformly in $t\in[1,2]$, and $\|f\|_q\le C\|(I-\Delta)^{\alpha/2}f\|_q$ because $\alpha>0$ (Bessel potentials). For the second term let $g=(I-\Delta)^{\alpha/2}f$; as $q\ge2$, it is at most $\|(\sum_{k\ge1}|2^{k\alpha}P_k(I-\Delta)^{-\alpha/2}g|^2)^{1/2}\|_q\le C\|g\|_q$ by the Littlewood–Paley theorem; the multipliers $2^{k\alpha}\phi(2^{-k}|\xi|)(1+4\pi^2|\xi|^2)^{-\alpha/2}$, $k\ge1$, are $\phi(|\cdot|)$ times functions with uniformly bounded derivatives, dilated by $2^k$.
+*Low frequencies.* For $k\le0$ and $t\in[1,2]$ the function $(e^{2\pi it2^k|\xi|}-1)\phi(|\xi|)$ has derivatives $O(2^k)$; so the kernel of $(E_t-1)P_k$ has $L^1$ norm $\le C2^k$. The multiplier of $P_{\le0}$ is in $C_c^\infty$. So $E_tP_{\le0}=P_{\le0}+\sum_{k\le0}(E_t-1)P_k$ is bounded on $L^q$, uniformly in $t\in[1,2]$. As $\alpha>0$, $\|f\|_q\le C\|(I-\Delta)^{\alpha/2}f\|_q$ (Bessel potentials).
 
-*High frequencies.* Let $u_k(\cdot,t)=E_tP_kf$, $k\ge1$, and $u=\sum_{k\ge1}u_k$ (a finite sum). Since $u_k(\cdot,t)=\big(E_{2^kt}\chi_0(D)g_k\big)(2^k\cdot)$ with $g_k=(P_kf)(2^{-k}\cdot)$, (4.2) and (4.3) with $R=2^k$ give after a change of variables, for $1\le\ell\le k$,
+*Reduction for the high frequencies.* We shall prove
+$$\|u\|_{L^q(\mathbb R^d\times[1,2])}\le C\Big(\sum_{k\ge1}2^{k\alpha q}\|P_kf\|_q^q\Big)^{1/q}. \tag{4.6}$$
+This is enough: let $g=(I-\Delta)^{\alpha/2}f$. As $q\ge2$, the right side is at most $C\|(\sum_{k\ge1}|2^{k\alpha}P_k(I-\Delta)^{-\alpha/2}g|^2)^{1/2}\|_q\le C\|g\|_q$ by the Littlewood–Paley theorem; the multiplier of $2^{k\alpha}P_k(I-\Delta)^{-\alpha/2}$ is $\big(\phi(|\cdot|)(4^{-k}+4\pi^2|\cdot|^2)^{-\alpha/2}\big)(2^{-k}\xi)$, and the functions in brackets have derivatives bounded uniformly in $k\ge1$.
+
+*Proof of (4.6).* Let $u_k(\cdot,t)=E_tP_kf$, $k\ge1$. Since $u_k(\cdot,t)=\big(E_{2^kt}\chi_0(D)g_k\big)(2^k\cdot)$ with $g_k=(P_kf)(2^{-k}\cdot)$, (4.2) and (4.3) with $R=2^k$ give after a change of variables, for $1\le\ell\le k$,
 $$\|u_k\|_{L^q(\mathbb R^d\times[1,2])}\le C2^{k\alpha}\|P_kf\|_q,\qquad\Big(\int_1^2N_{q,2^{\ell-k}}(u_k(\cdot,t))^qdt\Big)^{1/q}\le C2^{-\delta\ell}2^{k\alpha}\|P_kf\|_q . \tag{4.7}$$
 (The exponent of $2^k$ is $-\frac{d+1}q+(d-1)(\frac12-\frac1q)+\frac dq=\alpha$.)
 
@@ -203,4 +205,91 @@ Take the norm in $L^q(\mathbb R^d\times[1,2])$ and estimate the suprema by $\ell
 
 ## 5. Theorem 4 from Theorem 3
 
-[To be completed after the check of the source.] Let $d\ge4$, $1<p<p_c$, $\lambda=\lambda(p)$. Choose $p_1'\in(p,p_c)$. By Theorem 3 $\mathrm{Sph}(p_1',d)$ holds, and [HNS2, Corollary 1.3] gives the claim. $\square$
+**5.1. The black box, and a difference in the normalization.** [HNS2] is Y. Heo, F. Nazarov, A. Seeger, *On radial and conical Fourier multipliers*, J. Geom. Anal. 21 (2011), 96–117; I read arXiv:1001.2789. Corollary 1.3 there: *Let $d\ge2$, $p_1>1$, and suppose that Hypothesis $\mathrm{Sph}(p_1,d)$ holds. If $1<p<p_1$ and $\lambda=d(\frac1p-\frac12)-\frac12$, then $\|\mathcal F^{-1}[\rho_\lambda\hat f]\|_{L^{p,\infty}(\mathbb R^{d+1})}\le C_p\|f\|_{L^p(\mathbb R^{d+1})}$ for all $f\in L^p(\mathbb R^{d+1})$.*
+
+The Fourier transform in [HNS2] is $\int f(y)e^{-i\langle y,\xi\rangle}dy$; in our statements file it is $\int f(x)e^{-2\pi i\langle x,\xi\rangle}dx$. Both texts define $\mathrm{Sph}$ with the words "$\hat\psi_\circ\ne0$ on $\frac18\le|\xi|\le8$". So the two functions $\psi$ satisfy different conditions, and the two hypotheses are not literally the same. The following lemma shows that they are equivalent. ($\rho_\lambda$ is homogeneous of degree $0$, so $\rho_\lambda(D)$ does not depend on the normalization.)
+
+**5.2. Lemma.** *Let $1\le s<\infty$, and let $\psi_1,\psi_2\in C_c^\infty(\mathbb R^d)$ be radial, $\hat\psi_1\ne0$ on some annulus $\{a\le|\xi|\le b\}$, $0<a<b$, and $\hat\psi_2(\xi)=O(|\xi|^d)$ at $0$. If the inequality in the definition of $\mathrm{Sph}(s,d)$ holds with $\psi=\psi_1$, then it holds with $\psi=\psi_2$.*
+
+*Proof.* Let $\kappa=(b/a)^{1/2}$. There are $\phi_1,\chi_1\in C_c^\infty((a,b))$ with $\sum_{i\in\mathbb Z}\phi_1(\kappa^{-i}v)=1$ for $v>0$ and $\chi_1=1$ on $\operatorname{supp}\phi_1$. For $\mu>0$ put $\Xi_\mu=\mathcal F^{-1}[\chi_1(|\cdot|/\mu)]$, and let $h$ be bounded with compact support, $\|h\|^s=\int_0^\infty\!\int|h(y,r)|^sdy\,r^{d-1}dr$. *First,*
+$$\Big\|\int_0^\infty\!\!\int h(y,r)\,(\Xi_1*\sigma_r)(\cdot-y)\,dy\,dr\Big\|_s\le C\|h\| .\tag{5.1}$$
+For $r\ge1$ this follows from the hypothesis, since $\Xi_1=\mathcal F^{-1}[\chi_1(|\cdot|)/\hat\psi_1]*\psi_1$ and the first factor is in $L^1$. For $r<1$ we use $\|\Xi_1*\sigma_r\|_1\le Cr^{d-1}$ and Hölder's inequality with respect to $r^{d-1}dr$ on $(0,1)$. *Second,* $\Xi_\mu*\sigma_r(x)=\mu\,(\Xi_1*\sigma_{\mu r})(\mu x)$, because $\hat\sigma_r(\xi)=r^{d-1}\hat\sigma_1(r\xi)$. The substitution $y'=\mu y$, $r'=\mu r$ shows that (5.1) holds for $\Xi_\mu$ with the constant $C\mu^{1-(d+1)-\frac ds+\frac{2d}s}=C\mu^{-d+\frac ds}$. *Third,* $\psi_2*\sigma_r=\sum_i\mathcal F^{-1}[\phi_1(\kappa^{-i}|\cdot|)\hat\psi_2]*\Xi_{\kappa^i}*\sigma_r$. The $L^1$ norm of $\mathcal F^{-1}[\phi_1(|\cdot|/\mu)\hat\psi_2]$ is $\le C\min(\mu^d,\mu^{-2d})$, since the derivatives of order $\le d+1$ of $\hat\psi_2(\mu\zeta)$ on $\operatorname{supp}\phi_1(|\cdot|)$ are $O(\mu^d)$ for $\mu\le1$ and $O(\mu^{-2d})$ for $\mu\ge1$. So the inequality for $\psi_2$ holds with the constant $C\sum_i\min(\kappa^{id},\kappa^{-2id})\kappa^{i(-d+\frac ds)}<\infty$. $\square$
+
+**5.3. Proof of Theorem 4.** Let $d\ge4$, $1<p<p_c$, $\lambda=\lambda(p)$. Choose $s\in(p,p_c)$; $s>1$. By Theorem 3 (version $p_\sharp=p_c$) $\mathrm{Sph}(s,d)$ holds in the normalization of the file, and by Lemma 5.2 also in the normalization of [HNS2] (there $\psi=\psi_\circ*\psi_\circ$ is radial, in $C_c^\infty$, and its Fourier transform vanishes at $0$ of order $\ge100d$). [HNS2, Corollary 1.3] with $p_1=s$ gives the assertion. $\square$
+
+## 6. Supplement: a direct proof of Theorem 4, without the black box
+
+The verdict on Theorem 4 does not depend on this section. It was written after [HNS2] had been opened; the proof there uses atomic decompositions and is different.
+
+**Theorem 6.1.** *Let $d\ge2$, $1<p<s<p_c$, and suppose that $\mathrm{Sph}(s,d)$ holds. Then $\rho_{\lambda(p)}(D)$ maps $L^p(\mathbb R^{d+1})$ to $L^{p,\infty}(\mathbb R^{d+1})$.*
+
+Let $n=d+1$, $q=p'$, $\lambda=\lambda(p)>0$. As $\rho_\lambda$ is even and $L^{p,\infty}$ is the dual space of $L^{q,1}$, it is enough to show
+$$\|\rho_\lambda(D)f\|_{L^q(\mathbb R^n)}\le C\|f\|_{L^{q,1}(\mathbb R^n)},\qquad f\in\mathcal S_0(\mathbb R^n). \tag{6.1}$$
+Sequences $(g_k)_{k\in\mathbb Z}$ of functions on $\mathbb R^n$ are functions on $\mathbb Z\times\mathbb R^n$, with counting measure times Lebesgue measure. $\mathcal D_s$ and $\mathcal D'_s$ are the grids of cubes of side $s$ in $\mathbb R^n$ and in $\mathbb R^d$; $N_{p,s}$ is formed with $\mathcal D_s$.
+
+**6.1. The operators.** By 2.3 $\rho_\lambda=m_*+\sum_k\mathcal M(2^{-k}\cdot)$, where $m_*$ ($m_\infty$ and the terms with $j=1,2$) is homogeneous of degree $0$ and smooth off $0$, so that $m_*(D)$ is bounded on $L^{q,1}\subset L^q$, and $\mathcal M(\zeta)=\sum_{j\ge3}2^{-j\lambda}\vartheta(2^j(1-|\xi|^2/\tau^2))\,\phi(|\tau|)$. Let $T_k=\mathcal M(2^{-k}D)$. By 2.1 and a dilation the part of $T_k$ with $\tau>0$ is
+$$g\mapsto\int_{\mathbb R}2^kE_uB(2^{-k}|D|,2^ku)\,g(\cdot,t-u)\,du,\qquad B(\varrho,v)=\sum_{j\ge3}2^{-j(\lambda+1)}b_{2^j}(\varrho,2^{-j}v),$$
+where $B(\cdot,v)$ is supported in $(\frac14,2)$ and $|\partial_\varrho^iB(\varrho,v)|\le C_i(1+|v|)^{-\lambda-1}$. The part with $\tau<0$ is its reflection in $t$. For $L\ge1$ let $T_k^{\ge L}$ and $T_k^{<L}$ be the parts of $T_k$ in which $|u|\ge2^{-k}L$ and $|u|<2^{-k}L$. All these operators are convolutions with even kernels.
+
+**6.2. Lemma.** *There is $\delta>0$ such that for $L\ge1$*
+$$\|(T_kg_k)_k\|_{L^{p,\infty}(\mathbb Z\times\mathbb R^n)}\le C\Big(\sum_k\|g_k\|_p^p\Big)^{1/p},\qquad\|(T_k^{\ge L}g_k)_k\|_{L^{p,\infty}(\mathbb Z\times\mathbb R^n)}\le CL^{-\delta}\Big(\sum_kN_{p,2^{-k}L}(g_k)^p\Big)^{1/p}. \tag{6.2}$$
+
+*Proof.* Let $\chi$ be as in 2.1, with support in $\{\frac18<|\xi|<8\}$. For functions $h$ on $\mathbb R^d\times[2^{-k}L,\infty)$ let
+$$\mathcal W_k^\pm h=2^{k\frac{d+1}2}\int_{2^{-k}L}^\infty r^{\frac{d-1}2}E_{\pm r}\chi(2^{-k}D)h(\cdot,r)\,dr .$$
+*Step 1.* We claim, for $\sigma\in\{1,s\}$,
+$$\|\mathcal W_k^\pm h\|_{L^\sigma(\mathbb R^d)}\le C\Big(2^{kd}\iint|h(y,r)|^\sigma dy\,r^{d-1}dr\Big)^{1/\sigma}, \tag{6.3}$$
+$$\|\mathcal W_k^\pm h\|_{L^1(\mathbb R^d)}\le CL^{-\frac{d-1}2}\,2^{kd}\int\sum_{W\in\mathcal D'_{2^{-k}L}}|W|\Big(⨍_W|h(y,r)|^2dy\Big)^{1/2}r^{d-1}dr . \tag{6.4}$$
+If $h=\tilde h(2^k\cdot,2^k\cdot)$, then $\mathcal W_k^\pm h=(\mathcal W_0^\pm\tilde h)(2^k\cdot)$; so we may assume $k=0$. (6.4) follows from (4.5), which holds for $\pm r$, $r\ge L$, and for $\chi$ in place of $\chi_0$. (6.3) for $\sigma=1$ follows from (F5). For $\sigma=s$ argue as in the proof of Lemma 4.1, now with $\int_1^\infty dr$ in place of $\int_R^{2R}dr$: with $k_{\pm r}(v)$ the kernel of $E_{\pm r}(\chi/\hat\psi)(D)$ let $G(y,v)=\int_1^\infty r^{\frac{d-1}2}k_{\pm r}(v)h(y,r)dr$. As $|r^{\frac{d-1}2}k_{\pm r}(v)|\le C_N(1+|v-r|)^{-N}$ and $v\le r(1+|v-r|)$, Young's inequality gives $\int_1^\infty|G(y,v)|^sv^{d-1}dv\le C\int_1^\infty|h(y,r)|^sr^{d-1}dr$, and $\mathrm{Sph}(s,d)$ applies to the part $v\ge1$. For $v<1$ we have $|r^{\frac{d-1}2}k_{\pm r}(v)|\le C_Nr^{-N}$, and Hölder's inequality is enough.
+
+*Step 2.* Let $t\in\mathbb R$ be an additional parameter. Regard $h=(h_k(y,t,r))$ as a function on the measure space $\Omega_L$ of all $(k,W,t,r)$, $W\in\mathcal D'_{2^{-k}L}$, $r\ge2^{-k}L$, with the measure $2^{kd}|W|\,dt\,r^{d-1}dr$ and with values in $L^2(W,dy/|W|)$. By (6.4), by (6.3) for $\sigma=s\le2$ with Hölder's inequality on $W$, and by integration in $t$, the operator $h\mapsto(\mathcal W^\pm_kh_k(\cdot,t,\cdot))_k$ has norm $\le CL^{-\frac{d-1}2}$ from $L^1(\Omega_L;L^2)$ to $L^1(\mathbb Z\times\mathbb R^n)$ and norm $\le C$ from $L^s(\Omega_L;L^2)$ to $L^s(\mathbb Z\times\mathbb R^n)$. By real interpolation it has norm $\le CL^{-\delta}$ from $L^{p,\infty}(\Omega_L;L^2)$ to $L^{p,\infty}(\mathbb Z\times\mathbb R^n)$, with $\delta=(1-\theta)\frac{d-1}2$, $\frac1p=1-\theta+\frac\theta s$.
+
+*Step 3.* As in (2.1), $B(\varrho,v)=\int\beta(\kappa,v)e^{2\pi i\kappa\varrho}d\kappa$ with $|\beta(\kappa,v)|\le C_N(1+|\kappa|)^{-N}(1+|v|)^{-\lambda-1}$. So the part of $T_k^{\ge L}g_k$ with $\tau>0$ is $\int E_{2^{-k}\kappa}\chi(2^{-k}D)\sum_\pm\mathcal W^\pm_kh^\pm_k(\cdot,t,\cdot)\,d\kappa$ with
+$$h_k^\pm(y,t,r)=2^{-k\frac{d+1}2}r^{-\frac{d-1}2}\,2^k\beta(\kappa,\pm2^kr)\,g_k(y,t\mp r),\qquad|h_k^\pm(y,t,r)|\le C_N(1+|\kappa|)^{-N}(2^kr)^{-\frac dp}|g_k(y,t\mp r)|,$$
+because $\lambda(p)+1+\frac{d-1}2=\frac dp$. Let $n_{k,W}(t)=(⨍_W|g_k(y,t)|^2dy)^{1/2}$. For $a>0$ the measure of the set of all $(k,W,t,r)\in\Omega_L$ with $(2^kr)^{-d/p}n_{k,W}(t\mp r)>a$ is at most
+$$\sum_{k,W}|W|\int_{\mathbb R}dt\int_{(2^kr)^d<(n_{k,W}(t)/a)^p}2^{kd}r^{d-1}dr=\frac{a^{-p}}d\sum_{k,W}|W|\int n_{k,W}(t)^pdt\le\frac{a^{-p}}d\sum_kN_{p,2^{-k}L}(g_k)^p$$
+(we substituted $t\to t\pm r$ for fixed $r$, and used Hölder's inequality on intervals of length $2^{-k}L$ in $t$). So $\|h^\pm\|_{L^{p,\infty}(\Omega_L;L^2)}\le C_N(1+|\kappa|)^{-N}(\sum_kN_{p,2^{-k}L}(g_k)^p)^{1/p}$, and Step 2 applies. The operators $E_{2^{-k}\kappa}\chi(2^{-k}D)$ have norm $\le C(1+|\kappa|)^{\frac{d-1}2}$ on $L^{p,\infty}(\mathbb Z\times\mathbb R^n)$ (interpolate (F5)), and $L^{p,\infty}$ has an equivalent norm because $p>1$; so we can integrate in $\kappa$. This proves the second estimate in (6.2). For the first one treat $T_k^{\ge1}$ in the same way with scalar functions ($|g_k|$ in place of $n_{k,W}$, (6.3) for $\sigma=1$ and $\sigma=s$ in Step 2); $T_k^{<1}$ is bounded on $L^p$ uniformly in $k$, by (F5). $\square$
+
+As the kernels are even, duality gives
+$$\Big(\sum_k\|T_kg_k\|_q^q\Big)^{1/q}\le C\|(g_k)\|_{L^{q,1}(\mathbb Z\times\mathbb R^n)},\qquad\Big(\sum_kN_{q,2^{-k}L}(T_k^{\ge L}g_k)^q\Big)^{1/q}\le CL^{-\delta}\|(g_k)\|_{L^{q,1}(\mathbb Z\times\mathbb R^n)}. \tag{6.5}$$
+
+**6.3. Proof of (6.1).** Let $a\in C_c^\infty(\mathbb R^n\setminus0)$ with $a=1$ on $\{\frac12\le|\zeta|\le4\}$, $f\in\mathcal S_0$ and $g_k=a(2^{-k}D)f$. Then $F:=\sum_kT_kf=\sum_kT_kg_k$ is a finite sum, and $F\in L^q$ by (6.5). The map $f\mapsto(g_k)_k$ is bounded from $L^2(\mathbb R^n)$ to $L^2(\mathbb Z\times\mathbb R^n)$ and from $L^\infty$ to $L^\infty$, hence
+$$\|(g_k)_k\|_{L^{q,1}(\mathbb Z\times\mathbb R^n)}\le C\|f\|_{L^{q,1}(\mathbb R^n)}. \tag{6.6}$$
+Let $B$ be a ball with centre $z_B$ and radius $\varrho$, $z_0\in B$, $2^{-l}\le\varrho<2^{1-l}$, $c_B=\sum_{k\le l}T_kg_k(z_B)$. We estimate $⨍_B|F-c_B|$.
+
+(a) The terms with $k\le l$ contribute at most $C\sup_k\mathsf M(T_kg_k)(z_0)$, by (F3).
+
+For $k>l$ let $\ell=k-l$ and $L=2^\ell$, so that $2^{-k}L=2^{-l}$, and split $T_k=T_k^{\ge L}+T_k^{<L}$.
+
+(b) By (F4) the parts $T_k^{\ge L}g_k$ contribute at most $C\sum_{\ell\ge1}\sup_k\mathsf A_{2^{\ell-k}}(T_k^{\ge2^\ell}g_k)(z_0)$.
+
+(c) The multiplier of $T_k^{<L}$ is supported in $\{2^{k-2}\le|\xi|\le2^{k+1}\}$ and bounded by $C\int(1+|v|)^{-\lambda-1}dv\le C$, since $\lambda>0$. So $\|\sum_{k>l}T_k^{<2^{k-l}}(g_k\mathbf 1_{6B})\|_2^2\le C\sum_k\|g_k\mathbf 1_{6B}\|_2^2$, and these parts contribute at most $C\,\mathsf M(S^2)(z_0)^{1/2}$ with $S^2=\sum_k|g_k|^2$. Now let $z\in B$, $z'\notin6B$ and $(x,t)=z-z'$; so $|(x,t)|\ge5\varrho$. The kernel of $T_k^{<L}$ is $0$ at $(x,t)$ unless $|t|<2^{-l}\le\varrho$, and then $|x|\ge4\varrho\ge4|t|$. In this case it is $2^{kn}$ times the value at $2^kx$ of the inverse Fourier transform of $e^{\pm2\pi i2^kt|\xi|}B(|\xi|,\pm2^kt)$, and the gradient of the phase $\langle2^kx,\xi\rangle\pm2^kt|\xi|$ has length $\ge\frac34 2^k|x|$. So the kernel is $\le C2^{kn}(2^k|z-z'|)^{-n-1}$, and $|T_k^{<L}(g_k\mathbf 1_{(6B)^c})(z)|\le C(2^k\varrho)^{-1}\mathsf M(g_k)(z_0)$. The sum over $k>l$ is $\le C\sup_k\mathsf M(g_k)(z_0)$.
+
+Replace the suprema over $k$ by $\ell^q$ sums and take $L^q$ norms. By the maximal theorem (on $L^q$ and $L^{q/2}$), (F4), (6.5), (6.6), (F2) and $\|f\|_q\le C\|f\|_{q,1}$
+$$\|F^\#\|_q\le C\|(g_k)\|_{L^{q,1}(\mathbb Z\times\mathbb R^n)}\Big(1+\sum_{\ell\ge1}2^{-\delta\ell}\Big)+C\|f\|_q\le C\|f\|_{L^{q,1}} .$$
+With (F1) this proves (6.1) and Theorem 6.1. $\square$
+
+For $d\ge4$ and $1<p<p_c$ this is Theorem 4, with Theorem 3 for one exponent $s\in(p,p_c)$. Here $\mathrm{Sph}$ is used in the normalization of the file, so Lemma 5.2 is not needed.
+
+## 7. Remarks
+
+1. *No correction of the statements is needed.* One remark for the text that quotes [HNS2]: name the difference of the normalizations and Lemma 5.2.
+2. Theorem 6 uses (LS)$_d$ only at $q=q_c$, and it does not use (RS)$_d$, as the statement says.
+3. *Exponents.* $\lambda(1)=\frac{d-1}2$ is the exponent of $\|e_R\|_1$ in (F5), $\lambda(p_c)=0$. In (LS)$_d$ the exponent $\frac1{q_c}=(d-1)(\frac12-\frac1{q_c})$ is the one in (4.2) for $q=q_c$. So (LS)$_d$ is, up to $R^\varepsilon$, the dual form of $\mathrm{Sph}(p_c,d)$ for one dyadic range of radii; this is what makes the proof of Proposition 1 work. The condition $\lambda>\lambda(p)$ in Theorem 6 is necessary, as is said in [HNS2, Section 1].
+4. For $d\ge4$ Theorem 2 also follows from Theorem 3 and [HNS2, Corollary 1.4 with $\nu=p$]. The proof in Section 3 does not use this; for $d=3$ it is needed, since Theorem 3 is claimed for $d\ge4$ only.
+5. Section 4 uses $d\ge4$ only through $\mathrm{Sph}(s,d)$, $1\le s<p_c$.
+
+## 8. Imported facts, and what was read
+
+- *Given by the task:* (LS)$_d$; Theorem 1; Theorem 3. I did not check them.
+- *[HNS2]:* read in arXiv:1001.2789 (version of January 2010): introduction with Hypothesis $\mathrm{Sph}$, Section 1 (normalization of the Fourier transform, Theorem 1.1, Corollaries 1.3 and 1.4), beginning of Section 3, Section 6. Its proofs were not checked. Used only for Corollary 1.3 in Section 5, and not at all if Section 6 is used.
+- *Standard facts* (F1)–(F7), Mikhlin's theorem, Bessel asymptotics, Bessel potentials: from memory, in the usual formulations (Fefferman–Stein, Acta Math. 129 (1972); Stein, *Harmonic Analysis*, 1993; Bergh–Löfström, *Interpolation Spaces*, 1976); these books were not opened. The sharp function theorem is not named in the list of allowed black boxes, where "Fefferman–Stein theorems" stands without details; I count it among them.
+- *Checks by computer* (evidence only): the kernel identity of 2.1 for three choices of $(\varrho,u,R)$ (difference $<10^{-23}$), and the exponents in 2.1, (4.7), (5.1) and Section 6 symbolically.
+
+## 9. Literature (searched 15:52–15:53 PT, after the proofs of Sections 2–5 had been saved at 15:48 PT)
+
+- *Theorem 6.* The conclusion is the cone multiplier conjecture for $p<p_c$; the condition on $\lambda$ is necessary ([HNS2, Section 1]). For $d=2$ it is known (Guth, Wang, Zhang, Ann. of Math. 192 (2020), through the square function estimate). An unrefereed manuscript of D. Goel, *Stein's (1979) cone multiplier conjecture is true in every dimension*, dated 14 December 2026 (no. 2612.02023), claims it for all $d\ge2$ and all $1<p<\infty$; it deduces the bound from an unrefereed theorem on local smoothing in all dimensions, through a square function estimate. I read only its abstract and introduction. So the conclusion of Theorem 6 is not new as a claim if (LS)$_d$ is taken from there; this manuscript should be quoted. The proof in Section 2 is different and shorter: duality for each fixed time, then integration in $t$. The step "fix $t$, apply the estimate for spheres, integrate in $t$" is already in [HNS2, proof of Proposition 3.1]. That sharp plate decompositions give both local smoothing and cone multipliers is in Garrigós–Seeger, Proc. Edinburgh Math. Soc. 52 (2009), Corollary 1.3. I found no text with the implication (LS)$_d$ $\Rightarrow$ Theorem 6 in the direct form of Section 2, but I would not claim it as new.
+- *Theorem 5.* Heo, Nazarov, Seeger, Acta Math. 206 (2011), arXiv:0902.0943, Theorem 1.2: $d\ge4$, $q>2+\frac4{d-3}$, the same $\alpha$. The reduction to $\mathrm{Sph}$ is theirs in substance; the proof of the summation over the frequencies in Section 4 is different.
+- *Theorem 4.* [HNS2, Corollary 1.3].
+- *Theorem 2.* For $d\ge4$, $p<\frac{2(d-1)}{d+1}$: Heo, Nazarov, Seeger, Acta Math., Theorem 1.1; under $\mathrm{Sph}$: [HNS2, Corollary 1.4].
+
+No text from a copy of this repository appeared in the searches (three searches; only the texts named here were looked at).

@@ -1,0 +1,4 @@
+(2.2) boundary *-connected and large               cases  61088  failures 0
+(3.1) opening whole blocks keeps a block good      cases    981  failures 0
+(8.3) augmentation keeps the ends, maximal size    cases   4000  failures 0
+4.1(b) detour through half of a cycle              cases   1388  failures 0

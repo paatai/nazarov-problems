@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 import re,sys
-L=open('/tmp/bp56w/chk/all6.txt').read().split('\n');mx=[0]*9;cnt=0;typ={'F':0,'D':0};bad=[]
+L=[l for l in open('cells6_output.txt').read().split('\n') if not l.startswith('#')];mx=[0]*9;cnt=0;typ={'F':0,'D':0};bad=[]
 num=r'[-+]?\d+\.\d+'
 for i in range(0,len(L)-1,2):
     if 'N1' not in L[i] or 'N1' not in L[i+1]: continue

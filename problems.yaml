@@ -6738,10 +6738,12 @@ problems:
   year: 2022
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε that vanishes for all t ≥ t₀ but is not identically zero on (0, t₀), for some t₀ > 0. In the other direction, backward uniqueness holds if A ≤ 0 and the Lipschitz constant is less than 1. For smooth 𝒢 see N181'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε that vanishes for all t ≥ t₀ but at no earlier time, for some t₀ > 0. In the other direction, backward uniqueness holds if A ≤ 0 and the Lipschitz constant is less than 1. For C^∞ maps 𝒢 backward uniqueness can fail as well (N181, where the source asks whether it must hold and the answer is no)'
+  openness_file: catalog/openness/F_operators_pde.md
+  target: backward-uniqueness
   progress: full
-  result: disproved
-  short_title: Failure of backward uniqueness for Lipschitz 𝒢
+  result: solved
+  short_title: 'Backward uniqueness can fail for (Ax)′ = −x + 𝒢(x) with a Lipschitz map 𝒢 of arbitrarily small Lipschitz constant: a small solution can vanish from some time on without vanishing before'
   keywords:
   - backward uniqueness
   - degenerate evolution equations
@@ -6749,10 +6751,8 @@ problems:
   - finite-time extinction
   - Kirszbraun extension
   - Boltzmann equation
-  openness_file: catalog/openness/F_operators_pde.md
-  target: backward-uniqueness
-  recorded: 2026-12-05 22:39 PT
-  recorded_commit: eabddae
+  recorded: '2026-12-05 22:39 PT'
+  recorded_commit: 'eabddae'
 - id: N183
   slug: existence-of-large-amplitude-boltzmann-shock-pro
   title: Existence of large-amplitude Boltzmann shock profiles (the "structure problem")

@@ -34,7 +34,7 @@ def cell(c):
     LS=lambda z,F:np.where(abs(z)<=F,z*z,2*F*abs(z)-F*F)
     def S(key,z):
         s=1e9;i=0
-        while key+str(i) in c: s=min(s,sqrt(m0(LS(z,sqrt(d2)*s),c[key+str(i)])));i+=1
+        while key+str(i) in c: s=min(s,sqrt(max(m0(LS(z,sqrt(d2)*s),c[key+str(i)]),1e-14)));i+=1
         return s
     So=S('Sw',om-cc*Q-k);Sy=S('Sy',y-c2*Q-k2)
     v=np.linspace(Y/smax,M_*min(1,N1/sqrt(la)),20001);hh=sqrt(la/(n+2))*chistar(smin*v)/sb;M=dl+bt_*(v-1)+C*(v-1)**2
@@ -64,5 +64,5 @@ def cell(c):
     if 'F' in c and D1<=DT:
         t,w0,N0=c['fin']['th'],c['fin']['w0'],c['fin']['N0'];a0=min(log(1+D1)-t*D1,log(1+DT)-t*DT);U=U0-gm(c['F'][2] if len(c['F'])>2 else [],1/(1+w0));F=a0+t*W-(n-1)/n*(log(N0)-1+x**n/N0)-log(1+w0)-(U-w0)/(1+w0);r+=' E F >= %.7f'%-m0(-F,c['F'])
     return r
-L=json.load(open('/tmp/bp56w/run/p8_n6_certificates.json'));V={l.split()[0]:l.strip() for l in open(sys.argv[1]) if l[:1].isdigit() and 'N1' in l}
+L=json.load(open('../code/p8_n6_certificates.json'));V={l.split()[0]:l.strip() for l in open(sys.argv[1]) if l[:1].isdigit() and 'N1' in l}
 for i in map(int,sys.argv[2:]): print(i,cell(L[i]));print('   ',V.get(str(i),'-')[:260])

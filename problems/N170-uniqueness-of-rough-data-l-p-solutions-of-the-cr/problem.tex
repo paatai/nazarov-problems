@@ -30,7 +30,7 @@
 \textbf{Source:} A.~Kiselev, F.~Nazarov, R.~Shterenberg, \emph{Blow up and regularity for fractal Burgers equation}, Dyn.\ Partial Differ.\ Equ.\ \textbf{5} (2008), no.~3, 211--240; arXiv:0804.3549, DOI 10.4310/DPDE.2008.v5.n3.a2 \cite{KNS}. Location (arXiv v1): \S1, p.~4; Theorem~5.3 and Remark~2 after it, end of \S5, p.~31.\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); the answer depends on the class of solutions, which the source does
-not specify. \emph{No} in the class of distributional solutions in $C([0,T];L^p)$, for every $p\in(1,\infty)$: an explicit unbounded stationary
+not specify. \emph{No} in the class of distributional solutions in $C([0,T];L^p)$, for every $p\in(1,\infty)$, and also among the weak solutions defined in \cite[\S1]{KNS}: an explicit unbounded stationary
 solution lying in every $L^p$ gives infinitely many solutions with the same datum. \emph{Yes} among solutions that are classical for $t>0$
 and take the datum in $L^1$; this is a standard $L^1$ contraction argument (first item of Section~\ref{sec:prev}). We also prove uniqueness in the
 one-sided Lipschitz (Oleinik) class, for every $L^p$ datum, and for solutions of small oscillation. Open: distributional solutions that are bounded for $t>0$, and the energy class;
@@ -62,7 +62,7 @@ In Theorem~5.3, $F(t)=\bigl(\int_0^tG(s)\,ds\bigr)^{-1}$ (eq.\ (85)), where $G(t
 \begin{question*}
 Is the solution of Theorem~5.3 unique, and in which class? In particular: is every distributional solution $v\in C([0,T];L^p(\Sm^1))$ with $v(0)=u_0$ equal to the solution of Theorem~5.3?
 \end{question*}
-The class is not specified in \cite{KNS}. For data $u_0\in H^s$, $s>3/2-2\alpha$, they prove uniqueness in $C([0,T],H^s)$ and among weak solutions in $C([0,T],L^2)\cap L^{3/(2\delta)}([0,T],H^\delta)$, $1\ge\delta>\frac12$ (Theorem~2.8 there); these classes do not contain general $L^p$ data at $\alpha=\frac12$.
+The class is not specified in \cite{KNS}. (Weak solutions are defined there in \S1, p.~2: $u\in L^2([0,T],L^2)\cap C_w([0,T],L^2)$ with $du/dt\in L^1([0,T],H^{-1})$ that satisfy the equation when it is tested with smooth periodic functions of $x$.) For data $u_0\in H^s$, $s>3/2-2\alpha$, they prove uniqueness in $C([0,T],H^s)$ and among weak solutions in $C([0,T],L^2)\cap L^{3/(2\delta)}([0,T],H^\delta)$, $1\ge\delta>\frac12$ (Theorem~2.8 there); these classes do not contain general $L^p$ data at $\alpha=\frac12$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}

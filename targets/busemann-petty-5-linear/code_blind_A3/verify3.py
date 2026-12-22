@@ -58,7 +58,7 @@ def sigma(x,rho,D,c,w,r):            # numerical choice of sigma (any value >=0 
     n=x['n']; pw=np.array(x['pw'],float); b=c*(1-D)/rho; dg=np.stack([q*rho**q for q in pw],-1); S=b*(dg@np.array(x['e'],float)); Bm=np.array([[float(z) for z in r_] for r_ in x['Bx']]); Y=np.einsum('...i,ij,...j->...',dg,Bm,dg)-((rho[:,None]<np.array(x['ts']))*np.array(x['k'])).sum(-1)
     for wj,(a,ka) in zip(x.get('w',[]),x.get('wt',[])): t=wj*rho**(a-1.); Y=Y+t*(a*D**ka-ka*D**(ka-1)*(1-D)); S=S-t*ka*D**(ka-1)*(1-D)
     Zm=-x['ga']*b**2; Ym=np.maximum(rho**2/float(r)**2-1,1e-12); best=np.full(rho.shape,1e99); arg=0*rho
-    for sg in (S+2*Zm*D/Ym,S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
+    for sg in (S+2*Zm*D/np.maximum(Ym,.02),S+np.sqrt(np.maximum(-Y,0)*4*Zm),0*S,S):
         sg=np.maximum(sg,0); v=-sg*D+Ym*np.maximum(0,Y+(S-sg)**2/(4*Zm)); k=v<best; best=np.where(k,v,best); arg=np.where(k,sg,arg)
     return arg
 def split(Z,a):
@@ -184,7 +184,7 @@ def restg(x,r,R,ca,cb,x0,D0,maxcells=600000):
         if len(X)>maxcells: return False,'too many cells, e.g. '+str(X[0])
     return len(X)==0,('cells %d'%tot if len(X)==0 else 'open cells %d, e.g. %s'%(len(X),X[0]))
 def prepg(x):
-    x=prep(x); x['ga']=x['gam']; x['gaF']=Fr(x['gam']); assert x['gaF']<0; ok,msg=V.matrices(dict(x),40); return x,ok,msg
+    x=prep(x); x['ga']=x['gam']; x['gaF']=Fr(x['gam']); assert x['gaF']<0; ok,msg=matrices(x); return x,ok,msg
 def verify_stripg(x,frac=.05):
     x,ok,msg=prepg(x)
     if not ok: return False,msg
@@ -198,27 +198,34 @@ def verify_stripg(x,frac=.05):
             if st<1e-3*(a-1): return False,'c near %.6f: %s'%(a,msg)
         a=b; k+=1; tot+=int(msg.split()[1])
     return True,'c-intervals %d, cells %d'%(k,tot)
-def verify_cornerg(x,x0,D0,s0):
-    """near the ball sigma=s0 is constant and Y+(S-s0)^2/(4|gamma|b^2)<0, hence U=I0-s0 D there"""
+def verify_cornerg(x,x0,D0,s0,n0=(800,4,4)):
+    """box N={|rho-1|<=x0, D<=D0, 1<=c<=c0}: sigma=s0 is constant and Y+(S-s0)^2/(4|gamma|b^2)<0, hence U=I0-s0 D there; U and U_rho vanish at (1,0,1), U_D=-a<0, U_c<=0,
+    and H-diag(0,2a/D0,0) is negative definite for every matrix H of the interval Hessian of every cell; so U<=-aD+(a/D0)D^2<=0 with equality only at (1,0,1). Outside of N: U<0 by restg."""
     x,ok,msg=prepg(x)
     if not ok: return False,msg
     r,R,ce=dims(x); ts=x['ts']; ym=iv(1/(r*r)); fac=iv(-4*x['gaF']); assert max(list(ts)+[0])<1-x0 and s0>=0
-    n0=(1200,6,3); er,eD,ec=np.linspace(1-x0,1+x0,n0[0]+1),np.linspace(0,D0,n0[1]+1),np.linspace(1.,ce,n0[2]+1); ia,ib,ic=[z.ravel() for z in np.meshgrid(*[np.arange(k) for k in n0],indexing='ij')]; on=[None]*len(ts)
+    er,eD,ec=np.linspace(1-x0,1+x0,n0[0]+1),np.linspace(0,D0,n0[1]+1),np.linspace(1.,ce,n0[2]+1); ia,ib,ic=[z.ravel() for z in np.meshgrid(*[np.arange(k) for k in n0],indexing='ij')]; on=[None]*len(ts)
     def f(p,D,c): i0,Y,S,b=parts(x,p,D,c,None,on); q=S-iv(s0); return i0-D*iv(s0),Y+q.sq()*((b.sq()*fac).inv())
     G,Y=f(H(I(er[ia],er[ia+1]),{0:iv(1.)}),H(I(eD[ib],eD[ib+1]),{1:iv(1.)}),H(I(ec[ic],ec[ic+1]),{2:iv(1.)})); g0=f(H(I(1.),{0:iv(1.)}),H(I(0.),{1:iv(1.)}),H(I(1.),{2:iv(1.)}))[0]
-    if not np.all(Y.v.hi<0): return False,'Y near the ball %.2e'%Y.v.hi.max()
+    md=[(er[ia]+er[ia+1])/2,(eD[ib]+eD[ib+1])/2,(ec[ic]+ec[ic+1])/2]; hw=[np.diff(er).max(),np.diff(eD).max(),np.diff(ec).max()]; Ym=f(A(I(md[0])),A(I(md[1])),A(I(md[2])))[1].v.hi     # mean value form
+    for k in range(3): Ym=up(Ym+up(up(np.maximum(np.abs(Y.g[k].lo),np.abs(Y.g[k].hi)))*float(up(.51*hw[k]))))
+    if not np.all(np.minimum(Ym,Y.v.hi)<0): return False,'Y near the ball %.2e'%Ym.max()
+    # U(1,0,1)=0 and U_rho(1,0,1)=0 hold exactly (all terms are at least quadratic except l and the terms with D; l2 was chosen in prep); U_c(1,0,1)=l2<=0
     assert g0.v.lo<=0<=g0.v.hi and g0.g[0].lo<=0<=g0.g[0].hi
-    ab=lambda k:float(np.max(np.maximum(np.abs(G.h[k].lo),np.abs(G.h[k].hi)))) if k in G.h else 0.; Hxx=float(np.max(G.h[(0,0)].hi)); a=-float(g0.g[1].hi); l2=float(g0.g[2].hi); eta=float(up(ce-1)); S1,S2,S3,S4=ab((0,2)),ab((0,1)),ab((1,1)),ab((1,2)); Hcc=float(np.max(G.h[(2,2)].hi)); S5=max(0.,Hcc)
-    if not(Hxx<0 and a>0 and l2<=1e-15): return False,'signs Hxx %.4f a %.5f l2 %.5f'%(Hxx,a,l2)
-    good=False
-    for fr in np.linspace(.02,.98,97):   # first test: the quadratic form in (rho-1,c-1) is negative (part 1-fr of Hxx), the rest of Hxx is used for the terms with D
-        if Hcc<0 and S1*S1*1.0000001<(1-fr)*Hxx*Hcc and -a+S2*S2*D0/(-2*fr*Hxx)+S3*D0/2+S4*eta<-1e-7 and x['l'][1]<=0: good=True; break
-    if not good and l2<0:
-     for fr in np.linspace(.05,.94,60):
-         th1,th2=-Hxx*fr,-Hxx*(.99-fr); q1=l2+(S1*S1*eta/th1+S5*eta+S4*D0)/2; q2=-a+(S2*S2*D0/th2+S3*D0+S4*eta)/2
-         if q1<-1e-6 and q2<-1e-6: good=True; break
-    if not good: return False,'Taylor: Hxx %.4f Hcc %.4f a %.5f l2 %.5f S %s'%(Hxx,Hcc,a,l2,np.round([S1,S2,S3,S4,S5],3))
-    ok,msg=restg(x,r,R,1.,ce,x0,D0); return ok,msg+', r %.4f R %.4f'%(float(r),float(R))
+    a=-float(g0.g[1].hi)
+    if not(a>0 and x['l'][1]<=0): return False,'signs a %.5f l2 %.5f'%(a,float(x['l'][1]))
+    N=len(ia); h=lambda k:-(I(G.h[k].lo+np.zeros(N),G.h[k].hi+np.zeros(N)) if k in G.h else I(np.zeros(N))); m00,m11,m22,m01,m02,m12=h((0,0)),h((1,1))+iv(2*Fr(a)/Fr(D0)),h((2,2)),h((0,1)),h((0,2)),h((1,2))
+    d2=m00*m22-m02.sq(); d3=m11*d2-(m01*(m01*m22-m02*m12)+m12*(m00*m12-m01*m02))       # leading minors in the order rho, c, D
+    if not(np.all(m00.lo>0) and np.all(d2.lo>0) and np.all(d3.lo>0)): return False,'Hessian: %.3f %.3f %.3f a %.5f, H %s'%(m00.lo.min(),d2.lo.min(),d3.lo.min(),a,[round(float(z.lo.min()),2) for z in (m00,m22,m02,m01,m12)])
+    p,k,tot,st=1.,0,0,max(1e-4,(ce-1)/12)
+    while p<ce:
+        while True:
+            q=min(ce,p+st); ok,msg=restg(x,r,R,p,q,x0,D0,maxcells=60000)
+            if ok: break
+            st/=2
+            if st<2e-6: return False,'c near %.6f: %s'%(p,msg)
+        p=q; k+=1; tot+=int(msg.split()[1]); st*=1.5
+    return True,'c-intervals %d, cells %d, r %.4f R %.4f'%(k,tot,float(r),float(R))
 def _one(x): s=[]; r=verify_box(x,stat=s); return r[0],r[1],sum(s)
 if __name__=='__main__':
     from multiprocessing import Pool

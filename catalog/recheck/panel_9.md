@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Third status panel, reader 9: N002, N012, N019, N094, N148, N150, N182, N215
 
-22 December 2026, first version 15:47 PT, final version 15:47 PT. Rules: `RULES_PANEL.md` with the changes of the task.
+22 December 2026, first version 15:47 PT, final version 15:47 PT; second vote on N148 added 15:56 PT. Rules: `RULES_PANEL.md` with the changes of the task.
 *Read:* the eight sheets (quotation, results, open points) and the sheet of N181; the audit records where they discuss the label; `forward_audit_{1,7,12,13,17,20}.md` (the paragraphs on these problems). *Sources opened, passage of the question:* arXiv:1202.2406, Section 5.2 (N019); arXiv:1507.02017, Sections 1.5.2, 1.6.3, 2 (N094); arXiv:math/0301217, Introduction and Section 6.1 (N148); the archived draft of the paper of 1996, last section (N002); arXiv:2203.14862, Section 5 (N181, N182); arXiv:2107.12738, Introduction (N215). For N012 and N150 I relied on the quotations of the sheets. I did not check proofs. The reports of the other two readers were not opened.
 *Own work:* I worked on none of the eight problems, nor on N181.
 
@@ -14,7 +14,7 @@ Curated by Paata Ivanisvili
 | N012 | two "we do not know" about an equation without fixed meaning | **KEEP** (solved), with the reading named | 70 % | none |
 | N019 | open-ended ("how one can bump general measures?") | **PARTIAL** | 80 % | none |
 | N094 | request with an alternative ("formula, or even a decent estimate") | **KEEP** (solved), only with its qualifier | 60 % | none |
-| N148 | two requests | **PARTIAL** | 75 % | none |
+| N148 | two requests | **PARTIAL** (second vote at the end: still PARTIAL with S1–S3 alone, 65 %; weak KEEP after one more short step) | 75 % | none |
 | N150 | request for an approach to two named cases | **KEEP** (solved) | 75 % | none |
 | N182 | yes/no question | **KEEP**; change the word to `solved` | 95 % | none |
 | N215 | belief of the authors, hypotheses left open | **KEEP** (solved), with "small disorder" in the sentence | 75 % | none |
@@ -60,3 +60,22 @@ Result: six stay, two leave the count (N019, N148).
 ## Remark on the count
 
 N002, N012 and N150 are not precise problems. If the final list shows one number, I suggest a footnote for them: "open-ended question, answered in the reading stated on the sheet".
+
+## N148, second vote (15:56 PT)
+
+*New facts:* S1, S2, S3 of `targets/beurling-sharp/blind_statements_S.md` have a second reading and a blind reconstruction (S3 with "height j + O_β(1)"). I read the statements, the reconstruction and the appendix of `forward_audit_17.md`. The question was whether "solved" is fair if S1–S3 are on the sheet.
+
+**Answer: with S1–S3 alone still PARTIAL (65 %).** In my first vote I wrote that S1 and S2 would bring me to a weak KEEP. That was too generous, because I had not looked at the growth condition. *S3 is not about "the sequences of the source".* Theorem A of the source assumes only n_{j+1}/n_j → ∞, for example n_j = j!. S3 assumes n_{j+1}/n_j ≥ C/ρ_j, and 1/ρ_j is itself an iterated exponential of height about j. With the constants of S2 and β = 1 this means n_2/n_1 > 10^13 and n_3/n_2 > exp(10^13). So j!, 2^(j²) and 2^(2^j) satisfy the hypothesis of the source and not that of S3. For them the sheet would state a rate from one side only, and they are the main case of the source.
+
+**What closes the gap (my remark, checked by nobody else).** *Let n_{j+1}/n_j → ∞ and n_{j+1} ≤ n_j^A for some A. Let M_j be the largest measure of {|f| ≤ e^(−βn_j)} over all f with ‖f‖ = 1 and E_n(f) ≤ e^(−βn_j) for n ≥ n_j and all j. Then log log(1/M_j) = (1+o(1)) log n_j.*
+Proof. Put Y_j = log(1/M_j), R_j = n_{j+1}/n_j. *Upper bound:* f(x) = cos^(2n_1)(x/2) is a trigonometric polynomial of degree n_1, so it is admissible, and Y_j ≤ βn_j/(2n_1)+C (example after Theorem 4 on the sheet). *Lower bound:* Y_j → ∞ by Theorem 1(1). For large j Theorem 4 gives Y_{j+1} ≥ cβ·min(R_j, e^(Y_j/2))·Y_j. As R_j → ∞ and Y_j → ∞, the factor is at least 2A for large j, while log n_{j+1} ≤ A log n_j. So Y_j/log n_j at least doubles in each step, and e^(Y_j/2) ≥ R_j from some j_2 on. Then log Y_j ≥ log Y_{j_2} + Σ (log R_i − C_β) = (1−o(1)) log n_j, because the number of steps is o(log n_j). ∎
+This is the level of precision of the source, whose Corollary (1.4) says that log|log m_f(E*_{n_j}(f))|/j → ∞. A numerical iteration of the recursion for the three sequences above agrees.
+
+**With S1–S3 and this remark on the sheet, after somebody else has checked it: weak KEEP (60 %).** Then the quantitative form is two-sided for regular sequences, for lacunary sequences of polynomial growth n_{j+1} ≤ n_j^A at the precision of the source, and for extremely lacunary ones. In addition the inequality of Theorem 1(1), which holds for all sequences, cannot be improved in general except for the constants, by (2) and (3) there. A request for "a sharp form" that the authors do not define can hardly ask for more.
+
+*Status sentence if PARTIAL:* "Partial: Beurling's theorem has a constructive proof for all sequences, and a quantitative version for all sequences that contains Theorem A of the source with a rate. It is two-sided for regular sequences and, up to a bounded shift in the height of iterated exponentials, for sequences whose quotients n_(j+1)/n_j themselves grow like iterated exponentials. Open: matching bounds for small level sets for the other sequences, in particular for the lacunary sequences of the source with slower growth."
+
+*Status sentence if SOLVED:* "Solved in a stated sense (the source does not define 'sharp form'): Beurling's theorem has a constructive proof for all sequences, and a quantitative version for all sequences that is two-sided for regular sequences, for lacunary sequences with n_(j+1) ≤ n_j^A at the level of log log, and for extremely lacunary sequences at the level of iterated exponentials. Not covered: matching bounds for small level sets for all other sequences, and exact constants."
+
+*In both cases* the words "very lacunary, as in the source" must not be used for S3; the growth condition has to be printed.
+*Strongest objection to PARTIAL:* the authors express a wish, not a problem; both parts of it are fulfilled in substance, and no expert would expect sharpness for every single sequence. *Strongest objection to KEEP:* "log log" and "height of iterated exponentials" are coarse scales, and between these ranges no two-sided bound for small level sets is proved.

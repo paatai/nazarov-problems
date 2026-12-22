@@ -39,3 +39,5 @@ The earlier verified results on N139 (`targets/u-large-bang`; the reduction to f
 
 ## What stays open
 The best power of β (for real F between β^{−2} and β^{−3}log(2/β)); Theorem 2 with an arbitrary finite cost function for all (a_j) ∈ ℓ²; N141 and N142 in general.
+
+**Note (22 December 2026, 15:52 PT), priority.** The chapter of S. V. Kislyakov, Banach spaces and classical harmonic analysis (Handbook of the Geometry of Banach Spaces, Vol. 1, 2001, 871–898), marked above as not seen, was searched in the author's preprint version (Erwin Schrödinger Institute, Vienna, Preprint ESI 711, June 1999, 23 pages, https://www.esi.ac.at/preprints/esi711.pdf). It does not mention the coefficient problem, majorants of Fourier coefficients or [N97]; U(𝕋) occurs only in Section 24, with the weak sequential completeness of its dual. The printed version was not seen.

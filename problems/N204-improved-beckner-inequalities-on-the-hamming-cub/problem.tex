@@ -26,7 +26,7 @@
 \noindent\textbf{Area:} Probability, combinatorics and the Hamming cube (topic: functional inequalities on the discrete cube; Bellman functions and duality).\\
 \textbf{Source:} P.~Ivanisvili, F.~Nazarov, A.~Volberg, \emph{Hamming cube and martingales}, C.~R.\ Math.\ Acad.\ Sci.\ Paris \textbf{355} (2017), no.~10, 1072--1076; DOI 10.1016/j.crma.2017.09.013 (no arXiv version; it announces results of arXiv:1706.01930) \cite{INV}. Section~4 ``Questions'', first paragraph, p.~1075.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: yes, in the strong reading: $M_p$ satisfies the two-point inequality (8), so $\E_nM_p(f,|\nabla f|)\le(\E_nf)^p$ on the Hamming cube for all $p\in(1,2)$; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: yes, in the strong reading: $M_p$ satisfies the two-point inequality (8), so $\E_nM_p(f,|\nabla f|)\le(\E_nf)^p$ for all $f\ge0$ on the Hamming cube and all $p\in(1,2)$; paper final (passed two independent paper audits) --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -46,7 +46,7 @@ M(x,\|y\|)\ge\tfrac12\Bigl[M\bigl(x+a,\sqrt{a^2+\|y+b\|^2}\bigr)+M\bigl(x-a,\sqr
 for all $x,a\in\R$ with $x\pm a$ in a convex set $J$, all $y,b\in\R^N$ and all $N\ge1$, then $\E_nM(f,|\nabla f|)\le M(\E_nf,0)$ for every $n$ and every $f:\{-1,1\}^n\to J$. Functions satisfying (8) arise as duals $M(x,y)=\min_{q\le0}\sup_p(px+qy+U(p,|q|))$ of martingale Bellman functions $U$ satisfying $2U(p,|q|)\ge U(p+a,\sqrt{q^2+a^2})+U(p-a,\sqrt{q^2+a^2})$ (Theorem~2.3).
 \begin{itemize}
 \item For $p=3/2$ (Theorem~1.2): $M(x,y)=\operatorname{Re}(x+iy)^{3/2}$, the left side of (16), satisfies (8). Since $x^{3/2}-\frac38x^{-1/2}y^2\le M(x,y)$ for $x\ge0$, this improves Beckner's inequality $\E_nf^{3/2}-(\E_nf)^{3/2}\le\frac38\E_n(f^{-1/2}|\nabla f|^2)$ for $f\ge0$.
-\item In Gauss space, Ivanisvili--Volberg \cite{IV17} proved for every $p\in(1,2)$ an improved Beckner inequality $\int M_p(f,|\nabla f|)\,d\gamma_n\le M_p(\int f\,d\gamma_n,0)$, with an explicit majorant $M_p$ built from Hermite functions. Here Beckner-type inequalities bound $\E f^p-(\E f)^p$ by a multiple of $\E(f^{p-2}|\nabla f|^2)$.
+\item In Gauss space, Ivanisvili--Volberg \cite{IV17} proved for every $p\in(1,2)$ and all smooth bounded $f\ge0$ an improved Beckner inequality $\int M_p(f,|\nabla f|)\,d\gamma_n\le M_p(\int f\,d\gamma_n,0)$, with an explicit majorant $M_p$ built from Hermite functions. Here Beckner-type inequalities bound $\E f^p-(\E f)^p$ by a multiple of $\E(f^{p-2}|\nabla f|^2)$.
 \end{itemize}
 
 \begin{question*}
@@ -82,7 +82,7 @@ the exact cube analogue of the Gaussian theorem of \cite{IV17}.
 \item[(iii)] (Corollary~4) For $f>0$, $\E_nf^p-(\E_nf)^p\le\E_n\bigl[f^p\bigl(1-F_k(|\nabla f|/f)\bigr)\bigr]\le\frac{p(p-1)}2\,\E_n\bigl(f^{p-2}|\nabla f|^2\bigr)$;
 the last, weakest inequality is not new.
 \end{itemize}
-\textbf{Open:} nothing remains of the question as stated; it is settled for every $p\in(1,2)$. Exponents $p>2$ lie
+\textbf{Open:} nothing remains of the question as stated; it is settled for every $p\in(1,2)$ and all $f\ge0$, the setting of \cite{IV17}. (For $p=\frac32$ the inequality of \cite{INV} holds for real-valued $f$; for functions of variable sign and other $p$ nothing is claimed here.) Exponents $p>2$ lie
 outside the question; for $2<p<\frac94$ the paper sketches a computation by which the inequality fails already for $n=1$.
 \end{quote}
 Mechanism: a Barthe--Maurey-type stopping-time argument \cite{BM}, run directly on $M$ (not on a dual Bellman function) with the process

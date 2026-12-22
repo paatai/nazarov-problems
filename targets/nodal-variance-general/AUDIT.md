@@ -192,3 +192,4 @@ Recorded on the sheet N225 as Theorems D and E.
 - Also recorded with this part: N096 (bounds for spherical harmonics on S^m and for monochromatic windows) and N225 (item (19), from Theorem 12(c)). Both stay partial.
 - Open: the exact order if B_L is unbounded (spherical harmonics, monochromatic windows and windows of length o(T), arithmetic random waves); a rate in Theorem 2, effective constants, values of the constants; a lower bound without the condition on pairs of points; the smoothness that is needed in Theorem 4(a).
 
+**Note (22 December 2026, 15:52 PT).** In the table of N094, Theorem 3(d), read "symmetric Jordan measurable set of positive measure", as on the sheet and in the paper. For null sets the statement is false: for the segment [−1,1] × {0} in the plane the variance is of order L, not L² (forward audit 7).

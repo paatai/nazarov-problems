@@ -11,7 +11,7 @@ o=np.argsort(phi);phs=phi[o];chs=np.maximum.accumulate(chi[o])
 def chistar(v): i=np.searchsorted(phs,ph*v,side='right')-1;return np.where(i>=0,np.maximum(chs[np.maximum(i,0)],sqrt(3)),sqrt(3))
 ep=lambda p:Ga((p+1)/2)*Ga(n/2)/(sqrt(pi)*Ga((n+p)/2));cp=lambda p:(n+p)/(n*ep(p))*factorial(p)*factorial(n)/factorial(n+p)*((n+1)/2)**(p/2)
 PC=[1,3,4,6,8,12,20,40];PJ=[1,3,4,6,8,12]
-L=json.load(open('/tmp/bp56w/run/p8_n5_certificates.json'));cnt={'D':0,'F':0,'empty':0};worst=9;bad=0;mF=9
+L=json.load(open('../code/p8_n5_certificates.json'));cnt={'D':0,'F':0,'empty':0};worst=9;bad=0;mF=9
 for c in L:
     if 'region' in c or 'Ntop' in c: continue
     la,lb,Na,Nb=c['cell'];Nb=min(Nb or 9,sqrt(lb));sb=Nb**(1/n);r0=sqrt(3*la/(n+2));R0=sqrt((n+1)*lb/2);smin=max(1,sqrt(la)/Nb);smax=sqrt(lb)/Na

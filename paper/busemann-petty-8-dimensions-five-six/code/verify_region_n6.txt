@@ -1,0 +1,4 @@
+# Curated by Paata Ivanisvili
+inequality (6.2): True
+N1 1.001347 b 0.000647 B_Q 0.00467 B_y 0.00101 B_sigma 0.001470 Lambda 127.7 kappa_f 0.00647 theta 0.99393; min F''/2 near 1: 1.358
+F >= (x-1)^2/4 on [0.6124, 0.98], [1.02, x0], [x0, 1.8736] and F'' > 0 on [0.98, 1.02]: [True, True, True, True] ALL VERIFIED

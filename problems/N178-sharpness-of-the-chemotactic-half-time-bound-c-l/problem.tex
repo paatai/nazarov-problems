@@ -29,9 +29,9 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answered for radial data; the answer depends on what ``sharp'' means.
 \emph{Disproved} as a statement about all data: the bound of Theorem~1.1 does not give the order of $\tau_C$ in the whole range (1.6). There are admissible data with $\gamma$ fixed and
 $\tau_C\,\gamma/L^2\to0$, so no factor that depends only on $\gamma$ can repair it. \emph{True} as a statement about the best bound in terms of $L$ and $\gamma$ alone: for every large $\gamma$ and every
-$L\ge\gamma^{1/2}$ there are admissible data with $\tau_C>L^2/(128\gamma)$, and the additive $\log\gamma$ is not needed. The exact order, for $\rho_1(\cdot,0)$ supported in $\{L/2\le|x|\le L\}$ and up to an additive constant, is
+$L\ge\gamma^{1/2}$ there are admissible data with $\tau_C>L^2/(128\gamma)$, and the additive $\log\gamma$ is not needed (known in substance from Theorem~7.3 of the source). The exact order, for $\rho_1(\cdot,0)$ supported in $\{L/2\le|x|\le L\}$ and up to an additive constant, is
 $\tau_C\asymp L^2/\max\{\gamma,m\}$ with $m=\log\min\{\epsilon M_0L^2,M_0/\theta\}$. So the formula $\tau_C\approx L^2/\max\{\gamma,\log(\epsilon M_0)\}$ holds as long as $\min\{L^2,1/(\epsilon\theta)\}$ is at most a
-power of $\max\{\epsilon M_0,e^\gamma\}$, and it fails when $L^2$ and $1/(\epsilon\theta)$ both grow faster than every such power. Open: non-radial data.
+power of $\max\{\epsilon M_0,e^\gamma\}$, and it fails when $L^2$ and $1/(\epsilon\theta)$ both grow faster than every such power. Open: non-radial data; the order of $\tau_C$ for $L^2<\max\{\gamma,m\}$, where the upper bound is only a constant.
 Paper final (two independent paper audits for each version). See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -75,7 +75,8 @@ $\operatorname{supp}\rho_1(\cdot,0)\subset\{L/2\le|x|\le L\}$, $\|\rho_1(\cdot,0
 \begin{itemize}
 \item[(i)] Let $m:=\log\min\{\epsilon M_0L^2,M_0/\theta\}$ and $Q_*:=\max\{\gamma,m\}$. Then $L^2/(1152\,Q_*)<\tau_C\le4L^2/Q_*+2$.
 \item[(ii)] The bound of Theorem~1.1 is not sharp for all such data: for $\gamma=\chi=B$, $\theta=1$, $\epsilon=e^{-N}$, $M_0=B^2e^N$ and $L=e^{N/2}$, all hypotheses hold and $\tau_C\,\gamma/L^2$
-tends to $0$ as $N\to\infty$.
+tends to $0$ as $N\to\infty$. The last question of the restatement also has the answer no: for $\gamma=\chi=B$, $\theta=1$, $\epsilon=e^{-N}$, $M_0=e^{KB+N}$ and $L=e^{N/2}$, with a fixed $K\ge1$, all hypotheses
+hold and $\gamma\le\log(\epsilon M_0)$, but $\tau_D/\tau_C\to\infty$ as $N\to\infty$ (Remark~10.24 of the paper; checked by the hostile audit, not by the blind reader).
 \item[(iii)] It is sharp as a bound in terms of $L$ and $\gamma$: for $\theta=\chi=\gamma^{1/2}$, $\epsilon=1$ and $M_0=B\gamma$ all hypotheses hold and $L^2/(128\gamma)<\tau_C\le6L^2/\gamma$, for every large
 $\gamma$ and every $L$ with $L^2\ge\gamma$.
 \end{itemize}
@@ -114,7 +115,7 @@ so the additive $\log\gamma$ of Theorem~1.1 is not needed (this is known in subs
 \]
 in all regimes. So the formula of the problem holds in the polynomial regime and fails in the gap regime: for the admissible family $\gamma=\chi=B$, $\theta=1$, $\epsilon=e^{-N}$, $M_0=B^2e^N$, $L=e^{N/2}$ one has $\tau_C\max\{\gamma,\log(\epsilon M_0)\}/L^2\to0$ as $N\to\infty$; there the gain comes from trapping, not from faster arrival. These results are new as far as we can tell.
 
-\textbf{Open (beyond the question):} non-radial data; whether the factor $1/\log\gamma$ in the unit-window bound is needed; and, for the flow with the fixed potential, the dependence of $\sup_{t\ge T}\|P_t\|_{L^1\to L^\infty}$ on $T$ for $T>2$ (between $c\gamma^{1/2}T^{-1}\log\gamma$, for $T\le\gamma^{1/2}$, and $C\gamma^{1/2}\log\gamma$).
+\textbf{Open (beyond the question):} non-radial data; the order of $\tau_C$ for $L^2<Q_*$, where the upper bound in (i) is only a constant; whether the factor $1/\log\gamma$ in the unit-window bound is needed; and, for the flow with the fixed potential, the dependence of $\sup_{t\ge T}\|P_t\|_{L^1\to L^\infty}$ on $T$ for $T>2$ (between $c\gamma^{1/2}T^{-1}\log\gamma$, for $T\le\gamma^{1/2}$, and $C\gamma^{1/2}\log\gamma$).
 \end{quote}
 Mechanism: since $\rho_2$ only decreases, the attracting drift felt by $\rho_1$ is at most that of the potential
 $\gamma(-\Delta)^{-1}\eta$; by the radial mass comparison principle of \cite[Proposition~4.2]{KNRY} (re-proved here by a pathwise

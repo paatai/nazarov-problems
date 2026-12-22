@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A4 — `targets/busemann-petty-5-linear/constructor_A4.md` (problem N112, dimensions 9, 10, 11)
 
-**Status: final, 15:53 PT, 22 December 2026.** Dimension 12 (part A5) is in `audit_hostile_A5.md`.
+**Status: final, 15:52 PT, 22 December 2026.** Dimension 12 (part A5) is in `audit_hostile_A5.md`.
 **Audited version:** md5 `131109257012d2b8af9584d3fd33230b`, equal to `MAIN_READY_A4.txt`; the md5 values of all programs, certificates and outputs listed there were checked as well. The theory (Lemma 1, Propositions 2 and 3, conditions (S), (P), (P″)) is that of part A3: `audit_hostile_A3.md`.
 **Not read:** `blind_statements_A3.md`, `blind_hints_A3.md`, `blind_statements_A4.md`, any blind report on A3 or A4. (I have read `blind_reconstruction_A2.md`, for the record of n = 6.)
 

@@ -48,3 +48,7 @@ Recorded on the sheet N092 (partial; half disk unchanged) at 22:58 PT. The recor
 
 ## Part 2: Theorem B (not verified yet, not on the sheet)
 For every δ in (0, 1) a C²-open cone of potentials for which at least (1−δ)(2n+1) eigenvalues of the n-th cluster have only eigenfunctions with at most δn² nodal domains; and n₀(V, t) independent of t in (0, 1]. Statement: `blind_statements_B.md`; proof: `audit_hostile_A.md`, Section 6. Checks under way: blind reconstruction B (`blind_reconstruction_B.md`) and hostile audit B (`audit_hostile_B.md`). If both are positive, `sheet_wording_B.md` replaces the present text of the sheet.
+
+## Note (22 December 2026, 15:52 PT): what has been settled since
+- **Theorem B (Part 2) is verified.** Hostile audit B (`audit_hostile_B.md`, md5 c1467595c4c25c1aa6e2d9cea6c14fdc, 21 December 2026, 23:06 PT) and blind reconstruction B (`blind_reconstruction_B.md`, level 1, md5 d549c2fdd06835753c15a919488d6d3d) are both VALID for Theorem B, its corollary and the uniformity in t. It is Theorem 1 of `paper/nodal-count-small-potentials`, which passed two paper audits. So "not verified yet" in the table and in the heading of Part 2 is outdated. The sheet gives Theorem B in the description of the paper; `sheet_wording_B.md` was not used.
+- **Reading (ii) for perturbations of the metric** (first point of "What stays open") has been answered, also in the negative: `targets/nodal-count-perturbed-metrics/AUDIT.md`, 22 December 2026.

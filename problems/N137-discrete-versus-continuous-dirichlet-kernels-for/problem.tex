@@ -28,7 +28,7 @@
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: no, there are no absolute constants:
 for the axis-parallel ellipses $E_{a,b}$ the ratio $L_\lambda/\widetilde L_\lambda$ tends to a limit that is at least $0.0864\log\frac a{2b}$, so
-the upper inequality fails for every absolute $C$; the lower inequality for general convex $W$ remains open; paper final (passed two independent paper audits)
+the upper inequality fails for every absolute $C$. Open for general convex $W$: the lower inequality with an absolute constant, and both inequalities with constants that may depend on $W$. Paper final (passed two independent paper audits)
 --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -52,7 +52,8 @@ Are there absolute constants $0<c\le C<\infty$ such that for every convex $W$ as
 c\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\le\iint_{[-1/2,1/2]^2}|\mathcal D_\lambda|\le C\iint_{[-1/2,1/2]^2}|\widetilde{\mathcal D}_\lambda|\qquad(\lambda\ge\lambda_0(W))?
 \]
 \end{problem*}
-\noindent The source asks this for ``not very bad'' domains in general; convexity is the case named explicitly.
+\noindent The source asks this for ``not very bad'' domains in general; convexity is the case named explicitly. The constants are absolute, as in the source: with constants
+that depend on $W$ the comparison was known for polygons before \cite{NP} (items 1) and 2) of \cite[\S0]{NP}), so ``the same'' refers to absolute constants.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
@@ -88,7 +89,8 @@ at least of order $(a/b)^{1/4}$ when the minor axis has a badly approximable slo
 convex domains with $C^\infty$ boundary of positive curvature and for boundaries made of finitely many segments and curved arcs.
 
 \noindent\emph{Open:} the lower inequality $L_\lambda\ge c\,\widetilde L_\lambda$ with an absolute $c>0$ for general convex $W$ (for instance
-with infinitely many sides or with singular curvature).
+with infinitely many sides or with singular curvature). Also open is the weaker version of the question, in which the constants may depend on $W$. There both inequalities hold for
+polygons \cite[\S0]{NP}, for centred ellipses and for convex domains with $C^\infty$ boundary of positive curvature; for general convex $W$ we do not know (Problem~10.2 of the paper).
 \end{quote}
 Mechanism: smoothing the indicator of $\lambda E$ and Poisson summation write $\mathcal D_\lambda$, up to a small error in $L^1(Q)$, as a
 sum of shifted continuous kernels $\widetilde{\mathcal D}_\lambda(\xi+n)\approx\lambda^{1/2}A(\xi+n)\cos(2\pi\lambda h(\xi+n)-\frac{3\pi}4)$. The

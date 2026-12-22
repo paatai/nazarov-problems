@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Third status panel, reader 8: N002, N012, N019, N094, N148, N150, N182, N215
 
-22 December 2026. Started 15:43 PT, first version 15:49 PT, final version @T2@.
+22 December 2026. Started 15:43 PT, first version 15:49 PT, final version 15:51 PT.
 
 **Own work:** none of the eight problems, and not N181.
 **Read:** the nine sheets; the passages in the sources (arXiv:1202.2406, 1507.02017, 2107.12738, math/0301217, 2203.14862; the archived texts for N002 and N012; for N150 only the quotation on the sheet, which two earlier readers compared with the journal); the `AUDIT.md` files and some of the hostile audits; forward audits 1, 7, 12, 13, 17, 20; status audits 1–3. The reports of the other two members were not opened.

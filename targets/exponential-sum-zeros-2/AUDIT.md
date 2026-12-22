@@ -60,3 +60,5 @@ Nothing of Problem 1. Not claimed: the best constant, and the stronger hypothesi
 - `paper/exponential-polynomial-zeros` (draft 1, 05:52 PT) contains the theorem and its consequences.
 - `paper/exp-sum-zeros` (final): version 1.3 (05:51 PT) has a dated note that Problem 1 is solved; its theorems stay correct.
 - `targets/exp-sum-zeros/AUDIT.md`: the statement that Problem 1 remains open is outdated; the file was not changed.
+
+**Note (22 December 2026, 15:52 PT).** Voorhoeve's older bound, as reported by van der Poorten (1977, p. 28), holds for Δr ≤ 1/8 and n ≥ 4, as on the sheet, not for Δr < 1/8 and n > 4 as printed above.

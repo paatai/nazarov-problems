@@ -1,0 +1,3 @@
+# Curated by Paata Ivanisvili
+region I: lam <= 1.01, F >= 0.25 (x-1)^2: True (Lambda = 161.0, kappa_f = 0.00952, theta = 0.99622, min F''/2 near 1: 0.842)
+235 of 235 entries verified; the cells cover 1 <= lambda <= 7/3 and all N: True; 495828 interval evaluations

@@ -23,6 +23,11 @@ Second proof for n = 6 (Section 7.5; Python with python-flint, ball arithmetic w
 
   python3 second_n6.py second_n6_certificates.json                        (output: second_n6.txt; last line "ALL VERIFIED")
 
+and a second verification of the same certificates without that library (C++17, interval arithmetic with long double end points):
+
+  g++ -O2 -std=c++17 -frounding-math -o second_n6 second_n6.cpp
+  python3 convert_second_n6.py second_n6_certificates.json | ./second_n6  (output: second_n6_cpp.txt; last line "ALL VERIFIED")
+
 Search programs for the first proof (not needed for the proof; numpy, scipy, mpmath, python-flint):
 
   search_n5.py 5, search_n6.py 6 1.003 2.666666666666667 .0004 records.json, search_region_n6.py
