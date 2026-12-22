@@ -1,0 +1,25 @@
+% Curated by Paata Ivanisvili
+% Sheet N123: addition (body of buoyancy, one density, K=-K, the normals of the reflections span R^n).  Audit: audit_hostile_E.md (both proofs VALID).
+% Written for the sheet with md5 010657e09cc4fcc04a78b94b667f00d2 (part (b) for bodies with an unconditional linear image is on it).  Only macros and citation keys of the sheet are used.
+%
+% ===== [E1] INSERT after the line "$(d_1u_1,\dots,d_nu_n)$; hence $h_K^2$ is a quadratic form." and an empty line, before "\emph{Credit.} For $\delta=\frac12..." (10 lines) =====
+\emph{Fewer reflections.} \emph{Let $K\subset\R^n$, $n\ge2$, be a convex body with $K=-K$ and $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_n(K))$ and some $\lambda>0$.
+If the normals of the hyperplane reflections that preserve some linear image of $K$ span $\R^n$, then $K$ is an ellipsoid.} For $n\le3$ this is the class of (b); for every $n\ge4$ it
+is larger and contains, for instance, the difference body of a regular simplex. \emph{Proof.} For a pair $i\ne j$ the proof of (b) uses only $K=-K$ and the reflections $R_i,R_j$ in the
+hyperplanes $x_i=0$, $x_j=0$ (the map $-R_iR_j$ replaces the other reflections), and its result $u_ix_j(u)=s\,u_jx_i(u)$ says that $K$ is invariant under a group that is conjugate to
+$SO(2)$, acts in the plane of $e_i,e_j$ and fixes the other coordinates. Hence, in a linear position in which all linear symmetries of $K$ are orthogonal, the set $N$ of all unit normals
+of its reflections contains with two orthogonal vectors the unit circle of their plane; it contains two orthogonal vectors (if $n=2$, because $-R$ is a reflection when $R$ is one; if
+$n\ge3$ and $N$ is finite, because two of any three simple roots of the root system $N$ are orthogonal; if $N$ is infinite, because two vectors of $N$ with a small angle generate almost
+orthogonal ones, and $N$ is closed), and by induction on the dimension of the subspaces with unit sphere in $N$ it contains all unit vectors: $K$ is a ball there. \emph{Credit.} For
+$\delta=\frac12\mathrm{vol}_n(K)$ both statements are \cite[Theorems~10.1 and~10.4]{Che26} (unrefereed), and our proof follows the one given there; only the first plane of normals is
+obtained there in another way, from \cite[Theorem~9.1]{Che26}, which is proved for this $\delta$ only. The case $\delta\ne\frac12\mathrm{vol}_n(K)$ is new as far as we can tell.
+%
+% ===== [E2] CHANGE in "Still open" (exact text) =====
+% OLD|for $n\ge3$ for origin-symmetric bodies without an unconditional linear image, and for $n=2$
+% NEW|for $n\ge3$ for origin-symmetric bodies no linear image of which is preserved by hyperplane reflections whose normals span $\R^n$, and for $n=2$
+%
+% ===== [E3] OPTIONAL (the present sentences stay true without it) =====
+% OPTOLD|and for $n\ge3$ if $K$ has an unconditional linear image.
+% OPTNEW|and for $n\ge3$ if $K$ has an unconditional linear image or, more generally, $K=-K$ and $K$ has enough reflections (see \emph{Fewer reflections} below).
+% OPTOLD|\texttt{blind\_reconstruction\_U.md} there),
+% OPTNEW|\texttt{blind\_reconstruction\_U.md} there; for the paragraph \emph{Fewer reflections} Section~7 of \texttt{audit\_hostile\_U.md}, Section~6 of \texttt{blind\_reconstruction\_U.md} and \texttt{audit\_hostile\_E.md}),

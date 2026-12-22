@@ -41,3 +41,9 @@ Statement: let n ≥ 2 and let K ⊂ R^n be a convex body with an unconditional 
 - Known before: δ = |K|/2 (centroid bodies; unrefereed preprint of S. Chen, whose method the proof uses). New as far as we can tell for δ ≠ |K|/2.
 - Recorded on the sheet N123, part (b) of the second theorem. It contains the earlier statement on the body of buoyancy of O(p) × O(q)-invariant bodies.
 - Not on the sheet: the same for K = −K whose reflections have normals that span R^n (Section 7 of audit U and Section 6 of reconstruction U, two independent proofs). Hostile audit E of both was started at 17:46 PT.
+
+## Fewer reflections (body of buoyancy, K = -K, normals of the reflections span R^n)
+- Two independent proofs: Section 7 of `audit_hostile_U.md` and Section 6 of `blind_reconstruction_U.md` (written by two workers who did not see each other's files).
+- Hostile audit E of both proofs by a third worker (bc-e04fc90d; `audit_hostile_E.md`, md5 9549da6439d1ef8c68ae8ab9363b2e18): both VALID, four fixes of wording. For delta = |K|/2 the statement is known (unrefereed preprint of S. Chen, Theorems 10.1 and 10.4); for delta != |K|/2 it is new as far as we can tell, and it says more than the theorem on unconditional bodies only for n >= 4.
+
+**Coordinator's verdict (18:01 PT): VERIFIED** (two independent proofs and a hostile audit of both). Recorded on N123.
