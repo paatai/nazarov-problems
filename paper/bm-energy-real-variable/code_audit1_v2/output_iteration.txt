@@ -4,3 +4,6 @@ k=spike eta=0.672 eps=0.0312 it=97 mono_J=2.78e-17 order=0 mass=-0.0571 sup=-6.3
 k=bump0 eta=0.148 eps=0.0312 it=1225 mono_J=8.88e-16 order=0 mass=-2.9 sup=-9.37e-13 b=1.09 mass_k=0.975 Hg=0.677 hu=0.696 hu_max=2.37 edge=0
 k=bump0 eta=0.495 eps=0.0312 it=341 mono_J=6.66e-16 order=0 mass=-0.878 sup=-8.65e-13 b=1 mass_k=0.975 Hg=0.521 hu=0.538 hu_max=2.49 edge=0
 k=bump0 eta=1.98 eps=0.0312 it=6 mono_J=0 order=0 mass=-0.226 sup=0.000703 b=0.975 mass_k=0.975 Hg=0.258 hu=0.511 hu_max=2.53 edge=0
+k=jumps eta=0.12 eps=0.0312 it=5943 mono_J=2.89e-15 order=0 mass=-6.95 sup=-9.93e-13 b=0.665 mass_k=0.17 Hg=0.808 hu=0.877 hu_max=13 edge=0.00344
+k=jumps eta=0.4 eps=0.0312 it=1986 mono_J=1.11e-15 order=0 mass=-1.94 sup=-9.64e-13 b=0.463 mass_k=0.17 Hg=0.737 hu=1.07 hu_max=16 edge=0
+k=jumps eta=1.6 eps=0.0312 it=505 mono_J=6.66e-16 order=0 mass=-0.475 sup=-8.66e-13 b=0.253 mass_k=0.17 Hg=0.354 hu=1.07 hu_max=23.4 edge=0

@@ -59,7 +59,7 @@ junction. Near a junction the leakage is relatively unbounded (log), so it canno
 Ingham absorption of the part within distance r/M of the junction costs (1+log M)/M per junction, while the rest needs
 log M ≤ π(1-ρ₀). So every absorption scheme is linear in the number of junctions. **Fails for unboundedly many junctions.**
 
-## Turning point (about 02:20 PT): the Littlewood part is easy for sets with bounded gaps
+## Turning point (01:20 PT): the Littlewood part is easy for sets with bounded gaps
 
 **Idea 7 (positive, nonnegative coefficients; test with a windowed sign function).** The function h(t) = sign(t)(1 - 2|t|) on I has
 ∫_I h(t) e(μt) dt = (i/(πμ)) (1 - sinc μ), and 1 - sinc μ >= 0 for every real μ. Hence for a_j >= 0 and ANY real frequencies
@@ -70,22 +70,24 @@ So for 1-separated sets with gaps <= G the Littlewood sum satisfies ∫_I|f| >= 
 the Littlewood part is sets with unbounded gaps (where Σ 1/(λ_j - λ_1) can stay bounded). **Survives.** To be checked against the
 literature (JKS, JKSW, JS) and pushed further.
 
-**Idea 8 (positive; 01:45 PT).** Combine Nazarov's scheme with positivity: for a_j >= 0 use the dual with all targets equal to 1 and a
+**Idea 8 (positive; about 01:25 PT).** Combine Nazarov's scheme with positivity: for a_j >= 0 use the dual with all targets equal to 1 and a
 window φ = ψ*ψ~ (ψ in C_c^∞(-1/4,1/4)), so φ^ = |ψ^|^2 >= 0. The main term Σ_j (1/j) Σ_k a_k φ^(λ_k - λ_j) is then >= φ^(0) Σ a_j/j
 for EVERY set of real frequencies: the diagonal-dominance condition, the only place where Nazarov needs Δ > 1, is replaced by
 positive definiteness. If the MPS error terms of Nazarov's proof do not use the dominance, this gives the inequality at Δ = 1 with rank
 weights for all nonnegative coefficients, in particular L_N(1) >= c log N. Checking the error terms (one-sidedness and local L^2
 bounds for the analytic completions) against the published proof in JKS / the survey JS.
-Check of Idea 8 against the survey's proof (JS, arXiv:2311.17714, §4.2, Lemmas 4.4–4.13), 02:05 PT: the analytic completions h_j are
+Check of Idea 8 against the survey's proof (JS, arXiv:2311.17714, §4.2, Lemmas 4.4–4.13), about 01:30 PT: the analytic completions h_j are
 taken on the circle of length |I| from |f_j| restricted to I, so all L^2 bounds are local; Δ > 1 enters only in Lemma 4.4 (diagonal
 dominance) and through the δ-dependent decay of the smoothed cosine window. With a fixed φ = ψ*ψ~, targets u_j = 1 and a_j >= 0 the
 dominance is replaced by φ^ >= 0, and every other step goes through at Δ = 1 with absolute constants. **Candidate theorem:**
 Nazarov's inequality holds at the critical length for all nonnegative coefficients; in particular L_N(1) >= c log N.
 Next: write the proof in full, re-read it as a hostile referee, check the literature (JKS, JKSW, survey) for this statement.
 
-## Outcome for N138 (about 02:50 PT)
+## Outcome for N138 (01:42 PT)
 Idea 8 survives: `constructor_A.md` contains a complete proof that Nazarov's inequality holds at the critical length (and on every interval
 [-L/2, L/2], L > 0) for all coefficients with arguments in a common arc shorter than π; in particular the Littlewood bound c log N holds for
 every 1-separated set. Ideas 1–6 fail as recorded above; Idea 7 gives an elementary explicit bound for bounded gaps. What stays open
 for N138: general phases, i.e. phases concentrated at the endpoints t = ±1/2 (constructor_A.md, §5; Proposition 4 there shows that windows
 with uniform decay cannot reach them).
+
+(Times corrected at 02:25 PT from the terminal log; the first version of this file had hand-typed times that were too late.)

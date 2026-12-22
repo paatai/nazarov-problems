@@ -92,6 +92,8 @@ Hence Var N(f_L) ≥ 2c₄·c·c₃αL² = c'L²/(1+Q_L). The special cases foll
 
 *Proof for spherical harmonics.* 𝕏 is the sphere of radius κ = (n(n+1))^{1/2} as in [B], Section 1, and G(x,y) = P_n(cos(d(x,y)/κ)), so Q = ∫G(x₀,y)²dy = 4πκ²/(2n+1) ≤ Cn. Let α = ε₀/n. All fields satisfy u(−x) = (−1)ⁿu(x), so v_{−x} = (−1)ⁿv_x, and the nodal sets are symmetric. The two-point estimates hold for d_±(x,y) ≥ r ([B], Lemma 7(c), (e) and [B], Lemma 4). Let J contain exactly one point of each pair {p,−p} such that p or −p is a critical point q of h with h(q)/α ∈ [½,1] and 𝓜_q; we choose for p this point q. Replace U by 𝕏∖⋃_{p∈J}(D(p,r₁)∪D(−p,r₁)). In the proof of Proposition 2 of [F] only the following changes. The operators 𝖢, 𝖠, B and (3.3) are the same. The crossings e = (x,u) occur in pairs (x,u), (−x,u); if they are at ±x near ±p, p ∈ J, then the change of N at both places is the same, by the symmetry of the nodal set. So the contribution of p ∈ J is twice that in Step 5. The estimate in Step 4 is unchanged, because every single crossing changes N by at most 1. So Proposition 2 holds. The pairs p ≠ p' in J have d_±(p,p') ≥ 4r₁, and Lemma 5 holds with κ² in place of L²: α²Qκ² ≤ Cε₀·ακ², ακ² ≥ ε₀n → ∞. We get Var N(f_n) ≥ cακ² ≥ c'n. ∎
 
+*Status.* Theorem B⁺ is not contained in the statements files. It has been proved here only, and it needs its own check.
+
 *Remark.* In [B] the low saddles with heights up to Cα(log n)^{1/2} were all controlled by conditioning on the values of g there, which costs the factor log n. Here the saddles with larger heights enter with the weight exp(−c(height/α)²), and nothing is conditioned. The number 2n+1 of degrees of freedom still limits the method to order n.
 
 ## 7. Literature

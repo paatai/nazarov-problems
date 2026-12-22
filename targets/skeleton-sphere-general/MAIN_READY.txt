@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+Target skeleton-sphere-general (N069, general N). Claims: (1) points of a weighted Morse-Smale configuration can be replaced by clusters with prescribed plane trees; (2) one-vertex skeletons = duals of all plane trees with N vertices; (3) a family with two vertices; (4) for every N >= 4 a skeleton with a vertex of degree two and a doubled edge of the zero graph, so the zero graph is always simple iff N <= 3 (answers Question 10.3 of the sphere paper); (5) loop saddles for odd N >= 13 and all large N on open sets; (6) every finite plane multigraph is a subgraph for large N. The known necessary conditions are not sufficient (N = 3).
+Time: Tue Dec 22 02:21:28 AM PST 2026
+md5 constructor_A.md       28ba8b93590145c048b225b4c5ef2ce2
+md5 blind_statements_A.md  42db7c7ec6da0e1d3b58cf04301b6bfb

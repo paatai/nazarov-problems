@@ -5949,33 +5949,33 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved, in the form in which the source asks the question (a perturbation of the inner product; no class is fixed there): yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N, multiplicities allowed, the space H = span{e^{iξ_j x}} carries an inner product between C^{-1}‖·‖²_{L²(I)} and C‖·‖²_{L²(3I)} and an orthonormal basis for it that is bounded by C on I. The inner product is that of L² on an interval between I and 3I without the cross terms between suitable groups of consecutive frequencies. Two theorems are behind it. (1) N arbitrary frequencies can be cut into groups whose diameters have sum at most CN/ε, such that the L² norm of an exponential sum on a set J and the L² norms of its parts from the single groups control each other with an absolute constant, after an ε-enlargement of J; the places of the cuts come from an obstacle problem for subharmonic functions. (2) Every N-dimensional subspace of ℂ^n has an orthonormal basis of vectors whose coordinates are at most CN^{-1/2}. For frequencies in k intervals of total length at most KN/|I| the inner product of L²(3I) itself has a basis with the constant C(Kk)^{1/2}; in particular two polynomial clusters of any sizes at any distance are settled. The proofs give existence, not an explicit basis. New as far as we can tell. Earlier results with explicit weights and bases stay valid: arithmetic progressions of any step and length (constant about 1.35, and about 1.03 by one proof only; Geronimus polynomials), separated frequencies, subsets of coarse lattices, polynomial clusters with large gaps, a cluster and one further frequency (3.31). Open: the refinement in which the inner product is given by a weight w with C^{-1}1_I ≤ w ≤ C1_{3I}, for general frequency sets; explicit bases'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved, in the strongest form: yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N the space H = span{e^{iξ_j x}}, with the inner product of L²(3I) itself, has an orthonormal basis u_1, …, u_N with |u_j| ≤ C|I|^{-1/2} on I. No perturbation of the inner product is needed; in particular the version with a weight is solved with w = 1_{3I}. More generally, for every finite multiset of N complex numbers (with polynomial factors for multiple points) and every bounded interval J there is an orthonormal basis in L²(J) with |u_j(x)| ≤ C·dist(x, ∂J)^{-1/2}. Proof (complete on the sheet, about two pages): the operator −i d/dx on H differs from a self-adjoint operator only by boundary terms of rank two; an exact identity for the reproducing kernel K, ∫(x−a)|K(x,a)|²dx + ∫(b−x)|K(x,b)|²dx = N, shows that these terms are small inside J; averaging over a parameter and the Carleson–Hunt theorem bound the eigenvectors on average, and Haar matrices (Olevskii) make the bound uniform. The basis is constructed up to the choice of one real parameter. New as far as we can tell. The inner product matters: there are inner products between those of L²(I) and L²(3I) for which every orthonormal basis has an element of size N^{1/4}. Found on the way: N arbitrary frequencies can be cut into groups whose diameters have sum at most CN/ε, with two-sided L² control of the parts by the sum up to an absolute constant; and every N-dimensional subspace of ℂ^n has an orthonormal basis of vectors whose coordinates are at most CN^{-1/2}. Earlier results with explicit constants stay valid (arithmetic progressions with a constant about 1.35, separated frequencies, some clusters)'
   openness_file: catalog/openness/G_prob_comb.md
   status_refs:
-  - label: L. Liehr, M. A. Taylor, P. Yu, arXiv preprint (2026); solves a problem of Olevskii on Gram matrices of uniformly bounded functions, related to the finite-dimensional theorem used here
+  - label: T. Erdélyi, Sb. Math. 208 (2017); pointwise Nikolskii-type inequalities for exponential sums (after P. Borwein and T. Erdélyi), a necessary condition for the theorem
+    locator: Thm 7.1, Lemma 12.5
+    url: https://arxiv.org/abs/1602.02315
+  - label: B. Simon, Proc. Amer. Math. Soc. 126 (1998); spectral averaging, used in the proof
+    url: https://doi.org/10.1090/S0002-9939-98-04261-0
+  - label: L. Liehr, M. A. Taylor, P. Yu, arXiv preprint (2026); solves a problem of Olevskii on Gram matrices of uniformly bounded functions, related to the second theorem found on the way
     url: https://arxiv.org/abs/2608.12280
-  - label: P. Koosis, Ann. Inst. Fourier 33 (1983); least superharmonic majorants and entire multipliers of exponential type
-    url: https://doi.org/10.5802/aif.905
-  - label: D. Cai, X. Chen, X. Shao, Y. Wang, arXiv preprint (2026); almost orthogonal groups of arbitrary frequencies, with diameters bounded by powers of N
-    locator: Thm 5.2
-    url: https://arxiv.org/abs/2608.06385
   papers:
   - bounded-onb-exponentials
   target: flat-orthonormal-bases
   progress: full
   result: solved
-  short_title: Uniformly bounded orthonormal bases for exponentials with arbitrary real frequencies, after a perturbation of the inner product
+  short_title: Every space of N exponentials has an orthonormal basis in L²(3I) that is bounded on I by an absolute constant
   keywords:
   - exponential sums
   - bounded orthonormal bases
-  - perturbation of the inner product
-  - obstacle problem
-  - entire functions of exponential type
+  - translation invariant spaces
+  - Carleson–Hunt theorem
+  - reproducing kernels
+  - spectral averaging
   - decoupling of frequency clusters
   - flat orthonormal bases of subspaces
   - Olevskii absorption
   - Nikolskii inequality
-  - Geronimus polynomials
   recorded: '2026-12-22 00:22 PT'
   recorded_commit: '0c266332'
 - id: N188

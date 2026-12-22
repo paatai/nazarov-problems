@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Sweep 3, letter D: repositories that the earlier searches did not cover (22 December 2026)
 
-FINAL VERSION, 22 December 2026, 02:35 PT.
+FINAL VERSION, 22 December 2026, 02:22 PT.
 
 Problems. Open: N026 N028 N038 N058 N088 N091 N093 N101 N122 N153 N164 N183 N197 N203. Partial: N010 N013 N017 N027 N029 N033 N034 N037 N041 N045 N047 N049 N050 N051 N052 N053 N054 N055 N056. This list is older than some sheets. N026, N038, N153, N197 and the case n = 3 of N122 now count as solved; for these the question is whether there is an earlier or an independent proof. Dates of texts are those of the repositories (UTC); times are Pacific Time.
 
@@ -43,7 +43,7 @@ The earlier values come from numerical solutions of differential equations; Csó
 
 ### 1.2 N122: Meissner bodies, and simplex symmetry for n ≥ 4
 
-The sheet has n = 3 as solved (Liu) and n ≥ 4 as open. This stays so. Missing are three unrefereed texts with automated assistance disclosed. I read the statements, not the proofs.
+The sheet has n = 3 as solved (Liu) and n ≥ 4 as open. This stays so. Missing are three unrefereed texts (automated assistance is disclosed for items 1 and 2). I read the statements, not the proofs.
 
 1. *Local volume minimality of Meissner's bodies*, manuscript curated by A. Prymak, Hexagon 2611.01235v1, 28 November 2026, 15 pages. Theorem 1.1: vol(K) − vol(M) ≥ c·δ(K, M)^{3/2} for each Meissner body M and all bodies K of width one near M. So M is a strict local minimizer. Theorem 1.2: the exponent 3/2 is best possible. The curator has not verified the proofs. The text is mentioned in `catalog/recheck/E.md`, not on the sheet.
 2. H. Wang, *Symmetric volume descent from U4 and a four-dimensional lower bound*, Hexagon 2610.00650v2, 29 October 2026, 21 pages. The simplex-symmetric body U₄ is not a local minimizer. The appendix (by A. Prymak) shows the same for U_n and every n ≥ 4, even among the bodies with the symmetries of the simplex.
@@ -55,7 +55,7 @@ The sheet has n = 3 as solved (Liu) and n ≥ 4 as open. This stays so. Missing 
 
 This answers the question about DOI 10.83295/wutv-gb4e.
 
-- *Uniform quasipolynomial-time trace reconstruction* (wutv-gb4e), Theorem 1: for all n ≥ 2 and rational p = 1−q the string is recovered from exp(C·p⁻¹(log n)·X²(1+log X)⁶) traces, X = 1 + log n/(1+log(1/q)), in time polynomial in n, the number of traces and the length of p. For fixed p this is **exp(O((log n)³(log log n)⁶))**.
+- *Uniform quasipolynomial-time trace reconstruction* (wutv-gb4e), 29 pages, Theorem 1.1: for all n ≥ 2 and rational p = 1−q the string is recovered from exp(C·p⁻¹(log n)·X²(1+log X)⁶) traces, X = 1 + log n/(1+log(1/q)), in time polynomial in n, the number of traces and the length of p. For fixed p this is **exp(O((log n)³(log log n)⁶))**.
 - *A latest-anchor induction with spectrally compact masks for worst-case trace reconstruction* (argy-99np), 15 pages: the same bound for the number of traces, for all real p, without an algorithm.
 - Burudgunte–Valiant–Wang have exp(p^{−7/3}(log₂n)^C) with an absolute constant C that is not specified. So the new bound is better in both parameters. It does not settle the order of growth: the lower bound is n^{c log log n}.
 - Both manuscripts are on the sheet ([UB2] and [UB1], in "A better upper bound that is not counted yet"), with the right bound.
@@ -66,9 +66,9 @@ This answers the question about DOI 10.83295/wutv-gb4e.
 
 The question is a programme. Three recent papers belong to it; the sheet has none of them.
 
-- J. Li, *Local endpoint characterizations via oscillatory sparse domination*, arXiv:2611.33783, 25 November 2026: domination by a sparse form with mean oscillations is equivalent to the T1 conditions and to local endpoint estimates. At this level this form loses nothing. (Used in `targets/sparse-information-loss/`.)
-- F. Di Plinio, *Sparse domination modulo polynomials*, arXiv:2610.09771v2, October 2026: a sparse form that keeps cancellation. (Used there too.)
-- X. Cen, *A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calderón–Zygmund operators*, arXiv:2611.22097, 17 November 2026: a sharp logarithmic loss. (On sheet N020.)
+- J. Li, *Local endpoint characterizations via oscillatory sparse domination*, arXiv:2611.33783v2, 25 November 2026: for a Calderón–Zygmund operator T the function T1 is bounded, and not only in BMO, if and only if T satisfies uniform local estimates BMO → exp L. A sparse form with mean oscillations gives the sufficiency. The usual sparse bound does not see this difference. (Used in `targets/sparse-information-loss/`.)
+- F. Di Plinio, *Sparse domination modulo polynomials*, arXiv:2610.09771v2, October 2026: a sparse domination that keeps cancellation and polynomial approximation, and polynomial testing conditions that characterize the operators for which it holds. (Used there too.)
+- X. Cen, *A counterexample to the one-supremum conjecture and sharp logarithmic weighted bounds for Calderón–Zygmund operators*, arXiv:2611.22097, 17 November 2026: the bound that takes both factors of the mixed characteristic on the same cube fails already for one fixed Hilbert transform; the loss is a power of a logarithm, and the power is found. (On sheet N020.)
 
 **Recommended action.** Credit lines when the sheet is updated with our own result.
 

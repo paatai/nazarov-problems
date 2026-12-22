@@ -127,3 +127,44 @@ So T_K is bounded on L^2(mu_*) [DS1, DS2]. QED
 (ii) For r_i given, the masses are determined by the recursion from inside; so there are infinitely many free parameters.
 (iii) One could try to use rings as beads: replace every circle by a row of N_k small rings. Theorem B(c) shows that this cannot work with bounded densities: an exactly reflectionless row has ess sup theta >= D, and equality forces theta = D and e^{-4i alpha} = 1 almost everywhere, impossible for closed curves.
 
+# 5. Theorem C
+
+mu is AD-regular with support E, and T_K is bounded on L^2(mu). C depends on C_0 and C_1. delta = 1/100, s_k = delta^k.
+
+## 5.1. Cubes
+By Hytonen-Kairema [HK12, Theorem 4.1 (with Theorem 2.2)], applied to the metric space E, there are finitely many families D^t = union over k in Z of D^t_k, t=1,...,M, and constants 0<a<1<A such that
+(i) each D^t_k is a partition of E, and each cube of D^t_{k+1} lies in one cube of D^t_k (its *parent*); (ii) every Q in D^t_k has a centre z_Q in Q with E∩B(z_Q,a s_k) ⊂ Q ⊂ B(z_Q,A s_k); (iii) for all x in E, r>0 there are t and Q in D^t with E∩B(x,r) ⊂ Q and diam Q <= A r.
+If E is bounded let k_E be the largest k with a s_k > diam E; then D^t_k={E} for k<=k_E. If E is unbounded let k_E=-inf. *We only use generations k >= k_E.* Then mu(Q) is comparable with s_k for Q in D^t_k. If Q is not E, then diam Q >= c s_k (otherwise mu(Q)<=C diam Q would contradict mu(Q)>=c s_k), so the generation of the cube in (iii) satisfies C^{-1}r <= s_k <= C r for r<=diam E.
+Centres of different cubes of D^t_k have distance at least a s_k.
+
+**Lemma 5.1.** mu{x in Q: dist(x,E\Q) <= tau s_k} <= C tau^{eta_0} mu(Q) for Q in D^t_k, 0<tau<=1, with eta_0>0 depending on C_0.
+*Proof.* Fix p with 2A s_{j+p} <= a s_j/2. If Q' in D^t_j, Q'⊂Q, let Q'' be the cube of D^t_{j+p} containing z_{Q'}; for x in Q'' the disc B(x,a s_j/2) lies in B(z_{Q'},a s_j), so dist(x,E\Q) >= a s_j/2. Start with G_0=Q and obtain G_{m+1} from G_m by removing Q'' from every Q' in D^t_{k+mp} contained in G_m; G_m is a union of cubes of generation k+mp, and mu(G_{m+1}) <= (1-c)mu(G_m).
+The set in the lemma is contained in G_m as long as a s_{k+(m-1)p}/2 > tau s_k. QED
+
+## 5.2. Atoms
+Fix n. For R in D^t_k, k_E<=k<n, let P(R) be the set of P in D^t_n with P⊂R; m_P=mu(P), z_P the centre. For z in C and r>=a s_n: sum_{|z_P-z|<=r}m_P <= Cr. Hence
+(5.1) sum_{|z_P-z|>=r} m_P|z_P-z|^{-2} <= C/r, and sum_{r<=|z_P-z|<=r'} m_P|z_P-z|^{-1} <= C(1+log(r'/r)).
+For P in P(R) put, with w = z_P-z_{P'} and sums over P' in P(R), P' != P,
+    u(P)=sum m_{P'}K(w),   v(P)=sum m_{P'}/w,   kappa(P)=sum m_{P'}^2 K(w)/w,   G=uv-kappa.
+|kappa|<=C by (5.1) and m_{P'}<=Cs_n. For functions f on P(R) let Ef = mu(R)^{-1}sum m_Pf(P) and, for a cube Q of D^t of generation j in [k,n], Q⊂R, f_Q = mu(Q)^{-1}sum_{P⊂Q}m_Pf(P). Put
+    U_Q=u_Q,  V_Q=v_Q,  h_Q=G_Q-U_QV_Q,   sigma^2(R)=E|u|^2,  V(R)=E|v|^2.
+U_R=V_R=0 because K and c are odd. All these quantities depend on n and R; this is suppressed.
+(5.2) For x in P in P(R): |u(P)-int_{y in R,|x-y|>4As_n}K(x-y)dmu(y)| <= C, and the same with v and c.
+(For |w|>=8As_n compare K(z_P-z_{P'}) with K(x-y), y in P', and use (5.1); there are at most C other P', each contributes at most C.) So sigma^2(R) <= C, since T_K is bounded.
+
+**Lemma 5.2.** (a) |h_Q|<=C. (b) If Q^ is the parent of Q, Q^⊂R, then |U_Q-U_{Q^}|+|V_Q-V_{Q^}|<=C. (c) (|u-U_Q|^2)_Q<=C. (d) If Q_1,Q_2⊂R are cubes of generations j_1,j_2 that lie in a disc of radius r>=max(s_{j_1},s_{j_2}), then |V_{Q_1}-V_{Q_2}|<=C(1+log(r/min(s_{j_1},s_{j_2}))).
+*Proof.* Let Q have generation j. For P⊂Q let d(P)=min|z_P-z_{P'}| over P'⊂R\Q and l(P)=1+log^+(s_j/d(P)). Since d(P)>=as_n and dist(x,E\Q)<=As_n+d(P)<=Cd(P) for x in P, Lemma 5.1 gives (l^p)_Q<=C_p for p=1,2,4.
+Write u=u^i+u^e, v=v^i+v^e on Q, with sums over P'⊂Q and over P'⊂R\Q. By (5.1), for P,P'⊂Q:
+(5.3) |v^e(P)-v^e(P')| <= C(l(P)+l(P')); and <= C|z_P-z_{P'}|/d(P) if |z_P-z_{P'}|<=d(P)/2; the same for u^e.
+(For the first bound split the sources at distance CAs_j from z_Q; for the far ones use the gradient.)
+(u^i)_Q=(v^i)_Q=0. By Lemma 3.1 the sum of m_P m_{P'}m_{P''}K(z_P-z_{P'})c(z_P-z_{P''}) over distinct P,P',P''⊂Q is 0, so (u^iv^i)_Q=(kappa^i)_Q, where kappa^i is the part of kappa with P'⊂Q. Hence
+    h_Q = -(kappa^e)_Q + (u^i(v^e-V_Q))_Q + ((u^e-U_Q)v^i)_Q + [(u^ev^e)_Q-(u^e)_Q(v^e)_Q].
+The first term is bounded, the last one is a covariance and is at most C(l^2)_Q. By oddness (u^i(v^e-V_Q))_Q = (2mu(Q))^{-1}sum_{P,P'⊂Q}m_Pm_{P'}K(w)(v^e(P)-v^e(P')).
+The pairs with |w|<=max(d(P),d(P'))/2 contribute at most C mu(Q)^{-1}sum_Pm_P sum_{|w|<=d(P)/2}m_{P'}/d(P)<=C; the other pairs at most C mu(Q)^{-1}sum_Pm_Pl(P)sum_{d(P)/2<|w|<=2As_j}m_{P'}/|w| <= C(l^2)_Q. The third term is similar. This proves (a).
+(b): U_Q=(u^e)_Q. Sources in Q^\Q contribute at most C(l)_Q; the sources in R\Q^ give two averages, over Q and over Q^, of a function that satisfies (5.3) for Q^. (c): u^i is bounded in L^2(Q) by (5.2) for Q in place of R, and |u^e-U_Q| <= C(l+(l)_Q). (d): sources at distance more than 4r from the disc change by at most C over the disc; the sources P' with distance <=4r contribute to V_{Q_i}=(v^e)_{Q_i} at most C((l)_{Q_i}+log(r/s_{j_i})). QED
+
+**Lemma 5.3.** Let h_j(P)=h_Q, U_j(P)=U_Q, V_j(P)=V_Q for P⊂Q, Q in D^t_j, k<=j<=n. Then
+sum_{j=k+1}^n E|U_j-U_{j-1}|^2 = sigma^2(R) <= C, sum_j E|V_j-V_{j-1}|^2 = V(R), and sum_j E|h_j-h_{j-1}|^2 <= C(1+V(R)^{1/2}).
+*Proof.* U_j,V_j and G_j (averages of G) are martingales for E with U_n=u, V_n=v, U_k=V_k=0; this gives the first two formulas. Let x=U_j-U_{j-1}, y=V_j-V_{j-1}. Then h_j-h_{j-1} = (G_j-G_{j-1})-U_{j-1}y-V_{j-1}x-xy. Let E_{j-1} be the conditional expectation on D^t_{j-1}; d_j := E_{j-1}(h_j-h_{j-1}) = -E_{j-1}(xy), N_j := h_j-h_{j-1}-d_j.
+|d_j|<=C by Lemma 5.2(b), and with |h_{j-1}|<=C, E|h_j|^2 = E|h_{j-1}+d_j|^2+E|N_j|^2 >= E|h_{j-1}|^2-C E|d_j|+E|N_j|^2. Summing, sum E|N_j|^2 <= C+C sum E|d_j|, and sum_j E|d_j| <= sum_j E|x||y| <= sigma(R)V(R)^{1/2} by Cauchy-Schwarz. Finally E|h_j-h_{j-1}|^2=E|N_j|^2+E|d_j|^2 <= E|N_j|^2+CE|d_j|. QED
+

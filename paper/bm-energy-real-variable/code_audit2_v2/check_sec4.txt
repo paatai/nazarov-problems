@@ -5,3 +5,4 @@ narrow box height 3                eta= 2.00 its=[0, 0, 15, 46, 102]  dJ=1.1e-15
 log spike at 3                     eta= 0.30 its=[37, 98, 226, 489, 1010]  dJ=5.9e-15 incr=+5.1e-15 mass=0.225 mono=+0.0e+00  b=0.772  C=1.645 at x=2.74 delta=0.03125
 log spike at 3                     eta= 2.00 its=[0, 0, 10, 40, 106]  dJ=2.8e-15 incr=+1.6e-15 mass=0.634 mono=+0.0e+00  b=0.443  C=1.196 at x=2.01 delta=0.03125
 two log spikes                     eta= 0.30 its=[49, 130, 311, 700, 1479]  dJ=6.9e-15 incr=+6.9e-15 mass=0.295 mono=+0.0e+00  b=1.263  C=4.304 at x=4.92 delta=0.03125
+two log spikes                     eta= 2.00 its=[0, 8, 35, 89, 200]  dJ=1.7e-15 incr=+1.7e-15 mass=0.698 mono=+0.0e+00  b=0.690  C=1.648 at x=4.82 delta=0.03125
