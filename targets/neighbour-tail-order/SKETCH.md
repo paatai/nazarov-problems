@@ -66,7 +66,7 @@ C7. *Change of variables in local blocks* (beats C6). Let v_k be a local directi
 No route to an unconditional theorem on the exponent. Next: try to turn C7 into a clean conditional theorem (one-saddle
 hypothesis => p > 1); if this is not possible by 12:15 PT, write NOTE.md.
 
-## E. 09:55-10:35 PT: the one-saddle problem, a model problem, and the final decision
+## E. 09:55-10:15 PT: the one-saddle problem, a model problem, and the final decision
 E1. *Where the fine tuning sits.* For a child s_k with parent s' the condition "separatrix of s_k passes s' within
    e^{-t(s')}" and "separatrix of s_k lies in the strand of width e^{-2T_k} at s_k" are the same condition (flux of the
    angular interval). Its price is set at the CHILD: the local randomness at s_k spreads the landing point over the whole
@@ -90,5 +90,9 @@ E3. *Route to the one-saddle lemma (not completed).* Kac-Rice for the zeros of F
    into the expected slow area near the saddle, which is <= C e^{-(2-o(1))T} by stationarity. Gaps: (a) degeneracy of the
    local Melnikov integral, (b) stability of the strand structure inside a window when some parent lies near z,
    (c) Kac-Rice with a non-local mark. Each is a separate technical project; not feasible today.
-E4. *Final decision (10:35 PT).* No theorem on the exponent of N_z, and the one-saddle lemma is out of reach for today.
+E4. *Why fixed points are easier* (comparison with N064, solved on 22 December: -log P{ell_z > R} is of order
+   R^{3/2} (log R)^{1/4}). For a fixed point the "sampling price" is exact, P{tau_z > t} = e^{-2t} (Liouville and
+   stationarity), and the rest is a packing estimate (Khavinson-Neumann). For saddles no such law is known; this is the
+   whole difficulty.
+E5. *Final decision (10:20 PT).* No theorem on the exponent of N_z, and the one-saddle lemma is out of reach for today.
    Written: NOTE.md (one page). No constructor_A.md, no MAIN_READY.
