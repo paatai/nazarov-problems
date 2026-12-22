@@ -17,3 +17,4 @@ k=comb eta=1.2 eps=0.0312 it=593 mono_J=4.44e-16 order=0 mass=-0.878 sup=-9.29e-
 window (0,32), the cases that reached the end of the first window
 k=jumps eta=0.12 eps=0.0312 it=5943 mono_J=2.89e-15 order=0 mass=-6.95 sup=-9.93e-13 b=0.665 mass_k=0.17 Hg=0.808 hu=0.877 hu_max=13 edge=0
 k=rough eta=0.118 eps=0.0312 it=8145 mono_J=4.66e-15 order=0 mass=-3.6 sup=-9.93e-13 b=1.1 mass_k=0.901 Hg=0.579 hu=0.651 hu_max=12.4 edge=0
+k=comb eta=0.09 eps=0.0312 it=7514 mono_J=3.89e-15 order=0 mass=-15.2 sup=-9.95e-13 b=1.04 mass_k=0.179 Hg=0.782 hu=0.762 hu_max=16.3 edge=0

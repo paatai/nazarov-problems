@@ -57,6 +57,8 @@ because nu^3{L <= A_1 t_0} <= int nu(B(x,A_1 t_0))^2 dnu(x). Let t_0 -> 0:
 **2.5 The operators T_{K,delta}.** int |T_{K,delta} nu|^2 dnu is the integral of K(x-y)K(x-z) over {|x-y| > delta, |x-z| > delta}. Where |y-z| <= delta, both |x-y|, |x-z| are comparable with L, and the integrand is <= C L^{-2s}. On the rest all three sides are > delta, the domain is symmetric, and the symmetrized integrand is at most C L^{-2s}: if a <= b/2, then |K(x-y)K(x-z)| <= C L^{-2s} and
 |K(y-z)[K(y-x) - K(z-x)]| <= a^{-s} C a b^{-s-1} <= C b^{-2s}, because s <= 1; if a > b/2 every term is <= C L^{-2s}. Only |K| <= |X|^{-s}, |grad K| <= |X|^{-s-1} were used. So int |T_{K,delta} nu|^2 dnu <= C E(nu), and Theorem 2 for 0 < s < 1 follows from (2.2), with M = 1. QED
 
+(Numerics, `code_blind_A/integrated.py`, phi = 1_[0,1), 4*10^5 triangles including very flat and very short ones: for s = 0.2, 0.5, 0.8, 0.9 the averaged kernel satisfies F_0 L^{2s} >= c/eta in the tested range of eta, while the kernel without averaging is negative at equally spaced collinear points. So the averaging is needed.)
+
 (For s < 1 the triple integral E(nu) appears only as the common majorant of two symmetrized kernels; no geometric characterization is used.)
 
 ## 3. Theorem 1(b), (c) from (a) and Theorem 2
@@ -86,7 +88,7 @@ int_{D_2} <= C int int_{|y-z| <= t} int_{|x-y| > t} |x-y|^{-2} dnu(x) dnu(y) dnu
 For K homogeneous, (1/3) int_{D_1} |p_K| <= C int_{all sides > t} kappa^2 dnu^3 <= C int_{all sides > delta} kappa^2 dnu^3 by Lemma 4.1 (kappa^2 >= 0). For the Riesz kernel the same identity gives int_{all sides > delta} kappa^2 dnu^3 <= 6 int |R_delta nu|^2 dnu + C Lambda^2 nu(R^d). QED
 
 **4.3 Corollary (radial factors of bounded variation).** Let K(X) = h(|X|) K_0(X), K_0 homogeneous as in 4.1, h of bounded variation on (0,oo) with V = |h(0+)| + Var h. Then int |T_{K,delta} nu|^2 dnu <= C V^2 (int |R_delta nu|^2 dnu + Lambda^2 nu(R^d)). The same holds for finite sums.
-*Proof.* For |X| > delta, h(|X|) = h(delta) + int_{(delta,oo)} 1_{t < |X|} dh(t) (h right-continuous). So T_{K,delta} nu = h(delta) T_{K_0,delta} nu + int_{(delta,oo)} T_{K_0,t} nu dh(t), and Minkowski's inequality in L^2(nu) with 4.2 gives the claim. QED
+*Proof.* Splitting every jump of h into its left and right part (nu may charge spheres), for |X| > delta we have h(|X|) = h_0 + int 1_{|X| > t} dm_1(t) + int 1_{|X| >= t} dm_2(t) with t > delta, |h_0| <= V and |m_1|, |m_2| of total mass <= 2V. So T_{K,delta} nu is the corresponding superposition of the operators T_{K_0,t} (with > or >=; 4.2 holds for both), and Minkowski's inequality in L^2(nu) gives the claim. QED
 Examples: homogeneous kernels truncated smoothly at one scale, or kernels equal to one homogeneous kernel near 0 and to another one near infinity.
 
 ## 5. What fails for s = 1
@@ -95,6 +97,6 @@ Examples: homogeneous kernels truncated smoothly at one scale, or kernels equal 
 On flat pieces of nu the contributions of different scales have to cancel, and the cancellation must be used.
 
 **5.2 The method of Section 2 does not extend to s = 1.** Let psi be phi or any average of its dilates as in 2.1, psi >= 0, g(r) = r^2 psi(r), int g^2 dr/r < oo. For s = 1, kappa_t(X) = |X|^{-1} (X/|X|) g(|X|/t), so int_0^oo kappa_t(X).kappa_t(Y) dt/t = |X|^{-1}|Y|^{-1} cos(X,Y) G(log|X|/|Y|), G(v) = int_0^oo g(e^v r) g(r) dr/r, which is even. For x, y, z = 0, 1, 2 the integrated symmetrized kernel is
-F = G(log 2) - G(0) < 0, by the Cauchy-Schwarz inequality (equality would make g log-periodic). So for every phi and every average over scales, the integrated symmetrized kernel of the square function is negative at equally spaced collinear triples. (For s < 1 it was positive after averaging.) In particular no pointwise comparison of kernels shows int |R_delta nu|^2 dnu <= C(int S_nu^2 dnu + Lambda^2 nu(R^d)).
+F = G(log 2) - G(0) < 0, by the Cauchy-Schwarz inequality (equality would make g log-periodic). So for every phi and every average over scales, the integrated symmetrized kernel of the square function is negative at equally spaced collinear triples. (For s < 1 it was positive after averaging. Numerics for phi = 1_[0,1): F(0,1,2) = -0.039, -0.038, -0.034, -0.028 for eta = 0.01, 0.05, 0.2, 0.5.) In particular no pointwise comparison of kernels shows int |R_delta nu|^2 dnu <= C(int S_nu^2 dnu + Lambda^2 nu(R^d)).
 
-**5.3 What is missing for s = 1.** By 4.2, Theorem 2 for homogeneous K and s = 1 is equivalent to this one estimate for the Riesz transform (apart from constants). For general K in K(1,M) one also needs Theorem 3 for kernels with an oscillating radial factor, for example K(X) = X|X|^{-2+i xi}.
+**5.3 What is missing for s = 1.** By 4.2, Theorem 2 for homogeneous K and s = 1 is equivalent (up to constants) to the single estimate int |R_delta nu|^2 dnu <= C(int S_nu^2 dnu + Lambda^2 nu(R^d)) for all delta > 0. For general K in K(1,M) one also needs Theorem 3 for kernels with an oscillating radial factor, for example K(X) = X|X|^{-2+i xi}.

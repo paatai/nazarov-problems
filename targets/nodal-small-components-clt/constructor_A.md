@@ -287,3 +287,17 @@ and the dependence on higher modes is exponentially small. The chaoses of order 
 odd order vanish by invariance, and the fourth one is $b_\rho h_n+O(n)$. \emph{Open:} the number of all components, for which
 large components have to be controlled.
 ```
+
+---
+
+## 13. Errata after the audit (22 December 2026)
+
+*Status now:* Theorem 1 passed the hostile audit (`audit_hostile_A.md`) and the blind reconstruction (`blind_reconstruction_A.md`); see `AUDIT.md`. The text above is unchanged. No argument has to be changed; the following points are corrections of wording, numbers and credits.
+
+1. **Theorem 1(d), range of $n$.** Read "for $n\ge n_1(\rho)$". For small $n$ the variance can be $0$: for $n=2$ the nodal set consists of two ovals, so $N_\rho(f_2)=2$ if $\rho\ge2\pi$, and the normalized variable is not defined.
+2. **Section 10 (ii), credit.** For the number of critical points the full asymptotic correlation with $\int H_4(f_n)$, and with it the central limit theorem, is known: V. Cammarota, D. Marinucci, *On the correlation of critical points and angular trispectrum for random spherical harmonics*, J. Theoret. Probab. 35 (2022), 2269–2303, arXiv:1907.05810. Together with Marinucci, Rossi and Wigman (2020), who have the $L^2$ equivalence for the nodal length, this is the closest known result to Theorem 1(b), (d).
+3. **9.1, numbers.** The regression coefficients at $n=20,40$ are not approximations of $b_\rho$. They are of the form $b_\rho(\log n+c_1)/(\log n+c_2)$ with $c_2=2.67$, and $|b_\rho|$ is about three times larger for $\rho\ge6$. Also, the program adds $0.9$ of a grid step to every diameter, about $0.15$ too much, so the columns $5.2$, $5.5$ belong to $\rho\approx5.05$, $5.35$. Direct simulations in the plane give $b_\rho\approx-3.5\cdot10^{-4}$, $-1.3\cdot10^{-3}$, $-2.9\cdot10^{-3}$, $-4.1\cdot10^{-3}$, $-4.5\cdot10^{-3}$ for $\rho=5.2,5.5,6,7,12$ (audit, Section 5; reconstruction, 10.3). The sign is not affected.
+4. **Sections 4 and 6, constants.** The constants $C_\rho$ are bounded for $\rho$ in bounded subsets of $(2j,\infty)$. The assumption $\rho>2j$ is not used in the proof; for $\rho<2j$ the theorem is trivial with $b_\rho=0$.
+5. **Lemma 7.1 and Theorem 1(d), rates.** The distance of $h_n/\|h_n\|$ to the normal law is $O(1/\log n)$, also in the Wasserstein distance (reconstruction, 9.1; in total variation Marinucci and Wigman, Proposition 3.4). Moreover $\mathbb E[h_nR_n]=O(n^2)$ (reconstruction, 7.1), so the correlation of $N_\rho(f_n)$ with $h_n$ is $\operatorname{sgn}b_\rho+O(1/\log n)$. The rate $1/\sqrt{\log n}$ in Theorem 1(d) comes from $R_n$ and is not improved.
+6. **9.2 and Section 10 (v).** Theorem C of `targets/nodal-variance-lower` is verified now, in the form $cn^2\le\operatorname{Var}N_\rho(f_n)\le Cn^2\log n$. The leading term $576\,b_\rho^2n^2\log n$ was also found independently in `targets/nodal-variance-lower/audit_hostile_C.md`, Section 3 (there $b_4=24b_\rho$).
+7. **Section 12.** The proposed text is replaced by the text on the sheet N088.

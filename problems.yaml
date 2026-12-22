@@ -930,6 +930,7 @@ problems:
   - principal cubes
   - logarithmic loss
   recorded: '2026-12-22 02:31 PT'
+  recorded_commit: 'a03ca105'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -3272,21 +3273,42 @@ problems:
   source: Nazarov, On the Reinhardt problem of lattice packings of convex area elements. Local extremality of the Reinhardt octagon, Zapiski Nauchnykh Seminarov Leningradskogo Otdeleniya Matematicheskogo Instituta Imeni V. A. Steklova 151, no. , 104-114 (1986)
   source_short: Nazarov
   year: 1986
-  literature_status: UNCLEAR
-  solution_citation: ''
-  our_status: No progress yet.
+  literature_status: SOLVED
+  solution_citation: 'Yes, with the equality case. T. C. Hales, "Streamlining three recent proofs of the Reinhardt conjecture", preprint 2611.01057v1, hexagonmath.org, 25 November 2026, 39 pp. (unrefereed; automated assistance disclosed by the author), Theorem 1: every centrally symmetric convex body K ⊂ ℝ² satisfies δ(K) ≥ (8 − 4√2 − ln 2)/(2√2 − 1), with equality exactly for the invertible affine images of the smoothed octagon; the proof bounds the lattice packing density δ_L(K) = |K|/(4Δ(K)), which equals δ(K) for centrally symmetric K (L. Fejes Tóth 1950). The text combines ideas of three independent proofs of November 2026: T.-A. Vu-Le (formal proof, accepted by a proof assistant, registered on 9 November), L. Schmutz (16 November, computer-assisted) and F. Xue (16 November, version 2 of 22 November, 430 pp., computer-assisted). The complete proof in Hales'' text was read independently by two readers of this project, line by line (2026-12-22; catalog/recheck/deep_check_N101_A.md and catalog/recheck/deep_check_N101_B.md); no gap found. All finite computations were repeated by both readers with their own programs, in exact or interval arithmetic. Quoted results that are only sketched, or stated without constants, in the quoted preprints (properties of a minimizer, the bound 2/15 for the state, the body obtained from a motion, the maximum principle with the periodic end condition) are proved in full in the two reports. The three other proofs were not checked by this project, and the status does not rest on the formal proof. No objection and no later version were found (22 December 2026). The curator is not an author.'
+  our_status: found already solved in the literature (T. C. Hales, preprint of 25 November 2026, version 1, Theorem 1, which combines ideas of three independent proofs by T.-A. Vu-Le, L. Schmutz and F. Xue of November 2026; proof checked independently twice by this project). Every centrally symmetric convex body K ⊂ ℝ² satisfies δ_L(K) ≥ (8 − 4√2 − ln 2)/(2√2 − 1) ≈ 0.902414, with equality exactly for the affine images of the smoothed octagon. This project has read only the proof in Hales' text; the three other proofs were not checked. No result of our own. Nothing of the question remains open
   openness_file: catalog/openness/D_convex.md
-  status_refs:
-  - label: 'T.-A. Vu-Le (2026) — claimed, unrefereed: formal proof accepted by a proof assistant; automated assistance disclosed by the author'
-    url: https://aixiv.online/abs/2611.01240
-  - label: F. Xue, arXiv preprint (2026, about 430 pp.) — claimed, unrefereed; automated assistance disclosed by the author
-    url: https://arxiv.org/abs/2611.21470
-    locator: Thm 1.1
-  - label: L. Schmutz, Zenodo preprint (2026, computer-assisted) — claimed, unrefereed; automated assistance disclosed by the author
-    url: https://doi.org/10.5281/zenodo.24268922
-    locator: Thm 1.1
-  - label: T. C. Hales, preprint (25 November 2026) — combines ideas of the three claimed proofs in one shorter argument; unrefereed
+  solution_refs:
+  - label: T. C. Hales, Streamlining three recent proofs of the Reinhardt conjecture (25 November 2026; preprint, version 1, unrefereed); the proof read by this project
     url: https://hexagonmath.org/2611.01057v1
+    locator: Theorem 1
+  - label: T.-A. Vu-Le, A proof of the Reinhardt conjecture (9 November 2026; formal proof accepted by a proof assistant; not checked by this project)
+    url: https://aixiv.online/abs/2611.01240
+  - label: L. Schmutz, A proof of the Reinhardt conjecture, Zenodo (16 November 2026; preprint, computer-assisted; only Section 2 read by this project)
+    url: https://doi.org/10.5281/zenodo.24268922
+    locator: Theorem 1.1
+  - label: F. Xue, A proof of the Reinhardt conjecture, arXiv:2611.21470 (16 November 2026; preprint, 430 pp., computer-assisted; not checked by this project)
+    url: https://arxiv.org/abs/2611.21470
+    locator: Theorem 1.1
+  status_refs:
+  - label: T. C. Hales, K. Vajjha, Packings of smoothed polygons, arXiv:2405.04331 (2024; preprint); the reduction to an optimal control problem
+    url: https://arxiv.org/abs/2405.04331
+  - label: T. C. Hales, On the Reinhardt conjecture, Vietnam J. Math. 39 (2011)
+    url: https://arxiv.org/abs/1103.4518
+  - label: L. Fejes Tóth, Some packing and covering theorems, Acta Sci. Math. (Szeged) 12A (1950); packing density equals lattice packing density
+    url: http://acta.bibl.u-szeged.hu/13588/
+    locator: Theorem 1
+  short_title: 'Reinhardt''s conjecture is true: among centrally symmetric convex bodies in the plane, exactly the affine images of the smoothed octagon have the least lattice packing density'
+  keywords:
+  - Reinhardt conjecture
+  - smoothed octagon
+  - lattice packing density
+  - critical determinant
+  - centrally symmetric convex bodies
+  - optimal control
+  - Pontryagin maximum principle
+  - bang-bang control
+  - hyperbolic plane
+  - geometry of numbers
 - id: N102
   slug: milman-s-question-on-directions
   title: Milman's question on ψ₂-directions
@@ -7257,7 +7279,7 @@ problems:
   - regular variation
   - Cameron–Martin shifts
   recorded: '2026-12-22 02:25 PT'
-  recorded_commit: 'b8745e57'
+  recorded_commit: 'a03ca105'
 - id: N226
   slug: maximal-p-surface-area-of-convex-bodies
   title: Maximal $\gamma_p$-surface area of convex bodies

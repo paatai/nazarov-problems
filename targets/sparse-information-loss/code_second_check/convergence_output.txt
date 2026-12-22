@@ -1,0 +1,12 @@
+N=3 sub= 3 (201 elements): |H|/N = 12.536, |H|_{rho->lam}/N^.5 = 12.534, |H|_{gam->lam} = 5.722
+N=3 sub= 5 (335 elements): |H|/N = 13.190, |H|_{rho->lam}/N^.5 = 13.468, |H|_{gam->lam} = 5.721
+N=3 sub= 8 (536 elements): |H|/N = 13.604, |H|_{rho->lam}/N^.5 = 13.849, |H|_{gam->lam} = 5.722
+N=3 sub=12 (804 elements): |H|/N = 13.855, |H|_{rho->lam}/N^.5 = 13.994, |H|_{gam->lam} = 5.722
+N=5 sub= 3 (633 elements): |H|/N = 11.825, |H|_{rho->lam}/N^.5 = 11.217, |H|_{gam->lam} = 5.715
+N=5 sub= 5 (1055 elements): |H|/N = 12.402, |H|_{rho->lam}/N^.5 = 12.096, |H|_{gam->lam} = 5.716
+N=5 sub= 8 (1688 elements): |H|/N = 12.763, |H|_{rho->lam}/N^.5 = 12.470, |H|_{gam->lam} = 5.718
+N=5 sub=12 (2532 elements): |H|/N = 12.975, |H|_{rho->lam}/N^.5 = 12.614, |H|_{gam->lam} = 5.717
+
+real	0m21.036s
+user	0m8.255s
+sys	0m0.576s

@@ -1,0 +1,6 @@
+N=2: Monte Carlo / closed formula
+  a=-0.80 b=-0.70 rho=0.80  mc=2.3434  exact=2.3461
+  a= 1.50 b=-0.80 rho=0.80  mc=1.0855  exact=1.0864
+  a= 3.00 b=-0.60 rho=0.90  mc=1.1905  exact=1.1915
+(a) smallest off-diagonal covariance over 40 random systems: 0.0037 (predicted >= 0)
+(b) largest ratio E[XY]/(E[X]E[Y]) over 40 random systems: 0.9933 (predicted <= 1)

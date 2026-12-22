@@ -55,7 +55,7 @@ congruent copies. **Nothing of the question stays open.**
 | Lemma dictionary; margins, control matrices, area density | VALID | p_i = 2 sinh(dist to side i), p0p1+p1p2+p2p0 = 4 det X, alpha = (sqrt3/2)(p0+p1+p2) >= 3; Z_i^2 = I/3, R^{-1}Z_iR = Z_{i+1}; 20 symbolic identities |
 | Polar speed (first part of reconstructed-area) | VALID | theta' = tr(B^{-1}(-JX))/tr B from the polar decomposition; Cauchy--Schwarz gives (r+r')theta' <= 2rr' < 2r(r+r'); the advance is = pi/3 mod 2pi, positive and < 2A/3 < 2pi/3, hence pi/3 |
 | Reconstruction of a disc from a motion of area < pi | VALID, proof supplied | quoted; in arXiv:1703.01352, Sections 2.2--2.3, the disc D(g) is only asserted to exist. Complete proof in 5.3 |
-| Existence and normalization of a least-density disc | VALID, proof supplied | quoted; HV Chapter 2 says "the proofs that we give will be sketches". Complete proof in 5.1--5.2 (existence, every boundary point critical, no corners, frame, Lipschitz state, control law) |
+| Existence and normalization of a least-density disc | VALID, proof supplied | quoted; HV Chapter 2 says "the proofs that we give will be sketches" and refers to Reinhardt 1934 for the details. Complete proof in 5.1--5.2 (existence, every boundary point critical, no corners, frame, Lipschitz state, control law) |
 | Compact core, p_i >= 2/15 | VALID, proof supplied | quoted; Vajjha Theorem 2.3.15 is purely qualitative ("there exists a compact subset"); the number is in HV Theorem 5.0.2, whose last step is a numerical remark. Short exact proof in 5.4 (area >= 3.1523 if a margin is < 2/15) |
 | Maximum principle, five-dimensional state space, twisted transversality | VALID, proof supplied | quoted; HV works on SL_2 x sl_2, where the condition is empty, and only sketches transversality. 5.5. The costate equations, H = 0 and the twist were also tested numerically on the octagon and on the regular seven-arc walk (errors 1e-10) |
 | Lemma casimir-budget (elliptic area bound) | VALID | the control with P_u = -X/2 exists (the coefficients of X in the Z_i are positive), so 2 d_1 r' <= 3r, theta' <= 3r/(d_1+3/2), A >= (d_1+3/2)pi/3 |
@@ -201,10 +201,10 @@ give a disc of smaller density). The four-arc walk with factors sqrt2 is an admi
 
 *If an admissible motion of a body K as in 5.2 or 5.3 has a margin p_i(X(t)) < 2/15 at some time t, then |K| > 3.15 > A_oct.* Apply g(t)^{-1}. By (I2) the tangent lines at the six points s_j bound a
 centrally symmetric hexagon H containing K with vertices +-V_0,+-V_1,+-V_2 and midpoints s_j; |H| = 4det(s_0,s_1) = sqrt12. *H has least area among all centrally symmetric hexagons (and parallelograms) H' containing K*: H' tiles by a
-lattice of determinant |H'|, which is admissible for 2K, so |H'| >= 4Delta(K) = sqrt12. Let c be the contact with least pi_c =: m < 1/15 and a,b the two others. The corner triangle of H between s_a and s_b (after a change of sign) has
+lattice of determinant |H'|, which is admissible for 2K, so |H'| >= 4Delta(K) = sqrt12. Let s_c be the contact with the least half-margin pi_c =: m < 1/15 and s_a, s_b the two others. The corner triangle of H between s_a and s_b (after a change of sign) has
 area T = (sqrt3/4)pi_api_b, and the triangle that must be added to H over the edge at s_c to obtain the parallelogram of the four other edge lines has area T' = sqrt3 pi_c^2 (symbolic check). If T' < T, cut the
 parallelogram at the corner between s_a and s_b by a segment parallel to s_as_b which cuts off area T'. This segment meets K, otherwise K would be in a centrally symmetric hexagon of area less than |H|. So K
-contains a triangle over s_as_b of area T - sqrt(TT') outside the hexagon conv(s_j), and by symmetry its mirror image. The same holds for each of the three contacts c, and the triangles over different edges of conv(s_j) do not overlap. Let the other two half-margins be L >= n >= m, x = Ln, y = Lm; then x+y+mn = 1 and
+contains a triangle over s_as_b of area T - sqrt(TT') outside the hexagon conv(s_j), and by symmetry its mirror image. The same construction works for each of the three contacts in the place of s_c, and the triangles over different edges of conv(s_j) do not overlap. Let the other two half-margins be L >= n >= m, x = Ln, y = Lm; then x+y+mn = 1 and
 
 |K| >= (sqrt3/2)(3+F), F = (x-2m sqrt x)_+ + (y-2n sqrt y)_+ .
 
@@ -248,7 +248,7 @@ corollary itself on p. 63.
 
 ## 6. Finite computations repeated
 
-All with own programs; none of the programs of the author was used. One process, no floating-point number is used without outward rounding.
+All with own programs; none of the programs of the author was used. Items 1--3 and 5 are exact (rational numbers); items 4 and 6 use interval arithmetic with outward rounding. (The tests in Section 4 and Section 7 are ordinary numerical tests and are not part of the proof.)
 
 1. *Forward minimum, m < 1.* The lower bound of the text, written in the coordinates (m-p)/(1-m), p/(1-m), (1+z)(1+m)-4, is a quotient of two polynomials with 2772 and 2783 terms, all coefficients positive (exact rational arithmetic).
 2. *Loss at the preceding turn.* Degree (8,4,4,2,3) on [0,1]^5; least Bernstein coefficient exactly 23/768.

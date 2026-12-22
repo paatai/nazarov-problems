@@ -11,3 +11,5 @@ d=3 amp=1 c=2e-06: z0=0.699885 t0=0.836591; max|psi|=5.33e-05, max|psi'|=1.47e-0
    other grid, max|J-J1|: K2 2.3e-12, first order 2.5e-11, -psi 4.8e-11, other flat function 6.1e-10
    brute force:  z      M(K1)        M(K)-M(K1) for K = K2, first order, -psi, other;     P(K2)-P(K1)
                0.30  3.116923587917  +0.0e+00  +0.0e+00  +0.0e+00  +0.0e+00      +0.0e+00
+               0.72  3.127432153411  +2.5e-12  -5.6e-11  -1.1e-10  -1.5e-10      +0.0e+00
+               0.80  3.128281424130  +1.2e-12  -2.4e-11  -4.6e-11  -1.5e-09      +0.0e+00

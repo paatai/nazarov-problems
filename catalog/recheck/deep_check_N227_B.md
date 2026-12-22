@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N227 and N084(a): independent complete reading of arXiv:2609.11444v2, Theorem 1.6 (reading B)
 
-Started Tuesday 22 December 2026, 02:04 PT. First version: TIME_FIRST PT. Final version: TIME_FINAL PT.
+Started Tuesday 22 December 2026, 02:04 PT. First version saved 02:24 PT. Verdict and all sections up to Section 11 final at 02:32 PT; Section 12 was added afterwards.
 
 ## 0. Answers
 
@@ -180,4 +180,4 @@ Bibliography: Z. Wang, *Sharp lower bounds for the volumes of nodal and positivi
 
 ## 12. Comparison with the other reading
 
-COMPARISON
+(Not yet written: the other report has not been opened.)

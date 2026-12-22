@@ -72,7 +72,7 @@ for k in ks:
             errs.append((k, float(cu[p]), float((np.abs(cth[ii:ii+128, jj:jj+512] - cu[p])*np.abs(f)).sum()*cell*np.sqrt(A))))
 # exact squared norm of sum g_P (d = 2, amplitude chi(rho) h(omega)): quadrature in rho and angle
 def exact(idx):
-    rh = np.linspace(.6, 1.4, 6401)[1:-1]; an = np.linspace(-.45, .45, 4001)[1:-1]; tot = 0.
+    rh = np.linspace(.6, 1.4, 1001)[1:-1]; an = np.linspace(-.45, .45, 2001)[1:-1]; tot = 0.
     e1 = -np.cos(an); e2 = -np.sin(an); X = r[idx][:, None] + y[idx, 0][:, None]*e1 + y[idx, 1][:, None]*e2
     for rr in rh: tot += (np.abs(np.exp(-2j*np.pi*rr*X).sum(0))**2*hang(an)**2).sum()*chi(rr)**2
     return tot*(rh[1]-rh[0])*(an[1]-an[0])
