@@ -342,3 +342,12 @@ In `paper/barker-larman-counterexample/code_audit2/`:
 
 ## 10. Credit
 The question is Problem 5 in Section 7 of Alfonseca, Nazarov, Ryabogin and Yaskin (2023), after Barker and Larman (2001, Conjecture 2); the case of $C^\infty$ boundaries is [P, Theorem 1 and Corollary 1]. The interpolating Hamiltonian (Q2) is standard (Benettin and Giorgilli 1994). Berger and Turaev (2019, Section 5) restore two broken separatrix connections by one smooth perturbation $(x,y)\mapsto(x,y+\psi(x))$, in a situation in which the second connection can be corrected without touching the first one; here this is not possible. A search on 22 December 2026 found no planar counterexample besides [P]; the statement on real-analytic boundaries is new as far as we can tell.
+
+---
+
+## Errata after the audit
+(Added when the result was recorded, 22 December 2026. The text above is unchanged; md5 of the audited version 73a90dac3fc8c76562d4ef1d615bcf3f. No step of the proof changes.)
+
+1. **Section 1, notation** (F1 of the hostile audit). The sentence "Cauchy's estimate is always used on discs of radius at most $1$ in the variable $x$; on such discs $\omega$ (defined in Lemma R) changes by a bounded factor" is not true for Section 3.4 (variable $s=\delta(x-x_1)$, discs of radius $c_5$) and for Step 2 of Lemma L (discs of radius $c/\delta$). Correct: "In Sections 5.3 to 6 Cauchy's estimate in the variable $x$ is used on discs of radius at most $1$; on such discs $\omega$ (defined in Lemma R) changes by a bounded factor."
+2. **Section 10, credit** (F2). Add: P. Berger, *Coexistence of chaotic and elliptic behaviors among analytic, symplectic diffeomorphisms of any surface*, J. Éc. polytech. Math. 10 (2023), 525–547. Corollary B there gives a real-analytic area-preserving map of the disc with four pairs of unbroken separatrix connections, by a surgery on surfaces. It does not concern maps of the form $F_f$. Compare also S. Ushiki, C. R. Acad. Sci. Paris Sér. A-B 291 (1980), A447–A449: a real-analytic diffeomorphism of the plane that extends to an automorphism of $\mathbb C^2$ has no separatrix connections. The maps $F_f$ do not extend in this way, since $g$ is not an entire function.
+3. **Section 7.** The last sentence of the ledger ("Nobody else has checked them yet") is obsolete, see `AUDIT.md`.

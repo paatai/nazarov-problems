@@ -1,0 +1,591 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Fixed points of the projection body operator in dimension three that are not strictly convex},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{maincorollary}[theorem]{Corollary}
+\newtheorem{mainproposition}[theorem]{Proposition}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+\numberwithin{equation}{section}
+\raggedbottom
+\emergencystretch=1.5em
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\bS}{\mathbb{S}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cF}{\mathcal{F}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ph}{\varphi}
+\newcommand{\Ent}{H}
+\DeclareMathOperator{\supp}{supp}
+
+\begin{document}
+
+\title[Fixed points of the projection body operator]{Fixed points of the projection body operator\\ in dimension three that are not strictly convex}
+\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Draft 1, 22 December 2026}
+
+\subjclass[2020]{Primary 52A20; Secondary 52A15, 52C35, 60D05, 94A17}
+\keywords{Projection body, zonoid, fixed point, prism, surface area measure, cone-volume measure, random triangle, Shannon entropy, de Bruijn--Erd\H{o}s theorem}
+
+\begin{abstract}
+Let $\Pi K$ be the projection body of a convex body $K$. Fish, Nazarov, Ryabogin and Zvavitch pointed out that the description of all fixed points of $\Pi$, up to linear maps, is open. We show that a convex body $K\subset\R^3$ with $\Pi^2K=cK$ for some $c>0$ is a linear image of a prism $C\times[-1,1]$, where $C=-C$ is a planar convex body, or it is strictly convex and smooth. In the second case $\Pi K$ is strictly convex and smooth, too, and the surface area measures of $K$ and $\Pi K$ vanish on every great circle and have full support. The result applies to all $K\subset\R^3$ with $\Pi K=TK$, $T\in\GL(3)$. For polytopes this is a theorem of Weil; here nothing is assumed about the faces of $K$. The proof compares two random triangles in the projective plane, in which vertices and sides have the same laws, namely the normalised cone-volume measures of $K$ and $\Pi K$. One of the two inequalities that we use is an entropy analogue of the theorem of de Bruijn and Erd\H{o}s on the number of lines determined by $n$ points. For the equation $\Pi K=TK$ we also give a normal form in all dimensions. It remains open whether every strictly convex solution in $\R^3$ is an ellipsoid.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The question}
+A \emph{convex body} is a compact convex set $K\subset\R^d$ with non-empty interior. We write $|\cdot|$ for the volume in the relevant dimension, $h_K(u)=\max_{x\in K}x\cdot u$ for the support function and $S_K$ for the surface area measure of $K$: for a Borel set $\omega\subset\bS^{d-1}$, $S_K(\omega)$ is the area of the set of all boundary points of $K$ that have an outer unit normal in $\omega$. The \emph{projection body} $\Pi K$ is the convex body with the support function
+\[
+h_{\Pi K}(u)=|K|u^\perp|,\qquad u\in\bS^{d-1},
+\]
+where $K|u^\perp$ is the orthogonal projection of $K$ onto the hyperplane $u^\perp$. For $A\in\GL(d)$ one has
+\begin{equation}\label{eq:affine}
+\Pi(AK)=|\det A|\,A^{-t}\,\Pi K .
+\end{equation}
+So it is natural to study the fixed points of $\Pi$ modulo linear maps, that is, the convex bodies with
+\begin{equation}\label{eq:FP}
+\Pi K=TK\qquad\text{for some }T\in\GL(d).
+\end{equation}
+In their paper on the intersection body operator, Fish, Nazarov, Ryabogin and Zvavitch write \cite[p.~2631]{FNRZ11}, where [W] is our \cite{Wei71}:
+\begin{quote}
+We also note that a similar question for projection bodies [\dots] is much better understood. It is quite easy to observe that the projection body of a cube is again (a dilation of) a cube. W.~Weil (see [W]) described the polytopes that are stable under the projection body operation. Still the general question of the description of all fixed points remains open.
+\end{quote}
+A closely related question is to describe all convex bodies with
+\begin{equation}\label{eq:P2}
+\Pi^2K=cK\qquad\text{for some }c>0 .
+\end{equation}
+Equation \eqref{eq:FP} implies \eqref{eq:P2} with $c=|\det T|$; see Lemma~\ref{lem:FP}. By an inequality of Petty and Schneider \cite{Sch87}, \cite[pp.~570--571]{Sch14}, the ratio $|\Pi K|\,|K|^{1-d}$ does not increase when $K$ is replaced by $\Pi K$, and it stays the same if and only if $\Pi^2K$ is homothetic to $K$. So all minimisers of this ratio satisfy \eqref{eq:P2} after a translation. Weil asked for the solutions of \eqref{eq:P2} in \cite[Problem~1.44]{AIM}, and Milman, Shabelman and Yehudayoff call it ``very interesting to classify'' them \cite[Section~9.2]{MSY25}. For $d=2$ one has $\Pi^2K=4K$ for every $K=-K$; so the question starts in dimension $d=3$, which is the subject of this paper.
+
+\subsection{Results}
+A \emph{prism} is a set $A(C\times[-1,1])$ with $A\in\GL(3)$ and a convex body $C\subset\R^2$, $C=-C$. Every prism $K$ satisfies $\Pi^2K=8|K|K$; see Section~\ref{sec:facts}. A convex body is \emph{strictly convex} if its boundary contains no segment, and \emph{smooth} if it has exactly one outer unit normal at every boundary point.
+
+\begin{theorem}\label{thm:main}
+Let $K\subset\R^3$ be a convex body with $\Pi^2K=cK$ for some $c>0$. Then exactly one of the following holds.
+\begin{enumerate}
+\item[(a)] $K$ is a prism.
+\item[(b)] $K$ and $\Pi K$ are strictly convex and smooth. The measures $S_K$ and $S_{\Pi K}$ vanish on every great circle, and their supports are the whole sphere.
+\end{enumerate}
+In particular, every solution of \eqref{eq:P2} in $\R^3$ that is not strictly convex is a prism.
+\end{theorem}
+
+\begin{maincorollary}\label{cor:FP}
+The same dichotomy holds for every convex body $K\subset\R^3$ with $\Pi K=TK$ for some $T\in\GL(3)$.
+\end{maincorollary}
+
+The proof uses the following inequality. Let $\Ent$ be the Shannon entropy of a discrete random variable, $\Ent(\xi)=-\sum_x\PP(\xi=x)\log\PP(\xi=x)$.
+
+\begin{theorem}\label{thm:entropy}
+Let $w_1,w_2,\dots$ be finitely or countably many pairwise non-parallel unit vectors in $\R^3$ that do not lie in one plane, and let $b_j>0$ with $\sum_jb_j<\infty$. Let $(X,Y,Z)$ be a random triple of indices such that $\PP(X=x,Y=y,Z=z)$ is proportional to $b_xb_yb_z|\det(w_x,w_y,w_z)|$, and let $XY$ be the plane spanned by $w_X$ and $w_Y$. If $\Ent(X)<\infty$, then
+\[
+\Ent(XY)\ge\Ent(X),
+\]
+with equality if and only if all vectors $w_j$ except one lie in one plane.
+\end{theorem}
+
+We regard the $w_j$ as points of the projective plane and the planes spanned by two of them as lines. De Bruijn and Erd\H{o}s \cite{dBE48} proved that $n$ points that are not all on one line determine at least $n$ lines, and that in the real projective plane equality holds only if $n-1$ of the points are on one line. In Theorem~\ref{thm:entropy} the numbers of points and lines are replaced by the entropies of a random vertex and of a random side of a triangle.
+
+For the equation $\Pi K=TK$ there is a normal form.
+
+\begin{mainproposition}\label{prop:normal}
+Let $d\ge2$, and let $K\subset\R^d$ be a convex body with $\Pi K=TK$ for some $T\in\GL(d)$. Then there are $S\in\GL(d)$, $\lambda>0$ and an orthogonal matrix $V$ such that $K'=SK$ satisfies
+\[
+\Pi K'=\lambda VK'\qquad\text{and}\qquad V^2K'=K' .
+\]
+\end{mainproposition}
+
+Together with the description of the solutions of revolution in \cite[Theorem~3]{Iv2} this gives the following.
+
+\begin{maincorollary}\label{cor:rot}
+Let $K\subset\R^3$ be a convex body with $\Pi K=TK$ for some $T\in\GL(3)$, and suppose that $K$ is neither an ellipsoid nor a prism. Then $K$ has a linear image $K'$ that is strictly convex and smooth and satisfies one of the following equations with some $\lambda>0$.
+\begin{enumerate}
+\item[(i)] $\Pi K'=\lambda K'$;
+\item[(ii)] $\Pi K'=\lambda R_{\pi/n}K'$ and $R_{2\pi/n}K'=K'$ for an integer $n\ge1$, where $R_\ph$ denotes the rotation by the angle $\ph$ about a fixed axis.
+\end{enumerate}
+\end{maincorollary}
+
+\subsection{Known results}\label{sec:known}
+\emph{Polytopes.} Weil \cite{Wei71} proved that a polytope $K\subset\R^d$ is homothetic to $\Pi^2K$ if and only if it is a linear image of a cartesian product of segments and centrally symmetric polygons (as stated in \cite[Section~1]{SZ17}). For $d=3$ these are the prisms over polygons, so Theorem~\ref{thm:main} is known for polytopes.
+
+\emph{Finitely many atoms.} For $\Pi K=TK$ in $\R^3$ the conclusion that $K$ is a prism or strictly convex was proved in \cite[Theorem~A]{Iv1} under the assumption that $S_{\Pi K}$ has finitely many atoms, that is, $\Pi K$ has finitely many two-dimensional faces. That proof used computer-generated certificates for the insolvability of polynomial systems. Theorem~\ref{thm:main} contains Theorems A, A$'$ and B of \cite{Iv1}.
+
+\emph{The constant.} Every solution of \eqref{eq:P2} is a zonoid. Saroglou \cite[Theorems~1.2 and 1.4]{Sar15} proved that $6|K|\le c\le8|K|$ for $d=3$, with $c=8|K|$ only for prisms. So $c<8|K|$ in case (b).
+
+\emph{Bodies of revolution, and bodies near the ball.} For every $d\ge3$ the bodies of revolution that satisfy \eqref{eq:P2} are exactly the ellipsoids of revolution and the circular cylinders with centre at the origin \cite[Theorem~3]{Iv2}. Near the ball, in suitable norms of the curvature function or of the support function, ellipsoids are the only solutions, by theorems of Saroglou and Zvavitch \cite{SZ17} and of Ivaki \cite{Iva18}; for related Minkowski valuations see \cite{OMS21}.
+
+\emph{Intersection bodies.} For the intersection body operator $I$ and $d\ge3$, the equation $I^2K=cK$ holds only for ellipsoids \cite{MSY25}. There is nothing like the prisms in that case.
+
+As far as we know, Theorem~\ref{thm:main} and Corollaries \ref{cor:FP} and \ref{cor:rot} are new. Theorem~\ref{thm:entropy} and Proposition~\ref{prop:normal} are elementary; we have not found them in the literature.
+
+\subsection{Idea of the proof}
+Let $M$ and $N$ be the surface area measures of $K$ and $\Pi K$, considered as measures on the set of points and on the set of lines of the projective plane: a unit vector $v$ stands for the point $\pm v$, and a unit vector $n$ for the line $n^\perp$. The equation $\Pi^2K=cK$ says that $N=\Phi(M)$ and $c^2M=\Phi(N)$, where $\Phi(M)$ is the image of the measure $|v\times w|\,dM(v)\,dM(w)$ under the map that sends two points to the line through them. Choose the three vertices of a triangle at random, with density proportional to $|\det(v_1,v_2,v_3)|$ with respect to $M^3$, and choose the three sides of another triangle at random, with density proportional to $|\det(n_1,n_2,n_3)|$ with respect to $N^3$. The equation implies that a vertex has the same law in both triangles, and so has a side (Lemma~\ref{lem:laws}). Hence every inequality which says that ``sides are more complicated than vertices'', and which holds for all measures $M$, must be an equality for a solution, because it can be applied to $M$ and to $N$.
+
+We use two such inequalities. In the first one (Section~\ref{sec:types}) a point has the value $0$ if it is an atom of $M$, the value $1$ if it is not an atom but lies on a line that carries a positive non-atomic mass, and the value $2$ otherwise. The sum of the values of the sides of a random triangle is at least the sum of the values of its vertices. The case of equality leaves three possibilities: $K$ is a prism, or $M$ and $N$ are purely atomic, or $M$ and $N$ charge no line and no point. The second inequality is Theorem~\ref{thm:entropy}. It shows that in the purely atomic case $K$ is a prism (Section~\ref{sec:atomic}); there we have to prove first that the entropies are finite, which is not obvious if there are infinitely many atoms. In the last case the supports of $M$ and $N$ are closed under joining points and intersecting lines, hence they are everything, and strict convexity and smoothness follow (Section~\ref{sec:nocharge}).
+
+\subsection{What stays open}
+By Theorem~\ref{thm:main}, the description of the fixed points in $\R^3$ is reduced to the question whether every strictly convex solution of \eqref{eq:P2} is an ellipsoid. This is known only for bodies of revolution and near the ball. Our inequalities say nothing in this case: all points have the same value, and there are no atoms. In dimension $d\ge4$ the solutions are known only among polytopes, among bodies of revolution and near the ball. The proof of Theorem~\ref{thm:main} uses the duality between points and lines of the projective plane. Note also that by the formula $\Pi(K_1\times K_2)=|K_2|\,\Pi K_1\times|K_1|\,\Pi K_2$ products of solutions of \eqref{eq:FP} are again solutions; so for $d\ge4$ there are more solutions that are not strictly convex.
+
+\section{Points, lines and two random triangles}\label{sec:prelim}
+
+\subsection{Points and lines}
+Let $\cP$ be the set of pairs $\{\pm v\}$, $v\in\bS^2$; its elements are called \emph{points}. The great circles of $\bS^2$ are called \emph{lines}. A line $\ell$ is identified with its unit normal $\pm n_\ell$; so the set $\cP^*$ of all lines is a second copy of the set of pairs $\pm v$. For points $x,y,z$ and lines $\ell,k,j$ the numbers
+\[
+|x\times y|,\quad|\det(x,y,z)|,\quad|x\cdot\ell|:=|x\cdot n_\ell|,\quad|\ell\times k|:=|n_\ell\times n_k|,\quad|\det(\ell,k,j)|:=|\det(n_\ell,n_k,n_j)|
+\]
+do not depend on the choice of the signs. The point $x$ lies on $\ell$ if $|x\cdot\ell|=0$. For $x\ne y$ let $x\vee y$ be the line through $x$ and $y$, which has the normal $\pm(x\times y)/|x\times y|$, and for $\ell\ne k$ let $\ell\wedge k$ be the common point $\pm(n_\ell\times n_k)/|n_\ell\times n_k|$. The \emph{pencil} $x^*\subset\cP^*$ of a point $x$ is the set of all lines through $x$. Since points and lines play the same role, with $\vee$ and $\wedge$ exchanged and with pencils in the role of lines, every statement below about points and lines has a dual statement. We use the identities
+\begin{align}
+|\det(x,y,z)|&=|x\times y|\,|z\cdot(x\vee y)|&&(x\ne y),\label{eq:det}\\
+|(x\vee y)\times(x\vee z)|&=\frac{|\det(x,y,z)|}{|x\times y||x\times z|}\ge|\det(x,y,z)|&&(x,y,z\text{ not on one line}),\label{eq:sides}\\
+|\ell\times(x\vee y)|&=\frac{|y\cdot\ell|}{|x\times y|}\ge|y\cdot\ell|&&(x\in\ell,\ y\notin\ell).\label{eq:sideline}
+\end{align}
+The last two follow from $(x\times y)\times(x\times z)=\det(x,y,z)\,x$ and $n\times(x\times y)=(n\cdot y)x-(n\cdot x)y$.
+
+All measures are finite Borel measures. A set of points is \emph{degenerate} if it is contained in $\ell\cup\{x\}$ for some line $\ell$ and some point $x$, and a measure on $\cP$ is degenerate if it is concentrated on a degenerate set. Dually, a measure on $\cP^*$ is degenerate if it is concentrated on $x^*\cup\{\ell\}$ for some $x$ and $\ell$.
+
+\subsection{Facts from convex geometry}\label{sec:facts}
+The following facts are standard; see \cite{Sch14}, in particular Sections 1.7, 4.2, 7.2, 8.1 and 8.2 there.
+\begin{enumerate}
+\item[(F1)] If $K_i\to K$ in the Hausdorff metric and $K$ has interior points, then $S_{K_i}\to S_K$ weakly.
+\item[(F2)] (Minkowski) Let $d\ge2$. If an even measure $\rho$ on $\bS^{d-1}$ is not concentrated on a great subsphere, then there is exactly one convex body $C=-C\subset\R^d$ with $S_C=\rho$.
+\item[(F3)] (Minkowski's inequality) $V_1(K,L):=\frac1d\int h_L\,dS_K$ satisfies $V_1(K,L)^d\ge|K|^{d-1}|L|$ for all convex bodies $K,L\subset\R^d$, with equality if and only if $K$ and $L$ are homothetic.
+\item[(F4)] (Cauchy) $h_{\Pi K}(u)=\frac12\int|u\cdot v|\,dS_K(v)$.
+\item[(F5)] Let $\rho$ be an even measure on $\bS^2$ and $h_Z(u)=\frac12\int|u\cdot v|\,d\rho(v)$. The face $\{y\in Z:y\cdot u=h_Z(u)\}$ of $Z$ is a translate of the compact convex set with the support function $x\mapsto\frac12\int_{u^\perp}|x\cdot v|\,d\rho(v)$. (The support function of the face is the directional derivative of $h_Z$ at $u$.)
+\end{enumerate}
+
+\emph{Prisms are solutions.} Let $C=-C\subset\R^2$ and $t>0$, and let $R$ be the rotation of $\R^2$ by a right angle. The measure $S_{C\times[-t,t]}$ consists of the mass $|C|$ at each of $\pm e_3$ and of $2t$ times the length measure $S_C$ on the horizontal circle, and $\int|u\cdot v|\,dS_C(v)=4h_C(Ru)$ for $u\in\R^2$, since the left side is the total variation of a coordinate along the boundary of $C$. So (F4) gives
+\[
+\Pi(C\times[-t,t])=(4t\,RC)\times[-|C|,|C|].
+\]
+Applying this twice we get $\Pi^2(C\times[-1,1])=16|C|\,(C\times[-1,1])$. By \eqref{eq:affine}, $\Pi^2(AK)=|\det A|A\,\Pi^2K$ in $\R^3$. Hence $\Pi^2K=8|K|K$ for every prism $K$.
+
+\subsection{The surface area measure of a zonoid}
+For a measure $\mu$ on $\cP$ let $\Phi(\mu)$ be the measure on $\cP^*$ that is the image of the measure $|x\times y|\,d\mu(x)\,d\mu(y)$ on $\{(x,y)\in\cP^2:x\ne y\}$ under the map $(x,y)\mapsto x\vee y$. For a measure on $\cP^*$ the measure $\Phi(\nu)$ on $\cP$ is defined in the same way with $\wedge$.
+
+\begin{lemma}\label{lem:zonoid}
+Let $\mu$ be a measure on $\cP$ that is not concentrated on a line, and let $Z$ be the convex body with $h_Z(u)=\frac12\int|u\cdot v|\,d\mu(v)$. Then the image of $S_Z$ under $\bS^2\to\cP^*$ is $\Phi(\mu)$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu=\sum_ia_i\delta_{w_i}$ be a finite sum with different points $w_i$. Then $Z$ is the sum of the segments $[-\frac12a_iw_i,\frac12a_iw_i]$. The face of $Z$ with outer normal $n$ is a translate of the sum of those segments for which $w_i\perp n$, and its area is the sum of $a_ia_j|w_i\times w_j|$ over all pairs $i<j$ with $w_i,w_j\perp n$. The faces with the normals $n$ and $-n$ together have the area $\sum_{i\ne j}a_ia_j|w_i\times w_j|$ (ordered pairs), and this is the mass of $\Phi(\mu)$ at the line $n^\perp$. In the general case choose measures $\mu_k$ with finite support that converge weakly to $\mu$, and let $Z_k$ be their bodies. The support functions converge pointwise, hence uniformly on $\bS^2$. So $Z_k\to Z$, and $S_{Z_k}\to S_Z$ weakly by (F1). For a continuous function $f$ on $\cP^*$ the function $(x,y)\mapsto|x\times y|f(x\vee y)$, extended by $0$ to $x=y$, is continuous on $\cP\times\cP$. So $\Phi(\mu_k)\to\Phi(\mu)$ weakly.
+\end{proof}
+
+\subsection{The equation}\label{sec:equation}
+From now on, up to the end of Section~\ref{sec:nocharge}, let $K\subset\R^3$ be a convex body with $\Pi^2K=cK$, $c>0$. A projection body is symmetric about the origin. So $K=-K$, and the origin is an interior point of $K$ and of $\Pi K$. Let $M$ be the image of $S_K$ in $\cP$ and $N$ the image of $S_{\Pi K}$ in $\cP^*$. By (F4), Lemma~\ref{lem:zonoid} and $S_{cK}=c^2S_K$,
+\begin{equation}\label{eq:system}
+h_{\Pi K}(u)=\tfrac12\int|u\cdot v|\,dM(v),\quad N=\Phi(M),\qquad c\,h_K(u)=\tfrac12\int|u\cdot n|\,dN(n),\quad c^2M=\Phi(N).
+\end{equation}
+$M$ is not concentrated on a line, since $h_{\Pi K}>0$, and $N$ is not concentrated on a pencil. The body $\Pi K$ satisfies $\Pi^2(\Pi K)=c^2\,\Pi K$, and if $K$ is replaced by $\Pi K$, then $M$ and $N$ are exchanged up to a constant factor. So everything that is proved for $M$ holds for $N$ with points and lines exchanged.
+
+Since $h_K$ and $h_{\Pi K}$ are even, they are functions on $\cP$ and $\cP^*$. We define probability measures $m$ on $\cP$ and $m'$ on $\cP^*$ by
+\[
+dm=\frac{h_K\,dM}{3|K|},\qquad dm'=\frac{h_{\Pi K}\,dN}{3|\Pi K|}.
+\]
+These are the normalised \emph{cone-volume measures} of $K$ and $\Pi K$ (see \cite{BLYZ13}). As $h_K$ and $h_{\Pi K}$ are bounded from above and below by positive constants, $m$ and $M$ have the same null sets and the same atoms, and so have $m'$ and $N$. By \eqref{eq:det} and \eqref{eq:system},
+\begin{equation}\label{eq:D}
+D:=\iiint|\det(x,y,z)|\,dM^3=\iint|z\cdot\ell|\,dN(\ell)\,dM(z)=2\int h_{\Pi K}\,dN=2c\int h_K\,dM ,
+\end{equation}
+that is, $D=6|\Pi K|=6c|K|$, and in the same way $\iiint|\det(\ell,k,j)|\,dN^3=\iint|\ell\cdot x|\,d\Phi(N)(x)\,dN(\ell)=c^2D$. Let
+\begin{itemize}
+\item $\PP$ be the law of a random triple $(X,Y,Z)$ of points with density $|\det(x,y,z)|/D$ with respect to $M^3$, and
+\item $\PP^*$ be the law of a random triple $(A,B,C)$ of lines with density $|\det(\ell,k,j)|/(c^2D)$ with respect to $N^3$.
+\end{itemize}
+Almost surely $X,Y,Z$ are not on one line, and $A,B,C$ do not pass through one point. Both laws are invariant under permutations.
+
+\begin{lemma}\label{lem:laws}
+Under $\PP$, each of $X,Y,Z$ has the law $m$, and each of $X\vee Y$, $Y\vee Z$, $Z\vee X$ has the law $m'$. Under $\PP^*$, each of $A,B,C$ has the law $m'$, and each of $A\wedge B$, $B\wedge C$, $C\wedge A$ has the law $m$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:det} and $N=\Phi(M)$ the pair $(X\vee Y,Z)$ has the law $D^{-1}|z\cdot\ell|\,dN(\ell)\,dM(z)$. By \eqref{eq:system} and \eqref{eq:D} its marginals are $2D^{-1}h_{\Pi K}\,dN=dm'$ and $2cD^{-1}h_K\,dM=dm$. In the same way $(A\wedge B,C)$ has under $\PP^*$ the law $(c^2D)^{-1}|x\cdot\ell|\,d\Phi(N)(x)\,dN(\ell)=D^{-1}|x\cdot\ell|\,dM(x)\,dN(\ell)$, with the marginals $m$ and $m'$. The other statements follow by symmetry.
+\end{proof}
+
+There are constants $0<c_1\le C_1$, which depend on $K$, such that
+\begin{equation}\label{eq:bounds}
+\begin{gathered}
+c_1|\det(x,y,z)|\,dm^3\le d\PP\le C_1|\det(x,y,z)|\,dm^3,\\
+c_1|x\times y|\,dm(x)\,dm(y)\le\text{law of }(X,Y)\text{ under }\PP\le C_1|x\times y|\,dm(x)\,dm(y),
+\end{gathered}
+\end{equation}
+because $(X,Y)$ has the density $D^{-1}|x\times y|\int|z\cdot(x\vee y)|\,dM(z)=2D^{-1}|x\times y|\,h_{\Pi K}(x\vee y)$ with respect to $M^2$. If $x\ne y$ are atoms of $M$, then $x\vee y$ is an atom of $N$, and
+\begin{equation}\label{eq:atoms}
+m'(\{x\vee y\})\ge c_1|x\times y|\,m(\{x\})\,m(\{y\}).
+\end{equation}
+The dual statements, for $\PP^*$, $N$, $m'$ and for two atoms $\ell\ne k$ of $N$, hold as well, with the same constants if $c_1$ is small and $C_1$ is large.
+
+\subsection{Prisms}
+\begin{lemma}\label{lem:prism}
+The following are equivalent: $K$ is a prism; $M$ is degenerate; $N$ is degenerate.
+\end{lemma}
+
+\begin{proof}
+Let $K=A(C\times[-1,1])$. The outer normals of the lateral surface are orthogonal to $Ae_3$, and the two bases have the normals $\pm A^{-t}e_3/|A^{-t}e_3|$. So $M$ is degenerate.
+
+Let $M$ be concentrated on $\ell\cup\{x\}$, and let $u$ be the normal of $\ell$. As $M$ is not concentrated on a line, $x\notin\ell$ and $b:=M(\{x\})>0$. Let $\rho$ be the restriction of $S_K$ to $\bS^2\cap u^\perp$. This even measure is not concentrated on a pair $\pm w$, since otherwise $M$ would be concentrated on $w\vee x$. By (F2) in the plane $u^\perp$ there is a convex body $C_0=-C_0\subset u^\perp$ with $S_{C_0}=\rho$. For $s,t>0$ let
+\[
+K_{s,t}=\{y\in\R^3:\ y|u^\perp\in sC_0,\ |y\cdot x|\le t\}.
+\]
+This is the image of $C_0\times[-1,1]$ under the linear bijection $(y',\sigma)\mapsto sy'+\frac{\sigma t-sy'\cdot x}{u\cdot x}\,u$ from $u^\perp\times\R$ to $\R^3$, so it is a prism. Its lateral surface consists of segments of length $2t/|u\cdot x|$ parallel to $u$, and its two bases have the normals $\pm x$ and the area $s^2|C_0|/|u\cdot x|$. So the surface area measure of $K_{s,t}$ is $\frac{2ts}{|u\cdot x|}\rho$ on $\bS^2\cap u^\perp$, plus the mass $s^2|C_0|/|u\cdot x|$ at each of $\pm x$. Choose $s$ and $t$ such that $s^2|C_0|/|u\cdot x|=\frac b2$ and $2ts=|u\cdot x|$. Then $S_{K_{s,t}}=S_K$, and $K=K_{s,t}$ by (F2). So $K$ is a prism.
+
+If $M$ is concentrated on $\ell\cup\{x\}$ with $x\notin\ell$, then $N=\Phi(M)$ is concentrated on $x^*\cup\{\ell\}$, so $N$ is degenerate. In the same way $M$ is degenerate if $N$ is.
+\end{proof}
+
+\section{Three types of points}\label{sec:types}
+
+Let $M'$ be the restriction of $M$ to the complement of the set of its atoms. A line $\ell$ is called \emph{charged} if $M'(\ell)>0$. Two different lines have only one common point, and it has $M'$-measure $0$. So the sum of $M'(\ell)$ over all charged lines is at most $M'(\cP)$, and there are at most countably many charged lines. The \emph{type} $d(x)\in\{0,1,2\}$ of a point is defined by
+\begin{itemize}
+\item $d(x)=0$ if $x$ is an atom of $M$;
+\item $d(x)=1$ if $x$ is not an atom and lies on a charged line;
+\item $d(x)=2$ otherwise.
+\end{itemize}
+The type $d(\ell)\in\{0,1,2\}$ of a line $\ell$ is defined in the same way from $N$: atoms of $N$ have the type $0$, lines that are not atoms and lie in a \emph{charged pencil}, that is, in a pencil $z^*$ with $N'(z^*)>0$, have the type $1$, and all other lines have the type $2$. We note two facts.
+
+(3.a) \emph{For every line $k$ the set of the points of type $2$ on $k$ is an $M$-null set.} If $k$ is charged, there are no such points, and otherwise $M'(k)=0$.
+
+(3.b) \emph{For $M$-almost every point $x$ of type $1$ there is exactly one charged line through $x$.} We denote it by $\ell(x)$. The exceptional points are common points of two of the countably many charged lines, and they are not atoms.
+
+\begin{lemma}\label{lem:table}
+For $M\times M$-almost every pair $(x,y)$ with $x\ne y$ the type of $x\vee y$ is given by the following table, in which $e(x,y)=d(x\vee y)-\frac12(d(x)+d(y))$.
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l|l|l}
+$d(x),\,d(y)$ & $d(x\vee y)$ & $e(x,y)$\\ \hline
+$0,\,0$ & $0$ & $0$\\
+$0,\,1$ & $0$ if $x\in\ell(y)$, and $1$ if $x\notin\ell(y)$ & $-\frac12$ if $x\in\ell(y)$, and $+\frac12$ if $x\notin\ell(y)$\\
+$0,\,2$ & $1$ & $0$\\
+$1,\,1$ & $0$ if $\ell(x)=\ell(y)$, and $2$ if $\ell(x)\ne\ell(y)$ & $-1$ if $\ell(x)=\ell(y)$, and $+1$ if $\ell(x)\ne\ell(y)$\\
+$1,\,2$ & $2$ & $+\frac12$\\
+$2,\,2$ & $2$ & $0$
+\end{tabular}
+\end{center}
+\end{lemma}
+
+\begin{proof}
+For a Borel set $E$ of pairs $x\ne y$ let $\lambda_E$ be the image of the restriction of $|x\times y|\,dM(x)\,dM(y)$ to $E$ under $\vee$. Then $\lambda_E\le\Phi(M)=N$. If a set of lines is a null set for $\lambda_E$, then $x\vee y$ does not lie in it for almost all $(x,y)\in E$. We use two observations.
+
+($\alpha$) \emph{If $\lambda_E$ has no atoms, then $\lambda_E\le N'$, and $\lambda_E$-almost no line has type $0$}, because $N$ has only countably many atoms.
+
+($\beta$) \emph{If $\lambda_E(z^*)=0$ for every point $z$, then $\lambda_E$-almost every line has type $2$}, because the lines of type $0$ or $1$ lie in the union of countably many pencils.
+
+\emph{Types $0,0$.} $N(\{x\vee y\})\ge|x\times y|M(\{x\})M(\{y\})>0$.
+
+\emph{Types $0,1$ with $x\in\ell(y)=:\ell$.} Then $x\vee y=\ell$ and $N(\{\ell\})\ge M(\{x\})\int_\ell|x\times w|\,dM'(w)>0$.
+
+\emph{Types $1,1$ with $\ell(x)=\ell(y)=:\ell$.} Then $x\vee y=\ell$ and $N(\{\ell\})\ge\iint_{\ell\times\ell}|w\times w'|\,dM'(w)\,dM'(w')>0$, since $M'$ has no atoms.
+
+\emph{Types $0,1$ with $x\notin\ell(y)$, and types $0,2$.} Fix the atom $x$, and let $E$ be the set of all pairs $(x,y)$ with $y$ of the type in question. The measure $\lambda_E$ is concentrated on the pencil $x^*$. Let $k$ be a line through $x$. In the first case the admissible points $y\in k$ belong to the countable set of the points $k\wedge\ell$ with $\ell$ charged and $x\notin\ell$, and they are not atoms; in the second case they form a null set by (3.a). So $\lambda_E(\{k\})=0$, and $\lambda_E$ has no atoms. If $\lambda_E\ne0$, then $N'(x^*)>0$ by ($\alpha$), so $x^*$ is a charged pencil, and $\lambda_E$-almost every line is a line of $x^*$ that is not an atom of $N$. Its type is $1$. As there are at most countably many atoms $x$, this proves the claim.
+
+\emph{Types $1,1$ with $\ell(x)\ne\ell(y)$, types $1,2$ and types $2,2$.} Let $E$ be the set of all pairs $(x,y)$ such that $x$ is not an atom and either $y$ has type $2$, or $x$ and $y$ have type $1$ and $\ell(x)\ne\ell(y)$. Since $x\vee y$ and $e$ are symmetric, these pairs cover all cases. Fix a point $z$. We show $\lambda_E(z^*)=0$. The pairs with $x=z$ form a null set, since $x$ is not an atom. For $x\ne z$ the condition $z\in x\vee y$ means $y\in x\vee z$. For given $x$ the points $y$ of type $2$ on $x\vee z$ form a null set by (3.a). Let $x$ and $y$ have type $1$ and $\ell(x)\ne\ell(y)$. If $x\vee z$ is not charged, then the points $y\in x\vee z$ that are not atoms form a null set. If $x\vee z$ is charged, then $x\vee z=\ell(x)$ for almost every $x$ by (3.b), and $y$ lies on the two different charged lines $\ell(x)$ and $\ell(y)$, which happens only for $y$ in a null set. So $\lambda_E(z^*)=0$, and ($\beta$) shows that $x\vee y$ has type $2$ for almost all $(x,y)\in E$.
+\end{proof}
+
+\begin{lemma}\label{lem:T}
+For $M^3$-almost every triple $(x,y,z)$ of points that are not on one line,
+\[
+\mathcal T(x,y,z):=d(x\vee y)+d(y\vee z)+d(z\vee x)-d(x)-d(y)-d(z)\ge0 .
+\]
+If moreover $d(x)=1$ and $y,z\notin\ell(x)$, then $\mathcal T(x,y,z)\ge1$.
+\end{lemma}
+
+\begin{proof}
+We have $\mathcal T=e(x,y)+e(y,z)+e(z,x)$, and $e$ is given by Lemma~\ref{lem:table}.
+
+\emph{Case 1: two of the points, say $x$ and $y$, have type $1$, and $\ell(x)=\ell(y)=\ell$.} Then $z\notin\ell$. If $z$ has type $1$, then $\ell(z)\ne\ell$. So $e(x,z)\ge\frac12$ and $e(y,z)\ge\frac12$ in all cases, and $\mathcal T\ge-1+\frac12+\frac12=0$.
+
+\emph{Case 2: we are not in Case 1, and one of the points, say $x$, has type $0$, another one, say $y$, has type $1$, and $x\in\ell(y)$.} Then $z\notin\ell(y)=x\vee y$. If $z$ has type $0$ or $2$, then $e(y,z)=\frac12$ and $e(x,z)=0$, so $\mathcal T=0$. If $z$ has type $1$, then $\ell(z)\ne\ell(y)$, so $e(y,z)=1$ and $e(x,z)\ge-\frac12$, and $\mathcal T\ge0$.
+
+\emph{Case 3: otherwise.} Then none of the three terms is negative.
+
+Now let $d(x)=1$ and $y,z\notin\ell(x)$. Then $e(x,y)=1$ if $y$ has type $1$, and $e(x,y)=\frac12$ otherwise; the same holds for $z$. If neither $y$ nor $z$ has type $1$, then $e(y,z)=0$ and $\mathcal T=1$. If exactly one of them has type $1$, then $e(y,z)\ge-\frac12$ and $\mathcal T\ge1+\frac12-\frac12=1$. If both have type $1$, then $e(y,z)\ge-1$ and $\mathcal T\ge1+1-1=1$.
+\end{proof}
+
+\begin{proposition}\label{prop:types}
+If $K$ is not a prism, then either $M$ and $N$ are both purely atomic, or $S_K$ and $S_{\Pi K}$ vanish on every great circle.
+\end{proposition}
+
+\begin{proof}
+By Lemma~\ref{lem:T} and Lemma~\ref{lem:laws},
+\[
+0\le\EE\,\mathcal T(X,Y,Z)=3\Bigl(\int d\,dm'-\int d\,dm\Bigr).
+\]
+Since $c^2M=\Phi(N)$, and $c^2M$ and $M$ define the same types, Lemmas \ref{lem:table} and \ref{lem:T} hold for lines in place of points. So for the triple $(A,B,C)$ we get $0\le3(\int d\,dm-\int d\,dm')$. Hence both expectations are $0$, and $\mathcal T(X,Y,Z)=0$ almost surely; the same holds for the dual expression in $A,B,C$.
+
+\emph{There are no charged lines and no charged pencils.} Suppose that $\ell$ is a charged line. By the second part of Lemma~\ref{lem:T},
+\[
+\PP\bigl(X\in\ell,\ d(X)=1,\ Y\notin\ell,\ Z\notin\ell\bigr)=0 .
+\]
+So for $M\times M$-almost every pair $(y,z)$ of points outside $\ell$ we have $\det(x,y,z)=0$ for $M'$-almost every $x\in\ell$. The measure $M'$ restricted to $\ell$ is not $0$ and has no atoms. So $\det(x,y,z)=0$ holds for two different points $x$ of $\ell$. If $y\ne z$, both of them lie on $y\vee z$, and $y\vee z=\ell$, which is impossible. So $y=z$ for almost every pair $(y,z)$ of points outside $\ell$, that is, the restriction of $M$ to the complement of $\ell$ is concentrated on one point. Then $M$ is degenerate, and $K$ is a prism by Lemma~\ref{lem:prism}, a contradiction. By duality there are no charged pencils.
+
+\emph{Conclusion.} So all points and all lines have type $0$ or $2$. If $M$ gave positive mass to the set of points of type $0$ and to the set of points of type $2$, then by \eqref{eq:bounds} the event $\{d(X)=0,\ d(Y)=2\}$ would have positive probability, and by Lemma~\ref{lem:table} the line $X\vee Y$ would have type $1$ on this event; a contradiction. If $M$ is concentrated on points of type $0$, then it is purely atomic, and so is $N=\Phi(M)$. If $M$ is concentrated on points of type $2$, then $N$ is concentrated on lines of type $2$ by Lemma~\ref{lem:table}. By (3.a), $M$ vanishes on every line, and dually $N$ vanishes on every pencil. This means that $S_K$ and $S_{\Pi K}$ vanish on every great circle.
+\end{proof}
+
+\section{Closed configurations}
+
+\begin{lemma}\label{lem:dense}
+Let $P\subset\cP$ and $\cL\subset\cP^*$ be such that $x\vee y\in\cL$ for all $x\ne y$ in $P$ and $\ell\wedge k\in P$ for all $\ell\ne k$ in $\cL$. If $P$ is not degenerate, then $P$ is dense in $\cP$ and $\cL$ is dense in $\cP^*$.
+\end{lemma}
+
+\begin{proof}
+\emph{Step 1: $P$ contains four points, no three of them on a line.} The following pairs of pairs have this property: ($*$) two different points on a line $k$ and two different points on a line $k'\ne k$, none of the four being the point $k\wedge k'$. As $P$ is not contained in a line, it contains three points $a,b,c$ that are not on one line. If some point of $P$ lies on none of the lines $a\vee b$, $b\vee c$, $c\vee a$, we are done. Otherwise $P$ is contained in the union of these lines. As $P\not\subset(a\vee b)\cup\{c\}$, there is $p\in P$ with $p\notin a\vee b$ and $p\ne c$. We may assume $p\in a\vee c$, since otherwise $p\in b\vee c$ and we exchange $a$ and $b$. Then $p\ne a,c$. As $P\not\subset(a\vee c)\cup\{b\}$, there is $q\in P$ with $q\notin a\vee c$ and $q\ne b$. If $q\in a\vee b$, then $q\ne a,b$, and ($*$) applies to $b,q\in a\vee b$ and $c,p\in a\vee c$. If $q\in b\vee c$, then $q\ne b,c$, and ($*$) applies to $b,q\in b\vee c$ and $a,p\in a\vee c$.
+
+\emph{Step 2: density.} The hypotheses and the claim are invariant under the action of $\GL(3)$ on points and lines, and $\GL(3)$ acts transitively on the quadruples of points as in Step 1. So we may assume that $P$ contains the points $(0,0)$, $(1,0)$, $(0,1)$, $(1,1)$ of the affine chart $(\sigma,\tau)\mapsto\pm(\sigma,\tau,1)/|(\sigma,\tau,1)|$. Suppose that $P$ contains the vertices of a square $Q=[\sigma,\sigma+h]\times[\tau,\tau+h]$. The lines through the sides of $Q$ belong to $\cL$. So the points at infinity $p_1=(1,0,0)$ and $p_2=(0,1,0)$ of the two directions belong to $P$, and the line at infinity $p_1\vee p_2$ belongs to $\cL$. The diagonals of $Q$ belong to $\cL$, so $P$ contains the centre of $Q$ and the points at infinity $p_+=(1,1,0)$ and $p_-=(1,-1,0)$ of the diagonals, up to normalisation.
+
+(a) The lines through the centre of $Q$ and through $p_1$ or $p_2$ belong to $\cL$ and meet the lines through the sides of $Q$ in the midpoints of the sides. So $P$ contains the vertices of the four squares of side $h/2$ into which $Q$ is divided.
+
+(b) The line through $(\sigma+h,\tau)$ and $p_+$ belongs to $\cL$ and meets the line through the upper side of $Q$ in $(\sigma+2h,\tau+h)$; the line through this point and $p_2$ meets the line through the lower side in $(\sigma+2h,\tau)$. So $P$ contains the vertices of $Q+(h,0)$, and in the same way those of $Q-(h,0)$ and $Q\pm(0,h)$.
+
+By (b) and (a), $P$ contains all points of the chart with dyadic coordinates. So $P$ is dense. The set $\cL$ contains all lines through two different points of $P$, so it is dense, too.
+\end{proof}
+
+\section{The entropy inequality}\label{sec:entropy}
+
+In this section we prove Theorem~\ref{thm:entropy}. We identify the index $j$ with the point $\pm w_j$ and write $P\subset\cP$ for the set of these points. So $X,Y,Z$ are random points of $P$ which almost surely are not on one line, and $XY=X\vee Y$. As the $w_j$ do not lie in one plane, $\PP(X=x)>0$ for every $x\in P$. The law of $(X,Y,Z)$ is invariant under permutations. We use the following standard facts on discrete random variables with finite entropies \cite[Chapter~2]{CT06}: $\Ent(\xi,\eta)=\Ent(\xi)+\Ent(\eta\,|\,\xi)$; and the conditional mutual information $I(\xi;\eta\,|\,\zeta)=\Ent(\xi\,|\,\zeta)-\Ent(\xi\,|\,\zeta,\eta)$ is non-negative, and it is $0$ if and only if $\xi$ and $\eta$ are independent for given $\zeta$.
+
+If $y\ne z$ and $\ell=y\vee z$, then by \eqref{eq:det}
+\[
+b_xb_yb_z|\det(x,y,z)|=\bigl(b_x|x\cdot\ell|\bigr)\bigl(b_yb_z|y\times z|\bigr).
+\]
+Therefore
+\begin{equation}\label{eq:condind}
+\text{for given }YZ\text{, the point }X\text{ and the pair }(Y,Z)\text{ are independent.}
+\end{equation}
+
+\subsection{The inequality}
+Let $\Ent(X)<\infty$. Then $\Ent(X,Y,Z)\le3\Ent(X)<\infty$, and all entropies below are finite, because all variables are functions of $(X,Y,Z)$. We have
+\begin{equation}\label{eq:chain}
+\Ent(X\,|\,XY)=\Ent(Y\,|\,YZ)=\Ent(Y\,|\,YZ,X)=\Ent(XY\,|\,YZ,X).
+\end{equation}
+The first equality holds because $(X,XY)$ and $(Y,YZ)$ have the same law, the second one by \eqref{eq:condind}. For the third one let $X=x$ and $YZ=\ell$ be given. Then $x\notin\ell$, and the map $y\mapsto x\vee y$ is injective on $\ell$; so $Y$ and $XY$ determine each other. From \eqref{eq:chain} we obtain
+\begin{equation}\label{eq:mutual}
+\Ent(XY)-\Ent(X)=\Ent(XY\,|\,X)-\Ent(X\,|\,XY)=\Ent(XY\,|\,X)-\Ent(XY\,|\,X,YZ)=I(XY;YZ\,|\,X)\ge0 .
+\end{equation}
+
+\subsection{Equality}
+\emph{Sufficiency.} Let all points of $P$ except one point $x_0$ lie on a line $\ell$. Then exactly one of $X,Y,Z$ is $x_0$. If $X=x_0$, then $YZ=\ell$ is constant. If $X=x\in\ell$, then $\{Y,Z\}=\{x_0,z\}$ with some $z\in\ell$; $YZ=x_0\vee z$, and $XY$ is $x\vee x_0$ or $\ell$ according to whether $Y=x_0$ or $Z=x_0$. For given $X=x$ and $z$ both cases have the probability $\frac12$, by symmetry. So $XY$ and $YZ$ are independent for given $X$, and equality holds in \eqref{eq:mutual}.
+
+\emph{Necessity.} Let $I(XY;YZ\,|\,X)=0$; that is, $XY$ and $YZ$ are independent for given $X$. Let $\cL$ be the set of all lines $y\vee z$ with $y\ne z$ in $P$, and put
+\begin{align*}
+f(\ell,y)&=\PP(Y=y\mid YZ=\ell)>0&&(\ell\in\cL,\ y\in P\cap\ell),\\
+g(x,k)&=\PP(XY=k\mid X=x)>0&&(k\in\cL,\ x\in P\cap k).
+\end{align*}
+Let $\ell\in\cL$ and $x\in P\setminus\ell$. Then $\PP(X=x,YZ=\ell)>0$. For every line $k\in\cL$ through $x$ the independence and \eqref{eq:condind} give
+\[
+g(x,k)=\PP(XY=k\mid X=x,YZ=\ell)=\PP(Y=k\wedge\ell\mid X=x,YZ=\ell)=\PP(Y=k\wedge\ell\mid YZ=\ell).
+\]
+Since $g(x,k)>0$, the point $k\wedge\ell$ belongs to $P$. Moreover
+\begin{equation}\label{eq:fg}
+f(\ell,y)=g(x,x\vee y)\qquad\text{for }\ell\in\cL,\ y\in P\cap\ell,\ x\in P\setminus\ell .
+\end{equation}
+If $\ell\ne k$ are in $\cL$, then $k$ contains two points of $P$, and at least one of them is not on $\ell$. So $k\wedge\ell\in P$, and $P$ and $\cL$ satisfy the hypotheses of Lemma~\ref{lem:dense}.
+
+Suppose that $P$ is not degenerate. Then $P$ is dense in $\cP$. Every line $\ell\in\cL$ contains infinitely many points of $P$: take $a\in P\setminus\ell$; the dense set $P$ is not contained in finitely many lines through $a$, and different lines $a\vee w\in\cL$, $w\in P$, meet $\ell$ in different points of $P$. Let $\ell\in\cL$ and $y\in P\cap\ell$, and choose a line $k\ne\ell$ in $\cL$ through $y$. Applying \eqref{eq:fg} to $\ell$ and to $k$ with a point $x\in P\setminus(\ell\cup k)$ we get $f(\ell,y)=f(k,y)$. Applying \eqref{eq:fg} to $k$ with a point $x\in P\cap\ell$, $x\ne y$, we get $f(k,y)=g(x,\ell)$. Hence
+\[
+f(\ell,y)=g(x,\ell)\qquad\text{for all }x\ne y\text{ in }P\cap\ell .
+\]
+For two points $y,y'\in P\cap\ell$ choose $x\in P\cap\ell$ different from both; then $f(\ell,y)=g(x,\ell)=f(\ell,y')$. So the infinitely many numbers $f(\ell,y)$, $y\in P\cap\ell$, are positive and equal, and their sum is $1$, a contradiction. Therefore $P$ is degenerate, which means that all $w_j$ except one lie in one plane. This completes the proof of Theorem~\ref{thm:entropy}.\qed
+
+\begin{remark}\label{rem:cone}
+Let $\mu=\sum_jb_j\delta_{\pm w_j}$ and let $Z_\mu$ be the zonoid with $h_{Z_\mu}(u)=\frac12\int|u\cdot v|\,d\mu(v)$. The proof of Lemma~\ref{lem:laws} shows that for all $b_j$ and $w_j$ as in Theorem~\ref{thm:entropy} the law of the side $XY$ is the normalised cone-volume measure of $Z_\mu$, and that $\PP(X=j)$ is proportional to $b_j\,|Z_\mu|w_j^\perp|$. So Theorem~\ref{thm:entropy} compares the volume distribution of the cones over the pairs of opposite faces of $Z_\mu$ with a distribution on its segment summands, and equality holds exactly for prisms.
+\end{remark}
+
+\begin{remark}\label{rem:weights}
+The weights cannot be avoided in Section~\ref{sec:atomic}. The set $P$ of all points with rational coordinates and the set $\cL$ of all lines with rational normals, up to normalisation, satisfy the hypotheses of Lemma~\ref{lem:dense}. So the incidence relations between the faces of $K$ and those of $\Pi K$ alone do not exclude infinitely many faces.
+\end{remark}
+
+\section{Purely atomic solutions}\label{sec:atomic}
+
+We return to the solution $K$ of Section~\ref{sec:equation}.
+
+\begin{proposition}\label{prop:atomic}
+If $M$ and $N$ are purely atomic, then $K$ is a prism.
+\end{proposition}
+
+In the proof we assume that $M$ and $N$ are purely atomic and that $K$ is not a prism, and derive a contradiction. Let $P$ and $\cL$ be the sets of atoms of $M$ and $N$. By \eqref{eq:atoms} and its dual they satisfy the hypotheses of Lemma~\ref{lem:dense}, and $P$ is not degenerate by Lemma~\ref{lem:prism}. So $P$ is dense in $\cP$ and $\cL$ is dense in $\cP^*$. For $x\in P$ and $\ell\in\cL$ let
+\[
+\alpha(x)=\log\frac1{m(\{x\})}\ge0,\qquad\gamma(\ell)=\log\frac1{m'(\{\ell\})}\ge0 .
+\]
+
+\begin{lemma}\label{lem:finite}
+$\sum_{x\in P}m(\{x\})\,\alpha(x)<\infty$ and $\sum_{\ell\in\cL}m'(\{\ell\})\,\gamma(\ell)<\infty$.
+\end{lemma}
+
+\begin{proof}
+For $n\ge1$ let $t_n(s)=\min(s,n)$ and
+\[
+A(n)=\sum_{x\in P}m(\{x\})\,t_n(\alpha(x)),\qquad B(n)=\sum_{\ell\in\cL}m'(\{\ell\})\,t_n(\gamma(\ell)).
+\]
+Both are at most $n$. We show that they are bounded. The letter $C$ denotes constants that do not depend on $n$; its value may change. Note that $t_n$ is non-decreasing, $t_n(s)\le s$ and $t_n(s+s')\le t_n(s)+t_n(s')$ for $s,s'\ge0$. By \eqref{eq:atoms} and its dual,
+\begin{equation}\label{eq:ag}
+\gamma(x\vee y)\le\alpha(x)+\alpha(y)+\log\frac1{|x\times y|}+C,\qquad\alpha(\ell\wedge k)\le\gamma(\ell)+\gamma(k)+\log\frac1{|\ell\times k|}+C
+\end{equation}
+for $x\ne y$ in $P$ and $\ell\ne k$ in $\cL$. Since $s\log\frac1s\le1$ for $0<s\le1$, \eqref{eq:bounds} shows that $\log\frac1{|X\times Y|}$ and $\log\frac1{|\det(X,Y,Z)|}$ have finite expectations under $\PP$, and dually for $\PP^*$.
+
+\emph{Step 1.} By Lemma~\ref{lem:laws} and \eqref{eq:ag}, $B(n)=\EE\,t_n(\gamma(X\vee Y))\le2A(n)+C$. Dually, $A(n)\le2B(n)+C$.
+
+\emph{Step 2: the main part of $A(n)$ comes from the points on finitely many lines.} Let $\cF\subset\cL$ be a finite set with $m'(\cL\setminus\cF)\le1/(16C_1)$, and let $P_\cF$ be the set of all points of $P$ that lie on a line of $\cF$. If $A\wedge B\notin P_\cF$, then $A,B\notin\cF$. So by Lemma~\ref{lem:laws}, \eqref{eq:ag}, the dual of \eqref{eq:bounds} and Step~1,
+\begin{align*}
+\sum_{x\in P\setminus P_\cF}m(\{x\})\,t_n(\alpha(x))&=\EE^*\bigl[t_n(\alpha(A\wedge B));\,A\wedge B\notin P_\cF\bigr]\\
+&\le\EE^*\bigl[t_n(\gamma(A))+t_n(\gamma(B));\,A,B\notin\cF\bigr]+C\\
+&\le2C_1\,m'(\cL\setminus\cF)\,B(n)+C\le\tfrac18B(n)+C\le\tfrac14A(n)+C .
+\end{align*}
+Hence
+\begin{equation}\label{eq:mainpart}
+\sum_{x\in P_\cF}m(\{x\})\,t_n(\alpha(x))\ge\tfrac34A(n)-C .
+\end{equation}
+The set $\cF$ is fixed from now on.
+
+\emph{Step 3: a number $\delta$.} Let $\ell\in\cF$. The function $F_\ell(x)=\iint_{y,z\notin\ell}|\det(x,y,z)|\,dm(y)\,dm(z)$ is continuous on the compact set $\ell$. If $F_\ell(x)=0$, then all points of $P\setminus\ell$ lie on one line through $x$, and $P$ is contained in two lines, which is impossible for a dense set. So $F_\ell>0$ on $\ell$, and by \eqref{eq:bounds} there is $\delta\in(0,1]$ such that
+\[
+\PP(Y\notin\ell,\ Z\notin\ell\mid X=x)\ge2\delta\qquad\text{for all }\ell\in\cF\text{ and }x\in P\cap\ell .
+\]
+
+\emph{Step 4: $B(n)\ge(1+\frac\delta2)A(n)-C$.} Let $G\subset P$ be a finite set with $m(P\setminus G)\le\delta/(16C_1)$. By \eqref{eq:bounds}, $\PP(Y=y\,|\,X=x)\le C_1m(\{y\})$, so
+\begin{equation}\label{eq:G}
+\PP(Y\notin G\text{ or }Z\notin G\mid X=x)\le\tfrac\delta8\qquad\text{for all }x\in P .
+\end{equation}
+Let $U$ be the event $\{X\notin G,\ Y\in G,\ Z\in G\}$ and $W=t_n(\gamma(X\vee Y))+t_n(\gamma(X\vee Z))$. The event $U$ and the two events that we obtain from it by exchanging $X$ with $Y$, or $X$ with $Z$, are disjoint. So Lemma~\ref{lem:laws} and the symmetry of $\PP$ give
+\[
+3B(n)=\EE\bigl[t_n(\gamma(X\vee Y))+t_n(\gamma(X\vee Z))+t_n(\gamma(Y\vee Z))\bigr]\ge3\,\EE[1_UW].
+\]
+As $X=(X\vee Y)\wedge(X\vee Z)$, \eqref{eq:ag} and \eqref{eq:sides} give
+\begin{equation}\label{eq:W1}
+W\ge t_n(\alpha(X))-\log\frac1{|\det(X,Y,Z)|}-C .
+\end{equation}
+For every $x\in P_\cF$ choose a line $k(x)\in\cF$ through $x$, and let $U'\subset U$ be the event that $X\in P_\cF$ and $Y,Z\notin k(X)$. On $U'$ we have $X=k(X)\wedge(X\vee Y)$, and by \eqref{eq:ag} and \eqref{eq:sideline}
+\[
+\alpha(X)\le\gamma(k(X))+\gamma(X\vee Y)+\log\frac1{|Y\cdot k(X)|}+C\le\gamma(X\vee Y)+C,
+\]
+because $k(X)\in\cF$ and $Y\in G\setminus k(X)$, and there are only finitely many such pairs of a line and a point. The same holds with $Z$ in place of $Y$. So
+\begin{equation}\label{eq:W2}
+W\ge2t_n(\alpha(X))-C\qquad\text{on }U'.
+\end{equation}
+We use \eqref{eq:W2} on $U'$ and \eqref{eq:W1} on $U\setminus U'$ and obtain
+\[
+B(n)\ge\EE[1_UW]\ge\EE\bigl[1_U\,t_n(\alpha(X))\bigr]+\EE\bigl[1_{U'}\,t_n(\alpha(X))\bigr]-C .
+\]
+By \eqref{eq:G} the first expectation is at least $(1-\frac\delta8)\sum_{x\in P\setminus G}m(\{x\})t_n(\alpha(x))\ge(1-\frac\delta8)A(n)-C$, since $G$ is finite. For $x\in P_\cF\setminus G$ the conditional probability of $U'$ for given $X=x$ is at least $2\delta-\frac\delta8\ge\delta$, by Step~3 and \eqref{eq:G}. So by \eqref{eq:mainpart} the second expectation is at least $\delta(\frac34A(n)-C)-C$. The sum of the two is at least $(1+\frac\delta2)A(n)-C$.
+
+\emph{Step 5: conclusion.} The part of Step~4 that does not use $U'$ holds with points and lines exchanged: with a finite set $G^*\subset\cL$ such that $m'(\cL\setminus G^*)\le\delta/(16C_1)$ it gives $A(n)\ge(1-\frac\delta8)B(n)-C$. Therefore
+\[
+B(n)\ge(1+\tfrac\delta2)(1-\tfrac\delta8)B(n)-C\ge(1+\tfrac\delta4)B(n)-C ,
+\]
+because $\delta\le1$. So $B(n)\le C$ for all $n$, and $A(n)\le C$ by Step~1. Let $n\to\infty$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:atomic}]
+We apply Theorem~\ref{thm:entropy} to unit vectors that represent the points of $P$, with the weights $M(\{x\})$. They are pairwise non-parallel and not all in one plane, and the sum of the weights is finite. The random triple of Theorem~\ref{thm:entropy} is the triple $(X,Y,Z)$ of Section~\ref{sec:equation}. By Lemma~\ref{lem:laws} the point $X$ has the law $m$ and the side $X\vee Y$ the law $m'$, and by Lemma~\ref{lem:finite} the entropy $\Ent(m)$ is finite. So $\Ent(m')\ge\Ent(m)$. Next we apply Theorem~\ref{thm:entropy} to unit normals of the lines of $\cL$, with the weights $N(\{\ell\})$. Now the random triple is $(A,B,C)$, whose first component has the law $m'$, and the plane spanned by the normals of $A$ and $B$ is the plane orthogonal to the point $A\wedge B$, which has the law $m$. So $\Ent(m)\ge\Ent(m')$. Hence equality holds in the first application, and all points of $P$ except one lie on one line. So $M$ is degenerate. This contradicts Lemma~\ref{lem:prism}.
+\end{proof}
+
+\section{Solutions that charge no great circle; proof of Theorem~\ref{thm:main}}\label{sec:nocharge}
+
+\begin{lemma}\label{lem:nocharge}
+If $S_K$ and $S_{\Pi K}$ vanish on every great circle, then their supports are $\bS^2$, and $K$ and $\Pi K$ are strictly convex and smooth.
+\end{lemma}
+
+\begin{proof}
+\emph{Strict convexity.} By \eqref{eq:system} and (F5), the face of $K$ with the outer normal $u$ is a translate of the compact convex set with the support function $x\mapsto\frac1{2c}\int_{u^\perp}|x\cdot v|\,dS_{\Pi K}(v)=0$. So it is a point. Every segment in the boundary of $K$ lies in a face, because a support plane of $K$ at its midpoint contains it. So $K$ is strictly convex. The same argument, with $S_K$ in place of $S_{\Pi K}$, applies to $\Pi K$.
+
+\emph{Supports.} Let $\Sigma=\supp M\subset\cP$ and $\Sigma^*=\supp N\subset\cP^*$. Let $x\ne y$ be in $\Sigma$, and let $\Omega$ be a neighbourhood of $x\vee y$. There are disjoint neighbourhoods $\Omega_1$ of $x$ and $\Omega_2$ of $y$ such that $v\vee w\in\Omega$ for $v\in\Omega_1$ and $w\in\Omega_2$. So $N(\Omega)\ge\iint_{\Omega_1\times\Omega_2}|v\times w|\,dM(v)\,dM(w)>0$. Hence $x\vee y\in\Sigma^*$. In the same way $\ell\wedge k\in\Sigma$ for $\ell\ne k$ in $\Sigma^*$. The set $\Sigma$ is not degenerate, since $M$ vanishes on every line and has no atoms. By Lemma~\ref{lem:dense}, $\Sigma$ and $\Sigma^*$ are dense, and since they are closed, $\Sigma=\cP$ and $\Sigma^*=\cP^*$. The measures $S_K$ and $S_{\Pi K}$ are even, so their supports are $\bS^2$.
+
+\emph{Smoothness.} Suppose that $K$ has two different outer unit normals $u$ and $u'$ at a boundary point $y$. Then $y\cdot u=h_K(u)>0$ and $y\cdot u'=h_K(u')>0$, so $u'\ne-u$. We have $h_K(u)+h_K(u')=y\cdot(u+u')\le h_K(u+u')\le h_K(u)+h_K(u')$, where $h_K$ is extended to $\R^3$ as a homogeneous function. So equality holds, and by \eqref{eq:system}
+\[
+\int\bigl(|n\cdot u|+|n\cdot u'|-|n\cdot(u+u')|\bigr)\,dN(n)=0 .
+\]
+The integrand is continuous and non-negative, and it is positive on the open set of all $n$ with $(n\cdot u)(n\cdot u')<0$, which is not empty. This contradicts $\supp N=\cP^*$. The same argument, with $M$ in place of $N$, shows that $\Pi K$ is smooth.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+A prism is not strictly convex. So (a) and (b) exclude each other. Let $\Pi^2K=cK$, and suppose that $K$ is not a prism. By Propositions \ref{prop:types} and \ref{prop:atomic}, $S_K$ and $S_{\Pi K}$ vanish on every great circle. By Lemma~\ref{lem:nocharge}, (b) holds.
+\end{proof}
+
+\section{\texorpdfstring{The equation $\Pi K=TK$}{The equation Pi K = TK}}
+
+The following lemma is known in substance; it is the case of equality in the inequality of Petty and Schneider mentioned in the introduction.
+
+\begin{lemma}\label{lem:FP}
+Let $d\ge2$, and let $K\subset\R^d$ be a convex body with $\Pi K=TK$ for some $T\in\GL(d)$. Then $K=-K$, $\Pi^2K=|\det T|K$ and $T^{-t}TK=K$.
+\end{lemma}
+
+\begin{proof}
+$K=T^{-1}\Pi K$ is symmetric about the origin. For convex bodies $K,L\subset\R^d$, (F4) and Fubini's theorem give $V_1(K,\Pi L)=\frac1{2d}\iint|u\cdot v|\,dS_L(v)\,dS_K(u)=V_1(L,\Pi K)$. For $L=\Pi K$ this is $V_1(K,\Pi^2K)=V_1(\Pi K,\Pi K)=|\Pi K|$, and (F3) gives
+\[
+|\Pi K|^d\ge|K|^{d-1}\,|\Pi^2K| ,
+\]
+with equality only if $\Pi^2K$ is homothetic to $K$. By \eqref{eq:affine}, $\Pi^2K=\Pi(TK)=|\det T|\,T^{-t}\,\Pi K=|\det T|\,T^{-t}TK$. So $|\Pi K|=|\det T||K|$ and $|\Pi^2K|=|\det T|^d|K|$, and equality holds. Hence $\Pi^2K=aK+y$ with $a>0$ or $a<0$ and $y\in\R^d$. As both bodies are symmetric about the origin, $y=0$ and we may take $a>0$; comparing the volumes we get $a=|\det T|$. So $|\det T|\,T^{-t}TK=|\det T|K$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:FP}]
+This follows from Lemma~\ref{lem:FP} and Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:normal}]
+Let $\Pi K=TK$ and $W=T^{-t}T$. By Lemma~\ref{lem:FP}, $WK=K$. For $S\in\GL(d)$ let $K_1=SK$. By \eqref{eq:affine}, $\Pi K_1=|\det S|S^{-t}TK=T_1K_1$ with $T_1=|\det S|S^{-t}TS^{-1}$, and
+\[
+T_1^{-t}T_1=\bigl(ST^{-t}S^t\bigr)\bigl(S^{-t}TS^{-1}\bigr)=SWS^{-1}.
+\]
+The group $\{g\in\GL(d):gK=K\}$ is compact, so it is conjugate to a subgroup of $\OO(d)$. If $S$ is chosen accordingly, $SWS^{-1}$ is orthogonal. So we may assume that $W$ is orthogonal.
+
+From $T=T^tW$ we get $T^t=W^tT=W^{-1}T$ by transposition, and hence $T=W^{-1}TW$. So $T$ commutes with $W$, and therefore also with $T^t=W^{-1}T$; that is, $T$ is normal. Let $T=QV$ be the polar decomposition, $Q=(TT^t)^{1/2}$ positive definite and $V$ orthogonal. Since $T$ is normal, $Q$ and $V$ commute. Hence $W=T^{-t}T=Q^{-1}V\,QV=V^2$, and $V^2K=K$.
+
+Let $S=Q^{1/2}$ and $K'=SK$. Then $\Pi K'=|\det S|\,S^{-1}QVS^{-1}K'=|\det S|\,VK'$, because $S$ commutes with $Q$ and $V$, and $V^2K'=SV^2K=K'$. So the claim holds with $\lambda=|\det S|$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rot}]
+Take $K'$, $\lambda$ and $V$ from Proposition~\ref{prop:normal}. $K'$ is neither an ellipsoid nor a prism, and it satisfies \eqref{eq:FP}. By Corollary~\ref{cor:FP} it is strictly convex and smooth. Since $K'=-K'$, we may replace $V$ by $-V$; so we may assume $\det V=1$, and $V=R_\ph$ is a rotation about an axis. Let $\Gamma$ be the group of all $g\in\OO(3)$ with $gK'=K'$. It is closed and contains $V^2=R_{2\ph}$, and $V$ may be replaced by $Vg$ with $g\in\Gamma$.
+
+If $\ph/\pi$ is irrational, then the powers of $R_{2\ph}$ are dense in the group of all rotations about the axis. So $K'$ is a body of revolution. By Lemma~\ref{lem:FP} it satisfies \eqref{eq:P2}, and by \cite[Theorem~3]{Iv2} it is an ellipsoid or a circular cylinder. This was excluded.
+
+Let $\ph=\pi k/n$ with coprime integers $k$ and $n\ge1$. The powers of $R_{2\ph}$ are the rotations $R_{2\pi j/n}$, $j\in\mathbb Z$. So $R_{2\pi/n}K'=K'$, and $V$ may be replaced by $R_{\pi(k+2j)/n}$ for every integer $j$. If $k$ is even, take $j=-k/2$ and get (i). If $k$ is odd, take $j=(1-k)/2$ and get (ii).
+\end{proof}
+
+For the prisms $K'=C\times[-t,t]$ the formula of Section~\ref{sec:facts} shows $\Pi K'=(4tRC)\times[-|C|,|C|]$; if $t$ is chosen such that $4t^2=|C|$, then $\Pi K'=4t\,R_{\pi/2}K'$ with the rotation about the axis $\R e_3$, and $R_\pi K'=K'$. So they satisfy (ii) with $n=2$, although they are excluded in the corollary.
+
+\subsection*{Acknowledgments}
+The proofs in this paper were generated using Grok Bot using Grok Build.
+
+\begin{thebibliography}{BLYZ13}
+
+\bibitem[AIM]{AIM} American Institute of Mathematics, \emph{Fourier analytic methods in convex geometry}, problem list, \url{http://aimpl.org/fourierconvex/1/}.
+
+\bibitem[BLYZ13]{BLYZ13} K.~J.~B\"or\"oczky, E.~Lutwak, D.~Yang and G.~Zhang, \emph{The logarithmic Minkowski problem}, J. Amer. Math. Soc. \textbf{26} (2013), no.~3, 831--852.
+
+\bibitem[CT06]{CT06} T.~M.~Cover and J.~A.~Thomas, \emph{Elements of Information Theory}, 2nd ed., Wiley-Interscience, Hoboken, NJ, 2006.
+
+\bibitem[dBE48]{dBE48} N.~G.~de Bruijn and P.~Erd\H{o}s, \emph{On a combinatorial problem}, Indag. Math. \textbf{10} (1948), 421--423.
+
+\bibitem[FNRZ11]{FNRZ11} A.~Fish, F.~Nazarov, D.~Ryabogin and A.~Zvavitch, \emph{The unit ball is an attractor of the intersection body operator}, Adv. Math. \textbf{226} (2011), no.~3, 2629--2642; arXiv:1003.4056.
+
+\bibitem[Iv1]{Iv1} Curated by Paata Ivanisvili, \emph{Fixed points of the projection body operator in $\R^3$: finitely many atoms, bodies of revolution and a scalar equation}, preprint, 2026.
+
+\bibitem[Iv2]{Iv2} Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of revolution}, preprint, 2026.
+
+\bibitem[Iva18]{Iva18} M.~N.~Ivaki, \emph{A local uniqueness theorem for minimizers of Petty's conjectured projection inequality}, Mathematika \textbf{64} (2018), no.~1, 1--19.
+
+\bibitem[MSY25]{MSY25} E.~Milman, S.~Shabelman and A.~Yehudayoff, \emph{Fixed and periodic points of the intersection body operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558; arXiv:2408.08171.
+
+\bibitem[OMS21]{OMS21} O.~Ortega-Moreno and F.~E.~Schuster, \emph{Fixed points of Minkowski valuations}, Adv. Math. \textbf{392} (2021), Paper No.~108017; arXiv:2104.11552.
+
+\bibitem[Sar15]{Sar15} C.~Saroglou, \emph{On the shape of a convex body with respect to its second projection body}, Adv. in Appl. Math. \textbf{67} (2015), 55--74; arXiv:1409.4347.
+
+\bibitem[Sch87]{Sch87} R.~Schneider, \emph{Geometric inequalities for Poisson processes of convex bodies and cylinders}, Results Math. \textbf{11} (1987), no.~1--2, 165--185.
+
+\bibitem[Sch14]{Sch14} R.~Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, 2nd expanded ed., Encyclopedia Math. Appl. \textbf{151}, Cambridge Univ. Press, Cambridge, 2014.
+
+\bibitem[SZ17]{SZ17} C.~Saroglou and A.~Zvavitch, \emph{Iterations of the projection body operator and a remark on Petty's conjectured projection inequality}, J. Funct. Anal. \textbf{272} (2017), no.~2, 613--630; arXiv:1511.03381.
+
+\bibitem[Wei71]{Wei71} W.~Weil, \emph{\"Uber die Projektionenk\"orper konvexer Polytope}, Arch. Math. (Basel) \textbf{22} (1971), 664--672.
+
+\end{thebibliography}
+
+\end{document}

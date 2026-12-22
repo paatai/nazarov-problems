@@ -1,0 +1,25 @@
+Curated by Paata Ivanisvili
+
+# check_start.py
+E=0.175439 theta(0)=-1.13670
+sup_v Re theta(iv)-0.98 v^2 = -1.13670
+right bump: max -0.10991  sup_{w>=2} theta/w^2 = -0.1330
+sup of Re theta - v^2 in the plane 0.1005 at u=1.17 v=-0.99
+sup of Re theta - v^2 + 0.03 (v^2+min(u,0)^2) = 0.1458
+wedge slope 0.050: sup of Re theta/min(0.8u^2,0.07) = -1.5495 (must be <= -1); for u>=1 sup Re theta/(1+u)^2 = -0.1323
+wedge slope 0.250: sup of Re theta/min(0.8u^2,0.07) = -1.1023 (must be <= -1); for u>=1 sup Re theta/(1+u)^2 = -0.1166
+strip |y|<=X/2: sup of y^2-t^2+Re theta(y-it)+0.01t^2 = -0.0470
+
+# check_neck.py (rows with nan in the wedge column: the quadrature of the program overflows there; the neck columns are not affected)
+X=30 fac=0.3  neck: max outward at upper side -3.333e-03, min inward at lower side 3.667e-03, min|grad U|*X = 0.2253 | wedge: -5.504e-03, 7.298e-02
+X=30 fac=1.0  neck: max outward at upper side -3.333e-03, min inward at lower side 3.667e-03, min|grad U|*X = 0.2253 | wedge: -5.504e-03, 7.298e-02
+X=30 fac=5.0  neck: max outward at upper side -3.333e-03, min inward at lower side 3.667e-03, min|grad U|*X = 0.2231 | wedge: -5.504e-03, 7.298e-02
+X=60 fac=0.3  neck: max outward at upper side -1.667e-03, min inward at lower side 1.833e-03, min|grad U|*X = 0.2265 | wedge: -2.934e-03, 3.648e-02
+X=60 fac=1.0  neck: max outward at upper side -1.667e-03, min inward at lower side 1.833e-03, min|grad U|*X = 0.2249 | wedge: -2.934e-03, 3.648e-02
+X=60 fac=5.0  neck: max outward at upper side -1.667e-03, min inward at lower side 1.833e-03, min|grad U|*X = 0.2274 | wedge: -2.934e-03, 3.648e-02
+X=120 fac=0.3  neck: max outward at upper side -8.333e-04, min inward at lower side 9.167e-04, min|grad U|*X = 0.2286 | wedge: nan, nan
+X=120 fac=1.0  neck: max outward at upper side -8.333e-04, min inward at lower side 9.167e-04, min|grad U|*X = 0.2286 | wedge: nan, nan
+X=120 fac=5.0  neck: max outward at upper side -8.333e-04, min inward at lower side 9.167e-04, min|grad U|*X = 0.2286 | wedge: nan, nan
+X=300 fac=0.3  neck: max outward at upper side -3.333e-04, min inward at lower side 3.667e-04, min|grad U|*X = 0.2294 | wedge: nan, nan
+X=300 fac=1.0  neck: max outward at upper side -3.333e-04, min inward at lower side 3.667e-04, min|grad U|*X = 0.2294 | wedge: nan, nan
+X=300 fac=5.0  neck: max outward at upper side -3.333e-04, min inward at lower side 3.667e-04, min|grad U|*X = 0.2294 | wedge: nan, nan

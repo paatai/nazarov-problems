@@ -35,7 +35,7 @@
 PDF).\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial:
-$c\,n\le\operatorname{Var}N(f_n)\le C\,n^3$ for all large $n$, with absolute constants $c>0$ and $C$
+$c\,n\le\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all large $n$, with absolute constants $c>0$ and $C$
 (before: $n^\sigma$ with a small unquantified $\sigma>0$, and $n^{4-2/15}$). For the components of diameter at most $\rho/n$, with a fixed
 $\rho>2j$ ($j=2.404\ldots$ the first zero of $J_0$), the variance of their number lies between $c_\rho n^2$ and $C_\rho n^2\log n$. Two papers on
 earlier upper bounds ($n^{7/2}$ and $n^{10/3+\gamma}$), each final (passed two independent paper audits). Also a sufficient condition for a lower bound $n^{2-4\varepsilon}$ (conditional
@@ -176,26 +176,45 @@ functionals. That the parts of order $1$ and $2$ vanish is known \cite{GMPPS25},
 $n^2\log n$ (lengths measured in units of $1/n$) is known \cite{Wig10,CW17}. Theorem 2 and the two arguments for the lower bound are new as far as we can tell.
 
 \begin{quote}
-\textbf{Theorem 3 (upper bound).} There is an absolute constant $C$ such that $\operatorname{Var}N(f_n)\le C\,n^3$ for all $n\ge1$; that is, goal (a) holds with
-$\sigma=1$.
+\textbf{Theorem 3 (upper bound).} There is an absolute constant $C$ such that $\operatorname{Var}N(f_n)\le C\,n^{5/2}$ for all $n\ge1$; that is, goal (a) holds with
+$\sigma=\frac32$. The exponent can be lowered to $\frac52-c$ with an absolute constant $c>0$, which is not explicit: in the reduction below one can take $a=1-c$, by our bound for the number of
+nodal arcs (problem N091, item (2), whose proof works on the sphere as well).
 
 \textbf{Reduction to large components.} For $n\ge40$ and $1\le L\le n/40$ let $m_n(L)$ be the $L^2$ norm of the number of components of $\{f_n=0\}$ that are contained
 in a fixed disc of radius $4L/n$ and have a diameter between $\frac L{4n}$ and $\frac{4L}n$. Always $m_n(L)\le CL$. If $m_n(L)\le AL^a$ for all these $L$, with
-some $a\in[0,1]$ and $A\ge1$, then $\operatorname{Var}N(f_n)\le C_aA^2n^{2+a}$ if $a>0$, and $\operatorname{Var}N(f_n)\le CA^2n^2(\log n)^3$ if $a=0$.
+some $a\in[0,1]$ and $A\ge1$, then
+\[
+\operatorname{Var}N(f_n)\ \le\
+\begin{cases}
+C_aA^2\,n^{3/2+a}&\text{if }\frac12<a\le1,\\
+C\,A^2\,n^2(\log n)^3&\text{if }a=\frac12,\\
+C_aA^2\,n^2\log n&\text{if }0\le a<\frac12.
+\end{cases}
+\]
+So the upper half of the conjecture, $\operatorname{Var}N(f_n)\le n^{2+o(1)}$, would follow from $m_n(L)\le L^{1/2+o(1)}$, uniformly in $n$. In critical percolation the
+corresponding quantity is bounded.
 \end{quote}
-\emph{Idea of the proof of Theorem 3.} Split the components by their diameter, about $L/n$ with $L=1,2,4,\dots$, and let $N_L$ be the number of those of size $L$. It is the
-integral over $\mathbb S^2$ of a local functional that depends, up to exponentially small errors, only on about $CL$ coefficients of $f_n$ in polar coordinates about a point. For two
-points at distance $D/n$ from each other, and at least $D/n$ from the antipodes of each other, the parts of order $q$ of the two functionals in the Wiener chaos expansion have a
-correlation of at most $(CL/\sqrt D)^q$. The parts of order $1$, $2$, $3$ of $N_L$ vanish by invariance, as in the proof of Theorem 2. A disc of radius $3L/n$ contains $O(L)$ components of
-size $L$, because the length of the nodal set in it is $O(L^2/n)$ (both in the mean square). This gives $\operatorname{Var}N_L\le Cn^2L^2\bigl(1+\log\frac n{L^2}\bigr)$ for $L\le\sqrt n$, and there are
-at most $Cn^{3/2}$ larger components. Both bounds are of the order $n^3$ at $L=\sqrt n$. By the reduction, a better bound for the number of the components of size $L$ in
-a disc of radius $4L/n$ improves the exponent; in critical percolation the corresponding quantity is bounded.
+\emph{Idea of the proof of Theorem 3} (lengths in the unit $1/n$). Split the components by their diameter, about $L$ with $L=1,2,4,\dots$, and let $N_L$ be the number of those of
+size $L$. It is the integral over the sphere of a local functional $\psi_x^L$ of range $3L$, which depends, up to exponentially small errors, only on about $CL$ coefficients of $f_n$ in
+polar coordinates about $x$. A disc of radius $3L$ contains $O(L)$ components of size $L$, because the length of the nodal set in it is $O(L^2)$ (both in the mean square); so
+$\psi_x^L$ has the norm $O(1/L)$ in $L^2$. The parts of order $1$, $2$, $3$ of $N_L$ in the Wiener chaos expansion vanish by invariance, as in the proof of Theorem 2.
+\begin{itemize}
+\item \emph{Correlations.} Let $D$ be the distance of $y$ from $x$ or from $-x$, whichever is smaller. The correlations of the $CL$ coefficients at $x$ with those at $y$ form a matrix
+with norm $\kappa$, $\kappa^2\le\min(1,CL^2/D)$, in which the square sum of every row and column is at most $\min(1,CL/D)$. The functionals $\psi_x^L$ are invariant under rotations about $x$.
+Using this for one variable, and the norm $\kappa$ for two others, one finds that for every $q\ge4$ the parts of order $q$ of $\psi_x^L$ and $\psi_y^L$ have a correlation of at most
+$\min(1,CL^2/D)\min(1,CL/D)$. (If $L\le D\le L^2$, there are wave packets that meet both discs, but only in a proportion $L/D$ of all directions.)
+\item \emph{Summation.} Integration over $y$ gives $\operatorname{Var}N_L\le Cn^2L\bigl(1+\log\frac n{L^2}\bigr)$ for $L\le\sqrt n$ and $\operatorname{Var}N_L\le Cn^3/L$ for $L>\sqrt n$. Both
+bounds are of the order $n^{5/2}$ at $L=\sqrt n$, and the sum over $L$ is dominated by these $L$.
+\end{itemize}
+The bound for the correlations is sharp for general functionals of $CL$ coefficients. So a better exponent needs more information about the number of components of size $L$; this is the
+reduction.
 
 \smallskip\noindent\emph{Credit for Theorem 3.} That the parts of order $1$ and $2$ vanish is known \cite{GMPPS25}. The expansion of a component count in Wiener chaoses, with a leading term that
 cancels at the symmetric level, was used before by McAuley and Muirhead \cite{MM25} for the clusters of the Gaussian free field on $\Z^d$, $d\ge3$. The theorem, the
-reduction, and the decomposition by size are new as far as we can tell.
+reduction, the decomposition by size and the estimate of the correlations are new as far as we can tell.
 
-\smallskip\noindent\emph{Earlier bounds of this collection.} The bound $C_\gamma n^{10/3+\gamma}$, $\gamma>0$, follows from our exponential concentration estimate for $N(f_n)/n^2$ around its median with rate
+\smallskip\noindent\emph{Earlier bounds of this collection.} The bound $Cn^3$ follows from the same decomposition with the simpler estimate $\kappa^4$ for the correlations.
+The bound $C_\gamma n^{10/3+\gamma}$, $\gamma>0$, follows from our exponential concentration estimate for $N(f_n)/n^2$ around its median with rate
 $\varepsilon^{3+6/m}/\log^5(e/\varepsilon)$, $m\ge3$, and a prefactor independent of $\varepsilon$ (problem N087), since a rate
 $\varepsilon^p$ gives $\operatorname{Var}N(f_n)\lesssim n^{4-2/p}$. The bound $Cn^{7/2}$ is a spherical adaptation of the method
 of Beliaev--McAuley--Muirhead (planar $R^{7/2}$): an exact variance identity along the Gaussian (Ornstein--Uhlenbeck) interpolation, a
@@ -238,24 +257,24 @@ square integrable functional that is invariant under rotations and under multipl
 which has the exact leading term of the variance \cite{Wig10}.
 
 \smallskip\noindent\emph{What remains open.} The conjectured order $n^{2+o(1)}$ (and the sharper form $\operatorname{Var}N(f_n)\sim bn^2$, problem N088). For
-$\operatorname{Var}N(f_n)$ we only have the bounds $c\,n$ and $C\,n^3$; already a lower bound $n^\sigma$ with some $\sigma>1$ is
-open. What is missing is a control of the number of the components of diameter much larger than $1/n$; for the upper half of the conjecture the bound $m_n(L)\le C_\varepsilon L^\varepsilon$ for
+$\operatorname{Var}N(f_n)$ we only have the bounds $c\,n$ and $C\,n^{5/2}$; already a lower bound $n^\sigma$ with some $\sigma>1$ is
+open. What is missing is a control of the number of the components of diameter much larger than $1/n$; for the upper half of the conjecture the bound $m_n(L)\le C_\varepsilon L^{1/2+\varepsilon}$ for
 every $\varepsilon>0$ would be enough. For the random plane wave, the local limit of $f_n$, a lower bound of order $R^2$ would follow from a non-zero second variation of the Nazarov--Sodin
 constant at the uniform spectral measure (sheet of problem N225, item (14)); nothing follows for $f_n$ itself. Also open is goal (b) for general regular ensembles.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\smallskip\raggedright\noindent Audit records: for Theorems 1 and 2 and for the remark, \texttt{targets/nodal-variance-lower/AUDIT.md}; for Theorem 3 and the reduction,
-\texttt{targets/nodal-variance-cubic/} (\texttt{audit\_hostile\_A.md}, \texttt{blind\_reconstruction\_A.md}); for the bound
+\texttt{targets/nodal-variance-cubic/AUDIT.md}; for the bound
 $n^{10/3+\gamma}$, \texttt{targets/nodal-concentration/AUDIT.md}; for the bound $n^{7/2}$, \texttt{targets/nodal-variance/AUDIT.md}. There are two independent complete
 proofs of each theorem: for Theorem 1 in \texttt{constructor\_A5.md} and \texttt{blind\_reconstruction\_G.md} (Section~6) of the folder \texttt{targets/nodal-variance-lower/}; for Theorem 2
 in \texttt{constructor\_A3.md} and \texttt{blind\_reconstruction\_C.md} of the same folder, the upper bound with the factor $\log n$
-in \texttt{blind\_reconstruction\_C.md} (Section~4) and in \texttt{audit\_hostile\_C.md} (Section~3); for Theorem 3 in \texttt{constructor\_A.md} and \texttt{blind\_reconstruction\_A.md} of the
-folder \texttt{targets/nodal-variance-cubic/}.\\
+in \texttt{blind\_reconstruction\_C.md} (Section~4) and in \texttt{audit\_hostile\_C.md} (Section~3); for Theorem 3 in \texttt{blind\_reconstruction\_B.md} of the
+folder \texttt{targets/nodal-variance-cubic/} and in \texttt{targets/nodal-large-components/audit\_lead\_variance.md} (Section~2).\\
 Papers: Curated by Paata Ivanisvili, \emph{Exponential concentration of the number of nodal domains of random
-spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\texttt{paper/nodal-concentration/main.pdf}, 19~pp.; paper final,
+spherical harmonics: from $\varepsilon^{15}$ to $\varepsilon^{3+\gamma}$} (\texttt{paper/nodal-concentration/main.pdf}, version~1.1, 19~pp.; paper final,
 passed two independent paper audits); Curated by Paata Ivanisvili, \emph{An $n^{7/2}$ bound for the variance of the number of nodal
-domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, 12~pp.; paper final, passed two independent paper audits).\par}
+domains of random spherical harmonics} (\texttt{paper/nodal-variance/main.pdf}, version~1.1, 13~pp.; paper final, passed two independent paper audits). Version~1.1 of each only adds notes on Theorems~1 and~3.\par}
 
 \begin{thebibliography}{99}
 \bibitem{NS20} F.~Nazarov, M.~Sodin, \emph{Fluctuations in the number of nodal domains}, J.\ Math.\ Phys.\ \textbf{61}

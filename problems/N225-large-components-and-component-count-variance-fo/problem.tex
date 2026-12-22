@@ -36,7 +36,7 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial (Q2). Let $F$ be the random plane wave with the covariance
 $J_0(|x-y|)$, and let $\nu(\ell)$ be the mean number, per unit area, of components of $\{F=\ell\}$, or of $\{F\ge\ell\}$. At every level $\ell\ne0$ with $\nu'(\ell)\ne0$ the number of these components in the disc of radius $R$
 has the variance $(1+o(1))\,\frac83\,\ell^2\nu'(\ell)^2R^3$ and is asymptotically normal. At all other levels, in particular at the nodal level $\ell=0$ of the question,
-the variance is $o(R^3)$. At the nodal level its order remains open; there it is at least $c\,R$ for large $R$ (before: $R^\eta$ with a small unquantified $\eta>0$),
+the variance is $o(R^3)$. At the nodal level it lies between $c\,R$ and $C\,R^{5/2}$ for large $R$ (before: $R^\eta$ with a small unquantified $\eta>0$, and $R^{7/2}$), and its order remains open; there
 the number of nodal components of diameter at most $\rho$ has a variance of at least $c_\rho R^2$ for every fixed $\rho>2j$ ($j$ the first zero of $J_0$), and the count
 concentrates at speed $\exp(-c_\gamma\varepsilon^{3+\gamma}R)$, improving $\varepsilon^{16}$. For some non-isotropic plane waves, with a smooth positive spectral density on the
 unit circle, the variance at the nodal level is at least $c\,R^3$; so the assumptions of Theorem~1 of \cite{Sod16} do not imply the volume order that Question~2 expects. For planar fields with a sufficiently
@@ -82,7 +82,7 @@ Question~4 is not a precise mathematical question and is not part of this proble
 \item \emph{Q6 is solved.} Muirhead--Rivera--Vanneuville (appendix by K\"ohler-Schindler) \cite[Corollary~1.10]{MRV23}: let $f$ be isotropic, a.s.\ $C^3$, with $(f(0),f(x),\nabla f(0),\nabla f(x))$ non-degenerate for $x\ne0$, and with covariance $\kappa$ satisfying $|\kappa(x)|\log^{(k)}|x|\to0$ for some $k\ge1$ ($k$-fold iterated logarithm). Then for each $\ell<0$ and $\varepsilon>0$, ``$\P[\{f\ge-\ell\}\cap B_0(R)$ has a component with diameter greater than $\varepsilon R]\to0$''. They state: ``For the RPW, this answers a question of Sodin [Question 6]''; the random plane wave qualifies since $J_0(r)=O(r^{-1/2})$.
 \item \emph{Q5 is open.} \cite[Theorem~1.3]{MRV23}: for $D_4$-symmetric fields as above (including the random plane wave), the level lines at every level $\ell\ne0$ are a.s.\ bounded, and (under isotropy and $|\kappa(x)|(\log\log|x|)^{2+\delta}\to0$) $\{f\ge-\ell\}$ has a unique unbounded component for $\ell>0$. At the nodal level, boundedness is known when $\kappa\ge0$ (Alexander \cite{Ale96}), which excludes the random plane wave. \cite[Conjecture~1.11]{MRV23}: ``Let $f$ be a Gaussian field satisfying Assumption [above] that is $D_4$-symmetric (e.g.\ $f$ is the RPW). Then $\{f=0\}$ has no unbounded connected components.'' Results for other planar fields, also with a covariance that changes sign, are on the sheet of problem N093.
 \item \emph{Q2, short-range fields (answered).} Beliaev--McAuley--Muirhead \cite[Theorems~1.2--1.3]{BMM24}: if $f=q*W$ ($W$ white noise) with $q$ smooth and $\max_{|\alpha|\le2}|\partial^\alpha q(x)|\le c|x|^{-\beta}$ for some $\beta>9d$, then the number of components of $\{f\ge\ell\}$ or $\{f=\ell\}$ in the cube $[-R,R]^d$ satisfies $\operatorname{Var}/\operatorname{Vol}\to\sigma^2$ together with a central limit theorem, and $\sigma>0$ if $\int q>0$. For the Bargmann--Fock field this gives volume-order variance at every level, including the nodal one.
-\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp; integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (see the credit for (8)). So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $o(R^3)$ from above (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
+\item \emph{Q2, long-range fields (open).} For the random plane wave: $\operatorname{Var}\ge cR^3$ at levels $\ell\ne0$ under a derivative condition on the mean component density \cite{BMM22}, so the variance is not of volume order there; $\operatorname{Var}\le cR^{(3d+1)/2}$ (i.e.\ $cR^{7/2}$ in the plane) at all levels for monochromatic random waves \cite[Corollary~2]{BMM25}. It is conjectured that $\operatorname{Var}\sim c(\ell)R^3$ outside a finite set of levels, at which the variance is of lower order \cite[Conjecture~2.22]{BMM22}, and asked whether $c(\ell)$ is proportional to $(\ell\nu'(\ell))^2$, where $\nu$ is the mean component density, and whether the fluctuations are Gaussian \cite[Questions~2.24 and~2.25]{BMM22}; for our answers see Theorem~A below. At the nodal level the literature has only $\operatorname{Var}\ge cR^\eta$ with a small unquantified $\eta>0$, proved by Nazarov--Sodin \cite{NS20} for nodal sets of Gaussian ensembles on $\mathbb S^2$ with local limits \cite[\S1]{BMM25}. Priya \cite[Theorem~1.6]{Pri26} proves concentration for the nodal count of the random plane wave, $\P(|N(R;F)/(\pi R^2)-c|>\varepsilon)\le Ae^{-a\varepsilon^{16}R}$, with the rate $R$ sharp; integrating gives $\operatorname{Var}N(R;F)\lesssim R^{4-1/8}$, which \cite{BMM25} superseded. For planar isotropic fields whose spectral density is unbounded at the origin, \cite[Theorem~2.7]{BMM22} with the proof of \cite[Corollary~1.19]{BMM18} gives $\operatorname{Var}\ge cR^2g(1/R)$, where $g(r)$ is the infimum of the spectral density over the disc of radius $2r$, at the levels $|\ell|>\sqrt2/\chi$ (see the credit for (8)). So, before our work, the order of $\operatorname{Var}N(R;F)$ for the random plane wave was known to lie between $R^\eta$ and $R^{7/2}$; our results give $c\,R$ from below and $C\,R^{5/2}$ from above at the nodal level (Section~Our progress). For the Gaussian free field on $\mathbb Z^d$, $d\ge3$, McAuley--Muirhead \cite[Theorem~1.4]{MM25} prove $\operatorname{Var}N_R(\ell)\sim\beta_{d,1}\mu'(\ell)^2R^{d+2}$ for the number $N_R(\ell)$ of clusters of $\{f>\ell\}$ and $\{f<\ell\}$ in a box of side $2R$, with density $\mu(\ell)$, at non-critical levels with $\mu'(\ell)\ne0$, which include all sufficiently large $|\ell|$ \cite[Lemma~4.2]{MM25} (smaller orders occur where $\mu'(\ell)=0$); this is the lattice analogue of the order $R^{2d-\alpha}$ with $\alpha=d-2$.
 \item \emph{What remains:} Q5; Q2 beyond short-range fields, in particular the order of the variance of the nodal component count of the random plane wave.
 \item \emph{Most recent confirmation of openness:} for Q5, \cite[\S1.5]{MRV23}: ``The most fundamental question still to be answered for planar Gaussian percolation is whether the nodal lines (i.e.\ the $\ell=0$ level lines) are bounded \ldots\ This is known in the case that $\kappa\ge0$, but not for several important examples such as the RPW.'' For Q2, \cite[\S1]{BMM25}: ``Outside of the short-range correlated fields covered by the result in [BMM24], the existing second-order results are limited to variance bounds which are mostly sub-optimal and apply only to planar fields.'' No later resolution was found (searches through December 2026).
 \end{itemize}
@@ -114,7 +114,7 @@ $R^{-3/2}(N(R,\ell_i)-\E N(R,\ell_i))$ converge jointly in law to multiples of o
 asymptotics of the variance and a central limit theorem. By \cite[Proposition~2.20]{BMM20} this includes all $\ell\in(-\infty,0)\cup(0,0.87]\cup[1,\infty)$ for the
 components of $\{F\ge\ell\}$, and all $|\ell|\ge1$ for those of $\{F=\ell\}$. At the exceptional levels Theorem~A gives only the upper bound $o(R^3)$, and we do not
 know whether there are finitely many of them. Question~2 is about the nodal level $\ell=0$. There the order of the variance remains open; it is at least $c\,R$
-for large $R$, by (11) below, and it is $o(R^3)$.
+for large $R$ and at most $C\,R^{5/2}$, by (11) and (16) below.
 
 \smallskip\noindent\emph{Relation to earlier questions.} Theorem~A proves \cite[Conjecture~2.22]{BMM22} for the random plane wave, with the exceptional levels just defined, up
 to two points: we do not show that these levels are finitely many, and the constant depends on the shape of the domain, not only on its area. It answers
@@ -586,7 +586,7 @@ components of $Z(F)$ of diameter at most $\rho$ that are contained in $D(R)$.
 \item[(12)] \emph{Small components.} For every $\rho>2j$ there are $c>0$ and $R_0$ such that $\operatorname{Var}N_\rho(R)\ge cR^2$ for all $R\ge R_0$.
 (For $\rho<2j$ there are no components of diameter at most $\rho$.)
 \end{itemize}
-With Theorem~A, the variance of $N(R)$ is at least $c\,R$ for large $R$, and it is $o(R^3)$. By (12) the small components alone have a variance of at least the
+With (16) below, the variance of $N(R)$ lies between $c\,R$ and $C\,R^{5/2}$ for large $R$. By (12) the small components alone have a variance of at least the
 volume order; nothing follows for $N(R)$, since the constants in (12) depend on $\rho$ and the number of the other components is not controlled.
 \end{quote}
 
@@ -695,10 +695,34 @@ radial direction, for instance the uniform measure on a disc or an annulus. It c
 derivatives, and the first two examples given for (8).
 \end{itemize}
 
+\begin{quote}
+\textbf{Partial result (Q2, random plane wave, nodal level): upper bound for the variance.}
+\begin{itemize}
+\item[(16)] Let $F$ and $N(R)$ be as in (1). There is an absolute constant $C$ such that $\operatorname{Var}N(R)\le C\,R^{5/2}$ for all $R\ge1$. By our bound for
+the number of nodal arcs (problem N091, item (2)) the exponent can be lowered to $\frac52-c$ with an absolute constant $c>0$, which is not explicit.
+\end{itemize}
+\end{quote}
+\noindent\emph{Proof in brief of (16).} Split the components by their diameter, about $L$ with $L=1,2,4,\dots$. The number of those of size $L$ is, up to boundary terms, the integral over
+$D(R)$ of a local functional $\psi_x^L$ that depends, up to exponentially small errors, on about $CL$ Fourier--Bessel modes of $F$ at $x$, and whose norm in $L^2$ is $O(1/L)$, because a disc of radius
+$3L$ contains nodal length $O(L^2)$.
+\begin{itemize}
+\item \emph{Orders $q\ge4$.} The correlations of the modes at two points at distance $D$ form a matrix whose norm $\kappa$ satisfies $\kappa^2\le\min(1,CL^2/D)$ and in which the square sum of every row is at most
+$\min(1,CL/D)$. Since $\psi_x^L$ is invariant under rotations about $x$, the parts of order $q$ have a correlation of at most the product of these two bounds. Integration gives
+the variance $O\bigl(R^2L(1+\log\frac R{L^2})\bigr)$ for $L\le\sqrt R$ and $O(R^3/L)$ for $L>\sqrt R$, hence $O(R^{5/2})$ in total. (If a disc
+of radius $3L$ contains only $O(L^{1-c})$ components of size $L$, this becomes $O(R^{5/2-c})$.)
+\item \emph{Order $2$.} The kernel is a trigonometric polynomial $s(\eta)$ in the angle $\eta$ between two wave directions. It is even, and $s(0)=0$, because the count does not change if $F$ is
+multiplied by a constant. So $s$ vanishes to second order at $0$, and this part has the variance $O(RL)$. The odd orders vanish.
+\item \emph{Boundary.} The components of size $L$ near $\partial D(R)$ are $O(R)$ in number for each $L\le R$, together $O(R\log R)$.
+\end{itemize}
+The details are the same as for random spherical harmonics (problem N096, Theorem~3), where also a reduction of the conjectured bound $R^{2+o(1)}$ to a statement on large components is given.
+
+\noindent\emph{Novelty and credit for (16).} New as far as we can tell; the best bound in the literature is $R^{7/2}$ \cite[Corollary~2]{BMM25}. The cancellation in the order $2$ is known for functionals
+of spherical harmonics \cite{GMPPS25}. For the expansion of a component count in chaoses with a leading term that cancels at the symmetric level see \cite{MM25}.
+
 \noindent\emph{What remains.}
 \begin{itemize}
 \item For the random plane wave, the order of the variance at the exceptional levels of Theorem~A, above all at the nodal level, which is the case of Question~2. At the
-nodal level we only know that $\operatorname{Var}N(R;F)$ is at least $c\,R$ (11) and is $o(R^3)$ (Theorem~A); the prediction of Bogomolny and Schmit is the order $R^2$ (see \cite[Question~2.26]{BMM22}).
+nodal level we only know that $\operatorname{Var}N(R;F)$ is at least $c\,R$ (11) and at most $C\,R^{5/2}$ (16); the prediction of Bogomolny and Schmit is the order $R^2$ (see \cite[Question~2.26]{BMM22}).
 By (14), a non-zero second variation of $\nu(a)$ at $a=1$ would give the lower bound $cR^2$. For the exceptional levels $\ell\ne0$ we have no lower bound. Is the set of exceptional levels finite?
 \item For the waves $F_a$ in (13), the order of the variance; it is at least $R^3$, and for squares at most $R^{7/2}$.
 \item For the random plane wave at the levels $\ell\ne0$, the upper tail of $N_\ell(R)$ at speed $R$; by the example after
@@ -718,7 +742,8 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 {\raggedright\noindent Audit records: Theorem~A: \texttt{targets/level-count-clt/AUDIT.md}; items (1)--(2): \texttt{targets/plane-wave-variance/AUDIT.md}; items (3)--(4):
 \texttt{targets/whitenoise-variance-lower/AUDIT.md}; items (5)--(7): \texttt{targets/plane-wave-level/AUDIT.md}; item (8):
 \texttt{targets/whitenoise-longrange/AUDIT.md}; item (9): \texttt{targets/longrange-variance-order/AUDIT.md}; item (10):
-\texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md} (hostile audits and blind reconstructions, December 2026).\par}
+\texttt{targets/highlevel-variance-order/AUDIT.md}; items (11)--(15): \texttt{targets/nodal-variance-lower/AUDIT.md}; item (16):
+\texttt{targets/nodal-variance-cubic/AUDIT.md} (hostile audits and blind reconstructions, December 2026).\par}
 
 \begin{thebibliography}{99}\setlength{\itemsep}{0pt}
 \bibitem{Sod16} M.~Sodin, \emph{Lectures on random nodal portraits}, in: Probability and Statistical Physics in St.~Petersburg, Proc.\ Sympos.\ Pure Math.\ \textbf{91}, Amer.\ Math.\ Soc., Providence, RI, 2016, 395--422.

@@ -37,3 +37,34 @@ Numbering note: audit 1 calls the remark on constants "Remark 1.3"; in the paper
 
 ## Files changed
 - `main.tex`, `main.pdf` (rebuilt), `STATUS.md` (status and page count), this file. `code/` unchanged.
+
+## Version 1.1 (02:58 PT, 22 December 2026): a better bound for the variance is known; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (3); commit 3d228e3a (N096); `targets/nodal-variance-lower/AUDIT.md`, `targets/nodal-variance-cubic/`; sheet N096.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Abstract, sentence on the variance.
+   - Old: `which improves the bound $Cn^{7/2}$ of a companion paper.`
+   - New: `which improves the bound $Cn^{7/2}$ of a companion paper. (The bound $Cn^3$ has been proved since by another method; see the note after Corollary~\ref{cor:var}.)`
+3. Section 1, dated note after the paragraph that follows Corollary 1.3.
+   - Old: `does not improve $n^{7/2}$, while Theorem~\ref{thm:main} does.`
+   - New: `does not improve $n^{7/2}$, while Theorem~\ref{thm:main} does.
+
+\emph{Note added in version~1.1 (December 2026).} Corollary~\ref{cor:var} is no longer the best bound: $c\,n\le\Var N(f_n)\le C\,n^3$ for all large $n$, with absolute constants $c,C>0$ \cite{N096}. The proof does not use concentration. Theorems~\ref{thm:main} and~\ref{thm:nine} are not affected.`
+4. Section 9, question (3).
+   - Old: `Corollary~\ref{cor:var} gives $n^{10/3+\gamma}$; the conjectured order is $n^2$ \cite{BS02,NS20}.`
+   - New: `Corollary~\ref{cor:var} gives $n^{10/3+\gamma}$, and it is known now that the variance lies between $cn$ and $Cn^3$ (see the note after Corollary~\ref{cor:var}); the conjectured order is $n^2$ \cite{BS02,NS20}.`
+5. Bibliography, new entry.
+   - Old: `\bibitem[NS09]{NS09}`
+   - New: `\bibitem[N096]{N096}
+Curated by Paata Ivanisvili, \emph{Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny--Schmit: $n^{2\pm\epsilon}$)}, problem sheet N096 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NS09]{NS09}`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 2aa4cd0c4aa741d719978e92da18f7a4, `main.pdf` 08ec763ea3a954d73d72eb63709eb726. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

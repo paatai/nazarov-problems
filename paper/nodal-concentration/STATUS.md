@@ -1,3 +1,11 @@
+## Version 1.1 (02:58 PT, 22 December 2026): a better bound for the variance is known; the paper stays FINAL
+
+Corollary 1.3 (variance at most C_γ n^{10/3+γ}) is no longer the best bound: c n ≤ Var N(f_n) ≤ C n³ (sheet N096). Changed: one sentence in the abstract, a dated note after Corollary 1.3, question (3) of Section 9; reference [N096] added. The two theorems on concentration are not affected. The words "awaiting confirmation" below are of 6 December 2026, 15:28 PT; both auditors confirmed at 15:30 and 15:31 PT.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `2aa4cd0c4aa741d719978e92da18f7a4`, `main.pdf` md5 `08ec763ea3a954d73d72eb63709eb726`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `2a36bf9bef775492b9c9ad517d63095b`, `main.pdf` md5 `f9d363ddcc34b08bb91c842937ff5386`; its record follows.
+
 # Status — paper/nodal-concentration
 
 - Result: target nodal-concentration (P040-Q1 = P067-Q15, problem N087; also improves N096). In Nazarov–Sodin's exponential

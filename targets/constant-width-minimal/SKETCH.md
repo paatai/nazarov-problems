@@ -38,3 +38,14 @@ Vol K / Vol B >= alpha int_E det(alpha+beta R) >= alpha (alpha^2+2 alpha beta)^{
 ## Improvement (03:10 PT): mixtures of farthest points
 For xi >= 0 let q_xi(v) = argmax over q in K of <q,v>+xi|q|^2/2 (farthest point from -v/xi), b_xi = |q_xi|^2 (nondecreasing in xi).
 S = alpha v + int q_xi d nu(xi), mass beta. With nu = uniform on [0,(1-beta)/alpha] the condition S in K becomes exactly alpha^2+2alpha beta+2beta^2+2alpha <= 2 (the best case |q|^2 = 2, value 0.8207). Jacobian for xi > 0 is the problem (eigenvalues of D q_xi up to 2/H(xi)).
+
+## 03:20 PT. MAIN RESULT CANDIDATE: lim r_n exists (first half of Schramm's Problem 2)
+K in R^n of constant width 2, F(y) = max_{q in K}|y-q| (convex), K = {F <= 2}, R = circumradius <= sqrt2.
+1. P = k^{-1/2}(K x ... x K) in R^{nk} has diameter 2. Every completion L of P lies in W = {k^{-1/2}(y_1..y_k): (1/k) sum F(y_i)^2 <= 4}, and this implies (1/k) sum F(y_i) <= 2.
+2. g(s) = log Vol{F <= s} is concave (Brunn-Minkowski), slope at s = 2+ is theta <= n/(2-R) <= 2n.
+   Vol{sum F(y_i) <= 2k} <= (int exp(theta'(2-F)))^k, theta' = theta+1/2, and int exp(theta'(2-F)) <= 2 sqrt(e) theta' Vol K <= 8n Vol K.
+3. k^{-1/2}(B^n)^k is contained in B^{nk}. So r_{nk}^{nk} <= (8n)^k r_n^{nk}, that is r_{nk} <= (8n)^{1/n} r_n for all k.
+4. From dimension M to M+1: P = sqrt(t) K x sqrt(1-t)[-1,1], t = M/(M+1): r_{M+1}^{M+1} <= C sqrt(M+1) r_M^M.
+=> limsup r_N <= (8n)^{1/n} r_n for every n => limsup <= liminf. The limit exists.
+With Theorem 1: 0.763 < lim r_n <= 0.89071...
+To do: literature check for the existence of the limit; spherical version (Hall-Prymak-Sujsuntinukul say it is unknown there too); write up.

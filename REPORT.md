@@ -87,7 +87,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N081 | solved | Local asymmetry of Laplace eigenfunctions on surfaces without the double logarithm | answer YES: the factor sqrt(log log λ) can be removed. On every smooth closed surface there is a = a(g) > 0 such that for every λ ≥ 3, every eigenfunction and every metric disc D whose concentric half-disc meets the positivity set, that set occupies at least … | [The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces](paper/local-asymmetry-sharp/main.pdf) |
 | N082 | partial | The NPS quasiconformal factorization map is not uniformly Lipschitz | partial (modest, negative for the natural construction): the quasiconformal map constructed by Nazarov, Polterovich and Sodin is not uniformly bi-Lipschitz on the half disc, already for constant potentials q, so no bound depending only on the norm of q holds … | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) |
 | N083 | solved | The scale of sign asymmetry: the wavelength is the slowest possible scale | both questions answered. (a) The wavelength is the slowest possible scale: if the positivity set occupies at most C/log λ_i of discs of radius r_i centred at zeros, then r_i sqrt(λ_i) stays bounded, on every smooth closed surface; on the round sphere a … | [Logarithmic sign asymmetry of spherical harmonics at the wavelength scale](paper/quasisymmetry-scale/main.pdf) |
-| N084 | partial | The positivity set of harmonic functions and eigenfunctions in dimension n ≥ 3 - the sharp bound (log)^(1−n), for real-analytic metrics | partial: part (b) is answered for real-analytic metrics. On a compact real-analytic Riemannian manifold of dimension n ≥ 3, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least … | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) |
+| N084 | partial | The positivity set of a Laplace eigenfunction on a real-analytic manifold of dimension n ≥ 3 fills at least a(log λ)^(1−n) of every ball that it meets near the centre; the order is sharp | partial: part (b) is answered for real-analytic metrics. On a compact real-analytic Riemannian manifold of dimension n ≥ 3, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least … | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) |
 | N087 | partial | Exponential concentration of the number of nodal domains of random spherical harmonics | partial: c(ε) = c_γ ε^{3+γ} for every γ > 0 (the power 15 reduced to 3 + γ; first step ε⁹/log²); the optimal exponent remains open; paper final | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) |
 | N088 | partial | Number of nodal domains of random spherical harmonics: for the components of diameter at most ρ/n, variance 576 b_ρ² n² log n + O(n²), and a central limit theorem if b_ρ ≠ 0 | partial: exact asymptotics for the components of bounded size. Let j = 2.404… be the first zero of J₀, ρ > 2j fixed, N_ρ(f_n) the number of components of {f_n = 0} of diameter at most ρ/n, and h_n = n(n+1)∫(f_n⁴ − 6f_n² + 3)dσ. Then N_ρ(f_n) = 𝔼N_ρ(f_n) + … | — |
 | N089 | partial | Nodal components of spherical harmonics - more than n²/4, Leydold's nonsingular conjecture fails | partial (substantial): the limsup of n^-2 times the maximal number of nodal components is at least 1/4 + 0.00108 = 0.25108 (a two-scale construction in degrees n divisible by 28: the separable harmonic of order n/2, plus n^-6 times a sectorial term that … | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) |
@@ -226,6 +226,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
 - `targets/invariant-colouring-gap/`
 - `targets/jacobi-higher-order-criterion/`
+- `targets/jacobi-simon-counterpart-3/`
 - `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra
 - `targets/lambda-p-log-integrability-3/`
 - `targets/landis-split-potentials/`
@@ -238,6 +239,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/p-harmonic-relaxation-2/`
 - `targets/reflectionless-higher-codimension/`
 - `targets/reflectionless-square-function/`
+- `targets/riesz-forms-higher-degree/`
 - `targets/riesz-null-forms-integer/`
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: The Salem (Ingham) inequality in L^p, 0<p<2, for spectra with huge gaps
@@ -252,7 +254,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-123 final papers (each passed two independent paper audits), 2603 pages in total.
+123 final papers (each passed two independent paper audits), 2604 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -276,7 +278,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 15 | in preparation |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
-| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — |  | in preparation |
+| [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 21 | in preparation |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | — | 20 | in preparation |
@@ -340,7 +342,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 18 | final |
 | [Exponential concentration of the number of nodal components for Kostlan's ensemble and for band-limited ensembles](paper/nodal-upper-tail-ensembles/main.pdf) | N095 | 23 | final |
 | [Exponential concentration of the number of nodal components of planar Gaussian fields](paper/nodal-upper-tail-plane/main.pdf) | N095 | 22 | final |
-| [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | — | 12 | final |
+| [An n^(7/2) bound for the variance of the number of nodal domains of random spherical harmonics](paper/nodal-variance/main.pdf) | — | 13 | final |
 | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf) | N180 | 25 | final |
 | [The best constant in an auxiliary inequality of Nazarov, Ryabogin and Yaskin on centers of mass](paper/nry-constant/main.pdf) | N120 | 14 | final |
 | [A sharp one-sided Morgan theorem with one condition in distribution](paper/one-sided-morgan-distribution/main.pdf) | N130 | 20 | final |
@@ -352,6 +354,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) | N216 | 16 | final |
 | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) | N084, N227 | 17 | final |
 | [Fixed points of the projection body operator in ℝ^3: finitely many atoms, bodies of revolution and a scalar equation](paper/projection-body-fixed-points/main.pdf) | N108 | 41 | final |
+| [Fixed points of the projection body operator in dimension three that are not strictly convex](paper/projection-body-fixed-points-3d/main.pdf) | N108 | 12 | in preparation |
 | [Logarithmic sign asymmetry of spherical harmonics at the wavelength scale](paper/quasisymmetry-scale/main.pdf) | N083 | 28 | final |
 | [An improved exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-exponent/main.pdf) | N080 | 48 | final |
 | [The sharp exponent in the distributional inequality for Rademacher Fourier series](paper/rademacher-fourier-exponent-two/main.pdf) | N080 | 10 | final |

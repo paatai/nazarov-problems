@@ -39,12 +39,13 @@
 
 \title[Variance of the number of nodal domains of spherical harmonics]{An $n^{7/2}$ bound for the variance of the number of nodal domains of random spherical harmonics}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}
 
 \subjclass[2020]{Primary 60G60; Secondary 58J50, 60G15, 33C55}
 \keywords{Random spherical harmonics, nodal domains, variance, Gaussian interpolation, Kac--Rice formula, functions of bounded variation}
 
 \begin{abstract}
-Let $N(f_n)$ be the number of nodal lines (connected components of the zero set) of the random Gaussian spherical harmonic $f_n$ of degree $n$; the number of nodal domains is $N(f_n)+1$. We prove that $\Var N(f_n)\le Cn^{7/2}$ for all $n$. This improves the bound $n^{4-2/15}$ that Nazarov and Sodin derived from their exponential concentration estimate; the conjectured order of growth is $n^2$. The proof adapts to the sphere the method by which Beliaev, McAuley and Muirhead proved the bound $R^{7/2}$ for the random plane wave in a box of side $R$. That method has two steps: an exact formula for the variance along the Gaussian (Ornstein--Uhlenbeck) interpolation, and a termwise estimate of this formula by two-point Kac--Rice bounds for pivotal critical points together with the decay of correlations. On the sphere we derive the formula from the fact that the component count is a function of bounded variation on the $(2n+1)$-dimensional coefficient space, whose jump set is the discriminant. The inputs specific to the sphere are the antipodal pairing of critical points on the zero set and non-degeneracy estimates for two-point Gaussian vectors that are uniform in $n$. The constant $C$ is not effective, but $\limsup_{n\to\infty}n^{-7/2}\Var N(f_n)\le1/(\pi\sqrt2)$. Monte Carlo experiments, reported as evidence only, are consistent with the conjectured order $n^2$.
+Let $N(f_n)$ be the number of nodal lines (connected components of the zero set) of the random Gaussian spherical harmonic $f_n$ of degree $n$; the number of nodal domains is $N(f_n)+1$. We prove that $\Var N(f_n)\le Cn^{7/2}$ for all $n$. This improves the bound $n^{4-2/15}$ that Nazarov and Sodin derived from their exponential concentration estimate; the conjectured order of growth is $n^2$. (Since then the bounds $cn\le\Var N(f_n)\le Cn^3$ have been proved; see the note at the end of the introduction.) The proof adapts to the sphere the method by which Beliaev, McAuley and Muirhead proved the bound $R^{7/2}$ for the random plane wave in a box of side $R$. That method has two steps: an exact formula for the variance along the Gaussian (Ornstein--Uhlenbeck) interpolation, and a termwise estimate of this formula by two-point Kac--Rice bounds for pivotal critical points together with the decay of correlations. On the sphere we derive the formula from the fact that the component count is a function of bounded variation on the $(2n+1)$-dimensional coefficient space, whose jump set is the discriminant. The inputs specific to the sphere are the antipodal pairing of critical points on the zero set and non-degeneracy estimates for two-point Gaussian vectors that are uniform in $n$. The constant $C$ is not effective, but $\limsup_{n\to\infty}n^{-7/2}\Var N(f_n)\le1/(\pi\sqrt2)$. Monte Carlo experiments, reported as evidence only, are consistent with the conjectured order $n^2$.
 \end{abstract}
 
 \maketitle
@@ -94,6 +95,12 @@ We also record that the odd and second Wiener chaos components of $N$ vanish (Pr
 Since $s_n\le\frac14$, the majorant $V(n)$ is itself at least $c\,n^{7/2}$, so the chain of estimates used here, like the planar majorant of \cite{BMM25}, cannot give an exponent below $\frac72$ (Remark~\ref{rem:limit}). We expect the same for every bound that discards the signs of the kernel $J(\xi)J(\eta)K(p(\xi),p(\eta))$ of Theorem~\ref{thm:identity}, but we have not proved this. To go further one has to exploit cancellations in this kernel, i.e.\ decorrelation of pivotal events. In our Monte Carlo experiments the ratio $\Var N(f_n)/n^2$ lies roughly between $0.11$ and $0.14$ for $10\le n\le160$ (Section~\ref{sec:remarks}), consistent with the conjectured order $n^2$. We do not improve the lower bound $\Var N(f_n)\ge n^\sigma$ of \cite{NS20}, in which $\sigma>0$ is not quantified; by Proposition~\ref{prop:chaos}, the lowest Wiener chaos that can contribute to $\Var N$ is the fourth.
 
 For stationary fields on $\R^d$ more is known. For the random plane wave at certain levels the variance is at least of order $R^3$ \cite{BMM22}. For fields with integrable correlations, $\Var N(R)=\sigma^2R^d+o(R^d)$ with an explicit constant $\sigma^2\ge0$ \cite[Theorem~3]{BMM25}; its positivity is known only for a restricted class of fields. Under polynomial decay of correlations with an exponent greater than $9d$ (more precisely, of the kernel of a moving-average representation of the field; the Bargmann--Fock field is an example), a central limit theorem with volume-order normalization holds \cite{BMM24}.
+
+\emph{Note added in version~1.1 (December 2026).} Theorem~\ref{thm:main} is no longer the best bound. There are absolute constants $c,C>0$ with
+\[
+c\,n\le\Var N(f_n)\le C\,n^3
+\]
+for all large $n$ \cite{N096}. The upper bound is not obtained from the identity of Theorem~\ref{thm:identity}: the components are sorted by their diameter, and the number of components of each size is expanded in Wiener chaoses. The order of growth of $\Var N(f_n)$ is still open. Let $\rho>2j$ be fixed, where $j=2.404\ldots$ is the first positive zero of $J_0$. The number of components of diameter at most $\rho/n$ has the variance $\beta_\rho n^2\log n+O(n^2)$ with a constant $\beta_\rho\ge0$; that $\beta_\rho>0$ is not proved \cite{N088}. For the random plane wave $F$ with covariance $J_0(|x-y|)$ let $\nu(\ell)$ be the mean number of components of $\{F=\ell\}$ per unit area. The variance of their number in the disc of radius $R$ is $(\frac83\ell^2\nu'(\ell)^2+o(1))R^3$ for $\ell\ne0$, and $o(R^3)$ for $\ell=0$ \cite{N225}.
 
 \section{Setting and standing facts}\label{sec:setting}
 
@@ -506,7 +513,7 @@ $\Var N/n^2$ & 0.115 & 0.120 & 0.117 & 0.123 & 0.129 & 0.131 & 0.123 & 0.124\\
 \end{center}
 
 \subsection*{Acknowledgments}
-This work was done with Grok Bot and Cursor agents.
+The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{GMPPS25}
 
@@ -543,6 +550,12 @@ This work was done with Grok Bot and Cursor agents.
 \bibitem[McA26]{McA26} M.~McAuley, \emph{Limit theorems for non-local functionals of smooth Gaussian fields via quasi-association}, preprint, arXiv:2601.04002 (2026).
 
 \bibitem[Mil63]{Mil63} J.~Milnor, \emph{Morse Theory}, Annals of Mathematics Studies, no.~51, Princeton, NJ, 1963.
+
+\bibitem[N088]{N088} Curated by Paata Ivanisvili, \emph{Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny--Schmit)}, problem sheet N088 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N096]{N096} Curated by Paata Ivanisvili, \emph{Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny--Schmit: $n^{2\pm\epsilon}$)}, problem sheet N096 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N225]{N225} Curated by Paata Ivanisvili, \emph{Large components and component-count variance for random nodal sets (Sodin's lecture notes)}, problem sheet N225 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
 
 \bibitem[NS09]{NS09} F.~Nazarov and M.~Sodin, \emph{On the number of nodal domains of random spherical harmonics}, Amer. J. Math. \textbf{131} (2009), no.~5, 1337--1357.
 

@@ -82,3 +82,38 @@ Both audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`) returned PASS WITH MINOR RE
 
 ## Author line (owner's instruction, 2026-12-06)
 - The author line (`\author`) and the PDF author metadata now read exactly "Curated by Paata Ivanisvili" (no affiliation, address or e-mail); citations of the project's companion papers use the same form. Earlier mentions of the author in this file describe the state at that time. No mathematics or other text changed.
+
+## Version 1.1 (02:58 PT, 22 December 2026): better bounds for the variance are known; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (3); commit 3d228e3a (N096, N225, N088); `targets/nodal-variance-lower/AUDIT.md`, `targets/nodal-variance-cubic/`, `targets/nodal-small-components-clt/AUDIT.md`, `targets/level-count-clt/AUDIT.md`; sheets N096, N088, N225.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 1.1, 22 December 2026}`
+2. Abstract, after the sentence on the earlier bound.
+   - Old: `the conjectured order of growth is $n^2$. The proof adapts`
+   - New: `the conjectured order of growth is $n^2$. (Since then the bounds $cn\le\Var N(f_n)\le Cn^3$ have been proved; see the note at the end of the introduction.) The proof adapts`
+3. End of the introduction, dated note.
+   - Old: `a central limit theorem with volume-order normalization holds \cite{BMM24}.`
+   - New: `a central limit theorem with volume-order normalization holds \cite{BMM24}.
+
+\emph{Note added in version~1.1 (December 2026).} Theorem~\ref{thm:main} is no longer the best bound. There are absolute constants $c,C>0$ with
+\[
+c\,n\le\Var N(f_n)\le C\,n^3
+\]
+for all large $n$ \cite{N096}. The upper bound is not obtained from the identity of Theorem~\ref{thm:identity}: the components are sorted by their diameter, and the number of components of each size is expanded in Wiener chaoses. The order of growth of $\Var N(f_n)$ is still open. Let $\rho>2j$ be fixed, where $j=2.404\ldots$ is the first positive zero of $J_0$. The number of components of diameter at most $\rho/n$ has the variance $\beta_\rho n^2\log n+O(n^2)$ with a constant $\beta_\rho\ge0$; that $\beta_\rho>0$ is not proved \cite{N088}. For the random plane wave $F$ with covariance $J_0(|x-y|)$ let $\nu(\ell)$ be the mean number of components of $\{F=\ell\}$ per unit area. The variance of their number in the disc of radius $R$ is $(\frac83\ell^2\nu'(\ell)^2+o(1))R^3$ for $\ell\ne0$, and $o(R^3)$ for $\ell=0$ \cite{N225}.`
+4. Bibliography, three new entries.
+   - Old: `\bibitem[NS09]{NS09}`
+   - New: `\bibitem[N088]{N088} Curated by Paata Ivanisvili, \emph{Variance $\sim bn^2$ and Gaussian fluctuations of $N(f_n)$ (Bogomolny--Schmit)}, problem sheet N088 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N096]{N096} Curated by Paata Ivanisvili, \emph{Order of growth of $\operatorname{Var}N(f_n)$ (Bogomolny--Schmit: $n^{2\pm\epsilon}$)}, problem sheet N096 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[N225]{N225} Curated by Paata Ivanisvili, \emph{Large components and component-count variance for random nodal sets (Sodin's lecture notes)}, problem sheet N225 (with proof) of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NS09]{NS09}`
+5. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` bebd962b747e781df1e52e75c535dc34, `main.pdf` 0b348b955ac5de83936ed05eb2bc451a. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

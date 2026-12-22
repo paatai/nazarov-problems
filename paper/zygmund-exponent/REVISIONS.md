@@ -116,3 +116,31 @@ Curated by Paata Ivanisvili, \emph{Optimal exponent $\beta^*$ in the quantitativ
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` e0d94e41971d0faac66c51183853795d, `main.pdf` 6fd658258cc5f90f216177452225e726. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 1.3 (02:58 PT, 22 December 2026): credit to Kovrizhkin; the logarithm in Remark 4.6; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (1); `targets/hadamard-log-power/second_check_proposition_B.md`, Section 6; sheet N133.
+
+1. Version line on the first page.
+   - Old: `\date{Version 1.2, 22 December 2026}`
+   - New: `\date{Version 1.3, 22 December 2026}`
+2. Section 1.1, dated note at the end of the paragraph on the bounds for the exponent.
+   - Old: `(Note added in version~1.2, December 2026: by \cite{N133} the loss $\eps$ in Theorem~3.6 can be removed. There is an absolute constant $C$ with $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2\mu(E)^{-2}\}$ for every measurable $E$ with $\mu(E)>0$; and in the result of \cite{Na2} just mentioned $\frac4p+\eps$ can be replaced by $\frac4p$. This does not change $\beta^*$.)`
+   - New: `(Note added in versions~1.2 and~1.3, December 2026: the loss $\eps$ in Theorem~3.6 can be removed. With a logarithm in its place the bound has been in print since 2003: Kovrizhkin \cite[Lemma~1]{Ko} states $C(E,\Lambda)\le(CR/\mu(E))^{(CR/\mu(E))^2}$, $R=R(\Lambda)$, with an absolute constant $C$, also for real frequencies. By \cite{N133} the logarithm is not needed: $C(E,\Lambda)\le\exp\{C\,R(\Lambda)^2\mu(E)^{-2}\}$ for every measurable $E$ with $\mu(E)>0$; and in the result of \cite{Na2} just mentioned $\frac4p+\eps$ can be replaced by $\frac4p$. This does not change $\beta^*$.)`
+3. Section 1.4 (related work), new sentence before "In a different setting".
+   - Old: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. In a different setting,`
+   - New: `Sartori \cite{Sa} gives a proof of the former and uses it for toral eigenfunctions. Kovrizhkin \cite[Lemma~1]{Ko} has the exponent $2$ for all $\Lambda$ with $R(\Lambda)<\infty$, with a logarithm in place of the $\eps$ of \cite{Na1}. (Added in version~1.3; for the bounds without $\eps$ and without logarithm see the note in \S\ref{sec:problem}.) In a different setting,`
+4. Remark 4.6, first sentence.
+   - Old: `the proof of Theorem~3.6 (\S\ref{sec:budget}), $\log C\lesssim R^2\mu^{-2}\log\frac R\mu$; and`
+   - New: `the proof of Theorem~3.6 (\S\ref{sec:budget}), $\log C\lesssim R^2\mu^{-2}\log\frac R\mu$ (by \cite{N133} the logarithm can be dropped); and`
+5. Bibliography, new entry.
+   - Old: `\bibitem[LW]{LW}`
+   - New: `\bibitem[Ko]{Ko}
+O.~Kovrizhkin, \emph{A version of the uncertainty principle for functions with lacunary Fourier transforms}, J. Math. Anal. Appl. \textbf{288} (2003), no.~2, 606--633, \href{https://doi.org/10.1016/j.jmaa.2003.09.015}{doi:10.1016/j.jmaa.2003.09.015}.
+
+\bibitem[LW]{LW}`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 855fe81d41c544ecb06cd4b5c475337c, `main.pdf` 8a9c59416d234e2e530b0afeb05c4e3f. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

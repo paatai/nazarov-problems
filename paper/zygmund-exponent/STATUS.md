@@ -1,3 +1,11 @@
+## Version 1.3 (02:58 PT, 22 December 2026): credit to Kovrizhkin; the logarithm in Remark 4.6; the paper stays FINAL
+
+What was missing in version 1.2: (a) the credit to O. Kovrizhkin, J. Math. Anal. Appl. 288 (2003), Lemma 1, who has the exponent 2 with a logarithm in place of the ε of Nazarov's theorem (note in Section 1.1, one sentence in Section 1.4, reference [Ko]); (b) in Remark 4.6 the remark that the logarithm in the bound R²μ^{−2} log(R/μ) can be dropped (sheet N133). The comparison made there stays true. The questions of the last section are still open.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+Acknowledgments: standard acknowledgment sentence.
+18 pages. `main.tex` md5 `855fe81d41c544ecb06cd4b5c475337c`, `main.pdf` md5 `8a9c59416d234e2e530b0afeb05c4e3f`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `e0d94e41971d0faac66c51183853795d`, `main.pdf` md5 `6fd658258cc5f90f216177452225e726`; its record follows.
+
 ## Version 1.2 (02:25 PT, 22 December 2026): a note on the power 2 without loss; the paper stays FINAL
 
 No sentence of the paper was wrong. A dated note in Section 1 says that the loss ε in Nazarov's theorem can be removed: C(E,Λ) ≤ exp{C R(Λ)²/μ(E)²} with an absolute constant C, and 4/p in place of 4/p + ε (sheet N133). The exponent β* is not changed by this. Reference [N133] added.

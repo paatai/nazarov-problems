@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit C: `constructor_B.md` (N223, sets whose thin sections are rare)
 
-Audited file: `constructor_B.md`, md5 728a1c82ab97eb65684ccd790780d320. Audit: 22 December 2026, 02:31–@@TIME@@ PT. No `blind_*` file of this round was opened (`blind_statements_C.md`: only its md5 was compared, cd0aae61abd9708a49feb07c19840c91).
+Audited file: `constructor_B.md`, md5 728a1c82ab97eb65684ccd790780d320. Audit: 22 December 2026, 02:31–02:58 PT. No `blind_*` file of this round was opened (`blind_statements_C.md`: only its md5 was compared, cd0aae61abd9708a49feb07c19840c91).
 Disclosure: the auditor is the author of `blind_reconstruction_B.md`; Proposition 2 of that file is the model of Theorem 1. So Section 2 deserves the most attention in the blind reconstruction.
 
 ## 1. Verdict
@@ -71,7 +71,15 @@ No gap was found, and **no fix is required in any proof**. All "large N" conditi
 
 ## 6. Tests (`code_audit_C/attack.py`, output `attack.out`; evidence only)
 
-@@TESTS@@
+One run, one process, own code; nothing is imported from the other folders.
+- *(1.1)–(1.3):* 60 random polynomials in dimension 2, 3: ‖P‖/tree sum ≥ 0.849; no violation for windows and for cosets of Aℤ^n with random A.
+- *Section 5, steps (2)–(4):* n = 2, 3, N up to 10⁶, random unit vectors ξ and translations b; a cone, a horn with exponent ½, and a chain of balls that accumulates at the exposed point. The support of (a_m) is exactly {m : p_m ∈ V}; on the low nodes a_m ≥ 1.39·(3/4)^n; |(Tx)_1−ξ·x| ≤ 0.08·2n/L; τ ≥ −2n/L.
+- *Lemma 2:* unions of 40 horns with 6 directions in ℝ³, λ = 64, 128, random translation: number of thin sections/(λ^iδ^α) at most 9.6 for α = 1 and 4.5 for α = ½, i = 1, 2.
+- *Theorem C:* 100 random cases with n = 1, 2, 3: a free class exists, and the restricted set is the asserted dilate at every point.
+- *Norms:* snowflake domain, N = 50, 200, 800: ‖·‖/ln²N = 0.79, 0.95, 1.30. Union of 25 random cubes in ℝ³, N = 16, 32, 64: ‖·‖/ln³N = 0.52, 0.50, 0.48.
+- *Section 9(2),(3):* n = 2, 3, N = 10⁹, θ = (√2,√3) and (√2,√3,√5) in exact integer arithmetic, a Hölder-½ function F, 8 choices of a for each n: S_a, computed from its definition, agrees with the superlevel set of Φ_a at all points (21,156 points of S_a).
+
+The values of N are far too small to test the constants. The numerical tests of the constructor (`code_audit_B/`) were not used.
 
 ## 7. Optional remarks (no fix)
 

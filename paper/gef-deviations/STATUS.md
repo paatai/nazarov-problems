@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 2.3 (02:58 PT, 22 December 2026): the deviations of n(r) at the critical scale; the paper stays FINAL
+
+One sentence in the paragraph "Indicator statistics" of the introduction: the limit of the normalized logarithm of P{|n(r) − r²| > δr^α} is now known for every α in [1/2, 2], also for α = 1, where it is given by the rate function of a large deviation principle (no closed formula is known).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.3".
+Acknowledgments: standard acknowledgment sentence.
+25 pages. `main.tex` md5 `82972c32fae2c8520e5f68fcd95e58d1`, `main.pdf` md5 `a5a8da4a0d7566bb5a6dafffc01371f1`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `272c6f7c1198aa168e2c30c5cec1c8f0`, `main.pdf` md5 `b59f471204f60b901f1220540aebea73`; its record follows.
+
 ## Version 2.2 (01:30 PT, 22 December 2026): one sentence on the deviations of n(r); the paper stays FINAL
 
 The paragraph "Indicator statistics" of Section 1.2 now says that the constants are known for deviations of n(r) of size δr^α, for every α ∈ [1/2, 2], α ≠ 1 (sheet N076). Reference [N076] added. The passages on macroscopic deviations (Problem 7.3, sheet N078) were already corrected in version 2.1.

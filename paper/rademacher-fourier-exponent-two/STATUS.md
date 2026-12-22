@@ -1,5 +1,14 @@
 Curated by Paata Ivanisvili
 
+## Version 1.1 (02:58 PT, 22 December 2026): a note on the exponent 4/p; the paper stays FINAL
+
+In Section 7.2, item (3), Nazarov's exponent 4/p + ε for spectra whose differences form a Λ(p) set is quoted. The ε can be dropped (sheet N133); a dated note says so. Reference [4] = sheet N133 added, so the numbers of the later references went up by one.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+10 pages. `main.tex` md5 `c061031673d9bde659a4aac9840b8dc9`, `main.pdf` md5 `3aea9dad54aa1d72127a40e29edbd8da`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `06a8f24b5fdd29a4c37ce44152befcec`, `main.pdf` md5 `2ad32e20e89b2b5ea1b11631c6d9f000`; its record follows.
+**For the next version:** `main_with_theorem3.tex` does not have this note. If it replaces `main.tex`, the note in item (3) of its last list of questions, the reference to sheet N133 and the version line have to be carried over.
+
 # STATUS — paper/rademacher-fourier-exponent-two
 
 Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)

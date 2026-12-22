@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.1 (02:58 PT, 22 December 2026): a note on two quoted bounds; the paper stays FINAL
+
+Section 1.1 quotes Nazarov's bounds for C(E,Λ) with the exponents 2 + ε and 4/p + ε. In both the ε can be dropped (sheet N133); a dated note says so, with the consequence for the distribution of |f|. The quotations are unchanged, and no result of the paper is affected. Reference [12] = sheet N133 added, so the numbers of the later references went up by one.
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.1".
+Acknowledgments: standard acknowledgment sentence.
+19 pages. `main.tex` md5 `3116765edbfb8f6a2d02bd688948141b`, `main.pdf` md5 `0b0ed4ef2fb9572fd884517274c52a18`. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `979a36ff23eefc6f6f2171f444f70e67`, `main.pdf` md5 `b6e4d93a65432346ce3984cded22f021`; its record follows.
+
 # STATUS — paper/log-integrability-spectra
 
 **Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied).** (21 December 2026; merged version built at 17:22 PT.)

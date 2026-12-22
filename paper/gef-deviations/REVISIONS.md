@@ -71,3 +71,19 @@ Curated by Paata Ivanisvili, \emph{Exact constants in the Jancovici--Lebowitz--M
 No theorem, proof or number of a statement changed; the acknowledgment is unchanged.
 
 md5: `main.tex` 272c6f7c1198aa168e2c30c5cec1c8f0, `main.pdf` b59f471204f60b901f1220540aebea73. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.3 (02:58 PT, 22 December 2026): the deviations of n(r) at the critical scale; the paper stays FINAL
+
+Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (2); `targets/jlm-critical-scale/AUDIT.md`; sheet N076.
+
+1. Version line on the first page.
+   - Old: `\date{Version 2.2, 22 December 2026}`
+   - New: `\date{Version 2.3, 22 December 2026}`
+2. Section 1, paragraph "Indicator statistics".
+   - Old: `is now known for every $\alpha\in[\frac12,2]\setminus\{1\}$; see \cite{N076} and the references there.`
+   - New: `is now known for every $\alpha\in[\frac12,2]$; for $\alpha=1$ it is given by the rate function of a large deviation principle, for which no closed formula is known. See \cite{N076} and the references there.`
+3. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 82972c32fae2c8520e5f68fcd95e58d1, `main.pdf` a5a8da4a0d7566bb5a6dafffc01371f1. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

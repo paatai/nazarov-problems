@@ -10,6 +10,8 @@ Curated by Paata Ivanisvili
 | Corollary B | **VALID** | level 1 |
 | Addendum C | **VALID** (with δ = ε, the size of the perturbation in Theorem E) | level 1 |
 
+*Statements (short form).* Theorem A: for N ≥ 4 even, (p,N) = 1, 1 ≤ p < N/2, β = πp/N, k ≥ 2 and every ε there is a convex body K with 1. ∂K real-analytic with positive curvature, Rot²K = K, and K = −K if 4 | N; 2. ‖ρ_K−sec β‖_{C^k} < ε, B ⊂ int K; 3. ℓ_K(θ+2π/N) = ℓ_K(θ), i.e. ℓ_K = ℓ_{Rot K}; 4. Rot K ≠ K. (Rot = rotation by 2π/N, ℓ_K(θ) = length(K∩L_θ).) Corollary B: for every r ≥ 1 there are two different such bodies K_i = −K_i, C^k-close to the disc of radius r, with ℓ_{K₁} = ℓ_{K₂}, one a rotation of the other. Addendum C: a family K_δ, 0 < δ ≤ δ₀, with ρ_{K_δ} holomorphic in a fixed strip, |ρ_{K_δ}−sec β| ≤ Cδ there, and max|ρ_{K_δ}−ρ_{Rot K_δ}| ≥ cδ.
+
 Read from the repository: `blind_statements_A.md` of this target and my own earlier report `barker-larman-planar-2/blind_reconstruction_A.md`; the hints file was not opened.
 
 *Disclosure.* I know a proof of the C^∞ version for N = 4: it is the earlier report. Taken over from it (and proved again here, for all N, p): the translation of the chord condition into a condition on a circle map (Section 1) and the idea to look at the two families of orbits belonging to e and e\* (Section 3). The C^∞ construction itself (corrections localized near a fixed point) cannot give analytic bodies and is not used. New here: Sections 2–7.
@@ -18,7 +20,7 @@ Read from the repository: `blind_statements_A.md` of this target and my own earl
 
 ## 1. From bodies to circle maps
 
-**Theorem E.** Let e be holomorphic near 0, real on ℝ, e'(0) = 1 and m := e''(0)/2 > 0. There are ε₀, ρ₁, C > 0 and for every 0 < ε ≤ ε₀ a function q, holomorphic in |Im ϑ| < ρ₁, real on ℝ, 2π-periodic, with |q(ϑ) − ε sin ϑ| ≤ Cε² in this strip, such that for the diffeomorphism σ = id+q of ℝ the function
+**Theorem E.** Let e be holomorphic near 0, real on ℝ, e'(0) = 1 and κ := e''(0)/2 > 0. There are ε₀, ρ₁, C > 0 and for every 0 < ε ≤ ε₀ a function q, holomorphic in |Im ϑ| < ρ₁, real on ℝ, 2π-periodic, with |q(ϑ) − ε sin ϑ| ≤ Cε² in this strip, such that for the diffeomorphism σ = id+q of ℝ the function
 
 (1.1) 𝓔[σ](ϑ) = e(σ(ϑ)−ϑ) − e(ϑ−σ^{−1}(ϑ)) (ϑ ∈ ℝ)
 
@@ -46,7 +48,7 @@ because θ−θ₋ = 2β+(θ−2β)−σ̂^{−1}(θ−2β). As N is even and (p
 
 Now A(θ)−A₋(θ) = 𝓔[σ](Nθ/2)/(N cos²β), since ê(σ̂(θ)−θ) = tan(β+q(Nθ/2)/N), and 𝓔[σ] has the period π = NP/2. So ℓ_K(θ+P) = ℓ_K(θ).
 
-*(1.3).* ρ_K(φ) = sec β + ½ sec β tan β·d(θ)+O(ε²), d(θ) = (2ε/N) sin(Nθ/2)+O(ε²), θ = φ^{−1}(φ) = φ−β+O(ε), and ρ_{Rot K}(φ) = ρ_K(φ−P), where N P/2 = π. In particular Rot K ≠ K for small ε. ∎
+*(1.3).* ρ_K(φ) = sec β + ½ sec β tan β·d(θ)+O(ε²), where θ is the parameter of the point with polar angle φ, so θ = φ−β+O(ε) and d(θ) = (2ε/N) sin(Nθ/2)+O(ε²); and ρ_{Rot K}(φ) = ρ_K(φ−P), where N P/2 = π. In particular Rot K ≠ K for small ε. ∎
 
 **Proof of Theorem A.** Take K from Lemma 1 with ε small; property 2 follows from |ρ_K−sec β| ≤ C'ε in |Im φ| < ρ₁/N and Cauchy's estimates. ∎
 
@@ -58,7 +60,7 @@ It remains to prove Theorem E.
 
 ## 2. Formal solutions
 
-From now on e is as in Theorem E and κ := e''(0)/2 > 0. For a vector field V(ϑ)d/dϑ let σ_V be the time-one map of its flow.
+From now on e is as in Theorem E, κ = e''(0)/2 > 0. For a vector field V(ϑ)d/dϑ let σ_V be the time-one map of its flow.
 
 **Lemma 2.** There are real trigonometric polynomials X₁ = sin ϑ, X₂ = −(2κ/3) sin²ϑ, X₃, X₄, … with X_i(0) = X_i(π) = 0 and X_i(π−ϑ) = X_i(ϑ), such that for every M ≥ 1 and V = Σ_{i≤M} ε^iX_i
 
@@ -76,7 +78,7 @@ Let V_M = Σ_{i≤M}ε^iX_i be constructed, 𝓔[σ_{V_M}] = ½ε² sin 2ϑ + ε
 
 ## 3. The two orbit families
 
-*Notation.* M is a large integer, fixed at the end of Section 5; V = Σ_{i≤M}ε^iX_i, ν := V'(0) = ε+O(ε²). By symmetry V'(π) = −ν. We use ν as the small parameter; C, c > 0 are constants that do not depend on ε, on the step n of the iteration, and on x; K, K_0, K_1,… are positive integers which do not depend on ε and n. "ε small" may depend on all of them. Let e₁ = e and e₂(x) = e\*(x) = −e(−x); so e_i'(0) = 1, e₂''(0) = −2κ. For functions S on a strip put
+*Notation.* M is a large integer, fixed at the end of Section 5; V = Σ_{i≤M}ε^iX_i, ν := V'(0) = ε+O(ε²). By symmetry V'(π) = −ν. We use ν as the small parameter; C, c > 0 are constants that do not depend on ε, on the step n of the iteration, and on x; they may depend on e, on M and on the numbers η₀, ξ₁ fixed below. K_0, K_1, K_4 are positive integers which do not depend on ε, n and M. "ε small" may depend on all of them. Let e₁ = e and e₂(x) = e\*(x) = −e(−x); so e_i'(0) = 1, e₂''(0) = −2κ. For functions S on a strip put
 
  𝓛_i[S](x) = e_i(S(x+1)−S(x)) − e_i(S(x)−S(x−1)).
 
@@ -194,7 +196,7 @@ where r₁ > 0 does not depend on ε, ϱ, F_i, χ_i.
 
 such that for Ŝ_i = Θ(νx+ζ_i+Υ_i), ŵ = w+z the function ŵ∘Ŝ_i is holomorphic in Π_{H_i−ϱ} and |𝓛_i[Ŝ_i]−ŵ∘Ŝ_i| ≤ ν^{−15}ϱ^{−6}δ² ch^{−2} there.
 
-*Proof.* We omit the index i. In |Im x| < H−⅞ϱ let
+*Proof.* We omit the index i. F is real on ℝ and odd: S(−x) = π−S(x) gives 𝓛[S](−x) = −𝓛[S](x), and w(S(−x)) = w(−S(x)) = −w(S(x)). So Lemma 5 applies. In |Im x| < H−⅞ϱ let
 
  g = S'(z∘S−F), N(x) = Σ_{k≥0}g(x−k) = −Σ_{k≥1}g(x+k), b(x) = e_i'(S(x+1)−S(x)), B(x) = b(x)S'(x)S'(x+1), h = N/B,
 
@@ -230,7 +232,7 @@ and |ζ₁'| ≤ Cε²/ch, |ζ'| ≤ Cε², so |τ_s(x±1)−τ_s(x)| ≤ C/ch(x
 
 If this is true up to n, then δ_{n+1} ≤ ν^{−15}2^{6n+6}ν^{2K_4}2^{−40n} ≤ ν^{K_4}2^{−20(n+1)}. The increments Υ^{(n)} are bounded by ν^{−5}2^{2n+2}δ_n in the strip of width H_i^{(n+1)}+ϱ_n/8, so by Cauchy's estimates their derivatives of order ≤ 6 in Π_{H_i^{(n+1)}} are ≤ Cν^{K_4−5}2^{−12n}, and the same holds for ch·∂^j[Υ^{(n)}(x+1)−Υ^{(n)}(x)], j ≤ 1. The sum over n is ≤ ν^{K_4−6} ≤ τ. So (4.1) holds for n+1. The condition δ_n ≤ ν⁸ϱ_n³ is satisfied.
 
-Hence ζ_i^{(n)} → ζ_i^∞ uniformly in Π_{H_i\*−1}. Let S_i = Θ(νx+ζ_i^∞). As in the proof of Lemma 6, for x ∈ Π_{H_i\*−1} we have S_i(x) = S_i^{(n)}(x̃) with |x̃−x| ≤ Cν^{−1}Σ_{m≥n}sup|Υ^{(m)}| ≤ ϱ_n/8. So by (4.5) |z^{(n)}(S_i(x))| ≤ Cν^{−1}ϱ_n^{−2}δ_nch^{−2} for all n and x ∈ Π_{H_i\*−1}, and |z^{(n)}(ϑ)| ≤ Cν^{−1}ϱ_n^{−2}δ_n|sin²ϑ| for |ϑ| < r₁. Therefore w = w⁰+Σ_nz^{(n)} converges uniformly on the sets mentioned, and (3.1) follows by passing to the limit. ∎
+Hence ζ_i^{(n)} → ζ_i^∞ uniformly in Π_{H_i\*−1}. Let S_i = Θ(νx+ζ_i^∞). As in the proof of Lemma 6, for x ∈ Π_{H_i\*−1} we have S_i(x) = S_i^{(n)}(x̃) with |x̃−x| ≤ Cν^{−1}Σ_{m≥n}sup|Υ^{(m)}| ≤ ϱ_n/8. So by (4.5) |z^{(n)}(S_i(x))| ≤ Cν^{−1}ϱ_n^{−2}δ_nch^{−2} for all n and x ∈ Π_{H_i\*−1}, and |z^{(n)}(ϑ)| ≤ Cν^{−1}ϱ_n^{−2}δ_n|sin²ϑ| for |ϑ| < r₁. Therefore w = w⁰+Σ_nz^{(n)} converges uniformly on the sets mentioned (which are open; all z^{(n)} are single-valued modulo π), w^{(n)} → w and w^{(n)}∘S_i^{(n)} → w∘S_i locally uniformly in Π_{H_i\*−1}, and (3.1) follows by passing to the limit in 𝓛_i[S_i^{(n)}]−w^{(n)}∘S_i^{(n)} = O(δ_n). ∎
 
 ## 6. The fixed points; proof of Theorem E
 
@@ -238,7 +240,7 @@ Let S₁, S₂, w be as in Proposition 7. The functions S_i : ℝ → (0,π) are
 
 (6.1) σ(S₁(x)) = S₁(x+1) on (0,π), σ(−S₂(x)) = −S₂(x+1) on (−π,0), σ(0) = 0, σ(π) = π,
 
-and σ(ϑ+2π) = σ(ϑ)+2π. By (3.1), 𝓔[σ] = w on (0,π). On (−π,0) we have 𝓛₁[−S₂] = −𝓛₂[S₂] = −w∘S₂ = w∘(−S₂), so 𝓔[σ] = w there too. Hence 𝓔[σ] = w on ℝ, and w is π-periodic. σ is real-analytic on (0,π) and (−π,0). It remains to study it near 0 and π.
+and σ(ϑ+2π) = σ(ϑ)+2π. By (3.1), 𝓔[σ] = w on (0,π). On (−π,0) we have 𝓛₁[−S₂] = −𝓛₂[S₂] = −w∘S₂ = w∘(−S₂), so 𝓔[σ] = w there too. At the points of πℤ both sides vanish. Hence 𝓔[σ] = w on ℝ, and w is π-periodic. σ is real-analytic on (0,π) and (−π,0). It remains to study it near 0 and π.
 
 **Lemma 8.** After decreasing r₁ (independently of ε), for small ε there is a holomorphic function q⁰ in 𝔻 = {|ϑ| < r₁}, |q⁰−q_V| ≤ ν⁵|ϑ|², q_V := σ_V−id, such that σ(ϑ) = ϑ+q⁰(ϑ) for −r₁ < ϑ < r₁.
 
@@ -256,14 +258,24 @@ Let q₁(ϑ) = σ(ϑ)−ϑ for 0 < ϑ < r₁. By (3.1) it satisfies e(q₁(ϑ))�
 
 *Near π.* Let ρ(ϑ) = π−ϑ. From S_i(−x) = π−S_i(x) and (6.1), ρσρ = σ^{−1} modulo 2π. So near π, σ = ρσ^{−1}ρ is holomorphic by Lemma 8.
 
-*End of the proof of Theorem E.* So σ is a real-analytic diffeomorphism of ℝ which commutes with the shift by 2π, and 𝓔[σ] = w has the period π. It extends holomorphically to S₁(Π_{H₁\*−3/2}) and −S₂(Π_{H₂\*−3/2}) by (6.1), and to discs of a fixed radius about 0 and π. For small ε these sets contain Θ({|Im ξ| < η₀/2}), −Θ({|Im ξ| < η₀/2}) and the discs of radius r₁/2 about 0 and π, whose union (modulo 2π) contains a strip |Im ϑ| < ρ₁ with ρ₁ independent of ε. In the discs |σ−σ_V| ≤ Cν⁵ (near π by symmetry). On S₁(Π_{H₁\*−3/2}) write S₁ = S₁⁰∘(id+υ); then σ(S₁(x)) = S₁⁰(x+1+υ(x+1)) and σ_V(S₁(x)) = S₁⁰(x+1+υ(x)), so |σ−σ_V| ≤ Cν|υ(x+1)−υ(x)| ≤ Cν⁵; the same for S₂. Hence q = σ−id = q_V+O(ν⁵) = ε sin ϑ+O(ε²) in |Im ϑ| < ρ₁. ∎
+*End of the proof of Theorem E.* So σ is a real-analytic diffeomorphism of ℝ which commutes with the shift by 2π, and 𝓔[σ] = w has the period π. It extends holomorphically to S₁(Π_{H₁\*−3/2}) and −S₂(Π_{H₂\*−3/2}) by (6.1), and to discs of a fixed radius about 0 and π. For small ε these sets contain Θ({|Im ξ| < η₀/2}), −Θ({|Im ξ| < η₀/2}) and the discs of radius r₁/2 about 0 and π, whose union (modulo 2π) contains a strip |Im ϑ| < ρ₁ with ρ₁ independent of ε. (The extensions agree on overlaps: cover the strip by small discs about 0 and π and by rectangles symmetric to ℝ inside the lens domains; the overlaps are connected and meet ℝ.) In the discs |σ−σ_V| ≤ Cν⁵ (near π by symmetry). On S₁(Π_{H₁\*−3/2}) write S₁ = S₁⁰∘(id+υ); then σ(S₁(x)) = S₁⁰(x+1+υ(x+1)) and σ_V(S₁(x)) = S₁⁰(x+1+υ(x)), so |σ−σ_V| ≤ Cν|υ(x+1)−υ(x)| ≤ Cν⁵; the same for S₂. Hence q = σ−id = q_V+O(ν⁵) = ε sin ϑ+O(ε²) in |Im ϑ| < ρ₁. ∎
 
 ## 7. Remarks and checks
 
-* *Where N, p enter.* Only through e_N(x) = N cos²β tan(β+x/N), i.e. through κ = tan β/N. The parity of p is used in Lemma 1 (2β ≡ P modulo 2P), the condition κ ≠ 0 in (3.5) and (3.7). For κ = 0 (e odd up to a constant) the two time coordinates coincide to first order and the 2×2 system of Section 4 degenerates; so the nonlinearity of tan is essential. No uniformity in N, p is obtained, in agreement with the "not claimed" list.
-* *The trivial solutions.* σ with period π give Rot K = K. The solution above has σ−id = ε sin ϑ+…, which changes sign under ϑ → ϑ+π, so it is not of this kind; (1.3) gives the size of the difference.
+* *Where N, p enter.* Only through e_N(x) = N cos²β tan(β+x/N), i.e. through κ = tan β/N. The parity of p is used in Lemma 1 (2β ≡ P modulo 2P), the condition κ ≠ 0 in (3.5) and (3.7). For κ = 0 the two time coordinates coincide to first order and the 2×2 system of Section 4 degenerates, so this method needs κ ≠ 0. (If e is odd up to a constant, Theorem E is trivial: σ = time-one map of ε sin ϑ.) By (3.5) the admissible ε are extremely small; no attempt was made to get a realistic ε₀. No uniformity in N, p is obtained, in agreement with the "not claimed" list.
+* *The trivial solutions.* σ with period π give Rot K = K. The solution above has σ−id = ε sin ϑ+O(ε²), whose leading term changes sign under ϑ → ϑ+π, so it is not of this kind; (1.3) gives the size of the difference.
 * *Degenerate directions.* At the N directions θ with sin(Nθ/2) = 0 the tangent orbit closes after N steps: K contains in its boundary the vertices of a regular (star-)polygon circumscribed about B (for N = 4: a square). These are the fixed points 0, π of σ; near them σ is analytic by Lemma 8, not only smooth.
 * *Constants are not lost.* ν is kept fixed during the iteration: all corrections z have double zeros at 0 and π, so w'(0) = 2cosh ν−2 does not change, and the errors F_i stay O(ch^{−2}). The mean value of the orbit sums α_i (the mode j = 0, which cannot be corrected) is zero because all functions are odd.
 * *Loss of domain.* The strips shrink from H_i\* to H_i\*−1 in the time unit of the map, i.e. by O(ε) in the ϑ-plane; the losses 2^{6n} in Lemma 6 are absorbed by the quadratic convergence. The powers ν^{−15} are absorbed by the order M of the formal solution.
 
-*Numerical evidence* (`code_blind_A/newton_analytic.py`; nothing in the proof depends on it). A Gauss–Newton iteration for trigonometric polynomials q of degree 60, started from ε sin ϑ − (2κ/3)ε² sin²ϑ, gives for (N,p,ε) = (4,1,0.3), (6,1,0.5), (8,3,0.4) functions q with exponentially decreasing Fourier coefficients for which the antiperiodic part of 𝓔[σ] is about 3·10^{−11}, 10^{−11}, 10^{−8} on a finer grid. For the corresponding bodies the chord lengths, computed directly from ρ_K by root finding, satisfy max|ℓ_K(θ+2π/N)−ℓ_K(θ)| = 3·10^{−11}, 2·10^{−11}, 6·10^{−9}, while max|ρ_K−ρ_{Rot K}| = 0.21, 0.11, 0.60 and ℓ_K is not constant.
+*Numerical evidence* (`code_blind_A/newton_analytic.py`; nothing in the proof depends on it). A Gauss–Newton iteration for trigonometric polynomials q of degree 60, started from the formal solution with M = 2, converges for (N,p,ε) = (4,1,0.3), (4,1,0.6), (6,1,0.5), (8,3,0.15) to functions q with exponentially decreasing Fourier coefficients for which the π-antiperiodic part of 𝓔[σ] is ≤ 2·10^{−15} on a finer grid (the periodic part is 10^{−2}–10^{−1}). For ε = 0.6 the exponentially small effects e^{−π²/ε} ≈ 7·10^{−8} are far above this error, so they are really compensated. The corresponding bodies are convex (minimal curvature 0.53, 0.22, 0.49, 0.10). Their chord lengths, computed directly from ρ_K by root finding, satisfy max|ℓ_K(θ+2π/N)−ℓ_K(θ)| ≤ 5·10^{−15}, while max|ρ_K−ρ_{Rot K}| = 0.21, 0.43, 0.11, 0.24, and ℓ_K is not constant.
+
+## 8. Literature and what was used
+
+The literature was searched only after the proofs had been written (about 03:00 PT, 22 December 2026; the search for the planar problem in general had been made at 02:00 PT for the earlier report). No result came from a copy of this repository.
+
+* I found no planar pair of different bodies with equal tangent chords in print, neither smooth nor analytic; arXiv:2610.10229 (October 2026) calls the problem open even in the plane. Theorem A and Corollary B answer Problem 5 of the survey of Alfonseca, Nazarov, Ryabogin and Yaskin, and disprove the planar case (inner body a disc) of Conjecture 2 of Barker and Larman, also for real-analytic boundaries.
+* No contradiction with known results: if ℓ_K is constant, K is a disc (Santaló; Barker–Larman, Theorem 1), and here ℓ_K is not constant because K is not a disc; by Barker–Larman, Lemma 2, for two different bodies with equal tangent chords the number of steps of a closed tangent polygon is even, and here it is N.
+* A related but different situation is the equichordal point problem (M. Rychlik, Electron. Res. Announc. Amer. Math. Soc. 2 (1996), 108–123): there a curve would have to be a heteroclinic connection of a *given* algebraic map, and it does not exist. Here the map is not given: the function w (the chord function) is free, and it is used to close both connections.
+
+Used without proof: Cauchy's estimates, the maximum principle, Fourier series of periodic holomorphic functions, the residue theorem, the contraction principle, and the fact that a closed curve with positive curvature and total curvature 2π bounds a strictly convex body. No published theorem beyond textbooks is needed (no KAM or Nash–Moser theorem is quoted; the iteration is carried out in Section 5).
