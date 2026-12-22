@@ -7,17 +7,17 @@ Curated by Paata Ivanisvili
 
 ## Verdict: ACCEPT WITH FIXES — FATAL 0, MAJOR 0, MINOR 11
 
-All theorems, propositions, lemmas and remarks are correct as printed, and every proof is complete. The issues concern credit, literature and wording. The most important one is **m1**: the introduction lists "the uniformity in K for n = 2" as new, but it follows from Zbarsky's Theorem 1 by a three-line compactness argument.
+All numbered statements are correct as printed, and their proofs are complete. The issues concern credit, literature and wording. The most important one is **m1**: the introduction lists "the uniformity in K for n = 2" as new, but it follows from Zbarsky's Theorem 1 by a three-line compactness argument.
 
 `code_audit2/fixes.diff` (m1–m10, 19 replacements) and `code_audit2/optional_numbering.diff` (m11, 9 replacements, optional) apply with `patch -p1` in either order, separately or together. All three resulting versions compile with 0 warnings, no overfull or underfull boxes, 12 pages.
 
 ## 1. Mathematics, statement by statement
 
-I recomputed every inequality. Only the points where an error would have been possible are recorded.
+I recomputed every step by hand; only the points where an error would have been possible are recorded. The paper has no computer-assisted step.
 
 **Lemma 2.1.** (a) greedy choice, factor 3: `2r_l + r_i ≤ 3r_i`. (b), (c): constant `3^n 2^p p/(p−1)` recomputed; `f_λ ∈ L¹` because `f ∈ L^p`. (d) at Lebesgue points; `M^i f` is defined because `Mf ∈ L^p`. Constants do not depend on K. Correct.
 
-**Lemma 3.1** (the passage from averages to M). `S_{i+1} = 1_E + ψ∗S_i`. On E one uses `S_{i+1} ≤ S_J ≤ H` and `M^{i+1}1_E = 1`; outside E one uses `S_{i+1} = ψ∗S_i ≤ Hψ∗M^i1_E ≤ HM^{i+1}1_E`, the hypothesis being applied to `u = M^i1_E ≤ 1`. The bound `H` may be infinite only if J is, so there is no convergence question. Correct. The probabilistic comment after the lemma needs a small change (m4).
+**Lemma 3.1** (the passage from averages to M). `S_{i+1} = 1_E + ψ∗S_i`. On E one uses `S_{i+1} ≤ S_J ≤ H` and `M^{i+1}1_E = 1`; outside E one uses `S_{i+1} = ψ∗S_i ≤ Hψ∗M^i1_E ≤ HM^{i+1}1_E`, the hypothesis being applied to `u = M^i1_E ≤ 1`. `H ≤ J+1` is finite, so there is no convergence question. Correct. The probabilistic comment after the lemma needs a small change (m4).
 
 **Lemma 4.1** (new form of the proof, not covered by the earlier checks). (4.1): the set `¾z+¼L ⊂ L`, volume `4^{-n}|L|`, `⟨x,θ⟩ ≥ h/2`, so `E⟨X,θ⟩² ≥ 4^{-n-1}h²`. Log-concavity: `(1−t)K_x + tK_{x'} ⊂ K_{(1−t)x+tx'}` and Ball's (5.1) in dimension n(j−1). (4.3): from `f(x/λ) ≥ f(x)^{1/λ}f(0)^{1−1/λ}` one even gets `f ≤ f(0)e^{−q}` for q > 1. Formula `∫q^k e^{−q} = n(n+k−1)!|L|`; (4.4) from k = 0; the second moment bounds from k = 2: lower constant `1/(e² n! 4^{n+1})`, upper constant `e² n (n+1)!`. Comparison with (4.2) gives both inclusions with `a = 2^{n+1}e(n(n+1)!)^{1/2}`, because `n! ≤ n(n+1)!`. `c_1 ≤ a^{-1}`, `c_1 ≤ 1 ≤ C_1`. For j = 1 the level set is K although φ is not continuous. Uniform in K and j. Correct.
 
@@ -39,7 +39,7 @@ I recomputed every inequality. Only the points where an error would have been po
 
 **Lemma 8.2.** Minimum of a lower semicontinuous function; `ΔU_ε = 2nε`, so the gain is εnr² + O(r³). Isotropy is used with the factor 1/|K|, as defined. Correct.
 
-**Lemma 8.3** (shortened proof, unchecked before). Polar coordinates give the factor `4dλP(ξ_1>λ)`; total mass `2dE(ξ_1)_+² = 1`; second moment `3/(2(d+2))`. Bracket: `dR_*²/4 = 1/400`; Chebyshev at λ = 5/(√D|y|) gives `3D|y|²/(50(d+2))`. `[−b,b] ⊂ [t−√3r, t+√3r]` also for t < 0. `b/|y'| ≥ 0.2/10 = 1/50`. `1−D = 2−d`, and `|y|^{2−d}/|y| = |y|^{−D}`. `0.93(π/6)^{1/2}e^{0.605} = 1.2323`. Correct. Independent numerical values of A_rh(x) from the exact law of |y'| (`code_audit2/checks.py`): between 1.30 and 2.23 for z ∈ [1.1,1.5] and n = 30, 10², …, 10⁶; minimum near the limit 1.32 at z = 1.1.
+**Lemma 8.3** (shortened proof, unchecked before). Polar coordinates give the factor `4dλP(ξ_1>λ)`; total mass `2dE(ξ_1)_+² = 1`; second moment `3/(2(d+2))`. Bracket: `dR_*²/4 = 1/400`; Chebyshev at λ = 5/(√D|y|) gives `3D|y|²/(50(d+2))`. `[−b,b] ⊂ [t−√3r, t+√3r]` also for t < 0. `b/|y'| ≥ 0.2/10 = 1/50`. `1−D = 2−d`, and `|y|^{2−d}/|y| = |y|^{−D}`. `0.93(π/6)^{1/2}e^{0.605} = 1.2323`. Correct. Independent numerical values of A_rh(x) from the exact law of |y'| (`code_audit2/checks.py`): between 1.30 and 2.23 for z = 1.1, 1.2, …, 1.5 and n = 30, 10², …, 10⁶; for large n the minimum is 1.32, at z = 1.1.
 
 **Proposition 6.** (i)–(iii) correct; (iii) uses Lemma 8.1(b) with b = μ(R), E = RB. (iv): on |x| = 1 the comparison function is at most `R_*^{n−2}(1+0.2χ) ≤ w`, on |x| = R it is ≤ 0; `(|x|²−1)(|x|+1)^{-n}|x|^{n−2} = (1−|x|^{−2})(1+|x|^{−1})^{−n}`; `P(1.1<|Z|<1.5) = 0.1377`; `0.2·0.6·0.13 = 0.0156 > 0.01`; `2n/R_* = 20n√d = Γ`. Conclusion: `n/β > (n−1)/(n−3)` iff `(n−1)log1.01/logΓ > 2`, true from n = 3019 on. So p_0(K) ≤ (n−1)/(n−3) < q_0(K) for large n, and p_0 and q_0 do differ. Correct.
 
@@ -47,7 +47,7 @@ I recomputed every inequality. Only the points where an error would have been po
 
 ## 2. Credit and sources
 
-Opened: the archived poster of 2013, Korry (full text), Kinnunen–Martio (text of the online copy), Koosis 1983, arXiv:1602.05895, 1807.04399, 1908.08425, 1908.08487, math/0409017, 2609.12440, 2610.10247, 2612.32660, Ball, Lovász–Vempala, and `paper/mini-observations`. Bibliographic data compared with the publishers' records.
+Read: the archived poster of 2013, arXiv:1602.05895, 1807.04399, 1908.08425, 1908.08487, math/0409017, Korry, Kinnunen–Martio (text of an online copy). Read in part: Koosis 1983 (pp. 79–81), Ball (Lecture 5), Lovász–Vempala (Theorem 5.14, authors' version), `paper/mini-observations` (Section 3), arXiv:2601.19272 and 2210.00526 (statements, proof of Lerner's Theorem 1.1), Wang–Yan (statements), arXiv:2609.12440, 2610.10247, 2612.32660 (introductions). Not read: Lerner 2010, Fiorenza 1987. Bibliographic data compared with the DOI records of the publishers where they exist, otherwise with the documents or with later papers.
 
 | citation | result |
 |---|---|
@@ -60,7 +60,7 @@ Opened: the archived poster of 2013, Korry (full text), Kinnunen–Martio (text 
 | [Ba, (5.1)], [LV, Theorem 5.14], [Four, Proposition 3.1] | correct |
 | three preprints of 2026 on norms | exist, titles and authors correct |
 
-Searches (arXiv listings and full text, web, citing works; 21 December 2026) found no earlier or competing proof of Theorem 1 for n ≥ 3, nor of Theorem 3 or Propositions 4(b), 5, 6. Missing related work: see m2, m3.
+Searches on 21 December 2026 (arXiv titles and abstracts, web, lists of works citing [IJN17], [IZ], [PL], [Zb], [Le], [Ko], [MS]) found no earlier or competing proof of Theorem 1 for n ≥ 3, nor of Theorem 3 or Propositions 4(b), 5, 6. Missing related work: see m2, m3.
 
 ## 3. Issues and replacement texts
 

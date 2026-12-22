@@ -189,3 +189,62 @@ the flow uses at most a fraction `CΛ2^{-k_0A}` of the capacity.   (12)
 
 *Check against Lemma 3.* For `σ <= d/(d-1)` there is no `a` with `d/σ < a < d-1`, so the construction is impossible, as it must be. For `d = 2` the condition `σ > 2` never holds.
 
+---
+
+## 5. How this bears on N049
+
+- The sheet asks: let `p, q ∈ (1,∞)` with `1/p + 1/q > 1`; do unbuffered `(p,q')`- and `(q,p')`-accretive systems for `T` and `T*` imply that `T` is bounded on `L^2(R^d)` with norm controlled by the implied constants? **Theorem 1 answers yes for `d = 1` and `d = 2`, for all exponents, and for `d >= 3` when `1/p + 1/q <= d/(d-1)`.**
+- *What was known.* Sub-duality `1/p + 1/q <= 1`: Auscher–Yang, Auscher–Routin. Beyond duality without buffer: Martikainen–Mourgoglou–Tolsa (antisymmetric kernels) and Merlo–Mourgoglou–Puliatti (general kernels), for `p, q ∈ (1,2]` and `1/p + 1/q < 1 + 1/(d max{p,q})`. Merlo–Mourgoglou–Puliatti describe this as solving Hofmann's problem "in `R` for `p,q ∈ (1,2]`".
+- *What is new.* For `d = 1`: pairs with `max{p,q} > 2` and `1/p + 1/q > 1` (for `p, q <= 2` the range agrees with theirs; the proof is new and works with one dyadic grid). For `d = 2`: everything outside `p, q <= 2`, `1/p + 1/q < 1 + 1/(2 max{p,q})`; for example all `p = q` in `(1, 3/2]`. For `d >= 3`: the known range is strictly inside `1/p + 1/q <= d/(d-1)`, because `1/(d max{p,q}) < 1/d < 1/(d-1)`.
+- *Part 1.* Proposition B (range `1 + 1/d`) is contained in Theorem 1, since `d/(d-1) = 1 + 1/(d-1) > 1 + 1/d`. Its proof is shorter and uses the buffered theorem [HN, Theorem 2.10] instead of [HN, Theorem 2.13].
+- *What stays open:* `d >= 3` and `1/p + 1/q > d/(d-1)` (for example `p = q <= 2(d-1)/d`, so `p = q <= 4/3` for `d = 3`). By Proposition 4 the present method stops exactly there.
+
+## 6. Literature
+
+*Read:* as in Part 1, Section 6 (Hytönen–Nazarov, Martikainen–Mourgoglou–Tolsa, Merlo–Mourgoglou–Puliatti v1 and v2, Auscher–Routin, Auscher–Yang, Hofmann, Hytönen–Martikainen, Lacey–Vähäkangas, Lacey–Martikainen, and others). *Additional searches for Part 2:* web searches for the removal of the buffer in dimension two, for a Cotlar inequality without buffer beyond duality, and for the exponent `d/(d-1)` in local Tb theorems. No paper with the statement of Theorem 1, Proposition 2 or Lemma 3 was found. The withdrawn preprint Lacey–Vähäkangas, arXiv:1206.2861, claimed the unbuffered statement for all exponents; it was withdrawn because of "a casual use of the classical Cotlar inequality", which is exactly the point where Proposition 2 is needed.
+
+*Relation to earlier methods.* Martikainen–Mourgoglou–Tolsa also prove a Cotlar inequality without buffer, by choosing the cube with a small boundary for `|b_Q|^p`; the test functions must then exist for all cubes, and the cube is chosen for `b_Q` only. Here the cube is fixed (one dyadic grid) and the cut-off inside it is adapted to *both* test functions. The distance with free travel through the bad cubes is, as far as we know, new in this context.
+
+*Verdicts:* Lemma 3, Proposition 2, Theorem 1, Proposition 4: **NEW AS FAR AS WE CAN TELL**. *Credit:* the reduction to maximal truncations and the local Tb theorem for them are due to Hytönen and Nazarov; the idea to replace the buffer by a Cotlar inequality with modified data goes back to Martikainen, Mourgoglou and Tolsa.
+
+## 7. What an auditor should attack hardest
+
+1. The black box [HN, Theorem 2.13]: the hypotheses are `(p_0,u)`-accretive systems for `T_#` and `(T*)_#` without buffer, one dyadic grid, kernel bounded qualitatively; the truncation at infinity in Section 3 supplies the qualitative `L^2` bound.
+2. Lemma 3, Step 2 (iv): `u(x) >= dist(x,R^c) - ϑ` (the paths may enter and leave the bad set many times; only the sum of the diameters matters).
+3. Lemma 3, Steps 4 and 5: the case `e = 0` (the endpoint `1/p+1/q = d/(d-1)`, `d >= 3`), where summability over scales comes only from the factor `ω`; and `d = 2` with `1/p + 1/q` close to `2`.
+4. Proposition 2, Step 4: only the unbuffered testing condition for `T*β_R` on `R` is used; `b` may live outside `R` but inside `3R`.
+5. Theorem 1: the exchange of `T` and `T*` (the condition on `p, q` is symmetric).
+6. Proposition 4: the capacity estimates (11)–(13), in particular that the long-range pairs are `>= C_0h` apart and are not used elsewhere, and that `δ` is chosen after `h` and `k_0`.
+
+## 8. Proposed sheet text (LaTeX)
+
+```latex
+\section{Our progress}
+\begin{theorem*}
+Let $T$ be as above and let $p,q\in(1,\infty)$; if $d\ge3$, assume moreover $\frac1p+\frac1q\le\frac d{d-1}$. If $T$ has a
+$(p,q')$-accretive system and $T^*$ has a $(q,p')$-accretive system, not necessarily buffered, then $T$ is bounded on
+$L^2(\R^d)$, with norm controlled by $d,\alpha,p,q$ and the implied constants. In particular, for $d=1$ and $d=2$ the
+buffering is redundant for all $p,q\in(1,\infty)$. The same holds for the truncations $T_\delta$, uniformly in $\delta>0$.
+\end{theorem*}
+\begin{proof}[Proof in brief]
+By \cite[Theorem~2.13]{HN20} it suffices to show the Cotlar-type inequality
+$1_QT_\#b^1_Q\lesssim M_pb^1_Q+M_{q'}(1_QTb^1_Q)$ on every dyadic cube $Q$ and the dual one. Fix $x_0\in Q$ and a truncation
+level comparable to $\ell(R)$, $x_0\in R\subset Q$ dyadic, and test with $\eta b^2_R$ instead of $b^2_R$, where $0\le\eta\le1$
+vanishes outside $R$ and equals $1$ on most of $R$. The testing condition for $T^*b^2_R$ on $R$ controls everything except
+$\int_{3R}\int_R|b^1_Q(x)||b^2_R(y)||\eta(x)-\eta(y)||x-y|^{-d}dy\,dx$. Let $F=|b^1_Q|^p1_{3R}+|b^2_R|^q1_R$ (normalized), and call
+a dyadic cube $P$ bad if $\int_{3P}F\ge L\ell(P)$. The bad cubes are contained in cubes whose diameters have sum $\lesssim\ell(R)/L$.
+Let $\eta$ be a small multiple (cut off at $1$) of the distance to $R^c$ measured along paths that may pass through the bad cubes
+for free. Then $\eta$ is constant on bad cubes, and the good cubes at scale $2^{-k}\ell(R)$ contribute at most
+$2^{-ke}\int F\,\omega(2^{-k(d-1)}F)$, $e=d-(d-1)(\frac1p+\frac1q)\ge0$, with $\omega(t)=\min(t,1/t)^c$; the sum over $k$ is bounded.
+\end{proof}
+\noindent\textbf{Limit of the method.} For $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$ there are $b^1_Q,b^2_R$ (concentrated near a fine
+grid of lines) for which every cut-off $\eta$ makes the double integral arbitrarily large. So a further idea is needed there.
+
+\noindent\textbf{Novelty and credit.} We found no earlier result without buffering beyond $p,q\in(1,2]$,
+$\frac1p+\frac1q<1+\frac1{d\max\{p,q\}}$ \cite{MMT18,MMP26}. The proof uses the theorem for maximal truncations of
+Hyt\"onen and Nazarov \cite{HN20} as a black box.
+
+\noindent\textbf{What remains.} $d\ge3$ and $\frac1p+\frac1q>\frac d{d-1}$.
+```
+
+Bibliography entries needed: [HN20], [MMT18], [MMP26], all already in `problem.tex`.
