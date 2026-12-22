@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # STATUS: `paper/spherical-harmonics-nodal-count`
 
-**Status: draft 1, before the paper audits** (22 December 2026, 07:32 PT).
+**Status: draft 1, before the paper audits** (22 December 2026, 07:30 PT).
 
 - Title: *The number of nodal components of spherical harmonics*. Problem N089. 18 pages, `amsart`, 34 references, one figure.
 - Targets: `targets/spherical-harmonics-count-upper` (upper bounds) and `targets/spherical-harmonic-components` (lower bounds, local theorem).
@@ -10,8 +10,8 @@ Curated by Paata Ivanisvili
 
 | file | md5 |
 |---|---|
-| `main.tex` | 9aa845c80d61f1102701da5b31fcf748 |
-| `main.pdf` (contains a time stamp, so its md5 changes with every build) | cb4ad2be433591f1a99a8c57f8bca678 |
+| `main.tex` | 31c741f344743c1fb2e8bcf7eb45f934 |
+| `main.pdf` (contains a time stamp, so its md5 changes with every build) | adacc3f12388ee502cdfb499fc001da0 |
 | `anc/certify_constant.py` | 4b419352db479717ac3ef5ad2bdb77c1 |
 | `anc/certify_constant.txt` (its output) | 635194d58b728d8f69373cb54cedb96e |
 
@@ -44,7 +44,7 @@ The fixes required by the hostile audits are in the text: Jung 2020, Leydold 199
 2. **Theorem 4(b), the maximum of two terms.** B proves both lower bounds for the length of a component and states the sum lambda^2|T|/(4 pi j) + lambda|T|/(2s). Division of the total length by the smaller bound gives the maximum. This one-line step had one reader only; the complete proof is in Sections 6.2 and 6.3.
 3. **Theorem 6** is proved without explicit bounds for n. The o(1) terms are in (A1)–(A3), (8.5), (8.6). The order of the limits is: eta -> 0 first, then theta_a and theta_b.
 4. **Section 8.7:** theta_* > arcsin(1/28) by hand (new, five lines), and 0.00108 < c_0 < 0.00109 by the certificate, which is a new program (integers and fractions, directed rounding). The value agrees with the earlier interval computation, c_0 = 0.0010820722...
-5. **Remark 8.7** (the neighbourhood in Theorem 8 does not contain a ball of radius C/n) follows from (8.3) and (8.7). The companion paper has the stronger radius 2n^-6.
+5. **Remark 8.8** (every odd s >= 3 in place of 7, degrees divisible by 4s): the general proof is in `blind_reconstruction_T4_L1.md` of L only; that s = 7 is the best choice is numerical. **Remark 8.7** (the neighbourhood in Theorem 8 does not contain a ball of radius C/n) follows from (8.3) and (8.7). The companion paper has the stronger radius 2n^-6.
 6. **Theorem 1:** the bound 1 + (n-1)/sin theta_n is stated whenever N(f) is odd (B, remark in Section 4); the hostile audit covers odd n.
 
 Points that a referee should check first: Lemma 5.1 (the interpolation argument with constants that do not depend on the positions of the sign changes), Steps 2, 3 and 5 in Section 5.3, Lemma 8.2 (the lower bound for the amplitude), condition (A3), Lemma 8.3(d), and (2) in Section 9.3.
@@ -62,7 +62,7 @@ Theorem 6, Corollary 7, Theorem 8 and Proposition 2.4 are also in the companion 
 
 ## Literature
 
-Checked in Crossref: all journal references except Schmidt 1943, Szegő 1975, Ambrosio–Fusco–Pallara, Maggi (theorem numbers of Szegő and Maggi were read in the text) and Leydold's thesis (page numbers taken from the companion paper). V. N. Karpushkin's papers were seen only through reviews and quotations. The relation of Lemma 5.1 to Nazarov–Polterovich–Sodin 2005, formulas (1.7) and (7.1), was read in arXiv:math/0402412.
+The data of all journal articles were checked in Crossref (for Peetre 1957 and Whitney 1957 it gives only the first page; for Bourgain 2015 it has no volume and pages, they are taken from the companion paper). The theorem numbers of Szegő (8.1.2) and Maggi (14.1) were read in the books, those of Gichev, Jung, Leydold 1996, Eremenko–Jakobson–Nadirashvili, Bérard–Helffer 2014, Jakobson–Mangoubi and Nazarov–Polterovich–Sodin in the arXiv versions or in the published text. Not seen: Leydold's thesis (theorem and page numbers from the companion paper) and V. N. Karpushkin's papers (known only through reviews and quotations). Ambrosio–Fusco–Pallara: theorem numbers from the blind reconstruction.
 
 ## Sources used (md5)
 

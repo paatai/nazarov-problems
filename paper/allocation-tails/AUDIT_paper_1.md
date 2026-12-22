@@ -47,7 +47,7 @@ The other proofs (Lemmas 2.2, 3.2–3.5, 4.1–4.4, Steps 1–3 of Section 4.7, 
 
 ## 4. Claims, sources, credit
 - Abstract, introduction and theorems claim what is proved and what the sheets N066 and N067 record; for N_z the paper says that the order is open.
-- Opened and compared: arXiv:math/0510654v3 (Theorems 1.2–1.6 and 4.3, Lemmas 2.4–2.6, 3.1, 7.2, Claim 5.3, Sections 8.2, 9 and 12.3 with the quotation), the companion papers (Lemmas 7.3 and 7.4, Theorem A, the bounds for N_z, the notes in the last section, the length of the curves), arXiv:0903.4647 (Theorem 1.2), arXiv:2305.17586 (Theorems 1.1 and 1.13), arXiv:2510.06821 (Theorem 1.1). All statements are used as they stand there, except for MINOR 2. Bibliographic data agree with Crossref. Not opened: [AW09], [Koo88], [Nad92], [PdM82], [Ran95], [Sid67].
+- Opened and compared: arXiv:math/0510654v3 (Theorems 1.2–1.6 and 4.3, Lemmas 2.4–2.6, 3.1, 7.2, Claim 5.3, Sections 8.2, 9 and 12.3 with the quotation), the companion papers (Lemmas 7.3 and 7.4, Theorem A, the bounds for N_z, the notes in the last section, the length of the curves), arXiv:0903.4647 (Theorem 1.2), arXiv:2305.17586 (Theorems 1.1 and 1.13), arXiv:2510.06821 (Theorem 1.1), [Abr22] (Theorem 1; densities per zero there). All statements are used as they stand there, except for MINOR 2. Bibliographic data agree with Crossref. Not opened: [AW09], [Koo88], [Kul97], [Nad92], [PdM82], [Ran95], [Sid67]; the statements quoted from them are standard and are applied with their hypotheses.
 - Three web searches (22 December 2026): no result on the tails of N_z or M. An independent preprint on the mean of N_z is credited on sheet N065; it says nothing about tails.
 
 ## 5. Form

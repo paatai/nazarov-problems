@@ -6921,7 +6921,7 @@ problems:
   - entropy inequalities
   - computer-assisted proofs
   recorded: '2026-12-22 00:54 PT'
-  recorded_commit: 'c6917181'
+  recorded_commit: 'fdfcab81'
 - id: N194
   slug: invariant-random-colourings-of-cayley-graphs-lyo
   title: Invariant random χ-colourings of Cayley graphs (Lyons–Schramm)
