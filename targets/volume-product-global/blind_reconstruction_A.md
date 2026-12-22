@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A: the fifth Busemann–Petty problem in high dimensions, and the volume product of intersection bodies
 
-**State of this file: FIRST VERSION, 22 December 2026, 11:43 PT.** Statements: `blind_statements_A.md`, md5 94b186d535f207cf6142cfe07d3f7a0c.
+**State of this file: FINAL, 22 December 2026, 12:01 PT** (first version with the complete proofs: 11:43 PT; since then no argument changed; added: the idea, Sections 7 and 8, small corrections of wording). Statements: `blind_statements_A.md`, md5 94b186d535f207cf6142cfe07d3f7a0c.
 
 | statement | verdict | level | where |
 |---|---|---|---|
@@ -196,7 +196,7 @@ Since |μ₂λ₂| ≤ 3, the degree 2 contributes at most C(δ/n² + Λ²δ^{3/
 
 * `check_formulas.py`: the Jacobian (3.1) agrees with finite differences for random functions in dimension 3, 4, 6, 9 (six digits); the formula for 𝒦 (symbolically); ∫𝒦P_kdϖ = μ_k²λ_k² for k = 2, …, 8; the quotient in Lemma 1 stays bounded for n = 20, 50, 100, 200; (1.1).
 * `check_prop2.py`: 48 bodies of revolution in dimension 5, 20, 80, 300, up to the boundary of convexity. With D = −log(|L||L°|/κ_n²): D/η ≤ 0.15 and n⟨b−a⟩/η ≤ 1.1, with no growth in n; ⟨J⟩ = 1.
-* `check_cube.py`: K a cube, Monte Carlo over directions u (RESULTCUBE).
+* `check_cube.py`: K a cube, Monte Carlo over directions u in dimension n = 20, 40, 80, 160. n·D = 0.47, 0.51, 0.53, 0.47 (sampling error about 0.07 for n = 160; predicted limit 0.54), and n²⟨b−a⟩ = 0.90, 0.99, 1.00, 1.06 (predicted limit 1.08).
 
 ## 8. Literature (searched 11:50–11:54 PT, after the proofs were on file)
 

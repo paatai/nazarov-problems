@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # N233: polynomials with few terms and random sparse spectrum — reduction to a deterministic small-ball statement, and the bound for large sets (constructor A)
 
-Problem: N233 (Nazarov's list, problem 5). Started 10:32 PT, this version 12:20 PT, Tuesday 22 December 2026.
+Problem: N233 (Nazarov's list, problem 5). Started 10:32 PT, this version 12:09 PT, Tuesday 22 December 2026.
 Files: `SKETCH.md`, `blind_statements_A.md`, `blind_hints_A.md`, this file.
 
 **Status: PARTIAL.** For polynomials with few terms (at most (log n)^{1/3}, respectively c(log n/log log n)^{1/2}) the question is reduced exactly, up to one exceptional value of p, to a deterministic statement (D_β) about Laurent polynomials on tori (Theorem 4, Corollary 5): there is a number β* ∈ [0, 1/2], defined without probability, such that the sparse form of the question holds for p < 1 − β* and Nazarov's question has a negative answer for p > 1 − β*. In particular a positive answer to N233 for a single p ∈ (1/2, 1) would imply a uniform small-ball bound for all Laurent polynomials whose exponents form a union of two linearly independent sets, which is a torus form of Nazarov's union question (N132) for two Sidon sets. Unconditionally we prove the desired inequality for polynomials with few terms and all sets E with μ(E) > 1 − 1/k(p), k(p) = ⌊1/(1−p)⌋ + 1 (Theorem 3). **Not claimed:** (D_β) for any β ≤ 1/2, hence not the sparse form of the question for any p > 1/2; anything for polynomials with more than about (log n)^{1/2} terms (except Theorem 4(b)); step 5 of the outline.
@@ -97,7 +97,7 @@ So P(x) = Σ_{a∈S}c_ae(ax) = Q(xθ) with Q(y) = Σ_a c_ae(⟨M_a,y⟩). The ne
  |∫_T φ(P)dμ − ∫_{T^t}φ(Q)dHaar| ≤ 2^{−L},
 and for every λ > 0: μ{|P| ≤ η} ≤ e( Haar{|Q| ≤ λη} + e^{−λ²} + 2^{−L} ).
 
-*Proof.* Identify C with R², ⟨ξ,u⟩ = Re(ξ̄u). Then φ(u) = ∫_{R²}ρ(ξ)e^{i⟨ξ,u⟩}dξ with the probability density ρ(ξ) = (η²/4π)e^{−η²|ξ|²/4}. So the two integrals are ∫ρ(ξ)Ψ_P(ξ)dξ and ∫ρ(ξ)Ψ_Q(ξ)dξ, Ψ_P(ξ) = ∫_T e^{i⟨ξ,P⟩}dμ, Ψ_Q(ξ) = ∫_{T^t}e^{i⟨ξ,Q⟩}dHaar. Fix ξ, put z_a = |ξ||c_a| and β_a = arg c_a − arg ξ. Then ⟨ξ,P(x)⟩ = Σ_a z_a cos(2πax + β_a), and the Jacobi–Anger expansion e^{iz cos φ} = Σ_{m∈Z}i^mJ_m(z)e^{imφ} gives, with absolute convergence (|J_m(z)| ≤ (z/2)^{|m|}/|m|! for z ≥ 0),
+*Proof.* Identify C with R², ⟨ξ,u⟩ = Re(ξ̄u). Then φ(u) = ∫_{R²}ρ(ξ)e^{i⟨ξ,u⟩}dξ with the probability density ρ(ξ) = (η²/4π)e^{−η²|ξ|²/4}. So the two integrals are ∫ρ(ξ)Ψ_P(ξ)dξ and ∫ρ(ξ)Ψ_Q(ξ)dξ, Ψ_P(ξ) = ∫_T e^{i⟨ξ,P⟩}dμ, Ψ_Q(ξ) = ∫_{T^t}e^{i⟨ξ,Q⟩}dHaar. Fix ξ, put z_a = |ξ||c_a| and β_a = arg c_a − arg ξ. Then ⟨ξ,P(x)⟩ = Σ_a z_a cos(2πax + β_a), and the Jacobi–Anger expansion e^{iz cos φ} = Σ_{m∈Z}i^mJ_m(z)e^{imφ} gives, with absolute convergence (|J_m(z)| ≤ (z/2)^{|m|}/|m|! for z ≥ 0, by J_{−m} = (−1)^mJ_m and |J_ν(x)| ≤ |x/2|^ν/Γ(ν+1) for ν ≥ −1/2, x ∈ R, DLMF 10.14.4),
  e^{i⟨ξ,P(x)⟩} = Σ_{κ∈Z^S} b_κ e(ℓ(κ)x), e^{i⟨ξ,Q(y)⟩} = Σ_{κ∈Z^S} b_κ e(⟨Σκ_aM_a, y⟩), b_κ = Π_a i^{κ_a}J_{κ_a}(z_a)e^{iκ_aβ_a}.
 Integration gives Ψ_P(ξ) = Σ_{κ∈Λ(S)}b_κ and Ψ_Q(ξ) = Σ_{κ∈Γ}b_κ (Lemma 3.1(iv)); Γ ⊂ Λ(S), and every κ ∈ Λ(S)∖Γ has ‖κ‖₁ > L. Therefore
  |Ψ_P(ξ) − Ψ_Q(ξ)| ≤ Σ_{l>L} Σ_{‖κ‖₁=l} Π_a (z_a/2)^{|κ_a|}/|κ_a|! ≤ Σ_{l>L} Σ_{j∈N_0^S, Σj_a=l} Π_a z_a^{j_a}/j_a! = Σ_{l>L}(Σz_a)^l/l! ≤ Σ_{l>L}(|ξ|s^{1/2})^l/l!,
@@ -141,9 +141,9 @@ and P(X = 0) ≤ Var X/(EX)² → 0. If X ≥ 1, take P = P_θ for a θ with Σ(
 
 *R({a_v}) ≤ 1/(2β−1).* Let r ≠ 0 have h ≥ 1 representations r = a_{v_i} − a_{v_i'} with different pairs. By the choice of K, v_i − v_i' = w ≠ 0 does not depend on i, so the v_i are different, and v_i' = v_i − w. Let Y = {v_i} ∪ {v_i − w} ⊂ M, and consider the graph on Y with the h edges {v_i, v_i−w}. All its edges have the form {y,y−w}, so it is a disjoint union of q ≥ 1 paths {y, y−w, …, y−ew} (there are no cycles because w ≠ 0), and |Y| = h + q, h ≥ q, rank Y ≤ q + 1 (one point of each path and w). Since rank Y ≥ β|Y|, q + 1 ≥ β(h+q) ≥ 2βq, so q ≤ 1/(2β−1), and h ≤ (q+1)/β − q = (1+q(1−β))/β ≤ 1/(2β−1).
 
-*Small balls on T.* Nazarov [N93, Theorem 3.6]: C(E,Λ) ≤ exp{B(ε,R(Λ))μ(E)^{−2−ε}} for every ε > 0. With Λ = {a_v}, ε = 1, B = B(1,⌊1/(2β−1)⌋) and E = {|P_θ| < η}, P_θ(x) = Σc_ve(a_vx), ‖P_θ‖ = 1, we get 1 ≤ C(E,Λ)η² if μ(E) > 0, that is, μ(E) ≤ ν(η) := (B/(2log(1/η)))^{1/3} for 0 < η < 1.
+*Small balls on T.* Nazarov [N93, Theorem 3.6]: if R(Λ) < ∞, then C(E,Λ) ≤ exp{B(ε,R(Λ))μ(E)^{−2−ε}} for every ε > 0 and every E with μ(E) > 0. Let R₀ = ⌊1/(2β−1)⌋ and B = max_{R≤R₀}B(1,R). With Λ = {a_v}, E = {|P_θ| < η}, P_θ(x) = Σc_ve(a_vx), ‖P_θ‖ = 1, we get 1 ≤ C(E,Λ)η² if μ(E) > 0, that is, μ(E) ≤ ν(η) := (B/(2log(1/η)))^{1/3} for 0 < η < 1. ν does not depend on t, M, c.
 
-*Back to the torus.* Let κ > 0. Choose h as in Step 2 of 4.2, g = h(|Q_c|) and a trigonometric polynomial g₁ with ‖g−g₁‖_∞ ≤ κ and frequencies of size at most K₁; let θ be as above with K ≥ K₁. As in (4.1), Haar{|Q_c| ≤ η/2} ≤ ∫g ≤ ∫g₁ + κ = ∫_Tg₁(xθ)dx + κ ≤ μ{|P_θ| < η} + 2κ ≤ ν(η) + 2κ. The left side does not depend on κ, so ω_β(η/2) ≤ ν(η) → 0. ∎
+*Back to the torus.* Let τ > 0. Choose h as in Step 2 of 4.2, g = h(|Q_c|) and a trigonometric polynomial g₁ with ‖g−g₁‖_∞ ≤ τ and frequencies of size at most K₁; let θ be as above with K ≥ max(K₁, 4max_{v∈M}|v|_∞). As in (4.1), Haar{|Q_c| ≤ η/2} ≤ ∫g ≤ ∫g₁ + τ = ∫_Tg₁(xθ)dx + τ ≤ ∫_Tg(xθ)dx + 2τ ≤ μ{|P_θ| < η} + 2τ ≤ ν(η) + 2τ. The left side does not depend on τ, so ω_β(η/2) ≤ ν(η) → 0. ∎
 
 **4.4. Proof of Corollary 5.** (i) If p < 1−β*, choose α ∈ (β*,1−p); there is β' < α with (D_{β'}), so (D_α) holds, and (a) applies. If p > 1−β*, choose β ∈ (1−p,β*); (D_β) fails by the definition of β*, and (b) applies. (ii) If (D_{1/2}) failed, (b) with β = 1/2 > 1−p₀ would show that 𝒮(p₀) fails and that N233 has a negative answer for p₀. By Horn's theorem 𝒞_{1/2} consists of the (t,M) for which M is a union of two linearly independent sets. ∎
 
@@ -151,20 +151,20 @@ and P(X = 0) ≤ Var X/(EX)² → 0. If X ≥ 1, take P = P_θ for a θ with Σ(
 
 ## 5. Remarks
 
-**5.1 (what is known on (D_{1/k})).** For k ∈ N and 0 < ε < 1/k there is δ > 0 with ω_{1/k}(δ) ≤ 1 − 1/k + ε. *Proof.* By Horn's theorem M is a union of k linearly independent sets M_i. For θ as in 4.3 with K ≥ 4max|v|_∞, the sets {a_v: v∈M_i} have R ≤ 1: a coincidence a_{v_1}−a_{v_1'} = a_{v_2}−a_{v_2'} ≠ 0 gives v_1 + v_2' = v_1' + v_2, and linear independence gives equal multisets, so equal pairs. Apply Corollary 2 of `zygmund-union-large-sets` to P_θ and return to the torus as in 4.3. ∎ So for β ≤ 1/2 what is missing is exactly the passage from "small on at most a fraction 1 − 1/k + ε" to "small on a small set".
+**5.1 (what is known on (D_{1/k})).** For k ∈ N and 0 < ε < 1/k there is δ > 0 with ω_{1/k}(δ) ≤ 1 − 1/k + ε. *Proof.* By Horn's theorem M is a union of k linearly independent sets M_i. For θ as in 4.3 with K ≥ 4max|v|_∞, the sets {a_v: v∈M_i} have R ≤ 1: a coincidence a_{v_1}−a_{v_1'} = a_{v_2}−a_{v_2'} ≠ 0 gives v_1 + v_2' = v_1' + v_2, and linear independence gives equal multisets, so equal pairs. Apply Corollary 2 of `zygmund-union-large-sets` to P_θ and return to the torus as in 4.3. ∎ Since 𝒞_β ⊂ 𝒞_{1/⌈1/β⌉}, for every β > 0 and ε > 0 there is δ > 0 with ω_β(δ) ≤ 1 − 1/⌈1/β⌉ + ε. What is missing for β ≤ 1/2 is ω_β(η) → 0.
 
-**5.2 (relation to N132).** If the small-ball form of Nazarov's union question for two sets with R ≤ 1 has a positive answer (μ{|f| < η‖f‖} ≤ ν(η) → 0 for all f with spectrum in a union of two such sets), then (D_{1/2}) holds with ω_{1/2}(η/2) ≤ ν(η); the proof is that of 5.1. So (D_{1/2}) is a torus form of N132 for two Sidon sets, and by Corollary 5(ii) it is necessary for a positive answer to N233 for any p > 1/2.
+**5.2 (relation to N132).** If the small-ball form of Nazarov's union question for two sets with R ≤ 1 has a positive answer (μ{|f| < η‖f‖} ≤ ν(η) → 0 for all f with spectrum in a union of two such sets), then (D_{1/2}) holds with ω_{1/2}(η/2) ≤ ν(η); the proof is that of 5.1. So (D_{1/2}) is a torus form of N132 for two Sidon sets, and by Corollary 5(ii) it is necessary for a positive answer to N233 for any p > 1/2. Section 6 of `paper/zygmund-union-large-sets` ("A model on T^n") proposes a torus model of N132 with exponents in {0,…,b−1}^n and R ≤ R₀ in Z^n, and records two special cases in which a small-ball bound holds that does not depend on n (exponents in a Hamming ball of bounded radius: Corollary 8 there; exponents with mutual Hamming distances ≥ βn and R ≤ R₀). (D_{1/2}) is the variant in which both parts are linearly independent and the coordinates are not bounded.
 
-**5.3 (consistency).** For p < 1/2 Theorem 4(c) and (a) give the sparse form of the answer, in agreement with Nazarov's theorem (bounded multiplicities). Arithmetic progressions of length ℓ have rank 2 and lie in 𝒞_{2/ℓ}; the planting of 4.2 puts them in A_n when 2/ℓ > 1−p, which is the source of the necessary decay of F in item (ii) of the sheet.
+**5.3 (consistency).** For p < 1/2 Theorem 4(c) and (a) give the sparse form of the answer, in agreement with Nazarov's theorem (bounded multiplicities). The exponent set {(1,j): 0 ≤ j < ℓ} ⊂ Z² of an arithmetic progression of length ℓ ≥ 2 has rank 2 and lies in 𝒞_{2/ℓ}; the planting of 4.2 puts such progressions in A_n when 2/ℓ > 1−p, which is the source of the necessary decay of F in item (ii) of the sheet.
 
 ---
 
 ## 6. Where steps 2–4 of the outline stop
 
-In the lifted model the question for few terms is exactly (D_α). Steps 2–4 propose to prove it by conditioning on the phases of the popular differences (large spectrum of E), splitting the spectrum into components, and showing that the rest is conditionally close to a complex Gaussian with a variance V that is not small on most of E. Two points could not be closed:
+In the lifted model the question for few terms is, up to the threshold p = 1−β*, exactly (D_α) for α < 1−p. Steps 2–4 propose to prove it by conditioning on the phases of the popular differences (large spectrum of E), splitting the spectrum into components, and showing that the rest is conditionally close to a complex Gaussian with a variance V that is not small on most of E. Two points could not be closed:
 1. After conditioning on the characters generated by the popular differences, the components are the classes of M modulo the span Δ of these differences. The classes need not be independent modulo Δ, so the conditional law is not a sum of independent terms; it is a polynomial of the same type for M/Δ, and the argument has to be repeated with new popular differences.
 2. A component can be a long path u, u+d_1, u+d_1+d_2, … whose steps are popular elsewhere in the spectrum. Its contribution |B(x)|² to V is the square of a polynomial in the popular phases, and to show that V is not small on E one has to solve the same problem for B, whose spectrum lies in sums of popular differences; these do not inherit a rank bound from Theorem 1.
-I have no bound for the number of repetitions. This is not a counterexample: I also tried to build one (products, sums of independent blocks, staircase and nested products, generic exponents, flat coefficients), and every construction that makes a polynomial small on a fixed fraction of the torus at all levels used sub-configurations of rank < β|Y|.
+I have no bound for the number of repetitions. Nor is this a counterexample: I also tried to violate (D_β) for small β (products, sums of independent blocks, staircase and nested products, generic exponents, flat coefficients); every construction I found that makes a polynomial small on a fixed fraction of the torus at all levels η contains, for small η, subsets Y with rank Y < β|Y|.
 
 ---
 
@@ -172,13 +172,13 @@ I have no bound for the number of repetitions. This is not a counterexample: I a
 
 * For few terms the answer to N233 depends only on the deterministic number β* ∈ [0,1/2]: positive for p < 1−β* (sparse form), negative (for N233 itself) for p > 1−β*. If β* > 0, Nazarov's question has a negative answer for p close to 1.
 * A positive answer to N233 for one p ∈ (1/2,1) needs (D_{1/2}), a torus form of N132 for two Sidon sets. So N233 cannot be settled positively without progress on a problem of the type of N132.
-* Unconditionally, for few terms and large sets (μ(E) > 1 − 1/k(p)) the inequality holds with an explicit bound.
+* Unconditionally, for few terms and large sets (μ(E) > 1 − 1/k(p)) the inequality holds with a constant that depends only on p and μ(E).
 * Step 5 (many terms) is not touched; Theorem 4(b) shows that a counterexample to (D_β), β > 1−p, would already settle the whole question negatively.
 
 ## 8. Literature
 
 * Horn's theorem [H]; the matroid version is due to Edmonds [E]. Theorem 1 and Proposition 2 are counting arguments of a standard kind; no novelty is claimed for them in themselves.
-* Nazarov's theorem for R(Λ) < ∞ and Turán's lemma: [N93]. The union theorem: `paper/zygmund-union-large-sets`. The sheet N233 records that no work on this random model was found (searches of December 2026); I did no new search.
+* Nazarov's theorem for R(Λ) < ∞ and Turán's lemma: [N93]. The union theorem: `paper/zygmund-union-large-sets`. The sheet N233 records that no work on this random model was found (searches of December 2026); a quick search in OpenAlex on 22 December 2026 (four queries on sparse random spectra, unions of Sidon sets, anti-concentration on tori, partitions of random sets) gave nothing relevant.
 * Verdict: Theorems 3 and 4 and Corollary 5: NEW AS FAR AS WE CAN TELL.
 
 References: [N93] F. L. Nazarov, Local estimates for exponential polynomials and their applications to inequalities of the uncertainty principle type, Algebra i Analiz 5 (1993), no. 4, 3–66 (Theorem 1.4, Theorem 3.6). [H] A. Horn, A characterization of unions of linearly independent sets, J. London Math. Soc. 30 (1955), 494–496. [E] J. Edmonds, Minimum partition of a matroid into independent subsets, J. Res. Nat. Bur. Standards Sect. B 69B (1965), 67–72. [RS] `paper/random-sparse-zygmund`, Lemma 2.3.
@@ -190,7 +190,7 @@ References: [N93] F. L. Nazarov, Local estimates for exponential polynomials and
 3. Lemma 3.2: which κ contribute to the difference (Lemma 3.1(iv)); the factor Π2^{j_a}; the moment of |ξ|; the condition L ≥ 64s/η².
 4. Theorem 4(a): finiteness of {n: m ∉ G_n} for fixed m; monotonicity of η(m); that F does not depend on n.
 5. Theorem 4(b): Step 1 (surjectivity of y ↦ B^Ty, permanence of 𝒞_β under homogenization); Step 3: the rank bound is applied to π(U) ⊂ M; genericity excludes coincidences; negative correlation for disjoint copies.
-6. Theorem 4(c): the path decomposition and h ≤ 1/(2β−1); the order of choices θ, κ, uniformity in M.
+6. Theorem 4(c): the path decomposition and h ≤ 1/(2β−1); the order of choices θ, τ, uniformity in t, M, c.
 7. Theorem 3: hypotheses of the union theorem (R ≤ 1 for each part, measure > 1 − 1/k).
 
 ## 10. Proposed text for the sheet (LaTeX)

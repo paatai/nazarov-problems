@@ -3,3 +3,17 @@ cross-polytope         L=0.1927 J=0.01365 ratio=14.12 R=0.5511 rmin_over_r=1.118
 24-cell                L=0.1208 J=0.001526 ratio=79.15 R=0.5123 rmin_over_r=1.24 rmax_over=0.7843 grad=0.8855 spec=3.524 x62=1.593e-05 t2=0.4731 tmax=0.08667 V=1 e=0.003374
 double cone/cube       L=0.2292 J=0.01302 ratio=17.61 R=0.5559 rmin_over_r=1.074 rmax_over=1 grad=0.9588 spec=1.984 x62=5.077e-06 t2=0.8446 tmax=0.329 V=0.9997 e=0.01349
 double cone/ball       L=0.07747 J=0.005456 ratio=14.2 R=0.5189 rmin_over_r=1.272 rmax_over=1 grad=0.8661 spec=1.705 x62=2.559e-06 t2=0.9227 tmax=0.3463 V=0.9999 e=0.004467
+cylinder ball x I      L=0.1412 J=0.005936 ratio=23.78 R=0.5274 rmin_over_r=1 rmax_over=0.734 grad=0.9456 spec=1.993 x62=8.418e-06 t2=0.8477 tmax=0.08483 V=1 e=0.008073
+disc x disc            L=0.1762 J=0.007466 ratio=23.59 R=0.5356 rmin_over_r=1.152 rmax_over=0.7346 grad=0.9217 spec=1.952 x62=1.172e-05 t2=0.8323 tmax=0.09119 V=0.9996 e=0.00988
+disc * disc (join)     L=0.07479 J=0.005742 ratio=13.02 R=0.5227 rmin_over_r=1.287 rmax_over=0.8212 grad=0.8657 spec=1.425 x62=1.026e-06 t2=0.9069 tmax=0.1466 V=1 e=0.005187
+Traceback (most recent call last):
+  File "/agent/repos/nazarov-problems/targets/busemann-petty-8-small-n/code_blind_A/check_bodies.py", line 42, in <module>
+    b=sphere(128,4,9)
+                      
+  File "/agent/repos/nazarov-problems/targets/busemann-petty-8-small-n/code_blind_A/check_bodies.py", line 31, in test
+    q,_=np.linalg.qr(np.c_[u,np.eye(4)[:,np.argsort(abs(u))[:3]]]); t[k]=E((rho(V3@q[:,1:].T)[0]*kap)**3)-1
+                                                                            ^^^^^^^^^^^^^^^^^
+  File "/agent/repos/nazarov-problems/targets/busemann-petty-8-small-n/code_blind_A/check_bodies.py", line 22, in rho
+    z=(w[k:k+8192]@N.T)/h; idx[k:k+8192]=z.argmax(1); out[k:k+8192]=1/z.max(1)
+                                         ^^^^^^^^^^^
+KeyboardInterrupt

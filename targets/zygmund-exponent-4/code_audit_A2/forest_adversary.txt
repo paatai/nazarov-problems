@@ -1,0 +1,1 @@
+30 trees, largest number of descendants 4212; largest distance 1.003*eps*d_B^+ (allowed 1.2); largest length/(beta_B d_B^+) 0.078 (allowed 1)

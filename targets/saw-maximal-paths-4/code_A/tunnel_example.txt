@@ -1,0 +1,7 @@
+T=6 L=6: sites on cycle 192, free sites 24, cycles 1, check: ok
+T=6 L=9: sites on cycle 432, free sites 54, cycles 1, check: ok
+T=9 L=12: sites on cycle 1152, free sites 144, cycles 1, check: ok
+T=12 L=12: sites on cycle 1536, free sites 192, cycles 1, check: ok
+layered T=6 L=6: (length, check, parallel insertions, blocked insertions) = (192, 'ok', 0, 96)
+layered T=6 L=12: (length, check, parallel insertions, blocked insertions) = (768, 'ok', 0, 384)
+layered T=8 L=12: (length, check, parallel insertions, blocked insertions) = (1024, 'ok', 0, 512)

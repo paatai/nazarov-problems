@@ -216,9 +216,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections (Bonnesen): open; with chords (ℝ³, question of Gardner) or hyperplane sections (3 ≤ d ≤ 6) through a fixed point instead, only balls
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-petty-5-linear/`
-- `targets/busemann-petty-5-r3/`
+- `targets/busemann-petty-5-r3/` — N112: The fifth Busemann-Petty problem (partial): the answer is yes in all dimensions n ≥ n₀ (n₀ absolute, not computed), and for bodies of revolution in every n ≥ 3; open for 3 ≤ n < n₀
 - `targets/busemann-petty-8-large-n/`
-- `targets/busemann-petty-8-small-n/`
 - `targets/cauchy-pv-zero-density/`
 - `targets/centroid-circumcentre-diameter/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
@@ -259,6 +258,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/reflectionless-growth-3/`
 - `targets/riesz-square-function-all-pairs/`
 - `targets/salem-lp/` — N232: A trigonometric polynomial with arbitrarily large gaps can have almost all of its L^p mass (0 < p < 2) on an arbitrarily short arc: there is no Salem–Ingham inequality in L^p
+- `targets/saw-maximal-paths-3/`
 - `targets/saw-maximal-paths-4/`
 - `targets/scalar-to-convex-body/`
 - `targets/semi-one-sided-maximizers/`

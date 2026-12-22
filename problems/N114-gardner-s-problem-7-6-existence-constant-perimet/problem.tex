@@ -87,6 +87,11 @@ for general (not necessarily origin-symmetric) convex bodies containing the orig
 the unit ball, in the $C^\infty$ sense, there are smooth strictly convex bodies, not balls, for which the largest perimeter among all plane sections parallel to $u^\perp$ is $2\pi$
 for every $u$. This answers a question of Nandakumar \cite{Nan23}, not the question of this sheet: if a convex body is symmetric about a point, then the largest of
 these perimeters belongs to the section through that point; so by the result~(i) below such bodies close to the ball are not symmetric about any point.
+\item \textbf{A comparison problem (another question).} K\"onig and Koldobsky \cite[Introduction]{KK19} ask: if $K_1,K_2\subset\R^n$ are origin-symmetric convex bodies and for every $u$
+the surface area of $K_1\cap u^\perp$ (for $n=3$: its perimeter) is at most that of $K_2\cap u^\perp$, is the surface area of $K_1$ at most that of $K_2$? They prove that the answer is no for $n\ge14$ \cite[Theorem~12]{KK19};
+Gardner reports on this question under Problem~7.6 \cite{Gar26}. By two unrefereed manuscripts of December 2026 the answer is no for every $n\ge3$: Eriksson \cite[Theorem~1.1]{Eri26}, with a computer-assisted proof
+for $3\le n\le99$ and an explicit pair of bodies of revolution for $n=3$ \cite[Theorem~1.4]{Eri26}, and Tao \cite[Theorem~1.1, Corollary~1.2]{Tao26}, by a first variation argument (automated assistance disclosed by the author).
+We did not check the proofs; a numerical computation confirms the pair for $n=3$. These results concern inequalities only and do not bear on the question of this sheet.
 \item \textbf{Local version.} Open in the literature: ``We do not know the answer to any of these questions even in a small neighborhood of
 the unit ball'' \cite[\S7]{ANRY23}. For the question of this sheet it is answered in Section~\ref{sec:own}. The difficulty is the following: the linearization at the ball is the
 spherical Radon transform (injective on even functions), but the perimeter involves derivatives of $\rho_K$, so a body
@@ -243,6 +248,8 @@ ball: proofs, counterexamples, and open questions}, in: Harmonic Analysis and Co
 Gruyter, Berlin, 2023, 445--468, DOI 10.1515/9783110775389-011.
 \bibitem[Bol69]{Bol69} E.~D.~Bolker, \emph{A class of convex bodies}, Trans. Amer. Math. Soc. \textbf{145} (1969), 323--345, DOI 10.1090/S0002-9947-1969-0256265-X.
 \bibitem[EG92]{EG92} L.~C.~Evans, R.~F.~Gariepy, \emph{Measure Theory and Fine Properties of Functions}, CRC Press, Boca Raton, 1992.
+\bibitem[Eri26]{Eri26} L.~Eriksson, \emph{Complete negative resolution of the Busemann--Petty problem for surface area in all dimensions $n\ge3$}, unrefereed manuscript in a public
+repository, 15~December 2026, \url{https://github.com/lluiseriksson/busemann-petty-surface-area}.
 \bibitem[Gar06]{Gar06} R.~J.~Gardner, \emph{Geometric Tomography}, 2nd ed., Encyclopedia Math. Appl. \textbf{58},
 Cambridge Univ. Press, Cambridge, 2006.
 \bibitem[Gar26]{Gar26} R.~J.~Gardner, \emph{Geometric Tomography, Second Edition: Corrections and Update}, Version 3.0
@@ -252,6 +259,7 @@ Cambridge Univ. Press, Cambridge, 2006.
 \url{https://worldresearchstate.com/research/papers/WRS-P004127/v/1/}).
 \bibitem[HNRZ]{HNRZ} R.~Howard, F.~Nazarov, D.~Ryabogin, A.~Zvavitch, \emph{Determining starlike bodies by the perimeters
 of their central sections}, preprint.
+\bibitem[KK19]{KK19} H.~K\"onig, A.~Koldobsky, \emph{On the maximal perimeter of sections of the cube}, Adv. Math. \textbf{346} (2019), 773--804, DOI 10.1016/j.aim.2019.02.017; arXiv:1806.08659.
 \bibitem[Kol05]{Kol05} A.~Koldobsky, \emph{Fourier Analysis in Convex Geometry}, Math. Surveys Monogr. \textbf{116}, Amer. Math. Soc., Providence, 2005.
 \bibitem[Nan23]{Nan23} R.~Nandakumar, \emph{A claim on planar sections of 3D convex bodies}, MathOverflow question 450310 (6~July 2023).
 \bibitem[Rus08]{Rus08} A.~Rusu, \emph{Determining starlike bodies by their curvature integrals}, Ph.D. thesis, University
@@ -263,6 +271,7 @@ geometry}, in: Recent Advances in Harmonic Analysis and Applications, Springer P
 2013, 327--337, DOI 10.1007/978-1-4614-4565-4\_26.
 \bibitem[Ste93]{Ste93} E.~M.~Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton Univ. Press,
 Princeton, 1993.
+\bibitem[Tao26]{Tao26} J.~Tao, \emph{On the Busemann--Petty problem for quermassintegrals}, unrefereed preprint, 20~December 2026, arXiv:2612.32832.
 \bibitem[Yas10]{Yas10} V.~Yaskin, \emph{On perimeters of sections of convex polytopes}, J. Math. Anal. Appl. \textbf{371}
 (2010), 447--453, DOI 10.1016/j.jmaa.2010.05.050.
 \end{thebibliography}

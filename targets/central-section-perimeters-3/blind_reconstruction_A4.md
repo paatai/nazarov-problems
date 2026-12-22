@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction of `blind_statements_A4.md` (N114, global theorem)
 
-Statements file: md5 94a0a05d0d1672342c83fc1cb11e44db. Tuesday 22 December 2026, started 11:42 PT. Level 1 until 12:02 PT.
+Statements file: md5 94a0a05d0d1672342c83fc1cb11e44db. Tuesday 22 December 2026, started 11:42 PT. Level 1 until 12:02 PT, then level 2: `blind_hints_A4.md` (md5 9fc4c6ab0b2eabd2b1d00bc1477f7183) opened at 12:02 PT.
 
 ## 1. Verdicts (preliminary, updated during the work)
 

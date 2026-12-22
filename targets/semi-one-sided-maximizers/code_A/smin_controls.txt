@@ -1,0 +1,2 @@
+(S) counterexample   K=[6] M=11.934: min-quotient 0.119955 (200 bits 0.11995489), average quotient 1.085070
+sup counterexample   K=[3, 6, 9, 12] M=1.0275: min-quotient 0.084109 (200 bits 0.084109092), average quotient 0.874705

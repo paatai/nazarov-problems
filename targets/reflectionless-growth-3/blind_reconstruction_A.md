@@ -131,9 +131,12 @@ Apply Lemma 5.2 with Λ = ℤ, Λ_N = {−N, …, N}. It gives points z_j → ±
 
 Choose an isometry of ℝ^d that maps L + tv to ℝ^{d−1}×{t}. It maps Σw_jℋ^{d−1}|_{L+p_jv} to m_{d−1}⊗Σw_jδ_{p_j}. The s-Riesz transform commutes with isometries (translations and rotations/reflections act on the vector values by the linear part), so the property "reflectionless" is preserved. By the quoted fact the measure is reflectionless if and only if Σw_jδ_{p_j} is k-reflectionless. Theorem 1(a) with a translation gives existence with p_0 = 0; by Theorem 1(b) two such sequences satisfy q_j = a + bp_j, and p_0 = q_0 = 0 gives a = 0. ∎
 
-## 10. Numerical checks
+## 10. Numerical checks (evidence only, no part of a proof)
 
-To be added.
+`code_blind_A/check_A.py`, output `check_A.txt`. The finite systems are solved to relative residuals below 2·10^{−13}.
+- β ∈ {0.1, 0.5, 0.9}, 26 weights, log-uniform in [e^{−3}, e^{3}], six samples each, n = 3, 6, 12, 25: δ_i^{(n)} is nonincreasing in n in every case, and the quotients δ_i^{(n)}/δ_i^{(n′)} (n < n′) are strictly increasing in i in every case.
+- Lemma 4.1 with 15 gaps and random nondecreasing v (log-uniform in [e^{−3}, e^{3}]): e_i/d_i is increasing in all 20 cases. Control: with the same values v_i in random order the quotient is not monotone (it decreases by large factors). So the monotonicity of v is really used.
+- w = (1,1,1,…), β = 1/2, n = 25, …, 400: δ_i^{(n)} decreases to a limit (i = 1: 0.88729, 0.88297, 0.88061, 0.87930, 0.87856), and the coefficient λ_n of the linear field decreases slowly (0.98, 0.85, 0.74, 0.64, 0.56), in agreement with λ_n → 0.
 
 ## 11. Literature
 

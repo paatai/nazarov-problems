@@ -1,0 +1,4 @@
+certificate_Q.txt                        left 0.037186615011078  right 0.037186615011056  difference 2.2e-14
+../code_Q2/certificate_56a.txt           left 0.039409885632056  right 0.039409885632033  difference 2.3e-14
+../code_Q2/certificate_56b.txt           left 0.038953043774628  right 0.038953043774605  difference 2.3e-14
+../code_Q2/certificate_56c.txt           left 0.038919141993865  right 0.038919141993842  difference 2.3e-14

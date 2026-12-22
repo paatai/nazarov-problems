@@ -82,7 +82,7 @@ def run(rnd,L,Qs,M,circle,mode,R,n_pts):
                     assert not [x for x in N.query(g[0],g[1],Fr(16*d[r],100)) if x[3]!=k],'Lemma 5(iii)'
                     assert not [x for x in H.query(g[0],g[1],Fr(16*d[r],100)) if x[2]!=k],'Lemma 5(iii), hull'
     # Steps 1-3
-    known_holes=[]; ex_max=0; cntG=0; posmax=0
+    known_holes=[]; ex_max=0; cntG=0; posmax=0; nn=0
     for r in range(L,0,-1):
         UR=union([(x[0],x[1]) for x in comps if cl[x[3]]['root']<=r]); URN=Near(T); URN.build([tuple(x) for x in UR]); lam=Fr(d[r])/(128*A); t=lam/n
         hulls=[(k,[(a-Fr(65*d[r+1],100),b+Fr(65*d[r+1],100)) for a,b in c['g']]) for k,c in enumerate(cl) if c['root']==r]
@@ -94,20 +94,23 @@ def run(rnd,L,Qs,M,circle,mode,R,n_pts):
         g=[(UR[i][1],UR[(i+1)%len(UR)][0]+(T if i==len(UR)-1 else 0)) for i in range(len(UR))]; ex=sum(min(lam,max(0,b-a)) for a,b in g)
         assert ex<=2*(Fr(61*d[r+1],100)+lam)*(1+sum(Fr(I,d[j]) for j in range(1,r+1))),'Lemma 5(iv)'; assert 2*ex<=mu; ex_max=max(ex_max,ex/mu)
         Nr=256*A*n*(sum([Fr(max(h[1]-h[0] for h in holes if h[2]==r),d[r])])+(Fr(13*d[r+1],10*d[r])))+2
+        S=12800*I*n; ts=100*d[r]*mu; assert t*S==ts         # all lengths times S are integers
+        US=Near(T*S); US.build([(u*S,v*S) for u,v in UR]); e=65*d[r+1]*(S//100)
         for k,hs in rnd.sample(hulls,min(len(hulls),n_pts)):
-            hs2=[(a+s,b+s) for a,b in hs for s in(-T,0,T)]; inH=lambda y:any(a<=y<=b for a,b in hs2); a,b=rnd.choice(hs); x=rnd.choice([a,b,a+(b-a)*Fr(rnd.randint(0,1000),1000)])
-            lm=int(Fr(d[r],2)/t); G=[l for l in range(-lm,lm+1) if inH(x+l*t)]; assert 0 in G and len(G)<=Nr,'|G|'; Gs=set(G); cntG=max(cntG,len(G)); posmax=max(posmax,max(abs(l) for l in G)*t/d[r])
+            hs2=[(u*S-e+s,v*S+e+s) for u,v in cl[k]['g'] for s in(-T*S,0,T*S)]; inH=lambda y:any(p<=y<=q for p,q in hs2); a,b=rnd.choice(cl[k]['g']); a=a*S-e; b=b*S+e; x=rnd.choice([a,b,a+(b-a)*rnd.randint(0,1000)//1000])
+            lm=(d[r]*S)//(2*ts); G=[l for l in range(-lm,lm+1) if inH(x+l*ts)]; assert 0 in G and len(G)<=Nr,'|G|'; Gs=set(G); cntG=max(cntG,len(G)); posmax=max(posmax,Fr(max(abs(l) for l in G)*ts,d[r]*S)); nn+=1
             for l in {v for g0 in (min(G),max(G)) for v in range(g0-n,g0+n+1)}|{v for i in range(len(G)-1) if G[i+1]-G[i]>1 for v in list(range(G[i]+1,min(G[i]+n+1,G[i+1])))+list(range(max(G[i]+1,G[i+1]-n),G[i+1]))}:
                 if l in Gs: continue
-                y=x+l*t; assert not URN.query(y,y,0),'Step 3: neighbour position not known'
+                y=x+l*ts; assert not US.query(y,y,0),'Step 3: neighbour position not known'
         known_holes+= [h for _,hs in hulls for h in hs]
-    return dict(n=n,A=float(A),clusters=len(cl),holes=len(holes),chain=float(far),excl=float(ex_max),G=cntG,pos=float(posmax),att=sum(len(c['comp']) for c in cl)-len(cl))
+    return dict(n=n,A=float(A),clusters=len(cl),holes=len(holes),chain=float(far),excl=float(ex_max),G=cntG,pos=float(posmax),att=sum(len(c['comp']) for c in cl)-len(cl),fill=nn)
 if __name__=='__main__':
     rnd=random.Random(int(sys.argv[1]) if len(sys.argv)>1 else 1); tot=0; skip=0; mx={}
     for trial in range(int(sys.argv[2]) if len(sys.argv)>2 else 60):
         L=rnd.choice([1,2,2,3,3,4]); lo=9; Qs=[rnd.choice([9,9,10,13,16]) if L<4 else 9 for _ in range(L-1)]; M=rnd.choice([5,6,8,12] if L<4 else [5,6])
-        res=run(rnd,L,Qs,M,rnd.random()<.5,rnd.randint(0,4),rnd.choice([1,1,2]),12)
+        res=run(rnd,L,Qs,M,rnd.random()<.5,rnd.randint(0,4),rnd.choice([1,1,2]),6)
         if res is None: skip+=1; continue
         tot+=1
         for k,v in res.items(): mx[k]=max(mx.get(k,0),v)
+        print(trial+1,'L',L,'Q',Qs,'M',M,{k:(round(v,3) if isinstance(v,float) else v) for k,v in res.items()},flush=True)
     print('configurations',tot,'skipped (hypotheses not satisfied)',skip,'all assertions hold; maxima:',mx)

@@ -11,7 +11,7 @@ Curated by Paata Ivanisvili
 (a) contains the statement (P-lower) of `Q_CHECK.md` ($L_{56}-0.10$), with a room of $0.04$; it does not need Lemma M. In (a) the inequality for the certificates 56c and 56d is strict with a uniform gap ($0.02$ and $0.04$), as Theorem 9 of the note requires.
 
 **Status.** Sections 1 to 5 are a complete proof that Theorem PL follows from a finite computation. The computation was made in double precision with explicit bounds for all discretization errors; the rounding errors are estimated in Section 6. All cells were accepted: 291 of 291 for (a), 452 of 452 for (b).
-No second reader yet.
+One author. A second reader of Sections 1 to 6 and of the program is needed. (Another author has run the program with a table of his own for $\mu_*=0.56$, `Q_CHECK.md`, Section 1; this is no check of the proof.)
 
 The proof does not use Lemma 4 of `NOTE_A4.md`. The last sentence of that lemma (an extra point $P$) is not correct as it stands, see the remark after Proposition 2.
 
@@ -118,7 +118,7 @@ where the maximum is over all node arcs of the types (A), (B), (C).
 
 *Names in the program.* `cell(p,a,...)`: one cell, `a` = index of the interval of $r^*$ (`-1` for $[0,b_1]$); `be` $=\beta'$; `wl`, `wh` = ends of the interval of $w$; `ph`, `dh` = $\varphi_i,\delta_i$; `f1`, `Bt` = edges (with the first sum of (4.1)) and best chains on the unit circle; `G`, `H` = first and last edge with their terms of (4.1), `cA`, `cE` = their terms (2.1); `toA`, `fr` = best chains from $A_0$ and to $-A_0$; `jA`, `aEnd` = admitted edges of type (A); `jm`, `bEnd` = admitted right neighbours of $P$ (all $j\ge$ `jm` are taken); `ze` = $\zeta$; `voidP` = the chord from $V^*$ to $-A_0$ passes above $P$ in the whole cell.
 
-**Result.** `code_PL/lower.cpp`, `code_PL/run_lower.sh`, input for (a) `cells_56.txt` (291 cells of $\rho_0$, width at most $0.005$ up to $1.1$, $0.001$ up to $1.14$, $0.0005$ up to $M_*$), for (b) `cells.txt` (452 cells, width at most $0.005$, $0.001$, $0.00025$), 32 values of $\lambda$ in $[0.4,4.4]$, cells of $R$ of width at most $0.02$, bisected if necessary. For (a) all 291 cells are accepted; the smallest number in (5.1), left side minus right side, is $0.0010$ (outputs `out56_?.txt`). For (b) all 452 cells are accepted, the smallest number is $0.00001$ (outputs `out_?.txt`; the rounding is already included). About 5 minutes each with 3 or 4 processes.
+**Result.** `code_PL/lower.cpp`, `code_PL/run_lower.sh`, input for (a) `cells_56.txt` (291 cells of $\rho_0$, width at most $0.005$ up to $1.1$, $0.001$ up to $1.14$, $0.0005$ up to $M_*$), for (b) `cells.txt` (452 cells, width at most $0.005$, $0.001$, $0.00025$), 32 values of $\lambda$ in $[0.4,4.4]$, cells of $R$ of width at most $0.02$, bisected if necessary. For (a) all 291 cells are accepted; the smallest number in (5.1), left side minus right side, is $0.0010$ (outputs `out56_?.txt`). For (b) all 452 cells are accepted, the smallest number is $0.00001$ (outputs `out_?.txt`; the rounding is already included). The runs take 5 to 15 minutes with 3 or 4 processes.
 
 ## 6. Rounding errors of the machine
 
@@ -127,12 +127,24 @@ All numbers are computed in double precision without reordering of operations (n
 ## 7. Checks (evidence only)
 
 - `check_formulas.py`: the formulas of Lemma 1 for random triples, 40 digits.
-- `direct_maximization.py` with `lower_test.cpp`: for 2850 random triples ($\rho_0,R,r^*$) with random $\lambda$, $F_\lambda$ was maximized directly over convex arcs of the class $\mathcal K$ with up to 4 free vertices (random starts and local search). The bound of the program was never exceeded; the smallest difference is $0.0007$, the median $0.014$.
+- `direct_maximization.py` with `lower_test.cpp` (output `direct_maximization.txt`): for random $(\rho_0,R,r^*)$ and random $\lambda$, $F_\lambda$ was maximized directly over convex arcs of the class $\mathcal K$ with up to 4 free vertices (random starts and local search) and compared with the upper bound of the program for the same parameters. 2850 cases with $\mu_*=0.62$ and the bound with the term $16\lambda b_1$; 1800 cases with $\mu_*=0.56$ and without this term; 720 cases in two boxes near the critical configurations ($\rho_0\in[0.75,1]$, $R\ge1.17$, $r^*\in[60^\circ,88^\circ]$, where type (C) matters, and $\rho_0\in[1.05,1.2]$). The bound was never exceeded; in some cases it is sharp up to $10^{-5}$, the median of the difference is about $0.01$.
 - `random_polygons.py`: $21\,934$ random admissible symmetric polygons, all vertices and as many other points as $A_0$: $a(S)-L\ge0.027$ for the $L$ of (b).
-- The slack of four cells of $\rho_0$ in double and in extended precision agrees to $10^{-12}$.
+- The slack of four cells of $\rho_0$, computed in double and in extended precision (64 bit mantissa), agrees to $10^{-11}$ or better (`extended_precision.txt`).
 - `Q_CHECK.md` (search over polygons by another reader): $\min_Sa(S)-L_{56}\ge-0.011$.
 
 ## 8. Remarks
 
 1. The bound is not used at its limit for small $\rho_0$: the infimum is larger than $L_{\rm table}$ by about $0.08$ at $\rho_0=0.66$, $0.12$ at $0.72$, $0.07$ at $0.81$, $0.06$ at $0.90$, $0.05$ at $0.96$ (floating point). For $\rho_0\ge1.1$ it is within about $0.01$ of $L_{\rm table}$.
 2. Only (a) to (d) of Section 1 are used. In particular (6.1) is used only for the farthest point $V^*$.
+3. $\mu_*$ enters only through $t_m$ in (c) and through $\beta'\le\max(\beta(R),\mu_*)$ in (b).
+
+## 9. Files (`code_PL/`)
+
+| File | md5 | Content |
+|---|---|---|
+| `lower.cpp` | `cbd5538c2c3ba9bed9fb4bf488ff270d` | the program of Section 5; $\mu_*$ is the compile option `MUSTAR` |
+| `cells_56.txt` | `a398e71bacea7094345eeea0fd408b83` | input for (a): cells of $\rho_0$ and $L_{56}-0.06$ (made by `make_cells.py` from `code_Q2/lower_target_56.txt`) |
+| `cells.txt` | `2f0602bc2d8cdcb7a315956cd9105f78` | input for (b): cells of $\rho_0$ and $L_{\rm table}-0.02$ |
+| `run_lower.sh` | | `run_lower.sh a`, `run_lower.sh b`: the complete runs |
+| `out56_?.txt`, `out_?.txt` | | outputs of the complete runs with this version of the program (12:11 PT): one line for each cell of $\rho_0$ |
+| `lower_test.cpp`, `direct_maximization.py`, `random_polygons.py`, `check_formulas.py` | | checks of Section 7, with outputs |

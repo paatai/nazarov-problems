@@ -50,15 +50,16 @@ struct Feat { I ve, wm, za, zp; double kcap, g; vector<Rect> A; };
 // true: V(K)<0 is certified for all data in the box.  stat: 1 = no window, 2 = criterion P<N
 static int stat_; static double ratio_;
 bool crit(const Feat &F, const Grid &G) {
-  const int n = G.n; static double E[2][512], R2[2][512], KP[2][512]; bool win = false; double P = 0; stat_ = 0;
-  for (int side = 0; side < 2; side++) for (int k = 0; k < n; k++) {
+  const int n = G.n; static double E[2][512], R2[2][512]; bool win = false; double P = 0; stat_ = 0;
+  for (int k = 0; k < n; k++) {
       double c0 = G.c[k + 1], c1 = G.c[k], s0 = min(G.s[k], G.s[k + 1]), s1 = (G.f[k] < PI / 2 && G.f[k + 1] > PI / 2) ? 1 : max(G.s[k], G.s[k + 1]);
-      I C = {c0 - 1e-15, c1 + 1e-15}, S = {max(s0 - 1e-15, 0.0), min(s1 + 1e-15, 1.0)}; I kap = F.za * C + (side == 0 ? F.zp * S : mk(-S.hi, -S.lo) * F.zp);
-      double kp = min(kap.hi, F.kcap), M;
-      if (c1 > 1e-14) { double t1 = F.wm.hi * c1, v = F.ve.hi; double M1 = sqrt(v * v + t1 * t1) * Uhat(kp, atan2(v, t1) * 180 / PI, atan2(v, t1) * 180 / PI);
-        double q = F.wm.lo * S.lo; double a0 = atan2(F.ve.lo, t1) * 180 / PI, a1 = atan2(F.ve.hi, F.wm.lo * max(c0, 0.0)) * 180 / PI; double M2 = sqrt(max(1 - q * q, 0.0)) * Uhat(kp, a0, a1); M = min(M1, M2); }
-      else M = F.ve.hi * Uhat(kp, 90, 90);
-      double e = M - F.g + 1e-13; E[side][k] = e; KP[side][k] = kp; if (e > -1e-9) { win = true; R2[side][k] = mass(kp); P += max(e, 0.0) * R2[side][k] * (G.f[k + 1] - G.f[k]); } }
+      I C = {c0 - 1e-15, c1 + 1e-15}, S = {max(s0 - 1e-15, 0.0), min(s1 + 1e-15, 1.0)}; bool upward = c1 > 1e-14; double n1 = 0, n2 = 0, t = 90, a0 = 90, a1 = 90;
+      if (upward) { double t1 = F.wm.hi * c1, v = F.ve.hi, q = F.wm.lo * S.lo; n1 = sqrt(v * v + t1 * t1); n2 = sqrt(max(1 - q * q, 0.0)); t = atan2(v, t1) * 180 / PI;
+        a0 = atan2(F.ve.lo, t1) * 180 / PI; a1 = atan2(F.ve.hi, F.wm.lo * max(c0, 0.0)) * 180 / PI; }
+      I X1 = F.za * C, X2 = F.zp * S;
+      for (int side = 0; side < 2; side++) { double kp = min(side == 0 ? up(X1.hi + X2.hi) : up(X1.hi - X2.lo), F.kcap);
+        double M = upward ? min(n1 * Uhat(kp, t, t), n2 * Uhat(kp, a0, a1)) : F.ve.hi * Uhat(kp, 90, 90);
+        double e = M - F.g + 1e-13; E[side][k] = e; if (e > -1e-9) { win = true; R2[side][k] = mass(kp); P += max(e, 0.0) * R2[side][k] * (G.f[k + 1] - G.f[k]); } } }
   if (!win) { stat_ = 1; return true; }
   if (!(P < 1e6)) return false;
   // N for each point A
@@ -125,9 +126,10 @@ bool boxB(const Box &x) {
 int runB(double minw, double y3hi, long maxbox) {
   vector<Box> st; Box b0; b0.lo[0] = -0.824; b0.hi[0] = 1; b0.lo[1] = -0.824; b0.hi[1] = 1; b0.lo[2] = -0.824; b0.hi[2] = y3hi; b0.lo[3] = b0.lo[4] = 0; b0.hi[3] = b0.hi[4] = up(PI);
   st.push_back(b0); long tot = 0, un = 0; double smallest = 9; clock_t t0 = clock();
+  double vol = 0, V0 = 1; for (int k = 0; k < 5; k++) V0 *= b0.hi[k] - b0.lo[k];
   while (!st.empty()) { Box b = st.back(); st.pop_back(); tot++;
-    if (tot % 5000000 == 0) { printf("  boxes %ld, open %zu, unsettled %ld, time %.0f s\n", tot, st.size(), un, double(clock() - t0) / CLOCKS_PER_SEC); fflush(stdout); }
-    if (boxB(b)) continue; int m = 0; double w = 0; for (int k = 0; k < 5; k++) { double q = (b.hi[k] - b.lo[k]) * (k < 3 ? 1.0 : 0.8); if (q > w) { w = q; m = k; } }
+    if (tot % 500000 == 0) { printf("  boxes %ld, open %zu, unsettled %ld, settled part of the volume %.5f, time %.0f s\n", tot, st.size(), un, vol / V0, double(clock() - t0) / CLOCKS_PER_SEC); fflush(stdout); }
+    if (boxB(b)) { double v = 1; for (int k = 0; k < 5; k++) v *= b.hi[k] - b.lo[k]; vol += v; continue; } int m = 0; double w = 0; for (int k = 0; k < 5; k++) { double q = (b.hi[k] - b.lo[k]) * (k < 3 ? 1.0 : 0.8); if (q > w) { w = q; m = k; } }
     smallest = min(smallest, w); if (w < minw || tot > maxbox) { un++; if (un <= 12) { printf("UNSETTLED y=(%.5f %.5f %.5f) D12=%.5f D23=%.5f\n", b.lo[0], b.lo[1], b.lo[2], b.lo[3], b.lo[4]); fflush(stdout); } if (un > 2000) { printf("too many unsettled boxes\n"); break; } continue; }
     double mid = (b.lo[m] + b.hi[m]) / 2; Box c = b; c.hi[m] = mid; b.lo[m] = mid; st.push_back(b); st.push_back(c); }
   printf("Lemma B: boxes %ld, unsettled %ld, smallest side %.3g, time %.0f s\n", tot, un, smallest, double(clock() - t0) / CLOCKS_PER_SEC);

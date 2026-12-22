@@ -49,6 +49,6 @@ where M_k(m) = exp{ A k² σ^{−5} log(2k/σ) }, σ = m − 1 + 1/k, with an ab
 
 **Corollary 5.** Let 𝒮(p) denote the statement: there are F : (0, 1] → (0, ∞) and s_n → ∞ such that, with probability tending to 1 as n → ∞, ∫_E |P|² dμ ≥ F(μ(E)) ‖P‖² for all P with spec P ⊂ A_n and at most s_n terms and all measurable E with μ(E) > 0.
 (i) 𝒮(p) holds for every p ∈ (0, 1) with p < 1 − β*, and fails for every p ∈ (0, 1) with p > 1 − β*. For p > 1 − β* the question N233 has a negative answer.
-(ii) If 𝒮(p₀) holds for some p₀ ∈ (1/2, 1) (for instance, if N233 has a positive answer for one p₀), then (D_{1/2}) holds: the Laurent polynomials Q_c whose exponent set M is a union of two linearly independent subsets of Z^t, t ∈ N, satisfy a small-ball bound ω_{1/2}(η) → 0 that does not depend on t, M and c.
+(ii) If 𝒮(p₀) holds for some p₀ ∈ (1/2, 1), or if N233 has a positive answer for some p₀ ∈ (1/2, 1), then (D_{1/2}) holds: the Laurent polynomials Q_c whose exponent set M is a union of two linearly independent subsets of Z^t, t ∈ N, satisfy a small-ball bound ω_{1/2}(η) → 0 that does not depend on t, M and c.
 
 Not claimed: (D_β) for any β ≤ 1/2; 𝒮(p) for any p > 1/2; anything about polynomials with more than (log n)^{1/2} terms (except Theorem 4(b), which concerns polynomials with boundedly many terms for each η); the value of β*.

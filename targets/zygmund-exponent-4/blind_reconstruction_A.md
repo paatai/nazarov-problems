@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction: quantitative Zygmund theorem on multi-scale sets (problem N133), Statements A–F
 
-22 December 2026. Started 11:35 PT. FIRST VERSION, 11:49 PT (proofs complete; numerical checks and literature follow).
+22 December 2026. Started 11:35 PT. First version 11:49 PT. FINAL VERSION, 12:12 PT.
 
-**Level 1 for all statements.** Read: `/tmp/work/RULES_BLIND2.md`, `blind_statements_A.md` (md5 9e958124e8b7b7c49eb1353728291a1a), `blind_statements_A2.md` (md5 f87d4cdaddab0e539e4d7370c1f96810), and Theorem 1.4 of Nazarov's paper of 1993 as the source of (F2). No hint file, constructor file, sketch, audit file or code of this folder was opened, the folder was not listed, and `paper/zygmund-exponent` was not opened.
+**Level 1 for all statements.** Read: `/tmp/work/RULES_BLIND2.md`, `blind_statements_A.md` (md5 9e958124e8b7b7c49eb1353728291a1a), `blind_statements_A2.md` (md5 f87d4cdaddab0e539e4d7370c1f96810), and Theorem 1.4 of Nazarov's paper of 1993 as the source of (F2); after the proofs, the papers in §9. No hint file, constructor file, sketch, audit file or code of this folder was opened, the folder was not listed, and `paper/zygmund-exponent` was not opened.
 
 ## 0. Verdicts
 
@@ -16,8 +16,9 @@ Curated by Paata Ivanisvili
 | A (first form, with the term L) | **VALID**; contained in Theorem 1, and the term L is not needed | §5 |
 | B(a), B(b) with the random part | **VALID** | §5 |
 | F | **VALID** | §5 |
+| *Extra, not in the statements:* Theorem 2, the bound of E **without the factor A**, with Q_j ≥ 8 as the only condition on the ratios | complete proof, one reader only; needs a second check | §6 |
 
-No correction of a statement is necessary. Imported: only (F2). (F1) is proved in §1, and (F3) is used once, in a weaker form with an additional logarithm, which is proved in the appendix.
+In the numbering of the task I read D as Lemma 1, A (now E) as Theorem 2, B (now also F) as Corollary 3 and C as Proposition 4. No correction of a statement is necessary. Imported: only (F2). (F1) is proved in §1, and (F3) is used once, in a weaker form with an additional logarithm, which is proved in the appendix.
 
 ## 1. Conventions and tools
 
@@ -157,21 +158,62 @@ Altogether log C(E,Λ) ≤ C(R/μ)log X+C(1+An̄Σ)log X. As n̄ = 9R/μ and R/�
 P(μ < |I|/6) ≤ (|I|d_1/4)/(|I|/6)² = 9d_1/|I|.
 If μ ≥ |I|/6, then A ≤ 6, nμ ≥ n|I|/6 ≥ 8, d_1 ≤ |I|/24 ≤ μ/4 and Q_j ≥ n ≥ 63 ≥ 8A. So the first part of B(b) applies to every Λ with 8R(Λ) ≤ nμ and gives log C(E,Λ) ≤ 6Cn log(12n) ≤ C'n log n. ∎
 
-## 6. Remarks on the statements
+## 6. Extra: the factor A is not needed (not part of the statements; needs a second check)
 
-1. *Range of Q_j.* 8A is sufficient in E. So E contains A completely, not only up to constants.
-2. *Degenerate cases.* The hypotheses imply |I| ≥ 4d_1, so M ≥ 4. If ρ_j = 0 for all j, then E = I and the theorem is (F3′). If R(Λ) = 0, then Λ has at most one element and C(E,Λ) ≤ 1/μ, which is much smaller than the bound. If I = 𝕋, then 𝓗_0 is empty and E_0 = 𝕋. A may be large; then the hypothesis Q_j ≥ 8A is strong.
-3. *Not used.* 1/d_1 ∈ ℕ is used only for the periodic continuation of the cells. If I ≠ 𝕋, it can be dropped, since only cells in I contain holes. With at most b holes in every cell the same proof works with constants that depend on b.
-4. *Where the logarithm comes from.* From (F2) for sets of measure c/n in Statement D, and in the light steps from the polynomial factors.
+> **Theorem 2.** Let L, d_j, Q_j, M, I, ρ_j, the holes, E, R, Λ be as in Statement A, but assume only ρ_j ≤ 1/64, M ≥ 4 and **Q_j ≥ 8** for j < L. Let μ_j be the measure of I without the holes of the scales 1,…,j; so μ_0 = |I| and μ_L = |E| = μ. Then μ_j ≥ (1−2ρ_j)μ_{j−1} for all j, in particular μ > 0, and
+> log C(E,Λ) ≤ C R(1/|I|+Σ_{j≤L}ρ_j/μ_j+Σ_{j<L}1/(Q_jμ_j)) log(2R/μ) ≤ C(R/μ)(1+Σ_{j≤L}ρ_j+Σ_{j<L}1/Q_j) log(2R/μ).
+>
+> **Corollary.** Let in addition every cell of scale j in I contain a hole of length at least κρ_jd_j, 0 < κ ≤ 1. Then Σ_jρ_j/μ_j ≤ 4/(κμ). If moreover ρ_j ≥ ρ > 0 for all j, then log C(E,Λ) ≤ (C/(κρ))(R/μ)log(2R/μ) for every number L of scales.
+
+This contains A, B, E and F, because 4d_1 ≤ μ gives M ≥ 4. It is new information only if A = |I|/μ is large. By (6.2) log A ≤ 3Σρ_j, so for large A the bound in E is at least of the order (R/μ)A = R|I|/μ², up to a logarithm; in Theorem 2 this factor A is missing. The Corollary applies to all stages of a construction of Cantor type with fixed ratio Q ≥ 8 and fixed relative hole size ρ ≤ 1/64, for which μ → 0 exponentially in L.
+
+**Counting.** The factor A came from comparing the number |I|/d_j of all holes with μ. But most of these holes may lie in larger ones. Call H ∈ 𝓗_j *relevant* if it is not contained in the union of the holes of the scales < j. Let m*_j be the number of relevant holes of scale j in one period. The union of all holes of the scales ≤ i is the union of the relevant ones, and the same holds for the unions of their e-neighbourhoods. We claim for 1 ≤ j ≤ L
+- (6.1) m*_j ≤ 2μ_{j−1}/d_j,
+- (6.2) μ_j ≥ (1−2ρ_j)μ_{j−1} ≥ (31/32)μ_{j−1},
+- (6.3) 1+Σ_{k≤j}m*_k ≤ 3μ_j/d_j.
+
+*Proof.* Let H be relevant, of scale j, in the half-open cell c. If c meets no larger hole, then c lies in the set with the measure μ_{j−1}; there are at most μ_{j−1}/d_j such cells. Otherwise let k < j be the smallest scale of a hole H' that meets c. Then H' is relevant, since otherwise c would meet a still larger hole. And c is not contained in H', since H is relevant. So c contains an end point of H'. Hence m*_j ≤ μ_{j−1}/d_j+2Σ_{k<j}m*_k. Assume (6.1) and (6.2) for all k < j. As μ_{k−1} ≤ (32/31)^{j−k}μ_{j−1} and 1/d_k ≤ 8^{−(j−k)}/d_j,
+2Σ_{k<j}m*_k ≤ 4Σ_{k<j}μ_{k−1}/d_k ≤ (4μ_{j−1}/d_j)Σ_{r≥1}(4/31)^r = (16/27)μ_{j−1}/d_j,
+and (6.1) follows for j. The relevant holes of scale j have total measure at most m*_jρ_jd_j ≤ 2ρ_jμ_{j−1}; this is (6.2). In the same way Σ_{k≤j}m*_k ≤ 2Σ_{k≤j}μ_{k−1}/d_k ≤ (2μ_j/d_j)(32/31)Σ_{r≥0}(4/31)^r = (64/27)μ_j/d_j. Finally μ_j/d_j ≥ (31/32)^j·4·8^{j−1} ≥ 31/8, so 1 ≤ (17/27)μ_j/d_j, and (6.3) follows. ∎
+
+**Changes in Section 4.** Let X = 2R/μ and c_1 = 1/1200 as before. The active indices, e_i, E_i and (4.1) are as in 4.1; now (4.1) gives e_i ≤ d_i/48 for i < L because Q_i ≥ 8.
+- *(a), (b).* The complement of E_i is the union of the e_i-neighbourhoods of the relevant holes of the scales ≤ i and of the element of 𝓗_0 (if there is one). By (6.3) these are at most 3μ_i/d_i intervals in a period. So |E_i| ≥ μ_i−6e_iμ_i/d_i ≥ (7/8)μ_i, and n_i = ⌊8R/|E_i|⌋ satisfies 8 ≤ n_i ≤ 10R/μ_i. (c) is unchanged.
+- *Threshold.* The step at i is heavy if ρ'_i > θ_i := c_1/n_i.
+- *Heavy step.* t = d_i/(64n_i), s = d_i/64, and ℓ, e_{i−1}, N, w as in 4.2. The proof of (4.1), the bounds for the gaps and the description of the clusters are unchanged. The exceptional measure for Statement C is at most (3μ_i/d_i)s ≤ (3/64)μ_i < |E_i|/2. Now N ≤ 128n_iρ'_i+2 ≤ (128+2/c_1)n_iρ'_i, and the cost is at most exp(Cn_iρ'_i log X).
+- *Light step.* h is the smallest index with η = Σ_{j=h+1}^iρ'_j ≤ θ_i; T and e_h are as in 4.3. By (6.2) μ_i ≥ (1−2η)μ_h ≥ ½μ_h. The complement of E_i is covered by the neighbourhoods of the relevant holes of scale ≤ h, by the interval of 𝓗_0, and by the union U* of the neighbourhoods of the relevant holes of the scales h+1,…,i. By (6.1) |U*| ≤ Σ_{j=h+1}^i(2μ_{j−1}/d_j)ρ'_jd_j ≤ 2μ_hη ≤ 4μ_iη. So the exceptional measure for Statement C is at most n_i|U*| ≤ 4c_1μ_i, plus (3μ_h/d_h)·d_{h+1}/16 ≤ (3/128)μ_h ≤ (3/64)μ_i if h ≥ 1, or d_1/16 ≤ μ_0/64 ≤ μ_i/32 if h = 0. The sum is less than |E_i|/2. The claim on isolated points and its proof are unchanged; at the end 588n_iη ≤ 588c_1 < ½. The cost is X^C.
+- *Sum.* The heavy steps cost at most exp(CΣ_in_iρ'_i log X), and n_iρ'_i ≤ (10R/μ_i)(ρ_i+1/(3Q_i)), without the last term for i = L. For a light step from i to h ≥ 1 we have θ_i < Σ_{j=h}^iρ'_j ≤ Σ_{j=h}^iρ_j+1/(2Q_i), so 1 < (10R/(c_1μ_i))(Σ_{j=h}^iρ_j+1/(2Q_i)), and here μ_i ≥ ½μ_j for h ≤ j ≤ i. Every j belongs to at most two of the sets {h,…,i}. So the number of light steps is at most 1+CR(Σ_jρ_j/μ_j+Σ_{j<L}1/(Q_jμ_j)). The set E_0 is an arc of length at least (11/12)|I| or 𝕋, so log C(E_0,Λ) ≤ C(R/|I|)log X by (F3′). As R/|I| ≥ 1, this proves Theorem 2. ∎
+
+*Proof of the Corollary.* For j ≥ 2 the set I without the holes of the scales < j consists of at most 1+Σ_{k<j}m*_k ≤ 3μ_{j−1}/d_{j−1} intervals. An interval of length λ contains at least λ/d_j−2 cells of scale j. So at least μ_{j−1}/d_j−6μ_{j−1}/d_{j−1} ≥ μ_{j−1}/(4d_j) cells of scale j are free of larger holes; for j = 1 all M = μ_0/d_1 cells are. Hence μ_{j−1}−μ_j ≥ (κ/4)ρ_jμ_{j−1}, that is, ρ_j/μ_j ≤ (4/κ)(1/μ_j−1/μ_{j−1}). The sum over j is at most 4/(κμ). If ρ_j ≥ ρ, then Σ_{j<L}1/(Q_jμ_j) ≤ (1/(8ρ))Σ_jρ_j/μ_j ≤ 1/(2κρμ). ∎
+
+## 7. Remarks on the statements
+
+1. *Range of Q_j.* By §4, 8A is sufficient in E. So E contains A completely, not only up to constants.
+2. *Degenerate cases.* The hypotheses of A imply |I| ≥ 4d_1, so M ≥ 4. If ρ_j = 0 for all j, then E = I and the theorem is (F3′). If R(Λ) = 0, then Λ has at most one element and C(E,Λ) ≤ 1/μ, which is much smaller than the bound. If I = 𝕋, then 𝓗_0 is empty and E_0 = 𝕋.
+3. *Not needed.* 1/d_1 ∈ ℕ is used only for the periodic continuation of the cells. If I ≠ 𝕋, it can be dropped, since only cells in I contain holes.
+4. *Infinitely many scales.* The bounds do not depend on L. By monotone convergence of ∫|f|² over the decreasing sets they hold also for infinitely many scales, if |E| > 0 and the sums are finite.
 5. *B(b).* In the random part n ≥ 63 is needed only for ρ_j ≤ 1/64 and Q_j ≥ 8A.
+6. *The role of (F3).* The factor log(2AR/μ) stands before all terms of the claims, so the weak form (F3′) is sufficient.
 
-## 7. Numerical checks
+## 8. Numerical checks (evidence only; no proof depends on them)
 
-To follow in `code_blind_A/`. No proof depends on them.
+Folder `code_blind_A/`, every script with its output `.txt`.
+- `check_recurrence.py`: Statement D, best constant for given (a,G) by an eigenvalue computation with 50 digits, 200 cases with n, N ≤ 5, among them polynomials with all zeros at one point of the circle: no violation; log(best constant) is at most 0.12 of log(bound).
+- `check_steps.py`: the steps of 4.2 and 4.3 in exact integer arithmetic for 16 multi-scale sets. Heavy steps: (4.1), (b), |G_x| ≤ N and G_x ⊂ [−w,w] hold; if neighbouring holes touch in pairs, the largest cluster has 53 elements for N = 54. Light steps: the observed probability that a point is not isolated is at most 50n_iη (bound 588n_iη; only 60 samples of t for each point, so this is rough). One interval: the sum over l is at most 2|K|/T (bound 6|K|/T).
+- `check_filling.py`: Statement C and Lemma 1 for five sets Λ with up to 30 elements and 13 sets E: true with a large margin. The quotient log C(J,Λ)/((R/|J|)log(2R/|J|)) is at most 0.66 for 8 pairs (J,Λ). Random model: the mean value of μ/|I| is 0.396 for n = L = Q = 6 (claim ≥ 1/3), and μ < |I|/6 did not occur.
+- `check_counting.py`: (6.1)–(6.3), |E_i| ≥ (7/8)μ_i and the Corollary for 12 sets with up to 5 scales, also with holes placed next to larger ones: no violation.
 
-## 8. Literature
+## 9. Literature (searched 12:03–12:06 PT, after the proofs had been saved at 11:49 PT)
 
-To follow (after the proofs were saved).
+12 queries to the arXiv interface and 5 to Crossref. No result came from a copy of this repository.
+- F. L. Nazarov 1993 (Chapter 3, read in part): Theorem 3.6 is the general bound with the exponent 2+ε. The proof of (F1) is the computation in his §3.4, and Lemma 1 is his device of nearly linearly dependent small shifts, with the same number n. Statement C applies it locally, only to the clusters of missing positions. I did not find C or D in this form there.
+- M. Saucedo, S. Tikhonov, *A Logvinenko–Sereda theorem for lacunary spectra*, arXiv:2603.21950 (introduction read), after O. Kovrizhkin, Contemp. Math. 320 (2003) (not opened: the server returned an error twice): inequalities on ℝ for arbitrary thick sets and lacunary spectra; no dependence of the constant on R and |E|, no multi-scale sets. No overlap.
+- Nothing found on constants for sets with holes at several scales.
+
+**Verdict.** As far as I can tell the multi-scale theorem is new; its tools are due to Nazarov (and Zygmund, Turán). The search was short.
+
+## 10. Disclosures
+
+The first version was saved at 11:49 PT with the proofs of §§1–5 and of the appendix. §6 was added after that, before the final version. At 11:43 PT I tested whether the two names of my output files were free, by these names only. In the folder of the target I opened only the two statement files and my own files.
 
 ## Appendix. Proof of (F3′)
 

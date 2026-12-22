@@ -1,0 +1,2 @@
+identity exact: True
+smallest quotient (energy)/(int |q3|^2+|q|^8) in 400 random periodic examples: 1.1079 (claimed >= 0.16, proved >= 0.28)

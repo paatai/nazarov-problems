@@ -1,0 +1,16 @@
+1. alpha_l^(xi): quadrature against the closed formula
+  d=3 s=1.3000 kappa=1.2 l=0 xi=0.7  quadrature 0.0376155-7.8046666i  formula 0.0376155-7.8046666i  rel.err 1.2e-11
+  d=3 s=1.3000 kappa=1.2 l=1 xi=1.1  quadrature -3.5499316-2.5387855i  formula -3.5499318-2.5387855i  rel.err 4.9e-08
+  d=4 s=2.3000 kappa=0.9 l=2 xi=0.6  quadrature -2.9474830-0.7630117i  formula -2.9474830-0.7630117i  rel.err 1.4e-08
+  d=5 s=2.6000 kappa=0.7 l=0 xi=0.4  quadrature 10.8229502-6.9879668i  formula 10.8229502-6.9879667i  rel.err 4.7e-09
+  d=6 s=3.4000 kappa=1.0 l=3 xi=0.9  quadrature -1.0060855-0.2587400i  formula -1.0060855-0.2587401i  rel.err 1.4e-09
+  d=3 s=1.3333 kappa=1.3 l=2 xi=0.3  quadrature -3.2623041-0.2814850i  formula -3.2623041-0.2814850i  rel.err 8.7e-11
+2. 0 < Theta_l < pi
+  251723 points; min Theta/min(xi,1/xi) = 1.478e-02, min (pi-Theta)/min(xi,1) = 6.533e-02 (both must be > 0)
+  limit of (pi-Theta_0)/eta for kappa -> 0 at d=14, s=7: -0.2231 (negative; (c) does not claim this pair)
+3. (3.7) at d=11: 0.104805592460 = 0.104805592460
+4. exponents
+  zero expected: 0 0 0 0
+  Corollary 4, k=2: s < 1/6 + sqrt(97)/6 = 1.808143
+  Corollary 4, k=3: s < 1/2 + sqrt(17)/2 = 2.561553
+  Corollary 4, k=4: s < 5/6 + sqrt(217)/6 = 3.288487

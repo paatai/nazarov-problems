@@ -1,0 +1,4 @@
+deg A = 5: sum of b^+ 1.4e-14, of b^- 6.0e-14 (must vanish); g_1 against A(J_0)L alpha: 4.8e-04; g_2 against (6.4): max error 1.7e-07, max |g_2| 63.28
+deg A = 2: sum of b^+ 3.6e-15, of b^- 1.1e-14 (must vanish); g_1 against A(J_0)L alpha: 5.4e-05; g_2 against (6.4): max error 8.6e-09, max |g_2| 10.19
+deg A = 2: sum of b^+ 8.9e-16, of b^- 0.0e+00 (must vanish); g_1 against A(J_0)L alpha: 4.0e-05; g_2 against (6.4): max error 5.7e-09, max |g_2| 7.74
+deg A = 4: sum of b^+ 0.0e+00, of b^- -8.9e-15 (must vanish); g_1 against A(J_0)L alpha: 9.4e-05; g_2 against (6.4): max error 2.2e-08, max |g_2| 15.97

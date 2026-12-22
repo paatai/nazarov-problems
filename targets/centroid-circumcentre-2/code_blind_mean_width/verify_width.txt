@@ -1,0 +1,17 @@
+d=4 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 62 (of 141 tested), tau-boxes 3682, smallest floating margin 0.0002, largest mu 1.43, 1 s
+d=5 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 27 (of 71 tested), tau-boxes 1504, smallest floating margin 0.0007, largest mu 1.81, 1 s
+d=6 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 19 (of 51 tested), tau-boxes 924, smallest floating margin 0.0004, largest mu 0.90, 0 s
+d=7 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 13 (of 37 tested), tau-boxes 582, smallest floating margin 0.0007, largest mu 0.51, 0 s
+d=8 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 12 (of 35 tested), tau-boxes 508, smallest floating margin 0.0006, largest mu 0.53, 0 s
+d=9 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 9 (of 29 tested), tau-boxes 330, smallest floating margin 0.0003, largest mu 0.54, 0 s
+d=10 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 9 (of 29 tested), tau-boxes 318, smallest floating margin 0.0016, largest mu 0.38, 0 s
+d=11 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 7 (of 19 tested), tau-boxes 262, smallest floating margin 0.0027, largest mu 0.37, 0 s
+d=12 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 7 (of 19 tested), tau-boxes 260, smallest floating margin 0.0036, largest mu 0.37, 0 s
+d=13 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 7 (of 19 tested), tau-boxes 260, smallest floating margin 0.0044, largest mu 0.27, 0 s
+d=14 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 5 (of 13 tested), tau-boxes 176, smallest floating margin 0.0008, largest mu 0.00, 0 s
+d=15 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 5 (of 13 tested), tau-boxes 170, smallest floating margin 0.0017, largest mu 0.00, 0 s
+d=16 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 5 (of 13 tested), tau-boxes 168, smallest floating margin 0.0024, largest mu 0.00, 0 s
+d=17 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 5 (of 13 tested), tau-boxes 168, smallest floating margin 0.0031, largest mu 0.00, 0 s
+d=18 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 5 (of 13 tested), tau-boxes 168, smallest floating margin 0.0037, largest mu 0.00, 0 s
+d=19 VERIFIED: 0<=t<=0.950, 1<=s<=s(t); cells 5 (of 13 tested), tau-boxes 168, smallest floating margin 0.0042, largest mu 0.00, 0 s
+d>=20 VERIFIED (all d at once): cells 3, tau-boxes 250, 0 s

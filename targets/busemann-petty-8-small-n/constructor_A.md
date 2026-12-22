@@ -139,3 +139,13 @@ As in [V], Section 9 (searches of 22 December 2026): no global result on Problem
 3. (6.3): which end of [λ_a,λ_b] is used for which p.
 4. Section 6, near λ = 1: that F and W vanish to second order.
 5. The programs: the certificates (own code is easy: only inequalities between explicit functions of one variable).
+
+## Errata after the audit (22 December 2026)
+
+The text above is the audited version (md5 f05faaf7c57d12653b9513a79c62e834); it was not changed. Hostile audit A (`audit_hostile_A.md`) found no error in the proofs. Corrections of credits and wording:
+
+1. *Proposition 1 is known.* For f_K = C·A_K^{n+1} it is the classical affine isoperimetric inequality Ω(K)^{n+1} ≤ n^{n+1}κ_n²|K|^{n−1}, Ω(K) = ∫f_K^{n/(n+1)}du = C^{n/(n+1)}∫A_K^n du (Blaschke, Santaló, Petty). Add it to the theorems named in Sections 2 and 9.
+2. *Credit for the position.* Isotropic position, and the fact that ρ_K^{n+2} then has no harmonic part of degree 2, are used by Alfonseca, Nazarov, Ryabogin and Yaskin (arXiv:2101.08384) for bodies near the ball.
+3. *Proposition 6 (i).* The inequality F ≥ ½(x−1)² is verified on [r(1),R(1.02)] = [0.70710…,1.59687…]. Read "on [r(1),R(1.02)] ⊂ [0.7071,1.5970]".
+4. *Lemma 1.* Add after the description of the signs of f−g: if {d ≥ 0} has at most one point, then f ≤ g, so f = g almost everywhere.
+5. *Header.* With the region 1 ≤ λ ≤ 1.02 there are 25 cells, not 24.

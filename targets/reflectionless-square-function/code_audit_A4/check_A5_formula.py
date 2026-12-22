@@ -7,7 +7,7 @@ import numpy as np
 from math import gamma, pi
 def setup(s,k):
     sg=s+k/2; tau=sg-2; e=1-s-k; ze=-e/2; psi0=(1-k/2)/(-e); B=gamma(sg-ze)*gamma(ze)/gamma(sg)
-    v=np.arange(-700,140,.4); y=np.exp(v); V=np.log(abs(tau)/(-e*B)*np.abs(np.tanh(.5*tau*np.log1p(y)))*.4)+(sg-ze)*v     # log of V(y)dy (V has the sign of tau^2), y=e^v
+    v=np.arange(-700,700,.5); y=np.exp(v); V=np.log(abs(tau)/(-e*B)*np.abs(np.tanh(.5*tau*np.log1p(y)))*.5)+(sg-ze)*v     # log of V(y)dy (V has the sign of tau^2), y=e^v
     return dict(s=s,k=k,sg=sg,tau=tau,e=e,ze=ze,psi0=psi0,B=B,V=V,y=y)
 def dh(P,x2,z2,d2):               # h(sqrt z2) - h(sqrt x2), z2 = x2 + d2, z2 and d2 both given accurately
     near=np.abs(d2)<.5*x2; L=np.where(near,np.log1p(np.where(near,d2/x2,0)),np.log(z2/x2))
@@ -20,7 +20,8 @@ def kernel(P,t,al):               # r=e^t>=1, angle al; returns S, null part of 
     s,e,sg=P['s'],P['e'],P['sg']; r=np.exp(t); m=np.expm1(t); v=2*np.sin(al/2)**2                # m=r-1, v=1-c
     u2=m*m+2*r*v; n=m*np.expm1(-s*t)+v*(r**-s+r); S=.5*np.sign(n)*np.exp(np.log(np.abs(n))+(e/2-1)*np.log(u2))
     a1,b1=dh(P,np.exp(-2*t),u2*np.exp(-2*t),(m*m-1+2*r*v)*np.exp(-2*t)); a2,b2=dh(P,r*r,u2,1-2*r*(1-v))
-    return S,.5*(r**(-2*sg)*a1+a2),.5*(r**(-2*sg)*b1+b2),np.sqrt(u2)
+    q=lambda v: np.sign(v)*np.exp(-2*sg*t+np.log(np.abs(v)+1e-300))      # r^{-2 sigma} v without underflow
+    return S,.5*(q(a1)+a2),.5*(q(b1)+b2),np.sqrt(u2)
 def Delta(P):
     v=np.arange(-300,300,.05); y=np.exp(v); t=P['tau']; z=P['ze']; f=y**(1-z)*np.where(v>0,y**t*np.expm1(t*np.log1p(1/y)),(1+y)**t-y**t)/(1+(1+y)**t)
     y0=np.exp(-300.); tail=.5*(y0**(1-z)/(1-z)-y0**(1-z+t)/(1-z+t))
@@ -32,11 +33,12 @@ if __name__=="__main__":
     for s,k in ((1.4,1.5),(1.4,1.25),(1.4,.8),(1.45,1.5),(1.2,1.7),(1.1,1.2),(1.35,1.45)):
         P=setup(s,k); D=Delta(P); full=[]; old=[]
         for c in (-.95,-.3,.2,.6,.95):
-            al=np.arccos(c); t,w=grid(al,75/min(2-s,s-1,s+k-2)); t,w=t[t<290],w[t<290]; S,N,N5,u=kernel(P,t,al)
+            # tails r^{-(2-s)}, r^{-(s-1)}, r^{-(s+k-2)}, r^{-(3-s-k)}; the last one is slow for s+k close to 3
+            al=np.arccos(c); t,w=grid(al,75/min(2-s,s-1,s+k-2,3-s-k)); t,w=t[t<290],w[t<290]; S,N,N5,u=kernel(P,t,al)
             W=(np.exp(2*t)+np.exp((2*P['sg']-2)*t))*w; full.append(2*((S+N+N5)*W).sum()); old.append(2*((S+N)*W).sum())
         print("s=%.2f kappa=%.2f tau=%+.3f  Delta=%.8f  max rel. deviation %.1e   | [A] alone: I from %.4f to %.4f"%(s,k,P['tau'],D,max(abs(a/D-1) for a in full),min(old),max(old)),flush=True)
     print("(2) trace rule: integrals of S, null part of [A], extra null part of A5, a random null part; integrals of the absolute values in brackets")
-    x=np.arange(-5,5,.1); E1=np.exp(-pi*np.sinh(x)); a=pi/(1+E1); b=pi*E1/(1+E1); wa=.1*pi*pi*np.cosh(x)*E1/(1+E1)**2; sa=np.sin(np.minimum(a,b))
+    x=np.arange(-4.4,4.4,.1); E1=np.exp(-pi*np.sinh(x)); a=pi/(1+E1); b=pi*E1/(1+E1); wa=.1*pi*pi*np.cosh(x)*E1/(1+E1)**2; sa=np.sin(np.minimum(a,b))
     rng=np.random.default_rng(3)
     for s,k in ((1.4,1.5),(1.4,.8),(1.2,1.7),(1.8,.9)):
         P=setup(s,k); sg=P['sg']
@@ -45,7 +47,7 @@ if __name__=="__main__":
             if .3<ga_<sg-.2: break
         tot=np.zeros(4); ab=np.zeros(4); E=lambda p,q,r: r**-ga_*(p**-al_*q**-be_+p**-be_*q**-al_)
         for ai,wi,si in zip(a,wa,sa):
-            t,w=grid(ai,60/min(k/2,1-k/2,.2),.05); t,w=t[t<150],w[t<150]; S,N,N5,u=kernel(P,t,ai); r=np.exp(t)
+            t,w=grid(ai,40/min(k/2,1-k/2,.2),.1); t,w=t[t<150],w[t<150]; S,N,N5,u=kernel(P,t,ai); r=np.exp(t)
             R=2*E(r,1.,u)-E(r,u,1.)-E(1.,u,r); fac=2*np.exp(sg*t)*w*wi*si**(sg-2)
             for j,K in enumerate((S,N,N5,R)): tot[j]+=(K*fac).sum(); ab[j]+=(abs(K)*fac).sum()
         print("s=%.2f kappa=%.2f exps (%.2f,%.2f,%.2f): "%(s,k,al_,be_,ga_)+", ".join("%.1e [%.2g]"%(tot[j],ab[j]) for j in range(4)),flush=True)

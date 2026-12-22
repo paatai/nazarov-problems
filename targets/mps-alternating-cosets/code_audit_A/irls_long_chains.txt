@@ -1,0 +1,5 @@
+m=4 N= 26  smallest rho found  alternating: 0.5260 (critical starts 0.5399);  random twists: 0.5304 (critical starts 0.5411);  integers: 0.5315 (critical starts 0.5315)   (0 s)
+m=5 N= 57  smallest rho found  alternating: 0.5038 (critical starts 0.5261);  random twists: 0.4914 (critical starts 0.5348);  integers: 0.4914 (critical starts 0.4921)   (1 s)
+m=6 N=120  smallest rho found  alternating: 0.4821 (critical starts 0.5064);  random twists: 0.4993 (critical starts 0.5009);  integers: 0.4569 (critical starts 0.4621)   (5 s)
+m=7 N=247  smallest rho found  alternating: 0.4727 (critical starts 0.4897);  random twists: 0.4841 (critical starts 0.4876);  integers: 0.4332 (critical starts 0.4332)   (28 s)
+m=8 N=502  smallest rho found  alternating: 0.4653 (critical starts 0.4773);  random twists: 0.4642 (critical starts 0.4781);  integers: 0.4189 (critical starts 0.4192)   (170 s)

@@ -363,6 +363,9 @@ problems:
   - label: 'C. Liaw, S. Treil, J. Spectr. Theory 10 (2020); perturbations of finite rank (the case X = I): matrix A₂ condition and vector mutual singularity'
     url: https://arxiv.org/abs/1806.08856
     locator: Thms 6.2, 6.7
+  - label: C. Liaw, E. Saksman, S. Treil, arXiv preprint (August 2026, unrefereed); vector mutual singularity for perturbations of trace class
+    url: https://arxiv.org/abs/2608.22563
+    locator: Thm 8.2, Remark 8.3
   - label: 'V. V. Kapustin, St. Petersburg Math. J. 24 (2013); functions of a perturbation of rank one: commutators of rank two whose averages have no limit'
     url: https://doi.org/10.1090/S1061-0022-2013-01263-5
     locator: Thm 4.4
@@ -2826,6 +2829,9 @@ problems:
   - label: G. Alessandrini, R. Magnanini, SIAM J. Math. Anal. 25 (1994); the factorization u = U∘h with h quasiconformal for all bounded measurable coefficients, no Lipschitz bound
     url: https://doi.org/10.1137/S0036141093249080
     locator: Thm 2.1
+  - label: 'Y. Cai, J. Zhu, J. Zhuge, arXiv preprint (December 2025, unrefereed); a neighbouring case: one bi-Lipschitz map for all solutions of div(A∇u) = 0 if det A is constant; for A = φ²I this means that φ is constant'
+    url: https://arxiv.org/abs/2512.07297
+    locator: Section 6
   papers:
   - bilipschitz-factorization
   target: bilipschitz-factorization

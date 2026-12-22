@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+
+MAIN READY, 12:10 PT, 22 December 2026. constructor_A.md md5 13310f77456a0cc307097e8f251b0d02; blind_statements_A.md md5 bdff4b1bf5323e1b6ae6ed2d1a19a1f1
+
+Aim (Sat) with an exponential rate for d >= 3, p close to 1: NOT proved. Partial results, for every d >= 3 and closed density q <= q_0(d) (proved in the report, not audited):
+1. Theorem 1(a): if there is an open path with n sites from 0 without shortcuts (for example if 0 is joined by open sites to distance n), then N_n >= 2^{cn} except with probability e^{-n}.
+2. Theorem 1(b): P(1 <= N_n < 2^{cn}) <= e^{-c n^{(d-1)/d}}. So the open case is the confined one: a finite cluster with >= n sites in which every open path with n sites from 0 has a shortcut.
+3. Corollary 2: for every finite law with P(max) >= 1-q_0(d), at least 2^{c n^{(d-1)/d}/ln n} maximal paths, except with probability e^{-c n^{(d-1)/d}/ln n} (weak form of the conjecture in d >= 3).
+4. Lemma 3 and Example 4 (exact computer check): the planar filling lemma fails in d = 3; a crowded path (no insertable detour, no free turn) can miss a ninth of all sites.
+Remark without claim: for the method of part 2 in d >= 3, (R_d) for cubes with an open shell is not enough; a re-linking lemma for large domains (cubes with dents around closed sites) is needed.

@@ -41,8 +41,7 @@ We put $\Omega=\{(\rho,X):\mu_*\le\rho\le M_*,\ 0\le X\le X_{\max}(\rho)\}$, $X_
 
 ## 2. Identities
 
-**2.1 Great circles.** Let $K$ be smooth, $\rho=e^y$, $v=\nabla y$, $X=|v|^2$, $e_1=v/|v|$, $e_2\perp e_1$ in $\theta^\perp$, $Q=g+v\otimes v-\nabla^2y=\rho(\nabla^2p+pg)$; convexity is $Q\ge0$. For $u\perp\theta$ let $\tau$ be the direction of $C_u$ at $\theta$, $\psi$ the angle from $e_1$ to $\tau$, $c=\cos\psi$, $s=\sin\psi$, $\xi=\sqrt X\,c=y_\tau$, $C=\sqrt{1+\xi^2}$, $Q_{\tau\tau}=c^2Q_{11}+s^2Q_{22}+2csQ_{12}$, $Q_{\tau2}=cQ_{12}+sQ_{22}$. $m[\cdot]$ is the mean over $\psi$. For every $u$:
-(At points with $v=0$ let $e_1$ be any direction; there everything that depends on $e_1$ is multiplied by $X=0$.)
+**2.1 Great circles.** Let $K$ be smooth, $\rho=e^y$, $v=\nabla y$, $X=|v|^2$, $e_1=v/|v|$, $e_2\perp e_1$ in $\theta^\perp$, $Q=g+v\otimes v-\nabla^2y=\rho(\nabla^2p+pg)$; convexity is $Q\ge0$. For $u\perp\theta$ let $\tau$ be the direction of $C_u$ at $\theta$, $\psi$ the angle from $e_1$ to $\tau$, $c=\cos\psi$, $s=\sin\psi$, $\xi=\sqrt X\,c=y_\tau$, $C=\sqrt{1+\xi^2}$, $Q_{\tau\tau}=c^2Q_{11}+s^2Q_{22}+2csQ_{12}$, $Q_{\tau2}=cQ_{12}+sQ_{22}$. $m[\cdot]$ is the mean over $\psi$. (At points with $v=0$ let $e_1$ be any direction; everything that depends on $e_1$ is multiplied by $X=0$ there.) For every $u$:
 - (2.1) $\mathrm{per}_K(u)=\int_{C_u}\rho\,C\,dt$;
 - (2.2) $\Delta_u\mathrm{per}_K(u)=\int_{C_u}\rho\{Xs^2C^{-1}+C^{-3}[Q_{\tau\tau}+2XsQ_{\tau2}-\det Q]\}dt$ ([A3], Lemma 1 and Section 7, Remark 2);
 - (2.3) $\int_{C_u}[G_t\,\xi+G_\xi(1+\xi^2-Q_{\tau\tau})]dt=0$ for smooth $G(t,\xi)$, taken at $(y,y_\tau)$: the integrand is $\partial_\tau G(y,y_\tau)$, as $y_{\tau\tau}=1+\xi^2-Q_{\tau\tau}$. With $G=\rho\xi/C$ this gives $\mathrm{per}_K(u)=\int_{C_u}\rho C^{-3}Q_{\tau\tau}dt$.
@@ -79,7 +78,7 @@ $\int f\,\nabla^2w(Jv,Jv)=-\int f\langle\nabla w,\nabla_{Jv}(Jv)\rangle=-\int w\
 $$\int_{S^2}\Big\{(1+\mu)(\rho-1)^2+X\big[(l_0+E_0)+(l_{11}+E_{11})Q_{11}+(l_{22}+E_{22})Q_{22}+E_{12}Q_{12}+(l_d+E_d)\det Q\big]\Big\}d\sigma$$
 $$=\int_{S^2}\mathrm{per}_K\,(k-\Delta k+\mu k)\,du-(1+\mu)\int_{S^2}w\,d\sigma .\tag{2.6}$$
 *Proof.* Take the sum of: (i) the difference of $\mathrm{per}_K=\int\rho C^{-3}Q_{\tau\tau}$ and (2.2), paired with $k$; (ii) $\mu$ times (2.1), paired with $k$; (iii) (2.3) with $G=\sum_jg_j(t)\,\xi^{2j+1}(1+\xi^2)^{-j}$, paired with $k$; (iv) Lemma 2; (v) (2.4) with $\Phi=\frac12\rho w+XF$; (vi) (2.5) with $g=\rho w\,m[\frac2{C(1+C)}]+Xe$, so that $\partial_X(Xg)=\rho w\,m[C^{-3}]+2Xe+X^2e_X$; and $-(1+\mu)\int w$. In (i)–(iv) use Lemma 1. Collect the terms and divide by $X$; the quotients are elementary, for example $C-1=\frac{Xc^2}{1+C}$, $1-C^{-3}=Xc^2\frac{1+C+C^2}{C^3(1+C)}$, $\frac1X\int_0^X(1+X'c^2)^{-3/2}dX'=\frac2{C(1+C)}$. The terms that are not divisible by $X$ add up to $(1+\mu)w(\rho-1)$. ∎
-[checked numerically: `code_A4/verify_identities.py`; each identity, and (2.6) with an earlier certificate and with random coefficients, holds to 12–13 digits for a random body.]
+[checked numerically for a body without symmetry: `code_A4/verify_identities.py`, each identity and (2.6) with random coefficients, 12–13 digits; `code_A4/check_program_terms.py`, (2.6) with the certificate of Section 5 and with the functions $l_\bullet,z_\bullet$ as they are programmed in `verify_q.py`, difference $2\cdot10^{-14}$.]
 
 If the local factors $w$ in (i)–(iv) and $k=R^{-1}w$, $A^w$ belong to an arbitrary $w\in C^\infty_{\rm even}$, all steps remain valid with this $w$ (only (v), (vi) use $w=\rho-1$).
 
@@ -122,7 +121,7 @@ The multipliers are polynomials in $y=\log\rho$ (degree 3, $h$: degree 4) and in
 | program | functions | (Q0) | (Q1) | (Q2) |
 |---|---|---|---|---|
 | `code_Q2/qcheck.cpp` (`Q_CHECK.md`, Theorem Q) | $U$, and $L-0.02$ in place of $L$ | $t=0.0020$ | $\delta=0.0020$ | $\delta=0.0028$ |
-| `code_A4/verify_q.py` (below) | $U^\sharp\ge U$, and $L$ | $t=@Q0$ | $\delta=@Q1$ | $\delta=@Q2$ |
+| `code_A4/verify_q.py` (below) | $U^\sharp\ge U$, and $L$ | $t=0.0014$ | $\delta=0.0005$ | $\delta=0.0058$ |
 
 So (Q) holds. $N$ decreases if $U$ increases or $L$ decreases, so each line suffices. The two programs were written independently, and they use different interpolation variables, different bounds for the Fourier coefficients and different treatments of $U$. `Q_CHECK.md`, Section 3, describes the first one. The second one works as follows.
 
@@ -136,7 +135,7 @@ So (Q) holds. $N$ decreases if $U$ increases or $L$ decreases, so each line suff
 
 **5.5 The direction $\beta$.** For a fixed function $A$ the left side of (Q1) is a quadratic form in $(\cos\beta,\sin\beta)$, $q(\beta)$ with $|q''|\le2(|q_{11}-q_{22}|+|q_{12}|)$. So between two nodes of distance $1^\circ$ the infimum over $A$ is at least the smaller node value minus $\frac18(1^\circ)^2\sup|q''|$. By the reflection $\varphi\to\pi-\varphi$ it suffices to take $0\le\beta\le\frac\pi2$.
 
-**5.6 Cells in $(\rho,X)$.** The range of $\rho$ is divided into six parts with grids from $(h_\rho,h_X)=(0.00025,0.0005)$ near $\rho=0.56$ to $(0.003,0.0075)$ for $\rho\ge1$; the nodes of the table are nodes of the grid; @CELLS cells cover $\Omega$ (up to the larger of the values of $X_{\max}$ on each $\rho$-interval, with a lower bound for $\beta$). In a cell a point is a convex combination $\sum\lambda_ip_i$ of the corners with bilinear weights, and for a $C^2$ function the error of the bilinear interpolation is at most $\frac{h_\rho^2}8\sup|f_{\rho\rho}|+\frac{h_X^2}8\sup|f_{XX}|$. Let $B=U^\sharp-L$. $B$ is bilinear in the cell up to the kinks in $X\cos^2\varphi$. By convexity of $(\cdot)_-$ and $\big(\sum\lambda_iB_i\big)\big(\sum\lambda_jb_j\big)=\sum\lambda_iB_ib_i-\frac12\sum\lambda_i\lambda_j(B_i-B_j)(b_i-b_j)$,
+**5.6 Cells in $(\rho,X)$.** The range of $\rho$ is divided into six parts with grids from $(h_\rho,h_X)=(0.00025,0.0005)$ near $\rho=0.56$ to $(0.003,0.0075)$ for $\rho\ge1$; the nodes of the table are nodes of the grid; 106052 cells cover $\Omega$ (up to the larger of the values of $X_{\max}$ on each $\rho$-interval, with a lower bound for $\beta$). In a cell a point is a convex combination $\sum\lambda_ip_i$ of the corners with bilinear weights, and for a $C^2$ function the error of the bilinear interpolation is at most $\frac{h_\rho^2}8\sup|f_{\rho\rho}|+\frac{h_X^2}8\sup|f_{XX}|$. Let $B=U^\sharp-L$. $B$ is bilinear in the cell up to the kinks in $X\cos^2\varphi$. By convexity of $(\cdot)_-$ and $\big(\sum\lambda_iB_i\big)\big(\sum\lambda_jb_j\big)=\sum\lambda_iB_ib_i-\frac12\sum\lambda_i\lambda_j(B_i-B_j)(b_i-b_j)$,
 $$\int B(p)\,\widehat z(p)_-\,d\varphi\le\sum\lambda_i\int B_i(\widehat z_i)_-+\frac38\max_{i,j}\|B_i-B_j\|_\infty\|\widehat z_i-\widehat z_j\|_{L^1}+\sup B\int|\epsilon|\,d\varphi+\dots,$$
 where $\epsilon$ is the interpolation error of $\widehat z$. We use $\int_0^\pi|\widehat f|\le\frac\pi2\sup|f'|$ (from $\|\widehat f\|_2=\frac12\|f'\|_2$), and $\sup_\psi|\partial_\psi\partial_X^2f_k|$, $\sup_\psi|\partial_\psi f_k|$ are bounded on every $X$-cell by interval arithmetic for Taylor coefficients. So the minimum over the cell is at least the minimum over the corners minus an explicit error term. The term $(1+\mu)(\rho-1)^2/X$ is jointly convex; it is bounded from below by its tangent plane at the centre of the cell, or by its minimum. All functions are regular at $X=0$, and cells with a side on $X=0$ are treated like the others.
 
@@ -189,7 +188,9 @@ $S_\varphi$ the sections by the planes through $x_m$. We show that $\frac12\int\
 
 ## 10. Files
 
-*Main line.* `code_PL/`: `lower.cpp`, `run_lower.sh a`, `cells_56.txt`, `out56_?.txt`. `code_Q2/`: `certificate_56c.txt`, `lower_target_56.txt`, `qcheck.cpp`, `run_56c.out`. `code_A4/`: `verify_q.py`, `verify_q_56c.out`, `planar_tables_56.txt`, `upper_56.py`, `upper_56.out`; `verify_identities.py`, `verify_identities.out`, `a4_lib.py`.
+*Main line.* `code_PL/`: `lower.cpp`, `run_lower.sh a`, `cells_56.txt`, `out56_?.txt`. `code_Q2/`: `certificate_56c.txt`, `lower_target_56.txt`, `qcheck.cpp`, `run_56c.out`. `code_A4/`: `verify_q.py`, `verify_q_56c.out`, `planar_tables_56.txt`, `upper_56.py`, `upper_56.out`; `verify_identities.py`, `check_program_terms.py` with outputs, `a4_lib.py`.
+*Commands.* `code_PL/run_lower.sh a` (5 minutes); in `code_Q2/`: `g++ -O3 -march=native -frounding-math -ffp-contract=off -o qcheck qcheck.cpp; ./qcheck certificate_56c.txt lower_target_56.txt 0.08 0.56 0 1 0.002` (20 seconds); in `code_A4/`: `python3 upper_56.py` and
+`python3 verify_q.py ../code_Q2/certificate_56c.txt planar_tables_56.txt .0035 .01 .003 .06 .56:.565:.00025:.0005 .565:.58:.0005:.001 .58:.66:.001:.0025 .66:.8:.001:.0025 .8:1:.002:.005 1:1.2114:.003:.0075` (10 minutes).
 *Second route.* `code_A4/`: `certificate_Q.txt`, `planar_tables.txt`, `verify_q.out`, `lemma_m.c`, `lemma_m.out`; `code_PL/run_lower.sh b`; `code_PU/`.
 *Other.* `lp_a4w.py` (linear program), `lower_cells.c` (floating point); `certificate.txt`, `certificate_check.out`, `lower_table.txt`, `run_*.py` belong to the superseded numbers of `NOTE_A4.md`.
 

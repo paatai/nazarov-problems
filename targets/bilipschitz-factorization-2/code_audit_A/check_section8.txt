@@ -1,0 +1,21 @@
+A. nonlinear problem against the first-order formula
+  F0=0.54-0.84i n0=0.39 |c2|=1.02: sup|log p|/k=2.095 sup|dev|/k^2=1.10 <p Khat>/main=0.9841; sup|log p|/k=2.088 sup|dev|/k^2=1.10 <p Khat>/main=0.9923; sup|log p|/k=2.084 sup|dev|/k^2=1.10 <p Khat>/main=0.9962;
+  F0=0.98+0.20i n0=0.28 |c2|=0.28: sup|log p|/k=0.492 sup|dev|/k^2=0.23 <p Khat>/main=0.9979; sup|log p|/k=0.489 sup|dev|/k^2=0.23 <p Khat>/main=0.9989; sup|log p|/k=0.488 sup|dev|/k^2=0.23 <p Khat>/main=0.9995;
+  F0=1.00-0.05i n0=0.33 |c2|=0.55: sup|log p|/k=1.151 sup|dev|/k^2=0.62 <p Khat>/main=0.9935; sup|log p|/k=1.144 sup|dev|/k^2=0.62 <p Khat>/main=0.9969; sup|log p|/k=1.141 sup|dev|/k^2=0.63 <p Khat>/main=0.9985;
+B. Lemma 5, three layers, a = 1/2
+  <K1 Khat> = 0.0140, mean|G|^2 = 0.0967
+  p = 1: B - <K1 Khat> = -3.3e-12
+  exp(e*Khat)                e=0.1: |diff|/sqrt(E) = 0.001  e=0.4: |diff|/sqrt(E) = 0.001  e=1.0: |diff|/sqrt(E) = 0.000
+  exp(e*cos 3x)              e=0.1: |diff|/sqrt(E) = 0.000  e=0.4: |diff|/sqrt(E) = 0.000  e=1.0: |diff|/sqrt(E) = 0.000
+  exp(e*cos(1.5 N_2 x))      e=0.1: |diff|/sqrt(E) = 0.000  e=0.4: |diff|/sqrt(E) = 0.001  e=1.0: |diff|/sqrt(E) = 0.002
+  exp(e*cos(N_2 x/2))        e=0.1: |diff|/sqrt(E) = 0.000  e=0.4: |diff|/sqrt(E) = 0.000  e=1.0: |diff|/sqrt(E) = 0.001
+  exp(e*cos(1.01 N_3 x))     e=0.1: |diff|/sqrt(E) = 0.000  e=0.4: |diff|/sqrt(E) = 0.001  e=1.0: |diff|/sqrt(E) = 0.003
+  exp(e*cos(2 N_3 x+1))      e=0.1: |diff|/sqrt(E) = 0.000  e=0.4: |diff|/sqrt(E) = 0.000  e=1.0: |diff|/sqrt(E) = 0.001
+  exp(e*sum cos(2 N_k x+1))  e=0.1: |diff|/sqrt(E) = 0.000  e=0.4: |diff|/sqrt(E) = 0.001  e=1.0: |diff|/sqrt(E) = 0.002
+  exp(e*all three)           e=0.1: |diff|/sqrt(E) = 0.000  e=0.4: |diff|/sqrt(E) = 0.001  e=1.0: |diff|/sqrt(E) = 0.003
+C. composed structure
+  N = 2^4: sup 2y|(b^N)'| = 0.5967
+  N = 2^7: sup 2y|(b^N)'| = 0.5040
+  N = 2^10: sup 2y|(b^N)'| = 0.4917
+  N = 2^14: sup 2y|(b^N)'| = 0.4901
+  N = 2^20: sup 2y|(b^N)'| = 0.4900

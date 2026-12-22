@@ -1,0 +1,16 @@
+Proposition 2: 19275 points; smallest value of <grad h,grad rho>-rho(h-rho): -2.3131150328481453e-09 ; equality (up to 1e-7) at 17707 points
+n=3 z=0.6: h*a constant up to 1.6e-12; sum -0.105697, second term 0.05529, total -0.0504065 <= 0: True
+n=3 z=1.5: h*a constant up to 4.0e-12; sum -0.267659, second term 0.137913, total -0.129747 <= 0: True
+n=3 z=2.5: h*a constant up to 6.7e-12; sum -1.61239, second term 0.917206, total -0.695179 <= 0: True
+n=4 z=0.6: h*a constant up to 3.7e-07; sum -0.124086, second term 0.064745, total -0.0593406 <= 0: True
+n=4 z=1.5: h*a constant up to 3.1e-06; sum -0.420735, second term 0.216794, total -0.203941 <= 0: True
+n=4 z=2.5: h*a constant up to 1.2e-05; sum -2.75952, second term 1.57192, total -1.1876 <= 0: True
+n=5 z=0.6: h*a constant up to 3.1e-15; sum -0.132922, second term 0.0691277, total -0.0637943 <= 0: True
+n=5 z=1.5: h*a constant up to 5.0e-15; sum -0.561073, second term 0.289025, total -0.272047 <= 0: True
+n=5 z=2.5: h*a constant up to 4.6e-14; sum -3.9541, second term 2.2533, total -1.7008 <= 0: True
+n=8 z=0.6: h*a constant up to 2.8e-14; sum -0.142038, second term 0.0731974, total -0.0688403 <= 0: True
+n=8 z=1.5: h*a constant up to 1.5e-11; sum -0.910594, second term 0.468341, total -0.442253 <= 0: True
+n=8 z=2.5: h*a constant up to 5.2e-10; sum -7.58501, second term 4.31642, total -3.26859 <= 0: True
+n=12 z=0.6: h*a constant up to 3.0e-15; sum -0.144949, second term 0.0741054, total -0.0708439 <= 0: True
+n=12 z=1.5: h*a constant up to 3.1e-15; sum -1.25608, second term 0.644507, total -0.611569 <= 0: True
+n=12 z=2.5: h*a constant up to 1.1e-13; sum -12.2738, second term 6.95788, total -5.31589 <= 0: True

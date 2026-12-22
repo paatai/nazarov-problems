@@ -37,11 +37,11 @@
 Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Math. \textbf{390} (2021), 107920, DOI
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~8, p.~1, and the discussion of smoothness on p.~3 of the
 arXiv version \cite{ANRY21}.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3$ the problem is solved in the section \emph{Our progress}.\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer in $\R^3$. Every origin-symmetric convex
-body $K\subset\R^3$ that satisfies (2) is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. In every dimension $n\ge3$ every body of revolution
-satisfying (2) is an ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. Open: $n\ge4$, for bodies without such symmetries (see the section
-\emph{Our progress} below).
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}); for $n=3$ and $n=4$ the problem is solved in the section \emph{Our progress}.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: Problem~8 has a positive answer in $\R^3$ and in $\R^4$. Every
+origin-symmetric convex body $K\subset\R^n$, $n\in\{3,4\}$, that satisfies (2) is an ellipsoid; no smoothness and no closeness to an ellipsoid is assumed. (The proof for $n=4$ is
+computer-assisted.) In every dimension $n\ge3$ every body of revolution satisfying (2) is an ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$. Open: $n\ge5$, for
+bodies without such symmetries (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -105,42 +105,47 @@ Zarbaliev \cite[\S1]{MMZ25} (2025) write that of the ten problems of \cite{BP56}
 verified (passed hostile audit and blind reconstruction); partial result. Equation (2) is understood in the weak sense of the precise restatement. We write
 $A_K(\theta)=\mathrm{vol}_{n-1}(K\cap\theta^\perp)$ and $|\cdot|$ for the volume in $\R^n$. $K^\circ$ is the polar body of $K$, and $IK$ is the intersection body, i.e.\ $\rho_{IK}=A_K$.
 
-\subsection*{Dimension three: a complete answer}
+\subsection*{Dimensions three and four: a complete answer}
 \begin{thmone}
-Let $K\subset\R^3$ be an origin-symmetric convex body that satisfies (2): for some constant $C>0$ the surface area measure of $K$ has the density
-$C\,\mathrm{vol}_2(K\cap\theta^\perp)^4$ with respect to $\sigma$. Then $K$ is an ellipsoid.
+Let $n\in\{3,4\}$, and let $K\subset\R^n$ be an origin-symmetric convex body that satisfies (2): for some constant $C>0$ the surface area measure of $K$ has the density
+$C\,\mathrm{vol}_{n-1}(K\cap\theta^\perp)^{n+1}$ with respect to $\sigma$. Then $K$ is an ellipsoid.
 \end{thmone}
-\noindent So Problem~8 has a positive answer for $n=3$. No smoothness and no closeness to an ellipsoid is assumed. The original formulation \cite{BP56}, in which the Gauss
-curvature at the points of the boundary with normal $\theta$ is proportional to $\mathrm{vol}_2(K\cap\theta^\perp)^{-4}$, is included. The theorem follows from an inequality for all bodies.
+\noindent So Problem~8 has a positive answer for $n=3$ and for $n=4$. No smoothness and no closeness to an ellipsoid is assumed. The original formulation \cite{BP56}, in which the Gauss
+curvature at the points of the boundary with normal $\theta$ is proportional to $\mathrm{vol}_{n-1}(K\cap\theta^\perp)^{-n-1}$, is included. The theorem follows from an inequality for all
+bodies. Let $\kappa_n$ be the volume of the unit ball in $\R^n$.
 \begin{thmtwo}
-Let $K\subset\R^3$ be an origin-symmetric convex body in isotropic position, that is, $\int_K\langle y,u\rangle^2dy$ does not depend on $u\in S^2$. Let $S(K)$ be its
+Let $n\in\{3,4\}$, and let $K\subset\R^n$ be an origin-symmetric convex body in isotropic position, that is, $\int_K\langle y,u\rangle^2dy$ does not depend on $u\in S^{n-1}$. Let $S(K)$ be its
 surface area. Then
 \begin{equation}\tag{3}
-S(K)^3\Big(\int_{S^2}A_K^3\,d\sigma\Big)^4\ \ge\ 144\pi^2\,|K|^2\Big(\int_{S^2}A_K^4\,d\sigma\Big)^3,
+S(K)^n\Big(\int_{S^{n-1}}A_K^n\,d\sigma\Big)^{n+1}\ \ge\ n^{n+1}\kappa_n^2\,|K|^{n-1}\Big(\int_{S^{n-1}}A_K^{n+1}\,d\sigma\Big)^n,
 \end{equation}
 with equality only for balls.
 \end{thmtwo}
-\noindent In other positions (3) can fail, for example for the box $[-1,1]^2\times[-\frac1{10},\frac1{10}]$.
+\noindent The constant $n^{n+1}\kappa_n^2$ is $144\pi^2$ for $n=3$ and $256\pi^4$ for $n=4$. In other positions (3) can fail, for example for the box
+$[-1,1]^2\times[-\frac1{10},\frac1{10}]$ in $\R^3$. The proof for $n=3$ can be checked by hand; the proof for $n=4$ ends with a computation in interval arithmetic.
 
 \begin{proof}[Proof of Theorem 1 from Theorem 2]
-Let $h=h_K$, $A=A_K$ and $S=S(K)$. By (2), $S=C\int A^4d\sigma$ and $3|K|=\int h\,dS_K=C\int hA^4d\sigma$. Moreover $3|K^\circ|=\int h^{-3}d\sigma$. By H\"older's inequality with the
-exponents $\frac43$ and $4$ and the Blaschke--Santal\'o inequality $|K||K^\circ|\le(\frac{4\pi}3)^2$,
+Let $h=h_K$, $A=A_K$ and $S=S(K)$. By (2), $S=C\int A^{n+1}d\sigma$ and $n|K|=\int h\,dS_K=C\int hA^{n+1}d\sigma$. Moreover $n|K^\circ|=\int h^{-n}d\sigma$. By H\"older's inequality with the
+exponents $\frac{n+1}n$ and $n+1$ and the Blaschke--Santal\'o inequality $|K||K^\circ|\le\kappa_n^2$,
 \begin{equation}\tag{4}
-\Big(\int A^3d\sigma\Big)^4\le\Big(\int hA^4d\sigma\Big)^3\int h^{-3}d\sigma=\frac{81|K|^3|K^\circ|}{C^3}\le\frac{144\pi^2|K|^2}{C^3}
-=\frac{144\pi^2|K|^2}{S^3}\Big(\int A^4d\sigma\Big)^3 .
+\begin{aligned}
+\Big(\int A^nd\sigma\Big)^{n+1}&\le\Big(\int hA^{n+1}d\sigma\Big)^n\int h^{-n}d\sigma=\frac{n^{n+1}|K|^n|K^\circ|}{C^n}\\
+&\le\frac{n^{n+1}\kappa_n^2|K|^{n-1}}{C^n}=\frac{n^{n+1}\kappa_n^2|K|^{n-1}}{S^n}\Big(\int A^{n+1}d\sigma\Big)^n .
+\end{aligned}
 \end{equation}
-(This is the classical affine isoperimetric inequality for $K$, because $\int f_K^{3/4}d\sigma=C^{3/4}\int A^3d\sigma$.) Equation (2) is invariant under linear maps: if $f_K$ and
-$A_K$ are extended to $\R^3\setminus\{0\}$ as homogeneous functions of degree $-4$ and $-1$, then $f_{TK}(u)=(\det T)^2f_K(T^{\mathsf T}u)$ (almost everywhere) and
-$A_{TK}(u)=|\det T|\,A_K(T^{\mathsf T}u)$. So (4) holds for all linear images of $K$. One of them, $TK$ with $T=(\int_Kyy^{\mathsf T}dy)^{-1/2}$, is in isotropic position. By (4) there is equality in (3) for $TK$. So $TK$ is a ball, and $K$ is an ellipsoid.
+(This is the classical affine isoperimetric inequality for $K$, because $\int f_K^{n/(n+1)}d\sigma=C^{n/(n+1)}\int A^nd\sigma$. It holds for every $n\ge2$.) Equation (2) is invariant under
+linear maps: if $f_K$ and $A_K$ are extended to $\R^n\setminus\{0\}$ as homogeneous functions of degree $-n-1$ and $-1$, then $f_{TK}(u)=(\det T)^2f_K(T^{\mathsf T}u)$ (almost everywhere) and
+$A_{TK}(u)=|\det T|\,A_K(T^{\mathsf T}u)$. So (4) holds for all linear images of $K$. One of them, $TK$ with $T=(\int_Kyy^{\mathsf T}dy)^{-1/2}$, is in isotropic position. By (4) there is
+equality in (3) for $TK$. So $TK$ is a ball, and $K$ is an ellipsoid.
 \end{proof}
 
-\begin{proof}[Proof of Theorem 2]
+\begin{proof}[Proof of Theorem 2 for $n=3$]
 Let $\E$ be the mean over $S^2$, $\|f\|^2=\E f^2$, and let $\rho=\rho_K$ be the radial function. Both sides of (3) are homogeneous of degree $30$ in $K$; so we may assume $\E\rho=1$. Put
 \begin{gather*}
 \xi=\rho-1,\qquad\eta=\E\xi^2,\qquad s=\frac{S(K)}{4\pi},\qquad v=\E\rho^3=\frac{3|K|}{4\pi},\qquad a=\frac{A_K}\pi,\\
 q(t)=1+t+t^2+t^3+t^4,\qquad Q=\sqrt{10/3} .
 \end{gather*}
-Then $\E\xi=0$, $\E\rho^2=1+\eta$, $t^5-1=(t-1)q(t)$, and $a(u)$ is the mean of $\rho^2$ over the great circle $S^2\cap u^\perp$. As $144\pi^2(\frac{4\pi}3)^2=(4\pi)^4$, (3) is equivalent to
+Then $\E\xi=0$, $\E\rho^2=1+\eta$, $t^5-1=(t-1)q(t)$, and $a(u)$ is the mean of $\rho^2$ over the great circle $S^2\cap u^\perp$. As $144\pi^2(\frac{4\pi}3)^2=(4\pi)^4$, (3) for $n=3$ is equivalent to
 \begin{equation}\tag{5}
 s^3(\E a^3)^4\ge v^2(\E a^4)^3 .
 \end{equation}
@@ -221,17 +226,158 @@ $[1.35,\,1.85]$ & $9.9544$ & $24.3176$ & $16.300$ & $2.937$ & $11.423$ & $1.583$
 (Sturm's theorem in exact rational arithmetic gives more: $\psi>\frac75$ on $[\frac12,\frac{37}{20}]$, and $\psi>2$ on $[\frac1Q,Q]$.)
 \end{proof}
 
-\noindent\emph{Remark: approximate solutions} (checked by two readers, but not part of the audited results). Let $\eta_K=\E(\rho_K/\E\rho_K-1)^2$. For $K$ in isotropic position the quotient of the two sides
+\noindent\emph{Remark: approximate solutions} (checked by two readers, but not part of the audited results). Let $\eta_K=\E(\rho_K/\E\rho_K-1)^2$. For $K\subset\R^3$ in isotropic position the quotient of the two sides
 of (3) is at least $1+\eta_K$: since $\psi>2$, one has $X\ge W+\frac23\eta$ with $W=\frac{2Y+Z}3\le7\eta<0.66$ (as $\eta\le(R-1)(1-r)<0.094$), and $\big(\frac{1+X}{1+W}\big)^3\ge1+\frac{2\eta}{1+W}\ge1+\eta$. Now let the surface area measure of an
 origin-symmetric convex body $K\subset\R^3$ have a density between $C_1A_K^4$ and $C_2A_K^4$, $0<C_1\le C_2$. The proof of (4) gives (4) with the additional factor $(C_2/C_1)^3$ on the right. So the linear
 image $TK$ of $K$ in isotropic position satisfies $\eta_{TK}\le(C_2/C_1)^3-1$: in $\R^3$ approximate solutions of (2) are close to ellipsoids, and no closeness is assumed in advance.
+
+\begin{proof}[Proof of Theorem 2 for $n=4$ (computer-assisted)]
+Let now $\E$ be the mean over $S^3$, $\|f\|^2=\E f^2$, and let $P_2$ be the orthogonal projection of $L^2(S^3)$ onto the spherical harmonics of degree~$2$. Both sides of (3) are
+homogeneous of degree $72$ in $K$; so we may assume $\E\rho^3=1$ for $\rho=\rho_K$. Put
+\[
+V=\frac{S(K)}{2\pi^2},\qquad Z=\frac{3A_K}{4\pi},\qquad J=\log\E Z^5-\tfrac54\log\E Z^4 .
+\]
+Then $|K|=\frac{\pi^2}2\E\rho^4$, $Z(u)$ is the mean of $\rho^3$ over the great sphere $S^3\cap u^\perp$, and $\E Z=1$. For $n=4$, (3) says that $\log V\ge\frac34\log\E\rho^4+J$. We assume
+\begin{equation}\tag{12}
+\log V\le\tfrac34\log\E\rho^4+J
+\end{equation}
+and show that $\rho=1$. As there is equality in (3) for balls, this proves the theorem.
+
+\emph{Step 1: what isotropy gives.} Let $\lambda=\E\rho^6/\E\rho^4$ and $R=\lambda/2$. We argue as in Step~1 for $n=3$, now with $f^{1/3}$ concave and with $(1-|t|/h)_+^3$ and $(1-|t|/m)_+^3$ in the comparison functions $g_2$ and $g_4$ (with the constants that give the integral $|K|$). The result is
+\begin{equation}\tag{13}
+\frac{h_K(u)^2}{15}\le\frac M{|K|}\le\frac{h_K(u)^2}3,\qquad M\le\frac{4\,|K|^3}{15\,A_K(u)^2}\qquad(u\in S^3),
+\end{equation}
+where $4M=\int_K|y|^2dy=\frac{\pi^2}3\E\rho^6$, that is, $M/|K|=\lambda/6=R/3$. Hence:
+
+(a) $\sqrt R\le h_K\le\sqrt{5R}$, and therefore $\sqrt R\le\rho\le\sqrt{5R}$. (b) $\E\rho^6=2R\,\E\rho^4$, and $P_2(\rho^6)=0$ as before.
+
+(c) $Z\le B\lambda^{-1/2}\,\E\rho^4$ with $B=\frac{3\pi}8\sqrt{8/5}=1.4901\dots$, and $1\le\E\rho^4\le\lambda^{1/2}$ by H\"older's inequality.
+
+(d) $\frac12\le R\le0.9197$. The first inequality follows from (c). For the second one let $\zeta=(\rho^2/\lambda)^{3/2}$. By (a) $\zeta$ has its values between $\alpha=2^{-3/2}$ and $\beta=(5/2)^{3/2}$. The function
+$\zeta^2-\zeta^{4/3}$ is convex on $[\alpha,\beta]$ and has the values $-\frac18$ and $\frac{75}8$ at the end points, and $\E(\zeta^2-\zeta^{4/3})=0$ by the definition of $\lambda$. So
+$0\le-\frac18+\frac{76}8\cdot\frac{\E\zeta-\alpha}{\beta-\alpha}$, that is, $\lambda^{-3/2}=\E\zeta\ge\frac{75\alpha+\beta}{76}=0.4009\dots$
+
+\emph{Step 2: the surface area.} Let $0<r\le\sqrt R$ and $W(x)=\int_1^x\big(\frac{rt}{r+t}\big)^{1/2}dt$. Let $\varphi$ be the angle between $\theta$ and the outer normal $\nu$ of $K$ at $\rho(\theta)\theta$. As before,
+$|\nabla\rho|=\rho\tan\varphi$ and $\sec\varphi=\rho(\theta)/h_K(\nu)\le\rho/r$ for almost every $\theta$, and now $V=\E[\rho^3\sec\varphi]$. So
+\[
+|\nabla W(\rho)|^2=\frac{r\rho}{r+\rho}\,\rho^2\tan^2\varphi=\rho^3(\sec\varphi-1)\,\frac{r(1+\sec\varphi)}{r+\rho}\le\rho^3(\sec\varphi-1),\quad\ V-1\ge\E|\nabla W(\rho)|^2\ge0 .
+\]
+On $S^3$ the eigenvalues of $-\Delta$ on even harmonics are $0,8,24,\dots$. As $P_2(\rho^6)=0$, we get for all real $k,k_0$
+\begin{equation}\tag{14}
+V-1\ \ge\ 24\,\E W(\rho)^2-24\,(\E W(\rho))^2-16\,\E\big(W(\rho)-k(\rho^6-1)-k_0\big)^2 .
+\end{equation}
+
+\emph{Step 3: the sections.} Taking means over great spheres multiplies the harmonics of degree $2,4,6,\dots$ on $S^3$ by $-\frac13,\frac15,-\frac17,\dots$. So for all real $d,d_0$
+\begin{equation}\tag{15}
+\E(Z-1)^2\le\E\,U_{d,d_0}(\rho),\qquad U_{d,d_0}(x)=\tfrac1{25}(x^3-1)^2+\tfrac{16}{225}\big(x^3-1-d(x^6-1)-d_0\big)^2 .
+\end{equation}
+
+\emph{Step 4: two bounds for $J$.} Let $0\le Z\le z$ with a number $z>1$.
+
+(i) $J\le j(z)\,\E(Z-1)^2$ with $j(z)=\frac14(1+2z+3z^2+4z^3)$. Indeed, let $\Gamma(x)=x^5-\frac54x^4+\frac14=(x-1)^2j(x)$ and $\mu=(\E Z^4)^{1/4}\ge1$. Then
+$J\le\E(Z/\mu)^5-1=\mu^{-5}(\E\Gamma(Z)-\Gamma(\mu))\le\E\Gamma(Z)$.
+
+(ii) For $0\le p\le\frac1z$ let $Z_p$ be a random variable that is $z$ with probability $p$ and $z_0=\frac{1-pz}{1-p}$ with probability $1-p$. Its mean is $1$ and its variance is
+$w_z(p)=\frac{p(z-1)^2}{1-p}$. Let $J_z(p)=\log\E Z_p^5-\frac54\log\E Z_p^4$. \emph{If $C\ge0$ and $J_z(p)\le A+C\,w_z(p)$ for all $p\in[0,\frac1z]$, then $J\le A+C\,\E(Z-1)^2$.} Proof: since
+$1\le\E Z^4\le z^3\,\E Z=z^3$, there is $p$ with $\E Z_p^4=\E Z^4$. Let $s=3z_0^2+2z_0z+z^2$. The polynomials
+\[
+(x-z_0)^2(x-z)\Big(x^2+\tfrac{2z_0(z_0+z)^2}s\,x+\tfrac{z_0^2(z_0^2+2z_0z+3z^2)}s\Big)\qquad\text{and}\qquad(x-z_0)^2(x-z)(x+2z_0+z)
+\]
+are $\le0$ on $[0,z]$ and vanish at $z_0$ and $z$. The first one has no terms with $x^3$ and $x^2$, and the second one is $x^4-s\,x^2$ plus a linear function. Comparing their means for $Z$ and for $Z_p$ we get
+$\E Z^5\le\E Z_p^5$ and $\E Z_p^2\le\E Z^2$. So $J\le J_z(p)\le A+C\,w_z(p)\le A+C\,\E(Z-1)^2$.
+
+\emph{Step 5: reduction to one variable.} Let $R_1\le R\le R_2$ with $\frac12\le R_1$, and take $r=\sqrt{R_1}$ in Step~2. Then $\rho$ has its values in $I=[\sqrt{R_1},\sqrt{5R_2}]$. Let $G_1(x)=x^6-2R_2x^4$ and
+$G_2(x)=2R_1x^4-x^6$; by (b) $\E G_1(\rho)\le0$ and $\E G_2(\rho)\le0$. So if a function $g$ satisfies $g(x)\le m+\beta(x^3-1)+\gamma G_1(x)$ on $I$ with some $\gamma\ge0$, then $\E g(\rho)\le m$. Let
+$N(x)=\frac{W'(1)}3(x^3-1)-W(x)$. Since $W'(x)/x^2$ is decreasing, $N\ge N(1)=0$; and $\E N(\rho)=-\E W(\rho)$. Suppose that for all $x\in I$ and all $p\in[0,\frac1z]$, where $z=B\min\big(1,m(2R_1)^{-1/2}\big)$,
+\begin{equation}\tag{16}
+\begin{gathered}
+x^4\le m+\beta_1(x^3-1)+\gamma_1G_1(x),\qquad N(x)\le\bar N+\beta_2(x^3-1)+\gamma_2G_1(x),\\
+U_{c,c_0}(x)\le v+\beta_3(x^3-1)+\gamma_3G_1(x),\qquad J_z(p)\le A'+C'w_z(p),\qquad J_z(p)\le A+C\,w_z(p)
+\end{gathered}
+\end{equation}
+with $\gamma_i,C,C'\ge0$. Then $\E\rho^4\le m$, hence $Z\le z$ by (c); $0\le-\E W(\rho)\le\bar N$, hence $(\E W(\rho))^2\le\bar N\,\E N(\rho)$; and $\E(Z-1)^2\le v$ by (15). By Step~4 the right side of (12) is at most
+$T=\frac34\log m+A'+C'v$. So $0\le V-1\le e^T-1$, and $\log V\ge\tau(V-1)$ with $\tau=\frac T{e^T-1}$, because the logarithm is concave. Moreover $\log\E\rho^4\le\frac{\E\rho^4}{m_0}-1+\log m_0$ for every $m_0>0$. We insert
+all this, (14), (15) and Step~4 into (12) and obtain $\E F(\rho)\le0$, where, with arbitrary numbers $\beta\in\R$ and $\gamma\ge0$,
+\begin{equation}\tag{17}
+\begin{aligned}
+F(x)={}&\tau\big[24\,W^2-24\,\bar N\,N-16\,\big(W-k(x^6-1)-k_0\big)^2\big]-\tfrac34\Big(\frac{x^4}{m_0}-1+\log m_0\Big)\\
+&-A-C\,U_{d,d_0}(x)-\beta(x^3-1)+\gamma\,G_2(x) .
+\end{aligned}
+\end{equation}
+
+\emph{Step 6: the computation.} \emph{For each of the $20$ intervals $[R_1,R_2]$ in the tables, the numbers in the tables satisfy} (16), \emph{and $F>0$ on $I$. The first interval is an exception: there $A=A'=0$ and
+$C=C'\ge j(z)$, so that Step~4}(i) \emph{replaces the last two conditions in} (16), \emph{and $F(x)\ge\frac12(x-1)^2$ on $I$.}
+
+By (d) $R$ lies in one of these intervals. For $R\ge0.53$ we get a contradiction to $\E F(\rho)\le0$, and for $R\le0.53$ we get $\E(\rho-1)^2\le0$, so $\rho=1$. This proves Theorem~2 for $n=4$.
+
+All conditions in Step~6 are inequalities between explicit functions of one variable: $W(x)=W_0(x)-W_0(1)$ with $W_0(x)=\sqrt r\,\big(\sqrt{x(x+r)}-r\,\mathrm{arsinh}\sqrt{x/r}\,\big)$. They were proved in interval arithmetic, for the decimal
+numbers as they are printed here, by bisection of $I$ and of $[0,\frac1z]$ with Taylor expansions of second order (about $4000$ subintervals). In the first interval $F(1)=F'(1)=0$, and $F''>1$ on $[0.95,1.05]$. The numbers were found by
+numerical optimization; this search is not part of the proof.
+\begin{center}\scriptsize\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{@{}rr|rrr|rrr|rrrrr|rr@{}}
+\hline
+$R_1$ & $R_2$ & $m$ & $\beta_1$ & $\gamma_1$ & $\bar N$ & $\beta_2$ & $\gamma_2$ & $v$ & $c$ & $c_0$ & $\beta_3$ & $\gamma_3$ & $A'$ & $C'$\\
+\hline
+0.5 & 0.53 & 1.02152 & 1.119 & 0.3425 & 0.00799 & $-0.08094$ & 0.1221 & 0.00509 & 0.3078 & $-0.02475$ & $-0.04925$ & 0.08112 & 0 & 5.9699\\
+0.53 & 0.539 & 1.02748 & 1.133 & 0.3294 & 0.00983 & $-0.07395$ & 0.1127 & 0.00653 & 0.2982 & $-0.0311$ & $-0.04638$ & 0.07919 & 0.0037 & 4.76\\
+0.539 & 0.55 & 1.03458 & 1.145 & 0.3198 & 0.01217 & $-0.0686$ & 0.1058 & 0.00852 & 0.2886 & $-0.03865$ & $-0.04363$ & 0.07788 & 0.00572 & 4.47\\
+0.55 & 0.564 & 1.04325 & 1.16 & 0.3081 & 0.01494 & $-0.062$ & 0.09767 & 0.01066 & 0.2773 & $-0.04766$ & $-0.04009$ & 0.07645 & 0.00876 & 4.13\\
+0.564 & 0.582 & 1.0543 & 1.179 & 0.2942 & 0.01814 & $-0.05397$ & 0.08855 & 0.0136 & 0.2632 & $-0.05811$ & $-0.03542$ & 0.0744 & 0.01323 & 3.74\\
+0.582 & 0.6 & 1.06451 & 1.2 & 0.2797 & 0.02084 & $-0.04568$ & 0.0795 & 0.01648 & 0.2504 & $-0.06751$ & $-0.03053$ & 0.07253 & 0.01784 & 3.37\\
+0.6 & 0.618 & 1.07396 & 1.22 & 0.2661 & 0.02316 & $-0.03778$ & 0.0716 & 0.01943 & 0.2382 & $-0.07588$ & $-0.02548$ & 0.07058 & 0.02243 & 3.05\\
+0.618 & 0.636 & 1.08282 & 1.24 & 0.2529 & 0.02513 & $-0.03004$ & 0.06428 & 0.02205 & 0.2268 & $-0.08334$ & $-0.02028$ & 0.06872 & 0.02713 & 2.76\\
+0.636 & 0.66 & 1.0942 & 1.266 & 0.2378 & 0.02749 & $-0.02086$ & 0.05643 & 0.026 & 0.213 & $-0.09221$ & $-0.01334$ & 0.06645 & 0.03368 & 2.45\\
+0.66 & 0.684 & 1.10428 & 1.294 & 0.222 & 0.02908 & $-0.01127$ & 0.04885 & 0.02947 & 0.1994 & $-0.09923$ & $-0.005683$ & 0.06369 & 0.0397 & 2.15\\
+0.684 & 0.708 & 1.1129 & 1.322 & 0.2069 & 0.03014 & $-0.001965$ & 0.04223 & 0.03267 & 0.1871 & $-0.1051$ & 0.002287 & 0.06116 & 0.04486 & 1.9\\
+0.708 & 0.732 & 1.12038 & 1.351 & 0.1924 & 0.03071 & 0.007249 & 0.03627 & 0.03547 & 0.1753 & $-0.1097$ & 0.01086 & 0.05845 & 0.04953 & 1.68\\
+0.732 & 0.756 & 1.12706 & 1.381 & 0.1783 & 0.03083 & 0.0164 & 0.03095 & 0.03827 & 0.1644 & $-0.1132$ & 0.01996 & 0.05582 & 0.05358 & 1.49\\
+0.756 & 0.78 & 1.13239 & 1.413 & 0.1646 & 0.03053 & 0.02552 & 0.02624 & 0.04128 & 0.1539 & $-0.1153$ & 0.02998 & 0.05298 & 0.05704 & 1.32\\
+0.78 & 0.804 & 1.13516 & 1.448 & 0.1513 & 0.02977 & 0.03475 & 0.02204 & 0.04325 & 0.1438 & $-0.1164$ & 0.04101 & 0.05007 & 0.05902 & 1.18\\
+0.804 & 0.828 & 1.13747 & 1.485 & 0.1382 & 0.0286 & 0.04418 & 0.01828 & 0.04535 & 0.1344 & $-0.1166$ & 0.05296 & 0.04727 & 0.06077 & 1.05\\
+0.828 & 0.852 & 1.13812 & 1.527 & 0.1251 & 0.02704 & 0.05401 & 0.0149 & 0.04611 & 0.125 & $-0.1155$ & 0.06677 & 0.04423 & 0.06138 & 0.941\\
+0.852 & 0.876 & 1.13725 & 1.575 & 0.1121 & 0.02506 & 0.06443 & 0.01187 & 0.04718 & 0.1158 & $-0.1131$ & 0.08274 & 0.04109 & 0.06116 & 0.845\\
+0.876 & 0.9 & 1.13226 & 1.633 & 0.09888 & 0.02261 & 0.07571 & 0.009164 & 0.04661 & 0.1067 & $-0.1096$ & 0.1014 & 0.03793 & 0.0594 & 0.76\\
+0.9 & 0.9197 & 1.12484 & 1.702 & 0.08572 & 0.01968 & 0.08779 & 0.006824 & 0.04524 & 0.09806 & $-0.1042$ & 0.1228 & 0.03468 & 0.05596 & 0.698\\
+\hline
+\end{tabular}
+
+\medskip\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rr|rr|rr|rr|rrr@{}}
+\hline
+$R_1$ & $R_2$ & $A$ & $C$ & $k$ & $k_0$ & $d$ & $d_0$ & $m_0$ & $\beta$ & $\gamma$\\
+\hline
+0.5 & 0.53 & 0 & 5.9699 & 0.026103 & 0 & 0.19542 & 0 & 1 & $-1$ & 0\\
+0.53 & 0.539 & 0.00077 & 5.39 & 0.023798 & $-0.0035342$ & 0.18508 & $-0.013125$ & 1.0136 & $-1.057$ & 0.073299\\
+0.539 & 0.55 & 0.00122 & 5.23 & 0.023034 & $-0.0044892$ & 0.18069 & $-0.01668$ & 1.0172 & $-1.0585$ & 0.071822\\
+0.55 & 0.564 & 0.00191 & 5.04 & 0.022103 & $-0.0055877$ & 0.17532 & $-0.020778$ & 1.0216 & $-1.0587$ & 0.069425\\
+0.564 & 0.582 & 0.00298 & 4.81 & 0.020977 & $-0.0068884$ & 0.16876 & $-0.025642$ & 1.0271 & $-1.0602$ & 0.067069\\
+0.582 & 0.6 & 0.00419 & 4.55 & 0.019965 & $-0.0085345$ & 0.16261 & $-0.031753$ & 1.0321 & $-1.0657$ & 0.068789\\
+0.6 & 0.618 & 0.00547 & 4.31 & 0.019014 & $-0.01007$ & 0.15679 & $-0.037446$ & 1.0369 & $-1.0697$ & 0.070444\\
+0.618 & 0.636 & 0.00676 & 4.09 & 0.018123 & $-0.011502$ & 0.15128 & $-0.042753$ & 1.0414 & $-1.075$ & 0.072329\\
+0.636 & 0.66 & 0.00879 & 3.85 & 0.016977 & $-0.012649$ & 0.14431 & $-0.047083$ & 1.0471 & $-1.0738$ & 0.069812\\
+0.66 & 0.684 & 0.01939 & 3.02 & 0.015967 & $-0.014277$ & 0.13789 & $-0.053111$ & 1.052 & $-1.0851$ & 0.099903\\
+0.684 & 0.708 & 0.02236 & 2.77 & 0.015036 & $-0.015768$ & 0.13189 & $-0.058621$ & 1.0564 & $-1.0881$ & 0.10337\\
+0.708 & 0.732 & 0.0252 & 2.54 & 0.014179 & $-0.017134$ & 0.12629 & $-0.063662$ & 1.0602 & $-1.0915$ & 0.10658\\
+0.732 & 0.756 & 0.02765 & 2.34 & 0.013387 & $-0.018388$ & 0.12106 & $-0.06828$ & 1.0633 & $-1.0928$ & 0.10916\\
+0.756 & 0.78 & 0.02972 & 2.16 & 0.012656 & $-0.019539$ & 0.11616 & $-0.072514$ & 1.0658 & $-1.0947$ & 0.11156\\
+0.78 & 0.804 & 0.03136 & 1.99 & 0.011979 & $-0.020598$ & 0.11157 & $-0.076401$ & 1.0675 & $-1.0975$ & 0.114\\
+0.804 & 0.828 & 0.03236 & 1.85 & 0.011352 & $-0.021572$ & 0.10726 & $-0.079974$ & 1.0685 & $-1.0977$ & 0.11577\\
+0.828 & 0.852 & 0.03294 & 1.72 & 0.01077 & $-0.02247$ & 0.10321 & $-0.083259$ & 1.0687 & $-1.0989$ & 0.11755\\
+0.852 & 0.876 & 0.04744 & 1.17 & 0.010229 & $-0.023299$ & 0.0994 & $-0.086283$ & 1.0678 & $-1.1011$ & 0.14132\\
+0.876 & 0.9 & 0.04594 & 1.08 & 0.0097262 & $-0.024065$ & 0.095812 & $-0.089074$ & 1.1317 & $-1.044$ & 0.14761\\
+0.9 & 0.9197 & 0.0432 & 1.01 & 0.0093492 & $-0.024976$ & 0.093031 & $-0.092308$ & 1.1241 & $-1.053$ & 0.15053\\
+\hline
+\end{tabular}
+\end{center}
+\end{proof}
+\noindent A second proof for $n=4$ uses, instead of Step~4(ii), bounds for the moments $\E\rho^{4+q}$ with $q\le40$, which follow from the concavity of $f^{1/3}$; it has other tables and was verified by three other programs.
 
 \subsection*{All dimensions $n\ge3$}
 \begin{itemize}
 \item[(i)] \emph{Bodies of revolution and two blocks of variables.} Let $p,q\ge1$ and $p+q=n\ge3$. Every convex body $K\subset\R^p\times\R^q$ that is invariant
 under $O(p)\times O(q)$ and satisfies (2) is an ellipsoid. In particular ($q=1$), for every $n\ge3$ every origin-symmetric convex body of revolution in $\R^n$
-that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3$ this is
-contained in Theorem~1; the proof below is different.)
+that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies. (For $n=3$ and $n=4$ this
+is contained in Theorem~1; the proof below is different.)
 \item[(ii)] \emph{A necessary condition for all bodies.} If an origin-symmetric convex body $K\subset\R^n$, $n\ge2$, satisfies (2), then
 \[
 \mathrm{vol}_n(IK)\,\mathrm{vol}_n((IK)^\circ)\le\mathrm{vol}_n(K)\,\mathrm{vol}_n(K^\circ),
@@ -241,7 +387,7 @@ theorem. For $n\ge3$ the opposite inequality, for all origin-symmetric convex bo
 (problem N112, item~(iii)); it would give a positive answer to Problem~8 and, by its equality case, to Problem~5. It is true for all $K$ in a Banach--Mazur neighbourhood of the
 ellipsoids (problem N112, item~(xi)). This gives the local theorem of \cite{ANRY21} in a stable form: there are $\delta_n,c_n>0$ such that, if the Banach--Mazur distance of $K$ and the
 ball is at most $1+\delta_n$ and the surface area measure of $K$ has a density between $C_1A_K^{n+1}$ and $C_2A_K^{n+1}$, then
-$\log\big(\kappa_n^2/(|K||K^\circ|)\big)\le c_n\log(C_2/C_1)$, where $\kappa_n$ is the volume of the unit ball; the left side is $0$ only for ellipsoids.
+$\log\big(\kappa_n^2/(|K||K^\circ|)\big)\le c_n\log(C_2/C_1)$; the left side is $0$ only for ellipsoids.
 \end{itemize}
 
 \noindent\emph{Proof of} (i). For $\phi\in[0,\frac\pi2]$ let $h(\phi)$ and $A(\phi)$ be the values of $h_K$ and $A_K$ at the unit vectors
@@ -254,7 +400,7 @@ h'=(\lambda-\mu)\sin\phi\cos\phi .
 \emph{Step 1: regularity.} In the variables $(s,t)=(|x_{\R^p}|,|x_{\R^q}|)$ equation (2) says that $s^{p-1}t^{q-1}$ times the arc length of the meridian, transported to
 the normal angle, is the measure $f\sin^{p-1}\phi\cos^{q-1}\phi\,d\phi$ on $[0,\frac\pi2]$. This measure has no atoms and is positive on intervals. So the meridian has no
 edges, $x,z>0$ on $(0,\frac\pi2)$, and
-\begin{equation}\tag{12}
+\begin{equation}\tag{18}
 (x^p)'=p\,f\,\mu^{1-q}\sin^{p-1}\phi\cos\phi,\qquad(z^q)'=-q\,f\,\lambda^{1-p}\cos^{q-1}\phi\sin\phi .
 \end{equation}
 Letting $\phi\to0$ and $\phi\to\frac\pi2$ we get $\lambda(0)^p=f(0)h(0)^{1-q}$ and $\mu(\frac\pi2)^q=f(\frac\pi2)h(\frac\pi2)^{1-p}$. Hence $\lambda,\mu,\kappa$ are positive and
@@ -267,7 +413,7 @@ nonincreasing function of the angle from $\R^q$. The number $(n-1)A(\phi)$ is th
 $|b|^2+c^2\sin^2\phi$, where $(a',b,c)$ runs over the unit sphere of $\R^{p-1}\times\R^{q-1}\times\R$. Hence $A$ and $f$ are nondecreasing in $\phi$.
 
 \emph{Step 3: comparison with the ball of radius $a$.} We have $f(\phi_0)=a^{n-1}$: for $\phi_0\in\{0,\frac\pi2\}$ this is the formula at the end of Step~1, and for
-$0<\phi_0<\frac\pi2$ it follows from $\kappa'(\phi_0)=0$ and (12). For $\phi>\phi_0$ we have $f\ge a^{n-1}$ and $\lambda\le h\le a$, so (12) gives
+$0<\phi_0<\frac\pi2$ it follows from $\kappa'(\phi_0)=0$ and (18). For $\phi>\phi_0$ we have $f\ge a^{n-1}$ and $\lambda\le h\le a$, so (18) gives
 $(z^q)'\le(a^q\cos^q\phi)'$. As $z^q=a^q\cos^q\phi$ at $\phi=\phi_0$ and at $\phi=\frac\pi2$, we get $z=a\cos\phi$, and then $x=a\sin\phi$, on $[\phi_0,\frac\pi2]$. For $\phi<\phi_0$
 we have $f\le a^{n-1}$ and $\mu\ge h\ge a$, so $(x^p)'\le(a^p\sin^p\phi)'$, and in the same way $x=a\sin\phi$, $z=a\cos\phi$ on $[0,\phi_0]$. So the normalized body is a ball,
 and $K$ is an ellipsoid. \hfill$\square$
@@ -282,7 +428,7 @@ $dS_K=c\,h_K^{-n-1}d\sigma$, and $K$ is an ellipsoid by Petty's theorem in the f
 \noindent\emph{Novelty and credits.} Theorems~1 and~2 are new as far as we can tell: searches on 22~December 2026 (arXiv, zbMATH, Crossref, DataCite, HAL, the works that cite
 \cite{ANRY21}, the web) found no other result on Problem~8 for general bodies than the local theorem of \cite{ANRY21}. (4) is the affine isoperimetric inequality (Blaschke,
 Santal\'o, Petty; see \cite{Pet85}). The isotropic position, and the fact that $\rho_K^{n+2}$ then has no harmonic component of degree~$2$, are used in \cite{ANRY21} for bodies near the
-ball. (6) is classical in substance (compare Hensley \cite{Hen80}). (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December 2026).
+ball. (6) and (13) are classical in substance (compare Hensley \cite{Hen80}). (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December 2026).
 (ii) is known in substance: (2) says that $K$ is, up to a dilation, the
 curvature image of $(IK)^\circ$, and the volume product increases under Petty's curvature image operator; this follows from inequalities of Lutwak
 \cite{Lut86} and is stated, with the equality case, by Ivaki \cite[\S1]{Iva20}. Only the application to Problem~8 is ours. For the different equation
@@ -290,17 +436,16 @@ $dS_K=c\,h_K^{-n-1}d\sigma$ the case of bodies of revolution is due to Petty \ci
 see problems N112 and N108.
 
 \smallskip
-\noindent\emph{Still open:} the problem for $n\ge4$, for bodies without the symmetries in (i). The proof of (4) works in every dimension: a solution of (2) satisfies, in every position,
-\[
-S(K)^n\Big(\int A_K^n\,d\sigma\Big)^{n+1}\le n^{n+1}\kappa_n^2\,|K|^{n-1}\Big(\int A_K^{n+1}\,d\sigma\Big)^n .
-\]
-So for a given $n$ it is enough to prove the opposite inequality, with equality only for balls, for all origin-symmetric convex bodies in isotropic position. For $n\ge4$ we do not know
-whether it is true; numerical tests for $n=4,5,6$ (cubes, cross-polytopes, random polytopes) agree with it. The proof of Theorem~2 uses that in isotropic position $\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$, which is $\sqrt{10/3}$ for $n=3$ and grows with $n$.
+\noindent\emph{Still open:} the problem for $n\ge5$, for bodies without the symmetries in (i). As (4) holds in every dimension, it is enough to prove, for a given $n$, the inequality (3) with
+equality only for balls for all origin-symmetric convex bodies in isotropic position. For $n\ge5$ we do not know whether it is true; numerical tests for $n=5,6$ (cubes, cross-polytopes, random
+polytopes, bodies of revolution) agree with it. The proofs above use that in isotropic position $\max\rho_K/\min\rho_K\le\sqrt{(n+1)(n+2)/6}$. This number is $\sqrt{10/3}$ for $n=3$ and
+$\sqrt5$ for $n=4$, and it grows with $n$; the argument for $n=4$ does not work for $n=5$ without a new idea.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\noindent Audit records: \texttt{targets/volume-product-intersection-body/AUDIT.md} (Theorems~1 and~2; the inequality near ellipsoids);\\
+\noindent Audit records: \texttt{targets/volume-product-intersection-body/AUDIT.md} (Theorems~1 and~2 for $n=3$; the inequality near ellipsoids);\\
+\texttt{targets/busemann-petty-8-small-n/AUDIT.md} (Theorems~1 and~2 for $n=4$);\\
 \texttt{targets/busemann-petty-8-revolution/AUDIT.md} (items (i) and (ii)).
 
 \noindent Paper: Curated by Paata Ivanisvili, \emph{The fifth and eighth Busemann--Petty problems and fixed points of the projection body operator for bodies of

@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 # PLANAR_LOWER.md, Section 7: direct maximization of F_lambda over convex arcs with free vertices (class K of Section 3), compared with the upper bound of lower.cpp for the same (rho0,R,r*)
-# usage: g++ -O3 -march=native -ffp-contract=off -DNLAM=32 -DMUSTAR=0.56 -o lowerT lower_test.cpp; python3 direct_maximization.py seed number 0.56
+# usage: g++ -O3 -march=native -ffp-contract=off -DNLAM=32 -DMUSTAR=0.56 -o lowerT lower_test.cpp; python3 direct_maximization.py seed number 0.56 [box rho0-,rho0+,R-,R+,r*-,r*+]
 import numpy as np, subprocess, sys
 from scipy.spatial import ConvexHull
 rng=np.random.default_rng(int(sys.argv[1])); NS=int(sys.argv[2]); MU=float(sys.argv[3]); M=np.sqrt(np.pi**2/4-1); lam=.4+4*np.arange(32)/31
@@ -29,9 +29,10 @@ def F(pts,r0,l):
     for x,y in zip(c,c[1:]): L+=np.hypot(x[0]-y[0],x[1]-y[1])
     a=r0*np.log(c[1][0]/(2*r0))+r0*np.log(c[-2][0]/(2*r0))+sum(I(x,y) for x,y in zip(c[1:-1],c[2:-1]))
     return l*L-a
+B=[MU,M,1,M,0,90] if len(sys.argv)<5 else [float(x) for x in sys.argv[4].split(',')]      # box for rho0, R, r* (degrees)
 samp=[]
 while len(samp)<NS:
-    r0=rng.uniform(.62,M); R=rng.uniform(max(1,r0),M); rs=np.pi/2*rng.uniform(0,1); be=beta(R); tm=np.sqrt(max(0,r0*r0/MU/MU-1))
+    r0=rng.uniform(B[0],B[1]); R=rng.uniform(max(1,r0,B[2]),B[3]); rs=np.pi/180*rng.uniform(B[4],B[5]); be=beta(R); tm=np.sqrt(max(0,r0*r0/MU/MU-1))
     if R*np.cos(rs)-r0>tm*R*np.sin(rs) or 1/r0>np.sin(rs)/be+np.cos(rs)/R: continue
     samp.append((r0,R,rs,be,tm))
 out=subprocess.run(['./lowerT','T','0.0105'],input='\n'.join('%.12f %.12f %.12f'%s[:3] for s in samp),capture_output=True,text=True).stdout.strip().split('\n')

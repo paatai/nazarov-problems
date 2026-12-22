@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: the fifth Busemann–Petty problem in high dimensions (target volume-product-global)
 
-**Audited file:** `constructor_A.md`, md5 cfd4a173b74eff0e8b6d00b7e181d94a. **State of this report: final, 22 December 2026, 11:53 PT.** Audit started 11:27 PT.
+**Audited file:** `constructor_A.md`, md5 cfd4a173b74eff0e8b6d00b7e181d94a. **State of this report: final, 22 December 2026, 12:06 PT.** Audit started 11:27 PT; the verdicts and Sections 1–3, 5 and 6 are those of 11:53 PT. After that only the numbers in Section 4 (items 3 and 5) were corrected and two sentences in Section 7 added.
 
 | Claim | Verdict |
 |---|---|
@@ -62,9 +62,17 @@ No. It is one inequality for one number δ, not an iteration.
 | n²b (Theorem 2) | 0.34 | 0.16 | 0.04 |
 
  G lies in [0.72, 1.76] (Lemma 2(d)); ⟨∇ψ,∇φ⟩ ≥ 1−e^{−d} at all grid points (Lemma 5(a)).
-3. *Cube, cross-polytope, cube × ball* (`t3_lp.py`, random directions). n = 20: n²S = 2.74, 5.43, 1.76; n²b = 0.85, 4.26, 0.60. Cube, n = 50: n²S = 2.41, n²b = 1.00. ‖r₄‖²/n from (4.2): 0.066 (n = 20), 0.063 (n = 50) for the cube, 0.133 for the cross-polytope; with these values E₄λ₄²‖r₄‖² gives 96–98 % of S. So the powers of n in Lemma 4 and (4.1) are right and cannot be improved. Lemma 5(a) holds at all sampled points.
+3. *Cube, cross-polytope, cube × ball with blocks n/2, n/2* (`t3_lp.py`, 160 to 800 random directions, statistical errors up to 8 % for S), n = 20 / 50 / 200:
+
+| | n²S | n²b | ‖r₄‖²/n from (4.2) |
+|---|---|---|---|
+| cube | 2.7 / 2.4 / 2.1 | 0.85 / 1.00 / 1.00 | 0.067 / 0.064 / 0.061 |
+| cross-polytope | 5.4 / 8.3 / 10.9 | 4.3 / 6.1 / 6.1 | 0.133 / 0.215 / 0.313 |
+| cube × ball | 1.8 / 1.4 / 1.1 | 0.57 / 0.56 / 0.51 | – |
+
+ The values for the cross-polytope increase, but to finite limits: from the fourth cumulants, n²S → 2.16 and ‖r₄‖²/n → 0.06 for the cube, 13.5 and 0.375 for the cross-polytope. So the powers of n in Lemma 4 and (4.1) are right and cannot be improved. ‖r₄‖² measured from the sections agrees with (4.2) within the statistical error, and E₄λ₄²‖r₄‖² accounts for S within that error. The part of degree 2 of G/λ₂ for cube × ball in the position (P) is at most 0.005 in absolute value (Lemma 2(b): it is 0). Lemma 5(a) holds at all sampled points.
 4. *The mechanism of Section 6* (`t4_iteration.py`, `t4b_direct.py`): iteration of K ↦ (IK)° from bodies far from ellipsoids, n = 10, 20, 50, 200, each time in the position (P). In 59 steps δ/√(nb) ∈ [0.31, 0.51], ‖r₄‖/δ ∈ [0.8, 1.8], S·n³/δ² ∈ [26, 118], with no growth in n; after the first step S decreases by the factor (3/(n+1))².
-5. *Two apparent contradictions, both explained.* (a) G up to 43 for the double cone, n = 50, and (b) ‖r₄‖/δ = 678 for the double cone, n = 200. In both cases my program had used a truncated expansion of G near the pole, where the expansion is useless (weight e^{−cn}). Direct integration gives G ≤ 1.73 and ‖r₄‖/δ = 1.75.
+5. *Three apparent contradictions, all explained.* (a) G up to 43 for the double cone, n = 50, and (b) ‖r₄‖/δ = 678 for the double cone, n = 200. In both cases my program had used a truncated expansion of G near the pole, where the expansion is useless (weight e^{−cn}). Direct integration gives G ≤ 1.73 and ‖r₄‖/δ = 1.75. (c) n²S = 5.7 for cube × ball, n = 200, instead of about 1.1. My integral for E|X|^{−1} had been cut off too early (error 1 %), so the body was not in the position (P); this shows how sensitive S is to the position. With the correct integral n²S = 1.07.
 
 ## 5. Required changes (none concerns the proofs)
 1. **Sheet text, last paragraph.** "δ² ≤ C(n^{−2}δ^{2−2/q}+n^{−q})" gives only δ ≤ Cn^{−q/2} from the second term. Write n^{−2q} (possible: the exponent is 2−k₀/4, and k₀ is free). In Section 6 itself the exponents are right.
@@ -79,4 +87,4 @@ No. It is one inequality for one number δ, not an iteration.
 **Accepted wording.** "There is an absolute constant n₀, not computed, such that for n ≥ n₀ every origin-symmetric convex body K ⊂ ℝⁿ with h_K(u)|K∩u^⊥| = C for all u is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed. The problem stays open for 3 ≤ n < n₀." The word "solved" without the restriction n ≥ n₀ is not acceptable. For Theorem 2: "for n ≥ n₀ and every origin-symmetric convex body, |IK||(IK)°| ≥ (1−C(log n)⁴/n)κ_n²; so |IK||(IK)°| ≥ |K||K°| unless the volume product of K is almost maximal."
 
 ## 7. Limits of this audit
-No file `blind_*` of the target was read except `blind_statements_A.md`, which was named in the task. `constructor_A2.md` was not audited. The auditor had written, earlier on the same day, the blind reconstruction A2 of the local theorem in `targets/volume-product-intersection-body`; nothing from there is used in the audited file. No value of n₀ was estimated. The proofs of the cited theorems were not checked, only their statements.
+Until 11:53 PT no file `blind_*` of the target was read except `blind_statements_A.md`, which was named in the task. The blind reports were opened after that, for the record. `constructor_A2.md` was not audited. The auditor had written, earlier on the same day, the blind reconstruction A2 of the local theorem in `targets/volume-product-intersection-body`; nothing from there is used in the audited file. No value of n₀ was estimated. The proofs of the cited theorems were not checked, only their statements.

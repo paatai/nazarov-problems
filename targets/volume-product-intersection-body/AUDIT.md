@@ -78,3 +78,7 @@ Google Scholar has no interface for such queries and was not used. OpenAlex (dai
 
 - `paper/busemann-petty-revolution/main.tex`, line 124: "Problems 5 and 8 are open in every dimension n ≥ 3, except near the ellipsoids." For Problem 8 this is no longer true in ℝ³.
 - `paper/busemann-petty-5/main.tex`, line 145: "so no local monotonicity follows" (still true for the formal expansion; the local inequality is now a theorem), and line 1348 (open problem "Conjecture S").
+
+## 8. Later results
+
+- 22 December 2026, 12:11 PT: Problem 8 is answered also for n = 4 (`targets/busemann-petty-8-small-n/AUDIT.md`). In this file "open: n ≥ 4" (head, Section 6) is to be read as "open: n ≥ 5". On the sheet N113 Theorems 1 and 2 are now stated for n = 3 and n = 4; the proof for n = 3 is unchanged.

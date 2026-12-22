@@ -9,14 +9,14 @@ Read: the statement file, the common rules, the sheet `problems/N223-*/problem.t
 
 | Statement | Verdict | Section |
 |---|---|---|
-| Averaging inequality (Theorem M) | in progress | 1 |
-| Theorem P1 | in progress | 2 |
-| Theorem P2 and Corollary | in progress | 3 |
-| Theorem Y′(b) | in progress | 4 |
-| Theorem Y′(a) | in progress | 5 |
-| Theorem M | in progress | 6 |
-| Proposition J (a), (b) | in progress | 7 |
-| Lemma S and Example | in progress | 8 |
+| Averaging inequality (Theorem M) | **VALID** | 1 |
+| Theorem P1 | **VALID** | 2 |
+| Theorem P2 and Corollary | **VALID** (proved with the larger constant C_0²γ/2 in place of C_0²γ/8) | 3 |
+| Theorem Y′(b) | **VALID** | 4 |
+| Theorem Y′(a) | in progress (12:10 PT) | 5 |
+| Theorem M (construction and lower bound) | **VALID** | 6 |
+| Proposition J (a), (b) | **VALID** ((b) given Theorem X, as the statement says) | 7 |
+| Lemma S and Example | **VALID** | 8 |
 
 ## 0. Conventions
 

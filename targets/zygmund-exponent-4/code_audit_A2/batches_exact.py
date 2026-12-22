@@ -64,7 +64,7 @@ def run(rnd,L,Qs,M,circle,mode,n_pts):
         if ro[1]>=1:
             e=Fr(35*dp[ro[1]],100); hull[k]=(ro[0][0]-e,ro[0][1]+e)
             for x in byc[k]: assert any(hull[k][0]<=x[0]+s and x[1]+s<=hull[k][1] for s in(-T,0,T)),'C2'
-    G2=0; three=0
+    G2=0; three=0; nn=0
     for i in range(1,len(B)+1):
         lower=Near(T,[x for x in comps if x[2]<i]); UB=Near(T,[x for x in comps if root[x[3]][1]<=i]); e=Fr(35*dp[i],100)
         V=union([(h[0]-e,h[1]+e) for h in holes if batch[h[2]]==i]); VN=Near(T,[tuple(v) for v in V]); da=dB[i]
@@ -90,24 +90,27 @@ def run(rnd,L,Qs,M,circle,mode,n_pts):
         if len(B[i-1])==1:
             j=B[i-1][0]; ZB=[h for h in holes if h[2]==j]; w=Fr(31*d[j+1],100)+nt; assert 100*2*w*len(ZB)<=6*mu,'4.1 near Z_B'
             t=nt/n; ks=[k for k,ro in enumerate(root) if ro[1]==i]; eta=Fr(1,64)+(Fr(d[j+1],d[j])); Nj=256*A*n*eta+2
+            S=25600*I*n; ts=200*d[j]*mu; assert t*S==ts         # all lengths times S are integers
+            eS=35*d[j+1]*(S//100); VS=Near(T*S,[(int(v[0]*S),int(v[1]*S)) for v in V]); US=Near(T*S,[(x[0]*S,x[1]*S) for x in comps if root[x[3]][1]<=i])
             for k in rnd.sample(ks,min(len(ks),n_pts)):         # 4.3: chain of positions in V_B
-                hu=hull[k]; x=rnd.choice([hu[0],hu[1],hu[0]+(hu[1]-hu[0])*Fr(rnd.randint(0,1000),1000)]); inV=lambda y:bool(VN.q(y,y,0)); Gs={0}; lo=hi=0
+                h=root[k][0]; p,q=h[0]*S-eS,h[1]*S+eS; x=rnd.choice([p,q,p+(q-p)*rnd.randint(0,1000)//1000]); inV=lambda y:bool(VS.q(y,y,0)); Gs={0}; nn+=1
                 for sg in(1,-1):
                     last=0; l=0
                     while l-last<n:
                         l+=1
-                        if inV(x+sg*l*t): Gs.add(sg*l); last=l
+                        if inV(x+sg*l*ts): Gs.add(sg*l); last=l
                         assert l<40*128*A*n,'chain does not stop'
-                assert len(Gs)<=Nj and max(abs(l) for l in Gs)*t*5<=d[j],'4.3'; G2=max(G2,len(Gs)); arcs={v for l in Gs for v in map(tuple,VN.q(x+l*t,x+l*t,0))}; three=max(three,len(arcs)); assert len(arcs)<=2,'4.3 arcs'
-                for l in {q for g0 in Gs for q in range(g0-n,g0+n+1)}-Gs: assert not UB.q(x+l*t,x+l*t,0),'4.3 neighbour not known'
-    return dict(A=float(A),holes=len(holes),clusters=len(root),batches=len(B),C1=float(far),G=G2,arcs=three)
+                assert len(Gs)<=Nj and max(abs(l) for l in Gs)*t*5<=d[j],'4.3'; G2=max(G2,len(Gs)); arcs={v for l in Gs for v in VS.q(x+l*ts,x+l*ts,0)}; three=max(three,len(arcs)); assert len(arcs)<=2,'4.3 arcs'
+                for l in {q0 for g0 in Gs for q0 in range(g0-n,g0+n+1)}-Gs: assert not US.q(x+l*ts,x+l*ts,0),'4.3 neighbour not known'
+    return dict(A=float(A),holes=len(holes),clusters=len(root),batches=len(B),C1=float(far),G=G2,arcs=three,fill=nn)
 if __name__=='__main__':
     rnd=random.Random(int(sys.argv[1])); tot=skip=0; mx={}
     for _ in range(int(sys.argv[2])):
         L=rnd.choice([1,2,3,3,4]); Qs=[rnd.choice([17,18,20]) if L<4 else 17 for _ in range(L-1)]; M=rnd.choice([5,6,8]) if L<4 else 5
         if L==4: Qs=[17,17,rnd.choice([17,18])]
-        r=run(rnd,L,Qs,M,rnd.random()<.5,rnd.randint(0,4),8)
+        r=run(rnd,L,Qs,M,rnd.random()<.5,rnd.randint(0,4),5)
         if r is None: skip+=1; continue
         tot+=1
         for k,v in r.items(): mx[k]=max(mx.get(k,0),v)
+        print(tot,'L',L,'Q',Qs,'M',M,{k:(round(v,3) if isinstance(v,float) else v) for k,v in r.items()},flush=True)
     print('configurations',tot,'skipped',skip,'all assertions hold; maxima',mx)

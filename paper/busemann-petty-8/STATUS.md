@@ -21,6 +21,19 @@ Status: draft 1, before the paper audits
 | `audit_hostile_A.md`, `audit_hostile_A2.md` | a9f6a87d5ae1a6ee2adf7d4a19d95f5a, 0378bdfc1fd51ab191e36fe7c95b9e97 |
 | `AUDIT.md` of the target | ed3ebb890454de1045aa677f549aaab4 |
 
+## Waiting additions
+
+**1. Dimension four (READY, for bc-700d7608, who merges).** Everything is in `/tmp/coord/drafts_N113/`; start with `README.md` there.
+- *Apply after the fixes of the two paper audits:* `python3 /tmp/coord/drafts_N113/apply_changes.py main.tex main_new.tex n4`, then replace `main.tex` by `main_new.tex` and copy `/tmp/coord/drafts_N113/code/*` to `code/`. The same change as a diff against draft 1 (`main.tex` a96e3dd03765a8202146db65e6e583cf): `/tmp/coord/drafts_N113/n4.diff` (md5 a5fe3e7f45d0792fb4ad331498e6d568, `patch -p1`).
+- *Content:* title "in dimensions three and four", abstract, introduction, new Section 4 (`section_n4.tex`, 3 pages), `code/dimension_four.py`, `.json` (certificates), `.txt`. The credit for Proposition 2.1 (affine isoperimetric inequality) is in Section 1.2 and Remark 2.2.
+- *Checks of the result:* `targets/busemann-petty-8-small-n/constructor_A.md` (f05faaf7c57d12653b9513a79c62e834): hostile audit VALID in all parts, with an own verifier (its fixes F1–F5 are met by the text, see `README.md`); blind reconstruction (level 1) VALID, with another proof and own certificates.
+- *Tested:* on draft 1 and on draft 1 with the fixes of both paper audits: no conflict, no warnings, 19 or 20 pages.
+- **Still to be done:** bc-76248b8a or bc-700d7608 reads the new section line by line; so far only the writer has read this text. The points to look at are listed in `README.md`.
+
+**2. One sentence on n ≥ n₀ with the companion paper (NOT YET).** Part `n0` of the same program. It waits for the checks of `targets/volume-product-global` and for the title of the companion paper.
+
+**3. Optional proposition of paper audit 2** (`code_audit2/optional_critlocal.diff`: the criterion of Proposition 2.4 holds near the ball in every dimension). Second reader: the writer, 12:07 PT. Every step was derived again: the position, the expansion, the cancellation of the terms with log 𝔼a, the coefficients (0 for k = 2, at least ν_k/2 for k ≥ 4), the use of Lemmas 2.6(c), 4.2(a) and 4.6. **Correct and complete**; own tests for n = 3, 4, 6 agree with the second-order term. The writer recommends to include it. It fits together with the part on n = 4 (tested; it is then Proposition 5.10).
+
 ## Statements, sources and checks
 
 "Audit" is the hostile audit, "blind" the blind reconstruction (level 1). R is the blind report of part A, R2 the one of part A2.

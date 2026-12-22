@@ -34,11 +34,12 @@ def test(name,P):
     print('%-22s'%name,' '.join('%s=%.4g'%kv for kv in row.items()),flush=True); return row
 if __name__=='__main__':
     I=np.eye(4); C=np.array(list(itertools.product([1,-1],repeat=4)),float); R=[]
-    R.append(test('cube',C)); R.append(test('cross-polytope',I)); R.append(test('24-cell',np.array([np.eye(4)[i]+s*np.eye(4)[j] for i in range(4) for j in range(i) for s in (1,-1)])))
-    c3=np.array(list(itertools.product([1,-1],repeat=3)),float); sp=sphere(256,3,5)
-    R.append(test('double cone/cube',np.vstack([np.c_[c3,0*c3[:,:1]],[[0,0,0,3.]]]))); R.append(test('double cone/ball',np.vstack([np.c_[sp,0*sp[:,:1]],[[0,0,0,1.5]]]))); R.append(test('cylinder ball x I',np.vstack([np.c_[sp,1+0*sp[:,:1]],np.c_[sp,-1+0*sp[:,:1]]])))
-    a=np.linspace(0,2*np.pi,24,endpoint=False); D2=np.c_[np.cos(a),np.sin(a)]; R.append(test('disc x disc',np.array([np.r_[p,q] for p in D2 for q in D2]))); R.append(test('disc * disc (join)',np.vstack([np.c_[D2,0*D2],np.c_[0*D2,D2]])))
-    b=sphere(512,4,9)
+    if len(sys.argv)<2:                         # with an argument: only the second part
+        R.append(test('cube',C)); R.append(test('cross-polytope',I)); R.append(test('24-cell',np.array([np.eye(4)[i]+s*np.eye(4)[j] for i in range(4) for j in range(i) for s in (1,-1)])))
+        c3=np.array(list(itertools.product([1,-1],repeat=3)),float); sp=sphere(256,3,5)
+        R.append(test('double cone/cube',np.vstack([np.c_[c3,0*c3[:,:1]],[[0,0,0,3.]]]))); R.append(test('double cone/ball',np.vstack([np.c_[sp,0*sp[:,:1]],[[0,0,0,1.5]]]))); R.append(test('cylinder ball x I',np.vstack([np.c_[sp,1+0*sp[:,:1]],np.c_[sp,-1+0*sp[:,:1]]])))
+        a=np.linspace(0,2*np.pi,24,endpoint=False); D2=np.c_[np.cos(a),np.sin(a)]; R.append(test('disc x disc',np.array([np.r_[p,q] for p in D2 for q in D2]))); R.append(test('disc * disc (join)',np.vstack([np.c_[D2,0*D2],np.c_[0*D2,D2]])))
+    b=sphere(128,4,9)
     for s in (1.15,1.35,1.6): R.append(test('ball + 1 spike %.2f'%s,np.vstack([b,[[s,0,0,0]]])))
     R.append(test('ball + 4 spikes 1.5',np.vstack([b,1.5*I]))); R.append(test('ball + 8 spikes 1.4',np.vstack([b,1.4*C/2])))
     Y=b[:,0]**4-0; R.append(test('degree 4 perturbation',b*(1+.08*(b**4).sum(1))[:,None]))

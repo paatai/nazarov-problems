@@ -1,0 +1,19 @@
+minus   blocks=4: B =      1.23  sup|F| =      2.35 (bound 123)  C1 =     1.068   discretization: rank*|sum T_k^ - b| <= 3.9e-04
+minus   blocks=5: B =      1.28  sup|F| =      2.59 (bound 128)  C1 =     1.156   discretization: rank*|sum T_k^ - b| <= 1.2e-04
+minus   blocks=6: B =      1.22  sup|F| =      2.48 (bound 122)  C1 =     1.197   discretization: rank*|sum T_k^ - b| <= 1.9e-04
+minus   blocks=7: B =      1.23  sup|F| =      2.34 (bound 123)  C1 =     1.277   discretization: rank*|sum T_k^ - b| <= 1.1e-03
+minus   blocks=8: B =      1.24  sup|F| =      2.27 (bound 124)  C1 =     1.322   discretization: rank*|sum T_k^ - b| <= 5.1e-03
+random  blocks=4: B =      1.38  sup|F| =      2.45 (bound 138)  C1 =     0.777   discretization: rank*|sum T_k^ - b| <= 5.6e-06
+random  blocks=5: B =    395.59  sup|F| =    476.88 (bound 39559)  C1 =     0.378   discretization: rank*|sum T_k^ - b| <= 3.2e-01
+random  blocks=6: B =    754.21  sup|F| =   1202.40 (bound 75421)  C1 =     0.358   discretization: rank*|sum T_k^ - b| <= 8.9e-03
+random  blocks=7: B =   3519.75  sup|F| =   5838.98 (bound 351975)  C1 =     0.252   discretization: rank*|sum T_k^ - b| <= 7.8e-01
+random  blocks=8: B =    669.96  sup|F| =    332.48 (bound 66996)  C1 =     0.528   discretization: rank*|sum T_k^ - b| <= 2.7e-02
+half    blocks=4: B =   1368.06  sup|F| =   2557.71 (bound 136806)  C1 =     0.300   discretization: rank*|sum T_k^ - b| <= 3.5e-01
+half    blocks=5: B =   3790.46  sup|F| =   2586.32 (bound 379046)  C1 =     0.268   discretization: rank*|sum T_k^ - b| <= 1.8e+00
+half    blocks=6: B =  10509.05  sup|F| =   6827.98 (bound 1050905)  C1 =     0.304   discretization: rank*|sum T_k^ - b| <= 6.9e-01
+half    blocks=7: B =  26655.69  sup|F| =  28061.95 (bound 2665569)  C1 =     0.361   discretization: rank*|sum T_k^ - b| <= 6.2e-01
+half    blocks=8: B =  33162.68  sup|F| =  58535.68 (bound 3316268)  C1 =     0.415   discretization: rank*|sum T_k^ - b| <= 1.7e+00
+
+real	0m13.769s
+user	0m3.203s
+sys	0m0.203s

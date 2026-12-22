@@ -304,6 +304,7 @@
   - OpenAlex (coordinator's log item 42) → 0 and 2.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=n/a for the question as posed (solved); low for the remaining characterization problem; key difficulty=the class of sets of convergence is not determined by topology alone;
   suggested angle=Körner's null-set $G_{\delta\sigma}$ question, if anything.
+- 2026-12-22 (12:08 PT): status unchanged. X. Lai, S. Liu, "Exact divergence sets of Fourier series", Hexagon preprint 2612.06057v1 (22 December 2026, 95 pp., unrefereed; statements of the introduction read, proofs not checked): for the Taylor series of functions of the disc algebra the divergence sets are characterized (Theorem D: the sets of measure zero with an "arc density condition"). For series with $c_k\to0$, the class of the question, there is no characterization, but a partial answer to Körner's question (Theorem B(iii)): every $G_\delta$ set of measure zero is the complement of the set of convergence of such a series; the text reports related earlier theorems of Zeller and Taikov (Section 1.6).
 
 ### W001-Q9: Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t)
 - Statement: Is $|\{\sup_{t>0}\sum_kA(f_k,x,\lambda_kt)>y\}|\le\frac Cy\sum_k\|f_k\|_1$, with $C$ absolute, for all $\lambda_k>0$ and all $0\le f_k\in L^1(\mathbb R)$? Here $A(f,x,h)$ is the average of $f$ over $(x-h,x+h)$.

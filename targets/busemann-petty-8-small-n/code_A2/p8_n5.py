@@ -25,6 +25,7 @@ lo = lambda x: arb(x.lower())
 F_ = lambda x: float(x.mid())
 gam = lambda k: (arb(k) / 2).gamma()
 kap = lambda k: PI ** (arb(k) / 2) / gam(k + 2)
+sq = lambda z: z * z                                                                # z ** 2 fails for balls with midpoint 0
 es = lambda p: gam(p + 1) * gam(n) / (gam(1) * gam(n + p))
 fac = math.factorial
 CP = {p: arb(n + p) / n / es(p) * arb(fac(p) * fac(n)) / fac(n + p) * (arb(n + 1) / 2) ** (arb(p) / 2) for p in PC}
@@ -67,7 +68,7 @@ class Poly:
         return Poly({k: v * c for k, v in s.d.items()})
     __rmul__ = __mul__
     def __call__(s, x):
-        r = arb_series([0], 2) if isinstance(x, arb_series) else arb(0)
+        r = x * 0
         for k, v in s.d.items(): r = r + (x ** k * v if k else v)
         return r
     def f(s, x):
@@ -105,43 +106,44 @@ CACHE = {}
 def jensen(sl, kh, ahi, alo):
     """C', g1, g2 with  G~(a, max(kh chi(a sl), 1+xi)) <= C'(a-1)^2 - g1 xi^2/(1+g2 xi)  for a in [alo, ahi], 0 <= xi <= 1.6, and with 0 for xi <= 0.
     numpy floats with explicit safety margins (all quantities are of size < 1000; relative rounding errors are below 1e-12)"""
-    key = (math.floor(sl * 100) / 100, math.floor(kh * 200) / 200, math.ceil(ahi * 50) / 50, math.floor(alo * 50) / 50)
+    key = (math.floor(sl * 500) / 500, math.floor(kh * 1000) / 1000, math.ceil(ahi * 50) / 50, math.floor(alo * 50) / 50)
     if key in CACHE: return CACHE[key]
-    sl, kh, ahi, alo = key; K = 2400; e = np.linspace(alo, ahi, K + 1); a1, a2 = e[:-1], e[1:]
+    sl, kh, ahi, alo = key; e = np.unique(np.r_[np.linspace(alo, ahi, 2401), np.linspace(.94, 1.06, 6001), 1.0]); a1, a2 = e[:-1], e[1:]
     H0 = kh * TR.low(a1 * sl * (1 - 1e-13)) * (1 - 1e-13)
-    pw = lambda x, k: x ** k
-    G = lambda a: sum(j * pw(a, j - 1) for j in range(1, n + 1)) / n                     # G(a) = (a-1)^2 * this (increasing)
+    G = lambda a: sum(j * a ** (j - 1) for j in range(1, n + 1)) / n                     # G(a) = (a-1)^2 * this (increasing)
     d2min = np.where((a1 <= 1) & (a2 >= 1), 0.0, np.minimum((a1 - 1) ** 2, (a2 - 1) ** 2)); d2max = np.maximum((a1 - 1) ** 2, (a2 - 1) ** 2)
 
     def upper(eta):
         """upper bound of G~(a, eta) on the boxes, eta array (lower bound of h/c)"""
         big = eta * a1 >= 1 + 1e-12
-        E = np.where(eta >= 1, pw(a1, n + 1), pw(a2, n + 1)) * (1 - eta) + (1 - pw(eta, -n)) / n
+        E = np.where(eta >= 1, a1 ** (n + 1), a2 ** (n + 1)) * (1 - eta) + (1 - eta ** -n) / n
         return np.where(big, E, G(a2) * d2max), big
     u0, big = upper(H0); near = d2min == 0
-    # C' : on boxes that touch a = 1 use the quotient G(a2)
-    C = max(np.where(big, u0 / np.maximum(d2min, 1e-300), G(a2))[~(big & near)].max(), G(1.0 + 2 * (ahi - alo) / K)) * 1.0005 + 1e-6
-    assert not (big & near & (u0 > 0)).any()
-    # g1, g2 : float fit, then verification on boxes in (a, xi)
-    xs = np.linspace(0.01, 1.6, 160); af = np.linspace(alo, ahi, 1500); Hf = kh * TR.low(af * sl); g = []
+    assert not (big & near).any()
+    C = np.where(big, u0 / np.maximum(d2min, 1e-300), G(a2)).max() * 1.0005 + 1e-6
+    # g1, g2 : float fit, then verification: xi <= X0 by formula (gamma small), xi >= X0 on boxes in (a, xi)
+    xs = np.r_[np.linspace(0.002, .02, 10), np.linspace(0.02, 1.6, 160)]; af = np.unique(np.r_[np.linspace(alo, ahi, 1500), np.linspace(.9, 1.1, 801)]); Hf = kh * TR.low(af * sl); g = []
     for x in xs:
         h = np.maximum(Hf, 1 + x); Gt = np.where(af * h > 1, af ** (n + 1) * (1 - h) + (1 - h ** -n) / n, G(af) * (af - 1) ** 2); g.append((C * (af - 1) ** 2 - Gt).min())
-    g = np.array(g); best = None
-    for g2 in np.linspace(0, 8, 41):
-        g1 = (g * (1 + g2 * xs) / xs ** 2).min(); val = (np.minimum(xs, .6) ** 2 * g1 / (1 + g2 * xs) / xs ** 2).sum()
+    g = np.array(g); best = None; X0 = .02
+    small = lambda x: min((n + 1) / 2 * (1 - (n + 1) / (2 * C)) - (n + 1) * (n + 2) / 6 * x, (C - (n + 1) / 2) / (1 + x) ** 2)
+    for g2 in np.linspace(0, 10, 101):
+        g1 = min((g * (1 + g2 * xs) / xs ** 2).min(), min(small(x) * (1 + g2 * x) for x in (0, X0 / 2, X0))); val = (np.minimum(xs, .6) ** 2 * g1 / (1 + g2 * xs) / xs ** 2).sum()
         if best is None or val > best[0]: best = (val, g1, g2)
-    g1, g2 = 0.97 * best[1], best[2]
-    xe = np.r_[0, np.geomspace(1e-3, 1.6, 260)]
-    for t in range(6):
-        ok = True
+    g1, g2 = 0.96 * best[1], best[2]; xe = np.geomspace(X0, 1.6, 300)
+
+    def check():
+        if min(small(X0), small(X0 / 2) if g2 else 9) <= 0: return False
+        for x1, x2 in zip(np.linspace(0, X0, 21)[:-1], np.linspace(0, X0, 21)[1:]):
+            if small(x2) * (1 - 1e-9) < g1 / (1 + g2 * x1): return False
         for x1, x2 in zip(xe[:-1], xe[1:]):
-            need = g1 * x2 ** 2 / (1 + g2 * x2) * (1 + 1e-12) + 1e-13; U, bg = upper(np.maximum(H0, 1 + x1)); lowb = np.where(bg, C * d2min - U, (C - G(a2)) * d2min)
-            # boxes without the bound h >= rho: there a <= 1/(1+x1) + width, so |a-1| is of size x1
-            if (lowb - need).min() < 0:
-                ok = False; break
-        if ok: break
-        g1 *= 0.9
-    if not ok: g1 = 0.0
+            U, bg = upper(np.maximum(H0, 1 + x1))
+            if (np.where(bg, C * d2min - U, (C - G(a2)) * d2min) - g1 * x2 ** 2 / (1 + g2 * x2) * (1 + 1e-12) - 1e-13).min() < 0: return False
+        return True
+    for t in range(8):
+        if check(): break
+        g1 *= 0.93
+    else: g1 = 0.0
     CACHE[key] = (C, g1, g2); return CACHE[key]
 
 
@@ -179,7 +181,7 @@ class Cell:
     def __init__(q, la, lb, Na=1.0, Nb=None, grid=520):
         q.la, q.lb, q.Na = arb(la), arb(lb), arb(Na); q.Nb = arb(Nb) if Nb else up(q.lb.sqrt()); q.r = lo((3 * q.la / (n + 2)).sqrt()); q.R = up((arb(n + 1) * q.lb / 2).sqrt())
         q.c0 = up(q.Nb ** (arb(1) / n)); a, b = float(q.r), float(q.R)
-        q.x = np.unique(np.r_[a, np.linspace(a, b, grid), np.linspace(max(a, .93), 1.07, 57), 1.0, b]); q.x = q.x[(q.x >= a) & (q.x <= b)]
+        q.x = np.unique(np.r_[a, np.linspace(a, b, grid), np.linspace(.9, 1.12, 441 if lb < 1.05 else 89), np.linspace(1.4, b, 1200 if lb < 1.03 else 300), 1.0, b]); q.x = q.x[(q.x >= a) & (q.x <= b)]
         q.w1 = arb(0); q.w1 = q.om(arb(1)); xb = lambda p: q.R ** p; H = [(Xp(n + 2) + Xp(n, 1) * (-q.lb)) * (1 / xb(2)), (Xp(n, 1) * q.la + Xp(n + 2, -1)) * (1 / xb(2)), Xp(n) + one * (-q.Nb), one * q.Na + Xp(n, -1)]
         for p in PC:
             H.append(Xp(n + p) * (1 / xb(p)) + Xp(n) * (-up(CP[p] * q.lb ** (arb(p) / 2) / xb(p))) if p > 2 else Xp(n) * lo(CP[p] * q.la ** (arb(p) / 2) / xb(p)) + Xp(n + p) * (-1 / xb(p)))
@@ -229,9 +231,13 @@ class Cell:
         return None
 
     def nolaw(q, extra=None, H=None):
-        A = q.Hf if extra is None else np.vstack([q.Hf, extra]); H = H or q.H; M = -np.vstack([q.x ** m - 1, 1 - q.x ** m, A]).T
-        s = linprog(np.ones(M.shape[1]), A_ub=M, b_ub=-1.02 * np.ones(len(q.x)), bounds=(0, None), method="highs")
-        return s.status == 0 and q.cert(-1.0, s.x[0] - s.x[1], s.x[2:], H)
+        """certificate that no law exists: sum eta_j H_j + m1 Y >= tau > 0 on [r, R], sum eta_j = 1  (dual of: minimise the largest violation)"""
+        A = q.Hf if extra is None else np.vstack([q.Hf, extra]); H = H or q.H; K = len(q.x); sc = np.maximum(abs(A).max(1), 1e-9)
+        s = linprog(np.r_[np.zeros(K), 1.0], A_ub=np.hstack([A / sc[:, None], -np.ones((len(A), 1))]), b_ub=np.zeros(len(A)), A_eq=np.vstack([np.r_[np.ones(K), 0], np.r_[q.x ** m - 1, 0]]), b_eq=[1, 0], bounds=[(0, None)] * K + [(None, None)], method="highs")
+        if s.status or s.fun <= 0: return False
+        for sg in (-1, 1):
+            if q.cert(-s.fun / 2, sg * s.eqlin.marginals[1], np.maximum(-s.ineqlin.marginals, 0) / sc, H): return True
+        return False
 
     def setup(q):
         o = q.sup(poly=Xp(n) + one * -1, f=q.x ** n - 1)
@@ -286,7 +292,6 @@ class Cell:
 def region_one(l1, x0, s, sj, c, cq, kappa):
     """1 <= lam <= l1: F(x) >= kappa (x-1)^2, with the energy split at the level x0 (Section 6)"""
     q = Cell(1.0, l1); assert q.setup(); x0 = arb(x0); s, sj, c, cq = arb(s), arb(sj), arb(c), arb(cq); Q0, Y0, W0 = Q(x0), Y(x0), q.om(x0); xf = float(x0)
-    far = lambda P, P0: q.step(P, P0, xf)
     BQ, BY, BS = q.farsup(Q, Q0, x0), q.farsup(Y, Y0, x0), q.farsup(None, None, x0)
     U = q.U(cq, arb(0)); v = q.sup(poly=U, f=U.f(q.x)); top = up(arb(m) / n * arb(q.N1).log() + q.C * v); clog = lo(top / (top.exp() - 1))
     # Faber-Krahn: cap of S^{n-1} with measure >= BS;  sigma(cap b) = (int_0^b sin^3)/(4/3)
@@ -301,14 +306,14 @@ def region_one(l1, x0, s, sj, c, cq, kappa):
 
     def near(x):
         w = q.om(x); W = Y(x) * (d1 / m) - w
-        return clog * (L4 * (w * w - Bw * W) - (L4 - L2) * (1 + s) * (w - c * Q(x)) ** 2) - C * (1 + sj) * (NU4 * Y(x) ** 2 + (NU2 - NU4) * (1 + s) * (Y(x) - cq * Q(x)) ** 2) - VOL(x) - arb(kappa) * (x - 1) ** 2
+        return clog * (L4 * (sq(w) - Bw * W) - (L4 - L2) * (1 + s) * sq(w - c * Q(x))) - C * (1 + sj) * (NU4 * sq(Y(x)) + (NU2 - NU4) * (1 + s) * sq(Y(x) - cq * Q(x))) - VOL(x) - arb(kappa) * sq(x - 1)
 
     def gamma(x):
         xi = x / q.c0 - 1; return g1 * xi * xi / (1 + g2 * xi)
 
     def farr(x):
         w = q.om(x); Qf = Q(x) - Q0; Yf = Y(x) - Y0; W = Y(x) * (d1 / m) - W0
-        return clog * (L4 * (W0 * W0 - Bw * W) - (L4 - L2) * ((1 + s) * (W0 - c * Q0) ** 2 + k1 * c * c * Qf) + LF * (w - W0) ** 2) - C * ((1 + sj) * (NU4 * Y0 ** 2 + (NU2 - NU4) * ((1 + s) * (Y0 - cq * Q0) ** 2 + k1 * cq * cq * Qf)) + (1 + 1 / sj) * kF * Yf) + gamma(x) - VOL(x) - arb(kappa) * (x - 1) ** 2
+        return clog * (L4 * (sq(W0) - Bw * W) - (L4 - L2) * ((1 + s) * sq(W0 - c * Q0) + k1 * c * c * Qf) + LF * sq(w - W0)) - C * ((1 + sj) * (NU4 * sq(Y0) + (NU2 - NU4) * ((1 + s) * sq(Y0 - cq * Q0) + k1 * cq * cq * Qf)) + (1 + 1 / sj) * kF * Yf) + gamma(x) - VOL(x) - arb(kappa) * sq(x - 1)
     a, b1 = arb("0.97"), arb("1.03"); z = near(arb_series([arb(1), 1], 3)); assert z[0].contains(0) and z[1].contains(0)
     for i in range(40):
         X = (a + (b1 - a) * i / 40).union(a + (b1 - a) * (i + 1) / 40); assert near(arb_series([X, 1], 3))[2] > 0
@@ -319,7 +324,7 @@ def region_one(l1, x0, s, sj, c, cq, kappa):
 
 def farsup(q, P, P0, x0):
     """upper bound for E (P(x)-P0)_+ (P increasing), or for sigma(x > x0) if P is None"""
-    xf = float(x0); f = np.where(q.x > xf, (P.f(q.x) - F_(P0)) if P else 1.0, 0.0); o = q.lp(f)
+    xf = float(x0); f = np.where(q.x > (xf if P else xf - .012), (P.f(q.x) - F_(P0)) if P else 1.0, 0.0); o = q.lp(f)
     for k in range(9):
         m0 = o[0] * (1 + .02 * 2 ** k) + 1e-7 * 2 ** k; B = one * arb(m0) + Y * arb(float(o[1]))
         for e, h in zip(o[2], q.H):
@@ -334,8 +339,8 @@ Cell.farsup = farsup
 
 def main():
     t0 = time.time(); print("n = %d, M_n = %s, Y_min = %s" % (n, MN.str(7), YMIN.str(7)), flush=True)
-    l1 = 1.006; region_one(l1, 1.40, 0.13, 0.16, 0.036, 0.30, 0.25)
-    lam, wd, p, tot, small, lmax = l1, 0.002, [.028, -.001, .24, -.002], 0, 9.0, (n + 2) / 3
+    l1 = 1.01; region_one(l1, 1.50, 0.20, 0.17, 0.026, 0.26, 0.25)
+    lam, wd, p, tot, small, lmax = l1, 0.0006, [.028, -.001, .24, -.002], 0, 9.0, (n + 2) / 3
     while lam < lmax - 1e-12:
         lb = min(lam + wd, lmax); base = Cell(lam, lb, 1.0)
         if base.lp(base.x) is None:

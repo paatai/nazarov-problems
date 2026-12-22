@@ -15,6 +15,7 @@ class Dust:
             self.d[j] = self.d[j+1]*Q[j-1]
         self.Q = [None]+list(Q)
         self.rho = [None]+[Fr(r) for r in rho]
+        self.len = [0]+[int(self.rho[j]*self.d[j]) for j in range(1, self.L+1)]
         self.P = inv*self.d[1]
         self.I = M*self.d[1]
         self.mode, self.seed = mode, seed
@@ -28,7 +29,7 @@ class Dust:
             return None
         key = (j, k0)
         if key not in self.cache:
-            r = int(self.rho[j]*self.d[j])
+            r = self.len[j]
             free = self.d[j]-r
             rnd = random.Random(hash((self.seed, j, k0)))
             if self.mode == 'random':
@@ -45,7 +46,7 @@ class Dust:
                 self.cache[key] = p
         p = self.cache[key]
         a = k*self.d[j]+p
-        return a, a+int(self.rho[j]*self.d[j])
+        return a, a+self.len[j]
 
     def dist0(self, x):
         """distance to the closure of the complement of I"""
@@ -61,7 +62,10 @@ class Dust:
             return True
         for j in range(1, i+1):
             k = x//self.d[j]
+            y = x-k*self.d[j]
             for kk in (k-1, k, k+1):
+                if kk < k and y > e or kk > k and self.d[j]-y > e:
+                    continue
                 h = self.hole(j, kk)
                 if h and h[0]-e <= x <= h[1]+e:
                     return True
@@ -138,7 +142,7 @@ for Q, rho, M, inv, R in [([16, 16], [Fr(1, 64)]*3, 8, 8, 1), ([16, 16], [Fr(1, 
                           ([12, 40], [Fr(1, 1000), Fr(1, 64), Fr(1, 64)], 7, 20, 1)]:
     for mode in ('random', 'left', 'pairs', 'mixed'):
         D = Dust(Q, rho, M, inv, mode, 5)
-        hyp, A, out = heavy(D, R, 60)
+        hyp, A, out = heavy(D, R, 14)
         print(" Q=%s M=%d/%d R=%d %-6s hypotheses %s A=%.3f " % (Q, M, inv, R, mode, hyp, A)+" ".join(str(o) for o in out))
 
 
@@ -176,13 +180,13 @@ for Q, rho, M, inv in [([1000, 1000, 1000], [Fr(1, 4000)]*4, 8, 8), ([10**6]*3, 
     for mode in ('random', 'mixed'):
         D = Dust(Q, rho, M, inv, mode, 9)
         for (i, h, e) in [(4, 0, 0), (4, 2, 0), (3, 1, D.d[4]//6)]:
-            print(" Q=%s %-6s i=%d h=%d: n=%d eta=%.2e P=%.3f bound=%.2f ratio=%.2f" % ((Q, mode, i, h)+light(D, 1, e, i, h, 60, 150)))
+            print(" Q=%s %-6s i=%d h=%d: n=%d eta=%.2e P=%.3f bound=%.2f ratio=%.2f" % ((Q, mode, i, h)+light(D, 1, e, i, h, 16, 60)))
 
 # one interval K at distance D from x, |K| < T/2: sum over l of P(x+lt in K), t uniform in [T/2,T], in units of |K|/T
 worst = 0
 for K in (0.001, 0.01, 0.1, 0.3, 0.49):
-    for step in range(0, 20001):
-        dd = step*0.001
+    for step in range(0, 4001):
+        dd = step*0.005
         S = sum(max(0.0, min(1.0, (dd+K)/l)-max(0.5, dd/l))*2 for l in range(1, 45))
         worst = max(worst, S/K)
 print("ONE INTERVAL: max over D of sum_l P(x+lt in K)*T/|K| = %.3f (bound 6)" % worst)

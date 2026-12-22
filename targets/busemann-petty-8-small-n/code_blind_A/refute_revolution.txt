@@ -1,0 +1,3 @@
+double cone L=0.07511 J=0.005196 mean Z (must be 1)=1.000000 R=0.5189
+cylinder L=0.13806 J=0.005875 mean Z (must be 1)=0.999995 R=0.5273
+ball L=0.00003 J=0.000000 mean Z (must be 1)=1.000000 R=0.5000

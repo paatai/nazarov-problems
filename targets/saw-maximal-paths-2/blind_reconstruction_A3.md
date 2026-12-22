@@ -143,8 +143,8 @@ No correction is needed. (1) In Statement K the paths U_i may have steps through
 ## 11. Tests (evidence only, except the first one)
 
 - `dense_pattern.cpp`: the pattern of 6.1 for R = 120, 480, 3600, 6000; all listed properties hold; for R = 3600 and 6000 the number of rooms is larger than the frame.
-- `link_test.cpp`: random configurations in squares of side K; a curve J with (P) on both sides is found by local shortening; random ports (up to all open sites of J), random non-crossing outside matchings, systems of level ≤ 1; the program looks for the links among the sites that see their floor, checks that they are disjoint and give one path (or one circuit), and computes two disjoint open paths from every maximal link to the far side. RESULTS_LINK
-- `rerouting_test.cpp`: Statement L from end to end with random long open paths s and u (ends outside Q), two curves J_1, J_2, links on both sides, two connecting paths. The new path is checked completely: self-avoiding, open, same first and last site, same sites and steps outside Q, contains u∩int J_2. RESULTS_REROUTE
+- `link_test.cpp`: random configurations in squares of side K; a curve J with (P) on both sides is found by local shortening; random ports (up to all open sites of J), random non-crossing outside matchings, systems of level ≤ 1; the program looks for the links among the sites that see their floor, checks that they are disjoint and give one path (or one circuit), and computes two disjoint open paths from every maximal link to the far side. Results: K = 120, p = 0.9; K = 160, p = 0.8; K = 240, p = 0.7 (170 curves, up to 196 ports): 31897 links, 17076 maximal links, no failure. Control: if (P) is required only for arcs with at most 0, 1, 2, 3, 4 open sites, there are 1039, 889, 197, 29, 4 failures (K = 160, p = 0.8); with 5 there is none. This agrees with the count in Lemma 4.
+- `rerouting_test.cpp`: Statement L from end to end with random long open paths s and u (ends outside Q), two curves J_1, J_2, links on both sides, two connecting paths. The new path is checked completely: self-avoiding, open, same first and last site, same sites and steps outside Q, contains u∩int J_2. Results: K = 150, p = 0.9 and K = 300, p = 0.85: 82 reroutings with up to 166 pieces of s and 58 pieces of u, no failure.
 - In a first version of `link_test.cpp` nothing lay outside the box; then 13 links were missing near its boundary, where (P) could not be checked. With a surrounding of open sites the same configurations give no failure.
 - *An omission found while re-reading (11:47 PT):* the first version used without proof that C is not enclosed between J and a link. The first paragraph of the proof of Lemma 4 and the feet of the steps in Lemma 3 were added for this.
 
@@ -154,4 +154,6 @@ Three web searches; no text of this project appeared. The existence part of Lemm
 
 ## 13. Files
 
-`code_blind_A3/`: `dense_pattern.cpp`, `link_test.cpp`, `rerouting_test.cpp`, `outputs.txt`. No program is needed in the proofs of this part (the pattern of 6.1 is also described in words); through Statement B(a) the corner check of part 1 is used.
+`code_blind_A3/`: `dense_pattern.cpp`, `link_test.cpp`, `rerouting_test.cpp`, `outputs.txt` (all results quoted above). No program is needed in the proofs of this part (the pattern of 6.1 is also described in words); through Statement B(a) the corner check of part 1 is used.
+
+Final version: 22 December 2026, 12:05 PT.

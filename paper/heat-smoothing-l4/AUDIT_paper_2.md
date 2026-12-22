@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/heat-smoothing-l4`
 
-Audited file: `main.tex`, md5 6d68758d66cf0132763553f5e3b4204c (start 11:45 PT and end 12:05 PT, 22 December 2026), draft 1, 12 pages. Read: the whole paper, `STATUS.md`, `code/`, `targets/heat-smoothing-p4/AUDIT.md`, item (viii) of the sheet N213. The files of the other paper audit were not opened.
+Audited file: `main.tex`, md5 6d68758d66cf0132763553f5e3b4204c (the same at 11:46 PT and at 12:05 PT, 22 December 2026), draft 1, 12 pages. Read: the whole paper, `STATUS.md`, `code/`, `targets/heat-smoothing-p4/AUDIT.md`, item (viii) of the sheet N213, and the lines of the target's reports that mention [Cort26]. The files of the other paper audit were not opened.
 
 ## Verdict: ACCEPT WITH FIXES
 
@@ -68,11 +68,11 @@ Outputs: `code_audit2/output.txt`, `code_audit2/sdp_output.txt`.
 
 `code/check.py` was run again; its output is identical to `check.txt`.
 
-*Section 1.8, windows (2,10) and (3,11).* PENDING
+*Section 1.8, windows (2,10) and (3,11).* Own program, dual side of the semidefinite program, floating point. The largest λ is 1.61252 for (2,10) and 2.30942 for (3,11); the best constants found for one variable are 1.61259 and 2.30941. The differences are below 10^(−4), as stated. (For both windows the solver reports reduced accuracy; the second value of λ is larger than the constant for one variable only by an amount below this accuracy.) The paper calls this evidence, and no proof uses it. Calibration: 0.9209, 0.8926, 1.7641, 1.6878, 3.3689 for (1,3), (1,5), (2,4), (2,6), (4,6), all between λ and r of Theorem 2.
 
 ## 4. Literature
 
-Opened: Mendel–Naor (arXiv; the quotation is exact), Heilman–Mossel–Oleszkiewicz (Conjecture 1.1, Theorem 1.2), Eskenazis–Ivanisvili 2020 (Theorem 10) and 2023 (Section 1.1, Corollary 2, Theorem 3), Cortooms (version 2: Theorems 1 and 5, Sections 1, 4, 5, 7), Heilman–Ivanisvili (Theorem 2, Gauss space and cube), Galatan (also for the statements on Janson and Larsson-Cohn), Barak et al. (Lemma 5.1). All statements quoted in the paper are there, with the hypotheses that are used. Not opened: the books of Janson, Stein and Szegő, Larsson-Cohn's paper (its Proposition 5.1 is quoted by Galatan as in the paper), Nualart–Peccati, Schrijver. Bibliographic data: Crossref, all correct.
+Opened: Mendel–Naor (arXiv; the quotation is exact), Heilman–Mossel–Oleszkiewicz (Conjecture 1.1, Theorem 1.2), Eskenazis–Ivanisvili 2020 (Theorem 10) and 2023 (Section 1.1, Corollary 2, Theorem 3), Cortooms (version 2: Theorems 1 and 5, Sections 1, 4, 5, 7), Heilman–Ivanisvili (Theorem 2, Gauss space and cube), Galatan (also for the statements on Janson and Larsson-Cohn), Barak et al. (Lemma 5.1). All statements quoted in the paper are there, with the hypotheses that are used. Not opened: the books of Janson, Stein and Szegő (Stein's Theorem 1 is quoted with the same number, p. 67, in arXiv:2607.08322), Larsson-Cohn's paper (its Proposition 5.1 is quoted by Galatan as in the paper), Nualart–Peccati, Schrijver. Bibliographic data: Crossref, all correct.
 Searches (seven arXiv queries): no earlier version of Theorems 1–4.
 
 ## 5. House rules

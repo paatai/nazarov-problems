@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: Problem 8 of Busemann and Petty in ℝ⁴ (N113)
 
-Audited: `constructor_A.md`, md5 f05faaf7c57d12653b9513a79c62e834, with `code_A/p8_n4.py` (b1e26310df06b54ad71a7f3aa8b02382), `code_A/verify_n4.py` (762ca61baf2c87ecccb73434782a3934), `code_A/p8_n4_certificates.json` (41d92b433351bce90df4748396765a5a); statements: `blind_statements_A.md` (662b46981b4144406f7fd9837f4cdf35). The hints and other blind files of this target were not opened. Tuesday 22 December 2026, started 11:35 PT. FIRST VERSION.
+Audited: `constructor_A.md`, md5 f05faaf7c57d12653b9513a79c62e834, with `code_A/p8_n4.py` (b1e26310df06b54ad71a7f3aa8b02382), `code_A/verify_n4.py` (762ca61baf2c87ecccb73434782a3934), `code_A/p8_n4_certificates.json` (41d92b433351bce90df4748396765a5a); statements: `blind_statements_A.md` (662b46981b4144406f7fd9837f4cdf35). The hints and other blind files of this target were not opened. Tuesday 22 December 2026, 11:35–12:05 PT. FINAL VERSION.
 
 ## 0. Verdict
 
@@ -42,7 +42,7 @@ No gap was found. All fixes concern credits and wording (Section 5).
 
 `code_audit_A/verify.cpp` (own code; input: only the multipliers, by `convert.py`). Interval arithmetic in double precision with outward rounding after every operation; ω with arsinh; bisection with second order Taylor forms; the constants c_p from the exact values of e_p. Region I: F(1) = F'(1) = 0 (algebra), (F−½(x−1)²)''/2 ≥ 0.50 on [0.95,1.05], and F > ½(x−1)² on the rest of the range.
 
-Result (`verify.txt`): **all 25 cells proved, λ ∈ [1,2], smallest m = 0.00061; 2948 intervals, 0.02 s.** The two programs of the constructor were run again in a copy: same output, same certificate file.
+Result (`verify.txt`): **all 25 cells proved (region I, 21 cells, 3 empty cells), λ ∈ [1,2], smallest m = 0.00061; 2948 intervals, 0.02 s.** The two programs of the constructor were run again in a copy: same output, same certificate file.
 
 *Test of the verifier* (`mutate.py`): nine damaged versions of the certificates (m too large, bounds too small, a multiplier removed, a gap between two cells) are all rejected.
 
@@ -54,8 +54,29 @@ Result (`verify.txt`): **all 25 cells proved, λ ∈ [1,2], smallest m = 0.00061
 
 ## 4. Novelty
 
-To be completed.
+- *Theorem A, Theorem B:* **new as far as I can tell.** The priority search for Problem 8 of the same day (`targets/volume-product-intersection-body/AUDIT.md`, Section 5: arXiv, zbMATH, Semantic Scholar, OpenCitations, DataCite, Crossref, HAL, MathOverflow, web) covers every dimension. I added 13 arXiv queries (among them "eighth Busemann-Petty", "Busemann-Petty problems", "intersection body" with "curvature function", "central sections" with "surface area measure", "Minkowski problem" with "intersection body", "affine isoperimetric" with "intersection bodies") and looked at the works that cite the paper of 2021 (Semantic Scholar, 8 items). The only general result is the local theorem of Alfonseca, Nazarov, Ryabogin and Yaskin (2021). Two recent papers on Minkowski problems with section measures (arXiv:2611.34157, arXiv:2603.05144) prove existence for prescribed measures and do not mention the problem.
+- *Proposition 1* is **known**: for the curvature function f_K = C·A_K^{n+1} it is the affine isoperimetric inequality Ω(K)^{n+1} ≤ n^{n+1}κ_n²|K|^{n−1}, Ω(K) = ∫f_K^{n/(n+1)}du = C^{n/(n+1)}∫A_K^n du (Blaschke, Santaló, Petty). The proof by Hölder's inequality and the Blaschke–Santaló inequality is the usual one.
+- *Isotropic position:* that ρ_K^{n+2} then has no harmonic part of degree 2 is used by Alfonseca, Nazarov, Ryabogin and Yaskin (arXiv:2101.08384) for bodies near the ball; for a position without harmonics of degree 2 see also Fish, Nazarov, Ryabogin and Zvavitch (2011).
+- Lemma 1 (b) is Hensley's theorem (1980) in substance.
 
-## 5. Fixes
+## 5. Fixes (all minor; no step of the proof changes)
 
-To be completed.
+- **F1 (credit).** Name Proposition 1 as the affine isoperimetric inequality (Section 2 and the list of theorems used); the same correction was made for n = 3.
+- **F2 (credit).** Name the source of the isotropic position in this problem (Section 4 above).
+- **F3 (Proposition 6 (i)).** The inequality F ≥ ½(x−1)² is verified on [r(1),R(1.02)] = [0.70710…,1.59687…], not on the slightly larger interval [0.7071,1.5970]. Write "on [r(1),R(1.02)] ⊂ [0.7071,1.5970]".
+- **F4 (Lemma 1).** After "f−g is ≤ 0 on [0,s₁), ≥ 0 on [s₁,s₂], ≤ 0 on (s₂,∞)" add: "if {d ≥ 0} has at most one point, then f ≤ g, so f = g almost everywhere".
+- **F5 (header).** "24 one-dimensional cells": with the region 1 ≤ λ ≤ 1.02 there are 25.
+
+## 6. Remarks
+
+- *Far points in L¹.* The estimate ‖(g₁+g₂)_2‖ ≤ ‖g₁‖ + d₂^{1/2}·E|g₂|, d₂ = (n−1)(n+2)/2, stands only in `SKETCH.md` and is not used here. It is correct (norm of the reproducing kernel of the harmonics of degree 2).
+- *n = 5.* I confirm in floating point that the pointwise inequality fails at far points: at x = R(1) = √3 one has 28ω² ≈ 9.1, but C_*ν_4²y² ≈ 10.8 and the volume term is ≈ 3.7. The file claims nothing for n ≥ 5.
+- *A theorem that may help for n ≥ 5.* The isoperimetric problem on real projective space ℝP^m, that is, for antipodally symmetric sets on S^m, is solved in every dimension: the minimizers are tubes around projective subspaces (C. Viana, arXiv:1907.09445). It gives sharp lower bounds of the surface area by the law of ρ.
+
+## 7. Accepted wording for the sheet
+
+"Let K ⊂ ℝ⁴ be an origin-symmetric convex body whose surface area measure has the density C·vol₃(K∩θ^⊥)⁵ with respect to the Lebesgue measure on S³, with a constant C > 0. Then K is an ellipsoid. No smoothness and no closeness to an ellipsoid is assumed. This follows from the affine isoperimetric inequality and from a new inequality: S(K)⁴(∫A_K⁴)⁵ ≥ 256π⁴|K|³(∫A_K⁵)⁴ for every origin-symmetric convex body K ⊂ ℝ⁴ in isotropic position, with equality only for balls. The proof is computer-assisted: it ends with finitely many inequalities between explicit functions of one variable, which are proved in interval arithmetic. The problem stays open for n ≥ 5, for bodies without symmetries."
+
+## 8. Files
+
+`code_audit_A/`: `verify.cpp`, `convert.py`, `verify.txt` (own proof of Proposition 6); `mutate.py`, `mutate.txt`; `attack.py`, `attack.txt`, `attack2.py`, `attack2.txt`.

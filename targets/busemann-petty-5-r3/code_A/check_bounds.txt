@@ -1,0 +1,13 @@
+cube                         quotient 0.50000   min h A/|K| over facet normals 0.50000
+octahedron                   quotient 0.75000   min h A/|K| over facet normals 0.56250
+icosahedron                  quotient 0.78541   min h A/|K| over facet normals 0.72812
+dodecahedron                 quotient 0.80902   min h A/|K| over facet normals 0.73176
+rhombic dodecahedron         quotient 0.75000   min h A/|K| over facet normals 0.75000
+ball, 12 caps of 28 deg      quotient 0.76639   min h A/|K| over facet normals 0.74440
+random, 4 pairs of facets    quotient 0.55555   min h A/|K| over facet normals 0.50075
+random, 5 pairs of facets    quotient 0.63270   min h A/|K| over facet normals 0.52443
+random, 6 pairs of facets    quotient 0.66533   min h A/|K| over facet normals 0.52633
+random, 7 pairs of facets    quotient 0.70575   min h A/|K| over facet normals 0.57827
+random, 9 pairs of facets    quotient 0.71389   min h A/|K| over facet normals 0.62193
+random, 12 pairs of facets   quotient 0.73567   min h A/|K| over facet normals 0.61073
+random, 20 pairs of facets   quotient 0.75441   min h A/|K| over facet normals 0.64065

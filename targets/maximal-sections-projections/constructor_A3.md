@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Constant projections and constant maximal sections on almost all directions, in every dimension $d\ge3$
 
-Problem id: N110. Third report of Constructor A, 22 December 2026, 11:20–TIME PT. It continues `constructor_A2.md` (cited as [A2], md5 4e6fb612d4a3fa2815ff8188c901de4b), which is not changed and whose notation and lemmas are used.
+Problem id: N110. Third report of Constructor A, 22 December 2026, 11:20–12:05 PT. It continues `constructor_A2.md` (cited as [A2], md5 4e6fb612d4a3fa2815ff8188c901de4b), which is not changed and whose notation and lemmas are used.
 
 **Status: PARTIAL (the weakened form of the question, now in every dimension; the question itself stays open).** [A2] treats $3\le d\le6$, where the second-order equation has a solution $g$ for which $W=g-\bar g$ has no zero on $(0,1)$. For $d\ge7$ we do not know this. Here we let $W$ change its sign many times, on very short intervals which are left out. This costs a set of directions of small measure and works in every dimension.
 Not claimed: that for $d\ge7$ the set of good directions can be $\{a_0\le|\langle u,e\rangle|\le a_1\}$; anything about N110 itself or Lemma V. The bodies are bodies of revolution, so this is not a step towards a counterexample.

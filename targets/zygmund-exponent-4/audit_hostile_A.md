@@ -2,9 +2,9 @@ Curated by Paata Ivanisvili
 
 # Hostile audit of `constructor_A.md` (multi-scale dust, first report)
 
-Target `zygmund-exponent-4`, problem N133. Object: `constructor_A.md`, md5 `0ab722f300847d65e66a4d826f675eec`; statements `blind_statements_A.md`. FIRST VERSION, 22 December 2026, about 12:05 PT (tests of Section 4 still running). The second report `constructor_A2.md` is audited in `audit_hostile_A2.md`.
+Target `zygmund-exponent-4`, problem N133. Object: `constructor_A.md`, md5 `0ab722f300847d65e66a4d826f675eec`; statements `blind_statements_A.md`. FINAL VERSION, 22 December 2026, 12:20 PT (first version 11:58 PT; since then only the test results in Section 4, the reference to `theorem_X.md` in Section 5 and one remark in Section 7 were added; the verdicts did not change). The second report `constructor_A2.md` is audited in `audit_hostile_A2.md`.
 
-Not opened: `blind_hints_A.md`, `blind_hints_A2.md`, `blind_statements_A2.md`, `blind_reconstruction_A.md`, `code_blind_A/`. Read: the two constructor files, the statements, `code_A/`, the sheet N133, Problem 8.4 in `paper/zygmund-exponent/main.tex`, and Theorem 1.4 of Nazarov 1993 in the original (page image).
+Not opened before this version was final: `blind_hints_A.md`, `blind_hints_A2.md`, `blind_statements_A2.md`, `blind_reconstruction_A.md`, `code_blind_A/`. Read: the two constructor files, the statements, `code_A/`, the sheet N133, Problem 8.4 in `paper/zygmund-exponent/main.tex`, and Theorem 1.4 of Nazarov 1993 in the original (page image).
 
 ## 1. Verdicts
 
@@ -64,9 +64,11 @@ I found no gap in any proof. All fixes concern wording. Novelty: new as far as I
 
 `code_audit_A/lemma1_constant.py` (60 digits): the exact best constant in Lemma 1 (largest generalised eigenvalue) for $n=1,2,3,5,8$, $N\le5$, for adversarial $a$ (a root of order $n$ at $1$; roots of unity; clusters of roots; random) and five arrangements of $G$. All ratios are below the bound. The worst arrangement is always that of consecutive positions, with $(\text{constant})^{1/2N}/(n+1)$ between $0.14$ and $0.64$.
 
-`code_audit_A/clusters_exact.py` (integers and fractions, own code): Lemma 5 (i)–(iv), Step 1, the measure in Step 2, and $|G|\le N_r$ and the known neighbours in Step 3, for $L\le4$, $Q_j\in\{9,10,13,16\}$, with adversarial placements (holes at cell walls, chains at distance exactly $\frac{d_j}4$ and just above). *Running.*
+`code_audit_A/clusters_exact.py` (integers and fractions, own code): Lemma 5 (i)–(iv), Step 1, the measure in Step 2, and $|G|\le N_r$ and the known neighbours in Step 3, for $L\le4$, $Q_j\in\{9,10,13,16\}$, with adversarial placements (holes at cell walls, chains at distance exactly $\frac{d_j}4$ and just above). 60 configurations with up to 4471 holes, 829 filled clusters: all assertions hold. Largest values: chain of attached holes $0.549\,d_{s+1}$ (bound $0.61$), measure lost in Step 2 $0.030\,\mu$ (bound $0.5$). *Limit of this test:* in all these sets $A\le1.06$, because holes of relative size at most $\frac1{64}$ at four scales cannot give more. The dependence on $A$ was checked by hand only.
 
-## 5. Addition: a better probability (checked by nobody else)
+`code_audit_A/random_measure.py`: the variance of $|E|$ for random dust with ratio 2 in four cases is at most $0.07$ times the bound used in Section 5.
+
+## 5. Addition: a better probability (now part of `theorem_X.md`, Corollary X2; checked by nobody else at the time of writing)
 
 **(P)** *Let $n\ge63$, $L\le n$, $\rho_j\le\frac1{n+1}$, integer ratios $Q_j\ge2$, and let the positions of the holes be independent and uniform in their cells. Then $\mathbb P(|E|<\frac16|I|)\le\frac{13\,d_1}{(n+1)^2|I|}$.*
 
@@ -82,7 +84,7 @@ So for $|I|\ge24d_1$ the probability in Corollary 3 (b) is at least $1-\frac1{(n
 
 ## 7. Literature and novelty
 
-*Searched on 22 December 2026*: arXiv (14 queries: lacunary with Logvinenko–Sereda; Zygmund, lacunary, uncertainty; Turán–Nazarov; Remez for exponential polynomials; Sidon and uncertainty; missing values of recurrences; annihilating pairs, lacunary; gaps and uniqueness; observability from measurable sets; Kovrizhkin), OpenAlex citations of Kovrizhkin 2003 (8 items) and of Saucedo–Tikhonov 2026 (none), two web searches (quantitative Zygmund theorem and Cantor-type sets; filling of unknown values of a recurrence by Turán's lemma). Nothing on sets with holes at many scales for Zygmund spectra, and no form of Lemma 1.
+*Searched on 22 December 2026*: arXiv (14 queries: lacunary with Logvinenko–Sereda; Zygmund, lacunary, uncertainty; Turán–Nazarov; Remez for exponential polynomials; Sidon and uncertainty; missing values of recurrences; annihilating pairs, lacunary; gaps and uniqueness; observability from measurable sets; Kovrizhkin), OpenAlex citations of Kovrizhkin 2003 (8 items) and of Saucedo–Tikhonov 2026 (none), two web searches (quantitative Zygmund theorem and Cantor-type sets; filling of unknown values of a recurrence by Turán's lemma). Nothing on sets with holes at many scales for Zygmund spectra, and no form of Lemma 1. One automatic summary of a web search says that Nazarov proved the bound $\exp(C/|E|^2)$ to be sharp by Cantor-type sets. I did not find this in the sources it names (thesis and 2003 paper of Kovrizhkin, searched for the words sharp, optimal, Cantor), and Nazarov's own remark after Corollary 3.7, quoted on the sheet, gives only the exponent $1-\varepsilon$, on arcs. So it does not change the status.
 
 - **Lemma 1**: elementary consequence of Turán's lemma and Parseval's formula. I do not know a source. Status: *new as far as I can tell; short*.
 - **Theorem 2, Corollary 3, Proposition 4**: *new as far as I can tell*. The relation step and the filling from fine to coarse are Nazarov's scheme and the scheme of the sheet; the report says so.

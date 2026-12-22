@@ -1,0 +1,3 @@
+S5b measure, k=6: min 0.1081, at atoms [0.1081 1.6197 0.1286]
+random: max of min ratio 0.979363 at k=2, J=2
+climb: max of min ratio 0.99999999 at k=3, t=[0.8169 0.1503 0.4836], m=[0.3986 0.3986 0.3986], all ratios [1. 1. 1.]

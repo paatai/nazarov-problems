@@ -1,0 +1,9 @@
+1 L 2 Q [20] M 5 {'A': 1.026, 'holes': 97, 'clusters': 94, 'batches': 2, 'C1': 0.0, 'G': 133, 'arcs': 1, 'fill': 9}
+2 L 3 Q [20, 17] M 5 {'A': 1.038, 'holes': 1611, 'clusters': 1504, 'batches': 3, 'C1': 0.266, 'G': 151, 'arcs': 1, 'fill': 14}
+3 L 3 Q [20, 20] M 8 {'A': 1.036, 'holes': 3050, 'clusters': 2857, 'batches': 1, 'C1': 0.251, 'G': 0, 'arcs': 0, 'fill': 0}
+4 L 2 Q [17] M 5 {'A': 1.027, 'holes': 83, 'clusters': 79, 'batches': 2, 'C1': 0.051, 'G': 60, 'arcs': 1, 'fill': 10}
+5 L 3 Q [20, 18] M 6 {'A': 1.038, 'holes': 2056, 'clusters': 2005, 'batches': 2, 'C1': 0.234, 'G': 170, 'arcs': 1, 'fill': 5}
+6 L 3 Q [18, 17] M 6 {'A': 1.036, 'holes': 1751, 'clusters': 1751, 'batches': 1, 'C1': 0.0, 'G': 0, 'arcs': 0, 'fill': 0}
+7 L 4 Q [17, 17, 17] M 5 {'A': 1.043, 'holes': 23415, 'clusters': 21657, 'batches': 3, 'C1': 0.219, 'G': 193, 'arcs': 1, 'fill': 10}
+8 L 4 Q [17, 17, 17] M 5 {'A': 1.051, 'holes': 23506, 'clusters': 22502, 'batches': 3, 'C1': 0.25, 'G': 76, 'arcs': 1, 'fill': 10}
+9 L 2 Q [17] M 8 {'A': 1.026, 'holes': 134, 'clusters': 129, 'batches': 2, 'C1': 0.266, 'G': 60, 'arcs': 1, 'fill': 10}

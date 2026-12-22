@@ -51,7 +51,7 @@ No earlier or simultaneous proof, also not of the weaker statement for one map h
 
 ### 2.5 N125 (zeros of exponential sums in discs)
 
-- No bound (n−1) + Cr for general complex frequencies was found, neither old nor new. The paper of Tijdeman (1971) has 71 citing works in the citation index; one is from June 2026 or later (A. Rainer, arXiv:2610.21725, on file; graphs of quasianalytic functions). The paper of Hayman (1973) has 58, none since June.
+- No bound (n−1) + Cr for general complex frequencies was found, neither old nor new. The paper of Tijdeman (1971) has 71 citing works in the citation index; one is from June 2026 or later (A. Rainer, arXiv:2610.21725, on file; graphs of quasianalytic functions). The paper of Hayman (1973) has 58, none since June. The paper of Khovanskii and Yakovenko (1996), who ask whether the excess over n−1 stays bounded, has 22; the newest is M. Slapar, arXiv:2608.15942 (polynomial convexity of arcs). None answers the question.
 - **A doubt that is settled.** A machine-made summary of a web search stated that Theorem 2 of R. Tijdeman (1971) gives at most n−1 zeros for RΔ ≤ n−2. That would nearly answer the question. It is a misreading of n^(−2): W. K. Hayman, Pacific J. Math. 44 (1973), p. 118, quotes the theorem as "If RΔ ≤ min{n^(−2), (24)^(−2)}, then N_R ≤ n−1" (Theorem A there; I looked at the page), and the introduction of Tijdeman's own paper has the same condition (seen in a text extract). So the disc is very small, and the sheet is right.
 - New but about other questions: J. Chen, DOI 10.5281/zenodo.25432014 (19 December): sums with five terms and arbitrarily many real zeros; the number of zeros is proportional to the largest frequency, in agreement with our bound. Q.-Y. Yao, arXiv:2612.14963, and Z.-T. Wen, Q.-Y. Yao, arXiv:2612.03026: common zeros of two sums.
 
@@ -91,7 +91,7 @@ No earlier or simultaneous proof, also not of the weaker statement for one map h
 | N186 | Bernoulli factory, coin with tosses, exact simulation, unknown bias, moments; the 11 citing works of Holtz, Nazarov and Peres; page of P. Occil; question sites; web search | no hit beyond Long v1 |
 | N183 | shock profiles, Boltzmann with shock, with Mach, with travelling wave, BGK, Landau, slab; citing works of four papers on weak shocks; authors; problem lists; web search | no hit |
 | N095 | concentration with nodal, with number of components, upper tail, overcrowding, Kostlan; citing works; authors; web search | no hit |
-| N125 | exponential polynomials with zeros, exponential sums in a disc, Turán, Remez, Tijdeman, Rolle, divided differences; citing works of Tijdeman and of Hayman; web search; Hayman's paper opened | no hit |
+| N125 | exponential polynomials with zeros, exponential sums in a disc, Turán, Remez, Tijdeman, Rolle, divided differences; citing works of Tijdeman, Hayman, Khovanskii and Yakovenko; web search; Hayman's paper opened | no hit |
 
 ## 5. Sources and limits
 

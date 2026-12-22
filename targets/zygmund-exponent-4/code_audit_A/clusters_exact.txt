@@ -1,0 +1,61 @@
+1 L 2 Q [16] M 5 {'n': 8, 'A': 1.02, 'clusters': 76, 'holes': 78, 'chain': 0.031, 'excl': 0.008, 'G': 102, 'pos': 0.097, 'att': 2, 'fill': 9}
+2 L 2 Q [9] M 8 {'n': 16, 'A': 1.025, 'clusters': 59, 'holes': 75, 'chain': 0.266, 'excl': 0.013, 'G': 355, 'pos': 0.16, 'att': 16, 'fill': 12}
+3 L 1 Q [] M 12 {'n': 8, 'A': 1.015, 'clusters': 12, 'holes': 11, 'chain': 0.0, 'excl': 0.008, 'G': 17, 'pos': 0.015, 'att': 0, 'fill': 6}
+4 L 2 Q [10] M 8 {'n': 11, 'A': 1.022, 'clusters': 70, 'holes': 80, 'chain': 0.266, 'excl': 0.014, 'G': 408, 'pos': 0.37, 'att': 11, 'fill': 12}
+5 L 3 Q [13, 10] M 6 {'n': 8, 'A': 1.038, 'clusters': 698, 'holes': 779, 'chain': 0.277, 'excl': 0.012, 'G': 155, 'pos': 0.145, 'att': 81, 'fill': 17}
+6 L 2 Q [16] M 8 {'n': 8, 'A': 1.028, 'clusters': 67, 'holes': 128, 'chain': 0.0, 'excl': 0.004, 'G': 119, 'pos': 0.107, 'att': 61, 'fill': 10}
+7 L 4 Q [9, 9, 9] M 6 {'n': 8, 'A': 1.052, 'clusters': 3497, 'holes': 4436, 'chain': 0.48, 'excl': 0.015, 'G': 173, 'pos': 0.16, 'att': 939, 'fill': 24}
+8 L 2 Q [13] M 6 {'n': 20, 'A': 1.023, 'clusters': 68, 'holes': 72, 'chain': 0.262, 'excl': 0.012, 'G': 303, 'pos': 0.115, 'att': 5, 'fill': 11}
+9 L 2 Q [13] M 5 {'n': 8, 'A': 1.027, 'clusters': 57, 'holes': 63, 'chain': 0.223, 'excl': 0.014, 'G': 122, 'pos': 0.115, 'att': 6, 'fill': 11}
+10 L 2 Q [16] M 8 {'n': 8, 'A': 1.023, 'clusters': 109, 'holes': 116, 'chain': 0.246, 'excl': 0.011, 'G': 102, 'pos': 0.096, 'att': 7, 'fill': 12}
+11 L 4 Q [9, 9, 9] M 6 {'n': 9, 'A': 1.049, 'clusters': 3432, 'holes': 4378, 'chain': 0.402, 'excl': 0.027, 'G': 194, 'pos': 0.187, 'att': 947, 'fill': 23}
+12 L 2 Q [10] M 8 {'n': 8, 'A': 1.025, 'clusters': 68, 'holes': 78, 'chain': 0.266, 'excl': 0.016, 'G': 153, 'pos': 0.145, 'att': 10, 'fill': 12}
+13 L 3 Q [16, 16] M 6 {'n': 8, 'A': 1.04, 'clusters': 796, 'holes': 1462, 'chain': 0.0, 'excl': 0.004, 'G': 120, 'pos': 0.112, 'att': 666, 'fill': 15}
+14 L 3 Q [9, 9] M 8 {'n': 17, 'A': 1.035, 'clusters': 595, 'holes': 652, 'chain': 0.254, 'excl': 0.01, 'G': 361, 'pos': 0.16, 'att': 58, 'fill': 18}
+15 L 4 Q [9, 9, 9] M 6 {'n': 12, 'A': 1.052, 'clusters': 3475, 'holes': 4422, 'chain': 0.549, 'excl': 0.03, 'G': 259, 'pos': 0.263, 'att': 948, 'fill': 23}
+16 L 2 Q [13] M 6 {'n': 8, 'A': 1.022, 'clusters': 38, 'holes': 71, 'chain': 0.016, 'excl': 0.004, 'G': 134, 'pos': 0.115, 'att': 33, 'fill': 9}
+17 L 2 Q [16] M 12 {'n': 8, 'A': 1.027, 'clusters': 169, 'holes': 188, 'chain': 0.246, 'excl': 0.011, 'G': 102, 'pos': 0.238, 'att': 20, 'fill': 12}
+18 L 1 Q [] M 6 {'n': 9, 'A': 1.007, 'clusters': 3, 'holes': 3, 'chain': 0.0, 'excl': 0.004, 'G': 31, 'pos': 0.023, 'att': 1, 'fill': 2}
+19 L 1 Q [] M 5 {'n': 9, 'A': 1.009, 'clusters': 6, 'holes': 5, 'chain': 0.0, 'excl': 0.009, 'G': 19, 'pos': 0.015, 'att': 0, 'fill': 5}
+20 L 3 Q [16, 16] M 6 {'n': 8, 'A': 1.038, 'clusters': 1282, 'holes': 1478, 'chain': 0.282, 'excl': 0.02, 'G': 103, 'pos': 0.096, 'att': 196, 'fill': 18}
+21 L 3 Q [13, 13] M 6 {'n': 16, 'A': 1.038, 'clusters': 835, 'holes': 999, 'chain': 0.508, 'excl': 0.018, 'G': 246, 'pos': 0.172, 'att': 164, 'fill': 18}
+22 L 3 Q [13, 9] M 5 {'n': 19, 'A': 1.033, 'clusters': 460, 'holes': 583, 'chain': 0.379, 'excl': 0.022, 'G': 805, 'pos': 0.373, 'att': 124, 'fill': 16}
+23 L 2 Q [10] M 12 {'n': 8, 'A': 1.025, 'clusters': 114, 'holes': 124, 'chain': 0.184, 'excl': 0.01, 'G': 304, 'pos': 0.181, 'att': 10, 'fill': 12}
+24 L 3 Q [16, 16] M 6 {'n': 19, 'A': 1.038, 'clusters': 1263, 'holes': 1458, 'chain': 0.282, 'excl': 0.015, 'G': 245, 'pos': 0.097, 'att': 196, 'fill': 17}
+25 L 3 Q [13, 9] M 5 {'n': 8, 'A': 1.042, 'clusters': 540, 'holes': 601, 'chain': 0.265, 'excl': 0.012, 'G': 171, 'pos': 0.159, 'att': 61, 'fill': 17}
+26 L 2 Q [9] M 8 {'n': 8, 'A': 1.026, 'clusters': 65, 'holes': 73, 'chain': 0.234, 'excl': 0.015, 'G': 169, 'pos': 0.16, 'att': 8, 'fill': 12}
+27 L 2 Q [9] M 8 {'n': 8, 'A': 1.025, 'clusters': 64, 'holes': 73, 'chain': 0.059, 'excl': 0.008, 'G': 315, 'pos': 0.299, 'att': 9, 'fill': 12}
+28 L 3 Q [16, 9] M 5 {'n': 16, 'A': 1.032, 'clusters': 359, 'holes': 714, 'chain': 0.016, 'excl': 0.005, 'G': 371, 'pos': 0.16, 'att': 355, 'fill': 15}
+29 L 2 Q [10] M 5 {'n': 8, 'A': 1.029, 'clusters': 46, 'holes': 50, 'chain': 0.238, 'excl': 0.011, 'G': 307, 'pos': 0.188, 'att': 4, 'fill': 10}
+30 L 2 Q [16] M 8 {'n': 8, 'A': 1.024, 'clusters': 117, 'holes': 124, 'chain': 0.27, 'excl': 0.008, 'G': 102, 'pos': 0.096, 'att': 7, 'fill': 12}
+31 L 1 Q [] M 12 {'n': 16, 'A': 1.01, 'clusters': 9, 'holes': 9, 'chain': 0.0, 'excl': 0.006, 'G': 33, 'pos': 0.015, 'att': 0, 'fill': 6}
+32 L 3 Q [9, 10] M 8 {'n': 22, 'A': 1.034, 'clusters': 608, 'holes': 724, 'chain': 0.27, 'excl': 0.013, 'G': 466, 'pos': 0.16, 'att': 117, 'fill': 17}
+33 L 3 Q [9, 16] M 12 {'n': 10, 'A': 1.037, 'clusters': 1524, 'holes': 1658, 'chain': 0.27, 'excl': 0.013, 'G': 213, 'pos': 0.242, 'att': 135, 'fill': 18}
+34 L 3 Q [13, 13] M 8 {'n': 17, 'A': 1.037, 'clusters': 1113, 'holes': 1317, 'chain': 0.266, 'excl': 0.012, 'G': 261, 'pos': 0.115, 'att': 205, 'fill': 18}
+35 L 2 Q [9] M 8 {'n': 8, 'A': 1.027, 'clusters': 35, 'holes': 71, 'chain': 0.0, 'excl': 0.004, 'G': 185, 'pos': 0.175, 'att': 36, 'fill': 10}
+36 L 4 Q [9, 9, 9] M 6 {'n': 8, 'A': 1.05, 'clusters': 2151, 'holes': 4471, 'chain': 0.016, 'excl': 0.004, 'G': 189, 'pos': 0.175, 'att': 2320, 'fill': 21}
+37 L 2 Q [13] M 8 {'n': 16, 'A': 1.021, 'clusters': 51, 'holes': 101, 'chain': 0.016, 'excl': 0.004, 'G': 262, 'pos': 0.115, 'att': 50, 'fill': 10}
+38 L 1 Q [] M 12 {'n': 10, 'A': 1.011, 'clusters': 6, 'holes': 9, 'chain': 0.0, 'excl': 0.004, 'G': 41, 'pos': 0.031, 'att': 4, 'fill': 5}
+39 L 3 Q [9, 16] M 8 {'n': 35, 'A': 1.035, 'clusters': 919, 'holes': 1107, 'chain': 0.395, 'excl': 0.013, 'G': 743, 'pos': 0.16, 'att': 189, 'fill': 17}
+40 L 3 Q [9, 16] M 6 {'n': 16, 'A': 1.038, 'clusters': 770, 'holes': 838, 'chain': 0.27, 'excl': 0.012, 'G': 341, 'pos': 0.16, 'att': 68, 'fill': 18}
+41 L 3 Q [16, 13] M 12 {'n': 8, 'A': 1.04, 'clusters': 2021, 'holes': 2406, 'chain': 0.516, 'excl': 0.018, 'G': 124, 'pos': 0.116, 'att': 385, 'fill': 18}
+42 L 3 Q [9, 16] M 12 {'n': 20, 'A': 1.039, 'clusters': 1407, 'holes': 1654, 'chain': 0.488, 'excl': 0.024, 'G': 426, 'pos': 0.16, 'att': 248, 'fill': 18}
+43 L 3 Q [13, 10] M 12 {'n': 14, 'A': 1.039, 'clusters': 1387, 'holes': 1559, 'chain': 0.27, 'excl': 0.013, 'G': 272, 'pos': 0.146, 'att': 173, 'fill': 18}
+44 L 2 Q [9] M 8 {'n': 9, 'A': 1.027, 'clusters': 37, 'holes': 77, 'chain': 0.0, 'excl': 0.005, 'G': 208, 'pos': 0.175, 'att': 41, 'fill': 10}
+45 L 4 Q [9, 9, 9] M 6 {'n': 8, 'A': 1.05, 'clusters': 3461, 'holes': 4441, 'chain': 0.516, 'excl': 0.026, 'G': 345, 'pos': 0.335, 'att': 980, 'fill': 23}
+46 L 3 Q [10, 13] M 6 {'n': 16, 'A': 1.035, 'clusters': 387, 'holes': 771, 'chain': 0.016, 'excl': 0.004, 'G': 342, 'pos': 0.145, 'att': 384, 'fill': 15}
+47 L 2 Q [10] M 8 {'n': 16, 'A': 1.029, 'clusters': 71, 'holes': 82, 'chain': 0.203, 'excl': 0.007, 'G': 340, 'pos': 0.161, 'att': 11, 'fill': 12}
+48 L 3 Q [9, 16] M 5 {'n': 46, 'A': 1.035, 'clusters': 629, 'holes': 691, 'chain': 0.25, 'excl': 0.012, 'G': 1952, 'pos': 0.404, 'att': 63, 'fill': 16}
+49 L 2 Q [9] M 6 {'n': 12, 'A': 1.025, 'clusters': 28, 'holes': 54, 'chain': 0.0, 'excl': 0.005, 'G': 276, 'pos': 0.159, 'att': 27, 'fill': 9}
+50 L 4 Q [9, 9, 9] M 6 {'n': 16, 'A': 1.052, 'clusters': 3900, 'holes': 4456, 'chain': 0.441, 'excl': 0.013, 'G': 345, 'pos': 0.16, 'att': 556, 'fill': 24}
+51 L 2 Q [10] M 5 {'n': 22, 'A': 1.023, 'clusters': 41, 'holes': 49, 'chain': 0.266, 'excl': 0.02, 'G': 420, 'pos': 0.145, 'att': 9, 'fill': 10}
+52 L 3 Q [9, 9] M 8 {'n': 8, 'A': 1.036, 'clusters': 527, 'holes': 658, 'chain': 0.295, 'excl': 0.019, 'G': 170, 'pos': 0.159, 'att': 131, 'fill': 18}
+53 L 2 Q [9] M 6 {'n': 16, 'A': 1.029, 'clusters': 45, 'holes': 59, 'chain': 0.266, 'excl': 0.013, 'G': 665, 'pos': 0.266, 'att': 14, 'fill': 11}
+54 L 2 Q [9] M 6 {'n': 16, 'A': 1.025, 'clusters': 27, 'holes': 57, 'chain': 0.0, 'excl': 0.004, 'G': 369, 'pos': 0.149, 'att': 30, 'fill': 9}
+55 L 3 Q [16, 10] M 12 {'n': 8, 'A': 1.036, 'clusters': 1591, 'holes': 1923, 'chain': 0.523, 'excl': 0.012, 'G': 281, 'pos': 0.145, 'att': 333, 'fill': 18}
+56 L 1 Q [] M 5 {'n': 25, 'A': 1.013, 'clusters': 3, 'holes': 5, 'chain': 0.016, 'excl': 0.005, 'G': 102, 'pos': 0.031, 'att': 3, 'fill': 2}
+57 L 3 Q [13, 10] M 12 {'n': 17, 'A': 1.034, 'clusters': 1287, 'holes': 1545, 'chain': 0.469, 'excl': 0.012, 'G': 520, 'pos': 0.278, 'att': 259, 'fill': 18}
+58 L 1 Q [] M 6 {'n': 16, 'A': 1.012, 'clusters': 5, 'holes': 5, 'chain': 0.0, 'excl': 0.007, 'G': 33, 'pos': 0.015, 'att': 0, 'fill': 5}
+59 L 4 Q [9, 9, 9] M 6 {'n': 16, 'A': 1.05, 'clusters': 2145, 'holes': 4450, 'chain': 0.016, 'excl': 0.004, 'G': 378, 'pos': 0.175, 'att': 2305, 'fill': 21}
+60 L 2 Q [16] M 12 {'n': 17, 'A': 1.026, 'clusters': 162, 'holes': 180, 'chain': 0.266, 'excl': 0.015, 'G': 217, 'pos': 0.277, 'att': 19, 'fill': 12}
+configurations 60 skipped (hypotheses not satisfied) 0 all assertions hold; maxima: {'n': 46, 'A': 1.052436477516885, 'clusters': 3900, 'holes': 4471, 'chain': 0.5486111111111112, 'excl': 0.029893696112086858, 'G': 1952, 'pos': 0.4038187662760417, 'att': 2320, 'fill': 24}

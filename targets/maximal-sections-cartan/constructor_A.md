@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Bodies with the symmetry of Cartan's cubic: no solution of the second-order equation, and uniqueness near the ball
 
-Problem id: N110 (is a convex body with $M_K\equiv c_1$, $P_K\equiv c_2$ a ball?). Constructor A, 22 December 2026, 11:27–TIME PT. Task: `/tmp/coord/N110_cartan.md` (the class of bodies and the first numerics are due to the coordinator).
+Problem id: N110 (is a convex body with $M_K\equiv c_1$, $P_K\equiv c_2$ a ball?). Constructor A, 22 December 2026, 11:27–12:03 PT. Task: `/tmp/coord/N110_cartan.md` (the class of bodies and the first numerics are due to the coordinator).
 
 **Status: PARTIAL for N110 (the question stays open); both questions of the task are answered near the ball.** Bodies in $\mathbb R^{3m+2}$, $m=1,2,4,8$, that are invariant under $SO(3)$, $SU(3)$, $Sp(3)$, $F_4$ on traceless Hermitian $3\times3$ matrices are the only bodies with a symmetry group of cohomogeneity one that are not excluded by the mirror argument or by central symmetry.
 (1) In all four cases the second-order equation $V_\varphi=$ const has no odd invariant solution $\varphi\ne0$ of class $C^{1,1}$ (Theorem 1). (2) The focal sets do give a substitute for the mirror argument: an exact linear relation between $P_K$ and the central sections, for all invariant convex bodies (Theorem 2). With it, every invariant body near the ball (in a $C^k$ norm) with $P_K$ and $M_K$ constant is a ball (Theorem 3). So no compact group of cohomogeneity at most one gives a counterexample near the ball (Corollary 4).

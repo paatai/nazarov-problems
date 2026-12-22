@@ -1,7 +1,8 @@
 # Curated by Paata Ivanisvili
 """Paper audit 1, floating point (evidence only): the numerical remark in "What remains open".
 For a window (d,D): the largest lambda for which the program of Theorem 1 is feasible (with the symmetry (4.1)), and the best constant for one variable.
-usage: evidence_wide_windows.py d D"""
+usage: evidence_wide_windows.py d D            maximize lambda
+       evidence_wide_windows.py d D lambda     for this lambda maximize t such that all scaled matrices are >= t (t > 0: feasible)"""
 import sys, time, numpy as np, scipy.sparse as sps, cvxpy as cp
 from math import comb, factorial
 from itertools import permutations
@@ -41,14 +42,32 @@ for g in reps:
 blocks = {}
 for r in rows:
     for l, j, I, J in r: blocks.setdefault((l, j), set()).update((I, J))
-blocks = {k: sorted(v) for k, v in blocks.items()}; scale = {k: max(abs(v) for r in rows for q, v in r.items() if q[:2] == k) for k in blocks}
+blocks = {k: sorted(v) for k, v in blocks.items()}
+# scaling: the variable is X_{I,J} = s_I s_J A_{I,J} with s_I^2 = max |coefficient of A_{I,I}| (fallback: largest coefficient in the row of I)
+dg, rw = {}, {}
+for r in rows:
+    for (l, j, I, J), v in r.items():
+        for K in (I, J): rw[l, j, K] = max(rw.get((l, j, K), 0), abs(v))
+        if I == J: dg[l, j, I] = max(dg.get((l, j, I), 0), abs(v))
+sc = {k: float(dg.get(k, rw[k]))**.5 for k in rw}
 lam = cp.Variable(); X = {k: cp.Variable((len(v), len(v)), PSD=True) for k, v in blocks.items()}; expr = 0
 for k, v in blocks.items():
     pos = {I: i for i, I in enumerate(v)}; R, C, V = [], [], []
     for i, r in enumerate(rows):
         for q, z in r.items():
-            if q[:2] == k: R.append(i); C.append(pos[q[2]]*len(v)+pos[q[3]]); V.append(z/scale[k])
+            if q[:2] == k: R.append(i); C.append(pos[q[2]]*len(v)+pos[q[3]]); V.append(z/(sc[k+(q[2],)]*sc[k+(q[3],)]))
     expr = expr+sps.csr_matrix((V, (R, C)), shape=(len(rows), len(v)**2))@cp.vec(X[k], order="C")
 rhs = np.array([1.5*sum(g) for g in reps]); print("classes %d, blocks %d, largest %d (%.0f s)" % (len(reps), len(blocks), max(map(len, blocks.values())), time.time()-t0), flush=True)
-P = cp.Problem(cp.Maximize(lam), [expr+3*lam*np.ones(len(rows)) == rhs]); P.solve(solver=cp.CLARABEL, verbose=False)
+if len(sys.argv) > 3:
+    L0, t = float(sys.argv[3]), cp.Variable(); expr = 0
+    for k, v in blocks.items():
+        pos = {I: i for i, I in enumerate(v)}; R, C, V = [], [], []
+        for i, r in enumerate(rows):
+            for q, z in r.items():
+                if q[:2] == k: R.append(i); C.append(pos[q[2]]*len(v)+pos[q[3]]); V.append(z/(sc[k+(q[2],)]*sc[k+(q[3],)]))
+        M = sps.csr_matrix((V, (R, C)), shape=(len(rows), len(v)**2)); expr = expr+M@cp.vec(X[k], order="C")+t*(M@np.eye(len(v)).ravel())      # matrix = X + t*1
+    P = cp.Problem(cp.Maximize(t), [expr == rhs-3*L0, t <= 1]); P.solve(solver=cp.CLARABEL, verbose=False, max_iter=200)
+    print("lambda = %.6f (one variable %.6f, difference %.1e): largest t = %.2e, %s, residual %.1e  (%.0f s)" % (L0, best.fun, best.fun-L0, t.value, P.status, np.abs(P.constraints[0].violation()).max(), time.time()-t0)); sys.exit()
+P = cp.Problem(cp.Maximize(lam), [expr+3*lam*np.ones(len(rows)) == rhs]); P.solve(solver=cp.CLARABEL, verbose=False, max_iter=200)
 print("largest lambda of the program: %.6f (%s, residual %.1e); one variable %.6f; difference %.1e  (%.0f s)" % (lam.value, P.status, np.abs(P.constraints[0].violation()).max(), best.fun, best.fun-lam.value, time.time()-t0) if lam.value is not None else P.status, flush=True)
+if lam.value is not None: print("smallest eigenvalue of the scaled matrices: %.1e" % min(np.linalg.eigvalsh((x.value+x.value.T)/2).min() for x in X.values()))
