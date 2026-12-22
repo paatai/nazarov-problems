@@ -1,0 +1,7 @@
+m=2, D=4; ratio I/((1+K)^2(1+|t|)^2), max over samples
+K=0.0 size of P=   1e+00: generic max ratio    1.063   valley (square of a conic) max ratio    0.413
+K=0.0 size of P=   1e+03: generic max ratio    2.745   valley (square of a conic) max ratio    1.204
+K=0.0 size of P=   1e+06: generic max ratio    1.373   valley (square of a conic) max ratio    0.615
+K=1.0 size of P=   1e+00: generic max ratio    0.188   valley (square of a conic) max ratio    0.391
+K=1.0 size of P=   1e+03: generic max ratio    0.343   valley (square of a conic) max ratio    0.251
+K=1.0 size of P=   1e+06: generic max ratio    0.515   valley (square of a conic) max ratio    0.186

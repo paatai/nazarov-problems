@@ -1,0 +1,4 @@
+d= 0.200000 h1= 1.79e-02 h2=0.1: mean number of pairs / (h1 h2) =    0.0719   (union over positions would allow ~1/d =       5)
+d= 0.050000 h1= 5.59e-04 h2=0.1: mean number of pairs / (h1 h2) =    0.0138   (union over positions would allow ~1/d =      20)
+d= 0.012500 h1= 1.75e-05 h2=0.1: mean number of pairs / (h1 h2) =    0.0032   (union over positions would allow ~1/d =      80)
+d= 0.003125 h1= 5.46e-07 h2=0.1: mean number of pairs / (h1 h2) =    0.0008   (union over positions would allow ~1/d =     320)

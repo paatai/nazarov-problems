@@ -50,8 +50,10 @@ holds at the natural speeds $R^m$, $n^{m/2}$, $L^m$, $T^m$, and the upper tail a
 speed also holds for all white-noise fields $q*W$ with a $C^3$ kernel that decays faster than $|x|^{-m}$ (a sharp condition), for the random real
 sections of $L^d$ over every real projective manifold, for the band-limited ensembles of $-\Delta_g+V$ on every closed Riemannian manifold, and for
 the single eigenvalue clusters of $-\Delta+V$ on $\mathbb S^2$. These results are new as far as we can tell, except for the lower tail of fields with
-compactly supported covariance. \emph{Open:} the upper tail at the natural speed in dimensions $m\ge3$; in the plane, for fields outside the classes
-above, for instance for finite-range fields; and for the random real sections of $L^d$, where we prove it at the speed $\sqrt d$. The paper on items
+compactly supported covariance. \emph{Fields of finite smoothness.} Part (a) holds in every dimension $m\ge2$, at every level and at the exact speed $R^m$, for the stationary fields
+whose spectral density is bounded and comparable to $|\xi|^{-2s}$ at infinity, $s>\frac{3m}2$, among them Mat\'ern fields and fields of finite range.
+\emph{Open:} the upper tail at the natural speed in dimensions $m\ge3$ for analytic fields, for instance the Bargmann--Fock field, and for the
+ensembles of part (b); in the plane, for fields outside the classes above, for instance for finite-range fields with a $C^\infty$ kernel; and for the random real sections of $L^d$, where we prove it at the speed $\sqrt d$. The paper on items
 (1)--(4) is final --- see the section \emph{Our progress} below.
 
 \section{Statement}
@@ -128,7 +130,9 @@ level, for the Bargmann--Fock field, for all planar fields with a spectral densi
 holomorphic in a strip; in part (b) for Kostlan's ensemble on $\mathbb S^2$ (speed $n$), for the trigonometric ensembles on $\mathbb T^2$ (cube and
 ball cut-offs, speed $L^2$) and for the band-limited ensembles with $V=0$ on $\mathbb T^2$ and on the round $\mathbb S^2$ (speed $T^2$).
 In every dimension $m\ge2$ these fields and ensembles satisfy the lower tail at the natural speed ($R^m$, $n^{m/2}$, $L^m$, $T^m$) and the upper tail
-at the speeds $R^2$, $n$, $L^2$, $T^2$; for $m\ge3$ the natural speed of the upper tail remains open.}
+at the speeds $R^2$, $n$, $L^2$, $T^2$; for these fields and ensembles the natural speed of the upper tail remains open when $m\ge3$. For stationary fields of finite smoothness, with a
+bounded spectral density comparable to $|\xi|^{-2s}$ at infinity, $s>\frac{3m}2$, part (a) holds in every dimension $m\ge2$ at the exact natural speed
+$R^m$ (item (29)).}
 \emph{Lower tail, part (a).} In every dimension $m\ge2$ and at every level it holds at the speed $R^m$ for the
 white-noise fields $q*W$ with a $C^3$ kernel, $|q(x)|\le A(1+|x|)^{-\beta}$, $\beta>m$ (a sharp condition); for long-range kernels,
 $|\partial^\alpha q|\le A(1+|x|)^{-\beta}$ ($|\alpha|\le3$) with $\frac m2<\beta\le m$, it holds in every dimension $m\ge1$ and at every level at the
@@ -571,6 +575,35 @@ disjoint sets $a\subset M$, each contained in a disc of radius $1/T$, satisfy
 $\P\{\kappa_a\ge n_a\ \forall a\in\mathcal B\}\le\prod_{a\in\mathcal B}Ce^{-cn_a}$
 for every finite family $\mathcal B$ of such sets and all integers $n_a\ge1$, without any separation of the sets (outer probability).
 For $m\ge3$ the same holds with the right side $C^{|\mathcal B|}\exp(-c(\sum_{\mathcal B}n_a)^{2/m})$.
+\item[(29)] \emph{Fields of finite smoothness, among them fields of finite range: the upper tail at the speed $R^m$ of the volume, in every
+dimension.} Let $m\ge2$, and let $F$ be a centred stationary Gaussian field on $\R^m$ with covariance $\int e^{i\xi\cdot x}p(\xi)\,d\xi$, where
+$p(-\xi)=p(\xi)$ and, for some real $s>\frac{3m}2$ and some $A\ge1$, $C_0\ge c_0>0$,
+\[
+p(\xi)\le C_0(1+|\xi|)^{-2s}\ \text{ for a.e. }\xi\in\R^m,\qquad p(\xi)\ge c_0|\xi|^{-2s}\ \text{ for a.e. }\xi\text{ with }|\xi|\ge A .
+\]
+So $p$ is bounded and comparable to $|\xi|^{-2s}$ at infinity; it may vanish for $|\xi|<A$, and no rate of decay of the covariance is assumed.
+For $m=2$ the condition is $s>3$, which for such $p$ is the condition for $C^2$ paths. Examples are the Mat\'ern fields
+$p=c(1+|\xi|^2)^{-s}$, whose smoothness parameter is $s-\frac m2>m$, and the fields $q*W$ with $|\hat q(\xi)|$ comparable to $|\xi|^{-s}$ for large
+$|\xi|$; for every $s>\frac{3m}2$ some of the latter have finite range, for instance $q=\chi G_s$ with the Bessel kernel $G_s$,
+$\hat G_s=(1+|\xi|^2)^{-s/2}$, and a real $\chi\in C_c^\infty(\R^m)$ with $\chi=1$ near $0$. Let $\ell\in\R$, let $S\ni0$ be a bounded open convex
+set, and define $N(F-\ell;U)$ and $N_S(R;F-\ell)$ as in (11). Then
+$\nu(\ell)=\lim_{t\to\infty}t^{-m}\E N(F-\ell;(-\frac t2,\frac t2)^m)$ exists, equals the supremum over $t$ and satisfies
+$0<\nu(\ell)<\infty$, and for every $\varepsilon>0$ there are $c,C>0$ and $R_0<\infty$ with
+\[
+\tfrac14e^{-CR^m}\le\P\{N_S(R;F-\ell)>(\nu(\ell)+\varepsilon)\operatorname{vol}(RS)\}\le Ce^{-cR^m}\qquad(R\ge R_0).
+\]
+With the lower tail of (16) it gives, for every $m\ge2$, $\ell\in\R$ and $\varepsilon>0$,
+\[
+\P\{|N_S(R;F-\ell)-\nu(\ell)\operatorname{vol}(RS)|>\varepsilon\operatorname{vol}(RS)\}\le Ce^{-cR^m}\qquad(R\ge R_0),
+\]
+the bound asked for in part (a) of the Problem, in every dimension. The local counts have joint exponential tails, without any separation of
+the cells: there are $C,c>0$, depending only on $m,s,A,c_0,C_0$, such that for every $\ell\in\R$, every finite $\mathcal C\subset\Z^m$ and all
+integers $\kappa_a\ge1$ the numbers $N_a=N(F-\ell;a+(0,1)^m)$ satisfy
+\[
+\P\{N_a\ge\kappa_a\ \forall a\in\mathcal C\}\le\prod_{a\in\mathcal C}Ce^{-c\kappa_a}.
+\]
+For planar fields of finite range an exponential tail for the count in one square is also necessary for the speed $R^2$ of the upper tail
+(compare (3)).
 \end{itemize}
 For the Bargmann--Fock field the previous lower-tail bounds were $e^{-c_0R}$ \cite[Theorem~1.4]{RV19} and $e^{-\gamma R}$ for every $\gamma>0$
 \cite[Corollary~1.6]{BMR20} (numbering of the arXiv versions).
@@ -901,6 +934,27 @@ Our blind reconstructions proved (26)--(28) independently. For (26) the peaks ar
 $\log(1/|F-\ell|)$; for (27) the points are chosen with small two-dimensional density, and the joint density is bounded by explicit test functions,
 products of factors $1-(w\cdot e/D)^4$; for (28) the crowded cells are grouped into maximal dyadic cubes, and the correction for the interaction of
 the cubes is a Neumann series.
+(29): put $\gamma=s-\frac m2$, so that $\gamma>m$; peaks are defined as in (26). On a ball of radius $\varrho\le1$ the field is a polynomial of degree
+at most $\lceil s\rceil$ up to an error $K\varrho^\gamma$, with the corresponding errors for the derivatives of order one and two. The Cameron--Martin
+norm dominates the norm of the Sobolev space $H^s$, and therefore the factors $K$ of a family of balls with bounded overlap at each dyadic scale have
+joint Gaussian tails. Call a dyadic cube crowded if it contains at least $N_0\asymp M^m$ peaks, where $M$ is a large constant. By B\'ezout's theorem
+\cite{Mil64} a minimal crowded cube of side $r$ contains a peak with $|F-\ell|\le CK(r/M)^\gamma$. Keep one such peak $x_i$ in each cube of a
+well-spread subfamily of the minimal crowded cubes, and number these peaks by a farthest-point search; let $r_i$ be the side of the cube of $x_i$,
+and $\delta_i\ge r_i$ the distance of $x_i$ to the earlier peaks, rounded to a dyadic number and cut off at a fixed constant. The number of crowded cubes is
+at most $C\sum_i(1+\log_2(\delta_i/r_i))$. By the lower bound for $p$, the field is near the crowded cubes the sum of a Gaussian field and of independent random affine
+functions of size $\delta_i^\gamma$ on the balls of radius $\delta_i/4$ about the points $x_i$, cut off outside the balls of radius $\delta_i/2$, for all $i$ at
+once, although small balls may lie inside large ones: the corresponding bumps are almost orthogonal in $H^s$, and the low frequencies, where $p$ may
+vanish, are removed by a Neumann series. The key lemma says that, conditionally on everything else, the mean number of critical points in the $i$-th ball
+at which $F$ lies in a given interval of length $h\delta_i^\gamma$ is at most $C(1+K)^mh$, however large the smooth part of $F$ is. By the area formula it
+suffices to bound the integral of $|\det D^2F|$ over the set where $|\nabla F|$ is at most of order one, in the units of the ball; for a
+polynomial $P$ of bounded degree $\int|\det D^2P|\,\mathbf 1\{|\nabla P|\le T\}\,dx\le CT^m$ by B\'ezout's theorem, whatever the size of $P$, and the rough part
+is treated by expanding the determinant. Integrating from the smallest ball to the largest one finds that peaks with given data exist with probability
+at most $\prod_iC(r_i/(M\delta_i))^\gamma$, up to factors controlled by the tails of the $K$. Given the earlier data, the small cube that contains $x_i$ has at
+most $C(M\delta_i/r_i)^m$ positions for each of $1+\log_2(\delta_{i'}/r_{i'})$ possible values of $\delta_i$, where $x_{i'}$ is the nearest earlier peak. Since $\gamma>m$, the union bound over all trees of data converges for
+large $M$ and gives the joint exponential tails; this is the only step that uses more than $C^2$ paths. The passage to $N_S$ is that of (26): the
+restriction of $F$ to a coordinate plane of dimension $k$ is a field of the same kind, with $s-\frac{m-k}2$ in place of $s$, so the mean counts on the
+faces of the tiles are finite. The lower bound is a Cameron--Martin shift by a multiple of a periodic function of mean zero that is positive at
+one point of each period and equal to $-1$ outside a small ball about it, cut off at the scale $R$; all its frequencies lie in $\{|\xi|\ge A\}$.
 
 \emph{Credit.} (1) is new as far as we can tell when the covariance is not compactly supported; for compactly supported covariances it follows
 from the block argument of \cite{RV19,BMR20} run at a fixed scale (see the credit for (11)). Its probabilistic scheme is the one-dimensional lower-tail argument of Basu, Dembo, Feldheim and
@@ -1154,17 +1208,34 @@ number of points and uniform over families of balls of very different sizes, the
 constant, and the truncation of the face counts together with the cell counts, which keeps the bulk at the speed of the volume in every dimension. The
 lower bounds are standard shift arguments.
 
-\noindent\emph{Still open:} \emph{in the plane}, the upper tail at speed $R^2$ for fields that are neither eigenfunction fields nor covered by (25), (26)
-or (28), among them all finite-range fields (for these see (3)) and kernels of finite smoothness, and the question for which fields $q*W$ it holds; the upper
+(29) is new as far as we can tell. The question is recorded as open in \cite[\S1.6.3]{NS16} and \cite[Question~7]{Sod16}, and \cite[\S5]{RV19}
+explains why upper concentration requires control of the tail of the count in a box. For fields of finite smoothness only moments were known. In dimension one
+Cuzick \cite{Cuz75,Cuz78} proved by means of local nondeterminism that all moments of the number of zeros in an interval are finite for
+stationary Gaussian processes of finite smoothness, under regularity conditions on the spectrum; his statement on the growth of these moments, which
+would give an exponential tail for processes whose derivative is locally like Brownian motion, was withdrawn in the correction to
+\cite{Cuz78}. In dimension $m\ge2$ the moment of order $k$ of the number of critical points in a compact set is known to be finite when the
+field is $C^{k+1}$ and its jets of order $k$ are nondegenerate \cite[Theorem~1.2]{GS24}, which gives finitely many moments for the fields of (29). For $m=1$ exponential
+concentration of the number of zeros is known when the spectral measure has compact support or an exponential moment, with further conditions
+\cite[Theorem~1.1]{BDFZ20}. That a Gaussian field with spectral density of order $|\xi|^{-2s}$ has fresh randomness at every point and every small scale is
+the local nondeterminism of Berman and Pitt \cite{Ber73,Pit78}, see \cite{Xia06}; affine innovations on balls of all scales at once are a constructive form of it. Low-degree approximation
+combined with B\'ezout's theorem is the mechanism of \cite{GW11,DL22,Anc20}, and the isoperimetric step that of \cite{NS09}. New, as far as we can tell, are the bound for
+the number of critical points with small values that is uniform over the smooth part of the field, and the union bound over trees of cubes of
+all scales. The lower bound is a standard shift argument.
+
+\noindent\emph{Still open:} \emph{in the plane}, the upper tail at speed $R^2$ for fields that are neither eigenfunction fields nor covered by (25), (26),
+(28) or (29), among them all finite-range fields with a $C^\infty$ kernel (for finite-range fields see (3)), fields of finite smoothness whose spectral density is not
+comparable to one power $|\xi|^{-2s}$ at infinity (for instance $q=(1-|x|^2)_+^\alpha$, whose Fourier transform has zeros at arbitrarily
+large $|\xi|$), and fields that are not $C^2$, and the question for which fields $q*W$ it holds; the upper
 tail at any exponential or stretched-exponential
-speed for kernels outside every Gevrey class (for example $C^\infty$ kernels that are not Gevrey, or kernels of finite smoothness), and the optimality of
+speed for kernels outside every Gevrey class that are not covered by (29) (for example $C^\infty$ kernels that are not Gevrey), and the optimality of
 the speeds $R$ (outside the classes of (25) and (26)) and $R^{1/\mathfrak s}$ in (9); the joint tail bound of (7) for all local extrema with tiny values;
 \emph{in dimensions $m\ge3$}, the upper tail at the natural speeds: $R^m$ for the fields of (12), (25) and (26), $n^{m/2}$ for Kostlan's ensemble,
-$T^m$ for the ensembles of (28), where we have the speeds $R^2$ ($R$ in (12)), $n$ and $T^2$. In (25)--(28) it would follow, by the
+$T^m$ for the ensembles of (28), where we have the speeds $R^2$ ($R$ in (12)), $n$ and $T^2$; also in dimensions $m\ge3$, any exponential or stretched-exponential speed for bounded spectral densities comparable to $|\xi|^{-2s}$ at
+infinity with $\frac m2+2<s\le\frac{3m}2$ (for $s>\frac{3m}2$ see (29)). In (25)--(28) the natural speed would follow, by the
 proofs, from joint exponential tails $\prod_iCe^{-ck_i}$ for the numbers of peaks in separated cells of the natural size; for the components of
 diameter at least $\delta$ (in natural units) it would follow from such tails for the restrictions to separated pieces of coordinate planes of
 dimension $k$, $3\le k\le m-1$, in (25) and (26), and of great $k$-spheres, $2\le k\le m-1$, for Kostlan's ensemble; for one cube $Q$, the
-order of $-\log\P\{N(F-\ell;Q)\ge k\}$ for large $k$, which is at least $ck^{2/m}$ in (25) and at least $ck^{2/m}\log k$ in (26); Gevrey kernels for $m\ge3$;
+order of $-\log\P\{N(F-\ell;Q)\ge k\}$ for large $k$, which is at least $ck^{2/m}$ in (25), at least $ck^{2/m}\log k$ in (26) and at least $ck$ in (29); Gevrey kernels for $m\ge3$;
 \emph{in part (b)}, matching lower bounds for the upper tail in (28), also for $m=2$; ensembles on $\mathbb S^m$ in which only degrees of one parity occur;
 the upper tail at speed $d^{m/2}$ for the real algebraic ensembles of (15) when $m\ge2$ (proved in (22) for $N^{\ge\delta}_d$ when $m=2$, and in (27) for
 Kostlan's ensemble when $m=2$);
@@ -1190,7 +1261,7 @@ The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
 Audit record: \texttt{targets/nodal-concentration-bf/AUDIT.md} (items (5)--(7): constructor B, hostile audit B and blind reconstruction B);
-item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}; item (20): \texttt{targets/longrange-lower-tail/AUDIT.md}; item (21): \texttt{targets/potential-clusters/AUDIT.md}; item (22): \texttt{targets/algebraic-upper-tail/AUDIT.md}; item (23): \texttt{targets/spike-lower-tail/AUDIT.md}; item (24): \texttt{targets/bandlimited-upper-tail/AUDIT.md}; item (25): \texttt{targets/natural-upper-tail-tube/AUDIT.md}; item (26): \texttt{targets/natural-upper-tail-bf/AUDIT.md}; item (27): \texttt{targets/natural-upper-tail-kostlan/AUDIT.md}; item (28): \texttt{targets/natural-upper-tail-bandlimited/AUDIT.md}.\\
+item (8): \texttt{targets/kostlan-lower-tail/AUDIT.md}; item (9): \texttt{targets/analytic-upper-tail/AUDIT.md}; item (10): \texttt{targets/kostlan-upper-tail/AUDIT.md}; item (11): \texttt{targets/rm-lower-tail/AUDIT.md}; item (12): \texttt{targets/rm-upper-tail/AUDIT.md}; item (13): \texttt{targets/trig-lower-tail/AUDIT.md}; item (14): \texttt{targets/trig-upper-tail/AUDIT.md}; item (15): \texttt{targets/kodaira-lower-tail/AUDIT.md}; items (16)--(18): \texttt{targets/ns09-lower-tail/AUDIT.md}; item (19): \texttt{targets/bandlimited-lower-tail/AUDIT.md}; item (20): \texttt{targets/longrange-lower-tail/AUDIT.md}; item (21): \texttt{targets/potential-clusters/AUDIT.md}; item (22): \texttt{targets/algebraic-upper-tail/AUDIT.md}; item (23): \texttt{targets/spike-lower-tail/AUDIT.md}; item (24): \texttt{targets/bandlimited-upper-tail/AUDIT.md}; item (25): \texttt{targets/natural-upper-tail-tube/AUDIT.md}; item (26): \texttt{targets/natural-upper-tail-bf/AUDIT.md}; item (27): \texttt{targets/natural-upper-tail-kostlan/AUDIT.md}; item (28): \texttt{targets/natural-upper-tail-bandlimited/AUDIT.md}; item (29): \texttt{targets/upper-tail-finite-smoothness/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed}
 (\texttt{paper/nodal-concentration-bf/main.pdf}, 15~pp.; paper final, passed two independent paper audits).\par}
 
@@ -1333,6 +1404,15 @@ Comm.\ Math.\ Phys.\ \textbf{310} (2012), no.~1, 75--98, DOI 10.1007/s00220-011-
 Acad.\ Sci.\ Paris \textbf{362} (2024), 779--788, DOI 10.5802/crmath.596; arXiv:2212.02343.
 \bibitem{Bor75} C.~Borell, \emph{The Brunn--Minkowski inequality in Gauss space}, Invent.\ Math.\ \textbf{30} (1975), no.~2, 207--216.
 DOI~10.1007/BF01425510.
+\bibitem{Cuz75} J.~Cuzick, \emph{Conditions for finite moments of the number of zero crossings for Gaussian processes}, Ann.\ Probab.\
+\textbf{3} (1975), no.~5, 849--858.
+\bibitem{Cuz78} J.~Cuzick, \emph{Local nondeterminism and the zeros of Gaussian processes}, Ann.\ Probab.\ \textbf{6} (1978), no.~1, 72--84;
+correction, \textbf{15} (1987), no.~3, 1229.
+\bibitem{Ber73} S.~M.~Berman, \emph{Local nondeterminism and local times of Gaussian processes}, Indiana Univ.\ Math.\ J.\ \textbf{23} (1973),
+no.~1, 69--94.
+\bibitem{Pit78} L.~D.~Pitt, \emph{Local times for Gaussian vector fields}, Indiana Univ.\ Math.\ J.\ \textbf{27} (1978), no.~2, 309--330.
+\bibitem{Xia06} Y.~Xiao, \emph{Properties of local-nondeterminism of Gaussian and stable random fields and their applications}, Ann.\ Fac.\ Sci.\
+Toulouse Math.\ (6) \textbf{15} (2006), no.~1, 157--193.
 \end{thebibliography}
 }
 \end{document}

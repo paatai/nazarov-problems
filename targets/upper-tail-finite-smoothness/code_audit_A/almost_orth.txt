@@ -1,0 +1,18 @@
+s=2.2: scales J= 1, functions   6: largest eigenvalue    504.364   smallest  2.72e+00
+s=2.2: scales J= 2, functions  16: largest eigenvalue    542.578   smallest  4.99e-01
+s=2.2: scales J= 4, functions  36: largest eigenvalue    595.370   smallest  4.65e-01
+s=2.2: scales J= 6, functions  56: largest eigenvalue    617.224   smallest  4.47e-01
+s=2.2: scales J= 8, functions  76: largest eigenvalue    627.165   smallest  4.33e-01
+s=2.2: scales J=10, functions  96: largest eigenvalue    632.374   smallest  4.25e-01
+s=2.6: scales J= 1, functions   6: largest eigenvalue   2818.674   smallest  1.45e+01
+s=2.6: scales J= 2, functions  16: largest eigenvalue   3143.211   smallest  2.69e+00
+s=2.6: scales J= 4, functions  36: largest eigenvalue   3428.680   smallest  2.60e+00
+s=2.6: scales J= 6, functions  56: largest eigenvalue   3532.492   smallest  2.55e+00
+s=2.6: scales J= 8, functions  76: largest eigenvalue   3578.299   smallest  2.50e+00
+s=2.6: scales J=10, functions  96: largest eigenvalue   3601.947   smallest  2.47e+00
+s=3.4: scales J= 1, functions   6: largest eigenvalue 179692.772   smallest  8.63e+02
+s=3.4: scales J= 2, functions  16: largest eigenvalue 190283.608   smallest  1.59e+02
+s=3.4: scales J= 4, functions  36: largest eigenvalue 191179.272   smallest  1.55e+02
+s=3.4: scales J= 6, functions  56: largest eigenvalue 191806.048   smallest  1.53e+02
+s=3.4: scales J= 8, functions  76: largest eigenvalue 192120.022   smallest  1.53e+02
+s=3.4: scales J=10, functions  96: largest eigenvalue 192258.640   smallest  1.52e+02
