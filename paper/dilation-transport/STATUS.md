@@ -2,39 +2,42 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/dilation-transport
 
-Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
+**Status: DRAFT of version 4, waits for two short paper audits.** Version 3 is final (03:40 PT, 32 pp., `main.tex` md5 2cc9a5ce357e019d58ff7f80274c8571, commit 4f0751b7); its record is `STATUS_v3.md`. If the audits reject version 4, restore version 3.
 
-Version 3, 22 December 2026, 03:40 PT. Title (unchanged): "A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans", 32 pp. Problem N105 (Bobkov and Nazarov 2007, Section 1, p. 56).
+Version 4, 22 December 2026, 07:30 PT. Title unchanged: "A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans", 37 pp. Problem N105 (Bobkov and Nazarov 2007, Section 1, p. 56; status partial, see `targets/dilation-needle-plan/AUDIT.md`).
 
 | File | md5 |
 |---|---|
-| `main.tex` | 2cc9a5ce357e019d58ff7f80274c8571 |
-| `main.pdf` | 23ce48d6d3b1546885dc685695856a2d |
-| `AUDIT_paper_3.md` (first auditor of version 3: ACCEPT WITH FIXES, 6 minor) | 901fdf1a90ffe3992943b6d4ac021442 |
-| `AUDIT_paper_2_v3.md` (second auditor of version 3: ACCEPT WITH FIXES, 6 minor) | dc60cc68f61815a546e9eacd399ece61 |
-| `SECOND_CHECK_problem_11_3.md` (Proposition 7.3: VALID) | 83868116ddbb7d2b513cc1d02c3855e2 |
+| `main.tex` | 612149d660355a602bbb15f22b837a21 |
+| `main.pdf` | e212f1fa23f55c998f72208d89130578 |
 
-Three pdflatex runs (TeX Live 2023): no warnings, no undefined references, no overfull or underfull boxes. The answers to all findings are in `REVISIONS.md`, last section. The audited draft of version 3 had `main.tex` md5 edcae6a4830b5f27ff35aaf742467f41 (31 pp.).
+Three pdflatex runs (TeX Live 2023): no warnings, no undefined references, no overfull or underfull boxes. Abstract: 1888 characters (limit 1920). The list of all changes is in `REVISIONS.md`, last section.
 
-## New statements of version 3 and their checks
+## What is new, and its checks
 
-| Paper | Checks |
-|---|---|
-| Theorem 1.5 (i), (ii), Corollary 1.6 (n ≥ 2: Knothe map, Brenier map) | hostile audit and blind reconstruction of the target (`targets/dilation-transport-2/AUDIT.md`; Brenier map on the cube: blind reconstruction and one line-by-line check); the printed proof (Section 9): both paper audits, line by line |
-| Proposition 9.6 (hypothesis (b) of Proposition 8.10 cannot be dropped) | hostile audit of the target; both paper audits |
-| Proposition 7.3 (on the line the density on whole segments never suffices) | proof by the first paper auditor; line-by-line checks by the second one and by the writer of this version; the second auditor also has a different proof of a weaker statement |
-| Theorem 1.2 for all Borel sets C (one paragraph at the end of Section 8.2) | proof by the second paper auditor; line-by-line check by the writer of this version |
+Source: `targets/dilation-needle-plan/constructor_A.md` md5 93858585d6806cc064033bfc2f996a45 (checked text 377fdf10edaee5789807c2131ec7dffb and errata), `audit_hostile_A.md` md5 b0bbd44ef2a5d03a5266f18d5b3effd1, `blind_reconstruction_A.md` md5 c136cf442331d080bb7ec9bf4e51cff7.
 
-The results of versions 1 and 2 are kept with unchanged proofs; their checks are listed in `STATUS_v2.md`.
+| Paper | Target | Checks so far |
+|---|---|---|
+| Theorem 1.7 (Monge's map, every dimension), Corollary 1.8 | Theorem 1, Corollary 2 | hostile audit VALID, blind reconstruction VALID |
+| Proposition 11.5 (uniqueness) | Proposition 3 | the same |
+| Proof of Proposition 11.5(a): the function u_1 - u_2 has the same distribution under both marginals | Section 7 of the blind reconstruction (shorter than the truncation in the report) | read by the recorder of the target and by the writer |
+| Lemma 11.2 and Theorem 1.7 for a support of dimension one: the same proof as for n >= 2, with trivial needles | blind reconstruction (the report has a separate argument for n = 1) | the same |
+| Remark 11.6(b): the density on whole segments does not suffice for Monge's map | **not in the target** (three lines, from Corollary 7.2) | the writer only |
 
-## Deviations from the audits
-One in the mandatory fixes: F1 of the second auditor restricts the sentence in Section 1.3 to relatively closed sets C; the paper says "for all Borel sets C" instead, because his optional proof of this extension (his Section 5.2) is included. That proof has one check besides its author's. To return to the literal fix: delete the paragraph "Source sets that are not closed" in Section 8.2 and the sentence after Theorem 1.2 that refers to it, and use the wording of `code_audit2_v3/fixes.diff` in Section 1.3.
+**Not in the paper:** Theorem 4 of the target (a second plan by bisection), because it has one check only. Remark 11.7(b) says in words that some map with this property is not surprising.
 
-Not applied: `code_audit3/optional_2.diff` (weaker hypothesis (a) in Proposition 8.10; low priority, only one check) and two remarks that only one reader has checked (one gap suffices for every κ < 1; Proposition 7.3 for products).
-Kept, although the first auditor suggests that it could be dropped: Theorem 1.4 (one gap, κ = 0).
+## For the two auditors
+To read: abstract; Sections 1.1 (the sentences on Klartag and Tsuji), 1.3 (last sentences), 1.5 ("What this does not say"), 1.6, 1.8 (one clause), 1.9; Remark 8.12; Remark 10.4; Section 11; Problem 12.1; the new entries of the bibliography. A comparison with version 3 shows that nothing else has changed: `git diff 4f0751b7 -- paper/dilation-transport/main.tex`.
+
+What to attack first:
+1. Lemma 11.2: the use of the memoir for Lebesgue measure on an open convex set (incomplete, possibly of infinite mass) and for an arbitrary 1-Lipschitz function; part (b) (end points are a null set).
+2. Lemma 11.4(a): the points that lie on no ray.
+3. Lemma 11.4(b): Hölder's inequality for negative exponents.
+4. Lemma 11.1: Theorem 1.2 for Borel source sets, almost everywhere.
+5. The wording on the question of the source (abstract, Section 1.6, Remark 11.7): positive answer in the literal sense, and in the same sentence that for n >= 2 the proof is a localization argument.
 
 ## Notes
-- What is open for n ≥ 2 is said in Section 1.5 and in Problems 11.1 and 11.2, in agreement with sheet N105 (partial).
-- Not in the paper: explicit constants beyond c = 1/6912 in Section 9; other convex bodies.
-- Only Proposition 8.9 depends on a computation (`code/h2_vt_recheck.py`). `code/h7_plane_check.py` illustrates Section 9; the paper does not refer to it.
-- `AUDIT_paper_1*.md`, `AUDIT_paper_2.md`, `AUDIT_paper_2_v2.md`, `code_audit1*/`, `code_audit2_v2/` belong to versions 1 and 2.
+- The sheet N105 still says that the paper (version 3) does not contain Theorem 1.7. To be changed when version 4 is final: version 4, 37 pp., contains all results of the sheet.
+- `paper/dilation-lifting` cites Propositions 8.1 and 8.2 of version 1 of this paper; since version 3 they are Propositions 10.1 and 10.2. The new Section 11 is placed after Section 10, so these numbers stay.
+- No git command that writes was run.

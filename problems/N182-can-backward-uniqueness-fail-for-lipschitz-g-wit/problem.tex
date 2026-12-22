@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection -- N182
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
@@ -31,7 +32,8 @@
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); answer: yes, backward uniqueness can fail: for
 every $\gamma>0$ and $\varepsilon>0$ there are an injective, not boundedly invertible $A$ on $\ell^2$, a map $\mathcal G$ with
 $\mathcal G(0)=0$ and Lipschitz constant at most $\gamma$, and a solution $x$ with $\sup_t\|x(t)\|\le\varepsilon$ that coincides with
-the zero solution on some $[t',\infty)$ but not before; paper final (passed two independent paper audits) --- see the section
+the zero solution on some $[t',\infty)$ but not before. The same happens even for $C^\infty$ maps $\mathcal G$ (problem N181); it cannot happen if $A\le0$ and the
+Lipschitz constant is less than $1$, or for analytic $\mathcal G$ with uniform Cauchy estimates. Paper final (passed two independent paper audits) --- see the section
 \emph{Our progress} below.
 
 \section{Statement}
@@ -75,7 +77,9 @@ multiplier $\xi_1/\langle\xi\rangle$ (the Boltzmann-type setting); conversely, b
 and if $A\ge0$ is injective and $\mathcal G$ is linear with small norm, or a $C^2$ gradient map with small Lipschitz constant (among
 $C^1$ solutions).
 
-Audit record: \texttt{targets/backward-uniqueness/AUDIT.md}.\\
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/backward-uniqueness/AUDIT.md}.\\
 Paper: Curated by Paata Ivanisvili, \emph{Backward uniqueness and non-uniqueness for a
 degenerate evolution equation} (\texttt{paper/backward-uniqueness/main.pdf}, version~2, 21~pp.; paper final, passed two independent paper audits).
 

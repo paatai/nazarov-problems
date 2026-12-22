@@ -1,0 +1,8 @@
+Curated by Paata Ivanisvili
+
+p=1: 400 bodies, Q up to 26225
+   extremal normal on  the axis: 198 bodies, smallest relative slack 1.255e-08 (absolute 2.509e-08, Q=1.00); smallest h_K^p+h_L^p-2: 0.00e+00
+   extremal normal off the axis: 202 bodies, smallest relative slack 3.650e-05 (absolute 7.301e-05, Q=1.01); smallest h_K^p+h_L^p-2: 1.08e-08
+p=2: 400 bodies, Q up to 101308
+   extremal normal on  the axis: 218 bodies, smallest relative slack 4.847e-10 (absolute 9.694e-10, Q=1.00); smallest h_K^p+h_L^p-2: -4.59e-41
+   extremal normal off the axis: 182 bodies, smallest relative slack 7.422e-06 (absolute 1.485e-05, Q=1.03); smallest h_K^p+h_L^p-2: 6.50e-08

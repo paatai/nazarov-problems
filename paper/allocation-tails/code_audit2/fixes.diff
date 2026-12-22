@@ -1,0 +1,114 @@
+--- a/main.tex
++++ b/main.tex
+@@ -30,7 +30,6 @@
+ \newcommand{\cC}{\mathcal{C}}
+ \newcommand{\cE}{\mathcal{E}}
+ \newcommand{\cF}{\mathcal{F}}
+-\newcommand{\cH}{\mathcal{H}}
+ \newcommand{\cJ}{\mathcal{J}}
+ \newcommand{\cK}{\mathcal{K}}
+ \newcommand{\cN}{\mathcal{N}}
+@@ -59,7 +58,6 @@
+ \DeclareMathOperator{\re}{Re}
+ \DeclareMathOperator{\im}{Im}
+ \DeclareMathOperator{\core}{core}
+-\DeclareMathOperator{\cov}{Cov}
+ 
+ \begin{document}
+ 
+@@ -104,7 +102,7 @@
+ 
+ \noindent Another characteristic of the random partition is the number $M$ of basins that meet at the same local maximum. Taking into account the result from [5], we expect that its average equals $8$. It is also interesting to look at the decay of the tails of $M$. Probably, some lower bound can be extracted from the analysis of perturbations of the polynomial $z^n-1$ similar to the one we did in Section~9.
+ \end{quote}
+-Here [5] is a paper of Douglas, Shiffman and Zelditch, which contains the mean number of critical points per zero.
++Here [5] is the paper \cite{DSZ04} of Douglas, Shiffman and Zelditch. It contains the mean number of critical points per zero for a closely related model of Gaussian polynomials.
+ 
+ \subsection{Results}\label{ss:results}
+ For a local maximum $p$ of $U$ let $A(p)$ be the set of all points whose gradient curve starts at $p$, and let $M(p)$ be the number of basins whose closure contains $p$. The local maxima form a stationary point process of intensity $\frac1{3\pi}$ (see Section~\ref{ss:max}). Let $\PP^0$ be its Palm probability, that is, for integers $m$ and real $a$
+@@ -129,7 +127,7 @@
+ \]
+ \end{theorem}
+ 
+-This is a partial answer to Question~12.4: the exponent lies between $1$ and $\frac75$, but we do not know it.
++This is a partial answer to Question~12.4: the order of $-\log\PP\{N_z>N\}$ lies between $N$ and $N^{7/5}$, but we do not know it.
+ 
+ \iffar
+ The next theorem interpolates between the three lines of \eqref{e:nsv}.
+@@ -152,7 +150,7 @@
+ \]
+ \end{theorem}
+ 
+-Both $N_z\ge N$ and $X_z\ge N$ require that $B_z$ reaches about $N$ separate places. Theorem~\ref{t:X} shows that the construction behind the lower bound of Theorem~\ref{t:N} is optimal for sample points. It proves nothing about $N_z$: given $f$, the events $\{u_m\in B_z\}$ are independent, and for the saddles that are joined to $a_z$ we have no such independence.
++If $X_z\ge N$, then $B_z$ meets at least $N$ of the squares $m+[0,1)^2$. In the construction behind the lower bound of Theorem~\ref{t:N} the basin also reaches $N$ separate places, and Theorem~\ref{t:X} shows that this construction is optimal for sample points. It proves nothing about $N_z$: given $f$, the events $\{u_m\in B_z\}$ are independent, and for the saddles that are joined to $a_z$ we have no such independence.
+ \fi
+ 
+ \subsection{What was known}\label{ss:known}
+@@ -164,7 +162,7 @@
+ \[
+ \PP\{N_z\ge N\}\ge\exp\big(-\tfrac12N^2\log N-4N^2\big)\ \ (N\ge100),\qquad\PP\{N_z\ge N\}\le C\exp\big(-c\sqrt N(\log N)^{3/2}\big)\ \ (N\ge2).
+ \]
+-Theorem~\ref{t:N} improves both of them for large $N$. The first bound is explicit, and the constants in Theorem~\ref{t:N} are not, so it keeps its interest for moderate $N$. There the zero $a_z$ and the $N$ other zeros are crowded in a disc of radius $\frac12$; here they are spread over a region of area of order $N$. For the tail of $M$ we know of no bounds in the literature. The last section of \cite{GB} mentions, without proofs, the upper bounds in Theorems~\ref{t:M} and~\ref{t:N} for $M$ and $N_z$, which are proved here, and the lower bound $\PP^0\{M\ge m\}\ge e^{-Cm\log m}$, which is improved here.
++Theorem~\ref{t:N} improves both of them for large $N$. The first bound is explicit, and the constants in Theorem~\ref{t:N} are not, so it keeps its interest for moderate $N$. There the zero $a_z$ and the $N$ other zeros are crowded in a disc of radius about $\frac12$; here they are spread over a region of area of order $N$. For the tail of $M$ we know of no bounds in the literature. The last section of \cite{GB} mentions, without proofs, the upper bounds in Theorems~\ref{t:M} and~\ref{t:N} for $M$ and $N_z$, which are proved here, and the lower bound $\PP^0\{M\ge m\}\ge e^{-Cm\log m}$, which is improved here.
+ 
+ \emph{Lengths.} The order of decay of the probability that the gradient curve from $z$ to $a_z$ is longer than $R$ is $\exp(-\Theta(R^{3/2}(\log R)^{1/4}))$ \cite{GC}. The present paper and \cite{GC} are independent of each other.
+ 
+@@ -280,7 +278,7 @@
+ (The set $\Omega_*$ in \cite{GB} is defined by the property that there are no gradient curves from saddles to saddles and by further properties which are not needed here.) By (E1), (E2) and the invariance under translations, for each fixed $z$ almost surely $z$ is neither a zero nor a critical point, and $z$ belongs to a basin.
+ 
+ \subsection{Local maxima}\label{ss:max}
+-The point process of the local maxima of $U$ is stationary with intensity $\frac1{3\pi}$ (\cite[Theorem~1]{Abr22}, \cite[Theorem~A]{GB}). We need its second moment. (All moments are finite by a general theorem of Gass and Stecconi \cite{GS24}; for the second one there is a short proof.)
++The point process of the local maxima of $U$ is stationary with intensity $\frac1{3\pi}$ (\cite[Theorem~1]{Abr22}, \cite[Theorem~A]{GB}). We also need that the number of local maxima in a square has a finite second moment. This is a case of a theorem of Gass and Stecconi \cite[Theorem~1.1]{GS24}, applied to the Gaussian field $f'-\bar zf$. We give a short direct proof.
+ 
+ \begin{lemma}\label{l:second}
+ Let $X$ be the number of local maxima of $U$ in $[0,1)^2$. Then $\EE X^2<\infty$.
+@@ -765,19 +763,19 @@
+ \end{equation}
+ \begin{enumerate}
+ \item[(a)] $\wt V$ has a nondegenerate saddle $\tilde s$ with $|\tilde s-x_s|\le\frac1{10}$. Its outer separatrix ends at a simple zero $\tilde b$ of $P_\la+\hat\eta$, $|\tilde b-x_b|\le\frac1{10}$, and stays in $\fB$. Its inner separatrix leaves $\fB$ through the side $\re\om=-X_1$ at a height $\tilde y$ with $|\tilde y|\le5\la_0$. If $\la=\la_0$, then $\tilde y\le-\frac12\la_0$; if $\la=-\la_0$, then $\tilde y\ge\frac12\la_0$.
+-\item[(b)] An ascending curve that enters $\fB$ at the point $-X_1+iy$, $|y|\le\frac14\la_0$, $y\ne\tilde y$, leaves $\fB$ through the side $\im\om=Y_1$ if $y>\tilde y$, and through the side $\im\om=-Y_1$ if $y<\tilde y$, at a point with $x_s-\frac1{10}\le\re\om\le X_2-1$. It does not return to the line $\re\om=-X_1$. Its time in $\fB$ is at most $C_4+\frac16\log\frac1{|y-\tilde y|}$. At its points $|\nabla\wt V|\le C_4$, and $|P_\la+\hat\eta|\ge1/C_4$ in the discs of radius $1/C_4$ about these points. If $y\downarrow\tilde y$ (or $y\uparrow\tilde y$), then the exit point converges to the point where the ascending separatrix of $\tilde s$ that starts into the upper (or lower) half-plane leaves $\fB$.
++\item[(b)] An ascending curve that enters $\fB$ at the point $-X_1+iy$, $|y|\le6\la_0$, $y\ne\tilde y$, leaves $\fB$ through the side $\im\om=Y_1$ if $y>\tilde y$, and through the side $\im\om=-Y_1$ if $y<\tilde y$, at a point with $x_s-\frac1{10}\le\re\om\le X_2-1$. It does not return to the line $\re\om=-X_1$. Its time in $\fB$ is at most $C_4+\frac16\log\frac1{|y-\tilde y|}$. At its points $|\nabla\wt V|\le C_4$, and $|P_\la+\hat\eta|\ge1/C_4$ in the discs of radius $1/C_4$ about these points. If $y\downarrow\tilde y$ (or $y\uparrow\tilde y$), then the exit point converges to the point where the ascending separatrix of $\tilde s$ that starts into the upper (or lower) half-plane leaves $\fB$.
+ \item[(c)] $\tilde s,\tilde b,\tilde y$ and the exit points in \textup{(b)} depend continuously on $(y,\la,\hat\eta,g^{-2})$, the exit points also at $y=\tilde y$, if they are defined there by one of the two limits in \textup{(b)}. For fixed $\la$ and $g$ the number $\tilde y$ changes by at most $C_4\delta$ if $\hat\eta$ changes by at most $\delta$ in the $1$-neighbourhood of $\fB$.
+ \end{enumerate}
+ \end{lemma}
+ 
+ \begin{proof}
+-\emph{Step 1: near the real axis.} Let first $\la=0$, $\hat\eta=0$, $g=\infty$. Let $\sigma^+$ be the ascending separatrix of $x_s$ that starts into the upper half-plane. By symmetry and \eqref{e:Q} $\partial_xV_0(x_s+iy)=by^2+O(y^4)$ with $b>0$. If we insert $x=x_s+\alpha y^2+\dots$ into the equation of $\sigma^+$, we find $\alpha=b/(3\nu)>0$. So $\sigma^+$ enters $\{x>x_s,y>0\}$. By Lemma~\ref{l:model}(ii) it does not leave this set, and $y$ increases to $\infty$ along it. Let $\sigma^-$ be its mirror image. The interval $[-2,x_s]$ and the parts of $\sigma^\pm$ with $|y|\le\frac1{10}$ form a compact set $\cK$, which contains no zero of $P_0$ and no critical point except $x_s$. Hyperbolic critical points and their local invariant curves persist under small perturbations \cite[Chapter~2]{PdM82}, and solutions depend continuously on the data. So there are absolute constants $\la_2,c>0$ such that for $|\la|,|y|,g^{-2}\le\la_2$ and $|\hat\eta|\le\la_2$ near $\cK$ the following holds. There is a saddle $\tilde s$ near $x_s$. The union $W$ of $\tilde s$ and its descending separatrices is, for $-2\le x\le x_s+c$, a curve close to the real axis. An ascending curve that starts at $-2+iy$ stays close to the real axis until it enters a small fixed neighbourhood of $x_s$. There it converges to $\tilde s$ if it is on $W$. Otherwise it leaves this neighbourhood close to $\sigma^+$ if it is above $W$ and close to $\sigma^-$ if it is below $W$, and then it reaches the height $\pm\frac1{10}$ at a point with $x\ge x_s+c$. In the neighbourhood the vertical distance $d$ of the curve from $W$ satisfies $\dot d\ge6d$, because the expanding eigenvalue is close to $\nu\ge7$. So the time spent there is at most $C+\frac16\log(1/d_0)$, where $d_0$ is the distance at the entrance. The outer separatrix ends at a zero $\tilde b$ near $x_b$, because $\partial_xV_0<0$ on $(x_s,x_b)$ and because near a simple zero all descending curves end at the zero.
++\emph{Step 1: near the real axis.} Let first $\la=0$, $\hat\eta=0$, $g=\infty$. Let $\sigma^+$ be the ascending separatrix of $x_s$ that starts into the upper half-plane. By symmetry and \eqref{e:Q} $\partial_xV_0(x_s+iy)=by^2+O(y^4)$ with $b>0$. If we insert $x=x_s+\alpha y^2+\dots$ into the equation of $\sigma^+$, we find $\alpha=b/(3\nu)>0$. So $\sigma^+$ enters $\{x>x_s,y>0\}$. By Lemma~\ref{l:model}(ii) it does not leave this set, and $y$ increases to $\infty$ along it. Let $\sigma^-$ be its mirror image. The interval $[-2,x_s]$ and the parts of $\sigma^\pm$ with $|y|\le\frac1{10}$ form a compact set $\cK$, which contains no zero of $P_0$ and no critical point except $x_s$. Hyperbolic critical points and their local invariant curves persist under small perturbations \cite[Chapter~2]{PdM82}, and solutions depend continuously on the data. So there are absolute constants $\la_2,c>0$ such that for $|\la|,|y|,g^{-2}\le\la_2$ and $|\hat\eta|\le\la_2$ in a fixed neighbourhood of $\cK\cup[x_s,x_b]$ the following holds. There is a saddle $\tilde s$ near $x_s$. The union $W$ of $\tilde s$ and its descending separatrices is, for $-2\le x\le x_s+c$, a curve close to the real axis. An ascending curve that starts at $-2+iy$ stays close to the real axis until it enters a small fixed neighbourhood of $x_s$. There it converges to $\tilde s$ if it is on $W$. Otherwise it leaves this neighbourhood close to $\sigma^+$ if it is above $W$ and close to $\sigma^-$ if it is below $W$, and then it reaches the height $\pm\frac1{10}$ at a point with $x\ge x_s+c$. In the neighbourhood the vertical distance $d$ of the curve from $W$ satisfies $\dot d\ge6d$, because the expanding eigenvalue is close to $\nu\ge7$. So the time spent there is at most $C+\frac16\log(1/d_0)$, where $d_0$ is the distance at the entrance. The outer separatrix ends at a zero $\tilde b$ near $x_b$, because $\partial_xV_0<0$ on $(x_s,x_b)$ and because near a simple zero all descending curves end at the zero.
+ 
+ \emph{Step 2: high up.} By Lemma~\ref{l:model}(iv) and its mirror image, for $|\la|\le\la_1$, $\hat\eta=0$, $g=\infty$, a curve that has reached $\{|y|=\frac1{10},x\ge x_s+c\}$ in Step~1 goes on to $|y|=Y_1+1$ in $\{x\ge x_s\}$ in a time $\le C(Y_1+1)$, and $|x|\le C(Y_1+1)=:X_2-3$ on this way. If $g^{-2}$ and $\hat\eta$ are small enough, depending on $Y_1$, then this remains true up to $|y|=Y_1$ with $x_s-\frac1{10}\le x\le X_2-1$.
+ 
+ \emph{Step 3: far to the left.} For $x\le-2$, $|y|\le1$, $|\la|\le\frac1{100}$ we write $P_\la=e^\om(1+\varpi)$, $\varpi=2e^{3\om}\cos(r\om+i\la)$. Then $|\varpi|\le4e^{3x}\le0.01$, and $P_\la'/P_\la=1+\varpi'/(1+\varpi)$ is real for $y=\la=0$; its derivatives with respect to $\om$ and $\la$ are at most $45e^{3x}$. So $0.9\le\partial_xV_\la\le1.1$ and $|\partial_yV_\la|\le45e^{3x}(|y|+|\la|)$. As $\int_{-\infty}^{-2}50e^{3x}\dd x<0.042$, the height of a gradient curve of $V_\la$ changes in $x\le-2$ at most by $0.05(|y|+|\la|)$, where $y$ is its height at $x=-2$. For $\wt V$ and $-X_1\le x\le-2$ there is an additional change, which tends to $0$ if $\eta_0\to0$ and $X_1$ is fixed; and $\frac12\le\partial_x\wt V\le2$ there.
+ 
+-\emph{Conclusion.} By Lemma~\ref{l:model}(iii) there is an absolute constant $\la_0\le\min(\la_1,\frac1{10}\la_2,\frac1{100})$ such that $0.9|\la|\le-y(\la)\sgn\la\le4.6|\la|$ for $|\la|\le\la_0$. On the inner separatrix of the model $\arg P_\la=y(\la)$, and $\arg P_\la=\im\om+O(e^{-3X_1})$ for $\re\om=-X_1$. So the statements on $\tilde y$ hold if $X_1\ge C_1$ and $\eta_0$ is small. An ascending curve that enters $\fB$ at $-X_1+iy$ with $|y|\le\frac14\la_0$ is at $x=-2$ at a height $\le\la_0$, so Steps~1 and~2 apply to it. The distance $d_0$ in Step~1 is at least $|y-\tilde y|/C(X_1)$, because the flow from the line $x=-X_1$ to the neighbourhood of $x_s$ is a diffeomorphism with bounded derivatives. This gives (b); the bounds for $\nabla\wt V$ and $P_\la+\hat\eta$ hold because all these curves stay in a compact set without zeros of $P_\la+\hat\eta$. Finally, (c) is the continuous, in fact smooth, dependence of the objects in Steps~1--3 on the data. Near $\tilde s$ it follows from the smooth dependence of the local invariant curves, and from the fact that curves which pass $\tilde s$ closely leave the neighbourhood close to an ascending separatrix.
++\emph{Conclusion.} By Lemma~\ref{l:model}(iii) there is an absolute constant $\la_0\le\min(\la_1,\frac1{10}\la_2,\frac1{100})$ such that $0.9|\la|\le-y(\la)\sgn\la\le4.6|\la|$ for $|\la|\le\la_0$. On the inner separatrix of the model $\arg P_\la=y(\la)$, and $\arg P_\la=\im\om+O(e^{-3X_1})$ for $\re\om=-X_1$. So the statements on $\tilde y$ hold if $X_1\ge C_1$ and $\eta_0$ is small. An ascending curve that enters $\fB$ at $-X_1+iy$ with $|y|\le6\la_0$ is at $x=-2$ at a height $\le7\la_0\le\la_2$, so Steps~1 and~2 apply to it. As $|\tilde y|\le5\la_0$, there are such curves on both sides of the inner separatrix, for all $\la$. The distance $d_0$ in Step~1 is at least $|y-\tilde y|/C(X_1)$, because the flow from the line $x=-X_1$ to the neighbourhood of $x_s$ is a diffeomorphism with bounded derivatives. This gives (b); the bounds for $\nabla\wt V$ and $P_\la+\hat\eta$ hold because all these curves stay in a compact set without zeros of $P_\la+\hat\eta$. Finally, (c) is the continuous, in fact smooth, dependence of the objects in Steps~1--3 on the data. Near $\tilde s$ it follows from the smooth dependence of the local invariant curves, and from the fact that curves which pass $\tilde s$ closely leave the neighbourhood close to an ascending separatrix.
+ \end{proof}
+ 
+ \subsection{The tree}\label{ss:tree}
+@@ -985,7 +983,7 @@
+ \end{proof}
+ 
+ \begin{lemma}\label{l:boxes}
+-Let $e$ be the child with the sign $+$ of $p$, and $v=v(p)$. An ascending curve that enters $\fB_p$ through $\re\om=-X_1$ at a height $y$ with $\tilde y_v<y\le\frac14\la_0$ and $y\ge-\frac14\la_0$ leaves it through $\im\om=Y_1$, at a point that satisfies the assumption in Lemma~\ref{l:corr}\textup{(a)} for $e$. The same holds for $|y|\le\frac14\la_0$, $y<\tilde y_v$ and the child with the sign $-$.
++Let $e$ be the child with the sign $+$ of $p$, and $v=v(p)$. An ascending curve that enters $\fB_p$ through $\re\om=-X_1$ at a height $y$ with $\tilde y_v<y\le6\la_0$ leaves it through $\im\om=Y_1$, at a point that satisfies the assumption in Lemma~\ref{l:corr}\textup{(a)} for $e$. The same holds for $-6\la_0\le y<\tilde y_v$ and the child with the sign $-$.
+ \end{lemma}
+ 
+ \begin{proof}
+@@ -1144,7 +1142,7 @@
+ There are absolute constants $C_0,C,c>0$ such that for $R\ge2$, $D\ge C_0\log R$ and $\sqrt D\le L\le2R$ the outer probability that $D(0,R)$ contains a compact connected set of diameter $\ge L$ on which $U\le-D$ is at most $C\exp(-cLD^{3/2})$.
+ \end{lemma}
+ 
+-For $D\ge(\log R)^2$ and $L$ of order $R$ this is, up to a covering argument, \cite[Theorem~4.3]{NSV07}. We need the lemma for $D$ of order $\log R$, too, and we give a short proof. First we state an estimate for large values. For $w\in\C$ and $\la\ge0$
++For $(\log R)^2\le D\le R^2$ and $L$ of order $R$ this is contained in \cite[Theorem~4.3]{NSV07}, which is stated for curves. We need the lemma for $D$ of order $\log R$, too, and we give a short proof. First we state an estimate for large values. For $w\in\C$ and $\la\ge0$
+ \begin{equation}\label{e:large}
+ \PP\big\{\sup_{D(w,1)}U>\la\big\}\le C\exp(-ce^{2\la}).
+ \end{equation}
+@@ -1297,6 +1295,9 @@
+ S. Chatterjee, R. Peled, Y. Peres and D. Romik, \emph{Gravitational allocation to Poisson points}, Ann. of Math. (2) \textbf{172} (2010), no.~1, 617--671, arXiv:math/0611886.
+ \fi
+ 
++\bibitem[DSZ04]{DSZ04}
++M.~R. Douglas, B. Shiffman and S. Zelditch, \emph{Critical points and supersymmetric vacua. I}, Comm. Math. Phys. \textbf{252} (2004), 325--358, arXiv:math/0402326.
++
+ \bibitem[GS24]{GS24}
+ L. Gass and M. Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab. Theory Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, arXiv:2305.17586.
+ 

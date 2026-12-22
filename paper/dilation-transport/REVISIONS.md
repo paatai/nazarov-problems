@@ -282,3 +282,33 @@ Input: `main.tex` md5 edcae6a4830b5f27ff35aaf742467f41 (31 pp.), `AUDIT_paper_3.
 1. `code_audit3/optional_2.diff` (Proposition 8.10: hypothesis (a) reduced to injectivity). A gives it low priority. It would change a proposition that has been checked four times in its present form, and Proposition 9.6 and Problem 11.2, which refer to (a).
 2. A, Section 5(c) (one gap suffices for every κ < 1) and B's remark on products after his proposition: not needed, and checked by one reader only.
 3. A, Section 5(d) (drop Theorem 1.4): not done, see above.
+
+## Version 4 (22 December 2026, PT): Monge's map in every dimension
+
+Input: version 3 (`main.tex` md5 2cc9a5ce357e019d58ff7f80274c8571, 32 pp.); `targets/dilation-needle-plan/` (`constructor_A.md` with errata, `audit_hostile_A.md`, `blind_reconstruction_A.md`, `AUDIT.md`). Version 4: 37 pp. Not yet read by a paper auditor.
+
+**New results**
+- Theorem 1.7 and Corollary 1.8 (new Section 1.6), with complete proofs in the new Section 11: for every κ-concave probability measure on ℝⁿ, κ ≤ 1, and every Borel set C the density of A on the initial pieces of the segments of Monge's map (cost |x−y|, monotone on transport rays) implies the sharp inequality. No smoothness, no moments, supports of every dimension.
+- Proposition 11.5: uniqueness of the potential and of the map, without a moment condition.
+- Remark 11.6: an example with equality; for Monge's map, too, the density on whole segments does not suffice (from Corollary 7.2). Remark 11.7: relation to localization, and credits.
+
+**Changed**
+- Abstract: the question is asked for three maps; the numbers of Theorem 1.5 and the clause on Proposition 9.6 are left out (length). A version line and a note on version 4 (end of Section 1.9).
+- Section 1.1: Klartag states the sharp inequality on manifolds himself (memoir, Section 5.3, (2)); checked in the published version on the author's page, the passage is not in the arXiv version.
+- Section 1.3: last sentence, and one sentence on the third map. Section 1.5: "Whether (1.4) has a proof by transference plans for n ≥ 2 remains open … it is a localization argument" is replaced by a reference to Theorem 1.7; what stays open is said in Section 1.6.
+- Section 1.8: one clause. Section 1.9: a paragraph on Monge's map (credits of Section 5 of the hostile audit); Theorem 1.7(b) in the list of new results.
+- Remark 8.12: before, the needle argument for smooth densities with a finite first moment and the discussion of Tsuji's work; now four sentences that refer to Section 11. The discussion is in Remark 11.7.
+- Remark 10.4: refers to Section 11.
+- Problem 12.1 (before: 11.1): asks for a proof without needles; part (a) unchanged; part (b): Theorem 1.7(b) without needles, and other maps.
+- References: Amb, CFM, EG, FM, TW, Vil added (data from the sheet N105, where they were compared with Crossref; Vil, Theorem 1.14: checked in the text of the book). Kla: the note on the numbering names the published version for Section 5.3.
+
+**Numbers**
+
+| version 3 | version 4 |
+|---|---|
+| Theorem 1.7 (model transport) | Theorem 1.9 |
+| Sections 1.6, 1.7, 1.8 | Sections 1.7, 1.8, 1.9 |
+| Section 11, Problems 11.1, 11.2 | Section 12, Problems 12.1, 12.2 |
+| everything else, also (1.1)–(1.8) and Sections 2–10 | unchanged |
+
+All proofs of version 3 are unchanged.

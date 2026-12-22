@@ -661,6 +661,14 @@ By Theorem~\ref{t:lower}, $\max_{\Hn}N\ge(\frac14+\frac{c_0}2)n^2>\frac{n^2}4+\f
 By \eqref{e:g}, $|g-Y_m|\le\delta+\eps\le C/n$ on $\Sph$, and $N(g)>m^2+m$ for large $n$ if $\eta$, $\theta_a$ and $\theta_b$ are chosen such that the right side of \eqref{e:final} is larger than $\frac14$. So for these $n=2m$ a neighbourhood $U$ of $Y_m$ as in Theorem~\ref{t:local} does not contain all $f\in\Hn$ with $\max|f-Y_m|\le C/n$.
 \end{remark}
 
+\begin{remark}\label{r:28}
+The number $28$ can be replaced by $4s$ with any odd $s\ge3$. Let $n=4sk$ and $m=2sk$, and define $g$ by \eqref{e:g} again. Then \eqref{e:trig} holds because $s$ is odd, and the same proof gives the lower bound
+\[
+\frac14+\frac1{2\pi s}\int_{\arcsin\frac1{4s}}^{\theta_*}\Bigl(1-\frac1{16s^2\sin^2t}\Bigr)^{1/2}dt
+\]
+for the degrees divisible by $4s$. Numerically, $s=7$ is the best choice.
+\end{remark}
+
 \subsection{The constant}\label{ss:constant}
 We first show, without a computer, that $\theta_*>\arcsin\frac1{28}$. Since $\sin t\le t$ and $(x^2-1)^{1/2}\ge x-1$ for $x\ge1$, we have for $0<\theta<\frac12<\frac\pi6$
 \[

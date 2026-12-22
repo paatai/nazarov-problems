@@ -21,6 +21,7 @@
 \newcommand{\dd}{\,d}
 \newcommand{\Ac}{\widetilde{A}}
 \newcommand{\mes}{\operatorname{mes}}
+\newcommand{\supp}{\operatorname{supp}}
 \newcommand{\dist}{\operatorname{dist}}
 \newcommand{\cA}{\mathcal{A}}
 \raggedbottom
@@ -30,12 +31,13 @@
 
 \title[A transport proof of the sharp dilation inequality]{A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 4, 22 December 2026}
 
 \subjclass[2020]{Primary 60E15, 52A40; Secondary 26D15, 49Q22}
-\keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, Brenier map, localization}
+\keywords{Dilation inequality, $\kappa$-concave measures, log-concave measures, transport maps, transference plans, Knothe map, Brenier map, Monge's problem, transport rays, localization}
 
 \begin{abstract}
-For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp inequalities can be reached by suitable transference plans, even in dimension one. In such an argument a map $T$ pushes the normalized restriction of $\mu$ to a set $C\subset A_\delta$ forward to $\mu$, and one uses the density of $A$ on the segments between $x\in C$ and $T(x)$. Suppose that $A\supset C$ has density at least $1-\delta$ on all initial pieces $[x,y]$ of these segments. We show that in dimension one, for the increasing map $T$ and every $\kappa\le1$, this implies the sharp inequality with $\mu(C)$ in place of $\mu(A_\delta)$; so in dimension one the sharp inequality follows from one transference plan. In every dimension $n\ge2$ the implication is false for the Knothe map and for the Brenier map. For the uniform measure on a cube and every $\delta$ there are such sets with $\mu(C)$ close to $1$ and $1-\mu(A)\ge(\delta+c\min\{\delta,1-\delta\})(1-\mu(C))$, where $c>0$ is absolute, while the sharp inequality would give at most $\delta(1-\mu(C))$ up to terms of second order. For the Brenier map the same holds on a disc and on a disc times a cube. On the line the density on whole segments, which is the information used in Bobkov's arguments, does not suffice for any $\kappa$-concave measure with a density; we give a second proof of the sharp inequality in dimension one, by increasing maps from an extremal measure; and we prove the sharp bound for a class of Knothe maps in the plane, whose main hypothesis cannot be dropped.
+For a Borel subset $A$ of a convex set $K$ and $\delta\in(0,1)$, let $A_\delta$ be the set of points $x\in A$ such that $A$ occupies at least the proportion $1-\delta$ of every segment in $K$ that contains $x$. Bobkov and Nazarov proved the sharp dilation inequality $\mu(A)\ge(\delta\mu(A_\delta)^\kappa+1-\delta)^{1/\kappa}$ for $\kappa$-concave probability measures $\mu$, $-\infty<\kappa\le1$, by localization, and remarked that it is not known whether sharp inequalities can be reached by suitable transference plans, even in dimension one. In such an argument a map $T$ pushes the normalized restriction of $\mu$ to a set $C\subset A_\delta$ forward to $\mu$, and one uses the density of $A$ on the segments between $x\in C$ and $T(x)$. Suppose that $A\supset C$ has density at least $1-\delta$ on all initial pieces $[x,y]$ of these segments. Does this imply the sharp inequality with $\mu(C)$ in place of $\mu(A_\delta)$? In dimension one we prove this for the increasing map. In every dimension $n\ge2$ it is false for the Knothe map and for the Brenier map, already for the uniform measure on a cube, but it is true for Monge's map, the optimal map for the cost $|x-y|$ that is monotone on transport rays; here $\mu$ is any $\kappa$-concave measure, without smoothness or moment conditions. So in every dimension one transference plan gives the sharp inequality; for $n\ge2$, however, the proof decomposes $\mu$ into the transport rays, which are Klartag's needles, so it is also a localization argument. A proof without needles remains open. On the line the density on whole segments, which is the information used in Bobkov's arguments, does not suffice for any $\kappa$-concave measure with a density. We also give a second proof of the sharp inequality in dimension one, by increasing maps from an extremal measure, and a sharp bound for a class of Knothe maps in the plane.
 \end{abstract}
 
 \maketitle
@@ -69,7 +71,7 @@ Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\l
 
 For $\kappa=0$, \eqref{eq:main} reads $\mu(A)\ge\mu(A_\delta)^\delta$; this is the theorem of Nazarov, Sodin and Volberg \cite[\S1]{NSV}, proved there for the uniform measure on a convex body and for log-concave measures. The sharp form for all $\kappa$ was asked for by Bobkov \cite[p.~1080]{Bob07} and proved by Bobkov and Nazarov \cite{BN} and, independently, by Fradelizi \cite[Theorem~1]{Fra}, in an equivalent form for $s$-concave measures. The cases $\delta=0$ and $\delta=1$ are trivial \cite[pp.~57--58]{BN}. The function $\varphi_{\kappa,\delta}$ cannot be improved: equality holds for an explicit one-dimensional measure $\nu_\kappa$ and half-lines \cite[\S6]{BN}; see Lemma~\ref{lem:model}(d) below.
 
-All proofs of \eqref{eq:main} that we know use localization (compare the comment after Theorem~1.3 in \cite{BM}, where \eqref{eq:main} is extended to infinite dimension). Nazarov, Sodin and Volberg \cite{NSV} reduce the problem to dimension one by a bisection (needle) argument and prove the one-dimensional lemma in their Appendix. There they decompose the complement of the core into intervals. The \emph{regular} intervals, on which the density is monotone, are treated by an integration by parts. The (at most one) \emph{exceptional} interval, which contains the mode of the density, is treated by a surgery of the set, followed by the decreasing rearrangement of the density and a comparison with an exponential density. Bobkov and Nazarov \cite{BN} reduce the problem to dimension one by the Lov\'asz--Simonovits localization lemma \cite{LS} (\cite[Lemmas~3.2 and~3.3]{BN}). They then isolate the interval argument of \cite{NSV} for unimodal densities (\cite[Proposition~4.1 and Lemma~4.2]{BN}), show that the decreasing rearrangement preserves $\kappa$-concavity (\cite[\S5]{BN}), and conclude with a transport step for half-lines (\cite[Lemma~6.1]{BN}; see Lemma~\ref{lem:T} below). Fradelizi \cite[\S4]{Fra} uses the localization theorem of Fradelizi and Gu\'edon \cite{FG}. For $s\le\frac12$ it reduces the problem to one-dimensional measures that are $s$-affine on a segment, and the one-dimensional step then uses only the monotonicity of their densities; for $\frac12<s\le1$ he refers to the one-dimensional argument of \cite{NSV}. Klartag's needle decomposition \cite{Kla}, obtained from an $L^1$ optimal transport problem, can replace the localization lemma. Tsuji \cite{Tsu} uses it for dilation inequalities on weighted Riemannian manifolds, and in his one-dimensional step he again relies on the decreasing rearrangement of \cite{NSV,BN} \cite[Remark~4.2]{Tsu}.
+All proofs of \eqref{eq:main} that we know use localization (compare the comment after Theorem~1.3 in \cite{BM}, where \eqref{eq:main} is extended to infinite dimension). Nazarov, Sodin and Volberg \cite{NSV} reduce the problem to dimension one by a bisection (needle) argument and prove the one-dimensional lemma in their Appendix. There they decompose the complement of the core into intervals. The \emph{regular} intervals, on which the density is monotone, are treated by an integration by parts. The (at most one) \emph{exceptional} interval, which contains the mode of the density, is treated by a surgery of the set, followed by the decreasing rearrangement of the density and a comparison with an exponential density. Bobkov and Nazarov \cite{BN} reduce the problem to dimension one by the Lov\'asz--Simonovits localization lemma \cite{LS} (\cite[Lemmas~3.2 and~3.3]{BN}). They then isolate the interval argument of \cite{NSV} for unimodal densities (\cite[Proposition~4.1 and Lemma~4.2]{BN}), show that the decreasing rearrangement preserves $\kappa$-concavity (\cite[\S5]{BN}), and conclude with a transport step for half-lines (\cite[Lemma~6.1]{BN}; see Lemma~\ref{lem:T} below). Fradelizi \cite[\S4]{Fra} uses the localization theorem of Fradelizi and Gu\'edon \cite{FG}. For $s\le\frac12$ it reduces the problem to one-dimensional measures that are $s$-affine on a segment, and the one-dimensional step then uses only the monotonicity of their densities; for $\frac12<s\le1$ he refers to the one-dimensional argument of \cite{NSV}. Klartag's needle decomposition \cite{Kla}, obtained from an $L^1$ optimal transport problem, can replace the localization lemma; in this way Klartag states the sharp inequality also on weighted Riemannian manifolds \cite[\S5.3, (2)]{Kla}. Tsuji \cite{Tsu} uses the needles for further dilation inequalities on manifolds, and for the sharp inequality he again relies on the decreasing rearrangement of \cite{NSV,BN} in the one-dimensional step \cite[Remark~4.2]{Tsu}.
 
 \subsection{The question}\label{sec:intro-question}
 Bobkov \cite{Bob03,Bob07} obtained weaker forms of \eqref{eq:main} by transference plans. This method goes back to Knothe \cite{Kno} and was developed by Bourgain \cite{Bou}. After recalling it, Bobkov and Nazarov write in the introduction of \cite{BN} (\S1, p.~56):
@@ -79,7 +81,7 @@ It is, however, not known whether one may reach sharp dilation-type inequalities
 Here [15] is \cite{NSV}. The same question appears in Bobkov's papers. In \cite[Remark~2.3, p.~156]{Bob03}, after quoting the sharp inequality of \cite{NSV} and Gu\'edon's sharp inequality for symmetric convex sets, he writes: ``We do not know whether the argument based on the transference plans can appropriately be modified to reach the sharp forms (2.9)-(2.10).'' In \cite[\S4, p.~1080]{Bob07}, after his Theorem~4.1 (inequality \eqref{eq:Bob07} below): ``Although (4.2) is somewhat weaker, we do not know whether the more general inequality (4.1) can be sharpened in a similar manner as $\mu(F)\ge(\delta\mu(F_\delta)^\kappa+(1-\delta))^{1/\kappa}$.'' Since \eqref{eq:main} is a theorem, the question is about the method.
 
 \subsection{Transference plans and the information that they use}\label{sec:intro-BB}
-Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$ that has a density, let $K$ be its supporting convex set, let $C\subset K$ be a Borel set with $\mu(C)>0$, and let $\mu_C=\mu(\,\cdot\cap C)/\mu(C)$ be the normalized restriction of $\mu$ to $C$. We consider Borel maps $T\colon C\to\overline K$ that push $\mu_C$ forward to $\mu$. Two of them are classical. The \emph{Knothe map} \cite{Kno} is the triangular map $T(x)=(T_1(x_1),T_2(x_1,x_2),\dots,T_n(x_1,\dots,x_n))$ for which every $T_i$ is nondecreasing in $x_i$. The \emph{Brenier map} \cite{Bre,McC} is the gradient of a convex function; if $\mu$ has finite second moments, it is the optimal map for the cost $|x-y|^2$. Both are unique up to $\mu_C$-null sets, and in dimension one both coincide with the increasing map.
+Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$ that has a density, let $K$ be its supporting convex set, let $C\subset K$ be a Borel set with $\mu(C)>0$, and let $\mu_C=\mu(\,\cdot\cap C)/\mu(C)$ be the normalized restriction of $\mu$ to $C$. We consider Borel maps $T\colon C\to\overline K$ that push $\mu_C$ forward to $\mu$. Two of them are classical. The \emph{Knothe map} \cite{Kno} is the triangular map $T(x)=(T_1(x_1),T_2(x_1,x_2),\dots,T_n(x_1,\dots,x_n))$ for which every $T_i$ is nondecreasing in $x_i$. The \emph{Brenier map} \cite{Bre,McC} is the gradient of a convex function; if $\mu$ has finite second moments, it is the optimal map for the cost $|x-y|^2$. Both are unique up to $\mu_C$-null sets, and in dimension one both coincide with the increasing map. A third classical map, which is optimal for the cost $|x-y|$, is considered in \S\ref{sec:intro-monge}.
 
 In the form of \cite[proof of Theorem~4.1]{Bob07} (see \cite[proof of Theorem~2.1]{Bob03} for $\kappa=0$) the method runs as follows. Let $F\subset K$ be a Borel set and let $G\supset F$ be open. Take a regular set $C\subset K$ (for instance a finite union of open balls) with $\mu(C\cap F_\delta)>0$, and let $T$ be the Knothe map from $\mu_C$ to $\mu$. For $t\in(0,1)$ put $T_t(x)=tx+(1-t)T(x)$. The $\kappa$-concavity of the density of $\mu$ and an estimate of the Jacobian of $T_t$ give \cite[(4.4)--(4.7)]{Bob07}
 \[
@@ -103,7 +105,7 @@ The second one concerns all their initial pieces:
 \begin{equation}\label{eq:implication}
 \eqref{eq:I2}\ \Longrightarrow\ \mu(A)\ge\varphi_{\kappa,\delta}\bigl(\mu(C)\bigr)
 \end{equation}
-is true. If it is true for all maps of some kind, then \eqref{eq:main} follows from one map of this kind: take compact sets $C\subset A_\delta$ with $\mu(C)$ close to $\mu(A_\delta)$. We show that the answer is positive in dimension one, for all Borel sets $C$, and negative for the Knothe map and for the Brenier map in every dimension $n\ge2$ (even for compact $C$).
+is true. If it is true for all maps of some kind, then \eqref{eq:main} follows from one map of this kind: take compact sets $C\subset A_\delta$ with $\mu(C)$ close to $\mu(A_\delta)$. We show that the implication is true in dimension one, for all Borel sets $C$; that for every $n\ge2$ it is false for the Knothe map and for the Brenier map (even for compact $C$); and that it is true in every dimension for Monge's map, which is optimal for the cost $|x-y|$ and monotone on transport rays.
 
 \subsection{Dimension one: a positive answer}\label{sec:intro-single}
 Let $\mu$ be a $\kappa$-concave probability measure on $\R$ with supporting interval $K=(\alpha,\beta)$, let $F(x)=\mu((\alpha,x))$, and put $F^{-1}(0)=\alpha$ and $F^{-1}(1)=\beta$. Let $C\subset K$ be relatively closed in $K$ with $s=\mu(C)\in(0,1)$. The \emph{monotone plan} from $\mu_C$ to $\mu$ is
@@ -160,11 +162,34 @@ Let $n\ge2$, $\delta\in(0,1)$ and $-\infty<\kappa\le1$. In both cases of Theorem
 
 The uniform measure on a convex body in $\R^n$ is $\kappa$-concave for every $\kappa\le\frac1n$. So for every $n\ge2$, $\delta\in(0,1)$ and $\kappa\le\frac1n$ the implication \eqref{eq:implication} is false for the Knothe map and for the Brenier map. (For $\frac1n<\kappa\le1$ the corollary is only a statement about the numbers $\mu(A)$ and $\mu(C)$.) Even the term of first order is lost: since $\varphi_{\kappa,\delta}(1)=1$ and $\varphi_{\kappa,\delta}'(1)=\delta$, the inequality $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ would give $1-\mu(A)\le\delta(1-\mu(C))+O((1-\mu(C))^2)$, with a constant that depends on $\kappa$ and $\delta$. Since \eqref{eq:I2} implies \eqref{eq:HT}, the whole segments do not suffice for these measures either.
 
-\emph{What this does not say.} For $\kappa\le\frac1n$ the sets of Corollary~\ref{cor:highdim-phi} satisfy $C\not\subset A_\delta$, since otherwise they would contradict Theorem~\ref{thm:BN}. So Theorem~\ref{thm:highdim} does not exclude a proof of \eqref{eq:main} through the Knothe map or the Brenier map. It shows that such a proof needs more information on $A$ than its density on the initial pieces of the transport segments, for instance its density on other segments through the points of $C$. It says nothing about other maps. Whether \eqref{eq:main} has a proof by transference plans for $n\ge2$ remains open (Problem~\ref{prob:highdim}). For one other map the implication \eqref{eq:implication} is true in every dimension, if $\mu$ has a smooth positive density on $K$ and a finite first moment: Klartag's needle decomposition \cite{Kla} gives a map from $\mu_C$ to $\mu$ that is increasing on each needle, and Theorem~\ref{thm:R} applies on each needle. In this way one obtains \eqref{eq:main}; but this is a known route, and it is a localization argument (Remark~\ref{rem:needlesK}).
+\emph{What this does not say.} For $\kappa\le\frac1n$ the sets of Corollary~\ref{cor:highdim-phi} satisfy $C\not\subset A_\delta$, since otherwise they would contradict Theorem~\ref{thm:BN}. So Theorem~\ref{thm:highdim} does not exclude a proof of \eqref{eq:main} through the Knothe map or the Brenier map. It shows that such a proof needs more information on $A$ than its density on the initial pieces of the transport segments, for instance its density on other segments through the points of $C$. It says nothing about other maps; for Monge's map this information is sufficient (Theorem~\ref{thm:monge}).
 
 \emph{Idea of the proof.} Replace the set $B=K\setminus A$ by a density $\beta$ on $K\setminus C$ with values in $[0,1]$. Condition \eqref{eq:I2} says that the integral of $\beta$ over every initial piece of a transport segment is at most $\delta$ times the length of the piece. The constant $\beta=\delta$ satisfies this, with equality on the segments that start on the boundary of $C$. Since only initial pieces are restricted, we may lower $\beta$ on the first half of such a segment and raise it by the same amount on the second half. This increases the total mass of $\beta$ if the segments spread out, that is, if the Jacobian of $(\theta,\lambda)\mapsto e(\theta)+\lambda\,(T(e(\theta))-e(\theta))$ increases in $\lambda$, where $e(\theta)$ runs through the boundary of $C$. For the uniform measure in dimension one nothing is gained in this way. In the plane we let $K\setminus C$ consist mainly of thin layers whose boundary has ripples, and we choose $C$ so that the map moves the points near these layers sideways by one wavelength; then the Jacobian increases by a fixed factor on half of the segments. A segment that starts in the interior of $C$ stays in $C$ for some time, and this gives the room that the change of $\beta$ needs. Finally $\beta$ is replaced by the indicator function of a set of thin stripes. The Brenier map is given by an explicit convex potential; $K$ is cut into thin strips, and in each strip the map is close to a triangular map.
 
 \emph{A positive result in the plane.} Let $n=2$, let $C=\{x\in K:x_2\ge h(x_1)\}$, and suppose that the segments from the boundary points $(x_1,h(x_1))$ to their images under the Knothe map foliate $K\setminus C$. If the density of $\mu$ in the corresponding coordinates increases along these segments, then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ follows, even if the density of $A$ is required only on the whole segments that start at these boundary points (see Proposition~\ref{prop:K2} for the exact hypotheses). The sets that we construct for Theorem~\ref{thm:highdim} show that this monotonicity hypothesis cannot be dropped, even if \eqref{eq:I2} is required for all points of $C$ (Proposition~\ref{prop:K2sharp}).
+
+\subsection{Dimension at least two: a positive answer for Monge's map}\label{sec:intro-monge}
+Monge's original transport problem has the cost $|x-y|$. In general it has many solutions, but one of them is distinguished: it is monotone on the segments along which the mass moves, the \emph{transport rays} (\S\ref{sec:monge-rays}). For this map the implication \eqref{eq:implication} is true. Here we can take an arbitrary $\kappa$-concave probability measure on $\R^n$; it need not have a density. As before, $\mu_C$ is the normalized restriction of $\mu$ to $C$. A function $u$ is \emph{$1$-Lipschitz} if $|u(x)-u(y)|\le|x-y|$ for all $x$ and $y$.
+
+\begin{theorem}\label{thm:monge}
+Let $n\ge1$ and $-\infty<\kappa\le1$, let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, and let $C\subset\R^n$ be a Borel set with $\mu(C)>0$. There are a Borel map $T\colon C\to\R^n$ that pushes $\mu_C$ forward to $\mu$ and a $1$-Lipschitz function $u$ on $\R^n$ with the following properties.
+\begin{itemize}
+\item[(a)] $|x-T(x)|=u(x)-u(T(x))$ for $\mu$-almost every $x\in C$. If $\int|x|\,d\mu<\infty$, then $T$ minimizes $\int|x-\widetilde T(x)|\,d\mu_C$ among all Borel maps $\widetilde T$ that push $\mu_C$ forward to $\mu$.
+\item[(b)] Let $\delta\in(0,1)$ and let $A$ be a Borel set with $\mu(C\setminus A)=0$ and
+\begin{equation}\label{eq:Iae}
+\mes\bigl(A\cap[x,y]\bigr)\ \ge\ (1-\delta)\,|x-y|\qquad\text{for $\mu$-almost every }x\in C\text{ and all }y\in[x,T(x)].
+\end{equation}
+Then $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$.
+\end{itemize}
+\end{theorem}
+
+\begin{corollary}\label{cor:monge}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\le1$, with supporting convex set $K$. Let $A\subset K$ be a Borel set and let $\delta\in(0,1)$ be such that $\mu(A_\delta)>0$. Let $C\subset A_\delta$ be a Borel set with $\mu(C)=\mu(A_\delta)$, and let $T$ be the map of Theorem~\ref{thm:monge}. Then \eqref{eq:Iae} holds, and Theorem~\ref{thm:monge}(b) is the sharp inequality \eqref{eq:main}.
+\end{corollary}
+
+The map $T$ does not depend on $A$ and $\delta$. If $\mu$ has a density and $\mu(C)<1$, then $T$ is, up to null sets, the only map with the first property in (a) that is nondecreasing on almost every transport ray (Proposition~\ref{prop:monge-unique}); we call it \emph{Monge's map} from $\mu_C$ to $\mu$. For $n=1$ it is the increasing map. If the first moment of $\mu$ is infinite, which is possible for $\kappa\le-1$, then (a) still says that the graph of $T$ is cyclically monotone for the cost $|x-y|$, outside a null set.
+
+By Corollary~\ref{cor:monge}, in every dimension the sharp inequality \eqref{eq:main} follows from the information along the segments of one transference plan. In this literal sense the question of \S\ref{sec:intro-question} has a positive answer for every $n$; but for $n\ge2$ the proof is also a localization argument, whereas the passage quoted in \S\ref{sec:intro-question} presents localization as the alternative to transference plans. The proof (\S\ref{sec:monge}) decomposes $\mu$ into conditional measures on the transport rays, shows that on almost every ray this measure is again $\kappa$-concave and gives $C$ the mass $\mu(C)$, and applies Theorem~\ref{thm:R} on the ray. These rays are the needles of Klartag \cite{Kla}, and the inequality \eqref{eq:main} was derived from them before (Remark~\ref{rem:monge-loc}). Moreover, if $C\subset A_\delta$, then \eqref{eq:Iae} holds for every map $T$. So for \eqref{eq:main} itself the map contributes only the decomposition into rays. A proof for $n\ge2$ by a transference plan that does not decompose $\mu$ into needles remains open (Problem~\ref{prob:highdim}).
 
 \subsection{A second proof in dimension one}\label{sec:intro-MT}
 The estimates in the proof of Theorem~\ref{thm:R} come from another proof of \eqref{eq:main} in dimension one, which we give first. It is of the following type.
@@ -184,14 +209,18 @@ This is Theorem~\ref{thm:BN} for $n=1$; the point is the proof of type (MT), whi
 A proof of type (MT) is \emph{not} a proof by a single transference plan in the sense of \S\ref{sec:intro-BB}: it uses one increasing map for each side of each gap, and the estimates for the different gaps are added by a convexity argument. In dimension one the increasing map between two atomless measures is the monotone rearrangement, so both proofs can also be read as changes of variables; see Remark~\ref{rem:sense}.
 
 \subsection{Further results}\label{sec:intro-results}
-For $\kappa<1$, equality in Theorem~\ref{thm:R} forces $K\setminus C$ to have at most two components, and both one and two components occur (Proposition~\ref{prop:equality}). In dimension one, $C\subset\Ac$ implies \eqref{eq:I2}, which implies \eqref{eq:HT}, and neither implication can be reversed (Proposition~\ref{prop:hierarchy}). The obstruction of Theorem~\ref{thm:P7} extends to the Knothe and the Brenier maps of product measures in $\R^n$ (Corollary~\ref{cor:product}). For cylindrical sets in $\R^n$, \eqref{eq:main} follows from Theorem~\ref{thm:T1} and the projection argument of \cite{NSV} (Proposition~\ref{prop:cyl}). The naive transfer of the operation $A\mapsto A_\delta$ by an increasing map fails for every non-affine $C^2$ map (Proposition~\ref{prop:naive}). In \S\ref{sec:further-highdim} we recall that \eqref{eq:main} in $\R^n$ follows from Theorem~\ref{thm:T1} and the localization argument of \cite[Lemma~3.3]{BN}; localization is not a transport step, so this is not a transport proof in $\R^n$. Open problems are listed in \S\ref{sec:open}. The only computer-assisted statement is Proposition~\ref{prop:VT}; the numbers in Remarks~\ref{rem:P7numbers}, \ref{rem:hierarchy-values} and~\ref{rem:K2} are illustrations.
+For $\kappa<1$, equality in Theorem~\ref{thm:R} forces $K\setminus C$ to have at most two components, and both one and two components occur (Proposition~\ref{prop:equality}). In dimension one, $C\subset\Ac$ implies \eqref{eq:I2}, which implies \eqref{eq:HT}, and neither implication can be reversed (Proposition~\ref{prop:hierarchy}). The obstruction of Theorem~\ref{thm:P7} extends to the Knothe and the Brenier maps of product measures in $\R^n$ (Corollary~\ref{cor:product}), and to Monge's map (Remark~\ref{rem:monge-ball}(b)). For cylindrical sets in $\R^n$, \eqref{eq:main} follows from Theorem~\ref{thm:T1} and the projection argument of \cite{NSV} (Proposition~\ref{prop:cyl}). The naive transfer of the operation $A\mapsto A_\delta$ by an increasing map fails for every non-affine $C^2$ map (Proposition~\ref{prop:naive}). In \S\ref{sec:further-highdim} we recall that \eqref{eq:main} in $\R^n$ follows from Theorem~\ref{thm:T1} and the localization argument of \cite[Lemma~3.3]{BN}; localization is not a transport step, so this is not a transport proof in $\R^n$. Open problems are listed in \S\ref{sec:open}. The only computer-assisted statement is Proposition~\ref{prop:VT}; the numbers in Remarks~\ref{rem:P7numbers}, \ref{rem:hierarchy-values} and~\ref{rem:K2} are illustrations.
 
 \subsection{Credits and novelty}\label{sec:intro-credits}
-\emph{Dimension one.} The reduction to single gaps is \cite[Lemma~4.2]{BN} (for $\kappa=0$ the corresponding summation is in the Appendix of \cite{NSV}), and the increasing map from $\nu_\kappa$, its concavity and the resulting bound for half-lines are \cite[Lemma~6.1 and its proof]{BN}. The integration by parts in the transfer lemma is the one written out in \cite[(4.6)--(4.7)]{BN} (and implicit in \cite[Appendix]{NSV}) for intervals on which the density is monotone; here it is applied to the derivative of the transport map, which is always monotone. This makes the boundary-gap bound valid for arbitrary sets and arbitrary $\kappa$-concave densities. Together with the splitting of interior gaps at their transport centres, it replaces the surgery of the exceptional interval and the decreasing rearrangement. The proof of Theorem~\ref{thm:R} uses the same ingredients; it is a variant of the proof of Theorem~\ref{thm:T1} with weaker information and with the decomposition given by one plan (Remark~\ref{rem:RvsT1}). The plan \eqref{eq:plan} is the one-dimensional case of the maps of Bourgain and Bobkov \cite{Bou,Bob03,Bob07}, and the Jacobian estimates in \S\S\ref{sec:single-VT}--\ref{sec:single-knothe} are Bobkov's \cite[(4.4)--(4.7)]{Bob07}. The needle route of Remark~\ref{rem:needlesK} is Klartag's and Tsuji's \cite{Kla,Tsu}.
+\emph{Dimension one.} The reduction to single gaps is \cite[Lemma~4.2]{BN} (for $\kappa=0$ the corresponding summation is in the Appendix of \cite{NSV}), and the increasing map from $\nu_\kappa$, its concavity and the resulting bound for half-lines are \cite[Lemma~6.1 and its proof]{BN}. The integration by parts in the transfer lemma is the one written out in \cite[(4.6)--(4.7)]{BN} (and implicit in \cite[Appendix]{NSV}) for intervals on which the density is monotone; here it is applied to the derivative of the transport map, which is always monotone. This makes the boundary-gap bound valid for arbitrary sets and arbitrary $\kappa$-concave densities. Together with the splitting of interior gaps at their transport centres, it replaces the surgery of the exceptional interval and the decreasing rearrangement. The proof of Theorem~\ref{thm:R} uses the same ingredients; it is a variant of the proof of Theorem~\ref{thm:T1} with weaker information and with the decomposition given by one plan (Remark~\ref{rem:RvsT1}). The plan \eqref{eq:plan} is the one-dimensional case of the maps of Bourgain and Bobkov \cite{Bou,Bob03,Bob07}, and the Jacobian estimates in \S\S\ref{sec:single-VT}--\ref{sec:single-knothe} are Bobkov's \cite[(4.4)--(4.7)]{Bob07}. 
 
-\emph{Dimension at least two.} That the Brenier map is close to a triangular map in thin strips is in the spirit of a theorem of Carlier, Galichon and Santambrogio \cite{CGS}, who obtain the Knothe map as a limit of optimal maps for degenerate quadratic costs. Our maps are explicit, and we do not use this theorem.
+\emph{Knothe and Brenier maps, dimension at least two.} That the Brenier map is close to a triangular map in thin strips is in the spirit of a theorem of Carlier, Galichon and Santambrogio \cite{CGS}, who obtain the Knothe map as a limit of optimal maps for degenerate quadratic costs. Our maps are explicit, and we do not use this theorem.
 
-As far as we know, the following is new: Theorems~\ref{thm:R}, \ref{thm:P7} and~\ref{thm:highdim}, the proof of Theorem~\ref{thm:T1}, Lemma~\ref{lem:I2reduction}, the share identities, Propositions~\ref{prop:allkappa}, \ref{prop:equality}, \ref{prop:hierarchy}, \ref{prop:VT} and~\ref{prop:K2sharp}, and the comparison step (Step~2) in the proof of Proposition~\ref{prop:K2}.
+\emph{Monge's map.} Transport rays, and optimal maps for the cost $|x-y|$ that are monotone on them, are classical tools \cite{EG,TW,CFM,FM,Amb}. For densities with compact support the uniqueness of such a map is a theorem of Feldman and McCann \cite[Theorem~1.2]{FM}, and with a finite first moment the uniqueness of the potential $u$ is due to Klartag \cite[Corollary~4.7]{Kla}. It is also due to Klartag that the conditional measures on the transport rays inherit the concavity of the measure, and that needles of this kind lead to the sharp dilation inequality; see Remark~\ref{rem:monge-loc}(c) for this and for the work of Tsuji. In Theorem~\ref{thm:monge} the new ingredient is Theorem~\ref{thm:R}; the step from dimension one to dimension $n$ is standard. That no moment condition is needed in Theorem~\ref{thm:monge}(a) and in Proposition~\ref{prop:monge-unique} is a small addition.
+
+As far as we know, the following is new: Theorems~\ref{thm:R}, \ref{thm:P7} and~\ref{thm:highdim}, Theorem~\ref{thm:monge}(b), the proof of Theorem~\ref{thm:T1}, Lemma~\ref{lem:I2reduction}, the share identities, Propositions~\ref{prop:allkappa}, \ref{prop:equality}, \ref{prop:hierarchy}, \ref{prop:VT} and~\ref{prop:K2sharp}, and the comparison step (Step~2) in the proof of Proposition~\ref{prop:K2}.
+
+\emph{Note on version 4 (22 December 2026).} Theorem~\ref{thm:monge}, Corollary~\ref{cor:monge} and Section~\ref{sec:monge} are new. In version~3 this argument was a remark on smooth densities with a finite first moment. The other results and proofs are unchanged; Theorem~1.7 and Section~11 of version~3 are now Theorem~\ref{thm:T1} and Section~\ref{sec:open}.
 
 \section{Preliminaries}\label{sec:prelim}
 
@@ -447,7 +476,7 @@ Likewise $B_L=B'\cap(a,z)$ satisfies $|B_L\cap(a,y)|\le\delta(y-a)$ for $y\in(a,
 (c) \emph{Optimality of the split.} At $z$ the two halves have the same normalized mass outside the gap: $\mu_L((\alpha,a))=\mu_R((b,\beta))=s$. If $J$ is split at another point $z'\in(a,b)$, the same argument gives $\mu(B')\le1-M_\kappa(u,F(z');\delta)-M_\kappa(v,G(z');\delta)$, because $F(z')\varphi(u/F(z'))=M_\kappa(u,F(z');\delta)$ by homogeneity. The function $M_\kappa(\cdot,\cdot;\delta)$ is concave and positively homogeneous of degree one on $[0,\infty)^2$ for $\kappa\le1$, hence superadditive, so this bound is at least $1-M_\kappa(s,1;\delta)=\chi(\mu(J))$. Thus the split at $z$ gives the best bound of this form. This remark is not used in the proofs.
 \end{remark}
 
-\section{\texorpdfstring{Proof of Theorem~\ref{thm:T1}}{Proof of Theorem 1.7}}\label{sec:proofT1}
+\section{\texorpdfstring{Proof of Theorem~\ref{thm:T1}}{Proof of Theorem 1.9}}\label{sec:proofT1}
 
 \begin{proof}[Proof of Theorem~\ref{thm:T1}]
 Let $K=(\alpha,\beta)$ and $B=K\setminus A$. By Lemma~\ref{lem:core}(c), $\mu(\Ac)=\mu(A_\delta)>0$, so $\Ac\neq\emptyset$. Let $J$ be a gap of $\Ac$. By Lemma~\ref{lem:gaps}, $J\ne K$, so $J$ is of one of the following three types.
@@ -862,12 +891,10 @@ for almost every $x\in C$. Integrating over $C$ with $\theta=1-\delta$ gives $\m
 \subsection{Needle decompositions}\label{sec:single-needles}
 
 \begin{remark}\label{rem:needlesK}
-Let $n\ge2$, let $K\subset\R^n$ be open and convex, and let $\mu$ be a $\kappa$-concave probability measure on $K$, $\kappa\le\frac1n$, with a $C^\infty$ positive density on $K$ and $\int|x|\,d\mu<\infty$. With $N=1/\kappa$ ($N=+\infty$ for $\kappa=0$), $(K,|\cdot|,\mu)$ is a geodesically convex weighted manifold satisfying the curvature-dimension condition $\mathrm{CD}(0,N)$, with $N\in(-\infty,0)\cup[n,+\infty]$; for a smooth positive density $p$ this is Borell's condition that $p^{\kappa/(1-n\kappa)}$ be concave ($0<\kappa<\frac1n$) or convex ($\kappa<0$), that $\log p$ be concave ($\kappa=0$), or that $p$ be constant ($\kappa=\frac1n$). Let $C\subset K$ be relatively closed with $s=\mu(C)\in(0,1)$, and $f=\mathbf 1_C/s-1$, a bounded function with $\int f\,d\mu=0$ that vanishes nowhere. Klartag's localization theorem with a guiding function \cite[Theorems~1.2 and~1.5]{Kla} gives a $1$-Lipschitz function $u$ and a disintegration $\mu=\int\mu_I\,d\nu(I)$ over the transport rays $I$ of $u$, the needles, such that for $\nu$-almost every $I$ the normalization of $\mu_I$ is a $\kappa$-concave probability measure on the open segment $I$ with a positive density, and $\int_If\,d\mu_I=0$, that is $\mu_I(C)=s\,\mu_I(K)$; since $f$ vanishes nowhere, degenerate needles carry no mass. Let $A\supset C$ be a Borel subset of $K$. If, for $\nu$-almost every needle $I$, the set $A\cap I$ satisfies \eqref{eq:I2} on $I$ for the monotone plan of the normalized $\mu_I$ with source set $C\cap I$, then Theorem~\ref{thm:R} on each needle gives $\mu_I(A)\ge\varphi(s)\mu_I(K)$, and integration gives $\mu(A)\ge\varphi(s)$. Since $\mu_I(C)=s\,\mu_I(K)$ for almost every needle, the plans of the needles form together one map $T$ from $\mu_C$ to $\mu$, defined outside a null set; so the implication \eqref{eq:implication} is true for this map. If $C$ is a compact subset of $A_\delta$, the hypothesis holds on every needle; truncation of $K$, smoothing of $p^{\kappa/(1-n\kappa)}$ (or of $\log p$) and inner approximation of $A_\delta$ by compact sets then give \eqref{eq:main} in $\R^n$ for every $\kappa$-concave $\mu$ with a density. We do not write out these routine approximation steps, since the resulting inequality is Theorem~\ref{thm:BN} for $\kappa\le\frac1n$, and this remark is not used elsewhere.
-
-This is not a new route to \eqref{eq:main}, and it is not a proof by a transference plan. Needles with a guiding function that fixes the proportion of a set on every needle, followed by a sharp one-dimensional inequality on each needle, are the route of Tsuji's dilation inequalities on weighted Riemannian manifolds \cite{Tsu}; there the guiding function is $\mathbf 1_E-\mu(E)$ for the set $E$ that is dilated, which is $K\setminus A$ in our notation, and not the core \cite[\S3.2 and \S4]{Tsu}. By \cite[Remark~4.2]{Tsu}, this route, with the decreasing rearrangement of \cite{NSV,BN} in the one-dimensional step, recovers the sharp dilation inequality on geodesically convex weighted manifolds of class $\mathrm{CD}(0,N)$ that Tsuji \cite[\S1]{Tsu} attributes to Klartag \cite[p.~65 of the published version; the statement is not in the arXiv version]{Kla}, which contains \eqref{eq:main} in $\R^n$ for $\kappa\le\frac1n$. Here the guiding function fixes the proportion of the core instead. The only new ingredient is the one-dimensional step, Theorem~\ref{thm:R} or Theorem~\ref{thm:T1}. The argument is a localization argument: the needles are the rays of an $L^1$ transport problem, the plan of each needle is used only on that needle, and when $C\subset A_\delta$ the plans carry no information beyond the decomposition. So we do not regard it as an answer to the question of \S\ref{sec:intro-question} for $n\ge2$ (Problem~\ref{prob:highdim}).
+In dimension $n\ge2$, Theorem~\ref{thm:R} can be combined with a decomposition of $\mu$ into $\kappa$-concave measures on segments, called \emph{needles}. Suppose that almost every needle gives $C$ the mass $\mu(C)$. Then the monotone plans of the needles form together one map from $\mu_C$ to $\mu$, and by Theorem~\ref{thm:R} on each needle the implication \eqref{eq:implication} is true for this map. In \S\ref{sec:monge} we carry this out for the transport rays of Monge's problem. This is a localization argument, and the inequality \eqref{eq:main} was obtained from such needles before; see Remark~\ref{rem:monge-loc}.
 \end{remark}
 
-\section{Dimension at least two}\label{sec:plane}
+\section{Dimension at least two: the Knothe map and the Brenier map}\label{sec:plane}
 In this section we prove Theorem~\ref{thm:highdim} and Corollary~\ref{cor:highdim-phi}, and we show that hypothesis (b) of Proposition~\ref{prop:K2} cannot be dropped. We write $|\cdot|$ for the length of a vector and for the Lebesgue measure of subsets of $\R$ and $\R^2$. For $\delta\in(0,1)$ put
 \[
 \vartheta=\min\{\delta,1-\delta\},\qquad c=\tfrac1{6912}.
@@ -1223,16 +1250,195 @@ By \cite[Lemma~3.3]{BN}, it suffices to prove \eqref{eq:dual} for $K=(0,1)$, ope
 Corollary~\ref{cor:highdim} is the route of \cite{BN} with Theorem~\ref{thm:T1} in place of \cite[\S\S4--6]{BN}. The reduction \cite[Lemma~3.3]{BN} rests on the Lov\'asz--Simonovits localization lemma \cite{LS} (see \cite[Lemma~3.2]{BN}), which is proved by bisection. It is not a transport argument, and Corollary~\ref{cor:highdim} is not a proof of \eqref{eq:main} in $\R^n$ by transport.
 
 \begin{remark}[needle decompositions]\label{rem:needles}
-Klartag's needle decomposition \cite[Theorem~1.2]{Kla} is obtained from an $L^1$ optimal transport problem and can replace the localization lemma; this is the route of Tsuji \cite[\S1 and Remark~4.2]{Tsu}, who combines it with the decreasing rearrangement of \cite{NSV,BN}. Remark~\ref{rem:needlesK} states the hypotheses under which Klartag's needles with a guiding function, combined with Theorem~\ref{thm:R} or Theorem~\ref{thm:T1} on each needle, give \eqref{eq:main} in $\R^n$, together with the credits for this route. Such a proof uses a decomposition into needles, not a single Knothe or Brenier plan.
+Klartag's needle decomposition \cite[Theorem~1.2]{Kla} is obtained from an $L^1$ optimal transport problem and can replace the localization lemma; see Remark~\ref{rem:monge-loc}(c). In the next section we use these needles in a different way: they are the transport rays of one map, and the map satisfies the implication \eqref{eq:implication} for every source set $C$.
+\end{remark}
+
+\section{Monge's map}\label{sec:monge}
+In this section we prove Theorem~\ref{thm:monge} and Corollary~\ref{cor:monge}, and we show that the map of Theorem~\ref{thm:monge} is unique. The letters $S$ and $E$ have a meaning of their own here, see \S\ref{sec:monge-rays}; $\supp\gamma$ is the support of a measure $\gamma$.
+
+\subsection{Two known facts in the form that we need}\label{sec:monge-facts}
+For $\alpha\in(-\infty,\infty]$ we call a positive function $h$ on a convex set \emph{$\alpha$-concave} if $h(tx+(1-t)y)\ge M_\alpha(h(x),h(y);t)$ for all $x,y$ and $t\in(0,1)$, where $M_\infty(a,b;t)=\max\{a,b\}$. So the $\infty$-concave functions are the constants.
+
+\emph{Densities.} Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\le1$, that is not a point mass, and let $d\ge1$ be the dimension of the affine hull $H$ of its support. By a theorem of Borell \cite{Bor75} we have $\kappa\le\frac1d$, and there is a convex set $K$, open in $H$, with $\mu(K)=1$, on which $\mu$ has a continuous positive $\alpha$-concave density with respect to the Lebesgue measure on $H$, where $\alpha=\frac\kappa{1-d\kappa}\in(-\frac1d,\infty]$. Conversely, every probability measure with such a density is $\kappa$-concave.
+
+\emph{Dimension one.} The next lemma is Theorem~\ref{thm:R} for Borel sets $C$ (see the end of \S\ref{sec:single-proof}), with exceptional null sets.
+
+\begin{lemma}\label{lem:oneae}
+Let $m$ be a $\kappa$-concave probability measure on a line, not a point mass, with supporting interval $I$. Fix one of the two orders of the line and denote it by $<$. Let $D\subset I$ be a Borel set with $s=m(D)\in(0,1)$. For $m$-almost every $x\in D$ let $T(x)$ be the point of $I$ with
+\begin{equation}\label{eq:Tray}
+m(\{z\in I:z<T(x)\})=s^{-1}\,m(\{z\in D:z<x\}).
+\end{equation}
+Let $A$ be a Borel set with $m(D\setminus A)=0$ and $\mes(A\cap[x,y])\ge(1-\delta)|x-y|$ for $m$-almost every $x\in D$ and all $y\in[x,T(x)]$. Then $m(A)\ge\varphi_{\kappa,\delta}(s)$.
+\end{lemma}
+
+\begin{proof}
+The point $T(x)$ exists and is unique if the right-hand side of \eqref{eq:Tray} is in $(0,1)$, which is the case for almost every $x\in D$. Let $D'$ be the set of all $x\in D\cap A$ for which $T(x)$ is defined and the inequality holds for all $y\in[x,T(x)]$. This is a Borel set, because by continuity it suffices to consider the points $y=(1-r)x+rT(x)$ with rational $r$. Since $m(D\setminus D')=0$, the plan \eqref{eq:plan} for the source set $D'$ is $T$. So the claim is Theorem~\ref{thm:R} for the source set $D'$ and the set $A\cap I$.
+\end{proof}
+
+\subsection{Transport rays}\label{sec:monge-rays}
+Let $K\subset\R^n$ be an open convex set, $n\ge1$, and let $u$ be a $1$-Lipschitz function on $K$. A \emph{transport ray} of $u$ is a maximal set $J\subset K$ such that $|u(x)-u(y)|=|x-y|$ for all $x,y\in J$. It is a point or a segment (bounded or not, relatively closed in $K$), and on a segment $u$ increases with slope one in one of the two directions. Every set in $K$ on which $|u(x)-u(y)|=|x-y|$ holds is contained in a transport ray. Let $\mathcal R$ be the set of the relative interiors of those transport rays that are not points, let $S$ be the union of all $I\in\mathcal R$, and let $E$ be the set of the end points in $K$ of these rays.
+
+\begin{lemma}[Klartag {\cite{Kla}}]\label{lem:rays}
+\begin{itemize}
+\item[(a)] Every point of $S$ lies in exactly one transport ray. So the segments $I\in\mathcal R$ are pairwise disjoint, and $E\cap S=\emptyset$. The function $u$ is differentiable at every $x\in S$, and $\nabla u(x)$ is the unit vector in the direction in which $u$ increases on the ray through $x$.
+\item[(b)] $E$ is a Lebesgue null set.
+\item[(c)] Let $\lambda$ be the Lebesgue measure on $K$, and for $x\in S$ let $\pi(x)$ be the segment $I\in\mathcal R$ that contains $x$. There are a measure $\nu$ on $\mathcal R$ and measures $\lambda_I$ on the segments $I\in\mathcal R$ such that for every measurable $B\subset K$ the function $I\mapsto\lambda_I(B)$ is $\nu$-measurable and
+\[
+\lambda(B\cap S)=\int_{\mathcal R}\lambda_I(B)\,d\nu(I).
+\]
+For every $\nu$-measurable $\mathcal G\subset\mathcal R$ the set $\pi^{-1}(\mathcal G)$ is measurable. For $\nu$-almost every $I$ the measure $\lambda_I$ has a positive density $f_I$ with respect to the length on $I$, and $f_I$ is $\frac1{n-1}$-concave if $n\ge2$ and constant if $n=1$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+For $n=1$ all this is elementary: $\mathcal R$ and $E$ are at most countable, $\nu$ is the counting measure and $f_I=1$. Let $n\ge2$. The memoir \cite{Kla} deals with geodesically convex Riemannian manifolds with a smooth positive weight that satisfy a curvature-dimension condition $\mathrm{CD}(\kappa',N)$, $N\in(-\infty,1)\cup[n,\infty]$; the total mass may be infinite. The set $K$ with the Euclidean metric and the weight $1$ is of this kind, with $\kappa'=0$ and $N=n$. Part (a) is \cite[Lemmas~2.3--2.5]{Kla}. Part (b) is \cite[Lemma~4.2]{Kla}; it is stated there for the solution $u$ of an extremal problem, but the proof uses only \cite[Lemmas~3.8 and~3.15]{Kla}, which hold for every $1$-Lipschitz function. Part (c) is \cite[Theorem~1.4]{Kla}: by \cite[Definition~1.1]{Kla}, $f_I=e^{-\Psi}$ with $\Psi''\ge(\Psi')^2/(n-1)$, and this means that $f_I^{1/(n-1)}=e^{-\Psi/(n-1)}$ is concave.
+\end{proof}
+
+We decompose only the Lebesgue measure. The density of $\mu$ enters afterwards, so it need not be smooth. No moment condition occurs in Lemma~\ref{lem:rays}.
+
+\subsection{A potential without a moment condition}\label{sec:monge-potential}
+
+\begin{lemma}\label{lem:potential}
+Let $\mu_0$ and $\mu_1$ be Borel probability measures on $\R^n$. There are a probability measure $\gamma$ on $\R^n\times\R^n$ with the marginals $\mu_0$ and $\mu_1$ and a $1$-Lipschitz function $u$ on $\R^n$ such that $u(x)-u(y)=|x-y|$ for all $(x,y)\in\supp\gamma$.
+\end{lemma}
+
+\begin{proof}
+For large $R$ let $\mu_i^R$ be the normalized restriction of $\mu_i$ to the ball $\{|x|\le R\}$, $i=0,1$. These measures have compact supports. So there is an optimal coupling $\gamma_R$ of $\mu_0^R$ and $\mu_1^R$ for the cost $|x-y|$, and by the theorem of Kantorovich and Rubinstein \cite[Theorem~1.14]{Vil} and compactness there is a $1$-Lipschitz function $u_R$ with $u_R(0)=0$ and
+\[
+\int|x-y|\,d\gamma_R=\int u_R\,d\mu_0^R-\int u_R\,d\mu_1^R=\int\bigl(u_R(x)-u_R(y)\bigr)\,d\gamma_R .
+\]
+Since $u_R(x)-u_R(y)\le|x-y|$, equality holds on $\supp\gamma_R$. As $R\to\infty$ we have $\mu_i^R\to\mu_i$ in total variation, so the measures $\gamma_R$ are tight. Hence for a sequence $R_k\to\infty$ the measures $\gamma_{R_k}$ converge weakly to a coupling $\gamma$ of $\mu_0$ and $\mu_1$, and the functions $u_{R_k}$ converge locally uniformly to a $1$-Lipschitz function $u$. Every point $(x,y)\in\supp\gamma$ is a limit of points of $\supp\gamma_{R_k}$. So $u(x)-u(y)=|x-y|$.
+\end{proof}
+
+\subsection{The measure on the transport rays}\label{sec:monge-needles}
+Now let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $n\ge1$, that has a density, and let $K$ be its supporting convex set, which is open. Let $C\subset K$ be a Borel set with $\theta=\mu(C)\in(0,1)$. Let $u$ be a $1$-Lipschitz function on $\R^n$ and $\gamma$ a probability measure with the marginals $\mu_C$ and $\mu$ such that
+\begin{equation}\label{eq:gammau}
+u(x)-u(y)=|x-y|\qquad\text{for $\gamma$-almost all }(x,y).
+\end{equation}
+Let $\mathcal R$, $S$, $E$, $\pi$, $\nu$ and $\lambda_I$ belong to the restriction of $u$ to $K$, as in \S\ref{sec:monge-rays}.
+
+\begin{lemma}\label{lem:needles}
+\begin{itemize}
+\item[(a)] $\mu(K\setminus S)=0$, and for $\gamma$-almost all $(x,y)$ we have $x,y\in S$ and $\pi(x)=\pi(y)$.
+\item[(b)] There are a probability measure $\varrho$ on $\mathcal R$, which has a density with respect to $\nu$, and probability measures $\mu_I$ on the segments $I\in\mathcal R$ such that
+\begin{equation}\label{eq:disint}
+\mu(B)=\int_{\mathcal R}\mu_I(B)\,d\varrho(I)\qquad\text{for all measurable }B\subset K .
+\end{equation}
+For $\varrho$-almost every $I$ the measure $\mu_I$ has a positive density on $I$, and it is $\kappa$-concave as a measure on the line through $I$.
+\item[(c)] For $\varrho$-almost every $I$ we have $\mu_I(C)=\theta$, and $\mu_I(C\cap\{u>r\})\ge\theta\,\mu_I(\{u>r\})$ for all $r\in\R$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(a) The marginals of $\gamma$ have densities and are carried by $K$. By Lemma~\ref{lem:rays}(b), $x,y\in K\setminus E$ for $\gamma$-almost all $(x,y)$. Consider such a pair with \eqref{eq:gammau} and $x\ne y$. Then $x$ and $y$ lie in one transport ray that is not a point, and in its relative interior, because $x,y\notin E$; so $x,y\in S$ and $\pi(x)=\pi(y)$. Hence, if $x\notin S$ or $y\notin S$, then $x=y$. For measurable $B\subset K\setminus S$ this gives
+\[
+\mu_C(B)=\gamma(\{x\in B\})=\gamma(\{x=y\in B\})=\gamma(\{y\in B\})=\mu(B).
+\]
+With $B=C\setminus S$ we get $\theta^{-1}\mu(C\setminus S)=\mu(C\setminus S)$, so $\mu(C\setminus S)=0$ because $\theta<1$. With $B=K\setminus(S\cup C)$ we get $0=\mu(B)$. So $\mu(K\setminus S)=0$, and (a) follows.
+
+(b) Let $p$ be the density of $\mu$ on $K$. For $\nu$-almost every $I$ let $Z(I)=\int_Ip\,d\lambda_I>0$. By Lemma~\ref{lem:rays}(c) and (a), $\int Z\,d\nu=\mu(S)=1$; so $Z(I)<\infty$ for $\nu$-almost every $I$. Put $d\varrho=Z\,d\nu$ and $d\mu_I=Z(I)^{-1}p\,d\lambda_I$. Then \eqref{eq:disint} holds, and $\mu_I$ has the positive density $Z(I)^{-1}pf_I$ on $I$. It remains to show that $\mu_I$ is $\kappa$-concave. If $n=1$, then $\mu_I$ is the normalized restriction of $\mu$ to an interval, and the claim follows from \eqref{eq:kconc}, because the means $M_\kappa$ are homogeneous.
+
+Let $n\ge2$. By \S\ref{sec:monge-facts}, $\kappa\le\frac1n$ and $p$ is $\alpha$-concave with $\alpha=\frac\kappa{1-n\kappa}>-\frac1n$. Let $q=\frac1{n-1}$ and $\frac1\beta=\frac1\alpha+\frac1q$; here $\beta=0$ if $\alpha=0$, and $\beta=q$ if $\alpha=\infty$. For $a,b,a',b'>0$ and $t\in(0,1)$ we have
+\begin{equation}\label{eq:means}
+M_\alpha(a,b;t)\,M_q(a',b';t)\ \ge\ M_\beta(aa',bb';t).
+\end{equation}
+For $0<\alpha\le\infty$ this is H\"older's inequality with the exponents $\frac\alpha\beta$ and $\frac q\beta$. For $\alpha=0$ it follows from $M_q\ge M_0$. For $\alpha<0$ we have $\frac1\beta<-n+(n-1)=-1$ and $\frac\alpha\beta=1+\frac\alpha q\in(0,1)$, and H\"older's inequality with the exponents $\frac\beta\alpha$ and $-\frac q\alpha$ gives
+\[
+ta^\alpha+(1-t)b^\alpha=t(aa')^\alpha(a')^{-\alpha}+(1-t)(bb')^\alpha(b')^{-\alpha}\le M_\beta(aa',bb';t)^\alpha\,M_q(a',b';t)^{-\alpha};
+\]
+we take the power $\frac1\alpha<0$. By \eqref{eq:means} the density of $\mu_I$ is $\beta$-concave for $\varrho$-almost every $I$. If $\kappa\ne0$, then $\frac1\alpha=\frac1\kappa-n$, so $\frac1\beta=\frac1\kappa-1$ and $\beta=\frac\kappa{1-\kappa}$; if $\kappa=0$, then $\beta=0$. By Borell's theorem in dimension one, $\mu_I$ is $\kappa$-concave.
+
+(c) Let $\mathcal G\subset\mathcal R$ be $\nu$-measurable and $S_{\mathcal G}=\pi^{-1}(\mathcal G)$. By (a), $x\in S_{\mathcal G}$ if and only if $y\in S_{\mathcal G}$, for $\gamma$-almost all $(x,y)$. So $\mu_C(S_{\mathcal G})=\mu(S_{\mathcal G})$, and by \eqref{eq:disint} this says that $\int_{\mathcal G}\mu_I(C)\,d\varrho=\theta\varrho(\mathcal G)$. Since $\mathcal G$ is arbitrary, $\mu_I(C)=\theta$ for $\varrho$-almost every $I$. Since $u(y)\le u(x)$ for $\gamma$-almost all $(x,y)$,
+\[
+\mu(S_{\mathcal G}\cap\{u>r\})=\gamma\bigl(\{y\in S_{\mathcal G},\,u(y)>r\}\bigr)\le\gamma\bigl(\{x\in S_{\mathcal G},\,u(x)>r\}\bigr)=\mu_C(S_{\mathcal G}\cap\{u>r\}).
+\]
+In the same way this gives the inequality in (c) for all rational $r$ and $\varrho$-almost every $I$, and by continuity for all $r$.
+\end{proof}
+
+\subsection{\texorpdfstring{Proof of Theorem~\ref{thm:monge} and Corollary~\ref{cor:monge}}{Proof of Theorem 1.7 and Corollary 1.8}}\label{sec:monge-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:monge}]
+\emph{Reductions.} If $\mu(C)=1$, let $T(x)=x$ and $u=0$; then (b) holds because $\mu(A)\ge\mu(C)=1$. This case contains the point masses. Let $\theta=\mu(C)<1$, and let $H$ and $K$ be as in \S\ref{sec:monge-facts}. A $1$-Lipschitz function on $H$ can be extended to $\R^n$ by composition with the orthogonal projection onto $H$. The set $C\setminus K$ is a null set, and there we put $T(x)=x$. So we may assume that $H=\R^n$ and $C\subset K$; then $\mu$ has a density, and $K$ is open.
+
+\emph{The map.} Let $u$ and $\gamma$ be given by Lemma~\ref{lem:potential} for $\mu_0=\mu_C$ and $\mu_1=\mu$; then \eqref{eq:gammau} holds. For $\varrho$-almost every $I\in\mathcal R$ we order $I$ such that $u$ is increasing, and we define $T$ on $C\cap I$ by \eqref{eq:Tray} with $m=\mu_I$, $D=C\cap I$ and $s=\theta$. In other words, $T(x)$ is the point of $\pi(x)$ with
+\begin{equation}\label{eq:Tmonge}
+\mu_{\pi(x)}(\{u<u(T(x))\})=\theta^{-1}\mu_{\pi(x)}(C\cap\{u<u(x)\}).
+\end{equation}
+By \eqref{eq:disint} this defines $T(x)$ for $\mu$-almost every $x\in C$. For the other points $x\in C$ let $T(x)=x$. On $C\cap I$ the map $T$ is nondecreasing, and it pushes $\theta^{-1}\mu_I(\,\cdot\cap C)$ forward to $\mu_I$. (For $n=1$ the segments $I$ are disjoint intervals and $T$ maps $C\cap I$ to $I$; so $T$ is nondecreasing, and it is the increasing map of Theorem~\ref{thm:R}.)
+
+\emph{Measurability.} By Lemma~\ref{lem:rays}(c), for measurable $B\subset K$ the function $x\mapsto\mu_{\pi(x)}(B)$ is measurable on $S$. The right-hand side of \eqref{eq:Tmonge} is $\theta^{-1}$ times the supremum of $\mu_{\pi(x)}(C\cap\{u<r\})$ over all rational $r<u(x)$; so it is a measurable function of $x$. The number $u(T(x))$ is the infimum of all rational $r$ for which $\mu_{\pi(x)}(\{u<r\})$ is at least the right-hand side of \eqref{eq:Tmonge}; so it is measurable as well. By Lemma~\ref{lem:rays}(a), $T(x)=x+(u(T(x))-u(x))\nabla u(x)$. Hence $T$ is measurable, and after a change on a null set it is a Borel map.
+
+\emph{$T$ pushes $\mu_C$ forward to $\mu$.} By \eqref{eq:disint}, for every Borel set $B$,
+\[
+\mu_C(T^{-1}(B))=\int_{\mathcal R}\theta^{-1}\mu_I(C\cap T^{-1}(B))\,d\varrho(I)=\int_{\mathcal R}\mu_I(B)\,d\varrho(I)=\mu(B).
+\]
+
+\emph{Proof of (a).} Let $x\in C$ be such that \eqref{eq:Tmonge} holds and Lemma~\ref{lem:needles}(b), (c) apply to $I=\pi(x)$. Since $\mu_I$ has no atoms,
+\[
+\mu_I(\{u<u(T(x))\})=1-\theta^{-1}\mu_I(C\cap\{u\ge u(x)\})\le1-\mu_I(\{u\ge u(x)\})=\mu_I(\{u<u(x)\}).
+\]
+So $u(T(x))\le u(x)$, and $|x-T(x)|=u(x)-u(T(x))$, because both points lie on $I$. Now let $\int|x|\,d\mu<\infty$. Then $u$ is integrable with respect to $\mu$ and $\mu_C$, and if a Borel map $\widetilde T$ pushes $\mu_C$ forward to $\mu$, then
+\[
+\int|x-\widetilde T(x)|\,d\mu_C\ \ge\ \int\bigl(u(x)-u(\widetilde T(x))\bigr)\,d\mu_C=\int u\,d\mu_C-\int u\,d\mu=\int|x-T(x)|\,d\mu_C .
+\]
+
+\emph{Proof of (b).} Let $A$ satisfy the hypotheses. By \eqref{eq:disint}, for $\varrho$-almost every $I$ we have $\mu_I(C\setminus A)=0$, and the inequality in \eqref{eq:Iae} holds for $\mu_I$-almost every $x\in C\cap I$ and all $y\in[x,T(x)]\subset I$. By Lemma~\ref{lem:needles}(b), (c) we can apply Lemma~\ref{lem:oneae} to $m=\mu_I$, $D=C\cap I$ and $s=\theta$. It gives $\mu_I(A)\ge\varphi_{\kappa,\delta}(\theta)$. We integrate with respect to $\varrho$ and get $\mu(A)\ge\varphi_{\kappa,\delta}(\theta)$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:monge}]
+The set $A_\delta$ is universally measurable \cite[p.~57]{BN}, so there is a set $C$ as in the corollary. Since $T$ pushes $\mu_C$ forward to $\mu$ and $\mu(K)=1$, we have $T(x)\in K$ for $\mu$-almost every $x\in C$. For these $x$ and $y\in[x,T(x)]$ the segment $[x,y]$ lies in $K$ and contains the point $x\in A_\delta$. So \eqref{eq:Iae} holds, by the definition of $A_\delta$.
+\end{proof}
+
+\subsection{Uniqueness}\label{sec:monge-unique}
+
+\begin{proposition}\label{prop:monge-unique}
+Let $\mu$ be a $\kappa$-concave probability measure on $\R^n$, $-\infty<\kappa\le1$, that has a density, let $K$ be its supporting convex set, and let $C\subset K$ be a Borel set with $0<\mu(C)<1$.
+\begin{itemize}
+\item[(a)] For $i=1,2$ let $u_i$ be a $1$-Lipschitz function on $\R^n$ and $\gamma_i$ a probability measure with the marginals $\mu_C$ and $\mu$ such that $u_i(x)-u_i(y)=|x-y|$ for $\gamma_i$-almost all $(x,y)$. Then $u_1-u_2$ is constant on $K$.
+\item[(b)] For $i=1,2$ let $T_i$ be a Borel map that pushes $\mu_C$ forward to $\mu$, and let $u_i$ be a $1$-Lipschitz function on $\R^n$ with $|x-T_i(x)|=u_i(x)-u_i(T_i(x))$ for $\mu$-almost every $x\in C$. Suppose that on almost every transport ray of $u_i$ the map $T_i$ is nondecreasing in the order given by $u_i$. Then $T_1=T_2$ almost everywhere on $C$.
+\end{itemize}
+\end{proposition}
+
+By (a) the functions $u_1$ and $u_2$ in (b) have the same transport rays in $K$; the words \emph{almost every} in (b) refer to the measure $\varrho$ of Lemma~\ref{lem:needles}. So the function $u$ of Theorem~\ref{thm:monge} is unique up to an additive constant on $K$, and $T$ is the only map with the first property in Theorem~\ref{thm:monge}(a) that is nondecreasing on almost every transport ray.
+
+\begin{proof}
+(a) Let $w=u_1-u_2$. For $\gamma_1$-almost all $(x,y)$ we have $u_1(x)-u_1(y)=|x-y|\ge u_2(x)-u_2(y)$, so $w(x)\ge w(y)$. In the same way $w(x)\le w(y)$ for $\gamma_2$-almost all $(x,y)$. Hence for every $r\in\R$
+\begin{align*}
+\mu(\{w>r\})=\gamma_1(\{w(y)>r\})&\le\gamma_1(\{w(x)>r\})=\mu_C(\{w>r\})\\
+&=\gamma_2(\{w(x)>r\})\le\gamma_2(\{w(y)>r\})=\mu(\{w>r\}).
+\end{align*}
+So all these numbers are equal, and $\gamma_1(\{w(y)\le r<w(x)\})=0$ for every rational $r$. Therefore $w(x)=w(y)$ for $\gamma_1$-almost all $(x,y)$. It follows that $u_2$ and $v=\frac12(u_1+u_2)$ satisfy \eqref{eq:gammau} with $\gamma=\gamma_1$. By Lemma~\ref{lem:needles}(a) and Lemma~\ref{lem:rays}(a), applied to $u_1$, $u_2$ and $v$, we have $|\nabla u_1|=|\nabla u_2|=|\frac12(\nabla u_1+\nabla u_2)|=1$ almost everywhere on $K$. So $\nabla u_1=\nabla u_2$ almost everywhere on $K$, and the Lipschitz function $w$ is constant on $K$.
+
+(b) Let $\gamma_i$ be the image of $\mu_C$ under $x\mapsto(x,T_i(x))$. By (a) we may assume that $u_1=u_2=u$ on $K$. By Lemma~\ref{lem:needles}(a), applied to $(u,\gamma_i)$, $T_i(x)\in\pi(x)$ for $\mu$-almost every $x\in C$. So for $\nu$-measurable $\mathcal G\subset\mathcal R$ and rational $r$
+\[
+\mu_C(\{x\in\pi^{-1}(\mathcal G):u(T_i(x))<r\})=\mu(\pi^{-1}(\mathcal G)\cap\{u<r\}).
+\]
+By \eqref{eq:disint}, for $\varrho$-almost every $I$ the map $T_i$ pushes $\theta^{-1}\mu_I(\,\cdot\cap C)$ forward to $\mu_I$, where $\theta=\mu(C)$. The measures $\mu_I$ depend only on $u$ and $\mu$, and a nondecreasing map with this property is unique up to null sets. So $T_1=T_2$ almost everywhere on $C$.
+\end{proof}
+
+\subsection{Remarks}\label{sec:monge-remarks}
+
+\begin{remark}[two examples]\label{rem:monge-ball}
+(a) \emph{Equality.} Let $\mu$ be the uniform probability measure on the unit ball $K$ of $\R^n$, let $C=\{|x|\le s\}$, $0<s<1$, and let $A=\{x\in K:|x|\le1-\delta+\delta s\}$. Then $u(x)=-|x|$, the transport rays are the radii, and $T(x)=x/s$. Let $x\in C$ and $y\in[x,T(x)]$. If $y\in A$, then $[x,y]\subset A$. If $y\notin A$, then $\mes(A\cap[x,y])=1-\delta+\delta s-|x|$, and this is at least $(1-\delta)(\frac{|x|}s-|x|)\ge(1-\delta)|x-y|$, because $|x|\le s$. So \eqref{eq:Iae} holds, and $\mu(A)=(1-\delta+\delta s)^n=\varphi_{1/n,\delta}(\mu(C))$. Hence for $\kappa=\frac1n$ the bound in Theorem~\ref{thm:monge}(b) cannot be improved.
+
+(b) \emph{Whole segments do not suffice.} The map $\hat T(x,y)=(T(x),y)$ of Corollary~\ref{cor:product} is also Monge's map from $\hat\mu_{\hat C}$ to $\hat\mu$. Indeed, $T(x)\le x$, so $|z-\hat T(z)|=u(z)-u(\hat T(z))$ for $u(x,y)=x$, and $\hat T$ is nondecreasing on the transport rays of $u$, which are parallel to the $x$-axis. So for every $n\ge2$ the initial pieces in \eqref{eq:Iae} cannot be replaced by the whole segments $[x,T(x)]$.
+\end{remark}
+
+\begin{remark}[transport and localization]\label{rem:monge-loc}
+(a) The transport rays are determined by a transport problem, and by Proposition~\ref{prop:monge-unique} they are determined by $\mu$ and $C$. In this respect Theorem~\ref{thm:monge} differs from a localization by bisection, where many choices are made. But the inequality is proved on each ray separately, and then it is integrated. This is the structure of a localization argument, and no estimate for $T$ across the rays, for example of its Jacobian in $\R^n$, is used.
+
+(b) That there is some map with the property in Theorem~\ref{thm:monge}(b) is not surprising. Suppose that $\mu$ is an average of $\kappa$-concave probability measures on lines that all give $C$ the mass $\mu(C)$. If the monotone plans on these lines form together a measurable map, then this map has the property, by Lemma~\ref{lem:oneae}. The point of Theorem~\ref{thm:monge} is that a classical map has it for every $\mu$ and $C$, whereas the Knothe map and the Brenier map do not (Theorem~\ref{thm:highdim}).
+
+(c) In the published version of \cite{Kla} Klartag states the sharp dilation inequality for geodesically convex weighted Riemannian manifolds of class $\mathrm{CD}(0,N)$ and of total mass one, $N\in(-\infty,0)\cup[n,\infty]$ \cite[\S5.3, (2)]{Kla}; for smooth densities on convex sets in $\R^n$ this is \eqref{eq:main} with $\kappa=\frac1N\le\frac1n$. He writes that dilations on manifolds were suggested to him by Bobkov, and that the inequality follows by a direct generalization of the proofs in \cite{BN} and \cite{Fra}; we understand this as a proof with his needles in place of the localization theorems in $\R^n$. Tsuji \cite{Tsu} studies dilation inequalities on manifolds with these needles. He fixes on every needle the proportion of the set that is dilated, which is $K\setminus A$ in our notation, and not the proportion of $C$ \cite[\S3.2 and \S4]{Tsu}, and he recovers Klartag's inequality with the decreasing rearrangement of \cite{NSV,BN} as the one-dimensional step \cite[Remark~4.2]{Tsu}. Neither of them considers the information \eqref{eq:I2}. For $C\subset A_\delta$ one can also apply Theorem~\ref{thm:T1} on the rays instead of Lemma~\ref{lem:oneae}.
 \end{remark}
 
 \section{Open problems}\label{sec:open}
 
 \begin{problem}[transference plans in higher dimensions]\label{prob:highdim}
-Is there a proof of \eqref{eq:main} by transference plans for $n\ge2$? For the Knothe map and for the Brenier map from $\mu_C$ to $\mu$ the information \eqref{eq:I2} is not sufficient, by Theorem~\ref{thm:highdim}. This leaves at least the following two possibilities.
+Is there a proof of \eqref{eq:main} for $n\ge2$ by transference plans that does not decompose $\mu$ into needles? For Monge's map the information \eqref{eq:I2} is sufficient, but our proof uses the transport rays as needles (Theorem~\ref{thm:monge}). For the Knothe map and for the Brenier map it is not sufficient (Theorem~\ref{thm:highdim}). This leaves at least the following two possibilities.
 \begin{itemize}
 \item[(a)] \emph{More information on $A$.} Let $C\subset A_\delta$ be compact, and let $T$ be the Knothe map or the Brenier map from $\mu_C$ to $\mu$. Can one prove $\mu(A)\ge\varphi_{\kappa,\delta}(\mu(C))$ by means of $T$ if one also uses the density of $A$ on segments through the points of $C$ that are not initial pieces of transport segments? Which segments suffice?
-\item[(b)] \emph{Other maps.} Are there maps $T$ from $\mu_C$ to $\mu$, defined in terms of $\mu$ and $C$ only, for which the implication \eqref{eq:implication} is true and can be proved without a decomposition into needles (compare Remark~\ref{rem:needlesK})?
+\item[(b)] \emph{Other proofs and other maps.} Can Theorem~\ref{thm:monge}(b) be proved without a decomposition into needles? Are there other maps $T$ from $\mu_C$ to $\mu$, defined in terms of $\mu$ and $C$ only, for which the implication \eqref{eq:implication} is true and can be proved in this way?
 \end{itemize}
 \end{problem}
 
@@ -1244,6 +1450,8 @@ Describe the sets $C=\{x\in K:x_2\ge h(x_1)\}$ in the plane for which the implic
 The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \begin{thebibliography}{Bob03}
+
+\bibitem[Amb]{Amb} L.~Ambrosio, \emph{Lecture notes on optimal transport problems}, in: Mathematical Aspects of Evolving Interfaces, Lecture Notes in Math. \textbf{1812}, Springer, Berlin, 2003, 1--52.
 
 \bibitem[BM]{BM} S.~G.~Bobkov and J.~Melbourne, \emph{Hyperbolic measures on infinite dimensional spaces}, Probab. Surv. \textbf{13} (2016), 57--88; arXiv:1405.2961.
 
@@ -1261,13 +1469,19 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 
 \bibitem[Bre]{Bre} Y.~Brenier, \emph{Polar factorization and monotone rearrangement of vector-valued functions}, Comm. Pure Appl. Math. \textbf{44} (1991), no.~4, 375--417.
 
+\bibitem[CFM]{CFM} L.~A.~Caffarelli, M.~Feldman and R.~J.~McCann, \emph{Constructing optimal maps for Monge's transport problem as a limit of strictly convex costs}, J. Amer. Math. Soc. \textbf{15} (2002), no.~1, 1--26.
+
 \bibitem[CGS]{CGS} G.~Carlier, A.~Galichon and F.~Santambrogio, \emph{From Knothe's transport to Brenier's map and a continuation method for optimal transport}, SIAM J. Math. Anal. \textbf{41} (2010), no.~6, 2554--2576; arXiv:0810.4153.
+
+\bibitem[EG]{EG} L.~C.~Evans and W.~Gangbo, \emph{Differential equations methods for the Monge--Kantorovich mass transfer problem}, Mem. Amer. Math. Soc. \textbf{137} (1999), no.~653.
 
 \bibitem[FG]{FG} M.~Fradelizi and O.~Gu\'edon, \emph{A generalized localization theorem and geometric inequalities for convex bodies}, Adv. Math. \textbf{204} (2006), no.~2, 509--529.
 
+\bibitem[FM]{FM} M.~Feldman and R.~J.~McCann, \emph{Uniqueness and transport density in Monge's mass transportation problem}, Calc. Var. Partial Differential Equations \textbf{15} (2002), no.~1, 81--113.
+
 \bibitem[Fra]{Fra} M.~Fradelizi, \emph{Concentration inequalities for $s$-concave measures of dilations of Borel sets and applications}, Electron. J. Probab. \textbf{14} (2009), no.~71, 2068--2090; arXiv:0807.0080.
 
-\bibitem[Kla]{Kla} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc. \textbf{249} (2017), no.~1180; arXiv:1408.6322. Theorem numbers refer to the arXiv version.
+\bibitem[Kla]{Kla} B.~Klartag, \emph{Needle decompositions in Riemannian geometry}, Mem. Amer. Math. Soc. \textbf{249} (2017), no.~1180; arXiv:1408.6322. The numbers of theorems, lemmas and definitions refer to the arXiv version; \S5.3, (2) refers to the published version (the inequality is not in the arXiv version).
 
 \bibitem[Kno]{Kno} H.~Knothe, \emph{Contributions to the theory of convex bodies}, Michigan Math. J. \textbf{4} (1957), 39--52.
 
@@ -1278,6 +1492,10 @@ The proofs in this paper were generated using Grok Bot using Grok Build.
 \bibitem[NSV]{NSV} F.~Nazarov, M.~Sodin and A.~Volberg, \emph{The geometric Kannan--Lov\'asz--Simonovits lemma, dimension-free estimates for volumes of sublevel sets of polynomials, and distribution of zeroes of random analytic functions}, arXiv:math/0108212; published in Algebra i Analiz \textbf{14} (2002), no.~2, 214--234; English transl. in St. Petersburg Math. J. \textbf{14} (2003), no.~2, 351--366. Page numbers refer to the arXiv version.
 
 \bibitem[Tsu]{Tsu} H.~Tsuji, \emph{Dilation type inequalities for strongly-convex sets in weighted Riemannian manifolds}, Anal. Geom. Metr. Spaces \textbf{9} (2021), no.~1, 219--253; arXiv:2104.04705.
+
+\bibitem[TW]{TW} N.~S.~Trudinger and X.-J.~Wang, \emph{On the Monge mass transfer problem}, Calc. Var. Partial Differential Equations \textbf{13} (2001), no.~1, 19--31.
+
+\bibitem[Vil]{Vil} C.~Villani, \emph{Topics in Optimal Transportation}, Grad. Stud. Math. \textbf{58}, Amer. Math. Soc., Providence, RI, 2003.
 
 \end{thebibliography}
 

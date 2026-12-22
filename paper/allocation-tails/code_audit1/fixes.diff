@@ -1,11 +1,11 @@
 --- a/main.tex	2026-12-22 15:28:24.476243924 +0000
-+++ b/main.tex	2026-12-22 15:28:24.488243898 +0000
++++ b/main.tex	2026-12-22 15:30:28.044012808 +0000
 @@ -280,7 +280,7 @@
  (The set $\Omega_*$ in \cite{GB} is defined by the property that there are no gradient curves from saddles to saddles and by further properties which are not needed here.) By (E1), (E2) and the invariance under translations, for each fixed $z$ almost surely $z$ is neither a zero nor a critical point, and $z$ belongs to a basin.
  
  \subsection{Local maxima}\label{ss:max}
 -The point process of the local maxima of $U$ is stationary with intensity $\frac1{3\pi}$ (\cite[Theorem~1]{Abr22}, \cite[Theorem~A]{GB}). We need its second moment. (All moments are finite by a general theorem of Gass and Stecconi \cite{GS24}; for the second one there is a short proof.)
-+The point process of the local maxima of $U$ is stationary with intensity $\frac1{3\pi}$ (\cite[Theorem~1]{Abr22}, \cite[Theorem~A]{GB}). We need its second moment. It is finite by a general theorem of Gass and Stecconi \cite[Theorem~1.1]{GS24} and by the two-point estimates of Haimi, Odelius and Romero \cite[Theorem~1.1]{HOR25}; there is also a short proof.
++The point process of the local maxima of $U$ is stationary with intensity $\frac1{3\pi}$ (\cite[Theorem~1]{Abr22}, \cite[Theorem~A]{GB}). We need its second moment. It is finite by a general theorem of Gass and Stecconi \cite[Theorem~1.1]{GS24}, and this also follows from the two-point estimates of Haimi, Odelius and Romero \cite[Theorem~1.1]{HOR25}. We give a short proof.
  
  \begin{lemma}\label{l:second}
  Let $X$ be the number of local maxima of $U$ in $[0,1)^2$. Then $\EE X^2<\infty$.
@@ -41,7 +41,7 @@
  L. Gass and M. Stecconi, \emph{The number of critical points of a Gaussian field: finiteness of moments}, Probab. Theory Related Fields \textbf{190} (2024), no.~3--4, 1167--1197, arXiv:2305.17586.
  
 +\bibitem[HOR25]{HOR25}
-+A. Haimi, L. Odelius and J.~L. Romero, \emph{Local repulsion between zeros and critical points of the Gaussian entire function}, preprint, 2025, arXiv:2510.06821.
++A. Haimi, L. Odelius and J.~L. Romero, \emph{Local repulsion between zeros and critical points of the Gaussian Entire Function}, preprint, 2025, arXiv:2510.06821.
 +
  \bibitem[Iva1]{GB}
  Curated by Paata Ivanisvili, \emph{Neighbouring basins of the gradient flow of the Gaussian entire function potential}, companion paper, version~1.1, 2026.

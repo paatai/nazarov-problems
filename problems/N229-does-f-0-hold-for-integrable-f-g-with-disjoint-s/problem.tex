@@ -1,3 +1,4 @@
+% Curated by Paata Ivanisvili
 % Nazarov problem collection, problem N229 (catalog id W001-Q11).
 % Allowed progress labels (keep in sync with targets/<slug>/AUDIT.md):
 %   verified (passed hostile audit and blind reconstruction)
@@ -35,7 +36,8 @@
 (anchor \texttt{\#pr11}; the captures of 2006-09-02, 2008-08-28 and 2010-06-16 are identical); catalog id W001-Q11.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- answer: no; explicit counterexample on the
-circle with $f,g\in L^p$ for all $p<2$, $|f||g|\le2$ and $\int f\bar g\,dm=1$, and one on the line; paper final (passed two independent
+circle with $f,g\in L^p$ for all $p<2$, $|f||g|\le2$ and $\int f\bar g\,dm=1$, and one on the line. The integral is always $0$ if $f\in L^p$ and $g\in L^q$ with $\frac1p+\frac1q\le1$, and this
+condition is sharp. Open: which pairs of disjoint spectra force the integral to be $0$. Paper final (passed two independent
 paper audits). See the section \emph{Our progress} below.
 
 \section{Statement}
@@ -80,10 +82,10 @@ because $f\bar g$ is then odd under $\zeta\mapsto-\zeta$.
 \end{itemize}
 \item \emph{A natural shape for a counterexample} (openness check): $f=1/\bar g$ with $g,1/g\in L^1(\mathbb T)$ and
 $\operatorname{spec}g\cap\bigl(-\operatorname{spec}(1/g)\bigr)=\varnothing$. Then $\operatorname{spec}f=-\operatorname{spec}
-(1/g)$ is disjoint from $\operatorname{spec}g$, $f\bar g\equiv1$, and $\int f\bar g\,dm=1$. No such $g$ is known.
+(1/g)$ is disjoint from $\operatorname{spec}g$, $f\bar g\equiv1$, and $\int f\bar g\,dm=1$. No such $g$ was known; item~(ii) of the section \emph{Our progress} gives examples.
 \item \emph{Most recent confirmation of openness:} none available; the question appears only on the page (2006--2010).
-\item \emph{Best known results now:} the special cases above. In general neither a summation method nor a cut between the
-spectra is available, and the question is open.
+\item \emph{What was known before our work:} the special cases above. In general neither a summation method nor a cut between the
+spectra is available.
 \end{itemize}
 
 \section{Our progress}
@@ -113,7 +115,7 @@ $A=\operatorname{spec}f$ from (i) the mixed system is not complete.
 \item[(v)] \emph{Spectra for which the identity holds.} If $A\subset\Z$ is eventually periodic with nested end patterns (up to a
 finite set, $A$ consists of the $n\ge0$ in a set $R_+$ of residue classes modulo some $N$ and the $n<0$ in a set $R_-$, with
 $R_+\subseteq R_-$ or $R_-\subseteq R_+$), then $\int f\bar g\,dm=0$ whenever $\operatorname{spec}f\subset A$ and
-$\operatorname{spec}g\subset\Z\setminus A$; this covers finite unions of intervals of $\Z$ and periodic sets. Nestedness cannot
+$\operatorname{spec}g\subset\Z\setminus A$; this covers finite unions of intervals of $\Z$, for which the identity also follows from (iv) and results of Urbanik \cite{Ur}, and periodic sets. Nestedness cannot
 be dropped: in (i), $R_+=\{0\}$ and $R_-=\{1\}$ modulo $2$.
 \end{itemize}
 Open: which spectral sets $A$ force the identity; the first undecided eventually periodic case is
@@ -126,8 +128,10 @@ direction of (iv) (a weight for which hereditary completeness fails yields a cou
 characterization of woven completeness by Pai, Rocha and Yu \cite[Theorem~3.7]{PRY}. The novelty checks of both paper audits found no
 earlier weight of this kind, so as far as we can tell a negative answer was not implicit in the literature.
 
-The paper's Remark~6.7 shows that the case $p=2$ of a duality theorem of Cheng, Miamee and Pourahmadi \cite[Theorem~1]{CMP} is false
+Remark~6.7 of our paper shows that the case $p=2$ of a duality theorem of Cheng, Miamee and Pourahmadi \cite[Theorem~1]{CMP} is false
 (verified; see \texttt{paper/nazarov-q11/} and \texttt{targets/nazarov-q11/check\_CMP.md}).
+
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 \noindent Audit record: \texttt{targets/nazarov-q11/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Parseval's identity for
 functions with disjoint spectra fails: an answer to a question of F.~Nazarov} (\texttt{paper/nazarov-q11/main.pdf}, 14~pp.; paper final, passed two
@@ -140,6 +144,7 @@ Wisconsin--Madison (undated; archived 2006--2010),
 \bibitem{Dur} P.~L.~Duren, \emph{Theory of $H^p$ Spaces}, Academic Press, New York, 1970.
 \bibitem{Kat} Y.~Katznelson, \emph{An Introduction to Harmonic Analysis}, 3rd ed., Cambridge University Press, 2004.
 \bibitem{PRY} R.~Pai, I.~Rocha and P.-T.~Yu, \emph{Woven weighted exponentials}, preprint, arXiv:2608.14393 (2026).
+\bibitem{Ur} K.~Urbanik, \emph{A duality principle for stationary random sequences}, Colloq.\ Math.\ \textbf{86} (2000), no.~2, 153--162.
 \bibitem{CMP} R.~Cheng, A.~G.~Miamee and M.~Pourahmadi, \emph{Some extremal problems in $L^p(w)$}, Proc.\ Amer.\ Math.\ Soc.\
 \textbf{126} (1998), no.~8, 2333--2340.
 \end{thebibliography}
