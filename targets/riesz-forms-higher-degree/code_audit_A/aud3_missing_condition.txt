@@ -3,3 +3,4 @@
 (1) d=2, s=1.5 (dl=0.5): L, ratio of the forms, ratio/L^0.5
         4  nan  nan
         8  27.2170  9.6227
+       16  38.5420  9.6355

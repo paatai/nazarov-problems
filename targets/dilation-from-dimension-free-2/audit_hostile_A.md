@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A: "from the dimension-free dilation inequality to the sharp one" (N104, second target)
 
-**STATUS: DRAFT, NOT FINAL. Do not record.** (05:37 PT: my test of the operation ♯ with 60 random sets gave a smallest quotient μ(A)/μ(A^♯)^δ of 0.985 < 1. It is not yet known whether this is an error of my discretization or a violation of Theorem 2, item 6. The verdict on Theorem 2 below is suspended until this is settled.)
+**STATUS: FINAL.** (Between 05:37 and 06:13 PT the verdict on Theorem 2 was suspended because of a quotient below 1 in my own numerical test. It was an error of the test; see Section 5, item 4. The verdict is VALID.)
 
 Audited version: `constructor_A.md`, md5 `e7ab5448481701650becb1291776c27c`, with `MAIN_READY.txt`. The proofs of Theorems 1 and 2 and of Proposition 3 were read first in the version d16db0fc… and compared with the audited one by a line-by-line comparison of the files; they are identical. Not opened: `blind_statements_A.md` (the audit rules forbid files `blind_*`), so the wording of the "items 1–7" was taken from §§6, 7, 12 of the constructor's file; the constructor's scripts were not used.
 
@@ -12,7 +12,7 @@ Audited version: `constructor_A.md`, md5 `e7ab5448481701650becb1291776c27c`, wit
 |---|---|
 | Lemma 1, Lemma 2, Proposition 4 | VALID (Lemma 2 is a case of a known theorem, fix 5) |
 | Theorem 1 (a), (b) | VALID |
-| Theorem 2, items 1–7 | VALID |
+| Theorem 2, items 1–7 | VALID (proof read line by line; item 6 for n = 1 also tested exactly, Section 5) |
 | Proposition 3 | VALID |
 | Corollary 5 | VALID WITH FIXES as a statement (fix 1); it is **not** a derivation of (1.3) from (1.1) (Section 2.3) |
 | Proposition 6 and the insertion argument, n = 1 | VALID; but see 2.2 for what they are worth |
@@ -102,7 +102,7 @@ The proof of `t:ext` is that of Proposition 3 and Corollary 5 with the splitting
 
 ## 5. Numerical tests
 
-Own program: `code_audit_A/lp_and_sharp.py` (the constructor's scripts were neither used nor run). Nothing here is part of a proof.
+Own programs in `code_audit_A/`: `lp_and_sharp.py`, `exact_sharp.py`, `exact_sharp_hp.py` (the scripts of the constructor and of the writer of the paper were neither used nor opened). Nothing here is part of a proof.
 
 1. *Linear program* (minimize ∫α, 0 ≤ α ≤ 1, α = 1 on (0,u); 160 cells, 47 slopes, 26 right and 2 left end points of truncated exponentials). By localization it is enough to test truncated exponentials. The optimum agrees with u^δ in 6 digits for (δ,u) = (0.3,0.2), (0.5,0.05), (0.5,0.5), (0.7,0.2), (0.7,0.8).
 2. *Proposition 4.* The density has a closed form, which I found while checking it: substituting t = v/(1+v), y = uv in the definition gives α_δ(r) = I_τ(δ,1−δ), τ = u(1−r)/(r(1−u)) for r ≥ u, with the regularized incomplete beta function I. It agrees with the definition up to 2·10^{−12}. (4.1) was tested for 600 random log-concave f (minima of affine functions as logarithms, random supports) on grids with 2000, 8000 and 32000 points: smallest quotient 1.00000.
@@ -110,7 +110,7 @@ Own program: `code_audit_A/lp_and_sharp.py` (the constructor's scripts were neit
 4. *Theorem 2, item 6, n = 1.* **Two earlier versions of my own test gave quotients μ(A)/μ(A^♯)^δ down to 0.981 and 0.985, i.e. an apparent violation. Both were errors of the test, and the point is settled:** (a) the first version computed A^♯ and μ on a grid with 200 points; (b) the second one used exact integrals, but its test measures never started exactly at a left end point of an interval of B, where the supremum in (6.1) is attained. In both cases only finitely many instances of (6.1) were tested, so A^♯ came out too large and the quotient too small. Example for (b): B = (0.16559,0.36711)∪(0.93224,0.95774), δ = 0.52660. The point x = 0.5225 was counted as a point of A^♯; the true supremum in (6.1) is 1.0219 > 1, attained for y = 0.16559. The correct component begins at 0.548275.
 
    *Exact test* (`code_audit_A/exact_sharp.py`; written without looking at the writer's test). Let B be a finite union of intervals [b_i,e_i) in K = (0,1), and Φ(P,a,b) = P+a−P^δ(P+a+b)^{1−δ}. With R = P/(P+a+b): ∂_PΦ = 1−δR^{δ−1}−(1−δ)R^δ ≤ 0, ∂_aΦ > 0, ∂_bΦ < 0. For a log-affine ν (enough by localization) (6.1) is Φ ≥ 0 with P = ν([x,z]), a = ν(A∩[y,x)), b = ν(B∩[y,x)). By the signs it is enough to take z = 1 and y = b_i < x; the slope is the only parameter left. If [x,x′) ⊂ A, the condition for y < x implies the one for x′; so in every gap of B the set D_* is one interval, and its end points are found by bisection. In the same way μ(A) ≥ μ(D_*)^δ has to be tested only for log-affine μ whose support begins at a left end point and stops at a right end point of an interval of B or of D_*. So there is no grid in the set, in the condition or in the measures; only one-dimensional minimizations over the slope. The number printed is Φ relative to P(a+b)/P; it must be ≥ 0, and 0 is attained (equality in (6.1) at the end points of D_*).
-   Results: on the four sets for which the earlier tests failed the smallest margin is 0 up to rounding. RANDOM200 HP The components of A_δ (38 in 12 random sets) are all contained in those of D_*, as item 1 says. The corrected grid test also gives 1.00000000 as its smallest quotient (15 sets, 900 densities).
+   Results: on the four sets for which the earlier tests failed the smallest margin is 0 up to rounding. In 178 random sets with 1–5 intervals (200 were drawn; A^♯ was empty for the others) equality is attained in every one, and the smallest margin in double precision is −4.8·10^{−11}, at slopes ≈ 2·10⁵, where an error of 10^{−16} in an end point has this effect. The two sets with the most negative values were recomputed with 60 digits (`code_audit_A/exact_sharp_hp.py`): their smallest margins are +4.9·10^{−25} and +3.0·10^{−25}. The components of A_δ (38 in 12 random sets) are all contained in those of D_*, as item 1 says. The corrected grid test also gives 1.00000000 as its smallest quotient (15 sets, 900 densities).
 5. *Failure of (E0) for ♯* (Section 2.5): for u = 0.2, δ = 0.5 and x = 0.15, 0.19 ∈ D the supremum of the left side of (6.1) is 1.0000 on (0,1), and 1.018, 1.029 after (0,1) is prolonged to (−10,1) by points of the set. So x is lost.
 
 ## 6. Literature
@@ -121,4 +121,4 @@ Source: Zap. Nauchn. Sem. POMI 351 (2007), 54–78, read in the copy on the firs
 
 ## 7. Record
 
-Times are Pacific time, 22 December 2026. 05:05: first look; the files did not have the announced md5, the coordinator was told; 05:10: the version e7ab5448… was named by the coordinator. The names of files in two working folders of other people under `/tmp` were listed; nothing in them was opened. No blind reconstruction and no `blind_*` file was opened.
+Times are Pacific time, 22 December 2026. 05:05: first look; the files did not have the announced md5, the coordinator was told; 05:10: the version e7ab5448… was named by the coordinator. The names of files in two working folders of other people under `/tmp` were listed; nothing in them was opened. No blind reconstruction and no `blind_*` file was opened before this report was final. 05:37: a test of the operation ♯ with 60 random sets gave 0.985; a corrected version gave 0.981 on another set (05:49); the cause was found at 05:52 and removed; exact test 05:55–06:13. The writer's note on the same point (`STATUS.md` of the paper, a few lines) was read at 05:54, when the cause was already known.

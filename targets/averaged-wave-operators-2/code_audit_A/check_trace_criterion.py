@@ -36,10 +36,10 @@ for p in (0.5, 0.2, 0.1, 0.03, 0.01, 0.003, 0.001):
     x, m = bits(J, [p] * J)
     print(f"  p={p:6.3f}  points={len(x):5d}  tau_N:", " ".join(f"{tau(x, m, 2 ** k):.4f}" for k in range(3, 8)))
 
-print("eta_j = min(1/2, 1/j^2) for j<=5, then 0.02 (window of small digits):")
+print("four fair digits, then P(xi_j=1)=0.002 (one block of scales with comparable pairs, then a block without):")
 probs = [0.5] * 4 + [0.002] * (J - 4)
 x, m = bits(J, probs)
-print("  digits 1-4 fair, digits 5-11 almost constant: tau_N for N=2^1..2^9:", " ".join(f"{tau(x, m, 2 ** k):.3f}" for k in range(1, 10)))
+print("  tau_N for N=2^1..2^9:", " ".join(f"{tau(x, m, 2 ** k):.3f}" for k in range(1, 10)))
 
 print("Cantor measure (ratio 1/3), 3^10 scale, N=3^2..3^7 (must stay bounded below):")
 y = np.zeros(1)
