@@ -82,7 +82,7 @@ int_G kappa u dA = 2 pi int_{min V}^{t_1} N(s) ds >= 2 pi (t_1 - min_G V). So
 Now let T -> infinity. On Gamma = {U = t_1} we have |z| = T(1 + O(1/T)) and |grad U| = (m/T)(1 + O(1/T)), and the flux of grad U through Gamma is 2 pi m. So int_Gamma |grad U| log|grad U| dl + 2 pi t_1 -> 2 pi m log m. This is (3.1).
 Finally min U <= U(z_*) <= m log(2R) for z_* in supp rho. QED
 
-(Check: rho = 1 on the unit disc gives equality, both sides are pi log pi - pi/2. The proof also gives the exact form of (3.1), with + int_{min U}^infinity (N(s) - 1) ds on the right. `code_blind_B/check_log_inequality.py` compares it with quadrature for 12 random sums of Gaussians, with up to 3 components:
+(Check: rho = 1 on the unit disc gives equality, both sides are pi log pi - pi/2. If the critical points of U are nondegenerate, the proof gives equality in (3.1) after adding int_{min U}^infinity (N(s) - 1) ds on the right. `code_blind_B/check_log_inequality.py` compares it with quadrature for 12 random sums of Gaussians, with up to 3 components:
 the two sides agree to within 0.005, and in the one case that I refined the gap decreased to 5e-5. This is a sanity check, not part of the proof.)
 
 **Proposition 3.2 (positive case).** Let V be open and W in V compact. Let f_1 be in L^infinity_loc(V), let dbar f_1 = mu_1 be a positive Radon measure on V, and suppose |f_1(z)| <= w(dist(z,W)) for a.e. z near W, where w is nondecreasing and w(r) -> 0 as r -> 0. Then mu_1(W) = 0.

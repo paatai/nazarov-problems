@@ -1,0 +1,113 @@
+% Curated by Paata Ivanisvili
+% Text for the sheet N123 (problems/N123-restricted-versions-of-the-homothety-conjecture/problem.tex): the planar theorem
+% (Theorem 3 of constructor_A.md).  Only macros of the sheet's preamble are used.  The blocks 1-7 (and 4b) say what they replace.
+% The status words are those for the time after the blind reconstruction has passed; before that write "claimed, audit pending".
+% Coordinator: ROLES.md prescribes a disclosure sentence for sheets with new proofs; put it at the place marked [DISCLOSURE].
+% If the theorems on bodies with rotational symmetry pass, insert them at the places marked [REVOLUTION].
+
+%%%%%%%%%% BLOCK 1: replaces the line "Literature status" %%%%%%%%%%
+\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}): for a single $D$ only local results were known (near ellipses, or $D$ small
+depending on $K$).\\
+
+%%%%%%%%%% BLOCK 2: replaces the lines "Our progress" on the first page %%%%%%%%%%
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: if $K\subset\R^2$ is an origin-symmetric convex body
+and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is assumed.
+% [REVOLUTION] one sentence on bodies with rotational symmetry in R^n
+The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses) are special cases of this theorem;
+they were proved before it by different, quantitative methods --- see the section \emph{Our progress} below.
+
+%%%%%%%%%% BLOCK 3: replaces the last sentence of "Precise restatement" ("Other restricted versions ... are also open.") %%%%%%%%%%
+Other restricted versions suggested by the same sentence (restrictions on $D$ or $\lambda$ for non-symmetric bodies; the analogous questions in $\R^n$,
+$n\ge3$) are different questions; see the end of the section \emph{Our progress}.
+
+%%%%%%%%%% BLOCK 4: new item at the end of the list in Section "Previous results" %%%%%%%%%%
+\item \textbf{One-parameter families and outer billiards.} $K^D=\lambda K$ means that $\partial K$ is an invariant curve of the outer billiard about the table
+$\lambda K$. Known rigidity results assume families: a table whose exterior is foliated by invariant curves is an ellipse (Bialy \cite{Bia24}); a convex curve $\gamma$
+with a parametrisation such that for every small $c$ the chords from $\gamma(x)$ to $\gamma(x+c)$ cut off a constant area is a conic (Arnold--Tabachnikov
+\cite{AT21}); a strictly convex planar body of class $C^1$ all of whose illumination bodies are homothetic to it with a common centre is an ellipse
+\cite{JC15}. A single invariant curve not homothetic to the table is no restriction: for origin-symmetric $K$ with $\partial K$ strictly convex and $C^1$, $\partial K$ is an
+invariant curve of the outer billiard about each $K^D$, $D<\frac12$. For the body of buoyancy Shaw \cite{Sha26} announced the local result near the disc, without symmetry.
+
+%%%%%%%%%% BLOCK 4b: replaces the last sentence of the item "The limit D -> 1/2" ("The openness check suggests that ... does not exclude.") %%%%%%%%%%
+The theorem in the section \emph{Our progress} shows that the non-elliptic Radon bodies do not continue to symmetric solutions with $D<\frac12$.
+
+%%%%%%%%%% BLOCK 5: new beginning of the section "Our progress" (replaces its first line; the old quote follows after BLOCK 6) %%%%%%%%%%
+\section{Our progress}
+verified (passed hostile audit and blind reconstruction) --- solved: the answer to the Question is yes.
+
+\begin{quote}
+\textbf{Answer: yes.} \emph{Theorem (one density, all origin-symmetric planar bodies).} Let $K\subset\R^2$ be a convex body with $K=-K$. If $K^D=\lambda K$
+for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse.
+
+Both hypotheses are needed. Without symmetry the statement is false \cite[Theorem~1.2]{ANRSY26}. For $D=\frac12$ one has $K^{1/2}=\{0\}$ for every $K=-K$, and the limiting
+equation $h_K(\theta)\rho_K(\theta+\frac\pi2)=\mathrm{const}$ has all Radon bodies as solutions. In terms of outer billiards: if the outer billiard about a strictly convex table
+$L=-L$ has the invariant curve $s\,\partial L$ for one $s>1$, then $L$ is an ellipse.
+
+% [REVOLUTION] statements of the theorems for bodies invariant under O(p) x O(q)
+
+% [OPTIONAL: only after a separate check of Theorem 3' in Section 7 of audit_hostile_B.md]
+% The proof gives more: if $K=-K$ is a planar convex body and $K^D$ is a linear image of $K$ for one $D\in(0,\frac12)$, then $K$ is an ellipse.
+
+\emph{Outline of the proof.} Let $e(\varphi)=(\cos\varphi,\sin\varphi)$, $e'(\varphi)=(-\sin\varphi,\cos\varphi)$, let $h$ and $\rho$ be the support and the radial function of $K$, and
+$Q=\rho^2$. They have period $\pi$, and we count on the circle $S=\R/\pi\Z$.
+
+\emph{1. The equation.} By a theorem of Meyer and Reisner \cite[Theorem~3]{MR91} every support line of $K^D$ cuts off the area $D\,\mathrm{vol}_2(K)$, $K^D$ is strictly convex, and each support line
+touches $K^D$ at the midpoint of its chord. (In the plane this is short: by concavity, the reflection of the cut-off cap in the midpoint of its chord is contained in $K$.) So
+$K^D=\lambda K$ says that the chord of $K$ with normal $e(\varphi)$ at the level $\lambda h(\varphi)$ has the ends $E_\pm=\lambda X\pm\ell e'$, where $X=he+h'e'$ is the point of $\partial K$ with
+normal $e(\varphi)$. Hence $|E_+|^2-|E_-|^2=4\lambda\ell h'$. The equation is invariant under $SL(2)$.
+
+\emph{2. Regularity.} $K$ is strictly convex, because $K^D$ is. If $K$ had a corner $p$, all chords for the normals at $p$ would have the midpoint $\lambda p$, and by $K=-K$ the curve
+$\partial K$ would contain an arc $\Gamma$ and its translate $\Gamma-2\lambda p$; this is impossible for a strictly convex body. So $\partial K$ is $C^1$, $E_\pm$ are $C^1$ functions of $\varphi$ by the
+implicit function theorem, and so is $X=(E_++E_-)/(2\lambda)$; thus $h\in C^2$, and strict convexity gives $h+h''>0$. The polar angles $\alpha_\pm(\varphi)$ of $E_\pm(\varphi)$ are strictly
+increasing $C^1$ functions, and $0<\alpha_+-\alpha_-<\pi$ because $\lambda>0$: they are different points of $S$.
+
+\emph{3. Critical points.} The functions $h'$ and $Q'$ have the same zeros on $S$ and the same sign between them. By the first step, $\varphi$ is a zero if and only if
+$F(\varphi):=Q(\alpha_+(\varphi))-Q(\alpha_-(\varphi))=4\lambda\ell h'$ vanishes.
+
+\emph{4. Main step.} Suppose that $h'$ has only two sign changes on $S$ and that $h$ is not constant on any interval. Then $Q$ is strictly increasing on an arc $A$ and strictly decreasing on
+the complementary arc $B$. At a critical point $\varphi$ of $h$ the function $Q$ takes the same value at the two different points $\alpha_\pm(\varphi)$, so one of them is in $A$ and the other in $B$. As $\alpha_+$ and $\alpha_-$
+increase, $F$ is strictly monotone on the interval of all $\varphi$ with $\alpha_-(\varphi)\in A$, $\alpha_+(\varphi)\in B$, and also on the interval of all $\varphi$ with $\alpha_-(\varphi)\in B$, $\alpha_+(\varphi)\in A$. So $h$ has
+exactly two critical points on $S$, and $F'\ne0$ there, i.e.\ both are non-degenerate.
+
+\emph{5. The group.} Let $G$ be the set of $T\in SL(2)$ for which $h_{TK}'$ has at most two sign changes on $S$. It is closed, and it contains every $T$ of large eccentricity. Suppose that $K$ is not an
+ellipse. By the fourth step each $T\in G$ is an interior point of $G$, unless $h_{TK}$ is constant on an interval, that is, unless $\partial K$ contains an arc of an ellipse $\{|Tx|=r\}$; modulo rotations this happens only
+for countably many $T$. Modulo rotations $SL(2)$ is a plane, and a plane without a countable set is connected; so $G=SL(2)$. On the other hand, if $T$ is chosen such that $TK$ has the least perimeter,
+then the second Fourier coefficients of $h_{TK}$ vanish (Green \cite{Gre53}); so $h_{TK}'$ is orthogonal to $1,\cos2\varphi,\sin2\varphi$ and has at least four sign changes on $S$, unless it is $0$. As $T\in G$, it is $0$,
+$TK$ is a disc, and $K$ is an ellipse, a contradiction.
+
+% [DISCLOSURE]
+
+\emph{What was known.} For one density: bodies close to an ellipse, for $D$ in a compact subset of $(0,\frac12)$ \cite[Theorem~1.1]{ANRSY26}; every $K$, if $D$ is small depending on $K$
+\cite{Sta06,Sta09,WY11}. For all $D$ in an interval: \cite[Theorem~5.2]{FRSY26}. A 2026 manuscript of Rodriguez Marcondes and Stancu still calls the conjecture open for centrally symmetric
+bodies.
+
+\emph{Credit.} The first step is Dupin's theorem and the theorem of Meyer and Reisner \cite{MR91} (convexity was also proved by K.~Ball, see the remark there). The minimal position in the fifth step is Green's
+\cite{Gre53}, and the count of sign changes is the classical argument behind the Sturm--Hurwitz theorem. The main step and the connectedness argument are new as far as we can tell (searches: arXiv, the works citing
+\cite{MR91,SW94,WY11,JC15}, the literature on outer billiards, and the web).
+
+\noindent\emph{Still open:} the homothety conjecture for one fixed $D$ in $\R^n$, $n\ge3$, for origin-symmetric bodies, where only small $D$ (depending on $K$) and special classes are settled;
+% [REVOLUTION] name the class of bodies with rotational symmetry here
+the body of buoyancy (Question~2 of \cite{Zaw25}) for one density and origin-symmetric planar bodies that are not close to the disc; and restricted versions for planar bodies without symmetry: the
+counterexamples of \cite{ANRSY26} have densities that accumulate at $\frac12$, and we do not know whether there are counterexamples with small $D$.
+\end{quote}
+
+%%%%%%%%%% BLOCK 6: heading for the old text (replaces "verified ... partial result (two passes)." and the bold heading of the old quote) %%%%%%%%%%
+\subsection*{Earlier passes}
+The following results were proved before the theorem above and are now special cases of it. They are kept because their proofs are quantitative and use different methods.
+
+\begin{quote}
+\textbf{Rigidity as $D\to\frac12$ in the $C^2$ topology (first pass), and local rigidity near ellipses, uniform as $D\to\frac12$ (later passes).} Let $h_K$ and
+% ... the old text continues here unchanged ("$\rho_K(\varphi)=\max\{...\}$ be the support and radial functions of $K$ ...") up to the end of "Credit".
+% Delete the old paragraph "Still open: the Question above, ..." : all three items in it are settled by the theorem.
+% In the old "Credit" delete the sentence "A 2026 manuscript of Rodriguez Marcondes and Stancu ... in abstract only." (its text is now accessible, see above).
+
+%%%%%%%%%% BLOCK 7: new bibliography items %%%%%%%%%%
+\bibitem[AT21]{AT21} M.~Arnold, S.~Tabachnikov, \emph{Remarks on Joachimsthal integral and Poritsky property}, Arnold Math. J. \textbf{7} (2021), 483--491,
+DOI 10.1007/s40598-021-00180-0; arXiv:2009.04988.
+\bibitem[Bia24]{Bia24} M.~Bialy, \emph{Integrable outer billiards and rigidity}, J. Mod. Dyn. \textbf{20} (2024), 51--65, DOI 10.3934/jmd.2024002; arXiv:2306.12494.
+\bibitem[Gre53]{Gre53} J.~W.~Green, \emph{Length and area of a convex curve under affine transformation}, Pacific J. Math. \textbf{3} (1953), 393--402, DOI
+10.2140/pjm.1953.3.393.
+\bibitem[JC15]{JC15} J.~Jer\'onimo-Castro, \emph{A characterization of the ellipse related to illumination bodies}, Elem. Math. \textbf{70} (2015), 95--102, DOI
+10.4171/EM/282.
+\bibitem[Sha26]{Sha26} V.~Shaw, \emph{On the homothety conjecture for the body of buoyancy in the Euclidean plane}, recorded lecture, Banff International Research Station (2026),
+DOI 10.14288/1.0452427 (abstract).

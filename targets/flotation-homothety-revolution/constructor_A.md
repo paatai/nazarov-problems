@@ -14,7 +14,7 @@ Curated by Paata Ivanisvili
 > **Theorem 1.** Let `p,q >= 1`, `n = p+q`, and let `K` in `R^n = R^p x R^q` be a convex body invariant under `O(p)xO(q)`. If `K_delta = lambda K` for **one** `delta` in `(0,|K|/2)` and some `lambda > 0`, then `K` is an ellipsoid.
 >
 > *Special cases.* (a) `n = 2` (contained in Theorem 3; the proof here is independent of the one of Theorem 3): every origin-symmetric planar convex body that has an axis of symmetry (a line in which it is mirror symmetric); hence also every origin-symmetric planar convex body `K` with `SK = K` for some linear map `S`, `S^2 = Id`, `S != Id, -Id`.
-> (b) `q = 1`: every origin-symmetric convex body of revolution in `R^n`, `n >= 2`.
+> (b) `q = 1`, `n >= 3`: every origin-symmetric convex body of revolution in `R^n`.
 >
 > **Theorem 2.** Let `K` be as in Theorem 1. If `B_delta(K) = lambda K` for **one** `delta` in `(0,|K|)` and some `lambda > 0`, then `K` is an ellipsoid.
 
@@ -346,3 +346,14 @@ Changed lines on the sheet (only after the audit): status of the Question: answe
 ---
 
 Last change: 16:30 PT. (Version of 16:08 PT, before Theorem 3 was added: md5 b66410070b2338a9e0959671ea900f3f; Sections 1-6 have not changed since.)
+
+## 13. Corrections after the audits (21 December 2026; wording and credits only)
+
+No step of a proof was changed. The texts below replace the corresponding sentences above.
+
+1. *Credits for Theorem 2.* Theorems 1 and 3, and Theorem 2 for `delta != |K|/2`, are new as far as we can tell. Theorem 2 for `delta = |K|/2` is not new: then `B_delta(K)` is the centroid body of `K`, and that only ellipsoids are homothetic to their centroid body is known in the plane (Petty 1955; Balestro-Martini-Shonoda 2019, Theorem 6.2; planar case of Problem 8 of Busemann and Petty), known near the ball for `n >= 3` (Reuter, arXiv:2312.10574, Theorem 1), and proved, in an unrefereed preprint of November 2026 (DOI 10.5281/zenodo.23903157, Corollary 10.3), for all bodies with an unconditional linear image; these include the bodies of Theorem 2. For `delta != |K|/2` the nearest result to Theorem 2 is the lecture DOI 10.14288/1.0452427.
+2. *What was known for Theorem 1.* For a single `delta` that is not small only bodies near ellipses and the unit balls of `l_r^n` (Werner-Ye, Theorem 1 of the arXiv version, every `delta`) were covered.
+3. *What is used from [MR91, Theorem 3]* (hypotheses: `K` a 0-symmetric convex body in `R^n`, `0 < delta < |K|/2`; no smoothness): (a) every support line of `K_delta` cuts off area exactly `delta`; (b) `K_delta` is strictly convex; (d) its boundary points are the centroids of the sections. K. Ball gave an independent proof of the convexity (remark after Theorem 3 there).
+4. *Where the hypothesis `K = -K` enters the proof of Theorem 3.* (i) [MR91]; (ii) in Step 1(b) the function `w` is even; (iii) `h` and `Q` have period `pi`, so that on `S` the function `Q` has one maximum and one minimum (Step 4), and `SL(2)` gives four sign changes on `S` (Step 3(ii)). For bodies that are not symmetric Step 4 fails: the two ends of a chord may lie on two different increasing arcs of `Q`.
+5. *Credit for the extremal position.* J. W. Green, Pacific J. Math. 3 (1953), 393-402: the perimeter of `TK`, `T` in `SL(2)`, is least if and only if the second Fourier coefficients of the support function vanish; the count of sign changes that follows is there, too.
+6. *Clarifications.* Lemma 3, after "By (ii) `|E| <= C phi`": `E` is contained in `K_{tau_-}` minus `K_{tau_+}`, `tau_-+ = (t(phi) -+ R sin phi)/cos phi`. Section 6, choice of the compact set: `f` is continuous on `K_0`, because it vanishes on the relative boundary by strict convexity.

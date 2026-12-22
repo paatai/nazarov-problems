@@ -14,3 +14,19 @@ The homothety conjecture for the bodies of flotation and of buoyancy, for one de
 
 **Launched 16:33 PT, for Theorem 3 only:** hostile audit B (bc-4e3b5e4f), blind reconstruction B at level 1 (bc-23ab9e25) and a second blind reconstruction C (bc-4f5ae4b0); claims in `blind_statements_B.md`. The task of C contained, besides the statement, a hint on the method (look at the action of SL(2) and at an extremal position), so C is not a pure level-1 reconstruction. The coordinator read the
 proof line by line and found no gap; this does not replace the two checks. Nothing is recorded before they have passed.
+
+## Verdict (21 December 2026, 17:06 PT)
+
+**Theorem 3 (plane, K = −K, one density): VERIFIED.** It answers the Question of the sheet N123: yes.
+- Hostile audit B (`audit_hostile_B.md`, md5 5592b100a37031c901e5a5554d9f3268): VALID, no gap; new as far as we can tell; wording fixes W1–W3.
+- Blind reconstruction B (level 1; `blind_reconstruction_B.md`, md5 a404e9e7cb1add4e5fc400df0bc2cd96): VALID, own complete proof with quadratic forms and the Borsuk–Ulam theorem.
+- Blind reconstruction C (`blind_reconstruction_C.md`, md5 f34550616a66e93ef8ea279767c1cbc6; its task contained a hint on the method): VALID, own complete proof with quadratic forms and the largest inscribed ellipse.
+
+**Theorems 1 and 2 (bodies invariant under O(p) × O(q); flotation and buoyancy): VERIFIED.**
+- Hostile audit A (`audit_hostile_A.md`, md5 5cba1bb609f23ff9ac4ea64f674d4003): VALID, no step needs a repair; five fixes of credits and wording. At density 1/2 Theorem 2 is the fixed point problem for the centroid body and is not new (plane: Petty; this class: an unrefereed preprint of November 2026).
+- Blind reconstruction A (level 1; `blind_reconstruction_A.md`, md5 3eaa626589b0e58697effa752d9e5568): VALID, own proofs (identity for quadratic forms, maximum principle).
+
+`constructor_A.md` (md5 now 1021ecacfd89fcd6997dab20575c9281): the fixes are applied (special case (b) of Theorem 1; new Section 13); no step of a proof was changed.
+
+Checked once only, therefore not on the sheet: Theorem 3′ of audit B (K_δ = SK for a linear map S implies that K is an ellipse); `code_audit_A/buoyancy_unconditional.md`.
+Recorded on the sheet N123 and in `problems.yaml` (solved) at 17:06 PT.
