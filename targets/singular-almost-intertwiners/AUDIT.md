@@ -18,3 +18,12 @@ Kapustin's conjecture on finite-rank almost intertwiners of singular unitary ope
 
 ## Coordinator's verdict (16:03 PT)
 **VERIFIED.** Recorded on N013 as a partial result (half), with literature status PARTIALLY SOLVED instead of UNCLEAR. The supplements S1 and S2 were checked by hand by the coordinator and are on the sheet.
+
+## Theorem S (one-sided averages in rank three, Rajchman measure): coordinator's verdict (2026-12-21 17:48 PT): VERIFIED
+
+Statement: there are a singular probability measure μ on the circle whose Fourier coefficients tend to zero and, for every r ≥ 3, a bounded X on L²(μ) with rank(XU − UX) = r such that the averages of U^(−n)XU^n (future) tend weakly to zero, while those of U^nXU^(−n) (past) do not converge.
+
+- Source: paper audit 2 of `paper/almost-intertwiners-singular`, Section 7. Complete proof: `supplement_S.md` (md5 e6081fac413c2e40a94827d8dd9cefb5).
+- Hostile audit S (`audit_hostile_S.md`, md5 f8ce7122610f08d2fe1f495dd36a98f7): VALID, no mathematical fix.
+- Blind reconstruction S, level 1 (`blind_reconstruction_S.md`, md5 b91c7da28200db2df71fd7435c364887 at the time of the verdict): S1 and S2 VALID with a different construction (absolutely continuous densities that converge to a singular Rajchman measure, and a pattern of three functions with a one-sided product of Fourier coefficients). It gives a little more: the future converges without averages.
+- It answers items (c) and (d) of the list "Open" of the sheet. Recorded on N013 (stays partial).

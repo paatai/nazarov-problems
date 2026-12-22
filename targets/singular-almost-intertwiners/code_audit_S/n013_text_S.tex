@@ -1,0 +1,65 @@
+% Curated by Paata Ivanisvili
+% Texts for the sheet N013 (problems/N013-*/problem.tex), after the hostile audit of Theorem S (audit_hostile_S.md).
+% To be used only if the blind reconstruction of Theorem S also succeeds.
+% Base version of the sheet: md5 6a305bfc5427bf3fe241a11ad2268b33
+% Every OLD text occurs exactly once in the base version. No other sentence of the sheet changes.
+% Only macros of the preamble of the sheet are used. Test compilation of the patched sheet: no overfull boxes.
+
+%% ==================================================================
+%% CHANGE 1. Header line "Our progress" (Section before 1)
+%% ---------- OLD ----------
+asymptotically equal for singular unitary operators (for $r\le2$ this is a theorem of Bessonov), and we show that one of them can exist without the other --- see the section \emph{Our progress} below.
+%% ---------- NEW ----------
+asymptotically equal for singular unitary operators (for $r\le2$ this is a theorem of Bessonov); we show that for every $r\ge3$ one of them can exist without the other, also for a measure whose Fourier coefficients tend to zero, which disproves a stronger conjecture of Bessonov and Kapustin --- see the section \emph{Our progress} below.
+
+%% ==================================================================
+%% CHANGE 2. Section "Previous results", item "Kapustin's conjecture": the version for Rajchman measures is added
+%% ---------- OLD ----------
+(In \cite{Ka10} Abel means are used; for bounded sequences this makes no difference, by a theorem of Hardy and Littlewood.)
+%% ---------- NEW ----------
+(In \cite{Ka10} Abel means are used; for bounded sequences this makes no difference, by a theorem of Hardy and Littlewood.) Bessonov and Kapustin also formulate ``a stronger version'' of the conjecture \cite[p.~4 of the arXiv version]{BK15}: if the spectral measure of $U_1$ is absolutely continuous with respect to a Rajchman measure, that is, a measure on $\mathbb T$ whose Fourier coefficients tend to zero, then ``one can expect'' that $U_2^nXU_1^{-n}-U_2^{-n}XU_1^n\to0$ weakly, without averaging.
+
+%% ==================================================================
+%% CHANGE 3. Section "Our progress", the second theorem
+%% ---------- OLD ----------
+\textbf{One averaged wave operator can exist without the other.} There are $\mu$, $U$ and $X$ of the same kind with $\operatorname{rank}(XU-UX)=4$ such that $W_N^+\to0$ weakly, while $W_N^-$ does not converge: $(W_N^-z,1)$ has the limit points $-2\pi$ and $0$. Direct sums give such examples for every rank $r\ge4$.
+\end{quote}
+%% ---------- NEW ----------
+\textbf{One averaged wave operator can exist without the other, for every rank $r\ge3$ and for a Rajchman measure.} There are a singular probability measure $\mu$ on $\mathbb T$ with $\int z^n\,d\mu\to0$ as $|n|\to\infty$ and integers $N_1<N_2<\cdots$ with the following property. For every $r\ge3$ there is a bounded operator $X$ on $L^2(\mu)$ such that, for the operator $U$ of multiplication by $z$ on $L^2(\mu)$, $\operatorname{rank}(XU-UX)=r$ and, in the weak operator topology,
+\[
+W_N^+\to0\quad(N\to\infty),\qquad W_{N_j}^-\to-e^{-2}\,U^{-1},\qquad W_{4N_j}^-\to0\quad(j\to\infty).
+\]
+So $W_N^-$ does not converge. In particular, the stronger version of the conjecture for Rajchman measures is false for every rank $r\ge3$, and it stays false if the averaging is kept. For $r\le2$ one averaged wave operator cannot exist without the other, by Bessonov's theorem.
+\end{quote}
+
+%% ==================================================================
+%% CHANGE 4. Paragraph "What this says about the question"
+%% ---------- OLD ----------
+From rank three on this, too, is false in general; in particular it is false in general for compact $K$, for trace class $K$ and for Hilbert--Schmidt $K$.
+%% ---------- NEW ----------
+From rank three on this, too, is false in general, even if the spectral measures are Rajchman measures, and it may happen that exactly one of the two averaged wave operators exists; in particular the asymptotic equality is false in general for compact $K$, for trace class $K$ and for Hilbert--Schmidt $K$.
+
+%% ==================================================================
+%% CHANGE 5. Outline of the proofs, the paragraph "The second example" (whole paragraph)
+%% ---------- OLD ----------
+\emph{The second example} has the same structure, with $M$ equidistant points and the Toeplitz matrix $\bigl((e^{i\theta(l-j)}-e^{i\vartheta(l-j)})/(l-j)\bigr)_{j\ne l}$, $\theta=M^{-1/2}$, $\vartheta=M^{-1/4}$, on each scale. Up to a uniformly small term, the symbol of this matrix is $-2\pi i$ times the indicator of the arc $\{e^{i\phi}:-\vartheta<\phi<-\theta\}$, which lies on one side of $1$. On the scale $m$ the averages of the future involve the values of the symbol (smoothed by a Fej\'er kernel) at $\phi=R\lambda_m/M_m$, $1\le R\le N$, and the averages of the past those at $\phi=-R\lambda_m/M_m$, $0\le R<N$. The mean of the former is small for every $N$; the mean of the latter is close to $-2\pi i$ for $N\approx\vartheta M_m/\lambda_m$ and small for $N\ge M_m/\lambda_m$. The part of $X$ that comes from finitely many scales is compact and does not contribute to the limits, by Wiener's theorem. Density and the uniform bound $\|W_N^+\|\le\|X\|$ give $W_N^+\to0$ for all pairs of vectors.
+%% ---------- NEW ----------
+\emph{The second example} has the same structure, with other matrices. Let $\sigma$ be the probability measure on $\R$ with the density $\frac2\pi\,y^2(1+y^2)^{-2}$, and let $v(y)=\bigl(\frac{y+i}{y-i}\bigr)^2$. By residues,
+\[
+\Phi(x)=\int\overline{v(y)}\,e^{ixy}\,d\sigma(y)=\begin{cases}0,&x\ge0,\\ \frac23(x^3+6x^2+6x)e^x,&x<0,\end{cases}\qquad
+\Psi(x)=\int\frac{e^{-ixy}}y\,d\sigma(y)=-ixe^{-|x|}.
+\]
+For $a(y)=y\,\overline{v(y)}$, $b(y)=1/y$, $c(y)=-\overline{v(y)}$ the formula for $k$ above gives $k(p,q)=(q-p)\,\overline{v(q)}/p$. On every scale we take a set $D$ of $M$ points of $\R$ that is distributed approximately like $\sigma$, and the matrix with the entries $k(p,q)/(M(q-p))=\overline{v(q)}/(Mp)$, $p\ne q$. It is close to a matrix of rank one, its norm is at most $3$, and its row sums and column sums are small, because $\int\bar v\,d\sigma=\int y^{-1}d\sigma=0$; this is sufficient for the boundedness of $X$. The mean of $\overline{v(q)}\,p^{-1}e^{ix(q-p)}$ over all pairs $(p,q)$ is close to $\Phi(x)\Psi(x)$. The averages of the future involve this function on the scale $m$ at the points $x=n\lambda_m\ge0$, where it is almost zero, and they tend to zero as $m\to\infty$, uniformly in $N$. The averages of the past involve it at the points $x=-n\lambda_m\le0$: for $N=\rho/\lambda_m$ the operator $W_N^-$ is close, in the weak operator topology, to $-iU^{-1}$ times
+\[
+\frac1\rho\int_0^\rho\Phi(-x)\Psi(-x)\,dx=-\frac i3\,\rho^2(4-\rho)\,e^{-2\rho},
+\]
+which is $-ie^{-2}$ for $\rho=1$ and $0$ for $\rho=4$. The part of $X$ that comes from finitely many scales is compact and does not contribute to the limits, by Wiener's theorem. The rank is exactly three, because $1,\mathbf a,\mathbf c$ are linearly independent, and so are $1,\mathbf b,\mathbf a\mathbf b+\mathbf c$ (vary the first two digits). For $r>3$ we add to $X$ a suitable Hilbert--Schmidt operator; for the same reason this does not change the limits, and $\mu$ remains the same.
+
+\emph{The Fourier coefficients.} We choose the $M$ points independently at random with the distribution $\sigma$. By Hoeffding's inequality, with a probability close to one the mean of $e^{ity}$ over $y\in D$ differs from $\int e^{ity}d\sigma(y)=(1-t)e^{-t}$ by at most $M^{-1/8}$ for all $t\in[0,\exp(\sqrt M)]$. Let $M_m=100^mM_0$ with a large number $M_0$. The scales can be chosen such that $1/\lambda_m$ is an integer and $\log(1/\lambda_m)\le C(1+\log M_0)2^m$, so that $(m+1)/\lambda_{m+1}\le\exp(\sqrt{M_m})$. Then for every $n\ge1/\lambda_1$ there is an $m$ with $m\le n\lambda_m\le\exp(\sqrt{M_m})$. The integral $\int z^n\,d\mu$ is a product over all digits, and the factor of the $m$th digit is at most $me^{-m}+M_m^{-1/8}$ in absolute value. Since $m\to\infty$ as $n\to\infty$, we get $\int z^n\,d\mu\to0$. A complete proof is in \texttt{targets/singular-almost-intertwiners/supplement\_S.md}.
+
+%% ==================================================================
+%% CHANGE 6. Items (c), (d) of the list "Open" are answered; (e) becomes (c)
+%% ---------- OLD ----------
+(c) Can one of them exist without the other if the commutator has rank three? (d) The version without averages for Rajchman measures, suggested in \cite{BK15}. (e) A description of the operators $Z$
+%% ---------- NEW ----------
+(c) A description of the operators $Z$
