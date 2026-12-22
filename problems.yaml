@@ -994,7 +994,7 @@ problems:
   - superharmonic functions
   - fixed points
   recorded: '2026-12-22 05:03 PT'
-  recorded_commit: 'fa8f6140'
+  recorded_commit: '71ad6e1b'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -1227,7 +1227,7 @@ problems:
   - square functions
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '69d4f753'
+  recorded_commit: '71ad6e1b'
 - id: N038
   slug: exact-rate-of-decay-of-fav-k-n
   title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
@@ -1360,7 +1360,7 @@ problems:
   - Cantor sets
   - duality by the Fourier transform
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '69d4f753'
+  recorded_commit: '71ad6e1b'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -1446,7 +1446,7 @@ problems:
   - null forms
   - Cantor sets
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '69d4f753'
+  recorded_commit: '71ad6e1b'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -1617,7 +1617,7 @@ problems:
   - lower density
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '69d4f753'
+  recorded_commit: '71ad6e1b'
 - id: N051
   slug: flatness-of-ad-regular-reflectionless-measures-f
   title: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
@@ -1810,7 +1810,7 @@ problems:
   - critical measures
   - S-property
   recorded: '2026-12-21 16:38 PT'
-  recorded_commit: '42c29ba8'
+  recorded_commit: '71ad6e1b'
 - id: N055
   slug: growth-at-infinity-of-nonzero-reflectionless-mea
   title: Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\)
@@ -1869,7 +1869,7 @@ problems:
   - square functions
   - null forms
   recorded: '2026-12-22 00:15 PT'
-  recorded_commit: '69d4f753'
+  recorded_commit: '71ad6e1b'
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
@@ -1935,7 +1935,7 @@ problems:
   - Jones energy
   - T1 theorem
   recorded: '2026-12-22 03:44 PT'
-  recorded_commit: 'fa8f6140'
+  recorded_commit: '71ad6e1b'
 - id: N059
   slug: structure-of-symmetric-measures
   title: Structure of \(\varphi\)-symmetric measures
@@ -3160,7 +3160,7 @@ problems:
   - spherical harmonics
   - Gaussian random fields
   recorded: '2026-12-22 05:15 PT'
-  recorded_commit: 'c9ea2cea'
+  recorded_commit: '71ad6e1b'
 - id: N093
   slug: is-the-nodal-domain-containing-the-origin-a-s-of
   title: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
@@ -3669,7 +3669,7 @@ problems:
   - Borell liftings
   - gamma mixtures
   recorded: '2026-12-07 08:14 PT'
-  recorded_commit: 'c6917181'
+  recorded_commit: '71ad6e1b'
 - id: N105
   slug: a-transport-proof-of-the-sharp-dilation-inequali
   title: a transport proof of the sharp dilation inequalities
@@ -4444,7 +4444,7 @@ problems:
   - HCIZ integral
   - quasipolynomials
   recorded: '2026-12-22 06:42 PT'
-  recorded_commit: 'a7ded645'
+  recorded_commit: '71ad6e1b'
 - id: N126
   slug: level-sets-of-cauchy-integrals-of-measures-proje
   title: 'Level sets of Cauchy integrals of measures: projections and capacity'
@@ -4654,7 +4654,7 @@ problems:
   - multiband signals
   - time-frequency concentration
   recorded: '2026-12-05 23:51 PT'
-  recorded_commit: 'aaeca029'
+  recorded_commit: '71ad6e1b'
 - id: N132
   slug: quantitative-zygmund-theorem-for-a-union-of-two
   title: Quantitative Zygmund theorem for a union of two Zygmund spectra
