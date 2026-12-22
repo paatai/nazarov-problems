@@ -1,0 +1,20 @@
+1. Proposition 7.3: largest quotient; H_psi = 5.934, eps = 0.5
+   p = 1.5  depth  6  quotient <= 0.477
+   p = 1.5  depth  9  quotient <= 0.488
+   p = 1.5  depth 12  quotient <= 0.487
+   p = 1.5  depth 15  quotient <= 0.509
+   p = 2.0  depth  6  quotient <= 0.634
+   p = 2.0  depth  9  quotient <= 0.714
+   p = 2.0  depth 12  quotient <= 0.820
+   p = 2.0  depth 15  quotient <= 0.840
+   p = 3.0  depth  6  quotient <= 1.669
+   p = 3.0  depth  9  quotient <= 2.198
+   p = 3.0  depth 12  quotient <= 3.050
+   p = 3.0  depth 15  quotient <= 2.638
+2. Proposition 7.1(b): log of b^r a psi~(b)/M^r at most -7.88e-02; violations: 0
+3. Lemma 2.1: every random interval lies in an interval of one of the two lattices: True
+   Lemma 2.2 (trees in which every ancestor belongs to the family): largest covered part 0.0527 (<= 0.5)
+4. mu = delta_0, eta_k = 1/k, eps = 0: supremum over cubes with k < 400: 2.584
+4. mu = delta_0, eta_k = 1/k^2, eps = 1: supremum over cubes with k < 400: 7.166
+   Cantor pair: sigma(I)/(2/9)^k = 1.800000, <omega>_I<sigma>_I = 1.800000 (9/5 = 1.8)
+5. Lemma 2.5, p = 2: norm / max(B_1, B_2) at most 1.446 in 200 random examples
