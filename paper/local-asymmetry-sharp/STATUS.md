@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.2 (04:17 PT, 22 December 2026): the preprint of Wang has been read; the paper stays FINAL
+
+One sentence in Section 1.7 ("Higher dimensions") attributed the bound for harmonic functions to an unrefereed preprint as a claim. It now names the author of the result and says that the proofs have been read. New: the version line and one entry of the bibliography ([N227]).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+21 pages. `main.tex` md5 `88e95a2c2febe8351644252d0f6c3d37`, `main.pdf` md5 `7abfab07cca73e6073660c627562ae77`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `c82d6375421ffbdd0b65290ab0ac7e92`, `main.pdf` md5 `9fae0f1f5c3d1b495a899ddb20aae9cd`; its record follows.
+
 # Status — paper/local-asymmetry-sharp: FINAL
 
 - **FINAL** (21 December 2026, 16:22 PT). Two independent paper audits: `AUDIT_paper_1.md` (ACCEPT WITH FIXES: fatal 0, major 3, minor 6) and `AUDIT_paper_2.md` (ACCEPT WITH FIXES: fatal 0, major 1, minor 8; its Part 2 checks the merged text, fatal 0,

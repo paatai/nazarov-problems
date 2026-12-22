@@ -1,3 +1,13 @@
+Curated by Paata Ivanisvili
+
+## Version 2.1 (04:17 PT, 22 December 2026): the preprint of Wang has been read; the paper stays FINAL
+
+One sentence in Section 1.6 said that we have not refereed this preprint. It now says that it is not refereed and that two readers of this project have read the proofs of the theorem. New: the version line and one entry of the bibliography ([N227]).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 2.1".
+Acknowledgments: standard acknowledgment sentence.
+28 pages. `main.tex` md5 `03c5fc439e4421b90dccf1164032de45`, `main.pdf` md5 `74f4ef0976e3d3ede9b3ad4e2373dc47`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `1c7e74e15e1a04de7d245d38cd6a8b14`, `main.pdf` md5 `3ec073d470800b949d4a1bc3f1b25ad2`; its record follows.
+
 # Status — paper/quasisymmetry-scale
 
 - Target: quasisymmetry-scale (P034-Q3; problem N083).

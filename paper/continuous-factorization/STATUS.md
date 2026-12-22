@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.3 (04:17 PT, 22 December 2026): fields correlated in time; the paper stays FINAL
+
+The last sentence of the abstract, the last sentence of Section 1.3 and the first paragraph of Section 7 no longer say that the three further cases are untouched. New: a dated note after Problem 7.1 (fields correlated in time: theorem for Gaussian fields and small β, drift m, tilted form, the two non-Gaussian classes, what stays open). The note after Problem 7.3 now says that the L¹ form is false for β between the two thresholds. The bibliography is unchanged ([N215] was already there).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.3".
+Acknowledgments: standard acknowledgment sentence.
+12 pages. `main.tex` md5 `4b742d05d1cfae74d302b3421038d34f`, `main.pdf` md5 `90c2963a7ce110d149b58afdc0d71403`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `f612d548cea9772bd5fafb291e35e277`, `main.pdf` md5 `579d7b9ed7808157bebfd74ee91130af`; its record follows.
+
 ## Version 1.2 (02:25 PT, 22 December 2026): a note on the region beyond L²; the paper stays FINAL
 
 The problem "Beyond the L² region" is answered for the model of the paper and every β below the critical value β_c, with factors on disjoint time windows and a polynomial rate (sheet N215; by-product of N214). A dated note after the problem states the result and what is not claimed.

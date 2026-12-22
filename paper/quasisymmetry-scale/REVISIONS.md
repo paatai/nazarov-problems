@@ -154,3 +154,26 @@ F_{2000,1}(sin²(3.83/4000)) = 1.574·10⁻⁴ (mpmath), and |Im ζ₁| ≤ ρ =
 |---|---|
 | 2, §13, first item (abstract: "we transplant instead iζ^k times an entire function …") | Not among the changes requested for revision 1; the abstract is unchanged. |
 | 2, §13, second item (the ratio 0.1018/0.0334 = 3.05, called "roughly" (2.5/1.5)²) | The auditor says no change is needed. |
+
+## Version 2.1 (04:17 PT, 22 December 2026): the preprint of Wang has been read; the paper stays FINAL
+
+Reason: sheet N227 (22 December 2026): two readers of this project have read the preprint of Z. Wang, arXiv:2609.11444v2, completely; the proofs of its theorem on positivity sets (Theorem 1.6 there) were read line by line by both.
+
+1. Version line on the first page.
+   - Old: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}`
+   - New: `\author{\NoCaseChange{Curated by Paata Ivanisvili}}
+\date{Version 2.1, 22 December 2026}`
+2. Section 1.6 (method and relation to earlier work), sentence on the preprint of Wang.
+   - Old: `also appears in a recent preprint of Wang \cite{Wa}, which concerns harmonic functions in $\R^n$, $n\ge3$, and which we have not refereed; we found no combination`
+   - New: `also appears in a recent preprint of Wang \cite{Wa}, which concerns harmonic functions in $\R^n$, $n\ge3$, and is not refereed (two readers of this project have read the proofs of its theorem on positivity sets completely \cite{N227}); we found no combination`
+3. Bibliography, new entry.
+   - Old: `\bibitem[NPS]{NPS}`
+   - New: `\bibitem[N227]{N227}
+Curated by Paata Ivanisvili, \emph{The positivity set of a harmonic polynomial in $\R^3$ is not polynomially small}, problem sheet N227 of a collection of open problems found in the papers of F.~Nazarov, December 2026.
+
+\bibitem[NPS]{NPS}`
+4. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 03c5fc439e4421b90dccf1164032de45, `main.pdf` 74f4ef0976e3d3ede9b3ad4e2373dc47. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

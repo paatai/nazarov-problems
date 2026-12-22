@@ -5,7 +5,7 @@ from mpmath import mp, mpf, gamma, pi, mpc
 from fractions import Fraction as Fr
 from numpy.polynomial.legendre import leggauss
 gmpy2.get_context().precision=220; mp.dps=40
-HERE='/agent/repos/nazarov-problems/targets/riesz-null-forms-integer/code_A/'
+HERE=__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../code_A/'
 def load():
     F={}
     A=json.load(open(HERE+'forms_alldim.json'))

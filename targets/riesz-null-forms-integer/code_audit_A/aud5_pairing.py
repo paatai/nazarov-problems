@@ -59,7 +59,7 @@ print('--- Table 3 directly from the definition: psi^_l(tau) of the three certif
 import json
 from fractions import Fraction as Fr
 from numpy.polynomial.legendre import leggauss
-C=json.load(open('/agent/repos/nazarov-problems/targets/riesz-null-forms-integer/code_A2/certificates_dual.json'))
+C=json.load(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../code_A2/certificates_dual.json'))
 xg,wg=leggauss(40)
 def grid(ed): ed=np.array(ed); return ((ed[:-1,None]+ed[1:,None])/2+(ed[1:,None]-ed[:-1,None])/2*xg[None,:]).ravel(),((ed[1:,None]-ed[:-1,None])/2*wg[None,:]).ravel()
 def lgG(u,x,D,e): return loggamma(x+u+1j*e)-loggamma(x+D-u-1j*e)

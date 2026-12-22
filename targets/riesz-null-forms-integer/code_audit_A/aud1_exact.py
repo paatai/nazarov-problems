@@ -6,7 +6,7 @@ from math import comb
 from fractions import Fraction as Fr
 import flint
 from flint import fmpq, fmpz, fmpq_poly, fmpq_mpoly_ctx, Ordering
-HERE='/agent/repos/nazarov-problems/targets/riesz-null-forms-integer/code_A/'
+HERE=__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../code_A/'
 def q(x):
     f=Fr(x); return fmpq(f.numerator,f.denominator)
 

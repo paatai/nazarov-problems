@@ -87,3 +87,40 @@ Reason: order of the coordinator of 22 December 2026, 02:46 PT; part (2); `targe
 No theorem, proof or number of a statement changed.
 
 md5: `main.tex` 82972c32fae2c8520e5f68fcd95e58d1, `main.pdf` a5a8da4a0d7566bb5a6dafffc01371f1. Build: pdfTeX (TeX Live), four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+
+## Version 2.4 (04:17 PT, 22 December 2026): the rate function at t = κr; the paper stays FINAL
+
+Reason: sheet N078, fourth pass, `targets/gef-linear-statistics-critical/AUDIT.md` (22 December 2026): Problem 7.1 is solved; the limits at t = κr exist and are the Legendre transform of a free energy.
+
+1. Version line on the first page.
+   - Old: `\date{Version 2.3, 22 December 2026}`
+   - New: `\date{Version 2.4, 22 December 2026}`
+2. Abstract, after the sentence on the constants for $t=\kappa r$.
+   - Old: `\kappa^2/\log(e/\kappa)\lesssim c_\pm(\kappa)\le C_\pm(\kappa)\lesssim\kappa^2$ for small $\kappa$. For $t=cr^3$`
+   - New: `\kappa^2/\log(e/\kappa)\lesssim c_\pm(\kappa)\le C_\pm(\kappa)\lesssim\kappa^2$ for small $\kappa$. (It has been proved since that $c_\pm(\kappa)=C_\pm(\kappa)$, with a variational formula for this number; see Section~\ref{sec:open}.) For $t=cr^3$`
+3. Section 1.2, last two sentences.
+   - Old: `Still open is the exact rate function for $t\asymp r$ (Problem~\ref{prob:rate}). The limits for fixed $c$ at $t=cr^3$ are not determined in this paper; they have been found since \cite{N078} (see the note after Problem~\ref{prob:macro}).`
+   - New: `The limits for fixed $\kappa$ at $t=\kappa r$ and for fixed $c$ at $t=cr^3$ are not determined in this paper; they have been found since \cite{N078} (see the notes after Problems~\ref{prob:rate} and~\ref{prob:macro}).`
+4. Section 7 (open problems), first paragraph.
+   - Old: `Problem~\ref{prob:macro} has been answered in \cite{N078}; see the note after it. Problem~\ref{prob:rate} remains open.`
+   - New: `Problems~\ref{prob:rate} and~\ref{prob:macro} have been answered in \cite{N078}; see the notes after them.`
+5. Section 7, dated note after the problem "The rate function at speed $r^2$".
+   - Old: `one expects a variational formula interpolating between the two regimes.
+\end{problem}`
+   - New: `one expects a variational formula interpolating between the two regimes.
+\end{problem}
+
+\emph{Note added in version 2.4 (December 2026).} The limits exist for every $\kappa>0$ \cite{N078}. For real $s$ let
+\[
+p(s)=\lim_{L\to\infty}L^{-2}\log\E\exp\Bigl(s\int_{[0,L]^2}\bigl(\log|F(z)|-\tfrac12|z|^2+\tfrac\gamma2\bigr)\dd m(z)\Bigr)\in[0,\infty].
+\]
+Here $\gamma$ is Euler's constant. This limit exists; it is finite for $s\ge-\frac2\pi$ and infinite for $s<-\frac2\pi$. Then
+\[
+\lim_{r\to\infty}r^{-2}\log\Prob\{\pm r\,\nbar(r,h)>\kappa r\}=-J(\pm\kappa),\qquad J(x)=\max_{-4/A_-\le\theta\le4/A_+}\Bigl(\theta x-\int_\C p\Bigl(\frac{\theta\,\Delta h}{2\pi}\Bigr)\dd m\Bigr).
+\]
+So the variational formula is the Legendre transform of a function that depends on $h$ only through the distribution of $\Delta h$. The function $J$ is convex and continuously differentiable. If $h\in C^4$ and all maximum points of $\mp\Delta h$ are non-degenerate, then $J(\pm\kappa)$ is a linear function of $\kappa$ for large $\kappa$. The behaviour as $\kappa\to0$ and as $\kappa\to\infty$ is the one described above. No closed formula for $p$ is known; $p(s)-\frac1\pi(\tau\log\tau-\tau+1)$, where $\tau=1+\frac{\pi s}2$, is between $0$ and $0.084$ for $-\frac2\pi\le s\le0$. The main steps of the proof are given in \cite{N078}.`
+6. Acknowledgments: standard acknowledgment sentence, `The proofs in this paper were generated using Grok Bot using Grok Build.`
+
+No theorem, proof or number of a statement changed.
+
+md5: `main.tex` 0fb14e759d0d5e647af768bb6b45c33f, `main.pdf` 751694fa7fa371c59d0bb3ae9769df45. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.

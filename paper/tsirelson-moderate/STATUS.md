@@ -1,5 +1,13 @@
 Curated by Paata Ivanisvili
 
+## Version 1.2 (04:17 PT, 22 December 2026): the rate function at t = κr; the paper stays FINAL
+
+Section 1.3 called Problem 7.1 of the companion paper open; it now says that Problems 7.1 and 7.3 are both answered. New: a dated note after Question 9.3 (the rate function at speed r²) with the formula. The bibliography is unchanged ([N078] was already there).
+No theorem, proof or number of a statement changed. The author line is unchanged, and the version line is printed on the first page. **The new sentences were not read by the paper auditors.** Exact old and new text: `REVISIONS.md`, section "Version 1.2".
+Acknowledgments: standard acknowledgment sentence.
+16 pages. `main.tex` md5 `209adc47f77a192e6d3c2763738bcfcd`, `main.pdf` md5 `4ea27ebeadd226e74e1ea1e223c8cc65`. Build: pdfTeX (TeX Live), three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes; only `main.tex` and `main.pdf` were copied here. No git command that writes was run.
+The version before: `main.tex` md5 `994bba9535433371382395c82f38ffde`, `main.pdf` md5 `c84fd657bdbd07a2a9dd055de23ba6ed`; its record follows.
+
 ## Version 1.1 (00:21 PT, 22 December 2026): one status sentence; the paper stays FINAL
 
 One sentence of Section 1.3 called Problem 7.3 of the companion paper `gef-deviations` open; it is answered on the problem sheet N078. Reference [N078] added.

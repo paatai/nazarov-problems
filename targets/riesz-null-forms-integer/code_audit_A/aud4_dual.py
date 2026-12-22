@@ -6,7 +6,7 @@ import json, sys, time
 import flint
 from flint import fmpq, fmpz, arb, acb, ctx
 from aud1_exact import ctx2, X_, E_, ONE, ZERO, mul, at_x, positive_on_halfline, positive_simplex, q
-D2='/agent/repos/nazarov-problems/targets/riesz-null-forms-integer/code_A2/certificates_dual.json'
+D2=__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../code_A2/certificates_dual.json'
 
 def poly(s,d,sh,kap):
     """P(X,e) of (4.3): sum over the three pairs of entries of t of c(u_a+u_b)/c(2u_0) * Re(conj(G_a)G_b)/|G_m|^2, times 2/(2, 1 or 1/3)... written out from Lemma 1"""

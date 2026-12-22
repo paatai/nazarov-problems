@@ -54,13 +54,13 @@ b μ(A) <= ∫_Y|∇u|dH^n.
 
 # 3. Proof of Theorem 8
 
-If all measures in 𝓡 are flat, there is nothing to prove; so assume that this is not the case. For μ in 𝓡, x in S(μ), r>0, 0<ε<1 let N_μ(x,r,ε) be the maximal number of points of an εr-separated subset of S(μ)∩B̄(x,r). As S(μ_{x,r})=(S(μ)-x)/r, N_μ(x,r,ε)=N_{μ_{x,r}}(0,1,ε). Let n(ε)>=1 be the minimum of N_μ(x,r,ε) over all μ in 𝓡 with S(μ) != ∅, x in S(μ), r>0. n(ε) does not increase in ε.
+If all measures in 𝓡 are flat, there is nothing to prove; so assume that this is not the case. For μ in 𝓡, x in S(μ), r>0, 0<ε<=1 let N_μ(x,r,ε) be the maximal number of points of an εr-separated subset of S(μ)∩B̄(x,r). As S(μ_{x,r})=(S(μ)-x)/r, N_μ(x,r,ε)=N_{μ_{x,r}}(0,1,ε). Let n(ε)>=1 be the minimum of N_μ(x,r,ε) over all μ in 𝓡 with S(μ) != ∅, x in S(μ), r>0. n(ε) does not increase in ε.
 
-**3.1. Supermultiplicativity.** n(εε')>=n(8ε)n(ε') for 0<ε<=1/8, 0<ε'<1.
+**3.1. Supermultiplicativity.** n(εε')>=n(8ε)n(ε') for 0<ε<=1/8, 0<ε'<=1.
 *Proof.* Let 0 in S(μ). S(μ)∩B̄(0,1/2) contains a 4ε-separated set x_1,...,x_N with N>=n(8ε). Each set S(μ)∩B̄(x_i,ε) contains an εε'-separated set of n(ε') points. The balls B̄(x_i,ε) lie in B̄(0,1) and have mutual distances >=2ε. ∎
 
 **3.2. Proposition.** n(ε)ε^{n-1}->∞ as ε->0.
-*Proof.* Put g(ε)=n(ε)ε^{n-1} and G(ε)=inf_{ε<=δ<1}g(δ)>=ε^{n-1}>0. Suppose that liminf_{ε->0}g(ε)<∞. *Then there are C_*>=1 and ε_j->0 with g(ε_j)<=C_*G(ε_j).* Indeed, if G(ε)->G_0>0, take ε_j->0 with g(ε_j)<=liminf g+1 and C_*=(liminf g+1)/G_0. If G(ε)->0 and ε_0 in (0,1) is given, choose ε<ε_0 with G(ε)<G(ε_0) and δ in [ε,1) with g(δ)<=2G(ε) and g(δ)<G(ε_0); then δ<ε_0 and G(δ)>=G(ε)>=g(δ)/2.
+*Proof.* Put g(ε)=n(ε)ε^{n-1} and G(ε)=inf_{ε<=δ<=1}g(δ)>=ε^{n-1}>0. Suppose that liminf_{ε->0}g(ε)<∞. *Then there are C_*>=1 and ε_j->0 with g(ε_j)<=C_*G(ε_j).* Indeed, if G(ε)->G_0>0, take ε_j->0 with g(ε_j)<=liminf g+1 and C_*=(liminf g+1)/G_0. If G(ε)->0 and ε_0 in (0,1) is given, choose ε<ε_0 with G(ε)<G(ε_0) and δ in [ε,1] with g(δ)<=2G(ε) and g(δ)<G(ε_0); then δ<ε_0 and G(δ)>=G(ε)>=g(δ)/2.
 
 Let μ_j in 𝓡, 0 in S(μ_j), N_{μ_j}(0,1,ε_j)=n(ε_j), and for ε_j<ε<=1/8 let N_j(ε) be the maximal number of points of a 4ε-separated subset of S(μ_j)∩B̄(0,1/2). As in 3.1, n(ε_j)>=N_j(ε)n(ε_j/ε). Since ε_j/ε>=ε_j,
 

@@ -5,7 +5,7 @@ import json, numpy as np
 from math import pi, lgamma, exp, gamma
 from scipy.special import loggamma
 from numpy.polynomial.legendre import leggauss
-A=json.load(open('/agent/repos/nazarov-problems/targets/riesz-null-forms-integer/code_A/forms_alldim.json'))
+A=json.load(open(__import__('os').path.dirname(__import__('os').path.abspath(__file__))+'/../code_A/forms_alldim.json'))
 xg,wg=leggauss(16)
 def lG(u,x,D,e): return loggamma(x+u+1j*e)-loggamma(x+D-u-1j*e)
 def bhat(beta,d,x,e,tau):
