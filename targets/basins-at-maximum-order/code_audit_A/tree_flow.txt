@@ -40,3 +40,17 @@ A: root 9, 2 children of half-length 5
       |A(p)| = 322.6, |A(p)|/pi = 102.7, basins met by A(p): 134 (undecided up 0.83%, down 0.00%)
       share of crest points that ascend to p: 1.000
 
+B: root 16, 4 children of half-length 5
+  without P lam=1.0e-05 seed=7: zeros 299, maxima 39, saddles 311; maxima near the crests: 5; p=11.748-0.000i
+      |A(p)| = 154.4, |A(p)|/pi = 49.1, basins met by A(p): 71 (undecided up 1.21%, down 2.56%)
+      share of crest points that ascend to p: 0.193
+  with P lam=1.0e-05 seed=7: zeros 299, maxima 34, saddles 307; maxima near the crests: 1; p=-0.000-0.000i
+      |A(p)| = 621.6, |A(p)|/pi = 197.8, basins met by A(p): 232 (undecided up 1.25%, down 1.22%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-04 seed=7: zeros 297, maxima 42, saddles 312; maxima near the crests: 1; p=-0.001-0.000i
+      |A(p)| = 578.8, |A(p)|/pi = 184.2, basins met by A(p): 220 (undecided up 1.66%, down 0.19%)
+      share of crest points that ascend to p: 1.000
+  with P lam=1.0e-03 seed=7: zeros 297, maxima 51, saddles 321; maxima near the crests: 1; p=-0.015-0.000i
+      |A(p)| = 527.0, |A(p)|/pi = 167.8, basins met by A(p): 205 (undecided up 2.06%, down 0.16%)
+      share of crest points that ascend to p: 1.000
+

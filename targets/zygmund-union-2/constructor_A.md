@@ -171,12 +171,11 @@ there is V_0 ⊂ L²_Γ with dim V_0 ≤ Rμ(E)(1−μ(E))/η² ≤ R/(4η²) an
 function Σ_j σ_j g = J·1_{[0,1/J)} g belongs to H_1 + … + H_J and vanishes on [1/J, 1). The map g ↦ J·1_{[0,1/J)} g is injective on L²_Γ,
 since C([0,1/J), Γ) < ∞ by Zygmund's theorem, and L²_Γ is infinite-dimensional. ∎
 
-*What this shows.* In the proof of Theorem 1 the counting step uses only two properties of the pieces L²_{Λ_j}: they are mutually
-orthogonal, and each of them has the uniform equidistribution property (b). Proposition 3 shows that these two properties alone allow
-functions that vanish on a set of measure 1 − 1/J, on an infinite-dimensional space. (In the example the pieces are not translation
-invariant, so the expansion step does not apply to them; but the expansion step can only improve a bound that the counting step provides.)
-So any proof below the threshold must use that the pieces are *spectral* subspaces, that is, it must control the cross terms
-Σ_{a∈Λ_1,b∈Λ_2} f̂(a) conj(f̂(b)) χ̂_E(b − a) through the arithmetic of both spectra.
+*What this shows.* The proof of Lemma 4.1 uses only two properties of the pieces L²_{Λ_j}: they are mutually orthogonal, and each of them
+has the uniform equidistribution property (b). By Proposition 3 these two properties alone are compatible with an infinite-dimensional
+space of functions that vanish on a set of measure 1 − 1/J, so a counting statement like Lemma 4.1 for sets of measure at most 1 − 1/J
+cannot follow from them. A proof for smaller sets has to use more about the pieces; for spectral subspaces this means controlling the
+cross terms Σ_{a∈Λ_1,b∈Λ_2} f̂(a) conj(f̂(b)) χ̂_E(b − a) of ∫_E |f|² through the arithmetic of both spectra.
 
 ## 7. Proof of Proposition 4
 
@@ -194,8 +193,8 @@ least p/2, and ∫_E |f|² ≥ (p/2) ε² = (p/2) (p/(64(1+R)))^{2/γ} for ‖f�
 the multiplicities of differences, so R(ψ(Λ_i)) = R(Λ_i); and as N_1, N_2, … grow fast, the distribution of x ↦ (N_1x, …, N_rx) tends to
 Haar measure on 𝕋^r. For each fixed F and each measure level m, the small-ball bound above carries over to L²_{ψ(F)} with constants
 changed as little as we wish (compactness of the unit sphere of the finite-dimensional space L²_F and continuity), as in sheet N127,
-item (5). So a counterexample to Nazarov's question built from digit sets of a cube must contain many pairs of points that agree in all
-but a small proportion of the coordinates.
+item (5). So for a family of counterexamples to Nazarov's question built from digit sets in {0,…,n−1}^r (n, R and the measure level fixed),
+the smallest proportion of coordinates in which two distinct points of the sets differ must tend to 0.
 
 ## 8. How this bears on the question, and what stays open
 
@@ -210,17 +209,18 @@ infinity there).
    Corollary 1.4). Two quasi-independent sets: each has R ≤ 2 (three representations a_i − b_i = r force, for each pair, a_i = b_k or
    a_k = b_i, so the a_i differ pairwise by exactly r, which is impossible for three numbers); a dissociate set (coefficients in
    {−2,…,2}) has R ≤ 1. So Theorem 1 gives the uniform bound for μ(E) > 1/2. Below 1/2 the question is open; since the union of two
-   Sidon sets (in the sense of harmonic analysis) is a Sidon set (Drury), it would follow from a uniform Zygmund theorem for all Sidon
-   sets, which is open (`targets/lambda-p-log-integrability-3/NOTE.md`, 2.8). Two sets with R ≤ 1 (B_2 sets): the smallest open case;
+   Sidon sets (in the sense of harmonic analysis) is a Sidon set, with a Sidon constant bounded in terms of the two constants (Drury;
+   Pisier), it would follow from a uniform Zygmund theorem for Sidon sets with constants depending on the Sidon constant, which is open (`targets/lambda-p-log-integrability-3/NOTE.md`, 2.8). Two sets with R ≤ 1 (B_2 sets): the smallest open case;
    Theorem 1 covers μ(E) > 1/2.
 2. *A counterexample with exponentially small sets* (subsets of a cube {0,…,n−1}^r of exponentially small density). By Theorem 1 a
-   counterexample lives on sets of measure ≤ 1/2; by Proposition 4 it must contain many pairs of points that differ in few coordinates;
-   and the cross differences with many representations must carry a fixed amount of the Fourier mass of χ_E: if a D-dimensional
-   subspace of L²_Λ consists of functions with ∫_E |f|² ≤ ε‖f‖², then for μ(E) = m and η > 0
-   Σ_r ρ_12(r) |χ̂_E(r)|² ≥ (D − 2Rm(1−m)/η²)(m − η − ε)², ρ_12(r) = #{(a,b) ∈ Λ_1 × Λ_2 : a − b = r}.
-   (Restrict the space to V^⊥ with V from Lemma 4.1 for J = 2; there 2 Re⟨Xg,h⟩ ≤ −(m−η−ε)‖f‖² with X = P_{Λ_2} χ_E P_{Λ_1}, so X has at
-   least D − 2Rm(1−m)/η² singular values ≥ m − η − ε, and ‖X‖²_HS = Σ_r ρ_12(r)|χ̂_E(r)|².) No mechanism that produces such
-   configurations was found.
+   counterexample lives on sets of measure ≤ 1/2; by Proposition 4 the relative Hamming distance of its closest pairs of
+   points must tend to 0; and the cross differences with many representations must carry a fixed amount of the Fourier mass of χ_E: if a
+   D-dimensional subspace of L²_Λ consists of functions with ∫_E |f|² ≤ ε‖f‖², then for μ(E) = m, η > 0 and m > η + ε
+   Σ_r ρ_12(r) |χ̂_E(r)|² ≥ (D − 2Rm(1−m)/η²)(m − η − ε)², ρ_12(r) = #{(a,b) ∈ Λ_1 × Λ_2 : a − b = r},
+   and the r with ρ_12(r) < K contribute less than Km. (Restrict the space to V^⊥ with V from Lemma 4.1 for J = 2; there, with
+   X = P_{Λ_2} χ_E P_{Λ_1}, 2 Re⟨Xg,h⟩ ≤ −(m−η−ε)‖f‖² for f = g + h, so |X| has a spectral subspace of dimension at least
+   D − 2Rm(1−m)/η² for the interval [m−η−ε, ∞), and ‖X‖²_HS = Σ_r ρ_12(r)|χ̂_E(r)|². By Theorem 1.7(b) of the paper, a negative answer to (S)
+   gives such subspaces with D → ∞ and ε → 0 for one fixed m ≤ 1/2.) No mechanism that produces such configurations was found.
 3. *A clean equivalent form.* By Theorem 1 the question (S) of the paper is equivalent to its restriction to μ(E) ≤ 1/2. At the
    borderline μ(E) = 1/2 put σ = 2χ_E − 1 = ±1: since P_{Λ_2}P_{Λ_1} = 0, the cross compression is X_E = ½ P_{Λ_2} M_σ P_{Λ_1}, so the
    counting condition (c) of Theorem 1.7 of the paper at m = 1/2 asks that multiplication by a function σ with values ±1 and mean 0 map
@@ -235,9 +235,10 @@ Theorem 1 for all m > 0. Theorem 1 is consistent with N127 (i) and says nothing 
 *Searches (22 December 2026):* web searches for unions of lacunary or Zygmund spectra with constants depending only on the measure of E,
 for thresholds of the form "measure > 1/2" or "1 − 1/n" for sums of orthogonal subspaces and annihilating pairs, and for uniform
 Zygmund-type theorems for Sidon sets; the first pass (`targets/zygmund-union/NOTE.md`, `paper/zygmund-union`) covers the literature on
-the question itself. Nothing on uniform constants for general unions was found. Related: Kovrizhkin (J. Math. Anal. Appl. 288 (2003),
-arXiv:math/0212129) proves uniform bounds for functions with spectrum in ∪_i [n_i − ½, n_i + ½] over one sequence with R < ∞, a union of
-translates of one spectrum (covered in general form by Theorem 1.2 of the paper).
+the question itself. Nothing on uniform constants for general unions was found. Related: O. Kovrizhkin, arXiv:math/0212129, Theorem 2: on the line, for
+1-periodic E with |E ∩ [0,1]| = γ > 0 and spectra in ∪_i [n_i − ½, n_i + ½], where (n_i) is one integer sequence with R < ∞, the constant
+depends only on γ and R (all γ > 0). This is a thickened single spectrum; on the circle, unions of translates of one spectrum are
+Theorem 1.2 of the paper. The union theorem for Sidon sets: S. W. Drury, C. R. Acad. Sci. Paris Sér. A 271 (1970), 162–163.
 
 | Claim | Verdict |
 |---|---|
@@ -265,9 +266,10 @@ Corollary 3.5′). The first-pass paper supplies the framework (Lemmas 2.1, 2.2,
 ## 11. Proposed sheet text (LaTeX)
 
 ```latex
-\emph{Third pass.} \textbf{Sets of measure larger than $1/2$.} \emph{Theorem.} For $J,R\in\N$ and $m\in(1-1/J,1]$ there is
-$F_{R,J}(m)<\infty$ such that $C(E,\Lambda)\le F_{R,J}(\mu(E))$ whenever $\Lambda\subset\Gamma_1\cup\dots\cup\Gamma_J$,
-$R(\Gamma_j)\le R$ and $\mu(E)\ge m$. For $J=2$: for every union of two spectra satisfying (3.1), the constant is bounded in terms of
+\emph{Third pass.} \textbf{Sets of measure larger than $1/2$.} \emph{Theorem.} For $J,R\in\N$ there is a function
+$F_{R,J}\colon(1-1/J,1]\to[1,\infty)$ such that $C(E,\Lambda)\le F_{R,J}(\mu(E))$ whenever
+$\Lambda\subset\Gamma_1\cup\dots\cup\Gamma_J$ with $R(\Gamma_j)\le R$ and $\mu(E)>1-1/J$. For $J=1$ this is Nazarov's theorem;
+for $J=2$: for every union of two spectra satisfying (3.1), the constant is bounded in terms of
 $R$ and $\mu(E)$ for all $E$ with $\mu(E)>1/2$; equivalently, for every $\varepsilon>0$ there is $\delta(R,\varepsilon)>0$ with
 $\mu\{|f|<\delta\|f\|_2\}<\frac12+\varepsilon$ for all $f$ with $\operatorname{spec}f\subset\Lambda_1\cup\Lambda_2$. So Nazarov's
 question is now exactly the case $\mu(E)\le1/2$, which remains open.
@@ -282,5 +284,6 @@ measure, then gives the theorem. The threshold $1-1/J$ is sharp for the two prop
 $R(\Gamma)<\infty$, the mutually orthogonal spaces $\sigma_jL^2_\Gamma$ have both properties, and their sum contains the functions
 $J\mathbf 1_{[0,1/J)}g$, $g\in L^2_\Gamma$, which vanish on a set of measure $1-1/J$. In the cube model, unions whose points differ
 pairwise in at least $\kappa r$ coordinates satisfy the power small-ball bound $\mathbf P(|f|\le\varepsilon)\le32(1+R)\varepsilon^\gamma$,
-$\gamma=\kappa/(4(n-1)\log3)$ (from item (6b) of N127), so a counterexample in this model must have many close pairs.
+$\gamma=\kappa/(4(n-1)\log3)$ (from item (6b) of N127), so in a family of counterexamples in this model the smallest relative
+Hamming distance between distinct points must tend to $0$.
 ```

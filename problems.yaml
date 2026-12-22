@@ -2163,7 +2163,7 @@ problems:
   year: 2005
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−½N² log N − 4N²) ≤ P(N_z ≥ N) ≤ C exp(−cN) for N ≥ 100, with absolute constants C, c > 0. The upper bound is new (December 2026; two independent proofs; before: C exp(−c √N (log N)^(3/2))): the gradient curves from the N boundary saddles to the zeros form a connected set in which every point is joined to one zero by at most two gradient curves, and the probability that such a set contains N zeros is at most C exp(−cN). The lower bound comes from a robust flower configuration, one zero surrounded by N zeros (paper final; the paper has the older upper bound). New as far as we can tell, with credit to the long gradient curve theorem of the source. Open: the order of decay; even the power of N in the exponent, between 1 and 2, is not known'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: exp(−C N^(7/5)) ≤ P(N_z ≥ N) ≤ C exp(−cN) for all N ≥ 1, with absolute constants C, c > 0 that are not explicit. Both bounds are new (December 2026), each with two independent proofs. Lower bound (before: exp(−½N² log N − 4N²) for N ≥ 100, which is explicit but weaker for large N): the basin of a zero a follows a binary tree of crests of U = log|f| − ½|z|²; at each of the N forks sits a zero, and in front of it a saddle whose two descending separatrices end at this zero and at a. The basin is exponentially thin far from a, so the N forks have to be placed with precision exp(−C N^(2/5)); that this is possible for all of them at once follows from the theorem of Poincaré–Miranda, and the picture is stable under small perturbations. The slope N^(1/10) of the longest crests balances the precision and the depth and gives the exponent 7/5. Upper bound: the gradient curves from the N boundary saddles to the zeros form a connected set in which every point is joined to one zero by at most two gradient curves, and the probability that such a set contains N zeros is at most C exp(−cN). New as far as we can tell, with credit to the source: the long gradient curve theorem for the upper bound, and the single crest with a small slope (Section 9.2, exponent 8/5 for the distance to the sink) for the lower bound. A paper with the earlier bounds is final. Open: the order of decay; the power of N in the exponent is only known to lie between 1 and 7/5'
   openness_file: catalog/openness/C1_random_zeros.md
   status_refs:
   - label: L. D. Abreu, J. Fourier Anal. Appl. 28 (2022); density of saddle points; the identity for the mean of N_z is left open, no tail bound
@@ -2171,10 +2171,10 @@ problems:
     locator: Thm 1; Remark 6
   papers:
   - basin-tails
-  target: basin-counts-chains
+  target: neighbour-tail-lower
   progress: partial
   result: partial
-  short_title: 'Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail is at most C exp(−cN)'
+  short_title: 'Number of neighbouring basins in the gradient-flow partition of the plane by zeros of the Gaussian entire function: the tail lies between exp(−C N^(7/5)) and C exp(−cN)'
   keywords:
   - Gaussian entire function
   - gradient flow
@@ -2182,6 +2182,7 @@ problems:
   - random zeros
   - tail estimates
   - large deviations
+  - saddle connections
   - lattice animals
   recorded: '2026-12-22 00:22 PT'
   recorded_commit: '0c266332'
@@ -3805,6 +3806,7 @@ problems:
     url: https://doi.org/10.1090/S0273-0979-1982-15004-2
     locator: Part III, Thm 1.1.1
   papers:
+  - bonnesen-counterexample
   - bonnesen-klee-uniqueness
   target: constant-sections-projections
   progress: full
