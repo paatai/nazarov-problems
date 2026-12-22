@@ -14,3 +14,9 @@ For every q > 4 there is a set Λ of positive integers that satisfies the unifor
 
 ## Blind reconstruction A, level 1 (bc-e4d3df10)
 P1–P3 are proved in the report; the literature part is still open (16:04 PT). Nothing is recorded before the final report.
+
+## Blind reconstruction A, level 1, final (bc-e4d3df10; 16:08 PT; `blind_reconstruction_A.md`, md5 90eb13c744f00646289c92d24c51d6ab)
+**P1–P3 VALID, each with a complete own proof and no correction of the statements.** P4: nothing in print contains or implies P1 or P2.
+
+## Coordinator's verdict (16:12 PT)
+**VERIFIED.** Recorded on N127 as item (6): direction (ii) of the conjecture is false for every p > 4. The sheet also gets item (7), from the target `havin-log-integrability`: in direction (i) the loss of ε is necessary, for every p > 2. Direction (i) itself and direction (ii) for exponents between 2 and 4 stay open, so the problem stays half-filled.

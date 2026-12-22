@@ -1,0 +1,66 @@
+% Curated by Paata Ivanisvili
+% Sheet text for problem N108, from hostile audit A of targets/busemann-petty-8-revolution/constructor_A.md (md5 8e4e617c...).
+% Macros used: \R and amsmath only.
+% Label until the blind reconstruction is in: item (ix) is "claimed, audit pending".
+
+% ================================================================ (a) header line
+% OLD: ... partial result (stronger after the second pass) --- structure of non-strictly-convex fixed points in $\R^3$ (only near-pencil mixed types
+%      remain), bodies of revolution (cylinders or strictly convex), and for strictly convex zonoids of revolution a scalar fixed-point equation with
+%      regularity, monotone, polynomial and near-ball uniqueness theorems.
+% NEW (before the blind reconstruction of item (ix) insert "; item (ix): claimed, audit pending" at the end):
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (stronger after the seventh pass) --- fixed points of
+revolution in $\R^3$ are exactly the ellipsoids and the circular cylinders; in $\R^3$, fixed points with finitely many segment summands are strictly convex or
+linear images of prisms.
+
+% ================================================================ (b) new item, after item (viii)
+\item[(ix)] \emph{Bodies of revolution: complete answer in $\R^3$ (seventh pass).} For every $d\ge3$, every strictly convex body of revolution in $\R^d$
+that satisfies (P2) is an ellipsoid. Together with (iv): the convex bodies of revolution in $\R^3$ satisfying (P2), in particular those satisfying (FP), are
+exactly the centred ellipsoids of revolution and the centred circular cylinders. No smoothness is assumed. The proof does not use (v). Let $\phi$ be the
+angle between a normal $\theta_\phi$ and the axis, and $h(\phi)=h_K(\theta_\phi)$. If $h$ is nonincreasing on $[0,\frac\pi2]$, then the shadows
+$K|\theta_\phi^\perp$, suitably identified, increase with $\phi$, because the support function of $K|\theta_\phi^\perp$ at a unit vector whose component along
+the projected axis is $s$ equals $h(\arccos(|s|\sin\phi))$. So $h_{\Pi K}(\phi)=\mathrm{vol}_{d-1}(K|\theta_\phi^\perp)$ is nondecreasing in $\phi$: the operator
+$\Pi$ reverses this monotonicity, and $\Pi^2$ preserves it and makes it strict: unless $K$ is a ball, (P2) gives
+$h'(\phi)\le-c\,\sin\phi\cos\phi$ on $(0,\frac\pi2)$ for some $c>0$. But (P2) is invariant under $T_\lambda=\mathrm{diag}(1,\dots,1,\lambda)$. Let $(x,z)$ be the
+distance from the axis and the height of the boundary point with normal $\theta_\phi$ and $\lambda^2=\sup_\phi x/(z\tan\phi)$; then $h$ is nonincreasing for
+$T_\lambda K$, and $\sup h'/(\sin\phi\cos\phi)=0$. Hence $T_\lambda K$ is a ball. That the supremum is finite follows from strict convexity by a bootstrap argument
+at the pole and at the equator; for the cylinder it is infinite. In the plane $\Pi^2K=4K$ for every origin-symmetric body, and the argument fails there because the
+shadows are segments.
+% ---- OPTIONAL, stronger: if Addition A1 of the audit is accepted (ten lines; it has been checked by the auditor only), replace the title of the item by
+% ---- "Bodies of revolution: complete answer in all dimensions (seventh pass)", replace the sentence "Together with (iv): ..." by
+%   "Consequently, for every $d\ge3$ the convex bodies of revolution in $\R^d$ satisfying (P2), in particular those satisfying (FP), are exactly the centred
+%   ellipsoids of revolution and the centred circular cylinders; for $d=3$ this contains (iv)."
+% ---- and add at the end:
+%   "If $K$ is not strictly convex, then $K$ or $\Pi K$ has a facet orthogonal to the axis; as $\Pi K$ also satisfies an equation (P2) and $\Pi$ maps cylinders to
+%   cylinders, we may assume that $K$ has one. Let $K$ have the facets $\{|x'|\le\delta\}$ at the heights
+%   $\pm Z$, and let $R'=\mathrm{vol}_{d-1}(K|e_1^\perp)$ be the equatorial radius of $\Pi K$. The two applications of $\Pi$ give
+%   $c\,\delta=2\kappa_{d-2}\kappa_{d-1}R'^{\,d-2}\delta^{d-1}$ and $c\,Z=\kappa_{d-1}R'^{\,d-1}$, where $\kappa_m$ is the volume of the unit ball in $\R^m$. So
+%   $R'=2\kappa_{d-2}\delta^{d-2}Z$, which is the volume of the shadow on $e_1^\perp$ of the cylinder $\{|x'|\le\delta,|x_d|\le Z\}\subset K$; hence $K$ is this
+%   cylinder."
+% ---- In the header line then write "fixed points of revolution are exactly the ellipsoids and the circular cylinders (in every dimension)".
+
+% ================================================================ (c) end of item (v): one clause to add
+% OLD: ... but no positive nonconstant solution was found.
+% NEW:
+... but no positive nonconstant solution was found; by (ix) there is none (among the nonnegative functions in $L^p$, $p>2$).
+
+% ================================================================ (d) the line "Still open"
+% OLD: \noindent\emph{Still open:} whether a strictly convex zonoid of revolution with $\Pi Z=\mathrm{diag}(a,a,b)Z$ must be an ellipsoid (this would complete the
+%      classification of bodies of revolution: ellipsoids and cylinders); by (v) it would follow from the reverse inequality
+%      $\int_0^1\log\psi(t)\,t^{-1/2}dt\ge0$ for positive smooth solutions of the scalar equation; fixed points with infinitely many segment summands; and the full
+%      classification.
+% NEW:
+\noindent\emph{Still open:} strictly convex fixed points that are not of revolution; fixed points with infinitely many segment summands; and the full
+classification.
+
+% ================================================================ (e) credits
+% OLD: (iii)--(viii) are new as far as we can tell (the certificate technique in (vii)--(viii) is classical);
+% NEW:
+(iii)--(ix) are new as far as we can tell (the certificate technique in (vii)--(viii) is classical);
+
+% ================================================================ (f) audit record
+% OLD: Audit record: \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes).\\
+% NEW:
+Audit record: \texttt{targets/projection-body-fixed-points/AUDIT.md} (first to sixth passes);\\
+\texttt{targets/busemann-petty-8-revolution/AUDIT.md} (seventh pass, item (ix); not contained in version~4 of the paper).\\
+
+% No new bibliography entries are needed.

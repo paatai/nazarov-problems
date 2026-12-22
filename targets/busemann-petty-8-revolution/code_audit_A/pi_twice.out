@@ -1,0 +1,14 @@
+n=3, 60 bodies: length of the range of log g: after Pi <= 0.990, after Pi^2 <= 0.925 of the original; largest excess after Pi^2 -0.0087 (claim < 0)
+n=4, 60 bodies: length of the range of log g: after Pi <= 0.931, after Pi^2 <= 0.527 of the original; largest excess after Pi^2 -0.0369 (claim < 0)
+n=6, 60 bodies: length of the range of log g: after Pi <= 0.953, after Pi^2 <= 0.670 of the original; largest excess after Pi^2 -0.0496 (claim < 0)
+identities for facets and edges (Q = body with disc facet of radius dq and vertical edge of half length eq):
+  n=3: h'(pi/2-) of Pi Q = -0.3984 (numerical), predicted -kappa_{n-1} d^{n-1} = -0.3848
+  n=3: h'(0+) of Pi Q = 1.3501 (numerical), predicted 2 kappa_{n-2} R^{n-2} e = 1.3500
+  n=4: h'(pi/2-) of Pi Q = -0.1951 (numerical), predicted -kappa_{n-1} d^{n-1} = -0.1796
+  n=4: h'(0+) of Pi Q = 2.8631 (numerical), predicted 2 kappa_{n-2} R^{n-2} e = 2.8628
+  n=5: h'(pi/2-) of Pi Q = -0.0855 (numerical), predicted -kappa_{n-1} d^{n-1} = -0.0741
+  n=5: h'(0+) of Pi Q = 5.1535 (numerical), predicted 2 kappa_{n-2} R^{n-2} e = 5.1530
+
+real	1m15.174s
+user	0m27.715s
+sys	0m3.617s

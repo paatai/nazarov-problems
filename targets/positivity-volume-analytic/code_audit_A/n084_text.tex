@@ -1,0 +1,137 @@
+% Curated by Paata Ivanisvili
+% N084, text for the sheet from the hostile audit A of targets/positivity-volume-analytic/constructor_A.md (21 December 2026).
+% NOT to be used before the blind reconstruction has confirmed the theorems; until then the label is "claimed, audit pending".
+% Only macros of the sheet are used (\R).  After the quote the coordinator adds the standard disclosure sentence and the audit record.
+
+% ====================================================================================================
+% (1) STATUS LINE (replaces "\textbf{Our progress:} No progress yet.")
+% ====================================================================================================
+%<*status>
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); part~(a) solved --- $\Phi_n(\beta)$ has the exact
+order $(\log\beta)^{1-n}$ for every $n\ge3$ (claimed first in the unrefereed preprint \cite{Wang}; the proof here is complete and does not use
+it); part~(b) solved for real-analytic metrics --- on every metric ball the ratio is at least $a(M,g)(\log\lambda)^{1-n}$, and this order is
+optimal for the class of real-analytic manifolds --- and open for all other smooth metrics --- see the section \emph{Our progress} below.
+%</status>
+
+% ====================================================================================================
+% (2) SECTION (replaces \section{Our progress} No progress yet.)
+% ====================================================================================================
+%<*section>
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- part~(a) solved; part~(b) solved for real-analytic metrics, open for all other
+smooth metrics.
+
+\begin{quote}
+\textbf{Part (b), real-analytic metrics.} \emph{Theorem 1.} Let $n\ge3$ and let $(M^n,g)$ be a compact connected real-analytic Riemannian
+manifold without boundary. There is $a=a(M,g)>0$ such that for every $\lambda\ge3$, every real $f_\lambda\not\equiv0$ with
+$\Delta_gf_\lambda+\lambda f_\lambda=0$ and every metric ball $D$ of radius less than the injectivity radius with
+$\{f_\lambda>0\}\cap\frac12D\ne\varnothing$,
+\[
+\operatorname{Vol}(\{f_\lambda>0\}\cap D)\ \ge\ \frac a{(\log\lambda)^{n-1}}\,\operatorname{Vol}(D).
+\]
+The order is optimal as a bound for this class of manifolds: on the round sphere $\mathbb S^n$ there are eigenfunctions $f_i$ with eigenvalues
+$\lambda_i\to\infty$ and balls $D_i$ centred at zeros of $f_i$ for which the ratio is at most $C_n(\log\lambda_i)^{1-n}$. The radii of the
+$D_i$ tend to $0$ and are not controlled.
+
+The point of Theorem~1 is that it holds for all balls at once. If the metric is real-analytic and the ball $D$ is fixed, then more is known: the
+ratio is at least a positive constant for all $\lambda\ge\Lambda(D)$, by Donnelly and Fefferman (\cite[\S7]{DF88}; see \cite[(1.3)]{NPS}).
+
+\textbf{Part (a).} \emph{Theorem 2.} Let $n\ge3$, let $u\not\equiv0$ be harmonic in $\mathbb B\subset\R^n$ and continuous on
+$\overline{\mathbb B}$ with $u(0)=0$, and let $\beta=\beta(\mathbb B,u)$. Then
+\[
+\operatorname{Vol}(\{u>0\}\cap\tfrac12\mathbb B)\ \ge\ c_n\,(\log(3+\beta))^{1-n}.
+\]
+Conversely, for every $N\ge2$ there is a harmonic polynomial $P\not\equiv0$ of degree at most $N$ with $P(0)=0$ and
+$\operatorname{Vol}(\{P>0\}\cap\mathbb B)\le C_n(\log N)^{1-n}$; by Chebyshev's inequality $\beta(\mathbb B,P)\le N\log(2+\sqrt3)$. Hence
+$\Phi_n(\beta)\asymp_n(\log\beta)^{1-n}$ for $\beta\ge2$. So the answer to the last question in~(a) is that $\Phi_n(\beta)\ge\beta^{-o(1)}$ is
+true, while $\Phi_n(\beta)\gtrsim1/\log\beta$ is false for every $n\ge3$.
+
+\emph{Proof in brief.} Constants depend only on $n$; those with an index $g$ depend on $(M,g)$.
+
+\emph{(i) Reduction.} Consider the ball of radius $\eta\lambda^{-1/2}$ about a zero of $f_\lambda$, with a small $\eta=\eta(M,g)$. There the
+equation of $f_\lambda$ has a positive solution $\varphi$ close to~$1$, and $w=f_\lambda/\varphi$ satisfies
+$\operatorname{div}(\varphi^2\nabla w)=0$ \cite[\S3]{NPS}. For $n\ge3$ this means that $w$ is harmonic for the metric
+$\varphi^{4/(n-2)}g$. In rescaled normal coordinates this metric, together with its holomorphic extension to a complex ball of fixed size, is
+as close to the Euclidean one as we wish. Hence the frequency $\mathcal N(r)$ of $w$ on the sphere of radius $r$ is almost monotone. By the doubling
+estimate of Donnelly and Fefferman \cite[Thm.~4.2]{DF88}, $\mathcal N(2)\le C_g\sqrt\lambda$.
+
+\emph{(ii) Layers.} Let $\delta_j$ be the length of the interval of those $r\in[1,2)$ for which $\mathcal N(r)$ is, up to a harmless factor
+close to~$1$, in $[2^j,2^{j+1})$. Then $\sum_j\delta_j=1$, and at most $C_g\log\lambda$ of these intervals are not empty. The layers with
+$2^j\delta_j\le C(1+\log\frac1{\delta_j})$ and $j\ge j_0(n)$ have total width at most $\frac14$. If the layers with $j<j_0$ have total width at
+least $\frac14$, then the growth of $w$ is bounded, and by Harnack's inequality $w>0$ on a ball of radius $c$.
+
+\emph{(iii) One layer.} In any other layer put $K=2^j\delta_j$, and let $x_0$ be a maximum point of $|w|$ on its middle sphere. Around $x_0$,
+at distances comparable to $\delta_j$, the maximum of $|w|$ over $|x|\le r$ grows in $r$ at the exponential rate $K/\delta_j$, up to constant factors.
+Extend $w$ holomorphically and restrict it to lines parallel to $x_0$. Let $F$ be such a restriction. A compactness argument for $K^{-1}\log|F|$ (zeros
+are reflected into one half-plane; if the normalized logarithmic derivative is small on most of an interval, the limit is constant there) shows that
+$|\nabla w|\ge c\,\frac K{\delta_j}|w|$ on a fixed proportion of a ball of radius comparable to $\delta_j$ about $x_0$. On the other hand, for every
+$A$, outside a set of arbitrarily small proportion, $|w|\le C(A)|w(x)|$ on the ball of radius $A\delta_j/K$ about~$x$. This is proved
+first on lines, and then in all directions at once by a Remez inequality. If $x$ has both properties, then by Harnack's inequality $w$ has a zero at
+distance at most $C\delta_j/K$ from $x$, and $w>0$ on a ball of radius $c\,\delta_j/K$ at a comparable distance from $x$. A covering argument shows
+that $\{w>0\}$ has volume at least $c\,\delta_j^n$ in the layer.
+
+\emph{(iv) Summation.} The layers in (iii) have total width at least $\frac12$, and there are at most $C_g\log\lambda$ of them. By H\"older's
+inequality $\sum\delta_j^n\ge c_g(\log\lambda)^{1-n}$. This proves Theorem~1 for small balls centred at zeros. The general case follows because the
+nodal set is $C_g\lambda^{-1/2}$-dense. For the Euclidean metric, steps (ii)--(iv) prove Theorem~2.
+
+\emph{(v) Examples.} Let $E$ be the entire function of \cite[\S6.1]{NPS}: $E(z)=\exp\exp z+O(1)$ in the half-strip $\operatorname{Re}z\ge0$,
+$|\operatorname{Im}z|\le\frac\pi2$, and $E=O(1)$ elsewhere. For $x=(x_1,x')\in\R\times\R^{n-1}$ let $U(x)$ be the mean value of
+$\operatorname{Re}E(x_1+i\langle\omega,x'\rangle)$ over $\omega\in\mathbb S^{n-2}$. Then $U$ is harmonic, $U(x_1,0)=\exp\exp x_1+O(1)$ for $x_1\ge0$, and a
+change of the path of integration gives $|U(x)|\le C_n(1+|x|)^n$ for $|x'|\ge2$. So for large $R$ the function $U(x+Re_1)-U(Re_1)$ is positive in the
+ball $|x|<R$ only in the tube $|x'|<2$, which fills a fraction at most $C_nR^{1-n}$ of the ball. The same holds for its Taylor polynomial of degree $N$ if
+$R=\frac1{10}\log N$. These polynomials are transplanted to a small neighbourhood of a pole of $\mathbb S^n$ as in \cite[\S6.2]{NPS}.
+
+\emph{Credit.} Theorem~2 and its sharpness are claimed in Wang's preprint \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2, 22 September 2026; version~1
+treats only the volume of the nodal set); the observation that the method applies to positivity sets is credited there to Greilhuber, Logunov
+and Sodin. The priority for part~(a) is Wang's. The proof above was written with the outline of \cite{Wang} at hand and has the same scheme:
+frequency layers as in \cite{LPS}, a compactness lemma with reflected zeros, bounded doubling at the scale of the inverse frequency as in
+\cite[\S5]{DF88}, and rotational averages of the function of \cite{NPS}. All steps are proved in full, and no statement of \cite{Wang} is
+used; unlike \cite{Wang}, the argument needs no estimate of the volume of the nodal set. Wang makes no claim for variable coefficients or
+eigenfunctions. New as far as we can tell: Theorem~1, that is, the
+scheme for almost Euclidean real-analytic metrics with constants that depend only on~$n$, combined with the reduction~(i). The examples on
+$\mathbb S^n$ are also new as far as we can tell, but they are an immediate transplantation of the Euclidean ones.
+
+\emph{Related refereed results, $n\ge3$.} For every smooth metric the ratio is at least $c_g\lambda^{-(n-1)/2}$ \cite[Thm.~1.2]{Man08}. For a
+single component of $\{f_\lambda\ne0\}\cap D$ and a real-analytic metric, Mangoubi \cite{Man10} found the sharp power of $\lambda$ on
+balls of radius less than $\lambda^{-1/2}$, up to a logarithmic factor. For every smooth metric, each nodal domain contains a ball of radius
+$c_g\lambda^{-1/2}(\log\lambda)^{-(n-2)/2}$ \cite{CM24}. The last two results concern single nodal domains and do not give Theorem~1.
+
+\noindent\emph{Still open:} part~(b) for smooth metrics that are not real-analytic. The best bound we know there is $c_g\lambda^{-(n-1)/2}$
+\cite{Man08}. The proof above uses the holomorphic extension of $w$ in step~(iii). Also not settled here: whether the power of the logarithm is
+necessary on each manifold, and on balls of radius comparable to $\lambda^{-1/2}$ (for surfaces see problem N083).
+\end{quote}
+%</section>
+
+% ====================================================================================================
+% (3) NEW BIBLIOGRAPHY ENTRIES; the entry LPS gets the journal data
+% ====================================================================================================
+%<*bib>
+\bibitem{DF88} H.~Donnelly, C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent.\ Math.\ \textbf{93} (1988),
+no.~1, 161--183.
+\bibitem{Man10} D.~Mangoubi, \emph{The volume of a local nodal domain}, J.\ Topol.\ Anal.\ \textbf{2} (2010), no.~2, 259--275;
+arXiv:0806.3327.
+\bibitem{CM24} P.~Charron, D.~Mangoubi, \emph{The inner radius of nodal domains in high dimensions}, Adv.\ Math.\ \textbf{452} (2024), 109787;
+arXiv:2306.00159.
+%</bib>
+%<*lps>
+\bibitem{LPS} A.~Logunov, L.~Priya, A.~Sartori, \emph{Almost sharp lower bound for the nodal volume of harmonic
+functions}, Comm.\ Pure Appl.\ Math.\ \textbf{77} (2024), no.~12, 4328--4389; arXiv:2303.07165.
+%</lps>
+
+% ====================================================================================================
+% (4) SENTENCES TO CHANGE IN SECTION "Previous results"
+% ====================================================================================================
+% (4a) Item "Eigenfunctions, $n\ge3$ (part (b))".  Replace the whole item by
+%<*eig>
+\item \emph{Eigenfunctions, $n\ge3$} (part (b)): not addressed by \cite{Wang} (``No result for general variable-coefficient equations is asserted
+here'', in both versions). Mangoubi \cite[Thm.~1.2]{Man08}: for every smooth metric the ratio is at least $c_g\lambda^{-(n-1)/2}$ on every ball $D$
+with $\{f_\lambda=0\}\cap\frac12D\ne\varnothing$. For real-analytic metrics and a fixed ball $D$ the ratio is at least a positive constant for
+$\lambda\ge\Lambda(D)$ (Donnelly and Fefferman, \cite[(1.3)]{NPS}). For the bound $(\log\lambda)^{1-n}$ on all balls see
+Section~\ref{sec:our}.
+%</eig>
+% (4b) Item "Most recent confirmation of openness": replace "Part (b) is open by default (nothing found)." by
+%<*openb>
+Part (b) is open by default for smooth metrics (nothing found; for real-analytic metrics see Section~\ref{sec:our}).
+%</openb>
+% (4c) Item "Claimed solution": the preprint has two versions; add after "(22 Sep 2026)" on its first use:
+%      "; version~1 (10 Sep 2026) treats only the nodal volume"

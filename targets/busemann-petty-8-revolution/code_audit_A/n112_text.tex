@@ -1,0 +1,45 @@
+% Curated by Paata Ivanisvili
+% Sheet text for problem N112, from hostile audit A of targets/busemann-petty-8-revolution/constructor_A.md (md5 8e4e617c...).
+% Macros used: \R and amsmath only.  The sheet writes \varrho_K for the radial function.
+% Label until the blind reconstruction is in: item (viii) is "claimed, audit pending".
+
+% ================================================================ (a) header line
+% OLD: \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result (modest) --- faces of solutions are points or
+%      strictly convex facets; bodies of revolution are strictly convex ($n\ge4$); in $\R^4$, real-analytic bodies of revolution solving (1) are
+%      ellipsoids.
+% NEW (before the blind reconstruction of item (viii) insert "; item (viii): claimed, audit pending" at the end):
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every dimension $n\ge3$ every body of revolution
+solving (1) is an ellipsoid; faces of arbitrary solutions are points or strictly convex facets.
+
+% ================================================================ (b) new item, after item (vii)
+\item[(viii)] \emph{Bodies of revolution, all dimensions (sixth pass).} For every $n\ge3$, every origin-symmetric convex body of revolution in $\R^n$
+that satisfies (1) is an ellipsoid; no smoothness is assumed. This contains (vi) and (vii), is new for odd $n$ (including $n=3$), and has a short
+proof that uses none of the previous items. Let $\phi$ be the angle between a normal $\theta_\phi$ and the axis, and $h(\phi)=h_K(\theta_\phi)$. If
+$h'\ge0$ on $(0,\frac\pi2)$, then the radial function, too, is nondecreasing in the angle from the axis. Hence
+$\mathrm{vol}_{n-1}(K\cap\theta_\phi^\perp)$, an average of $\varrho_K^{n-1}$ over directions $\xi$ with $|\langle\xi,e_n\rangle|=s\sin\phi$ (the law of
+$s\in[0,1]$ is fixed and has a positive density, because $n\ge3$), is nonincreasing in $\phi$, and (1) returns $h'\ge0$ in a stronger form: unless $K$
+is a ball, $h'(\phi)\ge c\,\sin\phi\cos\phi$ on $(0,\frac\pi2)$ for some $c>0$. On the other hand (1) is invariant under
+$T_\lambda=\mathrm{diag}(1,\dots,1,\lambda)$. Let $(x,z)$ be the distance from the axis and the height of the boundary point with normal $\theta_\phi$, and
+let $\lambda^2=\inf_\phi x/(z\tan\phi)$. Then $T_\lambda K$ satisfies $h'\ge0$ and $\inf h'/(\sin\phi\cos\phi)=0$; so $T_\lambda K$ is a ball. The
+infimum is positive and finite: this is the only place where regularity is needed, and it follows from (1) by a bootstrap argument at the pole and at the
+equator (with logarithmic losses for $n=3$) and the uniqueness theorem for Abel's integral equation. In the plane there is no average, and indeed Radon
+curves are solutions. The same monotonicity argument gives: for $p,q\ge2$, every solution $K\subset\R^p\times\R^q$ of (1) that is invariant under
+$O(p)\times O(q)$ and has a $C^2$ boundary of positive curvature is an ellipsoid. (For the same results on Problem~8 see problem N113.)
+
+% ================================================================ (c) the line "Still open"
+% OLD: \noindent\emph{Still open:} the problem itself (bodies that are not of revolution); odd $n\ge5$ beyond the Radon case.
+% NEW:
+\noindent\emph{Still open:} the problem itself, for bodies that are not (linear images of) bodies of revolution; in particular the
+$O(p)\times O(q)$-invariant bodies, $p,q\ge2$, without smoothness assumptions.
+
+% ================================================================ (d) credits
+% OLD: (v)--(vii) are new as far as we can tell (the crossing lemmas ...
+% NEW: (v)--(viii) are new as far as we can tell (the crossing lemmas ...
+
+% ================================================================ (e) audit record
+% OLD: Audit record: \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes).\\
+% NEW:
+Audit record: \texttt{targets/busemann-petty-5-8/AUDIT.md} (first to fifth passes);\\
+\texttt{targets/busemann-petty-8-revolution/AUDIT.md} (sixth pass, item (viii); not contained in version~5 of the paper).\\
+
+% No new bibliography entries are needed.

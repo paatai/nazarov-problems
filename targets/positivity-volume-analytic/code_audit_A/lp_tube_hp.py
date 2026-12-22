@@ -1,4 +1,7 @@
-# High-precision version of lp_tube.py (numerical evidence only): primal simplex method in multiprecision
+# Audit check of the exponent n-1 (numerical evidence only), independent of Sections 5-8 of constructor_A.md.
+# rho_N(n) = inf { rho : some harmonic polynomial P of degree <= N in R^n has P(0) > 0 and P <= 0 on {x in B: |x_perp| >= rho} }.
+# Averaging over rotations about the x_1-axis, P may be taken axisymmetric.  By duality rho <= rho_N iff a probability
+# measure off the tube annihilates the axisymmetric solid harmonics phi_1..phi_N.  Primal simplex method in multiprecision
 # arithmetic for   min sum_j |sum_x y_x phi_j(x)|,  y >= 0, sum y = 1   (j = 1..N).
 # Optimum 0  <=>  a probability measure off the tube annihilates degrees 1..N  <=>  rho <= rho_N.
 import sys

@@ -1997,7 +1997,7 @@ problems:
   year: 2004
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: part (a) is answered, and part (b) for real-analytic metrics. (a) For a harmonic function u in a ball of R^n, n ≥ 3, with u(0) = 0 and doubling exponent β the positivity set has relative volume at least c_n (log(3 + β))^(1−n), and the order is sharp. (b) On a compact real-analytic Riemannian manifold of dimension n ≥ 3, for every eigenfunction with eigenvalue λ and every geodesic ball D whose concentric half meets {f > 0}, the set {f > 0} fills at least the fraction a(log λ)^(1−n) of D; the order is sharp on the round sphere. The best earlier bound for (b) was λ^(−(n−1)/2) (Mangoubi, smooth metrics). The bound for harmonic functions and its sharpness are also claimed in the unrefereed 2026 preprint of Z. Wang; our proof is complete and independent of it, along the same scheme. The theorem on eigenfunctions is new as far as we can tell. Open: smooth metrics'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: Z. Wang, unrefereed 2026 preprint; claims Φ_n(β) ≍ (log β)^{1−n}
@@ -2006,6 +2006,19 @@ problems:
   - label: 'D. Mangoubi, Comm. Partial Differential Equations 33 (2008); eigenfunctions: ratio ≳ λ^{−(n−1)/2}'
     url: https://doi.org/10.1080/03605300802038577
     locator: Thm 1.2
+  target: positivity-volume-analytic
+  progress: partial
+  result: partial
+  short_title: 'The positivity set of harmonic functions and eigenfunctions in dimension n ≥ 3 - the sharp bound (log)^(1−n), for real-analytic metrics'
+  keywords:
+  - harmonic functions
+  - doubling exponent
+  - Laplace eigenfunctions
+  - nodal sets
+  - local asymmetry
+  - real-analytic metrics
+  - frequency function
+  recorded: '2026-12-21 16:12 PT'
 - id: N085
   slug: sharp-exponent-k-in-the-local-courant-donnelly-f
   title: Sharp exponent $k$ in the local Courant (Donnelly–Fefferman) volume bound
@@ -2614,12 +2627,12 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): every fixed point of the projection body operator modulo linear maps also satisfies Π²K = cK; linear images of products of segments, planar symmetric convex bodies and balls are fixed points (known in substance), and Weils classification of polytope solutions holds in every dimension (a matroid proof, known in substance); in ℝ³, a fixed point whose generating measure has finitely many atoms is strictly convex, a linear image of a prism over a planar symmetric body, or of a narrow mixed type, and sums of a strictly convex zonoid with a planar body and/or a segment are never fixed points; every body of revolution solving Π²K = cK is a cylinder or strictly convex; and the cylinder repels small strictly convex perturbations (rate between √2 and π/2) (new as far as we can tell) Second pass: for zonoids of revolution the fixed-point equation is a single scalar equation (the shadow of every polar cap equals 2π times its generating flux); every fixed point with continuous positive curvature function f has ∫ log f ≤ 0 with equality only for the ball; solutions of revolution with L^p densities (p > 2) are smooth, and the ball is the only one near the ball (for bounded L^p norm), the only one with monotone density (or monotone running mean), and the only one with polynomial density; one of the two remaining mixed configuration types is impossible, so only near-pencil configurations with at least three atoms remain; numerically there are sign-changing non-convex solutions of the scalar equation but no positive nonconstant ones (new as far as we can tell) Third pass: no convex body of the near-pencil type with three or four atoms satisfies Π²K = cK (reductions to finite polynomial systems and exact positivity certificates), so every fixed point in ℝ³ whose generating measure has at most four atoms is strictly convex or a linear image of a prism (new as far as we can tell) Sixth pass: one uniform exact certificate excludes the near-pencil type for every number n ≥ 3 of atoms, so every fixed point ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism; for Π²K = cK the argument gives exclusions only (new as far as we can tell)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): every fixed point of the projection body operator modulo linear maps also satisfies Π²K = cK; linear images of products of segments, planar symmetric convex bodies and balls are fixed points (known in substance), and Weils classification of polytope solutions holds in every dimension (a matroid proof, known in substance); in ℝ³, a fixed point whose generating measure has finitely many atoms is strictly convex, a linear image of a prism over a planar symmetric body, or of a narrow mixed type, and sums of a strictly convex zonoid with a planar body and/or a segment are never fixed points; every body of revolution solving Π²K = cK is a cylinder or strictly convex; and the cylinder repels small strictly convex perturbations (rate between √2 and π/2) (new as far as we can tell) Second pass: for zonoids of revolution the fixed-point equation is a single scalar equation (the shadow of every polar cap equals 2π times its generating flux); every fixed point with continuous positive curvature function f has ∫ log f ≤ 0 with equality only for the ball; solutions of revolution with L^p densities (p > 2) are smooth, and the ball is the only one near the ball (for bounded L^p norm), the only one with monotone density (or monotone running mean), and the only one with polynomial density; one of the two remaining mixed configuration types is impossible, so only near-pencil configurations with at least three atoms remain; numerically there are sign-changing non-convex solutions of the scalar equation but no positive nonconstant ones (new as far as we can tell) Third pass: no convex body of the near-pencil type with three or four atoms satisfies Π²K = cK (reductions to finite polynomial systems and exact positivity certificates), so every fixed point in ℝ³ whose generating measure has at most four atoms is strictly convex or a linear image of a prism (new as far as we can tell) Sixth pass: one uniform exact certificate excludes the near-pencil type for every number n ≥ 3 of atoms, so every fixed point ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism; for Π²K = cK the argument gives exclusions only (new as far as we can tell) Seventh pass: for every n ≥ 3 the convex bodies of revolution in R^n with Π²K = cK, in particular those with ΠK = TK, are exactly the centred ellipsoids of revolution and the centred circular cylinders (new as far as we can tell); open: strictly convex fixed points that are not of revolution, fixed points with infinitely many segment summands, and the full classification'
   openness_file: catalog/openness/D_convex.md
-  target: projection-body-fixed-points
+  target: busemann-petty-8-revolution
   progress: partial
   result: partial
-  short_title: Fixed points of the projection body operator - prisms, mixed types and bodies of revolution
+  short_title: 'Fixed points of the projection body operator - bodies of revolution: exactly the ellipsoids and the circular cylinders, n ≥ 3; prisms and mixed types in R³'
   keywords:
   - projection body
   - fixed points
@@ -2627,8 +2640,7 @@ problems:
   - Weil theorem
   - bodies of revolution
   - Petty projection inequality
-  recorded: 2026-12-09 14:40 PT
-  recorded_commit: ed95868
+  recorded: '2026-12-21 16:12 PT'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
@@ -2740,8 +2752,20 @@ problems:
   year: 2021
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in every dimension n ≥ 3 an origin-symmetric convex body of revolution that solves the eighth Busemann–Petty problem is an ellipsoid, with no smoothness assumption and no closeness to the ball. More generally this holds for all bodies invariant under O(p) × O(q), p + q = n. The proof is elementary: the equation is invariant under diagonal maps, after a normalization the support function is monotone, so the sections are monotone, and a comparison with a ball finishes the argument. New as far as we can tell; in the plane the answer is due to Petty (1955), and near the ball to Alfonseca, Nazarov, Ryabogin and Yaskin (2021). For every solution K, with no symmetry beyond K = −K, the intersection body satisfies |IK| |(IK)°| ≤ |K| |K°|, with equality only for ellipsoids (known in substance: Lutwak 1986, Ivaki 2020). Open: bodies without these symmetries'
   openness_file: catalog/openness/D_convex.md
+  target: busemann-petty-8-revolution
+  progress: partial
+  result: partial
+  short_title: 'The eighth Busemann-Petty problem - bodies of revolution in every dimension n ≥ 3 are ellipsoids'
+  keywords:
+  - Busemann-Petty problems
+  - bodies of revolution
+  - curvature function
+  - intersection bodies
+  - ellipsoids
+  - Petty projection inequality
+  recorded: '2026-12-21 16:12 PT'
 - id: N114
   slug: gardner-s-problem-7-6-existence-constant-perimet
   title: 'Gardner''s Problem 7.6 (existence): constant perimeters of central sections'
@@ -3085,22 +3109,21 @@ problems:
   year: 1992
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for all p, q > 2, each direction of the conjecture (Λ(p) implies uniform log-integrability with exponent (q−2)/2, and the converse implication to Λ(q)) is equivalent to a uniform statement for finite sets of frequencies. If the uniform log-integrability condition holds for some p > 2, the set is a Λ(2)-set; this links the second direction with the open Λ(2)-set problem. Necessary conditions for log-integrability: Rudin''s bound for arithmetic progressions with the same exponent as for Λ(p)-sets (known in substance) and an explicit bound for the dimension of Hilbert cubes. For general orthonormal systems the second direction is false. A random test family of subsets of {0,1}^r for the second direction. New as far as we can tell, with credits to Hare, Mikheev, Astashkin and Mandelbrojt. Open: the conjecture itself, for all pairs 2 < q < p'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: direction (ii) of the conjecture (uniform log-integrability with exponent (p−2)/2 implies Λ(p−ε)) is false for every p > 4. For every q > 4 there is a set Λ of positive integers with all differences distinct that satisfies the uniform log-integrability condition for every exponent, even with μ{|f| ≤ e^(−u)} ≤ C e^(−c√u) for all normalized f with spectrum in Λ, but is not a Λ(q)-set. Tool: a power small-ball estimate, uniform in the dimension, for polynomials on the torus whose frequencies are pairwise far apart in the Hamming distance and form a set with bounded Λ(4)-constant. In direction (i) the loss of ε is necessary: for every p > 2 there is a Λ(p)-set that carries a smooth function f ≠ 0 with divergent integral of log^((p−2)/2)(1 + 1/|f|). Earlier results of the sheet: for all p, q > 2 each direction is equivalent to a uniform statement for finite sets of frequencies; the uniform condition for some p > 2 forces a Λ(2)-set; necessary conditions (arithmetic progressions, Hilbert cubes); for general orthonormal systems direction (ii) is false. New as far as we can tell, with credits to Hajela, Hare, Mikheev, Astashkin and Mandelbrojt. Open: direction (i), and direction (ii) for exponents between 2 and 4'
   openness_file: catalog/openness/E1_uncertainty.md
-  target: lambda-p-log-integrability
+  target: lambda-p-direction-two
   progress: partial
   result: partial
-  short_title: 'Λ(p)-sets and uniform log-integrability: finite form of the conjecture and the link with the Λ(2)-set problem'
+  short_title: 'Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary'
   keywords:
   - Λ(p)-sets
   - log-integrability
+  - small-ball estimates
   - lacunary series
-  - Turán lemma
   - Λ(2)-set problem
   - Hilbert cubes
   - random sets
-  recorded: '2026-12-21 14:44 PT'
-  recorded_commit: '46362b6b'
+  recorded: '2026-12-21 16:12 PT'
 - id: N128
   slug: havin-s-question-log-integrability-for-zygmund-l
   title: 'Havin''s question: log-integrability for Zygmund-lacunary spectra'
@@ -3112,7 +3135,7 @@ problems:
   year: 1992
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer NO: there are a set Λ of integers in which all non-zero differences are distinct and an infinitely differentiable function f ≠ 0 with spectrum in Λ such that the integral of log(1 + 1/|f|) diverges. So φ(x) = log(1 + x) is not allowed for all spectra of Zygmund type, even in the smallest class R(Λ) = 1, and log x can be replaced by log x/log log log x. The other half of the question (some φ → ∞ works for all these spectra) was answered positively by Nazarov. Consequences: a rapidly decreasing sequence supported on such a set can be a cyclic vector of the bilateral shift; for every p > 2 there is a Λ(p)-set that carries a function f ≠ 0 with divergent integral of log^((p−2)/2)(1 + 1/|f|), so the loss of ε in part (i) of the conjecture of problem N127 cannot be avoided. New as far as we can tell. Open: the powers log^s, 1/2 ≤ s < 1'
   openness_file: catalog/openness/E1_uncertainty.md
   status_refs:
   - label: 'A. Sartori, Comm. Math. Phys. 402 (2023) — refereed proof of Nazarov''s theorem (R(Λ) < ∞, DΛ a Λ(p)-system): log-integrability for p > 4'
@@ -3121,6 +3144,19 @@ problems:
   - label: 'F. Nazarov, unpublished 1995 preprint (archived copy) — DΛ a Λ(p)-system case; Hadamard gaps: all powers of log|f| integrable'
     url: https://web.archive.org/web/20240918000148/https://users.math.msu.edu/users/fedja/Preprints/logp.tex
     locator: Thm 2 and the remarks after it
+  target: havin-log-integrability
+  progress: full
+  result: disproved
+  short_title: 'Havin''s question: a function whose spectrum has distinct differences and whose logarithm is not integrable'
+  keywords:
+  - log-integrability
+  - lacunary spectra
+  - Zygmund theorem
+  - Sidon sets
+  - uncertainty principle
+  - cyclic vectors
+  - finite fields
+  recorded: '2026-12-21 16:12 PT'
 - id: N129
   slug: sharp-constant-in-tur-n-s-lemma
   title: Sharp constant in Turán's lemma
@@ -3820,8 +3856,20 @@ problems:
   year: 2009
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: no closed form is found, and nothing is proved about a single value such as μ(1). Proved: (1) μ(p) = 1/2 − (p/4) log(e/(2p)) + O(p² log²(1/p)) as p → 0. (2) R(p) = π μ(p)/(Γ(p)|sin(πp/2)|) extends to a positive real-analytic function on (0, ∞), also through the even integers. (3) 3^p (R(p) − λ(p)) → 3/16 as p → ∞, where λ(p) is the largest eigenvalue of an explicit positive integral operator. Consequence of (1) and (2): on no interval of exponents is μ(p) an algebraic expression in functions that are meromorphic in the plane, such as Γ(ap+b), ζ(ap+b), c^p, sin cp; the known constants of the analogous problems are all of this kind. The value μ(0+) = 1/2 and the continuity in p are due to Bernstein (1938), and an upper bound of the order 3^(−p) for R − λ is in an unrefereed 2026 deposit of H. Wu; the rest is new as far as we can tell. Open: a closed form or an explicit equation, also for p = 1'
   openness_file: catalog/openness/E2_approx_fourier.md
+  target: bernstein-constant-exponent
+  progress: partial
+  result: partial
+  short_title: 'The Bernstein constant μ(p) as a function of p - no algebraic expression in Gamma, zeta, sine and power functions on any interval of exponents'
+  keywords:
+  - Bernstein constant
+  - polynomial approximation
+  - entire functions of exponential type
+  - real-analytic dependence
+  - asymptotic expansions
+  - integral operators
+  recorded: '2026-12-21 16:12 PT'
 - id: N157
   slug: radial-l-p-multiplier-characterization-for-all-d
   title: Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1)
@@ -5502,7 +5550,7 @@ problems:
   year: 2008
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — answer: the positivity set is not polynomially small. For a harmonic polynomial P of degree N in R³ with P(0) > 0 the set {P > 0} fills at least the fraction c/(log N)² of the unit ball, and this order is exact. The same bound is claimed in the unrefereed 2026 preprint of Z. Wang; our proof is complete and does not depend on it, along the same scheme'
   openness_file: catalog/openness/W001_unsolved_page.md
   status_refs:
   - label: Z. Wang, arXiv:2609.11444 (unrefereed 2026 preprint); claims a sharp positivity-set bound that would settle the problem
@@ -5511,6 +5559,17 @@ problems:
   - label: F. Nazarov, L. Polterovich, M. Sodin, Amer. J. Math. 127 (2005); bound c/β^{n−1}, which gives c N^{−2} (exponent d = 2)
     url: https://doi.org/10.1353/ajm.2005.0030
     locator: §7.4
+  target: positivity-volume-analytic
+  progress: full
+  result: solved
+  short_title: 'The positivity set of a harmonic polynomial of degree N in R³ - exact order (log N)^(−2)'
+  keywords:
+  - harmonic polynomials
+  - positivity set
+  - nodal sets
+  - doubling exponent
+  - frequency function
+  recorded: '2026-12-21 16:12 PT'
 - id: N228
   slug: joel-shapiro-s-question-z-n-f-z-n-0-for-self-map
   title: 'Joel Shapiro''s question: [z^n] f(z)^n → 0 for self-maps of the disc (WAT conjecture, k = 0)'

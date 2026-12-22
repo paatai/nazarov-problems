@@ -36,7 +36,8 @@ Busemann--Petty problems in a small neighborhood of the Euclidean ball}, Adv. Ma
 10.1016/j.aim.2021.107920; arXiv:2101.08384; \S1, Problem~8, p.~1, and the discussion of smoothness on p.~3 of the
 arXiv version \cite{ANRY21}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- in every dimension $n\ge3$ every body of revolution
+satisfying (2) is an ellipsoid, and so is every body invariant under $O(p)\times O(q)$, $p+q=n$ (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -95,7 +96,71 @@ approachable initial step. [\ldots] In [1], a local affirmative answer was obtai
 \end{itemize}
 
 \section{Our progress}
-No progress yet.
+verified (passed hostile audit and blind reconstruction); partial result. Equation (2) is understood in the weak sense of the precise restatement. We write
+$A_K(\theta)=\mathrm{vol}_{n-1}(K\cap\theta^\perp)$, and $IK$ is the intersection body of $K$, i.e.\ $\rho_{IK}=A_K$.
+\begin{itemize}
+\item[(i)] \emph{Bodies of revolution and two blocks of variables.} Let $p,q\ge1$ and $p+q=n\ge3$. Every convex body $K\subset\R^p\times\R^q$ that is invariant
+under $O(p)\times O(q)$ and satisfies (2) is an ellipsoid. In particular ($q=1$), for every $n\ge3$ every origin-symmetric convex body of revolution in $\R^n$
+that satisfies (2) is an ellipsoid. No smoothness and no closeness to the ball is assumed. By linear invariance the same holds for linear images of such bodies.
+\item[(ii)] \emph{A necessary condition for all bodies.} If an origin-symmetric convex body $K\subset\R^n$, $n\ge2$, satisfies (2), then
+\[
+\mathrm{vol}_n(IK)\,\mathrm{vol}_n((IK)^\circ)\le\mathrm{vol}_n(K)\,\mathrm{vol}_n(K^\circ),
+\]
+with equality only for ellipsoids. For $n=2$ the body $IK$ is $2K$ rotated by a right angle, so equality always holds, and one recovers the planar
+theorem. For $n\ge3$ the opposite inequality, for all origin-symmetric convex bodies, is a conjecture supported by numerical tests (problem N112,
+item~(iii)); it would give a positive answer to Problem~8 (and to Problem~5).
+\end{itemize}
+
+\noindent\emph{Proof of} (i). For $\phi\in[0,\frac\pi2]$ let $h(\phi)$ and $A(\phi)$ be the values of $h_K$ and $A_K$ at the unit vectors
+$\theta=(\sin\phi\,\xi,\cos\phi\,\eta)$, $\xi\in\R^p$, $\eta\in\R^q$ of length~$1$, and let $f=CA^{n+1}$, a positive continuous function. Let $x(\phi)$ and $z(\phi)$ be the
+lengths of the components in $\R^p$ and $\R^q$ of the boundary point with outer normal $\theta$, and put
+\[
+\lambda=\frac x{\sin\phi},\qquad\mu=\frac z{\cos\phi},\qquad\kappa=\frac\lambda\mu;\qquad\text{so}\quad h=\lambda\sin^2\phi+\mu\cos^2\phi,\quad
+h'=(\lambda-\mu)\sin\phi\cos\phi .
+\]
+\emph{Step 1: regularity.} In the variables $(s,t)=(|x_{\R^p}|,|x_{\R^q}|)$ equation (2) says that $s^{p-1}t^{q-1}$ times the arc length of the meridian, transported to
+the normal angle, is the measure $f\sin^{p-1}\phi\cos^{q-1}\phi\,d\phi$ on $[0,\frac\pi2]$. This measure has no atoms and is positive on intervals. So the meridian has no
+edges, $x,z>0$ on $(0,\frac\pi2)$, and
+\begin{equation}\tag{3}
+(x^p)'=p\,f\,\mu^{1-q}\sin^{p-1}\phi\cos\phi,\qquad(z^q)'=-q\,f\,\lambda^{1-p}\cos^{q-1}\phi\sin\phi .
+\end{equation}
+Letting $\phi\to0$ and $\phi\to\frac\pi2$ we get $\lambda(0)^p=f(0)h(0)^{1-q}$ and $\mu(\frac\pi2)^q=f(\frac\pi2)h(\frac\pi2)^{1-p}$. Hence $\lambda,\mu,\kappa$ are positive and
+continuous on the \emph{closed} interval $[0,\frac\pi2]$, and of class $C^1$ inside.
+
+\emph{Step 2: normalization.} Equation (2) is invariant under the maps $\mathrm{diag}(I_p,\tau I_q)$, $\tau>0$, and these multiply $\kappa$ by $\tau^{-2}$ (at corresponding
+normals). So we may assume that $\max\kappa=1=\kappa(\phi_0)$. Put $a=\lambda(\phi_0)=\mu(\phi_0)=h(\phi_0)$. Now $\lambda\le h\le\mu$, and $h$ is nonincreasing. The boundary
+point with normal angle $\phi$ lies at the angle $\psi$ from $\R^q$ with $\tan\psi=x/z=\kappa\tan\phi\le\tan\phi$, and $\rho'/\rho=-\tan(\phi-\psi)$ there; so $\rho_K$ is a
+nonincreasing function of the angle from $\R^q$. The number $(n-1)A(\phi)$ is the integral of $\rho_K^{n-1}$ over unit vectors whose $\R^q$-component has the squared length
+$|b|^2+c^2\sin^2\phi$, where $(a',b,c)$ runs over the unit sphere of $\R^{p-1}\times\R^{q-1}\times\R$. Hence $A$ and $f$ are nondecreasing in $\phi$.
+
+\emph{Step 3: comparison with the ball of radius $a$.} We have $f(\phi_0)=a^{n-1}$: for $\phi_0\in\{0,\frac\pi2\}$ this is the formula at the end of Step~1, and for
+$0<\phi_0<\frac\pi2$ it follows from $\kappa'(\phi_0)=0$ and (3). For $\phi>\phi_0$ we have $f\ge a^{n-1}$ and $\lambda\le h\le a$, so (3) gives
+$(z^q)'\le(a^q\cos^q\phi)'$. As $z^q=a^q\cos^q\phi$ at $\phi=\phi_0$ and at $\phi=\frac\pi2$, we get $z=a\cos\phi$, and then $x=a\sin\phi$, on $[\phi_0,\frac\pi2]$. For $\phi<\phi_0$
+we have $f\le a^{n-1}$ and $\mu\ge h\ge a$, so $(x^p)'\le(a^p\sin^p\phi)'$, and in the same way $x=a\sin\phi$, $z=a\cos\phi$ on $[0,\phi_0]$. So the normalized body is a ball,
+and $K$ is an ellipsoid. \hfill$\square$
+
+\smallskip
+\noindent\emph{Proof of} (ii). By (2) and Minkowski's inequality for the mixed volume $\frac1n\int h_L\,dS_K$ with $L=(IK)^\circ$ (convex by Busemann's
+theorem \cite{Bus49}), $\mathrm{vol}(K)^{n-1}\mathrm{vol}((IK)^\circ)\le C^n\mathrm{vol}(IK)^n$; by (2) and H\"older's inequality,
+$C^n\mathrm{vol}(IK)^{n+1}\le\mathrm{vol}(K)^n\mathrm{vol}(K^\circ)$. Multiply. Equality forces $h_KA_K$ to be constant, so
+$dS_K=c\,h_K^{-n-1}d\sigma$, and $K$ is an ellipsoid by Petty's theorem in the form of Marini and De~Philippis \cite{MdP14}.
+
+\smallskip
+\noindent\emph{Novelty and credits.} (i) is new as far as we can tell (searches of arXiv, Crossref, DataCite, OpenAlex and the web, December
+2026); for $n\ge3$ only the local theorem of \cite{ANRY21} was known. (ii) is known in substance: (2) says that $K$ is, up to a dilation, the
+curvature image of $(IK)^\circ$, and the volume product increases under Petty's curvature image operator; this follows from inequalities of Lutwak
+\cite{Lut86} and is stated, with the equality case, by Ivaki \cite[\S1]{Iva20}. Only the application to Problem~8 is ours. For the different equation
+$dS_K=c\,h_K^{-n-1}d\sigma$ the case of bodies of revolution is due to Petty \cite{Pet85}. For the analogous results on Problem~5 and on the projection body operator
+see problems N112 and N108.
+
+\smallskip
+\noindent\emph{Still open:} the problem itself, for bodies without such symmetries. The proof of (i) uses that the body is described by one
+function of $\phi$ on which the noncompact group $\{\mathrm{diag}(I_p,\tau I_q)\}$ acts; we know no substitute for the monotonicity of $h$ for general bodies.
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/busemann-petty-8-revolution/AUDIT.md}.
 
 \begin{thebibliography}{ANRY21}
 \bibitem[ANRY21]{ANRY21} M.~A.~Alfonseca, F.~Nazarov, D.~Ryabogin, V.~Yaskin, \emph{A solution to the fifth and the eighth
@@ -116,5 +181,15 @@ operator}, Invent. Math. \textbf{241} (2025), no.~2, 509--558, DOI 10.1007/s0022
 \textbf{287} (2024), no.~8, 110561, DOI 10.1016/j.jfa.2024.110561; arXiv:2208.03882.
 \bibitem[Zaw25]{Zaw25} B.~Zawalski, \emph{On the homothety conjecture for the body of flotation and the body of buoyancy
 on a plane}, arXiv:2507.11850 (2025).
+\bibitem[Bus49]{Bus49} H.~Busemann, \emph{A theorem on convex bodies of the Brunn--Minkowski type}, Proc. Nat. Acad. Sci. U.S.A. \textbf{35} (1949),
+27--31, DOI 10.1073/pnas.35.1.27.
+\bibitem[Iva20]{Iva20} M.~N.~Ivaki, \emph{Iterations of curvature images}, Mathematika \textbf{66} (2020), no.~3, 640--648, DOI 10.1112/mtk.12037;
+arXiv:1911.04534.
+\bibitem[Lut86]{Lut86} E.~Lutwak, \emph{On some affine isoperimetric inequalities}, J. Differential Geom. \textbf{23} (1986), no.~1, 1--13, DOI
+10.4310/jdg/1214439900.
+\bibitem[MdP14]{MdP14} M.~Marini, G.~De~Philippis, \emph{A note on Petty's theorem}, Kodai Math. J. \textbf{37} (2014), no.~3, 586--594, DOI
+10.2996/kmj/1414674610.
+\bibitem[Pet85]{Pet85} C.~M.~Petty, \emph{Affine isoperimetric problems}, Ann. New York Acad. Sci. \textbf{440} (1985), 113--127, DOI
+10.1111/j.1749-6632.1985.tb14545.x.
 \end{thebibliography}
 \end{document}

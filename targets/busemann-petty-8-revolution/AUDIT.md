@@ -8,3 +8,12 @@ Curated by Paata Ivanisvili
 Bodies of revolution that solve the eighth or the fifth Busemann–Petty problem are ellipsoids in every dimension n ≥ 3; strictly convex bodies of revolution with Π²K = cK are ellipsoids; a necessary volume inequality for all solutions of the eighth problem; bodies with O(p)×O(q) symmetry.
 
 **Launched 15:20–15:30 PT:** hostile audit A (bc-e56e3dc3) and blind reconstruction A at level 1 (bc-4775bb2a; claims in `blind_statements_A.md`). Nothing is recorded before both have passed.
+
+## Hostile audit A (bc-e56e3dc3; 16:05 PT; `audit_hostile_A.md`, md5 becdcdf061fe8b3af8f7cda415a13f06)
+**Theorems 1–3 and the volume inequality VALID**; corrections of wording and credits. The volume inequality is known in substance (Lutwak 1986, Ivaki 2020). Addition A1 (circular cylinders are the only solutions of revolution of Π²K = cK that are not strictly convex, in every dimension). An addendum on the stronger statements of the blind reconstruction is being written.
+
+## Blind reconstruction A, level 1 (bc-4775bb2a; `blind_reconstruction_A.md`, md5 edc89ce1812eef653e8ccadf9e734339)
+**All statements VALID, with shorter independent proofs and stronger conclusions:** the eighth problem for all O(p) × O(q)-invariant bodies, p + q = n ≥ 3; the fifth problem for the same bodies without smoothness; the cylinder part for Π² in every dimension (a second, independent proof of A1).
+
+## Coordinator's verdict (16:12 PT)
+**VERIFIED** for N113 (items (i) and (ii)) and for N108 (item (ix)); both are recorded as partial. The proof of (i) on the sheet of N113 is the one of the blind reconstruction, checked line by line by the coordinator. The version of the fifth problem (N112) for O(p) × O(q)-invariant bodies *without smoothness* waits for the auditor's addendum; N112 is not changed yet.

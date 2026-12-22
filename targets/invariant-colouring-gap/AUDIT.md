@@ -34,4 +34,4 @@ is negative. The first negative answer (one group with torsion, χ = 3, χ_inv =
 F7 and F8 concern only wording and script labels in the constructor's file, which stays as delivered.
 
 ## Blind reconstruction B, level 1, for the statements added to the paper (bc-46bf8aa4; 15:58 PT)
-**VALID, with own complete proofs.** Precisions: Aut(G) = Γ and exactly K colours; the invariance of the algebra must stay in the statement on paradoxical rules. The second hostile audit is still running (16:08 PT); nothing is added to the paper before it ends.
+**VALID, with own complete proofs.** Precisions: Aut(G) = Γ and exactly K colours; the invariance of the algebra must stay in the statement on paradoxical rules. The second hostile audit is still running (16:05 PT); nothing is added to the paper before it ends.

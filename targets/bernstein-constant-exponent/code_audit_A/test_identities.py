@@ -63,6 +63,12 @@ for a in sys.argv[2:]:
     print(f"   (5.1) int tau/pi - 1 = {np.sum(w * tau) / np.pi - 1:.1e}; max |h/int tau/(t+x) - 1| (x > 0.01) = {np.max(np.abs(h2 / h - 1)[x > 0.01]):.1e}")
     lhs = tau * (-np.expm1(-2 * (x + ux))); rhs = 2 / (np.pi * L) * np.exp(lw) * h
     print(f"   (5.2) max rel. error {np.max(np.abs(lhs / rhs - 1)):.1e}")
+    errs = []                                               # last formula of (S3): u - x = (1/pi) int log|(t+x)/(t-x)| dv, by parts, at off-grid points
+    for y in (0.3 * pf, pf / 3, 0.9 * pf, 1.7 * pf + 1):
+        uy, vy, ry = boundary(A, arb(y))
+        I = np.sum(w * (rho - ry) * 2 * y / (x * x - y * y)) + ry * np.log((X - y) / (X + y))
+        errs.append(abs(-I / np.pi - uy))
+    print(f"   (S3) u - x against the integral over dv at four points: max error {max(errs):.1e};  u - x at x = p/3: {boundary(A, arb(pf / 3))[0]:.5f} (log 2 = 0.69315)")
     # eigenfunction h_0 by power iteration on the grid
     K = np.exp(lw); t0 = K / (x + pf)
     C = 1 / (x[:, None] + x[None, :])

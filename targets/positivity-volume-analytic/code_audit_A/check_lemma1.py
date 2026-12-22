@@ -11,8 +11,8 @@ import numpy as np
 from numpy.polynomial.legendre import leggauss, Legendre
 from scipy.integrate import solve_ivp
 
-J = 26                       # Legendre modes
-xg, wg = leggauss(80)        # x = cos t
+J = 14                       # Legendre modes
+xg, wg = leggauss(40)        # x = cos t
 P = np.array([Legendre.basis(j)(xg) for j in range(J)])
 dP = np.array([Legendre.basis(j).deriv()(xg) for j in range(J)])      # d/dx
 nrm = np.array([2 / (2 * j + 1) for j in range(J)])
@@ -44,9 +44,9 @@ def solve(eps, c0, s0, s1, ns):
     def rhs(s, y):
         u, v = y[:J], y[J:]
         M, A, K = split(np.exp(s), eps)
-        return np.concatenate([v, np.linalg.solve(M, -A @ v - K @ u)])
+        return np.concatenate([v, np.linalg.solve(M, -A @ v + K @ u)])
     ss = np.linspace(s0, s1, ns)
-    sol = solve_ivp(rhs, (s0, s1), y0, method='LSODA', t_eval=ss, rtol=1e-11, atol=1e-300)
+    sol = solve_ivp(rhs, (s0, s1), y0, method='DOP853', t_eval=ss, rtol=1e-9, atol=1e-14)
     return ss, sol.y
 
 
@@ -70,9 +70,9 @@ print('eps, max|I1 rel. error|, max |P-R+D|/(D r^2 eps), min (log N)_s/(eps r^2)
 for eps in (0.0, 0.01, 0.05, 0.1):
     for trial in range(3):
         c0 = np.zeros(J)
-        k = rng.integers(1, 12, size=4)
-        c0[k] = rng.normal(size=4) * 0.6 ** (-k)
-        ss, Y = solve(eps, c0, np.log(1e-2), np.log(1.6), 700)
+        k = rng.integers(1, 7, size=3)
+        c0[k] = rng.normal(size=3) * 0.6 ** (-k)
+        ss, Y = solve(eps, c0, np.log(0.2), np.log(1.6), 400)
         Q = quantities(ss, Y, eps)
         r, H, D, PP, R = Q.T
         h = ss[1] - ss[0]

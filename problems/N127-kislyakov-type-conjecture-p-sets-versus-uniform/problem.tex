@@ -28,10 +28,10 @@
 
 \noindent\textbf{Area:} Uncertainty principles, exponential sums and quasianalyticity (topic: lacunary Fourier series, $\Lambda(p)$-sets).\\
 \textbf{Source:} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034; no arXiv version \cite{N92}. ``\foreignlanguage{russian}{ГИПОТЕЗА} (\foreignlanguage{russian}{осторожный вариант})'' (Conjecture, cautious version), p.~122 of the Russian original; attributed there to S.~V.~Kislyakov.\\
-\textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- both directions are equivalent to uniform statements for
-finite sets, direction (ii) is linked with the open $\Lambda(2)$-set problem, and (c)$_p$ has arithmetic consequences; the conjecture remains open (see the
-section \emph{Our progress} below).
+\textbf{Literature status:} STILL OPEN in the literature (see Section~\ref{sec:prev}); part (ii) is refuted for $p>4$ in \emph{Our progress} below.\\
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); partial result --- direction (ii) is false for every $p>4$: for each $q>4$
+there is a set that satisfies (c)$_p$ for every $p>2$ and is not a $\Lambda(q)$-set. Direction (i) remains open, and so does (c)$_p\Rightarrow{}$(b)$_q$ for
+$2<q\le4$, $q<p$; the loss of $\varepsilon$ in (i) cannot be avoided (see the section \emph{Our progress} below).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -71,20 +71,20 @@ K_p(\Lambda)=\sup\Bigl\{\int_{\mathbb T}\log^{\frac{p-2}2}\Bigl(1+\frac1{|f|}\Bi
 \begin{conjecture*}
 Let $2<p<\infty$ and $0<\varepsilon<p-2$. (i) If $\Lambda$ is a $\Lambda(p)$-set, then $K_{p-\varepsilon}(\Lambda)<\infty$. (ii) If $K_p(\Lambda)<\infty$, then $\Lambda$ is a $\Lambda(p-\varepsilon)$-set.
 \end{conjecture*}
-\noindent The weakest open pieces singled out by the author: any implication ``$\Lambda(p)$ $\Rightarrow$ $K_q<\infty$'' or ``$K_p<\infty$ $\Rightarrow$ $\Lambda(q)$'' for some $p,q>2$. A uniform bound $C(E,\Lambda)\le\exp(B/\mu(E)^{\beta})$ in $\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2d\mu$ (all $E$, all $f$ with $\mathrm{spec}\,f\subset\Lambda$) gives $K_q(\Lambda)<\infty$ whenever $(q-2)/2<1/\beta$.
+\noindent The weakest open pieces singled out by the author: any implication ``$\Lambda(p)$ $\Rightarrow$ $K_q<\infty$'' or ``$K_p<\infty$ $\Rightarrow$ $\Lambda(q)$'' for some $p,q>2$. (For $q>4$ the second implication is false for every $p$; see \emph{Our progress}.) A uniform bound $C(E,\Lambda)\le\exp(B/\mu(E)^{\beta})$ in $\|f\|_2^2\le C(E,\Lambda)\int_E|f|^2d\mu$ (all $E$, all $f$ with $\mathrm{spec}\,f\subset\Lambda$) gives $K_q(\Lambda)<\infty$ whenever $(q-2)/2<1/\beta$.
 
 \section{Previous results}\label{sec:prev}
 \begin{itemize}
 \item \textbf{General $\Lambda(p)$-sets: only qualitative results.} Mikheev's theorem \cite{Mik} (in the form quoted in \cite[\S3.4]{N93}) gives $C(E,\Lambda)<\infty$ for every $E$ of positive measure when $\Lambda$ is a $\Lambda(p)$-set, $p>2$, with no bound in terms of $\mu(E)$; the author notes that his own approach ``does not extend to arbitrary $S_p$-systems with $p>2$'' \cite[p.~121]{N92}.
 \item \textbf{Zygmund spectra} ($R(\Lambda)=\sup_{r\ne0}\#\{(\lambda,\lambda')\in\Lambda^2:\lambda-\lambda'=r\}<\infty$; a special class of $\Lambda(4)$-sets). Announced in \cite[p.~121]{N92}: $C(E)\le\exp(A_\varepsilon/|E|^{4+\varepsilon})$, hence $\log^{1/4-\varepsilon}$-summability. Proved and improved in \cite[Theorem~3.6, Corollary~3.7]{N93}: $C(E,\Lambda)\le\exp\{B(\varepsilon,R(\Lambda))/\mu(E)^{2+\varepsilon}\}$, hence $\int_{\mathbb T}\log^{1/2-\varepsilon}(1+1/|f|)\,d\mu<\infty$. For $p=4$ the conjecture would predict $\log^{1-\varepsilon}$.
 \item \textbf{Difference-set hypothesis.} Nazarov's unpublished 1995 preprint \cite{N95}, Theorem~2: if $R(\Lambda)<\infty$ and the difference set $D\Lambda=\{\lambda-\lambda':\lambda\ne\lambda'\in\Lambda\}$ is a $\Lambda(p)$-set, then $C(E)\le\exp\{B/\mu(E)^{4/p+\varepsilon}\}$, hence uniform $\log^{p/4-\varepsilon}$-integrability; the author adds that the power $-4/p-\varepsilon$ ``cannot be replaced by $-1/(2p-1)+\varepsilon$''. A refereed proof is in Sartori \cite{Sar} (Theorem~4.3 with proof in Appendix~A of arXiv v3, stated there for integer $p>2$). The hypothesis is on $D\Lambda$, not on $\Lambda$, and the exponent $p/4$ is far from what the conjecture predicts.
-\item \textbf{Best known results now.} $R(\Lambda)<\infty$ and $D\Lambda\in\Lambda(p)$: uniform $\log^{p/4-\varepsilon}$-integrability; Zygmund spectra: $\log^{1/2-\varepsilon}$; general $\Lambda(p)$-sets: qualitative finiteness of $C(E,\Lambda)$ only. For direction (ii) we found no earlier result; for consequences of (c)$_p$ see \emph{Our progress} below.
+\item \textbf{Best known results now.} $R(\Lambda)<\infty$ and $D\Lambda\in\Lambda(p)$: uniform $\log^{p/4-\varepsilon}$-integrability; Zygmund spectra: $\log^{1/2-\varepsilon}$; general $\Lambda(p)$-sets: qualitative finiteness of $C(E,\Lambda)$ only. For direction (ii), that is, for pairs $q<p$, we found no earlier result. Outside this range one case follows from known theorems: for $p<3$ and $q>4$, (c)$_p$ does not imply (b)$_q$. Indeed, the set $E$ of \cite[Theorem~4.8]{Rud} with $s=2$ has $R(E)=1$ and is not a $\Lambda(q)$-set for any $q>4$, but $K_p(E)<\infty$ for $p<3$ by the bound of \cite{N93} for Zygmund spectra. A counterexample to direction (ii) for $p>4$ and consequences of (c)$_p$ are given in \emph{Our progress} below.
 \item \textbf{Most recent confirmation of openness.} No paper restating the conjecture was found (openness check of 6 December 2026). Sartori (2023) still needs the difference-set hypothesis, which indicates that no implication from the $\Lambda(p)$ property alone was available.
 \end{itemize}
 
 \section{Our progress}
-verified (passed hostile audit and blind reconstruction); partial result --- finite form, link with the $\Lambda(2)$-set problem, necessary conditions; the
-conjecture remains open.
+verified (passed hostile audit and blind reconstruction); partial result --- finite form, link with the $\Lambda(2)$-set problem, necessary conditions, and a
+counterexample to direction (ii) for every $p>4$, see (6); the loss of $\varepsilon$ in direction (i) is necessary, see (7). Direction (i) remains open, and so does (c)$_p\Rightarrow{}$(b)$_q$ for $2<q\le4$, $q<p$.
 
 \begin{quote}
 \textbf{Notation.} Let $\lambda_p(\Lambda)$ be the best constant in $\|f\|_p\le\lambda\|f\|_2$, $\mathrm{spec}\,f\subset\Lambda$. So (b)$_p$ means
@@ -103,13 +103,38 @@ $\lambda_q(\Lambda)\le C'$.
 $|\Lambda\cap P|\le1+2(\pi e^2K_p(\Lambda)|P|)^{2/p}$; Rudin's condition for $\Lambda(p)$-sets has the same exponent \cite[Theorem~3.5]{Rud}. Every Hilbert
 cube in $\Lambda$ has dimension at most $\frac2{\log2}(8K_p(\Lambda))^{2/(p-2)}$.
 \item[(4)] \emph{General orthonormal systems.} There is an orthonormal system whose closed span satisfies the analogue of (c)$_p$ for every $p>2$ and the
-inequality $\|f\|_q\le C\|f\|_2$ for no $q>2$. So a proof of direction (ii) must use properties of the characters.
-\item[(5)] \emph{A test family for direction (ii).} Let $\log_4(8/3)<\alpha<1$. Let $F_r\subset\{0,1\}^r$ contain each point independently with probability
+inequality $\|f\|_q\le C\|f\|_2$ for no $q>2$. So a proof of (c)$_p\Rightarrow{}$(b)$_q$ for some $q\le4$ must use properties of the characters.
+\item[(5)] \emph{A test family for \textup{(c)}$_p\Rightarrow{}$\textup{(b)}$_4$, $p>4$.} Let $\log_4(8/3)<\alpha<1$. Let $F_r\subset\{0,1\}^r$ contain each point independently with probability
 $2^{-(1-\alpha)r}$, and define $\lambda_p(F_r)$ and $K_p(F_r)$ by functions on $\mathbb T^r$. (The map $m\mapsto\sum_jm_jN_j$ with fast growing $N_j$ turns
 $F_r$ into a set of integers and changes any given one of these constants as little as we wish.) With probability tending to $1$, $\lambda_4(F_r)$ grows
 exponentially in $r$, every progression in $\Z^r$ meets $F_r$ in at most two points, and the Hilbert cubes in $F_r$ have bounded dimension. So the conditions
-in (3) do not show that $K_p(F_r)$ is unbounded. If $\P(K_p(F_r)\le C)$ does not tend to $0$ for some $p>4$ and some $C$, then direction (ii) is false, by (1).
-If direction (ii) is true, then $K_p(F_r)\to\infty$ in probability for every $p>4$. We do not know which case holds.
+in (3) do not show that $K_p(F_r)$ is unbounded. If, for some $p>4$, $\P(K_p(F_r)\le C)$ does not tend to $0$ for some $C$, then (c)$_p\Rightarrow{}$(b)$_4$ is
+false for this $p$, by (1). Otherwise $K_p(F_r)\to\infty$ in probability. We do not know which case holds.
+\item[(6)] \emph{Direction (ii) is false for every $p>4$.}
+
+(a) For every $q>4$ there is a set $\Lambda$ of positive integers that satisfies (c)$_p$ for every $p>2$ but is not a $\Lambda(q)$-set. More
+precisely, there are $C,c>0$ such that $\mu\{|f|\le e^{-u}\}\le Ce^{-c\sqrt u}$ for all $u\ge0$ and all $f$ with $\mathrm{spec}\,f\subset\Lambda$ and
+$\|f\|_2=1$. Moreover, every integer has at most one representation $\lambda+\lambda'$ with $\lambda\le\lambda'$ in $\Lambda$; so $R(\Lambda)=1$, and
+$\Lambda$ is a $\Lambda(4)$-set. Hence (c)$_p\Rightarrow{}$(b)$_q$ fails for all $p>2$ and $q>4$, and part (ii) of the conjecture fails for every $p>4$
+(take $4<q<p$ and $\varepsilon=p-q$).
+
+(b) The main tool is a small-ball estimate that does not depend on the dimension. Let $n\ge2$, $0<\kappa\le1$, $r\ge1$, and let
+$F\subset\{0,\dots,n-1\}^r$ be a set in which any two distinct points differ in at least $\kappa r$ coordinates. Define $\lambda_p(F)$ and $K_p(F)$ by the
+functions $f(z)=\sum_{m\in F}c_mz^m$ on $\mathbb T^r$, with the Haar probability measure $\P$. If $\|f\|_2=1$ and $0<\varepsilon\le1$, then
+\[
+\P(|f|\le\varepsilon)\le8\,\lambda_4(F)^4\,\varepsilon^{\gamma},\qquad\gamma=\frac{\kappa}{4(n-1)\log3}.
+\]
+Consequently $K_p(F)\le C(p,n,\kappa)(1+\log\lambda_4(F))^{(p-2)/2}$ for every $p>2$.
+
+(c) For all $p,q>2$ there is $c>0$ such that $\sup\{\lambda_q(F):F\subset\Z\text{ finite},\ K_p(F)\le C\}\ge\exp(cC^{2/(p-2)})$ for all large $C$. So if
+(c)$_p\Rightarrow{}$(b)$_q$ holds for some $q\le4$, then $\lambda_q$ can be exponentially large in a power of $K_p$.
+\item[(7)] \emph{The $\varepsilon$ in \textup{(i)} is necessary.} For every $p>2$ there are a $\Lambda(p)$-set $\Lambda\subset\Z$ and a function
+$f\in C^\infty(\mathbb T)$, $f\not\equiv0$, $\mathrm{spec}\,f\subset\Lambda$, with
+\[
+\int_{\mathbb T}\log^{\frac{p-2}2}\Bigl(1+\frac1{|f|}\Bigr)d\mu=\infty .
+\]
+So (b)$_p$ does not imply (c)$_p$ for any $p>2$; even the integral of a single function can be infinite. For $p=4$ one can take a set $\Lambda$ with pairwise
+distinct differences, see N128.
 \end{itemize}
 \end{quote}
 \emph{Proof in brief.} (1) We glue finite sets $F_j$ to $\Lambda=\bigcup_j(m_j+n_jF_j)$, where $n_1,m_1,n_2,m_2,\dots$ grow very fast. We replace the blocks of $f$ by
@@ -121,18 +146,61 @@ $\Lambda\cap P$ and a zero of order $|\Lambda\cap P|-1$, and the product $\prod_
 $z_k(1+2^k\mathbf 1_{A_k})$, normalized, with independent uniform unimodular $z_k$ and independent events $A_k$ of probability $4^{-k}$. (5) We compute the
 second moment of the number of solutions of $a+b=c+d$ in $F_r$ and count the Hilbert cubes in $\{0,1\}^r$.
 
+(6b) Let $V_J$ be the mean of $|f|^2$ over the variables $z_j$, $j\in J$. Every polynomial $P\ne0$ of degree less than $n$ in one variable satisfies
+$\int_{\mathbb T}|P|^{-\beta}d\mu\le3\|P\|_2^{-\beta}$ with $\beta=\frac1{2(n-1)}$. We iterate this over the variables in $J$. For fixed values of the other
+variables with $V_J>\frac14$, the conditional probability of $|f|\le\varepsilon$ is therefore at most $2\cdot3^{|J|}\varepsilon^\beta$. A nonzero frequency of
+$|f|^2$ is a difference of two points of $F$, so it has at least $\kappa r$ nonzero coordinates, and it contributes to $V_J$ only if it vanishes on $J$. For
+a random set $J$ of size $k$ the variance of $V_J$ is thus on average at most $e^{-\kappa k}\|f\|_4^4$, and some $J$ satisfies
+$\P(V_J\le\frac14)\le2e^{-\kappa k}\lambda_4(F)^4$. We choose $k$ with $3^k\approx\varepsilon^{-\beta/2}$; if this $k$ exceeds $r$, we take all variables for
+$J$, and then $V_J=1$.
+
+(6a) Let $\kappa=\frac14-\frac1q$ and let $n$ be a prime that is large in terms of $q$. The graph $\{(x,x^2):x\in\mathbb F_{n^l}\}$, written in coordinates
+over $\mathbb F_n$, has $n^l$ points in $\{0,\dots,n-1\}^{2l}$, and the sum of two points determines the two points; so $\lambda_4\le2^{1/4}$ for all its
+subsets. Let $F_r$, $r=2l$, be a maximal subset whose points differ pairwise in at least $\kappa r$ coordinates. It has at least $n^{r/2}(2n^\kappa)^{-r}$
+elements. We test $\sum_{m\in F_r}z^m$ against a product of de la Vall\'ee-Poussin kernels and obtain
+$\lambda_q(F_r)\ge|F_r|^{1/2}(2n^{1/q})^{-r}\ge2^r$. By (6b), $\sup_rK_p(F_r)<\infty$ for every $p>2$; with the map of (5) and with (1) this already
+refutes (c)$_p\Rightarrow{}$(b)$_q$. To get one set $\Lambda$ with the stated properties we choose integers $Q_1\mid Q_2\mid\cdots$ that grow very fast and put
+$F_2,F_4,\dots$ into consecutive blocks of digits of the numbers $\sum_ld_lQ_l$, with an extra digit $1$ in front of each block. Up to an error
+$2\pi Q_l/Q_{l+1}$, the point $e^{iQ_lx}$ is a function of the $l$th digit of $x/2\pi$ in the number system with the bases $Q_{l+1}/Q_l$, and these digits
+are independent. So $f$ is close to a sum $\sum_jw_jf_j$ with independent uniform phases $w_j$ and independent $f_j$, $\mathrm{spec}\,f_j\subset F_{2j}$.
+Such a sum satisfies a power small-ball estimate, also after a shift, by (6b) and Rogozin's inequality for concentration functions \cite{Rog}. For a given
+$u$ it suffices to treat in this way the blocks from some index $j$ on: the error is then less than $e^{-u}$, and the blocks before $j$ contain fewer than
+$\sqrt u$ frequencies. If the blocks from $j$ on carry less than $e^{-u/2}$ of the norm, we apply \cite[Theorem~1.4]{N93} to the blocks before $j$.
+
+(6c) For $\{0,1\}^d\subset\Z^d$ the constant $\lambda_q$ grows exponentially in $d$, and $K_p\le C_pd^{(p-2)/2}$ by the negative-moment bound with $n=2$; the map of
+(5) turns $\{0,1\}^d$ into a set of integers.
+
+(7) Let first $p=2s$ be an even integer. Let $P>s$ be a prime, $M=\lfloor\frac{P+1}4\rfloor$, $b=4sP$, $Q=b^{s-1}$, and let $[m]_P$ be the residue of $m$ modulo $P$. By Newton's identities all sums of $s$ elements of
+$F=\{Qk+\sum_{j=2}^s[k^j]_P\,b^{s-j}:k\text{ odd},\ |k|\le2M-1\}$ are distinct up to the order of the summands, so $\lambda_{2s}(F)\le(s!)^{1/(2s)}$. Lagrange interpolation at the nodes $F$ gives the
+following: a trigonometric polynomial with a zero of order at least $3$ at $0$ becomes at most $e^{-M}$ in modulus on $\{|x|\le1/(eQ)\}$, if we add a suitable polynomial with spectrum in $F$, which is small when
+$P$ is large (see N128). We iterate this along a fast growing sequence of primes $P_i$. The limit $f$ satisfies $|f|\le e^{-M_i}$ on $\{|x|\le1/(eQ_i)\}$ for all $i$. Since $Q_i\le C_sM_i^{s-1}$, each
+scale contributes at least a constant to the integral. By Littlewood--Paley theory the union of the blocks is a $\Lambda(2s)$-set.
+For a general $p>2$ the set $F$ is replaced by a set $\{Qk+r_k:k\text{ odd},\ |k|\le2M-1\}$ with $0\le r_k<Q/2$, with $Q$ of order $M^{(p-2)/2}$ and with a
+$\Lambda(p)$-constant that is bounded in terms of $p$. By Bourgain's theorem on random sets \cite{Bou}, in the form of Talagrand \cite[(2.7)]{Tal}, a suitable random
+choice of the $r_k$ has this property.
+
 \emph{Credit.} The bound for progressions is known in substance: (c)$_p$ implies condition (c) of Mandelbrojt's theorem with $\alpha=2/p$, and dilations pass from
 intervals to progressions. Mikheev (\cite{Mik} for $p=2$, \cite{Mih} for $p>0$) and Hare \cite[Theorem~1.2]{Hare} proved that a $\Lambda(p)$-set contains no
 Hilbert cube with $2^k$ distinct elements when $k$ is large. For each $p>8/3$ Hare also found a random set that contains no large cube and is not a
 $\Lambda(p)$-set \cite[Proposition~4.1]{Hare}; her sets violate Rudin's condition, the sets in (5) do not. Item (4) is a variant of \cite[Example~2]{Ast}.
+For (6): the graph of $x^2$ over a prime field is the construction of Erd\H{o}s and Tur\'an that Rudin used for his $\Lambda(4)$-sets that are not
+$\Lambda(q)$-sets for any $q>4$ \cite[Theorem~4.8]{Rud}. The graph over $\mathbb F_{n^l}$ in coordinates over $\mathbb F_n$ was used by Hajela
+\cite[Remark~2.1.3, Section~5]{Haj} for the same purpose in the group $\Z/n\Z\oplus\Z/n\Z\oplus\cdots$. The lower bound for $\lambda_q$ is Rudin's argument for
+progressions \cite[Theorem~3.5]{Rud}, applied to boxes. Rudin's sets do not refute direction (ii): by (3) they violate (c)$_p$ for every $p>4$.
+As to item (7): if $\Lambda$ satisfies only condition (a) of Mandelbrojt's theorem with $\alpha=2/p$, then (c)$_p$ can fail for every $p>2$; this follows from a construction of Levin and Livshits \cite[\S1]{LL}.
 Gluing is a standard device for $\Lambda(p)$-sets. The rest is new as far as we can tell.
 
-\emph{Still open:} (b)$_p\Rightarrow{}$(c)$_q$ and (c)$_p\Rightarrow{}$(b)$_q$ for every pair $2<q<p$; whether (c)$_p$ for some $p>2$ implies the $\Lambda(q)$
-property for some $q>2$.
+\emph{Still open:} (b)$_p\Rightarrow{}$(c)$_q$ for every pair $2<q<p$; (c)$_p\Rightarrow{}$(b)$_q$ for every pair $2<q<p$ with $q\le4$; whether (c)$_p$ for
+some $p>2$ implies the $\Lambda(q)$ property for some $q>2$. The method of (6) would give, for a given $q\in(2,4]$, a set that satisfies (c)$_p$ for every $p>2$
+and is not a $\Lambda(q)$-set, if for some $q_0\in(2,q)$ the estimate in (6b) held in the form $\P(|f|\le\varepsilon)\le A\varepsilon^{\gamma}$ with
+$A,\gamma>0$ that depend only on $n$, $\kappa$ and $\lambda_{q_0}(F)$; the finite sets would then come from Bourgain's theorem \cite{Bou}. We do not know whether such an
+estimate holds.
 
 The proofs in this section were generated using Grok Bot using Grok Build.
 
-Audit record: \texttt{targets/lambda-p-log-integrability/AUDIT.md}
+Audit records: \texttt{targets/lambda-p-log-integrability/AUDIT.md} for (1)--(5),\\
+\texttt{targets/lambda-p-direction-two/AUDIT.md} for (6),\\
+\texttt{targets/havin-log-integrability/AUDIT.md} for (7)
 
 \begin{thebibliography}{99}
 \bibitem{N92} F.~L.~Nazarov, \emph{On the theorems of Tur\'an, Amrein--Berthier, and Zygmund}, Zap.\ Nauchn.\ Sem.\ POMI \textbf{201} (1992), 117--123 (Russian); English transl.\ J.\ Math.\ Sci.\ (N.Y.) \textbf{78} (1996), no.~2, 195--198, DOI 10.1007/BF02366034.
@@ -145,5 +213,10 @@ Audit record: \texttt{targets/lambda-p-log-integrability/AUDIT.md}
 \bibitem{Mih} I.~M.~Miheev (Mikheev), \emph{Trigonometric series with gaps}, Anal.\ Math.\ \textbf{9} (1983), no.~1, 43--55.
 \bibitem{Hare} K.~E.~Hare, \emph{Arithmetic properties of thin sets}, Pacific J.\ Math.\ \textbf{131} (1988), no.~1, 143--155.
 \bibitem{Ast} S.~V.~Astashkin, \emph{$\Lambda(p)$-spaces}, J.\ Funct.\ Anal.\ \textbf{266} (2014), no.~8, 5174--5198.
+\bibitem{Haj} D.~J.~Hajela, \emph{Construction techniques for some thin sets in duals of compact abelian groups}, Ann.\ Inst.\ Fourier (Grenoble) \textbf{36} (1986), no.~3, 137--166.
+\bibitem{Rog} B.~A.~Rogozin, \emph{On the increase of dispersion of sums of independent random variables}, Theory Probab.\ Appl.\ \textbf{6} (1961), no.~1, 97--99.
+\bibitem{Bou} J.~Bourgain, \emph{Bounded orthogonal systems and the $\Lambda(p)$-set problem}, Acta Math.\ \textbf{162} (1989), 227--245.
+\bibitem{LL} B.~Levin, M.~Livshits, \emph{Quasi-analytic functions represented by Fourier series}, Mat.\ Sb.\ \textbf{9(51)} (1941), no.~3, 693--711 (Russian).
+\bibitem{Tal} M.~Talagrand, \emph{Sections of smooth convex bodies via majorizing measures}, Acta Math.\ \textbf{175} (1995), no.~2, 273--300.
 \end{thebibliography}
 \end{document}

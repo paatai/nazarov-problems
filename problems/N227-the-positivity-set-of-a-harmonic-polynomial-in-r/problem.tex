@@ -36,7 +36,9 @@
 Related: the question of Nazarov--Polterovich--Sodin \cite[\S7.4]{NPS} on the positivity volume of harmonic functions,
 catalog id P034-Q4 (problem N084 of this collection).\\
 \textbf{Literature status:} UNCLEAR (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} No progress yet.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes, for every $d>0$; more precisely, $m_N$ has the
+exact order $(\log N)^{-2}$. The lower bound also follows from Theorem~1.6 of the unrefereed preprint \cite{Wang}, which has priority; the
+proof here is complete and does not use it --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -83,8 +85,7 @@ $B(p,\frac18)\subset B$, then gives
 \[
 |\{x\in B:\ P(x)>0\}|\ \ge\ c\,N^{-2}
 \]
-with an absolute $c>0$. Thus the inequality asked for holds with $d=2$ (hence for all $d\ge2$); the question is open in
-the refereed literature for $0<d<2$.
+with an absolute $c>0$. Thus the inequality asked for holds with $d=2$ (hence for all $d\ge2$); in the refereed literature the question is open for $0<d<2$ (for the answer see Section~\ref{sec:our}).
 \item \emph{Claimed solution (the reason for the status UNCLEAR).} Zhehui Wang \cite{Wang}, arXiv:2609.11444 (v1 10~Sep
 2026, v2 22~Sep 2026), claims \cite[Thm.~1.6]{Wang}: for $n\ge3$, a ball $B'=B(p,1)\subset\R^n$ and every non-zero
 harmonic $u:B'\to\R$ with $u(p)=0$ (the abstract states the hypothesis as $u:4B'\to\R$),
@@ -103,12 +104,75 @@ has the status UNCLEAR.
 full text and arXiv; the works citing \cite{NPS} were scanned in the openness check of P034-Q4).
 \item \emph{Most recent confirmation of openness:} \cite[\S7.4]{NPS}, ``we believe that this estimate is very far from
 being sharp'' (for general harmonic functions); nothing later is specific to polynomials.
-\item \emph{Best known results now:} refereed, $|\{P>0\}\cap B|\ge c\,N^{-2}$; claimed (unrefereed, AI-assisted),
-$|\{P>0\}\cap B|\ge c\,(\log N)^{-2}$.
+\item \emph{Best known results before this project:} refereed, $|\{P>0\}\cap B|\ge c\,N^{-2}$; claimed (unrefereed, AI assistance disclosed),
+$|\{P>0\}\cap B|\ge c\,(\log N)^{-2}$. See Section~\ref{sec:our}.
 \end{itemize}
 
-\section{Our progress}
-No progress yet.
+\section{Our progress}\label{sec:our}
+verified (passed hostile audit and blind reconstruction) --- solved.
+
+\begin{quote}
+\textbf{Answer: yes, for every $d>0$. The measure can be small, but only like a power of $1/\log N$.}
+
+\emph{Theorem.} There are absolute constants $0<c<C$ such that
+\[
+\frac c{(\log N)^2}\ \le\ m_N\ \le\ \frac C{(\log N)^2}\qquad\text{for all }N\ge2 .
+\]
+In the same way, for harmonic polynomials of degree $N\ge2$ in $\R^n$, $n\ge3$, the infimum has the exact order $(\log N)^{1-n}$, with constants that
+depend only on~$n$.
+
+(For $N=1$ the set $\{P>0\}\cap B$ contains a half ball.) The lower bound is a consequence of the following estimate, which is part~(a) of
+problem N084. If $u\not\equiv0$ is harmonic in the unit ball $\mathbb B\subset\R^n$, $n\ge3$, continuous on $\overline{\mathbb B}$, and
+$u(0)=0$, then
+\[
+|\{u>0\}\cap\tfrac12\mathbb B|\ \ge\ c_n\,(\log(3+\beta))^{1-n},\qquad\beta=\log\frac{\max_{\mathbb B}|u|}{\max_{\frac12\mathbb B}|u|}. \tag{$*$}
+\]
+
+\emph{Reduction.} If $P>0$ on the ball $B(0,\frac12)$, there is nothing to prove. Otherwise $P$ has a zero $p$ with $|p|<\frac12$. By Chebyshev's
+inequality on the lines through~$p$, $\max_{B(p,1/2)}|P|\le(2+\sqrt3)^N\max_{B(p,1/4)}|P|$. Now apply $(*)$ to $u(y)=P(p+\frac y2)$, for which
+$\beta\le N\log(2+\sqrt3)$.
+
+\emph{Proof of $(*)$ in brief.} Constants depend only on $n$. Rescale so that $u$ is harmonic in a ball of radius~$6$ about the origin. The frequency
+$\mathcal N(r)$ of $u$ on the sphere $|x|=r$ is nondecreasing. Let $\delta_j$ be the length of the interval of those $r\in[1,2)$ for which
+$2^j\le\mathcal N(r)<2^{j+1}$. At most $C\log(3+\beta)$ of these intervals are not empty, and $\sum_j\delta_j=1$. The layers with
+$2^j\delta_j\le C(1+\log\frac1{\delta_j})$ and $j\ge j_0(n)$ have total width at most $\frac14$. If the layers with $j<j_0$ have total width at least
+$\frac14$, then $u$ has bounded growth and Harnack's inequality gives a ball of radius $c$ on which $u>0$. In any other layer put $K=2^j\delta_j$. Near a
+maximum point of $|u|$ on the middle sphere, $u$ grows regularly in the radial direction, at the exponential rate $K/\delta_j$ up to constant
+factors. Extend $u$ holomorphically and restrict it to lines. A compactness argument for $K^{-1}\log|u|$ on these lines shows that
+$|\nabla u|\ge c\,\frac K{\delta_j}|u|$ on a fixed proportion of a ball of radius comparable to $\delta_j$. Moreover, outside a set of arbitrarily
+small proportion, $|u|\le C|u(x)|$ on the ball of radius $C'\delta_j/K$ about~$x$. At points $x$ with both properties Harnack's inequality gives a
+zero of $u$, and then a ball of radius comparable to $\delta_j/K$ on which $u>0$, both at distance at most $C\delta_j/K$ from $x$. So $\{u>0\}$ has volume at least
+$c\,\delta_j^n$ in the layer. These layers have total width at least $\frac12$, and H\"older's inequality gives
+$\sum\delta_j^n\ge c\,(\log(3+\beta))^{1-n}$.
+
+\emph{Examples.} Let $E$ be the entire function of \cite[\S6.1]{NPS}: $E(z)=\exp\exp z+O(1)$ in the half-strip $\operatorname{Re}z\ge0$,
+$|\operatorname{Im}z|\le\frac\pi2$, and $E=O(1)$ elsewhere. For $x\in\R^3$ let
+\[
+U(x)=\frac1{2\pi}\int_0^{2\pi}\operatorname{Re}E\bigl(x_1+i(x_2\cos t+x_3\sin t)\bigr)\,dt .
+\]
+This function is harmonic, $U(x_1,0,0)=\exp\exp x_1+O(1)$ for $x_1\ge0$, and a change of the path of integration gives $|U(x)|\le C(1+|x|)^3$ if
+$x_2^2+x_3^2\ge4$. So for large $R$ the function $U(x+Re_1)-U(Re_1)$, $e_1=(1,0,0)$, vanishes at the origin and is less than $-1$ at the points of the
+ball $|x|\le R$ outside the tube $x_2^2+x_3^2<4$. The tube fills a fraction at most $CR^{-2}$ of the ball. For
+$R=\frac1{10}\log N$ the Taylor polynomial of degree $N$ at the origin is so close to this function that it is at most $-\frac12$ on the ball outside
+the tube. Add $\frac14$ and a small homogeneous harmonic polynomial of degree~$N$, and rescale the ball to the unit ball. The result is a harmonic
+polynomial $P$ of degree $N$ with $P(0)>0$ and $|\{P>0\}\cap B|\le C(\log N)^{-2}$.
+
+\emph{Credit.} Estimate $(*)$ and its sharpness for harmonic functions are claimed in Wang's preprint \cite[Thm.~1.6, Prop.~6.6]{Wang} (version~2,
+22 September 2026; version~1 treats only the volume of the nodal set). With the reduction above, $(*)$ answers the question. The priority is
+Wang's; the application to the present question is not mentioned in \cite{Wang}. The proof above was written with the outline of \cite{Wang} at hand
+and has the same scheme, but all steps are proved in full, no statement of \cite{Wang} is used, and no estimate of the volume of the nodal set is
+needed. The question and the planar case, including the
+function $E$, are due to Nazarov, Polterovich and Sodin \cite{NPS}. Frequency layers were used before by Logunov, Priya and Sartori \cite{LPS}, and
+bounded doubling at most points at the scale of the inverse frequency goes back to Donnelly and Fefferman \cite{DF88}.
+
+\noindent\emph{What remains:} nothing for the question as stated. The constants are not explicit. For eigenfunctions on manifolds see problem N084,
+part~(b).
+\end{quote}
+
+\smallskip
+\noindent The proofs in this section were generated using Grok Bot using Grok Build.
+
+\noindent Audit record: \texttt{targets/positivity-volume-analytic/AUDIT.md}.
 
 \begin{thebibliography}{99}
 \bibitem{Naz} F.~Nazarov, \emph{Unsolved problems}, web page, Department of Mathematics, University of
@@ -118,5 +182,9 @@ Wisconsin--Madison (undated; archived 2006--2010),
 Amer.\ J.\ Math.\ \textbf{127} (2005), no.~4, 879--910; arXiv:math/0402412, DOI~10.1353/ajm.2005.0030.
 \bibitem{Wang} Z.~Wang, \emph{Sharp lower bounds for the volumes of nodal and positivity sets of harmonic functions},
 arXiv:2609.11444 (2026), unrefereed preprint.
+\bibitem{DF88} H.~Donnelly, C.~Fefferman, \emph{Nodal sets of eigenfunctions on Riemannian manifolds}, Invent.\ Math.\ \textbf{93} (1988),
+no.~1, 161--183.
+\bibitem{LPS} A.~Logunov, L.~Priya, A.~Sartori, \emph{Almost sharp lower bound for the nodal volume of harmonic functions}, Comm.\ Pure
+Appl.\ Math.\ \textbf{77} (2024), no.~12, 4328--4389; arXiv:2303.07165.
 \end{thebibliography}
 \end{document}
