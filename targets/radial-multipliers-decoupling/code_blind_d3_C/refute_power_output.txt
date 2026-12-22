@@ -28,3 +28,8 @@ lattice2   extra=0.5 s=1.0 p=1.300 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1
 ray        extra=None s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  1.005 (fresh)=  0.986
 ray        extra=None s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.054 (fresh)=  1.020
 ray        extra=None s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.225 (fresh)=  1.047
+ray        extra=None s=4.0 p=1.450 N=  16 #P=   16 L=   64.0 max ratio (fit)=  1.021 (fresh)=  0.994
+ray        extra=None s=4.0 p=1.450 N=  64 #P=   64 L=  256.0 max ratio (fit)=  1.081 (fresh)=  1.051
+ray        extra=None s=4.0 p=1.450 N= 256 #P=  256 L= 1024.0 max ratio (fit)=  1.260 (fresh)=  1.187
+walk       extra=0.7 s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  0.998 (fresh)=  0.993
+walk       extra=0.7 s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.041 (fresh)=  1.029

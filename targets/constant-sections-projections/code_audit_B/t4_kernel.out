@@ -1,0 +1,20 @@
+d=3 y0=0.65 eps=0.20 deg a=21: contact defects 9e-15 1e-11, T>z: True, nu(y0)-1=0.00908, size of the rows 3.4
+   12 functions: max |D M(0) eta| = 1.5e-05  (E(1)=1, max|E|=1.000)
+   20 functions: max |D M(0) eta| = 1.8e-06  (E(1)=1, max|E|=1.000)
+   28 functions: max |D M(0) eta| = 2.4e-07  (E(1)=1, max|E|=1.000)
+   36 functions: max |D M(0) eta| = 1.4e-08  (E(1)=1, max|E|=1.000)
+   44 functions: max |D M(0) eta| = 2.3e-09  (E(1)=1, max|E|=1.000)
+   (A4) for this K_1: max Q = 1.1743 at z=0.8600; Q at the 17 test points: 0.991 0.991 0.990 0.987 0.981 0.967 0.944 0.956 1.071 1.174 1.149 1.086 1.041 1.024 0.985 0.949 0.927
+d=3 y0=0.60 eps=0.20 deg a=29: contact defects 3e-14 1e-11, T>z: True, nu(y0)-1=0.01145, size of the rows 3.6
+   12 functions: max |D M(0) eta| = 2.8e-05  (E(1)=1, max|E|=1.000)
+   20 functions: max |D M(0) eta| = 3.4e-06  (E(1)=1, max|E|=1.000)
+   28 functions: max |D M(0) eta| = 7.2e-07  (E(1)=1, max|E|=1.000)
+   36 functions: max |D M(0) eta| = 3.7e-08  (E(1)=1, max|E|=1.000)
+   44 functions: max |D M(0) eta| = 1.1e-08  (E(1)=1, max|E|=1.000)
+   (A4) for this K_1: max Q = 3.1529 at z=0.9960; Q at the 17 test points: 0.989 0.988 0.987 0.983 0.975 0.954 0.973 1.154 1.228 1.164 1.111 1.159 1.193 1.206 2.150 3.153 3.031
+d=5 y0=0.65 eps=0.20 deg a=21: contact defects 0e+00 8e-13, T>z: True, nu(y0)-1=0.02995, size of the rows 17.1
+   12 functions: max |D M(0) eta| = 2.3e-05  (E(1)=1, max|E|=0.999)
+   19 functions: max |D M(0) eta| = 2.5e-06  (E(1)=1, max|E|=0.999)
+   26 functions: max |D M(0) eta| = 2.2e-07  (E(1)=1, max|E|=0.999)
+   33 functions: max |D M(0) eta| = 1.0e-08  (E(1)=1, max|E|=0.999)
+   40 functions: max |D M(0) eta| = 4.7e-10  (E(1)=1, max|E|=0.999)

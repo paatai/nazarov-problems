@@ -878,7 +878,7 @@ problems:
   year: 2015
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question has no single precise form; four precise versions of it are answered. (1) All operators together: nothing is lost. An inequality that depends only on |f₁|, …, |f_m| and monotonically on |T[f₁, …, f_m]| (two weights, weak type, modular inequalities) holds uniformly for all normalized m-linear Calderón–Zygmund operators if and only if it holds uniformly for all m-linear sparse operators. This is known in substance (Theorem 13.2 of the source and smoothed sparse operators; Lacey states the two-weight strong type case). The difference between the operators with T1 = T*1 = 0 and the sparse operators consists of the BMO paraproducts and their adjoints. (2) Two weights: the cancellation is lost. There are positive, locally bounded weights σ, w on ℝⁿ for which f ↦ T(fσ) is bounded from L²(σ) to L²(w) with one constant for all normalized T with T1 = 0 (Hilbert, Riesz, all convolution operators) and for all martingale transforms, while one sparse operator is unbounded; the same for weak type and for all 1 < p < ∞. T1 ∈ BMO is not enough, and sparse forms with mean oscillations in both entries do not repair the loss. (3) Two weights: how much. If consecutive cubes of the sparse family have ratio of sides at most 2^r, or if every cube has at most 2^r children, then the norm of the sparse operator is at most C·r times the supremum over all T with T1 = T*1 = 0 (L² norm + size constant + Dini integral at most 1); the order r is attained. (4) One weight: ‖A_S‖_{L²(w)} ≤ CΛ(1 + log₂[w]_{A₂}) sup‖T‖_{L²(w)}, supremum over the martingale transforms of the lattice of S (Λ = Carleson constant), and the logarithm is attained: for some w with [w]_{A₂} → ∞ all normalized T with T1 = 0 and all martingale transforms have norm at most C[w]^{1/2}, but a sparse operator has norm at least c[w]^{1/2}log[w]. (2)–(4) are new as far as we can tell; for the Hilbert transform alone the two-weight loss was known (Lacey–Sawyer–Uriarte-Tuero, Reguera–Scurry). Open: the loss for one given operator on one weight, for instance the Hilbert transform; the pairs of weights for which all T with T1 = T*1 = 0 are bounded; (3) for a fixed modulus of continuity; (4) for p ≠ 2; matrix weights'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question has no single precise form; four precise versions of it are answered. (1) All operators together: nothing is lost. An inequality that depends only on |f₁|, …, |f_m| and monotonically on |T[f₁, …, f_m]| (two weights, weak type, modular inequalities) holds uniformly for all normalized m-linear Calderón–Zygmund operators if and only if it holds uniformly for all m-linear sparse operators. This is known in substance (Theorem 13.2 of the source and smoothed sparse operators; Lacey states the two-weight strong type case). The difference between the operators with T1 = T*1 = 0 and the sparse operators consists of the BMO paraproducts and their adjoints. (2) Two weights: the cancellation is lost. There are positive, locally bounded weights σ, w on ℝⁿ for which f ↦ T(fσ) is bounded from L²(σ) to L²(w) with one constant for all normalized T with T1 = 0 (Hilbert, Riesz, all convolution operators) and for all martingale transforms, while one sparse operator is unbounded; the same for weak type and for all 1 < p < ∞. T1 ∈ BMO is not enough, and sparse forms with mean oscillations in both entries do not repair the loss. How much: if consecutive cubes of the sparse family have ratio of sides at most 2^r, or if every cube has at most 2^r children, then the norm of the sparse operator is at most C·r times the supremum over all T with T1 = T*1 = 0 (L² norm + size constant + Dini integral at most 1), and the order r is attained; for kernels with a fixed Hölder modulus δt^δ the factor is at most C·2^(C(Λ)δr) and can be at least c·2^(δr). (3) One weight, class of operators: ‖A_S‖_{L²(w)} ≤ CΛ(1 + log₂[w]_{A₂}) sup‖T‖_{L²(w)}, supremum over the martingale transforms of the lattice of S (Λ = Carleson constant), and the logarithm is attained: for some w with [w]_{A₂} → ∞ all normalized T with T1 = 0 and all martingale transforms have norm at most C[w]^{1/2}, but a sparse operator has norm at least c[w]^{1/2}log[w]. (4) One weight, the Hilbert transform H alone: ‖A_S‖_{L²(w)} ≤ CΛ[w]_{A₂}^{1/4}‖H‖_{L²(w)} and ‖A_S‖_{L²(w)} ≤ CΛ‖H‖_{L²(w)}^{3/2} for every w ∈ A₂(ℝ), and both exponents are attained; so for a single operator more than a logarithm can be lost. (2)–(4) are new as far as we can tell; for the Hilbert transform alone the two-weight loss was known (Lacey–Sawyer–Uriarte-Tuero, Reguera–Scurry), and the upper bound in (4) uses the argument of Hytönen and Pérez for mixed bounds. The statement on a fixed Hölder modulus and (4) were found later; each has one proof and one independent line-by-line check. Open: other single operators on one weight, for instance one Riesz transform for n ≥ 2; the pairs of weights for which all T with T1 = T*1 = 0 are bounded; (3) and (4) for p ≠ 2; matrix weights'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: 'M. C. Reguera, J. Scurry, Proc. Amer. Math. Soc. 141 (2013); H bounded but M unbounded: two-weight boundedness is lost'
@@ -890,9 +890,12 @@ problems:
   - label: 'M. T. Lacey, Hokkaido Math. J. 45 (2016); two-weight strong type: all Calderón–Zygmund operators together are equivalent to all sparse operators'
     url: https://doi.org/10.14492/hokmj/1470139402
     locator: Thm D
-  - label: Z. Nieraeth, J. Funct. Anal. 290 (2026); the same equivalence on one Banach function space (after Rutsky), even for one non-degenerate operator
+  - label: Z. Nieraeth, J. Funct. Anal. 290 (2026); the same equivalence on one Banach function space (after Rutsky), even for one non-degenerate operator T, with the factor C‖T‖²
     url: https://doi.org/10.1016/j.jfa.2025.111209
     locator: Thms 1.2, A
+  - label: T. Hytönen, C. Pérez, Anal. PDE 6 (2013); mixed A₂–A_∞ bounds; [w]_{A₂} ≤ C‖T‖_{L²(w)} is false
+    url: https://doi.org/10.2140/apde.2013.6.777
+    locator: Thm 1.3; (1.5)
   - label: V. Fragkiadaki, I. Holmes Fay, Rev. Mat. Iberoam. 39 (2023); a sparse operator is the sum of a dyadic paraproduct, its adjoint and a martingale transform
     url: https://doi.org/10.4171/rmi/1400
     locator: Section 2.3
@@ -917,20 +920,20 @@ problems:
   target: sparse-information-loss
   progress: partial
   result: partial
-  short_title: 'What sparse operators lose: nothing for all Calderón–Zygmund operators together, the cancellation T1 = 0 for two weights, exactly a factor log [w] against martingale transforms on one weight'
+  short_title: 'What sparse operators lose: nothing for all operators together; the cancellation T1 = 0 for two weights; on one weight a factor log [w] against martingale transforms, [w]^(1/4) against H alone'
   keywords:
   - sparse domination
   - Calderón–Zygmund operators
+  - Hilbert transform
   - two-weight inequalities
   - A₂ weights
+  - A_∞ constants
   - martingale transforms
   - T1 theorem
   - paraproducts
   - mean oscillation
-  - principal cubes
   - logarithmic loss
-  recorded: '2026-12-22 02:31 PT'
-  recorded_commit: 'a03ca105'
+  recorded: '2026-12-22 02:54 PT'
 - id: N029
   slug: the-true-dependence-of-a-n-p-1-on-the-dimension
   title: the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\)
@@ -942,7 +945,7 @@ problems:
   year: 2016
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: question (a) is answered for the uncentered operator (λ = 1), for Euclidean balls with the exact constant; question (b) in part. (a) Euclidean balls and ellipsoids: the best constant in ‖M₁f‖_p ≥ A‖f‖_p, f ≥ 0, is A(n,p,1) = (p/(p−1))^(1/p) for every dimension n and every 1 < p < ∞, so there is no dependence on n (new for n ≥ 2 as far as we can tell; for n = 1 the bound is due to Lerner, 2010). The proof is an exact formula: every open set of finite measure is a fractional disjoint union of balls that touch its complement, with an explicit measure on the centres; it gives ∫_{M₁f>t} f ≤ t|{M₁f>t}|. Every symmetric convex body K: the gain ε*(n,p,1) lies between a positive constant that does not depend on n and (p/(p−1))^(1/p) − 1; the lower bound is ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p with an absolute constant c > 0 (new as far as we can tell; the proof uses Bourgain''s dimension-free L² bound for the centered maximal operator). For fixed λ < 1: for Euclidean balls and cross-polytopes ε*(n,p,λ) is bounded below independently of n, for every λ ∈ (0,1] and every p > 1; for every symmetric convex body this holds if p < 1 + λ/((1+λ)(1−λ)(1+2λ)), a bound that tends to infinity as λ → 1 (new as far as we can tell). Cubes: ε*(n,p,1) does not increase with n; whether it equals (p/(p−1))^(1/p) − 1 for n ≥ 2 is open. The level-set inequality that would give equality fails for cubes in every dimension n ≥ 2: a 128×128 square with two unit holes has no fractional cover of total area at most its own by squares that meet its complement (exact integer certificate). On the other hand every open set has a fractional cover by cubes that meet its complement with total volume less than twice its own, in every dimension. (b) If n ≥ 3 and 1 < p < n/(n−2), then ε*(n,p,λ) ≥ c(n,p) > 0 for all λ ∈ [0,1] and every symmetric convex body, so there is no decay as λ → 0; this follows from the inequality for the centered maximal operator proved for N023. For balls, n ≥ 3 and p > n/(n−2), ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) as λ → 0 (new as far as we can tell). Open: the sharp constant for cubes (n ≥ 2, λ = 1) and for λ < 1; cubes and other bodies with flat caps at fixed λ < 1 and large p; for balls, n ≥ 3 and p ≥ n/(n−2), a quantitative lower bound as λ → 0'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: question (a) is answered for the uncentered operator (λ = 1), for Euclidean balls with the exact constant; question (b) in part. (a) Euclidean balls and ellipsoids: the best constant in ‖M₁f‖_p ≥ A‖f‖_p, f ≥ 0, is A(n,p,1) = (p/(p−1))^(1/p) for every dimension n and every 1 < p < ∞, so there is no dependence on n (new for n ≥ 2 as far as we can tell; for n = 1 the bound is due to Lerner, 2010). The proof is an exact formula: every open set of finite measure is a fractional disjoint union of balls that touch its complement, with an explicit measure on the centres; it gives ∫_{M₁f>t} f ≤ t|{M₁f>t}|. For the almost centered operators M_λ, 0 < λ ≤ 1, over balls the same method gives λp/(p−1) ≤ inf ‖M_λf‖_p^p/‖f‖_p^p ≤ p/(p−1) in every dimension, so the best constant tends to that of M₁ as λ → 1, uniformly in n; and for the unit balls of ℓ_q^n the best constant of M₁ tends to that of Euclidean balls as q → 2, uniformly in n (these two additions were checked by a second reader, without a blind reconstruction; new as far as we can tell). Every symmetric convex body K: the gain ε*(n,p,1) lies between a positive constant that does not depend on n and (p/(p−1))^(1/p) − 1; the lower bound is ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p with an absolute constant c > 0 (new as far as we can tell; the proof uses Bourgain''s dimension-free L² bound for the centered maximal operator). For fixed λ < 1: for Euclidean balls and cross-polytopes ε*(n,p,λ) is bounded below independently of n, for every λ ∈ (0,1] and every p > 1; for every symmetric convex body this holds if p < 1 + λ/((1+λ)(1−λ)(1+2λ)), a bound that tends to infinity as λ → 1 (new as far as we can tell). Cubes: ε*(n,p,1) does not increase with n; whether it equals (p/(p−1))^(1/p) − 1 for n ≥ 2 is open. The level-set inequality that would give equality fails for cubes in every dimension n ≥ 2: a 128×128 square with two unit holes has no fractional cover of total area at most its own by squares that meet its complement (exact integer certificate). On the other hand every open set has a fractional cover by cubes that meet its complement with total volume less than twice its own, in every dimension. (b) If n ≥ 3 and 1 < p < n/(n−2), then ε*(n,p,λ) ≥ c(n,p) > 0 for all λ ∈ [0,1] and every symmetric convex body, so there is no decay as λ → 0; this follows from the inequality for the centered maximal operator proved for N023. For balls, n ≥ 3 and p > n/(n−2), ε*(n,p,λ) ≤ (n−2)λ + O(n²λ²) as λ → 0 (new as far as we can tell). Open: the sharp constant for cubes (n ≥ 2, λ = 1) and for λ < 1; cubes and other bodies with flat caps at fixed λ < 1 and large p; for balls, n ≥ 3 and p ≥ n/(n−2), a quantitative lower bound as λ → 0'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: A. K. Lerner, J. Anal. Math. 112 (2010) — the sharp lower bound on the line, by the rising sun lemma
@@ -967,8 +970,7 @@ problems:
   - tilings by balls
   - tilings by cubes
   - Bennett-Sharpley problem
-  recorded: '2026-12-22 01:59 PT'
-  recorded_commit: '54cb8c8b'
+  recorded: '2026-12-22 02:54 PT'
 - id: N030
   slug: the-matrix-a-2-conjecture-linear-bound-for-czos
   title: the matrix \(A_2\) conjecture (linear bound for CZOs on \(L^2(W)\))
@@ -2982,7 +2984,7 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, dimension m = 2: the answer to (a) is yes for a class of planar fields whose covariance may change sign. Let ρ be the spectral measure of a planar stationary Gaussian field and suppose that c₁ρ₀ ≤ ρ ≤ c₂ρ₀ for some measure ρ₀ with nonnegative Fourier transform (and: 8 moments, no atoms, density bounded below near 0). Then almost surely all nodal domains and all level lines are bounded; no sign condition, no symmetry and no rate of decay is assumed for the covariance of the field itself. Examples: every spectral density comparable to (1+|λ|²)^(−N), N > 5; the covariance (b−|x|²)exp(−|x|²/2) for every b > 2; h + εM for every ε > 0, h with bounded compactly supported spectral density, M an independent field with density (1+|λ|²)^(−6). Part (b): if in addition the field has the symmetries of the square and its covariance is O(|x|^(−β)) with β > 4, then the box-crossing property holds at level 0 and P{diam G₀ > R} ≤ C R^(−c), P{vol G₀ > t} ≤ C t^(−c/2). Tool: P(E₁ ∩ … ∩ E_j) ≥ ∏ P(E_i)^(c₂/c₁) for increasing events, a substitute for the FKG inequality (from Pitt''s theorem and Borell''s reverse hypercontractivity); it is false for the random plane wave. New as far as we can tell; an unpublished result of Vanneuville (2024) on crossing probabilities without positive association, reported by Beffara and Gayet, may overlap with (b). For nonnegative covariances (a) is Alexander''s theorem (1996). Open: the random plane wave and all other sign-changing planar covariances outside this class and the additive fields of Muirhead (2022); the exponents'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial, dimension m = 2. In the plane cut along a ray the answer to (a) is yes for the random plane wave. More generally, let F be a planar stationary Gaussian field whose spectral measure ρ has no atoms and a finite sixth moment, and suppose that its law is invariant under the rotation by some angle that is not a multiple of π, or that almost surely at most one component of {F > 0} is unbounded. Then almost surely, for all rays r simultaneously, all components of {x ∉ r : F(x) ≠ 0} are bounded; in particular all nodal domains in half-planes and in sectors of angle less than 2π. If the law is also invariant under a reflection, every path to infinity in a nodal domain and every unbounded nodal line winds around every point infinitely often in both directions. Nothing is assumed about the sign or the rate of decay of the covariance. For isotropic fields with spectrum in an annulus there are rates in half-planes: a boundary segment is joined to distance R by a nodal line with probability at most C R^(−c), and the nodal domain of a boundary point has diameter larger than R with probability at most C (log R)^(−c). New as far as we can tell; for components that meet the boundary of a half-plane or a quarter-plane (without rates) due to Muirhead, Rivera and Vanneuville (2023). In the whole plane the answer to (a) is yes for a class of fields whose covariance may change sign: if c₁ρ₀ ≤ ρ ≤ c₂ρ₀ for some measure ρ₀ with nonnegative Fourier transform (and: 8 moments, no atoms, density bounded below near 0), then almost surely all nodal domains and all level lines are bounded; for example for the covariance (b−|x|²)exp(−|x|²/2), b > 2. Part (b): with the symmetries of the square and a covariance O(|x|^(−β)), β > 4, the box-crossing property holds at level 0 and P{diam G₀ > R} ≤ C R^(−c), P{vol G₀ > t} ≤ C t^(−c/2). Tool: P(E₁ ∩ … ∩ E_j) ≥ ∏ P(E_i)^(c₂/c₁) for increasing events, a substitute for the FKG inequality; it is false for the random plane wave. New as far as we can tell; an unpublished result of Vanneuville (2024), reported by Beffara and Gayet, may overlap with the crossing estimates. For nonnegative covariances (a) is Alexander''s theorem (1996). Open: the random plane wave in the whole plane, and all other sign-changing planar covariances outside this class and the additive fields of Muirhead (2022); the exponents'
   openness_file: catalog/openness/C2_nodal.md
   status_refs:
   - label: 'H. Duminil-Copin, A. Rivera, P.-F. Rodriguez, H. Vanneuville, Ann. Probab. 51 (2023) — m ≥ 3: an unbounded nodal hypersurface exists (negative answer for Bargmann–Fock and positively correlated fields)'
@@ -2991,6 +2993,9 @@ problems:
   - label: 'K. S. Alexander, Ann. Probab. 24 (1996) — m = 2, nonnegative covariance: level lines are bounded a.s.'
     url: https://doi.org/10.1214/aop/1041903201
     locator: Thm 3.4; Thm 3.10 (alternative for general planar fields)
+  - label: 'S. Muirhead, A. Rivera, H. Vanneuville, Ann. Probab. 51 (2023) — m = 2, symmetries of the square, random plane wave included: level lines at levels ≠ 0 are bounded; in slabs, half-planes and quarter-planes no unbounded nodal line meets the boundary; the nodal level in the whole plane is a conjecture'
+    url: https://doi.org/10.1214/23-aop1633
+    locator: Thm 1.3, Section 4.2, Conj. 1.11
   - label: 'V. Beffara, D. Gayet, Publ. Math. IHÉS 126 (2017) — m = 2: RSW estimates and polynomial one-arm decay (polynomial tails)'
     url: https://doi.org/10.1007/s10240-017-0093-0
     locator: Thm 1.3, Cor. 1.4
@@ -3009,22 +3014,27 @@ problems:
   - label: V. Beffara, D. Gayet, arXiv:1710.10644, version 3 (June 2026) — box-crossing property without positive association for the Ising model at high temperature; reports an unpublished result of H. Vanneuville for signs of Gaussian fields
     url: https://arxiv.org/abs/1710.10644v3
     locator: Thm 1; Related works
-  target: nodal-domain-bounded
+  - label: 'F. R. Klausen, N. Kravitz, arXiv preprint (2026) — percolation on ℤ² with finitely many infinite clusters, without positive association: no coexistence in half-planes'
+    url: https://arxiv.org/abs/2602.12261
+    locator: Thm 1.2
+  target: nodal-slit-plane
   progress: partial
   result: partial
-  short_title: 'Nodal domain of the origin: bounded almost surely, with polynomial tails, for a class of planar Gaussian fields whose covariance may change sign; the random plane wave stays open'
+  short_title: 'Nodal domain of the origin: bounded in the plane cut along any ray for the random plane wave; bounded in the whole plane for a class of planar Gaussian fields whose covariance may change sign'
   keywords:
   - stationary Gaussian fields
+  - random plane wave
   - nodal domains
   - level lines
+  - winding of nodal lines
+  - plane cut along a ray
+  - half-planes
+  - random spherical harmonics
   - percolation without positive association
   - FKG inequality
   - reverse hypercontractivity
   - box-crossing property
-  - Russo–Seymour–Welsh theory
-  - random plane wave
-  recorded: '2026-12-22 01:59 PT'
-  recorded_commit: '54cb8c8b'
+  recorded: '2026-12-22 02:54 PT'
 - id: N094
   slug: variance-of-the-total-number-of-nodal-components
   title: Variance of the total number of nodal components for tame ensembles on manifolds
@@ -3576,7 +3586,7 @@ problems:
   year: 2010
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial (modest): every fixed point of the projection body operator modulo linear maps also satisfies Π²K = cK; linear images of products of segments, planar symmetric convex bodies and balls are fixed points (known in substance), and Weil''s classification of polytope solutions holds in every dimension (a matroid proof, known in substance); in ℝ³, a fixed point whose generating measure has finitely many atoms is strictly convex, a linear image of a prism over a planar symmetric body, or of a narrow mixed type, and sums of a strictly convex zonoid with a planar body and/or a segment are never fixed points; every body of revolution solving Π²K = cK is a cylinder or strictly convex; and the cylinder repels small strictly convex perturbations (rate between √2 and π/2) (new as far as we can tell) Second pass: for zonoids of revolution the fixed-point equation is a single scalar equation (the shadow of every polar cap equals 2π times its generating flux); every fixed point with continuous positive curvature function f has ∫ log f ≤ 0 with equality only for the ball; solutions of revolution with L^p densities (p > 2) are smooth, and the ball is the only one near the ball (for bounded L^p norm), the only one with monotone density (or monotone running mean), and the only one with polynomial density; one of the two remaining mixed configuration types is impossible, so only near-pencil configurations with at least three atoms remain; numerically there are sign-changing non-convex solutions of the scalar equation but no positive nonconstant ones (new as far as we can tell) Third pass: no convex body of the near-pencil type with three or four atoms satisfies Π²K = cK (reductions to finite polynomial systems and exact positivity certificates), so every fixed point in ℝ³ whose generating measure has at most four atoms is strictly convex or a linear image of a prism (new as far as we can tell) Sixth pass: one uniform exact certificate excludes the near-pencil type for every number n ≥ 3 of atoms, so every fixed point ΠK = TK in ℝ³ whose generating measure has finitely many atoms is strictly convex or a linear image of a prism; for Π²K = cK the argument gives exclusions only (new as far as we can tell) Seventh pass: for every n ≥ 3 the convex bodies of revolution in R^n with Π²K = cK, in particular those with ΠK = TK, are exactly the centred ellipsoids of revolution and the centred circular cylinders (new as far as we can tell); open: strictly convex fixed points that are not of revolution, fixed points with infinitely many segment summands, and the full classification'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: in ℝ³ every solution of Π²K = cK that is not strictly convex is a linear image of a prism C × [−1, 1], C = −C a planar convex body; every other solution K is strictly convex and smooth, and so is ΠK, and the surface area measures of both vanish on all great circles and have full support. Nothing is assumed about the number of faces or of segment summands. This covers all fixed points of the projection body operator modulo linear maps, because ΠK = TK with T ∈ GL(d) implies Π²K = |det T|·K. So in ℝ³ one question is left: is every strictly convex solution an ellipsoid? This is known for bodies of revolution and near the ball (Saroglou–Zvavitch, Ivaki). Idea: choose the vertices of a random triangle among the facet normals of K, and the sides of another one among those of ΠK, with probability proportional to the volume that they span; in both triangles vertices and sides have the same laws, the normalised cone-volume measures of K and ΠK, so inequalities between them are equalities. One inequality counts three types of points; the other one is an entropy form of the theorem of de Bruijn and Erdős on points and lines. Every fixed point ΠK = TK has a linear image K′ with ΠK′ = λVK′ and V²K′ = K′, V orthogonal; in ℝ³ it is enough to study ΠK = λK, and ΠK = λR_{π/n}K with R_{2π/n}K = K. New as far as we can tell; for polytopes the theorem is due to Weil (1971). In every dimension d ≥ 3 the solutions of revolution are exactly the centred ellipsoids of revolution and the centred circular cylinders (new as far as we can tell). Earlier results: linear images of products of segments, planar symmetric convex bodies and balls are fixed points (known in substance); for zonoids of revolution the equation is one scalar equation; the cylinder repels small strictly convex perturbations. Open: in ℝ³, strictly convex solutions without symmetry; for d ≥ 4, the classification beyond polytopes and bodies of revolution'
   openness_file: catalog/openness/D_convex.md
   status_refs:
   - label: C. Saroglou, Adv. in Appl. Math. 67 (2015) — in ℝ³ every solution of Π²K = cK has 6|K| ≤ c ≤ 8|K|, with c = 8|K| only for centrally symmetric cylinders
@@ -3591,19 +3601,23 @@ problems:
   papers:
   - projection-body-fixed-points
   - busemann-petty-revolution
-  target: busemann-petty-8-revolution
+  target: projection-body-fixed-points-3d
   progress: partial
   result: partial
-  short_title: 'Fixed points of the projection body operator - bodies of revolution: exactly the ellipsoids and the circular cylinders, n ≥ 3; prisms and mixed types in R³'
+  short_title: 'Fixed points of the projection body operator: in ℝ³ every solution that is not strictly convex is a prism; solutions of revolution: exactly the ellipsoids and the circular cylinders (d ≥ 3)'
   keywords:
   - projection body
   - fixed points
   - zonoids
+  - prisms
+  - surface area measure
+  - strict convexity
+  - Shannon entropy
+  - points and lines
   - Weil theorem
   - bodies of revolution
   - Petty projection inequality
-  recorded: '2026-12-21 16:12 PT'
-  recorded_commit: 'aaeca029'
+  recorded: '2026-12-22 02:54 PT'
 - id: N109
   slug: bonnesen-klee-uniqueness-from-maximal-sections-a
   title: Bonnesen–Klee uniqueness from maximal sections and projections in odd dimensions
