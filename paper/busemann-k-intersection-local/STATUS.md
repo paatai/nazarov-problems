@@ -2,28 +2,34 @@ Curated by Paata Ivanisvili
 
 # STATUS: paper/busemann-k-intersection-local
 
-Status: draft 1, before the paper audits.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-- Title: *Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids*. Problem N118. Draft of 22 December 2026, 05:49–06:01 PT.
+- Title: *Volume inequalities for k-intersection bodies near the middle dimension and near ellipsoids*. Problem N118. 12 pages, 28 references. 22 December 2026, 06:40 PT.
 - Source target: `targets/busemann-k-intersection-2/` (parts 1–3). Companion paper: `paper/busemann-k-intersection` (final, 20 pages).
+- Paper audits: `AUDIT_paper_1.md` 5024acfa4435fb6c7abe577b8272db37 (0 fatal, 3 major, 16 minor), `AUDIT_paper_2.md` 9d8060ed9e8a299af383f93a583f1d5a (0 fatal, 1 major, 18 minor). Both read draft 1 (`main.tex` a7473b997ab2f9a40f497d79e80703d6) completely; every proof was found correct. The four major points concern the abstract, credits and one claim of priority.
+- Changes against draft 1: `REVISIONS.md` 42d17379ec23a113d7a3b5a8d24a7edd (all points; 49 replacements with old and new text).
+- Compilation: four runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex` in a scratch directory; no warnings, no undefined references, no overfull or underfull boxes. The final PDF was read once completely. No git command that writes was run.
 
-| file | md5 | size |
-|---|---|---|
-| `main.tex` | a7473b997ab2f9a40f497d79e80703d6 | 589 lines |
-| `main.pdf` | a8647676911de466d648461d96e8e5b1 | 12 pages (md5 changes with every build) |
+| File | md5 |
+|---|---|
+| `main.tex` | f13bda29499191f064e7698a262c300b |
+| `main.pdf` | f4518d6158c816911da7ae8212b99ae9 (changes with every build) |
 
-Build: `TZ=America/Los_Angeles pdflatex`, three runs; no errors, warnings, overfull or underfull boxes; auxiliary files removed. No git command that writes was run.
+## Deviations from the audits
+
+None in substance. Where both audits treat the same point, one text is used: audit 1 for Theorem 4(a), the example before Theorem 4, the sentence on the iterates and the letter Ψ; audit 2 for Section 1.1, the integers n/k and the text after Theorem 5. The list of new results in Section 1.4 combines both. The sentence "For n ≥ 3 these seem to be the first real k …", which audit 1 kept, is replaced as audit 2 requires.
+Optional patches of both audits for Theorem 5: not applied (not ordered); see the end of `REVISIONS.md`.
+
+## What the paper says about novelty and sources
+
+- Theorem 4 is known for k = 1 (Drouot 2015). Theorem 2 and the upper bound in Corollary 2 are consequences of the inequality of Lieb and Beckner.
+- Theorem 5 uses an unrefereed preprint (Christ, arXiv:1506.00157, Theorem 1.1); the introduction says so.
+- The sheet N118 has Theorem 5 with a remainder term (item (9)); the paper has the inequality with its equality cases.
 
 ## Decision: a separate paper, not a new version of paper/busemann-k-intersection
 1. The companion paper is final and passed both paper audits; adding 10–12 pages would reopen all of its 20 pages.
 2. The methods are different (rearrangement on the Fourier side; stability analysis), and the two papers need only two lemmas of each other. This paper uses from the companion Lemmas 2.1, 2.3, 2.4 and
    Theorems 1, 2, 3.1.
-3. Part 3 can be taken out without touching a finished text.
-
-## Removing part 3 (if one of its checks fails)
-Replace `\partthreetrue` by `\partthreefalse` in line 9 of `main.tex`. This removes Section 7 (Theorems 5, 6, 7.3), Section 1.3, one sentence of the abstract, half a sentence of Section 1.4 and five
-references. No other text refers to them. Tested: 9 pages, no warnings, no undefined references. To take out only Theorem 6 (or only Theorem 5), delete its statement in Section 1.3 and its subsection in
-Section 7, and adjust the abstract and the last paragraph of Section 1.4.
 
 ## Statements: sources and checks
 | paper | source | checks of the statement | proof in the paper |
@@ -35,19 +41,15 @@ Section 7, and adjust the abstract and the last paragraph of Section 1.4.
 | Theorem 4(a), Theorem 6.1 | part 2, Theorems C, C′ | both | blind A2, Sections 3–6, with the stronger remainder −log R ≥ c∫min(φ²,|φ|^p) |
 | Theorem 4(b) | part 2, Corollary D; direct proof: audit A2 4.1, blind A2 Section 7 | both | blind A2 (7.1) (explicit constant 4n²/(n+2)) |
 | exponent 2 optimal | audit A2 item 10, blind A2 Section 8 | both | written out |
-| **Theorem 5**, Lemmas 7.1, 7.2 | part 3, Theorem E | **audit and blind running** | part 3, Section 1 |
-| **Theorem 6(a), 7.3(a)** | part 3, Proposition G | **audit and blind running** | part 3, Section 3 |
-| **Theorem 6(b), 7.3(b)** | part 3, Theorem H | **audit running; not in the blind brief** (statement-only supplement: `constructor_A4.md`, Section 2) | part 3, Section 4, with the two corrections of `constructor_A4.md` |
-| Remark 7.5 (Radon transform) | part 3, Section 2 | audit running; checked numerically | short proof in the remark |
+| Theorem 5, Lemmas 7.1, 7.2 | part 3, Theorem E | both; also line by line in both paper audits | part 3, Section 1 |
+| Theorem 6(a), 7.3(a) | part 3, Proposition G | both; also line by line in both paper audits | part 3, Section 3 |
+| Theorem 6(b), 7.3(b) | part 3, Theorem H | audit A3 of the target, and line by line in both paper audits (no blind reconstruction) | part 3, Section 4, with the two corrections of `constructor_A4.md` |
+| Remark 7.5 (Radon transform) | part 3, Section 2 | audit A3 of the target and both paper audits | short proof in the remark |
 
 Fixes of the audits that are in the text: equality cases without smoothness (A 3.3), Theorem 3 with its existence statement instead of the unproved remark (A 3.2), credits to Lieb, Beckner, Fan–Li–Zhang,
 Langharst and Adamczak et al. (A 3.1, 3.4), limit τ → dist(f_K) in the proof of Theorem 4(a) (A2 3.1), φ(t)/|t|^p in Lemma 6.3 (A2 3.2), credits to Christ and Figalli–Zhang (A2 3.3).
 
-## What a referee should check first
-1. Theorem 1: Lemma 4.1 (Plancherel for one shift), Lemma 4.2, and the sign argument in the equality case.
-2. Lemma 6.3: all error exponents are > 1 because p < 2 < q; the components of φ₁ in H₀ and H₂.
-3. If part 3 stays: Lemma 7.2 (stability at k = n/m from Christ's theorem, arXiv:1506.00157) and Step 5 in the proof of Theorem 7.3.
+## Sources
 
-Sources opened while writing: KPZ 2011 (Theorem 1.3, Question 3), Yaskin 2024 (Theorem 5), Adamczak et al. (Theorem 2.2), Christ 2015 (Theorem 1.1), Haddad–Ludwig (Theorem 12), the abstracts of Fish et al. and of
-Milman–Shabelman–Yehudayoff. Bibliographic data from Crossref and arXiv. Not opened: Oberlin–Stein, Lutwak–Zhang (both cited as in the audits), Beckner, Lieb, Burchard, Koldobsky's book (as in the companion).
-Not in the paper: numerical experiments (`code_A2/` of the target); no counterexample to the conjecture was found for (5,2) in the classes tested.
+Opened by the author, the auditors or while merging: KPZ 2011, Yaskin 2024, Adamczak et al., Christ (arXiv:1106.0719, 1406.1210, 1506.00153, 1506.00157), Drouot 2015, Haddad–Ludwig 2024, Fan–Li–Zhang, Langharst, Lutwak–Zhang 1997, Ortega-Moreno–Schuster 2021, Fish et al., Milman–Shabelman–Yehudayoff, Spektor. Not opened: Oberlin–Stein, Beckner, Lieb, Burchard, Koldobsky's book, Bianchi–Egnell (standard results, cited as in the companion paper and in the audits). Bibliographic data agree with Crossref and arXiv.
+Not in the paper: numerical experiments; no counterexample to the conjecture was found in the classes tested.

@@ -244,3 +244,85 @@ $$l+2j+3i=\tau+|t|,\qquad2k_0j+3i=6k+(2k_0-3)l+6r|t|. \tag{3.16}$$
 $k_0=1$: the two equations give $\tau+|t|=6k+6r|t|$, $(6r-1)|t|=\tau-6k\in\{3,6\}$, impossible. $k_0\ge2$ (so $r\ge2$): at a half vertex $i+j\le1$, and $2k_0<3r$, $3<6r$; no. At a full vertex $i+j\le3$. $j=3$, $i=0$: $l=|t|$ and $6k_0=6k+(2k_0-3)|t|+6r|t|$; $|t|=1$: $4k_0+3=6k+6r$, parity; $|t|\ge2$: $6k_0\ge4k_0-6+12r$, no. $j=2,i=1$: $l=|t|-1$ and $4k_0+3=6k+(2k_0-3)(|t|-1)+6r|t|$; $|t|=1$: parity; $|t|\ge2$: $4k_0+3\ge2k_0-3+12r$, no.
 $j=2$, $i=0$: $l=2+|t|$ and $4k_0\ge3(2k_0-3)+6r$, no. $j=1$: $l\ge2$ and $2k_0+3i\ge l(2k_0-3)+6r$ with $i=1$, $l=1+|t|$ or $i=0$, $l=4+|t|$, no; $j=1,i=2$: $2P+Q>6$. $j=0$: $3i\ge6r$, $i\le2$, no. So II.5 gives nothing. $\square$
 
+### 3.3 Pentagons
+
+**Proposition 3.3.** Let $k=5$. Then the angles are $\{1,2,x,y,z\}$ with $x+y+z=6$ (family $\mathcal F_5$; in degrees $\{60,120,x,y,z\}$, $x+y+z=360$), or in degrees $\{30,90,120,135,165\}$ or $\{60,90,105,135,150\}$.
+
+*Proof.* **Step 1.** Let $\mathcal T$ be the set of all types $T\in\mathbb Z_{\ge0}^5$ with $\sum T_j=3$ and $T\cdot\alpha=6$. By Lemma 1.1 more than $n$ vertices have a type in $\mathcal T$, and by (1.1) the sum of these types is $\le n(1,\dots,1)$. So the linear program
+$$\max\sum_{T\in\mathcal T}z_T,\qquad z\ge0,\quad\sum_Tz_TT\le(1,1,1,1,1)$$
+has a value $>1$. An optimal basic solution has a linearly independent support. Five independent types $T$ would determine $\alpha$ by $T\cdot\alpha=6$, so $\alpha=(2,\dots,2)$, whose sum is $10$ and not $9$. Hence there is a family of at most four independent types with value $>1$. The program `pentagon_angles.py` lists, up to the
+names of the angles, all minimal families of this kind for which there is a vector $\alpha$ with $0<\alpha_j<3$, $\sum\alpha_j=9$, $\min\alpha_j\le1$ and $T\cdot\alpha=6$ on the family (exact rational arithmetic; the value of the linear program is computed by enumeration of the basic solutions). One of them, $\{3e_1,\,e_2+e_3+e_4\}$, gives $\mathcal F_5$; some others force the
+angles $1$ and $2$ and are contained in $\mathcal F_5$; the remaining ones give one-parameter families $\alpha(t)$:
+
+| | angles | $t$ |
+|---|---|---|
+| a | $2,\ 2,\ 1+t,\ 4-2t,\ t$ | $(\frac12,2)$ |
+| b | $2,\ 2t,\ 4-2t,\ 3-t,\ t$ | $(\frac12,\frac32)$ |
+| c | $2,\ \frac{4+2t}3,\ \frac{10-4t}3,\ \frac{7-t}3,\ t$ | $(\frac14,\frac52)$ |
+| d | $2,\ 2+\frac t2,\ 2-t,\ 3-\frac t2,\ t$ | $(0,2)$ |
+| e | $3-t,\ 2t,\ 2t,\ 6-4t,\ t$ | $(\frac34,\frac32)$ |
+| f | $\frac{12-2t}5,\ \frac{6+4t}5,\ \frac{9+t}5,\ \frac{18-8t}5,\ t$ | $(\frac38,\frac94)$ |
+| g | $3-t,\ 2t,\ \frac{3+t}2,\ \frac{9-5t}2,\ t$ | $(\frac35,\frac32)$ |
+| h | $2+\frac t3,\ 2-\frac{2t}3,\ 2-\frac t6,\ 3-\frac t2,\ t$ | $(0,3)$ |
+| i | $\frac{3+t}2,\ 3-t,\ 6-2t,\ \frac{3t-3}2,\ t$ | $(\frac32,3)$ |
+
+**Step 2: at most $24$ pieces meet at a corner of $\Delta$.** Suppose that more than $24$ pieces meet there. Then some angle is $<\frac1{24}$. The angles are affine functions of $t$; their values at the ends of the parameter intervals are $0$ or $\ge\frac1{24}$ (in fact $\ge\frac12$; checked by the program). So this angle tends to $0$ at one end. Let $s$ be the smallest of the angles that vanish at this end; $s<\frac1{24}$, and the
+angles are $\alpha_j=A_j+B_js$ with $\sum B_j=0$. The program prints the eight cases that occur and checks: if $A_j=0$, then $B_j\ge1$; if $A_j>0$, then $A_j\ge\frac32$, $4A_j\in\mathbb Z$, $|B_j|\le\frac32$. For a type $m$ with $m\cdot\alpha=\tau$ we have $m\cdot A+s\,m\cdot B=\tau$. If $m\cdot A>\tau$, then $m\cdot A-\tau\ge\frac14$ and $m\cdot B\le-\frac1{4s}<-6$; but at a vertex there are
+at most four angles with $A_j\ne0$, because these angles are $\ge\frac32-\frac1{16}>\frac65$, so $m\cdot B\ge-4\cdot\frac32=-6$. Hence $m\cdot A\le\tau$ and $m\cdot B\ge0$ for all types. At a corner vertex $m\cdot A=0$, since the angles with $A_j\ne0$ are $>1$, and so $m\cdot B=1/s>0$. This contradicts (3.1) with $w=B$.
+
+**Step 3.** At a corner vertex at most two different corners of $Q$ occur (three angles $\le1$ would leave $\ge6$ for the other two). For each family the program solves the equation $m\cdot\alpha(t)=1$ for all $m$ with at most two non-zero entries and $\sum m_j\le40$. This gives $365$ different sets of angles. For each of them it computes all half, full and corner types and looks for a rational vector $w$ with $w\cdot m\ge0$ for all half and
+full types, $w\cdot m\ge1$ for all corner types and $\sum w_j\le0$, and verifies these inequalities exactly. Such a vector contradicts (1.1), because $\sum_vw\cdot m(v)=n\sum w_j$. It is found for all sets except $\{30,90,120,135,165\}$, $\{60,90,105,135,150\}$ and four sets that contain $60$ and $120$ and belong to $\mathcal F_5$. $\square$
+
+Lemma 1.1 and Propositions 3.1–3.3 prove Claim 2. (As a test, all sets of angles that are multiples of $180/N$ degrees were checked by linear programming for $N\le120$ if $k=4$, $N\le60$ if $k=3$, and for thirteen values $N\le48$ if $k=5$: no other balanced sets were found.)
+
+## 4. The sides of $\Delta$
+
+From now on angles are in degrees again. Let $S$ be a side of $\Delta$ and consider the sides of pieces on $S$ in their order. The first one starts at a corner of $\Delta$, the last one ends at a corner of $\Delta$, and between two consecutive ones there is a half vertex. So only corners of $Q$ that occur at half vertices or at corners of $\Delta$ are end points of sides on $S$.
+
+*(4.1) Corner rule. Suppose that the only corner types are single angles $60$. Then at a corner of $\Delta$ there is one piece with one corner of $60$, and both sides of the piece at this corner lie on $\partial\Delta$. So both neighbours of this corner of $Q$ occur at half vertices.*
+
+(A side that covers $S$ completely would end at another corner of $\Delta$, again at an angle $60$, which also occurs at half vertices in the types $\{60,60,60\}$; this case does not disturb the use below.)
+
+**Lemma 4.1.** The angle sets $\{45,60,105,150\}$, $\{60,75,90,135\}$, $\{60,72,96,132\}$, $\{60,90,105,135,150\}$ do not occur for any $n$. For $\{40,60,100,160\}$ the cyclic order is $(60,40,160,100)$.
+
+*Proof.* In all five cases $60$ occurs once and is the only corner type. The half types are $\{45^4\},\{60^3\}$; $\{60^3\},\{90^2\}$; $\{60^3\}$; $\{60^3\},\{90^2\}$; $\{40^3,60\},\{60^3\},\{40^2,100\}$. By (4.1) both neighbours of $60$ are among $\{45\}$, $\{90\}$, $\emptyset$, $\{90\}$, $\{40,100\}$. $\square$
+
+**Lemma 4.2.** Let $k=4$ with the angles $60,120,\theta,\theta'=180-\theta$, $0<\theta\le90$.
+(a) If $\theta\notin\{30,60,80,90\}$, then at every vertex the angles $\theta$ and $\theta'$ occur equally often. If $\theta=80$, this holds at the half vertices.
+(b) If $60$ and $120$ are neighbours (so that $Q$ is a trapezoid) and $\theta\notin\{30,60,90\}$, the dissection does not exist, for any $n$.
+
+*Proof.* (a) Suppose that $\theta,\theta'$ occur $x$ and $x'>x$ times at a vertex; the other angles have the sum $60h$. Then $(x'-x)\theta=180x'+60h-\tau$, and $\theta<90$. $\tau=60$: the right side is $\ge120x'$, no. $\tau=180$: $x'\ge2$ is impossible ($\theta'>90$), and $x'=1$, $x=0$ gives $\theta=60h$, so $\theta=60$. $\tau=360$: $x'\le3$. $x'=1$: $\theta=60h-180$, $\theta=60$. $x'=2$: $x=0$: $\theta=30h$, $\theta\in\{30,60\}$; $x=1$:
+$\theta=60h$, $\theta=60$. $x'=3$: $x=0$: $\theta=60+20h\in\{60,80\}$; $x=1$: $\theta\ge90$; $x=2$: $\theta\ge180$. So $x'\le x$ at all vertices if $\theta\notin\{30,60,80,90\}$, and at all half vertices if $\theta=80$. In the first case (3.1) gives $x=x'$. For $\theta=80$ the half types are $\{80,100\}$, $\{60,60,60\}$, $\{60,120\}$.
+(b) The sides of $Q$ have the end angles $(60,120)$, $(120,\theta_1)$, $(\theta_1,\theta_2)$, $(\theta_2,60)$ with $\{\theta_1,\theta_2\}=\{\theta,\theta'\}$. On $S$ the ends $\theta_1$ and $\theta_2$ occur equally often by (a), because every half vertex with such an angle on $S$ is $\{\theta,\theta'\}$. (By (a) this is clear for a half vertex on $S$: $60\cdot$(number)$+180x=180$.) (A corner of $\Delta$ contains no $\theta$, for the same reason.) So the
+sides $(120,\theta_1)$ and $(\theta_2,60)$ occur equally often on $S$, and therefore the ends $60$ and $120$ as well. But $S$ starts and ends with an end $60$, and at the half vertices $\{60,120\}$, $\{60,60,60\}$ there are at least as many ends $60$ as ends $120$. Contradiction. $\square$
+
+**Lemma 4.3.** Let $k=5$. Then the cyclic order of the angles is one of the following:
+(P1) $(120,60,60,y,z)$ with $y+z=300$, $120<y,z<180$; (P2) $(60,90,120,150,120)$; (P3) $(60,90,150,120,120)$; (P4) one of the four orders $(a,b,d,e,c)$, $(a,b,e,d,c)$, $(a,b,e,c,d)$, $(a,b,d,c,e)$ of $a,b,c,d,e=30,90,120,135,165$.
+
+*Proof.* By Proposition 3.3 and Lemma 4.1 we have $\mathcal F_5$ or $\{30,90,120,135,165\}$.
+
+*Family $\mathcal F_5$:* $60,120,x\le y\le z$, $x+y+z=360$. As $z<180$, $x+y>180$ and $y,z>90$.
+
+(i) *None of $x,y,z$ is $60$ or $120$.* We claim that $x,y,z$ do not occur at half vertices and at corners of $\Delta$. A half vertex that contains $y$ has the remaining angle $180-y<x$, so it contains only $60,120$ besides $y$, and $y=120$; the same for $z$. So a half vertex or a corner of $\Delta$ can contain only $x$; suppose that this happens. At a half vertex $ix+60h=180$ with $i\ge1$, $h\in\{0,1,2\}$, so $x=\frac{60(3-h)}i$ and, since $x\le120$ and $x\ne60,120$,
+$x\in\{\frac{180}i\ (i\ge2,i\neq3),\frac{120}i\ (i\ge3),\frac{60}i\ (i\ge2)\}$; at a corner of $\Delta$, $x=\frac{60}i$, $i\ge2$. In particular $x\le90$. Let $u$ be the number of $y$ and $z$ minus twice the number of $x$ at a vertex. By (3.1) $\sum u=0$, and there is a vertex with $u<0$; so there is a vertex with $u>0$, and it is a full vertex. Let $j,k,i$ be the numbers of $y,z,x$ there; $j+k>2i$, $j+k\le3$; the other angles have the sum $60h$.
+$j+k=1$: then $i=0$ and $y$ or $z=360-60h=120$, no. $j+k=2$, $i=0$: $y+z=360-60h$ gives $x=60h$, no; $2y=360-60h$ or $2z=360-60h$ gives $y=150$ or $z=150$. $j+k=3$, $i=1$: $x+y+(\ldots)$: the sum is at least $x+3y>180+2\cdot90$, no. $j+k=3$, $i=0$: $3y=360-60h$ or $3z=360-60h$ gives $y=100$ or $z=100$; $2y+z=360-60h$ gives $y=x-60h\le x\leq90$, no; $y+2z=360-60h$ gives $z=x-60h$, no.
+$z=100$: $x=260-y\ge160$, no. $y=100$: $z=260-x<180$, so $80<x\le90$, $x=90$, $z=170$; then a vertex with $z$ has the remaining angle $190$, which is only $90+100$; so each of the $n$ corners $z$ is at a vertex $\{x,y,z\}$, and no $x$ is left. No. $z=150$: $y=210-x\le150$, so $60<x\le90$, $x=90$, $y=120$, no. $y=150$: $z=210-x\ge150$ and $z<180$ give $30<x<60$, so $x\in\{45,40,36\}$, $z\in\{165,170,174\}$. A vertex with $z$ contains only one $z$ (the angle
+$360-2z\le30$ is not a sum of angles, being $30,20,12$), and it contains an $x$: otherwise $360-z=150+x$ would be a multiple of $60$ or $150$ plus a multiple of $60$. So at every vertex the number of $z$ is at most the number of $x$, by (3.1) they are equal, and a half vertex or a corner of $\Delta$ does not contain $x$. This proves the claim.
+Now the ends of the sides on $S$ are $60$ or $120$, and the only side of $Q$ with such ends is $(60,120)$, if it exists. So on $S$ there are as many ends $60$ as ends $120$, a contradiction as in Lemma 4.2(b).
+
+(ii) *One of them is $120$:* angles $60,120,120,x,z$ with $x+z=240$, $60<x\le120\le z<180$. If $x=z=120$, or if $x\ne90$, then $x$ and $z$ do not occur at half vertices unless they are $120$ ($180-z<60$; $180-x$ is between $60$ and $120$ and is $60$ or $x$ only for $x=120$, $x=90$). The sides with both ends in $\{60,120\}$ are of the kind $(60,120)$ or $(120,120)$, since $60$ occurs once. So on $S$ there are at least as many ends $120$ as ends $60$, a contradiction as before. Let
+$x=90$, $z=150$. The half types are $\{60^3\},\{60,120\},\{90,90\}$, so on $S$ the number of ends $60$ minus the number of ends $120$ is $\ge2$. A side contributes $1,0,-1,-2$ if its ends are $(60,90)$, $(60,120)$, $(90,120)$, $(120,120)$; so $60$ and $90$ are neighbours. By (4.1) $150$ is not a neighbour of $60$, so the other neighbour is $120$. This gives (P2) and (P3).
+
+(iii) *One of them is $60$:* angles $60,60,120,y,z$, $y+z=300$, $y,z>120$; they do not occur at half vertices ($180-y<60$). By (4.1) one of the angles $60$ has its neighbours in $\{60,120\}$; this is (P1).
+
+($60$ and $120$ cannot both occur among $x,y,z$, as $z<180$.)
+
+*Angles $a,b,c,d,e=30,90,120,135,165$.* The only corner type is $\{a,a\}$, and the half types are $\{a^6\},\{a^3,b\},\{b,b\},\{a^2,c\}$. So $d,e$ occur only at full vertices; the types with $d$ or $e$ are $\{e,e,a\},\{e,d,a,a\},\{d,d,b\},\{d,d,a^3\}$. At a corner of $\Delta$ there are two pieces $T_1,T_2$ with the corner $a$; each of them has one side at $a$ on $\partial\Delta$ and the other one on the bisector. So one of the neighbours of $a$ is $b$ or $c$. On $S$ consecutive ends are
+$(a,a),(a,b),(b,a),(b,b),(a,c),(c,a)$.
+*If the neighbours of $a$ are $c$ and one of $d,e$:* the first side on $S$ starts with $a$ and ends with $c$; the next one must start with $a$, and it ends with $c$ again; so the last side does not end with $a$. Contradiction.
+*Order $(a,b,c,d,e)$:* the sides $ab$ of $T_1,T_2$ are on $\partial\Delta$ and their sides $ea$ on the bisector; they end at the same vertex $v$ of type $\{e,e,a\}$. There a piece $T_3$ has its corner $a$ between the sides $de$ of $T_1$ and $T_2$. Its side $ea$ lies along one of them; since $d$ and $e$ do not occur at half vertices, $|ea|=|de|$. Its side $ab$ lies along the other one, and $|ab|\le|de|$, because $d$ does not occur at half vertices. But the projection of the closed polygon to
+the direction of $ab$ gives $|ab|=\frac{\sqrt3}2|cd|+\cos15^\circ|de|+\frac{\sqrt3}2|ea|>|de|$. Contradiction.
+*Order $(a,b,c,e,d)$:* now $|ab|=\frac{\sqrt3}2|bc'|+\cos15^\circ|ed|+\frac{\sqrt3}2|da|$ with $|bc'|=|ce|$, and $|da|=2|bc|+|ce|+2\sin15^\circ|ed|$; so $|ab|>(\cos15^\circ+\sqrt3\sin15^\circ)|ed|>|ed|$. The sides $da$ of $T_1,T_2$ on the bisector end at a vertex of type $\{d,d,b\}$ or $\{d,d,a^3\}$. In the first case a piece has its corner $b$ there, and its side $ab$ lies along a side $ed$ of $T_1$ or $T_2$; then $e$ is at a half vertex. In the second case the piece next to $T_1$
+has its corner $a$ there, and along the side $ed$ of $T_1$ it has the side $ab$ (impossible, as before) or $da$, and then $|da|=|ed|$, because $d,e$ are not at half vertices. The same holds next to $T_2$. So the middle one of the three pieces lies between two sides $ab$, and its side $da$ lies along one of them; as $d$ is not at a half vertex, $|da|\ge|ab|>|ed|$. Contradiction.
+The remaining orders, up to reflection, are those in (P4). $\square$
+

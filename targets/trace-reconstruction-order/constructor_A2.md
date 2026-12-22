@@ -57,8 +57,9 @@ k >= (omega m p/(4q) - 1)/2, and the run w^k has length at least m (omega m p/(4
 Depth b >= 1. For each level j = 1, ..., b: a nonzero pattern sigma^(j) in {-1,0,1}^{L_j} (extended by 0, chi^(j) = |sigma^(j)|),
 a window size w_j and a shift size N_j. The root has level b; a vertex of level j >= 1 has children with labels
 0, ..., w_j - 1, which are vertices of level j-1; vertices of level 0 are leaves. Every vertex I of level j >= 1 has a shift
-Y_I ~ Bin(N_j, 1/2), all shifts independent. Types: the root has type tau in {+1,-1}; the child with label h of a vertex I of
-level j and type t_I has type 1 - chi^(j)(h - Y_I) + sigma^(j)(h - Y_I) t_I. A leaf v of type t_v has negativity
+Y_I = Y'_I - floor(N_j/2) + floor(w_j/2) with Y'_I ~ Bin(N_j, 1/2) (the motif sits, on average, in the middle of the window),
+all Y'_I independent. Types: the root has type tau in {+1,-1}; the child with label h of a vertex I of level j and type t_I
+has type 1 - chi^(j)(h - Y_I) + sigma^(j)(h - Y_I) t_I. A leaf v of type t_v has negativity
 n_v = (1 - t_v)/2. For a finite set S of leaves,
 c(S) = E[Prod_{v in S} n_v | tau = +1] - E[Prod_{v in S} n_v | tau = -1].
 
@@ -70,7 +71,7 @@ E Z_v^2 = eps_0, then the two laws of all observations have densities G_tau = Su
 
 ### Proposition O3 [proved]
 In model M let c_* be as in Theorem O1, beta_0 = 1/2 and beta_j = (c_*/(2N_j)) beta_{j-1}^2 for j = 1, ..., b. Suppose that
-N_j >= N_0(L_j), w_j >= N_j + 2L_j + 1, and that the singleton terms are small:
+N_j >= N_0(L_j), w_j >= 4 sqrt(N_j) + 2L_j + 8, and that the singleton terms are small:
 
     |E sigma^(j)(h - Y)| <= beta_{j-1} c_*/(4 N_j)   for all h, all j, with Y ~ Bin(N_j, 1/2).
 

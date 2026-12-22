@@ -2,3 +2,4 @@ front, f=1, zero data: largest value 1.400677 at site 64, t=33.80 (paper: 1.4006
   largest average of u_k^2 over n sites, 50<t<80, time grid 0.05: {4: 1.2459, 8: 1.1315, 16: 1.0659, 32: 1.033} (paper: 1.246, 1.132, 1.066, 1.033)
 random data, f random steps: max u = 1.1544; sup of Q_X(t)-Q_y(s)-(X-y)^3/(27 tau^2) over 10<=tau<=300, 2.9<=(X-y)/tau<=4: 0.388; max u_k-(1+1.2 sqrt(k+5)) = -3.24
 data 0/1 blocks, f=1: max u = 1.4022; sup of Q_X(t)-Q_y(s)-(X-y)^3/(27 tau^2) over 10<=tau<=300, 2.9<=(X-y)/tau<=4: 0.984; max u_k-(1+1.2 sqrt(k+5)) = -2.68
+data 1, f=0: max u = 1.0000; sup of Q_X(t)-Q_y(s)-(X-y)^3/(27 tau^2) over 10<=tau<=300, 2.9<=(X-y)/tau<=4: 0.963; max u_k-(1+1.2 sqrt(k+5)) = -3.68
