@@ -803,7 +803,7 @@ problems:
   year: 2015
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the question of the first source and the weak form of the problem are solved, an explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of dyadic martingale transforms with |ε_J| ≤ 1. With S = 2Q, K = 84(Q+1)log(1+Q) + 4Q put G = KF + (1−λ)²(3w − (1+S|f|)w²/(S²m) − m) − 42m(1+S|f|)log(1+S|f|), B₁ = min(w, G) for |f| ≤ 1/2, B₁ = w for |f| > 1/2, and B(F,f,λ,w,m) = inf over t > 0 of B₁(tF,tf,tλ,w,m). On the domain F ≥ |f|m, m ≤ w ≤ Qm the function B satisfies 0 ≤ B ≤ w, B = w for λ ≤ 0, the one-step inequality B(V) ≥ (B(V₊) + B(V₋))/2 for all splittings with means in F, f, λ, w, minimum in m and |λ₊ − λ₋| ≤ |f₊ − f₋|, and B ≤ KF/λ ≤ 174 Q log(1+Q) F/λ. So one Bellman function gives C(Q) ≤ 174 Q log(1+Q), without extrapolation; the order cannot be improved. The bound itself is due to Lerner, Ombrosi and Pérez, with a second proof by Osękowski (explicit functions for the dual L^p estimate and extrapolation); the function is new as far as we can tell. Open: the exact Bellman function B_Q, the Monge–Ampère boundary value problem, and the exact constant C(Q).'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: A. Osękowski, Mathematika 63 (2017); the bound Q log Q proved by explicit Bellman functions (via L^p bounds and extrapolation, not by one function for the weak-type problem)
@@ -812,6 +812,20 @@ problems:
   - label: F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, Anal. PDE 11 (2018); properties of the Bellman function, which is not found
     url: https://doi.org/10.2140/apde.2018.11.2089
     locator: §§3.1–3.2
+  target: weak-type-supersolution
+  progress: partial
+  result: partial
+  short_title: An explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of martingale transforms with A₁ weights; the exact Bellman function is open
+  keywords:
+  - Bellman functions
+  - supersolutions
+  - weighted weak-type inequalities
+  - martingale transforms
+  - A₁ weights
+  - Muckenhoupt–Wheeden conjecture
+  - Monge–Ampère equation
+  - entropy
+  recorded: '2026-12-22 00:52 PT'
 - id: N028
   slug: what-information-is-lost-when-calder-n-zygmund-o
   title: what information is lost when Calderón–Zygmund operators are replaced by sparse operators?
@@ -4802,23 +4816,46 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'No progress by this project yet. Literature: both parts are settled for d = 2. (a) is due to Guth–Wang–Zhang with Mockenhaupt; (b), the weak-type endpoint, holds for all 1 < p < 4/3 by Corollary 1.3 of the source, since its hypothesis Sph(p, 2) is now known for all p < 4/3 (Lai, preprint of 19 Dec 2026; not refereed, automated assistance disclosed by the author; proof checked independently twice by this project). For d ≥ 3, (a) is known for p < 2(d + 1)/(d + 3), and (b) for d ≥ 4 and p < 2(d − 1)/(d + 1). A 2026 preprint of Goel claims (a) for all d (unrefereed, automated assistance disclosed by the author, not checked here). Open: the rest of the range 1 < p < 2d/(d + 1) for d ≥ 3 in both parts'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: part (a), L^p bounds for all λ > d(1/p − 1/2) − 1/2, holds for every d ≥ 2, and part (b), the weak-type endpoint λ = d(1/p − 1/2) − 1/2, holds for every d ≥ 4 (and for d = 2 by Lai), both in the whole range 1 < p < 2d/(d + 1). For p < 2(d + 1)/(d + 3) the proofs use refereed theorems only (decoupling of Bourgain and Demeter; for (b) also Corollary 1.3 of the source). In the rest of the range, for d ≥ 3, part (a) rests on the 2026 manuscript of N158 (local smoothing), part (b) on this manuscript and on a square function estimate for the cone that Temur deduced from it; both are not refereed, both proofs were checked at least twice by this project. For (a) and all d a preprint of Goel (14 Dec 2026, not checked here) makes the same claim on the same basis; the proof on the sheet is independent of it. Before, (b) was known for d ≥ 4 and p < 2(d − 1)/(d + 1). Open: only (b) for d = 3 and 1 < p < 3/2'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
+  - label: Local smoothing for the Euclidean wave equation, manuscript without named human authors, 25 October 2026 (not refereed; complete proof checked twice by this project, see N158); the link leads to the exposition by X. Wang (2026), which refers to the manuscript
+    url: https://arxiv.org/abs/2611.30274
+    locator: Theorems 1.1 and 1.2 of the manuscript
+  - label: 'F. Temur, arXiv preprint (2026; automated assistance disclosed by the author; proof at the exponent 2d/(d − 1) checked twice by this project): reverse square function estimate for the cone, deduced from the manuscript of N158'
+    url: https://arxiv.org/abs/2611.07085
+    locator: Theorem 1
+  - label: 'J. Bourgain, C. Demeter, Ann. of Math. 182 (2015): ℓ² decoupling for the cone, the only deep input for p < 2(d + 1)/(d + 3)'
+    url: https://doi.org/10.4007/annals.2015.182.1.9
+    locator: Thm 1.2
+  - label: 'Y. Heo, F. Nazarov, A. Seeger, J. Geom. Anal. 21 (2011): Sph(p₁, d) implies the weak-type endpoint for cone multipliers for p < p₁'
+    url: https://doi.org/10.1007/s12220-010-9171-y
+    locator: Cor. 1.3
+  - label: X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project)
+    url: https://hexagonmath.org/2612.04146v2
+    locator: (13.1); with Corollary 1.3 of the source this gives (b) for d = 2
   - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — sharp cone square function estimate; with Mockenhaupt's reduction gives (a) for d = 2
     url: https://doi.org/10.4007/annals.2020.192.2.6
     locator: Thm 1.1
   - label: G. Mockenhaupt, Proc. Amer. Math. Soc. 117 (1993) — reduces the cone multiplier bound to the square function estimate
     url: https://doi.org/10.1090/S0002-9939-1993-1098404-6
-  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): Sph(p, 2) for all p < 4/3, hence (b) for d = 2 by Corollary 1.3 of the source'
-    url: https://hexagonmath.org/2612.04146v2
-    locator: (13.1)
-  - label: J. Bourgain, C. Demeter, Ann. of Math. 182 (2015) — decoupling for the cone; with the Garrigós–Seeger reduction gives (a) for p < 2(d+1)/(d+3), d ≥ 3
-    url: https://doi.org/10.4007/annals.2015.182.1.9
-    locator: Thm 1.2
-  - label: 'D. Goel, Hexagon preprint 2612.02023v1 of 14 Dec 2026 (unrefereed; automated assistance disclosed by the author; not checked by this project): claims (a) for every d; uses the unrefereed local smoothing claim of problem N158'
+  - label: 'D. Goel, Hexagon preprint 2612.02023v1 of 14 Dec 2026 (unrefereed; automated assistance disclosed by the author; not checked by this project): claims (a) for every d on the basis of the manuscript of N158'
     url: https://hexagonmath.org/2612.02023v1
     locator: Theorem 1.1
+  target: radial-multipliers-decoupling
+  progress: partial
+  result: partial
+  short_title: 'Cone multipliers (1 − |ξ|²/τ²)₊^λ on ℝ^{d+1}: L^p bounds in the full conjectured range for every d ≥ 2; weak-type endpoint for every d except d = 3'
+  keywords:
+  - cone multiplier
+  - Bochner–Riesz means
+  - weak-type endpoint
+  - local smoothing
+  - ℓ² decoupling
+  - light cone
+  - sharp maximal function
+  - square function estimate
+  recorded: '2026-12-22 00:52 PT'
 - id: N160
   slug: range-of-validity-of-hypothesis-sph-p-d
   title: Range of validity of Hypothesis Sph(p, d)
@@ -4830,18 +4867,41 @@ problems:
   year: 2010
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'No progress by this project yet. Literature: solved for d = 2: Sph(p, 2) holds exactly for 1 ≤ p < 4/3, as conjectured (Lai, preprint of 19 Dec 2026, inequality (13.1); not refereed, automated assistance disclosed by the author; proof checked independently twice by this project). For d ≥ 4 the hypothesis is known for p < 2(d − 1)/(d + 1) (Heo–Nazarov–Seeger). Consequences for d = 2: the characterization of radial L^p multipliers (N157), the endpoint of local smoothing (N219) and the weak-type endpoint for cone multipliers (N159(b)). Open: d = 3 and 1 < p < 3/2; d ≥ 4 and 2(d − 1)/(d + 1) ≤ p < 2d/(d + 1)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every d ≥ 4 the hypothesis Sph(p, d) holds exactly for 1 ≤ p < 2d/(d + 1), as conjectured (known before: p < 2(d − 1)/(d + 1), Heo–Nazarov–Seeger). For p < 2(d + 1)/(d + 3) the only deep input is the ℓ² decoupling theorem of Bourgain and Demeter. In the rest of the range this rests on the 2026 manuscript of N158 (local smoothing) and on a square function estimate for the cone that Temur deduced from it; both are not refereed, both proofs were checked at least twice by this project. For d = 2 the hypothesis holds exactly for 1 ≤ p < 4/3 (Lai, preprint of 19 Dec 2026, proof checked twice by this project). The proof follows a scheme of Lai for coefficients of product form; for d ≥ 4 no structure of the coefficients is needed. Consequences for d ≥ 4: the weak-type endpoint for cone multipliers (N159) and the endpoint of local smoothing (N219) in the whole conjectured ranges. For d = 3 the inequality is proved for products h(y, r) = f(y)k(r) only. Open: only d = 3 and 1 < p < 3/2'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
-  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): Sph(p, 2) for all 1 ≤ p < 4/3'
-    url: https://hexagonmath.org/2612.04146v2
-    locator: (13.1); Theorem C
+  - label: 'J. Bourgain, C. Demeter, Ann. of Math. 182 (2015): ℓ² decoupling for the cone, the only deep input for p < 2(d + 1)/(d + 3)'
+    url: https://doi.org/10.4007/annals.2015.182.1.9
+    locator: Thm 1.2
+  - label: Local smoothing for the Euclidean wave equation, manuscript without named human authors, 25 October 2026 (not refereed; complete proof checked twice by this project, see N158); the link leads to the exposition by X. Wang (2026), which refers to the manuscript
+    url: https://arxiv.org/abs/2611.30274
+    locator: Theorems 1.1 and 1.2 of the manuscript
+  - label: 'F. Temur, arXiv preprint (2026; automated assistance disclosed by the author; proof at the exponent 2d/(d − 1) checked twice by this project): reverse square function estimate for the cone, deduced from the manuscript of N158'
+    url: https://arxiv.org/abs/2611.07085
+    locator: Theorem 1
   - label: Y. Heo, F. Nazarov, A. Seeger, Acta Math. 206 (2011) — d ≥ 4 and p < 2(d − 1)/(d + 1)
     url: https://doi.org/10.1007/s11511-011-0059-x
     locator: Corollary 3.2, (3.4)
-  - label: L. Guth, H. Wang, R. Zhang, Ann. of Math. 192 (2020) — gives the version with an ε-loss in the weight for d = 2 and all p ≤ 4/3
-    url: https://doi.org/10.4007/annals.2020.192.2.6
-    locator: Thm 1.2
+  - label: X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project)
+    url: https://hexagonmath.org/2612.04146v2
+    locator: '(13.1); Theorem C: Sph(p, 2) for all 1 ≤ p < 4/3'
+  - label: 'X. Lai, Radial Fourier multipliers on a fixed annulus, Hexagon preprint 2612.04130v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): the scheme of the proof, for coefficients of product form'
+    url: https://hexagonmath.org/2612.04130v2
+    locator: Theorem 3.1
+  target: radial-multipliers-decoupling
+  progress: partial
+  result: partial
+  short_title: 'L^p inequality for sums of translated spherical measures with arbitrary coefficients (Hypothesis Sph): holds exactly for 1 ≤ p < 2d/(d+1) in every dimension d ≠ 3; d = 3 open'
+  keywords:
+  - spherical measures
+  - Hypothesis Sph
+  - radial Fourier multipliers
+  - ℓ² decoupling
+  - light cone
+  - local smoothing
+  - density decomposition
+  - almost orthogonality
+  recorded: '2026-12-22 00:52 PT'
 - id: N161
   slug: spectrum-of-uniform-density-zero-for-a-function
   title: Spectrum of uniform density zero for a function supported on a set of finite measure
@@ -6585,15 +6645,40 @@ problems:
   year: ''
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'No progress by this project yet. Literature: solved for d = 2 and all 4 < p < ∞, with 1/2 − 2/p derivatives. This follows from the L^q bound without loss for sums of circular measures of Lai (preprint of 19 Dec 2026, Lemma 13.1; not refereed, automated assistance disclosed by the author; proof checked independently twice by this project) by the argument of Heo, Nazarov and Seeger (Acta Math. 2011, Section 10); the preprint states only the version for one dyadic frequency. For d ≥ 4 the endpoint is known for p > 2(d − 1)/(d − 3) (Heo–Nazarov–Seeger). Open: d = 3, and d ≥ 4 with 2d/(d − 1) < p ≤ 2(d − 1)/(d − 3)'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: for every d ≥ 4 the endpoint estimate, with (d − 1)/2 − d/p derivatives and no loss of ε, holds in the whole conjectured range p > 2d/(d − 1) (known before: p > 2(d − 1)/(d − 3), Heo–Nazarov–Seeger). For p > 2(d + 1)/(d − 1) the only deep input is the ℓ² decoupling theorem of Bourgain and Demeter, which itself gives the estimate with a loss of ε. In the rest of the range this rests on the 2026 manuscript of N158 (local smoothing) and on a square function estimate for the cone that Temur deduced from it; both are not refereed, both proofs were checked at least twice by this project. For d = 2 the conjecture holds for all p > 4 (from a theorem of Lai, preprint of 19 Dec 2026, proof checked twice by this project). Method: the inequality for sums of spherical measures of N160 with a gain for large radii, and the reduction of Heo, Nazarov and Seeger. Open: only d = 3 and 3 < p < ∞'
   openness_file: catalog/openness/ATT_attributed.md
   status_refs:
-  - label: 'X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project): with Section 10 of the next reference it gives d = 2 and all p > 4'
-    url: https://hexagonmath.org/2612.04146v2
-    locator: Theorem C and the display after it; (13.1), Lemma 13.1
-  - label: Y. Heo, F. Nazarov, A. Seeger, Acta Math. 206 (2011) — the endpoint for d ≥ 4 and p > 2(d − 1)/(d − 3)
+  - label: 'J. Bourgain, C. Demeter, Ann. of Math. 182 (2015): ℓ² decoupling for the cone, the only deep input for p < 2(d + 1)/(d + 3)'
+    url: https://doi.org/10.4007/annals.2015.182.1.9
+    locator: Thm 1.2
+  - label: Local smoothing for the Euclidean wave equation, manuscript without named human authors, 25 October 2026 (not refereed; complete proof checked twice by this project, see N158); the link leads to the exposition by X. Wang (2026), which refers to the manuscript
+    url: https://arxiv.org/abs/2611.30274
+    locator: Theorems 1.1 and 1.2 of the manuscript
+  - label: 'F. Temur, arXiv preprint (2026; automated assistance disclosed by the author; proof at the exponent 2d/(d − 1) checked twice by this project): reverse square function estimate for the cone, deduced from the manuscript of N158'
+    url: https://arxiv.org/abs/2611.07085
+    locator: Theorem 1
+  - label: Y. Heo, F. Nazarov, A. Seeger, Acta Math. 206 (2011) — the endpoint for d ≥ 4 and p > 2(d − 1)/(d − 3); the reduction used here
     url: https://doi.org/10.1007/s11511-011-0059-x
     locator: Thm 1.2; Section 10
+  - label: X. Lai, Radial Fourier multipliers in the plane, Hexagon preprint 2612.04146v2 of 19 Dec 2026 (not refereed; automated assistance disclosed by the author; proof checked twice by this project)
+    url: https://hexagonmath.org/2612.04146v2
+    locator: Theorem C and the display after it; (13.1), Lemma 13.1; with Section 10 of Heo–Nazarov–Seeger it gives d = 2 and all p > 4
+  - label: D. Beltran, G. Garrigós, A. Seeger, note of 20 Dec 2026 — the endpoint for radial functions, all d ≥ 2 and p > 2d/(d − 1)
+    url: https://people.math.wisc.edu/~aseeger/papers/Endpoint_LS_for_radial_functions.pdf
+    locator: Theorem 1.1
+  target: radial-multipliers-decoupling
+  progress: partial
+  result: partial
+  short_title: 'Endpoint local smoothing for the wave equation without ε-loss: true for all p > 2d/(d−1) in every dimension d ≠ 3; d = 3 open'
+  keywords:
+  - local smoothing
+  - wave equation
+  - endpoint estimates
+  - spherical means
+  - ℓ² decoupling
+  - Triebel–Lizorkin spaces
+  - atomic decomposition
+  recorded: '2026-12-22 00:52 PT'
 - id: N220
   slug: measurable-chromatic-number-of-the-free-group-sh
   title: Measurable chromatic number of the free-group shift graph

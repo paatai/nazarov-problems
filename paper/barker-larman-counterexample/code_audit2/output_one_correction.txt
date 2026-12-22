@@ -1,0 +1,14 @@
+
+Audit 2, part 2: one correction (Proposition 7.1) for general (N,p), with the exact nonlinear maps.
+
+An exact deviation r of the arriving curve on [X,X+3] is produced by a compactly supported change of the potential
+at the positions [X-6.5,X-5.5] (upstream).  Then hat b' is computed from (7.1), the leaving curve, tilde M and
+varphi from (3.8), and the arriving curve is pushed through the correction to the positions [X+10,X+13].
+
+Printed:  old = sup|E'| and new = sup|bar E'| over one period, ratio = new/old, ratio/zeta;
+          |new-(-L')|/new: relative error of the prediction bar E' = -L' (formulas (7.7)-(7.10); only O(e^2) neglected);
+          (ii)/old: error in part (ii) of the window condition at the start;
+          leaving: error in (3.10) for the corrected leaving curve;
+          wrong sign: |new/old| at four points if hat b is replaced by -hat b (it must be about 2).
+
+N= 6 p=1 sigma=+1 delta=0.02 zeta=0.004  : old 4.34e-26 new 1.002e-27 ratio 0.0231 ratio/zeta 5.774 | |new-(-L')|/new 5.12e-12 | (ii)/old 1.06e-30 | leaving 8.05e-57

@@ -19,7 +19,7 @@ Notation: dP = dx/(π(1+x²)); h is the Hilbert transform of [MNH]; Λ is a loca
 ## Files
 | File | md5 | Remark |
 |---|---|---|
-| `constructor_A.md` | 79b88e7bccd9a26f580f83c854483ab9 (audited); b9e3dfefbc00fbc48cdcdf012f134abf (now) | complete proofs, with Section 3 and formulas of Section 4 of `../beurling-malliavin-real-variable/constructor_A.md`; since the audit only the last section, "Errata after the audit", was added |
+| `constructor_A.md` | 79b88e7bccd9a26f580f83c854483ab9 (audited); 0fe04cfc580af6786b288f5646ccfebc (now) | complete proofs, with Section 3 and formulas of Section 4 of `../beurling-malliavin-real-variable/constructor_A.md`; since the audit only the last section, "Errata after the audit", was added |
 | `audit_hostile_A.md` | 032a0a6a2422cc0250c534c4c13472c6 | hostile audit |
 | `blind_statements_A.md`, `blind_reconstruction_A.md` | c2b73b3f4d4bd9d692c94f8f5e298617, db71d4206eb644e1898d27541929f37f | blind reconstruction, level 1; its complete proofs are the file `../bm-common-approach/constructor_A.md` |
 

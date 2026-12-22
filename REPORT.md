@@ -9,8 +9,8 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 63 (citations in the README).
 - **Solved in this repository:** 76 (62 answered positively or constructively, 14 disproved).
-- **Partially solved in this repository:** 79 (the question itself remains open).
-- **Open, with no verified result of this project:** 19 (5 still open in the literature, 7 partially solved by others, 7 of unclear status).
+- **Partially solved in this repository:** 83 (the question itself remains open).
+- **Open, with no verified result of this project:** 15 (4 still open in the literature, 4 partially solved by others, 7 of unclear status).
 - **Papers:** 121 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
@@ -21,9 +21,9 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 63 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 76 | answered by this project (62 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 79 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
-| OPEN — literature status STILL OPEN | 5 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status PARTIALLY SOLVED | 7 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| OPEN — literature status STILL OPEN | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status PARTIALLY SOLVED | 4 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 7 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
@@ -48,6 +48,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N022 | solved | Nonexistence of the Bellman function (27) for one-sided bumps | answer NO: the function B(u, v, L, A) with the properties (27) of the source, whose existence would prove the one-sided bump conjecture (N020), does not exist, even in the weakest (locally concave, integrated) reading of (27), for any δ, P, c > 0 and δ₁ < 2c, … | [Nonexistence of a Bellman function for one-sided bumps](paper/bellman-bump/main.pdf) |
 | N023 | solved | Centered maximal function: the lower bound ‖Mf‖_p ≥ (1+ε)‖f‖_p (Lerner's inequality) holds in ℝⁿ, n ≥ 3, for all 1 < p < n/(n−2), and for balls for no larger p | solved: yes in all three cases. For n ≥ 3 and 1 < p < n/(n−2) there is a constant C = C(n,p) such that ‖f‖_p ≤ C‖M₀f − f‖_p for all 0 ≤ f ∈ L^p(ℝⁿ), where M₀ is the centered maximal operator of balls or, more generally, of the dilates of any centrally … | [Four remarks on questions of F. Nazarov and coauthors](paper/mini-observations/main.pdf); [Lerner's inequality for the centered maximal function](paper/centered-lerner-inequality/main.pdf) |
 | N024 | solved | Sharpness of (p/(p−1))^{1/p} for the uncentered maximal function | answer: YES, the constant in the lower bound ‖Mf‖_p ≥ (p/(p−1))^{1/p} ‖f‖_p for the uncentered maximal function M is the best possible, on the line and, in every dimension n, for parallelepipeds with sides parallel to n fixed vectors; paper final | [Sharpness of Lerner's lower bound for uncentered maximal functions in all dimensions](paper/maximal-lower-bound/main.pdf) |
+| N027 | partial | An explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of martingale transforms with A₁ weights; the exact Bellman function is open | partial: the question of the first source and the weak form of the problem are solved, an explicit supersolution of the sharp size Q log Q for the weighted weak-type (1,1) problem of dyadic martingale transforms with \|ε_J\| ≤ 1. With S = 2Q, K = … | — |
 | N029 | partial | Lower bounds for uncentered maximal functions - a dimension-free gain for every p, covering constant below 2, no growth for cubes | partial: question (a) is answered for the uncentered operator, question (b) in part. (a) For every p > 1, every dimension n and every symmetric convex body K, ‖M₁f‖_p^p ≥ (1 + c/(1 + (p−1)²))‖f‖_p^p for all f ≥ 0, with an absolute constant c > 0. So the gain … | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) |
 | N031 | solved | Matrix-weighted bounds for positive sparse operators | answer NO for every matrix size d ≥ 3: in the dyadic formulation of the source (its §5 uses dyadic A₂ and A∞) there are 3×3 weights with [W]^{dy}_{A₂} ≤ Q and sparse families S with ‖L_S ⊗ I_d‖ ≥ cQ^{3/2}, so the exponent 3/2 cannot be improved (built on a … | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) |
 | N033 | partial | Exact constant in the Chang–Wilson–Wolff Bellman function | partial: 1.286112477243 ≤ c ≤ 1.286114748407 (computer-assisted; the lower bound unconditional, the upper bound conditional on the paper's computer-assisted identity on [0,1]); exact value open; numerically c ≈ 1.2861124774; paper final | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) |
@@ -141,6 +142,8 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N155 | solved | Structure of the extremal entire function in Bernstein's problem for \|x\|^p | answer YES, with a corrected right-hand side: Conjecture 7.1 holds for every p > 0 that is not an even integer if the equation of the boundary curve is read as L sin v(x) sinh u(x) = sgn(x)\|x\|^p. For p = 1, the approximation of \|x\|, this is the printed … | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) |
 | N156 | partial | The Bernstein constant μ(p) as a function of p - no algebraic expression in Gamma, zeta, sine and power functions on any interval of exponents | partial: no closed form is found, and nothing is proved about a single value such as μ(1). Proved: (1) μ(p) = 1/2 − (p/4) log(e/(2p)) + O(p² log²(1/p)) as p → 0. (2) R(p) = π μ(p)/(Γ(p)\|sin(πp/2)\|) extends to a positive real-analytic function on (0, ∞), also … | — |
 | N157 | solved | Radial L^p multipliers on ℝ^d are characterized by testing on dilates of one Schwartz function, for all d ≥ 2 and 1 < p < 2d/(d+1); for an annulus: iff the kernel is in L^p | solved: yes to both questions, for every d ≥ 2 and every 1 < p < 2d/(d + 1). For every bounded radial m on ℝ^d and every fixed Schwartz function η ≠ 0 the norm of T_m on L^p is comparable to sup_t t^{d/p}‖T_m[η(t·)]‖_p; for m supported in an annulus it is … | — |
+| N159 | partial | Cone multipliers (1 − \|ξ\|²/τ²)₊^λ on ℝ^{d+1}: L^p bounds in the full conjectured range for every d ≥ 2; weak-type endpoint for every d except d = 3 | partial: part (a), L^p bounds for all λ > d(1/p − 1/2) − 1/2, holds for every d ≥ 2, and part (b), the weak-type endpoint λ = d(1/p − 1/2) − 1/2, holds for every d ≥ 4 (and for d = 2 by Lai), both in the whole range 1 < p < 2d/(d + 1). For p < 2(d + 1)/(d + … | — |
+| N160 | partial | L^p inequality for sums of translated spherical measures with arbitrary coefficients (Hypothesis Sph): holds exactly for 1 ≤ p < 2d/(d+1) in every dimension d ≠ 3; d = 3 open | partial: for every d ≥ 4 the hypothesis Sph(p, d) holds exactly for 1 ≤ p < 2d/(d + 1), as conjectured (known before: p < 2(d − 1)/(d + 1), Heo–Nazarov–Seeger). For p < 2(d + 1)/(d + 3) the only deep input is the ℓ² decoupling theorem of Bourgain and Demeter. … | — |
 | N161 | partial | Sparse spectra excluded for functions supported on sets of finite measure | partial: the question (is there a nonzero function supported on a set of finite measure whose spectrum has uniform density zero?) remains open. Verified: no indicator function of a set of finite positive measure has its spectrum in Lambda + [-W, W] when … | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) |
 | N162 | partial | Polynomial Lebesgue constants for τ-Leja sequences of the disc and of uniformly perfect subsets of circles; exp(C√n log n) for uniformly perfect plane sets; a separated Key Lemma fails in the plane | partial: let K be a compact set that contains a circle and lies in the closed disc bounded by it (closed disc, circle, annulus); for every τ ∈ (0,1] and every starting point the Lebesgue constants of every τ-Leja sequence of K satisfy Λ_n ≤ n^(C_τ) for n ≥ 2, … | [Polynomial Lebesgue constants for Leja points on circles and discs via a Möbius transfer](paper/leja-complex/main.pdf) |
 | N163 | solved | Schwartz-convergent Fourier interpolation for supercritical pairs | verified (passed hostile audit and blind reconstruction; blind at level 2) — answer YES: for every supercritical pair (Λ, M) there are functions a_λ, b_μ in the Schwartz class, independent of s, such that f = Σ f(λ)a_λ + Σ f̂(μ)b_μ converges absolutely in 𝒮 … | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) |
@@ -177,6 +180,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N216 | solved | Tails of the free energy of directed polymers in weak disorder | answer, in terms of tail probabilities on the log scale: the right-tail conjecture holds — −ln P(Φ > u) ≍ u^{1+d} for d ≥ 3, bounded non-degenerate environment and β in the L² region (which includes small β); the lower bound holds for every β — while the … | [The right tail of the free energy of directed polymers in weak disorder](paper/polymer-tails/main.pdf) |
 | N217 | disproved | Monotonicity in p of the consensus time of ℓ^p-energy minimization | answer NO: there is no absolute constant C with E τ_q(ε) ≤ C E τ_p(ε) for all connected graphs, initial profiles, ε > 0 and 1 < p < q < ∞, where τ_p(ε) is the first time at which the asynchronous ℓ^p-energy minimization has oscillation at most ε. Even for p = … | [Consensus times of asynchronous ℓ^p-energy minimization are not monotone in p](paper/lp-consensus/main.pdf) |
 | N218 | solved | Convergence time of ℓ^p-relaxation with boundary values: the conjectured bound C_p n^{β_p} log(1/ε) | solved: the conjecture is true. For every p > 2 (and p = 2) there is C_p such that E τ*_p(ε) ≤ C_p n^{β_p} log(1/ε), β_p = max{3, 2p/(p−1)}, for all finite connected simple graphs with n inner vertices, all boundary sets, all f₀ with values in [0,1] and all ε … | [Asynchronous ℓ^p-relaxation with boundary values: logarithm-free bounds in the linear regime and a joint lower bound](paper/lp-boundary/main.pdf) |
+| N219 | partial | Endpoint local smoothing for the wave equation without ε-loss: true for all p > 2d/(d−1) in every dimension d ≠ 3; d = 3 open | partial: for every d ≥ 4 the endpoint estimate, with (d − 1)/2 − d/p derivatives and no loss of ε, holds in the whole conjectured range p > 2d/(d − 1) (known before: p > 2(d − 1)/(d − 3), Heo–Nazarov–Seeger). For p > 2(d + 1)/(d − 1) the only deep input is … | — |
 | N223 | partial | Lebesgue constants for dilates of non-convex sets containing a ball | partial: the conjecture for all bounded W containing a ball is equivalent to a lattice statement (sets squeezed between the cubes [0,N)^n and [−CN,CN]^n), and if that fails a cube plus a countable set of rational points is a counterexample; dimension n … | [Lower bounds for Lebesgue constants of dilates of non-convex sets: a lattice reformulation, fat extremes, and localization in the plane](paper/lattice-lebesgue/main.pdf) |
 | N225 | partial | Variance of component counts: random plane wave at every level, and white-noise fields with short-range or long-range correlations in every dimension | partial (Q2, random plane wave, nodal level): for every γ > 0, P(\|N(R) − m_R\| > εR²) ≤ C_γ exp(−c_γ ε^{3+γ} R) for all R ≥ 1 and ε ∈ (0,1), hence Var N(R) ≤ C_γ R^{10/3+γ}, improving the concentration exponent ε^{16} (Priya 2026) and the variance bound … | — |
 | N227 | solved | The positivity set of a harmonic polynomial of degree N in R³ - exact order (log N)^(−2) | answer: the positivity set is not polynomially small. For a harmonic polynomial P of degree N in R³ with P(0) > 0 the set {P > 0} fills at least the fraction c/(log N)² of the unit ball, and this order is exact. The lower bound also follows from a theorem … | [The sharp local asymmetry bound for Laplace eigenfunctions on real-analytic manifolds of dimension at least three](paper/positivity-volume-analytic/main.pdf) |
@@ -191,10 +195,10 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-5 problems are still open in the literature as of December 2026 and have no verified result here; 7 are partially solved by others; 7 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+4 problems are still open in the literature as of December 2026 and have no verified result here; 4 are partially solved by others; 7 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N027, N088, N091, N164, N183
-- **Partially solved:** N026, N093, N159, N160, N197, N203, N219
+- **Still open:** N088, N091, N164, N183
+- **Partially solved:** N026, N093, N197, N203
 - **Unclear:** N028, N038, N058, N101, N122, N150, N153
 
 ## 4. What failed, or remains open after an attack
@@ -216,11 +220,13 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dilation-transport-2/`
 - `targets/endotactic-planar/`
+- `targets/gef-linear-statistics-critical/`
 - `targets/hadamard-log-power/`
 - `targets/halasz-gap-inequality/`
 - `targets/hciz-stable-nonvanishing/` — N125: Zeros of exponential sums in discs of radius δl
 - `targets/homogeneous-czo-wolff/` — N056: Boundedness of the homogeneous odd Calderón–Zygmund operators (the Riesz kernels suffice) implies the Wolff energy bound, if d ≤ 11, and if min(s, d−s) ≤ 3 in every dimension
 - `targets/jacobi-higher-order-criterion/`
+- `targets/jlm-critical-scale/`
 - `targets/lambda-p-log-integrability-2/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N130: One-sided uncertainty in distribution - a sharp one-sided Morgan theorem with one condition in distribution; N132: Quantitative Zygmund theorem for a union of two spectra
 - `targets/landis-split-potentials/`
 - `targets/leja-complex-3/` — N162: Polynomial Lebesgue constants for τ-Leja sequences of the disc and of uniformly perfect subsets of circles; exp(C√n log n) for uniformly perfect plane sets; a separated Key Lemma fails in the plane
@@ -247,9 +253,8 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/sqg-dissipative-blowup/`
 - `targets/square-function-sio-direct/` — N058: Direct proof of the implications between square-function and SIO boundedness
 - `targets/u-large-bessel/` — N139: U(𝕋) is large for systems with boundedly many functions per spectral block and for uniformly minimal systems; N140: H-infinity is large in H-2 (Nazarov coefficient problem for Bessel systems); N141: Duality characterisation of large subspaces (Banach-space version); N142: Is largeness determined by finite subsystems?
-- `targets/uncentered-balls-order-p/`
+- `targets/uncentered-balls-sharp/`
 - `targets/weak-type-multipliers/`
-- `targets/weak-type-supersolution/`
 
 ## 5. Papers
 

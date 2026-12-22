@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 26, SOLVED: 69 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -84,7 +84,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
 | P094-Q1 | An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral? | STILL OPEN | N053: partial |
 | P096-Q1 | A probabilistic proof of the conditional-gauge upper bound (reverse Jensen) | STILL OPEN | N174: answered |
 | P097-Q2 | Measures in \(\mathbb C\) whose principal-value Cauchy transform vanishes a.e. on the measure | STILL OPEN | N054: partial |
-| P099-Q3 | / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\)) | STILL OPEN | — |
+| P099-Q3 | / P109-Q2: a Bellman function for the weighted weak-type estimate (sharp supersolution; Monge–Ampère problem for \(\mathbf B_Q\)) | STILL OPEN | N027: partial |
 | P104-Q3 | Growth at infinity of nonzero reflectionless measures for \(R^s\), \(1<s<d-1\) | STILL OPEN | N055: partial |
 | P107-Q1 | the true dependence of \(A(n,p,\lambda)-1\) on the dimension \(n\) and on \(\lambda\) | STILL OPEN | N029: partial |
 | P108-Q2 | Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound? | STILL OPEN | N056: partial |
@@ -125,7 +125,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
 | W001-Q7 | Uniform L^∞ bound for the forced constant-coefficient dyadic chain | STILL OPEN | N235: partial |
 | W001-Q9 | Weak (1,1) bound for the "fancy" maximal function sup_t Σ_k A(f_k, x, λ_k t) | STILL OPEN | N237: answered (disproved) |
 | ATT-fnrz-intersection-body-fixed-periodic | / P068-Q1 / P076-Q1: Fixed and periodic points of the intersection body operator | PARTIALLY SOLVED | N107: answered |
-| ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | PARTIALLY SOLVED | — |
+| ATT-hns-endpoint-local-smoothing | Endpoint ($\varepsilon=0$) local smoothing for the wave equation | PARTIALLY SOLVED | N219: partial |
 | ATT-jaye-nazarov-reflectionless-rigidity | / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform | PARTIALLY SOLVED | N052: partial |
 | ATT-kns-schwartz-convergent-interpolation | / P138-Q1: Schwartz-convergent interpolation formulas for supercritical uniqueness pairs | PARTIALLY SOLVED | N163: answered |
 | ATT-lyons-nazarov-factor-iid-perfect-matchings | / P061-Q4: Which Cayley graphs have a factor-of-i.i.d. perfect matching? | PARTIALLY SOLVED | N196: answered |
@@ -149,8 +149,8 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
 | P061-Q4 | Is the Cayley graph of ℤ the only Cayley graph without an FIID perfect matching? | PARTIALLY SOLVED | N196: answered |
 | P061-Q5 | Limiting independence ratio of random regular graphs | PARTIALLY SOLVED | — |
 | P062-Q1 | Radial L^p multiplier characterization for all d ≥ 2, 1 < p < 2d/(d+1) | PARTIALLY SOLVED | N157: answered |
-| P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | — |
-| P065-Q2 | Range of validity of Hypothesis Sph(p, d) | PARTIALLY SOLVED | — |
+| P065-Q1 | Cone Bochner–Riesz conjecture (a) and its weak-type endpoint (b) | PARTIALLY SOLVED | N159: partial |
+| P065-Q2 | Range of validity of Hypothesis Sph(p, d) | PARTIALLY SOLVED | N160: partial |
 | P067-Q6 | Exact constants in the Jancovici–Lebowitz–Manificat law | PARTIALLY SOLVED | N076: partial |
 | P068-Q1 | / P076-Q1: fixed and periodic points of the intersection body operator (Lutwak; FNRZ) | PARTIALLY SOLVED | N107: answered |
 | P077-Q3 | how can one bump general (non-absolutely-continuous) measures? | PARTIALLY SOLVED | N019: answered |
@@ -417,6 +417,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
   suggested angle=feed current decoupling bounds (Bourgain–Demeter, Gan–He–Li–Wu) into the HNS endpoint argument to enlarge the range in $d\ge4$.
 - 2026-12-21: STILL OPEN → **PARTIALLY SOLVED (preprint): d = 2 solved, all p > 4.** Lemma 13.1 of X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`) replaces Lemma 6.2 of Heo–Nazarov–Seeger (Acta 2011) for d = 2, and their Section 10 then gives the endpoint; written out in both check reports. Open: d = 3, p > 3; d ≥ 4, 2d/(d−1) < p ≤ 2(d−1)/(d−3).
 - 2026-12-22: **Partial result of this project: for every d ≥ 4 the endpoint holds for all p > 2d/(d−1)** (sheet N219, `targets/radial-multipliers-decoupling/AUDIT.md`). For p > 2(d+1)/(d−1) with refereed inputs only (ℓ² decoupling); below, it rests on the manuscript of P062-Q2, which is now counted as a solution of the ε-loss conjecture, and on F. Temur, arXiv:2611.07085. Added to the literature: D. Beltran, G. Garrigós, A. Seeger, note of 20 December 2026 (endpoint for radial functions, all d ≥ 2, p > 2d/(d−1); for general functions they quote only the range of Heo–Nazarov–Seeger). Literature status unchanged. Open: d = 3 and p > 3.
+- Our progress (verified, from `problems.yaml`): N219 — partial; see [sheet](problems/N219-endpoint-0-local-smoothing-for-the-wave-equation/problem.pdf), `targets/radial-multipliers-decoupling/AUDIT.md`.
 
 ### ATT-jaye-nazarov-reflectionless-rigidity / P092-Q2 / P104-Q1: Rigidity of reflectionless measures for the $s$-Riesz transform
 - Statement: Let $\mu$ be a reflectionless measure for the $s$-Riesz transform in $\mathbb R^d$ with $s$-growth.
@@ -1965,6 +1966,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
   - OpenAlex full text "Beurling-Malliavin": 237.
   - WebSearch ×1 (paraphrased: "new proof second Beurling-Malliavin theorem without multiplier theorem").
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=the hard half of BM2 needs a multiplier that kills a Cartwright-class function on Λ, which is exactly what BM1 supplies; suggested angle=run the Havin–Mashreghi–Nazarov "pits and hills" construction directly on majorants of the form min(1, dist(x, Λ))·(smoothing), with the logarithmic integral controlled by the BM density.
+- 2026-12-22: **SOLVED by this project (verified: hostile audit and blind reconstruction; sheet N150, `targets/beurling-malliavin-common-method/AUDIT.md`; second proof, printed on the sheet: `targets/bm-common-approach/AUDIT.md`).** One formula, u(x) = ∫ k((x−t)/L(t)) (Σ_{λ∈Λ} δ_λ + dt) with an explicit kernel k and a scale function L, and a one-sided test in the pattern of Mashreghi–Nazarov–Havin give, for Ω ≥ 0 Lipschitz with finite logarithmic integral and σ > D*(Λ) (= 2BM(Λ)), a nonzero f ∈ L² with spectrum in [0, σ], f|_Λ = 0 and |f| ≤ e^{−Ω}. Λ = ∅ is BM1, Ω = 0 the hard half of BM2; neither BM1 nor the multiplier theorem is used. Also: finite energy with prescribed zeros, and a criterion for full admissibility of smoothed majorants by heavy dyadic intervals. The question asks for a method, so "solved" is a judgement. The literature status stays UNCLEAR: in print every proof of BM2 that we found uses BM1 or the multiplier theorem. Added to the evidence: R. M. Redheffer, Adv. Math. 24 (1977), 1–62 (after Theorem 78, which follows from BM2 and implies it: "doubtful that an elementary proof of Theorem 78 will be found"); B. N. Khabibullin, monograph (Russian), Ufa, 2011, pp. 40–41 (all known proofs of BM2 use the multiplier theorem; Redheffer had posed the problem of a direct elementary proof); dual criteria for zero sets by Khabibullin and coauthors (arXiv:1104.2683; St. Petersburg Math. J. 26 (2015), 319–340; arXiv:2012.12660); P. Koosis, Ann. Sci. École Norm. Sup. 16 (1983), 375–407 (criterion for even positive majorants) and Ann. Inst. Fourier 44 (1994), 729–766 (scale of variable width for BM1).
 
 ### P038-Q2: Real-variable proof of the Beurling–Malliavin "energy" theorem
 - Statement: Using the real-variable (Hilbert-transform) method of Havin–Mashreghi–Nazarov, prove the Beurling–Malliavin theorem in the form stated in P038 (§3.4, p. 730): if Ω = |log ω| ∈ L¹(dP) and the Dirichlet-type energy E(Ω/x) < ∞, then for every p ∈ [1, ∞) the space L^p_ω contains a nonzero function with spectrum of arbitrarily small width, and (p = ∞) for every ε > 0 the regularized majorant ω_ε(x) = |Ext ω|(x + iε) is fully admissible (ω itself if Ω ∈ Lip₁(ℝ)).
@@ -2942,6 +2944,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=low; key difficulty=(b) needs lossless estimates whose only known source is the Sph inequality, which requires d ≥ 4; (a) for d ≥ 3 is of square-function strength; suggested angle=test whether the Oct 2026 preprint's critical annular estimate (with its log loss), combined with Mockenhaupt-type arguments, gives new cone-multiplier ranges for d ≥ 3.
 - 2026-12-21: **(b) for d = 2 SOLVED (preprint)**, status stays PARTIALLY SOLVED. X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), (13.1), gives Sph(p₁, 2) for all p₁ < 4/3, and Corollary 1.3 of the source then gives (b) for d = 2 and 1 < p < 4/3. A claim of (a) for every d (D. Goel, Hexagon preprint 2612.02023v1, 14 Dec 2026; unrefereed; automated assistance disclosed by the author; uses the unrefereed local smoothing claim of P062-Q2) was not checked and is not counted. Open: (a) for d ≥ 3, p ≥ 2(d+1)/(d+3); (b) for d = 3, and for d ≥ 4 with p ≥ 2(d−1)/(d+1).
 - 2026-12-22: **Partial result of this project: (a) for all d ≥ 3 and (b) for all d ≥ 4, in the whole range 1 < p < 2d/(d+1)** (sheet N159, `targets/radial-multipliers-decoupling/AUDIT.md`). For p < 2(d+1)/(d+3) with refereed inputs only; beyond, (a) rests on the manuscript of P062-Q2 and (b) also on F. Temur, arXiv:2611.07085. Correction of the evidence above: local smoothing does imply the bounds in (a) (dual local smoothing for each fixed value of the last variable, then a sum over dyadic shells; proof on the sheet). Literature status unchanged; the claim of (a) for every d by D. Goel (same basis) was not checked. Open: (b) for d = 3 and 1 < p < 3/2.
+- Our progress (verified, from `problems.yaml`): N159 — partial; see [sheet](problems/N159-cone-bochner-riesz-conjecture-a-and-its-weak-typ/problem.pdf), `targets/radial-multipliers-decoupling/AUDIT.md`.
 
 ### P065-Q2: Range of validity of Hypothesis Sph(p, d)
 - Statement: For which (p, d) does ‖∫∫ h(y, r) σ_r ∗ ψ(· − y) dr dy‖_{L^p(ℝ^d)} ≤ C‖h‖_{L^p(dy r^{d−1}dr)} hold? The conjecture is all d ≥ 2 and 1 ≤ p < 2d/(d+1).
@@ -2961,6 +2964,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
 - Attack assessment: precision=precise (Seeger's formulation); tractability in a 2-day intense effort=low; key difficulty=bounding tangencies of spheres for general, non-product families; suggested angle=try to remove the product assumption from Cladek's multiple-intersection lemma in d = 4, 5.
 - 2026-12-21: STILL OPEN → **PARTIALLY SOLVED (preprint): d = 2 solved.** X. Lai, "Radial Fourier multipliers in the plane", Hexagon preprint 2612.04146v2 (19 Dec 2026; not refereed; automated assistance disclosed by the author; complete proof checked independently twice by this project, `catalog/recheck/second_check_N157_plane_A.md` and `second_check_N157_plane_B.md`), (13.1): Sph(p, 2) holds for 1 ≤ p < 4/3; it fails for p ≥ 4/3. Correction: the ε-weakened version is known for d = 2 and all 1 ≤ p ≤ 4/3, by Guth–Wang–Zhang (not only for p ≤ 6/5). Open: d = 3, 1 < p < 3/2; d ≥ 4, 2(d−1)/(d+1) ≤ p < 2d/(d+1).
 - 2026-12-22: **Partial result of this project: for every d ≥ 4, Sph(p, d) holds exactly for 1 ≤ p < 2d/(d+1)** (sheet N160, `targets/radial-multipliers-decoupling/AUDIT.md`). For p < 2(d+1)/(d+3) with refereed inputs only (ℓ² decoupling); beyond, it rests on the manuscript of P062-Q2 and on F. Temur, arXiv:2611.07085. By that manuscript the ε-weakened version holds for all d ≥ 2 and 1 ≤ p ≤ 2d/(d+1). Literature status unchanged. Open: d = 3 and 1 < p < 3/2.
+- Our progress (verified, from `problems.yaml`): N160 — partial; see [sheet](problems/N160-range-of-validity-of-hypothesis-sph-p-d/problem.pdf), `targets/radial-multipliers-decoupling/AUDIT.md`.
 
 ### P066-Q1: Persistence Conjecture (weakly reversible mass-action systems are persistent)
 - Statement: For a weakly reversible network with constant positive rates, does every solution of the mass-action ODE with positive initial data satisfy liminf_{t→∞} c_i(t) > 0 for all i?
@@ -3802,6 +3806,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 165 catalogu
 - Attack assessment: precision=semi (P109-Q2 is well defined but "solve" is open-ended); P099-Q3=vague; tractability in a 2-day intense effort=low; key difficulty=five variables, a non-standard splitting concavity and an obstacle condition, with no known exact solution even for simpler weighted weak-type problems;
   suggested angle=build an explicit supersolution of size \(Q\log Q\) by turning the sparse proof into a Bellman function. Start from the sparse level-set Bellman functions of Holmes Fay et al. and add the weight variables \((w,m)\).
 - 2026-12-22: **P099-Q3 settled by this project; P109-Q2 (the exact function) stays open** (sheet N027; hostile audit and blind reconstruction VALID, `targets/weak-type-supersolution/AUDIT.md`). An explicit \(B(F,f,\lambda,w,m)\) dominates \(N_0\), satisfies the one-step inequality for all \(|\varepsilon_J|\le1\) (means in \(F,f,\lambda,w\), minimum in \(m\), \(|\lambda_+-\lambda_-|\le|f_+-f_-|\)) and \(B\le174\,Q\log(1+Q)\,F/\lambda\). Correction to the line on the best known results: a proof of the upper bound by explicit Bellman functions for the dual \(L^p\) problem and extrapolation was already in Osękowski, Mathematika 63 (2017), Theorem 5.3. Literature status unchanged.
+- Our progress (verified, from `problems.yaml`): N027 — partial; see [sheet](problems/N027-a-bellman-function-for-the-weighted-weak-type-es/problem.pdf), `targets/weak-type-supersolution/AUDIT.md`.
 
 ### P100-Q1: Is the nodal domain containing the origin a.s. of finite volume? Tails of $\operatorname{vol}(G_0)$
 - Statement: For a stationary Gaussian $F$ on $\mathbb R^m$ satisfying $(\rho1)$–$(\rho4)$, with $G_0$ the nodal domain containing $0$: is $\mathbb P\{\operatorname{vol}(G_0)<\infty\}=1$, and what are the tails of $\mathbb P\{\operatorname{vol}(G_0)>t\}$?

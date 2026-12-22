@@ -38,7 +38,7 @@ For tau < 1 an adversary can choose among all points with |w_m| >= tau ||w_m||. 
 that depend on the stack, and these sets are not uniformly perfect with uniform constants.
 *Numerics* (one process, sets with 4096-20000 points, n <= 2000, tau = 1 and adversaries with tau = 0.5, 0.3, 0.2, 0.1: nearest to the most crowded node,
 nearest to an earlier node, maximal next norm): circle, interval, ternary Cantor set, planar Cantor dusts (ratios 1/3 and 1/5), a golden-angle rotated self-similar set,
-the Koch curve, an L-shape, a cross. In all runs max_k A_{n,k} stayed between -6.2 and 6.2, without growth in n. So no counterexample is in sight, and the truth is probably polynomial.
+the Koch curve, an L-shape, a cross. In all runs max_k A_{n,k} stayed between -6.2 and 6.2 (rounded), without growth in n. So no counterexample is in sight, and the truth is probably polynomial.
 
 ## Idea 4: averages (this survives and gives a theorem)
 sum_k log|w_n'(x_k)| = 2 sum_{i<j<n} log|x_i-x_j| = 2 sum_j log|w_j(x_j)|, and the tau-Leja rule bounds the right side from below. This controls the mean of A_{n,k}
