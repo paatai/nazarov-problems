@@ -11,8 +11,8 @@ wt = Weight(ld(mpf(y0)), de, be0); gr = Grid(wt, vmap); K1 = Body(r['H1'], gr)
 nx = int(2.2*n); v = np.array([ld(mp.cos(mp.pi*(2*i + 1)/(2*nx))) for i in range(nx)])[::-1]; zc = gr.y0 + gr.uofv(v); xc = np.minimum(zc**2, LD(1) - LD('1e-6'))
 keep = np.array([float(wt.E0(np.array([z - gr.y0]))[0]) > 1e-32 for z in zc]); zc, xc = zc[keep], xc[keep]; nx = len(xc)
 M1, J = pickle.load(open('/tmp/work/n109_lin_%s_%s_%s_%d_%g.pkl' % (y0, pr.replace(':', '_'), amp, n, vmap), 'rb'))
-eps = float(amp); E0c = np.array([float(wt.E0(np.array([z - gr.y0]))[0]) for z in zc]); mask = E0c > 1e-9; xq = xc[mask]; scale = 1/(eps*np.asarray(1 - xc, float)*E0c)
-n0 = n; n = nsub; J = J[:, :n]; L = np.asarray(J*scale[:, None], float); U, S, V = np.linalg.svd(L, full_matrices=False); print('singular values: %.1e ... %.1e %.1e | %.1e' % (S[0], S[-3], S[-2], S[-1]))
+eps = float(amp); E0c = np.array([float(wt.E0(np.array([z - gr.y0]))[0]) for z in zc]); mask = E0c > 1e-9; xq = xc[mask]; scale = 1/(eps*np.asarray(1 - xc, float)*(E0c + 1e-5)); srel = 1e-5/(eps*np.asarray(1 - xc, float)*E0c)   # main rows, and weakly weighted rows relative to E0 (they fix the behaviour in the flat region)
+n0 = n; n = nsub; J = J[:, :n]; L = np.vstack([np.asarray(J*scale[:, None], float), np.asarray(J*srel[:, None], float)]); U, S, V = np.linalg.svd(L, full_matrices=False); print('singular values: %.1e ... %.1e %.1e | %.1e' % (S[0], S[-3], S[-2], S[-1]))
 B = gr.zeta_nodes(n0)[:n]; gr.cache[n] = B; c0 = V[-1]; z0 = c0@np.asarray(B.reshape(n, -1), float); im = np.argmax(abs(z0)); c0 = c0*size/z0[im]; nf = np.asarray(B.reshape(n, -1)[:, im], float); fac = S[0]/np.linalg.norm(nf)
 Ua, Sa, Va = np.linalg.svd(np.vstack([L, nf*fac]), full_matrices=False); Li = lambda b: Va.T@((Ua.T@b)/Sa)
 q = lambda a: np.format_float_scientific(a, precision=24)
@@ -27,7 +27,7 @@ def ref(xs, ts, tag):
 def run(c, xs, rf): O = call(2, c, xs, [f[1] for f in rf]); return [[None, mpf(f[0]), None, mpf(o[0]), None, mpf(o[0]) - mpf(f[0])] for f, o in zip(rf, O)]
 c = np.asarray(c0, LD); ts = ref(xq, [m[1] for m, k in zip(M1, mask) if k], 'col'); print('reference values M1 in 113 bits done [%.0fs]' % (time.time() - t0), flush=True)
 for it in range(nit + 1):
-    O = run(c, xq, ts); R = np.zeros(nx); R[mask] = [float(o[5]) for o in O]; w = R*scale     # where E0<1e-9 the residual (quadratically small) is below 1e-34 and is set to 0
+    O = run(c, xq, ts); R = np.zeros(nx); R[mask] = [float(o[5]) for o in O]; w = np.concatenate([R*scale, R*srel])     # where E0<1e-9 the residual (quadratically small) is below 1e-34 and is set to 0
     print('Newton %d: max|M2-M1| = %.3e at the collocation directions   (weighted %.1e)   |correction so far|/|c| = %.1e   [%.0fs]' % (it, abs(R).max(), abs(w).max(), float(np.linalg.norm(np.asarray(c - c0, float))/np.linalg.norm(c0)), time.time() - t0), flush=True)
     if it == nit: break
     c = c - np.asarray(Li(np.concatenate([w, [float(np.sum(LD(1)*nf*c) - LD(size))*fac]])), LD)

@@ -13,6 +13,7 @@ Reported for each k and eta:
   super  : min of g - P_eps*g + eps*eta/x over all eps used (must be >= 0)
   Hg     : -min Hg / (eta + b)
   hu     : -min (hu)' / (eta + b), (hu)' measured as (u - P_d*u)/d, d = 4 dx
+  edge   : maximum of g on the last tenth of the window (0 = the window is large enough)
 """
 import numpy as np, sys
 
@@ -35,9 +36,9 @@ class Op:
         self.e = e
     def __call__(self, g): return self.K@g
 
-def energy(op, g, dx):
+def energy(op, g, dx, Pg=None):
     # E_eps(g) = (1/2eps) int_R g (g - P*g) = (1/eps) int_X g (g - P*g)
-    return dx*np.dot(g, g - op(g))/op.e
+    return dx*np.dot(g, g - (op(g) if Pg is None else Pg))/op.e
 
 def run(name, k, x, dx, eta, ms, full=False):
     n = len(x); inv = np.log((x + dx/2)/np.maximum(x - dx/2, 1e-300))/dx
@@ -46,10 +47,10 @@ def run(name, k, x, dx, eta, ms, full=False):
     prev = None; worstJ = -1e9; order = 1e9; iters = 0
     mass_k = dx*np.sum(k*inv)
     for m in ms:
-        op = ops[m]; e = op.e; F = k.copy(); J = energy(op, F, dx) + 2*eta*dx*np.sum(F*inv)
+        op = ops[m]; e = op.e; F = k.copy(); PF = op(F); J = energy(op, F, dx, PF) + 2*eta*dx*np.sum(F*inv)
         for it in range(200000):
-            N = np.maximum(F, op(F) - e*eta*inv)
-            J1 = energy(op, N, dx) + 2*eta*dx*np.sum(N*inv)
+            N = np.maximum(F, PF - e*eta*inv); PF = op(N)
+            J1 = energy(op, N, dx, PF) + 2*eta*dx*np.sum(N*inv)
             worstJ = max(worstJ, J1 - J); J = J1
             d = np.max(N - F); F = N; iters += 1
             if d < 1e-12*max(1, F.max()): break
@@ -74,13 +75,14 @@ def run(name, k, x, dx, eta, ms, full=False):
     Ke = A[np.abs(i[:, None] - i[None, :])] + A[i[:, None] + i[None, :] + 1]
     hu = (u - Ke@u)/d
     core = x < 0.8*x[-1]
+    edge = g[x > 0.9*x[-1]].max()                   # > 0: the window is too small (killing at x = L destroys P_e*P_e = P_2e)
     out = dict(k=name, eta=eta, eps=2.0**-ms[-1], it=iters, mono_J=worstJ, order=order, mass=mass, sup=sup,
-               b=b, mass_k=mass_k, Hg=-Hg[core].min()/(eta + b), hu=-hu[core].min()/(eta + b), hu_max=hu[core].max())
+               b=b, mass_k=mass_k, Hg=-Hg[core].min()/(eta + b), hu=-hu[core].min()/(eta + b), hu_max=hu[core].max(), edge=edge)
     print(' '.join(f"{a}={v}" if isinstance(v, (str, int)) else f"{a}={v:.3g}" for a, v in out.items()), flush=True)
     return x, g, u, hu
 
 if __name__ == '__main__':
-    n = 1536; L = 12.0; dx = L/n; x = (np.arange(n) + .5)*dx
+    n = 1600; L = 16.0; dx = L/n; x = (np.arange(n) + .5)*dx
     rng = np.random.default_rng(1)
     def logspike(c, r, h, q): return h*np.minimum(1, q*np.maximum(0, np.log(r/np.maximum(np.abs(x - c), 1e-12))))
     ks = {
@@ -92,5 +94,5 @@ if __name__ == '__main__':
     }
     ms = [0, 1, 2, 3, 4, 5]
     for name, k in ks.items():
-        for eta in (0.05, 0.3, 1.5):
-            run(name, k, x, dx, eta, ms)
+        for q in (0.15, 0.5, 2.0):
+            run(name, k, x, dx, round(q*k.max(), 4), ms)

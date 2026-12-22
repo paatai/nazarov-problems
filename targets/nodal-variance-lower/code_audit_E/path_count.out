@@ -5,3 +5,5 @@ seed 3: 36 events, N 3 -> 2, sum of predicted j -1; 256 s
 seed 4: 38 events, N 1 -> 2, sum of predicted j 1; 319 s
 seed 5: 36 events, N 2 -> 2, sum of predicted j 0; 373 s
 seed 6: 19 events, N 1 -> 1, sum of predicted j 0; 399 s
+seed 7: 27 events, N 1 -> 2, sum of predicted j 1; 431 s
+seed 8: 23 events, N 3 -> 2, sum of predicted j -1; 465 s

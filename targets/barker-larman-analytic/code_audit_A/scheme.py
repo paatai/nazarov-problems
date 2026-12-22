@@ -10,7 +10,7 @@ N, p, delta, J = int(sys.argv[1]), int(sys.argv[2]), LD(sys.argv[3]), int(sys.ar
 PI = LD('3.14159265358979323846264338327950288'); beta = PI*p/N; tb = np.tan(beta); per = 2*PI/N
 kap = 2*np.arcsinh(delta); X, M, Mp, K = int(np.ceil(30/float(kap))), 32, 32, 12
 s = np.arange(-X*M, X*M+1)/LD(M); n = len(s); right = s >= 0
-H0, d = LD('3.6')*LD('0.1')/delta if delta > LD('0.1') else LD('3.6'), LD('0.3')
+d = LD('0.3')
 H0 = LD('3.6'); tau = H0*delta
 b0 = 8*tb/(3*N); D = b0*delta*LD('1.3')          # D plays the role of the constant called d (sans serif) in 5.1
 Gam = lambda t, sg: 2*np.tan(t/2)/(1-sg*tb*np.tan(t/2))
@@ -19,7 +19,7 @@ pp = lambda T: LD(4)/N*np.arctan(np.exp(-2*T))
 class Line:
     """values of one loop on Im x=-h: y, v=varpi-y (both with relative precision), y'"""
     def __init__(L, sg, h):
-        L.sg, L.h = sg, h; x = s-1j*h.astype(CLD) if hasattr(h, 'astype') else s-1j*h
+        L.sg, L.h = sg, h; x = L.x = s.astype(CLD)-1j*h
         q = kap*x/2; T = q-LD(sg)/3*delta*tb*(pp(q)-per/2); dT = kap/2*(1+LD(sg)/3*delta*tb*4/N/np.cosh(kap*x))
         L.y, L.v = pp(T), LD(4)/N*np.arctan(np.exp(2*T)); L.dy = -LD(4)/N/np.cosh(2*T)*dT
     def u(L): return np.where(right, L.y, -L.v)         # y modulo varpi, with relative precision at both ends
@@ -46,7 +46,7 @@ phi0 = lambda u: 4*delta**2/N*np.sin(N*u); corr = []
 phi = lambda u: phi0(u)+sum(C.both(u)[1] for C in corr)
 om = 1/np.cosh(kap*s); ks = np.arange(1, K+1); F = np.exp(-2j*PI*np.outer(ks, s))/M
 start = {1: X*M, -1: X*M+int(np.rint(1/float(delta)))*M}
-nrm = lambda e: float(np.abs(e/om**2)[2*M:-2*M].max())
+nrm = lambda e: float(np.abs(e/om**2)[om > LD('1e-5')].max())     # rounding errors make smaller values of omega meaningless
 print('N=%d p=%d delta=%s  tan(beta)=%.4f  H0*delta=%.3f  offset D=%.4f  (b0*delta*h_pole: %s)' % (N, p, sys.argv[3], tb, tau, D, ' '.join('%.3f' % float(b0*delta*(a-d)) for a in heights[:J])))
 for j in range(J+1):
     E = {sg: lines[sg, 'E', j].eps(phi) for sg in (1, -1)}
@@ -77,7 +77,9 @@ for j in range(J+1):
         up = np.zeros_like(m); up[1:] = np.cumsum(m[::-1], 0)[:-1]; q1 = -up[::-1]; q2 = np.cumsum(m, 0); q = np.where(right[:n-1].reshape(-1, M), q1, q2)
         De = L.Del(); Pf = (dGam(De, L.sg)*L.dy); Pf[:-M] *= L.dy[M:]; Pm = Pf[:n-1].reshape(-1, M); ratio = np.zeros_like(q); ratio[:-1] = q[:-1]/Pm[:-1]
         z = -np.cumsum(ratio[::-1], 0)[::-1]; y1 = np.zeros(n, CLD); y1[:n-1] = L.dy[:n-1]*z.reshape(-1); y1[-1] = 0
-        fr = sf.fftfreq(n, 1/float(M)).astype(LD); L.dy = L.dy+sf.ifft(2j*PI*fr*sf.fft(y1)); L.y = L.y+y1; L.v = L.v-y1
+        sech, th = 1/np.cosh(kap*L.x), np.tanh(kap*L.x)       # derivative with relative precision in the tails: y1 = sech*w, w = c0*(1-th)/2 + decaying part
+        w = y1/sech; c0 = w[2*M]; w[:2*M] = c0; w[-2*M:] = 0; wt = w-c0*(1-th)/2; fr = sf.fftfreq(n, 1/float(M)).astype(LD)
+        dw = sf.ifft(2j*PI*fr*sf.fft(wt))-c0*kap*sech**2/2; L.dy = L.dy+sech*(dw-kap*th*w); L.y = L.y+y1; L.v = L.v-y1
     corr.append(C)
 R1, R2 = lines[-1, 'R', 0], lines[1, 'R', 0]
 print('imaginary parts on the real axis: %.1e %.1e ; min of -y\' /omega/delta: %.3f %.3f' % (float(np.abs(R1.y.imag).max()), float(np.abs(R2.y.imag).max()), float((-R1.dy.real/om)[M:-M].min()/delta), float((-R2.dy.real/om)[M:-M].min()/delta)))

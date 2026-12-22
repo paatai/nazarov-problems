@@ -802,7 +802,7 @@ problems:
   year: 2015
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, it is the same. For every Q ≥ 1 the best constant in the weighted weak-type (1,1) estimate of dyadic martingale transforms, w{T_εφ > λ} ≤ (C/λ)∫|φ|w for all dyadic A₁ weights with [w]_{A₁} ≤ Q, does not change if the signs ε_J = ±1 are replaced by all multipliers |ε_J| ≤ 1. This is the estimate as the source states it, with one-sided level sets. The constants on ℝ and on one dyadic interval agree, and the Bellman functions of the two classes coincide. Stronger form: every strategy with |ε_J| ≤ 1 for a step weight w can be replaced, up to an arbitrarily small error, by one with signs for a rearranged weight with the same distribution and the same A₁ constant, with the same mean of φ, no larger cost ∫|φ|w and no smaller level set {T_εφ ≥ λ}. For the usual quasi-norm of L^{1,∞}(w), with the level sets {|T_εφ| > λ}, this gives equality up to the factor 2 (before: 4(1 + log 2)); exact equality is not claimed. Proof: in the coordinates p = (1−ψ−φ)/2, q = (1−ψ+φ)/2 a ±1 step changes one coordinate and a step with |ε| ≤ 1 has ΔpΔq ≤ 0; the minimal cost is homogeneous of degree one and convex in each coordinate, and an elementary decomposition replaces an |ε| ≤ 1 step by a ±1 random walk, during which the weight does not change, followed by ±1 steps to rescaled positions. New as far as we can tell. Known before: comparability (Stein–Weiss lemma) and the unweighted case (Burkholder for the constants, Nazarov–Reznikov–Vasyunin–Volberg for the Bellman functions, from their exact formula). Not addressed: equality of the two best constants for one fixed weight; the value of the constant (N027).'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes, it is the same, for both forms of the weak-type norm. For every Q ≥ 1 the best constant in the weighted weak-type (1,1) estimate of dyadic martingale transforms over all dyadic A₁ weights with [w]_{A₁} ≤ Q does not change if the signs ε_J = ±1 are replaced by all multipliers |ε_J| ≤ 1. This holds for the estimate as the source states it, w{T_εφ > λ} ≤ (C/λ)∫|φ|w (one-sided level sets), and for the usual quasi-norm of L^{1,∞}(w), with the level sets {|T_εφ| > λ}; on ℝ and on one dyadic interval; the corresponding Bellman functions of the two classes coincide. Stronger form: every strategy with |ε_J| ≤ 1 for a step weight w can be replaced, up to an arbitrarily small error, by one with signs for a rearranged weight with the same distribution and the same A₁ constant, with the same mean of φ, no larger cost ∫|φ|w and no smaller level set. The rearrangement is necessary: for a weight with two values and w̃ = w this is false. Proof: in the coordinates p = (1−ψ−φ)/2, q = (1−ψ+φ)/2 a ±1 step changes one coordinate and a step with |ε| ≤ 1 has ΔpΔq ≤ 0. For one-sided level sets the minimal cost is homogeneous, and an elementary decomposition into rescaled ±1 steps suffices. For two-sided level sets no strictly concave quadratic function touches the value function for signs from above inside the square |φ|+|ψ| < 1; this passes from the halves of an interval to the interval and excludes a gain by |ε| < 1. New as far as we can tell. Known before: comparability with the factor 4(1 + log 2) (Stein–Weiss lemma) and the unweighted case (Burkholder for the constants, Nazarov–Reznikov–Vasyunin–Volberg for the Bellman functions, from their exact formula). Not addressed: equality of the two best constants for one fixed weight; the value of the constant (N027).'
   openness_file: catalog/openness/A2_weights.md
   status_refs:
   - label: F. Nazarov, A. Reznikov, V. Vasyunin, A. Volberg, arXiv:1612.03958 (2016); equal up to an absolute factor; exact equality without weights
@@ -819,7 +819,7 @@ problems:
   target: weak-type-multipliers
   progress: full
   result: solved
-  short_title: Dyadic martingale transforms with multipliers |ε| ≤ 1 and with signs ±1 have the same constant in the weighted weak-type (1,1) estimate (level sets {Tφ > λ}) over all A₁ weights with [w] ≤ Q
+  short_title: Dyadic martingale transforms with multipliers |ε| ≤ 1 and with signs ±1 have the same weighted weak-type (1,1) constant over all A₁ weights with [w] ≤ Q, for one- and two-sided level sets
   keywords:
   - weighted weak-type inequalities
   - martingale transforms
@@ -828,6 +828,7 @@ problems:
   - Bellman functions
   - differential subordination
   - zigzag martingales
+  - subaffine functions
   recorded: '2026-12-22 01:07 PT'
   recorded_commit: 'd29e1532'
 - id: N027

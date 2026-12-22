@@ -2,3 +2,5 @@ box on [2,3]                       eta= 0.30 its=[32, 85, 194, 412, 836]  dJ=8.6
 box on [2,3]                       eta= 2.00 its=[0, 7, 30, 69, 145]  dJ=2.4e-15 incr=+2.4e-15 mass=0.688 mono=+0.0e+00  b=0.488  C=3.072 at x=2.00 delta=0.03125
 narrow box height 3                eta= 0.30 its=[0, 38, 107, 253, 547]  dJ=2.4e-15 incr=+1.9e-15 mass=0.176 mono=+0.0e+00  b=0.158  C=13.237 at x=3.99 delta=0.03125
 narrow box height 3                eta= 2.00 its=[0, 0, 15, 46, 102]  dJ=1.1e-15 incr=+7.8e-16 mass=0.587 mono=+0.0e+00  b=0.062  C=5.168 at x=3.99 delta=0.03125
+log spike at 3                     eta= 0.30 its=[37, 98, 226, 489, 1010]  dJ=5.9e-15 incr=+5.1e-15 mass=0.225 mono=+0.0e+00  b=0.772  C=1.645 at x=2.74 delta=0.03125
+log spike at 3                     eta= 2.00 its=[0, 0, 10, 40, 106]  dJ=2.8e-15 incr=+1.6e-15 mass=0.634 mono=+0.0e+00  b=0.443  C=1.196 at x=2.01 delta=0.03125

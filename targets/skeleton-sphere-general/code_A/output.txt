@@ -1,0 +1,102 @@
+Curated by Paata Ivanisvili
+
+# Output of code_A/check_parallel.py
+n=4 kappa=3+0.5i eta=0.0003  zeros z0,-z0,z1,-z1 = [ 0.6655+0.3138j -0.6655-0.3138j  0.6751-0.3894j -0.6751+0.3894j]
+  finite maxima [0.+0.j]  M=2 S=4  S-M=2 (expected 2)
+  saddle  -0.0000 -0.0122i  descending ends: [1, 0]  ascending: [0, 'inf']
+  saddle   0.0000 +0.0122i  descending ends: [1, 0]  ascending: ['inf', 0]
+  saddle   0.7023 -0.0349i  descending ends: [0, 2]  ascending: ['inf', 'inf']
+  saddle  -0.7023 +0.0349i  descending ends: [3, 1]  ascending: ['inf', 'inf']
+n=4.25 kappa=4+1i eta=0.0005  zeros z0,-z0,z1,-z1 = [ 0.6081+0.2953j -0.6081-0.2953j  0.6115-0.3959j -0.6115+0.3959j]
+  finite maxima [-0.3825-3.3505j -0.    +0.j      0.3825+3.3505j]  M=3 S=6  S-M=3 (expected 3)
+  saddle   4.4613 -0.5769i  descending ends: [2, 'inf']  ascending: [2, 0]
+  saddle  -4.4613 +0.5769i  descending ends: ['inf', 3]  ascending: [2, 0]
+  saddle  -0.0000 -0.0134i  descending ends: [1, 0]  ascending: [1, 0]
+  saddle   0.0000 +0.0134i  descending ends: [1, 0]  ascending: [2, 1]
+  saddle   0.6360 -0.0473i  descending ends: [0, 2]  ascending: [2, 0]
+  saddle  -0.6360 +0.0473i  descending ends: [3, 1]  ascending: [2, 0]
+n=4.5 kappa=4+1i eta=0.0005  zeros z0,-z0,z1,-z1 = [ 0.6114+0.2836j -0.6114-0.2836j  0.6203-0.3861j -0.6203+0.3861j]
+  finite maxima [-0.2441-2.2849j -0.    +0.j      0.2441+2.2849j]  M=3 S=6  S-M=3 (expected 3)
+  saddle   3.1822 -0.4312i  descending ends: [2, 'inf']  ascending: [2, 0]
+  saddle  -3.1822 +0.4312i  descending ends: ['inf', 3]  ascending: [2, 0]
+  saddle  -0.0000 -0.0139i  descending ends: [1, 0]  ascending: [1, 0]
+  saddle   0.6485 -0.0474i  descending ends: [0, 2]  ascending: [2, 0]
+  saddle  -0.6485 +0.0474i  descending ends: [3, 1]  ascending: [2, 0]
+  saddle   0.0000 +0.0139i  descending ends: [1, 0]  ascending: [2, 1]
+n=4.6 kappa=4+1i eta=0.0005  zeros z0,-z0,z1,-z1 = [ 0.6127+0.2788j -0.6127-0.2788j  0.6239-0.3821j -0.6239+0.3821j]
+  finite maxima [-0.2138-2.0524j  0.    +0.j      0.2138+2.0524j]  M=3 S=6  S-M=3 (expected 3)
+  saddle   2.9156 -0.4021i  descending ends: [2, 'inf']  ascending: [2, 0]
+  saddle  -2.9156 +0.4021i  descending ends: ['inf', 3]  ascending: [2, 0]
+  saddle  -0.0000 -0.0141i  descending ends: [1, 0]  ascending: [1, 0]
+  saddle   0.6532 -0.0473i  descending ends: [0, 2]  ascending: [2, 0]
+  saddle  -0.6532 +0.0473i  descending ends: [3, 1]  ascending: [2, 0]
+  saddle   0.0000 +0.0141i  descending ends: [1, 0]  ascending: [2, 1]
+n=5 kappa=4+1i eta=0.0005  zeros z0,-z0,z1,-z1 = [ 0.6172+0.259j  -0.6172-0.259j   0.6385-0.3655j -0.6385+0.3655j]
+  finite maxima [-0.1387-1.4728j -0.    +0.j      0.1387+1.4728j]  M=3 S=6  S-M=3 (expected 3)
+  saddle   2.2945 -0.3375i  descending ends: [2, 'inf']  ascending: [2, 0]
+  saddle  -2.2945 +0.3375i  descending ends: ['inf', 3]  ascending: [2, 0]
+  saddle  -0.0000 -0.0153i  descending ends: [1, 0]  ascending: [1, 0]
+  saddle   0.0000 +0.0153i  descending ends: [1, 0]  ascending: [2, 1]
+  saddle   0.6701 -0.0468i  descending ends: [0, 2]  ascending: [2, 0]
+  saddle  -0.6701 +0.0468i  descending ends: [3, 1]  ascending: [2, 0]
+n=5.5 kappa=5+1.5i eta=0.0005  zeros z0,-z0,z1,-z1 = [ 0.5783+0.2417j -0.5783-0.2417j  0.5984-0.36j   -0.5984+0.36j  ]
+  finite maxima [-0.1253-1.1952j  0.1253+1.1952j -0.    -0.j    ]  M=3 S=6  S-M=3 (expected 3)
+  saddle   1.8408 -0.3530i  descending ends: [2, 'inf']  ascending: [1, 0]
+  saddle  -1.8408 +0.3530i  descending ends: ['inf', 3]  ascending: [1, 0]
+  saddle  -0.0000 -0.0139i  descending ends: [1, 0]  ascending: [2, 0]
+  saddle   0.6314 -0.0521i  descending ends: [0, 2]  ascending: [1, 0]
+  saddle  -0.6314 +0.0521i  descending ends: [3, 1]  ascending: [1, 0]
+  saddle   0.0000 +0.0139i  descending ends: [1, 0]  ascending: [1, 2]
+n=6 kappa=6+1.5i eta=0.0005  zeros z0,-z0,z1,-z1 = [ 0.5567+0.2386j -0.5567-0.2386j  0.5736-0.3341j -0.5736+0.3341j]
+  finite maxima [-0.0838-1.0131j  0.0838+1.0131j -0.    +0.j    ]  M=3 S=6  S-M=3 (expected 3)
+  saddle   1.5920 -0.2803i  descending ends: [2, 'inf']  ascending: [1, 0]
+  saddle  -1.5920 +0.2803i  descending ends: ['inf', 3]  ascending: [1, 0]
+  saddle  -0.0000 -0.0129i  descending ends: [1, 0]  ascending: [2, 0]
+  saddle   0.0000 +0.0129i  descending ends: [1, 0]  ascending: [1, 2]
+  saddle   0.6095 -0.0416i  descending ends: [0, 2]  ascending: [1, 0]
+  saddle  -0.6095 +0.0416i  descending ends: [3, 1]  ascending: [1, 0]
+n=7 kappa=9+2i eta=0.0005  zeros z0,-z0,z1,-z1 = [ 0.5028+0.2287j -0.5028-0.2287j  0.5126-0.3046j -0.5126+0.3046j]
+  finite maxima [-0.0583-0.8359j  0.0583+0.8359j -0.    +0.j    ]  M=3 S=6  S-M=3 (expected 3)
+  saddle   1.2727 -0.2454i  descending ends: [2, 'inf']  ascending: [1, 0]
+  saddle  -1.2727 +0.2454i  descending ends: ['inf', 3]  ascending: [1, 0]
+  saddle  -0.0000 -0.0104i  descending ends: [1, 0]  ascending: [2, 0]
+  saddle   0.5507 -0.0334i  descending ends: [0, 2]  ascending: [1, 0]
+  saddle  -0.5507 +0.0334i  descending ends: [3, 1]  ascending: [1, 0]
+  saddle   0.0000 +0.0104i  descending ends: [1, 0]  ascending: [1, 2]
+
+# Output of code_A/loop_saddle.py
+n 5 N 11 |beta|<1: True min dU/dtheta/sin 0.0010 F'(1)/F(1) 20.990 > 22 ? U_rr(-1) -0.2524 U_tt -5.2476 max |radial gradient| on circle 2.6e-09
+n 6 N 13 |beta|<1: True min dU/dtheta/sin 0.0007 F'(1)/F(1) 27.990 > 26 ? U_rr(-1) 0.4976 U_tt -6.9976 max |radial gradient| on circle 2.6e-09
+n 7 N 15 |beta|<1: True min dU/dtheta/sin 0.0005 F'(1)/F(1) 35.990 > 30 ? U_rr(-1) 1.4976 U_tt -8.9976 max |radial gradient| on circle 2.6e-09
+n 8 N 17 |beta|<1: True min dU/dtheta/sin 0.0004 F'(1)/F(1) 44.990 > 34 ? U_rr(-1) 2.7476 U_tt -11.2476 max |radial gradient| on circle 2.6e-09
+
+# Final summary of code_A/types.cpp (arguments 4 3600 11 seeds)
+total 2395032 bad 253 types 12
+M=1 S=3 loops=0 mult=111 degG=1122 degK=6, n=996675
+M=1 S=3 loops=0 mult=111 degG=1113 degK=6, n=275515
+M=2 S=4 loops=0 mult=211 degG=1133 degK=4,4, n=11
+M=2 S=4 loops=0 mult=211 degG=1133 degK=2,6, n=136374
+M=2 S=4 loops=0 mult=1111 degG=1223 degK=3,5, n=247108
+M=2 S=4 loops=0 mult=211 degG=1124 degK=2,6, n=11973
+M=3 S=5 loops=0 mult=311 degG=1144 degK=2,4,4, n=16
+M=3 S=5 loops=0 mult=2111 degG=1234 degK=2,3,5, n=25822
+M=3 S=5 loops=0 mult=311 degG=1144 degK=2,2,6, n=18751
+M=2 S=4 loops=0 mult=1111 degG=2222 degK=4,4, n=352032
+M=3 S=5 loops=0 mult=11111 degG=2233 degK=3,3,4, n=170593
+M=4 S=6 loops=0 mult=111111 degG=3333 degK=3,3,3,3, n=159909
+
+# Final summary of code_A/cuspscan.cpp (arguments 900 5)
+total 236273 bad 825
+95 M=1 S=3 loops=0 mult=111 degG=1122 degK=6, s=3.7425 p4=7.1530+0.0718i dl=0.02013 code AbCaBdEcDfFe
+78 M=2 S=4 loops=0 mult=211 degG=1223 degK=2,6, s=11.7000 p4=13.5524+1.7823i dl=0.001965 code AbCaBdEcFgDhHeGf
+48 M=1 S=3 loops=0 mult=111 degG=1113 degK=6, s=2.2590 p4=2.7415+2.4147i dl=0.03252 code AbCaDeBfEcFd
+5 M=2 S=4 loops=0 mult=211 degG=1133 degK=4,4, s=0.3716 p4=-6.5011+2.4363i dl=0.008786 code AbCaDeBfFcGdEhHg
+110195 M=2 S=4 loops=0 mult=211 degG=1133 degK=2,6, s=8.2533 p4=-1.2435+11.4336i dl=0.003143 code AbCaDeBfGcEdFhHg
+80255 M=2 S=4 loops=0 mult=1111 degG=1223 degK=3,5, s=6.4773 p4=1.9984+2.9413i dl=0.005483 code AbCaDeBfGcHdEhFg
+5149 M=2 S=4 loops=0 mult=211 degG=1124 degK=2,6, s=11.1053 p4=19.5165+3.9088i dl=0.02292 code AbCaDeFgEcBhHdGf
+18 M=3 S=5 loops=0 mult=311 degG=1135 degK=2,2,6, s=7.0421 p4=14.8669+3.5227i dl=0.002902 code AbCaDeFgEcHiJdBjGfIh
+9884 M=3 S=5 loops=0 mult=2111 degG=1234 degK=2,3,5, s=9.7792 p4=16.0126+12.5492i dl=0.0427 code AbCaDeFgHcBiEdGjJfIh
+208 M=3 S=5 loops=0 mult=311 degG=1144 degK=2,2,6, s=6.4439 p4=3.5469+18.4425i dl=0.005303 code AbCaDeFgHcBiEdIjGfJh
+21998 M=2 S=4 loops=0 mult=1111 degG=2222 degK=4,4, s=2.9715 p4=-15.4471+1.1806i dl=0.01683 code BcAdEaFbCgDhHeGf
+7003 M=3 S=5 loops=0 mult=11111 degG=2233 degK=3,3,4, s=11.3742 p4=4.0341+3.2783i dl=0.004503 code BcAdEaFbGhHiCjDeJfIg
+512 M=4 S=6 loops=0 mult=111111 degG=3333 degK=3,3,3,3, s=10.0697 p4=4.4053+0.5614i dl=0.006518 code BcDeFaAgHbIjKdLiChGfJlEk
