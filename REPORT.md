@@ -8,10 +8,10 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 63 (citations in the README).
-- **Solved in this repository:** 76 (62 answered positively or constructively, 14 disproved).
+- **Solved in this repository:** 77 (63 answered positively or constructively, 14 disproved).
 - **Partially solved in this repository:** 83 (the question itself remains open).
-- **Open, with no verified result of this project:** 15 (4 still open in the literature, 4 partially solved by others, 7 of unclear status).
-- **Papers:** 121 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Open, with no verified result of this project:** 14 (4 still open in the literature, 4 partially solved by others, 6 of unclear status).
+- **Papers:** 120 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -20,11 +20,11 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 | Category | Problems | Definition | Status |
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 63 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
-| SOLVED IN THIS REPO | 76 | answered by this project (62 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
+| SOLVED IN THIS REPO | 77 | answered by this project (63 solved, 14 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
 | PARTIALLY SOLVED IN THIS REPO | 83 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
 | OPEN — literature status STILL OPEN | 4 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 4 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
-| OPEN — literature status UNCLEAR | 7 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| OPEN — literature status UNCLEAR | 6 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
 
 ## 2. What was proved
@@ -137,6 +137,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N147 | solved | Capacity of sublevel sets of logarithmic potentials in the disc: the bound (cap E)^(c+ε) and its exact order | solved in the precise form: let u be the logarithmic potential of a positive measure of mass at most 1, minus a constant, with u ≤ 0 on the unit disc 𝔻 and u ≤ −δ on a Borel set E ⊂ 𝔻 of positive logarithmic capacity. Then cap{z ∈ 𝔻 : u(z) ≤ −cδ} ≥ k (cap … | [Capacity of sublevel sets of logarithmic potentials in the disc: an exact Green-capacity bound and Möbius obstructions](paper/disc-capacity/main.pdf) |
 | N148 | solved | Constructive proof and a quantitative form of Beurling's theorem | solved in the following sense: (a) a proof of Beurling's theorem by constructive function theory for arbitrary sequences (inequalities of Bernstein and Remez, Taylor's formula); (b) a quantitative version for arbitrary sequences, an inequality between two … | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) |
 | N149 | partial | A Jacobi counterpart of Simon's higher-order Szegő conjecture: complete for weights with at most double zeros; for zeros of higher order, exact conditions if the coefficients vary slowly | partial: for weights A ≥ 0 whose zeros in [−2, 2] are at most double, the sum rule functional Λ_A(J) is finite if and only if the quadratic condition ⟨A(J_0)dj, dj⟩ < ∞ holds together with dj ∈ ℓ⁴. If A has an interior zero of multiplicity at least 4 (apart … | — |
+| N150 | solved | One formula for both Beurling–Malliavin theorems: majorants e^{−Ω} and majorants vanishing on a discrete set, without the multiplier theorem | solved: yes. One explicit formula treats both classes of majorants and their products. If Λ is a locally finite set of real numbers (repetitions allowed), Ω ≥ 0 is a Lipschitz function with ∫ Ω(x) dx/(1 + x²) < ∞, and σ > D*(Λ), the exterior … | — |
 | N151 | solved | Real-variable proof of the Beurling–Malliavin energy theorem | solved: yes. The energy theorem of Beurling and Malliavin has a proof in the pattern of Mashreghi, Nazarov and Havin by real-variable means only. If Ω = \|log ω\| ≥ 0 has a finite logarithmic integral and Ω/x has finite energy, then for every σ > 0 and every q … | — |
 | N152 | solved | Respectable matrix functions have empty interior in L^p | answer NO: call a matrix function in L^p respectable if the norm of its Hankel operator is equal to its distance to H^p, and weird otherwise; then the weird functions are dense in L^p(M_{m,n}) for every 2 ≤ p < ∞ and m, n ≥ 2 (a Möbius-concentrated copy of a … | [Weird matrix functions are dense in L^p: on a question of Baratchart, Nazarov and Peller](paper/respectable-interior/main.pdf) |
 | N155 | solved | Structure of the extremal entire function in Bernstein's problem for \|x\|^p | answer YES, with a corrected right-hand side: Conjecture 7.1 holds for every p > 0 that is not an even integer if the equation of the boundary curve is read as L sin v(x) sinh u(x) = sgn(x)\|x\|^p. For p = 1, the approximation of \|x\|, this is the printed … | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) |
@@ -195,11 +196,11 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-4 problems are still open in the literature as of December 2026 and have no verified result here; 4 are partially solved by others; 7 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+4 problems are still open in the literature as of December 2026 and have no verified result here; 4 are partially solved by others; 6 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
 - **Still open:** N088, N091, N164, N183
 - **Partially solved:** N026, N093, N197, N203
-- **Unclear:** N028, N038, N058, N101, N122, N150, N153
+- **Unclear:** N028, N038, N058, N101, N122, N153
 
 ## 4. What failed, or remains open after an attack
 
@@ -207,8 +208,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 - `targets/almost-intertwiners-rank-r/`
 - `targets/barker-larman-planar-2/`
-- `targets/beurling-malliavin-common-method/`
-- `targets/bm-common-approach/`
 - `targets/boundary-doubling-modulus/`
 - `targets/burkholder-heat-flow/`
 - `targets/busemann-k-intersection-2/` — N118: Busemann's inequality for k-intersection bodies when k divides n, and asymptotically for all k
@@ -217,6 +216,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/centroid-circumcentre/`
 - `targets/coefficient-problem-u/`
 - `targets/conditional-gauge-proof/` — N174: Reverse Jensen inequality for the conditional gauge - a proof by an explicit supermartingale
+- `targets/constant-sections-projections/`
 - `targets/convex-body-domination/` — N032: Scalar sparse domination implies convex body domination
 - `targets/dilation-transport-2/`
 - `targets/endotactic-planar/`
@@ -258,7 +258,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-121 final papers (each passed two independent paper audits), 2552 pages in total.
+120 final papers (each passed two independent paper audits), 2537 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -279,7 +279,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The structure of the extremal entire function in Bernstein's approximation problem for \|x\|^p](paper/bernstein-extremal-structure/main.pdf) | N155 | 18 | final |
 | [Beurling's quasianalyticity theorem for Bernstein classes: a constructive proof and quantitative forms](paper/beurling-constructive-sharp/main.pdf) | N148 | 15 | final |
 | [The quasiconformal factorization of Nazarov–Polterovich–Sodin is not uniformly Lipschitz](paper/bilipschitz-factorization/main.pdf) | N082 | 20 | final |
-| [An obstruction to the two-step real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 14 | final |
+| [A real-variable proof of the Beurling–Malliavin energy theorem](paper/bm-energy-real-variable/main.pdf) | — | 14 | in preparation |
 | [On Bonnesen's uniqueness question for maximal sections and projections](paper/bonnesen-klee-uniqueness/main.pdf) | N109 | 15 | final |
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | — | 13 | in preparation |
@@ -386,7 +386,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Congruent dissections of the equilateral triangle: certified impossibility for grid-aligned pieces](paper/triangle-dissection/main.pdf) | — | 10 | final |
 | [Moderate deviations of smooth linear statistics of zeros of the Gaussian entire function in the full range t=o(r)](paper/tsirelson-moderate/main.pdf) | N077 | 15 | final |
 | [On the sharp constant in Turán's lemma for exponential sums](paper/turan-constant/main.pdf) | N129 | 16 | final |
-| [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 31 | final |
+| [Turán's lemma with small exceptional sets: partial results on a question of Nazarov](paper/turan-small-sets/main.pdf) | N234 | 30 | final |
 | [The two-point Bellman condition is not necessary for gradient estimates on the Hamming cube](paper/two-point-bellman/main.pdf) | N209 | 12 | final |
 | [Lower bounds for uncentered maximal functions: dimension-free bounds for every p and fractional covers touching the boundary](paper/uncentered-maximal-dimension/main.pdf) | N029 | 42 | final |
 | [The WAT conjecture for composition operators](paper/wat-conjecture/main.pdf) | N166, N228 | 12 | final |

@@ -3,8 +3,8 @@ Curated by Paata Ivanisvili
 # Complement to N099: the boundary doubling index is bounded for some moduli that are not Dini; a dichotomy in $C^1$ domains
 
 - **Problem.** N099 (catalog P132-Q1). The companion report `targets/lipschitz-cone-nodal-count/constructor_A.md` gives $C^1$ domains in every dimension $d\ge3$ for which the boundary doubling index tends to infinity at a point. Question treated here: is the Dini condition sharp, i.e. is there such an example for every modulus of continuity $\omega$ of the normal with $\int_0\omega(t)\,dt/t=\infty$?
-- **Time (PT).** Tuesday 22 December 2026, 00:20–00:40.
-- **STATUS: PROVED (constructor's proof, not yet audited).** Answer: **no.** If $\limsup_{r\to0}\omega(r)\log\frac1r$ is smaller than an absolute constant, the doubling index is uniformly bounded, although the Dini integral may diverge. In general: at a boundary point of a $C^1$ domain the doubling index is either bounded or larger than $c/\omega(Cr)-C$ at *all* small scales.
+- **Time (PT).** Tuesday 22 December 2026, 00:20–00:40; revised 01:00–01:20 after a line-by-line reading (no error found; wording, constants and attribution corrected, Theorem 1 and Theorem 2 slightly strengthened).
+- **STATUS: PROVED (constructor's proof, not yet audited).** Answer: **no.** If $\limsup_{r\to0}\omega(r)\log\frac1r$ is smaller than an absolute constant, the doubling index is uniformly bounded, although the Dini integral may diverge. In general: at a boundary point of a $C^1$ domain the doubling index is either bounded or larger than $c/\omega(128r)-C$ at *all* small scales. The qualitative dichotomy (bounded or tending to infinity) is due to Kriventsov and Li [KL, Theorem 1.3]; new are the rate, the uniformity in the degree and the consequences for moduli that are not Dini.
 - **Not claimed.** Sharpness of the order $1/\log(1/r)$; any explicit modulus for the counterexamples of the companion report; constants.
 
 ## Claims
@@ -13,13 +13,15 @@ Curated by Paata Ivanisvili
 > $$\Omega\cap B_1=\{y\in B_1:y_d>f(y')\},\quad f\in C^1(\{|y'|<1\}),\ f(0)=0,\ |\nabla f|\le L,\ |\nabla f(x')-\nabla f(y')|\le\omega(|x'-y'|),\tag{1}$$
 > $\omega:(0,2]\to(0,\infty)$ nondecreasing, $\omega(0+)=0$. $h\in C(\overline\Omega)$, $h\not\equiv0$, is harmonic in $\Omega$, $h=0$ on $\partial\Omega\cap B_1$. $H_h(x,r)=\int_{B(x,r)\cap\Omega}h^2$, $N_h(x,r)=\log\frac{H_h(x,2r)}{H_h(x,r)}$, $S(h)=\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap B_{1/4},0<r<\frac1{16}\}$.
 >
-> **Theorem 1 (dichotomy).** There are $c_2(d)>0$, $C_2(d)<\infty$, $\rho_0=\rho_0(d,L,\omega)\in(0,\frac1{256}]$ such that for $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$: if $N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, then $N_h(p,\rho)\le2N_h(p,r)+C_2$ for all $\rho\in(0,r]$. So either $N_h(p,\cdot)$ is bounded on $(0,\rho_0]$, or $N_h(p,r)>\frac{c_2}{\omega(128r)}-C_2$ for all $r\in(0,\rho_0]$.
+> **Theorem 1 (dichotomy).** There are $c_2(d)>0$, $C_2(d)<\infty$, $\rho_0=\rho_0(L,\omega)\in(0,\frac1{256}]$ such that for $p\in\partial\Omega\cap B_{1/4}$ and $0<r\le\rho_0$: if $N_h(p,r)\le\frac{c_2}{\omega(128r)}-C_2$, then $N_h(p,\rho)\le N_h(p,r)+C_2$ for all $\rho\in(0,r]$. So either $N_h(p,\cdot)$ is bounded on $(0,\rho_0]$, or $N_h(p,r)>\frac{c_2}{\omega(128r)}-C_2$ for all $r\in(0,\rho_0]$.
 >
-> **Theorem 2.** There is a constant $C$ such that $\lim_{r\to0}\omega(r)\exp\bigl(C\int_r^1\omega(t)\frac{dt}t\bigr)=0$ implies $S(h)\le\Phi(M(h))<\infty$, where $\Phi$ depends only on $d,L,\omega$ and $M(h)=\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap B_{1/4},\frac{\rho_0}2\le r<\frac1{16}\}$.
+> **Theorem 2.** There is an absolute constant $C_*$ such that $\liminf_{r\to0}\omega(r)\exp\bigl(C_*\int_r^1\omega(t)\frac{dt}t\bigr)=0$ implies $S(h)\le\Phi(M(h))<\infty$, where $\Phi$ depends only on $d,L,\omega$ and $M(h)=\sup\{N_h(x_0,r):x_0\in\partial\Omega\cap B_{1/4},\frac{\rho_0}2\le r<\frac1{16}\}$.
 >
-> **Corollary 3.** The hypothesis of Theorem 2 holds if $\limsup_{r\to0}\omega(r)\log\frac1r<\frac1C$; for instance for $\omega(r)=\frac{c_1}{\log(1/r)}$ with $c_1<\frac1C$ and for $\omega(r)=\frac1{\log(1/r)\log\log(1/r)}$ (small $r$), whose Dini integrals diverge.
+> **Corollary 3.** The hypothesis of Theorem 2 holds if $\limsup_{r\to0}\omega(r)\log\frac1r<\frac1{C_*}$; for instance if, for small $r$, $\omega(r)=\frac{c'}{\log(1/r)}$ with $c'<\frac1{C_*}$ or $\omega(r)=\frac1{\log(1/r)\log\log(1/r)}$. In both cases the Dini integral diverges.
 >
-> **Lemma 4 (no crossing of half-integers).** There is $c_1=c_1(d)\in(0,1)$ such that: let $D$ be a domain, $p\in\partial D$, $r_0>0$, $D\cap B(p,64r_0)=\{y_d>g(y')\}\cap B(p,64r_0)$ in an orthonormal frame centred at $p$, $g(0)=0$, $\operatorname{Lip}g\le\tau$; $u\in C(\overline D)$, $u\not\equiv0$, harmonic in $D$, $u=0$ on $\partial D\cap B(p,64r_0)$; $k\ge1$ an integer, $\mu_k=(2k+1+d)\log2$. If $\tau(1+\mu_k)\le c_1$ and $N_u(p,r_0)\le\mu_k-1$, then $N_u(p,2^{-i}r_0)\le\mu_k$ for all integers $i\ge0$.
+> **Lemma 4 (no crossing of half-integers).** There is $c_1=c_1(d)\in(0,1)$ such that: let $D$ be a domain, $p\in\partial D$, $r_0>0$, $D\cap B(p,64r_0)=\{y_d>g(y')\}\cap B(p,64r_0)$ in an orthonormal frame centred at $p$, $g(0)=0$, $\operatorname{Lip}g\le\tau$; $u\in C(\overline D)$, $u\not\equiv0$, harmonic in $D$, $u=0$ on $\partial D\cap B(p,64r_0)$; $k\ge1$ an integer, $\mu_k=(2k+1+d)\log2$. If $\tau(1+\mu_k)\le c_1$ and $N_u(p,r_0)\le\mu_k-\frac12$, then $N_u(p,2^{-i}r_0)\le\mu_k$ for all integers $i\ge0$.
+>
+> (A homogeneous solution of degree $k$ in a half-space has $N=(2k+d)\log2=\mu_k-\log2<\mu_k-\frac12$, so the hypothesis allows it.)
 
 ## Claim ledger
 
@@ -28,7 +30,7 @@ Curated by Paata Ivanisvili
 | L1.1 | flatness of a $C^1$ graph at each boundary point | [proved] §1 (standard) |
 | L2.1, L2.2 | log-convexity about an interior point; one-scale inequality | [proved] §2, from the cited theorem of Kukavica–Nyström; known in substance [LMNN, Lemma 4] |
 | L4 | no crossing of half-integers | [proved] §3 |
-| T1, T2, C3 | dichotomy; boundedness beyond Dini | [proved] §4 |
+| T1, T2, C3 | dichotomy with rate; boundedness beyond Dini | [proved] §4; qualitative form of T1 known [KL, Theorem 1.3] |
 
 ## 0. Idea
 

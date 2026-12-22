@@ -26,7 +26,7 @@ $$\int_{\{Mf>t\}}f\,dx\ \le\ t\,\bigl|\{Mf>t\}\bigr| .$$
 
 ## 3. What may be used
 
-Standard measure theory, elementary Euclidean geometry, Blaschke's selection theorem. No maximal theorem and no covering theorem is needed.
+Standard measure theory (including the Lebesgue differentiation theorem), elementary Euclidean geometry, Blaschke's selection theorem, the boundedness of $M^K$ on $L^p(\mathbb R^n)$ for $1<p<\infty$.
 
 ## 4. What is not claimed
 

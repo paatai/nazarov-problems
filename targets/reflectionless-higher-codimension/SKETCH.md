@@ -16,6 +16,13 @@ R6. (Identity (*)) At a regular point x with tangent plane T, normal space N: f.
 R7. Consequence of R6 and an exit-scale argument: if there is a continuous functional of density type whose maximum over the class is attained only at flat measures, then the class contains only flat measures.
 R8. n = 1, all d: the Menger curvature kernel is pointwise non-negative, and the identity at one fixed centre gives finite total curvature, hence a flat blow-down. For n >= 2 the corresponding form is indefinite on conical measures.
 
+## New tools found (01:00-02:00 PT); u := -U
+T1. (all n,d) u is (n+1)-plurisubharmonic: for every (n+1)-plane E, tr_E D^2 u(X) = (n-1)(n+1) int |w_{E^perp}|^2 |w|^{-n-3} dmu(y) >= 0 (w=X-y), "=0" at one point only if Sigma lies in X+E. So u is subharmonic on every (n+1)-plane and on every (n+1)-dimensional minimal surface, and for Gamma = union of gradient lines the flux |grad u| J_n is non-decreasing upwards.
+T2. Near regular points u = u(x) + c kappa dist + ..., so a compact minimal (n+1)-surface M with boundary a smooth closed part of Sigma on which u is constant contradicts the maximum principle: Sigma has no compact smooth component; properly embedded smooth sheets have mass >= c r^n in B_r.
+T3. (ACF lemma, all n,d) If for some level c and some (n+1)-plane E the set {X in E : u(X) > c} is disconnected, then the Alt-Caffarelli-Friedman product on E is monotone and bounded, so one blow-down is flat and mu is flat (Theorem 2).
+T4. (good pairs) S = singular set (non-flat at all small scales). At x in S, U takes values above U(x) at all scales (R5). With T2: S has no compact relatively open subset; if H^{n-1}(S)=0 (or the (n-1)-boundary mod 2 of Sigma has locally finite mass), then S is empty for every measure of the class, every blow-down is regular at its centre, and mu is flat.
+Open point: exclude "edges" (an (n-1)-dimensional boundary mod 2 of infinite mass inside S).
+
 ## Direction 1 (counterexample): symmetric configurations
 In R^4 with n = 2 the orbits of the torus T^2 (|z_1|=a, |z_2|=b) are 2-dimensional. A union of orbits p_i=(a_i,b_i), geometric in scale, is 2-AD-regular, and the density on each orbit is constant. Reflectionless = two scalar equations per orbit; unknowns: two radii and one density per orbit. So the count of parameters allows solutions. To be tested.
 

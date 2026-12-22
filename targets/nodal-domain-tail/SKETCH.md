@@ -24,7 +24,7 @@ Treelike alternative at level 0 (Alexander). Burton-Keane needs local finite ene
 from N091: every unbounded nodal line needs length >= R^{1+c'} to reach distance R.
 
 ## Idea 4 (not pursued): perturbations of positively correlated fields
-Beffara-Gayet ("Percolation without FKG", lattice) give a perturbative class with box-crossing estimates, hence polynomial upper tails, for discrete Gaussian fields. A smooth version should follow from their scheme; this would be an adaptation, not a new idea.
+Done in the separate target `nodal-domain-bounded` for all planar fields whose spectral measure is comparable to that of a nonnegative covariance, by a different method (conditional FKG and reverse hypercontractivity). Note: Beffara-Gayet ("Percolation without FKG") had announced a perturbative class of lattice Gaussian fields; in version 3 (June 2026) this claim is withdrawn.
 
 ## Idea 5 (open): unequal variances K_1(0) != K_2(0)
 Then the cluster of 0 has sides |J| ~ |I|^{K_1(0)/K_2(0)} and the kernels of the chain involve powers; the harmonic function is no longer a pure power. Exponent not computed.

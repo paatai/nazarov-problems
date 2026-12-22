@@ -1,22 +1,18 @@
 Curated by Paata Ivanisvili
 
-# N093 (a), second attack: bounded nodal domains without positive correlations
+# SKETCH: N093 (a), (b) for planar fields whose spectral measure is comparable to that of a nonnegative covariance
 
-Started 00:15 PT, 22 December 2026, after `nodal-domain-tail`. The sheet lists as open: planar fields whose covariance changes sign and tends to 0.
-A revised version (June 2026) of Beffara-Gayet, "Percolation without FKG", says that the earlier version, which claimed box-crossing estimates for lattice Gaussian fields without positive association, was "crucially flawed", and that
-level lines of smooth Gaussian fields "might be amenable to similar methods ... beyond what we were able to do". So nothing is known for decaying sign-changing covariances.
+Target `nodal-domain-bounded`. Started 00:15 PT, 22 December 2026; rewritten 00:50 PT (the first version needed a spectral measure close to that of a nonnegative covariance; this restriction is gone).
 
-## Idea (survives)
-Write F = F_1 + F_2 with independent F_1, F_2, where F_1 has a nonnegative covariance and F_2 is small in the spectral sense, rho_2 <= (1-theta) rho.
-1. Given F_2, the field F is a positively correlated field plus a fixed function. So the FKG inequality holds exactly for the conditional law.
-2. Gaussian maximal correlation: for EVERY event A of F, Var P(A|F_2) <= (1-theta) Var 1_A. No scale appears. So the conditional probabilities are almost deterministic, uniformly in the scale and in the event.
-3. Together: P(A and B) >= P(A)P(B) - (1-theta)(Var 1_A Var 1_B)^{1/2} for all increasing A, B. An approximate FKG inequality, uniform over all scales.
-4. Zhang's argument (four arms to infinity) needs only finitely many uses of FKG, for events of probability near 1. It works for 1-theta < 1/9. Uniqueness of unbounded components without positivity is a theorem of Severo (2024), if the spectral density is positive near 0.
-   No symmetry is needed (choose the four boundary arcs by an intermediate value argument).
-5. Tassion's box-crossing argument uses FKG finitely many times per scale, for events with universal lower bounds. So it works for 1-theta <= universal constant, and gives polynomial tails.
+**Aim.** Bounded nodal domains, and polynomial tails, for smooth planar fields whose covariance changes sign.
 
-## Tried and rejected
-- Replacing FKG by comparison of pivotal intensities at near and far pairs (covariance formula): needs local surgery uniformly in the scale; heavy.
-- Coupling F with a nearby positively correlated field: the sup distance on a box of side n is of order eps*sqrt(log n), much larger than the critical window; useless at large scales. The point of step 2 is that the comparison is made for probabilities given F_2, not for the fields.
-- Any theta > 0 instead of 8/9: the constraints used in Zhang's argument are consistent with a model in which F_2 decides the direction of infinity as soon as theta is below about 0.78; a new idea is needed.
-- The random plane wave: a nonnegative covariance has spectral mass near 0 (at least of order r^2 in the disc of radius r), so no part of a measure on the circle can serve as rho_1.
+1. **Splitting.** If $c_1\rho_0\le\rho\le c_2\rho_0$ and $\hat\rho_0\ge0$, write $F=F_1+F_2$ with independent parts, spectral measures $c_1\rho_0$ and $\rho-c_1\rho_0\le(1-c_1/c_2)\rho$. Given $F_2$, the field is a positively correlated field plus a fixed function. So the FKG inequality holds conditionally on $F_2$ (Pitt).
+2. **What is lost by conditioning.** For an increasing event $A$, $\mathbb P(A|F_2)$ could be concentrated on a small set. It is not: linear functionals of $F$ and of $F_2$ have correlation at most $r=(1-c_1/c_2)^{1/2}<1$, and Borell's reverse hypercontractivity gives $\mathbb P(A\cap\Phi)\ge(\mathbb P(A)\mathbb P(\Phi))^{1/(1-r)}$ for all $A\in\sigma(F)$, $\Phi\in\sigma(F_2)$.
+3. **Substitute for FKG.** So $k$ increasing events of probability $\ge q$ occur together with probability $\ge\eta(k,q,c_1/c_2)>0$, at every scale. Percolation arguments that glue boundedly many events per scale survive; arguments that need $\mathbb P(A\cap B)\ge\mathbb P(A)\mathbb P(B)$ exactly do not.
+4. **Part (a).** Zhang's four-arm argument. The four arcs are chosen by continuity of $b\mapsto\mathbb P(A^+(I_{a,b}))$, so no symmetry is needed. Uniqueness of unbounded components: Severo (no positivity needed, but spectral mass near $0$ is).
+5. **Part (b).** Tassion's box-crossing argument uses boundedly many gluings per scale. Independence of distant annuli: mixing of topological events (Beliaev–Muirhead–Rivera), no positivity needed.
+6. **Examples.** Everything comparable to a Matérn density; $(b-|x|^2)e^{-|x|^2/2}$, $b>2$; any field with bounded compactly supported spectral density plus a small independent Matérn field.
+
+**What fails for the random plane wave.** A nonnegative covariance has spectral mass near $0$, so (C) fails; Severo's theorem also needs mass near $0$. (For half-planes see `nodal-half-plane`.)
+
+**Rejected.** (i) Second moments only: $\operatorname{Var}\mathbb P(A|F_2)\le(1-c_1/c_2)\mathbb P(A)\mathbb P(A^c)$ gives the theorem only for $c_1/c_2$ near $1$ (first version, $c_1/c_2>\frac89$). (ii) Splitting off a positively correlated part with finite range: it does not help, the problem is the conditioning, not the range.

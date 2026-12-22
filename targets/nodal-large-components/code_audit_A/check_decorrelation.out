@@ -1,0 +1,10 @@
+samples 16 x 2 directions, box 1000, u=0
+l= 6: density of marked length 0.02365 (all nodal length 0.3536), Var X/(E X)^2 = 1.01
+     beta=  6 (= 1 l), 1228032 windows: V = 0.8328, V*beta/l = 0.833, Var(average)/(E X)^2 = 0.8382
+     beta= 12 (= 2 l), 185472 windows: V = 0.3526, V*beta/l = 0.705, Var(average)/(E X)^2 = 0.3549
+     beta= 24 (= 4 l),  37440 windows: V = 0.1552, V*beta/l = 0.621, Var(average)/(E X)^2 = 0.1562
+l=12: density of marked length 0.01067 (all nodal length 0.3536), Var X/(E X)^2 = 1.19
+     beta= 12 (= 1 l), 185472 windows: V = 0.8571, V*beta/l = 0.857, Var(average)/(E X)^2 = 1.0192
+     beta= 24 (= 2 l),  37440 windows: V = 0.3487, V*beta/l = 0.697, Var(average)/(E X)^2 = 0.4146
+l=24: density of marked length 0.00398 (all nodal length 0.3536), Var X/(E X)^2 = 1.08
+     beta= 24 (= 1 l),  37440 windows: V = 0.9905, V*beta/l = 0.990, Var(average)/(E X)^2 = 1.0653

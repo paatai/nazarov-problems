@@ -96,3 +96,134 @@ $$|\mathbb E\,\Phi\overline{\Phi'}|\le\min\big(1,C_1KD^{-1/2}\big)^q\,\|\Phi\|_2
 **Lemma 3.5.** For $n<\infty$, $x\in X$ and $K\ge1$: $\int_X\min(1,C_1KD(x,y)^{-1/2})^6\,dy\le CK^4$ and $\int_X\min(1,C_1KD(x,y)^{-1/2})^4\,dy\le CK^4\big(1+\log^+\frac n{K^2}\big)$.
 
 *Proof.* The integrals are twice the integrals over $\{\theta\le\frac\pi2\}$, where $D\ge\frac2\pi d(x,y)$ and the area element is at most $2\pi r\,dr$, $r=d(x,y)\le\frac{\pi\nu}2$. So they are at most $4\pi\int_0^{\pi\nu/2}\min(1,CK^2/r)^{p/2}r\,dr$ with $p=6$ and $p=4$. $\square$
+
+---
+
+## 4. The local functional and its stability
+
+Fix $\rho>2j$ and $n_0(\rho)$ so large that $\rho_n\le\rho+1$ and $\rho+10\le\nu_n/10$ for $n\ge n_0(\rho)$. In this section $n\in[n_0(\rho),\infty]$, and constants may depend on $\rho$. $B(x,r)$ is the open geodesic disc, $B=B(x,\rho+5)$. For a function $u$ near $\overline B$, $\|u\|_{C^2(B)}$ is the sup norm on $B$ of $u$ and its covariant derivatives up to order 2. A *solution* is a real function $u$ on $X$ with $\Delta u=-u$; for $n<\infty$ these are the real elements of $\mathcal H_n$. A *closed nodal curve* of $u$ is a connected component $\gamma$ of $\{u=0\}$ that is a smooth Jordan curve with $\nabla u\ne0$ on $\gamma$. For a solution $u$ let
+$$\psi_x(u)=\sum_{\gamma:\ \operatorname{diam}\gamma\le\rho_n}w_\gamma(x),\qquad w_\gamma(x)=\frac{(1-d(x,\gamma))_+}{\int_X(1-d(z,\gamma))_+dz},$$
+the sum over all closed nodal curves $\gamma$ of $u$ with $\operatorname{diam}\gamma\le\rho_n$. Only curves $\gamma\subset B(x,\rho_n+1)\subset B(x,\rho+2)$ contribute.
+
+**Lemma 4.1.** (a) For $n<\infty$, almost surely $\int_X\psi_x(f)\,dx=N_\rho(f_n)$. (b) $0\le\psi_x(u)\le C_\rho$ for every solution $u\not\equiv0$. (c) $\psi_{\iota x}(u)=\psi_x(u\circ\iota)$ for every isometry $\iota$ of $X$, and $\psi_x(tu)=\psi_x(u)$ for real $t\neq0$.
+
+*Proof.* (a) Almost surely $0$ is a regular value of $f$; then all components are closed nodal curves, and $\int w_\gamma=1$. (c) is clear. (b) If $p\in\gamma$, then $d(\cdot,\gamma)\le\frac12$ on $B(p,\frac12)$, so $w_\gamma\le C$. It remains to bound the number of closed nodal curves $\gamma\subset B':=B(x,\rho+2)$. The set $X\setminus B'$ is connected and disjoint from $\gamma$; let $\operatorname{int}\gamma\subset B'$ be the component of $X\setminus\gamma$ that does not contain it. Let $\Omega_\gamma$ be the nodal domain in $\operatorname{int}\gamma$ whose boundary contains $\gamma$ (it exists and is unique since $\nabla u\ne0$ on $\gamma$). If $\Omega_\gamma=\Omega_{\gamma'}$ with $\gamma\ne\gamma'$, then $\gamma'\subset\overline{\Omega_\gamma}\setminus\gamma\subset\operatorname{int}\gamma$ and likewise $\gamma\subset\operatorname{int}\gamma'$. But $\gamma'\subset\operatorname{int}\gamma$ implies that the connected set $X\setminus\operatorname{int}\gamma\supset\gamma\cup(X\setminus B')$ does not meet $\gamma'$, so it is disjoint from $\operatorname{int}\gamma'$, a contradiction. So the domains $\Omega_\gamma$ are pairwise disjoint. The first Dirichlet eigenvalue of $\Omega_\gamma$ is $1$; in the coordinates $\exp_x$ the metric on $B'$ is comparable with the Euclidean one with a factor at most $2$, so $|\Omega_\gamma|\ge c$ by the Faber–Krahn inequality. Hence there are at most $C|B'|$ curves. $\square$
+
+(Measurability: on the open set of $(x,u)$ where $0$ is a regular value of $u$, $\psi_x(u)$ is continuous except where a component has diameter exactly $\rho_n$; so $\psi$ is a Borel function on a set of full measure.)
+
+**Lemma 4.2.** (a) For $z\in X$ and an orthonormal frame at $z$, $f(z),\partial_1f(z),\partial_2f(z)$ are independent, centred Gaussian with variances $1,\frac12,\frac12$. (b) Let $a,b\in X$ with $3\le d(a,b)\le\rho+2$, and let $\partial_\perp$ be the derivative orthogonal to the geodesic through $a,b$. The vector $(f(a),f(b),\partial_\perp f(a),\partial_\perp f(b))$ has a density bounded by $C_\rho$ (if $n_0(\rho)$ is large).
+
+*Proof.* (a) $P_n'(1)=\nu^2/2$ gives $K(z,z')=1-\frac{d(z,z')^2}4+O(d^4)$, and $f(z)$ is independent of $\nabla f(z)$ by isotropy. (b) By reflection in the geodesic, $(f(a),f(b))$ and $(\partial_\perp f(a),\partial_\perp f(b))$ are independent. With $s=d(a,b)$ the correlation coefficients of the two pairs are $\kappa(s)=P_n(\cos\frac s\nu)$ and, by the proof of (3.3), $2\nu^{-2}P_n'(\cos\frac s\nu)=\frac{2\lambda_1(s)}{\nu\sin(s/\nu)}$. As $n\to\infty$ they converge to $J_0(s)$ and $2J_1(s)/s$, uniformly on $[3,\rho+2]$ (Lemma 6.2(a) below, or the Mehler–Heine formula). For $s>0$ both limits are of modulus $<1$, since $J_0(s)=\int e^{is\cos\vartheta}\frac{d\vartheta}{2\pi}$ and $2J_1(s)/s=\int e^{is\cos\vartheta}2\sin^2\vartheta\frac{d\vartheta}{2\pi}$. $\square$
+
+**Lemma 4.3 (stability).** Let $v$ be a deterministic solution with $\|v\|_{C^2(B)}\le1$, let $F=f+v$, and let $u'$ be another random solution on the same probability space. Then for every $\varepsilon\in(0,1)$
+$$\mathbb E|\psi_x(F)-\psi_x(u')|\le C_\rho\Big(\mathbb P\big(\|F-u'\|_{C^2(B)}>\varepsilon\big)+\varepsilon^{1/5}\Big).$$
+
+*Proof.* As $\psi_x$ is bounded, we may assume $\varepsilon\le\varepsilon_0(\rho)$. Let $Q=\varepsilon^{-1/40}$, $\beta=\varepsilon^{1/4}$, $\eta=\varepsilon^{1/2}$, $B''=B(x,\rho+3)$. Consider the events
+(1) $\|F\|_{C^2(B)}\le Q$; (2) $|F|+|\nabla F|\ge\beta$ on $B''$; (3) there are no $a,b\in B''$ with $|d(a,b)-\rho_n|\le\eta$, $F(a)=F(b)=0$, $\partial_\perp F(a)=\partial_\perp F(b)=0$; (4) $\|F-u'\|_{C^2(B)}\le\varepsilon$.
+
+*Probabilities.* (1) fails with probability at most $Ce^{-cQ^2}\le C\varepsilon$ (Fernique; the norm $\|f\|_{C^2(B)}$ has a Gaussian tail uniformly in $n$, by Lemma 3.1 and (3.1), see (4.1)). Suppose that (1) holds and (2) fails. Then at a point $z'$ of a fixed net of $B''$ with spacing $\beta/Q$ we have $|F(z')|,|\nabla F(z')|\le3\beta$. By Lemma 4.2(a) the probability is at most $C(Q/\beta)^2\beta^3=C\varepsilon^{1/5}$. Suppose that (1) holds and (3) fails. The set of pairs $(a,b)$ with $|d(a,b)-\rho_n|\le\eta$ has 4-dimensional volume at most $C\eta$ and is covered by $C\eta^{-3}$ balls of radius $\eta$ in $B''\times B''$; at the centre of one of them the four quantities in (3) are at most $CQ\eta$ in modulus (note $\rho_n>4$). By Lemma 4.2(b) the probability is at most $C\eta^{-3}(Q\eta)^4=CQ^4\eta=C\varepsilon^{2/5}$. (Adding the deterministic $v$ does not change bounds for densities.)
+
+*On the event (1)–(4)* let $u_s=F+s(u'-F)$, $0\le s\le1$. If $z\in B''$ and $u_s(z)=0$, then $|F(z)|\le\varepsilon$, so $|\nabla F(z)|\ge\beta-\varepsilon$ and $|\nabla u_s(z)|\ge\beta-2\varepsilon\ge\beta/2$. So the zero sets $\{u_s=0\}\cap B''$ move by the flow of the vector field $-(u'-F)\nabla u_s/|\nabla u_s|^2$, of speed at most $2\varepsilon/\beta=2\varepsilon^{3/4}$. Every closed nodal curve $\gamma\subset B(x,\rho+\frac52)$ of $F$ is carried to a closed nodal curve $\gamma'$ of $u'$ in the $2\varepsilon^{3/4}$-neighbourhood of $\gamma$, and conversely (reverse the flow). The diameters differ by at most $4\varepsilon^{3/4}<\eta$. If $\operatorname{diam}\gamma=d(a,b)$ with $a,b\in\gamma$, then the tangents of $\gamma$ at $a$ and $b$ are orthogonal to the geodesic through $a,b$, so $\partial_\perp F(a)=\partial_\perp F(b)=0$; by (3), $|\operatorname{diam}\gamma-\rho_n|>\eta$ for every closed nodal curve $\gamma\subset B''$ of $F$. So $\gamma\mapsto\gamma'$ is a bijection between the curves in $B(x,\rho+\frac52)$ of diameter $\le\rho_n$ that can contribute to $\psi_x(F)$ and to $\psi_x(u')$, and $|w_\gamma(x)-w_{\gamma'}(x)|\le C\varepsilon^{3/4}$. There are at most $C$ curves, so $|\psi_x(F)-\psi_x(u')|\le C\varepsilon^{3/4}$ on this event. $\square$
+
+*Tails of the mode expansion.* By Lemma 3.1 and interior elliptic estimates for $\Delta u=-u$,
+$$\|E_k\|_{C^2(B)}\le\frac{C_\rho^{|k|}}{|k|!}\quad(|k|\le n),\qquad\text{so for }f_{\le K}:=\sum_{|k|\le K}a_kE_k:\quad\mathbb E\|f-f_{\le K}\|_{C^2(B)}\le C_\rho4^{-K}\quad(K\ge0). \tag{4.1}$$
+
+**Corollary 4.4.** $\big\|\psi_x(f)-\mathbb E[\psi_x(f)\,|\,\mathcal G_K^x]\big\|_2\le\epsilon_K:=C_\rho2^{-K/10}$ for all $K\ge0$ and $n\in[n_0(\rho),\infty]$.
+
+*Proof.* The left side is at most $\|\psi_x(f)-\psi_x(f_{\le K})\|_2$, because $\psi_x(f_{\le K})$ is $\mathcal G^x_K$-measurable. (For $n<\infty$, $f_{\le K}\in\mathcal H_n$ is again a solution.) Use Lemma 4.3 with $v=0$, $u'=f_{\le K}$, $\varepsilon=2^{-K}$, Markov's inequality with (4.1), and $|\psi_x|\le C$. $\square$
+
+---
+
+## 5. Rotation invariant local functionals
+
+$J_q$ denotes the projection of $L^2$ (of the probability space generated by $f$) onto the Wiener chaos of order $q$, and $:\cdot:$ the Wick product (for complex linear combinations of Gaussian variables). In this section $n<\infty$.
+
+**Proposition 5.1.** Let $2\le n<\infty$ and let $\psi_x(u)$ be a Borel function of $(x,u)\in X\times\mathcal H_n$ (defined for almost all $u$) such that $\psi_{\iota x}(u)=\psi_x(u\circ\iota)$ for all isometries $\iota$ of $X$, and $\psi_x(-u)=\psi_x(u)$. Let $\epsilon_0\ge\epsilon_1\ge\dots$ be such that $\|\psi_x(f)\|_2\le\epsilon_0$, $\|\psi_x(f)-\mathbb E[\psi_x(f)|\mathcal G_K^x]\|_2\le\epsilon_K$ for $K\ge1$, and
+$$S:=\epsilon_0+\sum_{i\ge0}2^{8(i+1)}\epsilon_{2^i}<\infty .$$
+Let $N=\int_X\psi_x(f)\,dx$,
+$$A_k=\mathbb E\big[\psi_x(f):\!\overline{a_{k_1}}\,\overline{a_{k_2}}\,\overline{a_{k_3}}\,\overline{a_{k_4}}\!:\big]\ (k\in\mathbb Z^4,|k|_\infty\le n),\qquad b=\frac1{4!}\sum_kA_k\,i^{\,k_1+k_2-k_3-k_4}.$$
+Then with absolute constants $C$:
+(a) $\sum_{q\ge6}\|J_qN\|_2^2\le CS^2n^2$;
+(b) $\|J_4N-b\,h_n\|_2^2\le CS^2n^2$, and $\big|\|J_4N\|_2^2-576\,b^2n^2\log n\big|\le CS^2n^2$; $|b|\le CS$;
+(c) $J_qN=0$ for odd $q$; if in addition $\psi_x(tu)=\psi_x(u)$ for all real $t\ne0$, then $J_2N=0$.
+
+*Proof.* By the invariance the law of $\psi_x(f)$ and the numbers $A_k$ do not depend on $x$ or on the frame $e$. $J_qN=\int_XJ_q\psi_xdx$.
+
+(c) $J_q\psi_x$ is multiplied by $(-1)^q$ under $f\mapsto-f$. So $J_qN=0$ for odd $q$. $J_2N$ is of the form $\langle Mf,f\rangle-\operatorname{tr}M$ with a symmetric $M$ that commutes with the rotations; $\mathcal H_n$ is irreducible, so $M=\beta I$, and $\beta\,\mathbb E(|f|^2-2n-1)^2=\mathbb E[N(|f|^2-2n-1)]=0$, if $N$ is a function of $f/|f|$, which is independent of $|f|$.
+
+(a) Let $\Delta_0(x)=\mathbb E[\psi_x|\mathcal G_1^x]$ and $\Delta_i(x)=\mathbb E[\psi_x|\mathcal G_{2^i}^x]-\mathbb E[\psi_x|\mathcal G_{2^{i-1}}^x]$ for $i\ge1$. This vanishes if $2^{i-1}\ge n$; $\psi_x=\sum_i\Delta_i(x)$, $\|\Delta_0\|\le\epsilon_0$ and $\|\Delta_i\|_2\le\epsilon_{2^{i-1}}$. Let $J_{\ge6}=\sum_{q\ge6}J_q$. By Corollary 3.4 and the Cauchy–Schwarz inequality, $|\mathbb EJ_{\ge6}\Delta_i(x)J_{\ge6}\Delta_i(y)|\le\min(1,C_12^iD^{-1/2})^6\|\Delta_i\|_2^2$. So by Lemma 3.5
+$$\Big\|\int_XJ_{\ge6}\Delta_i(x)dx\Big\|_2^2\le\iint|\mathbb EJ_{\ge6}\Delta_i(x)J_{\ge6}\Delta_i(y)|\,dx\,dy\le C\,|X|\,2^{4i}\|\Delta_i\|_2^2 .$$
+Taking square roots and summing over $i$ gives $\|J_{\ge6}N\|_2\le Cn(\epsilon_0+\sum_{i\ge1}4^i\epsilon_{2^{i-1}})\le CSn$.
+
+(b) *Step 1: the coefficients.* Since the $a_k$, $|k|\le n$, are orthonormal in the sense of (3.1), $J_4\psi_x=\frac1{4!}\sum_kA_k:\!a_{k_1}a_{k_2}a_{k_3}a_{k_4}\!:$ and $\|J_4\psi_x\|^2=\frac1{4!}\sum_k|A_k|^2$. The conditional expectation given $\mathcal G_K^x$ keeps the terms with $|k|_\infty\le K$. So $\sum_{2^{i-1}<|k|_\infty\le2^i}|A_k|^2=4!\|J_4\Delta_i\|^2\le24\,\epsilon_{2^{i-1}}^2$ for $i\ge1$, and $\sum_{|k|_\infty\le1}|A_k|^2\le24\epsilon_0^2$. There are at most $(2^{i+1}+1)^4$ terms in each sum, so by Cauchy–Schwarz
+$$\sum_k|A_k|(1+|k|_\infty)^6\le C\Big(\epsilon_0+\sum_{i\ge1}2^{2i}2^{6i}\epsilon_{2^{i-1}}\Big)\le CS. \tag{5.1}$$
+In particular $|b|\le CS$.
+
+*Step 2: the covariance.* Let $D=D(x,y)\ge1$ and use the frames $e,e'$ of Section 3 at $x$ and $y$. By Wick's formula and the symmetry of $A$,
+$$\Gamma(x,y):=\mathbb E\,J_4\psi_x\,J_4\psi_y=\frac1{4!}\sum_{k,l}A_k\overline{A_l}\prod_{s=1}^4t_{k_sl_s} .$$
+Let $m=\max(1,|k|_\infty,|l|_\infty)$. If $m^2\le c_0D$, then $|\prod t_{k_sl_s}-\prod\varpi_{k_s-l_s}|\le Cm^2D^{-3}$ by Lemma 3.3(b). If $m^2>c_0D$, then this difference is at most $C\le Cm^6D^{-3}$, since $|t_{kl}|\le1$ and $|\varpi|\le|\omega|\le C$. With (5.1) we may replace $t$ by $\varpi$ with an error at most $CS^2D^{-3}$. Next,
+$$\prod_s\varpi_{k_s-l_s}=2^{-4}\sum_{\varsigma\in\{\pm1\}^4}\omega^{p}\,\overline\omega^{\,4-p}\prod_si^{\varsigma_sk_s}\overline{\prod_si^{\varsigma_sl_s}},\qquad p=p(\varsigma)=\#\{s:\varsigma_s=1\}.$$
+Let $\beta(\varsigma)=\sum_kA_k\prod_si^{\varsigma_sk_s}$; it depends only on $p(\varsigma)$, and $\beta(\varsigma)=24b$ if $p(\varsigma)=2$. There are six such $\varsigma$, and $\frac1{4!}\cdot\frac6{16}\cdot(24b)^2=9b^2$. Hence, with constants $\beta_1,\beta_2$ that do not depend on $x,y$, $|\beta_1|,|\beta_2|\le CS^2$,
+$$\Gamma(x,y)=9b^2|\omega|^4+\operatorname{Re}\big(\beta_1|\omega|^2\omega^2+\beta_2\,\omega^4\big)+O(S^2D^{-3})\qquad(D\ge1). \tag{5.2}$$
+
+*Step 3: integration.* $\|J_4N\|^2=|X|\int_X\Gamma(x,y)dy$. The part $\{D<1\}$ of $X$ has area $\le C$, and $|\Gamma|\le\epsilon_0^2$ there. For $D\ge1$ use $dy=2\pi\nu^2\sin\theta\,d\theta$, $D=\nu\sin\theta$ and Lemma 3.3(a). First $\int_{D\ge1}D^{-3}dy\le2\pi\nu^{-1}\int_{\sin\theta\ge1/\nu}\sin^{-2}\theta\,d\theta\le C$. Next $|\omega|^4=\frac4{\pi^2D^2}(1+O(\frac1D))$ and
+$$\int_{D\ge1}\frac{4}{\pi^2D^2}dy=\frac8\pi\int_{\sin\theta\ge1/\nu}\frac{d\theta}{\sin\theta}=\frac{16}\pi\log n+O(1).$$
+Finally $|\omega|^2\omega^2=\frac4{\pi^2D^2}(e^{-2i\Psi}+O(\frac1D))$, $\omega^4=\frac4{\pi^2D^2}(e^{-4i\Psi}+O(\frac1D))$ with $\Psi'(\theta)=n+\frac12$, and one integration by parts gives $\big|\int_{\sin\theta\ge1/\nu}\frac{e^{-2i\Psi}}{\sin\theta}d\theta\big|\le\frac1{2n+1}\big(2\nu+\int_{\sin\theta\ge1/\nu}\frac{|\cos\theta|}{\sin^2\theta}d\theta\big)\le C$, and the same for $e^{-4i\Psi}$. Altogether
+$$\|J_4N\|^2=4\pi\nu^2\Big(9b^2\cdot\frac{16}\pi\log n+O(S^2)\Big)=576\,b^2n^2\log n+O(S^2n^2).$$
+
+*Step 4.* Let $\psi^\circ_x=\psi_x-bH_4(f(x))$. As $f(x)=a_0(x)$, $H_4(f(x))=\,:\!a_0^4\!:$ is $\mathcal G_0^x$-measurable, belongs to the chaos of order 4, and has the coefficients $A_k=4!$ for $k=0$ and $0$ otherwise. So $\psi^\circ$ satisfies the hypotheses with $\epsilon_K$ unchanged for $K\ge1$ and $\epsilon_0^\circ\le\epsilon_0+5|b|\le CS$, and its number $b$ is $b^\circ=b-b=0$. By Step 3, $\|J_4N-bh_n\|^2=\|J_4\int\psi^\circ\|^2\le CS^2n^2$. $\square$
+
+---
+
+## 6. The number $b_\rho$ and plane waves
+
+For $n\in[n_0(\rho),\infty]$ let $\psi$ be the functional of Section 4, and let $A_k^{(n)}$ $(k\in\mathbb Z^4)$ and $b^{(n)}$ be defined as in Proposition 5.1 (for $n=\infty$ with $f=g$, $x=0$). For $k\in\mathbb Z^4$ with $|k|_\infty=M\ge1$ the Wick product in $A_k$ is orthogonal to $L^2(\mathcal G_{M-1}^x)$, so by Corollary 4.4
+$$|A^{(n)}_k|\le5\,\epsilon_{|k|_\infty-1}\le C_\rho2^{-|k|_\infty/10}\qquad(n_0(\rho)\le n\le\infty); \tag{6.1}$$
+the series for $b^{(\infty)}$ converges absolutely. The same bound holds for $\sigma^{(n)}_k:=\mathbb E[\psi_x(f)(|a_k|^2-1)]$, $k\in\mathbb Z$. By rotation about $x$, $A_k=0$ unless $k_1+\dots+k_4=0$; with $a_{-k}=(-1)^k\overline{a_k}$ this shows that $b^{(n)}$ is real.
+
+**Lemma 6.1.** $\sum_{k\in\mathbb Z}\sigma_k^{(\infty)}=0$, and $|b^{(n)}-b^{(\infty)}|\le C_\rho n^{-1/20}$ for $n_0(\rho)\le n<\infty$.
+
+*Proof.* *Step 1: convergence of the modes.* For $n<\infty$ let $E_k^{(n)}$ be the functions $E_k\circ\exp_x$ on $\mathbb R^2$. We claim
+$$\sum_{|k|\le n}\|E_k^{(n)}-E_k^{(\infty)}\|_{C^2(B(0,\rho+6))}\le C_\rho n^{-2}. \tag{6.2}$$
+Let $0\le k\le n$, $w=y_1+iy_2$, $z=y_1^2+y_2^2$. From $P_n^{(k)}(\cos\theta)=\frac{(n+k)!}{2^kk!(n-k)!}\,{}_2F_1(k-n,n+k+1;k+1;\sin^2\frac\theta2)$,
+$$E_k^{(n)}(y)=c_{n,k}\frac{(w/2)^k}{k!}\,s_n(z)^kF_{n,k}(z),\qquad c_{n,k}=\prod_{l=1}^k\Big(1-\frac{l(l-1)}{\nu^2}\Big)^{1/2},\quad s_n(z)=\frac{\nu\sin(\sqrt z/\nu)}{\sqrt z},$$
+$$F_{n,k}(z)=\sum_{m\ge0}\frac{(-1)^m}{m!\,(k+1)_m}\prod_{i=0}^{m-1}\Big(1-\frac{(k+i)(k+i+1)}{\nu^2}\Big)^{+}\Big(\nu\sin\frac{\sqrt z}{2\nu}\Big)^{2m},$$
+and $E_k^{(\infty)}=\frac{(w/2)^k}{k!}\sum_m\frac{(-1)^m(z/4)^m}{m!(k+1)_m}$. These formulas extend to complex $y_1,y_2$. For $|y_1|,|y_2|\le\rho+8$ we have $|s_n(z)-1|\le C_\rho\nu^{-2}$, $|(\nu\sin\frac{\sqrt z}{2\nu})^2-\frac z4|\le C_\rho\nu^{-2}$, $0\le1-c_{n,k}\le k^3\nu^{-2}$, and the product over $i$ differs from $1$ by at most $m(k+m)^2\nu^{-2}$. So $|E_k^{(n)}(y)-E_k^{(\infty)}(y)|\le\frac{C_\rho^{k}(1+k)^3}{k!}\nu^{-2}$ there. Cauchy's estimates give the same for derivatives, and (6.2) follows; for $k<0$ use $E_{-k}=(-1)^k\overline{E_k}$.
+
+*Step 2: convergence of $\psi$.* Take the same variables $a_k$ for $g$ and for $f=f^{(n)}$ ($|k|\le n$). By (6.2) and (4.1), $\mathbb E\|f^{(n)}\circ\exp_x-g\|_{C^2(B(0,\rho+5))}\le C_\rho n^{-2}$. We claim that
+$$\mathbb E|\psi_x(f^{(n)})-\psi_0(g)|\le C_\rho n^{-1/5}. \tag{6.3}$$
+This is proved as Lemma 4.3 with $F=g$, $u'=f^{(n)}\circ\exp_x$, $\varepsilon=1/n$ (that $u'$ is a solution was used there only for the boundedness of $\psi_x(u')$, which holds by Lemma 4.1). The only change is that $\psi_x(f^{(n)})$ is computed with the distances and areas of $X_n$, which in the coordinates $\exp_x$ differ from the Euclidean ones on $B(0,\rho+5)$ by $O(n^{-2})$, and with $\rho_n=\rho\sqrt{1+1/n}$ instead of $\rho$. So the diameters of corresponding curves, compared with $\rho_n$ and $\rho$, differ by at most $4\varepsilon^{3/4}+C_\rho/n<\eta=n^{-1/2}$ for large $n$, and the weights by $C_\rho n^{-3/4}$.
+
+*Step 3.* By (6.3) and boundedness, $|A_k^{(n)}-A_k^{(\infty)}|\le5\|\psi_x(f^{(n)})-\psi_0(g)\|_2\le C_\rho n^{-1/10}$, and the same for $\sigma_k$. With (6.1), $|b^{(n)}-b^{(\infty)}|\le C_\rho\sum_k\min(n^{-1/10},2^{-|k|_\infty/10})\le C_\rho n^{-1/10}(1+\log n)^4$. For $n<\infty$, $\sum_{|k|\le n}\sigma^{(n)}_k=\mathbb E[\psi_x(f)(|f|^2-2n-1)]=0$, since $\psi_x(f)$ is a function of $f/|f|$. Let $n\to\infty$ (dominated convergence by (6.1)). $\square$
+
+**Lemma 6.2.** For $0<|T|\le\frac14$: $\nu_\rho(T)=\nu_\rho(0)+\frac38b^{(\infty)}T^4+O_\rho\big(T^6\log^3\frac1{|T|}\big)$. In particular the limit in Theorem 1(a) exists and $b_\rho=b^{(\infty)}$.
+
+*Proof.* Let $w=w^\varphi$, $w(y)=\cos(y_1+\varphi)$. This is a solution with $\|w\|_{C^2}\le1$. The field $G_T=g+Tw$ (with random $\varphi$) is stationary, and $\int_{\mathbb R^2}w_\gamma(x)dx=1$ for every closed nodal curve; comparing $\int_{\{|x|<R\}}\psi_x(G_T)dx$ with the number of curves in slightly smaller and larger discs and letting $R\to\infty$ we get $\nu_\rho(T)=\mathbb E\psi_0(G_T)$ (almost surely all components of $\{G_T=0\}$ of finite diameter are closed nodal curves, by Bulinskaya's lemma). By the Jacobi–Anger formula $w=\sum_kw_kE_k$ with $w_k=\frac12(e^{i\varphi}i^k+e^{-i\varphi}i^{-k})$, $|w_k|\le1$. Let $m\ge1$ and $w_{\le m}=\sum_{|k|\le m}w_kE_k$. By (4.1), $\|w-w_{\le m}\|_{C^2(B)}\le C_\rho4^{-m}$. Lemma 4.3 for fixed $\varphi$, $v=Tw$, $u'=g+Tw_{\le m}$, $\varepsilon=C_\rho4^{-m}$ gives
+$$|\mathbb E\psi_0(g+Tw)-\mathbb E\psi_0(g+Tw_{\le m})|\le C_\rho2^{-m/3}.$$
+By the Cameron–Martin formula, $\mathbb E\psi_0(g+Tw_{\le m})=\mathbb E\big[\psi_0(g)\exp(TY-\frac{T^2}2V)\big]$ with $Y=\sum_{|k|\le m}w_k\overline{a_k}$ (real) and $V=\sum_{|k|\le m}|w_k|^2\le2m+1$. The exponential equals $\sum_q\frac{T^q}{q!}:\!Y^q\!:$ in $L^2$, with $\|:\!Y^q\!:\|_2=\sqrt{q!}\,V^{q/2}$. Hence, if $T^2(2m+1)\le\frac12$,
+$$\mathbb E\psi_0(g+Tw_{\le m})=\sum_{q\le5}\frac{T^q}{q!}\sum_{|k|_\infty\le m}\mathbb E\big[\psi_0(g):\!\overline{a_{k_1}}\cdots\overline{a_{k_q}}\!:\big]w_{k_1}\cdots w_{k_q}+O_\rho\big((T^2m)^3\big).$$
+Average over $\varphi$. In $w_{k_1}\cdots w_{k_q}=2^{-q}\sum_{\varsigma\in\{\pm1\}^q}e^{i\varphi\sum\varsigma_s}i^{\sum\varsigma_sk_s}$ only the terms with $\sum\varsigma_s=0$ remain; so odd $q$ do not contribute. For $q=2$ we get $\frac{T^2}2\cdot\frac12\sum_{|k_1|,|k_2|\le m}\mathbb E[\psi_0:\!\overline{a_{k_1}}\,\overline{a_{k_2}}\!:]\,i^{k_1-k_2}=\frac{T^2}4\sum_{|k|\le m}\sigma_k^{(\infty)}$, because only $k_2=-k_1$ contributes and $\overline{a_k}\,\overline{a_{-k}}\,i^{2k}=|a_k|^2$. By Lemma 6.1 and (6.1) this is $O_\rho(T^22^{-m/10})$. For $q=4$ there are $6$ sign patterns, and by symmetry we get $\frac{T^4}{4!}\cdot\frac6{16}\sum_{|k|_\infty\le m}A_k^{(\infty)}i^{k_1+k_2-k_3-k_4}=\frac38T^4\big(b^{(\infty)}+O_\rho(2^{-m/20})\big)$ by (6.1). Choose $m=\lceil100\log\frac1{|T|}\rceil$ (for $|T|$ small; for the other $T$ the claim is trivial). $\square$
+
+*Remark (spectral form).* Let $\nu_\rho[\mu]$ be the density of the components of diameter $\le\rho$ for the stationary Gaussian field with spectral measure $\mu$, and $\mu_0$ the uniform measure on the unit circle. In the same way $\nu_\rho[(1-\tau)\mu_0+\frac\tau2(\delta_e+\delta_{-e})]=\nu_\rho(0)+3b_\rho\tau^2+o(\tau^2)$. So $576b_\rho^2=16\kappa_\rho^2$, where $\kappa_\rho$ is the second derivative of this density at $\tau=0$. This is the form of the heuristic prediction L2 in `catalog/recheck/sweep2_C2.md`, which is thus a theorem for components of bounded size.
+
+---
+
+## 7. Central limit theorem for $h_n$
+
+**Lemma 7.1.** $\|h_n\|_2^2=576\,n^2\log n+O(n^2)$, and the Wasserstein distance between the law of $h_n/\|h_n\|_2$ and the standard normal law is at most $C/\sqrt{\log n}$, $n\ge2$.
+
+(Known: D. Marinucci, I. Wigman, *On nonlinear functionals of random spherical eigenfunctions*, Comm. Math. Phys. 327 (2014) 849–872, with a better rate. A short proof is included to keep the note self-contained.)
+
+*Proof.* The first claim is Proposition 5.1(b) for $\psi_x=H_4(f(x))$, $b=1$. Let $\mathfrak e_x=K(x,\cdot)\in\mathcal H_n$, a unit vector with $\langle\mathfrak e_x,\mathfrak e_y\rangle=K(x,y)$ and $\langle f,\mathfrak e_x\rangle=f(x)$. Then $h_n=I_4(\mathfrak g)$, $\mathfrak g=\int_X\mathfrak e_x^{\otimes4}dx$, $\|\mathfrak g\|^2=\frac1{24}\|h_n\|_2^2$. By the fourth moment theorem of Nualart and Peccati in the form of Nourdin and Peccati (*Normal Approximations with Malliavin Calculus*, Cambridge 2012, Theorem 5.2.6 and (5.2.6)) the Wasserstein distance is at most $C\max_{r=1,2,3}\|\mathfrak g\otimes_r\mathfrak g\|\,\|\mathfrak g\|^{-2}$, and $\|\mathfrak g\otimes_1\mathfrak g\|=\|\mathfrak g\otimes_3\mathfrak g\|$.
+*$r=3$:* $\mathfrak g\otimes_3\mathfrak g=\iint K(x,y)^3\mathfrak e_x\otimes\mathfrak e_y\,dxdy$, considered as an operator on $\mathcal H_n$, commutes with $SO(3)$, so it is a multiple of the identity; its trace is $\iint K^4=\|\mathfrak g\|^2$. Hence $\|\mathfrak g\otimes_3\mathfrak g\|^2=\|\mathfrak g\|^4/(2n+1)$.
+*$r=2$:* $\|\mathfrak g\otimes_2\mathfrak g\|^2=\int_{X^4}K(x_1,x_2)^2K(x_2,x_3)^2K(x_3,x_4)^2K(x_4,x_1)^2=\operatorname{tr}\mathcal M^4$ with the integral operator $\mathcal M$ on $L^2(X)$ with kernel $K^2$. It is self-adjoint with norm at most $\sup_x\int K(x,y)^2dy=\frac{4\pi\nu^2}{2n+1}\le Cn$, and $\operatorname{tr}\mathcal M^2=\iint K^4=\|\mathfrak g\|^2$. So $\|\mathfrak g\otimes_2\mathfrak g\|^2\le Cn^2\|\mathfrak g\|^2\le\frac{C}{\log n}\|\mathfrak g\|^4$. $\square$
+
+---
+
+## 8. Proof of Theorem 1
+
+(a) is Lemma 6.2. Let $n\ge n_0(\rho)$. By Lemma 4.1 the functional $\psi$ of Section 4 satisfies the invariance hypotheses of Proposition 5.1, including $\psi_x(tu)=\psi_x(u)$, and by Corollary 4.4 its number $S$ is bounded by $C_\rho$. Also $N:=\int_X\psi_x(f)dx=N_\rho(f_n)$ almost surely. By Proposition 5.1,
+$$N_\rho(f_n)-\mathbb EN_\rho(f_n)=J_4N+\sum_{q\ge6}J_qN=b^{(n)}h_n+R_n',\qquad\mathbb E|R_n'|^2\le C_\rho n^2,$$
+$$\operatorname{Var}N_\rho(f_n)=\|J_4N\|^2+\sum_{q\ge6}\|J_qN\|^2=576\,(b^{(n)})^2n^2\log n+O_\rho(n^2).$$
+By Lemmas 6.1, 6.2 and 7.1, $|b^{(n)}-b_\rho|\,\|h_n\|_2\le C_\rho n^{-1/20}\,n\sqrt{\log n}\le C_\rho n$, and $|(b^{(n)})^2-b_\rho^2|\,n^2\log n\le C_\rho n^2$. This proves (b) and (c) for $n\ge n_0(\rho)$; for smaller $n$ all quantities are bounded, since $N_\rho(f_n)\le n^2$ by Courant's theorem.
+(d) Let $b_\rho\ne0$, $\mathsf s=\sqrt{\operatorname{Var}N_\rho(f_n)}$. By (b), $\|(N_\rho-\mathbb EN_\rho)-b_\rho h_n\|_2\le Cn$ and so $|\mathsf s-|b_\rho|\|h_n\|_2|\le Cn$. Since $\|h_n\|_2\ge cn\sqrt{\log n}$, the normalized variable differs from $\operatorname{sgn}(b_\rho)h_n/\|h_n\|_2$ by at most $C/\sqrt{\log n}$ in $L^2$. Now use Lemma 7.1. The correlation with $h_n$ is $\operatorname{sgn}b_\rho+O(1/\sqrt{\log n})$. $\square$

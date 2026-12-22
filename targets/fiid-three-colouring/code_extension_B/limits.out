@@ -5,10 +5,6 @@
 (d,k)=(10,5): for every activation strategy h >= 0 fails before s_1 = 0.918, and B >= 1.001 S > 0 as long as h >= 0 (step 1/1000)
 (d,k)=(14,6): for every activation strategy h >= 0 fails before s_1 = 0.765, and B >= 1.313 S > 0 as long as h >= 0 (step 1/1000)
 (d,k)=(19,7): for every activation strategy h >= 0 fails before s_1 = 0.648, and B >= 2.084 S > 0 as long as h >= 0 (step 1/1000)
-
-real	8m6.841s
-user	1m59.271s
-sys	0m1.768s
 (d,k)=(11,5): for every activation strategy h >= 0 fails before s_1 = 0.555, and B >= 3.301 S > 0 as long as h >= 0 (step 1/1000)
 (d,k)=(12,5): for every activation strategy h >= 0 fails before s_1 = 0.419, and B >= 4.995 S > 0 as long as h >= 0 (step 1/1000)
 (d,k)=(13,5): for every activation strategy h >= 0 fails before s_1 = 0.336, and B >= 6.481 S > 0 as long as h >= 0 (step 1/1000)
@@ -18,3 +14,4 @@ sys	0m1.768s
 (d,k)=(17,6): for every activation strategy h >= 0 fails before s_1 = 0.404, and B >= 6.909 S > 0 as long as h >= 0 (step 1/1000)
 (d,k)=(18,6): for every activation strategy h >= 0 fails before s_1 = 0.352, and B >= 8.394 S > 0 as long as h >= 0 (step 1/1000)
 (d,k)=(19,6): for every activation strategy h >= 0 fails before s_1 = 0.310, and B >= 9.819 S > 0 as long as h >= 0 (step 1/1000)
+(d,k)=(5,3): for every activation strategy h >= 0 fails before s_1 = 247/1000 = 0.2470, and B >= 2.276 S > 0 as long as h >= 0 (step 1/1000, c rounded down)

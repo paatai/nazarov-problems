@@ -53,6 +53,9 @@ So improving Theorem C to M_n = O(log n), which is necessary by (a), needs infor
 3. Compact subsets of Lipschitz graphs with small slope: the first moment of two references is of size (slope) x (their scale), and gives costs of order (slope)^2 (scale/r) without a sign for far nodes. Stops for the same reason.
 4. Improving Theorem C first: stops at (2.5)(iii).
 5. A counterexample: see section 5.
+6. [heuristic] The geometry itself does not seem to be the obstacle, if a local law in time windows is given. With two references at scale A on both sides of x_k, a node in the bad cone at distance r costs about (A/r)^2. If every window contains about the expected number of nodes in each region, then a window without a node within A of x_k has length about 1/mu(D(x_k,A)), and costs about
+   sum over dyadic r >= A of (mu(D(x_k,r))/mu(D(x_k,A))) (A/r)^2. This is bounded if mu(D(x_k,r)) <= C (r/A)^{2-delta} mu(D(x_k,A)), for example on the boundary of a square or of a convex set (exterior angles at least pi give growth at most linear). Where the exterior is a narrow inlet at x_k, mu grows faster than r^2, and references with more vanishing moments, or with a tilted first moment, would be needed.
+   So the missing point is the local law itself: the numbers of nodes in the relevant regions during every such time window.
 
 ## 4. The exact list of what remains open in N162
 

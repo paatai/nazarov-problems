@@ -4579,17 +4579,45 @@ problems:
   year: 2006
   literature_status: UNCLEAR
   solution_citation: ''
-  our_status: No progress yet.
+  our_status: 'verified (passed hostile audit and blind reconstruction) — solved: yes. One explicit formula treats both classes of majorants and their products. If Λ is a locally finite set of real numbers (repetitions allowed), Ω ≥ 0 is a Lipschitz function with ∫ Ω(x) dx/(1 + x²) < ∞, and σ > D*(Λ), the exterior Beurling–Malliavin density with D*(ℤ) = 1, then there is a non-zero f ∈ L² with spectrum in [0, σ] that vanishes on Λ and satisfies |f| ≤ e^{−Ω}. For Λ = ∅ this is Theorem BM1, for Ω = 0 the hard half of Theorem BM2, and the condition on σ is sharp. The proof uses neither BM1 nor the multiplier theorem: every prescribed or auxiliary zero t is compensated at its own distance L(t), and one lemma on the scale function L serves both classes. The same method gives the version for weights of finite energy with prescribed zeros, and a criterion, directly in terms of Ω, for the full admissibility of the smoothed majorants e^{−P_ε*Ω} (of e^{−Ω} itself under the local regularity condition of Koosis): the dyadic intervals on which Ω is heavy form a short family. The two theorems are classical (Beurling and Malliavin); according to Khabibullin (2011) no proof of the second one without the multiplier theorem was known, and Redheffer (1977) doubted that an elementary one would be found. The common proof and the criterion are new as far as we can tell. The question asks for a method, so that it is answered is a judgement. Open, but not part of the question: the critical value σ = D*(Λ), arbitrary majorants without smoothing or regularity, model spaces and several variables'
   openness_file: catalog/openness/E2_approx_fourier.md
   status_refs:
   - label: N. Makarov, A. Poltoratski, Invent. Math. 180 (2010) — Toeplitz-kernel approach to Beurling–Malliavin theory; BM1 remains a necessary step for BM2
     url: https://doi.org/10.1007/s00222-010-0234-2
     locator: §1
+  - label: R. M. Redheffer, Adv. Math. 24 (1977) — calls the multiplier theorem indispensable for the completeness interval and doubts that an elementary proof of the second theorem will be found
+    url: https://doi.org/10.1016/S0001-8708(77)80002-9
+    locator: remark after Theorem 78
+  - label: B. N. Khabibullin, Completeness of systems of exponentials and uniqueness sets (monograph in Russian, Ufa, 2011) — all known proofs of the second theorem use the multiplier theorem
+    url: https://matem.anrb.ru/bsuconf/2010/khabib.pdf
+    locator: pp. 40–41
+  - label: B. N. Khabibullin, G. R. Talipova, F. B. Khabibullin, St. Petersburg Math. J. 26 (2015) — dual criterion for the zero sets of functions of exponential type bounded on the real line
+    url: https://doi.org/10.1090/S1061-0022-2015-01340-X
+    locator: Theorem 1; §6
+  - label: P. Koosis, Ann. Sci. École Norm. Sup. 16 (1983) — necessary and sufficient condition for the full admissibility of even positive majorants, in terms of the existence of a suitable larger weight
+    url: https://doi.org/10.24033/asens.1453
+    locator: §3
   - label: A. Poltoratski, Ann. of Math. 178 (2013) — the type problem; gives one criterion for both classes of majorants when they are prescribed at the integers only
     url: https://doi.org/10.4007/annals.2013.178.3.4
     locator: Thm 4 (numbering of arXiv:1006.1840)
   - label: P. Koosis, Ukrainian Math. J. 46 (1994) — deduces the multiplier theorem from the estimate for logarithmic sums over the integers
     url: https://doi.org/10.1007/BF01062238
+  target: beurling-malliavin-common-method
+  progress: full
+  result: solved
+  short_title: 'One formula for both Beurling–Malliavin theorems: majorants e^{−Ω} and majorants vanishing on a discrete set, without the multiplier theorem'
+  keywords:
+  - Beurling-Malliavin theorems
+  - admissible majorants
+  - multiplier theorem
+  - completeness of exponentials
+  - radius of completeness
+  - Beurling-Malliavin density
+  - prescribed real zeros
+  - Hilbert transform
+  - Paley-Wiener spaces
+  - logarithmic integral
+  recorded: '2026-12-22 00:56 PT'
 - id: N151
   slug: real-variable-proof-of-the-beurling-malliavin-en
   title: Real-variable proof of the Beurling–Malliavin "energy" theorem

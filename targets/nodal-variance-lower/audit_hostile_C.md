@@ -80,6 +80,10 @@ $$\operatorname{Var}J_4N_\rho(f_n)=8\pi\nu_n^2\cdot2\pi\nu_n^2\int_{C/n}^{\pi/2}
 
 *Consequences.* (i) The power of the logarithm is at most $1$. If $\nu^{(4)}(0)\ne0$, the order of $\operatorname{Var}N_\rho(f_n)$ is exactly $n^2\log n$; if $\nu^{(4)}(0)=0$, the variance is $o(n^2\log n)$. (ii) $\nu^{(4)}(0)$ can be computed by simulation of a random plane wave plus $T\cos y_1$; see Section 4. (iii) The same formula with $\nu$ for *all* components is the natural candidate for the coefficient of $n^2\log n$ in $\operatorname{Var}N(f_n)$. This is only a heuristic: the stability estimate fails for large components.
 
+*Lead (not proved): the logarithm is really present for $\rho$ slightly larger than $2j$.* Let $\epsilon=\rho-2j\downarrow0$. A component of diameter $\le2j+\epsilon$ is nearly a circle, and in the modes $\zeta_i$ centred at the critical point inside it this means: $\zeta_i\approx0$ for the $K=K(\epsilon)$ modes with $|i|=1$, with $|i|$ even and $J_{|i|}(j)\gtrsim\epsilon$, or with $|i|$ odd and $J_{|i|}(j)\gtrsim\sqrt\epsilon$ (odd modes change the diameter only to second order), while $\zeta_0^2\approx K$ because the condition is homogeneous; the other modes are free. Here $K\to\infty$, and about two thirds of the confined modes are even. For $X=\sum w_i\zeta_i\approx w_0\zeta_0$ and $\sigma^2=\sum w_i^2$ over the confined modes one gets, as $\epsilon\to0$,
+$$\frac{[T^4]\nu_\rho}{\nu_\rho(0)}\approx\Big\langle\frac{w_0^4K^2}{24}-\frac{w_0^2K\sigma^2}4+\frac{\sigma^4}8\Big\rangle_\phi=\frac{2p^2-4p+1}{32}K^2,\qquad w_0=\cos\phi,\quad\sigma^2=K\big(p\cos^2\phi+(1-p)\sin^2\phi\big),$$
+where $p$ is the proportion of the even modes ($p\approx\frac23$). This is negative for all $p\in[\frac12,1]$. So $b_4(\rho)/\nu_\rho(0)\to-\infty$ is to be expected as $\rho\downarrow2j$, and then $\operatorname{Var}N_\rho(f_n)$ has the exact order $n^2\log n$ for these $\rho$. A proof needs a quantitative form of the confinement and the relative insensitivity to the high modes.
+
 ## 4. Numerical tests (`code_audit_C/`)
 
 | File | Test | Result |

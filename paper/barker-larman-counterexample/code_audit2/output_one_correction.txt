@@ -12,3 +12,4 @@ Printed:  old = sup|E'| and new = sup|bar E'| over one period, ratio = new/old, 
           wrong sign: |new/old| at four points if hat b is replaced by -hat b (it must be about 2).
 
 N= 6 p=1 sigma=+1 delta=0.02 zeta=0.004  : old 4.34e-26 new 1.002e-27 ratio 0.0231 ratio/zeta 5.774 | |new-(-L')|/new 5.12e-12 | (ii)/old 1.06e-30 | leaving 8.05e-57
+N= 6 p=1 sigma=+1 delta=0.02 zeta=0.001  : old 4.34e-26 new 2.516e-28 ratio 0.005796 ratio/zeta 5.796 | |new-(-L')|/new 1.33e-9 | (ii)/old 1.76e-30 | leaving 4.68e-57 | wrong sign: ratio 2.002

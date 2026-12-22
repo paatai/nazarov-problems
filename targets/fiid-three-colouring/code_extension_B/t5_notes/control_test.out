@@ -1,0 +1,7 @@
+(5,3): 400 random controls: max(h-phi) = 0.00e+00, min(B-b) = 0.000, longest survival s = 0.246 (phi<0 from 0.248)
+(7,4): 400 random controls: max(h-phi) = 5.30e-06, min(B-b) = -0.000, longest survival s = 0.730 (phi<0 from 0.732)
+(10,5): 400 random controls: max(h-phi) = 0.00e+00, min(B-b) = -0.000, longest survival s = 0.738 (phi<0 from 0.910)
+
+real	1m58.989s
+user	3m4.047s
+sys	0m0.079s

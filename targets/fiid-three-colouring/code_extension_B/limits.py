@@ -95,4 +95,4 @@ if __name__ == "__main__":
         d, k = map(int, a.split(',')[:2]); D = Fr(1, int(a.split(',')[2]) if a.count(',') > 1 else 1000)
         s1, b = run(d, k, D)
         if s1 is None: print(f"(d,k)=({d},{k}): no conclusion (phi stays positive or the bound for B is not positive)", flush=True)
-        else: print(f"(d,k)=({d},{k}): for every activation strategy h >= 0 fails before s_1 = {float(s1):.3f}, and B >= {float(b):.3f} S > 0 as long as h >= 0 (step {D})", flush=True)
+        else: print(f"(d,k)=({d},{k}): for every activation strategy h >= 0 fails before s_1 = {s1} = {float(s1):.4f}, and B >= {floor(b * 1000) / 1000:.3f} S > 0 as long as h >= 0 (step {D}, c rounded down)", flush=True)

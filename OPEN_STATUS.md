@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 26, SOLVED: 69 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 170 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -188,7 +188,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
 | P026-Q3 | Constructive proof and sharp quantitative form of Beurling's theorem | UNCLEAR | N148: answered |
 | P028-Q1 | Jacobi counterpart of Simon's higher-order Szegő conjecture via ⟨A(J₀)dj, dj⟩ | UNCLEAR | N149: partial |
 | P034-Q4 | Optimal lower bound for $\operatorname{Vol}\{u>0\}$ in terms of doubling for harmonic functions, $n\ge3$ (and asymmetry of eigenfunctions in dimension $\ge3$) | UNCLEAR | N084: partial |
-| P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | — |
+| P038-Q1 | Common approach to BM1 (positive majorants) and BM2 (majorants vanishing on Λ) | UNCLEAR | N150: answered |
 | P046-Q2 | / P071-Q1: Finite-time blow-up for inviscid SQG from smooth data | UNCLEAR | — |
 | P047-Q2 | Bernoulli factories with a finite α-th moment of the number of tosses | UNCLEAR | N186: partial |
 | P048-Q1 | Erdős–Herzog–Piranian lemniscate conjecture | UNCLEAR | — |
@@ -1967,6 +1967,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 169 catalogu
   - WebSearch ×1 (paraphrased: "new proof second Beurling-Malliavin theorem without multiplier theorem").
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=the hard half of BM2 needs a multiplier that kills a Cartwright-class function on Λ, which is exactly what BM1 supplies; suggested angle=run the Havin–Mashreghi–Nazarov "pits and hills" construction directly on majorants of the form min(1, dist(x, Λ))·(smoothing), with the logarithmic integral controlled by the BM density.
 - 2026-12-22: **SOLVED by this project (verified: hostile audit and blind reconstruction; sheet N150, `targets/beurling-malliavin-common-method/AUDIT.md`; second proof, printed on the sheet: `targets/bm-common-approach/AUDIT.md`).** One formula, u(x) = ∫ k((x−t)/L(t)) (Σ_{λ∈Λ} δ_λ + dt) with an explicit kernel k and a scale function L, and a one-sided test in the pattern of Mashreghi–Nazarov–Havin give, for Ω ≥ 0 Lipschitz with finite logarithmic integral and σ > D*(Λ) (= 2BM(Λ)), a nonzero f ∈ L² with spectrum in [0, σ], f|_Λ = 0 and |f| ≤ e^{−Ω}. Λ = ∅ is BM1, Ω = 0 the hard half of BM2; neither BM1 nor the multiplier theorem is used. Also: finite energy with prescribed zeros, and a criterion for full admissibility of smoothed majorants by heavy dyadic intervals. The question asks for a method, so "solved" is a judgement. The literature status stays UNCLEAR: in print every proof of BM2 that we found uses BM1 or the multiplier theorem. Added to the evidence: R. M. Redheffer, Adv. Math. 24 (1977), 1–62 (after Theorem 78, which follows from BM2 and implies it: "doubtful that an elementary proof of Theorem 78 will be found"); B. N. Khabibullin, monograph (Russian), Ufa, 2011, pp. 40–41 (all known proofs of BM2 use the multiplier theorem; Redheffer had posed the problem of a direct elementary proof); dual criteria for zero sets by Khabibullin and coauthors (arXiv:1104.2683; St. Petersburg Math. J. 26 (2015), 319–340; arXiv:2012.12660); P. Koosis, Ann. Sci. École Norm. Sup. 16 (1983), 375–407 (criterion for even positive majorants) and Ann. Inst. Fourier 44 (1994), 729–766 (scale of variable width for BM1).
+- Our progress (verified, from `problems.yaml`): N150 — answered; see [sheet](problems/N150-common-approach-to-bm1-positive-majorants-and-bm/problem.pdf), `targets/beurling-malliavin-common-method/AUDIT.md`.
 
 ### P038-Q2: Real-variable proof of the Beurling–Malliavin "energy" theorem
 - Statement: Using the real-variable (Hilbert-transform) method of Havin–Mashreghi–Nazarov, prove the Beurling–Malliavin theorem in the form stated in P038 (§3.4, p. 730): if Ω = |log ω| ∈ L¹(dP) and the Dirichlet-type energy E(Ω/x) < ∞, then for every p ∈ [1, ∞) the space L^p_ω contains a nonzero function with spectrum of arbitrarily small width, and (p = ∞) for every ε > 0 the regularized majorant ω_ε(x) = |Ext ω|(x + iε) is fully admissible (ω itself if Ω ∈ Lip₁(ℝ)).
