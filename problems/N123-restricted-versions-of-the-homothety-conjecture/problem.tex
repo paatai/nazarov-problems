@@ -38,6 +38,7 @@ conjecture for convex bodies of flotation on the plane}, Rev. Un. Mat. Argentina
 depending on $K$).\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction); solved --- yes: if $K\subset\R^2$ is an origin-symmetric convex body
 and $K^D=\lambda K$ for one $D\in(0,\frac12)$ and some $\lambda>0$, then $K$ is an ellipse. No smoothness and no closeness to an ellipse is assumed.
+For the body of buoyancy in place of the body of flotation the same is proved for every planar convex body, symmetric or not, if the homothety is centred at the centroid.
 In $\R^n$, $n=p+q\ge3$, the same is proved for all convex bodies that are invariant under $O(p)\times O(q)$, in particular for origin-symmetric convex bodies
 of revolution, and also for the body of buoyancy in place of the body of flotation. The earlier partial results on this sheet (rigidity in $C^2$ as $D\to\frac12$, uniform local rigidity near ellipses) are special cases of this theorem;
 they were proved before it by different, quantitative methods (paper final, version~5) --- see the section \emph{Our progress} below.
@@ -199,8 +200,34 @@ the unit balls of $\ell_r^2$ were treated in \cite{WY11} for every density. Apar
 new as far as we can tell.
 
 \noindent\emph{Still open:} in $\R^n$, $n\ge3$, a single $\delta$, not small, for origin-symmetric bodies that are not linear images of bodies as in the last theorem; for
-the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$ for origin-symmetric bodies that are not of this kind; and restricted versions for planar bodies that are not origin-symmetric: the
+the body of buoyancy, a single $\delta\ne\frac12\mathrm{vol}_n(K)$, for $n\ge3$ for origin-symmetric bodies that are not of this kind, and for $n=2$ for homotheties whose centre is not the centroid; and restricted versions for planar bodies that are not origin-symmetric: the
 counterexamples of \cite{ANRSY26} have densities that accumulate at $\frac12$, and we do not know whether there are counterexamples with small $D$.
+\end{quote}
+
+\begin{quote}
+\textbf{The body of buoyancy in the plane, one density} (on Question~2 of \cite{Zaw25} for $n=2$; verified, 21 December 2026). For a convex body $K\subset\R^2$ and
+$0<\delta<\mathrm{vol}_2(K)$ let $B_\delta(K)$ be the convex body whose boundary consists of the centroids of the caps
+$\{y\in K:\langle y,e(\varphi)\rangle\ge t(\varphi)\}$ of area $\delta$. Zawalski asked whether $K$ is an ellipse if $K$ and $B_\delta(K)$ are homothetic.
+\emph{If the centroid of $K$ is $0$ and $B_\delta(K)=\lambda K$ for one $\delta\in(0,\mathrm{vol}_2(K))$ and some real $\lambda\ne0$, then $K$ is an ellipse.} No
+symmetry or smoothness is assumed. The centre of the homothety is automatically the centroid if $K$ is centrally symmetric or if $\delta=\frac12\mathrm{vol}_2(K)$.
+Open: other centres.
+
+\emph{Proof in brief.} We may assume $\lambda>0$ (complementary caps). Let $X(\varphi)$ be the boundary point with the outer normal $e(\varphi)$; then
+$\lambda X(\varphi)$ is the centroid of the cap. For a quadratic form $Q$ let $G_Q=Q(X,e')$, half the derivative of $Q$ along $\partial K$. By the divergence theorem
+$2\lambda\delta\,G_Q=\int_Aw\,dQ$ and $2\lambda\delta\,G_Q'=\int_Av\,dQ$, where $A\subset\partial K$ is the arc of the cap, $w$ is the height above its chord and $v$
+the position along the chord, measured from its midpoint $c$; and $\int_{\partial K}L\,dQ=0$ for all affine functions $L$, as the centroid is $0$. So if
+$G_Q(\varphi)=G_Q'(\varphi)=0$, then $\int_AL\,dQ=L(c)\int_AdQ$ for all affine $L$, also with the complementary arc $A^*$ in place of $A$. If $Q$ is constant on no arc
+and $G_Q$ has at most four sign changes, affine functions that vanish at sign changes show that $A$ and $A^*$ contain two of them each and that $\int_AdQ$ and
+$\int_{A^*}dQ$ have the same sign, although their sum is $0$: a contradiction. So on a path of forms that starts at $\langle y,e(0)\rangle^2$ and avoids the forms that
+are constant on an arc (countably many up to factors), $G_Q$ always has exactly four zeros, all simple. But for every $\varphi$ exactly one form $Q^\varphi$, up to a
+factor, satisfies $G_Q(\varphi)=G_Q'(\varphi)=0$. All $Q^\varphi$ belong to the countable set; by continuity they are multiples of one form, which is constant on
+$\partial K$.
+
+A second proof, by two sharp inequalities for averages of the first moments of the caps and the planar Blaschke--Santal\'o inequality, is in the audit record.
+
+\emph{Credit.} For $\delta=\frac12\mathrm{vol}_2(K)$ (then $K=-K$) this is the planar case of the eighth Busemann--Petty problem: announced by Petty (Riv.\ Mat.\ Univ.\
+Parma \textbf{6} (1955), p.~279), proved by Balestro, Martini and Shonoda (Expo.\ Math.\ \textbf{37} (2019), Theorem~6.2). V.~Shaw announced a positive answer for bodies
+close to the disc, depending on $\delta$ (lecture, Banff, 2026, DOI 10.14288/1.0452427). The rest is new as far as we can tell.
 \end{quote}
 
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.
@@ -312,7 +339,7 @@ stay bounded as $\lambda\to0$, whereas the implicit-function route loses a facto
 
 {\raggedright
 Audit record: \texttt{targets/flotation-homothety-revolution/AUDIT.md} (the two theorems; full proofs in \texttt{constructor\_A.md} and
-\texttt{blind\_reconstruction\_B.md} there), \texttt{targets/flotation-homothety/AUDIT.md} (earlier passes).\\
+\texttt{blind\_reconstruction\_B.md} there), \texttt{targets/buoyancy-homothety-planar/AUDIT.md} (the body of buoyancy in the plane), \texttt{targets/flotation-homothety/AUDIT.md} (earlier passes).\\
 Paper: Curated by Paata Ivanisvili, \emph{Symmetric planar bodies homothetic to their convex bodies of flotation: uniform local rigidity in $C^3$ and $C^2$ limits
 as the density tends to one half} (\texttt{paper/flotation-homothety/main.pdf}, version~5, 46~pp.; paper final, passed two independent paper audits
 for each of versions~1--5; version~2 contains the second pass, items (6)--(8), version~3 the third pass, item (9), version~4 the fourth pass, item (10), version~5 the fifth pass, item (11)).\par}

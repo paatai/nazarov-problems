@@ -16,12 +16,15 @@ Log: PROGRESS.md section "Continuation run"; literature log `catalog/recheck/LOG
 Build PDFs with `TZ=America/Los_Angeles` set: the machine clock is UTC, and LaTeX's \today (the "Status as of" line) would
 otherwise show the next day in the evening. Write all dates and times in Pacific time.
 
-Status at 2026-12-21 17:15 PT:
-- Disks: 46 yellow, 55 green, 87 half, 49 red (counts of the README index). At the start of the run they were 43, 42, 65, 87.
-- Recorded after 16:30 PT: N174, N123, N073, N012 (green); N063, N148 (red -> half); N190 (b), N054 (all complex measures), N095 item (29), N052 item (4) and N051 (half, stronger); a remark on N097/N098 (status unchanged). See PROGRESS.md.
-- In their two checks, not recorded: the sharp form of N148 (`targets/beurling-sharp`), planar bodies homothetic to their body of buoyancy (`targets/buoyancy-homothety-planar`, belongs to N123), and hostile audit B of the half-space theorem for
-  reflectionless measures (`targets/reflectionless-liouville`, Section 5 of `audit_hostile_A.md`; belongs to N052/N051).
-- Papers final today: `local-asymmetry-sharp`, `invariant-colouring-gap`, `bernstein-extremal-structure`, `busemann-k-intersection`, `cube-poincare-duality`, `cauchy-pv-zero-density`. In the paper audits: `nodal-upper-tail-plane`, `nodal-upper-tail-ensembles`, `almost-intertwiners-singular`, `positivity-volume-analytic`, `busemann-petty-revolution`, `log-integrability-spectra`. Being written: `flotation-homothety-symmetric` (N123). A folder in `paper/` whose STATUS.md does not say FINAL is a draft.
+Status at 2026-12-21 17:43 PT:
+- Counts of the README index: 56 green, 86 half, 46 yellow, 49 red. At the start of the run: 42, 65, 43, 87.
+- Recorded after 16:30 PT: N174, N123, N073, N012, N148 (green); N063 (red -> half); N190 (b), N054 (all complex measures), N095 item (29), N052 item (4) and N051 (half, stronger); a remark on N097/N098 (status unchanged). See PROGRESS.md.
+- In their two checks, not recorded: planar bodies homothetic to their body of buoyancy (`targets/buoyancy-homothety-planar`; hostile audit passed, belongs to N123); the same for unconditional bodies in R^n (`targets/flotation-homothety-revolution`, files `*_U*`); the half-space theorem
+  for reflectionless measures (`targets/reflectionless-liouville`, `audit_hostile_B.md`; N052/N051); item (29) of N095 for all s > m/2 + 2 (`targets/upper-tail-finite-smoothness`, `*_R6*`); lower and upper tails for band-limited ensembles at every level with general coefficients (`targets/natural-upper-tail-bandlimited`, `*_L*`);
+  one Lambda(4)-set for all eps (`targets/lambda-p-direction-two`, `*_S*`; N127); a singular Rajchman measure in the examples of N013 (`targets/singular-almost-intertwiners`, `*_S*`); an invariant matching of the lattice with the Ginibre process with tails exp(-cR^4) (`targets/ginibre-lattice-matching`; the rest of N063, constructor at work since 17:40 PT).
+- Papers final today (12): `local-asymmetry-sharp`, `invariant-colouring-gap`, `bernstein-extremal-structure`, `busemann-k-intersection`, `cube-poincare-duality`, `cauchy-pv-zero-density`, `nodal-upper-tail-plane`, `nodal-upper-tail-ensembles`, `log-integrability-spectra`, `positivity-volume-analytic`, `busemann-petty-revolution`,
+  `almost-intertwiners-singular`. Each of them is being read once more by a third reader (`CONFIRM.md` in the paper folder). Both paper audits passed, fixes being merged: `flotation-homothety-symmetric` (N123). In the paper audits: `gef-zeros-weakly-correlated-lattice` (N073, N063), `reverse-jensen-gauge` (N174), `beurling-constructive-sharp` (N148),
+  `bellman-equation-viscosity` (N012). A folder in `paper/` whose STATUS.md does not say FINAL is a draft.
 - Literature: N044, N079, N177 found solved (preprints, each checked independently in full).
 - Verified this run (hostile audit + blind reconstruction; recorded on the sheets, in problems.yaml and in each AUDIT.md):
   - N081, red → green: the double logarithm is removed from the local asymmetry bound (`targets/local-asymmetry-sharp/`, 14:26 PT).
