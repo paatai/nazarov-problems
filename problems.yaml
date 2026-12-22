@@ -1355,7 +1355,7 @@ problems:
   - UR domains
   - two-phase gluing
   recorded: '2026-12-21 17:45 PT'
-  recorded_commit: 'd23d73c6'
+  recorded_commit: '2f709f55'
 - id: N052
   slug: classification-of-reflectionless-measures-for-th
   title: Classification of reflectionless measures for the \(s\)-Riesz transform
@@ -1397,7 +1397,7 @@ problems:
   - rotation-invariant measures
   - Newton's shell theorem
   recorded: '2026-12-21 17:45 PT'
-  recorded_commit: 'd23d73c6'
+  recorded_commit: '2f709f55'
 - id: N053
   slug: an-ad-regular-purely-unrectifiable-measure-with
   title: An AD-regular purely unrectifiable measure with bounded \(\bar z/z^2\) singular integral?
@@ -5311,7 +5311,7 @@ problems:
   - projections of measures
   - exact overlaps
   recorded: '2026-12-21 22:56 PT'
-  recorded_commit: '0423fe68'
+  recorded_commit: '2f709f55'
 - id: N189
   slug: is-a-b-absolutely-continuous-when-d-a-d-b-1-and
   title: Is μ_a ∗ μ_b absolutely continuous when d_a + d_b > 1 and log b/log a ∉ ℚ?
