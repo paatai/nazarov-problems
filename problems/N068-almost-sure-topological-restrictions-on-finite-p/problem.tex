@@ -18,7 +18,6 @@
 \newtheorem*{thmA}{Theorem~A}
 \newtheorem*{thmB}{Theorem~B}
 \newtheorem*{thmC}{Theorem~C}
-\newtheorem*{thmD}{Theorem~D}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -47,9 +46,8 @@ finite part of the skeleton is a finite set of basins together with the graph fo
 vertex of the skeleton has degree at least two, so an admissible configuration with a vertex of degree one almost surely never occurs. The
 reason is a theorem on the Neumann problem: on a simply connected plane domain of finite area the solution of $\Delta V=-2$ with zero normal
 derivative and one point sink on the boundary has no critical point. On the other hand, with positive probability the skeleton has isthmuses
-and vertices of degree exactly two. If one forgets which faces are basins, there is no restriction: every finite plane multigraph occurs
-(Theorem~D below; its proof was checked by a second reader). Open: a complete description of the finite parts that occur --- see the section
-\emph{Our progress} below.
+and vertices of degree exactly two. Open: a complete description of the finite parts that occur. The weaker version of the question for finite subgraphs, without the
+information which faces are basins, is not settled by this result --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -154,17 +152,11 @@ whose bulb contains exactly $n$ zeros of $f$. \textup{(b)} With positive probabi
 $\mathcal S$ has infinitely many isthmuses and infinitely many vertices of degree two.
 \end{thmC}
 
-\begin{thmD}[the version without faces]
-Every finite plane multigraph is, up to an orientation-preserving homeomorphism of $\C$, a finite subgraph of $\mathcal S$ with positive probability, and almost
-surely infinitely often.
-\end{thmD}
-
-So exactly the degrees $d\ge2$ occur (for $d\ge3$ see (iii) below), patches with cut edges occur, and in the weaker version of the question there is no restriction at all:
-the configuration in the last lines of Theorem~B never occurs as a patch, but its graph occurs as a subgraph of $\mathcal S$; there the end point of the pendant edge has further edges.
+So exactly the degrees $d\ge2$ occur (for $d\ge3$ see (iii) below), and patches with cut edges occur.
 The restriction in Theorem~B is not trivial: admissible configurations with a vertex of degree one exist, and neither topology nor a count of areas and
 fluxes excludes them, for Theorem~A fails for two sinks, for general positive densities in place of the constant~$2$, and for large domains on the sphere.
-
-Theorem~D was found during the check of Theorems~A--C and was then checked line by line by a second reader.
+It is a restriction on finite parts whose faces are known. A vertex of degree one of a finite subgraph of $\mathcal S$ may have further edges in $\mathcal S$; so Theorem~B
+excludes nothing in the weaker version of the question at the end of Section~1.
 
 \subsection*{Proofs}
 \emph{Theorem~A.} Up to a constant, $v(\zeta)=2\int_{\mathbb D}G(\zeta,w)|\Phi'(w)|^2dA(w)$ with
@@ -224,15 +216,6 @@ $\frac{d\log y}{dx}=-\frac k{x\ell}\le\frac94x$ wherever $y\ge y_\delta$, hence 
 trajectories end at $\sqrt2$. By symmetry the four descending separatrices of $\pm iy_\delta$ end at $\pm\sqrt2$, and they bound a domain in which $0$ is the only critical
 point. An ascending separatrix that comes from $0$ stays in this domain; so there are exactly two, from $0$ to $\pm iy_\delta$.
 
-\emph{Theorem~D, idea of the proof} (complete proof in the audit record). Draw the given graph $\Gamma$ with smooth edges that are straight near the vertices. Choose a function
-$G$ with $\Delta G\ge-2$ that equals $-\frac12|z-v|^2$ near every vertex $v$, whose normal derivative vanishes on the edges, and that has along every edge exactly one critical
-point, a nondegenerate minimum. Let $O_\eta$ be the union of small fixed discs around the vertices and of the $\eta$-neighbourhoods of the edges, and let $q$ solve $\Delta q=-2-\Delta G$ in
-$O_\eta$, $q=0$ outside $O_\eta$. Then $q\ge0$, and $W=G+q$ satisfies $\Delta W=-2$ in $O_\eta$ and $\Delta W\ge-2$ everywhere. So in a large disc $W+\frac12|z|^2$ is the sum of a
-harmonic function and of the logarithmic potential of a positive measure that does not charge $O_\eta$. Replacing this measure by many equal point masses one finds entire functions $g$ such
-that $\log|g|-\frac12|z|^2$, after a change of scale, is close to $W$ near $\Gamma$ together with its first two derivatives. For small $\eta$ the function
-$q\approx(1+\frac12\Delta G)(\eta^2-y^2)$, $y$ the distance to the edge, makes every edge a ridge of $W$: the ascending flow is trapped near the edge and leads from a
-saddle near the minimum to the two maxima at the ends. This is stable under small perturbations.
-
 \emph{Remark} (bulbs with few zeros). The bulbs in (a) contain many zeros. A variant of the construction, with a conformal image of the disc in place of the disc, gives
 explicit bulbs with exactly two and with exactly four zeros; the inequalities were verified in exact arithmetic and, independently, in interval arithmetic.
 
@@ -269,7 +252,7 @@ has no isthmus. The second half is false by Theorem~C; the first half is open.
 
 \subsection*{Credit and novelty}
 The partition into basins is \cite[Theorem~1.2]{NSV07}. That no trajectory joins two saddles is \cite[Theorem~3.1]{Iva1}; it is stated without proof in
-\cite[Section~12.3]{NSV07}. Theorems~A, B and D and the isthmuses in Theorem~C are new as far as we can tell (searches of December 2026). The idea to use the conformal
+\cite[Section~12.3]{NSV07}. Theorems~A and~B and the isthmuses in Theorem~C are new as far as we can tell (searches of December 2026). The idea to use the conformal
 coordinate comes from the recent proofs for Neumann eigenfunctions quoted in Section~\ref{sec:prev}; for a point sink it leads to the elementary identity \eqref{eq:sos}.
 Formally the absence of critical points in Theorem~A is a limit case of the theorem on eigenfunctions (join $D$ at the sink to a very large room by a very thin channel; on $D$ the
 first eigenfunction is then close to a constant multiple of $1+\frac\mu2V$, where $\mu$ is its small eigenvalue); we have not found it stated.
@@ -279,13 +262,14 @@ that vertices of large degree should occur was suggested in \cite[Section~12.3]{
 
 \subsection*{What remains open}
 A complete description of the admissible configurations that occur; in particular, whether every admissible configuration without a vertex of degree one occurs with
-positive probability. The corresponding question for the finite model on the sphere is problem N069; Theorem~A fails there for large domains.
+positive probability. The weaker version of the question at the end of Section~1, for finite subgraphs without marked faces, is not settled by the results above.
+The corresponding question for the finite model on the sphere is problem N069; Theorem~A fails there for large domains.
 
 \medskip
 {\raggedright\noindent
 The proofs in this section were generated using Grok Bot using Grok Build.\\
-Audit records: \texttt{targets/skeleton-topology-2/AUDIT.md} (Theorems~A--D), \texttt{targets/skeleton-topology/AUDIT.md} (earlier results).\\
-Paper on the earlier results: \cite{Iva3} (version~2, 33~pp.; written before Theorems~A--D).\par}
+Audit records: \texttt{targets/skeleton-topology-2/AUDIT.md} (Theorems~A--C), \texttt{targets/skeleton-topology/AUDIT.md} (earlier results).\\
+Paper on the earlier results: \cite{Iva3} (version~2, 33~pp.; written before Theorems~A--C).\par}
 
 \begin{thebibliography}{99}
 \bibitem{Ab22} L.~D.~Abreu, \emph{Local maxima of white noise spectrograms and Gaussian entire functions}, J.\ Fourier Anal.\

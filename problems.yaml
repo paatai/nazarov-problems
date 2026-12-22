@@ -1072,6 +1072,7 @@ problems:
   - T1 theorem
   - square functions
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N038
   slug: exact-rate-of-decay-of-fav-k-n
   title: Exact rate of decay of \(\mathrm{Fav}(\mathcal K_n)\)
@@ -1192,6 +1193,7 @@ problems:
   - Mellin transform
   - Cantor sets
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N042
   slug: is-the-pivotal-condition-necessary-for-two-weigh
   title: Is the pivotal condition necessary for two-weight boundedness of the Hilbert transform?
@@ -1274,6 +1276,7 @@ problems:
   - square functions
   - Cantor sets
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N046
   slug: david-semmes-problem-in-codimension-1-ad-regular
   title: David–Semmes problem in codimension > 1 (AD-regular case)
@@ -1431,6 +1434,7 @@ problems:
   - beta numbers
   - lower density
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N051
   slug: flatness-of-ad-regular-reflectionless-measures-f
   title: Flatness of AD-regular reflectionless measures for the \(n\)-Riesz transform (higher-dimensional Jaye–Nazarov scheme)
@@ -1642,6 +1646,7 @@ problems:
   - non-integer dimension
   - square functions
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N057
   slug: integer-dimensional-analogue-is-the-girela-sarri
   title: 'Integer-dimensional analogue: is the Girela-Sarrión \(\beta\)-condition necessary?'
@@ -1990,6 +1995,7 @@ problems:
   - conformal mapping
   - realisation with positive probability
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N069
   slug: skeletons-realized-for-n-uniform-points-on-the-s
   title: Skeletons realized for $N$ uniform points on the sphere
@@ -4813,6 +4819,7 @@ problems:
   - Moebius transformations
   - Sudler products
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N163
   slug: schwartz-convergent-interpolation-formula-for-su
   title: Schwartz-convergent interpolation formula for supercritical pairs
@@ -5551,6 +5558,7 @@ problems:
   - computable numbers
   - Pisot numbers
   recorded: '2026-12-22 00:15 PT'
+  recorded_commit: 'ef60b151'
 - id: N190
   slug: lebesgue-measure-of-c-a-c-b-peres-shmerkin-quest
   title: Lebesgue measure of C_a + λC_b (Peres–Shmerkin question) and the Pisot case

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit A2 — N187: `constructor_A2.md` (bounded orthonormal bases for arbitrary frequency sets)
 
-Audited file: `constructor_A2.md`, md5 `80e45797a6a337d2419abbbff9b737de` (as in `MAIN_READY_2.txt`), together with the results it uses from `constructor_A.md` (md5 `7d3526b3a95f3f037f1d00aa210f027b`, see `audit_hostile_A.md`). No `blind_*` file on A2 and no `code_blind_*` was read. Work: 21 December 2026, 23:05 PT, to 22 December 2026, 00:25 PT.
+Audited file: `constructor_A2.md`, md5 `80e45797a6a337d2419abbbff9b737de` (as in `MAIN_READY_2.txt`), together with the results it uses from `constructor_A.md` (md5 `7d3526b3a95f3f037f1d00aa210f027b`, see `audit_hostile_A.md`). No `blind_*` file on A2 and no `code_blind_*` was read. Work: 21 December 2026, 23:05 PT, to 22 December 2026, 00:15 PT.
 
 ## 0. Verdicts
 
@@ -33,7 +33,7 @@ I tried to break every step and found no error. All constants that matter are ab
  - P. Koosis, *La plus petite majorante surharmonique et son rapport avec l'existence des fonctions entières de type exponentiel jouant le rôle de multiplicateurs*, Ann. Inst. Fourier 33 (1983), no. 1, 67–107. He uses the least superharmonic majorant of $w(z)-a|\mathrm{Im}\,z|$, a harmonic extension $w$ of the logarithm of a weight, to construct entire multipliers of type $a$. This is the closest precedent for §§2–3, closer than the general reference to *The Logarithmic Integral*. For largest subharmonic minorants in general: Y. Domar, Ark. Mat. 3 (1958), 429–440.
  - Groups of close frequencies: V. I. Vasyunin (Trudy Mat. Inst. Steklov 130 (1978), 5–49); S. A. Avdonin, S. A. Ivanov, St. Petersburg Math. J. 13 (2002), 339–351 (arXiv:math/0103160). As in the two papers already cited, the sequence is a finite union of separated sequences and the constants depend on the size of the groups.
  - D. Cai, X. Chen, X. Shao, Y. Wang, *Improved algorithms for learning Fourier-sparse signals*, arXiv:2608.06385 (2026), Theorem 5.2 and Claim 5.4: a partition of $k$ *arbitrary* frequencies into almost orthogonal clusters. The gaps and the diameters of the clusters are bounded only by powers of $k$ (up to $\tilde O(k^{2.75})$ in total), while Theorem 6 has $\sum\operatorname{diam}\Xi_i\le CN$. This is the closest statement to Theorem 6 that I found.
- - An unrefereed preprint of December 2026 on weighted systems of clustered exponentials (Zenodo 24810800) has at most $R$ frequencies per cluster and constants that depend on $R$.
+ - An unrefereed preprint of December 2026 on weighted systems of clustered exponentials (DOI 10.5281/zenodo.24810800) has at most $R$ frequencies per cluster and constants that depend on $R$.
  - The credits of F1 in `audit_hostile_A.md` (Olevskii's problem, Liehr–Taylor–Yu, Ball–Prodromou, Kashin–Szarek, Pisier, Kashin) belong to Theorem 1 of part A and must accompany it here too.
 
 **F3 (§7, angle).** The statement that the angle between the two clusters in $L^2(3I)$ tends to $0$ is called numerical, but no numbers and no script are given. It is true: §7 below contains numbers and a short proof. Refer to them. The statement is not used.
@@ -81,7 +81,7 @@ I tried to break every step and found no error. All constants that matter are ab
 
 ## 6. Line by line: Theorem 7, Corollary 8
 
-- A group that is not contained in one $A_l$ contains the last point of $\Xi$ in some $A_l$ and the first point in a later $A_{l'}$; different groups do this for different $l$, so there are at most $k-1$ of them and $r'\le2k-1$. ✓. Sum of the diameters at most $(K+8C_6)N$. ✓.
+- A group that is not contained in one $A_l$ contains, for some $l$, the last point of $\Xi$ in $A_l$ and the first one in $A_{l+1}$; different groups do this for different $l$, so there are at most $k-1$ of them and $r'\le2k-1$. ✓. Sum of the diameters at most $(K+8C_6)N$. ✓.
 - (6.1): Remark 4.1 with $2\varepsilon=\frac14$. ✓. $\|b_{i,y}\|\le(n_i/N)^{1/2}\le1$; Bessel constant $C\max_in_i(K_i+1)/N\le C(K+1)$. ✓. Theorem 1 gives $n_i^{1/2}|\langle(u_j)_i,a_{i,y}\rangle|\le C_6C(K)$; the factors $N^{\pm1/2}$ cancel. ✓. The number of terms in $u_j=\sum_i(u_j)_i$ is $r'\le2k-1$. ✓.
 - Corollary 8: $k=2$, $A_1=\{0\}$, $A_2=\{D\}$, total length $0$, so $K=1$. ✓. So the two-cluster problem of the sheet is solved for all sizes and distances, with the inner product of $L^2(3I)$ itself.
 - Remark 6.1 ✓ (Cauchy–Schwarz over the $r$ groups).
@@ -137,7 +137,7 @@ Searches (21–22 December 2026): arXiv full-text web search, a general web sear
 
 ## 9. Match with the question, and accepted wording
 
-*Verbatim question* (arXiv v1, p. 2): "find a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$ … we do not know a construction for such a basis in general". Theorem 5 gives an inner product on $H$ between $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$ and such a basis, for every $N$ and all real $\xi_1<\dots<\xi_N$ (and with multiplicities), with one absolute constant; the norm is that of $L^\infty(I)$, as the source needs. The perturbation is admissible for the purpose of the source (F1). So the question is **answered: yes**, as an existence theorem.
+*Verbatim question* (arXiv v1, p. 2): "find a perturbation of the inner product of $H$ which permits an orthonormal basis consisting of functions with universally bounded $L^\infty$ norm, independent of $N$ … we do not know a construction for such a basis in general". Theorem 5 gives an inner product on $H$ between $C^{-1}\|\cdot\|^2_{L^2(I)}$ and $C\|\cdot\|^2_{L^2(3I)}$ and such a basis, for every $N$ and all real $\xi_1<\dots<\xi_N$ (and with multiplicities), with one absolute constant; the norm is that of $L^\infty(I)$, as the source needs. The perturbation serves the purpose of the source (F1). So the question is **answered: yes**, as an existence theorem.
 
 *The sheet.* The second form of the Question (any inner product between the two norms) is answered completely. The first form (a weight $w$) is answered by A2 only for frequencies in $k$ intervals of total length $\le KN$, with a constant that depends on $K$ and $k$. For general $\Xi$ it is not answered by A2. The sheet calls the weighted form "the natural reading"; this sentence should be changed, because the source allows any perturbation of the inner product. A further constructor file on weights (`constructor_A3.md`, 00:05 PT on 22 December) appeared after my check of A2; I have not read it, and nothing here refers to it.
 

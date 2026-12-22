@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A of `constructor_A.md` (N112, the fifth Busemann–Petty problem: three reductions)
 
 **Target:** `targets/busemann-petty-5-reductions/constructor_A.md`, md5 3443450b81a223a15113c9b6a61c394a (unchanged at the end of the audit).
-**Time:** 21 December 2026, 23:40 PT, to 22 December 2026, 00:14 PT.
+**Time:** 21 December 2026, 23:40 PT, to 22 December 2026, 00:15 PT.
 **Read:** the target, `MAIN_READY.txt`, `code_A/`, the sheet N112, the N112 part of `catalog/recheck/sweep2_D.md`, and item S1 of `targets/bonnesen-constant-sections/audit_hostile_A.md`. No `blind_*` file of the target was opened.
 **Own programs:** `code_audit_A/` (independent of `code_A/`).
 
@@ -37,8 +37,8 @@ I found no mathematical error in Sections 1–4. The problem N112 stays open.
 
 For d = 3 the quotient is 2h_KA_K/|K| and the right-hand side is 3/2. So Theorem C answers 5.2 a) and Problem 5 of 2010 with **yes**, and 5.1 with **no**. The equality case of Fei's Theorem 1 (or (B1)) answers 5.2 b) for d = 3 with **yes**.
 
-**S3. A related deposit is not cited.** E. Badalov, *Busemann self-area below the Euclidean value in dimension three*, figshare, 2 December 2026, DOI 10.6084/m9.figshare.35184340 (unrefereed, automated assistance disclosed by the author). It gives an analytic body near the ball with π∫_{∂K}dS/A_K < 4π, against Conjecture 9 of the 2012 paper.
-- *It does not contain Theorem C.* If h_KA_K ≥ m|K| for all u, then π∫dS_K/A_K ≤ (π/(m|K|))∫h_KdS_K = 3π/m, which is < 4π for m > ¾. So Theorem C implies such an area statement. The converse fails: an area below 4π bounds only an average of 1/(h_KA_K). For bodies C²-close to the ball the first-order term of h_KA_K/|K| changes its sign unless the perturbation is ellipsoidal, so an example for C cannot be found there by first-order perturbation.
+**S3. A related deposit is not cited.** E. Badalov, *Busemann self-area below the Euclidean value in dimension three*, figshare, 2 December 2026, DOI 10.6084/m9.figshare.35184340 (unrefereed, automated assistance disclosed by the author). It gives analytic bodies near the ball with π∫_{∂K}dS/A_K < 4π, against the conjectured lower bound (Thompson; Álvarez Paiva–Thompson 2004, Section 6.2; Martini–Mustafaev 2012, Conjecture 9).
+- *It does not contain Theorem C.* If h_KA_K ≥ m|K| for all u, then π∫dS_K/A_K ≤ (π/(m|K|))∫h_KdS_K = 3π/m, which is < 4π for m > ¾. So Theorem C implies such an area statement. The converse fails, because an area below 4π controls only an average of 1/(h_KA_K). Indeed the bodies of the deposit, with the radial function 1+tP₆, do not have the property of K₀: the first-order term of h_KA_K/(¾|K|) − 1 is t(1+2r₆)P₆ = (3/8)tP₆ (r₆ = P₆(0) = −5/16), which changes its sign. So min_uh_KA_K < ¾|K| for small t ≠ 0.
 - For K₀ the exact value is (466640/116723)π = 3.99784…π. This remark is mine. By hand: 3(6968/9060 + 5103·242/2191455), from the cone volumes 5103/800 (24 triangles) and 6968/800 (12 hexagons).
 
 ### Minor
@@ -73,7 +73,7 @@ For d = 3 the quotient is 2h_KA_K/|K| and the right-hand side is 3/2. So Theorem
 | Body | 8∫_Kh_{ΠT} (from D²H) | 8∫_Kh_{ΠT} (from projections) | 8 − 8∫ | remainder |
 |---|---|---|---|---|
 | ball; ellipsoid | 8.000000 | 8.000000 | 0.000000 | 0.000000 |
-| quartic body without symmetry axes | 7.971611 | 7.971611 | 0.028389 | 0.028389 |
+| quartic body, all coefficients different | 7.971611 | 7.971611 | 0.028389 | 0.028389 |
 | sum of three ellipsoidal norms | 7.952484 | 7.952462 | 0.047538 | 0.047512 |
 | ℓ₄ ball | 7.916793 | 7.916794 | 0.083206 | 0.083208 |
 
@@ -93,9 +93,9 @@ I read the paper completely. Theorem 4 is quoted correctly in the target. The er
 
 ## 7. Literature search
 
-- *Read at the source:* Fei; Zhang (arXiv:2611.17926); Badalov; Mustafaev 2006 and 2022; Martini–Mustafaev 2010, 2011, 2012, 2015, 2017, 2019; Martini–Mustafaev–Zarbaliev 2025; James 1947 (Theorems 3–5 with proofs); Makai–Martini 1996 (relevant parts); Gardner–Giannopoulos 1999 (Section 2); Álvarez Paiva–Thompson 2004 (Section 6.2); statements in Busemann 1953 and Iriyeh–Shibata. *Not seen:* Petty 1952, Martini 1989, Thompson 1993 and his book, Gardner's book, Lutwak 1993, Mustafaev 2024 (abstract only).
-- *Searches:* papers that cite the 2006–2025 papers, Lutwak 1993, Thompson 1993, Martini 1989 and Alfonseca–Nazarov–Ryabogin–Yaskin 2021 (OpenCitations, Semantic Scholar, partly OpenAlex); arXiv since June 2026 (14 queries); DataCite deposits of 2026 (12 queries: Zenodo, figshare, arXiv); web searches. Also opened: F. D. S. de Melo, Zenodo 24842079 (4 December 2026), Lin–Tang arXiv:2611.23812, Spektor arXiv:2607.09412: no overlap.
-- No solution of Problem 5 was found, no body with min_uh_KA_K > ¾|K|, and no earlier version of (A2) or (B1). Petty 1967, Lutwak, and Saroglou–Zvavitch concern ΠK and its iterates; I found nothing there that contains A or B beyond S1.
+- *Read at the source, complete:* Fei; Zhang (arXiv:2611.17926); Badalov; Martini–Mustafaev 2011 and 2012; Martini–Mustafaev–Zarbaliev 2025; Mustafaev 2022. *Relevant parts:* Mustafaev 2006 (Sections 4–5); Martini–Mustafaev 2010 (Section 4), 2015, 2017, 2019; James 1947 (Theorems 3–5 with proofs); Makai–Martini 1996; Gardner–Giannopoulos 1999 (Section 2); Álvarez Paiva–Thompson 2004 (Section 6.2); Busemann 1953; Iriyeh–Shibata; Saroglou–Zvavitch (arXiv:1511.03381, introduction). *Not seen:* Petty 1952 and 1967, Martini 1989, Thompson 1993 and his book, Gardner's book, Lutwak 1993, Mustafaev 2024 (abstract only).
+- *Searches:* papers that cite the 2006–2025 papers, Lutwak 1993, Thompson 1993, Martini 1989 and Alfonseca–Nazarov–Ryabogin–Yaskin 2021 (three citation indexes; one of them only in part, because of its request limit); arXiv since June 2026 (14 queries); all deposits of 2026 with a DOI (12 queries); web searches. Also opened: F. D. S. de Melo, Zenodo 24842079 (4 December 2026), Lin–Tang arXiv:2611.23812, Spektor arXiv:2607.09412: no overlap.
+- No solution of Problem 5 was found, no body with min_uh_KA_K > ¾|K|, and no earlier version of (A2) or (B1). Saroglou–Zvavitch treat iterates of Π near the ball; they do not contain A or B. Petty 1967 is quoted in the later papers only for the circumscribed-cylinder inequality.
 
 ## 8. Wording that I accept for the sheet
 
