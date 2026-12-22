@@ -1,10 +1,11 @@
+# Curated by Paata Ivanisvili
 # Exact capsule-type body (long side G=1+c^-2 q, q''=psi_w, spherical ends): 2x2 determinant of the pole conditions on the two solutions from the equator.
 import numpy as np, time, sys
 from scipy.special import gammaln, erf
 from scipy.optimize import brentq
 t0=time.time()
 T4=lambda x: 8*x**4-8*x**2+1
-D=np.load('/tmp/n115/cylA.npz'); v=D['v']; Ast=D['m02']*D['A0']-D['m00']*D['A2']
+D=np.load('cylA.npz'); v=D['v']; Ast=D['m02']*D['A0']-D['m00']*D['A2']
 def prof(w): # psi = (1-w) exp(-v^2) + w v^2 exp(-v^2)
     E=lambda x: np.exp(-x*x); sp=np.sqrt(np.pi)
     qa=lambda x: x*sp/2*erf(x)-(1-E(x))/2; qa1=lambda x: sp/2*erf(x)

@@ -1,3 +1,0 @@
-systems with bounded polytope: 581 | number of Maxwellians with flux J -> number of systems: {0: 578, 1: 1, 2: 2}
-sum of indices different from 0: 1
-two Maxwellians and a one-dimensional manifold: connecting orbit found: 2  not found: 0

@@ -32,7 +32,7 @@ void gauss() {
 }
 struct Edge { int j, par, side; R g, lo, el, L, p, h; int K; std::vector<R> W; };
 int n; R G, mu; std::vector<R> g_, L_, D_, f_; std::vector<Edge> E; std::vector<R> lam;   // lam[e] for edges of scale >= 1
-struct Pert { C c, w; }; std::vector<Pert> pert;                                              // optional perturbation: sum c * exp(z conj(w) - |w|^2/2)
+struct Pert { C c, w; R la; }; std::vector<Pert> pert;                                              // optional perturbation: sum c * exp(la + z conj(w) - |w|^2/2)
 void add(int j, int par, int side) {
     Edge e; e.j = j; e.par = par; e.side = side; e.g = g_[j]; e.lo = -3 * g_[j + 1]; e.L = L_[j]; e.el = L_[j] - g_[j]; e.p = L_[j] - 2 * g_[j];
     e.K = (int)ceilq(e.el - e.lo); e.h = (e.el - e.lo) / e.K; e.W.resize(2 * MW * NG);
@@ -76,7 +76,7 @@ C logder(C z, R *lev = 0, C *val = 0) {
         if (e.par < 0) { d = (1 / e.p) * (zz[i] * d + a); a = (1 / e.p) * (zz[i] * a); }
         F = F + a; D = D + d;
     }
-    for (auto &p : pert) { C w = p.c * ex(z * cj(p.w) - mk((p.w.x * p.w.x + p.w.y * p.w.y) / 2 + ref, 0)); F = F + w; D = D + cj(p.w) * w; }
+    for (auto &p : pert) { C u = z * cj(p.w) - mk((p.w.x * p.w.x + p.w.y * p.w.y) / 2 + ref, 0); if (u.x + p.la < -80) continue; C w = p.c * ex(u + mk(p.la, 0)); F = F + w; D = D + cj(p.w) * w; }
     if (lev) *lev = ref; if (val) *val = F;
     return D / F;
 }
@@ -123,16 +123,13 @@ C saddle(C z, C &es, C &eu, R &ls, R &lu) {
 }
 void pq(const char *s, R v) { char b[80]; quadmath_snprintf(b, sizeof b, "%.12Qe", v); printf("%s%s", s, b); }
 int main(int argc, char **argv) {
-    gauss(); n = 2; G = argc > 1 ? atof(argv[1]) : 3; mu = argc > 2 ? atof(argv[2]) : 22; R X1 = 2.5Q; R ptb = argc > 3 ? strtoflt128(argv[3], 0) : 0;
+    gauss(); n = 2; G = argc > 1 ? atof(argv[1]) : 3; mu = argc > 2 ? atof(argv[2]) : 22; R X1 = 2.5Q;
     for (int j = 0; j <= n + 1; j++) g_.push_back(G * powq(2, (R)j / 10)); f_.assign(n + 1, 0); L_.assign(n + 1, 0); D_.assign(n + 1, 0);
     for (int j = 0; j <= n; j++) { R fm = j >= 2 ? f_[j - 2] : 0; L_[j] = fm + mu * powq(2, 3 * (R)j / 10); f_[j] = fm + L_[j]; D_[j] = (j ? D_[j - 1] : 0) + g_[j] * (L_[j] - g_[j]) + 3 * g_[j] * g_[j]; }
     add(n, -1, 0);                                          // edges: 0 trunk, 1 right child (2,3 its children), 4 left child (5,6)
     printf("G=%.2f mu=%.1f  L=%.2f %.2f %.2f  D=%.1f %.1f %.1f  T1=%.3f T2=%.3f\n", (double)G, (double)mu, (double)L_[0], (double)L_[1], (double)L_[2], (double)D_[0], (double)D_[1], (double)D_[2], (double)((L_[1] - g_[1]) / g_[1]), (double)((L_[2] - g_[2]) / g_[2])); fflush(stdout);
     int fk[3] = {0, 1, 4}; R th[3] = {0.4Q, 1.9Q, -1.1Q}; C S[3], es[3], eu[3]; R ls, lu, Y[3], yt[3]; C cen[3];
     cen[0] = mk(E[0].p, 0); cen[1] = mk(E[0].L, E[1].p); cen[2] = mk(E[0].L, -E[4].p);   // points zeta_e = p_j in the coordinate of the trunk
-    if (ptb > 0) { srand(7); for (int k = 0; k < 400; k++) { Pert p; R x = -8 + (L_[2] + 40) * (rand() / (R)RAND_MAX), y = -60 + 120 * (rand() / (R)RAND_MAX), ph = 6.283185307179586Q * (rand() / (R)RAND_MAX); p.w = mk(x, y); p.c = mk(0, 0);
-            // amplitude: ptb times |F|e^{-|z|^2/2} at the nearest relevant level, estimated by the depth of F at the centre w (never above it)
-            R lev; C v; logder(p.w, &lev, &v); R m = lev + logq(ab(v) + 1e-4000Q) - (x * x + y * y) / 2; R a = ptb * expq(m); p.c = mk(a * cosq(ph), a * sinq(ph)); pert.push_back(p); } }
     C a = mk(1e-3Q, 0); for (int it = 0; it < 50; it++) { C d = mk(1, 0) / logder(a); a = a - d; if (ab(d) < 1e-32Q || ab(a) < 1e-32Q) break; }
     printf("zero a at %.3e %+.3e i\n", (double)a.x, (double)a.y); fflush(stdout);
     C exitsep[2]; bool ok; R t;
@@ -155,7 +152,15 @@ int main(int argc, char **argv) {
         fflush(stdout); if (mx < 1e-27Q) break;
     }
     for (int v = 0; v < 3; v++) { printf("lambda_%d", v); pq(" = ", lam[fk[v]]); printf("\n"); }
-    // descend from every saddle along both descending separatrices
+    // Descend from every saddle along both descending separatrices; first for F, then for F + H with the SAME parameters.
+    // H = sum of coherent states with centres w near the tree and coefficients of modulus eps*|F(w)|e^{-|w|^2/2} (so |H/F| is about eps near the tree).
+    R epsl[4] = {0, 1e-24Q, 1e-15Q, 1e-9Q};
+    for (int q = 0; q < 4; q++) {
+        pert.clear(); R eps = epsl[q]; printf("---- relative perturbation %.0e\n", (double)eps);
+        if (eps > 0) { srand(7); std::vector<Pert> np; for (int k = 0; k < 120; k++) { int e = k % 3 == 0 ? 0 : k % 3 == 1 ? 1 : 4; R x = (E[e].p + 1) * (rand() / (R)RAND_MAX), y = -2 + 4 * (rand() / (R)RAND_MAX), ph = 2 * M_PIq * (rand() / (R)RAND_MAX);
+            C w = mk(x, y); if (e) w = mk(E[0].L, 0) + mk(0, (R)E[e].side) * w; R lev; C v; logder(w, &lev, &v); Pert p; p.w = w; p.la = lev + logq(ab(v)) - (w.x * w.x + w.y * w.y) / 2; p.c = mk(eps * cosq(ph), eps * sinq(ph)); np.push_back(p); } pert = np; }
+        a = mk(1e-3Q, 1e-4Q); for (int it = 0; it < 60; it++) { C d = mk(1, 0) / logder(a); a = a - d; if (ab(d) < 1e-32Q || ab(a) < 1e-32Q) break; }
+        for (int v = 0; v < 3; v++) { C dirx = E[fk[v]].par < 0 ? mk(1, 0) : mk(0, (R)E[fk[v]].side); S[v] = saddle(S[v], es[v], eu[v], ls, lu); if (es[v].x * dirx.x + es[v].y * dirx.y < 0) es[v] = mk(-es[v].x, -es[v].y); }
     for (int v = 0; v < 3; v++) {
         int e = fk[v]; printf("saddle %d at %.6f %+.6f i, box coordinate %.4f %+.4f i\n", v, (double)S[v].x, (double)S[v].y, (double)(E[e].g * (loc(e, S[v]).x - E[e].p)), (double)(E[e].g * loc(e, S[v]).y));
         for (int dir = -1; dir <= 1; dir += 2) {
@@ -164,6 +169,8 @@ int main(int argc, char **argv) {
             C zz = z; sgn = 1; for (int it = 0; it < 60; it++) { C d = mk(1, 0) / logder(zz); zz = zz - d; if (ab(d) < 1e-31Q || ab(zz) < 1e-31Q) break; }
             printf("   %s separatrix: time %.3f, ends at the zero %.8f %+.8f i, |zero - a| = %.3e", dir < 0 ? "lower" : "upper", (double)tt, (double)zz.x, (double)zz.y, (double)ab(zz - a)); if (v && dir < 0) printf(", smallest distance to saddle 0: %.2e", (double)dm); printf("\n");
         }
+    }
+        fflush(stdout);
     }
     printf("evaluations %ld\n", nev); return 0;
 }

@@ -46,3 +46,7 @@ A power of R in Theorem 3 (ii); any rate for the plane cut along a ray; half-pla
 
 ## Recorded
 22 December 2026, 02:48 PT: sheet N093 (Theorem B), together with `nodal-slit-plane`; see the last section of `targets/nodal-slit-plane/AUDIT.md`.
+
+## Credits added after the paper audits (22 December 2026, 04:33 PT)
+Paper: `paper/nodal-domains-bounded` (final). Found in `AUDIT_paper_2.md` (m7) of the paper; the source was opened; the paper and the sheet N093 are corrected. No verdict changes.
+- **Theorem 1.** Besides Theorem 1.2 (no coexistence) also Corollary 1.3 of Klausen and Kravitz (arXiv:2602.12261) is to be credited: no infinite cluster in a half-plane for translation-invariant, ergodic, self-dual laws with finitely many infinite clusters. It is the lattice analogue of Theorem 1.

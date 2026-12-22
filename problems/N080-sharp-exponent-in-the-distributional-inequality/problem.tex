@@ -42,8 +42,9 @@ admissible. There is an absolute constant $C$ such that
 $\int_Q|f|^2\,d\mu\le\exp(C\log^2\frac2{\mu(E)})\int_E|f-b|^2\,d\mu$ for every Rademacher Fourier series $f$, every random constant $b$ with
 $\|b\|_\infty<\frac1{20}\|f\|_2$ and every measurable set $E$ with $\mu(E)>0$. By the example of the source this is sharp up to the value of $C$.
 Consequently $\int_Q|\log|f||^p\,d\mu\le(Cp)^{2p}$ for $\|f\|_2=1$ and $p\ge1$, again sharp up to the value of $C$ (the source has $(Cp)^{6p}$).
-The problem is answered completely. The same theorem answers an open problem in the thesis of Nishry \cite[Section~6]{Ni13} --- see the section
-\emph{Our progress} below.
+The problem is answered completely. The same theorem answers an open problem in the thesis of Nishry \cite[Section~6]{Ni13}. The method also settles an older form of the
+question: for functions on the circle whose spectrum has Hadamard gaps the power $2$ is possible for every measurable set, in place of the power $10$ of Nazarov's unpublished
+preprint of 1995, and for the spectrum $\{2^k\}$ it is optimal --- see the section \emph{Our progress} below.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -98,12 +99,12 @@ small probability in $\Omega$. The source does not conjecture a value of $\kappa
   is true).'' Theorem~5 there is \cite[Theorem~2.1]{NNS14}, and ``constant'' means the power of the logarithm; the thesis calls the power $6$ ``(probably) not
   the best possible''.
 \item \emph{An older form of the question.} For a fixed spectrum with Hadamard gaps and $f\in L^2(\mathbb T)$ without random signs, Nazarov proved in an
-  unpublished preprint \cite{N95} that $\int_{\mathbb T}|f|^2\,dm\le\exp(B\log^{10}\frac2{m(E)})\int_E|f|^2\,dm$ with $B$ depending on the spectrum, and wrote: ``The power 10 isn't, of course, the
-  best possible one, but it cannot be replaced by any number less than~2 even for arcs~$E$.'' The results below do not cover this case.
+  unpublished preprint \cite{N95} that all powers of $\log|f|$ are integrable if $f\ne0$ and that $\int_{\mathbb T}|f|^2\,dm\le\exp(B\log^{10}\frac2{m(E)})\int_E|f|^2\,dm$ with $B$ depending on the spectrum, and wrote: ``The power 10 isn't, of course, the
+  best possible one, but it cannot be replaced by any number less than~2 even for arcs~$E$.'' The power $2$ is possible for every measurable $E$; see \emph{Series with Hadamard gaps} in the section \emph{Our progress}.
 \item \emph{Later work still uses exponent $6$:} Nazarov--Nishry--Sodin \cite[Lemma~1]{NNS16} ($(Cp)^{6p}$ and the tail
   $C\exp(-c\lambda^{1/6})$); Do--Nguyen--Vu \cite{DNV18}; Li--Wang--Yao--Ye \cite{LWYY24} (error terms with $\log^6$); Kawada \cite[Theorem~3.4]{Ka26};
   Angst--Mansanarez--Pham--Poly \cite[Theorem~A.1, Corollary~A.2]{AMPP26} (18~December 2026; $\log^6$ and $(Cp)^{6p}$ for a related random system).
-\item \emph{What was open before our work:} every exponent $\kappa<6$, and the value of $\kappa^*\in[2,6]$. No improvement of the exponent was found in the works
+\item \emph{What was open before our work:} every exponent $\kappa<6$, and the value of $\kappa^*\in[2,6]$; in the older form, every power less than $10$. No improvement of the exponent was found in the works
   that cite \cite{NNS14}, on arXiv or on the web (searches of 6 and 21~December 2026).
 \end{itemize}
 
@@ -226,6 +227,30 @@ Nazarov \cite[Chapter~III]{Na93} and Nazarov--Nishry--Sodin \cite{NNS14}. In \ci
 example for the lower bound is also theirs. New, as far as we can tell, are: the bound $O(\log\frac2{\mu(E')})$ for $\dim W$ in Step~1 (an earlier result of this project; it is sharp up to the constant); the relation between a part of the shifts together with the count of the possible parts
 (Step~2); the approximate spectrum of $2n+1$ frequencies with the loss $C^n$ (Step~3); the factor $e^M$ in place of $M^n$ (Step~4); and the proportional count in Step~6. A constant factor in measure is now gained at the cost $e^{O(L)}$, and $O(L)$ such factors are needed; hence the power $2$.
 
+\smallskip\noindent\textbf{Series with Hadamard gaps} (22~December 2026). The older form of the question in Section~\ref{sec:prev} has the same answer. We say that $\Lambda_0\subset\Z$ has
+\emph{Hadamard gaps with ratio $q>1$} if $n_{k+1}\ge qn_k$ whenever $n_k<n_{k+1}$ are consecutive positive elements of $\Lambda_0$ or of $-\Lambda_0$.
+
+\smallskip\noindent\textbf{Theorem (Hadamard gaps).} \emph{For every $q>1$ there is a constant $C(q)$ with the following property. Let $\Lambda_0\subset\Z$ have Hadamard gaps with ratio $q$, and let
+$f\in L^2(\mathbb T)$ have its spectrum in $\Lambda_0$. Then, for every measurable $E\subset\mathbb T$ with $m(E)>0$,}
+\[
+\int_{\mathbb T}|f|^2\,dm\le\exp\Bigl(C(q)\log^2\frac2{m(E)}\Bigr)\int_E|f|^2\,dm .
+\]
+\emph{If $\|f\|_2=1$, then $\int_{\mathbb T}|\log|f||^p\,dm\le(C(q)p)^{2p}$ for all $p\ge1$. For $\Lambda_0=\{2^k:k\ge1\}$ the power $2$ cannot be replaced by a smaller number, even if $E$ is an arc.}
+
+\smallskip\noindent\emph{Proof in brief} (complete in Section~7 of the paper named below). In Steps~2--7 above the independence of the signs enters only through Step~1; apart from that they use only $|\xi_m|=1$. So they
+also apply, with constants that depend on $q$, if $\Omega$ is one point, $b=0$ and $L^2_{\tt RF}$ is replaced by the space $X$ of all $f\in L^2(\mathbb T)$ with spectrum in $\Lambda_0$, once Step~1 is replaced by the
+following statement. \emph{For every $E'\subset\mathbb T$ with $m(E')>0$ there is a subspace $V$ of $X$ with $\dim V\le D(q)\log\frac2{m(E')}$ and $\int_{E'}|g|^2\,dm\ge\frac12m(E')\|g\|^2$ for all $g\in X$
+orthogonal to $V$.} This is proved with relative entropy. Let $\nu$ be the normalized measure on $E'$ and $H=\log\frac1{m(E')}$. The dyadic scales are divided into blocks of a fixed length $B=B(q)$; only the first block
+has a free length $o\in\{1,\dots,B\}$. Let $h_i$ be the relative entropy of $\nu$ with respect to $m$ that is added in the $i$-th block: the mean, with respect to $\nu$, of the relative entropy in the dyadic arcs at the beginning
+of the block, computed at the scale of its end. By the chain rule $\sum_ih_i\le H$. So only $O_q(H)$ blocks have $h_i>\eta(q)$, and the exponentials with frequencies in these blocks are put into $V$. In each of the other blocks,
+by Pinsker's inequality, combinations of the exponentials with frequencies well inside the block have in $L^2(\nu)$ at least almost the same norm as in $L^2(\mathbb T)$. The contributions of different blocks become orthogonal
+in $L^2(\nu)$ if one subtracts their conditional means with respect to $\nu$. These means form a Hilbert--Schmidt operator whose squared norm is $O_q(H)$, again by the chain rule, and its $O_q(H)$ directions with large singular
+values are put into $V$, too. The frequencies near the ends of the blocks carry only a small part of $\|g\|^2$ for a suitable $o$, which is chosen after $g$; the space $V$ contains the directions for all $B$ values of $o$. For the last
+statement of the theorem take $p=\sum_{k=1}^Nc_ke(2^k\theta)$ with $\sum_k|c_k|^2=1$ and a zero of order at least $N-1$ at $0$. By Taylor's formula $|p|\le2\cdot2^{-N(N-1)}$ for $|\theta|\le2^{-2N-3}$. \hfill$\Box$
+
+\smallskip\noindent\emph{Credit.} Nazarov \cite{N95} has the power $10$, with a constant that depends on the spectrum, and the integrability of all powers of $\log|f|$; the last statement of the theorem is his remark, for which he
+gives no proof. The rest is new as far as we can tell. An independent reader has written a second proof along the same lines, with other arguments in the details; for instance, it treats the frequencies near the ends of the blocks with the subgaussian behaviour of lacunary series.
+
 \smallskip\noindent\textbf{Earlier results of this project} (verified). Before the Theorem we had proved \eqref{eq:main} with $\log^4\frac2{\mu(E)}$ and then with $\log^3\frac2{\mu(E)}\max\{1,\log\log\frac2{\mu(E)}\}$ in the exponent, and with $\log^2\frac2{\mu(E)}$ for special
 classes: sets whose sections consist of long or of few arcs, product sets, threshold sets, and all sets for functions with short spectrum. All this is contained in the Theorem, except for some bounds in which one of the two factors $\log\frac2{\mu(E)}$ is replaced by a
 quantity that may be much smaller. For $f$, $b$ and $E$ as in (1) we have $\int_Q|f|^2\,d\mu\le e^\Phi\int_E|f-b|^2\,d\mu$ with
@@ -239,15 +264,16 @@ $\int_G\operatorname{dist}(x,V)^2\,dm\ge(m(G)/A)^{2d+1}\int_{\mathbb T}\operator
 
 \smallskip\noindent\textbf{What remains open.} The Problem itself is settled. Not settled are: (i) the variant in which an event of small probability is discarded (last sentence of the quotation; a sample question is \cite[Problem~17]{Ni13}) --- the sets $E_N$ of the example live
 on events of probability $2^{-2N-1}$ and say nothing about it; (ii) the bilinear bound (a) for twisted product sets $\{(\omega,\theta):\omega\in\Omega_1,\ \theta-\phi(\omega)\in G\}$ with an arbitrary measurable $\phi\colon\Omega\to\mathbb T$, for which
-\eqref{eq:main} gives $\Phi=C\log^2\frac2{pg}$. (If the spectrum of $f$ lies in $N$ consecutive integers, we have the bilinear bound with $\log\frac2p+\log(N+1)$ in place of $\log\frac2p$.) The value of the constant $C$ in \eqref{eq:main} is not part of the Problem, and we have not
+\eqref{eq:main} gives $\Phi=C\log^2\frac2{pg}$. (If the spectrum of $f$ lies in $N$ consecutive integers, we have the bilinear bound with $\log\frac2p+\log(N+1)$ in place of $\log\frac2p$.) For functions without random signs we do not know (iii) for which other spectra
+the power $2$ is possible, and how $C(q)$ grows as $q\to1$. The value of the constant $C$ in \eqref{eq:main} is not part of the Problem, and we have not
 studied it.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
 {\raggedright
-\smallskip\noindent Audit records: \texttt{targets/rademacher-exponent-2/AUDIT.md} (the Theorem) and \texttt{targets/rademacher-exponent/AUDIT.md} (earlier results).\\
-Paper: Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series}
-(\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, version~1.1, 10~pp.; paper final, passed two independent paper audits).\\
+\smallskip\noindent Audit records: \texttt{targets/rademacher-exponent-2/AUDIT.md} (the Theorem), \texttt{targets/hadamard-log-power/AUDIT.md} (Hadamard gaps) and \texttt{targets/rademacher-exponent/AUDIT.md} (earlier results).\\
+Paper: Curated by Paata Ivanisvili, \emph{The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps}
+(\texttt{paper/rademacher-fourier-exponent-two/main.pdf}, version~2.0, 13~pp.; paper final, passed two independent paper audits; the theorem on Hadamard gaps is Theorem~3 there).\\
 Paper with the earlier results: Curated by Paata Ivanisvili, \emph{An improved exponent in the distributional inequality for Rademacher Fourier series}
 (\texttt{paper/rademacher-exponent/main.pdf}, version~4.1, 48~pp.); it was written before the Theorem, and notes in version~4.1 say what the Theorem settles.\par}
 

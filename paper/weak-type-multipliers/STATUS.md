@@ -21,7 +21,7 @@ Version 1.0, Tuesday 22 December 2026, 04:26 PT. *Martingale transforms by signs
 | `code_audit2/optional_3_value_function.diff` (in the paper) | `4e4d7e84be985b5e4248483c9a475f36` |
 | `code_audit2/optional_4_single_weight.diff` (in the paper) | `96d4062eeeaab37e5447c9593c8c04ad` |
 | `code_audit1/optional_constant_weight.diff` (in the paper) | `5f603a265eea99c2f7007023d593b1fa` |
-| `SECOND_CHECK_optional.md` (all five additions VALID) | `18ae63689635a75c1f5fb822648cbe69` |
+| `SECOND_CHECK_optional.md` (all five additions VALID) | `911bd482e0846898321b187a720dd082` |
 | `REVISIONS.md` | `ca32271ee4694e7af758b5bfc282e1fc` |
 
 Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`: no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed. The PDF contains a time stamp, so its md5 changes with every build. The audited draft 1 has md5 `3cad5455de7355e494a0af7f3a149263` (`main.tex`). No git command that writes was run.

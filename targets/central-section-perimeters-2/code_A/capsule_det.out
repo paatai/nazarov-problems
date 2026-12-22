@@ -1,0 +1,9 @@
+Curated by Paata Ivanisvili
+Output of capsule_det.py (run of 22 December 2026, 03:57-04:17 PT; the run was stopped during the case c=24).
+psi_w = (1-w) exp(-v^2) + w v^2 exp(-v^2), exact spherical ends, no smoothing.
+
+w_* with int psi_w A_* = 0: 0.91878 ; L at 0,.3,.6,1: 0.13597, 0.09157, 0.04718, -0.01202
+c=6: c^4 det at w=0,.3,.6,1: 0.00255, 0.00128, 4e-05, -0.00159      limit: 0.00524, 0.00353, 0.00182, -0.00046
+   zero of the determinant in w: 0.60874   (limit 0.91878)
+c=12: c^4 det at w=0,.3,.6,1: 0.00429, 0.00283, 0.00133, -0.00074    limit: 0.00524, 0.00353, 0.00182, -0.00046
+   zero of the determinant in w: 0.85873   (limit 0.91878)

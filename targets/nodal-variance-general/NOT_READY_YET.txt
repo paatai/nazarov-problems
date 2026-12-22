@@ -1,2 +1,0 @@
-Curated by Paata Ivanisvili
-04:05 PT, 22 December 2026. Please do not audit this folder yet. A stronger version is being written (sharp spectral cut-offs: order T^m, asymptotic formula and central limit theorem; no uniqueness hypothesis; better upper bounds for windows). MAIN_READY.txt will appear when it is complete.

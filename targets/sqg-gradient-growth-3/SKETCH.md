@@ -43,5 +43,14 @@ So 𝒫 decays at the rate λ, whatever the front does along itself. No derivati
 ## 5b. Parameters
 Front of amplitude b and width h₀, b = h₀ = M^{-β}; final width κ·polylog; ratio M^{1-β}. Constraints seen so far: errors at the top of the box from the front on y = π: β ≥ 3/7 with the simplest B; β > 1/3 with a refined B. For β = 1/2 − ε all constraints have power-type room. Needed: a background with θ = const near the segment from O′ = (0,π) to O, and ‖θ − background‖₂ ≤ M^{-c} up to the time T = (1−β)λ^{-1}log M.
 
+## 5c. Architecture of a proof of G(M) ≥ cM^{1/2+c₀} (plan, 05:00 PT)
+Class 𝒦: 2π-periodic, odd in y, invariant under z ↦ (π,π)−z.
+1. *Background.* f_s odd nondecreasing, f_s = 0 on [−s,s], 0 ≤ f_s′ ≤ 1. Schauder gives an odd–odd solution of Λψ_s = √2μ f_s(ψ_s), μ = 1+O(s), ψ_s = sin x sin y + O(s^{1/2}) in C¹. θ_b = −√2μf_s(ψ_s) is steady and vanishes on N_s = {|ψ_s| < s}, a neighbourhood of the grid.
+2. *L² stability for all times ≤ T.* 𝒜(θ) = ∫Φ(θ) − ½⟨θ,Λ^{-1}θ⟩, Φ the Legendre transform of ∫√2μf_s, satisfies 𝒜(θ_b+w) − 𝒜(θ_b) ≥ ½[‖w‖²/(√2μ) − ⟨w,Λ^{-1}w⟩]. In 𝒦 the only bad modes are sin x sin y (controlled by the energy ⟨θ,Λ^{-1}θ⟩) and sin y (controlled by the momentum ∫yθ). With dissipation 𝒜 grows at most by Cκt. Result: ‖θ−θ_b‖₂² ≤ C(‖w₀‖₁ + κT log M).
+3. *Barrier.* The mass of the background scalar that enters N_{s/2} gains a power of 1/M at each of finitely many nested levels (antisymmetric kernel; the rate is ε_w, not O(1)); with a Lipschitz bound this gives |θ| ≤ 3b on N_{s/4}. So N_{s/4} contains only material of the plateau and of the fronts.
+4. *Datum.* θ_b + b·sgn(sin y) in N_s, smoothed at width h₀ = b on the lines y ∈ πℤ. b = M^{-1/2+η}.
+5. *Front near O.* Functional 𝒫 of 5a in the box |x| ≤ ρ, |y| ≤ Y = bM^ε, ρ between b^{1/2} and M^{-1/8}. Error at the top of the box: viscous tail κb/y; its deviation is controlled in L²_x by 𝒫 itself with the factor κ/b; the haze from upstream is x-independent up to negligible terms and is put into B.
+6. *Conclusion.* 𝒫(T) ≪ bκ²ρ forces a gradient ≥ c b/κ·M^{-ε}, ratio M^{1/2+η-ε}.
+
 ## 6. Beyond M
 Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate b/width. J generations would give M^{J-}; nested layers present at time 0 give at most exp(c log² M). Needs control of the unstable modes at each generation.

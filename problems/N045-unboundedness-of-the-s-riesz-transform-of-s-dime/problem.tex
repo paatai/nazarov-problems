@@ -21,9 +21,9 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
-% RANGE OF THE THEOREM. If it is proved for more pairs (s,d), change these two lines (and the definition of good pairs).
-\newcommand{\provedrange}{if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is the root of an explicit equation ($s_{12}=5.35\dots$, $s_{13}=4.58\dots$)}
-\newcommand{\openrange}{$d\ge12$ and $s_d<s<d-s_d$}
+% RANGE OF THE THEOREM. If it is proved for more pairs (s,d), change these two lines.
+\newcommand{\provedrange}{if $d\le50$, and for $d\ge51$ if $s\le13$ or $d-s\le3$ (and for some further pairs)}
+\newcommand{\openrange}{$d\ge51$, $s>13$ and $d-s>3$ (some of these pairs are also settled)}
 
 \title{N045. Unboundedness of the $s$-Riesz transform of $s$-dimensional measures for non-integer $s\in(1,d-1)$}
 \author{Curated by Paata Ivanisvili}
@@ -38,7 +38,7 @@
 (1) V.~Eiderman, F.~Nazarov, A.~Volberg, \emph{The $s$-Riesz transform of an $s$-dimensional measure in $\R^2$ is unbounded for $1<s<2$}, J.\ Anal.\ Math.\ \textbf{122} (2014), 1--23, DOI~10.1007/s11854-014-0001-1; arXiv:1109.2260; \S21 ``Concluding remarks'', p.~22, and Introduction, p.~2 \cite{ENV14}.
 (2) B.~Jaye, F.~Nazarov, \emph{Reflectionless measures for Calder\'on--Zygmund operators}, arXiv:1309.6661 (2013; preliminary version of the series \cite{JN18,JN19}); \S1, p.~2, property ($\dagger$) \cite{JN13}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the statement is proved for all non-integer $s\in(1,d-1)$ \provedrange.} In particular the problem is answered completely for $d\le11$, and in every dimension for $\min(s,d-s)\le3$. It remains open only for \openrange. An earlier result for every $s\in(0,d)$ concerns measures on Cantor-type sets with large branching. See Section~\ref{sec:prog}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the statement is proved for all non-integer $s\in(1,d-1)$ \provedrange.} In particular the problem is answered completely for $d\le50$, and in every dimension for $s\le13$ and for $s\ge d-3$. It remains open only for \openrange. An earlier result for every $s\in(0,d)$ concerns measures on Cantor-type sets with large branching. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -75,25 +75,26 @@ Prove that if $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mu=0$. Equivalently, in
 \section{Our progress}\label{sec:prog}
 \textbf{The answer is yes for all non-integer $s\in(1,d-1)$ \provedrange.} The problem remains open for \openrange.
 
-\smallskip\noindent\emph{Good pairs.} Let $1<s<d$ and $\Psi=\Gamma'/\Gamma$. The pair $(s,d)$ is \emph{good} if $\Psi(\frac s2)+\Psi(\frac{d-s}2)\le\Psi(\frac32)+\Psi(\frac{d+1}2)$. All pairs with $d\le11$ and all pairs with $\min(s,d-s)\le3$ are good. For $d\ge12$ the pair is good if and only if $\min(s,d-s)\le s_d$, where $s_d$ decreases to $3$ as $d\to\infty$.
 \begin{quote}
-\textbf{Theorem.} Let $(s,d)$ be good, $s\notin\Z$, and let $\mu$ be a finite measure with ${\mathcal H^s(\operatorname{supp}\mu)<\infty}$.\\
+\textbf{Theorem.} Let $(s,d)$ be one of these pairs, $s\notin\Z$, and let $\mu$ be a finite measure with ${\mathcal H^s(\operatorname{supp}\mu)<\infty}$.\\
 (a) If $\mu(B(x,r))\le\Lambda r^s$ for all balls and $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mu=0$.\\
 (b) If $\|R^s\mu\|_{L^\infty(m_d)}<\infty$, then $\mu=0$.
 \end{quote}
-So both forms of the problem are answered for good pairs; in (b) no growth condition is assumed.
+So both forms of the problem are answered for these pairs; in (b) no growth condition is assumed.
 
-\smallskip\noindent\emph{Proof in brief.} For good pairs there is an exact identity that represents $\int|R^s\mu|^2d\mu$ as a sum of non-negative square functions (problem N041, section \emph{Our progress}). Let $R^s_\varepsilon\mu$ be the truncation of $R^s\mu$ to $|x-y|>\varepsilon$. The identity implies, for every finite $\mu$ with $\mu(B(x,r))\le\Lambda r^s$,
+\smallskip\noindent\emph{Which pairs.} The proof uses an identity for $\int|R^s\mu|^2d\mu$ with a quadratic form that must be non-negative. The simplest form is non-negative if $d\le11$ or $\min(s,d-s)\le3$. After a correction by kernels that do not change the identity this holds for all pairs above (problem N041, section \emph{Our progress}, step 3).
+
+\smallskip\noindent\emph{Proof in brief.} For the pairs of the theorem there is an exact identity that represents $\int|R^s\mu|^2d\mu$ as a sum of non-negative square functions (problem N041, section \emph{Our progress}). Let $R^s_\varepsilon\mu$ be the truncation of $R^s\mu$ to $|x-y|>\varepsilon$. The identity implies, for every finite $\mu$ with $\mu(B(x,r))\le\Lambda r^s$,
 \[\int\!\!\int_0^\infty\Bigl(\frac{\mu(B(x,r))}{r^s}\Bigr)^2\frac{dr}r\,d\mu(x)\le C(d,s)\Bigl(\liminf_{\varepsilon\to0}\int|R^s_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr).\]
 So $\mu(B(x,r))=o(r^s)$ as $r\to0$ for $\mu$-a.e.\ $x$, and a density theorem \cite[Theorem~6.9]{Mat95} gives $\mu(\R^d)\le\kappa\,2^s\mathcal H^s(\operatorname{supp}\mu)$ for every $\kappa>0$. In (b), $\|R^s\mu\|_\infty<\infty$ implies the growth condition and $\sup_{\varepsilon>0}\|R^s_\varepsilon\mu\|_{L^\infty(\mu)}<\infty$. No maximum principle, no classification of reflectionless measures and no lower bound for the density is needed.
 
 \smallskip\noindent\emph{Novelty and credit.} The quantitative statement (the Wolff energy bound) was conjectured by Mateu, Prat and Verdera \cite{MPV05}; it was known for $s<1$ \cite{MPV05} and $d-1<s<d$ \cite{JNRT20}. For $1<s<d-1$ the theorem is new as far as we can tell. The authors of \cite{ENV14} suggested to look for more direct ways to get the lower $L^2$ bound; the identity is such a way. The credits for the method are given in the sheet of problem N041.
 
-\smallskip\noindent\emph{What remains.} The non-integer $s$ with \openrange. There the quadratic form in the identity is not non-negative; this limits the method and is no evidence against the statement.
+\smallskip\noindent\emph{What remains.} The non-integer $s$ with \openrange. The method cannot cover all of these pairs: if $s\ge62$ and $d-s\ge36$, or $s\ge32$ and $d-s\ge60$, then the only positive semi-definite form of this kind is the trivial one, $|R^s\mu(x)|^2$ up to a factor (problem N041, \emph{What remains}). This limits the method and is no evidence against the statement.
 
-\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md}.
+\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md} and \texttt{targets/riesz-null-forms-integer/AUDIT.md}.
 
-\smallskip\noindent\emph{An earlier result for every $s\in(0,d)$: Cantor-type sets with large branching.} For good pairs it is contained in the theorem above, but it also covers pairs that remain open. Let $E\subset\R^d$ be a compact set with $\operatorname{diam}E>0$ that is built from compact \emph{cells}: $E$ is a cell, and every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its \emph{children}), $n=n(P)\ge n_0$, with $\operatorname{dist}(P_i,P_j)\ge c_1n^{-1/d}\operatorname{diam}P$ for $i\ne j$ and $\operatorname{diam}P_i\le\frac{c_1}2n^{-1/d}\operatorname{diam}P$. Let $\mu$ be a finite non-atomic measure on $E$ with $\mu(P_i)\le A\,\mu(P)/n(P)$ for every child $P_i$ of every cell $P$ with $\operatorname{diam}P>0$.
+\smallskip\noindent\emph{An earlier result for every $s\in(0,d)$: Cantor-type sets with large branching.} For the pairs of the theorem above it is contained in that theorem, but it also covers pairs that remain open. Let $E\subset\R^d$ be a compact set with $\operatorname{diam}E>0$ that is built from compact \emph{cells}: $E$ is a cell, and every cell $P$ with $\operatorname{diam}P>0$ is the disjoint union of finitely many cells $P_1,\dots,P_n$ (its \emph{children}), $n=n(P)\ge n_0$, with $\operatorname{dist}(P_i,P_j)\ge c_1n^{-1/d}\operatorname{diam}P$ for $i\ne j$ and $\operatorname{diam}P_i\le\frac{c_1}2n^{-1/d}\operatorname{diam}P$. Let $\mu$ be a finite non-atomic measure on $E$ with $\mu(P_i)\le A\,\mu(P)/n(P)$ for every child $P_i$ of every cell $P$ with $\operatorname{diam}P>0$.
 \begin{quote}
 \textbf{Theorem.} Let $0<s<d$, $A\ge1$ and $0<c_1\le1$. There is $n_0=n_0(d,s,A,c_1)$ such that for all such $E$ and $\mu$: if $R^s_\mu$ is bounded on $L^2(\mu)$, then $\mu(B(x,r))=o(r^s)$ as $r\to0$ for $\mu$-a.e.\ $x$; if in addition $\mathcal H^s(\operatorname{supp}\mu)<\infty$, then $\mu=0$.
 \end{quote}

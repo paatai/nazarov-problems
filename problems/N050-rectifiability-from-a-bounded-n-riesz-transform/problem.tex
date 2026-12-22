@@ -22,8 +22,8 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 % RANGE OF THE THEOREM. If it is proved for more pairs (n,d), change these two lines.
-\newcommand{\provedrange}{if $d\le11$; for $d\ge12$ if $\min(n,d-n)\le3$, if $\min(n,d-n)=4$ and $d\le15$, and if $\min(n,d-n)=5$ and $d=12$}
-\newcommand{\openrange}{the other pairs with $d\ge12$ (the first one is $n=6$, $d=12$)}
+\newcommand{\provedrange}{if $d\le52$, and for $d\ge53$ if $n\le13$ or $d-n\le3$ (and for some further pairs)}
+\newcommand{\openrange}{$d\ge53$, $n\ge14$ and $d-n\ge4$ (some of these pairs are also settled; the first open one is $n=20$, $d=53$)}
 
 \title{N050. Rectifiability from a bounded $n$-Riesz transform in codimension $>1$, non-AD-regular version}
 \author{Curated by Paata Ivanisvili}
@@ -36,7 +36,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, X.~Tolsa, A.~Volberg, \emph{The Riesz transform, rectifiability, and removability for Lipschitz harmonic functions}, Publ.\ Mat.\ \textbf{58} (2014), no.~2, 517--532, DOI~10.5565/PUBLMAT\_58214\_26; arXiv:1212.5431; Introduction, p.~3 \cite{NToV14b}.\\
 \textbf{Literature status:} STILL OPEN; by the solution of problem N046 it is reduced to sets whose lower density vanishes almost everywhere (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer is yes for all $1<n<d-1$ \provedrange.} In particular the problem is answered completely for $d\le11$. It remains open only for \openrange. See Section~\ref{sec:prog}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer is yes for all $1<n<d-1$ \provedrange.} In particular the problem is answered completely for $d\le52$, and in every dimension for $n\le13$ and for $n\ge d-3$. It remains open only for \openrange. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -74,7 +74,7 @@ Following the codimension-one proof, it suffices to have (a) the David--Semmes t
 \end{quote}
 No lower bound for the density of $E$ is assumed; ingredient (b) above is a consequence.
 
-\smallskip\noindent\emph{Which pairs.} The proof uses that a certain quadratic form is non-negative. This is so if and only if $\Psi(\frac n2)+\Psi(\frac{d-n}2)\le\Psi(\frac32)+\Psi(\frac{d+1}2)$, $\Psi=\Gamma'/\Gamma$. For integers this gives the list above.
+\smallskip\noindent\emph{Which pairs.} The proof uses an identity for $\int|R^n\mu|^2d\mu$ with a quadratic form that must be non-negative. The simplest form is non-negative if $d\le11$ or $\min(n,d-n)\le3$. After a correction by kernels that do not change the identity this holds for all pairs above (problem N041, section \emph{Our progress}, step 3).
 
 \smallskip\noindent\emph{Proof in brief.} For these pairs an identity represents $\int|R^n\mu|^2d\mu$ as a sum of non-negative square functions, exactly for bounded densities with compact support, and up to an error $C\Lambda^2\mu(\R^d)$ for the truncations $R^n_\varepsilon\mu$ (integration over $|x-y|>\varepsilon$) of a finite measure with $\mu(B(x,r))\le\Lambda r^n$ (problem N041, section \emph{Our progress}). For such $\mu$ it gives
 \[\int\!\!\int_0^\infty\Bigl|\int\frac{x-y}{t^{n+1}}\,\varphi\bigl(\tfrac{|x-y|}t\bigr)d\mu(y)\Bigr|^2\frac{dt}t\,d\mu(x)\le C\Bigl(\liminf_{\varepsilon\to0}\int|R^n_\varepsilon\mu|^2d\mu+\Lambda^2\mu(\R^d)\Bigr),\]
@@ -86,9 +86,9 @@ Take $\mu=\mathcal H^n|_E$; the growth condition follows from boundedness. So $\
 
 \smallskip\noindent\emph{Novelty and credit.} The theorem is new for $1<n<d-1$ as far as we can tell. The step from square functions to rectifiability is due to \cite{JNT18,AT15}; Mayboroda and Volberg \cite{MV09} obtained a version of it for sharp truncations and named the passage from bounded truncations to a finite square function as the missing step. New is this passage in $L^2$ for the pairs above.
 
-\smallskip\noindent\emph{What remains.} The problem for \openrange, and there only for sets whose lower density vanishes almost everywhere. For these pairs the quadratic form is not non-negative; this limits the method and is no evidence against rectifiability.
+\smallskip\noindent\emph{What remains.} The problem for \openrange, and there only for sets whose lower density vanishes almost everywhere. The method cannot cover all of these pairs: if $n\ge62$ and $d-n\ge36$, or $n\ge32$ and $d-n\ge60$, then the only positive semi-definite form of this kind is the trivial one, $|R^n\mu(x)|^2$ up to a factor (problem N041, \emph{What remains}). This limits the method and is no evidence against rectifiability.
 
-\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md}.
+\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md} and \texttt{targets/riesz-null-forms-integer/AUDIT.md}.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.

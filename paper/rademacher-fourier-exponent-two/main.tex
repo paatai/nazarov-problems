@@ -2,7 +2,7 @@
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage[margin=1in]{geometry}
 \PassOptionsToPackage{hyphens}{url}\usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={The sharp exponent in the distributional inequality for Rademacher Fourier series},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
+\hypersetup{pdftitle={The sharp exponent in the distributional inequality for Rademacher Fourier series and for series with Hadamard gaps},pdfauthor={Curated by Paata Ivanisvili},pdfcreator={},pdfproducer={}}
 
 \newtheorem{theorem}{Theorem}
 \newtheorem{quoted}{Theorem}
@@ -24,8 +24,10 @@
 \newcommand{\PP}{\mathbf{P}}
 \newcommand{\Ex}{\mathbf{E}}
 \newcommand{\cB}{\mathcal{B}}
+\newcommand{\cD}{\mathcal{D}}
 \newcommand{\cE}{\mathcal{E}}
 \newcommand{\cF}{\mathcal{F}}
+\newcommand{\cG}{\mathcal{G}}
 \newcommand{\cJ}{\mathcal{J}}
 \newcommand{\cM}{\mathcal{M}}
 \newcommand{\cT}{\mathcal{T}}
@@ -38,19 +40,18 @@
 
 \begin{document}
 
-\title[The sharp exponent for Rademacher Fourier series]{The sharp exponent in the distributional inequality\\ for Rademacher Fourier series}
+\title[The sharp exponent for Rademacher Fourier series and Hadamard gaps]{The sharp exponent in the distributional inequality\\ for Rademacher Fourier series\\ and for series with Hadamard gaps}
 \author{\NoCaseChange{Curated by Paata Ivanisvili}}
-\date{Version 1.1, 22 December 2026}
+\date{Version 2.0, 22 December 2026}
 
 \subjclass[2020]{Primary 42A61; Secondary 42A55, 60G50, 30B20}
-\keywords{Rademacher Fourier series, logarithmic integrability, Tur\'an lemma, uncertainty principle, relative entropy}
+\keywords{Rademacher Fourier series, logarithmic integrability, Tur\'an lemma, uncertainty principle, lacunary series, relative entropy}
 
 \begin{abstract}
-Let $\xi_m$ be independent random signs and let $f=\sum_m\xi_ma_me^{2\pi im\theta}$ be a Rademacher Fourier series, regarded as a function on the product $Q$ of the probability space and the circle with the product measure $\mu$. Nazarov, Nishry and Sodin proved that $\int_Q|f|^2d\mu\le\exp\bigl(C\log^6\frac2{\mu(E)}\bigr)\int_E|f|^2d\mu$ for every set $E\subset Q$ of positive measure and showed that the power $6$ cannot be replaced by any number less than $2$. We prove the inequality with the power $2$. On the right-hand side $f$ may be replaced by $f-b$, where $b$ is a function on the probability space that is small compared with the norm of $f$. If $f$ has norm one, it follows that $\int_Q|\log|f||^p\,d\mu\le(Cp)^{2p}$ for $p\ge1$. Both results are sharp up to the value of $C$. Apart from textbook facts, the only result that we use without proof is Nazarov's version of the Tur\'an lemma. The main ingredients are a bound, by relative entropy, for the number of directions in which $f$ can be small on $E$, linear relations between shifts of $f$ that involve only a large part of an arithmetic progression, and an averaged choice of an approximate spectrum that loses only an exponential factor.
+Let $\xi_m$ be independent random signs and let $f=\sum_m\xi_ma_me^{2\pi im\theta}$ be a Rademacher Fourier series, regarded as a function on the product $Q$ of the probability space and the circle with the product measure $\mu$. Nazarov, Nishry and Sodin proved that $\int_Q|f|^2d\mu\le\exp\bigl(C\log^6\frac2{\mu(E)}\bigr)\int_E|f|^2d\mu$ for every set $E\subset Q$ of positive measure and showed that the power $6$ cannot be replaced by any number less than $2$. We prove the inequality with the power $2$. On the right-hand side $f$ may be replaced by $f-b$, where $b$ is a function on the probability space that is small compared with the norm of $f$. If $f$ has norm one, it follows that $\int_Q|\log|f||^p\,d\mu\le(Cp)^{2p}$ for $p\ge1$. Both results are sharp up to the value of $C$. The proof also gives the power $2$, in place of Nazarov's power $10$, for functions on the circle whose Fourier series have Hadamard gaps and for all subsets of the circle of positive measure. For the frequencies $2^k$ this power is optimal, even for arcs. Apart from textbook facts, the only result that we use without proof is Nazarov's version of the Tur\'an lemma. The main ingredients are a bound, by relative entropy, for the number of directions in which $f$ can be small on $E$, linear relations between shifts of $f$ that involve only a large part of an arithmetic progression, and an averaged choice of an approximate spectrum that loses only an exponential factor.
 \end{abstract}
 
 \maketitle
-\enlargethispage{3pt}
 
 \section{Introduction}
 
@@ -96,21 +97,29 @@ and for every $\lambda\ge1$ and every $p\ge1$ there are $f\in\RF$ with $\|f\|=1$
 \end{enumerate}
 \end{theorem}
 
-The proof of Theorem~\ref{t:main} uses the randomness of the coefficients in one place only (Proposition~\ref{p:signs}), and it applies to other systems; see Theorem~\ref{t:general}.
+The proof of Theorem~\ref{t:main} uses the randomness of the coefficients in one place only (Proposition~\ref{p:signs}), and it applies to other systems. We say that a set $\Lambda_0\subset\Z$ has \emph{Hadamard gaps with ratio $q>1$} if $n_{k+1}\ge qn_k$ whenever $n_k<n_{k+1}$ are consecutive positive elements of $\Lambda_0$ or of $-\Lambda_0$.
+
+\begin{theorem}\label{t:hadamard}
+For every $q>1$ there is a constant $C(q)$ with the following property. Let $\Lambda_0\subset\Z$ have Hadamard gaps with ratio $q$, and let $f\in L^2(\T)$ have its spectrum in $\Lambda_0$. Then
+\[
+\int_\T|f|^2\,d\theta\le\exp\Bigl(C(q)\log^2\frac2{|E|}\Bigr)\int_E|f|^2\,d\theta
+\]
+for every measurable $E\subset\T$ with $|E|>0$. If $\|f\|_{L^2(\T)}=1$, then $\int_\T|\log|f||^p\,d\theta\le(C(q)p)^{2p}$ for $p\ge1$. For $\Lambda_0=\{2^k:k\ge1\}$ the power $2$ cannot be replaced by a smaller number, even if $E$ is an arc.
+\end{theorem}
 
 \subsection{Background}
 In \cite[Theorem~2.1]{NNS} inequality \eqref{e:NNS} is proved with $|f-b|^2$ on the right-hand side, for the same random constants as in Theorem~\ref{t:main}, and it is deduced that $\int_Q|\log|f-b||^p\,d\mu\le(Cp)^{6p}$ if $\|f\|=1$ \cite[Corollary~2.2]{NNS}. The example that excludes powers below $2$ is in \cite[Section~4]{NNS}; we recall it in Section~\ref{s:proofs}. In the last section of the chapter on this subject in his thesis, Nishry \cite[p.~50]{Ni} wrote about the optimal power: ``Proving that the constant is strictly larger than 2 seems to be an interesting problem (in case it is true).'' By Theorem~\ref{t:main} it is not true.
 
 In \cite{Iva} the power $6$ was replaced by $3$, up to a factor $\max\{1,\log\log\frac2{\mu(E)}\}$ in the exponent, and by $2$ for several classes of sets $E$, among them the product sets. Theorem~\ref{t:main} answers several questions left open there; see Section~\ref{s:questions}.
 
-The method of \cite{NNS} goes back to Nazarov's work \cite{Na} on exponential sums and lacunary series. For lacunary series an inequality of this kind, with an unspecified constant that depends on $E$ and on the spectrum, is due to Zygmund; see \cite[p.~16]{Ni}. For functions $f\in L^2(\T)$ whose spectrum has Hadamard gaps (the ratios of consecutive positive and of consecutive negative frequencies are at least $q>1$) Nazarov proved in an unpublished note \cite{Na95} that $\int_\T|f|^2\,d\theta\le\exp\bigl(C\log^{10}\frac2{|E|}\bigr)\int_E|f|^2\,d\theta$ for $E\subset\T$, $|E|>0$, with a constant $C$ that depends on the spectrum, and he remarked: ``The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$.''
+The method of \cite{NNS} goes back to Nazarov's work \cite{Na} on exponential sums and lacunary series. For lacunary series an inequality of this kind, with an unspecified constant that depends on $E$ and on the spectrum, is due to Zygmund; see \cite[p.~16]{Ni}. For series with Hadamard gaps Nazarov proved in an unpublished note \cite{Na95} that all powers of $\log|f|$ are integrable, and he obtained the inequality of Theorem~\ref{t:hadamard} with $\log^{10}\frac2{|E|}$ in the exponent and with a constant that depends on $\Lambda_0$. He remarked: ``The power 10 isn't, of course, the best possible one, but it cannot be replaced by any number less than 2 even for arcs $E$.''
 
-As far as we know, Theorems~\ref{t:main} and~\ref{t:log} are new, apart from the example in Theorem~\ref{t:log}(b).
+As far as we know, Theorems~\ref{t:main}--\ref{t:hadamard} are new, apart from the example in Theorem~\ref{t:log}(b) and from the last statement of Theorem~\ref{t:hadamard}, which Nazarov's remark asserts without proof.
 
 \subsection{The idea of the proof}\label{ss:idea}
 Let $L=\log\frac2{\mu(E)}$. As in \cite{Na,NNS} we enlarge $E$ step by step. In each step the measure of the set grows at least by a fixed factor, and the integral of $|f-b|^2$ over it grows at most by a factor $e^{CL}$. Since there are at most $CL$ steps, this gives $e^{CL^2}$. A step has the following ingredients. Let $n$ be a large multiple of $L$.
 
-\emph{Few bad directions} (Section~\ref{s:signs}). The Rademacher Fourier series $g$ with $\int_{E'}|g|^2\,d\mu<\frac12\mu(E')\|g\|^2$ are controlled by a space of dimension $O(\log\frac2{\mu(E')})$. We prove this with the chain rule for relative entropy.
+\emph{Few bad directions} (Section~\ref{s:signs}). The Rademacher Fourier series $g$ with $\int_{E'}|g|^2\,d\mu<\frac12\mu(E')\|g\|^2$ are controlled by a space of dimension $O(\log\frac2{\mu(E')})$. We prove this with the chain rule for relative entropy. For series with Hadamard gaps (Section~\ref{s:hadamard}) we apply the chain rule to the dyadic filtration of the circle, divided into blocks of a bounded number of scales. For all but $O(\log\frac2{|E'|})$ blocks the entropy of $E'$ in the block is small, and then $E'$ has little influence on the exponentials whose frequencies lie well inside the block.
 
 \emph{Relations between shifts} (Lemma~\ref{l:relations}). Suppose that for half of the points $(\omega,x)$ of $E$ the section $E_\omega$ has density close to $1$ in $(x,x+s)$ for all $s\le\delta$. For most $t<\delta/n$ a typical point of $E$ then has the property that $(\omega,x+kt)\in E$ for \emph{most} $k\in\{0,\dots,n\}$. By the pigeonhole principle there is a fixed set $J$ of more than $\frac78n$ indices such that $(\omega,x+kt)\in E$ for all $k\in J$ on a set $E'$ of measure at least $e^{-CL}$. As $|J|$ exceeds the dimension of the bad space of $E'$, some normalized combination $\sum_{k\in J}c_kf(\omega,\theta+kt)$ is small. The earlier proofs asked for all $k\in\{0,\dots,n\}$, which forces the density to be $1-O(\frac1n)$ and makes the steps much shorter.
 
@@ -125,7 +134,7 @@ Let $\cM\subset\Z$ be non-empty, and for $m\in\cM$ let $\zeta_m$ be a measurable
 \[
 X=\Bigl\{f=\sum_{m\in\cM}a_m\varphi_m:\ (a_m)\in\ell^2(\cM)\Bigr\},\qquad\|f\|^2=\sum_{m\in\cM}|a_m|^2 ,
 \]
-be their closed linear span. We put $a_m=0$ for $m\in\Z\setminus\cM$. We are mainly interested in the case $\cM=\Z$, $\zeta_m=\xi_m$, where $X=\RF$. If $\Omega$ is a point and $\zeta_m=1$, then $X$ consists of the functions in $L^2(\T)$ with spectrum in $\cM$.
+be their closed linear span. We put $a_m=0$ for $m\in\Z\setminus\cM$. There are two cases of interest: $\cM=\Z$, $\zeta_m=\xi_m$, where $X=\RF$; and the case in which $\Omega$ is a point, $\zeta_m=1$ and $\cM$ has Hadamard gaps.
 
 For every $\omega\in\Omega$ the series $\sum_ma_m\zeta_m(\omega)e(m\theta)$ converges in $L^2(\T)$, and we use the representative of $f$ given by its sum. (It is measurable on $Q$: choose partial sums whose errors in $\ell^2$ are summable; for every $\omega$ they converge for almost every $\theta$.) Since $|\zeta_m(\omega)|=1$,
 \begin{equation}\label{e:parseval}
@@ -148,7 +157,7 @@ Let $X$ have few bad directions with constant $D$. There is a constant $C(D)$ su
 for every $f\in X$, every random constant $b$ with $\|b\|_\infty<\frac1{20}\|f\|$, and every $E\subset Q$ with $\mu(E)>0$.
 \end{theorem}
 
-Theorem~\ref{t:main} follows from Theorem~\ref{t:general} and Proposition~\ref{p:signs}. Theorem~\ref{t:general} is proved in Sections~\ref{s:spectrum}--\ref{s:proofs}.
+Theorem~\ref{t:main} follows from Theorem~\ref{t:general} and Proposition~\ref{p:signs}, and Theorem~\ref{t:hadamard} from Theorem~\ref{t:general} and Proposition~\ref{p:hadamard}. Theorem~\ref{t:general} is proved in Sections~\ref{s:spectrum}--\ref{s:proofs}.
 
 \subsection{The Tur\'an lemma}
 We use the following theorem of Nazarov \cite[Chapter~III, Lemma~3.3]{Na}; see also \cite[Section~2.3]{NNS}.
@@ -479,6 +488,127 @@ Then $\mu(E_N)=2^{-2N-1}\cdot2e^{-N}=e^{-\gamma N}$ with $\gamma=1+2\log2<2.4$. 
 Let $0<\nu\le e^{-3\gamma}$, and let $N\ge3$ be the largest integer with $\mu(E_N)\ge\nu$. Then $\log\frac2\nu\le\log2+\gamma(N+1)\le4N$. If $E\subset E_N$ has measure $\nu$, then $\int_E|f_N|^2\,d\mu\le e^{-N^2}\|f_N\|^2$, and $N^2\ge\frac1{16}\log^2\frac2\nu$. For $\nu>e^{-3\gamma}$ the first claim is trivial if $C'$ is large. Let $\lambda\ge1$, and let $N$ be the least integer with $N\ge3$ and $N^2>2\lambda$. By \eqref{e:example} the function $f=f_N/\|f_N\|$ satisfies $|f|<e^{-\lambda}$ on $E_N$, and $\mu(E_N)=e^{-\gamma N}\ge e^{-C'\sqrt\lambda}$. Finally let $p\ge1$ and $N=3\lceil p\rceil$. Then $\int_Q|\log|f||^p\,d\mu\ge e^{-\gamma N}(\frac{N^2}2)^p\ge(c'p)^{2p}$ for the same $f$.
 \end{proof}
 
+\section{Series with Hadamard gaps}\label{s:hadamard}
+
+In this section $\Omega$ is a point, $Q=\T$, and $\Lambda_0\subset\Z$ has Hadamard gaps with ratio $q>1$. We put $\kappa=1-\frac1q\in(0,1)$. The space $X$ consists of the functions in $L^2(\T)$ with spectrum in $\Lambda_0$. Letters $C$ denote absolute constants, which may differ from line to line.
+
+\begin{proposition}\label{p:hadamard}
+The space $X$ has few bad directions with a constant $D(q)$.
+\end{proposition}
+
+\begin{proof}
+If $0\in\Lambda_0$, we consider $\Lambda_0\setminus\{0\}$ first and then add the constants to the space $V$; this increases $\dim V$ by $1\le2\log\frac2{|E|}$. So let $0\notin\Lambda_0$. If $m,l\in\Lambda_0$ are distinct, then
+\begin{equation}\label{e:gap}
+|m-l|\ge\kappa\max\{|m|,|l|\} .
+\end{equation}
+This is clear if the signs of $m$ and $l$ are different, and follows from the definition of $\Lambda_0$ if they are equal. Consequently, for every integer $j\ge0$ at most $\frac4\kappa$ elements $m$ of $\Lambda_0$ satisfy $2^j\le|m|<2^{j+1}$.
+
+Let $E\subset\T$, $|E|>0$, $H=\log\frac1{|E|}$, and let $\nu$ be the probability measure on $\T$ with the density $\rho=|E|^{-1}\one_E$. We write $\Ex$ and $\Ex_\nu$ for (conditional) expectations with respect to the Lebesgue measure and to $\nu$. For an integer $l\ge0$ let $\cD_l$ be the $\sigma$-algebra generated by the arcs $[i2^{-l},(i+1)2^{-l})$. For $m\in\Z\setminus\{0\}$
+\begin{equation}\label{e:dyadic}
+\bigl|\Ex[e_m|\cD_l]\bigr|\le\frac{2^l}{\pi|m|},\qquad\bigl|e_m-\Ex[e_m|\cD_l]\bigr|\le2\pi|m|2^{-l}.
+\end{equation}
+
+\emph{Step 1: filtrations.} Let $G\ge1$ and $B\ge4G$ be integers, to be chosen later depending only on $\kappa$. For $o\in\{1,\dots,B\}$ let
+\[
+l_0=0,\qquad l_i=o+(i-1)B\quad(i\ge1),\qquad\cG_i=\cD_{l_i},\qquad\Delta_iu=\Ex[u|\cG_i]-\Ex[u|\cG_{i-1}]\quad(i\ge1).
+\]
+The numbers $l_i$ and all objects defined with them depend on $o$. Let $s_i(m)=\sup|\Delta_ie_m|$. By \eqref{e:dyadic}
+\begin{equation}\label{e:s}
+s_i(m)\le\min\Bigl\{2,\ \frac{2^{l_i}}{|m|},\ 4\pi|m|2^{-l_{i-1}}\Bigr\} .
+\end{equation}
+Let $K_i=\{m\in\Lambda_0:2^{l_{i-1}}\le|m|<2^{l_i}\}$, $i\ge1$. These sets form a partition of $\Lambda_0$, and $|K_i|\le\frac{4B}\kappa$. Summing geometric series we get from \eqref{e:s}
+\begin{equation}\label{e:sums}
+\sum_{i\ge1}s_i(m)\le C\quad(m\in\Lambda_0),\qquad\sum_{m\in\Lambda_0}s_i(m)\le\frac{CB}\kappa\quad(i\ge1).
+\end{equation}
+
+For an atom $I$ of $\cG_{i-1}$ with $\nu(I)>0$ let $H_i$ be, on $I$, the relative entropy of $\nu(\cdot|I)$ with respect to the normalized Lebesgue measure on $I$, both restricted to $\cG_i$; put $h_i=\Ex_\nu H_i$. With $\rho_i=\Ex[\rho|\cG_i]$ we have $H_i=\Ex_\nu[\log\frac{\rho_i}{\rho_{i-1}}|\cG_{i-1}]$ and $\rho_0=1$. So $\sum_{i\le k}h_i=\Ex_\nu\log\rho_k=\Ex[\rho_k\log\rho_k]\le\Ex[\rho\log\rho]=H$ by Jensen's inequality, and
+\begin{equation}\label{e:chain}
+\sum_{i\ge1}h_i\le H .
+\end{equation}
+By Pinsker's inequality, for every bounded $\cG_i$-measurable function $u$,
+\begin{equation}\label{e:pinsker}
+\bigl|\Ex_\nu[u|\cG_{i-1}]-\Ex[u|\cG_{i-1}]\bigr|\le\sup|u|\,\sqrt{2H_i}\qquad\nu\text{-almost everywhere}.
+\end{equation}
+
+\emph{Step 2: decomposition.} Let $g=\sum_{m\in\Lambda_0}a_me_m\in X$ and $|a|=\|g\|$. Put
+\[
+F_i=\Delta_ig=\sum_ma_m\Delta_ie_m,\qquad Y_i=\Ex_\nu[F_i|\cG_{i-1}],\qquad Z_i=F_i-Y_i .
+\]
+Since $\Ex g=0$, we have $g=\sum_{i\ge1}F_i$ in $L^2(\T)$ and hence in $L^2(\nu)$. As $\Ex[\Delta_ie_m|\cG_{i-1}]=0$, \eqref{e:pinsker} shows that the norm of $\Ex_\nu[\Delta_ie_m|\cG_{i-1}]$ in $L^2(\nu)$ is at most $s_i(m)\sqrt{2h_i}$. By the Cauchy--Schwarz inequality, \eqref{e:sums} and \eqref{e:chain}
+\[
+\sum_m\Bigl(\sum_is_i(m)\sqrt{2h_i}\Bigr)^2\le\sum_m\Bigl(\sum_is_i(m)\Bigr)\Bigl(\sum_i2h_is_i(m)\Bigr)\le C\sum_ih_i\sum_ms_i(m)\le\frac{CB}\kappa H .
+\]
+So the linear maps $g\mapsto\sum_iY_i\in L^2(\nu)$ and $g\mapsto(Y_i)_{i\ge1}\in\bigoplus_iL^2(\nu)$ are Hilbert--Schmidt operators whose squared norms are at most $\frac{CB}\kappa H$. Hence there is a subspace $V_o^{(1)}$ of $X$ with $\dim V_o^{(1)}\le\frac{CB}\kappa H$ such that for $g$ orthogonal to $V_o^{(1)}$
+\[
+\Bigl\|\sum_iY_i\Bigr\|_{L^2(\nu)}\le\frac{|a|}{50},\qquad\Bigl(\sum_i\Ex_\nu|Y_i|^2\Bigr)^{1/2}\le\frac{|a|}{50} .
+\]
+The functions $Z_i$ are martingale differences with respect to $\nu$ and therefore orthogonal in $L^2(\nu)$. It follows that, for $g$ orthogonal to $V_o^{(1)}$,
+\begin{equation}\label{e:lower}
+\|g\|_{L^2(\nu)}\ge\Bigl(\sum_i\Ex_\nu|Z_i|^2\Bigr)^{1/2}-\frac{|a|}{50}\ge\Bigl(\sum_i\Ex_\nu|F_i|^2\Bigr)^{1/2}-\frac{|a|}{25} .
+\end{equation}
+
+\emph{Step 3: interior and boundary frequencies.} Let $V^{(0)}$ be the span of the $e_m$ with $m\in\Lambda_0$, $|m|<2^G$; its dimension is at most $\frac{4G}\kappa$. From now on let $g$ be orthogonal to $V^{(0)}$, that is, $a_m=0$ for $|m|<2^G$. We call $m\in K_i$ \emph{interior} if $2^{l_{i-1}+G}\le|m|<2^{l_i-G}$. The other $m\in\Lambda_0$ with $|m|\ge2^G$ are called \emph{boundary} frequencies. For a boundary frequency there is exactly one $j\ge1$ with
+\begin{equation}\label{e:boundary}
+2^{l_j-G}\le|m|<2^{l_j+G} .
+\end{equation}
+(The level $l_0=0$ does not occur here because $|m|\ge2^G$, and $j$ is unique because $B\ge4G$.) Let $a=a'+a''$, where $a'$ is supported on the interior and $a''$ on the boundary frequencies. If $m$ satisfies \eqref{e:boundary} and $2^l\le|m|<2^{l+1}$, then $l-G<l_j\le l+G$. Since $l_j\equiv o$ modulo $B$, a given $m$ is a boundary frequency for at most $2G$ values of $o$. Summing $|a''|^2$ over $o$ we see that for every $g$ there is $o$ with
+\begin{equation}\label{e:offset}
+|a''|^2\le\frac{2G}B|a|^2 .
+\end{equation}
+Let $F_i=F_i'+F_i''$ be the corresponding decomposition of $F_i$.
+
+\emph{Step 4: the boundary part.} If $m$ satisfies \eqref{e:boundary}, then \eqref{e:s} gives $s_i(m)\le k(i-j)$, where $k(0)=k(1)=2$, $k(-r)=2^{G-rB}$ for $r\ge1$, and $k(r)=4\pi2^{G-(r-1)B}$ for $r\ge2$. Since $B\ge4G$, $\sum_rk(r)\le C$. For each $j$ at most $\frac{8G}\kappa$ frequencies satisfy \eqref{e:boundary}. Let $y_j$ be the $\ell^2$ norm of the restriction of $a''$ to them. Then $\sup|F_i''|\le(\frac{8G}\kappa)^{1/2}\sum_jk(i-j)y_j$, and by Young's inequality and \eqref{e:offset}
+\begin{equation}\label{e:bpart}
+\sum_i\sup|F_i''|^2\le\frac{CG}\kappa|a''|^2\le\frac{CG^2}{\kappa B}|a|^2 .
+\end{equation}
+
+\emph{Step 5: the interior part.} Let $g_i=\sum_{m\in K_i}a'_me_m$, let $x_i$ be the $\ell^2$ norm of the restriction of $a'$ to $K_i$, and let $r_i=\sup|F_i'-g_i|$. For interior $m\in K_j$ we have, by \eqref{e:dyadic} and \eqref{e:s},
+\begin{gather*}
+|\Delta_ie_m-e_m|\le2\pi2^{-G}+2^{-G}\quad(j=i),\qquad s_i(m)\le2^{l_i-l_{j-1}-G}\le2^{-G-(j-1-i)B}\quad(j>i),\\
+s_i(m)\le4\pi2^{l_j-G-l_{i-1}}\le4\pi2^{-G-(i-1-j)B}\quad(j<i).
+\end{gather*}
+Since $|K_j|\le\frac{4B}\kappa$, it follows that $r_i\le C2^{-G}(\frac B\kappa)^{1/2}\sum_j2^{-|i-j|}x_j$, and
+\begin{equation}\label{e:ri}
+\Bigl(\sum_ir_i^2\Bigr)^{1/2}\le C2^{-G}\Bigl(\frac B\kappa\Bigr)^{1/2}|a| .
+\end{equation}
+If $m,l\in K_i$ are distinct and interior, then $|m-l|\ge\kappa2^{l_{i-1}+G}$ by \eqref{e:gap}, and $|\Ex[e_{m-l}|\cG_{i-1}]|\le2^{-G}/\kappa$ by \eqref{e:dyadic}. Hence
+\begin{equation}\label{e:gi}
+\Ex\bigl[|g_i|^2\big|\cG_{i-1}\bigr]\ge x_i^2-\frac{2^{-G}}\kappa\Bigl(\sum_{m\in K_i}|a'_m|\Bigr)^2\ge\Bigl(1-\frac{2^{2-G}B}{\kappa^2}\Bigr)x_i^2 .
+\end{equation}
+We shall choose $G$ and $B$ such that the right-hand side of \eqref{e:ri} is at most $\frac{|a|}{100}$ and the right-hand side of \eqref{e:gi} is at least $(\frac{99}{100}x_i)^2$. Then
+\[
+\Ex\bigl[|F_i'|^2\big|\cG_{i-1}\bigr]^{1/2}\ge\tfrac{99}{100}x_i-r_i,\qquad\sum_i\sup|F_i'|^2\le\frac{CB}\kappa|a|^2 ,
+\]
+the second estimate because $\sup|g_i|\le(\frac{4B}\kappa)^{1/2}x_i$.
+
+Let $\eta>0$, to be chosen depending only on $\kappa$. By \eqref{e:chain} at most $\frac H\eta$ indices $i$ satisfy $h_i>\eta$. Let $V_o^{(2)}$ be spanned by the $e_m$ with $m\in K_i$ for these $i$; its dimension is at most $\frac{4BH}{\kappa\eta}$. Let $g$ be orthogonal to $V_o^{(2)}$. Then $x_i=0$ if $h_i>\eta$. If $h_i\le\eta$, then by \eqref{e:pinsker} and Jensen's inequality
+\[
+\Ex_\nu|F_i'|^2\ge\Ex_\nu\Ex\bigl[|F_i'|^2\big|\cG_{i-1}\bigr]-\sup|F_i'|^2\,\Ex_\nu\sqrt{2H_i}\ge\bigl(\tfrac{99}{100}x_i-r_i\bigr)_+^2-\sqrt{2\eta}\,\sup|F_i'|^2 .
+\]
+We sum over these $i$, and use the triangle inequality in $\ell^2$ and $\sum_ix_i^2=|a'|^2$:
+\begin{equation}\label{e:ipart}
+\sum_i\Ex_\nu|F_i'|^2\ge\bigl(\tfrac{99}{100}|a'|-\tfrac1{100}|a|\bigr)_+^2-\frac{CB}\kappa\sqrt{2\eta}\,|a|^2 .
+\end{equation}
+
+\emph{Step 6: conclusion.} Let $B=\lceil C_6G^2/\kappa\rceil$ with an absolute constant $C_6\ge200$ so large that the right-hand side of \eqref{e:bpart} is at most $\frac{|a|^2}{400}$. Then $B\ge4G$, and by \eqref{e:offset} $|a''|^2\le\frac{|a|^2}{100}$, so $|a'|\ge\frac{99}{100}|a|$. The numbers $2^{-G}(B/\kappa)^{1/2}$ and $2^{-G}B/\kappa^2$ tend to $0$ as $G\to\infty$. So we can fix $G$, depending only on $\kappa$, such that the requirements after \eqref{e:gi} are satisfied. Finally let $\eta$ be so small that the last term in \eqref{e:ipart} is at most $\frac{|a|^2}{100}$. Let
+\[
+V=V^{(0)}+\sum_{o=1}^B\bigl(V_o^{(1)}+V_o^{(2)}\bigr),
+\]
+let $g$ be orthogonal to $V$, and choose $o$ according to \eqref{e:offset}. By \eqref{e:ipart} $\bigl(\sum_i\Ex_\nu|F_i'|^2\bigr)^{1/2}\ge\frac{95}{100}|a|$, by \eqref{e:bpart} $\bigl(\sum_i\Ex_\nu|F_i''|^2\bigr)^{1/2}\le\frac{|a|}{20}$, and \eqref{e:lower} gives
+\[
+\|g\|_{L^2(\nu)}\ge\Bigl(\frac{95}{100}-\frac1{20}-\frac1{25}\Bigr)|a|\ge\frac34\|g\| .
+\]
+Hence $\int_E|g|^2\,d\theta=|E|\,\|g\|^2_{L^2(\nu)}\ge\frac12|E|\,\|g\|^2$. The numbers $G$, $B$, $\eta$ depend only on $q$, so $\dim V\le C(q)(1+H)\le D(q)\log\frac2{|E|}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:hadamard}]
+The inequality follows from Proposition~\ref{p:hadamard} and Theorem~\ref{t:general} with $b=0$, and the bound for the logarithm follows from it as in the proof of Theorem~\ref{t:log}(a). To prove the last statement let $N\ge2$. The conditions $p^{(j)}(0)=0$, $0\le j\le N-2$, are $N-1$ linear equations for the $N$ coefficients of $p(\theta)=\sum_{k=1}^Nc_ke(2^k\theta)$. So there is such a $p$ with $\sum_k|c_k|^2=1$. By Taylor's formula
+\[
+|p(\theta)|\le\frac{|\theta|^{N-1}}{(N-1)!}\sup|p^{(N-1)}|\le\frac{\sqrt N}{(N-1)!}\,(2\pi2^N|\theta|)^{N-1}\le2\cdot2^{-N(N-1)}\qquad\text{for }|\theta|\le2^{-2N-3}.
+\]
+For the arc $E=\{|\theta|\le2^{-2N-3}\}$ we have $\log\frac2{|E|}=(2N+3)\log2$ and $\int_E|p|^2\,d\theta\le4\cdot2^{-2N(N-1)}$, while $\int_\T|p|^2\,d\theta=1$. So the inequality cannot hold with a power smaller than $2$.
+\end{proof}
+
 \section{Questions}\label{s:questions}
 
 \subsection{Questions of the earlier paper}
@@ -500,7 +630,7 @@ Theorem~\ref{t:main} answers the following questions from \cite{Iva}. Let $D_*(\
 \]
 As far as we know, this is open even if $\Omega_1=\Omega$ and $G$ is an arc.
 \item[(2)] \emph{Exceptional events.} Nazarov, Nishry and Sodin \cite[Section~1.2]{NNS} note that the example does not exclude a better inequality after an event of small probability has been discarded. Our proof gives nothing in this direction.
-\item[(3)] \emph{Functions without random signs.} Let $\Omega$ be a point and $\zeta_m=1$, so that $X$ consists of the functions in $L^2(\T)$ with spectrum in $\cM$. By Theorem~\ref{t:general} they satisfy the inequality with the power $2$ if $X$ has few bad directions. We expect this if $\cM$ has Hadamard gaps, where Nazarov has the power $10$, but we do not claim it here. If the non-zero differences of elements of $\cM$ have boundedly many representations and form a $\Lambda(p)$ set, $p>2$, then Nazarov \cite[Theorem~2]{Na95} has the inequality with $B|E|^{-4/p-\eps}$ in the exponent, for every $\eps>0$ and with $B=B(\eps,\cM)$. (Note added in version~1.1, December 2026: the $\eps$ can be dropped \cite{N133}.)
+\item[(3)] \emph{Other spectra.} For which sets $\Lambda_0\subset\Z$ does the inequality of Theorem~\ref{t:hadamard} hold? By Theorem~\ref{t:general} it is sufficient that the functions with spectrum in $\Lambda_0$ have few bad directions. If the non-zero differences of elements of $\Lambda_0$ have boundedly many representations and form a $\Lambda(p)$ set, $p>2$, then Nazarov \cite[Theorem~2]{Na95} has the inequality with $B|E|^{-4/p-\eps}$ in the exponent, for every $\eps>0$ and with $B=B(\eps,\Lambda_0)$. (Note added in version~1.1, December 2026: the $\eps$ can be dropped \cite{N133}.) We have not studied the growth of $C(q)$ as $q\to1$.
 \end{enumerate}
 
 \subsection*{Acknowledgments}

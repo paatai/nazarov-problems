@@ -10,11 +10,11 @@ def solve(d,nr,nth,tau,mult=False):
     row=np.repeat(np.arange(m),3); Dx=sp.csr_matrix((gx.ravel(),(row,T.ravel())),(m,n)); Dy=sp.csr_matrix((gy.ravel(),(row,T.ravel())),(m,n))
     psi=cp.Variable(n,nonneg=True); H=cp.Variable(n); V=cp.Variable(n); g=cp.Variable(); k1=cp.Variable(); k2=cp.Variable(); g0=cd(d)
     con=[cp.SOC(psi,cp.vstack([H,V])),H[np.where(r==0)[0]]==0]
-    con+=[k1==0,k2==0] if not mult else [cp.abs(k1)<=2,cp.abs(k2)<=2]
+    con+=[k1==0,k2==0] if not mult else [cp.abs(k1)<=20,cp.abs(k2)<=20]
     a=Dx@H; b=(Dy@H+Dx@V)/2; c=Dy@V; px=Dx@psi; py=Dy@psi; s2=1-tau**2
     for k in range(3):
         i=T[:,k]; S=sp.csr_matrix((np.ones(m),(np.arange(m),i)),(m,n)); G=d*(S@psi)+cp.multiply(r[i],px)+cp.multiply(t[i],py)-g+t[i]
-        bb=b-k1*(d+2)*t[i]*r[i]/2-k2*r[i]/2; cc=c-k1*((d+2)*t[i]**2-(1+(d+1)*g0**2))-k2*(t[i]-g0)
+        tr=t[i]*r[i]*(d+2)/2; tt=(d+2)*t[i]**2-(1+(d+1)*g0**2); bb=b-k1*tr-k2*(r[i]/2); cc=c-k1*tt-k2*(t[i]-g0)
         for z in ((1,-1) if d==2 else (1,.5,0,-.5,-1)):
             if z*z==1: con.append(s2*a+2*tau*s2**.5*z*bb+tau**2*cc>=G)
             else: con.append(cp.multiply(r[i],s2*z*z*a+2*tau*s2**.5*z*bb+tau**2*cc-G)+s2*(1-z*z)*(S@H)>=0)

@@ -4,12 +4,12 @@ Curated by Paata Ivanisvili
 
 Started 2026-12-22, 04:03 PT. Input: `blind_statements_A.md` (md5 b1dde57b9ccfb38f8c81db445f549156) and nothing else of the target folder. WORK IN PROGRESS.
 
-## Verdict table (state 04:45 PT)
+## Verdict table (state 05:00 PT)
 
 | claim | verdict | where |
 |---|---|---|
 | Theorem 1 | VALID, proved | §§0, 1 |
-| Theorem 2 | in progress | §2 |
+| Theorem 2 | VALID, proved (positivity of the Schwartz case from the permitted black box) | §2 |
 | Theorem 3 | not yet examined | |
 | Corollaries 4, 5 | not yet examined | |
 | Theorems 6, 7, 8, Lemma, Corollaries 9-11 | not yet examined | |
@@ -53,4 +53,40 @@ Hence $W_{BB}\le\frac C\tau\int_{|x|\le2r}\frac{\min(1,\tau/\varrho+\varrho)^2}{
 **1.4 End.** Partition $X$ into cells $B_i$ of $d_L$-diameter $\le r$ and $V_L(B_i)\ge cr^m$. By $(\mathrm S1)_2$, $|J_L|$ (which does not depend on the frames) is Lipschitz in $d_L$. So for $r$ small, if $|J_L|>a^2/2$ somewhere in $B_i\times B_j$ ("strong pair"), then $|J_L|\ge a^2/4$ on $B_i\times B_j$; hence the number of strong pairs is $\le C\iint|J_L|^2dV_LdV_L$. By (0.2), $|K_L|\le A^2$, 1.1 and 1.3
 $$\operatorname{Var}N(f_L)\le C\iint|K_L|dV_LdV_L+A^2\sum_{(i,j)\text{ strong}}\int_0^1\frac{C\,dt}{\sqrt{1-t}}\le C\iint(|K_L|+|J_L|^2)dV_LdV_L .$$
 $|K_L|\le|J_L|\le C$ and Cauchy–Schwarz give $\iint(|K_L|+|J_L|^2)dVdV\le C'(\iint|J_L|^2dVdV)^{1/2}$. $\blacksquare$
+
+## 2. Theorem 2 — VALID
+
+**2.1 The jump is local on $\mathsf{Good}_R$.** Let $g_\eta$ be as in (T4), $p$ one of its singular zeros at a critical time, and let the local field $\hat g_p$ of $g$ at $p$ be in $\mathsf{Good}_R$, $R<\varrho_0L/2$. *Then switching the small ball $B_r$ about $p$ from the level set piece of $g-\epsilon$ to that of $g+\epsilon$ changes the number of components of the zero set by exactly $\mathsf j_R(\hat g_p)$, whatever the zero set is outside $B_R$.* Let $Z_\pm$ be the two hypersurfaces; they coincide outside $B_r$. Components not meeting $\bar B_r$ are the same. As $b^\pm_R\le1$, the number of components of $Z_\pm$ meeting $\bar B_r$ is $a^\pm_R+b^\pm_R$. If $b_R^-=1$, a component of $Z_-\cap\bar B_R$ joins $\bar B_r$ to $\partial B_R$; the part of it outside $B_r$ contains a connected piece joining $\partial B_r$ to $\partial B_R$, which also belongs to $Z_+$; so $b_R^+=1$. By symmetry $b_R^+=b_R^-$ and the change is $a_R^+-a_R^-$. $\square$
+For a covering $\pi$ with $n_0$ sheets the ball $B_R(p)$ lifts to $n_0$ disjoint copies, so the change of the number of components of $\pi^{-1}(Z)$ is $n_0\,\mathsf j_R(\hat g_p)$. Without the assumption $\mathsf{Good}_R$ the changes are at most $1$ and $n_0$.
+
+$\mathsf{Good}_R$ is open in $\{g\in C^3(\bar B_R):U_0(g)=0\}$ and $\mathsf j_R$ is locally constant on it (isotopy). Let $\chi_\kappa(g)=\min(1,\operatorname{dist}_{C^3}(g,\mathsf{Good}_R^c)/\kappa)$. Then $\mathsf m=\mathsf j_R\chi_\kappa$ is continuous, $|\mathsf m|\le1$, and $\chi_\kappa\uparrow\mathbf 1_{\mathsf{Good}_R}$ as $\kappa\downarrow0$. For consistency: if $g\in\mathsf{Good}_R\cap\mathsf{Good}_{R'}$, then $\mathsf j_R(g)=\mathsf j_{R'}(g)$ (apply 2.1 with $B_{R'}$ as the space).
+
+**2.2 Derivative with local marks.** Let $M=N$, $n_M=1$, or $M=N_\pi$, $n_M=n_0$. For $0<t<1$, $\lambda=\sqrt{1-t}$, put
+$$\omega_g^t(p)=\mathbb E\big[\mathsf m(\hat G_p)\,|\det D^2G(p)|\,\delta(U_p(G))\big],\quad\bar\varrho_g^{\,t,bad}(p)=\mathbb E\big[(1-\chi_\kappa(\hat G_p))|\det D^2G(p)|\,\delta(U_p(G))\big],\quad G=\sqrt tg+\lambda f,$$
+$\hat G_p$ the local field at $p$. Then for $h\in\mathcal H_L$
+$$D_hM_t(g)=\sqrt t\int h(p)\big(n_M\omega_g^t(p)+\theta(p)\big)dV_L(p),\qquad|\theta|\le2n_M\bar\varrho_g^{\,t,bad}.\tag{2.1}$$
+*Proof.* As for (T5), (T6): along $G+\eta\sqrt th$ the increment of $M$ is $\sum_e(\operatorname{sign}h(p_e)\,n_M\mathsf m(\hat G_{p_e})+O(2n_M(1-\chi_\kappa)))$ over the crossings $e$ (switch the balls one after another). Use the Kac–Rice formula with the continuous marks $\mathsf m$, $\chi_\kappa$; the expectations are continuous in $\eta$, because $h$ is a Cameron–Martin shift (also of $f$ conditioned on $U_p$). The remainder is a functional bounded by $2n_M\sqrt t\int|h|\bar\varrho^{bad}_g$; represent it by Hahn–Banach. $\square$
+Consequently, by polarisation of the semigroup identity, for $M,M'$ as above
+$$\operatorname{Cov}(M,M')=\int_0^1\mathbb E_g\iint K_L(p,q)(n_M\omega_g^t+\theta)(p)(n_{M'}\omega_g^t+\theta')(q)\,dV_LdV_L\,dt.\tag{2.2}$$
+
+**2.3 Errors.** Let $\beta_L(p)=\mathbb E[1-\chi_\kappa(\hat G_{L,p})]$, $\hat G_{L,p}$ the local field $F_{L,p}$ conditioned on $U_L(p)=0$. By $(\mathrm S1)_4$ and $(\mathrm S4)$, $F_{L,p}\to F_p$ in law in $C^3$ on compact sets for a.e. $p$, so $\beta_L(p)\to\beta(p)=\mathbb E[1-\chi_\kappa(G_p)]$, and $\beta(p)\to0$ if first $\kappa\to0$ and then $R\to\infty$, by (LU). *Claim: with*
+$$\mathcal E_L=L^{-m}\int_0^1\Big[\iint_{d_L\ge b}|K_L|\bar w_t+\iint_{d_L<b}|K_L|\,\mathbb E_g[\bar\varrho_g(p)\bar\varrho^{\,bad}_g(q)]\Big]dV_LdV_Ldt,\qquad\lim_{b\to\infty}\limsup_{R\to\infty}\limsup_{\kappa\to0}\limsup_{L\to\infty}\mathcal E_L=0 .$$
+*Far pairs:* by 1.1, 1.3 and the counting in 1.4 they contribute $\le CL^{-m}\iint_{d_L\ge b-1}(|K_L|+|J_L|^2)$, which is small by $(\mathrm S3)$. *Near pairs:* by Cauchy–Schwarz in $g$, cell by cell, they contribute at most $C_bL^{-m}\int_0^1\sum_iW_{ii}(t)^{1/2}W^{bad}_{ii}(t)^{1/2}dt$ (use $\sum_{i\sim j}x_iy_j\le C_b(\sum x_i^2)^{1/2}(\sum y_j^2)^{1/2}$), $W_{ii}^{bad}=\mathbb E_g(\int_{B_i}\bar\varrho_g^{bad})^2\le W_{ii}\le C(1-t)^{-1/2}$. For fixed $t<1$: $\bar\varrho_g(p)\le C_t(1+|D^2g(p)|^m)$ and $\mathbb E_g\bar\varrho^{bad}_g(p)\le C\,\mathbb E[(1-\chi_\kappa(\hat G_{L,p}))|\det D^2\hat G_{L,p}(0)|]\le C\beta_L(p)^{1/2}$, so $L^{-m}\sum_iW_{ii}^{bad}(t)\le C_t\int_X\beta_L(p)^{1/4}dV(p)$, whose iterated limit is $0$. Dominated convergence in $t$ with the majorant $C(1-t)^{-1/2}$. $\square$
+
+**2.4 Limit of the variance.** For $t<1$ the main term $L^{-m}\iint_{d_L<b}K_L\mathbb E_g[\omega^t_g(p)\omega_g^t(q)]dV_LdV_L$ converges, as $L\to\infty$, to $\int_XdV(p)\int_{|x|<b}k_p(x)\Omega_t(F_p;x)dx$, $\Omega_t(F;x)=\mathbb E_g[\omega_g^t(0)\omega_g^t(x)]$ with $g$ and $f$ copies of $F$: it is $\mathbb E[\mathsf m|\det|\delta\cdot\mathsf m|\det|\delta]$ for two copies with correlation $t$, the density of $(U_p(f_1),U_q(f_2))$ at $0$ is bounded and converges, the conditional fields converge in law in $C^3_{loc}$, the marks are continuous and all moments are bounded. The integrals over $t$ converge by the majorant of 1.2, 1.3. With (2.2) and 2.3 the numbers $L^{-m}\operatorname{Var}N(f_L)$ form a Cauchy family, so they converge, and the limit is $\int_X\sigma^2(F_p)dV(p)$,
+$$\sigma^2(F)=\lim_{b\to\infty}\lim_{R\to\infty}\lim_{\kappa\to0}\int_0^1\int_{|x|<b}k(x)\,\Omega_t(F;x)\,dx\,dt\in[0,\infty).\tag{2.3}$$
+[The limits exist for each $F=F_p$ by the same error estimate for the stationary field: by Fatou and $(\mathrm S3)$, $\int|J_{F}|dx<\infty$.] For $M'=N_\pi$ the main terms are multiplied by $n_Mn_{M'}$: $L^{-m}\operatorname{Var}N_\pi\to n_0^2\sigma^2$, and for $n_0N-N_\pi$ the main terms cancel: $\operatorname{Var}(n_0N-N_\pi)=o(L^m)$.
+
+**2.5 Central limit theorem.** Fix $t_0<1$. Since $\sum_q(1-t_0^{q/2})^2\|\Pi_qN\|^2\le\sum_q(1-t_0^q)\|\Pi_qN\|^2=\int_{t_0}^1\frac d{dt}\mathbb E[N\,T_tN]dt\le CL^m\sqrt{1-t_0}$ (Section 1 with $(\mathrm S3)$),
+$$\mathbb E|N-N_{t_0}|^2\le CL^m\sqrt{1-t_0}.\tag{2.4}$$
+Let $Y_L=L^{-m/2}(N_{t_0}(g)-\mathbb EN)$. With the Ornstein–Uhlenbeck generator $\mathcal L$, $-D\mathcal L^{-1}N_{t_0}=\frac12\int_0^{t_0}u^{-1}DN_u\,du$, so by (2.1)
+$$S_L:=\langle DY_L,-D\mathcal L^{-1}Y_L\rangle_{\mathcal H}=\frac{\sqrt{t_0}}2L^{-m}\int_0^{t_0}\frac{du}{\sqrt u}\iint K_L(p,q)(\omega_g^{t_0}+\theta)(p)(\omega_g^u+\theta')(q)\,dV_LdV_L ,$$
+and $\mathbb E[Y_L\phi(Y_L)]=\mathbb E[\phi'(Y_L)S_L]$ for $\phi\in C^1_b$. *Claim: $S_L\to\sigma_{t_0}^2:=\lim\operatorname{Var}Y_L$ in $L^1$.* As in 2.3 (all densities are bounded by $C_{t_0}$ here), $S_L$ differs in $L^1$ by a quantity with iterated limit $0$ from
+$$\mathcal M_L=\int_XZ_p\,dV(p),\qquad Z_p=\frac{\sqrt{t_0}}2\int_0^{t_0}\frac{du}{\sqrt u}\int_{d_L(p,q)<b}K_L(p,q)\omega^{t_0}_g(p)\omega_g^u(q)dV_L(q).$$
+$Z_p$ is a function of the local field $g_{L,p}$ on $B_{R+b}$, continuous in $C^3$ (continuity of the marks) and bounded by a polynomial in $\|g_{L,p}\|_{C^3}$. By $(\mathrm S3)$ and the Lipschitz bound, $\iint_{X\times X}\sup_{B_{R+b}\times B_{R+b}}|J_L|^{2m+1}dVdV\to0$; so along a subsequence, for a.e. $(p,p')$, the cross-covariances of $g_{L,p}$ and $g_{L,p'}$ tend to $0$ (derivatives by interpolation with $(\mathrm S1)_4$), hence $(g_{L,p},g_{L,p'})\to F_p\otimes F_{p'}$ in law in $C^3$. So $\operatorname{Cov}(Z_p,Z_{p'})\to0$ for a.e. $(p,p')$ and $\operatorname{Var}\mathcal M_L\to0$ by dominated convergence. $\square$
+Any weak limit $Y$ of $Y_L$ satisfies $\mathbb E[Y\phi(Y)]=\sigma_{t_0}^2\mathbb E\phi'(Y)$, so $Y_L\Rightarrow\mathcal N(0,\sigma^2_{t_0})$. By (2.4) and $\sigma_{t_0}^2\to\sigma^2$ ($t_0\to1$) the central limit theorem for $N$ follows; for $N_\pi$ from $\operatorname{Var}(n_0N-N_\pi)=o(L^m)$.
+
+**2.6 Nodal domains.** *Deterministic: if $\mathcal D$ is the number of components of $X\setminus Z$, then $b_0(X)+N-\beta\le\mathcal D\le b_0(X)+N$, $\beta=\dim H_{m-1}(X;\mathbb Z_2)$.* Remove the components $Z_1,\dots,Z_N$ one after another; each step increases the number of components of the complement by $1$ or $0$. Let $I$ be the set of steps with $0$. A path joining the two sides of $Z_i$ in the complement of $Z_1,\dots,Z_{i-1}$ also avoids the $Z_{i'}$, $i'\in I$, $i'<i$; so $\bigcup_{i\in I}Z_i$ does not separate any component of $X$. Hence no non-empty subset of $\{Z_i\}_{i\in I}$ is a boundary mod 2, the classes $[Z_i]$, $i\in I$, are linearly independent, and $|I|\le\beta$. $\square$ So all statements carry over from $N$ to $\mathcal D$.
+
+**2.7 Schwartz covariance.** Let $F=F_p$ have (LU), a Schwartz covariance and the non-degeneracy inherited from $(\mathrm S2)$; let $N_Q$ be the number of components of $Z(F)$ contained in a cube $Q$ of side $R_1$. $N_Q$ changes only when the field passes a singular zero in the interior of $Q$ or a singular zero of its restriction to an open face of $\partial Q$ of some dimension $d\le m-1$ (a component becomes tangent to $\partial Q$), each time by at most $1$. So (T5), (T6) hold with $\bar\varrho_gdV$ replaced by the sum of the corresponding measures on the open strata; restrictions to faces satisfy the assumptions of 1.1–1.3 in dimension $d$, and by Cauchy–Schwarz all terms in which a boundary stratum occurs are $O(R_1^{m-1})$ and $O((R_1^{m}R_1^{m-1})^{1/2})$. In the interior the argument of 2.2–2.4 gives $R_1^{-m}\operatorname{Var}N_Q\to\sigma^2(F)$. By the known theorem this limit is positive. $\blacksquare$
 

@@ -91,7 +91,8 @@ paths and covariances $K_i(t)=o(1/\log|t|)$. Here $\{F\le\ell\}$ has an unbounde
 $C^1$ Gaussian field are bounded if its covariance is nonnegative and tends to $0$ at infinity; no symmetry is needed. So $G_0$ is a.s.\
 bounded. For fields that are moreover symmetric and have fast decay of correlations, the tail is polynomial in both directions. The
 Russo--Seymour--Welsh theory of Beffara--Gayet \cite[Theorem~1.3]{BG17} (box-crossing property; decay $|x|^{-\beta}$, $\beta>4$, is enough for it by
-Rivera--Vanneuville \cite[Theorem~1.1]{RV19}) gives a polynomial bound for the probability that a nodal domain
+Rivera--Vanneuville \cite[Theorem~1.1]{RV19}; with the symmetries of the square it holds without any decay, because the theorem of K\"ohler-Schindler and Tassion
+\cite[Theorem~1 and Comment~1]{KST23} on positively associated percolation processes applies to level lines of random fields) gives a polynomial bound for the probability that a nodal domain
 reaches from the unit square to distance $R$; hence $\P\{\operatorname{vol}(G_0)>t\}\le Ct^{-c}$ with an unspecified $c>0$, since
 $\operatorname{vol}(G_0)\le\pi\operatorname{diam}(G_0)^2$. In the other direction, Dewan and Muirhead \cite[Theorem~1.2 and
 Corollary~1.9]{DM23} prove that this probability is at least $cR^{-1/3}$ if $F=q*W$ ($W$ white noise) with $q$ of bounded support, and that
@@ -107,18 +108,19 @@ Notably the random plane wave (spectral measure on a circle).
 Alexander \cite[Theorem~3.10]{Ale96} proves an alternative for stationary $C^2$ fields whose covariance tends to $0$ and whose spectral
 measure has an absolutely continuous part with a density that is bounded below by a radial non-increasing function that does not decay
 too fast (more slowly than exponentially, roughly speaking): either all level lines are bounded, or the field is \emph{treelike}, that is, there is a nonempty interval of
-levels $a$ for which $\{F>a\}$ and $\{F<a\}$ have exactly one unbounded component each. He conjectures that no stationary Gaussian field on
+levels $a$ for which $\{F>a\}$ and $\{F<a\}$ have exactly one unbounded component each. He gives a stationary treelike field that is not Gaussian \cite[Example~1.1]{Ale96}, and he conjectures that no stationary Gaussian field on
 $\R^2$ is treelike \cite[Conjecture~3.11]{Ale96}. The plane wave is not covered, because its spectral measure is singular.
 Muirhead--Rivera--Vanneuville (with an appendix by K\"ohler-Schindler) prove for a wide class of $D_4$-symmetric fields, the plane wave
 included, that only the level $0$ is in doubt: for $a>0$ all components of $\{F\ge a\}$ are bounded \cite[Theorem~1.3]{MRV23}. They state as a
 conjecture that ``$\{f = 0\}$ has no unbounded
 connected components'' for $D_4$-symmetric fields such as the random plane wave, and prove \cite[Section~4.2]{MRV23} that slabs contain no unbounded nodal line and that in half-planes and
 quarter-planes no unbounded nodal line meets the boundary (in half-planes also no unbounded component of $\{f\ge0\}$ or $\{f\le0\}$). A lattice analogue for half-planes, without positive
-association and without symmetry: Klausen and Kravitz \cite[Theorem~1.2]{KK26} for percolation on $\Z^2$ with finitely many infinite clusters, Tim\'ar \cite{Tim26} for random planar maps.
+association and without symmetry: Klausen and Kravitz for percolation on $\Z^2$ with finitely many infinite clusters
+(\cite[Theorem~1.2]{KK26}: no coexistence; \cite[Corollary~1.3]{KK26}: no infinite cluster if the law is ergodic and self-dual), Tim\'ar \cite{Tim26} for random planar maps.
 \item \emph{What remains open in the literature}: (a) for planar fields with a covariance that changes sign and tends to $0$ (in particular the
 random plane wave), and for the monochromatic wave in moderate dimensions $m\ge3$; (b) efficient tail estimates: the exact exponents for nonnegative
 planar covariances, and any estimate in the other cases. Section~\ref{sec:ours} contains a partial answer to (a) and (b).
-\item \emph{Most recent confirmation of openness}: Muirhead--Wigman, Probab.\ Theory Related Fields (2025)
+\item \emph{Most recent confirmation of openness}: Muirhead--Wigman, Probab.\ Theory Related Fields \textbf{194} (2026)
 \cite{MW25}: ``for the band-limited random plane waves $h_\alpha$ (in particular, the notoriously difficult
 monochromatic case $h_1$), it is not known whether there is percolation at criticality''. Searches of Dec.~6, 2026 (the
 162 works citing \cite{NS16}, arXiv, zbMATH) found no resolution for the random plane wave; searches of Dec.~22, 2026
@@ -251,14 +253,17 @@ apart, is close to its mean, because distant events are almost independent \cite
 hence $a(R)\le C(\log R)^{-c}$.
 
 \medskip
-\noindent\emph{Why this does not settle the whole plane.} The proof of Theorem~A uses only stationarity, ergodicity, symmetry and the regularity of $Z(F)$. After a thickening and a random shift the uniform
-spanning tree of $\Z^2$ and its dual tree give a partition of the plane into two unbounded parts with all these properties; also the exchange of the two parts does not change the law. So other arguments are needed.
+\noindent\emph{Why this does not settle the whole plane.} The proof of Theorem~A uses only stationarity, ergodicity, symmetry and the regularity of $Z(F)$. Shift the uniform
+spanning tree of $\Z^2$ and its dual tree by the same random vector, let one part of the plane be the set of all points that are closer to the tree than to the dual tree, and round off the corners of the boundary. This
+gives a partition of the plane into two unbounded parts with all these properties; also the exchange of the two parts does not change the law. An earlier example of this kind, from the minimal spanning tree of a Poisson
+process, is due to Alexander \cite[Example~1.1]{Ale96}; it is isotropic. So other arguments are needed.
 
 \medskip
 \noindent\emph{Credit and novelty.} Theorems~A and~B are new as far as we can tell (searches of Dec.~22, 2026). Muirhead, Rivera and Vanneuville \cite[Section~4.2]{MRV23} proved for $C^3$ fields
 with the symmetries of the square and covariance tending to $0$, the random plane wave included, that slabs contain no unbounded nodal line and that in half-planes and quarter-planes no unbounded nodal line meets the
 boundary. They write that they believe that a quarter-plane contains no unbounded nodal line at all; this is contained in Theorem~A. For percolation on $\Z^2$ with finitely many infinite clusters Klausen
-and Kravitz \cite[Theorem~1.2]{KK26} proved without positive association that primal and dual infinite clusters do not coexist in a half-plane. Step~2 is known: for stationary random open
+and Kravitz \cite[Theorem~1.2]{KK26} proved without positive association that primal and dual infinite clusters do not coexist in a half-plane; if the law is ergodic and self-dual, there is no infinite cluster
+in a half-plane \cite[Corollary~1.3]{KK26}, which is the lattice analogue of the half-plane part of case (ii). Step~2 is known: for stationary random open
 sets it is Alexander's lemma, and for percolation on $\Z^2$ Burton and Keane \cite{BK91} showed that the infinite clusters form adjacent strips. The argument that by ergodicity a common
 direction of infinite paths is deterministic, which contradicts a symmetry, is standard; see Howard and Newman \cite[Section~1.3]{HN01} for one infinite path, and Chaika and Krishnan
 \cite[Corollary~2.14]{CK19} for the common direction of disjoint infinite paths of stationary lattice walks. A unique unbounded level line ``winds through every region'' of the plane by \cite[Lemma~2.5(i)]{Ale96};
@@ -370,14 +375,16 @@ tends to $0$ as $\epsilon\to0$.
 \medskip
 \noindent\emph{Credit and novelty.} If $k\ge0$, we can take $\rho_0=\rho$. Then (3) is the FKG inequality, (1) is a case of Alexander's theorem
 \cite[Theorem~3.4]{Ale96} if $k\to0$, and the box-crossing property was proved under the same condition $\beta>4$ by Rivera and Vanneuville
-\cite[Theorem~1.1]{RV19}. We know of no earlier proof that the nodal domains are bounded for a smooth planar field whose covariance changes sign and tends to
+\cite[Theorem~1.1]{RV19}; by K\"ohler-Schindler and Tassion \cite[Theorem~1 and Comment~1]{KST23} it holds in this case without any decay. We know of no earlier proof that the nodal domains are bounded for a smooth planar field whose covariance changes sign and tends to
 $0$. For the class above (1) confirms Alexander's conjecture that no stationary Gaussian field on $\R^2$ is treelike. Box-crossing estimates
-without positive association are known for additive fields \cite[Theorem~1.8]{Mui22} and for the Ising model at high temperature (Beffara and Gayet
+without positive association are known for additive fields with equal variances \cite[Theorem~1.8]{Mui22}, for Gaussian ensembles whose correlations are asymptotically nonnegative, such as the
+Kostlan ensemble (Beliaev, Muirhead and Wigman \cite{BMW21}), and for the Ising model at high temperature (Beffara and Gayet
 \cite[Theorem~1]{BG26}; they describe level lines of smooth Gaussian fields as beyond what they were able to do, and an application to lattice Gaussian fields
 in earlier versions of their paper is not part of version~3). They also report an unpublished result of H.~Vanneuville (2024): a lower bound for the crossing
 probabilities of rectangles at all scales for the sign of a Gaussian field that need not be positively associated, under conditions on the decay of
 correlations that depend on the shape of the rectangle. This may overlap with (2). The ingredients (Pitt, Borell, Zhang, Tassion, Severo) are known. Inequality (3)
-is new as far as we can tell.
+is new as far as we can tell. An inequality of the same form, $\P(E_1\cap E_2)\ge(\P(E_1)\P(E_2))^C$, is due to Bollob\'as and Riordan \cite[Lemma~3.1]{BR10} for product measures on products of partially
+ordered sets in which each factor has a greatest element of probability at least $p>0$, with $C=C(p)$; they used it in place of the Harris inequality in a Russo--Seymour--Welsh argument.
 
 \subsection{What remains open}
 \begin{itemize}
@@ -399,13 +406,17 @@ the random plane wave is whether there are unbounded nodal domains in which ever
 \item \texttt{targets/nodal-domain-bounded/AUDIT.md} (Section~\ref{sec:bounded}; with two complete proofs of (1) and (2)).
 \end{itemize}
 
+\smallskip
+\noindent Paper: Curated by Paata Ivanisvili, \emph{On the boundedness of nodal domains of planar Gaussian fields} (\texttt{paper/nodal-domains-bounded/main.pdf}, 25~pp.; paper final, passed
+two independent paper audits). It contains Theorems~A and~B and (1)--(3) with complete proofs, also of the bound for long nodal arcs that Theorem~B uses.
+
 \begin{thebibliography}{99}
 \bibitem{NS16} F.~Nazarov, M.~Sodin, \emph{Asymptotic laws for the spatial distribution and the number of connected
 components of zero sets of Gaussian random functions}, J.\ Math.\ Phys.\ Anal.\ Geom.\ \textbf{12} (2016), no.~3,
 205--278; arXiv:1507.02017.
 \bibitem{DRRV23} H.~Duminil-Copin, A.~Rivera, P.-F.~Rodriguez, H.~Vanneuville, \emph{Existence of an unbounded nodal
 hypersurface for smooth Gaussian fields in dimension $d\ge3$}, Ann.\ Probab.\ \textbf{51} (2023), DOI
-10.1214/22-aop1594; erratum, Ann.\ Probab.\ (2024), DOI 10.1214/23-aop1661; arXiv:2108.08008.
+10.1214/22-aop1594; erratum, Ann.\ Probab.\ \textbf{52} (2024), no.~1, 381--385, DOI 10.1214/23-aop1661; arXiv:2108.08008.
 \bibitem{Riv21} A.~Rivera, \emph{High-dimensional monochromatic random waves approximate the Bargmann--Fock field}, preprint, August 2021,
 HAL hal-03320870.
 \bibitem{Mui22} S.~Muirhead, \emph{Boundedness of the nodal domains of additive Gaussian fields}, Theory Probab.\ Math.\ Statist.\
@@ -420,7 +431,7 @@ Sci.\ \textbf{126} (2017); arXiv:1605.08605.
 transition for planar Gaussian percolation models without FKG}, Ann.\ Probab.\ \textbf{51} (2023), no.~5, 1785--1829,
 DOI 10.1214/23-aop1633; arXiv:2010.11770.
 \bibitem{MW25} S.~Muirhead, I.~Wigman, \emph{The giant component of excursion sets of spherical Gaussian ensembles:
-existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields (2025), DOI 10.1007/s00440-025-01367-8;
+existence, uniqueness, and volume concentration}, Probab.\ Theory Related Fields \textbf{194} (2026), no.~3--4, 2099--2172; DOI 10.1007/s00440-025-01367-8;
 arXiv:2406.09659.
 \bibitem{RV19} A.~Rivera, H.~Vanneuville, \emph{Quasi-independence for nodal lines}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{55} (2019),
 no.~3, 1679--1711; DOI 10.1214/18-AIHP931; arXiv:1711.05009.
@@ -445,5 +456,11 @@ no.~3, 299--316; DOI 10.1007/BF02773867.
 DOI 10.1214/aop/1008956686.
 \bibitem{CK19} J.~Chaika, A.~Krishnan, \emph{Stationary coalescing walks on the lattice}, Probab.\ Theory Related Fields \textbf{175} (2019), no.~3--4, 655--675;
 DOI 10.1007/s00440-018-0893-2; arXiv:1612.00434.
+\bibitem{KST23} L.~K\"ohler-Schindler, V.~Tassion, \emph{Crossing probabilities for planar percolation}, Duke Math.\ J.\ \textbf{172} (2023), no.~4, 809--838;
+DOI 10.1215/00127094-2022-0015; arXiv:2011.04618.
+\bibitem{BMW21} D.~Beliaev, S.~Muirhead, I.~Wigman, \emph{Russo--Seymour--Welsh estimates for the Kostlan ensemble of random polynomials}, Ann.\ Inst.\ Henri Poincar\'e Probab.\ Stat.\ \textbf{57} (2021),
+no.~4, 2189--2218; DOI 10.1214/20-AIHP1142; arXiv:1709.08961.
+\bibitem{BR10} B.~Bollob\'as, O.~Riordan, \emph{Percolation on self-dual polygon configurations}, in: An irregular mind, Bolyai Soc.\ Math.\ Stud.\ \textbf{21}, Springer, Berlin, 2010, 131--217;
+DOI 10.1007/978-3-642-14444-8\_3; arXiv:1001.4674.
 \end{thebibliography}
 \end{document}

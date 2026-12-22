@@ -22,6 +22,8 @@ Notation: I = [0,1]; an *n-term sum* is P(t) = Σ_{k≤n} c_k e^{iρ_kt}, c_k �
 >
 > **Corollary C1.** If E ⊂ I is a union of at most m intervals and m|E| ≤ c, then M ≤ C n^{5/2} m^{1/2} exp{C (m|E|)^{1/3} n} m_E.
 >
+> **Corollary C2.** If n ≥ 2, E ≠ ∅, 0 < δ ≤ ¼ and |N_δ(E)| ≤ 1/128, then log(M/m_E) ≤ C n (|N_δ(E)|^{1/2} + |E|/δ) + C log(n/δ).
+>
 > **Theorem D.** If n ≥ 2, 0 < |E| ≤ c and τ := Λ(P)|E|²/n ≤ c, then M ≤ C n^{5/2}|E|^{−1/2} exp{C n max(|E|^{1/6}, τ^{1/12})} m_E.
 >
 > **Corollary D1.** For every c_0 ∈ (0,1] there is κ > 0 such that n ≥ 2, 0 < |E| ≤ κ, n ≥ κ^{−1}log(1/|E|) and M > e^{c_0n} m_E imply
@@ -35,7 +37,7 @@ Proposition R and Theorem C hold for all real frequencies; Theorem D holds for a
 |---|---|
 | Proposition R | [proved], uses Halász's theorem (H) |
 | Lemma B (window estimate) | [proved], uses (L) |
-| Theorem C, Corollary C1 | [proved], uses (H), (L) |
+| Theorem C, Corollaries C1, C2 | [proved], uses (H), (L) |
 | Theorem D, Corollary D1 | [proved], uses Theorem C and (T) |
 | Remark 4.3 (|E| ≤ cn^{−7}) | [proved], uses the Nikolskii inequality of Borwein and Erdélyi |
 | Section 5 (what a counterexample must look like) | [proved], consequence of Theorems C and D |
@@ -113,6 +115,16 @@ M ≤ 30n²e^{6√(2r)n}(2176nr/δ)^{1/2}β^{9+512n|E|/δ} m_E, which is the cla
 *Proof of Corollary C1.* If |E| = 0, then M = m_E by continuity. Let 0 < y = m|E| ≤ c := 2^{−12}, r = 64y^{2/3} ≤ ¼ and δ = r/(128m) ≤ r. Then |E| ≤ y ≤ y^{2/3} = r/64, and N_δ(E) is a union of at
 most m intervals, each at most 2δ longer than an interval of E; so |N_δ(E)| ≤ |E| + 2mδ ≤ r/64 + r/64 = r/32. In Theorem C, 6√(2r) = 48√2·y^{1/3},
 |E|/δ = 128m|E|/r = 2y^{1/3} and (r/δ)^{1/2} = (128m)^{1/2}. ∎
+
+**Corollary C2 (form without r).** There is an absolute constant C such that for every measurable set ∅ ≠ E ⊂ I and every δ ∈ (0,¼] with
+|N_δ(E)| ≤ 1/128:  log(M/m_E) ≤ C n (|N_δ(E)|^{1/2} + |E|/δ) + C log(n/δ)  for all n-term sums P, n ≥ 2.
+
+*Proof.* Put r = max{32|N_δ(E)|, δ} ≤ ¼. Then δ ≤ r and |N_δ(E)| ≤ r/32, so Theorem C gives log(M/m_E) ≤ 6√(2r)n + Cn|E|/δ + log C + (5/2)log n +
+½log(r/δ). For y ∈ E the interval (y−δ, y+δ) lies in N_δ(E), so |N_δ(E)| ≥ 2δ and √r ≤ √32|N_δ(E)|^{1/2} + √δ ≤ 7|N_δ(E)|^{1/2}. ∎
+
+So the question has a positive answer for every family of sets for which there are scales δ with |N_δ(E)| → 0 and |E|/δ → 0 (as |E| → 0): for
+|E| ≤ cn^{−7} use Remark 4.3 below, and otherwise δ ≥ |E| ≥ cn^{−7} and log(n/δ) = O(log n). Example: sets E ⊂ N_δ(K) with |E| = o(δ), where K is a
+fixed compact set of measure 0 (then |N_δ(E)| ≤ |N_{2δ}(K)| → 0 as δ → 0).
 
 ## 4. The spread criterion
 

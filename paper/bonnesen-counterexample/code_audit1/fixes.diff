@@ -1,0 +1,83 @@
+--- a/main.tex
++++ b/main.tex
+@@ -50,7 +50,7 @@
+ \keywords{Convex body, maximal section, inner section function, projection function, brightness function, geometric tomography, body of revolution, linear functional equation, Nash--Moser theorem}
+ 
+ \begin{abstract}
+-For a convex body $K\subset\R^d$ and a unit vector $u$ let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$, and let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$. Bonnesen asked whether a convex body in $\R^3$ is determined by these two functions. We show that it is not. If $d\ge3$ and $d\ne4$, then every $C^\infty$-neighbourhood of the unit ball contains two convex bodies of revolution with smooth boundaries of positive curvature that have the same functions $M_K$ and $P_K$, but are not images of each other under an isometry. For odd $d$ the question was open; for even $d\ge4$ Nazarov, Ryabogin and Zvavitch constructed such pairs, with equal central sections in addition. The equation for the projections is solved explicitly. There remains one nonlinear equation for one function of one variable. Its linearization is a functional equation that connects the values of the unknown function at the two ends of the maximal section. We choose the first body in such a way that this equation has smooth solutions which vanish on an interval, and then we apply the Nash--Moser theorem. We also show that in $\R^3$ uniqueness fails at second order near the ball: the bilinear form that describes the problem there has zero divisors among smooth functions, although it has none among polynomials.
++For a convex body $K\subset\R^d$ and a unit vector $u$ let $M_K(u)$ be the largest volume of a section of $K$ by a hyperplane orthogonal to $u$, and let $P_K(u)$ be the volume of the orthogonal projection of $K$ to $u^\perp$. Bonnesen asked whether a convex body in $\R^3$ is determined by these two functions. We show that it is not. If $d\ge3$ and $d\ne4$, then every $C^\infty$-neighbourhood of the unit ball contains two convex bodies of revolution with smooth boundaries of positive curvature that have the same functions $M_K$ and $P_K$, but are not images of each other under an isometry. For odd $d$ the question was open; for even $d\ge4$ Nazarov, Ryabogin and Zvavitch constructed such pairs, with equal central sections in addition. The equation for the projections is solved explicitly. There remains one nonlinear equation for one function of one variable. Its linearization is a functional equation that connects the values of the unknown function at the two ends of the maximal section. We choose the first body in such a way that this equation has smooth solutions which vanish on an interval, and then we apply the Nash--Moser theorem. We also show that in $\R^3$ uniqueness fails at second order near the ball: the bilinear form that describes the problem there has nontrivial zero divisors among smooth functions, although it has none among polynomials.
+ \end{abstract}
+ 
+ \maketitle
+@@ -158,7 +158,7 @@
+ \draw[->] (-0.7615,0.6378)--(-1.2686,0.9585) node[left] {$\ip ve=-y_-$};
+ \draw[->] (0.0531,0)--(0.4230,0.4724) node[right] {$u$};
+ \end{tikzpicture}
+-\caption{The meridian section of a body of revolution, a maximal section orthogonal to $u$, and the normals of the body at the two ends of the section. In this example $y_-\approx0.85$ and $y_+\approx0.74$.}\label{f:ends}
++\caption{The meridian section of a body of revolution, a maximal section orthogonal to $u$, and the normals of the body at the two ends of the section. In this example, with $d=3$, we have $y_-\approx0.85$ and $y_+\approx0.74$.}\label{f:ends}
+ \end{figure}
+ 
+ \emph{Projections.} The surface area measure has a density whose even part depends only on the even part of $p^{d-1}$. So $P_{K_1}=P_{K_2}$ if $p_1^{d-1}-p_2^{d-1}$ is odd. For a given body $K_1$ this condition is solved by one free odd function $\zeta$. There remains one equation, $M_{K_2}=M_{K_1}$.
+@@ -204,7 +204,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-The gradient at $v$ of the positively $1$-homogeneous extension of $h$ is $H(y)v+H'(y)(e-yv)$, which is the stated point. Its differential at $v$ multiplies the vectors orthogonal to $e$ and $\omega$ by $p_H(y)$. In the direction of the meridian we have $\frac{dv}{dy}=e-\frac y{\sqrt{1-y^2}}\omega$, and by \eqref{e:pqX} the derivative of the stated point with respect to $y$ is $q_H(y)\frac{dv}{dy}$. So the second differential of the extension at $v$ is positive definite on $v^\perp$, by continuity also for $v=\pm e$. Hence the extension is convex, and it is the support function of a convex body with a smooth boundary of positive curvature and with these radii of curvature \cite[Section~2.5]{Sch14}.
++The gradient at $v$ of the positively $1$-homogeneous extension of $h$ is $H(y)v+H'(y)(e-yv)$, which is the stated point. Its differential at $v$ multiplies the vectors orthogonal to $e$ and $\omega$ by $p_H(y)$. In the direction of the meridian we have $\frac{dv}{dy}=e-\frac y{\sqrt{1-y^2}}\omega$, and by \eqref{e:pqX} the derivative of the stated point with respect to $y$ is $q_H(y)\frac{dv}{dy}$. So the second differential of the extension at $v$ has on $v^\perp$ the eigenvalues $p_H(y)$ and $q_H(y)$. These are bounded from below by a positive constant, so the second differential is positive definite on $v^\perp$, by continuity also for $v=\pm e$. Hence the extension is convex, and it is the support function of a convex body with a smooth boundary of positive curvature and with these radii of curvature \cite[Section~2.5]{Sch14}.
+ \end{proof}
+ 
+ \begin{lemma}\label{l:proj}
+@@ -319,7 +319,7 @@
+ The integrand vanishes for $|t|\le y_0$. We have $H_0=H_1$.
+ 
+ \begin{lemma}\label{l:Hz}
+-There is a neighbourhood $\cU_0$ of $0$ in $\cE$ such that for all $\zeta\in\cU_0$: $H_\zeta\in\cN\cap C^\infty[-1,1]$, $H_\zeta=H_1$ on $[-y_0,y_0]$, $p_{H_\zeta}=p_\zeta$, and the body $K_\zeta:=K_{H_\zeta}$ satisfies $P_{K_\zeta}=P_{K_0}$. For $\eta\in\cE$ the derivative $G_\eta=\frac{\partial}{\partial r}|_{r=0}H_{\zeta+r\eta}$ is given by
++There is an open neighbourhood $\cU_0$ of $0$ in $\cE$ such that for all $\zeta\in\cU_0$: $H_\zeta\in\cN\cap C^\infty[-1,1]$, $H_\zeta=H_1$ on $[-y_0,y_0]$, $p_{H_\zeta}=p_\zeta$, and the body $K_\zeta:=K_{H_\zeta}$ satisfies $P_{K_\zeta}=P_{K_0}$. For $\eta\in\cE$ the derivative $G_\eta=\frac{\partial}{\partial r}|_{r=0}H_{\zeta+r\eta}$ is given by
+ \begin{equation}\label{e:G}
+ G_\eta(\pm y)=\mp\,y\int_{y_0}^y\frac{\eta(t)}{(d-1)\,p_\zeta(\pm t)^{d-2}\,t^2}\dd t\quad(y\in I),\qquad G_\eta=0\ \text{ on }[-y_0,y_0].
+ \end{equation}
+@@ -410,7 +410,7 @@
+ \begin{equation}\label{e:kdiag}
+ k_\pm(x,y_\pm)=\frac{\Gamma(m)}{d-1}\cdot\frac{|\partial_yN(x,\pm y_\pm)|^{m-1}\,q_H(\pm y_\pm)}{y_\pm\,p_H(\pm y_\pm)^{d-3}},\qquad y_\pm=y_\pm(x).
+ \end{equation}
+-Let $\kp_\pm(x,t)=\kp[k_\pm](x,y_\pm(x),t)$, where $\kp[k_\pm]$ is the function of Lemma~\ref{l:frac} for $\varrho=m+1$ and $\Lambda=[\frac18,1]$. If $H\equiv1$, then $N(x,y)=x-y^2$ is even in $y$, so $k_+=k_-$ and $\kp_+=\kp_-$.
++For $t\in J$ and for all $x\in[\frac18,1]$ with $y_\pm(x)\in J$ let $\kp_\pm(x,t)=\kp[k_\pm](x,y_\pm(x),t)$, where $\kp[k_\pm]$ is the function of Lemma~\ref{l:frac} for $\varrho=m+1$ and $\Lambda=[\frac18,1]$. If $H\equiv1$, then $N(x,y)=x-y^2$ is even in $y$, so $k_+=k_-$ and $\kp_+=\kp_-$.
+ 
+ \begin{lemma}\label{l:formula}
+ Let $y_0\in(\frac12,1)$, $\eta\in\cE$, $E=I^{m+1}\eta$, and let $G\in C^\infty[-1,1]$ be defined by \eqref{e:G} with $p_H$ in place of $p_\zeta$. If $x\in[\frac18,1]$ and $y_\pm=y_\pm(x)\ge y_0$, then
+@@ -436,7 +436,7 @@
+ L_1(z,t)=-\frac{\kp_+(x(z),t)}{k_+(x(z),T(z))},\qquad L_2(z,t)=\frac{\kp_-(x(z),t)}{k_+(x(z),T(z))} .
+ \end{gathered}
+ \end{equation}
+-These functions are smooth, $\nu>0$ and $T(z)\in J$. If $H\equiv1$, then $T(z)=z$, $\nu=1$ and $L_1+L_2=0$.
++By Proposition~\ref{p:max}(v), $T(z)>z-\frac1{40}\ge\frac38$, so $T(z)\in J$. These functions are smooth, and $\nu>0$. If $H\equiv1$, then $T(z)=z$, $\nu=1$ and $L_1+L_2=0$.
+ 
+ \begin{lemma}\label{l:pole}
+ For every $H\in\cN\cap C^\infty[-1,1]$ we have $T(1)=1$, $\nu(1)=1$, and $L_1(1,t)+L_2(1,t)=0$ for $\frac12\le t\le1$.
+@@ -760,7 +760,7 @@
+ \end{lemma}
+ 
+ \begin{proof}
+-We use Lemma~\ref{l:calc} without mentioning it. The map $\zeta\mapsto O\zeta$ is linear and preserves the norms. So $\zeta\mapsto p_\zeta$ is smooth tame, and so is $\zeta\mapsto H_\zeta$, because the integrand in \eqref{e:Hz} vanishes for $|t|\le y_0$. We extend $H_\zeta$ to $[-\frac32,\frac32]$ as in the proof of Proposition~\ref{p:max}. The function $N_{H_\zeta}(x,\tau,y)$ is a polynomial in $x,\tau,y,H_\zeta(y),H_\zeta'(y)$, and $y_\pm^{H_\zeta}(x,\tau)$ is its only zero with $\pm y\in[\frac14,\frac32]$; so (d) applies. The function $Q_+$ in \eqref{e:fold} at the point $\theta'y_+$, $\theta'\in[0,1]$, is $-\int_0^1\partial_yN_{H_\zeta}\big(x,\tau,(\theta'+\theta(1-\theta'))y_+\big)\dd\theta$. It is a smooth tame function of $\zeta$ with values in $C^\infty(R\times[0,1])$, and it is positive, so its powers are smooth tame, too. By \eqref{e:fold} the same holds for $S_{H_\zeta}$ and $D_{H_\zeta}$; the integration against the weight $(1-\theta)^j$, $j>-1$, is a bounded linear map. By (d) $\tau_{H_\zeta}$ is smooth tame, and by (c) $y_\pm^{H_\zeta}(x)$ and $\cM(\zeta)$ are. The kernels \eqref{e:k} are obtained by the same operations, and $\kp[k_\pm]$ is linear in $k_\pm$ with the bounds of Lemma~\ref{l:frac}. The function $x_\zeta(z)$ is the zero of $x\mapsto y_-^{H_\zeta}(x)-z$. In order to apply (d) also at $z=1$ we extend $y_-^{H_\zeta}$ to $[\frac18,\frac32]$ by $\sqrt x+\Ext\big(y_-^{H_\zeta}-\sqrt x\big)$ with an extension operator from $[\frac18,1]$; if $\cN$ is small, then the derivative of the extended function is positive. The remaining maps are compositions and quotients.
++We use Lemma~\ref{l:calc} without mentioning it. The map $\zeta\mapsto O\zeta$ is linear and preserves the norms. So $\zeta\mapsto p_\zeta$ is smooth tame, and so is $\zeta\mapsto H_\zeta$, because the integrand in \eqref{e:Hz} vanishes for $|t|\le y_0$. We extend $H_\zeta$ to $[-\frac32,\frac32]$ as in the proof of Proposition~\ref{p:max}. The function $N_{H_\zeta}(x,\tau,y)$ is a polynomial in $x,\tau,y,H_\zeta(y),H_\zeta'(y)$, and $y_\pm^{H_\zeta}(x,\tau)$ is its only zero with $\pm y\in[\frac14,\frac32]$; so (d) applies. The function $Q_+$ in \eqref{e:fold} at the point $\theta'y_+$, $\theta'\in[0,1]$, is $-\int_0^1\partial_yN_{H_\zeta}\big(x,\tau,(\theta'+\theta(1-\theta'))y_+\big)\dd\theta$. It is a smooth tame function of $\zeta$ with values in $C^\infty(R\times[0,1])$, and it is positive, so its powers are smooth tame, too. By \eqref{e:fold} the same holds for $S_{H_\zeta}$ and $D_{H_\zeta}$; the integration against the weight $(1-\theta)^j$, $j>-1$, is a bounded linear map. By (d) $\tau_{H_\zeta}$ is smooth tame, and by (c) $y_\pm^{H_\zeta}(x)$ and $\cM(\zeta)$ are. The kernels \eqref{e:k} are obtained by the same operations, and $\kp[k_\pm]$ is linear in $k_\pm$ with the bounds of Lemma~\ref{l:frac}. The function $x_\zeta(z)$ is the zero of $x\mapsto y_-^{H_\zeta}(x)-z$. In order to apply (d) also at $z=1$ we extend $y_-^{H_\zeta}$ to $[\frac18,\frac32]$ by $\sqrt x+\Ext\big(y_-^{H_\zeta}-\sqrt x\big)$ with an extension operator from $[\frac18,1]$. This function is close to $\sqrt x$ in $C^1[\frac18,\frac32]$ if $y_-^{H_\zeta}$ is close to $\sqrt x$ in $C^1[\frac18,1]$. So we may assume that $\cN$ was chosen so small in Proposition~\ref{p:max} that its derivative is positive. The remaining maps are compositions and quotients.
+ \end{proof}
+ 
+ \subsection{Conclusion}
+@@ -768,7 +768,7 @@
+ \[
+ \Phi:\cU_0\to\cF\times\R,\qquad\Phi(\zeta)=\big(\cM(\zeta),\ (I^{m+1}\zeta)(1)\big).
+ \]
+-By Lemma~\ref{l:tame} this map is smooth tame; the second component is a continuous linear functional. We have $\Phi(0)=(0,0)$. Let $\pp_\zeta=(T_\zeta,\nu_\zeta,L_{1,\zeta},L_{2,\zeta})$, restricted to $I$. By Proposition~\ref{p:body} the quadruple $\pp_0$ satisfies (A1)--(A4). Let $\rho$ be as in Proposition~\ref{p:fe} for $\pp_0$. The map $\zeta\mapsto\pp_\zeta$ is continuous from $\cU_0$ to $C^3$. By Lemmas~\ref{l:pole} and~\ref{l:fe} we have $T_\zeta(1)=1$, $\nu_\zeta(1)=1$, (A3), $T_\zeta(y_0)=y_0$ and $T_\zeta'(y_0)=T_0'(y_0)=1$. So there is a neighbourhood $\cU\subset\cU_0$ of $0$ with $\pp_\zeta\in\PP_\rho$ for all $\zeta\in\cU$.
++By Lemma~\ref{l:tame} this map is smooth tame; the second component is a continuous linear functional. We have $\Phi(0)=(0,0)$. Let $\pp_\zeta=(T_\zeta,\nu_\zeta,L_{1,\zeta},L_{2,\zeta})$, restricted to $I$. By Proposition~\ref{p:body} the quadruple $\pp_0$ satisfies (A1)--(A4). Let $\rho$ be as in Proposition~\ref{p:fe} for $\pp_0$. The map $\zeta\mapsto\pp_\zeta$ is continuous from $\cU_0$ to $C^3$. By Lemmas~\ref{l:pole} and~\ref{l:fe} we have $T_\zeta(1)=1$, $\nu_\zeta(1)=1$, (A3), $T_\zeta(y_0)=y_0$ and $T_\zeta'(y_0)=T_0'(y_0)=1$. So there is an open neighbourhood $\cU\subset\cU_0$ of $0$ with $\pp_\zeta\in\PP_\rho$ for all $\zeta\in\cU$.
+ 
+ \emph{The inverse of the derivative.} Let $\zeta\in\cU$ and $(f,c)\in\cF\times\R$. By Lemma~\ref{l:fe} the equation $D\Phi(\zeta)\eta=(f,c)$, $\eta\in\cE$, holds if and only if $E=I^{m+1}\eta$ satisfies \eqref{e:fe} and $E(1)=c$. By Proposition~\ref{p:fe}(a) and (b) there is exactly one such function in $C^\infty(I)$, and it belongs to $\cE$. As $I^{m+1}$ is a bijection of $\cE$, the equation has the unique solution $\eta=V(\zeta)(f,c):=D^{m+1}E$.
+ 
+@@ -780,7 +780,7 @@
+ \]
+ Let $K_1=K_0$ and $K_2(c)=K_{\zeta_c}$ for $0<|c|<c_0$. By Lemma~\ref{l:support} and Proposition~\ref{p:max}(i) these are convex bodies of revolution about $\R e$ with $C^\infty$ boundaries of positive curvature. By Lemmas~\ref{l:Hz} and~\ref{l:M} they have the same functions $M$ and $P$. As $H_{\zeta_c}\to H_1$ in $C^\infty[-1,1]$, the support functions converge in $C^\infty(\bS^{d-1})$, and we can choose $c_0$ so small that all of them belong to $\cW$.
+ 
+-\emph{No two of the bodies are congruent.} Let $|c|,|c'|<c_0$ and $K_{\zeta_{c'}}=gK_{\zeta_c}$ with an isometry $g$. We have $H_{\zeta_c}=H_{\zeta_{c'}}=H_1=1+\eps a_\eps$ on $[-y_0,y_0]$. This is not of the form $\varrho+by$, because $a_\eps$ is odd and $a_\eps'$ is not constant on $[-y_0,y_0]$; so none of the bodies is a ball. The body $K_{\zeta_{c'}}$ is a body of revolution about the lines $\R e$ and $g(\R e)$. If these lines were different, then both would contain the centroid $\xi_0$ of the body, and the body would be invariant under the group generated by the rotations about both lines. The orbits of this group on the spheres with centre $\xi_0$ are open, because they contain with a point its parallels with respect to both axes; so the group is transitive on these spheres, and the body would be a ball, a contradiction. Hence $g(\R e)=\R e$, that is, $g(\xi)=R\xi+be$ with $R\in O(d)$, $Re=\pm e$ and $b\in\R$. For the support functions this means that
++\emph{No two of the bodies are congruent.} Let $|c|,|c'|<c_0$ and $K_{\zeta_{c'}}=gK_{\zeta_c}$ with an isometry $g$. We have $H_{\zeta_c}=H_{\zeta_{c'}}=H_1=1+\eps a_\eps$ on $[-y_0,y_0]$. This is not of the form $\varrho+by$, because $a_\eps$ is odd and $a_\eps'$ is not constant on $[-y_0,y_0]$; so none of the bodies is a ball. The body $K_{\zeta_{c'}}$ is a body of revolution about the lines $\R e$ and $g(\R e)$. If these lines were different, then both would contain the centroid $\xi_0$ of the body, and the body would be invariant under the group generated by the rotations about both lines. The orbits of this group on the spheres with centre $\xi_0$ are open: every orbit contains a point that is not in the plane of the two axes, and at such a point the tangent spaces of its parallels with respect to the two axes, which lie in the orbit, span the tangent space of the sphere. So the group is transitive on these spheres, and the body would be a ball, a contradiction. Hence $g(\R e)=\R e$, that is, $g(\xi)=R\xi+be$ with $R\in O(d)$, $Re=\pm e$ and $b\in\R$. For the support functions this means that
+ \[
+ H_{\zeta_{c'}}(y)=H_{\zeta_c}(\pm y)+by\qquad(-1\le y\le1).
+ \]

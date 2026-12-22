@@ -140,7 +140,7 @@ $$\tilde f_L=\chi_1(v)\frac{\ell(v)+h(v)}{(\operatorname{Var}(\ell(v)+h(v)))^{1/
 $$\mathbb EN(\tilde f_L)^2\ge\mathbb P(A_j)\,c\,(r/\delta)^{2(m-1)}\ge c\,\sigma_j^{m+1}r_j^{2m-1}\delta_j^{3-m}.$$
 As $m\ge4$, we can choose $\delta_j$ so small that the right side is at least $j$. So $\mathbb EN(\tilde f_L)^2=\infty$, for every $L$, while $\mathbb EN(\tilde f_L)<\infty$ (critical points and the Kac–Rice formula). $\square$
 
-*Remark.* The same example shows that under the $C^{2,2}$ control the moments of order $q>\frac{m+1}{m-1}$ need not be finite, in accordance with the remark after [NS16, Theorem 2]. Under $(\mathrm S1)_3$ and the non-degeneracy condition $(\mathrm S2)$ for the second derivatives Theorem 1 of [I] gives $\operatorname{Var}N(f_L)\le CB_LL^m\le C'L^{2m}$ (for the last step take one summand after the other in the definition of $B_L$ and use that a separated set has at most $CL^m$ elements). Without $(\mathrm S2)$ we do not know which smoothness between $C^{2,2}$ and $C^{2m+3,2m+3}$ is needed.
+*Remark.* The same example shows that under the $C^{2,2}$ control the moments of order $q>\frac{m+1}{m-1}$ need not be finite, in accordance with the remark after [NS16, Theorem 2]. Under $(\mathrm S1)_3$ and the non-degeneracy condition $(\mathrm S2)$ for the second derivatives Theorem 1 of [I] gives $\operatorname{Var}N(f_L)\le CB_LL^m\le C'L^{2m}$ (for the last step note that $|h|^2\le A^2\|h\|^2$ for $h\in\mathcal H_L$ and that a separated set has at most $CL^m$ elements). Without $(\mathrm S2)$ we do not know which smoothness between $C^{2,2}$ and $C^{2m+3,2m+3}$ is needed.
 
 ---
 
@@ -275,23 +275,49 @@ Let $F_\theta$ be the isotropic field with covariance $k_\theta$. Its law depend
 
 ---
 
-## 10. Bearing on the question and on the sheet N094
+## 10. Euclidean fields: proof of Theorem 12
 
-1. *What a decent estimate can be.* For the class of ensembles that Nazarov and Sodin consider the bound $o(L^{2m})$ is true under a slightly stronger smoothness condition, and it is optimal (Theorem 6). A power saving follows from a power decay of the normalised Hilbert–Schmidt norm $\kappa_L$ of the correlations (Theorem 1). The quantity $1/\kappa_L$ is the effective dimension of the ensemble; under the hypotheses of Theorem 8, up to the difference between $\kappa_L^0$ and $\kappa_L$,
-$$\frac c{\kappa_L}\le\operatorname{Var}N(f_L)\le CL^{2m}\kappa_L^{1/2}.$$
-For short-range ensembles ($\kappa_L\asymp L^{-m}$) the lower bound is the true order, by Theorem 2 of [I].
-2. *Item of the sheet "What remains" that is addressed:* monochromatic windows, where the proofs of items (7) and (9) fail (Corollary 9).
-3. *Comparison with N096.* For spherical harmonics on $\mathbb S^2$ the general bounds give $cn\le\operatorname{Var}\le Cn^{7/2}$; the sheet N096 has $cn$ and $Cn^{5/2}$ by special methods (rotation group, scales). For $m\ge3$ no bound of this kind was on the sheet.
-4. *Open:* the true order for every long-range ensemble; between Theorem 6(a) and (c) the exact smoothness that is needed for a finite variance.
+(a) Let $N=N(R)$, $F^t=tF+(1-t^2)^{1/2}F'$ with an independent copy $F'$, and let $v$ be the sum of the Lebesgue measures on the open faces of $\Lambda_R$ of the dimensions $1,\dots,m$. For $x\in\Lambda_R$ let $\nabla_x$, $\nabla_x^2$ be the gradient and the Hessian along the open face that contains $x$, and let $\sigma_x(F)\in\{-1,0,1\}$ be the change of the count when a function $F$ with $F(x)=\ell$, $\nabla_xF(x)=0$ is increased near $x$ ([BMM25, Lemma 2]; defined for non-degenerate critical points). By [BMM25, Theorem 2 and Definition 1] $\operatorname{Var}N=\int_0^1\Psi(t)dt$ with
+$$\Psi(t)=\iint_{\Lambda_R\times\Lambda_R}K(x-y)\,\mathbb E\big[\sigma_x(F)\sigma_y(F^t)|\det\nabla_x^2F(x)||\det\nabla_y^2F^t(y)|\ \big|\ \mathcal A_{x,y}\big]\varphi_t(x,y)\,dv(x)dv(y),$$
+where $\mathcal A_{x,y}=\{F(x)=F^t(y)=\ell,\nabla_xF(x)=0,\nabla_yF^t(y)=0\}$ and $\varphi_t(x,y)$ is the density of this condition. (Critical points on the faces of dimension $0$ do not contribute, [BMM25, Remark 7].) Let $I_t(x,y)$ be the same expression without $K$ and with $\sigma\equiv1$. By [BMM25, Proposition 2]
+$$\int_0^1\iint_{|x-y|\le1}I_t(x,y)\,dv(x)dv(y)dt\le C\,v(\Lambda_R)\le CR^m .\tag{10.1}$$
 
-## 11. Literature
+Let $G,G_1,G_2$ be independent copies of $F$. The pair $(\sqrt tG+\sqrt{1-t}G_1,\sqrt tG+\sqrt{1-t}G_2)$ has the law of $(F,F^t)$, and its two components are independent given $G$. Let $\theta_t(x;G)$ be the conditional density at $(\ell,0)$ of $(F(x),\nabla_xF(x))$ given $G$, $F=\sqrt tG+\sqrt{1-t}G_1$, times the conditional expectation of $\sigma_x(F)|\det\nabla_x^2F(x)|$ given $G$ and $F(x)=\ell$, $\nabla_xF(x)=0$. Then
+$$\Psi(t)=\mathbb E\iint K(x-y)\theta_t(x;G)\theta_t(y;G)\,dv(x)dv(y),\qquad\mathbb E|\theta_t(x;G)\theta_t(y;G)|\le I_t(x,y).$$
+As $K(x-y)$ is the scalar product of $K(x-\cdot)$ and $K(y-\cdot)$ in $\mathcal H$, the first double integral is $\|\int\theta_t(x;G)K(x-\cdot)dv(x)\|_{\mathcal H}^2=\sup_{\|h\|\le1}\big(\int\theta_th\,dv\big)^2$. Divide $\Lambda_R$ into cubes $Q_a$ of diameter $\le\frac12$ and side $\ge c$. Their centres can be distributed into $C$ sets with mutual distances $\ge1$; so
+$$\Big(\int\theta_th\,dv\Big)^2\le\Big(\sum_a\sup_{Q_a}|h|\int_{Q_a}|\theta_t|dv\Big)^2\le C\,B(R)\sum_a\Big(\int_{Q_a}|\theta_t|\,dv\Big)^2 ,$$
+and $\Psi(t)\le CB(R)\sum_a\iint_{Q_a\times Q_a}I_t\,dvdv$. Integrate over $t$ and use (10.1).
 
-*Searches* of 22 December 2026 as listed in [I, Section 13].
+(b) Here $h(x)=\int g(\xi)e^{ix\cdot\xi}\rho(\xi)d\xi$ with $\|h\|^2=\int|g|^2\rho$. Let $|q_p-p|\le1$ for $p\in\mathcal P$. By duality
+$$\sum_p|h(q_p)|^2=\sup_{\sum|c_p|^2=1}\Big|\int g\sum_pc_pe^{iq_p\cdot\xi}\rho\,d\xi\Big|^2\le\|h\|^2\sup_c\int\Big|\sum_pc_pe^{iq_p\cdot\xi}\Big|^2\rho(\xi)d\xi\le\|h\|^2\sum_{z\in\mathbb Z^m}\sup_{z+[0,1]^m}\rho\ \sup_c\int_{z+[0,1]^m}\Big|\sum_pc_pe^{iq_p\cdot\xi}\Big|^2d\xi .$$
+Let $\phi\ge\mathbf 1_{[0,1]^m}$ be a Schwartz function. The last integral is at most $\sum_{p,p'}c_p\bar c_{p'}\int\phi(\xi-z)e^{i(q_p-q_{p'})\cdot\xi}d\xi\le\sup_p\sum_{p'}|\hat\phi(q_p-q_{p'})|\le C$, because every unit ball contains at most $C$ of the points $q_{p'}$ (counted with multiplicity). So $B(R)\le C$.
+
+(c) Here $h(x)=\int g(\omega)e^{ix\cdot\omega}a(\omega)d\omega$ with $\|h\|^2=\int|g|^2a$. Let $\phi\ge\mathbf 1_{B_1}$ be a Schwartz function. For $r\ge1$
+$$\int_{|x|\le r}|h|^2dx\le\iint(ga)(\omega)\overline{(ga)(\omega')}\,r^m\hat\phi(r(\omega'-\omega))\,d\omega d\omega'\le\int|ga|^2d\omega\ \sup_\omega\int r^m|\hat\phi(r(\omega'-\omega))|d\omega'\le C\,r\,\|a\|_\infty\|h\|^2 ,$$
+and the same holds for the derivatives of $h$. By Sobolev's inequality on unit balls $B(R)\le CR$. $\square$
+
+*Remarks.* (1) For the density $\rho=\mathbf 1_{\{|\xi|\le1\}}$ the covariance is not integrable; (b) gives the volume order at every level. (2) By item (13) of the sheet N225 there are positive smooth functions $a$ on the unit circle for which the number of *nodal* components of the wave with this density has a variance $\ge cR^3$ (stated for discs; the proof, a change of measure on the disc, applies to squares inside the disc). So (c) has the right order in this case, and the bound of Theorem 1 of [I] cannot be improved in general by using only that the level is $0$.
+
+---
+
+## 11. Bearing on the question and on the sheets
+
+1. *What a decent estimate can be.* For the class of ensembles that Nazarov and Sodin consider the bound $o(L^{2m})$ is true under mild additional conditions, and it is optimal (Theorem 6). Under the hypotheses of Theorem 1 of [I] and of Theorem 8
+$$\frac c{\kappa_L^0}\le\operatorname{Var}N(f_L)\le C\,B_L\,L^m .$$
+Here $1/\kappa_L^0$ is the effective dimension of the ensemble. If $f_T$ is a random combination of $D_T$ eigenfunctions of frequency $\le AT$ (or a similar ensemble with equal weights), this reads $c\,D_T\le\operatorname{Var}N\le C\,T^{2m}/D_T$. For bounded $B_L$ both sides are of the order $L^m$, and Theorem 2 of [I] gives the asymptotic formula.
+2. *Items of the sheet N094 under "What remains" that are addressed:* monochromatic windows, where the proofs of items (7) and (9) fail (Corollary 9).
+3. *Comparison with N096.* For spherical harmonics on $\mathbb S^2$ the general bounds give $cn\le\operatorname{Var}\le Cn^3$; the sheet N096 has $cn$ and $Cn^{5/2}$, the latter by special methods (rotation group, scales). For $m\ge3$ no bound of this kind was on the sheet.
+4. *N225.* Theorem 12(c) gives the exact order $R^3$ for the waves $F_a$ of item (13) in squares, which was open (between $R^3$ and $R^{7/2}$). Together with Theorem B of that sheet, Theorem 12(b) gives the exact order $R^d$ at every level for all fields whose spectral density satisfies the condition in (b), whether or not the covariance is integrable.
+5. *Open:* the true order for long-range ensembles at the level $0$, in particular for random spherical harmonics and monochromatic windows (between $T^{m-1}$ and $T^{m+1}$); the exact smoothness that is needed for a finite variance.
+
+## 12. Literature
+
+*Searches* of 22 December 2026 as listed in [I, Section 14].
 - **Theorem 6: new as far as we can tell.** The $o(L^{2m})$ for special ensembles with an almost sure bound of $N$ is noted on the sheet. The mechanism of (b) (a plane wave with a random amplitude changes the density of nodal components) is that of [NS16, Theorem 1]: a spectral measure with atoms gives a non-constant limit.
-- **Theorem 7, Corollaries 9–11 (upper bounds): new as far as we can tell.** For the Euclidean monochromatic case [BMM25, Corollary 2] has the exponent $\frac{3d+1}2$, as in Corollaries 9 and 10. For arithmetic random waves Rozenshein's concentration theorem gives a smaller saving for $m\ge5$ (sheet N094, "Previous results").
+- **Theorem 7, Corollaries 9–11 (upper bounds), Theorem 12: new as far as we can tell.** The covariance formula that is used for Theorem 12 is due to Beliaev, McAuley and Muirhead [BMM25]; they deduce $\operatorname{Var}N(R)\le CR^m\int_{\Lambda_{2R}}\sup_{|y-x|\le1}|K(y)|dx$, which gives the exponent $\frac{3m+1}2$ for monochromatic waves. The bound $CR^3$ for the random plane wave at every level is on the sheet N225 (with a different proof). For arithmetic random waves Rozenshein's concentration theorem gives a smaller saving for $m\ge5$ (sheet N094, "Previous results").
 - **Theorem 8: new as far as we can tell.** The method is that of [NL5], [NL6], [NL7] (spherical harmonics, stationary fields, regular ensembles on $\mathbb S^2$); there the credits for the ideas are given: resampling and marked saddles, Nazarov and Sodin [NS20]; comparison of the mean count under two laws, Beliaev, McAuley and Muirhead. New here: general closed manifolds and dimensions, and the existence of patterns for every limit field with a positive density (Lemma 6.2).
 
-## 12. Steps that an auditor should attack
+## 13. Steps that an auditor should attack
 
 1. Lemma 2.1: no transversality at the boundary of the cubes is needed; the components of $Z(f)$ are global.
 2. Section 3, (ii): the bound for the components that meet the boundary of the cubes is uniform in $T$.
@@ -299,8 +325,11 @@ For short-range ensembles ($\kappa_L\asymp L^{-m}$) the lower bound is the true 
 4. Lemma 6.2: the laws of $G+tAh_x$ and $G$ are equivalent; Case 2 in (3).
 5. Theorem 8: the order of the constants ($\epsilon_0,r_2$; $\epsilon_1,r_1$; $\delta$; $c_4,c_5,C_6,K_0$; $c_1$; $L_0$); (M2) is needed only for pairs with one point in $X_L$.
 6. Lemma 8.1: the constants do not depend on $w$; interpolation of derivatives.
+7. Section 10: the factorisation of $\Psi(t)$ given $G$, and that [BMM25, Theorem 2] contains the formula with signs.
 
-## 13. Proposed text for the sheet N094
+## 14. Proposed text for the sheets
+
+**N094:**
 
 ```latex
 \begin{itemize}
@@ -310,16 +339,30 @@ ensemble on $\mathbb T^m$ with $C^\infty$ kernels (bounded in every $C^{k,k}$ in
 large $L$. With the $C^{2,2}$ bounds of the definition in \cite{NS16} only, the variance can be infinite if $m\ge4$.
 \item[(16)] \emph{Lower bound.} Let $f_L$ be normalised, with kernels bounded in $C^{4,4}$, $(f_L,\nabla f_L)$ uniformly non-degenerate at one
 point and at two points at any distance $\ge r/L$, and suppose that the local limits exist and have a positive density of nodal components on a set of
-positive measure. If $\kappa_L=\iint K_L^2\,dV\,dV\to0$, then $\operatorname{Var}N(f_L)\ge c/\kappa_L$ for large $L$.
+positive measure. If $\kappa_L=\iint K_L^2\,dV\,dV\to0$, then $\operatorname{Var}N(f_L)\ge c/\kappa_L$ for large $L$. For ensembles with $D_T$ independent
+coefficients of equal size and frequencies at most $AT$ this and (11) give $c\,D_T\le\operatorname{Var}N(f_T)\le C\,T^{2m}/D_T$.
 \item[(17)] \emph{Spectral windows, monochromatic windows included.} On every closed Riemannian manifold there is $w_*$ such that for
 $f_T=\sum_{T-w_T\le\sqrt{\mu_j}\le T}\xi_j\varphi_j$ (eigenfunctions of $-\Delta_g$), $w_*\le w_T\le T/2$, and $T\ge T_0$:
-$c\,w_TT^{m-1}\le\operatorname{Var}N(f_T)\le C\,T^{2m}(w_TT^{m-1})^{-1/2}$. For bounded $w_T$ this is
-$c\,T^{m-1}\le\operatorname{Var}N(f_T)\le C\,T^{(3m+1)/2}$. The same bounds hold for random spherical harmonics of degree $T=n$ on $\mathbb S^m$, $m\ge2$. For
-arithmetic random waves on $\mathbb T^m$, $m\ge5$, $\operatorname{Var}N\le C\,T^{(3m+2)/2}$, $T$ the frequency.
+$c\,w_TT^{m-1}\le\operatorname{Var}N(f_T)\le C\,T^{m+1}/w_T$. For bounded $w_T$ this is $c\,T^{m-1}\le\operatorname{Var}N(f_T)\le C\,T^{m+1}$. The same bounds hold for
+random spherical harmonics of degree $T=n$ on $\mathbb S^m$, $m\ge2$. For arithmetic random waves on $\mathbb T^m$, $m\ge5$,
+$\operatorname{Var}N\le C\,T^{m+2}$, $T$ the frequency.
 \end{itemize}
 ```
 
-## 14. References
+**N225:**
+
+```latex
+\item[(17)] \emph{Upper bounds of the right order.} Let $F$ be a stationary Gaussian field on $\R^d$, $d\ge2$, that satisfies the assumptions of
+\cite{BMM25} ($C^3$ paths, covariance and derivatives of order at most $2$ tending to $0$, spectral support containing an open set or a sphere about $0$), and
+let $N(R)$ be the number of components of $\{F=\ell\}$ or of $\{F\ge\ell\}$ inside a cube of side $R$. (a) If the spectral measure has a density
+$\rho$ with $\sum_{z\in\mathbb Z^d}\sup_{z+[0,1]^d}\rho<\infty$, then $\operatorname{Var}N(R)\le CR^d$ at every level. With Theorem~B the order is exactly $R^d$, although the
+covariance need not be integrable. (b) If the spectral measure is $a(\omega)\,d\omega$ on the unit sphere with bounded $a$, then
+$\operatorname{Var}N(R)\le CR^{d+1}$ at every level (before: $R^{(3d+1)/2}$ \cite[Corollary~2]{BMM25} for the isotropic wave). For the plane waves $F_a$ in (13) this is the
+exact order at the nodal level. \emph{Method:} in the covariance formula of \cite{BMM25} the two fields are independent given a third one; so the derivative of
+$t\mapsto\E N N^t$ is the mean square norm of a gradient, which is estimated by duality with the reproducing kernel space. New as far as we can tell.
+```
+
+## 15. References
 
 As in [I], and
 - [Hö68] L. Hörmander, *The spectral function of an elliptic operator*, Acta Math. 121 (1968), 193–218.

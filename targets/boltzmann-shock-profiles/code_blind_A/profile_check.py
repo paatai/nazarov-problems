@@ -35,7 +35,8 @@ def run(d, mach, nx=400, L=30., n=60, m=16, steps=6000):
         res = np.max(np.abs(new - f)); f = new; al = alpha_of(f @ phi, phi, w, al)
         if res < 1e-10: break
     rho = f.sum(1); j = J[0]; p = J[1]; aa = p / j; u = (f @ xi) / rho; Txi = (f @ xi**2) / rho - u * u; T = ((f @ (xi**2 + s2)) / rho - u * u) / d
-    up = np.where(pos, 1, 0); flux = lambda q: np.array([(f[i, pos] * q[pos]).sum() + (f[i + 1, ~pos] * q[~pos]).sum() for i in range(nx - 1)])   # upwind numerical flux
+    mom = lambda F: (F.sum(), (F @ xi) / F.sum()); r2, ud = mom(F2); T2 = ((F2 @ (xi**2 + s2)) / r2 - ud**2) / d; rm, um = mom(F1); T1 = ((F1 @ (xi**2 + s2)) / rm - um**2) / d; a = aa   # discrete end states
+    flux = lambda q: np.array([(f[i, pos] * q[pos]).sum() + (f[i + 1, ~pos] * q[~pos]).sum() for i in range(nx - 1)])   # upwind numerical flux
     fl = [flux(xi), flux(xi**2), flux(xi * (xi**2 + s2))]; H = flux(np.ones_like(xi)) * 0
     e = f * np.log(f / w); H = np.array([(e[i, pos] * xi[pos]).sum() + (e[i + 1, ~pos] * xi[~pos]).sum() for i in range(nx - 1)])
     print("d=%d Mach %.1f: steps %d, residual %.0e, flux variation %.0e, max increase of H %.0e, H: %.3f -> %.3f" % (d, mach, it + 1, res, max(np.ptp(q) / abs(q.mean()) for q in fl), max(0, np.max(np.diff(H))), H[0], H[-1]))

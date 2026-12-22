@@ -61,3 +61,9 @@ Part (a) for the random plane wave in the whole plane. The method uses only stat
 
 ## Recorded
 22 December 2026, 02:48 PT: sheet N093 (Theorem A), index entry `/tmp/coord/yaml/N093.yaml`, `/tmp/coord/log/N093.md`, `/tmp/coord/progress/N093.md`, `catalog/openness/C2_nodal.md`. Recorded together with `nodal-half-plane` (Theorem B).
+
+## Credits added after the paper audits (22 December 2026, 04:33 PT)
+Paper: `paper/nodal-domains-bounded` (final). Found in `AUDIT_paper_1.md` (m5) and `AUDIT_paper_2.md` (m7) of the paper; the sources were opened; the paper and the sheet N093 are corrected. No verdict changes.
+- **Half-planes.** Corollary 1.3 of Klausen and Kravitz (arXiv:2602.12261): a translation-invariant, ergodic, self-dual bond percolation on ℤ² with finitely many infinite clusters has no infinite cluster in a half-plane. This is the lattice analogue of the half-plane part of case (ii).
+- **Limits of the method.** Alexander's Example 1.1 (1996; minimal spanning tree of a Poisson process and its dual tree) is an earlier example of the same kind as the uniform spanning tree, and it is isotropic. For the uniform spanning tree the two parts are exchangeable if the boundary is taken half-way between the tree and its dual, not for a small neighbourhood of the tree.
+- **State of two statements.** In the paper the case of finitely many unbounded components is Remark 3.6 and the equivalence for the sphere without a cut is Remark 4.1, both with complete proofs. Both paper auditors checked these proofs line by line: complete and correct.

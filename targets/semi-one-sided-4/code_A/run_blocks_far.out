@@ -1,0 +1,8 @@
+A=10 s=2 blocks at [20]: max log cost/log P 0.021 (set 1), max log greedy/log P 0.021
+A=10 s=2 blocks at [20, 80]: max log cost/log P 0.019 (set 2), max log greedy/log P 0.019
+A=10 s=2 blocks at [20, 80, 320]: max log cost/log P 0.009 (set 2), max log greedy/log P 0.012
+A=10 s=4 blocks at [40]: max log cost/log P 0.003 (set 2), max log greedy/log P 0.003
+A=10 s=4 blocks at [40, 160]: max log cost/log P 0.029 (set 2), max log greedy/log P 0.029
+A=10 s=4 blocks at [40, 160, 640]: max log cost/log P 0.032 (set 2), max log greedy/log P 0.052
+A=10 s=8 blocks at [80]: max log cost/log P 0.011 (set 1), max log greedy/log P 0.011
+A=10 s=8 blocks at [80, 320]: max log cost/log P 0.025 (set 2), max log greedy/log P 0.027

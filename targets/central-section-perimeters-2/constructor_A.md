@@ -245,3 +245,138 @@ $|\hat b_i(\lambda)|\le\int_0^\infty\min(1,\lambda t)|b_i|dt\le C\lambda L(1/\la
 (ii) $A_*$ is continuous, integrable, not identically $0$, and $\int_0^\infty A_*=0$. An affine integrable function on $(0,\infty)$ is $0$. $\square$
 
 (Numerically, with $A_*=\mathsf m(A_{(0,1)})A_{(1,0)}-\mathsf m(A_{(1,0)})A_{(0,1)}$: $A_*(0)=0.3523$, one sign change at $v\approx0.82$, negative afterwards. This is not used.)
+
+## 7. The bodies
+
+### 7.1. Choice of the profiles
+By Lemma 6.4 there are $Z\ge1$ and even functions $\psi_*,\xi\in C^\infty(\mathbb R)$ such that
+
+- $\psi_*>0$ on $(-Z,Z)$, $\psi_*=0$ outside $(-Z,Z)$, $\int_0^\infty\psi_*A_*dv=0$;
+- $\operatorname{supp}\xi\cap[0,\infty)$ is a compact subset of $(0,Z)$, $\int_0^\infty\xi\,dv=\int_0^\infty v\xi\,dv=0$, $\int_0^\infty\xi A_*dv=1$.
+
+Indeed, take $Z$ so large that $A_*$ takes both signs on $(0,Z)$ and is not affine there. Start from any even smooth function that is positive exactly on $(-Z,Z)$ and add an even nonnegative bump, supported in $(-Z,Z)$ where $A_*$ has the right sign, to get $\int_0^\infty\psi_*A_*=0$. The function $\xi$ exists
+because the functionals $\int\xi$, $\int v\xi$, $\int\xi A_*$ on $C_c^\infty(0,Z)$ are linearly independent. Let $\tau_*>0$ be such that
+$$\psi_\tau:=\psi_*+\tau\xi>0\ \text{ on }(-Z,Z)\quad(|\tau|\le\tau_*).$$
+The numbers $p_0=\int_0^\infty\psi_\tau dv$ and $p_1=\int_0^\infty v\psi_\tau dv$ do not depend on $\tau$. For $a\in\mathcal S$ put $\mathsf L_\tau(a)=\int_0^\infty\psi_\tau a\,dv$; so
+$$\mathsf L_\tau(A_*)=\tau .\tag{7.1}$$
+
+### 7.2. The exact profile $G_{c,\tau}$
+Let $c$ be large, $\nu=1-p_1c^{-2}$, $\vartheta=p_0c^{-2}$. For $0\le v\le v_c$ ($v_c$ is defined below) let
+$$G_{c,\tau}(v)=1+c^{-2}\int_0^v(v-s)\psi_\tau(s)ds,\qquad\text{so that }G_{c,\tau}(v)=\nu+\vartheta v\text{ for }Z\le v\le v_c .$$
+So for $Z\le v\le v_c$ the surface $\rho G_{c,\tau}(z/\rho)=1$ is the cone $\nu\rho+\vartheta z=1$. Let $\Sigma_c$ be the sphere with centre $ce_3$ and radius $R_c=(1-\vartheta c)(\nu^2+\vartheta^2)^{-1/2}$; it is tangent to this cone along the circle $\rho=\rho_c$, $z=z_c$,
+$$\rho_c=R_c\nu(\nu^2+\vartheta^2)^{-1/2},\quad z_c=c+R_c\vartheta(\nu^2+\vartheta^2)^{-1/2},\quad v_c:=z_c/\rho_c .$$
+For $v>v_c$ let $\rho G_{c,\tau}(z/\rho)=1$ be the part $z>z_c$ of $\Sigma_c$; extend $G_{c,\tau}$ evenly. The surface is a long rotationally symmetric convex surface with spherical ends; it does not depend on $\tau$ for $v\ge Z$. As $c\to\infty$, $R_c=1+O(c^{-1})$, $v_c=c(1+O(c^{-1}))$.
+$G_{c,\tau}\in C^{1,1}_{\rm loc}$; $G''_{c,\tau}=c^{-2}\psi_\tau$ on $[0,v_c)$. On the spherical part $\nabla\Gamma=\mathbf n/(\mathbf n\cdot x)$, where the outward normal $\mathbf n$ satisfies $\mathbf n\cdot x=c\,\mathbf n_z+R_c>0$ and has a positive $\rho$-component (off the axis), and $D^2\Gamma$ is positive on the tangent planes. So $N>0$ everywhere, $G''_{c,\tau}>0$ on $[0,Z)\cup(v_c,\infty)$ and $G''_{c,\tau}=0$ on $[Z,v_c)$.
+
+**Lemma 7.1.** There are $c_0,C_0$ such that for $c\ge c_0$, $|\tau|\le\tau_*$: $\frac c2\le v_c\le2c$, and $G_{c,\tau}$ satisfies (H1), (H2) with $\sigma_*=v_c^2$ and $\epsilon=C_0/c$. For every $V$, $G_{c,\tau}\to1$ as $c\to\infty$ in $\mathfrak G(V,1,2)$ ($V\ge1$), uniformly in $\tau$.
+
+*Proof.* The last claim is clear. On $[0,v_c]$: $1\le G\le C$, $0\le G'\le Cc^{-2}$, $1-p_1c^{-2}\le N\le1$, so the denominator of $k_G$ is at least $\big(\tfrac12(1+r)\big)^{3/2}$. For $v<Z$, $0\le N+rG''\le1+Cc^{-2}v_c^2\le C$, and $|\partial_rk|\le Cc^{-2}(1+r)^{-3/2}+C(1+r)^{-5/2}\le C(1+r)^{-5/2}$, because $r\le v_c^2\le4c^2$. For
+$Z\le v\le v_c$, $k=\nu[(\nu+\vartheta v)^2+r(\nu^2+\vartheta^2)]^{-3/2}=\nu(\nu^2+\vartheta^2)^{-3/2}(w^2+r)^{-3/2}$ with $w=(\nu+\vartheta v)(\nu^2+\vartheta^2)^{-1/2}=1+O(c^{-1})$ and $\nu(\nu^2+\vartheta^2)^{-3/2}=1+O(c^{-2})$; this gives (H2) and (H1). $\square$
+
+### 7.3. Smoothing
+Fix $c\ge c_0$. For small $\delta>0$ there are even bounded functions $e_\delta$, not depending on $\tau$, supported in a set $\{z_1\le|v|\le v_c+\delta\}$ with a fixed $z_1\in(0,Z)$, such that
+$$\int_0^\infty e_\delta dv=\int_0^\infty v\,e_\delta dv=0,\qquad\sup_\delta\|e_\delta\|_\infty<\infty,\qquad\|e_\delta\|_{L^1}\to0\ (\delta\to0),$$
+and $G_{c,\tau}''+e_\delta$ is a positive $C^\infty$ function on $\mathbb R$ for $|\tau|\le\tau_*$. Indeed, let $[z_1',z_2']\subset(0,Z)$ contain $\operatorname{supp}\xi\cap[0,\infty)$. First change $G''_{c,\tau}$ only on $(z_2',v_c+\delta)$ (where it does not depend on $\tau$), by at most $\delta$ in $L^1$, so that it becomes smooth and positive (add a small positive function,
+and smooth the jump at $v_c$ inside $(v_c-\delta,v_c+\delta)$); then restore the two moments by adding $c_1\phi_1+c_2\phi_2$ with fixed bumps $\phi_1,\phi_2\in C_c^\infty(0,Z)$ with different centres, $c_1,c_2=O(\delta)$; $\psi_\tau$ is bounded below on their supports. Put
+$$G_{c,\tau,\delta}(v)=G_{c,\tau}(v)+\int_0^v(v-s)e_\delta(s)ds,\qquad\Gamma_{c,\tau,\delta}=\rho\,G_{c,\tau,\delta}(z/\rho).$$
+Then $G_{c,\tau,\delta}=G_{c,\tau}$ for $v\le z_1$ and, by the moment conditions, for $v\ge v_c+\delta$. For small $\delta$, $N_{c,\tau,\delta}=N_{c,\tau}-\int_0^vse_\delta ds>0$ on $[0,v_c+1]$, hence everywhere. So **$\Gamma_{c,\tau,\delta}\in\mathcal G_{\rm rev}$ for $|\tau|\le\tau_*$, $0<\delta\le\delta_0(c)$** (near the axis it is the gauge function of the sphere $\Sigma_c$), and
+it is affine in $\tau$: $\Gamma_{c,\tau,\delta}=\Gamma_{c,0,\delta}+\tau c^{-2}\rho\,q_\xi(z/\rho)$ with $q_\xi(v)=\int_0^v(v-s)\xi(s)ds$, which vanishes near $v=0$ and for $|v|\ge Z$. For fixed $c$ and $V=v_c+1$, $G_{c,\tau,\delta}\to G_{c,\tau}$ in $\mathfrak G(V,z_1,C(c))$ as $\delta\to0$, uniformly in $\tau$.
+
+## 8. The spherical ends
+
+Let $c'=c/R_c$, $B=\sqrt{c'^2-1}$ ($c$ large, so $c'>1$); then $v_c\ge c/R_c=c'>B$, $B=c(1+O(c^{-1}))$. For $P\ge v_c$ put $x=B/P\in(0,1)$, and
+$$w_i(x)=x^{2i}\sqrt{1-x^2}\,\frac{B^2}{x^2+B^2},\qquad i=0,1 .$$
+
+**Lemma 8.1.** Let $v_\sharp\ge v_c$, let $a\in C([v_\sharp,\infty))$, $|a(v)|\le C(1+v)$, and
+$$\mathcal T^\sharp a(P)=(1+P^2)\int_{v_\sharp}^Pk_{G_{c,\tau}}(P^2-v^2;v)\,a(v)\,T_4\Big(\frac vP\Big)\frac{dv}{\sqrt{P^2-v^2}}\qquad(P>v_\sharp).$$
+Then $\displaystyle\int_0^{B/v_\sharp}w_i(x)\,\mathcal T^\sharp a(B/x)\,dx=0$ for $i=0,1$.
+
+*Proof.* Let $g=\rho a(z/\rho)\cos4\chi$ on $\{z/\rho>v_\sharp\}$. By the proof of Lemma 4.1 and Lemma 1.1(ii), $4\mathcal T^\sharp a(P)\cdot\frac12=\int\omega_\Gamma g\,dt=-\int\kappa\,\delta n\,ds$ over the arc $\{z/\rho>v_\sharp\}$ of the section of $\Sigma_c$ by the plane $z=Px$ (the arc consists of two quarter pieces, $0<\chi<\frac\pi2$ and $-\frac\pi2<\chi<0$).
+Use the coordinates $X$, $(x,y,z)=ce_3+R_cX$. $\Sigma_c$ becomes the unit sphere $S$, the plane becomes $X_3+c'=PX_1$, at the distance $c'(1+P^2)^{-1/2}$ from the centre, so it cuts $S$ in a circle of radius $Y$,
+$$Y^2=1-\frac{c'^2}{1+P^2}=\frac{B^2(1-x^2)}{x^2+B^2}.$$
+The section of $\Sigma_c$ has radius $R_cY$, so $\kappa=(R_cY)^{-1}$; if $\eta(v)\cos4\chi$ is the normal velocity of the surface ($\eta$ is continuous and bounded), then $\delta n=Y^{-1}\eta\cos4\chi$, because $Y$ is the cosine of the angle between the normal of the sphere and the plane; $ds=R_c\,ds_S$. So $\int\kappa\,\delta n\,ds=Y^{-2}\int\eta\cos4\chi\,ds_S$.
+With $\gamma=1/c'$ let
+$$\mathsf B(X)=\frac{\big(\sqrt{1-\gamma^2}\,X_1,\ \sqrt{1-\gamma^2}\,X_2,\ X_3+\gamma\big)}{1+\gamma X_3}.$$
+$\mathsf B$ maps $S$ onto $S$, it is conformal with the factor $\sqrt{1-\gamma^2}/(1+\gamma X_3)$, and it commutes with the rotations about $e_3$. On the plane, $1+\gamma X_3=\gamma PX_1$, so the first coordinate of $\mathsf B(X)$ is $\sqrt{1-\gamma^2}/(\gamma P)=B/P=x$: the circle is mapped to the circle $S\cap\{X_1=x\}$. A point of $\Sigma_c$ with $z/\rho=v$ and $\chi=0$ lies in the plane with $P=v$,
+hence the latitude $z/\rho=v$ is mapped to the latitude at distance $B/v$ from the axis; the part $v>v_\sharp$ is mapped to the part of the upper half of $S$ over the disc of radius $B/v_\sharp<1$. On the circle $\{X_1=x\}$ the length element is $\sqrt{1-x^2}(1-x^2-y^2)^{-1/2}dy$ ($y=X_2$). Therefore
+$$\int\kappa\,\delta n\,ds=\frac{\sqrt{1-x^2}}{Y^2\sqrt{1-\gamma^2}}\int_{x^2+y^2<(B/v_\sharp)^2}\tilde\eta\big(\sqrt{x^2+y^2}\big)\cos4\chi\,dy ,$$
+where $\tilde\eta=\eta\,(1+\gamma X_3)(1-x^2-y^2)^{-1/2}$ is a bounded continuous function of $\sqrt{x^2+y^2}$ and $\chi$ is the polar angle of $(x,y)$. Since $w_i(x)Y^{-2}\sqrt{1-x^2}=x^{2i}$, the integral in the lemma is a constant multiple of
+$$\int\!\!\int_{x>0,\ x^2+y^2<(B/v_\sharp)^2}x^{2i}\,\tilde\eta\cos4\chi\,dy\,dx=\frac12\int_0^{B/v_\sharp}\tilde\eta(\varrho)\varrho^{2i+1}d\varrho\int_0^{2\pi}\cos^{2i}\chi\cos4\chi\,d\chi=0\qquad(i=0,1).\ \square$$
+
+## 9. The sign changes for long bodies
+
+### 9.1. The bordered operator
+Let $I_k=\int_0^1x^k\sqrt{1-x^2}\,dx$ ($I_0=\frac\pi4$, $I_2=\frac\pi{16}$, $I_4=\frac\pi{32}$). Fix $\phi\in C^\infty([0,1))$ with compact support, constant near $0$, with
+$$\int_0^1\phi\sqrt{1-x^2}\,dx=I_0,\qquad\int_0^1\phi\,x^2\sqrt{1-x^2}\,dx=I_2,\tag{9.1}$$
+and $\chi_0\in C_c^\infty(0,\infty)$ with $\int_0^\infty A_*\chi_0dv=1$. For large $c$ define $f_c\in\mathcal M_4\cap C^\infty$ and the functional $\ell$ on $\mathcal M_4$ by
+$$f_c(u_{P,\beta})=-4\,\phi(B/P)\cos4\beta,\qquad\ell(g)=\int_0^\infty a(v)\chi_0(v)dv\ \text{ for }g=\rho a(z/\rho)\cos4\chi .$$
+($1/P=|u_3|(1-u_3^2)^{-1/2}$ at $u=u_{P,\beta}$, and $\phi$ is constant near $0$, so $f_c$ is smooth; it vanishes near $\pm e_3$. $\ell(g)=\int_{S^2}g\psi$ with a smooth $\psi\in\mathcal M_4$.) For $\Gamma\in\mathcal G_{\rm rev}$ let
+$$\mathfrak B_\Gamma(g,\mu)=\big(\mathsf T_{\omega_\Gamma}g+\mu f_c,\ \ell(g)\big),\qquad\mathfrak B_\Gamma:\mathcal M_4\times\mathbb R\to(\mathcal M_4\cap H^{1/2})\times\mathbb R .$$
+It is a Fredholm operator of index 0 (Section 2).
+
+### 9.2. Three linear equations
+Let $c$ be large, $0<\delta\le\delta_0(c)$, $\Gamma=\Gamma_{c,\tau,\delta}$, $v_\delta=v_c+\delta$, and let $(g,\mu)\in\mathcal M_4\times\mathbb R$ satisfy $\mathsf T_{\omega_\Gamma}g+\mu f_c=0$. Then $g$ is smooth (Lemma 2.2), $g=\rho a(z/\rho)\cos4\chi$, and $a$ has data $\alpha$. By Lemma 4.1
+$$(1+P^2)\,\mathcal T_{G_{c,\tau,\delta}}a(P)=\mu\,\phi(B/P)\qquad(P>0).$$
+$\phi(B/P)=0$ for $P\le v_c+1$ if $c$ is large, since $B/(v_c+1)\to1$. So on $[0,v_c+1)$, $a$ is the solution $a^\delta=a^\delta_{c,\tau,\alpha}$ of $\mathcal T_{G_{c,\tau,\delta}}a=0$ with data $\alpha$ given by Lemma 5.1. For $P>v_\delta$ split the integral at $v=v_\delta$; for $v>v_\delta$, $G_{c,\tau,\delta}=G_{c,\tau}$. Multiply by $w_i(x)$, integrate over $0<x<B/v_\delta$ and use Lemma 8.1 with $v_\sharp=v_\delta$:
+$$D_i\,\alpha:=\int_0^{B/v_\delta}w_i(x)\Lambda(B/x)dx=\mu\int_0^1w_i\phi\,dx,\qquad\Lambda(P)=(1+P^2)\int_0^{v_\delta}k_{G_{c,\tau,\delta}}(P^2-v^2;v)a^\delta(v)T_4\Big(\frac vP\Big)\frac{dv}{\sqrt{P^2-v^2}},\quad i=0,1.\tag{9.2}$$
+Define the linear map $\mathfrak M_{c,\tau,\delta}:\mathbb R^2\times\mathbb R\to\mathbb R^3$,
+$$\mathfrak M_{c,\tau,\delta}(\alpha,\hat\mu)=\Big(c^2D_0\alpha-\hat\mu\!\int_0^1\!w_0\phi\,dx,\ \ c^2D_1\alpha-\hat\mu\!\int_0^1\!w_1\phi\,dx,\ \ \int_0^\infty a^\delta\chi_0dv\Big).$$
+We have shown: **if $\mathsf T_{\omega_\Gamma}g+\mu f_c=0$, then $\mathfrak M_{c,\tau,\delta}(\alpha,c^2\mu)=(0,0,\ell(g))$.** Let $\mathfrak M_{c,\tau,0}$ be defined by the same formulas with $\delta=0$: $G_{c,\tau}$, $v_c$ and the solution $a^0$ for $G_{c,\tau}$. Let
+$$\mathfrak M_\tau(\alpha,\hat\mu)=\Big(I_0\mathsf L_\tau(A_\alpha)+I_2\mathsf m(A_\alpha)-\hat\mu I_0,\ \ I_2\mathsf L_\tau(A_\alpha)+I_4\mathsf m(A_\alpha)-\hat\mu I_2,\ \ \int_0^\infty A_\alpha\chi_0dv\Big).$$
+
+**Lemma 9.1.** For fixed large $c$, $\mathfrak M_{c,\tau,\delta}\to\mathfrak M_{c,\tau,0}$ as $\delta\to0$, uniformly in $|\tau|\le\tau_*$.
+
+*Proof.* By Lemma 5.1(ii) with $V=v_c+1$, $a^\delta\to a^0$ uniformly on $[0,v_c+1)$, uniformly in $\tau$ and $|\alpha|\le1$ (argue with sequences $\delta_m\to0$, $\tau_m\to\tau$, $\alpha_m\to\alpha$). $G''$ is bounded on $[0,v_c+1]$ by a constant $C_c$, so $k_G(r;v)\le C_c(1+r)^{-1/2}$. With $P=B/x$, $dx=BP^{-2}dP$, the integrand of $D_i\alpha$ is bounded by
+$C_c(1+P^2-v^2)^{-1/2}(P^2-v^2)^{-1/2}$ on $\{0<v<v_\delta<P\}$. The substitution $(v,P)=(v_\delta/v_c)(v',P')$ gives the fixed domain $\{0<v'<v_c<P'\}$ and an integrable majorant of the same form. The integrands converge almost everywhere along subsequences ($e_\delta\to0$ in $L^1$), so $D_i\to D_i|_{\delta=0}$ by dominated convergence. $\square$
+
+**Lemma 9.2.** $\mathfrak M_{c,\tau,0}\to\mathfrak M_\tau$ as $c\to\infty$, uniformly in $|\tau|\le\tau_*$.
+
+*Proof.* Let $|\alpha|\le1$. By Lemma 7.1, Lemma 6.3 and Lemma 5.1(i) (on $[0,\sqrt{t_0}+1]$) there is $C$, independent of $c,\tau,\alpha$, with
+$$|a^0(v)|\le C(1+v)^{-2}\qquad(0\le v\le v_c),\tag{9.3}$$
+and by Lemma 5.1(ii) $a^0\to A_\alpha$ uniformly on every $[0,V]$, uniformly in $\tau,\alpha$. This gives the convergence of the third component. By (9.1) and $w_i\to x^{2i}\sqrt{1-x^2}$ (uniformly), $\int_0^1w_i\phi\,dx\to I_{2i}$. It remains to show
+$$c^2D_i\alpha\to I_{2i}\,\mathsf L_\tau(A_\alpha)+I_{2i+2}\,\mathsf m(A_\alpha).\tag{9.4}$$
+Fix $V\ge Z$. *The part $v\le V$.* Let $P\ge v_c\ge c/2$, $r=P^2-v^2$. On $[0,V]$, $G,N=1+O_V(c^{-2})$, $G'=O(c^{-2})$, $G''=c^{-2}\psi_\tau$, so $N+rG''=(1+c^{-2}P^2\psi_\tau)(1+O_V(c^{-2}))$, $G^2+r(N^2+G'^2)=P^2(1+O_V(c^{-2}))$, $T_4(v/P)=1+O_V(c^{-2})$, and
+$$(1+P^2)\,k_G(r;v)\,T_4\Big(\frac vP\Big)(P^2-v^2)^{-1/2}=\big(P^{-2}+c^{-2}\psi_\tau(v)\big)(1+O_V(c^{-2})).$$
+As $P^{-2}=x^2B^{-2}=x^2c^{-2}(1+O(c^{-1}))$ and $B/v_c\to1$, the contribution of $v\le V$ to $c^2D_i\alpha$ tends to
+$$\int_0^1x^{2i}\sqrt{1-x^2}\int_0^V(x^2+\psi_\tau(v))A_\alpha(v)dv\,dx=I_{2i}\int_0^V\psi_\tau A_\alpha dv+I_{2i+2}\int_0^VA_\alpha dv .$$
+*The part $V<v<v_c$.* Here $G''=0$ and $k_G\le C(1+r)^{-3/2}$ for all $r\ge0$. By (9.3) the contribution is at most
+$$Cc^2\int_{v_c}^\infty\frac{B(1+P^2)}{P^2}\int_V^{v_c}v^{-2}(1+r)^{-3/2}r^{-1/2}dv\,dP\le Cc^3\iint_{V<v<v_c<P}v^{-2}(1+r)^{-3/2}r^{-1/2}dv\,dP .$$
+Where $v\le v_c/2$ or $P\ge2v_c$ we have $r\ge\frac34P^2$, and this part is $\le Cc^3V^{-1}\int_{v_c}^\infty P^{-4}dP\le C/V$. Where $v_c/2<v<v_c<P<2v_c$, $v^{-2}\le Cc^{-2}$ and $r\ge v_c(P-v)$; with $p=v_c(P-v_c)$, $q=v_c(v_c-v)$ this part is at most
+$Cc^3\,c^{-2}v_c^{-2}\iint_{0<p,q<v_c^2}(1+p+q)^{-3/2}(p+q)^{-1/2}dp\,dq\le Cc^{-1}\int_0^{2v_c^2}(1+m)^{-3/2}m^{1/2}dm\le Cc^{-1}L(c)$.
+So the upper limit, as $c\to\infty$, of the difference of the two sides of (9.4) is at most $C/V+C\int_V^\infty|A_\alpha|dv$, uniformly in $\tau,\alpha$. Let $V\to\infty$. $\square$
+
+**Proposition 9.3.** There are $c$ and $\delta$ such that, with $\Gamma_\tau=\Gamma_{c,\tau,\delta}$, the operator $\mathfrak B_{\Gamma_\tau}$ is bijective for all $|\tau|\le\tau_*$, and the number $\mu(\tau)$ defined by $\mathfrak B_{\Gamma_\tau}(g,\mu(\tau))=(0,1)$ satisfies $\mu(-\tau_*)<0<\mu(\tau_*)$.
+
+*Proof.* The matrix $\begin{pmatrix}I_0&I_2\\I_2&I_4\end{pmatrix}$ is invertible (its determinant is $\pi^2/256$). Suppose $\mathfrak M_\tau(\alpha,\hat\mu)=(0,0,\varepsilon)$. The first two equations give $\mathsf L_\tau(A_\alpha)=\hat\mu$, $\mathsf m(A_\alpha)=0$. By Lemma 6.4 $A_\alpha=\eta A_*$, the third equation gives $\eta=\varepsilon$, and by (7.1) $\hat\mu=\varepsilon\tau$. Hence $\mathfrak M_\tau$ is invertible and the last
+component of $\mathfrak M_\tau^{-1}(0,0,1)$ is $\tau$. $\mathfrak M_\tau$ is continuous in $\tau$. By Lemmas 9.2 and 9.1 we can fix $c$ and then $\delta$ such that for all $|\tau|\le\tau_*$ the map $\mathfrak M_{c,\tau,\delta}$ is invertible and the last component $\hat\mu(\tau)$ of $\mathfrak M_{c,\tau,\delta}^{-1}(0,0,1)$ satisfies $|\hat\mu(\tau)-\tau|<\tau_*/2$.
+If $\mathfrak B_{\Gamma_\tau}(g,\mu)=0$, then $\mathfrak M_{c,\tau,\delta}(\alpha,c^2\mu)=0$ by Section 9.2, so $\alpha=0$, $\mu=0$, $\mathcal T_{G_{c,\tau,\delta}}a=0$ on $(0,\infty)$, and $a=0$ by Lemma 5.1. So $\mathfrak B_{\Gamma_\tau}$ is injective, and being of index 0 it is bijective. If $\mathfrak B_{\Gamma_\tau}(g,\mu(\tau))=(0,1)$, then $c^2\mu(\tau)=\hat\mu(\tau)$, which has the sign of $\pm\tau_*$ at $\tau=\pm\tau_*$. $\square$
+
+## 10. Proof of Theorem 1
+
+Fix $c,\delta$ as in Proposition 9.3 and let $\Gamma^1_\tau=\Gamma_{c,\tau,\delta}$, $|\tau|\le\tau_*$. For $s\in[0,1]$ let $\Gamma_{s,\tau}=(1-s)|x|+s\Gamma^1_\tau\in\mathcal G_{\rm rev}$; write $\mathsf T_{s,\tau}$ for $\mathsf T_{\omega_{\Gamma_{s,\tau}}}$. At $s=0$, $\omega=1$ and $\mathsf T_{0,\tau}=R$ is invertible on every $\mathcal M_j$. The weights $\omega_{\Gamma_{s,\tau}}$ form a compact set in $\mathcal W$ and depend
+real-analytically (as elements of $C^{m_0}(F)$) on $s$ for fixed $\tau$ and on $\tau$ for fixed $s$.
+
+*Step 1. There is $j_0$ such that $\mathsf T_{s,\tau}|\mathcal M_j$ is invertible for all $j\ge j_0$, $s\in[0,1]$, $|\tau|\le\tau_*$.* If $g\in\mathcal M_j$, $\mathsf T_{s,\tau}g=0$, then $\|g\|_0\le C\|g\|_{-1}\le C'j^{-1}\|g\|_0$ by Lemma 2.2(ii), as $g$ contains only harmonics of degree $\ge j$.
+
+*Step 2. Choice of $s_0$.* For each $j\in4\mathbb N$, $8\le j<j_0$, the family $s\mapsto\mathsf T_{s,0}|\mathcal M_j$ is an analytic family of Fredholm operators of index 0, invertible at $s=0$, hence invertible for all but finitely many $s\in[0,1]$. The operator $\mathfrak B$ of Section 9 for $\Gamma_{s,\tau}$ depends continuously on $(s,\tau)$ and is bijective for $s=1$. So we can choose $s_0<1$ close to 1 such that
+
+(α) $\mathsf T_{s_0,0}|\mathcal M_j$ is invertible for every $j\in4\mathbb N$, $j\ge8$;
+
+(β) $\mathfrak B_{\Gamma_{s_0,\tau}}$ is bijective for all $|\tau|\le\tau_*$, and $\mu_0(\tau)$, defined by $\mathfrak B_{\Gamma_{s_0,\tau}}(g,\mu_0(\tau))=(0,1)$, satisfies $\mu_0(-\tau_*)<0<\mu_0(\tau_*)$.
+
+*Step 3. The singular set.* From now on $\Gamma_\tau=\Gamma_{s_0,\tau}$; it is affine in $\tau$. For $j\in4\mathbb N$, $8\le j<j_0$, the family $\tau\mapsto\mathsf T_{s_0,\tau}|\mathcal M_j$ is analytic and invertible at $\tau=0$, so it is singular for finitely many $\tau$ only. For $j=4$ it is singular exactly where $\mu_0(\tau)=0$; $\mu_0$ is real-analytic and changes sign, so this set is finite as well.
+Replace $\tau_*$ by a slightly smaller number such that at $\pm\tau_*$ no block with $j\in4\mathbb N$ is singular and (β) still holds. Let $\tau_1,\dots,\tau_q\in(-\tau_*,\tau_*)$ be the points at which some block $\mathcal M_j$, $j\in4\mathbb N$, is singular.
+
+*Step 4. Parities.* For each $i$ and each $j\in4\mathbb N$ for which $\mathcal M_j$ is singular at $\tau_i$ fix a bordering of this block at $\tau_i$ (Section 3), for $j=4$ the bordering $(f_c,\ell)$, which is allowed by (β) (the kernel is then one-dimensional). Let $S_{i,j}(\tau)$ be the corresponding matrix; $\det S_{i,j}$ is real-analytic near $\tau_i$, vanishes at $\tau_i$, and is not identically $0$. Let $\pi_{i,j}\in\{0,1\}$ be the order of its zero modulo 2;
+$\pi_{i,j}=0$ if the block is not singular at $\tau_i$. For $j=4$, $S_{i,4}=\mu_0$ for all $i$, and $\mu_0(-\tau_*)\mu_0(\tau_*)<0$, so
+$$\sum_i\pi_{i,4}\equiv1\pmod2.$$
+
+*Step 5. Part (a).* Let $n$ be the largest element of $\{j=4(2m+1),\,m\ge0:\ \sum_i\pi_{i,j}\text{ is odd}\}$; this set contains 4 and is contained in $[4,j_0)$. The numbers $3n,5n,\dots$ are also of the form $4(2m+1)$ and larger than $n$. So $\sum_i\sum_{m\ge0}\pi_{i,(2m+1)n}$ is odd and there is an $i$ with $\sum_m\pi_{i,(2m+1)n}$ odd. For $X=X_n^-$ and the bordering at $\tau_i$ which is the union of
+the chosen borderings of the singular blocks $\mathcal M_{(2m+1)n}$, the matrix $S(\tau)$ is block diagonal and $\det S=\prod_m\det S_{i,(2m+1)n}$ has a zero of odd order at $\tau_i$: it changes sign. By Proposition 3.1 there are, for all small $r>0$, $\tau\in(-\tau_*,\tau_*)$ and $g\in X_n^-\cap C^\infty$, $g\ne0$, with
+$$\mathrm{per}_{\Gamma_\tau+g}=\mathrm{per}_{\Gamma_\tau-g},$$
+and $g\to0$ in $C^\infty$ as $r\to0$; so $\Gamma_\tau\pm g\in\mathcal G$ for small $r$. Let $K_1=K_{\Gamma_\tau+g}$, $K_2=K_{\Gamma_\tau-g}$. Since $(\Gamma_\tau+g)\circ R_{\pi/n}=\Gamma_\tau-g$, $K_2=R_{\pi/n}^{-1}K_1$, and $K_1\ne K_2$ because $g\ne0$. This proves (a). The pair determines $\Gamma_\tau$ (the part of $\Gamma_\tau+g$ in $\mathcal M_0$) and $g$, and
+$|(\ell_k(g))|=r$; so different $r$ give different pairs.
+
+*Step 6. Part (b).* Let $n$ be the largest $j\in4\mathbb N$ with $\sum_i\pi_{i,j}$ odd. In $X=X_n^+$ the blocks are $\mathcal M_0$, which is never singular (Lemma 4.2), $\mathcal M_n$, and $\mathcal M_{mn}$, $m\ge2$, with $\sum_i\pi_{i,mn}$ even. As in Step 5 there is $i$ such that $\det S$ changes sign at $\tau_i$, and Proposition 3.1 gives $\tau$ and small $g\in X_n^+\cap C^\infty$, $g\ne0$, with $\mathrm{per}_{\Gamma_\tau+g}=\mathrm{per}_{\Gamma_\tau}$.
+Let $K_1=K_{\Gamma_\tau}$, a body of revolution, and $K_2=K_{\Gamma_\tau+g}\ne K_1$. Suppose that $K_2$ is a body of revolution about a line $\mathbb Re'$. $K_2$ is invariant under $R_{2\pi/n}$, $n\ge4$. If $e'\ne\pm e_3$, then $R_{2\pi/n}e'\ne\pm e'$ spans a second axis of revolution; the rotations about two different axes generate $SO(3)$, so $K_2$ is a ball. If $e'=\pm e_3$ or $K_2$ is a ball, then $K_1,K_2$ are both
+bodies of revolution about $\mathbb Re_3$ with equal perimeters, and $K_1=K_2$ by Lemma 4.2, a contradiction. $\square$

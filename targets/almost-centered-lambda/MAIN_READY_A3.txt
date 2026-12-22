@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N029, question (a), fixed lambda (files constructor_A3.md, blind_statements_A3.md). Claims: for every 1<p<infinity there is c_p>0 such that ||M_lambda f||_p^p >= (1+c_p lambda^(2max(p,4)))||f||_p^p
+for all n, all symmetric convex bodies K, all lambda in (0,1] and f>=0; for p>=4 also ||M_lambda f-f||_p >= c_p lambda^2 ||f||_p. So for fixed lambda the gain does not decay with the dimension.
+Time: 04:30 PT, December 22, 2026
+md5 constructor_A3.md: 7cc8df6bdaf0d8855328c33da5640236
+md5 blind_statements_A3.md: 1e7e5d3dc6c18f9e87b5fd43e2959bc5

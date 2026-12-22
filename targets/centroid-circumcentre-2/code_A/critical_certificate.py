@@ -17,7 +17,7 @@ def solve(d,nr,nth,g0=None,kap=True,full=True,tol=None,kap2=True):
     for k in range(3):
         i=T[:,k]; S=sp.csr_matrix((np.ones(m),(np.arange(m),i)),(m,n)); G=d*(S@psi)+cp.multiply(r[i],px)+cp.multiply(t[i],py)-g+t[i]
         if full:
-            bb=b-k0*(d+2)*t[i]*r[i]/2-k2*r[i]/2; cc=c-k0*((d+2)*t[i]**2-(1+(d+1)*g0**2))-k2*(t[i]-g0); con.append(cp.SOC(a+cc-2*G,cp.vstack([2*bb,a-cc])))
+            tr=t[i]*r[i]*(d+2)/2; tt=(d+2)*t[i]**2-(1+(d+1)*g0**2); bb=b-k0*tr-k2*(r[i]/2); cc=c-k0*tt-k2*(t[i]-g0); con.append(cp.SOC(a+cc-2*G,cp.vstack([2*bb,a-cc])))
         else: con.append(a>=G)
         if d>2: con.append(S@H-cp.multiply(r[i],G)>=0)
     pr=cp.Problem(cp.Minimize(g),con); t0=time.time(); pr.solve(solver=cp.CLARABEL); return g.value,k0.value,pr.status,time.time()-t0,k2.value

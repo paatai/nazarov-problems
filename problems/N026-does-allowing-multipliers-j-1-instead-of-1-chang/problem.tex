@@ -38,7 +38,7 @@
 \textbf{Literature status:} PARTIALLY SOLVED in the literature (see Section~\ref{sec:prev}); the question is answered in \emph{Our progress} below.\\
 \textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- solved: yes, it is the same, for both forms of the weak-type norm. The source uses
 the one-sided level sets $\{T_\varepsilon\varphi>\lambda\}$; for every $Q\ge1$ the best constant $C_\pm(Q)$ in this estimate does not change if $\varepsilon_J=\pm1$ is replaced by $|\varepsilon_J|\le1$. The same is
-true for the usual quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. The corresponding Bellman functions of the two classes coincide.
+true for the usual quasi-norm of $L^{1,\infty}(w)$, that is, for the level sets $\{|T_\varepsilon\varphi|>\lambda\}$. The corresponding Bellman functions of the two classes coincide. Even for every single weight the two best constants are equal (this addition was checked by two readers).
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -77,12 +77,12 @@ Numbers of statements of \cite{NRVV18} are those of the arXiv version; the publi
 \]
 (\cite{NRVV18}, \S2.6, stated for Lebesgue measure). The lemma holds on any measure space and can be applied to $|T_{\varepsilon_k}\varphi|$ or to the
 positive parts $(T_{\varepsilon_k}\varphi)_+$. So $C_{[-1,1]}(Q)\le4(1+\log2)\,C_\pm(Q)$ and $C^{(2)}_{[-1,1]}(Q)\le4(1+\log2)\,C^{(2)}_\pm(Q)$; note that $4(1+\log2)\approx6.8$.
-\item \emph{Growth.} All these constants are $\asymp Q\log(e+Q)$: the upper bound $cQ\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP} (as stated in \cite{NRVV18}, Theorem~1.2), and Os\k{e}kowski \cite[Theorem~5.3]{Os17} proves it by explicit Bellman functions directly for all multipliers with values in $[-1,1]$, without comparing the two constants; a lower bound $cQ\log Q$ for martingale transforms was proved in \cite{IV17} (preprint; one of its authors is the curator of this
-collection), with multipliers $-1$ and $0$; for $\pm1$ transforms it is due to Os\k{e}kowski \cite{Os21}: if $w\{T_\varepsilon f\ge1\}\le\varphi([w]_{A_1})\int|f|w$ for all signs, then $\liminf_{c\to\infty}\varphi(c)/(c\log c)\ge1/432$. (The source's motivation, upgrading its exponent $2/7$ to $\pm1$ transforms, is therefore moot.)
-\item \emph{Exact equality without weights} ($w\equiv1$). All four constants are equal to $2$: the upper bound for $|\varepsilon_J|\le1$ and two-sided level sets is Burkholder's \cite[Theorem~1.3 and \S8]{Bur84},
+\item \emph{Growth.} All these constants are $\asymp Q\log(e+Q)$: the upper bound $cQ\log Q$ is due to Lerner, Ombrosi and P\'erez \cite{LOP} (as stated in \cite{NRVV18}, Theorem~1.2), and Os\k{e}kowski \cite[Theorem~5.3]{Os17} proves it directly for all multipliers with values in $[-1,1]$ (explicit Bellman functions for weighted $L^p$ estimates, and extrapolation), without comparing the two constants; the lower bound of this order was found by Lerner, Nazarov and Ombrosi \cite{LNO} for the Hilbert transform; with their construction it was proved for martingale transforms with multipliers $-1$ and $0$ in \cite{IV17} (preprint; one of its authors is the curator of this
+collection); for $\pm1$ transforms it is due to Os\k{e}kowski \cite{Os21}: if $w\{T_\varepsilon f\ge1\}\le\varphi([w]_{A_1})\int|f|w$ for all signs, then $\liminf_{c\to\infty}\varphi(c)/(c\log c)\ge1/432$. (The source's motivation, upgrading its exponent $2/7$ to $\pm1$ transforms, is therefore moot.)
+\item \emph{Exact equality without weights} ($w\equiv1$). All four constants are equal to $2$: the upper bound for $|\varepsilon_J|\le1$ and two-sided level sets is a theorem of Burkholder \cite{Bur79}, see also \cite[Theorem~1.3 and \S8]{Bur84},
 and it is sharp for $\pm1$ transforms of dyadic martingales, already for one-sided level sets. The Bellman functions of the two classes (for one-sided level sets) coincide: \cite{NRVV18}, Corollary~2.7, by means of the
-exact formula (``the fact of this coincidence is absolutely not evident''); see also Reznikov and Volberg \cite{RV}.
-\item \emph{Not in the literature (why PARTIALLY SOLVED):} exact equality with weights. No paper after 2019 addresses it (openness check, 2026-12-06; repeated 2026-12-21).
+exact formula (``the fact of this coincidence is absolutely not evident''); see also Reznikov and Volberg \cite{RV}. The formula is due to Nazarov, Reznikov, Vasyunin and Volberg (\cite{RVV}; \cite{NRVV18}, Remark~2.5) and, independently, to Os\k{e}kowski \cite[\S3]{Os14}. For two-sided level sets and signs the exact function is in \cite[\S4]{Os14}, and the coincidence can be read off from it.
+\item \emph{Not in the literature (why PARTIALLY SOLVED):} exact equality with weights. No paper after 2019 addresses it (openness check, 2026-12-06; repeated 2026-12-21 and, for a single weight, 2026-12-22).
 \end{itemize}
 
 \section{Our progress}\label{sec:our}
@@ -105,13 +105,21 @@ $\tilde\psi=y_0+\sum_{J\subset I}\tilde\varepsilon_J(\tilde\varphi,h_J)h_J$,}
 \int_I|\tilde\varphi|\,\tilde w\le\int_I|\varphi|\,w+\delta\qquad\text{and}\qquad\tilde w\{\tilde\psi\in G\}\ge w\{\psi\in G\}-\delta .
 \]
 
-\smallskip\noindent\textbf{Bellman functions.} \emph{Let $G_0=[0,\infty)$ or $G_0=\R\setminus(-1,1)$, and let $x\in\R^5$, $x_3>|x_1|x_5$, $0<x_5\le x_4\le Qx_5$. The supremum of $\frac1{|I|}w\{\psi\in G_0\}$ over all $\varphi$, $w$ and
+\smallskip\noindent\textbf{Bellman functions.} \emph{Let $G_0=[0,\infty)$ or $G_0=\R\setminus(-1,1)$, and let $x\in\R^5$, $x_3\ge|x_1|x_5$, $0<x_5\le x_4\le Qx_5$. The supremum of $\frac1{|I|}w\{\psi\in G_0\}$ over all $\varphi$, $w$ and
 $\psi=x_2+\sum_{J\subset I}\varepsilon_J(\varphi,h_J)h_J$ (finite sums) with $[w]_{A_1}\le Q$, $\langle\varphi\rangle_I=x_1$, $\langle|\varphi|w\rangle_I=x_3$, $\langle w\rangle_I=x_4$, $\inf_Iw=x_5$ is the same for $\varepsilon_J=\pm1$ and
-for $|\varepsilon_J|\le1$.} For $G_0=[0,\infty)$ this is the Bellman function (3.1) of \cite{NRVV18}. No formula for it is needed or obtained.
+for $|\varepsilon_J|\le1$.} For $G_0=[0,\infty)$ this is the Bellman function (3.1) of \cite{NRVV18}, on its whole domain (3.2). No formula for it is needed or obtained.
 
 \smallskip\noindent\textbf{The weight has to be rearranged.} For $G=\R\setminus(-1,1)$ the stronger form is false with $\tilde w=w$. Let $w=1$ on the left half of $I$ and $w=2$ on the right half, $\langle\varphi\rangle_I=\frac14$,
 $y_0=-\frac5{12}$, and consider $\langle w1_{\{|\psi|\ge1\}}\rangle_I-5\langle|\varphi|w\rangle_I$. With signs this is at most $-\frac34$ for every $\varphi$; with $|\varepsilon_J|\le1$ every number below $-\frac{107}{144}=-\frac34+\frac1{144}$ can be
-exceeded (first multiplier $-\frac35$). So we do not claim that the two best constants are equal for one fixed weight.
+exceeded (first multiplier $-\frac35$). For $G=[1,\infty)$ there is a similar example, with $w=1$ and $w=\frac32$ on the two halves of $I$ (paper, Proposition~8.2). In both examples the means of $\varphi$ and of $\psi$ are prescribed. If the mean of $\varphi$ may change, the weight can be kept.
+
+\smallskip\noindent\textbf{A single weight.} \emph{Let $G=[1,\infty)$ or $G=\R\setminus(-1,1)$. Let $w$ be a weight on $I$ with $\operatorname{ess\,inf}_Iw>0$, let $\varphi$, $\varepsilon_J$, $y_0$ and $\psi$ be as in the stronger form, and let $\delta>0$. Then there are a step function
+$\hat\varphi$ on $I$ and signs $\hat\varepsilon_J=\pm1$ such that, with $\hat\psi=y_0+\sum_{J\subset I}\hat\varepsilon_J(\hat\varphi,h_J)h_J$,}
+\[
+\int_I|\hat\varphi|\,w\le\int_I|\varphi|\,w+\delta\qquad\text{and}\qquad w\{\hat\psi\in G\}\ge w\{\psi\in G\}-\delta .
+\]
+\emph{Consequently, for every single weight $w$ with $[w]_{A_1}<\infty$ the best constant in \eqref{weak} for this weight is the same for $\varepsilon_J=\pm1$ and for $|\varepsilon_J|\le1$, and so is $\sup_\varepsilon\|T_\varepsilon\|_{L^1(w)\to L^{1,\infty}(w)}$, on dyadic
+intervals and on $\R$.} (Paper, Theorem~4; it was found at the second paper audit and checked by one more reader.) Taking the supremum over $w$ one obtains the equality of the two classes in the Theorem again.
 
 \smallskip\noindent\emph{Proof of the stronger form for $G=[1,\infty)$ (the form of the source).} Let $w$, $\varphi$ be constant on the intervals of generation $N$ of $I$; we call these intervals leaves, and the dyadic subintervals of $I$ of generation
 $\le N$ nodes. For a node $J$ let $w_J=\langle w\rangle_J$, $m_J=\min_Jw$. Let $T$ be the set of leaves on which $\psi\ge1$. We insert steps in which the mean of the weight does not change. Formally, let $\mathcal C_J$ be
@@ -182,41 +190,59 @@ $p$ near the two end points of the split are convex functions of $q$, but by the
 $U_J$ in the direction of $p$ at $P$. The maxima over $p$ near $P_\pm$ are convex in $q$; so $\tau\mapsto\max_pU_{J_+}(p,q(P_+)+\tau)+\max_pU_{J_-}(p,q(P_-)-\tau)$ is convex and has a maximum at $\tau=0$. Hence it is constant, and $q(P_+)$ can be
 increased without loss, against the choice. (The same with $U_J$ in place of $U_{J_\pm}$.)
 
+\smallskip\noindent\emph{Proof for a single weight (both forms).} Let $T=\{\psi\in G\}$, $w_J=\langle w\rangle_J$, $m_J=\operatorname{ess\,inf}_Jw$, and let $S=(0,\infty)^2$ if $G=[1,\infty)$, $S=(0,1)^2$ if $G=\R\setminus(-1,1)$. We count linear equations.
+\emph{End costs.} From $P\notin S$ one can finish with signs on every dyadic interval $J$, up to arbitrarily small errors, such that $\hat\psi\in G$ and $\langle|\hat\varphi|w\rangle_J=m_J|q-p|$: put $\hat\varphi$ on a short interval on which the mean of $w$ is almost
+$m_J$. From $P\in S$ one can finish on a leaf $J$ such that $\hat\psi\in G$ and $\langle|\hat\varphi|w\rangle_J\le w_Jg(P)$, where $g=p+q$ or $g=p+q-2pq$, respectively. For $w=1$ see (d), or move $p$ to $0$ or to $1$. In general one interchanges the functions on the two halves
+of dyadic subintervals of $J$; this keeps the signs and the distribution of $\hat\psi$, and the mean of the two costs is the one for a constant weight, so one of them is not larger.
+\emph{Configurations.} Consider all finite dyadic trees with the root $I$ and with positions $P_J$ at their $\tau$ end intervals $J$, where $P_J\notin S$ if $J$ is not a leaf, all steps have $\Delta p\,\Delta q\le0$, and the mean of $\psi$ at the root is $y_0$. The costs at the ends are the
+numbers above, and $w_J|q-p|$ for leaves outside $T$. The positions of $(\varphi,\psi)$ on the leaves are such a configuration, with the cost $\langle|\varphi|w\rangle_I$. Take one with the smallest cost, on a tree with the smallest possible $\tau$. Then $P_K\in S$ at every branching
+interval $K$, since otherwise one could stop at $K$. So no $P_J$ is a corner $\varphi=0$, $\psi=\pm1$ of $S$, because a step from a point of $S$ to such a corner has $\Delta p\,\Delta q>0$. Hence for every $P_J$ there is an admissible direction in which the cost is affine or
+concave near $P_J$: the direction $(1,1)$ in $S$ and in the interior of its complement, and the direction of the side if $P_J$ is on the boundary of $S$.
+\emph{Count.} Suppose that at least one of the $\tau-1$ steps has $\Delta p\,\Delta q<0$. Move all $P_J$ in these directions with velocities $t_J$, such that the mean of $\psi$ does not change and the steps with $\Delta p\,\Delta q=0$ remain such steps. These are at most $\tau-1$ homogeneous
+linear equations for $\tau$ numbers. So there is a line of configurations on which the cost is constant. This is impossible if we choose, among the configurations with the smallest cost, one with the largest number of steps with signs, and among these one with the largest
+$\sum_J|P_J|^2$. So all steps are steps with signs. (If the mean of $\varphi$ is prescribed as well, there is one more equation, and one step with $|\varepsilon|<1$ can be necessary, as in the examples.)
+
 \smallskip\noindent\emph{General functions and weights, and $\R$ (both forms).} For step functions the Theorem follows from the stronger form with $y_0=0$ and $\delta\to0$. In general let $E_n$ be the averaging over the dyadic
 subintervals of $I$ of generation $n$. Then $[E_nw]_{A_1}\le[w]_{A_1}\le Q$ and $E_nw\le Qw$, so $\int_I|E_n\varphi|E_nw\le\int_I|\varphi|E_nw\to\int_I|\varphi|w$. The level sets of the partial sums $T_\varepsilon E_n\varphi$ have the same measure for $w$ and
 for $E_nw$, and $T_\varepsilon E_n\varphi\to T_\varepsilon\varphi$ almost everywhere, because $\varphi\in L^1(I)$ (note that $w\ge\langle w\rangle_I/Q$). So Fatou's lemma gives the estimate for $\varphi$, $w$. To pass from $I$ to $\R$ extend $w$ periodically and $\varphi$ by $0$, and take the sign $+$ for the first dyadic ancestor of $I$ and $-$ for the
 others: on $I$ they contribute $\langle\varphi\rangle_I(\frac12-\frac14-\frac18-\dots)=0$. In the other direction, the ancestors of $[0,2^n)$ contribute on $[0,2^n)$ a constant that tends to $0$ as $n\to\infty$, because $|\langle\varphi\rangle_J|\,w(J)\le Q\int|\varphi|w$ and $w([0,2^n))$ grows
-geometrically; the same holds on $(-\infty,0)$.
+geometrically; the same holds on $(-\infty,0)$. For a single weight one keeps $w$ in all these steps and uses $\int_I|E_n\varphi|\,w\le\int_I|\varphi|\,E_nw$; the periodic extension is not needed.
 
 \smallskip\noindent\emph{Bellman functions.} Let $\varphi$, $w$, $\psi$ have the data $x$, with $|\varepsilon_J|\le1$. We may assume that $w$ is a step function: replacing $w$ by $E_nw$, $n$ large, changes only $x_5$, to some $x_5'\ge x_5$, and the
 supremum does not increase in $x_5$ (put data that differ only in $x_5$ on the two halves of $I$). The stronger form (for $\psi+1$ if $G_0=[0,\infty)$) gives $\tilde\varphi$, $\tilde w$ and signs with the same $x_1,x_2,x_4,x_5$, with almost the same
 measure of the level set, and with $\langle|\tilde\varphi|\tilde w\rangle_I\le x_3+\delta$. To lower this cost to at most $x_3$ divide $I$ into $2^k$ equal parts, put functions with the minimal cost $|x_1|x_5$ on one of them (as in (a)) and copies of
-$\tilde\varphi$, $\tilde w$ on the others; $2^{-k}\to0$ is possible as $\delta\to0$. To raise it to exactly $x_3$ add to $\tilde\varphi$ a multiple of the Haar function of a very small interval.
+$\tilde\varphi$, $\tilde w$ on the others; $2^{-k}\to0$ is possible as $\delta\to0$. To raise it to exactly $x_3$ add to $\tilde\varphi$ a multiple of the Haar function of a very small interval. This needs $x_3>|x_1|x_5$. If $x_3=|x_1|x_5$, then $\varphi$ does not change its sign and lives on $\{w=x_5\}$. In this case one removes from
+$\tilde\varphi$ the part that has the other sign or lives on $\{\tilde w>x_5\}$; its integral is $O(\delta)$. This changes $\tilde\psi$ by less than $\sqrt\delta$ outside a set of measure $O(\sqrt\delta)$, and the supremum for signs is continuous along this part of the boundary, because it is
+concave there in $x_2+x_1$ and in $x_2-x_1$ (paper, Section~7; also from the second paper audit).
 
 \smallskip\noindent\textbf{Consequence.} Every lower bound for $C_{[-1,1]}(Q)$ holds for $C_\pm(Q)$, and the same for the quasi-norm. So the exponent $2/7$ of \cite[\S3.4]{NRVV15}, which is obtained there for $|\varepsilon_J|\le1$, holds for $\pm1$ transforms as
-well; this was the reason for the question. (Both are now superseded by the sharp order $Q\log Q$, see Section~\ref{sec:prev}.)
+well; this was the reason for the question. The same applies to the exponents $s<\frac15$ of Theorem~3.8 there, because its proof uses Theorem~3.2, that is, steps with $\varepsilon_J=0$. (Both are now superseded by the sharp order $Q\log Q$, see Section~\ref{sec:prev}.)
 
-\smallskip\noindent\textbf{Novelty.} New as far as we can tell, for both forms. Known before: the comparison with the factor $4(1+\log2)$, and the case $w\equiv1$ (Section~\ref{sec:prev}); the proof above gives the coincidence of the unweighted
+\smallskip\noindent\textbf{Novelty.} New as far as we can tell, for both forms and also for a single weight. Known before: the comparison with the factor $4(1+\log2)$, and the case $w\equiv1$ (Section~\ref{sec:prev}); the proof above gives the coincidence of the unweighted
 Bellman functions without their formula. The coordinates $p$, $q$ and the use of extra steps are standard; continuous functions
 with property (T) are the subaffine functions of Harvey and Lawson \cite{HL}.
 
-\smallskip\noindent\textbf{What remains open.} Nothing of the question, in either form. Not addressed: whether the two best constants agree for each fixed weight; the example above shows only that the method does not apply. The exact value of $C_\pm(Q)$ is
+\smallskip\noindent\textbf{What remains open.} Nothing of the question, in either form; the two best constants agree even for each fixed weight. The exact value of $C_\pm(Q)$ is
 a different problem (N027); as $Q\to\infty$, the best constants for both classes of multipliers and for both forms are $\bigl(\frac4{8-e}+o(1)\bigr)Q\log Q$, see the problem sheet N027.
 
 \smallskip\noindent The proofs in this section were generated using Grok Bot using Grok Build.
 
-\smallskip\noindent Audit records: \texttt{targets/weak-type-multipliers/AUDIT.md}.
+\smallskip\noindent Audit records: \texttt{targets/weak-type-multipliers/AUDIT.md}. Paper: Curated by Paata Ivanisvili, \emph{Martingale transforms by signs and by multipliers in $[-1,1]$: the weighted weak-type constants coincide} (\texttt{paper/weak-type-multipliers/main.pdf}, 19~pp.; paper final, passed two independent paper audits).
 
 \begin{thebibliography}{99}
 \bibitem{NRVV15} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{A Bellman function counterexample to the $A_1$ conjecture: the blow-up of the weak norm estimates of weighted singular operators}, preprint (2015), arXiv:1506.04710.
 \bibitem{NRVV18} F.~Nazarov, A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{On weak weighted estimates of the martingale transform and a dyadic shift}, Anal.\ PDE \textbf{11} (2018), no.~8, 2089--2109; DOI 10.2140/apde.2018.11.2089; arXiv:1612.03958.
+\bibitem{Bur79} D.~L. Burkholder, \emph{A sharp inequality for martingale transforms}, Ann.\ Probab.\ \textbf{7} (1979), no.~5, 858--863; DOI 10.1214/aop/1176994944.
 \bibitem{Bur84} D.~L. Burkholder, \emph{Boundary value problems and sharp inequalities for martingale transforms}, Ann.\ Probab.\ \textbf{12} (1984), no.~3, 647--702; DOI 10.1214/aop/1176993220.
 \bibitem{HL} F.~R. Harvey and H.~B. Lawson, Jr., \emph{Dirichlet duality and the nonlinear Dirichlet problem}, Comm.\ Pure Appl.\ Math.\ \textbf{62} (2009), no.~3, 396--443; DOI 10.1002/cpa.20265; arXiv:0710.3991.
 \bibitem{IV17} P.~Ivanisvili and A.~Volberg, \emph{Martingale transform and square function: some weak and restricted weak sharp weighted estimates}, preprint (2017), arXiv:1711.10578.
 \bibitem{SW} E.~M. Stein and N.~J. Weiss, \emph{On the convergence of Poisson integrals}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{140} (1969), 35--54.
+\bibitem{LNO} A.~K. Lerner, F.~Nazarov and S.~Ombrosi, \emph{On the sharp upper bound related to the weak Muckenhoupt--Wheeden conjecture}, Anal.\ PDE \textbf{13} (2020), no.~6, 1939--1954; DOI 10.2140/apde.2020.13.1939; arXiv:1710.07700.
 \bibitem{LOP} A.~K. Lerner, S.~Ombrosi and C.~P\'erez, \emph{$A_1$ bounds for Calder\'on--Zygmund operators related to a problem of Muckenhoupt and Wheeden}, Math.\ Res.\ Lett.\ \textbf{16} (2009), no.~1, 149--156.
+\bibitem{Os14} A.~Os\k{e}kowski, \emph{Some sharp estimates for the Haar system and other bases in $L^1(0,1)$}, Math.\ Scand.\ \textbf{115} (2014), no.~1, 123--142; DOI 10.7146/math.scand.a-18006.
 \bibitem{Os17} A.~Os\k{e}kowski, \emph{Weighted inequalities for martingale transforms and stochastic integrals}, Mathematika \textbf{63} (2017), no.~2, 433--450; DOI 10.1112/S0025579316000322.
 \bibitem{Os21} A.~Os\k{e}kowski, \emph{Explicit counterexamples to the weak Muckenhoupt--Wheeden conjecture}, Math.\ Z. \textbf{298} (2021), 1727--1734; DOI 10.1007/s00209-020-02656-9.
 \bibitem{RV} A.~Reznikov and A.~Volberg, \emph{The weak type estimates of two different martingale transforms coincide}, in: Analysis of Operators on Function Spaces, Trends in Mathematics, Birkh\"auser, 2019, 259--274; DOI 10.1007/978-3-030-14640-5\_11.
+\bibitem{RVV} A.~Reznikov, V.~Vasyunin and A.~Volberg, \emph{Extremizers and Bellman function for martingale weak type inequality}, preprint (2013), arXiv:1311.2133.
 \end{thebibliography}
 \end{document}

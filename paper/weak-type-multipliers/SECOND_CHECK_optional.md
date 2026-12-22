@@ -72,6 +72,6 @@ Formula (4.1) of [Os14], read in the text of the paper; F = ⟨φ⟩, G = ⟨ψ�
 | File in `code_second_check/` | md5 |
 |---|---|
 | `single_weight_enumeration.py` | 5303760db4c84e94b292f93f8122962f |
-| `single_weight_enumeration.txt` | 967cd78f8f1219130b488644dc975342 |
+| `single_weight_enumeration.txt` | ee1eb9ffc413e820ea90a60cb16cccbf |
 | `onesided_example.py` | 76555b9e592db56146592993752cc04d |
-| `onesided_example.txt` | f066c05152c2e02016d7623960431310 |
+| `onesided_example.txt` | eac6d59bc99ef151a387304d7b4a200a |

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Hostile audit B of `constructor_A.md` (reflectionless measures for the s-Riesz transform; N052(a), N055, N047)
 
-**Object:** `constructor_A.md`, md5 5b7bfee3ee863cacacdef634796fd4ee. Started 22 December 2026, 02:42 PT; first full version 04:07 PT; final version FINALTIME PT (second reading of all proofs; the changes are listed in Section 6).
+**Object:** `constructor_A.md`, md5 5b7bfee3ee863cacacdef634796fd4ee. Started 22 December 2026, 02:42 PT; first full version 04:07 PT; final version 04:33 PT (second reading of all proofs; the changes are listed in Section 6).
 `audit_hostile_A.md` and all `blind_*` files were not opened.
 
 ## 1. Verdicts
@@ -34,7 +34,7 @@ Everything was derived again.
 
 ## 3. Sections 4–7: Theorems 1 and 2
 
-- **4.2.** Symmetrization, the double mollification in F = K_{s′}*φ_ε*φ_ε*ν, the three regions. The Schur test: p_1 = 1/2−κ/4+λ > 0, p_1+p_2 = κ/2+2λ, 1−p_1 ≥ 1/4, 1+p_2 ≥ 1/2: right, and uniform for κ → 0. The decay exponent satisfies a_κ−κ ≥ 2λ > 0; this is what the induction needs. Atoms are excluded because μ is nice; ∬|a−b|^{1−s}dνdν < ∞ needs s > 1. Test: `firststep_and_lemmaA.py`, part (I): the quotient of the two sides of (4.3) stays below 0.08 for ε over more than four decades, for a sheet, a Cantor set of three levels and random masses, (s,κ) = (1.2,1.3), (1.2,0.05), (1.32,1.34), (1.6,0.7).
+- **4.2.** Symmetrization, the double mollification in F = K_{s′}*φ_ε*φ_ε*ν, the three regions. The Schur test: p_1 = 1/2−κ/4+λ > 0, p_1+p_2 = κ/2+2λ, 1−p_1 ≥ 1/4, 1+p_2 ≥ 1/2: right, and uniform for κ → 0. The decay exponent satisfies a_κ−κ ≥ 2λ > 0; this is what the induction needs. Atoms are excluded because μ is nice; ∬|a−b|^{1−s}dνdν < ∞ follows from the growth r^s (in (iii), s > 1 is used only to write the integral of the decreasing function |a−b|^{1−s} in terms of θ_ν). Test: `firststep_and_lemmaA.py`, part (I): the quotient of the two sides of (4.3) stays below 0.08 for ε over more than four decades, for a sheet, a Cantor set of three levels and random masses, (s,κ) = (1.2,1.3), (1.2,0.05), (1.32,1.34), (1.6,0.7).
 - **4.3, (4.5).** This is the decisive step. V_δ(x)−V_δ(z) was computed again. The two terms with S_δ(z) cancel because ∫[K_δ−K_ϱ](z−y)dμ(y) = S_δ(z)−S_ϱ(z) and B(z,ϱ) ⊂ {|y−x| < 2ϱ}; what remains is S_ϱ(z), bounded by (F1), uniformly in δ. No cancellation is assumed. (F3) is applied to the components of χ_R²F, which is Lipschitz for fixed ε. The pairs with |x−z| < δ contribute O(δ^s log(1/δ)). Test: `commutator_check.py`. The proof of (4.5) uses only (F2), so (4.5) can be tested for every finite measure with S_δ = R^s_δμ + const. For four families of multi-scale point masses in R^3 (a plane, a line with a plane, a Cantor set, a random self-similar set), s = 1.05, 1.25, 1.6, 8400 pairs (x,z), δ/|x−z| from 1 down to 10^{−6} and |x−z|/R down to about 10^{−3}, the quotient of the two sides is at most 1.5 and does not grow as δ → 0 or |x−z|/R → 0.
 - **4.4, 4.5.** (b): both parts, exponents of η. (c): S_T → 0 along a sequence T_j of doubling radii, then for all radii; the two Hardy inequalities (weights r^{2−κ} and r^{−κ}, constants 2/(2−κ) and 2/κ, so C_κ depends on κ; this is stated); the powers of C_1 and R.
 - **5.1–5.4.** The composition D′D is the translation by (1−1/λ_0)(y′−y). Atoms: excluded in 5.1 by (5.1) itself, in 5.3 by the lower bad pairs (condition (iii)), and there only s > 1/4 is used. (NI) is used on the closed interval [0,κ_1], including κ = 0. The exponents ±1/4 of the bad pairs give convergent integrals, uniformly in κ. (5.2) is used with the right centre each time.
@@ -53,6 +53,8 @@ Everything was derived again.
 - **B.4.** Scaling δ_{λ_j}(x,r) = R_j^{2/3}δ_μ(R_jx,R_jr); the powers cancel exactly at s = 4/3; the limit λ ≠ 0 would be a multiple of H² on a plane, which is not nice at large scales. Right.
 - **B.5.** The proofs of [JN18, Lemmas 8.2, 8.4] carry over to variable s_n; the uniform facts listed there suffice (also for s ≤ 1).
 - **B.6.** Right. η_d is not explicit.
+
+*Scripts of the constructor.* Seven of the eight scripts in `code_A/` were run again from a copy (all except `lp_flat_null.py`, an experiment for Section 10 that no proof uses). They end without errors and give the values reported in Section 13; all minima in the two minimization scripts are positive. These are numerical checks and not part of a proof.
 
 ## 5. Sources compared
 

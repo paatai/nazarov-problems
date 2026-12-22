@@ -2,40 +2,39 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/nodal-count-variance-upper
 
-**Title.** The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics. Version 1.0, 19 pages, 22 December 2026.
-**Status: draft 1, before the paper audits.** All three parts of the task are in this one paper; no second paper is needed.
+Status: FINAL (both paper audits: ACCEPT WITH FIXES, all fixes applied)
 
-`main.tex` md5 6b700d58831568fd246594c4b835825b, `main.pdf` md5 ca841a768d9875243c070630428c47de. Compiles without errors, warnings and overfull lines (three runs of pdflatex).
+- **Title:** The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics. **Version 1.1, pages:** 20, `amsart`, 32 references. **Date:** 22 December 2026, 04:32 PT.
+- **Problems:** N096 (Theorems 1.1 (a), 1.2, 1.3), N225 (Theorems 1.1 (b), 1.4), N088 (Theorem 1.3). **Targets:** `nodal-variance-cubic`, `nodal-large-components`, `nodal-small-components-clt`, `level-count-clt`, `nodal-variance-lower` (part C); all results are recorded there after two independent checks (a hostile audit and a blind reconstruction, or two independent proofs).
+- **Paper audits:** `AUDIT_paper_1.md` 93acb4da1fe2a7ff7638a5ffd433638a (ACCEPT WITH FIXES, 0 fatal, 0 major, 10 minor); `AUDIT_paper_2.md` b8b8934fc406930694a0a2369785f1de (ACCEPT WITH FIXES, 0 fatal, 0 major, 9 minor). Both read all of draft 1, `main.tex` 6b700d58831568fd246594c4b835825b, and found all proofs complete and correct.
+- **Changes against draft 1:** `REVISIONS.md` 28083c83cacd93b11dbbc40f9ae1ae68 (all 19 points, with the text that was used). Optional addition: `SECOND_CHECK_optional.md` 3759735f9609c9e712d94b43ddecda29.
+- **Compilation:** three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`; no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
 
-## Theorems and their sources
-| In the paper | Statement | Checked before in |
+| File | md5 |
+|---|---|
+| `main.tex` | 431c47690e964bc9f092a31d2717fddf |
+| `main.pdf` | ae001d3b53522fb97c35a1924e62868a (changes with every build) |
+
+## Deviations from the audits
+
+None in the fixes. Where both audits treat the same point, the texts are combined: Theorem 1.4 (a) and the earlier theorems; the values of K and the range 5.0 to 6.8 in Section 7.3. In the sentence on Gass, Peccati and Stecconi the local maxima are restricted to ℓ > 0, as in the original.
+
+## Statements and their sources
+
+| Paper | Statement | Checked before in |
 |---|---|---|
-| Theorem 1.1 | Var N(f_n) <= C n^{5/2}; plane wave in R·Omega, Omega convex: C R^{5/2} | two proofs: `targets/nodal-variance-cubic/blind_reconstruction_B.md` (md5 e2ffa37b7e76f8848977a6c3e9383912), `targets/nodal-large-components/audit_lead_variance.md`, Section 2 (md5 f00c9075fd81d52524abc2871afbf1d6); second check `second_check_theorem_E.md` (md5 9ac212819dfde4e755924262de4be88e) |
-| Theorem 1.2 | reduction to m_n(L) <= A L^a | the same files |
-| Theorem 1.3 | components of diameter <= rho/n: Var = 576 b_rho^2 n^2 log n + O(n^2), CLT | `targets/nodal-small-components-clt/` (AUDIT.md; constructor, hostile audit, blind reconstruction) |
-| Theorem 1.3 (c), lower bound | Var N_rho(f_n) >= c n^2 | Theorem C in `targets/nodal-variance-lower/` (constructor_A3.md, audit_hostile_C.md, blind_reconstruction_C.md; sheet N096, Theorem 2). It is not in the companion paper on lower bounds |
-| Theorem 1.4 | levels l != 0: C^1 density, L^2 approximation by the energy, exact variance, joint limit law | `targets/level-count-clt/` (AUDIT.md; constructor, hostile audit, blind reconstruction) |
+| Theorem 1.1 | Var N(f_n) ≤ C n^{5/2}; plane wave in RΩ, Ω convex: C R^{5/2} | two proofs: `targets/nodal-variance-cubic/blind_reconstruction_B.md` (md5 e2ffa37b7e76f8848977a6c3e9383912), `targets/nodal-large-components/audit_lead_variance.md`, Section 2 (md5 f00c9075fd81d52524abc2871afbf1d6); second check `second_check_theorem_E.md` there (md5 9ac212819dfde4e755924262de4be88e) |
+| Theorem 1.2 | reduction to m_n(L) ≤ A L^a | the same files |
+| Theorem 1.3 | components of diameter ≤ ρ/n: Var = 576 b_ρ² n² log n + O(n²), central limit theorem | `targets/nodal-small-components-clt/AUDIT.md` |
+| Theorem 1.3 (c), lower bound | Var N_ρ(f_n) ≥ c n² | Theorem C in `targets/nodal-variance-lower/`; sheet N096, Theorem 2. It is not in the companion paper on lower bounds |
+| Theorem 1.4 | levels ℓ ≠ 0: C¹ density, L² approximation by the energy, exact variance, joint limit law | `targets/level-count-clt/AUDIT.md` |
 
-Lower bounds are in the companion paper `paper/nodal-count-variance-lower/`, which is cited.
+**First written in this paper, checked by both paper auditors (complete and correct):** Proposition 5.3 (error O(R^{5/4} log R) in L²), Remark 5.4 (Var N(R) = o(R^{5/2})), Remark 5.5 (rates; the improved error term checked in `SECOND_CHECK_optional.md`), (6.8), the analyticity in Lemma 6.4 (b), Proposition 7.1 (components of {f_n = ℓ} on the sphere). The proofs of Lemmas 2.3, 3.2, 5.1, 5.2, 6.1 and 6.6 differ from the reports; both auditors checked them line by line.
 
-## Where the paper differs from the checked reports (please audit these points first)
-1. **Lemma 2.3** (correlation of isotropic functionals) combines the two proofs of the exponent 5/2: one slot argument, and isotropy for one variable. Shorter than both. Lemma 2.2 (b) is Lemma E1 of the audit report.
-2. **Section 3** treats all levels at once, with the diameter as size. Lemma 3.2 (small level curves) is proved with nets and not with the Kac--Rice formula. In Proposition 3.5 the functional of the truncated field is cut off at the height 2^{K/100}; so no moments of the truncated field are needed.
-3. **Lemma 5.1 (b), (c): no percolation theorem is used.** |s_L| <= C L^{-1/2}, so the sum over L converges absolutely (this was noticed in `audit_lead_variance.md`, Section 5); the relation s_L = -l mu_L' comes from scaling in a finite-dimensional Gaussian space (new, short). This replaces Lemmas 7.1--7.3 of the constructor of `level-count-clt`.
-4. **Lemma 5.2** (order two, convex domains, all levels) by integration along chords (idea: remark (1) in `audit_lead_variance.md`).
-5. **Lemma 6.1** (convergence of the modes, n to infinity): new short proof with complex null vectors. Lemma 6.4 (b): the T^2 term vanishes exactly for each truncation, and nu_rho is real analytic (two-constants theorem in small discs; the constructor of the lower bound shows more, that it is entire).
-6. **Lemma 6.6** (lower bound c n^2) follows Sections 7 and 8 of `constructor_A3.md`, with the estimates of this paper.
+**Quoted without proof, used in no proof:** b_ρ < 0 for ρ slightly above 2j₀ (sheet N088); the exponent 5/2 − c (sheets N091, N096).
 
-**New in this paper, not covered by the earlier checks** (complete proofs are given):
-- Proposition 5.3: the error in Theorem 1.4 (b) is O(R^{5/4} log R) in L^2; Remark 5.5: rates in (c) and (d).
-- Proposition 7.1: exact asymptotics 4 pi^2 l^2 nu'(l)^2 n^3 and CLT for the components of {f_n = l}, l != 0, on the sphere. (Before: only the order n^3, V2 in `audit_lead_variance.md`.) Confirmed by a simulation, `code/sphere_level.cpp`.
-- Remark 5.4: Var N(R) = o(R^{5/2}); before only in `blind_reconstruction_B.md`, Section 5.
-- (6.8): E N_rho h_n = 576 b_rho n^2 log n + O(n^2) (by the blind reconstruction of `nodal-small-components-clt`; here by polarization).
+## Links
 
-## Quoted without proof
-- b_rho < 0 for rho slightly above 2 j_0: sheet N088 (full proof: `targets/nodal-small-components-clt/audit_hostile_A.md`, Section 4; second check `second_check_proposition_N.md`). About four pages; not included because of the length.
-- The exponent 5/2 - c: sheets N091, N096.
-These two statements are used in comments only, in no proof.
-
-## Numerical evidence
-Folder `code` (see `code/README.md`). The two-point formulas of Lemma 2.2, the integral formula in Lemma 6.1, Lemma 2.3 for random tensors and the variance formula in Lemma 5.2 were also tested numerically while writing; no deviation.
+- The companion paper on lower bounds, `paper/nodal-count-variance-lower` (final, `main.tex` 44aec3703c3846aab39f7dd8218ed8f2), quotes this paper with its title, Theorem 1.1 and Theorem 1.3; numbers and statements are unchanged, so nothing has to be adapted there. It is quoted here for cn and for cR in discs and squares.
+- `paper/nodal-variance` (exponent 7/2) and `paper/nodal-concentration` (exponent 10/3 + γ) are quoted here with their present titles and results. Their notes of December 2026 give the bounds of this paper through the sheets N096, N225 and N088; the numbers agree.
+- Numerical evidence: folder `code` (see `code/README.md`). No proof depends on it.

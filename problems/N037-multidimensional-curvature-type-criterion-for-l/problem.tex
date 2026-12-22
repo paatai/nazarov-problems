@@ -22,8 +22,8 @@
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
 % RANGE OF THE THEOREM. If it is proved for more pairs (m,n), change these two lines.
-\newcommand{\provedrange}{if $n\le11$; for $n\ge12$ if $\min(m,n-m)\le3$, if $\min(m,n-m)=4$ and $n\le15$, and if $\min(m,n-m)=5$ and $n=12$}
-\newcommand{\openrange}{the other pairs with $n\ge12$ (the first one is $m=6$, $n=12$)}
+\newcommand{\provedrange}{if $n\le52$, and for $n\ge53$ if $m\le13$ or $n-m\le3$ (and for some further pairs)}
+\newcommand{\openrange}{$n\ge53$, $m\ge14$ and $n-m\ge4$ (some of these pairs are also settled; the first open one is $m=20$, $n=53$)}
 
 \title{N037. Multidimensional curvature-type criterion for $L^2$-boundedness of Riesz transforms}
 \author{Curated by Paata Ivanisvili}
@@ -35,7 +35,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} F.~Nazarov, A.~Volberg, \emph{On analytic capacity of portions of continuum and a question of T.~Murai}, in: Perspectives in Partial Differential Equations, Harmonic Analysis and Applications, Proc.\ Sympos.\ Pure Math.\ \textbf{79}, Amer.\ Math.\ Soc., Providence, RI, 2008, pp.~279--293, DOI~10.1090/pspum/079/2500497 (no arXiv version), \S1, Remark after Theorem~1.2, p.~281 \cite{NV08}. (The remark is absent from the 1999 preprint version, ESI preprint 718.)\\
 \textbf{Literature status:} PARTIALLY SOLVED (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the criterion of the Problem (Jones energy) and a criterion of Menger curvature type are proved for all $1<m<n$ \provedrange.} In particular the problem is answered completely for $n\le11$. It remains open only for \openrange. See Section~\ref{sec:prog}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the criterion of the Problem (Jones energy) and a criterion of Menger curvature type are proved for all $1<m<n$ \provedrange.} In particular the problem is answered completely for $n\le52$, and in every dimension $n$ for $m\le13$ and for $m\ge n-3$. It remains open only for \openrange. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -73,8 +73,9 @@ with constants depending only on $n$; the direction $\lesssim$ is \cite{GS19}. A
 
 \smallskip\noindent For three points put $p=|x-y|$, $q=|x-z|$, $r=|y-z|$, $K(u)=u|u|^{-m-1}$,
 \[\begin{aligned}B_x(y,z)={}&p^{-m-1}(r^{1-m}-q^{1-m})+q^{-m-1}(r^{1-m}-p^{1-m})\\&+(m-1)\bigl[K(y-x)\cdot K(y-z)+K(z-x)\cdot K(z-y)\bigr],\end{aligned}\]
-and for a finite measure $\nu$ and $\delta>0$ let
-\[Q_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\,|x-z|>\delta}B_x(y,z)\,d\nu(y)\,d\nu(z),\qquad R^m_\delta\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y).\]
+Let $N_x(y,z)$ be a \emph{null form}: a kernel, symmetric in $y,z$, of the same homogeneity, with $N_x(y,z)+N_y(x,z)+N_z(x,y)=0$. If $n\le11$ or $\min(m,n-m)\le3$ take $N_x=0$. For the other pairs above there are explicit $N_x$: for some odd $m$ they are rational functions of $|x-y|^2,|x-z|^2,|y-z|^2$, and the others are obtained from these by integration over additional variables (problem N041, section \emph{Our progress}, step 3). For a finite measure $\nu$ and $\delta>0$ let
+\[Q_{x,\delta}(\nu)=\iint_{|x-y|>\delta,\,|x-z|>\delta}\bigl[B_x(y,z)+N_x(y,z)\bigr]\,d\nu(y)\,d\nu(z)\]
+and $R^m_\delta\nu(x)=\int_{|x-y|>\delta}K(x-y)\,d\nu(y)$.
 \begin{quote}
 \textbf{Theorem.} Let $1<m<n$, let $(m,n)$ be one of the pairs above, and let $\mu$ be a non-atomic measure on $\R^n$.\\
 (a) For every finite measure $\nu$ with $\nu(B(x,r))\le\Lambda r^m$ for all balls one has $Q_{x,\delta}(\nu)\ge0$ for every $x\in\R^n$ and $\delta>0$, and
@@ -85,9 +86,9 @@ and for a finite measure $\nu$ and $\delta>0$ let
 \end{quote}
 Part (c) is the criterion asked for in the Problem. For $m=1$, $n=2$ the analogue of (a) is the formula of Melnikov and Verdera, $\int|\mathcal C_\delta\nu|^2d\nu=\frac16c^2_\delta(\nu)+O(\Lambda^2\nu(\C))$, where $\mathcal C_\delta\nu$ is the truncated Cauchy integral and $c^2_\delta(\nu)$ is the integral of the squared Menger curvature over the triples with mutual distances larger than $\delta$; and (b) is Theorem~1.2 above. So $\int Q_{x,\delta}(\nu)\,d\nu(x)$ takes the place of the total Menger curvature. For fixed $x$ it is an explicit sum of squares,
 \[Q_{x,\delta}(\nu)=\sum_{l,k}\int_{\R}b_l(\tau)\Bigl|\int_{|y-x|>\delta}|y-x|^{-m-i\tau}\,Y_{lk}\bigl(\tfrac{y-x}{|y-x|}\bigr)\,d\nu(y)\Bigr|^2d\tau,\qquad b_l\ge0,\]
-$Y_{lk}$ an orthonormal basis of spherical harmonics of degree $l$ on $S^{n-1}$; the multipliers $b_l$ are given in the sheet of problem N041 (there with $s=m$, $d=n$). It is not the integral of a non-negative function of three points; by Farag \cite{Far99} such a function does not exist for $m\ge2$.
+$Y_{lk}$ an orthonormal basis of spherical harmonics of degree $l$ on $S^{n-1}$; the multipliers $b_l$ are described in the sheet of problem N041 (there with $s=m$, $d=n$). It is not the integral of a non-negative function of three points; by Farag \cite{Far99} such a function does not exist for $m\ge2$.
 
-\smallskip\noindent\emph{Which pairs.} All multipliers $b_l$ are non-negative if and only if $\Psi(\frac m2)+\Psi(\frac{n-m}2)\le\Psi(\frac32)+\Psi(\frac{n+1}2)$, $\Psi=\Gamma'/\Gamma$. For integers this gives the list above. The estimate in (a) and the equivalence in (b) hold for all $1<m<n$; the pairs above are those for which $Q_{x,\delta}\ge0$.
+\smallskip\noindent\emph{Remark.} The estimate in (a) and the equivalence in (b) hold for all $1<m<n$ and every null form of the right size; the pairs above are those for which we know a null form with $Q_{x,\delta}\ge0$.
 
 \smallskip\noindent\emph{Proof in brief.} (a): the identity of problem N041 and its truncated form. (b): (a) and the non-homogeneous $T1$ theorem of Nazarov, Treil and Volberg. (c): sufficiency is \cite{GS19}. For the necessity, by (a) the square function of \cite{JNT18} applied to $1_Q$ is bounded in $L^2(\mu|_Q)$ by $C\mu(Q)^{1/2}$; then \cite[Theorem~3.2]{JNT18} gives the Jones energy condition.
 
@@ -95,9 +96,10 @@ $Y_{lk}$ an orthonormal basis of spherical harmonics of degree $l$ on $S^{n-1}$;
 
 \smallskip\noindent\emph{Novelty and credit.} (b) is new for all pairs in the theorem as far as we can tell. (c) is known for $m=n-1$ \cite{DT26}. For $1<m<n-1$ the necessity in (c) is new as far as we can tell for measures that are not AD-regular. Further credits are given in the sheet of problem N041.
 
-\smallskip\noindent\emph{What remains.} The necessity in (c) for \openrange, and there only for measures that are not AD-regular. For these pairs $Q_{x,\delta}$ can be negative, and no criterion with non-negative quantities as in (b) is known; this limits the method and is no evidence against (c).
+\smallskip\noindent\emph{What remains.} The necessity in (c) for \openrange, and there only for measures that are not AD-regular. The method cannot cover all of these pairs: if $m\ge62$ and $n-m\ge36$, or $m\ge32$ and $n-m\ge60$, then the only positive semi-definite form of this kind is the trivial one, $|R^m_\delta\nu(x)|^2$ up to a factor (problem N041, \emph{What remains}). This limits the method and is no evidence against (c).
 
-\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md}.
+\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md} and
+\texttt{targets/\allowbreak riesz-null-\allowbreak forms-integer/\allowbreak AUDIT.md}.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.

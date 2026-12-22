@@ -1,0 +1,5 @@
+# eps=0.04 eps1=0.01 n=40 L=58: 160 eigenvalues with |sqrt(lam)-n|<1, Weyl 160.8, area/4pi 1.0048, cluster width eps*n=1.6, 25 s
+D/(lam Area/4pi): mean 0.0167, median 0.0163, max 0.0308;  D/sqrt(lam): mean 0.67
+sd of b: median 0.044, 90% quantile 0.054, max 0.057;   |mean b - <f>|: median 0.093, max 0.130
+smallest gap of sqrt(lam) 0.0e+00;  36 s
+largest sd:  ['sqrt(lam)=40.762 D=28 mean b=-0.21 sd=0.06 <f>=-0.09', 'sqrt(lam)=39.810 D=27 mean b=-0.25 sd=0.06 <f>=-0.13', 'sqrt(lam)=40.762 D=39 mean b=-0.21 sd=0.06 <f>=-0.09', 'sqrt(lam)=40.677 D=25 mean b=-0.16 sd=0.06 <f>=-0.04', 'sqrt(lam)=39.722 D=31 mean b=-0.19 sd=0.06 <f>=-0.07', 'sqrt(lam)=40.850 D=21 mean b=-0.26 sd=0.06 <f>=-0.15']

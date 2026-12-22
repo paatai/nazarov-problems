@@ -1,7 +1,7 @@
 """Exact verification of the strict dual certificates (integer arithmetic only, no imports beyond the standard library).
 
-Notation of the report, Section 4.  delta = d - s, m = largest integer < delta/2, a = (a1,a2,a3) integers with
-1 <= a_j <= m, a1+a2+a3 = delta.  Up to the positive factor of Lemma 5, the transform of S_a is the polynomial
+Notation of the report, Lemma 7.  delta = d - s, m = largest integer < delta/2, a = (a1,a2,a3) integers with
+1 <= a_j <= m, a1+a2+a3 = delta.  Up to a positive factor (Lemma 7) the transform of S_a is the polynomial
 
   H_a(l,t) = sum over the distinct permutations (al,be,ga) of a of
              2^(m-ga) * prod_{0<=j<m-ga} (d-2m+2j)(ga+j) * Re Pi_{al,be}(l, i tau),      t = tau^2,
@@ -14,13 +14,19 @@ Verified (exactly):
   (V1) for 0 <= l < L0:  h_l(t) = sum_a (w_a/n_a) H_a(l,t) > 0 for all t >= 0 (for l = 1: h_1(t)/t > 0 for all t >= 0);
   (V2) for l >= L0: for every k the coefficient p_k(l) of t^k is a polynomial in l of degree <= deg-2k, all its forward
        differences at L0 are >= 0, and p_0(L0) > 0.  Hence p_k(l) >= 0, p_0(l) > 0 for all integers l >= L0.
-Positivity on [0,oo) is decided by Descartes' rule of signs with bisection.
+Positivity on [0,oo) is decided by Descartes' rule of signs with bisection (a polynomial with p(0) > 0 and no negative
+coefficient is accepted at once).  Every violated condition raises an error or gives "NOT VERIFIED".
 """
 import json
 import math
 import os
 import sys
 import time
+
+
+def check(cond, msg):
+    if not cond:
+        raise RuntimeError(msg)
 
 
 def admissible(delta):
@@ -130,14 +136,14 @@ def verify(s, d, cert, L0, out=print):
     P = Pair(s, d)
     a_list = [tuple(x[:3]) for x in cert]
     w = {tuple(x[:3]): x[3] for x in cert}
-    assert len(w) == len(cert) and all(isinstance(v, int) and v != 0 for v in w.values())
-    assert all(a in P.adm and sum(a) == P.delta and 2 * max(a) < P.delta and min(a) >= 1 for a in a_list)
-    assert sum(w.values()) == 0
+    check(len(w) == len(cert) and all(isinstance(v, int) and v != 0 for v in w.values()), "terms not distinct")
+    check(all(a in P.adm and sum(a) == P.delta and 2 * max(a) < P.delta and min(a) >= 1 for a in a_list), "not admissible")
+    check(sum(w.values()) == 0, "sum of the weights is not 0")
     n = {}
     cache = {}
     for a in a_list:
         n[a] = P.H(a, 1, cache)[0]
-        assert n[a] > 0
+        check(n[a] > 0, "n_a <= 0")
     N = 1
     for a in a_list:
         N = N * n[a] // math.gcd(N, n[a])
@@ -150,11 +156,11 @@ def verify(s, d, cert, L0, out=print):
         for a in a_list:
             h = add(h, P.H(a, l, cache), X[a])
         h += [0] * (deg // 2 + 1 - len(h))
-        assert len(h) == deg // 2 + 1
+        check(len(h) == deg // 2 + 1, "degree")
         if l < L0:
             q = h
             if l == 1:
-                assert h[0] == 0
+                check(h[0] == 0, "h(1,0) != 0")
                 q = h[1:]
             ok, cnt = positive_on_halfline(q)
             if not ok:
@@ -164,14 +170,12 @@ def verify(s, d, cert, L0, out=print):
         else:
             rows.append(h)
     for k in range(deg // 2 + 1):
-        dk = [r[k] for r in rows[:deg - 2 * k + 1]]
         full = [r[k] for r in rows]
-        i = 0
         diffs = []
         while full:
             diffs.append(full[0])
             full = [full[j + 1] - full[j] for j in range(len(full) - 1)]
-        assert all(x == 0 for x in diffs[deg - 2 * k + 1:])          # consistency with the degree bound
+        check(all(x == 0 for x in diffs[deg - 2 * k + 1:]), "degree bound of p_k")
         if min(diffs) < 0 or (k == 0 and diffs[0] <= 0):
             out(f"  (V2) fails for L0={L0} at k={k}")
             return False

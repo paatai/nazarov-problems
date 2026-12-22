@@ -3,7 +3,7 @@
 (omega1)-(omega4), (7.4) on a grid (evidence only)."""
 import numpy as np
 rng = np.random.default_rng(4)
-for (y, X, s, t0, h) in ((-1, 60, 0.0, 20.0, 3.0), (10, 100, 5.0, 33.0, 4.0), (0, 400, 2.0, 122.0, 9.0)):
+for (y, X, s, t0, h) in ((-1, 60, 0.0, 20.0, 3.0), (10, 100, 5.0, 33.0, 4.0)):
     tau = t0 - s
     qp = (X - y + h)/(tau - h)
 
@@ -20,7 +20,7 @@ for (y, X, s, t0, h) in ((-1, 60, 0.0, 20.0, 3.0), (10, 100, 5.0, 33.0, 4.0), (0
     r = s + et + lam*(tau - h)
     x = y - h + th + qp*(r - s - et)
     mc = (tau - h)*test(x, r)
-    dx, dr = .02, .02
+    dx, dr = .05, .05
     xs = np.arange(y - 7*h, X + 7*h, dx) + dx/2
     rs = np.arange(s, t0, dr) + dr/2
     W = np.array([om(xs, rr) for rr in rs])

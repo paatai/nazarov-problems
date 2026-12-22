@@ -1,3 +1,4 @@
+# Curated by Paata Ivanisvili
 # Infinite cylinder, mode 4: b(t)=a(sqrt t)/(2 sqrt t); exact power series near 0, then second-kind Volterra in t; check decay, m0, A_*.
 import numpy as np, time
 from scipy.special import gammaln, gamma

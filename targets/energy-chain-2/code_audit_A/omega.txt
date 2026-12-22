@@ -1,0 +1,4 @@
+q'=3.765  integral 28.052 vs Monte Carlo 28.032 +- 0.013 | h max omega=0.2656  max theta=1.0000  int theta=17.0000 (tau-h=17.0)  max int dr=0.2656 (1/q'=0.2656)
+   h^2 Lip_x=0.266 h^2 Lip_r=1.000 (<=2) | h^2 max|hat_k-hat_(k-1)|=0.266 (<=2)  h^2 max|bar_k-hat_k|=0.133 (<=4)  support within p-4.76h..p
+q'=3.917  integral 35.083 vs Monte Carlo 35.055 +- 0.018 | h max omega=0.2553  max theta=1.0000  int theta=24.0000 (tau-h=24.0)  max int dr=0.2553 (1/q'=0.2553)
+   h^2 Lip_x=0.255 h^2 Lip_r=1.000 (<=2) | h^2 max|hat_k-hat_(k-1)|=0.255 (<=2)  h^2 max|bar_k-hat_k|=0.128 (<=4)  support within p-4.92h..p

@@ -100,9 +100,21 @@ For multiplicatively independent integers p, q ≥ 3 one of them is ≥ 4, so (p
  * Intervals for every λ look plausible: outer approximations of D(λ) at level (15,8) for 65 logarithmically spaced λ ∈ [1,5] have a component of length ≥ 0.146 (`code_A/survey.py`); for λ = 3.42885 this component is unchanged from level (25,14) to level (35,19), i.e. down to pieces of length about 10^{−13} (`code_A/deep_outer.py`). For q = 6, 7 the longest components are 0.0097 and 0.0035, and the sets fragment into tens of thousands of components.
  * But a recurrent-set proof is out of reach for q = 5: in the rational model b̃ = a^{42/23} (|b̃/0.2 − 1| < 3·10^{−5}), where all scales s of an orbit lie in one discrete set s_0·(1/a)^{ℤ/23} and the recurrence can be iterated with exact intervals in the other coordinate, the largest family in which every point has a single move landing at distance ≥ ε inside the family is empty for ε = 10^{−5} (in each of the 4 scale classes tested) and for ε = 10^{−6} (one class); with words of length ≤ 24 and margin 10^{−3} it dies or keeps eroding (`code_A/robust_1d.py`, `code_A/robust_words_1d.py`; for Pourbarat's pair (1.0321^{−40}, 1.0321^{−31}) the word version finds a recurrent family at once). So a certificate for q = 5 would need a very fine resolution, if one exists at all.
 
-**5.2. Pisot pairs close to the thickness line.** [RESULTS TABLE]
+**5.2. Pisot pairs close to the thickness line.** Grid search for a recurrent set as in `targets/cantor-sums-2` (`code_A/search_words_ab.cpp`, floating point): 5120 × 640 cells, x ∈ [0.34, 0.66], s in a window of ratio 1.045/(ab) around [1−2a, 1/(1−2b)], words of length ≤ 24, at most 5 subdivisions of a cell; deleting, round by round, the cells that cannot be mapped into the remaining ones.
 
-**5.3. Reading.** [INTERPRETATION]
+| pair (1/a, 1/b) | Pisot | product of thicknesses | outcome (budget per pair: 10 to 12 minutes) |
+|---|---|---|---|
+| (3.53857…, 2.66312…) (pair of `cantor-sums-2`, control) | no | 0.980 | **stable after 3 rounds**, 99.95 % of the cells left, longest word 17 |
+| (1+√2, root of x³−4x²−x−4) | yes | 0.9937 | 66 % left after 31 rounds, 74,000 cells deleted per round |
+| ((3+√5)/2, root of x³−3x²−2x−1) | yes | 0.9943 | 64 % left after 34 rounds, 56,000 per round |
+| (root of x³−3x²+x−1, (3+√13)/2) | yes | 0.9978 | 66 % left after 47 rounds, 50,000 per round |
+| (2.5, 4.0128…) (non-Pisot control) | no | 0.9937 | 52 % left after 34 rounds, 70,000 per round |
+| (2.38095…, 4.6418…) (non-Pisot control) | no | 0.9937 | NP042 |
+| (2.85714…, 3.1741…) (non-Pisot control) | no | 0.9937 | NP035 |
+
+(The last three pairs are a = 0.40, 0.42, 0.35, with b chosen so that the product of the thicknesses is 1/1.006378.) At 2560 × 320 cells the control pair is also lost, so a success depends sharply on the resolution.
+
+**5.3. Reading.** No recurrent set was found for any of the Pisot pairs, and none for non-Pisot pairs with the same thickness product either; so this failure is not a sign of the Pisot property, and nothing about the existence of null λ can be concluded from it. The control pair is favourable for another reason, as already noted in `targets/cantor-sums-2`: log b/log a = 0.77508… is very close to 31/40, so that a and b are almost powers of one number. If a null λ exists for one of the Pisot pairs, then by Corollary 4 no grid of any resolution can succeed for it; if a recurrent set is ever found for one of them, then by Corollary 2 the answer to (b) for that pair is no, for every λ.
 
 ---
 

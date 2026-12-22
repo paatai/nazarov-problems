@@ -152,3 +152,14 @@ Boundedly many long runs in other cosets can be added: the dual function of the 
 the lattice part), the logarithms are summable over one run, and the runs are protected by Corollary E (Theorem 18). What remains open for
 N138 (Corollaries 17, 19): sets that, relative to every coset, contain unboundedly many long almost consecutive stretches outside it; the
 first example is the dyadic chain with two cosets, where Theorem 13 is critical (Idea 12).
+
+**Idea 14 (critical chains: clear a zone near each junction; 04:20-04:33 PT). Plan only, not a theorem.** Deleting O(1) points per dyadic distance
+near a junction does not help (code_A/removed_points_test.py), deleting all points within distance δL does: then the L² constants depend on
+log(1/δ) only (code_A/zone_test.py). With J junctions and δ = 1/J the deleted points can be absorbed by Ingham, which should give a loss
+(log J)^C instead of J for dyadic chains with jumps 1/2. A uniform constant cannot come out of this. Details: NOTE_critical_chains.md.
+
+**Side remark (04:33 PT; survey arXiv:2311.17714, Question 1).** The two-sided inequality Σ_{|k|<=N}|c_k|/(|k|+1) <= C∫_{|t|<=T/2}|Σc_ke(λ_kt)|dt
+(1-separated λ_k with the sign of k, T > 1) is false: for λ_k = k and the Fejér coefficients c_k = 1-|k|/(N+1) the right-hand side is at most
+CT and the left-hand side is ~ 2 log N. (This is the classical failure of Hardy's inequality for two-sided spectra.) With one-sided ranks from
+either end the inequality holds, by reflection.
+

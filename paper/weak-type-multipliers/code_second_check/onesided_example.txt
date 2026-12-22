@@ -1,3 +1,5 @@
+Curated by Paata Ivanisvili
+Output of: python3 onesided_example.py
 A: f_1 on a lattice of step 1/24: 37249 second differences in p, violations of concavity: 0; violations of the lower bound: 0
 A: max A_1 = -3/2 ; max B_1 on the grid = -1.48198677 ; -9/16-3 sqrt(6)/8 = -1.48105865 ; -59/40 = -1.475
 A: B_1(0), B_1(1), B_1(2) = -5/3 -3/2 -8/5

@@ -115,3 +115,60 @@ So **||T_0 b_Q^0||_{L^s(Q)}^s <= C(s,d)|Q|**, C independent of N. For smaller cu
 Then int h = 0 on every cube of D_{n_L}, so the steps j <= L give O(L 2^{-(n_L-m_L)}); step L+1 has no kernel; for j >= L+2, h is constant on the cubes R of D_{n_{j-1}}, and step j gives c_j(R) h up to an error O(1) on a collar of relative size C 2^{-(m_j-n_{j-1})}.
 So T_0 h = h (W_end - L) + small, and ||T_0 h||_2 >= (L-1) P(W_end <= 1)^{1/2} - 1. After "toward" (probability 1-pi) and no later exit (probability >= 1 - 4pi^2, Lemma 1(2)), W_end = delta_end in [0,1].
 Hence **||T_0||_{2->2} >= L/2 - 2** (for pi <= 1/8), with ||h||_2 = 1.
+
+## 5. The correction T_1 (complete proof of Claim A)
+
+Fix p, q in (1,2) with 1/p+1/q > d/(d-1), s = max(p,q) < 2, pi = 2^{-nu(s)}. Constants C depend on d, p, q only; "C(N)" may depend on N and on the scales n_k, m_k of T_0. Let Q-family = dyadic cubes in Q_0 of side >= 2^{1-n_K}.
+For Q in this family put g_Q = b_Q^0 (constant on the cubes of D_{n_K}) and alpha_Q = T_0 b_Q^0 on Q. By Section 4, int_Q (|g_Q|^s + |alpha_Q|^s) <= C|Q|; |g_Q|, |alpha_Q|, |grad alpha_Q| <= C(N).
+
+**Lemma 2 (finite rank kernels).** Let f_1,...,f_m, f'_1,...,f'_m in L^1 and beta_a, beta'_b in C^1 have compact supports, let psi_a, psi'_b in C_c^1 satisfy <f_a,psi_c> = delta_ac, <f'_b,psi'_c> = delta_bc, and let
+ gamma_ab := <beta_a, f'_b> = <f_a, beta'_b> for all a, b. Then K(x,y) = sum_a beta_a(x) psi_a(y) + sum_b psi'_b(x) beta'_b(y) - sum_{a,b} gamma_ab psi'_b(x) psi_a(y) satisfies int K(x,y) f_a(y) dy = beta_a and int K(x,y) f'_b(x) dx = beta'_b.
+*Proof.* int K f_c dy = beta_c + sum_b psi'_b (<f_c,beta'_b> - gamma_cb) = beta_c; the other identity is symmetric.
+
+**Amplitudes.** Choose eps > 0 small. For the shrinking balls, radius rho_i = c_0 2^{-i} ell (i = 1,...,I), let E_i = 2^{i(d/p-eps)}, E'_i = 2^{i(d/q-eps)}; then sum_i E_i^p rho_i^d <= C ell^d, sum_i (E'_i)^q rho_i^d <= C ell^d and
+E_i E'_i rho_i^d >= c ell^d because d/p + d/q - 2eps >= d. For the necklace, radius rho_* = rho_I, E_* = (ell/rho_*)^{(d-1)/p-eps}, E'_* = (ell/rho_*)^{(d-1)/q-eps}; then E_* E'_* rho_*^d >= ell^d **exactly because (d-1)(1/p+1/q) - 2eps >= d**, i.e. 1/p+1/q > d/(d-1),
+and a necklace of at most C(N)/rho_* balls costs C(N) ell^{d-1-eps p} rho_*^{eps p} in the L^p integral (same for q), which tends to 0 as rho_* -> 0: a curve has codimension d-1. For eps small E_I >= E_*, E'_I >= E'_*.
+
+**Template.** Every chain ball B = B(z,rho) contains four disjoint balls B^1,...,B^4 of radius rho/10 with smooth bumps eta^j in C_c^infty(B^j), 0 <= eta^j <= 1, eta^j = 1 on a concentric ball of radius rho/20. With E = E(B), E' = E'(B) put
+ e_1 = E(1_{B^1} - 1_{B^2}), e_2 = E(1_{B^3} - 1_{B^4}), e'_1, e'_2 the same with E'; psi_1 = eta^1/(E int eta^1), psi_2 = eta^3/(E int eta^3), psi'_1, psi'_2 the same with E'. So <e_a,psi_c> = delta_ac; all e's have mean zero.
+ Flux carriers (Phi := ell^d): v_B = Phi eta^1/(E' int eta^1), so int v_B e'_1 = Phi, int v_B e'_2 = 0; v'_B = Phi eta^1/(E int eta^1), so int v'_B e_1 = Phi, int v'_B e_2 = 0. |v_B| <= C ell^d/(E' rho^d), |v'_B| <= C ell^d/(E rho^d).
+
+**Geometry.** Let ell = 2^{-m_*} be small (chosen after the scales of T_0). For P in D_{m_*}(Q_0) let P^o be the set of points of P at distance >= ell/8 from P^c, theta_P = 1_P * omega with omega a mollifier supported in B(0, ell/16):
+theta_P = 1 on P^o, supp theta_P within ell/16 of P, |grad theta_P| <= C/ell, and sum_P theta_P = 1 at distance >= ell/16 from the boundary of Q_0. In P^o choose disjoint balls b_1,...,b_4 (radius ell/64) and a ball S_P (radius ell/16).
+In S_P put disjoint balls B_1, B_2, ..., B_I with radii rho_i, consecutive ones at distance ~ rho_i, converging to a point y_P of S_P.
+Let Q^(1) c Q^(2) c ... c Q^(J) = Q_0 be the cubes of the family that contain P. *Curve Gamma_P:* a smooth embedded curve in int Q_0 which starts at y_P, leaves S_P, then leaves Q^(1), Q^(2), ..., Q^(J-1), each exactly once and never enters it again,
+crossing the boundary of Q^(j) perpendicularly at an interior point of a face of Q^(j) that lies in the interior of Q^(j+1) (the face towards a sibling), and ends just after the last crossing. It exists because int Q^(j+1) minus the closure of Q^(j) is connected and touches faces of Q^(j+1) outside Q^(j).
+**In dimension d >= 3** finitely many such curves can be moved by small perturbations so that they are pairwise disjoint and avoid the balls S_{P'}, P' != P (general position of one-dimensional sets; the complement of finitely many disjoint balls is connected). The crossings of faces at interior points are stable under small perturbations.
+Now rho_* is chosen so small that along every Gamma_P there is a necklace of disjoint balls of radius rho_*, consecutive centres at distance 4 rho_* to 10 rho_*, the first next to B_I, no ball meeting a face of a cube Q^(j) containing P (the crossings lie between two consecutive balls), and the necklaces of different curves,
+with their 10 rho_*-neighbourhoods, are disjoint and avoid the balls S_{P'}. All balls of P together form its *chain*. The number of necklace balls is <= C(N)/rho_*, and the union T of all necklaces meets each b_j in at most half of its volume.
+
+**Functions.** On P put e_1 = c_P 1_{b_1 \ T}, int e_1 = ell^d, and e_2 = 1_{b_3 \ T} - lambda_P 1_{b_4 \ T}, int e_2 = 0; e'_1 = e_1, e'_2 = e_2 on P; psi_2^P = eta_{b_3}/int_{b_3 \ T} eta_{b_3} (a smooth bump in b_3), so <e_1,psi_2^P> = 0, <e_2,psi_2^P> = 1.
+On the chain balls use the template. The functions e_a^P, e'_a^P are the sums of these parts; for different P their supports are disjoint. By the choice of the amplitudes int |e_a^P|^p <= C ell^d, int |e'_a^P|^q <= C ell^d (rho_* small depending on N).
+For Q in the family let g_Q(P), alpha_Q(P) be the value of g_Q on P and alpha_Q(x_P) (x_P the centre), and
+ b_Q^1 = 1_Q sum_{P c Q} (g_Q(P) e_1^P + alpha_Q(P) e_2^P),  b_Q^2 = 1_Q sum_{P c Q} (g_Q(P) e'_1^P + alpha_Q(P) e'_2^P).
+The chain of P is cut by Q exactly at the pair of balls between which Gamma_P leaves Q. Since int e_1^P = ell^d over P and all other means vanish, avg_Q b_Q^i = avg_Q g_Q = 1. Since s >= p, q, int_Q |b_Q^1|^p <= C sum_P (|g_Q(P)|^p + |alpha_Q(P)|^p)|P| <= C|Q| (ell small, alpha_Q smooth), and the same for b_Q^2 and q.
+
+**Kernels.** For P at distance >= 2^{-m_1}/4 from the boundary of Q_0 (for the other P all alpha_Q(P) = 0, since T_0 has no kernel near the boundary; there e_1^P without a chain is enough and no kernel is needed) let T_1 be the sum of:
+ (K1) M^P = (-theta_P + v_{B_1})(x) psi_2^P(y) + psi_2^P(x) (-theta_P + v'_{B_1})(y).
+ (K2) for consecutive balls B, B' of the chain (also from B_I to the first necklace ball) (-v_B + v_{B'})(x) psi_2^*(y) + psi'_2^*(x) (-v'_B + v'_{B'})(y), where psi_2^* is psi_2 of the ball with the larger E, psi'_2^* is psi'_2 of the ball with the larger E';
+ (K3) *exit pair* (B,B') of Q^(j), j < J: with (g,a) = (g_{Q^(j)}(P), alpha_{Q^(j)}(P)) not (0,0), g^ = g/(|g|+|a|), a^ = a/(|g|+|a|), replace (K2) by the kernel of Lemma 2 for
+   f_1 = e_1, f_2 = e_2 on B u B', f_3 = (g^ e_1 + a^ e_2)|_B,  beta_1 = 0, beta_2 = -v_B + v_{B'}, beta_3 = -a^ v_B + a^ v_{B'} - g^ Phi eta^3_{B'}/(E'_{B'} int eta^3_{B'}),
+   and the same with primes (v', E instead of v, E'). Dual functions: psi_1, psi_2 of B', and psi_3 = x(psi_1^B - psi_1^{B'}) + y(psi_2^B - psi_2^{B'}) with (x,y) = (1/g^, 0) if |g^| >= 1/2, else (0, 1/a^).
+ (K4) *absorption* on the last ball B of the chain (after the exit from Q^(J-1), or B_I if J = 1): with (g^, a^) from Q_0, Lemma 2 with m = 1, f = (g^ e_1 + a^ e_2)|_B, beta = -a^ v_B, and the same with primes.
+*Compatibility.* (K1): <-theta_P + v_{B_1}, e'_1> = -ell^d + Phi = 0 and <-theta_P + v_{B_1}, e'_2> = 0 on P u B_1 (theta_P = 1 there, chain functions have mean zero); the same for the transposed kernel. So M^P e_1 = 0, M^P e_2 = -theta_P + v_{B_1}, and M^{P*} e'_1 = 0, M^{P*} e'_2 = -theta_P + v'_{B_1}.
+(K2): all gamma_ab = 0; e_1 -> 0, e_2 -> -v_B + v_{B'}; same for the transposed kernel. (K3): <beta_1,f'_3> = 0 = -a^ Phi + a^ Phi = <f_1,beta'_3>, <beta_2,f'_3> = -g^ Phi = <f_2,beta'_3>, <beta_3,f'_1> = 0 = <f_3,beta'_1>,
+ <beta_3,f'_2> = -g^ Phi = <f_3,beta'_2>, and **<beta_3,f'_3> = -a^ g^ Phi = <f_3,beta'_3>, because b_Q^1 and b_Q^2 have the same coefficients (g,a)**; gamma_ab = 0 for a,b <= 2. (K4): <beta,f'> = -a^ g^ Phi = <f,beta'>.
+*Bounds.* (K1): |M^P| <= C ell^{-d}. (K2): |v_B| <= C ell^d/(E' rho^d), |psi_2^*| <= C/(E rho^d), and max(E_B,E_{B'}) min(E'_B,E'_{B'}) rho^d >= c ell^d (amplitudes), so the kernel is <= C rho^{-d}. (K3), (K4): the same bound, since |x|, |y| <= 2,
+ |gamma_ab| <= C ell^d and |psi| |psi'| |gamma| <= C ell^d/(E E' rho^{2d}). The gradients are larger by 1/rho. Each kernel lives on a set of diameter <= C rho (rho = ell for M^P), and every point lies in the supports of at most C of them.
+
+**Verification.**
+ (a) *Kernel.* K_1 = kernel of T_1 is in C_c^infty(int Q_0 x int Q_0), |K_1| <= C|x-y|^{-d}, |grad K_1| <= C|x-y|^{-d-1}, and int |K_1(x,y)| dy, int |K_1(x,y)| dx <= C. By Schur ||T_1||_{2->2} <= C. So K = K_0 + K_1 is a real standard kernel with constants C* = C*(d,p,q), and ||T|| >= L/2 - 2 - C >= Lambda for N large.
+ (b) *Q in the family.* b_Q^1 - b_Q^0 has mean zero on every P and on every chain ball, all of diameter <= C ell, and local L^1-norms <= C(N); since |grad K_0| <= C(N), T_0(b_Q^1 - b_Q^0) = O(1) for ell small. So T_0 b_Q^1 = alpha_Q + O(1) on Q.
+ T_1 b_Q^1: the chain of P c Q gives -alpha_Q(P) theta_P plus 0 on every chain ball in Q: at B_1 the terms alpha v_{B_1} of M^P and -alpha v_{B_1} of (K2) cancel, on inner balls the terms of the two adjacent kernels cancel, at the ball B before the exit from Q the exit kernel maps (|g|+|a|) f_3 to -alpha_Q v_B on B,
+ and for Q = Q_0 the absorption gives -alpha v_B on the last ball. Chains of P not in Q do not see b_Q^1. Cross terms: M^{P'} acts on the chain balls B' of other chains in P' (functions of size C(N) E_* with mean zero on balls of radius rho_*) by O(ell^{-d-1} rho_* C(N) E_* rho_*^d) each; there are at most C(N)/rho_* balls,
+ and E_* rho_*^d -> 0, so all cross terms together are O(1) for rho_* small. Hence on Q: T b_Q^1 = alpha_Q - sum_{P c Q} alpha_Q(P) theta_P + O(1). At distance >= ell from the boundary of Q the sum of the theta_P is one and |alpha_Q - alpha_Q(P)| <= 1 on supp theta_P for ell small, so T b_Q^1 = O(1).
+ In the ell-collar of the boundary of Q it is O(C(N)) on a set of measure <= C ell 2^{n_K} |Q|, which contributes <= |Q| to int_Q |T b_Q^1|^{q'} for ell small. So ||1_Q T b_Q^1||_{q'} <= C|Q|^{1/q'}.
+ T^* = T_0 + T_1^*, and T_1^* is given by the same formulas with primed functions; alpha_Q is the same function (T_0 is symmetric and b_Q^2 has the same means over the P). So ||1_Q T^* b_Q^2||_{p'} <= C|Q|^{1/p'}.
+ (c) *Dyadic Q in Q_0 of side <= 2^{-n_K}:* b_Q^1 = b_Q^2 = 1_Q. |T_0 1_Q| <= 1 (Section 4), |T_1 1_Q| <= int |K_1(x,y)| dy <= C.
+ (d) *Q disjoint from Q_0:* b_Q^i = 1_Q, T 1_Q = T^* 1_Q = 0 since K lives in Q_0 x Q_0. *Q containing Q_0 properly:* b_Q^i = 1_{Q\Q_0} + b_{Q_0}^i, mean 1, ||b_Q^i|| <= C|Q|^{1/p} resp. C|Q|^{1/q}, and T b_Q^1 = T b_{Q_0}^1, T^* b_Q^2 = T^* b_{Q_0}^2.
+This proves **Claim A**. QED

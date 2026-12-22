@@ -1,7 +1,7 @@
 """Second, independent exact check of certificates.json (needs python-flint).
 
 Differences from verify_certificates.py:
- * the polynomials are built from Lemma 5 with the letters A_j = delta - 2 a_j and with l as a VARIABLE (bivariate
+ * the polynomials are built from the Gamma quotient of Lemma 6 with the letters A_j = delta - 2 a_j and with l as a VARIABLE (bivariate
    polynomials in l and X = i tau), and with rational weights instead of cleared denominators;
  * for 0 <= l < L1 positivity on [0,oo) is decided by certified isolation of all complex roots (ball arithmetic);
  * for l >= L1 all coefficients of h(L1 + x, t) in the monomials x^i t^k are checked to be >= 0 (this gives positivity for
@@ -14,6 +14,11 @@ import time
 from flint import fmpq, fmpq_poly, fmpz_poly, ctx
 
 here = os.path.dirname(os.path.abspath(__file__))
+
+
+def check(cond, msg):
+    if not cond:
+        raise RuntimeError(msg)
 
 
 def poch2(c0, sgn, k):
@@ -36,7 +41,7 @@ def biv_mul(forms):
 def gamma_ratio(num, den):
     """Gamma(num)/Gamma(den) for num - den a non-negative integer, arguments given as fmpq"""
     k = num - den
-    assert k.q == 1 and k.p >= 0
+    check(k.q == 1 and k.p >= 0, "gamma_ratio")
     v = fmpq(1)
     for j in range(int(k.p)):
         v *= den + j
@@ -66,9 +71,9 @@ def build(s, d, terms):
             c = gamma_ratio(dd - g, dd - amax) * gamma_ratio(fmpq(amax), g) / fmpq(2) ** len(forms)
             for r, pol in enumerate(biv_mul(forms)):
                 S[r] = S.get(r, fmpq_poly([0])) + c * pol
-        assert all(S[r] == 0 for r in S if r % 2)   # odd powers of X cancel in the sum over permutations
+        check(all(S[r] == 0 for r in S if r % 2), "odd powers of X must cancel in the sum over permutations")
         n = S[0](fmpq(1))
-        assert n > 0
+        check(n > 0, "n_a <= 0")
         for r in S:
             if r % 2 == 0:
                 total[r // 2] = total.get(r // 2, fmpq_poly([0])) + S[r] * (fmpq(w) / n) * (-1) ** (r // 2)
@@ -94,14 +99,14 @@ def main():
     for c in json.load(open(os.path.join(here, "certificates.json"))):
         t0 = time.time()
         h = build(c["s"], c["d"], c["terms"])
-        assert h[0](fmpq(1)) == 0
+        check(h[0](fmpq(1)) == 0, "h(1,0) != 0")
         L1 = 100
         while True:
             sh = [p(fmpq_poly([L1, 1])) for p in h]
             if all(x >= 0 for p in sh for x in p.coeffs()) and sh[0][0] > 0:
                 break
             L1 += 20
-            assert L1 < 5000
+            check(L1 < 5000, "no L1 found")
         good = True
         for l in range(L1):
             p = fmpq_poly([q(fmpq(l)) for q in h])

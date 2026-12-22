@@ -21,3 +21,7 @@ Curated by Paata Ivanisvili
 5. **Lower bounds.** Comparison of two laws of the field (Chapman–Robbins) as in `nodal-variance-lower`, files A5–A7, on a general closed manifold: Var N ≥ c/κ_L, κ_L = ∬|J_L|². For monochromatic windows this gives T^{m−1}. *To be written if time permits.*
 
 6. *Rejected.* Blocks and characteristic functions for the CLT (boundary strata and arm events are needed); Stein's method with two conditioned points (works, but needs a count of the singular zeros of a conditioned field near the second point).
+
+## Note on version 2 (04:35 PT)
+
+The bounds of version 1 used the integral of $|K_L|$. Version 2 uses the signs of the kernel. (A) The derivative of the interpolated second moment is the mean square norm of one vector in the reproducing kernel space; by duality it is estimated by the Bessel constant $B_L$ of this space and by pairs of singular zeros in the same small cube. This gives $\operatorname{Var}N\le CB_LL^m$. (B) In the asymptotic formula and in the central limit theorem the operator norm of the covariance operator and the $L^2$ norm of the correlations at large distances suffice. (C) The Aizenman–Kesten–Newman argument needs only a small white noise component of the limit field; the rest of the field is a frozen environment.

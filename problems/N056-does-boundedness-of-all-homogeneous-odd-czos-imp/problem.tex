@@ -21,9 +21,9 @@
 \newcommand{\N}{\mathbb{N}}
 \newcommand{\E}{\mathbb{E}}
 \renewcommand{\P}{\mathbb{P}}
-% RANGE OF THE THEOREM. If it is proved for more pairs (s,d), change these two lines (and the definition of good pairs).
-\newcommand{\provedrange}{if $d\le11$, and for $\min(s,d-s)\le s_d$ if $d\ge12$, where $s_d>3$ is the root of an explicit equation ($s_{12}=5.35\dots$, $s_{13}=4.58\dots$)}
-\newcommand{\openrange}{$d\ge12$ and $s_d<s<d-s_d$}
+% RANGE OF THE THEOREM. If it is proved for more pairs (s,d), change these two lines.
+\newcommand{\provedrange}{if $d\le50$, and for $d\ge51$ if $s\le13$ or $d-s\le3$ (and for some further pairs)}
+\newcommand{\openrange}{$d\ge51$, $s>13$ and $d-s>3$ (some of these pairs are also settled)}
 
 \title{N056. Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?}
 \author{Curated by Paata Ivanisvili}
@@ -36,7 +36,7 @@
 \noindent\textbf{Area:} Nonhomogeneous harmonic analysis, Riesz transforms and rectifiability.\\
 \textbf{Source:} B.~Jaye, F.~Nazarov, \emph{On the boundedness of non-integer dimension Calder\'on--Zygmund operators with antisymmetric kernels}, preprint, arXiv:1604.02014 (2016); \S1 Introduction, p.~3 \cite{JN16}.\\
 \textbf{Literature status:} STILL OPEN (see Section~\ref{sec:prev}).\\
-\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer is yes for all non-integer $s\in(1,d-1)$ \provedrange; the $s$-Riesz transform alone suffices.} In particular the problem is answered completely for $d\le11$, and in every dimension for $\min(s,d-s)\le3$. It remains open only for \openrange. See Section~\ref{sec:prog}.
+\textbf{Our progress:} verified (passed hostile audit and blind reconstruction) --- partial: \textbf{the answer is yes for all non-integer $s\in(1,d-1)$ \provedrange; the $s$-Riesz transform alone suffices.} In particular the problem is answered completely for $d\le50$, and in every dimension for $s\le13$ and for $s\ge d-3$. It remains open only for \openrange. See Section~\ref{sec:prog}.
 
 \section{Statement}
 \subsection*{Verbatim statement}
@@ -64,17 +64,18 @@ Let $d\ge3$, $s\in(1,d-1)\setminus\Z$, and let $\mu$ be a non-atomic locally fin
 \section{Our progress}\label{sec:prog}
 \textbf{The answer is yes for all non-integer $s\in(1,d-1)$ \provedrange; the $s$-Riesz transform alone suffices.} The problem remains open for \openrange.
 
-\smallskip\noindent\emph{Good pairs.} Let $1<s<d$ and $\Psi=\Gamma'/\Gamma$. The pair $(s,d)$ is \emph{good} if $\Psi(\frac s2)+\Psi(\frac{d-s}2)\le\Psi(\frac32)+\Psi(\frac{d+1}2)$. All pairs with $d\le11$ and all pairs with $\min(s,d-s)\le3$ are good. For $d\ge12$ the pair is good if and only if $\min(s,d-s)\le s_d$, where $s_d$ decreases to $3$ as $d\to\infty$.
 \begin{quote}
-\textbf{Theorem.} Let $(s,d)$ be good and $s\notin\Z$. If $\mu$ is non-atomic and the operators with the $d$ kernels $x_j/|x|^{s+1}$ are bounded on $L^2(\mu)$, then $\mathcal W_2(\mu,Q)\le C\mu(Q)$ for every cube $Q$, with $C$ depending on $d$, $s$ and the operator norms.
+\textbf{Theorem.} Let $(s,d)$ be one of these pairs, $s\notin\Z$. If $\mu$ is non-atomic and the operators with the $d$ kernels $x_j/|x|^{s+1}$ are bounded on $L^2(\mu)$, then $\mathcal W_2(\mu,Q)\le C\mu(Q)$ for every cube $Q$, with $C$ depending on $d$, $s$ and the operator norms.
 \end{quote}
-The kernels $x_j/|x|^{s+1}$ are, up to a constant factor, homogeneous kernels of the class in the Problem. The theorem is the Mateu--Prat--Verdera conjecture for good pairs; its proof (an exact identity that represents $\int|R^s\mu|^2d\mu$ as a sum of non-negative square functions) is described in the sheet of problem N041.
+The kernels $x_j/|x|^{s+1}$ are, up to a constant factor, homogeneous kernels of the class in the Problem. The theorem is the Mateu--Prat--Verdera conjecture for these pairs; its proof (an exact identity that represents $\int|R^s\mu|^2d\mu$ as a sum of non-negative square functions) is described in the sheet of problem N041.
+
+\smallskip\noindent\emph{Which pairs.} The proof uses an identity for $\int|R^s\mu|^2d\mu$ with a quadratic form that must be non-negative. The simplest form is non-negative if $d\le11$ or $\min(s,d-s)\le3$. After a correction by kernels that do not change the identity this holds for all pairs above (problem N041, section \emph{Our progress}, step 3).
 
 \smallskip\noindent\emph{Novelty.} For $1<s<d-1$ the theorem is new as far as we can tell. It does not say what the other homogeneous kernels can add.
 
-\smallskip\noindent\emph{What remains.} The non-integer $s$ with \openrange. There the quadratic form in the identity is not non-negative. There the question is different from the Mateu--Prat--Verdera conjecture: the other homogeneous kernels may help; we have no result in this direction. For balanced measures on Cantor-type sets in which every cell has many well-spread children (problem N041, end of the section \emph{Our progress}) the answer is yes for every $s\in(0,d)$, again because the Riesz kernels alone suffice.
+\smallskip\noindent\emph{What remains.} The non-integer $s$ with \openrange. The method cannot cover all of these pairs: if $s\ge62$ and $d-s\ge36$, or $s\ge32$ and $d-s\ge60$, then the only positive semi-definite form of this kind is the trivial one, $|R^s\mu(x)|^2$ up to a factor (problem N041, \emph{What remains}). There the question is different from the Mateu--Prat--Verdera conjecture: the other homogeneous kernels may help; we have no result in this direction. For balanced measures on Cantor-type sets in which every cell has many well-spread children (problem N041, end of the section \emph{Our progress}) the answer is yes for every $s\in(0,d)$, again because the Riesz kernels alone suffice.
 
-\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md}.
+\noindent Complete proofs and audit records: \texttt{targets/riesz-square-function/AUDIT.md} and \texttt{targets/riesz-null-forms-integer/AUDIT.md}.
 
 \smallskip
 \noindent The proofs in this section were generated using Grok Bot using Grok Build.

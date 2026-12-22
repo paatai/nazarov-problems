@@ -29,6 +29,11 @@ that is a union of at most m intervals with m|E| ≤ c:
 
   M ≤ C n^{5/2} m^{1/2} exp{ C (m|E|)^{1/3} n } · m_E .
 
+**Corollary C2 (form without r).** There is an absolute constant C such that for every n ≥ 2, every n-term sum P, every measurable ∅ ≠ E ⊂ I and
+every δ ∈ (0,1/4] with |N_δ(E)| ≤ 1/128:
+
+  log(M/m_E) ≤ C n ( |N_δ(E)|^{1/2} + |E|/δ ) + C log(n/δ).
+
 **Theorem D (spread criterion).** There are absolute constants c, C such that for every n ≥ 2, every n-term sum P and every measurable
 E ⊂ I with 0 < |E| ≤ c and τ := Λ(P)|E|²/n ≤ c:
 

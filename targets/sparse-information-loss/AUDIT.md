@@ -12,12 +12,12 @@ Four precise versions of the question are answered: all operators together (1), 
 2. **Two weights: the cancellation is lost** (Theorems 2, 3; Propositions 1, 4). One pair of weights for which all T with T1 ∈ L^∞ and all martingale transforms are bounded, and a sparse operator is not. The difference between 𝒦₀ and the sparse operators consists of the BMO paraproducts and their adjoints. Mean oscillations do not repair the loss.
 3. **Two weights: how much** (Theorem 4). At most C(n,Λ)·r against 𝒦₀ if consecutive cubes have ratio ≤ 2^r or if every cube has ≤ 2^r children; the order is attained.
    **3b. Fixed modulus of continuity** (Supplement A). The order r belongs to the normalization by the Dini integral. For kernels with the modulus δt^δ the loss is at most C2^{C(Λ)δr}, and for some families and weights at least c2^{δr}.
-4. **One weight** (Theorem 5). At most CΛ(1 + log[w]_{A₂}) against ℳ; the logarithm is attained, also against 𝒦₀.
+4. **One weight** (Theorem 5). At most CΛ(1 + log[w]_{A₂}) against ℳ and against 𝒦₀; the logarithm is attained in both cases. All p: see the addendum.
 5. **One weight, the Hilbert transform alone** (Theorem S; the sharp form of Supplement B). ‖𝒜_𝒮‖_{L²(w)} ≤ CΛ[w]_{A₂}^{1/4}‖H‖_{L²(w)} and ≤ CΛ‖H‖^{3/2}_{L²(w)}; both exponents are attained.
 
 N028 is recorded as **partial**. The literature status stays UNCLEAR (no precise statement).
 
-**Two statements have passed only one check and are not recorded:** Theorem 5 (a) with the supremum over 𝒦₀, and Theorem 6 (maximal function). See the table below.
+**Two statements had passed only one check when this record was written (02:32 PT):** Theorem 5 (a) with the supremum over 𝒦₀, and Theorem 6 (maximal function). Both paper audits have checked them since, and they are on the sheet; see the addendum.
 
 ## Files
 
@@ -62,8 +62,8 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 | Theorem 4 | VALID, with fixes in the interpretation | VALID | Theorem 5 |
 | Theorem 5 (a), supremum over ℳ | VALID with C_n | VALID with an absolute constant; proof checked in the third reading | Theorem 7 (a) |
 | Theorem 5 (b) | VALID | VALID | Theorem 7 (b) |
-| **Theorem 5 (a), supremum over 𝒦₀** | VALID | **not in its file** | **no** |
-| **Theorem 6** | VALID | **not in its file**; only a remark on the dyadic analogue for ℳ | **no** |
+| **Theorem 5 (a), supremum over 𝒦₀** | VALID | **not in its file**; both paper audits: complete and correct | since 04:34 PT: text after Theorem 7 |
+| **Theorem 6** | VALID | **not in its file**, only a remark on the dyadic analogue for ℳ; both paper audits: complete and correct | since 04:34 PT: text after Theorem 7 |
 | Theorem 1 is equivalent to two-sided pointwise domination (Proposition M) | checked in the third reading | proved | one sentence |
 | Supplement A (fixed modulus) | proved there | checked by its author, VALID, second derivation | Proposition 6 |
 | Supplement B (H alone, exponent 1/6) | proved there | checked by its author, VALID; replaced by Theorem S | no |
@@ -79,7 +79,7 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 - **Known in substance:** Theorem 1 ([LN, Theorem 13.2] and smoothed sparse operators; Lacey 2016, Theorem D; one Banach function space: Rutsky 2016, Nieraeth 2026). Proposition 1 follows at once from David–Journé; its dyadic analogue is due to Fragkiadaki and Holmes Fay (Rev. Mat. Iberoam. 39 (2023), Section 2.3; found by the blind reconstruction, read at the source).
 - **Known for the Hilbert transform alone:** boundedness for two weights without boundedness of sparse operators (Lacey–Sawyer–Uriarte-Tuero 2012, Section 10; Reguera–Scurry 2013, Theorem 1.9).
 - **New as far as we can tell:** Theorems 2 and 3 (one pair of weights for all these operators at once), Proposition 4, Theorems 4 and 5.
-- Supplement A and Theorem S: new as far as we can tell. The upper bound in Theorem S uses the argument of Hytönen and Pérez for mixed bounds (Anal. PDE 6 (2013), Theorem 1.3); they also show that [w]_{A₂} ≤ C‖T‖_{L²(w)} is false for every T (their (1.5)). A form of [σ]_{A_∞} ≤ C‖H‖ with integrals over 2I goes back to Fujii (1978; quoted by Tsutsui, Proc. Japan Acad. 90 (2014), Remark 2.3; Fujii's paper itself was not accessible). The idea of masses at the zeros of Hγ: Lacey–Sawyer–Uriarte-Tuero, Reguera–Scurry. For X = L²(w), T = H, Theorem S improves ‖𝒜_𝒮‖ ≤ C‖T‖² of Nieraeth (Theorem A).
+- Supplement A and Theorem S: new as far as we can tell. The upper bound in Theorem S uses the argument of Hytönen and Pérez for mixed bounds (Anal. PDE 6 (2013), Theorem 1.3); they also show that [w]_{A₂} ≤ C‖T‖_{L²(w)} is false for every T (their (1.5)). A form of [σ]_{A_∞} ≤ C‖H‖ with integrals over 2I goes back to Fujii (1978; quoted by Tsutsui, Proc. Japan Acad. 90 (2014), Remark 2.7, in his preprint 2.3; Fujii's paper itself was not accessible). The idea of masses at the zeros of Hγ: Lacey–Sawyer–Uriarte-Tuero, Reguera–Scurry. For X = L²(w), T = H, Theorem S improves ‖𝒜_𝒮‖ ≤ C‖T‖² of Nieraeth (Theorem A).
 - Theorem 5 answers a remark of Fragkiadaki and Holmes Fay: martingale transforms alone control sparse operators on L²(w) up to one logarithm, and not without it.
 
 ## Open
@@ -87,7 +87,7 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 - One operator other than H on one weight, for instance one Riesz transform for n ≥ 2.
 - The pairs of weights for which all operators of 𝒦₀ are bounded.
 - The exact exponential rate for a fixed Hölder modulus (between 2^{δr} and 2^{C(Λ)δr}).
-- Theorems 5 and S for p ≠ 2; matrix weights.
+- Theorem S for p ≠ 2 (Theorem 5 is settled for all p, see the addendum); matrix weights; items 2–5 for m-linear operators, m ≥ 2.
 
 ## Recorded
 
@@ -96,3 +96,16 @@ Where the proofs of the later items are: Supplement A: `audit_hostile_A.md`, Sec
 22 December 2026, 02:50 PT: items 3b and 5 added to the sheet (Proposition 6, Theorem 8), to the index entry, log, progress and openness files.
 
 22 December 2026, 03:21 PT: paper `paper/sparse-information-loss/`, draft 1, not yet audited. It contains Theorem 5 (a) for 𝒦₀ and Theorem 6 with complete proofs; its `STATUS.md` asks both paper auditors to check them.
+
+## Addendum (22 December 2026, 04:34 PT): the paper is final
+
+`paper/sparse-information-loss/` (26 pages, `main.tex` md5 eaf16e99c44e3de667e6dea1eacea7c2) passed two independent paper audits (`AUDIT_paper_1.md`, `AUDIT_paper_2.md`: ACCEPT WITH FIXES, all proofs complete and correct; the one major point concerned credit). It contains complete proofs of items 1–5.
+
+*Checked again there:* Theorem 5 (a) for 𝒦₀ and Theorem 6 (maximal function) by both paper audits; with the hostile audit these are three checks.
+
+*New in the paper, not in the reports of this folder.* Each of these statements was found in a paper audit and has one proof and one independent line-by-line check (`paper/sparse-information-loss/SECOND_CHECK_optional.md`):
+1. **All p** (Theorem 7 of the paper): Theorem 5 and Theorem 6 hold for all 1 < p < ∞, with [w]_{A_p} in place of [w]_{A₂}.
+2. **Dependence on Λ** (Remark 6.2 of the paper): in item 3b the exponent C(Λ)δr has to grow linearly in Λ, and in item 3 C(n,Λ) ≥ c_nΛ.
+3. **One-sided operators** (Remark 9.4 of the paper): for K(x,y) = 0, y > x, the loss on one weight in A₂ can be [w]^{1/2}, so item 5 does not hold for every single operator.
+
+*Credits added on the sheet and in the paper:* one-sided operators (Aimar, Forzani and Martín-Reyes 1997; Green, Petrov and Wick, arXiv:2511.23313; Lerner, arXiv:2612.03762; Wu and Xie, arXiv:2612.10151); the result of Rutsky (2016) for operators from X to Y.

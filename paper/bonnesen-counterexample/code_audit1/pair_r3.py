@@ -1,6 +1,6 @@
 # Curated by Paata Ivanisvili
 """Independent numerical construction of a pair K_1, K_2 in R^3 (d = 3, m = 1/2) with the same functions M and P (paper audit 1).
-K_1: H_1 = 1 + sum_j h_j y^{2j+1}, j = 1..4, with double precision numbers h_j (exact by definition), from the family (6.7) of the paper with
+K_1: H_1 = 1 + sum_j h_j y^{2j+1}, j = 1..4, with double precision numbers h_j (exact by definition), from the family (6.6) of the paper with
 Delta(w) = w (w-1)^2 (w-b); mu and lambda are solved numerically such that T(y0) = y0, T'(y0) = 1.
 K_2: p^2(+-y) = p_1^2(+-y) +- zeta(y), zeta piecewise polynomial (Chebyshev coefficients in double-double arithmetic) on graded panels in [y0,1].
 Residuals are computed in double-double arithmetic (about 31 digits), the Jacobian (formula of Lemma 3.3) in double precision."""

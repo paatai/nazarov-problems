@@ -1,6 +1,6 @@
 Curated by Paata Ivanisvili
 
-# N067(b): the exact order of the tail of M (basins that meet at a local maximum). Ideas, 22 December 2026, 03:52–04:45 PT
+# N067(b): the exact order of the tail of M (basins that meet at a local maximum). Ideas, 22 December 2026, 03:52–04:30 PT
 
 Known before: e^{-C m log m} <= P0{M >= m} <= C e^{-cm} (`targets/basin-counts-chains`). Question here: is the factor log m needed?
 

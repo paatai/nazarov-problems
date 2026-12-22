@@ -1,9 +1,10 @@
 """Numerical evidence only (double precision).
+(0) the closed form of Lemma 6 against quadrature for d = 2, 3, 4, 5 and non-integer exponents.
 (1) psi-hat_l(tau) of the three certificates by direct quadrature of the DEFINITION
        int_R int_{S^{d-1}} Phi(e^t, e^-t, 2cosh t - 2 w.e) P_l(w.e) e^{-i tau t} dsigma dt
-    compared with the closed form (Lemma 5) times the exact polynomial h_l(tau^2) of verify_certificates.py.
-(2) the averaging of Section 3 for a non-integer dimension j: A T_s = const T_{s0}; Gaussian test of the invariance of
-    the measure m_j under permutations of the vertices 0, a, b; non-negativity of the coefficients c_{l'}(l,tau).
+    compared with the closed form (Lemma 7) times the exact polynomial h_l(tau^2) of verify_certificates.py.
+(2) the averaging of Section 4 for a non-integer dimension j: A T_s = const T_{s0}; Gaussian test of the invariance of
+    the measure G_j under permutations of the vertices 0, a, b; non-negativity of the coefficients c_{l'}(l,tau).
 """
 import json
 import math
@@ -28,6 +29,28 @@ def legendre(l, c, d):
         return np.cos(l * np.arccos(c))
     lam = (d - 2) / 2
     return eval_gegenbauer(l, lam, c) / eval_gegenbauer(l, lam, 1.0)
+
+
+def part0():
+    worst = 0
+    for s, d, a in ((1.3, 2, (0.3, 0.25, 0.15)), (1.5, 3, (0.6, 0.5, 0.4)), (2.2, 4, (0.8, 0.55, 0.45)), (3.0, 5, (0.7, 0.7, 0.6))):
+        al, be, ga = a
+        de = d - s
+        th, wth = panels(np.r_[0, np.geomspace(1e-8, np.pi, 26)], 16)
+        t, wt = panels(np.r_[0, np.geomspace(1e-8, 300, 34)], 16)
+        area = 2 * np.pi ** ((d - 1) / 2) / math.gamma((d - 1) / 2)
+        for l, tau in ((0, 0.0), (1, 0.0), (2, 1.3), (3, 2.1), (6, 0.4)):
+            num = 0
+            for sg in (1, -1):
+                T = sg * t[:, None]
+                D2 = 4 * np.sinh(T / 2) ** 2 + 4 * np.sin(th[None, :] / 2) ** 2
+                num += (wt[:, None] * wth[None, :] * np.exp(-(al - be) * T - 1j * tau * T) * D2 ** (-ga)
+                        * legendre(l, np.cos(th), d)[None, :] * np.sin(th)[None, :] ** (d - 2)).sum() * area
+            ex = np.pi ** (d / 2) * np.exp(gammaln(d / 2 - ga) - gammaln(ga)
+                 + loggamma((l + de) / 2 - be + 0.5j * tau) + loggamma((l + de) / 2 - al - 0.5j * tau)
+                 - loggamma((l + s) / 2 + be - 0.5j * tau) - loggamma((l + s) / 2 + al + 0.5j * tau))
+            worst = max(worst, abs(num - ex) / abs(ex))
+    print(f"(0) Lemma 6, 20 cases with d = 2, 3, 4, 5: largest relative deviation {worst:.1e}")
 
 
 def part1():
@@ -67,7 +90,7 @@ def part1():
             ex = float(h) * math.exp(lg - area - off)
             worst = max(worst, abs(num - ex) / size)
             line.append(f"({l},{tau:g}): {num / size:.3e}/{ex / size:.3e}")
-        print(f"({s},{d}) quadrature/closed form, relative to the sum of absolute values: " + "; ".join(line))
+        print(f"(1) ({s},{d}) quadrature/closed form, relative to the sum of absolute values: " + "; ".join(line))
         print(f"     largest difference {worst:.1e}")
 
 
@@ -92,7 +115,7 @@ def part2():
     print("(2) A T_s / T_{s0}:", [round(float(avg(lambda P, Q, R: T(P, Q, R, s), *x) / T(*x, s0)), 6) for x in tri])
     ab = rr ** 2 + qq ** 2 - 2 * rr * qq * cosf
     g = lambda x, y_, z: (WW * np.exp(-x * rr ** 2 - y_ * qq ** 2 - z * ab)).sum() * (x * y_ + y_ * z + z * x) ** (j / 2)
-    print("    int exp(-x|a|^2-y|b|^2-z|a-b|^2) dm_j * (xy+yz+zx)^(j/2):",
+    print("    int exp(-x|a|^2-y|b|^2-z|a-b|^2) dG_j * (xy+yz+zx)^(j/2):",
           [round(float(g(*x)), 7) for x in ((1, 1, 1), (1, 2, 0.5), (2, 0.5, 1), (0.5, 1, 2), (3, 0.2, 0.4), (0.2, 0.4, 3))])
     c, wc = np.polynomial.legendre.leggauss(12)
     for l, tau in ((0, 0.0), (1, 0.0), (2, 0.0), (2, 1.5), (3, 1.0)):
@@ -105,5 +128,6 @@ def part2():
 
 
 if __name__ == "__main__":
+    part0()
     part1()
     part2()

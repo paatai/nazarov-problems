@@ -97,7 +97,7 @@ The bibliographic data of the published papers agree with the DOI registry. Not 
 
 *Statement.* Assume (1.1), a moment of order 6, no atoms, and the symmetries of the square. Then (a) the crossing probabilities of [0,ϱs]×[0,s] lie between c(ϱ) and 1 − c(ϱ) for **all** s > 0, where c(ϱ) depends only on ϱ and c₂/c₁; (b) almost surely all nodal domains and all level lines are bounded; (c) if |κ(x)| ≤ C|x|^{-β} with some β > 2 (and the derivatives of order at most 2 tend to 0), then P{diam G₀ > R} ≤ C′(log R)^{-c′}.
 
-*What is gained.* Theorem 6(a) needs β > 4 and holds for large s only. In the optional theorem (a) and (b) need no decay and no density of ρ near 0, and (b) does not use Severo's theorem. New examples are additive fields g₁(x₁) + g₂(x₂) with arbitrarily slow decay.
+*What is gained.* Theorem 6(a) needs β > 4 and holds for large s only. In the optional theorem (a) and (b) need no decay and no density of ρ near 0, and (b) does not use Severo's theorem. New examples are additive fields g₁(x₁) + g₂(x₂) with (1.1), where g₁ and g₂ have the same law; the decay can be arbitrarily slow.
 
 *Proof.* The method of Köhler-Schindler and Tassion with Theorem 7 in place of the FKG inequality. The exponent c₂/c₁ in Theorem 7 does not depend on the scale, and their argument uses positive association only finitely many times per scale and once more between two scales; so it goes through. The points to check first are Lemma 9.2 (corridors), Lemma 9.3 (two scales) and (9.2) (the event E is increasing). If the theorem is accepted, Lemmas 8.1–8.6 can be dropped: Theorem 6(b) follows with the scales s_i = 4^i.
 
