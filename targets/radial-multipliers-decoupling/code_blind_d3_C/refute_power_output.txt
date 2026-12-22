@@ -51,3 +51,4 @@ cantor     extra=None s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  
 cantor     extra=None s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.103 (fresh)=  0.973
 lattice2   extra=0.5 s=1.0 p=1.450 N=  16 #P=   16 L=   16.0 max ratio (fit)=  0.997 (fresh)=  0.998
 lattice2   extra=0.5 s=1.0 p=1.450 N=  64 #P=   64 L=   64.0 max ratio (fit)=  1.030 (fresh)=  1.004
+lattice2   extra=0.5 s=1.0 p=1.450 N= 256 #P=  256 L=  256.0 max ratio (fit)=  1.048 (fresh)=  0.973

@@ -3,3 +3,4 @@
    (1+r^2)^(-0.6) exp(-r/6) -0.15398739638570275 -0.09861574749299377
 (2) three-dimensional grid, I / int g^3
    one Gaussian (exact value -0.4444) -0.4465
+   two equal Gaussians -0.7485
