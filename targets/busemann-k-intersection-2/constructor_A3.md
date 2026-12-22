@@ -57,3 +57,51 @@ Plancherel's formula. For bodies of revolution in R^5 and k = 2 it becomes a one
 int_0^infty |W|^{5/2} dtau <= C ( int_0^infty g^{5/3} r^3 dr )^{3/2} for g >= 0, with equality for g = (a+r^2)^{-3/2}. I have not proved it. (Numerical check of (4): `code_A2/check_radon.py`, agreement to 1e-6
 with the harmonic expansion when the quadrature is fine enough.)
 
+## 3. Monotone iteration K -> I_kK
+
+Let 0 < k < n/2, p = n/(n-k), q = n/k, Lambda, R(f) as in `constructor_A2.md`, and T(f) = |Lambda f|^{q-2} Lambda f for real even f in L^p(S), f not 0.
+
+**Proposition G.** (a) R(T(f)) >= R(f). If equality holds, then T(T(f)) is a multiple of f. (b) If I_kK and I_k(I_kK) exist, then
+|I_k(I_kK)| / |I_kK|^{(n-k)/k} >= |I_kK| / |K|^{(n-k)/k}, and if equality holds, then I_k(I_kK) is a dilate of K.
+*Proof.* (a) Since (q-1)p = q, ||T(f)||_p = ||Lambda f||_q^{q-1}. Lambda is self-adjoint, so by Hoelder's inequality
+||Lambda f||_q^q = int (Lambda f) T(f) = int f Lambda T(f) <= ||f||_p ||Lambda T(f)||_q. Divide by ||f||_p ||T(f)||_p = ||f||_p ||Lambda f||_q^{q-1}. Equality in Hoelder's inequality means that
+|Lambda T(f)|^{q-2} Lambda T(f) is a multiple of f. (b) For f = rho_K^{n-k} and L = I_kK, Lambda f is a positive multiple of rho_L^k and T(f) of rho_L^{n-k}; so (a) is the claim. []
+
+So the conjecture for (n,k) follows if every K (or every f in L^p(S)) is attracted by the ellipsoids: by Theorem C', if a subsequence of T^j(f)/||T^j(f)||_p converges in L^p(S) to a multiple of f_E, then
+R(f) <= lim R(T^j(f)) = 1. For k = 1 compare the results on fixed points and local attraction for the intersection body operator (Milman, Shabelman and Yehudayoff, arXiv:2408.08171).
+Two numerical facts (evidence only): (1) (n,k) = (5,2), bodies of revolution, in logarithmic chart coordinates (Section 2) on intervals of length 32 to 64: from 60 random starts, also signed ones and starts with
+log R near -0.5, the iteration converged to the ellipsoid profile, and the best value found stayed below the exact value for ellipsoids (`code_A2/zonal52_line.py`). (2) O(a) x O(b)-invariant functions, 120 harmonics,
+(5,2) with (a,b) = (1,4), (2,3); (7,3) with (2,5), (3,4); (8,3) with (3,5), (4,4); (7,2) with (3,4); 20 starts each, half of them signed: R converged to 1.00000000 in all 140 runs and never decreased by more than
+rounding (`code_A2/power_symmetric.py`). So for these classes no counterexample exists on the numerical level, even for signed functions.
+
+## 4. Theorem H: the ellipsoids attract nearby bodies under K -> I_kK, in the volume metric
+
+**Theorem H.** Let n >= 2 and 0 < k < n/2. There is delta_0 > 0 such that for every real even f in L^p(S) with dist(f) <= delta_0 (dist as in Theorem C'): dist(T^j(f)) -> 0 and R(T^j(f)) -> 1 as j -> infty.
+In particular, if K is an origin-symmetric star body with d(K) small and all iterates I_k^jK exist (for k = 1 they always do), then d(I_k^jK) -> 0 as j -> infty.
+
+For k = 1 and bodies close to a ball in the Banach-Mazur distance, convergence is a theorem of Fish, Nazarov, Ryabogin and Zvavitch (arXiv:1003.4056). Theorem H needs only that |K triangle E| is small, and covers all
+0 < k < n/2. The linear part of T^2 at 1 has the eigenvalues (m_j/m_1)^2, j >= 1: 1 on H_2 (ellipsoids) and at most theta_0 = ((2+k)/(2+n-k))^2 < 1 on the higher harmonics; for k = 1 the gap 1 - theta_0 =
+(n-2)(n+4)/(n+1)^2 is the one computed in arXiv:2607.09412.
+
+*Proof.* C, c depend on n, k. s := min{1, q-2} > 0; note (q-1)p = q and 1+s <= q-1 = q/p.
+(1) *Equivariance.* T(af) = sgn(a)|a|^{q-1} T(f), and T(pi_Af) = |det A|^{q-1} pi_{A^{-T}} T(f): the transform of f_[k] o A^{-1} is |det A| (f_[k])^ o A^T, and the (q-1)-st power of a function of degree -k has
+degree -(n-k). So dist(T(pi_Af)) = dist(T(f)), and T maps multiples of f_E to multiples of f_{E'}.
+(2) *Expansion of T.* For real u, |T(1+u) - 1| <= C(|u| + |u|^{q-1}) and T(1+u) = 1 + (q-1)u + r(u), |r(u)| <= C|u|^{1+s}, where T(1+u) = |1+u|^{q-2}(1+u). With u = Lambda h and Lemma 1,
+||T(1+h) - 1||_p <= C ||h||_p for ||h||_p <= 1 (use || |u|^{q-1} ||_p = ||u||_q^{q-1}), and ||r(Lambda h)||_p <= C ||Lambda h||_q^{1+s} <= C ||h||_p^{1+s} ((1+s)p <= q). Applying this twice,
+T^2(1+h) = 1 + (q-1)^2 Lambda^2 h + r_2,  ||r_2||_p <= C ||h||_p^{1+s}.
+(3) *The orbit stays near the ellipsoids.* By (1), (2) and Lemma 3 of part 2, dist(T(f)) <= C_2 dist(f) if dist(f) is small. Also R(1+h) >= (1 - ||Lambda h||_q)/(1 + ||h||_p) >= 1 - C||h||_p, so
+log(1/R(f)) <= C_3 dist(f) for small dist(f). Let delta, c be the constants of Theorem C', and let delta_1 <= delta/C_2 be small (to be fixed below). If dist(f) <= delta_0 with C_3 delta_0 <= c delta_1^2 and
+delta_0 <= delta_1, then dist(T^jf) <= delta_1 for all j: if this holds for j, then dist(T^{j+1}f) <= delta, and by Theorem C' and Proposition G c dist(T^{j+1}f)^2 <= log(1/R(T^{j+1}f)) <= log(1/R(f)) <= c delta_1^2.
+(4) *Almost fixed points.* R_j = R(T^jf) increases to a limit in (0,1], so theta_j = R_j/R_{j+1} -> 1. Let g_j = T^jf/||T^jf||_p. In the proof of Proposition G, int g_j Lambda T(g_j) = theta_j ||Lambda T(g_j)||_q. So g_j and the unit
+vector w_j = T^2(g_j)/||T^2(g_j)||_p, dual to Lambda T(g_j)/||Lambda T(g_j)||_q, satisfy ||(g_j + w_j)/2||_p >= (1+theta_j)/2 -> 1, and by uniform convexity of L^p ||g_j - w_j||_p -> 0.
+(5) *Normal form.* By (3) and Lemma 3 of part 2, g_j = a_j pi_{A_j}(1+h_j), ||h_j||_p <= C delta_1, h_j orthogonal to H_0 + H_2. By (1), T^2(g_j) = c_j pi_{A_j} T^2(1+h_j) with c_j > 0 (A^{-T} twice is A). Since
+||pi_A g||_p = |det A|^{1/p} ||g||_p, (4) gives numbers lambda_j > 0 with || (1+h_j) - lambda_j T^2(1+h_j) ||_p -> 0. By (2), 1 + h_j - lambda_j (1 + (q-1)^2 Lambda^2 h_j + r_{2,j}) -> 0 in L^p.
+Integrating (int h_j = int Lambda^2 h_j = 0) we get lambda_j = 1 + O(||h_j||_p^{1+s}) + o(1). So, with M := (q-1)^2 Lambda^2,
+(I - M) h_j = O(||h_j||_p^{1+s}) + o(1) in L^p(S).
+(6) *Conclusion.* M is compact on L^p(S) (even functions): Lambda maps L^p into L^2 (Lemma 1), Lambda is compact on L^2 (|m_j| -> 0), and L^2 is in L^p. Let Y be the closed subspace of h with int hY = 0 for Y in
+H_0 + H_2; Y is invariant under M, and the projection Q onto Y along H_0 + H_2 is bounded and commutes with M. If Mh = h with h in Y, then h is smooth, and it lies in the sum of the H_{2j} with (q-1)^2 m_j^2 = (m_j/m_1)^2 = 1,
+that is, in H_2 (note (q-1)|m_1| = 1, and (q-1)^2 m_0^2 = (q-1)^2 > 1); so h = 0. By the Fredholm alternative I - M is invertible on Y. Apply Q to (5): ||h_j||_p <= C ||h_j||_p^{1+s} + o(1). If delta_1 is small,
+C ||h_j||_p^s <= 1/2, so ||h_j||_p -> 0. Hence dist(T^jf) = dist(1+h_j) -> 0 and R(T^jf) = R(1+h_j) -> 1.
+For star bodies: dist(f_K) <= d(K)^{1/p}, T(f_K) is a positive multiple of f_{I_kK} if I_kK exists, and d(K) <= C dist(f_K) for small dist (part 2, Section 3). []
+
+*Corollary.* If the orbit T^j(f) of some f enters the delta_0-neighbourhood of Theorem H, then R(f) <= 1; so the conjecture holds for every star body K whose orbit comes close to an ellipsoid in volume.

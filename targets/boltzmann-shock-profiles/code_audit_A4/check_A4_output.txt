@@ -1,0 +1,9 @@
+(1) int beta_1 dt/(6r/c) <= 0.456
+(2) k_N/bound <= 1.000, integral/bound <= 0.906, k_N eps/(2N) <= 0.606
+(3) max of (|c_1|+|g|/2)/sqrt S = 1.0000 (<=1)
+(4) min over v of the mean of |g|(tau-4/(n|g|))_+ over the angle: 1.087 (>=0.125)
+(5) Jacobian error 1.9e-10, inversion |y|=|p|^2/(p.sigma) error 5.8e-14
+(6) 14.6750 = 14.6931
+(7) K=1e+01: a spike can maintain itself only if its mass is at least 0.117 (independent of K)
+(7) K=1e+03: a spike can maintain itself only if its mass is at least 0.117 (independent of K)
+(7) K=1e+05: a spike can maintain itself only if its mass is at least 0.117 (independent of K)

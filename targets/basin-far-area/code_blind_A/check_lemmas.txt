@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+orthonormality of (xi_k^w)_k: error 3.1e-14 ; covariance of two frames against the formula: error 1.7e-13
+Lemma 2.1: max of log|cov| + |w-w'|^2/4 for |w-w'| >= 10a: -20.4 <= 0
+Lemma 2.4, segments: min of v on |z| <= a: 0.1870 >= 1/8 ; max of v on |z| = 4a: -0.0335 <= 0 ; log(3/2)/log 24 = 0.12758
+Section 3: 1/200 + 9/400 = 0.02750 <= 1/36 = 0.02778 ; 1/36 - 0.99/8 = -0.09597 <= -1/12 = -0.08333
+Section 2.5: 1.2 sqrt(e/10) = 0.6256 <= 0.63 ; 1/(1-0.63) = 2.703 <= 2.8 ; -10 log 0.63 = 4.620 >= 4.6

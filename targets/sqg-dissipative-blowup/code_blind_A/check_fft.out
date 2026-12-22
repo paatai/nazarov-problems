@@ -1,0 +1,8 @@
+(A) error of (2.1): 5.1e-14   eigenvalues [ 2.73861279+0.j -2.73861279+0.j]  sqrt(c)|xi| = 2.73861278752583
+(B) sup|u.grad theta|: equal wave numbers 6.9e-13, different wave numbers 0.22
+(C),(D): |xi|, interaction/(c|xi|) for lambda=0.8 (times |xi| lambda), self-interaction/|xi| for l=0.8 (times |xi| l)
+     5   0.5774 (2.310)  [single term: 0.994]    0.1237 (0.495)
+    10   0.3390 (2.712)  [single term: 0.999]    0.0816 (0.653)
+    20   0.2155 (3.448)  [single term: 0.999]    0.0436 (0.697)
+    40   0.1216 (3.893)  [single term: 1.000]    0.0142 (0.455)
+    80   0.0609 (3.896)  [single term: 1.000]    0.0039 (0.251)

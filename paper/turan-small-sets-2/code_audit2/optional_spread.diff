@@ -1,0 +1,33 @@
+--- a/main.tex	2026-12-22 13:41:54.261778641 +0000
++++ b/main.tex	2026-12-22 13:43:33.061806946 +0000
+@@ -38,7 +38,7 @@
+ \keywords{Tur\'an's lemma, exponential sums, Remez inequality, exceptional sets of small measure, Nazarov's problem}
+ 
+ \begin{abstract}
+-F.~Nazarov asked whether there is a function $B$ with $B(x)\to0$ as $x\to0$ such that $\sup_I|P|\le e^{B(|E|)n+o(n)}\sup_{I\setminus E}|P|$ for every exponential sum $P$ with $n$ real frequencies and every measurable subset $E$ of $I=[0,1]$. We prove this, without any condition on the frequencies, for exceptional sets that are sparse at one scale: for some $\delta$ much larger than $|E|$, the $\delta$-neighbourhood of $E$ still has small measure. In particular the inequality holds for unions of at most $m$ intervals as long as $m|E|\to0$, with a rate that depends only on $m|E|$. For arbitrary measurable sets $E$ we prove it under the condition $\Lambda|E|^2\le\varphi(n)$ for any fixed $\varphi(n)=o(n)$, where $\Lambda$ is the difference between the largest and the smallest frequency of $P$. We also show that the question is equivalent to its two-sided version at the centre of an interval, and that the exceptional sets of a family of counterexamples must have at least a constant times $|E|^{-1}$ dense spots that are spread over $I$. The question remains open. The main tool is a Tur\'an-type inequality for exponential sums on a lattice with holes, which we use with a random dilation of the lattice.
++F.~Nazarov asked whether there is a function $B$ with $B(x)\to0$ as $x\to0$ such that $\sup_I|P|\le e^{B(|E|)n+o(n)}\sup_{I\setminus E}|P|$ for every exponential sum $P$ with $n$ real frequencies and every measurable subset $E$ of $I=[0,1]$. We prove this, without any condition on the frequencies, for exceptional sets that are sparse at one scale: for some $\delta$ much larger than $|E|$, the $\delta$-neighbourhood of $E$ still has small measure. In particular the inequality holds for unions of at most $m$ intervals as long as $m|E|\to0$, with a rate that depends only on $m|E|$. For arbitrary measurable sets $E$ we prove it under the condition $\Lambda|E|^2\le\psi(|E|)\,n+\varphi(n)$ for any fixed $\psi$ with $\psi(x)\to0$ as $x\to0$ and any fixed $\varphi(n)=o(n)$, where $\Lambda$ is the difference between the largest and the smallest frequency of $P$. We also show that the question is equivalent to its two-sided version at the centre of an interval, and that the exceptional sets of a family of counterexamples must have at least a constant times $|E|^{-1}$ dense spots that are spread over $I$. The question remains open. The main tool is a Tur\'an-type inequality for exponential sums on a lattice with holes, which we use with a random dilation of the lattice.
+ \end{abstract}
+ 
+ \maketitle
+@@ -145,17 +145,17 @@
+ \end{equation}
+ \end{theorem}
+ 
+-This is non-trivial if $|E|$ is small and $\Lambda(P)|E|^2$ is much smaller than $n$. If $\varphi\colon\mathbb N\to[0,\infty)$ satisfies $\varphi(n)=o(n)$, then for $\Lambda(P)|E|^2\le\varphi(n)$ the right side of \eqref{eq:spread} is at most
++This is non-trivial if $|E|$ is small and $\Lambda(P)|E|^2$ is much smaller than $n$. Let $\psi\colon(0,1]\to[0,\infty)$ and $\varphi\colon\mathbb N\to[0,\infty)$ satisfy $\psi(x)\to0$ as $x\to0$ and $\varphi(n)=o(n)$. If $\Lambda(P)|E|^2\le\psi(|E|)\,n+\varphi(n)$, then $\tau^{1/12}\le\psi(|E|)^{1/12}+(\varphi(n)/n)^{1/12}$, and the right side of \eqref{eq:spread} is at most
+ \[
+-e^{C|E|^{1/6}n+\eps_n}\nrm P{I\setminus E},\qquad\eps_n=\log(Cn^{7/2})+C\Bigl(\frac{\varphi(n)}n\Bigr)^{1/12}n=o(n).
++\exp\bigl\{C\bigl(|E|^{1/6}+\psi(|E|)^{1/12}\bigr)n+\eps_n\bigr\}\nrm P{I\setminus E},\qquad\eps_n=\log(Cn^{7/2})+C\Bigl(\frac{\varphi(n)}n\Bigr)^{1/12}n=o(n).
+ \]
+ This proves the following corollary.
+ 
+ \begin{corollary}\label{cor:spread}
+-Let $\varphi\colon\mathbb N\to[0,\infty)$ with $\varphi(n)=o(n)$. Then Problem~Q holds on the class of pairs with $\Lambda(P)|E|^2\le\varphi(n)$, with $B(x)=Cx^{1/6}$ and an absolute constant $C$.
++Let $\psi\colon(0,1]\to[0,\infty)$ with $\psi(x)\to0$ as $x\to0$, and let $\varphi\colon\mathbb N\to[0,\infty)$ with $\varphi(n)=o(n)$. Then Problem~Q holds on the class of pairs with $\Lambda(P)|E|^2\le\psi(|E|)\,n+\varphi(n)$, with $B(x)=C(x^{1/6}+\psi(x)^{1/12})$ and an absolute constant $C$.
+ \end{corollary}
+ 
+-In \cite[Corollary~3.2]{Iv1} the condition is $\Lambda(P)|E|\le\varphi(n)$. We did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
++For example, for every fixed $a<2$ Problem~Q holds on the class of pairs with $\Lambda(P)\le|E|^{-a}n$. In \cite[Corollary~3.2]{Iv1} the conditions are $\Lambda(P)\le K(n-1)$ with a constant $K$, and $\Lambda(P)|E|\le\varphi(n)$. We did not try to find the best exponents in \eqref{eq:intervals} and \eqref{eq:spread}.
+ 
+ Finally, Theorems~\ref{thm:nbhd} and~\ref{thm:spread} restrict the exceptional sets in a family of counterexamples. If Problem~Q has a negative answer, then there are $c_0\in(0,1]$, numbers $n_\nu\to\infty$, sums $P_\nu\in\cE_{n_\nu}$ and measurable sets $E_\nu\subset I$ with $0<|E_\nu|\to0$ such that $\nrm{P_\nu}I>e^{c_0n_\nu}\nrm{P_\nu}{I\setminus E_\nu}$ for all $\nu$, and conversely; see \cite[Lemma~1.1]{Iv1}. We call such a sequence a \emph{family of counterexamples with rate $c_0$}. The following theorem applies to all but finitely many of its members.
+ 

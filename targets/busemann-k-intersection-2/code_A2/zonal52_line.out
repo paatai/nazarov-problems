@@ -53,3 +53,23 @@ start 50 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.17e-
 start 51 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.08e-01, end log(R/R_ell)=+4.001e-06 after 2735 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [168s]
 start 52 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.98e-01, end log(R/R_ell)=+3.877e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [171s]
 start 53 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.93e-01, end log(R/R_ell)=+3.867e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [174s]
+start 54 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -8.46e-02, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [178s]
+start 55 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -1.51e-02, end log(R/R_ell)=+3.974e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [181s]
+start 56 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -7.85e-02, end log(R/R_ell)=+3.806e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.6e-03 [185s]
+start 57 kind 0 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.61e-01, end log(R/R_ell)=+4.001e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [188s]
+start 58 kind 1 (0 near ellipsoid, 1 random >=0, 2 random signed): start -4.01e-01, end log(R/R_ell)=+3.820e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [191s]
+start 59 kind 2 (0 near ellipsoid, 1 random >=0, 2 random signed): start -2.78e-01, end log(R/R_ell)=+3.848e-06 after 2999 steps, L^p dist to ellipsoid=1.7e-03, min f/max f=-1.5e-03 [195s]
+largest log(R/R_ellipsoid) = +4.001e-06
+discretized ratio of the ellipsoid: exp(0.63493757)
+h=0.100 excess over discretized ellipsoid ratio: 3.62e-06 -8.24e-06 -9.02e-06   R0=0.63493757
+discretized ratio of the ellipsoid: exp(0.63511940)
+h=0.050 excess over discretized ellipsoid ratio: 3.75e-06 -5.08e-06 -5.87e-06   R0=0.63511940
+discretized ratio of the ellipsoid: exp(0.63518072)
+h=0.025 excess over discretized ellipsoid ratio: 4.19e-06 -1.85e-06 -8.30e-06   R0=0.63518072
+exact log-ratio of the ellipsoid on the whole line: 0.63561077
+discretized ratio of the ellipsoid: exp(0.63511940)
+L=16 h=0.05: discretized ellipsoid 0.63511940, best found 0.63512315, best minus exact -4.88e-04
+discretized ratio of the ellipsoid: exp(0.63550611)
+L=24 h=0.05: discretized ellipsoid 0.63550611, best found 0.63550616, best minus exact -1.05e-04
+discretized ratio of the ellipsoid: exp(0.63551325)
+L=32 h=0.05: discretized ellipsoid 0.63551325, best found 0.63551330, best minus exact -9.75e-05

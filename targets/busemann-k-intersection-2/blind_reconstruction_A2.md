@@ -4,6 +4,7 @@ Curated by Paata Ivanisvili
 
 **Statements:** `blind_statements_A2.md` (md5 `33e02c49e8eafa1238049942e9d1726e`), claims C1, C2, C3 and the question on the exponent 2.
 **Files read for this part:** the statements file and `RULES_BLIND2.md`. The hints `blind_hints_A2.md` were not opened. From my work on part 1 I also knew the introduction of `paper/busemann-k-intersection/main.tex` (allowed) and my own report `blind_reconstruction_A.md`; no result of part 1 is used below.
+After the proofs were on file (05:34 PT) I also looked at the list of statements and the review of earlier results in that paper, for Section 11.
 **Not opened:** constructor files, sketches, notes, audit files, the sheet N118, other folders under `targets/`, git history.
 
 ## Verdicts
@@ -163,17 +164,23 @@ If C1 or C2 held with an exponent s < 2, we would have cε^s ≤ Cε² for all s
 
 ## 10. Numerical tests (evidence only)
 
-`code_blind_A2/test_local.py`, output `test_local_output.txt` (zonal functions, spherical harmonics up to degree 998).
+`code_blind_A2/test_local.py`, output `test_local_output.txt` (zonal functions with spherical harmonics up to degree 998, except the test on the circle).
 - Second variation: (q−1)λ_1²/(p−1) = 1 to 12 digits, and −log R(1+εY)/ε² for zonal Y ∈ H_4 agrees with the formula in Section 8 (6 pairs (n, k)).
-- 4501 functions in the normal form of Lemma 1 with ‖φ‖_p < 0.35, smooth ones and narrow spikes or dents with |φ| up to 26: always R < 1. The smallest value of −log R/‖φ‖_p² is 0.07–0.13, close to and slightly below the limit value for H_4; the smallest value of −log R/∫min(φ²,|φ|^p) is 0.05–0.12.
+- 4501 functions in the normal form of Lemma 1 with ‖φ‖_p < 0.35, smooth ones and narrow spikes or dents with |φ| up to 26.5: always R < 1. The smallest value of −log R/‖φ‖_p² for the five pairs (n, k) is between 0.067 and 0.134 (the limit for εY, zonal Y ∈ H_4, is between 0.071 and 0.162); the smallest value of −log R/∫min(φ²,|φ|^p) is between 0.053 and 0.116.
+- C1 directly, for n = 2 and even functions on the circle that are not zonal (k = 0.3, 0.5, 0.8; 880 functions, relative perturbations up to 15.4): the distance is bounded from above by minimization over a and E. Always R < 1, and −log R/dist² ≥ 0.076.
 - Bodies with a spike, an equatorial fin or a dent: V_k(K)/V_k(B_K) < 1; an ellipsoid with axes 1:2 gives 1.00000000.
 - (7.1): the quotient of the two sides is at most 0.46 for 8000 bodies in dimensions 3 and 5.
 - A first version of test 2 omitted the factor det M in the normalization and gave quotients near 0.0004. After the correction the moments ∫φ and ∫φY vanish to 10^{−10}.
 
 ## 11. Literature
 
-To be done after this version is on file.
+Searched on arXiv and on the web after 05:34 PT. I did not find C1, C2 or C3, nor any version of V_k(K) ≤ V_k(B_K) with a remainder term. No result came from a copy of this repository. The closest sources (for Yaskin I read Theorem 5 with its proof and the statement of Theorem 2; for the other papers only the abstracts and the main statements):
+- V. Yaskin, *On a generalization of Busemann's intersection inequality*, J. Funct. Anal. (2024), arXiv:2208.03882. **Theorem 5** is the local theorem for real 0 < k < n/2 when K is close to the ball in the *Banach–Mazur distance*, with equality only for centred ellipsoids. There K is uniformly close to an ellipsoid, and the statement has no remainder term. His proof uses the same multipliers and the same gap; the isotropic position makes the H_2 part small, and the second order expansion is made for uniformly small φ. His Theorem 2 gives the bound L^p→L^q of (1.4) by Stein interpolation. New in C1–C3: the distance is L^p or volume, so large deviations on small sets are allowed (this needs the splitting in Lemma 2 and the normal form in L^p), the remainder is quadratic, and C1 allows functions that change sign.
+- M. Christ, *A sharpened Hausdorff–Young inequality*, arXiv:1406.1210, Theorems 1.1–1.3. The same scheme for the Hausdorff–Young inequality on ℝⁿ: a quadratic remainder in the L^p distance to the extremizers, 1 < p < 2, the exponent 2 optimal, and a splitting of the perturbation at a small threshold. A record of C1 should cite it for the method. C1 does not follow from it, because the functions f_[k] are only in weak L^p.
+- M. Christ, *On an extremization problem concerning Fourier coefficients*, arXiv:1506.00153: quadratic stability near ellipsoids for indicator functions, for another functional.
+- S. Spektor, arXiv:2607.09412 (2026), k = 1: spectrum of the squared intersection body operator at the ball, neutral directions H_2, gap on H_4, and local stability of the equation I²K = cK in a Sobolev norm. I found no volume inequality in it.
+- (7.1) is an elementary stability form of the standard fact L_K ≥ L_B.
 
 ## 12. Time line (22 December 2026, Pacific time)
 
-- 05:23 statements of part 2 read; proof plan. 05:26–05:32 tests. 05:34 first version with complete proofs on file (level 1, no hints, no literature search before this time).
+- 05:23 statements of part 2 read; proof plan. 05:26–05:32 tests. 05:34 first version with complete proofs on file (level 1, no hints, no literature search before this time). 05:34–05:40 literature search (Section 11). 05:44 test on the circle added; final reading; the proofs are unchanged since 05:34. FINAL.

@@ -1,0 +1,25 @@
+(n,k)=(5,2) orthonormality 3.3e-12 | (1) second variation: numerical -1.814798 exact -1.814794; in H_2: -1.1e-07
+    (2) 300 random h, 1e-3<||h||_p<0.2, max|h| up to 2498: largest log R(1+h)/D = -0.116 (must be <0)
+    (3) spike of angular radius 0.3: f=1+88.9 bump, rho_max=4.48, min T_k f/T_k1=0.186>0, relative volume of the spike 7.27e-01, q log R=-1.649e-01<0
+    (3) spike of angular radius 0.15: f=1+355.6 bump, rho_max=7.09, min T_k f/T_k1=0.197>0, relative volume of the spike 4.51e-01, q log R=-1.982e-01<0
+    (3) spike of angular radius 0.08: f=1+1250.0 bump, rho_max=10.77, min T_k f/T_k1=0.202>0, relative volume of the spike 2.95e-01, q log R=-1.867e-01<0
+    (4) 300 star bodies: max (|K tri B|/|K|)^2/((L_K/L_B)^2-1) = 2.929; max log R = -2.75e-07 (<0)
+(n,k)=(7,2) orthonormality 4.5e-13 | (1) second variation: numerical -0.352139 exact -0.352125; in H_2: -1.1e-07
+    (2) 300 random h, 1e-3<||h||_p<0.2, max|h| up to 2399665: largest log R(1+h)/D = -0.123 (must be <0)
+    (3) spike of angular radius 0.3: f=1+1234.6 bump, rho_max=4.15, min T_k f/T_k1=0.675>0, relative volume of the spike 3.90e-01, q log R=-3.573e-01<0
+    (3) spike of angular radius 0.15: f=1+19753.1 bump, rho_max=7.23, min T_k f/T_k1=0.676>0, relative volume of the spike 3.02e-01, q log R=-4.150e-01<0
+    (3) spike of angular radius 0.08: f=1+244140.6 bump, rho_max=11.95, min T_k f/T_k1=0.678>0, relative volume of the spike 2.36e-01, q log R=-3.975e-01<0
+    (4) 300 star bodies: max (|K tri B|/|K|)^2/((L_K/L_B)^2-1) = 4.426; max log R = -3.07e-07 (<0)
+(n,k)=(8,3) orthonormality 9.2e-13 | (1) second variation: numerical -1.208230 exact -1.207998; in H_2: -1.4e-07
+    (2) 300 random h, 1e-3<||h||_p<0.2, max|h| up to 461231: largest log R(1+h)/D = -0.134 (must be <0)
+    (3) spike of angular radius 0.3: f=1+1234.6 bump, rho_max=4.15, min T_k f/T_k1=0.482>0, relative volume of the spike 2.77e-01, q log R=-1.862e-01<0
+    (3) spike of angular radius 0.15: f=1+19753.1 bump, rho_max=7.23, min T_k f/T_k1=0.485>0, relative volume of the spike 1.88e-01, q log R=-1.726e-01<0
+    (3) spike of angular radius 0.08: f=1+16777.2 bump, rho_max=6.99, min T_k f/T_k1=0.236>0, relative volume of the spike 1.79e-03, q log R=-2.663e-03<0
+    (4) 300 star bodies: max (|K tri B|/|K|)^2/((L_K/L_B)^2-1) = 5.211; max log R = -2.09e-06 (<0)
+(n,k)=(5,0.7) orthonormality 3.3e-12 | (1) second variation: numerical -0.486601 exact -0.486587; in H_2: -4.5e-08
+    (2) 300 random h, 1e-3<||h||_p<0.2, max|h| up to 13618: largest log R(1+h)/D = -0.050 (must be <0)
+    (4) 300 star bodies: max (|K tri B|/|K|)^2/((L_K/L_B)^2-1) = 2.897; max log R = -5.16e-07 (<0)
+
+real	0m10.431s
+user	0m2.733s
+sys	0m0.067s

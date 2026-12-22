@@ -6,7 +6,7 @@ Status: DRAFT 1, waits for two paper audits
 
 - Title: *Lower bounds for almost centered maximal operators that do not decay with the dimension*. 14 pages, `amsart`.
 - Problem N029 (questions (a) and (b)); targets `targets/almost-centered-lambda` and, for Theorem 2, `targets/uncentered-balls-sharp`.
-- 05:39 PT, Tuesday 22 December 2026.
+- 05:43 PT, Tuesday 22 December 2026.
 
 | file | md5 |
 |---|---|
@@ -27,6 +27,21 @@ Build: three runs of `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode m
 | Theorem 4 | Theorem 1 with μ = min(1, λϱ_K) in place of λ, ϱ_K the inradius of K in normal position | the case ϱ_K = 1 as Theorem 1; the inradius: **one check only** (`audit_hostile_A3.md`, Section 8) |
 | Proposition 8.1, Lemma 8.2 | Euclidean balls, p ≥ 3, p > n/(n−2): inf ‖M_λf−f‖_p/‖f‖_p is of the order min(1, nλ²) with constants that depend only on p | **not checked by a second reader**; new proof with explicit dependence on n; numerical test see below |
 | Remark 5.1 | (a), (c): remarks of the blind reconstruction; (b): example on the line | (b) and (c) are two-line computations; to be read by the auditors |
+
+## Sources
+
+| file | md5 | used for |
+|---|---|---|
+| `targets/almost-centered-lambda/constructor_A3.md` | d60b0017c9ba31b3e5611780227d19e7 | Theorem 1: first proof (p ≥ 4 and p < 4) |
+| `targets/almost-centered-lambda/blind_reconstruction_A3.md` | f072f0deea86882e6c51880692c18ef5 | Theorem 1: **the proof used in the paper** (p ≥ 3); remarks in its Section 6 |
+| `targets/almost-centered-lambda/audit_hostile_A3.md` | 53803989e2fe7b60e0aa40b377e70928 | audit of both proofs; Section 8: the inradius, Euclidean balls |
+| `targets/almost-centered-lambda/constructor_A.md` | 69b2b2d989201ca1b0866fe9699d1fbf | Theorem 3(a): **proof used** (its Sections 3, 4) |
+| `targets/almost-centered-lambda/blind_reconstruction_A.md` | 0856a143f4ceba0744a13f61ea265c67 | Theorem 3(c) and the case p = n/(n−2): **proofs used** (its Sections 4, 5) |
+| `targets/almost-centered-lambda/audit_hostile_A.md` | 8a1c8e808784e80befe6c9905ea6d54e | audit of `constructor_A.md` |
+| `targets/almost-centered-lambda/AUDIT.md` | 7fcc2933645a236c6416590466b93806 | record of the target |
+| `targets/uncentered-balls-sharp/blind_reconstruction_A.md` | 38370c24ffc346e43ee2f6b65c3b75a5 | Theorem 2: **proof used** (its Section 5, Lemmas 4–6) |
+| `targets/almost-centered-lambda/constructor_A4.md` | ea1641d0172aafbf69b53a937e2ee4a0 | other bodies: NOT used in this version |
+| `targets/almost-centered-lambda/audit_hostile_A4.md` | cd81ce2760cf92b8a0bcd52581743323 | audit of the last file: all claims VALID |
 
 ## The marked place
 

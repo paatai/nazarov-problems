@@ -1,0 +1,7 @@
+n=5 k=2 O(1)xO(4): 20 starts, final R between 1.00000000 and 1.00000000, largest decrease in one step -4.4e-16 [0s]
+n=5 k=2 O(2)xO(3): 20 starts, final R between 1.00000000 and 1.00000000, largest decrease in one step -4.4e-16 [1s]
+n=7 k=3 O(2)xO(5): 20 starts, final R between 1.00000000 and 1.00000000, largest decrease in one step -4.4e-16 [2s]
+n=7 k=3 O(3)xO(4): 20 starts, final R between 1.00000000 and 1.00000000, largest decrease in one step -4.4e-16 [2s]
+n=8 k=3 O(3)xO(5): 20 starts, final R between 1.00000000 and 1.00000000, largest decrease in one step -3.3e-16 [3s]
+n=8 k=3 O(4)xO(4): 20 starts, final R between 1.00000000 and 1.00000000, largest decrease in one step -4.4e-16 [3s]
+n=7 k=2 O(3)xO(4): 20 starts, final R between 1.00000000 and 1.00000000, largest decrease in one step -4.4e-16 [4s]

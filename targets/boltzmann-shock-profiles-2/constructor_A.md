@@ -30,6 +30,7 @@ Started 04:34 PT, Tuesday 22 December 2026; end time in MAIN_READY.txt.
 > (g) ∫(e^{b₀|v|²}−1)f(x,v)dv ≤ C j²/P for all x, where b₀ = c₄/a², a = u₋+T₋/u₋.
 > (h) j²/P ≤ ρ(x) ≤ R₂ for all x; ∫_{ℝ²}f(x,ξ,v_⊥)dv_⊥ ≤ R₃ for all x and a.e. ξ; ν(f)(x,v) ≥ c₉(1+|v|) for all x, v.
 > (i) f ∈ C^{1/2}(ℝ;L¹(ℝ³)), and for every b < b₀: ∫e^{b|v|²}|f(x,v)−M_±(v)|dv → 0 as x → ±∞.
+> (j) ∫_I∫f|log f|dvdx ≤ C₁₄(1+|I|) for every interval I, C₁₄ depending only on (j,P,E).
 >
 > **Lemma S (weak limits, axially symmetric form of S2).** Let μ be a finite measure on ℝ³ with ∫|v|dμ < ∞, invariant under rotations about e₁. Let Π be the image of |v−v_*|μ(dv)μ(dv_*)dσ in the variables (v,v_*,v′,v′_*), let Π′ be the image of Π under (v,v_*,v′,v′_*) ↦ (v′,v′_*,v,v_*), and suppose ∫(dΠ/dλ−dΠ′/dλ)log(dΠ/dΠ′)dλ < ∞, λ = Π+Π′. Then μ is a multiple of a Dirac mass or absolutely continuous with respect to dv.
 
@@ -41,7 +42,7 @@ There is no smallness condition.
 |---|---|---|---|
 | T5 | existence of the profile, (a)–(c) | [proved] | §§3–8 |
 | T6 | (d)–(f) | [proved] | §§5, 7 |
-| T7 | (g)–(i) | [proved] | §9 |
+| T7 | (g)–(j) | [proved] | §9 |
 | S1 | energy bound for smooth solutions | [proved] | Prop. 5.3; the proof for (1) itself is the same without the truncations |
 | S | Lemma S | [proved] | §7.1 |
 | FS | finite systems: orbit between two rest points (Theorem 2 of `../boltzmann-shock-profiles/constructor_A.md`) | [known in this project; proof included] | §4 |
@@ -213,7 +214,7 @@ For F ∈ [0,∞)^𝖵 let f_F(dv) := ΣF_iκ_i(dv), a symmetric measure on ℝ�
 **Proposition 6.1.** *For n ≥ n₀ the system (3.4) has exactly two rest points M₋^n, M₊^n in 𝒦_n. Both are hyperbolic, f_{M_±^n} → M_±dv narrowly and with all moments, and h(M₋^n)−h(M₊^n) → H_∞ := ∫ξM₋log M₋dv−∫ξM₊log M₊dv > 0.*
 *Proof.* *The jump conditions.* A Maxwellian density with parameters (ρ,u,T) has the fluxes (ρu,ρ(u²+T),ρu(u²+5T)). They are equal to (j,P,E) if and only if ρ = j/u, T = u(a−u), 0 < u < a and 5au−4u² = E/j. The last equation has the roots u₋ and u₊ = 5a/4−u₋. Let u_* := 5a/8. The condition u₋² > (5/3)T₋ means u₋ > u_*; so a/4 < u₊ < u_* < u₋ < a, and there are exactly two solutions. In the coordinates (j,P,u) the map (ρ,u,T) ↦ (j,P,E) is E = 5Pu−4ju², ∂_uE = 5P−8ju = 8j(u_*−u) ≠ 0 at u_±; so its derivative is invertible at both solutions. Next ∫ξMlog M dv = j(log ρ−(3/2)log T)+const·j. Along ρ = j/u, T(u) = u(a−u), S(u) := −log u−(3/2)log T(u) has S′(u_*+t) = 4t/T(u_*+t). With b := u₋−u_*, H_∞/j = S(u₋)−S(u₊) = ∫₀^b4t[1/T(u_*+t)−1/T(u_*−t)]dt > 0, because T(u_*−t)−T(u_*+t) = 2t(2u_*−a) = ta/2 > 0.
 *Rest points.* By Lemma 3.2(iii),(iv) they are the Maxwellians in 𝒦_n. Write them as M_i = πϵ²e^{α·φ_i} (so e^{α·φ} is the density with respect to dv, Section 3.1). Let M^{(n)} be Maxwellians in 𝒦_n with parameters α^{(n)}, n → ∞. They are constant orbits. So by Proposition 5.6 (𝔇 = 0) ρ ≤ R₁, and by Proposition 5.4 all moments are bounded.
-Suppose |α^{(n)}| → ∞ along a subsequence and α^{(n)}/|α^{(n)}| → b. If b·φ > 0 at an interior point of Par, then M_i/ϵ² → ∞ uniformly on a square, which contradicts ρ ≤ R₁. So b·φ ≤ 0 on Par, and either b·φ is a negative constant, or b·φ = −b′((ξ−w)²+|v_⊥|²)−b″ with b′ > 0, b″ ≥ 0. In both cases, for every neighbourhood 𝖴 of z = (w,w²) (for 𝖴 = ∅ in the first case or if b″ > 0) the mass outside 𝖴 tends to 0. As ρ ≥ ρ_*, the measures f_{M^{(n)}} converge to a multiple ρ₀δ_{we₁}, ρ₀ > 0. The fluxes converge, so j = ρ₀w, P = ρ₀w², E = ρ₀w³ and E = P²/j, a contradiction to c₀ > 0.
+Suppose |α^{(n)}| → ∞ along a subsequence and α^{(n)}/|α^{(n)}| → b. If b·φ > 0 at an interior point of Par, then M_i/ϵ² → ∞ uniformly on a square, which contradicts ρ ≤ R₁. So b·φ ≤ 0 on Par, and either b·φ is a negative constant, or b·φ = −b′((ξ−w)²+|v_⊥|²)−b″ with b′ > 0, b″ ≥ 0. In both cases, for every neighbourhood 𝖴 of z = (w,w²) (for 𝖴 = ∅ in the first case or if b″ > 0) the mass outside 𝖴 tends to 0: for |v| ≤ R the exponents tend to −∞ uniformly outside 𝖴, and the mass of {|v| > R} is ≤ C₀P/R². As ρ ≥ ρ_*, the measures f_{M^{(n)}} converge to a multiple ρ₀δ_{we₁}, ρ₀ > 0. The fluxes converge, so j = ρ₀w, P = ρ₀w², E = ρ₀w³ and E = P²/j, a contradiction to c₀ > 0.
 So α^{(n)} is bounded. Every limit point α has ∫e^{α·φ}dv ≤ R₁, so α₂ < 0, and f_{M^{(n)}} → e^{α·φ}dv with all moments; the fluxes of e^{α·φ} are (j,P,E). So α ∈ {α₋,α₊}, M_± = e^{α_±·φ}.
 Near α_± the functions Ψ_n(α) := Σξ_iπϵ²e^{α·φ_i}φ_i converge in C¹ to Ψ(α) := ∫ξe^{α·φ}φdv (Riemann sums, Gaussian decay), and DΨ(α_±) is invertible. So for n ≥ n₀ there is exactly one solution of Ψ_n(α) = J near α₋, one near α₊, no other one, and DΨ_n = Σξ_iM_iφ_i⊗φ_i is invertible there. Use Lemma 3.2(v). Finally h(M) = Σξ_iM_i(log M_i−1) = α·J+(log(πϵ²)−1)j, so h(M₋^n)−h(M₊^n) → (α₋−α₊)·J = H_∞. ∎
 
@@ -265,14 +266,14 @@ By (i), the first term converges to ∬ξf∂_xχ dvdx. The last one tends to 0.
 
 Let (ψ_m) be a dense sequence in the space of symmetric functions in C_c(𝒪), and d(μ,μ′) := Σ_m2^{−m}min(1,|∫ψ_mdμ−∫ψ_mdμ′|). For every n the map x ↦ f^n(x,·) is continuous for d. d(M₋,M₊) > 0. Let ϑ := d(M₋,M₊)/4.
 
-**Lemma 8.1.** *For every ϑ′ > 0 there are n(ϑ′) and D(ϑ′) > 0 such that for n ≥ n(ϑ′) and x₀ ∈ ℝ: if d(f^n(x₀,·),M_±) ≥ ϑ′ for both signs, then ∫_{x₀−1}^{x₀+1}𝔇(F^n)dx ≥ D(ϑ′).*
+**Lemma 8.1.** *For every ϑ′ > 0 there are n(ϑ′) and 𝗁(ϑ′) > 0 such that for n ≥ n(ϑ′) and x₀ ∈ ℝ: if d(f^n(x₀,·),M_±) ≥ ϑ′ for both signs, then ∫_{x₀−1}^{x₀+1}𝔇(F^n)dx ≥ 𝗁(ϑ′).*
 *Proof.* Otherwise there are, for a sequence n → ∞, points x_n with d(f^n(x_n,·),M_±) ≥ ϑ′ and ∫_{x_n−1}^{x_n+1}𝔇(F^n)dx → 0. Apply Proposition 7.3. D(f(x,·)) = 0 for a.e. x ∈ (−1,1), so ff_* = f′f′_* and by Lemma 7.2 f(x,·) is a Maxwellian for a.e. x ∈ (−1,1). Hence Q(f,f) = 0 and ∂_xf = 0 on (−1,1)×𝒪. So f(x,·) = M does not depend on x ∈ (−1,1), and M has the fluxes (j,P,E), i.e. M ∈ {M₋,M₊}. But d(f(0,·),M_±) ≥ ϑ′ by (i). Contradiction. ∎
 
-**8.2. Choice of the shifts.** Let n be large. Take a maximal set of points x₁,…,x_q with mutual distances ≥ 2 in the closed set 𝖡^n := {x: d(f^n(x,·),M_±) ≥ ϑ for both signs}. By Lemma 8.1 and (6.1) q ≤ H/D(ϑ). The set 𝖡^n is contained in the union of the intervals [x_i−2,x_i+2]. The complement of this union consists of at most q+1 open intervals, and on each of them f^n(x,·) stays at a distance < ϑ from exactly one of M₋,M₊ (the two sets are open and disjoint, the interval is connected); we call it of type − or +. By Proposition 6.1 the interval that reaches −∞ is of type −, the one that reaches +∞ is of type +. Along a subsequence the number of these intervals is constant and each length converges in (0,∞] or to 0. Consider only those with length → ∞ (this includes the first and the last one), in their order on the line. The first has type − and the last has type +. So there are two consecutive ones, I′_n of type − and I″_n of type +. The distance between the right end b_n of I′_n and the left end of I″_n is bounded, say ≤ L₁, since only finitely many intervals with bounded lengths lie between them.
+**8.2. Choice of the shifts.** Let n be large. Take a maximal set of points x₁,…,x_q with mutual distances ≥ 2 in the closed set 𝖡^n := {x: d(f^n(x,·),M_±) ≥ ϑ for both signs}. By Lemma 8.1 and (6.1) q ≤ H/𝗁(ϑ). The set 𝖡^n is contained in the union of the intervals [x_i−2,x_i+2]. The complement of this union consists of at most q+1 open intervals, and on each of them f^n(x,·) stays at a distance < ϑ from exactly one of M₋,M₊ (the two sets are open and disjoint, the interval is connected); we call it of type − or +. By Proposition 6.1 the interval that reaches −∞ is of type −, the one that reaches +∞ is of type +. Along a subsequence the number of these intervals is constant and each length converges in (0,∞] or to 0. Consider only those with length → ∞ (this includes the first and the last one), in their order on the line. The first has type − and the last has type +. So there are two consecutive ones, I′_n of type − and I″_n of type +. The distance between the right end b_n of I′_n and the left end of I″_n is bounded, say ≤ L₁, since only finitely many intervals with bounded lengths lie between them.
 Apply Proposition 7.3 with x_n := b_n. For the limit f we get, by (i),
 (8.1) d(f(x,·),M₋) ≤ ϑ for all x < 0, d(f(x,·),M₊) ≤ ϑ for all x > L₁.
 
-**8.3. First part of (c).** *d(f(x,·),M₋) → 0 as x → −∞.* Otherwise there are 0 < ϑ₁ < ϑ and points x_k → −∞ with mutual distances ≥ 2 and d(f(x_k,·),M₋) ≥ ϑ₁. Let K be an integer. For n large, d(f^n(b_n+x_k,·),M₋) ≥ ϑ₁/2 and, by (8.1), d(f^n(b_n+x_k,·),M₊) ≥ 4ϑ−2ϑ ≥ ϑ₁/2 for k = 1,…,K. By Lemma 8.1 ∫𝔇(F^n)dx ≥ KD(ϑ₁/2). For large K this contradicts (6.1). In the same way d(f(x,·),M₊) → 0 as x → +∞. As ∫_{|ξ|≥η₀}f(x,dv) ≤ P/η₀², convergence in d implies ∫ψf(x,dv) → ∫ψM_±dv for all symmetric ψ ∈ C_c(𝒪), and for all ψ ∈ C_c(𝒪) by averaging over the rotations about e₁.
+**8.3. First part of (c).** *d(f(x,·),M₋) → 0 as x → −∞.* Otherwise there are 0 < ϑ₁ < ϑ and points x_k → −∞ with mutual distances ≥ 2 and d(f(x_k,·),M₋) ≥ ϑ₁. Let K be an integer. For n large, d(f^n(b_n+x_k,·),M₋) ≥ ϑ₁/2 and, by (8.1), d(f^n(b_n+x_k,·),M₊) ≥ 4ϑ−2ϑ ≥ ϑ₁/2 for k = 1,…,K. By Lemma 8.1 ∫𝔇(F^n)dx ≥ K𝗁(ϑ₁/2). For large K this contradicts (6.1). In the same way d(f(x,·),M₊) → 0 as x → +∞. As ∫_{|ξ|≥η₀}f(x,dv) ≤ P/η₀², convergence in d implies ∫ψf(x,dv) → ∫ψM_±dv for all symmetric ψ ∈ C_c(𝒪), and for all ψ ∈ C_c(𝒪) by averaging over the rotations about e₁.
 
 **8.4. Second part of (c).** Consider x → +∞; the other case is the same. If the assertion is false, there are ϵ′,ϵ₁ > 0 and y_k → ∞ such that ‖f(x,·)−M₊‖_{L¹} > ϵ′ on a subset X_k of [y_k,y_k+1] of measure ≥ ϵ₁. As ∫_{y_k}^{y_k+1}D(f(x,·))dx → 0 and ∫_{y_k}^{y_k+1}ρdx ≤ 2C₁, there are x_k ∈ X_k such that G_k := f(x_k,·) satisfies D(G_k) → 0, ∫G_kdv ≤ C, and has the moment bounds (d) and the fluxes (j,P,E).
 *G_k → M₊ narrowly.* Let μ be a narrow limit of a subsequence. By 8.3 μ = M₊dv on 𝒪. As in Step 2 of Proposition 7.3, 𝒥(Π_μ,Π′_μ) ≤ liminf 4D(G_k) = 0, and by Lemma S μ is absolutely continuous. So μ = M₊dv.
@@ -304,7 +305,7 @@ As |𝖪| ≤ 𝖨, the argument of Step 2 of Proposition 5.4 gives |𝖪| ≤ C
 **9.2. Damping of all velocities.** *(i) L_i ≥ c₉ for all i ∈ 𝖵. (ii) L_i ≥ c₈ρ|v_i| if |v_i| ≥ 2400η.*
 *Proof.* Let δ, ℓ be as in Propositions 5.5, 5.6; ℓ ≥ c. First,
 (9.2) Σ_jF_j|v_j−w| ≥ 2c₁₁ for all w ∈ ℝ³ (v_j on its ring, average over the angle).
-Indeed c₀ ≤ Σξ_j|v_j−ue₁|²F_j ≤ (Σ|v_j−ue₁|F_j)^{1/2}(Σ|v_j|²|v_j−ue₁|³F_j)^{1/2}, and the last factor is bounded (moments, and ρu⁴ ≤ Pa²); so Σ|v_j−ue₁|F_j ≥ 4c₁₁; and Σ|v_j−ue₁|F_j ≤ Σ|v_j−w|F_j+ρ|w−ue₁| ≤ 2Σ|v_j−w|F_j.
+Indeed c₀ ≤ Σξ_j|v_j−ue₁|²F_j ≤ (Σ|v_j−ue₁|F_j)^{1/2}(Σ|v_j|²|v_j−ue₁|³F_j)^{1/2}, and the last factor is bounded by the moment bounds; so Σ|v_j−ue₁|F_j ≥ 4c₁₁; and Σ|v_j−ue₁|F_j ≤ Σ|v_j−w|F_j+ρ|w−ue₁| ≤ 2Σ|v_j−w|F_j.
 (α) *|v_i| < δ/2.* Use only the targets with δ < |v_j| ≤ N/51. For them g ≥ |v_j|/2−ϵ, r ≥ δ/5, P_σ(𝒜) ≥ ½. So L_i ≥ ¼ℓ−o(1) ≥ c₁₂.
 (β) *All i.* For j ∈ 𝖲, Σ_{k,l}Γ_{ij}^{kl} ≥ ½𝐄_{ij}[g1_{g≥512η}], and Σ_{j∈𝖥}F_j(N+|v_j|) = o(1) by the moment bounds. So L_i ≥ ½Σ_jF_j𝐄_{ij}g−256ηρ−o(1) ≥ ½ρ|v_i−ue₁|−256ηρ−o(1).
 (γ) *|v_i| ≥ δ/2.* The targets with g < 512η have |v_j| ≥ δ/4, so their mass is ≤ C. So L_i ≥ ½Σ_jF_j𝐄_{ij}g−o(1) ≥ ½max(ρ|v_i−ue₁|,2c₁₁)−o(1).
@@ -323,9 +324,84 @@ Choose X, depending only on (j,P,E), so large that the second and the fourth ter
 **9.5. The marginal in ξ.** *Σ_{i:ξ_i∈𝖩}F_i(x) ≤ R₃|𝖩| for every x and every interval 𝖩 with |𝖩| ≥ ϵ.*
 *Proof.* By 9.2(i), F_i(x) ≤ ∫₀^∞e^{−c₉t}𝖦_i(x−tξ_i)dt. If k is the lattice point belonging to z(v′), then ξ_k = ξ₀ means that ξ′ lies in a certain interval of length ϵ, so by (2.1) 𝐄[g1_{ξ_k=ξ₀}] ≤ ϵ. So Σ_{i:ξ_i=ξ₀}𝖦_i ≤ ϵρ²+κ_nρ ≤ 2ϵR₂² (κ_n ≤ ϵe^{−n³}, n ≥ n₀). Hence Σ_{i:ξ_i=ξ₀}F_i ≤ 2ϵR₂²/c₉. Sum over the ≤ 2|𝖩|/ϵ columns in 𝖩. ∎
 
-**9.6. Proof of Theorem 7.** Let f be the limit in 8.2. By Proposition 7.3(ii), 9.1, 9.4 and 9.5 the bounds in (g) and the first two bounds in (h) hold for a.e. x. The bound ν(f)(x,v) ≥ c(1+|v|) follows from ν(f) ≥ ρ|v−ue₁| ≥ ρ_*(|v|−a) and from (9.2) for f(x,·), whose proof uses only the fluxes and the moments.
+**9.6. Proof of Theorem 7(g)–(i).** Let f be the limit in 8.2. By Proposition 7.3(ii), 9.1, 9.4 and 9.5 the bounds in (g) and the first two bounds in (h) hold for a.e. x. The bound ν(f)(x,v) ≥ c(1+|v|) follows from ν(f) ≥ ρ|v−ue₁| ≥ ρ_*(|v|−a) and from (9.2) for f(x,·), whose proof uses only the fluxes and the moments.
 (i) By (h) and (g), ‖Q⁺(f,f)(x,·)‖_{L¹}+‖ν(f)f(x,·)‖_{L¹} ≤ C for a.e. x. As ∂_xf = ξ^{−1}Q(f,f), for a.e. x,x′ and every δ′ > 0
 ‖f(x,·)−f(x′,·)‖_{L¹} ≤ C|x−x′|/δ′+2·2δ′R₃,
 where the second term comes from {|ξ| ≤ δ′}. With δ′ = |x−x′|^{1/2}: ‖f(x,·)−f(x′,·)‖_{L¹(ℝ³)} ≤ C|x−x′|^{1/2} for |x−x′| ≤ 1. So after a change on a null set of x, f ∈ C^{1/2}(ℝ;L¹(ℝ³)), and all bounds hold for every x. If ‖f(x_k,·)−M₊‖_{L¹} ≥ ϵ′ for some x_k → ∞, then ‖f(x,·)−M₊‖_{L¹} ≥ ϵ′/2 on intervals of a fixed length around x_k, which contradicts (c). So f(x,·) → M_± in L¹(ℝ³) as x → ±∞. By (g), also ∫(e^{b₀|v|²}−1)M_±dv < ∞, and for b < b₀, R > 0
 ∫e^{b|v|²}|f−M_±|dv ≤ e^{bR²}‖f−M_±‖_{L¹}+e^{−(b₀−b)R²}∫_{|v|>R}e^{b₀|v|²}(f+M_±)dv,
 where the last integral is bounded for R ≥ 1, uniformly in x. ∎
+
+**9.7. Local entropy (part (j)).** Constants depend on (j,P,E). For an interval I let d_I(x) be the distance of x from I.
+*Step 1.* *For a.e. (x,v): f(x,v) ≤ ∫₀^∞e^{−c₉t}Q⁺(f,f)(x−tξ,v)dt.* By (1) and ν(f) ≥ c₉, f(x,v) ≤ e^{−c₉s}f(x−sξ,v)+∫₀^se^{−c₉t}Q⁺(f,f)(x−tξ,v)dt for s > 0. For a bounded interval I, ∫_I∫f(x−sξ,v)dvdx = ∫_ℝ∫f(x′,v)1_I(x′+sξ)dvdx′ ≤ ∫_{d_I≤1}ρdx′+∫_{d_I>1}∫_{|ξ|≥d_I(x′)/s}f dvdx′ ≤ C_I(1+s²) by the moment bounds. So ∫₀^∞e^{−c₉s}f(x−sξ,v)ds < ∞ for a.e. (x,v), and the first term tends to 0 along a sequence s → ∞.
+*Step 2.* *∫_I∫(1+|v|³)log₊(1/|v_⊥|)f dvdx ≤ C(1+|I|).* Let |I| = 1, 0 < δ ≤ 1. Since ∫₀^∞e^{−c₉t}1_I(x′+tξ)dt ≤ C(1+|v|²)/(1+d_I(x′)²), Step 1 gives
+∫_I∫_{|v_⊥|<δ}(1+|v|³)f dvdx ≤ C∫_ℝ(1+d_I(x′)²)^{−1}∫_{|v_⊥|<δ}(1+|v|⁵)Q⁺(f,f)(x′,v)dvdx′ ≤ Cδ,
+because the inner integral is ≤ C∬ff_*(1+𝓔^{5/2})gP_σ(|v′_⊥| < δ)dvdv_* and gP_σ(|v′_⊥| < δ) ≤ 2δ by (2.4). Now log₊(1/|v_⊥|) = ∫₀^11_{|v_⊥|<δ}dδ/δ.
+*Step 3.* Let Φ(t) := tlog₊t, a convex increasing function with Φ(0) = 0. By Step 1 and Jensen's inequality Φ(f(x,v)) ≤ ∫₀^∞c₉e^{−c₉t}Φ(c₉^{−1}Q⁺(f,f)(x−tξ,v))dt, so as in Step 2
+∫_I∫Φ(f)dvdx ≤ C∫_ℝ(1+d_I(x′)²)^{−1}∫(1+|v|²)Φ(c₉^{−1}Q⁺(f,f)(x′,v))dvdx′.
+Fix x′. For given v,v_* with g > 0, V_⊥ ≠ 0 let p := (σ·e₁,σ·V_⊥/|V_⊥|); its density is (2π)^{−1}(1−|p|²)^{−1/2}, and z(v′) = (m+rp₁,𝓔/2+2r(mp₁+|V_⊥|p₂)). So the law of z(v′), multiplied by g, has the density w = (2πr|V_⊥|)^{−1}(1−|p|²)^{−1/2} in ℝ², and Q⁺(f,f)(v′) is π^{−1} times the integral of w, taken at z(v′), with respect to ff_*dvdv_*, a measure of mass ρ² ≤ R₂². By Jensen's inequality the inner integral is ≤ C∬ff_*(1+𝓔)∫Φ(Cw)dz′ dvdv_*, and
+∫Φ(Cw)dz′ ≤ Cg(1+log₊(1/r)+log₊(1/|V_⊥|)+E_σlog(1/(1−|p|²))) ≤ C(1+g)(1+log₊(1/|V_⊥|)).
+The mean of log₊(1/|V_⊥|) over the angle between v_⊥ and v_{*⊥} is ≤ C+log₊(1/|v_⊥|). So with (g) the inner integral is ≤ C(1+∫(1+|v|³)log₊(1/|v_⊥|)f(x′,v)dv), and Step 2 gives ∫_I∫flog₊f dvdx ≤ C(1+|I|). Finally ∫_{f<1}flog(1/f)dv ≤ ∫|v|²f dv+C. ∎
+
+---
+
+## 10. Remarks
+
+1. *What the proof uses of the kernel.* The uniform law of ξ′ (three dimensions, isotropic scattering) enters in (2.1)–(2.3); the factor |v−v_*| is used three times: it cancels the density 1/g of ξ′, it makes the production of |ξ| quadratic in |v−v_*|, and it makes the dissipation of |v|^s control its flux. For Maxwell molecules with cut-off the first two points have analogues, the third one fails (the mean free path grows with |v|). For hard potentials |v−v_*|^γ, 0 < γ < 1, see the questions below.
+2. *Relation to the known formulation.* An open-problem database (entry OP-00577, October 2026) asks for a nonnegative profile, continuous in x with values in L¹((1+|v|²)dv), with locally finite entropy, solving (1) in the sense of distributions, with f(x,·) → M_± in L¹((1+|v|²)dv). Theorem 7 gives this for every Mach number. (The kernel |(v−v_*)·ω|dω used there equals a constant times |v−v_*|dσ; the constant is removed by scaling x.)
+3. *The bound for the temperature.* By (g) the energy density and the tails are controlled by a² = (u₋+T₋/u₋)² alone, uniformly in the Mach number: ∫|v|²f ≤ C₀P. The constants are not computed.
+4. *Open:* uniqueness up to translation; monotonicity of ρ, u, T; smoothness and L^∞ bounds; rate of convergence for strong shocks; other kernels; stability.
+
+---
+
+## 11. Literature
+
+Searches on 22 December 2026 (web, arXiv; "shock profile" with "Boltzmann", "arbitrary Mach number", "large amplitude", "hard spheres"): no existence proof for strong shocks of the Boltzmann equation found. The database entry above (read 22 December 2026) lists the question as open.
+– *Weak shocks:* R. Caflisch, B. Nicolaenko, Comm. Math. Phys. 86 (1982), 161–194; T.-P. Liu, S.-H. Yu, Comm. Math. Phys. 246 (2004), 133–179; G. Métivier, K. Zumbrun, Kinet. Relat. Models 2 (2009), 667–705; A. Pogan, K. Zumbrun, J. Differential Equations 264 (2018), 6752–6808; D. Wynter, arXiv:2411.00971; R. Duan, Z. Li, Z. Zhang, arXiv:2608.23056.
+– *Stationary Boltzmann equation in a slab, large data:* L. Arkeryd, A. Nouri, Ann. Scuola Norm. Sup. Pisa (4) 27 (1998), 533–556, and Ann. Fac. Sci. Toulouse (6) 9 (2000), 375–413 (abstracts and introductions read). There, too, the variable y with dy = ρdx is used ("a classical transformation of the space variable") and compactness comes from the entropy production. Their weighted mass is prescribed; the estimates of Section 5 do not occur in what we read.
+– *Moments:* Povzner's inequality in the integrated form (2.5) and the summation of moments for Gaussian tails in the homogeneous problem are due to A. V. Bobylev, J. Statist. Phys. 88 (1997), 1183–1214, and A. V. Bobylev, I. M. Gamba, V. A. Panferov, J. Statist. Phys. 116 (2004), 1651–1682. New here is their use along the stationary flow, where the flux of a moment is bounded by its dissipation.
+– *Finite systems:* Section 4 is Theorem 2 of `../boltzmann-shock-profiles/constructor_A.md`.
+– *Lower semicontinuity:* Yu. G. Reshetnyak, Siberian Math. J. 9 (1968), 1039–1045.
+**Verdict.** Theorem 5: new as far as we can tell in the literature; within this project it was proved first in `../boltzmann-shock-profiles/` (04:59 PT, 22 December 2026), and the present text is an independent second proof. Theorems 6 and 7: NEW AS FAR AS WE CAN TELL.
+
+---
+
+## 12. The steps an auditor should attack hardest
+
+1. **Lemma 3.1 and (3.1)–(3.3):** symmetry of the rates, exact conservation on the lattice, allowed outcomes.
+2. **Lemma 5.2:** production of |ξ| for truncated kernels, in particular pairs with both velocities near N, and the role of the second part of β; **Lemma 5.1** for Maxwellians with α₂ ≥ 0 (negative temperature) and with small −1/α₂.
+3. **Proposition 5.3:** (5.3), (5.4) and the passage from L¹ bounds in y to a pointwise bound. The constant C₀ must not depend on n and not on ρ.
+4. **Proposition 5.4:** the sign of the bad pairs, the dependence of B on P/ρ, and Step 2 (it uses |Ψ_s| ≤ m_{s+1}).
+5. **Proposition 5.6:** the two sums over 𝖰; the choice L ~ ρ^{3/2}.
+6. **Proposition 6.1:** no spurious rest points.
+7. **Proposition 7.3, Steps 2 and 3:** convergence for a.e. x although 𝔇 is only bounded in L¹(dx); Lemma S.
+8. **8.2:** the choice of two consecutive long intervals.
+9. **9.2 and 9.4:** damping of slow particles by fast ones; the third term in the estimate of R.
+
+---
+
+## 13. Proposed text for the sheet (LaTeX)
+
+```latex
+\begin{theorem*}
+Let $M_\pm$ be Maxwellians on $\R^3$ whose parameters satisfy the Rankine--Hugoniot relations and
+$u_-^2>\frac53T_-$ (Mach number larger than $1$, no other restriction). Then the Boltzmann equation for hard spheres,
+$\xi\,\partial_xf=Q(f,f)$, has a solution $f>0$ on $\R\times\R^3$ with $f(x,\cdot)\to M_\pm$ as $x\to\pm\infty$.
+More precisely, $f\in C^{1/2}(\R;L^1(\R^3))$, $f$ is symmetric about the $x$ axis, and with $a=u_-+T_-/u_-$,
+$P=\rho_-(u_-^2+T_-)$ and constants $R_2$ (depending on $M_-$) and $c,C$ (absolute)
+\[
+\int(e^{c|v|^2/a^2}-1)f(x,v)\,dv\le C\frac P{a^2},\qquad \frac P{a^2}\le\int f(x,v)\,dv\le R_2\qquad(x\in\R),
+\]
+\[
+\int e^{b|v|^2}\,|f(x,v)-M_\pm(v)|\,dv\to0\quad(x\to\pm\infty,\ b<c/a^2),\qquad
+\int_I\!\int f|\log f|\,dv\,dx<\infty\ \ (I\text{ bounded}).
+\]
+\end{theorem*}
+\emph{Idea of the proof.} In a collision of hard spheres $\xi'$ is uniformly distributed on an interval of length $|v-v_*|$. So
+the gain term, integrated over $v_\perp$, is bounded for every $\xi$. The test function $|\xi|$ has the flux $\int\xi|\xi|f$, which is
+at most $\int\xi^2f=P$, and its production controls $\iint ff_*|v-v_*|^2$. In the variable $y$, $dy=\rho\,dx$, this bounds
+the energy locally in mean, and by the first property pointwise. For $s>2$ the dissipation of $\int|v|^sf$ controls its flux; this
+bounds all moments. A fixed amount of energy has to be transported at every $x$, so cold dense gas can fill only a bounded number
+of mean free paths, and its entropy production is large; this bounds $\rho$. In the variables $(\xi,|v|^2)$ all conservation laws are
+linear, so the equation has a discretization with exact collisions, for which the two Maxwellians are joined by an orbit
+(a topological argument for finite systems). All bounds are uniform, and compactness follows from the entropy production.
+```

@@ -106,3 +106,35 @@ with depth b every odd likelihood term with fewer than 2^b leaves has a singleto
 So k-junta statistics with k < 2^b see only the smoothing error. To check: novelty (Chen–De–Lee–Servedio 2024 treat
 local SQ = windows of consecutive bits; non-local k-juntas?), and a clean direct proof on genuine traces with single-bit
 leaves (no surrogate space needed, since pi is independent of x).
+
+## 4. Choice of the main target (05:45 PT): size-k statistical queries
+
+Novelty (05:35–05:45 PT). Chen, De, Lee, Servedio, *Trace reconstruction from local statistical queries* (RANDOM 2024,
+arXiv:2407.11177), Section 1.3, state as "a concrete first goal" which "appears to be quite challenging": show that any
+SQ algorithm for worst-case trace reconstruction that makes only size-2 queries (2-juntas at arbitrary, not necessarily
+consecutive, positions of the trace) must have tolerance n^{-omega(1)}. Burudgunte–Valiant–Wang (July 2026) recall that
+their algorithm queries polylog(n) bits "anywhere". QLB cites CDLS but does not discuss size-s queries. Web search
+(Dec 2026): no paper on size-s SQ lower bounds. Remark: QLB already implies the literal goal (size-s SQ with tolerance tau
+gives O(s log n / tau^2) traces, so tau <= n^{-c log log n} polylog), but only with QLB's 42 pages and only n^{-omega(1)}.
+
+**Main target.** For fixed q and every k: words x != y of length n such that every query depending on at most k
+coordinates of the (padded) trace has |E_x f - E_y f| <= exp(-n^{c/k}) (for k <= c log n / log log n).
+For k = 1 this is the mean-based bound exp(-n^{1/3-o(1)}) (De–O'Donnell–Servedio, Nazarov–Peres).
+Consequence: an SQ algorithm with tolerance exp(-(log n)^A) needs queries of size >= c log n /(A log log n).
+
+**Construction.** Single-bit leaves, depth b = ceil(log2(k+1)). Level-j word: K S_{j-1} copies of the plus-word of level
+j-1, a motif of L words of types tau*sigma_m (sigma in {-1,0,1}^L, m-th word of type + if sigma_m = 0), then K S_{j-1}
+copies again. S_j ~ 3K S_{j-1}^2, K ~ n^{1/(2^b-1)}. sigma has s vanishing moments; by pigeonhole on 0/1 sequences such
+sigma exists with L ~ s^2 log s (elementary; replaces Borwein–Erdelyi–Kos).
+
+**Proof skeleton.**
+1. Junta of the trace at fixed positions = expectation over the retained positions r_{s_1} < ... < r_{s_k}, whose law is a
+   random walk with negative binomial steps, independent of the word; padding gives a factor P(Bin(n-1-a,p) < c).
+2. Expand the junta in monomials; expand each monomial of bits in the type rule (as QLB (7.6)-(7.7)): the difference of
+   the two words is twice the sum of the odd chosen terms. Forced tree: an odd term with < 2^b points has a vertex with
+   exactly one active child (singleton), whose factor is sigma(index).
+3. Cluster shift: consecutive junta positions with trace gap < m_0 form clusters (deterministic). Shifting the cluster of
+   the singleton by multiples of S_{j-1} changes only sigma(index). Its conditional weight is a product of two negative
+   binomial pmfs (or a pmf and a binomial tail). Vanishing moments + Newton's formula + finite differences of negative
+   binomial pmfs (ell^1 bound via convolution of i.i.d. unimodal pieces) give the error (C L S/sqrt(s m_0))^s.
+4. Bad event: a cluster with x-span > 4k m_0/p: probability exp(-k m_0).

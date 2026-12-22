@@ -2,14 +2,14 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction C: local Tb theorem without buffer, negative part
 
-**State of this file: verdicts on file, 22 December 2026; final reading in progress.**
+**State of this file: first version with verdicts (A, B, C valid with complete proofs), 22 December 2026; Section 11 and the final reading in progress.**
 
 | claim | verdict | where |
 |---|---|---|
 | **A** (p, q in (1,2), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof | Sections 3, 4, 5 |
 | **B** (all p, q in (1,infty), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof (for d = 3 it is Claim A; the case p < 2 <= q needs a modified walk with two companions and a horizontal transport inside Q) | Sections 6--9 |
-| **C** (all cubes with sides parallel to the axes) | **VALID**, complete proof, for all p, q in (1,infty) with 1/p+1/q > d/(d-1); written 05:25 PT, checked in a finite model (`code_blind_C/claimC_algebra.py`) and read a second time 05:35 PT | Section 10 |
-| D (truncations) | **YES for 1/p+1/q <= 1** (complete proof from the source's Theorem 2.10); **not decided** for 1/p+1/q > 1 | Section 11 |
+| **C** (all cubes with sides parallel to the axes) | **VALID**, complete proof, for all p, q in (1,infty) with 1/p+1/q > d/(d-1); written 05:25 PT, checked in a finite model (`code_blind_C/claimC_algebra.py`) and read a second time 05:31 PT | Section 10 |
+| **D** (truncations) | **YES for 1/p+1/q <= 1** (from the source's Theorem 2.10); **not decided** for 1/p+1/q > 1. Partial result for all p, q > 1: the norms are o(log(1/delta)); the operators of A--C are no counterexample for truncations | Section 11 |
 
 Level 2 (hints used): own attempt 02:40--03:37 PT without hints (Section 1); then `blind_hints_B.md` (03:38 PT) and `blind_hints_B2.md` (04:06 PT). From the hints: the walk and its two companions, scales, averaging kernels, finite rank kernels, chains leaving Q, the exit condition,
 and for Claim B the remark on extra steps and on the difference hA - gB. Own: all proofs; the absorption at the last exit (no chain leaves Q_0); the type II rule (drift without noise from a paraproduct kernel) and Lemma 3; the exit kernel with an extra ball and the cancellation of the horizontal fluxes.
@@ -349,15 +349,33 @@ b_Q^2 is defined in the same way (f_kap^2, y'^v_kap, e'_1, e'_2).
 *Check.* `code_blind_C/claimC_algebra.py`: finite model with 3 levels, 16 cubes P, random T_0^{(i)} (not symmetric) and random b_R^1, b_R^2 with mean one; all kernels (C1)--(C5) are assembled (1744 points). The fluxes of all paths end at 0 (that is (10.2)), all compatibility conditions hold, and for 160 random "cubes" (level, RR(Q), t(Q,R), cut places) T_1 b_Q^1 and T_1^* b_Q^2 are as in (i), with errors below 1e-13.
 This proves **Theorem C**, in particular **Claim C is VALID** (and it holds for all p, q in (1,infty) with 1/p+1/q > d/(d-1)). QED
 
-## 11. Side question D (truncations): YES for 1/p+1/q <= 1; otherwise NOT DECIDED
+## 11. Side question D (truncations): YES for 1/p+1/q <= 1; for 1/p+1/q > 1 NOT DECIDED (partial result for all p, q)
 
-**Proposition.** Let 1/p+1/q <= 1, p, q in (1,infty), and let K be a standard kernel (as in the source, (2.2)). If the sharp truncations T_delta have (p,q')-accretive systems and T_delta^* have (q,p')-accretive systems (not buffered) with constants independent of delta, then ||T_delta||_{2->2} <= C, C independent of delta.
+s(Q) = side of Q. The theorems of the source (arXiv:1206.0907v2) are quoted with their exact hypotheses; I checked them in the source.
+
+**Proposition D1.** Let 1/p+1/q <= 1, p, q in (1,infty), and let K be a standard kernel (as in the source, (2.2)). If the sharp truncations T_delta have (p,q')-accretive systems and T_delta^* have (q,p')-accretive systems (not buffered) with constants independent of delta, then ||T_delta||_{2->2} <= C, C independent of delta.
 *Proof.* Let Psi be smooth, Psi(z) = 0 for |z| <= 1, Psi(z) = 1 for |z| >= 2, and let T~_delta have the kernel K(x,y) Psi((x-y)/delta). It satisfies (2.2) with constants independent of delta and is bounded by C delta^{-d}. The difference V_delta = T_delta - T~_delta has a kernel <= C delta^{-d} supported in |x-y| <= 2 delta,
 so by Schur ||V_delta||_{r->r} <= C for every r in [1,infty]. Now 1/p+1/q <= 1 means q' <= p and p' <= q. Hence
  ||1_Q T~_delta b_Q^1||_{q'} <= ||1_Q T_delta b_Q^1||_{q'} + |Q|^{1/q'-1/p} ||V_delta b_Q^1||_p <= C|Q|^{1/q'},
 and the same for T~_delta^* and b_Q^2 with p' <= q. For x in 2Q\Q the kernel bound gives |T~_delta b_Q^1(x)| <= C int_Q |b_Q^1(y)| |x-y|^{-d} dy; by the Hardy inequality quoted in the source (Remark 2.11, with u = q'), ||1_{2Q\Q} T~_delta b_Q^1||_{q'} <= C||b_Q^1||_{q'} <= C|Q|^{1/q'}. So both systems are buffered, and
 Theorem 2.10 of the source ("Let p, q in (1,infty). Suppose that there is a buffered (p,q')-accretive system for T, and a buffered (q,p')-accretive system for T^*. Then ||T|| is bounded by a constant depending only on the implied constants in (2.2), (2.6) and (2.9)") gives ||T~_delta|| <= C. Finally ||T_delta|| <= ||T~_delta|| + ||V_delta|| <= C. QED
-*Remark.* The step from T_delta to T~_delta needs q' <= p: V_delta b_Q^1 is in L^p only.
-*The remaining range* (1/p+1/q > 1, and <= d/(d-1) if d >= 3): the source's Theorem 2.13 needs no buffer, only that for some u sup_{eps >= delta} |T_eps b_Q^1| is bounded in L^u-average on Q (and the same for T^*, b_Q^2). The source proves this for buffered systems by a Cotlar inequality (Lemma 3.2), where the pairing of f with T^* b_Q^2 on 2Q\Q uses the buffer.
-I found neither a proof that uniform testing of all truncations replaces it, nor a counterexample.
 
+**Proposition D2 (all exponents, one system only).** Let K be a standard kernel, p > 1, C_0 < infty. Suppose that for every delta > 0 and every dyadic Q there is b_Q^delta with support in Q, avg_Q b_Q^delta = 1, avg_Q |b_Q^delta|^p <= C_0^p and |avg_Q T_delta b_Q^delta| <= C_0. Then for every eta > 0 there is C_eta (depending on eta, d, p, C_0 and the kernel constants) with
+ ||1_Q T_delta 1_Q||_{2->2} <= eta log_2(s(Q)/delta) + C_eta for all dyadic Q and delta < s(Q).
+(The trivial bound is C log_2(s(Q)/delta) + C.) *Proof.* For a dyadic S and an integer j >= 0 let D_{+j}(S) be the dyadic subcubes of side 2^{-j}s(S), u_{S,j} := T^*_eps 1_S on S with eps = 2^{-j}s(S), and D_j(S) := avg_S u_{S,j} = |S|^{-1} <T_eps 1_S, 1_S>. So |u_{S,j}| <= C(j+1).
+ *Step 1.* For S' in D_{+i}(S) and x in S': u_{S,i+j}(x) = u_{S,i}(x) + u_{S',j}(x) + e(x), |e(x)| <= C(1 + log^+(s(S')/dist(x,S'^c))), because the domains of integration {y in S: 2^{-j}s(S') < |x-y| <= s(S')} and {y in S': |x-y| > 2^{-j}s(S')} differ only by points y in S\S' with |x-y| <= s(S') and points y in S' with |x-y| > s(S').
+ The means of |e|^r over S' are <= C_r. Hence D_{i+j}(S) = D_i(S) + avg_{S' in D_{+i}(S)} D_j(S') + O(1).
+ *Step 2.* Let a, n >= 1, and let S^{(l)}(x) be the cube of D_{+la}(S) that contains x. By Step 1, u_{S,na} = sum_{l<n} u_{S^{(l)}(x),a} + (error with L^2-mean <= Cn). On a cube of D_{+a}(S^{(l)}) the function u_{S^{(l)},a} varies by at most C (kernel estimates; truncation at the side of this cube). So
+  u_{S,na}(x) = sum_{l<n} D_a(S^{(l)}(x)) + sum_{l<n} xi_l(x) + E(x), where the xi_l are martingale differences for the cubes D_{+la}(S), |xi_l| <= Ca, and the L^2-mean of E is <= Cn. So the L^2-mean of sum xi_l is <= C a sqrt(n).
+ *Step 3.* Put c_a(S) = D_a(S)/a, |c_a| <= C_1. Suppose |c_{2^I}(S)| >= c_0 > 0. For i <= I let EE_i be the average of c_{2^i}(S')^2 over l = 0,...,2^{I-i}-1 and S' in D_{+l 2^i}(S). By Step 1, c_{2^{i+m}}(S') is the average of c_{2^i} over the 2^m blocks that start at S', up to O(2^{-i}). So EE_{i+m} <= EE_i + C2^{-i}, and EE_i - EE_{i+m} + O(2^{-i})
+  is the average over the blocks S' of level i+m of Var(S') := average of |c_{2^i}(S'') - c_{2^{i+m}}(S')|^2 over the blocks S'' of level i in S'. EE_I >= c_0^2, so EE_i >= c_0^2/2 for i >= i_0. Given m and eta' > 0, for I large there is i >= i_0 with i+m <= I and EE_i - EE_{i+m} <= eta' (telescoping sum). The blocks S' with c_{2^{i+m}}(S')^2 >= c_0^2/4 have proportion >= c_0^2/(4C_1^2),
+  so one of them has Var(S') <= 8 C_1^2 eta'/c_0^2 (i_0 large).
+ *Step 4.* For this S' put a = 2^i, n = 2^m, H = na, c = c_H(S'), |c| >= c_0/2. By Step 2 the L^2-mean of u_{S',H} - cH over S' is <= kappa H with kappa = C(C_1 sqrt(eta')/c_0 + 2^{-m/2} + 2^{-i}), and |u_{S',H} - cH| <= CH, so its L^{p'}-mean is <= C kappa^{min(1,2/p')} H. With delta = 2^{-H}s(S') and b = b_{S'}^delta:
+  C_0 >= |avg_{S'} T_delta b| = |avg_{S'} b u_{S',H}| >= |c|H - C C_0 kappa^{min(1,2/p')} H. For m, i_0 large and eta' small (depending on c_0) this is false. So **|D_{2^I}(S)| <= c_0 2^I for all S and I >= I_0(c_0)**; with Step 1 and the binary expansion of j: |D_j(S)| <= 2c_0 j + C(c_0) for all j.
+ *Step 5.* Take a = 2^{I_0} in Step 2: the L^2-means over S of T^*_eps 1_S, and in the same way of T_eps 1_S (same numbers D_a), are <= (2c_0 + C/a) j + C sqrt(aj) + C(a) <= 4c_0 j + C'(c_0) (a large, eps = 2^{-j}s(S)). By the local T1 theorem (used in the source at the end of the proof of Theorem 2.13) for the smooth truncation, which differs from T_eps by a bounded operator,
+  ||1_Q T_eps 1_Q||_{2->2} <= C c_0 log_2(s(Q)/eps) + C''(c_0). QED
+
+*Remark (the operators of Claims A--C are no counterexample for truncations).* Let T be one of them and truncate at a distance eps between the scale 2^{-m_L} of the last step of the first run and all finer scales (in Section 8: count the first run only). Then T_eps^* 1_{Q_0} = L + O(1) outside a set of measure o(1) (gaps -> infty), and it is <= CL everywhere, so |avg_{Q_0} T_eps b| >= L/2 for every b with avg_{Q_0} b = 1, ||b||_{L^p(Q_0)} <= C.
+So the uniform hypothesis of D excludes the mechanism of Sections 3--10 for all p, q, also for 1/p+1/q > d/(d-1).
+*What is missing for 1/p+1/q > 1.* D2 excludes a linear drift of T_eps 1 in the number of scales, but not a slower growth (fluctuations of T_eps 1_S from scale to scale). By Theorem 2.13 of the source it would be enough to bound sup_{eps >= delta} |T_eps b_Q^delta| on Q in some L^u, u >= 0; the source's Cotlar inequality (Lemma 3.2) needs the buffer for the term int_{2Q\Q} f T^* b_Q^2.
+If the positive theorem stated in `blind_statements_A.md` (1/p+1/q <= 1+1/d) is available, then D is also YES in that range for smooth truncations with uniform systems, since these are standard operators. I found neither a proof nor a counterexample in the full range of D.

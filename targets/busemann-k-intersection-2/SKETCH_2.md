@@ -23,3 +23,15 @@ Main problem: N118, first open case (n,k) = (5,2). Notation as in `constructor_A
    |IK| and |Gamma_1^oK| can both be much smaller than for the ball. Missing: any inequality that bounds |I_2K| from above when |IK| and |Gamma_1^oK| are small.
 8. **Numerics.** Random zonal bodies and local ascent in O(a)xO(b)-invariant bodies (n = 5: a = 1, 2; n = 7: a = 1, 2, 3), without the condition F_K^ >= 0: the conjecture's ratio never exceeded
    1 (`code_A2/ascent_symmetric.out`). With `NOTE.md` this speaks for the conjecture; the missing step for (5,2) is still a method for exponents n/k between 2 and 3.
+
+## Second phase (05:13 PT, after `constructor_A.md` was frozen)
+
+05:22 PT. **Local theorem in the volume metric (done, `constructor_A2.md`).** The Banach-Mazur version is Yaskin's; the L^{n/(n-k)}-version covers tall thin spikes. Corollary: L_K close to L_B.
+05:30 PT. **Radon transform form (done, `constructor_A3.md`, Section 2).** In the chart x_1 = 1 the conjecture is || |D_s|^{k-1} Rg ||_{n/k} <= C ||g||_{n/(n-k)} on R^{n-1}. For bodies of revolution and (5,2) this is an explicit
+one-dimensional inequality with a half-integral kernel (convolution in log coordinates). No proof: the kernel changes sign, so no rearrangement; the known cases k = 1, k = n/2 and dimension d = 3, 5 for the same
+operator do not interpolate with exact constants (same obstruction as in `NOTE.md`, Section 2).
+05:34 PT. **Varying k near n/m, m even (done, `constructor_A3.md`, Theorem E).** Lipschitz in k uniformly in K, stability at k = n/m from Christ's theorem, local theorem uniformly in k.
+05:43 PT. **Monotone iteration K -> I_kK (done, Proposition G).** Numerically the ellipsoids attract every start in the O(a)xO(b) classes and in the zonal class of (5,2), also for signed functions. This is strong
+evidence for the conjecture, but no proof of global attraction.
+Rejected: combining Theorem A with a reversed inequality (the identity a^{2k/n} = P(K,M)/Q(I_kK,M), valid for every star body M, only repeats the definition of a); dummy dimension from (6,2) (the
+restriction to the equator is right, but a pointwise bound of the transform of K + [-1,1] by a function of (F_K)^ fails for directions with a cone-like section function).

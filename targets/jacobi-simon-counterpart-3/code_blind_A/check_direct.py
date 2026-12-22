@@ -23,10 +23,10 @@ x = np.linspace(0, 6, 50); print('weights agree:', np.abs(W(x) - f(x)).max())
 n = np.arange(8)
 for t in (.2, .15, .1):
     v = 2 * t * np.cos(np.pi * n / 4); vp = v - t ** 3 * np.cos(3 * np.pi * n / 4)
-    a = rate(v, W, 1500, 3000, 2 ** 17); b = rate(vp, W, 1500, 3000, 2 ** 17)
+    a = rate(v, W, 300, 600, 2 ** 15); b = rate(vp, W, 300, 600, 2 ** 15)
     print('t=%.2f  growth per period / (1024 t^6): v %.4f   v\' %.4f' % (t, a / (1024 * t ** 6), b / (1024 * t ** 6)), flush=True)
 W2 = lambda t: (1 - np.cos(t)) ** 3 * (1 - np.sin(t)) ** 3
 n = np.arange(4)
 for t in (.2, .15, .1, .07):
-    a = rate(t * (1 + (-1j) ** n), W2, 1500, 3000, 2 ** 17)
+    a = rate(t * (1 + (-1j) ** n), W2, 300, 600, 2 ** 15)
     print('complex example of arXiv:2607.26419: t=%.2f growth per period / t^6 = %.4f' % (t, a / t ** 6), flush=True)

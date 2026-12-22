@@ -1,0 +1,57 @@
+Curated by Paata Ivanisvili
+
+# STATUS: paper/dilation-from-dimension-free
+
+**Status: DRAFT 1, waits for the checks and for two paper audits.** The paper presents a PARTIAL result; it does not claim to answer the question of Bobkov and Nazarov.
+
+Written 22 December 2026, 05:40 PT. Title: "From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property", 10 pp. Problem N104 (Bobkov and Nazarov 2007, Section 1, pp. 54-55). Target: `targets/dilation-from-dimension-free-2`.
+
+| File | md5 |
+|---|---|
+| `main.tex` | 682a3469e31d43114cbcbfc79209c2d2 |
+| `main.pdf` | e70a05c5dadec3f96ed093ca972c48f2 |
+| `constructor_A.md` (source, frozen) | e7ab5448481701650becb1291776c27c |
+| `blind_statements_A.md` (statements, frozen) | 2ab261a433b6a37b2eefe928a90882d0 |
+| `audit_hostile_A.md` (as read at 05:32 PT; the file calls itself "DRAFT, NOT FINAL", Section 5 pending) | d860d3138153b9984d104146ab8019a5 |
+| `blind_reconstruction_A.md` (final, 05:30 PT; all claims VALID) | 5f77382863ebc7d3c1e7f2e1ad8d6e7c |
+
+Three pdflatex runs: no errors, no warnings, no overfull or underfull boxes. Abstract below the 1920 characters of arXiv. No computation is used.
+
+## Statements and their checks
+
+| Paper | Source | Checks |
+|---|---|---|
+| Theorem 1.1 | Theorem 1 | both |
+| Theorem 1.3 | Theorem 2, items 1-7 | both |
+| Theorem 1.4 | Proposition 3 and Corollary 5 | both |
+| Section 6.3, proof of (1.3) for n = 1 from the definition | second half of the proof of Proposition 6; audit, 2.2 | both |
+| Section 6.3, derivation from (1.1) by insertion | constructor, Section 7 | audit only (it is not in the statements file) |
+
+**Not covered by the two checks; complete proofs in the text; the paper auditors should check them:**
+1. Remark 5.1 (the operation with the sharp sign is the largest one with (S) and (1.2) for n = 1). New.
+2. Remark 6.2 ((E) is equivalent to (S) and (E0)) and Remark 6.3 (gluing). Found by the hostile auditor, checked line by line by the writer.
+3. Remark 6.4 (an operation that satisfies (1.3) for n = 1 is contained in the core operation). New.
+4. Lemma 3.2: the proof is a variant of the one in the report (the same formula for h'', then a comparison with the exponential function). Proposition 3.3 is Proposition 4 of the report with an explicit density.
+Items 1-3 are remarks; no theorem uses them, and each can be deleted without other changes (for Remark 6.3 also the sentence in brackets in Section 1.4).
+
+## Fixes demanded by the audit
+
+| No. | Fix | Done |
+|---|---|---|
+| 1 | nonempty core, measurability in Corollary 5 | (1.3) is stated for a core of positive measure; measurability is part of Definition 1.2 |
+| 2 | restrictions are not covered by Theorem 1 | Section 1.2, last paragraph |
+| 3 | no claim "with (E): yes"; "largest operation" | title, abstract, Sections 1.3 and 1.4 |
+| 4 | for n = 1 the inequality (1.3) follows from the definition | abstract, Sections 1.4 and 6.3 |
+| 5 | credit for Lemma 2 | Ball (Theorem 5), Klartag (Theorem 2.2), before Lemma 3.2; both sources opened |
+| 6 | self-contained | yes |
+| 7 | example in Section 7 of the report | not in the paper |
+Correction of the blind reader (the volume inequality is a hypothesis of Proposition 6): it is a hypothesis of Theorem 1.4.
+
+## One deviation from the prescribed wording
+Prescribed: "whether (E) can be removed remains open". Without a qualification this would contradict Theorem 1.3, which both checks accept: (M), (P), (S) and (1.2) without (E) do NOT imply (1.3). For n = 1 it would be wrong for another reason: there (1.3) follows from the definition alone. The paper says: (E) cannot be dropped without a substitute; for n >= 2 it remains open whether (E) can be removed by using the definition of the core in another way, and whether there is a direct derivation.
+
+## Points that a referee should check first
+1. Section 1.4: is the description of what is proved and what is open exact?
+2. Lemma 4.1, Case 3, and the choice of M (independent of the measure).
+3. Theorem 2.1: the case s = 0 of the theorem of Fradelizi and Guedon; compared with its restatement in Fradelizi 2009, Section 4 (the published paper of 2004 was not opened by the writer).
+4. Section 5.3: the splitting of a gap.

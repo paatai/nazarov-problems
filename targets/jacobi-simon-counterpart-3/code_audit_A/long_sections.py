@@ -5,7 +5,7 @@ is finite, and the traces are sums of local terms.  (a) L_N by quadrature of log
 S_N: partial sums of the local terms (no cut-off at N).  D_N = S_N - (energies per period of the frozen periodic problem, computed exactly from its discriminant): must converge
 if the reduction to local periodic matrices is right; the error of a slowly varying amplitude c_n = c0 n^{-s} is a function of c_N^2, so 'extr.' removes the powers N^{-2s}, N^{-4s}.
 'incr.diff.': increment of L_N(alpha) - L_N(corrected) from N/2 to N; 'predicted': the same from the leading term of the third-order gap alone.
-Third run: critical points 0, pi/2 with multiplicities 3, 3 (complex coefficients), weight (1-cos)^3 (1-sin)^3."""
+Third and fourth run: critical points 0, pi/2 with multiplicities 3, 3 and 3, 2 (complex coefficients), weights (1-cos)^3 (1-sin)^3 and (1-cos)^3 (1-sin)^2."""
 import numpy as np, scipy.sparse as sp
 from scipy.interpolate import CubicSpline
 def four(W,D):
@@ -69,6 +69,9 @@ if __name__=="__main__":
             lambda n:2*c(n)*cos(pi*J/4),lambda n:2*c(n)*cos(pi*J/4)-c(n)**3*cos(3*pi*J/4),lambda n:2048*c(n)**6,Ns,[2*s,4*s])
     H=lambda t:(1-cos(t))**3*(1-np.sin(t))**3; c=lambda n:.25*(n+1.)**-.14; I=np.array([1,-1j,-1,1j]); m1=np.array([1,-1,1,-1]); al=lambda c,n:c*(1+I[n%4]); co=lambda c,n:c*(1+I[n%4])-c**3/2*(m1[n%4]+np.conj(I[n%4]))
     run("critical points 0, pi/2, multiplicities 3, 3: alpha = c r_n (1+(-i)^n), corrected: minus c^3 r_n^3 ((-1)^n + i^n)/2, c=1/4, s=0.14",H,6,8,lambda n:al(c(n),n),lambda n:co(c(n),n),lambda n:al(c(n),J),lambda n:co(c(n),J),lambda n:64*c(n)**6,Ns,[.28,.56])
+    H2=lambda t:(1-cos(t))**3*(1-np.sin(t))**2; b=lambda n:.25*(n+1.)**-.13; d=lambda n:.25*(n+1.)**-.17; a2=lambda x,y,n:x+y*I[n%4]; c3=lambda x,y,n:a2(x,y,n)-x*x*y/2*np.conj(I[n%4])-y*y*x/2*m1[n%4]
+    run("critical points 0, pi/2, multiplicities 3, 2: alpha = b_n + c_n (-i)^n, corrected: minus b^2 c i^n/2 + c^2 b (-1)^n/2, b_n = (n+1)^-0.13/4, c_n = (n+1)^-0.17/4",H2,5,8,
+        lambda n:a2(b(n),d(n),n),lambda n:c3(b(n),d(n),n),lambda n:a2(b(n),d(n),J),lambda n:c3(b(n),d(n),J),lambda n:16*b(n)**4*d(n)**2+32*b(n)**2*d(n)**4,Ns,[.26,.34,.52])
     J6=np.arange(6); Ns=[6*2**j for j in range(5,19)]; b=lambda n:.2*(n+1.)**-.13; c2=lambda n:.2*(n+1.)**-.17; V=lambda t:(2-2*cos(t))**2*(2*cos(t)-1)**4*np.sin(t)**2
     run("Theorem 2, A=(2-x)^2(x-1)^4, s0=0.13, s1=0.17, b0=c0=0.2",V,8,6,lambda n:b(n)+2*c2(n)*cos(pi*n/3),lambda n:b(n)+2*c2(n)*cos(pi*n/3)-4*b(n)*c2(n)**2*cos(2*pi*n/3),
         lambda n:b(n)+2*c2(n)*cos(pi*J6/3),lambda n:b(n)+2*c2(n)*cos(pi*J6/3)-4*b(n)*c2(n)**2*cos(2*pi*J6/3),lambda n:54*192*b(n)**2*c2(n)**4,Ns,[.26,.34,.52])

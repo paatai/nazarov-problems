@@ -1,5 +1,5 @@
 --- a/main.tex	2026-12-22 13:38:43.553730314 +0000
-+++ b/main.tex	2026-12-22 13:39:42.341744185 +0000
++++ b/main.tex	2026-12-22 13:40:41.001758980 +0000
 @@ -1,8 +1,9 @@
  \documentclass{amsart}
  \usepackage{amsmath,amssymb,amsthm}
@@ -95,15 +95,6 @@
  
  If $\mu$ is as in Theorem~\ref{thm:riesz}, then $\mu$ has growth by Lemma~\ref{lem:growth}, \eqref{eq:mainR} for $\nu=\one_Q\mu$ gives (b), and the $T1$ theorem applies as before. It remains to prove Theorem~\ref{thm:ineq}.
  
-@@ -668,7 +672,7 @@
- 
- \section{What remains open}\label{s:open}
- 
--As of 22 December 2026 we know of no proof of (iii)$\Rightarrow$(ii) or of (ii)$\Rightarrow$(i) for any $s\in(1,d)$ that does not go through (iv). The proofs above start from the positivity of the symmetrized Riesz kernel, and this fails for $s>1$ \cite{Far99,MPV05}.
-+As of 22 December 2026 we know of no proof of (iii)$\Rightarrow$(ii) or of (ii)$\Rightarrow$(i) for any $s\in(1,d)$ that does not go through (iv). The proofs above start from the positivity of the symmetrized Riesz kernel, and this fails for $s>1$: for the points $0,e,2e$, $|e|=1$, on a line the symmetrization is equal to $2^{1-s}-1<0$. (For integers $s\ge2$ see also \cite{Far99}.)
- 
- \subsection*{Acknowledgments}
- The proofs in this paper were generated using Grok Bot using Grok Build.
 @@ -678,6 +682,9 @@
  \bibitem{AT15}
  J.~Azzam and X.~Tolsa, \emph{Characterization of $n$-rectifiability in terms of Jones' square function: Part II}, Geom. Funct. Anal. \textbf{25} (2015), no.~5, 1371--1412; arXiv:1501.01572.

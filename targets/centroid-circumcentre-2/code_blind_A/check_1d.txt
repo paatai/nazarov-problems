@@ -1,0 +1,5 @@
+D_2 .. D_8: [np.float64(0.166667), np.float64(0.183503), np.float64(0.189346), np.float64(0.192332), np.float64(0.194148), np.float64(0.19537), np.float64(0.196248)]  1-sqrt(2/3) = 0.183503
+d=2: D_d=0.16667  random max=0.07375  optimized=0.15555
+d=3: D_d=0.18350  random max=0.07939  optimized=0.18075
+d=4: D_d=0.18935  random max=0.08844  optimized=0.18208
+d=7: D_d=0.19537  random max=0.10688  optimized=0.18888

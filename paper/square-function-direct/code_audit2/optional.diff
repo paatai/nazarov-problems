@@ -1,5 +1,5 @@
---- a/main.tex	2026-12-22 13:39:42.381744195 +0000
-+++ b/main.tex	2026-12-22 13:39:42.385744196 +0000
+--- a/main.tex	2026-12-22 13:40:41.041758990 +0000
++++ b/main.tex	2026-12-22 13:40:41.049758992 +0000
 @@ -93,7 +93,7 @@
  Every kernel in (i) is a multiple of an element of $\cK(s,M)$. So Theorem~\ref{thm:main}(c) is the implication (iii)$\Rightarrow$(i), which contains (iii)$\Rightarrow$(ii). Together with (ii)$\Rightarrow$(iii) it also gives (ii)$\Rightarrow$(i). For $s=1$ the single kernel $\Kf$ in (ii), that is $\psi=1$, is enough; for $s<1$ this was known, see Section~\ref{ss:known}. So for $0<s\le1$ the implication (ii)$\Rightarrow$(i) also holds if the functions $\psi$ in (ii) have to be smooth on $[0,\infty)$, as in \cite{JNT18}.
  

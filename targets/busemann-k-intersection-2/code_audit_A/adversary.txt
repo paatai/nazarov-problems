@@ -4,54 +4,8 @@ plane k=0.5 beta=1.0 bodies: ascents end at max 1.000000000, all [1. 1. 1. 1. 1.
 plane k=0.5 beta=1.0 signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
 plane k=0.75 beta=0.5 bodies: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
 plane k=0.75 beta=0.5 signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
-zonal (5,2) bodies: ascents end at max 1.000000000, all [1.       1.       1.       1.       0.999999 0.999985]
+zonal (5,2) bodies: ascents end at max 1.000000000, all [1.       1.       1.       1.       0.999985 0.999879]
 zonal (5,2) signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:28: RuntimeWarning: overflow encountered in power
-  L=s.ap(s.m,f); l=s.mean(abs(L)**(n/k))**(k/n)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:29: RuntimeWarning: overflow encountered in multiply
-  G=s.ap(s.c,f*f); g=s.mean(G**(-n/b))**(b/n)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:23: RuntimeWarning: invalid value encountered in matmul
-  def ap(s,mult,f): return (s.coef(f)*mult)@s.Y
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: overflow encountered in multiply
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: invalid value encountered in scalar divide
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/adversary.py:36: RuntimeWarning: overflow encountered in exp
-  u=np.r_[1.,x]@s.Y[:len(x)+1]; f=np.exp((n-k)*(u-1)) if pos else u; return s.quant(f=f)['A']
-/home/ubuntu/.local/lib/python3.12/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: invalid value encountered in reduce
-  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: overflow encountered in power
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:28: RuntimeWarning: overflow encountered in power
-  L=s.ap(s.m,f); l=s.mean(abs(L)**(n/k))**(k/n)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:29: RuntimeWarning: overflow encountered in multiply
-  G=s.ap(s.c,f*f); g=s.mean(G**(-n/b))**(b/n)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:23: RuntimeWarning: invalid value encountered in matmul
-  def ap(s,mult,f): return (s.coef(f)*mult)@s.Y
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: overflow encountered in multiply
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: invalid value encountered in scalar divide
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/adversary.py:36: RuntimeWarning: overflow encountered in exp
-  u=np.r_[1.,x]@s.Y[:len(x)+1]; f=np.exp((n-k)*(u-1)) if pos else u; return s.quant(f=f)['A']
-/home/ubuntu/.local/lib/python3.12/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: invalid value encountered in reduce
-  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: overflow encountered in power
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/adversary.py:36: RuntimeWarning: overflow encountered in exp
-  u=np.r_[1.,x]@s.Y[:len(x)+1]; f=np.exp((n-k)*(u-1)) if pos else u; return s.quant(f=f)['A']
-/home/ubuntu/.local/lib/python3.12/site-packages/numpy/_core/_methods.py:49: RuntimeWarning: invalid value encountered in reduce
-  return umr_sum(a, axis, dtype, out, keepdims, initial, where)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:29: RuntimeWarning: overflow encountered in multiply
-  G=s.ap(s.c,f*f); g=s.mean(G**(-n/b))**(b/n)
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: overflow encountered in multiply
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-/agent/repos/nazarov-problems/targets/busemann-k-intersection-2/code_audit_A/revolution_52.py:30: RuntimeWarning: overflow encountered in power
-  out=dict(A=l*l*g,A3=l/np.sqrt(s.mean(f*f)),C=l/s.mean(abs(f)**(n/(n-k)))**((n-k)/n),neg=(L<0).any() and (L>0).any())
-zonal (7,3) bodies: ascents end at max nan, all [     nan 1.       0.999979 0.999975 0.999974 0.999969]
+zonal (7,3) bodies: ascents end at max 0.999999994, all [1.       1.       0.999979 0.999975 0.999974 0.999969]
 zonal (7,3) signed f: ascents end at max 1.000000000, all [1. 1. 1. 1. 1. 1.]
 max over n=2..40, 0<k<n/2, 1<=j<200 of gamma_(2j) m_j^2 = 0.999995 (<1: A3 follows from the sharp Sobolev/HLS inequality on S^(n-1))
-
-real	1m5.181s
-user	0m12.627s
-sys	0m0.244s

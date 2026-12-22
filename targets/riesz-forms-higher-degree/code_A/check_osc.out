@@ -1,7 +1,0 @@
-m=2 ratio=0.3333 s=0.6309: theta in [0.648, 1.289], W per period 1.0454, D per period 0.0285, W/D = 36.68
-m=2 ratio=0.4500 s=0.8681: theta in [0.851, 1.766], W per period 1.5925, D per period 0.0234, W/D = 67.93
-m=2 ratio=0.1000 s=0.3010: theta in [0.518, 1.029], W per period 1.3242, D per period 0.0676, W/D = 19.60
-m=3 ratio=0.2000 s=0.6826: theta in [0.627, 1.595], W per period 1.7191, D per period 0.0548, W/D = 31.36
-m=3 ratio=0.3000 s=0.9125: theta in [0.872, 1.875], W per period 2.9269, D per period 0.0295, W/D = 99.14
-m=10 ratio=0.0500 s=0.7686: theta in [0.568, 1.663], W per period 3.8928, D per period 0.1003, W/D = 38.82
-m=5 ratio=0.1900 s=0.9691: theta in [1.000, 1.955], W per period 5.2586, D per period 0.0191, W/D = 275.81

@@ -1,0 +1,10 @@
+Curated by Paata Ivanisvili
+MAIN READY (part 3): 22 December 2026, 05:43 PT
+constructor_A3.md md5: 870a209839660632e9e9d3ac586eab38; blind_statements_A3.md md5: 2ae76dd9cf556c5a77a62abdd0cc20a3; hints: blind_hints_A3.md (level 2).
+constructor_A.md and constructor_A2.md are unchanged (md5 8f9791760284d94a0505cd8af79c22b7, 10cbe15ab5498b9b090df5bc4bcdce1c).
+E. For every n >= 2 and even m >= 4 there is eps > 0 such that for all real k with |k-n/m| <= eps and all star bodies K (no sign condition): V_k(K) <= V_k(B_K), equality only for ellipsoids.
+   First real k with n/k not an integer for which the inequality holds for all star bodies (n >= 3). No integer pair with k not dividing n is reached.
+G. Monotonicity: |I_k(I_kK)|/|I_kK|^{(n-k)/k} >= |I_kK|/|K|^{(n-k)/k}; the same for the iteration T on functions.
+H. For every n and 0 < k < n/2 the ellipsoids attract, under K -> I_kK, every star body that is close to an ellipsoid in volume (and every function close in L^{n/(n-k)}).
+   For k = 1 and Banach-Mazur closeness this is known (arXiv:1003.4056); here all k and the volume metric.
+Remark (Section 2): in an affine chart the conjecture for real k >= 1 is a sharp endpoint estimate for |D_s|^{k-1} times the Radon transform on R^{n-1}.

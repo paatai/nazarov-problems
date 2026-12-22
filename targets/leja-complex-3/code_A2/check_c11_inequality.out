@@ -1,0 +1,5 @@
+Curated by Paata Ivanisvili
+|h''| <= 0.275 on [-1,1]: max Phi outside the window = -6.28e-07 (a=0.00115 b=0.00101 t=-0.963)
+|h''| <= 0.500 on [-1,1]: max Phi outside the window = -6.44e-07 (a=0.00107 b=0.00109 t=-0.906)
+|h''| <= 1.000 on [-1,1]: max Phi outside the window = -3.37e-07 (a=0.0013 b=0.00126 t=-0.999)
+|h''| <= 2.000 on [-1,1]: max Phi outside the window =  1.13e-02 (a=0.902 b=0.165 t=0.999)

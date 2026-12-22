@@ -8,7 +8,7 @@ Compiled by `scripts/build_open_status.py` from `catalog/openness/*.md`.
 Counts: STILL OPEN: 110, PARTIALLY SOLVED: 51, UNCLEAR: 14, SOLVED: 81 (total 256).
 
 The column "Our progress" is not a literature verdict: it lists our verified attacks (hostile audit and blind reconstruction,
-recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogued problems have one. Details are in the problem sheets.
+recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 172 catalogued problems have one. Details are in the problem sheets.
 
 ## Summary
 
@@ -106,7 +106,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
 | P134-Q1 | Bounded decaying solutions of $(Ax)'=-x+\mathcal G(x)$ that are not small in $H^1$ | STILL OPEN | N180: answered |
 | P134-Q2 | Backward uniqueness for $(Ax)'=-x+\mathcal G(x)$ under the smoothness condition (1.2) | STILL OPEN | N181: answered (disproved) |
 | P134-Q3 | Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant? | STILL OPEN | N182: answered (disproved) |
-| P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN | — |
+| P134-Q4 | Existence of large-amplitude Boltzmann shock profiles (the "structure problem") | STILL OPEN | N183: partial |
 | P135-Q1 | the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function) | STILL OPEN | N033: partial |
 | P135-Q2 | what is \(\mathbb B\) on \((1,\sqrt3)\)? | STILL OPEN | N034: partial |
 | P137-Q3 | Gardner's Problem 7.6 (existence): constant perimeters of central sections | STILL OPEN | N114: partial |
@@ -4780,6 +4780,7 @@ recorded in `targets/<slug>/AUDIT.md`), taken from `problems.yaml`; 171 catalogu
   - WebSearch "existence of large-amplitude Boltzmann shock profiles structure problem open 2026": 5 links; open, with only small-amplitude results.
 - Attack assessment: precision=semi; tractability in a 2-day intense effort=low; key difficulty=global analysis far from the fluid regime (no small parameter); suggested angle=none for a 2-day effort.
 - *22 December 2026.* Still open for the Boltzmann equation. For the BGK model of the Boltzmann equation shock profiles exist at every Mach number, and for finite velocity models at every amplitude under explicit conditions (verified: hostile audit and blind reconstruction, `targets/boltzmann-shock-profiles/AUDIT.md`; new as far as we can tell). Weak shocks for the BGK model of gas dynamics were known (Cuesta–Hittmeir–Schmeiser 2009, Section 4); their review says that for systems only small amplitudes are available. New searches (arXiv, zbMATH, OpenAlex, web): no existence result for the Boltzmann equation at large Mach number.
+- Our progress (verified, from `problems.yaml`): N183 — partial; see [sheet](problems/N183-existence-of-large-amplitude-boltzmann-shock-pro/problem.pdf), `targets/boltzmann-shock-profiles/AUDIT.md`.
 
 ### P135-Q1: the exact constant \(c\) in \(\mathbb B=c\,\Phi\) on \([\sqrt3,\infty)\) (Chang–Wilson–Wolff Bellman function)
 - Statement: \(\mathbb B(x)=\sup\{\mu\{f\ge x\}:\int f=0,\ \|Sf\|_\infty\le1\}\) for dyadic Haar sums on \([0,1]\) is the least supersolution of \(B(x)\ge\frac12[B(\frac{x+\tau}{\sqrt{1-\tau^2}})+B(\frac{x-\tau}{\sqrt{1-\tau^2}})]\) with \(B=1\) on \((-\infty,0]\). Find \(c=\mathbb B(\sqrt3)/\Phi(\sqrt3)\), where \(\Phi(x)=\int_x^\infty e^{-y^2/2}dy\).

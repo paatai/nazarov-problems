@@ -1,0 +1,6 @@
+Curated by Paata Ivanisvili
+N029, question (b), the endpoint p = n/(n-2) for balls, n >= 3 (files constructor_A5.md, blind_statements_A5.md). PARTIAL. Claims: a flux inequality for every f (Theorem 1); sup over balls of (r^(n-2) mean)^p <= C(||M_0 f||^p - ||f||^p) (Corollary 2);
+on radial non-increasing functions the order in lambda is exactly lambda (Theorem 3). Not claimed: the order for all f (between lambda^2 and lambda).
+Time: 05:48 PT, December 22, 2026
+md5 constructor_A5.md: 517fba90e3e18bc59567064b1558daa2
+md5 blind_statements_A5.md: a0a30f85a8c95f56cdc641a9ac390b88

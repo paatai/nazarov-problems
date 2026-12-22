@@ -1,0 +1,10 @@
+level 0  tau 0.3     tau*integral 0.0060   max of integrand*(|u|+tau)^3 0.004
+level 0  tau 0.1     tau*integral 0.0073   max of integrand*(|u|+tau)^3 0.004
+level 0  tau 0.03    tau*integral 0.0075   max of integrand*(|u|+tau)^3 0.004
+level 0  tau 0.01    tau*integral 0.0076   max of integrand*(|u|+tau)^3 0.004
+level 0  tau 0.003   tau*integral 0.0076   max of integrand*(|u|+tau)^3 0.004
+level 1  tau 0.3     tau*integral 0.0038   max of integrand*(|u|+tau)^3 0.003
+level 1  tau 0.1     tau*integral 0.0049   max of integrand*(|u|+tau)^3 0.003
+level 1  tau 0.03    tau*integral 0.0052   max of integrand*(|u|+tau)^3 0.003
+level 1  tau 0.01    tau*integral 0.0052   max of integrand*(|u|+tau)^3 0.003
+level 1  tau 0.003   tau*integral 0.0052   max of integrand*(|u|+tau)^3 0.003

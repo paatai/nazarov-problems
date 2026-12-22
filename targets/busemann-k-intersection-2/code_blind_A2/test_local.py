@@ -59,3 +59,16 @@ for n in (3, 5):
         q = I2 / v ** (1 + 2 / n) / (n / (n + 2)); A = np.sqrt(1 - z.t ** 2 + (z.t / s) ** 2); R0 = v ** (1 / n); sd = z.w @ (np.abs(r ** n - (R0 / np.sqrt(1 - z.t ** 2 + s ** 2 * z.t ** 2)) ** n)) * s / v
         if q > 1 + 1e-12: worst = max(worst, sd / (2 * np.sqrt(n ** 2 / (n + 2) * (q - 1))))
     print('   n=%d: largest quotient %.4f (must be <= 1)' % (n, worst))
+print('5. n=2, arbitrary even functions on the circle (not zonal): dist(f) bounded from above by minimization over a f_E (3 parameters), so the quotient is a lower bound for -log R/dist^2')
+N = 4096; th = np.arange(N) * np.pi / N; n = 2
+for k in (.3, .5, .8):
+    p, q = 2 / (2 - k), 2 / k; j = np.arange(N // 2 + 1); l = np.concatenate([[1], np.cumprod(-(2 * j[:-1] + k) / (2 * j[:-1] + 2 - k))]); Lam = lambda f: np.fft.irfft(np.fft.rfft(f) * l, N); nm = lambda f, r: np.mean(np.abs(f) ** r) ** (1 / r); lo = 9; mx = 0; big = 0; cnt = 0
+    for _ in range(500):
+        b = rng.normal(size=2); b *= rng.uniform(0, .6) / np.hypot(*b); E0 = (1 + b[0] * np.cos(2 * th) + b[1] * np.sin(2 * th)) ** (-(2 - k) / 2); h = np.zeros(N)
+        if rng.integers(2): h = 10 ** rng.uniform(-2, -.5) * sum(rng.normal() * np.cos(2 * m * th) + rng.normal() * np.sin(2 * m * th) for m in range(1, 7))
+        for _ in range(rng.integers(0, 4)): h = h + 10 ** rng.uniform(-1, 1.2) * rng.choice([-1, 1]) * np.exp(-(np.sin(th - rng.uniform(0, np.pi)) / 10 ** rng.uniform(-2, -1)) ** 2)
+        f = E0 * (1 + h); F = lambda v: nm(f - v[0] * np.maximum(1 + v[1] * np.cos(2 * th) + v[2] * np.sin(2 * th), 1e-3) ** (-(2 - k) / 2), p) / nm(f, p)
+        d = minimize(F, (1, b[0], b[1]), method='Nelder-Mead', options=dict(xatol=1e-7, fatol=1e-12, maxiter=1500)).fun
+        if d > .3 or d < 1e-4: continue
+        r = nm(Lam(f), q) / nm(f, p); cnt += 1; mx = max(mx, r); lo = min(lo, -np.log(r) / d ** 2); big = max(big, np.abs(h).max())
+    print('   k=%.1f: %d functions with dist < .3 (|h|_inf up to %.1f): max R = %.8f, min -log R/dist^2 >= %.4f; R of an ellipse function: %.12f' % (k, cnt, big, mx, lo, nm(Lam(E0), q) / nm(E0, p)))

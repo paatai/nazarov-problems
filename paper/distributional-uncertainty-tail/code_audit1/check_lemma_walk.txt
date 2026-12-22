@@ -1,0 +1,1 @@
+points 17600, min of (right side - left side) = 1.075 ; min without the term A = -0.064

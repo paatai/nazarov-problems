@@ -41,7 +41,7 @@
 \keywords{Dyadic model, shell model, energy cascade, infinite system of ordinary differential equations, scalar conservation law, entropy condition, Hamilton--Jacobi equation}
 
 \begin{abstract}
-We answer a question of F.~Nazarov about the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$). There is an absolute constant $C$ such that $0\le u_j(t)\le C$ for all $j$ and all $t\ge0$ whenever the forcing satisfies $0\le f\le1$ and the initial values lie in $[0,1]$. The constant is not explicit; Nazarov's sample value $100$ is not proved. We also show that every window of $n$ consecutive sites has energy at most $n+Cn^{99/100}$ at every time, and the leading term is optimal. The same bounds hold for the two-sided chain. The proof compares the chain with the scalar conservation law $w_t+(2w^{3/2})_x=0$ for the energy density $w=u^2$. It makes quantitative, on a discrete and non-monotone chain, the argument of De~Lellis, Otto and Westdickenberg that one convex entropy suffices to select the entropy solution. In addition we give explicit bounds at fixed sites: $u_k(t)\le1+1.2\sqrt{k+5}$ for all $t$ and every forcing, so $u_k(t)\le100$ for all times at every site $k\le6801$.
+We answer a question of F.~Nazarov about the infinite chain $u_0'=f-u_0u_1$, $u_j'=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$): there is an absolute constant $C$ such that $0\le u_j(t)\le C$ for all $j\ge0$ and all $t\ge0$, for every measurable forcing $f$ with values in $[0,1]$ and all initial values in $[0,1]$. The constant is not explicit, and the value $100$ named by Nazarov is not proved. By scaling, data in $[0,M]$ and forcing in $[0,M^2]$ give the bound $CM$, also for the chain indexed by $\mathbb Z$. On a finite ring every nonnegative solution converges to a constant. The proof compares the energy density $u_k^2$ with the scalar conservation law $w_t+(2w^{3/2})_x=0$. It makes quantitative, for a discrete chain without a comparison principle, the argument of De~Lellis, Otto and Westdickenberg that one convex entropy selects the entropy solution, with errors that are summable over dyadic scales.
 \end{abstract}
 
 \maketitle
@@ -54,7 +54,7 @@ F.~Nazarov's list of unsolved problems \cite[Problem~7]{Naz} contains the follow
 \textbf{7) $L^{\infty}$-bound for an energy-preserving chain}\\
 Consider the infinite chain of differential equations $du_0/dt=f(t)-u_0u_1$, $du_j/dt=u_{j-1}^2-u_ju_{j+1}$ ($j\ge1$). Suppose that at the initial moment $0\le u_j\le1$ for all $j$ and $0\le f(t)\le1$ for all $t$. Can one conclude that $u_j(t)\le100$, say, for all $j$ and for all $t$.
 \end{quote}
-The words ``$100$, say'' indicate that the question asks for an absolute constant. We answer it in this form: yes. Our constant is far larger than $100$, and we do not prove the bound with the value $100$.
+The word ``say'' indicates that the question asks for an absolute constant. We answer it in this form: yes. Our constant is much larger than $100$, and we do not prove the bound with the value $100$.
 
 Throughout, $f\colon[0,\infty)\to[0,1]$ is Lebesgue measurable. We write the chain as
 \begin{equation}\label{e:chain}
@@ -65,7 +65,6 @@ A \emph{solution} is a family $(u_j)_{j\ge0}$ of locally absolutely continuous f
 Formally, $\frac{d}{dt}\sum_ju_j^2=2fu_0$, so the energy is conserved if $f=0$. For bounded data the energy is usually infinite, and this identity gives no bound. A maximum principle for single sites also fails: if $u_{j-1}=u_j=M$ and $u_{j+1}=0$, then $u_j'=M^2>0$. In simulations, fronts overshoot the level of the data; the largest value that we have seen is about $1.446$ (Section~\ref{s:num}).
 
 \subsection{Results}
-The first theorem answers the question.
 
 \begin{theorem}\label{t:main}
 There is an absolute constant $C$ such that for every measurable $f\colon[0,\infty)\to[0,1]$ and all initial values $u_j(0)\in[0,1]$ the solution of \eqref{e:chain} satisfies
@@ -74,49 +73,34 @@ There is an absolute constant $C$ such that for every measurable $f\colon[0,\inf
 \]
 \end{theorem}
 
-The constant is absolute, but the proof gives no useful value; see Section~\ref{ss:open}. The next theorem says that long windows are almost as well behaved as the constant state $u\equiv1$.
-
-\begin{theorem}\label{t:windows}
-There is an absolute constant $C$ such that, under the hypotheses of Theorem~\ref{t:main},
-\[
-\sum_{k=i+1}^{i+n}u_k(t)^2\le n+C\,n^{99/100}\qquad\text{for all integers }n\ge1,\ i\ge-1\text{ and all }t\ge0 .
-\]
-\end{theorem}
-
-The leading term $n$ is optimal: if $f\equiv1$ and all initial values are $1$, then $u\equiv1$. By scaling, both theorems hold for data and forcing of any size, and for the chain on all of $\Z$.
+The constant is absolute, but the proof gives no useful value: already the scale $\ell_0$ at which the argument starts is larger than $2^{275}$ (Section~\ref{ss:open}). In particular we do not show that $u_j(t)\le100$. By scaling, the theorem holds for data and forcing of any size, and for the chain on all of $\Z$.
 
 \begin{maincorollary}\label{c:scaling}
-Let $M>0$ and let $C$ be the larger of the constants in Theorems~\ref{t:main} and~\ref{t:windows}.
+Let $C$ be the constant of Theorem~\textup{\ref{t:main}} and $M>0$.
 \begin{enumerate}
-\item[(a)] If $f\colon[0,\infty)\to[0,M^2]$ is measurable and $0\le u_j(0)\le M$ for all $j\ge0$, then the solution of \eqref{e:chain} satisfies $u_j(t)\le CM$ and $\sum_{k=i+1}^{i+n}u_k(t)^2\le M^2(n+Cn^{99/100})$ for all $j\ge0$, $i\ge-1$, $n\ge1$ and $t\ge0$.
-\item[(b)] If $0\le u_j(0)\le M$ for all $j\in\Z$, then the two-sided chain $u_j'=u_{j-1}^2-u_ju_{j+1}$, $j\in\Z$, has exactly one solution with these initial values that is bounded on finite time intervals, and it satisfies the bounds in \textup{(a)} for all $i,j\in\Z$.
+\item[(a)] If $f\colon[0,\infty)\to[0,M^2]$ is measurable and $0\le u_j(0)\le M$ for all $j\ge0$, then the solution of \eqref{e:chain} satisfies $0\le u_j(t)\le CM$ for all $j\ge0$ and $t\ge0$.
+\item[(b)] If $0\le u_j(0)\le M$ for all $j\in\Z$, then the two-sided chain $u_j'=u_{j-1}^2-u_ju_{j+1}$, $j\in\Z$, has exactly one solution with these initial values that is bounded on finite time intervals, and $0\le u_j(t)\le CM$ for all $j\in\Z$ and $t\ge0$.
 \end{enumerate}
 \end{maincorollary}
 
 On a finite ring the chain relaxes to a constant.
 
 \begin{mainproposition}\label{p:ring}
-Let $N\ge2$, let the indices be taken modulo $N$, and let $u\colon[0,\infty)\to[0,\infty)^N$ solve $u_k'=u_{k-1}^2-u_ku_{k+1}$ for $k\in\Z/N$. Then, as $t\to\infty$, $u_k(t)\to\bigl(\frac1N\sum_iu_i(0)^2\bigr)^{1/2}$ for every $k$. In particular every periodic, quasi-periodic or recurrent nonnegative solution on a ring is constant.
+Let $N\ge2$, let the indices be taken modulo $N$, and let $u\colon[0,\infty)\to[0,\infty)^N$ solve $u_k'=u_{k-1}^2-u_ku_{k+1}$ for $k\in\Z/N$. Then $u_k(t)\to\bigl(\frac1N\sum_iu_i(0)^2\bigr)^{1/2}$ as $t\to\infty$, for every $k$. In particular every periodic, quasi-periodic or recurrent nonnegative solution on a ring is constant.
 \end{mainproposition}
 
-So the flow on a ring with at least three sites is not orbitally equivalent to a periodic Volterra lattice, which has nonconstant periodic orbits. The chain is a dissipative system with one conserved density and one entropy whose production has a sign.
+A periodic Volterra lattice with at least three sites has nonconstant periodic orbits, so by Proposition~\ref{p:ring} the flow on a ring with at least three sites is not orbitally equivalent to it. The chain is a dissipative system: it has one conserved density and one entropy whose production has a sign.
 
-The bound in Theorem~\ref{t:main} is not explicit. The following bounds are explicit, and in particular they give Nazarov's value $100$ at many sites.
-
-\begin{theorem}\label{t:explicit}
-Let $0\le u_j(0)\le1$ for all $j$.
-\begin{enumerate}
-\item[(a)] For every measurable $f\colon[0,\infty)\to[0,1]$, all $k\ge0$ and all $t\ge0$ we have $u_k(t)\le1+1.2\sqrt{k+5}$. In particular $u_k(t)\le100$ for all $t\ge0$ at every site $k\le6801$. Moreover, $u_0(t)\le3/\sqrt2$.
-\item[(b)] Let $f\equiv c^2$ with $c\in(0,1]$ and put $m=\sup_k|u_k(0)-c|$. Then $|u_j(t)-c|\le\sqrt2\,m\,2^{j/2}e^{-ct/2}$ for all $j\ge0$ and $t\ge0$. So for every $v<c/\ln2$ we have $\sup_{0\le j\le vt}|u_j(t)-c|\le\sqrt2\,m\,e^{-(c-v\ln2)t/2}$, and the solution converges to $c$ exponentially fast, uniformly on the cone $j\le vt$.
-\end{enumerate}
-\end{theorem}
+\begin{remark}\label{r:more}
+(a) The proof of Theorem~\ref{t:main} also shows that long windows have bounded average energy: there is an absolute constant $C$ such that $\sum_{k=i+1}^{i+n}u_k(t)^2\le2n+Cn^{99/100}$ for all $n\ge1$, $i\ge-1$ and $t\ge0$ (Remark~\ref{r:windows}). The factor $2$ comes from the crude bound $u_0\le3/\sqrt2$ at the forced end. (b) For a fixed site an explicit bound is elementary: $u_k(t)\le2^{-1/2}+2^{(k+1)/2}$ for all $t$ (Lemma~\ref{l:end}).
+\end{remark}
 
 \subsection{The idea of the proof}\label{ss:idea}
-Put $w_k=u_k^2$ and let $Q_k$ be a height with $Q_k-Q_{k-1}=w_k$ and $Q_k'=-2u_k^2u_{k+1}$. On large scales $Q$ solves the Hamilton--Jacobi equation $Q_t+2Q_x^{3/2}=0$, whose Hamiltonian is convex. For its viscosity solutions, averages of $Q_x$ over long windows obey a maximum principle. The chain is not a monotone scheme, so there is no comparison principle for single sites, and fronts overshoot. But the chain has one more law,
+Put $w_k=u_k^2$ and let $Q_k$ be a height with $Q_k-Q_{k-1}=w_k$ and $Q_k'=-2u_k^2u_{k+1}$. On large scales $Q$ solves the Hamilton--Jacobi equation $Q_t+2Q_x^{3/2}=0$, whose Hamiltonian is convex, and averages of $Q_x$ over long windows obey a maximum principle for its viscosity solutions. The chain is not a monotone scheme, so there is no comparison principle for single sites, and fronts overshoot. But the chain has one more law,
 \begin{equation}\label{e:entropylaw}
 u_k'=\mu_{k-1}-\mu_k+\tfrac12(u_{k-1}-u_k)^2,\qquad\mu_k=\tfrac12u_k^2+u_ku_{k+1},
 \end{equation}
-that is, an entropy law for the concave function $w^{1/2}$ of the conserved density $w$, with a production of one sign.
+that is, an entropy law for the concave function $w^{1/2}$ of the conserved density $w$, with a production of one sign. For a scalar conservation law with a strictly convex flux one such law suffices to select the entropy solution (Section~\ref{ss:lit}).
 
 Let $\cA(\ell)$ be the largest average of $u_k^2$ over windows of at least $\ell$ sites, over all times up to some fixed $t_*$. Trivially $\limsup_{\ell\to\infty}\cA(\ell)\le1$ and $u_k^2\le\ell\,\cA(\ell)$. We prove
 \begin{equation}\label{e:scale}
@@ -124,9 +108,9 @@ Let $\cA(\ell)$ be the largest average of $u_k^2$ over windows of at least $\ell
 \end{equation}
 with absolute constants $C$ and $\ell_0$. The product over $\ell_0,2\ell_0,4\ell_0,\dots$ converges, and Theorem~\ref{t:main} follows. The errors only have to be summable over dyadic scales. No functional of the solution has to be monotone in time, and none is.
 
-The proof of \eqref{e:scale} has two halves, one for each inequality between $Q$ and the solution of the Hamilton--Jacobi equation.
+The proof of \eqref{e:scale} has two halves.
 \begin{enumerate}
-\item[(i)] \emph{Cone estimate} (Section~\ref{s:cone}). For $s<t$ and $X>y$ in a suitable range, $Q_X(t)\le Q_y(s)+\frac{(X-y)^3}{27(t-s)^2}+\text{error}$. We average over parallel lines and use only the inequality $qp-2p^{3/2}\le q^3/27$ and the finiteness of the total entropy production. If a window that ends at $X$ has an average above $1$ at time $t$, this gives information about $Q$ on the backward characteristic $y=X-3(t-s)$ of the constant state $1$.
+\item[(i)] \emph{Cone estimate} (Section~\ref{s:cone}). For $s<t$ and integers $y\le X$ with $3\approx(X-y)/(t-s)$ we show $Q_X(t)\le Q_y(s)+\frac{(X-y)^3}{27(t-s)^2}+\text{error}$. We average $Q$ and $u$ against an exponential kernel that moves with constant speed and use a two-variable inequality for the main part. If a window that ends at $X$ has an average above $1$ at time $t$, this gives information about $Q$ on the backward characteristic $y=X-3(t-s)$ of the constant state $1$.
 \item[(ii)] \emph{Comparison with a plane} (Sections~\ref{s:pointwise}--\ref{s:last}). Let $\vp_k=\exp(-(Q_k-\mathrm{plane})/\kappa)$, where the plane is the solution of the Hamilton--Jacobi equation with $Q_x\equiv1$, and let $J=\sum_k\vp_k\,[1+\Lambda(1-S(u_k))]$ with $S(u)=u$ for $u\le2$ and $S(u)=2+2\log(u/2)$ for $u>2$. The growth of $J$ is governed by the identity
 \begin{equation}\label{e:quartic}
 (2a^3-2)(1-a)+\tfrac32(a^2-1)^2=-\tfrac12(a-1)^4,
@@ -135,20 +119,231 @@ a discrete form of the fourth-moment inequality of De~Lellis, Otto and Westdicke
 \end{enumerate}
 
 \subsection{Relation to the literature}\label{ss:lit}
-\emph{Dyadic models.} The chain belongs to the family of dyadic (or shell) models of the energy cascade in turbulence; see the survey \cite{CDF} and, for shell models in the physics literature, \cite{Bif}. In the form used in \cite{KZ} the inviscid dyadic model reads $a_j'=\lambda^ja_{j-1}^2-\lambda^{j+1}a_ja_{j+1}$ with $\lambda>1$. Such equations go back to Desnyansky and Novikov \cite{DN}. Katz and Pavlovi\'c \cite{KP} introduced a tree version as a model of the Euler equations, Friedlander and Pavlovi\'c \cite{FP} a related vector model, and Waleffe \cite{Wal} studied the chain. For these models and their forced and viscous variants there are results on blow-up \cite{Ch,FP,JL,KP,KZ,Wal}, on uniqueness, energy dissipation, fixed points, attractors and regularizing effects \cite{BFM10,BFM,CFP1,CFP2,CZ}, and on regularity \cite{BM,BMR,KZ}. In all of them except \cite{BFM10} the coefficients grow geometrically.
+\emph{Dyadic models.} The chain belongs to the family of dyadic (or shell) models of the energy cascade in turbulence; see the survey \cite{CDF} and, for the physics literature, \cite{Bif}. In the form used in \cite{KZ} the inviscid dyadic model reads $a_j'=\lambda^ja_{j-1}^2-\lambda^{j+1}a_ja_{j+1}$ with $\lambda>1$. Such equations go back to Desnyansky and Novikov \cite{DN}. Katz and Pavlovi\'c \cite{KP} introduced a tree version as a model of the Euler equations, Friedlander and Pavlovi\'c \cite{FP} a related vector model, and Waleffe \cite{Wal} studied the chain. For these models and their forced and viscous variants there are results on blow-up \cite{Ch,FP,JL,KP,KZ,Wal}, on uniqueness, energy dissipation, fixed points, attractors and regularizing effects \cite{BFM10,BFM,CFP1,CFP2,CZ}, and on regularity \cite{BM,BMR,KZ}. In all of them except \cite{BFM10} the coefficients grow geometrically.
 
-Nazarov's chain is the case $\lambda=1$ with a bounded forcing and bounded data, which typically have infinite energy. It is formally the case $A=1$, $\delta=0$ of the dissipative model in Nazarov's unpublished note \cite{NazK}, which assumes $A>1$ and $\delta>0$; the note remarks that ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' Tao \cite{Tao} attributes the global regularity of the dissipative Katz--Pavlovi\'c model to ``an unpublished argument of Nazarov''. For $\lambda=2^\beta$, invariant regions for pairs of neighbouring sites give sup bounds \cite{BM,BMR}. These arguments use the strict imbalance between the gain and the loss coefficients, which is absent at $\lambda=1$. The only result that we know for $\lambda=1$ is the uniqueness theorem of Barbato, Flandoli and Morandin \cite{BFM10}, which allows coefficients $0\le k_n\le C2^n$, in particular constant ones, but concerns unforced data of finite energy. As far as we know, no bound that is uniform in $j$ and $t$ for bounded data of infinite energy has been published. An unrefereed preprint of Dai and Yang \cite{DY} proves global $H^1$ regularity for the inviscid Obukhov model; after a renormalization this is $u_k'=u_{k-1}u_k-au_{k+1}^2$ with $a<1$, a different chain.
+Nazarov's chain is the case $\lambda=1$ with a bounded forcing and bounded data, which typically have infinite energy. It is formally the case $A=1$, $\delta=0$ of the dissipative model in Nazarov's unpublished note \cite{NazK}, which assumes $A>1$ and $\delta>0$; the note remarks that ``For $A$ close to $1$, the $L^\infty$-norm is not quite the right thing to consider with respect to time because of the `Gibbs effect'.'' Tao \cite{Tao} attributes the global regularity of the dissipative Katz--Pavlovi\'c model to ``an unpublished argument of Nazarov''. For $\lambda=2^\beta$, invariant regions for pairs of neighbouring sites give sup bounds \cite{BM,BMR}. These arguments use the strict imbalance between the gain and the loss coefficients, which is absent at $\lambda=1$. The only result that we know for $\lambda=1$ is the uniqueness theorem of Barbato, Flandoli and Morandin \cite{BFM10}, which allows coefficients $0\le k_n\le C2^n$, in particular constant ones, but concerns unforced data of finite energy. As far as we know, no bound that is uniform in $j$ and $t$ for bounded data of infinite energy was known. An unrefereed preprint of Dai and Yang \cite{DY} proves global $H^1$ regularity for the inviscid Obukhov model; after a renormalization this is $u_k'=u_{k-1}u_k-au_{k+1}^2$ with $a<1$, a different chain.
 
-The identity behind Theorem~\ref{t:explicit}, Lemma~\ref{l:relent}, is partly known. For weights $2^{-k}$ and $c\le1$ it is an identity of Barbato, Flandoli and Morandin for the difference of two solutions (\cite[proof of Theorem~2.1]{BFM10}), applied to $u$ and the constant solution $c$, together with a forcing term. The exponential decay in Theorem~\ref{t:explicit}(b) is a direct consequence. The case of equal weights is the case $\lambda=1$ of an estimate of Cheskidov, Friedlander and Pavlovi\'c \cite{CFP2}.
+The proof of Lemma~\ref{l:end} uses the weights $2^{-k}$. For $c\le1$ and without the forcing term, the identity \eqref{e:half} is an identity of Barbato, Flandoli and Morandin for the difference of two solutions, applied to $u$ and the constant solution $c$; see \cite[proof of Theorem~2.1]{BFM10}.
 
-\emph{Conservation laws.} Panov \cite{Pan} proved that one admissible strictly convex entropy characterizes the entropy solution of a scalar conservation law with a strictly convex flux. De~Lellis, Otto and Westdickenberg \cite{DLOW} gave another proof, which uses the Hamilton--Jacobi equation for the primitive; see also \cite{KV} for a proof without Hamilton--Jacobi equations and \cite{CC} for general convex fluxes. The proof of Theorem~\ref{t:main} follows the structure of \cite[Section~4]{DLOW}. The primitive is a subsolution by convexity, and it is a supersolution because the entropy inequality, tested with a suitable function of the primitive, controls the fourth central moment. The new parts are a version for a discrete chain that is not monotone, with exponential weights in place of the test function of \cite{DLOW}, the treatment of neighbouring sites with very different values, and explicit error exponents that are summable over dyadic scales. The chain is not a dispersive scheme in the sense of Goodman and Lax \cite{GL} (see also \cite{LL}): such schemes have a second conserved density, while here the second density has a production of one sign.
+\emph{Conservation laws.} Panov \cite{Pan} proved that one admissible strictly convex entropy characterizes the entropy solution of a scalar conservation law with a strictly convex flux. De~Lellis, Otto and Westdickenberg \cite{DLOW} gave another proof, which uses the Hamilton--Jacobi equation for the primitive; see also \cite{KV} for a proof without Hamilton--Jacobi equations and \cite{CC} for general convex fluxes. The proof of Theorem~\ref{t:main} follows the structure of \cite[Section~4]{DLOW}: the primitive is a subsolution by convexity, and it is a supersolution because the entropy inequality, tested with a suitable function of the primitive, controls the fourth central moment. New are the version for a discrete chain that is not monotone, with exponential weights in place of the test function of \cite{DLOW}, the treatment of neighbouring sites with very different values, and explicit error exponents that are summable over dyadic scales. The chain is not a dispersive scheme in the sense of Goodman and Lax \cite{GL} (see also \cite{LL}): such schemes have a second conserved density, while here the second density has a production of one sign. The centred discretization $2\dot u_n+u_{n+1}^2-u_{n-1}^2=0$ of Burgers' equation, for which blow-up was observed numerically in \cite{SCOHKH}, conserves $\sum_nu_n$ instead of $\sum_nu_n^2$ and does not preserve positivity.
 
 \subsection{What remains open}\label{ss:open}
-\begin{enumerate}
-\item[(a)] An explicit moderate constant in Theorem~\ref{t:main}, for instance $100$. In our proof the requirement $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, and the constant is at least of the order $\ell_0^{1/2}$. In simulations the supremum is about $1.446$ (Section~\ref{s:num}).
-\item[(b)] Whether every window of $n$ sites has energy at most $n+C$. In simulations the energy of a window of $n$ sites never exceeded $n+1.5$, for $n$ up to $1024$.
-\item[(c)] For constant forcing, the behaviour outside the cone of Theorem~\ref{t:explicit}(b). Numerically, for $f\equiv1$ and zero data a front moves with speed $2$ and overshoots to about $1.4007$.
-\end{enumerate}
+An explicit moderate constant in Theorem~\ref{t:main}, for instance $100$. In our proof the requirement $\Lambda=\ell_0^{1/25}\ge2048$ alone forces $\ell_0\ge2^{275}$, and the bound for $u_k$ is at least of the order $\ell_0^{1/2}$. In simulations the supremum over all data and forcings is about $1.446$ (Section~\ref{s:num}), so the constant $100$ is probably very generous.
 
 \subsection*{Organization}
-Section~\ref{s:prelim} contains existence, uniqueness, scaling and the bound at the forced end. Section~\ref{s:reduction} reduces Theorem~\ref{t:main} to an estimate at one scale, Proposition~\ref{p:onescale}, which is proved in Sections~\ref{s:energy}--\ref{s:last}. Theorem~\ref{t:windows} is proved in Section~\ref{s:windows}, Corollary~\ref{c:scaling} and Proposition~\ref{p:ring} in Section~\ref{s:twosided}, and Theorem~\ref{t:explicit} in Section~\ref{s:explicit}. Section~\ref{s:num} reports numerical evidence.
+Section~\ref{s:prelim} contains existence, uniqueness, scaling and the bound at the forced end. Section~\ref{s:reduction} reduces Theorem~\ref{t:main} to an estimate at one scale, Proposition~\ref{p:onescale}, which is proved in Sections~\ref{s:energy}--\ref{s:last}. Corollary~\ref{c:scaling} and Proposition~\ref{p:ring} are proved in Section~\ref{s:twosided}. Section~\ref{s:num} reports numerical evidence.
+
+\section{Preliminaries}\label{s:prelim}
+
+\subsection{Conventions}
+$C\ge1$ denotes absolute constants that may change from line to line; the numbered constants $C_1,C_2,\dots$ and $\ell_0,\kappa_0,\Lambda_0$ are absolute and fixed. ``For $\ell$ large'' means $\ell\ge\ell_0$ with $\ell_0$ absolute; finitely many such requirements are made. For a solution $u$ we put $u_{-1}:=\sqrt f$, so that \eqref{e:chain} holds for all $j\ge0$, and for $k\ge-1$
+\[
+\Pi_k:=u_k^2u_{k+1},\qquad\mu_k:=\tfrac12u_k^2+u_ku_{k+1}.
+\]
+For $k\ge0$ and almost every $t$ we have
+\begin{equation}\label{e:energy}
+(u_k^2)'=2\Pi_{k-1}-2\Pi_k,\qquad u_k'=\mu_{k-1}-\mu_k+\tfrac12(u_{k-1}-u_k)^2 .
+\end{equation}
+Indeed $2u_ku_k'=2u_{k-1}^2u_k-2u_k^2u_{k+1}$, and $\frac12u_{k-1}^2+u_{k-1}u_k-\frac12u_k^2-u_ku_{k+1}+\frac12(u_{k-1}-u_k)^2=u_{k-1}^2-u_ku_{k+1}$. If $u$ solves \eqref{e:chain} with forcing $f$ and $\lambda>0$, then
+\begin{equation}\label{e:scaling}
+v_k(\tau)=\lambda u_k(\lambda\tau)\quad\text{solves \eqref{e:chain} with forcing }\lambda^2f(\lambda\tau).
+\end{equation}
+
+\subsection{Existence, uniqueness, positivity}
+
+\begin{proposition}\label{p:exist}
+Let $f\colon[0,\infty)\to[0,1]$ be measurable and $u_j(0)\in[0,1]$ for all $j\ge0$. Then \eqref{e:chain} has exactly one solution with these initial values, and it is nonnegative.
+\end{proposition}
+
+\begin{proof}
+\emph{Local theory.} For a sequence $v=(v_j)_{j\ge0}$ put $\|v\|=\sup_j|v_j|$, $F_0(t,v)=f(t)-v_0v_1$ and $F_j(t,v)=v_{j-1}^2-v_jv_{j+1}$ for $j\ge1$. If $\|v\|,\|w\|\le R$ and $R\ge1$, then
+\[
+|F_j(t,v)|\le2R^2,\qquad|F_j(t,v)-F_j(t,w)|\le4R\|v-w\| .
+\]
+Let $a$ be bounded, $R=\|a\|+1$, $\tau=1/(8R^2)$ and $I=[t_0,t_0+\tau]$. On the complete metric space of families $(v_j)_{j\ge0}$ of continuous functions on $I$ with $\sup_{j,t}|v_j(t)-a_j|\le1$, with the supremum metric, the map $(\mathcal Tv)_j(t)=a_j+\int_{t_0}^tF_j(s,v(s))\,ds$ is well defined (the integrands are measurable and bounded), maps the space into itself and is a contraction with constant $\frac12$. So there is a solution on $I$ with values $a$ at $t_0$. If two solutions on an interval $[t_0,t_1]$ are bounded by $R\ge1$ and coincide at $t_0$, then they coincide on $[t_0,t_0+\delta]$ with $\delta=\min\{t_1-t_0,1/(8R)\}$, because $m=\sup_{j,\,t\le t_0+\delta}|u_j-v_j|$ satisfies $m\le4R\delta m\le\frac12m$; repeating this, they coincide on $[t_0,t_1]$. Hence there is a maximal solution on some interval $[0,T^*)$, it is unique, and if $T^*<\infty$, then $\sup_{t<T^*}\|u(t)\|=\infty$, since otherwise the local existence, applied at a time close to $T^*$, would extend it.
+
+\emph{Positivity.} Fix $j$ and let $E(t)=\exp\int_0^tu_{j+1}$. Then $(Eu_j)'=E\,(u_j'+u_{j+1}u_j)=E\,u_{j-1}^2\ge0$ a.e., so $u_j(t)\ge u_j(0)/E(t)\ge0$.
+
+\emph{Global existence.} Let $\theta\in(0,1)$, $\vk=(1-\theta)/\theta$, $E_j=\sum_{k=0}^j\theta^{j-k}u_k^2$ and $Y=\sup_jE_j$. By \eqref{e:energy} and summation by parts,
+\[
+\tfrac12E_j'=\theta^j\Pi_{-1}-\Pi_j+\vk\sum_{m=0}^{j-1}\theta^{j-m}\Pi_m .
+\]
+Here $\Pi_j\ge0$, $\Pi_{-1}=fu_0\le Y^{1/2}$ and $\Pi_m\le u_m^2Y^{1/2}$, because $u_k^2\le E_k\le Y$. Hence $E_j'\le2Y^{1/2}(1+\vk E_j)$. On compact subintervals of $[0,T^*)$ the functions $E_j$ are Lipschitz with a constant that does not depend on $j$, so $Y$ is continuous. Let $z$ be the solution of $z'=1+\vk z^2$ with $z(0)>Y(0)^{1/2}$. On an interval $[0,t_1]$ on which $Y\le z^2$ we have $E_j'\le2z(1+\vk E_j)$ and $(z^2)'=2z(1+\vk z^2)$, so $(E_j-z^2)'\le2\vk z(E_j-z^2)$ and $E_j(t_1)-z(t_1)^2\le Y(0)-z(0)^2<0$ for every $j$. By continuity, $Y<z^2$ as long as both sides exist. The initial values are at most $1$, so $Y(0)\le1/(1-\theta)$; letting $z(0)\downarrow(1-\theta)^{-1/2}$ we get
+\[
+\sup_ju_j(t)\le Y(t)^{1/2}\le\vk^{-1/2}\tan\bigl(\arctan(\theta^{-1/2})+\vk^{1/2}t\bigr),
+\]
+as long as the angle is less than $\pi/2$. For given $T$ this covers $[0,T]\cap[0,T^*)$ if $\theta$ is close to $1$, because then $\vk$ is small and $\arctan(\theta^{-1/2})$ is close to $\pi/4$. So $T^*=\infty$, and $u$ is bounded on finite time intervals.
+\end{proof}
+
+\subsection{The forced end}
+The forced site is controlled for all times by a weighted energy. The proof is the only place where the boundary enters with a specific constant.
+
+\begin{lemma}\label{l:end}
+Let $f\colon[0,\infty)\to[0,1]$ be measurable and $u_j(0)\in[0,1]$. Then $u_k(t)\le2^{-1/2}+2^{(k+1)/2}$ for all $k\ge0$ and $t\ge0$. In particular $u_0(t)\le3/\sqrt2$.
+\end{lemma}
+
+\begin{proof}
+Let $c>0$, $a_k=u_k-c$ and $W=\sum_{k\ge0}2^{-k}a_k^2$. On bounded time intervals the functions $u_k$ and $u_k'$ are bounded uniformly in $k$, so $W$ is locally Lipschitz and may be differentiated term by term. We claim that for a.e.\ $t$
+\begin{equation}\label{e:half}
+W'=2a_0(f-c^2)-\sum_{k\ge0}2^{-k}(c+u_{k+1})a_k^2 .
+\end{equation}
+By \eqref{e:energy} and summation by parts, $\sum_k2^{-k}(u_k^2)'=2fu_0-\sum_k2^{-k}u_k^2u_{k+1}$ and $\sum_k2^{-k}u_k'=f+\sum_k2^{-k}(\frac12u_k^2-u_ku_{k+1})$. So the left side of \eqref{e:half} is
+\[
+2fu_0-2cf-\sum_k2^{-k}\bigl(u_k^2u_{k+1}+cu_k^2-2cu_ku_{k+1}\bigr).
+\]
+On the right side we expand $(c+u_{k+1})(u_k-c)^2=cu_k^2-2c^2u_k+c^3+u_k^2u_{k+1}-2cu_ku_{k+1}+c^2u_{k+1}$ and use $\sum_k2^{-k}(c^2u_{k+1}-2c^2u_k+c^3)=2c^3-2c^2u_0$. The two sides agree.
+
+Now let $c=2^{-1/2}$. As $|f-\frac12|\le\frac12$ and $u_{k+1}\ge0$, \eqref{e:half} gives $W'\le|a_0|-cW\le W^{1/2}-cW$, which is negative if $W>2$. Since $|u_k(0)-c|\le c$, we have $W(0)\le2c^2=1$. Hence $W(t)\le2$ for all $t$: if $W(t_1)>2$, let $t_2$ be the last time before $t_1$ with $W=2$; then $W'<0$ a.e.\ on $(t_2,t_1)$, a contradiction. So $2^{-k}a_k^2\le2$ for all $k$, which is the claim.
+\end{proof}
+
+\section{Reduction to one scale}\label{s:reduction}
+
+\begin{proposition}[one scale]\label{p:onescale}
+There are absolute constants $\ell_0\in\N$ and $C_1$ with the following property. Let $\ell\ge\ell_0$ be an integer and $t_0\ge0$. Let $v_{-1}\colon[0,t_0]\to[0,\infty)$ be measurable, and let $v_k\colon[0,t_0]\to[0,\infty)$, $k\ge0$, be absolutely continuous and bounded uniformly in $k$, with
+\begin{equation}\label{e:v}
+v_k'=v_{k-1}^2-v_kv_{k+1}\qquad\text{a.e.\ on }[0,t_0],\quad k\ge0 .
+\end{equation}
+Suppose that
+\begin{enumerate}
+\item[(H1)] $v_k(0)\le1$ for all $k\ge0$;
+\item[(H2)] $\sum_{k=i+1}^{i+n}v_k(s)^2\le n$ for all integers $n\ge2\ell$, $i\ge-1$ and all $s\in[0,t_0]$;
+\item[(H3)] $v_{-1}(s)^2\le\frac12$ and $v_0(s)\le\frac32$ for all $s\in[0,t_0]$.
+\end{enumerate}
+Then $\sum_{k=i+1}^{i+n}v_k(t_0)^2\le n+C_1\ell^{99/100}$ for all integers $i\ge-1$ and $\ell\le n\le2\ell$.
+\end{proposition}
+
+The proof of Proposition~\ref{p:onescale} occupies Sections~\ref{s:energy}--\ref{s:last}.
+
+\begin{proof}[Proof of Theorem~\ref{t:main} from Proposition~\ref{p:onescale}]
+Let $u$ be a solution as in Theorem~\ref{t:main}, let $t_*>0$ and $R=\max(1,\sup_{j,\,t\le t_*}u_j(t))<\infty$. For integers $\ell\ge1$ let
+\[
+\cA(\ell)=\sup\Bigl\{\frac1n\sum_{k=i+1}^{i+n}u_k(t)^2:\ n\ge\ell,\ i\ge-1,\ 0\le t\le t_*\Bigr\}.
+\]
+By \eqref{e:energy} and $\Pi_{i+n}\ge0$ we have $\sum_{k=i+1}^{i+n}u_k(t)^2\le n+2\int_0^t\Pi_i\,ds\le n+2t_*R^3$. So $\cA(\ell)\le1+2t_*R^3/\ell$, and $\limsup_{\ell\to\infty}\cA(\ell)\le1$.
+
+\emph{One step.} Let $\ell\ge\ell_0$ and $A=\max(\cA(2\ell),2)$. By \eqref{e:scaling} the functions $v_k(\tau)=A^{-1/2}u_k(A^{-1/2}\tau)$, $k\ge-1$, satisfy \eqref{e:v} on $[0,A^{1/2}t_*]$. (H1) holds since $A\ge1$, and (H2) holds by the definition of $\cA(2\ell)\le A$. (H3) holds since $v_{-1}^2\le1/A\le\frac12$ and, by Lemma~\ref{l:end}, $v_0\le A^{-1/2}\cdot3/\sqrt2\le\frac32$. We apply Proposition~\ref{p:onescale} with every $t_0\in[0,A^{1/2}t_*]$. For $\ell\le n<2\ell$ a window of $n$ sites satisfies $\sum u_k^2=A\sum v_k^2\le An(1+C_1\ell^{-1/100})$, and for $n\ge2\ell$ it satisfies $\sum u_k^2\le An$. Hence
+\begin{equation}\label{e:onestep}
+\cA(\ell)\le(1+C_1\ell^{-1/100})\max\bigl(\cA(2\ell),2\bigr)\qquad(\ell\ge\ell_0).
+\end{equation}
+
+\emph{Iteration.} Let $\ell_i=2^i\ell_0$ and $M_i=\max(\cA(\ell_i),2)$. By \eqref{e:onestep}, $M_i\le(1+C_1\ell_i^{-1/100})M_{i+1}$, and $\limsup_iM_i\le2$. Therefore
+\[
+\cA(\ell_0)\le M_0\le2\prod_{i\ge0}\bigl(1+C_1\ell_0^{-1/100}2^{-i/100}\bigr)=:2C_2<\infty .
+\]
+A window of $\ell_0$ sites that starts at a site $k\ge0$ gives $u_k(t)^2\le\ell_0\cA(\ell_0)\le2C_2\ell_0$ for all $k\ge0$ and $t\le t_*$. The constants $C_2$ and $\ell_0$ do not depend on $t_*$, on $f$ or on the initial values. So Theorem~\ref{t:main} holds with $C=(2C_2\ell_0)^{1/2}$.
+\end{proof}
+
+\begin{remark}\label{r:windows}
+The iteration from any $\ell\ge\ell_0$ gives $\cA(\ell)\le2\prod_{i\ge0}(1+C_1\ell^{-1/100}2^{-i/100})\le2+C\ell^{-1/100}$, and for $n<\ell_0$ the bound of Theorem~\ref{t:main} is enough. This is Remark~\ref{r:more}(a).
+\end{remark}
+
+From now on $\ell\ge\ell_0$, $t_0$ and $v$ are fixed as in Proposition~\ref{p:onescale}. All sites and times below refer to $v$. We write $\Pi_k=v_k^2v_{k+1}$ and $\mu_k=\frac12v_k^2+v_kv_{k+1}$; the identities \eqref{e:energy} hold for $v$. The parameters are
+\begin{equation}\label{e:params}
+h_1=\ell^{9/10},\quad T=\ell^{51/50},\quad\kappa=\ell^{49/50},\quad\Lambda=\ell^{1/25},\quad B=\kappa^{9/20}.
+\end{equation}
+The \emph{heights} are $Q_{-1}(s)=-2\int_0^s\Pi_{-1}\,dr$ and $Q_k=Q_{-1}+\sum_{j=0}^kv_j^2$ for $k\ge0$. By \eqref{e:energy},
+\begin{equation}\label{e:Q}
+Q_k-Q_{k-1}=v_k^2\quad(k\ge0),\qquad Q_k'=-2\Pi_k\quad(k\ge-1).
+\end{equation}
+So $Q_k(s)$ is nondecreasing in $k$ and nonincreasing in $s$.
+
+\section{Energy and gradient estimates}\label{s:energy}
+
+Every window $\{i+1,\dots,i+n\}$ with $i\ge-1$ and $n\ge1$ satisfies
+\begin{equation}\label{e:short}
+\sum_{k=i+1}^{i+n}v_k(s)^2\le\max(n,2\ell),
+\end{equation}
+because for $n<2\ell$ the window can be extended to the right to $2\ell$ sites, and then (H2) applies. In particular $v_k\le(2\ell)^{1/2}$ for all $k\ge0$; and $v_{-1}\le1$ by (H3).
+
+\begin{lemma}\label{l:gradient}
+There is an absolute constant $C_3$ with the following property. Let $I\subset[0,t_0]$ be an interval, let $p\colon I\to\R$ be Lipschitz with $|p'|\le5$, and let $m_p(r)=\max\{v_k(r):k\ge-1,\ |k-p(r)|\le7\ell\}$ (with $m_p(r)=0$ if there is no such $k$). Then
+\begin{align}
+\int_I\ \sum_{k\ge0,\ |k-p(r)|\le10\ell}(v_{k-1}-v_k)^2\,dr&\le C_3(\ell+|I|),\label{e:grad1}\\
+\int_Im_p^4\,\one_{\{m_p\ge4\}}\,dr&\le C_3\,\ell(\ell+|I|).\label{e:grad2}
+\end{align}
+So for $N\ge4$ we have $|\{r\in I:m_p(r)\ge N\}|\le C_3N^{-4}\ell(\ell+|I|)$ and $\int_Im_p\one_{\{m_p\ge N\}}\,dr\le C_3N^{-3}\ell(\ell+|I|)$.
+\end{lemma}
+
+\begin{proof}
+Let $\chi(x)=\min\{1,\frac12(12-|x|/\ell)_+\}$ and $\chi_k(r)=\chi(k-p(r))$. So $\chi_k=1$ if $|k-p|\le10\ell$, $\chi_k=0$ if $|k-p|\ge12\ell$, $|\chi_k'|\le5/(2\ell)$ and $|\chi_{k+1}-\chi_k|\le1/(2\ell)$. By the second identity in \eqref{e:energy} and summation by parts,
+\[
+\frac{d}{dr}\sum_{k\ge0}\chi_kv_k=\sum_{k\ge0}\chi_k'v_k+\chi_0\mu_{-1}+\sum_{k\ge0}(\chi_{k+1}-\chi_k)\mu_k+\frac12\sum_{k\ge0}\chi_k(v_{k-1}-v_k)^2 .
+\]
+Here $\chi_0\mu_{-1}\ge0$. The sites $k$ with $\chi_k\ne0$ or $\chi_{k+1}\ne0$ lie in a window of at most $24\ell+2\le26\ell$ sites; by \eqref{e:short}, also applied to the window shifted by one site, $\sum v_k\le\frac12\sum(1+v_k^2)\le26\ell$ and $\sum\mu_k\le\sum(v_k^2+\frac12v_{k+1}^2)\le39\ell$ over this window. We integrate over $I$, drop $\chi_0\mu_{-1}$ and the value of $\sum\chi_kv_k$ at the left end, and get $\frac12\int_I\sum\chi_k(v_{k-1}-v_k)^2\le26\ell+C|I|$. This is \eqref{e:grad1}.
+
+For \eqref{e:grad2} let $r\in I$ with $m=m_p(r)\ge4$. Since $v_{-1}\le1$, the maximum is attained at some $k_0\ge0$. By (H2) for $\{k_0+1,\dots,k_0+2\ell\}$ there is a site $k'$ in this window with $v_{k'}\le1$. By the Cauchy--Schwarz inequality and \eqref{e:short},
+\[
+m^2-1\le\sum_{k=k_0+1}^{k'}(v_{k-1}-v_k)(v_{k-1}+v_k)\le\Bigl(\sum_{k=k_0+1}^{k_0+2\ell}(v_{k-1}-v_k)^2\Bigr)^{1/2}\Bigl(4\sum_{k=k_0}^{k_0+2\ell}v_k^2\Bigr)^{1/2},
+\]
+and the last factor is at most $(4(2\ell+1))^{1/2}\le(12\ell)^{1/2}$. As $m^2-1\ge\frac12m^2$, we get $m^4\le48\ell\sum_{k=k_0+1}^{k_0+2\ell}(v_{k-1}-v_k)^2$. These sites satisfy $k\ge0$ and $|k-p(r)|\le9\ell$. Now integrate and use \eqref{e:grad1}. The last two statements follow from $\one_{\{m\ge N\}}\le N^{-4}m^4$ and $m\one_{\{m\ge N\}}\le N^{-3}m^4$.
+\end{proof}
+
+\section{The cone estimate}\label{s:cone}
+
+The following estimate is the analogue of the Lax--Oleinik inequality for a subsolution of $Q_t+2Q_x^{3/2}=0$: the value $\max_{p\ge0}(qp-2p^{3/2})=q^3/27$, $q\ge0$, is the Legendre transform of the Hamiltonian.
+
+\begin{proposition}\label{p:cone}
+There is an absolute constant $C_4$ such that for $\ell$ large the following holds. Let $-1\le y\le X$ be integers and $0\le s<t\le t_0$ with $\tau=t-s\in[h_1,T]$ and $2.9\,\tau\le X-y\le4\tau$. Then
+\begin{equation}\label{e:cone}
+Q_X(t)\le Q_y(s)+\frac{(X-y)^3}{27\tau^2}+C_4\ell^{23/25} .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Set-up.} For $m\in\Z$ let $\tilde u_m=v_m$ if $m\ge0$ and $\tilde u_m=0$ if $m<0$, and let $\tilde H_m=-\frac12Q_{m-1}$ if $m\ge0$ and $\tilde H_m=\tilde H_0$ if $m<0$. By \eqref{e:Q}, \eqref{e:v} and $v_{-1}^2v_0\ge0$, for all $m\in\Z$ and a.e.\ time,
+\begin{equation}\label{e:tilde}
+\tilde H_m-\tilde H_{m+1}=\tfrac12\tilde u_m^2,\qquad\tilde H_m'\ge\tilde u_{m-1}^2\tilde u_m,\qquad\tilde u_m'\ge\tilde u_{m-1}^2-\tilde u_m\tilde u_{m+1} .
+\end{equation}
+Indeed $\tilde H_m'=\Pi_{m-1}$ for $m\ge0$ and $\tilde H_m'=\tilde H_0'=\Pi_{-1}\ge0$ for $m<0$; and $v_0'=v_{-1}^2-v_0v_1\ge-v_0v_1$. Moreover $0\le\tilde u_m\le(2\ell)^{1/2}$ and, by \eqref{e:short},
+\begin{equation}\label{e:Hlin}
+0\le\tilde H_m-\tilde H_{m'}=\tfrac12\sum_{i=m}^{m'-1}\tilde u_i^2\le\tfrac12(m'-m)+\ell\qquad(m\le m').
+\end{equation}
+
+Let $w=\ell^{1/10}$ and $d=3w\log\ell$, so that $e^{-d/w}=\ell^{-3}$. Put $n=y+1$, $k=X+1$ and $\lambda=(X-y+2d)/(3\tau)$, so that $k-n+2d=3\lambda\tau$. For $\ell$ large, $d\le h_1/100\le\tau/100$, so $\lambda\in[\frac12,2]$. Let $P(x)=(2w)^{-1}e^{-|x|/w}$, $\xi(r)=n-d+3\lambda(r-s)$ and
+\[
+p_m(r)=\int_m^{m+1}P(x-\xi(r))\,dx,\qquad q_m(r)=P(m+1-\xi(r)),\qquad L(r)=\sum_{m\in\Z}p_m(\tilde H_m+3\lambda\tilde u_m).
+\]
+Then $\sum_mp_m=1$, $p_m'=-3\lambda(q_m-q_{m-1})$, and since $P$ is log-Lipschitz with constant $1/w$, the quotients $p_{m\pm1}/p_m$, $q_m/p_m$ and $q_{m-1}/q_m$ lie in $[e^{-1/w},e^{1/w}]$; so
+\[
+|p_{m\pm1}-p_m|,\ |q_m-p_m|,\ |q_m-q_{m-1}|\le\frac Cw\,p_m,\qquad|p_m'|\le\frac Cw\,p_m .
+\]
+By \eqref{e:Hlin} and \eqref{e:tilde}, $|\tilde H_m|$ grows at most linearly in $|m|$, $\tilde u_m$ and $\tilde u_m'$ are bounded, and $|\tilde H_m'|\le(2\ell)^{3/2}$. So the series for $L$ and the series of derivatives converge absolutely and uniformly on $[s,t]$; $L$ is absolutely continuous and $L'$ may be computed term by term a.e.
+
+\emph{The derivative of $L$.} Summation by parts gives $\sum_mp_m'\tilde H_m=-3\lambda\sum_mq_m(\tilde H_m-\tilde H_{m+1})=-\frac{3\lambda}2\sum_mq_m\tilde u_m^2$ and $\sum_mp_m'\tilde u_m=-3\lambda\sum_m(q_m-q_{m-1})\tilde u_m$. With $a=\tilde u_{m-1}$ and $b=\tilde u_m$, \eqref{e:tilde} and the bounds for the quotients yield
+\[
+L'\ge\sum_mp_m\Bigl\{a^2b-\tfrac{3\lambda}2b^2+3\lambda a^2-3\lambda ab-\tfrac Cw(\lambda a^2+\lambda b^2+\lambda^2b)\Bigr\};
+\]
+in the term $-3\lambda\sum_mp_m\tilde u_m\tilde u_{m+1}=-3\lambda\sum_mp_{m-1}ab$ we used $|p_{m-1}-p_m|\le\frac Cwp_m$ and $ab\le\frac12(a^2+b^2)$. The bracket without the error term equals
+\[
+q(a,b)-\tfrac12\lambda^3+\tfrac12\lambda^2(a-b)+\tfrac{9\lambda}4(a^2-b^2),\qquad q(a,b):=a^2b+\tfrac12\lambda^3+\tfrac{3\lambda}4(a^2+b^2)-3\lambda ab-\tfrac12\lambda^2(a-b).
+\]
+For every $\phi\ge0$ on $[0,\infty)$, $\sum_mp_m(\phi(\tilde u_{m-1})-\phi(\tilde u_m))=\sum_m(p_{m+1}-p_m)\phi(\tilde u_m)\ge-\frac Cw\sum_mp_m\phi(\tilde u_m)$. We apply this to $\phi(x)=x$ and $\phi(x)=x^2$, use $\lambda^2b\le\frac12(\lambda b^2+\lambda^3)$ and $\sum_mp_m=1$, and obtain
+\begin{equation}\label{e:Lprime}
+L'\ge-\tfrac12\lambda^3+\sum_mp_m\Bigl\{q(a,b)-\tfrac Cw(\lambda a^2+\lambda b^2+\lambda^3)\Bigr\}.
+\end{equation}
+
+\emph{Claim: $q(a,b)\ge0$ and $q(a,b)\ge\frac\lambda4(a^2+b^2)-C\lambda^3$ for $a,b\ge0$.} By homogeneity let $\lambda=1$. Then $q=\frac34b^2+\beta(a)b+\gamma(a)$ with $\beta(a)=a^2-3a+\frac12$ and $\gamma(a)=\frac12+\frac34a^2-\frac12a>0$. If $\beta(a)\ge0$, then $q\ge0$. If $\beta(a)<0$, then $0<a<3$, and minimizing in $b$ gives
+\[
+q\ge\gamma(a)-\tfrac13\beta(a)^2=-\tfrac13(a-1)^2\bigl(a^2-4a-\tfrac54\bigr)\ge0,
+\]
+because $a^2-4a-\frac54<0$ on $[0,4]$. For the second bound, $\beta\ge-\frac74$, so $q-\frac14(a^2+b^2)\ge\frac12b^2-\frac74b+\frac12a^2-\frac12a+\frac12\ge-C$.
+
+If $\frac\lambda4(a^2+b^2)\ge2C\lambda^3$ with the constant $C$ of the claim, then $q\ge\frac\lambda8(a^2+b^2)$; otherwise $a^2+b^2\le C\lambda^2$ and $q\ge0$. So for $w$ large the bracket in \eqref{e:Lprime} is at least $-\frac Cw\lambda^3$, and
+\begin{equation}\label{e:Llower}
+L'\ge-\tfrac12\lambda^3\bigl(1+\tfrac Cw\bigr)\qquad\text{a.e.\ on }[s,t].
+\end{equation}
+
+\emph{The end points.} At time $s$ we have $\xi(s)=n-d$. By \eqref{e:Hlin}, $\tilde H_m\ge\tilde H_n$ for $m\le n$ and $\tilde H_m\ge\tilde H_n-\frac12(m-n)-\ell$ for $m>n$. Since
+\[
+\sum_{m>n}p_m(m-n)\le\int_{n+1}^\infty(x-n)P(x-n+d)\,dx\le\tfrac12we^{-d/w},\qquad\sum_{m>n}p_m\le\tfrac12e^{-d/w},
+\]
+and $\tilde u\ge0$, we get $L(s)\ge\tilde H_n(s)-(w+\ell)e^{-d/w}$. At time $t$ we have $\xi(t)=k+d$. By \eqref{e:Hlin}, $\tilde H_m\le\tilde H_k$ for $m\ge k$ and $\tilde H_m\le\tilde H_k+\frac12(k-m)+\ell$ for $m<k$, and $\sum_{m<k}p_m(k-m)\le\int_{-\infty}^k(k-x+1)P(x-k-d)\,dx=\frac12(w+1)e^{-d/w}$. Hence $L(t)\le\tilde H_k(t)+3\lambda(2\ell)^{1/2}+(w+\ell)e^{-d/w}$. With \eqref{e:Llower} and $e^{-d/w}=\ell^{-3}$,
+\[
+\tilde H_k(t)\ge\tilde H_n(s)-\tfrac12\lambda^3\tau-C\bigl(\tau/w+\ell^{1/2}+1\bigr).
+\]
+Since $\tilde H_k=-\frac12Q_X$ and $\tilde H_n=-\frac12Q_y$, this says $Q_X(t)\le Q_y(s)+\lambda^3\tau+C(\tau/w+\ell^{1/2}+1)$. Finally
+\[
+\lambda^3\tau=\frac{(X-y+2d)^3}{27\tau^2}\le\frac{(X-y)^3}{27\tau^2}+Cd,
+\]
+because $X-y\le4\tau$ and $d\le\tau$, and $\tau/w\le\ell^{51/50-1/10}=\ell^{23/25}$, $d=3\ell^{1/10}\log\ell$. This is \eqref{e:cone}.
+\end{proof}

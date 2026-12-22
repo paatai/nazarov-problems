@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A: `jacobi-simon-counterpart-3` (problem N149)
 
-Version 1, 22 December 2026, 05:39 PT. Level 1. Input: only `blind_statements_A.md` (md5 c4f32480f9f826931e72f0e6a90bf457). No other file of the folder was opened, and no hints were given or used. All proofs below were found and written before any search of the literature.
+Version 3, 22 December 2026, 05:47 PT. Level 1. Input: only `blind_statements_A.md` (md5 c4f32480f9f826931e72f0e6a90bf457). No other file of the folder was opened, and no hints were given or used. All proofs below were found and written before any search of the literature.
 
 ## 0. Verdicts
 
@@ -16,9 +16,11 @@ Version 1, 22 December 2026, 05:39 PT. Level 1. Input: only `blind_statements_A.
 
 No correction of the statements is needed. In Theorem 1, Theorem 2 and Corollary 2 no upper bound for the multiplicities is used.
 
-**Route.** (1) Lambda_A(J(alpha)) < infinity is equivalent to the boundedness of I_N = int W_A log|phi_N|^2 (Jensen's inequality in one direction, semicontinuity of the entropy in the other). (2) I_{N+1} - I_N is an analytic function of alpha_N, ..., alpha_{N-L} only. So, when sum|alpha_{n+P} - alpha_n| < infinity, alpha may be replaced on each block of length P by a P-periodic sequence, and Lambda_A(J(alpha)) < infinity if and only if sum_k H(block k) < infinity, where H(v) = int W_A gamma_v and gamma_v is the Lyapunov exponent of the P-periodic sequence v. (3) For small v, H(v) is comparable to sum_h q_h^2(|s_h| + q_h)^{2m_h}, where q_h measures the gap that opens at theta_h = 2 pi h/P and s_h is its displacement. (4) q_h is computed up to order five: q_h = P|a_{-h} - T_{-h}(a)| + ... for noncritical h. This is where the cubic form comes from. (5) Hölder's inequality gives Theorem 3 in terms of the a_h(k); algebra modulo l^2 gives condition (C).
+**Route.** (1) Lambda_A(J(alpha)) < infinity is equivalent to the boundedness of I_N = int W_A log|phi_N|^2 (Jensen's inequality in one direction, semicontinuity of the entropy in the other). (2) I_{N+1} - I_N is an analytic function of alpha_N, ..., alpha_{N-L} only. So, when sum|alpha_{n+P} - alpha_n| < infinity, alpha may be replaced on each block of length P by a P-periodic sequence, and Lambda_A(J(alpha)) < infinity if and only if sum_k H(block k) < infinity, where H(v) = int W_A gamma_v and gamma_v is the Lyapunov exponent of the P-periodic sequence v. (3) For small v, H(v) is comparable to sum_h q_h^2(|s_h| + q_h)^{2m_h}, where q_h measures the gap that opens at theta_h = 2 pi h/P and s_h is its displacement. (4) q_h is computed up to terms of order five: q_h ~ P|a_h - T_h(a)| for noncritical h, where a_h are the Fourier coefficients of v and T_h is a cubic form. This is where the cubic form comes from. (5) Hölder's inequality gives Theorem 3 in terms of the a_h(k); algebra modulo l^2 gives condition (C).
 
 ## 1. Conventions; translation to the circle
+
+The definitions of the statement file are used; in particular (1.2) and (C) always denote the natural and the corrected condition of that file.
 
 z = e^{i theta}, T = R/2piZ, W = W_A. W is a trigonometric polynomial, W >= 0, W(-theta) = W(theta), with real Fourier coefficients W_l = W_{-l}, |l| <= L, L = deg A + 2. For real alpha the orthonormal polynomials satisfy, with rho_n = (1 - alpha_n^2)^{1/2} and phi_0 = phi_0^* = 1,
 
@@ -28,7 +30,7 @@ z = e^{i theta}, T = R/2piZ, W = W_A. W is a trigonometric polynomial, W >= 0, W
 
 *Translation.* For x = 2cos theta, 0 < theta < pi, the density of sigma_alpha is sigma'_ac(x) = 2w(theta)/(2pi · 2 sin theta), i.e. 2pi sigma'_ac = w/sin theta. Also sqrt(4 - x^2) = 2 sin theta and A(x)sqrt(4 - x^2)dx = 4W(theta)d theta (up to orientation). If alpha_n -> 0, then X is empty, and
 
- Lambda_A(J(alpha)) = 2 int W log(2 sin^2 theta) d theta/2pi + 2 I(alpha), I(alpha) := int W log(1/w) d theta/2pi in (-infinity, +infinity]. (1.2)
+ Lambda_A(J(alpha)) = 2 int W log(2 sin^2 theta) d theta/2pi + 2 I(alpha), I(alpha) := int W log(1/w) d theta/2pi in (-infinity, +infinity]. (1.3)
 
 The first integral is finite, and I(alpha) > -infinity because log^+ w <= w is integrable. So Lambda_A(J(alpha)) < infinity if and only if I(alpha) < infinity. (Zeros: near an interior zero x_0 of multiplicity mu, W ~ |theta - theta_0|^mu, so mu = 2m; near theta = 0, 2cos theta - 2 ~ -theta^2, so W ~ theta^{2mu(2)+2}, m = mu(2) + 1; the same at pi.)
 
@@ -40,13 +42,13 @@ I(alpha) < infinity <=> sup_N I_N < infinity <=> liminf_N I_N < infinity.
 *Proof.* (a) *I(alpha) >= I_N - C_W.* Let |W|_1 = int W d theta/2pi. By Jensen's inequality for the probability measure W d theta/(2pi|W|_1), and since int |phi_N|^2 w d theta/2pi <= int |phi_N|^2 d mu = 1,
 int W log(w|phi_N|^2) d theta/2pi <= |W|_1 log( |W|_1^{-1} int W w |phi_N|^2 d theta/2pi ) <= |W|_1 log(max W/|W|_1).
 As log|phi_N|^2 is bounded on the circle, this is the claim.
-(b) *I(alpha) <= liminf I_N.* The measures d mu_N = d theta/(2pi|phi_N|^2) have the Verblunsky coefficients alpha_0, .., alpha_{N-1}, 0, 0, ..., and their moments of order at most N are those of mu = mu_alpha (Bernstein-Szegő approximation). So mu_N -> mu weakly, and it suffices to show: if nu_j -> mu weakly (probability measures on the circle, densities w_j and w), then limsup int W log w_j <= int W log w.
+(b) *I(alpha) <= liminf I_N.* The measures d mu_N = d theta/(2pi|phi_N|^2) are probability measures with the Verblunsky coefficients alpha_0, .., alpha_{N-1}, 0, 0, ..., and mu_N -> mu = mu_alpha weakly ((F3) in Section 10). So it suffices to show: if nu_j -> mu weakly (probability measures on the circle, densities w_j and w), then limsup int W log w_j <= int W log w.
 For a continuous f > 0 and a probability measure nu with density w_nu, log t <= t - 1 with t = f w_nu/W gives a.e. W log w_nu <= f w_nu - W + W log(W/f). Hence
 int W log w_nu d theta/2pi <= Phi_f(nu) := int f d nu - int (W - W log(W/f)) d theta/2pi, and Phi_f is weakly continuous in nu. So limsup int W log w_j <= inf_f Phi_f(mu). It remains to show inf_f Phi_f(mu) <= int W log w. For K > 1 let f_K = min(max(W/w, 1/K), K) (f_K = K where w = 0) outside a Lebesgue null set S that carries the singular part of mu, f_K = 1/K on S. By Lusin's theorem there are continuous functions with values in [1/K, K] that converge to f_K almost everywhere for mu + d theta; by dominated convergence inf_f Phi_f(mu) <= Phi_{f_K}(mu). The contribution of the singular part is at most 1/K. The integrand f_K w - W + W log(W/f_K) of the other part is: W log w if 1/K <= W/w <= K; at most w/K + W log w if W/w < 1/K (then f_K = 1/K and W log(KW) <= W log w); at most W log(W/K) if W/w > K (then f_K = K and Kw < W). So Phi_{f_K}(mu) <= 2/K + int W log max(w, W/K) d theta/2pi, which tends to int W log w d theta/2pi as K -> infinity by monotone convergence. QED
 
 **Lemma 2 (locality).** There is a real-analytic function g on (-1,1)^{L+1} such that I_{n+1} - I_n = g(alpha_n, alpha_{n-1}, .., alpha_{n-L}) for all n >= L and all real sequences with |alpha_n| < 1.
 
-*Proof.* Let b_n = phi_n/phi_n^*. The zeros of phi_n lie in the open disc, so b_n is analytic in a neighbourhood of the closed disc, |b_n| <= 1 there, b_0 = 1, and by (1.1)
+*Proof.* Let b_n = phi_n/phi_n^*. By (F2) phi_n^* has no zeros in the closed disc, so b_n is analytic in a neighbourhood of the closed disc, |b_n| <= 1 there, b_0 = 1, and by (1.1)
 
  b_{n+1} = (z b_n - alpha_n)/(1 - alpha_n z b_n), phi_{n+1}^*/phi_n^* = rho_n^{-1}(1 - alpha_n z b_n). (2.1)
 
@@ -66,7 +68,7 @@ Let P = 2N be even. For v in (-1,1)^P (extended P-periodically) and z = e^{i the
 
  Lambda_A(J(alpha)) < infinity <=> sum_k H(v^{(k)}) < infinity.
 
-*Proof.* Let r = max|alpha_n| < 1 and G(v) = sum_{n mod P} g(v_n, v_{n-1}, .., v_{n-L}) with indices mod P. The function g of Lemma 2 is Lipschitz on [-r,r]^{L+1}. For n in the block k with Pk >= L and 0 <= j <= L, the number alpha_{n-j} differs from the periodic extension of v^{(k)} at n - j by at most sum_i |alpha_{n-j+iP} - alpha_{n-j+(i-1)P}| over 1 <= i <= L/P + 1. Summed over n and j this is at most C·V. So I_{PK} = sum_{k<K} G(v^{(k)}) + O(1), uniformly in K. Moreover I_N - I_{P[N/P]} is bounded, since it is a sum of fewer than P values of g on [-r,r]^{L+1} (for N >= L + P). By (1.2) and Lemma 1, Lambda_A(J(alpha)) < infinity if and only if the sums sum_{k<K}G(v^{(k)}) are bounded above. It remains to show
+*Proof.* Let r = max|alpha_n| < 1 and G(v) = sum_{n mod P} g(v_n, v_{n-1}, .., v_{n-L}) with indices mod P. The function g of Lemma 2 is Lipschitz on [-r,r]^{L+1}. For n in the block k with Pk >= L and 0 <= j <= L, the number alpha_{n-j} differs from the periodic extension of v^{(k)} at n - j by at most sum_i |alpha_{n-j+iP} - alpha_{n-j+(i-1)P}| over 1 <= i <= L/P + 1. Summed over n and j this is at most C·V. So I_{PK} = sum_{k<K} G(v^{(k)}) + O(1), uniformly in K. Moreover I_N - I_{P[N/P]} is bounded, since it is a sum of fewer than P values of g on [-r,r]^{L+1} (for N >= L + P). By (1.3) and Lemma 1, Lambda_A(J(alpha)) < infinity if and only if the sums sum_{k<K}G(v^{(k)}) are bounded above. It remains to show
 
  G(v) = (P/pi) H(v) for all v in (-1,1)^P. (3.2)
 
@@ -149,7 +151,7 @@ If sum|alpha_{n+P} - alpha_n| < infinity, the same holds for 2P; so let P = 2N b
 We write l^p for the l^p-spaces over k or n >= 0, and use l^p in l^r for p <= r and Hölder's inequality.
 
 ### 6.1. Lambda_A(J(alpha)) < infinity <=> (6.1), if m_h <= 3 for all h in K_A
-By Proposition 3 and Lemma 4 the left side is equivalent to
+Lemmas 4 and 5 apply to v^{(k)} for all large k; finitely many blocks do not matter, since each H(v^{(k)}) is finite. By Proposition 3 and Lemma 4 the left side is equivalent to
 
  sum_k q_h(k)^2(|s_h(k)| + q_h(k))^{2m_h} < infinity for all h mod P. (6.2)
 
@@ -203,7 +205,7 @@ Here A is arbitrary (no bound for the m_k). From Lemmas 4 and 5 we get for small
  c(w,w,w) = w^2/(1-w^2)^2 = (1/w - w)^{-2} = -1/(4 sin^2 theta_0); (7.3)
  c(1,w,w) + c(w,1,w) + c(w,w,1) = [w + w(1+w) + w^2]/((1-w)(1-w^2)) = 2w/(1-w)^2 = -1/(2 sin^2(theta_0/2)). (7.4)
 
-*Freezing.* If alpha_n = sum_j x_n^{(j)} y_n^{(j)} (finite sum) with x^{(j)} monotone, x^{(j)} -> 0, and y^{(j)} P-periodic, then sum|alpha_{n+P} - alpha_n| < infinity. In Proposition 3 we may replace x_n^{(j)} by x_{Pk}^{(j)} for n in the block k, by (3.3), since sum_k|x_{Pk} - x_{Pk+P}| < infinity. The Fourier coefficients a(k) below are those of the frozen blocks. All sequences below satisfy |alpha_n| < 1 and alpha_n -> 0. (In Theorem 1: |alpha_n| <= 2c_0 <= 1/2, |alpha'_n| <= 1/2 + 1/64.)
+*Freezing.* If alpha_n = sum_j x_n^{(j)} y_n^{(j)} (finite sum) with x^{(j)} monotone, x^{(j)} -> 0, and y^{(j)} P-periodic, then sum|alpha_{n+P} - alpha_n| < infinity. In Proposition 3 we may replace x_n^{(j)} by x_{Pk}^{(j)} for n in the block k, by (3.3), since sum_k|x_{Pk} - x_{Pk+P}| < infinity (r in (3.3) is chosen in (0,1) such that it bounds the original and the frozen blocks; this is possible in all cases below). The Fourier coefficients a(k) below are those of the frozen blocks. All sequences below satisfy |alpha_n| < 1 and alpha_n -> 0. (In Theorem 1: |alpha_n| <= 2c_0 <= 1/2, |alpha'_n| <= 1/2 + 1/64.)
 
 *Remainder of the statements "P_A(S)alpha' not in l^2".* Let x_n > 0 be decreasing, (Dx) in l^1, e^{i omega} not one of the points e^{-i theta_k}, 2 omega not in 2piZ, and sum x_n^2 = infinity, e^{i omega P} = 1. Then P_A(S)(x_n cos(omega n)) is not in l^2. Indeed P_A has real coefficients (the critical set is symmetric), and P_A(S)(x_n e^{i omega n}) = P_A(e^{i omega})e^{i omega n}x_n + l^1. So the sequence is x_n Re(P_A(e^{i omega})e^{i omega n}) + l^1. Since P_A(e^{i omega}) != 0 and e^{i omega n}, e^{-i omega n} are different characters, the periodic factor is not identically zero; on a residue class mod P where it is not zero the sum of the squares diverges, because x is decreasing. On the other hand (1.2) implies P_A(S)alpha in l^2, since P_A(x) is divisible by (x - e^{-i theta_k})^{m_k}. (7.5)
 
@@ -239,7 +241,17 @@ Take P = 2N, theta_0 = theta_l, w = w_l = e^{-i theta_0}; l != 0, N mod P.
 - `code_blind_A/check_corollary2.py`: Corollary 2 for eight angles, among them theta_0 = 2pi/5 and 4pi/5 (5l = 0 mod P): the limits agree with 2 pi W(3 theta_0)/(16 sin^4 theta_0) and 2 pi W(2 theta_0)/(4 sin^4(theta_0/2)), and the quotients for alpha', alpha'' are bounded.
 
 ## 10. Imported facts
-Used without proof: Verblunsky's theorem; the Bernstein-Szegő approximation (d theta/(2pi|phi_N|^2) has Verblunsky coefficients alpha_0..alpha_{N-1},0,0,.. and the moments of mu up to order N); the zeros of phi_n lie in the open unit disc; Jensen's inequality, Lusin's theorem, the implicit function theorem. (Sources to be checked in the next version.)
+Checked in B. Simon, *OPUC on one foot*, arXiv:math/0502485 (convention Phi_{n+1} = z Phi_n - conj(alpha_n) Phi_n^*, the one of (1.1)):
+- (F1) Verblunsky's theorem (Theorem 2.3 there): the map from probability measures on the circle to their Verblunsky coefficients is a bijection onto the sequences in the open disc (completed by the finite sequences that end on the unit circle), and a homeomorphism for the weak topology and componentwise convergence.
+- (F2) Theorem 4.1 there: Phi_n has all its zeros in the open unit disc, Phi_n^* has none in the closed disc.
+- (F3) Theorem 4.3 there: for a nontrivial probability measure mu, d mu_n = d theta/(2pi|phi_n|^2) is a probability measure with alpha_j(mu_n) = alpha_j(mu) for j < n and alpha_j(mu_n) = 0 for j >= n. By (F1) mu_n -> mu weakly.
+Standard tools: Jensen's inequality, monotone and dominated convergence, Lusin's theorem, the implicit function theorem (real-analytic version), the Chinese remainder theorem, Hölder's inequality. The sum rules of the literature are not used.
 
 ## 11. Literature
-Not yet searched (to be done after this version).
+Searched from 05:38 to 05:46 PT, after version 1 of this report was saved. No page with text of this project appeared.
+- F. Nazarov, F. Peherstorfer, A. Volberg, P. Yuditskii, *On generalized sum rules for Jacobi matrices*, arXiv:math/0311469 (IMRN 2005): the functional Lambda_A is the one of their Definition 1.1; Theorem 1.4 characterizes Lambda_A(J) < infinity by the convergence of a series of local terms. In Section 6.3 they expect the quadratic condition <A(J_0)dj, dj> < infinity to play a role in a counterpart of Simon's conjecture for Jacobi matrices. No explicit condition on the coefficients is given.
+- M. Lukic, *On a conjecture for higher-order Szegő theorems*, arXiv:1210.6953: disproves Simon's first conjecture on the circle and proposes the condition that is called (1.2) here (his Conjecture 1.2), with doubts about its truth. L. Golinskii, A. Zlatoš, arXiv:math/0509192, Theorem 1.4: for alpha in l^4 the condition is P(S)alpha in l^2. This agrees with (6.1): a_h in l^4 implies T_h(a) in l^{4/3}, so the conditions reduce to a_h in l^2 for h not in K_A, i.e. to P_A(S)alpha in l^2.
+- arXiv:2601.12332 (January 2026) announced a proof of the condition (1.2) for all critical points and multiplicities. This would contradict Theorem 1 (a), whose weight is W_A = 64 (1-cos(theta-pi/4))^3 (1-cos(theta+pi/4))^3 (1-cos theta)(1+cos theta) for A = (x-sqrt 2)^6. The paper was withdrawn by its author on 25 January 2026 (two proofs incorrect).
+- J. Yan, *A mixed-resonance counterexample to the Lukic conjecture*, arXiv:2607.26419 (July 2026): alpha_n = c(n+1)^{-3/20}(1 + (-i)^n), critical angles 0 and pi/2 with m = 3, satisfies (1.2), but the weighted entropy is -infinity. This is the same mechanism as in part (a) of Theorems 1 and 2 (3/20 lies in (1/8, 1/6]), for complex coefficients and a critical set that is not symmetric; so it does not concern Jacobi matrices. Part (b), the condition (C) and Theorem 3 are not in that paper; it only says that additional mixed-frequency conditions are needed.
+- For Jacobi matrices I found necessary and sufficient conditions on the coefficients only for low order (Killip-Simon; Laptev-Naboko-Safronov; Kupin), and no paper with Theorems 1-3 or the condition (C).
+The check `code_blind_A/check_direct.py` integrates W_A log|phi_N|^2 over the whole circle by brute force, without the lemmas of this report: for A = (x-sqrt 2)^6 and constant amplitude t the growth per period divided by 1024 t^6 is 1.31, 1.15, 1.06 for t = 0.2, 0.15, 0.1 (predicted limit 1), and 0.059, 0.020, 0.005 for alpha'. *Cross-check with arXiv:2607.26419.* For alpha_n = t(1 + (-i)^n) and the weight (1-cos theta)^3(1-sin theta)^3 the same program gives growth per period/t^6 = 22.4, 19.2, 17.3, 16.6 for t = 0.2, 0.15, 0.1, 0.07. The sextic coefficients of that paper (2·16/41 per site after division by 41/8) give the limit 4·(41/8)·(32/41) = 16. For complex coefficients the middle factor in (5.1) has to be conjugated (evidence only, not proved here): the noncritical frequencies are pi and 3pi/2, the values of c(w_1, conj w_2, w_3) are -1/2 and -1/2, the weight is 8 at both points, and by Remark 5 the growth per period is (P/pi) sum_h pi W(theta_h)q_h^2/P^2 = 4·8·(1/4 + 1/4)t^6 = 16 t^6. So the form c agrees with an independent computation in the literature.

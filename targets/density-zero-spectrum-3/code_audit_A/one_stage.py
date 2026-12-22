@@ -42,17 +42,15 @@ def run(T,kap,M,A,seed=0):
     old=np.max(np.abs(Fb*(1-thn(xb)))); wrong=np.max(np.abs(Fb*(1-th(xb))))
     cen=lambda k,m: ik[k]+lam[k]*m
     res=[]
-    for ms in ([1,-1],[M//2,M],[M+1,3*M+1],[20*M,-20*M-3]):  # near and far copies: at the copy, and at distance >= delta/2
+    for ms in ([1,-1],[M-1,M]):                          # at the copies, and at distance >= delta/2 from them
         at=[];off=[]
         for m in ms:
-            k=rng.integers(0,N,4); 
-            for kk in k:
+            for kk in rng.integers(0,N,6):
                 at.append(cen(kk,m)+rng.uniform(-1,1,8)); d=1+de/2+np.concatenate([[0,.02,.1],rng.uniform(0,3,5)]); off.append(cen(kk,m)+d*rng.choice([-1,1],8))
-        at=np.concatenate(at); off=np.concatenate(off)
-        if ms[0]>M: off=np.concatenate([at,off]); at=at[:1]
-        res+= [np.max(np.abs(Fh(at))),np.max(np.abs(Fh(off)))]
-    gap=rng.uniform(Om+2,Lam-Om-2,150); g=np.max(np.abs(Fh(gap)))
-    print(f"T={T:4d} Lam={Lam:.0f} w={w:.1e} |supp|={pulses:.3f} (bound {8*T/np.pi/A*N:.3f}) | band {band/emax:.1e} old zone: enlarged cut-off {old/emax:.1e}, same cut-off {wrong/emax:.1e} | "
-          f"copies m=1: at {res[0]/emax:.1e} off {res[1]/emax:.1e}; m=M/2,M: at {res[2]/emax:.1e} off {res[3]/emax:.1e}; m>M (all points) {res[5]/emax:.1e}; m=20M {res[7]/emax:.1e}; gap {g/emax:.1e}",flush=True)
+        res+=[np.max(np.abs(Fh(np.concatenate(at)))),np.max(np.abs(Fh(np.concatenate(off))))]
+    far=np.concatenate([cen(kk,m)+rng.uniform(-1.2,1.2,8) for m in (5*A,-20*A,60*A,-150*A) for kk in rng.integers(0,N,4)])
+    gap=rng.uniform(40,Lam-Om-2,150); g=np.max(np.abs(Fh(gap)))
+    print(f"T={T:3d}: |supp|={pulses:.1f} <= {8*T/np.pi/A*N:.1f} | band |x|<={Om}: {band/emax:.1e}; old transition zone: with the enlarged cut-off {old/emax:.1e}, with the old one {wrong/emax:.1e} | "
+          f"m=1: at the copies {res[0]/emax:.1e}, off {res[1]/emax:.1e}; m=M-1,M: {res[2]/emax:.1e}, off {res[3]/emax:.1e} | far copies: max |F|/|psih(wx)| = {np.max(np.abs(Fh(far))/np.abs(psih(w*far)))/emax:.2f} | between band and copies {g/emax:.1e}",flush=True)
 if __name__=='__main__':
     for T in (16,32,64,128): run(T,20,3,12)

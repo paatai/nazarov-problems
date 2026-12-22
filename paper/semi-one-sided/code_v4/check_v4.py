@@ -1,7 +1,7 @@
 # Curated by Paata Ivanisvili
 # Tests of the formulas in Sections 11 and 12 of version 4, as printed. Evidence only: no proof in the paper uses them.
 # A: exact rational arithmetic (R(eta), the example floor((3/2)^j), Step 2 of the proof of Theorem I).
-# B: ball arithmetic (python-flint): Proposition 11.2, Remark 11.3, Proposition 11.4, Remark 12.1(b), Proposition 11.5.
+# B: ball arithmetic (python-flint): Propositions 11.2 and 11.4, Remark 11.3, Remark 12.1(b), Lemma 11.5, Proposition 11.6.
 import math, random
 from fractions import Fraction as Fr
 from flint import acb, arb, acb_series, acb_mat, ctx
@@ -155,53 +155,56 @@ for trial in range(25):
     check("(12.1)", val <= lam * (1 + 1e-8)); models += 1
 print("B2: (12.1): %d models" % models)
 
-ctx.prec = 2600
-models = 0
-for eta, F_arc in ((0.5, 0.35), (0.4, 0.3), (1 / 3, 0.4), (0.6, 0.5)):
-    h = F_arc / 2; holes = [(0.3 * h, 0.3 * h + 0.002), (-0.5 * h - 0.001, -0.5 * h)]; arcs = [(h, 1 - h)] + holes
-    r = 1
-    while 3 * eta ** r > 1 - eta:
-        r += 1
-    gam = min(1 / eta - 1, (1 / eta - 1) ** 2); lim = min(1 / (2 * (r + 1)), gam / 2)
-    g = lambda s, x: math.atan((1 + s) / (1 - s) * math.tan(math.pi * x)) / math.pi
-    eps = lambda s: 1 - (2 * g(s, h) - sum(g(s, y) - g(s, x) for x, y in holes))           # harmonic measure of T\F at the point s
-    s = 0.5
-    while eps(s) > lim and s < 0.9999:
-        s = 1 - (1 - s) / 1.3
-    e = eps(s)
-    if e > lim:
-        continue
-    al = 0.5 * math.sqrt(1 - s * s); beta = sum(y - x for x, y in arcs); Q = [random.randint(1, 3)]
-    while len(Q) < 40:
-        Q.append(math.ceil(Q[-1] / eta))
-    for ql in [x for x in Q if s ** (gam * x - 1) < al]:
-        l = (math.log(al) - (gam * ql - 1) * math.log(s)) / e                             # s^(gamma q_l - 1) rho^-eps = alpha
-        k = [x - ql for x in Q if x > ql][:4]
-        if 2 * k[-1] > 1500 or l > 400:
-            break
-        O0, Oz = arb(l * (1 - beta)).exp(), arb(l * (1 - e)).exp()                        # Omega(0), Omega(z_0)
-        neg = int((e * l + 40) / -math.log(s)) + 10                                       # s^neg rho^-eps is negligible
-        if neg > 2500:
-            break
-        d = [u * O0 / Oz for u in coeffs(arcs, l, max(2 * k[-1], neg + k[-1]))]; A2 = []; acc = arb(0)
-        for u in d:
-            acc += abs(u) ** 2; A2.append(acc)
-        check("A(inf) <= rho^-eps", math.log(f(A2[-1])) / 2 <= e * l + 1e-6)
-        P = [k[0] - 1] + [k[i] - k[i - 1] - 1 for i in range(1, len(k))]
-        check("(11.5)", all(p >= gam * ql - 1 - 1e-9 and f(A2[p]) >= al * al * (1 - 1e-9) for p in P))
-        v = {-m: arb(s) ** m / Oz for m in range(neg + 1)}; bound = n2(v.values())
-        for ki, p in zip(k, P):
-            Ri = sum((acb(u) * d[ki - m] for m, u in v.items() if ki - m < len(d)), acb(0))
-            for qq in range(p + 1):
-                v[ki - qq] = -Ri * d[qq].conjugate() / A2[p]
-            bound *= (A2[2 * ki].sqrt() + arb(s) ** ki * arb(e * l).exp()) ** 2 / A2[p]
-            check("(11.7)", f(n2(v.values()) / bound) <= 1 + 1e-6)
-        Omv = lambda n: Oz * sum((acb(u) * d[n - m] for m, u in v.items() if 0 <= n - m < len(d)), acb(0))
-        check("(11.6) at k_i", all(f(abs(Omv(ki))) < 1e-9 for ki in k))
-        check("(11.6) at -m", all(abs(complex(Omv(-m)) - s ** m) < 1e-9 for m in range(0, 6)))
-        num = 1.0
-        for ki, p in zip(k, P):
-            num *= math.sqrt(f(A2[2 * ki] / A2[p]))
-        check("cancellation in Step 3", num <= (math.exp(e * l) / al) ** r * (1 + 1e-6)); models += 1
-print("B3: Proposition 11.5, Steps 1-3: %d models" % models)
+# Lemma 11.5: saturation (11.5) of Gamma for k >= A_eps log(1/rho), and the bound for the product in (11.3)
+ctx.prec = 1200
+models = 0; worst = 0.0
+for eta in (0.35, 0.5, 2 / 3):
+    r = R(Fr(eta).limit_denominator(100))
+    for narc, nu0 in ((1, 0.3), (1, 0.6), (3, 0.45), (6, 0.5)):
+        arcs = random_arcs(narc, 1 - nu0); nu = 1 - sum(y - x for x, y in arcs); eps = nu / (2 * r)
+        def PF(t, x):                         # Poisson integral of chi_F at t e(x)
+            val = 1.0
+            for a, b in arcs:
+                g = lambda y: math.floor(y - x + 0.5) + math.atan((1 + t) / (1 - t) * math.tan(math.pi * (y - x))) / math.pi
+                val -= g(b) - g(a)
+            return val
+        t = 0.3
+        while sum(PF(t, (q + 0.5) / 4000) >= 1 - eps for q in range(4000)) / 4000 < nu / 2 + 0.001:
+            t = 1 - (1 - t) / 1.15
+        Ae = 2 * eps / math.log(1 / t); Ye = math.log(4 / nu) / (2 * eps); A = (Ae + 1) / (1 - eta); Y0 = max(1.0, Ye)
+        for Y in (Y0, 2 * Y0):
+            k = [math.ceil(A * Y)]
+            for _ in range(random.randint(0, 5)):
+                nxt = math.ceil(k[-1] / eta) + random.choice([0, 0, 1, 5])
+                if nxt > 1600:
+                    break
+                k.append(nxt)
+            if k[0] > 1600:
+                continue
+            d = coeffs(arcs, Y, k[-1]); G2 = []; acc = arb(0)
+            for u in d:
+                acc += abs(u) ** 2; G2.append(acc)
+            lgG = lambda q: 0.5 * math.log(f(G2[q])); low = math.log(0.5 * math.sqrt(nu)) + (1 - nu - eps) * Y
+            check("(11.5)", all(lgG(q) >= low - 1e-9 for q in range(math.ceil(Ae * Y), k[-1] + 1)))
+            P = [k[0] - 1] + [k[q] - k[q - 1] - 1 for q in range(1, len(k))]; m = min(r, len(k))
+            check("p_i >= A_eps log(1/rho)", all(p >= Ae * Y - 1e-9 for p in P))
+            lp = sum(lgG(x) - lgG(p) for x, p in zip(k, P))
+            check("product in Lemma 11.5", lp <= m * (math.log(2 / math.sqrt(nu)) + eps * Y) + 1e-9)
+            worst = max(worst, lp / Y); models += 1
+print("B3: Lemma 11.5: %d models; largest log(product)/log(1/rho) = %.3f" % (models, worst))
+# Proposition 11.6, (11.6) and Step 2: random sequences tau_n satisfying the two bounds of Step 1; the index argument gives exponential decay
+for _ in range(2000):
+    nu = random.uniform(0.05, 0.95); eta = random.uniform(0.3, 0.9); Y = [random.uniform(0, 2)]
+    while len(Y) < 40:
+        Y.append(Y[-1] + random.choice([0.0, random.uniform(0, (Y[-1] + 1) / nu - Y[-1])]))           # (11.6)
+    q = [random.randint(1, 4)]
+    while len(q) < 40:
+        q.append(math.ceil(q[-1] / eta) + random.choice([0, 0, 1]))
+    Ap = random.uniform(0.5, 30)
+    for i in range(1, 30):
+        n = next((n for n in range(i - 1, 40) if Ap * Y[n] > q[i - 1]), None)
+        if n is None or n == i - 1:
+            continue
+        check("Step 2 of Prop. 11.6", Ap * Y[n - 1] <= q[i - 1] and Y[n - 1] > nu * q[i - 1] / Ap - 1 - 1e-9)
+print("B4: (11.6) and the choice of the index in Step 2 of Proposition 11.6: 2000 random sequences")
 print("FAILED: %s" % sorted(set(bad)) if bad else "all checks passed")

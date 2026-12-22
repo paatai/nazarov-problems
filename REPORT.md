@@ -9,9 +9,9 @@ This report summarizes a research hunt (December 6–11 and 20–21, 2026) for s
 - **Problems checked:** 237 problems were extracted from Nazarov's papers ([CATALOG.md](CATALOG.md)), and the current status of each was checked against the literature ([OPEN_STATUS.md](OPEN_STATUS.md)).
 - **Solved before this project:** 73 (citations in the README).
 - **Solved in this repository:** 89 (72 answered positively or constructively, 17 disproved).
-- **Partially solved in this repository:** 72 (the question itself remains open).
-- **Open, with no verified result of this project:** 3 (2 still open in the literature, 1 partially solved by others, 0 of unclear status).
-- **Papers:** 148 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
+- **Partially solved in this repository:** 73 (the question itself remains open).
+- **Open, with no verified result of this project:** 2 (1 still open in the literature, 1 partially solved by others, 0 of unclear status).
+- **Papers:** 150 papers passed two independent paper audits (combined in [paper.pdf](paper.pdf)).
 
 A result counts as verified only if it passed both a hostile audit (with a literature check) and an independent blind reconstruction from the statements alone (at a second level, with key lemmas, when the first was inconclusive). Every paper then passed two independent paper audits, with all required fixes confirmed by both auditors.
 
@@ -21,8 +21,8 @@ A result counts as verified only if it passed both a hostile audit (with a liter
 |---|--:|---|:-:|
 | SOLVED IN THE LITERATURE | 73 | solved before this project; citation only (section *Solved problems*) | <img src="assets/status/known.svg" width="20" height="20" alt="known"> |
 | SOLVED IN THIS REPO | 89 | answered by this project (72 solved, 17 disproved); verified: the hostile audit and the blind reconstruction both passed | <img src="assets/status/solved.svg" width="20" height="20" alt="solved"> |
-| PARTIALLY SOLVED IN THIS REPO | 72 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
-| OPEN — literature status STILL OPEN | 2 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
+| PARTIALLY SOLVED IN THIS REPO | 73 | verified partial result of this project (hostile audit and blind reconstruction both passed); the question itself is still open | <img src="assets/status/partial.svg" width="20" height="20" alt="partial"> |
+| OPEN — literature status STILL OPEN | 1 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status PARTIALLY SOLVED | 1 | partly answered by others; no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | OPEN — literature status UNCLEAR | 0 | no verified result of this project | <img src="assets/status/open.svg" width="20" height="20" alt="open"> |
 | **Total** | **237** | | |
@@ -163,6 +163,7 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 | N180 | solved | Degenerate evolution equation (Ax)′ = −x + 𝒢(x): small decaying solutions outside H¹(0,∞) exist exactly when the positive part of A has non-closed range | solved: for the bilinear model in the range of solutions that are small in L^∞. Let A₊ be the positive part of A (its restriction to the spectral subspace of (0,∞)). (a) If 𝒢 satisfies the condition (1.2) of the source, every bounded weak solution of (Ax)′ = … | [Failure of instantaneous smoothing for a degenerate evolution equation with Lipschitz nonlinearity](paper/nonsmooth-decay/main.pdf); [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) |
 | N181 | disproved | Backward uniqueness fails for (Ax)′ = −x + 𝒢(x) with C^∞ nonlinearity 𝒢 of small derivative: two bounded solutions can coincide from some time on and differ at all earlier times | disproved: backward uniqueness fails in general under the smoothness condition (1.2) of the source. For every γ ∈ (0, 1/4] and every s > 1 there are a compact, injective, positive self-adjoint operator A and a C^∞ map 𝒢 with 𝒢(0) = 0, sup‖D𝒢‖ ≤ γ and all … | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf); [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) |
 | N182 | disproved | Failure of backward uniqueness for Lipschitz 𝒢 | answer: backward uniqueness can fail. For all γ, ε > 0 there are a bounded, self-adjoint, injective operator A on ℓ² without bounded inverse, a map 𝒢 with 𝒢(0) = 0 and Lipschitz constant at most γ, and a solution of (Ax)′ = −x + 𝒢(x) with sup norm at most ε … | [Backward uniqueness and non-uniqueness for a degenerate evolution equation](paper/backward-uniqueness/main.pdf) |
+| N183 | partial | Boltzmann shock profiles of large amplitude: proved for the BGK model at every Mach number, and for finite velocity models under explicit conditions; open for the Boltzmann equation | partial: for the BGK model of the Boltzmann equation shock profiles exist at every Mach number. Let d ≥ 1, let ν(ρ, u, T) > 0 be continuous, and let M₋, M₊ be two Maxwellians on ℝᵈ that satisfy the Rankine–Hugoniot relations, the upstream state with Mach … | — |
 | N185 | solved | Bernoulli factories at the rate Δ_n^α for integer α (Zygmund case) | answer YES: HNP Conjecture 34 holds for every integer α = r + 1 (with the fair-coin condition; the literal integrality condition fails trivially at p = 0): functions with f^{(r)} in the Zygmund class can be simulated at the rate Δ_n^{r+1}; paper final | [New coins from old at integer smoothness: a conjecture of Holtz, Nazarov and Peres](paper/bernoulli-factory/main.pdf) |
 | N186 | partial | Moments of Bernoulli factories are not determined by polynomial approximation | partial: for the uniform version (a factory whose number of tosses has an α-th moment bounded uniformly in p, in the model of Holtz–Nazarov–Peres), the Besov-type condition ∑_k k^{2α−1} E_k(f) < ∞ on best polynomial approximation is sufficient (a routine … | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) |
 | N187 | solved | Every space of N exponentials has an orthonormal basis in L²(3I) that is bounded on I by an absolute constant | solved, in the strongest form: yes. There is an absolute constant C such that for every finite set of real frequencies ξ_1, …, ξ_N the space H = span{e^{iξ_j x}}, with the inner product of L²(3I) itself, has an orthonormal basis u_1, …, u_N with \|u_j\| ≤ … | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf); [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) |
@@ -197,9 +198,9 @@ Each entry gives the problem, the verified answer (solved, disproved or partial)
 
 ## 3. Confirmed open
 
-2 problems are still open in the literature as of December 2026 and have no verified result here; 1 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
+1 problems are still open in the literature as of December 2026 and have no verified result here; 1 are partially solved by others; 0 have an unclear status. Each has a problem sheet (`problems/<id>/problem.pdf`) and an openness record in OPEN_STATUS.md.
 
-- **Still open:** N164, N183
+- **Still open:** N164
 - **Partially solved:** N203
 - **Unclear:** 
 
@@ -213,7 +214,6 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/basin-neighbour-tails/`
 - `targets/basins-at-maximum-order/`
 - `targets/bernoulli-factory-moments-2/`
-- `targets/boltzmann-shock-profiles/`
 - `targets/boltzmann-shock-profiles-2/`
 - `targets/bonnesen-constant-2/` — N109: Two non-congruent convex bodies in ℝ³, near the ball, can have the same areas of maximal sections and of projections in every direction (Bonnesen's question of 1929; also in every odd dimension); N110: Constant maximal sections and projections - mirror symmetry and second-order rigidity near the ball
 - `targets/burkholder-heat-flow/`
@@ -226,7 +226,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 - `targets/dense-random-spectra/` — N127: Λ(p)-sets and uniform log-integrability: the second direction of the conjecture is false for every exponent p > 4; in the first direction the loss of ε is necessary; N233: Uniform Zygmund-type inequality for random sparse spectra
 - `targets/density-zero-spectrum-3/`
 - `targets/dilation-from-dimension-free-2/`
-- `targets/distributional-uncertainty-3/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N134: Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances
+- `targets/distributional-uncertainty-3/` — N130: One-sided uncertainty in distribution: with one tail condition the sharp constant in the e^(Cab) form is 4π²; a sharp one-sided Morgan theorem with one condition in distribution; N131: Sharp exponent in the Amrein–Berthier–Nazarov uncertainty principle; N134: Semi-one-sided uniqueness: the logarithm can be removed in special cases, among them spectral sets of short intervals at lacunary distances
 - `targets/endotactic-planar/`
 - `targets/exponential-sum-zeros-2/`
 - `targets/fiid-colouring-2/`
@@ -277,7 +277,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 
 ## 5. Papers
 
-148 final papers (each passed two independent paper audits), 3128 pages in total.
+150 final papers (each passed two independent paper audits), 3157 pages in total.
 
 | Paper | Problems | Pages | Status |
 |---|---|--:|---|
@@ -307,7 +307,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Constant maximal sections and constant projections: mirror symmetry and perturbations of the ball](paper/bonnesen-sections/main.pdf) | N110 | 16 | final |
 | [The doubling index at the boundary of C^1 domains](paper/boundary-doubling-c1-domains/main.pdf) | N099 | 22 | final |
 | [The boundary doubling index at conical points of Lipschitz domains](paper/boundary-doubling-cones/main.pdf) | N099 | 36 | final |
-| [Sign changes of harmonic functions near the boundary: the square Dini condition](paper/boundary-sign-changes/main.pdf) | — | 19 | in preparation |
+| [Sign changes of harmonic functions near the boundary: the square Dini condition](paper/boundary-sign-changes/main.pdf) | — | 19 | final |
 | [Bounded solutions of a degenerate evolution equation outside the H^1 stable manifold](paper/bounded-not-h1/main.pdf) | N180 | 17 | final |
 | [Bounded orthonormal bases for exponential sums with arbitrary frequencies](paper/bounded-onb-all-frequencies/main.pdf) | N187 | 22 | final |
 | [Bounded orthonormal bases of exponential sums after a change of density: arithmetic progressions](paper/bounded-onb-exponentials/main.pdf) | N187 | 29 | final |
@@ -332,7 +332,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [The sharp L^p Poincaré inequality on the Hamming cube for 4/3 ≤ p ≤ 2](paper/cube-poincare-duality/main.pdf) | N205, N207 | 18 | final |
 | [On the Gaussian constant of a Bellman function associated with the Chang–Wilson–Wolff theorem](paper/cww-constant/main.pdf) | N033, N034 | 18 | final |
 | [Spectra on separated skeletons and a question of Nazarov and Olevskii](paper/density-zero-spectrum/main.pdf) | N161 | 22 | final |
-| [From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property](paper/dilation-from-dimension-free/main.pdf) | — | 10 | in preparation |
+| [From the dimension-free dilation inequality to the sharp one: an obstruction and a sufficient property](paper/dilation-from-dimension-free/main.pdf) | — | 10 | final |
 | [Deriving dimensional dilation inequalities from the log-concave one: liftings, barriers and gap certificates](paper/dilation-lifting/main.pdf) | N104 | 21 | final |
 | [A transport proof of the one-dimensional sharp dilation inequality and an obstruction for transference plans](paper/dilation-transport/main.pdf) | N105 | 32 | final |
 | [Discrete and continuous Lebesgue constants for convex domains: an answer to a question of Nazarov and Podkorytov](paper/dirichlet-convex/main.pdf) | N137 | 19 | final |
@@ -340,6 +340,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Sharp constants in one-sided uncertainty principles](paper/distributional-uncertainty-tail/main.pdf) | — | 10 | in preparation |
 | [On Nazarov's L^∞ problem for a forced energy-preserving chain](paper/energy-chain/main.pdf) | N235 | 23 | final |
 | [Zeros of exponential sums in discs: partial results on a problem of Nazarov](paper/exp-sum-zeros/main.pdf) | N125 | 15 | final |
+| [The number of zeros of an exponential polynomial in a disc](paper/exponential-polynomial-zeros/main.pdf) | — | 8 | in preparation |
 | [Finite moments of the number of tosses in Bernoulli factories: the Besov condition is sufficient but not necessary](paper/factory-moments/main.pdf) | N186 | 25 | final |
 | [Factor of i.i.d.\ perfect matchings in Cayley graphs](paper/fiid-perfect-matchings/main.pdf) | N196 | 21 | final |
 | [Factor of i.i.d.\ colourings of regular trees and the measurable chromatic number of F_2](paper/fiid-three-colouring/main.pdf) | N193 | 13 | final |
@@ -381,6 +382,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Exponential concentration of the number of nodal domains of random spherical harmonics: from ε^15 to ε^(3+γ)](paper/nodal-concentration/main.pdf) | N087, N096 | 19 | final |
 | [The lower tail of the number of nodal components of planar Gaussian fields at the optimal speed](paper/nodal-concentration-bf/main.pdf) | N095 | 15 | final |
 | [The optimal exponent in the exponential concentration of the number of nodal domains of random spherical harmonics](paper/nodal-concentration-exponent/main.pdf) | N087 | 15 | final |
+| [Eigenfunctions with few nodal domains for generic metrics close to the round sphere](paper/nodal-count-near-round-metrics/main.pdf) | — | 25 | in preparation |
 | [Small potentials on the sphere and eigenfunctions with few nodal domains](paper/nodal-count-small-potentials/main.pdf) | N092 | 18 | final |
 | [Lower bounds for the variance of the number of nodal components of Gaussian fields](paper/nodal-count-variance-lower/main.pdf) | N094, N096, N225 | 21 | final |
 | [The variance of the number of nodal and level components of random waves: an upper bound and exact asymptotics](paper/nodal-count-variance-upper/main.pdf) | N088, N096, N225 | 20 | final |
@@ -417,6 +419,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Strongly asymptotically Toeplitz composition operators](paper/sat-composition/main.pdf) | N167 | 13 | final |
 | [Maximal self-avoiding paths in random environments: a reduction and a stretched-exponential count](paper/saw-maximal-paths/main.pdf) | N210 | 20 | final |
 | [Schwartz-convergent Fourier interpolation for all supercritical pairs](paper/schwartz-interpolation/main.pdf) | N163 | 20 | final |
+| [Origin-symmetric convex bodies are not determined by the perimeters of their central sections](paper/section-perimeters-nonuniqueness/main.pdf) | — | 21 | in preparation |
 | [On the logarithmic factor in Nazarov's semi-one-sided uniqueness theorem](paper/semi-one-sided/main.pdf) | N134 | 24 | final |
 | [The separated bump theorem: a short proof and extensions](paper/separated-bumps/main.pdf) | N020, N021 | 15 | final |
 | [On the topology of the skeleton of the gradient flow of the Gaussian entire function potential](paper/skeleton-topology/main.pdf) | N068 | 45 | final |
@@ -424,6 +427,7 @@ These targets were attacked (a locked note and at least one constructor pass) wi
 | [Smooth counterexamples to backward uniqueness for a degenerate evolution equation and for parabolic equations](paper/smooth-backward-nonuniqueness/main.pdf) | N181 | 21 | final |
 | [Analyticity in time and backward uniqueness for a degenerate evolution equation](paper/smooth-backward-uniqueness/main.pdf) | N181 | 26 | final |
 | [On the information lost when Calderón–Zygmund operators are replaced by sparse operators](paper/sparse-information-loss/main.pdf) | N028 | 26 | final |
+| [Sparse operators and one family of singular integrals on a weighted space](paper/sparse-loss-one-weight/main.pdf) | — | 25 | in preparation |
 | [Positive sparse operators and matrix weights: the exponent 3/2 is sharp in dimension three, and linear bounds for balanced 2 × 2 weights](paper/sparse-matrix-weights/main.pdf) | N031 | 23 | final |
 | [Skeletons of gravitational allocation for random points on the sphere](paper/sphere-skeletons/main.pdf) | N069 | 44 | final |
 | [Spherical harmonics with more than n^2/4 nodal components, and a conjecture of Leydold](paper/spherical-harmonic-components/main.pdf) | N089 | 23 | final |

@@ -1,0 +1,5 @@
+n =  4 scales: sum_j |int U^eta U^rho dnu| = 0.1846,  sum_j int |U^eta| U^rho dnu = 0.2171,  sum_j int |U^eta|^2 dnu = 0.0563
+n =  6 scales: sum_j |int U^eta U^rho dnu| = 0.2887,  sum_j int |U^eta| U^rho dnu = 0.3640,  sum_j int |U^eta|^2 dnu = 0.0750
+n =  8 scales: sum_j |int U^eta U^rho dnu| = 0.3470,  sum_j int |U^eta| U^rho dnu = 0.4779,  sum_j int |U^eta|^2 dnu = 0.0911
+n = 10 scales: sum_j |int U^eta U^rho dnu| = 0.4079,  sum_j int |U^eta| U^rho dnu = 0.5912,  sum_j int |U^eta|^2 dnu = 0.1049
+n = 12 scales: sum_j |int U^eta U^rho dnu| = 0.4576,  sum_j int |U^eta| U^rho dnu = 0.6795,  sum_j int |U^eta|^2 dnu = 0.1169

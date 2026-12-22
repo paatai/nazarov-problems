@@ -23,3 +23,7 @@
 4. C3: bodies with M_K = c I: |K tri B_K|/|K| <= 2 sqrt(n^2/(n+2) ((L_K/L_B)^2 - 1))
    n=3: largest quotient 0.4540 (must be <= 1)
    n=5: largest quotient 0.4525 (must be <= 1)
+5. n=2, arbitrary even functions on the circle (not zonal): dist(f) bounded from above by minimization over a f_E (3 parameters), so the quotient is a lower bound for -log R/dist^2
+   k=0.3: 323 functions with dist < .3 (|h|_inf up to 15.4): max R = 0.99999368, min -log R/dist^2 >= 0.0768; R of an ellipse function: 1.000000000000
+   k=0.5: 294 functions with dist < .3 (|h|_inf up to 13.8): max R = 0.99999293, min -log R/dist^2 >= 0.1192; R of an ellipse function: 1.000000000000
+   k=0.8: 263 functions with dist < .3 (|h|_inf up to 14.9): max R = 0.99998681, min -log R/dist^2 >= 0.1103; R of an ellipse function: 1.000000000000

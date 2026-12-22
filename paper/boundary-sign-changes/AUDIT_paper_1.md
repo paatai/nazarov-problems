@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 1 of `paper/boundary-sign-changes/main.tex`
 
-Audited: draft 1, 22 December 2026, 19 pages, md5 7c4c39f774c27e509ed90e86f1289b6e (checked at the start and at the end). Audit: 22 December 2026, from 05:20 PT; first version 05:39 PT, final version 05:44 PT. Sections 3 (critical points) and the statements marked "new here" were read twice. The report of the other paper auditor was not opened. Also read: `STATUS.md`, the `AUDIT.md` of both targets, and the statements of the companion paper [C1].
+Audited: draft 1, 22 December 2026, 19 pages, md5 7c4c39f774c27e509ed90e86f1289b6e (checked at the start and at the end). Audit: 22 December 2026, from 05:20 PT; first version 05:39 PT, final version 05:41 PT. Sections 3 (critical points) and the statements marked "new here" were read twice. The report of the other paper auditor was not opened. Also read: `STATUS.md`, the `AUDIT.md` of both targets, and the statements of the companion paper [C1].
 
 ## 1. Verdict
 

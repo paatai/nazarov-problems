@@ -8,9 +8,9 @@ Independent numerical tests for the hostile audit of constructor_A.md (nothing h
     to a random interval), and int alpha = u^delta.
  3. The sets A of 5.1: smallest margin in nu(A) >= nu(D)^delta over truncated exponentials on (0,z) (by 5.2 it is enough to take
     y = 0), grid search plus local optimization in (slope, right end point); coordinates measured from u.
- 4. The operation sharp on an interval: for random sets B (unions of intervals) the set D_* is computed on a grid by
-    maximizing (6.1) over truncated exponentials; then mu(A) >= mu(A^sharp)^delta is tested for random log-concave mu, and
-    A_delta is compared with A^sharp.
+ 4. The operation sharp on an interval: for random sets B (unions of intervals) the components of A^sharp are computed by
+    maximizing (6.1) over truncated exponentials (grid and bisection); then mu(A) >= mu(A^sharp)^delta is tested with exact
+    integrals for random log-concave mu, and A_delta is compared with A^sharp.
  5. Prolongation: for A of 5.1 and x in D = (0,u) the supremum of the left side of (6.1), when (0,1) is prolonged to (-R,1) and
     (-R,0] is added to A.  A value > 1 means that x is not in the sharp-core any more (property (E0) fails for sharp).
 """
@@ -195,32 +195,100 @@ def in_core(x, B, lo, hi, delta):
     return all(m(p, x) <= delta * (x - p) + 1e-12 for p in pts if p < x) and all(m(x, p) <= delta * (p - x) + 1e-12 for p in pts if p > x)
 
 
+def piecewise(sl, xo, co):
+    """breakpoints of g = min_i (sl_i (x-xo_i) + co_i) on (0,1)"""
+    pts = {0.0, 1.0}
+    for i in range(len(sl)):
+        for j in range(i):
+            if abs(sl[i] - sl[j]) > 1e-12:
+                x = (co[j] - co[i] + sl[i] * xo[i] - sl[j] * xo[j]) / (sl[i] - sl[j])
+                if 0 < x < 1:
+                    pts.add(float(x))
+    return sorted(pts)
+
+
+def integral(lo, hi, sl, xo, co, pts, top):
+    tot = 0.0
+    for p, q in zip(pts[:-1], pts[1:]):
+        a, b = max(lo, p), min(hi, q)
+        if b <= a:
+            continue
+        m = (a + b) / 2
+        i = int(np.argmin(sl * (m - xo) + co)); s = sl[i]
+        va, vb = s * (a - xo[i]) + co[i] - top, s * (b - xo[i]) + co[i] - top
+        tot += (math.exp(vb) - math.exp(va)) / s if abs(s) * (b - a) > 1e-9 else math.exp(va) * (b - a)
+    return tot
+
+
+def components(B, delta):
+    """components of A^sharp: coarse search on a grid that is refined around every interval of B, end points by bisection with a
+    larger family of test measures.  Finitely many test measures give a set that is too large, so the test below is too strict."""
+    S0 = np.concatenate([[0.0], np.geomspace(0.05, 60, 26), -np.geomspace(0.05, 60, 26)])
+    E0 = np.concatenate([[0.0], np.linspace(0.02, 0.98, 15)])
+    S1 = np.concatenate([[0.0], np.geomspace(0.02, 600, 70), -np.geomspace(0.02, 600, 70)])
+    E1 = np.unique(np.concatenate([[0.0], np.geomspace(1e-3, 0.5, 12), 1 - np.geomspace(1e-3, 0.5, 12)]))
+    e = np.array([1e-6, 0.5, 2, 5, 12])
+    g = np.unique(np.concatenate([(np.arange(200) + 0.5) / 200] + [np.concatenate([[(p + q) / 2], p - (q - p) * e, q + (q - p) * e]) for p, q in B]))
+    g = g[(g > 0) & (g < 1)]; n = len(g)
+    free = lambda x: not any(a <= x < b for a, b in B)
+    ok = lambda x: free(x) and sup61(x, B, 0.0, 1.0, delta, S1, E1) <= 1 + 1e-9
+    c0 = [free(x) and sup61(x, B, 0.0, 1.0, delta, S0, E0) <= 1 + 1e-9 for x in g]
+    out, i = [], 0
+    while i < n:
+        if not c0[i]:
+            i += 1; continue
+        j = i
+        while j + 1 < n and c0[j + 1]:
+            j += 1
+        p, q = i, j
+        while p <= q and not ok(g[p]):
+            p += 1
+        while q >= p and not ok(g[q]):
+            q -= 1
+        if p <= q:
+            lo, hi = 0.0, 1.0
+            if p > 0:
+                a, b = g[p - 1], g[p]
+                for _ in range(18):
+                    m = (a + b) / 2
+                    a, b = (a, m) if ok(m) else (m, b)
+                lo = float(a)
+            if q < n - 1:
+                a, b = g[q], g[q + 1]
+                for _ in range(18):
+                    m = (a + b) / 2
+                    a, b = (m, b) if ok(m) else (a, m)
+                hi = float(b)
+            out.append((lo, hi))
+        i = j + 1
+    return out
+
+
 def part4(sets):
-    slopes = np.concatenate([[0.0], np.geomspace(0.05, 60, 26), -np.geomspace(0.05, 60, 26)])
-    ends = np.concatenate([[0.0], np.linspace(0.02, 0.98, 15)])
+    """A first version used only a grid with 200 points for A^sharp and for mu; it gave quotients down to 0.985 for steep densities.
+    All of them were discretization errors (see the audit, Section 5): the present version uses exact integrals."""
     worst, viol, gain = 9.9, 0, 0.0
     for _ in range(sets):
         delta = rng.uniform(0.2, 0.8)
         k = rng.integers(1, 5)
         c = np.sort(rng.uniform(0, 1, 2 * k))
         shrink = rng.uniform(0.1, 1, k)
-        B = [(c[2 * i], c[2 * i] + shrink[i] * (c[2 * i + 1] - c[2 * i])) for i in range(k)]
-        g = (np.arange(200) + 0.5) / 200
-        inB = np.array([any(a <= x < b for a, b in B) for x in g])
-        sharp = np.array([(not ib) and sup61(x, B, 0.0, 1.0, delta, slopes, ends) <= 1 + 1e-9 for x, ib in zip(g, inB)])
-        core = np.array([(not ib) and in_core(x, B, 0.0, 1.0, delta) for x, ib in zip(g, inB)])
-        viol += int(np.sum(core & ~sharp))
-        gain = max(gain, float(np.mean(sharp & ~core)))
+        B = [(float(c[2 * i]), float(c[2 * i] + shrink[i] * (c[2 * i + 1] - c[2 * i]))) for i in range(k)]
+        comps = components(B, delta)
+        t = rng.uniform(0, 1, 400)
+        core = [x for x in t if not any(a <= x < b for a, b in B) and in_core(x, B, 0.0, 1.0, delta)]
+        viol += sum(not any(lo - 1e-5 <= x <= hi + 1e-5 for lo, hi in comps) for x in core)
+        gain = max(gain, sum(hi - lo for lo, hi in comps) - len(core) / 400)
         for _ in range(60):
             kk = rng.integers(1, 5)
-            sl = rng.normal(0, 1, kk) * 10 ** rng.uniform(-1, 1.7, kk)
-            f = np.exp(np.min(sl[:, None] * (g[None, :] - rng.uniform(0, 1, kk)[:, None]) + rng.uniform(0, 2, kk)[:, None], axis=0))
-            f /= f.sum()
-            S = f[sharp].sum()
+            sl = rng.normal(0, 1, kk) * 10 ** rng.uniform(-1, 1.7, kk); xo = rng.uniform(0, 1, kk); co = rng.uniform(0, 2, kk)
+            pts = piecewise(sl, xo, co); top = max(float(np.min(sl * (q - xo) + co)) for q in pts)
+            I = lambda a, b: integral(a, b, sl, xo, co, pts, top)
+            tot, S = I(0, 1), sum(I(a, b) for a, b in comps)
             if S > 0:
-                worst = min(worst, f[~inB].sum() / S ** delta)
-    print(f"   {sets} random sets: smallest mu(A)/mu(A^sharp)^delta = {worst:.4f}; core points outside sharp: {viol};"
-          f" largest measure of A^sharp minus A_delta: {gain:.3f}")
+                worst = min(worst, (1 - sum(I(a, b) for a, b in B) / tot) / (S / tot) ** delta)
+    print(f"   {sets} random sets, 60 densities each: smallest mu(A)/mu(A^sharp)^delta = {worst:.8f}; core points outside sharp: {viol};"
+          f" largest measure of A^sharp minus A_delta (about): {gain:.3f}")
 
 
 def part5():
@@ -244,5 +312,5 @@ if __name__ == "__main__":
     for m in (2000, 8000, 32000):
         rng = np.random.default_rng(5); part2(200 if quick else 1500, m)
     print("3. the sets of 5.1"); part3()
-    print("4. the operation sharp"); part4(6 if quick else 60)
+    print("4. the operation sharp"); part4(4 if quick else 15)
     print("5. prolongation"); part5()

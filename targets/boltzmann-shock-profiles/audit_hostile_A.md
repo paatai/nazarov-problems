@@ -3,7 +3,7 @@ Curated by Paata Ivanisvili
 # Hostile audit A of `constructor_A.md` (N183: shock profiles at every Mach number, BGK model and finite velocity models)
 
 - Audited: `constructor_A.md`, md5 `b511e44d9949eb1b91339e7752fcdb05`, 432 lines, read completely twice.
-- Tuesday 22 December 2026, PT. Start 04:00; first full version with verdict 04:55.
+- Tuesday 22 December 2026, PT. Start 04:00; first full version with verdict 04:55; Section 7, the numerics and three credits added later, final 05:49.
 - No `blind_*` file of the target was opened before this version was saved.
 
 ## 1. Verdict
@@ -15,7 +15,7 @@ Curated by Paata Ivanisvili
 | **Theorem 3** (discrete velocities, BGK term) | **VALID**; one hypothesis has to be moved into the statement (F2) | new as far as I can tell for general models |
 | **Theorem 4** (discrete Boltzmann equation under (E); generic J) | **VALID** | new as far as I can tell for general models |
 
-No step of a proof has a gap. The fixes are text only. The Boltzmann equation itself (hard spheres, strong shocks) is not touched; the file says so correctly.
+No step of a proof has a gap. The fixes are text only (F1–F6 in Section 3, the credit F7 in Section 5). The Boltzmann equation itself (hard spheres, strong shocks) is not touched; the file says so correctly.
 
 ## 2. The points named in the task
 
@@ -26,7 +26,7 @@ No step of a proof has a gap. The fixes are text only. The Boltzmann equation it
 - *Velocities near 0*: the Hölder bound 1/2 for ρ, ∫G, hence for u and T, uses only |∂_xF| ≤ Γ/|ξ| and μ(|ξ|<r) ≤ 4r. Compactness of the moments is strong and locally uniform, so the limit in M[f] is immediate.
 - *No splitting, no loss*: the limit has the three fluxes, and ρ(0) = (ρ_−+ρ_+)/2 is neither ρ_− nor ρ_+. Translates at ±∞ have constant entropy flux, so they are constant Maxwellians with the fluxes (j,P,E), i.e. M_− or M_+. As the entropy flux decreases and is not constant, the end states are M_− at −∞ and M_+ at +∞. There are only two possible states, so the orbit cannot break into several profiles.
 
-**(2) Exactly two discrete Maxwellians, hyperbolicity, convergence.** Correct (Lemma 7.1). The a priori bounds of Section 6 with H = 0 exclude other rest points in the whole polytope, also those with T ≲ ε² or with large ρ. Then C¹ convergence Ψ_N → Ψ on a compact set and the invertibility of DΨ at the two solutions suffice. Numerics: for Mach 1.2, 3, 8 and the coarse grids ε = 1/2, 1/4 there are exactly two, with parameters equal to the exact ones to five digits. Hyperbolicity: the linearization is ξY′ = ΠY − Y with an orthogonal projection Π; recomputed. Numerics (ε = 1, 28 nodes, dim Λ = 53): 28 unstable directions at M_−, 26 stable ones at M_+, sum 54 = dim Λ + 1.
+**(2) Exactly two discrete Maxwellians, hyperbolicity, convergence.** Correct (Lemma 7.1). The a priori bounds of Section 6 with H = 0 exclude other rest points in the whole polytope, also those with T ≲ ε² or with large ρ. Then C¹ convergence Ψ_N → Ψ on a compact set and the invertibility of DΨ at the two solutions suffice. Numerics: for Mach 1.2, 3, 8 and the coarse grids ε = 1/2, 1/4 there are exactly two, with parameters equal to the exact ones to five digits. Hyperbolicity: the linearization is ξY′ = ΠY − Y with an orthogonal projection Π; recomputed. Numerics (ε = 1, 28 nodes, dim Λ = 53, Mach 3): 28 unstable directions at M_−, 26 stable ones at M_+, sum 54 = dim Λ + 1.
 
 **(3) The topological argument.** Correct. Checked separately: (i) entrance and exit facets; an orbit that stays in 𝒦 for all times is positive; (ii) y_k = g_k/ξ_k lies in Λ, r(z) ∈ 𝒦^−, r = id on 𝒦^−, segments stay in 𝒦; (iii) openness of W and continuity of τ, including points with τ(z) = 0; (iv) H_*(𝒦,𝒦∖Z) = 0; (v) A is open and closed in Z if M is not connected: the chain E_1 → E_2 → … must stop because h decreases strictly and ℛ is finite; (vi) one time t_0 with φ^{t_0}(A) ⊂ S for all of A; (vii) Φ^{-1}(0) = A near A, the degree of Φ∘σ is ±1, also for dim T^u = 0. The use of a finite set ℛ is essential and is a hypothesis.
 
@@ -62,7 +62,11 @@ No step of a proof has a gap. The fixes are text only. The Boltzmann equation it
 - *Section 8*: T_N is a Lipschitz function of (u_N,e_N) uniformly in N, since ∂_T(V_N+δT) → 1+δ; Riemann sums; dominated convergence.
 - *Section 9*: 9.1 (separation), 9.2, 9.3: H-theorem with factor 1/4; (P), (Q) including the terms with one index outside A; the ω-limit set; finiteness of the set of hyperplanes.
 
-**Numerics (`code_audit_A/`, no proof uses them).** `finite_system.py`: two rest points; T/Θ ≤ 0.83 at 400 vertices of the polytope; D ≥ relative entropy ≥ 0 at 400 random points; dimensions. `lemma51.py`: Lemmas 5.1, 5.2, (5.1). `bgk_profile.py`: a profile of the finite system with exact discrete Gaussians. `small_systems.py`: random systems with 5–8 velocities, all Maxwellians with flux J, sum of the indices, connecting orbits.
+**Numerics (`code_audit_A/`, no proof uses them).**
+- `finite_system.py` (output `finite_system_out.txt`): for Mach 1.2, 3, 8 and grids ε = 1/2, 1/4 the finite system has exactly two rest points; T/Θ ≤ 0.83 at 400 vertices of the polytope; D ≥ relative entropy ≥ 0 at 400 random points; the dimensions quoted in Section 2.
+- `lemma51.py`: Lemma 5.1 (supremum about 1.06, claim 3), Lemma 5.2 (no violation), (5.1).
+- `small_systems.py`: random systems with 5–7 velocities and invariants 1, ξ, energy. For all 59 admissible fluxes J there are exactly two Maxwellians, the sum of their indices is 0, and dim W^u(M_−)+dim W^s(M_+) = dim Λ+1. In 3 of these cases the second Maxwellian is very cold (κ = 1/T about 17 to 74) and was found only by a second search. In all 39 cases in which one of the two manifolds is one-dimensional and the numbers fit into double precision, the connecting orbit was computed; 6 systems were too cold for the integration. For 82 fluxes that are *not* admissible the sum of the indices is ±1 in 75 cases: the hypothesis that J is a positive combination of the φ_i is essential.
+- Profiles for d = 1, 3 with flux errors ≤ 6·10⁻⁴: `code_blind_A/`.
 
 ## 5. Literature and novelty
 
@@ -79,6 +83,8 @@ Searches: arXiv API (25 queries: BGK, kinetic shock profiles, Boltzmann shock, l
 | S. Ukai 1992 | BGK in a finite interval, large boundary data | different problem; the lower bound of the energy is a related idea |
 | C. Bose, R. Illner, S. Ukai 1998; N. Bernhoff, A. Bobylev 2007; N. Bernhoff 2012, 2016 | general discrete models: weak shocks; Broadwell: explicit | supports novelty of Theorems 3, 4 |
 | J. Broadwell 1964, R. Gatignol 1975, R. Caflisch 1979 | few velocities, every strength | F4 |
+| A. Vasseur, SIAM J. Numer. Anal. 38 (2001) 1886–1901 (abstract and introduction read; missed by my own reading of the search results, found in `literature_A2.md`) | time-discrete kinetic scheme for isentropic gas dynamics, γ = 3: "existence of shock profiles for every admissible limit values" | a *system* at every strength, two fluxes, equilibria with bounded support, discrete time. Does not contain Theorems 1–4, but must be credited (**F7**: add to Section 11, "Every amplitude") |
+| S. Takahashi, A. Sakurai, in: Shock Waves (2009), doi 10.1007/978-3-540-85181-3_57 (summary read) | "even for any approximated equation, e.g., BGK model, no satisfactory answer has obtained" | supports novelty of Theorem 1 |
 | B. Kaźmierczak, K. Piechór 2000, 2002 | Conley index, four velocities, phase boundaries | to be credited for the method, as done |
 | Open-problem lists of 2026 | "Hard-sphere Boltzmann shock profiles at arbitrary Mach number" open | the Boltzmann equation stays open |
 

@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A — nodal components of nearly minimal length of random spherical harmonics
 
-**Input.** Only `blind_statements_A.md` (md5 80b337dc31c1cb8df4f7189b2fcbbf72, opened 22 December 2026, 03:44 PT). No other file of this folder was opened, none of the forbidden files, no git history; `blind_hints_A.md` was not opened. The results on "diameter" that the statements allow to quote are in a folder that I may not read; they are **not used**. **Level 1 for every claim.** First version with all proofs: 04:20 PT. The proof of Lemma 7.1 was completed at 04:23 PT (int γ need not be convex). Final version: 05:10 PT. Code: `code_blind_A/`.
+**Input.** Only `blind_statements_A.md` (md5 80b337dc31c1cb8df4f7189b2fcbbf72, opened 22 December 2026, 03:44 PT). No other file of this folder was opened, none of the forbidden files, no git history; `blind_hints_A.md` was not opened. The results on "diameter" that the statements allow to quote are in a folder that I may not read; they are **not used**. **Level 1 for every claim.** First version with all proofs: 04:20 PT. The proof of Lemma 7.1 was completed at 04:23 PT (int γ need not be convex). Final version: 05:44 PT. Code: `code_blind_A/`.
 
 ## 0. Verdicts
 
@@ -36,7 +36,7 @@ It is < 1 for all x > 0 by Jensen's inequality, since 1+xK = 1/(K+1)·1+K/(K+1)�
 
 | | η = 0.5 | η = 1 | η = 2 |
 |---|---|---|---|
-| ν_η(0), Kac–Rice / grid | 3.07(2)·10⁻⁴ / 3.06(2)·10⁻⁴ | 1.082(6)·10⁻³ / 1.083(5)·10⁻³ | 2.34(1)·10⁻³ / 2.332(8)·10⁻³ |
+| ν_η(0), Kac–Rice / grid | 3.08(2)·10⁻⁴ / 3.06(2)·10⁻⁴ | 1.082(6)·10⁻³ / 1.083(5)·10⁻³ | 2.34(1)·10⁻³ / 2.332(8)·10⁻³ |
 | ν_η(0.7)/ν_η(0), Kac–Rice / grid | 0.894(38) / 0.904(19) | 0.909(12) / 0.909(11) | 0.909(7) / 0.919(8) |
 | ν_η(1)/ν_η(0), Kac–Rice / grid | 0.679(25) / 0.687(17) | 0.720(9) / 0.723(11) | 0.750(9) / 0.747(9) |
 

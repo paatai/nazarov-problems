@@ -1,5 +1,6 @@
 # Curated by Paata Ivanisvili
-# N114: minimize the oscillation of log per over convex bodies (gauge function Gamma = 1 + sum c_i Y_i, convexity is linear in c) with one coefficient prescribed
+# Experiment of Section 11.3 (not used in the proofs): minimize the oscillation of log per over convex bodies (gauge function Gamma = 1 + sum c_i Y_i, convexity is linear in c) with one coefficient prescribed.
+# Usage: python3 constant_perimeters_search.py D4 14   (symmetry of a square prism)   or   python3 constant_perimeters_search.py O 18   (symmetry of the cube)
 import numpy as np, sys, time
 t0=time.time(); rng=np.random.default_rng(0); cls=sys.argv[1]; L=int(sys.argv[2]); nt=128; t=np.arange(nt)*2*np.pi/nt
 def inv(X):

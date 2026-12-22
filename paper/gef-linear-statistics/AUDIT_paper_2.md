@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Paper audit 2: `paper/gef-linear-statistics`
 
-Object: *Rate functions for smooth linear statistics of zeros of the Gaussian entire function*, `main.tex`, md5 f1056a0e3ad43167f31c78dc1c017e8a (draft 1, 26 pages). Started 22 December 2026, 04:51 PT; first version 05:36 PT. The files of audit 1 were not opened.
+Object: *Rate functions for smooth linear statistics of zeros of the Gaussian entire function*, `main.tex`, md5 f1056a0e3ad43167f31c78dc1c017e8a (draft 1, 26 pages). Started 22 December 2026, 04:51 PT; first version 05:36 PT; FINAL 05:47 PT. The files of audit 1 were not opened.
 
 ## 1. Verdict
 
@@ -46,7 +46,7 @@ Old and new text are in the diff; every old text occurs exactly once (in M5 one 
 | White noise, (2.2) | correct | magnetic translation of K, independence for disjoint sets |
 | Lemma 2.2 | correct | the bound 2e^{−2t}; the two cases in (c) |
 | Lemma 2.3 | correct | Schur's test, 2π·μ = ½ |
-| Lemma 2.4 (new), (2.6) | correct | Gershgorin sum ≤ 5e^{−a/2}; both inequalities also for subsets |
+| Lemma 2.4 (new), (2.5) | correct | Gershgorin sum ≤ 5e^{−a/2}; both inequalities also for subsets |
 | Lemma 3.1 | correct | signs of all second derivatives of Φ; the diagonal ones are variances; zero weights; infinite values; order of ε₂ → 0, ε₁ → 0 |
 | Lemma 3.2 | correct | F″ has the law of F; monotonicity in the covariance |
 | Lemma 4.1 (almost independence) | correct | covariance of e^{d²/8}Ĝ; 16π·μ = ½; one factor 1/ℓ remains |
@@ -56,8 +56,8 @@ Old and new text are in the diff; every old text occurs exactly once (in M5 one 
 | Section 4.3, bound (1.3) (one estimate new) | correct | Jacobian, cancellation of ‖T‖^{2N}, V(w), h_k, x_k, the sum of log k!; the terms with log N cancel |
 | Section 4.4 | correct | 4 log 10 = 9.21 ≥ 9; \|sa/2\| < ½ |
 | Section 4.5, convexity of p − q (new) | correct | the choice of B depends on s only; first R → ∞, then η → 0; both signs of s |
-| Lemma 4.4, Proposition 4.5, p(−2/π) (new) | correct | β = (1−τ)³N; dϱ is a probability; (4.11) re-derived; (i)–(iv); σ = c₁τ² and N = ⌈τ^{−6}⌉; final count N log 2π − CK log N |
-| Lemma 4.6 (new) | correct | both parts of (4.14) follow from (3.2) with ε_i → 0 at the points of S; Legendre's relation; the multiplier inequality for the kernels; s/δ ∈ [−2/π, 0) |
+| Lemma 4.4, Proposition 4.5, p(−2/π) (new) | correct | β = (1−τ)³N; dϱ is a probability; (4.10) re-derived; (i)–(iv); σ = c₁τ² and N = ⌈τ^{−6}⌉; final count N log 2π − CK log N |
+| Lemma 4.6 (new) | correct | both parts of (4.12) follow from (3.2) with ε_i → 0 at the points of S; Legendre's relation; the multiplier inequality for the kernels; s/δ ∈ [−2/π, 0) |
 | Lemma 4.7, Theorem 1(c) | correct | the mixed terms have the right sign; ∫ε²(\|x\|²+ε²)^{−2}dA = π |
 | Proposition 5.1 | correct | order of the levels; lower bound for Borel sets by smoothing; level 2/π included |
 | Propositions 5.2, 5.3 | correct | c₁ does not depend on ε and r; the case P(θ*) = ∞ |
@@ -66,9 +66,9 @@ Old and new text are in the diff; every old text occurs exactly once (in M5 one 
 | Lemmas 7.1, 7.2, 7.3, Theorem 4, Remark 7.4 | correct | disjoint discs for a = 9; Fatou and dominated convergence; Dunford–Pettis; θ₀ = ε/(2κ) |
 | Section 8.1, Lemma 8.1 | correct | competitor for h ≤ 0 with M = 4R₀²; comparison (8.1); order of the choices ε, M, R₂, R₁ |
 | Lemma 8.2 (new) | correct | uniform in λ_r ∈ (0,1]; Green potential and Harnack constants 5 and 9 |
-| Section 8.4 (new) | correct | density with λ_r^{2N}; κ_β; energy identity (8.7) |
+| Section 8.4 (new) | correct | density with λ_r^{2N}; κ_β; energy identity (8.6) |
 | Lemma 8.3 (new) | correct | all zeros in \|w\| < r³; smearing at the scale r^{−4}; volume e^{O(r² log r)} |
-| Lemma 8.4 (new), Theorem 5 | correct | the event (8.9) has probability → 1; the coefficients are small; α is chosen before δ |
+| Lemma 8.4 (new), Theorem 5 | correct | the event (8.8) has probability → 1; the coefficients are small; α is chosen before δ |
 | Theorem 6 | correct | five cases; sequences are enough |
 
 Quoted and not proved in the paper: Theorem A, the first relation in (1.7), and (9.2). I compared the statements and the numbers with `tsirelson-moderate` 1.2 (Theorem 2, Corollary 3) and `gef-deviations` 2.4 (Theorems 1.1, 1.2, 6.1, Corollary 6.3, Problems 7.1, 7.3). They agree.
@@ -89,7 +89,8 @@ Quoted and not proved in the paper: Theorem A, the first relation in (1.7), and 
 
 - `code_audit2/constants.py`: (log 2π − 1 − γ)/π = 0.0829711 < 0.084; (log 2π − γ)/π = 0.4012810; log Σ_N for N ≤ 3200; p″(0) = πζ(3)/4 as a variance density, which gives σ² = ζ(3)/(16π); the elementary inequalities of Sections 2 and 4.
 - `code_audit2/correlation_test.py`: Lemma 3.1(a) in 240 and (b) in 200 random finite systems. No violation.
-- `code_audit2/pressure_mc.cpp`: simulation of p′(s) on (−2/π, 0); the larger runs are not finished in this first version.
+- The functional 𝓔 in (1.12), evaluated by hand for the known extremal function of the hole event, gives e²/4. This is the constant of Nishry for the hole probability.
+- `code_audit2/pressure_mc.cpp`: Metropolis sampling of the zeros of F_N under the density exp(s∫U dA) of Section 4.3, for 14 values of s. For N = 100 and 225, (p−q)′ is negative for s < 0 and increasing in s, as Theorem 1(b) says (for N = 25 also, except for one value next to s = 0 that is 0 within the finite-size error). The integral of −(p−q)′ over (−2/π, 0) is 0.062, 0.077, 0.082 for N = 25, 100, 225; the exact value is 0.0830. For N = 225 the values of p − q are 0.010 at s = −1/π and 0.034 at s = −0.51.
 
 ## 6. Literature and novelty
 

@@ -1,5 +1,5 @@
 # Curated by Paata Ivanisvili
-# Numerical example for N115 (not used in the proofs).
+# Numerical example of Section 11.2 (not used in the proofs).
 # K_1 = {sqrt(rho^2+a^2) + sqrt(z^2/9+a^2) <= a+sqrt(1+a^2)} (smoothed double cone, aspect ratio 3), K_2 = K_1 with a perturbation of fourfold symmetry,
 # equal perimeters of all central sections.  Part 1: the parameter a_0 at which the mode-4 block of the linearization is singular.  Part 2: Newton iteration.
 # Usage: python3 pair_aspect3.py [amplitude] [maximal degree] [number of multiples of 4]

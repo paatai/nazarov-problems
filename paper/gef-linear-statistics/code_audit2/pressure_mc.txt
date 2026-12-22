@@ -1,0 +1,90 @@
+Curated by Paata Ivanisvili
+N=25, inner radius 2.5, 20000 sweeps per value, seed 1
+tau=1.000 s=-0.0000  p'(s)=0.0021 +- 0.0027   radial part=-0.0101 (q'=0.0000)   (p-q)'(s)=0.0122   acc 0.39  err 4e-17
+tau=0.900 s=-0.0637  p'(s)=-0.0620 +- 0.0024   radial part=-0.0639 (q'=-0.0527)   (p-q)'(s)=0.0019   acc 0.41  err 4e-17
+tau=0.800 s=-0.1273  p'(s)=-0.1381 +- 0.0025   radial part=-0.1242 (q'=-0.1116)   (p-q)'(s)=-0.0139   acc 0.42  err 8e-17
+tau=0.700 s=-0.1910  p'(s)=-0.2188 +- 0.0020   radial part=-0.1928 (q'=-0.1783)   (p-q)'(s)=-0.0260   acc 0.44  err 6e-17
+tau=0.600 s=-0.2546  p'(s)=-0.3072 +- 0.0039   radial part=-0.2723 (q'=-0.2554)   (p-q)'(s)=-0.0350   acc 0.46  err 7e-17
+tau=0.500 s=-0.3183  p'(s)=-0.4263 +- 0.0032   radial part=-0.3668 (q'=-0.3466)   (p-q)'(s)=-0.0595   acc 0.48  err 9e-17
+tau=0.400 s=-0.3820  p'(s)=-0.5673 +- 0.0031   radial part=-0.4836 (q'=-0.4581)   (p-q)'(s)=-0.0837   acc 0.50  err 8e-17
+tau=0.300 s=-0.4456  p'(s)=-0.7524 +- 0.0029   radial part=-0.6361 (q'=-0.6020)   (p-q)'(s)=-0.1163   acc 0.52  err 1e-16
+tau=0.200 s=-0.5093  p'(s)=-1.0330 +- 0.0036   radial part=-0.8564 (q'=-0.8047)   (p-q)'(s)=-0.1766   acc 0.56  err 2e-16
+tau=0.125 s=-0.5570  p'(s)=-1.3474 +- 0.0044   radial part=-1.1239 (q'=-1.0397)   (p-q)'(s)=-0.2235   acc 0.58  err 2e-16
+tau=0.075 s=-0.5889  p'(s)=-1.7351 +- 0.0055   radial part=-1.4400 (q'=-1.2951)   (p-q)'(s)=-0.2951   acc 0.60  err 1e-16
+tau=0.040 s=-0.6112  p'(s)=-2.2632 +- 0.0050   radial part=-1.8980 (q'=-1.6094)   (p-q)'(s)=-0.3651   acc 0.61  err 2e-16
+tau=0.015 s=-0.6271  p'(s)=-3.4078 +- 0.0054   radial part=-2.9864 (q'=-2.0999)   (p-q)'(s)=-0.4214   acc 0.62  err 4e-16
+tau=0.004 s=-0.6341  p'(s)=-7.2816 +- 0.0045   radial part=-6.8213 (q'=-2.7607)   (p-q)'(s)=-0.4603   acc 0.62  err 3e-16
+p-q at s=-0.0637: -0.0004   bound |s|/2 (log 2pi-1-gamma) = 0.0083
+p-q at s=-0.1273: -0.0001   bound |s|/2 (log 2pi-1-gamma) = 0.0166
+p-q at s=-0.1910: 0.0012   bound |s|/2 (log 2pi-1-gamma) = 0.0249
+p-q at s=-0.2546: 0.0031   bound |s|/2 (log 2pi-1-gamma) = 0.0332
+p-q at s=-0.3183: 0.0062   bound |s|/2 (log 2pi-1-gamma) = 0.0415
+p-q at s=-0.3820: 0.0107   bound |s|/2 (log 2pi-1-gamma) = 0.0498
+p-q at s=-0.4456: 0.0171   bound |s|/2 (log 2pi-1-gamma) = 0.0581
+p-q at s=-0.5093: 0.0264   bound |s|/2 (log 2pi-1-gamma) = 0.0664
+p-q at s=-0.5570: 0.0360   bound |s|/2 (log 2pi-1-gamma) = 0.0726
+p-q at s=-0.5889: 0.0442   bound |s|/2 (log 2pi-1-gamma) = 0.0767
+p-q at s=-0.6112: 0.0516   bound |s|/2 (log 2pi-1-gamma) = 0.0797
+p-q at s=-0.6271: 0.0578   bound |s|/2 (log 2pi-1-gamma) = 0.0817
+p-q at s=-0.6341: 0.0609   bound |s|/2 (log 2pi-1-gamma) = 0.0826
+p-q at s=-0.6366: 0.0622   bound |s|/2 (log 2pi-1-gamma) = 0.0830
+
+N=100, inner radius 6.0, 6000 sweeps per value, seed 2
+tau=1.000 s=-0.0000  p'(s)=-0.0016 +- 0.0014   radial part=-0.0025 (q'=0.0000)   (p-q)'(s)=0.0009   acc 0.31  err 1e-14
+tau=0.900 s=-0.0637  p'(s)=-0.0631 +- 0.0018   radial part=-0.0555 (q'=-0.0527)   (p-q)'(s)=-0.0076   acc 0.33  err 1e-14
+tau=0.800 s=-0.1273  p'(s)=-0.1361 +- 0.0018   radial part=-0.1147 (q'=-0.1116)   (p-q)'(s)=-0.0214   acc 0.34  err 1e-13
+tau=0.700 s=-0.1910  p'(s)=-0.2145 +- 0.0015   radial part=-0.1819 (q'=-0.1783)   (p-q)'(s)=-0.0326   acc 0.36  err 2e-14
+tau=0.600 s=-0.2546  p'(s)=-0.3109 +- 0.0016   radial part=-0.2596 (q'=-0.2554)   (p-q)'(s)=-0.0514   acc 0.38  err 7e-14
+tau=0.500 s=-0.3183  p'(s)=-0.4219 +- 0.0017   radial part=-0.3516 (q'=-0.3466)   (p-q)'(s)=-0.0703   acc 0.41  err 6e-14
+tau=0.400 s=-0.3820  p'(s)=-0.5589 +- 0.0020   radial part=-0.4644 (q'=-0.4581)   (p-q)'(s)=-0.0945   acc 0.44  err 4e-14
+tau=0.300 s=-0.4456  p'(s)=-0.7493 +- 0.0025   radial part=-0.6104 (q'=-0.6020)   (p-q)'(s)=-0.1390   acc 0.47  err 9e-14
+tau=0.200 s=-0.5093  p'(s)=-1.0100 +- 0.0033   radial part=-0.8173 (q'=-0.8047)   (p-q)'(s)=-0.1926   acc 0.51  err 2e-13
+tau=0.125 s=-0.5570  p'(s)=-1.3187 +- 0.0027   radial part=-1.0600 (q'=-1.0397)   (p-q)'(s)=-0.2587   acc 0.55  err 3e-13
+tau=0.075 s=-0.5889  p'(s)=-1.6795 +- 0.0058   radial part=-1.3292 (q'=-1.2951)   (p-q)'(s)=-0.3503   acc 0.57  err 1e-12
+tau=0.040 s=-0.6112  p'(s)=-2.1152 +- 0.0072   radial part=-1.6745 (q'=-1.6094)   (p-q)'(s)=-0.4407   acc 0.60  err 2e-13
+tau=0.015 s=-0.6271  p'(s)=-2.8806 +- 0.0083   radial part=-2.2843 (q'=-2.0999)   (p-q)'(s)=-0.5963   acc 0.61  err 4e-13
+tau=0.004 s=-0.6341  p'(s)=-4.3222 +- 0.0065   radial part=-3.5833 (q'=-2.7607)   (p-q)'(s)=-0.7389   acc 0.62  err 4e-13
+p-q at s=-0.0637: 0.0002   bound |s|/2 (log 2pi-1-gamma) = 0.0083
+p-q at s=-0.1273: 0.0011   bound |s|/2 (log 2pi-1-gamma) = 0.0166
+p-q at s=-0.1910: 0.0029   bound |s|/2 (log 2pi-1-gamma) = 0.0249
+p-q at s=-0.2546: 0.0055   bound |s|/2 (log 2pi-1-gamma) = 0.0332
+p-q at s=-0.3183: 0.0094   bound |s|/2 (log 2pi-1-gamma) = 0.0415
+p-q at s=-0.3820: 0.0146   bound |s|/2 (log 2pi-1-gamma) = 0.0498
+p-q at s=-0.4456: 0.0221   bound |s|/2 (log 2pi-1-gamma) = 0.0581
+p-q at s=-0.5093: 0.0326   bound |s|/2 (log 2pi-1-gamma) = 0.0664
+p-q at s=-0.5570: 0.0434   bound |s|/2 (log 2pi-1-gamma) = 0.0726
+p-q at s=-0.5889: 0.0531   bound |s|/2 (log 2pi-1-gamma) = 0.0767
+p-q at s=-0.6112: 0.0619   bound |s|/2 (log 2pi-1-gamma) = 0.0797
+p-q at s=-0.6271: 0.0702   bound |s|/2 (log 2pi-1-gamma) = 0.0817
+p-q at s=-0.6341: 0.0748   bound |s|/2 (log 2pi-1-gamma) = 0.0826
+p-q at s=-0.6366: 0.0770   bound |s|/2 (log 2pi-1-gamma) = 0.0830
+
+N=225, inner radius 10.0, 800 sweeps per value, seed 3
+tau=1.000 s=-0.0000  p'(s)=0.0002 +- 0.0022   radial part=-0.0011 (q'=0.0000)   (p-q)'(s)=0.0014   acc 0.27  err 3e-10
+tau=0.900 s=-0.0637  p'(s)=-0.0666 +- 0.0033   radial part=-0.0539 (q'=-0.0527)   (p-q)'(s)=-0.0127   acc 0.29  err 3e-13
+tau=0.800 s=-0.1273  p'(s)=-0.1342 +- 0.0035   radial part=-0.1130 (q'=-0.1116)   (p-q)'(s)=-0.0213   acc 0.30  err 2e-12
+tau=0.700 s=-0.1910  p'(s)=-0.2164 +- 0.0028   radial part=-0.1799 (q'=-0.1783)   (p-q)'(s)=-0.0365   acc 0.33  err 1e-12
+tau=0.600 s=-0.2546  p'(s)=-0.3131 +- 0.0039   radial part=-0.2573 (q'=-0.2554)   (p-q)'(s)=-0.0558   acc 0.35  err 4e-12
+tau=0.500 s=-0.3183  p'(s)=-0.4206 +- 0.0022   radial part=-0.3488 (q'=-0.3466)   (p-q)'(s)=-0.0718   acc 0.37  err 7e-12
+tau=0.400 s=-0.3820  p'(s)=-0.5657 +- 0.0039   radial part=-0.4609 (q'=-0.4581)   (p-q)'(s)=-0.1047   acc 0.41  err 6e-12
+tau=0.300 s=-0.4456  p'(s)=-0.7439 +- 0.0031   radial part=-0.6057 (q'=-0.6020)   (p-q)'(s)=-0.1382   acc 0.44  err 2e-11
+tau=0.200 s=-0.5093  p'(s)=-1.0064 +- 0.0031   radial part=-0.8103 (q'=-0.8047)   (p-q)'(s)=-0.1961   acc 0.49  err 4e-11
+tau=0.125 s=-0.5570  p'(s)=-1.3225 +- 0.0038   radial part=-1.0487 (q'=-1.0397)   (p-q)'(s)=-0.2738   acc 0.53  err 3e-10
+tau=0.075 s=-0.5889  p'(s)=-1.6632 +- 0.0063   radial part=-1.3101 (q'=-1.2951)   (p-q)'(s)=-0.3531   acc 0.56  err 8e-11
+tau=0.040 s=-0.6112  p'(s)=-2.0972 +- 0.0078   radial part=-1.6377 (q'=-1.6094)   (p-q)'(s)=-0.4595   acc 0.59  err 2e-10
+tau=0.015 s=-0.6271  p'(s)=-2.8403 +- 0.0177   radial part=-2.1776 (q'=-2.0999)   (p-q)'(s)=-0.6628   acc 0.61  err 7e-11
+tau=0.004 s=-0.6341  p'(s)=-3.9605 +- 0.0209   radial part=-3.0855 (q'=-2.7607)   (p-q)'(s)=-0.8750   acc 0.62  err 6e-11
+p-q at s=-0.0637: 0.0004   bound |s|/2 (log 2pi-1-gamma) = 0.0083
+p-q at s=-0.1273: 0.0014   bound |s|/2 (log 2pi-1-gamma) = 0.0166
+p-q at s=-0.1910: 0.0033   bound |s|/2 (log 2pi-1-gamma) = 0.0249
+p-q at s=-0.2546: 0.0062   bound |s|/2 (log 2pi-1-gamma) = 0.0332
+p-q at s=-0.3183: 0.0103   bound |s|/2 (log 2pi-1-gamma) = 0.0415
+p-q at s=-0.3820: 0.0159   bound |s|/2 (log 2pi-1-gamma) = 0.0498
+p-q at s=-0.4456: 0.0236   bound |s|/2 (log 2pi-1-gamma) = 0.0581
+p-q at s=-0.5093: 0.0343   bound |s|/2 (log 2pi-1-gamma) = 0.0664
+p-q at s=-0.5570: 0.0455   bound |s|/2 (log 2pi-1-gamma) = 0.0726
+p-q at s=-0.5889: 0.0555   bound |s|/2 (log 2pi-1-gamma) = 0.0767
+p-q at s=-0.6112: 0.0645   bound |s|/2 (log 2pi-1-gamma) = 0.0797
+p-q at s=-0.6271: 0.0735   bound |s|/2 (log 2pi-1-gamma) = 0.0817
+p-q at s=-0.6341: 0.0788   bound |s|/2 (log 2pi-1-gamma) = 0.0826
+p-q at s=-0.6366: 0.0815   bound |s|/2 (log 2pi-1-gamma) = 0.0830

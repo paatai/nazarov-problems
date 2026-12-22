@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction A (level 1): support of finite measure, spectrum of uniform density zero
 
-Input: `blind_statements_A.md` (md5 8f116a013612421a2402ba52943b403d) and `/tmp/work/RULES_BLIND2.md`. Nothing else of the target folder was opened or listed, no other folder on this problem, no sheet, no paper of the project, no git history. No hints. Started 22 December 2026, 05:17 PT. First version with the complete proof 05:26 PT.
+Input: `blind_statements_A.md` (md5 8f116a013612421a2402ba52943b403d) and `/tmp/work/RULES_BLIND2.md`. Nothing else of the target folder was opened or listed, no other folder on this problem, no sheet, no paper of the project, no git history. No hints. Started 22 December 2026, 05:17 PT. First version with the complete proof 05:26 PT. Changes after that: the proof of Benedicks' theorem in Section 7, Sections 8 and 9, and small corrections of wording. The proof of Theorem 1 is unchanged. Before the start I knew from memory that Nazarov and Olevskii have a theorem on the density in the intervals (−R,R); I did not remember its proof and did not use it.
 
 ## 0. Verdict
 
@@ -11,7 +11,7 @@ Input: `blind_statements_A.md` (md5 8f116a013612421a2402ba52943b403d) and `/tmp/
 | Theorem 1, main part | **VALID** | complete, self-contained proof (Sections 2–5); no extra hypothesis |
 | Theorem 1, "moreover" (F real-valued, spec F ∩ (−X,X) = ∅) | **VALID** | Section 6, with X = π |
 
-No correction of the statement is necessary. The proof gives more (Theorem 1′, Section 7): for every function ω(R) → ∞ there is such an F with |spec F ∩ (x−R,x+R)| ≤ ω(R) for all x ∈ ℝ and all R ≥ R_0. The function ω cannot be bounded, by the theorem of Benedicks. This is the only imported theorem, and it is used only for this remark. The proof itself uses Fourier series of smooth functions and the uniqueness theorem for the Fourier transform.
+No correction of the statement is necessary. The proof gives more (Theorem 1′, Section 7): for every function ω(R) → ∞ there is such an F with |spec F ∩ (x−R,x+R)| ≤ ω(R) for all x ∈ ℝ and all R ≥ R_0. The function ω cannot be bounded, by a theorem of Benedicks (proof included). Nothing is imported except textbook facts: Fourier series of smooth functions and the uniqueness theorem for Fourier transforms and Fourier series.
 
 ## 1. The idea
 
@@ -40,12 +40,12 @@ Integration by parts gives (1+|j|)^a|c_{j,m}(u)| ≤ C_a max_{b≤a} sup_{|ξ−
 
 **2.2. Tails.** For T ≥ 1 let u_T(t) = ψ(t)(1−ζ(t/T)). *For all integers a, A ≥ 0: N_a(u_T) ≤ C_{a,A}T^{−A}.* Indeed |u_T^{(d)}(t)| ≤ C_d Σ_{e≤d}|ψ^{(e)}(t)|, and u_T = 0 for |t| < T. So ∫|t|^b|u_T^{(d)}|dt ≤ C_d T^{−A}Σ_{e≤d}∫|t|^{b+A}|ψ^{(e)}(t)|dt.
 
-**2.3. A kernel.** For integers L, M ≥ 1 let D(x) = (1/L)Σ_{l=0}^{L−1}e^{i(l−(L−1)/2)x} = sin(Lx/2)/(L sin(x/2)) and V = D^{2M}/m, where m is the mean value of D^{2M} over a period. D² is a trigonometric polynomial of degree L−1, so V ≥ 0 is a trigonometric polynomial of degree (L−1)M with mean value 1.
+**2.3. A kernel.** For integers L, M ≥ 1 let D(x) = (1/L)Σ_{l=0}^{L−1}e^{i(l−(L−1)/2)x} = sin(Lx/2)/(L sin(x/2)) and V = D^{2M}/β, where β = β(L,M) is the mean value of D^{2M} over a period. D² is a trigonometric polynomial of degree L−1, so V ≥ 0 is a trigonometric polynomial of degree (L−1)M with mean value 1.
 
 **(2.3)** ‖V‖_∞ ≤ 2πL√M.
 **(2.4)** *Let 0 < ε ≤ 1, L ≥ 2π/ε, 0 ≤ d ≤ 2M. Then |V^{(d)}(x)| ≤ 2πL√M(2ML)^d for all x, and |V^{(d)}(x)| ≤ 2πL√M(2ML)^d 2^{d−2M} for ε ≤ |x| ≤ π.*
 
-*Proof.* We have |D| ≤ 1. For 0 < |x| ≤ 1/(L√M) we have |D(x)| ≥ |sin(Lx/2)|/(L|x|/2) ≥ 1 − L²x²/24 ≥ 1 − 1/(24M), hence D(x)^{2M} ≥ 1 − 1/12 ≥ 1/2. So m ≥ (1/2π)·(2/(L√M))·(1/2) = 1/(2πL√M), which gives (2.3). If ε ≤ |x| ≤ π, then |sin(x/2)| ≥ |x|/π ≥ ε/π and |D(x)| ≤ π/(Lε) ≤ 1/2. The frequencies of D are at most L in absolute value, so |D^{(e)}| ≤ L^e. By the Leibniz rule (D^{2M})^{(d)} is a sum of (2M)^d products of 2M derivatives of D of total order d; at least 2M−d factors of every product are equal to D. This gives (2.4). ∎
+*Proof.* We have |D| ≤ 1. For 0 < |x| ≤ 1/(L√M) we have |D(x)| ≥ |sin(Lx/2)|/(L|x|/2) ≥ 1 − L²x²/24 ≥ 1 − 1/(24M), hence D(x)^{2M} ≥ 1 − 1/12 ≥ 1/2. So β ≥ (1/2π)·(2/(L√M))·(1/2) = 1/(2πL√M), which gives (2.3). If ε ≤ |x| ≤ π, then |sin(x/2)| ≥ |x|/π ≥ ε/π and |D(x)| ≤ π/(Lε) ≤ 1/2. The frequencies of D are at most L in absolute value, so |D^{(e)}| ≤ L^e. By the Leibniz rule (D^{2M})^{(d)} is a sum of (2M)^d products of 2M derivatives of D of total order d; at least 2M−d factors of every product are equal to D. This gives (2.4). ∎
 
 ## 3. One step
 
@@ -80,7 +80,7 @@ Now let λ ≥ 1. Since V = G + H and ψ(t) = ψ(t)ζ(t/T) + u_T(t),
 γ_{(j,m,n)} = c_{j,m}(u_T)G_n + H_n·1_{j=m=0}.
 These numbers do not depend on λ. By (2.2) with a = 6 and by 2.2 with A = 43, |c_{j,m}(u_T)| ≤ C(1+|j|)^{−6}(1+|m|)^{−6}T^{−43}. We have w(q)^{−2} = 625(1+|j|)^4(1+|m|)^4(1+|n|)^4. So (3.3) gives
 Σ_q|γ_q|w(q)^{−2} ≤ C T^{−43}(ML)^7 + C(ML)^7 4^{−M} ≤ C(T^{−43}T^{42} + T^{42}4^{−T}) ≤ C_1/T ≤ C_1/T_0.
-C_1 depends only on κ, κ_1, ζ. We take T_0 = max(3,2C_1). ∎
+C_1 depends only on κ, κ_1, ζ, and not on T_0. We take T_0 = max(3,2C_1). ∎
 
 ## 4. The tree and the frequencies
 
@@ -146,11 +146,32 @@ The Fourier transform of the complex conjugate of F at ξ is the complex conjuga
 
 *Proof.* The number of points of X_i is 2K_{p_i}. It is fixed before the frequencies are chosen. So the numbers n_i = 1 + 2K_{p_1} + … + 2K_{p_i} are known in advance. We choose numbers ρ_1 < ρ_2 < …, ρ_i ≥ i, such that ω(R) ≥ 4π(n_i+1) for all R ≥ ρ_i/2, and in (4.3) we demand |x−y| ≥ 2π + ρ_i in the place of 2π + i. Let R ≥ ρ_1/2, and let i be the largest index with ρ_i ≤ 2R. Two different points of ⋃_{l>i}X_l have a distance of at least 2π + ρ_{i+1} > 2π + 2R. So the interval (x−R−π,x+R+π) contains at most one of them, and at most n_i + 1 points of X. Hence |Q∩(x−R,x+R)| ≤ 2π(n_i+1) ≤ ω(R)/2. For the real-valued function of Section 6 we get the bound ω(R). ∎
 
-*This is the best possible growth.* By the theorem of Benedicks, a function F ∈ L¹(ℝ) with |{F ≠ 0}| < ∞ and |{F̂ ≠ 0}| < ∞ is 0. So |spec F| = ∞ for every F as in Theorem 1, and |spec F ∩ (−R,R)| → ∞.
+*This is the best possible growth.* **(Benedicks)** *Let F ∈ L¹(ℝ), |{F ≠ 0}| < ∞ and |{F̂ ≠ 0}| < ∞. Then F = 0.* So |spec F| = ∞ for every F as in Theorem 1, and |spec F ∩ (−R,R)| → ∞ as R → ∞.
+*Proof.* By a dilation we may assume that A = {F ≠ 0} has measure less than 2π. As Σ_{k∈ℤ}1_{F̂≠0}(θ+k) has a finite integral over [0,1], for almost every θ only finitely many of the numbers F̂(θ+k), k ∈ ℤ, are not 0. The function φ_θ(t) = Σ_{j∈ℤ}F(t+2πj)e^{−iθ(t+2πj)} is 2π-periodic and integrable over a period, and its Fourier coefficients are F̂(θ+k)/2π. So φ_θ is a trigonometric polynomial for almost every θ. It vanishes outside A + 2πℤ, that is, on a set of positive measure in [0,2π]. So φ_θ = 0 and F̂(θ+k) = 0 for all k and almost every θ. Hence F̂ = 0. ∎
 
-## 8. Special cases
+## 8. Special cases and checks
 
 1. *S cannot be bounded.* If F ≢ 0 vanishes off a bounded set, then F̂ is the restriction of an entire function, so spec F = ℝ and D* = 1. In the construction the pieces with j_p ≠ 0 (they come from the tails u_T) make S unbounded.
 2. *The spectrum must have infinite measure* (Section 7). So Theorem 1 is not trivial, and it is not in conflict with this uncertainty principle.
-3. *Where the constant term 1 of V is used.* It gives F̂ = ĝ_∅ near 2π, so F does not vanish. If we applied the step again and again to the whole function g V and not only to the remainder outside the small set, the functions would tend to 0 in measure and their norms would tend to ∞.
-4. *No smoothness is claimed.* The frequencies λ_p are not bounded by the sizes α_p, so F is only bounded and integrable.
+3. *What the constant term 1 of V does.* It gives F̂ = ĝ_∅ near 2π, so F does not vanish. It is also the reason why only the remainder may be corrected: if the step were applied again and again to the whole function gV (with fast growing frequencies), the functions would tend to 0 in measure and their L²-norms would not stay bounded.
+4. *No smoothness is claimed.* The frequencies λ_p are not bounded in terms of the sizes α_p, so F is only bounded and integrable.
+5. *Size of S, dimension.* By a dilation |S| can be made arbitrarily small. S can be replaced by an open set of finite measure that contains it. The product F(t_1)…F(t_d) gives the same result in ℝ^d.
+6. *Numbers* (`code_blind_A/checks.py`, output in `checks.txt`; evidence only, no proof depends on them).
+   * The expansion (2.1) holds up to 2·10^{−13} for two test functions and up to 4·10^{−7} and 2·10^{−10} for u_4 and u_9 (terms with |m| ≤ 14). The bounds (2.3), (2.4) and the bound 8Tε for the measure hold in all tested cases.
+   * The part of the sum (3.1) that comes from H, for ε = 1/2, L = 13, computed with 60 digits: 1.9·10³ for M = 5, 2.3·10^{−3} for M = 10, 9·10^{−16} for M = 20. This is the decisive point of Lemma 3.1: 4^{−M} is stronger than all powers of ML.
+   * Two generations of the construction on |t| < 10, with random frequencies between 10^7 and 10^8 in the second generation (a really sparse sequence is not possible in double precision). After the first step sup|F| = 182, and |F| ≤ 3.7·10^{−9} off S, where S has 3.3% of the interval. After the correction of 2867 pieces sup|F| is the same, |F| ≤ 2.6·10^{−14} off S, and S has 6.7% of the interval.
+
+## 9. Literature
+
+Search on 22 December 2026, 05:30–05:37 PT, after the first version was on file (05:26 PT): 27 queries on arXiv, the lists of citing papers, one web search. No result came from a copy of this repository.
+
+* F. Nazarov, A. Olevskii, *A function with support of finite measure and "small" spectrum*, in: 50 Years with Hardy Spaces, Oper. Theory Adv. Appl. 261 (2018), 389–393 (arXiv:1701.09114), read completely. They construct a set S of finite measure such that Q = spec 1_S satisfies |Q ∩ (−R,R)| = o(R); the growth can be arbitrarily slow. The last remark says: "It remains an open question, however, if Q can have uniform density 0". **Theorem 1 answers this question positively for functions F.** It does not answer it for indicator functions. Their construction F_n = F_{n−1} + F_{n−1}(1−F_{n−1})cos(k_n t) is nonlinear. The set Q in their proof contains intervals whose lengths tend to infinity, so the proof gives no information on the uniform density.
+* S. V. Kislyakov, P. S. Perstneva, *Indicator functions with uniformly bounded Fourier sums and large gaps in the spectrum* (2021, doi:10.1007/s00041-021-09840-3, arXiv:2006.02561), introduction and statements read; it continues S. V. Kislyakov, *A remark on indicator functions with gaps in the spectrum* (2019, doi:10.1007/s10958-019-04589-z), which I did not read. The spectrum is placed in K ∪ ⋃_k(I_k ∪ (−I_k)) for given disjoint intervals I_k whose lengths tend to infinity. Such a union has uniform density 1.
+* T. Amit, A. Olevskii, *On the annihilation of thin sets* (arXiv:1711.04131), Theorem 1: if S has finite measure and periodic gaps and Q has density zero, then no F ≢ 0 in L² vanishes off S and has its spectrum in Q. So for F as in Theorem 1 the set {F ≠ 0} has no periodic gaps. There is no conflict: the exceptional sets of the later pieces also meet the gaps of the earlier ones.
+* M. Benedicks, *On Fourier transforms of functions supported on sets of finite Lebesgue measure*, J. Math. Anal. Appl. 106 (1985), 180–183. The proof in Section 7 is the well-known periodization argument.
+* C. Shubin, R. Vakilian, T. Wolff, Geom. Funct. Anal. 8 (1998), 932–964 (quoted from arXiv:1711.04131): two sets that are both ε-thin at the scale min(1,1/|x|) are strongly annihilating. The set Q of Section 5 contains intervals of a fixed length, so it is not ε-thin.
+* A citation index has seven entries that cite the paper of Nazarov and Olevskii. Apart from the papers above they are on the Beurling–Malliavin theorem and on integral transforms on Grassmannians (titles only). I found no paper that answers the question.
+
+**Verdict on novelty.** As far as I can tell Theorem 1 is new and settles the question of Nazarov and Olevskii in the form for functions. The tools are standard: a power of the Fejér kernel, correction at a high frequency, decomposition into pieces of bounded bandwidth. The point of the proof is the order of the choices: one frequency for each piece, all sizes first, all frequencies at the end.
+
+*Final version: 05:41 PT, 22 December 2026.*

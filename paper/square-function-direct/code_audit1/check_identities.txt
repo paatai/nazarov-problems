@@ -1,0 +1,4 @@
+Sym B = kappa^2: 3.2073342066445526e-15  B = beta/(pq): 3.050408383393659e-12  series: 1.5343976089710054e-13  Sym Riesz = kappa^2/2: 1.6036671033222763e-15
+Prat: min of Sym * L^{2s} / (2-2^s) over random triangles: 1.0717806874947045 (the paper claims >= 1/2)
+Fourier transforms of beta_n, largest error: 4.57e-13
+lower bound (4.5): min Theta_n sqrt(n) exp(3tau^2/2n) = 2.5173

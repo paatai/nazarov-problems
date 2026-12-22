@@ -1,0 +1,49 @@
+--- a/main.tex	2026-12-22 13:41:54.249778636 +0000
++++ b/main.tex	2026-12-22 13:41:54.261778641 +0000
+@@ -20,7 +20,6 @@
+ 
+ \newcommand{\R}{\mathbb{R}}
+ \newcommand{\CC}{\mathbb{C}}
+-\newcommand{\Z}{\mathbb{Z}}
+ \newcommand{\T}{\mathbb{T}}
+ \newcommand{\cE}{\mathcal{E}}
+ \newcommand{\eps}{\varepsilon}
+@@ -70,7 +69,7 @@
+ \begin{equation}\label{eq:TN}
+ \nrm PI\le\Bigl(\frac{A}{|F|}\Bigr)^{n-1}\nrm PF\qquad(P\in\cE_n,\ F\subset I\text{ measurable},\ |F|>0)
+ \end{equation}
+-with an absolute constant $A$; $A=316$ is admissible. With $F=I\setminus E$ this gives \eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. Limits of sums in $\cE_n$ with frequencies tending to $0$ are polynomials, and Chebyshev polynomials show that every admissible $B$ satisfies $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}\ge2\sqrt x$; see \cite[Theorem~B]{Iv1}.
++with an absolute constant $A$; $A=316$ is admissible. With $F=I\setminus E$ this gives \eqref{eq:Q} with $B(x)=\log\frac A{1-x}$, which does not tend to $0$. Every polynomial of degree less than $n$ is a uniform limit on $I$ of sums in $\cE_n$ whose frequencies tend to $0$, and Chebyshev polynomials show that every admissible $B$ satisfies $B(x)\ge\log\frac{1+\sqrt x}{1-\sqrt x}\ge2\sqrt x$; see \cite[Theorem~B]{Iv1}.
+ 
+ If $E$ is an interval, then the question has a positive answer with $B(x)$ of order $\sqrt x$. This is contained in an extrapolation theorem of Hal\'asz from 1983 \cite[Theorem~1]{Hal}, which we recall in Theorem~\ref{thm:halasz}. For real frequencies, Lorch and Russell \cite[Corollary~2.1]{LR} improved the constant in the exponent, and a recent preprint of Zhang \cite[Theorem~1.1]{Zh} contains another proof. For sums $f(t)=a_0+\sum_{j=1}^na_je^{\lambda_jt}$ with real $a_j$ and real exponents $\lambda_j$, Borwein and Erd\'elyi \cite[Theorem~2.1]{BE00} proved the two-sided inequality $|f(0)|\le e^{cn|X|}\nrm f{[-1,1]\setminus X}$ for all measurable $X\subset[-1,1]$ with $|X|\le\frac12$, with an absolute constant $c$; their proof uses that the exponents are real. On the unit circle, Nazarov's complete version of Tur\'an's lemma \cite{Na00} states, for trigonometric polynomials with $n$ terms and $L^q$ norms with $q\le2$, a bound whose exponent is linear in the measure of the exceptional set. Friedland and Yomdin \cite{FY} replaced $|F|$ in \eqref{eq:TN} by a quantity that is at least $|F|$ and can be positive for finite sets; the constant $A$ in the base remains. For further literature see \cite[Section~1.6]{Iv1}.
+ 
+@@ -401,7 +400,7 @@
+ \begin{equation}\label{eq:onedelta}
+ \nrm PI\le C\,n^{7/2}\exp\Bigl\{C\Bigl(|E_\delta|^{1/2}+\frac{|E|}\delta\Bigr)n\Bigr\}\nrm P{I\setminus E}
+ \end{equation}
+-with an absolute constant $C$; then \eqref{eq:oneparam} follows. For $y\in E$ the interval $(y-\delta,y+\delta)$ is contained in $E_\delta$; hence $|E_\delta|\ge2\delta$. If $|E_\delta|>\frac1{128}$, then \eqref{eq:onedelta} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge12\,C_0$. Let $|E_\delta|\le\frac1{128}$, and put $r=\max\{32|E_\delta|,\delta\}$. Then $\delta\le r\le\frac14$ and $|E_\delta|\le\frac r{32}$, so Theorem~\ref{thm:nbhd} applies, and $\sqrt r\le\sqrt{32}\,|E_\delta|^{1/2}+\sqrt\delta\le7|E_\delta|^{1/2}$. This gives \eqref{eq:onedelta}. The statement on $\mathcal K$ follows from \eqref{eq:oneparam}, because $\theta(E)\le\omega(|E|)$ for $(P,E)\in\mathcal K$ with $|E|>0$.
++with an absolute constant $C$; then \eqref{eq:oneparam} follows. For $y\in E$ the interval $(y-\delta,y+\delta)$ is contained in $E_\delta$; hence $|E_\delta|\ge2\delta$. If $|E_\delta|>\frac1{128}$, then \eqref{eq:onedelta} follows from Lemma~\ref{lem:tiny}(i), as soon as $C\ge12\,C_0$. Let $|E_\delta|\le\frac1{128}$, and put $r=32|E_\delta|$. Then $\delta\le|E_\delta|\le r\le\frac14$ and $|E_\delta|=\frac r{32}$, so Theorem~\ref{thm:nbhd} applies, and $6\sqrt{2r}=48\,|E_\delta|^{1/2}$. This gives \eqref{eq:onedelta}. The statement on $\mathcal K$ follows from \eqref{eq:oneparam}, because $\theta(E)\le\omega(|E|)$ for $(P,E)\in\mathcal K$ with $|E|>0$.
+ \end{proof}
+ 
+ \begin{proof}[Proof of \eqref{eq:cover}]
+@@ -416,9 +415,9 @@
+ 
+ \begin{remark}[few intervals]\label{rem:few}
+ If $E\subset I$ is a union of at most $m$ intervals and $(m+2)|E|\le1$, then
+-\begin{equation}\label{eq:few}
++\[
+ \nrm PI\ \le\ (30\,n^2)^m\,e^{12m|E|^{1/2}n}\,\nrm P{I\setminus E}\qquad(P\in\cE_n).
+-\end{equation}
++\]
+ So for every fixed $m$ Problem~Q holds on the class of these pairs with $B(x)=12m\sqrt x$, the order of the lower bound in Section~\ref{sec:known}. The proof uses only Theorem~\ref{thm:halasz}. Let $E_1,\dots,E_k$, $k\le m$, be the components of $E$. The longest component of $I\setminus E$ has length $g\ge(1-|E|)/(m+1)\ge|E|$. Let $J$ be its closure. If $J\ne I$, then a component $E_j$ of $E$ is adjacent to $J$. The points of $E_j$ have distance at most $|E_j|\le g\le|J|$ from $J$; so Theorem~\ref{thm:halasz} and an affine change of variables give $|P|\le30n^2e^{6n(|E_j|/g)^{1/2}}\nrm PJ$ on $E_j$. We enlarge $J$ by $E_j$ and by the component of $I\setminus E$ behind $E_j$, if there is one, and repeat this step. After $k$ steps $J=I$, and
+ \[
+ \nrm PI\le(30n^2)^k\exp\Bigl\{6n\sum_{j=1}^k\Bigl(\frac{|E_j|}g\Bigr)^{1/2}\Bigr\}\nrm P{I\setminus E}.
+@@ -524,7 +523,7 @@
+ \]
+ For integers $k$ we have $f(k/N)=q$ if $q$ divides $k$, and $f(k/N)=0$ otherwise. So for $J=\{k\le N:q\mid k\}$ the right side of \eqref{eq:lattice} is $0$, while $f(0)=q$. This set $J$ contains $N$. The example does not contradict \eqref{eq:central}: near every point $k/N$ with $q\mid k$, $|f|$ is large on an interval of length comparable to $1/N$.
+ 
+-Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{eq:outer} on the outer part of the window. (Heuristically: if $E$ has density $\theta$ in the outer part of the window, at the scale of the lattice, then for a random dilation $\sigma$ about $8n\theta$ of the outermost lattice points fall into $E$.) By Proposition~\ref{prop:central}, Problem~Q is equivalent to \eqref{eq:central}. For every fixed $\eps\in(0,\frac12]$, Lemma~\ref{lem:window} with $s=0$ and $N=\lceil8n/\eps\rceil$ gives a bound of the form \eqref{eq:central}, with an exponent $O(|X|n/\eps)$ and a factor $O((n/\eps)^{1/2})$, for all $X$ with $|X_{2\eps}\cap A_w(0)|\le\frac w{16}$ for some $w\in[\frac12,1]$. What is missing is \eqref{eq:central} for the sets $X$ whose $\eps$-neighbourhoods fill a fixed fraction of every annulus $\frac34w\le|y|\le w$, $\frac12\le w\le1$, for all $\eps$ that are much larger than $|X|$.
++Because of this restriction, Lemma~\ref{lem:window} needs the condition \eqref{eq:outer} on the outer part of the window. (Heuristically: if $E$ has density $\alpha$ in the outer part of the window, at the scale of the lattice, then for a random dilation $\sigma$ about $8n\alpha$ of the outermost lattice points fall into $E$.) By Proposition~\ref{prop:central}, Problem~Q is equivalent to \eqref{eq:central}. For every fixed $\eps\in(0,\frac12]$, Lemma~\ref{lem:window} with $s=0$ and $N=\lceil8n/\eps\rceil$ gives a bound of the form \eqref{eq:central}, with an exponent $O(|X|n/\eps)$ and a factor $O((n/\eps)^{1/2})$, for all $X$ with $|X_{2\eps}\cap A_w(0)|\le\frac w{16}$ for some $w\in[\frac12,1]$. What is missing is \eqref{eq:central} for the sets $X$ whose $\eps$-neighbourhoods fill a fixed fraction of every annulus $\frac34w\le|y|\le w$, $\frac12\le w\le1$, for all $\eps$ that are much larger than $|X|$.
+ 
+ \subsection{Open problems}
+ \begin{enumerate}

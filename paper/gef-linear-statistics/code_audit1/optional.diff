@@ -23,7 +23,7 @@
  \end{proof}
  
 +\subsection{The remaining case}\label{ssec:remaining}
-+Let $h\le0$ be continuous with compact support, $h\not\equiv0$, let $G=\{h\ne0\}$ and $c_*=c_*(h)=\frac1\pi\|h\|_{L^1}$. The function $I_h$ is increasing and bounded on $(0,c_*)$, since there is $v\in\cV$ with $\cl(v)=c_*$. Let $I_h(c_*-)$ be its limit as $c\uparrow c_*$.
++Let $h\le0$ be continuous with compact support, $h\not\equiv0$, let $G=\{h\ne0\}$ and $c_*=c_*(h)=\frac1\pi\|h\|_{L^1}$. The function $I_h$ is increasing and bounded on $(0,c_*)$, since there is $v\in\cV$ with $\cl(v)=c_*$. Let $I_h(c_*-)$ be its limit as $c\uparrow c_*$. For a Jordan domain $G$ with a piecewise $C^2$-smooth boundary without cusps the asymptotics of the probability that $F$ has no zeros in $rG$ were found by Nishry and Wennman \cite[Section~9]{NW}, with another expression for the constant.
 +
 +\begin{proposition}\label{prop:remaining}
 +Suppose that there is a point $x_0$ such that $\overline G\subset\{x_0+\lambda(x-x_0):x\in G\}$ for every $\lambda>1$. This is so, for example, if $G$ is convex. Then
