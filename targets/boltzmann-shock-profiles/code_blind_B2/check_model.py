@@ -1,8 +1,9 @@
 # Finite velocity model of Section 4 on a coarse lattice (evidence only):
 # conservation laws, H-theorem, closed supports (Lemma 4), equilibria with fluxes (1,1,e),
 # dimensions of the unstable spaces (Lemma 7: k at the supersonic, k-1 at the subsonic equilibrium)
-import numpy as np, itertools, sys
-h=0.4; X=2.2; Mq=16; delta=0.02
+import numpy as np, itertools, sys, functools
+print=functools.partial(print,flush=True)
+h=0.4; X=2.2; Mq=12; delta=0.02
 xs=[h*(j+0.5) for j in range(-10,10) if abs(h*(j+0.5))<=X+1e-9]
 Z=[(i,m) for i in range(len(xs)) for m in range(Mq+1)]
 xi=np.array([xs[i] for i,m in Z]); q=np.array([h*h*m for i,m in Z]); N=len(Z)
@@ -44,20 +45,23 @@ def closure(A):
         ok=s[Q[:,0]]&s[Q[:,1]]; B=set(Q[ok,2])|set(Q[ok,3])|A
         if len(B)==len(A): return A
         A=B
-full=0;small=set()
-for a in range(N):
-    for b in range(a,N):
-        A=closure([a,b])
-        if len(A)==N: full+=1
-        else: small.add(frozenset(A))
-def ratio(A):
-    # largest value of jE-P^2 over measures on A (two-point sets: scan)
-    A=list(A); best=-9
-    for w in itertools.product(np.linspace(0,1,6),repeat=len(A)) if len(A)<=4 else []:
-        w=np.array(w); f=w; j=(f*xi[A]).sum(); P=(f*xi[A]**2).sum(); E=(f*xi[A]*(xi[A]**2+q[A])).sum()
-        if P>0 and j>0 and j*1.0>=0: best=max(best,(j*E-P*P)/P**2)
-    return best
-print('pairs with full closure',full,'of',N*(N+1)//2,'; other closed sets',len(small),'largest size',max(map(len,small)))
+full=0;cnt=0;small=set()
+axis=[a for a in range(N) if im[a]==0]
+pairs=[(a,b) for a in axis for b in axis if a<=b]+[tuple(p) for p in rng.integers(0,N,(60,2))]+[(a,a) for a in rng.integers(0,N,20)]
+for a,b in pairs:
+    A=closure([a,b]); cnt+=1
+    if len(A)==N: full+=1
+    else: small.add(frozenset(A))
+print('pairs tested',cnt,'with full closure',full,'; other closed sets',len(small))
+for A in sorted(small,key=lambda A:sorted(A)):
+    A=sorted(A)
+    if len(A)<=4:
+        best=-9.
+        for w in itertools.product(np.linspace(0,1,6),repeat=len(A)):
+            f=np.array(w); j=(f*xi[A]).sum(); P=(f*xi[A]**2).sum(); E=(f*xi[A]*(xi[A]**2+q[A])).sum()
+            if P>0 and j>0: best=max(best,(j*E-P*P)/P**2)
+        if len(A)>1: print('  closed set',[(round(float(xi[a]),1),round(float(q[a]),2)) for a in A],'max (jE-P^2)/P^2 = %.3f'%best)
+    else: print('  closed set of size',len(A))
 # equilibria with fluxes (1,1,e)
 def flux(a): 
     M=np.exp(psi@a); return h**3*(psi*(xi*M)[:,None]).sum(0)

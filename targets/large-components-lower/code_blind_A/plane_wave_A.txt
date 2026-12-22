@@ -1,0 +1,5 @@
+A: R=0.5 K=3.2 m=27 trials=600: p=0.273 a=0.0292 bound (1-ma)/(1+m)=0.0076; realisations without (ii),(iii): 15, of these without (i): 0
+A: R=0.7 K=4 m=32 trials=600: p=0.313 a=0.1156 bound (1-ma)/(1+m)=-0.0818; realisations without (ii),(iii): 0, of these without (i): 0
+A: R=1 K=3.5 m=29 trials=600: p=0.200 a=0.4456 bound (1-ma)/(1+m)=-0.3974; realisations without (ii),(iii): 0, of these without (i): 0
+A: R=1 K=5 m=38 trials=400: p=0.200 a=0.4321 bound (1-ma)/(1+m)=-0.3954; realisations without (ii),(iii): 0, of these without (i): 0
+A: R=1.5 K=4 m=32 trials=400: p=0.110 a=0.8694 bound (1-ma)/(1+m)=-0.8127; realisations without (ii),(iii): 0, of these without (i): 0

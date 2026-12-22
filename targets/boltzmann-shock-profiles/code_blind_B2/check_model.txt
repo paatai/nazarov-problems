@@ -1,0 +1,2 @@
+velocities 156 quadruples 805908 min kernel 7.756223863493813e-20
+conservation (relative) [1.09883951e-16 7.43683140e-17 4.02351648e-16]  entropy: sum Q log G = -245.73396725645202

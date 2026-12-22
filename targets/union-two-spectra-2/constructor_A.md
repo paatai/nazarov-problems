@@ -42,7 +42,7 @@ Then for every m ∈ (0,1] there is F(m) = F_{N,d,D}(m) < ∞ with C(E,Λ) ≤ F
 **Corollary 5.** There are Λ_1, Λ_2 ⊂ ℕ with R(Λ_1) = R(Λ_2) = 1, Λ_2 lacunary (ratio ≥ 10), such that
 (i) for all R′, K, J the union Λ_1 ∪ Λ_2 has no partition as in Theorem 1(a), no anchoring map (in either direction) with multiplicity ≤ K, and is not
 contained in J translates of any G with R(G) ≤ R′; so Theorems 1.2, 1.3 and Lemma 5.1 of `paper/zygmund-union` with clusters of bounded R do not apply;
-(ii) sup{C(E, Λ_1 ∪ Λ_2) : μ(E) ≥ m} < ∞ for every m > 0.
+(ii) sup{C(E, Λ_1 ∪ Λ_2) : μ(E) ≥ m} < ∞ for every m > 0; more precisely, for every κ > 0 it is at most (2/m)exp(C_κlog^{1+2/κ}(C_κ/m)).
 The pairs of Theorem 1 with growth ratio ≥ Q(2,1,m) of Theorem 3 satisfy C(E,Λ) ≤ F(2,1,m) for μ(E) ≥ m with constants that do not depend on
 the graph.
 
@@ -244,14 +244,16 @@ only on N, d, D, m. With this J, μ{|f| ≤ ε} ≤ m/2 where ε = ε(N,d,D,m) >
 
 *Remark.* The estimate is uniform in Λ ⊂ Σ_{d,D}(N) but not in N. For N_j = 2^{4^j} and D = 1 the hypotheses hold for every d.
 
-*Proof of Proposition 7.* We use the three-term bound of Step 3 with the present J but with δ = ε = e^{−t}, t ≥ log 4 (so 2ε^{1/2} ≤ 1). By Step 1,
+*Proof of Proposition 7.* Let s = 0 and let f have finite spectrum. We use the three-term bound of Step 3, valid for every J ≥ 2 and δ ≤ 1, with
+δ = ε = e^{−t}, t ≥ log 4 (so 2ε^{1/2} ≤ 1), and J chosen as follows. By Step 1,
 ρ_J ≤ 2max_{j≥J−1}N_j/N_{j+1} ≤ 2exp(−κ_0(J−1)^{d+κ}). For J = 1 + ⌈((2t+1)/κ_0)^{1/(d+κ)}⌉ ≥ 2 this is ≤ e^{−2t}, and J ≤ C_4(1+t)^{1/(d+κ)}, so
 4M_J ≤ C_5(1+t)^{d/(d+κ)}. Hence
 μ{|f| ≤ e^{−t}} ≤ C_1exp(−t/(4M_J)) + C(2e^{−t/2})^c + (2πdD)²e^{−2t} ≤ C_6exp(−c_6t^{κ/(d+κ)}) for t ≥ log 4, since t(1+t)^{−d/(d+κ)} ≥ ½t^{κ/(d+κ)}
 for t ≥ 1. All constants depend only on d, D, κ_0, κ; for t < log 4 the bound holds after enlarging the constant. Multiplying by e(−sx) covers
 s ≠ 0. Infinite spectra: for partial sums f_M → f a.e. along a subsequence, Fatou's lemma gives μ{|f| < e^{−t}} ≤ liminf μ{|f_M| < e^{−t}}, and ‖f_M‖ → 1; so the
 bound holds for μ{|f| < e^{−t′}}, t′ < t, and t′ ↑ t gives it for μ{|f| ≤ e^{−t}}.
-The bound for C(E,Λ): for μ(E) ≥ m let t ≥ 0 satisfy C_6exp(−c_6t^{κ/(d+κ)}) = m/2 (possible, as C_6 ≥ 1); then ∫_E|f|² ≥ (m/2)e^{−2t}. The integral bound:
+The bound for C(E,Λ): let t = (c_6^{−1}log(2C_6/m))^{(d+κ)/κ}, so that C_6exp(−c_6t^{κ/(d+κ)}) = m/2 (C_6 ≥ 1); if μ(E) ≥ m, then |f| > e^{−t} on a part of E of
+measure ≥ m/2, so ∫_E|f|² ≥ (m/2)e^{−2t} and C(E,Λ) ≤ (2/m)e^{2t}. The integral bound:
 ∫log^p(1+1/|f|)dμ = ∫_0^∞μ{|f| < 1/(e^u−1)} pu^{p−1}du, and 1/(e^u−1) ≤ e^{−(u−1)} for u ≥ 1. ∎
 
 *Remark (Λ(p) property).* If N_{j+1} ≥ (2D+2)N_j and the ratios tend to ∞, then Σ_{d,D}(N) is a Λ(p)-set for every p < ∞ (classical). For p = 2s and
@@ -266,7 +268,8 @@ N_1−N_2 = (N_1+N_j)−(N_2+N_j) for all j ≥ 3. So Proposition 7 gives sets t
 R(Λ_1) = R(Λ_2) = 1 (they have at least two elements, so R ≥ 1). (i) Restrict a partition, an anchoring or a covering by translates to the elements of Λ that come
 from Γ_i; its parameters do not increase (an anchoring value outside this part excuses no pair of Γ_i), and Theorem 1 gives q_i+1 ≤ R′+2K; q_i ≤ K for
 φ: Λ_2 → Λ_1 and (q_i+1)/2 ≤ K for φ: Λ_1 → Λ_2; and q_i+1 ≤ J²R(G) as soon as 2(q_i²+q_i+1) > J². These fail for large i. (ii) Λ_1 ∪ Λ_2 ⊂ Σ_{2,1}(N), N_{j+1} ≥ 4N_j and
-log(N_{j+1}/N_j)/j² → ∞, so Theorem 4 with d = 2, D = 1 applies. The last statement is Theorem 3 with d = 2, D = 1, s = 0. ∎
+log(N_{j+1}/N_j)/j² → ∞, so Theorem 4 with d = 2, D = 1 applies; the explicit bound is Proposition 7, because 3·4^jlog 2 ≥ κ_0(κ)j^{2+κ} for all j ≥ 1. The last
+statement is Theorem 3 with d = 2, D = 1, s = 0. ∎
 
 *Corollary 6.* If the frequencies of a function on 𝕋^r with spectrum in {0,…,n−1}^r lie in a Hamming ball of radius d around a ∈ {0,…,n−1}^r, then
 |k_j−a_j| ≤ n−1, and Theorem 2 gives P(|f| ≤ ε) ≤ C_{d,n}ε^{c(d,n)}; with P(E) ≥ p this gives ∫_E|f|² ≥ (p/2)ε² for ε = (p/(2C))^{1/c}, a bound that depends only on
@@ -287,7 +290,9 @@ splitting; for Σ_{d,D}(N) the proof of Theorem 2 uses the independence of the d
 4. The reverse status audit proposed two tests. For the test case of the paper (a Sidon set A and a displaced copy {a + i(a)}), the instances with A and all
 i(a) taken from one sequence N with fast growth lie in Σ_{2,2}(N) and are covered by Theorems 3 and 4; arbitrary A and i stay open. For the cube model with
 pairs of points at small relative Hamming distance, Corollary 6 settles the regime in which all frequencies lie in a Hamming ball of bounded radius.
-5. Open: the full question for μ(E) ≤ 1/2; Theorem 3 for a fixed ratio Q and all m (does C(E,Λ) stay bounded for μ(E) ≥ m, Λ ⊂ Σ_{2,1}(10^j)?);
+5. Bearing on N127: for d ≥ 2 the sets Σ_{d,D}(N) of Proposition 7 have R = ∞, are Λ(p)-sets for all p < ∞ and satisfy condition (c)_p of that sheet for all
+p > 2. The known quantitative results (Nazarov, Sartori) assume R(Λ) < ∞, so this class is outside them; it agrees with direction (i) of the conjecture.
+6. Open: the full question for μ(E) ≤ 1/2; Theorem 3 for a fixed ratio Q and all m (does C(E,Λ) stay bounded for μ(E) ≥ m, Λ ⊂ Σ_{2,1}(10^j)?);
 unions of a lacunary sequence and an arbitrary Sidon set.
 
 ## 12. Literature and verdict
@@ -301,7 +306,7 @@ small-ball bounds for log-concave product measures; recent work on the polynomia
 P(|F| ≤ γ) for multilinear F in Rademacher variables by the number of disjoint large top-degree monomials, which says nothing for few monomials. None of these
 gives Theorem 2. Dimension-free Remez inequalities on the polytorus of Slote, Volberg and Zhang (arXiv:2305.10828) compare sup norms over
 product sets, a different statement. The cube estimate in sheet N127 (6b) requires pairwise Hamming distance ≥ κr and does not cover Theorem 2.
-- Theorems 3, 4: NEW AS FAR AS WE CAN TELL. Replacing e(N_jx) by independent phases is classical; it is used in sheet N127 (6a). The finiteness of C(E,Λ) for
+- Theorems 3, 4, Proposition 7: NEW AS FAR AS WE CAN TELL. Replacing e(N_jx) by independent phases is classical; it is used in sheet N127 (6a). The finiteness of C(E,Λ) for
 each fixed E is covered by Mikheev's theorem when Λ is a Λ(4)-set; the new point is a bound that depends on E only through μ(E), without a hypothesis on R(Λ).
 - Corollaries 5, 6: NEW AS FAR AS WE CAN TELL.
 References: [N93] F. L. Nazarov, Local estimates for exponential polynomials…, Algebra i Analiz 5 (1993), no. 4, 3–66; English transl. St. Petersburg Math. J. 5
@@ -324,10 +329,19 @@ $\Lambda_2=\{r_v\}$ and $\Lambda_1=\{r_u+r_v:uv\in\Gamma\}$ satisfy $R(\Lambda_i
 $A\le R'+2K$. (xi) \emph{Uniform estimate for bounded digit sums.} For $d,D\in\mathbb N$ and $m\in(0,1]$ there are $Q$ and $F$ such that
 $C(E,\Lambda)\le F$ whenever $\mu(E)\ge m$, $N_{j+1}\ge QN_j$ and $\Lambda\subset\{\sum k_jN_j:|k_j|\le D,\ \#\{j:k_j\ne0\}\le d\}$, with no
 hypothesis on $R(\Lambda)$; if $N_{j+1}\ge(2D+2)N_j$ and $\log(N_{j+1}/N_j)/j^d\to\infty$, a bound depending only on $N$, $d$, $D$ and
-$\mu(E)$ holds for all $E$ of positive measure. In particular
+$\mu(E)$ holds for all $E$ of positive measure, and if $\log(N_{j+1}/N_j)\ge\kappa_0j^{d+\kappa}$ with $\kappa_0,\kappa>0$, then
+$C(E,\Lambda)\le\frac2{\mu(E)}\exp\bigl(C\log^{(d+\kappa)/\kappa}(C/\mu(E))\bigr)$ with $C=C(d,D,\kappa_0,\kappa)$. In particular
 there is a pair with $R(\Lambda_1)=R(\Lambda_2)=1$, $\Lambda_2$ lacunary, that has no partition as above for any $R'$, $K$, no anchoring map of bounded
 multiplicity and does not lie in boundedly many translates of a set $G$ with $R(G)<\infty$, and for which
 $\sup\{C(E,\Lambda_1\cup\Lambda_2):\mu(E)\ge m\}<\infty$ for every $m>0$. The proof uses a small-ball estimate for trigonometric polynomials on
 $\mathbb T^n$ with at most $d$ active variables per monomial, with constants independent of $n$. So, in the cube model, a family of counterexamples
 must contain frequencies that differ from any given point in an unbounded number of digits.
+\end{quote}
+
+Text for N127, "Our progress" (optional):
+\begin{quote}
+(8) \emph{Sums of fast growing sequences.} Let $d,D\in\mathbb N$, $N_{j+1}\ge(2D+2)N_j$ and $\log(N_{j+1}/N_j)\ge\kappa_0j^{d+\kappa}$ for all $j$, with
+$\kappa_0,\kappa>0$, and let $\Lambda=\{\sum k_jN_j:|k_j|\le D,\ \#\{j:k_j\ne0\}\le d\}$. Then $\Lambda$ is a $\Lambda(p)$-set for every $p<\infty$, and
+$\mu\{|f|\le e^{-t}\}\le C\exp(-ct^{\kappa/(d+\kappa)})$ for all $t\ge0$ and all $f$ with $\operatorname{spec}f\subset\Lambda$, $\|f\|_2=1$; so $\Lambda$ satisfies
+$(c)_p$ for every $p>2$. For $d\ge2$, $R(\Lambda)=\infty$.
 \end{quote}

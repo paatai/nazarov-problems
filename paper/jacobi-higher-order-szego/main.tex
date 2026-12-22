@@ -175,13 +175,13 @@ If, in addition, $\sum_{i=1}^3\frac1{m_{k_i}+1}\ge1$ for all triples in \eqref{e
 In general the cubic term cannot be omitted, and \eqref{eq:lj} fails in both directions.
 
 \begin{theorem}\label{thm:fail}
-Let $\theta_0\in(0,\pi)\cap\pi\Q$ and $x_0=2\cos\theta_0$. The zeros of $A$ that are not mentioned below are arbitrary. In both cases let $c_0>0$ be small.
+Let $A$ be as in Theorem~\ref{thm:cubic}, let $\theta_0\in(0,\pi)\cap\pi\Q$, and put $x_0=2\cos\theta_0$. In both cases let $c_0>0$ be small.
 \begin{enumerate}
-\item[(a)] Let $\mu(x_0)\ge6$, $x_0\ne\pm1$ and $A(2\cos3\theta_0)\ne0$. Let $\frac18<s\le\frac16$, $r_n=(n+1)^{-s}$ and
+\item[(a)] Let $\mu(x_0)=6$, $x_0\ne\pm1$ and $A(2\cos3\theta_0)\ne0$. Let $\frac18<s\le\frac16$, $r_n=(n+1)^{-s}$ and
 \[
 \alpha_n=2c_0r_n\cos(\theta_0n),\qquad\alpha'_n=\alpha_n-\frac{c_0^3r_n^3}{2\sin^2\theta_0}\cos(3\theta_0n).
 \]
-\item[(b)] Let $\mu(2)\ge2$, $\mu(x_0)\ge4$, $x_0\ne0$ and $A(2\cos2\theta_0)\ne0$. Let $s_0>\frac18$, $s_1>\frac16$, $2s_0+4s_1\le1$, $r_n=(n+1)^{-s_0}$, $\tilde r_n=(n+1)^{-s_1}$ and
+\item[(b)] Let $\mu(2)=2$, $\mu(x_0)\ge4$, $x_0\ne0$ and $A(2\cos2\theta_0)\ne0$. Let $s_0>\frac18$, $s_1>\frac16$, $2s_0+4s_1\le1$, $r_n=(n+1)^{-s_0}$, $\tilde r_n=(n+1)^{-s_1}$ and
 \[
 \alpha_n=c_0r_n+2c_0\tilde r_n\cos(\theta_0n),\qquad\alpha'_n=\alpha_n-\frac{c_0^3r_n\tilde r_n^2}{\sin^2(\theta_0/2)}\cos(2\theta_0n).
 \]
@@ -189,12 +189,16 @@ Let $\theta_0\in(0,\pi)\cap\pi\Q$ and $x_0=2\cos\theta_0$. The zeros of $A$ that
 Then $\alpha$ has a decomposition as in \eqref{eq:lj}, but $\Lambda_A(J(\alpha))=\infty$. On the other hand $\Lambda_A(J(\alpha'))<\infty$, but $\alpha'$ has no such decomposition, and even $\prod_k(S-e^{-i\theta_k})^{m_k}\alpha'\notin\ell^2$.
 \end{theorem}
 
+\begin{remark}\label{rem:nobound}
+The upper bounds for the multiplicities are not needed. The proof in Section~\ref{s:fail} works for every polynomial $A\ge0$ with $\mu(x_0)\ge6$, $x_0\ne\pm1$ and $A(2\cos3\theta_0)\ne0$ in case (a), and with $\mu(2)\ge2$, $\mu(x_0)\ge4$, $x_0\ne0$ and $A(2\cos2\theta_0)\ne0$ in case (b).
+\end{remark}
+
 For $A=(x-\sqrt2)^6$ one can take $\theta_0=\frac\pi4$ in (a); the critical points are $\pm\frac\pi4,0,\pi$ with the multiplicities $3,3,1,1$. For $A=(2-x)^2(x-1)^4$ one can take $\theta_0=\frac\pi3$ in (b); the critical points are $0,\pm\frac\pi3,\pi$ with the multiplicities $3,2,2,1$. The correction $\alpha'-\alpha$ is the term \eqref{eq:N3}. Since $W_A$ is the product in \eqref{eq:simon} times a positive trigonometric polynomial, Theorem~\ref{thm:fail} is also a statement about the unit circle: Lukic's modified conjecture is false in both directions, for real coefficients.
 
 \subsection{Earlier work}
-\emph{Jacobi matrices.} Without a priori assumptions on the coefficients the following cases were known: $A=1$ (Killip and Simon \cite{KS}), $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), $A=U_l^2$ \cite[Theorem~6.4]{NPVY}, and $A=(4-x^2)^2$ for compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). In all of them the condition is \eqref{eq:r2} and $\ddj\in\ell^4$ (for $A=1$ simply $\ddj\in\ell^2$). If all zeros of $A$ in $[-2,2]$ are double and of the form $2\cos\pi r$, $r\in\Q\cap(0,1)$, then $U_l^2\le CA$ near $[-2,2]$ for some $l$, and the implication $\Lambda_A(J)<\infty\Rightarrow\ddj\in\ell^4$ follows from the case $U_l^2$. Safronov \cite[Theorem~0.1]{Saf} proved the equivalence in Theorem~\ref{thm:double}(a) for $\ddj\in\ell^3$ and $A(\pm2)\ne0$, and he suggested to use $J_0+Q$ and $J_0-Q$ together in order to reach $\ell^4$. For $A=(4-x^2)^{2k}$ and first differences in $\ell^2$ the sufficiency of $\ddj\in\ell^{2k+2}$ is contained in Kupin \cite[Theorem~3 and Corollary~4]{Ku05}, who left the converse open. Gamboa, Nagel and Rouault \cite{GNR} derived sum rules with polynomial weights from large deviations. For other $A$ we have not found explicit conditions on the coefficients that are equivalent to the criterion of \cite{NPVY}. That slowly decaying oscillations of the coefficients with the frequency of $x_0$ can produce exceptional energies at $\pm(x_0^2-2)$ is known, see Lukic \cite[Theorem~1.2]{Lu11}.
+\emph{Jacobi matrices.} Without a priori assumptions on the coefficients the following cases were known: $A=1$ (Killip and Simon \cite{KS}), $A=x^2$ (Laptev, Naboko and Safronov \cite[Theorem~1.2]{LNS}), $A=U_l^2$ \cite[Theorem~6.4]{NPVY}, and $A=(4-x^2)^2$ for compact $J-J_0$ (Kupin \cite[Theorem~0.1]{Ku04}). In all of them the condition is \eqref{eq:r2} and $\ddj\in\ell^4$ (for $A=1$ simply $\ddj\in\ell^2$). If all zeros of $A$ in $[-2,2]$ are double and of the form $2\cos\pi r$, $r\in\Q\cap(0,1)$, then $U_l^2\le CA$ near $[-2,2]$ for some $l$, and the implication $\Lambda_A(J)<\infty\Rightarrow\ddj\in\ell^4$ follows from the case $U_l^2$. The equivalence in Theorem~\ref{thm:double}(a) was proved by Laptev, Naboko and Safronov \cite[Theorem~1.1]{LNS} for $A=U_l^2$ if $\ddj\in\ell^3$, and also if $\ddj\in\ell^4$ and $p_n=1$ for all large $n$. Safronov \cite[Theorem~0.1]{Saf} proved it for $\ddj\in\ell^3$ and all squares $A=W^2$ with $A(\pm2)\ne0$, and he suggested to use $J_0+Q$ and $J_0-Q$ together in order to reach $\ell^4$. For $A=(4-x^2)^{2k}$ and first differences in $\ell^2$ the sufficiency of $\ddj\in\ell^{2k+2}$ is contained in Kupin \cite{Ku03}, \cite[Theorem~3 and Corollary~4]{Ku05}, who left the converse open. Gamboa, Nagel and Rouault \cite{GNR} derived sum rules with polynomial weights from large deviations. For other $A$ we have not found explicit conditions on the coefficients that are equivalent to the criterion of \cite{NPVY}. That slowly decaying oscillations of the coefficients with the frequency of $x_0$ can produce exceptional energies at $\pm(x_0^2-2)$ is known, see Lukic \cite[Theorem~1.2]{Lu11}.
 
-\emph{The unit circle.} Simon proved \eqref{eq:simon} for $\sum m_k=1$ \cite{Si1}, and Simon and Zlato\v{s} for $\sum m_k=2$ \cite{SZ}. Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ} proved for all multiplicities that, if $\alpha\in\ell^4$, the integral in \eqref{eq:simon} is finite if and only if the first condition on the right holds; Theorem~\ref{thm:double}(a) is the analogue for Jacobi matrices. Denisov and Kupin \cite{DK} transferred the criterion of \cite{NPVY} to the circle. Lukic disproved \eqref{eq:simon} in general and stated the modified conjecture; he wrote that he was not confident that it is true, because for slowly decaying coefficients combinations of three critical points can be new exceptional points of the measure \cite{Lu11,Lu13}. The modified conjecture is known for one critical point if $(S-e^{-i\theta_1})\alpha\in\ell^2$ \cite[Theorem~1.1]{Lu16}, which is the model for Proposition~\ref{prop:l2diff}; one implication is known for one critical point \cite{Yan18} and, for real coefficients, for the critical points $0,\pi$ with multiplicities $2,1$ \cite[Theorem~9.1]{BSZ}. That it is false is due to Yan \cite{Yan26} (unrefereed preprint): for the critical points $0,\frac\pi2$ with multiplicities $3,3$ he gives a sequence that has the decomposition although the integral is $-\infty$. After a rotation and multiplication by a constant of modulus $1$ his sequence is the sequence $\alpha$ in Theorem~\ref{thm:fail}(a) for $\theta_0=\frac\pi4$ and $s=\frac3{20}$.
+\emph{The unit circle.} Simon proved \eqref{eq:simon} for $\sum m_k=1$ \cite{Si1}, and Simon and Zlato\v{s} for $\sum m_k=2$ \cite{SZ}. Golinskii and Zlato\v{s} \cite[Theorem~1.4]{GZ} proved for all multiplicities that, if $\alpha\in\ell^4$, the integral in \eqref{eq:simon} is finite if and only if the first condition on the right holds; Theorem~\ref{thm:double}(a) is the analogue for Jacobi matrices. Denisov and Kupin \cite{DK} transferred the criterion of \cite{NPVY} to the circle. Lukic disproved \eqref{eq:simon} in general and stated the modified conjecture; he wrote that he was not confident that it is true, because for slowly decaying coefficients combinations of three critical points can be new exceptional points of the measure \cite{Lu11,Lu13}. The modified conjecture is known for one critical point if $(S-e^{-i\theta_1})\alpha\in\ell^2$ \cite[Theorem~1.1]{Lu16}, which is the model for Proposition~\ref{prop:l2diff}. There the exponent is found by means of a test sequence, and Lukic suggests test sequences of Wigner--von Neumann type for several critical points; our use of periodic matrices in Lemmas~\ref{lem:lower} and \ref{lem:zero} is close to this idea. One implication is known for one critical point \cite{Yan18} and, for real coefficients, for the critical points $0,\pi$ with multiplicities $2,1$ \cite[Theorem~9.1]{BSZ}. That it is false is due to Yan \cite{Yan26} (unrefereed preprint): for the critical points $0,\frac\pi2$ with multiplicities $3,3$ he gives a sequence that has the decomposition although the integral is $-\infty$. After a rotation and multiplication by a constant of modulus $1$ his sequence is the sequence $\alpha$ in Theorem~\ref{thm:fail}(a) for $\theta_0=\frac\pi4$ and $s=\frac3{20}$.
 
 As far as we know, the following is new: Theorem~\ref{thm:double} for general $A$, Theorems~\ref{thm:higher}--\ref{thm:cubic}, Propositions~\ref{prop:l2diff} \textup{(}for general $A$\textup{)} and \ref{prop:noexp}, and in Theorem~\ref{thm:fail} the failure of necessity, the statements for Jacobi matrices and part (b).
 
@@ -1030,7 +1034,7 @@ At $n=Pk$ the left side is $\hat\alpha_h(k)$. So there are $e_h\in\ell^2$ with $
 
 \section{The decomposition is neither sufficient nor necessary: proof of Theorem~\ref{thm:fail}}\label{s:fail}
 
-In this section $A$ is arbitrary, and there is no bound for the multiplicities. For small $P$-periodic $v$, $P=2N$, Lemmas~\ref{lem:gapsJv} and \ref{lem:third} give
+We prove Theorem~\ref{thm:fail} under the weaker assumptions of Remark~\ref{rem:nobound}. So in this section there is no upper bound for the multiplicities. For small $P$-periodic $v$, $P=2N$, Lemmas~\ref{lem:gapsJv} and \ref{lem:third} give
 \begin{gather}
 E_A(J(v))\ge c\,|\hat v_h-\cN_h(\hat v)|^2-C\bigl(|\hat v^\nc|^2|\hat v|^4+|\hat v|^{10}\bigr)\qquad(h\notin\cK),\label{eq:below}\\
 E_A(J(v))\le C\Bigl(\sum_{h\notin\cK}|\hat v_h-\cN_h(\hat v)|^2+\sum_{h\in\cK}|\hat v_h|^{2m_h+2}+|\hat v^\nc|^2|\hat v|^4+|\hat v|^8\Bigr).\label{eq:above}
@@ -1078,7 +1082,7 @@ The periodic factor is not identically $0$, and the last term is summable. So th
 
 3. \emph{The exceptional case in Theorem~\ref{thm:higher}.} Let $A(2)=A(-2)=A(x_0^2-2)=A(2-x_0^2)=0$. If $A$ vanishes at all points $2\cos\frac{\pi l}N$, $0\le l\le N$, for some $N$, and the multiplicities are not all equal, then Proposition~\ref{prop:noexp} applies. The other cases are open. For example, let these $N+1$ points be the only zeros of $A$ in $[-2,2]$, with the same multiplicity $\mu\ge4$. Is $\Lambda_A(J)<\infty$ equivalent to \eqref{eq:r2} and $\ddj\in\ell^{\mu+2}$ for all $J\in\cJ$?
 
-4. \emph{Zeros at $\pm2$.} If $A$ has zeros of multiplicity at least $4$ at $2$ or $-2$ and at most double zeros in $(-2,2)$, we have only Theorems~\ref{thm:double}(a), \ref{thm:gaps}, \ref{thm:cubic} and Proposition~\ref{prop:l2diff}. The exponents in \eqref{eq:edges} suggest which $\ell^r$ conditions one has to expect in general.
+4. \emph{Zeros at $\pm2$.} If $A$ has a zero of multiplicity at least $4$ at $2$ or $-2$ and at most double zeros in $(-2,2)$, we have only Theorems~\ref{thm:double}(a) and \ref{thm:gaps} and Propositions~\ref{prop:l2diff} and \ref{prop:noexp}. The exponents in \eqref{eq:edges} suggest which $\ell^r$ conditions one has to expect in general. If $2$ and $-2$ are zeros of different multiplicities, for example if $A=(2-x)^4(2+x)^2$, then one exponent for all coefficients is not enough, by Proposition~\ref{prop:noexp} with $N=1$.
 
 \subsection*{Acknowledgments}
 The proofs in this paper were generated using Grok Bot using Grok Build.
@@ -1102,6 +1106,9 @@ L.~Golinskii and A.~Zlato\v{s}, \emph{Coefficients of orthogonal polynomials on 
 
 \bibitem{KS}
 R.~Killip and B.~Simon, \emph{Sum rules for Jacobi matrices and their applications to spectral theory}, Ann. of Math. (2) \textbf{158} (2003), no.~1, 253--321.
+
+\bibitem{Ku03}
+S.~Kupin, \emph{On sum rules of special form for Jacobi matrices}, C. R. Math. Acad. Sci. Paris \textbf{336} (2003), no.~7, 611--614.
 
 \bibitem{Ku04}
 S.~Kupin, \emph{On a spectral property of Jacobi matrices}, Proc. Amer. Math. Soc. \textbf{132} (2004), no.~5, 1377--1383.

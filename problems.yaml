@@ -3311,6 +3311,7 @@ problems:
   - nodal-concentration-bf
   - nodal-upper-tail-plane
   - nodal-upper-tail-ensembles
+  - nodal-upper-tail-every-dimension
   target: nodal-upper-tail-high-dimension
   progress: full
   result: solved

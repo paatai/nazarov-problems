@@ -40,3 +40,11 @@ S1(b) exceeds K for some r; Λ_1 ∪ Λ_2 is not contained in J translates of a 
 ## S6
 Let n, d ∈ ℕ and p ∈ (0,1]. There is c_0 > 0, depending only on n, d, p, such that ∫_E|f|²dP ≥ c_0‖f‖² for every r, every a ∈ {0,…,n−1}^r, every f on 𝕋^r whose
 frequencies lie in {0,…,n−1}^r and differ from a in at most d coordinates, and every measurable E ⊂ 𝕋^r with P(E) ≥ p.
+
+## S7
+Let N_{j+1} ≥ (2D+2)N_j and log(N_{j+1}/N_j) ≥ κ_0j^{d+κ} for all j ≥ 1, with κ_0, κ > 0. There are C, c > 0, depending only on d, D, κ_0, κ, such that for
+all s ∈ ℤ and all f with spec f ⊂ s + Σ_{d,D}(N) and ‖f‖ = 1:
+(i) μ{|f| ≤ e^{−t}} ≤ C exp(−c t^{κ/(d+κ)}) for all t ≥ 0;
+(ii) C(E,Λ) ≤ (2/μ(E))exp(C log^{(d+κ)/κ}(C/μ(E))) for every Λ ⊂ s + Σ_{d,D}(N) and every E with μ(E) > 0 (with a possibly larger C);
+(iii) sup_f∫log^p(1+1/|f|)dμ < ∞ for every p > 0, the supremum over the functions f above.
+In the pair of S5 one can add: for every κ > 0 there is C_κ with C(E,Λ_1 ∪ Λ_2) ≤ (2/μ(E))exp(C_κlog^{1+2/κ}(C_κ/μ(E))) for all E with μ(E) > 0.

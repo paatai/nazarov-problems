@@ -2,16 +2,18 @@ Curated by Paata Ivanisvili
 
 # STATUS — paper/jacobi-higher-order-szego
 
-Status: draft 1, before the paper audits; the results are under check (07:45 PT, 22 December 2026).
+Status: draft 1, before the paper audits
 
-- Title: "A Jacobi counterpart of Simon's higher-order Szegő conjecture". 23 pages, `amsart`, 20 references.
+07:57 PT, 22 December 2026.
+
+- Title: "A Jacobi counterpart of Simon's higher-order Szegő conjecture". 23 pages, `amsart`, 21 references. It is longer than usual, because it has six theorems with complete proofs.
 - Problem: N149 (stays partial). Targets: `jacobi-simon-counterpart`, `-2`, `-3`. Nothing is taken from `jacobi-higher-order-criterion`: that folder has statements for a blind check, but no audit and no reconstruction.
-- No older paper of this collection treats this problem (search for sum rules, Killip–Simon, Verblunsky coefficients, higher-order Szegő in `paper/`), so this is a new paper.
+- No older paper of this collection treats this problem (search for sum rules, Killip–Simon, Verblunsky coefficients, higher-order Szegő in `paper/`; the only hit, `gef-normality`, is about sum rules for zeros of an entire function). So this is a new paper.
 
 | File | md5 |
 |---|---|
-| `main.tex` (1150 lines) | 8921fe9f5256b7a3716352ece6083cfa |
-| `main.pdf` (23 pages) | 082c222b3a9b8be84bdda80bd87e8f1e |
+| `main.tex` (1157 lines) | d9a9f387e66a7ae9215b0e3ab4a3de09 |
+| `main.pdf` (23 pages) | 401cadfeb9ba41c6f807c963695395fa |
 | `code/kdv_certificate.py` (exact; part of the proof of Lemma 4.3), output in `.txt` | d27bd7788b77fb71cc647883ef16abff |
 | `code/check_formulas.py` (numerical evidence only), output in `.txt` | be6d7ba2178ef48730ced67594cd4b66 |
 
@@ -39,11 +41,16 @@ Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`
 | Theorem 3 (multiplicity 4 at 0) | Theorem 8 | B2b, Sections 1–3 |
 | Theorem 4 (bounded variation modulo a period) | Theorem 6 | C2 §§4, 6 and B2a §§1, 2, 4 |
 | Theorem 5 (cubic term) | Theorem 11, first part and (a) | B3 §§4–6, reduction to periodic matrices by Theorem 4 (as in C3) |
-| Theorem 6 (failure in both directions) | Theorem 10 and 11(b) | B3 §7 |
+| Theorem 6 (failure in both directions), all multiplicities bounded as in Theorem 5 | Theorem 11(b), with the sequences of Theorem 10 | B3 §7 |
+| Remark 1.1 (Theorem 6 without upper bounds for the multiplicities) | Theorem 10 for the angles π/4 and π/3 only | B3 §7 |
 | Proposition 7.2 (first differences in ℓ²) | Theorem 5 | B2a §3 |
 | Proposition 7.3 (no exponent, exceptional case) | Theorem 7, first part | C2 §7 |
 
-The fixes of the three hostile audits are in the text: credits (Kupin 2004 and 2005, Laptev–Naboko–Safronov, Safronov, Golinskii–Zlatoš, Lukic 2011, 2013 and 2016, Yan 2026 with rotation *and* constant phase), "in general false" instead of "false for every A", a condition on α for matrices with spectrum [−2,2] only, no claim for multiplicities larger than 6.
+**Fixes of the hostile audits, all in the text.**
+
+- H1: F1 (Kupin 2004 assumes that J − J_0 is compact), F2 (Laptev–Naboko–Safronov, Theorem 1.1), F3 (double zeros at rational angles follow from the case U_l²), F4 (test sequences: Lukic 2016). F5 and F6 concern the sheet and comments in code.
+- H2: F1 (the density uses the mean of p_n and p_{n+1}, see Proposition 7.2), F2 ("for large k" in Theorem 4), F3 (the exceptional configuration stays open for other x_0, Section 10, item 3), F4 (Kupin 2003, 2004, 2005, Lukic 2013, 2016), F5 (N ≥ 1 in Proposition 7.3; the example (2−x)⁴(2+x)², Section 10, item 4).
+- H3: F1 ("in general" false, not for every A), F2 (a condition on α, for spectrum [−2,2], proved for bounded variation modulo a period), F3 (credit to Lukic for the mechanism and exact credit to Yan), F4 (no claim for multiplicities larger than 6), F5 (rotation and a constant of modulus 1).
 
 ## Deviations from the reports (new arguments; please check them line by line)
 
@@ -52,7 +59,7 @@ The fixes of the three hostile audits are in the text: credits (Kupin 2004 and 2
 3. **Lemma 4.3** (coercivity at ±2). Same method as C1 Lemma 11.2, but with another auxiliary function; the inequality becomes the positivity of one polynomial of degree 10 on [−1,1] with integer coefficients, which is visible from its Bernstein coefficients.
 4. **Lemma 5.1(a)** (Q_A(η) = 0 for multiplicity ≥ 4). Replaces the computer algebra identity in C1 Lemma 9.1 and the curve argument in B1 Proposition 11.
 5. **Theorem 2(b)**: J' = J(α) with α a decaying wave; so J' has the spectrum [−2,2].
-6. **Theorem 6** is stated for every angle in πℚ and with no upper bound for the multiplicities. C3 has this generality only for the angles π/4 and π/3 (Corollary 2 there assumes multiplicities ≤ 3 on the circle); B3 proves it without a bound and says so. So the general form has one full proof (B3) and the proof here.
+6. **Remark 1.1** is the only statement that goes beyond what both checks cover. C3 and H3 prove Theorem 6 for all angles in πℚ if the multiplicities are at most 6 in (−2,2) and at most 2 at ±2, and without these bounds only for the angles π/4 in (a) and π/3 in (b). B3 proves it for all angles without the bounds. Section 9 of the paper contains a complete proof of the general form; please check it as such.
 
 Points 1–5 concern proofs only; the statements are those that were checked twice.
 
@@ -75,8 +82,12 @@ Points 1–5 concern proofs only; the statements are those that were checked twi
 
 ## What the paper calls open
 
-The condition for all J of the class when A has a zero of multiplicity at least 4 in [−2,2] and is not as in Theorem 3, even for one zero of multiplicity 4 at a point different from 0 (Sections 1.6 and 10). Also: whether (1.10) is right for all α → 0; a formulation in p_n and q_n; multiplicities larger than 6; the exceptional case with equal multiplicities; zeros at ±2 for general J.
+The condition for all J of the class when A has a zero of multiplicity at least 4 in [−2,2] and is not as in Theorem 3, even for one zero of multiplicity 4 at a point different from 0 (Sections 1.6 and 10). Also: whether (1.10) is right for all α → 0; a formulation in p_n and q_n; multiplicities larger than 6; the exceptional case of Theorem 2 (equal multiplicities on the grid, and other positions of the zeros); zeros of multiplicity at least 4 at ±2 for general J. A result on general J for multiplicity 4, if one is found, belongs to a later version.
 
 ## Bibliography
 
-Data of all journal papers checked against Crossref (22 December 2026), preprints against arXiv. Opened at the statements used: Nazarov–Peherstorfer–Volberg–Yuditskii (version 3 on arXiv: Theorem 1.4, formulas (9)–(11), Corollary 2.3, Theorem 6.4, Lemma 6.8, Section 6.3), Lukic 2011 (Theorem 1.2), Lukic 2013, Lukic 2016 (Theorem 1.1), Breuer–Simon–Zeitouni (Theorem 9.1), Golinskii–Zlatoš (Theorem 1.4), Yan 2026. Numbers taken from the hostile audits, whose authors opened the papers: Kupin 2004 (Theorem 0.1), Kupin 2005 (Theorem 3, Corollary 4), Laptev–Naboko–Safronov (Theorem 1.2), Safronov 2004 (Theorem 0.1), Denisov 2004. Not opened: Simon's books (Section 2.8; Theorem 13.1.7 as on the sheet), Teschl's book (standard facts on periodic matrices), Denisov–Kupin, Gamboa–Nagel–Rouault, Simon–Zlatoš, Yan 2018 (as in the audits).
+Data of all journal papers checked against Crossref on 22 December 2026 (Crossref dates Teschl's book 1999; the paper has 2000, the year of publication on the title page as far as known).
+
+- *Opened at the statements used* (journal version, or the arXiv version named in the paper): Nazarov–Peherstorfer–Volberg–Yuditskii (version 3: Theorem 1.4, formulas (9)–(11), Corollary 2.3, Theorem 6.4, Lemma 6.8, Section 6.3), Laptev–Naboko–Safronov (Theorems 1.1, 1.2), Safronov 2004 (Theorem 0.1, Remarks 1, 2), Golinskii–Zlatoš (Theorem 1.4), Simon–Zlatoš (Theorems 1.2–1.4, with Simon's theorem for one point), Lukic 2011 (Theorem 1.2), 2013, 2016 (Theorem 1.1 and Section 1), Yan 2018 (Theorem 4), Yan 2026, Breuer–Simon–Zeitouni (Theorem 9.1), Denisov–Kupin (introduction, Theorem 2.3), Gamboa–Nagel–Rouault (introduction).
+- *Not opened by the writer; statements as in the hostile audits, whose authors opened them:* Kupin 2003, 2004 (Theorem 0.1), 2005 (Theorem 3, Corollary 4), Denisov 2004.
+- *Not opened:* Simon's two books (Section 2.8; Theorem 13.1.7, as on the sheet), Teschl's book (standard facts on periodic matrices), Killip–Simon (the well-known main theorem).

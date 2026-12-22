@@ -21,13 +21,14 @@ class HP:
         self.s, self.k = s, kap; self.sig = s+kap/2; self.e = 1-s-kap; self.L = L
         self.vg = np.linspace(-V, V, int(round(2*V/dv))+1); self.dv = self.vg[1]-self.vg[0]; self.n = len(self.vg)
         g = np.concatenate([[0.], np.exp(np.linspace(np.log(1e-7), 0, 24))]); far = np.concatenate([np.arange(1.5, 12.1, 0.5), np.linspace(13, vfar, 16)])
-        fine = np.arange(0, 3.01, 1.5/(L+2)); brk = np.concatenate([-far[::-1], -g[::-1], g[1:], far, fine, -fine]); brk = np.unique(brk); brk = brk[np.concatenate([[True], np.diff(brk) > 1e-12])]
+        fine = np.arange(0, 3.01, 1.5/(L+2)); ek = np.exp(self.vg); kk = np.concatenate([np.log(ek), np.log(1+ek), np.log(np.maximum(ek-1, 1e-300)), np.log(np.maximum(1-ek, 1e-300))]); kk = kk[(np.abs(kk) < vfar) & (np.abs(kk) > 1e-6)]
+        brk = np.concatenate([-far[::-1], -g[::-1], g[1:], far, fine, -fine, kk]); brk = np.unique(brk); brk = brk[np.concatenate([[True], np.diff(brk) > 1e-12])]
         self.v, self.wv = panels(brk); q = np.exp(self.v); nq = len(q)
         A = np.zeros((nq, L+1, self.n)); B = np.zeros((nq, L+1)); A0 = np.zeros((nq, self.n))
-        th, wth = panels(np.linspace(0, np.pi, int(np.ceil((L+2)*np.pi/1.5))+1)); cth = np.cos(th); PLc = self.leg(cth)
         for i, qq in enumerate(q):
             if abs(self.v[i]) > 3:
-                c, w = cth, wth*np.sin(th); PL = PLc
+                ck = (1+qq*qq-ek**2)/(2*qq); tk = np.arccos(ck[(ck > -1) & (ck < 1)]); th, wth = panels(np.unique(np.concatenate([np.linspace(0, np.pi, int(np.ceil((L+2)*np.pi/1.5))+1), tk])))
+                c, w = np.cos(th), wth*np.sin(th); PL = self.leg(c)
                 if qq > 1:
                     lam = 0.5*np.log1p(1/qq**2-2*c/qq); lq = self.v[i]; Mq = self.hat(np.array([lq]))[0]; lr = lq+lam
                     M = self.hat(lr)-Mq; kq = int(np.clip(np.floor((lq-self.vg[0])/self.dv), 0, self.n-2)); inside = (lr > self.vg[kq]) & (lr < self.vg[kq+1]) & (lq > self.vg[0]) & (lq < self.vg[-1])
@@ -44,7 +45,7 @@ class HP:
             a_, b_ = abs(1-qq), 1+qq; W = b_-a_
             br = np.concatenate([[0.], W*np.exp(np.linspace(np.log(1e-9), 0, 30))])
             nang = max(1, int(np.ceil(W*(L+2)/1.5)))
-            if nang > 1: br = np.unique(np.concatenate([br, np.linspace(0, W, nang+1)]))
+            kr = ek[(ek > a_) & (ek < b_)]-a_; br = np.unique(np.concatenate([br, np.linspace(0, W, nang+1), kr]))
             off, w = panels(br); r = a_+off
             c = np.clip((1+qq*qq-r*r)/(2*qq), -1, 1); PL = self.leg(c); fac = 2*np.pi/qq*r*w
             hr = r**self.e; A[i] = (PL*fac)@(self.hat(np.log(r))*hr[:, None]); A0[i] = 4*np.pi*self.hat(np.array([self.v[i]]))[0]*qq**self.e

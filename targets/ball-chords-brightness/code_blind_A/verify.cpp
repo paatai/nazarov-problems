@@ -65,7 +65,7 @@ static bool split(std::vector<Box>&st, Box b, const double*scale) {
 }
 static bool verify1(const Cert&C, int j) {
     double eps = std::sqrt(C.c2-1), scale[3] = {eps, std::min(1.0, C.kind == 1 ? eps : std::sqrt(eps)), eps};
-    std::vector<Box> st; double gm = C.kind == 1 ? 1/(1-C.M)*1.0001 : 1/std::sqrt(1-C.M)*1.0001;   // h_- >= 1-M and rho_- <= 1+M: see is_out
+    std::vector<Box> st; double gm;
     // gamma <= rho^2/h <= (1+M)^2/(1-M) (claim 1), g^2 <= a^3/h^2 <= (1+m)^3/(1-m) (claim 2)
     gm = C.kind == 1 ? (1+C.M)*(1+C.M)/(1-C.M)*1.0001 : std::sqrt((1+C.M)*(1+C.M)*(1+C.M)/(1-C.M))*1.0001;
     Box b0; b0.x[0] = I(-C.M, C.M); b0.x[1] = I(0, gm); b0.x[2] = I(-1, 1); b0.depth = 0; st.push_back(b0); I hmin = I(1.0)-I(C.M); long cnt = 0;
@@ -153,7 +153,7 @@ static bool check_M2(double m, double c) {                // (sqrt2 - sqrt(1-m))
     // psi: max over (t1,l) of l*w0(t1) - int_{t1}^{pi/2} (sin t - sqrt(sin^2 t - 4 l^2)) dt, with u = cos t:  sin t dt = -du
     double best = 0, bu = 0, bl = 0, umin = std::sqrt(1-m);
     auto val = [&](double u1, double l) { double w0 = 1-(1-m)/(u1*u1), S = 0; int n = 60; for (int i = 0; i < n; i++) { double u = u1*(i+.5)/n, s2 = 1-u*u; S += 1-std::sqrt(std::max(0.0, 1-4*l*l/s2)); } return l*w0-S*u1/n; };
-    for (int i = 1; i < 200; i++) { double u1 = umin+(1-umin)*i/200, lm = .5*std::sqrt(1-u1*u1); for (int j = 1; j <= 100; j++) { double l = lm*j/100, v = val(u1, l); if (v > best) { best = v; bu = u1; bl = l; } } }
+    for (int i = 1; i < 200; i++) { double u1 = umin+(1-umin)*i/200, lm = .5*std::sqrt(1-u1*u1); for (int j = 0; j <= 120; j++) { double l = lm*std::exp(-0.1*j), v = val(u1, l); if (v > best) { best = v; bu = u1; bl = l; } } }
     if (best <= 0) return false; const int n = 4000; I S(0.0), u1(bu), l2 = I(4.0)*sq(I(bl)); // integrand increasing in u: upper sum
     for (int i = 1; i <= n; i++) { I u = u1*I((double)i)/I((double)n), y = l2/(one-sq(u)); if (y.hi() > 1) return false; S = S+y/(one+sqrtI(one-y)); }
     I w0 = one-(one-I(m))/sq(u1); return (I(bl)*w0-S*u1/I((double)n)-(I(c)-one)).lo() > 0;

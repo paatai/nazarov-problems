@@ -205,9 +205,50 @@ $\|x\|_K^2=\mathrm{const}\cdot\langle Mx,x\rangle$, first a.e. and then, by cont
 *Proof of Corollary 3.* If $L=I_kK$, then $K=I_{n-k}L$, by the definition with $H^\perp$ in place of $H$. Since $n-k<n/2$, Corollary 2 gives $|K|^{n-k}\le C_{n,n-k}|L|^k$, with equality only if $L$ is a centred ellipsoid; then $K=I_{n-k}L$ is one too, because $I_{n-k}$ commutes with linear maps up to the usual factor (or by Lemma D). For balls
 there is equality, so $C_{n,n-k}^{-1}|K|^{n-k}=|I_kB_K|^k$. $\square$
 
-*Proof of Corollary 4.* $|\hat F_K(r\theta)|>1$ if and only if $r<|\hat F_K(\theta)|^{1/k}$. So $V_k(K)=\frac1n\int_S|\hat F_K|^{n/k}d\theta$, and $\int_S|F_K|^{n/(n-k)}d\theta=n|K|$. Use Theorem 1. $\square$
+*Proof of Corollary 4.* (a) is Theorem 1 for $F=F_K$, because $\int_S|F_K|^{n/(n-k)}d\theta=\int_S\rho_K^nd\theta=n|K|$; for equality see the proof of Corollary 2. (Since $|\widehat{F_K}(r\theta)|>1$ if and only if $r<|\widehat{F_K}(\theta)|^{1/k}$, we have
+$V_k(K)=\frac1n\int_S|\widehat{F_K}|^{n/k}d\theta$.)
+(b) Let $k'=n-k\in(0,\frac n2)$ and let $H$ be the function with which $\widehat{F_K}$ agrees outside $0$. It is homogeneous of degree $-k=-n+k'$. We may assume $H\in L^{n/k}(S)=L^{n/(n-k')}(S)$. Then $H$ is locally integrable on $\mathbb R^n$, and
+$\widehat{F_K}-H$ is a distribution supported at $0$ and homogeneous of degree $-k>-n$. Derivatives of the point mass have degrees $\le-n$, so $\widehat{F_K}=H$. $F_K$ is even, hence $\hat H=F_K$. Theorem 1 for $H$ and $k'$ says
+$$(n|K|)^{\frac{n-k}n}=\|F_K\|_{L^{n/k'}(S)}\le A_{n,n-k}\|H\|_{L^{n/(n-k')}(S)}=A_{n,n-k}\Bigl(\int_S|\widehat{F_K}|^{n/k}d\theta\Bigr)^{k/n},$$
+with equality for balls. This is (b). If equality holds, then $H=c\langle Mx,x\rangle^{-k/2}$, so $F_K=\hat H$ is a multiple of $\langle M^{-1}x,x\rangle^{-(n-k)/2}$, and $K$ is a centred ellipsoid. $\square$
 
 *Proof of Corollary 5.* For smooth even $f$ and $F(x)=|x|^{-n+k}f(x/|x|)$ part (a) of the proof of Lemma D gives $R_kf=\hat F|_S/A_0$ with the constant $A_0$ for which $R_k1=1$. So (1) says $\|R_kf\|_q\le\|f\|_p$. By density $R_k$ extends to $L^p_{\rm even}$. $\square$
+
+### 4.8 Corollaries 6 and 7
+
+*Proof of Corollary 6.* Let $k=q\in(0,1)$; since $n\ge2$ we have $k<n/2$. Put $F(u)=\rho_M(u)^{n-q}$ and $F_e(u)=\frac12(F(u)+F(-u))$ on $S$. In polar coordinates $\int_M|x\cdot\theta|^{-q}dx=\frac1{n-q}\int_SF(u)|u\cdot\theta|^{-q}du=\frac1{n-q}\int_SF_e(u)|u\cdot\theta|^{-q}du$.
+For even $F_e$ and $0<q<1$ we have $\widehat{F_e}(\theta)=c_q\int_SF_e(u)|u\cdot\theta|^{-q}du$ with $c_q=(2\pi)^{-q}\Gamma(q)\cos\frac{\pi q}2>0$, because $\int_0^\infty r^{q-1}\cos(2\pi rt)dr=c_q|t|^{-q}$. So by Theorem 1
+$$n|\Gamma M|=|M|^{-n/q}\int_S\Bigl(\int_M|x\cdot\theta|^{-q}dx\Bigr)^{n/q}d\theta=C|M|^{-n/q}\|\widehat{F_e}\|_{L^{n/q}(S)}^{n/q}\le C'|M|^{-n/q}\|F_e\|_{L^{n/(n-q)}(S)}^{n/q}\le C'|M|^{-n/q}\bigl(n|M|\bigr)^{\frac{n-q}q}=\frac{C''}{|M|},$$
+where $C,C',C''$ depend only on $n,q$. All steps are equalities for balls. If equality holds, then $\|F_e\|=\|F\|$ in the strictly convex space $L^{n/(n-q)}(S)$, so $F$ is even, and $M$ is a centred ellipsoid by Theorem 1. $\square$
+
+(The formula for $\widehat{F_e}$ is classical (Koldobsky). It also follows from Lemma B: for the function $f$ of 4.1 one computes $\int_0^\infty r^{q-1}\hat f(r\theta)dr=c_q\int f(x)|x\cdot\theta|^{-q}dx$ as an Abel mean.)
+
+*Proof of Corollary 7.* Let $\alpha=n-p\in[\frac n2,n)$, $g_E(x)=|E\cap(E+x)|$ and $F(x)=\int_0^\infty t^{\alpha-1}g_E(tx)dt$, homogeneous of degree $-\alpha=-n+p$. *Step 1* (Haddad and Ludwig): $\int_SF^{n/\alpha}d\theta$ is at most its value for $E^*$, with equality only for ellipsoids. Let $\rho=F^{1/\alpha}$ on $S$,
+$\rho_R=\min\{\rho,R\}$, and let $L_R$ be the star-shaped set with radial function $\rho_R$. Then
+$$n|L_R|\le\int_S\rho_R^{n-\alpha}\rho^\alpha d\theta=\int_{\mathbb R^n}g_E(x)\|x\|_{L_R}^{-(n-\alpha)}dx=\int\!\!\int1_E(y)1_E(y-x)\|x\|_{L_R}^{-(n-\alpha)}dy\,dx\le\Bigl(\frac{|L_R|}{|B|}\Bigr)^{\frac{n-\alpha}n}\int g_{E^*}(x)|x|^{-(n-\alpha)}dx$$
+by Riesz's inequality, since the superlevel sets of $\|x\|_{L_R}^{-(n-\alpha)}$ are dilates of $L_R$. So $|L_R|$ is bounded, and with $R\to\infty$ we get $|L|^{\alpha/n}\le C\int g_{E^*}|x|^{-(n-\alpha)}dx$, with equality for $E=E^*$, when $L$ is a ball. Equality forces equality in Riesz's inequality for $E$, $E$ and
+almost all dilates of $L$; by Burchard's theorem $E$ is an ellipsoid. *Step 2.* $g_E$ is bounded and integrable and $\widehat{g_E}=|\widehat{1_E}|^2$ is bounded and integrable. So $F$ is locally integrable, and as in the proof of Lemma B $\hat F(\xi)=\int_0^\infty r^{p-1}|\widehat{1_E}(r\xi)|^2dr$. For
+$p<\frac n2$ Theorem 1 with $k=p$ and Step 1 give $\|\hat F\|_{L^{n/p}(S)}\le A_{n,p}\|F\|_{L^{n/\alpha}(S)}\le A_{n,p}\|F_{E^*}\|_{L^{n/\alpha}(S)}=\|\widehat{F_{E^*}}\|_{L^{n/p}(S)}$; the last equality holds because $F_{E^*}$ is constant on $S$. For $p=\frac n2$ use the spherical Parseval formula
+$\int_S|\hat F|^2=\int_S|F|^2$ for homogeneous functions of degree $-\frac n2$ in place of Theorem 1. Conversely, both sides of the claim are the same for $E$ and $TE+x_0$, $\det T=1$. $\square$
+
+For convex $K$ the body $F_pK$ is defined by $\rho_{F_pK}(\theta)^p=\frac p{|K|}\int_0^\infty|\widehat{1_K}(r\theta)|^2r^{p-1}dr$ (up to the normalization of the Fourier transform, which gives a dilation by an absolute constant). So Corollary 7 says $|K|^{\frac{p-n}p}|F_pK|\le|B|^{\frac{p-n}p}|F_pB|$ for $0<p\le\frac n2$.
+
+### 4.9 Proof of Theorem 8
+
+Let $k=-p\in(-2,0)$, and $\kappa=\frac{n-k}2>\frac n2$, $c$, $G$, $w$, $B$, $J$ as in 4.0 and 4.3. Again $w>0$ on $(1,\infty)$, because $\kappa>0>\frac k2$, and $\beta=\frac{n-2k}4>0$. The integral for $J[G]$ in 4.6 is finite, because $-\frac k2-2<-1$.
+
+*Reduction to symmetric bodies.* Let $K_e$ be the star body with $\rho_{K_e}^{n+p}(u)=\frac12(\rho_K^{n+p}(u)+\rho_K^{n+p}(-u))$. Then $\int_{K_e}|x\cdot\theta|^pdx=\int_K|x\cdot\theta|^pdx$, and $|K_e|\ge|K|$ by concavity of $t\mapsto t^{n/(n+p)}$, with equality only if $K=-K$. The right side of the claim is a
+negative power of $|K|$ times a constant, so the claim for $K_e$ implies the one for $K$. So let $K=-K$, and by scaling $|K|=|B|$.
+
+*The ray inequality.* Let $a\in\mathcal H$ be real with $\int_0^\infty r^{k-1}|a-G|dr<\infty$. Put $A[a]=\int_0^\infty r^{k-1}(a(r)-1)dr\in(-\infty,\infty]$. For $a=G$ this is $A[G]=\frac12\pi^{-k/2}\Gamma(\frac k2)<0$, by analytic continuation or by one integration by parts. Step 1 and Step 2 of the proof of Lemma C hold word for word: all integrals with $h=a-G$
+converge absolutely, since $\int_0^\infty r^{k-1}|h|dr<\infty$. So $J[a]\ge J[G]+\int_0^\infty r^{k-1}(a-G)dr=J[G]+A[a]-A[G]$. The hypothesis on $a$ is satisfied by $a_\lambda(r)=a(\lambda r)$ too, if $\int_0^\infty r^{k-1}|G-G(\lambda\,\cdot)|dr<\infty$, which is true. As in Step 3, $nJ[G]=kA[G]$ (both factors on the right are negative), and
+$$J[a]\ge\lambda^{n}\bigl(1+\tfrac pn\bigr)|A[G]|-\lambda^{n+p}|A[a]|\qquad(\lambda>0)$$
+if $A[a]<0$; with $\lambda^p=|A[G]|/|A[a]|$ this gives $J[a]\ge J[G]\bigl(|A[a]|/|A[G]|\bigr)^{-n/p}$.
+
+*Integration.* Let $f=e^{-\pi\|x\|_K^2}$ and $g=\hat f$, real and even, $g(0)=\int f=1$. For all $\theta$ we have $0\le1-g(r\theta)=\int f(x)(1-\cos2\pi rx\cdot\theta)dx\le Cr^2$. So $a_\theta(r)=g(r\theta)$ satisfies the hypotheses for a.e. $\theta$, and
+$A[a_\theta]=-\int f(x)\int_0^\infty r^{-p-1}(1-\cos2\pi rx\cdot\theta)dr\,dx=-C_p\int f(x)|x\cdot\theta|^pdx=-C_{n,p}\int_K|x\cdot\theta|^pdx$ with positive constants. Lemma A and the estimates of the two terms of (5) in 4.4 do not depend on the sign of $k$. So $\int_SJ[a_\theta]d\theta\le\omega J[G]$, and
+$$\int_S\Bigl(\int_K|x\cdot\theta|^pdx\Bigr)^{-n/p}d\theta\le\omega\,\bigl(|A[G]|/C_{n,p}\bigr)^{-n/p},$$
+with equality for $K=B$. If equality holds, then as in 4.5 $f$ is a Gaussian, and $K$ is a centred ellipsoid. $\square$
 
 ## 5. What this means for the question on the sheet
 
