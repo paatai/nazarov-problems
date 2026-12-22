@@ -119,10 +119,10 @@ For given W a fixed point is outside the cores with probability 2B^{−1/2}. So 
  P(the boosted exploration reaches T) ≤ 2P(the core chain reaches T)+CR^{−10} (T ≤ T_end), (5.1)
 and the same holds for events that involve explorations from two points.
 
-**5.4. One step.** Let t ≥ T₀ and U = u(t). *Step chain* with base t: start with M = U, m = −U, that is P = Q = t, and with four sides of fresh blocks. A column block is an obstacle at the level m if s ≤ m **and S ≤ U**; a row block is an obstacle at the level M if S′ ≥ M and s′ ≥ −U. Otherwise as the core chain. This is more favourable than the core chain with the same levels.
+**5.4. One step.** Let t ≥ T₀ and U = u(t). *Step chain* with base t: start with M = U, m = −U, that is P = Q = t, and with four sides of fresh blocks. A column block is an obstacle at the level m if s ≤ m **and S ≤ U**; a row block is an obstacle at the level M if S′ ≥ M and s′ ≥ −U. Otherwise as the core chain. This is more favourable than the core chain with the same levels. (Levels of absolute value > log R do not occur on 𝒢. So all chains may be stopped when such a level appears, and the tails below are needed only for q ≤ exp((log R)²/2), where the shift 2κ in h changes p only by a factor 1+o(1). A step may start with either kind of phase; the statements are symmetric.)
 Let a(m) = P(s ≤ m, S ≤ U), b(z) = P(S > z), z ≥ U. In a column phase from the level m₀ to m < m₀ the block at which a side was stopped is still an obstacle with probability a(m)/a(m₀) (its S is ≤ U and gives nothing); in each new block "obstacle" and "S > z" are disjoint events. So for one side
  P(max S > z) = (1−a(m)/a(m₀))·b(z)/(a(m)+b(z)); for a fresh side the first factor is 1. (5.2)
-Let Λ₀ be fixed. For P = 1/p(m) ∈ [t,Λ₀t] we have P(s ≤ m, S > U) ≤ CB²(log R)³t^{−2/(1+ρ_*)}+… by 4.2(c), and this is o(B/t), since B(log R)³t^{−(1−ρ_*)/(1+ρ_*)} → 0 for t ≥ R^ε. So by Lemma 4.2, with c = c₁ and uniformly in t ∈ [T₀,R²], ξ ≤ P in [t,Λ₀t], a(m) = (1+o(1))cB/P, b(u(q)) ≤ (1+o(1))cB/q for all q ≥ t, with equality up to 1+o(1) for q ≤ R^{5/2}. With ξ = 1/p(m₀) (ξ = 0 for a fresh side), (5.2) gives
+Let Λ₀ be fixed. For P = 1/p(m) ∈ [t,Λ₀t] we have P(s ≤ m, S > U) ≤ CB²(log R)³t^{−2/(1+ρ_*)} by 4.2(c), up to a superpolynomially small term, and this is o(B/t), since B(log R)³t^{−(1−ρ_*)/(1+ρ_*)} → 0 for t ≥ R^ε. So by Lemma 4.2, with c = c₁ and uniformly in t ∈ [T₀,R²], ξ ≤ P in [t,Λ₀t], a(m) = (1+o(1))cB/P, b(u(q)) ≤ (1+o(1))cB/q for t ≤ q ≤ exp((log R)²/2), with equality up to 1+o(1) for q ≤ R^{5/2}. With ξ = 1/p(m₀) (ξ = 0 for a fresh side), (5.2) gives
  P(new value of 1/p(M) from one side > q) ≤ (P−ξ)/(q+P)+o(1)P/(q+P) (q ≥ t). (5.3)
 For row phases the same holds with c₂ in place of c₁; the constant cancels. (This is why the two processes may have different λ_i.)
 
@@ -245,4 +245,4 @@ Let N ∈ ℕ and p_j ∈ γ with |p_j| = 1+2j/N, j = 1,…,N. Move p_j to a nea
 
 The search did not show any text from the public copy of this repository.
 
-Final version of 04:51 PT, 22 December 2026.
+Final version of 04:52 PT, 22 December 2026.

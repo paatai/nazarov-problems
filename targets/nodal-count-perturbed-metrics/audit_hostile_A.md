@@ -117,7 +117,7 @@ About 35 searches on arXiv (nodal domains or components with generic metrics, pe
 
 ## 10. Required fixes
 
-**F1 (citation; Fact F, `MAIN_READY.txt`, Section 12).** Replace "Theorem 1.4 (existence of $U$ …" by "**Theorem 2.4** (existence of $U$ …" and "their Propositions 1.1–1.3" by "their Propositions **2.1–2.3**".
+**F1 (citation; Fact F and `MAIN_READY.txt`).** Replace "Theorem 1.4 (existence of $U$ …" by "**Theorem 2.4** (existence of $U$ …" and "their Propositions 1.1–1.3" by "their Propositions **2.1–2.3**".
 
 **F2 (credits).**
 - Section 7, before Proposition 7.1, add: "The following counting argument is due to J. Asch and A. Knauf (Comm. Math. Phys. 205 (1999), 113–128, Section 2 and Theorem 4.1), who used it for periodic Schrödinger operators at high energies. That a torus and its time reversal make the spectrum asymptotically multiple is due to A. I. Shnirelman (1975)."
@@ -127,7 +127,7 @@ About 35 searches on arXiv (nodal domains or components with generic metrics, pe
 
 **F3 (background on the sheet).** The sheet cites Conjecture 42 of Eswarathasan–Kolokolnikov (ellipsoids close to the sphere) as open. An unrefereed manuscript of Z. He (1 December 2026, <https://worldresearchstate.com/research/papers/WRS-P001418/v/1/>) proves the list for three different axes and shows that the lists for the oblate and the prolate case have to be exchanged (fixed degree, small deformation). Mention it; its proof was not checked here.
 
-**F4 (wording).** "an explicit one-parameter family" (status line) and "an explicit even polynomial": $f$ depends on a number $p=p(\delta)$ that is not computed. Say "an even polynomial $f$".
+**F4 (wording).** Status line, "(1) an explicit one-parameter family": $f$ depends on a number $p=p(\delta)$ that is not computed. Say "a one-parameter family", and on the sheet "an even polynomial $f$".
 
 No other change is needed. Statements elsewhere that become outdated: `paper/nodal-count-small-potentials/main.tex`, line 119 (item "Metrics") and Remark 9.5 (line 688: "We do not know whether the results have an analogue for metrics close to the round one", and the sentence on resonances).
 

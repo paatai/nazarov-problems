@@ -144,12 +144,12 @@ For multiplicatively independent integers p, q ≥ 3 one of them is ≥ 4, so (p
 
 ## 9. Proposed sheet text (LaTeX)
 
-To be placed in the section "Our progress" (or after Theorem B), and in "What remains open" the question of part (b) can be completed by: "By the zero--one law above, the answer for a pair is either `no $\lambda$' or `a dense $G_\delta$ of $\lambda$'."
+To be placed in the section "Our progress" after Subsection C (the letter D is free if the sheet still has Subsections A--C), and in "What remains open" the question of part (b) can be completed by: "By the zero--one law above, the answer for a pair is either `no $\lambda$' or `a dense $G_\delta$ of $\lambda$'."
 
 ```latex
-\subsection*{C. A zero--one law for the scalings}
+\subsection*{D. A zero--one law for the scalings}
 \begin{quote}
-\textbf{Proposition C.} Let $0<a,b<\frac12$ and $\frac{\log b}{\log a}\notin\mathbb Q$. Then the set
+\textbf{Proposition D.} Let $0<a,b<\frac12$ and $\frac{\log b}{\log a}\notin\mathbb Q$. Then the set
 $\{\lambda\neq0:\mathrm{Leb}(C_a+\lambda C_b)=0\}$ is either empty or a dense $G_\delta$ subset of $\R\setminus\{0\}$.
 The same holds for $\{\lambda\neq0: C_a+\lambda C_b\text{ contains no interval}\}$ and for
 $\{\lambda\neq0:\nu^\lambda_{a,b}\text{ is singular}\}$.
@@ -168,8 +168,8 @@ $\pm a^mb^n\lambda_0$ for all $m,n\in\Z$, and these numbers are dense because $\
 $\lambda$, which has Hausdorff dimension $0$ if $d_a+d_b>1$ (\cite[Theorem~E]{ShSo}); and if $C_a+\lambda C_b$ contains an interval (or has positive measure) for all $\lambda$ in some nonempty open set, then
 this holds for every $\lambda\neq0$, in particular for $\lambda=1$. (2) If $\mathrm{Leb}(C_a+\lambda C_b)=0$ for some $\lambda\neq0$,
 then there is no set of pairs $(s,t)$ with nonempty interior such that $C_a\cap(sC_b+t)\neq\emptyset$ for all its elements. So for
-multiplicatively independent integers $p,q\ge3$ there is no recurrent compact set in the sense of \cite{MY} (every point is mapped into
-the interior), and this method cannot show that $C_{1/p}+\lambda C_{1/q}$ contains an interval, for any $\lambda$, in particular not for
+multiplicatively independent integers $p,q\ge3$ (where null scalings exist by Theorem~B(i)) there is no recurrent compact set in the
+sense of \cite{MY} (every point is mapped into the interior), and this method cannot show that $C_{1/p}+\lambda C_{1/q}$ contains an interval, for any $\lambda$, in particular not for
 $C_{1/3}+C_{1/4}$. The proposition is elementary; we have not found it in the literature.
 ```
 

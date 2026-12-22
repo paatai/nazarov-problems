@@ -1,0 +1,10 @@
+cluster projections, search against exploration: disagreements 0 of 20000
+T=1e1: P=0.462710  P*T^eta=0.6654  (statistical error 0.0005)
+T=1e2: P=0.329605  P*T^eta=0.6816  (statistical error 0.0006)
+T=1e3: P=0.229449  P*T^eta=0.6823  (statistical error 0.0007)
+T=1e4: P=0.159615  P*T^eta=0.6825  (statistical error 0.0009)
+T=1e5: P=0.111160  P*T^eta=0.6836  (statistical error 0.0010)
+T=1e6: P=0.077377  P*T^eta=0.6842  (statistical error 0.0012)
+T=1e7: P=0.053798  P*T^eta=0.6841  (statistical error 0.0015)
+T=1e8: P=0.037365  P*T^eta=0.6832  (statistical error 0.0018)
+local exponents: [np.float64(0.1473), np.float64(0.1573), np.float64(0.1576), np.float64(0.1571), np.float64(0.1573), np.float64(0.1578), np.float64(0.1583)] eta 0.1578

@@ -2,14 +2,17 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction C: local Tb theorem without buffer, negative part
 
-**State of this file: work in progress, 22 December 2026, 04:25 PT.**
+**State of this file: first version with verdicts, 22 December 2026, 04:55 PT; final version to follow.**
 
-| claim | verdict so far |
-|---|---|
-| A (p, q in (1,2), d >= 3, 1/p+1/q > d/(d-1)) | NOT YET RECONSTRUCTED |
-| B (all p, q in (1,infty) with 1/p+1/q > d/(d-1)) | NOT YET RECONSTRUCTED |
-| C (all cubes) | not started |
-| D (truncations) | not started |
+| claim | verdict | where |
+|---|---|---|
+| **A** (p, q in (1,2), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof | Sections 3, 4, 5 |
+| **B** (all p, q in (1,infty), d >= 3, 1/p+1/q > d/(d-1)) | **VALID**, complete proof (for d = 3 it is Claim A; the case p < 2 <= q needs a modified walk with two companions and a horizontal transport inside Q) | Sections 6--9 |
+| C (all cubes, not only dyadic ones) | not decided yet | Section 10 |
+| D (truncations) | not decided yet | Section 11 |
+
+Level: own attempt 02:40--03:37 PT without hints (Section 1); then `blind_hints_B.md` (03:38 PT) and `blind_hints_B2.md` (04:06 PT). From the hints: the walk and its two companions, scales, averaging kernels, finite rank kernels, chains leaving Q, the exit condition,
+and for Claim B the remark on extra steps and on the difference hA - gB. Own: all proofs; the absorption at the last exit (no chain leaves Q_0); the type II rule (drift without noise from a paraproduct kernel) and Lemma 3; the exit kernel with an extra ball and the cancellation of the horizontal fluxes.
 
 ## 0. What was read, and when
 
@@ -84,7 +87,7 @@ If delta <= 1, the walk stops after this run with g = 1 and |A| <= 1 + 2r. If de
 So along consecutive "away" moves |g|, |g_-| and |e| stay below some G = G(s) (geometric series of the e's). Hence: a stop gives |g_end|, |A_end| <= G; an aligned pair with |g| <= G costs at most 2G^s, plus, with probability at most 4 pi^2,
 a phase with |v| = |g|, |w| = 2|g|, that is at most 4(1 + 2^s B) G^s by (3); an exit costs at most 4((G + G/pi)^s + B (2G)^s) by (3). All bounds depend on s only. QED
 
-*Check.* `code_blind_C/walk_exact.py` computes the expectation exactly for all reachable states and starting points: for pi = 2^{-nu} small it is independent of N (e.g. s = 1.5, nu = 5: 7.126e4, 7.610e4, 7.656e4 for N = 10, 20, 40;
+*Check.* `code_blind_C/walk_exact.py`, `walk_smallpi.py` compute the expectation exactly for all reachable states and starting points: for pi = 2^{-nu} small it is independent of N (e.g. s = 1.5, nu = 5: 7.126e4, 7.610e4, 7.656e4 for N = 10, 20, 40;
 s = 1.9, nu = 50 and s = 1.95, nu = 100: constant for N = 120, 240, 480); for pi too large it grows with N (s = 1.95, nu = 3), and for s > 2 it grows for every pi tried.
 
 ## 4. The operator T_0 (complete proof)
@@ -250,6 +253,8 @@ The functions b_Q^1, b_Q^2 on P and on the chains are as in Section 5 with coeff
 *Bounds.* The terms beta_2 (x) psi_2 and psi'_2 (x) beta'_2 have flux exactly Phi and are <= C Phi/(E_* E'_* rho_*^{2d}) <= C rho_*^{-d}, as in Section 5. All other terms contain a flux coefficient <= C(N,ell) Phi and at least one factor psi_3, psi'_3, beta'_3|_C or lambda, that is an amplitude E_h or E'_h = kappa times E_* or E'_*;
 they are <= C(N,ell) kappa^{-1} Phi/(E_* E'_* rho_*^{2d}) <= C rho_*^{-d} for kappa large. The same holds for (K5) with kappa^{-2}. Gradients are larger by 1/rho_*.
 Every point meets at most C kernels, so K_1 is a standard kernel with constants C(d,p,q) and ||T_1||_{2->2} <= C (Schur).
+
+*Check.* `code_blind_C/exit_kernel.py` ((K3) of Section 5) and `exit_kernel_B.py` ((K3'), (K5) and the total cancellation, 2 to 4 exits) reproduce all identities on a grid with errors below 1e-13.
 
 **Verification.** As in Section 5, T_0 b_Q^1 = alpha_Q + O(1), T_0^* b_Q^2 = alpha'_Q + O(1) on Q, and M^P gives -sum alpha_Q(P) theta_P resp. -sum alpha'_Q(P) theta_P. On chain balls the terms of adjacent kernels cancel; at the ball B before the exit from Q the exit kernel gives -a v_B resp. -a' v'_B, which cancels the preceding term; same for the absorption at Q_0.
 On C_{Q,P_i}, T_1 b_Q^1 = 0, and T_1^* b_Q^2 = (-D_Q(P_i) Phi + F_{i-1} - F_i) eta^1_C/(E_h int eta^1_C) = 0; on the other horizontal balls the two terms +-lambda_G cancel. Cross terms with the kernels M^{P'} are O(1) for rho_* small, as in Section 5 (all chain and horizontal parts have mean zero on balls of radius rho_*).

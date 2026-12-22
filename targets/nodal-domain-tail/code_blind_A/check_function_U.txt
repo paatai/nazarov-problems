@@ -1,0 +1,3 @@
+eta 0.15776432067569468 eta/(2-eta) 0.08563742546423779 quartic at eta: 1.3322676295501878e-15
+one-phase identity: largest relative deviation 5.810081774587262e-13
+U at the dead state (xi=P, zeta=Q): 1.4210854715202004e-14

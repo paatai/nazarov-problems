@@ -61,5 +61,14 @@ No symmetrization is needed, and cut-offs are harmless.
 (2) *Better L² bound.* The plateau contributes the linear term 𝒢 = ∫_{N_s}(s|θ| − ψ_bθ) ≥ 0 to 𝒜(θ)−𝒜(θ_b). By the barrier the plateau fluid stays on its streamlines, so 𝒢(t) ≥ 𝒢(0) − C(bε_v + b²log + κ)T. Subtracting it gives ‖θ−θ_b‖₂ ≤ C b log(1/κ) instead of Cb^{1/2}. Then all upstream errors are far below the tolerance.
 (3) Top of the box: backward stochastic representation with jumps below Y/8; the source is estimated in L²_x by 𝒫.
 
+## 5e. Parameters for the target G(M) ≥ c_ε M^{4/7−ε} (all constraints meet at η = 1/14)
+κ = 1/M, 0 < η < 1/14, ϵ ≪ 1/14 − η, ℒ = log(1/κ).
+- b = h₀ = κ^{1/2−η}; stretching R_T = h₀/κ = κ^{−1/2−η}; contradiction hypothesis ‖∇θ‖_∞ ≤ K = b/(κℒ³) on [0,T].
+- box |x| ≤ 4ρ, |y| ≤ 4Y with Y = bκ^{−ϵ}, ρ = κ^{1/8+η/4+2ϵ}; layer |y| ≤ Y₀ = bℒ².
+- true plateau b₁ = b − κ^m, m = 5/4+η/2+4.5ϵ (the comparison front has plateau b, so |θ| < b in the box and p is finite).
+- velocity errors: relative size κ^{1/4+η/2+4ϵ} = ρ²; upstream haze κ^{3/2−3η−ϵ}; far part of the plateau (y ≥ κ^{2η+ϵ}) relative size κ^{1/2−3η−ϵ}.
+- target 𝒫(T) ≤ κ^{5ϵ} bκ²ρ.
+Check of the constraints: ρ⁴ ≤ κ^{1/2+η}, b²/ρ² ≤ κ^{1/2+η}, κ^{2m−2} ≤ κ^{1/2+η}, 3/2−3η > m: each one is equivalent to η < 1/14 up to multiples of ϵ.
+
 ## 6. Beyond M
 Active layers (Silvestre, December 2026, unrefereed): a layer with a slowly growing wave creates a new hyperbolic point with the much larger rate b/width. J generations would give M^{J-}; nested layers present at time 0 give at most exp(c log² M). Needs control of the unstable modes at each generation.

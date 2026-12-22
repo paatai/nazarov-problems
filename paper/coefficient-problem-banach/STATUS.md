@@ -4,7 +4,7 @@ Curated by Paata Ivanisvili
 
 Status: draft 1, before the paper audits
 
-- **Date:** 04:50 PT, 22 December 2026. **Pages:** 11. **Problems:** N141 (duality conjecture) and N142 (finite subfamilies), F. Nazarov, *The Bang solution of the coefficient problem*, Algebra i Analiz 9 (1997), no. 2, 272–287, pp. 273 and 282. Both stay open; the paper says so in the abstract and in Sections 1.1 and 1.5.
+- **Date:** 04:52 PT, 22 December 2026. **Pages:** 11. **Problems:** N141 (duality conjecture) and N142 (finite subfamilies), F. Nazarov, *The Bang solution of the coefficient problem*, Algebra i Analiz 9 (1997), no. 2, 272–287, pp. 273 and 282. Both stay open; the paper says so in the abstract and in Sections 1.1 and 1.5.
 - **Target:** `targets/large-spaces-3/` (hostile audit and blind reconstruction of level 1: all claims VALID; `AUDIT.md`).
 - **md5:** `main.tex` d2abd1ff94f6b992b9758dc53a651364, `main.pdf` fc9ea172730bfb18fbcbda39d1251852. The md5 of the PDF changes with every build.
 - **Compilation:** `TZ=America/Los_Angeles nice -n 5 pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull boxes; auxiliary files removed.
@@ -38,7 +38,7 @@ C, H, B = `constructor_A.md`, `audit_hostile_A.md`, `blind_reconstruction_A.md` 
 | Section 3.5 | Theorem 1 and `paper/coefficient-problem-u`, Section 8, (2) | **new here, no independent check**; it carries out remark 2 of the recorder in the target's `AUDIT.md`, and the recorder is the writer of this paper |
 | Theorem 6, complex scalars | B, Section 5 | C, B, H |
 | Theorem 6, real scalars | the same text, mean over ±1 | **new in form** |
-| Remark 4.1 | C, remark in Section 4, with the partition of unity written out | H (statement); **the details are new** |
+| Remark 4.1 | C, remark in Section 4, with the partition of unity written out | **no written check**; H only tested spaces of this type numerically (`code_audit_A/t4_theorem5.py`); the details are new |
 | Proposition 7 | C, Section 5 | C, H; B has another example |
 
 ## Deviations from the reports and from the sheets

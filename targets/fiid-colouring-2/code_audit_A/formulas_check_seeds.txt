@@ -1,0 +1,2 @@
+/agent/repos/nazarov-problems/targets/fiid-colouring-2/code_audit_A/formulas_check.py:78: RuntimeWarning: divide by zero encountered in divide
+  fr[4*J] = H1[4*J]**2; z1 = (np.mean(Zs, 0)-th)/(np.std(Zs, 0, ddof=1)/len(Zs)**.5); z2 = (np.mean(Fs, 0)-fr)/(np.std(Fs, 0, ddof=1)/len(Fs)**.5)

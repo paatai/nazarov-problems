@@ -1496,24 +1496,30 @@ problems:
   year: 2012
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the maximum principle sup over space of |R^s mu| <= C sup over supp mu of |R^s mu| (measures with continuous density, 1 <= s < d-1) is neither proved nor refuted, but its best constant C*(d,s) is pinned down on natural subclasses. For measures with continuous density on an m-plane, m-1 <= s < m, the sharp constant is exactly rho_m(s) = Gamma((m-s)/2)Gamma((m+1)/2)/(Gamma(m/2)Gamma((m+1-s)/2)) (approached, never attained; pi/2 in R^3 at s = 1). Consequently C*(d,s) >= rho_m(s), which tends to infinity as s increases to m, for every integer m <= d-1 and all 0 < s < m: no constant is uniform near the integers, and the Eiderman–Nazarov constant for 0 < s < 1 must blow up as s increases to 1. A curvature construction (a uniformly charged sphere plus a rescaled planar profile at a pole) gives C*(d,s) >= (1 + rho_m(s)^2)^(1/2), for instance C*(3,1) >= 1.8620. Also: the principle holds for measures f dσ on round
-    spheres in R^3 for every 0 < s < 2 (s = 1 first, then 1 < s < 2 by stereographic projection and the in-plane principle of Eiderman–Nazarov–Volberg; likewise on round m-spheres in R^d for m-1 <= s < m, s > 1, with best constant of exact order (m-s)^(-1) as s increases to m), and for 0 < s < d-1 it is equivalent to a density form. New as far as we can tell, except the Menger-curvature identity at s = 1 (Melnikov–Verdera). Open: the principle itself, in particular d = 3 and 1 <= s < 2.'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the maximum principle sup_{ℝᵈ}|Rˢμ| ≤ C(d, s) sup_{supp μ}|Rˢμ|, for all μ ≥ 0 with continuous compactly supported density, holds for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit. This is Conjecture 1.1 of Eiderman and Nazarov (2018) for these s; it was known for 0 < s < 1 and d − 1 ≤ s < d. The proof is their compactness argument together with the theorem that for these s the only reflectionless measure with μ(B(x, r)) ≤ Crˢ is zero (N052). New as far as we can tell. Results on the best constant C*(d, s): for measures with continuous density on an m-plane, m − 1 ≤ s < m, the sharp constant is ρ_m(s) = Γ((m − s)/2)Γ((m + 1)/2)/(Γ(m/2)Γ((m + 1 − s)/2)) (approached, never attained; π/2 in ℝ³ at s = 1). For every integer m ≤ d − 1 and 0 < s < m, C*(d, s) ≥ (1 + ρ_m(s)²)^{1/2}; so C*(d, s) → ∞ as s ↑ m, the constant of Eiderman and Nazarov for 0 < s < 1 blows up as s ↑ 1, and C*(3, 1) ≥ 1.8620. The principle also holds for measures f dσ on round spheres in ℝ³ for every 0 < s < 2, and on round m-spheres in ℝᵈ for m − 1 ≤ s < m, s > 1, with best constant of exact order (m − s)⁻¹ as s ↑ m. New as far as we can tell, except the Menger curvature identity at s = 1 (Melnikov–Verdera). Open: the principle for s = 1 and for 4/3 + η_d ≤ s < d − 1'
   openness_file: catalog/openness/B_riesz.md
-  target: riesz-max-principle
+  status_refs:
+  - label: V. Eiderman, F. Nazarov, Oper. Theory Adv. Appl. 261 (2018); 0 < s < 1, radial densities, counterexamples to stronger versions
+    url: https://doi.org/10.1007/978-3-319-59078-3_12
+    locator: Thm 2.3, Prop. 3.1
+  papers:
+  - riesz-max-principle
+  target: reflectionless-square-function
   progress: partial
   result: partial
-  short_title: Sharp constants in the maximum principle for Riesz transforms
+  short_title: Maximum principle for the s-Riesz transform for 1 < s < 4/3 in every dimension d ≥ 3; sharp constants on planes, lower bounds for all s
   keywords:
   - Riesz transforms
   - maximum principle
+  - reflectionless measures
+  - non-integer dimension
   - sharp constants
   - planar measures
-  - Gamma function identities
   - lower bounds
   - nonhomogeneous harmonic analysis
   - round spheres
   recorded: '2026-12-21 02:29 PT'
-  recorded_commit: 3e1d172c
+  recorded_commit: '3e1d172c'
 - id: N048
   slug: power-type-instead-of-logarithmic-dependence-on
   title: Power-type instead of logarithmic dependence on the number of large-density scales
@@ -1665,7 +1671,7 @@ problems:
   year: 2013
   literature_status: PARTIALLY SOLVED
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer to (b) is yes for s = d − 1. Every (d − 1)-AD-regular measure on ℝᵈ, d ≥ 2, that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; new for d ≥ 3 as far as we can tell. It also answers the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1. For integers 2 ≤ s ≤ d − 2 the answer to (b) is yes if one blow-down of μ is close to an s-plane (the mechanism is also in the unrefereed preprint of 2026 that solves problem N046), if the support lies in an (s+1)-plane, and if μ(B(x, r))/rˢ is almost constant on the support, in particular for s-uniform measures. If moreover d ≤ 11 or min(s, d − s) ≤ 3, it is yes for conical measures, for measures whose potential is bounded below on the support by an affine function, and for measures whose support has a boundary modulo 2 of locally finite mass, in particular if the support is a Lipschitz graph, a bi-Lipschitz image of ℝˢ, or a C¹ submanifold outside a closed set of locally finite ℋˢ⁻¹ measure. The David–Semmes theorem (N046) gives uniform rectifiability of the measures in (b), not flatness; (b) implies that theorem, and no argument in the other direction is known. A related statement without a lower mass bound: if a Lipschitz function u satisfies Δu = ω_d μ ≠ 0 and div(2∇u⊗∇u − |∇u|²I) = 0 on ℝᵈ and attains its infimum over the support of μ, then μ is flat (known in substance if u is constant on the support, by Tavares and Terracini). Earlier results that stay on the sheet: if the support bounds a UR domain and μ = hσ with 0 < h ≤ C is reflectionless, then μ is flat, also for densities h without a positive lower bound; every rotation-invariant reflectionless measure with 0 < s ≤ d − 1 is zero (new for 1 ≤ s ≤ d − 1); for every integer n the closed convex hull of the support of an n-AD-regular reflectionless measure is an affine subspace, of dimension at least n + 2 if the measure is not flat. For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: (b) for integers 2 ≤ s ≤ d − 2 in general (if d ≤ 11 or min(s, d − s) ≤ 3, only for supports whose singular set S is not empty and has infinite ℋˢ⁻¹ measure in every ball centred on S); (a) for s ∈ (1, d − 1), for measures without a lower mass bound; Question 4.10 for measures without a lower mass bound, for all 2 ≤ n ≤ d − 1'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer to (a) is yes for 1 < s < 4/3 in every dimension d ≥ 3, and for 4/3 ≤ s < 4/3 + η_d with some η_d > 0 that is not explicit: the only measure μ on ℝᵈ with μ(B(x, r)) ≤ rˢ for all balls that is reflectionless for the s-Riesz transform is zero. Before, (a) was known only for 0 < s < 1 and d − 1 < s < d. For other non-integer s ∈ (1, d − 1) with s ≤ 3, or s ≥ d − 3, or d ≤ 11, such a measure satisfies μ(B(x, r)) = o(r^t) as r → 0 for μ-almost every x and every t < ⌈s⌉ (growth at infinity: N055). Tools: an identity that writes ∫(K_s∗ρ)·(K_{s+κ}∗ρ)ρ as an average of non-negative quadratic forms, the bounds of Jaye and Nazarov for reflectionless measures, compactness, and an induction on κ. New as far as we can tell. The answer to (b) is yes for s = d − 1. Every (d − 1)-AD-regular measure on ℝᵈ, d ≥ 2, that is reflectionless for the (d − 1)-Riesz transform is c·ℋᵈ⁻¹ on a hyperplane; new for d ≥ 3 as far as we can tell. It also answers the Ahlfors regular case of Question 4.10 in Tolsa’s ICM 2026 survey for n = d − 1. For integers 2 ≤ s ≤ d − 2 the answer to (b) is yes if one blow-down of μ is close to an s-plane (the mechanism is also in the unrefereed preprint of 2026 that solves problem N046), if the support lies in an (s+1)-plane, and if μ(B(x, r))/rˢ is almost constant on the support, in particular for s-uniform measures. If moreover d ≤ 11 or min(s, d − s) ≤ 3, it is yes for conical measures, for measures whose potential is bounded below on the support by an affine function, and for measures whose support has a boundary modulo 2 of locally finite mass, in particular if the support is a Lipschitz graph, a bi-Lipschitz image of ℝˢ, or a C¹ submanifold outside a closed set of locally finite ℋˢ⁻¹ measure. The David–Semmes theorem (N046) gives uniform rectifiability of the measures in (b), not flatness; (b) implies that theorem, and no argument in the other direction is known. A related statement without a lower mass bound: if a Lipschitz function u satisfies Δu = ω_d μ ≠ 0 and div(2∇u⊗∇u − |∇u|²I) = 0 on ℝᵈ and attains its infimum over the support of μ, then μ is flat (known in substance if u is constant on the support, by Tavares and Terracini). Earlier results that stay on the sheet: if the support bounds a UR domain and μ = hσ with 0 < h ≤ C is reflectionless, then μ is flat, also for densities h without a positive lower bound; every rotation-invariant reflectionless measure with 0 < s ≤ d − 1 is zero (new for 1 ≤ s ≤ d − 1); for every integer n the closed convex hull of the support of an n-AD-regular reflectionless measure is an affine subspace, of dimension at least n + 2 if the measure is not flat. For s-AD-regular measures (a) follows from Jaye–Nazarov I and a theorem of Vihtilä (1996). Open: (b) for integers 2 ≤ s ≤ d − 2 in general (if d ≤ 11 or min(s, d − s) ≤ 3, only for supports whose singular set S is not empty and has infinite ℋˢ⁻¹ measure in every ball centred on S); (a) for non-integer s ∈ [4/3 + η_d, d − 1), for measures without a lower mass bound; Question 4.10 for measures without a lower mass bound, for all 2 ≤ n ≤ d − 1'
   openness_file: catalog/openness/B_riesz.md
   status_refs:
   - label: X. Tolsa, Proc. ICM 2026, Vol. 2 (2026); lists (b) as open for 2 ≤ n ≤ d − 1, also for Ahlfors regular measures
@@ -1688,18 +1694,18 @@ problems:
   target: constant-potential-flat
   progress: partial
   result: partial
-  short_title: 'Reflectionless measures for the s-Riesz transform: AD-regular ones are flat if s = d − 1, and in higher codimension if they are uniform or, for d ≤ 11, conical or on a Lipschitz graph'
+  short_title: 'Reflectionless measures for the s-Riesz transform: zero for 1 < s < 4/3; AD-regular ones are flat if s = d − 1, and in higher codimension if uniform or, for d ≤ 11, conical or on a Lipschitz graph'
   keywords:
   - reflectionless measures
   - Riesz transform
+  - non-integer dimension
+  - positive quadratic forms
+  - spherical harmonics
   - Ahlfors–David regular measures
   - flat measures
   - improvement of flatness
   - maximum principle on minimal surfaces
   - uniform measures
-  - conical measures
-  - half-space theorem
-  - UR domains
   - rotation-invariant measures
   - Lipschitz graphs
   recorded: '2026-12-22 03:59 PT'
@@ -1797,22 +1803,25 @@ problems:
   year: 2015
   literature_status: STILL OPEN
   solution_citation: ''
-  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the first power lower bound. Every nonzero reflectionless measure for R^s with 1 < s < d−1 satisfies mu(B(0,R)) ≥ c R^b for all large R, for every b < (s−1)/(s+3) when s < 2, every b < 1/5 when s = 2, and an explicit b(s) > 0 when s > 2 (along a sequence of radii every exponent below min((s−1)/2, 1/s) is reached), uniformly after normalising mu(B(0,1)) ≥ 1; the question asks for the exponent s/2 + epsilon, which remains open. Ingredients: the virial identity tested with radial cut-offs placed at radii where a dyadic cut-energy estimate holds, a light-annulus lemma for 1 < s < 2, and a far-cut argument under a slow mass profile (new as far as we can tell; constants astronomical). First pass (also verified): a part of the measure isolated by an empty annulus is light and nearly flat, gaps force density growth, and measures on lacunary thin shells are not reflectionless'
+  our_status: 'verified (passed hostile audit and blind reconstruction) — partial: the answer to Question 10.4 of Jaye and Nazarov is yes for 1 < s < (1 + √97)/6 ≈ 1.808, for 2 < s < (1 + √17)/2 ≈ 2.561, and, if d ≤ 11, for 3 < s < (5 + √217)/6 ≈ 3.288: every nonzero measure μ on ℝᵈ with μ(B(x, r)) ≤ Λrˢ that is reflectionless for the s-Riesz transform satisfies μ(B(0, R)) ≥ R^{s/2+ε} for all large R, with some ε = ε(s) > 0. (For 1 < s < 4/3 + η_d there is no such measure, see N052.) More precisely, let s ∈ (1, d − 1) be not an integer, k = ⌈s⌉, and s ≤ 3, or s ≥ d − 3, or d ≤ 11. Then R^{−g}μ(B(0, R)) → ∞ for every g < 2k/(3s + 3 − 2k), and limsup R^{−g}μ(B(0, R)) = ∞ for every g < 2k/3. Since 2k/3 > s/2, the exponent s/2 + ε is reached along a sequence of radii for all these s. New as far as we can tell. Earlier result for every s ∈ (1, d − 1), integer or not: μ(B(0, R)) ≥ cR^b for all large R, for every b < (s − 1)/(s + 3) if s ≤ 2 and for an explicit b(s) > 0 if s > 2, with a uniform constant if μ(B(0, 1)) ≥ 1; and a part of μ that is isolated by an empty annulus is light and nearly flat. Open: the exponent s/2 + ε for all large R for the other s; the same along a sequence of radii for integer s and for non-integer s with d ≥ 12 and 3 < s < d − 3; the strong form μ(B(0, R)) ≥ cRˢ'
   openness_file: catalog/openness/B_riesz.md
-  target: reflectionless-growth
+  papers:
+  - reflectionless-growth
+  target: reflectionless-square-function
   progress: partial
   result: partial
-  short_title: Power growth of reflectionless measures of non-integer dimension
+  short_title: 'Nonzero reflectionless measures for the s-Riesz transform: mass at least R^(s/2+ε) in B(0,R) for 1 < s < 1.808 and 2 < s < 2.561, and a power lower bound for every s > 1'
   keywords:
   - reflectionless measures
   - Riesz transform
   - non-integer dimension
-  - virial identity
   - growth at infinity
+  - positive quadratic forms
+  - virial identity
   - isolated clusters
-  - Calderon-Zygmund operators
-  recorded: 2026-12-08 05:19 PT
-  recorded_commit: d746bf2
+  - Calderón–Zygmund operators
+  recorded: '2026-12-08 05:19 PT'
+  recorded_commit: 'd746bf2'
 - id: N056
   slug: does-boundedness-of-all-homogeneous-odd-czos-imp
   title: Does boundedness of all homogeneous odd CZOs imply the Wolff energy bound?

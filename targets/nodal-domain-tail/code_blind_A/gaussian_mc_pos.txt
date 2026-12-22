@@ -1,0 +1,9 @@
+pos realizations 2500
+R=10^0.50  P=0.9953+-0.0001  P*R^eta=1.1935  local exponent to next line 0.0287+-0.0003
+R=10^1.00  P=0.9629+-0.0004  P*R^eta=1.3847  local exponent to next line 0.0744+-0.0004
+R=10^1.50  P=0.8839+-0.0007  P*R^eta=1.5243  local exponent to next line 0.1184+-0.0009
+R=10^2.00  P=0.7713+-0.0009  P*R^eta=1.5949  local exponent to next line 0.1435+-0.0011
+R=10^2.50  P=0.6538+-0.0010  P*R^eta=1.6214  local exponent to next line 0.1536+-0.0012
+R=10^3.00  P=0.5479+-0.0012  P*R^eta=1.6291  local exponent to next line 0.1583+-0.0021
+R=10^3.50  P=0.4566+-0.0015  P*R^eta=1.6280  local exponent to next line 0.1521+-0.0027
+R=10^4.00  P=0.3832+-0.0020  P*R^eta=1.6386
