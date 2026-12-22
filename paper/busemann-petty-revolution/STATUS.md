@@ -94,3 +94,7 @@ Cauchy's formula for n = 3, 4, 5 (5 to 6 digits); the mean value property for 26
 - The preprint for n ≥ 4 on Petty's conjectured inequality (24 September 2026) has no bibliography entry; it is named by its title because of the house rule on names.
 - The paper does not treat Π²K = cK for O(p)×O(q)-invariant bodies with p, q ≥ 2; it says so in Section 1.5.
 - Not committed: no git command that writes was used.
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 d3e9fa2bb82929d3edfaff63aa1ac200). Verdict: **CONFIRMED**. Corrections applied: none.

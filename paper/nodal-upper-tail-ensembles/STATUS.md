@@ -13,7 +13,7 @@
 - **Paper:** `main.tex`, `main.pdf`, 23 pages (text up to p. 22, references pp. 22–23), amsart 11pt, author line "Curated by Paata Ivanisvili", pdfauthor set, Creator/Producer empty. The acknowledgment sentence occurs
   once, in the unnumbered Acknowledgments subsection; no other mention of tools, models, companies or e-mail addresses. No code and no numerics in the paper.
 - **Build:** three pdflatex passes in this folder, `TZ=America/Los_Angeles`; final log without errors, warnings, overfull or underfull boxes, undefined references. Auxiliary files removed.
-- **md5:** `main.tex` 93ec1e80b4999e30974cddf8b3883038, `main.pdf` f28bbf3b4950a60b923cc465d0832bdb (Monday 21 December 2026, 17:25 PT).
+- **md5:** `main.tex` 674249bff5cf9c809d5fb765f5cbcbfc, `main.pdf` 749760d53916d8c10bea43907d3c8f7e (Monday 21 December 2026, 17:25 PT).
 
 ## Paper statement → source in targets → verified?
 
@@ -87,3 +87,7 @@ All arXiv items and Sod16 were opened (PDFs in /tmp, not in the repository) and 
 DL22 Theorem 8; MW26 Theorems 1.2, 1.5; BW18 (1.6); SW19 (1.4); Kergin interpolation in GS24, AL25, AGLS25. Journal data were checked against Crossref (volume, issue, pages). Only the bibliographic record, not the text, was opened for Ker80, MM80, Mic80, Bor75, SC78; Lemma 5.1 is proved in the paper, and Bor75, SC78 are cited for the
 Gaussian isoperimetric inequality only. Page numbers of Roz17 are taken from the earlier audited paper `paper/nodal-concentration-bf`.
 Added by the paper audits: ANW25, KS26, Mil64, NZ24. At the merge their journal data were compared with Crossref, and ANW25 Theorem 2.9, KS26 Theorem 4.1 with its proof, and NZ24 Theorem 1.4 were read in the arXiv versions; for Mil64 only the record was checked.
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 b7d4b73ca0b2892cc2fb1efa2ff7028b). Verdict: **CONFIRMED WITH CORRECTIONS**. Corrections applied: C1 (Section 9, problem (4): what exactly is open for other ensembles). No theorem or proof was changed. The statements that were new in the paper (N2, N9, N11: every level, lower tail, joint tails without separation) have since also passed a blind reconstruction (`targets/natural-upper-tail-bandlimited/blind_reconstruction_L.md`, level 1: L1–L3 VALID) and are recorded on the N095 sheet.

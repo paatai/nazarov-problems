@@ -10,8 +10,8 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` (785 lines) | 4b3a24697769de1292bb3f8efb923412 |
-| `main.pdf` (17 pages) | 6d492a9f68ae484b5aec75cac0f39a01 |
+| `main.tex` (785 lines) | 4c8b8b1e84ad0a6f42a653bd05bd97d3 |
+| `main.pdf` (17 pages) | 0520549dabf0e2fa9d4ee70a0f5202c1 |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no errors, no warnings, no undefined references, no overfull or underfull
   boxes. No auxiliary files here. No code folder of the paper: it contains no computation.
@@ -122,3 +122,7 @@ The rest of this file was written for the first version. The numbers of all theo
 7. Citations not opened by the writer: [DF] (Theorem 4.2(ii), Proposition 5.11, p. 182: taken from H, who read the scan, and from later papers that quote them), [GT] (theorem
    numbers 6.2, 6.15, 8.17, 8.20, 9.11 from memory), [BG] (form of the inequality), [Al], [GL], [MN], [Ca] (bibliographic data only). Opened: [NPS], [Wa] (both versions),
    [LPS], [Lo], [Ma], [Ma2], [CLMM], [CM], [GM], [LM] (arXiv versions) and the archived page [Na].
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 6a5730778c382bf18976cebe18285104). Verdict: **CONFIRMED WITH CORRECTIONS**. Corrections applied: P1 (the companion paper has two proofs) and P2 ("as far as we know" in the last sentence of the abstract). No theorem or proof was changed.

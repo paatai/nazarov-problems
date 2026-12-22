@@ -120,3 +120,7 @@ with a full density proof (§6.1, Step 2). F5 applied (§1.5, §6.2). F6 applied
 - (3.10) and Remark 3.4(c) were compared with the definitions in exact arithmetic, n ≤ 3; Remark 3.4(b), Table 2, the numbers 792 and 35, and Section 9.1 were recomputed exactly.
 - The constants of Section 8 and of Remark 7.2 were recomputed in floating point.
 - Random tests (n ≤ 7) of Theorems 1, 2, 4, of (7.1), of Proposition 1.3(b) and of Lemma 7.1 found no violation (evidence only).
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 bc0b147a405e4bab63a7413339f22233). Verdict: **CONFIRMED**. Corrections applied: none.

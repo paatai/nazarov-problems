@@ -97,3 +97,7 @@ Added after the audits: Eremenko–Yuditskii 2011 (arXiv:1008.3765, journal data
 3. Lemma 3.1 for family II (position of the defect) and the step j_0(m) → ∞ / constant in §9.5.
 4. Lemma 5.1 (transfer of the lower bound for S(R) to the axis) and Lemma 5.2 (uniformity up to the real axis).
 5. Remark 9.3: the statement of Akhiezer's theorem and the comment on Lubinsky's Remark (a).
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 babf2aac0bf0f4012599cb17abbb2c7b). Verdict: **CONFIRMED**. Corrections applied: none.

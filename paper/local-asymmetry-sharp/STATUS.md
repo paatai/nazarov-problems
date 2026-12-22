@@ -6,7 +6,7 @@ Curated by Paata Ivanisvili
   major 0, minor 9). No error in a theorem or in a proof was found. All fixes are in: `code_audit1/fixes.diff`, then `code_audit2/fixes_after1.diff`. After that only the abstract was shortened (no new statement).
 - **Paper:** "The sharp local asymmetry bound for Laplace eigenfunctions on smooth surfaces", author line "Curated by Paata Ivanisvili", 21 pages.
 - **Target:** `targets/local-asymmetry-sharp` (problems N081 and N083(a)). The extensions E1 (measurable coefficients, every K) and E2 (log² in Theorem C) are now in the paper; they are verified in the target folder (hostile audit B and blind reconstruction B).
-- **Files:** `main.tex` (md5 51e8a621b89a969a282ab3e7de79b6ac), `main.pdf` (md5 63be7ceeb4b2ba022744fcaf72322f9e). Compiled with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes, no warnings. No code: the paper contains no numerics.
+- **Files:** `main.tex` (md5 1bbf9d0a4a85cb88a33687352ced3b05), `main.pdf` (md5 b4d48c1bca5d567e2d352133fd73d099). Compiled with `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no undefined references, no overfull boxes, no warnings. No code: the paper contains no numerics.
 - The rest of this file describes draft 1 (before the audits); the numbering of some statements has changed since.
 
 ## Map from the paper to the sources
@@ -83,3 +83,7 @@ and those of Ahl and AIM from BA. Bers' §10 was seen on the journal's site.
 - **E1.** Statement after Corollary D as Theorem E; proof: Lemmas 7.1–7.5 as they are, then the last proof of Section 7 with general K; the reduction of div(A∇u) = 0 to a quasiregular map as a new Section 7.5. One sentence each in the
   abstract and in Section 1.4.
 - **E2.** Replace Proposition 6.5 (Lemma 6.4(iii) is already stated for arbitrary windows j < k), replace 128 by 2^9 in (6.1) and in Section 6.4, and change the bound in Theorem C, Corollary D(i), Remark 6.6, Sections 1.5 and 1.7 and the abstract.
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 2f36fc9af7b66273cc91a2eccb07ea01). Verdict: **CONFIRMED WITH CORRECTIONS**. Corrections applied: C1 (the item "Higher dimensions" of the open problems now states the result of the companion paper `positivity-volume-analytic`; new reference [Iv2]), C2 (what Donnelly and Fefferman state) and C3 (sharpness of Theorem C on larger discs). No theorem or proof was changed.

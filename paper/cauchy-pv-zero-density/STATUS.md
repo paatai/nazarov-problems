@@ -12,8 +12,8 @@ Curated by Paata Ivanisvili
 
 | File | md5 |
 |---|---|
-| `main.tex` (888 lines) | 78abe8a98d4e89284fc1d15c75fad687 |
-| `main.pdf` (20 pages) | 80902dbe81ba69656caf2753235cd3fd |
+| `main.tex` (888 lines) | 53e35a025eb21bfa4fbf6594fbcc3894 |
+| `main.pdf` (20 pages) | 9218e9526fd998a2cfe0b38429ce876a |
 | `main.tex`, draft 1 (the version read by both auditors) | 3051fd27282b360789a4cde68758951c |
 
 - Compilation: `TZ=America/Los_Angeles pdflatex -interaction=nonstopmode main.tex`, three runs; no warnings, no undefined references, no overfull or underfull
@@ -45,7 +45,7 @@ Theorem 1 is stated for all finite complex measures. State of the verification:
 
 - Statement and proof: `targets/cauchy-pv-zero-density/blind_reconstruction_A.md` (md5 8ed37cb036b5c8bd60058cfc335adf70), Sections 9.1 (Theorem R) and 9.2 (Theorem A).
 - Hostile audit: paper audit 1, Section 2: VALID. Paper audit 2, Section 5: checked line by line, no gap.
-- Second independent check: `targets/cauchy-pv-zero-density/blind_reconstruction_B.md` (md5 4072a914b3a97e7b62a8308930094a5f): R, A and B VALID with own complete proofs, nothing found in print.
+- Second independent check: `targets/cauchy-pv-zero-density/blind_reconstruction_B.md` (md5 75a291a8d6d666be2ecc5756c33c8da3): R, A and B VALID with own complete proofs, nothing found in print.
 - The text of Section 6 and of the proof of Theorem 5 (Section 7) in its present form was read line by line once more after the merge; no gap was found.
 
 **Choice between the two proofs** (`code_audit1/insert_complex.diff`, `code_audit2/complex_case.diff`). Both are the proof of Section 9 of the blind report; they differ in the organization.
@@ -112,3 +112,7 @@ C = `constructor_A.md` (md5 32fdf1b942c64ac393d86deef7dde046); H = `audit_hostil
 All 35 entries are cited. New against draft 1: Tolsa's survey of 2006, Borcea–Bøgvad, Baryshnikov–Shapiro, the preprint of December 2026, Khavinson, Gong–Rosay. Their data were checked on 21 December 2026 against the publishers' records or the title pages.
 The data of the other entries were checked for draft 1 and by both audits; no error. Not opened by the writers and auditors: Stahl, Gonchar–Rakhmanov,
 Léger (journal version), Mattila 1995 (quoted through Tolsa and Jones–Poltoratski), Král, Radó, Volberg, Evans–Gariepy, Khavinson.
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 4df800e18896fa328d0441dc85f63d47). Verdict: **CONFIRMED WITH CORRECTIONS**. Corrections applied: the density θ_μ in Section 1.1 is now defined with the factor 1/(2r), as in the source; the same correction was made on the sheet N054. No theorem or proof was changed.

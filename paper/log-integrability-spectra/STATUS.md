@@ -15,8 +15,8 @@ sheets: N128, and N127, items (6) and (7).
 
 | File | md5 |
 |---|---|
-| `main.tex` (881 lines) | dafbf8d8b7fe8e1bc71d74091c2ec3ef |
-| `main.pdf` (18 pages) | 68319d0cf3b7df8143f7c1b062fc4257 |
+| `main.tex` (881 lines) | 72b203f661c27b434b6aafef8780ce0b |
+| `main.pdf` (18 pages) | dbdab6ab058c5fb86ea1df6c06421323 |
 
 ## Paper audits
 
@@ -116,3 +116,7 @@ writer and by both auditors; the number of Theorem 8 is taken from H1, which fou
 Chapter XV); Mandelbrojt 1937 and Mandelbrojt–Wiener 1936 (used through [N92], [N93], Levin–Livshits and Belov); Mikheev 1975, 1983 (through [N93] and Hare); Erdős–Turán 1941 (through Rudin).
 Of Carbery–Wright and the St. Petersburg paper of Nazarov–Sodin–Volberg only the abstract or the introduction was read (only the form of their exponents is used; the exponent 1/deg P is stated
 in the introduction of arXiv:math/0108213, which was opened).
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 e955a003f4bcd46a319852f53cd8e143). Verdict: **CONFIRMED WITH CORRECTIONS**. Corrections applied: two corrections of wording (Section 1.5, what Hajela constructed; proof of the corollary on cyclic vectors, "orthogonal to e^{inx}f for all n ≥ 0"). No theorem was changed.

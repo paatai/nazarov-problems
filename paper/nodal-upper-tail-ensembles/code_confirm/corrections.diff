@@ -1,0 +1,11 @@
+--- main.tex
++++ main.tex
+@@ -783,7 +783,7 @@
+ \item[(1)] \emph{The natural speed for $m\ge3$.} Does the upper tail hold at the speed $L^m$ if $m\ge3$? By Section~\ref{sec:bulk} it would suffice to have joint exponential tails $\prod_aCe^{-cn_a}$ for the numbers of peaks in separated unit balls. Our argument uses only about $r^q$ of the at least $C_0r^{qm}$ peaks of a crowded ball of radius $r$.
+ \item[(2)] \emph{Lower bounds for the upper tail} of the ensembles (T) and (S), also for $m=2$. For (K) and $m\ge3$ the logarithm of the probability in Theorem~\ref{thm:upper} is between $-Cn^{m/2}$ and $-cn$.
+ \item[(3)] \emph{One parity.} If in (S) only degrees of one parity occur, then $f(-x)=\pm f(x)$ and our assumption on (S) fails. One should then argue on the projective space, as for (K); we have not done this.
+-\item[(4)] \emph{Other ensembles:} band-limited functions on other closed manifolds, with a potential, or with spectral windows of width $o(T)$; random real sections of positive line bundles over other real projective manifolds. The constants $c(\eps)$ are not explicit.
++\item[(4)] \emph{The upper tail at the natural speed for other ensembles, also for $m=2$:} band-limited functions on other closed manifolds, with a potential, or with spectral windows of width $o(T)$; random real sections of positive line bundles over other real projective manifolds. (Lower tails for these ensembles, and for the sections also the upper tail at a slower speed, are recorded in \cite{N095}.) The constants $c(\eps)$ are not explicit.
+ \end{itemize}
+ 
+ \subsection*{Acknowledgments}

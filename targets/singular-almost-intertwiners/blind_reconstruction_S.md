@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction S (level 1): one-sided averaged wave operators in rank three, for a singular Rajchman measure
 
-Files read: the brief `blind_statements_S.md`, `RULES_SUPP.md`, `targets/ROLES.md`, `problems/N013-*/problem.tex`, `constructor_A.md`; sources arXiv:1504.03820v1 and arXiv:1106.5203v1 (in /tmp). Nothing else in the target folder was opened. First version 17:39 PT, final version 17:52 PT, 21 December 2026.
+Files read: the brief `blind_statements_S.md`, `RULES_SUPP.md`, `targets/ROLES.md`, `problems/N013-*/problem.tex`, `constructor_A.md`; sources arXiv:1504.03820v1 and arXiv:1106.5203v1 (in /tmp). Nothing else in the target folder was opened. First version 17:39 PT, final version 17:50 PT, 21 December 2026.
 
 ## 0. Verdicts
 
@@ -167,7 +167,7 @@ The kernel Σ_sv_s(x')u_s(x)/(z−z') is C^∞, because I∩I'=∅. Let X' be it
 
 *Wording of the source* (Bessonov–Kapustin, arXiv:1504.03820v1, p. 4): "The last assertion of the Theorem about Rajchman measures leads us to a stronger version of the above Conjecture. Namely, if the spectral measure of U_1 is absolutely continuous with respect to a certain Rajchman measure on the circle, then one can expect that the sequence (1) weakly tends to zero, that is, that we can get the convergence even without averaging."
 Here (1) is U_2^nXU_1^{−n}−U_2^{−n}XU_1^n, and "the above Conjecture" (p. 2) assumes that U_1,U_2 are unitary with singular spectral measures and that K=XU_1−U_2X has finite rank. So the source calls it a "stronger version of the Conjecture" and says "one can expect"; the sheet should keep this wording (it is suggested, not stated as a separate numbered conjecture).
-* In S1 take U_1=U_2=U. U^{−n}XU^n → 0, but U^nXU^{−n} does not converge, even in the mean. So U^nXU^{−n}−U^{−n}XU^n does not tend to 0, and neither do its Cesàro means: they are A_N^−−A_N^+, and on the pair (1,\bar z) they tend to −½m_1≠0 along N=2n_j. The stronger version is therefore false for every rank r ≥ 3, also with averages. (For rank two the source itself gives it: p. 5 and the last assertion of its Theorem.)
+* In S1 take U_1=U_2=U. U^{−n}XU^n → 0, but U^nXU^{−n} does not converge, even in the mean. So U^nXU^{−n}−U^{−n}XU^n does not tend to 0, and neither do its Cesàro means: they are A_N^−−A_N^+, and on the pair (1,\bar z) they tend to −½m_1≠0 along N=2n_j. The stronger version is therefore false for every rank r ≥ 3, also with averages. (For rank two it is true by the source: every rank-two commutator (·,\bar{u_1})v_1−(·,\bar{u_2})v_2 on L²(μ) with nonzero u_1,v_1,u_2,v_2 satisfies its condition (3), p. 5, and for such commutators the last assertion of its Theorem gives convergence to 0 without averages.)
 * Item (c) of the sheet: *yes*, one averaged wave operator can exist without the other if the commutator has rank three; three is the smallest possible rank (Bessonov). Item (d): the version without averages for Rajchman measures is false for every rank ≥ 3.
 * Not answered by S1: items (a), (b), (e). In S1 the measure is special; nothing is claimed for every singular Rajchman measure.
 

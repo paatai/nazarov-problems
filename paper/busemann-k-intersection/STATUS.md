@@ -41,7 +41,7 @@ Build: `TZ=America/Los_Angeles pdflatex`, three runs in this folder (TeX Live 20
 | `targets/busemann-k-intersection/audit_hostile_A.md` | `73023e0f0969f6526e71e8060f1c4c15` |
 | `targets/busemann-k-intersection/blind_reconstruction_A.md` | `bad504035af961a1d85f97d9ebca79ea` (final version) |
 | `targets/busemann-k-intersection/AUDIT.md` | `c930adf38a6d920c232faf1fd470ad9a` |
-| `problems/N118-*/problem.tex` | `953abeea12e9917c90b308c3ad8badca` |
+| `problems/N118-*/problem.tex` | `5903f152d115d3d3e8ac885f7faf4099` |
 
 ## Map: paper → sources
 
@@ -105,3 +105,7 @@ C = `constructor_A.md`, B = `blind_reconstruction_A.md`, H = `audit_hostile_A.md
 ## Bibliography
 
 All entries were compared with Crossref (journal articles, books) or arXiv (Langharst–Manui–Zvavitch, v3). Theorem numbers were read in the arXiv versions of [KPZ11], [Yas24], [APPS24], [SW25], [HL25], [LMZ26], [GKS99]; section numbers of [LL01] in the table of contents. Not opened by the writer: [Bur96] (statement as quoted in H and in arXiv:2212.12194, Theorem 4), [Kol05] (Theorem 4.6 and Corollary 3.15 as quoted in [Yas24]), [Gar06], [Lie83], [Bec75], [BLL74], [SW71], [ANRY23] (as on the sheet). [APPS24] and [HL25] have no volume numbers on Crossref yet. Added in the final version: [MSY25] (Crossref; Theorem 1.9 read in arXiv:2408.08171v4), [Rog57] (Crossref; credit as in arXiv:1712.00109, not opened), [BL76] (Crossref, not opened). [Bus53] was opened for the final version.
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 55605bb59364bc15667403ac8a7a18c4). Verdict: **CONFIRMED**. Corrections applied: none.

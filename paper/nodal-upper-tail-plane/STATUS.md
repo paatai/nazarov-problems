@@ -18,7 +18,7 @@ Curated by Paata Ivanisvili
 - **Paper:** `main.tex`, `main.pdf`, 22 pages including the references, amsart 11pt, author line "Curated by Paata Ivanisvili", pdfauthor set, Creator and Producer empty.
   The acknowledgment sentence occurs once, in the unnumbered subsection Acknowledgments; no other mention of tools, models, companies or e-mail addresses. No code, no numerics.
 - **Build:** three pdflatex passes in this folder, `TZ=America/Los_Angeles`; final log without errors, warnings, overfull or underfull boxes, undefined references. Auxiliary files removed.
-- **md5:** `main.tex` 28a0c036d2bf7233ec897a6a25ffd04b, `main.pdf` 475afe3786645edd7d652e75059903c7 (2026-12-21 17:23 PT).
+- **md5:** `main.tex` 3bb00f62af94a71bb508a1cd7267e5a4, `main.pdf` b27f15a0342eb37506457ef47e16a4b8 (2026-12-21 17:23 PT).
 
 ## Sources
 
@@ -115,3 +115,7 @@ All papers were opened (arXiv or publisher PDF, kept outside the repository) and
 
 Two internal readings (§§2–6; §§1, 7–10) and one complete reading of the text by its writer (after that only cuts in the introduction and in §10, and the credits of [T-aud] F3). No gap was found; missing justifications,
 constants and notation were corrected. The two paper audits came after these readings.
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 1c06bc1f138f7e1df9a28ce5d2a687c8). Verdict: **CONFIRMED WITH CORRECTIONS**. Corrections applied: C1 (Section 10, problem (3): in case (A) a slightly stronger local tail is known). In addition problem (1) of Section 10 now gives the range s > m/2 + 2 for the fields of finite smoothness, which was verified after the merge (item (29) of the N095 sheet). No theorem or proof was changed.

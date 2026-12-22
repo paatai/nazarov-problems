@@ -100,3 +100,7 @@ Proposition 4.1 of Barbieri–Sablik–Salo), items 7.4 and 7.6 of Conley–Kech
 3. Theorem 1.7, Steps 3–5, because the graph combines the two source proofs.
 4. Section 5.2: conventions of Bergelson and McCutcheon.
 5. The wording of the credits (Section 1.4, Remark 8.5, end of Section 7).
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the final version completely and compared it with the audited draft, the two audits and the verified reports (`CONFIRM.md`, md5 f888d64d8f1a538b568885889bfeadf4). Verdict: **CONFIRMED**. Corrections applied: none.

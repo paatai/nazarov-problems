@@ -2,7 +2,7 @@ Curated by Paata Ivanisvili
 
 # Blind reconstruction B (level 2): planar bodies homothetic to their body of buoyancy (target `buoyancy-homothety-planar`, N123)
 
-Times are Pacific. Started 17:33, first version 17:37, final version FINALTIME, on Monday 21 December 2026.
+Times are Pacific. Started 17:33, first version 17:37, final version 17:47, on Monday 21 December 2026.
 
 ## Verdicts
 
@@ -172,37 +172,37 @@ This proves L5 and, with 1.3 and 1.4, **P2**; no assumption of the kind "K is no
 *Where the hypotheses are used.* The equation λX = g enters through (1.3) and (2.1), (2.2). That the centroid is the centre of the homothety enters through (2.3), i.e. in Step 0 and in the second half of (4.1). λ > 0 is used so that X(φ) = g(φ)/λ has the outer normal e(φ).
 
 *Scope.* P2 is about homotheties centred at the centroid. If K = −K, or if δ = |K|/2, this is no restriction: B_δ(K) is then symmetric about the centroid 0 (for K = −K because g(φ+π) = −g(φ), for δ = |K|/2 see section 7); if B_δ(K) = λK + q, then K is symmetric about −q/λ, its centroid is −q/λ = 0, and q = 0.
-For the other cases a homothety B_δ(K) = λK + q with q ≠ 0 is not covered by P2 or by this proof: (2.1), (2.2) and L2, L4 persist for the forms y ↦ Q(y−p) centred at the centre p of the homothety, but (2.3) becomes ∫_{∂K} L dQ = −2|K|Q(p,Ja) for L(y) = ⟨y,a⟩ + const.
+For the other cases a homothety B_δ(K) = λK + q with q ≠ 0 is not covered by P2 or by this proof: (2.1), (2.2) and L2, L4 persist for the forms y ↦ Q(y−p) centred at the centre p of the homothety (p ∈ int K, because for 0 < λ < 1 the contraction maps K onto B_δ(K) ⊂ int K and p is its fixed point), but (2.3) becomes ∫_{∂K} L dQ = −2|K|Q(p,Ja) for L(y) = ⟨y,a⟩ + const, and Steps 0, 1 and 4 of L3 use (2.3). We leave this case open.
 
 *Remark (converse).* For an ellipse centred at 0 every δ ∈ (0,|K|) gives B_δ(K) = λK with λ > 0: by linear invariance one may take the disc, where g(φ) is a positive multiple of e(φ) with a factor independent of φ. So P2 is an equivalence.
 
 ## 7. The case δ = |K|/2
 
 The proof above does not distinguish this case. By 1.3 with δ* = δ, g(φ+π) = −g(φ): B_{|K|/2}(K) is symmetric about the centroid for every K, so B_{|K|/2}(K) = λK forces K = −K, and P2 for δ = |K|/2 is equivalent to P1 for δ = |K|/2. For K = −K the cap of area |K|/2 is K∩{⟨y,e(φ)⟩ ≥ 0}, and
-⟨g(φ),e(φ)⟩ = (2/|K|)∫_{K∩{⟨y,e(φ)⟩≥0}}⟨y,e(φ)⟩dy = (1/|K|)∫_K |⟨y,e(φ)⟩|dy; so B_{|K|/2}(K) is the centroid body of K. That a planar K = −K homothetic to its centroid body is an ellipse is a theorem of Petty (1955); see section 9.
+⟨g(φ),e(φ)⟩ = (2/|K|)∫_{K∩{⟨y,e(φ)⟩≥0}}⟨y,e(φ)⟩dy = (1/|K|)∫_K |⟨y,e(φ)⟩|dy; so B_{|K|/2}(K) is the centroid body of K. That a planar K = −K homothetic to its centroid body is an ellipse was stated by Petty (1955) and proved in print by Balestro, Martini and Shonoda; see section 9.
 
-## 8. Numerical check (evidence only)
+## 8. Checks (not part of the proof)
 
-`code_blind_B/check_identities.py`: for 26 random non-symmetric convex bodies (support functions with random harmonics 2 to 6, centroid moved to 0), 3 random (φ, δ, Q) each, the identities 2δQ(g,e′) = ∫_A w dQ and 2δ(d/dφ)Q(g,e′) = ∫_A v dQ, which hold for every convex body, and (2.3) hold with errors below 2·10⁻⁶ (discretisation), with the signs and factors of L1.
+*Numerical, `code_blind_B/check_identities.py`:* for 26 random non-symmetric convex bodies (support functions with random harmonics 2 to 6, centroid moved to 0), 3 random (φ, δ, Q) each, the identities 2δQ(g,e′) = ∫_A w dQ and 2δ(d/dφ)Q(g,e′) = ∫_A v dQ, which hold for every convex body, and (2.3) hold with errors below 2·10⁻⁶ (discretisation), with the signs and factors of L1.
 By hand for the unit disc and the cap |ψ−φ| ≤ α, Q(y) = y₁²: λδ = (2/3)sin³α, and both sides of (2.1) are −(2/3) sin³α sin 2φ.
 
-*Independent consistency check at the disc (proved, not used above).* A family of non-elliptic solutions that bifurcates from the disc would refute P2, as it does for the body of flotation of non-symmetric K. The equation is R = cℓ³. For h = 1 + ε cos kφ, k ≥ 1, at the density with half-angle α ∈ (0,π), area conservation gives
+*Consistency at the disc.* For the body of flotation, the counterexamples without symmetry quoted in the sheet of N123 are small perturbations of the disc; a similar resonance here would be a warning against P2. By (1.3) the equation is R = cℓ³ with a constant c. For h = 1 + ε cos kφ, k ≥ 1, at the density with half-angle α ∈ (0,π), area conservation gives
 δt = (sin kα/(k sin α)) cos kφ, δℓ = sin⁻¹α [cos kα − cot α (sin kα)/k] cos kφ, and the linearised equation for the mode k is
 
 1 − k² = 3 sin⁻²α [cos kα − cot α (sin kα)/k] = (3/(k sin α)) (d/dα)(sin kα/sin α) = −(6/k) C⁽²⁾_{k−2}(cos α)
 
-with the Gegenbauer polynomial C⁽²⁾_{k−2} (0 for k = 1). As C⁽²⁾_{k−2}(1) = (k+1)k(k−1)/6 and |C⁽²⁾_{k−2}(x)| < C⁽²⁾_{k−2}(1) for |x| < 1, k ≥ 3, the equation holds for k = 1 (translations) and k = 2 (linear maps) and for no k ≥ 3, whatever α is. So no such branch exists, in agreement with P2.
+with the Gegenbauer polynomial C⁽²⁾_{k−2} (0 for k = 1). As C⁽²⁾_{k−2}(1) = (k+1)k(k−1)/6 and |C⁽²⁾_{k−2}(x)| < C⁽²⁾_{k−2}(1) for |x| < 1, k ≥ 3, the equation holds for k = 1 (translations) and k = 2 (linear maps) and for no k ≥ 3, whatever α is. So at every density the linearised equation at the disc has only the trivial solutions, in agreement with P2. (`code_blind_B/check_disc_modes.py` confirms the formula for δℓ by finite differences, error below 10⁻⁶.)
 
 ## 9. Literature (sources opened today unless stated otherwise)
 
 - **δ = |K|/2.** V. Balestro, H. Martini, E. Shonoda, *Concepts of curvatures in normed planes*, arXiv:1702.01449, Theorem 6.2: "If the unit circle of a normed plane has constant Minkowski curvature, then the plane is Euclidean." By their formula k_m = k_e p³ (k_e the Euclidean curvature, p the radial function of the unit ball in
 the direction of the tangent) this hypothesis is R(φ) = cρ_K(φ+π/2)³, which is (1.3) for K = −K, δ = |K|/2, where ℓ(φ) = ρ_K(φ+π/2). Their proof assumes that the plane is smooth and strictly convex; here this follows from 1.4. They say that Petty (*On the geometry of the Minkowski plane*, Riv. Mat. Univ. Parma 6 (1955)) stated this fact without a proof and proved the companion
-fact for the anti-circle; so the credit is "stated by Petty 1955, proof in [BMS, Theorem 6.2]". Petty's paper itself was not opened. By section 7 this settles P2 for δ = |K|/2 completely (for every K and every centre); section 6 is another proof.
-- **The question.** B. Zawalski, arXiv:2507.11850, Question 2: K ⊂ ℝⁿ convex, B_δ(K) and K homothetic for one δ; is K an ellipsoid? ("Homothetic" there allows any centre.) He remarks that in the plane, for K = −K and density 1/2, it is Problem 8 of Busemann and Petty. So P1 answers the planar symmetric case of Question 2, and P2 the planar case for homotheties centred at the centroid.
+fact for the anti-circle; so the credit is "stated by Petty 1955, proof in [BMS, Theorem 6.2]". Petty's paper itself was not opened, and the proof in [BMS] was read but not audited; section 6 is independent of it. By section 7 and the remark on the scope in section 6, the case δ = |K|/2 is settled for every K and every centre of homothety.
+- **The question.** B. Zawalski, arXiv:2507.11850, Question 2: K ⊂ ℝⁿ convex, B_δ(K) and K homothetic for one δ; is K an ellipsoid? ("Homothetic" there allows any centre.) It is remarked there that in the plane, for K = −K and density 1/2, this is Problem 8 of Busemann and Petty. So P1 answers the planar symmetric case of Question 2, and P2 the planar case for homotheties centred at the centroid.
 - **Near the disc.** V. Shaw, lecture of 30 April 2026 (DOI 10.14288/1.0452427), abstract only: for every δ ∈ (0,|K|/2) there is ε(δ) > 0 such that a planar K with (1−ε)𝔹 ⊂ K ⊂ (1+ε)𝔹 whose body of buoyancy is homothetic to K is an ellipse. P2 agrees with it and is global, but it has the restriction on the centre.
-- **Tools.** (1.1) and (1.2) are the classical theorems of Dupin on floating bodies. The count of sign changes against affine functions is the classical argument behind the Sturm–Hurwitz and four-vertex theorems.
+- **Tools.** (1.1) and (1.2) are the classical theorems of Dupin on floating bodies, with the classical formula (moment of inertia of the water line)/δ for the radius of curvature of the curve g. The count of sign changes against affine functions is the classical argument behind the Sturm–Hurwitz and four-vertex theorems.
 - Searches today: arXiv full-text query "body of buoyancy" (one hit, 2507.11850) and one web search (homothety conjecture, body of buoyancy, plane). A global result for one density δ ≠ |K|/2 was not found. This is a short search, not a complete novelty check.
 
 ## 10. Rules
 
-Read in the repository: the statements file B, `targets/ROLES.md`, the sheet of N123; besides these only the rules file. Third-party sources are in a folder under /tmp. Before I had read the rules I listed the file names of the target folder once (`ls`); no other file there was opened, and no git history was used.
+Read in the repository: the statements file B, `targets/ROLES.md`, the sheet of N123; besides these only the rules file. Third-party sources are in a folder under /tmp. The file names of the target folder were listed twice (`ls`: once before I had read the rules, once by mistake while checking my own output at the end); no other file there was opened, no git history was used, and no git command that writes was run.

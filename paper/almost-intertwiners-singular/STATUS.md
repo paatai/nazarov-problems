@@ -128,3 +128,7 @@ The titles of the two translations were compared with Crossref: "Boundary values
 - *Opened when the audits were merged, for the new citations:* Kapustin 2010 (p. 50 and Theorem 7.1), Kapustin 2004/05 (Russian original, assertion 4) of the main theorem), Kapustin 2013 (Russian original, Lemma 5.1),
   Kapustin 2015 (Theorem 1.1 and its formula (1.3)), Poltoratski 2000 (Theorem 1); of Gamal′ only the abstract.
 - *Not opened:* Wiener, Hardy, Lacey, Lacey–Sawyer–Shen–Uriarte-Tuero, Hytönen. The quotation from Nazarov–Volberg is taken from the authors' preprint (both audits compared it word for word); the journal version was not available.
+
+## Third reader (after the merge; 21 December 2026, 17:51 PT)
+
+A reader who had not written, audited or merged the paper read the version with md5 72b216ed9ad0fabdbb5cc153e78f6cc8 completely (`CONFIRM.md`, md5 e535749f51de4c48e61f8d7ade244c30). Verdict: **CONFIRMED WITH CORRECTIONS**. Correction applied: K1 (the criterion of Kapustin 2015 holds for measures without atoms). The new Theorem 2 and Section 5 were not part of that version; they were checked by hostile audit S and by blind reconstruction S.

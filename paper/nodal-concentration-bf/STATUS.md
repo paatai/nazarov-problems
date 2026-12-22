@@ -24,6 +24,7 @@
 - Build (revision 1): `main.tex` built in a scratch directory with four pdflatex passes (stable; `main.out` unchanged);
   final log clean (no errors, warnings, overfull/underfull boxes or undefined references); only `main.pdf` copied back, no
   auxiliary files in the paper directory.
+- **Note of 21 December 2026, 17:52 PT:** Lemma U (Problem 1.4) is proved in `paper/nodal-upper-tail-plane`, Theorem 1.6. A note after Problem 1.4 and one reference were added; nothing else was changed. md5 now: `main.tex` e66b191c7bde5b65f8fa034cf3c8c01b, `main.pdf` cf0b18ee503e0562a517b2bf445e67e1; 15 pages.
 - md5 (revision 1): `main.tex` 9ede8b96cc6fcb7e975ad9abe65bcd42, `main.pdf` d4c7d2e15d676fcd7b5b940cf0d77aaa; 15 pages.
 - md5 of the audited draft (commit 66f34a7): `main.tex` 2386e815ca4bb25d8eefd7e793c85f60, `main.pdf`
   691c5282280bad2b0f6436494ba4b394; 15 pages.
