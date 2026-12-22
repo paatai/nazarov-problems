@@ -4641,6 +4641,7 @@ problems:
   - real-analytic nonlinearities
   - Boltzmann equation
   recorded: '2026-12-21 22:13 PT'
+  recorded_commit: '2aa5853b'
 - id: N182
   slug: can-backward-uniqueness-fail-for-lipschitz-g-wit
   title: Can backward uniqueness fail for Lipschitz $\mathcal G$ with small Lipschitz constant?

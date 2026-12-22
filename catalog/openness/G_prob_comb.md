@@ -10,6 +10,7 @@
   - PARTIALLY SOLVED: 11 (P047-Q1, P058-Q1, P058-Q2, P058-Q3, P061-Q1, P061-Q4, P112-Q1, P120-Q2, P131-Q1, P131-Q3, P142-Q2).
   - STILL OPEN: 9 (P054-Q1, P058-Q4, P117-Q1, P117-Q2, P120-Q4, P121-Q1, P121-Q2, P131-Q2, P142-Q1).
   - UNCLEAR: 10 (P047-Q2, P061-Q2, P061-Q5, P066-Q1, P066-Q2, P066-Q3, P066-Q4, P120-Q1, P125-Q1, P125-Q2). All are claimed solved, wholly or in part, in unrefereed 2026 work. P047-Q2, P061-Q5, P066-Q2 and P066-Q3 moved from PARTIALLY SOLVED, and P125-Q2 from STILL OPEN, in the re-check of 2026-12-20.
+  - 2026-12-21: P120-Q1 and P125-Q1 are now SOLVED (preprint); see the last lines of their blocks. The counts above are those of 2026-12-20.
 - Borderline case P066-Q4 (global attractor conjecture): the claimed proof is a human preprint by an established researcher (G. Craciun, v3 of Sep 2026) and nobody disputes it. I kept it UNCLEAR because the most recent expert statement (Feliu, Oct 2026) says it still awaits validation. The persistence claim of P066-Q1, which would also imply it, is AI-generated. Reclassify as SOLVED (preprint) if the policy is meant literally; it is not a target either way.
 - Note on P142-Q1: it is open in the literature, but an elementary star-graph argument (sketched in its block, with simulations) appears to answer the literal question negatively.
 
@@ -415,7 +416,7 @@
 
 ### P120-Q1: Sharp L¹ Poincaré constant √(2/π) on the Hamming cube
 - Statement: For every n and every f : {−1,1}^n → ℝ, is √(2/π) · E|f − Ef| ≤ E|∇f|, with |∇f| = (Σ_j ((f(x) − f(S_j x))/2)²)^{1/2}?
-- Status: UNCLEAR (claimed solved by a self-archived Oct 2026 preprint whose main theorems are machine-checked in Lean 4, and independently by an unrefereed AI-assisted Nov 2026 preprint). There is no refereed human-readable proof yet.
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by a self-archived Oct 2026 preprint whose main theorems are machine-checked in Lean 4, and independently by an unrefereed AI-assisted Nov 2026 preprint). There is no refereed human-readable proof yet.
 - Evidence:
   - Tomar, "The L1 Poincaré constant of the Hamming cube", preprint DOI 10.5281/zenodo.23524863 (21 Oct 2026). Proves that the optimal constant is √(π/2), i.e. the inequality above with sharp constant.
     - It comes with a public Lean 4 development (tag v3). Its README states that the main theorems use only the standard axioms and contain no `sorry`.
@@ -430,6 +431,7 @@
   - Texts of 1811.05584, 2602.20462 and 2611.09620 read; README and theorem files of the Lean repository checked.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (verification); key difficulty=refereeing;
   suggested angle=not a research target.
+- 2026-12-21: **SOLVED (preprint).** First proof: T. S. Tomar (October 2026, DOI 10.5281/zenodo.23524863), Theorem 1.1; independent proof of a stronger inequality: Han–Wang, arXiv:2611.09620v1 (6 Nov 2026), Corollary 6.1 with q = 2. Both unrefereed; automated assistance disclosed by the authors. E|f − Ef| ≤ √(π/2) E|∇f| for all n and all real f, sharp. Complete proof checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_G.md`, block N206; `catalog/recheck/second_check_N206.md`); the status does not rest on the public formalization, which was rebuilt in the second check. Condensed proof on the sheet N206. Not part of the question, and open: complex-valued f.
 
 ### P120-Q2: Best constants c_p, T_p in the L^p Poincaré/Sobolev inequalities on the cube, 1 ≤ p < 2
 - Statement: For 1 ≤ p < 2, what are the optimal dimension-free constants c_p and T_p in c_p (E|f|^p − |Ef|^p) ≤ E|∇f|^p and T_p E|f − Ef|^p ≤ E|∇f|^p, over all n and all real f on {−1,1}^n?
@@ -501,7 +503,7 @@
 
 ### P125-Q1: Weissler's conjecture on the Hamming cube (complex hypercontractivity, p < q)
 - Statement: For 1 ≤ p ≤ q < ∞ and z ∈ ℂ, is T_z (multiplying the degree-k Walsh part by z^k) a contraction L^p → L^q on {−1,1}^n for all n iff |p − 2 − z²(q − 2)| ≤ p − |z|²q? The open cases were 2 < p < q < 3 and 3/2 < p < q < 2.
-- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted 2026 preprint of Yi C. Huang and Paata Ivanisvili, a co-author of the paper). The authors state: "All mathematical arguments and proofs in the final manuscript were checked and written by the authors."
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted 2026 preprint of Yi C. Huang and Paata Ivanisvili, a co-author of the paper). The authors state: "All mathematical arguments and proofs in the final manuscript were checked and written by the authors."
 - Evidence: Yi C. Huang and Paata Ivanisvili, "The missing two-point inequality in Weissler's conjecture", arXiv:2607.19769 (v1 22 Jul 2026, v2 18 Sep 2026; AI tools acknowledged). From the abstract: "We prove the remaining strict off-diagonal cases through the corresponding two-point inequality. Our argument gives a self-contained proof for every 2 < p ≤ q < ∞ and, by duality, for every 1 < p ≤ q < 2". The proof is a flow argument. Related: Wu, arXiv:2611.00835 (the case p > q); Paata Ivanisvili–Kalantzopoulos (Proc. Amer. Math. Soc. 2026, Gaussian setting).
 - Most recent confirmation of openness (before the claim): the paper (IMRN 2022) and the 2026 abstract: "remained open in the ranges 2 < p ≤ q < 3 and 3/2 < p ≤ q < 2".
 - Best known results now: claimed complete. Refereed: everything except the two open ranges (Bonami, Beckner, Weissler 1979; the diagonal p = q in the paper).
@@ -511,6 +513,7 @@
   - arXiv abstract page of 2607.19769 (versions; no journal reference).
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not applicable (checking the short flow argument would be quick); key difficulty=refereeing;
   suggested angle=not a research target.
+- 2026-12-21: **SOLVED (preprint).** Huang–Ivanisvili, "The missing two-point inequality in Weissler's conjecture", arXiv:2607.19769v2 (18 Sep 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1.1 (2 < p ≤ q < ∞) and Step 5 (1 < p ≤ q < 2); with Weissler 1979, Theorem 2′ (p ≤ 2 ≤ q), and the trivial case p = 1 this is the full conjecture. Complete proof checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_G.md`, block N212; `catalog/recheck/second_check_N212.md`). Conflict of interest recorded: the curator is a co-author of the preprint; both checks were made by other readers.
 
 ### P125-Q2: Heat smoothing conjecture (Mendel–Naor), real-valued case
 - Statement: For each p ∈ (1,∞), are there c, C > 0 such that ‖e^{−tΔ}f‖_p ≤ C e^{−cdt}‖f‖_p for all t ≥ 0, all n ≥ d and all real f on {−1,1}^n with Walsh spectrum in {|S| ≥ d}?

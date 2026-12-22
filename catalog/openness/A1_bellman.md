@@ -11,7 +11,9 @@ Scope: 23 candidate IDs from P009, P011, P013, P018, P024, P032, P043, P077, P08
 | STILL OPEN | 4 | P011-Q2, P011-Q3, P013-Q4, P087-Q3 |
 | UNCLEAR | 8 | P009-Q2, P018-Q2, P024-Q1, P032-Q1, P032-Q2, P077-Q3, P087-Q1, P087-Q2 |
 
-The UNCLEAR entries are of two kinds:
+- 2026-12-21: P032-Q1 and P032-Q2 are now SOLVED (preprint); see the last lines of their blocks. The table gives the counts of 2026-12-06.
+
+The UNCLEAR entries (2026-12-06) are of two kinds:
 - Claimed solved by AI-assisted unrefereed preprints (do not attack): P032-Q1, P087-Q1, P087-Q2.
 - Vague or methodological, so that no paper can settle them as stated: P009-Q2, P018-Q2, P024-Q1, P032-Q2, P077-Q3.
 
@@ -275,7 +277,7 @@ WebSearch (5 results per query):
 
 ### P032-Q1: the Iwaniec conjecture ‖B‖_{L^p→L^p} = p* − 1 for the Beurling–Ahlfors transform
 - Statement: For 1 < p < ∞, the Beurling–Ahlfors transform has L^p(ℂ) norm exactly p* − 1, where p* = max(p, p').
-- Status: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint by established authors, arXiv:2609.28311, also supported by a machine-checked formalization).
+- Status: SOLVED (preprint), since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (claimed solved by an unrefereed AI-assisted preprint by established authors, arXiv:2609.28311, also supported by a machine-checked formalization).
 - Evidence:
   - The claim: A. Agazzi, K. Astala, R. Bañuelos, G. Bruno, G. Cassese, D. Faraco, A. Guerra, M. Hormozi, B. Kirchheim, A. Koski, V. Kovač, J. Kristensen, F. Pasqualotto, I. Prause, E. Saksman, V. Šverák, L. Székelyhidi, R. Tione, A. Volberg and H. Yang, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311 (v2 2026-10-08, unrefereed). Abstract: "We confirm a conjecture posed by T. Iwaniec in 1982".
   - Its structure: Theorem 1 proves quasiconvexity of an explicit Burkholder–Šverák-type integrand on 2×2 matrices. Corollary 2 gives ‖B‖_p = p* − 1 through the known reduction (Baernstein–Montgomery-Smith 1999; compare A. Guerra, arXiv:2608.23388, which proves quasiconvexity on symmetric matrices only).
@@ -292,15 +294,17 @@ WebSearch (5 results per query):
   - WebSearch on the 2026 status (5 results; exact string not retained, see the shared log);
   - sources of 2609.28311, 2608.23388, 2611.23073, 2610.31888, 2610.32444 and 2610.19410 grepped; repository cloned. 2026-12-06.
 - Attack assessment: precision=precise; tractability in a 2-day intense effort=not to be attacked (policy); key difficulty=refereeing a long proof, not solving; suggested angle=none.
+- 2026-12-21: **SOLVED (preprint).** Agazzi–Astala–Bañuelos and 17 coauthors, "Sharp Higher Integrability Theory, Part I: The L^p-norm of the Beurling–Ahlfors transform", arXiv:2609.28311v2 (8 Oct 2026; unrefereed; automated assistance disclosed by the authors), Theorem 1 (quasiconvexity of the Burkholder–Šverák integrand on 2×2 matrices) and Corollary 2: ‖B‖_p = p* − 1 for every 1 < p < ∞. Complete proof (two pages) checked line by line, independently, by two readers, no gap (`catalog/recheck/sweep2_A.md`, block N015; `catalog/recheck/second_check_N015_N016.md`); the public formalization was rebuilt in the second check, but the status does not rest on it. No objection found. Nothing of the question stays open.
 
 ### P032-Q2: how to use Burkholder's function without subordination
 - Statement: Find a way to compose Burkholder's function (or an exact Bellman function) with heat extensions of second-order Riesz transforms, where only ∂_t(R_1²φ) = ∂²_{x1}φ holds rather than subordination, in order to remove the factor 2.
-- Status: UNCLEAR (methodological).
+- Status: SOLVED (preprint) as to its aim, since 2026-12-21; see the last line of this block. Earlier: UNCLEAR (methodological).
 - Evidence: the aim (sharp norm) is claimed achieved by arXiv:2609.28311 through quasiconvexity, a route that avoids this question. Space-time Brownian motion approaches (Bañuelos–Méndez-Hernández 2003; Bañuelos–Janakiraman 2008) give 1.575(p−1). Guerra (arXiv:2608.23388) gives quasiconvexity on symmetric matrices.
 - Most recent confirmation of openness: none (the question is not posed in later work).
 - Best known results now: see P032-Q1.
 - Searches done: citing works of P032 (77); as for P032-Q1. 2026-12-06.
 - Attack assessment: precision=vague; tractability in a 2-day intense effort=low; key difficulty=no fixed target now that the main goal is claimed; suggested angle=none.
+- 2026-12-21: **SOLVED (preprint) as to its aim.** Corollary 2 of arXiv:2609.28311v2 (see P032-Q1) composes Burkholder's function b with the pair (Bφ, φ) without subordination and without heat extensions: ∫ b(Bφ, φ) ≤ 0 for p ≥ 2 and every φ ∈ L^p(ℂ); this gives ‖B‖_p = p − 1. Proof checked independently twice (same files as for P032-Q1). Not answered: a composition with heat extensions. Remark of this project (short proof on the sheet N016; one check only): t ↦ ∫ b(Bφ_t, φ_t) is in general not monotone along the heat flow.
 
 ### P043-Q1, P077-Q1: real-variable two-weight characterization for Calderón–Zygmund operators (background)
 - Statement: Characterize the weights (or measures) for which a CZO T (Riesz transforms, general CZOs, 1 < p < ∞) is bounded L^p(u) → L^p(v) by real-variable conditions; also find a Cotlar–Sadosky-type criterion beyond the Hilbert transform.
